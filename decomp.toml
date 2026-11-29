@@ -79,5 +79,16 @@ ULES01213 = [[0x08811C84, 0x08903A94], [0x08906744, 0x08906934], [0x0890BE00, 0x
 "Graphics library" = [[0x08906D08, 0x0890BE00]]
 "C++ runtime" = [[0x0890BE00, 0x0890DE38]]
 
+# Progress card (tools/common/progress_badges.py): the regions above are BOOT.BIN
+# addresses; the overlays share the addresses of their slot, so they get a row
+# each instead. Module of a unit: asm/<module>/... for the assembly pieces,
+# src/overlays/<module>/ for the sources of an overlay, boot for the rest.
+[progress]
+gap_unit = '^asm/(\w+)/'
+source_module = '^src/overlays/(\w+)/'
+default_module = "boot"
+apart = '\w+_(?:task|sub)|em\d+|stage\d+'
+module_title = "Overlays"
+
 [traces]
 allow = ["decompile this for me"]
