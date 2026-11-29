@@ -97,10 +97,14 @@ by `config/<version>/build.sha1`.
 Every function of the overlays starts on an 8-byte boundary (the 23 functions of
 cont_task, option_task, gallery_task and demo_task, against 24 of the 192 BOOT.BIN
 functions still in assembly), with a zero word before it when the previous one ends
-on 4. mwccpsp has no option for it and writes 4-aligned `.text` sections, so it is
-taken as a setting of the original overlay link: `text_align = 8` in the module's
-block of decomp.toml makes `tools/psp/compile.py --text-align 8` align the `.text`
-sections of its C objects (option_task rebuilds byte for byte with 10 units in C).
+on 4; so does every switch jump table (the 7 of these overlays: 0x09A61D00,
+0x09A61D20, 0x09A61D48, 0x09A61D68 and 0x09A61D80 of demo_task, with zero words at
+0x09A61D1C, 0x09A61D44 and 0x09A61D64). mwccpsp has no option for it and writes
+4-aligned `.text` and `.rodata` sections (one per function, one per table), so it
+is taken as a setting of the original overlay link: `section_align = { ".text" = 8,
+".rodata" = 8 }` in the module's block of decomp.toml makes
+`tools/psp/compile.py --section-align` align those sections of its C objects
+(option_task rebuilds byte for byte with 10 units in C).
 
 Sources of an overlay go to `src/overlays/<name>/`: the progress card gives each
 overlay a row of its own (`[progress]` of decomp.toml), out of the BOOT.BIN

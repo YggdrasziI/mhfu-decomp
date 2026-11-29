@@ -122,8 +122,8 @@ def cc_variables(source: str, module: project.Module) -> dict | None:
     if dropped:
         dropping.add(source)
         variables["cc_wrap"] = "".join(f"--drop-function {ninja_syntax.escape(f)} " for f in dropped)
-    if module.text_align:
-        variables["cc_wrap"] = variables.get("cc_wrap", "") + f"--text-align {module.text_align} "
+    for section, align in module.section_align.items():
+        variables["cc_wrap"] = variables.get("cc_wrap", "") + f"--section-align {section}={align} "
     return variables or None
 
 
@@ -256,7 +256,7 @@ def main() -> None:
         cc_command = f"tools/wibo {posix(cc)}"
     n.newline()
 
-    n.rule("as", f"$python {psp}/assemble.py {posix(tool('as'))} $in $out $as_flags",
+    n.rule("as", f"$python {psp}/assemble.py ${{as_wrap}}{posix(tool('as'))} $in $out $as_flags",
            description="AS $in")
     renames = "".join(f"--rename-section {r} " for r in project.CONFIG["compiler"].get("rename_sections", []))
     n.rule("cc", f"$python {psp}/compile.py ${{cc_wrap}}{renames}{posix(tool('objcopy'))} $out {posix(cc_command)} -c $cc_flags -o $out $in",
@@ -292,7 +292,11 @@ def main() -> None:
             # build/<v>/bin/x.bin.o <- build/<v>/bin/x.bin
             src = obj[:-2]
             if src.endswith(".s"):
-                n.build(obj, "as", src[len(posix(build_dir)) + 1:], implicit=as_deps)
+                # a code piece of a module that aligns its functions starts on that boundary
+                text_align = module.section_align.get(".text")
+                as_vars = ({"as_wrap": f"--text-align {text_align} "}
+                           if text_align and Path(src).name.startswith("text") else None)
+                n.build(obj, "as", src[len(posix(build_dir)) + 1:], implicit=as_deps, variables=as_vars)
                 if Path(src).name.startswith("text"):
                     # code not split into units yet
                     units.append({"name": f"asm/{module.name}/{Path(src).stem}", "target_path": obj,

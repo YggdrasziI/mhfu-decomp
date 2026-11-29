@@ -306,7 +306,7 @@ def add_overlays(version: str, names: list[str]) -> None:
                 end += 1
             block = [f"[modules.{name}]", f"file = \"overlays/{name}.ovl\"",
                      f"splat = \"splat.{name}.yaml\"", "relocatable = false",
-                     "text_align = 8  # each function starts on 8 (notes/OVERLAYS.md)"]
+                     "section_align = { \".text\" = 8, \".rodata\" = 8 }  # notes/OVERLAYS.md"]
             toml = "\n".join(lines[:end] + [""] + block + lines[end:])
         line = f"{sums[name + '.ovl']}  build/{version}/overlays/{name}.ovl"
         if line not in checks:

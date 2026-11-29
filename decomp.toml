@@ -25,31 +25,31 @@ relocatable = false
 file = "overlays/movie_task.ovl"
 splat = "splat.movie_task.yaml"
 relocatable = false
-text_align = 8  # each function starts on 8 (notes/OVERLAYS.md)
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
 
 [modules.cont_task]
 file = "overlays/cont_task.ovl"
 splat = "splat.cont_task.yaml"
 relocatable = false
-text_align = 8  # each function starts on 8 (notes/OVERLAYS.md)
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
 
 [modules.option_task]
 file = "overlays/option_task.ovl"
 splat = "splat.option_task.yaml"
 relocatable = false
-text_align = 8  # each function starts on 8 (notes/OVERLAYS.md)
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
 
 [modules.gallery_task]
 file = "overlays/gallery_task.ovl"
 splat = "splat.gallery_task.yaml"
 relocatable = false
-text_align = 8  # each function starts on 8 (notes/OVERLAYS.md)
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
 
 [modules.demo_task]
 file = "overlays/demo_task.ovl"
 splat = "splat.demo_task.yaml"
 relocatable = false
-text_align = 8  # each function starts on 8 (notes/OVERLAYS.md)
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
 
 # Compiler of the C/C++ units (tools/configure.py, tools/psp/batch_units.py):
 # mwccpsp 3.0.1, builds 147-219 give the same code on the probes, -O3 and above
