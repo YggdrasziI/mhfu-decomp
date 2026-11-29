@@ -68,10 +68,12 @@ segments:
     subsegments:
       - { start: 0x000, type: bin, name: cont_task_header, linker_section_order: .text }
       - [0x040, pad, pad_09A5F240]
-      - [0x080, asm, text_09A5F280]
-      - [0x6B0, asm, text_09A5F8B0]
+      - [0x080, c, overlays/cont_task/unit_09A5F280]
+      - [0x6B0, c, overlays/cont_task/unit_09A5F8B0]
       - [0x85c, pad, pad_09A5FA5C]
       - [0x880, data, data_09A5FA80]
+      - { start: 0xA80, type: .rodata, name: overlays/cont_task/unit_09A5F280, linker_section_order: .data }  # jump table
+      - [0xA9C, data, data_09A5FC9C]
       - { start: 0xb00, type: bss, vram: 0x09A5FD00, name: bss_09A5FD00 }
 
   - [0xb00]
