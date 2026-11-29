@@ -3836,6 +3836,24 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   the highest saved register: a `static inline` helper with a `u16` parameter
   (func_09C1DBA0_game_sub). func_09C1CA40_game_sub returns `s32` (a `u8` return
   gives 93.84 %); its caller casts the result, `(u8)f(...) == 0`.
+- game_sub batch 4 (2026-11-29, 18 functions of 0x09C1E210-0x09C1F260, all
+  matched). Two tests in a row that set the same value (`beql` with the value
+  in the slot, then `bnel` to the next test and `li; b; nop`): one `||`
+  condition, `else if (A == 1 || B == 1) idx = 4;` (func_09C1EEE0_game_sub,
+  func_09C1EDB8_game_sub, func_09C1F008_game_sub; two `else if` arms: 91 %).
+  The default of such a chain loaded just before the last compare: put it in
+  the last `else`, not in front (func_09C1EDB8_game_sub). A table row pointer
+  loaded before the call whose result indexes it: `t = T[r]; return t[f() %
+  N[r]];` (func_09C1F008_game_sub, 65 % inline). A global table base loaded
+  before `i * K`: index the `char *` global as an array, `(s8)D[i * K + OFF]`
+  (func_09C1E2C0_game_sub, 39 % as `*(s8 *)(D + ...)`). A full field address
+  built with `lui; ori; addu`, fields at 0 and 1: a pointer to a 2-byte struct
+  (func_09C1EB20_game_sub). Call results feeding a format call: inline them as
+  its arguments (func_09C1E368_game_sub, 62 % with locals). Return types: a
+  function that loads a signed byte may return `s32` (func_09C1EEE0_game_sub,
+  func_09C1F008_game_sub match either way, and their caller
+  func_09C1E8C8_game_sub needs `s32`: 96 % and 99 % with `s8`), so keep the
+  callers' needs in mind before typing a definition.
 
 ## Open symptoms
 

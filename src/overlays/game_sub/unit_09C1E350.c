@@ -1,0 +1,16 @@
+/* unit_09C1E350: 0x09C1E350-0x09C1E368, overlay game_sub.ovl (ULES01213)
+ * Bounds (hypothesis): one function, func_09C1E350_game_sub.
+ */
+
+/* func_09C1E350_game_sub (overlay game_sub, ULES01213)
+ *
+ * Returns 1 when the word at +0xD4 of p equals the byte k.
+ */
+
+typedef int s32;
+typedef unsigned char u8;
+
+u8 func_09C1E350_game_sub(char *p, u8 k)
+{
+    return *(s32 *)(p + 0xD4) == k;
+}
