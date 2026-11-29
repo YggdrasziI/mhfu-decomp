@@ -40,7 +40,8 @@ Progress
 
 [![Progress card](progress/ULES01213/card.svg)](notes/PROGRESS.md)
 
-`BOOT.BIN` only (the overlays are not extracted yet). After `ninja report`,
+The badges and the first rows of the card count `BOOT.BIN`; the card shows the overlays
+apart, against the code of all 298 (the ones not built yet count as unmatched). After `ninja report`,
 `python tools/common/progress_badges.py --record` redraws `progress/ULES01213/` and adds
 the current commit to `progress/ULES01213/history.csv`; `notes/PROGRESS.md` logs the
 milestones.
