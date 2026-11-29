@@ -8,9 +8,9 @@
 typedef int s32;
 
 extern char *D_089CC438;
-extern s32 func_09C1B600_game_sub(void);
+extern s32 func_09C1B600_game_sub(char *);
 
-s32 func_09C1B318_game_sub(void)
+s32 func_09C1B318_game_sub(char *a0)
 {
     switch (*(s32 *)(D_089CC438 + 0x696F4)) {
     case 3:
@@ -22,7 +22,7 @@ s32 func_09C1B318_game_sub(void)
     case 7:
         return 3;
     case 1:
-        return func_09C1B600_game_sub();
+        return func_09C1B600_game_sub(a0);
     case 2:
         return 1;
     case 0:

@@ -3787,6 +3787,29 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   loop and passed to the inline helper; an explicit offset counter initialised
   before the pointer instead of `i * 0x70`; one counter per loop; if/else for a
   two-value result instead of `?:`; then a declaration-order search.
+- game_sub batch 2 (2026-11-29, 26 functions of 0x09C1B3E8-0x09C1C058, all
+  matched). Two parameter copies to saved registers in reverse order, the a0
+  copy in the `jal` slot, before a call to a callee that never reads a0: the
+  callee takes a0 as an unused argument, pass it (func_09C1B600_game_sub is
+  defined with one ignored parameter; its callers func_09C1B640_game_sub,
+  func_09C1B698_game_sub, func_09C1B7B0_game_sub, func_09C1B810_game_sub,
+  func_09C1BE80_game_sub, func_09C1BF00_game_sub need it, func_09C1B318_game_sub
+  and func_09C1BBC8_game_sub match either way; the same for
+  func_09C1F2A0_game_sub called from func_09C1B8C0_game_sub). `slt v0; bnezl;
+  b` against a call result: the inverted early return `if (idx >= f())
+  return K;` first. A jump-table switch whose blocks come out of order: write
+  the `case` labels in the original block order (func_09C1B480_game_sub,
+  func_09C1B3E8_game_sub); a case returning a register never set in the
+  function returns an uninitialised local, the counter another case's loop
+  keeps there (func_09C1B480_game_sub, a bug of the original). A 0x70-byte
+  record copied member by member: C++ struct assignment with members typed
+  from the load widths, sub-structs for the groups loaded together
+  (func_09C1B8C0_game_sub, func_09C1BBC8_game_sub). A counter and a pointer:
+  the assignment order (not the declaration order) picks their registers
+  (func_09C1B600_game_sub, func_09C1BFA0_game_sub). A range guard
+  `blezl; slti; bnezl`: one `||` guard with the bound as `> 5`, not `>= 6`
+  (func_09C1BFE8_game_sub). Two values tested as one label group: `switch (x)
+  { case 6: case 7: return 0; }` (func_09C1B720_game_sub).
 
 ## Open symptoms
 
