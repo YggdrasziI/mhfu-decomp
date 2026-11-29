@@ -81,13 +81,17 @@ against the compiler).
 ## Build
 
 An overlay is one module of `decomp.toml` (`[modules.<name>]`, file
-`overlays/<name>.ovl`) with its splat config `config/<version>/splat.<name>.yaml`;
+`overlays/<name>.ovl`) with its splat config `config/<version>/splat.<name>.yaml`,
+both written by `py -3.13 tools/overlays.py --add <name>...` (with the build.sha1
+line);
 `tools/configure.py` builds only the modules a version has a config for. The
 config is one `code` segment at the load address: the header as `bin` (linked
 first, `linker_section_order: .text`), the 0x40 bytes of padding before the code
 and before the data as `pad`, the code as `asm`, the data, then the bss. The
 BOOT.BIN symbol files name the functions it calls (`symbol_name_format_no_rom:
-$VRAM` names the others `func_08890144` as in BOOT.BIN). The rebuilt file is checked
+$VRAM` names the others `func_08890144` as in BOOT.BIN). The overlay's own symbols
+carry its name (`symbol_name_format: $VRAM_$SEG`: `func_09A5F280_movie_task`):
+overlays of one slot share addresses, and the tools key functions by name. The rebuilt file is checked
 by `config/<version>/build.sha1`.
 
 Sources of an overlay go to `src/overlays/<name>/`: the progress card gives each
@@ -97,12 +101,16 @@ regions. The data outside the overlay that its C units use (BOOT.BIN globals, th
 assembly splat writes them as plain addresses, so only a symbol file gives ld their
 address. `ld -R boot.elf` is not used: BOOT.BIN names words of the overlay area
 (D_09A5F200, D_09A5F280), which would clash with the overlays' own symbols.
-`tools/psp/prototypes.py` reads `src/*.c*` and the BOOT.BIN assembly only: the
-prototypes of the overlay sources are not checked yet.
+`tools/psp/prototypes.py` reads every source of `src/` and the code of every module
+built for the version.
 
 | Overlay | Since | Contents | Result |
 |---|---|---|---|
 | `movie_task.ovl` | 2026-11-29 | 3 functions (state machines, pointers to member functions): all in C, `src/overlays/movie_task/unit_09A5F280.c` (100 %) | `build/ULES01213/overlays/movie_task.ovl: OK` |
+| `cont_task.ovl` | 2026-11-29 | 2 functions, assembly | OK |
+| `option_task.ovl` | 2026-11-29 | 10 functions, assembly | OK |
+| `gallery_task.ovl` | 2026-11-29 | 8 functions, assembly | OK |
+| `demo_task.ovl` | 2026-11-29 | 13 functions, assembly | OK |
 
 Layout of `movie_task.ovl` (file offsets): header 0x000, padding 0x040, code 0x080
 (0x09A5F280-0x09A5F640: func_09A5F280, func_09A5F380, func_09A5F580), padding

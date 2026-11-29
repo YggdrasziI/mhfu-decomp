@@ -93,7 +93,9 @@ options:
     - config/{version}/symbol_addrs.txt
   undefined_funcs_auto_path: build/{version}/{name}.undefined_funcs_auto.txt
   undefined_syms_auto_path: build/{version}/{name}.undefined_syms_auto.txt
-  # names of the BOOT.BIN symbols outside any segment here: func_08890144, as in BOOT.BIN
+  # own symbols: func_09A5F280_<overlay> (overlays share addresses); the BOOT.BIN
+  # symbols outside any segment keep their names: func_08890144, as in BOOT.BIN
+  symbol_name_format: $VRAM_$SEG
   symbol_name_format_no_rom: $VRAM
   add_set_gp_64: false
   section_order: [.text, .rodata, .data, .bss]

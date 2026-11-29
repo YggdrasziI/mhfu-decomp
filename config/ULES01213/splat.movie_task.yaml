@@ -29,7 +29,9 @@ options:
     - config/ULES01213/symbol_addrs.movie_task.txt
   undefined_funcs_auto_path: build/ULES01213/movie_task.undefined_funcs_auto.txt
   undefined_syms_auto_path: build/ULES01213/movie_task.undefined_syms_auto.txt
-  # names of the BOOT.BIN symbols outside any segment here: func_08890144, as in BOOT.BIN
+  # own symbols: func_09A5F280_<overlay> (overlays share addresses); the BOOT.BIN
+  # symbols outside any segment keep their names: func_08890144, as in BOOT.BIN
+  symbol_name_format: $VRAM_$SEG
   symbol_name_format_no_rom: $VRAM
   add_set_gp_64: false
   section_order: [.text, .rodata, .data, .bss]
