@@ -85,6 +85,7 @@ Commits before `15e9c9d` (first units, from `unit_088A6024` on) were not measure
 | 2026-11-29 | `b9e7dc4` | 979360 / 1116328 bytes (87.73 %) | 3244 / 3617 | 2561 | Overlays cont_task, option_task, gallery_task, demo_task in C (32 of 33 functions; func_09A609F0_demo_task NonMatching); units now count the overlay configs too |
 | 2026-11-29 | `8d38ae0` | 954632 / 1089072 bytes (87.66 %) | 3209 / 3581 | 2528 | Card: BOOT.BIN alone in the headline; overlays apart, 24728 / 4695852 bytes of the 298 (0.53 %) |
 | 2026-11-29 | `b654122` | 954632 / 1089072 bytes (87.66 %) | 3209 / 3581 | 2528 | demo_sub.ovl in C (21 of 22 functions; func_09C19440_demo_sub NonMatching); BOOT.BIN unchanged, overlays apart 31236 / 4695852 bytes (0.67 %) |
+| 2026-11-29 | `e4674af` | 954632 / 1089072 bytes (87.66 %) | 3209 / 3581 | 2528 | game_sub.ovl and game_task.ovl built (assembly), compiler probe: 8 functions in C; overlays apart 32800 / 4695852 bytes (0.70 %) |
 
 From 2026-11-12 (`f84b2f1`) on, one row per day: the last commit recorded that
 day in `progress/ULES01213/history.csv`, which has every measured commit. The
