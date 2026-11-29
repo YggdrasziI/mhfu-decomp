@@ -1,0 +1,76 @@
+# splat config for the overlay game_task.ovl (ULES01213), written by tools/overlays.py --add
+#
+# Extracted from PSP_GAME/USRDIR/DATA.BIN by tools/overlays.py (notes/OVERLAYS.md).
+# Loaded as is at 0x09a5f200, program header 10 of BOOT.BIN:
+#   0x000  MWo3 header (0x40 bytes)
+#   0x040  padding (code aligned to 0x80 in memory)
+#   0x080  code
+#   0x157f14  padding (data aligned to 0x80)
+#   0x157f80  data
+#   0x1b1d00  end of the file; 0x8100 bytes of bss follow
+# The symbol files of BOOT.BIN name its functions called from here. splat reports
+# them as "Unable to determine a segment": expected, they are outside this overlay
+# and go to the undefined_*_auto files for ld. The global range below makes splat
+# name the other addresses it loads (BOOT.BIN data: D_089CC438) instead of writing
+# them as numbers, so that C units can use them by name.
+options:
+  platform: psp
+  basename: game_task
+  base_path: ../..
+  target_path: orig/ULES01213/overlays/game_task.ovl
+  compiler: GCC # splat output style only; the compiler is Metrowerks (notes/COMPILER.md)
+  ld_script_path: build/ULES01213/game_task.ld
+  asm_path: asm/ULES01213/game_task
+  src_path: src
+  build_path: build/ULES01213
+  asset_path: build/ULES01213/bin
+  cache_path: build/ULES01213/.splat_cache_game_task
+  symbol_addrs_path:
+    - config/ULES01213/symbol_addrs.boot.txt
+    - config/ULES01213/symbol_addrs.txt
+  undefined_funcs_auto_path: build/ULES01213/game_task.undefined_funcs_auto.txt
+  undefined_syms_auto_path: build/ULES01213/game_task.undefined_syms_auto.txt
+  # symbols outside this overlay: func_08890144, D_089CC438, as in BOOT.BIN; the
+  # overlay's own ones carry its name (format of the code segment below)
+  symbol_name_format: $VRAM
+  symbol_name_format_no_rom: $VRAM
+  add_set_gp_64: false
+  global_vram_start: 0x08800000
+  global_vram_end: 0x0A000000
+  section_order: [.text, .rodata, .data, .bss]
+  find_file_boundaries: false
+  migrate_rodata_to_functions: true
+  disassemble_all: true
+  disasm_unknown: true
+  use_legacy_include_asm: false
+  asm_jtbl_label_macro: jlabel
+  ld_bss_is_noload: true
+  ld_align_segment_vram_end: false
+  ld_align_section_vram_end: false
+  ld_generate_symbol_per_data_segment: true
+  create_undefined_funcs_auto: true
+  create_undefined_syms_auto: true
+  string_encoding: ASCII
+  data_string_encoding: ASCII
+  rodata_string_guesser_level: 2
+  data_string_guesser_level: 2
+
+segments:
+  - name: game_task
+    type: code
+    # func_09A5F280_<overlay>: overlays of one slot share addresses
+    symbol_name_format: $VRAM_$SEG
+    start: 0x0
+    vram: 0x09A5F200
+    bss_size: 0x8100
+    subalign: null
+    align: 4
+    subsegments:
+      - { start: 0x000, type: bin, name: game_task_header, linker_section_order: .text }
+      - [0x040, pad, pad_09A5F240]
+      - [0x080, asm, text_09A5F280]
+      - [0x157f14, pad, pad_09BB7114]
+      - [0x157f80, data, data_09BB7180]
+      - { start: 0x1b1d00, type: bss, vram: 0x09C10F00, name: bss_09C10F00 }
+
+  - [0x1b1d00]

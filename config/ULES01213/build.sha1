@@ -5,3 +5,5 @@ b34963ba9631a2beb2169d42715d8b3c4b55a842  build/ULES01213/overlays/option_task.o
 250787f4c338f2465b296e221d3c0f7019fa1643  build/ULES01213/overlays/gallery_task.ovl
 681e7e0c56038cf93dbb468d3a8e074c14468ef1  build/ULES01213/overlays/demo_task.ovl
 589215695434197057a1452b3eb70af37e0a03b7  build/ULES01213/overlays/demo_sub.ovl
+99fcb5d4b1c0240734048a6872e9fa99df351bd6  build/ULES01213/overlays/game_sub.ovl
+82d77cff6c179f32fff6915da6be180242d83a0a  build/ULES01213/overlays/game_task.ovl
