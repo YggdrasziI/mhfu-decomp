@@ -112,16 +112,18 @@ def drop_functions() -> dict[str, list[str]]:
 dropping = set()  # sources of [compiler.drop_functions] that a compile used
 
 
-def cc_variables(source: str) -> dict | None:
+def cc_variables(source: str, module: project.Module) -> dict | None:
     """ninja variables of one compile: the flags of the source's directories, if any
-    (the most specific directory last, so that its flags win), and the functions that
-    compile.py removes from its object."""
+    (the most specific directory last, so that its flags win), the functions that
+    compile.py removes from its object and the module's alignment of .text."""
     extra = [ninja_syntax.escape(flags) for d, flags in dir_flags() if source.startswith(d + "/")]
     variables = {"cc_flags": " ".join(["$cc_flags"] + extra)} if extra else {}
     dropped = drop_functions().get(source, [])
     if dropped:
         dropping.add(source)
         variables["cc_wrap"] = "".join(f"--drop-function {ninja_syntax.escape(f)} " for f in dropped)
+    if module.text_align:
+        variables["cc_wrap"] = variables.get("cc_wrap", "") + f"--text-align {module.text_align} "
     return variables or None
 
 
@@ -304,7 +306,7 @@ def main() -> None:
             elif src.endswith((".c", ".cpp")):
                 source = src[len(posix(build_dir)) + 1:]
                 n.build(obj, "cc", source, implicit=cc_deps + [posix(binutils_stamp)],
-                        variables=cc_variables(source))
+                        variables=cc_variables(source, module))
                 unit = Path(source).with_suffix("").relative_to("src").as_posix()
                 target_asm = write_target_asm(module.name, unit)
                 # A C unit holds matched functions only, so it is always linked from source
@@ -336,7 +338,7 @@ def main() -> None:
                 continue  # another module's, or no piece starts there yet
             obj = posix(build_dir / source) + ".o"
             n.build(obj, "cc", source, implicit=cc_deps + [posix(binutils_stamp)],
-                    variables=cc_variables(source))
+                    variables=cc_variables(source, module))
             unit = Path(source).with_suffix("").relative_to("src").as_posix()
             units = [u for u in units if u.get("target_path") != target_obj]
             units.append({"name": unit, "base_path": obj, "target_path": target_obj,

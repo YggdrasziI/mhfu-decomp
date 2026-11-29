@@ -94,6 +94,14 @@ carry its name (`symbol_name_format: $VRAM_$SEG`: `func_09A5F280_movie_task`):
 overlays of one slot share addresses, and the tools key functions by name. The rebuilt file is checked
 by `config/<version>/build.sha1`.
 
+Every function of the overlays starts on an 8-byte boundary (the 23 functions of
+cont_task, option_task, gallery_task and demo_task, against 24 of the 192 BOOT.BIN
+functions still in assembly), with a zero word before it when the previous one ends
+on 4. mwccpsp has no option for it and writes 4-aligned `.text` sections, so it is
+taken as a setting of the original overlay link: `text_align = 8` in the module's
+block of decomp.toml makes `tools/psp/compile.py --text-align 8` align the `.text`
+sections of its C objects (option_task rebuilds byte for byte with 10 units in C).
+
 Sources of an overlay go to `src/overlays/<name>/`: the progress card gives each
 overlay a row of its own (`[progress]` of decomp.toml), out of the BOOT.BIN
 regions. The data outside the overlay that its C units use (BOOT.BIN globals, the
