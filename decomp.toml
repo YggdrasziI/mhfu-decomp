@@ -26,6 +26,26 @@ file = "overlays/movie_task.ovl"
 splat = "splat.movie_task.yaml"
 relocatable = false
 
+[modules.cont_task]
+file = "overlays/cont_task.ovl"
+splat = "splat.cont_task.yaml"
+relocatable = false
+
+[modules.option_task]
+file = "overlays/option_task.ovl"
+splat = "splat.option_task.yaml"
+relocatable = false
+
+[modules.gallery_task]
+file = "overlays/gallery_task.ovl"
+splat = "splat.gallery_task.yaml"
+relocatable = false
+
+[modules.demo_task]
+file = "overlays/demo_task.ovl"
+splat = "splat.demo_task.yaml"
+relocatable = false
+
 # Compiler of the C/C++ units (tools/configure.py, tools/psp/batch_units.py):
 # mwccpsp 3.0.1, builds 147-219 give the same code on the probes, -O3 and above
 # match them (notes/COMPILER.md). Downloaded to tools/compilers/<name>/.

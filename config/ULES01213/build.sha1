@@ -1,2 +1,6 @@
 439f0a3454c14225dcbaa457d3102f5be65f1690  build/ULES01213/BOOT.BIN
 886f39d74bea027f51f2f3c621a0e470eaf4c04a  build/ULES01213/overlays/movie_task.ovl
+8be77a7e880da4fd7c4f433c86bbae1a28892020  build/ULES01213/overlays/cont_task.ovl
+b34963ba9631a2beb2169d42715d8b3c4b55a842  build/ULES01213/overlays/option_task.ovl
+250787f4c338f2465b296e221d3c0f7019fa1643  build/ULES01213/overlays/gallery_task.ovl
+681e7e0c56038cf93dbb468d3a8e074c14468ef1  build/ULES01213/overlays/demo_task.ovl
