@@ -114,6 +114,15 @@ source_module = '^src/overlays/(\w+)/'
 default_module = "boot"
 apart = '\w+_(?:task|sub)|em\d+|stage\d+'
 module_title = "Overlays"
+# The headline rows, badges and history count BOOT.BIN only; the overlays have
+# their own rows, under a first one against the code of all 298 overlays
+headline = "boot"
+apart_total_label = "All 298 overlays"
+
+[progress.apart_total]
+# bytes of code of the 298 overlays (MWo3 text size less the padding before the
+# code, tools/overlays.py; approximate: it includes the words between functions)
+ULES01213 = 4695852
 
 [traces]
 allow = ["decompile this for me"]
