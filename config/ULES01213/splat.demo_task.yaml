@@ -68,21 +68,25 @@ segments:
     subsegments:
       - { start: 0x000, type: bin, name: demo_task_header, linker_section_order: .text }
       - [0x040, pad, pad_09A5F240]
-      - [0x080, asm, text_09A5F280]
-      - [0x220, asm, text_09A5F420]
-      - [0x470, asm, text_09A5F670]
-      - [0x660, asm, text_09A5F860]
-      - [0x910, asm, text_09A5FB10]
-      - [0xB88, asm, text_09A5FD88]
-      - [0xE58, asm, text_09A60058]
-      - [0x1058, asm, text_09A60258]
-      - [0x1378, asm, text_09A60578]
-      - [0x1390, asm, text_09A60590]
+      - [0x080, cpp, overlays/demo_task/unit_09A5F280]
+      - [0x220, cpp, overlays/demo_task/unit_09A5F420]
+      - [0x470, c, overlays/demo_task/unit_09A5F670]
+      - [0x660, c, overlays/demo_task/unit_09A5F860]
+      - [0x910, c, overlays/demo_task/unit_09A5FB10]
+      - [0xB88, c, overlays/demo_task/unit_09A5FD88]
+      - [0xE58, c, overlays/demo_task/unit_09A60058]
+      - [0x1058, cpp, overlays/demo_task/unit_09A60258]
+      - [0x1378, c, overlays/demo_task/unit_09A60578]
+      - [0x1390, cpp, overlays/demo_task/unit_09A60590]
       - [0x17F0, asm, text_09A609F0]
-      - [0x21D0, asm, text_09A613D0]
-      - [0x2330, asm, text_09A61530]
+      - [0x21D0, c, overlays/demo_task/unit_09A613D0]
+      - [0x2330, c, overlays/demo_task/unit_09A61530]
       - [0x2964, pad, pad_09A61B64]
       - [0x2980, data, data_09A61B80]
+      - { start: 0x2B00, type: .rodata, name: overlays/demo_task/unit_09A5F420, linker_section_order: .data }  # jump tables
+      - { start: 0x2B20, type: .rodata, name: overlays/demo_task/unit_09A60590, linker_section_order: .data }
+      - { start: 0x2B48, type: .rodata, name: overlays/demo_task/unit_09A61530, linker_section_order: .data }
+      - [0x2B98, data, data_09A61D98]
       - { start: 0x2c00, type: bss, vram: 0x09A61E00, name: bss_09A61E00 }
 
   - [0x2c00]

@@ -1,0 +1,93 @@
+/* unit_09A5F670: 0x09A5F670-0x09A5F860, overlay demo_task.ovl (ULES01213)
+ * Bounds (hypothesis): one function, func_09A5F670_demo_task.
+ */
+
+/* func_09A5F670_demo_task: a state machine on a task object (state at +0x1C)
+ * that ends by setting the next step at +0x4, a pointer to member function
+ * tested by __ptmf_test.
+ */
+
+typedef int s32;
+typedef unsigned int u32;
+typedef signed char s8;
+typedef unsigned char u8;
+typedef float f32;
+typedef struct { f32 a, b; } F2;
+typedef struct { f32 a, b, c; } F3;
+
+extern F2 D_09A61BB0_demo_task;
+extern f32 D_09A61BB8_demo_task;
+extern char *D_089CBBEC;
+extern char *D_089CC01C;
+extern char *D_089CC434;
+extern char *D_089CC438;
+extern char *D_08A631A8;
+extern s32 D_09A0B540;
+extern char *D_09A44C60;
+extern s32 __ptmf_test(f32 *);
+extern int func_08890E08(char *, s32);
+extern void func_08825DA8(char *);
+extern int func_08832548(char *, s32);
+extern void func_0884D790(char *, s32, s32);
+extern void func_088B97A0(char *);
+extern s32 func_08898694(s32, s32, s32);
+extern void func_088BA760(char *, s32, s32);
+extern s32 func_088BE550(char *);
+extern void func_088BA860(char *);
+extern void func_08898748(s32, s32);
+extern void func_088572E8(char *);
+
+void func_09A5F670_demo_task(char *arg0) {
+    char *p = D_089CBBEC;
+    s32 r;
+
+    *(u8 *)(p + 0x534) = 9;
+    func_08890E08(D_08A631A8, 0);
+    func_08825DA8(p);
+    func_08832548(D_089CBBEC, 9);
+    switch (*(s32 *)(arg0 + 0x1C)) {
+    case 0: {
+        char *q = D_089CC01C;
+        if (*(s32 *)(q + 0x1C) == 0) {
+            *(s32 *)(q + 0x1C) = *(s32 *)(q + 0x30);
+        }
+        func_0884D790(D_089CC01C, 1, 0);
+        func_088B97A0(D_089CC434);
+        func_088BA760(D_09A44C60, 0, func_08898694(D_09A0B540, 0x18, 0x16A100));
+        *(s32 *)(arg0 + 0x1C) = *(s32 *)(arg0 + 0x1C) + 1;
+    }
+    case 1:
+        r = func_088BE550(D_09A44C60);
+        if ((u32)(r - 1) < 2) {
+            func_088BA860(D_09A44C60);
+            func_08898748(D_09A0B540, 0x18);
+            func_0884D790(D_089CC01C, 0x10, 1);
+            *(s32 *)(arg0 + 0x1C) = *(s32 *)(arg0 + 0x1C) + 1;
+            if (r == 1) {
+                func_088572E8(D_089CC438);
+            }
+        }
+        break;
+    case 2: {
+        s32 x = *(s32 *)(D_089CC01C + 0x1C);
+        s32 busy;
+        if (x == 0 || x == 3) {
+            busy = 0;
+        } else {
+            busy = 1;
+        }
+        if (busy == 0) {
+            F3 sp14;
+
+            *(s32 *)(arg0 + 0x1C) = 0;
+            sp14.a = D_09A61BB0_demo_task.a;
+            sp14.b = D_09A61BB0_demo_task.b;
+            sp14.c = D_09A61BB8_demo_task;
+            if (__ptmf_test((f32 *)&sp14) != 0) {
+                *(F3 *)(arg0 + 0x4) = sp14;
+            }
+        }
+        break;
+    }
+    }
+}
