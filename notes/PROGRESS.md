@@ -81,6 +81,7 @@ Commits before `15e9c9d` (first units, from `unit_088A6024` on) were not measure
 | 2026-11-28 | `6d435ff` | 943400 / 1089072 bytes (86.62 %) | 3201 / 3581 | 2519 | VFPU 0x088949EC-0x088CBD20 (20 of 20 functions) |
 | 2026-11-28 | `d8d5633` | 950440 / 1089072 bytes (87.27 %) | 3205 / 3581 | 2523 | Retry: func_08838B08, func_08886E50, func_088CAF54, func_088D168C |
 | 2026-11-28 | `bb249a2` | 954632 / 1089072 bytes (87.66 %) | 3209 / 3581 | 2527 | Retry of the NonMatching units (4 matched, 4 improved) |
+| 2026-11-29 | `5ce08ed` | 955592 / 1090032 bytes (87.67 %) | 3212 / 3584 | 2528 | First overlay in C: movie_task.ovl (3 functions); totals now count the built overlays |
 
 From 2026-11-12 (`f84b2f1`) on, one row per day: the last commit recorded that
 day in `progress/ULES01213/history.csv`, which has every measured commit. Rows
