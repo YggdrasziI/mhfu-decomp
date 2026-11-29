@@ -69,6 +69,15 @@ segments:
       - { start: 0x000, type: bin, name: option_task_header, linker_section_order: .text }
       - [0x040, pad, pad_09A5F240]
       - [0x080, asm, text_09A5F280]
+      - [0x960, asm, text_09A5FB60]
+      - [0xB10, asm, text_09A5FD10]
+      - [0xB90, asm, text_09A5FD90]
+      - [0xC00, asm, text_09A5FE00]
+      - [0xFD8, asm, text_09A601D8]
+      - [0x1108, asm, text_09A60308]
+      - [0x1248, asm, text_09A60448]
+      - [0x12A0, asm, text_09A604A0]
+      - [0x12F0, asm, text_09A604F0]
       - [0x19d0, pad, pad_09A60BD0]
       - [0x1a00, data, data_09A60C00]
       - { start: 0x1b80, type: bss, vram: 0x09A60D80, name: bss_09A60D80 }
