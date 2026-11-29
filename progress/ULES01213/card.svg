@@ -8,7 +8,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 </style>
 <rect class="bg" x="0.5" y="0.5" width="759" height="617" rx="6"/>
 <text class="t b" x="16" y="34">Monster Hunter Freedom Unite (ULES01213)</text>
-<text class="m" x="744" y="34" text-anchor="end">commit e4674af</text>
+<text class="m" x="744" y="34" text-anchor="end">commit d83bfa6</text>
 <text class="t" x="16" y="60">Code</text>
 <rect class="track" x="186" y="49" width="300" height="12" rx="3"/>
 <rect class="fuzzy" x="186" y="49" width="273.2" height="12" rx="2"/>
@@ -64,11 +64,11 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <text class="t b" x="16" y="336">Overlays</text>
 <text class="t" x="16" y="362">All 298 overlays</text>
 <rect class="track" x="186" y="351" width="300" height="12" rx="3"/>
-<rect class="fuzzy" x="186" y="351" width="2.3" height="12" rx="2"/>
-<rect class="perfect" x="186" y="351" width="2.1" height="12" rx="2"/>
-<rect class="linked" x="186" y="351" width="2.1" height="12" rx="2"/>
-<text class="t" x="674" y="362" text-anchor="end">32,800 / 4,695,852 bytes</text>
-<text class="m" x="744" y="362" text-anchor="end">0.70 %</text>
+<rect class="fuzzy" x="186" y="351" width="2.6" height="12" rx="2"/>
+<rect class="perfect" x="186" y="351" width="2.4" height="12" rx="2"/>
+<rect class="linked" x="186" y="351" width="2.4" height="12" rx="2"/>
+<text class="t" x="674" y="362" text-anchor="end">37,072 / 4,695,852 bytes</text>
+<text class="m" x="744" y="362" text-anchor="end">0.79 %</text>
 <text class="t" x="16" y="388">cont_task</text>
 <rect class="track" x="186" y="377" width="300" height="12" rx="3"/>
 <rect class="fuzzy" x="186" y="377" width="300.0" height="12" rx="2"/>
@@ -99,11 +99,11 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <text class="m" x="744" y="466" text-anchor="end">100.00 %</text>
 <text class="t" x="16" y="492">game_sub</text>
 <rect class="track" x="186" y="481" width="300" height="12" rx="3"/>
-<rect class="fuzzy" x="186" y="481" width="1.0" height="12" rx="2"/>
-<rect class="perfect" x="186" y="481" width="1.0" height="12" rx="2"/>
-<rect class="linked" x="186" y="481" width="1.0" height="12" rx="2"/>
-<text class="t" x="674" y="492" text-anchor="end">816 / 743,084 bytes</text>
-<text class="m" x="744" y="492" text-anchor="end">0.11 %</text>
+<rect class="fuzzy" x="186" y="481" width="2.1" height="12" rx="2"/>
+<rect class="perfect" x="186" y="481" width="2.1" height="12" rx="2"/>
+<rect class="linked" x="186" y="481" width="2.1" height="12" rx="2"/>
+<text class="t" x="674" y="492" text-anchor="end">5,088 / 743,084 bytes</text>
+<text class="m" x="744" y="492" text-anchor="end">0.68 %</text>
 <text class="t" x="16" y="518">game_task</text>
 <rect class="track" x="186" y="507" width="300" height="12" rx="3"/>
 <rect class="fuzzy" x="186" y="507" width="1.0" height="12" rx="2"/>
