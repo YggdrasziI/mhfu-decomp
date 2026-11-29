@@ -3708,11 +3708,42 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   func_08833290 99.95 %, func_088A2498 99.92 %, func_08825148 99.70 %,
   func_0882E86C 99.66 % (last of eight inlined blocks coloured
   differently), func_0886AA28 99.12 %, func_0882CC9C 97.46 %.
+- Overlays batch (2026-11-29, 33 functions of cont_task, option_task,
+  gallery_task and demo_task, 32 matched). The task state machines have the
+  shape of func_09A5F380_movie_task: copying that file matched several on the
+  first try. Busy test `s == 0 || s == 3` written as `beql`/`bnel` and
+  `andi 0xFF` in a slot: a `static inline` helper returning `u8` (`bool` in
+  C++), `if (s == 0 || s == 3) return 0; return 1;`, tested as `if (!busy())`
+  (`busy() == 0` adds an `andi`; func_09A5FB10_demo_task, func_09A60258_demo_task,
+  func_09A5F860_demo_task). Pointer to member copied after `__ptmf_test` in a
+  C++ unit (three loads then three stores, $f2/$f1/$f0): copy it through a real
+  C++ pointer-to-member type or `struct { f32 v[3]; }`; three named floats
+  interleave the loads and stores (func_09A5F280_demo_task,
+  func_09A5F420_demo_task). `addu` with base and index swapped on
+  `arg0[0x22 + arg0[0x21]]`: index a typed pointer, `((s8 *)(arg0 + 0x22))[idx]`
+  (func_09A601B8_gallery_task, func_09A604C0_gallery_task); the same for a bit
+  array, `((u32 *)(G + K))[i >> 5]` (func_09A60478_gallery_task), and for a byte
+  at `G + K + idx`, `p = G + K; p += idx;` (func_09A5FB60_option_task). Bit
+  test `sltu; xori 1` with the `and` operands swapped: the loaded word in its
+  own local, `((w & m) != 0) ^ 1` (func_09A60438_gallery_task). A loop with no
+  guard jump before its body: `i = 1; do { ... } while (i < 7);`, and a global
+  table given its own pointer local, assigned before the computed one
+  (func_09A60448_option_task, func_09A604A0_option_task). A constant reloaded
+  in every branch of a compare chain then masked at the call: an `s32` local
+  assigned in each branch (func_09A5F280_option_task). Registers of one block
+  of a large function coloured a0/a1 where the original uses v0/v1: move the
+  block into a `static inline` helper taking the values it uses
+  (func_09A61530_demo_task). A halfword copy loop in mid-function: an
+  initialised local `s16` struct array declared in a nested block at that
+  point (func_09A5FE00_option_task, speed setting). Still NonMatching:
+  func_09A609F0_demo_task 99.58 % (last inlined submit coloured differently,
+  as func_0882E86C).
 
 ## Open symptoms
 
 - One inlined copy of a helper coloured differently from its identical
-  copies (the last `submitL` of func_0882E86C, 99.66 %); func_088F4518
+  copies (the last `submitL` of func_0882E86C, 99.66 %; the last submit of
+  func_09A609F0_demo_task, 99.58 %, the list cursor in t0); func_088F4518
   shows the compiler does it, no source lever found.
 - `$ra` saved at 0x0 (or under the other saved registers) and a call block
   after `jr $ra` reached by `j`: not mwccpsp code, leave it in assembly
