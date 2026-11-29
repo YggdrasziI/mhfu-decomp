@@ -74,8 +74,9 @@ YAML = """\
 {layout}
 # The symbol files of BOOT.BIN name its functions called from here. splat reports
 # them as "Unable to determine a segment": expected, they are outside this overlay
-# and go to the undefined_*_auto files for ld. Data outside the overlay used by its
-# C units: config/{version}/symbol_addrs.{name}.txt (add it to the list below).
+# and go to the undefined_*_auto files for ld. The global range below makes splat
+# name the other addresses it loads (BOOT.BIN data: D_089CC438) instead of writing
+# them as numbers, so that C units can use them by name.
 options:
   platform: psp
   basename: {name}
@@ -93,11 +94,13 @@ options:
     - config/{version}/symbol_addrs.txt
   undefined_funcs_auto_path: build/{version}/{name}.undefined_funcs_auto.txt
   undefined_syms_auto_path: build/{version}/{name}.undefined_syms_auto.txt
-  # own symbols: func_09A5F280_<overlay> (overlays share addresses); the BOOT.BIN
-  # symbols outside any segment keep their names: func_08890144, as in BOOT.BIN
-  symbol_name_format: $VRAM_$SEG
+  # symbols outside this overlay: func_08890144, D_089CC438, as in BOOT.BIN; the
+  # overlay's own ones carry its name (format of the code segment below)
+  symbol_name_format: $VRAM
   symbol_name_format_no_rom: $VRAM
   add_set_gp_64: false
+  global_vram_start: 0x08800000
+  global_vram_end: 0x0A000000
   section_order: [.text, .rodata, .data, .bss]
   find_file_boundaries: false
   migrate_rodata_to_functions: true
@@ -119,6 +122,8 @@ options:
 segments:
   - name: {name}
     type: code
+    # func_09A5F280_<overlay>: overlays of one slot share addresses
+    symbol_name_format: $VRAM_$SEG
     start: 0x0
     vram: 0x{address:08X}
     bss_size: {bss:#x}
