@@ -28,6 +28,7 @@ options:
   symbol_addrs_path:
     - config/ULES01213/symbol_addrs.boot.txt
     - config/ULES01213/symbol_addrs.txt
+    - config/ULES01213/symbol_addrs.demo_sub.txt
   undefined_funcs_auto_path: build/ULES01213/demo_sub.undefined_funcs_auto.txt
   undefined_syms_auto_path: build/ULES01213/demo_sub.undefined_syms_auto.txt
   # symbols outside this overlay: func_08890144, D_089CC438, as in BOOT.BIN; the
@@ -68,9 +69,32 @@ segments:
     subsegments:
       - { start: 0x000, type: bin, name: demo_sub_header, linker_section_order: .text }
       - [0x040, pad, pad_09C19040]
-      - [0x080, asm, text_09C19080]
+      - [0x080, c, overlays/demo_sub/unit_09C19080]
+      - [0xA0, c, overlays/demo_sub/unit_09C190A0]
+      - [0xF0, cpp, overlays/demo_sub/unit_09C190F0]
+      - [0x228, c, overlays/demo_sub/unit_09C19228]
+      - [0x270, c, overlays/demo_sub/unit_09C19270]
+      - [0x348, c, overlays/demo_sub/unit_09C19348]
+      - [0x440, asm, text_09C19440]
+      - [0x838, c, overlays/demo_sub/unit_09C19838]
+      - [0xB10, c, overlays/demo_sub/unit_09C19B10]
+      - [0x1130, cpp, overlays/demo_sub/unit_09C1A130]
+      - [0x1248, c, overlays/demo_sub/unit_09C1A248]
+      - [0x12D0, c, overlays/demo_sub/unit_09C1A2D0]
+      - [0x1308, c, overlays/demo_sub/unit_09C1A308]
+      - [0x1358, c, overlays/demo_sub/unit_09C1A358]
+      - [0x1380, cpp, overlays/demo_sub/unit_09C1A380]
+      - [0x1510, cpp, overlays/demo_sub/unit_09C1A510]
+      - [0x1550, c, overlays/demo_sub/unit_09C1A550]
+      - [0x16B8, c, overlays/demo_sub/unit_09C1A6B8]
+      - [0x1958, c, overlays/demo_sub/unit_09C1A958]
+      - [0x1AB0, c, overlays/demo_sub/unit_09C1AAB0]
+      - [0x1D28, c, overlays/demo_sub/unit_09C1AD28]
+      - [0x1DC0, c, overlays/demo_sub/unit_09C1ADC0]
       - [0x1e10, pad, pad_09C1AE10]
       - [0x1e80, data, data_09C1AE80]
+      - { start: 0x2600, type: .rodata, name: overlays/demo_sub/unit_09C1A380, linker_section_order: .data }  # jump table
+      - [0x2620, data, data_09C1B620]
       - { start: 0x2700, type: bss, vram: 0x09C1B700, name: bss_09C1B700 }
 
   - [0x2700]

@@ -1,0 +1,6 @@
+// demo_sub.ovl only (overlays of one slot share addresses). Thread entries that
+// splat sees only as addresses loaded by func_09C1AAB0_demo_sub (the entry
+// argument of sceKernelCreateThread): each starts with a prologue after the
+// previous function's return.
+func_09C1A6B8_demo_sub = 0x09C1A6B8; // type:func
+func_09C1A958_demo_sub = 0x09C1A958; // type:func

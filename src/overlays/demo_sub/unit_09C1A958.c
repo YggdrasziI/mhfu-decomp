@@ -1,0 +1,77 @@
+/* unit_09C1A958: 0x09C1A958-0x09C1AAB0, overlay demo_sub.ovl (ULES01213)
+ * Bounds (hypothesis): one function, func_09C1A958_demo_sub.
+ */
+
+/* Thread entry (an infinite loop, no return) started by func_09C1AAB0_demo_sub:
+ * decodes the audio access units. The three threads (func_09C1A550_demo_sub,
+ * func_09C1A6B8_demo_sub, func_09C1A958_demo_sub) share a context passed by
+ * pointer in the thread arguments; its fields are raw offsets.
+ */
+
+typedef int s32;
+typedef unsigned int u32;
+typedef unsigned char u8;
+
+extern s32 D_08A62C4C;
+extern char *D_08A62C40;
+
+extern int sceKernelWaitEventFlag(s32, s32, s32, s32, s32);
+extern s32 sceKernelPollEventFlag(s32, s32, s32, s32);
+extern s32 sceKernelSetEventFlag(s32, u32);
+extern int sceKernelClearEventFlag(s32, s32);
+extern s32 sceKernelExitThread(s32);
+extern s32 sceKernelDelayThread(u32);
+extern s32 sceMpegRingbufferAvailableSize(char *);
+extern s32 sceMpegRingbufferPut(char *, s32, s32);
+extern s32 sceMpegGetAvcAu(char *, s32, char *, s32);
+extern s32 sceMpegAvcDecode(char *, char *, s32, s32 *, s32 *);
+extern s32 sceMpegAvcDecodeStop(char *, s32, s32 *, s32 *);
+extern s32 sceMpegGetAtracAu(char *, s32, char *, s32);
+extern s32 sceMpegAtracDecode(char *, char *, s32, s32);
+extern int sceDisplaySetFrameBuf(s32, s32, s32, s32);
+extern void func_08897AE0(s32, s32, s32, s32);
+
+#define EVF(s) (*(s32 *)((s) + 0x830))
+#define NOT_MATCH 0x800201AF
+
+void func_09C1A958_demo_sub(s32 args, char **argp) {
+    char *s;
+    s32 out;
+    u8 buf;
+    s32 first;
+    s32 r;
+    s32 v;
+
+    s = *argp;
+    buf = 0;
+    first = 1;
+    sceKernelWaitEventFlag(EVF(s), 2, 0, 0, 0);
+    while (1) {
+        if (sceKernelPollEventFlag(EVF(s), 8, 0, 0) != NOT_MATCH) {
+            sceKernelSetEventFlag(EVF(s), 0x20);
+            sceKernelExitThread(0);
+        }
+        r = sceMpegGetAtracAu(s + 0x83C, *(s32 *)(s + 0x8EC), s + 0x938, 0);
+        if (r == 0) {
+            out = *(s32 *)(s + 0x8E0) + (buf << 13);
+            sceMpegAtracDecode(s + 0x83C, s + 0x938, out, first);
+            v = *(s32 *)(s + 0x93C);
+            if (v != -1) {
+                *(s32 *)(s + 0x838) = v;
+            } else {
+                *(s32 *)(s + 0x838) += 0x1054;
+            }
+            if (first == 0) {
+                func_08897AE0(0, *(s32 *)(s + 0x984), *(s32 *)(s + 0x984), out);
+                buf ^= 1;
+            }
+            first = 0;
+        } else if (r == 0x80618001) {
+            sceKernelDelayThread(10000);
+            if (sceKernelPollEventFlag(EVF(s), 4, 0, 0) != NOT_MATCH) {
+                sceKernelSetEventFlag(EVF(s), 0x20);
+                sceKernelExitThread(0);
+            }
+        }
+    }
+}

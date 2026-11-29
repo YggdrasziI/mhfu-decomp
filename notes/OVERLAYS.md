@@ -93,6 +93,11 @@ $VRAM` names the others `func_08890144` as in BOOT.BIN). The overlay's own symbo
 carry its name (`symbol_name_format: $VRAM_$SEG`: `func_09A5F280_movie_task`):
 overlays of one slot share addresses, and the tools key functions by name. The rebuilt file is checked
 by `config/<version>/build.sha1`.
+Functions splat cannot see (reached only through a pointer, such as the thread
+entries of demo_sub passed to `sceKernelCreateThread`) are named in a symbol file
+of that overlay alone, `config/<version>/symbol_addrs.<name>.txt`, listed in its
+yaml: overlays of one slot share addresses, so these names cannot go to
+`symbol_addrs.txt`.
 
 Every function of the overlays starts on an 8-byte boundary (the 23 functions of
 cont_task, option_task, gallery_task and demo_task, against 24 of the 192 BOOT.BIN
@@ -125,7 +130,7 @@ built for the version.
 | `option_task.ovl` | 2026-11-29 | 10 functions, all in C (`src/overlays/option_task/`, 100 %) | OK |
 | `gallery_task.ovl` | 2026-11-29 | 8 functions, all in C (`src/overlays/gallery_task/`, 100 %) | OK |
 | `demo_task.ovl` | 2026-11-29 | 13 functions: 12 in C (`src/overlays/demo_task/`, 100 %), func_09A609F0_demo_task NonMatching (99.58 %, in assembly) | OK |
-| `demo_sub.ovl` | 2026-11-29 | 20 functions (0x09C19080-0x09C1AE10), in assembly. The `*_task` overlays built so far call it: their calls into 0x09C19000-0x09C1AE10 (func_09C19440, func_09C1A248...) land on prologues of demo_sub, not of game_sub (same load address, 27 of 1908 code words in common) | OK |
+| `demo_sub.ovl` | 2026-11-29 | 22 functions (0x09C19080-0x09C1AE10): 21 in C (`src/overlays/demo_sub/`, one unit each, 100 %), func_09C19440_demo_sub NonMatching (97.91 %, in assembly). The `*_task` overlays built so far call it: their calls into 0x09C19000-0x09C1AE10 (func_09C19440, func_09C1A248...) land on prologues of demo_sub, not of game_sub (same load address, 27 of 1908 code words in common); BOOT.BIN's calls to func_09C19080 (`func_09C19080(D_09CFB798, 1)`, an address of game_sub's data) are for game_sub | OK |
 
 Layout of `movie_task.ovl` (file offsets): header 0x000, padding 0x040, code 0x080
 (0x09A5F280-0x09A5F640: func_09A5F280, func_09A5F380, func_09A5F580), padding

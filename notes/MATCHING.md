@@ -3738,6 +3738,35 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   point (func_09A5FE00_option_task, speed setting). Still NonMatching:
   func_09A609F0_demo_task 99.58 % (last inlined submit coloured differently,
   as func_0882E86C).
+- demo_sub batch (2026-11-29, 22 functions of demo_sub.ovl, 21 matched, most
+  on the first draft). Two `beql sX, zero` tests of one pointer in a row: the
+  same `if (p != 0)` nested twice, the shape of an inlined destructor body in its
+  deleting wrapper (`if (p) { if (p) G = 0; if (flag > 0) delete(p); } return
+  p;`, func_09C190A0_demo_sub, func_09C1ADC0_demo_sub). A field copied (`lw X;
+  sw Y`) then passed to a call, ours loading X twice: pass the destination
+  field `*(p + Y)`, the stored register is forwarded (func_09C1AAB0_demo_sub).
+  A wait state `bnezl v0` to the shared return with `v0` in the slot: the
+  positive form `if (f() == 0) { state++; } break;` (func_09C1A130_demo_sub);
+  in a switch whose other values return the shared value, no `default:`
+  (func_09C190F0_demo_sub). A separate `addu v0, zero, zero; b end` block
+  after an if/else arm: let the if/else fall into the one `return 0;` of the
+  enclosing block, no `return 0` inside nor `else return 0`
+  (func_09C19270_demo_sub, func_09C19348_demo_sub). `y << 16` stepped in a
+  saved register by `lui K; addu`: its own local `yy`, stepped by `K << 16`
+  next to `y` (func_09C19B10_demo_sub); prologue saves after the first table
+  load: `const` on that table only (same function). A derived value loaded
+  too late among a run of stores: assign it just before the store it must
+  precede (func_09C19838_demo_sub). Thread loops: a call retried through a
+  block placed after the outer `while (1)`'s back branch: `get:` label before
+  the call, `if (r != 0) goto retry;`, the `retry:` block after the loop's
+  closing brace ending in `goto get;` (func_09C1A6B8_demo_sub, speed setting);
+  `bnezl flag, top` with `flag = 0` in the slot: `if (flag == 0) { ... } flag =
+  0;` at the end of the body (func_09C1A958_demo_sub). Jump table built in a1
+  where ours uses a0: a callee in the switch reads a0 without visible set-up,
+  give it the parameter (func_09C1A380_demo_sub). Thread entries reached only
+  through `sceKernelCreateThread` are not seen as functions by splat: they are
+  named in `config/ULES01213/symbol_addrs.demo_sub.txt`. Still NonMatching:
+  func_09C19440_demo_sub 97.91 % (open symptom below).
 
 ## Open symptoms
 
@@ -3745,6 +3774,14 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   copies (the last `submitL` of func_0882E86C, 99.66 %; the last submit of
   func_09A609F0_demo_task, 99.58 %, the list cursor in t0); func_088F4518
   shows the compiler does it, no source lever found.
+  func_09C19440_demo_sub (97.91 %) has it on both of its submits. Seen in
+  the original code (reading, not proven): the cursor goes to t0 in the
+  `blez` slot only on submits with no saved register live across them (both
+  of func_09C19440_demo_sub, the last of func_09A609F0_demo_task and of
+  func_0882E86C); the matched submits all have one. `skip = pkt->nVtx;` for
+  `skip = src[-2];` gives the original colouring of the whole block but merges
+  the two `nVtx` loads (95.74 %): the lever is likely in the values live with
+  the cursor, not in declaration order.
 - `$ra` saved at 0x0 (or under the other saved registers) and a call block
   after `jr $ra` reached by `j`: not mwccpsp code, leave it in assembly
   (0x088972A0-0x08897E1C, notes/SPLITS.md).
