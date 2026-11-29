@@ -4,7 +4,7 @@
 
 typedef int s32;
 
-extern s32 func_09C1BFA0_game_sub(void);
+extern s32 func_09C1BFA0_game_sub(char *);
 
 void func_09C1CAF0_game_sub(char *a0)
 {
@@ -14,5 +14,5 @@ void func_09C1CAF0_game_sub(char *a0)
     *(s32 *)(a0 + 0x7C) = 0;
     *(s32 *)(a0 + 0x80) = 0;
     *(s32 *)(a0 + 0x84) = 0;
-    *(s32 *)(a0 + 0x80) = func_09C1BFA0_game_sub() - 1;
+    *(s32 *)(a0 + 0x80) = func_09C1BFA0_game_sub(a0) - 1;
 }

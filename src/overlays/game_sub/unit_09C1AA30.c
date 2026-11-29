@@ -16,7 +16,7 @@ extern s32 func_0884FE80(char *, u16);
 extern u16 *D_09CCF210_game_sub[];
 extern u8 D_09CCF238_game_sub[];
 
-s32 func_09C1AA30_game_sub(s32 a0, s32 a1)
+s32 func_09C1AA30_game_sub(char *a0, s32 a1)
 {
     u16 *p;
     s32 n;

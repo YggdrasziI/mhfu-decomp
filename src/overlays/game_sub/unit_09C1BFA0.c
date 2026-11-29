@@ -14,7 +14,7 @@ typedef signed char s8;
 
 extern char *D_089CC438;
 
-s32 func_09C1BFA0_game_sub(void)
+s32 func_09C1BFA0_game_sub(char *arg0)
 {
     s32 n;
     s32 i;

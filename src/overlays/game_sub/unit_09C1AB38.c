@@ -16,7 +16,7 @@ extern u8 func_08850044(char *, u8, s32);
 extern u8 D_09CCF110_game_sub[];
 extern u8 D_09CCF118_game_sub[];
 
-s32 func_09C1AB38_game_sub(void)
+s32 func_09C1AB38_game_sub(char *arg0)
 {
     s32 i;
     u8 *p;

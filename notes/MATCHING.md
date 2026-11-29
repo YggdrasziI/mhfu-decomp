@@ -3882,6 +3882,32 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   a constant still held there, here `a1 = 1` for both calls of
   func_09A7BA50 in func_09C222D0_game_sub (the value is what the code
   computes, its meaning is unproven).
+- game_sub large functions (2026-11-29, one unit each: func_09C19580_game_sub,
+  func_09C1CB38_game_sub, func_09C1FDF0_game_sub, func_09C20940_game_sub,
+  func_09C224C0_game_sub, all 100 %). Copies of the 0x70-byte record of
+  D_089CC438 + 0x69BEC: C++ struct assignment (C emits a word-copy loop); the
+  load order of the member-by-member copy follows how runs of same-typed
+  members are grouped in small sub-structs or arrays (`{u8 a,b,c}`,
+  `s16 f[2]`, `{s8,s8}` pairs for 2-byte loops): search the groupings with a
+  script (func_09C20940_game_sub, func_09C1FDF0_game_sub). Field addresses kept
+  in saved registers between initialising stores and a later struct copy of
+  the same record: write those stores as raw offsets (func_09C224C0_game_sub).
+  A search loop whose found path recomputes the element from the counter:
+  `do { } while (i < 13)` with a separate stepped offset for the test
+  (func_09C224C0_game_sub). Callees returning raw results with `andi 0xFF`
+  only before compares: callees return `s32`, compares `(u8)f() == K`
+  (func_09C19580_game_sub). A first guard `beqzl v0, epilogue` then tests to
+  a shared `v0 = 0`: one negated chain `if (!(a && b && c)) return 0;`
+  (func_09C19580_game_sub). A switch keeping `beq x, 1` when the default
+  shares case 1: `case 0: case 1: default:` (func_09C1CB38_game_sub). A
+  constant global hoisted out of a loop in the wrong temporary: declare only
+  that global `const` (func_09C1CB38_game_sub). An extra `seb` on a signed
+  index: an inline helper taking `s32` and narrowing with `(s8)`
+  (func_09C20940_game_sub). `n = 3; if (x == 0) n = 1;` rather than a ternary
+  when the saved registers of two locals swap (func_09C1FDF0_game_sub). Six
+  callees defined `(void)` that the original calls with a0 set
+  (func_09C1A900/1A998/1AAC0/1AB38/1BFA0_game_sub, func_0883E400) took an
+  unused parameter; their code is unchanged.
 
 ## Open symptoms
 

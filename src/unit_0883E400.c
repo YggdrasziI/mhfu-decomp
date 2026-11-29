@@ -21,7 +21,7 @@ extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E38(char *, s8);
 extern void func_08891474(char *, s32, s32, char *, ...);
 
-void func_0883E400(void) {
+void func_0883E400(s32 arg0) {
     u16 pos[6] = {0x168, 0, 0x70, 0x18, 0x194, 6};
 
     func_08890DE8(D_08A631A8, 0xE, 0xE);

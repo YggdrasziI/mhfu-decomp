@@ -13,7 +13,7 @@ extern char *D_089CC438;
 extern u16 func_08850520(char *, u8);
 extern u8 D_09CCF100_game_sub[];
 
-s32 func_09C1AAC0_game_sub(void)
+s32 func_09C1AAC0_game_sub(char *arg0)
 {
     s32 sum;
     s32 i;

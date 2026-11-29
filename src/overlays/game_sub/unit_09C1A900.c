@@ -15,7 +15,7 @@ extern char *D_089CC438;
 extern u16 *D_089B1EBC[];
 extern s32 func_0884FE80(char *, u16);
 
-s32 func_09C1A900_game_sub(void)
+s32 func_09C1A900_game_sub(char *arg0)
 {
     s32 i;
     u16 *p;
