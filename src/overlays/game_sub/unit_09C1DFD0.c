@@ -1,0 +1,84 @@
+/* unit_09C1DFD0: 0x09C1DFD0-0x09C1E210, overlay game_sub.ovl (ULES01213)
+ * Bounds (hypothesis): one function, func_09C1DFD0_game_sub.
+ */
+
+#pragma optimize_for_size off
+/* func_09C1DFD0_game_sub (overlay game_sub, ULES01213)
+ *
+ * For each of the 5 slots whose byte at D_089CC438 + 0x69942 + i is set,
+ * formats one line (format D_09B04F46, a name from D_09B05300 picked through
+ * the 0x70-byte record of the slot's s8 index at arg0 + 0xDD + i, and a string
+ * from D_089ACEEC) into a 0x80-byte buffer, then joins the n lines with the
+ * format D_09CCFFD8..D_09CD0030_game_sub for n and passes the result to
+ * func_08830850(D_089CBBEC, ...).
+ * Speed setting; the three calls written inline as the arguments of the
+ * format call (locals for them rotate the saved registers).
+ */
+
+typedef signed char s8;
+typedef unsigned char u8;
+typedef int s32;
+typedef unsigned short u16;
+
+extern char *D_089CC438;
+extern char *D_089CBBEC;
+extern s32 D_09B22D70;
+extern u16 D_09B04F46;
+extern u16 D_09B05300[];
+extern u16 D_089ACEEC[];
+extern char D_09CCFFD8_game_sub[];
+extern char D_09CCFFE0_game_sub[];
+extern char D_09CD0010_game_sub[];
+extern char D_09CD0020_game_sub[];
+extern char D_09CD0030_game_sub[];
+
+extern char *func_09A7B790(s32, u16);
+extern char *func_0885151C(char *, u16);
+extern int func_0880E8F0(char *, char *, ...);
+extern void func_08830850(char *, char *);
+
+void func_09C1DFD0_game_sub(char *arg0)
+{
+    char out[0x280];
+    char line[5][0x80];
+    s32 n;
+    s32 i;
+    char (*p)[0x80];
+    char *rec;
+    char *g;
+
+    rec = D_089CC438 + 0x696F4;
+    n = 0;
+    i = 0;
+    p = line;
+    do {
+        g = D_089CC438;
+        if (((u8 *)(g + i))[0x69942] != 0) {
+            func_0880E8F0(*p, func_09A7B790(D_09B22D70, D_09B04F46), func_09A7B790(D_09B22D70, D_09B05300[*(u8 *)(rec + *(s8 *)(arg0 + 0xDD + i) * 0x70 + 9)]), func_0885151C(g, D_089ACEEC[*(u8 *)(rec + 0x24E + i)]));
+            p++;
+            n++;
+        }
+        i++;
+    } while (i < 5);
+    if (n <= 0) return;
+    switch (n) {
+    case 1:
+        func_0880E8F0(out, D_09CCFFD8_game_sub, line[0]);
+        break;
+    case 2:
+        func_0880E8F0(out, D_09CCFFE0_game_sub, line[0], line[1]);
+        break;
+    case 3:
+        func_0880E8F0(out, D_09CD0010_game_sub, line[0], line[1], line[2]);
+        break;
+    case 4:
+        func_0880E8F0(out, D_09CD0020_game_sub, line[0], line[1], line[2], line[3]);
+        break;
+    case 5:
+        func_0880E8F0(out, D_09CD0030_game_sub, line[0], line[1], line[2], line[3], line[4]);
+        break;
+    default:
+        return;
+    }
+    func_08830850(D_089CBBEC, out);
+}

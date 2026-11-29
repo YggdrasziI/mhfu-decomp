@@ -3810,6 +3810,32 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   `blezl; slti; bnezl`: one `||` guard with the bound as `> 5`, not `>= 6`
   (func_09C1BFE8_game_sub). Two values tested as one label group: `switch (x)
   { case 6: case 7: return 0; }` (func_09C1B720_game_sub).
+- game_sub batch 3 (2026-11-29, 28 functions of 0x09C1C058-0x09C1E210 less
+  func_09C1CB38_game_sub, all matched). A counting loop with an early `return`
+  and no entry `b` to the bottom test: `i = 0; do { ... i++; } while (i < N);`
+  (the same loop without the early return matches as a `for`;
+  func_09C1DD50_game_sub, func_09C1C610_game_sub, func_09C1DE50_game_sub with a
+  stepped pointer); a `break` instead of `return v` inside such a loop gives
+  `beqzl` with the result move in the slot (func_09C1C900_game_sub). Swapped
+  `addu` operands on a sum of two byte loads that no single expression fixes:
+  two statements, `x = a; x += b;`, the original's first operand first
+  (func_09C1C900_game_sub, func_09C1C3D8_game_sub). A global loaded before
+  `idx * 0x70` and a shift scheduled after the load: read the global through
+  `*(char * volatile *)&D` into a local (func_09C1C360_game_sub; 62 % without
+  volatile). A read-modify-write of a byte with `lui` repeated before each
+  access: `(D + idx * K)[OFF] op= v;` on the `char *` global
+  (func_09C1C260_game_sub, func_09C1C2E0_game_sub). A strength-reduced offset
+  zeroed after the loop guard in speed mode: write `base + i * K` and let the
+  compiler make the induction variable (func_09C1CA40_game_sub; an explicit
+  counter helped func_09C1AEC0_game_sub instead: try both). An extra `seh` on an
+  `s32` added to an `s16` field: `f = f + n;`, not `f += n;`
+  (func_09C1C6D0_game_sub). A `u8` field tested by `beqzl` then reused with an
+  extra `andi 0xFF`: `if (r->a != 0)`, not `if (r->a)` (func_09C1D7C0_game_sub).
+  Saved registers rotated over call results: write the calls inline as the
+  arguments instead of locals (func_09C1DFD0_game_sub). A value masked twice in
+  the highest saved register: a `static inline` helper with a `u16` parameter
+  (func_09C1DBA0_game_sub). func_09C1CA40_game_sub returns `s32` (a `u8` return
+  gives 93.84 %); its caller casts the result, `(u8)f(...) == 0`.
 
 ## Open symptoms
 

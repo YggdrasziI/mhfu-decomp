@@ -1,0 +1,31 @@
+/* unit_09C1C1D8: 0x09C1C1D8-0x09C1C260, overlay game_sub.ovl (ULES01213)
+ * Bounds (hypothesis): one function, func_09C1C1D8_game_sub.
+ */
+
+/* func_09C1C1D8_game_sub: for each of the 5 records of 0x70 bytes at
+ * D_089CC438 + 0x696F4 accepted by func_09C1E2C0_game_sub, sets byte 0x15
+ * to 1 when byte 0x8 is 2, else to 0. */
+
+typedef signed char s8;
+typedef unsigned char u8;
+typedef int s32;
+
+extern char *D_089CC438;
+extern u8 func_09C1E2C0_game_sub(s32, s32);
+
+void func_09C1C1D8_game_sub(s32 a0)
+{
+    s32 i;
+    char *p;
+
+    p = D_089CC438 + 0x696F4;
+    for (i = 0; i < 5; i++, p += 0x70) {
+        if (func_09C1E2C0_game_sub(a0, i) == 1) {
+            if (*(s8 *)(p + 8) == 2) {
+                *(u8 *)(p + 0x15) = 1;
+            } else {
+                *(u8 *)(p + 0x15) = 0;
+            }
+        }
+    }
+}
