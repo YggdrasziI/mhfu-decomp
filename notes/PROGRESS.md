@@ -87,6 +87,7 @@ Commits before `15e9c9d` (first units, from `unit_088A6024` on) were not measure
 | 2026-11-29 | `b654122` | 954632 / 1089072 bytes (87.66 %) | 3209 / 3581 | 2528 | demo_sub.ovl in C (21 of 22 functions; func_09C19440_demo_sub NonMatching); BOOT.BIN unchanged, overlays apart 31236 / 4695852 bytes (0.67 %) |
 | 2026-11-29 | `e4674af` | 954632 / 1089072 bytes (87.66 %) | 3209 / 3581 | 2528 | game_sub.ovl and game_task.ovl built (assembly), compiler probe: 8 functions in C; overlays apart 32800 / 4695852 bytes (0.70 %) |
 | 2026-11-29 | `d83bfa6` | 954632 / 1089072 bytes (87.66 %) | 3209 / 3581 | 2528 | game_sub.ovl first region batch (20 functions, all matched); overlays apart 37072 / 4695852 bytes (0.79 %) |
+| 2026-11-29 | `dafd4bc` | 954632 / 1089072 bytes (87.66 %) | 3209 / 3581 | 2528 | game_sub.ovl second region batch (26 functions, all matched); overlays apart 40208 / 4695852 bytes (0.86 %) |
 
 From 2026-11-12 (`f84b2f1`) on, one row per day: the last commit recorded that
 day in `progress/ULES01213/history.csv`, which has every measured commit. The
