@@ -1,0 +1,37 @@
+/* unit_09C1AD18: 0x09C1AD18-0x09C1ADE0, overlay game_sub.ovl (ULES01213)
+ * Bounds (hypothesis): one function, func_09C1AD18_game_sub.
+ */
+
+#pragma optimize_for_size off
+/* func_09C1AD18_game_sub: gives each of 16 words at +0x8C a distinct random
+ * value 0..15 (next free one after a draw), then clears byte +0x1190 of
+ * D_089CBBEC. */
+
+typedef int s32;
+typedef unsigned char u8;
+typedef unsigned short u16;
+
+extern char *D_08A631A0;
+extern char *D_089CBBEC;
+extern u16 func_088900C4(char *, s32);
+
+void func_09C1AD18_game_sub(char *a0)
+{
+    s32 used;
+    s32 i;
+    u8 k;
+
+    used = 0;
+    for (i = 0; i < 16; i++) {
+        k = (s32)func_088900C4(D_08A631A0, 1) % 16;
+        while (used & (1 << k)) {
+            k++;
+            if (k >= 16) {
+                k = 0;
+            }
+        }
+        *(s32 *)(a0 + i * 4 + 0x8C) = k;
+        used |= 1 << k;
+    }
+    D_089CBBEC[0x1190] = 0;
+}

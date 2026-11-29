@@ -3767,6 +3767,26 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   through `sceKernelCreateThread` are not seen as functions by splat: they are
   named in `config/ULES01213/symbol_addrs.demo_sub.txt`. Still NonMatching:
   func_09C19440_demo_sub 97.91 % (open symptom below).
+- game_sub batch 1 (2026-11-29, 20 functions of 0x09C19080-0x09C1B3E8, all
+  matched). Speed setting for the id-list walks (`while (*p)` with a top guard
+  and a bottom test: func_09C1A820_game_sub, func_09C1A900_game_sub,
+  func_09C1A998_game_sub, func_09C1AA30_game_sub, func_09C1AB38_game_sub,
+  func_09C1AD18_game_sub, func_09C1AEC0_game_sub). A table read from offset 0
+  while the counter starts at K (`%lo(sym+K*4)` with a negative offset in ours):
+  a table pointer stepped beside the counter, `for (i = 6, t = T; i < 9; i++,
+  t++)` (func_09C1A998_game_sub). Two pointer/counter loops in a row: the set-up
+  inside each `for`, counter declared before the pointer; a byte argument
+  loaded before the global first argument: the callee's parameter `u8`
+  (func_09C1AB38_game_sub). In speed mode `((s32 *)(p + K))[i]` folds K into
+  the stepped pointer: keep it in the store, `*(s32 *)(p + K + i * 4)`
+  (func_09C1AD18_game_sub). A compare computed into v0 then `bnezl` to the tail
+  call, `v0 = 1` on the fall-through: C++ `bool` return, `if (x >= N) return
+  true; return f();` (func_09C19080_game_sub, a 15-case switch). A loop with
+  `for` and a guard `b`: `do { } while (i < 16);` (func_09C1AAC0_game_sub).
+  func_09C1AEC0_game_sub (0x454 bytes): explicit element pointer stepped in the
+  loop and passed to the inline helper; an explicit offset counter initialised
+  before the pointer instead of `i * 0x70`; one counter per loop; if/else for a
+  two-value result instead of `?:`; then a declaration-order search.
 
 ## Open symptoms
 

@@ -67,7 +67,28 @@ segments:
     subsegments:
       - { start: 0x000, type: bin, name: game_sub_header, linker_section_order: .text }
       - [0x040, pad, pad_09C19040]
-      - [0x080, asm, text_09C19080]
+      - [0x080, cpp, overlays/game_sub/unit_09C19080]
+      - [0x340, c, overlays/game_sub/unit_09C19340]
+      - [0x580, asm, text_09C19580]
+      - [0x1820, c, overlays/game_sub/unit_09C1A820]
+      - [0x18B8, c, overlays/game_sub/unit_09C1A8B8]
+      - [0x1900, c, overlays/game_sub/unit_09C1A900]
+      - [0x1998, c, overlays/game_sub/unit_09C1A998]
+      - [0x1A30, c, overlays/game_sub/unit_09C1AA30]
+      - [0x1AC0, c, overlays/game_sub/unit_09C1AAC0]
+      - [0x1B38, c, overlays/game_sub/unit_09C1AB38]
+      - [0x1BE0, c, overlays/game_sub/unit_09C1ABE0]
+      - [0x1C10, c, overlays/game_sub/unit_09C1AC10]
+      - [0x1C68, c, overlays/game_sub/unit_09C1AC68]
+      - [0x1CB8, c, overlays/game_sub/unit_09C1ACB8]
+      - [0x1CC8, c, overlays/game_sub/unit_09C1ACC8]
+      - [0x1D18, c, overlays/game_sub/unit_09C1AD18]
+      - [0x1DE0, c, overlays/game_sub/unit_09C1ADE0]
+      - [0x1E30, c, overlays/game_sub/unit_09C1AE30]
+      - [0x1EC0, c, overlays/game_sub/unit_09C1AEC0]
+      - [0x2318, c, overlays/game_sub/unit_09C1B318]
+      - [0x23A0, c, overlays/game_sub/unit_09C1B3A0]
+      - [0x23E8, asm, text_09C1B3E8]
       - [0x6158, c, overlays/game_sub/unit_09C1F158]
       - [0x6260, asm, text_09C1F260]
       - [0x3DF68, c, overlays/game_sub/unit_09C56F68]
@@ -77,6 +98,9 @@ segments:
       - [0xA5670, c, overlays/game_sub/unit_09CBE670]
       - [0xA57B0, asm, text_09CBE7B0]
       - [0xb6100, data, data_09CCF100]
+      - { start: 0xE0300, type: .rodata, name: overlays/game_sub/unit_09C19080, linker_section_order: .data }  # jump tables
+      - { start: 0xE0340, type: .rodata, name: overlays/game_sub/unit_09C1B318, linker_section_order: .data }
+      - [0xE0360, data, data_09CF9360]
       - { start: 0xe2780, type: bss, vram: 0x09CFB780, name: bss_09CFB780 }
 
   - [0xe2780]
