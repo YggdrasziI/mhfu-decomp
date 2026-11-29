@@ -155,9 +155,15 @@ def source_module(source: str) -> str:
 
 
 def undefined_symbols(module: project.Module) -> list[Path]:
-    """Symbol files splat writes for one module (its yaml options), passed to ld."""
+    """Symbol files passed to ld for one module: the two splat writes (its yaml options),
+    then config/<version>/<module>.aliases.ld if present (hand-written `a = b;` lines for
+    symbols a C++ unit emits under another name, such as a pointer to member)."""
     options = yaml.safe_load((ROOT / config_dir / module.splat).read_text())["options"]
-    return [Path(options[k]) for k in ("undefined_syms_auto_path", "undefined_funcs_auto_path")]
+    files = [Path(options[k]) for k in ("undefined_syms_auto_path", "undefined_funcs_auto_path")]
+    aliases = config_dir / f"{module.name}.aliases.ld"
+    if (ROOT / aliases).is_file():
+        files.append(aliases)
+    return files
 
 
 def linker_inputs(ld_script: Path) -> list[str]:

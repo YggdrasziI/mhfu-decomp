@@ -3858,8 +3858,11 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   three large ones; 20 matched, func_09C1F628_game_sub NonMatching). A stack
   copy of three words then `__ptmf_test`, data {0, -1, func}: a real C++
   pointer to member `PMF pm = &C::m; if (pm) ...` (func_09C1F628_game_sub; hand
-  copies stay at 86 %), but its constant comes out as `@N` pointing at `C::m`,
-  so the unit cannot be linked until that symbol is the original's. A long
+  copies stay at 86 %). Its constant goes to the unit's `.data` as `@N` =
+  {0, -1, `C::m`}: give that 12-byte range to the unit (`.data` piece in the
+  yaml) and name the member after its target (`C::func_09C1F8A0_game_sub`,
+  mangled `func_09C1F8A0_game_sub__1CFv`), resolved by an alias line in
+  `config/ULES01213/game_sub.aliases.ld`, which `tools/configure.py` passes to ld. A long
   equality chain (`beql` with 1 in the slot, then `beq` to a shared `li 1`, a
   final `bnel` with 0): one `if (a || b || ...) return 1; return 0;` in a
   `static inline` helper cast `(u8)` at the call (func_09C1F6B8_game_sub; a

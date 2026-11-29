@@ -168,7 +168,7 @@ segments:
       - [0x63D8, c, overlays/game_sub/unit_09C1F3D8]
       - [0x6498, c, overlays/game_sub/unit_09C1F498]
       - [0x65D8, c, overlays/game_sub/unit_09C1F5D8]
-      - [0x6628, asm, text_09C1F628]
+      - [0x6628, cpp, overlays/game_sub/unit_09C1F628]
       - [0x66B8, c, overlays/game_sub/unit_09C1F6B8]
       - [0x6860, cpp, overlays/game_sub/unit_09C1F860]
       - [0x68A0, cpp, overlays/game_sub/unit_09C1F8A0]
@@ -194,6 +194,8 @@ segments:
       - [0xA5670, c, overlays/game_sub/unit_09CBE670]
       - [0xA57B0, asm, text_09CBE7B0]
       - [0xb6100, data, data_09CCF100]
+      - [0xB7568, .data, overlays/game_sub/unit_09C1F628]  # pointer to member {0, -1, func_09C1F8A0_game_sub}
+      - [0xB7574, data, data_09CD0574]
       - { start: 0xE0300, type: .rodata, name: overlays/game_sub/unit_09C19080, linker_section_order: .data }  # jump tables
       - { start: 0xE0340, type: .rodata, name: overlays/game_sub/unit_09C1B318, linker_section_order: .data }
       - { start: 0xE0360, type: .rodata, name: overlays/game_sub/unit_09C1B3E8, linker_section_order: .data }
