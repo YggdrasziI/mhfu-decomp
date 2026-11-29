@@ -3854,6 +3854,31 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   func_09C1F008_game_sub match either way, and their caller
   func_09C1E8C8_game_sub needs `s32`: 96 % and 99 % with `s8`), so keep the
   callers' needs in mind before typing a definition.
+- game_sub batch 5 (2026-11-29, 21 functions of 0x09C1F260-0x09C240A0 less
+  three large ones; 20 matched, func_09C1F628_game_sub NonMatching). A stack
+  copy of three words then `__ptmf_test`, data {0, -1, func}: a real C++
+  pointer to member `PMF pm = &C::m; if (pm) ...` (func_09C1F628_game_sub; hand
+  copies stay at 86 %), but its constant comes out as `@N` pointing at `C::m`,
+  so the unit cannot be linked until that symbol is the original's. A long
+  equality chain (`beql` with 1 in the slot, then `beq` to a shared `li 1`, a
+  final `bnel` with 0): one `if (a || b || ...) return 1; return 0;` in a
+  `static inline` helper cast `(u8)` at the call (func_09C1F6B8_game_sub; a
+  switch cannot give the final `bnel`, a returned `||` folds into range
+  tests). `beql v, 3` then `addiu -4; sltiu 2`: `v == 3 || (u32)(v - 4) < 2`
+  (func_09C23E60_game_sub, func_09C235F0_game_sub). A switch compare chain in
+  v1/v0 with a `nop` in the default `b` slot: the function returns the last
+  constant compared, `return f(a0);` per case and `return K;` after
+  (func_09C20888_game_sub). The switch value loaded into a1 because a0 stays
+  live: a later callee takes a0 (func_09C1F918_game_sub). A 64-bit mask the
+  original reloads inside a speed loop: `#pragma opt_loop_invariants off`
+  (func_09C23B20_game_sub) or a `volatile u32 *` read into a local
+  (func_09C21D28_game_sub). Saved registers that nothing else moves: reuse a
+  local across branches (func_09C21D28_game_sub). A call result masked twice
+  with the zero case falling through: `if (!(r = f())) ... else if (r != 2)`
+  (func_09C235F0_game_sub). A register an argument comes from without set-up:
+  a constant still held there, here `a1 = 1` for both calls of
+  func_09A7BA50 in func_09C222D0_game_sub (the value is what the code
+  computes, its meaning is unproven).
 
 ## Open symptoms
 
