@@ -1,0 +1,26 @@
+/* unit_09A5FD90: 0x09A5FD90-0x09A5FE00, overlay option_task.ovl (ULES01213)
+ * Bounds (hypothesis): one function, func_09A5FD90_option_task.
+ */
+
+/* option_task overlay: func_09A5FD90_option_task. */
+typedef signed char s8;
+typedef int s32;
+
+extern char *D_089CBBEC;
+extern char *D_08A631A8;
+extern char *D_09C1B720;
+extern int func_08890E08(char *, s32);
+extern void func_08825DA8(char *);
+extern void func_09C19440(char *, s32);
+extern void func_09C19838(char *);
+extern void func_09C19B10(char *, s32);
+
+void func_09A5FD90_option_task(void) {
+    char *p = D_089CBBEC;
+    *(s8 *)(p + 0x534) = 9;
+    func_08890E08(D_08A631A8, 0);
+    func_08825DA8(p);
+    func_09C19440(D_09C1B720, 2);
+    func_09C19838(D_09C1B720);
+    func_09C19B10(D_09C1B720, 4);
+}

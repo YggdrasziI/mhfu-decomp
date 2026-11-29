@@ -5,7 +5,8 @@
 
 /* func_0885115C (0x58) is a tail call through the vtable of D_089CC434
  * (`jr $t9`); func_088511B4 (0xD8) follows it. `#pragma exceptions off` gives
- * the tail call.
+ * the tail call. Its callers (the option_task and demo_task overlays) pass
+ * D_089CC438 in $a0, which it does not read.
  */
 
 #pragma exceptions off
@@ -35,7 +36,7 @@ extern char D_089CC440[];
 
 extern s32 func_088900C4(char *, s32);
 
-s32 func_0885115C(void) {
+s32 func_0885115C(char *arg0) {
     return D_089CC434->vfunc_34(D_0899CA40[*(s32 *)(D_08A631A0 + 0xF7A574)], D_089CC440, -1, 0, 0, 1);
 }
 
