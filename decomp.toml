@@ -136,11 +136,36 @@ module_title = "Overlays"
 # their own rows, under a first one against the code of all 298 overlays
 headline = "boot"
 apart_total_label = "All 298 overlays"
+# Second and third badge rows of the README: the overlays alone, then all the code
+apart_badges = "overlays"
+whole_badge = "Whole game"
 
 [progress.apart_total]
 # bytes of code of the 298 overlays (MWo3 text size less the padding before the
 # code, tools/overlays.py; approximate: it includes the words between functions)
 ULES01213 = 4695852
+
+# Overlay rows of the card, one per group; totals as apart_total (text size less the
+# 0x40-byte header, tools/overlays.py --list), summing to it
+[[progress.apart_groups]]
+label = "Task overlays (12)"
+modules = '\w+_task'
+total = { ULES01213 = 2440124 }
+
+[[progress.apart_groups]]
+label = "Sub overlays (2)"
+modules = '\w+_sub'
+total = { ULES01213 = 753168 }
+
+[[progress.apart_groups]]
+label = "em overlays (17)"
+modules = 'em\d+'
+total = { ULES01213 = 1353520 }
+
+[[progress.apart_groups]]
+label = "Stage overlays (267)"
+modules = 'stage\d+'
+total = { ULES01213 = 149040 }
 
 [traces]
 allow = ["decompile this for me"]

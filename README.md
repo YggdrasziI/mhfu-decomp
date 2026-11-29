@@ -34,14 +34,16 @@ Progress
 
 | Release | Disc ID | Progress |
 |---|---|---|
-| Monster Hunter Freedom Unite (Europe) | `ULES01213` | [![Fuzzy](progress/ULES01213/fuzzy.svg)](notes/PROGRESS.md) [![Perfect](progress/ULES01213/perfect.svg)](notes/PROGRESS.md) [![Linked](progress/ULES01213/linked.svg)](notes/PROGRESS.md) |
+| Monster Hunter Freedom Unite (Europe) | `ULES01213` | `BOOT.BIN` [![Fuzzy](progress/ULES01213/fuzzy.svg)](notes/PROGRESS.md) [![Perfect](progress/ULES01213/perfect.svg)](notes/PROGRESS.md) [![Linked](progress/ULES01213/linked.svg)](notes/PROGRESS.md)<br>Overlays [![Fuzzy](progress/ULES01213/overlays_fuzzy.svg)](notes/PROGRESS.md) [![Perfect](progress/ULES01213/overlays_perfect.svg)](notes/PROGRESS.md) [![Linked](progress/ULES01213/overlays_linked.svg)](notes/PROGRESS.md)<br>[![Whole game](progress/ULES01213/whole.svg)](notes/PROGRESS.md) |
 | Monster Hunter Freedom Unite (USA) | `ULUS10391` | not measured yet |
 | Monster Hunter Portable 2nd G (Japan) | `ULJM05500` | not measured yet |
 
 [![Progress card](progress/ULES01213/card.svg)](notes/PROGRESS.md)
 
-The badges and the first rows of the card count `BOOT.BIN`; the card shows the overlays
-apart, against the code of all 298 (the ones not built yet count as unmatched). After `ninja report`,
+The first badge row and the first rows of the card count `BOOT.BIN`; the second row
+and the card's last rows count the overlays, against the code of all 298, by group (the
+ones not built yet count as unmatched); the last badge is the perfectly matched code of
+`BOOT.BIN` and the overlays together. After `ninja report`,
 `python tools/common/progress_badges.py --record` redraws `progress/ULES01213/` and adds
 the current commit to `progress/ULES01213/history.csv`; `notes/PROGRESS.md` logs the
 milestones.
