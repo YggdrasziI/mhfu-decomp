@@ -18,6 +18,14 @@ file = "BOOT.BIN"
 splat = "splat.boot.yaml"
 relocatable = false
 
+# Overlays, extracted from USRDIR/DATA.BIN by tools/overlays.py (notes/OVERLAYS.md):
+# loaded at a fixed address, no relocations. A version without the splat config
+# does not build the module.
+[modules.movie_task]
+file = "overlays/movie_task.ovl"
+splat = "splat.movie_task.yaml"
+relocatable = false
+
 # Compiler of the C/C++ units (tools/configure.py, tools/psp/batch_units.py):
 # mwccpsp 3.0.1, builds 147-219 give the same code on the probes, -O3 and above
 # match them (notes/COMPILER.md). Downloaded to tools/compilers/<name>/.

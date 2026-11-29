@@ -78,10 +78,36 @@ into the overlay itself (from that start), 6659 into the code of `BOOT.BIN`.
 The magic `MWo3` suggests a Metrowerks overlay format (hypothesis, not checked
 against the compiler).
 
+## Build
+
+An overlay is one module of `decomp.toml` (`[modules.<name>]`, file
+`overlays/<name>.ovl`) with its splat config `config/<version>/splat.<name>.yaml`;
+`tools/configure.py` builds only the modules a version has a config for. The
+config is one `code` segment at the load address: the header as `bin` (linked
+first, `linker_section_order: .text`), the 0x40 bytes of padding before the code
+and before the data as `pad`, the code as `asm`, the data, then the bss. The
+BOOT.BIN symbol files name the functions it calls (`symbol_name_format_no_rom:
+$VRAM` names the others `func_08890144` as in BOOT.BIN). The rebuilt file is checked
+by `config/<version>/build.sha1`.
+
+| Overlay | Since | Contents | Result |
+|---|---|---|---|
+| `movie_task.ovl` | 2026-11-29 | 3 functions (state machines, pointers to member functions), all in assembly | `build/ULES01213/overlays/movie_task.ovl: OK` |
+
+Layout of `movie_task.ovl` (file offsets): header 0x000, padding 0x040, code 0x080
+(0x09A5F280-0x09A5F640: func_09A5F280, func_09A5F380, func_09A5F580), padding
+0x440, data 0x480 (three `{0, -1, function}` pointers to member functions), end
+0x500, bss 0x80 at 0x09A5F700. Code and data sections each start on a 0x80
+boundary in memory: the `text` and `data` sizes of the header include that padding.
+movie_task calls BOOT.BIN and four functions of the `*_sub.ovl` area
+(0x09C1A248...).
+
 ## Next steps
 
-1. Compiler of the overlays: probe a few small functions with the BOOT.BIN flags.
-2. One splat config per overlay (or per group), linked against the symbols of
-   `BOOT.BIN`, rebuilt and checked against `config/ULES01213/overlays.sha1`.
+1. Compiler: two functions of `movie_task.ovl` match with the BOOT.BIN compiler and
+   flags (`notes/COMPILER.md`, Probes); probe the larger overlays too.
+2. More overlays as modules (cont_task, option_task, the `*_sub` overlays that
+   movie_task calls), then C units of the overlays and their rows of the progress
+   card (`[progress]` of decomp.toml).
 3. The stage overlays are small (about 7 prologues each): look for code shared
    between them before splitting 267 configs.

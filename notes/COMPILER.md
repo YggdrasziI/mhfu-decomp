@@ -75,6 +75,15 @@ Findings so far:
   through a character-class table at 0x0880EE10), so it may come from a prebuilt C
   library built with another compiler or version (hypothesis, not checked).
 
+Overlays (2026-11-29, `notes/OVERLAYS.md`): two functions of `movie_task.ovl`
+compiled with the build's compiler and flags (`mwccpsp_3.0.1_219`, `-O4
+-sdatathreshold 0 -inline bottomup`) give the original code, relocated fields
+aside: func_09A5F580 (48 instructions, a two-case `switch` with a fall-through
+into `default`) at the first try, func_09A5F280 (64 instructions, the same state
+machine with a pointer to member function tested by `__ptmf_test`, the form of the
+matched `unit_0884B0B4`) once each branch of `case 0` returns. Two functions of one
+small overlay: the other overlays are not probed yet.
+
 Running mwccpsp natively on Windows: `tools/psp/lmgr_patch.py` (applied by the
 compiler download) stubs the FLEXlm checkout like wibo does.
 
