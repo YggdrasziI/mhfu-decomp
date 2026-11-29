@@ -82,7 +82,15 @@ aside: func_09A5F580 (48 instructions, a two-case `switch` with a fall-through
 into `default`) at the first try, func_09A5F280 (64 instructions, the same state
 machine with a pointer to member function tested by `__ptmf_test`, the form of the
 matched `unit_0884B0B4`) once each branch of `case 0` returns. Two functions of one
-small overlay: the other overlays are not probed yet.
+small overlay. Then (same day) the same compiler and flags matched 32 of 33
+functions of cont_task, option_task, gallery_task and demo_task, 21 of 22 of
+demo_sub, and a probe of the two large overlays: 4 functions of `game_sub.ovl`
+(func_09C56F68_game_sub, func_09CA6B20_game_sub, func_09C1F158_game_sub,
+func_09CBE670_game_sub) and 4 of `game_task.ovl` (func_09B50590_game_task,
+func_09B90B20_game_task, func_09A819D8_game_task, func_09A8B000_game_task, a C++
+virtual call), 18 to 88 instructions picked by size, all 8 at 100 % with the
+levers already known (func_09C1F158_game_sub with the speed setting). Not probed:
+the em* and stage overlays.
 
 Running mwccpsp natively on Windows: `tools/psp/lmgr_patch.py` (applied by the
 compiler download) stubs the FLEXlm checkout like wibo does.

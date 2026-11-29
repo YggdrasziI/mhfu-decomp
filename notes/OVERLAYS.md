@@ -131,8 +131,8 @@ built for the version.
 | `gallery_task.ovl` | 2026-11-29 | 8 functions, all in C (`src/overlays/gallery_task/`, 100 %) | OK |
 | `demo_task.ovl` | 2026-11-29 | 13 functions: 12 in C (`src/overlays/demo_task/`, 100 %), func_09A609F0_demo_task NonMatching (99.58 %, in assembly) | OK |
 | `demo_sub.ovl` | 2026-11-29 | 22 functions (0x09C19080-0x09C1AE10): 21 in C (`src/overlays/demo_sub/`, one unit each, 100 %), func_09C19440_demo_sub NonMatching (97.91 %, in assembly). The `*_task` overlays built so far call it: their calls into 0x09C19000-0x09C1AE10 (func_09C19440, func_09C1A248...) land on prologues of demo_sub, not of game_sub (same load address, 27 of 1908 code words in common); BOOT.BIN's calls to func_09C19080 (`func_09C19080(D_09CFB798, 1)`, an address of game_sub's data) are for game_sub | OK |
-| `game_sub.ovl` | 2026-11-29 | 1190 functions (splat), in assembly | OK |
-| `game_task.ovl` | 2026-11-29 | 3084 functions (splat), in assembly; with game_sub, a full `tools/configure.py` takes about 45 s and `ninja -j 24` about 6 min | OK |
+| `game_sub.ovl` | 2026-11-29 | 1190 functions (splat); compiler probe: 4 in C (`src/overlays/game_sub/`, one unit each, 100 %), the rest in assembly | OK |
+| `game_task.ovl` | 2026-11-29 | 3084 functions (splat); compiler probe: 4 in C (`src/overlays/game_task/`, 100 %), the rest in assembly; with game_sub, a full `tools/configure.py` takes about 45 s and `ninja -j 24` about 6 min | OK |
 
 Layout of `movie_task.ovl` (file offsets): header 0x000, padding 0x040, code 0x080
 (0x09A5F280-0x09A5F640: func_09A5F280, func_09A5F380, func_09A5F580), padding

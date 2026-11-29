@@ -69,6 +69,14 @@ segments:
       - { start: 0x000, type: bin, name: game_task_header, linker_section_order: .text }
       - [0x040, pad, pad_09A5F240]
       - [0x080, asm, text_09A5F280]
+      - [0x227D8, c, overlays/game_task/unit_09A819D8]
+      - [0x228B0, asm, text_09A81AB0]
+      - [0x2BE00, cpp, overlays/game_task/unit_09A8B000]
+      - [0x2BF60, asm, text_09A8B160]
+      - [0xF1390, c, overlays/game_task/unit_09B50590]
+      - [0xF13C8, asm, text_09B505C8]
+      - [0x131920, c, overlays/game_task/unit_09B90B20]
+      - [0x1319A8, asm, text_09B90BA8]
       - [0x157f14, pad, pad_09BB7114]
       - [0x157f80, data, data_09BB7180]
       - { start: 0x1b1d00, type: bss, vram: 0x09C10F00, name: bss_09C10F00 }
