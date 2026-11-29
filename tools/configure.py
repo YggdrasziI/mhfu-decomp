@@ -142,6 +142,16 @@ def modules() -> list[project.Module]:
     return [m for m in project.MODULES.values() if (ROOT / config_dir / m.splat).is_file()]
 
 
+def source_module(source: str) -> str:
+    """Module a source of src/ belongs to: src/overlays/<module>/... for an overlay
+    (they share load addresses, so the address of a unit does not tell), the main
+    module for the rest."""
+    parts = Path(source).parts
+    if len(parts) > 3 and parts[:2] == ("src", "overlays"):
+        return parts[2]
+    return project.DEFAULT_MODULE
+
+
 def undefined_symbols(module: project.Module) -> list[Path]:
     """Symbol files splat writes for one module (its yaml options), passed to ld."""
     options = yaml.safe_load((ROOT / config_dir / module.splat).read_text())["options"]
@@ -317,7 +327,7 @@ def main() -> None:
         asm_dir = Path("asm") / version / module.name
         for source in sorted(p.relative_to(ROOT).as_posix() for ext in ("c", "cpp")
                              for p in (ROOT / "src").rglob(f"unit_*.{ext}")):
-            if source in linked:
+            if source in linked or source_module(source) != module.name:
                 continue
             addr = Path(source).stem[len("unit_"):]
             piece = posix(asm_dir / f"text_{addr}.s")
