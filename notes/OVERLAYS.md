@@ -113,8 +113,7 @@ regions. The data outside the overlay that its C units use (BOOT.BIN globals, th
 configs (`global_vram_start`/`global_vram_end`, 0x08800000-0x0A000000) makes it
 name every address it loads there (`D_089CC438`, as in BOOT.BIN) instead of writing
 numbers, and list them in the module's `undefined_syms_auto` file for ld.
-`config/ULES01213/symbol_addrs.movie_task.txt`, written before that, is no longer
-needed. `ld -R boot.elf` is not used: BOOT.BIN names words of the overlay area
+`ld -R boot.elf` is not used: BOOT.BIN names words of the overlay area
 (D_09A5F200, D_09A5F280), which would clash with the overlays' own symbols.
 `tools/psp/prototypes.py` reads every source of `src/` and the code of every module
 built for the version.
