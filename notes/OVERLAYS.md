@@ -125,6 +125,7 @@ built for the version.
 | `option_task.ovl` | 2026-11-29 | 10 functions, all in C (`src/overlays/option_task/`, 100 %) | OK |
 | `gallery_task.ovl` | 2026-11-29 | 8 functions, all in C (`src/overlays/gallery_task/`, 100 %) | OK |
 | `demo_task.ovl` | 2026-11-29 | 13 functions: 12 in C (`src/overlays/demo_task/`, 100 %), func_09A609F0_demo_task NonMatching (99.58 %, in assembly) | OK |
+| `demo_sub.ovl` | 2026-11-29 | 20 functions (0x09C19080-0x09C1AE10), in assembly. The `*_task` overlays built so far call it: their calls into 0x09C19000-0x09C1AE10 (func_09C19440, func_09C1A248...) land on prologues of demo_sub, not of game_sub (same load address, 27 of 1908 code words in common) | OK |
 
 Layout of `movie_task.ovl` (file offsets): header 0x000, padding 0x040, code 0x080
 (0x09A5F280-0x09A5F640: func_09A5F280, func_09A5F380, func_09A5F580), padding
