@@ -18,7 +18,8 @@ ROOT = Path(__file__).resolve().parent.parent
 VERSIONS = {
     "ULES01213": {
         "iso_sha1": "b67f57e2ea0d5a31d3c58eb0c7e54c4ef47ea838",
-        "files": ["PSP_GAME/SYSDIR/BOOT.BIN"],
+        # DATA.BIN holds the overlays (tools/overlays.py, notes/OVERLAYS.md)
+        "files": ["PSP_GAME/SYSDIR/BOOT.BIN", "PSP_GAME/USRDIR/DATA.BIN"],
     },
     "ULUS10391": {
         "iso_sha1": "f5cb0eaebbf5008bd8d486832229ae97a16bbee6",

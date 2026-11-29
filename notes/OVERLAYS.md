@@ -3,7 +3,7 @@
 `BOOT.BIN` has 300 program headers: one PT_LOAD (the executable), then 299 empty
 slots (type 0, file size 0) whose section headers name the overlays. Each overlay
 section `<name>.ovl` has a matching relocation section `.rel<name>.ovl`, also empty in
-this file. The code of the overlays is therefore loaded at run time from another file.
+this file. The code of the overlays is loaded at run time from `DATA.BIN`.
 
 | Load address | Count | Sections |
 |---|---|---|
@@ -16,15 +16,72 @@ this file. The code of the overlays is therefore loaded at run time from another
 Program header memory sizes give the size reserved for each overlay (from
 `tools/psp/prx_info.py`).
 
-## Where the overlays are (hypothesis)
+## `DATA.BIN` (ULES01213)
 
-`PSP_GAME/USRDIR/DATA.BIN` (772732928 bytes) is the only large file on the disc. Its
-first megabyte has an entropy of 8.0 bits per byte and no header: it is encrypted or
-compressed. That the overlays are inside it is a hypothesis until a decrypted file
-is found at one of the load addresses above.
+`PSP_GAME/USRDIR/DATA.BIN`, 772732928 bytes (377311 sectors of 0x800), SHA-1
+`256f5b881b6e4a8a8473f8810b70b43fdb7d17c5`. `tools/extract.py` copies it to
+`orig/ULES01213/`, `tools/overlays.py` decrypts it and extracts the overlays.
+Everything here comes from the game's loader, all of it matched in `src/`:
+
+- `func_0884F86C` returns the path `disc0:/PSP_GAME/USRDIR/DATA.BIN` (D_0899A1DC).
+  `func_0884D878` opens it, reads 0x6808 bytes, seeds the cipher with 0
+  (`func_0884EC3C`) and decrypts them (`func_0884EA1C`), then reads and decrypts the
+  next 0x1968 bytes with the same cipher state. It keeps the file size from
+  `sceIoGetstat`.
+- Cipher: `func_0884EA1C` maps each byte through the 256-byte table D_0899A018, then
+  XORs each little-endian word with `func_0884ECAC`: two Lehmer generators,
+  a = a * 0x7F8D % 65521 and b = b * 0x2345 % 65497, value (b << 16) + a. The seed
+  gives a (low 16 bits) and b (high 16 bits); a zero half becomes 0x7F8D or 0x2345
+  (`func_0884EC3C`).
+- `func_0884E998` seeds the cipher with `pos >> 11` (the sector number of the read)
+  when byte +0x19 of the request is set, and decrypts the buffer.
+- First block: 6658 u32 start sectors, increasing; the last one is 0x5C1DF, the
+  sector count of the file. File i spans sectors t[i] to t[i + 1]: 6657 files. With
+  the sector number as seed, the first sector of the files decrypts to known
+  formats (PNG, RIFF, `.TMH0.14`, `MWo3`...) for all but a few files (0-11 and
+  46-62 stay at 7.9 bits per byte: compressed, or not encrypted; not studied).
+- Second block: 813 pairs (file index, byte size): the exact size of some files,
+  each within its sector span. The 298 overlays are among them.
+
+## Overlay files
+
+298 files start with `MWo3`. Header, 0x40 bytes, loaded with the file:
+
+| Offset | Content |
+|---|---|
+| 0x00 | `MWo3` |
+| 0x04 | index of the program header (1-298) |
+| 0x08 | load address |
+| 0x0C | code size |
+| 0x10 | data size |
+| 0x14 | bss size |
+| 0x18, 0x1C | two addresses near the end of the data (meaning not known) |
+| 0x20 | name, NUL-padded (`game_task.ovl`) |
+
+Checked by `tools/overlays.py` for each of the 298: the name and load address are
+those of the program header named in the header, the size in the second block is
+0x40 + code + data, and the memory size of the program header is that size plus the
+bss, rounded up to 0x80. `debug.elf` is not in `DATA.BIN`. SHA-1 of the extracted
+files: `config/ULES01213/overlays.sha1`.
+
+The code starts at the load address + 0x40. In `game_task.ovl`, 23967 `jal`: 16303
+into the overlay itself (from that start), 6659 into the code of `BOOT.BIN`.
+
+| Group | Files | Code | Prologues (`addiu sp, sp, -N`) |
+|---|---|---|---|
+| `*_task.ovl` | 12 | 0x253EBC | 4225 |
+| `*_sub.ovl` | 2 | 0xB7E90 | 1014 |
+| `emXX.ovl` | 17 | 0x14AB70 | 2284 |
+| `stageNNN.ovl` | 267 | 0x288F0 | 1839 |
+| total | 298 | 0x47F1AC (about 4.7 MB) | 9362 |
+
+The magic `MWo3` suggests a Metrowerks overlay format (hypothesis, not checked
+against the compiler).
 
 ## Next steps
 
-1. Understand the `DATA.BIN` format (encryption, file table).
-2. Find the overlay files, check them against the program header sizes.
-3. One splat config per overlay group, linked against the symbols of `BOOT.BIN`.
+1. Compiler of the overlays: probe a few small functions with the BOOT.BIN flags.
+2. One splat config per overlay (or per group), linked against the symbols of
+   `BOOT.BIN`, rebuilt and checked against `config/ULES01213/overlays.sha1`.
+3. The stage overlays are small (about 7 prologues each): look for code shared
+   between them before splitting 267 configs.

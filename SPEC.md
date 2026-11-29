@@ -65,7 +65,7 @@ one, and gives no names:
 | Entry | `module_start` 0x08906934, `module_stop` 0x08906CD8 | `.lib.ent` (standard SDK export NIDs) |
 | Imports | 34 system libraries, 272 functions, all named from their NID | `.lib.stub`, `config/ULES01213/symbol_addrs.boot.txt` |
 | Compiler | `.comment`: `MW MIPS C Compiler (2.4.1.01)` | `notes/COMPILER.md` |
-| Overlays | 299 sections without data at 5 load addresses (`*_task.ovl`, `emXX.ovl`, `stageNNN.ovl`, `debug.elf`) | `notes/OVERLAYS.md` |
+| Overlays | 299 sections without data at 5 load addresses (`*_task.ovl`, `emXX.ovl`, `stageNNN.ovl`, `debug.elf`); 298 of them are `MWo3` files in the encrypted `USRDIR/DATA.BIN` (`debug.elf` is not on the disc) | `notes/OVERLAYS.md`, `tools/overlays.py`, `config/ULES01213/overlays.sha1` |
 
 `SYSDIR/EBOOT.BIN` is the encrypted (`~PSP`) form of the same executable: its header
 gives an ELF size of 0x1D251C bytes and the entry 0x08906934, both those of
@@ -95,7 +95,8 @@ gives an ELF size of 0x1D251C bytes and the entry 0x08906934, both those of
 
 ## Build pipeline
 
-1. `tools/extract.py`: `BOOT.BIN` from the ISO, SHA-1 checks.
+1. `tools/extract.py`: `BOOT.BIN` (and `DATA.BIN` for ULES01213) from the ISO, SHA-1 checks;
+   `tools/overlays.py` decrypts `DATA.BIN` and extracts the overlays.
 2. splat splits `BOOT.BIN` as is (no relocation step: it is not a PRX): ELF header
    and tail (section headers, `.shstrtab`, `.comment`) as `bin`, `.text` and the
    import stubs as assembly, the module tables as rodata, `.data`, then `.bss`.
