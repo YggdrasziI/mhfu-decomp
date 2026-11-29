@@ -29,6 +29,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools" / "psp"))
 sys.path.insert(0, str(ROOT / "tools" / "common"))
@@ -133,6 +135,17 @@ def split(module: project.Module) -> None:
                         str(image), "--absolute"], check=True, cwd=ROOT)
     subprocess.run([sys.executable, "-m", "splat", "split", str(config_dir / module.splat)],
                    check=True, cwd=ROOT, stdout=subprocess.DEVNULL)
+
+
+def modules() -> list[project.Module]:
+    """Modules of decomp.toml that this version has a splat config for."""
+    return [m for m in project.MODULES.values() if (ROOT / config_dir / m.splat).is_file()]
+
+
+def undefined_symbols(module: project.Module) -> list[Path]:
+    """Symbol files splat writes for one module (its yaml options), passed to ld."""
+    options = yaml.safe_load((ROOT / config_dir / module.splat).read_text())["options"]
+    return [Path(options[k]) for k in ("undefined_syms_auto_path", "undefined_funcs_auto_path")]
 
 
 def linker_inputs(ld_script: Path) -> list[str]:
@@ -257,7 +270,7 @@ def main() -> None:
     units = []
     unit_objs = []
     nonmatching = []
-    for module in project.MODULES.values():
+    for module in modules():
         ld_script = build_dir / f"{module.name}.ld"
         if not args.no_split or not (ROOT / ld_script).exists():
             split(module)
@@ -321,7 +334,7 @@ def main() -> None:
             unit_objs.append(obj)
             nonmatching.append(source)
         elf = build_dir / f"{module.name}.elf"
-        undefined = [build_dir / "undefined_syms_auto.txt", build_dir / "undefined_funcs_auto.txt"]
+        undefined = undefined_symbols(module)
         n.build(posix(elf), "ld", objs, implicit=[posix(ld_script)] + [posix(u) for u in undefined],
                 variables={"script": posix(ld_script), "map": posix(elf.with_suffix(".map")),
                            "undefined": " ".join(f"-T {posix(u)}" for u in undefined)})
@@ -348,7 +361,7 @@ def main() -> None:
     n.newline()
 
     # splat reads the symbol files too: a change must split again
-    split_inputs = [posix(config_dir / m.splat) for m in project.MODULES.values()]
+    split_inputs = [posix(config_dir / m.splat) for m in modules()]
     split_inputs += [posix(p.relative_to(ROOT)) for p in sorted((ROOT / config_dir).glob("symbol_addrs*.txt"))]
     split_inputs += [posix(p.relative_to(ROOT)) for p in sorted((ROOT / config_dir).glob("reloc_addrs*.txt"))]
     n.build("build.ninja", "configure", implicit=["tools/configure.py", "decomp.toml"] + split_inputs)
