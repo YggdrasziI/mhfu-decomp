@@ -90,9 +90,19 @@ BOOT.BIN symbol files name the functions it calls (`symbol_name_format_no_rom:
 $VRAM` names the others `func_08890144` as in BOOT.BIN). The rebuilt file is checked
 by `config/<version>/build.sha1`.
 
+Sources of an overlay go to `src/overlays/<name>/`: the progress card gives each
+overlay a row of its own (`[progress]` of decomp.toml), out of the BOOT.BIN
+regions. The data outside the overlay that its C units use (BOOT.BIN globals, the
+`*_sub.ovl` area) are named in `config/<version>/symbol_addrs.<name>.txt`: in the
+assembly splat writes them as plain addresses, so only a symbol file gives ld their
+address. `ld -R boot.elf` is not used: BOOT.BIN names words of the overlay area
+(D_09A5F200, D_09A5F280), which would clash with the overlays' own symbols.
+`tools/psp/prototypes.py` reads `src/*.c*` and the BOOT.BIN assembly only: the
+prototypes of the overlay sources are not checked yet.
+
 | Overlay | Since | Contents | Result |
 |---|---|---|---|
-| `movie_task.ovl` | 2026-11-29 | 3 functions (state machines, pointers to member functions), all in assembly | `build/ULES01213/overlays/movie_task.ovl: OK` |
+| `movie_task.ovl` | 2026-11-29 | 3 functions (state machines, pointers to member functions): all in C, `src/overlays/movie_task/unit_09A5F280.c` (100 %) | `build/ULES01213/overlays/movie_task.ovl: OK` |
 
 Layout of `movie_task.ovl` (file offsets): header 0x000, padding 0x040, code 0x080
 (0x09A5F280-0x09A5F640: func_09A5F280, func_09A5F380, func_09A5F580), padding

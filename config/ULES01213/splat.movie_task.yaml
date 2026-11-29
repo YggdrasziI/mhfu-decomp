@@ -26,6 +26,7 @@ options:
   symbol_addrs_path:
     - config/ULES01213/symbol_addrs.boot.txt
     - config/ULES01213/symbol_addrs.txt
+    - config/ULES01213/symbol_addrs.movie_task.txt
   undefined_funcs_auto_path: build/ULES01213/movie_task.undefined_funcs_auto.txt
   undefined_syms_auto_path: build/ULES01213/movie_task.undefined_syms_auto.txt
   # names of the BOOT.BIN symbols outside any segment here: func_08890144, as in BOOT.BIN
@@ -60,7 +61,7 @@ segments:
     subsegments:
       - { start: 0x000, type: bin, name: movie_task_header, linker_section_order: .text }
       - [0x040, pad, pad_09A5F240]
-      - [0x080, asm, text_09A5F280]
+      - [0x080, c, overlays/movie_task/unit_09A5F280]
       - [0x440, pad, pad_09A5F640]
       - [0x480, data, data_09A5F680]
       - { start: 0x500, type: bss, vram: 0x09A5F700, name: bss_09A5F700 }

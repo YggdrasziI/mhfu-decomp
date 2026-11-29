@@ -1,0 +1,9 @@
+// Data outside movie_task.ovl that its C unit uses (read only by
+// tools/configure.py through splat.movie_task.yaml): BOOT.BIN globals, under the
+// names the BOOT.BIN build gives them, and one word of the *_sub.ovl area
+// (0x09C19000, both demo_sub.ovl and game_sub.ovl load there). splat writes them
+// to the undefined symbol file of the overlay for ld.
+D_089CC438 = 0x089CC438;
+D_08A62C6C = 0x08A62C6C;
+D_08A631A0 = 0x08A631A0;
+D_09C1C0C8 = 0x09C1C0C8;
