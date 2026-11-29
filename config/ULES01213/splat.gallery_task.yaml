@@ -68,14 +68,14 @@ segments:
     subsegments:
       - { start: 0x000, type: bin, name: gallery_task_header, linker_section_order: .text }
       - [0x040, pad, pad_09A5F240]
-      - [0x080, asm, text_09A5F280]
-      - [0x300, asm, text_09A5F500]
-      - [0xFB8, asm, text_09A601B8]
-      - [0x11F8, asm, text_09A603F8]
-      - [0x1238, asm, text_09A60438]
-      - [0x1278, asm, text_09A60478]
-      - [0x12C0, asm, text_09A604C0]
-      - [0x1BE8, asm, text_09A60DE8]
+      - [0x080, cpp, overlays/gallery_task/unit_09A5F280]
+      - [0x300, c, overlays/gallery_task/unit_09A5F500]
+      - [0xFB8, c, overlays/gallery_task/unit_09A601B8]
+      - [0x11F8, c, overlays/gallery_task/unit_09A603F8]
+      - [0x1238, c, overlays/gallery_task/unit_09A60438]
+      - [0x1278, c, overlays/gallery_task/unit_09A60478]
+      - [0x12C0, c, overlays/gallery_task/unit_09A604C0]
+      - [0x1BE8, c, overlays/gallery_task/unit_09A60DE8]
       - [0x1d54, pad, pad_09A60F54]
       - [0x1d80, data, data_09A60F80]
       - { start: 0x2300, type: bss, vram: 0x09A61500, name: bss_09A61500 }
