@@ -4052,6 +4052,24 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   0;`; operand order of a VFPU helper at some call sites needs a variant
   taking references; the order of two independent float statements fixes
   a float register.
+- game_sub batch 13 (2026-11-30, 0x09C35730-0x09C37AC0: 20 of 20 matched).
+  VFPU geometry (segment, sphere and capsule tests, matrices), mostly the
+  speed setting with `asm {}` inline helpers. Two float range guards
+  sharing one `return 0`: a single `||` condition, `if (x > hi || x < lo)
+  return 0;` (func_09C366C0_game_sub, func_09C36758_game_sub); flags tested
+  together then apart for one `return 1`: `if (a && b) return 1; if (a ||
+  b) return 1;` (func_09C36488_game_sub). Base registers of an asm helper
+  call: change the helper's parameter order (`(a, b, dst)`), or a C++
+  helper taking operands by reference (func_09C35D88_game_sub,
+  func_09C358C8_game_sub, func_09C374D8_game_sub). A second destination
+  computed from the first (`addiu t0, t3, 0x10`): one pointer local and `v`
+  then `v + 1` (func_09C37950_game_sub, func_09C37798_game_sub). A byte
+  buffer passed to a callee placed among the scalars and shifting the frame:
+  type it `Vec buf[n]` (func_09C36C30_game_sub). Stack values reloaded at
+  each use after a `vzero.q` store: `#pragma opt_common_subs off`, and the
+  sums for an inline `vec_set` computed into locals in the original order
+  (func_09C36AA8_game_sub). A division scheduled before an asm block:
+  compute it into a local first (func_09C368D0_game_sub).
 
 ## Open symptoms
 
