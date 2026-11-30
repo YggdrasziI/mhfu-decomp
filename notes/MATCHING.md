@@ -3988,6 +3988,31 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   that also returns 0 falls through an `if / else if` chain instead of its
   own `return 0;` (func_09C2B9B0_game_sub). func_09C2ABC8_game_sub takes an
   unused parameter, which func_09C2AC10_game_sub passes.
+- game_sub batch 9 (2026-11-30, 0x09C2BD08-0x09C2E100: 20 of 20 matched).
+  Inlined allocate-and-construct (pool alloc, memset, constructor call,
+  vtable store, free on failure, then a serial id and a register call; nine
+  functions from func_09C2D490_game_sub to func_09C2DFC8_game_sub): the dead
+  blocks `b; nop; addu s0, zero, zero` and `b end; v0 = s0` then a dead
+  `v0 = 0` come from early returns in a `static inline` helper, `if (mem)
+  { ...; return o; } return 0;`, with the caller `if (o != 0) { ...; return
+  o; } return 0;`; the constructor result copied in the `beqz v0` slot needs
+  the assignment in the condition, `if ((o = ctor(n, mem)) != 0)`; a flat
+  if/else stays at 87-94 %. A 24-bit mask of a post-incremented counter:
+  `((*(u32 *)(p + K))++ & 0xFFFFFF) | tag`, or a `u32` counter and `n << 8
+  >> 8`. A call result masked with `seb` then `andi 0xFF`: callee returns
+  `s32`, use `(u8)(s8)f()` (func_09C2DE08_game_sub). List walks entered with
+  `beqz` and tested with `bnel`: `if (p != 0) do { } while (p != 0);`
+  (func_09C2D2E0_game_sub, func_09C2D418_game_sub); a guard followed by a
+  redundant `beql` top test: `if (n) { if (n) do { } while ((n = next) !=
+  0); }` (func_09C2BF00_game_sub), or the speed setting with `if (n) while
+  (n) { ... }` (func_09C2C0F8_game_sub). A byte array indexed `p + i +
+  0x19AB2` in a speed loop, not strength-reduced: write the full sum at each
+  access (func_09C2C0F8_game_sub). func_09C2C270_game_sub (0x1070, owns the
+  jump table at 0x09CF9600, 38 words): fields read through typed structs
+  rather than `char *` offsets free a saved register; a float parameter
+  placed before an `s16` one in the callee prototype fixes the order of the
+  argument set-up around `lui`/`mtc1`; `beql x, K` to the then-block and a
+  `b` to the else-block is a one-case `switch` with a `default`.
 
 ## Open symptoms
 

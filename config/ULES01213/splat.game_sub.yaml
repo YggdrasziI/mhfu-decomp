@@ -247,7 +247,27 @@ segments:
       - [0x129B0, c, overlays/game_sub/unit_09C2B9B0]
       - [0x12B88, c, overlays/game_sub/unit_09C2BB88]
       - [0x12BD8, c, overlays/game_sub/unit_09C2BBD8]
-      - [0x12D08, asm, text_09C2BD08]
+      - [0x12D08, c, overlays/game_sub/unit_09C2BD08]
+      - [0x12D38, c, overlays/game_sub/unit_09C2BD38]
+      - [0x12D60, c, overlays/game_sub/unit_09C2BD60]
+      - [0x12D80, c, overlays/game_sub/unit_09C2BD80]
+      - [0x12DC8, c, overlays/game_sub/unit_09C2BDC8]
+      - [0x12E28, c, overlays/game_sub/unit_09C2BE28]
+      - [0x12F00, cpp, overlays/game_sub/unit_09C2BF00]
+      - [0x130F8, cpp, overlays/game_sub/unit_09C2C0F8]
+      - [0x13270, cpp, overlays/game_sub/unit_09C2C270]
+      - [0x142E0, cpp, overlays/game_sub/unit_09C2D2E0]
+      - [0x14418, cpp, overlays/game_sub/unit_09C2D418]
+      - [0x14490, c, overlays/game_sub/unit_09C2D490]
+      - [0x145C0, c, overlays/game_sub/unit_09C2D5C0]
+      - [0x147B0, c, overlays/game_sub/unit_09C2D7B0]
+      - [0x148E8, c, overlays/game_sub/unit_09C2D8E8]
+      - [0x14A20, c, overlays/game_sub/unit_09C2DA20]
+      - [0x14B98, c, overlays/game_sub/unit_09C2DB98]
+      - [0x14CD0, c, overlays/game_sub/unit_09C2DCD0]
+      - [0x14E08, c, overlays/game_sub/unit_09C2DE08]
+      - [0x14FC8, c, overlays/game_sub/unit_09C2DFC8]
+      - [0x15100, asm, text_09C2E100]
       - [0x3DF68, c, overlays/game_sub/unit_09C56F68]
       - [0x3DFB0, asm, text_09C56FB0]
       - [0x8DB20, c, overlays/game_sub/unit_09CA6B20]
@@ -279,7 +299,8 @@ segments:
       - [0xE05D4, data, data_09CF95D4]  # zero word after the jump table
       - { start: 0xE05D8, type: .rodata, name: overlays/game_sub/unit_09C296A8, linker_section_order: .data }
       - [0xE05FC, data, data_09CF95FC]  # zero word after the jump table
-      - [0xE0600, data, data_09CF9600]
+      - { start: 0xE0600, type: .rodata, name: overlays/game_sub/unit_09C2C270, linker_section_order: .data }
+      - [0xE0698, data, data_09CF9698]
       - { start: 0xe2780, type: bss, vram: 0x09CFB780, name: bss_09CFB780 }
 
   - [0xe2780]
