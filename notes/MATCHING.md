@@ -4013,6 +4013,15 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   placed before an `s16` one in the callee prototype fixes the order of the
   argument set-up around `lui`/`mtc1`; `beql x, K` to the then-block and a
   `b` to the else-block is a one-case `switch` with a `default`.
+- game_sub batch 10 (2026-11-30, 0x09C2E100-0x09C2FCB0: 23 of 23 matched).
+  The pool object constructors repeat with only the object size, the
+  vtable-like word, the id tag and the three register offsets changing: 18
+  were written from the func_09C2DCD0_game_sub source by substituting those
+  constants read from the assembly, and matched without an agent; the other
+  five add a store, drop the register call or pass other tables. Two null
+  pointers to member stored one after the other share one stack temporary
+  (frame grows by 0x10): give the second field a different pointer-to-member
+  type so each store reloads `__ptmf_null` (func_09C2EBA0_game_sub).
 
 ## Open symptoms
 
