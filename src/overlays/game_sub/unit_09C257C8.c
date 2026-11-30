@@ -1,0 +1,143 @@
+/* unit_09C257C8: 0x09C257C8-0x09C25DA0, overlay game_sub.ovl (ULES01213)
+ * Bounds (hypothesis): one function, func_09C257C8_game_sub and its initialised locals at 0x09CD0798 (0x30 bytes) and 0x09CD07C8 (0x10 bytes).
+ */
+
+/* unit_09C257C8: 0x09C257C8-0x09C25DA0, overlay game_sub.ovl (ULES01213)
+ * Bounds (hypothesis): one function, func_09C257C8_game_sub.
+ */
+
+#pragma optimize_for_size off
+typedef signed char s8;
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef signed int s32;
+typedef unsigned int u32;
+
+extern char *D_08A631A0;
+extern char *D_08A631A8;
+extern char *D_089CBBEC;
+extern char *D_089CC438;
+extern s32 D_09B22D70;
+extern u16 D_09B05DE0[];
+extern u16 D_09B05DF8;
+extern u16 D_09B05DFA;
+extern u16 D_09B05DFC;
+extern u16 D_089AC588[];
+extern char D_09CD0720_game_sub[];
+extern char D_09CD0722_game_sub[];
+extern char D_09CD0724_game_sub[];
+extern char D_09CD0726_game_sub[];
+extern char D_09CD05E0_game_sub[];
+
+extern int func_08890E08(char *, s32);
+extern void func_08825DA8(char *);
+extern void func_0882DCA0(char *, u16, u16, u16, u16, s32);
+extern void func_08890DE8(char *, s8, u8);
+extern void func_08890E40(char *, s32);
+extern void func_08890E38(char *, s8);
+extern char *func_09A7B790(s32, u16);
+extern void func_08827918(char *, s32, s32, char *, s32, s32);
+extern int func_0880E8F0(char *, char *, ...);
+extern void func_088912BC(char *, s16, s16, char *);
+extern void func_088920A8(char *, s16, s16, char *, ...);
+extern void func_08833290(char *, s32, s32, char *, s32);
+extern void func_088BA704(s32, s32);
+extern char *func_0885151C(char *, u16);
+
+void func_09C257C8_game_sub(char *arg0) {
+    char out[0x200];
+    char buf[0x200];
+    s32 k;
+    char *g;
+    s16 n;
+    s16 i;
+    s16 x;
+    s16 y;
+    s16 w;
+    s16 h;
+    s32 off;
+    char *text;
+    u16 *p;
+    s8 len;
+    s8 v;
+
+    k = *(s32 *)(D_08A631A0 + 0xF80000 - 0x5A8C);
+    v = arg0[0x1F9];
+    if (v == -1) {
+        return;
+    }
+    if (v >= 100) {
+        return;
+    }
+    n = v;
+    if (*(u8 *)(arg0 + 0x152) == 7 && (arg0[0x1FA] & 0x10)) {
+        n++;
+    }
+    i = n;
+    off = i * 8;
+    x = *(s16 *)(D_09CD0720_game_sub + off);
+    y = *(s16 *)(D_09CD0722_game_sub + off);
+    w = *(s16 *)(D_09CD0724_game_sub + off);
+    h = *(s16 *)(D_09CD0726_game_sub + off);
+    g = D_089CBBEC;
+    g[0x534] = 10;
+    func_08890E08(D_08A631A8, 1);
+    func_08825DA8(g);
+    func_0882DCA0(D_089CBBEC, x, y, w, h, 0xFF);
+    func_08890DE8(D_08A631A8, 14, 14);
+    func_08890E40(D_08A631A8, 16);
+    func_08890E38(D_08A631A8, 0);
+    text = func_09A7B790(D_09B22D70, D_09B05DE0[i]);
+    if (i == 7 || i == 8 || i == 9 || i == 10 || i == 1) {
+        func_08827918(D_089CBBEC, (u16)(x + w / 2), (u16)(y + 10), text, 14, 16);
+    } else {
+        if (i == 4) {
+            p = (u16 *)(arg0 + 0x2F0);
+            len = 0;
+            if (*p != 0) {
+                do {
+                    buf[len] = ' ';
+                    len++;
+                    p++;
+                } while (*p != 0);
+            }
+            buf[len] = 0;
+            func_0880E8F0(out, text, buf);
+            {
+                s16 t[21] = { 0, 0, 0, 11, 3, 0, 12, 3, 0, 8, 3, 4, 8, 3, 4, 8, 3, 4, 0, 0, 0 };
+                func_088912BC(D_08A631A8, x + 8 + t[k * 3] * 8 + t[k * 3 + 2], y + t[k * 3 + 1] * 16 + 10,
+                              arg0 + 0x2F0);
+            }
+        } else if (i == 11) {
+            func_0880E8F0(out, text, *(u8 *)(arg0 + 0x1F8) / 30 + 1);
+        } else {
+            func_0880E8F0(out, text);
+        }
+        func_088920A8(D_08A631A8, x + 6, y + 10, out);
+    }
+    if (i == 4) {
+        func_08833290(D_089CBBEC, 16, 2, arg0 + 0x280, 0);
+    }
+    if (arg0[0x1FA] & 1) {
+        s16 t2[7] = { 0, 24, 24, 4, 24, 24, 0 };
+        func_088BA704((u16)(x + w / 2 - 0x54 + t2[k]), (u16)(y + h - 0x16));
+    }
+    if (arg0[0x1FA] & 2) {
+        text = func_09A7B790(D_09B22D70, D_09B05DFC);
+        func_08827918(D_089CBBEC, (u16)(x + w / 2), (u16)(y + h - 0x16), text, 14, 16);
+    }
+    if (arg0[0x1FA] & 4) {
+        text = func_09A7B790(D_09B22D70, D_09B05DF8);
+        func_08827918(D_089CBBEC, (u16)(x + w / 2), (u16)(y + h - 0x26), text, 14, 16);
+    }
+    if (arg0[0x1FA] & 8) {
+        text = func_09A7B790(D_09B22D70, D_09B05DFA);
+        func_08827918(D_089CBBEC, (u16)(x + w / 2), (u16)(y + h - 0x36), text, 14, 16);
+    }
+    if (arg0[0x1FA] & 0x10) {
+        text = func_0885151C(D_089CC438, D_089AC588[*(u8 *)(arg0 + 0x166)]);
+        func_088920A8(D_08A631A8, (s16)(u16)(x + w / 2 - 0x2A), (s16)(u16)(y + h - 0x16), D_09CD05E0_game_sub,
+                      text);
+    }
+}

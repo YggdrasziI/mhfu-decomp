@@ -61,7 +61,7 @@ section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
 file = "overlays/game_sub.ovl"
 splat = "splat.game_sub.yaml"
 relocatable = false
-section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+section_align = { ".text" = 8, ".rodata" = 8, ".data" = 8 }  # notes/OVERLAYS.md
 
 [modules.game_task]
 file = "overlays/game_task.ovl"

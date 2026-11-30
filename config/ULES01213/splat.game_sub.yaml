@@ -27,6 +27,7 @@ options:
   symbol_addrs_path:
     - config/ULES01213/symbol_addrs.boot.txt
     - config/ULES01213/symbol_addrs.txt
+    - config/ULES01213/symbol_addrs.game_sub.txt
   undefined_funcs_auto_path: build/ULES01213/game_sub.undefined_funcs_auto.txt
   undefined_syms_auto_path: build/ULES01213/game_sub.undefined_syms_auto.txt
   # symbols outside this overlay: func_08890144, D_089CC438, as in BOOT.BIN; the
@@ -186,7 +187,27 @@ segments:
       - [0xA898, c, overlays/game_sub/unit_09C23898]
       - [0xAB20, c, overlays/game_sub/unit_09C23B20]
       - [0xAE60, c, overlays/game_sub/unit_09C23E60]
-      - [0xB0A0, asm, text_09C240A0]
+      - [0xB0A0, cpp, overlays/game_sub/unit_09C240A0]
+      - [0xB618, c, overlays/game_sub/unit_09C24618]
+      - [0xB730, asm, text_09C24730]
+      - [0xC3E8, cpp, overlays/game_sub/unit_09C253E8]
+      - [0xC7C8, c, overlays/game_sub/unit_09C257C8]
+      - [0xCDA0, c, overlays/game_sub/unit_09C25DA0]
+      - [0xCE70, c, overlays/game_sub/unit_09C25E70]
+      - [0xCEE8, c, overlays/game_sub/unit_09C25EE8]
+      - [0xD390, c, overlays/game_sub/unit_09C26390]
+      - [0xD4A8, c, overlays/game_sub/unit_09C264A8]
+      - [0xD530, c, overlays/game_sub/unit_09C26530]
+      - [0xD678, c, overlays/game_sub/unit_09C26678]
+      - [0xD7D0, asm, text_09C267D0]
+      - [0xDAE0, c, overlays/game_sub/unit_09C26AE0]
+      - [0xE1A8, c, overlays/game_sub/unit_09C271A8]
+      - [0xE418, c, overlays/game_sub/unit_09C27418]
+      - [0xE528, c, overlays/game_sub/unit_09C27528]
+      - [0xE5C8, c, overlays/game_sub/unit_09C275C8]
+      - [0xE610, c, overlays/game_sub/unit_09C27610]
+      - [0xE8F0, cpp, overlays/game_sub/unit_09C278F0]
+      - [0xEB30, asm, text_09C27B30]
       - [0x3DF68, c, overlays/game_sub/unit_09C56F68]
       - [0x3DFB0, asm, text_09C56FB0]
       - [0x8DB20, c, overlays/game_sub/unit_09CA6B20]
@@ -196,6 +217,8 @@ segments:
       - [0xb6100, data, data_09CCF100]
       - [0xB7568, .data, overlays/game_sub/unit_09C1F628]  # pointer to member {0, -1, func_09C1F8A0_game_sub}
       - [0xB7574, data, data_09CD0574]
+      - [0xB7798, .data, overlays/game_sub/unit_09C257C8]  # initialised local arrays
+      - [0xB77D8, data, data_09CD07D8]
       - { start: 0xE0300, type: .rodata, name: overlays/game_sub/unit_09C19080, linker_section_order: .data }  # jump tables
       - { start: 0xE0340, type: .rodata, name: overlays/game_sub/unit_09C1B318, linker_section_order: .data }
       - { start: 0xE0360, type: .rodata, name: overlays/game_sub/unit_09C1B3E8, linker_section_order: .data }
@@ -206,6 +229,8 @@ segments:
       - [0xE0430, data, data_09CF9430]
       - { start: 0xE0438, type: .rodata, name: overlays/game_sub/unit_09C224C0, linker_section_order: .data }
       - [0xE0460, data, data_09CF9460]
+      - { start: 0xE0500, type: .rodata, name: overlays/game_sub/unit_09C271A8, linker_section_order: .data }
+      - [0xE0590, data, data_09CF9590]
       - { start: 0xe2780, type: bss, vram: 0x09CFB780, name: bss_09CFB780 }
 
   - [0xe2780]

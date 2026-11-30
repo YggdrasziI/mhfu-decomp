@@ -3908,6 +3908,34 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   callees defined `(void)` that the original calls with a0 set
   (func_09C1A900/1A998/1AAC0/1AB38/1BFA0_game_sub, func_0883E400) took an
   unused parameter; their code is unchanged.
+- game_sub batch 6 (2026-11-30, 0x09C240A0-0x09C27B30: 18 of 20 matched).
+  objdiff does not compare the targets of a jump table: a table whose
+  entries point a few instructions off still scores 100 %, and only the
+  image checksum shows it. In func_09C271A8_game_sub cases 10-14 share one
+  `if (j != 14) break;` test before the body (entries 10-14 at the test,
+  15-17 at `ok = 0` before it); with 10-13 placed after the test the code was
+  identical and four entries were 8 bytes off. A global record copied as one
+  C++ struct whose fields splat names one by one (`D_x+2` vs `D_y`): give the
+  record its size in `config/ULES01213/symbol_addrs.game_sub.txt`
+  (`// size:0x14`; splat refuses `type:data`), func_09C240A0_game_sub; declare
+  it `const` to fix the load order of the copy. game_sub aligns each `.data`
+  section on 8 like `.text` and `.rodata` (12 bytes at 0x09CD0568 then a zero
+  word, 0x2A bytes at 0x09CD0798 then padding to 0x09CD07C8): `".data" = 8`
+  in its `section_align` (func_09C257C8_game_sub owns two initialised local
+  arrays). `__ashldi3` with `sra a3, a2, 31`: a 64-bit count, `(u64)1 <<
+  (s64)n` or `b = 1; b <<= n;` (func_09C26530_game_sub,
+  func_09C24730_game_sub). 64-bit read-modify-OR with a dead 64-bit add
+  between the halves: read lo + (hi << 32) into a local, OR in separate
+  statements, store (func_09C26AE0_game_sub). `and`/`or` operands swapped on
+  a 64-bit mask: load the word into a `u64` local first
+  (func_09C27610_game_sub, func_09C26530_game_sub). A `u8` counter re-masked
+  at each use but kept in one saved register: `s32 i`, `i = (u8)(i + 1)`,
+  `(u8)i` at each use (func_09C253E8_game_sub). Field `+= (u16)f` for a float
+  to unsigned conversion without `andi` (func_09C25EE8_game_sub). A
+  loop-invariant mask that takes a low argument register: write it where it
+  is used, no local (func_09C26390_game_sub). A 4-byte member copied with
+  `lwc1` in a C++ struct copy but written as bytes elsewhere: a union with an
+  `s32` (func_09C267D0_game_sub).
 
 ## Open symptoms
 

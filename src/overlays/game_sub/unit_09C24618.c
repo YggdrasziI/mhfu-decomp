@@ -1,0 +1,53 @@
+/* unit_09C24618: 0x09C24618-0x09C24730, overlay game_sub.ovl (ULES01213)
+ * Bounds (hypothesis): one function, func_09C24618_game_sub.
+ */
+
+/* func_09C24618_game_sub */
+#pragma optimize_for_size off
+typedef signed char s8;
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32; typedef unsigned int u32;
+
+typedef float f32;
+typedef union { f32 w[5]; struct { s16 x; u16 y; s16 a, b, c, f, g, h, i, j; } s; } Box;
+typedef struct { s16 w[6]; s16 x; u16 y; u16 h; s16 r[11]; } Out;
+
+extern char *D_08A631A8;
+extern char *D_089CBBEC;
+extern s32 D_09B22D70;
+extern Box D_09CD0640_game_sub;
+extern u16 D_09B05D68[];
+
+extern void func_0882FA24(Out *, Box *, char *, s32, s32);
+extern void func_0882F580(char *, Out *, char *, s32, s32, s32);
+extern int func_088915B0(char *, s32, s16, s8, char *, ...);
+extern char *func_09A7B790(s32, u16);
+
+void func_09C24618_game_sub(char *arg0) {
+    s16 buf[6];
+    Out out;
+    u16 y;
+    s32 i;
+    u8 v;
+
+    buf[5] = 0;
+    buf[4] = 0;
+    buf[3] = 0;
+    buf[2] = 0;
+    buf[1] = 0;
+    buf[0] = 0;
+    v = (arg0 + 0x1E4)[*(u8 *)(arg0 + 0x154)];
+    if (v != 0) {
+        buf[v - 1] = 5;
+    } else {
+        buf[5] = 5;
+    }
+    func_0882FA24(&out, &D_09CD0640_game_sub, 0, 0, 0);
+    func_0882F580(D_089CBBEC, &out, 0, *(u8 *)(arg0 + 0x155), 0xFF, 0);
+    y = out.y;
+    for (i = 0; i < 6; i++, y += out.h) {
+        func_088915B0(D_08A631A8, out.x, (s16)y, (s8)buf[i], func_09A7B790(D_09B22D70, D_09B05D68[i + 1]));
+    }
+}
