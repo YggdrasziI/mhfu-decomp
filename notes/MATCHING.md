@@ -4022,6 +4022,17 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   pointers to member stored one after the other share one stack temporary
   (frame grows by 0x10): give the second field a different pointer-to-member
   type so each store reloads `__ptmf_null` (func_09C2EBA0_game_sub).
+- game_sub batch 11 (2026-11-30, 0x09C2FCB0-0x09C33678: 43 of 43 matched).
+  Pool object constructors again, in families of identical instruction
+  shape: one source per family was written and checked, the other members
+  (31 of 43) were made from it by substituting the constants and symbols
+  that differ between the two assemblies, in instruction order, and each
+  was checked on its own. When the constructor call's result is passed to
+  a second constructor that returns the object (`o = func_09D1C878(o)`),
+  the original copies it to `s0` and tests `s0` with a `nop` slot: write
+  `o = func_09C56EC8_game_sub(K, mem); if (o != 0)` as two statements; the
+  assignment in the condition tests `v0` with the copy in the slot
+  (97-98 %).
 
 ## Open symptoms
 

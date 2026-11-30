@@ -1,0 +1,50 @@
+/* unit_09C307D8: 0x09C307D8-0x09C308DC, overlay game_sub.ovl (ULES01213)
+ * Bounds (hypothesis): one function, func_09C307D8_game_sub.
+ */
+
+/* func_09C307D8_game_sub: allocates a 0xA0-byte object from the pool at
+ * D_09D19760_game_sub + 0x19004, clears and constructs it
+ * (func_09CB1438_game_sub returns the object), frees the block if
+ * construction failed, then numbers it from the counter at p + 0x1902C. */
+
+typedef int s32;
+typedef unsigned int u32;
+
+extern char *D_09D19760_game_sub;
+extern char *func_08859B44(void *, s32, s32);
+extern void func_08859C40(void *, char *);
+extern void memset(void *, s32, s32);
+extern char *func_09C56EC8_game_sub(s32, char *);
+extern char *func_09CB1438_game_sub(char *);
+
+static inline char *alloc_obj(void) {
+    char *base = D_09D19760_game_sub;
+    char *mem = func_08859B44(base + 0x19004, 0xA0, 0x10);
+    char *o;
+
+    if (mem != 0) {
+        memset(mem, 0, 0xA0);
+        o = func_09C56EC8_game_sub(0xA0, mem);
+        if (o != 0) {
+            o = func_09CB1438_game_sub(o);
+        }
+        if (o == 0) {
+            func_08859C40(base + 0x19004, mem);
+        }
+        return o;
+    }
+    return 0;
+}
+
+char *func_09C307D8_game_sub(char *p) {
+    char *o = alloc_obj();
+    u32 n;
+
+    if (o != 0) {
+        n = *(s32 *)(p + 0x1902C);
+        *(s32 *)(p + 0x1902C) = n + 1;
+        *(u32 *)(o + 0x20) = (n << 8 >> 8) | 0x28000000;
+        return o;
+    }
+    return 0;
+}
