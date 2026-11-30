@@ -3936,6 +3936,33 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   is used, no local (func_09C26390_game_sub). A 4-byte member copied with
   `lwc1` in a C++ struct copy but written as bytes elsewhere: a union with an
   `s32` (func_09C267D0_game_sub).
+- game_sub batch 7 (2026-11-30, 0x09C27B30-0x09C29E40: 20 of 20 matched).
+  A jump table followed by a zero word in the image (0x09CF9590, 17 words;
+  0x09CF95D8, 9 words): the object's `.rodata` holds the table only, so the
+  zero word is its own `data` piece after the `.rodata` one, else the
+  overlay is 4 bytes short (func_09C27E38_game_sub, func_09C296A8_game_sub).
+  Unrolled speed loop whose body wants `D + off` but whose remainder pass
+  wants `off + D`: index a wrapper struct inside a `static inline` helper
+  that takes a typed struct pointer, `b->ent[i].f = 0`
+  (func_09C27D68_game_sub). Counter and strength-reduced offset swapped in
+  saved registers where no declaration order helps: declare the counter in
+  a block around that loop only (func_09C296A8_game_sub). Large functions
+  with the same loop shape repeated: one counter local per loop, then a
+  hill-climb over declaration order (func_09C28DB8_game_sub,
+  func_09C27E38_game_sub, func_09C29B48_game_sub; two loops in a row in
+  func_09C28A50_game_sub). A loop-invariant compare tested in place in the
+  original but hoisted in ours: `x <= 10` / `x > 1` rather than `x < 11` /
+  `x >= 2`; the 64-bit `b <<= 1` scheduled after the counter: put it in the
+  `for` step after `k++` (func_09C27E38_game_sub). Record fields at full
+  offsets from a stepped base (`lui 0x7` rebuilt at each access): speed
+  setting and `*(T *)(base + 0x69BEC)` (func_09C289F0_game_sub). A bound
+  guard then a field test, `beqz`/`nop`, `b` with `li 1`, separate `li 0`:
+  one `&&` condition, `return 1;`, then `return 0;`; with the loaded value
+  on the left (`*p >= idx`) for `slt v0` (func_09C29548_game_sub,
+  func_09C29598_game_sub, func_09C29630_game_sub). A u8 flag selecting one
+  of two members with `andi` and `bnezl`: `flag == 0 ? e->r : e->r2`;
+  default block right after the compares: `default:` first, then the cases
+  ascending (func_09C29B48_game_sub).
 
 ## Open symptoms
 
