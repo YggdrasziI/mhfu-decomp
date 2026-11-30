@@ -4033,6 +4033,25 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   `o = func_09C56EC8_game_sub(K, mem); if (o != 0)` as two statements; the
   assignment in the condition tests `v0` with the copy in the slot
   (97-98 %).
+- game_sub batch 12 (2026-11-30, 0x09C33678-0x09C35730: 20 of 20 matched).
+  func_09C33C48_game_sub is the same code as func_0886789C in BOOT.BIN:
+  grep the matched sources for an overlay function's callees and globals
+  before writing it. A null test inside a do-while that must be `beqzl x,
+  end` with `v0 = 0` in the slot: a one-case `switch ((s32)x) { case 0:
+  return 0; }` (`if (x == 0) return 0;` inverts it, `break` loses the zero)
+  (func_09C33980_game_sub). Zero-terminated table search with the first id
+  loaded before the guard: speed setting and `for (cur = p->id; cur != 0;
+  cur = p->id)` (func_09C343B0_game_sub). `(u8)((x & 0xFF000000) >> 24)`
+  for `and` then `ext 24, 8` (func_09C33678_game_sub). Swapped `addu` on a
+  sum of a shifted call result and a scaled load: cast the whole sum,
+  `(s32)((char *)(f() << 4) + n * 8)` (func_09C339D8_game_sub). Scaled slot
+  offsets reused by later calls: `s32` locals assigned just before first
+  use, operand order chosen at each use (func_09C33EE0_game_sub). Float
+  compares in func_09C34778_game_sub (0xFB4, capsule test, C++): write
+  `if (d <= r) { ...; return 1; } return 0;`, not `if (!(d <= r)) return
+  0;`; operand order of a VFPU helper at some call sites needs a variant
+  taking references; the order of two independent float statements fixes
+  a float register.
 
 ## Open symptoms
 
