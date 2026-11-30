@@ -4070,6 +4070,26 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   sums for an inline `vec_set` computed into locals in the original order
   (func_09C36AA8_game_sub). A division scheduled before an asm block:
   compute it into a local first (func_09C368D0_game_sub).
+- game_sub batch 14 (2026-11-30, 0x09C37AC0-0x09C3B068: 20 of 20 matched).
+  Collision code over a grid of entries. Base registers of VFPU asm helper
+  calls: search every parameter order of each helper by script (a macro
+  wrapper `#define f(a,b) f_(b,a)` makes it cheap); one call site can need
+  its own order (func_09C3ACE0_game_sub, func_09C37F30_game_sub,
+  func_09C3A550_game_sub). A float parameter of the function itself placed
+  before an integer one fixes the order of the prologue copies
+  (func_09C391C8_game_sub, func_09C38AA8_game_sub, func_09C3A820_game_sub).
+  A local buffer placed among the scalars: `aligned(16)` or a `Vec` array
+  type; a frame exactly 0x10 too small: the top local is a two-`Vec`
+  struct. A `-1` list end kept in a saved register: test `(u32)e !=
+  0xFFFFFFFF` (func_09C3AAA8_game_sub). A bit-field bit 5 read as `sll 26;
+  srl 31`: mwcc allocates bit-fields from the low bit, `u8 lo:5; u8 b:1`
+  (func_09C397D8_game_sub). Float bits read as `u32` then converted back:
+  `u32 i = *(u32 *)&f;` locals, not a union (func_09C3A220_game_sub,
+  func_09C39A20_game_sub). A 0x14-byte record copied as four words then
+  one: `struct { f32 a[4]; f32 c; }`, not `const`, and the record sized in
+  `symbol_addrs.game_sub.txt` (func_09C38988_game_sub). The same block
+  inlined twice with rotated loop registers in the second copy: write it
+  out twice with one counter set per copy (func_09C386E8_game_sub).
 
 ## Open symptoms
 
