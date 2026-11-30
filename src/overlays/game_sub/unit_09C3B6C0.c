@@ -1,0 +1,22 @@
+/* unit_09C3B6C0: 0x09C3B6C0-0x09C3B6F8, overlay game_sub.ovl (ULES01213)
+ * Bounds (hypothesis): one function, func_09C3B6C0_game_sub.
+ */
+
+/* func_09C3B6C0_game_sub: searches the word list at 0x22C for a value. */
+typedef int s32;
+
+s32 func_09C3B6C0_game_sub(char *p, s32 id) {
+    s32 n = *(s32 *)(p + 0x254);
+    s32 i = 0;
+
+    if (n > 0) {
+        do {
+            if (id == *(s32 *)(p + 0x22C)) {
+                return 1;
+            }
+            i++;
+            p += 4;
+        } while (i < n);
+    }
+    return 0;
+}

@@ -4090,6 +4090,27 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   `symbol_addrs.game_sub.txt` (func_09C38988_game_sub). The same block
   inlined twice with rotated loop registers in the second copy: write it
   out twice with one counter set per copy (func_09C386E8_game_sub).
+- game_sub batch 15 (2026-12-01, 0x09C3B068-0x09C3DE10: 19 of 20 matched,
+  func_09C3C1B8_game_sub NonMatching at 99.92 %, two register pairs).
+  Swept-sphere and triangle tests. The scripted search over the parameter
+  orders of VFPU asm helpers again fixed most base-register swaps. Stack
+  slots of locals: mwcc gives the last declared local the lowest address,
+  so declare them in reverse of the original's offsets; buffers that sit
+  below an inlined helper's temporaries are locals of a second static
+  inline helper (func_09C3D3E8_game_sub). A float scratch slot allocated
+  late for an inline result used as an argument: assign the result to a
+  local first (func_09C3B068_game_sub). A float expression stuck near
+  90 %: the source order of the statements (here the denominator before
+  the numerator) sets the float registers even when the output computes
+  in the other order (func_09C3D920_game_sub). Swapped `mult` operands
+  from inline float-to-int conversions: convert into `s32` locals first
+  (func_09C3B620_game_sub). A switch whose default path falls out to a
+  shared `return 1;` after it, with the main case ending in `break;`, not a
+  `default: return 1;` (func_09C3BD98_game_sub). A search loop with a
+  `blez` guard and the step in the `bnel` slot: `if (n > 0) do { ... }
+  while (i < n);` (func_09C3B6C0_game_sub). Arms that each return in a
+  tail selection: a static inline helper with the common case last
+  (func_09C3DA00_game_sub).
 
 ## Open symptoms
 
