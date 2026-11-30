@@ -3963,6 +3963,31 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   of two members with `andi` and `bnezl`: `flag == 0 ? e->r : e->r2`;
   default block right after the compares: `default:` first, then the cases
   ascending (func_09C29B48_game_sub).
+- game_sub batch 8 (2026-11-30, 0x09C29E40-0x09C2BD08: 20 of 20 matched).
+  One counter local per loop again fixed the second loop of five clear-then-
+  copy functions (func_09C2A068/A248/A410/A5E0/A828_game_sub). A large
+  constant split into `lui` and an odd offset: put the table base in a
+  pointer local first (func_09C2A410_game_sub). A counted loop the original
+  enters at the body, ours with a `b` to the test: `i = 0; do { } while
+  (++i < N);` (func_09C2AB58_game_sub). A table byte loaded before a `jal`
+  and compared with its result: read it into an `s32` local before the call,
+  or put the table read on the left of the compare (func_09C2A5E0_game_sub,
+  func_09C2AC10_game_sub). Initialised local arrays copied in the middle of
+  the function: declare them in nested blocks opened where each copy happens;
+  a clamp kept in `v0` then `seb`: a `static inline` clamp helper returning
+  `s32`, cast at the call (func_09C2AC10_game_sub, which owns 0x09CD3220-
+  0x09CD3258). A global record copied whole: `const` moved its first load up
+  among the register saves here, so try with and without it
+  (func_09C2B008_game_sub; `D_09CD3258_game_sub` sized 0x14). Callee
+  parameter types decide scheduling: an `s32` parameter rather than `s8`/
+  `s16` let a ternary go straight to `a1` and kept a load order
+  (func_09C2B278_game_sub). A loop pointer held both in an argument register
+  and a saved register: two variables, the parameter steering the loop and a
+  copy for the uses after the call (func_09C2B730_game_sub). `beqzl` where
+  the original has `beqz`/`nop` to a shared `return 0`: an earlier branch
+  that also returns 0 falls through an `if / else if` chain instead of its
+  own `return 0;` (func_09C2B9B0_game_sub). func_09C2ABC8_game_sub takes an
+  unused parameter, which func_09C2AC10_game_sub passes.
 
 ## Open symptoms
 

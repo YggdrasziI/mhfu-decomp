@@ -227,7 +227,27 @@ segments:
       - [0x10688, c, overlays/game_sub/unit_09C29688]
       - [0x106A8, c, overlays/game_sub/unit_09C296A8]
       - [0x10B48, c, overlays/game_sub/unit_09C29B48]
-      - [0x10E40, asm, text_09C29E40]
+      - [0x10E40, c, overlays/game_sub/unit_09C29E40]
+      - [0x11068, c, overlays/game_sub/unit_09C2A068]
+      - [0x11248, c, overlays/game_sub/unit_09C2A248]
+      - [0x11410, c, overlays/game_sub/unit_09C2A410]
+      - [0x115E0, c, overlays/game_sub/unit_09C2A5E0]
+      - [0x11828, c, overlays/game_sub/unit_09C2A828]
+      - [0x119E8, c, overlays/game_sub/unit_09C2A9E8]
+      - [0x11B58, c, overlays/game_sub/unit_09C2AB58]
+      - [0x11BC8, c, overlays/game_sub/unit_09C2ABC8]
+      - [0x11C10, c, overlays/game_sub/unit_09C2AC10]
+      - [0x12008, cpp, overlays/game_sub/unit_09C2B008]
+      - [0x12270, c, overlays/game_sub/unit_09C2B270]
+      - [0x12278, c, overlays/game_sub/unit_09C2B278]
+      - [0x12730, c, overlays/game_sub/unit_09C2B730]
+      - [0x12998, c, overlays/game_sub/unit_09C2B998]
+      - [0x129A0, c, overlays/game_sub/unit_09C2B9A0]
+      - [0x129A8, c, overlays/game_sub/unit_09C2B9A8]
+      - [0x129B0, c, overlays/game_sub/unit_09C2B9B0]
+      - [0x12B88, c, overlays/game_sub/unit_09C2BB88]
+      - [0x12BD8, c, overlays/game_sub/unit_09C2BBD8]
+      - [0x12D08, asm, text_09C2BD08]
       - [0x3DF68, c, overlays/game_sub/unit_09C56F68]
       - [0x3DFB0, asm, text_09C56FB0]
       - [0x8DB20, c, overlays/game_sub/unit_09CA6B20]
@@ -242,6 +262,8 @@ segments:
       - [0xBA1C0, .data, overlays/game_sub/unit_09C296A8]  # initialised local arrays
       - [0xBA1F8, .data, overlays/game_sub/unit_09C29B48]  # initialised local array
       - [0xBA208, data, data_09CD3208]
+      - [0xBA220, .data, overlays/game_sub/unit_09C2AC10]  # initialised local arrays
+      - [0xBA258, data, data_09CD3258]
       - { start: 0xE0300, type: .rodata, name: overlays/game_sub/unit_09C19080, linker_section_order: .data }  # jump tables
       - { start: 0xE0340, type: .rodata, name: overlays/game_sub/unit_09C1B318, linker_section_order: .data }
       - { start: 0xE0360, type: .rodata, name: overlays/game_sub/unit_09C1B3E8, linker_section_order: .data }

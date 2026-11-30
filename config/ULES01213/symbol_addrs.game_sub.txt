@@ -2,3 +2,6 @@
 // func_09C240A0_game_sub copies this 0x14-byte record as one struct (its only
 // user); without a size splat names each field it loads separately.
 D_09CD0610_game_sub = 0x09CD0610; // size:0x14
+// func_09C2B008_game_sub copies this 0x14-byte record as one struct (its only
+// user).
+D_09CD3258_game_sub = 0x09CD3258; // size:0x14
