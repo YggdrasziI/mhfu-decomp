@@ -102,3 +102,4 @@ shows the overlays apart, against the code of all 298 (`[progress]` of decomp.to
 taken from that file give the matched code as a percentage only (the file
 does not keep the byte count); the units are the `c` / `cpp` pieces of the
 splat yaml at that commit.
+| 2026-11-30 | `7b9dfca` | 954632 / 1089072 bytes (87.66 %) | 3209 / 3581 | 2528 | game_sub.ovl seventh region batch (20 functions linked, all 100 %); overlays apart 97248 / 4695852 bytes (2.07 %); whole game 18.18 % |
