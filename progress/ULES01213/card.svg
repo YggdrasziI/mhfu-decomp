@@ -8,14 +8,14 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 </style>
 <rect class="bg" x="0.5" y="0.5" width="759" height="513" rx="6"/>
 <text class="t b" x="16" y="34">Monster Hunter Freedom Unite (ULES01213)</text>
-<text class="m" x="744" y="34" text-anchor="end">commit 85c8acf</text>
+<text class="m" x="744" y="34" text-anchor="end">commit 04717d0</text>
 <text class="t" x="16" y="60">Code</text>
 <rect class="track" x="186" y="49" width="300" height="12" rx="3"/>
 <rect class="fuzzy" x="186" y="49" width="273.2" height="12" rx="2"/>
-<rect class="perfect" x="186" y="49" width="263.0" height="12" rx="2"/>
-<rect class="linked" x="186" y="49" width="262.6" height="12" rx="2"/>
-<text class="t" x="674" y="60" text-anchor="end">954,632 / 1,089,072 bytes</text>
-<text class="m" x="744" y="60" text-anchor="end">87.66 %</text>
+<rect class="perfect" x="186" y="49" width="263.2" height="12" rx="2"/>
+<rect class="linked" x="186" y="49" width="262.8" height="12" rx="2"/>
+<text class="t" x="674" y="60" text-anchor="end">955,420 / 1,089,072 bytes</text>
+<text class="m" x="744" y="60" text-anchor="end">87.73 %</text>
 <text class="t" x="16" y="86">Data</text>
 <rect class="track" x="186" y="75" width="300" height="12" rx="3"/>
 <rect class="fuzzy" x="186" y="75" width="2.6" height="12" rx="2"/>
@@ -25,11 +25,11 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <text class="m" x="744" y="86" text-anchor="end">0.86 %</text>
 <text class="t" x="16" y="112">Functions</text>
 <rect class="track" x="186" y="101" width="300" height="12" rx="3"/>
-<rect class="fuzzy" x="186" y="101" width="268.8" height="12" rx="2"/>
-<rect class="perfect" x="186" y="101" width="268.8" height="12" rx="2"/>
-<rect class="linked" x="186" y="101" width="268.7" height="12" rx="2"/>
-<text class="t" x="674" y="112" text-anchor="end">3,209 / 3,581</text>
-<text class="m" x="744" y="112" text-anchor="end">89.61 %</text>
+<rect class="fuzzy" x="186" y="101" width="268.9" height="12" rx="2"/>
+<rect class="perfect" x="186" y="101" width="268.9" height="12" rx="2"/>
+<rect class="linked" x="186" y="101" width="268.8" height="12" rx="2"/>
+<text class="t" x="674" y="112" text-anchor="end">3,210 / 3,581</text>
+<text class="m" x="744" y="112" text-anchor="end">89.64 %</text>
 <text class="t b" x="16" y="146">Code by region</text>
 <text class="t" x="16" y="172">C library</text>
 <rect class="track" x="186" y="161" width="300" height="12" rx="3"/>
@@ -38,10 +38,10 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <text class="t" x="16" y="198">Game (Metrowerks)</text>
 <rect class="track" x="186" y="187" width="300" height="12" rx="3"/>
 <rect class="fuzzy" x="186" y="187" width="297.8" height="12" rx="2"/>
-<rect class="perfect" x="186" y="187" width="286.5" height="12" rx="2"/>
-<rect class="linked" x="186" y="187" width="286.1" height="12" rx="2"/>
-<text class="t" x="674" y="198" text-anchor="end">946,660 / 991,232 bytes</text>
-<text class="m" x="744" y="198" text-anchor="end">95.50 %</text>
+<rect class="perfect" x="186" y="187" width="286.7" height="12" rx="2"/>
+<rect class="linked" x="186" y="187" width="286.3" height="12" rx="2"/>
+<text class="t" x="674" y="198" text-anchor="end">947,448 / 991,232 bytes</text>
+<text class="m" x="744" y="198" text-anchor="end">95.58 %</text>
 <text class="t" x="16" y="224">VFPU code (unidentified)</text>
 <rect class="track" x="186" y="213" width="300" height="12" rx="3"/>
 <text class="t" x="674" y="224" text-anchor="end">0 / 11,432 bytes</text>
@@ -65,10 +65,10 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <text class="t" x="16" y="362">All 298 overlays</text>
 <rect class="track" x="186" y="351" width="300" height="12" rx="3"/>
 <rect class="fuzzy" x="186" y="351" width="20.9" height="12" rx="2"/>
-<rect class="perfect" x="186" y="351" width="20.0" height="12" rx="2"/>
-<rect class="linked" x="186" y="351" width="20.0" height="12" rx="2"/>
-<text class="t" x="674" y="362" text-anchor="end">313,420 / 4,695,852 bytes</text>
-<text class="m" x="744" y="362" text-anchor="end">6.67 %</text>
+<rect class="perfect" x="186" y="351" width="20.4" height="12" rx="2"/>
+<rect class="linked" x="186" y="351" width="20.4" height="12" rx="2"/>
+<text class="t" x="674" y="362" text-anchor="end">320,092 / 4,695,852 bytes</text>
+<text class="m" x="744" y="362" text-anchor="end">6.82 %</text>
 <text class="t" x="16" y="388">Task overlays (12)</text>
 <rect class="track" x="186" y="377" width="300" height="12" rx="3"/>
 <rect class="fuzzy" x="186" y="377" width="3.4" height="12" rx="2"/>
@@ -79,10 +79,10 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <text class="t" x="16" y="414">Sub overlays (2)</text>
 <rect class="track" x="186" y="403" width="300" height="12" rx="3"/>
 <rect class="fuzzy" x="186" y="403" width="119.3" height="12" rx="2"/>
-<rect class="perfect" x="186" y="403" width="114.7" height="12" rx="2"/>
-<rect class="linked" x="186" y="403" width="114.7" height="12" rx="2"/>
-<text class="t" x="674" y="414" text-anchor="end">287,944 / 753,168 bytes</text>
-<text class="m" x="744" y="414" text-anchor="end">38.23 %</text>
+<rect class="perfect" x="186" y="403" width="117.4" height="12" rx="2"/>
+<rect class="linked" x="186" y="403" width="117.4" height="12" rx="2"/>
+<text class="t" x="674" y="414" text-anchor="end">294,616 / 753,168 bytes</text>
+<text class="m" x="744" y="414" text-anchor="end">39.12 %</text>
 <text class="t" x="16" y="440">em overlays (17)</text>
 <rect class="track" x="186" y="429" width="300" height="12" rx="3"/>
 <text class="t" x="674" y="440" text-anchor="end">0 / 1,353,520 bytes</text>
