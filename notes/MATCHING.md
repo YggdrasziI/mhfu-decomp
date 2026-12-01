@@ -4258,6 +4258,36 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   saved register: step the parameter itself (func_09C5F1A8_game_sub).
   Float parameter position also matters in the middle of a signature
   (func_09C5BAB8_game_sub: third).
+- game_sub batch 22 (2026-12-01, 0x09C60728-0x09C64888: 20 of 20
+  matched). Two base registers swapped in a `lv.q`/`sv.q` copy helper:
+  declare it `vec_copy(Vec *src, Vec *dst)` (func_09C60728_game_sub,
+  func_09C62A68_game_sub, func_09C61D58_game_sub); a `vtfm3` helper took
+  `(src, m, dst)`, found by trying every parameter order
+  (func_09C62788_game_sub). A copy of the fifth or sixth integer argument
+  scheduled before the first branch instead of in its slot: move the float
+  parameter before it in the definition (func_09C60CA0_game_sub). A
+  `blez` guard then a bottom-tested loop: `i = 0; if (n > 0) do { ... }
+  while (i < n);`, a `for` gives an entry `b` (func_09C64720_game_sub,
+  func_09C61CC0_game_sub). `andi` + `addiu -16` on a `u16` call result:
+  `(f() & 0x1F) - 16`, not `% 32` (func_09C62B80_game_sub). An extra `seh`
+  before an `addu` into a halfword field: type the parameter `s16`
+  (func_09C64858_game_sub). A `bnel` with the first store in its slot then
+  `b end; v0 = 0`: `if (o == 0) return 0; ...; return o;`
+  (func_09C647B8_game_sub). A byte default `x == 0 || x == 0xFF` with a
+  plain `bne` + nop where every local form gives `bnel`: read the field at
+  each test, or return early from a `static inline` helper
+  (func_09C62788_game_sub, func_09C62F48_game_sub). A `-1` stored in a loop
+  and hoisted to a saved register only in the original: field `u32`, store
+  `0xFFFFFFFF` (func_09C61D58_game_sub). `sltiu` + `beqzl` on an `s16`:
+  `if ((u32)i < 2)`. A global table address kept in a saved register
+  across an if/else: its own local before the `if`; a `b epilogue` right
+  after the compare chain: `default: return;` as the first label
+  (func_09C611A0_game_sub). A loop pointer step in the slot of every
+  `continue` but not of the back branch: `rec++;` at the end of the body
+  and before each `continue`, the counter alone in the `for` step;
+  `mul.s` operands commuted: the product in its own `f32` local; prologue
+  loads and spills settled by a statement-order hill-climb
+  (func_09C62F48_game_sub, 98.56 -> 99.84 %).
 - Retry of the NonMatching units in C with decomp-permuter (2026-12-01, 14
   functions: 3 matched, 2 improved). Two saved registers swapped between
   an integer value and a pointer, declaration order alone no help: the
