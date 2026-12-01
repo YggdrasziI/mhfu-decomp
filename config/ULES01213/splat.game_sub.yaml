@@ -433,7 +433,30 @@ segments:
       - [0x28B00, c, overlays/game_sub/unit_09C41B00]
       - [0x28BB0, c, overlays/game_sub/unit_09C41BB0]
       - [0x28C60, c, overlays/game_sub/unit_09C41C60]
-      - [0x28D10, asm, text_09C41D10]
+      - [0x28D10, c, overlays/game_sub/unit_09C41D10]
+      - [0x28D28, c, overlays/game_sub/unit_09C41D28]
+      - [0x28D78, c, overlays/game_sub/unit_09C41D78]
+      - [0x28DA0, cpp, overlays/game_sub/unit_09C41DA0]
+      - [0x28E58, asm, text_09C41E58]
+      - [0x291E8, c, overlays/game_sub/unit_09C421E8]
+      - [0x295E0, c, overlays/game_sub/unit_09C425E0]
+      - [0x29650, c, overlays/game_sub/unit_09C42650]
+      - [0x29CA0, c, overlays/game_sub/unit_09C42CA0]
+      - [0x29F00, cpp, overlays/game_sub/unit_09C42F00]
+      - [0x2A458, cpp, overlays/game_sub/unit_09C43458]
+      - [0x2BE70, c, overlays/game_sub/unit_09C44E70]
+      - [0x2BED8, c, overlays/game_sub/unit_09C44ED8]
+      - [0x2BF08, c, overlays/game_sub/unit_09C44F08]
+      - [0x2C040, c, overlays/game_sub/unit_09C45040]
+      - [0x2C090, c, overlays/game_sub/unit_09C45090]
+      - [0x2C0E0, c, overlays/game_sub/unit_09C450E0]
+      - [0x2C0F0, c, overlays/game_sub/unit_09C450F0]
+      - [0x2C100, asm, text_09C45100]
+      - [0x2FB78, c, overlays/game_sub/unit_09C48B78]
+      - [0x2FC30, asm, text_09C48C30]
+      - [0x34750, asm, text_09C4D750]
+      - [0x3C6E0, c, overlays/game_sub/unit_09C556E0]
+      - [0x3C7E8, asm, text_09C557E8]
       - [0x3DF68, c, overlays/game_sub/unit_09C56F68]
       - [0x3DFB0, asm, text_09C56FB0]
       - [0x8DB20, c, overlays/game_sub/unit_09CA6B20]
@@ -466,7 +489,8 @@ segments:
       - { start: 0xE05D8, type: .rodata, name: overlays/game_sub/unit_09C296A8, linker_section_order: .data }
       - [0xE05FC, data, data_09CF95FC]  # zero word after the jump table
       - { start: 0xE0600, type: .rodata, name: overlays/game_sub/unit_09C2C270, linker_section_order: .data }
-      - [0xE0698, data, data_09CF9698]
+      - { start: 0xE0698, type: .rodata, name: overlays/game_sub/unit_09C421E8, linker_section_order: .data }  # jump table
+      - [0xE06B8, data, data_09CF96B8]
       - { start: 0xe2780, type: bss, vram: 0x09CFB780, name: bss_09CFB780 }
 
   - [0xe2780]

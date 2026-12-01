@@ -4133,6 +4133,28 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   (func_09C41468_game_sub). An asm helper called from another inline
   helper is not inlined: write its asm block in place
   (func_09C3FB70_game_sub).
+- game_sub batch 17 (2026-12-01, 0x09C41D10-0x09C557E8 less three very
+  large functions: 19 of 20 matched, func_09C41E58_game_sub NonMatching at
+  99.56 %). Hit and damage handlers (func_09C42F00_game_sub,
+  func_09C43458_game_sub, 0x1A14 bytes) with virtual calls (C++).
+  A truncated float added to an `s16` field gives an extra `seh` with
+  `(s32)`: cast it `(s16)`. A float register one or two too low: set the
+  zero default before the preceding statement and read the field twice;
+  an `add.s` with a constant whose operands stay swapped: hold the
+  constant in a local (func_09C42F00_game_sub). A `u8` stack flag tested
+  through `addu v0, v0, zero`: `if (flag != 0)`, not `if (flag)`; a pointer
+  through two table levels plus an offset: `p = T[a].p[b]; p += c;`;
+  float sum operand order follows the tree shape (func_09C43458_game_sub).
+  A bounds-checked table read (`bltz`, then `slti; bnezl` with the load in
+  the slot): inline getter `if (i < 0 || i >= N) return 0; return t->e[i];`
+  (func_09C41DA0_game_sub). A byte register swap a few blocks before a
+  `jal`: the callee takes that byte as an argument; `beqzl ptr` to the
+  epilogue: test the load, then assign it (func_09C42650_game_sub).
+  `beqzl` to a shared `return 0` and a plain `bnez` to a separate one:
+  nested positive `if`s, `return 1` innermost, one `return 0` after
+  (func_09C44ED8_game_sub). A list loop whose early `continue` is a
+  `bnezl` followed by `b test` with the `next` load in its slot: write the
+  step out again before the `continue` (func_09C41E58_game_sub).
 
 ## Open symptoms
 
