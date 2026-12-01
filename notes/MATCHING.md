@@ -4209,6 +4209,15 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   (m2c dropped first-call and fifth arguments); two `beq` tests of
   consecutive constants: a two-case `switch`, not `||` (which folds to a
   range test).
+  func_09C4D750_game_sub (0x7F8C, 1507 calls, owns jtbl 0x09CF98B8): a
+  jump-table switch on the mode byte, each case a compare-chain switch on
+  the animation id, bodies rebuilt by script from the assembly. Every
+  empty id is its own `case X: break;` in its chain position (never
+  grouped). `beql x, K` to a block plus a `b` to another block setting
+  the same value: a one-case switch with the value repeated in `default`
+  (`if` / ternary / `&&` merge the identical assignments). `beql` to the
+  case, `b` to the else, then an inner `bne`: `case K: if (y == 3) { A;
+  break; } default: B;`.
 
 ## Open symptoms
 
