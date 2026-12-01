@@ -1,0 +1,70 @@
+/* unit_09C55C68: 0x09C55C68-0x09C55E44, overlay game_sub.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09C55C68_game_sub.
+ * NonMatching: not linked, compiled for the report only.
+ */
+/* game_sub.ovl 0x09C55C68
+ * NonMatching (99.87 %): the table-row address and its copy swap registers
+ * (a1/v1) before the loop.
+ */
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef short s16;
+typedef int s32;
+
+extern char *D_089CC438;
+extern s32 D_08A62D8C;
+extern char *D_08A631A0;
+extern char *D_09D1A060_game_sub;
+extern s32 func_08864348(float, char *, s32);
+extern s32 func_08865BAC(void *);
+extern s32 func_08866284(void *);
+extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, s32);
+extern u16 func_088900C4(char *, s32);
+
+s32 func_09C55C68_game_sub(char *arg0, s32 arg1, s32 arg2) {
+    s32 r;
+    s16 v;
+    s32 i;
+    char *p;
+    s32 off;
+    char *q;
+    u16 k;
+    s32 t;
+    s32 x;
+
+    r = 0;
+    v = 0;
+    if ((func_08865BAC(arg0) & 0xFF) == 1) {
+        if (func_08864348((float)arg1, arg0 + 0x80, 0) != 0) {
+            k = *(u16 *)(arg0 + 0x1E6);
+            if (k == *(u8 *)(D_089CC438 + 0x28)) {
+                if (*(s32 *)(arg0 + 0x278) & 0xE0000007) {
+                    p = D_09D1A060_game_sub + k * 0x84;
+                    q = p;
+                    i = 0;
+                    off = 0;
+                    do {
+                        if (*(u8 *)(p + 8) != 0 && v == 0) {
+                            v = *(u8 *)(q + off + 8);
+                        }
+                        i++;
+                        p += 0xC;
+                        off += 0xC;
+                    } while (i < 10);
+                }
+                x = (func_088900C4(D_08A631A0, 1) & 1) + arg2 * 2;
+                t = func_08866284(arg0);
+                r = func_08883B54(D_08A62D8C, 6, x, v, t, 0, arg0 + 0x200,
+                                  *(s32 *)(arg0 + 0x408), *(s32 *)(arg0 + 0x40C), 0, 0);
+                *(u8 *)(arg0 + 0x294) = v;
+            } else {
+                x = (func_088900C4(D_08A631A0, 1) & 1) + arg2 * 2;
+                t = func_08866284(arg0);
+                r = func_08883B54(D_08A62D8C, 6, x, *(u8 *)(arg0 + 0x294), t, 0,
+                                  arg0 + 0x200, *(s32 *)(arg0 + 0x408), *(s32 *)(arg0 + 0x40C), 0, 0);
+            }
+        }
+    }
+    return r;
+}

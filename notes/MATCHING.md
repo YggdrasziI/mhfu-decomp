@@ -4155,6 +4155,25 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   (func_09C44ED8_game_sub). A list loop whose early `continue` is a
   `bnezl` followed by `b test` with the `next` load in its slot: write the
   step out again before the `continue` (func_09C41E58_game_sub).
+- game_sub batch 18 (2026-12-01, 0x09C557E8-0x09C56F68: 31 of 32 matched,
+  func_09C55C68_game_sub NonMatching at 99.87 %, a1/v1 swapped on a row
+  address and its copy before a loop). Sound/effect request wrappers
+  around func_08883B54 / func_08883DE4 / func_08865F8C and a small C++
+  class. A pointer argument `p + K` set up too early (before the other
+  argument registers instead of in the `jal` slot): type the callee
+  parameter `char *` and pass the sum without an `(s32)` cast (seven
+  functions here). `p + K` hoisted into a saved register across a loop:
+  `#pragma opt_loop_invariants off` (func_09C56560_game_sub). Row-pointer
+  tables read back to back: char-offset arithmetic `*(T **)((char *)D + k
+  * SIZE)`, not struct indexing; when only the first read has its
+  registers swapped, put that row pointer in a local and add the index as
+  an integer `*(s8 *)((s32)q + idx)` (func_09C56938_game_sub,
+  func_09C55FA0_game_sub). A `__ptmf_test` constant {0, K, 0} with no
+  relocation (splat names it as a `.double` and a float) is a pointer to a
+  virtual member: a class with enough virtual functions declared only and
+  `&C::v_n`, n = (K - 8) / 4; the constant is the unit's `.data`
+  (func_09C56ED8_game_sub; D_09CE54C0_game_sub {0, 0x20, 0} is the next
+  slot, read in text_09C56FB0).
 
 ## Open symptoms
 

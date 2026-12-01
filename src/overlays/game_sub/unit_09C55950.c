@@ -1,0 +1,25 @@
+/* unit_09C55950: 0x09C55950-0x09C55A00, overlay game_sub.ovl (ULES01213)
+ * Bounds (hypothesis): one function, func_09C55950_game_sub.
+ */
+
+typedef int s32;
+typedef unsigned int u32;
+typedef unsigned char u8;
+
+extern char *D_089CC438;
+
+extern s32 func_08864348(float, char *, s32);
+extern s32 func_09C556E0_game_sub(char *p, s32 a, s32 b, char *c, s32 d, s32 e);
+
+s32 func_09C55950_game_sub(char *p, s32 frame, s32 a, s32 b) {
+    s32 r = 0;
+
+    if (*(u8 *)(p + 0x46A) == 0) {
+        if ((s32)((*(u32 *)(D_089CC438 + 0x6AF14) & 1) != 0) == 0) {
+            if (func_08864348((float)frame, p + 0x80, 0) != 0) {
+                r = func_09C556E0_game_sub(p, a, 0, p + 0x200, *(s32 *)(p + 0x408), b);
+            }
+        }
+    }
+    return r;
+}

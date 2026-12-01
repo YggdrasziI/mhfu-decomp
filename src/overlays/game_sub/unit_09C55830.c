@@ -1,0 +1,23 @@
+/* unit_09C55830: 0x09C55830-0x09C558BC, overlay game_sub.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09C55830_game_sub.
+ */
+/*
+ * func_09C55830_game_sub: when the frame given as an integer is reached on the
+ * sub-object at +0x80, call func_08865F8C with the words at +0x408/+0x40C.
+ */
+typedef int s32;
+
+extern s32 func_08864348(char *, s32, float);
+extern s32 func_08866284(char *);
+extern s32 func_08865F8C(char *, s32, s32, s32, s32, char *, s32, s32, s32);
+
+s32 func_09C55830_game_sub(char *obj, s32 frame, s32 id) {
+    s32 r = 0;
+
+    if (func_08864348(obj + 0x80, 0, frame) != 0) {
+        r = func_08865F8C(obj, id, 0, func_08866284(obj), 0, obj + 0x200,
+                          *(s32 *)(obj + 0x408), *(s32 *)(obj + 0x40C), 0);
+    }
+    return r;
+}
