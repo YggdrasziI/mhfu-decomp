@@ -451,9 +451,9 @@ segments:
       - [0x2C090, c, overlays/game_sub/unit_09C45090]
       - [0x2C0E0, c, overlays/game_sub/unit_09C450E0]
       - [0x2C0F0, c, overlays/game_sub/unit_09C450F0]
-      - [0x2C100, asm, text_09C45100]
+      - [0x2C100, c, overlays/game_sub/unit_09C45100]
       - [0x2FB78, c, overlays/game_sub/unit_09C48B78]
-      - [0x2FC30, asm, text_09C48C30]
+      - [0x2FC30, c, overlays/game_sub/unit_09C48C30]
       - [0x34750, asm, text_09C4D750]
       - [0x3C6E0, c, overlays/game_sub/unit_09C556E0]
       - [0x3C7E8, c, overlays/game_sub/unit_09C557E8]
@@ -550,6 +550,8 @@ segments:
       - { start: 0xE0600, type: .rodata, name: overlays/game_sub/unit_09C2C270, linker_section_order: .data }
       - { start: 0xE0698, type: .rodata, name: overlays/game_sub/unit_09C421E8, linker_section_order: .data }  # jump table
       - [0xE06B8, data, data_09CF96B8]
+      - { start: 0xE0888, type: .rodata, name: overlays/game_sub/unit_09C45100, linker_section_order: .data }  # jump table
+      - [0xE08B4, data, data_09CF98B4]  # zero word after the jump table
       - { start: 0xe2780, type: bss, vram: 0x09CFB780, name: bss_09CFB780 }
 
   - [0xe2780]

@@ -4195,6 +4195,20 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   `sltu; xori 1; andi 0xFF; bnezl`: `if ((u8)!((x & K) != 0) == 0)`
   (func_09C58588_game_sub). A `beqz` into the `nop` slot of a `b end`:
   two case labels sharing one body (func_09C57D08_game_sub).
+- game_sub large functions 2 (2026-12-01, one agent each, both 100 %).
+  func_09C45100_game_sub (0x3A74, speed setting, owns jtbl 0x09CF9888):
+  `(x == y) != 1` kept as `xor; sltiu; beql ..., 1`:
+  `!((s32)(x == y) == 1 || other)`; field addresses kept in saved
+  registers with raw offsets: a typed struct for the object; pointer
+  arguments `base + K` set up in the wrong order: compute the first one
+  into its own local before the call; a small struct local placed above
+  the aligned vectors: `aligned(16)` on it. func_09C48C30_game_sub
+  (0x4B20, 980 calls): one `switch` of 189 labels compiled as a compare
+  chain, cases in reverse chain order, empty ids as `case X: break;` in
+  their chain position; case bodies rebuilt from the assembly by script
+  (m2c dropped first-call and fifth arguments); two `beq` tests of
+  consecutive constants: a two-case `switch`, not `||` (which folds to a
+  range test).
 
 ## Open symptoms
 
