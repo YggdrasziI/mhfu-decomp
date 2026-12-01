@@ -4218,6 +4218,25 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   (`if` / ternary / `&&` merge the identical assignments). `beql` to the
   case, `b` to the else, then an inner `bne`: `case K: if (y == 3) { A;
   break; } default: B;`.
+- game_sub batch 20 (2026-12-01, 0x09C58D68-0x09C5B8E0: 20 of 20 matched).
+  More effect objects of the D_09D19760_game_sub list, their updates and
+  draws; most small ones are copies of a matched same-shape neighbour.
+  Float parameter last when `mov.s $f20, $f12` sits in the first `jal`
+  slot after the integer copies (func_09C58EA0_game_sub: 87 % with it
+  first, 100 % last). A 4-byte struct global copied to a local and passed
+  by value, original copies it early with `lwc1`/`swc1`: declare the
+  global `volatile`, not the local (func_09C5AEA8_game_sub; no
+  optimisation pragma helped). Inline-helper temporaries take stack
+  slots by nesting depth under `-inline bottomup`: nested helpers
+  (`rot_zxy` calling `rot_z`/`rot_x`/`rot_y`) reproduce the slot order,
+  and their arguments are evaluated right to left
+  (func_09C59438_game_sub). The parameter order of a VFPU asm helper
+  sets its base registers: try every order (func_09C5AA50_game_sub,
+  func_09C5A640_game_sub). The last term of an `||` early-return guard
+  compiles to `bnez next; nop; b end`, earlier terms to `beq end`: put a
+  call test last (func_09C5B1C0_game_sub). Two float constants one ulp
+  above the nearest decimal (0x39D1B718, 0x3C23D70B) written as exact
+  literals (func_09C5A640_game_sub).
 
 ## Open symptoms
 
