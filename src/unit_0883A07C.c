@@ -18,15 +18,21 @@
  * the stack store). The second parameter of func_08831338 is s16 (seh of the
  * table entry in the loop).
  *
- * NonMatching: func_0883A07C 99.27 %. Left (loop call only): the original
- * loads D_0893B3C4[0] (lhu a3) before the stack store and sets t3 (0xFF)
- * right after the table load, with the t2 copy after (i + 1); ours stores
- * sw zero before the lhu a3 and copies t2 early, t3 late. Unscheduled
- * output (#pragma schedule off) shows ours evaluates the x load after the
- * stack store; only common subexpressions (D_0893B3C8, the table entry) come
- * before it. Not fixed by: const D_0893B3C4 (addresses and values then kept
- * in saved registers), locals or inline helpers for the arguments,
- * parameter types, argument casts, pragmas.
+ * The loop call reads D_0893B3C4[0] into the s16 local x in a statement of
+ * its own (after the table entry k) and passes (u16)x: the load is then
+ * evaluated before the stack argument store, as in the original (passed
+ * inline, or through a u16 local that is propagated back into the call, it
+ * stays below the sw zero, 0(sp)). k is reassigned after the call (without
+ * it the entry is kept in a saved register).
+ *
+ * NonMatching: func_0883A07C 99.93 %. Left (loop call only): the original
+ * loads D_0893B3C8 (lui/lhu t1) before the table entry and the x load; ours
+ * loads x first and D_0893B3C8 after the 0xFF. Not fixed by: a local for
+ * D_0893B3C8 assigned before x (s32 keeps it first but moves sw zero below
+ * the index and the t2 copy up, 99.09 %; u16 is propagated), every order of
+ * the w/k/x statements and local types, comma expressions, declaration
+ * order, const D_0893B3C4 (values kept in saved registers), pointer reads,
+ * inline helpers, decomp-permuter.
  */
 
 #pragma optimize_for_size off
@@ -168,7 +174,9 @@ void func_0883A07C(char *arg0, s32 arg1, char *arg2) {
         func_088920A8(D_08A631A8, (s16)D_0893B3C4[0] + D_0893B3CC, (s16)D_0893B3C4[1] + D_0893B3CE, func_0885151C(D_089CC438, D_089AC8E0),
                       func_0885C968(D_08A62C54, set->main.b, set->main.c));
         for (i = 0; i < 5; i++) {
-            func_08831338(arg0, D_0893AEB8[i], set->sub[D_0893AEB8[i]].c, D_0893B3C4[0], D_0893B3CA * (i + 1) + (s16)D_0893B3C4[1],
+            k = D_0893AEB8[i];
+            x = D_0893B3C4[0];
+            func_08831338(arg0, k, set->sub[k].c, (u16)x, D_0893B3CA * (i + 1) + (s16)D_0893B3C4[1],
                           *(u16 *)&D_0893B3C8, *(u16 *)&D_0893B3C8, 0xFF, 0);
             k = D_0893AEB8[i];
             func_088920A8(D_08A631A8, (s16)D_0893B3C4[0] + D_0893B3CC, (s16)D_0893B3C4[1] + D_0893B3CE + D_0893B3CA * (i + 1), func_0885151C(D_089CC438, D_089AC8E0),

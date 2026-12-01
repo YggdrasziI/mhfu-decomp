@@ -2,9 +2,8 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  *
- * NonMatching: func_08825148 99.70 %. Left: the saved registers of t (and
- * hi) and p are swapped (s1/s0); declaration orders, scopes, types and
- * inline helpers did not change the allocation.
+ * The value read at 0x538 is an s32 local declared before p and cast to
+ * u32 at its two uses: as u32 its saved register swaps with p's.
  */
 
 typedef unsigned char u8;
@@ -71,12 +70,12 @@ static inline void submitC(List *list, PacketC *pkt, s32 layer) {
 
 void func_08825148(char *arg0) {
     PacketC pktc;
+    s32 t;
     s32 *p;
-    u32 t;
     u32 hi;
 
     if (*(u8 *)(D_089CC438 + 0xD) != 0) {
-        t = *(u32 *)(arg0 + 0x538);
+        t = *(s32 *)(arg0 + 0x538);
         p = func_088597FC(D_08A62C40);
         p[0] = 0x22000000;
         p[1] = 0x21000001;
@@ -88,8 +87,8 @@ void func_08825148(char *arg0) {
         p[7] = 0x1E000001;
         p[8] = 0xC2000000;
         p[9] = 0xC3000001;
-        p[10] = (t & 0xFFFFFF) | 0xA0000000;
-        p[11] = ((t & 0xFF000000) >> 8) | 0xA8000200;
+        p[10] = ((u32)t & 0xFFFFFF) | 0xA0000000;
+        p[11] = (((u32)t & 0xFF000000) >> 8) | 0xA8000200;
         hi = (func_0885981C(D_08A62C40, 0x110) << 8) | 0xB8000000;
         p[12] = hi | func_0885981C(D_08A62C40, 0x200);
         p[13] = 0xCB000000;

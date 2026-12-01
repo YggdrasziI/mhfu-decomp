@@ -1,9 +1,3 @@
-/* unit_09C24730: 0x09C24730-0x09C253E8, overlay game_sub.ovl (ULES01213)
- * Bounds (hypothesis): one function, func_09C24730_game_sub.
- * NonMatching: kept in assembly in the image, compiled for the report only.
- * 99.78 %: register swaps in the final search loop (rec/counter/entry in s3/s5/s2, original s2/s3/s5).
- */
-
 /* unit_09C24730: 0x09C24730-0x09C253E4, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C24730_game_sub.
  */
@@ -20,7 +14,10 @@
  * copy; the two offset tables are initialised `s16 [7]` arrays in nested blocks
  * (halfword copy loops). The three shifts by the bytes at +0x44..+0x46 are
  * `b = 1; b <<= c;` so that the count is sign-extended in the `jal` slot. The
- * eight D_09B04DD0 strings are call arguments (spilled temporaries). */
+ * eight D_09B04DD0 strings are call arguments (spilled temporaries). The final
+ * search loop copies its entry into the result local twice (in the flag test and
+ * at the end of each pass) so that the result is coloured after the record and
+ * the counter (s5), with the counter declared before the index. */
 
 #pragma optimize_for_size off
 
@@ -137,8 +134,6 @@ void func_09C24730_game_sub(char *a0)
     u64 f;
     u32 sel;
     u32 sel2;
-    u32 i2;
-    u32 cnt2;
     s32 k2;
     char *r2;
     u64 b;
@@ -363,17 +358,23 @@ void func_09C24730_game_sub(char *a0)
                 s = func_09A7B790(D_09B22D70, D_09B05D98[D_09CD0258_game_sub[*(s8 *)(a0 + 0x165)][sel]]);
             }
         } else {
+            u32 cnt2;
+            u32 i2;
+            s32 e2;
+
             sel2 = *(u8 *)(a0 + 0x155);
             r2 = REC(a0);
             cnt2 = 0;
             for (i2 = 0; i2 < 36; i2++) {
-                k2 = get_entry(i2);
-                if ((VFLAGS(r2) & ((u64)1 << (u32)k2)) != 0) {
+                e2 = get_entry(i2);
+                if ((VFLAGS(r2) & ((u64)1 << (u32)e2)) != 0) {
+                    k2 = e2;
                     if (cnt2 == sel2) {
                         break;
                     }
                     cnt2++;
                 }
+                k2 = e2;
             }
             s = func_09A7B790(D_09B22D70, D_09B05D98[k2]);
         }

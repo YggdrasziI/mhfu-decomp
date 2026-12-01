@@ -251,7 +251,7 @@ segments:
       - [0x223CC, cpp, unit_08823E18]
       - [0x230C8, c, unit_08824B14]
       - [0x236B8, c, unit_08825104]
-      - [0x236FC, asm, text_08825148]
+      - [0x236FC, c, unit_08825148]
       - [0x23A10, c, unit_0882545C]
       - [0x24090, c, unit_08825ADC]
       - [0x242EC, c, unit_08825D38]

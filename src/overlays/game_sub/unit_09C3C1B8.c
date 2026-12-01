@@ -1,6 +1,5 @@
 /* unit_09C3C1B8: 0x09C3C1B8-0x09C3CF14, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C3C1B8_game_sub.
- * NonMatching: kept in assembly in the image, compiled for the report only.
  */
 
 /* func_09C3C1B8_game_sub (game_sub.ovl, ULES01213)
@@ -15,13 +14,11 @@
  * from the code. Speed setting. The locals are declared in the order that
  * gives the original register and spill-slot allocation (searched by script);
  * each loop nest keeps its own counters for the same reason. part[] is
- * indexed by kinds[k] in the third pass, as in the original.
- *
- * NonMatching: 99.92 %: only two register pairs differ, the found flag and
- * the stepped list pointer of the first search over ids[] (t1/t0 for t0/t1)
- * and of the in_list search (a1/a0 for a0/a1). Declaration order, separate
- * locals per search, flag types and the helper's parameter orders did not
- * change them.
+ * indexed by kinds[k] in the third pass, as in the original. The three
+ * searches over ids[] in the first two passes share one flag local (found),
+ * and the last search is written out with the same flag and a copy of the
+ * id (idc): a separate flag per search, or an inline helper, gives the
+ * flag and the stepped list pointer swapped registers.
  */
 
 #pragma optimize_for_size off
@@ -173,21 +170,6 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-static inline s32 in_list(s8 *list, s8 n, s8 id) {
-    s32 m;
-    s32 found = 0;
-    s8 v;
-
-    for (m = 0; m < n; m++) {
-        v = list[m];
-        if (v == id) {
-            found = 1;
-            break;
-        }
-    }
-    return found;
-}
-
 static inline void push(Obj *o, s32 id) {
     o->hist[o->hidx++] = id;
     if (o->hidx >= 10) {
@@ -236,14 +218,13 @@ s8 func_09C3C1B8_game_sub(Obj *o, Query *q, Vec *c, u8 *out) {
     Vec *vb3;
     u8 mk3;
     s32 b;
-    s8 f2;
     Vec *p3;
     Part *p2;
     s32 a3;
-    s32 found5;
     Part *r2;
     s32 j2;
     s32 b3;
+    s8 idc;
 
     if (o->n == 0) {
         return o->n;
@@ -339,14 +320,14 @@ s8 func_09C3C1B8_game_sub(Obj *o, Query *q, Vec *c, u8 *out) {
 
     if (nB >= 2) {
         for (i2 = 0; i2 < nB - 1; i2++) {
-            f2 = 0;
+            found = 0;
             for (m2 = 0; m2 < cnt; m2++) {
                 if (listB[i2] == ids[m2]) {
-                    f2 = 1;
+                    found = 1;
                     break;
                 }
             }
-            if (f2 == 1) {
+            if (found == 1) {
                 continue;
             }
             for (j2 = 1; j2 < nB; j2++) {
@@ -354,14 +335,14 @@ s8 func_09C3C1B8_game_sub(Obj *o, Query *q, Vec *c, u8 *out) {
                 if (listB[i2] == listB[j2]) {
                     continue;
                 }
-                f2 = 0;
+                found = 0;
                 for (m2b = 0; m2b < cnt; m2b++) {
                     if (listB[j2] == ids[m2b]) {
-                        f2 = 1;
+                        found = 1;
                         break;
                     }
                 }
-                if (f2 == 1) {
+                if (found == 1) {
                     continue;
                 }
                 id = listB[j2];
@@ -441,7 +422,15 @@ s8 func_09C3C1B8_game_sub(Obj *o, Query *q, Vec *c, u8 *out) {
     }
     for (j5 = 0; j5 < nB; j5++) {
         id5 = listB[j5];
-        if (in_list(ids, cnt, id5)) {
+        idc = id5;
+        found = 0;
+        for (m5 = 0; m5 < cnt; m5++) {
+            if (ids[m5] == idc) {
+                found = 1;
+                break;
+            }
+        }
+        if (found) {
             continue;
         }
         if (func_09C3CF18_game_sub(o, q, &acc, id5, out) == 1) {

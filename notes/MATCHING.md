@@ -4258,6 +4258,32 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   saved register: step the parameter itself (func_09C5F1A8_game_sub).
   Float parameter position also matters in the middle of a signature
   (func_09C5BAB8_game_sub: third).
+- Retry of the NonMatching units in C with decomp-permuter (2026-12-01, 14
+  functions: 3 matched, 2 improved). Two saved registers swapped between
+  an integer value and a pointer, declaration order alone no help: the
+  integer local `s32`, declared before the pointer, cast `(u32)` at each
+  use (func_08825148; neither change works alone). A found flag and a
+  stepped list pointer swapping registers over several linear searches:
+  one flag local shared by all the searches, the search helper written out
+  with that flag and the searched id copied into its own local first
+  (func_09C3C1B8_game_sub). Result, record and counter of a `break` search
+  loop rotated through the saved registers: copy the loop value into the
+  result twice, in the matched branch before the break test and at the end
+  of each pass, counter declared before the index (func_09C24730_game_sub;
+  a return in an inline helper fixes the registers but gives `bnel` + `b`).
+  A global's load kept below a stack argument store (`sw zero, 0(sp)`)
+  while a u16 local is propagated back into the call: load it in a
+  statement of its own into a local of another type (`s16 x = u16 global`)
+  and pass `(u16)x` (func_0883A07C, 99.27 -> 99.93 %). Loop-invariant
+  pointers rotating through s1-s3 in an inner loop: a copy of one of them
+  assigned first in the loop body and used for part of its uses moved it
+  (func_09C5F860_game_sub, 99.71 -> 99.80 %, found by the permuter).
+  decomp-permuter here: its objdump shows some Allegrex instructions
+  (`seh`...) as invalid, so its score rewards removing them and named data
+  references count too; recheck every output with try_unit.py. pycparser
+  does not parse `asm {}` helpers: move them to a header included through
+  `#pragma _permuter b64literal`, with the prototypes in
+  `#pragma _permuter latedefine start/end`.
 
 ## Open symptoms
 
@@ -4280,3 +4306,10 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
 - `t->tbl[t->idx]` address computed in $v0 where the original uses the
   register of the result (a1) (func_088A2498, 99.92 %; the clear() counter
   now in v0 with the clear written out on its own `char *q; u32 k;`).
+- Copy coalescing direction: the original computes a table-row address
+  into the stepping pointer and copies it to the base pointer, ours the
+  reverse (func_09C55C68_game_sub, 99.87 %); no assignment order, type or
+  pragma changes it.
+- Two loops' entry pointers given different saved registers in the
+  original (s4, then s1), the same one in ours even as separate C variables
+  (func_09C41E58_game_sub, 99.56 %).

@@ -4,7 +4,7 @@
  * NonMatching: not linked, compiled for the report only.
  */
 
-/* func_09C5F860_game_sub (game_sub.ovl, ULES01213) -- NonMatching (99.71 %)
+/* func_09C5F860_game_sub (game_sub.ovl, ULES01213) -- NonMatching (99.80 %)
  *
  * Builds a chain of segment matrices from the object's per-joint matrix pairs
  * (+0x70, 0x80 per joint, 0x40 per side selected by arg->sel): blends two
@@ -19,9 +19,13 @@
  * (operand order of mul.s/add.s); mode an s32 masked once with (u16) and once
  * with & 0xFFFF (else the mask is shared); display-list double word as
  * `p = D; D = p + 1; p[1] = v;`.
- * Remaining difference: in the inner loop the counter j gets $s3 and the
- * matrix pointers m1/m2 $s2/$s1 (original: m1 $s3, m2 $s2, j $s1); no
- * declaration order, block scope, loop shape, type or pragma changed it.
+ * A copy of m2 assigned at the top of the inner loop body (before the
+ * blend) and used for the curve terms gives m2 its register $s2 (99.71 ->
+ * 99.80 %; found by decomp-permuter).
+ * Remaining difference: in the inner loop the counter j gets $s3 and m1
+ * $s1 (original: m1 $s3, j $s1). Not changed by declaration order (random
+ * and pairwise search), copies of m1/m3/j at any position, weight pointer
+ * locals, inline helpers for the body/curve, or decomp-permuter runs.
  */
 
 #pragma optimize_for_size off
@@ -208,6 +212,7 @@ void func_09C5F860_game_sub(Obj *o, Arg *arg) {
     u8 a;
     u8 t;
     s32 *dl;
+    Mtx *c2;
     char *q;
 
     k = 1;
@@ -232,6 +237,7 @@ void func_09C5F860_game_sub(Obj *o, Arg *arg) {
         m2 = &o->mats[i + 1][arg->sel];
         m3 = &o->mats[i + 2][arg->sel];
         for (j = 0; j < 6; j++) {
+            c2 = m2;
             blend(&m, &y, &x, m1, m2, D_09CE7000_game_sub[j].s, D_09CE7000_game_sub[j].t);
             func_09C5FF10_game_sub(&m, &x, &y);
             m.m[8] *= len;
@@ -241,9 +247,9 @@ void func_09C5F860_game_sub(Obj *o, Arg *arg) {
             wz = w->z;
             wx = w->x;
             wy = w->y;
-            p.x = m2->m[12] * wy + wavg(m1->m[12], m2->m[12], wx) + wavg(m2->m[12], m3->m[12], wz);
-            p.y = m2->m[13] * wy + wavg(m1->m[13], m2->m[13], wx) + wavg(m2->m[13], m3->m[13], wz);
-            p.z = m2->m[14] * wy + wavg(m1->m[14], m2->m[14], wx) + wavg(m2->m[14], m3->m[14], wz);
+            p.x = c2->m[12] * wy + wavg(m1->m[12], c2->m[12], wx) + wavg(c2->m[12], m3->m[12], wz);
+            p.y = c2->m[13] * wy + wavg(m1->m[13], c2->m[13], wx) + wavg(c2->m[13], m3->m[13], wz);
+            p.z = c2->m[14] * wy + wavg(m1->m[14], c2->m[14], wx) + wavg(c2->m[14], m3->m[14], wz);
             m.m[12] = p.x;
             m.m[13] = p.y;
             m.m[14] = p.z;

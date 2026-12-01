@@ -189,7 +189,7 @@ segments:
       - [0xAE60, c, overlays/game_sub/unit_09C23E60]
       - [0xB0A0, cpp, overlays/game_sub/unit_09C240A0]
       - [0xB618, c, overlays/game_sub/unit_09C24618]
-      - [0xB730, asm, text_09C24730]
+      - [0xB730, c, overlays/game_sub/unit_09C24730]
       - [0xC3E8, cpp, overlays/game_sub/unit_09C253E8]
       - [0xC7C8, c, overlays/game_sub/unit_09C257C8]
       - [0xCDA0, c, overlays/game_sub/unit_09C25DA0]
@@ -406,7 +406,7 @@ segments:
       - [0x22D98, c, overlays/game_sub/unit_09C3BD98]
       - [0x22EF0, c, overlays/game_sub/unit_09C3BEF0]
       - [0x23100, c, overlays/game_sub/unit_09C3C100]
-      - [0x231B8, asm, text_09C3C1B8]
+      - [0x231B8, c, overlays/game_sub/unit_09C3C1B8]
       - [0x23F18, c, overlays/game_sub/unit_09C3CF18]
       - [0x24200, c, overlays/game_sub/unit_09C3D200]
       - [0x243E8, c, overlays/game_sub/unit_09C3D3E8]
@@ -557,6 +557,8 @@ segments:
       - [0xb6100, data, data_09CCF100]
       - [0xB7568, .data, overlays/game_sub/unit_09C1F628]  # pointer to member {0, -1, func_09C1F8A0_game_sub}
       - [0xB7574, data, data_09CD0574]
+      - [0xB7658, .data, overlays/game_sub/unit_09C24730]  # initialised local arrays
+      - [0xB76A0, data, data_09CD06A0]
       - [0xB7798, .data, overlays/game_sub/unit_09C257C8]  # initialised local arrays
       - [0xB77D8, data, data_09CD07D8]
       - [0xBA1C0, .data, overlays/game_sub/unit_09C296A8]  # initialised local arrays
@@ -594,6 +596,7 @@ segments:
       - [0xE0430, data, data_09CF9430]
       - { start: 0xE0438, type: .rodata, name: overlays/game_sub/unit_09C224C0, linker_section_order: .data }
       - [0xE0460, data, data_09CF9460]
+      - { start: 0xE0470, type: .rodata, name: overlays/game_sub/unit_09C24730, linker_section_order: .data }
       - { start: 0xE0500, type: .rodata, name: overlays/game_sub/unit_09C271A8, linker_section_order: .data }
       - { start: 0xE0590, type: .rodata, name: overlays/game_sub/unit_09C27E38, linker_section_order: .data }
       - [0xE05D4, data, data_09CF95D4]  # zero word after the jump table
