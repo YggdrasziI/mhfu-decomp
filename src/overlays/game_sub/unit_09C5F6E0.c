@@ -1,0 +1,69 @@
+/* unit_09C5F6E0: func_09C5F6E0_game_sub, overlay game_sub.ovl (ULES01213)
+ * Bounds (hypothesis): one function.
+ */
+
+/* func_09C5F6E0_game_sub: picks a flag from the kind byte (kind 5 becomes 6
+ * when the owner halfword at 0x1140 is 100; kind 2 returns when bit 0x8000
+ * of the owner halfword at 0x424 is set), then, when flagged or when
+ * func_08865BAC(owner) is true, allocates an object
+ * (func_09C2DB98_game_sub), initialises it (func_09C56ED8_game_sub), links
+ * it at the head of the list at D_09D19760_game_sub + 0x19030 (count at
+ * + 0x19034) and fills its fields. */
+
+typedef int s32;
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef short s16;
+
+extern char *D_09D19760_game_sub;
+extern s32 func_08865BAC(void *);
+extern char *func_09C2DB98_game_sub(char *);
+extern void func_09C56ED8_game_sub(char *);
+
+void func_09C5F6E0_game_sub(char *owner, s16 a, u8 kind, s16 b)
+{
+    s16 flag;
+    char *o;
+    char *s;
+
+    flag = 0;
+    switch (kind) {
+    case 2:
+        if (*(u16 *)(owner + 0x424) & 0x8000) {
+            return;
+        }
+        break;
+    case 3:
+        flag = 1;
+        break;
+    case 5:
+        if (*(s16 *)(owner + 0x1140) == 100) {
+            kind = 6;
+        }
+        break;
+    }
+    if (flag != 0 || (func_08865BAC(owner) & 0xFF)) {
+        o = func_09C2DB98_game_sub(D_09D19760_game_sub);
+        if (o != 0) {
+            func_09C56ED8_game_sub(o);
+            s = D_09D19760_game_sub;
+            *(char **)(o + 0x8) = 0;
+            *(char **)(o + 0x4) = 0;
+            if (*(char **)(s + 0x19030) != 0) {
+                *(char **)(o + 0x4) = *(char **)(s + 0x19030);
+                *(char **)(*(char **)(s + 0x19030) + 0x8) = o;
+            }
+            *(char **)(s + 0x19030) = o;
+            (*(s32 *)(s + 0x19034))++;
+            *(char **)(o + 0xC) = owner;
+            *(s16 *)(o + 0x38) = a;
+            *(u8 *)(o + 0x40) = *(u16 *)(owner + 0x1E6);
+            *(s16 *)(o + 0x3A) = *(u16 *)(owner + 0x324);
+            *(u8 *)(o + 0x24) = kind;
+            if (flag == 1) {
+                *(s32 *)(o + 0x48) |= 4;
+            }
+            *(s16 *)(o + 0x62) = b;
+        }
+    }
+}

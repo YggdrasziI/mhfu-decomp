@@ -4237,6 +4237,27 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   call test last (func_09C5B1C0_game_sub). Two float constants one ulp
   above the nearest decimal (0x39D1B718, 0x3C23D70B) written as exact
   literals (func_09C5A640_game_sub).
+- game_sub batch 21 (2026-12-01, 0x09C5B8E0-0x09C60728: 19 of 20 matched;
+  func_09C5F860_game_sub NonMatching at 99.71 %). A repeated
+  pointer-to-member store written as a static inline shares one PMF
+  constant; the original has one per use (sixteen in
+  func_09C5D9E8_game_sub): a macro. A constant argument register set too
+  late after the others: assign the constant to the local other call
+  sites pass and pass that local (func_09C5BC20_game_sub). A
+  loop-invariant mask (-5 for `&= ~4`) hoisted into a saved register in
+  the original only: type the field `u32` (func_09C60310_game_sub). Three
+  float copies through a pointer member reloaded after each store: one
+  3-float struct assignment. A field load feeding a call argument that
+  the original reads before the stores around the `jal`: read it into a
+  local first (func_09C600B8_game_sub). A table index incremented after
+  each table load: `{ k = D[key]; key++; f(k); }` per read; the statement
+  order of an early load can move the scheduling of later ones
+  (func_09C5D9E8_game_sub). A pointer offset folded into one `addiu` where
+  the original adds twice: a block-scoped pointer local
+  (func_09C5F588_game_sub). A stepped pointer that keeps the parameter's
+  saved register: step the parameter itself (func_09C5F1A8_game_sub).
+  Float parameter position also matters in the middle of a signature
+  (func_09C5BAB8_game_sub: third).
 
 ## Open symptoms
 
