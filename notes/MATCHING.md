@@ -4111,6 +4111,28 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   while (i < n);` (func_09C3B6C0_game_sub). Arms that each return in a
   tail selection: a static inline helper with the common case last
   (func_09C3DA00_game_sub).
+- game_sub batch 16 (2026-12-01, 0x09C3DE10-0x09C41D10: 20 of 20 matched).
+  Grid walks over collision triangles and the height pickers built on
+  func_09C3DA00_game_sub. func_09C41B00_game_sub, func_09C41BB0_game_sub and
+  func_09C41C60_game_sub are copies of the matched BOOT.BIN rotation
+  matrix functions (grep src/ for their VFPU opcodes). Two bits of one
+  bit-field byte with the higher one masked first: read it into a `u8`
+  local, then test the lower one (func_09C3E040_game_sub,
+  func_09C3FB70_game_sub). Inline helper arguments are evaluated right to
+  left: write the expressions in the call, not in locals first
+  (func_09C403C0_game_sub). A loop whose counter and pointer registers stay
+  rotated under every declaration order: move it into a static inline
+  helper taking the arrays and the count (func_09C3ED98_game_sub); several
+  such loops: one counter per loop. Statement order inside a copy loop body
+  (flag store first) is worth a scripted search. A small record placed far
+  above the other locals: `aligned(16)` on its struct
+  (func_09C416E0_game_sub). A field of a global table folded into the
+  symbol (`%lo(D+0x18)`): take the element address in a local first or
+  cast the base (func_09C3ED98_game_sub, func_09C3E598_game_sub). A float
+  stored into a `u8` through `(s32)` for a plain `trunc.w.s`
+  (func_09C41468_game_sub). An asm helper called from another inline
+  helper is not inlined: write its asm block in place
+  (func_09C3FB70_game_sub).
 
 ## Open symptoms
 
