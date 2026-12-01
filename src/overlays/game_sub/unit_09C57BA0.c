@@ -1,0 +1,60 @@
+/* unit_09C57BA0: 0x09C57BA0-0x09C57D08, overlay game_sub.ovl (ULES01213)
+ * Bounds (hypothesis): one function, func_09C57BA0_game_sub.
+ */
+
+/* func_09C57BA0_game_sub: allocates an entry with func_09C2D5C0_game_sub,
+ * initialises it with func_09C56ED8_game_sub, records the owner (+0xC) and
+ * kind byte (+0x24), pushes it at the head of the list kept at
+ * D_09D19760_game_sub + 0x19030, then sets bit 2 of its word at +0x48 under
+ * owner- and kind-dependent conditions. */
+
+typedef int s32;
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef short s16;
+typedef float f32;
+
+extern char *D_09D19760_game_sub;
+extern char *D_089CC438;
+
+extern char *func_09C2D5C0_game_sub(char *arg0, s32 arg1, s32 arg2);
+extern void func_09C56ED8_game_sub(char *e);
+extern void func_08865F24(s32 arg0, char *arg1, s16 arg2);
+
+void func_09C57BA0_game_sub(char *p, s32 kind)
+{
+    char *e;
+    char *b;
+    s32 c;
+
+    if (p != 0) {
+        c = (u8)kind == 4;
+        e = func_09C2D5C0_game_sub(D_09D19760_game_sub, c == 1 ? *(u8 *)(p + 0x1E8) : 0, c);
+        if (e != 0) {
+            func_09C56ED8_game_sub(e);
+            *(char **)(e + 0xC) = p;
+            *(u8 *)(e + 0x24) = kind;
+            b = D_09D19760_game_sub;
+            *(char **)(e + 0x8) = 0;
+            *(char **)(e + 0x4) = 0;
+            if (*(char **)(b + 0x19030) != 0) {
+                *(char **)(e + 0x4) = *(char **)(b + 0x19030);
+                *(char **)(*(char **)(b + 0x19030) + 0x8) = e;
+            }
+            *(char **)(b + 0x19030) = e;
+            *(s32 *)(b + 0x19034) += 1;
+            if (*(u8 *)(e + 0x24) == 1 && *(u8 *)(p + 0x1E9) == 0) {
+                if ((s32)((*(s32 *)(D_089CC438 + 0x6AF14) & 1) != 0) == 0) {
+                    *(s32 *)(e + 0x48) |= 4;
+                }
+            } else {
+                *(u8 *)(e + 0x40) = *(u16 *)(p + 0x1E6);
+                func_08865F24((s32)p, e + 0x10, 0xA);
+                *(f32 *)(e + 0x14) = *(f32 *)(p + 0x2CC);
+                if (*(u8 *)(p + 0x1E8) == 0xC) {
+                    *(s32 *)(e + 0x48) |= 4;
+                }
+            }
+        }
+    }
+}

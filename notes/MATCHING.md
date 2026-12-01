@@ -4174,6 +4174,27 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   `&C::v_n`, n = (K - 8) / 4; the constant is the unit's `.data`
   (func_09C56ED8_game_sub; D_09CE54C0_game_sub {0, 0x20, 0} is the next
   slot, read in text_09C56FB0).
+- game_sub batch 19 (2026-12-01, 0x09C56FB0-0x09C58D68: 20 of 20 matched).
+  Effect objects of the D_09D19760_game_sub list (allocate, init with
+  func_09C56ED8_game_sub, VFPU vector copy, push at +0x19030) and their
+  per-frame updates. Pointer-to-virtual-member constants: a unit can own
+  several (func_09C58588_game_sub, four); mwcc writes each as its own
+  4-aligned `.data` section and the game_sub link aligns `.data` on 8, so
+  they land 16 bytes apart as in the original (`try_unit.py` objects show
+  them packed: only the build places them). Angle locals computed before
+  a chain of VFPU rotations: their assignment order sets the float
+  registers and stack stores, search it (func_09C572D0_game_sub; here the
+  reverse of their use). A halfword table scanned with a byte offset kept
+  apart from the base: `*(s16 *)((char *)D + i)`, `i += 2`, size setting
+  (func_09C57000_game_sub). One counter zeroed in the `blez` guard slot,
+  the other after: `i = 0; if (n > 0) { off = 0; do { } while (i < n); }`
+  (func_09C584F8_game_sub). An if-arm's last store pulled into the `b`
+  slot to the epilogue: end the arm with `return;` and write the other arm
+  after it, not as `else` (func_09C57960_game_sub). `beq x, K; nop; b`
+  instead of `bnel`: a two-arm `switch` with `case K:` and `default:`;
+  `sltu; xori 1; andi 0xFF; bnezl`: `if ((u8)!((x & K) != 0) == 0)`
+  (func_09C58588_game_sub). A `beqz` into the `nop` slot of a `b end`:
+  two case labels sharing one body (func_09C57D08_game_sub).
 
 ## Open symptoms
 
