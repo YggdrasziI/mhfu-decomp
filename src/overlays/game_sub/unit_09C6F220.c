@@ -1,4 +1,4 @@
-/* unit_09C6F220: 0x09C6F220-0x09C6F064, overlay game_sub.ovl (ULES01213)
+/* unit_09C6F220: 0x09C6F220-0x09C6F36C, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C6F220_game_sub.
  */
 
