@@ -4447,7 +4447,13 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   helpers (func_09C75A78_game_sub, func_09C79660_game_sub). Unsigned
   int-to-float of a call result: declare the callee `u32`
   (func_09C771A8_game_sub). Three destructors of the same shape as
-  func_09C768F8_game_sub generated from it.
+  func_09C768F8_game_sub generated from it. func_09C75A78_game_sub
+  (99.93 -> 100 %): three temporaries rotated through v0/v1/a2 in one
+  case, untouched by declaration searches: move the table read that
+  needs v1 before the two statements computing the others, and assign
+  the second pointer before the store whose value must land in a2 (a
+  value live across that store changes the allocation, the scheduler
+  keeps the original instruction order).
 - Retry of the NonMatching units in C with decomp-permuter (2026-12-01, 14
   functions: 3 matched, 2 improved). Two saved registers swapped between
   an integer value and a pointer, declaration order alone no help: the

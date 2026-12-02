@@ -1,8 +1,5 @@
 /* unit_09C75A78: 0x09C75A78-0x09C766DC, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C75A78_game_sub.
- * NonMatching (99.93 %): in kind 10, three temporaries (the h34 table
- * index, b * 4 and h3A) sit in rotated registers; the piece stays in
- * assembly and this file is compiled for the report only.
  */
 /* func_09C75A78_game_sub (game_sub.ovl, ULES01213)
  *
@@ -15,8 +12,9 @@
  * locals (fu, fv: one stack slot each, as in the original); the colour
  * lerp of kind 10 uses an s16 difference local (makes the reload of +0x3C
  * and the operand order match); case 5's nested test ends with `break`
- * and a shared `k = 2;`. NonMatching (99.93 %): in kind 10 three
- * temporaries (p->h34 index, b * 4, o->h3A) are in a rotated register set.
+ * and a shared `k = 2;`. Kind 10: the table load into `mode` comes
+ * before `b`/`cur`, and `prev` is set before the +0x3C store (register
+ * choice of the h34 index, b * 4 and h3A).
  */
 #pragma optimize_for_size off
 
@@ -325,12 +323,12 @@ void func_09C75A78_game_sub(Obj *o, Obj2 *a1) {
         scale.x = p->v.x;
         scale.y = p->v.y;
         scale.z = p->v.z;
+        mode = D_09CEB730_game_sub[p->h34];
         b = o->b29;
         cur = &D_09CEB738_game_sub[b * 4];
-        mode = D_09CEB730_game_sub[p->h34];
         if (b != 0 && o->h3A < 16) {
-            o->f3C = (f32)o->h3A / 16.0f;
             prev = &D_09CEB738_game_sub[(b - 1) * 4];
+            o->f3C = (f32)o->h3A / 16.0f;
             d = cur[0] - prev[0];
             col.c.b0 = prev[0] + d * o->f3C;
             d = cur[1] - prev[1];
