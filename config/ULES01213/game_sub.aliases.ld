@@ -28,3 +28,7 @@ func_09C6E2B8_game_sub__1CFv = func_09C6E2B8_game_sub;
 func_09C6E5D8_game_sub__1CFv = func_09C6E5D8_game_sub;
 func_09C6EB10_game_sub__1CFv = func_09C6EB10_game_sub;
 func_09C6ED50_game_sub__1CFv = func_09C6ED50_game_sub;
+/* unit_09C766E0, unit_09C76990, unit_09C78C78: targets of pointers to
+ * members {0, -1, x} at 0x09CEBAB8-0x09CEBAD4, 0x09CEBAE8 and 0x09CEBB58. */
+func_09C771A8_game_sub__1CFv = func_09C771A8_game_sub;
+func_09C78D90_game_sub__1CFv = func_09C78D90_game_sub;

@@ -4423,6 +4423,31 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   right after the compare chain: `default:` first in the switch
   (func_09C74448_game_sub). Fourteen destructors of the same shape as
   func_09C751F0_game_sub generated from it.
+- game_sub batch 28 (2026-12-02, 0x09C75A78-0x09C7ACE8: 19 of 20
+  matched, func_09C771A8_game_sub (0x1AD0) included). Several uses of
+  `&C::v7` that each own a constant in the original: one `static inline`
+  helper per use, defined in use order (a single shared helper emits one
+  constant for all; an unused helper still emits its constant into
+  `.data`) (func_09C771A8_game_sub, func_09C7A3B0_game_sub,
+  func_09C78C78_game_sub). The last PMF store pulled into the `b` slot to
+  the epilogue: the store in an inline helper and `return;` right after
+  it (func_09C76838_game_sub). `-5 * (i + 1)` as `negu; sll 2; subu`:
+  `-(i + 1) * 4 - (i + 1)` (func_09C79F58_game_sub). Temporaries
+  scrambled in the prologue table reads: assign the pointer local first
+  (`e = o->ent;` or `slot = p + 0x60;`) (func_09C79F58_game_sub,
+  func_09C79E50_game_sub). A `beql` whose slot copies a shared tail store
+  and whose target is past it: the other arm ends with `continue;`
+  (func_09C79F58_game_sub). `ext v1, v1, 1, 1`: `(r >> 1) & 1` on a `u16`
+  (func_09C79090_game_sub). Float constants built with `lui`/`ori` need
+  their exact bit patterns (`0.015000001f` for 0x3C75C290)
+  (func_09C78DF8_game_sub). A bit-test if/else entered with `bnel` to the
+  second arm: test `== 0` and swap the arms; float constants hoisted in
+  arm order follow (func_09C76990_game_sub). Address-taken `f32` locals
+  reused as GE words: one function-level pair for all cases, not inline
+  helpers (func_09C75A78_game_sub, func_09C79660_game_sub). Unsigned
+  int-to-float of a call result: declare the callee `u32`
+  (func_09C771A8_game_sub). Three destructors of the same shape as
+  func_09C768F8_game_sub generated from it.
 - Retry of the NonMatching units in C with decomp-permuter (2026-12-01, 14
   functions: 3 matched, 2 improved). Two saved registers swapped between
   an integer value and a pointer, declaration order alone no help: the

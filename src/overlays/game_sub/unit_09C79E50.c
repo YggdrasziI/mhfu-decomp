@@ -1,0 +1,44 @@
+/* func_09C79E50_game_sub (game_sub.ovl, ULES01213) */
+
+typedef signed int s32;
+typedef short s16;
+typedef unsigned short u16;
+typedef unsigned char u8;
+
+extern s16 D_09CEC118_game_sub[];
+extern char *D_089CC438;
+extern char *D_089CBBE4;
+extern s32 D_089CBFFC;
+extern s32 func_08814048(char *, char *);
+extern s32 func_0884CBD8(s32, s32, char *, char *, s32);
+
+void func_09C79E50_game_sub(char *p) {
+    s32 n;
+    char **slot;
+    s32 i;
+    char *e;
+    u8 kind;
+
+    slot = (char **)(p + 0x60);
+    kind = *(u8 *)(p + 0x24);
+    n = D_09CEC118_game_sub[kind];
+
+    if (kind == 2 || kind == 8 || kind == 9) {
+        if (*(u8 *)(p + 0x2B) == 1
+            && (s32)(*(u16 *)(*(char **)(p + 0xC) + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) == 1
+            && (u8)func_08814048(D_089CBBE4, *(char **)(p + 0xC)) == 1) {
+            return;
+        }
+    }
+    i = 0;
+    if (n > 0) {
+        do {
+            e = *slot;
+            if (e != 0 && (s32)((*(s32 *)(e + 4) & 4) != 0) == 0) {
+                func_0884CBD8(D_089CBFFC, 7, e, e + 0x10, 0);
+            }
+            i++;
+            slot += 0x10;
+        } while (i < n);
+    }
+}

@@ -1,0 +1,60 @@
+/* unit_09C79370: 0x09C79370-0x09C79464, overlay game_sub.ovl (ULES01213)
+ * Bounds (hypothesis): one function, func_09C79370_game_sub.
+ */
+
+/* func_09C79370_game_sub: if the object passes func_08865BAC, allocates a
+ * node through func_09C2E820_game_sub, initialises it, stores the object,
+ * two bytes and a float, and pushes it at the head of the list at
+ * +0x19030 (count at +0x19034). */
+
+typedef int s32;
+typedef unsigned char u8;
+
+typedef struct Node {
+    char pad0[4];
+    struct Node *next;
+    struct Node *prev;
+    void *obj;
+    char pad10[0x24 - 0x10];
+    u8 b24;
+    char pad25[0x2B - 0x25];
+    u8 b2B;
+    char pad2C[0x3C - 0x2C];
+    float f3C;
+} Node;
+
+extern char *D_09D19760_game_sub;
+extern u8 func_08865BAC(void *);
+extern Node *func_09C2E820_game_sub(char *);
+extern void func_09C56ED8_game_sub(Node *);
+
+
+void func_09C79370_game_sub(void *obj, u8 a, u8 b, float f) {
+    Node *n;
+    char *g;
+
+    if (obj == 0) {
+        return;
+    }
+    if (func_08865BAC(obj) == 0) {
+        return;
+    }
+    n = func_09C2E820_game_sub(D_09D19760_game_sub);
+    if (n == 0) {
+        return;
+    }
+    func_09C56ED8_game_sub(n);
+    n->b24 = a;
+    n->b2B = b;
+    n->obj = obj;
+    n->f3C = f;
+    g = D_09D19760_game_sub;
+    n->prev = 0;
+    n->next = 0;
+    if (*(Node **)(g + 0x19030) != 0) {
+        n->next = *(Node **)(g + 0x19030);
+        (*(Node **)(g + 0x19030))->prev = n;
+    }
+    *(Node **)(g + 0x19030) = n;
+    *(s32 *)(g + 0x19034) = *(s32 *)(g + 0x19034) + 1;
+}
