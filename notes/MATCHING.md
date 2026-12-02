@@ -4478,6 +4478,28 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   saved register with `seh`: a block-local `s32` copy; an `asm` helper's
   arguments are evaluated right to left, so swapping its parameters moves
   a temporary (func_09C7D418_game_sub).
+- game_sub batch 30 (2026-12-03, 0x09C7F630-0x09C85B50: 20 of 20,
+  func_09C7F6D8_game_sub (0x1CE8), func_09C813C0_game_sub (0x1630) and
+  func_09C829F0_game_sub (0x2094) included). A loop bound loaded with
+  `lh` from an `s16` table and copied with `seh` to a saved register, or
+  saved registers rotated in a counted loop: declare the bound `s32`
+  (func_09C84BD8_game_sub, func_09C85600_game_sub, func_09C85030_game_sub).
+  `beq k, K` to the then-block with the join's instruction in the `b`
+  slot: a one-case `switch (k) { case K: ...; break; }`
+  (func_09C84B20_game_sub, func_09C84BD8_game_sub). `beql K1` then `bnel
+  K2` into the else arm: an `||` if/else on a `u8` local, not a two-case
+  switch (func_09C85760_game_sub). A negated combined guard
+  `if (!(F && (A == V || V == K))) return 0; return 1;` for a `beqzl` to
+  the epilogue followed by a `beql`/`beq` pair (func_09C85818_game_sub).
+  A float constant read with `lwc1` from a 4-byte `.data` symbol: a
+  file-scope `static f32` defined before the pointer-to-member helpers
+  (its section then comes first), read once into a local
+  (func_09C7F6D8_game_sub). A half-word read-modify-write with both load
+  and `addu` operand orders wrong: `{ s32 d = e->h3C; e->h3A += d; }`
+  (func_09C85030_game_sub). An `asm` helper's arguments are evaluated
+  right to left: put the float parameter last to get it set up first
+  (func_09C813C0_game_sub, func_09C829F0_game_sub). Locals declared
+  first get the highest stack addresses (func_09C852C0_game_sub).
 - Retry of the NonMatching units in C with decomp-permuter (2026-12-01, 14
   functions: 3 matched, 2 improved). Two saved registers swapped between
   an integer value and a pointer, declaration order alone no help: the

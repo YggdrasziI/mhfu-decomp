@@ -32,3 +32,15 @@ func_09C6ED50_game_sub__1CFv = func_09C6ED50_game_sub;
  * members {0, -1, x} at 0x09CEBAB8-0x09CEBAD4, 0x09CEBAE8 and 0x09CEBB58. */
 func_09C771A8_game_sub__1CFv = func_09C771A8_game_sub;
 func_09C78D90_game_sub__1CFv = func_09C78D90_game_sub;
+/* unit_09C84BD8, unit_09C85030: targets of pointers to members {0, -1, x}
+ * at 0x09CEDA98-0x09CEDAE4. */
+func_09C85030_game_sub__1CFv = func_09C85030_game_sub;
+func_09C852C0_game_sub__1CFv = func_09C852C0_game_sub;
+func_09C85568_game_sub__1CFv = func_09C85568_game_sub;
+func_09C85600_game_sub__1CFv = func_09C85600_game_sub;
+/* unit_09C7F6D8, unit_09C813C0: targets of pointers to members {0, -1, x}
+ * at 0x09CEDA48-0x09CEDA94. */
+func_09C813C0_game_sub__1CFv = func_09C813C0_game_sub;
+func_09C829F0_game_sub__1CFv = func_09C829F0_game_sub;
+func_09C84A88_game_sub__1CFv = func_09C84A88_game_sub;
+func_09C84B20_game_sub__1CFv = func_09C84B20_game_sub;
