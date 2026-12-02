@@ -4288,6 +4288,40 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   `mul.s` operands commuted: the product in its own `f32` local; prologue
   loads and spills settled by a statement-order hill-climb
   (func_09C62F48_game_sub, 98.56 -> 99.84 %).
+- game_sub batch 23 (2026-12-02, 0x09C64888-0x09C68378: 20 of 20
+  matched). A guarded call as `beql x, K, body` then `b epilogue`: a
+  one-case `switch` (func_09C68310_game_sub); `ext` after `and
+  0xFF000000`: cast `(u8)(x >> 24)`, `(u32)` gives `srl`
+  (func_09C648C8_game_sub). A load in the slot of a plain `bne` that only
+  the fall-through call uses: load it into a local before the `if`
+  (func_09C648C8_game_sub, 97.76 -> 100 %). Two identical loops in two
+  cases: write the loop in each case (func_09C66B08_game_sub). A ternary
+  in the wrong register with an extra `andi`: `v != K ? v : id`, not `==`;
+  one `andi 0xFFFF` per nested inline returning `u16` tells the nesting
+  depth; a first guard jumping straight to the `switch`: `switch (x == K ?
+  x : f(x))` (func_09C66BD0_game_sub). A saved-register copy of an integer
+  parameter before the first `jal` instead of in its slot: try every
+  position of the float parameter (func_09C670A8_game_sub: fourth of
+  five). In speed mode a raw-offset float read in a loop gets its address
+  hoisted into a saved register: a typed struct member avoids it
+  (func_09C67AB8_game_sub). Colour registers swapped in `b = g = r =
+  0xFF`: reverse the chain; a float select whose constant arm is stored as
+  an integer `sw`: if/else, not a ternary (func_09C67448_game_sub). A
+  stored array element reloaded by recomputing its address while ours
+  reuses the store address: no temporary, `a[i] = f(); if (a[i]) { ...
+  a[i] ... }` (func_09C65C50_game_sub, 98.93 -> 100 %). Saved registers
+  stuck after a declaration hill-climb: an exhaustive search over all
+  orders (5040 in about 5 min with parallel try runs) found it
+  (func_09C67DE8_game_sub). Loads in reverse order before stores in
+  order: pass the values to an inline helper (arguments are evaluated
+  right to left); `a = a * x * y` ending in a temporary register: two
+  statements; a divisor reusing the saved register of another variable:
+  its own local (func_09C64D10_game_sub). Two pointer-to-member constants
+  of one unit: mwcc puts each in its own `.data` section in the order the
+  constants are created, so an inline function defined before the
+  function creates its constant first; to link the first use's constant
+  first, give each use its own inline, defined in use order
+  (func_09C660A0_game_sub; objdiff does not see this, the image does).
 - Retry of the NonMatching units in C with decomp-permuter (2026-12-01, 14
   functions: 3 matched, 2 improved). Two saved registers swapped between
   an integer value and a pointer, declaration order alone no help: the
