@@ -1,0 +1,44 @@
+/* unit_09C72430: 0x09C72430-0x09C725B8, overlay game_sub.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09C72430_game_sub.
+ */
+
+typedef signed int s32;
+typedef unsigned int u32;
+typedef unsigned short u16;
+typedef unsigned char u8;
+
+extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, s32);
+extern s32 func_09C556E0_game_sub(char *, s32, s32, char *, s32, s32);
+extern s32 D_08A62D8C;
+extern char *D_089CC438;
+
+void func_09C72430_game_sub(char *p) {
+    switch (*(u8 *)(p + 0x24)) {
+    case 0xF:
+        func_08883B54(D_08A62D8C, *(u16 *)(*(char **)(p + 0xC) + 0x1E6) + 2, 7, 0, 0x60,
+                      (u8)((*(u32 *)(p + 0x20) & 0xFF000000) >> 24), p + 0x10, 1, 0, 0, 0);
+        break;
+    case 0x13:
+        if (*(u16 *)(p + 0x2E0) == 1) {
+            func_08883B54(D_08A62D8C, *(u16 *)(*(char **)(p + 0xC) + 0x1E6) + 2, 8, 0, 0x60,
+                          (u8)((*(u32 *)(p + 0x20) & 0xFF000000) >> 24), p + 0x10, 1, 0, 0, 0);
+        }
+        break;
+    case 0x1A: {
+        u8 v = *(u8 *)(D_089CC438 + 0x28);
+        if (*(u16 *)(*(char **)(p + 0xC) + 0x1E6) == v || *(u8 *)(p + 0x40) == v) {
+            func_08883B54(D_08A62D8C, 0, 0x1A, 0, 0x60,
+                          (u8)((*(u32 *)(p + 0x20) & 0xFF000000) >> 24), p + 0x10, 1, 0, 0, 0);
+        }
+        break;
+    }
+    case 0x23: {
+        char *q = *(char **)(p + 0xC);
+        if (*(u8 *)(q + 0x1E8) == 7) {
+            func_09C556E0_game_sub(q, 0xC, 0, q + 0x200, 1, 0);
+        }
+        break;
+    }
+    }
+}

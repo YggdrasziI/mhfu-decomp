@@ -4396,6 +4396,33 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   (func_09C6EE58_game_sub). A table colour copied through a stack float
   (`lwc1`, `swc1`, `lw`, `sw`): a union `{ f32 f; u32 w; B4 c; }` written
   `tmp.f = tbl[i].f; col.w = tmp.w;` (func_09C6E020_game_sub).
+- game_sub batch 27 (2026-12-02, 0x09C6F668-0x09C75A78: 21 of 21
+  matched, with six functions of 0x8FC-0x122C). A byte parameter stored
+  early with `sb` but masked late with `andi 0xFF`, saved registers
+  rotated: declare it `u8`, not `s32` with a `(u8)` cast
+  (func_09C752D0_game_sub, func_09C75500_game_sub). One masked flag
+  tested twice with `sltu` recomputed at each test and a `beqzl` slot
+  holding a copy: a `static inline u8` helper called at each test, or a
+  different cast per term, `(u32)(f != 0) != 0 && ... || (s32)(f != 0) ==
+  0 && ...` (same casts are merged) (func_09C73858_game_sub,
+  func_09C74448_game_sub). `D + 0x6AF14` built as `lui 6; ori; addu`
+  instead of a folded `lui 7` offset: `*(u32 *)(s32)(D + K)`, or the
+  loaded byte in a block-scoped local (func_09C74448_game_sub,
+  func_09C725B8_game_sub). An early-return guard that leaves `bnez` + `b`:
+  one positive condition wrapping the body, `if (k != 6 || (e && f(e)))
+  { ... }` (func_09C75620_game_sub). Stack slots of a PMF constant or of
+  an inline's temporaries in the wrong order, declaration order no help:
+  move that step into its own (nested) `static inline` helper
+  (func_09C709F0_game_sub, func_09C71328_game_sub,
+  func_09C6F720_game_sub). `mul.s` operands swapped on a parameter scaled
+  in place: write the product into a new local, `g = 1.2f * f;`
+  (func_09C74D48_game_sub). A constant 1 copied from a saved register
+  holding a local 1: type that local and the callee parameter `u8`
+  (func_09C6F720_game_sub). `u16` sum with swapped loads: `{ u16 d =
+  e->b; e->a += d; }` (func_09C71328_game_sub). The default body placed
+  right after the compare chain: `default:` first in the switch
+  (func_09C74448_game_sub). Fourteen destructors of the same shape as
+  func_09C751F0_game_sub generated from it.
 - Retry of the NonMatching units in C with decomp-permuter (2026-12-01, 14
   functions: 3 matched, 2 improved). Two saved registers swapped between
   an integer value and a pointer, declaration order alone no help: the
