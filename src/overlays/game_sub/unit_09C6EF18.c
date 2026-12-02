@@ -1,0 +1,67 @@
+/* unit_09C6EF18: 0x09C6EF18-0x09C6F064, overlay game_sub.ovl (ULES01213)
+ * Bounds (hypothesis): one function, func_09C6EF18_game_sub.
+ */
+
+/* func_09C6EF18_game_sub: if func_08865BAC accepts the entity, builds a
+ * 16-byte vector with func_09C729F0_game_sub and tests it with
+ * func_09C74D48_game_sub; unless that returns 1, allocates an object with
+ * func_09C2E5B0_game_sub, copies the vector to object + 0x10, sets the float
+ * at + 0x3C to 1.0f, initialises it with func_09C72700_game_sub and pushes it
+ * on the list headed at D_09D19760_game_sub + 0x19030 (count at + 0x19034). */
+
+typedef int s32;
+typedef short s16;
+typedef float f32;
+
+typedef struct {
+    f32 x, y, z, w;
+} __attribute__((aligned(16))) Vec;
+
+extern char *D_09D19760_game_sub;
+extern s32 func_08865BAC(void *);
+extern char *func_09C2E5B0_game_sub(char *);
+extern void func_09C56ED8_game_sub(char *);
+extern void func_09C72700_game_sub(char *, void *, s32, s32);
+extern s16 func_09C729F0_game_sub(Vec *, void *, s32, s32, s32, s32);
+extern s32 func_09C74D48_game_sub(void *, Vec *, f32, s32, s32);
+
+static inline void vec_copy(Vec *src, Vec *dst) {
+    asm {
+        lv.q C000, 0(src)
+        sv.q C000, 0(dst)
+    }
+}
+
+void func_09C6EF18_game_sub(void *ent, s32 a, s32 b) {
+    Vec v;
+    char *o;
+    char *p;
+    f32 one;
+    s16 r;
+
+    if ((unsigned char)func_08865BAC(ent) == 0) {
+        return;
+    }
+    r = func_09C729F0_game_sub(&v, ent, a, b, 0, 0);
+    one = 1.0f;
+    if ((unsigned char)func_09C74D48_game_sub(ent, &v, one, r, b) == 1) {
+        return;
+    }
+    o = func_09C2E5B0_game_sub(D_09D19760_game_sub);
+    if (o == 0) {
+        return;
+    }
+    func_09C56ED8_game_sub(o);
+    vec_copy(&v, (Vec *)(o + 0x10));
+    *(f32 *)(o + 0x3C) = one;
+    func_09C72700_game_sub(o, ent, a, b);
+    p = D_09D19760_game_sub;
+    *(char **)(o + 0x8) = 0;
+    *(char **)(o + 0x4) = 0;
+    if (*(char **)(p + 0x19030) != 0) {
+        *(char **)(o + 0x4) = *(char **)(p + 0x19030);
+        *(char **)(*(char **)(p + 0x19030) + 0x8) = o;
+    }
+    *(char **)(p + 0x19030) = o;
+    *(s32 *)(p + 0x19034) += 1;
+}

@@ -4373,6 +4373,29 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   different scheduling: write both unrolled, the second through a local
   copy of the global base (func_09C6CD50_game_sub). `sltiu` on a byte:
   `x < 2u` (func_09C6BA08_game_sub).
+- game_sub batch 26 (2026-12-02, 0x09C6D5C8-0x09C6F668: 22 of 22
+  matched). A dead `addiu vX, zero, K` on the fall-through of a `beql x,
+  K2` (or `beq`), with no compare against K anywhere: the test is a
+  `switch (x) { case K: default: <else>; break; case K2: <then>; break;
+  }`, the `case K: default:` group written first; mwcc drops the compare
+  of the case that shares the default body but keeps its constant load
+  (func_09C6E2D8_game_sub, func_09C6EB10_game_sub, func_09C6ED50_game_sub,
+  func_09C6E5D8_game_sub; if/else, ternaries and `case K2` first all
+  fail). `sltu v1, zero, x` then a plain `bnez v1` on a masked flag:
+  `(s32)((x & K) != 0) == 0` (`!= 1` gives `addiu` + `beq`)
+  (func_09C6D5C8_game_sub). A float argument's position in the callee
+  prototype also moves the integer argument that fills the `jal` slot:
+  try every position (func_09C6F370_game_sub, func_09C6F5E8_game_sub,
+  func_09C6EF18_game_sub). A constant `1.0f` kept in `$f20` across a call
+  and copied with `mov.s`: put the earlier call's result in a local first,
+  then `one = 1.0f;`, and reuse `one` (func_09C6EF18_game_sub). A table
+  key copy-propagated into a call so that its float argument is evaluated
+  first: a function-level key local assigned in several places is no
+  longer propagated (func_09C6E5D8_game_sub). `lui 0xFF00; and` before an
+  `ext`: keep the mask, `(u8)((x & 0xFF000000) >> 24)`
+  (func_09C6EE58_game_sub). A table colour copied through a stack float
+  (`lwc1`, `swc1`, `lw`, `sw`): a union `{ f32 f; u32 w; B4 c; }` written
+  `tmp.f = tbl[i].f; col.w = tmp.w;` (func_09C6E020_game_sub).
 - Retry of the NonMatching units in C with decomp-permuter (2026-12-01, 14
   functions: 3 matched, 2 improved). Two saved registers swapped between
   an integer value and a pointer, declaration order alone no help: the

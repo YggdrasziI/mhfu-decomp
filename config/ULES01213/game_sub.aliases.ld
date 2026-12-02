@@ -13,3 +13,18 @@ func_09C6C618_game_sub__1CFv = func_09C6C618_game_sub;
 func_09C6C878_game_sub__1CFv = func_09C6C878_game_sub;
 func_09C6CD50_game_sub__1CFv = func_09C6CD50_game_sub;
 func_09C6D5C8_game_sub__1CFv = func_09C6D5C8_game_sub;
+/* unit_09C6D640: targets of three pointers to members {0, -1, x} at
+ * 0x09CE9F30-0x09CE9F5C. */
+func_09C6D7F0_game_sub__1CFv = func_09C6D7F0_game_sub;
+func_09C6D8C8_game_sub__1CFv = func_09C6D8C8_game_sub;
+func_09C6DB18_game_sub__1CFv = func_09C6DB18_game_sub;
+/* unit_09C6DB38: targets of three pointers to members {0, -1, x} at
+ * 0x09CE9F80-0x09CE9FAC. */
+func_09C6DD10_game_sub__1CFv = func_09C6DD10_game_sub;
+func_09C6E020_game_sub__1CFv = func_09C6E020_game_sub;
+func_09C6E2B8_game_sub__1CFv = func_09C6E2B8_game_sub;
+/* unit_09C6E2D8: targets of three pointers to members {0, -1, x} at
+ * 0x09CE9FE0-0x09CEA00C. */
+func_09C6E5D8_game_sub__1CFv = func_09C6E5D8_game_sub;
+func_09C6EB10_game_sub__1CFv = func_09C6EB10_game_sub;
+func_09C6ED50_game_sub__1CFv = func_09C6ED50_game_sub;
