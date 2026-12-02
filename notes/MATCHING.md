@@ -4454,6 +4454,30 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   the second pointer before the store whose value must land in a2 (a
   value live across that store changes the allocation, the scheduler
   keeps the original instruction order).
+- game_sub batch 29 (2026-12-02, 0x09C7AD80-0x09C7F630: 20 of 20,
+  func_09C7D418_game_sub (0x1A80) included). Argument saves in the
+  prologue (`addu sN, aK` and `mov.s fsN, fa0`) follow the order of the
+  parameters in the declaration: put the float parameter where its save
+  appears, between integer ones (func_09C7BA90_game_sub,
+  func_09C7BE20_game_sub, func_09C7F568_game_sub, func_09C7B588_game_sub).
+  A `seh` of a forwarded argument in the `jal` slot: the caller's
+  parameter `s32`, the callee's `s16` (func_09C7F420_game_sub,
+  func_09C7F3A0_game_sub). A sparse switch without a table compiles to a
+  compare chain in reverse order of the case labels; a `default:` written
+  first can be needed (func_09C7EF30_game_sub, func_09C7AD80_game_sub).
+  `bnezl v0, end` with the return value in the slot, then later `bnez` to
+  a shared `v0 = r` block: one negated `||` chain per case,
+  `if (!((id == K1 && f1()) || ...)) return -1; return r;`
+  (func_09C7AE40_game_sub). Every arm of an if/else chain branching to
+  the epilogue: an explicit `return;` in each arm
+  (func_09C7F280_game_sub, func_09C7B588_game_sub). A missing
+  `andi 0xff` before `bnez` on a negated bool inline: `== 0`, not `!`
+  (func_09C7CE40_game_sub). `srl` instead of `sra` on a promoted `u8`
+  before a float conversion: `(f32)(s32)((u32)c >> 1)`
+  (func_09C7BF28_game_sub). An index copied out of a search loop into a
+  saved register with `seh`: a block-local `s32` copy; an `asm` helper's
+  arguments are evaluated right to left, so swapping its parameters moves
+  a temporary (func_09C7D418_game_sub).
 - Retry of the NonMatching units in C with decomp-permuter (2026-12-01, 14
   functions: 3 matched, 2 improved). Two saved registers swapped between
   an integer value and a pointer, declaration order alone no help: the
