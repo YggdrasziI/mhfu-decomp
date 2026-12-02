@@ -112,6 +112,7 @@ Commits before `15e9c9d` (first units, from `unit_088A6024` on) were not measure
 | 2026-12-01 | `04717d0` | 955420 / 1089072 bytes (87.73 %) | 3210 / 3581 | 2529 | Retry of the NonMatching units with decomp-permuter: func_08825148, func_09C24730_game_sub and func_09C3C1B8_game_sub matched (func_0883A07C 99.98 %, func_09C5F860_game_sub 99.82 %); overlays apart 320092 / 4695852 bytes (6.82 %); whole game 22.05 % |
 | 2026-12-01 | `3b11b44` | 955420 / 1089072 bytes (87.73 %) | 3210 / 3581 | 2529 | game_sub.ovl twenty-second region batch (20 functions linked at 100 %); overlays apart 336784 / 4695852 bytes (7.17 %); whole game 22.34 % |
 | 2026-12-02 | `233b3f3` | 955420 / 1089072 bytes (87.73 %) | 3210 / 3581 | 2529 | game_sub.ovl twenty-third region batch (20 functions linked at 100 %); overlays apart 351828 / 4695852 bytes (7.49 %); whole game 22.60 % |
+| 2026-12-02 | `69c8bd7` | 955420 / 1089072 bytes (87.73 %) | 3210 / 3581 | 2529 | game_sub.ovl twenty-fourth region batch (20 functions linked at 100 %); overlays apart 363280 / 4695852 bytes (7.74 %); whole game 22.80 % |
 
 From 2026-11-12 (`f84b2f1`) on, one row per day: the last commit recorded that
 day in `progress/ULES01213/history.csv`, which has every measured commit. The
