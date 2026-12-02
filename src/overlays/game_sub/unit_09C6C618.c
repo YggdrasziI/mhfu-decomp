@@ -1,0 +1,12 @@
+/* unit_09C6C618: 0x09C6C618-0x09C6C634, overlay game_sub.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09C6C618_game_sub.
+ */
+typedef int s32;
+
+extern s32 D_089CBFFC;
+extern s32 func_0884CBD8(s32, s32, char *, char *, s32);
+
+void func_09C6C618_game_sub(char *arg0) {
+    func_0884CBD8(D_089CBFFC, 5, *(char **)(arg0 + 0x44), *(char **)(arg0 + 0x44) + 0x10, 0);
+}

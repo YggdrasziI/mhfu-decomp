@@ -4349,6 +4349,30 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   before each use: an inline helper with an `s16` parameter; float
   products in the wrong register: no float local, the conversion written
   at each use (same function).
+- game_sub batch 25 (2026-12-02, 0x09C6B060-0x09C6D5C8: 20 of 20
+  matched). A `{0, K, 0}` constant copied to the stack with `lwc1`/`swc1`
+  before `__ptmf_test` or `__ptmf_cmpr`: write a real pointer to member,
+  `PMF pm = &C::v_n;` (n = (K - 8) / 4), never a hand copy through an
+  extern float record, which leaves the argument address and registers
+  scheduled differently (func_09C6B060_game_sub, func_09C6B268_game_sub,
+  func_09C6C388_game_sub, func_09C6C878_game_sub). Pointers to non-virtual
+  members `{0, -1, f}`: declare `f` as a member of the placeholder class
+  and alias its mangled name to the function in
+  `config/ULES01213/game_sub.aliases.ld` (func_09C6C190_game_sub,
+  func_09C6C638_game_sub). A float constant stored with `lui`/`ori` + `sw`:
+  an `s32` field holding the bit pattern (func_09C6BCC8_game_sub,
+  func_09C6C638_game_sub). `andi 0xFFFF` on a call result just before a
+  byte store: the callee returns `s32`, cast `(u16)` at the use
+  (func_09C6B108_game_sub). A parameter whose `andi 0xFF` is hoisted and
+  whose saved register is permuted: type it `u8` and compare it raw
+  (func_09C6BCC8_game_sub). Scale and angle floats loaded before `vmidt.q`:
+  pass them by value to `mtx_scale` / `rot_xyz` inlines; three `Vec`
+  locals declared in reverse of their offsets (func_09C6B460_game_sub).
+  `lhu tbl; lhu field; addu` with base and index swapped: `x = x + t`, not
+  `x += t` (func_09C6C878_game_sub). Two 16-word GE command blocks with
+  different scheduling: write both unrolled, the second through a local
+  copy of the global base (func_09C6CD50_game_sub). `sltiu` on a byte:
+  `x < 2u` (func_09C6BA08_game_sub).
 - Retry of the NonMatching units in C with decomp-permuter (2026-12-01, 14
   functions: 3 matched, 2 improved). Two saved registers swapped between
   an integer value and a pointer, declaration order alone no help: the
