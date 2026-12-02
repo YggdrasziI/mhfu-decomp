@@ -1,0 +1,96 @@
+/* unit_09C68728: 0x09C68728-0x09C688BC, overlay game_sub.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09C68728_game_sub.
+ */
+typedef int s32;
+typedef short s16;
+typedef unsigned short u16;
+typedef signed char s8;
+typedef unsigned char u8;
+typedef float f32;
+typedef unsigned int u32;
+
+typedef struct {
+    f32 x, y, z, w;
+} __attribute__((aligned(16))) Vec;
+
+typedef struct Obj {
+    char pad0[4];
+    struct Obj *next;
+    struct Obj *prev;
+    char *ent;
+    Vec pos;
+    char pad20[0x1A];
+    s16 ang;
+    char pad3C[0xC];
+    u32 flags;
+    char pad4C[0x14];
+    s16 h60;
+    s16 h62;
+    s16 h64;
+    char pad66;
+    s8 b67;
+    u8 b68;
+    u8 b69;
+} Obj;
+
+typedef struct {
+    Obj *head;
+    s32 count;
+} List;
+
+extern char *D_09D19760_game_sub;
+extern char *D_08A62C7C;
+extern Obj *func_09C2E100_game_sub(char *);
+extern char *func_0886DD3C(char *, char *);
+extern void func_09C56ED8_game_sub(Obj *);
+extern s32 func_09AC5770(char *);
+
+static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
+    f32 *px = &x;
+    f32 *py = &y;
+    f32 *pz = &z;
+    f32 *pw = &w;
+    asm {
+        lv.s S000, 0(px)
+        lv.s S001, 0(py)
+        lv.s S002, 0(pz)
+        lv.s S003, 0(pw)
+        sv.q C000, 0(dst)
+    }
+}
+
+void func_09C68728_game_sub(char *ent, s16 a, Vec *pos, s16 ang, u8 b, s16 c, u8 d) {
+    Obj *o;
+    char *e;
+    char *g;
+
+    if (ent != 0) {
+        o = func_09C2E100_game_sub(D_09D19760_game_sub);
+        if (o != 0) {
+            e = func_0886DD3C(D_08A62C7C, ent);
+            if (e != 0) {
+                o->b67 = *(s8 *)(e + 4);
+            }
+            func_09C56ED8_game_sub(o);
+            o->flags |= 4;
+            o->ent = ent;
+            o->h64 = a;
+            o->b68 = b;
+            o->h60 = c;
+            o->h62 = (u8)func_09AC5770(ent);
+            o->b69 = d;
+            vec_set(&o->pos, pos->x, pos->y, pos->z, 0.0f);
+            o->ang = ang + 0x4000;
+            g = D_09D19760_game_sub;
+            o->prev = 0;
+            o->next = 0;
+            if (((List *)(g + 0x19030))->head != 0) {
+                o->next = ((List *)(g + 0x19030))->head;
+                ((List *)(g + 0x19030))->head->prev = o;
+            }
+            ((List *)(g + 0x19030))->head = o;
+            ((List *)(g + 0x19030))->count++;
+        }
+    }
+}

@@ -4322,6 +4322,33 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   function creates its constant first; to link the first use's constant
   first, give each use its own inline, defined in use order
   (func_09C660A0_game_sub; objdiff does not see this, the image does).
+- game_sub batch 24 (2026-12-02, 0x09C68378-0x09C6B060: 20 of 20
+  matched). An `&&` guard compiled as `beqz x, next` + `b else`, then a
+  plain `bne` + nop: `switch (x) { case 0: if (y == K) { ...; goto end; }
+  } <else part>; end:` (func_09C688C0_game_sub); one-case switches also
+  for `beqzl kind` + `b` (func_09C69968_game_sub, func_09C69BF8_game_sub,
+  func_09C69F98_game_sub). A `{0, 0, 1, 1}` stack vector stored from the
+  highest offset down: write the helper's stores w, z, y, x
+  (func_09C683D8_game_sub, func_09C69BF8_game_sub). A global loaded before
+  a field that is the left operand of the compare: only the global's base
+  in a local, offset kept in the expression, field on the left of `==`
+  (func_09C69708_game_sub). A field passed to the first call but loaded
+  before an earlier read-modify-write: read it into a local first;
+  nested-block locals take stack slots by depth, so the lowest buffer is
+  declared in the deepest block (func_09C693F8_game_sub). An angle slot
+  out of place around an inline rotation: pass the angle by value
+  (func_09C690A8_game_sub). A key read with `k++` inside the call
+  arguments lets the float argument move ahead: read the key into a block
+  local, `k++;`, then call (func_09C69F98_game_sub). A matrix built and
+  never read whose address is still in `a2` at a virtual call: the
+  virtual method takes it as an argument (func_09C688C0_game_sub). A call
+  result masked into an index and a global pointer loaded after the call
+  in each other's registers: raw result into its own `s8` local, the
+  global into a local next, then the masking copy `idx = r;`
+  (func_09C6A558_game_sub, 99.96 -> 100 %); a value sign-extended again
+  before each use: an inline helper with an `s16` parameter; float
+  products in the wrong register: no float local, the conversion written
+  at each use (same function).
 - Retry of the NonMatching units in C with decomp-permuter (2026-12-01, 14
   functions: 3 matched, 2 improved). Two saved registers swapped between
   an integer value and a pointer, declaration order alone no help: the
