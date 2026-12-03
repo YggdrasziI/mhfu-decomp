@@ -4638,6 +4638,18 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   copies of branch-likely slot instructions after each `b` (and a
   `bnezl`/`b end` on a call result) that no tried form or pragma
   reproduces; func_09C6DD10_game_sub keeps such copies too.
+- game_sub batch 44 (2026-12-03, 0x09CB9EE8-0x09CBB388: 20 of 20). `addu`
+  operands or loads swapped in `a += b` on two halfword fields: type the
+  accumulated field `u16` and the added one `s16` (func_09CB9EE8_game_sub).
+  Two constant offsets folded into one `addiu`: keep the first in a typed
+  local (`Mtx *cam = base + 0xC80`) and take the second through an inline
+  helper (func_09CBB178_game_sub). `__ptmf_cmpr` on a stack copy then
+  `sltu; xori 1; andi 0xFF` and `bnel`: `bool eq = o->pm == pm;
+  if (eq == true)` (func_09CBB070_game_sub). A pointer-to-member copy one
+  instruction off when written through float externs: use a real PMF
+  constant (func_09CBAC28_game_sub). Extra `andi 0xFFFF` before an
+  unsigned float conversion of a halfword: read it into a `u32` local
+  (func_09CBACC8_game_sub).
 - game_sub batch 43 (2026-12-03, 0x09CB7FE0-0x09CB9EE8: 19 of 19, plus
   func_09CB4458_game_sub). A float argument conversion scheduled before
   the address of a table-read argument: read the entry into a block local
