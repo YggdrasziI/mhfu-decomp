@@ -1,0 +1,104 @@
+/* unit_09CB8968: 0x09CB8968-0x09CB8B40, overlay game_sub.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09CB8968_game_sub.
+ */
+
+/* func_09CB8968_game_sub: places an attached object on bone 14 of its owner:
+ * advances a frame counter, transforms the unit X axis by the bone matrix,
+ * copies the bone position and stores the yaw/pitch of the axis as 16-bit
+ * angles. Field names are hypotheses read from the code.
+ *
+ * Speed setting (float constants built with lui / ori).
+ */
+
+#pragma optimize_for_size off
+
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+typedef unsigned int u32;
+typedef float f32;
+
+typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
+typedef struct Mtx { Vec r[4]; } __attribute__((aligned(16))) Mtx;
+
+typedef struct Tgt {
+    char pad0[0x10];
+    Vec pos;
+} Tgt;
+
+typedef struct Obj {
+    char pad0[0xC];
+    char *owner;
+    Vec pos;
+    char pad20[0x44 - 0x20];
+    Tgt *tgt;
+    u32 flags;
+    char pad4C[0x60 - 0x4C];
+    s16 pitch;
+    u16 yaw;
+    s16 timer;
+    u8 frame;
+} Obj;
+
+extern s32 func_08865BAC(void *);
+extern Mtx *func_08865F68(char *, s32);
+extern u8 func_09BB6ED8(char *, s32);
+extern f32 func_09CB8B40_game_sub(f32);
+extern f32 func_09CB8B68_game_sub(f32, f32);
+
+static inline void vec_xform(Vec *v, Mtx *m) {
+    asm {
+        lv.q C100, 0(v)
+        lv.q C200, 0(m)
+        lv.q C210, 0x10(m)
+        lv.q C220, 0x20(m)
+        vmov.s S003, S103
+        vtfm3.t C000, E200, C100
+        sv.q C000, 0(v)
+    }
+}
+
+static inline void vec_copy(Vec *src, Vec *dst) {
+    asm {
+        lv.q C000, 0(src)
+        sv.q C000, 0(dst)
+    }
+}
+
+void func_09CB8968_game_sub(Obj *o) {
+    char *owner;
+    Vec v;
+    Mtx *m;
+    u16 yaw;
+
+    owner = o->owner;
+    o->flags &= ~0x10;
+    if ((u8)(((o->flags & 2) != 0) ^ 1)) {
+        if ((u8)func_08865BAC(o->owner) != 0 && func_09BB6ED8(owner, 0) != 0) {
+            if (++o->timer >= 24) {
+                o->frame++;
+                o->timer = 0;
+                if (o->frame >= 2) {
+                    o->frame = 0;
+                }
+            }
+            v.x = 1.0f;
+            v.y = 0.0f;
+            v.z = 0.0f;
+            m = func_08865F68(owner, 14);
+            vec_xform(&v, m);
+            o->pos.x = m->r[3].x;
+            o->pos.y = m->r[3].y;
+            o->pos.z = m->r[3].z;
+            yaw = (s32)(0.5f + 65536.0f * func_09CB8B68_game_sub(v.x, v.z) / 6.2831855f);
+            o->pitch = (s32)(0.5f + 65536.0f * -func_09CB8B68_game_sub(v.y, func_09CB8B40_game_sub(v.x * v.x + v.z * v.z)) / 6.2831855f);
+            o->yaw = yaw;
+            if (o->tgt != 0) {
+                vec_copy(&o->pos, &o->tgt->pos);
+                o->flags |= 0x10;
+            }
+        }
+    }
+}

@@ -4638,6 +4638,21 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   copies of branch-likely slot instructions after each `b` (and a
   `bnezl`/`b end` on a call result) that no tried form or pragma
   reproduces; func_09C6DD10_game_sub keeps such copies too.
+- game_sub batch 43 (2026-12-03, 0x09CB7FE0-0x09CB9EE8: 19 of 19, plus
+  func_09CB4458_game_sub). A float argument conversion scheduled before
+  the address of a table-read argument: read the entry into a block local
+  with a dead post-increment of the index, `k = T[i++]`
+  (func_09CB4458_game_sub). One hoisted loop-invariant float constant in
+  the wrong register while the others follow first use: a function-level
+  `f32` local assigned that constant before anything else
+  (func_09CB9B38_game_sub). Three floats of a stack vector stored into a
+  struct with swapped registers whatever the store order: pass them by
+  value through an inline `v3_set(d, x, y, z)` (func_09CB81F8_game_sub).
+  A field load hoisted to the top in an argument register: initialise
+  that local first among the declarations (func_09CB81F8_game_sub).
+  `sltu; xori 1; andi 0xFF` on a bit test: `(u8)(((x & 2) != 0) ^ 1)`
+  (func_09CB8968_game_sub). An extra `andi 0xFFFF` before an unsigned
+  float conversion: the callee returns `s32` (func_09CB8F28_game_sub).
 - game_sub batch 42 (2026-12-03, 0x09CB2FC0-0x09CB7FE0: 18 of 19, plus
   func_09CB1790_game_sub; func_09CB4458_game_sub (0x1B48, 99.66 %) left
   for a retry). Register gaps in a VFPU block before a call that sets
