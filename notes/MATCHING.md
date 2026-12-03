@@ -4638,6 +4638,22 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   copies of branch-likely slot instructions after each `b` (and a
   `bnezl`/`b end` on a call result) that no tried form or pragma
   reproduces; func_09C6DD10_game_sub keeps such copies too.
+- game_sub batch 48 (2026-12-03, 0x09CBFD88-0x09CC22B8: 20 of 20). Eight
+  units own a pointer to a virtual member, at 0x09CF8808-0x09CF8854 and
+  0x09CF8CD0-0x09CF8D2C. A struct field passed as a1 loaded after the
+  global passed as a0, where the original loads it first: type the
+  field (or the callee's parameter) `u32`, not `s32`
+  (func_09CC0318_game_sub, func_09CC04C0_game_sub,
+  func_09CC0648_game_sub). An if/else that the original lays out as a
+  `beql` to one value and a `b` to the rest: `switch` with that one
+  `case` and `default:`. A float compare setting a 0/1 flag through a
+  branch-likely: if/else assignments, not a ternary (`xori`).
+  func_09CC1998_game_sub: saved registers rotated: give the first loop
+  its own counter instead of reusing the second loop's; an `i * 3`
+  index stepped by 12 instead of `+3` and `sll`: cast it `(u32)`; an
+  address folded into one offset where the original adds `+0xC80` then
+  `+0x20` and reloads the global: a static inline returning the base;
+  `x * K` emitted as `K * x`: `d = x; d *= K;`.
 - game_sub batch 47 (2026-12-03, 0x09CBE7B0-0x09CBFD88: 20 of 20). Ten
   units own a pointer to a virtual member at 0x09CF8778-0x09CF8834. A
   halfword `+=` whose load and addu came out swapped: read the added
