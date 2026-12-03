@@ -1,0 +1,24 @@
+/* unit_09CB2440: 0x09CB2440-0x09CB2488, overlay game_sub.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09CB2440_game_sub.
+ */
+
+/* func_09CB2440_game_sub (game_sub.ovl, ULES01213)
+ *
+ * When the low four bits of the half-word at +0x1C of the game object
+ * D_089CC438 are clear, forwards its argument to func_09CB1ED8_game_sub
+ * with mode 9, two zero arguments and a scale of 1.0f.
+ */
+typedef unsigned short u16;
+typedef int s32;
+typedef float f32;
+
+extern char *D_089CC438;
+void func_09CB1ED8_game_sub(void *owner, s32 kind, s32 b2A, f32 f3C, s32 b360);
+
+void func_09CB2440_game_sub(void *p)
+{
+    if ((*(u16 *)(D_089CC438 + 0x1C) & 0xF) == 0) {
+        func_09CB1ED8_game_sub(p, 9, 0, 1.0f, 0);
+    }
+}

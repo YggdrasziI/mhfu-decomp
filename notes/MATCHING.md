@@ -4638,6 +4638,21 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   copies of branch-likely slot instructions after each `b` (and a
   `bnezl`/`b end` on a call result) that no tried form or pragma
   reproduces; func_09C6DD10_game_sub keeps such copies too.
+- game_sub batch 41 (2026-12-03, 0x09CB1390-0x09CB2FC0: 19 of 20,
+  func_09CB2518_game_sub (0xAA8) included; func_09CB1790_game_sub left
+  for the next batch). Five callers of func_09CB1ED8_game_sub, which
+  takes `(char *, u8, u8, f32, u8)`: they declare it with `s32` in place
+  of each `u8` (same count, float fourth), since a `u8` parameter makes
+  the caller mask an `s32` argument the original passes as is. A float
+  parameter's position in the function's own signature sets the order
+  of the argument moves (func_09CB22F8_game_sub). A pointer stepped by a
+  record size next to a `u8` counter (`i++, r++`) for the step in the
+  `bnez` slot (func_09CB1390_game_sub). A switch with three tables:
+  group the labels that reach one body; an inline temporary 0x10 too
+  high: move the inline call into a nested inline helper
+  (func_09CB2518_game_sub). VFPU base registers swapped in a pointer-
+  local `vec_set`: declare the output pointer before the input one
+  (func_09CB2150_game_sub).
 - game_sub batch 40 (2026-12-03, 0x09CAED10-0x09CB1390: 20 of 20,
   func_09CAF468_game_sub (0x948) included). A flag argument built with
   `sltu` whose neighbours' loads come out in the wrong place: write it
