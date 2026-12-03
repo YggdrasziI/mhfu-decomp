@@ -1,10 +1,9 @@
 /* unit_09C5F860: 0x09C5F860-0x09C5FF10, overlay game_sub.ovl (ULES01213)
  *
  * Bounds (hypothesis): one function, func_09C5F860_game_sub.
- * NonMatching: not linked, compiled for the report only.
  */
 
-/* func_09C5F860_game_sub (game_sub.ovl, ULES01213) -- NonMatching (99.80 %)
+/* func_09C5F860_game_sub (game_sub.ovl, ULES01213)
  *
  * Builds a chain of segment matrices from the object's per-joint matrix pairs
  * (+0x70, 0x80 per joint, 0x40 per side selected by arg->sel): blends two
@@ -19,13 +18,10 @@
  * (operand order of mul.s/add.s); mode an s32 masked once with (u16) and once
  * with & 0xFFFF (else the mask is shared); display-list double word as
  * `p = D; D = p + 1; p[1] = v;`.
- * A copy of m2 assigned at the top of the inner loop body (before the
- * blend) and used for the curve terms gives m2 its register $s2 (99.71 ->
- * 99.80 %; found by decomp-permuter).
- * Remaining difference: in the inner loop the counter j gets $s3 and m1
- * $s1 (original: m1 $s3, j $s1). Not changed by declaration order (random
- * and pairwise search), copies of m1/m3/j at any position, weight pointer
- * locals, inline helpers for the body/curve, or decomp-permuter runs.
+ * Copies of m2 and m1 (c2, c1) assigned at the top of the inner loop body
+ * (before the blend) and used for the curve terms, with the counter j
+ * declared last, give m1 $s3, m2 $s2 and j $s1 as in the original.
+ * Only difference left: the jump table name (jtbl_09CF9A78_game_sub vs @N).
  */
 
 #pragma optimize_for_size off
@@ -200,7 +196,6 @@ void func_09C5F860_game_sub(Obj *o, Arg *arg) {
     s32 n;
     char *base;
     s32 i;
-    s32 j;
     Mtx *m1;
     Mtx *m2;
     Mtx *m3;
@@ -213,7 +208,9 @@ void func_09C5F860_game_sub(Obj *o, Arg *arg) {
     u8 t;
     s32 *dl;
     Mtx *c2;
+    Mtx *c1;
     char *q;
+    s32 j;
 
     k = 1;
     base = *(char **)(o->unk34 + 0x110);
@@ -238,6 +235,7 @@ void func_09C5F860_game_sub(Obj *o, Arg *arg) {
         m3 = &o->mats[i + 2][arg->sel];
         for (j = 0; j < 6; j++) {
             c2 = m2;
+            c1 = m1;
             blend(&m, &y, &x, m1, m2, D_09CE7000_game_sub[j].s, D_09CE7000_game_sub[j].t);
             func_09C5FF10_game_sub(&m, &x, &y);
             m.m[8] *= len;
@@ -247,9 +245,9 @@ void func_09C5F860_game_sub(Obj *o, Arg *arg) {
             wz = w->z;
             wx = w->x;
             wy = w->y;
-            p.x = c2->m[12] * wy + wavg(m1->m[12], c2->m[12], wx) + wavg(c2->m[12], m3->m[12], wz);
-            p.y = c2->m[13] * wy + wavg(m1->m[13], c2->m[13], wx) + wavg(c2->m[13], m3->m[13], wz);
-            p.z = c2->m[14] * wy + wavg(m1->m[14], c2->m[14], wx) + wavg(c2->m[14], m3->m[14], wz);
+            p.x = c2->m[12] * wy + wavg(c1->m[12], c2->m[12], wx) + wavg(c2->m[12], m3->m[12], wz);
+            p.y = c2->m[13] * wy + wavg(c1->m[13], c2->m[13], wx) + wavg(c2->m[13], m3->m[13], wz);
+            p.z = c2->m[14] * wy + wavg(c1->m[14], c2->m[14], wx) + wavg(c2->m[14], m3->m[14], wz);
             m.m[12] = p.x;
             m.m[13] = p.y;
             m.m[14] = p.z;

@@ -1,7 +1,8 @@
 /* unit_09C267D0: 0x09C267D0-0x09C26AE0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C267D0_game_sub.
- * NonMatching: kept in assembly in the image, compiled for the report only.
- * 99.49 %: the original keeps a dead `addiu s2, s2, 1` after the `b` that ends the insertion body.
+ * The first loop's early return is the fall-through after `if (...) { ...;
+ * break; } return;`: the inverted `if (...) return;` drops the dead
+ * `addiu s2, s2, 1` the original keeps after the last `b`.
  */
 
 /* func_09C267D0_game_sub (game_sub.ovl, ULES01213).
@@ -69,11 +70,11 @@ extern "C" void func_09C267D0_game_sub(char *p, char *r)
         if (func_0880BFF0(((Tbl *)D_089CC438)->s[i].unk8, r + 0x4E, 0x12) == 0) {
             d = D_089CC438;
             if (((Tbl *)d)->s[i].unk0 == *(u8 *)(r + 1)) {
-                if ((*(Slot *)((char *)(i * 0x1C) + (s32)d + 0x68740)).unk1 > func_088581C0(d, *(u16 *)(r + 0x2A))) {
-                    return;
+                if ((*(Slot *)((char *)(i * 0x1C) + (s32)d + 0x68740)).unk1 <= func_088581C0(d, *(u16 *)(r + 0x2A))) {
+                    ((Slot *)(d + 0x68740))[i].unk4.w = 0;
+                    break;
                 }
-                ((Slot *)(d + 0x68740))[i].unk4.w = 0;
-                break;
+                return;
             }
         }
     }

@@ -4634,10 +4634,23 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   bit patterns (`0.00040000002f`, `0.030000001f`). Pointer-to-member
   constants: when a unit's `.data` run ends 4 bytes before the next
   piece, cut the zero word as its own data piece (the next asm piece may
-  be only 4-aligned). Open: func_09C9A3C8_game_sub (95.40 %) keeps dead
-  copies of branch-likely slot instructions after each `b` (and a
-  `bnezl`/`b end` on a call result) that no tried form or pragma
-  reproduces; func_09C6DD10_game_sub keeps such copies too.
+  be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
+  branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
+  on a call result) were solved by the retry of 2026-12-03 (below).
+- Retry of the game_sub NonMatching units (2026-12-03): three of five
+  matched. Dead copies of branch-likely slot instructions after each `b`
+  with a `bnezl` + `b end` on a call result: join the call test to the
+  earlier guards in ONE `||` test ending in `return;` (a separate early
+  return for the call test does not work) (func_09C9A3C8_game_sub, 95.40
+  -> 100 %). A dead `addiu` after the last `b` of a later loop: write an
+  earlier early return as `if (keep) { ...; break; } return;` instead of
+  `if (!keep) return; ...; break;` (func_09C267D0_game_sub). A loop
+  counter that keeps a higher saved register than the outer pointers
+  whatever the declaration order: copy the pointer into a fresh local at
+  the top of the inner loop body, use the copy, then move the counter's
+  declaration last; only both together work, so scan one declaration at
+  a time while printing the registers, the score alone does not rise
+  (func_09C5F860_game_sub, owns jtbl 0x09CF9A78).
 - game_sub batch 56 (2026-12-03, 0x09CCE060-0x09CCF100: 9 of 9, end of
   the overlay's text). Six units own a pointer to a virtual member at
   0x09CF9238-0x09CF92A4; func_09CCE3B8_game_sub owns the jump table at

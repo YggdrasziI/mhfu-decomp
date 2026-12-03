@@ -1,7 +1,6 @@
 /* unit_09C9A3C8: 0x09C9A3C8-0x09C9A5F0, overlay game_sub.ovl (ULES01213)
  *
  * Bounds (hypothesis): one function, func_09C9A3C8_game_sub.
- * NonMatching (95.40 %): not linked, compiled for the report only.
  */
 
 /* func_09C9A3C8_game_sub (game_sub.ovl, ULES01213): clears flag 0x10 of the
@@ -12,9 +11,9 @@
  * 0x1E8 from the bytes at 0x1E9 / 0x481 (0x482 == 1 leaves). Sets flag 0x10
  * again. VFPU sine in an asm block, speed setting. Structure and member names
  * are hypotheses read from the code.
- * NonMatching (95.40 %): the original keeps dead copies of branch-likely
- * slot instructions after each `b` and tests the call result with
- * `bnezl` + `b end`; no source form tried gives them.
+ * The dead copies of branch-likely slot instructions after each `b` and
+ * the `bnezl` + `b end` on the call result come from the three guards
+ * joined in one `||` test ending in `return;`.
  */
 #pragma optimize_for_size off
 
@@ -51,32 +50,29 @@ void func_09C9A3C8_game_sub(char *o) {
     *(u32 *)(o + 0x48) &= ~0x10;
     owner = *(char **)(o + 0xC);
     p = *(char **)(owner + 0x2F4);
-    if (p != 0 && (s32)((*(u32 *)(owner + 4) & 2) != 0) != 0) {
-        if ((s32)((u8)func_08865BAC(owner) != 0) != 0) {
-            (*(s16 *)(o + 0x38))++;
-            if (*(u8 *)(p + 0x1E9) != 2) {
-                k = 0;
-            } else {
-                if (*(s8 *)(p + 0x482) == 1) {
-                    return;
-                }
-                switch (*(u8 *)(p + 0x481)) {
-                case 2:
-                case 3:
-                    k = 5;
-                    break;
-                default:
-                    k = (s16)*(u8 *)(p + 0x1E8);
-                    break;
-                }
-            }
-            {
-                f32 s = 4.0f * sin_vfpu(6.2831855f * (360.0f * (f32)(u16)(*(s16 *)(o + 0x38) << 10) / 65536.0f / 360.0f));
-                (*(f32 **)(o + 0x44))[4] = *(f32 *)(p + 0x200);
-                (*(f32 **)(o + 0x44))[5] = s + (*(f32 *)(p + 0x204) + D_09CF3448_game_sub[k]);
-                (*(f32 **)(o + 0x44))[6] = *(f32 *)(p + 0x208);
-            }
-            *(u32 *)(o + 0x48) |= 0x10;
+    if (p == 0 || (s32)((*(u32 *)(owner + 4) & 2) != 0) == 0 || (u8)func_08865BAC(owner) == 0) return;
+    (*(s16 *)(o + 0x38))++;
+    if (*(u8 *)(p + 0x1E9) != 2) {
+        k = 0;
+    } else {
+        if (*(s8 *)(p + 0x482) == 1) {
+            return;
+        }
+        switch (*(u8 *)(p + 0x481)) {
+        case 2:
+        case 3:
+            k = 5;
+            break;
+        default:
+            k = (s16)*(u8 *)(p + 0x1E8);
+            break;
         }
     }
+    {
+        f32 s = 4.0f * sin_vfpu(6.2831855f * (360.0f * (f32)(u16)(*(s16 *)(o + 0x38) << 10) / 65536.0f / 360.0f));
+        (*(f32 **)(o + 0x44))[4] = *(f32 *)(p + 0x200);
+        (*(f32 **)(o + 0x44))[5] = s + (*(f32 *)(p + 0x204) + D_09CF3448_game_sub[k]);
+        (*(f32 **)(o + 0x44))[6] = *(f32 *)(p + 0x208);
+    }
+    *(u32 *)(o + 0x48) |= 0x10;
 }
