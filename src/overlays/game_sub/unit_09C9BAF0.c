@@ -1,0 +1,18 @@
+/* unit_09C9BAF0: 0x09C9BAF0-0x09C9BAF8, overlay game_sub.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09C9BAF0_game_sub.
+ *
+ * func_09C9BAF0_game_sub: tail call to func_09C9C0B8_game_sub with its own
+ * two arguments (the count of func_09C9BAF8_game_sub's call). Optimized for
+ * speed.
+ */
+
+#pragma optimize_for_size off
+
+typedef int s32;
+
+extern char *func_09C9C0B8_game_sub(s32 a, s32 b);
+
+void func_09C9BAF0_game_sub(s32 a, s32 b) {
+    func_09C9C0B8_game_sub(a, b);
+}

@@ -4610,6 +4610,34 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   (func_09C975F8_game_sub). Halfword loads swapped in a compare: write it
   `p->h76 > p->h38` (func_09C97D50_game_sub). Two counters (`i`, byte
   offset) for an `addu`/`addiu` slot pair (func_09C97440_game_sub).
+- game_sub batch 35 (2026-12-03, 0x09C97E60-0x09C9BF10: 22 of 23,
+  func_09C990A8_game_sub (0xE6C), func_09C9AAB0_game_sub (0xA0C),
+  func_09C97F48_game_sub (0x8D0) and func_09C98900_game_sub (0x7A8)
+  included). The position of a float parameter in the function's OWN
+  signature sets the order of the prologue's saved-register moves (`$f12`
+  whatever its place): try every position (func_09C97120_game_sub,
+  func_09C9BB28_game_sub, func_09C9BC10_game_sub). A small constant kept
+  in a saved register from the entry and used as an unsigned divisor: a
+  function-level `u32 m; m = 10;` early, then `x % m`
+  (func_09C9AAB0_game_sub). A `lhu` value converted as unsigned but
+  masked only for a compare: `u32` local, `(u16)dur < e->timer`,
+  `(f32)dur` (func_09C990A8_game_sub). `x += y` loading x first: `{ s32
+  d = y; x += d; }` (func_09C990A8_game_sub). Hoisted float constants
+  follow their first use in source order (func_09C990A8_game_sub). A
+  pointer step in a plain `bne` slot jumping to the loop increment: step
+  before the test, `done++; e++; if (done == n) { ...; return; }`
+  (func_09C9B4C0_game_sub). A colour table cut by splat into four byte
+  symbols: four `u8[]` externs indexed `[idx * 4]`, locals read r, g, b,
+  then alpha (func_09C97F48_game_sub). An inner switch whose `beql` has
+  the shared block's first store in its slot: merge that label with
+  `default:` (func_09C98900_game_sub). Exact float literals for off-by-one
+  bit patterns (`0.00040000002f`, `0.030000001f`). Pointer-to-member
+  constants: when a unit's `.data` run ends 4 bytes before the next
+  piece, cut the zero word as its own data piece (the next asm piece may
+  be only 4-aligned). Open: func_09C9A3C8_game_sub (95.40 %) keeps dead
+  copies of branch-likely slot instructions after each `b` (and a
+  `bnezl`/`b end` on a call result) that no tried form or pragma
+  reproduces; func_09C6DD10_game_sub keeps such copies too.
 - Retry of the NonMatching units in C with decomp-permuter (2026-12-01, 14
   functions: 3 matched, 2 improved). Two saved registers swapped between
   an integer value and a pointer, declaration order alone no help: the
