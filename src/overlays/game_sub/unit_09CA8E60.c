@@ -1,0 +1,87 @@
+/* unit_09CA8E60: 0x09CA8E60-0x09CA9170, overlay game_sub.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09CA8E60_game_sub.
+ */
+
+/* func_09CA8E60_game_sub (game_sub.ovl, ULES01213) */
+#pragma optimize_for_size off
+
+typedef signed int s32;
+typedef unsigned short u16;
+typedef unsigned char u8;
+
+extern char *D_089CC438;
+extern char *D_089CBBE4;
+extern s32 D_089CBFFC;
+extern s32 func_08814048(char *, char *);
+extern s32 func_0884CBD8(s32, s32, char *, char *, s32);
+
+void func_09CA8E60_game_sub(char *obj) {
+    char *b;
+    char *e;
+    char *p;
+    u8 i;
+
+    b = obj + 0x60;
+    e = b + 0x50;
+    switch (*(u8 *)(obj + 0x24)) {
+    case 0:
+        for (i = 0; i < *(u8 *)(b + 0x263); i++, e += 0x30) {
+            p = *(char **)(e + 0x10);
+            if (p != 0) {
+                func_0884CBD8(D_089CBFFC, 7, p, p + 0x10, 0);
+            }
+        }
+        break;
+    case 1:
+        for (i = 0; i < *(u8 *)(b + 0x263); i++, e += 0x30) {
+            p = *(char **)(e + 0x10);
+            if (p != 0 && (s32)((*(s32 *)(p + 4) & 4) != 0) == 0) {
+                func_0884CBD8(D_089CBFFC, 7, p, p + 0x10, 0);
+            }
+        }
+        break;
+    case 2:
+        if (*(char **)(obj + 0x44) != 0) {
+            p = *(char **)(obj + 0xC);
+            if ((s32)(*(u16 *)(p + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) == 1) {
+                if ((u8)func_08814048(D_089CBBE4, p) == 0) {
+                    func_0884CBD8(D_089CBFFC, 5, *(char **)(obj + 0x44), *(char **)(obj + 0x44) + 0x10, 0);
+                }
+            }
+        }
+        break;
+    case 3:
+        for (i = 0; i < 3; i++) {
+            p = *(char **)(b + 0x280 + i * 4);
+            if (p != 0 && (s32)((*(s32 *)(p + 4) & 4) != 0) == 0) {
+                func_0884CBD8(D_089CBFFC, 5, p, p + 0x10, 0);
+            }
+        }
+        break;
+    case 4:
+        for (i = 0; i < *(u8 *)(b + 0x263); i++, e += 0x30) {
+            p = *(char **)(e + 0x10);
+            if (p != 0 && (s32)((*(s32 *)(p + 4) & 4) != 0) == 0) {
+                func_0884CBD8(D_089CBFFC, 7, p, p + 0x10, 0);
+            }
+        }
+        break;
+    case 5:
+        for (i = 0; i < *(u8 *)(b + 0x263); i++, e += 0x30) {
+            p = *(char **)(e + 0x10);
+            if (p != 0 && (s32)((*(s32 *)(p + 4) & 4) != 0) == 0) {
+                func_0884CBD8(D_089CBFFC, 7, p, p + 0x10, 0);
+            }
+        }
+        break;
+    case 6:
+        for (i = 0; i < *(u8 *)(b + 0x263); i++, e += 0x30) {
+            p = *(char **)(e + 0x10);
+            if (p != 0 && (s32)((*(s32 *)(p + 4) & 4) != 0) == 0) {
+                func_0884CBD8(D_089CBFFC, 7, p, p + 0x10, 0);
+            }
+        }
+        break;
+    }
+}

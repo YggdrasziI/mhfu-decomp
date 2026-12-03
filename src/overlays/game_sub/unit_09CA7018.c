@@ -1,0 +1,20 @@
+/* unit_09CA7018: 0x09CA7018-0x09CA7038, overlay game_sub.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09CA7018_game_sub.
+ */
+
+/* func_09CA7018_game_sub: tail call of func_0884CBD8 with D_089CBFFC, 5,
+ * the pointer at 0x44 of p and that pointer + 0x10. */
+
+typedef int s32;
+
+extern s32 D_089CBFFC;
+extern s32 func_0884CBD8(s32, s32, char *, char *, s32);
+
+void func_09CA7018_game_sub(char *p)
+{
+    char *o;
+
+    o = *(char **)(p + 0x44);
+    func_0884CBD8(D_089CBFFC, 5, o, o + 0x10, 0);
+}

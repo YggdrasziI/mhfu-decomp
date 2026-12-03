@@ -4638,6 +4638,27 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   copies of branch-likely slot instructions after each `b` (and a
   `bnezl`/`b end` on a call result) that no tried form or pragma
   reproduces; func_09C6DD10_game_sub keeps such copies too.
+- game_sub batch 38 (2026-12-03, 0x09CA6BC8-0x09CAC9A8: 20 of 20,
+  func_09CAA7C8_game_sub (0x21E0) and func_09CA9170_game_sub (0x1658)
+  included). A stepped pointer and the compiler's copy of a `u8` switch
+  index in swapped saved registers, no declaration order or type
+  helping: step the same pointer variable in an earlier loop of the
+  function instead of a second pointer variable (func_09CAA7C8_game_sub).
+  Inline-argument stack slots 4 bytes too high: a struct-typed local
+  (`struct { f32 f; }`) after the address-taken locals; a 4-byte table
+  record copied with `lwc1`/`swc1`: copy it through a union with an `f32`
+  member; `addiu 0xC80` then `addiu 0x30` not folded: take the row inside
+  a small inline helper (func_09CA6BC8_game_sub). A float-to-`s16`-to-
+  float round trip without `mfc1`/`seh`/`mtc1`: `(f32)(s16)(s32)(x)`; a
+  value given the top float saved register around a call: read the table
+  entry twice in the expression (func_09CA9170_game_sub). A constant
+  loaded twice around a `bltz` of the u32-to-float conversion: a degrees
+  local (func_09CA75F8_game_sub). An `s32` count merged with a hoisted 1
+  of an unrelated compare: type it `u16` (func_09CA8318_game_sub). Every
+  path to a single `return ret;` for `beqzl` with the return value in the
+  slot (func_09CA7DE0_game_sub). The PMF arm of an if/else losing its
+  `b; nop` and dead slot copies: end it with `return;`
+  (func_09CA7BC8_game_sub).
 - game_sub batch 37 (2026-12-03, 0x09CA4D90-0x09CA6AC0: 22 of 22).
   Argument and float registers kept live across calls to lower-address
   helpers (func_09CA4EC0_game_sub calling the VFPU sqrt and atan2
