@@ -4638,6 +4638,18 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   copies of branch-likely slot instructions after each `b` (and a
   `bnezl`/`b end` on a call result) that no tried form or pragma
   reproduces; func_09C6DD10_game_sub keeps such copies too.
+- game_sub batch 52 (2026-12-03, 0x09CC7378-0x09CC94C8: 20 of 20).
+  Thirteen units own a pointer to a virtual member at
+  0x09CF8F60-0x09CF9044. A global float loaded after the prologue's
+  `swc1` saves instead of before: declare it `const`. A field the
+  original reloads but ours keeps in a register: read it through a
+  `volatile` pointer at that spot (`#pragma opt_common_subs off` breaks
+  other spots). An index `sll` in the wrong temporary around a call:
+  no local for the table pointer or element, write the full field path
+  at each use. Float registers of `field -= K * q` with an int-to-float
+  quotient: `f32 r = (f32)n; r /= K;` in two statements. A second
+  rotation whose `vmidt` is scheduled before its angle arithmetic:
+  compute the angle into a local before the identity call.
 - game_sub batch 51 (2026-12-03, 0x09CC5858-0x09CC7378: 20 of 20).
   Eleven units own a pointer to a virtual member at
   0x09CF8EB0-0x09CF8F5C; func_09CC6668_game_sub owns the jump table at
