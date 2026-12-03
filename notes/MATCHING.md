@@ -4584,6 +4584,32 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   `opt_propagation off` and pointer locals set just before their first
   use (func_09C94218_game_sub). `if (++o->n >= 4)`, not `o->n++` then
   the test, avoids the reload (func_09C94188_game_sub).
+- game_sub batch 34 (2026-12-03, 0x09C94810-0x09C97E00: 23 of 23,
+  func_09C95D18_game_sub (0xD2C), func_09C975F8_game_sub (0x680) and
+  func_09C956F8_game_sub (0x61C) included). Two pointer locals set at the
+  top with swapped saved registers, no declaration order helping: swap
+  their assignments (`s = &o->sub;` before `t = o->sub.tgt;`)
+  (func_09C95388_game_sub, func_09C95D18_game_sub, func_09C96A48_game_sub).
+  Float subtractions loading the subtrahend first: read the subtrahends
+  into block locals, then search declaration and statement order
+  (func_09C94F68_game_sub, func_09C956F8_game_sub, func_09C96A48_game_sub,
+  func_09C95D18_game_sub). Inline temporaries in the wrong stack slots: a
+  second-level `static inline` (normalize + atan2, identity + Euler)
+  (func_09C94F68_game_sub, func_09C95D18_game_sub). A `{0, K, 0}` copied
+  before `__ptmf_cmpr`: a `PMF pm = &C::v_n;` local, and `(u8)(o->pm ==
+  pm) == 1` for the `andi 0xFF` (func_09C97368_game_sub). A switch whose
+  accepted values share one `li v0, 1`, first test `beql`, dead `li; b`
+  block after the cases: each test `if (b == K) break;` then `return
+  0;`, plus `default: return 1;` and a `return 1;` after the switch
+  (func_09C94EA0_game_sub). A shared `& 0xFFFF` mask in a saved register:
+  `-d & 0xFFFF` and `(f32)(x & 0xFFFF)` rather than `(u16)` casts
+  (func_09C956F8_game_sub). An argument move out of its `beqz` slot: put
+  the function's own float parameters before the last integer one
+  (func_09C97120_game_sub). `and` mask loaded too late for a stack
+  argument: the masked word in its own `u32` local first
+  (func_09C975F8_game_sub). Halfword loads swapped in a compare: write it
+  `p->h76 > p->h38` (func_09C97D50_game_sub). Two counters (`i`, byte
+  offset) for an `addu`/`addiu` slot pair (func_09C97440_game_sub).
 - Retry of the NonMatching units in C with decomp-permuter (2026-12-01, 14
   functions: 3 matched, 2 improved). Two saved registers swapped between
   an integer value and a pointer, declaration order alone no help: the
