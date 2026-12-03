@@ -4638,6 +4638,18 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   copies of branch-likely slot instructions after each `b` (and a
   `bnezl`/`b end` on a call result) that no tried form or pragma
   reproduces; func_09C6DD10_game_sub keeps such copies too.
+- game_sub batch 51 (2026-12-03, 0x09CC5858-0x09CC7378: 20 of 20).
+  Eleven units own a pointer to a virtual member at
+  0x09CF8EB0-0x09CF8F5C; func_09CC6668_game_sub owns the jump table at
+  0x09CFB518. By-value float arguments of an inline helper in the wrong
+  stack slots: keep the real argument order with the constant last
+  (arguments are evaluated right to left). `sltu; xori 1; andi 0xFF`
+  as an index: `(u8)!k`, not `(u8)(k == 0)`. `c.ngt.s` with a `bc1tl`
+  to the exit: `if (!(0.0f > x)) return;`. An extra `seh` on a
+  conditional s16 increment: `x++;`, not `x = x + 1;`. A global base
+  address computed before `vmidt`: put it in a local before the inline
+  calls. A u16 field converted with `bltzl` and a shared 360.0f: read
+  it through a struct member, not a cast pointer.
 - game_sub batch 50 (2026-12-03, 0x09CC3BA8-0x09CC5858: 20 of 20). Ten
   units own a pointer to a virtual member at 0x09CF8DA0-0x09CF8E1C and
   0x09CF8E80-0x09CF8EAC. The same increments repeated in two branches,
