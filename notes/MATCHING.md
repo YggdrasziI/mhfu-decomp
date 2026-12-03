@@ -4638,6 +4638,25 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   copies of branch-likely slot instructions after each `b` (and a
   `bnezl`/`b end` on a call result) that no tried form or pragma
   reproduces; func_09C6DD10_game_sub keeps such copies too.
+- game_sub batch 40 (2026-12-03, 0x09CAED10-0x09CB1390: 20 of 20,
+  func_09CAF468_game_sub (0x948) included). A flag argument built with
+  `sltu` whose neighbours' loads come out in the wrong place: write it
+  `(x & K) ? 1 : 0` (func_09CAFDB0_game_sub). A C++ bit test compiled
+  `sltu; xori 1; andi 0xFF; bnez`: `if (!(bool)(x & K) == 0)`
+  (func_09CAFEA0_game_sub). A global first argument loaded before the
+  `jal` instead of in its slot, after a byte argument loaded with `lbu`
+  or `lh`: type that callee parameter `u8` / `s16` (func_09CB03F0_game_sub,
+  func_09CAF468_game_sub). Float arguments of a nested rotation helper in
+  the wrong registers: reorder the helper's float parameters
+  (func_09CAF468_game_sub). Swapped `mul.s` operands: the left factor in
+  its own local (func_09CB1218_game_sub). A key-table walk with
+  `sltu at; beqzl` instead of `bne`/`bnel`: `for (; p->t != -1; p++) {
+  if (x < p->t) break; ... }` (func_09CAFFA0_game_sub). A record address
+  `addu` with swapped operands: `(Rec *)((char *)o->rec + idx *
+  sizeof(Rec))`; a `bnezl` with the constant in its slot: `if (b == 0)
+  m = 8; else m = 7;` (func_09CB05B0_game_sub). A mode switch with
+  `beq 1`, `beql 2`, `beqz 0`: `case 0: case 2:` before `case 1:`
+  (func_09CB0D70_game_sub).
 - game_sub batch 39 (2026-12-03, 0x09CAC9A8-0x09CAED10: 20 of 20, the
   object-creation family of func_09C2FE20_game_sub, func_09CAFDD8_game_sub
   and func_09CAFDF0_game_sub). `bnezl` to the epilogue with the return
