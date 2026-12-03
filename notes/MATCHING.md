@@ -4638,6 +4638,16 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   copies of branch-likely slot instructions after each `b` (and a
   `bnezl`/`b end` on a call result) that no tried form or pragma
   reproduces; func_09C6DD10_game_sub keeps such copies too.
+- game_sub batch 47 (2026-12-03, 0x09CBE7B0-0x09CBFD88: 20 of 20). Ten
+  units own a pointer to a virtual member at 0x09CF8778-0x09CF8834. A
+  halfword `+=` whose load and addu came out swapped: read the added
+  field into a local first. A float constant one ULP off: write the
+  exact value the original word holds (0.17453294f, not a rounded
+  pi/180). func_09CBE880_game_sub: stack locals 12 bytes off: declare
+  the two scalars before the position array and size the array larger
+  than used; an `lh` field held in an `s32` local drops a `seh`; the
+  load order of two arguments follows the assignment order of their
+  locals, not their declaration order.
 - game_sub batch 46 (2026-12-03, 0x09CBC4B0-0x09CBE670: 17 of 17). Inline
   VFPU helper with its address registers in reverse parameter order:
   reorder the helper's parameters (func_09CBC4B0_game_sub), or compute the
