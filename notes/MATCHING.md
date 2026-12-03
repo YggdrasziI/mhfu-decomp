@@ -4638,6 +4638,32 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   copies of branch-likely slot instructions after each `b` (and a
   `bnezl`/`b end` on a call result) that no tried form or pragma
   reproduces; func_09C6DD10_game_sub keeps such copies too.
+- game_sub batch 36 (2026-12-03, 0x09C9BF10-0x09CA4D90: 17 of 17,
+  func_09C9F6D8_game_sub (0x2E94), func_09C9C4A0_game_sub (0x2C18),
+  func_09CA3938_game_sub (0x1458) and func_09CA2870_game_sub (0x10C4)
+  included). Spill slots of locals swapped in a large function, no
+  declaration order at function scope helping: declare them in a nested
+  block covering only their live region, the loop counter in the `for`
+  init; their order inside that block sets the slots
+  (func_09C9F6D8_game_sub). Inline temporaries in the wrong stack order:
+  one-level helpers called directly from the body (a three-level chain is
+  not inlined: `jal` to the helper) (func_09CA2870_game_sub). `beq x, A;
+  beqz x; b default`: a switch with grouped labels and `default:`, not an
+  `||` (func_09C9C018_game_sub). The first-compared label of a group
+  doing `beql K` with the body's store in its slot: put it in the same
+  label group, not a separate case with the same body
+  (func_09C9C4A0_game_sub). A literal copy in a `beql` slot and shared
+  `b; nop` blocks: cases share one body (`case 1: case 2:`); compare
+  constants reused as `andi` copies everywhere: `case 0: default:`
+  (func_09CA3938_game_sub). A loop-invariant `base + 0x60` recomputed
+  each pass: `#pragma opt_loop_invariants off`
+  (func_09C9C2E8_game_sub). A constant kept in a temporary register for
+  a compare and no visible set-up before a later call: the callee takes
+  it as one more argument (func_09C9F1C8_game_sub). A function whose only
+  float argument passes through in `$f12`: callers declare and forward
+  it (func_09C9BAF0_game_sub, func_09C9BAF8_game_sub). `cvt.s.w` on an
+  `andi 0xFF` value: `(x & 0xFF)`, not `(u8)x`; `srl` on a `u8` shift:
+  `(s32)((u32)b >> 2)` (func_09CA3938_game_sub).
 - Retry of the NonMatching units in C with decomp-permuter (2026-12-01, 14
   functions: 3 matched, 2 improved). Two saved registers swapped between
   an integer value and a pointer, declaration order alone no help: the
