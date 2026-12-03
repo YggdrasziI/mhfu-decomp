@@ -1,0 +1,62 @@
+/* unit_09A626B8: 0x09A626B8-0x09A627C8, overlay game_task.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09A626B8_game_task.
+ */
+
+/* func_09A626B8_game_task, overlay game_task.ovl (ULES01213). */
+
+typedef int s32;
+
+extern char *D_09A4F06C;
+extern s32 D_09A4F0C4;
+extern s32 D_09C121B0_game_task;
+extern char *D_08A62D90;
+extern char *D_089CBBE4;
+extern char *D_08A62C58;
+extern char *D_09D19760;
+extern s32 D_09C18FD0_game_task;
+extern char *D_09A4F060;
+extern char *D_089CBBEC;
+
+extern void func_088DB068(s32);
+extern void func_088DCD94(s32);
+extern void func_09AB12D8_game_task(s32);
+extern void func_09C37B68(void);
+extern void func_08885F50(char *);
+extern void func_09A632B0_game_task(s32);
+extern void func_088DB338(s32);
+extern void func_088DB39C(s32);
+extern int func_08812BD0(char *);
+extern void func_088607F8(char *);
+extern void func_09C2D2E0(char *);
+extern void func_09B62C90_game_task(s32);
+extern void func_088C33E8(char *);
+extern void func_09AB3898_game_task(s32);
+extern void func_09AB3840_game_task(s32);
+extern void func_088C32E8(char *);
+extern void func_0883F270(char *);
+
+void func_09A626B8_game_task(s32 arg0) {
+    if (*(s32 *)(D_09A4F06C + 0x88) == 0) {
+        func_088DB068(D_09A4F0C4);
+    } else {
+        func_088DCD94(D_09A4F0C4);
+    }
+    func_09AB12D8_game_task(D_09C121B0_game_task);
+    if (*(s32 *)(D_09A4F06C + 0x88) == 0) {
+        func_09C37B68();
+    }
+    func_08885F50(D_08A62D90);
+    func_09A632B0_game_task(arg0);
+    func_088DB338(D_09A4F0C4);
+    func_088DB39C(D_09A4F0C4);
+    func_08812BD0(D_089CBBE4);
+    func_088607F8(D_08A62C58);
+    func_09C2D2E0(D_09D19760);
+    func_09B62C90_game_task(D_09C18FD0_game_task);
+    func_088C33E8(D_09A4F060);
+    func_09AB3898_game_task(D_09C121B0_game_task);
+    func_09AB3840_game_task(D_09C121B0_game_task);
+    func_088C32E8(D_09A4F060);
+    func_0883F270(D_089CBBEC);
+}

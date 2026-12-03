@@ -68,7 +68,27 @@ segments:
     subsegments:
       - { start: 0x000, type: bin, name: game_task_header, linker_section_order: .text }
       - [0x040, pad, pad_09A5F240]
-      - [0x080, asm, text_09A5F280]
+      - [0x080, cpp, overlays/game_task/unit_09A5F280]
+      - [0x568, cpp, overlays/game_task/unit_09A5F768]
+      - [0xF98, cpp, overlays/game_task/unit_09A60198]
+      - [0x17D8, cpp, overlays/game_task/unit_09A609D8]
+      - [0x1B80, cpp, overlays/game_task/unit_09A60D80]
+      - [0x1F80, cpp, overlays/game_task/unit_09A61180]
+      - [0x24A8, c, overlays/game_task/unit_09A616A8]
+      - [0x2618, cpp, overlays/game_task/unit_09A61818]
+      - [0x2898, c, overlays/game_task/unit_09A61A98]
+      - [0x2978, cpp, overlays/game_task/unit_09A61B78]
+      - [0x3100, c, overlays/game_task/unit_09A62300]
+      - [0x3440, c, overlays/game_task/unit_09A62640]
+      - [0x34B8, c, overlays/game_task/unit_09A626B8]
+      - [0x35C8, c, overlays/game_task/unit_09A627C8]
+      - [0x35F8, c, overlays/game_task/unit_09A627F8]
+      - [0x3678, cpp, overlays/game_task/unit_09A62878]
+      - [0x3A10, cpp, overlays/game_task/unit_09A62C10]
+      - [0x3C70, cpp, overlays/game_task/unit_09A62E70]
+      - [0x3CF0, c, overlays/game_task/unit_09A62EF0]
+      - [0x3D50, cpp, overlays/game_task/unit_09A62F50]
+      - [0x3E90, asm, text_09A63090]
       - [0x227D8, c, overlays/game_task/unit_09A819D8]
       - [0x228B0, asm, text_09A81AB0]
       - [0x2BE00, cpp, overlays/game_task/unit_09A8B000]
@@ -79,6 +99,26 @@ segments:
       - [0x1319A8, asm, text_09B90BA8]
       - [0x157f14, pad, pad_09BB7114]
       - [0x157f80, data, data_09BB7180]
+      - [0x158110, .data, overlays/game_task/unit_09A5F280]  # pointer to member {0, -1, func}
+      - [0x15811C, data, data_09BB731C]  # zero word
+      - [0x158120, .data, overlays/game_task/unit_09A5F768]  # pointer to member {0, -1, func}
+      - [0x15812C, data, data_09BB732C]  # zero word
+      - [0x158130, .data, overlays/game_task/unit_09A60198]  # five pointers to members {0, -1, func}
+      - [0x15817C, data, data_09BB737C]  # zero word; 0x09BB7380 read by func_09A609D8_game_task
+      - [0x158190, .data, overlays/game_task/unit_09A61180]  # pointer to member {0, -1, func}
+      - [0x15819C, data, data_09BB739C]  # zero word; 0x09BB73A0 read by func_09A616A8_game_task
+      - [0x1581B0, .data, overlays/game_task/unit_09A61818]  # pointer to member {0, -1, func}
+      - [0x1581BC, data, data_09BB73BC]  # zero word; 0x09BB73C0 read by func_09A61A98_game_task
+      - { start: 0x1ACD80, type: .rodata, name: overlays/game_task/unit_09A5F768, linker_section_order: .data }  # jump table
+      - { start: 0x1ACDC8, type: .rodata, name: overlays/game_task/unit_09A609D8, linker_section_order: .data }  # jump table
+      - { start: 0x1ACDF0, type: .rodata, name: overlays/game_task/unit_09A60D80, linker_section_order: .data }  # jump table
+      - { start: 0x1ACE10, type: .rodata, name: overlays/game_task/unit_09A61180, linker_section_order: .data }  # jump table
+      - { start: 0x1ACE38, type: .rodata, name: overlays/game_task/unit_09A61B78, linker_section_order: .data }  # jump table
+      - { start: 0x1ACE50, type: .rodata, name: overlays/game_task/unit_09A62878, linker_section_order: .data }  # jump table
+      - [0x1ACE84, data, data_09C0C084]  # zero word after the jump table
+      - { start: 0x1ACE88, type: .rodata, name: overlays/game_task/unit_09A62C10, linker_section_order: .data }  # jump table
+      - [0x1ACEA4, data, data_09C0C0A4]  # zero word after the jump table
+      - [0x1ACEA8, data, data_09C0C0A8]
       - { start: 0x1b1d00, type: bss, vram: 0x09C10F00, name: bss_09C10F00 }
 
   - [0x1b1d00]

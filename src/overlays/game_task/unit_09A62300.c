@@ -1,0 +1,132 @@
+/* unit_09A62300: 0x09A62300-0x09A62640, overlay game_task.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09A62300_game_task.
+ */
+
+typedef int s32;
+typedef unsigned int u32;
+typedef unsigned char u8;
+typedef unsigned short u16;
+
+extern char *D_09A4F06C;
+extern char *D_089CC01C;
+extern char *D_089CC438;
+extern s32 D_08A62D8C;
+extern s32 D_09A4F060;
+extern s32 D_09A4F0D0;
+extern s32 D_09D19760;
+extern char *D_08A62C5C;
+extern s32 D_09A4F0C4;
+extern s32 D_09C121B0_game_task;
+extern char *D_08A631A0;
+extern s32 D_089CBBE0;
+extern char *D_089CC434;
+
+extern void func_09A62640_game_task(char *);
+extern void func_088CD230(char *);
+extern void func_088807CC(s32, u16);
+extern void func_088C349C(s32);
+extern void func_088C7064(s32);
+extern void func_088C6A90(s32);
+extern void func_088C3290(s32);
+extern void func_088DDF50(s32, s32);
+extern void func_09C2BF00(s32);
+extern void func_09A63090_game_task(char *);
+extern void func_08866D40(char *);
+extern void func_088669F4(char *);
+extern void func_088665A8(char *);
+extern void func_088DB4D4(s32);
+extern void func_08866CB8(char *);
+extern void func_08866864(char *);
+extern void func_088DB534(s32, s32);
+extern void func_088DBE80(s32);
+extern void func_09AB2FF0_game_task(s32);
+extern void func_088DE458(s32);
+extern void func_088DBB5C(s32);
+extern void func_08867260(char *, s32, s32);
+extern void func_08882F58(s32, s32);
+extern void func_08885530(s32, s32);
+extern void func_088DD91C(s32);
+extern int func_08812264(s32, s32);
+extern void func_088832B4(s32, s32, s32);
+
+/* 0 when the state word is 0 or 3, else 1 (inline helper, needed for the beqzl/bnel shape). */
+static inline s32 h(s32 x)
+{
+    if (x == 0 || x == 3) return 0;
+    return 1;
+}
+
+void func_09A62300_game_task(char *p)
+{
+    s32 e;
+    s32 i;
+    s32 f;
+
+    switch (*(s32 *)(p + 0x34)) {
+    case 0:
+        func_09A62640_game_task(p);
+        func_088CD230(D_09A4F06C);
+        f = *(s32 *)(D_089CC01C + 0x1C);
+        f = h(f);
+        if (f == 0) {
+            *(s32 *)(p + 0x34) += 1;
+        }
+        break;
+    case 1:
+        func_088807CC(D_08A62D8C, *(u16 *)(D_089CC438 + 0x6AF0E));
+        *(s32 *)(p + 0x34) += 1;
+        break;
+    case 2:
+        func_088C349C(D_09A4F060);
+        func_088C7064(D_09A4F060);
+        func_088C6A90(D_09A4F060);
+        func_088C3290(D_09A4F060);
+        func_088DDF50(D_09A4F0D0, 0);
+        func_09C2BF00(D_09D19760);
+        e = D_09A4F0D0;
+        func_088DDF50(e, 13);
+        func_088DDF50(e, 14);
+        func_088DDF50(e, 15);
+        func_09A63090_game_task(p);
+        func_088DDF50(D_09A4F0D0, 7);
+        func_08866D40(D_08A62C5C);
+        func_088669F4(D_08A62C5C);
+        func_088665A8(D_08A62C5C);
+        if (*(u8 *)(D_08A62C5C + 0x800A4) == 0) {
+            func_088DB4D4(D_09A4F0C4);
+            func_08866CB8(D_08A62C5C);
+            func_08866864(D_08A62C5C);
+        } else {
+            for (i = 0; i < 4; i++) {
+                if (i != *(u8 *)(D_089CC438 + 0x28)) {
+                    func_088DB534(D_09A4F0C4, (u8)i);
+                }
+            }
+        }
+        func_088DBE80(D_09A4F0C4);
+        func_09AB2FF0_game_task(D_09C121B0_game_task);
+        func_088DE458(D_09A4F0D0);
+        func_088DBB5C(D_09A4F0C4);
+        if ((s32)((*(u32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) != 0) {
+            if (*(u8 *)(D_089CC438 + 0x28) != 0) {
+                func_08867260(D_08A62C5C, 0, *(u8 *)(D_089CC438 + 0x28));
+            }
+        }
+        func_08882F58(D_08A62D8C, 0);
+        func_08885530(D_08A62D8C, 0);
+        func_088DD91C(D_09A4F0D0);
+        func_08812264(D_089CBBE0, 0x2B);
+        *(u8 *)(D_089CC438 + 0x422) = 0;
+        *(s32 *)(D_09A4F06C + 0x88) = 0;
+        *(u32 *)(D_089CC438 + 0x6AF14) &= ~0x200;
+        *(s32 *)(p + 0x34) += 1;
+        break;
+    case 3:
+        func_088832B4(D_08A62D8C, 0, 0);
+        *(u8 *)(D_089CC434 + 0x2FBDC) = 1;
+        *(u8 *)(p + 0x11) = 1;
+        *(s32 *)(p + 0x18) = 7;
+        break;
+    }
+}

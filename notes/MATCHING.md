@@ -4637,6 +4637,28 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 1 (2026-12-03, 0x09A5F280-0x09A63090: 20 of 20, the
+  state machines of the overlay's start). A callee called with no $a0
+  set-up (`jal` with a `nop` slot) takes the caller's parameter: pass it,
+  this also puts the switch value and jump-table base in the original
+  registers (a1/a0 instead of a2/a1) (func_09A5F768_game_task,
+  func_09A62300_game_task, func_09A61180_game_task). A step machine whose
+  failures share one `addu v0, zero, zero`: `goto fail;` (or `break;`)
+  everywhere, `return 1; fail: return 0;` after the switch, `default:
+  return 1;` after the last case when it falls into it
+  (func_09A62878_game_task, func_09A62C10_game_task). A flag zeroed in
+  the delay slot of a search loop's guard: zero it in the `for`
+  initialiser after the pointer (func_09A60D80_game_task). A loop
+  counter, an offset and an object pointer in the wrong saved registers
+  whatever the declaration order: a local of its own for the counter (not
+  reused for an earlier value) and `i = 0; if (i < n()) { off = 0; do {
+  ...; i++; } while (i < n()); }` (func_09A60198_game_task). A pointer to
+  member stored after `__ptmf_test` with `addiu a0, sp, x` scheduled
+  before earlier byte stores: a real `PMF pm = &C::f;` rather than a hand
+  copy of the constant (func_09A61818_game_task). An argument register
+  that holds only a leftover of an earlier call has no C form: declare
+  the callee with the arguments actually set (func_088901E0,
+  func_088AB1A0; documented exception).
 - Retry of the game_sub NonMatching units (2026-12-03): three of five
   matched. Dead copies of branch-likely slot instructions after each `b`
   with a `bnezl` + `b end` on a call result: join the call test to the

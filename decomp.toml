@@ -67,7 +67,7 @@ section_align = { ".text" = 8, ".rodata" = 8, ".data" = 8 }  # notes/OVERLAYS.md
 file = "overlays/game_task.ovl"
 splat = "splat.game_task.yaml"
 relocatable = false
-section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+section_align = { ".text" = 8, ".rodata" = 8, ".data" = 8 }  # notes/OVERLAYS.md
 
 # Compiler of the C/C++ units (tools/configure.py, tools/psp/batch_units.py):
 # mwccpsp 3.0.1, builds 147-219 give the same code on the probes, -O3 and above
