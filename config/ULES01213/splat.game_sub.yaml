@@ -737,7 +737,26 @@ segments:
       - [0x6C9A8, c, overlays/game_sub/unit_09C859A8]
       - [0x6CA58, c, overlays/game_sub/unit_09C85A58]
       - [0x6CAF0, c, overlays/game_sub/unit_09C85AF0]
-      - [0x6CB50, asm, text_09C85B50]
+      - [0x6CB50, c, overlays/game_sub/unit_09C85B50]
+      - [0x6CBB0, c, overlays/game_sub/unit_09C85BB0]
+      - [0x6CBD8, cpp, overlays/game_sub/unit_09C85BD8]
+      - [0x6CC28, cpp, overlays/game_sub/unit_09C85C28]
+      - [0x6CC68, c, overlays/game_sub/unit_09C85C68]
+      - [0x6CD28, c, overlays/game_sub/unit_09C85D28]
+      - [0x6CD80, cpp, overlays/game_sub/unit_09C85D80]
+      - [0x6D7C0, cpp, overlays/game_sub/unit_09C867C0]
+      - [0x6E638, c, overlays/game_sub/unit_09C87638]
+      - [0x6F6F8, c, overlays/game_sub/unit_09C886F8]
+      - [0x6F848, cpp, overlays/game_sub/unit_09C88848]
+      - [0x6FA10, cpp, overlays/game_sub/unit_09C88A10]
+      - [0x6FAD0, c, overlays/game_sub/unit_09C88AD0]
+      - [0x6FC60, c, overlays/game_sub/unit_09C88C60]
+      - [0x6FC98, cpp, overlays/game_sub/unit_09C88C98]
+      - [0x700F0, cpp, overlays/game_sub/unit_09C890F0]
+      - [0x703B0, c, overlays/game_sub/unit_09C893B0]
+      - [0x70670, c, overlays/game_sub/unit_09C89670]
+      - [0x70708, c, overlays/game_sub/unit_09C89708]
+      - [0x707E8, c, overlays/game_sub/unit_09C897E8]
       - [0x70880, c, overlays/game_sub/unit_09C89880]
       - [0x708E0, asm, text_09C898E0]
       - [0x713D0, c, overlays/game_sub/unit_09C8A3D0]
@@ -847,6 +866,14 @@ segments:
       - [0xD4A98, .data, overlays/game_sub/unit_09C84BD8]  # three pointers to members {0, -1, f}, 8-aligned
       - [0xD4AC8, .data, overlays/game_sub/unit_09C85030]  # two pointers to members {0, -1, f}, 8-aligned
       - [0xD4AE4, data, data_09CEDAE4]
+      - [0xD5E70, .data, overlays/game_sub/unit_09C85D80]  # three pointers to members {0, -1, f}, 8-aligned
+      - [0xD5E9C, data, data_09CEEE9C]
+      - [0xD5EA0, .data, overlays/game_sub/unit_09C867C0]  # two pointers to virtual members {0, 0x24, 0}, 8-aligned
+      - [0xD5EC0, .data, overlays/game_sub/unit_09C88848]  # pointer to virtual member {0, 0x24, 0} and three pointers to members {0, -1, f}, 8-aligned
+      - [0xD5F00, .data, overlays/game_sub/unit_09C88A10]  # pointer to virtual member {0, 0x24, 0}
+      - [0xD5F10, .data, overlays/game_sub/unit_09C88C98]  # three pointers to members {0, -1, f}, 8-aligned
+      - [0xD5F40, .data, overlays/game_sub/unit_09C890F0]  # two pointers to virtual members {0, 0x24, 0}, 8-aligned
+      - [0xD5F5C, data, data_09CEEF5C]
       - { start: 0xE0300, type: .rodata, name: overlays/game_sub/unit_09C19080, linker_section_order: .data }  # jump tables
       - { start: 0xE0340, type: .rodata, name: overlays/game_sub/unit_09C1B318, linker_section_order: .data }
       - { start: 0xE0360, type: .rodata, name: overlays/game_sub/unit_09C1B3E8, linker_section_order: .data }
@@ -917,7 +944,12 @@ segments:
       - { start: 0xE1438, type: .rodata, name: overlays/game_sub/unit_09C7F6D8, linker_section_order: .data }  # jump table
       - { start: 0xE14C0, type: .rodata, name: overlays/game_sub/unit_09C813C0, linker_section_order: .data }  # three jump tables
       - { start: 0xE1658, type: .rodata, name: overlays/game_sub/unit_09C829F0, linker_section_order: .data }  # jump table
-      - [0xE16E0, data, data_09CFA6E0]
+      - { start: 0xE16E0, type: .rodata, name: overlays/game_sub/unit_09C85D80, linker_section_order: .data }  # jump table
+      - [0xE1714, data, data_09CFA714]
+      - { start: 0xE1718, type: .rodata, name: overlays/game_sub/unit_09C867C0, linker_section_order: .data }  # two jump tables
+      - { start: 0xE1788, type: .rodata, name: overlays/game_sub/unit_09C87638, linker_section_order: .data }  # jump table
+      - { start: 0xE17C0, type: .rodata, name: overlays/game_sub/unit_09C897E8, linker_section_order: .data }  # jump table
+      - [0xE17D8, data, data_09CFA7D8]
       - { start: 0xe2780, type: bss, vram: 0x09CFB780, name: bss_09CFB780 }
 
   - [0xe2780]

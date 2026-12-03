@@ -4500,6 +4500,33 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   right to left: put the float parameter last to get it set up first
   (func_09C813C0_game_sub, func_09C829F0_game_sub). Locals declared
   first get the highest stack addresses (func_09C852C0_game_sub).
+- game_sub batch 31 (2026-12-03, 0x09C85B50-0x09C89880: 20 of 20,
+  func_09C85D80_game_sub (0xA40), func_09C867C0_game_sub (0xE74) and
+  func_09C87638_game_sub (0x10C0) included). A small switch without a
+  jump table tests its cases in reverse source order, and a `default:`
+  written first gets its body right after the compares, with no `b`
+  (func_09C85D28_game_sub). `beqz n` then `blez n` before a counted loop:
+  `if (n != 0) { i = 0; if (i < n) do { ... i++; } while (i < n); }`
+  (func_09C89708_game_sub). A missing `andi 0xFF` on a flag: declare it
+  `s32` and test `(u8)flag == 0` (func_09C890F0_game_sub). An empty
+  then-branch `if (c) {} else { ... }` gives the `beql` with the loop
+  increment duplicated in its slot (func_09C886F8_game_sub). A later
+  global argument loaded before an earlier one: read it into a local
+  just before the call; when one block-scoped local only fixes one call
+  site, use one function-level local assigned at each site
+  (func_09C88AD0_game_sub, func_09C87638_game_sub). A struct copy loaded
+  z, y, x and stored x, y, z: scalar locals read in load order
+  (func_09C87638_game_sub). A float factor whose constants load before
+  the integer field it uses: write the whole expression at each use
+  (func_09C87638_game_sub). A field read-modify-write whose store sits in
+  a `beqz` slot: `t = o->h38; ... if ((o->h38 = t + 1) > lim)`
+  (func_09C867C0_game_sub). A repeated `x * tbl[k]` with the wrong FP
+  registers: a block-scoped pointer to the element
+  (func_09C85D80_game_sub). An unsigned 32-bit to float conversion of a
+  callee result: declare that callee returning `u32` in the unit
+  (func_09C85D80_game_sub). A class with virtual members and plain member
+  functions gives both pointer-to-member forms {0, K, 0} and {0, -1, f}
+  in one unit (func_09C88848_game_sub).
 - Retry of the NonMatching units in C with decomp-permuter (2026-12-01, 14
   functions: 3 matched, 2 improved). Two saved registers swapped between
   an integer value and a pointer, declaration order alone no help: the
