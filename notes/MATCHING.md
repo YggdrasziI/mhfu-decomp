@@ -4638,6 +4638,27 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   copies of branch-likely slot instructions after each `b` (and a
   `bnezl`/`b end` on a call result) that no tried form or pragma
   reproduces; func_09C6DD10_game_sub keeps such copies too.
+- game_sub batch 42 (2026-12-03, 0x09CB2FC0-0x09CB7FE0: 18 of 19, plus
+  func_09CB1790_game_sub; func_09CB4458_game_sub (0x1B48, 99.66 %) left
+  for a retry). Register gaps in a VFPU block before a call that sets
+  only a0: the call takes the addresses already in a1/a2, so give it its
+  full argument count with them in the right slots (func_09CB1790_game_sub,
+  `func_088575C0(D, &v, &o->pos)`); there a `volatile` read of two
+  fields is still needed for the argument load order. Stack-argument
+  `sw zero` scheduled before the load of a register argument: that
+  argument in a local before the call; inline-asm address registers
+  permuted at one call site only: a second copy of the helper with the
+  other parameter order (func_09CB6B48_game_sub). Two pointer-to-member
+  constants laid out in the wrong stack slots: pass both through one
+  `static inline set_pm(o, PMF)` (func_09CB30B8_game_sub). A table read
+  at the top with permuted registers: assign the loop pointer before the
+  index load (func_09CB2FC0_game_sub). A true arm ending with `b` past
+  an else arm that returns: `if (p) { A } else { ...; return; } B;`
+  (func_09CB6980_game_sub). An element address computed twice: one
+  element pointer local (func_09CB7DB8_game_sub). A loop bound re-masked
+  at each use: write the bound as the global just stored
+  (func_09CB6628_game_sub). `ext` after an `and 0xFF000000`:
+  `(u8)((x & 0xFF000000) >> 24)` (func_09CB6408_game_sub).
 - game_sub batch 41 (2026-12-03, 0x09CB1390-0x09CB2FC0: 19 of 20,
   func_09CB2518_game_sub (0xAA8) included; func_09CB1790_game_sub left
   for the next batch). Five callers of func_09CB1ED8_game_sub, which

@@ -1,0 +1,17 @@
+/* unit_09CB6960: 0x09CB6960-0x09CB6980, overlay game_sub.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09CB6960_game_sub.
+ */
+
+/* func_09CB6960_game_sub: forwards the object's sub-record at +0x44 to
+ * func_0884CBD8 with mode 5. */
+
+typedef int s32;
+
+extern s32 D_089CBFFC;
+extern s32 func_0884CBD8(s32, s32, char *, char *, s32);
+
+s32 func_09CB6960_game_sub(char *obj) {
+    char *e = *(char **)(obj + 0x44);
+    return func_0884CBD8(D_089CBFFC, 5, e, e + 0x10, 0);
+}
