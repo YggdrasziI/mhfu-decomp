@@ -21,7 +21,7 @@ extern "C" {
 
 extern char *D_089CC438;
 
-void func_088AC04C(void) {
+void func_088AC04C(char *arg0) {
     Rec *g = (Rec *) D_089CC438;
     u8 *cur = (u8 *) ((char *) g + 0x420);
     u8 i;

@@ -19,7 +19,7 @@ extern char *D_089CBBE4;
 extern void func_08813560(char *, s32, char *, s32);
 extern s32 func_088CD2D4(char *, u8 *);
 
-void func_088CDBF4(char *arg0) {
+void func_088CDBF4(char *arg0, s32 arg1) {
     u8 *p;
     s32 i;
 

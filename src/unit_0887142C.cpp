@@ -19,11 +19,11 @@ extern char *D_08A62C7C;
 extern u8 *func_08869774(char *, s32);
 extern u16 func_09AB31C8(u8);
 
-s32 func_0887142C(void) {
+s32 func_0887142C(char *arg0) {
     return D_089CC434->vfunc_38();
 }
 
-u16 func_08871444(void) {
+u16 func_08871444(char *arg0) {
     u8 *list;
     u16 r;
     s32 i;
