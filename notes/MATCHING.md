@@ -4527,6 +4527,35 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   (func_09C85D80_game_sub). A class with virtual members and plain member
   functions gives both pointer-to-member forms {0, K, 0} and {0, -1, f}
   in one unit (func_09C88848_game_sub).
+- game_sub batch 32 (2026-12-03, 0x09C898E0-0x09C91548: 19 of 19,
+  func_09C8AD98_game_sub (0x1B7C), func_09C8C990_game_sub (0x1A08),
+  func_09C8E398_game_sub (0x17BC) and func_09C8FD00_game_sub (0x161C)
+  included). A loop over 0x40-byte records with rotated saved registers:
+  a typed struct pointer of the stride size stepped with `p++`, not a
+  `char *` stepped by 0x40 (func_09C8FB58_game_sub). The prologue saves
+  the 5th integer argument before the float parameter's `mov.s`: declare
+  the `f32` parameter before it (func_09C8ABE8_game_sub). `lv.q`/`sv.q`
+  base registers swapped: swap the inline helper's parameters
+  (`vec_copy(src, dst)`), and an `asm` helper whose source is a call
+  result takes the destination first (func_09C8A430_game_sub,
+  func_09C8FD00_game_sub). `mul.s` operands reversed when the product
+  goes back to a parameter: assign it to a new local
+  (func_09C91320_game_sub). `beqzl x` then `b` to the other arm: a
+  two-arm `switch (x) { case 0: ...; break; default: ...; }`
+  (func_09C8FD00_game_sub, func_09C89A90_game_sub,
+  func_09C8AD98_game_sub). A bool test as `sltu; xori 1; andi 0xFF;
+  bnez`: `if (!test(o) == 0)` with a `bool` inline
+  (func_09C89D88_game_sub, func_09C89EE8_game_sub). A clamp `bnez; nop`
+  instead of `bnezl` with `mtc1` in the slot: write it inside the call
+  argument, `(f32)(t > 15 ? 15 : t)` (func_09C89EE8_game_sub). Two float
+  loads in swapped registers in a run of `+=` adds: read only the later
+  member into a float local just before its add
+  (func_09C89EE8_game_sub). `& 0xFFFF` kept as a loop invariant before
+  an `sh`: `(s32)f & 0xFFFF`, not `(u16)(s32)f` (func_09C8C990_game_sub).
+  Two matrix copies sharing one stack slot: one `Mtx` at function level
+  (func_09C8C990_game_sub). The same store in both arms of a call test
+  and a float compare: write it in both branches
+  (func_09C8FBF0_game_sub).
 - Retry of the NonMatching units in C with decomp-permuter (2026-12-01, 14
   functions: 3 matched, 2 improved). Two saved registers swapped between
   an integer value and a pointer, declaration order alone no help: the
