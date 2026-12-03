@@ -4637,6 +4637,21 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 2 (2026-12-03, 0x09A63090-0x09A64E48: 20 of 20). A
+  `lhu` argument loaded before the global first argument: the callee's
+  parameter is `u16` (func_09A63A98_game_task, owns jtbl 0x09C0C0A8). A
+  masked call result in `$a1` where ours has `$v1`: the next callee takes
+  it as its second argument (func_09A63988_game_task). `+2` folded into
+  a `lw` offset: `char *p` and `*(s32 *)(p + (i + 2) * 4)`
+  (func_09A630D0_game_task). A store that must sit in the `b` slot after
+  a later table load: declare that table `extern const`
+  (func_09A646F8_game_task). `beql x, K, end` with the constant in the
+  slot for several values: a `switch` with one `return K;` per case, no
+  grouped labels, no `default` (func_09A648F0_game_task). No `default:`
+  when out-of-range values share the `return 0` after the switch
+  (func_09A636A8_game_task). `bnel` to the epilogue with a store in its
+  slot: `if (x == 1) { body } else { store; }` at the end, not an early
+  return (func_09A63380_game_task).
 - game_task batch 1 (2026-12-03, 0x09A5F280-0x09A63090: 20 of 20, the
   state machines of the overlay's start). A callee called with no $a0
   set-up (`jal` with a `nop` slot) takes the caller's parameter: pass it,

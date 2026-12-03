@@ -1,0 +1,124 @@
+/* unit_09A648F0: 0x09A648F0-0x09A64C20, overlay game_task.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09A648F0_game_task.
+ */
+
+#pragma optimize_for_size off
+typedef int s32;
+typedef unsigned short u16;
+typedef unsigned char u8;
+
+typedef struct Pair {
+    u16 a;
+    u16 b;
+} Pair;
+
+extern char *D_089CC438;
+extern char *D_09C121B0_game_task;
+extern u16 D_09CE4808[];
+extern Pair D_09CE4E50[];
+extern u16 D_09CE5008[];
+extern u16 D_09CE5220[];
+extern u16 D_09BB74B0_game_task[];
+
+static inline char *get_entry(char *base, s32 i) {
+    if (i < 0 || i >= 20) {
+        return 0;
+    }
+    return *(char **)(base + 0x1220 + i * 4);
+}
+
+static inline s32 func_test(u16 id) {
+    if (id == 0xFFFF) {
+        return 1;
+    }
+    return D_09CE5008[id] == 0;
+}
+
+static inline u16 func_remap(u16 id) {
+    u16 v;
+    if (id == 0xFFFF) {
+        return id;
+    }
+    v = D_09CE5220[id];
+    return v != 0xFFFF ? v : id;
+}
+
+static inline u16 func_id(u16 id) {
+    if ((u8)func_test(id) == 1) {
+        return id;
+    }
+    return func_remap(id);
+}
+
+static inline u16 get_id(void) {
+    u16 id = *(u16 *)(D_089CC438 + 0x6AF0E);
+    return id == 0xFFFF ? id : func_id(id);
+}
+
+u16 func_09A648F0_game_task(char *p) {
+    s32 idx = *(u8 *)(D_089CC438 + 0x6AF10);
+    u16 k = D_09CE4808[(u8)idx];
+    u16 v;
+    s32 i;
+    char *e;
+    s32 j;
+    u16 found;
+
+    k = (k != 0xFFFF) ? k : idx;
+    if (k != 1) {
+        v = 0xFFFF;
+        for (i = 0; i < 20; i++) {
+            e = get_entry(D_09C121B0_game_task, i);
+            if (e != 0) {
+                for (j = 0; j < 15; j++) {
+                    if (D_09CE4E50[j].a == *(u8 *)(e + 0x1E8)) {
+                        v = D_09CE4E50[j].b;
+                        if (*(u16 *)(D_089CC438 + 0x6AF0E) == 0x109) {
+                            v = 0x19E9;
+                        }
+                        break;
+                    }
+                }
+                if (v != 0xFFFF) {
+                    break;
+                }
+            }
+        }
+        if (v == 0xFFFF) {
+            v = D_09BB74B0_game_task[idx];
+        }
+    } else {
+        found = 0;
+        for (i = 0; i < 20; i++) {
+            e = get_entry(D_09C121B0_game_task, i);
+            if (e != 0) {
+                if ((s32)(*(u8 *)(e + 0x1E8) == 0x37) != 0) {
+                    found = 1;
+                    break;
+                }
+            }
+        }
+        if (found == 0) {
+            switch (get_id()) {
+            case 0xE:
+                return 0x19D1;
+            case 0x1E:
+                return 0x19D1;
+            case 0x1C:
+                return 0x19D2;
+            case 0xB:
+                return 0x19D2;
+            case 0xC:
+                return 0x19C9;
+            }
+            return 0x19CA;
+        }
+        switch (get_id()) {
+        case 0xC:
+            return 0x19E3;
+        }
+        return 0x19E2;
+    }
+    return v;
+}
