@@ -4638,6 +4638,17 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   copies of branch-likely slot instructions after each `b` (and a
   `bnezl`/`b end` on a call result) that no tried form or pragma
   reproduces; func_09C6DD10_game_sub keeps such copies too.
+- game_sub batch 54 (2026-12-03, 0x09CCACD8-0x09CCCE60: 20 of 20).
+  Twelve units own a pointer to a virtual member at 0x09CF90D8-0x09CF91C4;
+  func_09CCC690_game_sub owns the jump table at 0x09CFB530. A pointer to
+  member temporary in the wrong stack slot relative to float locals:
+  declare it first among the function-level locals, or pass `&C::vN` to
+  a static inline setter when it must sit below the VFPU helper
+  temporaries. Dead copies of branch-likely delay-slot instructions in a
+  switch case: an explicit `return;` at the end of each arm of the nested
+  `if`. `$f2`/`$f3` swapped in a squared-distance sum used twice: put the
+  sum in its own local. A `u16` result `% 32` giving a signed modulo:
+  `(u32)f() % 32`.
 - game_sub batch 53 (2026-12-03, 0x09CC94C8-0x09CCACD8: 20 of 20).
   Nine units own a pointer to a virtual member at 0x09CF9028-0x09CF90D4.
   A raw float copy of an unsplit {0, K, 0} constant with argument moves
