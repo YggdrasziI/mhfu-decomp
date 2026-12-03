@@ -1,0 +1,63 @@
+/* unit_09CAC9A8: 0x09CAC9A8-0x09CACB38, overlay game_sub.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09CAC9A8_game_sub.
+ */
+
+/* func_09CAC9A8_game_sub (game_sub.ovl, ULES01213) */
+#pragma optimize_for_size off
+
+typedef signed int s32;
+typedef unsigned char u8;
+
+extern char *D_09D19760_game_sub;
+extern void func_09C33870_game_sub(char *, s32, s32);
+extern void func_09C56F68_game_sub(char *);
+
+void func_09CAC9A8_game_sub(char *obj) {
+    char *b;
+    char *e;
+    s32 p;
+    u8 i;
+
+    b = obj + 0x60;
+    e = b + 0x50;
+    switch (*(u8 *)(obj + 0x24)) {
+    case 0:
+        for (i = 0; i < *(u8 *)(b + 0x263); i++, e += 0x30) {
+            p = *(s32 *)(e + 0x10);
+            if (p != 0) {
+                func_09C33870_game_sub(D_09D19760_game_sub, p, 1);
+            }
+        }
+        break;
+    case 1:
+        for (i = 0; i < *(u8 *)(b + 0x263); i++, e += 0x30) {
+            p = *(s32 *)(e + 0x10);
+            if (p != 0) {
+                func_09C33870_game_sub(D_09D19760_game_sub, p, 1);
+            }
+        }
+        break;
+    case 2:
+        break;
+    case 3:
+        for (i = 0; i < 3; i++) {
+            p = *(s32 *)(b + 0x280 + i * 4);
+            if (p != 0) {
+                func_09C33870_game_sub(D_09D19760_game_sub, p, 1);
+            }
+        }
+        break;
+    case 4:
+    case 5:
+    case 6:
+        for (i = 0; i < *(u8 *)(b + 0x263); i++, e += 0x30) {
+            p = *(s32 *)(e + 0x10);
+            if (p != 0) {
+                func_09C33870_game_sub(D_09D19760_game_sub, p, 1);
+            }
+        }
+        break;
+    }
+    func_09C56F68_game_sub(obj);
+}

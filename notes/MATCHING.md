@@ -4638,6 +4638,24 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   copies of branch-likely slot instructions after each `b` (and a
   `bnezl`/`b end` on a call result) that no tried form or pragma
   reproduces; func_09C6DD10_game_sub keeps such copies too.
+- game_sub batch 39 (2026-12-03, 0x09CAC9A8-0x09CAED10: 20 of 20, the
+  object-creation family of func_09C2FE20_game_sub, func_09CAFDD8_game_sub
+  and func_09CAFDF0_game_sub). `bnezl` to the epilogue with the return
+  field in the slot, where a non-zero test gave `beqzl` plus `b`: test
+  the failure first, `if ((u8)f(o) == 0) { PMF ...; return -1; } return
+  o->w20;` (func_09CADE18_game_sub). Pointer to a virtual member
+  {0, K, 0} built in place: `PMF pm = &C::vN; if (pm) o->pm = pm;` with
+  N = (K - 8) / 4; the unit owns the 12-byte constant. Consecutive
+  stack-argument words: separate `s32` parameters, not a struct by value
+  (a hidden pointer and a larger frame). A list head at `global +
+  0x19030` reloaded at each access: a `char *` local of the global and a
+  raw cast at each use (func_09CADC38_game_sub). Swapped `lv.q`/`sv.q`
+  address registers: an inline copy helper with its parameters in the
+  other order (func_09CAEB30_game_sub, func_09CAE000_game_sub). An id
+  list compiled as compares from the highest value down with no range
+  test: a `switch` with ascending `case` labels sharing one body;
+  several early returns of 1: one `if (A || B || C) return 1;`
+  (func_09CACB38_game_sub).
 - game_sub batch 38 (2026-12-03, 0x09CA6BC8-0x09CAC9A8: 20 of 20,
   func_09CAA7C8_game_sub (0x21E0) and func_09CA9170_game_sub (0x1658)
   included). A stepped pointer and the compiler's copy of a `u8` switch
