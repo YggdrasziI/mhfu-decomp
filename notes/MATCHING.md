@@ -4638,6 +4638,26 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   copies of branch-likely slot instructions after each `b` (and a
   `bnezl`/`b end` on a call result) that no tried form or pragma
   reproduces; func_09C6DD10_game_sub keeps such copies too.
+- game_sub batch 37 (2026-12-03, 0x09CA4D90-0x09CA6AC0: 22 of 22).
+  Argument and float registers kept live across calls to lower-address
+  helpers (func_09CA4EC0_game_sub calling the VFPU sqrt and atan2
+  functions): the helpers must be `static` in the same file; defined in
+  the same file but global they give 95.34 %. As func_09C9F6D8_game_sub
+  calls them too, unit_09C9F6D8 now holds 0x09C9F6D8-0x09CA52B8, each
+  former unit in a `namespace` with its own types and its pragmas between
+  `#pragma push`/`pop`, C functions in `extern "C"`. objdiff then scores
+  that unit's `.rodata` 0 % (its five jump tables come out in two runs of
+  sections separated by code; the image bytes are identical): a report
+  artefact, not a mismatch. A masked-word argument giving `ext`: the
+  callee parameter is `u8` (func_09CA60A8_game_sub). The unsigned
+  `bltz`/`srl`/`or` u16-to-float path: `(f32)(u32)x`. Swapped registers
+  on a byte-table read no declaration order fixed: step a `const u8 *`
+  local by the index (`kinds += idx; v = *kinds;`)
+  (func_09CA5DA0_game_sub). A dead compare constant before the default
+  store: `case K: default:` written first (func_09CA5310_game_sub).
+  Address registers of an asm-block helper swapped: change the helper's
+  parameter order (func_09CA6018_game_sub). No pointer local when the
+  original recomputes `base + off` each pass (func_09CA68E8_game_sub).
 - game_sub batch 36 (2026-12-03, 0x09C9BF10-0x09CA4D90: 17 of 17,
   func_09C9F6D8_game_sub (0x2E94), func_09C9C4A0_game_sub (0x2C18),
   func_09CA3938_game_sub (0x1458) and func_09CA2870_game_sub (0x10C4)
