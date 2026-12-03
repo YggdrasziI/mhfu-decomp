@@ -4638,6 +4638,17 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   copies of branch-likely slot instructions after each `b` (and a
   `bnezl`/`b end` on a call result) that no tried form or pragma
   reproduces; func_09C6DD10_game_sub keeps such copies too.
+- game_sub batch 55 (2026-12-03, 0x09CCCE60-0x09CCE060: 20 of 20).
+  Eleven units own a pointer to a virtual member at 0x09CF9188-0x09CF9264.
+  `(f32)byte` giving the unsigned-conversion sequence where the original
+  has a plain `cvt.s.w`: `(f32)(s32)byte`. A matrix base address
+  (`lw` + `addiu 0xC80`) computed after an asm helper's argument set-up:
+  a block-scoped `char *m = base + 0xC80;` declared first in the block.
+  Translation floats loaded in reverse order then stored without a
+  spill: pass them by value to an inline setter. A fifth argument
+  register never set but `$t0 = 1` live from a `bool == true` test: pass
+  1. Constant floats kept in saved registers with `neg.s` in a loop:
+  put them in locals and pass `w, -h`.
 - game_sub batch 54 (2026-12-03, 0x09CCACD8-0x09CCCE60: 20 of 20).
   Twelve units own a pointer to a virtual member at 0x09CF90D8-0x09CF91C4;
   func_09CCC690_game_sub owns the jump table at 0x09CFB530. A pointer to
