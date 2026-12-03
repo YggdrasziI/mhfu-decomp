@@ -4638,6 +4638,16 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   copies of branch-likely slot instructions after each `b` (and a
   `bnezl`/`b end` on a call result) that no tried form or pragma
   reproduces; func_09C6DD10_game_sub keeps such copies too.
+- game_sub batch 56 (2026-12-03, 0x09CCE060-0x09CCF100: 9 of 9, end of
+  the overlay's text). Six units own a pointer to a virtual member at
+  0x09CF9238-0x09CF92A4; func_09CCE3B8_game_sub owns the jump table at
+  0x09CFB548. A PMF temporary that must sit below an earlier inline
+  helper's temporaries: move the PMF store into its own static inline.
+  A u16 counter decremented and tested without a reload: `if (--x < 0)`
+  or `if (--x <= 0)`, not a separate `x--;`. A shared failure path
+  placed first: write the failure test first with `||`, the store and
+  `return;` inside it. `c.ngt.s` then `bc1f`: put the box field on the
+  left (`b->x > o->pos.x`).
 - game_sub batch 55 (2026-12-03, 0x09CCCE60-0x09CCE060: 20 of 20).
   Eleven units own a pointer to a virtual member at 0x09CF9188-0x09CF9264.
   `(f32)byte` giving the unsigned-conversion sequence where the original
