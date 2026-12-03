@@ -4556,6 +4556,34 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   (func_09C8C990_game_sub). The same store in both arms of a call test
   and a float compare: write it in both branches
   (func_09C8FBF0_game_sub).
+- game_sub batch 33 (2026-12-03, 0x09C91548-0x09C947B0: 19 of 19,
+  func_09C930C0_game_sub (0xDB4), func_09C92438_game_sub (0x740) and
+  func_09C91988_game_sub (0x654) included). The blocks of a `switch`
+  follow source order while its compares run in reverse: try the case
+  orders (func_09C91628_game_sub). A two-case `switch` with `default:`
+  first leaves the default's first `jal` slot empty: nested `!=`
+  if/else gives the same layout with the slot filled
+  (func_09C91988_game_sub); a default with its last argument set before
+  the `jal`: `case 0: default:` (func_09C94650_game_sub). Dead blocks
+  after each case: replace the final if/else with an early return
+  (func_09C92B98_game_sub). One `static inline` helper per
+  pointer-to-member store puts the PMF temporaries in the original
+  stack order (func_09C91988_game_sub, func_09C92B98_game_sub). A float
+  filled by `sv.s` in an asm helper lands in the top stack slot: return
+  it from the inline helper (func_09C930C0_game_sub). A field load
+  scheduled before `vmidt`: read it into a local before the identity
+  inline (func_09C92438_game_sub). `lv.q`/`sv.q` base registers swapped:
+  pointer locals in the order of use, or copies of the arguments inside
+  the inline (func_09C922D8_game_sub, func_09C92438_game_sub), or the
+  helper's parameters swapped (func_09C93E78_game_sub). Four scalars
+  packed with `lv.s` above the vector: function-level `f32` locals
+  declared first (func_09C94650_game_sub). Field-by-field fills of two
+  stack vectors in the wrong order: search the statement order
+  (func_09C93ED0_game_sub). A `(s32)((x & 1) != 0) == 1` test with the
+  load in the branch slot: `#pragma opt_common_subs off`, with
+  `opt_propagation off` and pointer locals set just before their first
+  use (func_09C94218_game_sub). `if (++o->n >= 4)`, not `o->n++` then
+  the test, avoids the reload (func_09C94188_game_sub).
 - Retry of the NonMatching units in C with decomp-permuter (2026-12-01, 14
   functions: 3 matched, 2 improved). Two saved registers swapped between
   an integer value and a pointer, declaration order alone no help: the
