@@ -4638,6 +4638,18 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   copies of branch-likely slot instructions after each `b` (and a
   `bnezl`/`b end` on a call result) that no tried form or pragma
   reproduces; func_09C6DD10_game_sub keeps such copies too.
+- game_sub batch 50 (2026-12-03, 0x09CC3BA8-0x09CC5858: 20 of 20). Ten
+  units own a pointer to a virtual member at 0x09CF8DA0-0x09CF8E1C and
+  0x09CF8E80-0x09CF8EAC. The same increments repeated in two branches,
+  which ours merged into one tail: write them in each branch, as
+  `if (A) { if (B) { body } } else { body }`. A loop exit (`i == N`) and
+  a failing field test sharing one result block while the other case
+  is a `beql`: one `||` test with if/else assignments. Two call sites
+  of one callee loading a byte argument in different orders: make that
+  parameter `s32`, not `u8`. func_09CC4278_game_sub: inline temporaries
+  in swapped stack slots: one more level of inline helper; a constant
+  loaded twice in the original but shared in ours: split the conversion
+  into its own inline helper.
 - game_sub batch 49 (2026-12-03, 0x09CC22B8-0x09CC3BA8: 20 of 20). Ten
   units own a pointer to a virtual member at 0x09CF8D00-0x09CF8DBC. A
   u16 field converted to float through the unsigned sequence but with

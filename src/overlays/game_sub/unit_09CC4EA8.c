@@ -1,0 +1,43 @@
+/* unit_09CC4EA8: 0x09CC4EA8-0x09CC4F30, overlay game_sub.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09CC4EA8_game_sub.
+ * Identity matrix with the translation taken from +0x40/+0x44/+0x48, then
+ * draws the model at +0x2C with the first byte of the 2-byte entry
+ * D_09CF8E50_game_sub[*(u8 *)(arg0 + 0x3C)].
+ */
+#pragma optimize_for_size off
+typedef unsigned char u8;
+typedef int s32;
+typedef float f32;
+
+typedef struct Mtx { f32 m[16]; } __attribute__((aligned(16))) Mtx;
+
+extern void func_08862354(Mtx *, char *);
+extern void func_0886171C(char *, s32, char *, s32);
+extern u8 D_09CF8E50_game_sub[][2];
+
+static inline void mtx_identity(Mtx *dst) {
+    asm {
+        vmidt.q E000
+        sv.q C000, 0(dst)
+        sv.q C010, 0x10(dst)
+        sv.q C020, 0x20(dst)
+        sv.q C030, 0x30(dst)
+    }
+}
+
+void func_09CC4EA8_game_sub(char *arg0) {
+    Mtx m;
+    f32 x, y, z;
+
+    z = *(f32 *)(arg0 + 0x48);
+    y = *(f32 *)(arg0 + 0x44);
+    x = *(f32 *)(arg0 + 0x40);
+    mtx_identity(&m);
+    m.m[12] = x;
+    m.m[13] = y;
+    m.m[14] = z;
+    func_08862354(&m, *(char **)(arg0 + 0x2C) + 0x10);
+    func_0886171C(*(char **)(arg0 + 0x2C), 0, *(char **)(arg0 + 0x30),
+                  D_09CF8E50_game_sub[*(u8 *)(arg0 + 0x3C)][0]);
+}
