@@ -4638,6 +4638,21 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   copies of branch-likely slot instructions after each `b` (and a
   `bnezl`/`b end` on a call result) that no tried form or pragma
   reproduces; func_09C6DD10_game_sub keeps such copies too.
+- game_sub batch 46 (2026-12-03, 0x09CBC4B0-0x09CBE670: 17 of 17). Inline
+  VFPU helper with its address registers in reverse parameter order:
+  reorder the helper's parameters (func_09CBC4B0_game_sub), or compute the
+  second pointer inside the helper after the result pointer
+  (func_09CBDA88_game_sub). Two halfwords of a scaled ratio that must load
+  first in a fixed register order: pass them as `u16` parameters of a
+  static inline that does the arithmetic (func_09CBDF08_game_sub). A
+  `u16` field converted to float already takes the unsigned path; an extra
+  `(u32)` adds an `andi 0xFFFF` (func_09CBDF08_game_sub). A `seh` skipped
+  by a zero arm's branch: angle local `u16`, `(f32)(s16)ang` at its use
+  (func_09CBDA88_game_sub). Argument loads out of order in both arms of an
+  if/else calling the same callee: narrower callee parameter types
+  (func_09CBCBD8_game_sub). `tools/psp/prototypes.py` counts a
+  `(double, double)` callee as taking no integer argument, though doubles
+  travel in integer register pairs here (func_08905E9C).
 - game_sub batch 45 (2026-12-03, 0x09CBB388-0x09CBC4B0: 20 of 20). Float
   fields loaded (z, y, x) before an inline `vmidt` but ours after it: pass
   them to a `static inline mtx_trans(m, x, y, z)` that sets the identity
