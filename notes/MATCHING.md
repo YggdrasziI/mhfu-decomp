@@ -4638,6 +4638,16 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   copies of branch-likely slot instructions after each `b` (and a
   `bnezl`/`b end` on a call result) that no tried form or pragma
   reproduces; func_09C6DD10_game_sub keeps such copies too.
+- game_sub batch 45 (2026-12-03, 0x09CBB388-0x09CBC4B0: 20 of 20). Float
+  fields loaded (z, y, x) before an inline `vmidt` but ours after it: pass
+  them to a `static inline mtx_trans(m, x, y, z)` that sets the identity
+  then the translation (func_09CBB510_game_sub, func_09CBC100_game_sub).
+  `andi 0xFFFF` on the stored value instead of a reload: pre-increment in
+  the condition, `if (++o->count >= o->limit)` (func_09CBB840_game_sub).
+  A 16-byte struct copy alternating `lwc1`/`swc1` through `$f0`: copy
+  field by field from a pointer local (func_09CBB388_game_sub). A local
+  declared in a later block takes the lower stack slot, alignment first
+  (func_09CBBD58_game_sub).
 - game_sub batch 44 (2026-12-03, 0x09CB9EE8-0x09CBB388: 20 of 20). `addu`
   operands or loads swapped in `a += b` on two halfword fields: type the
   accumulated field `u16` and the added one `s16` (func_09CB9EE8_game_sub).

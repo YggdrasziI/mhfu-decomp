@@ -53,3 +53,6 @@ func_09C89670_game_sub__1CFv = func_09C89670_game_sub;
 func_09C867C0_game_sub__1CFv = func_09C867C0_game_sub;
 func_09C87638_game_sub__1CFv = func_09C87638_game_sub;
 func_09C886F8_game_sub__1CFv = func_09C886F8_game_sub;
+/* unit_09CBBC18, unit_09CBBD58: target of the pointers to members {0, -1, x}
+ * at 0x09CF8578 and 0x09CF8598. */
+func_09CBBCA8_game_sub__1CFv = func_09CBBCA8_game_sub;
