@@ -4638,6 +4638,18 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   copies of branch-likely slot instructions after each `b` (and a
   `bnezl`/`b end` on a call result) that no tried form or pragma
   reproduces; func_09C6DD10_game_sub keeps such copies too.
+- game_sub batch 49 (2026-12-03, 0x09CC22B8-0x09CC3BA8: 20 of 20). Ten
+  units own a pointer to a virtual member at 0x09CF8D00-0x09CF8DBC. A
+  u16 field converted to float through the unsigned sequence but with
+  no `andi 0xFFFF`: `(f32)p->f`; the `(u32)` cast adds the `andi`. Row
+  and column of a 2D table scaled and added separately:
+  `(base + i * w)[j]`, not `base[i * w + j]`. A pre-increment compare
+  with swapped `slt` operands: put `++x` on the left side. Three floats
+  loaded z, y, x and stored x, y, z: read them into locals in reverse
+  order; a struct copy swaps the registers. Two local matrices (or a
+  vector and a matrix) in swapped stack slots: swap their declaration
+  order. After an `== true` pointer-to-member compare, t0 holds 1 and
+  a fifth argument of 1 reuses it.
 - game_sub batch 48 (2026-12-03, 0x09CBFD88-0x09CC22B8: 20 of 20). Eight
   units own a pointer to a virtual member, at 0x09CF8808-0x09CF8854 and
   0x09CF8CD0-0x09CF8D2C. A struct field passed as a1 loaded after the
