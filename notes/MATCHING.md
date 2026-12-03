@@ -4638,6 +4638,19 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   copies of branch-likely slot instructions after each `b` (and a
   `bnezl`/`b end` on a call result) that no tried form or pragma
   reproduces; func_09C6DD10_game_sub keeps such copies too.
+- game_sub batch 53 (2026-12-03, 0x09CC94C8-0x09CCACD8: 20 of 20).
+  Nine units own a pointer to a virtual member at 0x09CF9028-0x09CF90D4.
+  A raw float copy of an unsplit {0, K, 0} constant with argument moves
+  scheduled around it: write a real `PMF pm = &C::vN;` instead. Two
+  guards that each become a branch-likely with `sh zero` in the slot:
+  two separate goto targets after the body, each doing the store (one
+  shared label gives a plain branch). `div` operands swapped for
+  `&p->vecs[t % p->n]` passed to an inline: compute the element pointer
+  into a block local first. `add.s` operands swapped: `field += K;`
+  then compare the field again. Permuted address registers in a VFPU
+  distance helper: wrap a void asm helper with an out pointer and try
+  its parameter orders. An extra `andi 0xFFFF` before a u16-to-float
+  conversion: keep the angle in a `u32` local, masked explicitly.
 - game_sub batch 52 (2026-12-03, 0x09CC7378-0x09CC94C8: 20 of 20).
   Thirteen units own a pointer to a virtual member at
   0x09CF8F60-0x09CF9044. A global float loaded after the prologue's
