@@ -34,7 +34,7 @@ Progress
 
 | Release | Disc ID | Progress |
 |---|---|---|
-| Monster Hunter Freedom Unite (Europe) | `ULES01213` | `BOOT.BIN` [![Fuzzy](progress/ULES01213/fuzzy.svg)](notes/PROGRESS.md) [![Perfect](progress/ULES01213/perfect.svg)](notes/PROGRESS.md) [![Linked](progress/ULES01213/linked.svg)](notes/PROGRESS.md)<br>Overlays [![Fuzzy](progress/ULES01213/overlays_fuzzy.svg)](notes/PROGRESS.md) [![Perfect](progress/ULES01213/overlays_perfect.svg)](notes/PROGRESS.md) [![Linked](progress/ULES01213/overlays_linked.svg)](notes/PROGRESS.md)<br>[![Whole game](progress/ULES01213/whole.svg)](notes/PROGRESS.md) |
+| Monster Hunter Freedom Unite (Europe) | `ULES01213` | `BOOT.BIN` [![Fuzzy](progress/ULES01213/fuzzy.svg)](notes/PROGRESS.md) [![Perfect](progress/ULES01213/perfect.svg)](notes/PROGRESS.md) [![Linked](progress/ULES01213/linked.svg)](notes/PROGRESS.md)<br>`Overlays` [![Fuzzy](progress/ULES01213/overlays_fuzzy.svg)](notes/PROGRESS.md) [![Perfect](progress/ULES01213/overlays_perfect.svg)](notes/PROGRESS.md) [![Linked](progress/ULES01213/overlays_linked.svg)](notes/PROGRESS.md)<br>[![Whole game](progress/ULES01213/whole.svg)](notes/PROGRESS.md) |
 | Monster Hunter Freedom Unite (USA) | `ULUS10391` | not measured yet |
 | Monster Hunter Portable 2nd G (Japan) | `ULJM05500` | not measured yet |
 
