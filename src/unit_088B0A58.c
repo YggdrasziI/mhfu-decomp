@@ -23,8 +23,8 @@ extern u8 D_09A201F0[];
 
 extern void memset(void *, s32, s32);
 extern void memcpy(void *, void *, s32);
-extern void func_088B047C(void);
-extern void func_088AD064(void (*)(void), void *);
+extern s32 func_088B047C(s32, s32);
+extern void func_088AD064(s32 (*)(s32, s32), void *);
 extern s32 func_088B0554(u8 *);
 extern void func_088AD63C(u8 *);
 

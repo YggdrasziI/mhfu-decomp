@@ -7,7 +7,7 @@ typedef int s32;
 
 extern s32 D_09A0E390;
 extern s32 D_09A0E394;
-extern int func_08897850(s32);
+extern int func_08897850(void);
 extern int func_0889786C(void);
 
 s32 func_088A407C(void) {
@@ -18,8 +18,8 @@ s32 func_088A407C(void) {
     return 0;
 }
 
-s32 func_088A40D4(s32 arg0) {
-    if ((D_09A0E394 == 0) && (func_08897850(arg0) != 0)) {
+s32 func_088A40D4(void) {
+    if ((D_09A0E394 == 0) && (func_08897850() != 0)) {
         return 0x80000016;
     }
     D_09A0E394 += 1;

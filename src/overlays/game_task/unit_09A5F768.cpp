@@ -130,7 +130,7 @@ extern u16 func_08886050(char *, u16);
 extern s32 func_08881458(char *, s32, s32, s32, s32, s32);
 extern s32 func_08881970(char *);
 extern s32 func_08890144(char *, s32, s32);
-extern s32 func_088901E0(char *);
+extern s32 func_088901E0(char *, ...);
 extern s32 func_088901F8(char *, s32, s32);
 extern void func_088C6A3C(char *);
 extern s32 func_09A62C10_game_task(Task *);

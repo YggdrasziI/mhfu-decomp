@@ -67,7 +67,7 @@ void func_0889EA8C(s32 arg0) {
     func_0889EE98(arg0);
 }
 
-void func_0889EA94(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void func_0889EA94(s32 arg0, s32 arg1) {
     func_0889EE50();
 }
 
@@ -79,7 +79,7 @@ void func_0889EAA4(s32 arg0) {
     func_0889EE70(arg0);
 }
 
-void func_0889EAAC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void func_0889EAAC(s32 arg0, s32 arg1) {
     func_0889EE58();
 }
 

@@ -127,7 +127,7 @@ extern void func_09A65130_game_task(char *, u16);
 extern Mdl *func_088DCEBC(s32, u8);
 extern void func_088D8740(Mdl *, V4 *, u16);
 extern int func_08890144(char *, s32, s32);
-extern s32 func_088901E0(char *);
+extern s32 func_088901E0(char *, ...);
 extern int func_088901F8(char *, s32, s32);
 extern void func_088C6A3C(char *);
 extern s32 func_09A62C10_game_task(Task *);

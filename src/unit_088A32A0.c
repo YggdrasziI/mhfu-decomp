@@ -47,7 +47,7 @@ extern int func_0880D9EC(char *, ...);
 extern s32 func_088A407C(void);
 /* func_088A40D4 reads one argument (src/unit_088A407C.c), but this call
  * sets no $a0: the original passes whatever func_088A407C left there. */
-extern void func_088A40D4(void);
+extern s32 func_088A40D4(void);
 extern int func_08897A08(s32, s32);
 extern int func_08897A78(s32, s32, s32);
 extern int func_08897B48(s32, s32);

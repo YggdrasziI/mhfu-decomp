@@ -8,7 +8,7 @@ typedef int s32;
 
 extern void func_088AB30C(char *);
 
-void func_088AB1A0(char *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void func_088AB1A0(char *arg0) {
     func_088AB30C(arg0);
     *(s8 *)(arg0 + 0x174) = 0;
     *(s8 *)(arg0 + 0x175) = 0;
