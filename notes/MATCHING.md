@@ -4637,6 +4637,32 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 9 (2026-12-05, 0x09A75A80-0x09A7D008: 21 of 21, nine
+  with jump tables, func_09A75A80_game_task 0x1CCC bytes with two). Each
+  table checked word by word against the data piece (the objdiff score
+  leaves the words out). A table whose targets are not in case order:
+  case labels written in the table's block order, `default:` last
+  (func_09A77AD0_game_task, 46 cases). State machines on a byte with a
+  pre-incremented `s16` counter: `if (++n >= K) { long; return; } else {
+  short; }` (`< K` with the arms swapped gives `slti at` and `beqzl`);
+  the long arm's `b` lands on the short arm's `b`: a `return;` at the end
+  of the long arm only (func_09A79B00_game_task, func_09A79CD0_game_task,
+  func_09A79E28_game_task, func_09A7A0E8_game_task). The opposite case,
+  dead copies of slot instructions at the case labels: every case ends
+  in `break;`, early exits as `if / else if / else`
+  (func_09A7AD08_game_task, func_09A7B818_game_task,
+  func_09A7BE28_game_task, func_09A7ACA0_game_task). A compare constant
+  left in `$a2` and passed as argument 2: write the literal 2. Default
+  block laid out first with fresh constants: `case 0: default:` first
+  (func_09A7C6C8_game_task). `slt at` against a computed quotient: the
+  loaded field on the left, `y <= x * K / 100` (func_09A79458_game_task,
+  func_09A75A80_game_task). Stack slots of inline arguments: arguments of
+  a nested inline come after those of a first-level one; wrapping
+  `mtx_identity` + `mtx_euler` in one inline and a float-returning
+  distance helper placed every slot (func_09A78D38_game_task,
+  func_09A77DF8_game_task, func_09A7A228_game_task); locals of separate
+  switch cases interleaved by type: all at function scope, buffers,
+  vectors, floats, bytes in that order (func_09A7C2E8_game_task).
 - game_task batch 8 (2026-12-05, 0x09A702C8-0x09A75A80: 22 of 22, five
   of 0x7A0-0x12A0 bytes). Calls through `lw t9, K(vtable); jalr t9`: a
   real C++ virtual call on a placeholder class whose first virtual sits at
