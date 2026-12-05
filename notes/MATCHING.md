@@ -4637,6 +4637,29 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 4 (2026-12-05, 0x09A67E30-0x09A6A768: 20 of 20). An
+  equality kept as `xor; sltiu; beqz` where `==` gives `bne`: `if ((s32)(a
+  == b) != 0)` (eight functions; as the first term of an `&&` too,
+  func_09A67E68_game_task). For an early `return 0` through `bnel`: a C++
+  `static inline bool` helper tested `if (h(p) == 0) return 0;`
+  (func_09A6A708_game_task). A `seh` of an `s16` argument done only inside
+  the guarded block: `s32` parameter and `s16 v = arg;` in the block
+  (func_09A6A270_game_task, func_09A6A380_game_task); the reverse (extended
+  for the test, added raw): an `s16` parameter (func_09A6A638_game_task).
+  Two flags joined by `&` with the second call's result tested in place:
+  no pointer local for the call (func_09A68028_game_task). `!=` chains
+  ending in a call with `addu a0; jal; nop`: a `switch` with the values as
+  `break` cases and the call under `default:`; `bnezl c, next; addiu rX,
+  K`: a block-local `s32 m = (c == 0) ? 2 : 1;`; `n = 1; if (x) n = n +
+  1;` folded by ours: `n += 1;`; two saved registers swapped around a
+  virtual call: the virtual's parameter `s16` (all func_09A68EC8_game_task,
+  owns jtbl 0x09C0C148). `default:` first when its block comes first,
+  again (func_09A68CB0_game_task). Float constants built with `lui`/`ori`
+  instead of loaded from `@N`: the speed setting (func_09A6A498_game_task).
+  An entry getter with the index first in the `addu`: `((char **)(base +
+  0x1220))[i]` (func_09A686C0_game_task). A function with the shape of a
+  matched neighbour: start from its source (func_09A68230_game_task from
+  func_09A679D8_game_task).
 - game_task batch 3 (2026-12-05, 0x09A64E48-0x09A67E30: 20 of 20). A
   compare kept as a value (`sltiu` then `bnez`) whose `xor` is computed
   again later: a `static inline s32` helper with an if/return body (`if
