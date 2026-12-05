@@ -148,7 +148,27 @@ segments:
       - [0xB298, c, overlays/game_task/unit_09A6A498]
       - [0xB438, c, overlays/game_task/unit_09A6A638]
       - [0xB508, cpp, overlays/game_task/unit_09A6A708]
-      - [0xB568, asm, text_09A6A768]
+      - [0xB568, c, overlays/game_task/unit_09A6A768]
+      - [0xB848, c, overlays/game_task/unit_09A6AA48]
+      - [0xBAC8, c, overlays/game_task/unit_09A6ACC8]
+      - [0xBE30, cpp, overlays/game_task/unit_09A6B030]
+      - [0xD658, c, overlays/game_task/unit_09A6C858]
+      - [0xD668, c, overlays/game_task/unit_09A6C868]
+      - [0xD850, c, overlays/game_task/unit_09A6CA50]
+      - [0xD890, cpp, overlays/game_task/unit_09A6CA90]
+      - [0xDC38, cpp, overlays/game_task/unit_09A6CE38]
+      - [0xDD28, c, overlays/game_task/unit_09A6CF28]
+      - [0xDDD8, c, overlays/game_task/unit_09A6CFD8]
+      - [0xDEF0, c, overlays/game_task/unit_09A6D0F0]
+      - [0xDF28, c, overlays/game_task/unit_09A6D128]
+      - [0xDF80, c, overlays/game_task/unit_09A6D180]
+      - [0xDFB8, c, overlays/game_task/unit_09A6D1B8]
+      - [0xE118, cpp, overlays/game_task/unit_09A6D318]
+      - [0xEB70, cpp, overlays/game_task/unit_09A6DD70]
+      - [0xECC0, c, overlays/game_task/unit_09A6DEC0]
+      - [0xED60, c, overlays/game_task/unit_09A6DF60]
+      - [0xEE90, c, overlays/game_task/unit_09A6E090]
+      - [0xF0F0, asm, text_09A6E2F0]
       - [0x227D8, c, overlays/game_task/unit_09A819D8]
       - [0x228B0, asm, text_09A81AB0]
       - [0x2BE00, cpp, overlays/game_task/unit_09A8B000]
@@ -185,7 +205,8 @@ segments:
       - { start: 0x1ACF28, type: .rodata, name: overlays/game_task/unit_09A67468, linker_section_order: .data }  # jump table
       - [0x1ACF44, data, data_09C0C144]  # zero word after the jump table
       - { start: 0x1ACF48, type: .rodata, name: overlays/game_task/unit_09A68EC8, linker_section_order: .data }  # jump table
-      - [0x1ACF70, data, data_09C0C170]
+      - { start: 0x1ACF70, type: .rodata, name: overlays/game_task/unit_09A6B030, linker_section_order: .data }  # jump table
+      - [0x1ACFF0, data, data_09C0C1F0]
       - { start: 0x1b1d00, type: bss, vram: 0x09C10F00, name: bss_09C10F00 }
 
   - [0x1b1d00]

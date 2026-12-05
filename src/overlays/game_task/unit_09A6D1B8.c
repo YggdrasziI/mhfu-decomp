@@ -1,0 +1,34 @@
+/* unit_09A6D1B8: 0x09A6D1B8-0x09A6D318, overlay game_task.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09A6D1B8_game_task.
+ */
+
+typedef int s32;
+typedef unsigned char u8;
+typedef unsigned short u16;
+
+extern s32 func_088D6A1C(char *, s32);
+extern s32 func_088D6A54(char *, u8);
+extern s32 func_08865CB8(char *, s32, s32);
+extern s32 func_088DA324(char *, char *);
+extern u16 func_09A99FD0_game_task(char *);
+
+s32 func_09A6D1B8_game_task(char *arg0) {
+    if (func_088D6A1C(arg0, 0xAF) != 0 || func_088D6A1C(arg0, 0xB0) != 0 ||
+        func_088D6A54(arg0, 0x29) != 0) {
+        if ((u8)func_08865CB8(arg0, 0, 0x4A) == 1 || (u8)func_08865CB8(arg0, 0, 0x60) == 1) {
+            return 1;
+        }
+    }
+    if ((u8)func_088D6A54(arg0, 0x27) == 1 || (u8)func_088D6A54(arg0, 0x28) == 1) {
+        if ((u8)func_088DA324(arg0, arg0) == 1) {
+            return 1;
+        }
+    }
+    if ((u8)func_088D6A54(arg0, 0x1B) == 1 || (u8)func_088D6A54(arg0, 0x1C) == 1) {
+        if (func_09A99FD0_game_task(arg0) != 0xFFFF) {
+            return 1;
+        }
+    }
+    return 0;
+}

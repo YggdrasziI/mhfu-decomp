@@ -4637,6 +4637,40 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 5 (2026-12-05, 0x09A6A768-0x09A6E2F0: 20 of 20). Two
+  branches that set the same value, each with its own join (`b` with the
+  mask in the slot): `if (A) r = 1; else if (B) r = 1;`, not `A || B`
+  (func_09A6AA48_game_task). In an `||` range test the comparison form picks
+  the register: `x <= K-1` gives `slti at`, `x >= K` gives `slti v0`
+  (func_09A6CA50_game_task); `x == 3 || x == 4` gives the range `sltiu at`
+  and `x <= 2` gives `slti at` where `x < 3` gave `slti v1`
+  (func_09A6ACC8_game_task). `(s32)(c != 0) != 0` as the last term of an
+  `||` chain keeps `sltu; beqzl` (func_09A6D180_game_task). A final `beq
+  x, K` to a `v0 = 0` block: `if (f() != K) return 1;` falling to the
+  single trailing `return 0;` (func_09A6D1B8_game_task). A counter set to 0
+  then raised by `addiu; seh`, folded by ours: `#pragma opt_propagation
+  off`, an `s32` counter and `n = (s16)(n + 1);` (func_09A6DEC0_game_task).
+  A clamp with the bound in a likely slot: `if (v > 0x15) v -= 0x14; else
+  v = 1;` with the compound operator; a `!=` chain whose call has `a2 = 0`
+  in the `jal` slot: an `if` chain, not the `switch`/`default:` form of
+  batch 4 (both func_09A6CA90_game_task). A case that falls into
+  `default:` when its test fails (`case 1: if (f() == 1) { r = 1; break; }
+  default: r = 0;`) for a plain `bne` to the default block
+  (func_09A6C868_game_task). Early returns whose last compare is a plain
+  `beq`: one `if (..) return;` per test, `||` inverts the last one; a byte
+  masked at each test but passed raw: an `s32` local cast `(u8)` at each
+  test (both func_09A6D318_game_task). The address of a field kept in a
+  saved register: a typed struct field instead of a raw offset
+  (func_09A6DD70_game_task). `lv.q` base registers swapped in an inline asm
+  helper: swap the helper's parameter order (func_09A6DF60_game_task).
+  A store of 1 copied from a register holding 1 (`andi sX, vY, 0xFF`)
+  where the original has `addiu sX, zero, 1`: one `||` chain for every
+  test that sets it; a `u16` switch default copied from the case's
+  constant: give the case its own body (`case 3: st = 2; break; default:
+  st = 2;`); compares in the reverse of the body layout: shared code after
+  the switch, cases that skip it `goto` past; a shared block at the end of
+  `default:` reached by `goto` from other cases (all
+  func_09A6B030_game_task, owns jtbl 0x09C0C170, speed setting).
 - game_task batch 4 (2026-12-05, 0x09A67E30-0x09A6A768: 20 of 20). An
   equality kept as `xor; sltiu; beqz` where `==` gives `bne`: `if ((s32)(a
   == b) != 0)` (eight functions; as the first term of an `&&` too,
