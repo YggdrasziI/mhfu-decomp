@@ -4637,6 +4637,34 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 10 (2026-12-05, 0x09A7D008-0x09A819E0: 19 of 19,
+  eight with jump tables, each checked word by word). Neighbouring state
+  machines repeat whole states: func_09A7D8B8_game_task is a shorter copy
+  of func_09A77DF8_game_task, func_09A7EA60_game_task and
+  func_09A7F7F8_game_task reuse states of func_09A7C9F8_game_task and
+  func_09A7BE28_game_task; copying the matched unit's struct, helpers and
+  local order matched them. A float constant built with `lui` + `ori`
+  under the size setting: write the word as an integer
+  (`*(s32 *)(p + 0x254) = 0xBF333333;`), constants with a zero low half
+  come out as `lui` only (func_09A7E5A8_game_task). A pointer field loaded
+  once, then four `lwc1`/`swc1` pairs: a struct assignment
+  (`o->old = o->parent->pos;`); member by member reloads the pointer
+  (func_09A7D608_game_task). A pointer kept in a register across VFPU
+  copies and later calls: a `Vec *` local set before the copies
+  (func_09A801F8_game_task, func_09A7D2D0_game_task). Stack slots of the
+  distance temporaries in large functions: explicit `{ Vec a; Vec b; f32
+  d; ... }` blocks instead of an inline distance helper, block locals
+  being placed before inline locals; a temporary that must sit after the
+  inline locals moves into its own inline helper (`mtx_rot`), with the
+  angle words passed by value (func_09A7EA60_game_task,
+  func_09A7F7F8_game_task, func_09A80A70_game_task). Two identical inline
+  loops with swapped registers: a separate counter for one
+  (func_09A7EA60_game_task). A 64-bit flag test on the low word compared
+  with 1: `(bool)(*(u64 *)(p + N) & 0x80) == 1` (func_09A80510_game_task,
+  func_09A806C0_game_task). A constant in an argument register stored to
+  a field before a `jal` that never sets it: the callee takes one more
+  argument, pass the literal (func_09A812C0_game_task,
+  func_09A80A70_game_task).
 - game_task batch 9 (2026-12-05, 0x09A75A80-0x09A7D008: 21 of 21, nine
   with jump tables, func_09A75A80_game_task 0x1CCC bytes with two). Each
   table checked word by word against the data piece (the objdiff score
