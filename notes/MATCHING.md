@@ -4637,6 +4637,34 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 8 (2026-12-05, 0x09A702C8-0x09A75A80: 22 of 22, five
+  of 0x7A0-0x12A0 bytes). Calls through `lw t9, K(vtable); jalr t9`: a
+  real C++ virtual call on a placeholder class whose first virtual sits at
+  vtable offset 8, slot (K - 8) / 4; a C function pointer gives `v0`
+  (func_09A72D48_game_task, func_09A74148_game_task,
+  func_09A74DE8_game_task, func_09A75930_game_task). Packet records read
+  through `lbu`/`lhu`/`lw` + shifts: bit-field structs, low bit first;
+  mwccpsp narrows each access to the smallest unit holding the field. A
+  one-bit field set to `or 0x80` on one arm and `andi v, zero, 1` on the
+  other: `if (c) m.f = 1; else m.f = 0;`; `m.f = x >> 1;` for `ext` with
+  no `andi` (func_09A70930_game_task, func_09A719B0_game_task, which own
+  jtbls 0x09C0C290 and 0x09C0C2D0). Two values sharing one block, `beql
+  A` then `beq B` to a copy: `case B: case A:` grouped
+  (func_09A70498_game_task, owns jtbl 0x09C0C260). A dead `bnez zero`
+  before each mask test on one `lw`: a plain `u64` field, `if (f & K)`
+  (func_09A757E8_game_task). A flag test and a call test sharing one
+  `else` store: one `&&` condition (func_09A702F0_game_task). Element
+  base and index swapped after a call: `Ent *e = &a->tbl[p[i]];` then
+  `e->f = v;` (func_09A758C8_game_task); the same in an unrolled store
+  loop: a reused `u8 *e = base + idx * 16; e[3] = v;`; a default block
+  first that reuses the last compare constant: `case 0: default:` first
+  (func_09A75048_game_task). An unrolled loop whose `slti` bound is not
+  the count: count the passes and the tail (26 elements, unrolled by 8);
+  a `u16` angle to float with the constant loaded early: one inline
+  helper per component, `(f32)(s32)(u16)a`; a global first argument
+  loaded in the wrong register: read it into a local
+  (func_09A74148_game_task). A float call result used after an inline
+  VFPU build: a local before the helper (func_09A73130_game_task).
 - game_task batch 7 (2026-12-05, 0x09A6F390-0x09A702C8: 20 of 20). The
   score of `try_unit.py` does not cover a jump table's contents: a first
   draft of func_09A6FB80_game_task scored 99.85 % (only the table name)
