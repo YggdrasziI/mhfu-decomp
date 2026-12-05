@@ -271,7 +271,27 @@ segments:
       - [0x22468, cpp, overlays/game_task/unit_09A81668]
       - [0x22738, c, overlays/game_task/unit_09A81938]
       - [0x227D8, c, overlays/game_task/unit_09A819D8]
-      - [0x228B0, asm, text_09A81AB0]
+      - [0x228B0, c, overlays/game_task/unit_09A81AB0]
+      - [0x22928, c, overlays/game_task/unit_09A81B28]
+      - [0x22AF0, c, overlays/game_task/unit_09A81CF0]
+      - [0x22CA0, c, overlays/game_task/unit_09A81EA0]
+      - [0x22DC0, asm, text_09A81FC0]
+      - [0x231B0, c, overlays/game_task/unit_09A823B0]
+      - [0x23290, c, overlays/game_task/unit_09A82490]
+      - [0x23378, cpp, overlays/game_task/unit_09A82578]
+      - [0x23638, c, overlays/game_task/unit_09A82838]
+      - [0x236F0, c, overlays/game_task/unit_09A828F0]
+      - [0x237E0, cpp, overlays/game_task/unit_09A829E0]
+      - [0x24118, c, overlays/game_task/unit_09A83318]
+      - [0x24260, c, overlays/game_task/unit_09A83460]
+      - [0x24670, c, overlays/game_task/unit_09A83870]
+      - [0x24A78, c, overlays/game_task/unit_09A83C78]
+      - [0x24C58, c, overlays/game_task/unit_09A83E58]
+      - [0x25038, cpp, overlays/game_task/unit_09A84238]
+      - [0x25388, c, overlays/game_task/unit_09A84588]
+      - [0x25810, c, overlays/game_task/unit_09A84A10]
+      - [0x258F0, c, overlays/game_task/unit_09A84AF0]
+      - [0x25AE0, asm, text_09A84CE0]
       - [0x2BE00, cpp, overlays/game_task/unit_09A8B000]
       - [0x2BF60, asm, text_09A8B160]
       - [0xF1390, c, overlays/game_task/unit_09B50590]
@@ -290,6 +310,8 @@ segments:
       - [0x15819C, data, data_09BB739C]  # zero word; 0x09BB73A0 read by func_09A616A8_game_task
       - [0x1581B0, .data, overlays/game_task/unit_09A61818]  # pointer to member {0, -1, func}
       - [0x1581BC, data, data_09BB73BC]  # zero word; 0x09BB73C0 read by func_09A61A98_game_task
+      - [0x1583F0, .data, overlays/game_task/unit_09A829E0]  # two float tables (0x24 and 0x2C bytes)
+      - [0x158444, data, data_09BB7644]
       - { start: 0x1ACD80, type: .rodata, name: overlays/game_task/unit_09A5F768, linker_section_order: .data }  # jump table
       - { start: 0x1ACDC8, type: .rodata, name: overlays/game_task/unit_09A609D8, linker_section_order: .data }  # jump table
       - { start: 0x1ACDF0, type: .rodata, name: overlays/game_task/unit_09A60D80, linker_section_order: .data }  # jump table

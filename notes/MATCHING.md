@@ -4637,6 +4637,31 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 11 (2026-12-06, 0x09A81AB0-0x09A84CE0: 19 of 20;
+  func_09A81FC0_game_task stays in assembly at 93.97 %). Initialised
+  float tables of a function: two arrays in the unit's `.data`, the
+  second 8-aligned (func_09A829E0_game_task). A parameter written inside
+  a loop lands in the wrong saved register: copy it into a local at the
+  top (`u32 best; best = best0;`) (func_09A83870_game_task,
+  func_09A83460_game_task). A boolean result returned through `andi v0,
+  t, 0xFF` in a `b` slot: a `u8 r` local, `r = 1; break;`, one `return
+  r;` (func_09A84A10_game_task). Exits that share `return r;` with `r =
+  1` in a `beql` slot: `goto set;` / `goto end;` labels, not direct
+  returns (func_09A83E58_game_task). Flags of C++ `bool` tested `!= 0`
+  keep the `andi 0xFF`; remaining temp-register swaps between many
+  locals: search the declaration order (func_09A84238_game_task). The
+  first of several tests setting the same flag compiled as `beql` with
+  the set in its slot: make it the first term of one `||` chain
+  (func_09A83C78_game_task, func_09A829E0_game_task). A call result kept
+  in a saved register apart from the temporary: a separate `result`
+  local, the field store written before `result = e;`
+  (func_09A83318_game_task). Two output vectors of one inline helper
+  needing separate slots: a nested block `{ Vec out; ... }` in each
+  branch (func_09A84588_game_task). `addiu -K; sltiu N` on a `u16`:
+  `(unsigned int)(x - K) < N` (func_09A829E0_game_task). Open:
+  func_09A81FC0_game_task recomputes `9.58738e-5f * (f32)(u16)ang.x` in
+  its second rotation block (a zero masked with a hoisted 0xFFFF) where
+  ours reuses the first block's product; no pragma or source form found.
 - game_task batch 10 (2026-12-05, 0x09A7D008-0x09A819D8: 19 of 19,
   eight with jump tables, each checked word by word). Neighbouring state
   machines repeat whole states: func_09A7D8B8_game_task is a shorter copy
