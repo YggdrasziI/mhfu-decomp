@@ -6,7 +6,8 @@
  * Tells whether the byte at +0x6ADDD of D_089CC438 is set and the one at
  * +0x480 clear.
  *
- * C++: bool conversion.
+ * C++: bool conversion. Takes one unused argument: func_09A66098_game_task
+ * passes D_09A4F0D0.
  */
 
 typedef signed char s8;
@@ -17,7 +18,7 @@ extern "C" {
 
 extern char *D_089CC438;
 
-s32 func_088DE7C8(void) {
+s32 func_088DE7C8(void *unused) {
     s32 r = 0;
 
     if (*(s8 *)(D_089CC438 + 0x6ADDD)) {

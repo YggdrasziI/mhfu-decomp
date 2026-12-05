@@ -4637,6 +4637,33 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 3 (2026-12-05, 0x09A64E48-0x09A67E30: 20 of 20). A
+  compare kept as a value (`sltiu` then `bnez`) whose `xor` is computed
+  again later: a `static inline s32` helper with an if/return body (`if
+  (a == b) return 1; return 0;`); `s32 r = 0; if (..) r = 1;` does not
+  match (func_09A679D8_game_task). A temporary in `$t0` where ours uses
+  `$a2`/`$a3`, before a call with no argument set-up: the function
+  forwards `a1`-`a3` to that call (func_09A67778_game_task). The second
+  read of a table through the same base with base and index swapped in
+  the `addu`: `t[i].a` first, then `((T *)((s32)t + i * 4))->b`
+  (func_09A64F58_game_task). Field addresses of a large object kept in
+  saved registers: a typed structure instead of raw `p + off` sums
+  (90.5 -> 98.7 %, func_09A654F0_game_task). `f += call()` with an extra
+  `seh`: `f = f + call()`. An unfilled `jal` slot in the first block of a
+  `default:` body: `case 0: default:`; `default:` written first when its
+  block comes first (func_09A67910_game_task, func_09A677F8_game_task).
+  A call result compared with a table read loaded before the `jal`: the
+  result in its own local first (func_09A65130_game_task). Two nested
+  top-tested search loops where the outer `bnel` comes out `beql` + `b`:
+  the inner `while (1)` nested inside the outer one, returns inside
+  (func_09A64EB0_game_task). An equality kept as `xor; sltiu` compared
+  with 1: `if ((s32)(a == b) == 1)` (func_09A65398_game_task). A byte
+  OR-ed into a halfword with no `andi`: an `s32` local and `*x = *x |
+  lo;` (func_09A67530_game_task). Before adding an argument that m2c
+  guessed from a leftover register, read the callee's own assembly
+  (func_09A6EA30_game_task ignores `$a1`). Two BOOT.BIN callees take an
+  unused argument their overlay caller passes: func_088DE7C8 and
+  func_08857C2C (which also returns its callee's `u8`).
 - game_task batch 2 (2026-12-03, 0x09A63090-0x09A64E48: 20 of 20). A
   `lhu` argument loaded before the global first argument: the callee's
   parameter is `u16` (func_09A63A98_game_task, owns jtbl 0x09C0C0A8). A
