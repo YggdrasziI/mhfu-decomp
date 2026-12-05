@@ -4637,6 +4637,31 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 7 (2026-12-05, 0x09A6F390-0x09A702C8: 20 of 20). The
+  score of `try_unit.py` does not cover a jump table's contents: a first
+  draft of func_09A6FB80_game_task scored 99.85 % (only the table name)
+  with cases mapped to the wrong blocks; read the table words in the data
+  piece and group the cases by target block (here twelve values in six
+  two-label groups, owns jtbl 0x09C0C218), then compare `objdump -s -j
+  .rodata` of the object with the original words. A short arm reached
+  through a `bnezl`/`bnel` with its store in the slot: write it as the
+  `else` of the long arm (func_09A6F598_game_task,
+  func_09A6FA68_game_task). A nested test that must reach the shared
+  `return 0` with `beq`/`bne` and a `nop` slot: no `else { return 0; }`
+  nor inner `return 0`; one `&&` condition inside the outer `if`, the only
+  `return 0` after it (func_09A6FC88_game_task, func_09A6FCE0_game_task,
+  func_09A6FDC8_game_task). A computed value returned at the end of a
+  chain, with its own duplicated epilogue in our build: `ret = expr;
+  return ret;` through one `s32 ret` (func_09A6F6B0_game_task). A returned
+  field loaded before the output stores: read it into a local first
+  (func_09A6F390_game_task, speed setting). `andi; addiu -K; sltiu 2`:
+  `(unsigned int)(f() - K) < 2` with `f` returning `u16`
+  (func_09A6FE20_game_task; stack arrays placed by declaration order). A
+  parameter masked as `u8` and as `u16`, the `u16` copy then tested
+  without a new mask: `s32` parameter, `s32 flags = (u16)arg;` declared
+  first, `switch ((u8)arg)` (func_09A6F4C0_game_task). A global passed as
+  second argument loaded too early: the callee parameter `u16`
+  (func_09A63198_game_task in func_09A70068_game_task).
 - game_task batch 6 (2026-12-05, 0x09A6E2F0-0x09A6F390: 19 of 20;
   func_09A6E8E0_game_task stays in assembly at 98.86 %, float registers
   shifted by one in a loop over 20 entries). A single equality returning
