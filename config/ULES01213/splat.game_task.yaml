@@ -168,7 +168,27 @@ segments:
       - [0xECC0, c, overlays/game_task/unit_09A6DEC0]
       - [0xED60, c, overlays/game_task/unit_09A6DF60]
       - [0xEE90, c, overlays/game_task/unit_09A6E090]
-      - [0xF0F0, asm, text_09A6E2F0]
+      - [0xF0F0, c, overlays/game_task/unit_09A6E2F0]
+      - [0xF3A8, c, overlays/game_task/unit_09A6E5A8]
+      - [0xF438, cpp, overlays/game_task/unit_09A6E638]
+      - [0xF5C8, c, overlays/game_task/unit_09A6E7C8]
+      - [0xF600, cpp, overlays/game_task/unit_09A6E800]
+      - [0xF678, cpp, overlays/game_task/unit_09A6E878]
+      - [0xF6E0, asm, text_09A6E8E0]
+      - [0xF830, c, overlays/game_task/unit_09A6EA30]
+      - [0xF950, c, overlays/game_task/unit_09A6EB50]
+      - [0xFB48, c, overlays/game_task/unit_09A6ED48]
+      - [0xFBE0, cpp, overlays/game_task/unit_09A6EDE0]
+      - [0xFC30, c, overlays/game_task/unit_09A6EE30]
+      - [0xFC40, c, overlays/game_task/unit_09A6EE40]
+      - [0xFE98, c, overlays/game_task/unit_09A6F098]
+      - [0xFF38, c, overlays/game_task/unit_09A6F138]
+      - [0xFF68, cpp, overlays/game_task/unit_09A6F168]
+      - [0x10078, c, overlays/game_task/unit_09A6F278]
+      - [0x100E0, c, overlays/game_task/unit_09A6F2E0]
+      - [0x10108, c, overlays/game_task/unit_09A6F308]
+      - [0x10110, c, overlays/game_task/unit_09A6F310]
+      - [0x10190, asm, text_09A6F390]
       - [0x227D8, c, overlays/game_task/unit_09A819D8]
       - [0x228B0, asm, text_09A81AB0]
       - [0x2BE00, cpp, overlays/game_task/unit_09A8B000]
@@ -206,7 +226,8 @@ segments:
       - [0x1ACF44, data, data_09C0C144]  # zero word after the jump table
       - { start: 0x1ACF48, type: .rodata, name: overlays/game_task/unit_09A68EC8, linker_section_order: .data }  # jump table
       - { start: 0x1ACF70, type: .rodata, name: overlays/game_task/unit_09A6B030, linker_section_order: .data }  # jump table
-      - [0x1ACFF0, data, data_09C0C1F0]
+      - { start: 0x1ACFF0, type: .rodata, name: overlays/game_task/unit_09A6E5A8, linker_section_order: .data }  # jump table
+      - [0x1AD018, data, data_09C0C218]
       - { start: 0x1b1d00, type: bss, vram: 0x09C10F00, name: bss_09C10F00 }
 
   - [0x1b1d00]

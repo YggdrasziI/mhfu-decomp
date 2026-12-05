@@ -4637,6 +4637,29 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 6 (2026-12-05, 0x09A6E2F0-0x09A6F390: 19 of 20;
+  func_09A6E8E0_game_task stays in assembly at 98.86 %, float registers
+  shifted by one in a loop over 20 entries). A single equality returning
+  1 or 0 through `beql` with `v0 = 1` in the slot: a one-case `switch (x)
+  { case K: return 1; } return 0;` (func_09A6E5A8_game_task, owns jtbl
+  0x09C0C1F0). A long run of `beq` to one shared `li v0, 1`, only the first
+  compare a `beql`: one grouped `switch`, labels in reverse compare order
+  (func_09A6EE40_game_task). A last guard `bnel a, 1` with 1 in the slot,
+  then `slti; bnez; b`: one combined condition, `if (a == 1 && x >= 2)
+  return 0; return 1;` (func_09A6F098_game_task, func_09A6F310_game_task);
+  nested tests folded into `andi; sltu`: one `&&` condition
+  (func_09A6ED48_game_task). A float test folded into a bool (`bc1f; xori;
+  andi`) where the original branches: `if (x > K) return 0; goto ok;` with
+  `ok:` before the final `return 1;` (func_09A6F168_game_task). A loop
+  whose count is reloaded by a call: `i = 0; if (cnt() > 0) do { ... }
+  while (i < cnt());` (func_09A6E638_game_task). `sll 28; srl 31` on a
+  byte: a `u8` bitfield, allocated from the low bit (func_09A6E800_game_task).
+  A call result passed to an inline asm helper: store it in a local first,
+  or the vector addresses go to saved registers (func_09A6EA30_game_task).
+  A `trunc.w.s` result passed straight through `mfc1`: declare the
+  callee's parameters `s32` (func_08832940 in func_09A6EB50_game_task).
+  A `u8` callee result masked then tested with `sltu`: `return f() != 0;`
+  with the callee declared `u8` (func_09A6F2E0_game_task).
 - game_task batch 5 (2026-12-05, 0x09A6A768-0x09A6E2F0: 20 of 20). Two
   branches that set the same value, each with its own join (`b` with the
   mask in the slot): `if (A) r = 1; else if (B) r = 1;`, not `A || B`
