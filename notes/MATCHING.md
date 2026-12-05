@@ -4637,7 +4637,7 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
-- game_task batch 10 (2026-12-05, 0x09A7D008-0x09A819E0: 19 of 19,
+- game_task batch 10 (2026-12-05, 0x09A7D008-0x09A819D8: 19 of 19,
   eight with jump tables, each checked word by word). Neighbouring state
   machines repeat whole states: func_09A7D8B8_game_task is a shorter copy
   of func_09A77DF8_game_task, func_09A7EA60_game_task and
