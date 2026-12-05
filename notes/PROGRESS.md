@@ -151,6 +151,7 @@ Commits before `15e9c9d` (first units, from `unit_088A6024` on) were not measure
 | 2026-12-03 | `ace3d57` | 955420 / 1089072 bytes (87.73 %) | 3210 / 3581 | 2529 | game_task.ovl second region batch (20 functions); overlays apart 797096 / 4695852 bytes (16.97 %); whole game 30.29 % |
 | 2026-12-05 | `04454c1` | 955420 / 1089072 bytes (87.73 %) | 3210 / 3581 | 2529 | game_task.ovl third region batch (20 functions); overlays apart 809308 / 4695852 bytes (17.23 %); whole game 30.51 % |
 | 2026-12-05 | `195e608` | 955420 / 1089072 bytes (87.73 %) | 3210 / 3581 | 2529 | game_task.ovl fourth region batch (20 functions); overlays apart 819832 / 4695852 bytes (17.46 %); whole game 30.69 % |
+| 2026-12-05 | `5cb9c62` | 955420 / 1089072 bytes (87.73 %) | 3210 / 3581 | 2529 | game_task.ovl fifth region batch (20 functions); overlays apart 835032 / 4695852 bytes (17.78 %); whole game 30.95 % |
 
 From 2026-11-12 (`f84b2f1`) on, one row per day: the last commit recorded that
 day in `progress/ULES01213/history.csv`, which has every measured commit. The
