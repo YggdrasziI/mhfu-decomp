@@ -1,0 +1,172 @@
+/* unit_09A84DD8: 0x09A84DD8-0x09A850C0, overlay game_task.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09A84DD8_game_task.
+ */
+
+/* func_09A84DD8_game_task (game_task.ovl, ULES01213) */
+#pragma optimize_for_size off
+
+typedef int s32;
+typedef short s16;
+typedef unsigned short u16;
+typedef unsigned char u8;
+typedef float f32;
+
+typedef struct Vec {
+    f32 x, y, z, w;
+} __attribute__((aligned(16))) Vec;
+
+typedef struct Rec {
+    f32 x;
+    f32 y;
+    f32 z;
+    char pad_0C[0x6];
+    u16 n;
+    char pad_14[0x4];
+} Rec;
+
+extern char *D_089CC438;
+extern char *D_08A62C7C;
+extern char *D_09C121B0_game_task;
+
+extern s32 func_0884FA5C(char *, s32);
+extern Rec *func_08869570(char *a, u16 b);
+extern void func_09AB1420_game_task(char *, u8, s32, char *);
+
+static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
+    f32 *px = &x;
+    f32 *py = &y;
+    f32 *pz = &z;
+    f32 *pw = &w;
+    asm {
+        lv.s S000, 0(px)
+        lv.s S001, 0(py)
+        lv.s S002, 0(pz)
+        lv.s S003, 0(pw)
+        sv.q C000, 0(dst)
+    }
+}
+
+static inline void vec_copy(Vec *src, Vec *dst) {
+    asm {
+        lv.q C000, 0(src)
+        sv.q C000, 0(dst)
+    }
+}
+
+static inline f32 dist3(Vec *b, Vec *a) {
+    f32 r;
+    f32 *pr = &r;
+    asm {
+        lv.q C000, 0(a)
+        lv.q C010, 0(b)
+        vsub.t C000, C000, C010
+        nop
+        vdot.t S010, C000, C000
+        vsqrt.s S010, S010
+        sv.s S010, 0(pr)
+    }
+    return r;
+}
+
+static inline void vec_mul(Vec *b, Vec *a, Vec *dst) {
+    asm {
+        lv.q C000, 0(a)
+        lv.q C100, 0(b)
+        vmul.t C000, C000, C100
+        sv.q C000, 0(dst)
+    }
+}
+
+static inline void vec_add(Vec *b, Vec *a, Vec *dst) {
+    asm {
+        lv.q C000, 0(a)
+        lv.q C010, 0(b)
+        vadd.t C000, C000, C010
+        sv.q C000, 0(dst)
+    }
+}
+
+static inline void dist3p(Vec *b, Vec *a, f32 *pr) {
+    asm {
+        lv.q C000, 0(a)
+        lv.q C010, 0(b)
+        vsub.t C000, C000, C010
+        nop
+        vdot.t S010, C000, C000
+        vsqrt.s S010, S010
+        sv.s S010, 0(pr)
+    }
+}
+
+static inline f32 dist3r(Vec *b, Vec *a) {
+    f32 r;
+    dist3p(b, a, &r);
+    return r;
+}
+
+static inline char *get_entry(char *base, s32 i) {
+    if (i < 0 || i >= 20) {
+        return 0;
+    }
+    return *(char **)(base + i * 4 + 0x1220);
+}
+
+Rec *func_09A84DD8_game_task(char *self) {
+    f32 best_d;
+    Rec *best;
+    Rec *r;
+    u8 hit;
+    s32 i;
+    char *e;
+    Vec pos;
+    char buf[0x20] __attribute__((aligned(16)));
+    Vec t;
+    Vec a, b;
+    f32 dd;
+
+    best_d = 1000.0f;
+    best = 0;
+    if (!(u8)func_0884FA5C(D_089CC438, 1)) {
+        r = func_08869570(D_08A62C7C, *(u16 *)(self + 0x29A));
+        if (r != 0) {
+            while (r->x != -1.0f) {
+                if (r->n > 0) {
+                    vec_set(&pos, r->x, r->y, r->z, 1.0f);
+                    vec_copy((Vec *)(self + 0x200), &a);
+                    vec_copy(&pos, &b);
+                    a.y = 0.0f;
+                    b.y = 0.0f;
+                    dd = dist3(&b, &a);
+                    if (dd <= best_d && *(f32 *)(self + 0x204) >= r->y - 600.0f &&
+                        *(f32 *)(self + 0x204) <= 600.0f + r->y) {
+                        hit = 0;
+                        for (i = 0; i < 20; i++) {
+                            e = get_entry(D_09C121B0_game_task, i);
+                            if (e != 0) {
+                                if ((s32)(*(u8 *)(e + 0x1E8) == 0x1D) == 1 &&
+                                    (s32)(*(u16 *)(self + 0x29A) == *(u16 *)(e + 0x29A)) == 1) {
+                                    func_09AB1420_game_task(D_09C121B0_game_task, *(u8 *)(e + 0x1E8), 1, buf);
+                                    vec_mul((Vec *)(e + 0x220), (Vec *)buf, &t);
+                                    vec_add(&t, (Vec *)(e + 0x200), &t);
+                                    {
+                                        f32 rad = *(f32 *)(buf + 0x10) * *(f32 *)(e + 0x220);
+                                        if (dist3r(&pos, &t) <= rad) {
+                                            hit = 1;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        if (hit == 0) {
+                            best_d = dd;
+                            best = r;
+                        }
+                    }
+                }
+                r++;
+            }
+        }
+    }
+    return best;
+}

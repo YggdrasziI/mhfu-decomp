@@ -4637,6 +4637,31 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 12 (2026-12-06, 0x09A84CE0-0x09A86F90: 20 of 20).
+  Same-shape copies of matched code again (func_09A85C98_game_task of
+  func_09A6E2F0_game_task, func_09A86E78_game_task and
+  func_09A86C10_game_task of BOOT.BIN's unit_088D92F8.cpp,
+  func_09A84CE0_game_task of func_09C37798_game_sub). A float chain
+  ending in `bc1tl` to the epilogue with the store in its slot: the
+  condition negated (`!=` joined by `||`), long arm first, the short
+  store in the `else` (func_09A85718_game_task). A `seb` in the `bnel`
+  slot of the one path returning a constant: the constant from an `int`
+  local, assigned to the `s8` result in an `else` arm
+  (func_09A85910_game_task). An `and` with 0xFFFF held in a register,
+  its `ori` at the end of each arm: an `s32 mask` assigned in both arms
+  (func_09A85200_game_task). A bounds-checked table read with `slti v0`:
+  `if (i < 0 || i >= 20) return 0; return tbl[i];`; a VFPU distance
+  kept below the inline argument slots: the helper returns the float
+  from its own local (func_09A84DD8_game_task, func_09A850C0_game_task).
+  A read-modify-write through another pointer with `addiu aX, base, off`
+  then `sw 0(aX)`: take the field's address first
+  (func_09A867F8_game_task). A typed struct instead of `p + off` sums
+  also fixes `blez`/`blezl` and saved-register swaps
+  (func_09A85A58_game_task, func_09A85EB0_game_task). A narrow `int`
+  parameter adding an instruction before its first use: declare it `s16`
+  (func_09A85B38_game_task). A result masked with `andi 0xFF` before its
+  test: declare the callee returning `s32`, cast `(u8)` at the call
+  (func_09A86300_game_task, func_09A84DD8_game_task).
 - game_task batch 11 (2026-12-06, 0x09A81AB0-0x09A84CE0: 19 of 20;
   func_09A81FC0_game_task stays in assembly at 93.97 %). Initialised
   float tables of a function: two arrays in the unit's `.data`, the
