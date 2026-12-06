@@ -139,6 +139,9 @@ apart_total_label = "All 298 overlays"
 # Second and third badge rows of the README: the overlays alone, then all the code
 apart_badges = "overlays"
 whole_badge = "Whole game"
+# Progress map of the README: BOOT.BIN by region and the overlays by group, together
+map = true
+map_label = "BOOT.BIN"
 
 [progress.apart_total]
 # bytes of code of the 298 overlays (MWo3 text size less the padding before the

@@ -2,9 +2,12 @@
 
 `BOOT.BIN` of `ULES01213`, from the objdiff report (`ninja report`): 1089072 bytes of
 code and 3573 functions in all, the regions not built by Metrowerks included
-(`notes/SPLITS.md`). Every unit listed is at 100 %. The badges and the card in
+(`notes/SPLITS.md`). Every unit listed is at 100 %. The badges, the card and the map in
 `progress/ULES01213/` are drawn by `python tools/common/progress_badges.py --record`,
-which also appends the `HEAD` commit to `progress/ULES01213/history.csv`.
+which also appends the `HEAD` commit to `progress/ULES01213/history.csv` (its `whole_*`
+columns, from 2026-12-06 on, count `BOOT.BIN` and the overlays together).
+
+[![Progress card](../progress/ULES01213/card.svg)](../progress/ULES01213/card.svg)
 
 Commits before `15e9c9d` (first units, from `unit_088A6024` on) were not measured.
 
