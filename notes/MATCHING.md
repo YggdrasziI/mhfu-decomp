@@ -4637,6 +4637,27 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 13 (2026-12-06, 0x09A86F90-0x09A8AC40: 20 of 20,
+  func_09A88338_game_task 0x2784 bytes). A large stateless dispatch (a
+  `switch` of 66 cases, each a list of calls) matches from the plain
+  switch with cases in ascending order; its case bodies can be generated
+  from the assembly by simulating the argument registers per block and
+  turning each `jal` into a call (a call result passed in an argument
+  register becomes a nested call); constants repeated through `addu aN,
+  aM` come from writing the literals (func_09A88338_game_task). A global
+  reloaded after a store through a pointer: declare it as a struct and
+  read a member; an array element is kept in a register
+  (func_09A86F90_game_task). Several tests that set one result to 1 and
+  share one `jr ra`: an `s32`/`u8 ret = 0`, one `if / else if` chain,
+  one `return ret;` (func_09A87428_game_task, func_09A872D8_game_task);
+  a chain of `xori; sltiu; bnez` + `nop` to the shared return: one `&&`
+  of `(s32)(k == K) == 0` terms (func_09A87328_game_task). Two early
+  `return -1` checks: one `if (a || b)`, `(u32)(x - 2) < 3` for the range
+  (func_09A878E8_game_task). A 64-bit flag test on bit 31 of the low
+  word: a `u64` at the loaded word's address with mask `0x80000000LL`;
+  bit 63 of the word before swaps `v1`/`a0` (func_09A87118_game_task). A
+  `u8` call result kept for a later call argument: an `s32` local takes
+  the `andi` at the assignment (func_09A8AB70_game_task).
 - game_task batch 12 (2026-12-06, 0x09A84CE0-0x09A86F90: 20 of 20).
   Same-shape copies of matched code again (func_09A85C98_game_task of
   func_09A6E2F0_game_task, func_09A86E78_game_task and
