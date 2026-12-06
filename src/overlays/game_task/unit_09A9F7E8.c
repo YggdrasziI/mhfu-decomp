@@ -1,0 +1,139 @@
+/* unit_09A9F7E8: 0x09A9F7E8-0x09A9FBC0, overlay game_task.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09A9F7E8_game_task.
+ */
+
+typedef int s32;
+typedef unsigned int u32;
+typedef short s16;
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef float f32;
+
+typedef struct Vec {
+    f32 x, y, z, w;
+} __attribute__((aligned(16))) Vec;
+
+typedef struct Mtx {
+    Vec r[4];
+} __attribute__((aligned(16))) Mtx;
+
+static inline void vec_xform(Mtx *m, Vec *src, Vec *dst) {
+    asm {
+        lv.q C100, 0(src)
+        lv.q C200, 0(m)
+        lv.q C210, 0x10(m)
+        lv.q C220, 0x20(m)
+        vmov.s S003, S103
+        vtfm3.t C000, E200, C100
+        sv.q C000, 0(dst)
+    }
+}
+
+extern char *D_089CC438;
+extern void func_09A8B618_game_task(char *p, s32 a1);
+extern void func_09A6F4C0_game_task(char *obj, s32 arg1, s16 a, s16 b);
+extern void func_09A6A498_game_task(char *, s32);
+extern void func_09C557E8(char *);
+extern void func_088D5C74(char *, s32, s32, s32);
+extern void func_09A677F8_game_task(char *, s32, s32, s32);
+extern u8 func_088D6A1C(char *, s32);
+extern s32 func_08864408(float, char *, s32);
+extern s32 func_09A8B690_game_task(char *, u32);
+extern void func_09BA8ED0_game_task(char *);
+extern void func_09BAAC60_game_task(char *);
+
+static inline s32 in_frames(char *p, f32 lo, f32 hi) {
+    s32 r;
+    if ((u8)func_08864408(lo, p + 0x80, 0) != 0 && (u8)func_08864408(hi, p + 0x80, 0) == 0) {
+        r = 1;
+    } else {
+        r = 0;
+    }
+    return r;
+}
+
+void func_09A9F7E8_game_task(char *p, s32 arg1) {
+    Vec in;
+    Vec out;
+
+    switch (*(u8 *)(p + 0x1D5)) {
+    case 0:
+        *(u8 *)(p + 0x1D5) = *(u8 *)(p + 0x1D5) + 1;
+        *(u8 *)(p + 0x1D6) = 0;
+        *(s16 *)(p + 0x468) = 0;
+        func_09A8B618_game_task(p, 6);
+        func_09A6F4C0_game_task(p, 0, 0, 0);
+        func_09A6A498_game_task(p, -0x4B);
+        func_09C557E8(p);
+        *(s32 *)(p + 0x3F4) = 0;
+        if (arg1 == 0) {
+            if (*(u8 *)(p + 0x1E8) == 7) {
+                func_088D5C74(p, 0x3EF, 2, 0);
+            } else {
+                func_088D5C74(p, 0x3F5, 2, 0);
+            }
+        } else {
+            if (*(u8 *)(p + 0x1E8) == 7) {
+                func_088D5C74(p, 0x3EE, 2, 0);
+            } else {
+                func_088D5C74(p, 0x3F4, 2, 0);
+            }
+        }
+        break;
+    case 1:
+    default:
+        if (!(*(u16 *)(p + 0xBC) & 1)) {
+            func_09A677F8_game_task(p, 0, 8, 0);
+            break;
+        }
+        if (func_088D6A1C(p, 0xBC) == 1 && (u8)in_frames(p, 10.0f, 40.0f) == 1) {
+            if (arg1 == 0) {
+                in.x = -8.0f;
+            } else {
+                in.x = 8.0f;
+            }
+            in.y = 0.0f;
+            in.z = 0.0f;
+            in.w = 0.0f;
+            vec_xform((Mtx *)(p + 0x10), &in, &out);
+            *(f32 *)(p + 0x200) = *(f32 *)(p + 0x200) + out.x;
+            *(f32 *)(p + 0x208) = *(f32 *)(p + 0x208) + out.z;
+        }
+        if ((s32)(*(u16 *)(p + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) == 1 &&
+            (s32)((*(u32 *)(p + 0x410) & 8) != 0) != 0) {
+            switch (*(u8 *)(p + 0x1E8)) {
+            case 4:
+            case 6:
+                if (*(u8 *)(p + 0x1D6) == 0 && *(s32 *)(p + 0x1120) == 2 &&
+                    (u8)in_frames(p, 10.0f, 48.0f)) {
+                    *(u8 *)(p + 0x1D6) = 1;
+                    if ((u8)func_09A8B690_game_task(p, 0x800000) == 1) {
+                        *(u8 *)(p + 0x1D6) = 2;
+                    } else if ((u8)func_09A8B690_game_task(p, 0x200000) == 1) {
+                        *(u8 *)(p + 0x1D6) = 3;
+                    }
+                }
+                if (*(u8 *)(p + 0x1D6) != 0 && (u8)func_08864408(42.0f, p + 0x80, 0) != 0) {
+                    if (*(u8 *)(p + 0x1D6) == 2) {
+                        s32 v = *(s32 *)(p + 0x1F4) + 0x2000;
+                        *(s32 *)(p + 0x1F4) = v;
+                        *(s16 *)(p + 0x320) = v;
+                    }
+                    if (*(u8 *)(p + 0x1D6) == 3) {
+                        s32 v = *(s32 *)(p + 0x1F4) - 0x2000;
+                        *(s32 *)(p + 0x1F4) = v;
+                        *(s16 *)(p + 0x320) = v;
+                    }
+                    if (*(u8 *)(p + 0x1E8) == 4) {
+                        func_09BA8ED0_game_task(p);
+                    } else {
+                        func_09BAAC60_game_task(p);
+                    }
+                }
+                break;
+            }
+        }
+        break;
+    }
+}

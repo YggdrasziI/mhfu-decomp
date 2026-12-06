@@ -4637,6 +4637,31 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 20 (2026-12-06, 0x09A9EB08-0x09AA0800: 20 of 20, no
+  jump table). The constant 1 of an `xor; sltiu; bne v0, a1` test held in
+  `$a1`, with the loads shifted to other registers: the next call takes a
+  second argument equal to 1 that shares the register; read the callee's
+  prologue for an `$a1` save and pass it (func_09A9ECD8_game_task,
+  func_09A9EEF8_game_task, both calling func_09AA99B0_game_task). A state
+  compare tested first by its own `beql` to the epilogue, before the
+  switch: a plain `if (s == 2) return;` ahead of a switch holding only the
+  other cases; `case 2:` inside the switch changes the compare order and
+  a register (func_09A9FBC0_game_task). A ternary of two small constants
+  computed into a temporary and copied with `seh` into a saved register:
+  an `s16` local set from the ternary under `#pragma opt_propagation off`
+  (func_09AA0728_game_task). A guarded decrement whose store address is
+  hoisted into the branch slot (`addiu a0, s0, K`): a typed struct member
+  instead of a raw offset (func_09AA0600_game_task; the same for a field
+  compared in two separate tests, func_09A9FCC0_game_task). A byte
+  increment stored through a computed address: `p[K] = ((u8 *)p)[K] + 1`
+  (func_09A9EB08_game_task) or `(*(u8 *)(p + K))++` (func_09A9EBB0_game_task).
+  `lhu; addiu -1; sh; seh; blezl`: `(*(s16 *)(p + K) = *(u16 *)(p + K) - 1) >
+  0`; `addu` of a 140-byte record index before the base: `(idx * 140 +
+  G)[0x30]` with `G` a `u8 *` (func_09A9F4B0_game_task). A float constant
+  stored with `lui`/`sw` in both arms of a branch: an if/else assigning
+  the float in each arm, not a ternary (func_09A9F7E8_game_task). A range
+  test `addiu; sltiu 2` on two case values: `if ((u32)(r - K) < 2)`
+  (func_09A9FF90_game_task).
 - game_task batch 19 (2026-12-06, 0x09A9A870-0x09A9EB08: 20 of 20, five
   jump tables at 0x09C0C948-0x09C0CBCC, func_09A9A8E0_game_task a
   128-case dispatch). A branch arm that reloads a field the switch already
