@@ -352,7 +352,27 @@ segments:
       - [0x2C6F8, c, overlays/game_task/unit_09A8B8F8]
       - [0x2C798, c, overlays/game_task/unit_09A8B998]
       - [0x2C7F0, c, overlays/game_task/unit_09A8B9F0]
-      - [0x2C820, asm, text_09A8BA20]
+      - [0x2C820, c, overlays/game_task/unit_09A8BA20]
+      - [0x2C8E0, asm, text_09A8BAE0]
+      - [0x2C990, c, overlays/game_task/unit_09A8BB90]
+      - [0x2C9B0, c, overlays/game_task/unit_09A8BBB0]
+      - [0x2CAF0, c, overlays/game_task/unit_09A8BCF0]
+      - [0x2CEB8, c, overlays/game_task/unit_09A8C0B8]
+      - [0x2CFD0, c, overlays/game_task/unit_09A8C1D0]
+      - [0x2D0C8, c, overlays/game_task/unit_09A8C2C8]
+      - [0x2D2C0, c, overlays/game_task/unit_09A8C4C0]
+      - [0x2D3D8, c, overlays/game_task/unit_09A8C5D8]
+      - [0x2D4F0, c, overlays/game_task/unit_09A8C6F0]
+      - [0x2D5B0, c, overlays/game_task/unit_09A8C7B0]
+      - [0x2D6C8, c, overlays/game_task/unit_09A8C8C8]
+      - [0x2D890, c, overlays/game_task/unit_09A8CA90]
+      - [0x2D9A8, c, overlays/game_task/unit_09A8CBA8]
+      - [0x2DAC0, c, overlays/game_task/unit_09A8CCC0]
+      - [0x2DE70, c, overlays/game_task/unit_09A8D070]
+      - [0x2DFC0, c, overlays/game_task/unit_09A8D1C0]
+      - [0x2E530, c, overlays/game_task/unit_09A8D730]
+      - [0x2E990, c, overlays/game_task/unit_09A8DB90]
+      - [0x2ECA8, asm, text_09A8DEA8]
       - [0xF1390, c, overlays/game_task/unit_09B50590]
       - [0xF13C8, asm, text_09B505C8]
       - [0x131920, c, overlays/game_task/unit_09B90B20]
@@ -421,7 +441,10 @@ segments:
       - { start: 0x1AD518, type: .rodata, name: overlays/game_task/unit_09A812C0, linker_section_order: .data }  # jump table
       - { start: 0x1AD530, type: .rodata, name: overlays/game_task/unit_09A8ADB8, linker_section_order: .data }  # jump table
       - [0x1AD55C, data, data_09C0C75C]  # zero word after the jump table
-      - [0x1AD560, data, data_09C0C760]
+      - { start: 0x1AD560, type: .rodata, name: overlays/game_task/unit_09A8BBB0, linker_section_order: .data }  # jump table
+      - [0x1AD5A4, data, data_09C0C7A4]  # zero word after the jump table
+      - { start: 0x1AD5A8, type: .rodata, name: overlays/game_task/unit_09A8CCC0, linker_section_order: .data }  # jump table
+      - [0x1AD648, data, data_09C0C848]
       - { start: 0x1b1d00, type: bss, vram: 0x09C10F00, name: bss_09C10F00 }
 
   - [0x1b1d00]

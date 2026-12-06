@@ -4637,6 +4637,24 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 15 (2026-12-06, 0x09A8BA20-0x09A8DEA8: 19 of 20,
+  func_09A8BAE0_game_task left at 97.27 %). A family of state handlers
+  (switch on the byte at 0x1D5, a countdown at 0x414, then the
+  `(s32)(a == b) == 1` test) matched from the shape of
+  func_09A8AEB0_game_task; a call whose `jal` has no argument set-up takes
+  the values left in `$a0`/`$a1` by the compare before it: write them in
+  full (`func_0884FA5C(D_089CC438, 1)`). Two paths into one call block,
+  the first a `beql` with the argument move in its slot: `if (x >= 40)
+  goto call; if (f() == 1) { call: g(...); } else if (flag) h(p);`
+  (func_09A8C0B8_game_task). Two compares to a shared zero block, one a
+  `beql` straight to the epilogue: one case-label group with the `beql`
+  constant last, `goto zero` to a label inside the if that returns 0
+  (func_09A8BA20_game_task). A global kept in a register from an inline
+  helper where the original reloads it: a `volatile` read at the second
+  use (func_09A8BCF0_game_task). Unresolved: in func_09A8BAE0_game_task a
+  `x < 10` test gives `bnezl` with `v0 = 0` in the slot where the
+  original has `bnez` + `nop`; about forty forms and pragmas tried (the
+  branch-likely copy seems to happen only for the first test of a chain).
 - game_task batch 14 (2026-12-06, 0x09A8AC40-0x09A8BA20 around the probe
   unit at 0x09A8B000: 20 of 20). Siblings of matched units again
   (func_09A8B190_game_task, func_09A8B690_game_task and

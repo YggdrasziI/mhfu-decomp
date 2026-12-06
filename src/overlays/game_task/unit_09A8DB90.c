@@ -1,0 +1,95 @@
+/* unit_09A8DB90: 0x09A8DB90-0x09A8DEA8, overlay game_task.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09A8DB90_game_task.
+ */
+
+typedef int s32;
+typedef unsigned int u32;
+typedef short s16;
+typedef unsigned char u8;
+typedef unsigned short u16;
+
+extern char *D_089CC438;
+extern char *D_08A631A0;
+extern void func_088D5C74(char *, s32, s32, s32);
+extern void func_09A6F4C0_game_task(char *, s32, s16, s16);
+extern void func_08865A64(char *, u32);
+extern void func_09A67778_game_task(char *, u16, s32, s32);
+extern void func_09AA8F10_game_task(char *);
+extern void func_09BA8E40_game_task(char *);
+
+void func_09A8DB90_game_task(char *p, s32 a1) {
+    switch (*(u8 *)(p + 0x1D5)) {
+    case 0:
+        *(u8 *)(p + 0x1D5) += 1;
+        if (a1 == 0) {
+            switch (*(u8 *)(p + 0x1E8)) {
+            case 0:
+            case 7:
+                func_088D5C74(p, 0x584, 3, 0);
+                break;
+            case 4:
+                func_088D5C74(p, 0x3ED, 2, 0);
+                break;
+            case 3:
+            case 9:
+                func_088D5C74(p, 0x3ED, 2, 0);
+                break;
+            }
+        } else {
+            switch (*(u8 *)(p + 0x1E8)) {
+            case 0:
+            case 7:
+                func_088D5C74(p, 0x584, 6, 0x28);
+                break;
+            case 4:
+            case 3:
+                func_088D5C74(p, 0x3EE, 2, 0);
+                break;
+            case 9:
+                if (a1 == 1) {
+                    func_088D5C74(p, 0x3EE, 2, 0);
+                } else {
+                    func_088D5C74(p, 0x3ED, 4, 4);
+                }
+                break;
+            case 1:
+                func_088D5C74(p, 0x58A, 2, 0);
+                break;
+            }
+        }
+        func_09A6F4C0_game_task(p, 0, 0, 0);
+        func_08865A64(p, 0x8000);
+        *(u32 *)(p + 0x410) |= 8;
+        return;
+    case 1:
+        break;
+    }
+    if ((s32)(*(u16 *)(p + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) == 1
+        || (s32)((*(u32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0) {
+        if (*(s32 *)(p + 0x3F4) > 0x12 && !(*(u32 *)(p + 0x480) & 0x200)) {
+            func_09A67778_game_task(p, 2, 8, 0);
+            return;
+        }
+    }
+    switch (*(u8 *)(p + 0x1E8)) {
+    case 3:
+    case 9:
+    case 4:
+        if (*(u16 *)(p + 0x324) == 0x3ED && !(*(u16 *)(p + 0xBC) & 1)) {
+            func_088D5C74(p, 0x3EE, 2, 0);
+        }
+        if (*(s32 *)(p + 0x3F4) > 0x12) {
+            func_09AA8F10_game_task(p);
+        } else if (*(u8 *)(p + 0x1E8) == 4) {
+            func_09BA8E40_game_task(p);
+        }
+        break;
+    case 0:
+    case 7:
+        if (*(s32 *)(p + 0x3F4) > 0x12) {
+            func_09AA8F10_game_task(p);
+        }
+        break;
+    }
+}
