@@ -4637,6 +4637,35 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 18 (2026-12-06, 0x09A91F28-0x09A9A870: 20 of 20, five
+  jump tables at 0x09C0C868-0x09C0C944). Dead copies of branch-likely
+  slot instructions after every `b` across a whole function: they come
+  from one redundant assignment a late pass removes; one `else ret = K;`
+  (the value already held) brought them back in func_09A92128_game_task,
+  while an early `return` nested in an if/else arm whose join also
+  returns removed them in func_09A9A208_game_task (write the inner test
+  as a positive `if` around the call instead). A flag inline with `if
+  (f & K) return 1; else return 0;` adds a `b; nop` block there: drop the
+  inner `else`. A single case value compared with its own `beql` belongs
+  to the neighbouring case group (func_09A92128_game_task). Float register
+  colouring only (`mul.s` operands or `div.s` numerator and denominator
+  swapped): a redundant `(float)` cast on the numerator, one expression
+  per component (func_09A96FB8_game_task). Stack slot 4 bytes too high for
+  a float copied through integer registers: keep it in the second word of
+  a two-word local (func_09A98A10_game_task). Statement order of address
+  sums sets their registers (func_09A98A10_game_task). A 4-byte colour
+  struct copied with `lwc1`/`swc1`: `__attribute__((aligned(4)))` and a
+  whole-struct copy; three loads grouped before three stores: read into
+  temporaries first (func_09A97F70_game_task). A `beqz` test pair with
+  `nop; b end` before the next block: one negated `||`/`&&` condition with
+  `return`; a 0/1 flag made with branches: an inline returning an `s32`
+  set by if/else; a float constant also stored with `lui`/`sw`: two
+  separate statements, not a chained assignment
+  (func_09A97138_game_task). The `xor; sltiu; bnez` test: `if ((s32)(a ==
+  b) == 0)` (func_09A99FD0_game_task, func_09A99C18_game_task); `beql x, K`
+  with the else store in the slot: the `!=` test with the main path first
+  (func_09A99ED8_game_task). A u8 row index into a `float[][6]` without
+  `andi`: `&T[0][0] + i * 6` (func_09A932C0_game_task).
 - game_task batch 17 (2026-12-06, 0x09A907F0-0x09A91F28: 20 of 20). A
   virtual call through `$t9` needs a C++ virtual method; a C function
   pointer gives `jalr v0` (func_09A90CF0_game_task, func_09A90E80_game_task,

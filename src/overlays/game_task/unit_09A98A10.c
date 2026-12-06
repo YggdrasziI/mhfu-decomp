@@ -1,0 +1,102 @@
+/* unit_09A98A10: 0x09A98A10-0x09A98CE8, overlay game_task.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09A98A10_game_task.
+ */
+
+/* func_09A98A10_game_task: unless func_08865CB8(a0, 5, 9) is set with state
+ * 0x33 at +0x324 and the byte at +0xBE set, looks up an entry with
+ * func_09C343B0(D_09D19760, a1), builds a matrix from the 0x40-byte record
+ * D_09CD3630[entry[2]] (func_08865044), writes a 0x4B GE command with the
+ * record colour, stores the float D_09CD35F8[entry[3]] in the first vertex
+ * entry of the record's group, sets the alpha (pulsing by sine when bit 1 of
+ * entry +4 is set, else 0xFF), the colour 0x80 and draws with
+ * func_0886171C. Names are hypotheses read from the code.
+ * Optimized for speed. Matching notes: the record pointer is assigned
+ * before the two D_09D19760 sums; the float is kept in the second word of a
+ * two-word local (F2) so that the sine helper's stack slots land 4 bytes
+ * lower, as in the original frame.
+ */
+
+#pragma optimize_for_size off
+
+typedef unsigned char u8;
+typedef signed char s8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+typedef unsigned int u32;
+typedef float f32;
+
+extern s32 *D_089CC000;
+extern char *D_089CC438;
+extern char *D_09D19760;
+extern char D_09CD3630[];
+extern f32 D_09CD35F8[];
+
+extern s32 func_08865CB8(char *, s32, s32);
+extern u8 *func_09C343B0(char *, s32);
+extern void func_08865044(char *, float *, s32, void *, void *, void *);
+extern void func_08862354(float *, char *);
+extern s32 func_08862748(char *, s32);
+extern u8 *func_08862768(char *, s32, s32);
+extern s32 func_08862BB8(char *, s32, u32);
+extern s32 func_088629DC(char *, s32, u8, u8, u8);
+extern void func_0886171C(char *, s32, char *, s32);
+
+static inline f32 sin_vfpu(f32 x) {
+    f32 r;
+    f32 *pr = &r;
+    f32 *px = &x;
+    asm {
+        lv.s S000, 0(px)
+        vcst.s S001, VFPU_2_PI
+        vmul.s S000, S000, S001
+        vsin.s S010, S000
+        sv.s S010, 0(pr)
+    }
+    return r;
+}
+
+typedef struct F2 { f32 pad; f32 v; } F2;
+
+void func_09A98A10_game_task(char *a0, s32 a1) {
+    float mtx[16] __attribute__((aligned(16)));
+    u8 *e;
+    char *rec;
+    char *mdl;
+    char *tex;
+    u8 n;
+    u8 *p;
+    s32 i;
+    F2 f;
+
+    if ((u8)func_08865CB8(a0, 5, 9) && *(u16 *)(a0 + 0x324) == 0x33 && *(s8 *)(a0 + 0xBE) != 0) {
+        return;
+    }
+    e = func_09C343B0(D_09D19760, a1);
+    rec = D_09CD3630 + e[2] * 64;
+    mdl = D_09D19760 + 0x19040;
+    tex = D_09D19760 + 0x19460;
+    func_08865044(a0, mtx, 0xE, rec + 0x20, rec + 0x30, rec + 0x10);
+    func_08862354(mtx, mdl + 0x10);
+    *D_089CC000 = (*(u32 *)(rec + 4) >> 8) | 0x4B000000;
+    D_089CC000++;
+    f.v = D_09CD35F8[e[3]];
+    n = func_08862748(*(char **)mdl, *(s16 *)rec);
+    p = func_08862768(*(char **)mdl, *(s16 *)rec, 0);
+    for (i = 0; i < n; i++) {
+        if (i == 0) {
+            *(s32 *)(*(char **)(mdl + 8) + p[i] * 16) = *(s32 *)&f.v;
+        }
+    }
+    if (*(u16 *)(e + 4) & 2) {
+        func_08862BB8(mdl, *(u16 *)rec,
+            (u32)(255.0f * (0.875f + 0.075f * sin_vfpu(6.2831855f * (360.0f * (f32)(*(u16 *)(D_089CC438 + 0x1C) << 9) / 65536.0f / 360.0f)))));
+    } else {
+        func_08862BB8(mdl, *(u16 *)rec, 0xFF);
+    }
+    func_088629DC(mdl, *(u16 *)rec, 0x80, 0x80, 0x80);
+    func_0886171C(mdl, 0, tex, *(u8 *)rec);
+    *D_089CC000 = 0x4B000000;
+    D_089CC000++;
+}
