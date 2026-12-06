@@ -4637,6 +4637,28 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 16 (2026-12-06, 0x09A8DEA8-0x09A907F0: 20 of 20,
+  func_09A8E580_game_task 0x830 bytes). Twins of matched units again
+  (func_09A8DFE0_game_task of func_09A8D730_game_task, the state handlers
+  of func_09A8AEB0_game_task). A u16 angle to radians whose constant is
+  loaded too early or in the wrong register: a one-line `static inline f32
+  ang_rad(s32 a) { return 9.58738e-5f * (f32)(a & 0xFFFF); }`
+  (func_09A8E580_game_task). An inline asm helper loading its pointers
+  into swapped registers: change the helper's parameter order (`vec_xform(Mtx
+  *m, Vec *src, Vec *dst)`); fix the stack slots first by the declaration
+  order of the locals (func_09A8EED0_game_task, func_09A90208_game_task,
+  func_09A90348_game_task). Dead copies of the branch-likely slot
+  instructions after each `b` of a state switch: `break` in every case and
+  the shared tail inside `case N: default:` (func_09A8E430_game_task,
+  func_09A8F258_game_task, func_09A90138_game_task). A redundant `addu
+  a0, s0, zero` before the first call of one arm of a `kind == 1` test:
+  `switch (kind) { case 0: default: ...; case 1: ...; }`
+  (func_09A904F0_game_task). A field reread after a switch on it:
+  `volatile` on the reread (func_09A8FF88_game_task). `k == 0 || k == 10 ||
+  k == 20` tested 20, 10, 0: a switch with the three labels and no
+  `default` (func_09A8F890_game_task). `bnezl` on a parameter with the
+  non-zero arm after the main body: `if (arg == 0) { long } else { short;
+  return; }` (func_09A8FAF0_game_task).
 - game_task batch 15 (2026-12-06, 0x09A8BA20-0x09A8DEA8: 19 of 20,
   func_09A8BAE0_game_task left at 97.27 %). A family of state handlers
   (switch on the byte at 0x1D5, a countdown at 0x414, then the
