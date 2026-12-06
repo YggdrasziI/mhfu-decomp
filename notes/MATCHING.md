@@ -4637,6 +4637,40 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 19 (2026-12-06, 0x09A9A870-0x09A9EB08: 20 of 20, five
+  jump tables at 0x09C0C948-0x09C0CBCC, func_09A9A8E0_game_task a
+  128-case dispatch). A branch arm that reloads a field the switch already
+  loaded, copies `$a0` again and rebuilds a constant still in a register:
+  the arm is a join point, written as a switch with a redundant label,
+  `switch (a1) { case 0: default: <arm>; break; case 1: ...; }`; the
+  `case 0:` next to `default:` is what stops the reuse, `default:` alone
+  does not (func_09A9C890_game_task, func_09A9D828_game_task,
+  func_09A9D378_game_task). A callee argument with no set-up before the
+  call is the constant of the preceding compare (`addiu a1, zero, 1` for
+  `bnel`, `$a2` = 2 or 6 left by a case compare): pass that constant
+  (func_09A9C060_game_task, func_09A9B0E0_game_task,
+  func_09A9CB58_game_task, func_09A9D9D0_game_task). VFPU transform with
+  the matrix and vector address registers swapped: order the inline
+  helper's parameters `(Mtx *m, Vec *src, Vec *dst)` (func_09A9DFE0,
+  func_09A9B948, func_09A9CFB0, func_09A9D378 _game_task). A struct of
+  integer angles wanted below the spilled float parameters of a VFPU
+  inline: `__attribute__((aligned(16)))` on its type
+  (func_09A9CFB0_game_task). A 0/1 flag whose second field load sits in
+  the first test's delay slot: read the field into a `u32` local (or pass
+  both fields to the inline) before the test, then if/else on a `u8`
+  result (func_09A9C430_game_task, func_09A9DAC0_game_task,
+  func_09A9B948_game_task). A flag word in a local swaps which test of an
+  `||` chain is branch-likely: read the field again at each use
+  (func_09A9CFB0_game_task). A raw `char *` field read twice hoisted as an
+  address into a saved register: make it a struct member
+  (func_09A9E188_game_task). One saved register masked `0xFFFF` at one use
+  and `0xFF` at another: two locals of those widths with disjoint
+  lifetimes (func_09A9CB58_game_task). A `state++` that must reload the
+  byte inside a switch arm: `(*(u8 *)(p + K))++` (func_09A9D9D0_game_task).
+  Float call argument built with `lui`/`ori`/`mtc1` instead of `lwc1`: the
+  speed setting (func_09A9B0E0_game_task, func_09A9D378_game_task). Inner
+  switch case order sets the block order and the compare constants:
+  `case 4: case 6:` before `case 2:` (func_09A9DAC0_game_task).
 - game_task batch 18 (2026-12-06, 0x09A91F28-0x09A9A870: 20 of 20, five
   jump tables at 0x09C0C868-0x09C0C944). Dead copies of branch-likely
   slot instructions after every `b` across a whole function: they come
