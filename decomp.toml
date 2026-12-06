@@ -143,6 +143,13 @@ whole_badge = "Whole game"
 map = true
 map_label = "BOOT.BIN"
 
+# The region and overlay headings carry their totals; the libraries are one group
+section_totals = true
+
+[[progress.region_groups]]
+label = "Libraries"
+regions = ["C library", "Graphics library", "C++ runtime"]
+
 [progress.apart_total]
 # bytes of code of the 298 overlays (MWo3 text size less the padding before the
 # code, tools/overlays.py; approximate: it includes the words between functions)
