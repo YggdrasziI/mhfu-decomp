@@ -4637,6 +4637,28 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 22 (2026-12-06, 0x09AA39B0-0x09AA6C70: 19 of 20, jump
+  table of func_09AA5170_game_task at 0x09C0CC10; func_09AA5EB0_game_task
+  NonMatching at 96.39 %). A compare chain without a table: the order of
+  the compares is not the source order reversed; try the case orders
+  (func_09AA4B00_game_task: 0, `case 1: default:`, then an empty `case 2`
+  last). The last compared value `beq` to its own block then `nop; b`:
+  list it as an extra label of the next block (`case 0x99: case 0xE5:`,
+  func_09AA39B0_game_task). A `jal` opening `default:` with an empty slot
+  after a `beql` of the last value to the epilogue: drop that `case K:
+  break;` and put `if (k == K) break;` first in `default:`
+  (func_09AA63B0_game_task). Dead copies of branch-likely slots in our
+  build only: replace a deep `return;` with `goto end;`
+  (func_09AA4170_game_task) or join the guards into one `if` and wrap the
+  tail (func_09AA4CD0_game_task). `li a1, K; seb; negu; seb` folded to
+  `li a1, -K`: `d *= -1;` (func_09AA4CD0_game_task). An `lb` count with
+  `seb` before the loop: an `s8` local (func_09AA6A18_game_task). A stack
+  float written by an asm block and read late: copy it to a new local
+  right after the asm (func_09AA6000_game_task). `xori; sltiu` where the
+  original has `bne x, 1` with 0 then the value: `s32 v = 0; if (x == 1) v
+  = 1;` (func_09AA5170_game_task). Branches to the epilogue straight from
+  each arm: a `return;` in each arm of the if/else
+  (func_09AA3B70_game_task).
 - game_task batch 21 (2026-12-06, 0x09AA0800-0x09AA39B0: 20 of 20, two
   jump tables of func_09AA0D08_game_task at 0x09C0CBD0-0x09C0CC0C). A
   compare chain whose last `beq x, K` + `nop` targets the very next
