@@ -4637,6 +4637,30 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 14 (2026-12-06, 0x09A8AC40-0x09A8BA20 around the probe
+  unit at 0x09A8B000: 20 of 20). Siblings of matched units again
+  (func_09A8B190_game_task, func_09A8B690_game_task and
+  func_09A8B798_game_task of func_09A8B000_game_task; func_09A8AC40_game_task
+  of func_09A8AB70_game_task). A missing `andi aN, 0xFFFF` at the prologue:
+  take the parameter as `s32` and copy it into a `u16` local
+  (func_09A8B618_game_task). A `seb` on a saved `lb` value before a shift:
+  keep the byte in an `s8` local; a call result first in an `addu` that no
+  single expression gives: `b = call() & 1; b = b + c * 2 + 0x50;`
+  (func_09A8ACE0_game_task). Unrolled stores in the original: straight-line
+  statements, a `for` loop stays a loop (func_09A8B2F0_game_task). `beql x,
+  1` / `bnel x, 5` in delay slots: `if (x == 1 || x == 5)`, not a two-case
+  `switch` (func_09A8B328_game_task). Default return block first and the
+  hit block last, sharing one `jr ra`: `goto def` / `goto hit` with the
+  labels in that order (func_09A8B998_game_task). A compare chain with one
+  `beql` to the epilogue and the other constants as `beq` to a shared
+  block: one case-label group, the `beql` constant last; an inner `bne` +
+  `nop` then `b end`: `if (c != 1) break; return 1;`
+  (func_09A8B8F8_game_task). A first range test as `bnez` + `nop` to a
+  shared `return 0` block: one `return 0;` after the `if (call() > 0)`
+  block (func_09A8B690_game_task). `v0 = 1` set before a final flag test
+  then `sltu; beqz`: `#pragma opt_rebuildconditionals off` and `if
+  ((s32)((x & 1) != 0) != 0) return 0; return 1;`
+  (func_09A8AF58_game_task).
 - game_task batch 13 (2026-12-06, 0x09A86F90-0x09A8AC40: 20 of 20,
   func_09A88338_game_task 0x2784 bytes). A large stateless dispatch (a
   `switch` of 66 cases, each a list of calls) matches from the plain
