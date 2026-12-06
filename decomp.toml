@@ -136,8 +136,7 @@ module_title = "Overlays"
 # their own rows, under a first one against the code of all 298 overlays
 headline = "boot"
 apart_total_label = "All 298 overlays"
-# Second and third badge rows of the README: the overlays alone, then all the code
-apart_badges = "overlays"
+# Badge of the README: BOOT.BIN and the overlays together
 whole_badge = "Whole game"
 # Progress map of the README: BOOT.BIN by region and the overlays by group, together
 map = true
