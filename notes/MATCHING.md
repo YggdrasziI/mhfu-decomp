@@ -4637,6 +4637,23 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 17 (2026-12-06, 0x09A907F0-0x09A91F28: 20 of 20). A
+  virtual call through `$t9` needs a C++ virtual method; a C function
+  pointer gives `jalr v0` (func_09A90CF0_game_task, func_09A90E80_game_task,
+  func_09A90900_game_task). Raw `p + off` accesses keeping addresses in
+  saved registers: a typed struct (func_09A90900_game_task). A field
+  tested in the delay slot of a plain `bnez`: read it into a local before
+  the first test, then one `&&` chain (func_09A90900_game_task). An `s8`
+  call result with a second `seb` in its saved register: `s32 r = (s8)f();`
+  then `r = (s8)r;` as its own statement (func_09A91A10_game_task); objdiff
+  scored the missing `seb` 99.65 % with only an `INVALID` line at the end,
+  so check the symbol size when that happens. A case that only returns,
+  sharing the epilogue: `case K: break;`, not `return;`
+  (func_09A91428_game_task). A value stored twice from one load: read it
+  once into a block local; register order of constant stores into a stack
+  struct: statement order (func_09A91030_game_task). A switch whose cases
+  pass their own value to one callee: the literal in each case, the
+  compare register supplies it (func_09A91970_game_task).
 - game_task batch 16 (2026-12-06, 0x09A8DEA8-0x09A907F0: 20 of 20,
   func_09A8E580_game_task 0x830 bytes). Twins of matched units again
   (func_09A8DFE0_game_task of func_09A8D730_game_task, the state handlers
