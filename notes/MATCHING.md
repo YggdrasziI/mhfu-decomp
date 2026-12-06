@@ -4637,6 +4637,33 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 21 (2026-12-06, 0x09AA0800-0x09AA39B0: 20 of 20, two
+  jump tables of func_09AA0D08_game_task at 0x09C0CBD0-0x09C0CC0C). A
+  compare chain whose last `beq x, K` + `nop` targets the very next
+  instruction (the shared default block): open that case group with an
+  extra label the original never compares, `case 0: case 2: case 3:
+  default:` (func_09AA14C0_game_task, as func_09C1CB38_game_sub). A
+  `beql x, K; <assign>` chain where several values give the same result:
+  one `case` per value, each with its own repeated body and `break`
+  (func_09AA3638_game_task). An `lh` argument scheduled after a global
+  `lw` that the original loads later: type that callee parameter `s32`
+  (func_08830728's fourth, func_09AA3638_game_task, func_09AA0D08_game_task,
+  func_09AA1DA0_game_task); an `lhu` of an `s16` field passed as `u16`
+  loaded too early: `*(u16 *)&o->f` (func_09AA1DA0_game_task). Float
+  stores built with `lui`/`ori` + `sw`: store the bit pattern through an
+  `s32` (func_09AA2F78_game_task, func_09AA0D08_game_task); a store pair
+  repeated in each arm before its `b` to the epilogue: write the stores
+  in each arm, end arms with `break` (func_09AA2F78_game_task,
+  func_09AA0D08_game_task). Both arms of an if/else jump to the epilogue
+  with their slots swapped: an explicit `return;` at the end of the `if`
+  arm only (func_09AA1A60_game_task). An increment-and-break block placed
+  before the main block: write it as the `else` of a positive `if`
+  (func_09AA2C50_game_task). Code after a guard switch whose branch-likely
+  slots are copied dead: nest it inside the guard's `case 1: default:`
+  group (func_09AA2490_game_task, the batch-33 lever on a 0x72C body);
+  `bnezl x` with the store in the slot: a ternary whose first arm is the
+  taken value; a threshold that must not fold to `slti; xori`: if/else
+  stores (func_09AA2490_game_task).
 - game_task batch 20 (2026-12-06, 0x09A9EB08-0x09AA0800: 20 of 20, no
   jump table). The constant 1 of an `xor; sltiu; bne v0, a1` test held in
   `$a1`, with the loads shifted to other registers: the next call takes a
