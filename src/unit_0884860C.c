@@ -14,6 +14,6 @@ void func_0884860C(char *arg0, char *arg1) {
     *(u8 *)(arg0 + 0x5A0) = (u8) *(u8 *)(arg1 + 0x55D);
 }
 
-void func_08848620(void) {
+void func_08848620(char *arg0) {
     *(s32 *)(D_08A62CB4 + 0x20) = 0;
 }
