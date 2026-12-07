@@ -4637,6 +4637,30 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 36 (2026-12-07, 0x09ABFFB0-0x09AC1478: 21 of 21, no
+  jump table). Again script commands of one template (start from
+  unit_09ABA240.c, unit_09AB7520.c, unit_09ABCB40.c or unit_09ABC500.c).
+  A byte read and stepped inside a compare (`x != *p++`) swaps the loads
+  or the `beq` operands: `u8 c = *p; p++; if (x != c)`
+  (func_09ABFFB0_game_task, func_09AC00B0_game_task). `addiu -2; sltiu 2`
+  on a byte: `(unsigned int)(p[1] - 2) < 2` (func_09AC00B0_game_task). A
+  `while (A && B)` skip loop rotated to the bottom: `while (1) { if (A1)
+  break; if (A2) break; call; }` (func_09AC02D8_game_task). `u8`
+  bit-fields are allocated from the least significant bit: `sll N; srl
+  31` reads bit 31-N (func_09AC03F0_game_task). A `u8` flag set on two
+  paths and kept in a register for a `beqzl` at the loop head: `if (id ==
+  K) go = 1; else { if (eq) break; go = 1; } while (go)`, speed setting
+  and `opt_rebuildconditionals off`; a `u8` inline 0/1 result in two
+  registers: one ternary `return c ? 1 : (T[id] == 0);`
+  (func_09AC0468_game_task). Stream id and field in swapped registers
+  through two inlined conversions: read the big-endian `u16` through its
+  own `static inline` helper (func_09AC06C8_game_task). Extra `andi 0xFF`
+  on byte arguments: `s32` locals (func_09AC0F00_game_task). Index-first
+  `addu` order: `((s32 *)(p + off))[i]` or a struct array member, not a
+  raw byte sum (func_09AC12F8_game_task, func_09AC1328_game_task). The
+  duplicated `addiu v0, s0, 1` of `if (*p) return p + 1; f(...); return
+  p + 1;` is two returns, not a shared tail (func_09AC1388_game_task,
+  func_09AC13D8_game_task, func_09AC1428_game_task).
 - game_task batch 35 (2026-12-07, 0x09ABE788-0x09ABFFB0: 20 of 20, owns
   the jump table 0x09C0CFB8-0x09C0CFE0 of func_09ABF9D0_game_task, C++ for
   its virtual calls). Most are script commands of one template (marker
