@@ -4637,6 +4637,30 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 43 (2026-12-07, 0x09AC9640-0x09ACC070: 20 of 21, no
+  data; func_09AC9BB8_game_task, 0x1828 bytes, still in assembly). A
+  shared return of an accumulator (`beqzl`/`bnel` with `addu v0, sN` in
+  the slot): `r = 0;`, nested `if`s or one `&&` condition, a single
+  `return r;`, no early return (func_09ACB3E0_game_task,
+  func_09ACBBA8_game_task, func_09ACBCD0_game_task,
+  func_09AC9810_game_task, func_09ACBF40_game_task); the short arm in a
+  `bnel` slot: the long computation in the `then` arm
+  (func_09ACBF40_game_task). Cases with identical bodies: one label
+  group, a separate identical case changes the `beql`/`beq` mix
+  (func_09ACB3E0_game_task). A variable-count loop unrolled by 8 (`subu`,
+  `slti 9` guard): a new counter, `for (j = i; j < 8; j++)`; the exit
+  test in `$at`: `if (i > 7)` after a loop on `i < 8`
+  (func_09AC9640_game_task). `beql x, 2` then `beql x, 1` with the store
+  in its slot: `if (x != 2) { switch (x) { case 1: ... } } else ...`
+  (func_09AC9AC8_game_task). A field offset folded into
+  `%hi`/`%lo(sym + K)`: `Rec *r = &arr[i]; r->f`
+  (func_09AC9A58_game_task). An index recomputed instead of a stepped
+  `addiu 2`: a separate `char *q` stepped in the `for` step
+  (func_09AC9B08_game_task). A stack vector 4 bytes too high: a 16-byte
+  `Vec` (func_09ACBE20_game_task, func_09ACB9C8_game_task). A 0/1 flag
+  after a first `beqzl` with 0 in its slot: a `static inline` helper,
+  `if ((u8)f(a) && !(u8)f(b)) return 1; return 0;`
+  (func_09ACB9C8_game_task).
 - game_task batch 42 (2026-12-07, 0x09AC8690-0x09AC9640: 19 of 21, no
   data). func_09AC8DE0_game_task matches only with func_09AC8DC8_game_task
   `static` and defined before it in the same file (98.16 % with an extern:
