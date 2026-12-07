@@ -4637,6 +4637,28 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 39 (2026-12-07, 0x09AC3428-0x09AC47C0: 20 of 20, no
+  data). Two `&&` tests that set one flag, the first `beql` skipping the
+  second with the store in its slot: one `if ((A && B) || (A && C)) flag
+  = 0;`, the shared test repeated (func_09AC3698_game_task,
+  func_09AC3A08_game_task, func_09AC4178_game_task,
+  func_09AC3870_game_task). `bgezl` on an `lbu` byte with no `seb`: `s32
+  c = *p++; if (c < 0)` (func_09AC3870_game_task). A skip loop with the
+  advance call right after the failing test: `while (1) { if (cond)
+  break; p = advance(...); }`, exit code after the loop
+  (func_09AC3450_game_task). Mapped ids (`beql` with a move in the slot,
+  `beq`/`b` with `andi` in each arm in a loop): one `static inline u8
+  map_id(u8 b) { u16 v = T[b]; return v != 0xFFFF ? v : b; }`
+  (func_09AC3CD0_game_task). A list walk guarded by `beqz` and rotated
+  to a bottom `bnel`: `e = head; if (e) do { ...; e = e->next; } while
+  (e);` (func_09AC4700_game_task). A big-endian `u16` read whose pointer
+  step sits in a `jal` slot: `id = (u16)(p[0] << 8) | p[1]; p += 2;`
+  (func_09AC4428_game_task). An offset register stepped by 4 beside an
+  `s8` counter: its own `s32 k`, `do { ...; i++; k += 4; } while (i <
+  4);`; a `seb`'d counter passed on: callee parameter `s32`
+  (func_09AC45B0_game_task). One `lhu` then `seh` for a compare and the
+  same register passed on: `(s16)(h = *(u16 *)(p + K)) != 0xFF`
+  (func_09AC3EE0_game_task).
 - game_task batch 38 (2026-12-07, 0x09AC2EA8-0x09AC3428: 21 of 21, no
   data; eleven are leaves of 8 to 0x30 bytes). Null-guarded table reads
   with the load in a `bnezl` slot: `if (p == 0) return 0; return

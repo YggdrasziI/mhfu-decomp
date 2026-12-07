@@ -1,0 +1,43 @@
+/* unit_09AC45B0: 0x09AC45B0-0x09AC46B0, overlay game_task.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09AC45B0_game_task.
+ */
+
+/* func_09AC45B0_game_task (game_task.ovl, ULES01213) */
+typedef int s32;
+typedef signed char s8;
+typedef unsigned char u8;
+typedef unsigned short u16;
+
+extern s32 D_09A4F0C4;
+extern char *func_088DCEBC(s32, s32);
+
+u8 func_09AC45B0_game_task(char *p, u16 mask) {
+    s8 i;
+    u8 sel;
+    s32 best;
+    s32 k;
+    char *o;
+
+    sel = 0xFF;
+    i = 0;
+    k = 0;
+    do {
+        if (*(u8 *)(p + 0x503) & (1 << i)) {
+            o = func_088DCEBC(D_09A4F0C4, i);
+            if (o != 0 && (s32)(*(u16 *)(p + 0x29A) == *(u16 *)(o + 0x29A)) != 0 &&
+                (mask & *(u16 *)(o + 0x424))) {
+                if (sel == 0xFF) {
+                    best = *(s32 *)(p + k + 0x554);
+                    sel = i;
+                } else if (best < *(s32 *)(p + k + 0x554)) {
+                    best = *(s32 *)(p + k + 0x554);
+                    sel = i;
+                }
+            }
+        }
+        i++;
+        k += 4;
+    } while (i < 4);
+    return sel;
+}
