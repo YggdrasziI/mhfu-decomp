@@ -4637,6 +4637,27 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 48 (2026-12-07, 0x09AD3538-0x09AD4F28: 20 of 21, no
+  data). func_09AD35A8_game_task stays at 99.26 % (register allocation
+  in the inlined conv_id search loop, the family of
+  func_09AD0A38_game_task). A parameter copy scheduled in the `jal` slot
+  after the other copies: the callee takes that register as one more
+  argument even when its code never reads it (func_09AD8338_game_task
+  declared `(char *)` in func_09AD3B88_game_task). An integer parameter
+  copied before the float ones: declare it after them, the copy order
+  follows the declaration order (func_09AD4318_game_task). `a0`/`a1`
+  swapped around a `jalr`: give the callee parameter the argument's narrow
+  type (func_09AD4B58_game_task). `beqzl p` to clear code after the body:
+  write the non-null case first, `if (p != 0) {...} else {...}`
+  (func_09AD4C80_game_task). A table base kept in a register for two
+  loads at +8 and +0xC: `s32 *d = D; v = d[2];` (func_09AD4E60_game_task).
+  `bnezl` then `b` to the epilogue with a dead copy of the next load: join
+  the test with the earlier guards in one `||` early return
+  (func_09AD3B10_game_task, func_09AD3DF8_game_task). `addu v, v` and
+  `seh` on an `s16` parameter: `v += v;`, while `x = x + (s32)f` avoids an
+  extra `seh` (func_09AD37F8_game_task). A counter zeroed before a
+  loop-invariant pointer: `for (j = 0, slot = ...; ...)`
+  (func_09AD4940_game_task).
 - game_task batch 47 (2026-12-07, 0x09AD10A0-0x09AD3538: 19 of 21, no
   data). func_09AD10A0_game_task (0xB18, the twin of
   func_09AB9070_game_task, three jump tables at 0x09C0D068-0x09C0D0E8)
