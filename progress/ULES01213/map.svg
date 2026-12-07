@@ -9,7 +9,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 </style>
 <rect class="bg" x="0" y="0" width="1000" height="624" rx="6"/>
 <text class="t b h" x="12" y="26">Monster Hunter Freedom Unite (ULES01213) — Whole game: 36.59 % perfect (2,116,828 / 5,784,924 bytes of code)</text>
-<text class="m" x="988" y="26" text-anchor="end">commit 910f042</text>
+<text class="m" x="988" y="26" text-anchor="end">commit 16c7781</text>
 <rect class="linked" x="12" y="40" width="12" height="12" rx="2"/>
 <text class="m" x="30" y="50">linked from source</text>
 <rect class="perfect" x="162" y="40" width="12" height="12" rx="2"/>
@@ -19,7 +19,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <rect class="todo" x="387" y="40" width="12" height="12" rx="2"/>
 <text class="m" x="405" y="50">not matched</text>
 <text class="m" x="988" y="50" text-anchor="end">one cell = 2,048 bytes</text>
-<text class="t b" x="6.0" y="82.0">Overlays: 24.73 %</text>
+<text class="t b" x="6.0" y="82.0"><title>Overlays: 1,161,408 / 4,695,852 bytes perfect</title>Overlays: 24.73 % (1,161,408 / 4,695,852 bytes)</text>
 <g><title>Task overlays (12): 413,204 / 2,440,124 bytes perfect (16.93 %), fuzzy 17.25 %, linked 16.93 %</title>
 <rect class="linked" x="5.0" y="89.0" width="415.7" height="13.6"/>
 <rect class="linked" x="5.0" y="102.6" width="415.7" height="13.6"/>
@@ -142,7 +142,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <text class="t b s l" x="749.0" y="422.2">Stage o…</text>
 <text class="t s l" x="749.0" y="436.2">0.00 %</text>
 </g>
-<text class="t b" x="817.7" y="82.0">BOOT.BIN: 87.73 %</text>
+<text class="t b" x="817.7" y="82.0"><title>BOOT.BIN: 955,420 / 1,089,072 bytes perfect</title>BOOT.BIN: 87.73 %</text>
 <g><title>Game (Metrowerks): 947,448 / 991,232 bytes perfect (95.58 %), fuzzy 99.27 %, linked 95.44 %</title>
 <rect class="linked" x="816.7" y="89.0" width="178.3" height="13.4"/>
 <rect class="linked" x="816.7" y="102.4" width="178.3" height="13.4"/>
@@ -188,25 +188,23 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <text class="t b s l" x="820.7" y="103.0">Game (Metrowerks)</text>
 <text class="t s l" x="820.7" y="117.0">95.58 %</text>
 </g>
-<g><title>C library: 0 / 56,452 bytes perfect (0.00 %), fuzzy 0.00 %, linked 0.00 %</title>
-<rect class="todo" x="816.7" y="573.2" width="102.0" height="11.4"/>
-<rect class="todo" x="816.7" y="584.7" width="102.0" height="11.4"/>
-<rect class="todo" x="816.7" y="596.1" width="102.0" height="11.4"/>
-<rect class="todo" x="816.7" y="607.6" width="102.0" height="11.4"/>
-<path class="grid" d="M831.3 573.2v11.4M845.9 573.2v11.4M860.5 573.2v11.4M875.0 573.2v11.4M889.6 573.2v11.4M904.2 573.2v11.4M831.3 584.7v11.4M845.9 584.7v11.4M860.5 584.7v11.4M875.0 584.7v11.4M889.6 584.7v11.4M904.2 584.7v11.4M816.7 584.7h102.0M831.3 596.1v11.4M845.9 596.1v11.4M860.5 596.1v11.4M875.0 596.1v11.4M889.6 596.1v11.4M904.2 596.1v11.4M816.7 596.1h102.0M831.3 607.6v11.4M845.9 607.6v11.4M860.5 607.6v11.4M875.0 607.6v11.4M889.6 607.6v11.4M904.2 607.6v11.4M816.7 607.6h102.0"/>
-<rect class="edge" x="815.7" y="572.2" width="104.0" height="47.8"/>
-<text class="t b s l" x="820.7" y="587.2">C library</text>
-<text class="t s l" x="820.7" y="601.2">0.00 %</text>
+<g><title>Libraries: 7,972 / 85,428 bytes perfect (9.33 %), fuzzy 9.33 %, linked 9.33 %; C library, Graphics library, C++ runtime</title>
+<rect class="linked" x="816.7" y="573.2" width="56.5" height="11.4"/>
+<rect class="todo" x="873.2" y="573.2" width="98.9" height="11.4"/>
+<rect class="todo" x="816.7" y="584.7" width="155.4" height="11.4"/>
+<rect class="todo" x="816.7" y="596.1" width="155.4" height="11.4"/>
+<rect class="todo" x="816.7" y="607.6" width="155.4" height="11.4"/>
+<path class="grid" d="M830.9 573.2v11.4M845.0 573.2v11.4M859.1 573.2v11.4M873.2 573.2v11.4M887.4 573.2v11.4M901.5 573.2v11.4M915.6 573.2v11.4M929.8 573.2v11.4M943.9 573.2v11.4M958.0 573.2v11.4M830.9 584.7v11.4M845.0 584.7v11.4M859.1 584.7v11.4M873.2 584.7v11.4M887.4 584.7v11.4M901.5 584.7v11.4M915.6 584.7v11.4M929.8 584.7v11.4M943.9 584.7v11.4M958.0 584.7v11.4M816.7 584.7h155.4M832.3 596.1v11.4M847.8 596.1v11.4M863.4 596.1v11.4M878.9 596.1v11.4M894.4 596.1v11.4M910.0 596.1v11.4M925.5 596.1v11.4M941.1 596.1v11.4M956.6 596.1v11.4M816.7 596.1h155.4M832.3 607.6v11.4M847.8 607.6v11.4M863.4 607.6v11.4M878.9 607.6v11.4M894.4 607.6v11.4M910.0 607.6v11.4M925.5 607.6v11.4M941.1 607.6v11.4M956.6 607.6v11.4M816.7 607.6h155.4"/>
+<rect class="edge" x="815.7" y="572.2" width="157.4" height="47.8"/>
+<text class="t b s l" x="820.7" y="587.2">Libraries</text>
+<text class="t s l" x="820.7" y="601.2">9.33 %</text>
 </g>
-<g><title>Other (4): 7,972 / 41,388 bytes perfect (19.26 %), fuzzy 19.26 %, linked 19.26 %; Graphics library, VFPU code (unidentified), C++ runtime, Start-up</title>
-<rect class="linked" x="920.7" y="573.2" width="59.4" height="11.4"/>
-<rect class="todo" x="980.1" y="573.2" width="14.9" height="11.4"/>
-<rect class="todo" x="920.7" y="584.7" width="74.3" height="11.4"/>
-<rect class="todo" x="920.7" y="596.1" width="74.3" height="11.4"/>
-<rect class="todo" x="920.7" y="607.6" width="74.3" height="11.4"/>
-<path class="grid" d="M935.6 573.2v11.4M950.4 573.2v11.4M965.3 573.2v11.4M980.1 573.2v11.4M935.6 584.7v11.4M950.4 584.7v11.4M965.3 584.7v11.4M980.1 584.7v11.4M920.7 584.7h74.3M935.6 596.1v11.4M950.4 596.1v11.4M965.3 596.1v11.4M980.1 596.1v11.4M920.7 596.1h74.3M935.6 607.6v11.4M950.4 607.6v11.4M965.3 607.6v11.4M980.1 607.6v11.4M920.7 607.6h74.3"/>
-<rect class="edge" x="919.7" y="572.2" width="76.3" height="47.8"/>
-<text class="t b s l" x="924.7" y="587.2">Other (4)</text>
-<text class="t s l" x="924.7" y="601.2">19.26 %</text>
+<g><title>Other (2): 0 / 12,412 bytes perfect (0.00 %), fuzzy 0.00 %, linked 0.00 %; VFPU code (unidentified), Start-up</title>
+<rect class="todo" x="974.1" y="573.2" width="20.9" height="11.4"/>
+<rect class="todo" x="974.1" y="584.7" width="20.9" height="11.4"/>
+<rect class="todo" x="974.1" y="596.1" width="20.9" height="11.4"/>
+<rect class="todo" x="974.1" y="607.6" width="20.9" height="11.4"/>
+<path class="grid" d="M984.6 573.2v11.4M984.6 584.7v11.4M974.1 584.7h20.9M974.1 596.1h20.9M974.1 607.6h20.9"/>
+<rect class="edge" x="973.1" y="572.2" width="22.9" height="47.8"/>
 </g>
 </svg>
