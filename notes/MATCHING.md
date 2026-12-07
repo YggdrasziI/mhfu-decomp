@@ -4637,6 +4637,32 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 26 (2026-12-07, 0x09AAD498-0x09AAFA10: 20 of 20, no
+  jump table; func_09AAD4A8_game_task, func_09AAD598_game_task,
+  func_09AAEC60_game_task and func_09AAEDB8_game_task own pointers to
+  virtual members at 0x09BB7B60, 0x09BB7B70, 0x09BB82B0-0x09BB82CC and
+  0x09BB82D0, each 8-aligned, the zero word after each kept as data).
+  A pointer to member copied from named data (`D_09BB7E18_game_task`)
+  through `__ptmf_test` keeps the original names; one built with `PMF pm =
+  &C::v7` is a constant the unit owns (func_09AAE118_game_task against
+  its twin func_09AAD598_game_task). A 12-byte copy whose loads and
+  stores interleave: copy it as a PMF, `*(PMF *)dst = *(PMF *)&tmp`
+  (func_09AAE098_game_task). A stack local placed below the inline
+  temporaries in the original: move it and its code into a `static
+  inline` called at the end; temporaries are allocated in expansion
+  order (func_09AAE118_game_task, func_09AAD598_game_task). Timer window
+  test with float registers swapped: an inline taking the values as
+  float parameters; a constant off by one ulp: the folded expression
+  `6.2831855f * (1.0f / 360.0f)` (func_09AAE118_game_task). `sltu; xori
+  1; andi 0xFF; bnez`: `if ((bool)!(bool)(x & 2) == false)`
+  (func_09AAEC60_game_task). Compare operands swapped on a table element
+  in a speed loop: read it into an `s16` local first
+  (func_09AAEDB8_game_task). The byte argument read through the saved
+  copy of `a0`: callee parameter `u8` (func_09AAEBA0_game_task). Two
+  `addu` from one global in a different order in twin blocks: locals
+  assigned in the original order in the block that differs; a callee
+  prototype with the float last changes the argument set-up order
+  (func_09AAF490_game_task).
 - game_task batch 25 (2026-12-07, 0x09AAC998-0x09AAD498: 20 of 20, no
   jump table). `xor; sltiu 1; bne` against a register holding 1 (C
   folds `(a == b) != 1` to `bne a, b`): a C++ `static inline bool`
