@@ -4637,6 +4637,23 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 29 (2026-12-07, 0x09AB3500-0x09AB42E8: 20 of 20, no
+  owned data). func_09AB3FE8_game_task is the BOOT.BIN function
+  func_088DC40C (src/unit_088DC40C.cpp) with only the helper names
+  changed: grep src/ for a matched copy by callees and stride before
+  writing. Two loop set-up moves in swapped order: both inits in the
+  `for` header, counter first (func_09AB3AC8_game_task,
+  func_09AB3B08_game_task). Repeated clear loops with swapped registers
+  after the first: one `static inline` clear helper per array
+  (func_09AB35F0_game_task). A stepped pointer that folds the field
+  offset (`addiu a2, a0, K`): index an array member of a typed struct
+  (func_09AB3840_game_task). A loop entered with no branch to the test:
+  `do {} while`; a `beql` to the step with `i++` in its slot: one `if (e
+  != 0 && flag)` (func_09AB38F0_game_task). Two byte stack locals at
+  swapped addresses: swap their declarations
+  (func_09AB3540_game_task). A max-search loop stepping the pointer after
+  the guard: `i = 1; if (i < n) { e++; do { ... } while (i < n); }`; `n
+  > 1` gives `slti v0`, `n >= 2` `slti at` (func_09AB3CB0_game_task).
 - game_task batch 28 (2026-12-07, 0x09AB1078-0x09AB3500: 20 of 20;
   func_09AB15D8_game_task owns the 90-word jump table at 0x09C0CCF8,
   checked word by word, and func_09AB1220_game_task the pointer to a
