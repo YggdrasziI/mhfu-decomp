@@ -4637,6 +4637,28 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 49 (2026-12-07, 0x09AD4F28-0x09AD7658: 20 of 21, no
+  data). func_09AD52C8_game_task (0x928) stays at 99.91 % (float register
+  colouring in nine lines after a `vtfm3`). A chain of `beql`/`beq` ending
+  in `bnel K` to the epilogue: one negated guard, `if (k != a && k != b
+  ...) return;`; a `switch` gives `beq; nop; b` (func_09AD62C8_game_task);
+  a reversed compare chain from a `switch`: an `if (k == a || k == b ...)`
+  chain (func_09AD7188_game_task). A switch compiled as `beql` compares
+  with a dead copy of the slot load before each case: end every case with
+  `return;`, `case 0: return;` included (func_09AD6248_game_task). A
+  pointer loop with the first load in a `bnezl` slot: `i = 0; do { ...;
+  i++; base += 4; } while (i < 32);` (func_09AD61D8_game_task). Float to
+  `u16` with `andi 0xFFFF` at both sites: `(u16)f` returned by a
+  `static inline u16` helper; `slt` and `bnezl` then `addiu 1`:
+  `if (sum >= K) return 1; return 0;` (func_09AD6A40_game_task). Swapped
+  VFPU base registers in a helper: try every parameter order of the helper
+  (func_09AD6E28_game_task, func_09AD7188_game_task). Rotated registers in
+  a large branch-free block: a declaration-order hill-climb, then the
+  expression forms (func_09AD5BF0_game_task). Only stack offsets wrong:
+  reverse the locals' declaration order (func_09AD6940_game_task). A
+  neighbour's `(s32)(x != 0) != 0` wrapper adds an `sltu` the original
+  lacks: drop it when the original has `lbu; beqz`
+  (func_09AD50E8_game_task).
 - game_task batch 48 (2026-12-07, 0x09AD3538-0x09AD4F28: 20 of 21, no
   data). func_09AD35A8_game_task stays at 99.26 % (register allocation
   in the inlined conv_id search loop, the family of
