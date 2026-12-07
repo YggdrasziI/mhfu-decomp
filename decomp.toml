@@ -157,6 +157,41 @@ ULES01213 = 4695852
 
 # Overlay rows of the card, one per group; totals as apart_total (text size less the
 # 0x40-byte header, tools/overlays.py --list), summing to it
+# Code of each task, sub and em overlay for the map, built or not (text size less the
+# 0x40-byte header, tools/overlays.py --list; the same rule as the group totals)
+[progress.module_totals.ULES01213]
+demo_task = 10468
+edit_task = 31076
+movie_task = 960
+install_task = 12228
+arcade_task = 61652
+show_select_task = 0
+lobby_task = 665664
+download_task = 233544
+gallery_task = 7380
+game_task = 1408660
+option_task = 6480
+cont_task = 2012
+demo_sub = 7568
+game_sub = 745600
+em01 = 100540
+em02 = 60072
+em07 = 42656
+em14 = 63776
+em15 = 65696
+em17 = 73764
+em20 = 90548
+em21 = 67584
+em33 = 27784
+em40 = 91644
+em54 = 108844
+em55 = 58708
+em58 = 53824
+em59 = 51408
+em75 = 227368
+em82 = 91668
+em83 = 77636
+
 [[progress.apart_groups]]
 label = "Task overlays (12)"
 modules = '\w+_task'
@@ -176,6 +211,8 @@ total = { ULES01213 = 1353520 }
 label = "Stage overlays (267)"
 modules = 'stage\d+'
 total = { ULES01213 = 149040 }
+# too many small overlays to name: one tile on the map
+map_tiles = "group"
 
 [traces]
 allow = ["decompile this for me"]
