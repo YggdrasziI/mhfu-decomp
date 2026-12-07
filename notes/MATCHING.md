@@ -4637,6 +4637,28 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 37 (2026-12-07, 0x09AC1478-0x09AC2EA8: 20 of 20;
+  func_09AC2B80_game_task owns its initialised local `s32[3]` at
+  0x09BCF170, func_09AC2880_game_task the jump table 0x09C0CFE0 (7 words,
+  checked word by word)). Slot pickers (func_09AC1578_game_task,
+  func_09AC2310_game_task, which stalled at 99.70 % with the code in a
+  `static inline` helper: inline it, then search the six declaration
+  orders): in speed mode, collect with `buf[n] = i;
+  n++;` (not `*q++ = i`), `i = 0; n = 0;` before `for (; i < N; i++)` in
+  the original's order, one counter `i` for every loop. A `u8` flag
+  that gets its own `li 1` apart from a case compare: `u8`, not `s32`
+  (func_09AC2D40_game_task); its loop guarded once and tested at the
+  bottom: `if (flag) do { } while (flag);`. A case whose first load sits
+  in the `beqzl` slot that reaches it: `case 0: { u8 m = *p++; ... }`
+  (func_09AC2A78_game_task). An inverted test in a loop body (`bnezl`
+  for `beql` + `b` to the step): one-case `switch (c) { case 0: ...;
+  break; }` (func_09AC2020_game_task). A switch default rebuilding a
+  constant with `li`: a dummy `case 0:` in the default group
+  (func_09AC2880_game_task). An extra `andi 0xFF` after a call tested
+  against zero: the callee returns `s32` (func_09C400D0, game_sub)
+  (func_09AC2078_game_task). Double `seb` on a count and a call result:
+  `s8` locals, `s32` counter (func_09AC1BC0_game_task). `(s32)((x & 2)
+  != 0) != 1` keeps `sltu` and the shared 1 (func_09AC2740_game_task).
 - game_task batch 36 (2026-12-07, 0x09ABFFB0-0x09AC1478: 21 of 21, no
   jump table). Again script commands of one template (start from
   unit_09ABA240.c, unit_09AB7520.c, unit_09ABCB40.c or unit_09ABC500.c).
