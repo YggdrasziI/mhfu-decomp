@@ -4637,6 +4637,32 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 44 (2026-12-07, 0x09ACC070-0x09ACD390: 21 of 21, plus
+  func_09AC9BB8_game_task of batch 43; no data). An extra `seh` on an
+  `s32` parameter before an `addu` into an `s16` field: write
+  `*(s16 *)p = *(s16 *)p + n;`, not `+=`, and keep the parameter `s32`
+  (func_09ACC070_game_task, func_09ACC0F8_game_task,
+  func_09ACC180_game_task, func_09ACC230_game_task,
+  func_09ACC2B8_game_task). A `bgtzl` where the original has `blez` to the
+  epilogue: one positive guard around the body, not an early return
+  (func_09ACC230_game_task). `slt` or `bne` operands swapped: the computed
+  expression on the left, or the local first against a loaded byte
+  (func_09ACCFA0_game_task, func_09ACD2B0_game_task). A counter and a
+  walking pointer set in the wrong order: `i = 0; p = self; do { ...; i++;
+  p += 4; } while (i < 4);` (func_09ACCA18_game_task). A byte field read
+  often that gets its own saved register: typed struct members instead of
+  raw-offset casts (func_09ACC3A0_game_task). Parameters masked with
+  `andi 0xFF` at each use: declare them `s32` and cast at each use; two
+  saved registers swapped beyond any declaration order: swap the
+  assignment order (func_09ACCFF8_game_task). Saved registers in reverse
+  order with a `seb` re-extension before calls: keep an `s8` call result
+  in an `s32` local holding `(s8)f()`; VFPU address registers swapped:
+  change the order of the inline helper's parameters
+  (func_09ACCAF8_game_task). In func_09AC9BB8_game_task (0x1824 bytes),
+  inline temporaries of two parts in the wrong stack order: wrap one call
+  in a one-level `static inline` helper; an element address computed
+  before a `c.eq.s` guard: read the element into a local once and test it
+  in both guards.
 - game_task batch 43 (2026-12-07, 0x09AC9640-0x09ACC070: 20 of 21, no
   data; func_09AC9BB8_game_task, 0x1828 bytes, still in assembly). A
   shared return of an accumulator (`beqzl`/`bnel` with `addu v0, sN` in
