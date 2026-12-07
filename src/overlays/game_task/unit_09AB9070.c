@@ -2,10 +2,6 @@
  *
  * Bounds (hypothesis): one function, func_09AB9070_game_task, with its three
  * jump tables (jtbl_09C0CE60/90/A8_game_task in .data).
- * NonMatching (98.15 %): in case 6 of the outer switch the original
- * schedules the x/z angle conversion before the load of 0x1F4 and the y
- * angle; ours does it after, and the two stack vectors are stored in
- * another order.
  */
 
 /* func_09AB9070_game_task (game_task.ovl, ULES01213)
@@ -215,11 +211,15 @@ static inline void mtx_rot(Mtx *m, Vec *a) {
     mtx_euler(m, a->x, a->y, a->z);
 }
 
+static inline f32 a2r(u16 a) {
+    return 9.58738e-5f * (f32)(s32)a;
+}
+
 static inline void ang_to_vec(Vec *dst, IVec *src) {
+    dst->x = a2r(src->x);
+    dst->y = a2r(src->y);
+    dst->z = a2r(src->z);
     dst->w = 0.0f;
-    dst->y = 9.58738e-5f * (f32)(s32)(u16)src->y;
-    dst->z = 9.58738e-5f * (f32)(s32)(u16)src->z;
-    dst->x = 9.58738e-5f * (f32)(s32)(u16)src->x;
 }
 
 extern char D_09BB8B08_game_task[];

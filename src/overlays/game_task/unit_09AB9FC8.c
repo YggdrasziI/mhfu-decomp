@@ -1,0 +1,63 @@
+/* unit_09AB9FC8: 0x09AB9FC8-0x09ABA118, overlay game_task.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09AB9FC8_game_task.
+ */
+
+/* func_09AB9FC8_game_task (game_task.ovl, ULES01213) */
+#pragma optimize_for_size off
+typedef int s32;
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef float f32;
+
+extern char *D_08A631A0;
+extern char *D_09C121B0_game_task;
+extern s32 D_09A4F0C4;
+extern char *func_088DCEBC(s32, s32);
+
+static inline char *get_entry(char *base, s32 i) {
+    if (i < 0 || i >= 20) {
+        return 0;
+    }
+    return ((char **)(base + 0x1220))[i];
+}
+
+s32 func_09AB9FC8_game_task(char *self, u8 id, f32 *out, s32 flag) {
+    char *e;
+
+    if ((signed char)flag == 0 && *(u16 *)(self + 0x50A) == 13) {
+        if (id == 0xFF) {
+            return 0;
+        }
+        e = get_entry(D_09C121B0_game_task, id);
+        if (e == 0) {
+            return 0;
+        }
+        out[0] = *(f32 *)(e + 0x200);
+        out[1] = *(f32 *)(e + 0x204);
+        out[2] = *(f32 *)(e + 0x208);
+    } else if ((s32)((*(unsigned int *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 1) {
+        if (id == 0xFF) {
+            return 0;
+        }
+        e = func_088DCEBC(D_09A4F0C4, id);
+        if (e == 0) {
+            return 0;
+        }
+        out[0] = *(f32 *)(e + 0x200);
+        out[1] = *(f32 *)(e + 0x204);
+        out[2] = *(f32 *)(e + 0x208);
+    } else {
+        if (id == 0xFF) {
+            return 0;
+        }
+        e = func_088DCEBC(D_09A4F0C4, id);
+        if (e == 0) {
+            return 0;
+        }
+        out[0] = *(f32 *)(e + 0x200);
+        out[1] = *(f32 *)(e + 0x204);
+        out[2] = *(f32 *)(e + 0x208);
+    }
+    return 1;
+}

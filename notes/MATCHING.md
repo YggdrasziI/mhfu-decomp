@@ -4637,6 +4637,28 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 32 (2026-12-07, 0x09AB9E00-0x09ABB228: 18 of 19, plus
+  the retry of func_09AB9070_game_task; owned data: the jump tables
+  0x09C0CE60-0x09C0CF60). func_09AB9E00_game_task,
+  func_09AB9EB0_game_task, func_09AB9F60_game_task and
+  func_09AB9F78_game_task are game_sub's func_09C41BB0_game_sub,
+  func_09C41C60_game_sub, func_09C37700_game_sub and
+  func_09C41D28_game_sub (grep a float constant's hex value to find such
+  copies). func_09AB9070_game_task (98.15 % in batch 31): the x/z angle
+  conversion scheduled after the y angle; converting each component
+  through `static inline f32 a2r(u16 a)` instead of a cast in the
+  assignment fixed it. A halfword store of -1 reusing the register of
+  earlier `sb -1` stores where the original loads `ori 0xFFFF`: write
+  `*(u16 *)p = 0xFFFF` (func_09ABAAC0_game_task). Loop counters and
+  pointer steps in rotated registers over several short loops: one counter
+  variable for every loop (func_09ABA3B0_game_task). A two-level table
+  load with swapped `addu` operands: array indexing,
+  `((T **)base)[i + 15][j]` (func_09ABAA38_game_task,
+  func_09AB9FC8_game_task). `!(x < 0.0f)` gives `c.lt.s`; `x >= 0.0f`
+  gives the original's `c.nge.s` + `bc1fl` (func_09ABA7F8_game_task).
+  func_09ABAA90_game_task (91.67 %, NonMatching): a `b` to the next
+  `jr ra` with the last load in its slot; probes show mwccpsp emits that
+  shape only with three live return paths.
 - game_task batch 31 (2026-12-07, 0x09AB4B10-0x09AB9E00: 19 of 20, no
   owned data). func_09AB4B18_game_task is game_sub's
   func_09C1AC68_game_sub and func_09AB9D50_game_task its
