@@ -9,13 +9,13 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 </style>
 <rect class="bg" x="0" y="0" width="1000" height="962" rx="6"/>
 <text class="t b h" x="12" y="26">Monster Hunter Freedom Unite (ULES01213)</text>
-<text class="m" x="988" y="26" text-anchor="end">commit 3fc320f</text>
+<text class="m" x="988" y="26" text-anchor="end">commit 608a191</text>
 <text class="t b" x="12" y="60">Code</text>
 <rect class="todo" x="150" y="48" width="440" height="14" rx="3"/>
-<rect class="fuzzy" x="150" y="48" width="164.5" height="14" rx="2"/>
-<rect class="perfect" x="150" y="48" width="161.0" height="14" rx="2"/>
-<rect class="linked" x="150" y="48" width="160.9" height="14" rx="2"/>
-<text class="t" x="988" y="60" text-anchor="end"><tspan class="b">36.59 %</tspan> (2,116,828 / 5,784,924 bytes)</text>
+<rect class="fuzzy" x="150" y="48" width="164.9" height="14" rx="2"/>
+<rect class="perfect" x="150" y="48" width="161.4" height="14" rx="2"/>
+<rect class="linked" x="150" y="48" width="161.3" height="14" rx="2"/>
+<text class="t" x="988" y="60" text-anchor="end"><tspan class="b">36.68 %</tspan> (2,122,112 / 5,784,924 bytes)</text>
 <text class="t b" x="12" y="86">Data (BOOT.BIN)</text>
 <rect class="todo" x="150" y="74" width="440" height="14" rx="3"/>
 <rect class="fuzzy" x="150" y="74" width="3.8" height="14" rx="2"/>
@@ -76,17 +76,17 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <rect class="edge" x="333.3" y="412.0" width="160.7" height="28.0"/>
 <text class="t b s l" x="338.3" y="428.0">VFPU code (unidentified)</text>
 </g>
-<text class="t b" x="508.0" y="144">Task overlays (12): 16.93 % (413,204 / 2,440,124 bytes)</text>
-<g><title>game_task: 388,476 / 1,408,660 bytes perfect (27.58 %), fuzzy 27.94 %, linked 27.58 %</title>
+<text class="t b" x="508.0" y="144">Task overlays (12): 17.15 % (418,488 / 2,440,124 bytes)</text>
+<g><title>game_task: 393,760 / 1,408,660 bytes perfect (27.95 %), fuzzy 28.31 %, linked 27.95 %</title>
 <rect class="linked" x="507.0" y="153.0" width="292.2" height="10.3"/>
 <rect class="linked" x="507.0" y="163.3" width="292.2" height="10.3"/>
 <rect class="linked" x="507.0" y="173.6" width="292.2" height="10.3"/>
 <rect class="linked" x="507.0" y="184.0" width="292.2" height="10.3"/>
 <rect class="linked" x="507.0" y="194.3" width="292.2" height="10.3"/>
 <rect class="linked" x="507.0" y="204.6" width="292.2" height="10.3"/>
-<rect class="linked" x="507.0" y="214.9" width="229.6" height="10.3"/>
-<rect class="fuzzy" x="736.6" y="214.9" width="20.9" height="10.3"/>
-<rect class="todo" x="757.5" y="214.9" width="41.7" height="10.3"/>
+<rect class="linked" x="507.0" y="214.9" width="250.5" height="10.3"/>
+<rect class="fuzzy" x="757.5" y="214.9" width="31.3" height="10.3"/>
+<rect class="todo" x="788.8" y="214.9" width="10.4" height="10.3"/>
 <rect class="todo" x="507.0" y="225.2" width="292.2" height="10.3"/>
 <rect class="todo" x="507.0" y="235.6" width="292.2" height="10.3"/>
 <rect class="todo" x="507.0" y="245.9" width="292.2" height="10.3"/>
