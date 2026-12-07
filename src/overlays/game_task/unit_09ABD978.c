@@ -1,0 +1,18 @@
+/* unit_09ABD978: 0x09ABD978-0x09ABD9A8, overlay game_task.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09ABD978_game_task.
+ */
+
+/* func_09ABD978_game_task (game_task.ovl, ULES01213) */
+typedef int s32;
+typedef unsigned char u8;
+
+s32 func_09ABD978_game_task(char *p, u8 i)
+{
+    s32 *t = *(s32 **)(*(char **)(p + 0x4C8) + 0x14);
+
+    if (t == 0) {
+        return 0;
+    }
+    return t[i];
+}

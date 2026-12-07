@@ -1,0 +1,86 @@
+/* unit_09ABE5C8: 0x09ABE5C8-0x09ABE788, overlay game_task.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09ABE5C8_game_task.
+ * Picks the entry list of the group keyed by byte 0x5F3 (or the -1
+ * terminator) in the area table, then returns the data of the first entry
+ * whose mapped id equals the mapped id argument (or of the -1 terminator).
+ * Names and structures are hypotheses read from the code.
+ */
+
+#pragma optimize_for_size off
+typedef int s32;
+typedef short s16;
+typedef unsigned short u16;
+typedef unsigned char u8;
+
+typedef struct Entry {
+    s16 id;
+    s16 pad;
+    void *data;
+} Entry;
+
+typedef struct Group {
+    s32 key;
+    Entry *entries;
+} Group;
+
+extern char *D_089CC438;
+extern u16 D_09CE5008[];
+extern u16 D_09CE5220[];
+extern char D_09BB8B0C_game_task[];
+
+static inline u8 is_plain(u16 id) {
+    if (id == 0xFFFF) {
+        return 1;
+    }
+    return D_09CE5008[id] == 0;
+}
+
+static inline u16 map_id(u16 id) {
+    u16 v;
+
+    if (id == 0xFFFF) {
+        return id;
+    }
+    v = D_09CE5220[id];
+    return (v != 0xFFFF) ? v : id;
+}
+
+static inline u16 base_id(u16 id) {
+    if (is_plain(id) == 1) {
+        return id;
+    }
+    return map_id(id);
+}
+
+static inline u16 cur_id(u16 id) {
+    if (id == 0xFFFF) {
+        return id;
+    }
+    return base_id(id);
+}
+
+void *func_09ABE5C8_game_task(char *self, u16 id) {
+    Group **tbl;
+    Group *g;
+    Entry *e;
+    s32 i;
+
+    tbl = *(Group ***)(D_09BB8B0C_game_task + *(u8 *)(self + 0x1E8) * 0x1D0);
+    if (tbl == 0) {
+        return 0;
+    }
+    g = tbl[*(u8 *)(D_089CC438 + 0x6AF10)];
+    for (;;) {
+        if (g->key == -1 || g->key == *(u8 *)(self + 0x5F3)) {
+            e = g->entries;
+            for (i = 0; i < 0x10B; i++, e++) {
+                if (e->id == -1 || cur_id(e->id) == cur_id(id)) {
+                    return e->data;
+                }
+            }
+            return 0;
+        }
+        g++;
+    }
+}

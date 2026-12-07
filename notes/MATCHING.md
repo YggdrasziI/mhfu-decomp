@@ -4637,6 +4637,27 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 34 (2026-12-07, 0x09ABD008-0x09ABE788: 18 of 19, owns
+  the jump table 0x09C0CF90-0x09C0CFB8 of func_09ABD218_game_task, a copy
+  of func_09ABC758_game_task's form). func_09ABDA28_game_task,
+  func_09ABDA58_game_task, func_09ABDA88_game_task, func_09ABD978_game_task
+  and func_09ABD690_game_task are one getter with only the field offset
+  changed. A search loop that `bnel`s back with the step in its slot,
+  where every loop form gave `beq exit; nop; b top`: nest the code after
+  the loop inside its exit branch (`for (;;) { if (k->key == -1 || k->key
+  == x) { ... return 0; } k++; }`; func_09ABE400_game_task,
+  func_09ABE5C8_game_task). Two returns of one value sharing a `beql` to
+  the epilogue: `goto found;` into the second `if` (func_09ABE400_game_task).
+  A masked byte test with the raw byte added: `u16 c`, `(u8)c == 0`, `(c
+  & 0xFF) == 0xFF`, `sum += c` (func_09ABD9A8_game_task). An early `beql`
+  on the equal case: `if (x != -1) return p + 4;`, the inner test kept as
+  a plain `if` (func_09ABD6C0_game_task). func_09ABBC90_game_task (batch
+  33) rose to 99.58 % on retry: a loop-invariant global read inside the
+  innermost inline instead of passed down, `recs[(s32)o->b568]` for the
+  `andi 0xFF` recompute after a loop, a one-line accessor inline for a
+  reloaded byte field. func_09ABDAD8_game_task (91.10 %, NonMatching):
+  the original spills `self` and keeps the u16 id in s1; ours does the
+  reverse.
 - game_task batch 33 (2026-12-07, 0x09ABB228-0x09ABD008: 19 of 20, owns
   the jump table 0x09C0CF60-0x09C0CF8C of func_09ABC758_game_task, a C++
   unit for its virtual calls). Most functions are script commands of one

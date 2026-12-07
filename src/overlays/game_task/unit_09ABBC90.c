@@ -1,9 +1,9 @@
 /* unit_09ABBC90: 0x09ABBC90-0x09ABC3D0, overlay game_task.ovl (ULES01213)
  *
  * Bounds (hypothesis): one function, func_09ABBC90_game_task.
- * NonMatching (98.09 %): register allocation only (the raw and masked id
- * swapped in the prologue, the id search loop temporaries one register off,
- * a record address recomputed in the original).
+ * NonMatching (99.58 %): register allocation only (the id and its copy in
+ * swapped saved registers, the +0x284 address hoisted in the id search
+ * loop, the operands of one beq reversed, the nearest index in t6).
  */
 
 /* func_09ABBC90_game_task (game_task.ovl, ULES01213)
@@ -13,8 +13,10 @@
  * the nearest or first visible item of that record, stores the target state
  * at 0x504-0x50E and returns func_09AC32C8_game_task. VFPU code in asm
  * blocks. Names and structures are hypotheses read from the code.
- * NonMatching: register allocation differs in the id copies and the id
- * search loop.
+ * NonMatching: register allocation differs in the id copies (s2/s5
+ * swapped), the hoisted world pointer of the id search loop (the address
+ * +0x284 is hoisted too), one beq operand order and the register of the
+ * nearest-item index.
  */
 
 #pragma opt_rebuildconditionals off
@@ -180,6 +182,32 @@ static inline u16 conv_id(u16 id) {
     return base_id(g, id);
 }
 
+static inline s32 cur_flag2(void) {
+    if (D_09CE4808[*(s32 *)(D_09A4F060 + 0x284)] == 0xFFFF) {
+        return 0;
+    }
+    return 1;
+}
+
+static inline u16 base_id2(u16 id) {
+    s32 f = cur_flag2();
+    if (f == D_09CE5008[id]) {
+        return id;
+    }
+    return map_id(id);
+}
+
+static inline u16 conv_id2(u16 id) {
+    if (id == 0xFFFF) {
+        return id;
+    }
+    return base_id2(id);
+}
+
+static inline u8 get_b568(Obj *o) {
+    return o->b568;
+}
+
 char *func_09ABBC90_game_task(Obj *o, u8 *cmd) {
     char *tbl;
     u16 id;
@@ -192,6 +220,7 @@ char *func_09ABBC90_game_task(Obj *o, u8 *cmd) {
     f32 d;
     s16 i;
     s32 found;
+    s16 m;
     s16 sel;
     s16 n;
     Vec hit;
@@ -235,7 +264,7 @@ char *func_09ABBC90_game_task(Obj *o, u8 *cmd) {
         i = sel;
     } else {
         for (i = 0; i < hdr->h2; i++, recs++) {
-            if (o->h2E0 == conv_id(recs->h0)) {
+            if (o->h2E0 == conv_id2(recs->h0)) {
                 found = 1;
                 break;
             }
@@ -246,31 +275,32 @@ char *func_09ABBC90_game_task(Obj *o, u8 *cmd) {
     }
     o->b568 = i;
     recs = hdr->recs;
-    items = recs[o->b568].items;
+    items = recs[get_b568(o)].items;
     found = 0;
     if (*(u16 *)(D_089CC438 + 0x6AF0E) != o->h29A) {
-        sel = n = recs[o->b568].h2;
+        m = n = recs[get_b568(o)].h2;
         best = -100.0f;
-        for (i = 0; n = recs[o->b568].h2, i < n; i++, items++) {
+        for (i = 0; n = recs[get_b568(o)].h2, i < n; i++, items++) {
             if (items->h10 != 0) {
                 vec_set(&v, items->x, items->y, items->z, 0.0f);
                 d = vec_dist_xz(&o->pos, &v);
                 if (best < 0.0f) {
                     best = d;
-                    sel = i;
+                    m = i;
                 } else if (d < best) {
                     best = d;
-                    sel = i;
+                    m = i;
                 }
             }
         }
-        items = recs[o->b568].items;
+        sel = m;
+        items = recs[(s32)get_b568(o)].items;
         items += sel;
         if (sel < n) {
             found = 1;
         }
     } else {
-        for (sel = 0; sel < recs[o->b568].h2; sel++, items++) {
+        for (sel = 0; sel < recs[get_b568(o)].h2; sel++, items++) {
             if (items->h10 != 0) {
                 vec_set(&a, o->pos.x, o->pos.y + h, o->pos.z, 0.0f);
                 vec_set(&b, items->x, items->y + h, items->z, 0.0f);
@@ -283,12 +313,12 @@ char *func_09ABBC90_game_task(Obj *o, u8 *cmd) {
     }
     if (found == 0) {
         items--;
-        sel = recs[o->b568].h2 - 1;
+        sel = recs[get_b568(o)].h2 - 1;
     }
 set:
     o->b569 = sel;
     o->h506 = 9;
-    o->h508 = o->b568;
+    o->h508 = get_b568(o);
     o->h504 = o->b569;
     o->h50A = o->h506;
     o->h50C = o->h508;

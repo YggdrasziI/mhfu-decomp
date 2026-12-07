@@ -1,0 +1,91 @@
+/* unit_09ABD380: overlay game_task.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09ABD380_game_task.
+ */
+
+/* func_09ABD380_game_task (game_task.ovl, ULES01213)
+ *
+ * Handles one command of a byte stream for an object: case 0 reads a 16-bit
+ * id and skips the block unless the object's id (0x29A) matches it; returns
+ * the stream position after it. Names are hypotheses read from the code.
+ */
+
+#pragma opt_rebuildconditionals off
+#pragma optimize_for_size off
+typedef int s32;
+typedef unsigned short u16;
+typedef unsigned char u8;
+
+extern char *D_09A4F060;
+extern u16 D_09CE4808[];
+extern u16 D_09CE5008[];
+extern u16 D_09CE5220[];
+extern u8 *func_09AB7628_game_task(char *self, u8 *p, s32 a2, s32 a3);
+extern u8 *func_09AB7758_game_task(char *self, u8 *p);
+extern u8 *func_09AB8938_game_task(char *self, u8 *p, s32 a2);
+
+static inline s32 cur_flag(char *g) {
+    if (D_09CE4808[*(s32 *)(g + 0x284)] == 0xFFFF) {
+        return 0;
+    }
+    return 1;
+}
+
+static inline u16 map_id(u16 id) {
+    s32 v;
+
+    if (id == 0xFFFF) {
+        return id;
+    }
+    v = D_09CE5220[id];
+    return (v != 0xFFFF) ? v : id;
+}
+
+static inline u16 base_id(char *g, u16 id) {
+    s32 f = cur_flag(g);
+    if (f == D_09CE5008[id]) {
+        return id;
+    }
+    return map_id(id);
+}
+
+static inline u16 conv_id(u16 id) {
+    char *g = D_09A4F060;
+
+    if (id == 0xFFFF) {
+        return id;
+    }
+    return base_id(g, id);
+}
+
+u8 *func_09ABD380_game_task(char *self, u8 *p) {
+    u16 id;
+
+    switch (*p++) {
+    case 0:
+        id = (u16)(p[0] << 8) | p[1];
+        p += 2;
+        if (*(u16 *)(self + 0x29A) != conv_id(id)) {
+            for (;;) {
+                if (p[0] == 0xE && p[1] == 1) {
+                    break;
+                }
+                if (p[0] == 0xE && p[1] == 2) {
+                    break;
+                }
+                p = func_09AB7628_game_task(self, p, 0xE, 2);
+            }
+            p = func_09AB7758_game_task(self, p);
+            if (p[0] == 0xE && p[1] == 2) {
+                p = func_09AB7758_game_task(self, p);
+            }
+        }
+        break;
+    case 1:
+        p = func_09AB8938_game_task(self, p, 0xE);
+        break;
+    case 2:
+        break;
+    }
+    return p;
+}
