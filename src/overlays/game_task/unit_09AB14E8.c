@@ -1,0 +1,42 @@
+/* unit_09AB14E8: 0x09AB14E8-0x09AB15D8, overlay game_task.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09AB14E8_game_task.
+ */
+
+/* func_09AB14E8_game_task (game_task.ovl, ULES01213) */
+typedef int s32;
+typedef unsigned char u8;
+
+typedef struct {
+    u8 pad0 : 2;
+    u8 f2 : 1;
+    u8 pad1 : 5;
+} Flags;
+
+extern char *D_08A62C7C;
+extern char D_09BB89B0_game_task[];
+
+extern int func_0886A73C(char *o);
+
+s32 func_09AB14E8_game_task(char *self, char *e) {
+    s32 i;
+    char *p;
+
+    i = 0;
+    p = self;
+    do {
+        if (*(char **)(p + 0x1220) == 0) {
+            if ((i < func_0886A73C(D_08A62C7C) &&
+                 ((Flags *)(D_09BB89B0_game_task + *(u8 *)(e + 0x1E8) * 0x1D0 + 0x5C))->f2) ||
+                i >= func_0886A73C(D_08A62C7C)) {
+                *(char **)((char *)(i * 4) + (s32)self + 0x1220) = e;
+                *(u8 *)(e + 0x1E4) = i;
+                (*(s32 *)(self + 0x1270))++;
+                return i;
+            }
+        }
+        i++;
+        p += 4;
+    } while (i < 20);
+    return -1;
+}

@@ -4637,6 +4637,28 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 28 (2026-12-07, 0x09AB1078-0x09AB3500: 20 of 20;
+  func_09AB15D8_game_task owns the 90-word jump table at 0x09C0CCF8,
+  checked word by word, and func_09AB1220_game_task the pointer to a
+  virtual member at 0x09BB8810). A factory switch whose 35 case bodies
+  differ only in size and vtable: the game_sub `mem != 0 ? make() : 0`
+  inline helper, bodies in the original block order with their labels
+  grouped (func_09AB15D8_game_task). A field reached through raw offset
+  casts kept in an extra saved register (`addiu s0, s1, K`): make it a
+  struct member (func_09AB2A90_game_task, func_09AB12D8_game_task for a
+  pointer to member at +0x1214). A switch default `ori 0xFFFF; andi
+  0xFFFF`: a `u16` local assigned in each case, returned once
+  (func_09AB31C8_game_task). An early exit with `lw ra` in the delay slot
+  and no `addu v0, zero, zero`: return the null pointer variable itself
+  (func_09AB2958_game_task, func_09AB2B40_game_task). The parameter order
+  of an inline helper sets its argument registers
+  (func_09AB2FF0_game_task, func_09AB2E68_game_task). `bnel` operands
+  swapped on an array element: a pointer local to the element
+  (func_09AB3460_game_task). The order of constant stores to a stack
+  struct sets which register each constant gets (func_09AB2DD8_game_task).
+  A stepped base that is a copy of `a0` with the loads at the field offset:
+  step `p = arg0; p += 4` and read `*(char **)(p + K)`
+  (func_09AB1398_game_task).
 - game_task batch 27 (2026-12-07, 0x09AAFA10-0x09AB1078: 20 of 20, no
   jump table; func_09AB0108_game_task owns the pointer to a virtual member
   at 0x09BB8688). A VFPU quad copy (`lv.q`/`sv.q`) needs the `asm` helper,

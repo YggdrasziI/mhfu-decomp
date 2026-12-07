@@ -1,0 +1,99 @@
+/* func_09AB2FF0_game_task: releases the 20 objects at +0x1220: drops the
+ * reference of their slot, runs func_088688C8, takes each one out of its
+ * list of D_08A62C5C, destroys and frees it; then clears +0x1270 and calls
+ * func_08812264 for 0x25-0x28.
+ */
+
+typedef unsigned char u8;
+typedef int s32;
+
+struct Obj {
+    virtual void vfunc_08(s32);
+};
+
+#define NEXT(o) (*(Obj **)((char *) (o) + 0x1C4))
+#define PREV(o) (*(Obj **)((char *) (o) + 0x1C8))
+#define LIST(o) (*(s32 *)((char *) (o) + 0x1C0))
+#define HEAD(g, k) ((g)->head[k])
+#define TAIL(g, k) ((g)->tail[k])
+#define COUNT(g) ((g)->count)
+
+struct Heap {
+    char pad0[0x80000];
+    char alloc[0x28];
+    Obj *head[15];
+    Obj *tail[15];
+    s32 count;
+};
+
+extern "C" {
+
+extern char *D_09A4F0D0;
+extern char *D_09D19760;
+extern Heap *D_08A62C5C;
+extern char *D_089CBBE0;
+
+extern s32 func_088DE060(char *, u8);
+extern void func_09C33EE0(char *, u8);
+extern void func_088688C8(Heap *, Obj *);
+extern int func_08859C40(void *, Obj *);
+extern int func_08812264(char *, s32);
+
+static inline void unlink(Obj *obj, Heap *g) {
+    Obj *next = NEXT(obj);
+    Obj *prev = PREV(obj);
+
+    if (next == 0 && prev == 0) {
+        if (HEAD(g, LIST(obj)) != obj) {
+            return;
+        }
+        HEAD(g, LIST(obj)) = 0;
+    }
+    if (next != 0) {
+        if (prev != 0) {
+            PREV(next) = prev;
+        } else {
+            HEAD(g, LIST(obj)) = next;
+            PREV(next) = 0;
+        }
+    }
+    if (prev != 0) {
+        if (next != 0) {
+            NEXT(prev) = next;
+        } else {
+            NEXT(prev) = 0;
+            TAIL(g, LIST(obj)) = prev;
+        }
+    }
+    COUNT(g)--;
+}
+
+void func_09AB2FF0_game_task(char *arg0) {
+    s32 i;
+    char *p;
+    Obj *obj;
+    Heap *g;
+
+    for (i = 0, p = arg0; i < 20; i++, p += 4) {
+        if (*(Obj **)(p + 0x1220) != 0) {
+            func_09C33EE0(D_09D19760,
+                          func_088DE060(D_09A4F0D0, *(u8 *)((char *) *(Obj **)(p + 0x1220) + 0x1E8)));
+            func_088688C8(D_08A62C5C, *(Obj **)(p + 0x1220));
+            unlink(*(Obj **)(p + 0x1220), D_08A62C5C);
+            obj = *(Obj **)(p + 0x1220);
+            g = D_08A62C5C;
+            if (obj != 0) {
+                obj->vfunc_08(1);
+            }
+            func_08859C40(g->alloc, obj);
+            *(Obj **)(p + 0x1220) = 0;
+        }
+    }
+    *(s32 *)(arg0 + 0x1270) = 0;
+    func_08812264(D_089CBBE0, 0x25);
+    func_08812264(D_089CBBE0, 0x26);
+    func_08812264(D_089CBBE0, 0x27);
+    func_08812264(D_089CBBE0, 0x28);
+}
+
+}
