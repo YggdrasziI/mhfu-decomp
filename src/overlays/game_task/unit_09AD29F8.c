@@ -1,0 +1,49 @@
+/* unit_09AD29F8: 0x09AD29F8-0x09AD2B18, overlay game_task.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09AD29F8_game_task.
+ */
+
+/* func_09AD29F8_game_task (game_task.ovl, ULES01213) */
+typedef int s32;
+typedef short s16;
+typedef unsigned short u16;
+typedef unsigned char u8;
+typedef unsigned int u32;
+
+extern s32 D_09A4F0C4;
+extern char D_09BB8AF6_game_task[];
+extern char *func_088DCEBC(s32, s32);
+
+void func_09AD29F8_game_task(char *self, s32 add, s32 max, u8 arg3) {
+    char *e;
+    s32 *p;
+    s32 v;
+    u32 j;
+    u8 idx = arg3;
+
+    e = func_088DCEBC(D_09A4F0C4, idx);
+    if (e == 0) {
+        return;
+    }
+    if ((s32)((*(s32 *)(e + 4) & 1) != 0) == 0) {
+        return;
+    }
+    if (*(u8 *)(e + 0x298) == 3) {
+        return;
+    }
+    j = idx;
+    p = (s32 *)(self + 0x554) + j;
+    v = *p + add;
+    if (v < max) {
+        *p = v;
+    }
+    if (*p < 9000) {
+        return;
+    }
+    if (*(u16 *)(self + 0x29A) != *(u16 *)(e + 0x29A)) {
+        return;
+    }
+    *(u8 *)(self + 0x503) |= (u8)(1 << idx);
+    ((s16 *)(self + 0x514))[j] =
+        *(s16 *)(D_09BB8AF6_game_task + *(u8 *)(self + 0x1E8) * 0x1D0);
+}

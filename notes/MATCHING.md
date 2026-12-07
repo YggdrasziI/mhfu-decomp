@@ -4637,6 +4637,29 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 47 (2026-12-07, 0x09AD10A0-0x09AD3538: 19 of 21, no
+  data). func_09AD10A0_game_task (0xB18, the twin of
+  func_09AB9070_game_task, three jump tables at 0x09C0D068-0x09C0D0E8)
+  reaches 99.96 % (the table names only, the words equal) only with
+  func_09AC8DC8_game_task static and defined before it in the same file:
+  with an extern callee one `addiu a0, sp, 0x40` comes back after the
+  call; it stays in assembly until the unit bounds are settled.
+  func_09AD24A0_game_task stays at 99.33 % (the hoisted global and the
+  loaded entry in swapped registers). A range test `addiu -K; sltiu`:
+  `(u32)((u16)a - 4) < 2`, or `(u32)(x - 5) <= 2` when the result lands in
+  `at` (func_09AD1E60_game_task, func_09AD3128_game_task). `beq m, 2` then
+  `bnel m, 4`: one `if (m == 2 || m == 4) return;`
+  (func_09AD3128_game_task). Two `if (...) return x;` giving `bnel` and
+  `b`: one `if (A || B) return x;` (func_09AD1D08_game_task). A base
+  register stepped by 2 in the delay slot: a pointer local stepped in the
+  `for` increment (func_09AD2960_game_task). An `addu` with the index
+  first: `((s32 *)(self + K))[j]` (func_09AD29F8_game_task); with a table
+  word, copy the word to a local first and build the pointer as
+  `(char *)(i * 4) + (s32)self + K` (func_09AD2DC0_game_task). A hoisted
+  extra `andi 0xffff` copy of a `u16` parameter: pass it as `(u16)id`
+  (func_09AD1BB8_game_task). `lbu; sll 30; srl 31`: a `u8` bit-field read
+  (func_09AD3238_game_task). `c.ngt.s` and `bc1f`: `if (!(d > lim))`
+  (func_09AD1F78_game_task, func_09AD20E8_game_task).
 - game_task batch 46 (2026-12-07, 0x09ACF5C8-0x09AD10A0: 18 of 21;
   func_09ACFE38_game_task owns its jump table at 0x09C0D048, eight words,
   checked word for word). Left in assembly, all three on the inlined
