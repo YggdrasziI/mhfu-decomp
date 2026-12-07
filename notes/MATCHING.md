@@ -4637,6 +4637,28 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 40 (2026-12-07, 0x09AC47C0-0x09AC5B30: 20 of 20; the
+  jump table of func_09AC49D8_game_task and the pointer to member {0, -1,
+  func_09AC49D8_game_task} of func_09AC4C30_game_task owned by their
+  units). A sorted list ended by -1 (`seb; beq -1; slt; beqz; lb; bne
+  -1`): `s8 c; if (c != -1) do { if (c >= i) break; c = *++list; } while
+  (c != -1);` (func_09AC4D30_game_task). A speed-mode loop unrolled by 8
+  that recomputes `base + i` on each pass (`addu` in the `bnezl` slot):
+  `#pragma opt_strength_reduction off` (func_09AC59A8_game_task). A base
+  offset and a field offset kept as two `addiu`: step the pointers in
+  their own statements, `o += 0x250; node_copy(o, r);`
+  (func_09AC5618_game_task). Per-slot fields whose `sll`/`addu` is
+  recomputed at each access: a struct of member arrays indexed by `i`,
+  not raw offsets (func_09AC5520_game_task). A case whose call then
+  branches to the epilogue shared with `default`: `case 3: f(p);`
+  falling into `default: return;` (func_09AC4850_game_task). A copy
+  helper in `asm` taking `(src, dst)` loads the destination global first
+  (func_09AC58D0_game_task). A sparse `switch` of identical returns: the
+  labels behind one `beql` and the plain `beq` that follow form one group,
+  the others stay single cases (func_09AC5870_game_task,
+  func_09AC5810_game_task). A counter-scaled term set after the loop
+  guard: `i * 200` at each use, no accumulator local
+  (func_09AC5228_game_task).
 - game_task batch 39 (2026-12-07, 0x09AC3428-0x09AC47C0: 20 of 20, no
   data). Two `&&` tests that set one flag, the first `beql` skipping the
   second with the store in its slot: one `if ((A && B) || (A && C)) flag
