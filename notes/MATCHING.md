@@ -4637,6 +4637,34 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 41 (2026-12-07, 0x09AC5B30-0x09AC8690: 21 of 21, no
+  data). Field addresses kept in saved registers (`addiu s0, o, K`, then
+  `0(s0)`): typed struct members, not raw-offset macros; a large offset
+  folded as `lui`/`-K` at its first uses, then `addu` of a saved
+  register: `static inline u16 cur_area(void) { char *p = D; return
+  *(u16 *)(p + K); }` at every site (func_09AC5B30_game_task). A table
+  base kept in a register (`addiu %lo` in a slot, then `lw 4(a1)`): a
+  pointer local `e3 = D_x;` placed between the two element pointer
+  computations (func_09AC6A60_game_task). A plain `bnez` + `nop` on the
+  flag splitting a function, `break` through its own `b`: `if (x == 0)
+  { ...; return; }` then the second branch at the outer level, not
+  `if`/`else` (func_09AC6EF8_game_task). A word copied to the stack and
+  its bits read back: a local `union { u32 w; struct { u32 b0 : 1; ... }
+  b; }` assigned through `.w` (func_09AC7450_game_task). A row address
+  with `addiu K` before `+ i * 0x20`: `(T *)((int)(D + idx * 0x1D0 + K)
+  + i * 0x20)`; short loads above float stores: a C++ struct copy of the
+  first vector, then the other stores alternated
+  (func_09AC73B0_game_task). One body behind a `beql` and a `beq`:
+  stacked labels `case 1: case 2:` (func_09AC7600_game_task). A `bnel` to
+  the shared epilogue at the end of a compare chain: one negated
+  condition, `if (!((x == A || x == B) && (y == D || y == E))) return
+  0;`; a `seb` on an `s8` argument: callee parameter `s16`; offset
+  counters turned into pointer registers: `o->arr[i].f` at each use, no
+  pointer local to an element (func_09AC7908_game_task). A redundant
+  `seb` with index and row registers swapped: narrow inside the first
+  index use, `o->f[k = (s8)k]` (func_09AC8350_game_task). An extra `andi
+  0xFF` before `beqz` on a `u8`: `if (f)`, not `if (f != 0)`
+  (func_09AC84F8_game_task).
 - game_task batch 40 (2026-12-07, 0x09AC47C0-0x09AC5B30: 20 of 20; the
   jump table of func_09AC49D8_game_task and the pointer to member {0, -1,
   func_09AC49D8_game_task} of func_09AC4C30_game_task owned by their
