@@ -1,0 +1,76 @@
+/* unit_09ACFE38: overlay game_task.ovl (ULES01213)
+ * Bounds (hypothesis): one function, func_09ACFE38_game_task.
+ * Owns the jump table jtbl_09C0D048_game_task (8 words).
+ */
+
+typedef unsigned short u16;
+typedef int s32;
+typedef float f32;
+
+typedef struct Vec {
+    f32 x, y, z, w;
+} Vec;
+
+extern char *D_089CBBEC;
+extern char D_09CDEF40[];
+extern f32 D_09BCC5A8_game_task[];
+
+extern s32 func_088290A4(char *arg0, f32 *x, f32 *y, u16 idx);
+extern u16 func_09AC8AF0_game_task(char *self, Vec *a, Vec *b);
+
+void func_09ACFE38_game_task(char *self) {
+    Vec b;
+    Vec a;
+    char *e;
+    f32 x;
+    f32 z;
+    f32 v;
+
+    *(u16 *)(self + 0x53E) = *(u16 *)(self + 0x29A);
+    *(u16 *)(self + 0x29A) = *(u16 *)(self + 0x2E0);
+    func_088290A4(D_089CBBEC, &a.x, &a.z, *(u16 *)(self + 0x53E));
+    func_088290A4(D_089CBBEC, &b.x, &b.z, *(u16 *)(self + 0x29A));
+    e = D_09CDEF40 + *(u16 *)(self + 0x29A) * 32;
+    switch ((u16)((u16)(func_09AC8AF0_game_task(self, &a, &b) + 0x1000) >> 13)) {
+    case 4:
+        x = *(f32 *)(e + 0x10) / 2.0f;
+        z = *(f32 *)(e + 0x14);
+        break;
+    case 5:
+        x = *(f32 *)(e + 0x10);
+        z = *(f32 *)(e + 0x14);
+        break;
+    case 6:
+        x = *(f32 *)(e + 0x10);
+        z = *(f32 *)(e + 0x14) / 2.0f;
+        break;
+    case 7:
+        x = *(f32 *)(e + 0x10);
+        z = 0.0f;
+        break;
+    case 0:
+        x = *(f32 *)(e + 0x10) / 2.0f;
+        z = 0.0f;
+        break;
+    case 1:
+        x = 0.0f;
+        z = x;
+        break;
+    case 2:
+        z = *(f32 *)(e + 0x14) / 2.0f;
+        x = 0.0f;
+        break;
+    case 3:
+        z = *(f32 *)(e + 0x14);
+        x = 0.0f;
+        break;
+    }
+    *(f32 *)(self + 0x200) = x;
+    *(f32 *)(self + 0x208) = z;
+    *(f32 *)(self + 0x210) = x;
+    *(f32 *)(self + 0x218) = z;
+    *(s32 *)(self + 0x248) = 0x42480000;
+    v = D_09BCC5A8_game_task[*(u16 *)(self + 0x29A)];
+    *(f32 *)(self + 0x214) = v;
+    *(f32 *)(self + 0x204) = v;
+}

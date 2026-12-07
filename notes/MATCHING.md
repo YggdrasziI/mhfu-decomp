@@ -4637,6 +4637,29 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 46 (2026-12-07, 0x09ACF5C8-0x09AD10A0: 18 of 21;
+  func_09ACFE38_game_task owns its jump table at 0x09C0D048, eight words,
+  checked word for word). Left in assembly, all three on the inlined
+  `conv_id`/`has_id` lookup loop over a list, with only the register
+  colouring of the 0/1 flag and the hoisted constants differing, after a
+  retry each: func_09AD0CF8_game_task (99.30 %), func_09AD0A38_game_task
+  (98.73 %) and func_09AD0B88_game_task (92.77 %, like
+  func_09ABBC90_game_task). A byte compare with swapped registers: an
+  early return with the loaded field on the left
+  (func_09AD0F70_game_task). A field offset folded into the relocation:
+  the element address in a pointer local first (func_09AD0820_game_task,
+  func_09AD07B8_game_task). A clamp after an early-out: `if (f >= max)
+  return 0;`, then the add from a reload (func_09ACF618_game_task). A
+  two-term boolean with both compares materialised: `if ((s32)(a == b) ==
+  0 || (s32)((x & 1) != 0) == 0) return 0; return 1;`
+  (func_09AD0888_game_task). `ext 13, 16` that came out as `sra`: `switch
+  ((u16)((u16)(f() + 0x1000) >> 13))` (func_09ACFE38_game_task). A
+  leftover `mtc1 zero` and `sub.s`: subtract an `f32` local set to 0.0f
+  (func_09ACF980_game_task, func_09ACF6B0_game_task); a 16-byte
+  `lv.q`/`sv.q` copy: an asm helper, not a struct assignment. A float
+  field in a high register: write `e->h` at each use, no local
+  (func_09ACFC00_game_task). A dead copy of a block's first instruction
+  after `b`: `case 0: return;`, not `break` (func_09AD0FA8_game_task).
 - game_task batch 45 (2026-12-07, 0x09ACD390-0x09ACF5C8: 20 of 20;
   func_09ACD758_game_task and func_09ACE878_game_task own their jump
   tables at 0x09C0D018 and 0x09C0D030, six words each, checked word for
