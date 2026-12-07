@@ -4637,6 +4637,37 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 31 (2026-12-07, 0x09AB4B10-0x09AB9E00: 19 of 20, no
+  owned data). func_09AB4B18_game_task is game_sub's
+  func_09C1AC68_game_sub and func_09AB9D50_game_task its
+  func_09C41B00_game_sub (BOOT.BIN func_088653D0); the next two are the X
+  and Y rotations of the same family. The script readers
+  func_09AB4B68_game_task (0x1B04) and func_09AB7758_game_task (0x11DC)
+  are long sparse switches, compare chains with no jump table: generate the
+  cases from the asm compare chain in reverse order (MW compares a sparse
+  switch's cases in reverse source order). A plain `beq` + `nop` to a
+  one-instruction body, right after a `beql` to the epilogue with that same
+  instruction in its slot: the two values are one label group (`case 0x92:
+  case 0x93: p += 1; break;`). A post-increment read kept apart (`lbu v1,
+  0(v0); addiu a1, v0, 1`): `switch (*p++)`, not a temporary
+  (func_09AB7420_game_task, func_09AB7520_game_task). A dead load before
+  `jr ra; nop`: `u8 x = *p; if (x == 0) return;` (a `volatile` read goes
+  into the delay slot; func_09AB6678_game_task). A loop test copied once
+  before the loop, each copy with its own call: `if (t) r = f(); else
+  while (1) { if (t) { r = f(); break; } step; }`
+  (func_09AB8938_game_task). `bnel` back with `p = r + 3` in the slot and
+  `b` out with `p = r + 2`: `while (1) { r = f(); if (r[1] == 0xFF) { p =
+  r + 2; break; } p = r + 3; }` (func_09AB89E0_game_task,
+  func_09AB8B88_game_task). `bnez v0` with the saved copy in its slot: `if
+  ((p = f()) == 0) p = g();` (func_09AB4B68_game_task). A 0/1 flag compared
+  with a table value, `bnel` with 1 in its slot: an inline that returns 0
+  or 1 into an `s32` local, under `opt_rebuildconditionals off`
+  (func_09AB8D48_game_task). A `bnel x, K` + `bnez y` pair to separate
+  `move v0, p` blocks: one `if (x == K && y == 0) { ... } else return p;`
+  in a `while (1)` (func_09AB7628_game_task). func_09AB9070_game_task
+  (98.15 %, NonMatching, owns jtbl_09C0CE60/CE90/CEA8_game_task; the
+  compiled tables map every case like the original words) differs only
+  in the order of one stretch of its outer case 6.
 - game_task batch 30 (2026-12-07, 0x09AB42E8-0x09AB4B10: 20 of 20, no
   owned data). The helpers 0x09AB42E8-0x09AB4364 are the BOOT.BIN helpers
   after func_088DC40C; func_09AB4750_game_task to func_09AB4AB0_game_task
