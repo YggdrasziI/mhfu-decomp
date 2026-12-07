@@ -4637,6 +4637,30 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 45 (2026-12-07, 0x09ACD390-0x09ACF5C8: 20 of 20;
+  func_09ACD758_game_task and func_09ACE878_game_task own their jump
+  tables at 0x09C0D018 and 0x09C0D030, six words each, checked word for
+  word). Case labels of a shared-body group are compared from the last to
+  the first: write them in reverse of the asm compare order
+  (func_09ACE4D8_game_task, func_09ACE278_game_task). A field address
+  kept in a register (`addiu aX, s1, off`, then `0(aX)`): typed struct
+  members instead of raw-offset casts (func_09ACD5B0_game_task), and for
+  a packet parameter a typed union of per-type views with the bit-fields
+  directly in each view (func_09ACE878_game_task). A struct base
+  recomputed before each block of stores: `o->arr[i].f` at each use, no
+  element-pointer local; `beql`/`bnel` on a two-arm constant store: flip
+  the test and swap the arms (func_09ACE750_game_task). Two
+  strength-reduced registers: one offset counter plus one stepped pointer
+  used at a single access, declared in the order of their saved registers
+  (func_09ACF3A0_game_task). `ext` after `lhu`: `(u16)((u32)*p >> 12)`;
+  an extra `andi` on a `u8` mask: `if ((mask & 0xFF) != 0)`
+  (func_09ACE1E8_game_task). `bnezl` with the store in its slot then a
+  `bgez` on the same value: one `if (a > b || a < 0)` condition
+  (func_09ACF510_game_task). A bit clear on a plain byte: `o->b &= ~8`,
+  not a bit-field `= 0` (func_09ACD758_game_task). A byte local masked
+  into a saved register: an `s32` local, `(a & 0xFF)` at each compare,
+  passed through an inline helper with `u8` parameters
+  (func_09ACE878_game_task).
 - game_task batch 44 (2026-12-07, 0x09ACC070-0x09ACD390: 21 of 21, plus
   func_09AC9BB8_game_task of batch 43; no data). An extra `seh` on an
   `s32` parameter before an `addu` into an `s16` field: write
