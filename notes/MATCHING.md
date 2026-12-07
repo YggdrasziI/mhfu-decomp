@@ -4637,6 +4637,18 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 27 (2026-12-07, 0x09AAFA10-0x09AB1078: 20 of 20, no
+  jump table; func_09AB0108_game_task owns the pointer to a virtual member
+  at 0x09BB8688). A VFPU quad copy (`lv.q`/`sv.q`) needs the `asm` helper,
+  a struct assignment gives four `lwc1`/`swc1` pairs; `(u16)x % 2` gives a
+  signed-modulo fixup, `((u16)x & 1)` the plain `andi`
+  (func_09AB0198_game_task, func_09AB07D8_game_task). An early return on a
+  masked flag with `andi; sltu; bnel` and no hoisted 1: `if ((s32)((x & K)
+  != 0) != 0) return;` (func_09AB1008_game_task). Cases with one body: one
+  label group, `case 6: case 7:`; the stepped pointer declared before the
+  counter to swap their saved registers (func_09AB0C78_game_task). A
+  constant off by one ulp: `-0.8726647f`, not `-0.87266463f`
+  (func_09AB07D8_game_task).
 - game_task batch 26 (2026-12-07, 0x09AAD498-0x09AAFA10: 20 of 20, no
   jump table; func_09AAD4A8_game_task, func_09AAD598_game_task,
   func_09AAEC60_game_task and func_09AAEDB8_game_task own pointers to
