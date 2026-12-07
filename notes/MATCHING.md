@@ -4637,9 +4637,33 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 50 (2026-12-07, 0x09AD7658-0x09AD82C8: 21 of 21, no
+  data), with func_09AD52C8_game_task from batch 49. Only the FPU registers
+  of a few `add.s`/`sub.s` lines after a VFPU transform differ, and no
+  statement or operand order moves them: pass the operands by value to a
+  small `static inline` helper that does the arithmetic and the stores,
+  `vec_sub_xz(&d, a.x, a.z, pos[0], pos[2])` (func_09AD52C8_game_task).
+  Stores that fill a local struct before a call in the wrong order: script
+  every permutation of the member assignments (func_09AD7868_game_task,
+  func_09AD7A08_game_task). `beql A; beql B; beql C; b X; X: beql D;
+  beq E`: a `switch` over the first group with `if (id != D && id != E)`
+  in its `default:` (func_09AD7A08_game_task). A field read scheduled
+  before a global read after a store: a typed struct with real members and
+  the global as `u8 *` (func_09AD7F48_game_task); a byte read-modify-write
+  in a global table with swapped registers: a struct-pointer local for the
+  global and an `s32` value local (func_09AD7FC0_game_task). The first
+  table read scheduled among the prologue saves: a `const` table and the
+  loop byte in a local (func_09AD8070_game_task). An outer `bnezl` guard
+  with 0 in its slot and plain `bne`/`beq` to a shared 0 block: nested
+  `if`s with one `return 0;` at the end (func_09AD7F00_game_task). The `|=`
+  result stored to a second field without a reload: `a = b |= m;`
+  (func_09AD7728_game_task). An extra `andi 0xffff` before a call passing a
+  loop counter: declare the callee parameter `s32`
+  (func_09AD7668_game_task). A `blez` with the decrement placed first:
+  write the `<= 0` branch first (func_09AD8278_game_task).
 - game_task batch 49 (2026-12-07, 0x09AD4F28-0x09AD7658: 20 of 21, no
-  data). func_09AD52C8_game_task (0x928) stays at 99.91 % (float register
-  colouring in nine lines after a `vtfm3`). A chain of `beql`/`beq` ending
+  data). func_09AD52C8_game_task (0x928) was left at 99.91 % (float register
+  colouring in nine lines after a `vtfm3`) and matched in batch 50. A chain of `beql`/`beq` ending
   in `bnel K` to the epilogue: one negated guard, `if (k != a && k != b
   ...) return;`; a `switch` gives `beq; nop; b` (func_09AD62C8_game_task);
   a reversed compare chain from a `switch`: an `if (k == a || k == b ...)`

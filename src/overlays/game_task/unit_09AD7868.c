@@ -1,0 +1,78 @@
+/* unit_09AD7868: 0x09AD7868-0x09AD7A08, overlay game_task.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09AD7868_game_task.
+ */
+typedef unsigned char u8;
+typedef signed char s8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+typedef unsigned int u32;
+
+typedef struct {
+    float x, y, z, w;
+    u16 type;
+    u16 count;
+    u16 kind;
+    u16 pad16;
+    u16 v18;
+    u8 v1A;
+    u8 pad1B;
+    s16 v1C;
+    u16 pad1E;
+} Ent;
+
+typedef struct {
+    u16 ids[21];
+    u8 b2A;
+    u8 pad2B;
+    float f2C;
+    s16 h30;
+    u8 b32;
+    u8 b33;
+} Row;
+
+extern char *D_089CC438;
+extern char *D_08A62C7C;
+extern char *D_08A631A0;
+extern s32 D_08A62D8C;
+extern s32 D_09A4F0C4;
+extern Row D_09CD8FB0[];
+extern char *func_088DCEBC(s32, u8);
+extern s32 func_088D6A54(char *, s32);
+extern u16 func_088900C4(char *, s32);
+extern s32 func_0886CC24(void *, Ent *, float *);
+extern void func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+
+void func_09AD7868_game_task(char *arg0, float *arg1) {
+    Ent e;
+    Row *row;
+    s32 mode;
+    s32 k;
+    char *g;
+
+    g = D_089CC438;
+    if (*(u16 *)(arg0 + 0x29A) != *(u16 *)(g + 0x6AF0E)) {
+        return;
+    }
+    k = *(u8 *)(arg0 + 0x1E8);
+    row = &D_09CD8FB0[k - 1];
+    if (*(s32 *)(D_08A62C7C + 0x28) & 0x400000) {
+        mode = 6;
+    } else {
+        mode = *(s8 *)(*(char **)(D_08A62C7C + 0x4C) + 0x44);
+    }
+    if (k == 0x33 || k == 0x54 || k == 0x34 || k == 0x55 ||
+        func_088D6A54(func_088DCEBC(D_09A4F0C4, *(u8 *)(g + 0x28)), 0x2E) ||
+        (func_088900C4(D_08A631A0, 0) & 0x1F) < 0x11) {
+        e.type = row->ids[mode + 14];
+        e.v18 = *(u16 *)(arg0 + 0x29A);
+        e.count = 1;
+        e.kind = 0;
+        e.w = 150.0f;
+        e.v1C = 0xE10;
+        e.v1A = 0;
+        func_0886CC24(D_08A62C7C, &e, arg1);
+        func_08883988(D_08A62D8C, 1, 0x8C, 0, 0, 0, 0, 0, 0);
+    }
+}
