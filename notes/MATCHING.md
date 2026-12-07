@@ -4637,6 +4637,16 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 38 (2026-12-07, 0x09AC2EA8-0x09AC3428: 21 of 21, no
+  data; eleven are leaves of 8 to 0x30 bytes). Null-guarded table reads
+  with the load in a `bnezl` slot: `if (p == 0) return 0; return
+  *p;` (the positive form gives `beqzl`) (func_09AC3328_game_task,
+  func_09AC33C8_game_task). A row pointer then an index byte: two
+  statements, `t = *(T **)(base + i * K); t += *p;`, so the row loads
+  first (func_09AC2FE8_game_task, func_09AC3060_game_task). `sltu; xori
+  1; andi` into a flag: `u8 b = !(x != 0);` then `if (b) { while (b) {
+  ... } }` (`b = (x == 0)` gives `xor` + `sltiu`)
+  (func_09AC2EA8_game_task).
 - game_task batch 37 (2026-12-07, 0x09AC1478-0x09AC2EA8: 20 of 20;
   func_09AC2B80_game_task owns its initialised local `s32[3]` at
   0x09BCF170, func_09AC2880_game_task the jump table 0x09C0CFE0 (7 words,

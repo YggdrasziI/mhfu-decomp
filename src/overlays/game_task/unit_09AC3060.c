@@ -1,0 +1,24 @@
+/* unit_09AC3060: 0x09AC3060-0x09AC30F8, overlay game_task.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09AC3060_game_task.
+ */
+
+/* func_09AC3060_game_task (game_task.ovl, ULES01213) */
+typedef int s32;
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef float f32;
+typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
+typedef struct Vec3 { f32 x, y, z; } Vec3;
+extern char D_09BB8B10_game_task[];
+extern u16 func_09AC8AF0_game_task(char *self, Vec *a, Vec *b);
+u8 *func_09AC3060_game_task(char *self, u8 *cmd) {
+    Vec v;
+    Vec3 *t;
+    t = *(Vec3 **)(D_09BB8B10_game_task + *(u8 *)(self + 0x1E8) * 0x1D0);
+    v.x = t[*cmd].x;
+    v.y = t[*cmd].y;
+    v.z = t[*cmd].z;
+    *(s32 *)(self + 0x1F4) = func_09AC8AF0_game_task(self, (Vec *)(self + 0x200), &v);
+    return cmd + 1;
+}
