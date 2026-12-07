@@ -4637,6 +4637,23 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 35 (2026-12-07, 0x09ABE788-0x09ABFFB0: 20 of 20, owns
+  the jump table 0x09C0CFB8-0x09C0CFE0 of func_09ABF9D0_game_task, C++ for
+  its virtual calls). Most are script commands of one template (marker
+  byte and case-0 guard changed). A flag cleared by two tests with a
+  `beql` carrying `flag = 0` in its slot: one `||` of the two full `&&`
+  conditions (func_09ABEE68_game_task, func_09ABFBF0_game_task,
+  func_09ABF040_game_task). A byte compared twice with a field: read it
+  once into a local (`c = *p++;`) (func_09ABFBF0_game_task,
+  func_09ABEC10_game_task). `bnel` with 1 in the slot, then `b` and the 0:
+  `if (x == v) flag = 0; else flag = 1;` (func_09ABF9D0_game_task).
+  `beqzl obj` with `hit = 1` in the slot: `if (obj != 0) { ... } else hit
+  = 1;` (func_09ABE938_game_task). A skip loop whose call comes before the
+  found branch: `while (1) { if (p[0] != K || p[1] != 2) p = f(); else {
+  ...; break; } }` (func_09ABF6C0_game_task). `andi 0xFF; beqzl` then an
+  unmasked `beqz` on the same register: an `s32` flag tested as `if
+  ((u8)flag)` then `while (flag)` (func_09ABF040_game_task). The unsigned
+  byte-to-float sequence: `(f32)(u32)*p++` (func_09ABF558_game_task).
 - game_task batch 34 (2026-12-07, 0x09ABD008-0x09ABE788: 18 of 19, owns
   the jump table 0x09C0CF90-0x09C0CFB8 of func_09ABD218_game_task, a copy
   of func_09ABC758_game_task's form). func_09ABDA28_game_task,
