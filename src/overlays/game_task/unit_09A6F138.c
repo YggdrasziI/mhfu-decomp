@@ -9,6 +9,6 @@ typedef unsigned char u8;
 extern char *D_09A4F060;
 extern u8 func_088C6ADC(char *arg0);
 
-s32 func_09A6F138_game_task(void) {
+s32 func_09A6F138_game_task(char *self) {
     return func_088C6ADC(D_09A4F060) != 1;
 }

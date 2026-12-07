@@ -4637,6 +4637,35 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 23 (2026-12-07, 0x09AA6C70-0x09AA99B0: 19 of 20, jump
+  tables of func_09AA83D8_game_task at 0x09C0CC70-0x09C0CCC4 and of
+  func_09AA8750_game_task at 0x09C0CCC8; func_09AA89C8_game_task
+  NonMatching at 99.88 %, two loop-invariant `addiu` swapped). Same-shape
+  functions matched by copying a matched neighbour and changing its
+  constants (func_09AA6C70_game_task from unit_09AA6B88.c,
+  func_09AA9148_game_task from unit_09AA5170.cpp). A 0xFFFF held in a
+  saved register and set again by `ori` in one arm: a function-level
+  `u32` local assigned after the call it is compared with and again in
+  that arm (func_09AA6D70_game_task). An if/else of two calls where `beql
+  x, K` goes to the second and the first sets its last argument before
+  the `jalr` with a `nop` slot: `switch (x) { default: A; break; case K:
+  B; break; }`, `default:` first (func_09AA6D70_game_task,
+  func_09AA7480_game_task). A plain `bnez` + nop flag test followed by a
+  read-modify-write of the same word: read the word into a local, test
+  `(s32)((f & 1) != 0) == 0`, store `f | 1` from the local
+  (func_09AA8EC8_game_task; `|=` gives `bnezl`). `sltu` then a plain
+  `beqz` to a shared `return 0`: C++ `(bool)(x & 8) != 0`
+  (func_09AA86C8_game_task). `c.nge.s` + `bc1tl` then `c.le.s` + `bc1f`:
+  one `if (h >= lo && h <= hi) {...; return 1;} return 0;`
+  (func_09AA8CB0_game_task). u16 angles converted one at a time between
+  the multiplies: one statement per conversion on a float local, then its
+  product, `(f32)(s32)(u16)v` for a plain `andi` + `cvt.s.w`; a 16-byte
+  int vector above the float spill slots: `aligned(16)` on its type
+  (func_09AA9810_game_task). A guard switch whose `default` keeps `beq x,
+  K, body; nop; b ret`: an `else { done = 0; }` arm on the `if` holding
+  it, plus one redundant `done = 0;` in its empty case
+  (func_09AA83D8_game_task). func_09A6F138_game_task and
+  func_09A6F2E0_game_task now take the argument their callers pass.
 - game_task batch 22 (2026-12-06, 0x09AA39B0-0x09AA6C70: 19 of 20, jump
   table of func_09AA5170_game_task at 0x09C0CC10; func_09AA5EB0_game_task
   NonMatching at 96.39 %). A compare chain without a table: the order of
