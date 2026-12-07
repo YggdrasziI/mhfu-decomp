@@ -4637,6 +4637,24 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 25 (2026-12-07, 0x09AAC998-0x09AAD498: 20 of 20, no
+  jump table). `xor; sltiu 1; bne` against a register holding 1 (C
+  folds `(a == b) != 1` to `bne a, b`): a C++ `static inline bool`
+  helper tested `!= 1` (func_09AACC58_game_task). Extra `seh`/`seb` and
+  another register on an s16 read-modify-write: `*p = *p + n;`, not `+=`
+  (func_09AACDA0_game_task). A loop count read once before the loop:
+  `n = ...; i = 0; if (n > 0) do {...} while (i < n);` with `n` an `s32`
+  (an `s8` local adds a `seb`) (func_09AACFC8_game_task). `addu base,
+  offset` swapped in an inline table read: `*(char **)(base +
+  (s32)((char *)(i * 4)) + 0x1220)` (func_09AAD138_game_task). `beq`
+  chain to one shared `return 0` with the work on the fall-through: the
+  values as `case ... : break;` in descending order, the work in
+  `default:` with its own `return 1;`, `return 0;` after the switch
+  (func_09AAD280_game_task). Calls into game_sub keep the bare names of
+  the assembly (`func_09C56E00`, `func_09C31528`): constructor and
+  destructor shapes copied from the matched game_sub units
+  (func_09AAD318_game_task, func_09AAD350_game_task,
+  func_09AAD3B0_game_task).
 - game_task batch 24 (2026-12-07, 0x09AA99B0-0x09AAC998: 20 of 20, no
   jump table). Array row address computed twice or `lw pos` on the wrong
   base: take the element address once, `Point *e = &D[i][j]; k =
