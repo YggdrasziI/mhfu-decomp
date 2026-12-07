@@ -4637,6 +4637,31 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 42 (2026-12-07, 0x09AC8690-0x09AC9640: 19 of 21, no
+  data). func_09AC8DE0_game_task matches only with func_09AC8DC8_game_task
+  `static` and defined before it in the same file (98.16 % with an extern:
+  the original keeps `$a0` across the call); func_09AC8DC8_game_task is
+  also called by func_09AD10A0_game_task, so both stay in assembly until
+  one unit can span that range. One load chain computed fully before
+  another, an unfolded `addiu K` before an indexed `lh`, every rewrite
+  giving the same code: `#pragma opt_propagation off`, the offset pointer
+  and the loaded value in locals typed by the load width
+  (func_09AC9020_game_task). The last index of a three-level table read
+  scheduled early with swapped registers: `e = tbl[a][b]; e += j;` with a
+  typed element (func_09AC9218_game_task, func_09AC9180_game_task); a
+  flag folded into `bne x, K` where the original keeps `xori; sltiu`: in
+  C++, `bool f = id == K; if (f == 1)` (func_09AC9180_game_task). A loop
+  offset kept in its own register from 0: `*(char **)(base + (s32)(i *
+  4) + K)` with a signed `i` (func_09AC88F0_game_task). A struct offset
+  folded into the base register: index an array member, `self->slots[i]`
+  (func_09AC90C0_game_task). A value reloaded with `lhu` from the field
+  just stored where the original masks it: compute it into a local, store
+  it, pass it (func_09AC8EE0_game_task). Two loads of one row in the
+  wrong order: write the stores in the opposite order
+  (func_09AC93D8_game_task). Interleaved float loads: read the fields
+  into locals in the load order, then assign (func_09AC8AF0_game_task).
+  A missing `andi 0xFF` after a call: callee declared `s32`, cast at the
+  call, `!(u8)f(...)` (func_09AC8818_game_task).
 - game_task batch 41 (2026-12-07, 0x09AC5B30-0x09AC8690: 21 of 21, no
   data). Field addresses kept in saved registers (`addiu s0, o, K`, then
   `0(s0)`): typed struct members, not raw-offset macros; a large offset
