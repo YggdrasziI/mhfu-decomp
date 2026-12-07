@@ -4637,7 +4637,7 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
-- game_task batch 30 (2026-12-07, 0x09AB42E8-0x09AB4B10: 19 of 20, no
+- game_task batch 30 (2026-12-07, 0x09AB42E8-0x09AB4B10: 20 of 20, no
   owned data). The helpers 0x09AB42E8-0x09AB4364 are the BOOT.BIN helpers
   after func_088DC40C; func_09AB4750_game_task to func_09AB4AB0_game_task
   are func_09AB46F0_game_task with only the vtable symbol changed.
@@ -4645,8 +4645,9 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   call to func_09AB42B0_game_task only when that callee is `static` and
   defined earlier in the same file (a global definition earlier is not
   enough); its twin func_09AB3FE8_game_task, earlier in the file, keeps
-  its code with a forward `static` declaration. A trial merge of
-  0x09AB3FE8-0x09AB462C matches both at 100 %.
+  its code with a forward `static` declaration. Merged into one unit,
+  src/overlays/game_task/unit_09AB3FE8.cpp (0x09AB3FE8-0x09AB462C, eleven
+  functions, the helpers without the speed setting): all at 100 %.
 - game_task batch 29 (2026-12-07, 0x09AB3500-0x09AB42E8: 20 of 20, no
   owned data). func_09AB3FE8_game_task is the BOOT.BIN function
   func_088DC40C (src/unit_088DC40C.cpp) with only the helper names

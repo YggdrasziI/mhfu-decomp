@@ -1,15 +1,22 @@
-/* unit_09AB3FE8: 0x09AB3FE8-0x09AB42AC, overlay game_task.ovl (ULES01213)
+/* unit_09AB3FE8: 0x09AB3FE8-0x09AB462C, overlay game_task.ovl (ULES01213)
  *
- * Bounds (hypothesis): one function, func_09AB3FE8_game_task.
+ * Bounds (hypothesis): func_09AB3FE8_game_task, the helpers
+ * func_09AB42B0_game_task to func_09AB4340_game_task and
+ * func_09AB4368_game_task, in address order. One unit because
+ * func_09AB4368_game_task puts a store in the delay slot of its call to
+ * func_09AB42B0_game_task only when that callee is static and defined
+ * earlier in the same file; func_09AB3FE8_game_task, before it, calls it
+ * through a forward static declaration with unchanged code.
  */
 
-/* func_09AB3FE8_game_task: same code as func_088DC40C (unit_088DC40C.cpp)
- * in BOOT.BIN: builds a tree of `n` 0x250-byte nodes in `arg1` from the
- * data `arg2`, links them, records the root nodes and applies the identity
- * matrix scaled by 1 / (arg3, arg4, arg5). The small helpers that follow it
- * in the overlay are called, not inlined. Optimized for speed.
+/* func_09AB3FE8_game_task and func_09AB4368_game_task: same code as
+ * func_088DC40C (unit_088DC40C.cpp) in BOOT.BIN: build a tree of `n`
+ * 0x250-byte nodes in `arg1` from the data `arg2`, link them, record the
+ * root nodes and apply the identity matrix scaled by 1 / (arg3, arg4,
+ * arg5); they differ only in the node constructor they call. The two are
+ * optimized for speed, the helpers between them are not.
  */
-#pragma optimize_for_size off
+
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -59,9 +66,12 @@ extern void func_09AB42E8_game_task(Node *, Node *);
 extern Block *func_09AB42F0_game_task(Node *, Header *);
 extern Header *func_09AB4300_game_task(Node *, char *);
 extern char *func_09AB4308_game_task(char *);
+extern char *func_09AB4630_game_task(char *);
 extern s32 func_09AB4340_game_task(char *);
 
-extern void func_09AB42B0_game_task(float *m);
+static void func_09AB42B0_game_task(float *m);
+
+#pragma optimize_for_size off
 
 s32 func_09AB3FE8_game_task(Model *arg0, Node *arg1, char *arg2, float arg3, float arg4, float arg5) {
     float mtx[16];
@@ -123,5 +133,127 @@ s32 func_09AB3FE8_game_task(Model *arg0, Node *arg1, char *arg2, float arg3, flo
     return 0;
 }
 
+#pragma optimize_for_size reset
+
+static void func_09AB42B0_game_task(float *m) {
+    asm {
+        vmidt.q E000
+        sv.q C000, 0(m)
+        sv.q C010, 0x10(m)
+        sv.q C020, 0x20(m)
+        sv.q C030, 0x30(m)
+    }
+}
+
+Block *func_09AB42C8_game_task(Node *a, Block *b) {
+    return (Block *)((char *)b + *(s32 *)((char *)b + 0x8));
+}
+
+void func_09AB42D8_game_task(Node *self, Node *value) {
+    *(Node **)((char *)self + 0x148) = value;
+}
+
+void func_09AB42E0_game_task(Node *obj, Node *value) {
+    *(Node **)((char *)obj + 0x14C) = value;
+}
+
+void func_09AB42E8_game_task(Node *obj, Node *value) {
+    *(Node **)((char *)obj + 0x144) = value;
+}
+
+Block *func_09AB42F0_game_task(Node *a, Header *b) {
+    return (Block *)((char *)b + *(s32 *)((char *)b + 0x8));
+}
+
+Header *func_09AB4300_game_task(Node *obj, char *p) {
+    return (Header *)(p + 0xC);
+}
+
+extern char D_089BAB08;
+extern char D_089BAEA4;
+
+char *func_09AB4308_game_task(char *arg0) {
+    *(char **)arg0 = &D_089BAB08;
+    *(s32 *)(arg0 + 0x1B4) = 0;
+    *(s32 *)(arg0 + 0x234) = 0;
+    *(s32 *)(arg0 + 0x14C) = 0;
+    *(s32 *)(arg0 + 0x148) = 0;
+    *(s32 *)(arg0 + 0x144) = 0;
+    *(char **)arg0 = &D_089BAEA4;
+    return arg0;
+}
+
+s32 func_09AB4340_game_task(char *arg0) {
+    s32 var_v0;
+    var_v0 = *(s32 *)(arg0 + 4);
+    if (*(s32 *)arg0 & 0x80000000) {
+        var_v0 -= 1;
+    }
+    return var_v0;
+}
+
+#pragma optimize_for_size off
+
+s32 func_09AB4368_game_task(Model *arg0, Node *arg1, char *arg2, float arg3, float arg4, float arg5) {
+    float mtx[16];
+    s32 i;
+    char *p;
+    Block *blk;
+    Header *hdr;
+    s32 k;
+    s32 n;
+    s32 *idx;
+    u32 j;
+    s32 m;
+
+    if (arg0 != 0) {
+        func_088642FC(arg0);
+        n = func_09AB4340_game_task(arg2);
+        arg0->total = n;
+        for (i = 0; i < n; i++) {
+            p = func_08860758(sizeof(Node), (Node *)((char *) arg1 + i * sizeof(Node)));
+            if (p != 0) {
+                func_09AB4630_game_task(p);
+            }
+        }
+        hdr = func_09AB4300_game_task(arg1, arg2);
+        blk = func_09AB42F0_game_task(arg1, hdr);
+        arg0->unk122 = 0;
+        for (k = 0; k < n; k++) {
+            func_0886005C(&arg1[k], blk);
+            if (blk->unk10 != -1) {
+                func_09AB42E8_game_task(&arg1[k], &arg1[blk->unk10]);
+            }
+            if (blk->unk14 != -1) {
+                func_09AB42E0_game_task(&arg1[k], &arg1[blk->unk14]);
+            }
+            if (blk->unk18 != -1) {
+                func_09AB42D8_game_task(&arg1[k], &arg1[blk->unk18]);
+            }
+            if (arg0->unk122 <= blk->unk50) {
+                arg0->unk122 = blk->unk50 + 1;
+            }
+            blk = func_09AB42C8_game_task(&arg1[k], blk);
+        }
+        idx = hdr->index;
+        for (j = 0; j < hdr->count; j++) {
+            arg0->node[j] = &arg1[idx[j]];
+        }
+        arg0->count = hdr->count;
+        func_09AB42B0_game_task(mtx);
+        mtx[0] /= arg3;
+        mtx[5] /= arg4;
+        mtx[10] /= arg5;
+        for (m = 0; m < arg0->count; m++) {
+            func_0886053C(arg0->node[m], mtx);
+        }
+        func_088640F8(arg0, 0, 1.0f, 1.0f, 1.0f);
+        func_088641C0(arg0);
+        return 1;
+    }
+    return 0;
+}
+
+#pragma optimize_for_size reset
 
 }
