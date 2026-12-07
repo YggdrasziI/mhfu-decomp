@@ -4637,6 +4637,30 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 24 (2026-12-07, 0x09AA99B0-0x09AAC998: 20 of 20, no
+  jump table). Array row address computed twice or `lw pos` on the wrong
+  base: take the element address once, `Point *e = &D[i][j]; k =
+  e->flags; v = e->pos;` (func_09AA9CB0_game_task). `#pragma
+  opt_propagation off` when an early `return ret` of a still-constant
+  `ret` comes out as `addiu v0, K` and two saved registers swap
+  (func_09AAA720_game_task, justified in its header); `x == 0 || x ==
+  0xFFFE || x == 0xFFFF` gives `beqzl` plus the `(x - 0xFFFE) < 2` range
+  test. `slt` where the original has `sltu` on a u16: `u` suffix on the
+  constants (func_09AAA290_game_task). Extra `seb` after the first `lb`
+  of an s8 read-modify-write: `*p = *p + d;`, not `+=`
+  (func_09AAA640_game_task). `blezl` to an early return with the constant
+  in its slot: `if (r->n > 0) { ...; return v; } return K;`
+  (func_09AAAA40_game_task). An inlined flag helper giving `sltu; bnezl;
+  beqz; b`: nested positive ifs, one shared `return 0`; both arms of an
+  if/else falling to one `return 1` (func_09AA99B0_game_task). A first
+  `beql` to the epilogue then a doubled `b` for the default: `case K:
+  return;` last among the cases, then `default: return;`
+  (func_09AA9F68_game_task). A sentinel-ended table walk guarded at the
+  top and tested at the bottom: `if (t->n != 0xFFFF) do {...} while
+  (t->n != 0xFFFF);` (func_09AAB210_game_task, 0x1580 bytes, a 48-value
+  compare chain). `xor; sltiu; li 1; bnel`: C++ `bool eq = a == b; if (eq
+  == true)` or `(s32)(a == b) == 1` (func_09AAC7E8_game_task,
+  func_09AAC870_game_task).
 - game_task batch 23 (2026-12-07, 0x09AA6C70-0x09AA99B0: 19 of 20, jump
   tables of func_09AA83D8_game_task at 0x09C0CC70-0x09C0CCC4 and of
   func_09AA8750_game_task at 0x09C0CCC8; func_09AA89C8_game_task
