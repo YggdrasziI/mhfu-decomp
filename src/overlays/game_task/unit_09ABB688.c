@@ -1,0 +1,14 @@
+/* unit_09ABB688: 0x09ABB688-0x09ABB6B8, overlay game_task.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09ABB688_game_task.
+ */
+
+/* func_09ABB688_game_task (game_task.ovl, ULES01213) */
+typedef unsigned char u8;
+
+extern void func_09AC7378_game_task(void *a0, u8 a1);
+
+u8 *func_09ABB688_game_task(void *a0, u8 *p) {
+    func_09AC7378_game_task(a0, *p);
+    return p + 1;
+}

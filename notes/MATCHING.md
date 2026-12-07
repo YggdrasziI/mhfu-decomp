@@ -4637,6 +4637,27 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 33 (2026-12-07, 0x09ABB228-0x09ABD008: 19 of 20, owns
+  the jump table 0x09C0CF60-0x09C0CF8C of func_09ABC758_game_task, a C++
+  unit for its virtual calls). Most functions are script commands of one
+  shape (func_09ABA240_game_task): `switch (*p++)` with cases 0, 1, 2 in
+  source order and no `default`, a marker byte per command; start from a
+  matched one. A loop with both a top and a bottom test on a `u8` flag
+  that is always 1, set by `andi` from the case register: set the flag
+  in each arm of an if/else chain (with `break` out of the switch in the
+  other arm) and write `if (flag) do { ... } while (flag);`
+  (func_09ABB448_game_task, func_09ABC3D0_game_task). A read of the
+  stream byte kept apart from the increment: `v = *p++;` into a named
+  local, not inline in the compare (func_09ABBB90_game_task,
+  func_09ABB908_game_task). `sltiu; beqz` then `beq 2` / `beq 1` on a 0/1
+  call result: a switch on the flag, `case 1: break; case 2: break; case
+  0: ...` (func_09ABCD90_game_task); an outer `default: return p;`
+  added a separate `b end` block. `beq` operands swapped after two
+  inlined u16 results: locals in computation order, compared in reverse
+  (func_09ABC500_game_task). A `u8` buffer element type gives `lbu` even
+  for `s8` values (func_09ABC8B8_game_task). func_09ABBC90_game_task
+  (98.09 %, NonMatching): register allocation only; `#pragma
+  opt_dead_assignments off` fixed its parameter saved registers (+1.1 %).
 - game_task batch 32 (2026-12-07, 0x09AB9E00-0x09ABB228: 18 of 19, plus
   the retry of func_09AB9070_game_task; owned data: the jump tables
   0x09C0CE60-0x09C0CF60). func_09AB9E00_game_task,

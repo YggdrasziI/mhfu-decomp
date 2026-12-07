@@ -1,0 +1,47 @@
+/* unit_09ABB570: overlay game_task.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09ABB570_game_task.
+ */
+
+/* func_09ABB570_game_task (game_task.ovl, ULES01213) */
+typedef int s32;
+typedef unsigned char u8;
+
+extern u8 *func_09AB7628_game_task(char *self, u8 *p, s32 a2, s32 a3);
+extern u8 *func_09AB7758_game_task(char *self, u8 *p);
+extern u8 *func_09AB8938_game_task(char *self, u8 *p, s32 a2);
+
+u8 *func_09ABB570_game_task(char *self, u8 *p) {
+    u8 a;
+    u8 b;
+
+    switch (*p++) {
+    case 0:
+        a = p[0];
+        b = p[1];
+        p += 2;
+        if (*(u8 *)(self + 0x298) == a && *(u8 *)(self + 0x299) == b) {
+            break;
+        }
+        while (1) {
+            if (p[0] == 0x34 && p[1] == 1) {
+                break;
+            }
+            if (p[0] == 0x34 && p[1] == 2) {
+                break;
+            }
+            p = func_09AB7628_game_task(self, p, 0x34, 2);
+        }
+        p = func_09AB7758_game_task(self, p);
+        if (p[0] == 0x34 && p[1] == 2) {
+            p = func_09AB7758_game_task(self, p);
+        }
+        break;
+    case 1:
+        p = func_09AB8938_game_task(self, p, 0x34);
+        break;
+    case 2:
+        break;
+    }
+    return p;
+}
