@@ -4637,6 +4637,22 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 65 (2026-12-08, 0x09AF55D8-0x09AF7498: 23 of 23).
+  More state steps of the same family, most written from a matched
+  same-shape neighbour (unit_09AF5498.c, unit_09AF51C8.c,
+  unit_09AE19A0.c) with only constants changed; dispatchers
+  func_09AF6168_game_task and func_09AF6C60_game_task own the jump
+  tables 0x09C0D760 and 0x09C0D798 (zero word 0x09C0D794 kept as data).
+  A `void` guard compiled as `beqz` to the call and `b` to the epilogue:
+  `switch (x) { case 0: f(); break; default: break; }`
+  (func_09AF62F8_game_task). A float constant built with `lui`/`ori`
+  and stored with `sw` while ours loads a literal: store the bit
+  pattern through an `s32 *` (func_09AF65E0_game_task). A store into
+  the object right after the same value goes to a stack local: a
+  chained assignment, `F(0x1F4) = ang.y = ...`
+  (func_09AF6DC0_game_task). A sub-object pointer hoisted before a
+  branch, then `+ 0x10` on each path: `char *q = p + 0x790;` at the top
+  and `q + 0x10` at the call (func_09AF6038_game_task).
 - game_task batch 64 (2026-12-08, 0x09AF4288-0x09AF55D8: 23 of 23).
   A family of small state steps (a `switch` on the byte at +0x1D5, case 0
   first) ending in func_09AF4288_game_task, dispatched by
