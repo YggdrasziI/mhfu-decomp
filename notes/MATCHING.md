@@ -4637,6 +4637,28 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 57 (2026-12-08, 0x09AE19A0-0x09AE3CD0: 23 of 23).
+  Eight functions own the jump tables 0x09C0D2E0-0x09C0D3F0 (the zero
+  words at 0x09C0D2FC, 0x09C0D364 and 0x09C0D3CC kept as data), checked
+  word by word; func_09AE3580_game_task needs its empty cases listed to
+  get the table (a compare chain otherwise). VFPU rotation steps
+  (func_09AE2138_game_task, func_09AE2470_game_task,
+  func_09AE2AE8_game_task, func_09AE2FD8_game_task) reuse the
+  `mtx_identity` / `mtx_euler` / `vec_xform` helpers of matched units.
+  Only stack offsets of local vectors and matrices differ: declare the
+  locals in reverse order of their offsets (the last declared is lowest),
+  an angle record as four `s32` aligned to 16. The subtrahend loaded
+  first (`lw` of +0x1F4 before `lhu` of +0x360): read it into a local in
+  its own statement, or pass both fields to a `static inline u16`
+  helper (func_09AE2470_game_task, func_09AE2FD8_game_task). The scale
+  constant of an angle-to-radian conversion loaded too early: a local for
+  the first masked angle, `s32 ix = in->x & 0xFFFF;`
+  (func_09AE2FD8_game_task). Base registers of a VFPU helper swapped at
+  its second call only: a copy of the helper with the parameters in the
+  other order (func_09AE2AE8_game_task). `c.nge.s` + `bc1tl` over a zero
+  store: `if (a * b >= 0.0f) x = 0.0f;` (func_09AE2138_game_task). `beql`
+  on 1 to the epilogue before `beqzl` on 0: `case 0:` first and an
+  explicit empty `case 1: break;` (func_09AE3438_game_task).
 - game_task batch 56 (2026-12-08, 0x09AE0618-0x09AE19A0: 23 of 23).
   func_09AE0830_game_task and func_09AE1238_game_task own the jump tables
   0x09C0D290 (6 words) and 0x09C0D2A8 (14 words; cases written 0-9, 12,
