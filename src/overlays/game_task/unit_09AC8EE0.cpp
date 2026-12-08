@@ -70,7 +70,7 @@ extern Rec *D_09BD3780_game_task[];
 
 extern void func_08863E70(char *, s32, s32, s32, s32);
 
-void func_09AC8EE0_game_task(Obj *o, s32 idx) {
+void func_09AC8EE0_game_task(Obj *o, s32 idx, s32 a2, s32 a3) {
     Rec *tbl;
     u32 i;
     s32 v;

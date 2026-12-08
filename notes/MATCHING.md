@@ -4637,6 +4637,34 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 52 (2026-12-08, 0x09AD9A10-0x09ADAA28: 21 of 21, no
+  data). func_09AC8EE0_game_task now takes four parameters: every caller
+  sets `$a2` and `$a3` to zero and the unit still matches.
+  func_09AD9DE0_game_task needs `#pragma opt_propagation off` (87 % without
+  it): the divisor `half = (x4 - x0) / 2.0f;` stays computed before the
+  u32-to-float conversion of the other operand; the other arm keeps one
+  full expression. Repeated float updates, each reloading its value in a
+  `beql` slot: a `static inline` helper taking a pointer to the value, the
+  not-equal test first (func_09AD9A10_game_task). A redundant `bne` re-test
+  of a flag known to be 1: repeat the flag test in the condition, `(f & 1)
+  != 1 || (b != 0 && (f & 1) == 1)` (func_09AD9A10_game_task). An angle
+  difference with `sltu` and no extra `andi 0xffff`: `u32 diff = (u16)(a -
+  b);` with the bound `0x10000 - (u32)r` (func_09AD9CD8_game_task). A
+  constant 1 for the result in its own register: the result local and the
+  return type `u8` (func_09ADA4D8_game_task). `beql x, K` then `b end`:
+  a one-case `switch`; an inline 0/1 flag folded to `xori`/`sltu`: `#pragma
+  opt_rebuildconditionals off` (func_09ADA340_game_task). Field addresses
+  kept in extra saved registers: a struct with real members, not raw
+  offsets (func_09ADA890_game_task, 76 % -> 99 %); a `beql x, K` storing 1
+  in its slot: `if (x != 1) f = 0; else f = 1;`. `if (A && (B || C) && D)
+  return 1; return 0;` for a `bnel` guard and a plain `bne` on the last
+  `||` (func_09ADA6B0_game_task). Scattered zero stores to stack words
+  around a vector: members of one local struct whose vector address is
+  taken; a global read before the parameter copy: load it into a local
+  first; the frame layout puts the aligned objects first, in reverse order,
+  then the others in reverse order (func_09ADA730_game_task). The float
+  parameter before the integer one when its `mov.s` comes first in the
+  prologue (func_09ADA1B8_game_task).
 - game_task batch 51 (2026-12-08, 0x09AD82C8-0x09AD9A10: 21 of 21, no
   data). func_09AD82C8_game_task reads `$a0`: its callers pass the entity
   (a `(void)` prototype moves the next index into `$a0`, 95-97 %);
