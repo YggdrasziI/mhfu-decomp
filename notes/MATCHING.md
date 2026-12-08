@@ -4637,6 +4637,25 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 62 (2026-12-08, 0x09AEE5D8-0x09AF0FA8: 23 of 23).
+  Seven functions own the jump tables 0x09C0D560-0x09C0D6F8 (the zero
+  words at 0x09C0D5B4, 0x09C0D5D4 and 0x09C0D66C kept as data), checked
+  word by word; three of them are dispatchers on the byte at +0x299 that
+  call the state steps of the previous batches, one call per case, the
+  cases without code left out of the switch. A float converted to an
+  unsigned value through 0x4F000000 and ORed with `addiu v1, zero,
+  -0x8000`, then used unmasked: a `u32` local, `step = (u32)f;`; a `u16`
+  local adds an `andi` (func_09AEF0A0_game_task, 0x820 bytes). `bgtzl`
+  on a counter with the `<= 0` path first: `if (t <= 0) { ... } else {
+  float path }` (func_09AEF988_game_task, func_09AEFDF8_game_task,
+  func_09AF0480_game_task). `c.nge.s` + `bc1tl` with the other constant
+  in the slot: `if (a >= b) x = 2; else x = 4;`
+  (func_09AEE878_game_task). `beqz` into the body with `b` to the
+  epilogue on the other path: a one-case `switch`
+  (func_09AF0408_game_task). A pointer local whose `addiu` sits in the
+  slot of the first branch: assign it first, before the first `if`
+  (func_09AF0058_game_task). A stack vector 4 bytes too high: declare
+  it one element larger (func_09AEEC20_game_task).
 - game_task batch 61 (2026-12-08, 0x09AEC2C0-0x09AEE5D8: 22 of 22).
   func_09AEE2E8_game_task owns the jump table 0x09C0D548 (6 words),
   checked word by word. An inner `switch` whose other values return
