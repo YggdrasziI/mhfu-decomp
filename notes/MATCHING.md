@@ -4637,6 +4637,19 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 64 (2026-12-08, 0x09AF4288-0x09AF55D8: 23 of 23).
+  A family of small state steps (a `switch` on the byte at +0x1D5, case 0
+  first) ending in func_09AF4288_game_task, dispatched by
+  func_09AF5070_game_task through the jump table 0x09C0D718 (zero word
+  0x09C0D75C kept as data). The `andi 1; sltu; bnez` flag test again
+  needed the `u8`-returning helper or `(s32)((x & 1) != 0) == 0`. A
+  field read and written back around a call through a sub-object base
+  kept in its own register: take the sub-object pointer in a local
+  first and go through it (func_09AF4288_game_task). A range check
+  `x - 4 < 3` with one `sltiu`: cast the difference to `unsigned int`,
+  not `u8` (func_09AF42F8_game_task). Two early `== 1` returns made one
+  `||` guard, and saved registers ordered by declaration order
+  (func_09AF4340_game_task).
 - game_task batch 63 (2026-12-08, 0x09AF0FA8-0x09AF4288: 24 functions in
   23 units). func_09AF1BA8_game_task is a vtable tail call followed by a
   function without a label, func_09AF1BC8_game_task (the destructor shape
