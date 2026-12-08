@@ -9,13 +9,13 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 </style>
 <rect class="bg" x="0" y="0" width="1000" height="962" rx="6"/>
 <text class="t b h" x="12" y="26">Monster Hunter Freedom Unite (ULES01213)</text>
-<text class="m" x="988" y="26" text-anchor="end">commit 4248679</text>
+<text class="m" x="988" y="26" text-anchor="end">commit 7dd706c</text>
 <text class="t b" x="12" y="60">Code</text>
 <rect class="todo" x="150" y="48" width="440" height="14" rx="3"/>
-<rect class="fuzzy" x="150" y="48" width="177.3" height="14" rx="2"/>
-<rect class="perfect" x="150" y="48" width="173.6" height="14" rx="2"/>
-<rect class="linked" x="150" y="48" width="173.5" height="14" rx="2"/>
-<text class="t" x="988" y="60" text-anchor="end"><tspan class="b">39.46 %</tspan> (2,283,020 / 5,784,924 bytes)</text>
+<rect class="fuzzy" x="150" y="48" width="177.8" height="14" rx="2"/>
+<rect class="perfect" x="150" y="48" width="174.2" height="14" rx="2"/>
+<rect class="linked" x="150" y="48" width="174.1" height="14" rx="2"/>
+<text class="t" x="988" y="60" text-anchor="end"><tspan class="b">39.59 %</tspan> (2,290,348 / 5,784,924 bytes)</text>
 <text class="t b" x="12" y="86">Data (BOOT.BIN)</text>
 <rect class="todo" x="150" y="74" width="440" height="14" rx="3"/>
 <rect class="fuzzy" x="150" y="74" width="3.8" height="14" rx="2"/>
@@ -76,8 +76,8 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <rect class="edge" x="333.3" y="412.0" width="160.7" height="28.0"/>
 <text class="t b s l" x="338.3" y="428.0">VFPU code (unidentified)</text>
 </g>
-<text class="t b" x="508.0" y="144">Task overlays (12): 23.74 % (579,396 / 2,440,124 bytes)</text>
-<g><title>game_task: 554,668 / 1,408,660 bytes perfect (39.38 %), fuzzy 39.84 %, linked 39.36 %</title>
+<text class="t b" x="508.0" y="144">Task overlays (12): 24.04 % (586,724 / 2,440,124 bytes)</text>
+<g><title>game_task: 561,996 / 1,408,660 bytes perfect (39.90 %), fuzzy 40.36 %, linked 39.88 %</title>
 <rect class="linked" x="507.0" y="153.0" width="292.2" height="10.3"/>
 <rect class="linked" x="507.0" y="163.3" width="292.2" height="10.3"/>
 <rect class="linked" x="507.0" y="173.6" width="292.2" height="10.3"/>
@@ -87,9 +87,9 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <rect class="linked" x="507.0" y="214.9" width="292.2" height="10.3"/>
 <rect class="linked" x="507.0" y="225.2" width="292.2" height="10.3"/>
 <rect class="linked" x="507.0" y="235.6" width="292.2" height="10.3"/>
-<rect class="linked" x="507.0" y="245.9" width="198.3" height="10.3"/>
-<rect class="fuzzy" x="705.3" y="245.9" width="31.3" height="10.3"/>
-<rect class="todo" x="736.6" y="245.9" width="62.6" height="10.3"/>
+<rect class="linked" x="507.0" y="245.9" width="229.6" height="10.3"/>
+<rect class="fuzzy" x="736.6" y="245.9" width="41.7" height="10.3"/>
+<rect class="todo" x="778.3" y="245.9" width="20.9" height="10.3"/>
 <rect class="todo" x="507.0" y="256.2" width="292.2" height="10.3"/>
 <rect class="todo" x="507.0" y="266.5" width="292.2" height="10.3"/>
 <rect class="todo" x="507.0" y="276.8" width="292.2" height="10.3"/>
