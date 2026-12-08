@@ -1,0 +1,80 @@
+/* unit_09AE6678: overlay game_task.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09AE6678_game_task.
+ */
+#pragma optimize_for_size off
+
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef float f32;
+
+typedef struct Mtx {
+    f32 m[16];
+} __attribute__((aligned(16))) Mtx;
+
+extern void func_088606D0(char *, f32, f32, f32);
+
+static inline void rot_x(Mtx *m, float ang) {
+    float *pa = &ang;
+    asm {
+        lv.s S100, 0(pa)
+        vcst.s S101, VFPU_2_PI
+        vmul.s S100, S100, S101
+        vidt.q C000
+        vrot.q C010, S100, [0,C,S,0]
+        vrot.q C020, S100, [0,-S,C,0]
+        vidt.q C030
+        lv.q C100, 0(m)
+        lv.q C110, 0x10(m)
+        lv.q C120, 0x20(m)
+        vmmul.t E200, E100, E000
+        lv.q C230, 0x30(m)
+        vcst.t R203, 0
+        sv.q C200, 0(m)
+        sv.q C210, 0x10(m)
+        sv.q C220, 0x20(m)
+        sv.q C230, 0x30(m)
+    }
+}
+
+static inline void rot_y(Mtx *m, float ang) {
+    float *pa = &ang;
+    asm {
+        lv.s S100, 0(pa)
+        vcst.s S101, VFPU_2_PI
+        vmul.s S100, S100, S101
+        vrot.q C000, S100, [C,0,-S,0]
+        vidt.q C010
+        vrot.q C020, S100, [S,0,C,0]
+        vidt.q C030
+        lv.q C100, 0(m)
+        lv.q C110, 0x10(m)
+        lv.q C120, 0x20(m)
+        vmmul.t E200, E100, E000
+        lv.q C230, 0x30(m)
+        vcst.t R203, 0
+        sv.q C200, 0(m)
+        sv.q C210, 0x10(m)
+        sv.q C220, 0x20(m)
+        sv.q C230, 0x30(m)
+    }
+}
+
+#define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
+
+void func_09AE6678_game_task(char *a0) {
+    char *p = *(char **)(a0 + 0x190);
+
+    func_088606D0(p + 0x5590, 1.0f, 1.0f, 1.0f);
+    func_088606D0(p + 0x57E0, 1.0f, 1.0f, 1.0f);
+    func_088606D0(p + 0x5A30, 1.0f, 1.0f, 1.0f);
+    func_088606D0(p + 0x2500, 1.0f, 1.0f, 1.0f);
+    rot_x((Mtx *)(p + 0x56E0), ANG(*(u16 *)(a0 + 0x7EE)));
+    rot_x((Mtx *)(p + 0x5930), ANG(*(u16 *)(a0 + 0x7F2)));
+    rot_x((Mtx *)(p + 0x5B80), ANG(*(u16 *)(a0 + 0x7F6)));
+    rot_x((Mtx *)(p + 0x2650), ANG(*(u16 *)(a0 + 0x7FA)));
+    rot_y((Mtx *)(p + 0x56E0), ANG(*(u16 *)(a0 + 0x7F0)));
+    rot_y((Mtx *)(p + 0x5930), ANG(*(u16 *)(a0 + 0x7F4)));
+    rot_y((Mtx *)(p + 0x5B80), ANG(*(u16 *)(a0 + 0x7F8)));
+    rot_y((Mtx *)(p + 0x2650), ANG(*(u16 *)(a0 + 0x7FC)));
+}

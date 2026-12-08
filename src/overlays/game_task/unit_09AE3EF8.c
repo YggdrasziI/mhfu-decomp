@@ -1,0 +1,287 @@
+/* unit_09AE3EF8: 0x09AE3EF8-0x09AE5578, overlay game_task.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09AE3EF8_game_task.
+ */
+
+/* func_09AE3EF8_game_task: refreshes the state copy at +0x790+0x16 from
+ * +0x324 and dispatches func_09ACB520_game_task calls per state (same shape
+ * as func_09ADFBB8_game_task). Offsets are raw. */
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+
+extern s32 D_08A62D8C;
+extern s32 func_08865BAC(char *);
+extern s32 func_0888080C(s32 arg0, u16 arg1, s32 arg2);
+extern s32 func_0888553C(s32, s32, u16, s32, u16);
+extern s32 func_09ACB520_game_task(char *p, s32 n, s32 a, s32 b);
+
+void func_09AE3EF8_game_task(char *p) {
+    char *s = p + 0x790;
+
+    if ((u8)func_08865BAC(p) == 1) {
+        *(s32 *)(p + 0x40C) = func_0888080C(D_08A62D8C, *(u16 *)(p + 0x29A), 1);
+    }
+    if (*(u16 *)(p + 0x324) != *(s16 *)(s + 0x16)) {
+        *(s16 *)(s + 0x16) = *(u16 *)(p + 0x324);
+    }
+    switch (*(s16 *)(s + 0x16)) {
+    case 0x3E9:
+        func_09ACB520_game_task(p, 0x10, func_0888553C(D_08A62D8C, 0, 2, 1, 2), 0);
+        func_09ACB520_game_task(p, 0x4C, func_0888553C(D_08A62D8C, 1, 2, 2, 2), 0);
+        break;
+    case 0x3EA:
+        switch (*(u8 *)(p + 0x1E8)) {
+        case 0x20:
+        case 4:
+        case 5:
+            func_09ACB520_game_task(p, 0xC, func_0888553C(D_08A62D8C, 0, 2, 1, 2), 0);
+            func_09ACB520_game_task(p, 0x2A, func_0888553C(D_08A62D8C, 1, 2, 2, 2), 0);
+            func_09ACB520_game_task(p, 6, 0x13, 0);
+            break;
+        case 0x44:
+            func_09ACB520_game_task(p, 0xC, func_0888553C(D_08A62D8C, 0, 1, 1, 1), 0);
+            func_09ACB520_game_task(p, 0x2A, func_0888553C(D_08A62D8C, 1, 1, 2, 1), 0);
+            func_09ACB520_game_task(p, 2, 0x13, 0);
+            func_09ACB520_game_task(p, 0x2A, 0x12, 0);
+            break;
+        }
+        func_09ACB520_game_task(p, 0x10, 0x12, 0);
+        func_09ACB520_game_task(p, 0x24, 0x13, 0);
+        break;
+    case 0x3EB:
+        func_09ACB520_game_task(p, 0xC, func_0888553C(D_08A62D8C, 0, 2, 1, 2), 0);
+        func_09ACB520_game_task(p, 0x26, func_0888553C(D_08A62D8C, 1, 2, 2, 2), 0);
+        func_09ACB520_game_task(p, 6, 0x12, 0);
+        func_09ACB520_game_task(p, 0x1E, 0x13, 0);
+        func_09ACB520_game_task(p, 0x2C, 0x13, 0);
+        break;
+    case 0x3EC:
+    case 0x3ED:
+        func_09ACB520_game_task(p, 6, func_0888553C(D_08A62D8C, 0, 2, 1, 2), 0);
+        func_09ACB520_game_task(p, 0x46, func_0888553C(D_08A62D8C, 1, 2, 2, 2), 0);
+        func_09ACB520_game_task(p, 0x16, 0x13, 0);
+        func_09ACB520_game_task(p, 0x38, 0x12, 0);
+        func_09ACB520_game_task(p, 0x64, 0x13, 0);
+        break;
+    case 0x3EE:
+        func_09ACB520_game_task(p, 0x28, func_0888553C(D_08A62D8C, 0, 4, 1, 4), 0);
+        func_09ACB520_game_task(p, 0x3C, func_0888553C(D_08A62D8C, 1, 4, 2, 4), 0);
+        func_09ACB520_game_task(p, 0x50, func_0888553C(D_08A62D8C, 0, 4, 1, 4), 0);
+        func_09ACB520_game_task(p, 0x64, func_0888553C(D_08A62D8C, 1, 4, 2, 4), 0);
+        func_09ACB520_game_task(p, 0x9A, 0xF, 0);
+        func_09ACB520_game_task(p, 0x14, 0x12, 0);
+        func_09ACB520_game_task(p, 0x28, 0x12, 0);
+        func_09ACB520_game_task(p, 0xA4, 0x12, 0);
+        break;
+    case 0x3EF:
+        func_09ACB520_game_task(p, 0x26, func_0888553C(D_08A62D8C, 3, 4, 4, 4), 0);
+        func_09ACB520_game_task(p, 0x3A, func_0888553C(D_08A62D8C, 5, 4, 6, 4), 0);
+        func_09ACB520_game_task(p, 0x5C, func_0888553C(D_08A62D8C, 4, 4, 5, 4), 0);
+        func_09ACB520_game_task(p, 0x72, func_0888553C(D_08A62D8C, 3, 4, 6, 4), 0);
+        func_09ACB520_game_task(p, 0xA4, func_0888553C(D_08A62D8C, 3, 4, 4, 4), 0);
+        func_09ACB520_game_task(p, 0xB4, func_0888553C(D_08A62D8C, 5, 4, 6, 4), 0);
+        func_09ACB520_game_task(p, 0xD2, func_0888553C(D_08A62D8C, 4, 4, 5, 4), 0);
+        func_09ACB520_game_task(p, 0xE8, func_0888553C(D_08A62D8C, 3, 4, 6, 4), 0);
+        func_09ACB520_game_task(p, 0x18, 0x12, 0);
+        func_09ACB520_game_task(p, 0x28, 0x12, 0);
+        func_09ACB520_game_task(p, 0x82, 0x12, 0);
+        func_09ACB520_game_task(p, 0xA4, 0x12, 0);
+        func_09ACB520_game_task(p, 0xF6, 0x12, 0);
+        break;
+    case 0x3F0:
+        func_09ACB520_game_task(p, 4, func_0888553C(D_08A62D8C, 0, 4, 1, 4), 0);
+        func_09ACB520_game_task(p, 0x24, func_0888553C(D_08A62D8C, 0, 4, 1, 4), 0);
+        func_09ACB520_game_task(p, 4, 0x13, 0);
+        func_09ACB520_game_task(p, 0x2A, 0x13, 0);
+        func_09ACB520_game_task(p, 0x34, 0x12, 0);
+        break;
+    case 0x3F1:
+        func_09ACB520_game_task(p, 6, func_0888553C(D_08A62D8C, 0, 4, 1, 4), 0);
+        func_09ACB520_game_task(p, 0x46, func_0888553C(D_08A62D8C, 0, 2, 1, 2), 0);
+        func_09ACB520_game_task(p, 0x26, 0x13, 0);
+        func_09ACB520_game_task(p, 0x4C, 0x13, 0);
+        break;
+    case 0x3F2:
+        func_09ACB520_game_task(p, 0x24, func_0888553C(D_08A62D8C, 5, 4, 6, 4), 0);
+        func_09ACB520_game_task(p, 0x3A, func_0888553C(D_08A62D8C, 3, 4, 6, 4), 0);
+        func_09ACB520_game_task(p, 0x80, func_0888553C(D_08A62D8C, 5, 4, 6, 4), 0);
+        func_09ACB520_game_task(p, 0x96, func_0888553C(D_08A62D8C, 3, 4, 6, 4), 0);
+        func_09ACB520_game_task(p, 0x16, 0x12, 0);
+        func_09ACB520_game_task(p, 0x74, 0x13, 0);
+        break;
+    case 0x3F3:
+        func_09ACB520_game_task(p, 0x16, 0xF, 0);
+        func_09ACB520_game_task(p, 0xA, 0x12, 0);
+        func_09ACB520_game_task(p, 0x52, 0x12, 0);
+        break;
+    case 0x3F4:
+        func_09ACB520_game_task(p, 4, 0xE, 0);
+        func_09ACB520_game_task(p, 0x44, 0xF, 0);
+        func_09ACB520_game_task(p, 0xC, 0x12, 0);
+        func_09ACB520_game_task(p, 0x46, 0x13, 0);
+        func_09ACB520_game_task(p, 0x5E, 0x13, 0);
+        break;
+    case 0x3F5:
+        func_09ACB520_game_task(p, 0x18, func_0888553C(D_08A62D8C, 3, 4, 4, 4), 0);
+        func_09ACB520_game_task(p, 0x28, 0x12, 0);
+        break;
+    case 0x3F6:
+        func_09ACB520_game_task(p, 0x44, 0xD, 0);
+        func_09ACB520_game_task(p, 0x24, 0x14, 0);
+        func_09ACB520_game_task(p, 0x4A, 0x10, 0);
+        break;
+    case 0x3F7:
+        switch (*(u8 *)(p + 0x1E8)) {
+        case 0x20:
+            func_09ACB520_game_task(p, 0x14, 8, 0);
+            func_09ACB520_game_task(p, 0x18, 0x13, 0);
+            break;
+        case 4:
+        case 5:
+            func_09ACB520_game_task(p, 0xA, 0xE, 0);
+            func_09ACB520_game_task(p, 0x18, 0x13, 0);
+            break;
+        case 0x44:
+            func_09ACB520_game_task(p, 0x22, func_0888553C(D_08A62D8C, 3, 2, 4, 2), 0);
+            func_09ACB520_game_task(p, 0xA, 0xE, 0);
+            func_09ACB520_game_task(p, 0x20, 0x19, 0);
+            break;
+        }
+        func_09ACB520_game_task(p, 0x24, 0x13, 0);
+        break;
+    case 0x3F8:
+        func_09ACB520_game_task(p, 0x14, func_0888553C(D_08A62D8C, 3, 4, 4, 4), 0);
+        func_09ACB520_game_task(p, 8, 0x13, 0);
+        func_09ACB520_game_task(p, 0xE, 0x13, 0);
+        func_09ACB520_game_task(p, 0xC, 0xD, 0);
+        func_09ACB520_game_task(p, 0x62, 0x12, 0);
+        break;
+    case 0x3F9:
+        func_09ACB520_game_task(p, 0x20, func_0888553C(D_08A62D8C, 3, 4, 6, 4), 0);
+        func_09ACB520_game_task(p, 0x46, 0xF, 0);
+        func_09ACB520_game_task(p, 0xC8, func_0888553C(D_08A62D8C, 4, 4, 5, 4), 0);
+        func_09ACB520_game_task(p, 0x1C, 0x14, 0);
+        func_09ACB520_game_task(p, 0x2E, 0x13, 0);
+        break;
+    case 0x3FD:
+        func_09ACB520_game_task(p, 0x1E, func_0888553C(D_08A62D8C, 0, 4, 1, 4), 0);
+        func_09ACB520_game_task(p, 0x68, func_0888553C(D_08A62D8C, 5, 4, 6, 4), 0);
+        func_09ACB520_game_task(p, 0x14, 0x12, 0);
+        func_09ACB520_game_task(p, 0x1E, 0x12, 0);
+        func_09ACB520_game_task(p, 0x32, 0x12, 0);
+        func_09ACB520_game_task(p, 0x48, 0x12, 0);
+        func_09ACB520_game_task(p, 0x5C, 0x12, 0);
+        func_09ACB520_game_task(p, 0x68, 0x12, 0);
+        break;
+    case 0x3FE:
+        func_09ACB520_game_task(p, 0x1C, func_0888553C(D_08A62D8C, 0, 4, 1, 4), 0);
+        func_09ACB520_game_task(p, 0x52, func_0888553C(D_08A62D8C, 5, 4, 6, 4), 0);
+        func_09ACB520_game_task(p, 8, 0x10, 0);
+        func_09ACB520_game_task(p, 6, 0x15, 0);
+        func_09ACB520_game_task(p, 0x36, 0x10, 0);
+        func_09ACB520_game_task(p, 0x34, 0x15, 0);
+        func_09ACB520_game_task(p, 0x54, 0x10, 0);
+        func_09ACB520_game_task(p, 0x52, 0x15, 0);
+        func_09ACB520_game_task(p, 0x72, 0x10, 0);
+        func_09ACB520_game_task(p, 0x70, 0x15, 0);
+        func_09ACB520_game_task(p, 0x8C, 0x10, 0);
+        func_09ACB520_game_task(p, 0xAA, 0x10, 0);
+        func_09ACB520_game_task(p, 0xC8, 0x18, 0);
+        break;
+    case 0x3FF:
+        func_09ACB520_game_task(p, 4, 0x17, 0);
+        func_09ACB520_game_task(p, 8, 0x18, 0);
+        func_09ACB520_game_task(p, 0xC, 0x16, 0);
+        func_09ACB520_game_task(p, 0x2C, 0x14, 0);
+        func_09ACB520_game_task(p, 0x34, 0x14, 0);
+        func_09ACB520_game_task(p, 0x56, 0x13, 0);
+        func_09ACB520_game_task(p, 0x64, 0x13, 0);
+        func_09ACB520_game_task(p, 0x66, func_0888553C(D_08A62D8C, 5, 4, 6, 4), 0);
+        func_09ACB520_game_task(p, 0x80, 0x12, 0);
+        func_09ACB520_game_task(p, 0x86, 0x13, 0);
+        func_09ACB520_game_task(p, 0x94, 0x13, 0);
+        func_09ACB520_game_task(p, 0x9C, 0x13, 0);
+        break;
+    case 0x3FC:
+        func_09ACB520_game_task(p, 8, func_0888553C(D_08A62D8C, 7, 4, 8, 4), 0);
+        func_09ACB520_game_task(p, 0x1A, 0x15, 0);
+        func_09ACB520_game_task(p, 0x3C, 0x12, 0);
+        break;
+    case 0x424:
+    case 0x425:
+        func_09ACB520_game_task(p, 0xC, func_0888553C(D_08A62D8C, 7, 4, 8, 4), 0);
+        func_09ACB520_game_task(p, 0x60, func_0888553C(D_08A62D8C, 5, 4, 6, 4), 0);
+        func_09ACB520_game_task(p, 0x26, 0x14, 0);
+        func_09ACB520_game_task(p, 0x2A, 0x14, 0);
+        func_09ACB520_game_task(p, 0x54, 0x12, 0);
+        func_09ACB520_game_task(p, 0x6C, 0x12, 0);
+        break;
+    case 0x426:
+    case 0x42B:
+        func_09ACB520_game_task(p, 0xC, func_0888553C(D_08A62D8C, 9, 4, 0xA, 4), 0);
+        break;
+    case 0x427:
+        switch (*(u8 *)(p + 0x1E8)) {
+        case 0x20:
+            func_09ACB520_game_task(p, 0xE, 0x11, 0);
+            func_09ACB520_game_task(p, 0x40, 0x10, 0);
+            func_09ACB520_game_task(p, 0x46, func_0888553C(D_08A62D8C, 7, 4, 8, 4), 0);
+            break;
+        case 4:
+        case 5:
+            func_09ACB520_game_task(p, 0xE, 0x11, 0);
+            func_09ACB520_game_task(p, 0x40, 0x10, 0);
+            func_09ACB520_game_task(p, 0x46, func_0888553C(D_08A62D8C, 7, 4, 8, 4), 0);
+            break;
+        case 0x44:
+            func_09ACB520_game_task(p, 0x10, 9, 0);
+            func_09ACB520_game_task(p, 0xE, 0x11, 0);
+            func_09ACB520_game_task(p, 0x40, 0x10, 0);
+            func_09ACB520_game_task(p, 0x46, func_0888553C(D_08A62D8C, 7, 4, 8, 4), 0);
+            break;
+        }
+        break;
+    case 0x428:
+        func_09ACB520_game_task(p, 8, 0xB, 0);
+        func_09ACB520_game_task(p, 8, 0x10, 0);
+        func_09ACB520_game_task(p, 0x1E, 0x10, 0);
+        break;
+    case 0x42A:
+    case 0x431:
+        func_09ACB520_game_task(p, 0x12, func_0888553C(D_08A62D8C, 3, 4, 4, 4), 0);
+        func_09ACB520_game_task(p, 0x50, 0x10, 0);
+        func_09ACB520_game_task(p, 0x1E, 0x12, 0);
+        func_09ACB520_game_task(p, 0x3C, 0x13, 0);
+        func_09ACB520_game_task(p, 0x58, 0x12, 0);
+        func_09ACB520_game_task(p, 0x68, 0x12, 0);
+        func_09ACB520_game_task(p, 0x80, 0xD, 0);
+        break;
+    case 0x430:
+        func_09ACB520_game_task(p, 0x12, func_0888553C(D_08A62D8C, 3, 4, 4, 4), 0);
+        func_09ACB520_game_task(p, 0x16, 0x10, 0);
+        func_09ACB520_game_task(p, 0x1E, 0x12, 0);
+        func_09ACB520_game_task(p, 0x3C, 0x13, 0);
+        func_09ACB520_game_task(p, 0x58, 0x12, 0);
+        func_09ACB520_game_task(p, 0x68, 0x12, 0);
+        func_09ACB520_game_task(p, 0x80, 0xD, 0);
+        break;
+    case 0x42F:
+        func_09ACB520_game_task(p, 6, func_0888553C(D_08A62D8C, 9, 4, 0xA, 4), 0);
+        func_09ACB520_game_task(p, 0x24, 0x11, 0);
+        func_09ACB520_game_task(p, 0x42, func_0888553C(D_08A62D8C, 3, 4, 4, 4), 0);
+        func_09ACB520_game_task(p, 0x60, func_0888553C(D_08A62D8C, 3, 4, 6, 4), 0);
+        func_09ACB520_game_task(p, 0x7C, func_0888553C(D_08A62D8C, 5, 4, 6, 4), 0);
+        func_09ACB520_game_task(p, 0xB4, func_0888553C(D_08A62D8C, 0, 4, 1, 4), 0);
+        break;
+    case 0x42E:
+        func_09ACB520_game_task(p, 4, 0xC, 0);
+        func_09ACB520_game_task(p, 0x14, 0x12, 0);
+        func_09ACB520_game_task(p, 0x34, 0x12, 0);
+        func_09ACB520_game_task(p, 0x3E, 0x12, 0);
+        func_09ACB520_game_task(p, 0x78, 0x10, 0);
+        func_09ACB520_game_task(p, 0x118, func_0888553C(D_08A62D8C, 1, 4, 2, 4), 0);
+        break;
+    }
+}

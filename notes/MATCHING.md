@@ -4637,6 +4637,32 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 58 (2026-12-08, 0x09AE3CD0-0x09AE8C80: 21 of 21).
+  Five functions own the jump tables 0x09C0D3F0-0x09C0D548 (two for
+  func_09AE57A8_game_task; the zero words at 0x09C0D45C and 0x09C0D51C
+  kept as data), checked word by word. The two largest functions
+  (func_09AE3EF8_game_task, 0x1680 bytes, and func_09AE6BA0_game_task,
+  0x15E0) are call dispatches on a state code: compare chains with the
+  cases in ascending order (the reverse of the compares), shared bodies
+  as label groups, and the values that only branch to the end listed as
+  empty cases; the 170 call bodies of func_09AE3EF8_game_task were
+  generated from the assembly by a script. Two sequential flag tests on
+  the same mask where the original recomputes the `sltu`: write them in
+  different forms, or the compiler merges them (func_09AE57A8_game_task).
+  `andi 0x20; sltu; beqz`: `if ((s32)((x & 0x20) != 0) != 0)`
+  (func_09AE6BA0_game_task). A redundant `sel = 0;` written first in an
+  arm that falls into a shared `return sel;` puts the arm's last store in
+  the `b` delay slot (func_09AE8A90_game_task). A dead `b` to the
+  epilogue after a case body that rejoins a shared call: the cases
+  `break;`, `default: return;`, the call after the switch
+  (func_09AE8A20_game_task). `beqzl ptr` to the epilogue then plain
+  `bne`/`beqz` to a shared `return 0`: one `&&` chain, `return 1;
+  return 0;` (func_09AE3E30_game_task). A first guard `beq x, K, body`
+  then `b` to the epilogue: a one-case `switch (x) { case K: ... }`
+  (func_09AE3D30_game_task). `bnel` to a short else placed after the main
+  path: `if (x == 0) { long } else { short }` (func_09AE56C0_game_task).
+  A full-width copy of a `u16` parameter in the wrong saved register:
+  take it as `s32` and switch on a `u16` local (func_09AE8788_game_task).
 - game_task batch 57 (2026-12-08, 0x09AE19A0-0x09AE3CD0: 23 of 23).
   Eight functions own the jump tables 0x09C0D2E0-0x09C0D3F0 (the zero
   words at 0x09C0D2FC, 0x09C0D364 and 0x09C0D3CC kept as data), checked
