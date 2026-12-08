@@ -4637,6 +4637,25 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 54 (2026-12-08, 0x09ADC150-0x09ADD620: 21 of 21).
+  func_09ADCED8_game_task owns jtbl_09C0D188 (15 words, the zero word at
+  0x09C0D1C4 kept as data), checked word by word. Most functions are
+  state-machine steps on the byte at +0x1D5 (a `switch`, cases in
+  ascending order) with the `sltu`-keeping flag test of batch 53; a `u8`
+  inline helper returning `(x & 1) ? 1 : 0` also keeps it
+  (func_09ADCBC8_game_task, func_09ADD158_game_task). A float-to-unsigned
+  conversion kept at run time (`trunc.w.s` with the `0x4F000000` test,
+  then `divu`): divide by `(u32)(f * 0.5f)` computed from a float local;
+  the literal `(u32)13.0f` folds the whole division
+  (func_09ADC868_game_task). `beql A` then `bnel B` to an else-call, two
+  copies of the call: `if (x == A || x == B) call1; else call2;`; an inner
+  `case A: case B:` swaps the constants (func_09ADD010_game_task). Float
+  stores built with `lui`/`ori`: s32 bit-pattern stores; `beq` to a body
+  then `b` over it with a duplicated load in its slot: a one-case
+  `switch (mode) { case 1: ... }` (func_09ADD378_game_task). A flag set in
+  a `jal` delay slot: assign it before the call in the source
+  (func_09ADCBC8_game_task). A byte-field address kept in a saved register
+  (`addiu s0, s1, 0x1D5`): a real struct member (func_09ADD560_game_task).
 - game_task batch 53 (2026-12-08, 0x09ADAA28-0x09ADC150: 20 of 21).
   func_09ADB770_game_task owns jtbl_09C0D138 (8 words) and
   func_09ADBCE8_game_task jtbl_09C0D158 (11 words, case 7 to the end; the
