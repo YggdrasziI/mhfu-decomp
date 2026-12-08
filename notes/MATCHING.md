@@ -4637,6 +4637,27 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 55 (2026-12-08, 0x09ADD620-0x09AE0618: 20 of 21).
+  func_09ADD6E0_game_task, func_09ADDF58_game_task and
+  func_09ADEC68_game_task own the contiguous jump tables 0x09C0D1C8 (6
+  words), 0x09C0D1E0 (24) and 0x09C0D240 (20), checked word by word.
+  func_09ADF8A8_game_task stays NonMatching (98.41 %): the code is the
+  same, but splat names the fields of the 0x20-byte bss record
+  D_09C12308_game_task as their own symbols, and the `seh` of the zero
+  just stored to the index only appears with member access (separate
+  externs fold it, 91.59 %). A guard that compiles to `beqz x, body` then
+  `b` to the epilogue with `lw ra` in its slot: `switch (x) { case 0:
+  ...; break; default: break; }` (func_09ADDA70_game_task). A byte
+  stored then reused through `andi 0xff` instead of an `lbu` reload: test
+  the assignment itself, `if ((f32)(u32)(o->b = ...) <= 0.0f)`
+  (func_09ADD778_game_task, func_09ADDBF0_game_task), or store a `u8`
+  local and test it (func_09ADDE20_game_task). `== 1` tested (`beql`)
+  before `== 0` (`beqzl`) with the case-0 body first: a `switch` with
+  case 0 written first (func_09ADDAF8_game_task). A float accumulate with
+  swapped `add.s` operands: `t = p->f; t += K; p->f = t;`
+  (func_09ADF958_game_task). Dead copies of the first instruction at
+  every case label and `beq; nop` instead of `beql`: an empty case
+  written `return;` instead of `break;` (func_09ADFBB8_game_task).
 - game_task batch 54 (2026-12-08, 0x09ADC150-0x09ADD620: 21 of 21).
   func_09ADCED8_game_task owns jtbl_09C0D188 (15 words, the zero word at
   0x09C0D1C4 kept as data), checked word by word. Most functions are
