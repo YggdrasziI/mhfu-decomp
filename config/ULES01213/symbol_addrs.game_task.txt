@@ -1,0 +1,6 @@
+// game_task.ovl only (overlays of one slot share addresses).
+// func_09AF1BA8_game_task is a vtable tail call (jr $t9, no frame) followed by
+// a second function that has no label of its own: both sizes are given so
+// splat ends the first one at its padding nop.
+func_09AF1BA8_game_task = 0x09AF1BA8; // type:func size:0x20
+func_09AF1BC8_game_task = 0x09AF1BC8; // type:func size:0x60

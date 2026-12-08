@@ -4637,6 +4637,25 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 63 (2026-12-08, 0x09AF0FA8-0x09AF4288: 24 functions in
+  23 units). func_09AF1BA8_game_task is a vtable tail call followed by a
+  function without a label, func_09AF1BC8_game_task (the destructor shape
+  of func_09AB46F0_game_task); both are declared with their sizes in the
+  new config/ULES01213/symbol_addrs.game_task.txt, game_task's own symbol
+  file (the overlays of one slot share addresses). func_09AF1C28_game_task
+  (0x2088 bytes) is a 70-case `switch` compiled to a `beql` chain, its
+  cases generated from the assembly. func_09AF40F8_game_task owns the
+  jump table 0x09C0D6F8 (zero word 0x09C0D714 kept as data); an `addiu`
+  of a case constant overwritten at once is a `case K: default:` whose
+  branch was dropped. A switch constant left in `$a3`: pass it as the
+  last argument of every virtual call after the switch
+  (func_09AF1A40_game_task). A global loaded before a field it is
+  compared with, operands in the field-first order: cache the global in
+  a local first (func_09AF18D8_game_task). `addu` with base and index
+  swapped on stride-2 and stride-4 fields: index typed arrays at the
+  field offset, `((u8 (*)[2])(b + 0x57))[i][0]`
+  (func_09AF1220_game_task). A byte load before `move s0, a0`: declare
+  the callee's byte parameter `s32` (func_09AF4090_game_task).
 - game_task batch 62 (2026-12-08, 0x09AEE5D8-0x09AF0FA8: 23 of 23).
   Seven functions own the jump tables 0x09C0D560-0x09C0D6F8 (the zero
   words at 0x09C0D5B4, 0x09C0D5D4 and 0x09C0D66C kept as data), checked
