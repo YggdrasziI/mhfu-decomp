@@ -4637,6 +4637,25 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 56 (2026-12-08, 0x09AE0618-0x09AE19A0: 23 of 23).
+  func_09AE0830_game_task and func_09AE1238_game_task own the jump tables
+  0x09C0D290 (6 words) and 0x09C0D2A8 (14 words; cases written 0-9, 12,
+  10, 11, 13 in the original block order), checked word by word. Four
+  VFPU distance steps (func_09AE1490_game_task to func_09AE1850_game_task)
+  share one template: an inline `asm { }` distance helper, a `switch` with
+  case 0 first, the angle tests written `if (d >= 0x8000) { ... } else
+  { ... }` (keeps 0x8000 in `$v1` and the `bnez` polarity), and
+  `step = 0x200;` before the absolute value, not just before the clamp
+  (the constant goes in the delay slot of the first `bnez`). Two address
+  setups before an asm block that a later call reuses come out swapped:
+  pointer locals in the original order, passed to both
+  (func_09AE1490_game_task). `slt` against `sltu` on a `(u16)` angle
+  difference: make the difference `s32` (func_09AE1710_game_task); the
+  unsigned compares after `andi 0xFFFF`: a `u32` local set to `(u16)(a -
+  b)` (func_09AE1360_game_task). A float field stored by `lui`/`ori`/`sw`:
+  an s32 bit-pattern store (func_09AE0830_game_task). `beql x, K` into the
+  second of two calls came out `bnel` with the arms swapped: test `!= K`
+  with the arms in the other order (func_09AE0618_game_task).
 - game_task batch 55 (2026-12-08, 0x09ADD620-0x09AE0618: 20 of 21).
   func_09ADD6E0_game_task, func_09ADDF58_game_task and
   func_09ADEC68_game_task own the contiguous jump tables 0x09C0D1C8 (6
