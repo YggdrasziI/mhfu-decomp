@@ -4637,6 +4637,32 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 51 (2026-12-08, 0x09AD82C8-0x09AD9A10: 21 of 21, no
+  data). func_09AD82C8_game_task reads `$a0`: its callers pass the entity
+  (a `(void)` prototype moves the next index into `$a0`, 95-97 %);
+  unit_09AC1BC0.c was corrected to one argument and still matches.
+  `return a || b;` gives `sltu; bnez` where the original has `beql; b;
+  addiu 1`: `if (a) return 1; return b != 0;` (func_09AD8588_game_task).
+  Adjacent range tests with `slti` re-tested in a `bnel` slot: one `if (x
+  >= lo && x < hi) return k;` per range, also when two ranges return the
+  same value (func_09AD82C8_game_task). Three tests building 0/1 (`beql`
+  with 1, `bnez`, `bnel` with 0): one `||` condition, `if (F == 0 || a !=
+  0 || b == 0) return 1; return 0;` (func_09AD8848_game_task). Only the
+  last compare a `beql`: every value in one case group, its last source
+  label takes the `beql` (func_09AD8358_game_task). `case 0: break;` and a
+  single `return f;` after the switch, not `case 0: return f;`
+  (func_09AD84C0_game_task). `add.s` operands swapped: `f = base; f +=
+  k;`. Two 16-byte stack locals swapped: swap their declarations
+  (func_09AD9470_game_task, func_09AD9508_game_task). Float call results in
+  the wrong saved FPR: assign them back to the parameter, `a = f(s, a);`;
+  `addu s0, a1` before the `mov.s` of the own prologue: the integer
+  parameter after the float ones (func_09AD9860_game_task). In
+  func_09AD8880_game_task (0xBF0): an extra `andi 0xff` before a switch on
+  a byte -> an `s32` selector assigned `(u8)expr`; `andi 0xffff` on an
+  `lhu` value before a call -> `field & 0xFFFF` at that call; a
+  `beqzl`/`b` selection -> a ternary; `x + (0x10000 - x)` folded -> `x +=
+  0x10000 - x;`. `bltzl`/`srl`/`or` after an `lhu`: `(f32)(u32)u16`
+  (func_09AD9820_game_task).
 - game_task batch 50 (2026-12-07, 0x09AD7658-0x09AD82C8: 21 of 21, no
   data), with func_09AD52C8_game_task from batch 49. Only the FPU registers
   of a few `add.s`/`sub.s` lines after a VFPU transform differ, and no
