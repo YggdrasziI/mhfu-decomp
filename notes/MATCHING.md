@@ -4637,6 +4637,26 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 53 (2026-12-08, 0x09ADAA28-0x09ADC150: 20 of 21).
+  func_09ADB770_game_task owns jtbl_09C0D138 (8 words) and
+  func_09ADBCE8_game_task jtbl_09C0D158 (11 words, case 7 to the end; the
+  zero word at 0x09C0D184 kept as data), both checked word by word.
+  func_09ADAA30_game_task stays NonMatching at 99.85 % (the id at +0x29A
+  in a2 instead of a3 in the inlined conv_id/base_id/map_id chain, the
+  family of func_09AD0A38_game_task); its jump table at 0x09C0D0E8 (19
+  words) already matches and stays in data. `andi; sltu; bnez` on a masked
+  flag: `if ((s32)((x & 1) != 0) == 0)` in C or `(bool) (x & 1) == 0` in
+  C++ (func_09ADB830_game_task and its five siblings). A virtual tail call
+  ending in `jr $t9` needs `#pragma exceptions off` (68 % without it,
+  func_09ADC010_game_task). Unrolled loop setting a byte per entry: post-
+  increment the index pointer in the body, `e = base + (*idx++ << 4);`
+  (func_09ADAFD8_game_task). Two case groups setting different constant
+  arguments of one call while another case has its own copy: a `goto` to a
+  shared `call:` label (func_09ADBDD0_game_task). The `slt x, 0x8000` test
+  falling through to the negative path: `if (diff >= 0x8000) {neg} else
+  {pos}` (func_09ADC050_game_task). A guard whose failure path shares a
+  call with inner failures (`beql x, K` then `b else`): a one-case switch
+  with a `goto skip` past the shared call (func_09ADAA30_game_task).
 - game_task batch 52 (2026-12-08, 0x09AD9A10-0x09ADAA28: 21 of 21, no
   data). func_09AC8EE0_game_task now takes four parameters: every caller
   sets `$a2` and `$a3` to zero and the unit still matches.
