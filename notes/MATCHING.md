@@ -4637,6 +4637,27 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 59 (2026-12-08, 0x09AE8C80-0x09AEA600: 23 of 23).
+  Mostly small state-machine steps (a `switch` on the byte at +0x1D5,
+  cases in ascending order) with virtual calls through slot 0x88. A
+  switch compare constant loaded into `$a3` instead of `$v1`
+  (`addiu a3, zero, K; beql`) when a later call never sets `$a3`: the
+  call takes K as its fourth argument, and the compiler reuses the
+  register (func_09AE9E78_game_task, func_09AEA180_game_task; both
+  stopped at 99.93 % with a two-argument method). A field address kept
+  in a temporary (`addiu t0, s0, 0x1D5; sb 0(t0)`): a real struct with
+  named fields instead of raw-offset macros (func_09AEA0A0_game_task).
+  A register pair swapped regardless of declaration order: the order of
+  the assignments decides (`q = p + 0x790;` before the table load,
+  func_09AE90B8_game_task, func_09AE91D8_game_task). `bnez tbl, body`
+  then `b end`: an early `return ret;` on the table guard, one exit for
+  the rest. A counter loop entered at its body: `i = 1; do { } while (i
+  != 0);`. Float truncation added to an `s16` field without `seh`:
+  `field += (s16)f;` (func_09AE92D0_game_task). `beqzl v0` with the
+  reset store in the slot: `if (h != 0) { ... } else { reset; }`
+  (func_09AE8CA0_game_task). `mfc1` into `v0` and extended before a
+  call where the original moves into `a2` directly: the callee
+  parameter is `s32`, not `s16` (func_09AEA3A8_game_task).
 - game_task batch 58 (2026-12-08, 0x09AE3CD0-0x09AE8C80: 21 of 21).
   Five functions own the jump tables 0x09C0D3F0-0x09C0D548 (two for
   func_09AE57A8_game_task; the zero words at 0x09C0D45C and 0x09C0D51C
