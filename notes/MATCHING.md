@@ -4637,6 +4637,20 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 60 (2026-12-08, 0x09AEA600-0x09AEC2C0: 23 of 23).
+  The same family of state-machine steps, most on the first draft. Raw
+  `char *` offsets keep a field address in an extra saved register
+  (`addiu s0, s2, 0x1D5`, or `addiu v1, s, 0x248; swc1 0(v1)`): typed
+  struct members fix it, and `#pragma opt_common_subs off` makes it
+  worse (func_09AEB160_game_task, func_09AEB520_game_task). A base
+  plus offset passed to two calls merged into one saved register: write
+  it differently at the second use (`(char *)q + 0x20` then
+  `(char *)&q[0x20]`, func_09AEB520_game_task). The switch value reused
+  for the store (`addiu v0, a1, 1`): `u8 st = p->f1D5; switch (st)` and
+  `p->f1D5 = st + 1`; where the original reloads the byte, `p->f1D5++`
+  (func_09AEB2B8_game_task). A field stored then reused in a runtime
+  `mult`/`cvt.s.w`/`sra` that our build folds into constants: read the
+  field back instead of a literal (func_09AEBEB8_game_task).
 - game_task batch 59 (2026-12-08, 0x09AE8C80-0x09AEA600: 23 of 23).
   Mostly small state-machine steps (a `switch` on the byte at +0x1D5,
   cases in ascending order) with virtual calls through slot 0x88. A
