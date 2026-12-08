@@ -4637,6 +4637,23 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 61 (2026-12-08, 0x09AEC2C0-0x09AEE5D8: 22 of 22).
+  func_09AEE2E8_game_task owns the jump table 0x09C0D548 (6 words),
+  checked word by word. An inner `switch` whose other values return
+  straight to the epilogue (`b` with `lw ra` in the slot): `default:
+  return;` written first, before the cases. The same inlined block on
+  two paths where one copy has a store out of place: a second helper
+  with the two stores swapped (func_09AEC2C0_game_task). A constant
+  computed at run time (`mult`, signed `/2` through `sra`, `cvt.s.w`):
+  an `s32` local holding it plus `#pragma opt_propagation off`
+  (func_09AED950_game_task). `c.ngt.s` + `bc1t` past the body: a
+  negated early exit `if (!(a > b)) break;`. Float constants built by
+  `lui`/`ori` and stored with `sw` where ours loads an integer and
+  converts: write the bit pattern, `*(s32 *)&f = 0x45BB8000;`
+  (func_09AEC930_game_task). A store in the `jal` delay slot: write it
+  last among the stores before the call (func_09AECEF0_game_task). A
+  scaled index first in `addu`: `(char *)(i * 0x40) + (s32)p`
+  (func_09AEDF40_game_task).
 - game_task batch 60 (2026-12-08, 0x09AEA600-0x09AEC2C0: 23 of 23).
   The same family of state-machine steps, most on the first draft. Raw
   `char *` offsets keep a field address in an extra saved register
