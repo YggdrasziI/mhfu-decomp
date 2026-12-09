@@ -1,0 +1,46 @@
+/* func_09B08CB0_game_task (game_task.ovl, ULES01213): two-state step on
+ * the byte at 0x1D5: state 0 advances it and applies id 0x19 with
+ * func_09AC5228_game_task; state 1, when func_08864348 reports key 16.0 on
+ * the block at 0x80, calls func_09B645E8_game_task with an id chosen from
+ * the byte at 0x1E8, then calls func_09B0DDC8_game_task once bit 0 of the
+ * halfword at 0xBC is clear.
+ */
+
+typedef int s32;
+typedef unsigned char u8;
+typedef unsigned short u16;
+
+extern char *D_09C18FD0_game_task;
+
+extern s32 func_08864348(char *, s32, float);
+extern void func_09AC5228_game_task(char *, s32, s32, s32);
+extern void func_09B0DDC8_game_task(char *);
+extern void func_09B645E8_game_task(char *, char *, s32);
+
+void func_09B08CB0_game_task(char *o) {
+    switch (*(u8 *)(o + 0x1D5)) {
+    case 0:
+        *(u8 *)(o + 0x1D5) = *(u8 *)(o + 0x1D5) + 1;
+        func_09AC5228_game_task(o, 0x19, 0, 0);
+        break;
+    case 1:
+        if (func_08864348(o + 0x80, 0, 16.0f) != 0) {
+            switch (*(u8 *)(o + 0x1E8)) {
+            case 0x10:
+            case 0x23:
+                func_09B645E8_game_task(D_09C18FD0_game_task, o, 5);
+                break;
+            case 0xD:
+                func_09B645E8_game_task(D_09C18FD0_game_task, o, 5);
+                break;
+            case 0x1E:
+                func_09B645E8_game_task(D_09C18FD0_game_task, o, 0xE);
+                break;
+            }
+        }
+        if ((s32)((*(u16 *)(o + 0xBC) & 1) != 0) == 0) {
+            func_09B0DDC8_game_task(o);
+        }
+        break;
+    }
+}

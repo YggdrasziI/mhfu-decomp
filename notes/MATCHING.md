@@ -4637,6 +4637,19 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 72 (2026-12-09, 0x09B080D8-0x09B099A8: 24 of 24). Jump
+  table 0x09C0DDE8 (func_09B087D0_game_task) owned. A family of state
+  steps on the byte at +0x1D5 ending in func_09B0DDC8_game_task, all from
+  one template (unit_09B08070.c); a two-case `beql 1` / `beqzl 0` dispatch
+  is a `switch` with `case 0` first, never an if/else chain. Grouped case
+  labels of an inner switch come out in reverse: for 0x23 then 0x10,
+  write `case 0x10: case 0x23:` (func_09B08CB0_game_task,
+  func_09B08A18_game_task). A `bnel` where the original has `beql` with
+  the two bodies swapped: invert the condition and swap the bodies
+  (func_09B08DC0_game_task). The `sltu` of a bit test kept by a
+  `static inline u8` helper returning `(x & 1) != 0`, when the
+  `(s32)(...) == 0` form is not enough (func_09B080D8_game_task,
+  func_09B09158_game_task).
 - game_task batch 71 (2026-12-09, 0x09B04AD0-0x09B080D8: 23 of 24).
   Jump tables 0x09C0DD70 (func_09B07D28_game_task) and 0x09C0DD90
   (func_09B07DF0_game_task; the zero word 0x09C0DDE4 kept as data)
