@@ -1,0 +1,31 @@
+/* unit_09B03110: 0x09B03110-0x09B031A0, overlay game_task.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09B03110_game_task.
+ */
+
+/* func_09B03110_game_task (game_task.ovl, ULES01213) */
+typedef int s32;
+typedef short s16;
+typedef unsigned char u8;
+typedef float f32;
+
+extern void func_09AD8638_game_task(char *self);
+extern void func_09AC5228_game_task(char *, s32, s32, s32);
+
+void func_09B03110_game_task(char *self) {
+    *(s16 *)(self + 0x2BA) = 5;
+    switch (*(u8 *)(self + 0x1D5)) {
+    case 0:
+        *(u8 *)(self + 0x1D5) += 1;
+        func_09AD8638_game_task(self);
+        *(f32 *)(self + 0x4B0) = 1.0f;
+        func_09AC5228_game_task(self, 1, 0, 0);
+        *(s32 *)(self + 0x200) = 0x468AF900; /* 17788.5f */
+        *(s32 *)(self + 0x204) = 0;
+        *(s32 *)(self + 0x208) = 0x4688789A; /* 17468.3f */
+        *(s32 *)(self + 0x1F4) = 0x63FF;
+        break;
+    case 1:
+        break;
+    }
+}

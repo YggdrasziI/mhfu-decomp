@@ -4637,6 +4637,26 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 70 (2026-12-09, 0x09B01ED8-0x09B04AD0: 23 of 23, with
+  func_09B00BC8_game_task of batch 69). Jump tables 0x09C0DC10
+  (func_09B02500_game_task), 0x09C0DC30 (func_09B02CB0_game_task),
+  0x09C0DC60 (func_09B03458_game_task), 0x09C0DC80
+  (func_09B038F8_game_task), 0x09C0DCC0 (func_09B03F50_game_task) and
+  0x09C0DD00 (func_09B04840_game_task) owned; the zero words 0x09C0DC2C,
+  0x09C0DC5C, 0x09C0DC7C, 0x09C0DCBC and 0x09C0DD1C kept as data. A
+  just-decremented field converted to float (`mtc1` of the register, not
+  `lwc1`): `t = --field; ... (f32)t` (func_09B038F8_game_task,
+  func_09B03F50_game_task, func_09B02500_game_task). `slti at, v, 0x100`
+  instead of `slti v1`: write `v > 0xFF`, not `v >= 0x100`
+  (func_09B04650_game_task). A float constant built with `lui`/`ori`,
+  or a float store from a GPR: the speed setting, or store the bit pattern
+  as an integer (func_09B03110_game_task, func_09B03290_game_task). One
+  constant stored to two fields: two statements, not a chained assignment
+  (func_09B03290_game_task). A byte switch with cases 0/1/2 compared
+  ==2, ==1, ==0 and a `beql` to the epilogue first: an empty last
+  `case 2: break;` (func_09B02E38_game_task). A `beql` chain on a
+  halfword with two values sharing a body: an inner `switch`, not an
+  if/else chain (func_09B02500_game_task).
 - game_task batch 69 (2026-12-09, 0x09B00200-0x09B01ED8: 22 of 23 in
   this batch, func_09B00BC8_game_task matched later). Jump tables
   0x09C0DBA8 (func_09B00200_game_task; the zero word 0x09C0DBD4 kept as
