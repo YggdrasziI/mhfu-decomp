@@ -4637,6 +4637,20 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 75 (2026-12-09, 0x09B0D0C8-0x09B0E980: 25 functions in
+  24 units). func_09B0DDC8_game_task ends in a vtable tail call and is
+  followed by a function without a label, func_09B0DE58_game_task; both
+  are declared with their sizes in symbol_addrs.game_task.txt, as for
+  func_09AF1BA8_game_task, and share one unit. Jump tables 0x09C0DF18,
+  0x09C0DF40, 0x09C0DF68, 0x09C0DF98 (func_09B0DE58_game_task),
+  0x09C0DFB8 and 0x09C0DFF0 owned. A `switch` on a masked argument
+  that is then passed on raw: an `s32` parameter and `switch ((u16)a)`
+  (func_09B0E230_game_task). A virtual-call argument with no register
+  set: write the constant left from a compare as the argument
+  (func_09B0E698_game_task). A float array at a field offset whose index
+  is added before the base: `((f32 *)(p + K))[i]`
+  (func_09B0E008_game_task). A one-case `switch` for a test that returns
+  1 through `b` to the epilogue (func_09B0E790_game_task).
 - game_task batch 74 (2026-12-09, 0x09B0BCE8-0x09B0D0C8: 24 of 24). Jump
   table 0x09C0DEF0 (func_09B0CD00_game_task) owned. State steps called
   from a jump table with a passed-through second argument take that

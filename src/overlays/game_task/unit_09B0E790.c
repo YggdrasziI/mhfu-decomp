@@ -1,0 +1,24 @@
+/* unit_09B0E790: 0x09B0E790-0x09B0E7E0, overlay game_task.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09B0E790_game_task.
+ */
+
+/* func_09B0E790_game_task (game_task.ovl, ULES01213) */
+#pragma optimize_for_size off
+typedef int s32;
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef float f32;
+
+extern u8 func_09ADA1B8_game_task(char *self, u16 id, f32 range, s32 mode);
+
+u8 func_09B0E790_game_task(char *self, u8 flag) {
+    switch (flag) {
+    case 1:
+        if (func_09ADA1B8_game_task(self, 1, *(f32 *)(self + 0x650), 1) == 1) {
+            return 1;
+        }
+        break;
+    }
+    return 0;
+}
