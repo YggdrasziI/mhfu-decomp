@@ -4637,6 +4637,28 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 67 (2026-12-09, 0x09AFA0B8-0x09AFD858: 23 of 23).
+  Jump tables 0x09C0D840 (func_09AFA0B8_game_task), 0x09C0D868
+  (func_09AFBC68_game_task), 0x09C0D898 (func_09AFC0C0_game_task),
+  0x09C0D8D0 (func_09AFC8D0_game_task, 53 words) and 0x09C0D9A8
+  (func_09AFD2F8_game_task) owned, the zero words 0x09C0D8CC and
+  0x09C0D9A4 kept as data. A jump table one word short (`sltiu` bound
+  0x34 for 0x35): the last entry points at the exit, so write an empty
+  `case 0x41D: break;` (func_09AFC8D0_game_task). `beq 1` first with the
+  case-0 block laid out first: a `switch` with `case 0` before `case 1`,
+  not `if / else if` (func_09AFBB80_game_task); case 0 falling into a
+  shared case 1 without `default` (func_09AFB4F8_game_task). A flag
+  guarding a whole body with `beqz` and `b end`: a one-case `switch`
+  (func_09AFAAB0_game_task). `slt` for `sltu`: an `u32` local and
+  `0x8000u` (func_09AFABD8_game_task). A byte that is the switch value
+  and incremented in the `beql` slot: `p[K] = ((u8 *)p)[K] + 1;`
+  (func_09AFB0D0_game_task). Three floats copied as load/store pairs:
+  member by member; a 12-byte local 4 bytes too high: `f32 v[4]`
+  (func_09AFBD70_game_task). A sparse `switch` returning addresses with
+  `addu v0, zero, zero` in the first slot: `r = 0;`, assignments and
+  one `return r;` (func_09AFBF28_game_task). A global's `lw a0` loaded
+  before the other arguments: the trailing parameters `s32`; `x > 10`
+  for `slti at, v0, 0xb` (func_09AFA0B8_game_task).
 - game_task batch 66 (2026-12-09, 0x09AF7498-0x09AFA0B8: 22 of 23).
   Dispatchers func_09AF7880_game_task, func_09AF7EF0_game_task and
   func_09AF9CF8_game_task own the jump tables 0x09C0D7B0 (19 words; the

@@ -1,0 +1,33 @@
+/* unit_09AFBD70: 0x09AFBD70-0x09AFBE50, overlay game_task.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09AFBD70_game_task.
+ */
+
+/* func_09AFBD70_game_task (game_task.ovl, ULES01213) */
+typedef int s32;
+typedef float f32;
+
+typedef struct Vec3 {
+    f32 x, y, z;
+} Vec3;
+
+extern s32 func_08864348(char *, s32, f32);
+extern char *func_0886421C(char *, s32);
+extern s32 func_08866284(char *);
+extern s32 func_08865F8C(char *, s32, s32, s32, s32, Vec3 *, s32, s32, s32);
+
+void func_09AFBD70_game_task(char *o, s32 n, s32 id, s32 node) {
+    f32 v[4]; /* 16 bytes: a 12-byte local lands 4 bytes too high */
+    f32 f = (f32)n;
+
+    if (*(f32 *)(o + 0x4B0) != 1.0f && f == 2.0f) {
+        f *= *(f32 *)(o + 0x4B0);
+    }
+    if (func_08864348(o + 0x80, 0, f) != 0) {
+        Vec3 *src = (Vec3 *)(func_0886421C(o + 0x80, node) + 0x100);
+        v[0] = src->x;
+        v[1] = src->y;
+        v[2] = src->z;
+        func_08865F8C(o, id, 0, func_08866284(o), node, (Vec3 *)v, 0xF, 0, 0);
+    }
+}
