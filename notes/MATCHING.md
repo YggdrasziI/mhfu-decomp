@@ -4637,6 +4637,22 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 68 (2026-12-09, 0x09AFD858-0x09B00200: 22 of 23).
+  Jump tables 0x09C0DA28 (func_09AFD858_game_task, 53 words; the zero
+  word 0x09C0DAFC kept as data), 0x09C0DB50 (func_09AFF500_game_task)
+  and 0x09C0DB70 (func_09AFF5A8_game_task) owned. func_09AFEA90_game_task
+  is NonMatching (99.78 %): the a3/a2 register choice in the inlined id
+  mapping of the func_09ADAA30_game_task family; its table 0x09C0DB00
+  stays in data. A `beq x, K` to an inner test and a `b` to a shared call
+  on the other path: `switch (x) { case K: if (c) return; break; }` then
+  the call (func_09AFE970_game_task). A compare chain 3, 2, 1 into a
+  default body that reloads each constant: `case 0: default:` first, then
+  1, 2, 3 (func_09AFE868_game_task). A materialised `xor; sltiu` compare
+  in a `&&` chain: its own statement, `if ((s32)(a == b) == 0) continue;`
+  (func_09AFE9B8_game_task). Source vector components loaded before the
+  object fields: copy them to `f32` locals in that order first
+  (func_09AFF738_game_task). Floats built with `lui`/`ori` and `mtc1`
+  instead of a literal load: the speed setting (func_09AFFCE8_game_task).
 - game_task batch 67 (2026-12-09, 0x09AFA0B8-0x09AFD858: 23 of 23).
   Jump tables 0x09C0D840 (func_09AFA0B8_game_task), 0x09C0D868
   (func_09AFBC68_game_task), 0x09C0D898 (func_09AFC0C0_game_task),
