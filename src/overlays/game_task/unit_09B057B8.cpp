@@ -1,0 +1,76 @@
+/* unit_09B057B8: 0x09B057B8-0x09B05A60, overlay game_task.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09B057B8_game_task.
+ */
+
+typedef signed char s8;
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef int s32;
+
+extern "C" {
+extern u16 D_09CE5008[];
+extern u16 D_09CE5220[];
+}
+
+static inline bool is_plain(u16 id) {
+    if (id == 0xFFFF) {
+        return true;
+    }
+    return D_09CE5008[id] == 0;
+}
+
+static inline u16 map_id(u16 id) {
+    u16 v;
+
+    if (id == 0xFFFF) {
+        return id;
+    }
+    v = D_09CE5220[id];
+    return (v != 0xFFFF) ? v : id;
+}
+
+static inline u16 base_id(u16 id) {
+    if (is_plain(id) == 1) {
+        return id;
+    }
+    return map_id(id);
+}
+
+static inline u16 cur_id(char *p) {
+    u16 id = *(u16 *)(p + 0x29A);
+
+    if (id == 0xFFFF) {
+        return id;
+    }
+    return base_id(id);
+}
+
+extern "C" s32 func_09B057B8_game_task(char *p, u8 mode) {
+    char *q = p + 0x790;
+
+    switch (mode) {
+    default:
+        return 0;
+    case 0:
+        switch (cur_id(p)) {
+        case 0x22: case 0x24: case 0x25: case 0x27: case 0x5D: case 0x5E:
+        case 0x5F: case 0x60: case 0x61: case 0x63: case 0x64: case 0x6F:
+        case 0x71: case 0x75: case 0x76: case 0x77: case 0x78: case 0x7A:
+        case 0x98: case 0x99: case 0x9A: case 0x9B: case 0x9E: case 0xD2:
+        case 0xD3: case 0xE1: case 0xE6: case 0xF8: case 0xF9: case 0xFA:
+        case 0xFB: case 0xFC: case 0xFD: case 0xFE:
+            return 1;
+        case 0x21:
+            return 2;
+        case 0x70:
+            return (*(s8 *)(p + 0x492) == 0) ? 1 : 3;
+        }
+        break;
+    case 1:
+        return *(u8 *)(q + 0x51);
+    case 2:
+        return (unsigned)(*(u16 *)(p + 0x324) - 0x427) < 2;
+    }
+    return 0;
+}

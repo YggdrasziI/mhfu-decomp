@@ -4637,6 +4637,26 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 71 (2026-12-09, 0x09B04AD0-0x09B080D8: 23 of 24).
+  Jump tables 0x09C0DD70 (func_09B07D28_game_task) and 0x09C0DD90
+  (func_09B07DF0_game_task; the zero word 0x09C0DDE4 kept as data)
+  owned. func_09B07430_game_task is NonMatching (99.61 %), the
+  func_09ADAA30_game_task family again: with `opt_rebuildconditionals
+  off`, a map_id parameter typed `s32` went from 99.02 to 99.61 % but
+  the id at +0x29A still lands in a2 instead of a3; its table 0x09C0DD20
+  stays in data. A one-case test `if (x == 1)` that the original compiles
+  as `beql` to the body and a `b` around it: a `switch (x) { case 1: }`
+  (func_09B07060_game_task, func_09B071D8_game_task,
+  func_09B07318_game_task). A local struct filled inside a branch:
+  declare it inside the `if` (func_09B054F0_game_task). A float field
+  stored, tested and reused without a reload: `field = t = src;`
+  (func_09B05B28_game_task). Two-pointer selectors: `p = &A; switch
+  (sel) { case 0: p = &A; break; case 1: p = &B; break; }`
+  (func_09B05E68_game_task). Two inline results passed as arguments
+  come out in reverse order: keep the first in a local
+  (func_09B04AD0_game_task). The jump-table base in a2 instead of a1:
+  the second argument is live, pass it through to the callees
+  (func_09B07D28_game_task).
 - game_task batch 70 (2026-12-09, 0x09B01ED8-0x09B04AD0: 23 of 23, with
   func_09B00BC8_game_task of batch 69). Jump tables 0x09C0DC10
   (func_09B02500_game_task), 0x09C0DC30 (func_09B02CB0_game_task),
