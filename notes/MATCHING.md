@@ -4637,6 +4637,19 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 76 (2026-12-09, 0x09B0E980-0x09B0FF38: 22 of 23). Jump
+  tables 0x09C0E060 (func_09B0F830_game_task) and 0x09C0E080
+  (func_09B0F8E8_game_task) owned. func_09B0F370_game_task NonMatching
+  (99.82 %, the func_09ADAA30_game_task id-mapping family; its table
+  0x09C0E010 stays in data). `beq x,1` / `beqz x` to one shared body,
+  where ours folds into `sltiu x, 2`: `switch (x) { case 0: case 1: }`
+  instead of `x == 1 || x == 0`; a compare chain with one `beql` (store in
+  its slot) then plain `beq`s: put every label on one body
+  (func_09B0F040_game_task). `xori K; sltiu 1; beql v0, 1` in an `||`
+  chain: `(s32)(x == K) == 1` for each term (func_09B0F188_game_task). A
+  `beql` to a one-value test inside a case: a one-case inner `switch`
+  (func_09B0F8E8_game_task). VFPU inline helpers: the base registers
+  follow the order of the helper's parameters, not of the `lv.q` lines.
 - game_task batch 75 (2026-12-09, 0x09B0D0C8-0x09B0E980: 25 functions in
   24 units). func_09B0DDC8_game_task ends in a vtable tail call and is
   followed by a function without a label, func_09B0DE58_game_task; both
