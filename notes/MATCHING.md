@@ -4637,6 +4637,16 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 77 (2026-12-09, 0x09B0FF38-0x09B11B48: 25 of 25). Jump
+  table 0x09C0E098 (func_09B106A0_game_task, 17 words) owned. A float
+  constant stored through an integer register (`lui/ori/sw`): store the
+  bit pattern as an `s32` (func_09B10420_game_task). A missing `andi 0xFF`
+  after a virtual call returning a byte: declare the method `s32` and cast
+  at the test, `if (!(u8)o->vDC(0))` (func_09B113D8_game_task). A call
+  result's `andi 0xFF` before the next field update: callee returning
+  `u8`, result in a `u8` local tested bare, `if (n <= 0 || r)`
+  (func_09B117C0_game_task). Two stack vectors at swapped offsets: swap
+  their declarations (func_09B10130_game_task).
 - game_task batch 76 (2026-12-09, 0x09B0E980-0x09B0FF38: 22 of 23). Jump
   tables 0x09C0E060 (func_09B0F830_game_task) and 0x09C0E080
   (func_09B0F8E8_game_task) owned. func_09B0F370_game_task NonMatching
