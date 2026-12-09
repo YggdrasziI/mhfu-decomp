@@ -4637,6 +4637,20 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 78 (2026-12-09, 0x09B11B48-0x09B138E0: 26 of 26). Jump
+  tables 0x09C0E0E0 (func_09B11CB0_game_task), 0x09C0E100
+  (func_09B12118_game_task) and 0x09C0E128 (func_09B12F98_game_task)
+  owned. A three-way test `beql x,2` / `beql x,1` with the default block
+  first: nested negative `if`s, `if (x != 2) { if (x != 1) { DEFAULT }
+  else { CASE1 } } else { CASE2 }`, or `if (x == K) goto Lk;` tests; a
+  `switch` with `default:` first leaves the default call's `jal` slot
+  empty (func_09B12700_game_task, func_09B122D0_game_task). A clamp
+  `slti at, v, 0x100; bnezl at` with the store in the slot: `s32 a; if (a
+  > 0xFF) f = 0xFF; else f = a;` (func_09B11B48_game_task). `c.le.s` on a
+  clamp: `y <= lo`, not `y < lo` (func_09B12D80_game_task). `addu v0,
+  zero, zero` before an early guard: one `s32 ret = 0;` returned once
+  (func_09B11DA0_game_task, func_09B11E90_game_task). An extra `seh` when
+  adding a float to an `s16` field: `+= (s16)f` (func_09B11F80_game_task).
 - game_task batch 77 (2026-12-09, 0x09B0FF38-0x09B11B48: 25 of 25). Jump
   table 0x09C0E098 (func_09B106A0_game_task, 17 words) owned. A float
   constant stored through an integer register (`lui/ori/sw`): store the
