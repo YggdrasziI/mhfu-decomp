@@ -4637,6 +4637,18 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 73 (2026-12-09, 0x09B099A8-0x09B0BCE8: 24 of 24). Jump
+  tables 0x09C0DE28 (func_09B09DB0_game_task), 0x09C0DE50
+  (func_09B0A6A0_game_task), 0x09C0DE78, 0x09C0DE90, 0x09C0DEA8,
+  0x09C0DEC0 and 0x09C0DED8 owned. A jump-table base in $a1 where the
+  original has $a2: the function has a second parameter passed unchanged
+  to its callees; add it (func_09B09DB0_game_task,
+  func_09B0A6A0_game_task, func_09B0BC50_game_task). A store in the delay
+  slot of a `jal` in the original but after the call in ours: write it
+  before the call (func_09B0A030_game_task). A byte set from 0 to 1 with
+  `addiu x, y, 1` in a `beqzl` slot is `field++`, not `field = 1`
+  (func_09B0B518_game_task). A guard compiled as `beqz` to the body and
+  `b` to the epilogue is a one-case `switch` (func_09B0B1E8_game_task).
 - game_task batch 72 (2026-12-09, 0x09B080D8-0x09B099A8: 24 of 24). Jump
   table 0x09C0DDE8 (func_09B087D0_game_task) owned. A family of state
   steps on the byte at +0x1D5 ending in func_09B0DDC8_game_task, all from
