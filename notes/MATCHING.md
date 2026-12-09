@@ -4637,6 +4637,27 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 66 (2026-12-09, 0x09AF7498-0x09AFA0B8: 22 of 23).
+  Dispatchers func_09AF7880_game_task, func_09AF7EF0_game_task and
+  func_09AF9CF8_game_task own the jump tables 0x09C0D7B0 (19 words; the
+  zero word 0x09C0D7FC kept as data), 0x09C0D800 and 0x09C0D820;
+  func_09AF83C0_game_task (0x174C bytes, a 41-case `switch` on an `s16`)
+  was written from unit_09AE3EF8.c with its case bodies generated from
+  the compare chain. A guarded `void` call compiled as `beqz` to the call
+  and `b` to the epilogue: a one-case `switch (x) { case 0: f(); break; }`
+  (func_09AF7850_game_task). `sltu` missing before a branch on a masked
+  bit: `if ((s32)((x & 1) != 0) == 0)` (func_09AF7FB0 family). A constant
+  stored through a call result hoisted into a saved register: assign the
+  result to a local first (func_09AF9E78_game_task). A case constant
+  left in `$a1` by a compare chain and not reloaded before a `jal` is a
+  real argument of that call (func_09AF9B10_game_task). A guarded
+  `return 1` with a `beqzl` to a shared `v0 = 0`: nest the tests inside
+  `if (p != 0) { ... }` with one fallback `return 0;`
+  (func_09AF9DB0_game_task). A weighted-pick loop rotated with a guard
+  on the first element: the speed setting, and the counter's `sum = 0;`
+  before the pointer's init (func_09AF9F38_game_task). A `u8` call
+  result masked again after a `switch`: an `s32` local `st = (u8)f();`,
+  `switch (st)`, then `if ((u8)st != 0)` (func_09AF7880_game_task).
 - game_task batch 65 (2026-12-08, 0x09AF55D8-0x09AF7498: 23 of 23).
   More state steps of the same family, most written from a matched
   same-shape neighbour (unit_09AF5498.c, unit_09AF51C8.c,
