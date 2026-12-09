@@ -4637,6 +4637,23 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 69 (2026-12-09, 0x09B00200-0x09B01ED8: 22 of 23 in
+  this batch, func_09B00BC8_game_task matched later). Jump tables
+  0x09C0DBA8 (func_09B00200_game_task; the zero word 0x09C0DBD4 kept as
+  data), 0x09C0DBD8 (func_09B005E0_game_task) and 0x09C0DBF0
+  (func_09B01668_game_task; the zero word 0x09C0DC0C kept as data)
+  owned. A family of small state steps on the byte at +0x1D5 ending in
+  func_09B049F0_game_task. A 0/1 flag from two tests, `beql` to a shared
+  0 and `bnez; nop; b` with 1 in the slot: only gotos produce it,
+  `if (!a) goto no; if (b) goto no; ok = 1; goto done; no: ok = 0;
+  done:` (func_09B00E60_game_task, func_09B00BC8_game_task). `andi 0xFFFF`
+  missing before a `seh`: `s16 d = (u16)(...)` (func_09B01138_game_task).
+  A `beql r, 0xFF` to a branch placed after the main body:
+  `if (f() != 0xFF) { body } else { short }` (func_09B005E0_game_task).
+  An `andi 0xFF` on a call result before a branch: declare the callee
+  `u8` (func_09B017C8_game_task). A float field kept in an FPU register
+  across a VFPU `asm` block: read the field again at each use, not a
+  local (func_09B01A98_game_task).
 - game_task batch 68 (2026-12-09, 0x09AFD858-0x09B00200: 22 of 23).
   Jump tables 0x09C0DA28 (func_09AFD858_game_task, 53 words; the zero
   word 0x09C0DAFC kept as data), 0x09C0DB50 (func_09AFF500_game_task)
