@@ -4637,6 +4637,38 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batches 85 (second part) to 87 (2026-12-12,
+  0x09B21588-0x09B27728: 56 of 56, one unit, unit_09B21588.cpp).
+  func_09B217D8_game_task (an identity-matrix writer) must be `static` and
+  defined before its callers: func_09B22680_game_task and
+  func_09B23240_game_task keep `$a0` live across the call only then, so the
+  unit spans its callers up to func_09B265C8_game_task. The file was built
+  from 56 single-function sources (each scored alone, then all rescored in
+  the merged file, same scores): one object class with every field at its
+  offset (anonymous unions of single members for fields read both as float
+  and as integer: mwccpsp rejects anonymous structs inside unions), one
+  prototype per external symbol (`void *` object parameters where sources
+  disagreed, casts at the calls), helpers with different bodies kept under
+  distinct names, `optimize_for_size off` and `exceptions off` around only
+  the functions that need them. It owns nine jump tables, 0x09C0E660 to
+  0x09C0E8D0, each checked word by word. The zero words between them
+  (0x09C0E69C, 0x09C0E784, 0x09C0E7A4, 0x09C0E7DC, 0x09C0E834) are the
+  padding of the 8-byte alignment of the `.rodata` sections (all 308 jump
+  tables of game_task start on 8 bytes), so the unit's single `.rodata`
+  entry covers them. Frame slots of inlined helpers follow their nesting
+  depth (locals of the function first, then of helpers inlined directly,
+  then of helpers nested deeper): a helper local placed below the other
+  temporaries needs a one-line wrapper inline around that helper
+  (func_09B265C8_game_task). A shared tail of several cases of a nested
+  `switch`: a `tail:` label inside the inner switch after its last
+  falling-through case, `goto tail;` from the others. An empty `break` case
+  for every value of a sparse range keeps the jump table instead of a
+  compare chain. A `&&` stored into a 0/1 flag then tested: `if (A && !B) r
+  = 1; else r = 0; if (r)` (`(u8)r` when the test has an `andi 0xFF`). A
+  constant in the delay slot of a virtual call (`$a3` from a switch
+  compare) is the call's last argument. The same address passed to two
+  calls is recomputed each time when it is a member array (`o->a80`), not
+  `(char *)o + 0x80`.
 - game_task batch 85, first part (2026-12-12, 0x09B1FCE0-0x09B21588: 10 of
   10). Jump tables 0x09C0E568 (func_09B1FCE0_game_task, 24 words),
   0x09C0E5C8 (func_09B20CF0_game_task) and 0x09C0E5E0
