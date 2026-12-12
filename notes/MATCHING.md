@@ -4637,6 +4637,17 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 96 (2026-12-12, 0x09B44BC0-0x09B4E8A8: 24 of 24).
+  Four units own a jump table (0x09C0F148, 0x09C0F2B0, 0x09C0F410,
+  0x09C0F580). Three are large dispatches of constant-argument calls
+  (0x2DA8-0x32B0 bytes), written from the assembly by script: m2c with
+  the callee prototypes as context and the table appended as `.word
+  .L<addr>` lines, or a small simulator that follows each table entry to
+  the epilogue and lists its calls (the compiler merges the shared tails
+  itself). The objdiff score does not catch a wrong table base: list the
+  empty leading cases (`case 0x3E9: case 0x3EA: break;`) and compare the
+  `addiu`/`sltiu` of the range test with the original. A table that the
+  compiler turns into a compare chain: add the empty cases of the range.
 - game_task batch 95 (2026-12-12, 0x09B3FFE8-0x09B44BC0: 23 of 24).
   Four units own a jump table (0x09C0EF78, 0x09C0EF98, 0x09C0F100,
   0x09C0F128); the `data` entry after the last one starts at its padding
