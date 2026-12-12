@@ -4637,6 +4637,27 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 80 (2026-12-12, 0x09B15F10-0x09B175B8: 26 of 26). Jump
+  tables 0x09C0E238 (func_09B160F0_game_task), 0x09C0E258
+  (func_09B161B8_game_task) and 0x09C0E278 (func_09B16B70_game_task, 14
+  words) owned, each checked word by word. A two-case `u8`/`u16` dispatch
+  laid out `beq x,1`, `beql x,0`, `b default` with the case-1 block last:
+  a `switch` with `case 0` before `case 1`; if/else chains score 2-48 %
+  (func_09B16AC8_game_task, func_09B16FA8_game_task). A table index kept
+  in a register and multiplied out while the previous statement folds it
+  into the symbol: assign `u16 i = K;` as its own statement before that
+  statement (func_09B161B8_game_task, which matched with the id-mapping
+  inlines of unit_09AE57A8.cpp and the default size setting). `bc1t` with
+  the return value in its slot on both paths: `ret = 2; if (c) { store; }
+  goto end;`; `sub = self + 0x790;` assigned before the table lookup for
+  the a2/a1 order (func_09B16C68_game_task, func_09B16D80_game_task). A
+  rotated float loop with a copy of the head `sll`: `i = 1; do { if (f > x
+  && x != 0.0f) i++; else { ...; i = 0; } } while (i != 0);`
+  (func_09B16D80_game_task). An `u8` flag ORed from call results: `s32`
+  callees and accumulator, `r = (u8)(r | f(p));`; a float added to an
+  `s16` field: `*(s16 *)x += (s16)f;` (func_09B16E90_game_task).
+  func_09B16F60_game_task is defined with two unused parameters: its eight
+  callers set $a1 and $a2 to 0 before the call.
 - game_task batch 79 (2026-12-12, 0x09B138E0-0x09B15F10: 27 of 27). Jump
   tables 0x09C0E150 (func_09B13FD0_game_task), 0x09C0E188 and 0x09C0E1A8
   (func_09B14958_game_task, two `.rodata` sections in one object, one yaml
