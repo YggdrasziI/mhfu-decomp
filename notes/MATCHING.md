@@ -4637,6 +4637,17 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 91 (2026-12-12, 0x09B34DB8-0x09B378D8: 28 of 28).
+  func_09B35640_game_task and func_09B36038_game_task own the jump tables
+  at 0x09C0EB18 (46 words) and 0x09C0EBD0 (18 words): a plain `switch` on
+  the byte at +0x299, one call per case, duplicate bodies kept as separate
+  cases. Most of the region is the same state routine (`switch` on the
+  byte at +0x1D5). A dropped `beql x, K` on a case that shares the default
+  body: add a spare label (`case 0: case 3: default:`). An argument
+  address scheduled too early: a chained store `a = b = c;`. The last
+  value of a membership test that branches to the end: an `||` chain, not
+  a `switch`. A VFPU helper with the result pointer as a parameter fixes
+  the base registers (parameter order matters).
 - game_task batch 90 (2026-12-12, 0x09B32228-0x09B34DB8: 28 of 28), no
   jump table. func_09B31A10_game_task now takes `(Obj *, s32, s32)`: all
   its callers set `$a1 = $a2 = 0` before the `jal` (still 100 %). A
