@@ -4637,6 +4637,27 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 85, first part (2026-12-12, 0x09B1FCE0-0x09B21588: 10 of
+  10). Jump tables 0x09C0E568 (func_09B1FCE0_game_task, 24 words),
+  0x09C0E5C8 (func_09B20CF0_game_task) and 0x09C0E5E0
+  (func_09B21188_game_task, 31 words; the zero word after it kept as data)
+  owned, each checked word by word. The rest of the batch,
+  0x09B21588-0x09B22A60, belongs to one unit to come:
+  func_09B22680_game_task matches only with func_09B217D8_game_task
+  `static` and defined before it in the same file, and its other callers
+  (func_09B21588_game_task, func_09B23240_game_task,
+  func_09B265C8_game_task) must then be in that file too, so the unit spans
+  0x09B21588-0x09B27728. VFPU distance helpers whose `lv.q` / `sv.s` base registers
+  come out swapped: the two-level helper (`dist3(b, a, &r)` holding the
+  `asm`, wrapped by `vec_dist`) or the out-pointer as a helper parameter
+  assigned first in the caller (`pr = &r;` before the vector pointers)
+  (func_09B206F8_game_task, func_09B203F0_game_task); results of VFPU
+  helpers at the wrong stack slots: pass the addresses of the caller's
+  locals and align the `Vec` to 16 (func_09B20CF0_game_task). `slt`
+  instead of `sltu` on a compare of a promoted `u16`: a `U` suffix on the
+  constant (func_09B21478_game_task, func_09B209F8_game_task). `sltu v0,
+  d, 0x8000` then `bnezl` to the second arm: a `u32` local and `if
+  ((s32)(d < 0x8000) == 0) { A } else { B }` (func_09B1FEA8_game_task).
 - game_task batch 84 (2026-12-12, 0x09B1D228-0x09B1FCE0: 28 of 29). Jump
   table 0x09C0E4D8 (func_09B1D578_game_task) owned, checked word by word.
   func_09B1E000_game_task (0x12A8 bytes) stays NonMatching at 99.33 %:
