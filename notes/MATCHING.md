@@ -4669,6 +4669,18 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   to its field and convert the field read back. The `andi 1; sltu;
   bnez` test of a flag: in C++ `(bool)(x & 1) == 0`; in C
   `(s32)((x & 1) != 0) == 0`.
+- game_task batch 102 (2026-12-12, 0x09B589F8-0x09B5A808: 24 of 24).
+  Three jump tables owned (0x09C0F908-0x09C0F9A8). func_09B59780_game_task
+  keeps `$a0` across its call to the identity-matrix writer
+  func_09B59570_game_task only when that callee is `static` in the same
+  file, so unit_09B592F8.c holds 0x09B592F8-0x09B59960 (func_09B592F8
+  calls it through a forward `static` declaration). A two-sided angle
+  clamp where each arm stores its own sum: `if (d < 0x8001) { if (d <
+  K) w += d; else w += K; } else if (d > 0x10000 - K - 1) w += d; else
+  w -= K;` with `d` a `u16` set in one statement, no temporary for `w`.
+  A float maximum `c.le.s B, A; bc1fl` over `B = A`: `if (B <= A) B =
+  A;`. An `andi 0xFF` on a call result: an `s32` callee cast `(u8)` at
+  the test (a `u8` return drops the mask).
 - game_task batch 98 (2026-12-12, 0x09B501F8-0x09B529F8: 24 of 24).
   Five jump tables owned (0x09C0F5D0-0x09C0F6AC); func_09B501F8_game_task
   owns two (0x09C0F5D0 and 0x09C0F5F0, two `.rodata` sections in source
