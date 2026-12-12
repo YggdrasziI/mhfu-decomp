@@ -4637,6 +4637,26 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 84 (2026-12-12, 0x09B1D228-0x09B1FCE0: 28 of 29). Jump
+  table 0x09C0E4D8 (func_09B1D578_game_task) owned, checked word by word.
+  func_09B1E000_game_task (0x12A8 bytes) stays NonMatching at 99.33 %:
+  register allocation only, the func_09ADAA30_game_task family (the id at
+  +0x29A in a2 instead of a3 in the inlined id mapping) plus two smaller
+  swaps; its source is in src/ for the report and its two tables
+  (0x09C0E4F8, 0x09C0E518) stay in data. A nested switch whose case
+  bodies jump into each other: `goto` labels on the shared cases
+  (func_09B1D578_game_task). Byte fields read in a speed-mode loop with
+  their addresses hoisted into registers: typed struct members instead of
+  `((u8 *)p)[K]` (func_09B1D3E0_game_task, 94.01 -> 100 %). The switch value
+  in `$a2` rather than `$a1`: the function takes an extra parameter it
+  passes on (func_09B1D378_game_task). `beql x, K` then `b out` inside an
+  outer `if`: a one-case `switch` (func_09B1DC38_game_task, which also
+  needs `opt_rebuildconditionals off`). `c + k*t` with the constant loaded
+  after the `mul.s` and `add.s dst, c, prod`: a fresh temporary for each
+  product (func_09B1D700_game_task). A compare chain laid out in reverse:
+  case groups written in reverse order (func_09B1D228_game_task). A byte
+  flag tested as `sltu; bne ..., 1`: `(b != 0) == 1`
+  (func_09B1FB48_game_task).
 - game_task batch 83 (2026-12-12, 0x09B1C3F0-0x09B1D228: 32 of 32). Jump
   tables 0x09C0E468 (func_09B1CC70_game_task, 19 words, the zero word
   after it kept as data) and 0x09C0E4B8 (func_09B1CD58_game_task) owned,

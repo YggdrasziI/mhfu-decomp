@@ -1,0 +1,14 @@
+/* unit_09B1DFA8: 0x09B1DFA8-0x09B1DFB0, overlay game_task.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09B1DFA8_game_task.
+ */
+
+/* func_09B1DFA8_game_task (game_task.ovl, ULES01213): tail call */
+#pragma optimize_for_size off
+typedef int s32;
+
+extern void func_09B1DC38_game_task(void *self, s32 arg1);
+
+void func_09B1DFA8_game_task(void *self) {
+    func_09B1DC38_game_task(self, 0);
+}
