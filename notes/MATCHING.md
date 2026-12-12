@@ -4637,6 +4637,23 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 82 (2026-12-12, 0x09B193A0-0x09B1C3F0: 25 of 25). Jump
+  tables 0x09C0E310 (func_09B19848_game_task, 17 words), 0x09C0E358,
+  0x09C0E380, 0x09C0E3A0, 0x09C0E3C0, 0x09C0E3E0, 0x09C0E400, 0x09C0E428
+  and 0x09C0E448 owned, each checked word by word; the zero word after
+  each is not in the compiled `.rodata` and stays as data. Most units are
+  copies of matched siblings with other constants. A whole-number float
+  constant built as `li; mtc1; cvt.s.w` where the original has `lui/ori`
+  (1300.0f, 7370.0f) needs `#pragma optimize_for_size off`
+  (func_09B1B0A8_game_task, func_09B1B948_game_task: 84.60 -> 99.96 %). A
+  case that adds 1 to the switch value still in its register, without
+  `andi 0xFF`: `switch (st = *(u8 *)(o + K))` with an `s32` local
+  (func_09B1C170_game_task). An early exit seen as `beqz flag, body`
+  falling to `b end`: a one-case `switch`; a failure path stored at the
+  end of the function: an `else` arm, not an early return
+  (func_09B1B0A8_game_task). A u8 faded by a float and tested `<= 0` with
+  the `andi 0xff` reused: assign and test in one expression
+  (func_09B1A450_game_task).
 - game_task batch 81 (2026-12-12, 0x09B175B8-0x09B193A0: 26 of 26). Jump
   tables 0x09C0E2B0 (func_09B17778_game_task, 17 words) and 0x09C0E2F8
   (func_09B17CE8_game_task) owned, each checked word by word. Most are

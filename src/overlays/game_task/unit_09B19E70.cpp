@@ -1,0 +1,103 @@
+/* unit_09B19E70: 0x09B19E70-0x09B19FF8, overlay game_task.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09B19E70_game_task.
+ */
+
+/* func_09B19E70_game_task: steps the byte state at +0x1D5 (states 0 to 2).
+ * State 0 sets up the record at +0x790, state 1 waits on func_08864408 then
+ * raises the float at +0x204 to the one at +0x2CC, state 2 steps the state and calls the
+ * virtual method at vtable +0x88 with (0, 6, 0) unless bit 0 of +0xBC is
+ * set. C++ for the virtual call and the bool flag test. */
+
+#pragma exceptions off
+
+typedef int s32;
+typedef unsigned int u32;
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef float f32;
+
+struct Rec {
+    char pad00[0x20];
+    s32 w20;
+    s32 w24;
+    s32 w28;
+};
+
+struct Obj {
+    virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14();
+    virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24();
+    virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34();
+    virtual void vfunc_38(); virtual void vfunc_3C(); virtual void vfunc_40(); virtual void vfunc_44();
+    virtual void vfunc_48(); virtual void vfunc_4C(); virtual void vfunc_50(); virtual void vfunc_54();
+    virtual void vfunc_58(); virtual void vfunc_5C(); virtual void vfunc_60(); virtual void vfunc_64();
+    virtual void vfunc_68(); virtual void vfunc_6C(); virtual void vfunc_70(); virtual void vfunc_74();
+    virtual void vfunc_78(); virtual void vfunc_7C(); virtual void vfunc_80(); virtual void vfunc_84();
+    virtual void vfunc_88(s32, s32, s32);
+    char pad004[0x80 - 0x4];
+    char sub80[0xBC - 0x80]; /* 0x80 */
+    u16 flagBC; /* 0xBC */
+    char pad0BE[0x1D5 - 0xBE];
+    u8 state; /* 0x1D5 */
+    char pad1D6[0x1F4 - 0x1D6];
+    s32 w1F4; /* 0x1F4 */
+    char pad1F8[0x204 - 0x1F8];
+    f32 f204; /* 0x204 */
+    char pad208[0x244 - 0x208];
+    f32 f244; /* 0x244 */
+    f32 f248; /* 0x248 */
+    char pad24C[0x254 - 0x24C];
+    f32 f254; /* 0x254 */
+    char pad258[0x280 - 0x258];
+    u8 b280; /* 0x280 */
+    char pad281[0x2CC - 0x281];
+    f32 f2CC; /* 0x2CC */
+};
+
+extern "C" {
+
+void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
+void func_08865E40(Obj *o);
+void func_09ABAEF0_game_task(Obj *o);
+void func_09AC8DE0_game_task(Obj *o, s32 *q);
+s32 func_08864408(f32, char *, s32);
+
+void func_09B19E70_game_task(Obj *o) {
+    Rec *s = (Rec *)((char *)o + 0x790);
+    switch (o->state) {
+    case 0:
+        o->state++;
+        func_09AC5228_game_task(o, 0x23, 0, 0);
+        s->w20 = 0;
+        s->w24 = (u16)(o->w1F4 + 0x4000);
+        s->w28 = 0;
+        func_08865E40(o);
+        *(s32 *)&o->f244 = 0x41BACCCD;
+        o->f248 = -27.0f;
+        o->f254 = -2.0f;
+        func_09ABAEF0_game_task(o);
+        break;
+    case 1:
+        if (func_08864408(10.0f, o->sub80, 0)) {
+            o->b280 = 2;
+            func_09AC8DE0_game_task(o, &s->w20);
+            if (o->f204 <= o->f2CC) {
+                o->state++;
+                o->b280 = 0;
+                func_09AC5228_game_task(o, 0x24, 0, 0);
+            }
+        }
+        break;
+    case 2:
+        if (!func_08864408(26.0f, o->sub80, 0)) {
+            o->w1F4 += 0x2AA;
+        }
+        if ((bool)(o->flagBC & 1) == 0) {
+            o->state++;
+            o->vfunc_88(0, 6, 0);
+        }
+        break;
+    }
+}
+
+}
