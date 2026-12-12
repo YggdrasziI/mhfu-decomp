@@ -4637,6 +4637,16 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 98 (2026-12-12, 0x09B501F8-0x09B529F8: 24 of 24).
+  Five jump tables owned (0x09C0F5D0-0x09C0F6AC); func_09B501F8_game_task
+  owns two (0x09C0F5D0 and 0x09C0F5F0, two `.rodata` sections in source
+  order of the switches' tables). func_09B50870_game_task (0x1500 bytes,
+  a compare-chain dispatch of 37 cases) was generated from the assembly
+  by following each `beql` target to the epilogue. A switch the compiler
+  turns into compares instead of a table: list every empty case of the
+  table range. One store duplicated into the delay slot of early branches:
+  write it once after the if/else. Equal arms that must stay apart: `case
+  0: default:` makes a join point that stops constant reuse.
 - game_task batch 97 (2026-12-12, 0x09B4E8A8-0x09B501F8: 24 of 24).
   func_09B4F5F0_game_task owns the jump table 0x09C0F5A0. Small state
   machines on +0x1D5 sharing VFPU helpers (`vfabs`, quad copy, `vscl.t`
