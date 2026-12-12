@@ -4637,6 +4637,17 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 88 (2026-12-12, 0x09B27728-0x09B29180: 13 of 13).
+  func_09B28EE8_game_task takes the id in `$a1`: its caller
+  func_09B1E000_game_task (NonMatching) now passes `p->h29A` as a second
+  argument (99.33 % to 99.34 %). A 0/1 result whose tests are plain
+  `bnez`/`beqz` + `nop` with separate "0" and "1" blocks: one joined
+  condition with an early return, `if ((c == 0x43 || c == 0x57) && x == 0)
+  return 0; return 1;` (func_09B28D00_game_task). Two stores of the same
+  constant with the last one first: a chained assignment
+  (func_09B278E0_game_task). The inlined id-mapping chain of
+  unit_09B152D8.cpp reused as it is (C++, `bool` helper written as
+  if/return, `u16` local) for func_09B28EE8_game_task.
 - game_task batches 85 (second part) to 87 (2026-12-12,
   0x09B21588-0x09B27728: 56 of 56, one unit, unit_09B21588.cpp).
   func_09B217D8_game_task (an identity-matrix writer) must be `static` and

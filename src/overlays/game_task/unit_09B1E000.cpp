@@ -164,7 +164,7 @@ extern s32 func_09AC7908_game_task(VObj *p, s32 *out);
 extern void func_09AC9A20_game_task(VObj *p);
 extern void func_09AC9A58_game_task(VObj *p);
 extern void func_09ACB3E0_game_task(VObj *, s32, s32, s32, s32, Vec *, s32);
-extern s32 func_09B28EE8_game_task(VObj *p);
+extern s32 func_09B28EE8_game_task(VObj *p, u16 id);
 extern void func_09AD3128_game_task(VObj *p);
 extern void func_09AD4FC0_game_task(VObj *p, u16 a, u16 b);
 extern f32 func_09AD84C0_game_task(VObj *p);
@@ -257,7 +257,7 @@ extern "C" void func_09B1E000_game_task(VObj *p) {
         if (p->b1E8 == 0x43 || p->b1E8 == 0x57) {
             if (p->h29A == UH(D_089CC438, 0x6AF0E)) {
                 q->b6D = func_09C400D0(D_09D1A060, (char *)p + 0x200, (char *)p + 0x2A0, (char *)q + 0x60);
-            } else if ((u8)func_09B28EE8_game_task(p) == 1) {
+            } else if ((u8)func_09B28EE8_game_task(p, p->h29A) == 1) {
                 q->b6D = 1;
                 p->w2A0 = 0x44BB8000; /* 1500.0f */
             } else {
