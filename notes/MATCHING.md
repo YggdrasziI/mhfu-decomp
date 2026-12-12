@@ -4637,6 +4637,21 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 90 (2026-12-12, 0x09B32228-0x09B34DB8: 28 of 28), no
+  jump table. func_09B31A10_game_task now takes `(Obj *, s32, s32)`: all
+  its callers set `$a1 = $a2 = 0` before the `jal` (still 100 %). A
+  compare constant left in an argument register across a call is an
+  argument of that call (`vfunc_DC(1)`, a third argument `3`). A 0/1 test
+  of two frame checks that is turned into a value and tested again: a
+  `static inline` helper `if (A && !B) return 1; return 0;` whose result
+  goes to a local. `bnezl flag` with the non-zero constant in the slot:
+  `if (!m) f = A; else f = B;`. A one-case `switch` around such a helper
+  for `beql x, K` then `b end`. A return value that stays in `$v0` for
+  the whole function: one `u8 r = 0;` and a single `return r;`. A byte
+  plus a u32 whose `addu` operands stay swapped: `x - -step`. Two loop
+  temporaries swapped: `#pragma opt_rebuildconditionals off`. Sparse
+  switches are compared in reverse source order; a dead last compare
+  joins `default:` in the same label group.
 - game_task batch 89 (2026-12-12, 0x09B29180-0x09B32228: 22 of 22).
   func_09B29180_game_task (0x52C0 bytes, jump table 0x09C0E8D0, 89 words)
   and func_09B2E440_game_task (0x2220 bytes) are one big `switch` of
