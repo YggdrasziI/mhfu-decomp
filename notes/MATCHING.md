@@ -4647,6 +4647,17 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   assign it to an `f32` local just before the block. Stack slots of
   locals owned by an inline helper in the wrong order: write the copies
   in the function body and permute the declarations.
+- game_task batch 100 (2026-12-12, 0x09B547B0-0x09B56CF8: 22 of 22).
+  Seven jump tables owned (0x09C0F778-0x09C0F8A0). A one-value guard
+  laid out `beqz x, call; nop; b end` (every `if` form gives `bnezl`):
+  `switch (x) { case 0: call(); break; }`. A switch whose default only
+  returns, with `b epilogue; lw ra` right after the compare chain:
+  `default: return;` as the first label. `beql ==1 -> epilogue; beql ==0
+  -> body`: `case 0:` with the body first, an empty `case 1: break;`
+  last. `addiu sN, a0, K` in the delay slot of a `jal`: assign the
+  pointer local before the call. `bgtzl x, rare` with the common block
+  falling through: `if (x <= 0) { common } else { rare }`. A float
+  constant held in `$f20` across calls: a named `f32` local.
 - game_task batch 98 (2026-12-12, 0x09B501F8-0x09B529F8: 24 of 24).
   Five jump tables owned (0x09C0F5D0-0x09C0F6AC); func_09B501F8_game_task
   owns two (0x09C0F5D0 and 0x09C0F5F0, two `.rodata` sections in source
