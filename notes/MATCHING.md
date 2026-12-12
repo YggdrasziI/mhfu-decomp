@@ -4637,6 +4637,16 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 99 (2026-12-12, 0x09B529F8-0x09B547B0: 24 of 24).
+  Four jump tables owned (0x09C0F6B0-0x09C0F778). Raw-offset casts that
+  make the compiler keep a field address in a register (`addiu sN, a0,
+  OFF` then `0(sN)`, an extra saved register): use struct members. A
+  value masked `andi 0xFFFF` compared with `slt` where the original has
+  `sltu`: hold it in a `u32` from a `(u16)` cast and compare with `U`
+  constants. A float compare constant loaded before a VFPU `asm` block:
+  assign it to an `f32` local just before the block. Stack slots of
+  locals owned by an inline helper in the wrong order: write the copies
+  in the function body and permute the declarations.
 - game_task batch 98 (2026-12-12, 0x09B501F8-0x09B529F8: 24 of 24).
   Five jump tables owned (0x09C0F5D0-0x09C0F6AC); func_09B501F8_game_task
   owns two (0x09C0F5D0 and 0x09C0F5F0, two `.rodata` sections in source
