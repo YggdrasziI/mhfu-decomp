@@ -4637,6 +4637,16 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 93 (2026-12-12, 0x09B3A808-0x09B3D0D0: 24 of 24).
+  func_09B3AB18_game_task (jump table 0x09C0ECA0, 9 words) and
+  func_09B3B620_game_task (0x09C0ECC8, 60 words, one call per case) own
+  their tables. An argument masked straight into its register in each arm
+  of a small compare chain: a `u16` local and a `u16` callee parameter.
+  `seh` of the compare constant inside each case: an `s16` local set to
+  that literal and an `s16` callee parameter. Registers swapped with no
+  effect from declarations: change the statement order inside the arms.
+  Saved registers in reverse order because a loop counter reused the
+  parameter registers: give the counter and the count their own locals.
 - game_task batch 92 (2026-12-12, 0x09B378D8-0x09B3A808: 26 of 27).
   func_09B37E10_game_task (jump table 0x09C0EC18, 27 words) and
   func_09B38D20_game_task (0x09C0EC88, 6 words) own their tables; the
