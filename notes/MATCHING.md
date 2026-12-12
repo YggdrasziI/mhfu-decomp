@@ -4637,6 +4637,20 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 94 (2026-12-12, 0x09B3D0D0-0x09B3FFE8: 22 of 22, plus
+  func_09B39C08_game_task from batch 92 after a retry). Eight units own a
+  jump table each (0x09C0EDB8-0x09C0EF24). A table unit followed by a
+  plain `data` entry: the zero padding word after the table is not added
+  by the build (only a following `.rodata` unit is aligned), so the
+  `data` entry starts at that word (here 0x09C0EF24); a first build with
+  it at 0x09C0EF28 lost 4 bytes. func_09B39C08_game_task: the fall-through
+  arm of a `beql x, K` reloads the constant K for a call where ours reused
+  the compare register: `switch (x) { case 0: default: ...; break; case
+  K: ...; break; }` (the spare `case 0` makes the default a join point).
+  Float constants stored through `lui/ori/sw`: the speed setting with
+  plain `f32` literals is enough when the function has no loop. A slot
+  read stepped by `addiu 4`: the speed setting and a struct with an
+  `Obj *ent[20]` member (raw offsets swap the `addu` operands).
 - game_task batch 93 (2026-12-12, 0x09B3A808-0x09B3D0D0: 24 of 24).
   func_09B3AB18_game_task (jump table 0x09C0ECA0, 9 words) and
   func_09B3B620_game_task (0x09C0ECC8, 60 words, one call per case) own
