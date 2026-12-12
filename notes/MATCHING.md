@@ -4637,6 +4637,18 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 81 (2026-12-12, 0x09B175B8-0x09B193A0: 26 of 26). Jump
+  tables 0x09C0E2B0 (func_09B17778_game_task, 17 words) and 0x09C0E2F8
+  (func_09B17CE8_game_task) owned, each checked word by word. Most are
+  state machines of one shape (switch on the byte at +0x1D5, case 1 ending
+  in func_09B16F60_game_task): copying a matched sibling and changing its
+  constants was enough. The `andi; sltu; bnez` of the +0xBC bit test needs
+  a cast that keeps the boolean: `(s32)((x & 1) != 0) == 0`, `!(u8)((x &
+  1) != 0)` or a `static inline u8` helper tested with `!`; plain `!(x &
+  1)`, `((x & 1) != 0) == 0` and an `s32` helper drop the `sltu`
+  (func_09B17D80_game_task, func_09B187F8_game_task). A call result kept
+  as `andi s1, v0, 0xFF` and tested directly: an `s32` local, `done =
+  (u8)f();`; an `u8` local adds a second `andi` (func_09B17EB8_game_task).
 - game_task batch 80 (2026-12-12, 0x09B15F10-0x09B175B8: 26 of 26). Jump
   tables 0x09C0E238 (func_09B160F0_game_task), 0x09C0E258
   (func_09B161B8_game_task) and 0x09C0E278 (func_09B16B70_game_task, 14
@@ -4656,7 +4668,7 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   (func_09B16D80_game_task). An `u8` flag ORed from call results: `s32`
   callees and accumulator, `r = (u8)(r | f(p));`; a float added to an
   `s16` field: `*(s16 *)x += (s16)f;` (func_09B16E90_game_task).
-  func_09B16F60_game_task is defined with two unused parameters: its eight
+  func_09B16F60_game_task is defined with two unused parameters: its
   callers set $a1 and $a2 to 0 before the call.
 - game_task batch 79 (2026-12-12, 0x09B138E0-0x09B15F10: 27 of 27). Jump
   tables 0x09C0E150 (func_09B13FD0_game_task), 0x09C0E188 and 0x09C0E1A8
