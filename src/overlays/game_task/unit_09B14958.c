@@ -1,0 +1,121 @@
+/* unit_09B14958: overlay game_task.ovl (ULES01213)
+ * Bounds (hypothesis): one function, func_09B14958_game_task.
+ * Owns jtbl_09C0E1A8_game_task and jtbl_09C0E188_game_task (.data).
+ */
+
+#pragma optimize_for_size off
+
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef int s32;
+typedef short s16;
+typedef float f32;
+
+extern char *D_089CC438;
+extern s32 func_08862748(char *, s32);
+extern u8 *func_08862768(char *, s32, s32);
+extern s32 func_08864408(char *, s32, f32);
+
+void func_09B14958_game_task(char *self, s16 arg1)
+{
+    s32 count;
+    u8 *ids;
+    s32 i;
+    s16 mod;
+    u8 *e;
+    u16 id;
+
+    count = (u8)func_08862748(*(char **)(self + 0x50), arg1);
+    ids = func_08862768(*(char **)(self + 0x50), arg1, 0);
+    mod = *(u16 *)(D_089CC438 + 0x1C) % 9;
+    for (i = 0; i < count; i++, ids++) {
+        e = *(u8 **)(self + 0x58) + *ids * 16;
+        e[3] = *(u8 *)(self + 0x230);
+        switch (i) {
+        case 0:
+            break;
+        case 2:
+        case 3:
+        case 4:
+            switch (mod) {
+            case 0:
+            case 1:
+                switch (i) {
+                case 3:
+                case 4:
+                    e[3] = 0;
+                }
+                break;
+            case 3:
+            case 4:
+            case 5:
+            case 6:
+                switch (i) {
+                case 2:
+                case 3:
+                    e[3] = 0;
+                }
+                break;
+            case 2:
+            default:
+                switch (i) {
+                case 2:
+                case 4:
+                    e[3] = 0;
+                }
+                break;
+            }
+            break;
+        case 1:
+        case 5:
+        case 6:
+        case 7:
+            if ((s32)(*(u8 *)(self + 0x1E8) == 0x50) == 1) {
+                e[3] = 0;
+            }
+            id = *(u16 *)(self + 0x324);
+            switch (id) {
+            case 0x3E9:
+            case 0x3EA:
+            case 0x3EB:
+            case 0x3EE:
+            case 0x3EF:
+            case 0x3F2:
+            case 0x3F3:
+            case 0x3F4:
+            case 0x406:
+            case 0x407:
+            case 0x408:
+                if (id == 0x3F4 && !(u8)func_08864408(self + 0x80, 0, 72.0f)) {
+                    switch (i) {
+                case 6:
+                case 7:
+                        e[3] = 0;
+                    }
+                } else if (*(u16 *)(D_089CC438 + 0x1C) & 1) {
+                    switch (i) {
+                case 7:
+                        e[3] = 0;
+                    }
+                } else {
+                    switch (i) {
+                case 1:
+                case 5:
+                case 6:
+                        e[3] = 0;
+                    }
+                }
+                break;
+            default:
+                switch (i) {
+                case 6:
+                case 7:
+                    e[3] = 0;
+                }
+                break;
+            }
+            break;
+        }
+    }
+}

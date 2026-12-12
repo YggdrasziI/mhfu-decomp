@@ -1,0 +1,89 @@
+/* unit_09B15D40: 0x09B15D40-0x09B15F10, overlay game_task.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09B15D40_game_task.
+ * Owns the jump table jtbl_09C0E218_game_task (8 words).
+ */
+
+/* func_09B15D40_game_task (game_task.ovl, ULES01213) */
+#pragma optimize_for_size off
+typedef int s32;
+typedef short s16;
+typedef unsigned short u16;
+typedef unsigned char u8;
+
+extern char *D_089CC438;
+extern s32 func_08862748(char *, s32);
+extern u8 *func_08862768(char *, s32, s32);
+
+void func_09B15D40_game_task(char *self, s16 id) {
+    s16 mode;
+    s32 n;
+    u8 *p;
+    s32 i;
+    char *e;
+    u16 h;
+
+    if (*(u8 *)(self + 0x7F6) != 0) {
+        mode = 0;
+    } else {
+        mode = *(u16 *)(D_089CC438 + 0x1C) % 98;
+    }
+    n = func_08862748(*(char **)(self + 0x50), id) & 0xFF;
+    p = func_08862768(*(char **)(self + 0x50), id, 0);
+    for (i = 0; i < n; i++, p++) {
+        e = *(char **)(self + 0x58) + *p * 16;
+        e[3] = *(u8 *)(self + 0x230);
+        if (i == 4) {
+            e[3] = 0;
+        }
+        switch (mode) {
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+            switch (i) {
+            case 0:
+            case 1:
+            case 3:
+                e[3] = 0;
+                break;
+            }
+            break;
+        case 4:
+        case 5:
+            switch (i) {
+            case 0:
+            case 2:
+            case 3:
+                e[3] = 0;
+                break;
+            }
+            break;
+        case 6:
+        case 7:
+            switch (i) {
+            case 0:
+            case 1:
+            case 2:
+                e[3] = 0;
+                break;
+            }
+            break;
+        default:
+            switch (i) {
+            case 1:
+            case 2:
+            case 3:
+                e[3] = 0;
+                break;
+            }
+            break;
+        }
+        if (i == 9) {
+            h = *(u16 *)(self + 0x324);
+            if (h != 0x410 && h != 0x415) {
+                e[3] = 0;
+            }
+        }
+    }
+}

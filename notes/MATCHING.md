@@ -4637,6 +4637,27 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 79 (2026-12-12, 0x09B138E0-0x09B15F10: 27 of 27). Jump
+  tables 0x09C0E150 (func_09B13FD0_game_task), 0x09C0E188 and 0x09C0E1A8
+  (func_09B14958_game_task, two `.rodata` sections in one object, one yaml
+  entry), 0x09C0E1C8 (func_09B152D8_game_task) and 0x09C0E218
+  (func_09B15D40_game_task) owned; each table checked word by word against
+  the original. A `beql x,K` (or `beqz`) over a `b` to the epilogue: a
+  one-case `switch (x) { case K: ...; break; }`; `if` forms give
+  `bnel`/`bnezl` (func_09B13E88_game_task, func_09B145E0_game_task,
+  func_09B15088_game_task). `xori K; sltiu 1` then `bnel v,1`: C++
+  `(bool)(x == K) == 1` (func_09B14910_game_task). A `seb aN` of an `s8`
+  counter in a call slot: an `s32` parameter called with `(s8)i`
+  (func_09B14C70_game_task). An `u8` switch whose `default` returns 0 apart
+  from the failed case tests: `default: return 0;` and a second `return 0;`
+  after the switch (func_09B14F70_game_task). The inlined id mapping on
+  +0x29A (the func_09ADAA30_game_task family) matched in
+  func_09B152D8_game_task with the inlines of unit_09AE57A8.cpp copied
+  exactly, the test `conv_id(p->h29A) == K` before `id = p->h29A;`, and the
+  default size setting (the speed setting left `move v0, a1` for `a2` in a
+  `beql` slot); `char *q = p + 0x790;` initialised at its declaration for
+  the s0/s1 order. The same lead did not help func_09AFEA90_game_task (its
+  own float constant and strength-reduced loop need the speed setting).
 - game_task batch 78 (2026-12-09, 0x09B11B48-0x09B138E0: 26 of 26). Jump
   tables 0x09C0E0E0 (func_09B11CB0_game_task), 0x09C0E100
   (func_09B12118_game_task) and 0x09C0E128 (func_09B12F98_game_task)
