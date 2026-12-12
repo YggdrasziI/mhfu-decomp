@@ -1,0 +1,31 @@
+/* unit_09B5AD80: 0x09B5AD80-0x09B5AE00, overlay game_task.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09B5AD80_game_task.
+ */
+
+/* func_09B5AD80_game_task: if func_08865BAC accepts the entity, fills a
+ * stack vector with func_08865F24, sets its y from +0x2CC and calls
+ * func_09C6F5E8 with scale * (+0x220). Offsets are raw. */
+#pragma optimize_for_size off
+
+typedef unsigned char u8;
+typedef int s32;
+typedef float f32;
+
+typedef struct Vec {
+    f32 x, y, z, w;
+} __attribute__((aligned(16))) Vec;
+
+extern s32 func_08865BAC(char *);
+extern void func_08865F24(char *, Vec *, s32);
+extern void func_09C6F5E8(Vec *, s32, f32);
+
+void func_09B5AD80_game_task(char *p, s32 k, u8 type, f32 scale) {
+    Vec v;
+
+    if (func_08865BAC(p)) {
+        func_08865F24(p, &v, k);
+        v.y = *(f32 *)(p + 0x2CC);
+        func_09C6F5E8(&v, type, scale * *(f32 *)(p + 0x220));
+    }
+}

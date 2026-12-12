@@ -4681,6 +4681,16 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   A float maximum `c.le.s B, A; bc1fl` over `B = A`: `if (B <= A) B =
   A;`. An `andi 0xFF` on a call result: an `s32` callee cast `(u8)` at
   the test (a `u8` return drops the mask).
+- game_task batch 103 (2026-12-12, 0x09B5A808-0x09B5B570: 24 of 24).
+  Two jump tables owned (0x09C0F9A8-0x09C0FA18). A table walk entered
+  without a test and left on `bnezl` at the bottom: `i = 1; do { ... }
+  while (i != 0);`. An early exit laid out `bnez body; addu v0, zero,
+  zero; b end`: one `ret = 0` variable, `if (tbl == 0) { return ret; }
+  else { ... } return ret;`, the other exits `ret = K; break;`. Two
+  base registers swapped: assign the sub-object pointer (`p + 0x790`)
+  before the table load. A constant kept in `$a3` from the entry and
+  reused by a virtual call: pass it as the call's third argument. An
+  `s16` field `+= (s32)f` with an extra `seh`: cast `(s16)f`.
 - game_task batch 98 (2026-12-12, 0x09B501F8-0x09B529F8: 24 of 24).
   Five jump tables owned (0x09C0F5D0-0x09C0F6AC); func_09B501F8_game_task
   owns two (0x09C0F5D0 and 0x09C0F5F0, two `.rodata` sections in source
