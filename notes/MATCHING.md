@@ -4637,6 +4637,24 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 83 (2026-12-12, 0x09B1C3F0-0x09B1D228: 32 of 32). Jump
+  tables 0x09C0E468 (func_09B1CC70_game_task, 19 words, the zero word
+  after it kept as data) and 0x09C0E4B8 (func_09B1CD58_game_task) owned,
+  each checked word by word. Eleven units are empty functions, one-store
+  functions or tail calls (8 to 16 bytes). A guarded call compiled as
+  `beqz x` + `nop` + `b` to the epilogue, the call on the fall-through
+  path: a one-case `switch (x) { case 0: f(); break; }`; every `if` form
+  gives `bnezl` (func_09B1C768_game_task, func_09B1CE10_game_task,
+  func_09B1CE58_game_task). In a two-case switch compiled as compares,
+  `case 0` written before `case 1` puts the test against 1 first
+  (func_09B1D180_game_task, func_09B1CF80_game_task). Saved registers
+  swapped between `p` and a sub-pointer: assign the sub-pointer first;
+  stores of one value in reverse field order: a chained assignment
+  (func_09B1CB38_game_task). A 3-float local vector placed 4 bytes too
+  high on the stack: declare it with 4 floats (func_09B1C898_game_task).
+  A virtual call whose `$a2`/`$a3` seem unset takes the constants left
+  there by earlier compares: pass them explicitly
+  (func_09B1C9E0_game_task).
 - game_task batch 82 (2026-12-12, 0x09B193A0-0x09B1C3F0: 25 of 25). Jump
   tables 0x09C0E310 (func_09B19848_game_task, 17 words), 0x09C0E358,
   0x09C0E380, 0x09C0E3A0, 0x09C0E3C0, 0x09C0E3E0, 0x09C0E400, 0x09C0E428

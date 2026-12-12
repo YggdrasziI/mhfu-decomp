@@ -1,0 +1,40 @@
+/* unit_09B1C898: 0x09B1C898-0x09B1C980, overlay game_task.ovl (ULES01213)
+ * Converts arg1 to float (scaled by the float at +0x4B0 when that is not 1
+ * and the value is 2), tests func_08864348 on +0x80; when it passes, copies
+ * the vector at +0x100 of the func_0886421C result and calls
+ * func_09ACB3E0_game_task with the D_089AA1C8 byte of the type byte at +0x1E8.
+ * Offsets are raw; bounds are a hypothesis.
+ */
+
+typedef int s32;
+typedef signed char s8;
+typedef unsigned char u8;
+typedef float f32;
+
+typedef struct Vec {
+    f32 x, y, z, w;
+} Vec;
+
+extern s8 D_089AA1C8[];
+extern s32 func_08864348(char *, s32, f32);
+extern char *func_0886421C(char *, s32);
+extern s32 func_08866284(char *);
+extern s32 func_09ACB3E0_game_task(char *, s32, s32, s32, s32, Vec *, s32);
+
+void func_09B1C898_game_task(char *p, s32 n, s32 a, s32 b) {
+    Vec v;
+    char *q;
+    f32 f = (f32)n;
+
+    if (*(f32 *)(p + 0x4B0) != 1.0f && f == 2.0f) {
+        f *= *(f32 *)(p + 0x4B0);
+    }
+    if (func_08864348(p + 0x80, 0, f) != 0) {
+        q = func_0886421C(p + 0x80, b);
+        v.x = *(f32 *)(q + 0x100);
+        v.y = *(f32 *)(q + 0x104);
+        v.z = *(f32 *)(q + 0x108);
+        func_09ACB3E0_game_task(p, a, D_089AA1C8[*(u8 *)(p + 0x1E8)],
+                                func_08866284(p), 0, &v, 5);
+    }
+}

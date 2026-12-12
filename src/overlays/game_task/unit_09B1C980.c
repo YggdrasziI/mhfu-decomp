@@ -1,0 +1,30 @@
+/* unit_09B1C980: 0x09B1C980-0x09B1C9E0, overlay game_task.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09B1C980_game_task.
+ */
+
+#pragma optimize_for_size off
+
+typedef unsigned short u16;
+typedef int s32;
+typedef unsigned char u8;
+typedef float f32;
+
+typedef struct Vec {
+    f32 x, y, z, w;
+} __attribute__((aligned(16))) Vec;
+
+extern char *D_089CC438;
+extern void func_09C60E48(char *, s32, u8, Vec *, f32);
+
+void func_09B1C980_game_task(char *arg0)
+{
+    Vec v;
+
+    if (*(u16 *)(D_089CC438 + 0x1C) % 60 == 0) {
+        v.y = 20.0f;
+        *(s32 *)&v.x = 0;
+        *(s32 *)&v.z = 0;
+        func_09C60E48(arg0, 3, 0xE, &v, 1.2f);
+    }
+}
