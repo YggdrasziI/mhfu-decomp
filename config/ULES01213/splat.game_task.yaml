@@ -1416,7 +1416,7 @@ segments:
       - [0x98E68, c, overlays/game_task/unit_09AF8068]
       - [0x98EC8, cpp, overlays/game_task/unit_09AF80C8]
       - [0x98FD8, c, overlays/game_task/unit_09AF81D8]
-      - [0x98FE0, asm, text_09AF81E0]
+      - [0x98FE0, c, overlays/game_task/unit_09AF81E0]
       - [0x99160, c, overlays/game_task/unit_09AF8360]
       - [0x991C0, c, overlays/game_task/unit_09AF83C0]
       - [0x9A910, cpp, overlays/game_task/unit_09AF9B10]

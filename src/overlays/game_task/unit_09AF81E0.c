@@ -2,10 +2,9 @@
  *
  * Bounds (hypothesis): one function, func_09AF81E0_game_task.
  *
- * NonMatching (99.75 %): the four constants of the inner switches (1, 2,
- * 3, 4) are hoisted out of the loop into other registers (the original
- * puts 2 in a1, 3 in a2, 4 in a0 and 1 in a3). The image keeps the
- * assembly piece text_09AF81E0; this file is compiled for the report only.
+ * The middle switch's fallback arm is labelled `case 0: default:`: with a
+ * bare `default:` the four hoisted case constants come out in another
+ * order (4, 1, 2, 3 instead of 2, 3, 4, 1).
  */
 
 /* func_09AF81E0_game_task (game_task.ovl, ULES01213) */
@@ -34,6 +33,7 @@ void func_09AF81E0_game_task(char *a0, s16 a1) {
         case 0:
         case 1:
             switch (*(u8 *)(s + 0x5A)) {
+            case 0:
             default:
                 switch (i) {
                 case 2:

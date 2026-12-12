@@ -4691,6 +4691,11 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   before the table load. A constant kept in `$a3` from the entry and
   reused by a virtual call: pass it as the call's third argument. An
   `s16` field `+= (s32)f` with an extra `seh`: cast `(s16)f`.
+- func_09AF81E0_game_task (retry 2026-12-13, 99.75 % -> 100 %): the
+  constants of a switch hoisted before a loop land in the right registers
+  but in the wrong order, the default arm's constant first: label the
+  default arm with the value it really covers, `case 0: default:` (no
+  extra compare, it changes the hoisting order).
 - game_task batch 98 (2026-12-12, 0x09B501F8-0x09B529F8: 24 of 24).
   Five jump tables owned (0x09C0F5D0-0x09C0F6AC); func_09B501F8_game_task
   owns two (0x09C0F5D0 and 0x09C0F5F0, two `.rodata` sections in source
