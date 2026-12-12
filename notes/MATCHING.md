@@ -4637,6 +4637,15 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 97 (2026-12-12, 0x09B4E8A8-0x09B501F8: 24 of 24).
+  func_09B4F5F0_game_task owns the jump table 0x09C0F5A0. Small state
+  machines on +0x1D5 sharing VFPU helpers (`vfabs`, quad copy, `vscl.t`
+  scale): a helper whose two address registers come out swapped is
+  declared with the source first. A byte increment that gives `lb`:
+  write it through `(u8 *)`. A callee result that gets a `seh`: declare
+  the callee `s16`. A `bnez` whose fall-through takes the negative
+  constant: `x == 0 ? -K : K`. A 0/2 argument given as `beqz` with 0 in
+  the slot: an `s32` local set to 0 then `if (c) m = 2;`.
 - game_task batch 96 (2026-12-12, 0x09B44BC0-0x09B4E8A8: 24 of 24).
   Four units own a jump table (0x09C0F148, 0x09C0F2B0, 0x09C0F410,
   0x09C0F580). Three are large dispatches of constant-argument calls
