@@ -4658,6 +4658,17 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   pointer local before the call. `bgtzl x, rare` with the common block
   falling through: `if (x <= 0) { common } else { rare }`. A float
   constant held in `$f20` across calls: a named `f32` local.
+- game_task batch 101 (2026-12-12, 0x09B56CF8-0x09B589F8: 24 of 24).
+  Jump table 0x09C0F8A0 owned by func_09B57148_game_task (26 cases of
+  constant-argument calls, bodies generated from the assembly by a
+  script). A parameter tested inside a loop as `beqz x, body; b
+  loop_test` with the increment copied in the slot: `switch (x) { case
+  0: ...; break; }`, not `if`. `add.s` operands swapped when a field
+  read for a compare is stored back: `*(f32 *)(p + K) += c;`. A
+  `trunc.w.s` of a constant that the compiler folds: store the constant
+  to its field and convert the field read back. The `andi 1; sltu;
+  bnez` test of a flag: in C++ `(bool)(x & 1) == 0`; in C
+  `(s32)((x & 1) != 0) == 0`.
 - game_task batch 98 (2026-12-12, 0x09B501F8-0x09B529F8: 24 of 24).
   Five jump tables owned (0x09C0F5D0-0x09C0F6AC); func_09B501F8_game_task
   owns two (0x09C0F5D0 and 0x09C0F5F0, two `.rodata` sections in source
