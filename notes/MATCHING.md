@@ -4637,6 +4637,18 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 92 (2026-12-12, 0x09B378D8-0x09B3A808: 26 of 27).
+  func_09B37E10_game_task (jump table 0x09C0EC18, 27 words) and
+  func_09B38D20_game_task (0x09C0EC88, 6 words) own their tables; the
+  zero word at 0x09C0EC84 is the 8-byte alignment padding. Not finished:
+  func_09B39C08_game_task (98.96 %, stays in assembly): in the `arg != 1`
+  arm the original reloads `addiu a2, zero, 1` before the call to
+  func_09B63E40_game_task, ours reuses the compare constant in `$a2`. A
+  `p + 0x80` argument held in a saved register across several calls: make
+  +0x80 a struct member and pass `o->sub80`. A `u16` table copied from an
+  `s16` global and read back with `lhu`: an `s16` global and a `u16 t[2]`
+  local. A switch value masked straight into the argument register in
+  each case: a `u16` local.
 - game_task batch 91 (2026-12-12, 0x09B34DB8-0x09B378D8: 28 of 28).
   func_09B35640_game_task and func_09B36038_game_task own the jump tables
   at 0x09C0EB18 (46 words) and 0x09C0EBD0 (18 words): a plain `switch` on
