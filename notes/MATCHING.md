@@ -4637,6 +4637,24 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 89 (2026-12-12, 0x09B29180-0x09B32228: 22 of 22).
+  func_09B29180_game_task (0x52C0 bytes, jump table 0x09C0E8D0, 89 words)
+  and func_09B2E440_game_task (0x2220 bytes) are one big `switch` of
+  constant-argument calls each: their C was generated from the assembly by
+  a script that follows the constants loaded into the argument registers
+  (with the delay slots of branch-likely targets) up to each `jal` and
+  writes one call per `jal`, the jump table words giving the case labels;
+  m2c lost about half of these arguments. Cases that only branch to the
+  epilogue: no label (jump table) or `case X: break;` (compare chain).
+  func_09B30C98_game_task owns three jump tables (0x09C0EA38-0x09C0EB18);
+  the zero word at 0x09C0EA34 is the alignment padding before them. A
+  pointer local that takes the lowest saved register ahead of the
+  parameters: change the parameter types (here a `u16` code instead of
+  `s32` with casts). `beql x, K` with `x = C` in the slot, then `andi
+  0xFFFF`: `r = (r != K) ? r : C;` with `r` an `s32`. A redundant store
+  before a fall-through leaves the `b` slot unfilled: `case 0x35: default:
+  max = 0xF; case 0x59: max = 0xF; break;`. `addiu; sltiu` with no branch:
+  `(unsigned int)(x - K) < N`.
 - game_task batch 88 (2026-12-12, 0x09B27728-0x09B29180: 13 of 13).
   func_09B28EE8_game_task takes the id in `$a1`: its caller
   func_09B1E000_game_task (NonMatching) now passes `p->h29A` as a second
