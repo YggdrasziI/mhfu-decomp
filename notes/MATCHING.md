@@ -4637,6 +4637,18 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   be only 4-aligned). func_09C9A3C8_game_sub's dead copies of
   branch-likely slot instructions after each `b` (and its `bnezl`/`b end`
   on a call result) were solved by the retry of 2026-12-03 (below).
+- game_task batch 95 (2026-12-12, 0x09B3FFE8-0x09B44BC0: 23 of 24).
+  Four units own a jump table (0x09C0EF78, 0x09C0EF98, 0x09C0F100,
+  0x09C0F128); the `data` entry after the last one starts at its padding
+  word (0x09C0F144). Left in asm: func_09B3FFE8_game_task, 99.90 %
+  (register allocation in three inlined id conversions on +0x29A; its
+  table 0x09C0EF28 stays in data). func_09B41C00_game_task: the sum
+  `o + 0x80` passed to many calls was held in a saved register (and
+  swapped s0/s1); passing a member array `o->sub80` rebuilds it at each
+  call. A flag test returning 1/0 through `beqz; nop; b end; addiu v0, 1`:
+  `switch ((s32)((x & K) != 0)) { case 0: break; default: return 1; }
+  return 0;`. Last `||` test a plain `bne` to a shared `v0 = 0` block: a
+  one-case `switch (guard) { case 0: body; break; } return 0;`.
 - game_task batch 94 (2026-12-12, 0x09B3D0D0-0x09B3FFE8: 22 of 22, plus
   func_09B39C08_game_task from batch 92 after a retry). Eight units own a
   jump table each (0x09C0EDB8-0x09C0EF24). A table unit followed by a
