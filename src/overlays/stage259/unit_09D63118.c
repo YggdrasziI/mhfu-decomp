@@ -1,0 +1,55 @@
+/* unit_09D63118: module stage259 (ULES01213)
+ * Bounds (hypothesis): one function, func_09D63118_stage259.
+ */
+#pragma opt_loop_invariants off
+
+typedef int s32;
+typedef float f32;
+
+extern char *D_09A4F060;
+extern char D_09D63910_stage259[];
+extern char D_09D63940_stage259[];
+extern char D_09D63970_stage259[];
+extern char D_09D63EF0_stage259[];
+extern char D_09D63F00_stage259[];
+extern char D_09D63F10_stage259[];
+
+extern void func_088C493C(char *, s32, char *, s32, s32, s32, s32, s32);
+extern void func_088C4BB4(char *, s32);
+extern void func_088C5764(char *, s32, s32, char *, float *);
+extern void func_088CACCC(s32);
+
+static inline void vec_set(float *dst, float x, float y, float z, float w) {
+    float *px = &x;
+    float *py = &y;
+    float *pz = &z;
+    float *pw = &w;
+    asm {
+        lv.s S000, 0(px)
+        lv.s S001, 0(py)
+        lv.s S002, 0(pz)
+        lv.s S003, 0(pw)
+        sv.q C000, 0(dst)
+    }
+}
+
+void func_09D63118_stage259(s32 arg0) {
+    float v[4] __attribute__((aligned(16)));
+    s32 i;
+    f32 z;
+
+    func_088C493C(D_09A4F060, 0, D_09D63EF0_stage259, 0x200, 0, 0, 0x11, 0);
+    func_088C493C(D_09A4F060, 0, D_09D63F00_stage259, 0x200, 0, 0, 0x13, 0);
+    func_088C493C(D_09A4F060, 0x10, D_09D63F10_stage259, 0, 0, 0, 7, 1);
+    for (i = 0; i < 12; i++) {
+        func_088C4BB4(D_09A4F060, (s32)D_09D63910_stage259);
+        func_088C4BB4(D_09A4F060, (s32)D_09D63940_stage259);
+    }
+    i = 0;
+    z = 0.0f;
+    do {
+        vec_set(v, z, z, z, z);
+        func_088C5764(D_09A4F060, 2, 8, D_09D63970_stage259 + i * 16, v);
+    } while (++i < 5);
+    func_088CACCC(arg0);
+}

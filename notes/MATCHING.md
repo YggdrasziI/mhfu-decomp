@@ -4711,6 +4711,11 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   `s32`), `#pragma optimize_for_size off` for float constants built with
   `lui`/`ori`, `#pragma opt_loop_invariants off` for addresses rebuilt in a
   loop, `(s32)(x != K) == 0` for `xori; sltu; bnez`.
+  A second batch of 20 matched 20 of 20. `clone_units.py` had skipped exact
+  clones of functions with no symbol at all (an empty rename map read as a
+  failure); fixed, it then wrote 1046 more (804 stage, 181 em, 51 download_task,
+  10 lobby_task). What is left of the stage code after them: about 133 families,
+  30 KB.
 - game_task batch 109 (2026-12-13, 0x09B63F60-0x09B65300: 24 of 24, no
   data owned). Nearly all are the allocate-and-construct shape of batch
   108, matched on the first draft by copying a matched neighbour. A count

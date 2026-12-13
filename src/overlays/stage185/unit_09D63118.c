@@ -1,0 +1,16 @@
+/* unit_09D63118: module stage185 (ULES01213)
+ * Bounds (hypothesis): one function, func_09D63118_stage185.
+ * Same code as func_09D63118_stage007 (src/overlays/stage007/unit_09D63118.c) with other symbols.
+ */
+typedef int s32;
+
+extern char *D_09A4F060;
+extern char D_09D635A0_stage185[];
+
+extern void func_088C3640(char *arg0, s32 arg1, char *arg2);
+extern void func_088CACCC(s32);
+
+void func_09D63118_stage185(s32 arg0) {
+    func_088C3640(D_09A4F060, 0, D_09D635A0_stage185);
+    func_088CACCC(arg0);
+}

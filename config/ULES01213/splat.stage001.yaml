@@ -75,7 +75,7 @@ segments:
       - [0x258, c, overlays/stage001/unit_09D63258]
       - [0x278, c, overlays/stage001/unit_09D63278]
       - [0x280, c, overlays/stage001/unit_09D63280]
-      - [0x290, asm, text_09D63290]
+      - [0x290, c, overlays/stage001/unit_09D63290]
       - [0x298, c, overlays/stage001/unit_09D63298]
       - [0x2A8, c, overlays/stage001/unit_09D632A8]
       - [0x2B0, c, overlays/stage001/unit_09D632B0]
