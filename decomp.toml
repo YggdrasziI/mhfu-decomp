@@ -69,6 +69,1746 @@ splat = "splat.game_task.yaml"
 relocatable = false
 section_align = { ".text" = 8, ".rodata" = 8, ".data" = 8 }  # notes/OVERLAYS.md
 
+[modules.stage000]
+file = "overlays/stage000.ovl"
+splat = "splat.stage000.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.em01]
+file = "overlays/em01.ovl"
+splat = "splat.em01.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.arcade_task]
+file = "overlays/arcade_task.ovl"
+splat = "splat.arcade_task.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.download_task]
+file = "overlays/download_task.ovl"
+splat = "splat.download_task.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.edit_task]
+file = "overlays/edit_task.ovl"
+splat = "splat.edit_task.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.em02]
+file = "overlays/em02.ovl"
+splat = "splat.em02.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.em07]
+file = "overlays/em07.ovl"
+splat = "splat.em07.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.em14]
+file = "overlays/em14.ovl"
+splat = "splat.em14.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.em15]
+file = "overlays/em15.ovl"
+splat = "splat.em15.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.em17]
+file = "overlays/em17.ovl"
+splat = "splat.em17.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.em20]
+file = "overlays/em20.ovl"
+splat = "splat.em20.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.em21]
+file = "overlays/em21.ovl"
+splat = "splat.em21.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.em33]
+file = "overlays/em33.ovl"
+splat = "splat.em33.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.em40]
+file = "overlays/em40.ovl"
+splat = "splat.em40.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.em54]
+file = "overlays/em54.ovl"
+splat = "splat.em54.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.em55]
+file = "overlays/em55.ovl"
+splat = "splat.em55.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.em58]
+file = "overlays/em58.ovl"
+splat = "splat.em58.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.em59]
+file = "overlays/em59.ovl"
+splat = "splat.em59.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.em75]
+file = "overlays/em75.ovl"
+splat = "splat.em75.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.em82]
+file = "overlays/em82.ovl"
+splat = "splat.em82.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.em83]
+file = "overlays/em83.ovl"
+splat = "splat.em83.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.install_task]
+file = "overlays/install_task.ovl"
+splat = "splat.install_task.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.lobby_task]
+file = "overlays/lobby_task.ovl"
+splat = "splat.lobby_task.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.show_select_task]
+file = "overlays/show_select_task.ovl"
+splat = "splat.show_select_task.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage001]
+file = "overlays/stage001.ovl"
+splat = "splat.stage001.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage002]
+file = "overlays/stage002.ovl"
+splat = "splat.stage002.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage003]
+file = "overlays/stage003.ovl"
+splat = "splat.stage003.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage004]
+file = "overlays/stage004.ovl"
+splat = "splat.stage004.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage005]
+file = "overlays/stage005.ovl"
+splat = "splat.stage005.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage006]
+file = "overlays/stage006.ovl"
+splat = "splat.stage006.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage007]
+file = "overlays/stage007.ovl"
+splat = "splat.stage007.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage008]
+file = "overlays/stage008.ovl"
+splat = "splat.stage008.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage009]
+file = "overlays/stage009.ovl"
+splat = "splat.stage009.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage010]
+file = "overlays/stage010.ovl"
+splat = "splat.stage010.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage011]
+file = "overlays/stage011.ovl"
+splat = "splat.stage011.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage012]
+file = "overlays/stage012.ovl"
+splat = "splat.stage012.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage013]
+file = "overlays/stage013.ovl"
+splat = "splat.stage013.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage014]
+file = "overlays/stage014.ovl"
+splat = "splat.stage014.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage015]
+file = "overlays/stage015.ovl"
+splat = "splat.stage015.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage016]
+file = "overlays/stage016.ovl"
+splat = "splat.stage016.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage017]
+file = "overlays/stage017.ovl"
+splat = "splat.stage017.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage018]
+file = "overlays/stage018.ovl"
+splat = "splat.stage018.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage019]
+file = "overlays/stage019.ovl"
+splat = "splat.stage019.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage020]
+file = "overlays/stage020.ovl"
+splat = "splat.stage020.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage021]
+file = "overlays/stage021.ovl"
+splat = "splat.stage021.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage022]
+file = "overlays/stage022.ovl"
+splat = "splat.stage022.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage023]
+file = "overlays/stage023.ovl"
+splat = "splat.stage023.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage024]
+file = "overlays/stage024.ovl"
+splat = "splat.stage024.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage025]
+file = "overlays/stage025.ovl"
+splat = "splat.stage025.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage026]
+file = "overlays/stage026.ovl"
+splat = "splat.stage026.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage027]
+file = "overlays/stage027.ovl"
+splat = "splat.stage027.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage028]
+file = "overlays/stage028.ovl"
+splat = "splat.stage028.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage029]
+file = "overlays/stage029.ovl"
+splat = "splat.stage029.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage030]
+file = "overlays/stage030.ovl"
+splat = "splat.stage030.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage031]
+file = "overlays/stage031.ovl"
+splat = "splat.stage031.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage032]
+file = "overlays/stage032.ovl"
+splat = "splat.stage032.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage033]
+file = "overlays/stage033.ovl"
+splat = "splat.stage033.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage034]
+file = "overlays/stage034.ovl"
+splat = "splat.stage034.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage035]
+file = "overlays/stage035.ovl"
+splat = "splat.stage035.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage036]
+file = "overlays/stage036.ovl"
+splat = "splat.stage036.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage037]
+file = "overlays/stage037.ovl"
+splat = "splat.stage037.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage038]
+file = "overlays/stage038.ovl"
+splat = "splat.stage038.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage039]
+file = "overlays/stage039.ovl"
+splat = "splat.stage039.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage040]
+file = "overlays/stage040.ovl"
+splat = "splat.stage040.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage041]
+file = "overlays/stage041.ovl"
+splat = "splat.stage041.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage042]
+file = "overlays/stage042.ovl"
+splat = "splat.stage042.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage043]
+file = "overlays/stage043.ovl"
+splat = "splat.stage043.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage044]
+file = "overlays/stage044.ovl"
+splat = "splat.stage044.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage045]
+file = "overlays/stage045.ovl"
+splat = "splat.stage045.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage046]
+file = "overlays/stage046.ovl"
+splat = "splat.stage046.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage047]
+file = "overlays/stage047.ovl"
+splat = "splat.stage047.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage048]
+file = "overlays/stage048.ovl"
+splat = "splat.stage048.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage049]
+file = "overlays/stage049.ovl"
+splat = "splat.stage049.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage050]
+file = "overlays/stage050.ovl"
+splat = "splat.stage050.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage051]
+file = "overlays/stage051.ovl"
+splat = "splat.stage051.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage052]
+file = "overlays/stage052.ovl"
+splat = "splat.stage052.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage053]
+file = "overlays/stage053.ovl"
+splat = "splat.stage053.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage054]
+file = "overlays/stage054.ovl"
+splat = "splat.stage054.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage055]
+file = "overlays/stage055.ovl"
+splat = "splat.stage055.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage056]
+file = "overlays/stage056.ovl"
+splat = "splat.stage056.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage057]
+file = "overlays/stage057.ovl"
+splat = "splat.stage057.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage058]
+file = "overlays/stage058.ovl"
+splat = "splat.stage058.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage059]
+file = "overlays/stage059.ovl"
+splat = "splat.stage059.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage060]
+file = "overlays/stage060.ovl"
+splat = "splat.stage060.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage061]
+file = "overlays/stage061.ovl"
+splat = "splat.stage061.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage062]
+file = "overlays/stage062.ovl"
+splat = "splat.stage062.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage063]
+file = "overlays/stage063.ovl"
+splat = "splat.stage063.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage064]
+file = "overlays/stage064.ovl"
+splat = "splat.stage064.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage065]
+file = "overlays/stage065.ovl"
+splat = "splat.stage065.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage066]
+file = "overlays/stage066.ovl"
+splat = "splat.stage066.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage067]
+file = "overlays/stage067.ovl"
+splat = "splat.stage067.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage068]
+file = "overlays/stage068.ovl"
+splat = "splat.stage068.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage069]
+file = "overlays/stage069.ovl"
+splat = "splat.stage069.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage070]
+file = "overlays/stage070.ovl"
+splat = "splat.stage070.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage071]
+file = "overlays/stage071.ovl"
+splat = "splat.stage071.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage072]
+file = "overlays/stage072.ovl"
+splat = "splat.stage072.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage073]
+file = "overlays/stage073.ovl"
+splat = "splat.stage073.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage074]
+file = "overlays/stage074.ovl"
+splat = "splat.stage074.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage075]
+file = "overlays/stage075.ovl"
+splat = "splat.stage075.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage076]
+file = "overlays/stage076.ovl"
+splat = "splat.stage076.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage077]
+file = "overlays/stage077.ovl"
+splat = "splat.stage077.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage078]
+file = "overlays/stage078.ovl"
+splat = "splat.stage078.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage079]
+file = "overlays/stage079.ovl"
+splat = "splat.stage079.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage080]
+file = "overlays/stage080.ovl"
+splat = "splat.stage080.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage081]
+file = "overlays/stage081.ovl"
+splat = "splat.stage081.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage082]
+file = "overlays/stage082.ovl"
+splat = "splat.stage082.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage083]
+file = "overlays/stage083.ovl"
+splat = "splat.stage083.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage084]
+file = "overlays/stage084.ovl"
+splat = "splat.stage084.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage085]
+file = "overlays/stage085.ovl"
+splat = "splat.stage085.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage086]
+file = "overlays/stage086.ovl"
+splat = "splat.stage086.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage087]
+file = "overlays/stage087.ovl"
+splat = "splat.stage087.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage088]
+file = "overlays/stage088.ovl"
+splat = "splat.stage088.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage089]
+file = "overlays/stage089.ovl"
+splat = "splat.stage089.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage090]
+file = "overlays/stage090.ovl"
+splat = "splat.stage090.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage091]
+file = "overlays/stage091.ovl"
+splat = "splat.stage091.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage092]
+file = "overlays/stage092.ovl"
+splat = "splat.stage092.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage093]
+file = "overlays/stage093.ovl"
+splat = "splat.stage093.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage094]
+file = "overlays/stage094.ovl"
+splat = "splat.stage094.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage095]
+file = "overlays/stage095.ovl"
+splat = "splat.stage095.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage096]
+file = "overlays/stage096.ovl"
+splat = "splat.stage096.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage097]
+file = "overlays/stage097.ovl"
+splat = "splat.stage097.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage098]
+file = "overlays/stage098.ovl"
+splat = "splat.stage098.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage099]
+file = "overlays/stage099.ovl"
+splat = "splat.stage099.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage100]
+file = "overlays/stage100.ovl"
+splat = "splat.stage100.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage101]
+file = "overlays/stage101.ovl"
+splat = "splat.stage101.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage102]
+file = "overlays/stage102.ovl"
+splat = "splat.stage102.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage103]
+file = "overlays/stage103.ovl"
+splat = "splat.stage103.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage104]
+file = "overlays/stage104.ovl"
+splat = "splat.stage104.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage105]
+file = "overlays/stage105.ovl"
+splat = "splat.stage105.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage106]
+file = "overlays/stage106.ovl"
+splat = "splat.stage106.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage107]
+file = "overlays/stage107.ovl"
+splat = "splat.stage107.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage108]
+file = "overlays/stage108.ovl"
+splat = "splat.stage108.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage109]
+file = "overlays/stage109.ovl"
+splat = "splat.stage109.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage110]
+file = "overlays/stage110.ovl"
+splat = "splat.stage110.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage111]
+file = "overlays/stage111.ovl"
+splat = "splat.stage111.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage112]
+file = "overlays/stage112.ovl"
+splat = "splat.stage112.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage113]
+file = "overlays/stage113.ovl"
+splat = "splat.stage113.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage114]
+file = "overlays/stage114.ovl"
+splat = "splat.stage114.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage115]
+file = "overlays/stage115.ovl"
+splat = "splat.stage115.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage116]
+file = "overlays/stage116.ovl"
+splat = "splat.stage116.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage117]
+file = "overlays/stage117.ovl"
+splat = "splat.stage117.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage118]
+file = "overlays/stage118.ovl"
+splat = "splat.stage118.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage119]
+file = "overlays/stage119.ovl"
+splat = "splat.stage119.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage120]
+file = "overlays/stage120.ovl"
+splat = "splat.stage120.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage121]
+file = "overlays/stage121.ovl"
+splat = "splat.stage121.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage122]
+file = "overlays/stage122.ovl"
+splat = "splat.stage122.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage123]
+file = "overlays/stage123.ovl"
+splat = "splat.stage123.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage124]
+file = "overlays/stage124.ovl"
+splat = "splat.stage124.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage125]
+file = "overlays/stage125.ovl"
+splat = "splat.stage125.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage126]
+file = "overlays/stage126.ovl"
+splat = "splat.stage126.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage127]
+file = "overlays/stage127.ovl"
+splat = "splat.stage127.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage128]
+file = "overlays/stage128.ovl"
+splat = "splat.stage128.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage129]
+file = "overlays/stage129.ovl"
+splat = "splat.stage129.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage130]
+file = "overlays/stage130.ovl"
+splat = "splat.stage130.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage131]
+file = "overlays/stage131.ovl"
+splat = "splat.stage131.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage132]
+file = "overlays/stage132.ovl"
+splat = "splat.stage132.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage133]
+file = "overlays/stage133.ovl"
+splat = "splat.stage133.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage134]
+file = "overlays/stage134.ovl"
+splat = "splat.stage134.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage135]
+file = "overlays/stage135.ovl"
+splat = "splat.stage135.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage136]
+file = "overlays/stage136.ovl"
+splat = "splat.stage136.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage137]
+file = "overlays/stage137.ovl"
+splat = "splat.stage137.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage138]
+file = "overlays/stage138.ovl"
+splat = "splat.stage138.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage139]
+file = "overlays/stage139.ovl"
+splat = "splat.stage139.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage140]
+file = "overlays/stage140.ovl"
+splat = "splat.stage140.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage141]
+file = "overlays/stage141.ovl"
+splat = "splat.stage141.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage142]
+file = "overlays/stage142.ovl"
+splat = "splat.stage142.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage143]
+file = "overlays/stage143.ovl"
+splat = "splat.stage143.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage144]
+file = "overlays/stage144.ovl"
+splat = "splat.stage144.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage145]
+file = "overlays/stage145.ovl"
+splat = "splat.stage145.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage146]
+file = "overlays/stage146.ovl"
+splat = "splat.stage146.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage147]
+file = "overlays/stage147.ovl"
+splat = "splat.stage147.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage148]
+file = "overlays/stage148.ovl"
+splat = "splat.stage148.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage149]
+file = "overlays/stage149.ovl"
+splat = "splat.stage149.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage150]
+file = "overlays/stage150.ovl"
+splat = "splat.stage150.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage151]
+file = "overlays/stage151.ovl"
+splat = "splat.stage151.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage152]
+file = "overlays/stage152.ovl"
+splat = "splat.stage152.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage153]
+file = "overlays/stage153.ovl"
+splat = "splat.stage153.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage154]
+file = "overlays/stage154.ovl"
+splat = "splat.stage154.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage155]
+file = "overlays/stage155.ovl"
+splat = "splat.stage155.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage156]
+file = "overlays/stage156.ovl"
+splat = "splat.stage156.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage157]
+file = "overlays/stage157.ovl"
+splat = "splat.stage157.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage158]
+file = "overlays/stage158.ovl"
+splat = "splat.stage158.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage159]
+file = "overlays/stage159.ovl"
+splat = "splat.stage159.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage160]
+file = "overlays/stage160.ovl"
+splat = "splat.stage160.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage161]
+file = "overlays/stage161.ovl"
+splat = "splat.stage161.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage162]
+file = "overlays/stage162.ovl"
+splat = "splat.stage162.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage163]
+file = "overlays/stage163.ovl"
+splat = "splat.stage163.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage164]
+file = "overlays/stage164.ovl"
+splat = "splat.stage164.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage165]
+file = "overlays/stage165.ovl"
+splat = "splat.stage165.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage166]
+file = "overlays/stage166.ovl"
+splat = "splat.stage166.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage167]
+file = "overlays/stage167.ovl"
+splat = "splat.stage167.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage168]
+file = "overlays/stage168.ovl"
+splat = "splat.stage168.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage169]
+file = "overlays/stage169.ovl"
+splat = "splat.stage169.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage170]
+file = "overlays/stage170.ovl"
+splat = "splat.stage170.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage171]
+file = "overlays/stage171.ovl"
+splat = "splat.stage171.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage172]
+file = "overlays/stage172.ovl"
+splat = "splat.stage172.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage173]
+file = "overlays/stage173.ovl"
+splat = "splat.stage173.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage174]
+file = "overlays/stage174.ovl"
+splat = "splat.stage174.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage175]
+file = "overlays/stage175.ovl"
+splat = "splat.stage175.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage176]
+file = "overlays/stage176.ovl"
+splat = "splat.stage176.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage177]
+file = "overlays/stage177.ovl"
+splat = "splat.stage177.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage178]
+file = "overlays/stage178.ovl"
+splat = "splat.stage178.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage179]
+file = "overlays/stage179.ovl"
+splat = "splat.stage179.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage180]
+file = "overlays/stage180.ovl"
+splat = "splat.stage180.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage181]
+file = "overlays/stage181.ovl"
+splat = "splat.stage181.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage182]
+file = "overlays/stage182.ovl"
+splat = "splat.stage182.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage183]
+file = "overlays/stage183.ovl"
+splat = "splat.stage183.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage184]
+file = "overlays/stage184.ovl"
+splat = "splat.stage184.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage185]
+file = "overlays/stage185.ovl"
+splat = "splat.stage185.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage186]
+file = "overlays/stage186.ovl"
+splat = "splat.stage186.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage187]
+file = "overlays/stage187.ovl"
+splat = "splat.stage187.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage188]
+file = "overlays/stage188.ovl"
+splat = "splat.stage188.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage189]
+file = "overlays/stage189.ovl"
+splat = "splat.stage189.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage190]
+file = "overlays/stage190.ovl"
+splat = "splat.stage190.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage191]
+file = "overlays/stage191.ovl"
+splat = "splat.stage191.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage192]
+file = "overlays/stage192.ovl"
+splat = "splat.stage192.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage193]
+file = "overlays/stage193.ovl"
+splat = "splat.stage193.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage194]
+file = "overlays/stage194.ovl"
+splat = "splat.stage194.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage195]
+file = "overlays/stage195.ovl"
+splat = "splat.stage195.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage196]
+file = "overlays/stage196.ovl"
+splat = "splat.stage196.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage197]
+file = "overlays/stage197.ovl"
+splat = "splat.stage197.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage198]
+file = "overlays/stage198.ovl"
+splat = "splat.stage198.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage199]
+file = "overlays/stage199.ovl"
+splat = "splat.stage199.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage200]
+file = "overlays/stage200.ovl"
+splat = "splat.stage200.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage201]
+file = "overlays/stage201.ovl"
+splat = "splat.stage201.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage202]
+file = "overlays/stage202.ovl"
+splat = "splat.stage202.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage203]
+file = "overlays/stage203.ovl"
+splat = "splat.stage203.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage204]
+file = "overlays/stage204.ovl"
+splat = "splat.stage204.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage205]
+file = "overlays/stage205.ovl"
+splat = "splat.stage205.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage206]
+file = "overlays/stage206.ovl"
+splat = "splat.stage206.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage207]
+file = "overlays/stage207.ovl"
+splat = "splat.stage207.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage208]
+file = "overlays/stage208.ovl"
+splat = "splat.stage208.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage209]
+file = "overlays/stage209.ovl"
+splat = "splat.stage209.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage210]
+file = "overlays/stage210.ovl"
+splat = "splat.stage210.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage211]
+file = "overlays/stage211.ovl"
+splat = "splat.stage211.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage212]
+file = "overlays/stage212.ovl"
+splat = "splat.stage212.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage213]
+file = "overlays/stage213.ovl"
+splat = "splat.stage213.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage214]
+file = "overlays/stage214.ovl"
+splat = "splat.stage214.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage215]
+file = "overlays/stage215.ovl"
+splat = "splat.stage215.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage216]
+file = "overlays/stage216.ovl"
+splat = "splat.stage216.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage217]
+file = "overlays/stage217.ovl"
+splat = "splat.stage217.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage218]
+file = "overlays/stage218.ovl"
+splat = "splat.stage218.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage219]
+file = "overlays/stage219.ovl"
+splat = "splat.stage219.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage220]
+file = "overlays/stage220.ovl"
+splat = "splat.stage220.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage221]
+file = "overlays/stage221.ovl"
+splat = "splat.stage221.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage222]
+file = "overlays/stage222.ovl"
+splat = "splat.stage222.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage223]
+file = "overlays/stage223.ovl"
+splat = "splat.stage223.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage224]
+file = "overlays/stage224.ovl"
+splat = "splat.stage224.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage225]
+file = "overlays/stage225.ovl"
+splat = "splat.stage225.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage226]
+file = "overlays/stage226.ovl"
+splat = "splat.stage226.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage227]
+file = "overlays/stage227.ovl"
+splat = "splat.stage227.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage228]
+file = "overlays/stage228.ovl"
+splat = "splat.stage228.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage229]
+file = "overlays/stage229.ovl"
+splat = "splat.stage229.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage230]
+file = "overlays/stage230.ovl"
+splat = "splat.stage230.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage231]
+file = "overlays/stage231.ovl"
+splat = "splat.stage231.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage232]
+file = "overlays/stage232.ovl"
+splat = "splat.stage232.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage233]
+file = "overlays/stage233.ovl"
+splat = "splat.stage233.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage234]
+file = "overlays/stage234.ovl"
+splat = "splat.stage234.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage235]
+file = "overlays/stage235.ovl"
+splat = "splat.stage235.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage236]
+file = "overlays/stage236.ovl"
+splat = "splat.stage236.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage237]
+file = "overlays/stage237.ovl"
+splat = "splat.stage237.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage238]
+file = "overlays/stage238.ovl"
+splat = "splat.stage238.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage239]
+file = "overlays/stage239.ovl"
+splat = "splat.stage239.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage240]
+file = "overlays/stage240.ovl"
+splat = "splat.stage240.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage241]
+file = "overlays/stage241.ovl"
+splat = "splat.stage241.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage242]
+file = "overlays/stage242.ovl"
+splat = "splat.stage242.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage243]
+file = "overlays/stage243.ovl"
+splat = "splat.stage243.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage244]
+file = "overlays/stage244.ovl"
+splat = "splat.stage244.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage245]
+file = "overlays/stage245.ovl"
+splat = "splat.stage245.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage246]
+file = "overlays/stage246.ovl"
+splat = "splat.stage246.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage247]
+file = "overlays/stage247.ovl"
+splat = "splat.stage247.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage248]
+file = "overlays/stage248.ovl"
+splat = "splat.stage248.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage249]
+file = "overlays/stage249.ovl"
+splat = "splat.stage249.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage250]
+file = "overlays/stage250.ovl"
+splat = "splat.stage250.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage251]
+file = "overlays/stage251.ovl"
+splat = "splat.stage251.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage252]
+file = "overlays/stage252.ovl"
+splat = "splat.stage252.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage253]
+file = "overlays/stage253.ovl"
+splat = "splat.stage253.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage254]
+file = "overlays/stage254.ovl"
+splat = "splat.stage254.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage255]
+file = "overlays/stage255.ovl"
+splat = "splat.stage255.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage256]
+file = "overlays/stage256.ovl"
+splat = "splat.stage256.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage257]
+file = "overlays/stage257.ovl"
+splat = "splat.stage257.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage258]
+file = "overlays/stage258.ovl"
+splat = "splat.stage258.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage259]
+file = "overlays/stage259.ovl"
+splat = "splat.stage259.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage260]
+file = "overlays/stage260.ovl"
+splat = "splat.stage260.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage261]
+file = "overlays/stage261.ovl"
+splat = "splat.stage261.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage262]
+file = "overlays/stage262.ovl"
+splat = "splat.stage262.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage263]
+file = "overlays/stage263.ovl"
+splat = "splat.stage263.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage264]
+file = "overlays/stage264.ovl"
+splat = "splat.stage264.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage265]
+file = "overlays/stage265.ovl"
+splat = "splat.stage265.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
+[modules.stage266]
+file = "overlays/stage266.ovl"
+splat = "splat.stage266.yaml"
+relocatable = false
+section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+
 # Compiler of the C/C++ units (tools/configure.py, tools/psp/batch_units.py):
 # mwccpsp 3.0.1, builds 147-219 give the same code on the probes, -O3 and above
 # match them (notes/COMPILER.md). Downloaded to tools/compilers/<name>/.
