@@ -4681,6 +4681,15 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   A float maximum `c.le.s B, A; bc1fl` over `B = A`: `if (B <= A) B =
   A;`. An `andi 0xFF` on a call result: an `s32` callee cast `(u8)` at
   the test (a `u8` return drops the mask).
+- game_task clones (2026-12-13, 118 functions, 10192 bytes, anywhere in the
+  overlay). `tools/psp/clone_units.py` finds the functions still in assembly
+  whose instructions are those of a matched one-function unit without data
+  (of any module: BOOT.BIN, game_sub, game_task) apart from the symbols, and
+  copies that unit's source with the symbols renamed. All 118 scored 100 %
+  on the first compile. Templates: empty functions, small getters and
+  forwarders of BOOT.BIN, the allocate-and-construct shape, and VFPU helpers
+  of game_sub. Comments copied from a template can name the template's
+  module: read them before linking.
 - game_task batch 109 (2026-12-13, 0x09B63F60-0x09B65300: 24 of 24, no
   data owned). Nearly all are the allocate-and-construct shape of batch
   108, matched on the first draft by copying a matched neighbour. A count
