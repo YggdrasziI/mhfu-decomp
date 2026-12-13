@@ -112,6 +112,8 @@ segments:
       - [0x11068, c, overlays/em83/unit_09D2B1E8]
       - [0x11070, cpp, overlays/em83/unit_09D2B1F0]
       - [0x11238, asm, text_09D2B3B8]
+      - [0x11360, asm, text_09D2B4E0]
+      - [0x113D0, asm, text_09D2B550]
       - [0x11418, c, overlays/em83/unit_09D2B598]
       - [0x11420, c, overlays/em83/unit_09D2B5A0]
       - [0x11458, c, overlays/em83/unit_09D2B5D8]

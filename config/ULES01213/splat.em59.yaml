@@ -73,6 +73,8 @@ segments:
       - [0x118, asm, text_09D1A298]
       - [0x1D8, c, overlays/em59/unit_09D1A358]
       - [0x1E0, asm, text_09D1A360]
+      - [0x5C0, asm, text_09D1A740]
+      - [0x630, asm, text_09D1A7B0]
       - [0x678, c, overlays/em59/unit_09D1A7F8]
       - [0x680, asm, text_09D1A800]
       - [0x3438, c, overlays/em59/unit_09D1D5B8]

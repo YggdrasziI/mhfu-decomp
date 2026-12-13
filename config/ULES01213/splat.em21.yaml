@@ -123,6 +123,8 @@ segments:
       - [0x104F0, c, overlays/em21/unit_09D2A670]
       - [0x104F8, cpp, overlays/em21/unit_09D2A678]
       - [0x106C0, asm, text_09D2A840]
+      - [0x107C0, asm, text_09D2A940]
+      - [0x10830, asm, text_09D2A9B0]
       - [0x10878, c, overlays/em21/unit_09D2A9F8]
       - [0x10880, data, data_09D2AA00]
       - { start: 0x15180, type: bss, vram: 0x09D2F300, name: bss_09D2F300 }

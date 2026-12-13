@@ -90,6 +90,8 @@ segments:
       - [0xA130, asm, text_09D242B0]
       - [0xA3B8, c, overlays/em07/unit_09D24538]
       - [0xA3C0, asm, text_09D24540]
+      - [0xA660, asm, text_09D247E0]
+      - [0xA6D0, asm, text_09D24850]
       - [0xA718, c, overlays/em07/unit_09D24898]
       - [0xa720, pad, pad_09D248A0]
       - [0xa780, data, data_09D24900]
