@@ -4681,6 +4681,17 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   A float maximum `c.le.s B, A; bc1fl` over `B = A`: `if (B <= A) B =
   A;`. An `andi 0xFF` on a call result: an `s32` callee cast `(u8)` at
   the test (a `u8` return drops the mask).
+- game_task batch 109 (2026-12-13, 0x09B63F60-0x09B65300: 24 of 24, no
+  data owned). Nearly all are the allocate-and-construct shape of batch
+  108, matched on the first draft by copying a matched neighbour. A count
+  chosen from a compare chain with a dead block (`b; addiu v1, 1` / `b;
+  addiu v1, 2`, then a dead `addiu v1, 1`): a static inline `switch (x) {
+  case 0: return 2; default: return 1; } return 1;` (if/else and `?:` lose
+  the dead block); with several cases, list them in reverse order. A
+  `blez` guard before a bottom-tested loop: `if (i < n) do { ... } while (i
+  < n);`. A `seh` on a loop index passed to a callee: declare that
+  parameter `s16`. A `u8` counter re-masked (`andi`) for one callee only:
+  declare that callee's parameter `s32` and pass `(u8)i`.
 - game_task batch 108 (2026-12-13, 0x09B62978-0x09B63F60: 24 of 24; the
   jump table of func_09B63710_game_task at 0x09C0FBE8 checked word for
   word). Most functions allocate from the heap at `D_09C18FD0 + 0x5000`,
