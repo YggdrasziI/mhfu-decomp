@@ -4681,6 +4681,21 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   A float maximum `c.le.s B, A; bc1fl` over `B = A`: `if (B <= A) B =
   A;`. An `andi 0xFF` on a call result: an `s32` callee cast `(u8)` at
   the test (a `u8` return drops the mask).
+- game_task batch 108 (2026-12-13, 0x09B62978-0x09B63F60: 24 of 24; the
+  jump table of func_09B63710_game_task at 0x09C0FBE8 checked word for
+  word). Most functions allocate from the heap at `D_09C18FD0 + 0x5000`,
+  clear the block, place it (func_09B67158_game_task) and construct it,
+  with a dead `b; nop; addu a0, zero, zero` and `addu a0, v0; beqz a0`:
+  a static inline `make(mem) { memset(...); p = place(size, mem); if (p
+  != 0) p = ctor(p); return p; }` called as `p = mem != 0 ? make(mem) :
+  0;`. `if ((p = f()) != 0)` tests `v0` with the copy in the delay slot;
+  `return p ? ctor(p) : 0` gives `beqzl`. A real C++ `new (mem) T` gives
+  the same code but mangled names. List walks: `if (n) do { ... } while
+  (n);` (a `for` jumps to a bottom test); a peeled first iteration is
+  written by hand, body twice. Two vtable stores in a row (base, then
+  derived) stay as two raw stores. A float parameter whose copy is swapped
+  with an integer one in the prologue: move it in the signature (EABI
+  still passes it in `$f12`).
 - game_task batch 107 (2026-12-13, 0x09B60FC0-0x09B62978: 24 of 24). No
   data owned. A pointer computed from a table (`e = tbl + i * K`) scheduled
   wrong: move its statement before the first store into the record a call

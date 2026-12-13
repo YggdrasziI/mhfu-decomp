@@ -1,0 +1,44 @@
+/* unit_09B633E8: func_09B633E8_game_task, overlay game_task.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09B633E8_game_task.
+ */
+/* func_09B633E8_game_task: if func_08865BAC accepts the entity, allocates a
+ * 0xF0-byte object from the heap at D_09C18FD0_game_task + 0x5000, clears it,
+ * constructs it (func_09B67158_game_task, func_09D24218) and initialises it
+ * with the entity and arg2 (func_09D242B0).
+ */
+
+typedef int s32;
+typedef unsigned char u8;
+
+extern char *D_09C18FD0_game_task;
+extern s32 func_08865BAC(void *);
+extern s32 func_08859B44(void *, s32, s32);
+extern void memset(void *, s32, s32);
+extern char *func_09B67158_game_task(s32, s32);
+extern char *func_09D24218(char *);
+extern void func_09D242B0(char *, void *, s32);
+
+void func_09B633E8_game_task(void *arg0, void *ent, s32 arg2)
+{
+    s32 mem;
+    char *o;
+    char *t;
+
+    if ((u8)func_08865BAC(ent) == 1) {
+        mem = func_08859B44(D_09C18FD0_game_task + 0x5000, 0xF0, 0x10);
+        if (mem != 0) {
+            memset((void *)mem, 0, 0xF0);
+            o = func_09B67158_game_task(0xF0, mem);
+            if (o != 0) {
+                o = func_09D24218(o);
+            }
+            t = o;
+        } else {
+            t = 0;
+        }
+        if (t != 0) {
+            func_09D242B0(t, ent, arg2);
+        }
+    }
+}
