@@ -97,6 +97,8 @@ segments:
       - [0x84A0, asm, text_09D22620]
       - [0x8748, c, overlays/em15/unit_09D228C8]
       - [0x8750, asm, text_09D228D0]
+      - [0xB668, cpp, overlays/em15/unit_09D257E8]
+      - [0xB7B8, asm, text_09D25938]
       - [0xD070, c, overlays/em15/unit_09D271F0]
       - [0xD110, asm, text_09D27290]
       - [0xD638, c, overlays/em15/unit_09D277B8]
