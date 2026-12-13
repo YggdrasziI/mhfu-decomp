@@ -1,0 +1,24 @@
+/* unit_09B61A18: func_09B61A18_game_task, overlay game_task.ovl (ULES01213)
+ * Calls func_088DCEBC with D_09A4F0C4 and the byte at +0x28 of D_089CC438,
+ * stores 10 at +0x552 of the result, then resets the halfwords at
+ * +0x46E/+0x472/+0x7F8 of the object, stores the second argument at +0x470
+ * and 1 at +0x7FA. Offsets are raw; bounds are a hypothesis.
+ */
+
+typedef int s32;
+typedef short s16;
+typedef unsigned char u8;
+
+extern char *D_089CC438;
+extern s32 D_09A4F0C4;
+extern char *func_088DCEBC(s32, u8);
+
+void func_09B61A18_game_task(char *p, s32 a) {
+    char *e = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+    e[0x552] = 10;
+    *(s16 *)(p + 0x46E) = 0;
+    *(s16 *)(p + 0x470) = a;
+    *(s16 *)(p + 0x472) = 0;
+    *(u8 *)(p + 0x7FA) = 1;
+    *(s16 *)(p + 0x7F8) = 0;
+}

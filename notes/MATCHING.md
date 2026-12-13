@@ -4681,6 +4681,23 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   A float maximum `c.le.s B, A; bc1fl` over `B = A`: `if (B <= A) B =
   A;`. An `andi 0xFF` on a call result: an `s32` callee cast `(u8)` at
   the test (a `u8` return drops the mask).
+- game_task batch 107 (2026-12-13, 0x09B60FC0-0x09B62978: 24 of 24). No
+  data owned. A pointer computed from a table (`e = tbl + i * K`) scheduled
+  wrong: move its statement before the first store into the record a call
+  returned. `beql v, 1` then `beqzl v` with `b end`: a two-case `switch`
+  with no `default` (if/else gives `bnezl`). `addu t0, zero, zero` in the
+  delay slot of the test of a call result, two returns: keep the result in
+  a local, write `r = 0;` between the call and the test, then `if (o) {
+  ...; return r; } return 0;`. Loop index, accumulator and pointer in the
+  wrong registers: permute their declarations (a script over every order
+  found `s32 i; u8 r; char *p;`). A vector difference with its loads in
+  the wrong order: write `v.x = a->x - b->x;` directly, no `f32` locals.
+  A field-by-field copy alternates `lwc1`/`swc1`; a struct copy loads all
+  first. A local `Vec` 4 bytes too high: give it the fourth float. Nested
+  counted loops entered at the body: `do { ... } while (i < 2);` for both.
+  Large offsets as `lui 0x7` plus a negative displacement: struct member
+  arrays (`p->e[i].f`), not raw sums. `c.eq.s; bc1t; c.eq.s; bc1fl` (marked
+  "Handwritten" by spimdisasm) is `if (s != 1.0f && f == 2.0f) f *= s;`.
 - game_task batch 106 (2026-12-13, 0x09B5EC38-0x09B60FC0: 24 of 24, plus
   the unlabelled func_09B60288_game_task). Seven jump tables owned
   (0x09C0FAF0-0x09C0FBE8). splat's func_09B60268_game_task held two
