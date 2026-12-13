@@ -7,3 +7,6 @@ func_09AF1BC8_game_task = 0x09AF1BC8; // type:func size:0x60
 // The same shape at func_09B0DDC8_game_task, followed by func_09B0DE58_game_task.
 func_09B0DDC8_game_task = 0x09B0DDC8; // type:func size:0x90
 func_09B0DE58_game_task = 0x09B0DE58; // type:func size:0x1B0
+// The same shape at func_09B60268_game_task, followed by func_09B60288_game_task.
+func_09B60268_game_task = 0x09B60268; // type:func size:0x20
+func_09B60288_game_task = 0x09B60288; // type:func size:0x52C

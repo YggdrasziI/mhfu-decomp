@@ -4681,6 +4681,20 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   A float maximum `c.le.s B, A; bc1fl` over `B = A`: `if (B <= A) B =
   A;`. An `andi 0xFF` on a call result: an `s32` callee cast `(u8)` at
   the test (a `u8` return drops the mask).
+- game_task batch 106 (2026-12-13, 0x09B5EC38-0x09B60FC0: 24 of 24, plus
+  the unlabelled func_09B60288_game_task). Seven jump tables owned
+  (0x09C0FAF0-0x09C0FBE8). splat's func_09B60268_game_task held two
+  functions: a virtual tail call (0x20 with its `nop`) and the update step
+  after it; both sized in `symbol_addrs.game_task.txt`, one unit, `try`
+  scores only the first (check the second with `objdump -dr`). Case
+  labels sharing one body are compared in reverse source order: write
+  `case 0xB: case 4: case 6:` for compares 6, 4, 11. A switch constant
+  left in an argument register (`addiu a3, zero, 4`) means a later call
+  takes it as an argument. A float stored through a raw `s32` bit
+  pattern gives `lui`/`ori`/`sw` (an `f32` gives `cvt.s.w`). Base+offset
+  kept in a saved register for repeated byte read-modify-writes: real
+  struct members instead of `char *` offset macros. `bnel x` with A in the
+  likely slot: `a = ((x & 2) == 0) ? B : A;`.
 - game_task batches 104-105 (2026-12-13, 0x09B5B570-0x09B5EC38: 48 of 48).
   Four jump tables owned (0x09C0FA18-0x09C0FAEC, zero words at 0x09C0FA44
   and 0x09C0FAEC kept as data); initialised local vectors owned by
