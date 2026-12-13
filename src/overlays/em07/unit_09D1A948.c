@@ -1,0 +1,53 @@
+/* unit_09D1A948: module em07 (ULES01213)
+ * Bounds (hypothesis): one function, func_09D1A948_em07.
+ * Same code as func_09D2F9C0_em01 (src/overlays/em01/unit_09D2F9C0.c) with other symbols.
+ */
+#pragma optimize_for_size off
+
+typedef int s32;
+typedef unsigned int u32;
+typedef signed char s8;
+typedef float f32;
+
+extern char *func_0886421C(char *, s32);
+extern char *D_09BB8B68;
+
+static inline void rot_y(float *d, float *m, float ang) {
+    float *pa = &ang;
+    asm {
+        lv.s S100, 0(pa)
+        vcst.s S101, VFPU_2_PI
+        vmul.s S100, S100, S101
+        vrot.q C000, S100, [C,0,-S,0]
+        vidt.q C010
+        vrot.q C020, S100, [S,0,C,0]
+        vidt.q C030
+        lv.q C100, 0(m)
+        lv.q C110, 0x10(m)
+        lv.q C120, 0x20(m)
+        vmmul.t E200, E100, E000
+        lv.q C230, 0x30(m)
+        vcst.t R203, 0
+        sv.q C200, 0(d)
+        sv.q C210, 0x10(d)
+        sv.q C220, 0x20(d)
+        sv.q C230, 0x30(d)
+    }
+}
+
+void func_09D1A948_em07(char *p) {
+    char *t = D_09BB8B68;
+
+    rot_y((float *)(func_0886421C(p + 0x80, *(s8 *)(t + 9)) + 0x150),
+          (float *)(func_0886421C(p + 0x80, *(s8 *)(t + 9)) + 0x150),
+          6.2831855f * ((360.0f * (f32)*(u32 *)(p + 0x608) / 65536.0f) / 360.0f));
+    rot_y((float *)(func_0886421C(p + 0x80, *(s8 *)(t + 8)) + 0x150),
+          (float *)(func_0886421C(p + 0x80, *(s8 *)(t + 8)) + 0x150),
+          6.2831855f * ((360.0f * (f32)*(u32 *)(p + 0x604) / 65536.0f) / 360.0f));
+    rot_y((float *)(func_0886421C(p + 0x80, *(s8 *)(t + 7)) + 0x150),
+          (float *)(func_0886421C(p + 0x80, *(s8 *)(t + 7)) + 0x150),
+          6.2831855f * ((360.0f * (f32)*(u32 *)(p + 0x600) / 65536.0f) / 360.0f));
+    rot_y((float *)(func_0886421C(p + 0x80, *(s8 *)(t + 6)) + 0x150),
+          (float *)(func_0886421C(p + 0x80, *(s8 *)(t + 6)) + 0x150),
+          6.2831855f * ((360.0f * (f32)*(u32 *)(p + 0x5FC) / 65536.0f) / 360.0f));
+}
