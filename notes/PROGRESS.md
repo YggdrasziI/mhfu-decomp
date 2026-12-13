@@ -261,6 +261,7 @@ Commits before `15e9c9d` (first units, from `unit_088A6024` on) were not measure
 | 2026-12-13 | `e6cbf9c` | 955420 / 1089072 bytes (87.73 %) | 3210 / 3581 | 2769 | game_task.ovl region batch 109 (0x09B63F60-0x09B65300), 24 of 24 functions in C; overlays apart 1811484 / 4695852 bytes (38.58 %); whole game 47.83 % |
 | 2026-12-13 | `1f5b456` | 955420 / 1089072 bytes (87.73 %) | 3210 / 3581 | 2769 | game_task.ovl: 118 functions in C from clones of matched units (`tools/psp/clone_units.py`), no agent; overlays apart 1821676 / 4695852 bytes (38.79 %); whole game 48.01 % |
 | 2026-12-13 | `3ca2438` | 955420 / 1089072 bytes (87.73 %) | 3210 / 3581 | 2769 | all 298 overlays built (288 added, all in assembly at first); 1712 functions in C from clones of matched units (`tools/psp/clone_units.py --constants --all-modules`: 12 in game_task, 1700 in the stage, em and task overlays), no agent; overlays apart 1922812 / 4695852 bytes (40.95 %); whole game 49.75 % |
+| 2026-12-13 | `a01a2ed` | 955420 / 1089072 bytes (87.73 %) | 3210 / 3581 | 2769 | stage overlays: two region batches (one function per family of shared code, 49 by hand, all 100 %) and the clones of them and of functions with no symbol (2459, `tools/psp/clone_units.py`); overlays apart 2002272 / 4695852 bytes (42.64 %); whole game 51.13 % |
 
 From 2026-11-12 (`f84b2f1`) on, one row per day: the last commit recorded that
 day in `progress/ULES01213/history.csv`, which has every measured commit. The
