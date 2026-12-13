@@ -4681,6 +4681,28 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   A float maximum `c.le.s B, A; bc1fl` over `B = A`: `if (B <= A) B =
   A;`. An `andi 0xFF` on a call result: an `s32` callee cast `(u8)` at
   the test (a `u8` return drops the mask).
+- game_task batches 104-105 (2026-12-13, 0x09B5B570-0x09B5EC38: 48 of 48).
+  Four jump tables owned (0x09C0FA18-0x09C0FAEC, zero words at 0x09C0FA44
+  and 0x09C0FAEC kept as data); initialised local vectors owned by
+  func_09B5D3D8_game_task and func_09B5D970_game_task (0x09BFB640-0x09BFB670,
+  `.data` pieces). A switch value masked `andi 0xFFFF` while the raw
+  register goes on to a later call: an `s32` parameter and `switch
+  ((u16)mode)` (a `u16` parameter swaps $s0/$s1). A byte passed straight to
+  a `u8` callee parameter with an extra `andi 0xFF`: type the caller's own
+  parameter `u8`. Case bodies are laid out in source order: write them in
+  the original's layout order, not by case value. `andi 0xFF; bnez` with
+  the 2/3 arms of a ternary: `(u8)flag == 0 ? 2 : 3` on an `s32`
+  parameter. `+= K` or `-K` picked by a byte test (`beqz` with K in the
+  slot): an `s16` local set to K, then `if (flag) t = -K;`. A call
+  argument address computed in the delay slot of the first switch compare:
+  a pointer local assigned before the `switch`. Stack slots of several
+  locals in reverse declaration order (sp+0 is the last declared). Many
+  functions here are near copies of matched siblings: grep their
+  distinctive field offsets (0x1D5 state byte, 0x76A, 0x790) first.
+  Initialised data is not scored by objdiff: read the words from the
+  binary as floats (splat's `.double` hex column is easy to misread; a
+  vector written {0, 4, 0, -9} for {0, 4, -9, 0} scored 99.30 % and failed
+  the checksum).
 - game_task batch 103 (2026-12-12, 0x09B5A808-0x09B5B570: 24 of 24).
   Two jump tables owned (0x09C0F9A8-0x09C0FA18). A table walk entered
   without a test and left on `bnezl` at the bottom: `i = 1; do { ... }
