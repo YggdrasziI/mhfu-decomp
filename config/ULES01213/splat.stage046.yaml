@@ -28,6 +28,7 @@ options:
   symbol_addrs_path:
     - config/ULES01213/symbol_addrs.boot.txt
     - config/ULES01213/symbol_addrs.txt
+    - config/ULES01213/symbol_addrs.stage046.txt
   undefined_funcs_auto_path: build/ULES01213/stage046.undefined_funcs_auto.txt
   undefined_syms_auto_path: build/ULES01213/stage046.undefined_syms_auto.txt
   # symbols outside this overlay: func_08890144, D_089CC438, as in BOOT.BIN; the
@@ -70,16 +71,26 @@ segments:
       - [0x040, pad, pad_09D63040]
       - [0x080, asm, text_09D63080]
       - [0xB8, c, overlays/stage046/unit_09D630B8]
-      - [0x118, asm, text_09D63118]
+      - [0x118, cpp, overlays/stage046/unit_09D63118]
       - [0x380, c, overlays/stage046/unit_09D63380]
       - [0x390, c, overlays/stage046/unit_09D63390]
       - [0x3B0, c, overlays/stage046/unit_09D633B0]
       - [0x3B8, c, overlays/stage046/unit_09D633B8]
       - [0x3C8, asm, text_09D633C8]
       - [0x3D0, c, overlays/stage046/unit_09D633D0]
-      - [0x3E0, asm, text_09D633E0]
+      - [0x3E0, cpp, overlays/stage046/unit_09D633E0]
+      - [0x610, cpp, overlays/stage046/unit_09D63610]
+      - [0x878, cpp, overlays/stage046/unit_09D63878]
+      - [0xAB8, c, overlays/stage046/unit_09D63AB8]
+      - [0xAC0, asm, text_09D63AC0]
+      - [0xAD0, cpp, overlays/stage046/unit_09D63AD0]
+      - [0xAF8, cpp, overlays/stage046/unit_09D63AF8]
+      - [0xB20, cpp, overlays/stage046/unit_09D63B20]
+      - [0xB48, cpp, overlays/stage046/unit_09D63B48]
       - [0xb70, pad, pad_09D63B70]
       - [0xb80, data, data_09D63B80]
+      - { start: 0x1D00, type: .rodata, name: overlays/stage046/unit_09D63610, linker_section_order: .data }  # jump table
+      - [0x1D28, data, data_09D64D28]
       - { start: 0x1e00, type: bss, vram: 0x09D64E00, name: bss_09D64E00 }
 
   - [0x1e00]

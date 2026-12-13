@@ -4701,6 +4701,16 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   64 renamed calls kept the template's argument count, wrong for the new callee
   (a wrapper `f(a, b) { g(a, b); }` whose g takes one argument); declaring the
   callee's real arguments still matched, the extra register being unused.
+- Stage overlays (2026-12-13): the 2434 functions left in assembly fall into 158
+  families of the same code (immediates aside). Matching one function of a
+  family and rerunning `clone_units.py --constants` writes the others: eight
+  small functions of stage000 gave 1413 clones (100 %). A first batch of 20
+  agents on the larger families matched 20 of 20 (two jump tables checked word
+  for word; one piece held a vtable tail call and an unlabelled function).
+  Levers that recurred: address arguments passed as `char *` (not cast to
+  `s32`), `#pragma optimize_for_size off` for float constants built with
+  `lui`/`ori`, `#pragma opt_loop_invariants off` for addresses rebuilt in a
+  loop, `(s32)(x != K) == 0` for `xori; sltu; bnez`.
 - game_task batch 109 (2026-12-13, 0x09B63F60-0x09B65300: 24 of 24, no
   data owned). Nearly all are the allocate-and-construct shape of batch
   108, matched on the first draft by copying a matched neighbour. A count

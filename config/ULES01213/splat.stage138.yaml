@@ -74,7 +74,12 @@ segments:
       - [0x1C8, c, overlays/stage138/unit_09D631C8]
       - [0x1D8, asm, text_09D631D8]
       - [0x1E0, c, overlays/stage138/unit_09D631E0]
-      - [0x1F0, asm, text_09D631F0]
+      - [0x1F0, c, overlays/stage138/unit_09D631F0]
+      - [0x1F8, asm, text_09D631F8]
+      - [0x208, cpp, overlays/stage138/unit_09D63208]
+      - [0x230, cpp, overlays/stage138/unit_09D63230]
+      - [0x258, cpp, overlays/stage138/unit_09D63258]
+      - [0x280, cpp, overlays/stage138/unit_09D63280]
       - [0x2a8, pad, pad_09D632A8]
       - [0x300, data, data_09D63300]
       - { start: 0x480, type: bss, vram: 0x09D63480, name: bss_09D63480 }

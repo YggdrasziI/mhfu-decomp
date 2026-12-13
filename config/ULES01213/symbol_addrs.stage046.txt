@@ -1,0 +1,6 @@
+// stage046.ovl only (the stage overlays share addresses).
+// func_09D63878_stage046 is a vtable tail call (jr $t9, no frame) followed by
+// a second function that has no label of its own: both sizes are given so
+// splat ends the first one at its padding nop.
+func_09D63878_stage046 = 0x09D63878; // type:func size:0x10
+func_09D63888_stage046 = 0x09D63888; // type:func size:0x230
