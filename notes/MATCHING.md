@@ -4690,6 +4690,10 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   forwarders of BOOT.BIN, the allocate-and-construct shape, and VFPU helpers
   of game_sub. Comments copied from a template can name the template's
   module: read them before linking.
+  With `--constants` it also takes a clone whose immediates differ (an
+  allocation size, a field offset) when each differing value maps to one
+  value and is a literal of the template's source: 12 more, all 100 %.
+  Rerun it after each batch: the functions agents match become templates.
 - game_task batch 109 (2026-12-13, 0x09B63F60-0x09B65300: 24 of 24, no
   data owned). Nearly all are the allocate-and-construct shape of batch
   108, matched on the first draft by copying a matched neighbour. A count
