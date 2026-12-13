@@ -68,7 +68,20 @@ segments:
     subsegments:
       - { start: 0x000, type: bin, name: stage210_header, linker_section_order: .text }
       - [0x040, pad, pad_09D63040]
-      - [0x080, asm, text_09D63080]
+      - [0x080, c, overlays/stage210/unit_09D63080]
+      - [0xB8, c, overlays/stage210/unit_09D630B8]
+      - [0x118, asm, text_09D63118]
+      - [0x4B0, c, overlays/stage210/unit_09D634B0]
+      - [0x4C0, asm, text_09D634C0]
+      - [0x4C8, c, overlays/stage210/unit_09D634C8]
+      - [0x4D8, asm, text_09D634D8]
+      - [0x9E8, asm, text_09D639E8]
+      - [0xA70, asm, text_09D63A70]
+      - [0x1978, c, overlays/stage210/unit_09D64978]
+      - [0x19B8, cpp, overlays/stage210/unit_09D649B8]
+      - [0x19F8, c, overlays/stage210/unit_09D649F8]
+      - [0x1A18, c, overlays/stage210/unit_09D64A18]
+      - [0x1A48, asm, text_09D64A48]
       - [0x1a50, pad, pad_09D64A50]
       - [0x1a80, data, data_09D64A80]
       - { start: 0x1f80, type: bss, vram: 0x09D64F80, name: bss_09D64F80 }

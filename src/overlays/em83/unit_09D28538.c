@@ -1,0 +1,32 @@
+/* unit_09D28538: module em83 (ULES01213)
+ * Bounds (hypothesis): one function, func_09D28538_em83.
+ * Same code as func_09AF1728_game_task (src/overlays/game_task/unit_09AF1728.c) with other symbols.
+ */
+#pragma optimize_for_size off
+
+typedef short s16;
+typedef unsigned char u8;
+typedef float f32;
+
+extern f32 func_09AD84C0(char *self);
+
+/* func_09D28538_em83 (em83.ovl, ULES01213) */
+void func_09D28538_em83(char *self, u8 arg1) {
+    char *p;
+    s16 cur;
+
+    *(u8 *)(self + 0x79F) = arg1;
+    p = self + 0x790;
+    if (*(u8 *)(self + 0x79F) == 1) {
+        cur = *(s16 *)(self + 0x2E4);
+        if (cur <= (s16)(*(s16 *)(self + 0x41E) * func_09AD84C0(self))) {
+            *(u8 *)(p + 0xF) = 2;
+        }
+    }
+    if (*(u8 *)(p + 0xF) == 3) {
+        cur = *(s16 *)(self + 0x2E4);
+        if (cur > (s16)(*(s16 *)(self + 0x41E) * func_09AD84C0(self))) {
+            *(u8 *)(p + 0xF) = 0;
+        }
+    }
+}

@@ -1,0 +1,10 @@
+/* unit_09D1D900: module em59 (ULES01213)
+ * Bounds (hypothesis): one function, func_09D1D900_em59.
+ * Same code as func_09A6FA20_game_task (src/overlays/game_task/unit_09A6FA20.c) with other symbols and constants.
+ */
+typedef unsigned char u8;
+typedef int s32;
+
+s32 func_09D1D900_em59(u8 *p) {
+    return *(u8 *)(p + 0x794) != 0;
+}

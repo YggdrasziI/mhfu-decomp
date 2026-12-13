@@ -69,6 +69,9 @@ segments:
       - { start: 0x000, type: bin, name: arcade_task_header, linker_section_order: .text }
       - [0x040, pad, pad_09A5F240]
       - [0x080, asm, text_09A5F280]
+      - [0xF090, c, overlays/arcade_task/unit_09A6E290]
+      - [0xF0D8, c, overlays/arcade_task/unit_09A6E2D8]
+      - [0xF148, c, overlays/arcade_task/unit_09A6E348]
       - [0xf154, pad, pad_09A6E354]
       - [0xf180, data, data_09A6E380]
 

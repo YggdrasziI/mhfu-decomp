@@ -69,6 +69,8 @@ segments:
       - { start: 0x000, type: bin, name: install_task_header, linker_section_order: .text }
       - [0x040, pad, pad_09A5F240]
       - [0x080, asm, text_09A5F280]
+      - [0x1FE8, c, overlays/install_task/unit_09A611E8]
+      - [0x1FF0, asm, text_09A611F0]
       - [0x3044, pad, pad_09A62244]
       - [0x3080, data, data_09A62280]
 

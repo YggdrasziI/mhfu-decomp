@@ -1,0 +1,9 @@
+/* unit_09A7B7A0: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A7B7A0_lobby_task.
+ * Same code as func_09A63198_game_task (src/overlays/game_task/unit_09A63198.c) with other symbols.
+ */
+extern int func_09A7B720_lobby_task(int a0, int a1, int a2);
+
+int func_09A7B7A0_lobby_task(int a0, int a1) {
+    return func_09A7B720_lobby_task(a0, 1, a1);
+}

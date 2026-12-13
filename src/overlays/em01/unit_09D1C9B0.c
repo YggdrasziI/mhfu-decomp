@@ -1,0 +1,11 @@
+/* unit_09D1C9B0: module em01 (ULES01213)
+ * Bounds (hypothesis): one function, func_09D1C9B0_em01.
+ * Same code as func_088AE0BC (src/unit_088AE0BC.c) with other symbols.
+ */
+typedef int s32;
+
+extern void func_09D1A350_em01(s32, s32, s32);
+
+void func_09D1C9B0_em01(s32 arg0) {
+    func_09D1A350_em01(arg0, 0, 0);
+}

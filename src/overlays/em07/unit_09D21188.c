@@ -1,0 +1,27 @@
+/* unit_09D21188: module em07 (ULES01213)
+ * Bounds (hypothesis): one function, func_09D21188_em07.
+ * Same code as func_088AE16C (src/unit_088AE16C.c) with other symbols and constants.
+ */
+typedef unsigned char u8;
+typedef int s32;
+
+extern void func_09D20A68_em07(void *);
+extern s32 func_09D20E30_em07(s32);
+extern void func_09D21128_em07(void *);
+
+void func_09D21188_em07(char *arg0) {
+    u8 temp_a1;
+
+    temp_a1 = *(u8 *)(arg0 + 0x299);
+    switch (temp_a1) {                              /* irregular */
+    case 0:
+        func_09D20A68_em07(arg0);
+        return;
+    case 1:
+        func_09D20E30_em07((s32) arg0);
+        return;
+    case 153:
+        func_09D21128_em07(arg0);
+        return;
+    }
+}

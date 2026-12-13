@@ -1,0 +1,22 @@
+/* unit_09D1F0C0: module em54 (ULES01213)
+ * Bounds (hypothesis): one function, func_09D1F0C0_em54.
+ * Same code as func_09B9F4C0_game_task (src/overlays/game_task/unit_09B9F4C0.c) with other symbols.
+ */
+typedef signed int s32;
+typedef unsigned char u8;
+
+extern s32 D_089CBFFC;
+extern s32 func_0884CBD8(s32, s32, char *, char *, s32);
+extern void func_09B671B0(char *, s32);
+
+void func_09D1F0C0_em54(char *arg0, s32 arg1) {
+    char *p = *(char **)(arg0 + 0x84);
+
+    if (p != 0 && (s32)((*(s32 *)(p + 4) & 4) != 0) == 0) {
+        func_0884CBD8(D_089CBFFC, 7, p, p + 0x20, 0);
+        if ((u8)arg1 == 0) {
+            *(s32 *)(*(char **)(arg0 + 0x84) + 4) |= 4;
+        }
+    }
+    func_09B671B0(arg0, arg1);
+}

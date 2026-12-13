@@ -1,0 +1,44 @@
+/* unit_09D21CA8: module em75 (ULES01213)
+ * Bounds (hypothesis): one function, func_09D21CA8_em75.
+ * Same code as func_09AAEBA0_game_task (src/overlays/game_task/unit_09AAEBA0.c) with other symbols.
+ */
+/* func_09D21CA8_em75: allocates an object with func_09C31BB0 from the
+ * block at D_09D19760 (type byte at +0x1E8 of the owner), initialises it,
+ * stores the owner at +0xC and pushes it at the head of the list at
+ * +0x19030 (count at +0x19034). The callee takes the type as a u8: with an
+ * s32 parameter the byte is read through a0 before the copy to s1. */
+
+typedef int s32;
+typedef unsigned char u8;
+
+typedef struct Obj {
+    char pad0[4];
+    struct Obj *next;
+    struct Obj *prev;
+    char *owner;
+} Obj;
+
+extern char *D_09D19760;
+extern char *func_09C31BB0(char *p, u8 arg1);
+extern void func_09C56ED8(Obj *);
+
+void func_09D21CA8_em75(char *arg0) {
+    Obj *o;
+    char *p;
+
+    o = (Obj *)func_09C31BB0(D_09D19760, *(u8 *)(arg0 + 0x1E8));
+    if (o == 0) {
+        return;
+    }
+    func_09C56ED8(o);
+    o->owner = arg0;
+    p = D_09D19760;
+    o->prev = 0;
+    o->next = 0;
+    if (*(Obj **)(p + 0x19030) != 0) {
+        o->next = *(Obj **)(p + 0x19030);
+        (*(Obj **)(p + 0x19030))->prev = o;
+    }
+    *(Obj **)(p + 0x19030) = o;
+    (*(s32 *)(p + 0x19034))++;
+}

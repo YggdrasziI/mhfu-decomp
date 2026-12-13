@@ -4694,6 +4694,13 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   allocation size, a field offset) when each differing value maps to one
   value and is a literal of the template's source: 12 more, all 100 %.
   Rerun it after each batch: the functions agents match become templates.
+- Clones in the 288 overlays added on 2026-12-13 (`--all-modules --constants`):
+  1709 found, 1700 at 100 % (stage 1204, em 378, lobby_task 82, download_task
+  29, arcade_task 3, edit_task 3, install_task 1). The nine others (lobby_task,
+  stage210) stay in assembly. Check every clone with `tools/psp/prototypes.py`:
+  64 renamed calls kept the template's argument count, wrong for the new callee
+  (a wrapper `f(a, b) { g(a, b); }` whose g takes one argument); declaring the
+  callee's real arguments still matched, the extra register being unused.
 - game_task batch 109 (2026-12-13, 0x09B63F60-0x09B65300: 24 of 24, no
   data owned). Nearly all are the allocate-and-construct shape of batch
   108, matched on the first draft by copying a matched neighbour. A count
