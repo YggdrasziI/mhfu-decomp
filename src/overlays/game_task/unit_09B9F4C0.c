@@ -2,7 +2,6 @@
  * Bounds (hypothesis): one function, func_09B9F4C0_game_task.
  * Same code as func_09B85CF0_game_task (src/overlays/game_task/unit_09B85CF0.c) with other symbols and constants.
  */
-/* func_09B9F4C0_game_task: 0x09B90B20-0x09B90BA8 (ULES01213, game_task.ovl) */
 typedef signed int s32;
 typedef unsigned char u8;
 
