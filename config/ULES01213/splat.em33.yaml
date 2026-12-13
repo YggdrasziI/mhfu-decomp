@@ -94,6 +94,8 @@ segments:
       - [0x2070, c, overlays/em33/unit_09D1C1F0]
       - [0x2118, c, overlays/em33/unit_09D1C298]
       - [0x21C0, asm, text_09D1C340]
+      - [0x22C0, c, overlays/em33/unit_09D1C440]
+      - [0x23F0, asm, text_09D1C570]
       - [0x2CD8, c, overlays/em33/unit_09D1CE58]
       - [0x2D58, c, overlays/em33/unit_09D1CED8]
       - [0x2DD8, asm, text_09D1CF58]

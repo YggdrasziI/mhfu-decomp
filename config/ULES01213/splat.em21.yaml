@@ -99,6 +99,8 @@ segments:
       - [0x97B0, asm, text_09D23930]
       - [0xA1F8, c, overlays/em21/unit_09D24378]
       - [0xA290, asm, text_09D24410]
+      - [0xB650, cpp, overlays/em21/unit_09D257D0]
+      - [0xB7A0, asm, text_09D25920]
       - [0xD530, c, overlays/em21/unit_09D276B0]
       - [0xD5B8, asm, text_09D27738]
       - [0xDAB0, c, overlays/em21/unit_09D27C30]
@@ -119,7 +121,8 @@ segments:
       - [0x10400, c, overlays/em21/unit_09D2A580]
       - [0x10460, asm, text_09D2A5E0]
       - [0x104F0, c, overlays/em21/unit_09D2A670]
-      - [0x104F8, asm, text_09D2A678]
+      - [0x104F8, cpp, overlays/em21/unit_09D2A678]
+      - [0x106C0, asm, text_09D2A840]
       - [0x10878, c, overlays/em21/unit_09D2A9F8]
       - [0x10880, data, data_09D2AA00]
       - { start: 0x15180, type: bss, vram: 0x09D2F300, name: bss_09D2F300 }

@@ -1,0 +1,95 @@
+/* unit_09D2F050: module em40 (ULES01213)
+ * Bounds (hypothesis): one function, func_09D2F050_em40.
+ * Same code as func_09D29718_em14 (src/overlays/em14/unit_09D29718.cpp) with other symbols.
+ */
+typedef int s32;
+typedef short s16;
+typedef unsigned short u16;
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned int u32;
+typedef float f32;
+typedef struct { f32 a, b; } F2;
+typedef struct { f32 a, b, c; } F3;
+struct C { void m(); };
+typedef void (C::*PMF)();
+
+struct V24 {
+    virtual void vfunc_08();
+    virtual void vfunc_0C();
+    virtual void vfunc_10();
+    virtual void vfunc_14();
+    virtual void vfunc_18();
+    virtual void vfunc_1C();
+    virtual void vfunc_20();
+    virtual void vfunc_24();
+};
+
+extern "C" {
+
+extern char *D_09C121B0;
+extern char D_09D3A7A8_em40[];
+extern s32 D_09D3A338_em40[];
+extern F2 D_09D3A7B0_em40;
+extern f32 D_09D3A7B8_em40;
+extern s32 __ptmf_test(f32 *);
+extern void func_09B67638(V24 *, s32);
+extern void func_09B674C0(V24 *, char *, s32, char *);
+extern void func_09B671B8(V24 *);
+
+static inline char *get_entry(char *base, s32 i) {
+    if (i < 0 || i >= 20) {
+        return 0;
+    }
+    return ((char **)(base + 0x1220))[i];
+}
+
+static inline f32 abs_vfpu(f32 x) {
+    f32 r;
+    f32 *pr = &r;
+    f32 *px = &x;
+    asm {
+        lv.s S000, 0(px)
+        vabs.s S010, S000
+        sv.s S010, 0(pr)
+    }
+    return r;
+}
+
+static inline void set_pmf(char *o) {
+    F3 sp14;
+
+    sp14.a = D_09D3A7B0_em40.a;
+    sp14.b = D_09D3A7B0_em40.b;
+    sp14.c = D_09D3A7B8_em40;
+    if (__ptmf_test((f32 *)&sp14) != 0) {
+        *(PMF *)(o + 0x78) = *(PMF *)&sp14;
+    }
+}
+
+void func_09D2F050_em40(V24 *arg0) {
+    char *o = (char *)arg0;
+    char *e;
+    s32 a;
+    s32 b;
+
+    e = get_entry(D_09C121B0, *(u8 *)(o + 0x15));
+    func_09B67638(arg0, 0x20);
+    func_09B674C0(arg0, e, *(u8 *)(o + 0xD), D_09D3A7A8_em40);
+    *(s32 *)(o + 0x34) = D_09D3A338_em40[*(u8 *)(o + 0x26)];
+    *(s32 *)(o + 0x38) = 0;
+    *(u16 *)(o + 0x18) = *(u16 *)(e + 0x29A);
+    if (*(u8 *)(o + 0x1C) != 0) {
+        a = abs_vfpu(*(s16 *)(e + 0x334) % 100);
+        b = abs_vfpu((f32)(u32)*(u16 *)(e + 0x32C));
+        *(u8 *)(o + 0x1C) += (u8)(a - b - 1);
+        if (*(s8 *)(o + 0x1C) < 0) {
+            *(u8 *)(o + 0x1C) = 0;
+        }
+    }
+    func_09B671B8(arg0);
+    arg0->vfunc_24();
+    set_pmf(o);
+}
+
+}
