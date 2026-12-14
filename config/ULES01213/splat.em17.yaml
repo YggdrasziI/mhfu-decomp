@@ -71,6 +71,8 @@ segments:
       - [0x080, asm, text_09D1A200]
       - [0xA08, c, overlays/em17/unit_09D1AB88]
       - [0xA40, asm, text_09D1ABC0]
+      - [0x3050, c, overlays/em17/unit_09D1D1D0]
+      - [0x3118, asm, text_09D1D298]
       - [0x3638, c, overlays/em17/unit_09D1D7B8]
       - [0x3640, asm, text_09D1D7C0]
       - [0x4048, c, overlays/em17/unit_09D1E1C8]
@@ -150,6 +152,8 @@ segments:
       - [0x11CF8, asm, text_09D2BE78]
       - [0x120a4, pad, pad_09D2C224]
       - [0x12100, data, data_09D2C280]
+      - { start: 0x180F0, type: .rodata, name: overlays/em17/unit_09D1D1D0, linker_section_order: .data }  # jump table
+      - [0x18110, data, data_09D32290]
       - { start: 0x18400, type: bss, vram: 0x09D32580, name: bss_09D32580 }
 
   - [0x18400]

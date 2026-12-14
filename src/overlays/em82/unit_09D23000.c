@@ -1,0 +1,290 @@
+/* unit_09D23000: module em82 (ULES01213)
+ * Bounds (hypothesis): one function, func_09D23000_em82.
+ * Same code as func_09D23F38_em20 (src/overlays/em20/unit_09D23F38.c) with other symbols.
+ */
+#pragma optimize_for_size off
+
+typedef int s32;
+typedef unsigned int u32;
+typedef short s16;
+typedef unsigned short u16;
+typedef unsigned char u8;
+typedef float f32;
+
+typedef struct Vec {
+    f32 x, y, z, w;
+} __attribute__((aligned(16))) Vec;
+
+typedef struct {
+    char pad0[0x18];
+    f32 f18;
+    char pad1[0x4];
+} Ent;
+
+extern Ent D_09CDEF40[];
+extern s32 D_09A4F0C4;
+extern char D_09D329B8_em82[];
+
+extern u16 func_09AC8AF0(char *, Vec *, Vec *);
+extern void func_09AD8880(char *, s32, char *);
+extern void func_09AC8CF8(char *, s32 *);
+extern void func_09AC8DE0(char *, s32 *);
+extern void func_09D1D148_em82(char *, s32);
+extern char *func_088DCEBC(s32, s32);
+extern void func_09AB9FC8(char *, u8, Vec *, s32);
+extern void func_08865C2C(char *, Vec *, u16, Vec *);
+extern s32 func_08864408(f32, char *, s32);
+extern void func_09D25760_em82(char *, s32, f32);
+extern void func_09AC5228(char *, s32, s32, s32);
+extern void func_09AD9B50(char *, s32, s32);
+extern void func_09ACF6B0(char *, s32 *, f32, f32);
+extern s32 func_09D25698_em82(char *);
+extern void func_09D25690_em82(char *);
+extern u8 func_09AD0888(char *);
+
+static inline void vec_copy(Vec *dst, Vec *src) {
+    asm {
+        lv.q C000, 0(src)
+        sv.q C000, 0(dst)
+    }
+}
+
+static inline f32 vec_dist(Vec *a, Vec *b) {
+    f32 r;
+    f32 *pr = &r;
+    asm {
+        lv.q C000, 0(a)
+        lv.q C010, 0(b)
+        vsub.t C000, C000, C010
+        nop
+        vdot.t S010, C000, C000
+        vsqrt.s S010, S010
+        sv.s S010, 0(pr)
+    }
+    return r;
+}
+
+static inline f32 dist_xz(Vec *a, Vec *b) {
+    Vec ta;
+    Vec tb;
+
+    vec_copy(&ta, a);
+    vec_copy(&tb, b);
+    ta.y = 0.0f;
+    tb.y = 0.0f;
+    return vec_dist(&ta, &tb);
+}
+
+#define F(o) (*(f32 *)(s + (o)))
+#define W(o) (*(s32 *)(s + (o)))
+#define H(o) (*(u16 *)(s + (o)))
+#define B(o) (*(u8 *)(s + (o)))
+
+void func_09D23000_em82(char *s) {
+    Vec v70;
+    Vec v60;
+    Vec v50;
+    char *w;
+    char *p;
+    Ent *e;
+    u8 st;
+    f32 f;
+
+    w = s + 0x790;
+    e = &D_09CDEF40[H(0x29A)];
+    st = B(0x1D5);
+    switch (st) {
+    case 0:
+        B(0x1D5) = st + 1;
+        B(0x280) = 2;
+        W(0x410) &= ~2;
+        break;
+    case 1:
+        H(0x76A) = func_09AC8AF0(s, (Vec *)(s + 0x200), (Vec *)(s + 0x5D0));
+        H(0x76A) = H(0x76A) - W(0x1F4);
+        func_09AD8880(s, 0xD1, D_09D329B8_em82);
+        f = F(0x248);
+        if (100.0f < f) {
+            F(0x248) = f - 2.0f;
+        } else if (dist_xz((Vec *)(s + 0x200), (Vec *)(s + 0x5D0)) <= 3000.0f) {
+            B(0x1D5)++;
+            W(0x414) = 600;
+        }
+        *(s32 *)(w + 0x10) = W(0x1F0);
+        *(s32 *)(w + 0x14) = W(0x1F4);
+        *(s32 *)(w + 0x18) = 0;
+        func_09AC8CF8(s, (s32 *)(w + 0x10));
+        if (--W(0x414) <= 0) {
+            func_09D1D148_em82(s, 1);
+        }
+        break;
+    case 2:
+        p = func_088DCEBC(D_09A4F0C4, B(0x542));
+        if (p == 0) {
+            func_09D1D148_em82(s, 1);
+            break;
+        }
+        f = F(0x248);
+        if (80.0f < f) {
+            F(0x248) = f - 1.0f;
+        }
+        func_09AB9FC8(s, B(0x542), &v60, 0);
+        func_08865C2C(s, &v70, *(u16 *)(p + 0x29A), &v60);
+        H(0x76A) = func_09AC8AF0(s, (Vec *)(s + 0x260), &v70);
+        H(0x76A) = H(0x76A) - W(0x1F4);
+        func_09AD8880(s, 0xD1, D_09D329B8_em82);
+        if (H(0x76A) <= 0x800 || H(0x76A) >= 0xF800) {
+            if (4000.0f >= dist_xz((Vec *)(s + 0x200), &v60)) {
+                func_09D1D148_em82(s, 1);
+            } else {
+                B(0x1D5)++;
+                *(s32 *)(w + 0x24) = 0x100;
+                func_09AC5228(s, 0x2C, 0, 0);
+                W(0x414) = 600;
+            }
+        }
+        *(s32 *)(w + 0x10) = W(0x1F0);
+        *(s32 *)(w + 0x14) = W(0x1F4);
+        *(s32 *)(w + 0x18) = 0;
+        func_09AC8CF8(s, (s32 *)(w + 0x10));
+        if (--W(0x414) <= 0 || func_09AD0888(s) == 0) {
+            func_09D1D148_em82(s, 1);
+        }
+        break;
+    case 3:
+        if (W(0x1F8) != 0) {
+            if (W(0x1F8) < 0x8001) {
+                W(0x1F8) -= *(s32 *)(w + 0x28);
+            } else {
+                W(0x1F8) += *(s32 *)(w + 0x28);
+            }
+        }
+        if (func_08864408(46.0f, s + 0x80, 0) != 0) {
+            func_09D25760_em82(s, 0, -200.0f);
+            f = F(0x248);
+            if (50.0f < f) {
+                F(0x248) = f - 0.1f;
+            }
+        }
+        if ((s32)((H(0xBC) & 1) != 0) == 0) {
+            B(0x1D5)++;
+            func_09AC5228(s, 0x57, 0, 0);
+            F(0x248) = 100.0f;
+            W(0x414) = 600;
+        }
+        func_09AD9B50(s, *(u16 *)(w + 0x24), 2);
+        *(s32 *)(w + 0x10) = W(0x1F0);
+        *(s32 *)(w + 0x14) = W(0x1F4);
+        *(s32 *)(w + 0x18) = 15;
+        func_09AC8CF8(s, (s32 *)(w + 0x10));
+        F(0x204) -= 0.1f;
+        if (--W(0x414) <= 0 || func_09AD0888(s) == 0) {
+            func_09D1D148_em82(s, 1);
+        }
+        break;
+    case 4:
+        if (F(0x204) <= 1000.0f + e->f18) {
+            B(0x1D5) = st + 1;
+            W(0x414) = 600;
+        }
+        if (func_09D25698_em82(s) != 0) {
+            if (B(0x1D5) == 4) {
+                B(0x1D5)++;
+                W(0x414) = 600;
+            }
+        }
+        if (H(0x324) == 0x415) {
+            func_09D25760_em82(s, 2, 0.0f);
+        } else {
+            func_09D25760_em82(s, 0, -200.0f);
+        }
+        func_09AD9B50(s, *(u16 *)(w + 0x24), 2);
+        *(s32 *)(w + 0x14) = W(0x1F4);
+        *(s32 *)(w + 0x18) = 0;
+        func_09ACF6B0(s, (s32 *)(w + 0x10), -3000.0f, 0.0f);
+        if (W(0x278) != 0) {
+            *(s32 *)(w + 0x10) = 0;
+        }
+        func_09AC8CF8(s, (s32 *)(w + 0x10));
+        if (W(0x278) != 0) {
+            *(s32 *)(w + 0x10) = 0;
+            f = F(0x244);
+            if (f < 0.0f) {
+                F(0x204) -= f;
+            }
+            F(0x204) += 30.0f;
+        }
+        if (--W(0x414) <= 0 || func_09AD0888(s) == 0) {
+            func_09D1D148_em82(s, 1);
+        }
+        break;
+    case 5:
+        func_09D25698_em82(s);
+        if (H(0x324) == 0x415) {
+            if ((s32)((H(0xBC) & 1) != 0) == 0) {
+                B(0x1D5) = 6;
+                W(0x250) = 0;
+                F(0x254) = F(0x258) = -10.0f;
+            }
+        }
+        func_09AD9B50(s, *(u16 *)(w + 0x24), 2);
+        func_09D25760_em82(s, 2, 100.0f);
+        if (H(0x324) == 0x415 && func_08864408(76.0f, s + 0x80, 0) != 0) {
+            func_09ACF6B0(s, (s32 *)(w + 0x10), 50.0f, 0.0f);
+        } else if (B(0x542) != 0xFF) {
+            func_09AB9FC8(s, B(0x542), &v50, 0);
+            if ((float)(200.0f + v50.y) >= F(0x204)) {
+                func_09ACF6B0(s, (s32 *)(w + 0x10), 50.0f, 0.0f);
+            } else {
+                func_09ACF6B0(s, (s32 *)(w + 0x10), -2000.0f, 0.0f);
+            }
+        } else {
+            func_09ACF6B0(s, (s32 *)(w + 0x10), -2000.0f, 0.0f);
+        }
+        *(s32 *)(w + 0x14) = W(0x1F4);
+        *(s32 *)(w + 0x18) = 0;
+        if (W(0x278) != 0) {
+            *(s32 *)(w + 0x10) = 0;
+        }
+        func_09AC8CF8(s, (s32 *)(w + 0x10));
+        if (W(0x278) != 0) {
+            *(s32 *)(w + 0x10) = 0;
+            f = F(0x244);
+            if (f < 0.0f) {
+                F(0x204) -= f;
+            }
+            F(0x204) += 30.0f;
+        }
+        if (--W(0x414) <= 0 || func_09AD0888(s) == 0) {
+            func_09D1D148_em82(s, 1);
+        }
+        break;
+    case 6:
+        if (F(0x248) < 0.0f) {
+            F(0x248) = 0.0f;
+            F(0x258) = 0.0f;
+        }
+        *(s32 *)(w + 0x10) = 0;
+        *(s32 *)(w + 0x14) = W(0x1F4);
+        *(s32 *)(w + 0x18) = 0;
+        func_09AC8DE0(s, (s32 *)(w + 0x10));
+        if (F(0x204) <= F(0x2CC)) {
+            B(0x1D5)++;
+            W(0x1F0) = 0;
+            W(0x1F8) = 0;
+            F(0x204) = F(0x2CC);
+            B(0x280) = 0;
+            func_09AC5228(s, 0x29, 0, 0);
+        }
+        break;
+    case 7:
+        if ((s32)((H(0xBC) & 1) != 0) == 0) {
+            B(0x1D5) = st + 1;
+            func_09D25690_em82(s);
+        }
+        break;
+    }
+    if (F(0x204) < F(0x2CC)) {
+        F(0x204) = F(0x2CC);
+    }
+}

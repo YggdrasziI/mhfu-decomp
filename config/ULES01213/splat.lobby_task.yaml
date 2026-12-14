@@ -141,6 +141,8 @@ segments:
       - [0x4FEB0, asm, text_09AAF0B0]
       - [0x51A50, c, overlays/lobby_task/unit_09AB0C50]
       - [0x51A58, asm, text_09AB0C58]
+      - [0x52858, c, overlays/lobby_task/unit_09AB1A58]
+      - [0x52920, asm, text_09AB1B20]
       - [0x56540, c, overlays/lobby_task/unit_09AB5740]
       - [0x56548, c, overlays/lobby_task/unit_09AB5748]
       - [0x56550, cpp, overlays/lobby_task/unit_09AB5750]
@@ -231,6 +233,8 @@ segments:
       - [0xA2880, c, overlays/lobby_task/unit_09B01A80]
       - [0xa28c0, pad, pad_09B01AC0]
       - [0xa2900, data, data_09B01B00]
+      - { start: 0xB0180, type: .rodata, name: overlays/lobby_task/unit_09AB1A58, linker_section_order: .data }  # jump table
+      - [0xB01A4, data, data_09B0F3A4]
       - { start: 0xb0d80, type: bss, vram: 0x09B0FF80, name: bss_09B0FF80 }
 
   - [0xb0d80]

@@ -91,7 +91,7 @@ segments:
       - [0x2238, cpp, overlays/em01/unit_09D1C3B8]
       - [0x2370, cpp, overlays/em01/unit_09D1C4F0]
       - [0x2450, cpp, overlays/em01/unit_09D1C5D0]
-      - [0x25A8, asm, text_09D1C728]
+      - [0x25A8, cpp, overlays/em01/unit_09D1C728]
       - [0x2700, c, overlays/em01/unit_09D1C880]
       - [0x2778, asm, text_09D1C8F8]
       - [0x2820, c, overlays/em01/unit_09D1C9A0]
