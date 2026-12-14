@@ -114,7 +114,7 @@ segments:
       - [0x6A78, c, overlays/em59/unit_09D20BF8]
       - [0x6A80, asm, text_09D20C00]
       - [0x7910, c, overlays/em59/unit_09D21A90]
-      - [0x7918, asm, text_09D21A98]
+      - [0x7918, c, overlays/em59/unit_09D21A98]
       - [0x7A70, c, overlays/em59/unit_09D21BF0]
       - [0x7BD8, c, overlays/em59/unit_09D21D58]
       - [0x7BE0, asm, text_09D21D60]

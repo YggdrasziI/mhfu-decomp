@@ -96,7 +96,7 @@ segments:
       - [0xB808, c, overlays/em58/unit_09D25988]
       - [0xB898, c, overlays/em58/unit_09D25A18]
       - [0xB8A0, cpp, overlays/em58/unit_09D25A20]
-      - [0xBA68, asm, text_09D25BE8]
+      - [0xBA68, cpp, overlays/em58/unit_09D25BE8]
       - [0xBB68, cpp, overlays/em58/unit_09D25CE8]
       - [0xBBD8, asm, text_09D25D58]
       - [0xBC20, c, overlays/em58/unit_09D25DA0]

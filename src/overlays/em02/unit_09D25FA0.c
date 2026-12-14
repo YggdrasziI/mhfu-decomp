@@ -1,0 +1,53 @@
+/* unit_09D25FA0: module em02 (ULES01213)
+ * Bounds (hypothesis): one function, func_09D25FA0_em02.
+ * Same code as func_09D251B8_em02 (src/overlays/em02/unit_09D251B8.c) with other symbols.
+ */
+/* func_09D25FA0_em02 (em02.ovl, ULES01213) */
+#pragma optimize_for_size off
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef short s16;
+typedef int s32;
+typedef float f32;
+
+extern void func_09AC5228(char *, s32, s32, s32);
+extern s32 func_08864348(char *, s32, f32);
+extern void func_09D1F000_em02(char *p, s32 idx);
+extern void func_09D1F928_em02(char *p, s32 a1, s32 a2);
+extern void func_09D1F998_em02(char *p, s32 a1, s32 a2);
+
+void func_09D25FA0_em02(char *p) {
+    *(u8 *)(p + 0x4B4) = 5;
+    *(s16 *)(p + 0x35E) = 5;
+    switch (*(u8 *)(p + 0x1D5)) {
+    case 0:
+        *(u8 *)(p + 0x1D5) += 1;
+        p[0x280] = 2;
+        *(s32 *)(p + 0x410) &= ~2;
+        func_09AC5228(p, 0x1F, 0, 0);
+        break;
+    case 1:
+        if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
+            *(u8 *)(p + 0x1D5) += 1;
+            func_09AC5228(p, 0x10, 0, 0);
+        }
+        break;
+    case 2:
+        if (func_08864348(p + 0x80, 0, 30.0f) != 0) {
+            func_09D1F928_em02(p, 0, 0);
+            func_09D1F998_em02(p, 0x38E4, 0);
+        }
+        if (func_08864348(p + 0x80, 0, 76.0f) != 0) {
+            *(u8 *)(p + 0x1D5) += 1;
+            func_09AC5228(p, 0xA, 0xA, 0x1E);
+        }
+        break;
+    case 3:
+        func_09D1F000_em02(p, 1);
+        *(f32 *)(p + 0x204) += 10.0f;
+        if (*(f32 *)(p + 0x204) >= 37500.0f) {
+            *(u8 *)(p + 0x1D5) += 1;
+        }
+        break;
+    }
+}

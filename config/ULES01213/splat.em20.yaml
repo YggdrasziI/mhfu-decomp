@@ -73,10 +73,12 @@ segments:
       - [0xC8, asm, text_09D1A248]
       - [0x12B8, c, overlays/em20/unit_09D1B438]
       - [0x1380, asm, text_09D1B500]
+      - [0x2318, c, overlays/em20/unit_09D1C498]
       - [0x2450, c, overlays/em20/unit_09D1C5D0]
       - [0x2458, asm, text_09D1C5D8]
       - [0x2878, c, overlays/em20/unit_09D1C9F8]
       - [0x2958, asm, text_09D1CAD8]
+      - [0x29E0, c, overlays/em20/unit_09D1CB60]
       - [0x2A78, c, overlays/em20/unit_09D1CBF8]
       - [0x2AF8, asm, text_09D1CC78]
       - [0x2B98, c, overlays/em20/unit_09D1CD18]
@@ -99,7 +101,7 @@ segments:
       - [0x3FA0, cpp, overlays/em20/unit_09D1E120]
       - [0x4080, cpp, overlays/em20/unit_09D1E200]
       - [0x4160, c, overlays/em20/unit_09D1E2E0]
-      - [0x41D0, asm, text_09D1E350]
+      - [0x41D0, c, overlays/em20/unit_09D1E350]
       - [0x4318, cpp, overlays/em20/unit_09D1E498]
       - [0x4450, cpp, overlays/em20/unit_09D1E5D0]
       - [0x4538, cpp, overlays/em20/unit_09D1E6B8]
@@ -132,7 +134,7 @@ segments:
       - [0x66F8, cpp, overlays/em20/unit_09D20878]
       - [0x6998, c, overlays/em20/unit_09D20B18]
       - [0x6B00, cpp, overlays/em20/unit_09D20C80]
-      - [0x6EB8, asm, text_09D21038]
+      - [0x6EB8, c, overlays/em20/unit_09D21038]
       - [0x6F88, c, overlays/em20/unit_09D21108]
       - [0x7058, c, overlays/em20/unit_09D211D8]
       - [0x7170, c, overlays/em20/unit_09D212F0]
@@ -165,6 +167,7 @@ segments:
       - [0xA870, c, overlays/em20/unit_09D249F0]
       - [0xA950, c, overlays/em20/unit_09D24AD0]
       - [0xAA30, asm, text_09D24BB0]
+      - [0xAC18, c, overlays/em20/unit_09D24D98]
       - [0xACB0, c, overlays/em20/unit_09D24E30]
       - [0xACB8, asm, text_09D24E38]
       - [0xAD80, c, overlays/em20/unit_09D24F00]
@@ -226,6 +229,8 @@ segments:
       - [0x16280, data, data_09D30400]
       - { start: 0x22470, type: .rodata, name: overlays/em20/unit_09D1B438, linker_section_order: .data }  # jump table
       - [0x22490, data, data_09D3C610]
+      - { start: 0x22650, type: .rodata, name: overlays/em20/unit_09D1C498, linker_section_order: .data }  # jump table
+      - [0x22688, data, data_09D3C808]
       - { start: 0x227D8, type: .rodata, name: overlays/em20/unit_09D20378, linker_section_order: .data }  # jump table
       - { start: 0x227F0, type: .rodata, name: overlays/em20/unit_09D22140, linker_section_order: .data }  # jump table
       - [0x2282C, data, data_09D3C9AC]
