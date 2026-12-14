@@ -169,6 +169,7 @@ segments:
       - [0x10F20, c, overlays/em75/unit_09D2B0A0]
       - [0x11128, cpp, overlays/em75/unit_09D2B2A8]
       - [0x113D0, asm, text_09D2B550]
+      - [0x11788, c, overlays/em75/unit_09D2B908]
       - [0x11848, c, overlays/em75/unit_09D2B9C8]
       - [0x11918, asm, text_09D2BA98]
       - [0x12B58, c, overlays/em75/unit_09D2CCD8]
