@@ -28,6 +28,7 @@ options:
   symbol_addrs_path:
     - config/ULES01213/symbol_addrs.boot.txt
     - config/ULES01213/symbol_addrs.txt
+    - config/ULES01213/symbol_addrs.em02.txt
   undefined_funcs_auto_path: build/ULES01213/em02.undefined_funcs_auto.txt
   undefined_syms_auto_path: build/ULES01213/em02.undefined_syms_auto.txt
   # symbols outside this overlay: func_08890144, D_089CC438, as in BOOT.BIN; the
@@ -108,7 +109,8 @@ segments:
       - [0xA460, asm, text_09D245E0]
       - [0xA7B0, c, overlays/em02/unit_09D24930]
       - [0xA878, c, overlays/em02/unit_09D249F8]
-      - [0xA8E0, asm, text_09D24A60]
+      - [0xA8E0, c, overlays/em02/unit_09D24A60]
+      - [0xAA90, asm, text_09D24C10]
       - [0xC2E0, c, overlays/em02/unit_09D26460]
       - [0xC2E8, c, overlays/em02/unit_09D26468]
       - [0xC378, asm, text_09D264F8]
@@ -124,7 +126,7 @@ segments:
       - [0xE5C8, cpp, overlays/em02/unit_09D28748]
       - [0xE830, asm, text_09D289B0]
       - [0xEA68, cpp, overlays/em02/unit_09D28BE8]
-      - [0xEAD8, asm, text_09D28C58]
+      - [0xEAD8, cpp, overlays/em02/unit_09D28C58]
       - [0xEB20, c, overlays/em02/unit_09D28CA0]
       - [0xeb28, pad, pad_09D28CA8]
       - [0xeb80, data, data_09D28D00]
@@ -134,6 +136,8 @@ segments:
       - [0x166DC, data, data_09D3085C]
       - { start: 0x16798, type: .rodata, name: overlays/em02/unit_09D24930, linker_section_order: .data }  # jump table
       - [0x167BC, data, data_09D3093C]
+      - { start: 0x167C0, type: .rodata, name: overlays/em02/unit_09D24A60, linker_section_order: .data }  # jump table
+      - [0x167D8, data, data_09D30958]
       - { start: 0x16980, type: bss, vram: 0x09D30B00, name: bss_09D30B00 }
 
   - [0x16980]

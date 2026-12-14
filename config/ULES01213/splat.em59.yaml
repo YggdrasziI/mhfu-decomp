@@ -91,6 +91,8 @@ segments:
       - [0x3DE0, cpp, overlays/em59/unit_09D1DF60]
       - [0x3E20, c, overlays/em59/unit_09D1DFA0]
       - [0x3E28, asm, text_09D1DFA8]
+      - [0x4348, c, overlays/em59/unit_09D1E4C8]
+      - [0x4440, asm, text_09D1E5C0]
       - [0x4520, c, overlays/em59/unit_09D1E6A0]
       - [0x45A0, asm, text_09D1E720]
       - [0x4CA0, c, overlays/em59/unit_09D1EE20]

@@ -1,0 +1,8 @@
+// em02.ovl only (the em overlays share addresses).
+// 0x09D28C58-0x09D28CA0 holds five thunks with one label: four vtable tail
+// calls (jr $t9, 0x10 each) and a `j func_09B672F8` (0x8).
+func_09D28C58_em02 = 0x09D28C58; // type:func size:0x10
+func_09D28C68_em02 = 0x09D28C68; // type:func size:0x10
+func_09D28C78_em02 = 0x09D28C78; // type:func size:0x10
+func_09D28C88_em02 = 0x09D28C88; // type:func size:0x10
+func_09D28C98_em02 = 0x09D28C98; // type:func size:0x8
