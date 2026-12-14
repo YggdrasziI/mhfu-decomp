@@ -126,6 +126,8 @@ segments:
       - [0x9468, cpp, overlays/em15/unit_09D235E8]
       - [0x95C0, cpp, overlays/em15/unit_09D23740]
       - [0x9718, asm, text_09D23898]
+      - [0x9908, c, overlays/em15/unit_09D23A88]
+      - [0x9A20, asm, text_09D23BA0]
       - [0x9B18, c, overlays/em15/unit_09D23C98]
       - [0x9B98, c, overlays/em15/unit_09D23D18]
       - [0x9C18, asm, text_09D23D98]

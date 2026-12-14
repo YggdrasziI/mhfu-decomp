@@ -93,7 +93,7 @@ segments:
       - [0x4E08, asm, text_09D1EF88]
       - [0x4E98, cpp, overlays/em83/unit_09D1F018]
       - [0x4FF0, cpp, overlays/em83/unit_09D1F170]
-      - [0x5148, asm, text_09D1F2C8]
+      - [0x5148, cpp, overlays/em83/unit_09D1F2C8]
       - [0x5280, cpp, overlays/em83/unit_09D1F400]
       - [0x53F0, cpp, overlays/em83/unit_09D1F570]
       - [0x54D0, cpp, overlays/em83/unit_09D1F650]
