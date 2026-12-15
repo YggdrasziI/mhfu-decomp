@@ -75,7 +75,7 @@ extern float D_089AF9A8[];
 extern s32 D_089AF9B8[];
 
 extern void func_08852618(char *, s32, float *, float);
-extern u32 func_088900C4(char *, s32);
+extern u16 func_088900C4(char *, s32);
 extern char *func_088CF1B0(char *, s32, s32);
 extern char *func_088CF1E0(char *, s32, s32);
 extern void func_088D1398(char *arg0, char *arg1, float *arg2);

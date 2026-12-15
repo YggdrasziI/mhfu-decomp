@@ -83,9 +83,9 @@ extern char *D_09C18FD0;
 extern char *D_09D19760_game_sub;
 
 extern Rec *func_09C343B0_game_sub(char *, u16);
-extern void func_09C752D0_game_sub(char *, s32, f32);
+extern void func_09C752D0_game_sub(char *, u8, f32);
 extern void func_09B64070(char *, char *, s32, u16, s32);
-extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, s32);
+extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
 
 void func_09C6DD10_game_sub(Obj *o) {
     Ent *e = &o->ent;

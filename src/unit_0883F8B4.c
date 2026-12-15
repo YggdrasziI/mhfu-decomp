@@ -12,7 +12,7 @@ typedef short s16;
 
 extern s32 D_08A62D8C;
 
-extern int func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern int func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, unsigned char);
 
 void func_0883F8B4(char *arg0) {
     s32 i = 0;

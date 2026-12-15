@@ -35,12 +35,12 @@ extern u16 D_089ACBFC;
 extern char *D_09C1B720;
 extern s32 __ptmf_test(f32 *);
 extern void func_0884D790(char *, s16, s32);
-extern void func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern int func_08890E08(char *, s32);
+extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern void func_08890E08(char *, s8);
 extern void func_08890DE8(char *, s8, u8);
 extern char *func_0885151C(char *, u16);
 extern s32 func_08891F1C(char *, char *);
-extern void func_0889198C(char *, s32, s32, s32, s32, char *, s32, s32);
+extern void func_0889198C(char *, s16, s16, s32, s32, char *, s16, s16);
 extern void func_09C19440(char *, s32);
 
 }

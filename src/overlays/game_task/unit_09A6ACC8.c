@@ -16,7 +16,7 @@ extern s32 func_08865CB8(char *, s32, s32);
 extern s32 func_0884FA5C(char *, s32);
 extern u16 func_088D7AD8(char *, u16, u8);
 extern void func_088D8000(char *);
-extern void func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 
 #define B(o) (*(u8 *)(p + (o)))
 #define H(o) (*(s16 *)(p + (o)))

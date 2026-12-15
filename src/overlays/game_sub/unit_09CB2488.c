@@ -15,7 +15,7 @@ typedef float f32;
 
 extern char *D_089CC438;
 
-void func_09CB1ED8_game_sub(void *owner, s32 kind, s32 b2A, f32 f3C, s32 b360);
+void func_09CB1ED8_game_sub(void *owner, unsigned char kind, unsigned char b2A, f32 f3C, unsigned char b360);
 
 void func_09CB2488_game_sub(void *a0) {
     if ((*(u16 *)(D_089CC438 + 0x1C) & 0xF) == 8) {

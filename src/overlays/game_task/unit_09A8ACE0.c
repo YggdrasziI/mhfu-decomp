@@ -12,7 +12,7 @@ extern s32 func_08865BAC(char *);
 extern s32 func_08864348(float, char *, s32);
 extern u16 func_088900C4(char *, s32);
 extern s32 func_08866284(char *);
-extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, s32);
+extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
 extern s32 D_08A62D8C;
 extern char *D_08A631A0;
 

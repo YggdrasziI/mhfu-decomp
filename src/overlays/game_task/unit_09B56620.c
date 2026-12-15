@@ -23,10 +23,10 @@ extern char *D_09C18FD0_game_task;
 
 extern s32 func_08864348(char *, s32, f32);
 extern s32 func_08865BAC(char *);
-extern void func_08865F24(char *, Vec *, s32);
+extern void func_08865F24(char *, Vec *, s16);
 extern void func_09C7F420(Vec *, u16, s32, s32, f32);
-extern void func_09B56468_game_task(char *, s32, s32, f32);
-extern void func_09B564E8_game_task(char *, s32, s32, Vec *, f32);
+extern void func_09B56468_game_task(char *, s32, unsigned char, f32);
+extern void func_09B564E8_game_task(char *, s32, unsigned char, Vec *, f32);
 extern void func_09B65A90_game_task(char *, char *, s32);
 extern void func_09B63C58_game_task(char *, char *, Vec *, s32);
 

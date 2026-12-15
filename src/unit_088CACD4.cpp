@@ -26,11 +26,11 @@ extern "C" {
 
 extern s32 *D_089CC000;
 extern s32 D_089CBFFC;
-extern void func_0884C7C0(s32, s32);
+extern void func_0884C7C0(s32, u8);
 extern void func_088CBD20(Obj *);
 extern u16 *func_088CC128(Obj *, u16 *);
 extern u16 *func_088CC190(Obj *, u16 *);
-extern void func_088CC24C(Obj *, u16 *);
+extern void * func_088CC24C(Obj *, u16 *);
 
 void func_088CACD4(Obj *arg0) {
     if (arg0->unk3D4 == 0) {

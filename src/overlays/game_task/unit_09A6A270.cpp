@@ -10,7 +10,7 @@ typedef int s32;
 
 extern "C" {
 extern char *D_089CC438;
-extern s32 func_088D6A1C(char *, s32);
+extern s32 func_088D6A1C(char *, u8);
 extern void func_09A6A1D0_game_task(char *, s16);
 }
 

@@ -41,7 +41,7 @@ typedef struct Obj {
 extern void func_08890DFC(Obj *, s16, s16);
 extern void func_08890E38(Obj *, s8);
 extern void memset(void *, s32, s32);
-extern void func_08893C6C(Obj *, char *, s32, const char *, va_list, s32);
+extern s32 func_08893C6C(Obj *, char *, s32, const char *, va_list, u8);
 extern void func_08894754(Obj *, char *, s32);
 
 void func_088915B0(Obj *arg0, s16 arg1, s16 arg2, s8 arg3, const char *fmt, ...) {

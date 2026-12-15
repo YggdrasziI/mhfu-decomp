@@ -5,11 +5,11 @@
 
 typedef int s32;
 
-extern int func_0884FAC4(s32, s32);
-extern s32 func_0884FAFC(s32, s32);
+extern void func_0884FAC4(s32, s32);
+extern void func_0884FAFC(s32, s32);
 extern s32 func_0884FB38(s32, s32);
 extern s32 func_08857A34(s32);
-extern s32 func_08857A80(s32, s32);
+extern s32 func_08857A80(s32, unsigned short);
 
 void func_088577E0(s32 arg0) {
     if (((func_08857A34(arg0) & 0xFF) == 1) && ((func_0884FB38(arg0, 0x25) & 0xFF) == 1) && ((func_08857A80(arg0, 2) & 0xFF) == 1) && !(func_0884FB38(arg0, 0x31) & 0xFF)) {

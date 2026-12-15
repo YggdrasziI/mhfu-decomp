@@ -10,7 +10,7 @@ typedef struct { f32 x, y, z; } F3;
 typedef struct { f32 x, y; } F2;
 typedef struct { F3 a; F2 b; } Msg;
 
-extern void func_0889CF34(char *, s32);
+extern void func_0889CF34(char *, u8);
 extern void func_0889D6EC(char *);
 
 void func_0889A1E4(Msg *arg0) {

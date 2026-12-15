@@ -11,8 +11,8 @@ extern f32 D_089B4E60;
 extern char D_089B4E70;
 extern char D_089B4EA0;
 extern s32 D_089CBBE4;
-extern int func_088158D8(s32, char *, char *, f32);
-extern int func_08815D64(s32, char *, char *, f32);
+extern void func_088158D8(s32, char *, char *, f32);
+extern void func_08815D64(s32, char *, char *, f32);
 
 void func_088C12BC(s32 arg0, s16 arg1) {
     s32 temp_v1;

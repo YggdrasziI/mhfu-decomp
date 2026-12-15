@@ -32,8 +32,8 @@ extern char *D_08A631A0;
 
 extern Obj *func_09C2E6E8_game_sub(char *);
 extern void func_09C56ED8_game_sub(Obj *);
-extern s16 func_088900C4(char *, s32);
-extern void func_09C752D0_game_sub(Vec *, s32, f32);
+extern unsigned short func_088900C4(char *, s32);
+extern void func_09C752D0_game_sub(Vec *, u8, f32);
 
 #define HEAD (*(Obj **)(D_09D19760_game_sub + 0x19030))
 #define COUNT (*(s32 *)(D_09D19760_game_sub + 0x19034))

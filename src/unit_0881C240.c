@@ -9,7 +9,7 @@ typedef int s32;
 
 extern char D_0899D198;
 extern s32 D_08A62D8C;
-extern int func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern int func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, unsigned char);
 
 void func_0881C240(char *arg0, s32 arg1, u16 arg2) {
     s32 temp_a1;

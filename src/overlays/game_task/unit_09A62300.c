@@ -38,7 +38,7 @@ extern void func_088665A8(char *);
 extern void func_088DB4D4(s32);
 extern void func_08866CB8(char *);
 extern void func_08866864(char *);
-extern void func_088DB534(s32, s32);
+extern void func_088DB534(s32, u8);
 extern void func_088DBE80(s32);
 extern void func_09AB2FF0_game_task(s32);
 extern void func_088DE458(s32);
@@ -47,7 +47,7 @@ extern void func_08867260(char *, s32, s32);
 extern void func_08882F58(s32, s32);
 extern void func_08885530(s32, s32);
 extern void func_088DD91C(s32);
-extern int func_08812264(s32, s32);
+extern void func_08812264(s32, u8);
 extern void func_088832B4(s32, s32, s32);
 
 /* 0 when the state word is 0 or 3, else 1 (inline helper, needed for the beqzl/bnel shape). */

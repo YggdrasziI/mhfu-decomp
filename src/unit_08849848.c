@@ -47,7 +47,7 @@ extern u16 D_089B54F2;
 extern u16 D_089B551C[][3];
 extern u16 D_089B5554;
 
-extern void func_0882FA24(Box *, char *, s32, s32, s32);
+extern void func_0882FA24(Box *, char *, s32, s16, s16);
 extern char *func_09A63198(s32, u16);
 extern int func_0880E8F0(char *, char *, ...);
 extern void func_0882F580(char *, Box *, char *, s32, s32, s32);

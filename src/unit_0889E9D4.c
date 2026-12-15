@@ -3,7 +3,7 @@
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
 
-extern void func_0889EC14(void);
+extern int func_0889EC14(void);
 
 void func_0889E9D4(void) {
     func_0889EC14();

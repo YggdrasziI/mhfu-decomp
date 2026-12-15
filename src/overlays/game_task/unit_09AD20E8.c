@@ -76,7 +76,7 @@ extern char *D_089CC438;
 extern s8 D_09BB8AFD_game_task[];
 extern Ent D_09BC7E90_game_task[];
 
-extern Pl *func_088DCEBC(s32, u8);
+extern Pl *func_088DCEBC(s32, s32);
 extern s32 func_09C3E2D0(char *, Vec *, Pt *, Vec *, u16);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {

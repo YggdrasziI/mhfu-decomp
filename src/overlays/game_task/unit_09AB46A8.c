@@ -8,8 +8,8 @@ typedef signed char s8;
 
 extern char *D_09A4F0D0;
 extern char *D_089CBBE0;
-extern s32 func_088DE060(char *, s32);
-extern int func_08812264(char *, s32);
+extern s8 func_088DE060(char *, s32);
+extern void func_08812264(char *, u8);
 
 /* func_09AB46A8_game_task: looks up the slot of arg1 through
  * func_088DE060(D_09A4F0D0, arg1) and, when it is not -1, passes

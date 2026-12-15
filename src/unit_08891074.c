@@ -11,7 +11,7 @@ extern char D_089AD26C[];
 
 extern s32 func_08890ED4(s32 arg0, char *arg1);
 extern char *func_0880F394(char *arg0, char *arg1);
-extern char *func_08894B0C(s32 arg0, char *arg1, s16 *arg2, s32 arg3, s32 arg4);
+extern char *func_08894B0C(s32 arg0, char *arg1, s16 *arg2, s16 arg3, s32 arg4);
 
 s32 func_08891074(s32 arg0, char *arg1) {
     s32 total;

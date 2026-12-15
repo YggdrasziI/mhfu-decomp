@@ -21,7 +21,7 @@ typedef float f32;
 
 extern void func_0888E788(char *, char *, char *);
 extern void func_0888E8E8(char *, char *, char *);
-extern void func_0888EA44(char *, s8);
+extern void func_0888EA44(char *, s32);
 extern void func_0888EAF8(char *, char *);
 
 typedef struct {

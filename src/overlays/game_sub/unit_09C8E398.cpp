@@ -333,7 +333,7 @@ extern s16 D_09CF1D48_game_sub[];
 extern void func_08852114(char *arg0, char *k, Vec *out, f32 t);
 extern void func_08852618(char *arg0, char *k, f32 *out, f32 t);
 extern Mtx *func_08865F68(Owner *, s32);
-extern void func_08865F24(Owner *, Vec *, s32);
+extern void func_08865F24(Owner *, Vec *, s16);
 extern u16 func_088900C4(char *, s32);
 
 void func_09C8E398_game_sub(Obj *o) {

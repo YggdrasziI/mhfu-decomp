@@ -26,11 +26,11 @@ extern u16 D_09B055A8;
 
 extern void func_08825DA8(char *);
 extern void func_08827918(char *, s32, s32, char *, s32, s32);
-extern void func_0882DCA0(char *, u16, u16, u16, u16, s32);
-extern void func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void func_0882DCA0(char *, s32, s32, s32, s32, s32);
+extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_08890DE8(char *, s8, u8);
-extern int func_08890E08(char *, s32);
-extern s32 func_088900C4(char *, s32);
+extern void func_08890E08(char *, s8);
+extern u16 func_088900C4(char *, s32);
 extern void func_0889D8A8(char *, char *, s32, s32 *);
 extern void func_088BA2E0(s32, s32, s32, s32);
 extern void func_088F61B4(char *, char *, s8);

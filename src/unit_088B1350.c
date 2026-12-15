@@ -17,7 +17,7 @@ typedef struct {
 extern Rec D_09A28AD0;
 
 extern s32 func_088B04B4(Rec *);
-extern s32 func_088B6A80(s32);
+extern void func_088B6A80(s32);
 
 void func_088B1350(Rec *arg0) {
     if (func_088B04B4(arg0)) {

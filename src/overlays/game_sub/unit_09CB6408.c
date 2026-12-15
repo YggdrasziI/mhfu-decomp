@@ -18,7 +18,7 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern s32 D_08A62D8C;
-extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, s32);
+extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
 extern s32 func_09C556E0_game_sub(char *, s32, s32, char *, s32, s32);
 
 void func_09CB6408_game_sub(char *p)

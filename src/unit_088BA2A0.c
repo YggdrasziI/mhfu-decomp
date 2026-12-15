@@ -6,7 +6,7 @@
 typedef int s32;
 
 extern int memset(char *, s32, s32);
-extern int func_088C0198(char *);
+extern void func_088C0198(char *);
 
 void func_088BA2A0(char *arg0) {
     *(s32 *)(arg0 + 0x97C) = -1;

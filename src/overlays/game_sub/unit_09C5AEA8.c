@@ -44,7 +44,7 @@ extern s32 *D_089CC000;
 extern volatile B4 D_09CE6368_game_sub;
 
 extern void func_08861D7C(s32 arg0, s32 arg1, Mtx *arg2, s32 arg3, s32 arg4, B4 arg5);
-extern void func_09C5B4E8_game_sub(char *arg0, Mtx *arg1, char *arg2, s32 arg3);
+extern void func_09C5B4E8_game_sub(char *arg0, Mtx *arg1, char *arg2, u8 arg3);
 
 void func_09C5AEA8_game_sub(char *arg0, Ent *arg1) {
     B4 col;

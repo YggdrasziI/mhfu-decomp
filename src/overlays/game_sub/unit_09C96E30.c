@@ -13,7 +13,7 @@ typedef struct {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern s32 func_088900C4(s32 a, s32 b);
+extern u16 func_088900C4(s32 a, s32 b);
 extern s32 D_08A631A0;
 extern s8 D_09CF2538_game_sub[];
 

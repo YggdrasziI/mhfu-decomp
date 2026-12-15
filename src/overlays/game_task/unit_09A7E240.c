@@ -39,7 +39,7 @@ typedef struct Obj {
 extern s32 func_08864348(float, char *, s32);
 extern s32 func_08865DD4(Obj *, s16);
 extern void func_09A75930_game_task(Obj *p, s32 id, s32 a2, s32 a3);
-extern void func_09A77750_game_task(Obj *p, s32 a);
+extern void func_09A77750_game_task(Obj *p, u8 a);
 
 static inline void rot_yp(Vec *v, f32 a) {
     f32 *pa = &a;

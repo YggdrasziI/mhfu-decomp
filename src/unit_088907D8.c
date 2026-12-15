@@ -12,9 +12,9 @@ extern char D_08A631B8;
 extern char D_08A631E0;
 extern s32 D_08A8B1E0;
 extern s32 D_08A8B1E4;
-extern int func_08859AE4(char *, char *, s32);
-extern int func_088908FC(char *, u8, s32);
-extern int func_08892E7C(char *);
+extern void func_08859AE4(char *, char *, s32);
+extern void func_088908FC(char *, u8, s32);
+extern void func_08892E7C(char *);
 
 void func_088907D8(char *arg0) {
     u8 temp_a1;

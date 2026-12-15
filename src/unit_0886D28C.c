@@ -10,7 +10,7 @@ extern char *D_089CBBEC;
 extern u16 D_089AC5A6;
 extern char *func_0885151C(char *, u16);
 extern int func_0880E8F0(char *, char *, ...);
-extern void func_08830850(char *, char *);
+extern unsigned char func_08830850(char *, char *);
 
 void func_0886D28C(char *arg0) {
     char buf[128];

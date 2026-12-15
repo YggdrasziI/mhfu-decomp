@@ -25,12 +25,12 @@
 extern void func_088A84B4(Session *, s32, u8);
 extern void memset(void *, s32, s32);
 extern s32 func_088A9084(Session *);
-extern void func_088A868C(Session *);
+extern s32 func_088A868C(Session *);
 extern void func_088A7E44(float *, void *);
 extern void func_088A73B8(Session *);
 extern s32 func_088A7788(Session *);
 extern s32 func_088A9CFC(void);
-extern void func_088A8E3C(Session *);
+extern s32 func_088A8E3C(Session *);
 extern s32 func_088A812C(Session *, Store *, s32);
 extern s32 func_088A8D74(Session *, Store *);
 extern Store D_09A1D56C;

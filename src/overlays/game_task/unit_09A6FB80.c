@@ -10,7 +10,7 @@ typedef int s32;
 extern char *D_089CC438;
 extern char *D_089CBBEC;
 extern char *D_08A62C7C;
-extern int func_088966C0(char *, s32);
+extern int func_088966C0(char *, u16);
 
 void func_09A6FB80_game_task(char *p)
 {

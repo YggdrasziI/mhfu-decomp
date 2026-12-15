@@ -18,7 +18,7 @@ extern char *func_08859B44(void *, s32, s32);
 extern void func_08859C40(void *, char *);
 extern void memset(void *, s32, s32);
 extern char *func_08864544(s32, char *);
-extern void func_09AC46B0_game_task(char *);
+extern void * func_09AC46B0_game_task(char *);
 extern char D_089BB4A4;
 extern char D_089BB5A0;
 extern char D_089BB69C;

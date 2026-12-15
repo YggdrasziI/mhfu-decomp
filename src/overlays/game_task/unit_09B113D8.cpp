@@ -111,7 +111,7 @@ struct Obj : ObjBase {
 
 extern "C" {
 
-extern void func_09AD9B50_game_task(Obj *, s32, s32);
+extern s32 func_09AD9B50_game_task(Obj *, u16, u8);
 extern void func_08865E94(Obj *);
 extern void func_08865E78(Obj *);
 extern void func_08865E40(Obj *);

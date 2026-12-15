@@ -25,7 +25,7 @@ extern s32 sceWlanGetEtherAddr(u8 *);
 extern int sceRtcGetCurrentClockLocalTime(ScePspDateTime *);
 extern char *func_0885151C(char *, u16);
 extern int func_08816730(s32, char *, s32, char *);
-extern int func_08853E20(char *);
+extern void func_08853E20(char *);
 extern char *D_08A631A0;
 extern u16 D_089ACAE8;
 extern s32 D_089CBBE8;

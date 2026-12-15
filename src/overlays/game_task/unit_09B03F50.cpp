@@ -76,10 +76,10 @@ extern "C" {
 void func_09AD8638_game_task(Obj *p);
 void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
 void func_09AC5520_game_task(Obj *self, s32 id, s32 a2, s32 a3, s32 i);
-void func_09B05A60_game_task(Obj *p, s32 a1, s32 a2);
-void func_09B05D98_game_task(Obj *p, s32 a1, s32 a2);
-void func_09B05B28_game_task(Obj *p, s32 a1);
-void func_09B05E68_game_task(Obj *p, s32 a1);
+void func_09B05A60_game_task(Obj *p, s8 a1, s8 a2);
+void func_09B05D98_game_task(Obj *p, s8 a1, s8 a2);
+void func_09B05B28_game_task(Obj *p, s8 a1);
+void func_09B05E68_game_task(Obj *p, s8 a1);
 void func_09AC8CF8_game_task(Obj *o, IVec *ang);
 void func_08865E40(Obj *p);
 s32 func_08864348(float, char *, s32);

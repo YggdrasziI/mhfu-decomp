@@ -5,7 +5,7 @@
 
 typedef int s32;
 
-extern s32 func_0884FE80(s32, s32);
+extern s32 func_0884FE80(s32, unsigned short);
 
 s32 func_08856FF4(s32 arg0) {
     s32 var_s0;

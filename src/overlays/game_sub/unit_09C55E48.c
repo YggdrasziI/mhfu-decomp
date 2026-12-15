@@ -13,7 +13,7 @@ extern s32 func_08865BAC(void *);
 extern s32 func_08864348(float, char *, s32);
 extern u16 func_088900C4(char *, s32);
 extern s32 func_08866284(void *);
-extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, s32);
+extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
 
 s32 func_09C55E48_game_sub(char *arg0, s32 arg1, s32 arg2) {
     s32 r;

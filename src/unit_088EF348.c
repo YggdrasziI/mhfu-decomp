@@ -8,7 +8,7 @@
 typedef int s32;
 
 extern char D_09A4F0D4[];
-extern void func_088AD378(char *, s32);
+extern s32 func_088AD378(char *, s32);
 extern void func_088AD46C(char *, s32);
 
 void jpeg_get_small(s32 arg0, s32 arg1) { func_088AD378(D_09A4F0D4, arg1); }

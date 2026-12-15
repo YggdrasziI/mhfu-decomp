@@ -38,10 +38,10 @@ extern s32 D_09A4F0C4;
 extern char *D_08A62C7C;
 extern Item18 D_0899D198[];
 
-extern char *func_088DCEBC(s32, u8);
+extern char *func_088DCEBC(s32, s32);
 extern s32 func_0886F79C(char *, char *, s32);
 extern void func_0886F7FC(char *, u16);
-extern void func_088D839C(char *, s16);
+extern s32 func_088D839C(char *, s16);
 
 void func_09B61A80_game_task(Self *self) {
     char *obj;

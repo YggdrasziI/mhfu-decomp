@@ -8,7 +8,7 @@ typedef signed short s16;
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, s32);
+extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
 extern s32 D_08A62D8C;
 
 void func_09C7B358_game_sub(char *p) {

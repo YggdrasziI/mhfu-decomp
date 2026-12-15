@@ -29,8 +29,8 @@ extern void func_08865E40(Obj *o);
 extern void func_09ABAEF0_game_task(Obj *);
 extern void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
 extern void func_09B0FF10_game_task(Obj *);
-extern void func_09B11CB0_game_task(Obj *, s32);
-extern void func_09B11F80_game_task(Obj *);
+extern void func_09B11CB0_game_task(Obj *, u8);
+extern u8 func_09B11F80_game_task(Obj *);
 
 void func_09B13418_game_task(Obj *o) {
     switch (o->unk1D5) {

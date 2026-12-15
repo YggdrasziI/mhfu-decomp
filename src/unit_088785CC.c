@@ -13,7 +13,7 @@ extern char *D_089CC438;
 extern int func_088571C8(char *o, int bit);
 extern u16 func_08850520(char *, u8);
 extern s32 func_088570D8(char *, s32);
-extern s32 func_0884FE80(char *, s32);
+extern s32 func_0884FE80(char *, u16);
 extern u16 func_0884FF4C(char *, u8);
 
 s32 func_088785CC(char *arg0, s32 arg1) {

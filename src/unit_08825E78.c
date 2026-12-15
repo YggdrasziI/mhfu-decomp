@@ -9,7 +9,7 @@ typedef int s32;
 
 extern s32 D_08A62D8C;
 extern s16 func_08826734(s32, s32);
-extern int func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern int func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 
 void func_08825E78(char *arg0) {
     *(u8 *)(arg0 + 0x585) = (u8) (*(u8 *)(arg0 + 0x585) - 1);

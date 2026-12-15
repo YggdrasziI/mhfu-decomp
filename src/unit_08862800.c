@@ -9,7 +9,7 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern s32 func_08862748(s32, s32);
+extern u8 func_08862748(s32, s32);
 extern u8 *func_08862768(s32, s32, s32);
 
 void func_08862800(s32 *arg0, u16 arg1, u8 arg2, u8 arg3, u8 arg4) {

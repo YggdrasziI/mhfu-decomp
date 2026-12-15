@@ -9,7 +9,7 @@ extern void func_0887F934(char *, char *);
 extern void func_0889E848(s32, s32, s32, s32);
 extern void func_0889E984(void);
 extern void func_0889EA4C(s32);
-extern int func_0887FE5C(s32, s32, s32);
+extern void func_0887FE5C(s32, s32, signed char);
 extern void func_0887FB28(s32 *, s32);
 extern void func_0889EAD4(void (*)(char *, char *));
 

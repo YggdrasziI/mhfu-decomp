@@ -12,7 +12,7 @@ typedef struct {
 
 extern s32 D_08A62D8C;
 extern void func_09C670A8_game_sub(Vec *, s32, s32, f32, Vec *);
-extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, s32);
+extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, unsigned char);
 
 s32 func_09C91320_game_sub(Vec *v, s16 kind, f32 f)
 {

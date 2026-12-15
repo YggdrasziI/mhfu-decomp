@@ -76,7 +76,7 @@ struct Obj {
 extern "C" {
 void func_09AD8638_game_task(Obj *p);
 void func_09AC5520_game_task(Obj *self, s32 id, s32 a2, s32 a3, s32 i);
-void func_09ADF8A8_game_task(Obj *p, s32 a1);
+void func_09ADF8A8_game_task(Obj *p, signed char a1);
 void func_08865A64(Obj *, s32);
 void func_08865A9C(Obj *, s32);
 void func_09ADF958_game_task(Obj *p);

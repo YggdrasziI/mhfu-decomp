@@ -11,7 +11,7 @@ typedef unsigned int u32;
 
 extern char *D_089CC438;
 extern char *D_089CBBEC;
-extern void func_088268E0(char *, char *);
+extern s32 func_088268E0(char *, char *);
 extern void func_09A6F4C0_game_task(char *obj, s32 arg1, s16 a, s16 b);
 extern void func_08865A64(char *arg0, s32 arg1);
 extern void func_088D5C74(char *, s32, s32, s32);

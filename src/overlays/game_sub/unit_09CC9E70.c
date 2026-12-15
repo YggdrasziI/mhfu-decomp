@@ -42,7 +42,7 @@ extern char *D_08A631A0;
 extern s32 func_0886A35C(char *, s32);
 extern void func_09CB22F8_game_sub(Vec *, s32, s32, f32, char *);
 extern void func_09B65DE0(char *, Vec *, s32, s32);
-extern s32 func_088900C4(char *, s32);
+extern u16 func_088900C4(char *, s32);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {

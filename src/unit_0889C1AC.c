@@ -22,7 +22,7 @@ typedef struct {
     F2 b;
 } Msg_0889C1AC;
 
-extern void func_088B3A3C(void *);
+extern s32 func_088B3A3C(void *);
 extern void func_0889CA88(char *, void *);
 
 void func_0889C1AC(Msg_0889C1AC *arg0) {

@@ -20,7 +20,7 @@ extern char *D_09D19760_game_sub;
 extern s32 func_08865BAC(void *);
 extern Obj *func_09C2DE08_game_sub(char *, s32);
 extern void func_09C56ED8_game_sub(char *);
-extern void func_09C75620_game_sub(char *, s32, s32, float);
+extern void func_09C75620_game_sub(char *, u8, s32, float);
 
 void func_09C64BD0_game_sub(char *owner, u8 kind) {
     Obj *o;

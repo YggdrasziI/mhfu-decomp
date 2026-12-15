@@ -17,9 +17,9 @@ typedef unsigned char u8;
 
 extern s32 D_089CBBE8;
 
-extern char *func_08894B0C(s32 arg0, char *arg1, s16 *arg2, s32 arg3, s32 arg4);
-extern void func_08894EE4(s32 arg0, char *arg1, s16 arg2, s32 arg3);
-extern s32 func_08894F7C(s32 arg0, s16 arg1, char *arg2, char **arg3, s32 arg4);
+extern char *func_08894B0C(s32 arg0, char *arg1, s16 *arg2, s16 arg3, s32 arg4);
+extern void func_08894EE4(s32 arg0, char *arg1, s16 arg2, u8 arg3);
+extern s16 func_08894F7C(s32 arg0, s16 arg1, char *arg2, char **arg3, u8 arg4);
 extern s32 func_08816930(s32 arg0, s32 arg1);
 extern s32 func_08891B5C(s32 arg0, u8 *arg1);
 

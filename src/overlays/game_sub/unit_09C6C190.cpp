@@ -60,7 +60,7 @@ struct Obj {
 
 extern "C" {
 extern char *D_09D19760_game_sub;
-void func_08865F24(char *, Vec *, s32);
+void func_08865F24(char *, Vec *, s16);
 char *func_09C336F0_game_sub(char *p, u8 count, u8 val, u8 mode);
 void func_09C56DF8_game_sub(char *p, Obj *v);
 void func_09C6C388_game_sub(Obj *o);

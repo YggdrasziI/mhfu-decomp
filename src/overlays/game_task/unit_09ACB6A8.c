@@ -18,7 +18,7 @@ typedef struct Vec {
 extern s8 D_089AB79C[];
 
 extern s32 func_08864348(char *, s32, f32);
-extern void func_08865F24(char *, Vec *, s32);
+extern void func_08865F24(char *, Vec *, s16);
 extern s32 func_08866284(char *);
 extern s32 func_08865F8C(char *, s32, s32, s32, s32, Vec *, s32, s32, s32);
 

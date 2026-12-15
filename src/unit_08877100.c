@@ -22,12 +22,12 @@ extern s32 D_08A62C6C;
 extern s32 D_08A62D8C;
 extern s32 D_09A4F0C4;
 
-extern s32 func_088DCEBC(s32, u8);
+extern s32 func_088DCEBC(s32, s32);
 extern s32 func_0884FB6C(s32);
-extern s32 func_0884FBA4(char *, s32);
-extern s32 func_0884FC0C(char *, s32);
+extern void func_0884FBA4(char *, s32);
+extern void func_0884FC0C(char *, s32);
 extern void func_088854A0(s32, s32, s32);
-extern int func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern int func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 
 s32 func_08877100(char *arg0) {
     s32 old;

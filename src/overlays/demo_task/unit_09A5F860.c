@@ -28,7 +28,7 @@ extern char *func_0885151C(char *, u16);
 extern s32 func_08890E48(char *, char *);
 extern void func_08890DE8(char *, s8, u8);
 extern s16 func_08853004(char *, char *, s16, s16);
-extern void func_0889198C(char *, s32, s32, s32, s32, char *, s32, s32);
+extern void func_0889198C(char *, s16, s16, s32, s32, char *, s16, s16);
 
 static inline u8 check(s32 v) {
     s32 x = *(s32 *)(D_089CC01C + 0x1C);

@@ -21,7 +21,7 @@ typedef struct Part {
     Mat *unk8;
 } Part;
 
-extern s32 func_08862748(s32, s32);
+extern u8 func_08862748(s32, s32);
 extern u8 *func_08862768(s32, s32, s32);
 
 void func_088629DC(Part *part, u16 arg1, u8 r, u8 g, u8 b) {

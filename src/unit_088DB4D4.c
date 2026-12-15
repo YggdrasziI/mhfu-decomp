@@ -5,7 +5,7 @@
 
 typedef int s32;
 
-extern int func_088DB534(char *, s32);
+extern void func_088DB534(char *, unsigned char);
 
 void func_088DB4D4(char *arg0) {
     s32 var_s1;

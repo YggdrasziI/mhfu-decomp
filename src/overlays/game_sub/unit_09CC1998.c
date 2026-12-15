@@ -67,7 +67,7 @@ extern s32 func_088C6AC8(s32);
 extern f32 func_09CC2048_game_sub(f32, f32);
 extern f32 func_09CC2020_game_sub(f32);
 extern f32 func_08897D28(f32);
-extern char *func_088DCEBC(s32, u8);
+extern char *func_088DCEBC(s32, s32);
 
 static inline Mtx *cam_mtx(void) {
     return (Mtx *)(D_089CBBE4 + 0xC80);

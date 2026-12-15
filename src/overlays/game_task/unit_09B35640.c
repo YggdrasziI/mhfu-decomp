@@ -24,13 +24,13 @@ extern void func_09B34A30_game_task(char *, s32);
 extern void func_09B34B90_game_task(char *);
 extern void func_09B34C08_game_task(char *);
 extern void func_09B34D28_game_task(char *);
-extern void func_09B34DB8_game_task(char *, s32);
+extern void func_09B34DB8_game_task(char *, u8);
 extern void func_09B35168_game_task(char *);
 extern void func_09B35210_game_task(char *);
 extern void func_09B35290_game_task(char *);
 extern void func_09B352F8_game_task(char *);
 extern void func_09B353B0_game_task(char *);
-extern void func_09B35438_game_task(char *, s32);
+extern void func_09B35438_game_task(char *, signed char);
 
 /* func_09B35640_game_task: dispatches on the state byte at +0x299. */
 void func_09B35640_game_task(char *p) {

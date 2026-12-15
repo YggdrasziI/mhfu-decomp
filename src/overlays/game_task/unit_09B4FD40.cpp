@@ -48,7 +48,7 @@ static inline void copy_to(Vec *dst, Vec *src) {
 
 extern "C" {
 extern char *D_08A62C7C;
-extern void func_09AC92B0_game_task(Obj *, s32, s32);
+extern s32 func_09AC92B0_game_task(Obj *, u8, s16);
 extern void func_0886AB7C(char *, Obj *o);
 extern void func_09AD7868_game_task(Obj *o, f32 *p);
 extern void func_09B4E5F0_game_task(Obj *o, s32 a1);

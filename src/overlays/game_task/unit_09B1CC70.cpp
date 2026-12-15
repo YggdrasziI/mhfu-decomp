@@ -24,7 +24,7 @@ struct VObj {
 extern "C" {
 extern s32 func_09AC7908_game_task(VObj *p, s32 *out);
 extern void func_09AC8630_game_task(VObj *p, s32 a, s32 b);
-extern void func_09AD3B10_game_task(VObj *p, s16 a1);
+extern void func_09AD3B10_game_task(VObj *p, s32 a1);
 extern void func_09ACC930_game_task(VObj *p);
 extern void func_09AD8278_game_task(VObj *p);
 extern void func_09AD8248_game_task(VObj *p);

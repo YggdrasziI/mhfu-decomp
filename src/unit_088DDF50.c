@@ -6,8 +6,8 @@
 typedef int s32;
 
 extern s32 D_09A0B540;
-extern int func_088987D4(s32, s32);
-extern int func_088DD7C4(char *);
+extern void func_088987D4(s32, s32);
+extern void func_088DD7C4(char *);
 
 void func_088DDF50(s32 arg0, s32 arg1) {
     char *temp_s0;

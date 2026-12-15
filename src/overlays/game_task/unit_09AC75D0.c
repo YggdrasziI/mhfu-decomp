@@ -7,7 +7,7 @@
 typedef int s32;
 typedef short s16;
 
-extern s32 func_09AC9020_game_task(char *a0, s32 a1);
+extern s32 func_09AC9020_game_task(char *a0, s16 a1);
 
 void func_09AC75D0_game_task(char *p) {
     s16 v = func_09AC9020_game_task(p, 0);

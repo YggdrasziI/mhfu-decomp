@@ -32,7 +32,7 @@ extern s32 D_09B23A98;
 extern char *D_09B22D70;
 extern s32 D_09D19760_game_sub;
 extern s32 D_09CFB898_game_sub;
-extern char *func_088DCEBC(s32, u8);
+extern char *func_088DCEBC(s32, s32);
 extern void func_0884D790(char *, s16, s32);
 extern s32 func_09C27418_game_sub(char *);
 extern void func_09ADC3C8(s32);

@@ -10,7 +10,7 @@ extern char *D_08A631A0;
 extern char *D_08A631A8;
 extern char *D_089CC438;
 extern char *D_09A0B544;
-extern int func_088911A0(char *, char *);
+extern void func_088911A0(char *, char *);
 
 void func_088266CC(char *arg0, char *arg1) {
     char *p;

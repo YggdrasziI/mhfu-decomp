@@ -9,8 +9,8 @@ typedef int s32;
 extern char *D_089CC438;
 extern s32 D_09A4F0C4;
 extern int memcpy(char *, char *, s32);
-extern int func_088D893C(s32);
-extern s32 func_088DCEBC(s32, u8);
+extern void func_088D893C(s32);
+extern s32 func_088DCEBC(s32, s32);
 
 void func_0887EB20(char *arg0) {
     s32 temp_s0;

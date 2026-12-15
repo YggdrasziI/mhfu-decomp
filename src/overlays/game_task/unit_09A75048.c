@@ -23,12 +23,12 @@ typedef unsigned int u32;
 extern char *D_089CC438;
 extern u8 D_0899C9B8[];
 
-extern s32 func_08862748(char *, s32);
+extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);
 extern void func_0885821C(float *, void *, int);
 extern char *func_08857C38(char *);
-extern s32 func_09A730E0_game_task(char *);
-extern u8 func_09A757E8_game_task(char *);
+extern s16 func_09A730E0_game_task(char *);
+extern s32 func_09A757E8_game_task(char *);
 extern void func_09A758C8_game_task(char *, s16, s16, u8);
 
 void func_09A75048_game_task(char *a0) {

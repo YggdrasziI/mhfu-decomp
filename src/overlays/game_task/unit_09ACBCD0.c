@@ -25,7 +25,7 @@ extern s8 D_089AB79C[];
 extern s32 func_08864348(f32, char *, s32);
 extern s32 func_08865BAC(char *);
 extern s32 func_08866284(char *);
-extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, s32);
+extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 
 s32 func_09ACBCD0_game_task(char *obj, s32 kind, s32 arg2, s32 arg3, f32 x, f32 y, f32 z, f32 w)
 {

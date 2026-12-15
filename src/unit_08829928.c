@@ -12,7 +12,7 @@ extern char *D_08A631A0;
 extern char *D_089CC438;
 extern u8 D_0899D19A[][24];
 extern u8 D_0899D19B[][24];
-extern s16 func_08826734(char *, u8);
+extern s16 func_08826734(char *, s32);
 
 s32 func_08829928(char *arg0) {
     char *g;

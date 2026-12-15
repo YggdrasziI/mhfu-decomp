@@ -7,14 +7,14 @@
 typedef int s32;
 typedef unsigned char u8;
 
-extern s32 func_09AC9640_game_task(char *self, s32 flag);
+extern s32 func_09AC9640_game_task(char *self, u8 flag);
 extern s32 func_09AC3348_game_task(char *self);
 extern s32 func_09AC3328_game_task(char *self);
-extern s32 func_09ABDA88_game_task(char *self, s32 arg1);
-extern s32 func_09ABDA58_game_task(char *self, s32 arg1);
-extern s32 func_09AC3368_game_task(char *self, s32 arg1);
-extern s32 func_09AC3398_game_task(char *self, s32 arg1);
-extern s32 func_09AC33C8_game_task(char *self, s32 arg1);
+extern s32 func_09ABDA88_game_task(char *self, u8 arg1);
+extern s32 func_09ABDA58_game_task(char *self, u8 arg1);
+extern s32 func_09AC3368_game_task(char *self, u8 arg1);
+extern s32 func_09AC3398_game_task(char *self, u8 arg1);
+extern s32 func_09AC33C8_game_task(char *self, u8 arg1);
 
 s32 func_09AB7130_game_task(char *self) {
     s32 ret;

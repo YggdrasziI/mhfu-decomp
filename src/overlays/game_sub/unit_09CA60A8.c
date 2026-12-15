@@ -65,7 +65,7 @@ extern char *D_089CC438;
 extern s16 D_09CF4E18_game_sub[];
 extern s8 D_089AA1C8[];
 
-extern s32 func_088900C4(char *, s32);
+extern u16 func_088900C4(char *, s32);
 extern f32 func_088526B4(char *);
 extern f32 func_088526F8(char *);
 extern s32 func_08866284(Owner *);

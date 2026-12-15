@@ -101,7 +101,7 @@ extern u16 D_09CE5220[];
 
 extern s32 func_0884FB38(char *, s32);
 extern s32 func_09AC76C8_game_task(VObj *p, char *other);
-extern s32 func_09AC9640_game_task(VObj *p, s32 flag);
+extern s32 func_09AC9640_game_task(VObj *p, u8 flag);
 extern s32 func_09AC9810_game_task(VObj *p);
 extern s32 func_09AC7908_game_task(VObj *p, s32 *out);
 extern void func_09AC9A20_game_task(VObj *p);

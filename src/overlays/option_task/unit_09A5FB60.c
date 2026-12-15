@@ -13,7 +13,7 @@ extern s8 D_09A60C09_option_task[];
 extern void func_08880864(s32, s32);
 extern void func_08880874(s32, s32);
 extern void func_08882AEC(s32, s32, s32);
-extern int func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern int func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, unsigned char);
 
 void func_09A5FB60_option_task(void *self, s32 idx, s32 delta)
 {

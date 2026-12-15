@@ -26,7 +26,7 @@ extern u8 D_0893ABAC[];
 extern u8 D_0893ABAD[];
 extern u8 D_0893ABAE[];
 
-extern void func_0882CC9C(char *, s16 *, s32, s32, s32, s32);
+extern void func_0882CC9C(char *, s16 *, u8, u8, u8, s32);
 extern void func_08845270(char *, s32, s32, s16, s32);
 
 static inline void mtx_identity(Mtx *dst) {

@@ -17,7 +17,7 @@ typedef struct Vec {
 
 extern s32 D_09A4F0C4;
 extern char *func_088DCEBC(s32, s32);
-extern void func_09AB9FC8_game_task(char *self, u8 id, Vec *out, s32 flag);
+extern s32 func_09AB9FC8_game_task(char *self, u8 id, Vec *out, s32 flag);
 extern void func_08865C2C(char *self, Vec *out, u16 idx, Vec *base);
 extern u16 func_09AC8AF0_game_task(char *self, Vec *a, Vec *b);
 extern u8 *func_09AB7628_game_task(char *self, u8 *p, s32 a2, s32 a3);

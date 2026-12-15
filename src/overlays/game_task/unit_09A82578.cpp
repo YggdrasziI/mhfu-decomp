@@ -136,7 +136,7 @@ static inline f32 a2r(s32 a) {
 extern "C" {
 
 extern void func_09A75930_game_task(Obj *, s32, s32, s32);
-extern void func_09A77750_game_task(Obj *, s32);
+extern void func_09A77750_game_task(Obj *, u8);
 
 void func_09A82578_game_task(Obj *o) {
     Vec in;

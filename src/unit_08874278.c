@@ -21,7 +21,7 @@ extern Entry D_089A8624[];
 extern Entry D_089A857C[];
 
 extern s32 func_0886A30C(s32, s32);
-extern int func_0884FAC4(char *, s32);
+extern void func_0884FAC4(char *, s32);
 extern s32 func_08857294(char *arg0, s8 arg1);
 extern s32 func_08850618(char *, s32);
 extern s32 func_0884FB38(char *, s32);

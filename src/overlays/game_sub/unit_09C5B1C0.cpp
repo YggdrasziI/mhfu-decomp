@@ -88,7 +88,7 @@ extern s16 D_09CE6360_game_sub[];
 extern s32 func_08865BAC(void *);
 extern s32 func_08864408(float, char *, s32);
 extern void func_09C5B808_game_sub(Obj *o, Vec *v, Elem *e);
-extern void func_09C5B4E8_game_sub(Obj *o, Mtx *m, Elem *e, s32 k);
+extern void func_09C5B4E8_game_sub(Obj *o, Mtx *m, Elem *e, u8 k);
 
 void func_09C5B1C0_game_sub(Obj *o) {
     char *owner;

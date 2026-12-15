@@ -53,15 +53,15 @@ extern char D_089B86E0[];
 extern int func_0880E8F0(char *, char *, ...);
 extern void func_08825DA8(char *);
 extern void func_08827918(char *, s32, s32, char *, s32, s32);
-extern s32 func_0882A9DC(char *, u16, u16, s32);
-extern void func_0882DAC0(char *, s32, s32, s32, s32, s32, s32, s32);
-extern void func_0882DCB0(char *, s32, s32, s32, s32, s32, s32);
+extern void func_0882A9DC(char *, u16, u16, s32);
+extern void func_0882DAC0(char *, u16, u16, u16, u16, u8, u8, u8);
+extern void func_0882DCB0(char *, u16, u16, u16, u16, u8, s32);
 extern char *func_0885151C(char *, u16);
 extern void func_0887D02C(s32, s32, char *, s32);
 extern void func_08890DE8(char *, s8, u8);
-extern int func_08890E08(char *, s32);
+extern void func_08890E08(char *, s8);
 extern void func_08890E38(char *, s8);
-extern void func_08891474(char *, s32, s16, char *, ...);
+extern void func_08891474(char *, s16, s16, char *, ...);
 extern char *func_09A7B790(s32, u16);
 
 void func_088FAE30(char *arg0, Save *arg1, s32 arg2) {

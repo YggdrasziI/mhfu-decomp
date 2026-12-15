@@ -13,7 +13,7 @@ extern char *D_09C121B0;
 extern char D_08A62C9C;
 extern char *D_09A4F060;
 extern void func_09AD7C88(char *, s8);
-extern void func_0886CE10(char *, s8);
+extern void func_0886CE10(char *, s32);
 
 static inline char *get_entry(char *base, s32 i) {
     if (i < 0 || i >= 20) {

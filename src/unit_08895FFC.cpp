@@ -12,7 +12,7 @@ extern char *D_089CC438;
 extern s32 D_08A62D8C;
 
 extern void func_0885683C(void *);
-extern void func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 s32 func_08895FFC(char *arg0, s32 arg1);
 }
 

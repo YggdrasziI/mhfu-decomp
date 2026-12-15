@@ -64,7 +64,7 @@ extern u8 D_09A2893E;
 extern u8 D_09A2893F;
 
 extern void memset(void *p, int v, int n);
-extern void func_088AF848(UnkC8 *);
+extern s32 func_088AF848(UnkC8 *);
 extern void func_088B1204(Unk14 *);
 
 void func_088B0FF8(char *arg0) {

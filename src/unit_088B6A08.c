@@ -97,8 +97,8 @@ extern char D_09A2A184[];
 extern ResFn D_09A44BB4[];
 extern s32 D_09A44C08[];
 extern void memset(void *, s32, s32);
-extern s32 func_088AEFCC(s32);
-extern s32 func_088AEFE4(s32);
+extern s32 func_088AEFCC(u8);
+extern s32 func_088AEFE4(s8);
 extern u16 func_088AEFFC(void);
 extern s32 func_088AF008(u16);
 

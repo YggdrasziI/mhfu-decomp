@@ -15,7 +15,7 @@ typedef int s32;
 
 extern void *sceGeEdramGetAddr(void);
 extern u32 sceGeEdramGetSize(void);
-extern void func_08811E18(s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08811E18(s32, s32, s32, s32, s32, s32, s32);
 
 typedef struct {
     u8 id;

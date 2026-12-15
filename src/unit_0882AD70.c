@@ -29,7 +29,7 @@ extern Sprite D_089391A8[];
 extern void func_0883185C(char *, Sprite *);
 extern u32 *func_088597FC(s32);
 extern int func_088596C8(s32, char *, s32, s32);
-extern int func_0885980C(s32, u32 *);
+extern void func_0885980C(s32, u32 *);
 
 void func_0882AD70(char *arg0, u16 x, u16 y, u16 w, u16 h, u8 r, u8 g, u8 b,
                    u8 a, s32 idx) {

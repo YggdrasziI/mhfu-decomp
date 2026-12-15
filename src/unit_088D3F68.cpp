@@ -79,7 +79,7 @@ extern Vec D_089AFC50[][5];
 
 extern void func_0884CDE4(s32, char *);
 extern void func_08860648(Bone *);
-extern s32 func_08862748(char *, s32);
+extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);
 extern void func_0886477C(Part *, Mdl *, char *, s32);
 extern void func_088CF2C8(char *arg0, u8 arg1, u8 arg2);

@@ -13,7 +13,7 @@ extern s32 D_09BC7F50_game_task;
 extern void func_09ACC7B8_game_task(char *p);
 extern void func_09ACC558_game_task(char *p);
 extern void func_09ACC930_game_task(char *p);
-extern void func_09AC92B0_game_task(char *p, s32 a, s32 b);
+extern s32 func_09AC92B0_game_task(char *p, u8 a, s16 b);
 
 void func_09ACC480_game_task(char *p) {
     if (*(u8 *)(p + 0x522) & 8) {

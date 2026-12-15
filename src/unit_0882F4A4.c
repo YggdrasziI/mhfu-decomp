@@ -15,7 +15,7 @@ typedef unsigned int u32;
 
 extern char *D_08A631A0;
 
-extern void func_0882D8DC(char *, u16, u16, u16, u16, s32, s32, s32, s32);
+extern void func_0882D8DC(char *, u16, u16, u16, u16, u8, u8, u8, u8);
 
 static inline float sin_vfpu(float x) {
     float r;

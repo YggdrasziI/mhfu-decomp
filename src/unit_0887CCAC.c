@@ -7,8 +7,8 @@ typedef signed char s8;
 typedef short s16;
 
 extern char *D_089CC438;
-extern s8 func_0884FCB0(char *);
-extern int func_08876574(char *);
+extern int func_0884FCB0(char *);
+extern void func_08876574(char *);
 
 void func_0887CCAC(char *arg0) {
     *(s16 *)(arg0 + 0xA4) = 0;

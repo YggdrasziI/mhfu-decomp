@@ -35,7 +35,7 @@ extern char D_09CD0030_game_sub[];
 extern char *func_09A7B790(s32, u16);
 extern char *func_0885151C(char *, u16);
 extern int func_0880E8F0(char *, char *, ...);
-extern void func_08830850(char *, char *);
+extern u8 func_08830850(char *, char *);
 
 void func_09C1DFD0_game_sub(char *arg0)
 {

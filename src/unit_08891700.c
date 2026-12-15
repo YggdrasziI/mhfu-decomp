@@ -23,7 +23,7 @@ typedef struct {
 
 extern void func_08890DFC(char *, s16, s16);
 extern void memset(void *, s32, s32);
-extern void func_08893C6C(char *, char *, s32, char *, char *, s32);
+extern s32 func_08893C6C(char *, char *, s32, char *, char *, u8);
 extern void func_08894754(char *, char *, s32);
 
 void func_08891700(char *arg0, s16 arg1, s16 arg2, char *fmt, ...) {

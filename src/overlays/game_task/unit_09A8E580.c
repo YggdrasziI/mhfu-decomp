@@ -259,17 +259,17 @@ extern char *D_09C121B0_game_task;
 extern char *D_089CC438;
 
 extern void func_088D5C74(Task *, s32, s32, s32);
-extern void func_08865F24(Task *, Vec *, s32);
+extern void func_08865F24(Task *, Vec *, s16);
 extern void func_09A6F4C0_game_task(Task *, s32, s16, s16);
 extern void func_08865E64(Task *);
 extern s32 func_08865BAC(Task *);
 extern void func_08865E94(Task *);
 extern s32 func_08866284(Task *);
-extern void func_08865F8C(Task *, s32, s32, s32, s32, Vec *, s32, s32, s32);
+extern s32 func_08865F8C(Task *, s32, s32, s32, s32, Vec *, s32, s32, s32);
 extern void func_09C55FA0(Task *, s32);
 extern void func_09A677F8_game_task(Task *, s32, s32, s32);
 extern void func_09A90C20_game_task(Task *);
-extern u8 func_09A90D98_game_task(Task *, s32, f32);
+extern u8 func_09A90D98_game_task(Task *, u8, f32);
 extern void func_09A67778_game_task(Task *, u16, s32, s32);
 extern void func_08865A64(Task *, s32);
 

@@ -43,7 +43,7 @@ extern char *D_08A631A0;
 extern s32 func_08865BAC(void *);
 extern Obj *func_09C2E958_game_sub(char *);
 extern void func_09C56ED8_game_sub(Obj *);
-extern s16 func_088900C4(char *, s32);
+extern unsigned short func_088900C4(char *, s32);
 
 void func_09C7BBA8_game_sub(char *ent, f32 *pos, u8 a, u8 kind, f32 f, s16 id, u8 c) {
     Obj *o;

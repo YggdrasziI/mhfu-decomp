@@ -10,7 +10,7 @@ typedef int s32;
 typedef unsigned char u8;
 
 extern char *D_089CC438;
-extern s32 func_09C19580_game_sub(s32 *, s32);
+extern s32 func_09C19580_game_sub(s32 *, unsigned short);
 
 void func_09C19340_game_sub(s32 *a0)
 {

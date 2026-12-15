@@ -28,7 +28,7 @@ extern u16 D_089AD120[];
 extern char *func_09A7B790(s32, u16);
 extern char *func_0885151C(char *, u16);
 extern int func_0880E8F0(char *, char *, ...);
-extern void func_08830850(char *, char *);
+extern u8 func_08830850(char *, char *);
 
 /* func_09C27610_game_sub: for each of 13 records (stride 0x70 from
  * D_089CC438 + 0x69BEC), prints one line per bit set in a 64-bit mask at

@@ -28,7 +28,7 @@ typedef struct {
 
 extern char *D_089CC438;
 extern s32 D_09CFB798_game_sub;
-extern s32 func_09C19580_game_sub(s32, s32);
+extern s32 func_09C19580_game_sub(s32, u16);
 
 u16 func_09C2A9E8_game_sub(Out *o) {
     State *s = (State *)(D_089CC438 + 0x6A238);

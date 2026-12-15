@@ -10,7 +10,7 @@ extern char D_089AD26C;
 
 extern s32 func_08890E48(char *, char *);
 extern char *func_0880F394(char *, char *);
-extern char *func_08894B0C(char *, char *, s16 *, s32, s32);
+extern char *func_08894B0C(char *, char *, s16 *, s16, s32);
 
 s32 func_08890F70(char *arg0, void *arg1) {
     s32 total;

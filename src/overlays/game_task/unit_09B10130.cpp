@@ -55,10 +55,10 @@ extern "C" {
 extern s8 D_089AA1C8[];
 extern s8 D_089AB79C[];
 
-void func_09AD8778_game_task(Obj *o, s32 a);
+void func_09AD8778_game_task(Obj *o, u8 a);
 void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
 void func_09ACD390_game_task(Obj *o, s32 a1, Vec *v, f32 f);
-void func_08865F24(Obj *, Vec *, s32);
+void func_08865F24(Obj *, Vec *, short);
 s32 func_08866284(Obj *);
 s32 func_09ACB3E0_game_task(Obj *, s32, s32, s32, s32, Vec *, s32);
 

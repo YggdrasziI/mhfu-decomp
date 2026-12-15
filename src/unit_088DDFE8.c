@@ -6,7 +6,7 @@
 typedef unsigned char u8;
 typedef int s32;
 
-extern s32 func_088DE014(s32, s32);
+extern s32 func_088DE014(s32, unsigned short);
 
 s32 func_088DDFE8(s32 arg0, u8 arg1) {
     return ~func_088DE014(arg0, (arg1 + 0x17DF) & 0xFFFF) != 0;

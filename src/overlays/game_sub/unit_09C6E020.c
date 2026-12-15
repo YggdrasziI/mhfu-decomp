@@ -63,7 +63,7 @@ extern Col D_09CD35F8_game_sub[];
 extern char *func_09C343B0_game_sub(char *, u16);
 extern void func_08862354(Mtx *, char *);
 extern void func_08862800(char *, u16, u8, u8, u8);
-extern s32 func_088629DC(char *, u16, u8, u8, u8);
+extern void func_088629DC(char *, u16, u8, u8, u8);
 extern void func_0886171C(char *, s32, char *, s32);
 
 static inline void mtx_identity(Mtx *dst) {

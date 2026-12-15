@@ -48,8 +48,8 @@ extern Item D_0899D198[];
 extern u16 *func_08898694(s32, s32, s32);
 extern void func_08898748(s32, s32);
 extern char *func_08857C38(char *);
-extern u16 func_0886D26C(char *, s32);
-extern s32 func_088900C4(char *, s32);
+extern s32 func_0886D26C(char *, u16);
+extern u16 func_088900C4(char *, s32);
 
 void func_08873CC0(char *arg0) {
     u16 *buf;

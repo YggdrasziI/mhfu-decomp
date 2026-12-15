@@ -23,7 +23,7 @@ extern s32 D_08A62D8C;
 extern s32 func_08866284(char *);
 extern void func_08885494(s32, s32, s32, s32, s32);
 extern void func_08865A9C(char *, s32);
-extern void func_088D8DA4(char *, u8, u8 *, s32, s8);
+extern void func_088D8DA4(char *, s32, u8 *, s8, s8);
 extern void func_09A75930_game_task(char *p, s32 id, s32 a2, s32 a3);
 
 static inline void vec_copy(Vec *dst, Vec *src) {

@@ -140,7 +140,7 @@ extern Vec D_09CE91F0_game_sub[];
 extern Vec D_09CE9250_game_sub[];
 char *func_09C336F0_game_sub(char *p, u8 count, u8 val, u8 mode);
 void func_09C56DF8_game_sub(char *p, Obj *v);
-u8 func_09C66BD0_game_sub(Obj *o);
+s32 func_09C66BD0_game_sub(Obj *o);
 Mtx *func_08865F68(void *, s32);
 
 void func_09C65C50_game_sub(Obj *o) {

@@ -8,7 +8,7 @@ typedef int s32;
 extern int memset(void *, s32, s32);
 extern int func_088AEFE4(signed char);
 extern void *func_088AFE84(void);
-extern int func_088B6458(void *, s32);
+extern void func_088B6458(void *, s32);
 extern int func_088B65FC(void *);
 
 void func_088B4A14(void) {

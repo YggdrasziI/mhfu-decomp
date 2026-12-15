@@ -13,7 +13,7 @@ extern s32 func_08864348(float, char *, s32);
 extern void func_088D5C74(char *, s32, s32, s32);
 extern void func_09A6F4C0_game_task(char *obj, s32 arg1, s16 a, s16 b);
 extern void func_09AA9810_game_task(char *, s32);
-extern void func_09AA99B0_game_task(char *, s32);
+extern u8 func_09AA99B0_game_task(char *, s16);
 
 void func_09A9EBB0_game_task(char *obj) {
     if (*(u8 *)(obj + 0x1D5) == 0) {

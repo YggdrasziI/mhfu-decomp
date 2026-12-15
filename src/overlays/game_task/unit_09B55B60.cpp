@@ -91,7 +91,7 @@ extern void func_0886AB7C(char *, void *);
 extern void func_09ABAEF0_game_task(void *);
 extern void func_09AC5228_game_task(void *, s32, s32, s32);
 extern void func_09AC8DE0_game_task(void *, void *);
-extern void func_09AC92B0_game_task(void *, s32, s32);
+extern s32 func_09AC92B0_game_task(void *, u8, s16);
 extern s32 func_09AC93D8_game_task(void *);
 extern s32 func_09AC9558_game_task(void *);
 extern void func_09AC9608_game_task(void *);

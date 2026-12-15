@@ -37,7 +37,7 @@ extern int func_08859848(s32, s32, s32, s32, s32, Tex *);
 extern char *func_088597FC(s32);
 extern s32 func_0885981C(s32, u32);
 extern int func_088596C8(s32, char *, s32, s32);
-extern int func_0885980C(s32, char *);
+extern void func_0885980C(s32, char *);
 
 void func_08892A88(char *arg0, Item *arg1, u8 arg2, s32 arg3) {
     Tex tex;

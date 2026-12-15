@@ -78,13 +78,13 @@ extern u8 D_09CD3388_game_sub[];
 extern u8 D_09CD3389_game_sub[];
 extern u8 D_09CD338A_game_sub[];
 
-extern void func_09C60B50_game_sub(Obj *o, Vec *v, s32 sel);
-extern void func_09C60728_game_sub(Obj *o, Mtx *m, s32 sel);
+extern void func_09C60B50_game_sub(Obj *o, Vec *v, s16 sel);
+extern void func_09C60728_game_sub(Obj *o, Mtx *m, s16 sel);
 extern void func_09C5FF10_game_sub(Mtx *m, Vec *x, Vec *y);
 extern void func_088641C0(char *);
-extern s32 func_08862D34(char *, s32, s32);
-extern s32 func_088629DC(char *, s32, u8, u8, u8);
-extern s32 func_08862BB8(char *, s32, u8);
+extern void func_08862D34(char *, u16, u8);
+extern void func_088629DC(char *, u16, u8, u8, u8);
+extern void func_08862BB8(char *, u16, u8);
 extern void func_0884CDE4(s32, Mtx *);
 extern void func_0886477C(char *, char *, char *, s32);
 

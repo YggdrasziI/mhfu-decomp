@@ -25,7 +25,7 @@ typedef struct Self {
     u8 f5B2;
 } Self;
 
-extern s32 func_08862748(char *, s32);
+extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);
 
 void func_09B1D3E0_game_task(Self *self, s16 kind) {

@@ -13,7 +13,7 @@ extern void func_09C1C1D8_game_sub(char *);
 extern void func_09C1C500_game_sub(char *);
 extern void func_09C1E7A0_game_sub(char *);
 extern void func_09C1E820_game_sub(char *);
-extern void func_09C1F498_game_sub(void);
+extern int func_09C1F498_game_sub(void);
 
 void func_09C1ADE0_game_sub(char *a0)
 {

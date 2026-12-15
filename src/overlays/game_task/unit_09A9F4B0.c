@@ -16,8 +16,8 @@ extern s32 D_09A1DAEC;
 
 extern void func_09A6F4C0_game_task(char *obj, s32 arg1, s16 a, s16 b);
 extern void func_088D5C74(char *, s32, s32, s32);
-extern void func_09AAD280_game_task(char *);
-extern u8 func_0884FA5C(u8 *, s32);
+extern s32 func_09AAD280_game_task(char *);
+extern s32 func_0884FA5C(u8 *, s32);
 extern s32 func_08872E2C(char *, s32);
 extern void func_088AB6D0(s32, s32, void *);
 extern s32 func_09A70068_game_task(char *);

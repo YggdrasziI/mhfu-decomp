@@ -23,7 +23,7 @@ typedef struct {
     Entry e[1];
 } Ctx;
 
-extern u8 func_0888B884(char *, Ctx *, s32);
+extern s32 func_0888B884(char *, Ctx *, s32);
 extern s32 func_0888B994(char *, Unk *, Ctx *, s32);
 extern void func_0888A388(char *, Unk *, Ctx *, float, s32);
 

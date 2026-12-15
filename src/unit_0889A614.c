@@ -20,9 +20,9 @@ typedef struct {
     u16 pad12;
 } Arg_0889A614;
 
-extern void func_0889CF34(char *, s32);
-extern void func_0889D244(char *, s32);
-extern void func_088B3A3C(void *);
+extern void func_0889CF34(char *, u8);
+extern void func_0889D244(char *, u8);
+extern s32 func_088B3A3C(void *);
 extern void func_0889D318(char *, void *);
 extern void func_0889CA88(char *, void *);
 extern void func_0889D008(char *, u8);

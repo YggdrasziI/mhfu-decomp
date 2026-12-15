@@ -24,7 +24,7 @@ typedef struct {
 extern F8 D_08979720[];
 extern F8 D_08979724[];
 
-extern s8 func_0885F068(s32 arg0, u8 *arg1);
+extern s32 func_0885F068(s32 arg0, u8 *arg1);
 
 u32 func_0885F194(s32 arg0, u8 *arg1) {
     float v;

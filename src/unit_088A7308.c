@@ -7,7 +7,7 @@ typedef int s32;
 
 extern s32 func_088A9CDC(void);
 extern void func_088A9EBC(void);
-extern s32 func_088A9EF4(void);
+extern void func_088A9EF4(void);
 
 void func_088A7308(void) {
     if (func_088A9CDC() != 0) {

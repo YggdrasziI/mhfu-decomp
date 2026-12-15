@@ -27,9 +27,9 @@ typedef void (C::*PMF)();
 extern "C" {
 extern char *D_08A631A0;
 extern s8 D_089AA1C8[];
-s32 func_088900C4(char *, s32);
+unsigned short func_088900C4(char *, s32);
 s32 func_08866284(char *);
-void func_09ACB3E0_game_task(char *, s32, s32, s32, s32, char *, s32);
+s32 func_09ACB3E0_game_task(char *, s32, s32, s32, s32, char *, s32);
 
 void func_09AAD4A8_game_task(C *arg0) {
     char *p = (char *)arg0;

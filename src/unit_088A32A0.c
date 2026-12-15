@@ -40,7 +40,7 @@ extern char D_089B2570[];
 
 extern void func_088A3ED4(Param *);
 extern void func_088A3AB0(Param *);
-extern void func_088A356C(void);
+extern s32 func_088A356C(void);
 extern s32 sceKernelCreateThread(const char *, void *, s32, s32, s32, void *);
 extern s32 sceKernelStartThread(s32, s32, void *);
 extern int func_0880D9EC(char *, ...);

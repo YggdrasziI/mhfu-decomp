@@ -35,7 +35,7 @@ extern s32 D_08A62C58;
 extern void func_088C7914(Obj *);
 extern void func_088C7CDC(Obj *);
 extern void func_08860C54(s32);
-extern void func_08861184(s32, s32);
+extern void func_08861184(s32, signed char);
 
 static inline void mtx_identity(float *m) {
     asm {

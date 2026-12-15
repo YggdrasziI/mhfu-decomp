@@ -10,8 +10,8 @@ typedef int s32;
 extern char *D_08978474[];
 extern char *D_089CC438;
 
-extern s32 func_0885EF20(s32 arg0, char *arg1);
-extern s32 func_08857A80(char *, s32);
+extern u8 func_0885EF20(s32 arg0, char *arg1);
+extern s32 func_08857A80(char *, u16);
 
 s32 func_0885F068(s32 arg0, char *arg1) {
     u8 lv = *(u16 *)(arg1 + 4) + 1;

@@ -11,7 +11,7 @@ extern char D_09A29684;
 extern char D_09A29688;
 extern s8 D_09A299A9;
 extern int memset(void *, s32, s32);
-extern s32 func_088B2704(s32);
+extern void func_088B2704(s32);
 
 void func_088B2BC0(char *arg0) {
     char sp1C[0x14];

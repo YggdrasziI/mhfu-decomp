@@ -21,7 +21,7 @@ typedef struct Fog {
 extern s32 *D_089CC000;
 extern s32 D_089CBFFC;
 extern f32 *D_08A62C40;
-extern s32 func_0884C89C(s32, s32);
+extern s32 func_0884C89C(s32, u8);
 extern void func_0884C914(s32);
 
 void func_088CAB98(char *arg0) {

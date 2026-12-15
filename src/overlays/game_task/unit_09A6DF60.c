@@ -19,7 +19,7 @@ typedef struct Vec {
 
 extern char *D_09C121B0_game_task;
 
-extern void func_08865F24(char *, Vec *, s32);
+extern void func_08865F24(char *, Vec *, s16);
 
 static inline char *get_entry(char *base, s32 i) {
     if (i < 0 || i >= 20) {

@@ -9,7 +9,7 @@
 typedef int s32;
 typedef void (*Func)(void);
 
-extern void func_0890DB28(s32, s32);
+extern s32 func_0890DB28(s32, s32);
 
 void func_0890C2FC(Func *begin, Func *end, s32 arg2, s32 arg3) {
     Func *p;

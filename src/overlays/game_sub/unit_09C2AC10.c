@@ -29,7 +29,7 @@ extern char *D_089CC438;
 extern Ent *D_09CD2F90_game_sub[][20];
 extern s32 func_0884FB38(char *, s32);
 extern void func_0884FAFC(char *, s32);
-extern s32 func_09C2ABC8_game_sub(s32);
+extern u16 func_09C2ABC8_game_sub(s32);
 
 static inline s32 clamp(s8 x)
 {

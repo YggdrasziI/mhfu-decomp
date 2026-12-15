@@ -8,7 +8,7 @@
 typedef int s32;
 typedef unsigned char u8;
 
-extern void func_088BA494(s32, s32, s32);
+extern void func_088BA494(s32, s32, unsigned short);
 extern void func_088BA5BC(s32, s32, s32, s32);
 extern void func_09A5FD90_option_task(char *);
 extern void func_09A5FE00_option_task(char *);

@@ -12,7 +12,7 @@ extern char D_09A1D5E8;
 extern s32 D_09A1D5EC;
 extern s8 D_09A1D5F1;
 extern u8 D_09A1D5F2;
-extern int func_088A84B4(char *, s32, s32);
+extern void func_088A84B4(char *, s32, u8);
 extern int func_088AAE10(char *);
 extern int func_088AB028(char *);
 

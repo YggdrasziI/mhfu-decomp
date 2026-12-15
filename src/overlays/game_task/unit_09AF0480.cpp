@@ -53,7 +53,7 @@ struct Obj {
 extern "C" {
 extern char *D_08A62C7C;
 extern char *D_089CBBE4;
-extern void func_09AC92B0_game_task(Obj *, s32, s32);
+extern s32 func_09AC92B0_game_task(Obj *, u8, s16);
 extern void func_09ABAEF0_game_task(Obj *);
 extern void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
 extern void func_09AC8DE0_game_task(Obj *o, s32 *q);

@@ -26,7 +26,7 @@ typedef struct {
     f32 r;
 } Sphere;
 
-extern s8 func_09C3A820_game_sub(void *a0, Vec *a, Vec *b, Vec *c, s32 flags, f32 r);
+extern s8 func_09C3A820_game_sub(void *a0, Vec *a, Vec *b, Vec *c, unsigned short flags, f32 r);
 
 static inline void vec_zero(Vec *dst) {
     asm {

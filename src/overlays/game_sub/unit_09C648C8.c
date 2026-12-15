@@ -11,7 +11,7 @@ extern char *D_089CC438;
 extern char *D_08A631A0;
 extern s32 D_08A62D8C;
 extern s32 func_08866284(void *);
-extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, s32);
+extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
 extern s32 func_09C556E0_game_sub(char *, s32, s32, char *, s32, s32);
 
 #define PLAY(id) func_08883B54(D_08A62D8C, 1, (id), 0, 0x60, \

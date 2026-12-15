@@ -23,7 +23,7 @@ typedef struct Ent {
 
 extern char *D_09D19760;
 extern char D_089BBF78;
-extern void func_088644E8(void *, s32);
+extern void * func_088644E8(void *, s16);
 extern void func_0886454C(s32);
 
 void *func_09AC4700_game_task(char **arg0, s16 arg1) {

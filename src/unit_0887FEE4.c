@@ -5,7 +5,7 @@
 
 typedef int s32;
 
-extern int func_0889EA54(s32);
+extern void func_0889EA54(s32);
 
 void func_0887FEE4(char *arg0, s32 arg1) {
     func_0889EA54(arg1);

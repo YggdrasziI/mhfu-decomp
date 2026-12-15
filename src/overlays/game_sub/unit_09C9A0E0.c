@@ -48,7 +48,7 @@ extern s32 D_09A4F0C4;
 
 extern char *func_088DCEBC(s32, s32);
 extern void func_08862354(Mtx *, char *);
-extern s32 func_08862800(char *, s32, u8, u8, u8);
+extern void func_08862800(char *, u16, u8, u8, u8);
 extern void func_0886171C(char *, s32, char *, s32);
 
 static inline void mtx_identity(Mtx *dst) {

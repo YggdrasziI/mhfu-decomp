@@ -20,7 +20,7 @@ typedef struct Part {
 } Part;
 
 extern u8 *func_08862768(s32, s32, s32);
-extern s32 func_08862748(s32, s32);
+extern u8 func_08862748(s32, s32);
 
 void func_08862BB8(Part *arg0, u16 arg1, u8 arg2) {
     u8 *ids;

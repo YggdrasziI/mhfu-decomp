@@ -11,7 +11,7 @@ typedef unsigned short u16;
 
 extern char *D_08A631A0;
 
-extern s32 func_088900C4(char *, s32);
+extern u16 func_088900C4(char *, s32);
 
 u16 func_0887265C(u16 *arg0, s16 *arg1) {
     s32 stride;

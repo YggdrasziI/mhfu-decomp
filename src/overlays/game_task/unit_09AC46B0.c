@@ -7,7 +7,7 @@ typedef signed char s8;
 typedef int s32;
 
 extern char D_089BBF78;
-extern void func_08864440(char *);
+extern void * func_08864440(char *);
 
 /* func_09AC46B0_game_task (game_task.ovl, ULES01213) */
 char *func_09AC46B0_game_task(char *arg0) {

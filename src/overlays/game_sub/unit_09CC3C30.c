@@ -16,7 +16,7 @@ typedef float f32;
 
 extern char *D_089CC438;
 extern s32 D_09A4F0C4;
-extern char *func_088DCEBC(s32, u8);
+extern char *func_088DCEBC(s32, s32);
 
 void func_09CC3C30_game_sub(char *arg0) {
     char *e;

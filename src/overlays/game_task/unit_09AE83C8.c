@@ -11,7 +11,7 @@ extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 
 extern void func_09AD0548_game_task(char *self);
-extern void func_09AC92B0_game_task(char *p, s32 a, s32 b);
+extern s32 func_09AC92B0_game_task(char *p, u8 a, short b);
 
 static inline u8 is_plain(u16 id) {
     if (id == 0xFFFF) {

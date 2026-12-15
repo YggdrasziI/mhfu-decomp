@@ -9,7 +9,7 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern char *D_089CC438;
-extern s32 func_088DA150(char *, s32);
+extern s32 func_088DA150(char *, short);
 
 void func_09A6E2F0_game_task(char *p) {
     u32 f;

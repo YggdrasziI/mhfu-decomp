@@ -34,7 +34,7 @@ extern char D_09D639F0_stage042[];
 
 extern void func_088C354C(char *, char *);
 extern void func_088C3640(char *, s32, char *);
-extern void func_088C3C54(char *, s32, s32, char *, s32, s32, s32, s32, s32, s32, char *);
+extern void func_088C3C54(char *, s32, s32, char *, s32, s32, s32, s32, u16, s32, char *);
 extern void func_088CACCC(s32);
 
 void func_09D63118_stage042(s32 arg0) {

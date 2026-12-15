@@ -13,7 +13,7 @@ typedef struct {
 extern s32 D_08A62D94;
 extern u16 func_0888670C(s32, s32);
 extern void func_088817E8(char *, s32, s32);
-extern int func_08881438(char *, s32);
+extern void func_08881438(char *, s32);
 extern void func_0888664C(s32, s32);
 extern void func_0888291C(char *, s32);
 

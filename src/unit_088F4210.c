@@ -48,7 +48,7 @@ extern char *D_089CBBEC;
 extern List *D_08A62C40;
 
 extern void func_088314A0(char *, s32, s32);
-extern void func_088596C8(List *, s32 *, s32, s32);
+extern s32 func_088596C8(List *, s32 *, s32, s32);
 
 static inline float sqrt_vfpu(float x) {
     float r;

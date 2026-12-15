@@ -55,8 +55,8 @@ extern void func_08890E38(char *, s8);
 extern void func_08890DFC(char *, s16, s16);
 extern void func_08892004(char *, char *, ...);
 extern void func_088920A8(char *, s16, s16, char *, ...);
-extern int func_0889134C(char *, char *, ...);
-extern int func_088915B0(char *, s16, s16, s32, char *, ...);
+extern void func_0889134C(char *, char *, ...);
+extern void func_088915B0(char *, s16, s16, s8, char *, ...);
 
 void func_08819450(s32 arg0, u16 id, s16 x, s16 y, u8 mode) {
     Item *item;

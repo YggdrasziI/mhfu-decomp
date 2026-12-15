@@ -14,7 +14,7 @@ extern E *D_09A4F060;
 extern char *D_08A62C7C;
 
 extern void func_09AC9608_game_task(char *p);
-extern void func_08865F24(char *, Vec *, s32);
+extern void func_08865F24(char *, Vec *, short);
 void func_0886CE4C(char *, s32, char *);
 
 s32 func_09AC9558_game_task(char *p) {

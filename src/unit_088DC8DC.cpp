@@ -79,8 +79,8 @@ extern u16 D_089ABFE8[];
 extern u16 D_089ABFEA[];
 extern u8 D_089B657C[];
 
-extern int func_08859C40(void *, Obj *);
-extern void func_08880A70(s32, s32, u16 *, u16 *, s32, s32);
+extern void func_08859C40(void *, Obj *);
+extern s32 func_08880A70(s32, s32, u16 *, u16 *, s32, s32);
 extern s32 func_08881970(s32);
 extern void func_088DB49C(Group *, Obj *);
 extern void func_088DC76C(Group *, Obj *);

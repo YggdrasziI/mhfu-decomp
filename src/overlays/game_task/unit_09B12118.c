@@ -14,7 +14,7 @@ void func_09B12700_game_task(void *obj);
 void func_09B12910_game_task(void *obj);
 void func_09B12AB0_game_task(void *obj);
 void func_09B12B40_game_task(void *obj);
-void func_09B12D80_game_task(void *obj, s32 arg1);
+void func_09B12D80_game_task(void *obj, signed char arg1);
 
 void func_09B12118_game_task(void *obj) {
     switch (*(u8 *)((char *)obj + 0x299)) {

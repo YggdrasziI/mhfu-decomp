@@ -9,7 +9,7 @@ typedef unsigned int u32;
 typedef int s32;
 
 extern s32 D_08A62D8C;
-extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, u8);
 
 void func_09C897E8_game_sub(char *arg0, s32 arg1) {
     switch (*(u8 *)(arg0 + 0x24)) {

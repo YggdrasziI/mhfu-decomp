@@ -57,7 +57,7 @@ extern s32 func_08864348(char *, s32, float);
 extern s32 func_08864408(char *, s32, float);
 extern void func_09AC8DE0_game_task(Obj *, s32 *);
 extern void func_09B645E8_game_task(char *, Obj *, s32);
-extern void func_09AD9B50_game_task(Obj *, s32, s32);
+extern s32 func_09AD9B50_game_task(Obj *, u16, u8);
 extern void func_09B0DDC8_game_task(Obj *);
 
 static inline u8 test_bit0(Obj *p)

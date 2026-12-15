@@ -8,7 +8,7 @@ typedef unsigned char u8;
 extern s32 D_089CBBE8;
 extern void memset(void *, s32, s32);
 extern u16 func_0881629C(s32, u8 **);
-extern u16 func_088165FC(s32, u16);
+extern u16 func_088165FC(s32, s32);
 extern s32 func_08893198(char *, u16);
 extern void func_08893390(char *);
 

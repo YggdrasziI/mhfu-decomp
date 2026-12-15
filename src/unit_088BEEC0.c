@@ -15,14 +15,14 @@ extern s32 D_08A62C6C;
 extern s32 D_08A62D8C;
 extern int memset(void *, s32, s32);
 extern void func_088BF858(char *, s32);
-extern void func_088C30B8(char *, s32, s32);
+extern void func_088C30B8(char *, u8, s32);
 extern void func_088BFE54(char *, s32);
-extern void func_088BA5BC(s16, s16, s16, s16);
-extern void func_088BA494(s32, s32, s32);
+extern void func_088BA5BC(s32, s32, s32, s32);
+extern void func_088BA494(s32, s32, u16);
 extern char *func_08851680(char *, u16);
 extern void func_088BFEF8(char *, char *);
-extern void func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_088BA2E0(s32, s32, u8, s32);
+extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern void func_088BA2E0(s32, s32, s32, s32);
 
 static inline s32 read_choice(char *p) {
     s32 flags = D_08A62C6C;

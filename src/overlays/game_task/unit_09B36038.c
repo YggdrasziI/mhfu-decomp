@@ -11,8 +11,8 @@ typedef struct Obj {
     u8 b299;                /* 0x299 */
 } Obj;
 
-void func_09B35958_game_task(Obj *obj, s32 arg1);
-void func_09B35A10_game_task(Obj *obj, s32 arg1);
+void func_09B35958_game_task(Obj *obj, u8 arg1);
+void func_09B35A10_game_task(Obj *obj, u8 arg1);
 void func_09B35AE8_game_task(Obj *obj, s32 arg1);
 void func_09B35C20_game_task(Obj *obj, s32 arg1);
 void func_09B35CB8_game_task(Obj *obj, s32 arg1);

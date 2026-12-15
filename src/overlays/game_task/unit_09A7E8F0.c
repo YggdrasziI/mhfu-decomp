@@ -8,7 +8,7 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern void func_09A75930_game_task(char *p, s32 id, s32 a2, s32 a3);
-extern void func_09A85200_game_task(char *p, char *pos, s32 r, s32 f);
+extern s32 func_09A85200_game_task(char *p, char *pos, s32 r, u8 f);
 
 void func_09A7E8F0_game_task(char *p, char *a1) {
     switch (*(u8 *)(p + 0x120C)) {

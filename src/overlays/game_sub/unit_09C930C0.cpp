@@ -199,14 +199,14 @@ extern char *D_08A631A0;
 extern s32 func_08865C88(Owner *, s32);
 extern s32 func_08864408(char *, s32, f32);
 extern s32 func_08864348(char *, s32, f32);
-extern void func_08865F24(Owner *, Vec *, s32);
+extern void func_08865F24(Owner *, Vec *, s16);
 extern s32 func_08865BAC(Owner *);
 extern u16 func_088900C4(char *, s32);
 extern void func_09C93E78_game_sub(Obj *);
 extern void func_09C93ED0_game_sub(Obj *);
 extern void func_09C94188_game_sub(Obj *);
-extern void func_09C94650_game_sub(Obj *, Vec *, f32, f32, s32);
-extern void func_09C945A8_game_sub(Obj *, Vec *, s32);
+extern void func_09C94650_game_sub(Obj *, Vec *, f32, f32, u8);
+extern void func_09C945A8_game_sub(Obj *, Vec *, s16);
 
 void func_09C930C0_game_sub(Obj *o) {
     Owner *ow;

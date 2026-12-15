@@ -31,7 +31,7 @@ extern char *D_089CC438;
 extern char *D_089CBBE4;
 extern s32 D_09A4F0C4;
 
-extern char *func_088DCEBC(s32, u8);
+extern char *func_088DCEBC(s32, s32);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;

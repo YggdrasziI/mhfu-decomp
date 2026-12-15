@@ -34,7 +34,7 @@ extern s32 func_0884FA5C(char *, s32);
 extern s32 func_088CDEDC(s32, s32, s32);
 extern void func_08885494(s32, s32, s32, s32, s32);
 extern s32 func_088C6BCC(s32, s32, s32, s32, s32, s32, char *, s32);
-extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, s32);
+extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
 
 void func_088CA39C(List *arg0) {
     s32 i;

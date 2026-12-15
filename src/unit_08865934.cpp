@@ -14,7 +14,7 @@ typedef struct V3C_0 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual
 extern "C" {
 
 extern char *D_089CC438;
-extern s32 func_08865A64(s32, s32);
+extern void func_08865A64(s32, s32);
 extern void func_08865A9C(void *, u32);
 extern s32 func_08865C88(s32, s32);
 

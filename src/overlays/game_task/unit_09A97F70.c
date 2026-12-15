@@ -35,10 +35,10 @@ extern u8 D_09BB76D0_game_task[][3];
 
 extern void func_08862354(Mtx *, char *);
 extern Rec *func_09C34360(char *, u16);
-extern s32 func_08862800(char *, s32, u8, u8, u8);
-extern s32 func_088629DC(char *, s32, u8, u8, u8);
+extern void func_08862800(char *, u16, u8, u8, u8);
+extern void func_088629DC(char *, u16, u8, u8, u8);
 extern void func_0886171C(char *, s32, char *, s32);
-extern s32 func_08862748(char *, s32);
+extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);
 
 void func_09A97F70_game_task(char *a0, Mtx *m, u8 mode, s32 id) {

@@ -16,7 +16,7 @@ extern s32 D_09A4F0C4;
 extern u16 **D_09CD3CF0[];
 extern u16 **D_09CE470C[];
 extern int func_08856D60(char *o, u8 v);
-extern char *func_088DCEBC(s32, u8);
+extern char *func_088DCEBC(s32, s32);
 
 static inline s32 func_sel(char *a0) {
     if (*(u8 *)(D_089CC438 + 0x480) != 0) {

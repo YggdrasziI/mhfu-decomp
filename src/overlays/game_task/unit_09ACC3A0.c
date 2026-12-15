@@ -50,7 +50,7 @@ extern s32 D_09BC7F50_game_task;
 extern void func_09ACC7B8_game_task(Obj *);
 extern void func_09ACC640_game_task(Obj *);
 extern void func_09ACC930_game_task(Obj *);
-extern void func_09AC92B0_game_task(Obj *, s32, s32);
+extern s32 func_09AC92B0_game_task(Obj *, u8, s16);
 
 void func_09ACC3A0_game_task(Obj *o) {
     if (o->b522 & 8) {

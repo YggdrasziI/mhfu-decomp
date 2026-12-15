@@ -12,7 +12,7 @@ typedef unsigned int u32;
 typedef float f32;
 
 extern void func_09A75930_game_task(char *, s32, s32, s32);
-extern void func_09A77750_game_task(char *, s32);
+extern void func_09A77750_game_task(char *, u8);
 extern void func_09A908D8_game_task(char *);
 extern void func_09C97120(char *ent, s32 a, s32 b, f32 x, f32 y, s32 c);
 

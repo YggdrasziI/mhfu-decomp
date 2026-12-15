@@ -22,7 +22,7 @@ typedef struct {
 } Entry;
 
 extern void memset(void *, s32, s32);
-extern void func_08893C6C(u8 *, char *, s32, char *, va_list, s32);
+extern s32 func_08893C6C(u8 *, char *, s32, char *, va_list, u8);
 extern void func_08894754(u8 *, char *, s32);
 
 void func_0889134C(u8 *arg0, char *arg1, ...) {

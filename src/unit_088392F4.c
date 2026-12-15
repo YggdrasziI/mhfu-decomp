@@ -25,7 +25,7 @@ extern char *func_09ADC408(s32, s32);
 extern void func_08814674(char *, float *, float *);
 extern char *func_09A7B790(s32, u16);
 extern s32 func_08890E48(char *, char *);
-extern void func_0889198C(char *, s32, s32, s32, s32, char *, s32, s32);
+extern void func_0889198C(char *, s16, s16, s32, s32, char *, s16, s16);
 
 static inline void mtx_identity(float *dst) {
     asm {

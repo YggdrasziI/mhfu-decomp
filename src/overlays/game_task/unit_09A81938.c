@@ -11,7 +11,7 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern void func_09A75930_game_task(char *, s32, s32, s32);
-extern void func_09A77750_game_task(char *, s32);
+extern void func_09A77750_game_task(char *, u8);
 
 void func_09A81938_game_task(char *arg0)
 {

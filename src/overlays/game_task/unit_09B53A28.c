@@ -6,12 +6,12 @@
 typedef unsigned char u8;
 typedef int s32;
 
-extern void func_09B52EF8_game_task(char *, s32);
+extern void func_09B52EF8_game_task(char *, u8);
 extern void func_09B53120_game_task(char *, s32);
 extern void func_09B532A0_game_task(char *);
-extern void func_09B533A8_game_task(char *, s32);
-extern void func_09B53518_game_task(char *, s32);
-extern void func_09B53670_game_task(char *, s32);
+extern void func_09B533A8_game_task(char *, u8);
+extern void func_09B53518_game_task(char *, u8);
+extern void func_09B53670_game_task(char *, signed char);
 extern void func_09B538F0_game_task(char *);
 
 void func_09B53A28_game_task(char *a0) {

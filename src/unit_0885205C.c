@@ -5,7 +5,7 @@
 
 typedef unsigned char u8;
 
-extern u8 func_08851A68(void *p, int a);
+extern int func_08851A68(void *p, int a);
 extern u8 *D_089B65DC[];
 
 u8 func_0885205C(char *p) {

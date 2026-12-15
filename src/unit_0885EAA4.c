@@ -29,7 +29,7 @@ typedef struct {
 
 extern UnkRec40 *D_08978474[];
 
-extern s32 func_0885EF20(s32 arg0, Item *arg1);
+extern u8 func_0885EF20(s32 arg0, Item *arg1);
 
 s32 func_0885EAA4(s32 arg0, Item *arg1) {
     UnkRec40 *rec;

@@ -27,7 +27,7 @@ struct List {
 extern "C" {
 
 extern void func_08859C40(void *, Node *);
-extern int func_08859AE4(char *, char *, s32);
+extern void func_08859AE4(char *, char *, s32);
 extern void memset(void *, s32, s32);
 extern void func_09C56DA8_game_sub(char *);
 

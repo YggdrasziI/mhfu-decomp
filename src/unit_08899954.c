@@ -29,7 +29,7 @@ extern char func_0889C2F0;
 extern char func_0889C48C;
 extern char func_0889C4D0;
 extern int func_088B0B14(char *);
-extern int func_088B0C3C(s32, char *, char *);
+extern void func_088B0C3C(unsigned short, char *, char *);
 extern int func_088B0D58(char *, char *);
 
 void func_08899954(char *arg0, char *arg1, char *arg2, s32 arg3) {

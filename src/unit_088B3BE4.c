@@ -16,9 +16,9 @@ extern int memset(void *, s32, s32);
 extern s32 func_088AFB48(Unk64 *);
 extern void func_088B4670(void);
 extern void func_088B4CA4(char *);
-extern int func_088B6A08(s32, s32, s32);
+extern void func_088B6A08(unsigned short, s32, s32);
 extern s32 func_088B6F64(s32, void *, s32, s32);
-extern int func_088B7A50(s32);
+extern void func_088B7A50(s32);
 
 extern s32 D_09A2886C;
 extern u8 D_09A28876;

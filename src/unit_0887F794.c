@@ -9,7 +9,7 @@ typedef int s32;
 
 extern char *D_08A62D84;
 extern void func_0887FBF8(char *);
-extern int func_08880378(char *);
+extern void func_08880378(char *);
 
 char *func_0887F794(char *arg0) {
     D_08A62D84 = arg0;

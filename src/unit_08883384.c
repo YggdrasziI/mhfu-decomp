@@ -30,7 +30,7 @@ extern s32 func_08813F04(s32);
 extern s32 func_08813E90(s32);
 extern s32 func_08813E20(s32);
 extern s32 func_0887FBBC(s32);
-extern char *func_088DCEBC(s32, u8);
+extern char *func_088DCEBC(s32, s32);
 extern s32 func_08865C88(char *, s32);
 
 static inline void vec_normalize(Vec *src, Vec *dst) {

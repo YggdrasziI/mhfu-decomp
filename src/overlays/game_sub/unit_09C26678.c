@@ -18,8 +18,8 @@ extern char *D_089CC438;
 
 extern void memset(void *, s32, s32);
 extern int memcpy(char *, char *, s32);
-extern s16 func_08857E74(char *, char *, s32);
-extern s16 func_08858010(char *, char *, s32);
+extern s32 func_08857E74(char *, char *, u8);
+extern s32 func_08858010(char *, char *, s32);
 
 void func_09C26678_game_sub(char *arg0)
 {

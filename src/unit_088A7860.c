@@ -10,7 +10,7 @@
 extern int memcpy(void *, void *, s32);
 extern int func_0880C1A8(void *, void *, s32);
 extern s32 func_088AD0D4(s32);
-extern s32 func_088AAFA4(s32, char *, s32, Packet *, s32);
+extern s32 func_088AAFA4(s32, char *, u16, Packet *, s16);
 extern s32 func_088A8048(Session *, char *, s32, s32);
 extern char D_09A0FDC8;
 extern char D_09A11F76[];

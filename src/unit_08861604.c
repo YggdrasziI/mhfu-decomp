@@ -8,7 +8,7 @@ typedef short s16;
 extern char D_089BAB18;
 extern char D_089BAB28;
 extern char D_089BAB34;
-extern int func_088626DC(char *);
+extern void func_088626DC(char *);
 
 char *func_08861604(char *arg0, s16 arg1) {
     if (arg0 != 0) {

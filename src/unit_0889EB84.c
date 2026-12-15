@@ -19,7 +19,7 @@ extern s32 func_088A464C(void);
 extern s32 func_088A59FC(void);
 extern s32 func_088A4A30(void);
 extern s32 func_088A658C(s32);
-extern void func_088A5FC0(void);
+extern s32 func_088A5FC0(void);
 extern T44 D_09A0B56C;
 
 s32 func_0889EB84(s32 arg0) {

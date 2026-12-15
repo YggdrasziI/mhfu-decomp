@@ -52,7 +52,7 @@ typedef struct Obj {
 
 extern "C" {
 extern s32 D_08A631A0;
-extern s32 func_088900C4(s32, s32);
+extern u16 func_088900C4(s32, s32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {

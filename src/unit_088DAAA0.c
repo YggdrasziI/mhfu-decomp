@@ -26,7 +26,7 @@ extern u8 D_08959FD5[];
 extern s16 *D_0897923C[];
 
 extern s32 func_088D6A1C(char *, u8);
-extern s32 func_0885CCE8(char *, char *);
+extern u8 func_0885CCE8(char *, char *);
 
 void func_088DAAA0(char *arg0) {
     *(s16 *)(arg0 + 0x60C) = D_08959FD5[*(u16 *)(arg0 + 0x4EA) * 0x18] * 50 + 0x96;

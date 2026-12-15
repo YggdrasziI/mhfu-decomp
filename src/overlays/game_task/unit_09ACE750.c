@@ -38,7 +38,7 @@ typedef struct Owner {
 } Owner;
 
 extern s32 D_09A4F060;
-extern s32 func_088C7774(s32, u16);
+extern s32 func_088C7774(s32, s32);
 
 void func_09ACE750_game_task(char *p, u8 b) {
     s32 i;

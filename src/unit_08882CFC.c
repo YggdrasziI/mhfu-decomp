@@ -5,7 +5,7 @@
 
 typedef int s32;
 
-s32 func_0888670C(s32, s32);
+unsigned short func_0888670C(s32, s32);
 extern s32 D_08A62D94;
 
 s32 func_08882CFC(s32 arg0, s32 arg1) {

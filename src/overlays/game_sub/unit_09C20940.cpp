@@ -62,12 +62,12 @@ extern s32 D_08A62D8C;
 extern u8 D_09CF9430_game_sub[];
 extern u16 D_09B05300[];
 extern u16 D_09B05480[];
-extern u16 func_0884FB6C(char *p);
+extern s32 func_0884FB6C(char *p);
 extern s32 func_0881C2E4(char *, u8 *, u16, u8);
-extern s32 func_0881C398(char *, u8 *, u16, s32);
+extern s32 func_0881C398(char *, u8 *, u16, u8);
 extern void func_09A7BA50(s32, s32);
 extern char *func_08857C38(char *);
-extern void func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern char *func_09A7B790(s32, u16);
 extern int func_0880ED70(char *, char *);
 

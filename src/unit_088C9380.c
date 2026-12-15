@@ -13,7 +13,7 @@ typedef union Bits {
 } Bits;
 
 extern u32 *D_089CC000;
-extern s32 func_0886171C(s32, s32, char *, s32);
+extern void func_0886171C(s32, s32, char *, s32);
 
 void func_088C9380(char *arg0, s32 arg1, u16 *arg2, s32 arg3) {
     u16 v;

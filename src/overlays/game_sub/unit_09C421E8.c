@@ -40,7 +40,7 @@ extern s32 func_09B67628(char *, s32);
 extern s32 func_09C37950_game_sub(char *pos, Rec *d, Hit *out);
 extern s32 func_09C37AC0_game_sub(char *a, char *b, Rec *d, Hit *out);
 extern void func_09C386A0_game_sub(char *p, Rec **prec);
-extern s32 func_09C37798_game_sub(char *e, Rec *rec, Hit *hit);
+extern void func_09C37798_game_sub(char *e, Rec *rec, Hit *hit);
 extern void func_09C344D8_game_sub(Vec *src, void *dst);
 extern s32 func_09C34778_game_sub(void *a, void *b, Vec *out);
 extern s32 func_09C36138_game_sub(void *cap, Vec *p, Vec *out, f32 r);

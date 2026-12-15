@@ -26,7 +26,7 @@ extern void func_08885F50(char *);
 extern void func_09A632B0_game_task(s32);
 extern void func_088DB338(s32);
 extern void func_088DB39C(s32);
-extern int func_08812BD0(char *);
+extern void func_08812BD0(char *);
 extern void func_088607F8(char *);
 extern void func_09C2D2E0(char *);
 extern void func_09B62C90_game_task(s32);

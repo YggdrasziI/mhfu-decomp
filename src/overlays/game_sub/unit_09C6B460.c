@@ -66,7 +66,7 @@ extern Obj *func_09C2E478_game_sub(char *);
 extern void func_09C56ED8_game_sub(Obj *);
 extern char *func_09C343B0_game_sub(char *, u16);
 extern char *func_08865F68(char *, s32);
-extern void func_08865F24(char *, Vec *, s32);
+extern void func_08865F24(char *, Vec *, s16);
 extern void func_09C6EDF0_game_sub(Obj *, Vec *, char *, Vec *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {

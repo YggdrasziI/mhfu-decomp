@@ -5,10 +5,10 @@
 
 typedef int s32;
 
-extern int func_0889EA9C(s32);
-extern int func_0889EAA4(s32);
-extern int func_0889EAB4(s32);
-extern int func_0889EABC(s32);
+extern void func_0889EA9C(s32);
+extern void func_0889EAA4(s32);
+extern void func_0889EAB4(s32);
+extern void func_0889EABC(s32);
 
 void func_08880294(s32 arg0, s32 arg1, s32 arg2) {
     if (arg2 != 0) {

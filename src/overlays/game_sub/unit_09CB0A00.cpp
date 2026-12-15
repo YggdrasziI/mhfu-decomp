@@ -83,7 +83,7 @@ extern "C" {
 extern char *D_09D19760_game_sub;
 extern char *D_089CC438;
 
-extern void func_08865F24(char *, Vec *, s32);
+extern void func_08865F24(char *, Vec *, s16);
 extern char *func_08865F68(char *, s32);
 extern f32 func_088526B4(char *);
 extern f32 func_088526F8(char *);

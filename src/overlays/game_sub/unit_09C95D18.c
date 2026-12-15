@@ -101,7 +101,7 @@ extern u8 D_09CF2540_game_sub[];
 extern Node *func_09C33980_game_sub(char *, s32);
 extern u16 func_088900C4(char *, s32);
 extern s32 func_08865CB8(Ent *, s32, s32);
-extern s32 func_088D6A1C(Ent *, s32);
+extern s32 func_088D6A1C(Ent *, u8);
 extern void func_09C670A8_game_sub(Vec *, s32, s32, f32, Vec *);
 
 static inline void mtx_identity(Mtx *dst) {

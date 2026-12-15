@@ -58,7 +58,7 @@ struct VObj {
 };
 
 extern "C" {
-void func_09AC92B0_game_task(VObj *o, s32 a, s32 b);
+s32 func_09AC92B0_game_task(VObj *o, u8 a, short b);
 s32 func_0886A58C(char *arg0, char *arg1);
 extern char *D_08A62C7C;
 }

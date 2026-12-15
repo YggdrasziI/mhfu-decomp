@@ -46,7 +46,7 @@ typedef struct {
 
 extern "C" {
 extern void func_0890C224(void);
-extern u8 func_0890D4C4(State *);
+extern s32 func_0890D4C4(State *);
 extern char *func_0890C490(char *, s32 *);
 
 static inline u8 get_action(State *s) {

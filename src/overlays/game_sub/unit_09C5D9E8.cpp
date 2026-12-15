@@ -185,7 +185,7 @@ extern s32 func_08866284(Owner *);
 extern void func_08885494(s32, s32, s32, s32, s32);
 extern void func_09ACB3E0(Owner *, s32, s8, s32, s32, Vec *, s32);
 extern f32 func_09C3FB70_game_sub(void *arg0, Vec *pos, Vec *ref);
-extern void func_09C5B9C8_game_sub(Vec *, s32, u8, f32);
+extern void func_09C5B9C8_game_sub(Vec *, s32, s32, f32);
 extern void func_09C6F4B8_game_sub(Vec *, s32, f32);
 void func_09C5F120_game_sub(Obj *, Vec *, Vec *, s32);
 void func_09C5F1A8_game_sub(Obj *, Ent *);

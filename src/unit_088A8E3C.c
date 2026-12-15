@@ -17,8 +17,8 @@
 extern Store D_09A1D59C[];
 extern Store D_09A1D578;
 
-extern void func_088A7BDC(Session *);
-extern void func_088A7F6C(Session *);
+extern s32 func_088A7BDC(Session *);
+extern s32 func_088A7F6C(Session *);
 extern int memcpy(void *, void *, s32);
 extern int func_0880C1A8(void *, void *, s32);
 extern s32 func_088AAC80(s32, char *, s16);

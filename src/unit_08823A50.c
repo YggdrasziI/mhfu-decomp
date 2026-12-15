@@ -9,11 +9,11 @@ typedef int s32;
 
 extern s32 D_089CC438;
 extern s32 D_08A631A8;
-extern int func_08823B58(char *);
-extern int func_08825DA8(char *);
+extern void func_08823B58(char *);
+extern void func_08825DA8(char *);
 extern s32 func_088567B4(s32);
-extern int func_0885A1B8(char *);
-extern int func_08890E08(s32, s32);
+extern void func_0885A1B8(char *);
+extern void func_08890E08(s32, s8);
 
 void func_08823A50(char *arg0) {
     s32 var_s1;

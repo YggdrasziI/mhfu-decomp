@@ -57,7 +57,7 @@ typedef struct {
 
 extern List *D_08A62C40;
 
-extern void func_088596C8(List *, s32 *, s32, s32);
+extern s32 func_088596C8(List *, s32 *, s32, s32);
 
 static inline void submit4(List *list, Packet4 *pkt, s32 t, s32 layer) {
     s32 i;

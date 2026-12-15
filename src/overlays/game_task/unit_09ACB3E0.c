@@ -8,7 +8,7 @@ typedef short s16;
 typedef unsigned char u8;
 
 extern s32 func_08865BAC(void *);
-extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 D_08A62D8C;
 
 s32 func_09ACB3E0_game_task(char *p, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {

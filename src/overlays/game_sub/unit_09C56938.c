@@ -24,7 +24,7 @@ extern char *D_08A631A0;
 extern s32 func_08865BAC(void *);
 extern s32 func_08866284(void *);
 extern u16 func_088900C4(char *, s32);
-extern s32 func_08883DE4(char *, s32, s32, s32, s32, s32, char *, s32, s32, s32, s32);
+extern s32 func_08883DE4(char *, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
 
 static inline s32 play(char *p, s32 v) {
     return func_08883DE4(D_08A62D8C, 1, v, 0, func_08866284(p), 0, p + 0x200,

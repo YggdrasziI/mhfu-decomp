@@ -34,7 +34,7 @@ extern char *D_08A631A0;
 extern u16 D_0899CA40[];
 extern char D_089CC440[];
 
-extern s32 func_088900C4(char *, s32);
+extern u16 func_088900C4(char *, s32);
 
 s32 func_0885115C(char *arg0) {
     return D_089CC434->vfunc_34(D_0899CA40[*(s32 *)(D_08A631A0 + 0xF7A574)], D_089CC440, -1, 0, 0, 1);

@@ -149,7 +149,7 @@ extern char D_089AF95C[];
 
 extern void func_0884CDE4(s32, char *);
 extern void func_08860648(Bone *);
-extern s32 func_08862748(char *, s32);
+extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);
 extern void func_0886477C(Part *, Mdl *, char *, s32);
 extern void func_088CF2C8(char *arg0, u8 arg1, u8 arg2);
@@ -162,7 +162,7 @@ extern void func_088D1398(char *arg0, char *arg1, float *arg2);
 extern void func_088D153C(char *arg0, char *arg1, float *arg2, float *arg3);
 extern float func_09A96EC0_game_task(char *, char *);
 extern void func_09A96FB8_game_task(char *, char *, float *);
-extern s32 func_09A92128_game_task(char *, s32);
+extern s16 func_09A92128_game_task(char *, s32);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {

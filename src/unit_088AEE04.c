@@ -16,7 +16,7 @@ typedef struct {
 
 extern s32 func_088AFE78(void);
 extern void memset(void *, s32, s32);
-extern void func_088B01BC(s32, s32);
+extern void func_088B01BC(unsigned char, s32);
 extern void func_088AEEB8(s32, s32);
 extern void func_088AFFBC(s32, s32);
 extern void func_088AFFD0(s32);

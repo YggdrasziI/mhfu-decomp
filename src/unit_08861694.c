@@ -6,8 +6,8 @@
 typedef unsigned short u16;
 typedef int s32;
 
-extern s32 func_0886171C(s32, s32, s32, s32);
-extern s32 func_08862354(s32, s32);
+extern void func_0886171C(s32, s32, s32, s32);
+extern void func_08862354(s32, s32);
 
 void func_08861694(char **arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_s0;

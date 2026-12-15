@@ -64,7 +64,7 @@ extern "C" {
 extern char *D_09D19760_game_sub;
 Obj *func_09C2FE20_game_sub(char *);
 void func_09CAFDD8_game_sub(Obj *, s32, s32, s32, s32, s32);
-s32 func_09CAFDF0_game_sub(Obj *);
+u8 func_09CAFDF0_game_sub(Obj *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {

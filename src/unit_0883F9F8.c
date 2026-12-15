@@ -10,16 +10,16 @@ typedef int s32;
 extern char *D_089CC438;
 extern s32 D_08A631A8;
 extern void func_08825DA8(void *);
-extern int func_0883FDF4(char *);
-extern int func_08840338(char *);
-extern int func_088405E4(char *);
-extern int func_08841100(char *);
-extern int func_08841520(char *);
+extern void func_0883FDF4(char *);
+extern void func_08840338(char *);
+extern void func_088405E4(char *);
+extern void func_08841100(char *);
+extern void func_08841520(char *);
 extern int func_08841908(char *);
-extern int func_08842628(char *);
-extern int func_088428EC(char *);
+extern void func_08842628(char *);
+extern void func_088428EC(char *);
 extern s32 func_088567B4(void *);
-extern int func_08890E08(s32, s32);
+extern void func_08890E08(s32, s8);
 
 void func_0883F9F8(char *arg0) {
     u8 temp_a0;

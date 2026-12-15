@@ -11,7 +11,7 @@ extern u16 D_089AC564[];
 extern void *D_08A62D84;
 extern u8 D_089AA224[][4];
 extern u8 D_089AA250[];
-extern void func_08880350(void *p, u16 v, int a, int b, int c, int d, int e);
+extern void func_08880350(void *p, int v, int a, int b, int c, int d, int e);
 
 void func_0888076C(void *unused, int i, int a, int b, int c, int d, int e) {
     func_08880350(D_08A62D84, D_089AC564[i], a, b, c, d, e);

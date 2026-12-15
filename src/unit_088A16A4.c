@@ -10,7 +10,7 @@ extern s32 D_09A0B564;
 extern s32 D_09A0B568;
 extern int sceKernelCpuResumeIntr(s32);
 extern s32 sceKernelCpuSuspendIntr(void);
-extern u8 func_088A0820(s32, s32);
+extern s32 func_088A0820(s32, s32);
 
 s32 func_088A16A4(void *arg0, s32 arg1) {
     s32 temp_a0;

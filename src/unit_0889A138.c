@@ -21,7 +21,7 @@ typedef struct {
     F2 b;
 } Arg;
 
-extern void func_0889CF34(char *, s32);
+extern void func_0889CF34(char *, u8);
 extern void func_0889D6EC(char *);
 
 void func_0889A138(Arg *arg) {

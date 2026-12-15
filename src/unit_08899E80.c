@@ -32,7 +32,7 @@ typedef struct {
     Entry e[1];
 } Obj;
 
-extern void func_088B3DE4(Entry *, void *, Obj *);
+extern s32 func_088B3DE4(Entry *, void *, Obj *);
 extern void func_0889A828(void *);
 
 Six *func_08899E80(Obj *arg0, u8 arg1) {

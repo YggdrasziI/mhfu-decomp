@@ -10,7 +10,7 @@
 typedef unsigned char u8;
 typedef int s32;
 
-extern void func_08865F24(char *, char *, s32);
+extern void func_08865F24(char *, char *, short);
 
 void func_09CA67C8_game_sub(char *p, char *v)
 {

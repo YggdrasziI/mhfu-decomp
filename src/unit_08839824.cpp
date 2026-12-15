@@ -33,13 +33,13 @@ extern u16 D_09B05C90[];
 extern u16 D_09B05C98[];
 
 extern int func_0880E8F0(char *, char *, ...);
-extern void func_0882FA24(Box *, char *, s32, s32, s32);
+extern void func_0882FA24(Box *, char *, s32, s16, s16);
 extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
 extern char *func_09A7B790(s32, u16);
 extern void func_08890E38(char *, s8);
 extern s32 func_08890E48(char *, char *);
 extern void func_08891474(char *, s16, s16, char *, ...);
-extern void func_0882E6F0(char *, u16, u16, s32, s32);
+extern void func_0882E6F0(char *, u16, u16, u16, u8);
 
 void func_08839824(char *arg0) {
     Box box;

@@ -8,7 +8,7 @@ typedef unsigned char u8;
 
 extern char *D_089CC438;
 extern s32 D_09A4F0C4;
-extern char *func_088DCEBC(s32, u8);
+extern char *func_088DCEBC(s32, s32);
 extern void memcpy(void *, void *, s32);
 
 void func_088741D4(char *arg0) {

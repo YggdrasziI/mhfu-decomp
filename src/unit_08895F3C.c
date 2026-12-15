@@ -11,10 +11,10 @@ extern char *D_089CC438;
 extern s32 D_08A62D8C;
 extern s32 D_08A631A0;
 extern s32 func_088567B4(void *);
-extern s32 func_088567C8(s32);
-extern int func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern s32 func_088900C4(s32, s32);
-extern s32 func_08896CF8(s32, s32, s32);
+extern void func_088567C8(s32);
+extern int func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern unsigned short func_088900C4(s32, s32);
+extern u8 func_08896CF8(s32, u8, u8);
 
 void func_08895F3C(char *arg0) {
     if (((func_088567B4(D_089CC438) & 0xFF) != 1) && (*(u8 *)(arg0 + 0x1115) != 0)) {

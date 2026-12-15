@@ -43,15 +43,15 @@ extern char *func_088AFE84(void);
 extern void memset(void *, s32, s32);
 extern void func_088AEF64(char *);
 extern char *func_088B03CC(u16 *, char *);
-extern void func_088B03BC(u8 *, char *);
+extern void * func_088B03BC(u8 *, char *);
 extern void func_088AEF98(Info14 *);
-extern s32 func_088B7C7C(s32, Addr8 *, Info14 *);
+extern s32 func_088B7C7C(u16, Addr8 *, Info14 *);
 extern s32 func_088B6768(Addr8 *);
 extern u16 func_088B33BC(Addr8 *, u8);
-extern void func_088B3328(Addr8 *, u8);
+extern s32 func_088B3328(Addr8 *, u8);
 extern u8 func_088B32B8(void);
 extern void func_088B21D0(Id *, u8);
-extern s32 func_088B6A80(s32);
+extern void func_088B6A80(s32);
 extern void func_088B1F2C(Id *, Addr8 *, u16);
 
 void func_088B1DB0(void) {

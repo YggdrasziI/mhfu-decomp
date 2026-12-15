@@ -72,7 +72,7 @@ extern void func_09AC5228_game_task(VObj *, s32, s32, s32);
 extern void func_09AE93E8_game_task(VObj *);
 extern void func_09AE8CA0_game_task(VObj *, u8);
 extern void func_09AD10A0_game_task(VObj *, char *);
-extern void func_09AD9B50_game_task(VObj *, s32, s32);
+extern s32 func_09AD9B50_game_task(VObj *, u16, u8);
 extern void func_09ACF980_game_task(VObj *, char *, f32, f32);
 extern void func_09AC8CF8_game_task(VObj *, char *);
 extern void func_09AF1808_game_task(VObj *, f32);

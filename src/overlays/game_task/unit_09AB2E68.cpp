@@ -42,10 +42,10 @@ extern char *D_09A4F0D0;
 extern char *D_09D19760;
 extern Heap *D_08A62C5C;
 
-extern s32 func_088DE060(char *, u8);
+extern signed char func_088DE060(char *, s32);
 extern void func_09C33EE0(char *, u8);
 extern void func_088688C8(Heap *, Obj *);
-extern int func_08859C40(void *, Obj *);
+extern void func_08859C40(void *, Obj *);
 
 static inline void unlink(Obj *obj, Heap *g) {
     Obj *next = NEXT(obj);

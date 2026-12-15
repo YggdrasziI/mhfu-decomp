@@ -194,7 +194,7 @@ extern char D_09CEF188_game_sub[];
 
 extern void func_08852114(char *arg0, char *k, Vec *out, f32 t);
 extern void func_08865F24(Owner *, Vec *, s16);
-extern Mtx *func_08865F68(Owner *, s16);
+extern Mtx *func_08865F68(Owner *, s32);
 extern s32 func_09C1C108_game_sub(char *);
 
 void func_09C89EE8_game_sub(Obj *o) {

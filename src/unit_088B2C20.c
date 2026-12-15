@@ -49,7 +49,7 @@ extern s32 func_088B04EC(Rec *);
 extern Rec *func_088B34AC(Rec *);
 extern void func_088B2300(Id *, Rec *, u16);
 extern void func_088B25B4(Id *, Rec *, u16);
-extern void func_088B3594(Rec *);
+extern s32 func_088B3594(Rec *);
 
 void func_088B2C20(u8 *arg0) {
     Id a;

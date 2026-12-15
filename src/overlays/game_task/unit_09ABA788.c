@@ -26,7 +26,7 @@ typedef struct Obj {
 
 extern Tbl D_09BB8AF8_game_task[];
 
-extern void func_09AC92B0_game_task(Obj *, s32, s32);
+extern s32 func_09AC92B0_game_task(Obj *, u8, s16);
 
 u8 *func_09ABA788_game_task(Obj *o, u8 *cmd) {
     if (*cmd == 0) {

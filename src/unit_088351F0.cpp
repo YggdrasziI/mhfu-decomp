@@ -21,7 +21,7 @@ extern void func_08835F7C(char *, s32);
 extern void func_088375C8(char *, s32);
 extern void func_088378A8(char *, s32);
 extern void func_0883D0EC(char *);
-extern int func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern int func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 
 void func_088351F0(char *arg0) {
     s32 *st = D_09B22D70;

@@ -50,7 +50,7 @@ extern void func_08865E40(char *);
 extern void func_08865E78(char *);
 extern void func_08865E94(char *);
 extern void func_09AC5228_game_task(char *, s32, s32, s32);
-extern void func_09AD9B50_game_task(char *, s32, s32);
+extern s32 func_09AD9B50_game_task(char *, u16, u8);
 extern void func_09B0FF38_game_task(char *);
 
 void func_09B11020_game_task(char *o)

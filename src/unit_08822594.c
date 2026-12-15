@@ -15,7 +15,7 @@ extern u8 D_08930A34[];
 
 extern char *func_0885151C(char *, u16);
 extern char *func_08851528(char *, u16);
-extern int func_088915B0(char *, s16, s16, s8, char *, ...);
+extern void func_088915B0(char *, s16, s16, s8, char *, ...);
 
 void func_08822594(s32 arg0, char *arg1, s32 x, s32 y, s32 mask) {
     s32 i;

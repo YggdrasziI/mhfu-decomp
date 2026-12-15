@@ -30,10 +30,10 @@ extern u8 D_09A2974D[];
 
 extern s32 func_088B04B4(void *);
 extern s32 func_088B0514(void *, void *);
-extern s32 func_088B652C(void);
+extern u8 func_088B652C(void);
 extern void func_088B403C(void);
 extern s32 func_088B6F64(s32, void (*)(void), s32, s32);
-extern void func_088B6A08(s32, s32, s32);
+extern void func_088B6A08(u16, s32, s32);
 
 u8 func_088B32B8(void) {
     s32 i;

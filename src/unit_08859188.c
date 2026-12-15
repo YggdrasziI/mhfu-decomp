@@ -10,7 +10,7 @@ extern u8 D_08A62C44;
 extern s32 D_08A62C48;
 extern s32 D_08A62C4C;
 extern s32 D_08A631A0;
-extern s32 func_088905EC(s32);
+extern void func_088905EC(s32);
 extern int sceKernelWakeupThread(s32);
 
 void func_08859188(void) {

@@ -14,8 +14,8 @@ extern F2 D_089B5368;
 extern f32 D_089B5370;
 extern s32 __ptmf_test(f32 *);
 extern int memset(void *, s32, s32);
-extern s32 func_088626E4(s32);
-extern s32 func_088CB364(s32);
+extern void func_088626E4(s32);
+extern void func_088CB364(s32);
 
 void func_088CA2E0(s32 arg0) {
     F3 sp14;

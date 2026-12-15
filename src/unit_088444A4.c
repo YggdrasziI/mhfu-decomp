@@ -12,7 +12,7 @@ typedef int s32;
 
 extern u8 func_088D6AC8(char *, s32);
 extern char *func_088DCEBC(s32, s32);
-extern s32 func_088DA150(char *, s32);
+extern s32 func_088DA150(char *, short);
 extern s32 D_09A4F0C4;
 
 void func_088444A4(char *arg0, char *arg1) {

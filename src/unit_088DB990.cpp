@@ -64,7 +64,7 @@ extern "C" {
 extern char *D_089CC438;
 extern Heap *D_08A62C5C;
 
-extern int func_08859C40(void *, Obj *);
+extern void func_08859C40(void *, Obj *);
 extern void func_08868498(Heap *, Obj *);
 extern void func_08868680(Heap *, Obj *);
 extern void func_088DB49C(Group *, Obj *);

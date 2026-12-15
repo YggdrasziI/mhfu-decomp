@@ -14,7 +14,7 @@ extern "C" {
 
 extern char *D_089CC438;
 extern s32 func_0884FA5C(s32, s32);
-extern s32 func_088567C8(s32);
+extern void func_088567C8(s32);
 
 s32 func_0889615C(char *arg0) {
     if ((bool) (*(s32 *)(D_089CC438 + 0x6AF14) & 0x100) == 0) {

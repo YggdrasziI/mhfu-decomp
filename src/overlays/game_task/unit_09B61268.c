@@ -153,13 +153,13 @@ extern s32 D_09A4F0C4;
 extern s32 D_08A62D8C;
 extern s8 D_089AA212;
 extern char *func_088DCEBC(s32, s32);
-extern void func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_0884FA5C(char *, s32);
 extern void func_09AC5228_game_task(char *, s32, s32, s32);
 extern void func_09AC8630_game_task(char *, s32, s32);
-extern void func_09B61758_game_task(char *, s32, s32);
+extern void func_09B61758_game_task(char *, u16, u16);
 extern void func_09B61A18_game_task(char *, s32);
-extern void func_09B61C20_game_task(char *);
+extern s32 func_09B61C20_game_task(char *);
 
 #define FLAG_BC(o) ((s32)((*(u16 *)((o) + 0xBC) & 1) != 0))
 

@@ -9,7 +9,7 @@ typedef short s16;
 typedef int s32;
 
 extern int memset(char *, s32, s32);
-extern void func_08860848(char *, char *, s16, s32);
+extern void func_08860848(char *, char *, s16, unsigned short);
 
 void func_08860A04(char *arg0, s16 arg1) {
     s32 i;

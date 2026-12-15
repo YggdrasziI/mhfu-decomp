@@ -6,7 +6,7 @@
 /* func_09ABD678_game_task (game_task.ovl, ULES01213) */
 typedef unsigned char u8;
 
-void func_09ABD690_game_task(char *self, u8 c);
+int func_09ABD690_game_task(char *self, u8 c);
 
 void func_09ABD678_game_task(char *self, u8 *p) {
     *(u8 *)(self + 0x537) = *p;

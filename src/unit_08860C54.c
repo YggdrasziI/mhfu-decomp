@@ -6,7 +6,7 @@
 typedef short s16;
 typedef int s32;
 
-extern void func_08860848(char *, char *, s16, s32);
+extern void func_08860848(char *, char *, s16, unsigned short);
 
 void func_08860C54(char *arg0) {
     s32 i;

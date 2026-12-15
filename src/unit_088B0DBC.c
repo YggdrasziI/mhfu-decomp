@@ -5,8 +5,8 @@
 
 typedef int s32;
 
-extern s32 func_088B14C0(s32);
-extern int func_088B6A08(s32, s32, s32);
+extern void func_088B14C0(s32);
+extern void func_088B6A08(unsigned short, s32, s32);
 
 s32 func_088B0DBC(s32 arg0, s32 arg1) {
     char sp1C[0x14];

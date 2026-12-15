@@ -30,7 +30,7 @@ typedef struct Obj {
     u8 flag523; /* 0x523 */
 } Obj;
 
-void func_09AD8778_game_task(Obj *o, s32 a);
+void func_09AD8778_game_task(Obj *o, u8 a);
 void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
 void func_09ACC728_game_task(Obj *o);
 void func_09ACC7B8_game_task(Obj *o);

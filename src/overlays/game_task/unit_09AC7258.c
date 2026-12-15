@@ -12,7 +12,7 @@ typedef float f32;
 
 extern s32 D_09A4F060;
 
-extern u16 func_088C77D8(s32, u8);
+extern u16 func_088C77D8(s32, s32);
 extern void func_09AC89F0_game_task(char *self, s32 a, s32 b, s32 c);
 
 void func_09AC7258_game_task(char *self) {

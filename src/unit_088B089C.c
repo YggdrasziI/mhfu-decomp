@@ -19,7 +19,7 @@ extern Bytes12 D_09A28944;
 
 extern void func_088AE0D4(void);
 extern s32 func_088B6F64(s32, void (*)(void), s32, s32);
-extern void func_088B6A08(s32, s32, s32);
+extern void func_088B6A08(unsigned short, s32, s32);
 
 s32 func_088B089C(Bytes12 *arg0, s32 arg1, s32 arg2) {
     if (!func_088B6F64(2, func_088AE0D4, arg1, arg2)) {

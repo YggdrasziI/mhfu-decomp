@@ -7,7 +7,7 @@ typedef int s32;
 
 extern s32 D_089CBBE0;
 extern s32 D_09A0B540;
-extern int func_08812144(s32, s32, s32, s32);
+extern unsigned char func_08812144(s32, unsigned char, s32, s32);
 extern s32 func_08812610(s32, s32);
 extern s32 func_08898694(s32, s32, s32);
 

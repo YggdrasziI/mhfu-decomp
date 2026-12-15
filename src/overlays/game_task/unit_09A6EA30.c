@@ -21,7 +21,7 @@ extern char *D_089CBBEC;
 extern char *D_08A631A8;
 extern Mtx *func_08865F68(char *, s32);
 extern void func_08814674(char *, float *, float *);
-extern int func_08890E08(char *, s32);
+extern void func_08890E08(char *, signed char);
 extern void func_08825DA8(char *);
 extern void func_08832940(char *arg0, s16 x, s16 y, u32 c);
 

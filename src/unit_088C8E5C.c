@@ -23,7 +23,7 @@ typedef struct Anim {
 
 extern s32 *D_089CC000;
 extern void func_0886171C(char *, s32, char *, s32);
-extern s32 func_08862354(char *, char *);
+extern void func_08862354(char *, char *);
 
 void func_088C8E5C(char *arg0, char *arg1, Anim *arg2, s32 arg3) {
     f32 su;

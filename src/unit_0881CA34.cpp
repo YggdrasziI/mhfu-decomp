@@ -12,7 +12,7 @@ extern "C" {
 
 extern char *D_089CC438;
 extern s32 func_0881ECDC(s32);
-extern s32 func_08829674(s32);
+extern unsigned char func_08829674(s32);
 
 s32 func_0881CA34(s32 arg0) {
     s8 var_v0;

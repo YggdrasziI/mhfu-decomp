@@ -126,11 +126,11 @@ struct VObj {
 
 extern "C" {
 extern Tbl D_09BB8AF8_game_task[];
-s32 func_09AC9020_game_task(VObj *a0, s32 a1);
+s32 func_09AC9020_game_task(VObj *a0, s16 a1);
 void func_09ACF500_game_task(VObj *p);
 void func_09AC7668_game_task(VObj *p);
 void func_09AC8EE0_game_task(VObj *o, s32 idx, s32 a2, s32 a3);
-void func_09AC92B0_game_task(VObj *o, s32 a, s32 b);
+s32 func_09AC92B0_game_task(VObj *o, u8 a, s16 b);
 }
 
 extern "C" void func_09AF3CB0_game_task(VObj *p) {

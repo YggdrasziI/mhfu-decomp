@@ -82,8 +82,8 @@ extern "C" {
 extern char *D_089CC438;
 extern char *D_09D19760_game_sub;
 
-extern void func_08862DAC(char *, u16, s32);
-extern void func_08865F24(Owner *, Vec *, s32);
+extern void func_08862DAC(char *, u16, u8);
+extern void func_08865F24(Owner *, Vec *, s16);
 extern f32 func_088526F8(char *);
 extern f32 func_088526B4(char *);
 extern char *func_09C336F0_game_sub(char *p, u8 count, u8 val, u8 mode);

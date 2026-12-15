@@ -14,7 +14,7 @@ extern char *D_08A631A8;
 extern char D_0893B78C[];
 extern char D_0893B794[];
 
-extern int func_0889134C(char *, char *, ...);
+extern void func_0889134C(char *, char *, ...);
 
 void func_0884A66C(char *arg0, u16 arg1, u16 arg2) {
     if (!(*(u8 *)(arg0 + 0x5E6) & 1)) {

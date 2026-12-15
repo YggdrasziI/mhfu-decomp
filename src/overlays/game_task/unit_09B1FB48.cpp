@@ -39,7 +39,7 @@ struct Obj {
 };
 
 extern "C" {
-void func_09AD8778_game_task(Obj *o, s32 a);
+void func_09AD8778_game_task(Obj *o, u8 a);
 void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
 void func_09AC7378_game_task(Obj *o, s32 i);
 void func_09AC73B0_game_task(Obj *o, s32 i);

@@ -87,16 +87,16 @@ extern char D_089B239C[];
 extern char D_089B23CC[];
 
 extern void func_0889F07C(void);
-extern void func_0889F288(void);
+extern s32 func_0889F288(void);
 extern char *func_0889F4BC(void);
 extern char *func_0889F4F0(void);
 extern char *func_0889F544(void);
-extern void func_0889F6A0(void);
-extern void func_0889FD08(char *);
+extern s32 func_0889F6A0(void);
+extern s32 func_0889FD08(char *);
 extern int func_0880D9EC(char *, ...);
-extern void func_088A00B0(char *);
-extern void func_088A00D0(void);
-extern void func_088A1500(void *);
+extern s32 func_088A00B0(char *);
+extern s32 func_088A00D0(void);
+extern s32 func_088A1500(void *);
 extern void func_088A4280(char *);
 
 void func_088A0938(Rect *o);

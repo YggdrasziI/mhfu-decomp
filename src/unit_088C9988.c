@@ -39,9 +39,9 @@ typedef struct Pts {
 
 extern char *D_089CBBE4;
 extern s32 func_08816060(char *, char *, f32);
-extern s32 func_08862354(char *, char *);
+extern void func_08862354(char *, char *);
 extern void func_088140C4(char *, Vec *);
-extern s32 func_0886171C(char *, s32, char *, s32);
+extern void func_0886171C(char *, s32, char *, s32);
 
 static inline void dist2(Vec *a, Vec *b, f32 *pr) {
     asm {

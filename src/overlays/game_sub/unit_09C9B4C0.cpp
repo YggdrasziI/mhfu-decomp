@@ -129,7 +129,7 @@ extern char D_09CF3628_game_sub[];
 
 extern void func_08852114(char *arg0, char *k, Vec *out, f32 t);
 extern void func_08852618(char *arg0, char *k, f32 *out, f32 t);
-extern void func_08865F24(char *, Vec *, s32);
+extern void func_08865F24(char *, Vec *, s16);
 
 void func_09C9B4C0_game_sub(Obj *o) {
     f32 a;

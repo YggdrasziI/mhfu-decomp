@@ -11,7 +11,7 @@ extern char D_089BAB98;
 extern char D_089BAC6C;
 extern s32 D_089CBBE0;
 extern s32 D_09A44C5C;
-extern int func_08812264(s32, s32);
+extern void func_08812264(s32, unsigned char);
 extern void func_08897298(s32);
 
 char **func_088B9884(char **arg0, s16 arg1) {

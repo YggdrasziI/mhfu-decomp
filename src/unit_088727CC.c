@@ -22,7 +22,7 @@ extern char *D_089CC438;
 extern char *D_08A631A0;
 extern s16 D_089A818C[][8];
 extern s16 D_089A81DC[][8];
-extern s32 func_0887276C(char *, s32);
+extern u8 func_0887276C(char *, u8);
 
 static inline s32 rank(char *arg0) {
     u16 h = *(u16 *)(D_089CC438 + 0x6AF12);

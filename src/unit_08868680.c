@@ -9,7 +9,7 @@ typedef int s32;
 typedef struct { char b[8]; } E8;
 
 extern int memset(void *, s32, s32);
-extern int func_08859C40(void *, s32);
+extern void func_08859C40(void *, s32);
 extern void func_08868678(s32, void *);
 
 void func_08868680(char *arg0, char *arg1) {

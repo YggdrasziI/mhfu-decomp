@@ -39,11 +39,11 @@ extern s8 D_09BB8AFA_game_task[];
 extern u8 D_09BB8AFB_game_task[];
 
 void func_09AD37F8_game_task(Obj *o, s16 n);
-void func_09ACC070_game_task(Obj *o, s16 v);
-void func_09ACC0F8_game_task(Obj *o, s16 v);
-void func_09ACC180_game_task(Obj *o, s16 v);
-void func_09ACC230_game_task(Obj *o, s16 v);
-void func_09ACC2B8_game_task(Obj *o, s16 v);
+void func_09ACC070_game_task(Obj *o, s32 v);
+void func_09ACC0F8_game_task(Obj *o, s32 v);
+void func_09ACC180_game_task(Obj *o, s32 v);
+void func_09ACC230_game_task(Obj *o, s32 v);
+void func_09ACC2B8_game_task(Obj *o, s32 v);
 
 void func_09AC8350_game_task(Obj *o, s16 *gain, s16 *loss) {
     u32 i;

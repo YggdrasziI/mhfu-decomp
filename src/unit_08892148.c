@@ -12,7 +12,7 @@ typedef signed char s8;
 extern void func_08890DFC(char *, s16, s16);
 extern void func_08890E38(char *, s8);
 extern void memset(void *, s32, s32);
-extern void func_08893C6C(char *, char *, s32, char *, char *, s32);
+extern s32 func_08893C6C(char *, char *, s32, char *, char *, unsigned char);
 extern void func_088921FC(char *, s32, char *);
 
 void func_08892148(char *arg0, s16 arg1, s16 arg2, s8 arg3, char *arg4, ...) {

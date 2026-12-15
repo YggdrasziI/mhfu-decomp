@@ -13,8 +13,8 @@ extern char *func_0886DD3C(char *, char *);
 extern void func_0886AEEC(char *, char *);
 extern void func_0886BA50(char *, char *);
 extern void func_0886BD84(char *, u16);
-extern s32 func_0886D644(char *, u16);
-extern void func_0886AF2C(char *, u16);
+extern s32 func_0886D644(char *, s16);
+extern s32 func_0886AF2C(char *, s32);
 extern void func_08870A2C(char *, char *, char *);
 
 void func_0886AB7C(char *arg0, char *arg1) {

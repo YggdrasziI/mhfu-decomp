@@ -4,9 +4,9 @@ typedef int s32;
 
 extern s32 D_09A0B560;
 extern s32 func_0889F9A0(s32, s32, s32, char *);
-extern void func_0889F018(void);
-extern void func_0889F764(s32, char *, char *);
-extern void func_0889F8F4(s32, char *, char *);
+extern s32 func_0889F018(void);
+extern s32 func_0889F764(s32, char *, char *);
+extern s32 func_0889F8F4(s32, char *, char *);
 
 void func_0889E8F8(s32 arg0, s32 arg1, s32 arg2, char *arg3, s32 arg4, char *arg5, s32 arg6, s32 arg7, s32 arg8) {
     switch (arg1) {

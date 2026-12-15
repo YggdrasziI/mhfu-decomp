@@ -305,7 +305,7 @@ extern f32 func_088526B4(s32);
 extern f32 func_088526F8(s32);
 extern s32 func_08865BAC(Owner *);
 extern Mtx *func_08865F68(Owner *, s32);
-extern void func_08865F8C(Owner *, s32, s32, s32, s32, Vec *, s32, s32, s32);
+extern s32 func_08865F8C(Owner *, s32, s32, s32, s32, Vec *, s32, s32, s32);
 extern s32 func_08866284(Owner *);
 extern u16 func_088900C4(char *, s32);
 extern void func_09ACB3E0(Owner *, s32, s8, s32, s32, Vec *, s32);

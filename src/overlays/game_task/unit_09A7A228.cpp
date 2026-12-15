@@ -250,11 +250,11 @@ extern char *D_089CC438;
 extern char *D_09D1A060;
 
 extern void func_09A75930_game_task(Obj *, s32, s32, s32);
-extern void func_09A77750_game_task(Obj *, s32);
+extern void func_09A77750_game_task(Obj *, u8);
 extern void func_09A87030_game_task(Obj *);
 extern void func_09A85BD8_game_task(Obj *);
 extern void func_09A85718_game_task(Obj *);
-extern void func_09A85200_game_task(Obj *, Vec *, s32, u8);
+extern s32 func_09A85200_game_task(Obj *, Vec *, s32, u8);
 extern s32 func_09A872D8_game_task(Obj *);
 extern s32 func_09C3E598(char *, Obj *, char *, char *, f32 *, char *, s32 *);
 extern s32 func_08864408(char *, s32, f32);

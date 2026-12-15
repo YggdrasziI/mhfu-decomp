@@ -11,10 +11,10 @@ typedef unsigned char u8;
 extern char *D_089CC438;
 extern s32 D_09A4F0C4;
 
-extern char *func_088DCEBC(s32, u8);
+extern char *func_088DCEBC(s32, s32);
 extern void func_09AC5228_game_task(char *, s32, s32, s32);
-extern void func_09AFA0B8_game_task(char *);
-extern void func_09AFAAB0_game_task(char *, s32, s32, s32);
+extern s32 func_09AFA0B8_game_task(char *);
+extern void func_09AFAAB0_game_task(char *, u8, u16, u16);
 
 void func_09AFB5A8_game_task(char *self, s32 mode) {
     char *sub = self + 0x7A0;

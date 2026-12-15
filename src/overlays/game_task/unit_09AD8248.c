@@ -6,7 +6,7 @@
 /* func_09AD8248_game_task (game_task.ovl, ULES01213) */
 typedef unsigned char u8;
 
-extern void func_09AD8778_game_task(char *p, int a);
+extern void func_09AD8778_game_task(char *p, u8 a);
 
 void func_09AD8248_game_task(char *p) {
     func_09AD8778_game_task(p, 0);

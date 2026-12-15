@@ -36,7 +36,7 @@ typedef struct Param {
 } Param;
 
 extern void func_08862354(float *, char *);
-extern s32 func_0886171C(char *, s32, char *, s32);
+extern void func_0886171C(char *, s32, char *, s32);
 
 #define TO_RAD(a) (6.2831855f * (360.0f * (a) / 65536.0f / 360.0f))
 

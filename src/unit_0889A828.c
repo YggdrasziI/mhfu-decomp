@@ -14,7 +14,7 @@ typedef struct { float v[2]; } F2;
 typedef struct { F3 a; F2 b; } Rec;
 
 extern void memset(void *, s32, s32);
-extern void func_088B3F60(char *, char *);
+extern s32 func_088B3F60(char *, char *);
 extern void func_0889C7B4(char *);
 
 void func_0889A828(Rec *arg0) {

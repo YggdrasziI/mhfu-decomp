@@ -45,8 +45,8 @@ extern "C" {
 
 extern s32 *D_089CC000;
 extern char *D_089CC438;
-extern s32 func_08862354(char *, char *);
-extern s32 func_0886171C(char *, s32, char *, u8);
+extern void func_08862354(char *, char *);
+extern void func_0886171C(char *, s32, char *, s32);
 
 void func_088C7CDC(Obj *arg0) {
     char *b;

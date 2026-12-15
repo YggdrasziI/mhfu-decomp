@@ -14,7 +14,7 @@ extern void func_09AC5228_game_task(char *, s32, s32, s32);
 extern u16 func_09AC8AF0_game_task(char *, Vec *, Vec *);
 extern void func_09AF4288_game_task(char *);
 extern void func_09AF4090_game_task(char *);
-extern void func_09B63140_game_task(char *, char *, s32);
+extern void * func_09B63140_game_task(char *, char *, s32);
 extern char *D_09C18FD0_game_task;
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {

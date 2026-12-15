@@ -2,7 +2,7 @@
 
 typedef int s32;
 
-extern int func_08859C40(void *, s32);
+extern void func_08859C40(void *, s32);
 
 void func_08898748(char *arg0, s32 arg1) {
     s32 i;

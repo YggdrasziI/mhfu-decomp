@@ -106,7 +106,7 @@ extern u8 func_09C27528_game_sub(char *);
 extern void func_09C278F0_game_sub(s32, char *, char *);
 extern void func_09C27B30_game_sub(s32, char *, char *);
 extern void func_09C2B278_game_sub(s32);
-extern void func_09C2B730_game_sub(s32, s32, char *, s32);
+extern void func_09C2B730_game_sub(s32, u8, char *, u8);
 extern void func_09C2B998_game_sub(s32);
 extern int memcpy(char *, char *, s32);
 extern s32 sceNetAdhocDiscoverRequestSuspend(void);

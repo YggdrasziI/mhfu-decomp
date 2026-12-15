@@ -21,9 +21,9 @@ extern s32 D_08A62D8C;
 extern s32 D_08A631A8;
 extern s8 D_089AA1D2;
 
-extern s32 func_08892708(s32, s32, char *, s32, s32 *);
+extern s16 func_08892708(s32, s16, char *, s32, s32 *);
 extern s32 func_088855D0(s32, s32);
-extern void func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 
 static inline void inline_0883095C(s32 se, s32 alt) {
     if ((s32)((*(s32 *)(D_089CC438 + 0x70000 - 0x50EC) & 1) != 0) == 0) {

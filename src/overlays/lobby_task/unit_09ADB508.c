@@ -4,7 +4,7 @@
  */
 typedef int s32;
 
-extern int func_09ADB4F8_lobby_task(s32, s32);
+extern void func_09ADB4F8_lobby_task(s32, s32);
 
 void func_09ADB508_lobby_task(s32 arg0) {
     s32 var_s0;

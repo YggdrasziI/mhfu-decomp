@@ -11,7 +11,7 @@ typedef struct {
     char data[0x28];
 } Box;
 
-extern void func_0882FA24(Box *, char *, char *, s32, s32);
+extern void func_0882FA24(Box *, char *, char *, short, short);
 extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
 
 void func_0882F9A8(char *arg0, char *arg1, char *arg2, s32 arg3, s32 arg4, s32 arg5)

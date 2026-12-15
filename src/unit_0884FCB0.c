@@ -10,7 +10,7 @@
 typedef int s32;
 typedef unsigned char u8;
 
-extern s32 func_0884FE80(char *, s32);
+extern s32 func_0884FE80(char *, unsigned short);
 
 s32 func_0884FCB0(char *arg0) {
     if ((u8)func_0884FE80(arg0, 0xC9C) == 1) {

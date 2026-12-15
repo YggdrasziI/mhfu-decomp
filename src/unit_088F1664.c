@@ -25,13 +25,13 @@ extern char *D_08A62C60;
 extern char *D_089CC438;
 extern char D_09A5E71C[];
 
-extern void func_088530C4(char *, char *, s32);
+extern s32 func_088530C4(char *, char *, s32);
 extern void func_08868C04(char *, s32, s32, char *, char *, s32, s32);
-extern void func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_088F383C(char *, u16, char *);
 extern void func_088F56B8(char *, char *, s32);
 extern void func_088F5C88(char *, u32 *);
-extern void func_088F6450(char *, char *, s8);
+extern void func_088F6450(char *, char *, s32);
 extern void func_088FD170(char *);
 extern u32 func_0890383C(char *);
 extern void memcpy(void *, void *, s32);

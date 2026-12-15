@@ -195,7 +195,7 @@ extern u16 *D_09CF33C0_game_sub[];
 extern void func_08852114(char *arg0, char *k, Vec *out, f32 t);
 extern void func_08852618(char *arg0, char *k, f32 *out, f32 t);
 extern Mtx *func_08865F68(Owner *, s32);
-extern s32 func_088900C4(char *p, s32 n);
+extern u16 func_088900C4(char *p, s32 n);
 
 void func_09C990A8_game_sub(Obj *o) {
     Vec v;

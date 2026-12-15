@@ -13,7 +13,7 @@ extern char D_09D636F0_stage106[];
 
 extern s32 func_08872E2C(char *, s32);
 extern void func_088C3948(char *, s32, char *, s32, s32, char *, s32);
-extern void func_088C3C54(char *, s32, s32, char *, s32, s32, s32, s32, s32, s32, char *);
+extern void func_088C3C54(char *, s32, s32, char *, s32, s32, s32, s32, unsigned short, s32, char *);
 extern void func_088CB004(char *);
 
 void func_09D632D8_stage106(char *arg0) {

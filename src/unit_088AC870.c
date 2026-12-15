@@ -34,7 +34,7 @@ extern s32 sceNetAdhocctlTerm(void);
 extern s32 sceNetInetTerm(void);
 extern s32 sceNetAdhocTerm(void);
 extern s32 sceNetTerm(void);
-extern void func_088AA368(void);
+extern s32 func_088AA368(void);
 extern void func_088AC0E0(void);
 extern void func_09A69C00(void);
 

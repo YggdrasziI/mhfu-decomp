@@ -12,9 +12,9 @@ extern s32 D_08A62C54;
 extern char *D_09A4F0D0;
 extern u16 D_089B6540[];
 
-extern s32 func_08851F20(char *, s32);
-extern u8 func_0885CCD0(s32, u16);
-extern void func_088DDBD8(char *, s32, s32, s32);
+extern u16 func_08851F20(char *, s32);
+extern u8 func_0885CCD0(s32, s32);
+extern void func_088DDBD8(char *, s32, u16, s32);
 
 void func_088DBD98(s32 arg0, s32 arg1) {
     char *g = D_089CC438;

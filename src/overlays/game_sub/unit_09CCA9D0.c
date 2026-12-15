@@ -59,8 +59,8 @@ extern s32 D_08A62D8C;
 extern char *func_088DCEBC(s32, s32);
 extern s32 func_08865BAC(char *);
 extern s32 func_08864408(char *, s32, f32);
-extern void func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, s32);
+extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 
 static inline void dist3(Vec *b, Vec *a, f32 *out) {
     asm {

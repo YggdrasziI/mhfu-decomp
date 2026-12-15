@@ -91,7 +91,7 @@ void func_08865E64(VObj *o);
 void func_09AE93E8_game_task(VObj *o);
 void func_09AE8CA0_game_task(VObj *o, u8 dir);
 void func_09AD10A0_game_task(VObj *o, char *p);
-void func_09AD9B50_game_task(VObj *o, s32 a1, s32 a2);
+s32 func_09AD9B50_game_task(VObj *o, u16 a1, u8 a2);
 void func_09ACF980_game_task(VObj *o, u32 *out, f32 dy, f32 dd);
 void func_09AC8CF8_game_task(VObj *o, u32 *ang);
 void func_09AF1808_game_task(VObj *o, f32 f);

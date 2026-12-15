@@ -11,7 +11,7 @@ typedef int s32;
 
 extern void func_088B0F30(void);
 extern s32 func_088B6F64(s32, void (*)(void), s32, s32);
-extern void func_088B6A08(s32, s32, s32);
+extern void func_088B6A08(unsigned short, s32, s32);
 
 s32 func_088B0D58(s32 arg0, s32 arg1) {
     if (!func_088B6F64(4, func_088B0F30, arg0, arg1)) {

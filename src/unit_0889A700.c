@@ -26,9 +26,9 @@ typedef struct {
     u8 pad2[0x64 - 0x5E];
 } Buf_0889A700;
 
-extern void func_0889CF34(char *, s32);
-extern void func_0889D244(char *, s32);
-extern void func_088B3A3C(Buf_0889A700 *);
+extern void func_0889CF34(char *, u8);
+extern void func_0889D244(char *, u8);
+extern s32 func_088B3A3C(Buf_0889A700 *);
 extern void func_0889D318(char *, Buf_0889A700 *);
 extern void func_0889D008(char *, u8);
 extern void func_0889D6EC(char *);

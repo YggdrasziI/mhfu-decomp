@@ -11,7 +11,7 @@ extern char *D_089CC438;
 extern s32 D_08A62D8C;
 extern s32 *D_09B22D70;
 extern void func_0883448C(void *);
-extern int func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern int func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, unsigned char);
 
 void func_08834400(char *arg0) {
     if (*D_09B22D70 != 0xC) {

@@ -12,8 +12,8 @@ extern F2 D_089B6570;
 extern f32 D_089B6578;
 extern char *D_09A4F06C;
 extern s32 __ptmf_test(f32 *);
-extern s32 func_088DB0B0(s32, s32);
-extern s32 func_088DB250(s32);
+extern void func_088DB0B0(s32, s32);
+extern void func_088DB250(s32);
 
 void func_088DB1C0(s32 arg0) {
     F3 sp14;

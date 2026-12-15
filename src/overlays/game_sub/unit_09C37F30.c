@@ -47,7 +47,7 @@ typedef struct Hit {
 
 extern char D_09BB8A00[];
 extern void func_09C38658_game_sub(char *e, Rec **prec);
-extern s32 func_09C37798_game_sub(char *e, Rec *rec, Hit *hit);
+extern void func_09C37798_game_sub(char *e, Rec *rec, Hit *hit);
 extern s32 func_09C346C8_game_sub(Vec *a, Vec *b, Vec *out, f32 *outd, f32 r1, f32 r2);
 extern void func_09C344D8_game_sub(Vec *src, void *dst);
 extern s32 func_09C35D88_game_sub(void *seg, Vec *b, Vec *out, f32 *outd, f32 r);

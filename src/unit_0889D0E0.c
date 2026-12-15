@@ -9,7 +9,7 @@ typedef signed char s8;
 extern char *D_08A631A0;
 extern u8 *func_0889C518(char *);
 extern void memcpy(void *, void *, s32);
-extern void func_088B0C8C(void *);
+extern s32 func_088B0C8C(void *);
 
 void func_0889D0E0(char *arg0, void *src, s32 size) {
     u8 *key;

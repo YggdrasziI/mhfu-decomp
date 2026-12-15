@@ -29,8 +29,8 @@ extern List *D_08A62C40;
 
 extern s32 func_088567B4(char *);
 extern u32 *func_088597FC(List *);
-extern void func_088596C8(List *, s32 *, s32, s32);
-extern int func_0885980C(List *, u32 *);
+extern s32 func_088596C8(List *, s32 *, s32, s32);
+extern void func_0885980C(List *, u32 *);
 
 static inline void submit(List *list, Packet *pkt, s32 layer) {
     s32 i;

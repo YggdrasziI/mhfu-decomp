@@ -32,8 +32,8 @@ extern char D_08938478;
 
 extern int func_0880E8F0(char *, char *, ...);
 extern s32 func_08890E48(char *, char *);
-extern int func_088915B0(char *, s16, s16, s8, char *, ...);
-extern void func_0882E6F0(char *, u16, u16, u16, s32);
+extern void func_088915B0(char *, s16, s16, s8, char *, ...);
+extern void func_0882E6F0(char *, u16, u16, u16, u8);
 extern void func_0882E604(char *, u16, u16, u16, u8, u8, u8, u8);
 
 void func_0882FB38(char *arg0, Box *box, u16 index, u16 count, s32 colour, s32 flag)

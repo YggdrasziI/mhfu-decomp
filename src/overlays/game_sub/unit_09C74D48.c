@@ -14,7 +14,7 @@ extern char *D_089CC438;
 extern s32 D_08A62D8C;
 extern void func_09C670A8_game_sub(Vec *, s32, s32, f32, Vec *);
 extern void func_09C671F8_game_sub(char *, u8, u8, f32, f32);
-extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, s32);
+extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 
 s32 func_09C74D48_game_sub(char *ent, Vec *v, f32 f, s16 kind, u8 b)
 {

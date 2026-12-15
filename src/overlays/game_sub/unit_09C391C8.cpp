@@ -124,10 +124,10 @@ extern void func_09C3B4C0_game_sub(Obj *, Vec *);
 extern Ent **func_09C41690_game_sub(Obj *, s32, s32);
 extern void func_09C3C100_game_sub(Info *, Ent *);
 extern s32 func_09C3B6C0_game_sub(Obj *, Ent *);
-extern s32 func_09C3B728_game_sub(Obj *, Ent *, s32);
+extern u8 func_09C3B728_game_sub(Obj *, Ent *, s32);
 extern s32 func_09C3B760_game_sub(Obj *, Query *, Info *, Vec *);
 extern void func_09C3B6F8_game_sub(Obj *, Ent *);
-extern void func_09C3C1B8_game_sub(Obj *, Query *, Vec *, u8 *);
+extern s8 func_09C3C1B8_game_sub(Obj *, Query *, Vec *, u8 *);
 
 }
 

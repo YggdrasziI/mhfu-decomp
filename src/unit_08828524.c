@@ -10,7 +10,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 
 extern s8 D_08978E38[][4];
-extern s32 func_088D6A1C(s32, s32);
+extern s32 func_088D6A1C(s32, u8);
 
 s32 func_08828524(s32 arg0, s32 arg1, u8 *arg2, u8 arg3) {
     s32 n;

@@ -60,7 +60,7 @@ extern f32 D_09CF6880_game_sub;
 extern s32 __ptmf_test(f32 *);
 extern Obj *func_09C2FE20_game_sub(char *);
 extern void func_09CAFDD8_game_sub(Obj *, s32, s32, s32, s32, s32);
-extern s32 func_09CAFDF0_game_sub(Obj *);
+extern u8 func_09CAFDF0_game_sub(Obj *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {

@@ -15,10 +15,10 @@ typedef unsigned int u32;
 extern char *D_08A631A0;
 extern char *D_08A62C7C;
 
-extern s32 func_088900C4(char *, s32);
-extern void func_088D8DA4(char *, s32, u8 *, s32, s32);
+extern u16 func_088900C4(char *, s32);
+extern void func_088D8DA4(char *, s32, u8 *, s8, s8);
 extern void func_09A75930_game_task(char *p, s32 a, s32 b, s32 c);
-extern void func_09A77750_game_task(char *p, s32 a);
+extern void func_09A77750_game_task(char *p, u8 a);
 extern s32 func_09A83460_game_task(char *, s32, s32, s32);
 extern s32 func_09A83870_game_task(char *, s32, s32, s32);
 

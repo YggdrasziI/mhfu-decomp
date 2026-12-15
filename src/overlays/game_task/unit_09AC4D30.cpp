@@ -55,7 +55,7 @@ extern void func_0884CDE4(s32, char *);
 extern void func_088641C0(char *);
 extern void func_0886477C(char *, char *, char *, s32);
 extern void func_08860C54(s32);
-extern void func_08861184(s32, s32);
+extern void func_08861184(s32, s8);
 
 /* func_09AC4D30_game_task (game_task.ovl, ULES01213)
  *

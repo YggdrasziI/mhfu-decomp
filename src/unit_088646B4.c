@@ -5,8 +5,8 @@
 
 typedef int s32;
 
-extern int func_088641C0(s32);
-extern int func_088646F0(s32, s32, s32, s32);
+extern void func_088641C0(s32);
+extern void func_088646F0(s32, s32, s32, s32);
 
 void func_088646B4(s32 arg0) {
     func_088641C0(arg0 + 0x80);

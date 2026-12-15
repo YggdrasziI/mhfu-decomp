@@ -24,7 +24,7 @@ typedef struct {
 } Entry;
 
 extern Vec4 D_089A5C14[];
-extern void func_08860848(char *, Vec3 *, s16, s32);
+extern void func_08860848(char *, Vec3 *, s16, u16);
 
 void func_08860B24(char *arg0, char *arg1) {
     s32 i;

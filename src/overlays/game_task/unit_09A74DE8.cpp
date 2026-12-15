@@ -54,7 +54,7 @@ void func_09A867F8_game_task(Task *);
 void func_09A85BD8_game_task(Task *);
 void func_09A85C98_game_task(Task *);
 void func_09A74F30_game_task(Task *);
-void func_09A85910_game_task(Task *);
+signed char func_09A85910_game_task(Task *);
 void func_09A828F0_game_task(Task *);
 void func_09A86228_game_task(Task *);
 void func_09A829E0_game_task(Task *);

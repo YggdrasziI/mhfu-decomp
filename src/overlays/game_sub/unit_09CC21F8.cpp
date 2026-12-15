@@ -45,7 +45,7 @@ typedef struct Obj {
 
 extern "C" {
 
-extern s32 func_088629DC(char *, s32, u8, u8, u8);
+extern void func_088629DC(char *, u16, u8, u8, u8);
 
 void func_09CC21F8_game_sub(Obj *o, Part *p) {
     o->state = 3;

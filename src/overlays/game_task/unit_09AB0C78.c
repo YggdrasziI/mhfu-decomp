@@ -17,7 +17,7 @@ extern s32 D_089CBFFC;
 extern char *D_089CC438;
 extern s32 D_08A62C58;
 
-extern s32 func_08862748(s32, s32);
+extern u8 func_08862748(s32, s32);
 extern u8 *func_08862768(s32, s32, s32);
 extern s32 func_08864408(char *, s32, f32);
 extern void func_08860A78(s32, char *);
@@ -25,7 +25,7 @@ extern void func_08860EC0(s32, char *);
 extern void func_0884CDE4(s32, char *);
 extern void func_0886477C(char *, char *, char *, s32);
 extern void func_08860C54(s32);
-extern void func_08861184(s32, s32);
+extern void func_08861184(s32, signed char);
 
 /* func_09AB0C78_game_task (game_task.ovl, ULES01213)
  *

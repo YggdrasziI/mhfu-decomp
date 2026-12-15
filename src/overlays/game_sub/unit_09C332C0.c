@@ -19,7 +19,7 @@ extern void func_08859C40(void *, char *);
 extern void memset(void *, s32, s32);
 extern char *func_09C56EC8_game_sub(s32, char *);
 extern char *func_09AB0B30(char *);
-extern s32 func_088DE060(char *, s32);
+extern signed char func_088DE060(char *, s32);
 extern void func_09C56EB8_game_sub(char *, char *, char *, char *);
 
 static inline char *alloc_obj(void) {

@@ -22,7 +22,7 @@ typedef struct {
     char pad[0x64];
 } Buf;
 
-extern void func_088B3A3C(Buf *);
+extern s32 func_088B3A3C(Buf *);
 extern void func_0889CA88(char *, Buf *);
 
 void func_0889C144(Arg *arg) {

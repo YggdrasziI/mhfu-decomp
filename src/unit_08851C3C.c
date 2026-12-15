@@ -9,7 +9,7 @@ typedef int s32;
 typedef struct { char b[12]; } E12;
 
 extern s32 func_08851D3C(s32, s32, s32, s32);
-extern s32 func_08856D14(s32, s32);
+extern s32 func_08856D14(s32, u8);
 
 s32 func_08851C3C(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_v1;

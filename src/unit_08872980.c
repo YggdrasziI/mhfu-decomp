@@ -23,7 +23,7 @@ typedef struct {
 } Game;
 
 extern Game *D_089CC438;
-extern s32 func_0887276C(char *, s32);
+extern u8 func_0887276C(char *, u8);
 
 void func_08872980(char *arg0) {
     u8 slot;

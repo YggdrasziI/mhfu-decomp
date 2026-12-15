@@ -7,9 +7,9 @@ typedef signed char s8;
 typedef int s32;
 
 extern s32 D_08A631A8;
-extern int func_08825DA8(char *);
-extern int func_08830D3C(char *);
-extern int func_08890E08(s32, s32);
+extern void func_08825DA8(char *);
+extern void func_08830D3C(char *);
+extern void func_08890E08(s32, s8);
 
 void func_088346D8(char *arg0) {
     *(s8 *)(arg0 + 0x534) = 0xB;

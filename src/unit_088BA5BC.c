@@ -12,7 +12,7 @@ extern s32 D_08A631A8;
 extern void func_08825DA8(void *);
 extern void func_0882DCA0(s32, s32, s32, s32, s32, s32);
 extern void func_08890DE8(void *, s8, u8);
-extern int func_08890E08(s32, s32);
+extern void func_08890E08(s32, s8);
 
 void func_088BA5BC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     char *temp_s0;

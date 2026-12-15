@@ -30,7 +30,7 @@ extern char *func_088DCEBC(s32, s32);
 extern void func_09AC5228_game_task(char *, s32, s32, s32);
 extern u16 func_09AC8AF0_game_task(char *, Vec *, Vec *);
 extern void func_09AE0AD0_game_task(char *);
-extern void func_09B63140_game_task(char *, char *, s32);
+extern void * func_09B63140_game_task(char *, char *, s32);
 }
 
 static inline void mtx_identity(Mtx *dst) {

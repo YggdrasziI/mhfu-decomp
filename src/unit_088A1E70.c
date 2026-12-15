@@ -6,8 +6,8 @@
 typedef int s32;
 
 extern char D_09A0D25C;
-extern int func_088A177C(char *);
-extern int func_088A178C(char *);
+extern void func_088A177C(char *);
+extern void func_088A178C(char *);
 extern int sceAtracSetDataAndGetID(void *, s32);
 extern int sceAtracGetRemainFrame(s32, s32 *);
 extern int sceAtracGetSoundSample(s32, s32 *, s32 *, s32 *);

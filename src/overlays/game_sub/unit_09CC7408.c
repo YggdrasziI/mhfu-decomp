@@ -60,7 +60,7 @@ extern char *D_089CBBE4;
 
 extern void func_08862354(Mtx *, char *);
 extern void func_0886171C(char *, s32, char *, s32);
-extern s32 func_08862BB8(char *, s32, u8);
+extern void func_08862BB8(char *, u16, u8);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {

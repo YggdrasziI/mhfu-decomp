@@ -34,9 +34,9 @@ extern char *func_088AFE84(void);
 extern void func_088AEF64(Addr8 *);
 extern char *func_088B03CC(u16 *, char *);
 extern s32 func_088B7A10(Addr8 *);
-extern s32 func_088B7A38(u16);
+extern s32 func_088B7A38(s32);
 extern void func_088B24E4(Id *, Addr8 *);
-extern s32 func_088B6A80(s32);
+extern void func_088B6A80(s32);
 extern void func_088B7A50(s32);
 
 void func_088B2424(void) {

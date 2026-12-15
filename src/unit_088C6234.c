@@ -11,8 +11,8 @@ extern char D_089BACBC;
 extern char D_089BB28C;
 extern int memset(void *, s32, s32);
 extern s32 func_08859B44(void *, s32, s32);
-extern int func_08859C40(void *, s32);
-extern s32 func_088C7130(s32, s32);
+extern void func_08859C40(void *, s32);
+extern void func_088C7130(s32, s32);
 extern int func_09B008F0(s32, s32, s32, float, s32);
 
 void func_088C6234(char *arg0, s32 arg1, s32 arg2, float arg4, s32 arg3) {

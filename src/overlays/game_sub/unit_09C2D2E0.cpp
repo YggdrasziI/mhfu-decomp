@@ -22,7 +22,7 @@ struct Obj {
 
 extern "C" {
 
-extern int func_08859C40(void *, Obj *);
+extern void func_08859C40(void *, Obj *);
 
 void func_09C2D2E0_game_sub(char *arg0) {
     Obj *cur;

@@ -14,7 +14,7 @@ extern void func_08865A64(char *, s32);
 extern s32 func_09AD9A10_game_task(char *p, s32 arg1, u8 flags);
 extern void func_09ADBF50_game_task(char *o, s32 a, s32 b, s32 c);
 extern void func_09ADC010_game_task(char *o);
-extern void func_09B63140_game_task(char *, char *, s32);
+extern void * func_09B63140_game_task(char *, char *, s32);
 
 /* func_09ADCD90_game_task (game_task.ovl, ULES01213) */
 void func_09ADCD90_game_task(char *o) {

@@ -6,7 +6,7 @@
 typedef int s32;
 typedef float f32;
 
-extern int func_088B8164(f32);
+extern unsigned char func_088B8164(f32);
 extern s32 func_088B81F8(f32);
 
 void func_088B8320(f32 fparg0, char *arg0) {

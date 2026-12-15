@@ -9,7 +9,7 @@ typedef float f32;
 
 extern s32 D_08A62D8C;
 extern f32 D_09CEC5A0_game_sub[];
-extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, s32);
+extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
 
 #define PLAY(id) func_08883B54(D_08A62D8C, 1, (id), 0, 0x60, \
     (u8)((*(s32 *)(p + 0x20) & 0xFF000000) >> 24), arg1, 1, 0, 0, 0)

@@ -16,7 +16,7 @@ extern void func_09B5D7F0_game_task(char *self, s32 arg);
 extern void func_09B5D888_game_task(char *self);
 extern void func_09B5D890_game_task(char *self, s32 arg);
 extern void func_09B5D900_game_task(char *self);
-extern void func_09B5D970_game_task(char *self, s32 arg);
+extern void func_09B5D970_game_task(char *self, unsigned short arg);
 extern void func_09B5DBD0_game_task(char *self, s32 arg);
 extern void func_09B5DC98_game_task(char *self);
 

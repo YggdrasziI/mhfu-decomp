@@ -20,7 +20,7 @@ typedef struct {
 } Msg;
 
 extern char *D_089CBBEC;
-extern void func_088B0D2C(void *);
+extern s32 func_088B0D2C(void *);
 extern void func_0883D184(char *, char *, s32);
 extern void memcpy(void *, void *, s32);
 

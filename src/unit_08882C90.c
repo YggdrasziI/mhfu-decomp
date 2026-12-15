@@ -6,7 +6,7 @@
 typedef int s32;
 
 extern s32 D_08A62D94;
-extern void func_08886734(s32, s32);
+extern s32 func_08886734(s32, s32);
 
 void func_08882C90(s32 arg0, s32 arg1) {
     func_08886734(D_08A62D94, arg1);

@@ -16,7 +16,7 @@ extern u16 D_0893B6EE;
 extern u16 D_0893B6F0;
 
 extern void func_08847418(char *, u16, u16, u16, u16);
-extern s32 func_0882A9DC(char *, u16, u16, s32);
+extern void func_0882A9DC(char *, u16, u16, s32);
 
 void func_08846FAC(char *arg0)
 {

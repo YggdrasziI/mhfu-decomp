@@ -27,7 +27,7 @@ struct Obj {
 };
 
 extern u8 D_09C0BCF8_game_task[];
-extern s32 func_088D6A1C(Obj *, s32);
+extern s32 func_088D6A1C(Obj *, u8);
 extern void func_09C60CA0(Obj *, s32, s32, s32, s32, float);
 extern void func_09BB11B0_game_task(Obj *, s32, s32);
 

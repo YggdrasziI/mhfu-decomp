@@ -21,7 +21,7 @@ extern s32 D_09A0B564;
 extern s32 D_09A0B568;
 extern int func_0880D9EC(char *, ...);
 extern s32 func_0889F1CC(s32, Msg *);
-extern void func_0889FB94(void);
+extern s32 func_0889FB94(void);
 extern void func_088A0958(void);
 extern void func_088A0BF4(void);
 extern void func_088A0BFC(Msg *);

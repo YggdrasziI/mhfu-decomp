@@ -92,7 +92,7 @@ void func_08862BB8(Part *, u16, u8);
 void func_0884CDE4(s32, Mtx *);
 void func_0886477C(Part *, Mdl *, char *, s32);
 void func_08860C54(s32);
-void func_08861184(s32, s32);
+void func_08861184(s32, s8);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {

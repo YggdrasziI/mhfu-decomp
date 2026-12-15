@@ -99,7 +99,7 @@ static inline f32 a2r(s32 a) {
 extern char *D_089CC438;
 
 extern void func_088D5C74(char *, s32, s32, s32);
-extern void func_08865F24(char *, Vec *, s32);
+extern void func_08865F24(char *, Vec *, s16);
 extern void func_08865E64(char *);
 extern void func_08865E94(char *);
 extern s32 func_08866284(void *);
@@ -109,7 +109,7 @@ extern void func_09A67778_game_task(char *, u16, s32, s32);
 extern void func_08865A64(char *, s32);
 extern void func_09A677F8_game_task(char *, s32, s32, s32);
 extern void func_09A90C20_game_task(char *);
-extern u8 func_09A90D98_game_task(char *, s32, f32);
+extern u8 func_09A90D98_game_task(char *, u8, f32);
 extern void func_09A6F4C0_game_task(char *obj, s32 arg1, s16 a, s16 b);
 
 #define F(o, k) (*(f32 *)((o) + (k)))

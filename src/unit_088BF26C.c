@@ -14,11 +14,11 @@ extern s32 D_08A62C6C;
 extern s32 D_08A62D8C;
 extern char *D_089CBBEC;
 
-extern void func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_088BA5BC(s32, s32, s32, s32);
-extern void func_088BA494(s32, s32, s32);
+extern void func_088BA494(s32, s32, u16);
 extern void func_088BA2E0(s32, s32, s32, s32);
-extern void func_08831F3C(char *, s32, s32, s32, s32, s32, s32, s32);
+extern void func_08831F3C(char *, u16, u16, u16, u16, u8, u8, u8);
 
 static inline s32 func_088BF26C_sel(char *arg0) {
     s32 pad;

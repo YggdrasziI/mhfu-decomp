@@ -104,7 +104,7 @@ extern Mtx *func_0888E218(Obj *);
 extern void func_08897BD8(Vec *, Vec *, Vec *);
 extern s32 func_09C3AAA8(char *, Vec *, Vec *, f32, Vec *, u16);
 extern float func_09C3DA00(char *, Vec *);
-extern s32 func_088900C4(char *, s32);
+extern u16 func_088900C4(char *, s32);
 extern void func_08897DE0(Vec *, Vec *, f32);
 extern void func_08897D7C(Mtx *, Vec *);
 

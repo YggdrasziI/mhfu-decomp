@@ -17,10 +17,10 @@ extern char *D_08A62C7C;
 extern f32 D_08938A7C[];
 extern f32 D_0893887C[];
 extern f32 D_08938880[];
-extern char *func_088DCEBC(s32, u8);
+extern char *func_088DCEBC(s32, s32);
 extern void func_0883D274(char *);
 extern s32 func_0886A35C(char *, s32);
-extern void func_08829674(char *);
+extern u8 func_08829674(char *);
 extern void func_088306DC(char *);
 
 void func_08816BE4(char *p) {

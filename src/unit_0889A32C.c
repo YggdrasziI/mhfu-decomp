@@ -18,7 +18,7 @@ typedef struct {
     u16 unk10;
 } Rec_0889A32C;
 
-extern void func_0889CF34(char *obj, s32 arg1);
+extern void func_0889CF34(char *obj, u8 arg1);
 extern void func_0889D6EC(char *obj);
 
 void func_0889A32C(Rec_0889A32C *arg0) {

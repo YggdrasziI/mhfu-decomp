@@ -23,7 +23,7 @@ extern void func_088B8548(char *);
 extern void func_088B85CC(char *);
 extern char *func_0884F86C(char *);
 extern void func_0884EC3C(void *, u32);
-extern int func_0884EA1C(char *, char *, s32, u32);
+extern void func_0884EA1C(char *, char *, s32, u32);
 extern void func_0884F440(char *);
 extern void func_0884DE3C(s32, void *);
 extern void func_0884E5B4(s32, void *);

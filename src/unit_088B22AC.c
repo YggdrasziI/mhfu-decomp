@@ -26,7 +26,7 @@ extern u8 D_09A299A8;
 extern char *func_088AFE84(void);
 extern void func_088AEF64(Addr8 *);
 extern s32 func_088B7A10(Addr8 *);
-extern void func_088B03BC(u8 *, char *);
+extern void * func_088B03BC(u8 *, char *);
 extern void func_088B6B14(s32);
 
 void func_088B22AC(void) {

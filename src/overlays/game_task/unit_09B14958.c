@@ -13,7 +13,7 @@ typedef short s16;
 typedef float f32;
 
 extern char *D_089CC438;
-extern s32 func_08862748(char *, s32);
+extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);
 extern s32 func_08864408(char *, s32, f32);
 

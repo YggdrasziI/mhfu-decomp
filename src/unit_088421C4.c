@@ -42,8 +42,8 @@ extern s8 D_0893B5AC[];
 extern Color D_0893AA5C[];
 
 extern u32 func_088DAEA8(Ctx *);
-extern s32 func_0882A9DC(Obj *, u16, u16, s32);
-extern void func_0882B624(Obj *, u16, u16, s32, s32, s32, s32, s32);
+extern void func_0882A9DC(Obj *, u16, u16, s32);
+extern void func_0882B624(Obj *, u16, u16, u8, u8, u8, s32, s32);
 
 void func_088421C4(Obj *arg0, Ctx *arg1, u16 arg2, u16 arg3) {
     u32 mask;

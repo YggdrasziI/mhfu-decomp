@@ -12,7 +12,7 @@ typedef short s16;
 extern char *D_08A62C7C;
 
 extern void func_09A75930_game_task(char *p, s32 a, s32 b, s32 c);
-extern void func_09A77750_game_task(char *p, s32 a);
+extern void func_09A77750_game_task(char *p, u8 a);
 extern void func_09A6FB78_game_task(char *p);
 extern void func_09C60CA0(char *, s32, s32, s32, s32, float);
 

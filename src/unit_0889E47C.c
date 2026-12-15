@@ -31,7 +31,7 @@ typedef struct {
     s32 state;
 } Rec;
 
-extern int func_0889E440(char *);
+extern void func_0889E440(char *);
 
 void func_0889E47C(Rec *arg0, Id *arg1, s32 arg2) {
     func_0889E440((char *)arg0);

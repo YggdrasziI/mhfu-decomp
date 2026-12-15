@@ -21,12 +21,12 @@ extern u16 D_09B05D0C;
 extern u16 D_09B05D08;
 extern u16 D_09B05D06;
 
-extern char *func_088DCEBC(s32, u8);
+extern char *func_088DCEBC(s32, s32);
 extern char *func_0889D848(s32, char *);
-extern void func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_0884FB38(char *, s32);
 extern char *func_09A7B790(s32, u16);
-extern void func_088307BC(char *, char *);
+extern u8 func_088307BC(char *, char *);
 extern s32 func_0880BFF0(void *, void *, s32);
 extern void memcpy(void *, void *, s32);
 extern void func_0889D8A8(s32, char *, s32, s32 *);

@@ -17,7 +17,7 @@ typedef struct {
     u16 ids[3];
 } S;
 
-extern u8 *func_0885E834(s32, s32);
+extern u8 *func_0885E834(s32, u16);
 
 void func_0885EA08(s32 arg0, S *arg1, u16 *out) {
     s32 i;

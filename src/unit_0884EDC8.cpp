@@ -19,7 +19,7 @@ extern s32 sceIoLseek(s32, s64, s32);
 extern s32 sceIoRead(s32, void *, u32);
 extern s32 sceKernelDelayThreadCB(u32);
 extern void func_0884EC3C(char *, u32);
-extern int func_0884EA1C(char *, char *, s32, u32);
+extern void func_0884EA1C(char *, char *, s32, u32);
 
 s32 func_0884EDC8(char *arg0, s32 arg1, char *arg2, s32 arg3) {
     s32 pos;

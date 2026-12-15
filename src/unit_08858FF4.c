@@ -20,7 +20,7 @@ extern int sceGeEdramSetAddrTranslation(s32);
 extern s32 sceGeListEnQueue(char *, s32, s32, s32);
 extern int sceGeListSync(s32, s32);
 extern int sceGeSetCallback(GeCallbackData *);
-extern int func_088592E4(char *);
+extern void func_088592E4(char *);
 extern void func_08859224(char *);
 extern void func_08859768(void);
 extern char D_0899CD94;

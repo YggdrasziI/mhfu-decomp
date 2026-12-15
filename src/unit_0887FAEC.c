@@ -5,7 +5,7 @@
 
 typedef unsigned char u8;
 
-extern int func_088A34E4(u8);
+extern void func_088A34E4(int);
 
 void func_0887FAEC(char *arg0) {
     u8 temp_a0;

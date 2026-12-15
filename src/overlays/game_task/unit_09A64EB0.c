@@ -20,7 +20,7 @@ typedef struct {
 
 extern Entry_09CE4F10 D_09CE4F10[];
 extern s32 D_08A62D8C;
-extern void func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 
 void func_09A64EB0_game_task(Obj_09A64EB0 *p, u16 id)
 {

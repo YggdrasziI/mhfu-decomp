@@ -11,8 +11,8 @@ typedef float f32;
 
 extern void func_09AC5228_game_task(char *, s32, s32, s32);
 extern void func_09ABAEF0_game_task(char *);
-extern void func_09B11CB0_game_task(char *, s32);
-extern void func_09B11F80_game_task(char *);
+extern void func_09B11CB0_game_task(char *, u8);
+extern u8 func_09B11F80_game_task(char *);
 extern void func_09B0FF10_game_task(char *);
 extern void func_08865E40(char *);
 

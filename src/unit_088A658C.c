@@ -33,7 +33,7 @@ extern s32 func_088A4C54(u32);
 extern s32 func_088A5454(s32, u8);
 extern s32 func_088A5548(char *, s32, u8, u8, u8);
 extern s32 func_088A4BE8(s32);
-extern void func_088A5774(R *, char *, s32, s32);
+extern s32 func_088A5774(R *, char *, u8, s32);
 extern s32 func_088A6F30(R *, R *);
 
 s32 func_088A658C(s32 arg0) {

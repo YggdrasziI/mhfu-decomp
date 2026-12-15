@@ -21,7 +21,7 @@ static inline void vec_copy(Vec *dst, Vec *src) {
     }
 }
 
-extern u8 *func_09C85698_game_sub(s32 a, s32 b);
+extern u8 *func_09C85698_game_sub(s32 a, short b);
 
 void func_09C7F568_game_sub(Vec *pos, u8 kind, u8 a, f32 f, u8 b) {
     u8 *p = func_09C85698_game_sub(kind, 0);

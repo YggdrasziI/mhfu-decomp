@@ -10,7 +10,7 @@ typedef int s32;
 
 extern s8 D_09A1FDE0;
 extern u8 D_09A28875;
-extern void func_088B7078(s32, s32, s32);
+extern void func_088B7078(s32, u8, u16);
 
 void func_088B118C(char *arg0) {
     s32 temp_v1;

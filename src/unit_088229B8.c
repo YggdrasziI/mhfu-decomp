@@ -23,7 +23,7 @@ extern u16 D_089AC990;
 extern u8 D_0899D198[][24];
 extern s8 D_0893AA88[];
 
-extern s8 func_0885EB34(s32 arg0, Rec *arg1);
+extern u8 func_0885EB34(s32 arg0, Rec *arg1);
 extern s32 func_0885E748(s32 arg0, Rec *arg1);
 extern void func_0885EA08(s32 arg0, Rec *arg1, u16 *out);
 extern void func_08890E38(char *, s8);

@@ -31,13 +31,13 @@ extern u16 D_089AD0B8;
 extern char D_089B1680[];
 extern char D_089B167C[];
 
-extern void func_0882FA24(Box *, char *, s32, s32, s32);
+extern void func_0882FA24(Box *, char *, s32, s16, s16);
 extern s32 func_08890E48(char *, char *);
 extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
 extern void func_0882FB38(char *, Box *, u16, u16, s32, s32);
-extern s32 func_0882A9DC(char *, u16, u16, s32);
+extern void func_0882A9DC(char *, u16, u16, s32);
 extern char *func_0885151C(char *, u16);
-extern int func_088915B0(char *, s16, s16, s32, char *, ...);
+extern void func_088915B0(char *, s16, s16, s8, char *, ...);
 
 void func_08896D24(char *arg0, Box *box, char *text, s8 color, u8 arg4, u8 arg5, s32 arg6) {
     Box local;

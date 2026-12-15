@@ -9,7 +9,7 @@
 typedef int s32;
 typedef unsigned char u8;
 
-extern void func_09B4F6D8_game_task(char *p, s32 arg1);
+extern void func_09B4F6D8_game_task(char *p, u8 arg1);
 extern void func_09B4F918_game_task(char *p);
 
 void func_09B4FB78_game_task(char *p) {

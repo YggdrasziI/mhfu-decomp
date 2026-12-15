@@ -20,7 +20,7 @@ extern void func_08839824(char *);
 extern void func_08839F64(char *);
 extern void func_0883AB4C(char *);
 extern void func_0883B870(char *);
-extern int func_0883D290(char *);
+extern void func_0883D290(char *);
 extern void func_0883488C(void *p, int a);
 extern void func_0881908C(char *);
 

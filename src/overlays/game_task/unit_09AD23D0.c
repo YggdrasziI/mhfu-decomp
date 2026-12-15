@@ -27,7 +27,7 @@ extern Tbl D_09BB8B5C_game_task[];
 
 extern f32 func_09AC9180_game_task(char *p);
 extern f32 func_09AC9218_game_task(char *p);
-extern s32 func_09AC3368_game_task(char *self, s32 arg1);
+extern s32 func_09AC3368_game_task(char *self, u8 arg1);
 
 void func_09AD23D0_game_task(char *p) {
     Ent *e = D_09BB8B5C_game_task[*(u8 *)(p + 0x1E8)].p0;

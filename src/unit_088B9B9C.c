@@ -7,7 +7,7 @@ typedef short s16;
 
 extern char D_089BAB98;
 extern char D_089BAC80;
-extern int func_08897298(char **);
+extern void func_08897298(char **);
 
 char **func_088B9B9C(char **arg0, s16 arg1) {
     if (arg0 != 0) {

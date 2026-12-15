@@ -26,11 +26,11 @@ extern Obj *func_0889F4BC(void);
 extern Obj *func_0889F4F0(void);
 extern void func_088A0A9C(void *);
 extern u32 func_088A3554(void);
-extern void func_0889FD08(Obj *);
+extern s32 func_0889FD08(Obj *);
 extern void func_088A42F0(Inner *);
 extern u32 func_088A3560(void);
-extern void func_088A00B0(Obj *);
-extern void func_088A00D0(void);
+extern s32 func_088A00B0(Obj *);
+extern s32 func_088A00D0(void);
 
 s32 func_0889FB94(void) {
     Obj *obj;

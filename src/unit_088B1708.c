@@ -28,11 +28,11 @@ extern char D_09A28B98[];
 extern u8 D_09A299A8;
 
 extern void func_088B1A18(void);
-extern void func_088B6A08(s32, s32, s32);
+extern void func_088B6A08(u16, s32, s32);
 extern s32 func_088B6F64(s32, void (*)(void), s32, s32);
-extern s32 func_088B6A80(s32);
+extern void func_088B6A80(s32);
 extern u16 func_088B33BC(char *, u8);
-extern void func_088B3328(char *, u8);
+extern s32 func_088B3328(char *, u8);
 extern u8 func_088B32B8(void);
 extern void func_088B21D0(Id *, u8);
 extern s32 func_088AFB48(char *);

@@ -14,7 +14,7 @@ typedef int s32;
 typedef unsigned short u16;
 
 extern "C" {
-extern bool func_09C19580_game_sub(s32 *, s32);
+extern bool func_09C19580_game_sub(s32 *, u16);
 }
 
 extern "C" bool func_09C19080_game_sub(s32 *p, u16 k)

@@ -20,9 +20,9 @@ extern "C" {
 extern u8 *D_089CC434;
 extern char *D_089CC438;
 extern s32 D_08A62D8C;
-extern void func_088B3744(u8 *);
+extern s32 func_088B3744(u8 *);
 extern void func_0889CD24(char *, u8 *);
-extern void func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void memset(void *, s32, s32);
 void func_0889BFA0(Arg *arg0);
 }

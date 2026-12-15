@@ -8,7 +8,7 @@ extern char D_089B2148[];
 
 extern int func_0880D9EC(char *, ...);
 extern s32 func_088A1554(s32 *);
-extern void func_088A16A4(s32 *, void *);
+extern s32 func_088A16A4(s32 *, void *);
 
 s32 func_0889F8F4(s32 arg0, s32 *arg1, s32 *arg2) {
     s32 ret = 0;

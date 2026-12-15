@@ -54,7 +54,7 @@ extern s32 func_08814114(char *arg0, u8 *arg1, char *arg2);
 extern void func_08860B24(s32, char *);
 extern void func_08860EC0(s32, char *);
 extern void func_08860C54(s32);
-extern void func_08861184(s32, s32);
+extern void func_08861184(s32, s8);
 
 void func_09A91F28_game_task(char *o) {
     s32 *p;

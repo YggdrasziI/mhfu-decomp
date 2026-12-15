@@ -12,7 +12,7 @@ typedef struct {
 } T14;
 
 extern s32 func_088A748C(Session *);
-extern int func_088A84B4(void *, s32, s32);
+extern void func_088A84B4(void *, s32, unsigned char);
 extern s32 func_088AAED0(T14 *);
 
 s32 func_088A7788(Session *arg0) {

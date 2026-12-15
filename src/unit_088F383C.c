@@ -17,7 +17,7 @@ typedef unsigned int u32;
 
 extern s32 D_08A62D8C;
 extern s32 D_08A62C6C;
-extern void func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 
 #define S8(o) (*(s8 *)(arg0 + (o)))
 #define SOUND(n) func_08883988(D_08A62D8C, 0, (n), 0, 0, 0, 0, 0, 0)

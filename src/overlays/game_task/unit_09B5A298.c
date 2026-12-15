@@ -10,7 +10,7 @@ typedef int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-extern void func_09AD8778_game_task(char *, s32);
+extern void func_09AD8778_game_task(char *, u8);
 extern void func_09ABAEF0_game_task(char *);
 extern void func_09AC5228_game_task(char *, s32, s32, s32);
 extern s32 func_08864408(f32, char *, s32);

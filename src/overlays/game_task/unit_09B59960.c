@@ -13,16 +13,16 @@ typedef float f32;
 
 extern void func_09B588A0_game_task(char *);
 extern void func_09B58988_game_task(char *);
-extern void func_09B589F8_game_task(char *, s32);
-extern void func_09B58CE8_game_task(char *, s32, s32);
-extern void func_09B58E78_game_task(char *, s32);
-extern void func_09B58F88_game_task(char *, s32);
+extern void func_09B589F8_game_task(char *, signed char);
+extern void func_09B58CE8_game_task(char *, signed char, signed char);
+extern void func_09B58E78_game_task(char *, signed char);
+extern void func_09B58F88_game_task(char *, signed char);
 extern void func_09B59090_game_task(char *);
-extern void func_09B59180_game_task(char *, s32);
+extern void func_09B59180_game_task(char *, signed char);
 extern void func_09B592F8_game_task(char *);
 extern void func_09B59588_game_task(char *);
 extern void func_09B596A0_game_task(char *);
-extern void func_09B59780_game_task(char *, s32);
+extern void func_09B59780_game_task(char *, signed char);
 extern void func_09B58730_game_task(char *);
 
 void func_09B59960_game_task(char *p) {

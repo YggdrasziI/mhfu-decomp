@@ -36,8 +36,8 @@ typedef struct Obj {
 } Obj;
 
 extern char *D_08A631A0;
-extern u32 func_088900C4(char *, s32);
-extern void func_09C7F420_game_sub(void *, u16, s32, s32, f32);
+extern u16 func_088900C4(char *, s32);
+extern void func_09C7F420_game_sub(void *, s32, s32, s32, f32);
 extern void func_09CB9A60_game_sub(Vec *, s16, f32);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {

@@ -33,7 +33,7 @@ static inline void vec_xform(Mtx *m, Vec *src, Vec *dst) {
 
 extern s32 func_08864348(float, char *, s32);
 extern void func_08865E64(char *);
-extern void func_08865DD4(char *, s32);
+extern s32 func_08865DD4(char *, s16);
 extern void func_08865E94(char *);
 extern void func_09AC5228_game_task(char *, s32, s32, s32);
 extern void func_09AC8630_game_task(char *, s32, s32);

@@ -13,7 +13,7 @@ typedef int s32;
 extern "C" {
 
 extern char *D_089CC438;
-extern int func_088966C0(void *, s32);
+extern int func_088966C0(void *, u16);
 extern u8 func_08896C10(s32, s32);
 
 void func_08895EA0(char *arg0) {

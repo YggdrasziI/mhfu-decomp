@@ -10,7 +10,7 @@ typedef int s32;
 
 extern "C" {
 
-extern int func_0884FAC4(s32, s32);
+extern void func_0884FAC4(s32, s32);
 extern s32 func_0884FB38(s32, s32);
 
 void func_08856BC8(char *arg0) {

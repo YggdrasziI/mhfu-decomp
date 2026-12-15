@@ -16,7 +16,7 @@ typedef struct {
     Entry entries[0x200];
 } Work;
 
-extern int func_08859C40(void *, s32);
+extern void func_08859C40(void *, s32);
 
 void func_088987D4(Work *arg0, s32 arg1) {
     s32 i;

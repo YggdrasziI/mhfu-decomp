@@ -263,7 +263,7 @@ extern void func_088DA940(Obj *, Rec10 *);
 extern void func_09A681B8_game_task(Obj *);
 extern void func_09C60CA0(Obj *, s32, s32, s32, s32, f32);
 extern void func_09A75930_game_task(Obj *, s32, s32, s32);
-extern void func_09A77750_game_task(Obj *, s32);
+extern void func_09A77750_game_task(Obj *, u8);
 extern void func_09C57BA0(Obj *, s32);
 
 void func_09A74148_game_task(Obj *o) {

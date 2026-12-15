@@ -92,11 +92,11 @@ extern char D_09CF5F78_game_sub[];
 
 extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
 extern void func_08862354(Mtx *, char *);
-extern s32 func_08862748(char *, s32);
+extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);
 extern void func_08862E00(void *arg0, u16 arg1, u8 arg2);
-extern s32 func_088629DC(char *, u16, u8, u8, u8);
-extern s32 func_08862800(char *, u16, u8, u8, u8);
+extern void func_088629DC(char *, u16, u8, u8, u8);
+extern void func_08862800(char *, u16, u8, u8, u8);
 extern void func_0886171C(char *, s32, char *, s32);
 extern void func_08852200(s32 arg0, f32 x, char *k, Vec *out);
 extern void func_088522CC(s32 arg0, char *p, s32 t, Col *out);

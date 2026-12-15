@@ -14,7 +14,7 @@ extern s8 D_09A202B4;
 extern s32 D_09A202C8;
 extern s32 D_09A202D0;
 extern int func_088ADBA4(s32);
-extern int func_088AE988(s32);
+extern void func_088AE988(s32);
 extern void func_088AEC3C(void);
 extern void func_088AF020(void);
 extern s32 func_088AFC34(s32, s32, char *);

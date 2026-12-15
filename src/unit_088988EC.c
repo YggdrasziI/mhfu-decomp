@@ -6,8 +6,8 @@
 typedef signed char s8;
 typedef int s32;
 
-extern int func_0889E440(char *);
-extern int func_0889E670(char *);
+extern void func_0889E440(char *);
+extern void func_0889E670(char *);
 
 void func_088988EC(char *arg0) {
     *(s32 *)(arg0 + 0x12C0) = 0;

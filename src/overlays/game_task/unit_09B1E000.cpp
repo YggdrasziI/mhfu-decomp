@@ -156,14 +156,14 @@ extern u16 D_09CE5220[];
 
 extern s32 func_0884FB38(char *, s32);
 extern void func_08865A9C(VObj *, s32);
-extern void func_08865F24(VObj *, Vec *, s32);
+extern void func_08865F24(VObj *, Vec *, s16);
 extern s32 func_08866284(VObj *);
 extern s32 func_09C400D0(char *a0, char *pos, char *out, char *rec);
 extern s32 func_09AC9810_game_task(VObj *p);
 extern s32 func_09AC7908_game_task(VObj *p, s32 *out);
 extern void func_09AC9A20_game_task(VObj *p);
 extern void func_09AC9A58_game_task(VObj *p);
-extern void func_09ACB3E0_game_task(VObj *, s32, s32, s32, s32, Vec *, s32);
+extern s32 func_09ACB3E0_game_task(VObj *, s32, s32, s32, s32, Vec *, s32);
 extern s32 func_09B28EE8_game_task(VObj *p, u16 id);
 extern void func_09AD3128_game_task(VObj *p);
 extern void func_09AD4FC0_game_task(VObj *p, u16 a, u16 b);

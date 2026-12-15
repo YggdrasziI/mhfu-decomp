@@ -12,7 +12,7 @@ void func_09B543E8_game_task(char *o);
 void func_09B54628_game_task(char *o, u8 k);
 void func_09B547B0_game_task(char *o);
 void func_09B54820_game_task(char *o, s32 k);
-void func_09B549E0_game_task(char *o, s32 k);
+void func_09B549E0_game_task(char *o, short k);
 
 /* func_09B54DE0_game_task: dispatch on the byte at +0x299. */
 void func_09B54DE0_game_task(char *o) {

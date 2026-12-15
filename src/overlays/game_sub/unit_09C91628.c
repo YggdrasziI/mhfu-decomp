@@ -13,7 +13,7 @@ typedef float f32;
 
 typedef struct Mtx { f32 m[16]; } __attribute__((aligned(16))) Mtx;
 
-extern s32 func_088629DC(char *, s32, u8, u8, u8);
+extern void func_088629DC(char *, u16, u8, u8, u8);
 extern void func_08862354(Mtx *, char *);
 extern void func_0886171C(char *, s32, char *, s32);
 

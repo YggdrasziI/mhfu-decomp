@@ -6,7 +6,7 @@
 typedef int s32;
 
 extern s32 D_08A631A0;
-extern int func_0888FD38(s32);
+extern void func_0888FD38(s32);
 extern void func_0890DE0C(void);
 extern void func_0890DE14(void);
 extern int sceKernelChangeThreadPriority(s32, s32);

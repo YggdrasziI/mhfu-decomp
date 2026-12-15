@@ -12,7 +12,7 @@ extern char *D_089CC438;
 extern s32 D_08A62D8C;
 
 extern u16 *func_08856884(char *, s32);
-extern void func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 
 void func_09AA73A8_game_task(char *p, u8 x) {
     u16 *e = func_08856884(D_089CC438, *(u16 *)(p + 0x648));

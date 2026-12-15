@@ -10,7 +10,7 @@
  */
 
 extern char D_089BE0C0;
-extern void func_09C56E00_game_sub(char *);
+extern void * func_09C56E00_game_sub(char *);
 
 char *func_09CB1438_game_sub(char *p) {
     func_09C56E00_game_sub(p);

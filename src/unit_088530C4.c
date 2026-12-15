@@ -13,10 +13,10 @@ typedef unsigned short u16;
 extern s32 D_089CBBE8;
 extern s32 func_088167F4(s32, char *);
 extern void func_088538B4(char *, char *, char *, s32);
-extern s32 func_0885168C(char *, s32);
-extern s32 func_08851698(char *, s32);
-extern void func_08816730(s32, char *, s32, s32);
-extern s32 func_0885320C(char *, char *, char *, char *, s32, s32);
+extern s32 func_0885168C(char *, u16);
+extern s32 func_08851698(char *, u16);
+extern s32 func_08816730(s32, char *, s32, s32);
+extern s32 func_0885320C(char *, char *, char *, char *, s32, signed char);
 
 s32 func_088530C4(char *arg0, char *arg1, s32 arg2) {
     char bufA0[0x200];

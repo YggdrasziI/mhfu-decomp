@@ -11,7 +11,7 @@ typedef int s32;
 extern "C" {
 
 extern s32 func_0883BA38(s32, s32);
-extern s32 func_08848D30(s32);
+extern void func_08848D30(s32);
 
 void func_0882A988(char *arg0, s32 arg1) {
     if ((*(u8 *)((*(char **)(arg0 + 0x530)) + 0x1E0) != 0) == 1) {

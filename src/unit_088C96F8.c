@@ -18,8 +18,8 @@ typedef struct Mtx {
     f32 m[16];
 } __attribute__((aligned(16))) Mtx;
 
-extern s32 func_0886171C(char *, s32, char *, s32);
-extern s32 func_08862354(char *, char *);
+extern void func_0886171C(char *, s32, char *, s32);
+extern void func_08862354(char *, char *);
 
 static inline f32 sin_vfpu(f32 x) {
     f32 r;

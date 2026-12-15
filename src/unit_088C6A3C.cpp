@@ -13,7 +13,7 @@ typedef struct V18_0 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual
 extern "C" {
 
 extern char D_089B4F3C;
-extern s32 func_088C6B84(s32);
+extern void func_088C6B84(s32);
 
 void func_088C6A3C(char *arg0) {
     char **temp_v0;

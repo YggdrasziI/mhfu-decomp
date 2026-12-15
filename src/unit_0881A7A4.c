@@ -17,7 +17,7 @@ typedef struct Range {
     s16 hi;
 } Range;
 
-extern s32 func_0882A9DC(char *, u16, u16, s32);
+extern void func_0882A9DC(char *, u16, u16, s32);
 
 s16 func_0881A7A4(char *a, Range *r, s32 x, s32 y, s16 v)
 {

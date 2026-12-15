@@ -21,7 +21,7 @@ extern s32 D_09A4F0C4;
 extern Pick D_09BD8DD8_game_task[];
 extern u8 D_089B5440[];
 
-extern char *func_088DCEBC(s32, u8);
+extern char *func_088DCEBC(s32, s32);
 extern u16 func_088900C4(char *, s32);
 extern s16 func_088569F8(char *, u16);
 extern void func_09AC8630_game_task(char *, s32, s32);

@@ -6,10 +6,10 @@ typedef unsigned short u16;
 
 extern char *D_089CC438;
 extern s32 D_09A4F0C4;
-extern char *func_088DCEBC(s32, u8);
+extern char *func_088DCEBC(s32, s32);
 extern void func_09AC5228_game_task(char *, s32, s32, s32);
 extern void func_09AC8630_game_task(char *, s32, s32);
-extern void func_09AFAAB0_game_task(char *, s32, s32, s32);
+extern void func_09AFAAB0_game_task(char *, u8, u16, u16);
 extern s32 func_09AF9DB0_game_task(char *);
 
 static inline u8 test_bc(char *p) {

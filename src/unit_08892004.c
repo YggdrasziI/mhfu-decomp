@@ -6,7 +6,7 @@
 #include "libc/stdarg.h"
 
 extern void *memset(void *, int, unsigned int);
-extern void func_08893C6C(char *, char *, int, char *, va_list, int);
+extern int func_08893C6C(char *, char *, int, char *, va_list, unsigned char);
 extern void func_088921FC(char *, int, char *);
 
 void func_08892004(char *arg0, char *arg1, ...) {

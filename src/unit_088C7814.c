@@ -9,9 +9,9 @@ typedef int s32;
 
 extern char D_089BAB28;
 extern char D_089BACDC;
-extern void func_088614DC(char *);
-extern int func_08861604(char *, s32);
-extern int func_088CAF4C(char *);
+extern void * func_088614DC(char *);
+extern int func_08861604(char *, s16);
+extern void func_088CAF4C(char *);
 
 char *func_088C7814(char *arg0) {
     func_088614DC(arg0);

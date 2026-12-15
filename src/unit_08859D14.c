@@ -58,15 +58,15 @@ extern u16 D_089ACA88;
 extern u16 D_089ACA8A;
 extern u16 D_089AD058[];
 
-extern void func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern char *func_0885151C(char *, u16);
-extern char *func_08851528(char *, s32);
-extern char *func_08851598(char *, s32);
+extern char *func_08851528(char *, u16);
+extern char *func_08851598(char *, u16);
 extern int func_0880E8F0(char *, char *, ...);
 extern char *func_0880EBF0(char *, s32);
 extern s32 func_08890F70(char *, char *);
 extern s32 func_08891074(char *, char *);
-extern s32 func_0885A23C(Box *);
+extern void func_0885A23C(Box *);
 
 void func_08859D14(Box *arg0) {
     s16 maxw;

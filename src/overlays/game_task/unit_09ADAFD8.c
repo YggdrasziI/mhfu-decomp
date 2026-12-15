@@ -9,7 +9,7 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 
-extern s32 func_08862748(s32, s32);
+extern u8 func_08862748(s32, s32);
 extern u8 *func_08862768(s32, s32, s32);
 
 /* Sets byte 3 of the 16-byte entries of the table at o + 0x58 listed by

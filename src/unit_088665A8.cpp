@@ -14,7 +14,7 @@ struct Obj {
 extern "C" {
 
 extern void func_08859AE4(void *, void *, s32);
-extern int func_08859C40(void *, Obj *);
+extern void func_08859C40(void *, Obj *);
 
 void func_088665A8(char *arg0) {
     s32 i;

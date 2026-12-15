@@ -97,7 +97,7 @@ struct Obj {
 };
 
 extern "C" {
-extern void func_09ACC180_game_task(Obj *o, s16 v);
+extern void func_09ACC180_game_task(Obj *o, s32 v);
 extern void func_09AD37F8_game_task(Obj *o, s16 n);
 extern void func_09AD23D0_game_task(Obj *);
 extern void func_09ABAEF0_game_task(Obj *);

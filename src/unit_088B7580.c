@@ -7,7 +7,7 @@ typedef unsigned char u8;
 typedef int s32;
 
 extern u8 D_09A1FDE9;
-extern int func_088B6A80(s32);
+extern void func_088B6A80(s32);
 
 void func_088B7580(void) {
     if (D_09A1FDE9 == 0) {

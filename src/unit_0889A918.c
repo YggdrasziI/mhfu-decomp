@@ -12,10 +12,10 @@ typedef struct { f32 a, b; } F2;
 typedef struct { f32 a, b, c; } F3;
 typedef struct { F3 p0; F2 p1; } C3_2;
 
-extern void func_0889CF34(char *, s32);
+extern void func_0889CF34(char *, u8);
 extern s32 func_0889C518(char *);
 extern void func_0889CD24(char *, s32);
-extern void func_0889D244(char *, s32);
+extern void func_0889D244(char *, u8);
 extern void func_0889D6EC(char *);
 
 void func_0889A918(char *arg0) {

@@ -7113,6 +7113,18 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   does not parse `asm {}` helpers: move them to a header included through
   `#pragma _permuter b64literal`, with the prototypes in
   `#pragma _permuter latedefine start/end`.
+- Declared callee types shape the caller's code. Aligning every declaration on
+  the matching C definition of its callee (2026-12-15, `tools/psp/prototypes.py`
+  type check) changed the code of 857 callers out of about 2240: a u8 or u16
+  result or argument declared `s32` in one caller and `u8` in another, each
+  matching only with its own (func_09D22340_em20 is defined `u8` and matches
+  only so; its caller in em20 unit_09D1F480 matches only with a `s32`
+  declaration). The definition is not the reference for a caller's
+  declaration: keep the one that matches, the type check lists these cases
+  as known problems.
+  Arguments that callers pass but the definition does not read are part of
+  the prototype: adding them to the definition (355 definitions) left every
+  module unchanged.
 
 ## Open symptoms
 

@@ -6,7 +6,7 @@
 typedef int s32;
 
 extern s32 D_09A0B5B0;
-extern int func_0889EF04(s32);
+extern void func_0889EF04(s32);
 extern int sceKernelStartVTimer(s32);
 
 s32 func_0889F018(void) {

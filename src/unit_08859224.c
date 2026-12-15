@@ -6,7 +6,7 @@
 typedef int s32;
 
 extern char D_0899CD34;
-extern int func_088592E4(char *);
+extern void func_088592E4(char *);
 extern s32 sceGeListEnQueue(char *, s32, s32, s32);
 extern int sceGeListSync(s32, s32);
 

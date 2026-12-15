@@ -19,7 +19,7 @@ extern "C" {
 extern char *D_08A62C5C;
 extern int memset(void *, s32, s32);
 extern s32 func_08859B44(void *, s32, s32);
-extern int func_08859C40(void *, s32);
+extern void func_08859C40(void *, s32);
 extern s32 func_08864544(s32, s32);
 extern s32 func_09A72C50(s32);
 extern void func_088DC1F0(s32, s32);

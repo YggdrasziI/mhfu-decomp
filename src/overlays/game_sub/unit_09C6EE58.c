@@ -6,7 +6,7 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern s32 D_08A62D8C;
-void func_08883B54(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, s32);
+s32 func_08883B54(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
 
 void func_09C6EE58_game_sub(char *p, s32 arg1)
 {

@@ -10,7 +10,7 @@ typedef unsigned short u16;
 typedef int s32;
 
 extern void func_09A75930_game_task(char *p, s32 a, s32 b, s32 c);
-extern void func_09A77750_game_task(char *p, s32 a);
+extern void func_09A77750_game_task(char *p, u8 a);
 
 void func_09A82838_game_task(char *p) {
     switch (*(u8 *)(p + 0x120C)) {

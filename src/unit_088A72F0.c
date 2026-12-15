@@ -5,7 +5,7 @@
 
 typedef int s32;
 
-extern void func_088A9CE8(void);
+extern s32 func_088A9CE8(void);
 extern void func_088A9E28(s32);
 extern void func_088A9E60(void);
 

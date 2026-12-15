@@ -43,7 +43,7 @@ extern u8 D_09CE9E71_game_sub[];
 extern u8 D_09CE9E72_game_sub[];
 
 extern void func_08862354(Mtx *, char *);
-extern s32 func_08862748(char *, s32);
+extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);
 extern void func_0886171C(Mdl *, s32, char *, s32);
 

@@ -25,8 +25,8 @@ typedef struct Xf {
     f32 sx, sy, sz;
 } Xf;
 
-extern s32 func_08862354(char *, char *);
-extern s32 func_0886171C(char *, s32, char *, s32);
+extern void func_08862354(char *, char *);
+extern void func_0886171C(char *, s32, char *, s32);
 
 static inline void mtx_identity(float *dst) {
     asm {

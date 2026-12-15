@@ -7,7 +7,7 @@ typedef int s32;
 
 extern char *D_08A62D94;
 extern void func_08886568(char *);
-extern int func_088865D0(char *);
+extern void func_088865D0(char *);
 
 char *func_0888637C(char *arg0) {
     D_08A62D94 = arg0;

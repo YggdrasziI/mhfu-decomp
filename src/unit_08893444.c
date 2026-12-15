@@ -41,7 +41,7 @@ typedef struct {
 } Surface;
 
 extern s32 D_089CBBE0;
-extern void func_088125A4(s32, s32, Surface *);
+extern s32 func_088125A4(s32, u8, Surface *);
 extern s32 func_08894874(s32, s32);
 extern s32 sceFontGetCharInfo(s32, s32, CharInfo *);
 extern s32 sceFontGetCharGlyphImage(s32, s32, GlyphImage *);

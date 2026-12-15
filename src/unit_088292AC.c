@@ -27,7 +27,7 @@ extern s32 func_088295C0(s32, char *);
 extern u16 func_088D7AD8(char *, u16, u8);
 extern void func_088D8000(char *);
 extern void func_0885C5DC(Rec *, u32);
-extern int func_088D893C(char *);
+extern void func_088D893C(char *);
 
 void func_088292AC(s32 arg0, u8 arg1) {
     Rec a;

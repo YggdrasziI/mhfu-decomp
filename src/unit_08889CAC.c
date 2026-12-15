@@ -25,7 +25,7 @@ extern f32 D_08933C20;
 extern f32 D_08933C24;
 extern f32 D_08933C28;
 
-extern s32 func_0888D888(void);
+extern u8 func_0888D888(void);
 extern s32 func_09A8B888(char *);
 extern s32 func_088D27CC(char *);
 extern s32 func_08830F74(char *);

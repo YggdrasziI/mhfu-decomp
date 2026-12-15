@@ -27,7 +27,7 @@ typedef struct Tbl {
 
 extern Tbl D_09BB8B5C_game_task[];
 
-extern s32 func_09AD7708_game_task(char *p, s32 arg1);
+extern s32 func_09AD7708_game_task(char *p, unsigned short arg1);
 
 void func_09AD37F8_game_task(char *p, s16 v) {
     Ent *e = D_09BB8B5C_game_task[*(u8 *)(p + 0x1E8)].p0;

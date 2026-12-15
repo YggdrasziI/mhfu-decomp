@@ -26,7 +26,7 @@ extern char *D_089CC438;
 extern char D_09BB8B08_game_task[];
 
 extern Vec3 *func_09AD1D08_game_task(char *, char *);
-extern s32 func_09AC9640_game_task(char *, s32);
+extern s32 func_09AC9640_game_task(char *, u8);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     asm {

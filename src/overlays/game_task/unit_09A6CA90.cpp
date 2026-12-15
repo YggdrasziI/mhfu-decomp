@@ -50,7 +50,7 @@ struct Obj {
 };
 
 extern "C" {
-extern s32 func_088D6A1C(Obj *, s32);
+extern s32 func_088D6A1C(Obj *, u8);
 extern void func_09A67E68_game_task(Obj *, s16, s32);
 extern void func_09A6A498_game_task(Obj *, s32);
 }

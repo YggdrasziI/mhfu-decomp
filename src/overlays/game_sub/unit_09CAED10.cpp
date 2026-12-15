@@ -69,7 +69,7 @@ extern char *D_09D19760_game_sub;
 
 extern Node *func_09C2FE20_game_sub(char *);
 extern void func_09CAFDD8_game_sub(Node *, s32, s32, s32, s32, s32);
-extern s32 func_09CAFDF0_game_sub(Node *);
+extern u8 func_09CAFDF0_game_sub(Node *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {

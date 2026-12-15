@@ -15,7 +15,7 @@ extern char *D_09A0B544;
 
 extern void func_0883488C(char *, s32);
 extern void func_0883A758(void *p, int a, int b, int c, int d);
-extern void func_0883A07C(char *, u8, u8 *);
+extern void func_0883A07C(char *, s32, u8 *);
 
 static inline s32 cmp6(u8 *a, char *obj) {
     s32 k;

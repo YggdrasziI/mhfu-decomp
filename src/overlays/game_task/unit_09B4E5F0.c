@@ -8,7 +8,7 @@
  */
 typedef int s32;
 
-extern s32 func_09ACB940_game_task(char *, s32, s32, s32);
+extern void func_09ACB940_game_task(char *, s32, s32, s32);
 
 void func_09B4E5F0_game_task(char *p, s32 a1) {
     func_09ACB940_game_task(p, a1, 2, 6);

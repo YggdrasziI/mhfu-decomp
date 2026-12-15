@@ -21,7 +21,7 @@ typedef struct Toggle {
 extern s32 D_08A62C74;
 extern s32 D_08A62C6C;
 extern s32 D_08A62D8C;
-extern void func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 
 s32 func_09C2B9B0_game_sub(Toggle *p)
 {

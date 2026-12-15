@@ -186,7 +186,7 @@ static inline void vec_copy(Vec *dst, Vec *src) {
     }
 }
 
-extern void func_09AB9FC8_game_task(char *self, u8 id, Vec *out, s32 flag);
+extern s32 func_09AB9FC8_game_task(char *self, u8 id, Vec *out, s32 flag);
 
 void func_09ACF6B0_game_task(char *self, s32 *out, f32 dy, f32 dx) {
     Vec t;

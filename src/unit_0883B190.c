@@ -24,9 +24,9 @@ extern s32 func_0883B3D4(char *, s32);
 extern s32 func_0889D7E8(s32, s32);
 extern void func_0883ABE0(char *, s32);
 extern void func_0883AE3C(char *, s32);
-extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern char *func_09A7B790(s32, u16);
-extern void func_088307BC(char *, char *);
+extern u8 func_088307BC(char *, char *);
 extern void func_0883448C(char *);
 
 u16 func_0883B190(char *p, u16 b) {

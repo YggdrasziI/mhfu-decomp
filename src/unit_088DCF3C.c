@@ -4,7 +4,7 @@
  */
 
 extern char D_089BAE28;
-extern void func_088CE05C(char **);
+extern void * func_088CE05C(char **);
 
 char **func_088DCF3C(char **arg0) {
     func_088CE05C(arg0);

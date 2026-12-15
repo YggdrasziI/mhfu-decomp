@@ -24,8 +24,8 @@ extern char *D_089CC438;
 extern s32 func_0886A30C(char *, s32);
 extern s32 func_0886F78C(char *);
 extern Pair *func_08856884(char *, s32);
-extern s32 func_088D7904(s32, s32, s32);
-extern int func_0886C8AC(char *, s32);
+extern u16 func_088D7904(s32, s32, s16);
+extern void func_0886C8AC(char *, s32);
 
 s32 func_0886C914(char *arg0, s32 arg1) {
     s32 i;

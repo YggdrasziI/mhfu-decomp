@@ -6,7 +6,7 @@
 
 typedef int s32;
 
-extern void func_09B8C320_game_task(void *);
+extern void * func_09B8C320_game_task(void *);
 extern void func_09B8C3D0_game_task(void *, s32);
 extern void func_09B8C358_game_task(void *, s32);
 

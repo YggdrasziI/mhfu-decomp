@@ -32,7 +32,7 @@ extern char D_09BB8288_game_task[];
 extern char *D_089CC438;
 
 extern s32 func_08864348(char *, s32, float);
-extern void func_08865F24(char *, Vec *, s32);
+extern void func_08865F24(char *, Vec *, s16);
 extern f32 func_088526B4(char *);
 extern s32 func_09CAEEE8(s32, s32, s32, s32, s32, Vec *, Vec *, char *, char *, char *, char *);
 extern s32 func_09CAEB30(s32, s32, s32, s32, s32, s32, s32, Vec *, Vec *, char *, char *, char *, char *);

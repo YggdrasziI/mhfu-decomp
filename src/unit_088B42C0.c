@@ -68,7 +68,7 @@ extern Rec16 D_09A291BC;
 
 extern char *func_088AFE78(void);
 extern s32 func_088B6BC4(void);
-extern void func_088B4E54(Res14 *, Rec64 *, Rec16 *, u16);
+extern void func_088B4E54(Res14 *, Rec64 *, Rec16 *, s32);
 extern void func_088B7A50(s32);
 extern char *func_088B6BFC(Res14 *, void (*)(s32), s32);
 extern void func_088B45FC(s32);

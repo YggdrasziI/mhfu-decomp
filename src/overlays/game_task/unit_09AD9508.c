@@ -14,8 +14,8 @@ typedef struct Vec {
 } __attribute__((aligned(16))) Vec;
 
 extern s32 D_09A4F0C4;
-extern char *func_088DCEBC(s32, u8);
-extern void func_09AB9FC8_game_task(char *self, u8 id, Vec *out, s32 flag);
+extern char *func_088DCEBC(s32, s32);
+extern s32 func_09AB9FC8_game_task(char *self, u8 id, Vec *out, s32 flag);
 extern void func_08865C2C(char *self, Vec *out, u16 idx, Vec *base);
 extern u16 func_09AC8AF0_game_task(char *self, Vec *a, Vec *b);
 

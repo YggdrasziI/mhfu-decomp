@@ -4,7 +4,7 @@
  */
 
 extern char D_09A1DB60;
-extern void func_088AC870(char *);
+extern int func_088AC870(char *);
 
 void func_088ACC54(void) {
     func_088AC870(&D_09A1DB60);

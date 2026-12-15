@@ -7,7 +7,7 @@ typedef unsigned char u8;
 typedef int s32;
 
 void func_09B107E8_game_task(void *obj, s32 arg);
-void func_09B108C8_game_task(void *obj, s32 arg);
+void func_09B108C8_game_task(void *obj, short arg);
 void func_09B109F8_game_task(void *obj, s32 arg);
 void func_09B10B40_game_task(void *obj);
 void func_09B10C40_game_task(void *obj);
@@ -17,7 +17,7 @@ void func_09B11020_game_task(void *obj);
 void func_09B11308_game_task(void *obj);
 void func_09B113D8_game_task(void *obj);
 void func_09B117C0_game_task(void *obj);
-void func_09B118E0_game_task(void *obj, s32 arg);
+void func_09B118E0_game_task(void *obj, signed char arg);
 void func_09B11A48_game_task(void *obj);
 void func_09B11B48_game_task(void *obj);
 

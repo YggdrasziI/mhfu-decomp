@@ -10,7 +10,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-extern s32 func_0884FFCC(char *, s32);
+extern u16 func_0884FFCC(char *, s32);
 extern s32 func_08850338(char *, s32, u8 *);
 extern float D_0899C760[];
 

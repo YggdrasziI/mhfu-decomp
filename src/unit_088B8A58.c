@@ -88,14 +88,14 @@ extern s16 D_089B2B30;
 extern s32 func_08898898(s32, s32);
 extern int func_08859848(List *, s32, s32, s32, s32, Tex *);
 extern s32 func_0885981C(List *, u32);
-extern void func_088596C8(List *, s32 *, s32, s32);
-extern int func_08890E08(char *, s32);
+extern s32 func_088596C8(List *, s32 *, s32, s32);
+extern void func_08890E08(char *, s8);
 extern void func_08825DA8(char *);
 extern void func_08832B98(char *, s32);
 extern void func_08842F70(char *, u16, u16, f32, s32);
 extern s32 func_08890E48(char *, char *);
 extern void func_08890DE8(char *, s8, u8);
-extern void func_0889198C(char *, s32, s32, s32, s32, char *, s32, s32);
+extern void func_0889198C(char *, s16, s16, s32, s32, char *, s16, s16);
 
 #define SUBMIT_BODY(J)                                                         \
     s32 i;                                                                     \

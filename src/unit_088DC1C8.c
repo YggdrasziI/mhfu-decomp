@@ -6,7 +6,7 @@
 typedef int s32;
 
 extern s32 D_09A4F0D0;
-extern void func_088DDBD8(s32, s32, s32, s32);
+extern void func_088DDBD8(s32, s32, unsigned short, s32);
 extern void func_088DDF50(s32, s32);
 
 void func_088DC1C8(s32 arg0) {

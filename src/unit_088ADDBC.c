@@ -6,7 +6,7 @@
 typedef signed char s8;
 typedef int s32;
 
-extern int func_088ACC60(s32, s32);
+extern void func_088ACC60(unsigned char, s32);
 
 void func_088ADDBC(char *arg0) {
     func_088ACC60(2, 0);

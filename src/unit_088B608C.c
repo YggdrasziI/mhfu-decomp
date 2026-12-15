@@ -7,11 +7,11 @@ typedef int s32;
 
 extern char D_09A29174;
 extern char D_09A2917E;
-extern int func_088AEF64(char *);
-extern s32 func_088AEFE4(s32);
+extern void func_088AEF64(char *);
+extern s32 func_088AEFE4(signed char);
 extern int func_088AFE84(void);
 extern int func_088B03BC(char *, s32);
-extern int func_088B6B14(s32);
+extern void func_088B6B14(s32);
 
 void func_088B608C(void) {
     s32 temp_s0;

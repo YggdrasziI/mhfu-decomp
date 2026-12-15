@@ -19,12 +19,12 @@ typedef struct Vec {
 
 extern char *D_09C121B0_game_task;
 
-extern void func_09AB1420_game_task(char *, u8, s32, char *);
-extern void func_09A85200_game_task(char *, Vec *, s32, s32);
+extern s32 func_09AB1420_game_task(char *, s32, s32, char *);
+extern s32 func_09A85200_game_task(char *, Vec *, s32, u8);
 extern u8 func_09A87328_game_task(char *, char *);
 extern void func_09A75930_game_task(char *, s32, s32, s32);
-extern void func_09A77750_game_task(char *, s32);
-extern void func_088D8DA4(char *, u8, u8 *, s32, s8);
+extern void func_09A77750_game_task(char *, u8);
+extern void func_088D8DA4(char *, s32, u8 *, s8, s8);
 
 static inline char *find_entry(char *base, s16 id) {
     s32 i;

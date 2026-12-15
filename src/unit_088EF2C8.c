@@ -15,7 +15,7 @@ extern s16 D_09A4F0E8;
 extern s16 D_09A4F0EA;
 extern char D_09A4F0FC;
 extern char D_09B795C0;
-extern int func_088AD1EC(s32 *);
+extern void func_088AD1EC(s32 *);
 
 s32 jpeg_mem_init(void) {
     D_09A4F0D4 = 0x10;

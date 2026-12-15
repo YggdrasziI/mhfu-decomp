@@ -85,11 +85,11 @@ extern char *D_09A4F0D0;
 extern char *D_09A4F0C4;
 extern char *D_089CC438;
 
-extern void func_088DDBD8(char *, s32, s32, s32);
+extern void func_088DDBD8(char *, s32, u16, s32);
 extern s32 func_088DDF10(char *, s32);
-extern s32 func_088DBBBC(char *, s16);
-extern VObj *func_088DB608(char *, s16);
-extern s32 func_0885187C(char *, s16, s32);
+extern s32 func_088DBBBC(char *, s32);
+extern VObj *func_088DB608(char *, s32);
+extern s32 func_0885187C(char *, s32, s32);
 extern void func_088D2C14(VObj *);
 
 s32 func_088C0E58(char *arg0) {

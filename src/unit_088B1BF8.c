@@ -12,7 +12,7 @@ typedef int s32;
 extern u8 D_09A28878;
 extern s32 D_09A28870;
 
-extern void func_088B7078(char *, s32, s32);
+extern void func_088B7078(char *, u8, unsigned short);
 
 void func_088B1BF8(char *arg0) {
     if (D_09A28878 == 0) {

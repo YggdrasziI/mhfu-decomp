@@ -32,7 +32,7 @@ extern u16 D_09B04E08[];
 
 extern char *func_09A7B790(s32, u16);
 extern int func_0880E8F0(char *, char *, ...);
-extern void func_08830850(char *, char *);
+extern u8 func_08830850(char *, char *);
 
 void func_09C1E368_game_sub(char *arg0, u8 arg1)
 {
