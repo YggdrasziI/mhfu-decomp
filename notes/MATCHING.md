@@ -7135,6 +7135,13 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   `jr $ra`): assign the local, then `return` it (func_088846F4,
   func_08883FF0; `return f(...)` directly drops the store). A switch of
   forwarded calls: `return` in each case (func_088F0088).
+- A 64-bit argument (`u64`, `long long`) after one 32-bit argument goes to
+  the aligned pair $a2:$a3, $a1 unused (func_09C25E70_game_sub: `char *`,
+  `u64`; the code clears $a1 before reading it).
+- A branch-likely whose slot holds a copy of its target's first instruction
+  leaves the original just before the target; after an unconditional branch
+  nothing runs it (func_0889D8A8 at 0x0889DE0C). Tools reading the control
+  flow must not take it for a jump table case.
 
 ## Open symptoms
 
