@@ -140,7 +140,7 @@ static inline s32 find_ent(char *p) {
     return i;
 }
 
-extern "C" void func_09B0B1E8_game_task(Obj *obj) {
+extern "C" void func_09B0B1E8_game_task(Obj *obj, int arg1) {
     char *p = (char *)obj;
     Ent *e;
     s32 i;

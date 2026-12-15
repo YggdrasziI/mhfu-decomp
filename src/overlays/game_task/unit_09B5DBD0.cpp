@@ -66,7 +66,7 @@ extern "C" {
 extern void func_09AC5228_game_task(VObj *p, s32 idx, s32 a2, s32 a3);
 }
 
-extern "C" void func_09B5DBD0_game_task(VObj *p) {
+extern "C" void func_09B5DBD0_game_task(VObj *p, int arg1) {
     switch (p->b1D5) {
     case 0:
         p->b1D5++;
