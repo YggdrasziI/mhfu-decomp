@@ -119,6 +119,7 @@ segments:
       - [0xC2E0, c, overlays/em02/unit_09D26460]
       - [0xC2E8, c, overlays/em02/unit_09D26468]
       - [0xC378, asm, text_09D264F8]
+      - [0xC3D8, asm, text_09D26558]
       - [0xC4D0, c, overlays/em02/unit_09D26650]
       - [0xC4D8, c, overlays/em02/unit_09D26658]
       - [0xC538, c, overlays/em02/unit_09D266B8]

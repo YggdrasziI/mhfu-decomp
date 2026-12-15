@@ -80,6 +80,8 @@ segments:
       - [0xA28, asm, text_09D1ABA8]
       - [0xFE8, c, overlays/em55/unit_09D1B168]
       - [0xFF0, asm, text_09D1B170]
+      - [0x1370, c, overlays/em55/unit_09D1B4F0]
+      - [0x1470, asm, text_09D1B5F0]
       - [0x1518, c, overlays/em55/unit_09D1B698]
       - [0x15D0, asm, text_09D1B750]
       - [0x1C90, c, overlays/em55/unit_09D1BE10]

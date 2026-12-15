@@ -1,0 +1,30 @@
+/* unit_09D28C48: module em40 (ULES01213)
+ * Bounds (hypothesis): one function, func_09D28C48_em40.
+ * Same code as func_09D26B70_em14 (src/overlays/em14/unit_09D26B70.c) with other symbols.
+ */
+/* func_09D28C48_em40 (em14.ovl, ULES01213): sets the halfword at 0x2BA
+ * to 5, then dispatches on the state byte at 0x299 to one of four
+ * handlers. */
+
+void func_09D277E0_em40(char *self);
+void func_09D27A38_em40(char *self);
+void func_09D27C70_em40(char *self);
+void func_09D27F88_em40(char *self);
+
+void func_09D28C48_em40(char *self) {
+    *(short *)(self + 0x2BA) = 5;
+    switch (*(unsigned char *)(self + 0x299)) {
+    case 0:
+        func_09D277E0_em40(self);
+        break;
+    case 1:
+        func_09D27A38_em40(self);
+        break;
+    case 2:
+        func_09D27C70_em40(self);
+        break;
+    case 3:
+        func_09D27F88_em40(self);
+        break;
+    }
+}
