@@ -7125,6 +7125,12 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   Arguments that callers pass but the definition does not read are part of
   the prototype: adding them to the definition (355 definitions) left every
   module unchanged.
+- A function that ends by forwarding a call compiles the same with `f(...);`
+  and `return f(...);` when nothing follows the call: the result stays in
+  $v0. Defined `void`, it hides a result its callers use; 31 such definitions
+  now return it (2026-12-15). Not when the call is followed by other code or
+  a restored register moves $v0: func_088567C8, func_088846F4 and
+  func_09C68FE8_game_sub changed code with the `return` and stay `void`.
 
 ## Open symptoms
 
