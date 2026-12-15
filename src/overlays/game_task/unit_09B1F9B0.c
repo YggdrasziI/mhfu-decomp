@@ -15,7 +15,7 @@ extern void func_09B27728_game_task(char *);
  * wait on the flag at 0xBC before clearing the byte at 0x523 and calling
  * func_09B27728_game_task.
  */
-void func_09B1F9B0_game_task(char *o)
+void func_09B1F9B0_game_task(char *o, s32 arg1)
 {
     switch (*(u8 *)(o + 0x1D5)) {
     case 0:

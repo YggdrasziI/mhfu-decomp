@@ -11,7 +11,7 @@ extern char *D_08A62D90;
 extern u8 func_08886090(char *o);
 extern s32 func_088CDCB0(char *arg0);
 
-s32 func_09A63A28_game_task(void) {
+s32 func_09A63A28_game_task(s32 arg0) {
     if (*(s32 *)(D_09A4F06C + 0x88) == 1) {
         if (func_08886090(D_08A62D90) == 1) {
             return 0;

@@ -15,7 +15,7 @@ extern void func_09C19440(char *, s32);
 extern void func_09C19838(char *);
 extern void func_09C19B10(char *, s32);
 
-void func_09A5FD90_option_task(void) {
+void func_09A5FD90_option_task(s32 arg0) {
     char *p = D_089CBBEC;
     *(s8 *)(p + 0x534) = 9;
     func_08890E08(D_08A631A8, 0);

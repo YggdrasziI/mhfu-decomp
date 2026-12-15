@@ -2,5 +2,5 @@
  * Bounds (hypothesis): one function, func_09D1A720_em33.
  * Same code as func_0884DE34 (src/unit_0884DE34.c) with other symbols.
  */
-void func_09D1A720_em33(void) {
+void func_09D1A720_em33(int arg0) {
 }

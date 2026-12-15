@@ -4,6 +4,6 @@
  */
 
 /* func_09B16C60_game_task (game_task.ovl, ULES01213) */
-int func_09B16C60_game_task(void) {
+int func_09B16C60_game_task(int arg0) {
     return 0;
 }

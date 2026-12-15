@@ -39,7 +39,7 @@ typedef struct {
 extern char *D_08A631A0;
 extern u16 func_088900C4(char *, s32);
 
-void func_09C62D18_game_sub(Src *a, Dst *b)
+void func_09C62D18_game_sub(Src *a, Dst *b, s16 arg2)
 {
     f32 max;
 

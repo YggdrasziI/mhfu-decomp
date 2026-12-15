@@ -3,5 +3,5 @@
  * Bounds (hypothesis): one function, func_09B1CF08_game_task (empty).
  */
 
-void func_09B1CF08_game_task(void) {
+void func_09B1CF08_game_task(int arg0) {
 }

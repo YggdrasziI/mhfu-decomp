@@ -38,7 +38,7 @@ void func_09AD8778_game_task(Obj *o, s32 a);
 void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
 void func_09ACC3A0_game_task(Obj *o);
 
-void func_09B08340_game_task(Obj *obj) {
+void func_09B08340_game_task(Obj *obj, s32 arg1) {
     func_09AD8778_game_task(obj, 2);
     obj->mode4B6 = 2;
     switch (obj->state) {

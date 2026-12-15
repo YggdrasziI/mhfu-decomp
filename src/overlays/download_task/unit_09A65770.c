@@ -6,6 +6,6 @@ typedef int s32;
 
 extern s32 D_09AA8EF8_download_task;
 
-void func_09A65770_download_task(void) {
+void func_09A65770_download_task(s32 arg0, s32 arg1) {
     D_09AA8EF8_download_task = 0;
 }

@@ -15,7 +15,7 @@ extern void func_08886098(void *o, u8 v);
 extern void func_09A647C0_game_task(char *);
 extern void func_09A648E0_game_task(char *, u16);
 
-void func_09A63988_game_task(void) {
+void func_09A63988_game_task(s32 arg0) {
     char *p = D_09A4F06C;
     u16 r;
 

@@ -15,7 +15,7 @@ static inline u8 test_bit(char *o) {
     return (*(u16 *)(o + 0xBC) & 1) != 0;
 }
 
-void func_09B086A8_game_task(char *o) {
+void func_09B086A8_game_task(char *o, s32 arg1) {
     u8 s = *(u8 *)(o + 0x1D5);
     switch (s) {
     case 0:

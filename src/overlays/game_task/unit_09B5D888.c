@@ -2,5 +2,5 @@
  * Empty function (returns at once). Bounds are a hypothesis.
  */
 
-void func_09B5D888_game_task(void) {
+void func_09B5D888_game_task(int arg0) {
 }

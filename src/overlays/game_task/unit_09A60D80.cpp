@@ -39,7 +39,7 @@ extern void func_088817E8(char *, s32, s32);
 extern s32 func_088812B4(char *, s32, s32, s32, s32);
 extern u16 func_08886050(char *, u16);
 
-void func_09A60D80_game_task(void) {
+void func_09A60D80_game_task(s32 arg0) {
     u16 a;
     u16 b;
     s32 found;

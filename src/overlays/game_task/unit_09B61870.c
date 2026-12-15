@@ -16,7 +16,7 @@ extern s32 D_09A4F0C4;
 extern u8 D_0899D198[][0x18];
 extern char *func_088DCEBC(s32, u8);
 
-u8 func_09B61870_game_task(void) {
+u8 func_09B61870_game_task(s32 arg0) {
     s32 i;
     u8 r;
     char *p;

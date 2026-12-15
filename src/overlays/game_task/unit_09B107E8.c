@@ -13,7 +13,7 @@ extern void func_09B11CB0_game_task(char *, s32);
 extern void func_09B11F80_game_task(char *);
 extern void func_09B0FF38_game_task(char *);
 
-void func_09B107E8_game_task(char *o) {
+void func_09B107E8_game_task(char *o, s32 arg1) {
     f32 t;
     f32 c;
 

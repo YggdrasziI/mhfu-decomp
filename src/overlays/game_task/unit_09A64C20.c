@@ -25,7 +25,7 @@ static inline char *get_entry(s32 base, s32 i) {
     return *(char **)(i * 4 + base + 0x1220);
 }
 
-s32 func_09A64C20_game_task(void) {
+s32 func_09A64C20_game_task(s32 arg0) {
     s32 found;
     s32 j;
     u16 id;

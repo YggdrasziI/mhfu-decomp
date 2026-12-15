@@ -2,5 +2,5 @@
  * Bounds (hypothesis): one function, func_09D63130_stage181.
  * Same code as func_0884DE34 (src/unit_0884DE34.c) with other symbols.
  */
-void func_09D63130_stage181(void) {
+void func_09D63130_stage181(int arg0) {
 }

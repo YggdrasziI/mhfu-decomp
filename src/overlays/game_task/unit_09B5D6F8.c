@@ -2,5 +2,5 @@
  * Empty function (jr $ra). Bounds are a hypothesis.
  */
 
-void func_09B5D6F8_game_task(void) {
+void func_09B5D6F8_game_task(int arg0) {
 }

@@ -5,5 +5,5 @@
 
 /* func_09B4FC48_game_task: empty function. */
 
-void func_09B4FC48_game_task(void) {
+void func_09B4FC48_game_task(int arg0) {
 }

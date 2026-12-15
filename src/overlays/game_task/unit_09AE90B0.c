@@ -5,6 +5,6 @@
 
 typedef int s32;
 
-s32 func_09AE90B0_game_task(void) {
+s32 func_09AE90B0_game_task(s32 arg0) {
     return 0;
 }

@@ -52,7 +52,7 @@ extern Wt D_09CD12F8_game_sub[];
 extern Pair D_09CD1420_game_sub[];
 extern Pair D_09CD1428_game_sub[];
 
-void func_09C28DB8_game_sub(void) {
+void func_09C28DB8_game_sub(s32 arg0) {
     s32 cnt;
     s32 k1;
     s32 k2;

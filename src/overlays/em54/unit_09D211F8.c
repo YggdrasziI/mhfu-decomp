@@ -6,6 +6,6 @@ typedef int s32;
 
 extern void func_09D210D8_em54(s32, s32);
 
-void func_09D211F8_em54(s32 arg0, s32 arg1) {
+void func_09D211F8_em54(s32 arg0, s32 arg1, s32 arg2) {
     func_09D210D8_em54(arg0, arg1);
 }

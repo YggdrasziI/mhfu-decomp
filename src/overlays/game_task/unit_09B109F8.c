@@ -20,7 +20,7 @@ extern void func_09B64480_game_task(char *, char *, s32);
 extern void func_08865E40(char *);
 extern void func_09B0FF10_game_task(char *);
 
-void func_09B109F8_game_task(char *obj) {
+void func_09B109F8_game_task(char *obj, s32 arg1) {
     switch (*(u8 *)(obj + 0x1D5)) {
     case 0:
         *(u8 *)(obj + 0x280) = 0;

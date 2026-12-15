@@ -12,7 +12,7 @@ typedef unsigned short u16;
 extern void func_09AC5228_game_task(char *, s32, s32, s32);
 extern void func_09B5D6B0_game_task(char *);
 
-void func_09B5D890_game_task(char *p) {
+void func_09B5D890_game_task(char *p, s32 arg1) {
     switch (*(u8 *)(p + 0x1D5)) {
     case 0:
         *(u8 *)(p + 0x1D5) += 1;

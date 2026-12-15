@@ -19,7 +19,7 @@ extern void func_09B0D0C8_game_task(char *o);
 extern void func_09B0D3E8_game_task(char *o);
 
 /* func_09B0D728_game_task: dispatches on the state byte at +0x299. */
-void func_09B0D728_game_task(char *o) {
+void func_09B0D728_game_task(char *o, int arg1) {
     switch (*(u8 *)(o + 0x299)) {
     case 0: func_09B0C898_game_task(); break;
     case 1: func_09B0C8A0_game_task(); break;

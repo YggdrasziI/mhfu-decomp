@@ -4,5 +4,5 @@
  */
 
 /* func_09AB6670_game_task (game_task.ovl, ULES01213): empty function */
-void func_09AB6670_game_task(void) {
+void func_09AB6670_game_task(int arg0) {
 }

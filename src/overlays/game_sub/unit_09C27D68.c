@@ -28,7 +28,7 @@ static inline void clear_entry(Block *b, u32 i)
     b->ent[i].unk10 = 0;
 }
 
-void func_09C27D68_game_sub(void)
+void func_09C27D68_game_sub(int arg0)
 {
     u32 i;
 

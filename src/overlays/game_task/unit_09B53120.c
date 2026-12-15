@@ -17,7 +17,7 @@ extern u16 func_09AC8AF0_game_task(char *, Vec *, Vec *);
 extern void func_09B52478_game_task(char *);
 extern void func_09B52190_game_task(char *);
 
-void func_09B53120_game_task(char *p) {
+void func_09B53120_game_task(char *p, s32 arg1) {
     s32 diff;
     s32 abs;
     s32 step;

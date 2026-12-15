@@ -4,5 +4,5 @@
  */
 
 /* func_09ADDF48_game_task (game_task.ovl, ULES01213) */
-void func_09ADDF48_game_task(void) {
+void func_09ADDF48_game_task(int arg0) {
 }

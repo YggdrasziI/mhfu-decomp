@@ -10,7 +10,7 @@ extern char *D_089CC438;
 void func_0883F270(char *arg0);
 void func_0885658C(char *arg0);
 
-void func_09A627C8_game_task(void) {
+void func_09A627C8_game_task(int arg0) {
     func_0883F270(D_089CBBEC);
     func_0885658C(D_089CC438);
 }

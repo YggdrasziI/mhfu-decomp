@@ -14,7 +14,7 @@ extern s32 func_08866284(char *);
 extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, void *, s32, s32, s32, s32);
 extern s32 D_08A62D8C;
 
-void func_09A8AB70_game_task(char *p, s32 a1, s32 a2) {
+void func_09A8AB70_game_task(char *p, s32 a1, s32 a2, s32 arg3) {
     s32 n;
     s32 c;
     if ((u8)func_08865BAC(p) == 1) {

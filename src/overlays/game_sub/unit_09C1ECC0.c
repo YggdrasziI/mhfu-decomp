@@ -16,7 +16,7 @@ extern s32 *D_09CFB798_game_sub;
 extern u8 func_09C19080_game_sub(s32 *, s32);
 extern u8 func_09C19580_game_sub(s32 *, s32);
 
-s8 func_09C1ECC0_game_sub(void)
+s8 func_09C1ECC0_game_sub(s32 arg0)
 {
     if (func_09C19080_game_sub(D_09CFB798_game_sub, 8) == 1 ||
         func_09C19580_game_sub(D_09CFB798_game_sub, 0x69) == 1) {

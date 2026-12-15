@@ -14,7 +14,7 @@ extern char D_09BD8628_game_task[];
 extern char D_09BD88B8_game_task[];
 extern char D_09BD8B48_game_task[];
 
-char *func_09AFBF28_game_task(void) {
+char *func_09AFBF28_game_task(int arg0) {
     char *r;
 
     r = 0;

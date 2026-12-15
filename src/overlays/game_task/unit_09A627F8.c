@@ -21,7 +21,7 @@ extern s32 func_088567B4(char *);
 extern void func_09B62DA0_game_task(s32, s32);
 extern void func_088C3324(s32);
 
-void func_09A627F8_game_task(void) {
+void func_09A627F8_game_task(s32 arg0) {
     if (*(s32 *)(D_09A4F06C + 0x88) == 0) {
         func_088DB0A0(D_09A4F0C4);
     }

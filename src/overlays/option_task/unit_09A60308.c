@@ -49,7 +49,7 @@ extern void func_08825DA8(char *);
 extern char *func_0885151C(char *, u16);
 extern void func_0882FC50(char *, Box *, char *, s32);
 
-void func_09A60308_option_task(void) {
+void func_09A60308_option_task(s32 arg0) {
     Box box;
     char *st;
     s32 idx;

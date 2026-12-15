@@ -12,7 +12,7 @@ typedef float f32;
 
 extern void func_09B07318_game_task(char *p);
 
-void func_09B0B518_game_task(char *p) {
+void func_09B0B518_game_task(char *p, s32 arg1) {
     *(s16 *)(p + 0x35E) = 5;
     switch (*(u8 *)(p + 0x1D5)) {
     case 0:
