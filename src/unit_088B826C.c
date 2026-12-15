@@ -12,9 +12,9 @@ typedef struct {
 
 extern s32 func_088B8164(float);
 extern s32 func_088B81F8(float);
-extern void func_0889EADC(s32, s32, T3C *);
+extern s32 func_0889EADC(s32, s32, T3C *);
 
-void func_088B826C(float f, s32 arg0, s32 arg1, T3C *src) {
+s32 func_088B826C(float f, s32 arg0, s32 arg1, T3C *src) {
     T3C t;
 
     clear((char *) &t, sizeof(T3C));
@@ -24,5 +24,5 @@ void func_088B826C(float f, s32 arg0, s32 arg1, T3C *src) {
     t.w[0] |= 0x1100;
     t.w[13] = func_088B8164(f) & 0xFF;
     t.w[9] = func_088B81F8(f);
-    func_0889EADC(arg0, arg1, &t);
+    return func_0889EADC(arg0, arg1, &t);
 }

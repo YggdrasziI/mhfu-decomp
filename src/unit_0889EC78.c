@@ -26,8 +26,8 @@ void func_0889EC80(s32 arg0) {
     func_088A4BC4(arg0);
 }
 
-void func_0889EC88(s32 arg0) {
-    func_088A4BE8(arg0);
+s32 func_0889EC88(s32 arg0) {
+    return func_088A4BE8(arg0);
 }
 
 void func_0889EC90(s32 arg0, s32 arg1) {
@@ -42,10 +42,10 @@ int func_0889ECA0(int i, int v) {
     return func_088A6024(i, v);
 }
 
-void func_0889ECA8(s32 arg0) {
-    func_088A59C4(arg0);
+s32 func_0889ECA8(s32 arg0) {
+    return func_088A59C4(arg0);
 }
 
-void func_0889ECB0(s32 arg0, s32 arg1, s32 arg2) {
-    func_088A4CB0(arg0, arg1, arg2);
+s32 func_0889ECB0(s32 arg0, s32 arg1, s32 arg2) {
+    return func_088A4CB0(arg0, arg1, arg2);
 }

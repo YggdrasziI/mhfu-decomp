@@ -6,6 +6,6 @@
 extern char D_09A1DB60;
 extern int func_088AC870(char *);
 
-void func_088ACC54(void) {
-    func_088AC870(&D_09A1DB60);
+int func_088ACC54(void) {
+    return func_088AC870(&D_09A1DB60);
 }

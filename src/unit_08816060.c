@@ -27,6 +27,6 @@ s32 func_08816060(char *arg0, char *arg1, f32 fparg0) {
     return var_v0 ^ 1;
 }
 
-void func_088160E8(char *arg0, s32 arg1, f32 farg0) {
-    func_088160F0(arg0, arg1, farg0, *(f32 *)(arg0 + 0xd94));
+s32 func_088160E8(char *arg0, s32 arg1, f32 farg0) {
+    return func_088160F0(arg0, arg1, farg0, *(f32 *)(arg0 + 0xd94));
 }

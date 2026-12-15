@@ -5,9 +5,9 @@
 
 #include "unk_msg.h"
 
-extern void func_088A6100(s32, s32, s32 *);
+extern s32 func_088A6100(s32, s32, s32 *);
 
-void func_0889ECB8(s32 arg0, s32 arg1, s32 *src) {
+s32 func_0889ECB8(s32 arg0, s32 arg1, s32 *src) {
     s32 out[15];
     u32 flags;
     u32 bit;
@@ -66,5 +66,5 @@ void func_0889ECB8(s32 arg0, s32 arg1, s32 *src) {
             } while (flags != 0);
         }
     }
-    func_088A6100(arg0, arg1, out);
+    return func_088A6100(arg0, arg1, out);
 }

@@ -17,6 +17,6 @@ void func_088A72F8(void) {
     func_088A9E60();
 }
 
-void func_088A7300(void) {
-    func_088A9CE8();
+s32 func_088A7300(void) {
+    return func_088A9CE8();
 }

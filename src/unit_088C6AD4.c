@@ -7,6 +7,6 @@ typedef int s32;
 
 extern s32 func_088C6AC8(s32);
 
-void func_088C6AD4(s32 arg0) {
-    func_088C6AC8(arg0);
+s32 func_088C6AD4(s32 arg0) {
+    return func_088C6AC8(arg0);
 }

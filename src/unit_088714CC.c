@@ -12,8 +12,8 @@ typedef struct {
     u8 b[0x2C];
 } Rec2C;
 
-extern void func_09AB31C8(u8);
+extern int func_09AB31C8(u8);
 
-void func_088714CC(Rec2C *e, u8 i) {
-    func_09AB31C8(e[i].b[0x77C + (s8)e[i].b[0x787]]);
+int func_088714CC(Rec2C *e, u8 i) {
+    return func_09AB31C8(e[i].b[0x77C + (s8)e[i].b[0x787]]);
 }

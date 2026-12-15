@@ -8,8 +8,8 @@ typedef unsigned char u8;
 
 int func_09ABD690_game_task(char *self, u8 c);
 
-void func_09ABD678_game_task(char *self, u8 *p) {
+int func_09ABD678_game_task(char *self, u8 *p) {
     *(u8 *)(self + 0x537) = *p;
     *(u8 **)(self + 0x4EC) = p + 1;
-    func_09ABD690_game_task(self, *(u8 *)(self + 0x537));
+    return func_09ABD690_game_task(self, *(u8 *)(self + 0x537));
 }
