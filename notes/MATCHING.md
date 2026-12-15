@@ -7131,6 +7131,10 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   now return it (2026-12-15). Not when the call is followed by other code or
   a restored register moves $v0: func_088567C8, func_088846F4 and
   func_09C68FE8_game_sub changed code with the `return` and stay `void`.
+  A result stored to a local before the epilogue (`sw $v0, 0x1C($sp)` then
+  `jr $ra`): assign the local, then `return` it (func_088846F4,
+  func_08883FF0; `return f(...)` directly drops the store). A switch of
+  forwarded calls: `return` in each case (func_088F0088).
 
 ## Open symptoms
 
