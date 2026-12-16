@@ -1,0 +1,11 @@
+/* func_09D1E518_em07: sets the float at +0x4B0 to 1.0f and tail-calls
+ * func_09AC8690 with mode 0. */
+typedef int s32;
+typedef unsigned char u8;
+
+extern void func_09AC8690(char *arg0, s32 arg1, s32 arg2, u8 arg3);
+
+void func_09D1E518_em07(char *arg0, s32 arg1, u8 arg2) {
+    *(float *)(arg0 + 0x4B0) = 1.0f;
+    func_09AC8690(arg0, 0, arg1, arg2);
+}

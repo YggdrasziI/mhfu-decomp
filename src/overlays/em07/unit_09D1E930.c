@@ -1,0 +1,89 @@
+typedef unsigned char u8;
+typedef signed char s8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+typedef unsigned int u32;
+
+typedef struct {
+    float x, y, z, w;
+    u16 type;
+    u16 count;
+    u16 kind;
+    u16 pad16;
+    u16 v18;
+    u8 v1A;
+    u8 pad1B;
+    s16 v1C;
+    u16 pad1E;
+} Ent;
+
+typedef struct {
+    float x, y, z, w;
+} Vec;
+
+extern char *D_08A62C7C;
+extern s8 D_09D24900_em07[][2];
+extern float D_09D24908_em07[];
+extern void func_08865F24(char *, Vec *, s32);
+extern s32 func_0886CC24(void *, Ent *, float *);
+
+void func_09D1E930_em07(char *arg0) {
+    Ent e;
+    Vec pos;
+    char *p;
+    s8 mode;
+    s32 i;
+    float *w;
+    s8 *t;
+
+    p = arg0 + 0x790;
+    if (*(s32 *)(D_08A62C7C + 0x28) & 0x400000) {
+        mode = 6;
+    } else {
+        mode = *(s8 *)(*(char **)(D_08A62C7C + 0x4C) + 0x44);
+    }
+    if (*(u8 *)(arg0 + 0x1E8) == 7) {
+        switch (mode) {
+        default:
+            e.type = 0x3E9;
+            break;
+        case 2:
+            e.type = 0x3EB;
+            break;
+        case 4:
+            e.type = 0x40A;
+            break;
+        case 5:
+            e.type = 0x41B;
+            break;
+        }
+    } else {
+        switch (mode) {
+        case 2:
+        default:
+            e.type = 0x3ED;
+            break;
+        case 4:
+            e.type = 0x40D;
+            break;
+        case 5:
+            e.type = 0x41D;
+            break;
+        }
+    }
+    i = 0;
+    w = D_09D24908_em07;
+    t = &D_09D24900_em07[0][0];
+    for (; i < 3; i++, w++, t += 2) {
+        e.w = *w;
+        e.v18 = *(u16 *)(arg0 + 0x29A);
+        e.v1A = 1;
+        e.v1C = 0;
+        func_08865F24(arg0, &pos, t[0]);
+        pos.y = *(float *)(arg0 + 0x2CC);
+        e.kind = 2;
+        e.count = t[1];
+        p[i + 0x16] = func_0886CC24(D_08A62C7C, &e, &pos.x);
+    }
+}
