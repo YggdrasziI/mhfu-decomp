@@ -28,6 +28,7 @@ options:
   symbol_addrs_path:
     - config/ULES01213/symbol_addrs.boot.txt
     - config/ULES01213/symbol_addrs.txt
+    - config/ULES01213/symbol_addrs.em40.txt
   undefined_funcs_auto_path: build/ULES01213/em40.undefined_funcs_auto.txt
   undefined_syms_auto_path: build/ULES01213/em40.undefined_syms_auto.txt
   # symbols outside this overlay: func_08890144, D_089CC438, as in BOOT.BIN; the
@@ -204,7 +205,7 @@ segments:
       - [0x14ED0, cpp, overlays/em40/unit_09D2F050]
       - [0x15098, asm, text_09D2F218]
       - [0x15358, cpp, overlays/em40/unit_09D2F4D8]
-      - [0x153C8, asm, text_09D2F548]
+      - [0x153C8, cpp, overlays/em40/unit_09D2F548]
       - [0x15410, c, overlays/em40/unit_09D2F590]
       - [0x15418, c, overlays/em40/unit_09D2F598]
       - [0x15450, c, overlays/em40/unit_09D2F5D0]

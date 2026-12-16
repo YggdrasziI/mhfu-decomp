@@ -27,6 +27,7 @@ options:
   symbol_addrs_path:
     - config/ULES01213/symbol_addrs.boot.txt
     - config/ULES01213/symbol_addrs.txt
+    - config/ULES01213/symbol_addrs.em21.txt
   undefined_funcs_auto_path: build/ULES01213/em21.undefined_funcs_auto.txt
   undefined_syms_auto_path: build/ULES01213/em21.undefined_syms_auto.txt
   # symbols outside this overlay: func_08890144, D_089CC438, as in BOOT.BIN; the
@@ -182,7 +183,7 @@ segments:
       - [0x104F8, cpp, overlays/em21/unit_09D2A678]
       - [0x106C0, cpp, overlays/em21/unit_09D2A840]
       - [0x107C0, cpp, overlays/em21/unit_09D2A940]
-      - [0x10830, asm, text_09D2A9B0]
+      - [0x10830, cpp, overlays/em21/unit_09D2A9B0]
       - [0x10878, c, overlays/em21/unit_09D2A9F8]
       - [0x10880, data, data_09D2AA00]
       - { start: 0x14DF0, type: .rodata, name: overlays/em21/unit_09D1D230, linker_section_order: .data }  # jump table

@@ -6,3 +6,17 @@ func_09D1EC70_em54 = 0x09D1EC70; // type:func size:0x10
 func_09D1EC80_em54 = 0x09D1EC80; // type:func size:0x10
 func_09D1EC90_em54 = 0x09D1EC90; // type:func size:0x10
 func_09D1ECA0_em54 = 0x09D1ECA0; // type:func size:0x8
+// 0x09D1D748-0x09D1D790 holds five thunks with one label: four vtable tail
+// calls (jr $t9, 0x10 each) and a `j func_09B672F8` (0x8).
+func_09D1D748_em54 = 0x09D1D748; // type:func size:0x10
+func_09D1D758_em54 = 0x09D1D758; // type:func size:0x10
+func_09D1D768_em54 = 0x09D1D768; // type:func size:0x10
+func_09D1D778_em54 = 0x09D1D778; // type:func size:0x10
+func_09D1D788_em54 = 0x09D1D788; // type:func size:0x8
+// 0x09D1DF50-0x09D1DF98 holds five thunks with one label: four vtable tail
+// calls (jr $t9, 0x10 each) and a `j func_09B672F8` (0x8).
+func_09D1DF50_em54 = 0x09D1DF50; // type:func size:0x10
+func_09D1DF60_em54 = 0x09D1DF60; // type:func size:0x10
+func_09D1DF70_em54 = 0x09D1DF70; // type:func size:0x10
+func_09D1DF80_em54 = 0x09D1DF80; // type:func size:0x10
+func_09D1DF90_em54 = 0x09D1DF90; // type:func size:0x8
