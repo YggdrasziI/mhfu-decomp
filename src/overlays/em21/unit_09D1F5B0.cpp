@@ -52,7 +52,7 @@ struct VObj {
 
 extern "C" {
 extern void func_09AC5228(VObj *, s32, s32, s32);
-extern void func_09D1E460_em21(VObj *, s32, s32);
+extern void func_09D1E460_em21(VObj *, u8, u8);
 void func_09D1F5B0_em21(VObj *o);
 }
 

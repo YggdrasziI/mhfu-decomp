@@ -10,7 +10,7 @@ typedef float f32;
 
 extern void func_09AC5228(char *p, s32 idx, s32 a2, s32 a3);
 extern void func_09D1A200_em58(char *p, s32 a1);
-extern void func_09D1A530_em58(char *p);
+extern u8 func_09D1A530_em58(char *p);
 extern void func_09D1B788_em58(char *p);
 
 void func_09D1C838_em58(char *p, s32 arg1) {

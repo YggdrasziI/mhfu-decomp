@@ -41,7 +41,7 @@ extern char D_09D2EA90_em83[];
 extern "C" {
 void func_09AD9DD0(Obj *o, char *a1);
 s32 func_09AD9DE0(Obj *o, char *a1);
-void func_09D1E958_em83(Obj *o, s32 a, s32 b);
+void func_09D1E958_em83(Obj *o, u8 a, u8 b);
 
 void func_09D20D68_em83(Obj *o) {
     switch (o->state) {

@@ -21,7 +21,7 @@ extern void func_09ACF980(char *, char *, f32, f32);
 extern void func_09AC8CF8(char *, char *);
 extern void func_09D22238_em20(char *, s32);
 extern void func_08865E40(char *);
-extern void func_09D1C5D8_em20(char *, s32);
+extern void func_09D1C5D8_em20(char *, u8);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {

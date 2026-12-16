@@ -45,7 +45,7 @@ extern "C" {
 void func_09AD8778(Obj *o, s32 a);
 void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
 void func_09ACD390(Obj *o, s32 a1, Vec *v, f32 f);
-void func_09D1E460_em21(Obj *o, s32 a, s32 b);
+void func_09D1E460_em21(Obj *o, u8 a, u8 b);
 void func_09D27D70_em21(Obj *o, s32 a1, s32 a2);
 
 void func_09D1ECA8_em21(Obj *obj) {

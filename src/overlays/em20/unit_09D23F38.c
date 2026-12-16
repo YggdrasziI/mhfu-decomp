@@ -30,7 +30,7 @@ extern u16 func_09AC8AF0(char *, Vec *, Vec *);
 extern void func_09AD8880(char *, s32, char *);
 extern void func_09AC8CF8(char *, s32 *);
 extern void func_09AC8DE0(char *, s32 *);
-extern void func_09D1C5D8_em20(char *, s32);
+extern void func_09D1C5D8_em20(char *, u8);
 extern char *func_088DCEBC(s32, s32);
 extern void func_09AB9FC8(char *, u8, Vec *, s32);
 extern void func_08865C2C(char *, Vec *, u16, Vec *);

@@ -15,7 +15,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern void func_09D1E460_em21(char *, s32, s32);
+extern void func_09D1E460_em21(char *, u8, u8);
 extern void func_09AC5228(char *, s32, s32, s32);
 extern void func_08865E64(char *);
 extern void func_09D1E418_em21(char *);

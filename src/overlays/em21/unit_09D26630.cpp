@@ -74,7 +74,7 @@ s32 func_0886A3AC(char *a0, Obj *o);
 void func_09ACC480(Obj *o);
 void func_09AD86F8(Obj *o);
 void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
-void func_09D1E460_em21(Obj *o, s32 a, s32 b);
+void func_09D1E460_em21(Obj *o, u8 a, u8 b);
 
 void func_09D26630_em21(Obj *obj) {
     u8 st;

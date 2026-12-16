@@ -11,7 +11,7 @@ typedef float f32;
 
 extern void func_08865E64(char *);
 extern void func_09AC5228(char *, s32, s32, s32);
-extern void func_09D1D148_em82(char *, s32);
+extern void func_09D1D148_em82(char *, u8);
 
 void func_09D212A0_em82(char *p) {
     char *s = p + 0x790;

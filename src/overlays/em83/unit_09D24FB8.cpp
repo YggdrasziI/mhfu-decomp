@@ -40,7 +40,7 @@ struct Obj {
 extern "C" {
 void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
 void func_09AD09E8(Obj *o);
-void func_09D1E958_em83(Obj *o, s32 a1, s32 a2);
+void func_09D1E958_em83(Obj *o, u8 a1, u8 a2);
 
 void func_09D24FB8_em83(Obj *o) {
     o->b5F0 = 5;
