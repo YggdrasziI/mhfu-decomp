@@ -79,7 +79,8 @@ segments:
       - [0xA20, c, overlays/em55/unit_09D1ABA0]
       - [0xA28, asm, text_09D1ABA8]
       - [0xFE8, c, overlays/em55/unit_09D1B168]
-      - [0xFF0, asm, text_09D1B170]
+      - [0xFF0, c, overlays/em55/unit_09D1B170]
+      - [0x10D8, asm, text_09D1B258]
       - [0x1370, c, overlays/em55/unit_09D1B4F0]
       - [0x1470, asm, text_09D1B5F0]
       - [0x1518, c, overlays/em55/unit_09D1B698]
@@ -87,7 +88,7 @@ segments:
       - [0x1C90, c, overlays/em55/unit_09D1BE10]
       - [0x1D48, c, overlays/em55/unit_09D1BEC8]
       - [0x1D50, asm, text_09D1BED0]
-      - [0x27C8, asm, text_09D1C948]
+      - [0x27C8, c, overlays/em55/unit_09D1C948]
       - [0x2848, asm, text_09D1C9C8]
       - [0x2948, c, overlays/em55/unit_09D1CAC8]
       - [0x29C8, asm, text_09D1CB48]
@@ -95,7 +96,7 @@ segments:
       - [0x3480, asm, text_09D1D600]
       - [0x3B70, c, overlays/em55/unit_09D1DCF0]
       - [0x3BD8, asm, text_09D1DD58]
-      - [0x4328, asm, text_09D1E4A8]
+      - [0x4328, c, overlays/em55/unit_09D1E4A8]
       - [0x43E0, asm, text_09D1E560]
       - [0x64D8, c, overlays/em55/unit_09D20658]
       - [0x64E0, c, overlays/em55/unit_09D20660]
@@ -104,6 +105,7 @@ segments:
       - [0x6550, asm, text_09D206D0]
       - [0x6980, c, overlays/em55/unit_09D20B00]
       - [0x6988, asm, text_09D20B08]
+      - [0x6B20, asm, text_09D20CA0]
       - [0x6BC0, c, overlays/em55/unit_09D20D40]
       - [0x6C20, c, overlays/em55/unit_09D20DA0]
       - [0x6C28, asm, text_09D20DA8]
@@ -114,6 +116,8 @@ segments:
       - { start: 0x11E98, type: .rodata, name: overlays/em55/unit_09D1B698, linker_section_order: .data }  # jump table
       - { start: 0x11EB8, type: .rodata, name: overlays/em55/unit_09D1BE10, linker_section_order: .data }  # jump table
       - [0x11ED8, data, data_09D2C058]
+      - { start: 0x12008, type: .rodata, name: overlays/em55/unit_09D1E4A8, linker_section_order: .data }  # jump table
+      - [0x12028, data, data_09D2C1A8]
       - { start: 0x12180, type: bss, vram: 0x09D2C300, name: bss_09D2C300 }
 
   - [0x12180]

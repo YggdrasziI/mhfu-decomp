@@ -135,6 +135,7 @@ segments:
       - [0x8508, c, overlays/em14/unit_09D22688]
       - [0x8750, c, overlays/em14/unit_09D228D0]
       - [0x8810, asm, text_09D22990]
+      - [0x8BA8, asm, text_09D22D28]
       - [0x8C50, c, overlays/em14/unit_09D22DD0]
       - [0x8DE0, asm, text_09D22F60]
       - [0x8E88, c, overlays/em14/unit_09D23008]
