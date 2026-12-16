@@ -1,0 +1,66 @@
+/* func_09D1AC78_em55 */
+typedef unsigned char u8;
+typedef signed char s8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+
+typedef struct Vec {
+    float x, y, z, w;
+} __attribute__((aligned(16))) Vec;
+
+typedef struct {
+    float x, y, z, w;
+    u16 type;
+    u16 count;
+    u16 kind;
+    u16 pad16;
+    u16 v18;
+    u8 v1A;
+    u8 pad1B;
+    s16 v1C;
+    u16 pad1E;
+} Ent;
+
+extern char *D_08A62C7C;
+extern void func_09D1ABA8_em55(char *, Vec *);
+extern s32 func_0886CC24(void *, Ent *, Vec *);
+
+void func_09D1AC78_em55(char *p) {
+    Vec pos;
+    Ent e;
+    s8 mode;
+    char *s = p + 0x790;
+
+    if (*(s8 *)(p + 0x7B4) <= 0) {
+        *(s8 *)(s + 0x23) = -1;
+    }
+    e.w = 460.0f;
+    if (*(s32 *)(D_08A62C7C + 0x28) & 0x400000) {
+        mode = 6;
+    } else {
+        mode = *(s8 *)(*(char **)(D_08A62C7C + 0x4C) + 0x44);
+    }
+    switch (mode) {
+    default:
+    case 1:
+        e.type = 0x407;
+        break;
+    case 2:
+        e.type = 0x3F3;
+        break;
+    case 4:
+        e.type = 0x410;
+        break;
+    case 5:
+        e.type = 0x423;
+        break;
+    }
+    e.kind = 2;
+    e.count = *(s8 *)(s + 0x24);
+    e.v18 = *(u16 *)(p + 0x29A);
+    e.v1A = 1;
+    e.v1C = 0;
+    func_09D1ABA8_em55(p, &pos);
+    *(s8 *)(s + 0x23) = func_0886CC24(D_08A62C7C, &e, &pos);
+}

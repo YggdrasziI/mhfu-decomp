@@ -1,0 +1,53 @@
+/* func_09D1A8E0_em55 (em55.ovl, ULES01213) */
+
+typedef int s32;
+typedef unsigned short u16;
+typedef unsigned char u8;
+typedef float f32;
+
+extern void func_09AD7F48(char *p, s32 a);
+extern void func_09AC8690(char *arg0, s32 arg1, s32 arg2, u8 arg3);
+
+void func_09D1A8E0_em55(char *p, s32 a1, u8 a2) {
+    char *q;
+    u16 k;
+
+    q = p + 0x790;
+    *(f32 *)(p + 0x4B0) = 1.0f;
+    k = a1;
+    switch (k) {
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+        q[k + 0x27] = 1;
+        break;
+    case 6:
+    case 8:
+        q[0x29] = 0;
+        q[0x2A] = 0;
+        q[0x2B] = 0;
+        q[0x2C] = 0;
+        func_09AD7F48(p, 1);
+        break;
+    case 9:
+    case 10:
+    case 11:
+    case 12:
+        q[k + 0x20] = 1;
+        break;
+    case 13:
+    case 14:
+    case 15:
+    case 16:
+        q[k + 0x1C] = 2;
+        break;
+    case 17:
+    case 18:
+    case 19:
+    case 20:
+        q[k + 0x18] = 2;
+        break;
+    }
+    func_09AC8690(p, 4, a1, a2);
+}
