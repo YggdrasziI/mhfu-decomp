@@ -1,0 +1,61 @@
+/* func_09D1E6E0_em55: if func_08865BAC accepts the entity, fills a stack
+ * vector with func_08865F24 (key arg1), replaces its y with +0x2CC and calls
+ * func_09C6F5E8 with the byte arg2 and arg4 scaled by +0x220. Bit 1 of arg3
+ * calls func_08813024; bit 0 calls func_09B63C58 then func_09B65740 with a
+ * code picked from the key. Offsets are raw. */
+
+typedef unsigned char u8;
+typedef signed char s8;
+typedef short s16;
+typedef int s32;
+typedef float f32;
+
+typedef struct Vec {
+    f32 x, y, z, w;
+} __attribute__((aligned(16))) Vec;
+
+extern char *D_089CBBE4;
+extern char *D_09C18FD0;
+
+extern s32 func_08865BAC(char *);
+extern void func_08865F24(char *, Vec *, s32);
+extern void func_09C6F5E8(Vec *, s32, f32);
+extern void func_08813024(char *, s32, char *, s8);
+extern void func_09B63C58(char *, char *, Vec *, s32);
+extern void func_09B65740(char *, char *, s32);
+
+void func_09D1E6E0_em55(char *p, s32 k, u8 type, f32 scale, s32 flags) {
+    Vec v;
+
+    if (func_08865BAC(p)) {
+        func_08865F24(p, &v, k);
+        v.y = *(f32 *)(p + 0x2CC);
+        func_09C6F5E8(&v, type, scale * *(f32 *)(p + 0x220));
+        if (flags & 2) {
+            func_08813024(D_089CBBE4, 2, p, 2);
+        }
+        if (flags & 1) {
+            func_09B63C58(D_09C18FD0, p, &v, 9);
+            switch ((s16)k) {
+            case 0x1A:
+                func_09B65740(D_09C18FD0, p, 0x12);
+                break;
+            case 0x16:
+                func_09B65740(D_09C18FD0, p, 0x13);
+                break;
+            case 0x12:
+                func_09B65740(D_09C18FD0, p, 0x14);
+                break;
+            case 0x1E:
+                func_09B65740(D_09C18FD0, p, 0x15);
+                break;
+            case 6:
+                func_09B65740(D_09C18FD0, p, 0x16);
+                break;
+            case 0xA:
+                func_09B65740(D_09C18FD0, p, 0x17);
+                break;
+            }
+        }
+    }
+}

@@ -1,0 +1,29 @@
+/* func_09D1E888_em55: if func_08865BAC(arg0) holds, fetch a position into a
+   local vector (index arg1), take field 0x2CC as its y, pass it to
+   func_09B63C58 with mode 9, then call func_08813024(D_089CBBE4, 2, arg0, 2). */
+typedef signed char s8;
+typedef int s32;
+typedef float f32;
+
+typedef struct {
+    f32 x, y, z, w;
+} Vec;
+
+extern char *D_09C18FD0;
+extern char *D_089CBBE4;
+
+extern s32 func_08865BAC(char *);
+extern void func_08865F24(char *, Vec *, s32);
+extern void func_09B63C58(char *, char *, Vec *, s32);
+extern void func_08813024(char *, s32, char *, s8);
+
+void func_09D1E888_em55(char *arg0, s32 arg1) {
+    Vec v;
+
+    if (func_08865BAC(arg0)) {
+        func_08865F24(arg0, &v, arg1);
+        v.y = *(f32 *)(arg0 + 0x2CC);
+        func_09B63C58(D_09C18FD0, arg0, &v, 9);
+        func_08813024(D_089CBBE4, 2, arg0, 2);
+    }
+}
