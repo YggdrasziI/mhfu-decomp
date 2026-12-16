@@ -113,7 +113,7 @@ segments:
       - [0x4BD8, c, overlays/em82/unit_09D1ED58]
       - [0x4C68, c, overlays/em82/unit_09D1EDE8]
       - [0x4D30, c, overlays/em82/unit_09D1EEB0]
-      - [0x4DF8, asm, text_09D1EF78]
+      - [0x4DF8, c, overlays/em82/unit_09D1EF78]
       - [0x4E08, c, overlays/em82/unit_09D1EF88]
       - [0x4ED0, c, overlays/em82/unit_09D1F050]
       - [0x4F78, c, overlays/em82/unit_09D1F0F8]

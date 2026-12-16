@@ -1,0 +1,23 @@
+/* unit_09D36BF0: module em75 (ULES01213)
+ * Bounds (hypothesis): one function, func_09D36BF0_em75.
+ * Same code as func_09D2A6F0_em01 (src/overlays/em01/unit_09D2A6F0.c) with other symbols.
+ */
+/* func_09D36BF0_em75 (em01.ovl, ULES01213) */
+#pragma optimize_for_size off
+
+typedef int s32;
+typedef float f32;
+
+extern s32 func_08864348(char *, s32, float);
+extern void func_09D36B58_em75(char *p, s32 arg1, s32 arg2);
+
+void func_09D36BF0_em75(char *p, s32 frame, s32 arg2, s32 arg3) {
+    f32 t = (f32)frame;
+
+    if (*(f32 *)(p + 0x4B0) != 1.0f && t == 2.0f) {
+        t *= *(f32 *)(p + 0x4B0);
+    }
+    if (func_08864348(p + 0x80, 0, t)) {
+        func_09D36B58_em75(p, arg2, arg3);
+    }
+}

@@ -124,6 +124,7 @@ segments:
       - [0x8318, asm, text_09D22498]
       - [0x8510, c, overlays/em21/unit_09D22690]
       - [0x8638, asm, text_09D227B8]
+      - [0x8A60, c, overlays/em21/unit_09D22BE0]
       - [0x8AF8, c, overlays/em21/unit_09D22C78]
       - [0x8C20, c, overlays/em21/unit_09D22DA0]
       - [0x8D48, asm, text_09D22EC8]

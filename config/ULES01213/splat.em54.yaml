@@ -149,6 +149,8 @@ segments:
       - [0xBDC0, asm, text_09D25F40]
       - [0xC5F0, c, overlays/em54/unit_09D26770]
       - [0xC678, asm, text_09D267F8]
+      - [0xCE10, c, overlays/em54/unit_09D26F90]
+      - [0xCEA8, asm, text_09D27028]
       - [0xD698, c, overlays/em54/unit_09D27818]
       - [0xD738, asm, text_09D278B8]
       - [0xD9F0, c, overlays/em54/unit_09D27B70]
