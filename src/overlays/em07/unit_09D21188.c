@@ -6,7 +6,7 @@ typedef unsigned char u8;
 typedef int s32;
 
 extern void func_09D20A68_em07(void *);
-extern s32 func_09D20E30_em07(s32);
+extern void func_09D20E30_em07(void *);
 extern void func_09D21128_em07(void *);
 
 void func_09D21188_em07(char *arg0) {
@@ -18,7 +18,7 @@ void func_09D21188_em07(char *arg0) {
         func_09D20A68_em07(arg0);
         return;
     case 1:
-        func_09D20E30_em07((s32) arg0);
+        func_09D20E30_em07(arg0);
         return;
     case 153:
         func_09D21128_em07(arg0);
