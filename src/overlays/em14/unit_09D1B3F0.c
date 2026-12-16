@@ -1,0 +1,66 @@
+#pragma optimize_for_size off
+typedef int s32;
+typedef short s16;
+typedef unsigned short u16;
+typedef signed char s8;
+typedef unsigned char u8;
+
+extern u8 func_08862748(char *, s32);
+extern u8 *func_08862768(char *, s32, s32);
+
+void func_09D1B3F0_em14(char *a0, s16 a1) {
+    float t;
+    float r;
+    float g;
+    s32 n;
+    u8 *p;
+    s32 i;
+    char *e;
+
+    t = *(s8 *)(a0 + 0x7AB) / 60.0f;
+    r = 1.0f - 0.172549009f * t;
+    g = 1.0f - 0.80392158f * t;
+    n = (u8)func_08862748(*(char **)(a0 + 0x50), a1);
+    p = func_08862768(*(char **)(a0 + 0x50), a1, 0);
+    for (i = 0; i < n; i++, p++) {
+        e = *(char **)(a0 + 0x58) + *p * 16;
+        e[3] = *(u8 *)(a0 + 0x230);
+        switch (a1) {
+        case 0:
+            switch (i) {
+            case 0:
+                e[0] = (u16)(255.0f * r);
+                e[1] = (u16)(255.0f * g);
+                e[2] = (u16)(255.0f * g);
+                break;
+            case 4:
+                if (*(u8 *)(a0 + 0x5B2) >= 2) e[3] = 0;
+                break;
+            case 7:
+                e[3] = 0;
+                break;
+            }
+            break;
+        case 1:
+            switch (i) {
+            case 2:
+                if (!(*(u8 *)(a0 + 0x2B8) & 1)) e[3] = 0;
+                break;
+            }
+            break;
+        case 2:
+            switch (i) {
+            case 4:
+                e[3] = 0;
+                break;
+            case 5:
+                if (!(*(u8 *)(a0 + 0x2B8) & 1)) e[3] = 0;
+                break;
+            case 6:
+                if (*(u8 *)(a0 + 0x5B2) < 2) e[3] = 0;
+                break;
+            }
+            break;
+        }
+    }
+}
