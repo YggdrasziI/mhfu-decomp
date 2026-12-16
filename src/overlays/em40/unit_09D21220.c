@@ -1,0 +1,34 @@
+/* unit_09D21220: module em40 (ULES01213)
+ * Bounds (hypothesis): one function, func_09D21220_em40.
+ */
+/* func_09D21220_em40 (em40.ovl, ULES01213) */
+typedef int s32;
+typedef unsigned char u8;
+typedef unsigned short u16;
+
+extern s32 func_09AD95B8(char *, u16, u16, u16, u16);
+extern void func_09AC5228(char *, s32, s32, s32);
+extern void func_09D1CDC8_em40(char *);
+
+void func_09D21220_em40(char *o) {
+    switch (*(u8 *)(o + 0x1D5)) {
+    case 0:
+        *(u8 *)(o + 0x1D5) += 1;
+        *(u8 *)(o + 0x768) = 0;
+        *(s32 *)(o + 0x464) = *(u16 *)(o + 0x322);
+    case 1:
+        if (func_09AD95B8(o, 0xE38, 3, 6, 5) != 0) {
+            *(u8 *)(o + 0x1D5) += 1;
+            *(u8 *)(o + 0x280) = 0;
+            *(s32 *)(o + 0x410) &= ~2;
+            func_09AC5228(o, 0x66, 0, 0);
+        }
+        break;
+    case 2:
+        if ((s32)((*(u16 *)(o + 0xBC) & 1) != 0) == 0) {
+            *(u8 *)(o + 0x1D5) += 1;
+            func_09D1CDC8_em40(o);
+        }
+        break;
+    }
+}
