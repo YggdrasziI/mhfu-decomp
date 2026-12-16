@@ -13,7 +13,7 @@ extern void func_09AC5228(char *, s32, s32, s32);
 extern u16 func_09AC8AF0(char *, char *, char *);
 extern void func_09D2EB80_em01(char *, s32);
 extern u8 func_09AD9B50(char *, u16, s32);
-extern void func_09D1A3D0_em01(char *, s32);
+extern void func_09D1A3D0_em01(char *, u8);
 
 void func_09D1EE38_em01(char *p) {
     char *s = p + 0x790;

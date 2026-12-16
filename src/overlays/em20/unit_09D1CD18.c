@@ -11,7 +11,7 @@ extern void func_09AC5228(char *, s32, s32, s32);
 extern void func_09AC5520(char *self, s32 id, s32 a2, s32 a3, s32 i);
 extern void func_09D1C5D0_em20(char *);
 extern void func_09D1EA68_em20(char *, s32);
-extern void func_09D2C570_em20(char *, s32, s32, s32, s32);
+extern void func_09D2C570_em20(char *, s32, s32, s32, u8);
 
 void func_09D1CD18_em20(char *self) {
     switch (*(u8 *)(self + 0x1D5)) {

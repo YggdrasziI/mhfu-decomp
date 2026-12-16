@@ -9,7 +9,7 @@ typedef int s32;
 extern void func_09AC5228(char *, s32, s32, s32);
 extern void func_09D1D140_em82(char *);
 extern void func_09D1ED58_em82(char *, s32);
-extern void func_09D2C9D0_em82(char *, s32, s32, s32, s32);
+extern void func_09D2C9D0_em82(char *, s32, s32, s32, u8);
 
 void func_09D1DA80_em82(char *self) {
     switch (*(u8 *)(self + 0x1D5)) {
