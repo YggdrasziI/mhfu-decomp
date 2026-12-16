@@ -6,3 +6,7 @@ func_09D29AE0_em14 = 0x09D29AE0; // type:func size:0x10
 func_09D29AF0_em14 = 0x09D29AF0; // type:func size:0x10
 func_09D29B00_em14 = 0x09D29B00; // type:func size:0x10
 func_09D29B10_em14 = 0x09D29B10; // type:func size:0x8
+// func_09D1FAB0_em14 is followed by two functions without a label (tail
+// calls end the ones before them); each is padded to 16 bytes.
+func_09D1FAF0_em14 = 0x09D1FAF0; // type:func size:0x40
+func_09D1FB30_em14 = 0x09D1FB30; // type:func size:0x54
