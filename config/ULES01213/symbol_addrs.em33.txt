@@ -1,0 +1,6 @@
+// em33.ovl only (the em overlays share addresses).
+// 0x09D1E330-0x09D1E3B0 holds two functions with one label: a virtual tail
+// call (0x3C and a padding nop) and an unlabelled function calling
+// func_09C64BD0 twice and func_09C57BA0 (0x40).
+func_09D1E330_em33 = 0x09D1E330; // type:func size:0x3C
+func_09D1E370_em33 = 0x09D1E370; // type:func size:0x40
