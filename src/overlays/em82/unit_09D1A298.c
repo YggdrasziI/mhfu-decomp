@@ -6,6 +6,7 @@
 typedef int s32;
 typedef unsigned char u8;
 typedef short s16;
+typedef unsigned short u16;
 
 typedef struct {
     float x, y, z, w;
@@ -41,7 +42,7 @@ static inline void vec_copy(Vec *dst, Vec *src) {
     }
 }
 
-void func_09D1A298_em82(Vec *pos, u8 id, float f, s16 a, s16 b) {
+void func_09D1A298_em82(Vec *pos, u8 id, float f, s16 a, u16 b) {
     Obj *o;
     char *g;
 

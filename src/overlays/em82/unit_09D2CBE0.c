@@ -1,0 +1,135 @@
+/* func_09D2CBE0_em82 (em82.ovl, ULES01213) */
+#pragma optimize_for_size off
+
+typedef int s32;
+typedef short s16;
+typedef unsigned char u8;
+typedef float f32;
+
+typedef struct Mtx {
+    f32 m[16];
+} __attribute__((aligned(16))) Mtx;
+
+extern f32 func_09AD84C0(char *self);
+extern char *func_0886421C(char *, s32);
+
+static inline void mtx_identity(f32 *dst) {
+    asm {
+        vmidt.q E000
+        sv.q C000, 0(dst)
+        sv.q C010, 0x10(dst)
+        sv.q C020, 0x20(dst)
+        sv.q C030, 0x30(dst)
+    }
+}
+
+static inline void mtx_copy(f32 *d, f32 *src) {
+    f32 *s = src;
+    asm {
+        lv.q C000, 0(s)
+        lv.q C010, 0x10(s)
+        lv.q C020, 0x20(s)
+        lv.q C030, 0x30(s)
+        sv.q C000, 0(d)
+        sv.q C010, 0x10(d)
+        sv.q C020, 0x20(d)
+        sv.q C030, 0x30(d)
+    }
+}
+
+static inline void rot_x(f32 *m, f32 ang) {
+    f32 *pa = &ang;
+    asm {
+        lv.s S100, 0(pa)
+        vcst.s S101, VFPU_2_PI
+        vmul.s S100, S100, S101
+        vidt.q C000
+        vrot.q C010, S100, [0,C,S,0]
+        vrot.q C020, S100, [0,-S,C,0]
+        vidt.q C030
+        lv.q C100, 0(m)
+        lv.q C110, 0x10(m)
+        lv.q C120, 0x20(m)
+        vmmul.t E200, E100, E000
+        lv.q C230, 0x30(m)
+        vcst.t R203, 0
+        sv.q C200, 0(m)
+        sv.q C210, 0x10(m)
+        sv.q C220, 0x20(m)
+        sv.q C230, 0x30(m)
+    }
+}
+
+static inline void rot_y(f32 *m, f32 ang) {
+    f32 *pa = &ang;
+    asm {
+        lv.s S100, 0(pa)
+        vcst.s S101, VFPU_2_PI
+        vmul.s S100, S100, S101
+        vrot.q C000, S100, [C,0,-S,0]
+        vidt.q C010
+        vrot.q C020, S100, [S,0,C,0]
+        vidt.q C030
+        lv.q C100, 0(m)
+        lv.q C110, 0x10(m)
+        lv.q C120, 0x20(m)
+        vmmul.t E200, E100, E000
+        lv.q C230, 0x30(m)
+        vcst.t R203, 0
+        sv.q C200, 0(m)
+        sv.q C210, 0x10(m)
+        sv.q C220, 0x20(m)
+        sv.q C230, 0x30(m)
+    }
+}
+
+static inline int is_flag(char *p) {
+    return (*(s32 *)(p + 0x638) & 0x20) ? 1 : 0;
+}
+
+void func_09D2CBE0_em82(char *p) {
+    char *w = p + 0x790;
+    f32 m[16] __attribute__((aligned(16)));
+    char *node;
+
+    if ((*(u8 *)(p + 0x4B9) == 0 && !is_flag(p)) ||
+        *(s16 *)(p + 0x2E4) < (s16)(*(s16 *)(p + 0x41E) * func_09AD84C0(p))) {
+        if (*(u8 *)(w + 0x34) > 0) {
+            (*(u8 *)(w + 0x34))--;
+        }
+    } else if (!is_flag(p)) {
+        if (*(u8 *)(w + 0x34) < 30) {
+            (*(u8 *)(w + 0x34))++;
+        } else if (*(u8 *)(w + 0x34) > 30) {
+            (*(u8 *)(w + 0x34))--;
+        }
+    } else if (*(u8 *)(w + 0x34) < 60) {
+        (*(u8 *)(w + 0x34))++;
+    }
+
+    mtx_identity(m);
+    node = func_0886421C(p + 0x80, 0x25);
+    m[12] = *(f32 *)(node + 0x180);
+    m[13] = *(f32 *)(node + 0x184);
+    m[14] = *(f32 *)(node + 0x188);
+    rot_x(m, -0.5235988f + 0.017453292f * (f32)*(u8 *)(w + 0x34));
+    mtx_copy((f32 *)(func_0886421C(p + 0x80, 0x25) + 0x150), m);
+
+    mtx_identity(m);
+    node = func_0886421C(p + 0x80, 0x26);
+    m[12] = *(f32 *)(node + 0x180);
+    m[13] = *(f32 *)(node + 0x184);
+    m[14] = *(f32 *)(node + 0x188);
+    rot_x(m, -0.2617994f + 0.008726646f * (f32)*(u8 *)(w + 0x34));
+    rot_y(m, 0.17453294f - 0.0058177644f * (f32)*(u8 *)(w + 0x34));
+    mtx_copy((f32 *)(func_0886421C(p + 0x80, 0x26) + 0x150), m);
+
+    mtx_identity(m);
+    node = func_0886421C(p + 0x80, 0x27);
+    m[12] = *(f32 *)(node + 0x180);
+    m[13] = *(f32 *)(node + 0x184);
+    m[14] = *(f32 *)(node + 0x188);
+    rot_x(m, -0.2617994f + 0.008726646f * (f32)*(u8 *)(w + 0x34));
+    rot_y(m, -0.17453294f + 0.0058177644f * (f32)*(u8 *)(w + 0x34));
+    mtx_copy((f32 *)(func_0886421C(p + 0x80, 0x27) + 0x150), m);
+}
