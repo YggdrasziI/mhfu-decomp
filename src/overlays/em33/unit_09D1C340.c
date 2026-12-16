@@ -1,0 +1,36 @@
+/* unit_09D1C340: module em33 (ULES01213)
+ * Bounds (hypothesis): one function, func_09D1C340_em33.
+ */
+typedef int s32;
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef float f32;
+
+extern void func_09AC5228(char *, s32, s32, s32);
+extern s32 func_08864348(f32, char *, s32);
+extern void func_09B63D30(char *, char *, s32, s32, s32, s32, s32);
+extern void func_09D1E330_em33(char *);
+extern char *D_09C18FD0;
+
+void func_09D1C340_em33(char *o, s32 flag)
+{
+    switch (*(u8 *)(o + 0x1D5)) {
+    case 0:
+        *(u8 *)(o + 0x1D5) += 1;
+        func_09AC5228(o, 0x18, 0, 0);
+        break;
+    case 1:
+        if (func_08864348(22.0f, o + 0x80, 0)) {
+            if ((u8)flag == 0) {
+                func_09B63D30(D_09C18FD0, o, 0x17, 8, 0, 0, 0);
+            } else {
+                func_09B63D30(D_09C18FD0, o, 0x17, 8, 6, 0, 0);
+            }
+        }
+        if ((s32)((*(u16 *)(o + 0xBC) & 1) != 0) == 0) {
+            *(u8 *)(o + 0x1D5) += 1;
+            func_09D1E330_em33(o);
+        }
+        break;
+    }
+}

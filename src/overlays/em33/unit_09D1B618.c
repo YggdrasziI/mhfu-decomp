@@ -1,0 +1,50 @@
+/* func_09D1B618_em33 (em33.ovl, ULES01213): six-step state at +0x1D5
+ * driving func_09AC5228 and func_09B63140; waits on bit 0 of the
+ * halfword at +0xBC between steps, then calls func_09D1E330_em33. */
+typedef int s32;
+typedef unsigned short u16;
+typedef unsigned char u8;
+
+extern char *D_09C18FD0;
+extern void func_09AC5228(char *, s32, s32, s32);
+extern s32 func_09B63140(char *, char *, s32);
+extern void func_09D1E330_em33(char *);
+
+void func_09D1B618_em33(char *p) {
+    switch (*(u8 *)(p + 0x1D5)) {
+    case 0:
+        *(u8 *)(p + 0x1D5) += 1;
+        func_09AC5228(p, 0xC, 0, 0);
+        break;
+    case 1:
+        func_09B63140(D_09C18FD0, p, 0xD);
+        *(u8 *)(p + 0x1D5) += 1;
+    case 2:
+        if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
+            *(u8 *)(p + 0x1D5) += 1;
+            func_09AC5228(p, 0xD, 0, 0);
+            func_09B63140(D_09C18FD0, p, 0xD);
+        }
+        break;
+    case 3:
+        if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
+            *(u8 *)(p + 0x1D5) += 1;
+            func_09AC5228(p, 0xC, 0, 0);
+            func_09B63140(D_09C18FD0, p, 0xD);
+        }
+        break;
+    case 4:
+        if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
+            *(u8 *)(p + 0x1D5) += 1;
+            func_09AC5228(p, 0xD, 0, 0);
+            func_09B63140(D_09C18FD0, p, 0xD);
+        }
+        break;
+    case 5:
+        if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
+            *(u8 *)(p + 0x1D5) += 1;
+            func_09D1E330_em33(p);
+        }
+        break;
+    }
+}
