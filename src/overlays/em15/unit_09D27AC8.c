@@ -1,0 +1,9 @@
+/* unit_09D27AC8: module em15 (ULES01213)
+ * Bounds (hypothesis): one function, func_09D27AC8_em15.
+ */
+typedef unsigned char u8;
+
+void func_09D27AC8_em15(u8 *a0, u8 *a1) {
+    a1[0x1F] = a0[0x7E0];
+    a1[0x1E] = a0[0x7E1];
+}

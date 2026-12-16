@@ -1,0 +1,29 @@
+/* unit_09D2A658: module em01 (ULES01213)
+ * Bounds (hypothesis): one function, func_09D2A658_em01.
+ * Same shape as func_09D26CA0_em14 (src/overlays/em14/unit_09D26CA0.c), the fifth argument passed through.
+ */
+typedef int s32;
+typedef signed char s8;
+typedef unsigned char u8;
+typedef float f32;
+
+typedef struct Vec {
+    f32 x, y, z, w;
+} Vec;
+
+extern s8 D_089AA1C8[];
+char *func_0886421C(char *, s32);
+s32 func_08866284(char *);
+void func_09ACB3E0(char *, s32, s32, s32, s32, Vec *, s32);
+
+void func_09D2A658_em01(char *arg0, s32 arg1, s32 arg2) {
+    Vec v;
+    char *m;
+
+    m = func_0886421C(arg0 + 0x80, arg2);
+    v.x = *(f32 *)(m + 0x100);
+    v.y = *(f32 *)(m + 0x104);
+    v.z = *(f32 *)(m + 0x108);
+    func_09ACB3E0(arg0, arg1, D_089AA1C8[*(u8 *)(arg0 + 0x1E8)],
+                            func_08866284(arg0), arg2, &v, 3);
+}

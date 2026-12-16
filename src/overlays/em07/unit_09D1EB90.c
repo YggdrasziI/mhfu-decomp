@@ -1,0 +1,26 @@
+/* unit_09D1EB90: module em07 (ULES01213)
+ * Bounds (hypothesis): one function, func_09D1EB90_em07.
+ * Same code as func_09D1F8B8_em02 (src/overlays/em02/unit_09D1F8B8.c) with other symbols and constants.
+ */
+/* func_09D1EB90_em07: frees the three effect slots at +0x7FC that are set
+ * (not -1) with func_0886CE10 and marks them -1. Offsets are raw. */
+
+typedef signed char s8;
+typedef int s32;
+
+extern char *D_08A62C7C;
+
+extern void func_0886CE10(char *, s32);
+
+void func_09D1EB90_em07(char *p) {
+    s32 i;
+    char *sub = p + 0x790;
+
+    for (i = 0; i < 3; i++) {
+        s8 *slot = (s8 *)(sub + i + 0x16);
+        if (*slot != -1) {
+            func_0886CE10(D_08A62C7C, *slot);
+            *slot = -1;
+        }
+    }
+}

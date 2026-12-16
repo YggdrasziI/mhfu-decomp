@@ -1,0 +1,8 @@
+// em54.ovl only (the em overlays share addresses).
+// 0x09D1EC60-0x09D1ECA8 holds five functions with one label: four vtable tail
+// calls (jr $t9, 0x10 each) and an empty function (0x8).
+func_09D1EC60_em54 = 0x09D1EC60; // type:func size:0x10
+func_09D1EC70_em54 = 0x09D1EC70; // type:func size:0x10
+func_09D1EC80_em54 = 0x09D1EC80; // type:func size:0x10
+func_09D1EC90_em54 = 0x09D1EC90; // type:func size:0x10
+func_09D1ECA0_em54 = 0x09D1ECA0; // type:func size:0x8

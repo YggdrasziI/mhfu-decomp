@@ -1,0 +1,19 @@
+// em75.ovl only (the em overlays share addresses).
+// Four groups of four thunks with one label each: three vtable tail calls
+// (jr $t9, 0x10 each) and a `j func_09B672F8` (0x8).
+func_09D4C978_em75 = 0x09D4C978; // type:func size:0x10
+func_09D4C988_em75 = 0x09D4C988; // type:func size:0x10
+func_09D4C998_em75 = 0x09D4C998; // type:func size:0x10
+func_09D4C9A8_em75 = 0x09D4C9A8; // type:func size:0x8
+func_09D4ED68_em75 = 0x09D4ED68; // type:func size:0x10
+func_09D4ED78_em75 = 0x09D4ED78; // type:func size:0x10
+func_09D4ED88_em75 = 0x09D4ED88; // type:func size:0x10
+func_09D4ED98_em75 = 0x09D4ED98; // type:func size:0x8
+func_09D4F938_em75 = 0x09D4F938; // type:func size:0x10
+func_09D4F948_em75 = 0x09D4F948; // type:func size:0x10
+func_09D4F958_em75 = 0x09D4F958; // type:func size:0x10
+func_09D4F968_em75 = 0x09D4F968; // type:func size:0x8
+func_09D518A0_em75 = 0x09D518A0; // type:func size:0x10
+func_09D518B0_em75 = 0x09D518B0; // type:func size:0x10
+func_09D518C0_em75 = 0x09D518C0; // type:func size:0x10
+func_09D518D0_em75 = 0x09D518D0; // type:func size:0x8

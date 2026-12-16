@@ -28,6 +28,7 @@ options:
   symbol_addrs_path:
     - config/ULES01213/symbol_addrs.boot.txt
     - config/ULES01213/symbol_addrs.txt
+    - config/ULES01213/symbol_addrs.em75.txt
   undefined_funcs_auto_path: build/ULES01213/em75.undefined_funcs_auto.txt
   undefined_syms_auto_path: build/ULES01213/em75.undefined_syms_auto.txt
   # symbols outside this overlay: func_08890144, D_089CC438, as in BOOT.BIN; the
@@ -117,6 +118,8 @@ segments:
       - [0x9030, c, overlays/em75/unit_09D231B0]
       - [0x9090, c, overlays/em75/unit_09D23210]
       - [0x9150, asm, text_09D232D0]
+      - [0x9228, asm, text_09D233A8]
+      - [0x92A8, asm, text_09D23428]
       - [0x9A78, c, overlays/em75/unit_09D23BF8]
       - [0x9AB0, c, overlays/em75/unit_09D23C30]
       - [0x9B10, c, overlays/em75/unit_09D23C90]
@@ -176,7 +179,7 @@ segments:
       - [0x11918, asm, text_09D2BA98]
       - [0x11E80, c, overlays/em75/unit_09D2C000]
       - [0x11FE8, asm, text_09D2C168]
-      - [0x12A90, asm, text_09D2CC10]
+      - [0x12A90, c, overlays/em75/unit_09D2CC10]
       - [0x12B58, c, overlays/em75/unit_09D2CCD8]
       - [0x12BE0, c, overlays/em75/unit_09D2CD60]
       - [0x12C68, asm, text_09D2CDE8]
@@ -206,6 +209,8 @@ segments:
       - [0x16FF8, c, overlays/em75/unit_09D31178]
       - [0x17008, c, overlays/em75/unit_09D31188]
       - [0x170A8, asm, text_09D31228]
+      - [0x19988, cpp, overlays/em75/unit_09D33B08]
+      - [0x19A28, asm, text_09D33BA8]
       - [0x1AFC0, c, overlays/em75/unit_09D35140]
       - [0x1B060, asm, text_09D351E0]
       - [0x1B170, c, overlays/em75/unit_09D352F0]
@@ -240,16 +245,20 @@ segments:
       - [0x32168, c, overlays/em75/unit_09D4C2E8]
       - [0x32170, asm, text_09D4C2F0]
       - [0x32788, cpp, overlays/em75/unit_09D4C908]
-      - [0x327F8, asm, text_09D4C978]
+      - [0x327F8, cpp, overlays/em75/unit_09D4C978]
       - [0x32830, c, overlays/em75/unit_09D4C9B0]
       - [0x32868, asm, text_09D4C9E8]
+      - [0x34BE8, cpp, overlays/em75/unit_09D4ED68]
+      - [0x34C20, asm, text_09D4EDA0]
       - [0x34DE0, c, overlays/em75/unit_09D4EF60]
       - [0x34E18, c, overlays/em75/unit_09D4EF98]
       - [0x34E78, asm, text_09D4EFF8]
       - [0x35748, cpp, overlays/em75/unit_09D4F8C8]
-      - [0x357B8, asm, text_09D4F938]
+      - [0x357B8, cpp, overlays/em75/unit_09D4F938]
       - [0x357F0, c, overlays/em75/unit_09D4F970]
       - [0x35828, asm, text_09D4F9A8]
+      - [0x37720, cpp, overlays/em75/unit_09D518A0]
+      - [0x37758, asm, text_09D518D8]
       - [0x378a8, pad, pad_09D51A28]
       - [0x37900, data, data_09D51A80]
       - [0x3A940, .data, overlays/em75/unit_09D277C8]

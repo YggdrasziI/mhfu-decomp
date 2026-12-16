@@ -1,0 +1,14 @@
+/* unit_09D1E6F8: module em07 (ULES01213)
+ * Bounds (hypothesis): one function, func_09D1E6F8_em07.
+ */
+/* func_09D1E6F8_em07: sets the float at +0x4B0 to 1.0f and tail-calls
+ * func_09AC8690 with mode 2. */
+typedef int s32;
+typedef unsigned char u8;
+
+extern void func_09AC8690(char *arg0, s32 arg1, s32 arg2, u8 arg3);
+
+void func_09D1E6F8_em07(char *arg0, s32 arg1, u8 arg2) {
+    *(float *)(arg0 + 0x4B0) = 1.0f;
+    func_09AC8690(arg0, 2, arg1, arg2);
+}

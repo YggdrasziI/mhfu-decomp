@@ -1,0 +1,8 @@
+// em82.ovl only (the em overlays share addresses).
+// 0x09D30770-0x09D307B8 holds five functions with one label: four vtable tail
+// calls (jr $t9, 0x10 each) and an empty function (0x8).
+func_09D30770_em82 = 0x09D30770; // type:func size:0x10
+func_09D30780_em82 = 0x09D30780; // type:func size:0x10
+func_09D30790_em82 = 0x09D30790; // type:func size:0x10
+func_09D307A0_em82 = 0x09D307A0; // type:func size:0x10
+func_09D307B0_em82 = 0x09D307B0; // type:func size:0x8

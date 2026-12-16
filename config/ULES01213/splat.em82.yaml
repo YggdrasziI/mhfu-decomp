@@ -28,6 +28,7 @@ options:
   symbol_addrs_path:
     - config/ULES01213/symbol_addrs.boot.txt
     - config/ULES01213/symbol_addrs.txt
+    - config/ULES01213/symbol_addrs.em82.txt
   undefined_funcs_auto_path: build/ULES01213/em82.undefined_funcs_auto.txt
   undefined_syms_auto_path: build/ULES01213/em82.undefined_syms_auto.txt
   # symbols outside this overlay: func_08890144, D_089CC438, as in BOOT.BIN; the
@@ -82,13 +83,13 @@ segments:
       - [0x2150, asm, text_09D1C2D0]
       - [0x2E88, c, overlays/em82/unit_09D1D008]
       - [0x2FC0, c, overlays/em82/unit_09D1D140]
-      - [0x2FC8, asm, text_09D1D148]
+      - [0x2FC8, cpp, overlays/em82/unit_09D1D148]
       - [0x3038, asm, text_09D1D1B8]
       - [0x3340, c, overlays/em82/unit_09D1D4C0]
       - [0x3420, cpp, overlays/em82/unit_09D1D5A0]
       - [0x34A8, c, overlays/em82/unit_09D1D628]
-      - [0x3598, asm, text_09D1D718]
-      - [0x3670, asm, text_09D1D7F0]
+      - [0x3598, c, overlays/em82/unit_09D1D718]
+      - [0x3670, c, overlays/em82/unit_09D1D7F0]
       - [0x3708, c, overlays/em82/unit_09D1D888]
       - [0x3788, c, overlays/em82/unit_09D1D908]
       - [0x3880, c, overlays/em82/unit_09D1DA00]
@@ -206,7 +207,7 @@ segments:
       - [0xED60, asm, text_09D28EE0]
       - [0xF698, c, overlays/em82/unit_09D29818]
       - [0xF6D0, c, overlays/em82/unit_09D29850]
-      - [0xF9C8, asm, text_09D29B48]
+      - [0xF9C8, cpp, overlays/em82/unit_09D29B48]
       - [0xFA20, c, overlays/em82/unit_09D29BA0]
       - [0xFA58, asm, text_09D29BD8]
       - [0x12760, c, overlays/em82/unit_09D2C8E0]
@@ -218,12 +219,13 @@ segments:
       - [0x12960, cpp, overlays/em82/unit_09D2CAE0]
       - [0x12A58, c, overlays/em82/unit_09D2CBD8]
       - [0x12A60, asm, text_09D2CBE0]
+      - [0x12FC0, c, overlays/em82/unit_09D2D140]
       - [0x13008, c, overlays/em82/unit_09D2D188]
       - [0x130A8, c, overlays/em82/unit_09D2D228]
       - [0x132A8, asm, text_09D2D428]
       - [0x16578, cpp, overlays/em82/unit_09D306F8]
       - [0x165E8, c, overlays/em82/unit_09D30768]
-      - [0x165F0, asm, text_09D30770]
+      - [0x165F0, cpp, overlays/em82/unit_09D30770]
       - [0x16638, c, overlays/em82/unit_09D307B8]
       - [0x16694, pad, pad_09D30814]
       - [0x16700, data, data_09D30880]

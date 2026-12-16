@@ -1,0 +1,35 @@
+/* unit_09D1BCF0: module em55 (ULES01213)
+ * Bounds (hypothesis): one function, func_09D1BCF0_em55.
+ * Same code as func_09D1BC60_em55 (src/overlays/em55/unit_09D1BC60.c) with other symbols.
+ */
+/* func_09D1BCF0_em55 (em55.ovl, ULES01213)
+ * Same shape as func_09D1C9C0_em01 (src/overlays/em01/unit_09D1C9C0.c) with other fields.
+ */
+typedef int s32;
+typedef unsigned char u8;
+
+extern char D_09D2A360_em55[];
+
+extern void func_08865A9C(char *, s32);
+extern void func_09AD9DD8(char *, char *);
+extern s32 func_09AD9DE0(char *, char *);
+extern void func_09D1B0F0_em55(char *self);
+
+void func_09D1BCF0_em55(char *p) {
+    u8 s = *(u8 *)(p + 0x1D5);
+
+    switch (s) {
+    case 0:
+        *(u8 *)(p + 0x1D5) = s + 1;
+        *(u8 *)(p + 0x280) = 1;
+        func_09AD9DD8(p, D_09D2A360_em55);
+        *(u8 *)(p + 0x769) = 0x1E;
+        break;
+    case 1:
+        if ((u8)func_09AD9DE0(p, D_09D2A360_em55) == 1) {
+            func_08865A9C(p, 0x20000);
+            func_09D1B0F0_em55(p);
+        }
+        break;
+    }
+}

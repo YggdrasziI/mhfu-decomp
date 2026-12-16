@@ -1,0 +1,25 @@
+/* unit_09D1AF20: module em55 (ULES01213)
+ * Bounds (hypothesis): one function, func_09D1AF20_em55.
+ */
+/* func_09D1AF20_em55: frees the effect slot at +0x7B6 if it is set
+ * (not -1) with func_0886CE10 and marks it -1. Offsets are raw. */
+
+typedef signed char s8;
+typedef int s32;
+
+extern char *D_08A62C7C;
+
+extern void func_0886CE10(char *, s32);
+
+void func_09D1AF20_em55(char *p) {
+    s32 i;
+    char *sub = p + 0x790;
+
+    for (i = 0; i < 1; i++) {
+        s8 *slot = (s8 *)(sub + i + 0x26);
+        if (*slot != -1) {
+            func_0886CE10(D_08A62C7C, *slot);
+            *slot = -1;
+        }
+    }
+}
