@@ -2,10 +2,8 @@
  * Bounds (hypothesis): one function, func_09D213D0_em14.
  * Same code as func_08813558 (src/unit_08813558.c) with other symbols.
  */
-typedef int s32;
+extern void func_09D1FAB0_em14(char *self);
 
-extern void func_09D1FAB0_em14(s32, s32);
-
-void func_09D213D0_em14(s32 arg0, s32 arg1) {
-    func_09D1FAB0_em14(arg0, arg1);
+void func_09D213D0_em14(char *self) {
+    func_09D1FAB0_em14(self);
 }
