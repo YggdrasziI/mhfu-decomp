@@ -2,8 +2,7 @@
  * Bounds (hypothesis): one function, func_09D208D8_em33.
  * Owns two pointers to virtual members at 0x09D264E0 ({0, 0x24, 0} = C::v7)
  * and 0x09D264F0 ({0, 0x20, 0} = C::v6), 12 bytes each, 8-aligned.
- * NonMatching for the link (99.33 %, only the @N names of those constants
- * differ): em33 packs `.data` sections on 4, the original has them on 8.
+ * The 8-alignment comes from the link (`section_align` of em33).
  */
 typedef int s32;
 typedef short s16;

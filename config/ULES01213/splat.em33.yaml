@@ -150,10 +150,13 @@ segments:
       - [0x6448, c, overlays/em33/unit_09D205C8]
       - [0x6508, c, overlays/em33/unit_09D20688]
       - [0x6720, c, overlays/em33/unit_09D208A0]
-      - [0x6758, asm, text_09D208D8]
-      - [0x68C0, asm, text_09D20A40]
+      - [0x6758, cpp, overlays/em33/unit_09D208D8]
+      - [0x68C0, cpp, overlays/em33/unit_09D20A40]
       - [0x6d08, pad, pad_09D20E88]
       - [0x6d80, data, data_09D20F00]
+      - [0xC360, .data, overlays/em33/unit_09D208D8]  # pointers to virtual members {0, 0x24, 0}, {0, 0x20, 0}, 8-aligned
+      - [0xC380, .data, overlays/em33/unit_09D20A40]  # two pointers to virtual members {0, 0x24, 0}, 8-aligned
+      - [0xC3A0, data, data_09D26520]
       - { start: 0xC400, type: .rodata, name: overlays/em33/unit_09D1A288, linker_section_order: .data }  # jump table
       - { start: 0xC420, type: .rodata, name: overlays/em33/unit_09D1ADE8, linker_section_order: .data }  # jump table
       - [0xC454, data, data_09D265D4]
