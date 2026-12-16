@@ -89,7 +89,7 @@ segments:
       - [0x2D48, asm, text_09D1CEC8]
       - [0x2DE8, c, overlays/em40/unit_09D1CF68]
       - [0x2E90, c, overlays/em40/unit_09D1D010]
-      - [0x2F88, asm, text_09D1D108]
+      - [0x2F88, c, overlays/em40/unit_09D1D108]
       - [0x3060, c, overlays/em40/unit_09D1D1E0]
       - [0x30E0, c, overlays/em40/unit_09D1D260]
       - [0x31B8, c, overlays/em40/unit_09D1D338]

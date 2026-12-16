@@ -1,0 +1,38 @@
+/* unit_09D24578: module em17 (ULES01213)
+ * Bounds (hypothesis): one function, func_09D24578_em17.
+ */
+/* func_09D24578_em17: two-step state machine on the byte at +0x1D5
+ * (shorter form of func_09D25C68_em01). */
+typedef int s32;
+typedef unsigned int u32;
+typedef unsigned short u16;
+typedef unsigned char u8;
+
+extern void func_09ABAEF0(char *self);
+extern void func_09AC5228(char *, s32, s32, s32);
+extern void func_09D1E7B8_em17(char *self);
+
+static inline s32 is_busy(char *o)
+{
+    return (*(u16 *)(o + 0xBC) & 1) ? 1 : 0;
+}
+
+void func_09D24578_em17(char *self) {
+    switch (*(u8 *)(self + 0x1D5)) {
+    case 0:
+        *(u8 *)(self + 0x1D5) += 1;
+        self[0x280] = 0;
+        *(u32 *)(self + 0x410) &= ~2;
+        func_09ABAEF0(self);
+        func_09AC5228(self, 0x4A, 0, 0);
+        break;
+    case 1:
+        if (!is_busy(self)) {
+            *(u8 *)(self + 0x1D5) += 1;
+            func_09D1E7B8_em17(self);
+            *(u8 *)(self + 0x460) = *(u8 *)(self + 0x298);
+            *(u8 *)(self + 0x461) = *(u8 *)(self + 0x299);
+        }
+        break;
+    }
+}
