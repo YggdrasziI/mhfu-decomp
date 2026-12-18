@@ -1,0 +1,204 @@
+/* func_09D2F878_em40: timed effect spawner (em40.ovl, ULES01213).
+ * Each time the timer at +0x64 crosses a threshold (step at +0x94 of the
+ * object at +0xC), an effect is spawned through func_09CADA50 or
+ * func_09CAD6A8 and the counter at +0x3A goes up; then a member function
+ * pointer is stored at +0x4C. Field names are hypotheses read from the code. */
+#pragma optimize_for_size off
+
+typedef int s32;
+typedef unsigned int u32;
+typedef short s16;
+typedef unsigned short u16;
+typedef unsigned char u8;
+typedef float f32;
+
+typedef struct Vec {
+    f32 x, y, z, w;
+} __attribute__((aligned(16))) Vec;
+
+typedef struct { f32 a, b; } F2;
+typedef struct { f32 a, b, c; } F3;
+
+struct C { void m(); };
+typedef void (C::*PMF)();
+
+typedef struct Sub {
+    char pad0[0x94];
+    f32 f94;
+    char pad98[0x1F4 - 0x98];
+    s32 f1F4;
+    char pad1F8[0x2CC - 0x1F8];
+    f32 f2CC;
+    char pad2D0[0x324 - 0x2D0];
+    u16 f324;
+} Sub;
+
+typedef struct Obj {
+    char pad0[0xC];
+    Sub *c;
+    char pad10[0x3A - 0x10];
+    s16 f3A;
+    char pad3C[0x4C - 0x3C];
+    PMF f4C;
+    char pad58[0x60 - 0x58];
+    s16 f60;
+    char pad62[0x64 - 0x62];
+    f32 f64;
+    char pad68[0x70 - 0x68];
+    Vec f70;
+    s32 f80;
+    s32 f84;
+    s32 f88;
+    s32 f8C;
+} Obj;
+
+#define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
+#define D2R(d) (6.2831855f * ((d) / 360.0f))
+
+extern "C" {
+
+extern char *D_089CC438;
+extern char *D_08A631A0;
+extern char D_09D3B068_em40[];
+extern char D_09D3B0A0_em40[];
+extern char D_09D3B0D8_em40[];
+extern char D_09D3B100_em40[];
+extern char D_09D3B138_em40[];
+extern char D_09D3B170_em40[];
+extern char D_09D3B198_em40[];
+extern char D_09D3B1D0_em40[];
+extern char D_09D3B208_em40[];
+extern char D_09D3B230_em40[];
+extern char D_09D3B268_em40[];
+extern char D_09D3B2A0_em40[];
+extern char D_09D3B2C8_em40[];
+extern char D_09D3B330_em40[];
+extern char D_09D3B368_em40[];
+extern char D_09D3B388_em40[];
+extern char D_09D3B3A0_em40[];
+extern char D_09D3B3E8_em40[];
+extern char D_09D3B410_em40[];
+extern char D_09D3B448_em40[];
+extern char D_09D3B490_em40[];
+extern char D_09D3B4B8_em40[];
+extern char D_09D3B4D0_em40[];
+extern char D_09D3B518_em40[];
+extern char D_09D3B540_em40[];
+extern char D_09D3B578_em40[];
+extern char D_09D3B5C0_em40[];
+extern F2 D_09D3B5F8_em40;
+extern f32 D_09D3B600_em40;
+
+extern s32 __ptmf_test(f32 *);
+extern f32 func_088526B4(char *);
+extern u32 func_088900C4(char *, s32);
+extern void func_08865F24(Sub *, Vec *, s32);
+extern s32 func_09CADA50(s32, s32, s32, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
+extern s32 func_09CAD6A8(s32, s32, s32, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
+
+static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
+    f32 *px = &x;
+    f32 *py = &y;
+    f32 *pz = &z;
+    f32 *pw = &w;
+    asm {
+        lv.s S000, 0(px)
+        lv.s S001, 0(py)
+        lv.s S002, 0(pz)
+        lv.s S003, 0(pw)
+        sv.q C000, 0(dst)
+    }
+}
+
+static inline u8 crossed(f32 cur, f32 spd, f32 t) {
+    if (cur <= t && cur + spd > t) {
+        return 1;
+    }
+    return 0;
+}
+
+static inline void set_next(Obj *o) {
+    F3 pm;
+    pm.a = D_09D3B5F8_em40.a;
+    pm.b = D_09D3B5F8_em40.b;
+    pm.c = D_09D3B600_em40;
+    if (__ptmf_test((f32 *)&pm) != 0) {
+        o->f4C = *(PMF *)&pm;
+    }
+}
+
+void func_09D2F878_em40(Obj *o) {
+    Vec world;
+    Vec rot1;
+    Vec rot2;
+
+    func_08865F24(o->c, &world, 0x24);
+    world.y = o->c->f2CC;
+    if (crossed(o->f64, o->c->f94, 0.0f) == 1 || crossed(o->f64, o->c->f94, 68.0f) == 1) {
+        vec_set(&rot1, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
+        vec_set(&rot2, 0.0f, 0.0f, D2R(1.0f) + D2R(1.0f) * func_088526B4(D_089CC438), 0.0f);
+        func_09CADA50(0x112D, o->f84, o->f8C, 0x4A, 0x1E, &world, &rot1, &o->f70,
+                      D_09D3B068_em40, &rot2, D_09D3B0A0_em40, D_09D3B0D8_em40);
+        o->f3A++;
+    }
+    if (crossed(o->f64, o->c->f94, 0.0f) == 1 || crossed(o->f64, o->c->f94, 68.0f) == 1) {
+        vec_set(&rot1, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
+        vec_set(&rot2, 0.0f, 0.0f, D2R(1.0f) + D2R(1.0f) * func_088526B4(D_089CC438), 0.0f);
+        func_09CADA50(0x112D, o->f84, o->f8C, 0x4A, 0x1E, &world, &rot1, &o->f70,
+                      D_09D3B100_em40, &rot2, D_09D3B138_em40, D_09D3B170_em40);
+        o->f3A++;
+    }
+    if (crossed(o->f64, o->c->f94, 0.0f) == 1 || crossed(o->f64, o->c->f94, 68.0f) == 1) {
+        vec_set(&rot1, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
+        vec_set(&rot2, 0.0f, 0.0f, D2R(1.0f) + D2R(1.0f) * func_088526B4(D_089CC438), 0.0f);
+        func_09CADA50(0x112D, o->f84, o->f8C, 0x4A, 0x1E, &world, &rot1, &o->f70,
+                      D_09D3B198_em40, &rot2, D_09D3B1D0_em40, D_09D3B208_em40);
+        o->f3A++;
+    }
+    if (crossed(o->f64, o->c->f94, 0.0f) == 1 || crossed(o->f64, o->c->f94, 68.0f) == 1) {
+        vec_set(&rot1, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
+        vec_set(&rot2, 0.0f, 0.0f, D2R(1.0f) + D2R(1.0f) * func_088526B4(D_089CC438), 0.0f);
+        func_09CADA50(0x112D, o->f84, o->f8C, 0x4A, 0x1E, &world, &rot1, &o->f70,
+                      D_09D3B230_em40, &rot2, D_09D3B268_em40, D_09D3B2A0_em40);
+        o->f3A++;
+    }
+    if (crossed(o->f64, o->c->f94, 2.0f) == 1 || crossed(o->f64, o->c->f94, 68.0f) == 1) {
+        vec_set(&rot1, D2R(15.0f) * func_088526B4(D_089CC438), ANG(o->c->f1F4), 0.0f, 0.0f);
+        vec_set(&rot2, 0.0f, 0.0f, 0.0f, 0.0f);
+        func_09CADA50(0x102C, o->f80, o->f88, 5, 0x14, &world, &rot1, &o->f70,
+                      D_09D3B2C8_em40, &rot2, D_09D3B330_em40, D_09D3B368_em40);
+        o->f3A++;
+    }
+    if (crossed(o->f64, o->c->f94, 13.0f) == 1) {
+        vec_set(&rot1, D2R(30.0f), ANG(o->c->f1F4), 0.0f, 0.0f);
+        func_09CAD6A8(0x102C, o->f80, o->f88, 4, 0xC, &world, &rot1, &o->f70,
+                      D_09D3B388_em40, D_09D3B3A0_em40, D_09D3B3E8_em40);
+        o->f3A++;
+    }
+    if (crossed(o->f64, o->c->f94, 14.0f) == 1) {
+        vec_set(&rot1, 0.0f, ANG(o->c->f1F4), ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
+        vec_set(&rot2, 0.0f, 0.0f, D2R(0.5f) + D2R(0.5f) * func_088526B4(D_089CC438), 0.0f);
+        func_09CADA50(0x112D, o->f84, o->f8C, 0x4A, 0x28, &world, &rot1, &o->f70,
+                      D_09D3B410_em40, &rot2, D_09D3B448_em40, D_09D3B490_em40);
+        o->f3A++;
+    }
+    if (crossed(o->f64, o->c->f94, 72.0f) == 1) {
+        vec_set(&rot1, D2R(30.0f), ANG(o->c->f1F4), 0.0f, 0.0f);
+        func_09CAD6A8(0x102C, o->f80, o->f88, 4, 0xC, &world, &rot1, &o->f70,
+                      D_09D3B4B8_em40, D_09D3B4D0_em40, D_09D3B518_em40);
+        o->f3A++;
+    }
+    if (crossed(o->f64, o->c->f94, 142.0f) == 1) {
+        vec_set(&rot1, 0.0f, ANG(o->c->f1F4), ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
+        vec_set(&rot2, 0.0f, 0.0f, D2R(0.5f) + D2R(0.5f) * func_088526B4(D_089CC438), 0.0f);
+        func_09CADA50(0x112D, o->f84, o->f8C, 0x4A, 0x28, &world, &rot1, &o->f70,
+                      D_09D3B540_em40, &rot2, D_09D3B578_em40, D_09D3B5C0_em40);
+        o->f3A++;
+    }
+    if (o->f3A >= 14 || o->f60 != o->c->f324) {
+        set_next(o);
+    }
+    o->f64 += o->c->f94;
+}
+
+}
