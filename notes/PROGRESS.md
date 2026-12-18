@@ -278,3 +278,4 @@ shows the overlays apart, against the code of all 298 (`[progress]` of decomp.to
 taken from that file give the matched code as a percentage only (the file
 does not keep the byte count); the units are the `c` / `cpp` pieces of the
 splat yaml at that commit.
+| 2026-12-18 | `64717ab` | 955436 / 1089072 bytes (87.73 %) | 3212 / 3581 | 2771 | em overlays: em40 all in C but func_09D1A300_em40 (its largest function, 0x2A98 bytes, generated from the asm; 9 owning jump tables, one pointer to a virtual member, `.data` 8-aligned), em21 begun (70 functions, among them an animation-id dispatch of 0x17C8 bytes generated from the asm, 7 owning jump tables, one unlabelled function sized in symbol_addrs.em21.txt); four region batches, 80 functions by hand or generated, all at 100 % but jump-table names; overlays apart 2587592 / 4695852 bytes (55.10 %); whole game 61.25 % |
