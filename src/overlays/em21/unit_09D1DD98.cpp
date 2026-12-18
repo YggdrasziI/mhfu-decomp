@@ -47,11 +47,11 @@ struct VObj {
 extern "C" {
 extern u8 func_09D288F0_em21(VObj *, u8);
 extern void func_09AD9860(VObj *, f32, f32, u16);
-extern void func_09AC8690(VObj *, s32, s32, s32);
-void func_09D1DD98_em21(VObj *o, s32 a1, s32 a2);
+extern void func_09AC8690(VObj *, s32, s32, u8);
+void func_09D1DD98_em21(VObj *o, s32 a1, u8 a2);
 }
 
-void func_09D1DD98_em21(VObj *o, s32 a1, s32 a2)
+void func_09D1DD98_em21(VObj *o, s32 a1, u8 a2)
 {
     char *q;
 
