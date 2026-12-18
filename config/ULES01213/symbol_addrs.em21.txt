@@ -6,3 +6,7 @@ func_09D2A9C0_em21 = 0x09D2A9C0; // type:func size:0x10
 func_09D2A9D0_em21 = 0x09D2A9D0; // type:func size:0x10
 func_09D2A9E0_em21 = 0x09D2A9E0; // type:func size:0x10
 func_09D2A9F0_em21 = 0x09D2A9F0; // type:func size:0x8
+// 0x09D22220-0x09D2234C: a vtable tail call (0x1C and an alignment nop) and a
+// state function after it with no label of its own.
+func_09D22220_em21 = 0x09D22220; // type:func size:0x20
+func_09D22240_em21 = 0x09D22240; // type:func size:0x10C

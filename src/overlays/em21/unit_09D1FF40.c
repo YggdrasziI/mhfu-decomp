@@ -5,7 +5,7 @@ typedef unsigned char u8;
 
 extern void func_09D1E460_em21(char *, u8, u8);
 extern void func_09AC5228(char *, s32, s32, s32);
-extern void func_09D1E058_em21(char *, s32);
+extern void func_09D1E058_em21(char *, u8);
 extern s32 func_09D1E300_em21(char *);
 extern void func_09D1E418_em21(char *);
 
