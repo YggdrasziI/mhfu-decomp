@@ -1,0 +1,50 @@
+/* func_09D26308_em02: when the byte at +0x1E8 is 0x47 and bit 0x20 of +0x638
+ * is set, calls func_09C9BAF0(p, 0x28, 1.0f) every 30 counts of the u16 at
+ * D_089CC438 + 0x1C while the s16 at +0x792 is one of a fixed set of ids. */
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+typedef float f32;
+
+extern char *D_089CC438;
+extern void func_09C9BAF0(char *p, s32 b, f32 f);
+
+static inline unsigned char flag_on(char *p) {
+    return (*(s32 *)(p + 0x638) & 0x20) != 0;
+}
+
+void func_09D26308_em02(char *p) {
+    char *s = p + 0x790;
+
+    if (*(unsigned char *)(p + 0x1E8) != 0x47) {
+        return;
+    }
+    if (!flag_on(p)) {
+        return;
+    }
+    switch (*(s16 *)(s + 0x2)) {
+    case 0x3E9:
+    case 0x3EA:
+    case 0x3EB:
+    case 0x3EC:
+    case 0x3ED:
+    case 0x3EE:
+    case 0x3F0:
+    case 0x3F1:
+    case 0x3F2:
+    case 0x3F3:
+    case 0x3F4:
+    case 0x3F7:
+    case 0x3FB:
+    case 0x406:
+    case 0x407:
+    case 0x40B:
+    case 0x40C:
+    case 0x40D:
+    case 0x40E:
+        if (*(u16 *)(D_089CC438 + 0x1C) % 30 == 0) {
+            func_09C9BAF0(p, 0x28, 1.0f);
+        }
+        break;
+    }
+}
