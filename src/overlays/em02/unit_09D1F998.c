@@ -1,0 +1,16 @@
+/* func_09D1F998_em02 (em02.ovl, ULES01213) */
+typedef int s32;
+typedef unsigned char u8;
+
+extern char *D_09C18FD0;
+
+extern void func_09B63D30(char *, char *, s32, s32, s32, s32, s32);
+extern void func_09B658B8(char *, char *, s32, s32, s32, s32);
+
+void func_09D1F998_em02(char *p, s32 a, s32 b) {
+    if (*(u8 *)(p + 0x1E8) == 0x47) {
+        func_09B658B8(D_09C18FD0, p, 0xD, 0, a, b);
+    } else {
+        func_09B63D30(D_09C18FD0, p, 0x33, 0xB, 0, a, b);
+    }
+}
