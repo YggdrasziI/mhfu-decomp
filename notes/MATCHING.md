@@ -7142,6 +7142,24 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   leaves the original just before the target; after an unconditional branch
   nothing runs it (func_0889D8A8 at 0x0889DE0C). Tools reading the control
   flow must not take it for a jump table case.
+- em15 in one go (2026-12-19, 0x09D1A3B8-0x09D29DE0, 75 functions), and the
+  +0x29A id-mapping family solved for one of its two allocations: the id
+  loaded in a3 and kept apart from the base_id parameter in a2. The inlines
+  conv_id/base_id/map_id pass the id several times, by value with different
+  widths and by `const u16 &` (src/overlays/em15/unit_09D1A3B8.cpp): found by
+  search, a matching device, not evidence of the original source. The same
+  inlines match func_09D1A440_em02, func_09D1A3B8_em14 and
+  func_09D1DF00_em33. The other allocation (id copy in v0, 0xFFFF in a1) is
+  still open: func_09D1A318_em20, func_09D1A300_em40, func_09D1FE08_em58,
+  func_09D1B5E8_em82, func_09B07430_game_task.
+- `andi v1, v0, 0xff; beqz v1` on a u8 call result inside an `&&`: write
+  `f(p) != 0 && ...` (func_09D24650_em15).
+- Two table addresses passed to one call, the second computed first: one
+  inline per table that takes the global as a parameter
+  (func_09D23D98_em15, 95.60 to 100 %).
+- Three base registers rotated in an inlined VFPU distance: two nested
+  inlines, the inner one `void dist_to(Vec *b, Vec *a, f32 *pr)` with only
+  the asm (func_09D1DD40_em15).
 
 ## Open symptoms
 

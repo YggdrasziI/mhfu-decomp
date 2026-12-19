@@ -5,8 +5,10 @@
  * by func_09AC7908 (jump table jtbl_09D266E8_em33, 19 words) to virtual
  * slot 0x88, then a quest check on D_089CC438 with the id mapping of
  * func_09AFEA90_game_task. C++ for the virtual call.
- * NonMatching (99.75 %): the id at +0x29A lands in a2 instead of a3 in the
- * inlined conv_id/base_id/map_id chain (func_09ADAA30_game_task family). */
+ * The id-mapping inlines pass the id several times (by value with different
+ * widths and by const reference): found by search for the register allocation,
+ * a matching device, not evidence of the original source.
+ */
 
 #pragma optimize_for_size off
 #pragma exceptions off
@@ -16,6 +18,7 @@ typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
+typedef unsigned int u32;
 
 struct VObj {
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
@@ -66,13 +69,13 @@ extern void func_09AD8248(VObj *p);
 extern void func_09D1E278_em33(VObj *p);
 }
 
-static inline u16 map_id(u16 id) {
-    s32 v;
+static inline u16 map_id(s32 id, const u16 &d, u16 e) {
+    u16 v;
 
-    if (id == 0xFFFF) {
+    if (e == 0xFFFF) {
         return id;
     }
-    v = D_09CE5220[id];
+    v = D_09CE5220[d];
     return (v != 0xFFFF) ? v : id;
 }
 
@@ -83,12 +86,12 @@ static inline s32 cur_flag(char *g) {
     return 1;
 }
 
-static inline u16 base_id(char *g, u16 id) {
+static inline u16 base_id(char *g, u32 id, const u16 &d, u16 e) {
     s32 f = cur_flag(g);
-    if (f == D_09CE5008[id]) {
+    if (f == D_09CE5008[d]) {
         return id;
     }
-    return map_id(id);
+    return map_id(id, d, e);
 }
 
 static inline u16 conv_id(u16 id) {
@@ -97,7 +100,7 @@ static inline u16 conv_id(u16 id) {
     if (id == 0xFFFF) {
         return id;
     }
-    return base_id(g, id);
+    return base_id(g, id, id, id);
 }
 
 extern "C" void func_09D1DF00_em33(VObj *p) {
