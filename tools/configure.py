@@ -13,6 +13,12 @@ objdiff: each C unit is compared with a target object assembled from the splat
 assembly of its functions; the remaining assembly files are target-only units, so
 the report covers the whole module.
 
+splat runs only for the modules whose inputs changed since their last split (its
+config, the symbol files it names, the original file, the versions of splat): the
+digest of those inputs is kept in build/<version>/split/. A file that a new split
+writes with the same content keeps its modification time, so ninja assembles and
+links again only what changed. `--force-split` splits every module again.
+
 NonMatching units: a `src/unit_<addr>.c` that the splat yaml does not name (the code
 is still the assembly subsegment `text_<addr>`, which must start at the same address
 and end with the unit) is compiled and compared with that piece for the report, but
@@ -22,11 +28,16 @@ function matches.
 """
 
 import argparse
+import functools
+import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
+from importlib.metadata import version as package_version
 from pathlib import Path
 
 import yaml
@@ -62,6 +73,8 @@ parser.add_argument("-v", "--version", choices=project.VERSIONS, default=project
 parser.add_argument("--binutils", type=Path, help="Directory of pre-installed binutils")
 parser.add_argument("--no-split", action="store_true",
                     help="Do not run splat (use the existing asm/ and linker script)")
+parser.add_argument("--force-split", action="store_true",
+                    help="Run splat for every module, even when its inputs did not change")
 args = parser.parse_args()
 
 platform = get_platform()
@@ -127,16 +140,91 @@ def cc_variables(source: str, module: project.Module) -> dict | None:
     return variables or None
 
 
-def split(module: project.Module) -> None:
-    """Run splat for one module (PRX: on its absolute image)."""
+def write_if_changed(path: Path, text: str) -> None:
+    """Write a generated file, unless it already holds this text (its modification time
+    then stays, and ninja does not rebuild what depends on it)."""
+    data = text.encode("utf-8")
+    if not path.is_file() or path.read_bytes() != data:
+        path.write_bytes(data)
+
+
+@functools.cache
+def split_options(module_splat: str) -> dict:
+    """Options of one splat config (the C parser of PyYAML is used when it is there)."""
+    loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+    return yaml.load((ROOT / config_dir / module_splat).read_text(encoding="utf-8"), Loader=loader)["options"]
+
+
+def split_outputs(module: project.Module, options: dict) -> list[Path]:
+    """What a split writes: the assembly directory and the files next to the objects (and
+    the binary pieces of build/<version>/bin, listed in the linker script)."""
+    return [ROOT / "asm" / version / module.name] + [
+        ROOT / options[k] for k in ("ld_script_path", "undefined_funcs_auto_path", "undefined_syms_auto_path")]
+
+
+def split_digest(module: project.Module, options: dict) -> str:
+    """Digest of everything the split of one module depends on."""
+    h = hashlib.sha256()
+    for package in ("splat64", "spimdisasm", "rabbitizer"):
+        h.update(f"{package} {package_version(package)}\n".encode())
+    inputs = [config_dir / module.splat, orig_dir / module.file]
+    for key in ("symbol_addrs_path", "reloc_addrs_path"):
+        paths = options.get(key, [])
+        inputs += [Path(p) for p in ([paths] if isinstance(paths, str) else paths)]
+    if module.relocatable:
+        inputs.append(Path(psp) / "prx_reloc.py")
+    for path in inputs:
+        data = (ROOT / path).read_bytes() if (ROOT / path).is_file() else b"(missing)"
+        h.update(f"{posix(path)} {hashlib.sha256(data).hexdigest()}\n".encode())
+    return h.hexdigest()
+
+
+def split(module: project.Module) -> bool:
+    """Run splat for one module (PRX: on its absolute image), unless its inputs are those
+    of its last split. Returns whether splat ran."""
+    options = split_options(module.splat)
+    outputs = split_outputs(module, options)
+    stamp = ROOT / build_dir / "split" / module.name
+    digest = split_digest(module, options)
+
+    def state() -> str:
+        # a module of data only has no assembly directory: which outputs exist is part
+        # of the state, so that one deleted since is written again
+        return " ".join([digest] + [p.name for p in outputs if p.exists()])
+
+    if (not args.force_split and stamp.is_file() and stamp.read_text() == state()
+            and (ROOT / "include" / "macro.inc").is_file()):
+        return False
+    stamp.unlink(missing_ok=True)  # an interrupted split must run again
+    before = {}
+    ld_script = Path(options["ld_script_path"])
+    bins = ([ROOT / o[:-2] for o in linker_inputs(ld_script) if o.endswith(".bin.o")]
+            if (ROOT / ld_script).is_file() else [])
+    for out in outputs + bins:
+        for f in (out.rglob("*") if out.is_dir() else [out]):
+            if f.is_file():
+                before[f] = (f.read_bytes(), f.stat())
     # splat does not delete files of subsegments that were renamed or split
-    shutil.rmtree(ROOT / "asm" / version / module.name, ignore_errors=True)
+    shutil.rmtree(outputs[0], ignore_errors=True)
     if module.relocatable:
         image = build_dir / module.file.replace(".PRX", ".abs.prx")
         subprocess.run([sys.executable, f"{psp}/prx_reloc.py", str(orig_dir / module.file),
                         str(image), "--absolute"], check=True, cwd=ROOT)
     subprocess.run([sys.executable, "-m", "splat", "split", str(config_dir / module.splat)],
                    check=True, cwd=ROOT, stdout=subprocess.DEVNULL)
+    for f, (data, stat) in before.items():
+        if f.is_file() and f.read_bytes() == data:
+            os.utime(f, ns=(stat.st_atime_ns, stat.st_mtime_ns))
+    stamp.parent.mkdir(parents=True, exist_ok=True)
+    stamp.write_text(state())
+    return True
+
+
+def split_modules() -> None:
+    """Split the modules that need it, several at a time (each splat is one process)."""
+    with ThreadPoolExecutor(max_workers=max(1, (os.cpu_count() or 2) // 2)) as pool:
+        ran = list(pool.map(split, modules()))
+    print(f"splat: {sum(ran)} of {len(ran)} modules split")
 
 
 def modules() -> list[project.Module]:
@@ -158,7 +246,7 @@ def undefined_symbols(module: project.Module) -> list[Path]:
     """Symbol files passed to ld for one module: the two splat writes (its yaml options),
     then config/<version>/<module>.aliases.ld if present (hand-written `a = b;` lines for
     symbols a C++ unit emits under another name, such as a pointer to member)."""
-    options = yaml.safe_load((ROOT / config_dir / module.splat).read_text())["options"]
+    options = split_options(module.splat)
     files = [Path(options[k]) for k in ("undefined_syms_auto_path", "undefined_funcs_auto_path")]
     aliases = config_dir / f"{module.name}.aliases.ld"
     if (ROOT / aliases).is_file():
@@ -211,7 +299,7 @@ def write_target_asm(module: str, unit: str) -> Path | None:
         return m.group(0)
 
     text = re.sub(r"(\.word\s+)\.L([0-9A-F]{8})\b", entry, text)
-    (ROOT / out).write_text(text, newline="\n")
+    write_if_changed(ROOT / out, text)
     return out
 
 
@@ -224,7 +312,7 @@ def write_objdiff(units: list[dict]) -> None:
         "watch_patterns": ["*.c", "*.h", "*.py", "*.yaml", "*.txt", "*.toml"],
         "units": units,
     }
-    (ROOT / "objdiff.json").write_text(json.dumps(config, indent=2) + "\n", newline="\n")
+    write_if_changed(ROOT / "objdiff.json", json.dumps(config, indent=2) + "\n")
 
 
 def main() -> None:
@@ -288,9 +376,15 @@ def main() -> None:
     units = []
     unit_objs = []
     nonmatching = []
+    module_sources = {}
+    for source in sorted(p.relative_to(ROOT).as_posix() for ext in ("c", "cpp")
+                         for p in (ROOT / "src").rglob(f"unit_*.{ext}")):
+        module_sources.setdefault(source_module(source), []).append(source)
+    if not args.no_split:
+        split_modules()
     for module in modules():
         ld_script = build_dir / f"{module.name}.ld"
-        if not args.no_split or not (ROOT / ld_script).exists():
+        if not (ROOT / ld_script).exists():
             split(module)
         objs = linker_inputs(ld_script)
         for obj in objs:
@@ -337,9 +431,8 @@ def main() -> None:
         # for the report only, compared with that piece.
         linked = {Path(o[:-2]).relative_to(build_dir).as_posix() for o in objs}
         asm_dir = Path("asm") / version / module.name
-        for source in sorted(p.relative_to(ROOT).as_posix() for ext in ("c", "cpp")
-                             for p in (ROOT / "src").rglob(f"unit_*.{ext}")):
-            if source in linked or source_module(source) != module.name:
+        for source in module_sources.get(module.name, []):
+            if source in linked:
                 continue
             addr = Path(source).stem[len("unit_"):]
             piece = posix(asm_dir / f"text_{addr}.s")
