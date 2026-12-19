@@ -7186,6 +7186,24 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   consecutive `beql`/`bnel`: written in both places (func_09D2DC08_em01).
   A parameter narrowed once and reused, raw for other calls: the function's
   own parameter is `s16` (func_09D2F598_em01, 98.00 to 100 %).
+- em54 (2026-12-19, 130 functions). Our a0/v1 (or `lhu`/`lw`) swapped in
+  `x->id == *(u16 *)(G + K)` with a global pointer G: read the field through
+  an inline that takes the global, `cur_id(D_089CC438)`; an inline without a
+  parameter does not work (func_09D1A4A0_em54, 95.91 to 100 %).
+  `beql A; beq A+1; bnel A+2` on consecutive constants: the negative form
+  around the body, `if ((x != A && x != B && x != C) || f == 0) { ... }`
+  (func_09D1D348_em54; a switch gives 97.72 %, an `||` chain 94.44 %). An
+  out-of-range branch to a block placed before case 0: `default:` written
+  first in the switch (func_09D2B068_em54, 98.90 % to a match). -1 reused from
+  an earlier compare: a local set just before the test, used in the compare
+  and in the store (func_09D1C3E8_em54, 98.90 to 99.86 %). Dead copies of a
+  branch-likely slot kept after every `b`: the early return written in an
+  `else { return; }` (func_09D1C050_em54, 87.29 to 97.68 %), or all the
+  guards joined in one `||` test that returns (func_09D341A8_em54, 94.55 to
+  100 %). `r |= f()` whose first `or` must not be folded: `u8 r`, `u8`
+  callees and a `u8` return (func_09D20B80_em54). `$a0` not set again after
+  a call that takes it: the callee is static and defined earlier in the same
+  file (func_09D236E8_em54, func_09D269E0_em54, as func_09D22F00_em02).
 
 ## Open symptoms
 

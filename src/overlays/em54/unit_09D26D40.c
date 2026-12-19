@@ -1,0 +1,81 @@
+/* unit_09D26D40: module em54 (ULES01213)
+ * Bounds (hypothesis): one function, func_09D26D40_em54.
+ */
+#pragma optimize_for_size off
+typedef int s32;
+typedef signed char s8;
+typedef short s16;
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef float f32;
+
+#define FLAG_BC(p) ((s32)((*(u16 *)((p) + 0xBC) & 1) != 0))
+#define STATE(p) (*(u8 *)((p) + 0x1D5))
+
+extern void func_09AC5228(char *, s32, s32, s32);
+extern void func_09D211F8_em54(char *p, s32 a1, s32 a2);
+extern void func_08812F90(char *arg0, s32 arg1, char *arg2);
+extern s32 func_08864408(char *, s32, f32);
+extern void func_08865E40(char *);
+extern void func_09AC8CF8(char *, s32 *);
+extern char *D_089CBBE4;
+
+void func_09D26D40_em54(char *p, s32 flag) {
+    char *sub = p + 0x790;
+
+    switch (STATE(p)) {
+    case 0:
+        STATE(p) += 1;
+        *(s32 *)(p + 0x414) = 200;
+        func_09AC5228(p, 0x34, 0, 0);
+        *(s32 *)(p + 0x410) &= ~2;
+        *(u8 *)(p + 0x280) = 1;
+        func_08865E40(p);
+        if (*(f32 *)(p + 0x76C) < 300.0f) {
+            *(f32 *)(p + 0x76C) = 300.0f;
+        }
+        if (*(f32 *)(p + 0x76C) > 1000.0f) {
+            *(f32 *)(p + 0x76C) = 1000.0f;
+        }
+        *(f32 *)(p + 0x248) = *(f32 *)(p + 0x76C) / 20.0f;
+        break;
+    case 1:
+        *(s32 *)(sub + 0x20) = 0;
+        *(s32 *)(sub + 0x24) = *(s32 *)(p + 0x1F4);
+        *(s32 *)(sub + 0x28) = 0;
+        func_09AC8CF8(p, (s32 *)(sub + 0x20));
+        *(f32 *)(p + 0x76C) -= *(f32 *)(p + 0x248);
+        if (func_08864408(p + 0x80, 0, 40.0f)) {
+            STATE(p) += 1;
+        }
+        break;
+    case 2:
+        if ((s8)flag != 0) {
+            if (func_08864408(p + 0x80, 0, 90.0f)) {
+                STATE(p) += 1;
+                func_09AC5228(p, 0x50, 0, 0);
+            }
+        } else if (FLAG_BC(p) == 0) {
+            STATE(p) += 1;
+            func_09D211F8_em54(p, 0, 0);
+        }
+        break;
+    case 3:
+        if (FLAG_BC(p) == 0) {
+            STATE(p) += 1;
+            func_09AC5228(p, 0x11, 0, 0x28);
+            *(s32 *)(p + 0x1F0) = 0;
+            *(s32 *)(p + 0x1F8) = 0;
+            *(u8 *)(p + 0x280) = 0;
+            func_08812F90(D_089CBBE4, 1, p);
+            *(f32 *)(p + 0x204) = *(f32 *)(p + 0x2CC);
+        }
+        break;
+    case 4:
+        if (func_08864408(p + 0x80, 0, 146.0f)) {
+            STATE(p) += 1;
+            func_09D211F8_em54(p, 0, 0);
+        }
+        break;
+    }
+}
