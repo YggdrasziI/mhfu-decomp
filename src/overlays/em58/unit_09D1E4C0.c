@@ -19,7 +19,7 @@ extern void func_09AC5228(char *, s32, s32, s32);
 extern void func_09B65808(char *, char *, s32);
 extern void func_09B658B8(char *, char *, s32, s32, s32, s32);
 extern void func_09D1B788_em58(char *p);
-extern void func_09D216F8_em58(char *p, s32 a1, s32 a2, f32 f);
+extern void func_09D216F8_em58(char *p, s8 a1, s32 a2, f32 f);
 extern void func_09D217C8_em58(char *p);
 extern void func_09D25E40_em58(char *ent);
 

@@ -169,7 +169,7 @@ section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
 file = "overlays/em58.ovl"
 splat = "splat.em58.yaml"
 relocatable = false
-section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+section_align = { ".text" = 8, ".rodata" = 8, ".data" = 8 }  # notes/OVERLAYS.md
 
 [modules.em59]
 file = "overlays/em59.ovl"

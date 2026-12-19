@@ -10,6 +10,7 @@
 typedef signed int s32;
 typedef unsigned int u32;
 typedef unsigned short u16;
+typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
@@ -30,7 +31,7 @@ extern "C" {
 
 extern void func_09AC5228(Obj *, s32, s32, s32);
 extern u16 func_09AC8AF0(char *, char *, char *);
-extern void func_09D216F8_em58(char *p, s32 a1, s32 a2, f32 f);
+extern void func_09D216F8_em58(char *p, s8 a1, s32 a2, f32 f);
 extern void func_09D217C8_em58(char *p);
 
 void func_09D1E0E0_em58(Obj *o) {

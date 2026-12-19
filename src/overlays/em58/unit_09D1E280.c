@@ -7,12 +7,13 @@
 
 typedef int s32;
 typedef unsigned short u16;
+typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
 extern void func_09AC5228(char *p, s32 idx, s32 a2, s32 a3);
 extern void func_09D1B788_em58(char *p);
-extern void func_09D216F8_em58(char *p, s32 a1, s32 a2, f32 f);
+extern void func_09D216F8_em58(char *p, s8 a1, s32 a2, f32 f);
 extern void func_09D217C8_em58(char *p);
 
 void func_09D1E280_em58(char *p) {
