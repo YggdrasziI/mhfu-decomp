@@ -1,0 +1,75 @@
+/* unit_09D1B4A8: module em83 (ULES01213)
+ * Bounds (hypothesis): one function, func_09D1B4A8_em83.
+ */
+#pragma optimize_for_size off
+typedef int s32;
+typedef short s16;
+typedef unsigned short u16;
+typedef signed char s8;
+typedef unsigned char u8;
+typedef float f32;
+
+extern char *D_089CC438;
+extern s32 *D_089CC000;
+extern u8 func_08862748(char *, s32);
+extern u8 *func_08862768(char *, s32, s32);
+extern f32 func_09AD84C0(char *self);
+
+void func_09D1B4A8_em83(char *a0, s16 a1) {
+    char *w;
+    s32 n;
+    u8 *p;
+    s32 i;
+    char *e;
+    f32 f;
+
+    w = a0 + 0x790;
+    if (a1 == 4) {
+        /* GE command 0x4B: texture V offset, as a 24-bit float. */
+        f = 1.0f - (f32)(*(u16 *)(D_089CC438 + 0x1C) & 0x3F) / 64.0f;
+        *D_089CC000 = (*(s32 *)&f >> 8) | 0x4B000000;
+        D_089CC000 += 1;
+    }
+    n = (u8)func_08862748(*(char **)(a0 + 0x50), a1);
+    p = func_08862768(*(char **)(a0 + 0x50), a1, 0);
+    for (i = 0; i < n; i++, p++) {
+        e = *(char **)(a0 + 0x58) + *p * 16;
+        e[3] = *(u8 *)(a0 + 0x230);
+        switch (a1) {
+        case 0:
+            switch (i) {
+            case 5:
+                if (*(u8 *)(a0 + 0x582) >= 2) e[3] = 0;
+                break;
+            case 6:
+                if (*(u8 *)(a0 + 0x582) < 2) e[3] = 0;
+                break;
+            }
+            break;
+        case 2:
+            switch (i) {
+            case 4:
+                if (*(u8 *)(a0 + 0x5B2) >= 2) e[3] = 0;
+                break;
+            }
+            break;
+        case 4:
+            if (*(s16 *)(a0 + 0x2E4) <= (s16)(*(s16 *)(a0 + 0x41E) * func_09AD84C0(a0))) {
+                if (*(s8 *)(w + 0x7A) > 0) {
+                    (*(s8 *)(w + 0x7A))--;
+                }
+            } else if (*(s8 *)(w + 0x7A) < 30) {
+                (*(s8 *)(w + 0x7A))++;
+            }
+            e[3] = (u16)(255.0f * (*(s8 *)(w + 0x7A) / 30.0f));
+            break;
+        case 5:
+            switch (i) {
+            case 0:
+                if (*(u8 *)(a0 + 0x5B2) < 2) e[3] = 0;
+                break;
+            }
+            break;
+        }
+    }
+}
