@@ -357,7 +357,7 @@ def main() -> None:
            description="CC $in")
     n.rule("bin", f"{tool('objcopy')} -I binary -O elf32-littlemips -B mips $in $out",
            description="BIN $in")
-    n.rule("ld", f"{tool('ld')} $ld_flags -T $script $undefined -Map $map -o $out",
+    n.rule("ld", f"$python {psp}/link.py {posix(tool('ld'))} $script $map $out $ld_flags $undefined",
            description="LD $out")
     n.rule("objcopy", f"{tool('objcopy')} -O binary $in $out", description="OBJCOPY $out")
     n.rule("relative", f"$python {psp}/prx_reloc.py $in $out --relative", description="PRX $out")
@@ -450,7 +450,7 @@ def main() -> None:
             nonmatching.append(source)
         elf = build_dir / f"{module.name}.elf"
         undefined = undefined_symbols(module)
-        n.build(posix(elf), "ld", objs, implicit=[posix(ld_script)] + [posix(u) for u in undefined],
+        n.build(posix(elf), "ld", objs, implicit=[posix(ld_script), f"{psp}/link.py"] + [posix(u) for u in undefined],
                 variables={"script": posix(ld_script), "map": posix(elf.with_suffix(".map")),
                            "undefined": " ".join(f"-T {posix(u)}" for u in undefined)})
         out = build_dir / module.file
