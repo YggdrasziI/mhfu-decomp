@@ -6,3 +6,5 @@ func_09D1A7C0_em59 = 0x09D1A7C0; // type:func size:0x10
 func_09D1A7D0_em59 = 0x09D1A7D0; // type:func size:0x10
 func_09D1A7E0_em59 = 0x09D1A7E0; // type:func size:0x10
 func_09D1A7F0_em59 = 0x09D1A7F0; // type:func size:0x8
+// Follows the vtable tail call func_09D1DFA8_em59 without a label.
+func_09D1DFE8_em59 = 0x09D1DFE8; // type:func size:0xA8

@@ -1,0 +1,79 @@
+/* unit_09D26528: module em59 (ULES01213)
+ * Bounds (hypothesis): one function, func_09D26528_em59.
+ */
+#pragma optimize_for_size off
+typedef int s32;
+typedef short s16;
+typedef unsigned short u16;
+typedef unsigned char u8;
+typedef signed char s8;
+
+extern u8 func_08862748(char *, s32);
+extern u8 *func_08862768(char *, s32, s32);
+extern s32 func_09AD7708(char *p, u16 arg1);
+extern s32 func_09D1DC50_em59(char *p);
+
+void func_09D26528_em59(char *a0, s16 a1) {
+    char *w;
+    s32 n;
+    u8 *p;
+    s32 i;
+    char *e;
+
+    n = (u8)func_08862748(*(char **)(a0 + 0x50), a1);
+    p = func_08862768(*(char **)(a0 + 0x50), a1, 0);
+    w = a0 + 0x790;
+    for (i = 0; i < n; i++, p++) {
+        e = *(char **)(a0 + 0x58) + *p * 16;
+        e[3] = *(u8 *)(a0 + 0x230);
+        if (a1 != 6 && a1 != 5 && a1 != 7) {
+            e[3] = *(u8 *)(w + 9);
+        }
+        switch (a1) {
+        case 1:
+            switch (i) {
+            case 1:
+                if (*(s8 *)(a0 + 0x579) <= 0) e[3] = 0;
+                break;
+            }
+            break;
+        case 2:
+            switch (i) {
+            case 1:
+                if ((u8)func_09AD7708(a0, 0) == 1) e[3] = 0;
+                break;
+            case 2:
+                if ((u8)func_09AD7708(a0, 0) == 0) e[3] = 0;
+                break;
+            }
+            break;
+        case 4:
+            switch (i) {
+            case 0:
+                if (*(s8 *)(a0 + 0x579) <= 0) e[3] = 0;
+                break;
+            }
+            break;
+        case 5:
+            switch (i) {
+            case 2:
+                if ((u8)func_09AD7708(a0, 0) == 0) e[3] = 0;
+                break;
+            case 1:
+                if ((u8)func_09AD7708(a0, 0) == 1) e[3] = 0;
+                break;
+            }
+            break;
+        case 8:
+            switch (i) {
+            case 0:
+                if ((u8)func_09AD7708(a0, 0) == 1) e[3] = 0;
+                break;
+            case 1:
+                if ((u8)func_09D1DC50_em59(a0) == 0) e[3] = 0;
+                break;
+            }
+            break;
+        }
+    }
+}

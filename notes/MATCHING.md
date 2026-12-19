@@ -7161,6 +7161,20 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
 - Three base registers rotated in an inlined VFPU distance: two nested
   inlines, the inner one `void dist_to(Vec *b, Vec *a, f32 *pr)` with only
   the asm (func_09D1DD40_em15).
+- em17 and em59 (2026-12-19, 169 functions). `slti at, v, K; bnez at` where
+  ours has `slti v1, v1, K`: `x > K - 1`, not `x >= K` (func_09D1ACB0_em17).
+  An argument set in the `jal` slot of the default arm, ours before the
+  `jal`: `case 0: default:` (func_09D22FB8_em17, 98.70 to 100 %). One arm of
+  a two-way test reloads values the other arm keeps: `switch (arg) { case 0:
+  default: A; break; case 1: B; break; }` (func_09D22B98_em59, 96.11 to
+  100 %). v0/v1 swapped around `x < (s16)(field * f(p))`: the call result
+  alone in an `f32` local (func_09D1CC00_em59, 99.67 % to a match). The same
+  constant argument loaded in both arms before a shared call: a local of the
+  parameter's type set in each arm (func_09D1E090_em59, 97.46 to 100 %).
+  Two equal pointer-to-member constants in one function: one inline per
+  call site, a shared one gives a single constant and the same score
+  (func_09D1A5D0_em59). $s0/$s1 swapped between two pointers: swap the two
+  initialising assignments (func_09D20C00_em59, 99.70 to 100 %).
 
 ## Open symptoms
 

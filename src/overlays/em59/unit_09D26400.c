@@ -1,0 +1,29 @@
+/* unit_09D26400: module em59 (ULES01213)
+ * Bounds (hypothesis): one function, func_09D26400_em59.
+ */
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef int s32;
+
+extern char *D_089CC438;
+extern u16 D_09CE4808[];
+
+extern s32 func_09D1D900_em59(u8 *p);
+extern s32 func_09D1DAB0_em59(char *p);
+
+s32 func_09D26400_em59(char *p, u8 kind) {
+    switch (kind) {
+    default:
+        return 0;
+    case 0:
+        return (u8)func_09D1D900_em59((u8 *)p) == 1;
+    case 1: {
+        u8 idx = *(u8 *)(D_089CC438 + 0x6AF10);
+        u16 k = D_09CE4808[idx];
+        k = (k != 0xFFFF) ? k : idx;
+        return (u8)k;
+    }
+    case 2:
+        return func_09D1DAB0_em59(p);
+    }
+}

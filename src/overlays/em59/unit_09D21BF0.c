@@ -11,7 +11,7 @@ extern void func_09AC5228(char *, s32, s32, s32);
 extern void func_08865E40(char *);
 extern void func_09D1D540_em59(char *, s32);
 extern s32 func_09D1D7D8_em59(char *);
-extern void func_09D1DFE8_em59(char *, s32);
+extern void func_09D1DFE8_em59(char *, u8);
 
 void func_09D21BF0_em59(char *p) {
     char *q = p + 0x790;

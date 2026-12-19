@@ -1,0 +1,51 @@
+/* unit_09D22798: module em59 (ULES01213)
+ * Bounds (hypothesis): one function, func_09D22798_em59.
+ */
+typedef int s32;
+typedef short s16;
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef float f32;
+
+extern char *D_09C18FD0;
+
+extern void func_09AC5228(char *, s32, s32, s32);
+extern s32 func_08864408(f32, char *, s32);
+extern void func_08865E40(char *);
+extern void func_09B658B8(char *, char *, s32, s32, s32, s32);
+extern void func_09AC8CF8(char *, char *);
+extern void func_09D1DFE8_em59(char *, u8);
+
+void func_09D22798_em59(char *p) {
+    char *q = p + 0x790;
+
+    switch (*(u8 *)(p + 0x1D5)) {
+    case 0:
+        *(u8 *)(p + 0x1D5) += 1;
+        p[0x280] = 0;
+        *(s32 *)(p + 0x410) &= ~2;
+        func_09AC5228(p, 0x2F, 0, 0);
+        break;
+    case 1:
+        if ((u8)func_08864408(88.0f, p + 0x80, 0) != 0) {
+            *(u8 *)(p + 0x1D5) += 1;
+            p[0x280] = 2;
+            q[0x10] = 0;
+            *(s32 *)(q + 0x30) = 0;
+            *(s32 *)(q + 0x34) = *(s32 *)(p + 0x1F4);
+            *(s32 *)(q + 0x38) = 0;
+            func_08865E40(p);
+            *(f32 *)(p + 0x244) = 12.0f;
+            *(f32 *)(p + 0x248) = -7.0f;
+            func_09B658B8(D_09C18FD0, p, 9, 1, 0x4000, 0);
+        }
+        break;
+    case 2:
+        func_09AC8CF8(p, q + 0x30);
+        if ((s32)((*(u16 *)(p + 0xFC) & 1) != 0) == 0) {
+            *(u8 *)(p + 0x1D5) += 1;
+            func_09D1DFE8_em59(p, 0);
+        }
+        break;
+    }
+}

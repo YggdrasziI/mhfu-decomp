@@ -1,0 +1,43 @@
+/* unit_09D1E098: module em17 (ULES01213)
+ * Bounds (hypothesis): one function, func_09D1E098_em17.
+ */
+#pragma optimize_for_size off
+
+typedef int s32;
+typedef unsigned int u32;
+typedef short s16;
+typedef unsigned short u16;
+typedef unsigned char u8;
+typedef float f32;
+
+extern void func_09AD9508(char *);
+extern s32 func_09AD8338(void);
+extern void func_09AC8690(char *arg0, s32 arg1, s32 arg2, u8 arg3);
+
+void func_09D1E098_em17(char *p, s32 id, u8 a2) {
+    *(f32 *)(p + 0x4B0) = 1.0f;
+    switch ((u16)id) {
+    case 0:
+    case 8:
+    case 1:
+    case 4:
+    case 11:
+    case 13:
+    case 14:
+    case 22:
+    case 23:
+        func_09AD9508(p);
+        break;
+    case 17:
+        if ((u8)func_09AD8338() == 1) {
+            *(f32 *)(p + 0x4B0) = 1.13f;
+        }
+        break;
+    case 3:
+    case 6:
+        break;
+    case 9:
+        break;
+    }
+    func_09AC8690(p, 3, id, a2);
+}

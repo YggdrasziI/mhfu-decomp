@@ -1,0 +1,18 @@
+/* unit_09D1DC50: module em59 (ULES01213)
+ * Bounds (hypothesis): one function, func_09D1DC50_em59.
+ */
+typedef int s32;
+typedef unsigned int u32;
+typedef short s16;
+typedef unsigned short u16;
+typedef unsigned char u8;
+typedef float f32;
+
+extern s32 func_09AD7708(char *p, unsigned short arg1);
+
+s32 func_09D1DC50_em59(char *p) {
+    if ((*(u8 *)(p + 0x2B8) & 1) != 0) {
+        return (u8)func_09AD7708(p, 0) != 1;
+    }
+    return 2;
+}
