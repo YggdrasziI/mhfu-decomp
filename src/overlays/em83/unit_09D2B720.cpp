@@ -1,0 +1,39 @@
+/* unit_09D2B720: module em83 (ULES01213)
+ * Bounds (hypothesis): one function, func_09D2B720_em83.
+ * Owns one pointer to a virtual member at 0x09D308B0 ({0, 0x20, 0} = C::v6),
+ * 12 bytes, 8-aligned.
+ */
+typedef int s32;
+typedef short s16;
+
+struct C {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+};
+typedef void (C::*PMF)();
+
+extern "C" {
+
+extern char *D_09D19760;
+
+void func_09D2B720_em83(char *o) {
+    *(s16 *)(o + 0x38) = 0;
+    *(s32 *)(o + 0x60) = *(s32 *)(o + 0x2C);
+    *(s32 *)(o + 0x68) = *(s32 *)(o + 0x30);
+    *(char **)(o + 0x64) = D_09D19760 + 0x19040;
+    *(char **)(o + 0x6C) = D_09D19760 + 0x19460;
+    {
+        PMF pm = &C::v6;
+        if (pm) {
+            *(PMF *)(o + 0x4C) = pm;
+        }
+    }
+    ((C *)o)->v6();
+}
+
+}

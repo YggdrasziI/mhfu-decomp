@@ -193,7 +193,7 @@ section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
 file = "overlays/em83.ovl"
 splat = "splat.em83.yaml"
 relocatable = false
-section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+section_align = { ".text" = 8, ".rodata" = 8, ".data" = 8 }  # notes/OVERLAYS.md
 
 [modules.install_task]
 file = "overlays/install_task.ovl"

@@ -6,3 +6,8 @@ func_09D2A260_em15 = 0x09D2A260; // type:func size:0x10
 func_09D2A270_em15 = 0x09D2A270; // type:func size:0x10
 func_09D2A280_em15 = 0x09D2A280; // type:func size:0x10
 func_09D2A290_em15 = 0x09D2A290; // type:func size:0x8
+// 0x09D1EBE8-0x09D1ECB0: three vtable tail calls (jr $t9, one per label), of
+// which splat labels only the first.
+func_09D1EBE8_em15 = 0x09D1EBE8; // type:func size:0x3C
+func_09D1EC28_em15 = 0x09D1EC28; // type:func size:0x48
+func_09D1EC70_em15 = 0x09D1EC70; // type:func size:0x40
