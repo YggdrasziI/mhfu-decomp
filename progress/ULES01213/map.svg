@@ -9,13 +9,13 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 </style>
 <rect class="bg" x="0" y="0" width="1000" height="962" rx="6"/>
 <text class="t b h" x="12" y="26">Monster Hunter Freedom Unite (ULES01213)</text>
-<text class="m" x="988" y="26" text-anchor="end">commit 7c9bd0a</text>
+<text class="m" x="988" y="26" text-anchor="end">commit b712f47</text>
 <text class="t b" x="12" y="60">Code</text>
 <rect class="todo" x="150" y="48" width="440" height="14" rx="3"/>
-<rect class="fuzzy" x="150" y="48" width="291.9" height="14" rx="2"/>
-<rect class="perfect" x="150" y="48" width="286.6" height="14" rx="2"/>
-<rect class="linked" x="150" y="48" width="286.5" height="14" rx="2"/>
-<text class="t" x="988" y="60" text-anchor="end"><tspan class="b">65.13 %</tspan> (3,767,716 / 5,784,924 bytes)</text>
+<rect class="fuzzy" x="150" y="48" width="299.4" height="14" rx="2"/>
+<rect class="perfect" x="150" y="48" width="294.5" height="14" rx="2"/>
+<rect class="linked" x="150" y="48" width="294.4" height="14" rx="2"/>
+<text class="t" x="988" y="60" text-anchor="end"><tspan class="b">66.93 %</tspan> (3,871,596 / 5,784,924 bytes)</text>
 <text class="t b" x="12" y="86">Data (BOOT.BIN)</text>
 <rect class="todo" x="150" y="74" width="440" height="14" rx="3"/>
 <rect class="fuzzy" x="150" y="74" width="3.8" height="14" rx="2"/>
@@ -76,8 +76,8 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <rect class="edge" x="333.3" y="412.0" width="160.7" height="28.0"/>
 <text class="t b s l" x="338.3" y="428.0">VFPU code (unidentified)</text>
 </g>
-<text class="t b" x="508.0" y="144">Task overlays (12): 44.54 % (1,086,756 / 2,440,124 bytes)</text>
-<g><title>game_task: 1,055,584 / 1,408,660 bytes perfect (74.94 %), fuzzy 76.18 %, linked 74.93 %</title>
+<text class="t b" x="508.0" y="144">Task overlays (12): 44.75 % (1,092,076 / 2,440,124 bytes)</text>
+<g><title>game_task: 1,060,904 / 1,408,660 bytes perfect (75.31 %), fuzzy 76.18 %, linked 75.31 %</title>
 <rect class="linked" x="507.0" y="153.0" width="292.2" height="10.3"/>
 <rect class="linked" x="507.0" y="163.3" width="292.2" height="10.3"/>
 <rect class="linked" x="507.0" y="173.6" width="292.2" height="10.3"/>
@@ -96,8 +96,8 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <rect class="linked" x="507.0" y="307.8" width="292.2" height="10.3"/>
 <rect class="linked" x="507.0" y="318.1" width="292.2" height="10.3"/>
 <rect class="linked" x="507.0" y="328.4" width="292.2" height="10.3"/>
-<rect class="linked" x="507.0" y="338.8" width="173.2" height="10.3"/>
-<rect class="fuzzy" x="680.2" y="338.8" width="97.4" height="10.3"/>
+<rect class="linked" x="507.0" y="338.8" width="205.6" height="10.3"/>
+<rect class="fuzzy" x="712.6" y="338.8" width="64.9" height="10.3"/>
 <rect class="todo" x="777.6" y="338.8" width="21.6" height="10.3"/>
 <rect class="todo" x="507.0" y="349.1" width="292.2" height="10.3"/>
 <rect class="todo" x="507.0" y="359.4" width="292.2" height="10.3"/>
@@ -226,7 +226,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <rect class="edge" x="12.0" y="794.0" width="160.7" height="28.0"/>
 <text class="t b s l" x="17.0" y="810.0">demo_sub</text>
 </g>
-<text class="t b" x="508.0" y="526">em overlays (17): 63.30 % (856,756 / 1,353,520 bytes)</text>
+<text class="t b" x="508.0" y="526">em overlays (17): 70.58 % (955,316 / 1,353,520 bytes)</text>
 <g><title>em75: 19,616 / 227,368 bytes perfect (8.63 %), fuzzy 8.63 %, linked 8.63 %</title>
 <rect class="linked" x="507.0" y="535.0" width="120.2" height="13.4"/>
 <rect class="linked" x="507.0" y="548.4" width="13.4" height="13.4"/>
@@ -317,14 +317,14 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <rect class="edge" x="827.5" y="534.0" width="82.3" height="89.1"/>
 <text class="t b s l" x="832.5" y="550.0">em83</text>
 </g>
-<g><title>em17: 15,228 / 73,764 bytes perfect (20.64 %), fuzzy 20.64 %, linked 20.64 %</title>
+<g><title>em17: 71,196 / 73,764 bytes perfect (96.52 %), fuzzy 96.52 %, linked 96.52 %</title>
 <rect class="linked" x="910.8" y="535.0" width="76.2" height="14.5"/>
-<rect class="linked" x="910.8" y="549.5" width="12.7" height="14.5"/>
-<rect class="todo" x="923.5" y="549.5" width="63.5" height="14.5"/>
-<rect class="todo" x="910.8" y="564.0" width="76.2" height="14.5"/>
-<rect class="todo" x="910.8" y="578.6" width="76.2" height="14.5"/>
-<rect class="todo" x="910.8" y="593.1" width="76.2" height="14.5"/>
-<rect class="todo" x="910.8" y="607.6" width="76.2" height="14.5"/>
+<rect class="linked" x="910.8" y="549.5" width="76.2" height="14.5"/>
+<rect class="linked" x="910.8" y="564.0" width="76.2" height="14.5"/>
+<rect class="linked" x="910.8" y="578.6" width="76.2" height="14.5"/>
+<rect class="linked" x="910.8" y="593.1" width="76.2" height="14.5"/>
+<rect class="linked" x="910.8" y="607.6" width="63.5" height="14.5"/>
+<rect class="todo" x="974.3" y="607.6" width="12.7" height="14.5"/>
 <path class="grid" d="M923.5 535.0v14.5M936.2 535.0v14.5M948.9 535.0v14.5M961.6 535.0v14.5M974.3 535.0v14.5M923.5 549.5v14.5M936.2 549.5v14.5M948.9 549.5v14.5M961.6 549.5v14.5M974.3 549.5v14.5M910.8 549.5h76.2M923.5 564.0v14.5M936.2 564.0v14.5M948.9 564.0v14.5M961.6 564.0v14.5M974.3 564.0v14.5M910.8 564.0h76.2M923.5 578.6v14.5M936.2 578.6v14.5M948.9 578.6v14.5M961.6 578.6v14.5M974.3 578.6v14.5M910.8 578.6h76.2M923.5 593.1v14.5M936.2 593.1v14.5M948.9 593.1v14.5M961.6 593.1v14.5M974.3 593.1v14.5M910.8 593.1h76.2M923.5 607.6v14.5M936.2 607.6v14.5M948.9 607.6v14.5M961.6 607.6v14.5M974.3 607.6v14.5M910.8 607.6h76.2"/>
 <rect class="edge" x="909.8" y="534.0" width="78.2" height="89.1"/>
 <text class="t b s l" x="914.8" y="550.0">em17</text>
@@ -398,14 +398,14 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <rect class="edge" x="933.3" y="623.1" width="54.7" height="93.1"/>
 <text class="t b s l" x="938.3" y="639.1">em58</text>
 </g>
-<g><title>em59: 6,072 / 51,408 bytes perfect (11.81 %), fuzzy 11.81 %, linked 11.81 %</title>
-<rect class="linked" x="874.7" y="717.2" width="36.3" height="12.6"/>
-<rect class="todo" x="911.0" y="717.2" width="24.2" height="12.6"/>
-<rect class="todo" x="874.7" y="729.8" width="60.5" height="12.6"/>
-<rect class="todo" x="874.7" y="742.5" width="60.5" height="12.6"/>
-<rect class="todo" x="874.7" y="755.1" width="60.5" height="12.6"/>
-<rect class="todo" x="874.7" y="767.7" width="60.5" height="12.6"/>
-<rect class="todo" x="874.7" y="780.4" width="60.5" height="12.6"/>
+<g><title>em59: 48,664 / 51,408 bytes perfect (94.66 %), fuzzy 94.66 %, linked 94.66 %</title>
+<rect class="linked" x="874.7" y="717.2" width="60.5" height="12.6"/>
+<rect class="linked" x="874.7" y="729.8" width="60.5" height="12.6"/>
+<rect class="linked" x="874.7" y="742.5" width="60.5" height="12.6"/>
+<rect class="linked" x="874.7" y="755.1" width="60.5" height="12.6"/>
+<rect class="linked" x="874.7" y="767.7" width="60.5" height="12.6"/>
+<rect class="linked" x="874.7" y="780.4" width="45.4" height="12.6"/>
+<rect class="todo" x="920.0" y="780.4" width="15.1" height="12.6"/>
 <path class="grid" d="M886.8 717.2v12.6M898.9 717.2v12.6M911.0 717.2v12.6M923.1 717.2v12.6M889.8 729.8v12.6M904.9 729.8v12.6M920.0 729.8v12.6M874.7 729.8h60.5M889.8 742.5v12.6M904.9 742.5v12.6M920.0 742.5v12.6M874.7 742.5h60.5M889.8 755.1v12.6M904.9 755.1v12.6M920.0 755.1v12.6M874.7 755.1h60.5M889.8 767.7v12.6M904.9 767.7v12.6M920.0 767.7v12.6M874.7 767.7h60.5M889.8 780.4v12.6M904.9 780.4v12.6M920.0 780.4v12.6M874.7 780.4h60.5"/>
 <rect class="edge" x="873.7" y="716.2" width="62.5" height="77.8"/>
 <text class="t b s l" x="878.7" y="732.2">em59</text>
