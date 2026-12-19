@@ -6,3 +6,8 @@ func_09D25D68_em58 = 0x09D25D68; // type:func size:0x10
 func_09D25D78_em58 = 0x09D25D78; // type:func size:0x10
 func_09D25D88_em58 = 0x09D25D88; // type:func size:0x10
 func_09D25D98_em58 = 0x09D25D98; // type:func size:0x8
+// 0x09D1B748-0x09D1B7D0: two vtable tail calls and an empty function, only
+// the first with a label of its own.
+func_09D1B748_em58 = 0x09D1B748; // type:func size:0x3C
+func_09D1B788_em58 = 0x09D1B788; // type:func size:0x40
+func_09D1B7C8_em58 = 0x09D1B7C8; // type:func size:0x8

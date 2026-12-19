@@ -167,19 +167,19 @@ segments:
       - [0xC188, c, overlays/em02/unit_09D26308]
       - [0xC2E0, c, overlays/em02/unit_09D26460]
       - [0xC2E8, c, overlays/em02/unit_09D26468]
-      - [0xC378, asm, text_09D264F8]
+      - [0xC378, c, overlays/em02/unit_09D264F8]
       - [0xC3D8, cpp, overlays/em02/unit_09D26558]
       - [0xC4D0, c, overlays/em02/unit_09D26650]
       - [0xC4D8, c, overlays/em02/unit_09D26658]
       - [0xC538, c, overlays/em02/unit_09D266B8]
-      - [0xC540, asm, text_09D266C0]
+      - [0xC540, c, overlays/em02/unit_09D266C0]
       - [0xE3E0, c, overlays/em02/unit_09D28560]
       - [0xE418, c, overlays/em02/unit_09D28598]
       - [0xE478, c, overlays/em02/unit_09D285F8]
-      - [0xE508, asm, text_09D28688]
+      - [0xE508, c, overlays/em02/unit_09D28688]
       - [0xE5C0, c, overlays/em02/unit_09D28740]
       - [0xE5C8, cpp, overlays/em02/unit_09D28748]
-      - [0xE830, asm, text_09D289B0]
+      - [0xE830, cpp, overlays/em02/unit_09D289B0]
       - [0xEA68, cpp, overlays/em02/unit_09D28BE8]
       - [0xEAD8, cpp, overlays/em02/unit_09D28C58]
       - [0xEB20, c, overlays/em02/unit_09D28CA0]
@@ -209,7 +209,8 @@ segments:
       - { start: 0x16810, type: .rodata, name: overlays/em02/unit_09D25338, linker_section_order: .data }  # jump table
       - { start: 0x16848, type: .rodata, name: overlays/em02/unit_09D25850, linker_section_order: .data }  # jump table
       - { start: 0x16870, type: .rodata, name: overlays/em02/unit_09D25DF0, linker_section_order: .data }  # jump table
-      - [0x16888, data, data_09D30A08]
+      - { start: 0x16888, type: .rodata, name: overlays/em02/unit_09D266C0, linker_section_order: .data }  # jump table
+      - [0x1692C, data, data_09D30AAC]
       - { start: 0x16980, type: bss, vram: 0x09D30B00, name: bss_09D30B00 }
 
   - [0x16980]
