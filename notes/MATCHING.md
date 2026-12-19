@@ -7175,6 +7175,17 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   call site, a shared one gives a single constant and the same score
   (func_09D1A5D0_em59). $s0/$s1 swapped between two pointers: swap the two
   initialising assignments (func_09D20C00_em59, 99.70 to 100 %).
+- em01 (2026-12-19, 81 functions). `addiu a0, s0, 0x80` computed again for
+  each call, ours in a saved register: the array member, not a raw sum
+  (func_09D1ACD8_em01, 92.96 to 100 %). A timer stored in the `bc1t` slot of a
+  float compare: `dist = f(...); timer -= 1; if (dist <= K || timer < 0)`
+  (func_09D1E0B8_em01, 96.59 to 100 %). `lui at, 1; slt at, v, at`:
+  `x > 0xFFFF`, not `x >= 0x10000` (func_09D1DBB0_em01). `b JOIN; sb` in one
+  arm and `sb; JOIN:` after the other: one store after the if/else
+  (func_09D1CDB0_em01, 97.83 to 100 %). The same store in the slots of two
+  consecutive `beql`/`bnel`: written in both places (func_09D2DC08_em01).
+  A parameter narrowed once and reused, raw for other calls: the function's
+  own parameter is `s16` (func_09D2F598_em01, 98.00 to 100 %).
 
 ## Open symptoms
 

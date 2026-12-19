@@ -3,13 +3,14 @@
  * Same code as func_09D20618_em14 (src/overlays/em14/unit_09D20618.c) with other symbols.
  */
 typedef unsigned char u8;
+typedef short s16;
 typedef signed char s8;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
 extern void func_09AC5228(char *, s32, s32, s32);
-extern void func_09D1A350_em01(char *, s32, s32);
+extern void func_09D1A350_em01(char *, s16, s32);
 
 void func_09D1B5C0_em01(char *p) {
     u8 s = *(u8 *)(p + 0x1D5);

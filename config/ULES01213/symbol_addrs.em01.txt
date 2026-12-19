@@ -1,0 +1,4 @@
+// em01.ovl only (the em overlays share addresses).
+// Follows the vtable tail call func_09D2F578_em01 without a label.
+func_09D2F578_em01 = 0x09D2F578; // type:func size:0x1C
+func_09D2F598_em01 = 0x09D2F598; // type:func size:0x118

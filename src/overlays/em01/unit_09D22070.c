@@ -4,12 +4,13 @@
  */
 /* func_09D22070_em01 (em01.ovl, ULES01213) */
 typedef unsigned char u8;
+typedef short s16;
 typedef int s32;
 typedef unsigned int u32;
 
 extern void func_09AC5228(char *, s32, s32, s32);
 extern s32 func_09AD9A10(char *p, s32 arg1, u8 flags);
-extern void func_09D1A350_em01(char *, s32, s32);
+extern void func_09D1A350_em01(char *, s16, s32);
 
 void func_09D22070_em01(char *p) {
     u8 s = *(u8 *)(p + 0x1D5);

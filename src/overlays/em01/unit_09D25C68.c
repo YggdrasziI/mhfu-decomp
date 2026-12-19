@@ -5,13 +5,14 @@
 /* func_09D25C68_em01: four-step state machine on the byte at +0x1D5,
  * timer at +0x414 (same shape as func_09AEEB38_game_task). */
 typedef int s32;
+typedef short s16;
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
 extern void func_09ABAEF0(char *self);
 extern void func_09AC5228(char *, s32, s32, s32);
-extern void func_09D1A350_em01(char *, s32, s32);
+extern void func_09D1A350_em01(char *, s16, s32);
 
 static inline s32 is_busy(char *o)
 {

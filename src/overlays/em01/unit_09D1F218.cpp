@@ -28,7 +28,7 @@ extern "C" {
 
 void func_09AC5228(char *p, s32 idx, s32 a2, s32 a3);
 void func_08865E40(char *p);
-void func_09D2EC88_em01(char *p, s32 a);
+void func_09D2EC88_em01(char *p, u8 a);
 s32 func_09D2EFC8_em01(char *p);
 
 void func_09D1F218_em01(char *p) {

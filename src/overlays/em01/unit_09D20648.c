@@ -10,7 +10,7 @@ typedef unsigned int u32;
 
 extern void func_09AC5228(char *, s32, s32, s32);
 extern void func_08865CEC(char *, s16);
-extern void func_09D1A350_em01(char *, s32, s32);
+extern void func_09D1A350_em01(char *, s16, s32);
 
 void func_09D20648_em01(char *p) {
     switch (*(u8 *)(p + 0x1D5)) {

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1AFC8_em01.
  */
 typedef int s32;
+typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
@@ -23,10 +24,10 @@ typedef struct Obj {
 } Obj;
 
 extern void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
-extern void func_09D1A350_em01(Obj *p, s32 a1, s32 a2);
+extern void func_09D1A350_em01(Obj *p, s16 a1, s32 a2);
 extern void func_09D1A4D0_em01(Obj *p, s32 a1);
 extern void func_09D1A440_em01(Obj *p, s32 a1);
-extern void func_09D2A788_em01(Obj *p, s32 a1, s32 a2, s32 a3, s32 a4);
+extern void func_09D2A788_em01(Obj *p, s32 a1, s32 a2, s32 a3, u8 a4);
 
 static inline s32 is_set(Obj *p, s32 i) {
     return (p->ent[i].flags & 1) ? 1 : 0;
