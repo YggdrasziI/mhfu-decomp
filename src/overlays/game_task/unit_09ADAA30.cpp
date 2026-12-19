@@ -2,10 +2,10 @@
  *
  * Bounds (hypothesis): one function, func_09ADAA30_game_task.
  *
- * NonMatching (99.85 %): register allocation in the inlined id mapping
- * (the original loads the id at +0x29A into a3, this source into a2). The
- * image keeps the assembly piece text_09ADAA30; this file is compiled for
- * the report only. Its jump table (0x09C0D0E8, 19 words) stays in data.
+ * Owns its jump table (0x09C0D0E8, 19 words). The id-mapping inlines pass
+ * the id several times (by value with different widths and by const
+ * reference): found by search for the register allocation, a matching
+ * device, not evidence of the original source.
  */
 
 /* func_09ADAA30_game_task (game_task.ovl, ULES01213)
@@ -27,6 +27,7 @@ typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
+typedef unsigned int u32;
 
 typedef struct {
     u8 pad0 : 2;
@@ -129,13 +130,13 @@ static inline VObj *get_entry(char *base, s16 i) {
     return *(VObj **)(base + 0x1220 + i * 4);
 }
 
-static inline u16 map_id(u16 id) {
-    s32 v;
+static inline u16 map_id(s32 id, const u16 &d, u16 e) {
+    u16 v;
 
-    if (id == 0xFFFF) {
+    if (e == 0xFFFF) {
         return id;
     }
-    v = D_09CE5220[id];
+    v = D_09CE5220[d];
     return (v != 0xFFFF) ? v : id;
 }
 
@@ -146,12 +147,12 @@ static inline s32 cur_flag(char *g) {
     return 1;
 }
 
-static inline u16 base_id(char *g, u16 id) {
+static inline u16 base_id(char *g, u32 id, const u16 &d, u16 e) {
     s32 f = cur_flag(g);
-    if (f == D_09CE5008[id]) {
+    if (f == D_09CE5008[d]) {
         return id;
     }
-    return map_id(id);
+    return map_id(id, d, e);
 }
 
 static inline u16 conv_id(u16 id) {
@@ -160,7 +161,7 @@ static inline u16 conv_id(u16 id) {
     if (id == 0xFFFF) {
         return id;
     }
-    return base_id(g, id);
+    return base_id(g, id, id, id);
 }
 
 extern "C" void func_09ADAA30_game_task(VObj *p) {

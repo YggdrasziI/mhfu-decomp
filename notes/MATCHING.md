@@ -7148,8 +7148,9 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   conv_id/base_id/map_id pass the id several times, by value with different
   widths and by `const u16 &` (src/overlays/em15/unit_09D1A3B8.cpp): found by
   search, a matching device, not evidence of the original source. The same
-  inlines match func_09D1A440_em02, func_09D1A3B8_em14 and
-  func_09D1DF00_em33. The other allocation (id copy in v0, 0xFFFF in a1) is
+  inlines match func_09D1A440_em02, func_09D1A3B8_em14,
+  func_09D1DF00_em33, func_09ADAA30_game_task, func_09AFEA90_game_task and
+  func_09B0F370_game_task (NonMatching in the older entries of this file). The other allocation (id copy in v0, 0xFFFF in a1) is
   still open: func_09D1A318_em20, func_09D1A300_em40, func_09D1FE08_em58,
   func_09D1B5E8_em82, func_09B07430_game_task.
 - `andi v1, v0, 0xff; beqz v1` on a u8 call result inside an `&&`: write

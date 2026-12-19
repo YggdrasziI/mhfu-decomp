@@ -2,11 +2,10 @@
  *
  * Bounds (hypothesis): one function, func_09B0F370_game_task.
  *
- * NonMatching (99.82 %): register allocation in the inlined id mapping
- * (the original loads the id at +0x29A into a3 and keeps the base_id
- * parameter apart in a2; this source coalesces both in a2), the family of
- * func_09ADAA30_game_task. Its jump table (0x09C0E010, 19 words + 1 zero
- * word) stays in data.
+ * Owns its jump table (0x09C0E010, 19 words). The id-mapping inlines pass
+ * the id several times (by value with different widths and by const
+ * reference): found by search for the register allocation, a matching
+ * device, not evidence of the original source.
  */
 
 /* func_09B0F370_game_task (game_task.ovl, ULES01213)
@@ -27,6 +26,7 @@ typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
+typedef unsigned int u32;
 
 struct VObj {
     virtual void v08();
@@ -107,13 +107,13 @@ extern void func_09B14C70_game_task(VObj *p);
 extern void func_09B14E18_game_task(VObj *p);
 }
 
-static inline u16 map_id(u16 id) {
-    s32 v;
+static inline u16 map_id(s32 id, const u16 &d, u16 e) {
+    u16 v;
 
-    if (id == 0xFFFF) {
+    if (e == 0xFFFF) {
         return id;
     }
-    v = D_09CE5220[id];
+    v = D_09CE5220[d];
     return (v != 0xFFFF) ? v : id;
 }
 
@@ -124,12 +124,12 @@ static inline s32 cur_flag(char *g) {
     return 1;
 }
 
-static inline u16 base_id(char *g, u16 id) {
+static inline u16 base_id(char *g, u32 id, const u16 &d, u16 e) {
     s32 f = cur_flag(g);
-    if (f == D_09CE5008[id]) {
+    if (f == D_09CE5008[d]) {
         return id;
     }
-    return map_id(id);
+    return map_id(id, d, e);
 }
 
 static inline u16 conv_id(u16 id) {
@@ -138,7 +138,7 @@ static inline u16 conv_id(u16 id) {
     if (id == 0xFFFF) {
         return id;
     }
-    return base_id(g, id);
+    return base_id(g, id, id, id);
 }
 
 extern "C" void func_09B0F370_game_task(VObj *p) {
