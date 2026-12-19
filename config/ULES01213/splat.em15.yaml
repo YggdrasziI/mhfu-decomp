@@ -70,9 +70,13 @@ segments:
       - { start: 0x000, type: bin, name: em15_header, linker_section_order: .text }
       - [0x040, pad, pad_09D1A1C0]
       - [0x080, asm, text_09D1A200]
+      - [0x238, asm, text_09D1A3B8]
       - [0xDE0, c, overlays/em15/unit_09D1AF60]
       - [0xEA8, c, overlays/em15/unit_09D1B028]
       - [0xEE0, asm, text_09D1B060]
+      - [0x10C0, asm, text_09D1B240]
+      - [0x1148, asm, text_09D1B2C8]
+      - [0x3350, asm, text_09D1D4D0]
       - [0x36C0, c, overlays/em15/unit_09D1D840]
       - [0x36C8, c, overlays/em15/unit_09D1D848]
       - [0x36D0, asm, text_09D1D850]
