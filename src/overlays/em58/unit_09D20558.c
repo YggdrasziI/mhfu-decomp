@@ -2,5 +2,6 @@
  * Bounds (hypothesis): one function, func_09D20558_em58.
  * Same code as func_0884DE34 (src/unit_0884DE34.c) with other symbols.
  */
-void func_09D20558_em58(void) {
+/* The caller func_09D20560_em58 sets $a0 before the call; the body ignores it. */
+void func_09D20558_em58(char *p) {
 }
