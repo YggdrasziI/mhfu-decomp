@@ -2,12 +2,14 @@
  * Bounds (hypothesis): one function, func_09D1A318_em20.
  * Owns jump tables jtbl_09D3C580_em20 (8 words) and jtbl_09D3C5A0_em20
  * (19 words + 1 zero word). C++ for the virtual calls.
- * NonMatching (99.59 %): register allocation only in the two inlined
- * conv_id/base_id/map_id chains on +0x29A (func_09ADAA30_game_task family):
- * the original keeps the loaded id in a3 and the base_id parameter in a2.
+ * NonMatching (99.84 %): only the last fallback of the inlined id mapping on
+ * +0x29A differs (the original picks the result in $v1, this source in $a3).
+ * The inlines pass the id several times: found by search, a matching device,
+ * not evidence of the original source.
  */
 #pragma optimize_for_size off
 #pragma exceptions off
+#pragma opt_dead_assignments off
 #pragma opt_rebuildconditionals off
 
 typedef signed char s8;
@@ -15,6 +17,7 @@ typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
+typedef unsigned int u32;
 
 struct Ent {
     u8 b0;
@@ -128,14 +131,14 @@ static inline s32 flag20(VObj *p) {
     return (W(p, 0x638) & 0x20) != 0;
 }
 
-static inline u16 map_id(s32 id) {
-    u16 v;
+static inline u16 map_id(u32 id, const u16 &d, u16 e) {
+    s32 v;
 
-    if (id == 0xFFFF) {
+    if (e == 0xFFFF) {
         return id;
     }
-    v = D_09CE5220[id];
-    return (v != 0xFFFF) ? v : id;
+    v = D_09CE5220[d];
+    return (v == 0xFFFF) ? id : v;
 }
 
 static inline s32 cur_flag(char *g) {
@@ -145,12 +148,12 @@ static inline s32 cur_flag(char *g) {
     return 1;
 }
 
-static inline u16 base_id(char *g, u16 id) {
+static inline u16 base_id(char *g, u32 id, const u16 &d, u16 e) {
     s32 f = cur_flag(g);
-    if (f == D_09CE5008[id]) {
-        return id;
+    if (f == D_09CE5008[d]) {
+        return d;
     }
-    return map_id(id);
+    return map_id(id, d, e);
 }
 
 static inline u16 conv_id(u16 id) {
@@ -159,7 +162,7 @@ static inline u16 conv_id(u16 id) {
     if (id == 0xFFFF) {
         return id;
     }
-    return base_id(g, id);
+    return base_id(g, id, id, id);
 }
 
 extern "C" void func_09D1A318_em20(VObj *p) {

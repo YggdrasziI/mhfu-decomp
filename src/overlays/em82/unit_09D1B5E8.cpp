@@ -2,18 +2,21 @@
  * Bounds (hypothesis): one function, func_09D1B5E8_em82.
  * Owns jump tables jtbl_09D37CA0_em82 (8 words) and jtbl_09D37CC0_em82
  * (19 words + 1 zero word). C++ for the virtual call.
- * NonMatching (99.42 %): register allocation in the inlined
- * conv_id/base_id/map_id chain on +0x29A (func_09ADAA30_game_task family):
- * the original keeps the id in a3 and the base_id parameter in a2.
+ * NonMatching (99.86 %): register allocation in the fallback of the inlined
+ * conv_id/base_id/map_id chain on +0x29A (two copies). The const reference
+ * parameter passes the id twice: a matching device found by search, not
+ * evidence of the original source.
  */
 #pragma exceptions off
 #pragma opt_rebuildconditionals off
+#pragma opt_dead_assignments off
 
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
+typedef unsigned int u32;
 
 struct Ent {
     u8 b0;
@@ -110,14 +113,14 @@ static inline s32 flag20(VObj *p) {
     return (W(p, 0x638) & 0x20) != 0;
 }
 
-static inline u16 map_id(s32 id) {
-    u16 v;
+static inline u16 map_id(s32 id, const u16 &d) {
+    u32 v;
 
     if (id == 0xFFFF) {
         return id;
     }
-    v = D_09CE5220[id];
-    return (v != 0xFFFF) ? v : id;
+    v = D_09CE5220[d];
+    return (v != 0xFFFF) ? v : d;
 }
 
 static inline s32 cur_flag(char *g) {
@@ -127,12 +130,12 @@ static inline s32 cur_flag(char *g) {
     return 1;
 }
 
-static inline u16 base_id(char *g, u16 id) {
+static inline u32 base_id(char *g, u32 id, const u16 &d) {
     s32 f = cur_flag(g);
-    if (f == D_09CE5008[id]) {
+    if (f == D_09CE5008[d]) {
         return id;
     }
-    return map_id(id);
+    return map_id(d, d);
 }
 
 static inline u16 conv_id(u16 id) {
@@ -141,7 +144,7 @@ static inline u16 conv_id(u16 id) {
     if (id == 0xFFFF) {
         return id;
     }
-    return base_id(g, id);
+    return base_id(g, id, id);
 }
 
 extern "C" void func_09D1B5E8_em82(VObj *p) {

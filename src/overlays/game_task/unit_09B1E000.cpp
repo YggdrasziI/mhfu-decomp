@@ -1,28 +1,11 @@
-/* unit_09B1E000: 0x09B1E000-0x09B1F2A8, overlay game_task.ovl (ULES01213)
- *
+/* unit_09B1E000: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B1E000_game_task.
- * Owns the jump tables jtbl_09C0E4F8_game_task (0x09C0E4F8, 8 words) and
- * jtbl_09C0E518_game_task (0x09C0E518, 19 words + 1 zero word) once
- * matched; until then they stay in data.
- *
- * NonMatching (99.33 %): register allocation only, the
- * func_09ADAA30_game_task family again: the inlined id mapping (the
- * original loads the id at +0x29A into a3 and keeps the func_id parameter
- * apart in a2; this source coalesces both in a2), the 0x20 flag of +0x638
- * at the top (original v0, ours a0) and the +0x29A load before
- * func_09C400D0 (original a1, ours a0).
+ * Owns the jump tables 0x09C0E4F8 (8 words) and 0x09C0E518 (19 words).
+ * NonMatching (99.91 %): registers only, in the two inlined id mappings: the
+ * id loaded from +0x29A is in a2 instead of a3, and the last fallback copies
+ * v0 instead of a3. The inlines pass the id several times: found by search, a
+ * matching device, not evidence of the original source.
  */
-
-/* func_09B1E000_game_task (game_task.ovl, ULES01213)
- *
- * Update step (meaning is a hypothesis): dispatches on the code returned by
- * func_09AC7908_game_task (jump table jtbl_09C0E518_game_task) to virtual
- * slot 0x88; case 12 (also reached from 15 and 16) dispatches again on
- * +0x286 (jump table jtbl_09C0E4F8_game_task). VObj and Sub are
- * placeholder types; field names are their offsets. Default (size)
- * setting with `#pragma opt_rebuildconditionals off`.
- */
-
 #pragma opt_rebuildconditionals off
 
 typedef signed char s8;
@@ -190,35 +173,38 @@ static inline s32 flag20(VObj *p) {
     return (p->w638 & 0x20) != 0;
 }
 
-static inline u16 map_id(u16 id) {
+static inline u16 map_id(s32 id, const u16 & d, s32 e) {
     u16 v;
 
-    if (id == 0xFFFF) {
-        return id;
+    if (e == 0xFFFF) {
+        return d;
     }
-    v = D_09CE5220[id];
+    v = D_09CE5220[d];
     return (v != 0xFFFF) ? v : id;
 }
 
-static inline s32 has_id(char *g) {
+static inline s32 cur_flag(char *g) {
     if (D_09CE4808[*(s32 *)(g + 0x284)] == 0xFFFF) {
         return 0;
     }
     return 1;
 }
 
-static inline u16 func_id(char *g, u16 id) {
-    if (has_id(g) == D_09CE5008[id]) {
-        return id;
+static inline u16 base_id(char *g, u32 id, const u16 & d, s32 e) {
+    s32 f = cur_flag(g);
+    if (f == D_09CE5008[d]) {
+        return d;
     }
-    return map_id(id);
+    return map_id(id, d, e);
 }
 
-static inline u16 conv_id(u16 id, char *g) {
-    if (id == 0xFFFF) {
+static inline u16 conv_id(u16 id, s32 e) {
+    char *g = D_09A4F060;
+
+    if (e == 0xFFFF) {
         return id;
     }
-    return func_id(g, id);
+    return base_id(g, e, id, e);
 }
 
 extern "C" void func_09B1E000_game_task(VObj *p) {
@@ -228,15 +214,16 @@ extern "C" void func_09B1E000_game_task(VObj *p) {
     f32 scale;
     u8 st;
     u8 t;
-    u16 id;
+    s32 id;
+    s32 id2;
+    s32 v;
 
     if (q->h68 > 0) {
         q->h68--;
     }
     func_09AC9810_game_task(p);
     if (p->b1E8 == 0x43 || p->b1E8 == 0x57) {
-        s32 v = (p->w638 & 0x20) != 0;
-        if (q->b6A != v) {
+        if (q->b6A != (v = (p->w638 & 0x20) != 0)) {
             if (v == 0) {
                 q->h4A = 8;
             } else {
@@ -550,17 +537,15 @@ extern "C" void func_09B1E000_game_task(VObj *p) {
         break;
     }
     if (UH(D_089CC438, 0x6AF12) == 0x27E2 && (p->b1E8 == 0x30 || p->b1E8 == 0x56) &&
-        (u8)func_0884FB38(D_089CC438, 0x146) == 0 && conv_id(p->h29A, D_09A4F060) == 0x95) {
-        id = p->h29A;
+        (u8)func_0884FB38(D_089CC438, 0x146) == 0 && (id = p->h29A, conv_id(p->h29A, id)) == 0x95) {
         if (id == UH(D_089CC438, 0x6AF0E) && B(D_089CC438, 0x422) == 1 && p->b298 != 6) {
             p->v88(6, 2, 1);
         }
         goto skip;
     }
     if (UH(D_089CC438, 0x6AF12) == 0x2849 && (p->b1E8 == 0x43 || p->b1E8 == 0x57) &&
-        (u8)func_0884FB38(D_089CC438, 0x14C) == 0 && conv_id(p->h29A, D_09A4F060) == 0x3F) {
-        id = p->h29A;
-        if (id == UH(D_089CC438, 0x6AF0E) && B(D_089CC438, 0x422) == 1 && p->b298 != 6) {
+        (u8)func_0884FB38(D_089CC438, 0x14C) == 0 && (id2 = p->h29A, conv_id(p->h29A, id2)) == 0x3F) {
+        if (id2 == UH(D_089CC438, 0x6AF0E) && B(D_089CC438, 0x422) == 1 && p->b298 != 6) {
             p->v88(6, 3, 1);
         }
         goto skip;

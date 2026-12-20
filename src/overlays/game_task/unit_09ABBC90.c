@@ -1,25 +1,10 @@
-/* unit_09ABBC90: 0x09ABBC90-0x09ABC3D0, overlay game_task.ovl (ULES01213)
- *
+/* unit_09ABBC90: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ABBC90_game_task.
- * NonMatching (99.58 %): register allocation only (the id and its copy in
- * swapped saved registers, the +0x284 address hoisted in the id search
- * loop, the operands of one beq reversed, the nearest index in t6).
+ * The id is passed to conv_id twice, as a u32 copy and as the u16 itself: with
+ * one variable the two saved registers (s2/s5) are swapped.
  */
-
-/* func_09ABBC90_game_task (game_task.ovl, ULES01213)
- *
- * Reads a 3-byte command at `cmd` (16-bit id, byte height), picks a record
- * of the area table (by id, or the nearest one when the id is 0xFFFF), then
- * the nearest or first visible item of that record, stores the target state
- * at 0x504-0x50E and returns func_09AC32C8_game_task. VFPU code in asm
- * blocks. Names and structures are hypotheses read from the code.
- * NonMatching: register allocation differs in the id copies (s2/s5
- * swapped), the hoisted world pointer of the id search loop (the address
- * +0x284 is hoisted too), one beq operand order and the register of the
- * nearest-item index.
- */
-
 #pragma opt_rebuildconditionals off
+#pragma opt_strength_reduction off
 #pragma optimize_for_size off
 #pragma opt_dead_assignments off
 
@@ -173,13 +158,31 @@ static inline u16 base_id(char *g, u16 id) {
     return map_id(id);
 }
 
-static inline u16 conv_id(u16 id) {
+static inline u16 map_x(u32 id, u16 d, s32 e) {
+    u16 v;
+
+    if (e == 0xFFFF) {
+        return id;
+    }
+    v = D_09CE5220[d];
+    return (v != 0xFFFF) ? v : id;
+}
+
+static inline u16 base_x(char *g, u32 id, u16 d, s32 e) {
+    s32 f = cur_flag(g);
+    if (f == D_09CE5008[d]) {
+        return id;
+    }
+    return map_x(id, d, e);
+}
+
+static inline u16 conv_id(s32 v, u16 id) {
     char *g = D_09A4F060;
 
     if (id == 0xFFFF) {
         return id;
     }
-    return base_id(g, id);
+    return base_x(g, v, v, id);
 }
 
 static inline s32 cur_flag2(void) {
@@ -204,6 +207,8 @@ static inline u16 conv_id2(u16 id) {
     return base_id2(id);
 }
 
+static inline u16 cur_map(char *g) { return *(u16 *)(g + 0x6AF0E); }
+
 static inline u8 get_b568(Obj *o) {
     return o->b568;
 }
@@ -220,7 +225,7 @@ char *func_09ABBC90_game_task(Obj *o, u8 *cmd) {
     f32 d;
     s16 i;
     s32 found;
-    s16 m;
+    u32 wide;
     s16 sel;
     s16 n;
     Vec hit;
@@ -231,10 +236,11 @@ char *func_09ABBC90_game_task(Obj *o, u8 *cmd) {
     found = 0;
     o->b56A = 0;
     id = (u16)(cmd[0] << 8) | cmd[1];
+    wide = id;
     o->b578 = cmd[2];
     cmd += 3;
     h = 10.0f * (f32)(u32)o->b578;
-    if (o->h29A == conv_id(id)) {
+    if (o->h29A == conv_id(wide, id)) {
         return (char *)cmd;
     }
     hdr = func_09AD1BB8_game_task(o, *(char **)(tbl + 0x18), (s16)o->h29A);
@@ -242,7 +248,7 @@ char *func_09ABBC90_game_task(Obj *o, u8 *cmd) {
     if (recs == 0) {
         return (char *)cmd;
     }
-    o->h2E0 = conv_id(id);
+    o->h2E0 = conv_id(wide, id);
     if (o->h2E0 == 0xFFFF) {
         best = -1.0f;
         for (i = 0; i < hdr->h2; i++, recs++) {
@@ -277,8 +283,8 @@ char *func_09ABBC90_game_task(Obj *o, u8 *cmd) {
     recs = hdr->recs;
     items = recs[get_b568(o)].items;
     found = 0;
-    if (*(u16 *)(D_089CC438 + 0x6AF0E) != o->h29A) {
-        m = n = recs[get_b568(o)].h2;
+    if (o->h29A != cur_map(D_089CC438)) {
+        sel = n = recs[get_b568(o)].h2;
         best = -100.0f;
         for (i = 0; n = recs[get_b568(o)].h2, i < n; i++, items++) {
             if (items->h10 != 0) {
@@ -286,14 +292,14 @@ char *func_09ABBC90_game_task(Obj *o, u8 *cmd) {
                 d = vec_dist_xz(&o->pos, &v);
                 if (best < 0.0f) {
                     best = d;
-                    m = i;
+                    sel = i;
                 } else if (d < best) {
                     best = d;
-                    m = i;
+                    sel = i;
                 }
             }
         }
-        sel = m;
+        sel = (s16)sel;
         items = recs[(s32)get_b568(o)].items;
         items += sel;
         if (sel < n) {

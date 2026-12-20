@@ -5196,7 +5196,8 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
 - game_task batch 71 (2026-12-09, 0x09B04AD0-0x09B080D8: 23 of 24).
   Jump tables 0x09C0DD70 (func_09B07D28_game_task) and 0x09C0DD90
   (func_09B07DF0_game_task; the zero word 0x09C0DDE4 kept as data)
-  owned. func_09B07430_game_task is NonMatching (99.61 %), the
+  owned. func_09B07430_game_task is NonMatching (99.61 %, 99.90 % on
+  2026-12-20 with a reference parameter, below), the
   func_09ADAA30_game_task family again: with `opt_rebuildconditionals
   off`, a map_id parameter typed `s32` went from 99.02 to 99.61 % but
   the id at +0x29A still lands in a2 instead of a3; its table 0x09C0DD20
@@ -6193,7 +6194,7 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
 - game_task batch 23 (2026-12-07, 0x09AA6C70-0x09AA99B0: 19 of 20, jump
   tables of func_09AA83D8_game_task at 0x09C0CC70-0x09C0CCC4 and of
   func_09AA8750_game_task at 0x09C0CCC8; func_09AA89C8_game_task
-  NonMatching at 99.88 %, two loop-invariant `addiu` swapped). Same-shape
+  matched on 2026-12-20, below). Same-shape
   functions matched by copying a matched neighbour and changing its
   constants (func_09AA6C70_game_task from unit_09AA6B88.c,
   func_09AA9148_game_task from unit_09AA5170.cpp). A 0xFFFF held in a
@@ -7351,7 +7352,16 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   that owns a static byte of `.bss` in the middle of a module: split the bss
   piece around it, the second one starting right after the byte
   (func_09A77F68_lobby_task). `jal func_089065E0` where ours calls
-  `__fixdfsi`: an alias of the module (func_09D26498_em59).
+  `__fixdfsi`: an alias of the module (func_09D26498_em59). Two
+  loop-invariant addresses computed before a loop in the wrong order, deaf
+  to helpers, guards and pragmas: a float constant held in a local; pass it
+  as a literal argument of a small inline, `vec_from_xz(&v, x, z, 0.0f,
+  0.0f)` (func_09AA89C8_game_task, 99.88 to 100 %). A `u16` id and its
+  `andi 0xffff` copy in swapped saved registers: give the id a `u32` copy
+  and pass both, `conv_id(wide, id)` (func_09ABBC90_game_task, 99.90 to
+  100 %). In the +0x29A id-mapping family (func_09B07430_game_task and the
+  em functions at 0x09D1A2B0-0x09D35328), a `const u16 &` parameter in
+  map_id/base_id brings them to 99.8-99.9 %; none is exact.
 
 ## Open symptoms
 

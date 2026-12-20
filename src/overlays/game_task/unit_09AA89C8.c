@@ -2,8 +2,9 @@
 /* unit_09AA89C8: 0x09AA89C8-0x09AA8CAC, overlay game_task.ovl (ULES01213)
  *
  * Bounds (hypothesis): one function, func_09AA89C8_game_task.
- * NonMatching (99.88 %): before the loop the original computes the
- * table + 4 address before the atan2 result address; ours does the reverse.
+ * The direction is set by an inline helper that takes the origin as 0.0f
+ * arguments; a zero local instead changes the order of the addresses computed
+ * before the loop.
  */
 
 typedef int s32;
@@ -167,44 +168,42 @@ static inline f32 vec_yaw(Vec *v) {
     return atan2_vfpu(-v->z, v->x);
 }
 
+static inline void vec_from_xz(Vec *d, f32 x, f32 z, f32 ox, f32 oz) {
+    d->y = 0.0f;
+    d->z = z - oz;
+    d->x = x - ox;
+    d->w = 0.0f;
+}
+
 s32 func_09AA89C8_game_task(Obj *p) {
     s16 i;
     u16 k;
     s32 a;
     s32 t;
-    f32 zero;
     Vec d;
 
     if (!(u8)func_08865BAC(p)) {
         return 0;
     }
     if (p->f278 != 0) {
-    i = 0;
-    zero = 0.0f;
-    for (; i < 10; i++) {
-        k = D_09D1A060[p->f1E6][i].flags;
-        if (k == 0) {
-            break;
+        for (i = 0; i < 10; i++) {
+            k = D_09D1A060[p->f1E6][i].flags;
+            if (k == 0) {
+                break;
+            }
+            vec_from_xz(&d, D_09D1A060[p->f1E6][i].pos->x,
+                        D_09D1A060[p->f1E6][i].pos->z, 0.0f, 0.0f);
+            a = (u16)(s32)(0.5f + 65536.0f * vec_yaw(&d) / 6.2831855f);
+            if ((k & 2) && (p->f278 & 0xE0000007)) {
+                t = a - 0x4000;
+                p->f1F4 = (u16)t;
+                p->f320 = t;
+                return 1;
+            }
+            if (k != 0) {
+                return 2;
+            }
         }
-        {
-        f32 z = D_09D1A060[p->f1E6][i].pos->z;
-        f32 x = D_09D1A060[p->f1E6][i].pos->x;
-        d.y = 0.0f;
-        d.z = z - zero;
-        d.x = x - zero;
-        d.w = 0.0f;
-        }
-        a = (u16)(s32)(0.5f + 65536.0f * vec_yaw(&d) / 6.2831855f);
-        if ((k & 2) && (p->f278 & 0xE0000007)) {
-            t = a - 0x4000;
-            p->f1F4 = (u16)t;
-            p->f320 = t;
-            return 1;
-        }
-        if (k != 0) {
-            return 2;
-        }
-    }
     }
     return 0;
 }

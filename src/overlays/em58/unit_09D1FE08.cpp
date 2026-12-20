@@ -2,8 +2,9 @@
  * Bounds (hypothesis): one function, func_09D1FE08_em58.
  * Owns jump table jtbl_09D2AE28_em58 (19 words + 1 pad word). C++ for the
  * virtual calls.
- * NonMatching (99.77 %): registers of the fallback of the inlined id mapping
- * on +0x29A.
+ * NonMatching (99.87 %): register allocation only, in the fallback of the
+ * inlined conv_id/base_id/map_id chain on +0x29A (func_09ADAA30_game_task
+ * family).
  */
 #pragma optimize_for_size off
 #pragma exceptions off
@@ -94,14 +95,14 @@ extern void func_09D204A0_em58(VObj *p);
 extern s32 func_09D21448_em58(VObj *p);
 }
 
-static inline u16 map_id(s32 id) {
-    s32 v;
+static inline u16 map_id(s32 id, const u16 &d) {
+    u32 v;
 
     if (id == 0xFFFF) {
         return id;
     }
-    v = D_09CE5220[id];
-    return (v != 0xFFFF) ? v : id;
+    v = D_09CE5220[d];
+    return (v != 0xFFFF) ? v : d;
 }
 
 static inline s32 cur_flag(char *g) {
@@ -111,18 +112,21 @@ static inline s32 cur_flag(char *g) {
     return 1;
 }
 
-static inline u16 base_id(char *g, u32 id) {
+static inline u32 base_id(char *g, u32 id, const u16 &d) {
     s32 f = cur_flag(g);
-    if (f == D_09CE5008[id]) {
+    if (f == D_09CE5008[d]) {
         return id;
     }
-    return map_id(id);
+    return map_id(d, d);
 }
 
 static inline u16 conv_id(u16 id) {
     char *g = D_09A4F060;
 
-    return id == 0xFFFF ? id : base_id(g, id);
+    if (id == 0xFFFF) {
+        return id;
+    }
+    return base_id(g, id, id);
 }
 
 extern "C" void func_09D1FE08_em58(VObj *p) {
@@ -255,9 +259,9 @@ extern "C" void func_09D1FE08_em58(VObj *p) {
     case 18:
         break;
     }
-    if (p->b1E8 == 0x3A && (u8)func_0884FB38(D_089CC438, 0x162) == 0 && conv_id(p->h29A) == 0x79) {
-        if (p->h29A == UH(D_089CC438, 0x6AF0E))
-        {
+    if (p->b1E8 == 0x3A && (u8)func_0884FB38(D_089CC438, 0x162) == 0 &&
+        conv_id(p->h29A) == 0x79) {
+        if (p->h29A == UH(D_089CC438, 0x6AF0E)) {
             if ((u8)func_09AD7F00(p) == 1) {
                 p->v88(6, 0, 0);
             }

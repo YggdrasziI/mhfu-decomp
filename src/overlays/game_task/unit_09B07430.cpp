@@ -2,12 +2,12 @@
  *
  * Bounds (hypothesis): one function, func_09B07430_game_task.
  *
- * NonMatching (99.61 %): register allocation in the inlined id mapping
- * (the original loads the id at +0x29A into a3 and keeps the base_id
- * parameter apart in a2; this source coalesces both in a2), the family of
- * func_09ADAA30_game_task. The image keeps the assembly piece
- * text_09B07430; this file is compiled for the report only. Its jump table (0x09C0DD20, 19 words + 1 zero
- * word) stays in data.
+ * NonMatching (99.90 %): registers only, in the inlined id mapping: the id
+ * loaded from +0x29A is in a2 instead of a3, and the last fallback copies v0
+ * instead of a3. The inlines pass the id several times: found by search, a
+ * matching device, not evidence of the original source. This file is compiled
+ * for the report only. Its jump table (0x09C0DD20, 19 words + 1 zero word)
+ * stays in data.
  */
 
 /* func_09B07430_game_task (game_task.ovl, ULES01213)
@@ -16,8 +16,8 @@
  * by func_09AC7908_game_task (jump table jtbl_09C0DD20_game_task, 19 words)
  * to virtual slot 0x88, choosing among four variants by the angle between
  * +0x360 and +0x1F4. VObj is a placeholder class; field names are their
- * offsets. Speed setting and `#pragma opt_rebuildconditionals off`;
- * map_id takes an `s32` (a `u16` gives 99.02 %).
+ * offsets. Speed setting and
+ * `#pragma opt_rebuildconditionals off`.
  */
 
 #pragma optimize_for_size off
@@ -28,6 +28,7 @@ typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
+typedef unsigned int u32;
 
 struct VObj {
     virtual void v08();
@@ -112,13 +113,13 @@ extern void func_09AD8248_game_task(VObj *p);
 extern void func_09B07D28_game_task(VObj *p, char *q);
 }
 
-static inline u16 map_id(s32 id) {
-    s32 v;
+static inline u16 map_id(s32 id, const u16 & d, s32 e) {
+    u16 v;
 
-    if (id == 0xFFFF) {
-        return id;
+    if (e == 0xFFFF) {
+        return d;
     }
-    v = D_09CE5220[id];
+    v = D_09CE5220[d];
     return (v != 0xFFFF) ? v : id;
 }
 
@@ -129,21 +130,21 @@ static inline s32 cur_flag(char *g) {
     return 1;
 }
 
-static inline u16 base_id(char *g, u16 id) {
+static inline u16 base_id(char *g, u32 id, const u16 & d, s32 e) {
     s32 f = cur_flag(g);
-    if (f == D_09CE5008[id]) {
-        return id;
+    if (f == D_09CE5008[d]) {
+        return d;
     }
-    return map_id(id);
+    return map_id(id, d, e);
 }
 
-static inline u16 conv_id(u16 id) {
+static inline u16 conv_id(u16 id, s32 e) {
     char *g = D_09A4F060;
 
-    if (id == 0xFFFF) {
+    if (e == 0xFFFF) {
         return id;
     }
-    return base_id(g, id);
+    return base_id(g, e, id, e);
 }
 
 extern "C" void func_09B07430_game_task(VObj *p) {
@@ -153,7 +154,7 @@ extern "C" void func_09B07430_game_task(VObj *p) {
     s32 out;
     u16 a;
     s32 d;
-    u16 id;
+    s32 id;
 
     p->w4B0 = 0x3F99999A; /* 1.2f */
     q = (char *)p + 0x790;
@@ -295,8 +296,7 @@ extern "C" void func_09B07430_game_task(VObj *p) {
     switch (UH(D_089CC438, 0x6AF12)) {
     case 0x2AFD:
         if ((u8)func_0884FB38(D_089CC438, 0x165) == 0) {
-            id = p->h29A;
-            if (conv_id(id) == 0xFB && id == UH(D_089CC438, 0x6AF0E)) {
+            if ((id = p->h29A, conv_id(p->h29A, id)) == 0xFB && id == UH(D_089CC438, 0x6AF0E)) {
                 if (B(D_089CC438, 0x422) == 1) {
                     if (p->b298 != 6) {
                         switch (p->h4AE) {
