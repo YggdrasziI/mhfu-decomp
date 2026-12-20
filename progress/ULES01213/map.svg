@@ -9,13 +9,13 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 </style>
 <rect class="bg" x="0" y="0" width="1000" height="962" rx="6"/>
 <text class="t b h" x="12" y="26">Monster Hunter Freedom Unite (ULES01213)</text>
-<text class="m" x="988" y="26" text-anchor="end">commit 913c49b</text>
+<text class="m" x="988" y="26" text-anchor="end">commit bc50306</text>
 <text class="t b" x="12" y="60">Code</text>
 <rect class="todo" x="150" y="48" width="440" height="14" rx="3"/>
-<rect class="fuzzy" x="150" y="48" width="335.6" height="14" rx="2"/>
-<rect class="perfect" x="150" y="48" width="330.6" height="14" rx="2"/>
-<rect class="linked" x="150" y="48" width="330.5" height="14" rx="2"/>
-<text class="t" x="988" y="60" text-anchor="end"><tspan class="b">75.14 %</tspan> (4,346,900 / 5,784,924 bytes)</text>
+<rect class="fuzzy" x="150" y="48" width="342.7" height="14" rx="2"/>
+<rect class="perfect" x="150" y="48" width="337.7" height="14" rx="2"/>
+<rect class="linked" x="150" y="48" width="337.7" height="14" rx="2"/>
+<text class="t" x="988" y="60" text-anchor="end"><tspan class="b">76.76 %</tspan> (4,440,468 / 5,784,924 bytes)</text>
 <text class="t b" x="12" y="86">Data (BOOT.BIN)</text>
 <rect class="todo" x="150" y="74" width="440" height="14" rx="3"/>
 <rect class="fuzzy" x="150" y="74" width="3.8" height="14" rx="2"/>
@@ -76,7 +76,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <rect class="edge" x="333.3" y="412.0" width="160.7" height="28.0"/>
 <text class="t b s l" x="338.3" y="428.0">VFPU code (unidentified)</text>
 </g>
-<text class="t b" x="508.0" y="144">Task overlays (12): 49.40 % (1,205,432 / 2,440,124 bytes)</text>
+<text class="t b" x="508.0" y="144">Task overlays (12): 53.23 % (1,299,000 / 2,440,124 bytes)</text>
 <g><title>game_task: 1,060,904 / 1,408,660 bytes perfect (75.31 %), fuzzy 76.18 %, linked 75.32 %</title>
 <rect class="linked" x="507.0" y="153.0" width="292.2" height="10.3"/>
 <rect class="linked" x="507.0" y="163.3" width="292.2" height="10.3"/>
@@ -109,11 +109,11 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <rect class="edge" x="506.0" y="152.0" width="294.2" height="260.0"/>
 <text class="t b s l" x="511.0" y="168.0">game_task</text>
 </g>
-<g><title>lobby_task: 17,072 / 665,664 bytes perfect (2.56 %), fuzzy 2.56 %, linked 2.56 %</title>
-<rect class="linked" x="801.2" y="153.0" width="78.2" height="10.6"/>
-<rect class="todo" x="879.4" y="153.0" width="107.6" height="10.6"/>
-<rect class="todo" x="801.2" y="163.6" width="185.8" height="10.6"/>
-<rect class="todo" x="801.2" y="174.2" width="185.8" height="10.6"/>
+<g><title>lobby_task: 110,640 / 665,664 bytes perfect (16.62 %), fuzzy 16.62 %, linked 16.62 %</title>
+<rect class="linked" x="801.2" y="153.0" width="185.8" height="10.6"/>
+<rect class="linked" x="801.2" y="163.6" width="185.8" height="10.6"/>
+<rect class="linked" x="801.2" y="174.2" width="175.5" height="10.6"/>
+<rect class="todo" x="976.7" y="174.2" width="10.3" height="10.6"/>
 <rect class="todo" x="801.2" y="184.7" width="185.8" height="10.6"/>
 <rect class="todo" x="801.2" y="195.3" width="185.8" height="10.6"/>
 <rect class="todo" x="801.2" y="205.9" width="185.8" height="10.6"/>
