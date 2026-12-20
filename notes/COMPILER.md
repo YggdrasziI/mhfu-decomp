@@ -138,6 +138,16 @@ compiler download) stubs the FLEXlm checkout like wibo does.
   address (`[0x1A6F98, .data, unit_0887D884]`).
 - `.data` from 0x089BB8F8 to its end is mostly pointers into `.text` (function
   tables).
+- Initialised globals (probe, 2026-12-21): each one gets its own `.data` section,
+  4-aligned (8 for a `double`, or with `__attribute__((aligned(8)))`), in
+  definition order. A global initialised only with zeros goes to `.bss`, unless
+  `#pragma explicit_zero_data on`. So a range of initialised data is rebuilt by a C
+  file that defines one global per 4-aligned label, in address order: that is how
+  every data piece of `BOOT.BIN` and of the overlays became a data unit (raw words
+  for now). A label that is not 4-aligned stays inside the global before it; its
+  address still reaches the link through splat's undefined symbols. A data unit is
+  not given the module's `.data` alignment of 8 (`tools/configure.py`): that
+  alignment is for the initialised local constants of code units.
 
 ## Code at the start of `.text`
 
