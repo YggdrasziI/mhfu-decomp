@@ -1,14 +1,26 @@
-/* unit_0889F764: 0x0889F764-0x0889F8F4 (ULES01213) */
+/* mlSifRpc.c: 0x0889F764-0x0889F9A0 (ULES01213), two message dispatchers
+ *
+ * File name proven from an earlier build: in Monster Hunter Portable 2nd
+ * (ULJM05156), whose assertions are kept, the functions 0x0889159C and
+ * 0x08891744 assert `((0))` in their default case with the file "mlSifRpc.c"
+ * (lines 0x63 and 0xC4, one pooled string, so one file). func_0889F764 and
+ * func_0889F8F4 are those functions without the assertion call (the only
+ * difference, immediates and call targets masked). Whether the file holds
+ * more functions around them is not known. Names are not known.
+ */
 
 typedef int s32;
 
 extern char D_089B2110;
 extern char D_089B2118;
 extern char D_089B2120;
+extern char D_089B2148;
 extern s32 D_09A0B564;
 extern s32 D_09A0B568;
 extern int func_0880D9EC(char *, ...);
 extern s32 func_0889F0D8(s32, s32 *, s32);
+extern s32 func_088A1554(s32 *);
+extern s32 func_088A16A4(s32 *, void *);
 extern int sceKernelCpuResumeIntr(s32);
 extern s32 sceKernelCpuSuspendIntr(void);
 
@@ -64,5 +76,25 @@ s32 func_0889F764(s32 arg0, s32 *msg, s32 *out) {
         break;
     }
     *out = ret;
+    return ret;
+}
+
+s32 func_0889F8F4(s32 arg0, s32 *arg1, s32 *arg2) {
+    s32 ret = 0;
+
+    switch (*arg1) {
+    case 0x20000001:
+        ret = func_088A1554(arg2);
+        break;
+    case 0x20000002:
+        func_088A16A4(arg2, arg1 + 2);
+        break;
+    default:
+        func_0880D9EC(&D_089B2110);
+        func_0880D9EC(&D_089B2118);
+        func_0880D9EC(&D_089B2148, *arg1);
+        break;
+    }
+    *arg2 = ret;
     return ret;
 }

@@ -223,7 +223,7 @@ one (func_088AD378 and func_088A0820 also needed source-order changes).
 
 Consequence: the callee and its callers were in one source file, and the
 callee was `static` there (local symbol). In the splits, each such callee is
-in one unit with all its callers: unit_088A014C (0x088A014C-0x088A1500),
+in one unit with all its callers: mlSndDrv.c (0x088A014C-0x088A1500),
 unit_088A6A78 (0x088A6A78-0x088A6C48), unit_088AD2FC (0x088AD2FC-0x088AD63C).
 In each case the callee has no caller outside that range.
 

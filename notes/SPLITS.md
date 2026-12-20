@@ -1896,7 +1896,7 @@ All in the Metrowerks regions; bounds are hypotheses until neighbours are split.
 | `unit_0889EF04` | 0x0889EF04-0x0889EF20 | 1 small function | 100 % |
 | `unit_0889EF20` | 0x0889EF20-0x0889EF40 | 1 semaphore wait | 100 % |
 | `unit_0889EF40` | 0x0889EF40-0x0889F018 | 1 function (virtual timer creation) | 100 % |
-| `unit_0889F018` | 0x0889F018-0x0889F07C | 2 small functions | 100 % |
+| `flRsVTimer` | 0x0889F018-0x0889F07C | 2 small functions; file name from the assertion `vtid==VTimerCtx.timerID` of Monster Hunter Portable 2nd in func_0889F03C (func_0889F018 in the file: hypothesis) | 100 % |
 | `unit_0889F07C` | 0x0889F07C-0x0889F0D8 | 1 small function | 100 % |
 | `unit_0889F0D8` | 0x0889F0D8-0x0889F1CC | 1 function (pushes a 64-byte entry into a ring buffer) | 100 % |
 | `unit_0889F1CC` | 0x0889F1CC-0x0889F288 | 1 function (pops a 64-byte entry from a ring buffer) | 100 % |
@@ -1910,22 +1910,18 @@ All in the Metrowerks regions; bounds are hypotheses until neighbours are split.
 | `unit_0889F5D8` | 0x0889F5D8-0x0889F6A0 | 1 function (moves the node of an id between two lists; optimized for speed) | 100 % |
 | `unit_0889F6A0` | 0x0889F6A0-0x0889F744 | 1 function (resets a table of 32 0x48-byte entries) | 100 % |
 | `unit_0889F744` | 0x0889F744-0x0889F764 | 1 element address | 100 % |
-| `unit_0889F764` | 0x0889F764-0x0889F8F4 | 1 function (message dispatch with an inline interrupt-locked push) | 100 % |
-| `unit_0889F8F4` | 0x0889F8F4-0x0889F9A0 | 1 function (message dispatch) | 100 % |
+| `mlSifRpc` | 0x0889F764-0x0889F9A0 | 2 message dispatchers; file name from the assertions of Monster Hunter Portable 2nd in both functions | 100 % |
 | `unit_0889F9A0` | 0x0889F9A0-0x0889F9C4 | 1 small function | 100 % |
 | `unit_0889F9C4` | 0x0889F9C4-0x0889FB94 | 1 function (reads up to 64 messages under the interrupt lock and dispatches them by id 0x10000000-0x1000000D); jump table 0x08931EE8-0x08931F20 in the unit | 100 % |
 | `unit_0889FB94` | 0x0889FB94-0x0889FD08 | 1 function (walks a list and updates its entries; optimized for speed) | 100 % |
 | `unit_0889FD08` | 0x0889FD08-0x088A00B0 | 1 function, speed; one voice's volume, pan and pitch written to its output block | 100 % |
 | `unit_088A00B0` | 0x088A00B0-0x088A00D0 | 1 small function | 100 % |
 | `unit_088A00D0` | 0x088A00D0-0x088A014C | 1 function (clears the list entries of kind 7) | 100 % |
-| `unit_088A014C` | 0x088A014C-0x088A1500 | 36 functions, one source file (hypothesis): static func_088A014C and all its callers; voice list, levels and pans, message dispatch (notes/COMPILER.md, "Registers kept across a call") | 100 % |
+| `mlSndDrv` | 0x088A014C-0x088A1500 | 36 functions, one source file: static func_088A014C and all its callers; voice list, levels and pans, message dispatch (notes/COMPILER.md, "Registers kept across a call") | 100 % |
 | `unit_088A1500` | 0x088A1500-0x088A1554 | 1 small function | 100 % |
 | `unit_088A1554` | 0x088A1554-0x088A16A4 | 1 function (ORs the flags of two lists under the interrupt lock) | 100 % |
 | `unit_088A16A4` | 0x088A16A4-0x088A173C | 1 small function | 100 % |
-| `unit_088A173C` | 0x088A173C-0x088A177C | 1 small function | 100 % |
-| `unit_088A177C` | 0x088A177C-0x088A1798 | 2 small functions | 100 % |
-| `ThAtrac3` | 0x088A1798-0x088A1914 | 6 functions of the ATRAC3 playback (file name from Monster Hunter Portable 2nd, whose assertions pass "ThAtrac3.c" around five functions identical to these; see the file header) | 100 % |
-| `unit_088A1914` | 0x088A1914-0x088A198C | 1 small function | 100 % |
+| `ThAtrac3` | 0x088A173C-0x088A198C | 10 functions of the ATRAC3 playback; file name from the assertions of Monster Hunter Portable 2nd in the same functions (see the file header) | 100 % |
 | `unit_088A198C` | 0x088A198C-0x088A1E70 | 1 function (sets up an audio stream entry and starts its thread func_088A2498) | 100 % |
 | `unit_088A1E70` | 0x088A1E70-0x088A2068 | 1 function (sceAtrac set-up of a stream) | 100 % |
 | `unit_088A2068` | 0x088A2068-0x088A20E4 | 1 small function | 100 % |

@@ -1,6 +1,6 @@
 /* unit_0889EF40: 0x0889EF40-0x0889F018 (ULES01213)
  *
- * Bounds (hypothesis): 1 function between unit_0889EF20 and unit_0889F018.
+ * Bounds (hypothesis): 1 function between unit_0889EF20 and flRsVTimer.c.
  */
 
 #include "unk_msg.h"

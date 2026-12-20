@@ -1,10 +1,16 @@
-/* unit_088A014C: 0x088A014C-0x088A1500 (ULES01213)
+/* mlSndDrv.c: 0x088A014C-0x088A1500 (ULES01213), sound driver
  *
- * Bounds (hypothesis): func_088A014C is a static function defined before its
+ * One source file: func_088A014C is a static function defined before its
  * callers (they keep argument registers across the call to it, which the
  * compiler only does for a static callee defined earlier in the same file),
- * so the unit holds func_088A014C and every caller of it; all of them are in
- * this range.
+ * so the unit holds func_088A014C and every caller of it (0x088A072C to
+ * func_088A14B8, the last one); all of them are in this range.
+ *
+ * File name proven from an earlier build: in Monster Hunter Portable 2nd
+ * (ULJM05156), whose assertions are kept, the function 0x088921B0 asserts
+ * `((0))` with the file "mlSndDrv.c" (line 0x36D); func_088A0360 is that
+ * function without the assertion call (the only difference, immediates and
+ * call targets masked), and it lies inside this file.
  *
  * Functions optimized for speed are preceded by `#pragma optimize_for_size
  * off`; `#pragma optimize_for_size reset` restores the default after them.
