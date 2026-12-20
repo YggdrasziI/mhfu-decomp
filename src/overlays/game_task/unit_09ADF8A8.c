@@ -2,42 +2,47 @@
  *
  * Bounds (hypothesis): one function, func_09ADF8A8_game_task.
  *
- * NonMatching (98.41 %): the code is the same, only relocation names
- * differ. D_09C12308_game_task is one 0x20-byte record (the `seh` of the
- * zero just stored to the index only appears with member access), while
- * splat names its fields as their own bss symbols (D_09C12310 to
- * D_09C12324). The image keeps the assembly piece text_09ADF8A8; this
- * file is compiled for the report only.
+ * The data is probably one 0x20-byte record; the one-member structs follow
+ * the bss symbols of the split (the `seh` of the zero just stored only
+ * appears with member access). A matching device, not a proven layout.
  */
 
-/* func_09ADF8A8_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
+typedef int s32;
 typedef signed char s8;
 typedef short s16;
 typedef float f32;
 
-typedef struct Seg {
-    f32 a, b, c;
-    s16 idx, d;
-    f32 e, f, g;
-    f32 *tbl;
-} Seg;
+typedef struct Key {
+    f32 t;
+    f32 v[3];
+} Key;
 
-extern f32 *D_09BD4118_game_task[];
-extern Seg D_09C12308_game_task;
+typedef struct Time { f32 time, end; } Time;
+typedef struct F32 { f32 v; } F32;
+typedef struct S16 { s16 v; } S16;
+
+extern Key *D_09BD4118_game_task[];
+extern Time D_09C12308_game_task;
+extern F32 D_09C12310_game_task;
+extern S16 D_09C12314_game_task;
+extern S16 D_09C12316_game_task;
+extern F32 D_09C12318_game_task;
+extern F32 D_09C1231C_game_task;
+extern F32 D_09C12320_game_task;
+extern Key *D_09C12324_game_task;
 
 void func_09ADF8A8_game_task(void *a0, s8 a1) {
-    Seg *s = &D_09C12308_game_task;
-    f32 *p;
+    Key *k;
 
-    s->tbl = D_09BD4118_game_task[a1];
-    s->idx = 0;
-    p = s->tbl + s->idx * 4;
-    s->a = p[0] / 2.0f;
-    s->b = p[4] / 2.0f;
-    s->c = s->b - s->a;
-    s->e = p[5] - p[1];
-    s->f = p[6] - p[2];
-    s->g = p[7] - p[3];
-    s->d = 0;
+    D_09C12324_game_task = D_09BD4118_game_task[a1];
+    D_09C12314_game_task.v = 0;
+    k = D_09C12324_game_task + D_09C12314_game_task.v;
+    D_09C12308_game_task.time = k[0].t / 2.0f;
+    D_09C12308_game_task.end = k[1].t / 2.0f;
+    D_09C12310_game_task.v = D_09C12308_game_task.end - D_09C12308_game_task.time;
+    D_09C12318_game_task.v = k[1].v[0] - k[0].v[0];
+    D_09C1231C_game_task.v = k[1].v[1] - k[0].v[1];
+    D_09C12320_game_task.v = k[1].v[2] - k[0].v[2];
+    D_09C12316_game_task.v = 0;
 }

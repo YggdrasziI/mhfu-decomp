@@ -1173,7 +1173,7 @@ segments:
       - [0x80558, c, overlays/game_task/unit_09ADF758]
       - [0x80618, c, overlays/game_task/unit_09ADF818]
       - [0x806A0, c, overlays/game_task/unit_09ADF8A0]
-      - [0x806A8, asm, text_09ADF8A8]
+      - [0x806A8, c, overlays/game_task/unit_09ADF8A8]
       - [0x80758, c, overlays/game_task/unit_09ADF958]
       - [0x80958, c, overlays/game_task/unit_09ADFB58]
       - [0x809B8, c, overlays/game_task/unit_09ADFBB8]
