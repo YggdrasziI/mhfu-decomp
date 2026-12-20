@@ -7221,7 +7221,7 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   `return` in place of `break` after the last store of a case brings back the
   dead branch-likely slot copies of the whole function.
 - lobby_task, download_task, game_task (2026-12-20, 0x09A8FDC0-0x09AAB7B8,
-  0x09A62D08-0x09A6CD88 and 0x09B66378-0x09B85000). objdiff prints 100 % for a
+  0x09A62D08-0x09A6CD88 and 0x09B65300-0x09B85000). objdiff prints 100 % for a
   wrong `ext` width too: `code >> 8` on a u16 gives `ext 8, 16`, the original's
   `ext 8, 8` is `(code >> 8) & 0xFF` (func_09A68C08_download_task): compare raw
   words. `bnel` with `li v0` in the slot where the original has `bne; nop`: one
