@@ -8,7 +8,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 </style>
 <rect class="bg" x="0.5" y="0.5" width="787" height="563" rx="6"/>
 <text class="t b" x="16" y="34">Monster Hunter Freedom Unite (ULES01213)</text>
-<text class="m" x="772" y="34" text-anchor="end">commit bd93132</text>
+<text class="m" x="772" y="34" text-anchor="end">commit 2f38e3c</text>
 <text class="t" x="16" y="60">Code</text>
 <rect class="track" x="214" y="49" width="300" height="12" rx="3"/>
 <rect class="fuzzy" x="214" y="49" width="273.6" height="12" rx="2"/>
@@ -89,15 +89,15 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <rect class="fuzzy" x="214" y="397" width="292.1" height="12" rx="2"/>
 <rect class="perfect" x="214" y="397" width="290.3" height="12" rx="2"/>
 <rect class="linked" x="214" y="397" width="290.3" height="12" rx="2"/>
-<text class="t b" x="702" y="408" text-anchor="end">4,543,796 / 4,695,852 bytes</text>
-<text class="m b" x="772" y="408" text-anchor="end">96.76 %</text>
+<text class="t b" x="702" y="408" text-anchor="end">4,544,472 / 4,695,852 bytes</text>
+<text class="m b" x="772" y="408" text-anchor="end">96.78 %</text>
 <text class="t" x="30" y="438">Task overlays (12)</text>
 <rect class="track" x="214" y="427" width="300" height="12" rx="3"/>
 <rect class="fuzzy" x="214" y="427" width="291.7" height="12" rx="2"/>
-<rect class="perfect" x="214" y="427" width="289.9" height="12" rx="2"/>
-<rect class="linked" x="214" y="427" width="289.9" height="12" rx="2"/>
-<text class="t" x="702" y="438" text-anchor="end">2,357,764 / 2,440,124 bytes</text>
-<text class="m" x="772" y="438" text-anchor="end">96.62 %</text>
+<rect class="perfect" x="214" y="427" width="290.0" height="12" rx="2"/>
+<rect class="linked" x="214" y="427" width="290.0" height="12" rx="2"/>
+<text class="t" x="702" y="438" text-anchor="end">2,358,440 / 2,440,124 bytes</text>
+<text class="m" x="772" y="438" text-anchor="end">96.65 %</text>
 <text class="t" x="30" y="464">Sub overlays (2)</text>
 <rect class="track" x="214" y="453" width="300" height="12" rx="3"/>
 <rect class="fuzzy" x="214" y="453" width="299.0" height="12" rx="2"/>
