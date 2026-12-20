@@ -1,0 +1,130 @@
+/* unit_09AA1288: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09AA1288_lobby_task.
+ */
+
+typedef signed char s8;
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+typedef unsigned int u32;
+
+typedef struct {
+    s16 v[3];
+} Slots;
+
+typedef struct {
+    u8 unk0;
+    u8 unk1;
+    u16 unk2;
+    u16 unk4;
+    Slots unk6;
+} Rec;
+
+typedef struct {
+    u32 unk0;
+    char pad4[4];
+    s16 unk8;
+    u16 unkA;
+    u16 unkC;
+    char padE[2];
+} Entry;
+
+typedef struct {
+    char *unk0;
+    char *unk4;
+    char *unk8;
+    void *unkC;
+    Entry *unk10;
+    char pad14[8];
+    s32 unk1C;
+    s8 unk20;
+    s8 unk21;
+    s8 unk22;
+    s8 unk23;
+    s8 unk24;
+    s8 unk25;
+    s8 unk26;
+    s8 unk27;
+    s8 unk28;
+    s8 unk29;
+    s8 unk2A;
+    s8 unk2B;
+    s8 unk2C;
+    char pad2D[3];
+    s8 unk30;
+    char pad31[1];
+    s16 unk32;
+    s16 unk34;
+    s16 unk36;
+    s16 unk38;
+    s16 unk3A;
+    s16 unk3C;
+    char pad3E[2];
+    s32 unk40;
+    s32 unk44;
+    char pad48[4];
+    s32 unk4C;
+    s8 unk50;
+    char pad51[1];
+    Rec unk52;
+    Rec unk5E;
+    char pad6A[0x9E1A - 0x6A];
+    u8 unk9E1A;
+} Menu;
+
+extern char *D_089CC438;
+extern char *D_08A62C54;
+extern char *D_09B22D70_lobby_task;
+extern char *D_09B23690_lobby_task;
+extern u16 D_09B04E64_lobby_task;
+extern u16 D_09B04E66_lobby_task;
+
+extern void *memset(void *, int, unsigned int);
+extern void func_0884FBA4(char *, s32);
+extern s32 func_088507F4(char *, s32);
+extern s32 func_0885DD9C(char *, Rec *);
+extern char *func_09A7B790_lobby_task(char *, u16);
+extern void func_09A7BA50_lobby_task(char *, s32);
+extern void func_09A7D3C0_lobby_task(char *);
+extern void func_09A85AE8_lobby_task(Menu *, s32);
+extern void func_09AA1940_lobby_task(Menu *, Rec *);
+extern void func_09AEA948_lobby_task(char *, u16, s32);
+
+/* Buys (+0x24 == 0) or sells (+0x24 == 1) the selected entry (hypothesis). */
+s32 func_09AA1288_lobby_task(Menu *arg0) {
+    Rec rec;
+    s32 ret;
+
+    memset(&rec, 0, sizeof(rec));
+    arg0->unk22 = 0;
+    func_09A85AE8_lobby_task(arg0, 1);
+    arg0->unk9E1A = 0;
+    func_09A7D3C0_lobby_task(D_09B23690_lobby_task);
+    func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 8);
+    switch (arg0->unk24) {
+    case 0:
+        rec.unk1 = arg0->unk10[arg0->unk40].unkA;
+        rec.unk2 = arg0->unk10[arg0->unk40].unkC;
+        if ((u8)func_0885DD9C(D_08A62C54, &rec) == 1) {
+            arg0->unk8 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04E64_lobby_task);
+            if (rec.unk1 == 5 || rec.unk1 == 6) {
+                if (rec.unk1 != *(u8 *)(D_089CC438 + 0x4C1)) {
+                    arg0->unk8 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04E66_lobby_task);
+                }
+            }
+            ret = 1;
+        } else {
+            ret = 0;
+        }
+        func_09AA1940_lobby_task(arg0, &rec);
+        func_0884FBA4(D_089CC438, -arg0->unk10[arg0->unk40].unk0);
+        return ret;
+    case 1:
+        func_0884FBA4(D_089CC438, arg0->unk10[arg0->unk40].unk0);
+        func_09AEA948_lobby_task(D_09B22D70_lobby_task + 0x2890 + 0x7FF8, arg0->unk40, 0);
+        func_088507F4(D_089CC438, (u16)arg0->unk40);
+        break;
+    }
+    return 1;
+}

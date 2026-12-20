@@ -1,0 +1,12 @@
+/* unit_09A8BAE0: module game_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A8BAE0_game_task.
+ */
+typedef signed char s8; typedef unsigned char u8; typedef unsigned short u16; typedef short s16; typedef unsigned int u32; typedef int s32;
+#define W(o) (*(u32 *)(p + (o)))
+extern char *D_089CC438;
+s32 func_09A8BAE0_game_task(char *p) {
+    if (*(s8 *)(D_089CC438 + 0x6ADE5) == 1) {
+if (W(0x488) & 0x200) { if (W(0x11B0) < 10) { if ((s32)((W(0x111C) & 0x2000) != 0) == 0) return 1; W(0x111C) &= ~0x2000; } } else { if (W(0x11B0) >= 10 && (s32)((W(0x614) & 0x1000) != 0) == 1) return 1; }
+    } else if (W(0x484) & 0x200) { return 1; }
+    return 0;
+}

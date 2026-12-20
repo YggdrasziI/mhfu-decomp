@@ -1,0 +1,33 @@
+/* unit_09AA15E8: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09AA15E8_lobby_task.
+ */
+
+typedef signed char s8;
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+typedef unsigned int u32;
+
+extern char *D_089CC438;
+extern s32 D_09A4F0C4;
+
+extern char *func_088DCEBC(s32, u8);
+extern void func_088D66F4(char *);
+extern void func_088D897C(char *);
+extern void func_088DAAA0(char *);
+extern u8 func_088DAB94(char *, s16);
+extern void func_088D5B54(char *);
+extern void func_088CF210(char *, u8);
+
+/* Refreshes the player object after an equipment change (hypothesis). */
+void func_09AA15E8_lobby_task(char *arg0) {
+    char *p = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+
+    func_088D66F4(p);
+    func_088D897C(p);
+    func_088DAAA0(p);
+    *(u8 *)(p + 0x5F2) = func_088DAB94(p, *(s16 *)(p + 0x60C));
+    func_088D5B54(p);
+    func_088CF210(p, *(u8 *)(p + 0x612));
+}

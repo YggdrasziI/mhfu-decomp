@@ -91,7 +91,7 @@ section_align = { ".text" = 8, ".rodata" = 8, ".data" = 8 }  # notes/OVERLAYS.md
 file = "overlays/download_task.ovl"
 splat = "splat.download_task.yaml"
 relocatable = false
-section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+section_align = { ".text" = 8, ".rodata" = 8, ".data" = 8 }  # notes/OVERLAYS.md
 
 [modules.edit_task]
 file = "overlays/edit_task.ovl"

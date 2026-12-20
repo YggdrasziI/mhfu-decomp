@@ -1,0 +1,42 @@
+/* unit_09B66A78: module game_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09B66A78_game_task.
+ */
+/* func_09B66A78_game_task: if func_08865BAC accepts the entity, allocates a
+ * 0x150-byte object from the heap at D_09C18FD0 + 0x5000, clears it, builds it
+ * (func_09B67158_game_task placement, func_09D4F970) and initialises it with
+ * func_09D4FA60. */
+
+typedef int s32;
+typedef unsigned char u8;
+
+extern char *D_09C18FD0_game_task;
+extern s32 func_08865BAC(void *);
+extern char *func_08859B44(void *, s32, s32);
+extern void memset(void *, s32, s32);
+extern char *func_09B67158_game_task(s32, char *);
+extern char *func_09D4F970(char *);
+extern void func_09D4FA60(char *, void *, s32, s32, s32, s32, s32);
+
+static inline char *make(char *mem) {
+    char *p;
+
+    memset(mem, 0, 0x150);
+    p = func_09B67158_game_task(0x150, mem);
+    if (p != 0) {
+        p = func_09D4F970(p);
+    }
+    return p;
+}
+
+void func_09B66A78_game_task(void *self, void *ent, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+    char *mem;
+    char *p;
+
+    if ((u8)func_08865BAC(ent) == 1) {
+        mem = func_08859B44(D_09C18FD0_game_task + 0x5000, 0x150, 0x10);
+        p = mem != 0 ? make(mem) : 0;
+        if (p != 0) {
+            func_09D4FA60(p, ent, a2, a3, a4, a5, a6);
+        }
+    }
+}

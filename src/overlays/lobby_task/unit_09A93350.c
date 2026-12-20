@@ -1,0 +1,36 @@
+/* unit_09A93350: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A93350_lobby_task.
+ */
+
+/* Choice of a line with the pad: 0 when taken, 3 when left, 2 while it runs. */
+
+typedef signed char s8;
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+typedef unsigned int u32;
+typedef float f32;
+
+extern char *D_089CC438;
+extern char *D_08A62D8C;
+extern char *D_09B22D70_lobby_task;
+
+extern u16 func_0884FB6C(char *);
+extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, u8);
+extern s32 func_09A7BE60_lobby_task(char *, s32, s32);
+
+s32 func_09A93350_lobby_task(char *arg0) {
+    u16 pad = func_0884FB6C(D_089CC438);
+
+    if (pad & 0x4000) {
+        func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
+        return 0;
+    }
+    if (pad & 0x2000) {
+        func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);
+        return 3;
+    }
+    *(s8 *)(arg0 + 2) = func_09A7BE60_lobby_task(D_09B22D70_lobby_task, *(s8 *)(arg0 + 2), 3);
+    return 2;
+}

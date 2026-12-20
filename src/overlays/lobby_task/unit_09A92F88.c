@@ -1,0 +1,25 @@
+/* unit_09A92F88: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A92F88_lobby_task.
+ */
+
+/* Whether item arg1 passes one of the two record and item checks. */
+
+typedef signed char s8;
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+typedef unsigned int u32;
+typedef float f32;
+
+extern s32 func_09A92E68_lobby_task(char *);
+extern u8 func_09A91E08_lobby_task(char *, u16);
+extern s32 func_09A92EF8_lobby_task(char *);
+extern u8 func_09A91D68_lobby_task(char *, u16);
+
+s32 func_09A92F88_lobby_task(char *arg0, u16 arg1) {
+    if ((func_09A92E68_lobby_task(arg0) != 0 && func_09A91E08_lobby_task(arg0, arg1) == 1) || (func_09A92EF8_lobby_task(arg0) != 0 && func_09A91D68_lobby_task(arg0, arg1) == 1)) {
+        return 1;
+    }
+    return 0;
+}

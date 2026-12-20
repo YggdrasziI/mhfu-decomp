@@ -1,0 +1,62 @@
+/* unit_09A93520: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A93520_lobby_task.
+ */
+
+/* Draws the window of the three choices and the text of the current one. */
+
+#pragma optimize_for_size off
+
+typedef signed char s8;
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+typedef unsigned int u32;
+typedef float f32;
+
+extern char *D_089CBBEC;
+extern char *D_08A631A8;
+extern char *D_09B22D70_lobby_task;
+extern u16 D_09B04CB0_lobby_task[];
+extern u16 D_09B04CBC_lobby_task;
+extern u16 D_09B04CBE_lobby_task;
+extern u16 D_09B04CC0_lobby_task;
+extern u32 D_09B04CC8_lobby_task;
+extern u16 D_09B04CD8_lobby_task[];
+extern u16 D_09B05CA8_lobby_task[];
+extern u16 D_09B05CB0_lobby_task[];
+
+extern void func_08825DA8(char *);
+extern void func_0882F580(char *, u16 *, char *, s32, s32, s32);
+extern void func_0882FC50(char *, u16 *, char *, s32);
+extern void func_08890DE8(char *, s8, u8);
+extern void func_08890E08(char *, s8);
+extern void func_08890E38(char *, s8);
+extern void func_08891474(char *, s16, s16, char *, ...);
+extern char *func_09A7B790_lobby_task(char *, u16);
+
+void func_09A93520_lobby_task(char *arg0, u32 color) {
+    s32 i;
+    char *draw = D_089CBBEC;
+
+    *(s8 *)(draw + 0x534) = 0xA;
+    func_08890E08(D_08A631A8, 1);
+    func_08825DA8(draw);
+    func_08890DE8(D_08A631A8, 0xE, 0xE);
+    func_08890E38(D_08A631A8, 0);
+    D_09B04CC8_lobby_task = color;
+    func_0882F580(D_089CBBEC, D_09B04CB0_lobby_task, 0, *(s8 *)(arg0 + 2), 0xFF, 0);
+    for (i = 0; i < 3; i++) {
+        if (color == 0x8000C040) {
+            func_08890E38(D_08A631A8, 0);
+        } else if (i == *(s8 *)(arg0 + 2)) {
+            func_08890E38(D_08A631A8, 0);
+        } else {
+            func_08890E38(D_08A631A8, 0xA);
+        }
+        func_08891474(D_08A631A8, D_09B04CBC_lobby_task, D_09B04CBE_lobby_task + D_09B04CC0_lobby_task * i,
+                      func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05CA8_lobby_task[i]));
+    }
+    func_0882FC50(D_089CBBEC, D_09B04CD8_lobby_task,
+                  func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05CB0_lobby_task[*(s8 *)(arg0 + 2)]), 0xFF);
+}

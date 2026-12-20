@@ -1,0 +1,83 @@
+/* unit_09A6AFF8: module download_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A6AFF8_download_task.
+ */
+#pragma optimize_for_size off
+
+typedef signed char s8;
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+typedef unsigned int u32;
+
+/* The module's main state block, reached by raw offsets. */
+extern char *D_09AAD6E0_download_task;
+#define G D_09AAD6E0_download_task
+#define U8(o) (*(u8 *)(G + (o)))
+#define S8(o) (*(s8 *)(G + (o)))
+#define S16(o) (*(s16 *)(G + (o)))
+#define S32(o) (*(s32 *)(G + (o)))
+#define PTR(o) (*(char **)(G + (o)))
+
+extern char D_09AA8D68_download_task[];
+extern s32 D_09AAE4F0_download_task;
+extern u8 D_09AB6920_download_task;
+extern u8 D_09AB6918_download_task;
+extern char D_09B8C6D8_download_task[];
+extern char D_09B8C6A8_download_task[];
+extern char D_09B8C628_download_task[];
+extern char D_09AA8E68_download_task[];
+extern char *D_09AAD6E8_download_task;
+extern s32 D_09AAD8A8_download_task[];
+
+extern void func_0880F178(char *, char *, s32);
+extern void func_09A97748_download_task(s32, s32 *);
+extern void func_09A95B30_download_task(char *);
+extern void memset(void *, s32, s32);
+extern void func_09A65F68_download_task(void);
+extern void func_09A93B88_download_task(void);
+extern void func_09A95BE0_download_task(void);
+extern void func_09A95BF0_download_task(void);
+extern void func_09A96428_download_task(void);
+extern void func_09A6CD88_download_task(void);
+extern void func_09A6B320_download_task(void);
+extern void func_09A82698_download_task(void);
+extern void func_09A73820_download_task(void);
+
+void func_09A6AFF8_download_task(char *arg0, u8 arg1) {
+    u16 i;
+
+    func_0880F178(D_09AA8D68_download_task, arg0, 0xFF);
+    func_09A97748_download_task(0x27, &D_09AAE4F0_download_task);
+    func_09A95B30_download_task(D_09AA8D68_download_task);
+    D_09AB6920_download_task = 0;
+    memset(D_09B8C6D8_download_task, 0, 0x89B0);
+    func_09A65F68_download_task();
+    func_09A93B88_download_task();
+    func_09A95BE0_download_task();
+    func_09A95BF0_download_task();
+    func_09A96428_download_task();
+    memset(D_09B8C6A8_download_task, 0, 0x2C);
+    G = D_09B8C6D8_download_task;
+    D_09AAD6E8_download_task = D_09B8C6A8_download_task;
+    memset(D_09B8C628_download_task, 0, 0x80);
+    func_09A6CD88_download_task();
+    for (i = 0; i < 0x2F7; i++) {
+        D_09AAD8A8_download_task[i] = 0;
+    }
+    func_09A6B320_download_task();
+    if (arg1 == 1) {
+        U8(0x38) = 1;
+        S32(0x14) = 0xFF000001;
+    } else {
+        U8(0x38) = 0;
+        S32(0x14) = 0xFF000001;
+    }
+    U8(0x85D) = 1;
+    S16(0x20) = 0x2EF;
+    PTR(0x8864) = G + 0x860;
+    func_09A82698_download_task();
+    func_09A73820_download_task();
+    memset(D_09AA8E68_download_task, 0, 0x50);
+    D_09AB6918_download_task = 0;
+}

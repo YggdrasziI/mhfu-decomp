@@ -1,0 +1,135 @@
+/* unit_09AA7478: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09AA7478_lobby_task.
+ */
+
+#pragma optimize_for_size off
+
+typedef signed char s8;
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+typedef unsigned int u32;
+
+typedef struct {
+    s16 slot0;
+    s16 slot1;
+    s16 slot2;
+} Slots;
+
+typedef struct {
+    u8 unk0;
+    u8 unk1;
+    u16 unk2;
+    u16 unk4;
+    Slots slots;
+} Equip; /* 0xC */
+
+typedef struct {
+    char pad0[0x548];
+    Equip equip[1];
+} Game;
+
+typedef struct {
+    s32 price;  /* 0x00 */
+    char *name; /* 0x04 */
+    s16 state;  /* 0x08 */
+    u16 unkA;   /* 0x0A */
+    u16 id;     /* 0x0C */
+    u16 unkE;   /* 0x0E */
+} Entry; /* 0x10 */
+
+typedef struct {
+    s32 unk0;
+    char pad4[4];
+    char *text;  /* 0x08 */
+    char padC[4];
+    Entry *list; /* 0x10 */
+    char pad14[8];
+    s32 equip;   /* 0x1C */
+    char pad20[2];
+    s8 unk22;
+    char pad23[2];
+    s8 mode;     /* 0x25 */
+    char pad26[3];
+    s8 unk29;
+    s8 unk2A;
+    char pad2B[7];
+    s16 unk32;
+    s16 unk34;
+    s16 unk36;
+    s16 unk38;
+    s16 unk3A;
+    s16 unk3C;
+    char pad3E[2];
+    s32 cur;     /* 0x40 */
+    s32 unk44;
+    s32 count;   /* 0x48 */
+    s32 flags;   /* 0x4C */
+    char pad50[2];
+    Equip unk52;
+    Equip unk5E;
+    char pad6A[2];
+    Entry ent[0x4ED];  /* 0x6C */
+    Entry ent2[0x4ED]; /* 0x4F3C */
+} Menu;
+
+extern char *D_089CC438;
+extern char *D_08A62C54;
+
+extern void *memset(void *, int, unsigned int);
+extern s16 func_08850EC4(char *);
+extern s32 func_08850704(char *, s32);
+extern s32 func_0885E748(char *, Equip *);
+extern s32 func_0885E718(char *, Equip *);
+extern char *func_0885C968(char *, u8, u16);
+extern s16 func_08850E58(char *);
+
+static inline void equip_copy(Equip *d, Equip *s) {
+    d->unk0 = s->unk0;
+    d->unk1 = s->unk1;
+    d->unk2 = s->unk2;
+    d->unk4 = s->unk4;
+    d->slots = s->slots;
+}
+
+void func_09AA7478_lobby_task(Menu *o) {
+    Entry *e;
+    s32 i;
+    s16 n;
+    s32 r;
+    Equip rec;
+
+    e = o->ent;
+    n = func_08850EC4(D_089CC438);
+    memset(&rec, 0, sizeof(rec));
+    memset(e, 0, sizeof(o->ent));
+    o->text = 0;
+    for (i = 0; i < n; e++, i++) {
+        equip_copy(&rec, &((Game *)D_089CC438)->equip[i]);
+        if ((u8)func_08850704(D_089CC438, i) == 1) {
+            e->state = 2;
+        } else {
+            if (o->mode == 1) {
+                r = func_0885E748(D_08A62C54, &rec);
+            } else {
+                r = func_0885E718(D_08A62C54, &rec);
+            }
+            e->name = func_0885C968(D_08A62C54, rec.unk1, rec.unk2);
+            e->state = 0;
+            e->price = 0;
+            e->unkA = rec.unk1;
+            e->id = rec.unk2;
+            e->unkE = r;
+            if (r == 0) {
+                e->state = 1;
+            }
+        }
+    }
+    o->count = n;
+    o->unk34 = func_08850E58(D_089CC438);
+    o->unk29 = 4;
+    o->flags |= 4;
+    o->unk2A = 1;
+    o->list = o->ent;
+}

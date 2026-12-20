@@ -1,0 +1,148 @@
+/* unit_09A94578: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A94578_lobby_task.
+ */
+
+/* State machine of the destination and price dialogue. */
+
+typedef signed char s8;
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+typedef unsigned int u32;
+
+extern char *D_089CC438;
+extern char *D_089CBBEC;
+extern char *D_09B22D70_lobby_task;
+extern s32 D_09A4F0C4;
+
+extern char *func_09A9F420_lobby_task(char *, u16);
+extern s32 func_0883095C(char *, char *, s32, s32, s32);
+extern char *func_088DCEBC(s32, s32);
+extern void func_09A95C08_lobby_task(char *, char *);
+extern u8 func_0884FB38(char *, s32);
+extern void func_0884FAC4(char *, s32);
+extern void func_09A9F840_lobby_task(char *, s32, s32);
+extern s32 func_09A9F0C0_lobby_task(char *, s32);
+extern void func_09A7B9A8_lobby_task(char *);
+extern void func_09A7B9C8_lobby_task(char *);
+extern s32 func_08855278(char *, s32);
+extern void func_088551F0(char *, s32);
+extern u8 func_08830728(char *, s8, s16, s16);
+extern u8 func_09A94A08_lobby_task(char *);
+extern s32 func_09A94A60_lobby_task(char *);
+extern s32 func_09A94B68_lobby_task(char *);
+extern void func_09A94C88_lobby_task(char *);
+extern u8 func_09A94DD8_lobby_task(char *);
+extern void func_09A94E20_lobby_task(char *);
+extern void func_09A94E70_lobby_task(char *);
+extern void func_09A95508_lobby_task(char *);
+extern void func_09A955D0_lobby_task(char *);
+extern void func_09A949A8_lobby_task(char *);
+
+void func_09A94578_lobby_task(char *arg0) {
+    char *m = D_09B22D70_lobby_task;
+    char *w = *(char **)(func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28)) + 0x2F4);
+
+    switch (*(s8 *)arg0) {
+    case 0:
+        func_09A95C08_lobby_task(m, w);
+        if (func_09A94A08_lobby_task(arg0) == 1) {
+            func_09A9F840_lobby_task(m, 0xA, 0);
+            *(s8 *)arg0 = 7;
+            if (func_08855278(D_089CC438, 0x2A) == 0 && *(u8 *)(D_089CC438 + 0x6ADA9) >= 100) {
+                func_088551F0(D_089CC438, 0x2A);
+                func_08830728(D_089CBBEC, 7, 0x2A, 0);
+            }
+        } else if (func_09A94DD8_lobby_task(arg0) == 1) {
+            func_09A9F840_lobby_task(m, 0xC, 0);
+            *(s8 *)arg0 = 6;
+        } else if (func_0884FB38(D_089CC438, 0x3E) == 0) {
+            func_0884FAC4(D_089CC438, 0x3E);
+            func_09A9F840_lobby_task(m, 0xF, 0);
+            *(s8 *)arg0 = 5;
+        } else {
+            func_09A9F840_lobby_task(m, 2, 0);
+            *(s8 *)arg0 = 1;
+        }
+        break;
+    case 1:
+        switch (func_09A9F0C0_lobby_task(m, 0)) {
+        case 0:
+            func_09A95508_lobby_task(arg0);
+            func_09A9F840_lobby_task(m, 5, 0);
+            *(s8 *)arg0 = 2;
+            break;
+        case 3:
+            func_09A9F840_lobby_task(m, 8, 0);
+            *(s8 *)arg0 = 5;
+            break;
+        }
+        break;
+    case 2:
+        *(char **)(m + 0x30) = func_09A9F420_lobby_task(D_09B22D70_lobby_task, *(u16 *)(m + 0x3C));
+        func_0883095C(D_089CBBEC, *(char **)(m + 0x30), -1, 0, 0);
+        switch (func_09A94A60_lobby_task(arg0)) {
+        case 0:
+            func_09A955D0_lobby_task(arg0);
+            func_09A9F840_lobby_task(m, 6, 0);
+            *(s8 *)arg0 = 3;
+            break;
+        case 3:
+            func_09A9F840_lobby_task(m, 8, 0);
+            *(s8 *)arg0 = 5;
+            break;
+        }
+        break;
+    case 3:
+        *(char **)(m + 0x30) = func_09A9F420_lobby_task(D_09B22D70_lobby_task, *(u16 *)(m + 0x3C));
+        func_0883095C(D_089CBBEC, *(char **)(m + 0x30), -1, 0, 0);
+        switch (func_09A94B68_lobby_task(arg0)) {
+        case 0:
+            func_09A9F840_lobby_task(m, 9, 0);
+            *(s32 *)(m + 0x34) = -1;
+            *(s8 *)arg0 = 4;
+            break;
+        case 3:
+            func_09A9F840_lobby_task(m, 5, 0);
+            *(s8 *)arg0 = 2;
+            break;
+        }
+        break;
+    case 4:
+        switch (func_09A9F0C0_lobby_task(m, 0)) {
+        case 0:
+            func_09A94C88_lobby_task(arg0);
+            func_09A9F840_lobby_task(m, 7, 0);
+            *(s8 *)arg0 = 8;
+            break;
+        case 3:
+            func_09A9F840_lobby_task(m, 6, 0);
+            *(s8 *)arg0 = 3;
+            break;
+        }
+        break;
+    case 5:
+        if (func_09A9F0C0_lobby_task(m, 0) == 0) {
+            func_09A949A8_lobby_task(arg0);
+        }
+        break;
+    case 6:
+        if (func_09A9F0C0_lobby_task(m, 0) == 0) {
+            func_09A94E20_lobby_task(arg0);
+            func_09A949A8_lobby_task(arg0);
+        }
+        break;
+    case 7:
+        if (func_09A9F0C0_lobby_task(D_09B22D70_lobby_task, 0) == 0) {
+            func_09A7B9A8_lobby_task(D_09B22D70_lobby_task);
+        }
+        break;
+    case 8:
+        if (func_09A9F0C0_lobby_task(D_09B22D70_lobby_task, 0) == 0) {
+            func_09A7B9C8_lobby_task(D_09B22D70_lobby_task);
+        }
+        break;
+    }
+    func_09A94E70_lobby_task(arg0);
+}

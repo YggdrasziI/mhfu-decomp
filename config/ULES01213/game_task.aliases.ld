@@ -11,3 +11,5 @@ func_09A61180_game_task__1CFv = func_09A61180_game_task;
 func_09A609D8_game_task__1CFv = func_09A609D8_game_task;
 func_09A61B78_game_task__1CFv = func_09A61B78_game_task;
 func_09AC49D8_game_task__1CFv = func_09AC49D8_game_task;
+func_09B82FA0_game_task__1CFv = func_09B82FA0_game_task;
+func_09B6AAF0_game_task__3ObjFv = func_09B6AAF0_game_task;

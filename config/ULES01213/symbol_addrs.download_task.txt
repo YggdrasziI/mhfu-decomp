@@ -1,0 +1,9 @@
+// download_task.ovl only (the overlays of one slot share addresses).
+// functions with no label of their own, only reached through tables
+func_09A69DD8_download_task = 0x09A69DD8; // type:func size:0x20
+func_09A69DF8_download_task = 0x09A69DF8; // type:func size:0xD0
+func_09A6B5A0_download_task = 0x09A6B5A0; // type:func size:0x8
+func_09A6B5A8_download_task = 0x09A6B5A8; // type:func size:0x8
+func_09A6B5B0_download_task = 0x09A6B5B0; // type:func size:0x8
+func_09A6B838_download_task = 0x09A6B838; // type:func size:0x28
+func_09A6B860_download_task = 0x09A6B860; // type:func size:0x58

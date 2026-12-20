@@ -1,0 +1,38 @@
+/* unit_09A993B8: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A993B8_lobby_task.
+ */
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef int s32;
+
+extern char *D_089CC438;
+extern s32 D_09CFB798;
+extern u8 func_0884FB38(char *, s32);
+extern u8 func_09C19080(s32, u16);
+extern void func_09A9EDC8_lobby_task(char *, s32, s32);
+extern void func_09A9ED58_lobby_task(char *, char *, s32);
+
+void func_09A993B8_lobby_task(char *arg0, char *arg1, s32 arg2) {
+    if (func_0884FB38(D_089CC438, 0x18) == 0) {
+        func_09A9EDC8_lobby_task(arg0, 0x18, arg2);
+        func_09A9ED58_lobby_task(arg0, arg1, arg2);
+        *(u16 *)(arg0 + 0x3C) = 0x6;
+    } else if (func_09C19080(D_09CFB798, 6) == 1 && func_0884FB38(D_089CC438, 0x1B) == 0) {
+        func_09A9EDC8_lobby_task(arg0, 0x1B, arg2);
+        func_09A9EDC8_lobby_task(arg0, 0x1A, arg2);
+        func_09A9EDC8_lobby_task(arg0, 0x19, arg2);
+        func_09A9ED58_lobby_task(arg0, arg1, arg2);
+        *(u16 *)(arg0 + 0x3C) = 0x14;
+    } else if (func_09C19080(D_09CFB798, 4) == 1 && func_0884FB38(D_089CC438, 0x1A) == 0) {
+        func_09A9EDC8_lobby_task(arg0, 0x1A, arg2);
+        func_09A9EDC8_lobby_task(arg0, 0x19, arg2);
+        func_09A9ED58_lobby_task(arg0, arg1, arg2);
+        *(u16 *)(arg0 + 0x3C) = 0xF;
+    } else if (func_09C19080(D_09CFB798, 2) == 1 && func_0884FB38(D_089CC438, 0x19) == 0) {
+        func_09A9EDC8_lobby_task(arg0, 0x19, arg2);
+        func_09A9ED58_lobby_task(arg0, arg1, arg2);
+        *(u16 *)(arg0 + 0x3C) = 0xB;
+    } else {
+        *(u16 *)(arg0 + 0x3C) = 0x0;
+    }
+}

@@ -1,0 +1,49 @@
+/* unit_09A953B8: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A953B8_lobby_task.
+ */
+
+/* Draws the money window. */
+
+typedef signed char s8;
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+typedef unsigned int u32;
+
+extern char *D_089CC438;
+extern char *D_089CBBEC;
+extern char *D_08A631A8;
+extern char *D_08A631A0;
+extern char D_09B04DB8_lobby_task[];
+extern char D_09B04DC0_lobby_task[];
+extern char D_09B04DC8_lobby_task[];
+
+extern void func_08890E08(char *, s8);
+extern void func_08825DA8(char *);
+extern void func_08890DE8(char *, s8, u8);
+extern void func_08890E38(char *, s8);
+extern void func_0882DCA8(char *, s32, s32, s32, s32, s32);
+extern void func_08891474(char *, s16, s16, char *, ...);
+
+void func_09A953B8_lobby_task(char *arg0) {
+    char *font = D_089CBBEC;
+
+    *(u8 *)(font + 0x534) = 9;
+    func_08890E08(D_08A631A8, 0);
+    func_08825DA8(font);
+    func_08890DE8(D_08A631A8, 0xE, 0xE);
+    func_08890E38(D_08A631A8, 0);
+    func_0882DCA8(D_089CBBEC, 0x168, 0, 0x70, 0x18, 0xFF);
+    switch (*(s32 *)(D_08A631A0 + 0xF7A574)) {
+    case 2:
+        func_08891474(D_08A631A8, 0x18C, 6, D_09B04DB8_lobby_task, *(s32 *)(D_089CC438 + 0x696E8));
+        break;
+    case 5:
+        func_08891474(D_08A631A8, 0x18C, 6, D_09B04DC0_lobby_task, *(s32 *)(D_089CC438 + 0x696E8));
+        break;
+    default:
+        func_08891474(D_08A631A8, 0x18C, 6, D_09B04DC8_lobby_task, *(s32 *)(D_089CC438 + 0x696E8));
+        break;
+    }
+}

@@ -24,8 +24,8 @@ extern void func_09A7BF18_lobby_task(s32, s32, char *);
 extern void func_09A81D10_lobby_task(char *);
 extern void func_09A81F78_lobby_task(char *);
 extern void func_09A82090_lobby_task(char *, s32);
-extern s32 func_09AA4728_lobby_task(char *);
-extern s32 func_09AA4830_lobby_task(char *);
+extern u8 func_09AA4728_lobby_task(char *);
+extern u8 func_09AA4830_lobby_task(char *);
 extern u8 func_09AA6678_lobby_task(char *, u8, u16);
 
 typedef struct Pos {

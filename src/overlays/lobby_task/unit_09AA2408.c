@@ -1,0 +1,122 @@
+/* unit_09AA2408: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09AA2408_lobby_task.
+ */
+
+#pragma optimize_for_size off
+
+typedef signed char s8;
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+typedef unsigned int u32;
+
+typedef struct {
+    s16 v[3];
+} Slots;
+
+typedef struct {
+    u8 unk0;
+    u8 unk1;
+    u16 unk2;
+    u16 unk4;
+    Slots unk6;
+} Rec;
+
+typedef struct {
+    s32 unk0;
+    char pad4[4];
+    s16 unk8;
+    u16 unkA;
+    u16 unkC;
+    char padE[2];
+} Entry;
+
+typedef struct {
+    char *unk0;
+    char *unk4;
+    char *unk8;
+    void *unkC;
+    Entry *unk10;
+    char pad14[8];
+    s32 unk1C;
+    s8 unk20;
+    s8 unk21;
+    s8 unk22;
+    s8 unk23;
+    s8 unk24;
+    s8 unk25;
+    s8 unk26;
+    s8 unk27;
+    s8 unk28;
+    s8 unk29;
+    s8 unk2A;
+    s8 unk2B;
+    s8 unk2C;
+    char pad2D[3];
+    s8 unk30;
+    char pad31[1];
+    s16 unk32;
+    s16 unk34;
+    s16 unk36;
+    s16 unk38;
+    s16 unk3A;
+    s16 unk3C;
+    char pad3E[2];
+    s32 unk40;
+    s32 unk44;
+    char pad48[4];
+    s32 unk4C;
+    s8 unk50;
+    char pad51[1];
+    Rec unk52;
+    Rec unk5E;
+    char pad6A[0x9E1A - 0x6A];
+    u8 unk9E1A;
+} Menu;
+
+extern char *D_089CC438;
+extern char *D_09B22D70_lobby_task;
+extern u16 D_09B04EB0_lobby_task;
+extern u16 D_09B04EB2_lobby_task;
+extern u16 D_09B04EB4_lobby_task;
+extern u16 D_09B04EB6_lobby_task;
+
+extern void *memset(void *, int, unsigned int);
+extern char *func_09A7B790_lobby_task(char *, u16);
+extern void func_09AA16F8_lobby_task(Menu *, u8);
+extern void func_09AA2558_lobby_task(Menu *);
+extern s32 func_09AA29B8_lobby_task(Menu *);
+
+/* Rebuilds the list at +0x6C for the selected mode. */
+void func_09AA2408_lobby_task(Menu *arg0) {
+    u8 type = 0;
+
+    memset((char *)arg0 + 0x6C, 0, 0x4ED0);
+    switch (arg0->unk24) {
+    case 0:
+        if (arg0->unk25 == 0) {
+            arg0->unk8 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04EB0_lobby_task);
+        } else {
+            arg0->unk8 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04EB2_lobby_task);
+        }
+        func_09AA2558_lobby_task(arg0);
+        type = *(u8 *)(D_089CC438 + 0x4C1);
+        break;
+    case 1:
+        if (arg0->unk25 == 0) {
+            arg0->unk8 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04EB4_lobby_task);
+        } else {
+            arg0->unk8 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04EB6_lobby_task);
+        }
+        type = func_09AA29B8_lobby_task(arg0);
+        break;
+    }
+    if (arg0->unk29 == 4) {
+        arg0->unk40 = arg0->unk1C;
+        arg0->unk3C = arg0->unk1C % 100;
+        arg0->unk3A = arg0->unk1C / 100;
+        arg0->unk32 = 0;
+    }
+    func_09AA16F8_lobby_task(arg0, type);
+}

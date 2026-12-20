@@ -1,0 +1,51 @@
+/* unit_09A94C88: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A94C88_lobby_task.
+ */
+
+/* Records the choice, adds price / 100 to the counter at +0x1C, draws a random grade and pays. */
+
+#pragma optimize_for_size off
+
+typedef signed char s8;
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+typedef unsigned int u32;
+
+extern char *D_089CC438;
+extern s32 D_09CFBBF0;
+extern u16 D_09B04D38_lobby_task[];
+
+extern u16 func_09C2ABC8(s32);
+extern void func_0884FC0C(char *, s32);
+
+void func_09A94C88_lobby_task(char *arg0) {
+    char *p = D_089CC438 + 0x6A360;
+    s32 pts;
+    s8 r;
+    s32 i;
+
+    *(s8 *)p = *(s8 *)(arg0 + 2);
+    *(s8 *)(p + 1) = *(s8 *)(arg0 + 3);
+    pts = D_09B04D38_lobby_task[*(s8 *)(arg0 + 3)] / 100;
+    if (0xFFFFFFFF - pts > *(u32 *)(p + 0x1C)) {
+        *(u32 *)(p + 0x1C) += pts;
+    } else {
+        *(u32 *)(p + 0x1C) = 0xFFFFFFFF;
+    }
+    {
+        s8 rate[6] = { 7, 2, 2, 3, 1, 1 };
+
+        r = func_09C2ABC8(D_09CFBBF0) & 0xF;
+        for (i = 0; i < 6; i++) {
+            if (r < rate[i]) {
+                *(s8 *)(p + 2) = i;
+                break;
+            }
+            r -= rate[i];
+        }
+    }
+    *(s8 *)(arg0 + 4) = *(u8 *)(p + 2);
+    func_0884FC0C(D_089CC438, -D_09B04D38_lobby_task[*(s8 *)(arg0 + 3)]);
+}

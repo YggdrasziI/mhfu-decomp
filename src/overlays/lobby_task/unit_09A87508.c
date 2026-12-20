@@ -49,7 +49,7 @@ extern char *D_09B22D70_lobby_task;
 extern s32 func_0883095C(char *, char *, s32, s32, s32);
 extern char *func_09A9F420_lobby_task(char *, u16);
 extern s32 func_09A9F480_lobby_task(char *, u16);
-extern s8 func_09A9F4B0_lobby_task(char *, s32);
+extern s8 func_09A9F4B0_lobby_task(char *, s8);
 
 u8 func_09A87508_lobby_task(Menu *arg0) {
     Box *box = (Box *)(D_09B22D70_lobby_task + 0x2C);

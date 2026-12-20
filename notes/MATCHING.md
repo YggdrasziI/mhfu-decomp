@@ -7220,6 +7220,26 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   and an older local: nest the call as an argument (func_09A69A78_arcade_task).
   `return` in place of `break` after the last store of a case brings back the
   dead branch-likely slot copies of the whole function.
+- lobby_task, download_task, game_task (2026-12-20, 0x09A8FDC0-0x09AAB7B8,
+  0x09A62D08-0x09A6CD88 and 0x09B66378-0x09B85000). objdiff prints 100 % for a
+  wrong `ext` width too: `code >> 8` on a u16 gives `ext 8, 16`, the original's
+  `ext 8, 8` is `(code >> 8) & 0xFF` (func_09A68C08_download_task): compare raw
+  words. `bnel` with `li v0` in the slot where the original has `bne; nop`: one
+  `return` too many inside the arms; let every arm fall to the single final
+  return (func_09A91B10_lobby_task, func_09A8BAE0_game_task, 97.3 to 100 %).
+  Short record copied as lbu/sb, lhu/sh, then three lh and three sh: one
+  assignment per field and a nested `struct { s16 a, b, c; }`; a whole struct
+  assignment gives a loop in C (func_09AA2558_lobby_task). Swapped compare
+  registers on loads: put the limit on the left, `return price <= money;`
+  (func_09A94A28_lobby_task, 69.6 to 100 %). `lw a0` of a global before the byte
+  arguments: the parameter and the local passed elsewhere are both `s8`
+  (func_09A902E8_lobby_task). Compare constant in a2 just before a call: it is
+  also the third argument of that call (func_09AA7630_lobby_task). Address of a
+  far field rebuilt at each access: a real structure member, not a cast
+  (func_09AA4728_lobby_task). `G + K` hoisted as an `addiu` in a loop:
+  `#pragma opt_strength_reduction off` (func_09ABBC90_game_task). Rotation
+  angle converted twice: mask in the inline, `(f32)(a & 0xFFFF)`
+  (func_09A81FC0_game_task, 94.0 to 100 %).
 - lobby_task (2026-12-20, 179 functions of 0x09A79778-0x09A8FDC0). Two
   `andi`/compare forms folded by ours: one function-wide `u8 ret` assigned in
   every arm (func_09A7BFA8_lobby_task), or tests that all fall to one shared

@@ -1,0 +1,25 @@
+/* unit_09A93418: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A93418_lobby_task.
+ */
+
+/* Keeps the chosen line and pays the fee of 300. */
+
+typedef signed char s8;
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+typedef unsigned int u32;
+typedef float f32;
+
+extern char *D_089CC438;
+extern char *D_09B22D70_lobby_task;
+
+extern void func_0884FBA4(char *, s32);
+extern void func_09A7BA50_lobby_task(char *, s32);
+
+void func_09A93418_lobby_task(char *arg0) {
+    *(s8 *)(arg0 + 3) = *(s8 *)(arg0 + 2);
+    func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 8);
+    func_0884FBA4(D_089CC438, -300);
+}

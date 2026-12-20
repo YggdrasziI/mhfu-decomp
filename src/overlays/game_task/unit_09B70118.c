@@ -1,0 +1,69 @@
+/* unit_09B70118: module game_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09B70118_game_task.
+ */
+typedef int s32;
+typedef unsigned int u32;
+typedef short s16;
+typedef unsigned short u16;
+typedef signed char s8;
+typedef unsigned char u8;
+typedef float f32;
+
+extern char *D_089CC438;
+extern s32 func_088D6A1C(char *, s32);
+extern s32 func_088D6A54(char *, s32);
+extern s32 func_088DAE98(char *, s32);
+
+static inline u8 is_local(char *owner) {
+    return *(u16 *)(owner + 0x1E6) == *(u8 *)(D_089CC438 + 0x28);
+}
+
+void func_09B70118_game_task(char *o) {
+    char *owner = *(char **)(o + 0x10);
+    char *sub = o + 0xF0;
+
+    *(u16 *)(o + 0x126) = 0;
+    if ((u8)func_088D6A1C(owner, 0x37) == 1 || (u8)func_088D6A1C(owner, 0xD2) == 1) {
+        *(u16 *)(sub + 0x36) |= 1;
+    }
+    if ((u8)func_088D6A1C(owner, 0x38) == 1 || (u8)func_088D6A1C(owner, 0xD2) == 1) {
+        *(u16 *)(sub + 0x36) |= 2;
+    }
+    if ((u8)func_088D6A1C(owner, 0x39) == 1 || (u8)func_088D6A1C(owner, 0xD2) == 1) {
+        *(u16 *)(sub + 0x36) |= 4;
+    }
+    if ((u8)func_088D6A1C(owner, 0x43) == 1) {
+        *(u16 *)(sub + 0x36) |= 8;
+    }
+    if ((u8)func_088D6A1C(owner, 0xAC) == 1) {
+        *(u16 *)(sub + 0x36) |= 0x10;
+    } else if ((u8)func_088D6A1C(owner, 0xAB) == 1) {
+        if ((u8)func_088D6A54(owner, 0x24) == 0) {
+            *(u16 *)(sub + 0x36) |= 0x20;
+        }
+    } else if ((u8)func_088D6A54(owner, 0x24) == 1) {
+        *(u16 *)(sub + 0x36) |= 0x10;
+    }
+    if (func_088D6A54(owner, 0x12) != 0) {
+        *(u16 *)(sub + 0x36) |= 0x40;
+    }
+    if (func_088D6A54(owner, 9) != 0) {
+        *(u16 *)(sub + 0x36) |= 0x80;
+    }
+    if ((u8)func_088D6A1C(owner, 0x44) == 1) {
+        *(u16 *)(sub + 0x36) |= 0x100;
+    }
+    if ((u8)func_088DAE98(owner, 0x2000) == 1) {
+        if (is_local(owner) == 1) {
+            if (*(u8 *)(owner + 0x606) == 1) {
+                *(u16 *)(sub + 0x36) |= 0x200;
+            } else {
+                *(u16 *)(sub + 0x36) |= 0x400;
+            }
+        } else if ((s32)((*(s32 *)(owner + 0x614) & 0x80000) != 0) == 0) {
+            *(u16 *)(sub + 0x36) |= 0x200;
+        } else {
+            *(u16 *)(sub + 0x36) |= 0x400;
+        }
+    }
+}

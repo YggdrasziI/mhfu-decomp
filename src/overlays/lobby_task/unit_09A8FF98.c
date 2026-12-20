@@ -1,0 +1,37 @@
+/* unit_09A8FF98: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A8FF98_lobby_task.
+ */
+
+typedef signed char s8;
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+typedef unsigned int u32;
+
+extern char *D_09A0B544;
+extern s32 D_09A0B540;
+extern char *D_08A62C7C;
+extern char *D_09CFBC28;
+extern char *D_09B22D70_lobby_task;
+
+extern void *memset(void *, int, unsigned int);
+extern void func_08898748(s32, s32);
+extern void func_08870D30(char *);
+extern void func_09C2B998(char *);
+
+/* Leaves the quest download screen: frees its buffers and resets the menu. */
+void func_09A8FF98_lobby_task(char *self) {
+    if (*(char **)(self + 0xC) != 0) {
+        func_08898748(D_09A0B540, 0x19);
+        func_08870D30(D_08A62C7C);
+        *(char **)(self + 0xC) = 0;
+        *(char **)(self + 0x10) = 0;
+    }
+    func_09C2B998(D_09CFBC28);
+    memset(D_09A0B544 + 0x12C8, 0, 8);
+    *(u8 *)(D_09B22D70_lobby_task + 0x8) = 0;
+    *(s16 *)(D_09B22D70_lobby_task + 0x1A) = 0x14;
+    *(s32 *)D_09B22D70_lobby_task = 0;
+    *(s8 *)self = 0;
+}

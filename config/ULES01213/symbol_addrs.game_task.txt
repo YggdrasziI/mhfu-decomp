@@ -10,3 +10,32 @@ func_09B0DE58_game_task = 0x09B0DE58; // type:func size:0x1B0
 // The same shape at func_09B60268_game_task, followed by func_09B60288_game_task.
 func_09B60268_game_task = 0x09B60268; // type:func size:0x20
 func_09B60288_game_task = 0x09B60288; // type:func size:0x52C
+// thunks with one label: vtable tail calls (jr $t9, 0x10 each) and func_09B672F8
+func_09B672C8_game_task = 0x09B672C8; // type:func size:0x10
+func_09B672D8_game_task = 0x09B672D8; // type:func size:0x10
+func_09B672E8_game_task = 0x09B672E8; // type:func size:0x10
+func_09B672F8_game_task = 0x09B672F8; // type:func size:0x28
+// a tail call and an empty function
+func_09B67320_game_task = 0x09B67320; // type:func size:0x10
+func_09B67330_game_task = 0x09B67330; // type:func size:0x8
+// thunks with one label: vtable tail calls (jr $t9, 0x10 each) and a `j func_09B672F8` (0x8)
+func_09B69988_game_task = 0x09B69988; // type:func size:0x10
+func_09B69998_game_task = 0x09B69998; // type:func size:0x10
+func_09B699A8_game_task = 0x09B699A8; // type:func size:0x10
+func_09B699B8_game_task = 0x09B699B8; // type:func size:0x10
+func_09B699C8_game_task = 0x09B699C8; // type:func size:0x8
+func_09B69FE8_game_task = 0x09B69FE8; // type:func size:0x10
+func_09B69FF8_game_task = 0x09B69FF8; // type:func size:0x10
+func_09B6A008_game_task = 0x09B6A008; // type:func size:0x10
+func_09B6A018_game_task = 0x09B6A018; // type:func size:0x10
+func_09B6A028_game_task = 0x09B6A028; // type:func size:0x8
+func_09B73248_game_task = 0x09B73248; // type:func size:0x10
+func_09B73258_game_task = 0x09B73258; // type:func size:0x10
+func_09B73268_game_task = 0x09B73268; // type:func size:0x10
+func_09B73278_game_task = 0x09B73278; // type:func size:0x10
+func_09B73288_game_task = 0x09B73288; // type:func size:0x8
+// thunks with one label: vtable tail calls (jr $t9, 0x10 each) and an empty function
+func_09B7EA18_game_task = 0x09B7EA18; // type:func size:0x10
+func_09B7EA28_game_task = 0x09B7EA28; // type:func size:0x10
+func_09B7EA38_game_task = 0x09B7EA38; // type:func size:0x10
+func_09B7EA48_game_task = 0x09B7EA48; // type:func size:0x8
