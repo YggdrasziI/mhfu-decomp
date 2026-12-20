@@ -894,8 +894,6 @@ segments:
       - [0x69878, c, overlays/game_task/unit_09AC8A78]
       - [0x698F0, c, overlays/game_task/unit_09AC8AF0]
       - [0x69AF8, c, overlays/game_task/unit_09AC8CF8]
-      - [0x69BC8, c, overlays/game_task/unit_09AC8DC8]
-      - [0x69BE0, asm, text_09AC8DE0]
       - [0x69CE0, cpp, overlays/game_task/unit_09AC8EE0]
       - [0x69E20, c, overlays/game_task/unit_09AC9020]
       - [0x69EC0, c, overlays/game_task/unit_09AC90C0]

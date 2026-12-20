@@ -13,3 +13,6 @@ func_09A61B78_game_task__1CFv = func_09A61B78_game_task;
 func_09AC49D8_game_task__1CFv = func_09AC49D8_game_task;
 func_09B82FA0_game_task__1CFv = func_09B82FA0_game_task;
 func_09B6AAF0_game_task__3ObjFv = func_09B6AAF0_game_task;
+/* func_09AC8DC8_game_task is static in unit_09AC8CF8.c; func_09AD10A0_game_task,
+ * still in assembly, calls it at its address. */
+func_09AC8DC8_game_task = 0x09AC8DC8;
