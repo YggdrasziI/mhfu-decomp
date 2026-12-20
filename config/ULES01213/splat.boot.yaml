@@ -2633,13 +2633,13 @@ segments:
       - { start: 0x10EE48, type: .rodata, name: unit_08811E18, linker_section_order: .data }  # jump tables of the units, in address order
       - { start: 0x10EE74, type: .rodata, name: unit_08813E20, linker_section_order: .data }
       - { start: 0x10EEDC, type: .rodata, name: unit_08813E90, linker_section_order: .data }
-      - [0x10EF1C, data, data_08910968]
+      - [0x10EF1C, .data, unit_08910968]
       - { start: 0x12EF1C, type: .rodata, name: unit_088172D8, linker_section_order: .data }
       - { start: 0x12EF38, type: .rodata, name: unit_0881DB5C, linker_section_order: .data }
       - { start: 0x12EF70, type: .rodata, name: unit_0881ED64, linker_section_order: .data }
-      - [0x12EF88, data, data_089309D4]
+      - [0x12EF88, .data, unit_089309D4]
       - { start: 0x12EFD0, type: .rodata, name: unit_08820B74, linker_section_order: .data }
-      - [0x12EFE8, data, data_08930A34]
+      - [0x12EFE8, .data, unit_08930A34]
       - { start: 0x12EFF4, type: .rodata, name: unit_08823E18, linker_section_order: .data }
       - { start: 0x12F010, type: .rodata, name: unit_08824B14, linker_section_order: .data }
       - { start: 0x12F048, type: .rodata, name: unit_08827BF4, linker_section_order: .data }
@@ -2651,7 +2651,7 @@ segments:
       - [0x12F130, data, data_08930B7C]
       - { start: 0x12F130, type: .rodata, name: unit_0883185C, linker_section_order: .data }
       - { start: 0x12F160, type: .rodata, name: unit_08832548, linker_section_order: .data }
-      - [0x12F190, data, data_08930BDC]
+      - [0x12F190, .data, unit_08930BDC]
       - { start: 0x12F4F4, type: .rodata, name: unit_08834730, linker_section_order: .data }
       - { start: 0x12F528, type: .rodata, name: unit_08834D3C, linker_section_order: .data }
       - { start: 0x12F55C, type: .rodata, name: unit_08835098, linker_section_order: .data }
@@ -2667,7 +2667,7 @@ segments:
       - { start: 0x12F754, type: .rodata, name: unit_08849120, linker_section_order: .data }
       - { start: 0x12F7B0, type: .rodata, name: unit_088495AC, linker_section_order: .data }
       - { start: 0x12F7D4, type: .rodata, name: unit_08849D7C, linker_section_order: .data }
-      - [0x12F7EC, data, data_08931238]
+      - [0x12F7EC, .data, unit_08931238]
       - { start: 0x12F8F4, type: .rodata, name: unit_0884DBB8, linker_section_order: .data }
       - { start: 0x12F928, type: .rodata, name: unit_0884FA5C, linker_section_order: .data }
       - { start: 0x12F940, type: .rodata, name: unit_08850868, linker_section_order: .data }
@@ -2680,7 +2680,7 @@ segments:
       - { start: 0x12FA5C, type: .rodata, name: unit_0885C968, linker_section_order: .data }
       - { start: 0x12FA78, type: .rodata, name: unit_0885CA50, linker_section_order: .data }
       - { start: 0x12FA94, type: .rodata, name: unit_0885CB98, linker_section_order: .data }
-      - [0x12FAB0, data, data_089314FC]
+      - [0x12FAB0, .data, unit_089314FC]
       - { start: 0x12FAC8, type: .rodata, name: unit_0885CF9C, linker_section_order: .data }
       - { start: 0x12FAE4, type: .rodata, name: unit_0885D300, linker_section_order: .data }
       - { start: 0x12FB1C, type: .rodata, name: unit_0885DC30, linker_section_order: .data }
@@ -2688,7 +2688,7 @@ segments:
       - { start: 0x12FB54, type: .rodata, name: unit_0885DD9C, linker_section_order: .data }
       - { start: 0x12FB70, type: .rodata, name: unit_08861E9C, linker_section_order: .data }
       - { start: 0x12FB90, type: .rodata, name: unit_088689FC, linker_section_order: .data }
-      - [0x12FBDC, data, data_08931628]
+      - [0x12FBDC, .data, unit_08931628]
       - { start: 0x12FC10, type: .rodata, name: unit_08869424, linker_section_order: .data }
       - { start: 0x12FC90, type: .rodata, name: unit_088702F0, linker_section_order: .data }
       - { start: 0x12FCE8, type: .rodata, name: unit_08874C58, linker_section_order: .data }
@@ -2711,17 +2711,17 @@ segments:
       - { start: 0x130020, type: .rodata, name: unit_0888EAF8, linker_section_order: .data }
       - { start: 0x130038, type: .rodata, name: unit_088902A8, linker_section_order: .data }
       - { start: 0x130054, type: .rodata, name: unit_088903BC, linker_section_order: .data }
-      - [0x130070, data, data_08931ABC]
+      - [0x130070, .data, unit_08931ABC]
       - { start: 0x130360, type: .rodata, name: unit_08894988, linker_section_order: .data }
       - { start: 0x130378, type: .rodata, name: unit_08895644, linker_section_order: .data }
       - { start: 0x1303B4, type: .rodata, name: unit_088966C0, linker_section_order: .data }
-      - [0x130400, data, data_08931E4C]
+      - [0x130400, .data, unit_08931E4C]
       - { start: 0x130404, type: .rodata, name: unit_0889B1A4, linker_section_order: .data }
       - { start: 0x130450, type: .rodata, name: unit_0889D8A8, linker_section_order: .data }
       - { start: 0x13049C, type: .rodata, name: unit_0889F9C4, linker_section_order: .data }
       - { start: 0x1304D4, type: .rodata, name: unit_088A20E4, linker_section_order: .data }
       - { start: 0x1304EC, type: .rodata, name: unit_088A2244, linker_section_order: .data }
-      - [0x130504, data, data_08931F50]
+      - [0x130504, .data, unit_08931F50]
       - { start: 0x13051C, type: .rodata, name: unit_088A6100, linker_section_order: .data }
       - { start: 0x130550, type: .rodata, name: unit_088A748C, linker_section_order: .data }
       - { start: 0x130574, type: .rodata, name: unit_088A91F4, linker_section_order: .data }
@@ -2756,107 +2756,107 @@ segments:
       - { start: 0x130A10, type: .rodata, name: unit_088DA324, linker_section_order: .data }
       - { start: 0x130A50, type: .rodata, name: unit_088DBBBC, linker_section_order: .data }
       - { start: 0x130A70, type: .rodata, name: jpeg-6b/jdapimin, linker_section_order: .data }
-      - [0x130A9C, data, data_089324E8]
+      - [0x130A9C, .data, unit_089324E8]
       - { start: 0x130B5C, type: .rodata, name: jpeg-6b/jdhuff, linker_section_order: .data }
       - { start: 0x130BDC, type: .rodata, name: jpeg-6b/jdphuff, linker_section_order: .data }
       - { start: 0x130C5C, type: .rodata, name: jpeg-6b/jmemmgr, linker_section_order: .data }
       - { start: 0x130C6C, type: .rodata, name: jpeg-6b/jquant1, linker_section_order: .data }
       - { start: 0x130D78, type: .rodata, name: jpeg-6b/jutils, linker_section_order: .data }
-      - [0x130EB8, data, data_08932904]
+      - [0x130EB8, .data, unit_08932904]
       - { start: 0x130EC0, type: .rodata, name: unit_088F012C, linker_section_order: .data }
       - { start: 0x130EE0, type: .rodata, name: unit_088F2224, linker_section_order: .data }
       - { start: 0x130F20, type: .rodata, name: unit_088F383C, linker_section_order: .data }
       - { start: 0x130F44, type: .rodata, name: unit_088F6450, linker_section_order: .data }
       - { start: 0x130F68, type: .rodata, name: unit_088F7620, linker_section_order: .data }
-      - [0x131004, data, data_08932A50]
+      - [0x131004, .data, unit_08932A50]
       - { start: 0x131750, type: .rodata, name: unit_0890C6C8, linker_section_order: .data }
       - { start: 0x131790, type: .rodata, name: unit_0890CBC0, linker_section_order: .data }
       - { start: 0x1317D0, type: .rodata, name: unit_0890CD14, linker_section_order: .data }
       - { start: 0x131810, type: .rodata, name: unit_0890D4C4, linker_section_order: .data }
-      - [0x131850, data, data_0893329C]
+      - [0x131850, .data, unit_0893329C]
       - [0x136AA8, .data, unit_088172D8]
-      - [0x136AF4, data, data_08938540]
+      - [0x136AF4, .data, unit_08938540]
       - [0x136BC8, .data, unit_08823CBC]
-      - [0x136BD4, data, data_08938620]
+      - [0x136BD4, .data, unit_08938620]
       - [0x136C04, .data, unit_08824B14]
-      - [0x136C08, data, data_08938654]
+      - [0x136C08, .data, unit_08938654]
       - [0x1397E8, .data, unit_088378A8]
-      - [0x1397FC, data, data_0893B248]
+      - [0x1397FC, .data, unit_0893B248]
       - [0x139824, .data, unit_08837D54]
-      - [0x13982C, data, data_0893B278]
+      - [0x13982C, .data, unit_0893B278]
       - [0x13984C, .data, unit_088380B4]
-      - [0x139854, data, data_0893B2A0]
+      - [0x139854, .data, unit_0893B2A0]
       - [0x1399B4, .data, unit_0883D290]
       - [0x1399C8, .data, unit_0883D6D0]
-      - [0x1399E0, data, data_0893B42C]
+      - [0x1399E0, .data, unit_0893B42C]
       - [0x1399E4, .data, unit_0883DF88]
-      - [0x139A00, data, data_0893B44C]
+      - [0x139A00, .data, unit_0893B44C]
       - [0x139A28, .data, unit_0883E400]
-      - [0x139A34, data, data_0893B480]
+      - [0x139A34, .data, unit_0893B480]
       - [0x139A3C, .data, unit_0883E4B8]
-      - [0x139A50, data, data_0893B49C]
+      - [0x139A50, .data, unit_0893B49C]
       - [0x139B88, .data, unit_088429EC]
-      - [0x139BA0, data, data_0893B5EC]
+      - [0x139BA0, .data, unit_0893B5EC]
       - [0x139C84, .data, unit_08845EA8]
-      - [0x139C98, data, data_0893B6E4]
+      - [0x139C98, .data, unit_0893B6E4]
       - [0x139D14, .data, unit_08849D7C]
-      - [0x139D34, data, data_0893B780]
+      - [0x139D34, .data, unit_0893B780]
       - [0x19B174, .data, unit_08855160]
-      - [0x19B1B0, data, data_0899CBFC]
+      - [0x19B1B0, .data, unit_0899CBFC]
       - [0x19B2B0, .data, unit_08858F1C]
-      - [0x19B2D8, data, data_0899CD24]
+      - [0x19B2D8, .data, unit_0899CD24]
       - [0x1A4134, .data, unit_0885E664]
-      - [0x1A4144, data, data_089A5B90]
+      - [0x1A4144, .data, unit_089A5B90]
       - [0x1A683C, .data, unit_0886F7FC]
       - [0x1A6882, pad, pad_089A82CE]     # 2 bytes of padding after the s16[35] table
       - [0x1A6884, .data, unit_088714F8]
-      - [0x1A6AF0, data, data_089A853C]
+      - [0x1A6AF0, .data, unit_089A853C]
       - [0x1A6D9C, .data, unit_08876AA8]
       - [0x1A6DBA, pad, pad_089A8806]     # 2 bytes of padding after the second s16[7] table
-      - [0x1A6DBC, data, data_089A8808]
+      - [0x1A6DBC, .data, unit_089A8808]
       - [0x1A6E04, .data, unit_088775F0]
-      - [0x1A6E24, data, data_089A8870]
+      - [0x1A6E24, .data, unit_089A8870]
       - [0x1A6E54, .data, unit_08877EF0]
       - [0x1A6E62, pad, pad_089A88AE]
       - [0x1A6E64, .data, unit_08879198]
-      - [0x1A6E7C, data, data_089A88C8]
+      - [0x1A6E7C, .data, unit_089A88C8]
       - [0x1A6EB0, .data, unit_0887A34C]
-      - [0x1A6ED0, data, data_089A891C]
+      - [0x1A6ED0, .data, unit_089A891C]
       - [0x1A6ED4, .data, unit_0887AFB8]
       - [0x1A6EFA, pad, pad_089A8946]     # 2 bytes of padding after the s16[7] table
-      - [0x1A6EFC, data, data_089A8948]
+      - [0x1A6EFC, .data, unit_089A8948]
       - [0x1A6F00, .data, unit_0887BB48]
       - [0x1A6F1C, .data, unit_0887CBAC]
       - [0x1A6F3E, pad, pad_089A898A]     # 2 bytes of padding after the 0x22-byte array
-      - [0x1A6F40, data, data_089A898C]
+      - [0x1A6F40, .data, unit_089A898C]
       - [0x1A6F98, .data, unit_0887D884]
-      - [0x1A6FA8, data, data_089A89F4]
+      - [0x1A6FA8, .data, unit_089A89F4]
       - [0x1A6FB4, .data, unit_0887E030]
-      - [0x1A6FC4, data, data_089A8A10]
+      - [0x1A6FC4, .data, unit_089A8A10]
       - [0x1AB7D4, .data, unit_0888EAF8]
-      - [0x1AB7E4, data, data_089AD230]
+      - [0x1AB7E4, .data, unit_089AD230]
       - [0x1B0FD8, .data, unit_088AFC34]
       - [0x1B0FDE, pad, pad_089B2A2A]     # 2 bytes of padding after the 6-byte array
       - [0x1B0FE0, .data, unit_088B012C]
       - [0x1B0FE6, pad, pad_089B2A32]     # 2 bytes of padding after the 6-byte array
       - [0x1B0FE8, .data, unit_088B01BC]
-      - [0x1B0FF0, data, data_089B2A3C]
+      - [0x1B0FF0, .data, unit_089B2A3C]
       - [0x1B33DC, .data, unit_088C05FC]
-      - [0x1B33F0, data, data_089B4E3C]
+      - [0x1B33F0, .data, unit_089B4E3C]
       - [0x1B69F8, .data, unit_088F4A7C]
       - [0x1B6A4E, pad, pad_089B849A]     # 2 bytes of padding after the s16[7][5] table
-      - [0x1B6A50, data, data_089B849C]
+      - [0x1B6A50, .data, unit_089B849C]
       - [0x1B6AB0, .data, unit_088F56B8]
       - [0x1B6ADE, pad, pad_089B852A]     # 2 bytes of padding after the s16[7] table
-      - [0x1B6AE0, data, data_089B852C]
+      - [0x1B6AE0, .data, unit_089B852C]
       - [0x1B6B94, .data, unit_088F7620]
       - [0x1B6BB2, pad, pad_089B85FE]     # 2 bytes of padding after the second s16[7] table
       - [0x1B6BB4, .data, unit_088F9058]
       - [0x1B6C1A, pad, pad_089B8666]     # 2 bytes of padding after the s16[7] table
-      - [0x1B6C1C, data, data_089B8668]
+      - [0x1B6C1C, .data, unit_089B8668]
       - [0x1B6C58, .data, unit_088F9EF4]
       - [0x1B6C76, pad, pad_089B86C2]     # 2 bytes of padding after the second s16[7] table
-      - [0x1B6C78, data, data_089B86C4]
+      - [0x1B6C78, .data, unit_089B86C4]
       - { start: 0x1CA044, type: bss, vram: 0x089CBA90, name: bss }
 
   - [0x1CA044, bin, elf_tail]

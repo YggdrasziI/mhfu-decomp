@@ -1,0 +1,38 @@
+/* unit_0899CBFC: module boot (ULES01213), data 0x0899CBFC-0x0899CCFC
+ * Bounds (hypothesis): the initialised data of the module from this address,
+ * one global per label, raw words until their types are known.
+ */
+#pragma explicit_zero_data on /* all-zero globals stay in .data */
+typedef unsigned int u32;
+typedef unsigned char u8;
+
+u32 D_0899CBFC[1] = {
+    0x00000002,
+};
+
+u32 D_0899CC00[1] = {
+    0x00000003,
+};
+
+u32 D_0899CC04[1] = {
+    0x00000005,
+};
+
+u32 D_0899CC08[61] = {
+    0xFFFFFFFF, 0xFFFFFFFF, 0x00000039, 0xFFFFFFFF,
+    0x0000003A, 0x0000000B, 0x0000000C, 0x0000000D,
+    0x0000000E, 0x0000000F, 0x00000000, 0x00000010,
+    0x00000011, 0x00000001, 0x00000012, 0x00000002,
+    0x00000013, 0x00000003, 0x00000014, 0x00000015,
+    0x00000016, 0x00000017, 0x00000018, 0x00000019,
+    0x0000001A, 0x00000004, 0x0000001B, 0x0000001C,
+    0x00000005, 0x0000001D, 0x0000001E, 0x00000006,
+    0x0000001F, 0x00000007, 0x00000008, 0x00000020,
+    0x00000021, 0x00000022, 0x00000023, 0x00000024,
+    0x00000034, 0x00000035, 0x00000036, 0x00000025,
+    0x00000026, 0x00000027, 0x00000028, 0x00000009,
+    0x00000037, 0x00000038, 0x00000029, 0x0000002A,
+    0x0000002B, 0x00000031, 0x00000030, 0x0000002D,
+    0x0000002C, 0x0000002E, 0x0000002F, 0x00000032,
+    0x00000033,
+};
