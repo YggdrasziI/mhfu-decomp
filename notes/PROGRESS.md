@@ -295,3 +295,4 @@ splat yaml at that commit.
 | 2026-12-20 | `913c49b` | 955436 / 1089072 bytes (87.73 %) | 3212 / 3581 | 2771 | em75 all in C but two functions, edit_task complete, arcade_task and install_task but one function each; overlays apart 3391464 / 4695852 bytes (72.22 %); whole game 75.14 % |
 | 2026-12-20 | `bc50306` | 955436 / 1089072 bytes (87.73 %) | 3212 / 3581 | 2771 | lobby_task in C up to 0x09A79778 but one function; overlays apart 3485032 / 4695852 bytes (74.22 %); whole game 76.76 % |
 | 2026-12-20 | `d763e82` | 955436 / 1089072 bytes (87.73 %) | 3212 / 3581 | 2771 | lobby_task in C up to 0x09A8FDC0 but two functions; overlays apart 3573616 / 4695852 bytes (76.10 %); whole game 78.29 % |
+| 2026-12-20 | `3f8c591` | 955436 / 1089072 bytes (87.73 %) | 3212 / 3581 | 2771 | lobby_task in C up to 0x09AAB7B8 but two functions, download_task and game_task up to 0x09A6CD88 and 0x09B85000 with gaps; overlays apart 3822708 / 4695852 bytes (81.41 %); whole game 82.60 % |

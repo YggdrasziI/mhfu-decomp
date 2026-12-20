@@ -9,13 +9,13 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 </style>
 <rect class="bg" x="0" y="0" width="1000" height="962" rx="6"/>
 <text class="t b h" x="12" y="26">Monster Hunter Freedom Unite (ULES01213)</text>
-<text class="m" x="988" y="26" text-anchor="end">commit d763e82</text>
+<text class="m" x="988" y="26" text-anchor="end">commit 3f8c591</text>
 <text class="t b" x="12" y="60">Code</text>
 <rect class="todo" x="150" y="48" width="440" height="14" rx="3"/>
-<rect class="fuzzy" x="150" y="48" width="349.4" height="14" rx="2"/>
-<rect class="perfect" x="150" y="48" width="344.5" height="14" rx="2"/>
-<rect class="linked" x="150" y="48" width="344.4" height="14" rx="2"/>
-<text class="t" x="988" y="60" text-anchor="end"><tspan class="b">78.29 %</tspan> (4,529,052 / 5,784,924 bytes)</text>
+<rect class="fuzzy" x="150" y="48" width="368.4" height="14" rx="2"/>
+<rect class="perfect" x="150" y="48" width="363.4" height="14" rx="2"/>
+<rect class="linked" x="150" y="48" width="363.3" height="14" rx="2"/>
+<text class="t" x="988" y="60" text-anchor="end"><tspan class="b">82.60 %</tspan> (4,778,144 / 5,784,924 bytes)</text>
 <text class="t b" x="12" y="86">Data (BOOT.BIN)</text>
 <rect class="todo" x="150" y="74" width="440" height="14" rx="3"/>
 <rect class="fuzzy" x="150" y="74" width="3.8" height="14" rx="2"/>
@@ -76,8 +76,8 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <rect class="edge" x="333.3" y="412.0" width="160.7" height="28.0"/>
 <text class="t b s l" x="338.3" y="428.0">VFPU code (unidentified)</text>
 </g>
-<text class="t b" x="508.0" y="144">Task overlays (12): 56.87 % (1,387,584 / 2,440,124 bytes)</text>
-<g><title>game_task: 1,060,904 / 1,408,660 bytes perfect (75.31 %), fuzzy 76.18 %, linked 75.32 %</title>
+<text class="t b" x="508.0" y="144">Task overlays (12): 67.07 % (1,636,676 / 2,440,124 bytes)</text>
+<g><title>game_task: 1,166,496 / 1,408,660 bytes perfect (82.81 %), fuzzy 83.66 %, linked 82.82 %</title>
 <rect class="linked" x="507.0" y="153.0" width="292.2" height="10.3"/>
 <rect class="linked" x="507.0" y="163.3" width="292.2" height="10.3"/>
 <rect class="linked" x="507.0" y="173.6" width="292.2" height="10.3"/>
@@ -96,11 +96,11 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <rect class="linked" x="507.0" y="307.8" width="292.2" height="10.3"/>
 <rect class="linked" x="507.0" y="318.1" width="292.2" height="10.3"/>
 <rect class="linked" x="507.0" y="328.4" width="292.2" height="10.3"/>
-<rect class="linked" x="507.0" y="338.8" width="205.6" height="10.3"/>
-<rect class="fuzzy" x="712.6" y="338.8" width="64.9" height="10.3"/>
-<rect class="todo" x="777.6" y="338.8" width="21.6" height="10.3"/>
-<rect class="todo" x="507.0" y="349.1" width="292.2" height="10.3"/>
-<rect class="todo" x="507.0" y="359.4" width="292.2" height="10.3"/>
+<rect class="linked" x="507.0" y="338.8" width="292.2" height="10.3"/>
+<rect class="linked" x="507.0" y="349.1" width="292.2" height="10.3"/>
+<rect class="linked" x="507.0" y="359.4" width="184.0" height="10.3"/>
+<rect class="fuzzy" x="691.0" y="359.4" width="54.1" height="10.3"/>
+<rect class="todo" x="745.1" y="359.4" width="54.1" height="10.3"/>
 <rect class="todo" x="507.0" y="369.7" width="292.2" height="10.3"/>
 <rect class="todo" x="507.0" y="380.0" width="292.2" height="10.3"/>
 <rect class="todo" x="507.0" y="390.4" width="292.2" height="10.3"/>
@@ -109,17 +109,17 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <rect class="edge" x="506.0" y="152.0" width="294.2" height="260.0"/>
 <text class="t b s l" x="511.0" y="168.0">game_task</text>
 </g>
-<g><title>lobby_task: 199,224 / 665,664 bytes perfect (29.93 %), fuzzy 29.93 %, linked 29.93 %</title>
+<g><title>lobby_task: 311,536 / 665,664 bytes perfect (46.80 %), fuzzy 46.80 %, linked 46.80 %</title>
 <rect class="linked" x="801.2" y="153.0" width="185.8" height="10.6"/>
 <rect class="linked" x="801.2" y="163.6" width="185.8" height="10.6"/>
 <rect class="linked" x="801.2" y="174.2" width="185.8" height="10.6"/>
 <rect class="linked" x="801.2" y="184.7" width="185.8" height="10.6"/>
 <rect class="linked" x="801.2" y="195.3" width="185.8" height="10.6"/>
-<rect class="linked" x="801.2" y="205.9" width="61.9" height="10.6"/>
-<rect class="todo" x="863.1" y="205.9" width="123.9" height="10.6"/>
-<rect class="todo" x="801.2" y="216.5" width="185.8" height="10.6"/>
-<rect class="todo" x="801.2" y="227.1" width="185.8" height="10.6"/>
-<rect class="todo" x="801.2" y="237.7" width="185.8" height="10.6"/>
+<rect class="linked" x="801.2" y="205.9" width="185.8" height="10.6"/>
+<rect class="linked" x="801.2" y="216.5" width="185.8" height="10.6"/>
+<rect class="linked" x="801.2" y="227.1" width="185.8" height="10.6"/>
+<rect class="linked" x="801.2" y="237.7" width="72.3" height="10.6"/>
+<rect class="todo" x="873.5" y="237.7" width="113.5" height="10.6"/>
 <rect class="todo" x="801.2" y="248.2" width="185.8" height="10.6"/>
 <rect class="todo" x="801.2" y="258.8" width="185.8" height="10.6"/>
 <rect class="todo" x="801.2" y="269.4" width="185.8" height="10.6"/>
@@ -133,9 +133,9 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <rect class="edge" x="800.2" y="152.0" width="187.8" height="192.5"/>
 <text class="t b s l" x="805.2" y="168.0">lobby_task</text>
 </g>
-<g><title>download_task: 792 / 233,544 bytes perfect (0.34 %), fuzzy 0.34 %, linked 0.34 %</title>
-<rect class="linked" x="801.2" y="345.5" width="9.8" height="10.9"/>
-<rect class="todo" x="811.0" y="345.5" width="176.0" height="10.9"/>
+<g><title>download_task: 31,980 / 233,544 bytes perfect (13.69 %), fuzzy 13.69 %, linked 13.69 %</title>
+<rect class="linked" x="801.2" y="345.5" width="156.5" height="10.9"/>
+<rect class="todo" x="957.7" y="345.5" width="29.3" height="10.9"/>
 <rect class="todo" x="801.2" y="356.4" width="185.8" height="10.9"/>
 <rect class="todo" x="801.2" y="367.3" width="185.8" height="10.9"/>
 <rect class="todo" x="801.2" y="378.2" width="185.8" height="10.9"/>
