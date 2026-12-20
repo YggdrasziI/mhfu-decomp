@@ -9,19 +9,19 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 </style>
 <rect class="bg" x="0" y="0" width="1000" height="962" rx="6"/>
 <text class="t b h" x="12" y="26">Monster Hunter Freedom Unite (ULES01213)</text>
-<text class="m" x="988" y="26" text-anchor="end">commit 3f8c591</text>
+<text class="m" x="988" y="26" text-anchor="end">commit b44a4c8</text>
 <text class="t b" x="12" y="60">Code</text>
 <rect class="todo" x="150" y="48" width="440" height="14" rx="3"/>
-<rect class="fuzzy" x="150" y="48" width="368.4" height="14" rx="2"/>
-<rect class="perfect" x="150" y="48" width="363.4" height="14" rx="2"/>
-<rect class="linked" x="150" y="48" width="363.3" height="14" rx="2"/>
-<text class="t" x="988" y="60" text-anchor="end"><tspan class="b">82.60 %</tspan> (4,778,144 / 5,784,924 bytes)</text>
+<rect class="fuzzy" x="150" y="48" width="369.1" height="14" rx="2"/>
+<rect class="perfect" x="150" y="48" width="364.2" height="14" rx="2"/>
+<rect class="linked" x="150" y="48" width="364.1" height="14" rx="2"/>
+<text class="t" x="988" y="60" text-anchor="end"><tspan class="b">82.77 %</tspan> (4,800,744 / 5,799,884 bytes)</text>
 <text class="t b" x="12" y="86">Data (BOOT.BIN)</text>
 <rect class="todo" x="150" y="74" width="440" height="14" rx="3"/>
-<rect class="fuzzy" x="150" y="74" width="3.8" height="14" rx="2"/>
-<rect class="perfect" x="150" y="74" width="3.8" height="14" rx="2"/>
-<rect class="linked" x="150" y="74" width="3.8" height="14" rx="2"/>
-<text class="t" x="988" y="86" text-anchor="end"><tspan class="b">0.86 %</tspan> (6,620 / 773,376 bytes)</text>
+<rect class="fuzzy" x="150" y="74" width="4.0" height="14" rx="2"/>
+<rect class="perfect" x="150" y="74" width="4.0" height="14" rx="2"/>
+<rect class="linked" x="150" y="74" width="4.2" height="14" rx="2"/>
+<text class="t" x="988" y="86" text-anchor="end"><tspan class="b">0.92 %</tspan> (7,116 / 774,088 bytes)</text>
 <rect class="linked" x="12" y="102" width="12" height="12" rx="2"/>
 <text class="m" x="30" y="112">linked from source</text>
 <rect class="perfect" x="162" y="102" width="12" height="12" rx="2"/>
@@ -31,7 +31,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <rect class="todo" x="387" y="102" width="12" height="12" rx="2"/>
 <text class="m" x="405" y="112">not matched</text>
 <text class="m" x="988" y="112" text-anchor="end">one cell = 2,048 bytes; percentages and counts: perfect / total</text>
-<text class="t b" x="14.0" y="144">BOOT.BIN: 87.73 % (955,436 / 1,089,072 bytes)</text>
+<text class="t b" x="14.0" y="144">BOOT.BIN: 87.90 % (970,396 / 1,104,032 bytes)</text>
 <g><title>Game (Metrowerks): 947,448 / 991,232 bytes perfect (95.58 %), fuzzy 99.27 %, linked 95.44 %</title>
 <rect class="linked" x="13.0" y="153.0" width="480.0" height="16.1"/>
 <rect class="linked" x="13.0" y="169.1" width="480.0" height="16.1"/>
@@ -65,18 +65,24 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <rect class="edge" x="12.0" y="412.0" width="160.7" height="28.0"/>
 <text class="t b s l" x="17.0" y="428.0">Libraries</text>
 </g>
-<g><title>Start-up: 0 / 980 bytes perfect (0.00 %), fuzzy 0.00 %, linked 0.00 %</title>
-<rect class="todo" x="173.7" y="413.0" width="158.7" height="26.0"/>
+<g><title>Other: 14,960 / 14,960 bytes perfect (100.00 %), fuzzy 100.00 %, linked 100.00 %</title>
+<rect class="linked" x="173.7" y="413.0" width="158.7" height="26.0"/>
+<path class="grid" d="M196.3 413.0v26.0M219.0 413.0v26.0M241.7 413.0v26.0M264.3 413.0v26.0M287.0 413.0v26.0M309.7 413.0v26.0"/>
 <rect class="edge" x="172.7" y="412.0" width="160.7" height="28.0"/>
-<text class="t b s l" x="177.7" y="428.0">Start-up</text>
+<text class="t b s l" x="177.7" y="428.0">Other</text>
+</g>
+<g><title>Start-up: 0 / 980 bytes perfect (0.00 %), fuzzy 0.00 %, linked 0.00 %</title>
+<rect class="todo" x="334.3" y="413.0" width="158.7" height="26.0"/>
+<rect class="edge" x="333.3" y="412.0" width="160.7" height="28.0"/>
+<text class="t b s l" x="338.3" y="428.0">Start-up</text>
 </g>
 <g><title>VFPU code (unidentified): 0 / 11,432 bytes perfect (0.00 %), fuzzy 0.00 %, linked 0.00 %</title>
-<rect class="todo" x="334.3" y="413.0" width="158.7" height="26.0"/>
-<path class="grid" d="M360.8 413.0v26.0M387.2 413.0v26.0M413.7 413.0v26.0M440.1 413.0v26.0M466.6 413.0v26.0"/>
-<rect class="edge" x="333.3" y="412.0" width="160.7" height="28.0"/>
-<text class="t b s l" x="338.3" y="428.0">VFPU code (unidentified)</text>
+<rect class="todo" x="13.0" y="441.0" width="158.7" height="26.0"/>
+<path class="grid" d="M39.4 441.0v26.0M65.9 441.0v26.0M92.3 441.0v26.0M118.8 441.0v26.0M145.2 441.0v26.0"/>
+<rect class="edge" x="12.0" y="440.0" width="160.7" height="28.0"/>
+<text class="t b s l" x="17.0" y="456.0">VFPU code (unidentified)</text>
 </g>
-<text class="t b" x="508.0" y="144">Task overlays (12): 67.07 % (1,636,676 / 2,440,124 bytes)</text>
+<text class="t b" x="508.0" y="144">Task overlays (12): 67.39 % (1,644,316 / 2,440,124 bytes)</text>
 <g><title>game_task: 1,166,496 / 1,408,660 bytes perfect (82.81 %), fuzzy 83.66 %, linked 82.82 %</title>
 <rect class="linked" x="507.0" y="153.0" width="292.2" height="10.3"/>
 <rect class="linked" x="507.0" y="163.3" width="292.2" height="10.3"/>
@@ -133,9 +139,8 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <rect class="edge" x="800.2" y="152.0" width="187.8" height="192.5"/>
 <text class="t b s l" x="805.2" y="168.0">lobby_task</text>
 </g>
-<g><title>download_task: 31,980 / 233,544 bytes perfect (13.69 %), fuzzy 13.69 %, linked 13.69 %</title>
-<rect class="linked" x="801.2" y="345.5" width="156.5" height="10.9"/>
-<rect class="todo" x="957.7" y="345.5" width="29.3" height="10.9"/>
+<g><title>download_task: 39,620 / 233,544 bytes perfect (16.96 %), fuzzy 16.96 %, linked 16.96 %</title>
+<rect class="linked" x="801.2" y="345.5" width="185.8" height="10.9"/>
 <rect class="todo" x="801.2" y="356.4" width="185.8" height="10.9"/>
 <rect class="todo" x="801.2" y="367.3" width="185.8" height="10.9"/>
 <rect class="todo" x="801.2" y="378.2" width="185.8" height="10.9"/>
