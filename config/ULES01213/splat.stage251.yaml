@@ -85,7 +85,7 @@ segments:
       - [0x260, cpp, overlays/stage251/unit_09D63260]
       - [0x288, cpp, overlays/stage251/unit_09D63288]
       - [0x2b0, pad, pad_09D632B0]
-      - [0x300, data, data_09D63300]
+      - [0x300, .data, overlays/stage251/unit_09D63300]
       - { start: 0x980, type: bss, vram: 0x09D63980, name: bss_09D63980 }
 
   - [0x980]

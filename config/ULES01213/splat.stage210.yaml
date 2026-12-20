@@ -100,9 +100,9 @@ segments:
       - [0x1A18, c, overlays/stage210/unit_09D64A18]
       - [0x1A48, c, overlays/stage210/unit_09D64A48]
       - [0x1a50, pad, pad_09D64A50]
-      - [0x1a80, data, data_09D64A80]
+      - [0x1a80, .data, overlays/stage210/unit_09D64A80]
       - { start: 0x1E80, type: .rodata, name: overlays/stage210/unit_09D63B98, linker_section_order: .data }  # jump table
-      - [0x1E98, data, data_09D64E98]
+      - [0x1E98, .data, overlays/stage210/unit_09D64E98]
       - { start: 0x1f80, type: bss, vram: 0x09D64F80, name: bss_09D64F80 }
 
   - [0x1f80]

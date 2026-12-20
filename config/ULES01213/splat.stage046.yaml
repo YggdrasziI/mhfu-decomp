@@ -89,9 +89,9 @@ segments:
       - [0xB20, cpp, overlays/stage046/unit_09D63B20]
       - [0xB48, cpp, overlays/stage046/unit_09D63B48]
       - [0xb70, pad, pad_09D63B70]
-      - [0xb80, data, data_09D63B80]
+      - [0xb80, .data, overlays/stage046/unit_09D63B80]
       - { start: 0x1D00, type: .rodata, name: overlays/stage046/unit_09D63610, linker_section_order: .data }  # jump table
-      - [0x1D28, data, data_09D64D28]
+      - [0x1D28, .data, overlays/stage046/unit_09D64D28]
       - { start: 0x1e00, type: bss, vram: 0x09D64E00, name: bss_09D64E00 }
 
   - [0x1e00]
