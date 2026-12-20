@@ -5,7 +5,7 @@
  *
  * Angles in radians: func_088B7F5C brings an angle into [0, 2 pi];
  * func_088B7FCC remaps it piecewise (breaks at pi / 3, 2 pi / 3, 7 pi / 6
- * and 11 pi / 6, the last pieces through func_08905E9C(x, 2.0));
+ * and 11 pi / 6, the last pieces through x / 2.0);
  * func_088B8164 returns quadrant flags (0x80 past pi, 0x40 in the first
  * and last quarters) and func_088B81F8 a value from -0x40 to 0x3F.
  *
@@ -18,7 +18,6 @@
 typedef unsigned char u8;
 typedef int s32;
 
-extern double func_08905E9C(double, double);
 
 float func_088B7F5C(float a) {
     while (a < 0.0f) {
@@ -35,7 +34,7 @@ float func_088B7FCC(float a) {
 
     a = func_088B7F5C(a);
     if (a < 1.0471976f) {
-        b = 5.4977875f + func_08905E9C(a + 6.2831855f - 5.759587f, 2.0);
+        b = 5.4977875f + (double)(a + 6.2831855f - 5.759587f) / 2.0;
     } else if (a < 2.0943952f) {
         b = 3.0f * (a - 1.0471976f);
     } else if (a < 3.6651914f) {
@@ -43,7 +42,7 @@ float func_088B7FCC(float a) {
     } else if (a < 5.759587f) {
         b = 3.926991f + 3.0f * ((a - 3.6651914f) / 4.0f);
     } else {
-        b = 5.4977875f + func_08905E9C(a - 5.759587f, 2.0);
+        b = 5.4977875f + (double)(a - 5.759587f) / 2.0;
     }
     return func_088B7F5C(b);
 }

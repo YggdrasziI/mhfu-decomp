@@ -26,6 +26,15 @@ __extendsfdf2 = 0x08905294; // type:func size:0x48
 __adddf3 = 0x08905AA4; // type:func size:0x6C
 __muldf3 = 0x08905B10; // type:func size:0x38C
 __truncdfsf2 = 0x089066E0; // type:func size:0x64
+// The same for `d / d` and `(double) i` in func_09A82C70 and func_09A831E8 of
+// download_task
+__divdf3 = 0x08905E9C; // type:func
+__floatsidf = 0x089064F8; // type:func
+
+// 64-bit unsigned division and remainder: mwccpsp calls these names for `u64 / n` and
+// `u64 % n` where func_09A840F0 and func_09A84420 of download_task call these addresses
+__udivdi3 = 0x08904394; // type:func
+__umoddi3 = 0x089049A4; // type:func
 
 // Read by func_0884AF84 (first word of a 12-byte constant); splat left the reference raw
 D_0893B7A4 = 0x0893B7A4;

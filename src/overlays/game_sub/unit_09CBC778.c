@@ -48,7 +48,6 @@ typedef struct Obj {
 
 extern s32 *D_089CC000;
 
-extern double func_08905E9C(double, double);
 extern void func_08862354(Mtx *, char *);
 extern void func_0886171C(char *, s32, char *, s32);
 
@@ -138,7 +137,7 @@ void func_09CBC778_game_sub(Obj *o) {
     case 2:
         a = 0;
         if (o->b50 == 2) {
-            rot_z(&m, 6.2831855f * func_08905E9C(360.0 * (o->h52 / 4.0f), 360.0));
+            rot_z(&m, 6.2831855f * (360.0 * (o->h52 / 4.0f) / 360.0));
         }
         break;
     }
