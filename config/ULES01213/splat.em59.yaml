@@ -215,32 +215,32 @@ segments:
       - [0xC8E8, c, overlays/em59/unit_09D26A68]
       - [0xC948, c, overlays/em59/unit_09D26AC8]
       - [0xc950, pad, pad_09D26AD0]
-      - [0xc980, data, data_09D26B00]
+      - [0xc980, .data, overlays/em59/unit_09D26B00]
       - [0xCE80, .data, overlays/em59/unit_09D1A360]  # pointer to virtual member {0, 0x24, 0}, 8-aligned
       - [0xCE90, .data, overlays/em59/unit_09D1A5D0]  # pointers to virtual member {0, 0x28, 0}, 8-aligned
-      - [0xCEB0, data, data_09D27030]
+      - [0xCEB0, .data, overlays/em59/unit_09D27030]
       - { start: 0x10800, type: .rodata, name: overlays/em59/unit_09D1A800, linker_section_order: .data }  # jump table
       - { start: 0x10930, type: .rodata, name: overlays/em59/unit_09D1CC00, linker_section_order: .data }  # jump table
       - { start: 0x10950, type: .rodata, name: overlays/em59/unit_09D1CDF0, linker_section_order: .data }  # jump table
       - { start: 0x109C8, type: .rodata, name: overlays/em59/unit_09D1D1D0, linker_section_order: .data }  # jump table
-      - [0x109EC, data, data_09D2AB6C]
+      - [0x109EC, .data, overlays/em59/unit_09D2AB6C]
       - { start: 0x109F0, type: .rodata, name: overlays/em59/unit_09D1D2E8, linker_section_order: .data }  # jump table
       - { start: 0x10A10, type: .rodata, name: overlays/em59/unit_09D1DAB0, linker_section_order: .data }  # jump table
-      - [0x10A44, data, data_09D2ABC4]
+      - [0x10A44, .data, overlays/em59/unit_09D2ABC4]
       - { start: 0x10A48, type: .rodata, name: overlays/em59/unit_09D1FA88, linker_section_order: .data }  # jump table
       - { start: 0x10A60, type: .rodata, name: overlays/em59/unit_09D23308, linker_section_order: .data }  # jump table
-      - [0x10A7C, data, data_09D2ABFC]
+      - [0x10A7C, .data, overlays/em59/unit_09D2ABFC]
       - { start: 0x10A80, type: .rodata, name: overlays/em59/unit_09D236B8, linker_section_order: .data }  # jump table
-      - [0x10AA4, data, data_09D2AC24]
+      - [0x10AA4, .data, overlays/em59/unit_09D2AC24]
       - { start: 0x10AA8, type: .rodata, name: overlays/em59/unit_09D242E8, linker_section_order: .data }  # jump table
-      - [0x10ACC, data, data_09D2AC4C]
+      - [0x10ACC, .data, overlays/em59/unit_09D2AC4C]
       - { start: 0x10AD0, type: .rodata, name: overlays/em59/unit_09D243A0, linker_section_order: .data }  # jump table
       - { start: 0x10B48, type: .rodata, name: overlays/em59/unit_09D245B8, linker_section_order: .data }  # jump table
-      - [0x10B7C, data, data_09D2ACFC]
+      - [0x10B7C, .data, overlays/em59/unit_09D2ACFC]
       - { start: 0x10B80, type: .rodata, name: overlays/em59/unit_09D246C0, linker_section_order: .data }  # jump table
-      - [0x10BB8, data, data_09D2AD38]
+      - [0x10BB8, .data, overlays/em59/unit_09D2AD38]
       - { start: 0x10C28, type: .rodata, name: overlays/em59/unit_09D251F0, linker_section_order: .data }  # jump table
-      - [0x10C48, data, data_09D2ADC8]
+      - [0x10C48, .data, overlays/em59/unit_09D2ADC8]
       - { start: 0x10c80, type: bss, vram: 0x09D2AE00, name: bss_09D2AE00 }
 
   - [0x10c80]

@@ -153,25 +153,25 @@ segments:
       - [0x6758, cpp, overlays/em33/unit_09D208D8]
       - [0x68C0, cpp, overlays/em33/unit_09D20A40]
       - [0x6d08, pad, pad_09D20E88]
-      - [0x6d80, data, data_09D20F00]
+      - [0x6d80, .data, overlays/em33/unit_09D20F00]
       - [0xC360, .data, overlays/em33/unit_09D208D8]  # pointers to virtual members {0, 0x24, 0}, {0, 0x20, 0}, 8-aligned
       - [0xC380, .data, overlays/em33/unit_09D20A40]  # two pointers to virtual members {0, 0x24, 0}, 8-aligned
-      - [0xC3A0, data, data_09D26520]
+      - [0xC3A0, .data, overlays/em33/unit_09D26520]
       - { start: 0xC400, type: .rodata, name: overlays/em33/unit_09D1A288, linker_section_order: .data }  # jump table
       - { start: 0xC420, type: .rodata, name: overlays/em33/unit_09D1ADE8, linker_section_order: .data }  # jump table
-      - [0xC454, data, data_09D265D4]
+      - [0xC454, .data, overlays/em33/unit_09D265D4]
       - { start: 0xC458, type: .rodata, name: overlays/em33/unit_09D1B618, linker_section_order: .data }  # jump table
       - { start: 0xC470, type: .rodata, name: overlays/em33/unit_09D1BFE8, linker_section_order: .data }  # jump table
-      - [0xC4C4, data, data_09D26644]
+      - [0xC4C4, .data, overlays/em33/unit_09D26644]
       - { start: 0xC4C8, type: .rodata, name: overlays/em33/unit_09D1CCE0, linker_section_order: .data }  # jump table
-      - [0xC514, data, data_09D26694]
+      - [0xC514, .data, overlays/em33/unit_09D26694]
       - { start: 0xC518, type: .rodata, name: overlays/em33/unit_09D1D2B8, linker_section_order: .data }  # jump table
       - { start: 0xC530, type: .rodata, name: overlays/em33/unit_09D1D870, linker_section_order: .data }  # jump table
-      - [0xC564, data, data_09D266E4]
+      - [0xC564, .data, overlays/em33/unit_09D266E4]
       - { start: 0xC568, type: .rodata, name: overlays/em33/unit_09D1DF00, linker_section_order: .data }  # jump table
-      - [0xC5B4, data, data_09D26734]
+      - [0xC5B4, .data, overlays/em33/unit_09D26734]
       - { start: 0xC5B8, type: .rodata, name: overlays/em33/unit_09D1E278, linker_section_order: .data }  # jump table
-      - [0xC5D8, data, data_09D26758]
+      - [0xC5D8, .data, overlays/em33/unit_09D26758]
       - { start: 0xc600, type: bss, vram: 0x09D26780, name: bss_09D26780 }
 
   - [0xc600]

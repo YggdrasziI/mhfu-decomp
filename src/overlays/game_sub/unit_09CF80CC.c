@@ -1,0 +1,41 @@
+/* unit_09CF80CC: module game_sub (ULES01213), data 0x09CF80CC-0x09CF8138
+ * Bounds (hypothesis): the initialised data of the module from this address,
+ * one global per label, raw words until their types are known.
+ */
+#pragma explicit_zero_data on /* all-zero globals stay in .data */
+typedef unsigned int u32;
+typedef unsigned char u8;
+
+extern u32 D_09CF80E0_game_sub[4];
+extern u32 D_09CF80F0_game_sub[4];
+extern u32 D_09CF8100_game_sub[4];
+extern u32 D_09CF8110_game_sub[4];
+
+u32 D_09CF80CC_game_sub[1] = {
+    0x00000000,
+};
+
+u32 D_09CF80D0_game_sub[4] = {
+    0xFFFFB080, 0xFFA0A0FF, 0xFFA0FFA0, 0xFFFFFFFF,
+};
+
+u32 D_09CF80E0_game_sub[4] = {
+    0x02020201, 0x02040203, 0x0000FFFF, 0x00000000,
+};
+
+u32 D_09CF80F0_game_sub[4] = {
+    0x02030204, 0x02010202, 0x0000FFFF, 0x00000000,
+};
+
+u32 D_09CF8100_game_sub[4] = {
+    0x02020201, 0x02040203, 0x00FF0205, 0x00000000,
+};
+
+u32 D_09CF8110_game_sub[4] = {
+    0x01020101, 0x01040103, 0x00FF0105, 0x00000000,
+};
+
+u32 D_09CF8120_game_sub[6] = {
+    0x00000000, (u32)&D_09CF8100_game_sub, (u32)&D_09CF8110_game_sub, (u32)&D_09CF80E0_game_sub,
+    (u32)&D_09CF80F0_game_sub, 0x00000000,
+};

@@ -222,24 +222,24 @@ segments:
       - [0xF950, cpp, overlays/em14/unit_09D29AD0]
       - [0xF998, c, overlays/em14/unit_09D29B18]
       - [0xf9a0, pad, pad_09D29B20]
-      - [0xfa00, data, data_09D29B80]
+      - [0xfa00, .data, overlays/em14/unit_09D29B80]
       - { start: 0x16400, type: .rodata, name: overlays/em14/unit_09D1A3B8, linker_section_order: .data }  # jump table
-      - [0x1646C, data, data_09D305EC]
+      - [0x1646C, .data, overlays/em14/unit_09D305EC]
       - { start: 0x16470, type: .rodata, name: overlays/em14/unit_09D1E3A0, linker_section_order: .data }  # jump table
       - { start: 0x16490, type: .rodata, name: overlays/em14/unit_09D1E468, linker_section_order: .data }  # jump table
       - { start: 0x164B0, type: .rodata, name: overlays/em14/unit_09D1EB38, linker_section_order: .data }  # jump table
-      - [0x164DC, data, data_09D3065C]
+      - [0x164DC, .data, overlays/em14/unit_09D3065C]
       - { start: 0x164E0, type: .rodata, name: overlays/em14/unit_09D24DF8, linker_section_order: .data }  # jump table
-      - [0x164FC, data, data_09D3067C]
+      - [0x164FC, .data, overlays/em14/unit_09D3067C]
       - { start: 0x16500, type: .rodata, name: overlays/em14/unit_09D250F0, linker_section_order: .data }  # jump table
-      - [0x1651C, data, data_09D3069C]
+      - [0x1651C, .data, overlays/em14/unit_09D3069C]
       - { start: 0x16520, type: .rodata, name: overlays/em14/unit_09D25BC0, linker_section_order: .data }  # jump table
       - { start: 0x16538, type: .rodata, name: overlays/em14/unit_09D26388, linker_section_order: .data }  # jump table
       - { start: 0x165D0, type: .rodata, name: overlays/em14/unit_09D265F0, linker_section_order: .data }  # jump table
-      - [0x165FC, data, data_09D3077C]
+      - [0x165FC, .data, overlays/em14/unit_09D3077C]
       - { start: 0x16600, type: .rodata, name: overlays/em14/unit_09D266D8, linker_section_order: .data }  # jump table
       - { start: 0x16678, type: .rodata, name: overlays/em14/unit_09D269C8, linker_section_order: .data }  # jump table
-      - [0x166D8, data, data_09D30858]
+      - [0x166D8, .data, overlays/em14/unit_09D30858]
       - { start: 0x16700, type: bss, vram: 0x09D30880, name: bss_09D30880 }
 
   - [0x16700]

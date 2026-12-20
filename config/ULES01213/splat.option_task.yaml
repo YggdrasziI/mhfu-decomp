@@ -83,7 +83,7 @@ segments:
       - [0x1A40, .data, overlays/option_task/unit_09A5FE00]  # initialised local array
       - [0x1A94, data, data_09A60C94]
       - { start: 0x1B00, type: .rodata, name: overlays/option_task/unit_09A5F280, linker_section_order: .data }  # jump table
-      - [0x1B3C, data, data_09A60D3C]
+      - [0x1B3C, .data, overlays/option_task/unit_09A60D3C]
       - { start: 0x1b80, type: bss, vram: 0x09A60D80, name: bss_09A60D80 }
 
   - [0x1b80]

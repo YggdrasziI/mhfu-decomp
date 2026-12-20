@@ -1376,23 +1376,23 @@ segments:
       - [0xA3BD0, .data, overlays/lobby_task/unit_09A63588]  # initialised local, 8-aligned
       - [0xA3BE0, data, data_09B02DE0]
       - [0xA3CA8, .data, overlays/lobby_task/unit_09A66590]  # initialised local, 8-aligned
-      - [0xA3CC4, data, data_09B02EC4]
+      - [0xA3CC4, .data, overlays/lobby_task/unit_09B02EC4]
       - [0xA3CC8, data, data_09B02EC8]
       - [0xA3CF8, .data, overlays/lobby_task/unit_09A66B08]  # initialised local, 8-aligned
       - [0xA3D20, data, data_09B02F20]
       - [0xA3D70, .data, overlays/lobby_task/unit_09A67418]  # initialised local, 8-aligned
-      - [0xA3D7C, data, data_09B02F7C]
+      - [0xA3D7C, .data, overlays/lobby_task/unit_09B02F7C]
       - [0xA3D80, data, data_09B02F80]
       - [0xA3DA8, .data, overlays/lobby_task/unit_09A67568]  # initialised local, 8-aligned
-      - [0xA3DB8, data, data_09B02FB8]
+      - [0xA3DB8, .data, overlays/lobby_task/unit_09B02FB8]
       - [0xA3DD8, .data, overlays/lobby_task/unit_09A678B8]  # initialised local, 8-aligned
-      - [0xA3E0C, data, data_09B0300C]
-      - [0xA3E10, data, data_09B03010]
+      - [0xA3E0C, .data, overlays/lobby_task/unit_09B0300C]
+      - [0xA3E10, .data, overlays/lobby_task/unit_09B03010]
       - [0xA3EA8, .data, overlays/lobby_task/unit_09A68210]  # initialised local, 8-aligned
-      - [0xA3EB4, data, data_09B030B4]
+      - [0xA3EB4, .data, overlays/lobby_task/unit_09B030B4]
       - [0xA3EB8, data, data_09B030B8]
       - [0xA4160, .data, overlays/lobby_task/unit_09A6BFA8]  # member pointer {0, -1, 0x09A6C668}, member pointer {0, -1, 0x09A6C148}, 8-aligned
-      - [0xA417C, data, data_09B0337C]
+      - [0xA417C, .data, overlays/lobby_task/unit_09B0337C]
       - [0xA4180, data, data_09B03380]
       - [0xA41A0, .data, overlays/lobby_task/unit_09A6C668]  # member pointer {0, -1, 0x09A6CF80}, 8-aligned
       - [0xA41B0, .data, overlays/lobby_task/unit_09A6CF80]  # member pointer {0, -1, 0x09A6D540}, 8-aligned
@@ -1423,8 +1423,8 @@ segments:
       - [0xA4630, .data, overlays/lobby_task/unit_09A73CF0]  # member pointer {0, -1, 0x09A747F0}, 8-aligned
       - [0xA4650, .data, overlays/lobby_task/unit_09A74330]  # member pointer {0, -1, 0x09A747F0}, 8-aligned
       - [0xA4660, .data, overlays/lobby_task/unit_09A747F0]  # member pointer {0, -1, 0x09A6DDD0}, 8-aligned
-      - [0xA466C, data, data_09B0386C]
-      - [0xA4670, data, data_09B03870]
+      - [0xA466C, .data, overlays/lobby_task/unit_09B0386C]
+      - [0xA4670, .data, overlays/lobby_task/unit_09B03870]
       - [0xA46B0, .data, overlays/lobby_task/unit_09A74C28]  # member pointer {0, -1, 0x09A6DDD0}, 8-aligned
       - [0xA46C0, .data, overlays/lobby_task/unit_09A74DF0]  # member pointer {0, -1, 0x09A6DDD0}, initialised local, member pointer {0, -1, 0x09A77DD0}, 8-aligned
       - [0xA4700, .data, overlays/lobby_task/unit_09A755A8]  # member pointer {0, -1, 0x09A6DDD0}, initialised local, member pointer {0, -1, 0x09A77DD0}, 8-aligned
@@ -1435,29 +1435,29 @@ segments:
       - [0xA4800, .data, overlays/lobby_task/unit_09A76AB8]  # member pointer {0, -1, 0x09A6DDD0}, initialised local, member pointer {0, -1, 0x09A77DD0}, 8-aligned
       - [0xA4840, .data, overlays/lobby_task/unit_09A77168]  # member pointer {0, -1, 0x09A6DDD0}, 8-aligned
       - [0xA4850, .data, overlays/lobby_task/unit_09A77450]  # member pointer {0, -1, 0x09A6DDD0}, 8-aligned
-      - [0xA486C, data, data_09B03A6C]
-      - [0xA4870, data, data_09B03A70]
+      - [0xA486C, .data, overlays/lobby_task/unit_09B03A6C]
+      - [0xA4870, .data, overlays/lobby_task/unit_09B03A70]
       - [0xA4A30, .data, overlays/lobby_task/unit_09A77DD0]  # member pointer {0, -1, 0x09A6DDD0}, 8-aligned
-      - [0xA4A40, data, data_09B03C40]
+      - [0xA4A40, .data, overlays/lobby_task/unit_09B03C40]
       - [0xA4B18, .data, overlays/lobby_task/unit_09A78B38]  # initialised local, 8-aligned
-      - [0xA4B60, data, data_09B03D60]
+      - [0xA4B60, .data, overlays/lobby_task/unit_09B03D60]
       - [0xA4C40, .data, overlays/lobby_task/unit_09A78CE0]  # initialised local, 8-aligned
       - [0xA4C70, data, data_09B03E70]
       - [0xA4C88, .data, overlays/lobby_task/unit_09A79520]  # member pointer {0, -1, 0x09A6EB98}, 8-aligned
       - [0xA4C98, .data, overlays/lobby_task/unit_09A795C8]  # member pointer {0, -1, 0x09A6EB98}, 8-aligned
       - [0xA4CA8, .data, overlays/lobby_task/unit_09A796B0]  # member pointer {0, -1, 0x09A6EB98}, 8-aligned
-      - [0xA4CB4, data, data_09B03EB4]
+      - [0xA4CB4, .data, overlays/lobby_task/unit_09B03EB4]
       - [0xA4CB8, data, data_09B03EB8]
       - [0xA4F30, .data, overlays/lobby_task/unit_09A80560]  # initialised local, 8-aligned
       - [0xA4F40, .data, overlays/lobby_task/unit_09A80A48]  # initialised local, 8-aligned
-      - [0xA4F5C, data, data_09B0415C]
+      - [0xA4F5C, .data, overlays/lobby_task/unit_09B0415C]
       - [0xA4F60, data, data_09B04160]
       - [0xA4F90, .data, overlays/lobby_task/unit_09A81120]  # initialised local, 8-aligned
       - [0xA4FA0, data, data_09B041A0]
       - [0xA4FE8, .data, overlays/lobby_task/unit_09A81968]  # initialised local, 8-aligned
       - [0xA5018, .data, overlays/lobby_task/unit_09A81D10]  # initialised local, 8-aligned
-      - [0xA5024, data, data_09B04224]
-      - [0xA5028, data, data_09B04228]
+      - [0xA5024, .data, overlays/lobby_task/unit_09B04224]
+      - [0xA5028, .data, overlays/lobby_task/unit_09B04228]
       - [0xA5030, .data, overlays/lobby_task/unit_09A81F78]  # initialised local, 8-aligned
       - [0xA5038, .data, overlays/lobby_task/unit_09A82090]  # initialised local, 8-aligned
       - [0xA5040, .data, overlays/lobby_task/unit_09A82170]  # initialised local, 8-aligned
@@ -1466,10 +1466,10 @@ segments:
       - [0xA50B8, data, data_09B042B8]
       - [0xA5100, .data, overlays/lobby_task/unit_09A829D0]  # initialised local, 8-aligned
       - [0xA5118, .data, overlays/lobby_task/unit_09A82E08]  # initialised local, 8-aligned
-      - [0xA514C, data, data_09B0434C]
-      - [0xA5150, data, data_09B04350]
+      - [0xA514C, .data, overlays/lobby_task/unit_09B0434C]
+      - [0xA5150, .data, overlays/lobby_task/unit_09B04350]
       - [0xA51F8, .data, overlays/lobby_task/unit_09A837E0]  # initialised local, 8-aligned
-      - [0xA5220, data, data_09B04420]
+      - [0xA5220, .data, overlays/lobby_task/unit_09B04420]
       - [0xA5298, .data, overlays/lobby_task/unit_09A843D8]  # initialised local, 8-aligned
       - [0xA52F8, .data, overlays/lobby_task/unit_09A84D08]  # initialised local, 8-aligned
       - [0xA5358, .data, overlays/lobby_task/unit_09A85B90]  # initialised local, 8-aligned
@@ -1486,29 +1486,29 @@ segments:
       - [0xA5B4E, pad, pad_09B04D4E]
       - [0xA5B50, data, data_09B04D50]
       - [0xA8770, .data, overlays/lobby_task/unit_09AA5670]  # initialised local, 8-aligned
-      - [0xA8988, data, data_09B07B88]
+      - [0xA8988, .data, overlays/lobby_task/unit_09B07B88]
       - [0xA8A60, .data, overlays/lobby_task/unit_09AAF628]  # initialised local, 8-aligned
       - [0xA8A70, data, data_09B07C70]
       - [0xA8AC0, .data, overlays/lobby_task/unit_09AB5098]  # initialised local, 8-aligned
-      - [0xA8AD0, data, data_09B07CD0]
+      - [0xA8AD0, .data, overlays/lobby_task/unit_09B07CD0]
       - [0xA93C0, .data, overlays/lobby_task/unit_09AB52B0]  # member pointer {0, 0x38, 0}, 8-aligned
-      - [0xA93CC, data, data_09B085CC]
+      - [0xA93CC, .data, overlays/lobby_task/unit_09B085CC]
       - [0xA93D0, data, data_09B085D0]
       - [0xA97D0, .data, overlays/lobby_task/unit_09AD4640]  # initialised local, 8-aligned
-      - [0xA9860, data, data_09B08A60]
+      - [0xA9860, .data, overlays/lobby_task/unit_09B08A60]
       - [0xA9870, .data, overlays/lobby_task/unit_09ADB250]  # member pointer {0, -1, 0x09ADB2C8}, 8-aligned
-      - [0xA987C, data, data_09B08A7C]
-      - [0xA9880, data, data_09B08A80]
+      - [0xA987C, .data, overlays/lobby_task/unit_09B08A7C]
+      - [0xA9880, .data, overlays/lobby_task/unit_09B08A80]
       - [0xABBE8, .data, overlays/lobby_task/unit_09ADC998]  # member pointer {0, -1, 0x09ADCA48}, 8-aligned
       - [0xABBF8, .data, overlays/lobby_task/unit_09ADCA48]  # member pointer {0, -1, 0x09ADCBD0}, 8-aligned
       - [0xABC08, .data, overlays/lobby_task/unit_09ADCBD0]  # member pointer {0, -1, 0x09ADD010}, 8-aligned
-      - [0xABC14, data, data_09B0AE14]
+      - [0xABC14, .data, overlays/lobby_task/unit_09B0AE14]
       - [0xABC18, data, data_09B0AE18]
       - [0xABC58, .data, overlays/lobby_task/unit_09AE3D30]  # initialised locals, two static locals, 8-aligned
       - [0xABCD6, pad, pad_09B0AED6]
-      - [0xABCD8, data, data_09B0AED8]
+      - [0xABCD8, .data, overlays/lobby_task/unit_09B0AED8]
       - [0xABCE0, .data, overlays/lobby_task/unit_09AE4A80]  # initialised local, 8-aligned
-      - [0xABCF4, data, data_09B0AEF4]
+      - [0xABCF4, .data, overlays/lobby_task/unit_09B0AEF4]
       - [0xABCF8, data, data_09B0AEF8]
       - [0xABD10, .data, overlays/lobby_task/unit_09AE4D98]  # initialised local, 8-aligned
       - [0xABD20, data, data_09B0AF20]
@@ -1518,31 +1518,31 @@ segments:
       - [0xAE3E8, .data, overlays/lobby_task/unit_09AF0178]  # initialised local, 8-aligned
       - [0xAE3F8, .data, overlays/lobby_task/unit_09AF04C0]  # initialised local, 8-aligned
       - [0xAE400, .data, overlays/lobby_task/unit_09AF1840]  # initialised local, 8-aligned
-      - [0xAE41C, data, data_09B0D61C]
-      - [0xAE420, data, data_09B0D620]
+      - [0xAE41C, .data, overlays/lobby_task/unit_09B0D61C]
+      - [0xAE420, .data, overlays/lobby_task/unit_09B0D620]
       - [0xAE428, .data, overlays/lobby_task/unit_09AF1E30]  # initialised local, 8-aligned
-      - [0xAE434, data, data_09B0D634]
+      - [0xAE434, .data, overlays/lobby_task/unit_09B0D634]
       - [0xAE438, data, data_09B0D638]
       - [0xAE468, .data, overlays/lobby_task/unit_09AF1F08]  # initialised local, 8-aligned
-      - [0xAE470, data, data_09B0D670]
+      - [0xAE470, .data, overlays/lobby_task/unit_09B0D670]
       - [0xAE498, .data, overlays/lobby_task/unit_09AF2148]  # initialised local, 8-aligned
-      - [0xAE49C, data, data_09B0D69C]
+      - [0xAE49C, .data, overlays/lobby_task/unit_09B0D69C]
       - [0xAE4A0, data, data_09B0D6A0]
       - [0xAE4C0, .data, overlays/lobby_task/unit_09AF2388]  # initialised local, 8-aligned
       - [0xAE4C3, pad, pad_09B0D6C3]
-      - [0xAE4C8, data, data_09B0D6C8]
+      - [0xAE4C8, .data, overlays/lobby_task/unit_09B0D6C8]
       - [0xAE540, .data, overlays/lobby_task/unit_09AF2B58]  # member pointer {0, 0x24, 0}, member pointer {0, 0x20, 0}, 8-aligned
       - [0xAE560, .data, overlays/lobby_task/unit_09AF2C78]  # member pointer {0, 0x24, 0}, 8-aligned
-      - [0xAE56C, data, data_09B0D76C]
-      - [0xAE570, data, data_09B0D770]
+      - [0xAE56C, .data, overlays/lobby_task/unit_09B0D76C]
+      - [0xAE570, .data, overlays/lobby_task/unit_09B0D770]
       - [0xAE6F0, .data, overlays/lobby_task/unit_09AF30A0]  # member pointer {0, 0x24, 0}, 8-aligned
       - [0xAE700, .data, overlays/lobby_task/unit_09AF3398]  # initialised local, member pointer {0, 0x24, 0}, 8-aligned
       - [0xAE720, .data, overlays/lobby_task/unit_09AF3718]  # member pointer {0, 0x24, 0}, 8-aligned
       - [0xAE730, .data, overlays/lobby_task/unit_09AF39B8]  # member pointer {0, 0x24, 0}, 8-aligned
       - [0xAE740, .data, overlays/lobby_task/unit_09AF4098]  # member pointer {0, 0x20, 0}, 8-aligned
       - [0xAE750, .data, overlays/lobby_task/unit_09AF4120]  # member pointer {0, 0x24, 0}, 8-aligned
-      - [0xAE79C, data, data_09B0D99C]
-      - [0xAE7A0, data, data_09B0D9A0]
+      - [0xAE79C, .data, overlays/lobby_task/unit_09B0D99C]
+      - [0xAE7A0, .data, overlays/lobby_task/unit_09B0D9A0]
       - [0xAE7F0, .data, overlays/lobby_task/unit_09AF46B0]  # initialised local, member pointer {0, 0x24, 0}, 8-aligned
       - [0xAE810, .data, overlays/lobby_task/unit_09AF4958]  # initialised local, member pointer {0, 0x24, 0}, 8-aligned
       - [0xAE830, .data, overlays/lobby_task/unit_09AF5280]  # member pointer {0, 0x20, 0}, 8-aligned
@@ -1560,8 +1560,8 @@ segments:
       - [0xAE940, .data, overlays/lobby_task/unit_09AF8158]  # member pointer {0, 0x18, 0}, 8-aligned
       - [0xAE950, .data, overlays/lobby_task/unit_09AF81E0]  # member pointer {0, 0x18, 0}, 8-aligned
       - [0xAE960, .data, overlays/lobby_task/unit_09AF7E20]  # member pointer {0, 0x14, 0}, 8-aligned
-      - [0xAE96C, data, data_09B0DB6C]
-      - [0xAE970, data, data_09B0DB70]
+      - [0xAE96C, .data, overlays/lobby_task/unit_09B0DB6C]
+      - [0xAE970, .data, overlays/lobby_task/unit_09B0DB70]
       - [0xAE980, .data, overlays/lobby_task/unit_09AF8588]  # member pointer {0, 0x18, 0}, 8-aligned
       - [0xAE990, .data, overlays/lobby_task/unit_09AF8610]  # member pointer {0, 0x18, 0}, 8-aligned
       - [0xAE9A0, .data, overlays/lobby_task/unit_09AF8A78]  # member pointer {0, -1, 0x09AF8B10}, 8-aligned
@@ -1569,40 +1569,40 @@ segments:
       - [0xAE9C0, .data, overlays/lobby_task/unit_09AF8D90]  # member pointer {0, -1, 0x09AF8E80}, 8-aligned
       - [0xAE9D0, .data, overlays/lobby_task/unit_09AF9010]  # member pointer {0, -1, 0x09AF90C8}, 8-aligned
       - [0xAE9E0, .data, overlays/lobby_task/unit_09AF8348]  # member pointer {0, 0x14, 0}, 8-aligned
-      - [0xAE9EC, data, data_09B0DBEC]
+      - [0xAE9EC, .data, overlays/lobby_task/unit_09B0DBEC]
       - [0xAE9F0, data, data_09B0DBF0]
       - [0xAEAD8, .data, overlays/lobby_task/unit_09AF9EA0]  # member pointer {0, 0x18, 0}, 8-aligned
       - [0xAEAE8, .data, overlays/lobby_task/unit_09AF9F20]  # member pointer {0, 0x18, 0}, 8-aligned
       - [0xAEAF8, .data, overlays/lobby_task/unit_09AF9140]  # member pointer {0, 0x14, 0}, 8-aligned
       - [0xAEB08, .data, overlays/lobby_task/unit_09AFAA48]  # member pointer {0, 0x18, 0}, 8-aligned
       - [0xAEB18, .data, overlays/lobby_task/unit_09AFAAD8]  # member pointer {0, 0x18, 0}, 8-aligned
-      - [0xAEB24, data, data_09B0DD24]
-      - [0xAEB28, data, data_09B0DD28]
+      - [0xAEB24, .data, overlays/lobby_task/unit_09B0DD24]
+      - [0xAEB28, .data, overlays/lobby_task/unit_09B0DD28]
       - [0xAEB30, .data, overlays/lobby_task/unit_09AFB528]  # initialised local, 8-aligned
       - [0xAEB50, .data, overlays/lobby_task/unit_09AFA768]  # member pointer {0, 0x14, 0}, 8-aligned
       - [0xAEB60, .data, overlays/lobby_task/unit_09AFC0E8]  # member pointer {0, 0x18, 0}, 8-aligned
       - [0xAEB70, .data, overlays/lobby_task/unit_09AFC188]  # member pointer {0, 0x18, 0}, 8-aligned
       - [0xAEB80, .data, overlays/lobby_task/unit_09AFC358]  # member pointer {0, 0x14, 0}, 8-aligned
       - [0xAEB90, .data, overlays/lobby_task/unit_09AFBD08]  # member pointer {0, 0x14, 0}, 8-aligned
-      - [0xAEB9C, data, data_09B0DD9C]
-      - [0xAEBA0, data, data_09B0DDA0]
+      - [0xAEB9C, .data, overlays/lobby_task/unit_09B0DD9C]
+      - [0xAEBA0, .data, overlays/lobby_task/unit_09B0DDA0]
       - [0xAEC68, .data, overlays/lobby_task/unit_09AFC628]  # member pointer {0, 0x18, 0}, 8-aligned
       - [0xAEC78, .data, overlays/lobby_task/unit_09AFC6B8]  # member pointer {0, 0x18, 0}, 8-aligned
       - [0xAEC88, .data, overlays/lobby_task/unit_09AFC448]  # member pointer {0, 0x14, 0}, 8-aligned
-      - [0xAEC94, data, data_09B0DE94]
-      - [0xAEC98, data, data_09B0DE98]
+      - [0xAEC94, .data, overlays/lobby_task/unit_09B0DE94]
+      - [0xAEC98, .data, overlays/lobby_task/unit_09B0DE98]
       - [0xAEE40, .data, overlays/lobby_task/unit_09AFCD68]  # member pointer {0, 0x18, 0}, 8-aligned
       - [0xAEE50, .data, overlays/lobby_task/unit_09AFCE00]  # member pointer {0, 0x18, 0}, 8-aligned
       - [0xAEE60, .data, overlays/lobby_task/unit_09AFD1D8]  # initialised local, 8-aligned
       - [0xAEE68, .data, overlays/lobby_task/unit_09AFCAA0]  # member pointer {0, 0x14, 0}, 8-aligned
-      - [0xAEE74, data, data_09B0E074]
-      - [0xAEE78, data, data_09B0E078]
+      - [0xAEE74, .data, overlays/lobby_task/unit_09B0E074]
+      - [0xAEE78, .data, overlays/lobby_task/unit_09B0E078]
       - [0xAEFF0, .data, overlays/lobby_task/unit_09AFE160]  # member pointer {0, 0x18, 0}, 8-aligned
       - [0xAF000, .data, overlays/lobby_task/unit_09AFE1F0]  # member pointer {0, 0x18, 0}, 8-aligned
       - [0xAF010, .data, overlays/lobby_task/unit_09AFE9A8]  # initialised local, 8-aligned
       - [0xAF030, .data, overlays/lobby_task/unit_09AFDE00]  # member pointer {0, 0x14, 0}, 8-aligned
-      - [0xAF03C, data, data_09B0E23C]
-      - [0xAF040, data, data_09B0E240]
+      - [0xAF03C, .data, overlays/lobby_task/unit_09B0E23C]
+      - [0xAF040, .data, overlays/lobby_task/unit_09B0E240]
       - [0xAF100, .data, overlays/lobby_task/unit_09AFF1A8]  # member pointer {0, 0x18, 0}, 8-aligned
       - [0xAF110, .data, overlays/lobby_task/unit_09AFF238]  # initialised local, member pointer {0, 0x18, 0}, 8-aligned
       - [0xAF130, .data, overlays/lobby_task/unit_09AFF6B8]  # initialised local, 8-aligned
@@ -1610,20 +1610,20 @@ segments:
       - [0xAF160, .data, overlays/lobby_task/unit_09B001F8]  # initialised local, 8-aligned
       - [0xAF170, .data, overlays/lobby_task/unit_09B00428]  # initialised local, 8-aligned
       - [0xAF1D8, .data, overlays/lobby_task/unit_09AFED20]  # member pointer {0, 0x14, 0}, 8-aligned
-      - [0xAF1E4, data, data_09B0E3E4]
-      - [0xAF1E8, data, data_09B0E3E8]
+      - [0xAF1E4, .data, overlays/lobby_task/unit_09B0E3E4]
+      - [0xAF1E8, .data, overlays/lobby_task/unit_09B0E3E8]
       - [0xAF290, .data, overlays/lobby_task/unit_09B00BD0]  # member pointer {0, 0x18, 0}, 8-aligned
-      - [0xAF2A0, data, data_09B0E4A0]
+      - [0xAF2A0, .data, overlays/lobby_task/unit_09B0E4A0]
       - { start: 0xAF300, type: .rodata, name: overlays/lobby_task/unit_09A5FE38, linker_section_order: .data }  # jump table
-      - [0xAF31C, data, data_09B0E51C]
+      - [0xAF31C, .data, overlays/lobby_task/unit_09B0E51C]
       - { start: 0xAF320, type: .rodata, name: overlays/lobby_task/unit_09A61008, linker_section_order: .data }  # jump table
       - { start: 0xAF338, type: .rodata, name: overlays/lobby_task/unit_09A614C0, linker_section_order: .data }  # jump table
       - { start: 0xAF350, type: .rodata, name: overlays/lobby_task/unit_09A63908, linker_section_order: .data }  # jump table
       - { start: 0xAF368, type: .rodata, name: overlays/lobby_task/unit_09A64290, linker_section_order: .data }  # jump table
       - { start: 0xAF390, type: .rodata, name: overlays/lobby_task/unit_09A64840, linker_section_order: .data }  # jump table
-      - [0xAF3FC, data, data_09B0E5FC]
+      - [0xAF3FC, .data, overlays/lobby_task/unit_09B0E5FC]
       - { start: 0xAF400, type: .rodata, name: overlays/lobby_task/unit_09A65578, linker_section_order: .data }  # jump table
-      - [0xAF46C, data, data_09B0E66C]
+      - [0xAF46C, .data, overlays/lobby_task/unit_09B0E66C]
       - { start: 0xAF470, type: .rodata, name: overlays/lobby_task/unit_09A66450, linker_section_order: .data }  # jump table
       - { start: 0xAF498, type: .rodata, name: overlays/lobby_task/unit_09A68538, linker_section_order: .data }  # jump table
       - { start: 0xAF4B0, type: .rodata, name: overlays/lobby_task/unit_09A686F8, linker_section_order: .data }  # jump table
@@ -1638,137 +1638,137 @@ segments:
       - { start: 0xAF5A0, type: .rodata, name: overlays/lobby_task/unit_09A78518, linker_section_order: .data }  # jump table
       - { start: 0xAF5C0, type: .rodata, name: overlays/lobby_task/unit_09A7BA50, linker_section_order: .data }  # jump table
       - { start: 0xAF610, type: .rodata, name: overlays/lobby_task/unit_09A7C028, linker_section_order: .data }  # jump table
-      - [0xAF62C, data, data_09B0E82C]
+      - [0xAF62C, .data, overlays/lobby_task/unit_09B0E82C]
       - { start: 0xAF630, type: .rodata, name: overlays/lobby_task/unit_09A7D900, linker_section_order: .data }  # jump table
       - { start: 0xAF690, type: .rodata, name: overlays/lobby_task/unit_09A7E7B8, linker_section_order: .data }  # jump table
-      - [0xAF6BC, data, data_09B0E8BC]
+      - [0xAF6BC, .data, overlays/lobby_task/unit_09B0E8BC]
       - { start: 0xAF6C0, type: .rodata, name: overlays/lobby_task/unit_09A80560, linker_section_order: .data }  # jump table
       - { start: 0xAF6F0, type: .rodata, name: overlays/lobby_task/unit_09A80968, linker_section_order: .data }  # jump table
       - { start: 0xAF708, type: .rodata, name: overlays/lobby_task/unit_09A862D0, linker_section_order: .data }  # jump table
-      - [0xAF79C, data, data_09B0E99C]
+      - [0xAF79C, .data, overlays/lobby_task/unit_09B0E99C]
       - { start: 0xAF7A0, type: .rodata, name: overlays/lobby_task/unit_09A887C8, linker_section_order: .data }  # jump table
       - { start: 0xAF7F8, type: .rodata, name: overlays/lobby_task/unit_09A88B40, linker_section_order: .data }  # jump table
       - { start: 0xAF818, type: .rodata, name: overlays/lobby_task/unit_09A89498, linker_section_order: .data }  # jump table
-      - [0xAF83C, data, data_09B0EA3C]
+      - [0xAF83C, .data, overlays/lobby_task/unit_09B0EA3C]
       - { start: 0xAF840, type: .rodata, name: overlays/lobby_task/unit_09A89830, linker_section_order: .data }  # jump table
-      - [0xAF86C, data, data_09B0EA6C]
+      - [0xAF86C, .data, overlays/lobby_task/unit_09B0EA6C]
       - { start: 0xAF870, type: .rodata, name: overlays/lobby_task/unit_09A8A238, linker_section_order: .data }  # jump table
-      - [0xAF89C, data, data_09B0EA9C]
+      - [0xAF89C, .data, overlays/lobby_task/unit_09B0EA9C]
       - { start: 0xAF8A0, type: .rodata, name: overlays/lobby_task/unit_09A8E188, linker_section_order: .data }  # jump table
-      - [0xAF8FC, data, data_09B0EAFC]
+      - [0xAF8FC, .data, overlays/lobby_task/unit_09B0EAFC]
       - { start: 0xAF900, type: .rodata, name: overlays/lobby_task/unit_09A91528, linker_section_order: .data }  # jump table
-      - [0xAF924, data, data_09B0EB24]
+      - [0xAF924, .data, overlays/lobby_task/unit_09B0EB24]
       - { start: 0xAF928, type: .rodata, name: overlays/lobby_task/unit_09A93030, linker_section_order: .data }  # jump table
-      - [0xAF944, data, data_09B0EB44]
+      - [0xAF944, .data, overlays/lobby_task/unit_09B0EB44]
       - { start: 0xAF948, type: .rodata, name: overlays/lobby_task/unit_09A93B60, linker_section_order: .data }  # jump table
       - { start: 0xAF960, type: .rodata, name: overlays/lobby_task/unit_09A941E8, linker_section_order: .data }  # jump table
       - { start: 0xAF978, type: .rodata, name: overlays/lobby_task/unit_09A94578, linker_section_order: .data }  # jump table
-      - [0xAF99C, data, data_09B0EB9C]
+      - [0xAF99C, .data, overlays/lobby_task/unit_09B0EB9C]
       - { start: 0xAF9A0, type: .rodata, name: overlays/lobby_task/unit_09A95790, linker_section_order: .data }  # jump table
-      - [0xAFA24, data, data_09B0EC24]
+      - [0xAFA24, .data, overlays/lobby_task/unit_09B0EC24]
       - { start: 0xAFA28, type: .rodata, name: overlays/lobby_task/unit_09A959A8, linker_section_order: .data }  # jump table
-      - [0xAFAAC, data, data_09B0ECAC]
+      - [0xAFAAC, .data, overlays/lobby_task/unit_09B0ECAC]
       - { start: 0xAFAB0, type: .rodata, name: overlays/lobby_task/unit_09A95FD8, linker_section_order: .data }  # jump table
-      - [0xAFC6C, data, data_09B0EE6C]
+      - [0xAFC6C, .data, overlays/lobby_task/unit_09B0EE6C]
       - { start: 0xAFC70, type: .rodata, name: overlays/lobby_task/unit_09A98BE0, linker_section_order: .data }  # jump table
       - { start: 0xAFCC8, type: .rodata, name: overlays/lobby_task/unit_09A99C28, linker_section_order: .data }  # jump table
-      - [0xAFD04, data, data_09B0EF04]
+      - [0xAFD04, .data, overlays/lobby_task/unit_09B0EF04]
       - { start: 0xAFD08, type: .rodata, name: overlays/lobby_task/unit_09A9A060, linker_section_order: .data }  # jump table
-      - [0xAFD3C, data, data_09B0EF3C]
+      - [0xAFD3C, .data, overlays/lobby_task/unit_09B0EF3C]
       - { start: 0xAFD40, type: .rodata, name: overlays/lobby_task/unit_09A9C558, linker_section_order: .data }  # jump table
-      - [0xAFDB4, data, data_09B0EFB4]
+      - [0xAFDB4, .data, overlays/lobby_task/unit_09B0EFB4]
       - { start: 0xAFDB8, type: .rodata, name: overlays/lobby_task/unit_09A9FC10, linker_section_order: .data }  # jump table
-      - [0xAFDEC, data, data_09B0EFEC]
+      - [0xAFDEC, .data, overlays/lobby_task/unit_09B0EFEC]
       - { start: 0xAFDF0, type: .rodata, name: overlays/lobby_task/unit_09AA16F8, linker_section_order: .data }  # jump table
-      - [0xAFE0C, data, data_09B0F00C]
+      - [0xAFE0C, .data, overlays/lobby_task/unit_09B0F00C]
       - { start: 0xAFE10, type: .rodata, name: overlays/lobby_task/unit_09AA1B70, linker_section_order: .data }  # jump table
       - { start: 0xAFE48, type: .rodata, name: overlays/lobby_task/unit_09AA4E38, linker_section_order: .data }  # jump table
-      - [0xAFE74, data, data_09B0F074]
+      - [0xAFE74, .data, overlays/lobby_task/unit_09B0F074]
       - { start: 0xAFE78, type: .rodata, name: overlays/lobby_task/unit_09AA5470, linker_section_order: .data }  # jump table
-      - [0xAFEA4, data, data_09B0F0A4]
+      - [0xAFEA4, .data, overlays/lobby_task/unit_09B0F0A4]
       - { start: 0xAFEA8, type: .rodata, name: overlays/lobby_task/unit_09AA5D20, linker_section_order: .data }  # jump table
-      - [0xAFED4, data, data_09B0F0D4]
+      - [0xAFED4, .data, overlays/lobby_task/unit_09B0F0D4]
       - { start: 0xAFED8, type: .rodata, name: overlays/lobby_task/unit_09AA6B40, linker_section_order: .data }  # jump table
-      - [0xAFF14, data, data_09B0F114]
+      - [0xAFF14, .data, overlays/lobby_task/unit_09B0F114]
       - { start: 0xAFF18, type: .rodata, name: overlays/lobby_task/unit_09AA9650, linker_section_order: .data }  # jump table
-      - [0xAFF54, data, data_09B0F154]
+      - [0xAFF54, .data, overlays/lobby_task/unit_09B0F154]
       - { start: 0xAFF58, type: .rodata, name: overlays/lobby_task/unit_09AA9910, linker_section_order: .data }  # jump table
-      - [0xAFF7C, data, data_09B0F17C]
+      - [0xAFF7C, .data, overlays/lobby_task/unit_09B0F17C]
       - { start: 0xAFF80, type: .rodata, name: overlays/lobby_task/unit_09AAA688, linker_section_order: .data }  # jump table
       - { start: 0xB0000, type: .rodata, name: overlays/lobby_task/unit_09AAD250, linker_section_order: .data }  # jump table
       - { start: 0xB0058, type: .rodata, name: overlays/lobby_task/unit_09AAFBF0, linker_section_order: .data }  # jump table
       - { start: 0xB00A0, type: .rodata, name: overlays/lobby_task/unit_09AB07E8, linker_section_order: .data }  # jump table
       - { start: 0xB0110, type: .rodata, name: overlays/lobby_task/unit_09AB1278, linker_section_order: .data }  # jump table
       - { start: 0xB0180, type: .rodata, name: overlays/lobby_task/unit_09AB1A58, linker_section_order: .data }  # jump table
-      - [0xB01A4, data, data_09B0F3A4]
+      - [0xB01A4, .data, overlays/lobby_task/unit_09B0F3A4]
       - { start: 0xB01A8, type: .rodata, name: overlays/lobby_task/unit_09AB2130, linker_section_order: .data }  # jump table
-      - [0xB020C, data, data_09B0F40C]
+      - [0xB020C, .data, overlays/lobby_task/unit_09B0F40C]
       - { start: 0xB0210, type: .rodata, name: overlays/lobby_task/unit_09AB53C8, linker_section_order: .data }  # jump table
-      - [0xB022C, data, data_09B0F42C]
+      - [0xB022C, .data, overlays/lobby_task/unit_09B0F42C]
       - { start: 0xB0230, type: .rodata, name: overlays/lobby_task/unit_09AB5790, linker_section_order: .data }  # jump table
-      - [0xB026C, data, data_09B0F46C]
+      - [0xB026C, .data, overlays/lobby_task/unit_09B0F46C]
       - { start: 0xB0270, type: .rodata, name: overlays/lobby_task/unit_09AB7428, linker_section_order: .data }  # jump table
-      - [0xB028C, data, data_09B0F48C]
+      - [0xB028C, .data, overlays/lobby_task/unit_09B0F48C]
       - { start: 0xB0290, type: .rodata, name: overlays/lobby_task/unit_09AB8230, linker_section_order: .data }  # jump table
-      - [0xB02BC, data, data_09B0F4BC]
+      - [0xB02BC, .data, overlays/lobby_task/unit_09B0F4BC]
       - { start: 0xB02C0, type: .rodata, name: overlays/lobby_task/unit_09AB8780, linker_section_order: .data }  # jump table
-      - [0xB02E4, data, data_09B0F4E4]
+      - [0xB02E4, .data, overlays/lobby_task/unit_09B0F4E4]
       - { start: 0xB02E8, type: .rodata, name: overlays/lobby_task/unit_09ABAF08, linker_section_order: .data }  # jump table
-      - [0xB03BC, data, data_09B0F5BC]
+      - [0xB03BC, .data, overlays/lobby_task/unit_09B0F5BC]
       - { start: 0xB03C0, type: .rodata, name: overlays/lobby_task/unit_09ABB6B8, linker_section_order: .data }  # jump table
       - { start: 0xB03F0, type: .rodata, name: overlays/lobby_task/unit_09ABCE48, linker_section_order: .data }  # jump table
       - { start: 0xB0408, type: .rodata, name: overlays/lobby_task/unit_09ABEA68, linker_section_order: .data }  # jump table
       - { start: 0xB0448, type: .rodata, name: overlays/lobby_task/unit_09ABECA0, linker_section_order: .data }  # jump table
-      - [0xB0484, data, data_09B0F684]
+      - [0xB0484, .data, overlays/lobby_task/unit_09B0F684]
       - { start: 0xB0488, type: .rodata, name: overlays/lobby_task/unit_09ABFA48, linker_section_order: .data }  # jump table
       - { start: 0xB04A0, type: .rodata, name: overlays/lobby_task/unit_09ABFDF0, linker_section_order: .data }  # jump table
       - { start: 0xB04B8, type: .rodata, name: overlays/lobby_task/unit_09AC0B20, linker_section_order: .data }  # jump table
-      - [0xB04D4, data, data_09B0F6D4]
+      - [0xB04D4, .data, overlays/lobby_task/unit_09B0F6D4]
       - { start: 0xB04D8, type: .rodata, name: overlays/lobby_task/unit_09AC2CE0, linker_section_order: .data }  # jump table
-      - [0xB0554, data, data_09B0F754]
+      - [0xB0554, .data, overlays/lobby_task/unit_09B0F754]
       - { start: 0xB0558, type: .rodata, name: overlays/lobby_task/unit_09AC3638, linker_section_order: .data }  # jump table
       - { start: 0xB05D8, type: .rodata, name: overlays/lobby_task/unit_09AC5118, linker_section_order: .data }  # jump table
-      - [0xB062C, data, data_09B0F82C]
+      - [0xB062C, .data, overlays/lobby_task/unit_09B0F82C]
       - { start: 0xB0630, type: .rodata, name: overlays/lobby_task/unit_09ACB498, linker_section_order: .data }  # jump table
       - { start: 0xB0648, type: .rodata, name: overlays/lobby_task/unit_09ACBC70, linker_section_order: .data }  # jump table
       - { start: 0xB0690, type: .rodata, name: overlays/lobby_task/unit_09ACC3B8, linker_section_order: .data }  # jump table
-      - [0xB06B4, data, data_09B0F8B4]
+      - [0xB06B4, .data, overlays/lobby_task/unit_09B0F8B4]
       - { start: 0xB06B8, type: .rodata, name: overlays/lobby_task/unit_09ACE4A8, linker_section_order: .data }  # jump table
       - { start: 0xB06D0, type: .rodata, name: overlays/lobby_task/unit_09ACE5D0, linker_section_order: .data }  # jump table
       - { start: 0xB06E8, type: .rodata, name: overlays/lobby_task/unit_09ACECB0, linker_section_order: .data }  # jump table
       - { start: 0xB0778, type: .rodata, name: overlays/lobby_task/unit_09ACFE58, linker_section_order: .data }  # jump table
-      - [0xB07BC, data, data_09B0F9BC]
+      - [0xB07BC, .data, overlays/lobby_task/unit_09B0F9BC]
       - { start: 0xB07C0, type: .rodata, name: overlays/lobby_task/unit_09AD1AE8, linker_section_order: .data }  # jump table
-      - [0xB0814, data, data_09B0FA14]
+      - [0xB0814, .data, overlays/lobby_task/unit_09B0FA14]
       - { start: 0xB0818, type: .rodata, name: overlays/lobby_task/unit_09AD3758, linker_section_order: .data }  # jump table
-      - [0xB087C, data, data_09B0FA7C]
+      - [0xB087C, .data, overlays/lobby_task/unit_09B0FA7C]
       - { start: 0xB0880, type: .rodata, name: overlays/lobby_task/unit_09AD3F28, linker_section_order: .data }  # jump table
-      - [0xB08F4, data, data_09B0FAF4]
+      - [0xB08F4, .data, overlays/lobby_task/unit_09B0FAF4]
       - { start: 0xB08F8, type: .rodata, name: overlays/lobby_task/unit_09ADCBD0, linker_section_order: .data }  # jump table
       - { start: 0xB0910, type: .rodata, name: overlays/lobby_task/unit_09ADEB30, linker_section_order: .data }  # jump table
-      - [0xB092C, data, data_09B0FB2C]
+      - [0xB092C, .data, overlays/lobby_task/unit_09B0FB2C]
       - { start: 0xB0930, type: .rodata, name: overlays/lobby_task/unit_09ADF650, linker_section_order: .data }  # jump table
       - { start: 0xB0960, type: .rodata, name: overlays/lobby_task/unit_09ADFB30, linker_section_order: .data }  # jump table
-      - [0xB097C, data, data_09B0FB7C]
+      - [0xB097C, .data, overlays/lobby_task/unit_09B0FB7C]
       - { start: 0xB0980, type: .rodata, name: overlays/lobby_task/unit_09AE0250, linker_section_order: .data }  # jump table
-      - [0xB099C, data, data_09B0FB9C]
+      - [0xB099C, .data, overlays/lobby_task/unit_09B0FB9C]
       - { start: 0xB09A0, type: .rodata, name: overlays/lobby_task/unit_09AE18D8, linker_section_order: .data }  # jump table
       - { start: 0xB09B8, type: .rodata, name: overlays/lobby_task/unit_09AE1D58, linker_section_order: .data }  # jump table
       - { start: 0xB09D0, type: .rodata, name: overlays/lobby_task/unit_09AE37F8, linker_section_order: .data }  # jump table
       - { start: 0xB09E8, type: .rodata, name: overlays/lobby_task/unit_09AE3D30, linker_section_order: .data }  # jump table
-      - [0xB0A04, data, data_09B0FC04]
+      - [0xB0A04, .data, overlays/lobby_task/unit_09B0FC04]
       - { start: 0xB0A08, type: .rodata, name: overlays/lobby_task/unit_09AE4A80, linker_section_order: .data }  # jump table
       - { start: 0xB0A20, type: .rodata, name: overlays/lobby_task/unit_09AE5050, linker_section_order: .data }  # jump table
-      - [0xB0A3C, data, data_09B0FC3C]
+      - [0xB0A3C, .data, overlays/lobby_task/unit_09B0FC3C]
       - { start: 0xB0A40, type: .rodata, name: overlays/lobby_task/unit_09AE5448, linker_section_order: .data }  # jump table
       - { start: 0xB0A58, type: .rodata, name: overlays/lobby_task/unit_09AE5978, linker_section_order: .data }  # jump table
       - { start: 0xB0A70, type: .rodata, name: overlays/lobby_task/unit_09AE9B50, linker_section_order: .data }  # jump table
-      - [0xB0A8C, data, data_09B0FC8C]
+      - [0xB0A8C, .data, overlays/lobby_task/unit_09B0FC8C]
       - { start: 0xB0A90, type: .rodata, name: overlays/lobby_task/unit_09AEE5A8, linker_section_order: .data }  # jump table
       - { start: 0xB0AA8, type: .rodata, name: overlays/lobby_task/unit_09AEF798, linker_section_order: .data }  # jump table
       - { start: 0xB0AC8, type: .rodata, name: overlays/lobby_task/unit_09AF1728, linker_section_order: .data }  # jump table
       - { start: 0xB0AE8, type: .rodata, name: overlays/lobby_task/unit_09AF4120, linker_section_order: .data }  # jump table
-      - [0xB0B00, data, data_09B0FD00]
+      - [0xB0B00, .data, overlays/lobby_task/unit_09B0FD00]
       - { start: 0xb0d80, type: bss, vram: 0x09B0FF80, name: bss_09B0FF80 }
       - { start: 0xb0d80, type: .bss, vram: 0x09B0FFA8, name: overlays/lobby_task/unit_09A77F68 }
       - { start: 0xb0d80, type: bss, vram: 0x09B0FFA9, name: bss_09B0FFA9 }

@@ -68,7 +68,7 @@ segments:
       - [0x040, pad, pad_09A5F240]
       - [0x080, c, overlays/movie_task/unit_09A5F280]
       - [0x440, pad, pad_09A5F640]
-      - [0x480, data, data_09A5F680]
+      - [0x480, .data, overlays/movie_task/unit_09A5F680]
       - { start: 0x500, type: bss, vram: 0x09A5F700, name: bss_09A5F700 }
 
   - [0x500]

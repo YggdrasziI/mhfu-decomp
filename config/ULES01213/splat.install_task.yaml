@@ -79,8 +79,8 @@ segments:
       - [0x2B98, c, overlays/install_task/unit_09A61D98]
       - [0x3044, pad, pad_09A62244]
       - [0x3080, .data, overlays/install_task/unit_09A5FAB8]  # initialised local, 8-aligned
-      - [0x3090, data, data_09A62290]
+      - [0x3090, .data, overlays/install_task/unit_09A62290]
       - { start: 0x3180, type: .rodata, name: overlays/install_task/unit_09A5FAB8, linker_section_order: .data }  # jump table
-      - [0x31D8, data, data_09A623D8]
+      - [0x31D8, .data, overlays/install_task/unit_09A623D8]
 
   - [0x3200]

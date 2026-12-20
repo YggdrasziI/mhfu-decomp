@@ -1,0 +1,65 @@
+/* unit_09B0E078: module lobby_task (ULES01213), data 0x09B0E078-0x09B0E1F0
+ * Bounds (hypothesis): the initialised data of the module from this address,
+ * one global per label, raw words until their types are known.
+ */
+#pragma explicit_zero_data on /* all-zero globals stay in .data */
+typedef unsigned int u32;
+typedef unsigned char u8;
+
+u32 D_09B0E078_lobby_task[10] __attribute__((aligned(8))) = {
+    0x00000000, 0x40400000, 0x3F800000, 0x40400000,
+    0x40800000, 0x41700000, 0x3F800000, 0x41700000,
+    0xBF800000, 0x00000000,
+};
+
+u32 D_09B0E0A0_lobby_task[6] = {
+    0x00000000, 0x80FFFFFF, 0x00000004, 0x10FFFFFF,
+    0xFFFFFFFF, 0x00000000,
+};
+
+u32 D_09B0E0B8_lobby_task[10] = {
+    0x00000000, 0x3F000000, 0x3F000000, 0x3F800000,
+    0x40800000, 0x40A00000, 0x40A00000, 0x3F800000,
+    0xBF800000, 0x00000000,
+};
+
+u32 D_09B0E0E0_lobby_task[6] = {
+    0x00000000, 0xFFFFFFFF, 0x00000004, 0x10FFFFFF,
+    0xFFFFFFFF, 0x00000000,
+};
+
+u32 D_09B0E0F8_lobby_task[14] = {
+    0x00000000, 0x3F000000, 0x3F000000, 0x3F800000,
+    0x40000000, 0x40400000, 0x40400000, 0x3F800000,
+    0x40C00000, 0x3FC00000, 0x3FC00000, 0x3F800000,
+    0xBF800000, 0x00000000,
+};
+
+u32 D_09B0E130_lobby_task[8] = {
+    0x00000000, 0xFFFFFFFF, 0x00000002, 0xFFFFFFFF,
+    0x00000006, 0x00FFFFFF, 0xFFFFFFFF, 0x00000000,
+};
+
+u32 D_09B0E150_lobby_task[14] = {
+    0x00000000, 0x3E99999A, 0x3F800000, 0x3F800000,
+    0x40000000, 0x40400000, 0x3FC00000, 0x3F800000,
+    0x41000000, 0x40A00000, 0x00000000, 0x3F800000,
+    0xBF800000, 0x00000000,
+};
+
+u32 D_09B0E188_lobby_task[6] = {
+    0x00000000, 0xFFFFFFFF, 0x00000008, 0x10FFFFFF,
+    0xFFFFFFFF, 0x00000000,
+};
+
+u32 D_09B0E1A0_lobby_task[14] = {
+    0x00000000, 0x3E99999A, 0x3F800000, 0x3F800000,
+    0x40A00000, 0x40A00000, 0x40A00000, 0x3F800000,
+    0x41F00000, 0x40C00000, 0x40C00000, 0x3F800000,
+    0xBF800000, 0x00000000,
+};
+
+u32 D_09B0E1D8_lobby_task[6] = {
+    0x00000000, 0xA0608080, 0x0000001E, 0x00608080,
+    0xFFFFFFFF, 0x00000000,
+};
