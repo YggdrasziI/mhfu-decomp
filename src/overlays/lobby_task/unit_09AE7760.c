@@ -1,0 +1,49 @@
+/* unit_09AE7760: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09AE7760_lobby_task.
+ */
+
+typedef signed char s8;
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+typedef unsigned int u32;
+
+typedef struct EntU {
+    u16 v;
+    u16 unk2[3];
+} EntU;
+
+typedef struct EntS {
+    s16 v;
+    s16 unk2[3];
+} EntS;
+
+extern char *D_089CBBEC;
+extern char *D_089CC438;
+extern char *D_08A631A8;
+extern const u16 D_089AC9FE;
+extern EntU D_09B0B078_lobby_task[];
+extern EntU D_09B0B07A_lobby_task[];
+extern EntS D_09B0B07C_lobby_task[];
+extern EntS D_09B0B07E_lobby_task[];
+
+extern s32 func_0882A9DC(char *, u16, u16, s32);
+extern char *func_0885151C(char *, u16);
+extern void func_08890DE8(char *, s8, u8);
+extern void func_088915B0(char *, s16, s16, s8, char *, ...);
+
+static inline u8 has_flag(u32 x, u32 k) {
+    return (x & k) != 0;
+}
+
+void func_09AE7760_lobby_task(char *self) {
+    s32 i = 0;
+
+    if (has_flag(*(s32 *)(self + 0x30), 1) == 1) {
+        i = 1;
+    }
+    func_0882A9DC(D_089CBBEC, D_09B0B078_lobby_task[i].v, D_09B0B07A_lobby_task[i].v, 0x35);
+    func_08890DE8(D_08A631A8, 0xE, 0xE);
+    func_088915B0(D_08A631A8, D_09B0B07C_lobby_task[i].v, D_09B0B07E_lobby_task[i].v, 0, func_0885151C(D_089CC438, D_089AC9FE));
+}

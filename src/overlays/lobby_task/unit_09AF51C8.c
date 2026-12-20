@@ -1,0 +1,56 @@
+/* unit_09AF51C8: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09AF51C8_lobby_task.
+ */
+typedef int s32;
+typedef unsigned int u32;
+typedef short s16;
+typedef unsigned short u16;
+typedef unsigned char u8;
+typedef float f32;
+
+typedef struct Vec {
+    f32 x, y, z, w;
+} __attribute__((aligned(16))) Vec;
+
+typedef struct Obj {
+    char pad0[4];
+    struct Obj *next;
+    struct Obj *prev;
+    char *owner;
+    Vec pos;
+    char pad20[4];
+    u8 kind;
+    char pad25[3];
+    u8 step;
+    char pad29[2];
+    u8 b2B;
+    char *mdl;
+    char *tex;
+    char pad34[4];
+    s16 h38;
+    s16 h3A;
+    char pad3C[8];
+    char *node;
+    u32 flags;
+    char pad4C[12];
+    char pad58[8];
+    u16 part;
+    u16 life;
+    char pad64[12];
+    Vec base;
+    Vec speed;
+    Vec turn;
+    Vec ang;
+    Vec scale;
+    char *scaleKeys;
+    char *colKeys;
+} Obj;
+
+extern s32 D_089CBFFC;
+extern s32 func_0884CBD8(s32, s32, char *, char *, s32);
+
+void func_09AF51C8_lobby_task(Obj *o) {
+    if (o->h38 <= o->life) {
+        func_0884CBD8(D_089CBFFC, 5, o->node, o->node + 0x10, 0);
+    }
+}

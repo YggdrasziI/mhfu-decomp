@@ -1,0 +1,31 @@
+/* unit_09AF8A78: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09AF8A78_lobby_task.
+ * Behaviour 0: timer, then its step member at +0x60.
+ */
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+typedef unsigned int u32;
+typedef float f32;
+
+struct C { void func_09AF8B10_lobby_task(); };
+typedef void (C::*PMF)();
+#define F(T, p, o) (*(T *)((char *)(p) + (o)))
+
+extern "C" {
+extern char *D_08A631A0;
+extern u16 func_088900C4(char *, s32);
+
+void func_09AF8A78_lobby_task(char *o) {
+    PMF pm;
+
+    F(s32, o, 0x38) = 0;
+    F(u16, o, 0x42) = func_088900C4(D_08A631A0, 1) % 30 + 30;
+    pm = &C::func_09AF8B10_lobby_task;
+    if (pm) {
+        F(PMF, o, 0x60) = pm;
+    }
+}
+
+}

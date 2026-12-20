@@ -1,0 +1,112 @@
+/* unit_09B8AF90: module game_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09B8AF90_game_task.
+ */
+typedef int s32;
+typedef unsigned int u32;
+typedef short s16;
+typedef unsigned short u16;
+typedef signed char s8;
+typedef unsigned char u8;
+typedef float f32;
+
+typedef struct Vec {
+    f32 x, y, z, w;
+} __attribute__((aligned(16))) Vec;
+
+struct Obj;
+typedef void (Obj::*PMF)();
+
+typedef struct Part {
+    s32 w0;
+    s32 flags;      /* 0x04 */
+    char pad8[8];
+    s32 w10;        /* 0x10 */
+    char pad14[0xC];
+    Vec pos;        /* 0x20 */
+    struct Obj *self; /* 0x30 */
+    PMF draw;       /* 0x34 */
+} Part;
+
+typedef struct Obj {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    struct Obj *next; /* 0x04 */
+    struct Obj *prev; /* 0x08 */
+    u8 bC;
+    u8 kind;        /* 0x0D */
+    u8 bE;
+    u8 bF;
+    char *owner;    /* 0x10 */
+    u8 b14;
+    u8 b15;
+    char pad16[2];
+    u16 id;         /* 0x18 */
+    char pad1A[3];
+    u8 b1D;
+    char pad1E[8];
+    u8 b26;
+    char pad27[0xD];
+    s32 w34;
+    s32 w38;
+    char pad3C[4];
+    Vec pos;        /* 0x40 */
+    Vec old;        /* 0x50 */
+    char pad60[6];
+    u16 h66;
+    char pad68[0xF];
+    u8 b77;
+    PMF step;       /* 0x78 */
+    Part *part;     /* 0x84 */
+    char pad88[2];
+    u8 b8A;
+    u8 state;       /* 0x8B */
+    char pad8C[4];
+    s32 rx;         /* 0x90 */
+    s32 ry;
+    s32 rz;
+    char pad9C[4];
+    Vec vel;        /* 0xA0 */
+    Vec acc;        /* 0xB0 */
+    char padC0[2];
+    s16 timer;      /* 0xC2 */
+    s16 hC4;
+    char padC6[0xA];
+    u16 hD0;
+    char padD2[0xE];
+    u8 bE0;
+} Obj;
+
+extern "C" {
+
+extern char *D_09C18FD0_game_task;
+extern void func_09B66CF8_game_task(char *, Part *);
+
+static inline void set_step(Obj *o) {
+    PMF pm = &Obj::v12;
+
+    if (pm) {
+        o->step = pm;
+    }
+}
+
+void func_09B8AF90_game_task(Obj *o) {
+    o->b14 = 0;
+    if (o->part != 0) {
+        func_09B66CF8_game_task(D_09C18FD0_game_task, o->part);
+        o->part = 0;
+    }
+    set_step(o);
+}
+
+}

@@ -1,0 +1,21 @@
+/* unit_09B8A170: module game_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09B8A170_game_task.
+ */
+typedef signed int s32;
+typedef unsigned char u8;
+
+extern s32 D_089CBFFC;
+extern s32 func_0884CBD8(s32, u8, char *, char *, s32);
+extern void func_09B671B0_game_task(char *, s32);
+
+void func_09B8A170_game_task(char *arg0, s32 arg1) {
+    char *p = *(char **)(arg0 + 0x84);
+
+    if (p != 0 && (s32)((*(s32 *)(p + 4) & 4) != 0) == 0) {
+        func_0884CBD8(D_089CBFFC, *(u8 *)(arg0 + 0xE0), p, p + 0x20, 0);
+        if ((u8)arg1 == 0) {
+            *(s32 *)(*(char **)(arg0 + 0x84) + 4) |= 4;
+        }
+    }
+    func_09B671B0_game_task(arg0, arg1);
+}

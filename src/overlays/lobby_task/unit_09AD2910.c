@@ -1,0 +1,82 @@
+/* unit_09AD2910: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09AD2910_lobby_task.
+ */
+#pragma optimize_for_size off
+
+typedef int s32;
+typedef unsigned int u32;
+typedef signed char s8;
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef float f32;
+
+extern char *D_089CC438;
+extern char *D_08A631A0;
+extern char *D_09CFB898;
+extern u16 func_088900C4(char *, s32);
+extern void func_09C1B7B0(char *, s32, s32);
+extern void func_09AD2B00_lobby_task(char *);
+extern void func_09AD2B90_lobby_task(char *);
+extern void func_09AD2BE8_lobby_task(char *);
+extern void func_09AD2C78_lobby_task(char *);
+extern void func_09AD2CF8_lobby_task(char *);
+
+typedef struct Ent {
+    s8 state;
+    char pad[0x6F];
+} Ent;
+
+typedef struct Game {
+    char pad[0x696FC];
+    Ent ent[18];
+} Game;
+
+void func_09AD2910_lobby_task(char *p) {
+    if (*(u8 *)(p + 0x1D5) == 0) {
+        s32 base;
+        s32 i;
+        *(f32 *)(p + 0x488) = 1.0f;
+        *(u8 *)(p + 0x4EE) = 0;
+        *(f32 *)(p + 0x200) = 4900.0f + 65.0f * *(u16 *)(p + 0x1E6);
+        func_09C1B7B0(D_09CFB898, *(u16 *)(p + 0x1E6), 1);
+        if (*(s8 *)(&((Ent *)(D_089CC438 + 0x696FC))[*(u16 *)(p + 0x1E6)].state) == 3) {
+            *(u8 *)(p + 0x4FB) = 1;
+            *(f32 *)(p + 0x204) = 90.0f;
+            *(f32 *)(p + 0x208) = 4940.0f;
+        } else {
+            *(u8 *)(p + 0x4FB) = 0;
+            *(f32 *)(p + 0x204) = 0.0f;
+            *(f32 *)(p + 0x208) = 5025.0f;
+        }
+        *(s32 *)(p + 0x1F4) = 0;
+        base = func_088900C4(D_08A631A0, 1) % 5;
+        for (i = 0; i < 5; i++) {
+            s32 k = (base + i) % 5;
+            s32 bit = 1 << k;
+            if ((*(u8 *)(D_09CFB898 + 1) & bit) == 0) {
+                *(u8 *)(D_09CFB898 + 1) |= bit;
+                *(u8 *)(p + 0x1D7) = k;
+                break;
+            }
+        }
+    }
+    switch (*(u8 *)(p + 0x1D7)) {
+    case 0:
+    default:
+        func_09AD2B00_lobby_task(p);
+        break;
+    case 1:
+        func_09AD2B90_lobby_task(p);
+        break;
+    case 2:
+        func_09AD2BE8_lobby_task(p);
+        break;
+    case 3:
+        func_09AD2C78_lobby_task(p);
+        break;
+    case 4:
+        func_09AD2CF8_lobby_task(p);
+        break;
+    }
+}

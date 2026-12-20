@@ -1,0 +1,15 @@
+/* unit_09B9E990: module game_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09B9E990_game_task.
+ */
+typedef int s32;
+typedef unsigned int u32;
+typedef short s16;
+typedef unsigned short u16;
+typedef signed char s8;
+typedef unsigned char u8;
+typedef float f32;
+
+void func_09B9E990_game_task(char *p, char *o) {
+    *(s8 *)(o + 0x13CC) += 1;
+    *(u8 *)(p + 0x8B) = 2;
+}

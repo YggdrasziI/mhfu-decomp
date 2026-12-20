@@ -1,0 +1,27 @@
+/* unit_09AB0C58: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09AB0C58_lobby_task.
+ */
+
+typedef int s32;
+typedef short s16;
+typedef signed char s8;
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef float f32;
+
+typedef struct {
+    s8 b[8];
+} Id8;
+
+extern char *D_09A0B544;
+extern Id8 func_0889E1E0(s32);
+extern void func_0889D8A8(char *, char *, s32, s32 *);
+
+void func_09AB0C58_lobby_task(s32 unused, s32 value) {
+    u8 p[2];
+    s8 id[8];
+
+    p[0] = value;
+    *(Id8 *)id = func_0889E1E0((s32)D_09A0B544);
+    func_0889D8A8(D_09A0B544, (char *)id, 11, (s32 *)p);
+}

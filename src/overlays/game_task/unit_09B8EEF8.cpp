@@ -1,0 +1,68 @@
+/* unit_09B8EEF8: module game_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09B8EEF8_game_task.
+ */
+typedef int s32;
+typedef unsigned int u32;
+typedef short s16;
+typedef unsigned short u16;
+typedef unsigned char u8;
+typedef float f32;
+typedef struct { f32 a, b; } F2;
+typedef struct { f32 a, b, c; } F3;
+struct C { void m(); };
+typedef void (C::*PMF)();
+
+typedef struct Vec {
+    f32 x, y, z, w;
+} __attribute__((aligned(16))) Vec;
+
+extern "C" {
+
+extern char *D_09D1A060;
+extern F2 D_09C061E0_game_task;
+extern f32 D_09C061E8_game_task;
+extern s32 __ptmf_test(f32 *);
+extern void func_09B67B98_game_task(char *);
+extern void func_09B67BB8_game_task(char *);
+extern f32 func_09C3FB70(char *, Vec *, s32);
+
+static inline void vec_copy(Vec *src, Vec *dst) {
+    asm {
+        lv.q C000, 0(src)
+        sv.q C000, 0(dst)
+    }
+}
+
+/* One inline per constant {0, -1, function}. */
+#define SET_STATE(name, d0, d8)                     \
+    static inline void name(char *o) {              \
+        F3 pmf;                                     \
+                                                    \
+        pmf.a = d0.a;                               \
+        pmf.b = d0.b;                               \
+        pmf.c = d8;                                 \
+        if (__ptmf_test((f32 *)&pmf) != 0) {        \
+            *(PMF *)(o + 0x78) = *(PMF *)&pmf;      \
+        }                                           \
+    }
+
+SET_STATE(set_1E0, D_09C061E0_game_task, D_09C061E8_game_task)
+
+void func_09B8EEF8_game_task(char *o) {
+    f32 y;
+
+    vec_copy((Vec *)(o + 0x40), (Vec *)(o + 0x50));
+    *(u8 *)(o + 0x1D) = 99;
+    if (*(s16 *)(o + 0xC2) < 20) {
+        func_09B67B98_game_task(o);
+    } else {
+        func_09B67BB8_game_task(o);
+    }
+    y = func_09C3FB70(D_09D1A060, (Vec *)(o + 0x40), 0);
+    if (*(f32 *)(o + 0x44) <= y) {
+        *(u8 *)(o + 0x1D) = 0;
+        set_1E0(o);
+    }
+}
+
+}

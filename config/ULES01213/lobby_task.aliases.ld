@@ -48,3 +48,13 @@ func_09A77168_lobby_task__1CFv = func_09A77168_lobby_task;
 func_09A77450_lobby_task__1CFv = func_09A77450_lobby_task;
 func_09A77F68_lobby_task__1CFv = func_09A77F68_lobby_task;
 func_09A78518_lobby_task__1CFv = func_09A78518_lobby_task;
+func_09ADB2C8_lobby_task__1CFv = func_09ADB2C8_lobby_task;
+func_09ADCA48_lobby_task__1CFv = func_09ADCA48_lobby_task;
+func_09ADCBD0_lobby_task__1CFv = func_09ADCBD0_lobby_task;
+func_09ADD010_lobby_task__1CFv = func_09ADD010_lobby_task;
+func_09AF8B10_lobby_task__1CFv = func_09AF8B10_lobby_task;
+func_09AF8C00_lobby_task__1CFv = func_09AF8C00_lobby_task;
+func_09AF8E80_lobby_task__1CFv = func_09AF8E80_lobby_task;
+func_09AF90C8_lobby_task__1CFv = func_09AF90C8_lobby_task;
+/* BOOT.BIN symbol that only the data of unit_09AE3D30 refers to. */
+D_089AC604 = 0x089AC604;

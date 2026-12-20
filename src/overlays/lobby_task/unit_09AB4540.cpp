@@ -1,0 +1,121 @@
+/* unit_09AB4540: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09AB4540_lobby_task.
+ */
+/* State byte at +0x1D5; the word at D_09CFBBF0 + 8 is the step shared by the scene. */
+
+#pragma optimize_for_size off
+
+typedef int s32;
+typedef unsigned int u32;
+typedef short s16;
+typedef unsigned short u16;
+typedef signed char s8;
+typedef unsigned char u8;
+typedef float f32;
+
+/* Placeholder class: only the virtual method at vtable +0x6C is used. */
+struct Obj {
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual void v24();
+    virtual void v28();
+    virtual void v2C();
+    virtual void v30();
+    virtual void v34();
+    virtual void v38();
+    virtual void v3C();
+    virtual void v40();
+    virtual void v44();
+    virtual void v48();
+    virtual void v4C();
+    virtual void v50();
+    virtual void v54();
+    virtual void v58();
+    virtual void v5C();
+    virtual void v60();
+    virtual void v64();
+    virtual void v68();
+    virtual void v6C(s32 kind, u16 id, s32 arg);
+};
+
+extern "C" {
+
+extern char *D_09CFBBF0;
+extern char *D_09B23940_lobby_task;
+extern char *D_08A62D8C;
+extern char *D_09A4F060;
+extern u16 D_09B07CB0_lobby_task[][2];
+extern u16 D_09B07CB2_lobby_task[][2];
+
+extern void func_088D5C74(char *, s32, s32, s32);
+extern void func_08882E24(char *, s32, s32, s32);
+extern void func_088C60FC(char *, s32, char *, s32, s32, s32);
+
+#define W(o, k) (*(s32 *)((o) + (k)))
+#define F(o, k) (*(f32 *)((o) + (k)))
+#define UH(o, k) (*(u16 *)((o) + (k)))
+#define B(o, k) (*(u8 *)((o) + (k)))
+#define SB(o, k) (*(s8 *)((o) + (k)))
+
+void func_09AB4540_lobby_task(char *p) {
+    s32 i;
+
+    if (B(p, 0x1D5) > 0 && W(D_09CFBBF0, 8) == 4) {
+        switch (SB(D_09B23940_lobby_task, 6)) {
+        case 0:
+            func_088D5C74(p, 0x72B, 0, 0x1E);
+            break;
+        case 1:
+            func_088D5C74(p, 0x72C, 0, 0x1E);
+            break;
+        case 2:
+            func_088D5C74(p, 0x72D, 0, 0x42);
+            break;
+        case 3:
+            func_088D5C74(p, 0x72E, 0, 0x66);
+            break;
+        }
+        B(p, 0x1D5) = 3;
+    }
+    switch (B(p, 0x1D5)) {
+    case 0:
+        F(p, 0x200) = 8170.0f;
+        F(p, 0x204) = 98.0f;
+        F(p, 0x208) = 9690.0f;
+        F(p, 0x20C) = 0.0f;
+        F(p, 0x210) = F(p, 0x200);
+        F(p, 0x214) = F(p, 0x204);
+        F(p, 0x218) = F(p, 0x208);
+        F(p, 0x21C) = F(p, 0x20C);
+        UH(p, 0x320) = W(p, 0x1F4) = 0x8000;
+        func_088D5C74(p, 0x729, 0, 0);
+        func_088C60FC(D_09A4F060, 2, p, B(D_09B23940_lobby_task, 6), 0, 0);
+        W(p, 0x410) &= ~1;
+        B(p, 0x1D5)++;
+        break;
+    case 1:
+        if (!(UH(p, 0xBC) & 1)) {
+            func_088D5C74(p, 0x72A, 4, 0);
+            B(p, 0x1D5)++;
+        }
+        break;
+    case 2:
+    default:
+        if (!(UH(p, 0xBC) & 1)) {
+            i = SB(D_09B23940_lobby_task, 6);
+            func_08882E24(D_08A62D8C, 1, D_09B07CB0_lobby_task[i][0], D_09B07CB2_lobby_task[i][0]);
+            W(D_09CFBBF0, 8) = 3;
+            ((Obj *)p)->v6C(8, i + 0x11, 0);
+        }
+        break;
+    case 3:
+        break;
+    }
+}
+
+}

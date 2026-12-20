@@ -1,0 +1,16 @@
+/* unit_09AB07D8: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09AB07D8_lobby_task.
+ */
+
+typedef int s32;
+typedef short s16;
+typedef signed char s8;
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef float f32;
+
+s32 func_09AB07D8_lobby_task(char *o) {
+    s32 id = 0;
+
+    return *(u16 *)(o + 0x1E6) == id;
+}

@@ -1,0 +1,51 @@
+/* unit_09AABAC0: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09AABAC0_lobby_task.
+ */
+
+typedef int s32;
+typedef unsigned int u32;
+typedef signed char s8;
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef float f32;
+
+extern char *D_089CC438;
+extern char *D_09B22D70_lobby_task;
+extern void func_08865ADC(char *, s32, s32, s32);
+extern void func_088D5C74(char *, s32, s32, s32);
+extern void func_09A7B870_lobby_task(char *);
+extern void func_09AAEEA8_lobby_task(char *, s32, s32);
+extern void func_09AAF628_lobby_task(char *, s32);
+extern void func_09AAF7A0_lobby_task(char *);
+extern s32 func_09AB13C0_lobby_task(char *);
+
+void func_09AABAC0_lobby_task(char *p) {
+    s32 r;
+
+    if (*(u8 *)(D_089CC438 + 0x28) != *(u16 *)(p + 0x1E6)) {
+        func_09AAEEA8_lobby_task(p, 0, 0);
+        return;
+    }
+    switch (*(u8 *)(p + 0x1D5)) {
+    case 0:
+        *(u8 *)(p + 0x1D5) += 1;
+        func_08865ADC(p, 0, 0, 0);
+        *(s32 *)(p + 0x3F4) = 0;
+        func_088D5C74(p, 0x1AB, 0, 0);
+        *(s32 *)(p + 0x414) = 0x3C;
+        break;
+    case 1:
+        break;
+    }
+    func_09AAF628_lobby_task(p, 3);
+    if (*(s32 *)D_09B22D70_lobby_task != 0x1F) {
+        *(u8 *)(p + 0x111C) = 0;
+        r = func_09AB13C0_lobby_task(p);
+        if (r == 1) {
+            func_09AAF7A0_lobby_task(p);
+        } else if (r == 2) {
+            func_09A7B870_lobby_task(D_09B22D70_lobby_task);
+        }
+    }
+}

@@ -1,0 +1,28 @@
+/* unit_09AAE270: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09AAE270_lobby_task.
+ */
+
+typedef int s32;
+typedef unsigned int u32;
+typedef signed char s8;
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef float f32;
+
+extern char *D_089CC438;
+extern char *D_09B22D70_lobby_task;
+extern char *D_09B0FF80_lobby_task;
+extern s32 func_09A60FC8_lobby_task(char *);
+extern void func_09AAF5D8_lobby_task(char *);
+extern void func_09AAD250_lobby_task(char *);
+
+void func_09AAE270_lobby_task(char *p) {
+    if (*(u16 *)(p + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) {
+        if (*(s32 *)D_09B22D70_lobby_task == 0x18 || (u8)func_09A60FC8_lobby_task(D_09B0FF80_lobby_task) == 1) {
+            func_09AAF5D8_lobby_task(p);
+        } else if (*(u8 *)(D_09B22D70_lobby_task + 8) == 0) {
+            func_09AAD250_lobby_task(p);
+        }
+    }
+}

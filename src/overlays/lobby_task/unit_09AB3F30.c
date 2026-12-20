@@ -1,0 +1,178 @@
+/* unit_09AB3F30: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09AB3F30_lobby_task.
+ */
+/* State byte at +0x1D5: aims (angle at +0x320, height at +0x2C4) and draws the prompt. */
+
+#pragma optimize_for_size off
+
+typedef int s32;
+typedef unsigned int u32;
+typedef short s16;
+typedef unsigned short u16;
+typedef signed char s8;
+typedef unsigned char u8;
+typedef float f32;
+
+extern char *D_09CFBBF0;
+extern char *D_09B23940_lobby_task;
+extern char *D_09B22D70_lobby_task;
+extern char *D_09A4F060;
+extern char *D_089CBBE4;
+extern char *D_089CBBEC;
+extern char *D_089CC438;
+extern char *D_08A631A8;
+extern char *D_09D19760;
+extern u16 D_09B04DE0_lobby_task[];
+extern u16 D_09B05288_lobby_task[];
+extern char D_09B07CA8_lobby_task[];
+
+extern void func_088C60FC(char *, s32, char *, s32, s32, s32);
+extern void func_08813388(char *, s32);
+extern void func_08813560(char *, s8, s32, s8);
+extern char *func_09C33980(char *, s32);
+extern void func_08890E08(char *, s8);
+extern void func_08825DA8(char *);
+extern void func_08890E38(char *, s8);
+extern void func_08890DE8(char *, s8, u8);
+extern void func_08891474(char *, s16, s16, char *, ...);
+extern s32 func_08890E48(char *, char *);
+extern void func_08838B08(char *, s16, s16, s16, s16, u32, s32);
+extern void func_0882A9DC(char *, u16, u16, s32);
+extern void func_09AAEE70_lobby_task(char *, s32, s32, s32);
+extern char *func_09A7B790_lobby_task(char *, u16);
+extern s32 func_09A93AF8_lobby_task(char *);
+extern void func_09AB5098_lobby_task(char *);
+
+#define W(o, k) (*(s32 *)((o) + (k)))
+#define F(o, k) (*(f32 *)((o) + (k)))
+#define H(o, k) (*(s16 *)((o) + (k)))
+#define UH(o, k) (*(u16 *)((o) + (k)))
+#define B(o, k) (*(u8 *)((o) + (k)))
+#define SB(o, k) (*(s8 *)((o) + (k)))
+
+static inline f32 flip(f32 d) {
+    if (SB(D_089CC438, 0x6ADDF) == 2) {
+        return -d;
+    }
+    return d;
+}
+
+void func_09AB3F30_lobby_task(char *p) {
+    char *g;
+    char *s;
+    char *e;
+    s32 i;
+    s32 n;
+    s32 v;
+    s16 w;
+    f32 d;
+
+    switch (B(p, 0x1D5)) {
+    case 0:
+        W(p, 0x614) |= 0x1000;
+        B(p, 0x1D5)++;
+        break;
+    case 1:
+        if (W(p, 0x484) & 0x4000) {
+            if (F(p, 0x2C4) > 0.0f) {
+                n = (u32)(78.0f + 55.0f * (0.02f * F(p, 0x2C4)));
+            } else {
+                n = (u32)(78.0f + 55.0f * (0.01f * F(p, 0x2C4)));
+            }
+            func_088C60FC(D_09A4F060, 0, p, n, 0, 0);
+            B(p, 0x1D6) = 0x28;
+            B(p, 0x1D5)++;
+        } else if (W(p, 0x480) & 0xF00000) {
+            if (UH(p, 0x49E) >= 0x28) {
+                v = 0x4C;
+                if (UH(p, 0x49E) >= 0x7B) {
+                    W(p, 0x618)++;
+                } else {
+                    W(p, 0x618) = 0;
+                }
+                if (UH(p, 0x49E) >= 0x7B && *(u32 *)(p + 0x618) >= 12) {
+                    v = 0x190;
+                } else if (UH(p, 0x49E) >= 0x5A) {
+                    v = 0xD7;
+                } else if (UH(p, 0x49E) >= 0x3C) {
+                    v = 0x80;
+                }
+                if (W(p, 0x480) & 0x800000) {
+                    B(p, 0x564) = 10;
+                    if (SB(D_089CC438, 0x6ADDF) == 2) {
+                        UH(p, 0x320) = UH(p, 0x320) - v;
+                    } else {
+                        UH(p, 0x320) = UH(p, 0x320) + v;
+                    }
+                }
+                if (W(p, 0x480) & 0x200000) {
+                    B(p, 0x564) = 10;
+                    if (SB(D_089CC438, 0x6ADDF) == 2) {
+                        UH(p, 0x320) = UH(p, 0x320) + v;
+                    } else {
+                        UH(p, 0x320) = UH(p, 0x320) - v;
+                    }
+                }
+                if (H(p, 0x320) > 0x238E) {
+                    H(p, 0x320) = 0x238E;
+                } else if (H(p, 0x320) < -0x71B) {
+                    UH(p, 0x320) = -0x71B;
+                }
+                if (W(p, 0x480) & 0x500000) {
+                    d = 4.0f;
+                    d = flip(d);
+                    if (W(p, 0x480) & 0x100000) {
+                        F(p, 0x2C4) += d;
+                    } else {
+                        F(p, 0x2C4) -= d;
+                    }
+                    if (F(p, 0x2C4) > 50.0f) {
+                        F(p, 0x2C4) = 50.0f;
+                    } else if (F(p, 0x2C4) < -100.0f) {
+                        F(p, 0x2C4) = -100.0f;
+                    }
+                    B(p, 0x564) = 5;
+                }
+            }
+        }
+        func_09AB5098_lobby_task(p);
+        H(p, 0x680) = (s32)(0.5f + 65536.0f * (10.0f * (F(p, 0x2C4) / 100.0f)) / 360.0f);
+        g = D_089CBBEC;
+        B(g, 0x534) = 9;
+        func_08890E08(D_08A631A8, 0);
+        func_08825DA8(g);
+        func_08890E38(D_08A631A8, 0);
+        func_08890DE8(D_08A631A8, 14, 14);
+        w = 0x78;
+        s = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04DE0_lobby_task[0]);
+        func_08891474(D_08A631A8, 0x24, 0x12, D_09B07CA8_lobby_task, s,
+                      func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05288_lobby_task[0]));
+        s = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05288_lobby_task[0]);
+        if (s != 0) {
+            w = (func_08890E48(D_08A631A8, s) + 4) * 7 + 0x24;
+        }
+        func_08838B08(D_089CBBEC, 0, 0x10, w, 0x10, 0x801D3905, 0);
+        func_0882A9DC(D_089CBBEC, 0x10, 0x10, 0x33);
+        break;
+    case 2:
+    default:
+        B(p, 0x1D6)--;
+        if (B(p, 0x1D6) == 0) {
+            func_08813388(D_089CBBE4, 1);
+            func_08813560(D_089CBBE4, 0x58, 0, 0);
+            n = W(D_09D19760, 0x19034);
+            for (i = 0; i < n; i++) {
+                e = func_09C33980(D_09D19760, i);
+                if ((u8)((W(e, 0x20) & 0xFF000000) >> 24) == 8) {
+                    W(e, 0x48) |= 8;
+                }
+            }
+            B(D_09B23940_lobby_task, 6) = func_09A93AF8_lobby_task(D_09B23940_lobby_task);
+            B(p, 0x564) = 0;
+            W(p, 0x614) &= ~0x1000;
+            W(D_09CFBBF0, 8) = 2;
+            func_09AAEE70_lobby_task(p, 8, 0x10, 0);
+        }
+        break;
+    }
+}

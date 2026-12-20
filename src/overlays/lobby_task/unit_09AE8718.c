@@ -1,0 +1,27 @@
+/* unit_09AE8718: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09AE8718_lobby_task.
+ */
+
+typedef signed char s8;
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+typedef unsigned int u32;
+typedef float f32;
+
+extern char *D_089CC438;
+
+/* -1: empty cell, 0: worn, 1: free. */
+s32 func_09AE8718_lobby_task(char *self, u16 cell) {
+    char *g = D_089CC438 + 0x4A0;
+
+    if (*(u8 *)(g + cell * 0xC + 0xA8) == 0) {
+        return -1;
+    }
+    if (cell == *(u16 *)(g + 0x4022) || cell == *(u16 *)(g + 0x4024) || cell == *(u16 *)(g + 0x4026) ||
+        cell == *(u16 *)(g + 0x4028) || cell == *(u16 *)(g + 0x402A) || cell == *(u16 *)(g + 0x4020)) {
+        return 0;
+    }
+    return 1;
+}

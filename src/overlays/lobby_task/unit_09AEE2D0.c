@@ -1,0 +1,30 @@
+/* unit_09AEE2D0: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09AEE2D0_lobby_task.
+ */
+typedef signed char s8;
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+typedef unsigned int u32;
+typedef unsigned long long u64;
+typedef float f32;
+
+extern char *D_089CC438;
+static inline u8 flag(u8 f, s32 m) {
+    return (f & m) != 0;
+}
+
+/* Bit 0 of the flags at +0x6AC3D gives 1, bit 2 gives 2. */
+u8 func_09AEE2D0_lobby_task(char *arg0) {
+    u8 n = 0;
+    u8 f = *(u8 *)(D_089CC438 + 0x6AC3D);
+
+    if (flag(f, 1) == 1) {
+        n += 1;
+    }
+    if (flag(f, 4) == 1) {
+        n += 2;
+    }
+    return n;
+}

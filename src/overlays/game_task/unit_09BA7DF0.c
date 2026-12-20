@@ -1,0 +1,63 @@
+/* unit_09BA7DF0: module game_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09BA7DF0_game_task.
+ */
+typedef signed char s8;
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+typedef unsigned int u32;
+typedef float f32;
+
+#define B(o, k) (*(u8 *)((o) + (k)))
+
+extern void func_09BA7EF8_game_task(char *, s32);
+extern void func_09BA8350_game_task(char *, s32);
+extern void func_09BA8600_game_task(char *);
+extern void func_09BA8718_game_task(char *);
+extern void func_09BA87D8_game_task(char *, s32);
+extern void func_09BA8AC0_game_task(char *);
+
+void func_09BA7DF0_game_task(char *p) {
+    switch (B(p, 0x299)) {
+    case 0:
+        func_09BA7EF8_game_task(p, 0);
+        break;
+    case 1:
+        func_09BA8350_game_task(p, 0);
+        break;
+    case 2:
+        func_09BA8600_game_task(p);
+        break;
+    case 3:
+        func_09BA8718_game_task(p);
+        break;
+    case 4:
+        func_09BA87D8_game_task(p, 0);
+        break;
+    case 5:
+        func_09BA8AC0_game_task(p);
+        break;
+    case 6:
+        func_09BA7EF8_game_task(p, 1);
+        break;
+    case 7:
+        func_09BA7EF8_game_task(p, 2);
+        break;
+    case 8:
+        func_09BA7EF8_game_task(p, 3);
+        break;
+    case 9:
+        func_09BA8350_game_task(p, 1);
+        break;
+    case 10:
+        func_09BA8350_game_task(p, 2);
+        break;
+    case 11:
+        func_09BA87D8_game_task(p, 1);
+        break;
+    case 12:
+        func_09BA87D8_game_task(p, 2);
+        break;
+    }
+}

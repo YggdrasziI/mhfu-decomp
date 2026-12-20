@@ -1,0 +1,64 @@
+/* unit_09BB5DD8: module game_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09BB5DD8_game_task.
+ */
+
+typedef int s32;
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+
+#define U8(p, o) (*(u8 *)((p) + (o)))
+#define U16(p, o) (*(u16 *)((p) + (o)))
+#define S16(p, o) (*(s16 *)((p) + (o)))
+#define S32(p, o) (*(s32 *)((p) + (o)))
+
+extern "C" {
+
+extern char *D_089CC438;
+extern void func_088D5C74(char *, s32, s32, s32);
+extern void func_09A6F4C0_game_task(char *, s32, s16, s16);
+extern void func_09A67778_game_task(char *, u16, s32, s32);
+extern void func_08865A64(char *, s32);
+extern s32 func_09AA5EB0_game_task(char *);
+extern void func_09BB67C8_game_task(char *, s32);
+extern u8 func_09BB6A68_game_task(char *);
+extern void func_09BB6C10_game_task(char *);
+extern void func_09BB6C40_game_task(char *);
+
+static inline bool is_self(char *p) {
+    return U16(p, 0x1E6) == U8(D_089CC438, 0x28);
+}
+
+void func_09BB5DD8_game_task(char *p) {
+    switch (U8(p, 0x1D5)) {
+    case 0:
+        U8(p, 0x1D5) += 1;
+        func_088D5C74(p, 0x3F1, 4, 0);
+        func_09A6F4C0_game_task(p, 0, 0, 0);
+        func_08865A64(p, 0x2001000);
+        S32(p, 0x414) = 0;
+        func_09BB6C10_game_task(p);
+        break;
+    case 1:
+    default:
+        func_09BB6C10_game_task(p);
+        if (is_self(p) == 1) {
+            if (func_09AA5EB0_game_task(p) == 0) {
+                func_09A67778_game_task(p, 1, 9, 4);
+            } else if (S32(p, 0x1124) != 2 || S16(p, 0x55A) <= 0) {
+                if (func_09BB6A68_game_task(p) == 0) {
+                    func_09BB6C40_game_task(p);
+                    func_09A67778_game_task(p, 1, 0xE, 4);
+                } else {
+                    func_09BB6C40_game_task(p);
+                    func_09A67778_game_task(p, 1, 0, 4);
+                }
+            } else {
+                func_09BB67C8_game_task(p, 0);
+            }
+        }
+        break;
+    }
+}
+
+}

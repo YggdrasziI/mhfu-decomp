@@ -1,0 +1,20 @@
+/* unit_09B00B88: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09B00B88_lobby_task.
+ * Queues the object for drawing while its active flag is set.
+ * Names are hypotheses read from the code.
+ */
+
+typedef int s32;
+
+extern s32 D_089CBFFC;
+extern s32 func_0884CBD8(s32, s32, char *, char *, s32);
+
+static inline unsigned char is_active(char *o) {
+    return (*(s32 *)(o + 4) & 1) != 0;
+}
+
+void func_09B00B88_lobby_task(char *o) {
+    if (is_active(o) == 1) {
+        func_0884CBD8(D_089CBFFC, 7, o, o + 0x50, 0);
+    }
+}

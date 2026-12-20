@@ -1,0 +1,15 @@
+/* unit_09ADF580: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09ADF580_lobby_task.
+ */
+typedef unsigned char u8;
+typedef signed short s16;
+typedef signed int s32;
+
+extern s32 D_08A62C50;
+
+extern s32 func_0885B5B8(s32, s16, s16, s32, s32, s32);
+
+/* Returns 1 when the two items have a combination. */
+u8 func_09ADF580_lobby_task(s32 unused, s32 a, s32 b, s32 arg3) {
+    return func_0885B5B8(D_08A62C50, a, b, 0, 1, arg3) != 0;
+}

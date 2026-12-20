@@ -1,0 +1,180 @@
+/* unit_09AE18D8: module lobby_task (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09AE18D8_lobby_task.
+ *
+ * One step of the armour pigment choice: part list, then value list.
+ */
+
+typedef signed char s8;
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+typedef unsigned int u32;
+
+typedef struct Color {
+    u8 lo : 4;
+    u8 hi : 4;
+    u8 r;
+    u8 g;
+    u8 b;
+} Color;
+
+typedef struct Menu {
+    char pad0[0x30];
+    s32 flags;
+    u8 unk34;
+    char pad35[2];
+    u8 unk37;
+    char pad38;
+    u8 unk39;
+    u8 unk3A;
+    char pad3B[5];
+    u16 unk40[2];
+    u16 unk44;
+    char pad46;
+    u8 unk47;
+    s32 unk48;
+    char pad4C[8];
+    u8 unk54;
+    char pad55[2];
+    u8 unk57;
+    s16 unk58;
+    char pad5A[2];
+    s8 unk5C;
+    u8 unk5D;
+    u8 unk5E;
+    u8 unk5F;
+    u8 unk60;
+    char pad61[4];
+    u8 unk65;
+    u8 unk66;
+    u8 unk67;
+    u8 unk68;
+    u8 unk69;
+    u8 unk6A;
+    Color unk6B[5];
+    u8 unk7F;
+} Menu;
+
+typedef struct G {
+    char pad0[0x28];
+    u8 unk28;
+    char pad29[0x6AC14];
+    u8 unk6AC3D;
+    Color color[5];
+} G;
+
+extern "C" {
+
+extern G *D_089CC438;
+extern char *D_089CBBEC;
+extern s32 D_08A62D8C;
+extern s32 D_09A4F0C4;
+
+extern s32 func_0881C2E4(char *, u8 *, u16, u8);
+extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void func_088DA974(char *, char *, s32);
+extern char *func_088DCEBC(s32, s32);
+extern u8 func_09AEE320_lobby_task(Menu *, u8, u8);
+extern u8 func_09AEE5A8_lobby_task(Menu *, u8);
+
+static inline Color get_color(u8 i) {
+    return D_089CC438->color[i];
+}
+
+static inline void put_color(u8 i, Color *c) {
+    G *g = D_089CC438;
+
+    *(u8 *)&g->color[i] = *(u8 *)c;
+    g->color[i].r = c->r;
+    g->color[i].g = c->g;
+    g->color[i].b = c->b;
+}
+
+static inline void put_color_at(u8 i, Color *c) {
+    G *g = D_089CC438;
+    s32 off = i * 4;
+
+    *(u8 *)&((G *)((char *)off + (s32)g))->color[0] = *(u8 *)c;
+    ((G *)((char *)off + (s32)g))->color[0].r = c->r;
+    ((G *)((char *)off + (s32)g))->color[0].g = c->g;
+    ((G *)((char *)off + (s32)g))->color[0].b = c->b;
+}
+
+u16 func_09AE18D8_lobby_task(Menu *arg0, u16 arg1) {
+    char *pl;
+    s32 i;
+    u8 ok;
+    u8 n;
+
+    pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    Color col = get_color(arg0->unk69);
+    *(s32 *)(D_089CBBEC + 0x5E8) &= ~4;
+    switch (arg0->unk66) {
+    case 0:
+        arg0->unk66 = 1;
+        break;
+    case 1:
+        func_0881C2E4(D_089CBBEC, &arg0->unk65, arg1, 6);
+        if (arg1 & 0x4000) {
+            ok = 0;
+            switch (arg0->unk65) {
+            case 0:
+                if ((u8)func_09AEE320_lobby_task(arg0, 2, 5) == 1) {
+                    arg0->unk69 = func_09AEE5A8_lobby_task(arg0, 1);
+                    ok = 1;
+                }
+                break;
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+                if ((u8)func_09AEE320_lobby_task(arg0, 2, func_09AEE5A8_lobby_task(arg0, arg0->unk65)) == 1) {
+                    arg0->unk69 = func_09AEE5A8_lobby_task(arg0, arg0->unk65);
+                    ok = 1;
+                }
+                break;
+            }
+            if (ok == 1) {
+                func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
+                arg0->unk66 = 2;
+                arg0->unk67 = 0;
+                arg0->flags |= 0x10;
+            } else {
+                func_08883988(D_08A62D8C, 0, 0x15, 0, 0, 0, 0, 0, 0);
+            }
+        }
+        break;
+    case 2:
+        n = (s32)((D_089CC438->unk6AC3D & 2) != 0) == 1 ? 0xC : 0xB;
+        func_0881C2E4(D_089CBBEC, &arg0->unk67, arg1, n);
+        if (arg1 & 0x4000) {
+            func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
+            if (arg0->unk65 == 0) {
+                for (i = 0; i < 5; i++) {
+                    if ((u8)func_09AEE320_lobby_task(arg0, 2, i) == 1) {
+                        Color c = get_color(i);
+                        c.lo = arg0->unk67;
+                        func_088DA974(pl, (char *)&c, (u8)i);
+                        put_color(i, &c);
+                    }
+                }
+            } else {
+                col.lo = arg0->unk67;
+                func_088DA974(pl, (char *)&col, arg0->unk69);
+                put_color_at(arg0->unk69, &col);
+            }
+        } else if (arg1 & 0x2000) {
+            func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);
+            arg0->unk66 = 1;
+            arg0->flags &= ~0x10;
+        }
+        arg1 &= ~0x2000;
+        break;
+    }
+    return arg1;
+}
+
+}

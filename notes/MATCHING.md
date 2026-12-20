@@ -7220,6 +7220,30 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   and an older local: nest the call as an argument (func_09A69A78_arcade_task).
   `return` in place of `break` after the last store of a case brings back the
   dead branch-likely slot copies of the whole function.
+- lobby_task, game_task (2026-12-20, 0x09AAB6E0-0x09B01B00 and
+  0x09B85000-0x09BB7118, 1007 functions). A table that lies between two
+  initialised locals of one function is a `static` local of that function:
+  mwccpsp emits its locals' constants and its static locals in source order
+  (func_09AE3D30_lobby_task, func_09AE7828_lobby_task; with the table left as
+  data the module grew by 16 bytes). `lh` loads of a table too late around the
+  stack argument of a call: declare the table `extern const`; where const then
+  hoists the loads out of a loop with calls, read it there through a cast that
+  drops const (func_09AEC6A0_lobby_task, 99.70 to 100 %). `beqz L; nop` where
+  ours gives `beqzl L+4; li v0, K`: an early `return K;` shares the label; let
+  that arm fall through (func_09AF0178_lobby_task). First instructions of a
+  block in another order while the same block after a call is right: change the
+  form of the guard, `switch (x) { case A: case B: break; default: }` against
+  `if (x != A && x != B)` (func_09B856F0_game_task). Float constants loaded
+  before the int-to-float conversion of an earlier statement: hold all of them
+  in `f32` locals declared before it, in load order (func_09B90D48_game_task).
+  `li a3, K` hoisted above a `jal` in the default arm of a small switch, or a
+  constant loaded again there: `case 0: default:`, not `default:` alone
+  (func_09BB3CD8_game_task, func_09BB6ED8_game_task). `li v0, 1; move v0, zero;
+  andi 0xFF` range test: an inline helper that returns `s32`, tested through a
+  `(u8)` cast (func_09BB3CD8_game_task). Volatile reads stand in for an
+  unknown source form in func_09AB8088, func_09AE5448, func_09AE74B0,
+  func_09AE8CF0 and func_09AF13E8 of lobby_task (`const volatile` tables in
+  func_09AE7A40 and func_09AE9140): a device, not a claim about the original.
 - download_task (2026-12-20, 217 functions of 0x09A6CD88-0x09A84A08). An
   argument load (`addiu a0, sp, N`) missing, or late in a likely slot: check
   the argument count of the callee before any switch form

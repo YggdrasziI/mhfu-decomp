@@ -1,0 +1,115 @@
+/* unit_09ADB550: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09ADB550_lobby_task.
+ */
+/* Sets up the object `arg1` from the resource in slot arg2 + 0x10 (parts 0-3 of
+ * func_088B89B0), as func_088DC1F0 (src/unit_088DC1F0.cpp). */
+#pragma opt_propagation off
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+typedef unsigned int u32;
+
+struct Entry {
+    u16 flags;
+    s32 value;
+    s32 unk8;
+};
+
+struct Heap {
+    char pad0[0x80000];
+    char alloc[0x28];
+};
+
+struct Xform {
+    char pad0[0x10];
+    float x, y, z;
+};
+
+extern "C" {
+
+extern Entry *D_09A4F0D0;
+extern Heap *D_08A62C5C;
+extern s32 D_089CBBE0;
+
+extern s32 func_08812610(s32, s32);
+extern u8 func_08812144(s32, u8, s32, s32);
+extern s32 func_08859B44(void *, s32, s32);
+extern void func_08862510(char *, s32, s32, s32);
+extern void func_088626D0(char *, s32, s32);
+extern s32 func_08862710(s32);
+extern s32 func_0886271C(s32);
+extern s32 func_088627AC(s32);
+extern s32 func_088B89B0(s32, s32);
+extern void sceKernelDcacheWritebackInvalidateAll(void);
+extern s32 sceDmacMemcpy(s32, s32, s32);
+extern s32 func_09ADB7E0_lobby_task(char *, s32, s32, float, float, float);
+
+static inline s32 entry_value(Entry *tbl, s32 i) {
+    if (tbl[i].flags & 2) {
+        return tbl[i].value;
+    }
+    return 0;
+}
+
+static inline s32 node_count(s32 part) {
+    s32 n = *(s32 *)(part + 4);
+
+    if (*(s32 *)part & 0x80000000) {
+        n--;
+    }
+    return n;
+}
+
+void func_09ADB550_lobby_task(s32 arg0, char *arg1, u8 arg2) {
+    Xform *xf = (Xform *)(arg1 + 0x50);
+    s32 slot = arg2 + 0x10;
+    s32 size;
+    s32 mem;
+    s32 part;
+    s32 tmp;
+    s32 res;
+    s32 part2;
+    s32 part3;
+    s32 n;
+
+    res = entry_value(D_09A4F0D0, slot);
+    part = func_088B89B0(res, 1);
+    n = *(u16 *)(part + 0x1C);
+    mem = func_088627AC(part) * 16;
+    mem = func_08859B44(D_08A62C5C->alloc, mem + n * 8, 0x10);
+    if (arg2 == 0) {
+        tmp = func_08812610(D_089CBBE0, 0x29);
+        if (tmp == -1) {
+            size = func_0886271C(part);
+            tmp = func_08812610(D_089CBBE0, func_08812144(D_089CBBE0, 0x29, size, -1));
+            sceKernelDcacheWritebackInvalidateAll();
+            sceDmacMemcpy(tmp, func_08862710(part), size);
+        }
+        func_08862510(arg1, mem, part, tmp);
+    } else {
+        func_08862510(arg1, mem, part, func_08862710(part));
+    }
+    tmp = func_088B89B0(res, 0);
+    func_09ADB7E0_lobby_task(arg1 + 0x80, func_08859B44(D_08A62C5C->alloc, node_count(tmp) * 0x250, 0x10), tmp,
+                             xf->x, xf->y, xf->z);
+    part2 = func_088B89B0(res, 2);
+    func_088626D0(arg1, func_08859B44(D_08A62C5C->alloc, *(s32 *)(part2 + 8) << 5, 0x10), part2);
+    part3 = func_088B89B0(res, 3);
+    if (part3 != 0) {
+        *(s32 *)(arg1 + 0x1AC) = part3;
+        switch (arg2) {
+        case 1:
+            *(s16 *)(arg1 + 0x1A2) = 1;
+            break;
+        case 2:
+            *(s16 *)(arg1 + 0x1A2) = 1;
+            break;
+        case 4:
+            *(s16 *)(arg1 + 0x1A2) = 1;
+            break;
+        }
+    }
+}
+
+}

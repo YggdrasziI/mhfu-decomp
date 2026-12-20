@@ -1,0 +1,26 @@
+/* unit_09AE49D0: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09AE49D0_lobby_task.
+ */
+typedef signed char s8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+
+extern char *D_08A631A8;
+extern char *D_08A62C50;
+extern char D_09B0AED8_lobby_task[];
+
+extern int func_088915B0(char *, s16, s16, s8, char *, ...);
+extern s32 func_0885C498(char *, u16);
+
+void func_09AE49D0_lobby_task(char *o, s16 x, s16 y, s8 color, u16 id, s32 n) {
+    s8 c = color;
+
+    if (func_0885C498(D_08A62C50, id) <= 0) {
+        c = c == 0 ? 2 : 13;
+    }
+    if (n >= 999) {
+        n = 999;
+    }
+    func_088915B0(D_08A631A8, x, y, c, D_09B0AED8_lobby_task, n);
+}

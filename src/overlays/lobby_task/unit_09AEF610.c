@@ -1,0 +1,24 @@
+/* unit_09AEF610: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09AEF610_lobby_task.
+ */
+typedef signed char s8;
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+typedef unsigned int u32;
+typedef unsigned long long u64;
+typedef float f32;
+
+extern char *D_09B22D70_lobby_task;
+extern char *D_089CBBE4;
+extern void func_08813388(char *, s32);
+
+/* Leaves the dialogue: resets the menu object and the local step. */
+void func_09AEF610_lobby_task(char *arg0) {
+    *(s8 *)(D_09B22D70_lobby_task + 8) = 0;
+    *(s32 *)D_09B22D70_lobby_task = 0;
+    *(s16 *)(D_09B22D70_lobby_task + 0x1A) = 0x14;
+    func_08813388(D_089CBBE4, 0);
+    *(s8 *)(arg0 + 1) = 0;
+}
