@@ -137,8 +137,25 @@ def cc_variables(source: str, module: project.Module) -> dict | None:
         dropping.add(source)
         variables["cc_wrap"] = "".join(f"--drop-function {ninja_syntax.escape(f)} " for f in dropped)
     for section, align in module.section_align.items():
+        if section == ".data" and source in data_only_sources(module):
+            continue  # a data unit's globals keep the compiler's 4-byte alignment, as linked
         variables["cc_wrap"] = variables.get("cc_wrap", "") + f"--section-align {section}={align} "
     return variables or None
+
+
+_data_only: dict = {}
+
+
+def data_only_sources(module: project.Module) -> set:
+    """Sources of the units that the module's split configuration names only as `.data`
+    entries (initialised globals, no code): their globals were not on the 8-byte boundary
+    that `section_align` gives the `.data` of code units (initialised local constants)."""
+    if module.name not in _data_only:
+        text = (ROOT / config_dir / module.splat).read_text(encoding="utf-8")
+        data = set(re.findall(r"\[0x[0-9A-Fa-f]+, \.data, ([\w/]+)\]", text))
+        code = set(re.findall(r"\[0x[0-9A-Fa-f]+, (?:c|cpp), ([\w/]+)\]", text))
+        _data_only[module.name] = {f"src/{u}.c" for u in data - code}
+    return _data_only[module.name]
 
 
 def write_if_changed(path: Path, text: str) -> None:
