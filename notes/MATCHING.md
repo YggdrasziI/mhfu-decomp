@@ -7244,6 +7244,38 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   unknown source form in func_09AB8088, func_09AE5448, func_09AE74B0,
   func_09AE8CF0 and func_09AF13E8 of lobby_task (`const volatile` tables in
   func_09AE7A40 and func_09AE9140): a device, not a claim about the original.
+- download_task (2026-12-20, 351 functions of 0x09A84A08-0x09A982C8). Two
+  saved registers swapped and no declaration order helps: use one
+  function-level variable in both arms of an `if` instead of one per arm, or
+  reuse one of the two as a short-lived local in an arm where it is dead
+  (func_09A8F128_download_task, 99.32 to 100 %; func_09A8EB08_download_task,
+  97.08 to 100 %). `beql x, A` to a shared step, then `bne x, B`: one
+  `if (x == A || x == B) { p++; continue; }`, not two tests
+  (func_09A869D8_download_task, func_09A8CB68_download_task, stuck near
+  97.8 %). Extra `sh; b; nop` copies at the end of nested arms: one
+  `if {} else {}` over the rest of the function, not an early `return`
+  (func_09A8DCE0_download_task, func_09A8F128_download_task). Second `andi 0xff`
+  before the shift of a u8: `c = (c & 0xFF) << 1;`, or an inline helper that
+  takes and returns `u8`, not `c <<= 1;` (func_09A8F560_download_task, 94.5 to
+  100 %). Repeated `andi 0xffff` after the zero test of a u16: `if (n)`, not
+  `if (n != 0)` (func_09A8E930_download_task, 96.24 to 100 %). `addu a0, x, K`
+  with its `andi` only at the call: update in place, `x += K;`
+  (func_09A8DBA0_download_task). Coordinates masked in the arithmetic but not
+  at the call: the callee takes `u16` (func_09A8D648_download_task, 94.64 to
+  100 %); the signature found that way also holds in the definition of the
+  callee, once the function it calls has its real prototype too. Loop that
+  stays rolled although the speed setting is on: it steps the parameter
+  itself; use a local counter (func_09A92870_download_task, 17.5 to 100 %).
+  `slt at`, `slti at` with `bnel` against a result in a plain register: `x > 1`
+  and `mn > mx`, not `x >= 2` and `mx < mn` (func_09A93598_download_task,
+  func_09A91838_download_task). `sltu; xori 1; xori 1`: an inline helper that
+  returns the pointer comparison as `s32` (func_09A94200_download_task). Byte
+  loaded again in the body of a loop that has just tested it: step in the
+  test, `while (*--p != K)` (same function, 92 to 100 %). `i * size`
+  multiplied out in one loop while the others step a pointer: the index is
+  `unsigned` in an inline accessor (func_09A96FC0_download_task). Copied
+  index not shared between two loops: `long`, not `s32`
+  (func_09A86108_download_task, 99.18 to 99.81 %).
 - download_task (2026-12-20, 217 functions of 0x09A6CD88-0x09A84A08). An
   argument load (`addiu a0, sp, N`) missing, or late in a likely slot: check
   the argument count of the callee before any switch form
