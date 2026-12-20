@@ -1924,10 +1924,7 @@ All in the Metrowerks regions; bounds are hypotheses until neighbours are split.
 | `unit_088A16A4` | 0x088A16A4-0x088A173C | 1 small function | 100 % |
 | `unit_088A173C` | 0x088A173C-0x088A177C | 1 small function | 100 % |
 | `unit_088A177C` | 0x088A177C-0x088A1798 | 2 small functions | 100 % |
-| `unit_088A1798` | 0x088A1798-0x088A1848 | 3 small functions | 100 % |
-| `unit_088A1848` | 0x088A1848-0x088A18B8 | 1 small function | 100 % |
-| `unit_088A18B8` | 0x088A18B8-0x088A18E8 | 1 small function | 100 % |
-| `unit_088A18E8` | 0x088A18E8-0x088A1914 | 1 small function (sets a 0-0x7F level, returns the old one) | 100 % |
+| `ThAtrac3` | 0x088A1798-0x088A1914 | 6 functions of the ATRAC3 playback (file name from Monster Hunter Portable 2nd, whose assertions pass "ThAtrac3.c" around five functions identical to these; see the file header) | 100 % |
 | `unit_088A1914` | 0x088A1914-0x088A198C | 1 small function | 100 % |
 | `unit_088A198C` | 0x088A198C-0x088A1E70 | 1 function (sets up an audio stream entry and starts its thread func_088A2498) | 100 % |
 | `unit_088A1E70` | 0x088A1E70-0x088A2068 | 1 function (sceAtrac set-up of a stream) | 100 % |
