@@ -302,3 +302,4 @@ splat yaml at that commit.
 | 2026-12-20 | `4862c44` | 955436 / 1089072 bytes (87.73 %) | 3212 / 3581 | 2771 | lobby_task in C but two functions, game_task in C but 21; overlays apart 4474260 / 4695852 bytes (95.28 %); whole game 93.62 % |
 | 2026-12-20 | `b5d8251` | 955436 / 1089072 bytes (87.73 %) | 3212 / 3581 | 2771 | lobby_task in C but two functions, game_task in C but 20; overlays apart 4476356 / 4695852 bytes (95.33 %); whole game 93.65 % |
 | 2026-12-20 | `d93e57e` | 955436 / 1089072 bytes (87.73 %) | 3212 / 3581 | 2771 | lobby_task in C but two functions, game_task in C but 18; overlays apart 4479540 / 4695852 bytes (95.39 %); whole game 93.71 % |
+| 2026-12-20 | `bd93132` | 955436 / 1089072 bytes (87.73 %) | 3212 / 3581 | 2771 | download_task in C but two functions; overlays apart 4558756 / 4695852 bytes (97.08 %); whole game 95.07 % |
