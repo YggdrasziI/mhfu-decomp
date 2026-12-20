@@ -32,7 +32,7 @@ extern char *D_089CC438;
 extern s32 D_09CFB798;
 
 extern void *memset(void *, int, unsigned int);
-extern void func_09ABD3B8_lobby_task(char *, s32, u16);
+extern void func_09ABD3B8_lobby_task(char *, s32, s32);
 extern void func_09A959A8_lobby_task(Talk *, char *, s32);
 extern void func_088131FC(char *, char *, u8);
 extern void func_09ABE3A8_lobby_task(char *);

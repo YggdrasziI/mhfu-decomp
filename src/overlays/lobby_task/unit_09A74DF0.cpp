@@ -78,11 +78,11 @@ extern void func_09C94810(char *, char *);
 extern void func_09C9A010(char *);
 extern void func_09A6C180_lobby_task(char *);
 extern void func_09A78508_lobby_task(char *);
-extern void func_09ABD3B8_lobby_task(char *, s32, u16);
+extern void func_09ABD3B8_lobby_task(char *, s32, s32);
 extern void func_09ADBB50_lobby_task(char *, u16);
 extern void func_09ADC250_lobby_task(char *);
 extern void func_09ADC3C8_lobby_task(char *);
-extern char *func_09ADC438_lobby_task(char *, s32);
+extern char *func_09ADC438_lobby_task(char *, u8);
 }
 
 typedef struct { f32 x, y, z, w; } Vec4;

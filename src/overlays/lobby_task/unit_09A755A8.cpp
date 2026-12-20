@@ -77,11 +77,11 @@ extern void func_09A6C180_lobby_task(char *);
 extern void func_09A78508_lobby_task(char *);
 extern void func_09AAF0B0_lobby_task(char *, s32, s32, s32);
 extern void func_09AB5018_lobby_task(char *);
-extern void func_09ABD3B8_lobby_task(char *, s32, u16);
+extern void func_09ABD3B8_lobby_task(char *, s32, s32);
 extern void func_09ADBB50_lobby_task(char *, u16);
 extern void func_09ADC250_lobby_task(char *);
 extern void func_09ADC3C8_lobby_task(char *);
-extern char *func_09ADC438_lobby_task(char *, s32);
+extern char *func_09ADC438_lobby_task(char *, u8);
 }
 
 #define STATE(p) (*(s32 *)((p) + 0x1C))

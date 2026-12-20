@@ -10,6 +10,7 @@
  * func_09B899C8_game_task(obj, arg1, record, 6, index). */
 
 typedef int s32;
+typedef short s16;
 typedef unsigned char u8;
 
 extern char *D_09C18FD0_game_task;
@@ -17,7 +18,7 @@ extern u8 func_08865BAC(s32);
 extern char *func_08859B44(void *, s32, s32);
 extern void memset(void *, s32, s32);
 extern char *func_09B67158_game_task(s32, char *);
-extern u8 func_09B8BB40_game_task(s32, void *, s32);
+extern u8 func_09B8BB40_game_task(s32, void *, s16);
 extern char *func_09B89268_game_task(char *);
 extern void func_09B899C8_game_task(char *, s32, void *, s32, u8);
 

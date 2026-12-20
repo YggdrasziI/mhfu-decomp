@@ -4,6 +4,6 @@
  */
 typedef int s32;
 
-s32 func_09AB0C50_lobby_task(void) {
+s32 func_09AB0C50_lobby_task(char *self, void *rec) {
     return 1;
 }

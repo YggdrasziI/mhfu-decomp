@@ -13,7 +13,7 @@ extern char *D_09B22D70_lobby_task;
 extern char *D_09B23A98_lobby_task;
 
 extern u8 func_0884FB38(char *, s32);
-extern char *func_09ADC438_lobby_task(char *, s32);
+extern char *func_09ADC438_lobby_task(char *, u8);
 extern u8 func_08865CB8(char *, s32, s32);
 extern void func_0884D790(char *, s16, s32);
 

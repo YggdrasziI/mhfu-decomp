@@ -116,7 +116,7 @@ extern u8 func_09A8E150_lobby_task(Obj *);
 extern void func_09A95C08_lobby_task(Menu *, char *);
 extern s8 func_09A9F4B0_lobby_task(Menu *, s8);
 extern void func_09A9F840_lobby_task(Menu *, s32, s32);
-extern void func_09ABD3B8_lobby_task(char *, s32, u16);
+extern void func_09ABD3B8_lobby_task(char *, s32, s32);
 extern u8 func_09C19580(s32, u16);
 extern u8 func_09C1AC10(s32);
 extern void func_09C2B730(char *, u8, char *, u8);
