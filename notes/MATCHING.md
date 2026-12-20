@@ -4134,8 +4134,7 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   helper is not inlined: write its asm block in place
   (func_09C3FB70_game_sub).
 - game_sub batch 17 (2026-12-01, 0x09C41D10-0x09C557E8 less three very
-  large functions: 19 of 20 matched, func_09C41E58_game_sub NonMatching at
-  99.56 %). Hit and damage handlers (func_09C42F00_game_sub,
+  large functions; func_09C41E58_game_sub matched on 2026-12-20, below). Hit and damage handlers (func_09C42F00_game_sub,
   func_09C43458_game_sub, 0x1A14 bytes) with virtual calls (C++).
   A truncated float added to an `s16` field gives an extra `seh` with
   `(s32)`: cast it `(s16)`. A float register one or two too low: set the
@@ -4156,8 +4155,7 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   `bnezl` followed by `b test` with the `next` load in its slot: write the
   step out again before the `continue` (func_09C41E58_game_sub).
 - game_sub batch 18 (2026-12-01, 0x09C557E8-0x09C56F68: 31 of 32 matched,
-  func_09C55C68_game_sub NonMatching at 99.87 %, a1/v1 swapped on a row
-  address and its copy before a loop). Sound/effect request wrappers
+  func_09C55C68_game_sub matched on 2026-12-20, below). Sound/effect request wrappers
   around func_08883B54 / func_08883DE4 / func_08865F8C and a small C++
   class. A pointer argument `p + K` set up too early (before the other
   argument registers instead of in the `jal` slot): type the callee
@@ -7343,6 +7341,17 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   back dead branch-likely slots: `switch (x) { case K: return; default:
   break; }` (func_09A678B8_lobby_task). Initialised arrays and pointers to
   members in one unit: their order in `.data` is not in the objdiff score.
+- Functions finished on a second pass (2026-12-20). Result of an inlined
+  bounds-checked getter swapped with the loop counter, deaf to the declaration
+  order: write the getter out in that loop, then permute the declarations
+  (func_09C41E58_game_sub, 99.56 to 100 %). `addu a1, v0, v1; addu v1, a1,
+  zero` (the stepping pointer first, the base copied from it): `#pragma
+  opt_propagation off`, no base local, the row address computed again in the
+  loop by a small inline (func_09C55C68_game_sub, 99.87 to 100 %). A function
+  that owns a static byte of `.bss` in the middle of a module: split the bss
+  piece around it, the second one starting right after the byte
+  (func_09A77F68_lobby_task). `jal func_089065E0` where ours calls
+  `__fixdfsi`: an alias of the module (func_09D26498_em59).
 
 ## Open symptoms
 
@@ -7365,10 +7374,3 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
 - `t->tbl[t->idx]` address computed in $v0 where the original uses the
   register of the result (a1) (func_088A2498, 99.92 %; the clear() counter
   now in v0 with the clear written out on its own `char *q; u32 k;`).
-- Copy coalescing direction: the original computes a table-row address
-  into the stepping pointer and copies it to the base pointer, ours the
-  reverse (func_09C55C68_game_sub, 99.87 %); no assignment order, type or
-  pragma changes it.
-- Two loops' entry pointers given different saved registers in the
-  original (s4, then s1), the same one in ours even as separate C variables
-  (func_09C41E58_game_sub, 99.56 %).

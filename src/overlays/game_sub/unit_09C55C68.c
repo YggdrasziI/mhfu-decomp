@@ -1,12 +1,12 @@
 /* unit_09C55C68: 0x09C55C68-0x09C55E44, overlay game_sub.ovl (ULES01213)
  *
  * Bounds (hypothesis): one function, func_09C55C68_game_sub.
- * NonMatching: not linked, compiled for the report only.
+ * The table row is computed again in the loop through the inline row(): with
+ * propagation off the compiler steps the first address and keeps a copy.
  */
-/* game_sub.ovl 0x09C55C68
- * NonMatching (99.87 %): the table-row address and its copy swap registers
- * (a1/v1) before the loop.
- */
+
+#pragma opt_propagation off
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;
@@ -22,13 +22,16 @@ extern s32 func_08866284(void *);
 extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
 extern u16 func_088900C4(char *, s32);
 
+static inline char *row(char *table, s32 k) {
+    return table + k * 0x84;
+}
+
 s32 func_09C55C68_game_sub(char *arg0, s32 arg1, s32 arg2) {
     s32 r;
     s16 v;
     s32 i;
     char *p;
     s32 off;
-    char *q;
     u16 k;
     s32 t;
     s32 x;
@@ -41,12 +44,11 @@ s32 func_09C55C68_game_sub(char *arg0, s32 arg1, s32 arg2) {
             if (k == *(u8 *)(D_089CC438 + 0x28)) {
                 if (*(s32 *)(arg0 + 0x278) & 0xE0000007) {
                     p = D_09D1A060_game_sub + k * 0x84;
-                    q = p;
                     i = 0;
                     off = 0;
                     do {
                         if (*(u8 *)(p + 8) != 0 && v == 0) {
-                            v = *(u8 *)(q + off + 8);
+                            v = *(u8 *)(row(D_09D1A060_game_sub, k) + off + 8);
                         }
                         i++;
                         p += 0xC;

@@ -1,8 +1,8 @@
 /* unit_09C41E58: overlay game_sub.ovl (ULES01213)
  *
  * Bounds (hypothesis): one function, func_09C41E58_game_sub.
- * NonMatching (99.56 %): the first loop's entry pointer and its stepped
- * offset take each other's saved registers (s1/s4).
+ * The bounds-checked table read of the first loop is written out: through the
+ * inline getter its result gets another saved register.
  */
 
 #pragma optimize_for_size off
@@ -30,22 +30,15 @@ static inline char *get_entry(char *base, s32 i) {
     return *(char **)(base + 0x1220 + i * 4);
 }
 
-static inline char *get_entry2(char *base, s32 i, s32 off) {
-    if (i < 0 || i >= 20) {
-        return 0;
-    }
-    return *(char **)(base + off + 0x1220);
-}
-
 void func_09C41E58_game_sub(void) {
+    u16 id;
     char *t;
-    s32 off;
-    s32 i;
+    char *e;
     char *o;
     s32 k;
-    char *e;
+    s32 i;
+    char *b;
     s32 j;
-    u16 id;
 
     o = *(char **)(D_09C18FD0 + 0x502C);
     while (o != 0) {
@@ -66,8 +59,13 @@ void func_09C41E58_game_sub(void) {
                 continue;
             }
         }
-        for (i = 0, off = 0; i < 20; i++, off += 4) {
-            e = get_entry2(D_09C121B0, i, off);
+        for (i = 0; i < 20; i++) {
+            b = D_09C121B0;
+            if (i < 0 || i >= 20) {
+                e = 0;
+            } else {
+                e = *(char **)(b + i * 4 + 0x1220);
+            }
             if (e == 0) {
                 continue;
             }
