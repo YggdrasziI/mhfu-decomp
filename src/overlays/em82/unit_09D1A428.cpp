@@ -68,7 +68,7 @@ extern void func_09C57110(char *, Vec *, s32);
 extern void func_09CAE1F0(s32, s32, s32, s32, s32, Vec *, Vec *, Vec *, Vec *, char *, char *);
 extern void func_09CADE18(s32, s32, s32, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
 extern void func_09CADC38(s32, s32, s32, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *, char *);
-extern void func_09CACF28(s32, s32, s32, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
+extern s32 func_09CACF28(s32, s32, s32, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
 extern void func_09CAD2C8(s32, s32, s32, s32, s32, Vec *, Vec *, Vec *, Vec *, char *, char *);
 extern s32 __ptmf_test(f32 *);
 

@@ -3,5 +3,5 @@
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
 
-void func_088F0018(void) {
+void func_088F0018(char *arg0) {
 }

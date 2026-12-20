@@ -39,7 +39,7 @@ extern char D_09D26490_em33[];
 extern char *func_088DCEBC(s32, s32);
 extern s32 func_08864408(char *, s32, f32);
 extern u32 func_088900C4(char *, s32);
-extern void func_09CACF28(s32, s32, s32, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
+extern s32 func_09CACF28(s32, s32, s32, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
 extern void func_08852114(char *, char *, char *, f32);
 extern void func_088522CC(char *, char *, s32, char *);
 

@@ -29,7 +29,7 @@ static inline float sin_vfpu(float x) {
     return r;
 }
 
-u32 func_0882E7B4(void) {
+u32 func_0882E7B4(char *arg0) {
     u32 phase;
     float ang;
 

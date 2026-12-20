@@ -56,7 +56,7 @@ extern f32 D_09BB87D8_game_task;
 
 extern s32 __ptmf_test(f32 *);
 extern u16 func_088900C4(char *, s32);
-extern void func_09CAE3D0(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
+extern s32 func_09CAE3D0(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
 extern void func_09CAEEE8(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {

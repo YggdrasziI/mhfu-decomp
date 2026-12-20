@@ -50,8 +50,8 @@ extern signed char func_088DE060(char *, u8);
 extern void func_08812F90(char *arg0, s32 arg1, char *arg2);
 extern void func_09B63C58(char *, char *, Vec3 *, s32);
 extern void func_09C8ABE8(char *, s32, s32, s32, f32, Vec3 *);
-extern void func_09CACF28(s32, char *, char *, s32, s32, Vec3 *, Vec3 *, Vec3 *, char *, char *, char *);
-extern void func_09CAE3D0(s32, char *, char *, s32, s32, Vec3 *, Vec3 *, Vec3 *, char *, char *);
+extern s32 func_09CACF28(s32, char *, char *, s32, s32, Vec3 *, Vec3 *, Vec3 *, char *, char *, char *);
+extern s32 func_09CAE3D0(s32, char *, char *, s32, s32, Vec3 *, Vec3 *, Vec3 *, char *, char *);
 
 static inline void vec_set(Vec3 *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
