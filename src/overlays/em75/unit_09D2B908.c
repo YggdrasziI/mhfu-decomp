@@ -10,7 +10,7 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern void func_09AC5228(char *, s32, s32, s32);
-extern void func_09D26230_em75(char *, s32);
+extern void func_09D26230_em75(char *, u8);
 
 void func_09D2B908_em75(char *p) {
     char *s = p + 0x790;

@@ -26,7 +26,7 @@ void func_09AC8CF8(char *p, char *q);
 s32 func_09C40040(u16 idx, char *pos);
 void func_09ACFE38(char *p);
 void func_08844390(char *a, char *p);
-void func_09D26230_em75(char *p, s32 a1);
+void func_09D26230_em75(char *p, u8 a1);
 
 void func_09D2B0A0_em75(char *p) {
     char *s;

@@ -1,0 +1,107 @@
+/* unit_09D3EFE0: module em75 (ULES01213)
+ * Bounds (hypothesis): one function, func_09D3EFE0_em75.
+ * Owns the jump table at 0x09D62E88 (8 words).
+ */
+#pragma optimize_for_size off
+typedef int s32;
+typedef short s16;
+typedef unsigned short u16;
+typedef unsigned char u8;
+typedef signed char s8;
+typedef float f32;
+
+extern u8 func_08862748(char *, s32);
+extern u8 *func_08862768(char *, s32, s32);
+extern s32 func_09AD7708(char *p, u16 arg1);
+
+void func_09D3EFE0_em75(char *a0, s32 a1) {
+    s32 n;
+    u8 *p;
+    s32 i;
+    u8 *e;
+
+    n = (u8)func_08862748(*(char **)(a0 + 0x50), a1);
+    p = func_08862768(*(char **)(a0 + 0x50), a1, 0);
+    for (i = 0; i < n; i++, p++) {
+        e = *(u8 **)(a0 + 0x58) + *p * 16;
+        e[3] = *(u8 *)(a0 + 0x230);
+        switch (a1) {
+        case 0:
+            switch (i) {
+            case 1:
+                if (*(u8 *)(a0 + 0x582) >= 2) e[3] = 0;
+                break;
+            case 2:
+                if (*(u8 *)(a0 + 0x582) < 2) e[3] = 0;
+                break;
+            case 3:
+                if ((u8)func_09AD7708(a0, 1) == 1) e[3] = 0;
+                break;
+            case 4:
+                if ((u8)func_09AD7708(a0, 1) == 0) e[3] = 0;
+                break;
+            }
+            break;
+        case 1:
+            switch (i) {
+            case 0:
+                if ((*(u8 *)(a0 + 0x2B8) & 1) == 0 && *(u16 *)(a0 + 0x324) != 0x429 &&
+                    *(u16 *)(a0 + 0x324) != 0x43B) {
+                    e[3] = 0;
+                }
+                break;
+            }
+            break;
+        case 2:
+            switch (i) {
+            case 1:
+                if (*(u8 *)(a0 + 0x5A2) >= 2) e[3] = 0;
+                break;
+            case 2:
+                if (*(u8 *)(a0 + 0x5A2) < 2) e[3] = 0;
+                break;
+            case 3:
+                if (*(u8 *)(a0 + 0x5B2) >= 2) e[3] = 0;
+                break;
+            case 4:
+                if (*(u8 *)(a0 + 0x5B2) < 2) e[3] = 0;
+                break;
+            }
+            break;
+        case 4:
+            switch (i) {
+            case 1:
+                if (*(u8 *)(a0 + 0x58A) >= 2) e[3] = 0;
+                break;
+            case 2:
+                if (*(u8 *)(a0 + 0x58A) < 2) e[3] = 0;
+                break;
+            case 3:
+                if ((u8)func_09AD7708(a0, 2) == 1) e[3] = 0;
+                break;
+            case 4:
+                if ((u8)func_09AD7708(a0, 2) == 0) e[3] = 0;
+                break;
+            case 5:
+                if ((*(u8 *)(a0 + 0x2B8) & 1) == 0 && *(u16 *)(a0 + 0x324) != 0x429 &&
+                    *(u16 *)(a0 + 0x324) != 0x43B) {
+                    e[3] = 0;
+                }
+                break;
+            case 6:
+                if ((*(u8 *)(a0 + 0x2B8) & 1) != 0 || *(u16 *)(a0 + 0x324) == 0x429 ||
+                    *(u16 *)(a0 + 0x324) == 0x43B) {
+                    e[3] = 0;
+                }
+                break;
+            case 7:
+                if ((*(u8 *)(a0 + 0x2B8) & 1) == 0 && *(u16 *)(a0 + 0x324) != 0x429 &&
+                    *(u16 *)(a0 + 0x324) != 0x43B) {
+                    e[3] = 0;
+                }
+                break;
+            }
+            break;
+        }
+    }
+}

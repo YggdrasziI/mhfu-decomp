@@ -1,0 +1,36 @@
+/* unit_09D233A8: module em75 (ULES01213)
+ * Bounds (hypothesis): one function, func_09D233A8_em75.
+ * Owns a pointer to virtual member at 0x09D53EA8 ({0, 0x20, 0} = C::v6),
+ * 12 bytes, 8-aligned.
+ */
+typedef int s32;
+
+struct C {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+};
+typedef void (C::*PMF)();
+
+extern "C" {
+
+extern s32 D_089CBFFC;
+extern s32 func_0884CBD8(s32, s32, char *, char *, s32);
+
+void func_09D233A8_em75(char *o) {
+    PMF pm = &C::v6;
+    bool r = *(PMF *)(o + 0x4C) == pm;
+
+    if (r == true) {
+        char *p = *(char **)(o + 0x44);
+
+        func_0884CBD8(D_089CBFFC, 7, p, p + 0x10, 1);
+    }
+}
+
+}

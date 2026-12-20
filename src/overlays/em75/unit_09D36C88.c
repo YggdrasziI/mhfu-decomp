@@ -1,0 +1,32 @@
+/* unit_09D36C88: module em75 (ULES01213)
+ * Bounds (hypothesis): one function, func_09D36C88_em75.
+ */
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef short s16;
+
+typedef struct Sub {
+    s16 h0;
+    s16 id; /* 0x2 */
+} Sub;
+
+extern void func_09D36D08_em75(char *, Sub *);
+extern void func_09D39948_em75(char *, Sub *);
+
+void func_09D36C88_em75(char *p) {
+    Sub *sub = (Sub *)(p + 0x790);
+
+    if (*(u16 *)(p + 0x324) != sub->id) {
+        sub->id = *(u16 *)(p + 0x324);
+    }
+    switch (*(u8 *)(p + 0x1E8)) {
+    case 0x4B:
+    case 0x51:
+        func_09D36D08_em75(p, sub);
+        break;
+    case 0x4C:
+    case 0x58:
+        func_09D39948_em75(p, sub);
+        break;
+    }
+}

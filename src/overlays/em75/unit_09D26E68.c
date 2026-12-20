@@ -18,7 +18,7 @@ extern void func_09ACF510(char *, s32);
 extern void func_09ACF570(char *, s32);
 extern void func_09AD4F08(char *);
 extern void func_09AD8778(char *, s32);
-extern void func_09D26158_em75(char *, s32, s32);
+extern void func_09D26158_em75(char *, s16, s32);
 
 void func_09D26E68_em75(char *p) {
     u8 st;

@@ -1,0 +1,21 @@
+/* unit_09D50C60: module em75 (ULES01213)
+ * Bounds (hypothesis): one function, func_09D50C60_em75.
+ */
+typedef short s16;
+typedef unsigned char u8;
+
+extern void func_09D50CD8_em75(char *);
+extern void func_09D51510_em75(char *);
+
+void func_09D50C60_em75(char *o) {
+    switch (*(u8 *)(o + 0xD)) {
+    case 1:
+        func_09D50CD8_em75(o);
+        break;
+    case 2:
+    case 3:
+        func_09D51510_em75(o);
+        break;
+    }
+    (*(s16 *)(o + 0xC2))++;
+}

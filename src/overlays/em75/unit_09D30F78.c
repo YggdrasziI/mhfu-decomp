@@ -4,11 +4,12 @@
  */
 /* func_09D30F78_em75 (em75.ovl, ULES01213) */
 typedef int s32;
+typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern void func_09AC5228(char *, s32, s32, s32);
-extern void func_09D26158_em75(char *, s32, s32);
+extern void func_09D26158_em75(char *, s16, s32);
 
 void func_09D30F78_em75(char *o) {
     switch (*(u8 *)(o + 0x1D5)) {

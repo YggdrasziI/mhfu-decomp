@@ -1,0 +1,131 @@
+/* unit_09D4CD58: module em75 (ULES01213)
+ * Bounds (hypothesis): one function, func_09D4CD58_em75.
+ */
+#pragma optimize_for_size off
+
+typedef int s32;
+typedef unsigned int u32;
+typedef unsigned short u16;
+typedef unsigned char u8;
+typedef signed char s8;
+typedef float f32;
+
+typedef struct Vec {
+    f32 x, y, z, w;
+} __attribute__((aligned(16))) Vec;
+
+typedef struct V3 {
+    f32 x, y, z;
+} V3;
+
+typedef struct Mtx {
+    f32 m[16];
+} __attribute__((aligned(16))) Mtx;
+
+typedef struct Col {
+    u8 b0, b1, b2, b3;
+} Col;
+
+typedef union Ucol {
+    s32 w;
+    Col c;
+} Ucol;
+
+typedef struct Mat {
+    Ucol c0;
+    Ucol c4;
+    s32 w8, wC;
+} Mat;
+
+typedef struct Mdl {
+    char *w0;
+    s32 w4;
+    Mat *mat;
+    s32 wC;
+    char mtx[0x10];
+} Mdl;
+
+typedef struct Obj {
+    char pad0[0xD];
+    u8 kind;
+    char padE[2];
+    char *owner;
+    char pad14[0x8C];
+    Vec vA0;
+    char padB0[0x3C];
+    f32 alpha;
+    char padF0[0x30];
+    Vec v120;
+    char pad130[0x10];
+    Vec v140;
+} Obj;
+
+extern char *D_09A4F0D0;
+extern char *D_09D19760;
+extern u8 *func_08862768(char *, s32, s32);
+extern void func_09C34320(char *unused, Ucol *out);
+extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
+extern void func_08862354(Mtx *, char *);
+extern void func_0886171C(char *, s32, char *, s32);
+extern s8 func_088DE060(char *, s32);
+extern void func_08862BB8(char *, u16, u8);
+
+static inline void vec_mul(Vec *b, Vec *a, Vec *dst) {
+    asm {
+        lv.q C000, 0(a)
+        lv.q C100, 0(b)
+        vmul.t C000, C000, C100
+        sv.q C000, 0(dst)
+    }
+}
+
+static inline char *get_a(char *g, s32 i) {
+    return g + i * 32 + 0x194A0;
+}
+
+static inline char *get_b(char *g, s32 i) {
+    return g + i * 16 + 0x19A20;
+}
+
+void func_09D4CD58_em75(Obj *o, char *a1) {
+    Ucol col;
+    Mtx m;
+    Mtx m2;
+    Vec scale;
+    Mdl *mdl;
+    char *tex;
+    Mat *mat;
+    u8 *idx;
+    s32 c0;
+    s32 c4;
+    s8 r;
+
+    switch (o->kind) {
+    case 1:
+        mdl = (Mdl *)(D_09D19760 + 0x19040);
+        tex = D_09D19760 + 0x19460;
+        idx = func_08862768(mdl->w0, 0x29, 0);
+        func_09C34320(D_09D19760, &col);
+        mat = &mdl->mat[*idx];
+        c0 = mat->c0.w;
+        c4 = mat->c4.w;
+        mat->c0.w = mat->c4.w = col.w;
+        mat->c0.c.b3 = (u32)(255.0f * o->alpha);
+        func_08861E9C(&o->vA0, &o->v120, (V3 *)(a1 + 0x20), 6, &m);
+        func_08862354(&m, mdl->mtx);
+        func_0886171C((char *)mdl, 0, tex, 0x29);
+        mat->c0.w = c0;
+        mat->c4.w = c4;
+        break;
+    case 3:
+        r = func_088DE060(D_09A4F0D0, *(u8 *)(o->owner + 0x1E8));
+        mdl = (Mdl *)get_a(D_09D19760, (u8)r);
+        tex = get_b(D_09D19760, (u8)r);
+        vec_mul(&o->vA0, &o->v140, &scale);
+        func_08861E9C(&scale, &o->v120, (V3 *)(a1 + 0x20), 6, &m2);
+        func_08862354(&m2, mdl->mtx);
+        func_08862BB8((char *)mdl, 3, (u8)(255.0f * o->alpha));
+        func_0886171C((char *)mdl, 0, tex, 3);
+        break;
+    }
+}
