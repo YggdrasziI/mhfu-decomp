@@ -7220,6 +7220,25 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   and an older local: nest the call as an argument (func_09A69A78_arcade_task).
   `return` in place of `break` after the last store of a case brings back the
   dead branch-likely slot copies of the whole function.
+- download_task (2026-12-20, 217 functions of 0x09A6CD88-0x09A84A08). An
+  argument load (`addiu a0, sp, N`) missing, or late in a likely slot: check
+  the argument count of the callee before any switch form
+  (func_09A7EE08_download_task, 97.04 to 100 %). Second test of an early exit
+  as `bnel` then `b; nop`: one `if (a == 0 || b == 0) { return; }`, not `&&`
+  around the body (func_09A811D0_download_task, 95.81 to 100 %). Table slot
+  loaded again after a store: `Element **e = &tbl[i];` then `(*e)->f`
+  (func_09A6FC60_download_task, 92.12 to 100 %); not loaded again: declare the
+  table with its size, `T *D[0x2F7]` (func_09A7D348_download_task). `addiu a0,
+  a1` order or a float converted once instead of at each call: the callee
+  takes `s16` (func_09A80840_download_task, func_09A79980_download_task,
+  func_09A84328_download_task). Switch constants in t0/t1 around double or
+  64-bit arithmetic: the C operators, not explicit calls to the libgcc
+  routines (func_09A82C70_download_task, func_09A840F0_download_task).
+  Constant 0 shifted in an unrolled big-endian read: `c <<= 8; c += *p++;` as
+  two statements (func_09A6F368_download_task, 90.89 to 100 %). Saved
+  registers swapped in the second of two loops: reuse the counter of the first
+  (func_09A77A00_download_task). The score does not show a wrong entry of a
+  jump table (func_09A708A0_download_task, same 99.98 %): compare its words.
 - lobby_task, download_task, game_task (2026-12-20, 0x09A8FDC0-0x09AAB7B8,
   0x09A62D08-0x09A6CD88 and 0x09B65300-0x09B85000). objdiff prints 100 % for a
   wrong `ext` width too: `code >> 8` on a u16 gives `ext 8, 16`, the original's

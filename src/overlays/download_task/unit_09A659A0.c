@@ -144,7 +144,7 @@ extern void func_0880F178(char *, char *, s32);
 extern Entry *func_09A65810_download_task(Entry *, char *);
 extern Entry *func_09A65940_download_task(Entry *, char *);
 extern void func_09A68570_download_task(void);
-extern void func_09A792D0_download_task(void *);
+extern s32 func_09A792D0_download_task(void *);
 extern s32 func_09A792F0_download_task(s32, s32, s32, u16 *, u16 *);
 extern s32 func_09A793D0_download_task(s32, s32, s32, u16 *, u16 *);
 extern s32 func_09A794B0_download_task(s32, s32, s32, u16 *, u16 *);

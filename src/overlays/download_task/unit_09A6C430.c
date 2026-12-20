@@ -77,7 +77,7 @@ extern void func_09A6CB90_download_task(void);
 extern s32 func_09A6F8F0_download_task(void);
 extern void func_09A6EE38_download_task(void);
 extern s32 func_09A97748_download_task(s32, void *);
-extern void func_09A6FDF0_download_task(void);
+extern s32 func_09A6FDF0_download_task(void);
 
 void func_09A6C430_download_task(void) {
     func_09A6CB90_download_task();

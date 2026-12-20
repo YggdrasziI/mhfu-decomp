@@ -66,7 +66,7 @@ extern Browser *D_09AAD6E0_download_task;
 
 extern void func_09A6CB90_download_task(void);
 extern s32 func_09A6EA70_download_task(void);
-extern void func_09A78910_download_task(s32);
+extern void func_09A78910_download_task(u8);
 extern void func_09A78758_download_task(void);
 extern void func_09A787B8_download_task(char *);
 extern char *func_09A668A8_download_task(void);

@@ -74,7 +74,7 @@ extern void func_09A6BB88_download_task(void);
 extern s32 func_09A6EF88_download_task(void);
 extern s32 func_09A97748_download_task(s32, void *);
 extern void func_09A6CB90_download_task(void);
-extern void func_09A6FDF0_download_task(void);
+extern s32 func_09A6FDF0_download_task(void);
 
 void func_09A6C180_download_task(void) {
     if (D_09AAD6E0_download_task->mode == 8) {
