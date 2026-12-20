@@ -9,13 +9,13 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 </style>
 <rect class="bg" x="0" y="0" width="1000" height="962" rx="6"/>
 <text class="t b h" x="12" y="26">Monster Hunter Freedom Unite (ULES01213)</text>
-<text class="m" x="988" y="26" text-anchor="end">commit 2c2a496</text>
+<text class="m" x="988" y="26" text-anchor="end">commit ad41b58</text>
 <text class="t b" x="12" y="60">Code</text>
 <rect class="todo" x="150" y="48" width="440" height="14" rx="3"/>
-<rect class="fuzzy" x="150" y="48" width="423.9" height="14" rx="2"/>
-<rect class="perfect" x="150" y="48" width="419.3" height="14" rx="2"/>
-<rect class="linked" x="150" y="48" width="419.2" height="14" rx="2"/>
-<text class="t" x="988" y="60" text-anchor="end"><tspan class="b">95.30 %</tspan> (5,527,080 / 5,799,884 bytes)</text>
+<rect class="fuzzy" x="150" y="48" width="425.7" height="14" rx="2"/>
+<rect class="perfect" x="150" y="48" width="421.1" height="14" rx="2"/>
+<rect class="linked" x="150" y="48" width="421.0" height="14" rx="2"/>
+<text class="t" x="988" y="60" text-anchor="end"><tspan class="b">95.70 %</tspan> (5,550,316 / 5,799,884 bytes)</text>
 <text class="t b" x="12" y="86">Data</text>
 <rect class="todo" x="150" y="74" width="440" height="14" rx="3"/>
 <rect class="fuzzy" x="150" y="74" width="11.3" height="14" rx="2"/>
@@ -433,12 +433,12 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <rect class="edge" x="506.0" y="794.0" width="160.7" height="28.0"/>
 <text class="t b s l" x="511.0" y="810.0">em33</text>
 </g>
-<text class="t b" x="14.0" y="852">Stage overlays (267): 80.89 % (120,564 / 149,040 bytes)</text>
-<g><title>Stage overlays (267): 120,564 / 149,040 bytes perfect (80.89 %), fuzzy 80.89 %, linked 80.89 %</title>
+<text class="t b" x="14.0" y="852">Stage overlays (267): 96.48 % (143,800 / 149,040 bytes)</text>
+<g><title>Stage overlays (267): 143,800 / 149,040 bytes perfect (96.48 %), fuzzy 96.48 %, linked 96.48 %</title>
 <rect class="linked" x="13.0" y="861.0" width="974.0" height="29.3"/>
 <rect class="linked" x="13.0" y="890.3" width="974.0" height="29.3"/>
-<rect class="linked" x="13.0" y="919.7" width="405.8" height="29.3"/>
-<rect class="todo" x="418.8" y="919.7" width="568.2" height="29.3"/>
+<rect class="linked" x="13.0" y="919.7" width="852.2" height="29.3"/>
+<rect class="todo" x="865.2" y="919.7" width="121.8" height="29.3"/>
 <path class="grid" d="M52.0 861.0v29.3M90.9 861.0v29.3M129.9 861.0v29.3M168.8 861.0v29.3M207.8 861.0v29.3M246.8 861.0v29.3M285.7 861.0v29.3M324.7 861.0v29.3M363.6 861.0v29.3M402.6 861.0v29.3M441.6 861.0v29.3M480.5 861.0v29.3M519.5 861.0v29.3M558.4 861.0v29.3M597.4 861.0v29.3M636.4 861.0v29.3M675.3 861.0v29.3M714.3 861.0v29.3M753.2 861.0v29.3M792.2 861.0v29.3M831.2 861.0v29.3M870.1 861.0v29.3M909.1 861.0v29.3M948.0 861.0v29.3M53.6 890.3v29.3M94.2 890.3v29.3M134.8 890.3v29.3M175.3 890.3v29.3M215.9 890.3v29.3M256.5 890.3v29.3M297.1 890.3v29.3M337.7 890.3v29.3M378.2 890.3v29.3M418.8 890.3v29.3M459.4 890.3v29.3M500.0 890.3v29.3M540.6 890.3v29.3M581.2 890.3v29.3M621.8 890.3v29.3M662.3 890.3v29.3M702.9 890.3v29.3M743.5 890.3v29.3M784.1 890.3v29.3M824.7 890.3v29.3M865.2 890.3v29.3M905.8 890.3v29.3M946.4 890.3v29.3M13.0 890.3h974.0M53.6 919.7v29.3M94.2 919.7v29.3M134.8 919.7v29.3M175.3 919.7v29.3M215.9 919.7v29.3M256.5 919.7v29.3M297.1 919.7v29.3M337.7 919.7v29.3M378.2 919.7v29.3M418.8 919.7v29.3M459.4 919.7v29.3M500.0 919.7v29.3M540.6 919.7v29.3M581.2 919.7v29.3M621.8 919.7v29.3M662.3 919.7v29.3M702.9 919.7v29.3M743.5 919.7v29.3M784.1 919.7v29.3M824.7 919.7v29.3M865.2 919.7v29.3M905.8 919.7v29.3M946.4 919.7v29.3M13.0 919.7h974.0"/>
 <rect class="edge" x="12.0" y="860.0" width="976.0" height="90.0"/>
 <text class="t b s l" x="17.0" y="876.0">Stage overlays (267)</text>
