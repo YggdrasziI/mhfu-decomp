@@ -126,9 +126,9 @@ extern const char D_09AA8470_download_task[];
 extern s32 func_0880BFF0(void *, void *, s32);
 extern void memcpy(void *, void *, s32);
 extern void memset(void *, s32, s32);
-extern s32 func_09A619C0_download_task(void *);
-extern s32 func_09A61C88_download_task(void *, void *, u8);
-extern s32 func_09A61C98_download_task(void *, s32);
+extern s32 inflateReset(void *);
+extern s32 inflateInit_(void *, void *, u8);
+extern s32 inflate(void *, s32);
 extern u8 *func_09A62DE0_download_task(s32);
 extern s32 func_09A62DF8_download_task(void *, u8 *, s32);
 
@@ -249,7 +249,7 @@ void func_09A63588_download_task(void) {
 void func_09A63668_download_task(void) {
     D_09AA8D4C_download_task++;
     if (D_09AA8D4C_download_task >= D_09AA8D20_download_task) {
-        func_09A619C0_download_task(&D_09AA8CE0_download_task);
+        inflateReset(&D_09AA8CE0_download_task);
     }
 }
 
@@ -295,7 +295,7 @@ void func_09A636B0_download_task(u8 *dst) {
             }
             D_09AA8CB0_download_task.idat_size -= D_09AA8CB0_download_task.zs.avail_in;
         }
-        ret = func_09A61C98_download_task(&D_09AA8CB0_download_task.zs, 1);
+        ret = inflate(&D_09AA8CB0_download_task.zs, 1);
         if (ret == 1) {
             break;
         }
@@ -335,7 +335,7 @@ s32 func_09A639D8_download_task(u8 *data) {
     D_09AA8D1C_download_task = 0x2100;
     D_09AA8D18_download_task = func_09A62DE0_download_task(0x2100);
     D_09AA8D08_download_task = &D_09AA8CB0_download_task;
-    switch (func_09A61C88_download_task(&D_09AA8CE0_download_task, (void *)D_09A99AD0_download_task, 0x38)) {
+    switch (inflateInit_(&D_09AA8CE0_download_task, (void *)D_09A99AD0_download_task, 0x38)) {
     case 0:
         break;
     case -4:

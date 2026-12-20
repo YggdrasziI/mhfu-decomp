@@ -49,6 +49,33 @@ Functions of a file that are not in the image (`[compiler.drop_functions]` of
 `decomp.toml`) are removed from the compiled object by `tools/psp/compile.py`; the
 source files are not edited for it.
 
+## zlib 1.1.4 (`src/zlib-1.1.4/`)
+
+`download_task.ovl` links the decompression part of zlib, built with its debug
+messages. Evidence (2026-12-20): the unmodified sources of release 1.1.4, built with
+the project's compiler, give the original code, strings and tables byte for byte at
+0x09A5F280-0x09A62D08 (20 functions of eight files, in link order); the version string
+"1.1.4" is at 0x09A987A0 and the trace strings ("inflate:   blocks reset") from
+0x09A98300 on.
+
+- Source: `zlib-1.1.4.tar.gz` from https://zlib.net/fossils/ (SHA-256
+  `9e3e973174f9910fd51539ef9ce94c86a3943d4f897fab8e9adf4b19e6a8291e`).
+- License: the zlib license, kept in `src/zlib-1.1.4/zlib.h` and `README`. Those files
+  stay under it, not under the project's `LICENSE`.
+- Build: `-O4,p`, `DEBUG` (the trace strings are in the image) and `MY_ZCALLOC`
+  (`decomp.toml`, `[compiler.dir_flags]`): the game has its own `zcalloc` and `zcfree`,
+  func_09A62D70_download_task and func_09A62DD0_download_task, whose addresses
+  `inflateInit2_` stores. Library names for code of the game and of its C library are
+  in `config/ULES01213/download_task.aliases.ld`.
+
+| Our file | Source | Changes |
+|---|---|---|
+| `src/zlib-1.1.4/README`, `adler32.c`, `infblock.c`, `infblock.h`, `infcodes.c`, `infcodes.h`, `inffast.c`, `inffast.h`, `inffixed.h`, `inflate.c`, `inftrees.c`, `inftrees.h`, `infutil.c`, `infutil.h`, `zutil.c`, `zutil.h`, `zlib.h`, `zconf.h` | release 1.1.4 | none |
+| `include/libc/errno.h`, `stderr` and `fprintf` in `include/libc/stdio.h` | written for this project | `stderr` is the field at +0xC of what func_0880B368 returns (read in `z_error`) |
+
+Functions and data of these files that are not in the image (unused, dropped by the
+original linker: hypothesis) are listed in `[compiler.drop_functions]` of `decomp.toml`.
+
 ## Project documents
 
 `SPEC.md` and `notes/` follow the structure of the owner's sibling projects, rewritten

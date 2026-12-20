@@ -28,7 +28,7 @@ extern u8 *func_08909674(void *, s32, s32);
 extern u8 func_0890A310(void *, s32, s32, s32, s32, s32, s32);
 extern u8 *func_089095FC(void *, s32, s32);
 extern void sceKernelDcacheWritebackAll(void);
-extern s32 func_09A61A50_download_task(void *);
+extern s32 inflateEnd(void *);
 extern void func_09A62D08_download_task();
 extern void func_09A62DF0_download_task();
 extern s32 func_09A639D8_download_task(u8 *);
@@ -109,7 +109,7 @@ s32 func_09A64510_download_task(void *tex, u8 *data, s32 size, u16 *width, u16 *
         func_09A62DF0_download_task();
         return -3;
     }
-    func_09A61A50_download_task(D_09AA8CE0_download_task);
+    inflateEnd(D_09AA8CE0_download_task);
     func_09A62DF0_download_task();
     if (D_09AA8CBC_download_task != 0) {
         return -2;

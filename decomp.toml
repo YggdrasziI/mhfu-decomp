@@ -1822,8 +1822,9 @@ flags = "-O4 -sdatathreshold 0 -inline bottomup"
 # (`-gccinc` puts the -I paths on the system list); notes/PROVENANCE.md.
 [compiler.dir_flags]
 "src/jpeg-6b" = "-O4,p -gccinc -Iinclude/libc"
+"src/zlib-1.1.4" = "-O4,p -gccinc -Iinclude/libc -DDEBUG -DMY_ZCALLOC"
 
-# Functions of a source that are not in the image (unused, dropped by the original
+# Functions and data of a source that are not in the image (unused, dropped by the original
 # linker: hypothesis): compile.py removes them from the object, the source stays as
 # it is (notes/PROVENANCE.md).
 [compiler.drop_functions]
@@ -1831,6 +1832,10 @@ flags = "-O4 -sdatathreshold 0 -inline bottomup"
 "src/jpeg-6b/jdapistd.c" = ["jpeg_read_raw_data", "jpeg_start_output", "jpeg_finish_output"]
 "src/jpeg-6b/jdmarker.c" = ["save_marker", "jpeg_save_markers", "jpeg_set_marker_processor"]
 "src/jpeg-6b/jdmaster.c" = ["jpeg_new_colormap"]
+"src/zlib-1.1.4/infblock.c" = ["inflate_set_dictionary", "inflate_blocks_sync_point"]
+"src/zlib-1.1.4/inflate.c" = ["inflateSetDictionary", "inflateSync", "inflateSyncPoint"]
+"src/zlib-1.1.4/inftrees.c" = ["inflate_copyright"]
+"src/zlib-1.1.4/zutil.c" = ["zlibVersion", "zError", "z_errmsg"]
 
 # tools/common/report_diff.py: units that hold the code not yet in a source file
 [report]

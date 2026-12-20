@@ -69,26 +69,14 @@ segments:
     subsegments:
       - { start: 0x000, type: bin, name: download_task_header, linker_section_order: .text }
       - [0x040, pad, pad_09A5F240]
-      - [0x080, asm, text_09A5F280]
-      - [0x1D8, asm, text_09A5F3D8]
-      - [0x2B8, asm, text_09A5F4B8]
-      - [0x3E8, asm, text_09A5F5E8]
-      - [0x1460, asm, text_09A60660]
-      - [0x14F0, asm, text_09A606F0]
-      - [0x1598, asm, text_09A60798]
-      - [0x20A0, asm, text_09A612A0]
-      - [0x20F0, asm, text_09A612F0]
-      - [0x27C0, asm, text_09A619C0]
-      - [0x2850, asm, text_09A61A50]
-      - [0x28F0, asm, text_09A61AF0]
-      - [0x2A88, c, overlays/download_task/unit_09A61C88]
-      - [0x2A98, asm, text_09A61C98]
-      - [0x3098, asm, text_09A62298]
-      - [0x35D0, asm, text_09A627D0]
-      - [0x36D8, asm, text_09A628D8]
-      - [0x38F0, asm, text_09A62AF0]
-      - [0x3928, asm, text_09A62B28]
-      - [0x3AC8, asm, text_09A62CC8]
+      - [0x80, c, zlib-1.1.4/adler32]
+      - [0x1D8, c, zlib-1.1.4/infblock]
+      - [0x14F0, c, zlib-1.1.4/infcodes]
+      - [0x20F0, c, zlib-1.1.4/inffast]
+      - [0x27C0, c, zlib-1.1.4/inflate]
+      - [0x3098, c, zlib-1.1.4/inftrees]
+      - [0x3928, c, zlib-1.1.4/infutil]
+      - [0x3AC8, c, zlib-1.1.4/zutil]
       - [0x3B08, c, overlays/download_task/unit_09A62D08]
       - [0x3B70, c, overlays/download_task/unit_09A62D70]
       - [0x3BD0, c, overlays/download_task/unit_09A62DD0]
@@ -510,7 +498,15 @@ segments:
       - [0x37550, c, overlays/download_task/unit_09A96750]
       - [0x37558, asm, text_09A96758]
       - [0x390c8, pad, pad_09A982C8]
-      - [0x39100, data, data_09A98300]
+      - [0x39100, .data, zlib-1.1.4/infblock]
+      - [0x39348, .data, zlib-1.1.4/infcodes]
+      - [0x39490, .data, zlib-1.1.4/inffast]
+      - [0x39580, .data, zlib-1.1.4/inflate]
+      - [0x39670, .data, zlib-1.1.4/inftrees]
+      - [0x3A880, .data, zlib-1.1.4/infutil]
+      - [0x3A8C8, .data, zlib-1.1.4/zutil]
+      - [0x3A8CC, pad, pad_09A99ACC]
+      - [0x3A8D0, data, data_09A99AD0]
       - [0x3A930, .data, overlays/download_task/unit_09A64868]  # initialised local, 8-aligned
       - [0x3A950, data, data_09A99B50]
       - [0x3E460, .data, overlays/download_task/unit_09A687D0]  # initialised local, 8-aligned
@@ -519,11 +515,17 @@ segments:
       - [0x3E7A8, .data, overlays/download_task/unit_09A6A8D8]  # initialised local, 8-aligned
       - [0x3E829, pad, pad_09A9DA29]
       - [0x3E830, data, data_09A9DA30]
+      - { start: 0x48F80, type: .rodata, name: zlib-1.1.4/infblock, linker_section_order: .data }
+      - { start: 0x48FF8, type: .rodata, name: zlib-1.1.4/infcodes, linker_section_order: .data }
+      - { start: 0x49020, type: .rodata, name: zlib-1.1.4/inflate, linker_section_order: .data }
+      - { start: 0x49058, type: .rodata, name: zlib-1.1.4/inftrees, linker_section_order: .data }
+      - [0x49248, data, data_09AA8448]
       - { start: 0x49278, type: .rodata, name: overlays/download_task/unit_09A659A0, linker_section_order: .data }  # jump table
       - { start: 0x492C0, type: .rodata, name: overlays/download_task/unit_09A68038, linker_section_order: .data }  # jump table
       - [0x492E4, data, data_09AA84E4]
       - { start: 0x492E8, type: .rodata, name: overlays/download_task/unit_09A68410, linker_section_order: .data }  # jump table
       - [0x49308, data, data_09AA8508]
-      - { start: 0x49780, type: bss, vram: 0x09AA8980, name: bss_09AA8980 }
+      - { start: 0x49780, type: .bss, vram: 0x09AA8980, name: zlib-1.1.4/zutil }
+      - { start: 0x49780, type: bss, vram: 0x09AA8984, name: bss_09AA8984 }
 
   - [0x49780]
