@@ -1,0 +1,54 @@
+/* unit_09A76878: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A76878_lobby_task.
+ */
+
+/* State machine step (state at +0x1C), ends by setting the next step at +0x2C
+ * (pointer to member function, constant owned by the unit).
+ */
+
+typedef int s32;
+typedef unsigned char u8;
+struct C { void func_09A6DDD0_lobby_task(); };
+typedef void (C::*PMF)();
+
+extern "C" {
+extern char *D_09B22D70_lobby_task;
+extern char *D_089CBBEC;
+extern s32 *D_09CFBBF0;
+extern void func_08823DB0(char *);
+extern s32 func_08823E18(char *, s32);
+extern void func_08824B14(char *, s32);
+extern void func_09C2A248(s32 *);
+extern void func_09A6C180_lobby_task(char *);
+
+void func_09A76878_lobby_task(char *arg0) {
+    switch (*(s32 *)(arg0 + 0x1C)) {
+    case 0:
+        func_09C2A248(D_09CFBBF0);
+        func_08823DB0(D_089CBBEC);
+        *(s32 *)(arg0 + 0x1C) = *(s32 *)(arg0 + 0x1C) + 1;
+        break;
+    case 1:
+        if ((u8)func_08823E18(D_089CBBEC, 0) == 0) {
+            *(s32 *)(arg0 + 0x1C) = *(s32 *)(arg0 + 0x1C) + 1;
+        } else {
+            func_08824B14(D_089CBBEC, 1);
+        }
+        break;
+    case 2: {
+        PMF pm;
+
+        *(u8 *)(D_09B22D70_lobby_task + 0x8) = 0;
+        *(s32 *)D_09B22D70_lobby_task = 0;
+        *(s32 *)(arg0 + 0x1C) = 0;
+        pm = &C::func_09A6DDD0_lobby_task;
+        if (pm) {
+            *(PMF *)(arg0 + 0x2C) = pm;
+        }
+        break;
+    }
+    }
+    func_09A6C180_lobby_task(arg0);
+}
+
+}

@@ -1,0 +1,79 @@
+/* unit_09A77DD0: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A77DD0_lobby_task.
+ */
+
+typedef int s32;
+typedef short s16;
+typedef unsigned short u16;
+typedef unsigned char u8;
+
+struct C {
+    void func_09A6DDD0_lobby_task();
+};
+typedef void (C::*PMF)();
+
+typedef struct { u16 unk0, unk2; } Rec4;
+
+extern "C" {
+extern char *D_089CC01C;
+extern char *D_089CC438;
+extern char *D_08A62D8C;
+extern char *D_09A4F060;
+extern Rec4 D_09CE4848[];
+extern char *D_09CFBBF0;
+extern char *D_09B22D70_lobby_task;
+extern s32 D_09B23A98_lobby_task;
+
+extern void func_0884D790(char *, s16, s32);
+extern void func_08882C24(char *, s32, s32, s32);
+extern void func_09ADC250_lobby_task(s32);
+extern void func_09ADBB50_lobby_task(s32, u16);
+extern void func_09A6C180_lobby_task(char *);
+}
+
+static inline bool busy(void) {
+    s32 s = *(s32 *)(D_089CC01C + 0x1C);
+
+    if (s == 0 || s == 3) {
+        return false;
+    }
+    return true;
+}
+
+static inline void set_state(char *p) {
+    PMF pm = &C::func_09A6DDD0_lobby_task;
+
+    if (pm) {
+        *(PMF *)(p + 0x2C) = pm;
+    }
+}
+
+extern "C" void func_09A77DD0_lobby_task(char *arg0) {
+    Rec4 *rec;
+    switch (*(s32 *)(arg0 + 0x1C)) {
+    case 0:
+        func_09ADC250_lobby_task(D_09B23A98_lobby_task);
+        *(s32 *)(arg0 + 0x1C) += 1;
+        break;
+    case 1:
+        *(u8 *)(D_09CFBBF0 + 5) = 0;
+        func_09ADBB50_lobby_task(D_09B23A98_lobby_task, *(u16 *)(D_089CC438 + 0x6AF0E));
+        *(s32 *)(arg0 + 0x1C) += 1;
+        break;
+    case 2:
+        rec = &D_09CE4848[*(u16 *)(D_09A4F060 + 0x288)];
+        func_08882C24(D_08A62D8C, 0, 8, rec->unk2);
+        func_0884D790(D_089CC01C, 8, 0);
+        *(s32 *)(arg0 + 0x1C) += 1;
+        break;
+    case 3:
+        if (busy() == 0) {
+            *(u8 *)(D_09B22D70_lobby_task + 8) = 0;
+            *(s32 *)(D_09B22D70_lobby_task + 0) = 0;
+            *(s32 *)(arg0 + 0x1C) = 0;
+            set_state(arg0);
+        }
+        break;
+    }
+    func_09A6C180_lobby_task(arg0);
+}

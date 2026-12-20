@@ -1,0 +1,41 @@
+/* unit_09A795C8: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A795C8_lobby_task.
+ */
+
+/* Sets the next step of the scene (pointer to member at +0x2C, constant owned by
+ * the unit).
+ */
+
+typedef int s32;
+typedef short s16;
+typedef signed char s8;
+typedef unsigned char u8;
+struct C { void func_09A6EB98_lobby_task(); };
+typedef void (C::*PMF)();
+
+extern "C" {
+extern char *D_09B22D70_lobby_task;
+extern char *D_089CBBE4;
+extern char *D_089CC438;
+extern s32 D_09A4F0C4;
+extern char *func_088DCEBC(s32, u8);
+extern void func_08813560(char *, s8, s32, s8);
+
+void func_09A795C8_lobby_task(char *arg0) {
+    char *pl;
+    PMF pm;
+
+    pl = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+    func_08813560(D_089CBBE4, 0x50, 0, 0);
+    *(u8 *)(D_09B22D70_lobby_task + 8) = 1;
+    *(s32 *)(D_09B22D70_lobby_task + 0) = 0x1E;
+    *(s32 *)(pl + 4) |= 4;
+    *(u8 *)(pl + 0x230) = 0;
+    *(u8 *)(arg0 + 0x73) = 0;
+    *(s32 *)(arg0 + 0x1C) = 10;
+    pm = &C::func_09A6EB98_lobby_task;
+    if (pm) {
+        *(PMF *)(arg0 + 0x2C) = pm;
+    }
+}
+}

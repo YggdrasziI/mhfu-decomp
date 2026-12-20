@@ -1,0 +1,158 @@
+/* unit_09A77450: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A77450_lobby_task.
+ */
+
+#pragma optimize_for_size off
+
+typedef int s32;
+typedef short s16;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef unsigned char u8;
+typedef float f32;
+
+struct C {
+    void func_09A6DDD0_lobby_task();
+};
+typedef void (C::*PMF)();
+
+typedef struct { u16 unk0, unk2; } Rec4;
+typedef struct { f32 x, y, z, w; } Vec4;
+
+extern "C" {
+extern char *D_089CBBE4;
+extern char *D_089CC01C;
+extern char *D_089CC438;
+extern s32 D_08A62C6C;
+extern char *D_08A62D8C;
+extern char *D_09A4F060;
+extern s32 D_09A4F0C4;
+extern Rec4 D_09CE4848[];
+extern char *D_09CFBBF0;
+extern char *D_09B22D70_lobby_task;
+extern s32 D_09B23A98_lobby_task;
+
+extern char *func_088DCEBC(s32, u8);
+extern void func_0884D790(char *, s16, s32);
+extern void func_08882C24(char *, s32, s32, s32);
+extern void func_08813388(char *, s32);
+extern void func_08813560(char *, s8, s32, s8);
+extern void func_08813DAC(char *);
+extern s32 func_08813DD8(char *);
+extern void func_0884FAC4(char *, s32);
+extern void func_08865A9C(char *, s32);
+extern void func_09ABD3B8_lobby_task(char *, s32, u16);
+extern char *func_09ADC438_lobby_task(s32, s32);
+extern void func_09A6C180_lobby_task(char *);
+}
+
+static inline bool busy(void) {
+    s32 s = *(s32 *)(D_089CC01C + 0x1C);
+
+    if (s == 0 || s == 3) {
+        return false;
+    }
+    return true;
+}
+
+static inline void set_state_a(char *p) {
+    PMF pm = &C::func_09A6DDD0_lobby_task;
+
+    if (pm) {
+        *(PMF *)(p + 0x2C) = pm;
+    }
+}
+
+static inline void set_state_b(char *p) {
+    PMF pm = &C::func_09A6DDD0_lobby_task;
+
+    if (pm) {
+        *(PMF *)(p + 0x2C) = pm;
+    }
+}
+
+extern "C" void func_09A77450_lobby_task(char *arg0) {
+    Rec4 *rec;
+    char *pl;
+    char *npc;
+
+    pl = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+    switch (*(s32 *)(arg0 + 0x1C)) {
+    case 0:
+        func_08882C24(D_08A62D8C, 0, 8, 0x37);
+        func_0884D790(D_089CC01C, 8, 1);
+        *(u8 *)(arg0 + 0x73) = 0;
+        *(s32 *)(arg0 + 0x1C) += 1;
+        break;
+    case 1:
+        if (busy() == 0) {
+            *(s32 *)(arg0 + 0x1C) += 1;
+        }
+        break;
+    case 2:
+        *(u8 *)(D_09CFBBF0 + 5) = 4;
+        func_08813388(D_089CBBE4, 0);
+        func_08813560(D_089CBBE4, 0x5D, 0, 0);
+        npc = func_09ADC438_lobby_task(D_09B23A98_lobby_task, 0x1B);
+        if (npc == 0) {
+            *(s32 *)(D_09B22D70_lobby_task + 0) = 0;
+            *(s32 *)(arg0 + 0x1C) = 0;
+            set_state_a(arg0);
+            return;
+        }
+        func_08865A9C(npc, 0x20000);
+        func_09ABD3B8_lobby_task(npc, 0, 0x82);
+        ((Vec4 *)(pl + 0x200))->x = 10821.0f;
+        ((Vec4 *)(pl + 0x200))->y = -2.0f;
+        ((Vec4 *)(pl + 0x200))->z = 10151.0f;
+        *(Vec4 *)(pl + 0x210) = *(Vec4 *)(pl + 0x200);
+        *(s32 *)(pl + 0x1F4) = *(u16 *)(pl + 0x320) = 0xF289;
+        *(s32 *)(pl + 0x2F4) = 0;
+        *(s32 *)(D_09CFBBF0 + 8) = 0;
+        *(s32 *)(arg0 + 0x1C) += 1;
+        break;
+    case 3:
+        func_0884D790(D_089CC01C, 8, 0);
+        *(s32 *)(arg0 + 0x1C) += 1;
+        break;
+    case 4:
+        if (busy() == 0) {
+            *(s32 *)(arg0 + 0x1C) = 100;
+        }
+        break;
+    case 100:
+        if (func_08813DD8(D_089CBBE4) != 1) {
+            *(s32 *)(arg0 + 0x1C) = 300;
+        } else if (D_08A62C6C & 1) {
+            *(s32 *)(arg0 + 0x1C) = 300;
+        }
+        break;
+    case 300:
+        func_0884D790(D_089CC01C, 8, 1);
+        *(s32 *)(arg0 + 0x1C) += 1;
+        break;
+    case 301:
+        if (busy() == 0) {
+            func_08813DAC(D_089CBBE4);
+            func_0884FAC4(D_089CC438, 0x3F);
+            *(s32 *)(arg0 + 0x1C) += 1;
+        }
+        break;
+    case 302:
+        *(u8 *)(D_09CFBBF0 + 5) = 0;
+        rec = &D_09CE4848[*(u16 *)(D_09A4F060 + 0x288)];
+        func_08882C24(D_08A62D8C, 0, 8, rec->unk2);
+        func_0884D790(D_089CC01C, 8, 0);
+        *(s32 *)(arg0 + 0x1C) += 1;
+        break;
+    case 303:
+        if (busy() == 0) {
+            *(u8 *)(D_09B22D70_lobby_task + 8) = 0;
+            *(s32 *)(D_09B22D70_lobby_task + 0) = 0;
+            *(s32 *)(arg0 + 0x1C) = 0;
+            set_state_b(arg0);
+        }
+        break;
+    }
+    func_09A6C180_lobby_task(arg0);
+}
