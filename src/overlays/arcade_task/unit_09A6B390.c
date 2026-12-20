@@ -1,0 +1,27 @@
+/* unit_09A6B390: module arcade_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A6B390_arcade_task.
+ */
+
+typedef signed char s8;
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+typedef unsigned int u32;
+typedef float f32;
+
+extern s32 D_09A4F0C4;
+extern void func_088DB534(s32, u8);
+extern char *func_088DCEBC(s32, s32);
+extern void func_088DBA0C(s32, s32);
+
+void func_09A6B390_arcade_task(char *arg0) {
+    s32 i;
+
+    for (i = 0; i < 5; i++) {
+        func_088DB534(D_09A4F0C4, i);
+        if (func_088DCEBC(D_09A4F0C4, i) != 0) {
+            func_088DBA0C(D_09A4F0C4, i);
+        }
+    }
+}

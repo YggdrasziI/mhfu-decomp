@@ -1,0 +1,25 @@
+/* unit_09A6D7A8: module arcade_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A6D7A8_arcade_task.
+ */
+typedef int s32;
+typedef unsigned int u32;
+typedef short s16;
+typedef unsigned short u16;
+typedef signed char s8;
+typedef unsigned char u8;
+typedef float f32;
+
+extern char *D_08A631A0;
+extern char *D_09A1FDDC;
+extern char *D_09A0B544;
+
+extern s32 sceWlanGetSwitchState(void);
+
+/* Sets the flag at +0x1AFC when the WLAN switch is not on (tested when bit 0 of +0xF7A57C is set). */
+void func_09A6D7A8_arcade_task(char *arg0) {
+    if ((s32)((*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) != 0) {
+        if (*(u8 *)(D_09A1FDDC + 0xD) != 0 || sceWlanGetSwitchState() != 1) {
+            *(u8 *)(D_09A0B544 + 0x1AFC) = 1;
+        }
+    }
+}

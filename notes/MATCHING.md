@@ -5497,15 +5497,14 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   an s32 bit-pattern store (func_09AE0830_game_task). `beql x, K` into the
   second of two calls came out `bnel` with the arms swapped: test `!= K`
   with the arms in the other order (func_09AE0618_game_task).
-- game_task batch 55 (2026-12-08, 0x09ADD620-0x09AE0618: 20 of 21).
+- game_task batch 55 (2026-12-08, 0x09ADD620-0x09AE0618: all 21).
   func_09ADD6E0_game_task, func_09ADDF58_game_task and
   func_09ADEC68_game_task own the contiguous jump tables 0x09C0D1C8 (6
   words), 0x09C0D1E0 (24) and 0x09C0D240 (20), checked word by word.
-  func_09ADF8A8_game_task stays NonMatching (98.41 %): the code is the
-  same, but splat names the fields of the 0x20-byte bss record
-  D_09C12308_game_task as their own symbols, and the `seh` of the zero
-  just stored to the index only appears with member access (separate
-  externs fold it, 91.59 %). A guard that compiles to `beqz x, body` then
+  func_09ADF8A8_game_task: splat names each field of the bss record
+  D_09C12308_game_task as its own symbol, and the `seh` of the zero just
+  stored only appears with member access: one struct of one member per
+  symbol gives both (98.41 to 100 %). A guard that compiles to `beqz x, body` then
   `b` to the epilogue with `lw ra` in its slot: `switch (x) { case 0:
   ...; break; default: break; }` (func_09ADDA70_game_task). A byte
   stored then reused through `andi 0xff` instead of an `lbu` reload: test
@@ -7204,6 +7203,23 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   callees and a `u8` return (func_09D20B80_em54). `$a0` not set again after
   a call that takes it: the callee is static and defined earlier in the same
   file (func_09D236E8_em54, func_09D269E0_em54, as func_09D22F00_em02).
+- em75 and the task overlays (2026-12-20). objdiff prints 100 % for a wrong
+  source register of `seh`/`seb`/`andi` forms it decodes as invalid
+  (func_09A66B20_edit_task: one byte off in the image at 100.00 %): compare
+  the code bytes as well, outside the relocated fields.
+  Form with the fix: the `(u16)` value in an `s32` local, then `d = (s16)d`.
+- `andi rX, zero, 0xF` then `sll 4` (colour record reset): bit-fields
+  `u8 lo:4, hi:4` set through a local copy of the pointer in an inline
+  (func_09A62DF0_edit_task, 85 to 100 %). A pair `lbu; lbu; sb; sb` at the
+  end of a struct copy: a `u8 x[2]` member (func_09A64558_arcade_task).
+  Global first argument loaded before a halfword argument: that parameter is
+  `s32` in the callee's declaration (func_09A64000_edit_task).
+  A search loop with its increment block after the body:
+  `for (;;) { if ((exists(i) ^ 1) == 0) { ...; break; } i++; }`
+  (func_09A5FAB8_install_task). Saved registers swapped between a call result
+  and an older local: nest the call as an argument (func_09A69A78_arcade_task).
+  `return` in place of `break` after the last store of a case brings back the
+  dead branch-likely slot copies of the whole function.
 
 ## Open symptoms
 

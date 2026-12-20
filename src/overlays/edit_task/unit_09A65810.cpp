@@ -1,0 +1,157 @@
+/* unit_09A65810: module edit_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A65810_edit_task.
+ */
+typedef int s32;
+typedef short s16;
+typedef unsigned short u16;
+typedef signed char s8;
+typedef unsigned char u8;
+
+struct Model {
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+};
+
+struct C {
+    void func_09A61600_edit_task();
+    void func_09A61948_edit_task();
+    void func_09A65D08_edit_task();
+};
+typedef void (C::*PMF)();
+
+extern "C" {
+extern char *D_089CBBE4;
+extern char *D_089CBBEC;
+extern char *D_089CBFFC;
+extern char *D_089CC01C;
+extern char *D_089CC438;
+extern char *D_08A62C58;
+extern char *D_08A62D8C;
+extern char *D_08A631A8;
+extern char *D_09A44C60;
+extern s32 D_08A62C6C;
+extern u16 D_089ACAE6;
+extern void func_088BA2E0(s32, s32, s32, s32);
+extern void func_08815964(char *);
+extern void func_08825DA8(char *);
+extern void func_0882DCA0(char *, s32, s32, s32, s32, s32);
+extern void func_0884C22C(char *);
+extern void func_0884C9B8(char *, s32, char *, s32);
+extern void func_0884D790(char *, s16, s32);
+extern char *func_0885151C(char *, u16);
+extern void func_088607F8(char *);
+extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, u8);
+extern s32 func_08883A80(char *, s32, s32, s32, s32, s32, s32, s32);
+extern void func_08890DE8(char *, s8, u8);
+extern void func_08890E08(char *, s8);
+extern void func_08890E38(char *, s8);
+extern void func_088BA860(char *);
+extern void func_09A61DD8_edit_task(char *, s32);
+extern void func_09A62D60_edit_task(char *, s16, s16, char *, s16);
+extern void func_09A66B08_edit_task(char *, u8, u8, s32, u8);
+}
+
+static inline bool busy(void) {
+    s32 s = *(s32 *)(D_089CC01C + 0x1C);
+
+    if (s == 0 || s == 3) {
+        return false;
+    }
+    return true;
+}
+
+#define SET_STATE(name, f) \
+static inline void name(char *p) { \
+    PMF pm = &C::f; \
+    if (pm) { \
+        *(PMF *)(p + 4) = pm; \
+    } \
+}
+
+SET_STATE(set_a, func_09A65D08_edit_task)
+SET_STATE(set_b, func_09A61600_edit_task)
+SET_STATE(set_c, func_09A61600_edit_task)
+SET_STATE(set_d, func_09A61948_edit_task)
+
+extern "C" void func_09A65810_edit_task(char *arg0) {
+    char *pad = D_089CBBEC;
+    char *e;
+    s32 i;
+
+    *(u8 *)(pad + 0x534) = 9;
+    func_08890E08(D_08A631A8, 0);
+    func_08825DA8(pad);
+    switch (*(s32 *)(arg0 + 0x1C)) {
+    case 0:
+        *(s32 *)(arg0 + 0x1C) += 1;
+        *(u8 *)(arg0 + 0x29) = 0;
+        /* fall through */
+    case 1:
+        if (D_08A62C6C & 0x4000) {
+            if (*(u8 *)(arg0 + 0x29) == 1) {
+                *(s32 *)(arg0 + 0x1C) = 0;
+                set_a(arg0);
+            } else {
+                *(s32 *)(arg0 + 0x1C) = 0;
+                set_b(arg0);
+            }
+            func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
+        } else if (D_08A62C6C & 0x2000) {
+            *(s32 *)(arg0 + 0x1C) = 0;
+            set_c(arg0);
+            func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);
+        } else if (D_08A62C6C & 0x80) {
+            if (*(u8 *)(arg0 + 0x29) == 0) {
+                *(u8 *)(arg0 + 0x29) = 1;
+                func_08883988(D_08A62D8C, 0, 0x17, 0, 0, 0, 0, 0, 0);
+            }
+        } else if (D_08A62C6C & 0x20) {
+            if (*(u8 *)(arg0 + 0x29) == 1) {
+                *(u8 *)(arg0 + 0x29) = 0;
+                func_08883988(D_08A62D8C, 0, 0x17, 0, 0, 0, 0, 0, 0);
+            }
+        }
+        break;
+    case 2:
+        if (--*(u8 *)(arg0 + 0x26) <= 0) {
+            func_0884D790(D_089CC01C, 0x10, 1);
+            func_08883A80(D_08A62D8C, 1, 2, 0, 0, 0, 0, 0);
+            *(s32 *)(arg0 + 0x1C) += 1;
+        }
+        break;
+    case 3:
+        if (!busy()) {
+            *(s32 *)(arg0 + 0x1C) = 0;
+            func_088BA860(D_09A44C60);
+            set_d(arg0);
+        }
+        break;
+    }
+    if (*(u8 *)(arg0 + 0x90) == 0) {
+        func_09A61DD8_edit_task(arg0, 1);
+    } else {
+        func_09A61DD8_edit_task(arg0, 8);
+    }
+    func_0882DCA0(D_089CBBEC, 0x10, 0xC0, 0x1C0, 0x48, 0xFF);
+    func_08890E38(D_08A631A8, 0);
+    func_08890DE8(D_08A631A8, 0xE, 0xE);
+    func_09A62D60_edit_task(arg0, 0xF0, 0xCC, func_0885151C(D_089CC438, D_089ACAE6), 0xE);
+    func_088BA2E0(0xB8, 0xEC, *(u8 *)(arg0 + 0x29), 1);
+    func_08815964(D_089CBBE4);
+    e = D_089CC438 + 0x4A0;
+    func_0884C22C(D_089CBFFC);
+    func_088607F8(D_08A62C58);
+    for (i = 0; i < 2; i++, arg0 += 4) {
+        func_09A66B08_edit_task(*(char **)(arg0 + 0x60), *(u8 *)(e + 0x16), *(u8 *)(e + 0x17),
+                                *(s32 *)(e + 0x1C), *(u8 *)(e + 0x15));
+        (*(Model **)(arg0 + 0x60))->v14();
+        if (*(u8 *)(D_089CC438 + 0x4B3) == i) {
+            *(u8 *)(*(char **)(arg0 + 0x60) + 0x230) = 0xFF;
+        } else {
+            *(u8 *)(*(char **)(arg0 + 0x60) + 0x230) = 0;
+        }
+        func_0884C9B8(D_089CBFFC, 5, *(char **)(arg0 + 0x60), 1);
+    }
+}

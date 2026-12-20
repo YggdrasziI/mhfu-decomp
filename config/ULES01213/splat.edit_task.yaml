@@ -68,14 +68,84 @@ segments:
     subsegments:
       - { start: 0x000, type: bin, name: edit_task_header, linker_section_order: .text }
       - [0x040, pad, pad_09A5F240]
-      - [0x080, asm, text_09A5F280]
+      - [0x080, cpp, overlays/edit_task/unit_09A5F280]
+      - [0x4E0, cpp, overlays/edit_task/unit_09A5F6E0]
+      - [0x880, cpp, overlays/edit_task/unit_09A5FA80]
+      - [0xF90, cpp, overlays/edit_task/unit_09A60190]
+      - [0x1D50, cpp, overlays/edit_task/unit_09A60F50]
+      - [0x1E30, c, overlays/edit_task/unit_09A61030]
+      - [0x1EC8, c, overlays/edit_task/unit_09A610C8]
+      - [0x1F50, c, overlays/edit_task/unit_09A61150]
+      - [0x20F8, cpp, overlays/edit_task/unit_09A612F8]
+      - [0x2180, c, overlays/edit_task/unit_09A61380]
+      - [0x2400, cpp, overlays/edit_task/unit_09A61600]
+      - [0x2748, cpp, overlays/edit_task/unit_09A61948]
+      - [0x2A10, c, overlays/edit_task/unit_09A61C10]
+      - [0x2BD8, c, overlays/edit_task/unit_09A61DD8]
+      - [0x2C28, cpp, overlays/edit_task/unit_09A61E28]
+      - [0x3B60, c, overlays/edit_task/unit_09A62D60]
+      - [0x3BF0, c, overlays/edit_task/unit_09A62DF0]
+      - [0x4368, c, overlays/edit_task/unit_09A63568]
+      - [0x4E00, c, overlays/edit_task/unit_09A64000]
+      - [0x4E80, c, overlays/edit_task/unit_09A64080]
+      - [0x4F70, c, overlays/edit_task/unit_09A64170]
+      - [0x5048, c, overlays/edit_task/unit_09A64248]
+      - [0x5380, c, overlays/edit_task/unit_09A64580]
+      - [0x5400, c, overlays/edit_task/unit_09A64600]
+      - [0x5488, c, overlays/edit_task/unit_09A64688]
+      - [0x5518, c, overlays/edit_task/unit_09A64718]
+      - [0x5720, c, overlays/edit_task/unit_09A64920]
+      - [0x5840, c, overlays/edit_task/unit_09A64A40]
+      - [0x5930, c, overlays/edit_task/unit_09A64B30]
+      - [0x59C8, c, overlays/edit_task/unit_09A64BC8]
+      - [0x5B90, c, overlays/edit_task/unit_09A64D90]
+      - [0x5CB0, c, overlays/edit_task/unit_09A64EB0]
+      - [0x5FA0, c, overlays/edit_task/unit_09A651A0]
+      - [0x6058, c, overlays/edit_task/unit_09A65258]
+      - [0x6230, c, overlays/edit_task/unit_09A65430]
+      - [0x62F8, c, overlays/edit_task/unit_09A654F8]
+      - [0x6610, cpp, overlays/edit_task/unit_09A65810]
+      - [0x6B08, cpp, overlays/edit_task/unit_09A65D08]
+      - [0x6EC8, c, overlays/edit_task/unit_09A660C8]
       - [0x6F00, c, overlays/edit_task/unit_09A66100]
-      - [0x70B0, asm, text_09A662B0]
+      - [0x70B0, c, overlays/edit_task/unit_09A662B0]
+      - [0x7168, c, overlays/edit_task/unit_09A66368]
+      - [0x7198, cpp, overlays/edit_task/unit_09A66398]
       - [0x7290, cpp, overlays/edit_task/unit_09A66490]
-      - [0x72D0, asm, text_09A664D0]
+      - [0x72D0, c, overlays/edit_task/unit_09A664D0]
+      - [0x7688, c, overlays/edit_task/unit_09A66888]
+      - [0x7850, cpp, overlays/edit_task/unit_09A66A50]
+      - [0x7908, c, overlays/edit_task/unit_09A66B08]
+      - [0x7920, c, overlays/edit_task/unit_09A66B20]
       - [0x7988, c, overlays/edit_task/unit_09A66B88]
       - [0x79e4, pad, pad_09A66BE4]
       - [0x7a00, data, data_09A66C00]
+      - [0x8A60, .data, overlays/edit_task/unit_09A5F280]  # member pointer {0, -1, 0x09A5F6E0}, member pointer {0, -1, 0x09A5FA80}, initialised local, 8-aligned
+      - [0x8AA0, .data, overlays/edit_task/unit_09A5F6E0]  # member pointer {0, -1, 0x09A60190}, 8-aligned
+      - [0x8AB0, .data, overlays/edit_task/unit_09A5FA80]  # member pointer {0, -1, 0x09A5F280}, member pointer {0, -1, 0x09A5F6E0}, 8-aligned
+      - [0x8AF0, .data, overlays/edit_task/unit_09A60190]  # member pointer {0, -1, 0x09A60F50}, member pointer {0, -1, 0x09A61600}, member pointer {0, -1, 0x09A5F280}, 8-aligned
+      - [0x8B40, .data, overlays/edit_task/unit_09A60F50]  # member pointer {0, -1, 0x09A60190}, 8-aligned
+      - [0x8B50, .data, overlays/edit_task/unit_09A61600]  # member pointer {0, -1, 0x09A65D08}, member pointer {0, -1, 0x09A65810}, 8-aligned
+      - [0x8B70, .data, overlays/edit_task/unit_09A61948]  # member pointer {0, -1, 0x09A66100}, 8-aligned
+      - [0x8B7C, data, data_09A67D7C]
+      - [0x8B80, data, data_09A67D80]
+      - [0x8C50, .data, overlays/edit_task/unit_09A65810]  # member pointer {0, -1, 0x09A65D08}, member pointer {0, -1, 0x09A61600}, member pointer {0, -1, 0x09A61948}, 8-aligned
+      - [0x8C90, .data, overlays/edit_task/unit_09A65D08]  # member pointer {0, -1, 0x09A61948}, 8-aligned
+      - [0x8C9C, data, data_09A67E9C]
+      - [0x8CA0, data, data_09A67EA0]
+      - [0x8CA8, .data, overlays/edit_task/unit_09A66398]  # member pointer {0, 0x38, 0}, 8-aligned
+      - [0x8CB4, data, data_09A67EB4]
+      - [0x8CB8, data, data_09A67EB8]
+      - { start: 0x8D00, type: .rodata, name: overlays/edit_task/unit_09A5F6E0, linker_section_order: .data }  # jump table
+      - { start: 0x8D18, type: .rodata, name: overlays/edit_task/unit_09A60190, linker_section_order: .data }  # jump table
+      - [0x8D64, data, data_09A67F64]
+      - { start: 0x8D68, type: .rodata, name: overlays/edit_task/unit_09A61380, linker_section_order: .data }  # jump table
+      - [0x8D84, data, data_09A67F84]
+      - { start: 0x8D88, type: .rodata, name: overlays/edit_task/unit_09A61E28, linker_section_order: .data }  # jump table
+      - { start: 0x8DA8, type: .rodata, name: overlays/edit_task/unit_09A64080, linker_section_order: .data }  # jump table
+      - [0x8DC4, data, data_09A67FC4]
+      - { start: 0x8DC8, type: .rodata, name: overlays/edit_task/unit_09A64248, linker_section_order: .data }  # jump table
+      - [0x8DE4, data, data_09A67FE4]
       - { start: 0x8e00, type: bss, vram: 0x09A68000, name: bss_09A68000 }
 
   - [0x8e00]

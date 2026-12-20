@@ -68,10 +68,19 @@ segments:
     subsegments:
       - { start: 0x000, type: bin, name: install_task_header, linker_section_order: .text }
       - [0x040, pad, pad_09A5F240]
-      - [0x080, asm, text_09A5F280]
+      - [0x080, cpp, overlays/install_task/unit_09A5F280]
+      - [0x8B8, cpp, overlays/install_task/unit_09A5FAB8]
+      - [0x1D70, cpp, overlays/install_task/unit_09A60F70]
       - [0x1FE8, c, overlays/install_task/unit_09A611E8]
-      - [0x1FF0, asm, text_09A611F0]
+      - [0x1FF0, c, overlays/install_task/unit_09A611F0]
+      - [0x2060, c, overlays/install_task/unit_09A61260]
+      - [0x2280, asm, text_09A61480]
+      - [0x26E8, c, overlays/install_task/unit_09A618E8]
+      - [0x2B98, c, overlays/install_task/unit_09A61D98]
       - [0x3044, pad, pad_09A62244]
-      - [0x3080, data, data_09A62280]
+      - [0x3080, .data, overlays/install_task/unit_09A5FAB8]  # initialised local, 8-aligned
+      - [0x3090, data, data_09A62290]
+      - { start: 0x3180, type: .rodata, name: overlays/install_task/unit_09A5FAB8, linker_section_order: .data }  # jump table
+      - [0x31D8, data, data_09A623D8]
 
   - [0x3200]

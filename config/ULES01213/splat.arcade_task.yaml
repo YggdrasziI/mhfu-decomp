@@ -68,11 +68,133 @@ segments:
     subsegments:
       - { start: 0x000, type: bin, name: arcade_task_header, linker_section_order: .text }
       - [0x040, pad, pad_09A5F240]
-      - [0x080, asm, text_09A5F280]
+      - [0x080, cpp, overlays/arcade_task/unit_09A5F280]
+      - [0x4C0, cpp, overlays/arcade_task/unit_09A5F6C0]
+      - [0xC58, cpp, overlays/arcade_task/unit_09A5FE58]
+      - [0x1510, cpp, overlays/arcade_task/unit_09A60710]
+      - [0x1F80, cpp, overlays/arcade_task/unit_09A61180]
+      - [0x2620, cpp, overlays/arcade_task/unit_09A61820]
+      - [0x3A98, cpp, overlays/arcade_task/unit_09A62C98]
+      - [0x46E0, cpp, overlays/arcade_task/unit_09A638E0]
+      - [0x5358, cpp, overlays/arcade_task/unit_09A64558]
+      - [0x5F50, cpp, overlays/arcade_task/unit_09A65150]
+      - [0x7018, cpp, overlays/arcade_task/unit_09A66218]
+      - [0x7A38, cpp, overlays/arcade_task/unit_09A66C38]
+      - [0x82E0, cpp, overlays/arcade_task/unit_09A674E0]
+      - [0x89A0, cpp, overlays/arcade_task/unit_09A67BA0]
+      - [0x8BD0, cpp, overlays/arcade_task/unit_09A67DD0]
+      - [0x9FC8, c, overlays/arcade_task/unit_09A691C8]
+      - [0xA1F8, c, overlays/arcade_task/unit_09A693F8]
+      - [0xA510, c, overlays/arcade_task/unit_09A69710]
+      - [0xA878, c, overlays/arcade_task/unit_09A69A78]
+      - [0xAB38, c, overlays/arcade_task/unit_09A69D38]
+      - [0xAE88, c, overlays/arcade_task/unit_09A6A088]
+      - [0xB270, c, overlays/arcade_task/unit_09A6A470]
+      - [0xB590, c, overlays/arcade_task/unit_09A6A790]
+      - [0xB680, c, overlays/arcade_task/unit_09A6A880]
+      - [0xBB40, c, overlays/arcade_task/unit_09A6AD40]
+      - [0xBC90, c, overlays/arcade_task/unit_09A6AE90]
+      - [0xBD68, c, overlays/arcade_task/unit_09A6AF68]
+      - [0xBDE0, c, overlays/arcade_task/unit_09A6AFE0]
+      - [0xBF00, c, overlays/arcade_task/unit_09A6B100]
+      - [0xBF50, cpp, overlays/arcade_task/unit_09A6B150]
+      - [0xC190, c, overlays/arcade_task/unit_09A6B390]
+      - [0xC1F8, c, overlays/arcade_task/unit_09A6B3F8]
+      - [0xC290, c, overlays/arcade_task/unit_09A6B490]
+      - [0xC2B0, c, overlays/arcade_task/unit_09A6B4B0]
+      - [0xC4B8, c, overlays/arcade_task/unit_09A6B6B8]
+      - [0xC590, asm, text_09A6B790]
+      - [0xCBF8, c, overlays/arcade_task/unit_09A6BDF8]
+      - [0xCC68, c, overlays/arcade_task/unit_09A6BE68]
+      - [0xCE48, cpp, overlays/arcade_task/unit_09A6C048]
+      - [0xD1B0, c, overlays/arcade_task/unit_09A6C3B0]
+      - [0xD220, c, overlays/arcade_task/unit_09A6C420]
+      - [0xD570, c, overlays/arcade_task/unit_09A6C770]
+      - [0xD808, c, overlays/arcade_task/unit_09A6CA08]
+      - [0xD870, c, overlays/arcade_task/unit_09A6CA70]
+      - [0xD8D0, c, overlays/arcade_task/unit_09A6CAD0]
+      - [0xD940, c, overlays/arcade_task/unit_09A6CB40]
+      - [0xDA38, c, overlays/arcade_task/unit_09A6CC38]
+      - [0xDCB0, c, overlays/arcade_task/unit_09A6CEB0]
+      - [0xDD20, cpp, overlays/arcade_task/unit_09A6CF20]
+      - [0xDDF0, c, overlays/arcade_task/unit_09A6CFF0]
+      - [0xDF48, c, overlays/arcade_task/unit_09A6D148]
+      - [0xE400, cpp, overlays/arcade_task/unit_09A6D600]
+      - [0xE548, c, overlays/arcade_task/unit_09A6D748]
+      - [0xE5A8, c, overlays/arcade_task/unit_09A6D7A8]
+      - [0xE618, cpp, overlays/arcade_task/unit_09A6D818]
+      - [0xE880, cpp, overlays/arcade_task/unit_09A6DA80]
+      - [0xEA80, c, overlays/arcade_task/unit_09A6DC80]
+      - [0xEBD8, c, overlays/arcade_task/unit_09A6DDD8]
+      - [0xEC38, c, overlays/arcade_task/unit_09A6DE38]
+      - [0xED00, c, overlays/arcade_task/unit_09A6DF00]
+      - [0xED80, c, overlays/arcade_task/unit_09A6DF80]
+      - [0xEDD0, c, overlays/arcade_task/unit_09A6DFD0]
+      - [0xEDE0, c, overlays/arcade_task/unit_09A6DFE0]
+      - [0xEE40, c, overlays/arcade_task/unit_09A6E040]
+      - [0xEE80, c, overlays/arcade_task/unit_09A6E080]
+      - [0xEF18, c, overlays/arcade_task/unit_09A6E118]
+      - [0xEFB8, c, overlays/arcade_task/unit_09A6E1B8]
+      - [0xF020, cpp, overlays/arcade_task/unit_09A6E220]
       - [0xF090, c, overlays/arcade_task/unit_09A6E290]
       - [0xF0D8, c, overlays/arcade_task/unit_09A6E2D8]
       - [0xF148, c, overlays/arcade_task/unit_09A6E348]
       - [0xf154, pad, pad_09A6E354]
       - [0xf180, data, data_09A6E380]
+      - [0xF328, .data, overlays/arcade_task/unit_09A5F280]  # member pointer {0, -1, 0x09A5F6C0}, 8-aligned
+      - [0xF338, .data, overlays/arcade_task/unit_09A5F6C0]  # member pointer {0, -1, 0x09A5FE58}, member pointer {0, -1, 0x09A62C98}, member pointer {0, -1, 0x09A67DD0}, member pointer {0, -1, 0x09A60710}, 8-aligned
+      - [0xF378, .data, overlays/arcade_task/unit_09A5FE58]  # member pointer {0, -1, 0x09A60710}, member pointer {0, -1, 0x09A6B4B0}, member pointer {0, -1, 0x09A67DD0}, member pointer {0, -1, 0x09A62C98}, 8-aligned
+      - [0xF3C8, .data, overlays/arcade_task/unit_09A60710]  # member pointer {0, -1, 0x09A61180}, member pointer {0, -1, 0x09A5FE58}, 8-aligned
+      - [0xF3E8, .data, overlays/arcade_task/unit_09A61180]  # member pointer {0, -1, 0x09A638E0}, member pointer {0, -1, 0x09A61820}, member pointer {0, -1, 0x09A674E0}, member pointer {0, -1, 0x09A5FE58}, 8-aligned
+      - [0xF428, .data, overlays/arcade_task/unit_09A61820]  # member pointer {0, -1, 0x09A61180}, member pointer {0, -1, 0x09A65150}, 8-aligned
+      - [0xF444, data, data_09A6E644]
+      - [0xF448, data, data_09A6E648]
+      - [0xF450, .data, overlays/arcade_task/unit_09A62C98]  # member pointer {0, -1, 0x09A638E0}, member pointer {0, -1, 0x09A674E0}, member pointer {0, -1, 0x09A67BA0}, member pointer {0, -1, 0x09A5FE58}, 8-aligned
+      - [0xF4B0, .data, overlays/arcade_task/unit_09A638E0]  # member pointer {0, -1, 0x09A62C98}, member pointer {0, -1, 0x09A61180}, member pointer {0, -1, 0x09A64558}, member pointer {0, -1, 0x09A65150}, 8-aligned
+      - [0xF500, .data, overlays/arcade_task/unit_09A64558]  # member pointer {0, -1, 0x09A638E0}, member pointer {0, -1, 0x09A65150}, 8-aligned
+      - [0xF530, .data, overlays/arcade_task/unit_09A65150]  # member pointer {0, -1, 0x09A66C38}, member pointer {0, -1, 0x09A61180}, member pointer {0, -1, 0x09A61820}, member pointer {0, -1, 0x09A638E0}, member pointer {0, -1, 0x09A6B4B0}, member pointer {0, -1, 0x09A66218}, 8-aligned
+      - [0xF5A0, .data, overlays/arcade_task/unit_09A66218]  # member pointer {0, -1, 0x09A65150}, member pointer {0, -1, 0x09A6B4B0}, member pointer {0, -1, 0x09A61180}, 8-aligned
+      - [0xF5D0, .data, overlays/arcade_task/unit_09A66C38]  # member pointer {0, -1, 0x09A65150}, member pointer {0, -1, 0x09A61180}, 8-aligned
+      - [0xF5EC, data, data_09A6E7EC]
+      - [0xF5F0, data, data_09A6E7F0]
+      - [0xF610, .data, overlays/arcade_task/unit_09A674E0]  # member pointer {0, -1, 0x09A62C98}, member pointer {0, -1, 0x09A61180}, 8-aligned
+      - [0xF630, .data, overlays/arcade_task/unit_09A67BA0]  # member pointer {0, -1, 0x09A62C98}, 8-aligned
+      - [0xF640, .data, overlays/arcade_task/unit_09A67DD0]  # member pointer {0, -1, 0x09A5FE58}, member pointer {0, -1, 0x09A6B4B0}, 8-aligned
+      - [0xF65C, data, data_09A6E85C]
+      - [0xF660, data, data_09A6E860]
+      - [0xF6A0, .data, overlays/arcade_task/unit_09A693F8]  # initialised local, 8-aligned
+      - [0xF6AC, data, data_09A6E8AC]
+      - [0xF6B0, data, data_09A6E8B0]
+      - [0xF6C0, .data, overlays/arcade_task/unit_09A69710]  # initialised local, 8-aligned
+      - [0xF6D0, .data, overlays/arcade_task/unit_09A69D38]  # initialised local, 8-aligned
+      - [0xF6D8, .data, overlays/arcade_task/unit_09A6A470]  # initialised local, 8-aligned
+      - [0xF6E0, .data, overlays/arcade_task/unit_09A6A880]  # initialised local, 8-aligned
+      - [0xF6E4, data, data_09A6E8E4]
+      - [0xF6E8, data, data_09A6E8E8]
+      - [0xF738, .data, overlays/arcade_task/unit_09A6BE68]  # initialised local, 8-aligned
+      - [0xF750, data, data_09A6E950]
+      - [0xF758, .data, overlays/arcade_task/unit_09A6C770]  # initialised local, 8-aligned
+      - [0xF764, data, data_09A6E964]
+      - [0xF768, data, data_09A6E968]
+      - [0xF7C0, .data, overlays/arcade_task/unit_09A6D818]  # member pointer {0, -1, 0x09A6DA80}, 8-aligned
+      - [0xF7D0, .data, overlays/arcade_task/unit_09A6DA80]  # member pointer {0, -1, 0x09A5FE58}, 8-aligned
+      - [0xF7E0, .data, overlays/arcade_task/unit_09A6E080]  # initialised local, 8-aligned
+      - [0xF840, .data, overlays/arcade_task/unit_09A6E118]  # initialised local, 8-aligned
+      - [0xF960, data, data_09A6EB60]
+      - { start: 0xF980, type: .rodata, name: overlays/arcade_task/unit_09A5F6C0, linker_section_order: .data }  # jump table
+      - { start: 0xF9B0, type: .rodata, name: overlays/arcade_task/unit_09A5FE58, linker_section_order: .data }  # jump table
+      - { start: 0xF9C8, type: .rodata, name: overlays/arcade_task/unit_09A60710, linker_section_order: .data }  # jump table
+      - [0xFA0C, data, data_09A6EC0C]
+      - { start: 0xFA10, type: .rodata, name: overlays/arcade_task/unit_09A61180, linker_section_order: .data }  # jump table
+      - { start: 0xFA28, type: .rodata, name: overlays/arcade_task/unit_09A61820, linker_section_order: .data }  # jump table
+      - { start: 0xFA98, type: .rodata, name: overlays/arcade_task/unit_09A62C98, linker_section_order: .data }  # jump table
+      - { start: 0xFAB8, type: .rodata, name: overlays/arcade_task/unit_09A638E0, linker_section_order: .data }  # jump table
+      - { start: 0xFAD8, type: .rodata, name: overlays/arcade_task/unit_09A64558, linker_section_order: .data }  # jump table
+      - [0xFAFC, data, data_09A6ECFC]
+      - { start: 0xFB00, type: .rodata, name: overlays/arcade_task/unit_09A65150, linker_section_order: .data }  # jump table
+      - { start: 0xFB38, type: .rodata, name: overlays/arcade_task/unit_09A66218, linker_section_order: .data }  # jump table
+      - { start: 0xFB60, type: .rodata, name: overlays/arcade_task/unit_09A67DD0, linker_section_order: .data }  # jump table
+      - { start: 0xFBB0, type: .rodata, name: overlays/arcade_task/unit_09A6C420, linker_section_order: .data }  # jump table
+      - [0xFBC8, data, data_09A6EDC8]
 
   - [0xfc00]

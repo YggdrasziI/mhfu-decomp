@@ -1,0 +1,148 @@
+/* unit_09A61600: module edit_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A61600_edit_task.
+ */
+
+typedef int s32;
+typedef short s16;
+typedef signed char s8;
+typedef unsigned char u8;
+
+struct Model {
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+};
+
+struct C {
+    void func_09A65D08_edit_task();
+    void func_09A65810_edit_task();
+};
+typedef void (C::*PMF)();
+
+extern "C" {
+extern char *D_089CBBEC;
+extern char *D_089CBFFC;
+extern char *D_089CC01C;
+extern char *D_089CC438;
+extern char *D_08A62C58;
+extern char *D_08A62C5C;
+extern char *D_08A62D8C;
+extern char *D_08A631A8;
+extern char *D_09A44C60;
+extern char *D_09A4F0D0;
+
+extern void func_08825DA8(char *);
+extern void func_0884C22C(char *);
+extern void func_0884C9B8(char *, s32, char *, s32);
+extern void func_0884D790(char *, s16, s32);
+extern void func_088607F8(char *);
+extern void func_088665A8(char *);
+extern void func_088669F4(char *);
+extern void func_08866D40(char *);
+extern void func_08867048(char *, u8);
+extern s32 func_08883A80(char *, s32, s32, s32, s32, s32, s32, s32);
+extern void func_08890E08(char *, s8);
+extern void func_088BA760(char *, s32, s32);
+extern void func_088BA860(char *);
+extern s32 func_088BA870(char *);
+extern void func_088DDF50(char *, s32);
+extern void func_09A61DD8_edit_task(char *, s32);
+extern void func_09A66B08_edit_task(char *, u8, u8, s32, u8);
+}
+
+static inline bool busy(void) {
+    s32 s = *(s32 *)(D_089CC01C + 0x1C);
+
+    if (s == 0 || s == 3) {
+        return false;
+    }
+    return true;
+}
+
+static inline void set_state_a(char *p) {
+    PMF pm = &C::func_09A65D08_edit_task;
+
+    if (pm) {
+        *(PMF *)(p + 4) = pm;
+    }
+}
+
+static inline void set_state_b(char *p) {
+    PMF pm = &C::func_09A65810_edit_task;
+
+    if (pm) {
+        *(PMF *)(p + 4) = pm;
+    }
+}
+
+extern "C" void func_09A61600_edit_task(char *arg0) {
+    char *pad = D_089CBBEC;
+    char *e;
+    s32 flags;
+    s32 r;
+    s32 i;
+
+    *(u8 *)(pad + 0x534) = 9;
+    func_08890E08(D_08A631A8, 0);
+    func_08825DA8(pad);
+    switch (*(s32 *)(arg0 + 0x1C)) {
+    case 0:
+        flags = 0x20;
+        if (*(u8 *)(arg0 + 0x90) != 0) {
+            flags |= 0x40;
+        }
+        func_088BA760(D_09A44C60, flags, 0);
+        *(s32 *)(arg0 + 0x1C) += 1;
+        /* fall through */
+    case 1:
+        r = func_088BA870(D_09A44C60);
+        if (r == 1) {
+            *(s32 *)(arg0 + 0x1C) = 0;
+            set_state_a(arg0);
+            func_088BA860(D_09A44C60);
+        } else if (r == 2) {
+            *(s32 *)(arg0 + 0x1C) = 0;
+            set_state_b(arg0);
+            func_088BA860(D_09A44C60);
+        } else if (r == 4) {
+            *(s32 *)(arg0 + 0x1C) = 2;
+            func_0884D790(D_089CC01C, 0x10, 1);
+            func_08883A80(D_08A62D8C, 1, 2, 0, 0, 0, 0, 0);
+            func_088BA860(D_09A44C60);
+        }
+        break;
+    case 2:
+        if (!busy()) {
+            func_08867048(D_08A62C5C, 0);
+            func_08867048(D_08A62C5C, 1);
+            func_088DDF50(D_09A4F0D0, 7);
+            func_08866D40(D_08A62C5C);
+            func_088669F4(D_08A62C5C);
+            func_088665A8(D_08A62C5C);
+            *(u8 *)(arg0 + 0x11) = 1;
+            *(s32 *)(arg0 + 0x18) = 3;
+            return;
+        }
+        break;
+    }
+    if (*(u8 *)(arg0 + 0x90) == 0) {
+        func_09A61DD8_edit_task(arg0, 1);
+    } else {
+        func_09A61DD8_edit_task(arg0, 8);
+    }
+    func_0884C22C(D_089CBFFC);
+    func_088607F8(D_08A62C58);
+    e = D_089CC438 + 0x4A0;
+    for (i = 0; i < 2; i++, arg0 += 4) {
+        func_09A66B08_edit_task(*(char **)(arg0 + 0x60), *(u8 *)(e + 0x16), *(u8 *)(e + 0x17),
+                                *(s32 *)(e + 0x1C), *(u8 *)(e + 0x15));
+        (*(Model **)(arg0 + 0x60))->v14();
+        if (*(u8 *)(D_089CC438 + 0x4B3) == i) {
+            *(u8 *)(*(char **)(arg0 + 0x60) + 0x230) = 0xFF;
+        } else {
+            *(u8 *)(*(char **)(arg0 + 0x60) + 0x230) = 0;
+        }
+        func_0884C9B8(D_089CBFFC, 5, *(char **)(arg0 + 0x60), 1);
+    }
+}

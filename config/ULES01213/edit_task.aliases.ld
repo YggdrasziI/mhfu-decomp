@@ -1,0 +1,13 @@
+/* edit_task.ovl: symbols a C++ unit emits under another name (passed to ld by
+ * tools/configure.py after the undefined_*_auto files): targets of the pointers to
+ * members {0, -1, x} of the scene steps (C is a placeholder class). */
+func_09A5F280_edit_task__1CFv = func_09A5F280_edit_task;
+func_09A5F6E0_edit_task__1CFv = func_09A5F6E0_edit_task;
+func_09A5FA80_edit_task__1CFv = func_09A5FA80_edit_task;
+func_09A60190_edit_task__1CFv = func_09A60190_edit_task;
+func_09A60F50_edit_task__1CFv = func_09A60F50_edit_task;
+func_09A61600_edit_task__1CFv = func_09A61600_edit_task;
+func_09A61948_edit_task__1CFv = func_09A61948_edit_task;
+func_09A65810_edit_task__1CFv = func_09A65810_edit_task;
+func_09A65D08_edit_task__1CFv = func_09A65D08_edit_task;
+func_09A66100_edit_task__1CFv = func_09A66100_edit_task;

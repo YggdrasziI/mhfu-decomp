@@ -1,0 +1,30 @@
+/* unit_09A6AE90: module arcade_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A6AE90_arcade_task.
+ */
+typedef signed char s8;
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+typedef unsigned int u32;
+
+extern u16 D_089B7ED4;
+extern u16 D_089B7ED6;
+extern char *D_089CBBEC;
+extern char *D_08A631A8;
+extern s32 D_09A4F0C4;
+extern void func_0882A9DC(char *, u16, u16, s32);
+extern void func_08890DE8(char *, s8, u8);
+extern void func_088920A8(char *, s16, s16, char *, ...);
+extern s32 func_088DCEBC(s32, s32);
+extern char *func_09A6E348_arcade_task(char *, u16);
+
+void func_09A6AE90_arcade_task(char *self, s8 idx) {
+    func_08890DE8(D_08A631A8, 0xE, 0xE);
+    if (func_088DCEBC(D_09A4F0C4, idx) != 0) {
+        func_0882A9DC(D_089CBBEC, 0x70, 0xA6, 0x39);
+        func_088920A8(D_08A631A8, 0x88, 0xA8, func_09A6E348_arcade_task(self, D_089B7ED4));
+    }
+    func_0882A9DC(D_089CBBEC, 0x74, 0xB6, 0x33);
+    func_088920A8(D_08A631A8, 0x88, 0xB8, func_09A6E348_arcade_task(self, D_089B7ED6));
+}
