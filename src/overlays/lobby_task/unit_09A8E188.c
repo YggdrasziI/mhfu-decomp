@@ -1,0 +1,466 @@
+/* unit_09A8E188: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A8E188_lobby_task.
+ */
+
+#pragma optimize_for_size off
+
+typedef int s32;
+typedef unsigned int u32;
+typedef short s16;
+typedef unsigned short u16;
+typedef signed char s8;
+typedef unsigned char u8;
+
+/* State machine of the quest download screen (step at +0x0, sub-step at +0x1). */
+
+typedef struct {
+    /* 0x00 */ s8 step;
+    /* 0x01 */ s8 sub;
+    /* 0x02 */ s8 cursor;
+    /* 0x04 */ u16 id;
+    /* 0x06 */ s8 wait;
+    /* 0x07 */ s8 unk7;
+    /* 0x08 */ u8 cancel;
+    /* 0x09 */ s8 unk9;
+    /* 0x0A */ u16 prevId;
+    /* 0x0C */ char *bufA;
+    /* 0x10 */ char *bufB;
+    /* 0x14 */ char *unk14;
+    /* 0x18 */ char *unk18;
+    /* 0x1C */ char *unk1C;
+    /* 0x20 */ char pad20[0x70];
+    /* 0x90 */ char unk90[0x12];
+} Obj;
+
+typedef struct {
+    /* 0x00 */ s32 unk0;
+    /* 0x04 */ char pad4[4];
+    /* 0x08 */ s32 unk8;
+    /* 0x0C */ s8 unkC;
+    /* 0x0D */ char padD[2];
+    /* 0x0F */ s8 unkF;
+    /* 0x10 */ u16 unk10;
+    /* 0x12 */ u16 unk12;
+} List;
+
+extern char *D_09B22D70_lobby_task;
+extern char *D_09B23820_lobby_task;
+extern u16 D_09B052D0_lobby_task;
+extern u16 D_09B052D6_lobby_task;
+extern u16 D_09B052DA_lobby_task;
+extern u16 D_09B052DC_lobby_task;
+extern u16 D_09B052DE_lobby_task;
+extern char *D_089CC438;
+extern s32 D_09A4F0C4;
+extern s32 D_09A0B540;
+extern char *D_09A0B544;
+extern char *D_09CFBC28;
+extern char *D_08A62C7C;
+extern u8 D_08A62C8C[];
+extern u8 D_08A62C8D;
+extern u8 D_08A62C8E;
+extern u8 D_08A62C8F;
+extern char D_08A5C440[];
+
+extern void *memset(void *, int, unsigned int);
+extern void *memcpy(void *, const void *, unsigned int);
+extern u16 func_0884FB6C(char *);
+extern char *func_088DCEBC(s32, s32);
+extern s32 func_088DA1B0(char *);
+extern s32 func_08898898(s32, s32);
+extern char *func_08898694(s32, s32, s32);
+extern char *func_08899E80(char *, u8);
+extern char *func_08899D9C(char *, s32, char *);
+extern void func_0889A008(char *);
+extern u8 func_08870AEC(char *, u16, char *);
+extern void func_09C2B730(char *, u8, char *, u8);
+extern void func_09C2B998(char *);
+extern void func_09A7B178_lobby_task(char *, s32);
+extern char *func_09A7B790_lobby_task(char *, u16);
+extern void func_09A7BA50_lobby_task(char *, s32);
+extern void func_09A7BF30_lobby_task(char *);
+extern void func_09A7BF70_lobby_task(char *);
+extern u8 func_09A7BFA8_lobby_task(char *);
+extern s32 func_09A9F320_lobby_task(char *, s32);
+extern s32 func_09A9F4B0_lobby_task(char *, s32);
+extern void func_09A9F840_lobby_task(char *, s32, s32);
+extern u16 func_09A9F850_lobby_task(char *);
+extern s32 func_09A8EFB8_lobby_task(Obj *);
+extern s32 func_09A8F068_lobby_task(Obj *);
+extern void func_09A8F170_lobby_task(Obj *);
+extern s32 func_09A8F320_lobby_task(Obj *);
+extern s32 func_09A8F4B8_lobby_task(Obj *);
+extern char *func_09A8F678_lobby_task(Obj *);
+extern s32 func_09A8F718_lobby_task(Obj *, char *);
+extern s32 func_09A8F798_lobby_task(Obj *);
+extern u8 func_09A8F870_lobby_task(Obj *);
+extern s32 func_09A8FA50_lobby_task(Obj *);
+extern s32 func_09A8FA90_lobby_task(Obj *, char *);
+extern s32 func_09A8FB48_lobby_task(Obj *);
+extern void func_09A8FDC0_lobby_task(Obj *);
+extern void func_09A8FF98_lobby_task(Obj *);
+extern s32 func_09A90038_lobby_task(Obj *);
+extern void func_09A90100_lobby_task(Obj *);
+extern void func_09A90140_lobby_task(Obj *);
+extern void func_09A90218_lobby_task(Obj *);
+
+#define MSG(kind, id) \
+    func_09C2B730(D_09CFBC28, kind, func_09A7B790_lobby_task(D_09B22D70_lobby_task, id), 0x12)
+
+static inline s32 pressed(u16 key, s32 mask) {
+    return key & mask;
+}
+
+static inline u8 is_busy(void) {
+    return *(s32 *)(D_09A0B544 + 0x12C0) != 0;
+}
+
+static inline void leave(Obj *self, s32 kind) {
+    switch ((u8)kind) {
+    case 1:
+        func_09A7B178_lobby_task(D_09B22D70_lobby_task, 7);
+        break;
+    case 2:
+        func_09A7B178_lobby_task(D_09B22D70_lobby_task, 8);
+        break;
+    }
+    func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 3);
+    self->step = 3;
+}
+
+void func_09A8E188_lobby_task(Obj *self) {
+    u16 key;
+    List *list;
+    char *rec;
+    char *player;
+    s32 i;
+
+    list = (List *)(D_09B22D70_lobby_task + 0x2C);
+    key = func_0884FB6C(D_089CC438);
+    player = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+    switch (self->step) {
+    case 0:
+        list->unk8 = 0;
+        list->unkC = 0;
+        list->unk10 = 0;
+        list->unk0 = func_09A9F320_lobby_task(D_09B22D70_lobby_task, 0x63);
+        list->unkF = 0x63;
+        list->unk12 = func_09A9F850_lobby_task(D_09B22D70_lobby_task);
+        if (self->bufA == 0) {
+            self->bufA = (char *)func_08898898(D_09A0B540, 0x19);
+            self->bufA = func_08898694(D_09A0B540, 0x19, 0x6800);
+            self->bufB = func_08898694(D_09A0B540, 0x19, 0x6800);
+        }
+        self->unk14 = self->bufA;
+        self->unk18 = self->bufB;
+        MSG(1, D_09B052D0_lobby_task);
+        self->step++;
+        self->sub = 0;
+        break;
+    case 1:
+        switch (func_09A8EFB8_lobby_task(self)) {
+        case 0:
+            func_09C2B998(D_09CFBC28);
+            func_09A9F840_lobby_task(D_09B22D70_lobby_task, 0, 0);
+            self->step++;
+            if (player != 0 && func_088DA1B0(player) != 0) {
+                func_09A7B178_lobby_task(D_09B22D70_lobby_task, 0xB);
+            }
+            break;
+        case 1:
+            self->step = 0x12;
+            break;
+        }
+        break;
+    case 2:
+        if ((s8)func_09A9F4B0_lobby_task(D_09B22D70_lobby_task, 2) != 0) {
+            func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 9);
+            self->step++;
+            self->cursor = 0;
+        }
+        break;
+    case 3:
+        memset(D_09A0B544 + 0x12C8, 0, 8);
+        self->step++;
+    case 4:
+        switch (func_09A8F068_lobby_task(self)) {
+        case 0:
+            if (self->id >= 60000) {
+                if (func_09A90038_lobby_task(self) != 0) {
+                    self->step = 0x15;
+                    self->sub = 0;
+                    self->unk1C = func_08899E80(D_09A0B544, self->cursor);
+                } else {
+                    self->step = 0x16;
+                    self->sub = 0;
+                    if (self->prevId != self->id) {
+                        self->unk1C = func_08899D9C(D_09A0B544, (u8)self->cursor, self->bufB);
+                    } else {
+                        self->unk1C = func_08899E80(D_09A0B544, self->cursor);
+                    }
+                }
+            } else {
+                MSG(1, D_09B052D0_lobby_task);
+                self->step = 5;
+                self->sub = 0;
+                self->unk1C = func_08899E80(D_09A0B544, self->cursor);
+            }
+            break;
+        case 3:
+            self->step = 0x11;
+            break;
+        }
+        break;
+    case 5:
+        func_09A8F170_lobby_task(self);
+        switch (func_09A8F320_lobby_task(self)) {
+        case 0:
+            if (func_09A8F678_lobby_task(self) == 0 || (u8)func_09A8F718_lobby_task(self, self->unk1C) == 1) {
+                MSG(2, D_09B052DA_lobby_task);
+                self->step = 0x13;
+                self->unk9 = 1;
+            } else if (self->id >= 60000) {
+                func_09C2B998(D_09CFBC28);
+                if ((u8)func_09A8F870_lobby_task(self) == 1) {
+                    self->unk7 = 0;
+                    self->step = 7;
+                } else {
+                    MSG(2, D_09B052DA_lobby_task);
+                    self->step = 0x13;
+                    self->unk9 = 1;
+                }
+            } else {
+                self->wait = 0x10;
+                self->step++;
+            }
+            break;
+        case 1:
+            self->step = 0x13;
+            break;
+        }
+        break;
+    case 6:
+        func_09A8F170_lobby_task(self);
+        if (self->wait != 0) {
+            self->wait--;
+        }
+        if (func_08870AEC(D_08A62C7C, self->id, self->bufA) == 1 && self->wait == 0) {
+            func_09C2B998(D_09CFBC28);
+            if ((u8)func_09A8F870_lobby_task(self) == 1) {
+                self->unk7 = 0;
+                self->step++;
+            } else {
+                MSG(2, D_09B052DA_lobby_task);
+                self->step = 0x13;
+                self->unk9 = 1;
+            }
+        }
+        break;
+    case 7:
+        switch (func_09A8F4B8_lobby_task(self)) {
+        case 0:
+            func_09A9F840_lobby_task(D_09B22D70_lobby_task, 1, 0);
+            self->step++;
+            break;
+        case 3:
+            self->step = 3;
+            break;
+        }
+        break;
+    case 8:
+        if ((self->cancel = func_09A8F798_lobby_task(self)) != 0) {
+            leave(self, self->cancel);
+        } else if ((s8)func_09A9F4B0_lobby_task(D_09B22D70_lobby_task, 0) != 0) {
+            if (list->unkC == 0) {
+                if ((u8)func_09A7BFA8_lobby_task(D_09B22D70_lobby_task) == 1) {
+                    func_09A9F840_lobby_task(D_09B22D70_lobby_task, 3, 0);
+                    self->step = 0x10;
+                } else {
+                    self->step++;
+                }
+            } else {
+                self->step = 3;
+            }
+        }
+        break;
+    case 9:
+        if ((self->cancel = func_09A8F798_lobby_task(self)) != 0) {
+            leave(self, self->cancel);
+        } else {
+            switch (func_09A8FA50_lobby_task(self)) {
+            case 0:
+                if (*(u8 *)(func_09A8F678_lobby_task(self) + 0x5) != 0) {
+                    func_09A9F840_lobby_task(D_09B22D70_lobby_task, 2, 0);
+                    memset(self->unk90, 0, 0x12);
+                    self->step++;
+                } else {
+                    self->step = 0xC;
+                }
+                break;
+            case 1:
+                MSG(2, D_09B052D6_lobby_task);
+                self->step = 0x13;
+                self->unk9 = 1;
+                break;
+            }
+        }
+        break;
+    case 10:
+        if ((self->cancel = func_09A8F798_lobby_task(self)) != 0) {
+            leave(self, self->cancel);
+        } else if ((s8)func_09A9F4B0_lobby_task(D_09B22D70_lobby_task, 0) != 0) {
+            self->step++;
+            self->sub = 0;
+            self->cancel = 0;
+        }
+        break;
+    case 11:
+        if (self->cancel == 0) {
+            self->cancel = func_09A8F798_lobby_task(self);
+        }
+        switch (func_09A8FA90_lobby_task(self, self->unk90)) {
+        case 0:
+            if (self->cancel == 0) {
+                self->step++;
+            } else {
+                leave(self, self->cancel);
+            }
+            break;
+        case 3:
+            func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 3);
+            self->step = 3;
+            break;
+        }
+        break;
+    case 12:
+        if ((self->cancel = func_09A8F798_lobby_task(self)) != 0) {
+            leave(self, self->cancel);
+        } else {
+            self->step++;
+            self->sub = 0;
+        }
+        break;
+    case 13:
+        switch (func_09A8FB48_lobby_task(self)) {
+        case 0:
+            rec = func_09A8F678_lobby_task(self);
+            if (self->id != *(u16 *)rec) {
+                self->step = 0x14;
+                func_09A7BF70_lobby_task(D_09B22D70_lobby_task);
+                func_0889A008(D_09A0B544);
+            } else {
+                func_09A7BF30_lobby_task(D_09B22D70_lobby_task);
+                *(u16 *)(D_089CC438 + 0x6AF12) = self->id;
+                *(u16 *)(D_09B23820_lobby_task + 0x58) = self->id;
+                *(s32 *)(D_089CC438 + 0x47C) = 0;
+                *(u16 *)(D_089CC438 + 0x388) = (*(u32 *)rec & 0xFFFF0000) >> 16;
+                *(u8 *)(D_089CC438 + 0x38A) = *(u8 *)(rec + 0xF);
+                *(u8 *)(D_089CC438 + 0x38B) = *(u8 *)(rec + 0x10);
+                D_08A62C8C[0] = *(u8 *)(rec + 0xB);
+                D_08A62C8D = *(u8 *)(rec + 0xC);
+                D_08A62C8E = *(u8 *)(rec + 0xD);
+                D_08A62C8F = *(u8 *)(rec + 0xE);
+                for (i = 4; i < 15; i++) {
+                    D_08A62C8C[i] = 0;
+                }
+                func_09A8FDC0_lobby_task(self);
+                func_09A90100_lobby_task(self);
+                MSG(2, D_09B052DC_lobby_task);
+                self->step++;
+            }
+            break;
+        case 1:
+            self->step = 0x13;
+            break;
+        }
+        break;
+    case 14:
+        if (pressed(key, 0x4000)) {
+            func_09C2B998(D_09CFBC28);
+            self->step++;
+            func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 0);
+        }
+        break;
+    case 15:
+        func_09A8FF98_lobby_task(self);
+        break;
+    case 16:
+        if ((s8)func_09A9F4B0_lobby_task(D_09B22D70_lobby_task, 0) != 0) {
+            func_09A8FF98_lobby_task(self);
+        }
+        break;
+    case 17:
+        func_09A8FF98_lobby_task(self);
+        break;
+    case 18:
+        if (pressed(key, 0x4000)) {
+            func_09C2B998(D_09CFBC28);
+            self->step = 0x11;
+            func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 6);
+        }
+        break;
+    case 19:
+        if (pressed(key, 0x4000)) {
+            func_09C2B998(D_09CFBC28);
+            if (self->unk9 != 0) {
+                *(s32 *)(D_09A0B544 + 0x12C4) &= ~0x200;
+            }
+            self->step = 3;
+            func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 6);
+        }
+        break;
+    case 20:
+        if (is_busy() == 0) {
+            MSG(2, D_09B052DE_lobby_task);
+            self->step = 0x12;
+        }
+        break;
+    case 21:
+        func_09A8F170_lobby_task(self);
+        switch (self->sub) {
+        case 0:
+            memcpy(self->bufB, D_08A5C440, 0x6800);
+            self->prevId = self->id;
+            MSG(1, D_09B052D0_lobby_task);
+            self->wait = 0x10;
+            self->sub++;
+            break;
+        case 1:
+            if (self->wait != 0) {
+                self->wait--;
+            }
+            if (self->wait == 0) {
+                self->step = 5;
+                self->sub = 0;
+            }
+            break;
+        }
+        break;
+    case 22:
+        func_09A8F170_lobby_task(self);
+        switch (self->sub) {
+        case 0:
+            MSG(1, D_09B052D0_lobby_task);
+            self->wait = 0x10;
+            self->sub++;
+            break;
+        case 1:
+            if (self->wait != 0) {
+                self->wait--;
+            }
+            if (self->wait == 0) {
+                if (self->prevId != self->id) {
+                    self->step = 5;
+                    self->sub = 0xA;
+                } else {
+                    self->step = 5;
+                    self->sub = 0;
+                }
+            }
+            break;
+        }
+        break;
+    }
+    func_09A90140_lobby_task(self);
+    func_09A90218_lobby_task(self);
+}

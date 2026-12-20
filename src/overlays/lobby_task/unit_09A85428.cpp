@@ -1,0 +1,60 @@
+/* unit_09A85428: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A85428_lobby_task.
+ */
+
+typedef int s32;
+typedef unsigned int u32;
+typedef short s16;
+typedef unsigned short u16;
+typedef signed char s8;
+typedef unsigned char u8;
+
+/* Creates the object at +0x9E0C. */
+
+struct Obj {
+    virtual void v08(s32);
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+};
+
+extern "C" {
+extern char D_089BAFB8;
+extern char *D_08A62C5C;
+
+extern void memset(void *, s32, s32);
+extern char *func_08859B44(void *, s32, s32);
+extern void func_08859C40(void *, char *);
+extern char *func_08864544(s32, char *);
+extern char *func_088CE05C(char *);
+extern void func_09A85AE8_lobby_task(char *, s32);
+}
+
+static inline char *make(char *g, char *mem, s32 size, char *vt) {
+    char *p;
+
+    memset(mem, 0, size);
+    if ((p = func_08864544(size, mem)) != 0) {
+        func_088CE05C(p);
+        *(char **)p = vt;
+    }
+    if (p == 0) {
+        func_08859C40(g + 0x80000, mem);
+    }
+    return p;
+}
+
+extern "C" void func_09A85428_lobby_task(char *arg0) {
+    char *r;
+    char *g = D_08A62C5C;
+    char *mem = func_08859B44(g + 0x80000, 0x1110, 0x10);
+
+    if (mem != 0) {
+        r = make(g, mem, 0x1110, &D_089BAFB8);
+    } else {
+        r = 0;
+    }
+    *(char **)(arg0 + 0x9E0C) = r;
+    ((Obj *)r)->v10();
+    func_09A85AE8_lobby_task(arg0, 1);
+}

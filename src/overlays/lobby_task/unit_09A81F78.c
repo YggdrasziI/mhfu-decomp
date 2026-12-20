@@ -1,0 +1,40 @@
+/* unit_09A81F78: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A81F78_lobby_task.
+ */
+
+typedef signed char s8;
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+
+extern char *D_089CBBEC;
+extern char *D_08A631A8;
+extern s32 D_09B22D70_lobby_task;
+extern u16 D_09B04DEE_lobby_task;
+extern u16 D_09B04DF2_lobby_task;
+extern char D_09B04160_lobby_task[];
+
+extern void func_0882A9DC(char *, u16, u16, s32);
+extern void func_08890DE8(char *, s8, u8);
+extern void func_08890E38(char *, s8);
+extern void func_08891474(char *, s16, s16, char *, ...);
+extern char *func_09A7B790_lobby_task(s32, u16);
+
+/* Draws an icon and one of two labels, by +0x22. */
+void func_09A81F78_lobby_task(char *self) {
+    u16 p[3] = {0xB4, 0x50, 0x10};
+    u16 y;
+
+    func_08890E38(D_08A631A8, 0);
+    func_08890DE8(D_08A631A8, 0xE, 0xE);
+    y = p[1];
+    func_0882A9DC(D_089CBBEC, p[0] - p[2], y - 1, 0x35);
+    if (*(s8 *)(self + 0x22) == 0) {
+        func_08891474(D_08A631A8, p[0], y, D_09B04160_lobby_task,
+                      func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04DEE_lobby_task));
+    } else {
+        func_08891474(D_08A631A8, p[0], y, D_09B04160_lobby_task,
+                      func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04DF2_lobby_task));
+    }
+}

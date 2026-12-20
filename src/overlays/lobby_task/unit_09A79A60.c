@@ -1,0 +1,110 @@
+/* unit_09A79A60: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A79A60_lobby_task.
+ */
+typedef int s32;
+typedef unsigned int u32;
+typedef unsigned short u16;
+typedef short s16;
+typedef signed char s8;
+typedef unsigned char u8;
+typedef float f32;
+
+extern char *D_089CC438;
+extern char *D_08A62C60;
+extern s32 D_09A4F0C4;
+extern char *D_09B23A98_lobby_task;
+
+extern char *func_088DCEBC(s32, s32);
+extern char *func_09ADC408_lobby_task(char *, s32);
+extern u8 func_09A79DF0_lobby_task(char *, char *, char *, char **, f32, u32);
+extern s32 func_09A7A508_lobby_task(char *, char *);
+extern void func_09A7BA50_lobby_task(char *, s32);
+
+void func_09A79A60_lobby_task(char *arg0) {
+    char *list;
+    char *p;
+    char *old;
+    char *o;
+    u16 id;
+    s32 i;
+    s32 n;
+    f32 range;
+
+    p = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+    old = *(char **)(p + 0x2F4);
+    id = *(u16 *)(D_089CC438 + 0x6AF0E);
+    list = 0;
+    if (*(u8 *)(p + 0x299) == 0x1F) {
+        return;
+    }
+    if (*(u8 *)(p + 0x299) == 0xD || *(u8 *)(p + 0x299) == 0xE) {
+        *(char **)(p + 0x2F4) = 0;
+        return;
+    }
+    if (*(u8 *)(arg0 + 8) == 1 || *(s32 *)arg0 != 0) {
+        if (*(u8 *)(D_089CC438 + 0x10) != 0 || *(u8 *)(D_08A62C60 + 0x74) == 1 || *(s32 *)arg0 != 0) {
+            *(u8 *)(arg0 + 0x1F) = 1;
+        }
+        return;
+    }
+    if (*(s32 *)(p + 0x484) & 0x80) {
+        *(u8 *)(arg0 + 0x12D90) = 2;
+    } else if (*(s32 *)(p + 0x484) & 0x20) {
+        *(u8 *)(arg0 + 0x12D90) = 1;
+    }
+    n = 0;
+    if (id == 0xD || id == 0x42 || id == 0x55 || id == 0x11) {
+        range = 250.0f;
+    } else {
+        range = 400.0f;
+    }
+    i = 0;
+    do {
+        o = func_09ADC408_lobby_task(D_09B23A98_lobby_task, i);
+        if (o == 0) {
+            break;
+        }
+        if ((*(s32 *)(o + 4) & 1) && *(s8 *)(o + 0x482) != 1) {
+            if ((id == 0x8B || id == 0x42) && *(u8 *)(o + 0x1E8) == 4 && *(u8 *)(arg0 + 0x1C) != 0) {
+                continue;
+            }
+            n += func_09A79DF0_lobby_task(arg0, p, o, &list, range, 0x2AAB);
+        }
+    } while (++i < 0x14);
+    for (i = 0; i < 4; i++) {
+        o = func_088DCEBC(D_09A4F0C4, i);
+
+        if (o != 0 && (*(s32 *)(o + 4) & 1) && *(u16 *)(o + 0x1E6) != *(u8 *)(D_089CC438 + 0x28) &&
+            func_09A7A508_lobby_task(arg0, o) != 0) {
+            n += func_09A79DF0_lobby_task(arg0, p, o, &list, 300.0f, 0x238E);
+        }
+    }
+    if (list == 0) {
+        if (*(char **)(p + 0x2F4) != 0) {
+            *(u8 *)(*(char **)(p + 0x2F4) + 0x2FE) = 0;
+        }
+        *(char **)(p + 0x2F4) = 0;
+        return;
+    }
+    if (*(char **)(p + 0x2F4) != 0) {
+        *(u8 *)(*(char **)(p + 0x2F4) + 0x2FE) = 0;
+        if (*(s32 *)(p + 0x484) & 0xA0) {
+            char *next = *(char **)(*(char **)(p + 0x2F4) + 0x2F4);
+
+            if (next == 0) {
+                *(char **)(p + 0x2F4) = list;
+            } else {
+                *(char **)(p + 0x2F4) = next;
+            }
+        } else if (*(s16 *)(*(char **)(p + 0x2F4) + 0x2FC) == -1) {
+            *(char **)(p + 0x2F4) = list;
+        }
+        if (old != *(char **)(p + 0x2F4)) {
+            func_09A7BA50_lobby_task(arg0, 0xA);
+        }
+    } else {
+        *(char **)(p + 0x2F4) = list;
+        func_09A7BA50_lobby_task(arg0, 0xA);
+    }
+    *(u8 *)(*(char **)(p + 0x2F4) + 0x2FE) = 1;
+}

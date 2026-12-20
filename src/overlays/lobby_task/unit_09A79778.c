@@ -1,0 +1,45 @@
+/* unit_09A79778: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A79778_lobby_task.
+ */
+typedef int s32;
+typedef unsigned char u8;
+
+extern char *D_089CC01C;
+extern char *D_089CC438;
+extern s32 D_09A4F0C4;
+extern char *D_09B22D70_lobby_task;
+
+extern s32 func_0884FB38(char *, s32);
+extern void func_0884FAFC(char *, s32);
+extern s32 func_08865CB8(char *, s32, s32);
+extern char *func_088DCEBC(s32, u8);
+extern void func_09A7B178_lobby_task(char *, s32);
+
+static inline u8 busy(void) {
+    s32 s = *(s32 *)(D_089CC01C + 0x1C);
+
+    if (s == 0 || s == 3) {
+        return 0;
+    }
+    return 1;
+}
+
+void func_09A79778_lobby_task(char *arg0) {
+    char *p;
+
+    if (busy() == 1) {
+        return;
+    }
+    p = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+    if (p != 0 && ((u8)func_08865CB8(p, 0, 0) != 0 || (u8)func_08865CB8(p, 0, 1) != 0 ||
+                   (u8)func_08865CB8(p, 0, 2) != 0)) {
+        if ((u8)func_0884FB38(D_089CC438, 0xCC) == 1) {
+            func_0884FAFC(D_089CC438, 0xCC);
+            func_09A7B178_lobby_task(D_09B22D70_lobby_task, 0xC);
+        }
+        if ((u8)func_0884FB38(D_089CC438, 0xCB) == 1) {
+            func_0884FAFC(D_089CC438, 0xCB);
+            func_09A7B178_lobby_task(D_09B22D70_lobby_task, 0x15);
+        }
+    }
+}

@@ -1,0 +1,24 @@
+/* unit_09A7FBD0: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A7FBD0_lobby_task.
+ */
+
+typedef signed char s8;
+typedef unsigned short u16;
+
+extern char *D_09B22D70_lobby_task;
+extern u16 D_09B05208_lobby_task;
+extern u16 D_09B0520A_lobby_task;
+
+extern char *func_09A7B790_lobby_task(char *, u16);
+
+void func_09A7FBD0_lobby_task(char *self) {
+    switch (*(s8 *)(self + 0x24)) {
+    case 0:
+    case 2:
+        *(char **)(self + 8) = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05208_lobby_task);
+        break;
+    case 1:
+        *(char **)(self + 8) = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B0520A_lobby_task);
+        break;
+    }
+}

@@ -7220,6 +7220,20 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   and an older local: nest the call as an argument (func_09A69A78_arcade_task).
   `return` in place of `break` after the last store of a case brings back the
   dead branch-likely slot copies of the whole function.
+- lobby_task (2026-12-20, 179 functions of 0x09A79778-0x09A8FDC0). Two
+  `andi`/compare forms folded by ours: one function-wide `u8 ret` assigned in
+  every arm (func_09A7BFA8_lobby_task), or tests that all fall to one shared
+  `return 1` (func_09A7C350_lobby_task). Call results in the wrong saved
+  registers: nest the calls as arguments (func_09A8F870_lobby_task). Duplicated
+  constant 1 around unrolled loops: the flags are C++ `bool`
+  (func_09A7CB38_lobby_task, 96.2 to 99.78 %). Coordinates loaded after the
+  colour word: one pair of function-level locals reused by every draw
+  (func_09A8DBC0_lobby_task, 87 to 98.6 %). `$s0`/`$s1` swapped and deaf to the
+  declaration order: interleave the copies, `x = a; tx = x; y = b; ty = y;`
+  (func_09A84D08_lobby_task). Unrolled clear loop: the source limit is the
+  `slti` limit plus (factor - 1) (func_09A8E188_lobby_task). Dead `li; b; nop`
+  blocks after a compare chain: every `case` has its own `return K;`
+  (func_09A87A90_lobby_task).
 - lobby_task (2026-12-20, 151 functions). A record copied field by field with
   its first loads before the `sw` of the prologue: one `extern const` per
   field symbol, assigned in load order (func_09A6AAC0_lobby_task, 95.74 to

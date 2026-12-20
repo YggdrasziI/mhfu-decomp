@@ -1,0 +1,21 @@
+/* unit_09A85B68: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A85B68_lobby_task.
+ */
+
+typedef int s32;
+typedef unsigned int u32;
+typedef short s16;
+typedef unsigned short u16;
+typedef signed char s8;
+typedef unsigned char u8;
+
+extern char *D_089CBBEC;
+extern s32 func_08823C84(char *);
+
+static inline s32 busy(void) {
+    return func_08823C84(D_089CBBEC) != 0;
+}
+
+s32 func_09A85B68_lobby_task(char *arg0) {
+    return busy() ^ 1;
+}

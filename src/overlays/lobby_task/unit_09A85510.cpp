@@ -1,0 +1,141 @@
+/* unit_09A85510: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A85510_lobby_task.
+ */
+
+typedef int s32;
+typedef unsigned int u32;
+typedef short s16;
+typedef unsigned short u16;
+typedef signed char s8;
+typedef unsigned char u8;
+
+/* Step of the model viewer (+0x2C): waits for the files of the selected entry, then
+ * rebuilds the object at +0x9E0C. */
+
+struct Obj {
+    virtual void v08(s32);
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+};
+
+typedef struct { s32 unk0; char *name; s16 type; u8 kind; u8 unkB; u16 id; u16 unkE; } Ent;
+
+extern "C" {
+extern s32 D_089B7E54;
+extern char *D_089CC438;
+extern char *D_08A62C54;
+extern char *D_08A62C5C;
+extern char *D_09B23690_lobby_task;
+
+extern s32 func_088516A4(char *, u8, s32, u16, u8);
+extern u8 func_08851E54(char *, s32, s32);
+extern u16 func_08851EC8(char *, u8, u16);
+extern s32 func_08856CA0(char *, u8);
+extern s32 func_0885CCD0(char *, s32);
+extern void func_08867B34(char *, char *, s32);
+extern void func_08867D10(char *, char *);
+extern void func_08868778(char *, char *);
+extern s32 func_09A7C9A8_lobby_task(char *);
+extern void func_09A7D2D8_lobby_task(char *, u8, u16, s32);
+extern void func_09A7D370_lobby_task(char *, u8, u16);
+extern void func_09A85AE8_lobby_task(char *, s32);
+extern s32 func_09AA6520_lobby_task(char *, u16);
+extern s32 func_09AA6530_lobby_task(char *, u8, u16);
+extern s32 func_09AA6678_lobby_task(char *, u8, u16);
+extern void func_09AB53C8_lobby_task(char *, u8, s32, s32, u8, s32, u8, u16);
+extern void func_09AB5558_lobby_task(char *, s32);
+extern void func_09AB5740_lobby_task(char *, s32);
+extern void func_09AB5748_lobby_task(char *, u8);
+extern void func_09AB7178_lobby_task(char *);
+extern void func_09AB7428_lobby_task(char *);
+}
+
+#define MODEL(p) (*(char **)((p) + 0x9E0C))
+
+extern "C" void func_09A85510_lobby_task(char *arg0) {
+    u8 kind = (*(Ent **)(arg0 + 0x10))[*(s32 *)(arg0 + 0x40)].kind;
+    u16 id = (*(Ent **)(arg0 + 0x10))[*(s32 *)(arg0 + 0x40)].id;
+    u8 own;
+    s32 part;
+
+    switch (*(s8 *)(arg0 + 0x2C)) {
+    case 0:
+        if ((*(s32 *)(arg0 + 0x4C) & 0x10) == 0 && *(s8 *)(arg0 + 0x2B) == 0 &&
+            (u8)func_09AA6520_lobby_task(arg0, id) == 0 &&
+            (u8)func_09AA6530_lobby_task(arg0, kind, id) == 0) {
+            (*(Obj **)(arg0 + 0x9E0C))->v14();
+        }
+        break;
+    case 1:
+        if ((u8)func_09AA6520_lobby_task(arg0, id) == 0 &&
+            (u8)func_09AA6530_lobby_task(arg0, kind, id) == 0) {
+            if (kind < 5) {
+                func_09A7D2D8_lobby_task(D_09B23690_lobby_task, kind, id, 1);
+            } else {
+                func_09A7D370_lobby_task(D_09B23690_lobby_task, kind, id);
+            }
+        }
+        (*(s8 *)(arg0 + 0x2C))++;
+    case 2:
+        if ((u8)func_09A7C9A8_lobby_task(D_09B23690_lobby_task) != 0) {
+            break;
+        }
+        if ((u8)func_09AA6520_lobby_task(arg0, id) == 0 &&
+            (u8)func_09AA6530_lobby_task(arg0, kind, id) == 0) {
+            func_08868778(D_08A62C5C, MODEL(arg0));
+            func_09AB7178_lobby_task(MODEL(arg0));
+            if (kind < 5) {
+                func_08867B34(D_08A62C5C, MODEL(arg0), func_08856CA0(D_089CC438, kind));
+                own = 1;
+                part = func_088516A4(D_089CC438, *(u8 *)(*(char **)arg0 + 0x4E0),
+                                     func_08856CA0(D_089CC438, kind), id, 1);
+                if (kind == 1 && part == 0) {
+                    own = 0;
+                    part = *(u16 *)(*(char **)arg0 + 0x53A);
+                }
+                func_09AB53C8_lobby_task(MODEL(arg0), kind, func_08856CA0(D_089CC438, kind), (u16)part,
+                                         *(u8 *)(*(char **)arg0 + 0x4E0), 0, own, 0);
+                if (kind == 1) {
+                    func_09AB5558_lobby_task(MODEL(arg0), *(s32 *)(*(char **)arg0 + 0x4E4));
+                }
+                switch (func_08851E54(D_089CC438, kind, id)) {
+                case 0:
+                    func_09AB5748_lobby_task(MODEL(arg0), 0);
+                    break;
+                case 1:
+                    func_09AB5748_lobby_task(MODEL(arg0), 1);
+                    func_09AB5740_lobby_task(MODEL(arg0), 0xFF808080);
+                    break;
+                case 2:
+                case 3:
+                    func_09AB5748_lobby_task(MODEL(arg0), 1);
+                    func_09AB5740_lobby_task(MODEL(arg0), D_089B7E54);
+                    break;
+                default:
+                    func_09AB5748_lobby_task(MODEL(arg0), 0);
+                    break;
+                }
+            } else {
+                func_08867D10(D_08A62C5C, MODEL(arg0));
+                if (*(s8 *)(arg0 + 0x23) == 2 && *(s8 *)(arg0 + 0x24) == 0 && *(s8 *)(arg0 + 0x25) == 1 &&
+                    (u8)func_09AA6678_lobby_task(arg0, kind, id) == 1) {
+                    s32 m = func_0885CCD0(D_08A62C54, func_08851EC8(D_089CC438, kind, id));
+
+                    func_09AB53C8_lobby_task(MODEL(arg0), kind, m, func_08851EC8(D_089CC438, kind, id),
+                                             *(u8 *)(*(char **)arg0 + 0x4E0), 0, 1,
+                                             *(u16 *)(arg0 + 0x9E18));
+                } else {
+                    s32 m = func_0885CCD0(D_08A62C54, func_08851EC8(D_089CC438, kind, id));
+
+                    func_09AB53C8_lobby_task(MODEL(arg0), kind, m, func_08851EC8(D_089CC438, kind, id),
+                                             0, 0, 1, 0);
+                }
+            }
+            func_09AB7428_lobby_task(MODEL(arg0));
+            (*(Obj **)(arg0 + 0x9E0C))->v14();
+        }
+        func_09A85AE8_lobby_task(arg0, 0);
+        break;
+    }
+}

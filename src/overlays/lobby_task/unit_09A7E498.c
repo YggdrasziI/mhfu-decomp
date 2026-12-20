@@ -1,0 +1,57 @@
+/* unit_09A7E498: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A7E498_lobby_task.
+ */
+
+typedef signed char s8;
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+
+extern s32 D_089CC438;
+extern char *D_08A62C5C;
+extern s32 D_09A4F0C4;
+
+extern u16 func_08851EC8(s32, u8, u16);
+extern s32 func_08866F6C(char *, s32, s32);
+extern void func_088DB5CC(s32, s32);
+extern s32 func_088DCEBC(s32, s32);
+extern void func_09A7D420_lobby_task(char *);
+
+typedef struct {
+    u8 unk0;
+    u8 unk1;
+    u16 unk2;
+} Sel;
+
+void func_09A7E498_lobby_task(char *arg0) {
+    Sel *sel = (Sel *)(arg0 + 0x28);
+    s32 id;
+    u16 cur;
+
+    func_088DCEBC(D_09A4F0C4, 0);
+    switch (*(s32 *)(arg0 + 0x420)) {
+    case 0:
+        if (*(u8 *)(D_08A62C5C + 0x803E6) == 3) {
+            id = *(u16 *)(D_08A62C5C + 0x80424);
+        } else {
+            id = 0xFFFF;
+        }
+        cur = func_08851EC8(D_089CC438, sel->unk1, sel->unk2) + 0xD50;
+        if (cur != (u16)id) {
+            func_088DB5CC(D_09A4F0C4, 1);
+            ++*(s32 *)(arg0 + 0x420);
+        } else {
+            *(s32 *)(arg0 + 0x420) = 2;
+            break;
+        }
+    case 1:
+        if ((u8)func_08866F6C(D_08A62C5C, 1, func_08851EC8(D_089CC438, sel->unk1, sel->unk2)) == 1) {
+            ++*(s32 *)(arg0 + 0x420);
+        }
+        break;
+    case 2:
+        func_09A7D420_lobby_task(arg0);
+        break;
+    }
+}

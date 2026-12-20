@@ -4,6 +4,6 @@
  */
 extern char D_09B03F40_lobby_task;
 
-char *func_09A87D08_lobby_task(char *arg0) {
+char *func_09A87D08_lobby_task(char *arg0, unsigned short arg1) {
     return &D_09B03F40_lobby_task;
 }

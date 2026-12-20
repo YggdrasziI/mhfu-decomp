@@ -1,0 +1,37 @@
+/* unit_09A7BFA8: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A7BFA8_lobby_task.
+ */
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef short s16;
+typedef int s32;
+typedef unsigned int u32;
+
+extern char *D_08A631A0;
+extern char *D_09A0B544;
+
+static inline u8 online(void) {
+    return (*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0;
+}
+
+static inline u8 kind(void) {
+    u8 k = *(u8 *)(D_09A0B544 + 0x12D5);
+
+    return ((k == 3) | (k == 4) | (k == 5)) != 0;
+}
+
+u8 func_09A7BFA8_lobby_task(char *o) {
+    u8 ret;
+
+    if (online() == 1) {
+        if (kind() == 1) {
+            ret = 1;
+        } else {
+            ret = 0;
+        }
+    } else {
+        ret = *(u8 *)(o + 0x12D91) != 0;
+    }
+    return ret;
+}
