@@ -1,11 +1,11 @@
 /* unit_09A96750: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A96750_download_task.
- * Same code as func_08813558 (src/unit_08813558.c) with other symbols.
  */
+typedef signed char s8;
 typedef int s32;
 
-extern void func_09A95D98_download_task(s32, s32);
+extern s32 func_09A95D98_download_task(s8);
 
-void func_09A96750_download_task(s32 arg0, s32 arg1) {
-    func_09A95D98_download_task(arg0, arg1);
+s32 func_09A96750_download_task(s8 id) {
+    return func_09A95D98_download_task(id);
 }

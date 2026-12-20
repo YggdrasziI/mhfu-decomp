@@ -34,13 +34,13 @@ typedef struct Browser {
 extern Browser *D_09AAD6E0_download_task;
 
 extern int func_0880ED04(char *, char *);
-extern void func_09A82570_download_task(u16, u16);
-extern s32 func_09A6D568_download_task(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, char *, char *, char *);
+extern void func_09A82570_download_task(s32, s32);
+extern s32 func_09A6D568_download_task(u8, u8, u16, u16, u16, u16, s32, u8, u8, u8, char *, char *, char *);
 extern char D_09A9DE20_download_task[];
 extern char D_09A9DE28_download_task[];
 extern char D_09A9DE30_download_task[];
 
-void func_09A811D0_download_task(s32 a0, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1, char *t2, s32 t3) {
+void func_09A811D0_download_task(u16 a0, u16 a1, s32 a2, u8 a3, u16 t0, u16 t1, char *t2, u8 t3) {
     if (func_0880ED04(t2, D_09A9DE28_download_task) == 0
             || func_0880ED04(t2, D_09A9DE30_download_task) == 0) {
         return;

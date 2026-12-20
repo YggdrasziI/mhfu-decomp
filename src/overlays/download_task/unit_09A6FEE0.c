@@ -63,7 +63,7 @@ typedef struct Browser {
 extern Browser *D_09AAD6E0_download_task;
 
 extern void (*D_09A9DB70_download_task[])(void);
-extern void func_09A95C58_download_task(s32, s32);
+extern s32 func_09A95C58_download_task(s32, s32);
 
 void func_09A6FEE0_download_task(void) {
     D_09A9DB70_download_task[D_09AAD6E0_download_task->step]();

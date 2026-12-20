@@ -32,7 +32,7 @@ typedef struct Obj {
     f32 h;         /* 0x34 */
 } Obj;
 
-extern s32 func_09A96750_download_task(s32);
+extern s32 func_09A96750_download_task(s8);
 extern void func_09A79008_download_task(s32 color, s32 tex, s16 x, s16 y, s16 w, s16 h, s16 u, s16 v, s16 u2, s16 v2);
 extern char **func_09A93D80_download_task(s32, s32);
 extern s32 func_09A95A00_download_task(char *);

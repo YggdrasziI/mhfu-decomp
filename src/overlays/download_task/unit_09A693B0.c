@@ -8,7 +8,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-u8 func_09A693B0_download_task(u16 code) {
+s32 func_09A693B0_download_task(u16 code) {
     if (code < 0x300) {
         if (code == 0xA7 || code == 0xA8 || code == 0xB0 || code == 0xB1 || code == 0xB4 || code == 0xB6 ||
             code == 0xD7 || code == 0xF7) {

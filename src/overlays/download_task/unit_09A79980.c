@@ -8,7 +8,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-extern s32 func_09A96750_download_task(s32);
+extern s32 func_09A96750_download_task(s8);
 extern void func_09A79008_download_task(s32, s32, s16, s16, s16, s16, s16, s16, s16, s16);
 
 void func_09A79980_download_task(u8 kind, f32 x, f32 y, f32 w, f32 h, s32 color) {

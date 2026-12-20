@@ -32,7 +32,7 @@ extern s32 D_09AAD8A8_download_task[];
 
 extern void func_0880F178(char *, char *, s32);
 extern void func_09A97748_download_task(s32, s32 *);
-extern void func_09A95B30_download_task(char *);
+extern s32 func_09A95B30_download_task(char *);
 extern void memset(void *, s32, s32);
 extern void func_09A65F68_download_task(void);
 extern void func_09A93B88_download_task(void);

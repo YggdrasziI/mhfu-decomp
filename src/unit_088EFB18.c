@@ -42,7 +42,7 @@ extern s32 sceUtilityOskGetStatus(void);
  * 0x80110202, 0x801102FF (tested in the reverse order: beql FF, beq 202,
  * beq 201 to the shared block). The `seb` of the default case comes with an
  * `s8` result variable. */
-s8 func_088EFB18(void *arg0) {
+s8 func_088EFB18(void *arg0, short arg1, short arg2) {
     OskParams *params;
     s8 ret;
 
