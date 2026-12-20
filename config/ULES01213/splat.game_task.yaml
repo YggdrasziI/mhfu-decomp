@@ -2666,8 +2666,6 @@ segments:
       - [0x1280E0, c, overlays/game_task/unit_09B872E0]
       - [0x128118, cpp, overlays/game_task/unit_09B87318]
       - [0x128520, cpp, overlays/game_task/unit_09B87720]
-      - [0x1288F0, c, overlays/game_task/unit_09B87AF0]
-      - [0x128908, asm, text_09B87B08]
       - [0x129138, cpp, overlays/game_task/unit_09B88338]
       - [0x129400, cpp, overlays/game_task/unit_09B88600]
       - [0x129528, c, overlays/game_task/unit_09B88728]
@@ -3148,7 +3146,6 @@ segments:
       - [0x1A4690, data, data_09C03890]
       - [0x1A4A70, .data, overlays/game_task/unit_09B87318]  # member pointer {0, 0x28, 0}, 8-aligned
       - [0x1A4A90, .data, overlays/game_task/unit_09B87720]  # member pointer {0, 0x28, 0}, 8-aligned
-      - [0x1A4AC0, data, data_09C03CC0]
       - [0x1A4B30, .data, overlays/game_task/unit_09B88338]  # member pointer {0, 0x28, 0}, 8-aligned
       - [0x1A4B60, .data, overlays/game_task/unit_09B88600]  # member pointer {0, 0x10, 0}, member pointer {0, 0x24, 0}, 8-aligned
       - [0x1A4B80, data, data_09C03D80]

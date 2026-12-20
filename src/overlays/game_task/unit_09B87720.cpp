@@ -1,7 +1,10 @@
 /* unit_09B87720: module game_task (ULES01213)
- * Bounds (hypothesis): one function, func_09B87720_game_task.
- * Owns 3 pointers to virtual member {0, 0x28, 0} (v8), 12 bytes each, 8-aligned:
- * 0x09C03C90, 0x09C03CA0, 0x09C03CB0.
+ * Bounds: 0x09B87720-0x09B88338, three functions in address order (hypothesis; what is
+ * certain is that they are in one file: func_09B87B08_game_task keeps $a0 across its
+ * call of func_09B87AF0_game_task, which the compiler does only for a static function,
+ * and func_09B87720_game_task calls it too).
+ * Owns pointers to virtual member {0, 0x28, 0} (v8), 12 bytes each, 8-aligned:
+ * 3 at 0x09C03C90-0x09C03CBC (func_09B87720), 7 at 0x09C03CC0-0x09C03D2C (func_09B87B08).
  */
 #pragma optimize_for_size off
 typedef int s32;
@@ -86,12 +89,17 @@ extern void func_09AB9D50_game_task(Mtx *, Mtx *, f32);
 extern void func_09AB9E00_game_task(Mtx *, Mtx *, f32);
 extern void func_09AB9EB0_game_task(Mtx *, Mtx *, f32);
 extern void func_09AB9F78_game_task(Vec *, IVec *);
-extern void func_09B87AF0_game_task(Mtx *);
 extern f32 func_09C3DA00(char *, Vec *);
+extern s32 func_09AB9FC8_game_task(char *, u8, Vec *, s32);
 extern s32 func_09AF42F8_game_task(char *);
+extern s32 func_09B52158_game_task(char *);
+extern void func_09B64140_game_task(char *, char *, Vec *, s32);
+extern void func_09C6BBE0(Vec *, s32, s32, s32);
 extern void func_09B642D0_game_task(char *, char *, Vec *, s32, u16, u8);
 extern void func_09C752D0(Vec *, s32, f32);
 extern void func_09B87180_game_task(Obj *, char *);
+
+static void func_09B87AF0_game_task(Mtx *);
 
 static inline void set_pm(Obj *o, PMF pm) {
     if (pm) {
@@ -127,6 +135,24 @@ static inline void vec_xform(Mtx *m, Vec *src, Vec *dst) {
         vtfm3.t C000, E200, C100
         sv.q C000, 0(dst)
     }
+}
+
+static inline void dist3(Vec *b, Vec *a, f32 *pr) {
+    asm {
+        lv.q C000, 0(a)
+        lv.q C010, 0(b)
+        vsub.t C000, C000, C010
+        nop
+        vdot.t S010, C000, C000
+        vsqrt.s S010, S010
+        sv.s S010, 0(pr)
+    }
+}
+
+static inline f32 vec_dist(Vec *a, Vec *b) {
+    f32 r;
+    dist3(b, a, &r);
+    return r;
 }
 
 void func_09B87720_game_task(Obj *o) {
@@ -193,6 +219,152 @@ void func_09B87720_game_task(Obj *o) {
             if (o->id == cur_id(D_089CC438)) {
                 func_09C752D0(&o->pos, 0, 1.0f);
                 func_09B642D0_game_task(D_09C18FD0_game_task, o->owner, &o->pos, 0, o->id, 0);
+            }
+            set_pm(o, &Obj::v8);
+        }
+        break;
+    }
+}
+
+static void func_09B87AF0_game_task(Mtx *dst) {
+    asm {
+        vmidt.q E000
+        sv.q C000, 0(dst)
+        sv.q C010, 0x10(dst)
+        sv.q C020, 0x20(dst)
+        sv.q C030, 0x30(dst)
+    }
+}
+
+void func_09B87B08_game_task(Obj *o) {
+    Vec in;
+    Vec out;
+    Mtx m;
+    IVec ang;
+    Vec target;
+    Vec fa;
+    f32 y;
+    char *e = o->owner;
+
+    switch (o->state) {
+    case 0:
+        o->scale += 0.05f;
+        if (--o->timer <= 0) {
+            o->state++;
+            o->scale = 1.0f;
+        }
+        if (func_09B52158_game_task(e) != 1) {
+            set_pm(o, &Obj::v8);
+            return;
+        }
+        func_09B87180_game_task(o, e);
+        break;
+    case 1:
+        switch (func_09B52158_game_task(e)) {
+        case 0:
+            o->state++;
+            switch (o->kind) {
+            case 4:
+            case 6:
+                o->speed = 15.0f;
+                o->velY = 25.0f;
+                break;
+            case 5:
+            case 7:
+                o->speed = 20.0f;
+                o->velY = 10.0f;
+                break;
+            }
+            o->accY = -1.0f;
+            o->timer = 0x78;
+            break;
+        default:
+            set_pm(o, &Obj::v8);
+            return;
+        case 1:
+            break;
+        }
+        func_09B87180_game_task(o, e);
+        break;
+    case 2:
+        ang.x = 0;
+        ang.y = o->ry;
+        ang.z = 0;
+        func_09AB9F78_game_task(&fa, &ang);
+        func_09B87AF0_game_task(&m);
+        func_09AB9EB0_game_task(&m, &m, fa.y);
+        func_09AB9E00_game_task(&m, &m, fa.x);
+        func_09AB9D50_game_task(&m, &m, fa.z);
+        vec_set(&in, 0.0f, 0.0f, o->speed, 0.0f);
+        vec_xform(&m, &in, &out);
+        o->pos.x += out.x;
+        o->pos.z += out.z;
+        o->pos.y += o->velY;
+        o->velY += o->accY;
+        y = func_09C3DA00(D_09D1A060, &o->pos);
+        if (--o->timer <= 0 || o->pos.y < y) {
+            if (o->id == cur_id(D_089CC438)) {
+                switch (o->kind) {
+                case 4:
+                    func_09C752D0(&o->pos, 0, 1.0f);
+                    func_09B642D0_game_task(D_09C18FD0_game_task, o->owner, &o->pos, 0, o->id, 0);
+                    set_pm(o, &Obj::v8);
+                    return;
+                case 5:
+                    func_09C6BBE0(&o->pos, 0, 5, 4);
+                    func_09B64140_game_task(D_09C18FD0_game_task, e, &o->pos, 0x1A);
+                    set_pm(o, &Obj::v8);
+                    return;
+                case 6:
+                    o->state++;
+                    o->timer = 60;
+                    break;
+                case 7:
+                    o->state++;
+                    o->timer = 60;
+                    break;
+                }
+            }
+        }
+        break;
+    case 3:
+        if (--o->timer <= 0) {
+            if (o->id == cur_id(D_089CC438)) {
+                if (o->kind == 6) {
+                    func_09C752D0(&o->pos, 0, 1.0f);
+                    func_09B642D0_game_task(D_09C18FD0_game_task, o->owner, &o->pos, 0, o->id, 0);
+                } else {
+                    func_09C6BBE0(&o->pos, 0, 5, 4);
+                    func_09B64140_game_task(D_09C18FD0_game_task, e, &o->pos, 0x1A);
+                }
+            }
+            set_pm(o, &Obj::v8);
+            return;
+        }
+        break;
+    case 4:
+        func_09AB9FC8_game_task(e, *(u8 *)(e + 0x542), &target, 0);
+        if (vec_dist(&o->pos, &target) <= 150.0f) {
+            if (o->id == cur_id(D_089CC438)) {
+                if (o->kind == 8) {
+                    func_09C752D0(&o->pos, 0, 1.0f);
+                    func_09B642D0_game_task(D_09C18FD0_game_task, o->owner, &o->pos, 0, o->id, 0);
+                } else {
+                    func_09C6BBE0(&o->pos, 0, 5, 4);
+                    func_09B64140_game_task(D_09C18FD0_game_task, e, &o->pos, 0x1A);
+                }
+            }
+            set_pm(o, &Obj::v8);
+            return;
+        } else if (--o->timer <= 0) {
+            if (o->id == cur_id(D_089CC438)) {
+                if (o->kind == 8) {
+                    func_09C752D0(&o->pos, 0, 1.0f);
+                    func_09B642D0_game_task(D_09C18FD0_game_task, o->owner, &o->pos, 0, o->id, 0);
+                } else {
+                    func_09C6BBE0(&o->pos, 0, 5, 4);
+                    func_09B64140_game_task(D_09C18FD0_game_task, e, &o->pos, 0x1A);
+                }
             }
             set_pm(o, &Obj::v8);
         }
