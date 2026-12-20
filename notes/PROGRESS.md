@@ -292,3 +292,4 @@ splat yaml at that commit.
 | 2026-12-19 | `b712f47` | 955436 / 1089072 bytes (87.73 %) | 3212 / 3581 | 2771 | em overlays: em17 (84 functions) and em59 (85 functions), all but three; game_task: three functions of the +0x29A id-mapping family; overlays apart 2916160 / 4695852 bytes (62.10 %); whole game 66.93 % |
 | 2026-12-19 | `8c28955` | 955436 / 1089072 bytes (87.73 %) | 3212 / 3581 | 2771 | em01 all in C but one function; overlays apart 2984792 / 4695852 bytes (63.56 %); whole game 68.11 % |
 | 2026-12-19 | `19725c7` | 955436 / 1089072 bytes (87.73 %) | 3212 / 3581 | 2771 | em54 all in C but three functions; overlays apart 3077472 / 4695852 bytes (65.54 %); whole game 69.71 % |
+| 2026-12-20 | `913c49b` | 955436 / 1089072 bytes (87.73 %) | 3212 / 3581 | 2771 | em75 all in C but two functions, edit_task complete, arcade_task and install_task but one function each; overlays apart 3391464 / 4695852 bytes (72.22 %); whole game 75.14 % |
