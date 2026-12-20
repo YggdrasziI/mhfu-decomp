@@ -307,3 +307,4 @@ splat yaml at that commit.
 | 2026-12-20 | `7dc1dda` | 955436 / 1089072 bytes (87.73 %) | 3212 / 3581 | 2771 | lobby_task and em59 in C but one function each; overlays apart 4561008 / 4695852 bytes (97.13 %); whole game 95.11 % |
 | 2026-12-20 | `ba16630` | 955436 / 1089072 bytes (87.73 %) | 3212 / 3581 | 2771 | game_sub all in C; overlays apart 4562396 / 4695852 bytes (97.16 %); whole game 95.14 % |
 | 2026-12-20 | `d6e0cfd` | 955436 / 1089072 bytes (87.73 %) | 3212 / 3581 | 2771 | game_task in C but 16 functions; overlays apart 4564988 / 4695852 bytes (97.21 %); whole game 95.18 % |
+| 2026-12-20 | `2c2a496` | 955436 / 1089072 bytes (87.73 %) | 3212 / 3581 | 2771 | merges for six static callees (game_task, em01, em54, em75); overlays apart 4571644 / 4695852 bytes (97.35 %); whole game 95.30 % |
