@@ -77,7 +77,7 @@ segments:
       - [0x12C0, c, overlays/gallery_task/unit_09A604C0]
       - [0x1BE8, c, overlays/gallery_task/unit_09A60DE8]
       - [0x1d54, pad, pad_09A60F54]
-      - [0x1d80, data, data_09A60F80]
+      - [0x1d80, .data, overlays/gallery_task/unit_09A60F80]
       - { start: 0x2300, type: bss, vram: 0x09A61500, name: bss_09A61500 }
 
   - [0x2300]

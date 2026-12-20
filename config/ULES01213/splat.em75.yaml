@@ -368,7 +368,7 @@ segments:
       - [0x39790, .data, overlays/em75/unit_09D21188]  # member pointer {0, 0x20, 0}, 8-aligned
       - [0x397A0, .data, overlays/em75/unit_09D21288]  # member pointer {0, 0x24, 0}, 8-aligned
       - [0x397AC, .data, overlays/em75/unit_09D5392C]
-      - [0x397B0, data, data_09D53930]
+      - [0x397B0, .data, overlays/em75/unit_09D53930]
       - [0x397D8, .data, overlays/em75/unit_09D21F78]  # member pointer {0, 0x20, 0}, 8-aligned
       - [0x397E8, .data, overlays/em75/unit_09D22020]  # member pointer {0, 0x24, 0}, member pointer {0, 0x20, 0}, 8-aligned
       - [0x39818, .data, overlays/em75/unit_09D221B8]  # member pointer {0, 0x24, 0}, 8-aligned

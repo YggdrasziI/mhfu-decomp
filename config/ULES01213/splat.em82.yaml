@@ -242,7 +242,7 @@ segments:
       - [0x16694, pad, pad_09D30814]
       - [0x16700, .data, overlays/em82/unit_09D30880]
       - [0x16BA0, .data, overlays/em82/unit_09D24420]  # initialised local arrays 0x09D30D20 (16 bytes) and 0x09D30D30 (8 bytes)
-      - [0x16BB8, data, data_09D30D38]
+      - [0x16BB8, .data, overlays/em82/unit_09D30D38]
       - { start: 0x1DB00, type: .rodata, name: overlays/em82/unit_09D1A428, linker_section_order: .data }  # jump table
       - [0x1DB20, .data, overlays/em82/unit_09D37CA0]
       - { start: 0x1DB90, type: .rodata, name: overlays/em82/unit_09D1C208, linker_section_order: .data }  # jump table

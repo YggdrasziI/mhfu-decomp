@@ -128,7 +128,7 @@ segments:
       - [0x8B50, .data, overlays/edit_task/unit_09A61600]  # member pointer {0, -1, 0x09A65D08}, member pointer {0, -1, 0x09A65810}, 8-aligned
       - [0x8B70, .data, overlays/edit_task/unit_09A61948]  # member pointer {0, -1, 0x09A66100}, 8-aligned
       - [0x8B7C, .data, overlays/edit_task/unit_09A67D7C]
-      - [0x8B80, data, data_09A67D80]
+      - [0x8B80, .data, overlays/edit_task/unit_09A67D80]
       - [0x8C50, .data, overlays/edit_task/unit_09A65810]  # member pointer {0, -1, 0x09A65D08}, member pointer {0, -1, 0x09A61600}, member pointer {0, -1, 0x09A61948}, 8-aligned
       - [0x8C90, .data, overlays/edit_task/unit_09A65D08]  # member pointer {0, -1, 0x09A61948}, 8-aligned
       - [0x8C9C, .data, overlays/edit_task/unit_09A67E9C]

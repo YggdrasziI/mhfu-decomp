@@ -195,7 +195,7 @@ segments:
       - [0x1AF78, .data, overlays/em54/unit_09D1AF38]  # pointers to virtual member {0, 0x28, 0}, 8-aligned
       - [0x1AFC8, .data, overlays/em54/unit_09D1C2E0]  # pointer to virtual member {0, 0x38, 0}, 8-aligned
       - [0x1AFD4, .data, overlays/em54/unit_09D35154]
-      - [0x1AFD8, data, data_09D35158]
+      - [0x1AFD8, .data, overlays/em54/unit_09D35158]
       - [0x28EB8, .data, overlays/em54/unit_09D342F0]  # pointer to virtual member {0, 0x20, 0}, 8-aligned
       - [0x28EC8, .data, overlays/em54/unit_09D34368]  # pointers to virtual member {0, 0x24, 0}, 8-aligned
       - [0x28EE4, .data, overlays/em54/unit_09D43064]

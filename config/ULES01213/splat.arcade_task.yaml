@@ -140,7 +140,7 @@ segments:
       - [0xF0D8, c, overlays/arcade_task/unit_09A6E2D8]
       - [0xF148, c, overlays/arcade_task/unit_09A6E348]
       - [0xf154, pad, pad_09A6E354]
-      - [0xf180, data, data_09A6E380]
+      - [0xf180, .data, overlays/arcade_task/unit_09A6E380]
       - [0xF328, .data, overlays/arcade_task/unit_09A5F280]  # member pointer {0, -1, 0x09A5F6C0}, 8-aligned
       - [0xF338, .data, overlays/arcade_task/unit_09A5F6C0]  # member pointer {0, -1, 0x09A5FE58}, member pointer {0, -1, 0x09A62C98}, member pointer {0, -1, 0x09A67DD0}, member pointer {0, -1, 0x09A60710}, 8-aligned
       - [0xF378, .data, overlays/arcade_task/unit_09A5FE58]  # member pointer {0, -1, 0x09A60710}, member pointer {0, -1, 0x09A6B4B0}, member pointer {0, -1, 0x09A67DD0}, member pointer {0, -1, 0x09A62C98}, 8-aligned
@@ -175,7 +175,7 @@ segments:
       - [0xF750, .data, overlays/arcade_task/unit_09A6E950]
       - [0xF758, .data, overlays/arcade_task/unit_09A6C770]  # initialised local, 8-aligned
       - [0xF764, .data, overlays/arcade_task/unit_09A6E964]
-      - [0xF768, data, data_09A6E968]
+      - [0xF768, .data, overlays/arcade_task/unit_09A6E968]
       - [0xF7C0, .data, overlays/arcade_task/unit_09A6D818]  # member pointer {0, -1, 0x09A6DA80}, 8-aligned
       - [0xF7D0, .data, overlays/arcade_task/unit_09A6DA80]  # member pointer {0, -1, 0x09A5FE58}, 8-aligned
       - [0xF7E0, .data, overlays/arcade_task/unit_09A6E080]  # initialised local, 8-aligned

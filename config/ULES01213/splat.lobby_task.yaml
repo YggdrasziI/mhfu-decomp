@@ -1368,21 +1368,21 @@ segments:
       - [0xA2480, c, overlays/lobby_task/unit_09B01680]
       - [0xA2880, c, overlays/lobby_task/unit_09B01A80]
       - [0xa28c0, pad, pad_09B01AC0]
-      - [0xa2900, data, data_09B01B00]
+      - [0xa2900, .data, overlays/lobby_task/unit_09B01B00]
       - [0xA3B60, .data, overlays/lobby_task/unit_09A62D78]  # member pointer {0, -1, 0x09A62EF8}, 8-aligned
       - [0xA3B70, .data, overlays/lobby_task/unit_09A62EF8]  # member pointer {0, -1, 0x09A62F68}, 8-aligned
       - [0xA3B80, .data, overlays/lobby_task/unit_09A62F68]  # member pointer {0, -1, 0x09A631A8}, member pointer {0, -1, 0x09A63548}, 8-aligned
       - [0xA3BB0, .data, overlays/lobby_task/unit_09A631A8]  # member pointer {0, -1, 0x09A63548}, member pointer {0, -1, 0x09A62F68}, 8-aligned
       - [0xA3BD0, .data, overlays/lobby_task/unit_09A63588]  # initialised local, 8-aligned
-      - [0xA3BE0, data, data_09B02DE0]
+      - [0xA3BE0, .data, overlays/lobby_task/unit_09B02DE0]
       - [0xA3CA8, .data, overlays/lobby_task/unit_09A66590]  # initialised local, 8-aligned
       - [0xA3CC4, .data, overlays/lobby_task/unit_09B02EC4]
-      - [0xA3CC8, data, data_09B02EC8]
+      - [0xA3CC8, .data, overlays/lobby_task/unit_09B02EC8]
       - [0xA3CF8, .data, overlays/lobby_task/unit_09A66B08]  # initialised local, 8-aligned
-      - [0xA3D20, data, data_09B02F20]
+      - [0xA3D20, .data, overlays/lobby_task/unit_09B02F20]
       - [0xA3D70, .data, overlays/lobby_task/unit_09A67418]  # initialised local, 8-aligned
       - [0xA3D7C, .data, overlays/lobby_task/unit_09B02F7C]
-      - [0xA3D80, data, data_09B02F80]
+      - [0xA3D80, .data, overlays/lobby_task/unit_09B02F80]
       - [0xA3DA8, .data, overlays/lobby_task/unit_09A67568]  # initialised local, 8-aligned
       - [0xA3DB8, .data, overlays/lobby_task/unit_09B02FB8]
       - [0xA3DD8, .data, overlays/lobby_task/unit_09A678B8]  # initialised local, 8-aligned
@@ -1390,10 +1390,10 @@ segments:
       - [0xA3E10, .data, overlays/lobby_task/unit_09B03010]
       - [0xA3EA8, .data, overlays/lobby_task/unit_09A68210]  # initialised local, 8-aligned
       - [0xA3EB4, .data, overlays/lobby_task/unit_09B030B4]
-      - [0xA3EB8, data, data_09B030B8]
+      - [0xA3EB8, .data, overlays/lobby_task/unit_09B030B8]
       - [0xA4160, .data, overlays/lobby_task/unit_09A6BFA8]  # member pointer {0, -1, 0x09A6C668}, member pointer {0, -1, 0x09A6C148}, 8-aligned
       - [0xA417C, .data, overlays/lobby_task/unit_09B0337C]
-      - [0xA4180, data, data_09B03380]
+      - [0xA4180, .data, overlays/lobby_task/unit_09B03380]
       - [0xA41A0, .data, overlays/lobby_task/unit_09A6C668]  # member pointer {0, -1, 0x09A6CF80}, 8-aligned
       - [0xA41B0, .data, overlays/lobby_task/unit_09A6CF80]  # member pointer {0, -1, 0x09A6D540}, 8-aligned
       - [0xA41D0, .data, overlays/lobby_task/unit_09A6D540]  # member pointer {0, -1, 0x09A6D7E0}, 8-aligned
@@ -1442,18 +1442,18 @@ segments:
       - [0xA4B18, .data, overlays/lobby_task/unit_09A78B38]  # initialised local, 8-aligned
       - [0xA4B60, .data, overlays/lobby_task/unit_09B03D60]
       - [0xA4C40, .data, overlays/lobby_task/unit_09A78CE0]  # initialised local, 8-aligned
-      - [0xA4C70, data, data_09B03E70]
+      - [0xA4C70, .data, overlays/lobby_task/unit_09B03E70]
       - [0xA4C88, .data, overlays/lobby_task/unit_09A79520]  # member pointer {0, -1, 0x09A6EB98}, 8-aligned
       - [0xA4C98, .data, overlays/lobby_task/unit_09A795C8]  # member pointer {0, -1, 0x09A6EB98}, 8-aligned
       - [0xA4CA8, .data, overlays/lobby_task/unit_09A796B0]  # member pointer {0, -1, 0x09A6EB98}, 8-aligned
       - [0xA4CB4, .data, overlays/lobby_task/unit_09B03EB4]
-      - [0xA4CB8, data, data_09B03EB8]
+      - [0xA4CB8, .data, overlays/lobby_task/unit_09B03EB8]
       - [0xA4F30, .data, overlays/lobby_task/unit_09A80560]  # initialised local, 8-aligned
       - [0xA4F40, .data, overlays/lobby_task/unit_09A80A48]  # initialised local, 8-aligned
       - [0xA4F5C, .data, overlays/lobby_task/unit_09B0415C]
-      - [0xA4F60, data, data_09B04160]
+      - [0xA4F60, .data, overlays/lobby_task/unit_09B04160]
       - [0xA4F90, .data, overlays/lobby_task/unit_09A81120]  # initialised local, 8-aligned
-      - [0xA4FA0, data, data_09B041A0]
+      - [0xA4FA0, .data, overlays/lobby_task/unit_09B041A0]
       - [0xA4FE8, .data, overlays/lobby_task/unit_09A81968]  # initialised local, 8-aligned
       - [0xA5018, .data, overlays/lobby_task/unit_09A81D10]  # initialised local, 8-aligned
       - [0xA5024, .data, overlays/lobby_task/unit_09B04224]
@@ -1461,9 +1461,9 @@ segments:
       - [0xA5030, .data, overlays/lobby_task/unit_09A81F78]  # initialised local, 8-aligned
       - [0xA5038, .data, overlays/lobby_task/unit_09A82090]  # initialised local, 8-aligned
       - [0xA5040, .data, overlays/lobby_task/unit_09A82170]  # initialised local, 8-aligned
-      - [0xA5060, data, data_09B04260]
+      - [0xA5060, .data, overlays/lobby_task/unit_09B04260]
       - [0xA5098, .data, overlays/lobby_task/unit_09A824B8]  # initialised local, 8-aligned
-      - [0xA50B8, data, data_09B042B8]
+      - [0xA50B8, .data, overlays/lobby_task/unit_09B042B8]
       - [0xA5100, .data, overlays/lobby_task/unit_09A829D0]  # initialised local, 8-aligned
       - [0xA5118, .data, overlays/lobby_task/unit_09A82E08]  # initialised local, 8-aligned
       - [0xA514C, .data, overlays/lobby_task/unit_09B0434C]
@@ -1473,27 +1473,27 @@ segments:
       - [0xA5298, .data, overlays/lobby_task/unit_09A843D8]  # initialised local, 8-aligned
       - [0xA52F8, .data, overlays/lobby_task/unit_09A84D08]  # initialised local, 8-aligned
       - [0xA5358, .data, overlays/lobby_task/unit_09A85B90]  # initialised local, 8-aligned
-      - [0xA5380, data, data_09B04580]
+      - [0xA5380, .data, overlays/lobby_task/unit_09B04580]
       - [0xA57E0, .data, overlays/lobby_task/unit_09A8BF68]  # initialised local, 8-aligned
       - [0xA57FE, pad, pad_09B049FE]
-      - [0xA5800, data, data_09B04A00]
+      - [0xA5800, .data, overlays/lobby_task/unit_09B04A00]
       - [0xA5810, .data, overlays/lobby_task/unit_09A8CA40]  # initialised local, 8-aligned
-      - [0xA5820, data, data_09B04A20]
+      - [0xA5820, .data, overlays/lobby_task/unit_09B04A20]
       - [0xA5A28, .data, overlays/lobby_task/unit_09A92408]  # initialised local, 8-aligned
       - [0xA5A32, pad, pad_09B04C32]
-      - [0xA5A38, data, data_09B04C38]
+      - [0xA5A38, .data, overlays/lobby_task/unit_09B04C38]
       - [0xA5B48, .data, overlays/lobby_task/unit_09A94C88]  # initialised local, 8-aligned
       - [0xA5B4E, pad, pad_09B04D4E]
-      - [0xA5B50, data, data_09B04D50]
+      - [0xA5B50, .data, overlays/lobby_task/unit_09B04D50]
       - [0xA8770, .data, overlays/lobby_task/unit_09AA5670]  # initialised local, 8-aligned
       - [0xA8988, .data, overlays/lobby_task/unit_09B07B88]
       - [0xA8A60, .data, overlays/lobby_task/unit_09AAF628]  # initialised local, 8-aligned
-      - [0xA8A70, data, data_09B07C70]
+      - [0xA8A70, .data, overlays/lobby_task/unit_09B07C70]
       - [0xA8AC0, .data, overlays/lobby_task/unit_09AB5098]  # initialised local, 8-aligned
       - [0xA8AD0, .data, overlays/lobby_task/unit_09B07CD0]
       - [0xA93C0, .data, overlays/lobby_task/unit_09AB52B0]  # member pointer {0, 0x38, 0}, 8-aligned
       - [0xA93CC, .data, overlays/lobby_task/unit_09B085CC]
-      - [0xA93D0, data, data_09B085D0]
+      - [0xA93D0, .data, overlays/lobby_task/unit_09B085D0]
       - [0xA97D0, .data, overlays/lobby_task/unit_09AD4640]  # initialised local, 8-aligned
       - [0xA9860, .data, overlays/lobby_task/unit_09B08A60]
       - [0xA9870, .data, overlays/lobby_task/unit_09ADB250]  # member pointer {0, -1, 0x09ADB2C8}, 8-aligned
@@ -1503,18 +1503,18 @@ segments:
       - [0xABBF8, .data, overlays/lobby_task/unit_09ADCA48]  # member pointer {0, -1, 0x09ADCBD0}, 8-aligned
       - [0xABC08, .data, overlays/lobby_task/unit_09ADCBD0]  # member pointer {0, -1, 0x09ADD010}, 8-aligned
       - [0xABC14, .data, overlays/lobby_task/unit_09B0AE14]
-      - [0xABC18, data, data_09B0AE18]
+      - [0xABC18, .data, overlays/lobby_task/unit_09B0AE18]
       - [0xABC58, .data, overlays/lobby_task/unit_09AE3D30]  # initialised locals, two static locals, 8-aligned
       - [0xABCD6, pad, pad_09B0AED6]
       - [0xABCD8, .data, overlays/lobby_task/unit_09B0AED8]
       - [0xABCE0, .data, overlays/lobby_task/unit_09AE4A80]  # initialised local, 8-aligned
       - [0xABCF4, .data, overlays/lobby_task/unit_09B0AEF4]
-      - [0xABCF8, data, data_09B0AEF8]
+      - [0xABCF8, .data, overlays/lobby_task/unit_09B0AEF8]
       - [0xABD10, .data, overlays/lobby_task/unit_09AE4D98]  # initialised local, 8-aligned
-      - [0xABD20, data, data_09B0AF20]
+      - [0xABD20, .data, overlays/lobby_task/unit_09B0AF20]
       - [0xABE88, .data, overlays/lobby_task/unit_09AE7828]  # initialised locals, one static local, 8-aligned
       - [0xABEBE, pad, pad_09B0B0BE]
-      - [0xABEC0, data, data_09B0B0C0]
+      - [0xABEC0, .data, overlays/lobby_task/unit_09B0B0C0]
       - [0xAE3E8, .data, overlays/lobby_task/unit_09AF0178]  # initialised local, 8-aligned
       - [0xAE3F8, .data, overlays/lobby_task/unit_09AF04C0]  # initialised local, 8-aligned
       - [0xAE400, .data, overlays/lobby_task/unit_09AF1840]  # initialised local, 8-aligned
@@ -1522,12 +1522,12 @@ segments:
       - [0xAE420, .data, overlays/lobby_task/unit_09B0D620]
       - [0xAE428, .data, overlays/lobby_task/unit_09AF1E30]  # initialised local, 8-aligned
       - [0xAE434, .data, overlays/lobby_task/unit_09B0D634]
-      - [0xAE438, data, data_09B0D638]
+      - [0xAE438, .data, overlays/lobby_task/unit_09B0D638]
       - [0xAE468, .data, overlays/lobby_task/unit_09AF1F08]  # initialised local, 8-aligned
       - [0xAE470, .data, overlays/lobby_task/unit_09B0D670]
       - [0xAE498, .data, overlays/lobby_task/unit_09AF2148]  # initialised local, 8-aligned
       - [0xAE49C, .data, overlays/lobby_task/unit_09B0D69C]
-      - [0xAE4A0, data, data_09B0D6A0]
+      - [0xAE4A0, .data, overlays/lobby_task/unit_09B0D6A0]
       - [0xAE4C0, .data, overlays/lobby_task/unit_09AF2388]  # initialised local, 8-aligned
       - [0xAE4C3, pad, pad_09B0D6C3]
       - [0xAE4C8, .data, overlays/lobby_task/unit_09B0D6C8]
@@ -1570,7 +1570,7 @@ segments:
       - [0xAE9D0, .data, overlays/lobby_task/unit_09AF9010]  # member pointer {0, -1, 0x09AF90C8}, 8-aligned
       - [0xAE9E0, .data, overlays/lobby_task/unit_09AF8348]  # member pointer {0, 0x14, 0}, 8-aligned
       - [0xAE9EC, .data, overlays/lobby_task/unit_09B0DBEC]
-      - [0xAE9F0, data, data_09B0DBF0]
+      - [0xAE9F0, .data, overlays/lobby_task/unit_09B0DBF0]
       - [0xAEAD8, .data, overlays/lobby_task/unit_09AF9EA0]  # member pointer {0, 0x18, 0}, 8-aligned
       - [0xAEAE8, .data, overlays/lobby_task/unit_09AF9F20]  # member pointer {0, 0x18, 0}, 8-aligned
       - [0xAEAF8, .data, overlays/lobby_task/unit_09AF9140]  # member pointer {0, 0x14, 0}, 8-aligned

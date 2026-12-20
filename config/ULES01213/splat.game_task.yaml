@@ -3075,9 +3075,9 @@ segments:
       - [0x158190, .data, overlays/game_task/unit_09A61180]  # pointer to member {0, -1, func}
       - [0x15819C, .data, overlays/game_task/unit_09BB739C]  # zero word; 0x09BB73A0 read by func_09A616A8_game_task
       - [0x1581B0, .data, overlays/game_task/unit_09A61818]  # pointer to member {0, -1, func}
-      - [0x1581BC, data, data_09BB73BC]  # zero word; 0x09BB73C0 read by func_09A61A98_game_task
+      - [0x1581BC, .data, overlays/game_task/unit_09BB73BC]  # zero word; 0x09BB73C0 read by func_09A61A98_game_task
       - [0x1583F0, .data, overlays/game_task/unit_09A829E0]  # two float tables (0x24 and 0x2C bytes)
-      - [0x158444, data, data_09BB7644]
+      - [0x158444, .data, overlays/game_task/unit_09BB7644]
       - [0x158960, .data, overlays/game_task/unit_09AAD4A8]  # pointer to member {0, 0x20, 0}
       - [0x15896C, .data, overlays/game_task/unit_09BB7B6C]  # zero word
       - [0x158970, .data, overlays/game_task/unit_09AAD598]  # pointer to member {0, 0x24, 0}
@@ -3089,14 +3089,14 @@ segments:
       - [0x159488, .data, overlays/game_task/unit_09AB0108]  # pointer to member {0, 0x20, 0}
       - [0x159494, .data, overlays/game_task/unit_09BB8694]  # zero word
       - [0x159610, .data, overlays/game_task/unit_09AB1220]  # pointer to member {0, 0x24, 0}
-      - [0x15961C, data, data_09BB881C]  # zero word
+      - [0x15961C, .data, overlays/game_task/unit_09BB881C]  # zero word
       - [0x16FF70, .data, overlays/game_task/unit_09AC2B80]  # initialised local s32[3]
       - [0x16FF7C, .data, overlays/game_task/unit_09BCF17C]  # zero word
       - [0x16FF80, .data, overlays/game_task/unit_09AC4C30]  # pointer to member {0, -1, func_09AC49D8_game_task}
-      - [0x16FF8C, data, data_09BCF18C]  # zero word
+      - [0x16FF8C, .data, overlays/game_task/unit_09BCF18C]  # zero word
       - [0x19C440, .data, overlays/game_task/unit_09B5D3D8]  # initialised locals Vec[2]
       - [0x19C460, .data, overlays/game_task/unit_09B5D970]  # initialised local Vec
-      - [0x19C470, data, data_09BFB670]
+      - [0x19C470, .data, overlays/game_task/unit_09BFB670]
       - [0x19D750, .data, overlays/game_task/unit_09B68318]  # member pointer {0, 0x24, 0}, 8-aligned
       - [0x19D760, .data, overlays/game_task/unit_09BFC960]
       - [0x19D770, .data, overlays/game_task/unit_09B68FD0]  # member pointer {0, 0x24, 0}, 8-aligned
@@ -3109,7 +3109,7 @@ segments:
       - [0x19EF00, .data, overlays/game_task/unit_09B6C198]  # member pointers {0, 0x28, 0}, {0, 0x38, 0}, {0, 0x24, 0}, 8-aligned
       - [0x19EF30, .data, overlays/game_task/unit_09B6D078]  # member pointer {0, 0x28, 0}, 8-aligned
       - [0x19EF3C, .data, overlays/game_task/unit_09BFE13C]
-      - [0x19EF40, data, data_09BFE140]
+      - [0x19EF40, .data, overlays/game_task/unit_09BFE140]
       - [0x19FD78, .data, overlays/game_task/unit_09B70CA8]  # member pointer {0, 0x28, 0}, 8-aligned
       - [0x19FE38, .data, overlays/game_task/unit_09BFF038]
       - [0x1A2490, .data, overlays/game_task/unit_09B79378]  # member pointer {0, 0x28, 0}, initialised local, 8-aligned
@@ -3153,14 +3153,14 @@ segments:
       - [0x1AB9C0, .data, overlays/game_task/unit_09B939E8]  # member pointer {0, 0x10, 0}, 8-aligned
       - [0x1AB9D0, .data, overlays/game_task/unit_09C0ABD0]
       - [0x1AB9E0, .data, overlays/game_task/unit_09B948F0]  # member pointer {0, 0x28, 0}, 8-aligned
-      - [0x1ABA90, data, data_09C0AC90]
+      - [0x1ABA90, .data, overlays/game_task/unit_09C0AC90]
       - [0x1AC688, .data, overlays/game_task/unit_09B9EB50]  # member pointer {0, 0x10, 0}, member pointer {0, 0x24, 0}, 8-aligned
       - [0x1AC6A8, .data, overlays/game_task/unit_09B9EE18]  # member pointer {0, 0x28, 0}, 8-aligned
       - [0x1AC6C8, .data, overlays/game_task/unit_09C0B8C8]
       - [0x1AC880, .data, overlays/game_task/unit_09B9FE40]  # member pointer {0, 0x20, 0}, 8-aligned
       - [0x1AC890, .data, overlays/game_task/unit_09BA0048]  # member pointer {0, 0x24, 0}, 8-aligned
       - [0x1AC89C, .data, overlays/game_task/unit_09C0BA9C]
-      - [0x1AC8A0, data, data_09C0BAA0]
+      - [0x1AC8A0, .data, overlays/game_task/unit_09C0BAA0]
       - [0x1ACA00, .data, overlays/game_task/unit_09BB0B50]  # initialised local, 8-aligned
       - [0x1ACA0C, .data, overlays/game_task/unit_09C0BC0C]
       - [0x1ACA10, .data, overlays/game_task/unit_09C0BC10]

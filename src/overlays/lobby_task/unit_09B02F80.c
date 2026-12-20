@@ -1,0 +1,22 @@
+/* unit_09B02F80: module lobby_task (ULES01213), data 0x09B02F80-0x09B02FA8
+ * Bounds (hypothesis): the initialised data of the module from this address,
+ * one global per label, raw words until their types are known.
+ */
+#pragma explicit_zero_data on /* all-zero globals stay in .data */
+typedef unsigned int u32;
+typedef unsigned char u8;
+
+/* D_09B02F8E_lobby_task (0x09B02F8E) is inside the global before it */
+
+u32 D_09B02F80_lobby_task[3] __attribute__((aligned(8))) = {
+    0x001800F8, 0x00E800E0, 0x06000E0E,
+};
+
+u32 D_09B02F8C_lobby_task[1] = {
+    0x00300118,
+};
+
+u32 D_09B02F90_lobby_task[6] = {
+    0x00080010, 0x00000000, 0xCC00C040, 0x002E0100,
+    0x001200D0, 0x001C0010,
+};
