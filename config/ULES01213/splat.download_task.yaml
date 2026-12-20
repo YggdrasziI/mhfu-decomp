@@ -366,7 +366,7 @@ segments:
       - [0x25128, c, overlays/download_task/unit_09A84328]
       - [0x25220, c, overlays/download_task/unit_09A84420]
       - [0x254C8, c, overlays/download_task/unit_09A846C8]
-      - [0x25560, asm, text_09A84760]
+      - [0x25560, c, overlays/download_task/unit_09A84760]
       - [0x25808, c, overlays/download_task/unit_09A84A08]
       - [0x25810, c, overlays/download_task/unit_09A84A10]
       - [0x258A8, c, overlays/download_task/unit_09A84AA8]
