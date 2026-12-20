@@ -1,0 +1,84 @@
+/* unit_09A61CD0: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A61CD0_lobby_task.
+ */
+
+#pragma optimize_for_size off
+
+typedef int s32;
+typedef short s16;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef unsigned char u8;
+
+typedef struct {
+    u16 x;
+    u16 y;
+    u16 w;
+    u16 h;
+    u8 unk8[4];
+    s16 tx;      /* 0x0C */
+    s16 ty;      /* 0x0E */
+    s16 step;    /* 0x10 */
+    u8 unk12[0x16];
+} Box;
+
+typedef struct {
+    u16 *name;   /* 0x00 */
+    u16 *lines;  /* 0x04 */
+    u8 unk8[2];
+    u16 flag;    /* 0x0A */
+    u8 unkC[4];
+} Ent;
+
+typedef struct {
+    Ent *ent;
+    s32 unk4;
+} Tab;
+
+extern char *D_089CBBEC;
+extern char *D_089CC438;
+extern char *D_08A631A8;
+extern u16 D_09B01B58_lobby_task[];
+extern Tab D_09B02BD0_lobby_task[];
+extern char D_09B02C48_lobby_task[];
+extern u16 D_09B05282_lobby_task;
+extern s32 D_09B22D70_lobby_task;
+
+extern char *func_09A7B7C0_lobby_task(s32, u16);
+extern char *func_09A7B790_lobby_task(s32, u16);
+extern void func_08896D24(char *, Box *, char *, s32, s32, s32, s32);
+extern u8 func_09A5FB78_lobby_task(char *, Ent *);
+extern u8 func_0884FB38(char *, s32);
+extern int func_088915B0(char *, s32, s16, s8, char *, ...);
+
+void func_09A61CD0_lobby_task(char *arg0) {
+    Box box;
+    Ent *e;
+    s8 color;
+    s16 y;
+    s32 i;
+
+    func_08896D24(D_089CBBEC, &box,
+                  func_09A7B7C0_lobby_task(D_09B22D70_lobby_task,
+                                           D_09B01B58_lobby_task[*(s8 *)(arg0 + 8)]),
+                  *(s8 *)(arg0 + 9), *(u8 *)(arg0 + 0xC), *(u8 *)(arg0 + 0xD), 1);
+    e = D_09B02BD0_lobby_task[*(s8 *)(arg0 + 8)].ent + *(s8 *)(arg0 + 0xC) * 8;
+    y = box.ty;
+    for (i = 0; i < 8; i++, y += box.step, e++) {
+        if (i + *(s8 *)(arg0 + 0xC) * 8 >= *(u8 *)(arg0 + 0xA)) {
+            break;
+        }
+        if (func_09A5FB78_lobby_task(arg0, e) == 1) {
+            if (func_0884FB38(D_089CC438, e->flag) == 1) {
+                color = 0;
+            } else {
+                color = 5;
+            }
+            func_088915B0(D_08A631A8, box.tx, y, color, D_09B02C48_lobby_task,
+                          func_09A7B7C0_lobby_task(D_09B22D70_lobby_task, *e->name));
+        } else {
+            func_088915B0(D_08A631A8, box.tx, y, 9, D_09B02C48_lobby_task,
+                          func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05282_lobby_task));
+        }
+    }
+}

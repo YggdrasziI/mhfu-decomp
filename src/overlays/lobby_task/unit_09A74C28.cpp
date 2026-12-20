@@ -1,0 +1,81 @@
+/* unit_09A74C28: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A74C28_lobby_task.
+ */
+
+/* Scene state machine step (state at +0x1C): moves the player to one of four
+ * positions between two fades, then sets the next step at +0x2C (pointer to
+ * member).
+ */
+
+typedef int s32;
+typedef short s16;
+typedef unsigned short u16;
+typedef unsigned char u8;
+typedef float f32;
+typedef struct { f32 x, y, z; u16 unkC, unkE; } Rec10;
+
+struct C {
+    void func_09A6DDD0_lobby_task();
+};
+typedef void (C::*PMF)();
+
+extern "C" {
+extern char *D_089CC438;
+extern char *D_089CC01C;
+extern s32 D_09A4F0C4;
+extern char *D_09B22D70_lobby_task;
+extern Rec10 D_09B03870_lobby_task[];
+extern char *func_088DCEBC(s32, s32);
+extern void func_0884D790(char *, s16, s32);
+extern void func_088DA940(char *, Rec10 *);
+extern void func_09A6C180_lobby_task(char *);
+extern void func_09AAF0B0_lobby_task(char *, s32, s32, s32);
+}
+
+#define STATE(p) (*(s32 *)((p) + 0x1C))
+
+static inline u8 busy(void) {
+    s32 s = *(s32 *)(D_089CC01C + 0x1C);
+
+    if (s == 0 || s == 3) {
+        return 0;
+    }
+    return 1;
+}
+
+extern "C" void func_09A74C28_lobby_task(char *arg0) {
+    switch (STATE(arg0)) {
+    case 0:
+        func_0884D790(D_089CC01C, 8, 1);
+        STATE(arg0)++;
+        break;
+    case 1:
+        if (busy() == 0) {
+            char *pl = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+
+            if (pl != 0) {
+                func_088DA940(pl, &D_09B03870_lobby_task[*(s32 *)D_09B22D70_lobby_task - 0x2F]);
+                func_09AAF0B0_lobby_task(pl, 0, 0, 0);
+                *(s32 *)(pl + 0x2F4) = 0;
+            }
+            func_0884D790(D_089CC01C, 8, 0);
+            STATE(arg0)++;
+        }
+        break;
+    case 2:
+        if (busy() == 0) {
+            *(u8 *)(D_09B22D70_lobby_task + 0x8) = 0;
+            *(s32 *)D_09B22D70_lobby_task = 0;
+            STATE(arg0) = 0;
+            {
+                PMF pm = &C::func_09A6DDD0_lobby_task;
+            
+                if (pm) {
+                    *(PMF *)(arg0 + 0x2C) = pm;
+                }
+            }
+        }
+        break;
+    }
+    func_09A6C180_lobby_task(arg0);
+}

@@ -26,7 +26,7 @@ extern u16 D_089AA142[][17][2];
 
 extern s32 func_08880A70(char *, s32, u16 *, u16 *, s32, s32);
 
-void func_09A78E80_lobby_task(void) {
+void func_09A78E80_lobby_task(char *arg0) {
     Player *p = &((Player *)D_089CC438)[*(u8 *)(D_089CC438 + 0x28)];
     u16 first[2];
     u16 second[2];

@@ -1,0 +1,278 @@
+/* unit_09A6FDB8: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A6FDB8_lobby_task.
+ * Owns the pointer to member at 0x09B03640 ({0, -1, func_09A6F7E8_lobby_task}).
+ * Owns the pointer to member at 0x09B03650 ({0, -1, func_09A71338_lobby_task}).
+ * Owns the pointer to member at 0x09B03660 ({0, -1, func_09A6FB20_lobby_task}).
+ */
+
+/* Moves to another network hall: leaves the current one, searches, hall list with its cursor
+ * (D_089CC438 + 0x6AF0A), connection, error box, yes/no box. */
+
+typedef int s32;
+typedef short s16;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef unsigned char u8;
+typedef float f32;
+
+struct C {
+    void func_09A6F7E8_lobby_task();
+    void func_09A6FB20_lobby_task();
+    void func_09A71338_lobby_task();
+};
+typedef void (C::*PMF)();
+
+extern "C" {
+extern s32 D_08A62C6C;
+extern s32 D_08A62C74;
+extern char *D_089CBBEC;
+extern char *D_089CC01C;
+extern char *D_089CC438;
+extern char *D_08A62D8C;
+extern char *D_09A0B544;
+extern char *D_09A0FDC4;
+extern char *D_09A1FDDC;
+extern char *D_09CFBC28;
+extern char *D_09B22D70_lobby_task;
+extern u16 D_09B052F0_lobby_task;
+extern u16 D_09B052F2_lobby_task;
+extern u16 D_09B052F4_lobby_task;
+extern u16 D_09B052FA_lobby_task;
+
+extern s32 sceWlanGetSwitchState(void);
+extern void func_0884D790(char *, s16, s32);
+extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, u8);
+extern void func_088988EC(char *);
+extern void func_08898948(char *);
+extern void func_08899874(char *, s32);
+extern void func_0889990C(char *, s8);
+extern void func_08899938(char *);
+extern void func_08899B94(char *);
+extern void func_088ADD80(char *);
+extern s32 func_088ADDF4(char *);
+extern void func_088ADE7C(char *);
+extern s32 func_088ADEAC(char *);
+extern void func_09A6C180_lobby_task(char *);
+extern void func_09A78F30_lobby_task(char *, s8);
+extern char *func_09A7B790_lobby_task(char *, u16);
+extern void func_09A7BA50_lobby_task(char *, s32);
+extern void func_09C2B278(char *);
+extern void func_09C2B730(char *, u8, char *, u8);
+extern void func_09C2B998(char *);
+extern void func_09C2B9A0(char *, u8);
+extern void func_09C2B9A8(char *, u8);
+}
+
+#define STATE(p) (*(s32 *)((p) + 0x1C))
+
+static inline s32 busy(void) {
+    s32 s = *(s32 *)(D_089CC01C + 0x1C);
+
+    if (s == 0 || s == 3) {
+        return 0;
+    }
+    return 1;
+}
+
+static inline s32 net_flag(char *p, s32 mask) {
+    return (*(s32 *)(p + 0x12C0) & mask) != 0;
+}
+
+static inline void play_se(s32 id) {
+    func_08883988(D_08A62D8C, 0, id, 0, 0, 0, 0, 0, 0);
+}
+
+extern "C" void func_09A6FDB8_lobby_task(char *arg0) {
+    s32 num;
+    s32 pos;
+    s32 half;
+    s8 *cur;
+
+    if (*(u8 *)(D_09A1FDDC + 0xD) != 0 || sceWlanGetSwitchState() != 1) {
+        *(u8 *)(D_09A0B544 + 0x1AFC) = 1;
+    }
+    if (!net_flag(D_09A0B544, 2) && STATE(arg0) != 0 && STATE(arg0) != 1 && STATE(arg0) != 2 && STATE(arg0) != 10 && STATE(arg0) != 11 && STATE(arg0) != 12) {
+        s32 on = sceWlanGetSwitchState() == 1;
+
+        *(u8 *)(arg0 + 0x3A) = on;
+        if (on == 0 || *(u8 *)(D_09A0B544 + 0x1AFC) != 0) {
+            char *text;
+
+            if (*(u8 *)(arg0 + 0x3A) == 0) {
+                text = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B052F0_lobby_task);
+            } else {
+                text = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B052F2_lobby_task);
+            }
+            func_09C2B730(D_09CFBC28, 0x82, text, 0x12);
+            func_09C2B9A8(D_09CFBC28, 0);
+            func_09C2B278(D_09CFBC28);
+            *(u8 *)(D_09A0FDC4 + 0x75) = 0;
+            {
+                PMF pm = &C::func_09A6F7E8_lobby_task;
+
+                if (pm) {
+                    *(PMF *)(arg0 + 0x2C) = pm;
+                }
+            }
+            STATE(arg0) = 0;
+            return;
+        }
+    }
+    switch (STATE(arg0)) {
+    case 0:
+        func_08899B94(D_09A0B544);
+        STATE(arg0) = STATE(arg0) + 1;
+        break;
+    case 1:
+        if (!net_flag(D_09A0B544, ~0)) {
+            func_08899938(D_09A0B544);
+            STATE(arg0) = STATE(arg0) + 1;
+        }
+        break;
+    case 2:
+        if (!net_flag(D_09A0B544, ~0)) {
+            func_08898948(D_09A0B544);
+            func_088ADE7C(D_09A1FDDC);
+            STATE(arg0) = STATE(arg0) + 1;
+        }
+        break;
+    case 3:
+        if (func_088ADEAC(D_09A1FDDC) != 0) {
+            STATE(arg0) = 10;
+        }
+        break;
+    case 10:
+        STATE(arg0) = STATE(arg0) + 1;
+    case 11:
+        func_088ADD80(D_09A1FDDC);
+        STATE(arg0) = STATE(arg0) + 1;
+    case 12:
+        if (func_088ADDF4(D_09A1FDDC) != 0) {
+            func_088988EC(D_09A0B544);
+            func_08899874(D_09A0B544, 0);
+            STATE(arg0) = STATE(arg0) + 1;
+        }
+        break;
+    case 13:
+        if (net_flag(D_09A0B544, 1)) {
+            break;
+        }
+        func_0889990C(D_09A0B544, *(s8 *)(D_089CC438 + 0x6AF0A));
+        *(s8 *)(D_089CBBEC + 0x536) = *(s8 *)(D_089CC438 + 0x6AF0A);
+        STATE(arg0) = STATE(arg0) + 1;
+        break;
+    case 14:
+        if (net_flag(D_09A0B544, 2)) {
+            break;
+        }
+        if (*(s32 *)(D_09A0B544 + 0x1AF8) == 0x8052) {
+            STATE(arg0) = 0x14;
+            func_09C2B730(D_09CFBC28, 0x82, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B052F4_lobby_task), 0x12);
+            func_09C2B9A8(D_09CFBC28, 0);
+            func_08898948(D_09A0B544);
+            func_088ADE7C(D_09A1FDDC);
+        } else {
+            func_0884D790(D_089CC01C, 0x10, 1);
+            STATE(arg0) = STATE(arg0) + 1;
+        }
+        break;
+    case 15:
+        if (busy() == 0) {
+            *(u8 *)(D_09A0FDC4 + 0x75) = 0;
+            {
+                PMF pm = &C::func_09A71338_lobby_task;
+
+                if (pm) {
+                    *(PMF *)(arg0 + 0x2C) = pm;
+                }
+            }
+            STATE(arg0) = 0;
+        }
+        break;
+    case 0x14:
+        if (func_088ADEAC(D_09A1FDDC) != 0) {
+            func_09C2B9A8(D_09CFBC28, 1);
+            if (D_08A62C6C & 0x4000) {
+                func_09C2B998(D_09CFBC28);
+                func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 6);
+                STATE(arg0) = STATE(arg0) + 1;
+            }
+        }
+        break;
+    case 0x15:
+        func_09C2B730(D_09CFBC28, 3, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B052FA_lobby_task), 0x12);
+        func_09C2B9A0(D_09CFBC28, 0);
+        *(u8 *)(arg0 + 0x76) = 1;
+        STATE(arg0) = STATE(arg0) + 1;
+    case 0x16:
+        if (*(u8 *)(arg0 + 0x76) == 0 && (D_08A62C6C & 0x80)) {
+            *(u8 *)(arg0 + 0x76) = 1;
+            func_09C2B9A0(D_09CFBC28, 0);
+            play_se(0x17);
+        } else if (*(u8 *)(arg0 + 0x76) != 0 && (D_08A62C6C & 0x20)) {
+            *(u8 *)(arg0 + 0x76) = 0;
+            func_09C2B9A0(D_09CFBC28, 1);
+            play_se(0x17);
+        } else if (D_08A62C6C & 0x4000) {
+            func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 6);
+            if (*(u8 *)(arg0 + 0x76) != 0) {
+                STATE(arg0) = STATE(arg0) + 1;
+            } else {
+                *(u8 *)(D_09A0FDC4 + 0x75) = 0;
+                {
+                    PMF pm = &C::func_09A6FB20_lobby_task;
+
+                    if (pm) {
+                        *(PMF *)(arg0 + 0x2C) = pm;
+                    }
+                }
+                STATE(arg0) = 0;
+            }
+            func_09C2B998(D_09CFBC28);
+        }
+        break;
+    case 0x17:
+        if (D_08A62C74 & 0x10) {
+            cur = (s8 *)(D_089CC438 + 0x6AF0A);
+            if (*cur == 0) {
+                *cur = *(s8 *)(D_09A0B544 + 0xEE0) / 2 - 1;
+            } else if (*cur == *(s8 *)(D_09A0B544 + 0xEE0) / 2) {
+                *cur = *(s8 *)(D_09A0B544 + 0xEE0) - 1;
+            } else {
+                --*cur;
+            }
+            play_se(0x17);
+        } else if (D_08A62C74 & 0x40) {
+            num = *(s8 *)(D_09A0B544 + 0xEE0);
+            cur = (s8 *)(D_089CC438 + 0x6AF0A);
+            pos = *cur;
+            if (pos == num / 2 - 1) {
+                *cur = 0;
+            } else if (pos == num - 1) {
+                *cur = num / 2;
+            } else {
+                ++*cur;
+            }
+            play_se(0x17);
+        } else if (D_08A62C74 & 0xA0) {
+            num = *(s8 *)(D_09A0B544 + 0xEE0);
+            cur = (s8 *)(D_089CC438 + 0x6AF0A);
+            half = num / 2;
+            if (*cur < half) {
+                *cur += (s8)half;
+            } else {
+                *cur -= (s8)half;
+            }
+            play_se(0x17);
+        } else if (D_08A62C6C & 0x4000) {
+            STATE(arg0) = 10;
+            play_se(0x13);
+        } else if (D_08A62C6C & 0x2000) {
+            STATE(arg0) = 0x15;
+            play_se(0x14);
+        }
+        func_09A78F30_lobby_task(D_09A0FDC4, *(s8 *)(D_089CC438 + 0x6AF0A));
+        break;
+    }
+    func_09A6C180_lobby_task(arg0);
+}

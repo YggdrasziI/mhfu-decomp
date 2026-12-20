@@ -1,0 +1,50 @@
+/* unit_09A65470: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A65470_lobby_task.
+ */
+
+/* Yes / no choice (+0x6, 0 is yes): 0 yes, 3 no, 2 while choosing. */
+
+typedef signed char s8;
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+typedef unsigned int u32;
+
+extern char *D_089CC438;
+extern char *D_09B22D70_lobby_task;
+
+extern s32 func_0884FB6C(char *);
+extern void func_09A7BA50_lobby_task(char *, s32);
+
+s32 func_09A65470_lobby_task(s8 *arg0) {
+    u16 pad = func_0884FB6C(D_089CC438);
+
+    if (pad & 0x4000) {
+        if (arg0[6] == 0) {
+            return 0;
+        }
+        func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 3);
+        return 3;
+    }
+    if (pad & 0x2000) {
+        if (arg0[6] != 1) {
+            func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 3);
+            arg0[6] = 1;
+        } else {
+            func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 3);
+            return 3;
+        }
+    } else if (pad & 0x80) {
+        if (arg0[6] != 0) {
+            func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 1);
+            arg0[6] = 0;
+        }
+    } else if (pad & 0x20) {
+        if (arg0[6] != 1) {
+            func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 1);
+            arg0[6] = 1;
+        }
+    }
+    return 2;
+}

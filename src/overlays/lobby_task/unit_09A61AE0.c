@@ -1,0 +1,60 @@
+/* unit_09A61AE0: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A61AE0_lobby_task.
+ */
+
+typedef int s32;
+typedef unsigned short u16;
+typedef unsigned char u8;
+typedef unsigned int u32;
+
+typedef struct {
+    u16 x;       /* 0x00 */
+    u16 y;       /* 0x02 */
+    u8 unk4;     /* 0x04 */
+    u8 unk5;     /* 0x05 */
+    u8 unk6;     /* 0x06 */
+    u8 unk7;     /* 0x07 */
+    u16 unk8;    /* 0x08 */
+    u16 unkA;    /* 0x0A */
+    char *unkC;  /* 0x0C */
+    u32 color;   /* 0x10 */
+} Tmpl;
+
+extern const u16 D_09B02C50_lobby_task;
+extern const u16 D_09B02C52_lobby_task;
+extern const u8 D_09B02C54_lobby_task;
+extern const u8 D_09B02C55_lobby_task;
+extern const u8 D_09B02C56_lobby_task;
+extern const u8 D_09B02C57_lobby_task;
+extern const u16 D_09B02C58_lobby_task;
+extern const u16 D_09B02C5A_lobby_task;
+extern char *const D_09B02C5C_lobby_task;
+extern const u32 D_09B02C60_lobby_task;
+extern char D_09B01B08_lobby_task[];
+extern char *D_09B22D70_lobby_task;
+extern char *D_089CBBEC;
+
+extern void func_0882F9A8(char *, char *, char *, s32, s32, s32);
+
+void func_09A61AE0_lobby_task(char *arg0, s32 arg1) {
+    Tmpl t;
+
+    t.x = D_09B02C50_lobby_task;
+    t.y = D_09B02C52_lobby_task;
+    t.unk4 = D_09B02C54_lobby_task;
+    t.unk5 = D_09B02C55_lobby_task;
+    t.unk6 = D_09B02C56_lobby_task;
+    t.unk7 = D_09B02C57_lobby_task;
+    t.unk8 = D_09B02C58_lobby_task;
+    t.unkC = D_09B02C5C_lobby_task;
+    t.color = D_09B02C60_lobby_task;
+    t.unkA = D_09B02C5A_lobby_task;
+    t.unkA = *(u8 *)(arg0 + 0x11);
+    if (*(u8 *)(D_09B22D70_lobby_task + 0x1C) == 1) {
+        t.unkC = D_09B01B08_lobby_task;
+    }
+    if ((u8)arg1 == 0) {
+        t.color = 0x80808080;
+    }
+    func_0882F9A8(D_089CBBEC, (char *)&t, 0, *(u8 *)(arg0 + 0x10), 0xFF, 5);
+}

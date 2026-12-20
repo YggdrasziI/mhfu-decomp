@@ -1,0 +1,55 @@
+/* unit_09A61E78: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A61E78_lobby_task.
+ */
+
+typedef int s32;
+typedef short s16;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef unsigned char u8;
+
+typedef struct {
+    u16 x;
+    u16 y;
+    u16 w;
+    u16 h;
+    u8 unk8[4];
+    s16 tx;      /* 0x0C */
+    s16 ty;      /* 0x0E */
+    s16 step;    /* 0x10 */
+    u8 unk12[0x16];
+} Box;
+
+typedef struct {
+    u16 *name;   /* 0x00 */
+    u16 *lines;  /* 0x04 */
+    u8 unk8[2];
+    u16 flag;    /* 0x0A */
+    u8 unkC[4];
+} Ent;
+
+typedef struct {
+    Ent *ent;
+    s32 unk4;
+} Tab;
+
+extern char *D_089CBBEC;
+extern char *D_08A631A8;
+extern Tab D_09B02BD0_lobby_task[];
+extern char D_09B02C48_lobby_task[];
+extern s32 D_09B22D70_lobby_task;
+
+extern char *func_09A7B7C0_lobby_task(s32, u16);
+extern void func_08896EB8(char *, Box *, char *, s32, s32, s32);
+extern void func_08892148(char *, s32, s32, s8, char *, ...);
+
+void func_09A61E78_lobby_task(char *arg0) {
+    Box box;
+    Ent *e;
+
+    e = &D_09B02BD0_lobby_task[*(s8 *)(arg0 + 8)].ent[*(s8 *)(arg0 + 0xB)];
+    func_08896EB8(D_089CBBEC, &box, func_09A7B7C0_lobby_task(D_09B22D70_lobby_task, *e->name),
+                  *(u8 *)(arg0 + 0xE), *(u8 *)(arg0 + 0xF), 1);
+    func_08892148(D_08A631A8, box.tx, box.ty, 0, D_09B02C48_lobby_task,
+                  func_09A7B7C0_lobby_task(D_09B22D70_lobby_task, e->lines[*(s8 *)(arg0 + 0xE)]));
+}

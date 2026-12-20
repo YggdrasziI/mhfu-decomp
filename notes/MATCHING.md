@@ -7220,6 +7220,20 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   and an older local: nest the call as an argument (func_09A69A78_arcade_task).
   `return` in place of `break` after the last store of a case brings back the
   dead branch-likely slot copies of the whole function.
+- lobby_task (2026-12-20, 151 functions). A record copied field by field with
+  its first loads before the `sw` of the prologue: one `extern const` per
+  field symbol, assigned in load order (func_09A6AAC0_lobby_task, 95.74 to
+  100 %). Two searches or tables addressed from one global: an inline that
+  takes the global and one that takes the table. Registers shifted in a tiny
+  function: it returns a value, seen in its callers
+  (func_09A5FB78_lobby_task, 98.53 to 100 %). Steps of a loop in the wrong
+  order at its end: all in the `for` header, permuted
+  (func_09A6BA38_lobby_task, 93.89 to 100 %). `d / K * t` with `t` converted
+  first: each quotient in its own `f32` local (func_09A66590_lobby_task,
+  97.88 to 99.97 %, the rest a data name). A guard at the top that brings
+  back dead branch-likely slots: `switch (x) { case K: return; default:
+  break; }` (func_09A678B8_lobby_task). Initialised arrays and pointers to
+  members in one unit: their order in `.data` is not in the objdiff score.
 
 ## Open symptoms
 

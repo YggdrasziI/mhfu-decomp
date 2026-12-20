@@ -1,0 +1,81 @@
+/* unit_09A6BFA8: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A6BFA8_lobby_task.
+ * Owns the pointers to member at 0x09B03360 ({0, -1, func_09A6C668_lobby_task})
+ * and 0x09B03370 ({0, -1, func_09A6C148_lobby_task}).
+ */
+
+typedef signed char s8;
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+typedef unsigned int u32;
+
+struct C {
+    void func_09A6C668_lobby_task();
+    void func_09A6C148_lobby_task();
+};
+typedef void (C::*PMF)();
+
+extern "C" {
+
+extern char *D_08A62D8C;
+extern char *D_089CBBE4;
+extern char *D_089CBFFC;
+extern char *D_09B22D70_lobby_task;
+extern u8 *D_09CFBC28;
+extern char *D_08A62D90;
+extern char *D_09CFB898;
+extern s32 D_09B23690_lobby_task;
+extern char *D_089CC438;
+
+extern void func_088832B4(char *, s32, s32);
+extern void func_08812A08(char *);
+extern void func_0884B284(char *);
+extern void func_09A79938_lobby_task(char *);
+extern void func_09C2B270(u8 *);
+extern void func_08885E00(char *);
+extern void func_09C1AD18(char *);
+extern void func_09A7C898_lobby_task(s32);
+extern void func_08852A50(char *);
+extern void func_08852A60(u8 *);
+extern u8 func_09A794C8_lobby_task(char *);
+extern s32 func_0884FB38(char *, s32);
+
+void func_09A6BFA8_lobby_task(char *arg0) {
+    PMF pm;
+    PMF pm2;
+
+    func_088832B4(D_08A62D8C, 0, 0);
+    func_08812A08(D_089CBBE4);
+    func_0884B284(D_089CBFFC);
+    func_09A79938_lobby_task(D_09B22D70_lobby_task);
+    *(s32 *)(D_09B22D70_lobby_task + 0x24) = -1;
+    func_09C2B270(D_09CFBC28);
+    func_08885E00(D_08A62D90);
+    func_09C1AD18(D_09CFB898);
+    func_09A7C898_lobby_task(D_09B23690_lobby_task);
+    func_08852A50(D_089CC438);
+    func_08852A60((u8 *)D_089CC438);
+    *(u8 *)(D_089CC438 + 0x28) = 0;
+    *(s32 *)(D_089CC438 + 0x47C) = 0;
+    if (func_09A794C8_lobby_task(arg0) == 1) {
+        if (func_0884FB38(D_089CC438, 0x63) == 0) {
+            *(u8 *)(arg0 + 0x74) = 1;
+        } else {
+            *(u8 *)(arg0 + 0x74) = 3;
+        }
+    } else {
+        *(u8 *)(arg0 + 0x74) = 0;
+    }
+    pm = &C::func_09A6C668_lobby_task;
+    if (pm) {
+        *(PMF *)(arg0 + 0x2C) = pm;
+    }
+    pm2 = &C::func_09A6C148_lobby_task;
+    if (pm2) {
+        *(PMF *)(arg0 + 4) = pm2;
+    }
+}
+
+}

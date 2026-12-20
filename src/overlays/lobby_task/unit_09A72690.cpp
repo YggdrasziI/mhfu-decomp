@@ -1,0 +1,91 @@
+/* unit_09A72690: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A72690_lobby_task.
+ */
+
+/* Scene step: prepares the result scene and picks the next step (+0x2C) from func_09C1D620. */
+
+typedef int s32;
+typedef short s16;
+typedef signed char s8;
+typedef unsigned char u8;
+
+struct C {
+    void func_09A728E8_lobby_task();
+    void func_09A72A80_lobby_task();
+    void func_09A72BD8_lobby_task();
+};
+typedef void (C::*PMF)();
+
+extern "C" {
+extern char *D_089CC01C;
+extern char *D_089CC438;
+extern char *D_089CBBE4;
+extern char *D_08A62D8C;
+extern s32 D_09A4F0C4;
+extern char *D_09CFB898;
+
+extern void func_08813560(char *, s8, s32, s8);
+extern void func_08813DAC(char *);
+extern void func_0884D7C8(char *, s16, s32);
+extern void func_08885494(char *, s32, s32, s32, s32);
+extern char *func_088DCEBC(s32, s32);
+extern void func_09C1C020(char *);
+extern void func_09C1C088(char *, s32);
+extern void func_09C1C0F0(char *, s32);
+extern s32 func_09C1D620(char *);
+extern void func_09C1DDD0(char *);
+extern void func_09A6C180_lobby_task(char *);
+extern u8 func_09A78500_lobby_task(char *);
+}
+
+#define STATE(p) (*(s32 *)((p) + 0x1C))
+
+extern "C" void func_09A72690_lobby_task(char *arg0) {
+    s32 i;
+    s32 r;
+
+    if (func_09A78500_lobby_task(arg0) == 1) {
+        func_0884D7C8(D_089CC01C, 4, 0);
+        func_09C1C0F0(D_09CFB898, 3);
+        func_09C1C088(D_09CFB898, 0x99);
+    }
+    func_08885494(D_08A62D8C, 3, 0xA, -1, 0);
+    for (i = 0; i < 5; i++) {
+        func_08885494(D_08A62D8C, 3, i | 0x40, -1, 0);
+    }
+    func_09C1DDD0(D_09CFB898);
+    func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+    func_08813DAC(D_089CBBE4);
+    func_09C1C020(D_09CFB898);
+    STATE(arg0) = 0;
+    r = func_09C1D620(D_09CFB898);
+    if (r == 0) {
+        func_08813560(D_089CBBE4, 0x5A, 0, 0);
+        {
+            PMF pm = &C::func_09A728E8_lobby_task;
+
+            if (pm) {
+                *(PMF *)(arg0 + 0x2C) = pm;
+            }
+        }
+    } else if (r == 1) {
+        func_08813560(D_089CBBE4, 0x5A, 0, 0);
+        {
+            PMF pm = &C::func_09A72A80_lobby_task;
+
+            if (pm) {
+                *(PMF *)(arg0 + 0x2C) = pm;
+            }
+        }
+    } else {
+        func_08813560(D_089CBBE4, 0x5B, 0, 0);
+        {
+            PMF pm = &C::func_09A72BD8_lobby_task;
+
+            if (pm) {
+                *(PMF *)(arg0 + 0x2C) = pm;
+            }
+        }
+    }
+    func_09A6C180_lobby_task(arg0);
+}

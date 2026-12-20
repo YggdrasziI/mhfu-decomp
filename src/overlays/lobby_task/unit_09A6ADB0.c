@@ -1,0 +1,57 @@
+/* unit_09A6ADB0: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A6ADB0_lobby_task.
+ */
+
+#pragma optimize_for_size off
+
+typedef signed char s8;
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+typedef unsigned int u32;
+
+typedef struct Box {
+    u16 tx;
+    u16 ty;
+    u16 tw;
+    u8 unk6[6];
+    s16 x;
+    s16 y;
+    s16 h;
+    u8 unk12[6];
+    s32 color;
+    u16 bx;
+    u16 by;
+    u16 bw;
+    u16 bh;
+    s16 cx;
+} Box;
+
+extern char *D_089CBBEC;
+extern char *D_08A631A8;
+extern char D_09B030E0_lobby_task[];
+extern u16 D_09B05510_lobby_task[];
+extern s32 D_09B22D70_lobby_task;
+
+extern void func_0882FA24(Box *, char *, char *, s32, s32);
+extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
+extern int func_088915B0(char *, s32, s16, s8, char *, ...);
+extern char *func_09A7B790_lobby_task(s32, u16);
+
+void func_09A6ADB0_lobby_task(char *self) {
+    Box box;
+    s16 y;
+    s32 i;
+    s32 col;
+
+    if (*(s8 *)(self + 2) > 1) {
+        func_0882FA24(&box, D_09B030E0_lobby_task, 0, 0, 0);
+        func_0882F580(D_089CBBEC, &box, 0, *(s8 *)(self + 9), 0xFF, 0);
+        y = box.y;
+        for (i = 0; i < 2; i++, y += box.h) {
+            col = (*(u8 *)(self + 0xB) & (1 << i)) ? 9 : 0;
+            func_088915B0(D_08A631A8, box.x, y, col, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05510_lobby_task[i + 2]));
+        }
+    }
+}

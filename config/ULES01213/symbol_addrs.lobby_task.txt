@@ -1,0 +1,9 @@
+// lobby_task.ovl only (the task overlays share addresses).
+// Lists that only the tables owned by unit_09A78B38 and unit_09A78CE0 point to.
+D_09B03C50_lobby_task = 0x09B03C50;
+D_09B03C80_lobby_task = 0x09B03C80;
+D_09B03CC8_lobby_task = 0x09B03CC8;
+D_09B03CF0_lobby_task = 0x09B03CF0;
+D_09B03D98_lobby_task = 0x09B03D98;
+D_09B03DD0_lobby_task = 0x09B03DD0;
+D_09B03E08_lobby_task = 0x09B03E08;

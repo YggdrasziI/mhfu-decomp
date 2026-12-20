@@ -1,0 +1,91 @@
+/* unit_09A61890: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A61890_lobby_task.
+ */
+
+typedef int s32;
+typedef short s16;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef unsigned char u8;
+
+extern char *D_089CBBEC;
+extern char *D_089CC438;
+extern char *D_08A631A0;
+extern char *D_08A631A8;
+extern char D_0893B16C[];
+extern u16 D_0893B170;
+extern u16 D_0893B178;
+extern u16 D_0893B17A;
+extern s32 D_0893B17C;
+extern u16 D_089AC588[];
+extern u16 D_09B01B30_lobby_task[];
+extern char D_09B02C48_lobby_task[];
+extern s32 D_09B22D70_lobby_task;
+
+extern void func_08890E08(char *, s8);
+extern void func_08825DA8(char *);
+extern void func_09A61AE0_lobby_task(char *, s32);
+extern void func_09A61BD0_lobby_task(char *);
+extern void func_09A61CD0_lobby_task(char *);
+extern void func_09A61E78_lobby_task(char *);
+extern void func_09A61F40_lobby_task(char *);
+extern void func_09A62B88_lobby_task(char *);
+extern char *func_09A7B7C0_lobby_task(s32, u16);
+extern void func_0882FC50(char *, char *, char *, s32);
+extern s32 func_0882A9DC(char *, u16, u16, s32);
+extern char *func_0885151C(char *, u16);
+extern void func_088920A8(char *, s16, s16, char *, ...);
+
+void func_09A61890_lobby_task(char *arg0) {
+    char *g;
+
+    g = D_089CBBEC;
+    *(u8 *)(g + 0x534) = 0xA;
+    func_08890E08(D_08A631A8, 1);
+    func_08825DA8(g);
+    switch (*(s8 *)(arg0 + 1)) {
+    case 0:
+        func_09A61AE0_lobby_task(arg0, 1);
+        break;
+    case 1:
+        switch (*(u8 *)(arg0 + 0x10)) {
+        case 0:
+            switch (*(s8 *)(arg0 + 2)) {
+            case 0:
+                func_09A61BD0_lobby_task(arg0);
+                break;
+            case 1:
+                func_09A61CD0_lobby_task(arg0);
+                break;
+            case 2:
+                func_09A61E78_lobby_task(arg0);
+                break;
+            }
+            break;
+        case 1:
+            func_09A61F40_lobby_task(arg0);
+            break;
+        case 2:
+            func_09A62B88_lobby_task(arg0);
+            break;
+        }
+        break;
+    }
+    if (*(s16 *)(arg0 + 6) & 1) {
+        func_0882FC50(D_089CBBEC, D_0893B16C,
+                      func_09A7B7C0_lobby_task(D_09B22D70_lobby_task,
+                                               D_09B01B30_lobby_task[*(u8 *)(arg0 + 0x12)]),
+                      0xFF);
+        if (*(s16 *)(arg0 + 6) & 2) {
+            if ((*(s32 *)(D_08A631A0 + 0xF7A554) & 0x1F) > 0xC) {
+                func_0882A9DC(D_089CBBEC, *(u16 *)D_0893B16C + D_0893B170 - 0x20,
+                              D_0893B17A + D_0893B17C * 2, 0x33);
+            }
+        }
+        if (*(s16 *)(arg0 + 6) & 4) {
+            func_088920A8(D_08A631A8, D_0893B178 + 0x62, D_0893B17A + D_0893B17C * 2,
+                          D_09B02C48_lobby_task,
+                          func_0885151C(D_089CC438, D_089AC588[*(u8 *)(arg0 + 0x13)]));
+        }
+    }
+}

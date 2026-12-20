@@ -1,0 +1,50 @@
+/* unit_09A67418: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A67418_lobby_task.
+ */
+
+/* Draws the money box, its format following the language. */
+
+#pragma optimize_for_size off
+
+typedef signed char s8;
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+
+typedef struct Pos {
+    u16 x;
+    u16 y;
+} Pos;
+
+extern char *D_089CBBEC;
+extern char *D_089CC438;
+extern char *D_08A631A0;
+extern char *D_08A631A8;
+extern char D_09B02F38_lobby_task[];
+extern char D_09B02F40_lobby_task[];
+extern char D_09B02F48_lobby_task[];
+
+extern void func_08890DE8(char *, s8, u8);
+extern void func_08890E38(char *, s8);
+extern void func_0882DCA0(char *, u16, u16, u16, u16, s32);
+extern void func_08891474(char *, s16, s16, char *, ...);
+
+void func_09A67418_lobby_task(char *arg0) {
+    Pos pos[3] = {{0x168, 0}, {0x70, 0x18}, {0x18C, 6}};
+
+    func_08890DE8(D_08A631A8, 0xE, 0xE);
+    func_08890E38(D_08A631A8, 0);
+    func_0882DCA0(D_089CBBEC, pos[0].x, pos[0].y, pos[1].x, pos[1].y, 0xFF);
+    switch (*(s32 *)(D_08A631A0 + 0xF7A574)) {
+    case 2:
+        func_08891474(D_08A631A8, (s16)pos[2].x, (s16)pos[2].y, D_09B02F38_lobby_task, *(s32 *)(D_089CC438 + 0x696E8));
+        break;
+    case 5:
+        func_08891474(D_08A631A8, (s16)pos[2].x, (s16)pos[2].y, D_09B02F40_lobby_task, *(s32 *)(D_089CC438 + 0x696E8));
+        break;
+    default:
+        func_08891474(D_08A631A8, (s16)pos[2].x, (s16)pos[2].y, D_09B02F48_lobby_task, *(s32 *)(D_089CC438 + 0x696E8));
+        break;
+    }
+}

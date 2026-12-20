@@ -1,0 +1,103 @@
+/* unit_09A622B0: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A622B0_lobby_task.
+ */
+
+typedef int s32;
+typedef signed char s8;
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+
+typedef struct {
+    /* 0x00 */ u16 x;
+    /* 0x02 */ u16 y;
+    /* 0x04 */ u8 b4;
+    /* 0x05 */ u8 b5;
+    /* 0x06 */ u8 b6;
+    /* 0x07 */ u8 b7;
+    /* 0x08 */ u16 h8;
+    /* 0x0A */ u16 hA;
+    /* 0x0C */ s32 wC;
+    /* 0x10 */ s32 w10;
+} Style;
+
+typedef struct {
+    /* 0x00 */ u16 x;
+    /* 0x02 */ u16 y;
+    /* 0x04 */ u16 w;
+    /* 0x06 */ u16 h;
+    /* 0x08 */ u8 b8[4];
+    /* 0x0C */ u16 hC;
+    /* 0x0E */ u16 hE;
+    /* 0x10 */ s16 h10;
+    /* 0x12 */ s16 h12;
+    /* 0x14 */ s32 w14;
+    /* 0x18 */ s32 w18;
+    /* 0x1C */ u16 h1C[4];
+    /* 0x24 */ s16 h24;
+    /* 0x26 */ u16 h26;
+} Box;
+
+extern char *D_089CBBEC;
+extern char *D_089CC438;
+extern char *D_08A631A8;
+extern s32 D_09B22D70_lobby_task;
+extern char D_09B02C48_lobby_task[];
+
+extern int func_0880E8F0(char *, char *, ...);
+extern void func_0882FA24(Box *, char *, char *, s32, s32);
+extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
+extern void func_08890E38(char *, s8);
+extern void func_08891474(char *, s16, s16, char *, ...);
+extern char *func_09A7B7C0_lobby_task(s32, u16);
+extern void func_0882FB38(char *, Box *, u16, u16, s32, s32);
+extern void func_0882A9DC(char *, u16, u16, s32);
+
+extern u16 D_09B01B68_lobby_task;
+extern u16 D_09B01B70_lobby_task[];
+extern u16 D_09B01BA8_lobby_task[];
+extern char D_09B02C90_lobby_task[];
+extern char D_09B02CA8_lobby_task[];
+
+#pragma optimize_for_size off
+
+void func_09A622B0_lobby_task(char *arg0) {
+    Box box;
+    char buf[0x20];
+    char *p = arg0 + 0x14;
+    u16 *tbl;
+    u8 cur;
+    s16 x;
+    s16 y;
+    u8 idx;
+    s32 i;
+
+    func_0880E8F0(buf, D_09B02CA8_lobby_task,
+                  func_09A7B7C0_lobby_task(D_09B22D70_lobby_task, D_09B01B68_lobby_task));
+    func_0882FA24(&box, D_09B02C90_lobby_task, buf, 0, 0);
+    func_0882F580(D_089CBBEC, &box, buf, *(s8 *)(p + 0x7), 0xFF, 0);
+    func_0882FB38(D_089CBBEC, &box, *(u8 *)(p + 0x8), *(u8 *)(p + 0x9), 0, 0);
+    idx = *(u8 *)(p + 0x8) * 8;
+    if (*(u8 *)(D_089CC438 + 0x4B3) == 0) {
+        tbl = &D_09B01B70_lobby_task[idx];
+    } else {
+        tbl = &D_09B01BA8_lobby_task[idx];
+    }
+    x = box.hC + 0x12;
+    y = box.hE;
+    cur = *(u8 *)(D_089CC438 + 0x4B7) + 1;
+    for (i = 8; i > 0; i--) {
+        if (idx >= 0x1C) {
+            break;
+        }
+        if (idx != 0) {
+            func_0882A9DC(D_089CBBEC, box.hC, y - 1, 0x198);
+        }
+        func_08890E38(D_08A631A8, idx == cur ? 5 : 0);
+        func_08891474(D_08A631A8, x, y, D_09B02C48_lobby_task,
+                      func_09A7B7C0_lobby_task(D_09B22D70_lobby_task, *tbl));
+        idx++;
+        y += box.h10;
+        tbl++;
+    }
+}

@@ -44,7 +44,7 @@ s32 func_088C6AF0(void) {
     return 0;
 }
 
-u16 func_088C6AF8(void) {
+u16 func_088C6AF8(char *arg0) {
     u8 *p;
     s32 v;
 

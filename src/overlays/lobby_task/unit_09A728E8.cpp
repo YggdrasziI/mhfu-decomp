@@ -1,0 +1,72 @@
+/* unit_09A728E8: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A728E8_lobby_task.
+ */
+
+/* Scene state machine step (state at +0x1C, timer at +0x28), ends by setting the next step at +0x2C. */
+
+typedef int s32;
+typedef signed char s8;
+typedef unsigned char u8;
+
+struct C {
+    void func_09A72DA0_lobby_task();
+};
+typedef void (C::*PMF)();
+
+extern "C" {
+extern char *D_089CC438;
+extern char *D_089CBBEC;
+extern s32 D_09A4F0C4;
+extern char *D_09CFB898;
+
+extern char *func_088DCEBC(s32, s32);
+extern u8 func_09C1BF98(char *);
+extern void func_09C1C088(char *, s32);
+extern void func_09C1E758(char *);
+extern void func_09A6C180_lobby_task(char *);
+extern void func_09AB20D8_lobby_task(char *, s32);
+}
+
+#define STATE(p) (*(s32 *)((p) + 0x1C))
+
+extern "C" void func_09A728E8_lobby_task(char *arg0) {
+    switch (STATE(arg0)) {
+    case 0:
+        func_09AB20D8_lobby_task(func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28)), 7);
+        STATE(arg0) += 1;
+        break;
+    case 1:
+        if (func_09C1BF98(D_09CFB898) == 0) {
+            func_09C1E758(D_09CFB898);
+            *(s32 *)(arg0 + 0x28) = 6;
+            STATE(arg0) += 1;
+        }
+        break;
+    case 2:
+        if (--*(s32 *)(arg0 + 0x28) == 0) {
+            func_09C1C088(D_09CFB898, 0x9B);
+            *(u8 *)(D_09CFB898 + 0x1) = 0;
+            STATE(arg0) += 1;
+        }
+        break;
+    case 3:
+        if (*(s8 *)(D_089CBBEC + 0x10F8) == 0) {
+            *(s32 *)(arg0 + 0x28) = 0x1E;
+            STATE(arg0) += 1;
+        }
+        break;
+    case 4:
+        if (--*(s32 *)(arg0 + 0x28) == 0) {
+            STATE(arg0) = 0;
+            {
+                PMF pm = &C::func_09A72DA0_lobby_task;
+
+                if (pm) {
+                    *(PMF *)(arg0 + 0x2C) = pm;
+                }
+            }
+        }
+        break;
+    }
+    func_09A6C180_lobby_task(arg0);
+}

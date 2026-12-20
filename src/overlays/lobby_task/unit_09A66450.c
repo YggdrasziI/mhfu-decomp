@@ -1,0 +1,56 @@
+/* unit_09A66450: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A66450_lobby_task.
+ */
+
+/* Draws the list window according to the step at +0x01. */
+
+typedef signed char s8;
+typedef unsigned char u8;
+typedef int s32;
+
+extern char *D_089CBBEC;
+extern char *D_08A631A8;
+
+extern void func_08890E08(char *, s8);
+extern void func_08825DA8(char *);
+extern void func_09A66590_lobby_task(char *);
+extern void func_09A66B08_lobby_task(char *);
+extern void func_09A67220_lobby_task(char *);
+extern void func_09A67568_lobby_task(char *);
+extern void func_09A678B8_lobby_task(char *);
+
+static inline void set_layer(u8 layer, s8 mode) {
+    char *dl = D_089CBBEC;
+
+    *(u8 *)(dl + 0x534) = layer;
+    func_08890E08(D_08A631A8, mode);
+    func_08825DA8(dl);
+}
+
+void func_09A66450_lobby_task(char *arg0) {
+    switch (*(s8 *)(arg0 + 1)) {
+    case 1:
+    case 2:
+    case 3:
+        set_layer(0xA, 1);
+        func_09A66590_lobby_task(arg0);
+        break;
+    case 4:
+    case 5:
+        set_layer(0xA, 1);
+        func_09A66590_lobby_task(arg0);
+        func_09A66B08_lobby_task(arg0);
+        func_09A67220_lobby_task(arg0);
+        break;
+    case 7:
+    case 8:
+    case 9:
+        set_layer(0xA, 1);
+        func_09A66590_lobby_task(arg0);
+        func_09A67568_lobby_task(arg0);
+        func_09A67220_lobby_task(arg0);
+        set_layer(0xB, 2);
+        func_09A678B8_lobby_task(arg0);
+        break;
+    }
+}

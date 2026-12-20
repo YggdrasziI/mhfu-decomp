@@ -1,0 +1,76 @@
+/* unit_09A6BA38: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A6BA38_lobby_task.
+ */
+
+#pragma optimize_for_size off
+
+typedef signed char s8;
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+typedef unsigned int u32;
+
+typedef struct Box {
+    u16 tx;
+    u16 ty;
+    u16 tw;
+    u8 unk6[6];
+    s16 x;
+    s16 y;
+    s16 h;
+    u8 unk12[6];
+    s32 color;
+    u16 bx;
+    u16 by;
+    u16 bw;
+    u16 bh;
+    s16 cx;
+} Box;
+
+extern char *D_089CBBEC;
+extern char *D_089CC438;
+extern char *D_08A631A8;
+extern char D_09B03180_lobby_task[];
+extern u16 D_09B05500_lobby_task;
+extern u16 D_09B05502_lobby_task[];
+extern u16 D_09B05CF0_lobby_task;
+extern s32 D_09B22D70_lobby_task;
+
+extern char *func_09A7B790_lobby_task(s32, u16);
+extern void func_0882FA24(Box *, char *, char *, s32, s32);
+extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
+extern int func_088915B0(char *, s32, s16, s8, char *, ...);
+
+void func_09A6BA38_lobby_task(char *self, s32 gray) {
+    Box box;
+    char *s;
+    u16 *ids;
+    s16 y;
+    u8 flags;
+    s32 i;
+    u8 col;
+    u8 v;
+
+    s = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05500_lobby_task);
+    func_0882FA24(&box, D_09B03180_lobby_task, s, 0, 0);
+    if ((u8)gray != 0) {
+        box.color = 0x80808080;
+    }
+    func_0882F580(D_089CBBEC, &box, s, *(s8 *)(self + 5), 0xFF, 0);
+    v = *(u8 *)(D_089CC438 + 0x6992C);
+    y = box.y;
+    ids = D_09B05502_lobby_task;
+    flags = 0;
+    if (v != 0) {
+        flags |= 8;
+    }
+    if (v != 2) {
+        flags |= 0x10;
+    }
+    for (i = 0; i < 5; i++, ids++, y += box.h, flags >>= 1) {
+        col = (flags & 1) ? 10 : 0;
+        func_088915B0(D_08A631A8, box.x, y, col, func_09A7B790_lobby_task(D_09B22D70_lobby_task, *ids));
+    }
+    func_088915B0(D_08A631A8, box.x, y, 0, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05CF0_lobby_task));
+}
