@@ -250,9 +250,7 @@ segments:
       - [0x1A098, c, overlays/download_task/unit_09A79298]
       - [0x1A0A0, c, overlays/download_task/unit_09A792A0]
       - [0x1A0D0, c, overlays/download_task/unit_09A792D0]
-      - [0x1A0F0, c, overlays/download_task/unit_09A792F0]
-      - [0x1A1D0, c, overlays/download_task/unit_09A793D0]
-      - [0x1A2B0, c, overlays/download_task/unit_09A794B0]
+      - [0x1A0F0, c, overlays/download_task/bs_mw]  # file name proven: its "bs_mw.c" error string
       - [0x1A390, c, overlays/download_task/unit_09A79590]
       - [0x1A468, c, overlays/download_task/unit_09A79668]
       - [0x1A4D8, c, overlays/download_task/unit_09A796D8]
@@ -693,7 +691,7 @@ segments:
       - [0x36AB8, c, overlays/download_task/unit_09A95CB8]
       - [0x36B38, c, overlays/download_task/unit_09A95D38]
       - [0x36B98, c, overlays/download_task/unit_09A95D98]
-      - [0x36BC0, c, overlays/download_task/unit_09A95DC0]
+      - [0x36BC0, c, overlays/download_task/bs_user]  # file name proven: its "bs_user.c" error string
       - [0x36D80, c, overlays/download_task/unit_09A95F80]
       - [0x36D88, c, overlays/download_task/unit_09A95F88]
       - [0x36E48, c, overlays/download_task/unit_09A96048]

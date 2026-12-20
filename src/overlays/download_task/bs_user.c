@@ -1,5 +1,9 @@
-/* unit_09A95DC0: module download_task (ULES01213)
- * Bounds (hypothesis): one function, func_09A95DC0_download_task.
+/* bs_user.c: module download_task (ULES01213)
+ *
+ * File name proven: the error macro of func_09A95DC0_download_task passes the
+ * string "bs_user.c" (0x09AA7FA0, `Error! file: %s line:%d`, lines 0x26E to
+ * 0x2A1). Bounds of the file (hypothesis): at least this function; no
+ * neighbour uses that string. Function names are not known (func_<address>).
  */
 typedef signed char s8;
 typedef unsigned char u8;
