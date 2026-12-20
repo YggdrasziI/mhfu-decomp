@@ -309,3 +309,4 @@ splat yaml at that commit.
 | 2026-12-20 | `d6e0cfd` | 955436 / 1089072 bytes (87.73 %) | 3212 / 3581 | 2771 | game_task in C but 16 functions; overlays apart 4564988 / 4695852 bytes (97.21 %); whole game 95.18 % |
 | 2026-12-20 | `2c2a496` | 955436 / 1089072 bytes (87.73 %) | 3212 / 3581 | 2771 | merges for six static callees (game_task, em01, em54, em75); overlays apart 4571644 / 4695852 bytes (97.35 %); whole game 95.30 % |
 | 2026-12-20 | `ad41b58` | 955436 / 1089072 bytes (87.73 %) | 3212 / 3581 | 2771 | stage overlays in C but one function; overlays apart 4594880 / 4695852 bytes (97.85 %); whole game 95.70 % |
+| 2026-12-21 | `15ea928` | 955436 / 1089072 bytes (87.73 %) | 3212 / 3581 | 2771 | initialised data of the 266 stages and 29 other overlays as C data units (982 units, raw words); data of the whole game in units 950144 / 2289148 bytes (41.51 %, was 2.79 %); overlays apart 4594880 / 4695852 bytes (97.85 %); whole game 95.70 % |
