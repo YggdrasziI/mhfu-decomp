@@ -44,7 +44,7 @@ extern "C" Ent *func_088DCEBC(s32, s32);
 extern "C" void func_09D64280_stage210(Self *);
 extern "C" u8 func_09D64300_stage210(Self *);
 extern "C" void func_09D645E8_stage210(Self *, f32);
-extern "C" void func_09D64830_stage210(Self *, s32);
+extern "C" void func_09D64830_stage210(Self *, u8);
 extern "C" void func_09D64860_stage210(Self *);
 
 static inline f32 sqrt_vfpu(f32 x) {

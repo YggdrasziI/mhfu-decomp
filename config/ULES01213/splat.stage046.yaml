@@ -69,7 +69,7 @@ segments:
     subsegments:
       - { start: 0x000, type: bin, name: stage046_header, linker_section_order: .text }
       - [0x040, pad, pad_09D63040]
-      - [0x080, asm, text_09D63080]
+      - [0x080, c, overlays/stage046/unit_09D63080]
       - [0xB8, c, overlays/stage046/unit_09D630B8]
       - [0x118, cpp, overlays/stage046/unit_09D63118]
       - [0x380, c, overlays/stage046/unit_09D63380]

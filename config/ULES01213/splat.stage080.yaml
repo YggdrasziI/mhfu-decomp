@@ -68,13 +68,13 @@ segments:
     subsegments:
       - { start: 0x000, type: bin, name: stage080_header, linker_section_order: .text }
       - [0x040, pad, pad_09D63040]
-      - [0x080, asm, text_09D63080]
+      - [0x080, c, overlays/stage080/unit_09D63080]
       - [0xC8, c, overlays/stage080/unit_09D630C8]
-      - [0x128, asm, text_09D63128]
+      - [0x128, c, overlays/stage080/unit_09D63128]
       - [0x190, c, overlays/stage080/unit_09D63190]
       - [0x1A0, c, overlays/stage080/unit_09D631A0]
       - [0x1A8, c, overlays/stage080/unit_09D631A8]
-      - [0x1B8, asm, text_09D631B8]
+      - [0x1B8, c, overlays/stage080/unit_09D631B8]
       - [0x290, c, overlays/stage080/unit_09D63290]
       - [0x418, c, overlays/stage080/unit_09D63418]
       - [0x420, c, overlays/stage080/unit_09D63420]

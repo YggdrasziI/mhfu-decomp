@@ -1,0 +1,49 @@
+/* unit_09D63238: module stage017 (ULES01213)
+ * Bounds (hypothesis): one function, func_09D63238_stage017.
+ */
+#pragma optimize_for_size off
+
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef int s32;
+typedef float f32;
+
+typedef struct {
+    f32 x, y, z, w;
+} __attribute__((aligned(16))) Vec;
+
+extern s32 D_09CFB798;
+extern char *D_089CC438;
+extern char *D_08A631A0;
+extern s32 D_08A62D8C;
+
+extern u8 func_09C19580(s32, u16);
+extern u16 func_088900C4(char *, s32);
+extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, s32);
+extern void func_088CA558(char *);
+
+void func_09D63238_stage017(char *arg0) {
+    Vec pos;
+    s32 kind;
+
+    pos.x = 15206.9f;
+    pos.y = -20.0f;
+    pos.z = 1847.2f;
+    pos.w = 0.0f;
+    if (func_09C19580(D_09CFB798, 0x5F) == 1) {
+        if (*(u16 *)(D_089CC438 + 0x1C) % *(s32 *)(arg0 + 0x460) == 0) {
+            if (!(func_088900C4(D_08A631A0, 1) & 1)) {
+                *(s32 *)(arg0 + 0x460) = 0xD2;
+            } else {
+                *(s32 *)(arg0 + 0x460) = 0x168;
+            }
+            if (func_088900C4(D_08A631A0, 1) & 1) {
+                kind = 0x6B;
+            } else {
+                kind = 0x6A;
+            }
+            func_08883B54(D_08A62D8C, 6, kind, 0, 0xC0, 0x14, &pos, 2, 0, 0, 0);
+        }
+    }
+    func_088CA558(arg0);
+}

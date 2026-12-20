@@ -70,7 +70,7 @@ segments:
       - [0x040, pad, pad_09D63040]
       - [0x080, c, overlays/stage176/unit_09D63080]
       - [0xB8, c, overlays/stage176/unit_09D630B8]
-      - [0x118, asm, text_09D63118]
+      - [0x118, c, overlays/stage176/unit_09D63118]
       - [0x1C0, c, overlays/stage176/unit_09D631C0]
       - [0x1D0, c, overlays/stage176/unit_09D631D0]
       - [0x1D8, c, overlays/stage176/unit_09D631D8]
