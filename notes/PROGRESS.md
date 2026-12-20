@@ -298,3 +298,4 @@ splat yaml at that commit.
 | 2026-12-20 | `3f8c591` | 955436 / 1089072 bytes (87.73 %) | 3212 / 3581 | 2771 | lobby_task in C up to 0x09AAB7B8 but two functions, download_task and game_task up to 0x09A6CD88 and 0x09B85000 with gaps; overlays apart 3822708 / 4695852 bytes (81.41 %); whole game 82.60 % |
 | 2026-12-20 | `b44a4c8` | 955436 / 1089072 bytes (87.73 %) | 3212 / 3581 | 2771 | download_task in C up to 0x09A6CD88 but one function, zlib 1.1.4 and the list unit included; overlays apart 3845308 / 4695852 bytes (81.89 %); whole game 82.77 % |
 | 2026-12-20 | `5531f6b` | 955436 / 1089072 bytes (87.73 %) | 3212 / 3581 | 2771 | download_task in C up to 0x09A84A08 but four functions; overlays apart 3939712 / 4695852 bytes (83.90 %); whole game 84.40 % |
+| 2026-12-20 | `5c16010` | 955436 / 1089072 bytes (87.73 %) | 3212 / 3581 | 2771 | download_task in C up to 0x09A84A08 but one function; overlays apart 3941284 / 4695852 bytes (83.93 %); whole game 84.43 % |
