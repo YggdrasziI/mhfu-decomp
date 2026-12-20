@@ -203,7 +203,7 @@ segments:
       - [0xB458, c, overlays/em59/unit_09D255D8]
       - [0xB580, c, overlays/em59/unit_09D25700]
       - [0xC280, c, overlays/em59/unit_09D26400]
-      - [0xC318, asm, text_09D26498]
+      - [0xC318, c, overlays/em59/unit_09D26498]
       - [0xC3A8, c, overlays/em59/unit_09D26528]
       - [0xC608, c, overlays/em59/unit_09D26788]
       - [0xC720, c, overlays/em59/unit_09D268A0]
