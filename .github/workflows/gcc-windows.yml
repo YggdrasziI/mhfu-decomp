@@ -1,0 +1,78 @@
+name: Windows psp-gcc build
+
+# Manual run: build a Windows-hosted C compiler and assembler for the PSP from a
+# GNU GCC / binutils release with the public Allegrex patches of the ps2dev
+# psptoolchain svn mirror (badboy/ps2dev-psptoolchain), cross-compiled with
+# MinGW-w64 in an Ubuntu 14.04 container. Only cc1, the driver and gas are built.
+# The result is an artifact to unpack under tools/compilers/.
+
+on:
+  workflow_dispatch:
+    inputs:
+      gcc:
+        description: GCC release
+        default: 4.1.0
+      binutils:
+        description: binutils release
+        default: 2.16.1
+      ref:
+        description: ps2dev psptoolchain commit holding both patches
+        default: 7be303fec4
+      gcc_patch:
+        description: path of the GCC patch at that commit
+        default: patches/gcc-4.1.0-PSP.patch
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build
+        run: |
+          mkdir -p out
+          cat > build.sh <<'EOS'
+          set -e
+          apt-get update -qq
+          apt-get install -y -qq --no-install-recommends build-essential wget ca-certificates patch \
+            flex bison texinfo gcc-mingw-w64-i686 binutils-mingw-w64-i686 >/dev/null
+          gv=$1; bv=$2; ref=$3; gp=$4
+          repo=https://raw.githubusercontent.com/badboy/ps2dev-psptoolchain/$ref
+          host=i686-w64-mingw32
+          HF="-O2 -g0 -std=gnu89 -fcommon -w"
+          cd /tmp
+          wget -q "https://ftp.gnu.org/gnu/binutils/binutils-$bv.tar.bz2"
+          wget -q -O bu.patch "$repo/patches/binutils-$bv-PSP.patch"
+          wget -q "https://ftp.gnu.org/gnu/gcc/gcc-$gv/gcc-$gv.tar.bz2"
+          wget -q -O gcc.patch "$repo/$gp"
+          tar -xjf "binutils-$bv.tar.bz2"; (cd "binutils-$bv" && patch -p1 -s < ../bu.patch)
+          tar -xjf "gcc-$gv.tar.bz2"; (cd "gcc-$gv" && patch -p1 -s -F3 < ../gcc.patch || true)
+
+          mkdir bu && cd bu
+          CC=$host-gcc CFLAGS="$HF" MAKEINFO=true ../binutils-$bv/configure --build=x86_64-linux-gnu \
+            --host=$host --target=psp --prefix=/opt/psp --disable-werror --disable-nls >/dev/null
+          make -j4 all-gas MAKEINFO=true >/dev/null 2>gas.err || { tail -n 60 gas.err; exit 1; }
+          cp gas/as-new.exe /out/as.exe
+          cd /tmp
+
+          mkdir gb && cd gb
+          CC=$host-gcc CFLAGS="$HF" CC_FOR_BUILD=gcc MAKEINFO=true ../gcc-$gv/configure \
+            --build=x86_64-linux-gnu --host=$host --target=psp --prefix=/opt/psp \
+            --enable-languages=c --with-newlib --without-headers --disable-shared \
+            --disable-libssp --disable-nls --disable-threads >/dev/null
+          make -j4 all-build-libiberty all-libiberty all-libcpp all-libdecnumber MAKEINFO=true \
+            >/dev/null 2>libs.err || true
+          make -j4 -C gcc cc1.exe xgcc.exe MAKEINFO=true >/dev/null 2>gcc.err \
+            || make -j4 -C gcc cc1 xgcc MAKEINFO=true >/dev/null 2>>gcc.err \
+            || { tail -n 80 gcc.err; tail -n 20 libs.err; exit 1; }
+          cp gcc/cc1.exe /out/cc1.exe
+          cp gcc/xgcc.exe /out/psp-gcc.exe
+          for f in /out/*.exe; do $host-objdump -p "$f" | grep "DLL Name" | sort -u | sed "s|^|$(basename $f): |"; done
+          EOS
+          docker run --rm -v "$PWD/out:/out" -v "$PWD/build.sh:/build.sh" ubuntu:14.04 \
+            bash /build.sh "${{ inputs.gcc }}" "${{ inputs.binutils }}" "${{ inputs.ref }}" "${{ inputs.gcc_patch }}"
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: psp-gcc-${{ inputs.gcc }}-${{ inputs.ref }}-windows
+          path: out
+          retention-days: 30
