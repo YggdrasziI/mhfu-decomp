@@ -24,8 +24,8 @@ f32 D_09B07BA4_lobby_task[1] = {
     1e+01f,
 };
 
-u32 D_09B07BA8_lobby_task[2] = {
-    0x4500C000, 0x00000000,
+f32 D_09B07BA8_lobby_task[2] = {
+    2.06e+03f, 0.0f,
 };
 
 f64 D_09B07BB0_lobby_task[1] = {

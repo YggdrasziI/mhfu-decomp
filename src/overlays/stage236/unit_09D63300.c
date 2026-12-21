@@ -1,6 +1,6 @@
 /* unit_09D63300: module stage236 (ULES01213), data 0x09D63300-0x09D63680
  * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label, raw words until their types are known.
+ * one global per label; element types from the code's accesses, raw words elsewhere.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
@@ -48,9 +48,9 @@ u32 D_09D63340_stage236[4] = {
     0x0D0C0417, 0x031C0E08, 0x0B050618, 0x000000FF,
 };
 
-u32 D_09D63350_stage236[6] = {
-    (u32)&D_09D63300_stage236, (u32)&D_09D63310_stage236, (u32)&D_09D63320_stage236, (u32)&D_09D63330_stage236,
-    (u32)&D_09D63338_stage236, (u32)&D_09D63340_stage236,
+void *D_09D63350_stage236[6] = {
+    D_09D63300_stage236, D_09D63310_stage236, D_09D63320_stage236, D_09D63330_stage236,
+    D_09D63338_stage236, D_09D63340_stage236,
 };
 
 u32 D_09D63368_stage236[2] = {

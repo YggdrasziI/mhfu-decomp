@@ -5,6 +5,7 @@
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef signed int s32;
 
 extern char D_09A9D800_download_task[8];
 extern char D_09A9D808_download_task[8];
@@ -48,8 +49,8 @@ u8 D_09A9D7F0_download_task[8] = {
     0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 
-u32 D_09A9D7F8_download_task[2] = {
-    0xFFFFFFFF, 0x00000000,
+s32 D_09A9D7F8_download_task[2] = {
+    -1, 0,
 };
 
 char D_09A9D800_download_task[8] = "ja";

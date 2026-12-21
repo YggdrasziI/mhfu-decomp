@@ -5,11 +5,13 @@
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef signed char s8;
+typedef signed int s32;
 
-u32 D_09CD3208_game_sub[4] __attribute__((aligned(8))) = {
-    0x00000008, 0x00000006, 0x00000004, 0x00000001,
+s32 D_09CD3208_game_sub[4] __attribute__((aligned(8))) = {
+    8, 6, 4, 1,
 };
 
-u8 D_09CD3218_game_sub[8] = {
-    0x20, 0x20, 0x10, 0x00, 0x00, 0x00, 0x00, 0x00,
+s8 D_09CD3218_game_sub[8] = {
+    32, 32, 16, 0, 0, 0, 0, 0,
 };

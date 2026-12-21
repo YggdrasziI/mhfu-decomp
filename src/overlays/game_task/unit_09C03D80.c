@@ -87,8 +87,8 @@ u32 D_09C03E80_game_task[30] = {
     0x00000000, 0x00000000,
 };
 
-u32 D_09C03EF8_game_task[4] = {
-    (u32)&D_09C03D90_game_task, (u32)&D_09C03DE0_game_task, (u32)&D_09C03E30_game_task, (u32)&D_09C03E80_game_task,
+void *D_09C03EF8_game_task[4] = {
+    D_09C03D90_game_task, D_09C03DE0_game_task, D_09C03E30_game_task, D_09C03E80_game_task,
 };
 
 u32 D_09C03F08_game_task[84] = {

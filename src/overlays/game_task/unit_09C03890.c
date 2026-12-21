@@ -5,6 +5,7 @@
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef signed short s16;
 typedef unsigned short u16;
 typedef float f32;
 
@@ -129,7 +130,7 @@ f32 D_09C03C50_game_task[2] = {
     0.0f, 0.0f,
 };
 
-u16 D_09C03C58_game_task[12] = {
-    0x0037, 0x0037, 0x0037, 0x0037, 0x0037, 0x0039, 0x0037, 0x0039,
-    0x0037, 0x0039, 0x0000, 0x0000,
+s16 D_09C03C58_game_task[12] = {
+    55, 55, 55, 55, 55, 57, 55, 57,
+    55, 57, 0, 0,
 };

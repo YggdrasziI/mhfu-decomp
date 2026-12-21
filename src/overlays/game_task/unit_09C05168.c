@@ -5,6 +5,7 @@
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef signed char s8;
 typedef unsigned short u16;
 typedef float f32;
 
@@ -157,8 +158,8 @@ u32 D_09C05278_game_task[4] = {
     0x00020004, 0x00040003, 0x00000005, 0x00000000,
 };
 
-u32 D_09C05288_game_task[2] = {
-    (u32)&D_09C05270_game_task, (u32)&D_09C05278_game_task,
+void *D_09C05288_game_task[2] = {
+    D_09C05270_game_task, D_09C05278_game_task,
 };
 
 f32 D_09C05290_game_task[24] = {
@@ -178,8 +179,8 @@ u32 D_09C05300_game_task[4] = {
     0x00010005, 0x00030002, 0x00050004, 0x00000000,
 };
 
-u32 D_09C05310_game_task[2] = {
-    (u32)&D_09C052F0_game_task, (u32)&D_09C05300_game_task,
+void *D_09C05310_game_task[2] = {
+    D_09C052F0_game_task, D_09C05300_game_task,
 };
 
 u32 D_09C05318_game_task[20] = {
@@ -532,8 +533,8 @@ u16 D_09C05F78_game_task[10] = {
     0x0100, 0x02FF,
 };
 
-u8 D_09C05F8C_game_task[4] = {
-    0xFE, 0x00, 0x00, 0x00,
+s8 D_09C05F8C_game_task[4] = {
+    -2, 0, 0, 0,
 };
 
 u32 D_09C05F90_game_task[2] = {

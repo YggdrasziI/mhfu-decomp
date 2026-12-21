@@ -5,6 +5,7 @@
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef signed int s32;
 typedef float f32;
 
 extern u32 D_09D61D70_em75[20];
@@ -37,8 +38,8 @@ u32 D_09D61DC0_em75[10] = {
     0x00000000, 0x00000000,
 };
 
-u32 D_09D61DE8_em75[2] = {
-    (u32)&D_09D61D70_em75, (u32)&D_09D61DC0_em75,
+void *D_09D61DE8_em75[2] = {
+    D_09D61D70_em75, D_09D61DC0_em75,
 };
 
 u32 D_09D61DF0_em75[12] = {
@@ -309,13 +310,13 @@ u8 D_09D62528_em75[8] = {
     0x44, 0x44, 0x1C, 0x44, 0x44, 0x44, 0x00, 0x00,
 };
 
-u32 D_09D62530_em75[1] = {
-    0x0000000A,
+s32 D_09D62530_em75[1] = {
+    10,
 };
 
-u32 D_09D62534_em75[7] = {
-    0x00000005, 0x0000001C, 0x00000005, 0x00000021,
-    0x00000001, 0x000001F4, 0x00000001,
+s32 D_09D62534_em75[7] = {
+    5, 28, 5, 33,
+    1, 500, 1,
 };
 
 u32 D_09D62550_em75[12] = {

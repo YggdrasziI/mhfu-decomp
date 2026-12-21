@@ -5,6 +5,8 @@
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef signed char s8;
+typedef signed short s16;
 typedef unsigned short u16;
 typedef float f32;
 
@@ -73,9 +75,9 @@ u32 D_09D34D10_em54[20] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
 };
 
-u32 D_09D34D60_em54[6] = {
-    (u32)&D_09D34B80_em54, (u32)&D_09D34BD0_em54, (u32)&D_09D34C20_em54, (u32)&D_09D34C70_em54,
-    (u32)&D_09D34CC0_em54, (u32)&D_09D34D10_em54,
+void *D_09D34D60_em54[6] = {
+    D_09D34B80_em54, D_09D34BD0_em54, D_09D34C20_em54, D_09D34C70_em54,
+    D_09D34CC0_em54, D_09D34D10_em54,
 };
 
 u32 D_09D34D78_em54[66] = {
@@ -102,8 +104,8 @@ u32 D_09D34E80_em54[2] = {
     (u32)&D_09D34D78_em54, 0x00000000,
 };
 
-u8 D_09D34E88_em54[8] = {
-    0x01, 0x07, 0x01, 0x09, 0x00, 0x00, 0x00, 0x00,
+s8 D_09D34E88_em54[8] = {
+    1, 7, 1, 9, 0, 0, 0, 0,
 };
 
 u32 D_09D34E90_em54[14] = {
@@ -141,9 +143,9 @@ u32 D_09D34F60_em54[10] = {
     0xBF800000, 0x00000000,
 };
 
-u32 D_09D34F88_em54[6] = {
-    (u32)&D_09D34E90_em54, (u32)&D_09D34EC8_em54, (u32)&D_09D34EE8_em54, (u32)&D_09D34F08_em54,
-    (u32)&D_09D34F28_em54, (u32)&D_09D34F60_em54,
+void *D_09D34F88_em54[6] = {
+    D_09D34E90_em54, D_09D34EC8_em54, D_09D34EE8_em54, D_09D34F08_em54,
+    D_09D34F28_em54, D_09D34F60_em54,
 };
 
 u32 D_09D34FA0_em54[6] = {
@@ -197,12 +199,12 @@ u32 D_09D35090_em54[4] = {
     0x00000000, 0x00000000, 0xC4160000, 0x00000000,
 };
 
-u16 D_09D350A0_em54[4] = {
-    0x0006, 0x0000, 0x0006, 0x0000,
+s16 D_09D350A0_em54[4] = {
+    6, 0, 6, 0,
 };
 
-u16 D_09D350A8_em54[4] = {
-    0x0032, 0x0032, 0x0032, 0x0004,
+s16 D_09D350A8_em54[4] = {
+    50, 50, 50, 4,
 };
 
 f32 D_09D350B0_em54[6] = {

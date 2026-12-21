@@ -99,9 +99,9 @@ u32 D_09D63BC8_stage046[2] = {
     0x00FF0064, 0x00000000,
 };
 
-u32 D_09D63BD0_stage046[6] = {
-    (u32)&D_09D63B80_stage046, (u32)&D_09D63B90_stage046, (u32)&D_09D63BA8_stage046, (u32)&D_09D63BB8_stage046,
-    (u32)&D_09D63BC0_stage046, (u32)&D_09D63BC8_stage046,
+void *D_09D63BD0_stage046[6] = {
+    D_09D63B80_stage046, D_09D63B90_stage046, D_09D63BA8_stage046, D_09D63BB8_stage046,
+    D_09D63BC0_stage046, D_09D63BC8_stage046,
 };
 
 u32 D_09D63BE8_stage046[2] = {

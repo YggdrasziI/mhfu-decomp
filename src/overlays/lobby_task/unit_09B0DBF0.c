@@ -5,6 +5,7 @@
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef signed short s16;
 typedef unsigned short u16;
 
 u16 D_09B0DBF0_lobby_task[16] __attribute__((aligned(8))) = {
@@ -25,14 +26,14 @@ u8 D_09B0DC10_lobby_task[120] = {
     0x05, 0x10, 0x28, 0x00, 0x60, 0xFF, 0x41, 0x00, 0xC7, 0xFF, 0x00, 0x11,
 };
 
-u16 D_09B0DC88_lobby_task[1] = {
-    0x0046,
+s16 D_09B0DC88_lobby_task[1] = {
+    70,
 };
 
-u16 D_09B0DC8A_lobby_task[39] __attribute__((aligned(2))) = {
-    0x000B, 0x0050, 0x0001, 0x005A, 0x0012, 0x0064, 0x0006, 0x006E,
-    0x0014, 0x0078, 0x0004, 0x0082, 0x000C, 0x008C, 0x0010, 0x0096,
-    0x0005, 0x00A0, 0x0007, 0xFFBA, 0x000F, 0xFFB0, 0x0008, 0xFFA6,
-    0x000C, 0xFF9C, 0x0009, 0xFF92, 0x000A, 0xFF88, 0x0011, 0xFF7E,
-    0x0002, 0xFF74, 0x0013, 0xFF6A, 0x000D, 0xFF60, 0x0003,
+s16 D_09B0DC8A_lobby_task[39] __attribute__((aligned(2))) = {
+    11, 80, 1, 90, 18, 100, 6, 110,
+    20, 120, 4, 130, 12, 140, 16, 150,
+    5, 160, 7, -70, 15, -80, 8, -90,
+    12, -100, 9, -110, 10, -120, 17, -130,
+    2, -140, 19, -150, 13, -160, 3,
 };

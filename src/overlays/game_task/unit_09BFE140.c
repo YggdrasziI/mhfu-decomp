@@ -5,6 +5,8 @@
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef signed short s16;
+typedef signed int s32;
 typedef unsigned short u16;
 typedef float f32;
 
@@ -260,16 +262,16 @@ u8 D_09BFE6E0_game_task[1192] = {
     0x00, 0x00, 0x00, 0x00,
 };
 
-u32 D_09BFEB88_game_task[34] = {
-    0x00001019, 0x00001019, 0x00001019, 0x00000008,
-    0x00000008, 0x00000008, 0x00000008, 0x00000008,
-    0x00000008, 0x00000008, 0x00000008, 0x00000008,
-    0x00000008, 0x00000008, 0x00000008, 0x00001018,
-    0x00000008, 0x00000008, 0x00000008, 0x00000008,
-    0x00000000, 0x00000000, 0x00001009, 0x00001009,
-    0x00001009, 0x00001009, 0x00001009, 0x00001009,
-    0x00001018, 0x00001019, 0x00000000, 0x00000000,
-    0x00000000, 0x00001000,
+s32 D_09BFEB88_game_task[34] = {
+    4121, 4121, 4121, 8,
+    8, 8, 8, 8,
+    8, 8, 8, 8,
+    8, 8, 8, 4120,
+    8, 8, 8, 8,
+    0, 0, 4105, 4105,
+    4105, 4105, 4105, 4105,
+    4120, 4121, 0, 0,
+    0, 4096,
 };
 
 u32 D_09BFEC10_game_task[4] = {
@@ -377,12 +379,12 @@ u8 D_09BFED5A_game_task[14] __attribute__((aligned(1))) = {
     0x00, 0x00,
 };
 
-u16 D_09BFED68_game_task[8] = {
-    0x000B, 0x000D, 0x000B, 0x000F, 0x0009, 0x0009, 0x0000, 0x0000,
+s16 D_09BFED68_game_task[8] = {
+    11, 13, 11, 15, 9, 9, 0, 0,
 };
 
-u16 D_09BFED78_game_task[8] = {
-    0x000C, 0x000E, 0x000C, 0x0010, 0x000A, 0x000A, 0x0000, 0x0000,
+s16 D_09BFED78_game_task[8] = {
+    12, 14, 12, 16, 10, 10, 0, 0,
 };
 
 f32 D_09BFED88_game_task[6] = {
@@ -390,8 +392,8 @@ f32 D_09BFED88_game_task[6] = {
     0.5f, 0.0f,
 };
 
-u16 D_09BFEDA0_game_task[8] = {
-    0x0002, 0x0003, 0x0002, 0x0004, 0x0005, 0x0005, 0x0000, 0x0000,
+s16 D_09BFEDA0_game_task[8] = {
+    2, 3, 2, 4, 5, 5, 0, 0,
 };
 
 f32 D_09BFEDB0_game_task[6] = {

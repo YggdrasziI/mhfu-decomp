@@ -5,6 +5,7 @@
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef signed short s16;
 typedef unsigned short u16;
 typedef float f32;
 
@@ -65,15 +66,15 @@ extern u32 D_09D294D8_em02[8];
 extern u32 D_09D294F8_em02[2];
 extern u32 D_09D29500_em02[2];
 extern u32 D_09D29508_em02[26];
-extern u32 D_09D29570_em02[4];
+extern void *D_09D29570_em02[4];
 extern u32 D_09D29580_em02[16];
-extern u32 D_09D295C0_em02[4];
+extern void *D_09D295C0_em02[4];
 extern u32 D_09D295D0_em02[2];
 extern u32 D_09D295D8_em02[2];
-extern u32 D_09D295E0_em02[2];
+extern void *D_09D295E0_em02[2];
 extern u32 D_09D295E8_em02[4];
 extern u32 D_09D295F8_em02[2];
-extern u32 D_09D29600_em02[2];
+extern void *D_09D29600_em02[2];
 extern u32 D_09D29608_em02[2];
 extern u32 D_09D29610_em02[2];
 extern u32 D_09D29618_em02[2];
@@ -183,15 +184,15 @@ extern u32 D_09D2B898_em02[8];
 extern u32 D_09D2B8B8_em02[2];
 extern u32 D_09D2B8C0_em02[2];
 extern u32 D_09D2B8C8_em02[8];
-extern u32 D_09D2B8E8_em02[4];
+extern void *D_09D2B8E8_em02[4];
 extern u32 D_09D2B8F8_em02[16];
-extern u32 D_09D2B938_em02[4];
+extern void *D_09D2B938_em02[4];
 extern u32 D_09D2B948_em02[2];
 extern u32 D_09D2B950_em02[2];
-extern u32 D_09D2B958_em02[2];
+extern void *D_09D2B958_em02[2];
 extern u32 D_09D2B960_em02[4];
 extern u32 D_09D2B970_em02[2];
-extern u32 D_09D2B978_em02[2];
+extern void *D_09D2B978_em02[2];
 extern u32 D_09D2B980_em02[2];
 extern u32 D_09D2B988_em02[2];
 extern u32 D_09D2B990_em02[2];
@@ -291,15 +292,15 @@ extern u32 D_09D30340_em02[8];
 extern u32 D_09D30360_em02[2];
 extern u32 D_09D30368_em02[2];
 extern u32 D_09D30370_em02[8];
-extern u32 D_09D30390_em02[4];
+extern void *D_09D30390_em02[4];
 extern u32 D_09D303A0_em02[16];
-extern u32 D_09D303E0_em02[4];
+extern void *D_09D303E0_em02[4];
 extern u32 D_09D303F0_em02[2];
 extern u32 D_09D303F8_em02[2];
-extern u32 D_09D30400_em02[2];
+extern void *D_09D30400_em02[2];
 extern u32 D_09D30408_em02[4];
 extern u32 D_09D30418_em02[2];
-extern u32 D_09D30420_em02[2];
+extern void *D_09D30420_em02[2];
 extern u32 D_09D30428_em02[2];
 extern u32 D_09D30430_em02[2];
 extern u32 D_09D30438_em02[2];
@@ -643,8 +644,8 @@ u32 D_09D29508_em02[26] = {
     0xFF000102, 0x000000F6,
 };
 
-u32 D_09D29570_em02[4] = {
-    (u32)&D_09D28D08_em02, (u32)&D_09D28D48_em02, (u32)&D_09D28D58_em02, (u32)&D_09D28D80_em02,
+void *D_09D29570_em02[4] = {
+    D_09D28D08_em02, D_09D28D48_em02, D_09D28D58_em02, D_09D28D80_em02,
 };
 
 u32 D_09D29580_em02[16] = {
@@ -654,8 +655,8 @@ u32 D_09D29580_em02[16] = {
     (u32)&D_09D292F0_em02, (u32)&D_09D292F8_em02, (u32)&D_09D29300_em02, 0x00000000,
 };
 
-u32 D_09D295C0_em02[4] = {
-    (u32)&D_09D29420_em02, (u32)&D_09D29430_em02, (u32)&D_09D29438_em02, (u32)&D_09D29440_em02,
+void *D_09D295C0_em02[4] = {
+    D_09D29420_em02, D_09D29430_em02, D_09D29438_em02, D_09D29440_em02,
 };
 
 u32 D_09D295D0_em02[2] = {
@@ -666,8 +667,8 @@ u32 D_09D295D8_em02[2] = {
     (u32)&D_09D29468_em02, 0x00000000,
 };
 
-u32 D_09D295E0_em02[2] = {
-    (u32)&D_09D29480_em02, (u32)&D_09D29488_em02,
+void *D_09D295E0_em02[2] = {
+    D_09D29480_em02, D_09D29488_em02,
 };
 
 u32 D_09D295E8_em02[4] = {
@@ -678,8 +679,8 @@ u32 D_09D295F8_em02[2] = {
     (u32)&D_09D294B0_em02, 0x00000000,
 };
 
-u32 D_09D29600_em02[2] = {
-    (u32)&D_09D294B8_em02, (u32)&D_09D294D8_em02,
+void *D_09D29600_em02[2] = {
+    D_09D294B8_em02, D_09D294D8_em02,
 };
 
 u32 D_09D29608_em02[2] = {
@@ -982,12 +983,12 @@ u32 D_09D29F64_em02[5] = {
     (u32)&D_09D29EF0_em02,
 };
 
-u32 D_09D29F78_em02[1] = {
-    (u32)&D_09D29EF8_em02,
+void *D_09D29F78_em02[1] = {
+    D_09D29EF8_em02,
 };
 
-u32 D_09D29F7C_em02[4] = {
-    (u32)&D_09D29F08_em02, (u32)&D_09D29F20_em02, (u32)&D_09D29F38_em02, (u32)&D_09D29F40_em02,
+void *D_09D29F7C_em02[4] = {
+    D_09D29F08_em02, D_09D29F20_em02, D_09D29F38_em02, D_09D29F40_em02,
 };
 
 u32 D_09D29F8C_em02[5] = {
@@ -1002,12 +1003,12 @@ u32 D_09D29FA0_em02[14] = {
     0x00000004, 0x00000003,
 };
 
-u16 D_09D29FD8_em02[36] = {
-    0x0001, 0x0001, 0x0007, 0x0007, 0x0004, 0x0007, 0x0000, 0x0003,
-    0x0005, 0x0005, 0x0004, 0x0004, 0x0003, 0x0001, 0x0007, 0x0006,
-    0x0002, 0x0004, 0x0000, 0x0007, 0x0005, 0x0004, 0x0005, 0x0003,
-    0x0007, 0x0008, 0x0009, 0x000A, 0x000B, 0x000C, 0x000D, 0x000E,
-    0x000F, 0x0000, 0x0000, 0x0000,
+s16 D_09D29FD8_em02[36] = {
+    1, 1, 7, 7, 4, 7, 0, 3,
+    5, 5, 4, 4, 3, 1, 7, 6,
+    2, 4, 0, 7, 5, 4, 5, 3,
+    7, 8, 9, 10, 11, 12, 13, 14,
+    15, 0, 0, 0,
 };
 
 u8 D_09D2A020_em02[8] = {
@@ -1635,8 +1636,8 @@ u32 D_09D2B8C8_em02[8] = {
     0x00100205, 0x00010205, 0x0000F6FF, 0x00000000,
 };
 
-u32 D_09D2B8E8_em02[4] = {
-    (u32)&D_09D2AD90_em02, (u32)&D_09D2ADD0_em02, (u32)&D_09D2ADE0_em02, (u32)&D_09D2AE00_em02,
+void *D_09D2B8E8_em02[4] = {
+    D_09D2AD90_em02, D_09D2ADD0_em02, D_09D2ADE0_em02, D_09D2AE00_em02,
 };
 
 u32 D_09D2B8F8_em02[16] = {
@@ -1646,8 +1647,8 @@ u32 D_09D2B8F8_em02[16] = {
     (u32)&D_09D2B5B8_em02, (u32)&D_09D2B5C0_em02, (u32)&D_09D2B5C8_em02, 0x00000000,
 };
 
-u32 D_09D2B938_em02[4] = {
-    (u32)&D_09D2B7F8_em02, (u32)&D_09D2B808_em02, (u32)&D_09D2B810_em02, (u32)&D_09D2B818_em02,
+void *D_09D2B938_em02[4] = {
+    D_09D2B7F8_em02, D_09D2B808_em02, D_09D2B810_em02, D_09D2B818_em02,
 };
 
 u32 D_09D2B948_em02[2] = {
@@ -1658,8 +1659,8 @@ u32 D_09D2B950_em02[2] = {
     (u32)&D_09D2B828_em02, 0x00000000,
 };
 
-u32 D_09D2B958_em02[2] = {
-    (u32)&D_09D2B840_em02, (u32)&D_09D2B848_em02,
+void *D_09D2B958_em02[2] = {
+    D_09D2B840_em02, D_09D2B848_em02,
 };
 
 u32 D_09D2B960_em02[4] = {
@@ -1670,8 +1671,8 @@ u32 D_09D2B970_em02[2] = {
     (u32)&D_09D2B870_em02, 0x00000000,
 };
 
-u32 D_09D2B978_em02[2] = {
-    (u32)&D_09D2B878_em02, (u32)&D_09D2B898_em02,
+void *D_09D2B978_em02[2] = {
+    D_09D2B878_em02, D_09D2B898_em02,
 };
 
 u32 D_09D2B980_em02[2] = {
@@ -1916,12 +1917,12 @@ u32 D_09D2C328_em02[20] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
 };
 
-u32 D_09D2C378_em02[20] = {
-    (u32)&D_09D2BA90_em02, (u32)&D_09D2BAE0_em02, (u32)&D_09D2BB30_em02, (u32)&D_09D2BBF8_em02,
-    (u32)&D_09D2BC48_em02, (u32)&D_09D2BC98_em02, (u32)&D_09D2BCE8_em02, (u32)&D_09D2BD38_em02,
-    (u32)&D_09D2BD88_em02, (u32)&D_09D2BDD8_em02, (u32)&D_09D2BEC8_em02, (u32)&D_09D2BF18_em02,
-    (u32)&D_09D2BF90_em02, (u32)&D_09D2BFE0_em02, (u32)&D_09D2C120_em02, (u32)&D_09D2C198_em02,
-    (u32)&D_09D2C210_em02, (u32)&D_09D2C260_em02, (u32)&D_09D2C2B0_em02, (u32)&D_09D2C328_em02,
+void *D_09D2C378_em02[20] = {
+    D_09D2BA90_em02, D_09D2BAE0_em02, D_09D2BB30_em02, D_09D2BBF8_em02,
+    D_09D2BC48_em02, D_09D2BC98_em02, D_09D2BCE8_em02, D_09D2BD38_em02,
+    D_09D2BD88_em02, D_09D2BDD8_em02, D_09D2BEC8_em02, D_09D2BF18_em02,
+    D_09D2BF90_em02, D_09D2BFE0_em02, D_09D2C120_em02, D_09D2C198_em02,
+    D_09D2C210_em02, D_09D2C260_em02, D_09D2C2B0_em02, D_09D2C328_em02,
 };
 
 u32 D_09D2C3C8_em02[216] = {
@@ -3220,8 +3221,8 @@ u32 D_09D30370_em02[8] = {
     0x00100205, 0x00010205, 0x0000F6FF, 0x00000000,
 };
 
-u32 D_09D30390_em02[4] = {
-    (u32)&D_09D2F6B0_em02, (u32)&D_09D2F6F0_em02, (u32)&D_09D2F700_em02, (u32)&D_09D2F720_em02,
+void *D_09D30390_em02[4] = {
+    D_09D2F6B0_em02, D_09D2F6F0_em02, D_09D2F700_em02, D_09D2F720_em02,
 };
 
 u32 D_09D303A0_em02[16] = {
@@ -3231,8 +3232,8 @@ u32 D_09D303A0_em02[16] = {
     (u32)&D_09D2FF58_em02, (u32)&D_09D2FF60_em02, (u32)&D_09D2FF68_em02, 0x00000000,
 };
 
-u32 D_09D303E0_em02[4] = {
-    (u32)&D_09D30288_em02, (u32)&D_09D30298_em02, (u32)&D_09D302A0_em02, (u32)&D_09D302A8_em02,
+void *D_09D303E0_em02[4] = {
+    D_09D30288_em02, D_09D30298_em02, D_09D302A0_em02, D_09D302A8_em02,
 };
 
 u32 D_09D303F0_em02[2] = {
@@ -3243,8 +3244,8 @@ u32 D_09D303F8_em02[2] = {
     (u32)&D_09D302D0_em02, 0x00000000,
 };
 
-u32 D_09D30400_em02[2] = {
-    (u32)&D_09D302E8_em02, (u32)&D_09D302F0_em02,
+void *D_09D30400_em02[2] = {
+    D_09D302E8_em02, D_09D302F0_em02,
 };
 
 u32 D_09D30408_em02[4] = {
@@ -3255,8 +3256,8 @@ u32 D_09D30418_em02[2] = {
     (u32)&D_09D30318_em02, 0x00000000,
 };
 
-u32 D_09D30420_em02[2] = {
-    (u32)&D_09D30320_em02, (u32)&D_09D30340_em02,
+void *D_09D30420_em02[2] = {
+    D_09D30320_em02, D_09D30340_em02,
 };
 
 u32 D_09D30428_em02[2] = {

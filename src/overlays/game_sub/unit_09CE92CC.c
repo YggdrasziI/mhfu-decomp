@@ -5,6 +5,7 @@
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef signed short s16;
 typedef unsigned short u16;
 
 extern u32 D_09CE92D0_game_sub[18];
@@ -106,15 +107,15 @@ u32 D_09CE9560_game_sub[8] = {
     0x41D00000, 0x00000000, 0xBF800000, 0x00000000,
 };
 
-u32 D_09CE9580_game_sub[12] = {
-    (u32)&D_09CE92D0_game_sub, (u32)&D_09CE9318_game_sub, (u32)&D_09CE9338_game_sub, (u32)&D_09CE93A0_game_sub,
-    (u32)&D_09CE93C0_game_sub, (u32)&D_09CE9428_game_sub, (u32)&D_09CE9448_game_sub, (u32)&D_09CE9490_game_sub,
-    (u32)&D_09CE94B0_game_sub, (u32)&D_09CE94E8_game_sub, (u32)&D_09CE9508_game_sub, (u32)&D_09CE9560_game_sub,
+void *D_09CE9580_game_sub[12] = {
+    D_09CE92D0_game_sub, D_09CE9318_game_sub, D_09CE9338_game_sub, D_09CE93A0_game_sub,
+    D_09CE93C0_game_sub, D_09CE9428_game_sub, D_09CE9448_game_sub, D_09CE9490_game_sub,
+    D_09CE94B0_game_sub, D_09CE94E8_game_sub, D_09CE9508_game_sub, D_09CE9560_game_sub,
 };
 
-u16 D_09CE95B0_game_sub[12] = {
-    0x0001, 0x0002, 0x0001, 0x0001, 0x0001, 0x0006, 0x0002, 0x0001,
-    0x0002, 0x0003, 0x0001, 0x0000,
+s16 D_09CE95B0_game_sub[12] = {
+    1, 2, 1, 1, 1, 6, 2, 1,
+    2, 3, 1, 0,
 };
 
 u16 D_09CE95C8_game_sub[12] = {
@@ -122,12 +123,12 @@ u16 D_09CE95C8_game_sub[12] = {
     0x0018, 0x0018, 0x0018, 0x0000,
 };
 
-u16 D_09CE95E0_game_sub[12] = {
-    0x0002, 0x0002, 0x0002, 0x0002, 0x0002, 0x0002, 0x0002, 0x0002,
-    0x0002, 0x0002, 0x0002, 0x0000,
+s16 D_09CE95E0_game_sub[12] = {
+    2, 2, 2, 2, 2, 2, 2, 2,
+    2, 2, 2, 0,
 };
 
-u16 D_09CE95F8_game_sub[12] = {
-    0x0000, 0x0002, 0x0004, 0x0006, 0x0008, 0x0002, 0x0004, 0x000A,
-    0x0002, 0x0002, 0x0002, 0x0000,
+s16 D_09CE95F8_game_sub[12] = {
+    0, 2, 4, 6, 8, 2, 4, 10,
+    2, 2, 2, 0,
 };

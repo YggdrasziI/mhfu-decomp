@@ -5,6 +5,8 @@
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef signed char s8;
+typedef signed short s16;
 typedef unsigned short u16;
 
 u16 D_09A6E968_arcade_task[1] __attribute__((aligned(8))) = {
@@ -95,36 +97,36 @@ u8 D_09A6E990_arcade_task[10] = {
     0x10, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x9B, 0x00,
 };
 
-u16 D_09A6E99A_arcade_task[1] __attribute__((aligned(2))) = {
-    0x0014,
+s16 D_09A6E99A_arcade_task[1] __attribute__((aligned(2))) = {
+    20,
 };
 
-u16 D_09A6E99C_arcade_task[1] = {
-    0x006B,
+s16 D_09A6E99C_arcade_task[1] = {
+    107,
 };
 
-u16 D_09A6E99E_arcade_task[1] __attribute__((aligned(2))) = {
-    0x0038,
+s16 D_09A6E99E_arcade_task[1] __attribute__((aligned(2))) = {
+    56,
 };
 
-u16 D_09A6E9A0_arcade_task[1] = {
-    0x0010,
+s16 D_09A6E9A0_arcade_task[1] = {
+    16,
 };
 
-u16 D_09A6E9A2_arcade_task[1] __attribute__((aligned(2))) = {
-    0x005B,
+s16 D_09A6E9A2_arcade_task[1] __attribute__((aligned(2))) = {
+    91,
 };
 
-u16 D_09A6E9A4_arcade_task[1] = {
-    0x00FE,
+s16 D_09A6E9A4_arcade_task[1] = {
+    254,
 };
 
-u16 D_09A6E9A6_arcade_task[1] __attribute__((aligned(2))) = {
-    0x00EE,
+s16 D_09A6E9A6_arcade_task[1] __attribute__((aligned(2))) = {
+    238,
 };
 
-u8 D_09A6E9A8_arcade_task[8] = {
-    0x02, 0x03, 0x00, 0x07, 0x05, 0x00, 0x00, 0x00,
+s8 D_09A6E9A8_arcade_task[8] = {
+    2, 3, 0, 7, 5, 0, 0, 0,
 };
 
 char D_09A6E9B0_arcade_task[8] = "%d";

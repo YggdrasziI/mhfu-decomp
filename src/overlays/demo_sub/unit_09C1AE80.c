@@ -425,10 +425,10 @@ u32 D_09C1B568_demo_sub[8] = {
     (u32)&D_09C1B520_demo_sub, (u32)&D_09C1B540_demo_sub, (u32)&D_09C1B4B8_demo_sub, 0x00000000,
 };
 
-u32 D_09C1B588_demo_sub[10] = {
-    (u32)&D_09C1AF70_demo_sub, (u32)&D_09C1B048_demo_sub, (u32)&D_09C1B120_demo_sub, (u32)&D_09C1B180_demo_sub,
-    (u32)&D_09C1B200_demo_sub, (u32)&D_09C1B278_demo_sub, (u32)&D_09C1B2D0_demo_sub, (u32)&D_09C1B368_demo_sub,
-    (u32)&D_09C1B478_demo_sub, (u32)&D_09C1B568_demo_sub,
+void *D_09C1B588_demo_sub[10] = {
+    D_09C1AF70_demo_sub, D_09C1B048_demo_sub, D_09C1B120_demo_sub, D_09C1B180_demo_sub,
+    D_09C1B200_demo_sub, D_09C1B278_demo_sub, D_09C1B2D0_demo_sub, D_09C1B368_demo_sub,
+    D_09C1B478_demo_sub, D_09C1B568_demo_sub,
 };
 
 char D_09C1B5B0_demo_sub[16] = "movie manager";

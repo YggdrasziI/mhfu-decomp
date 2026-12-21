@@ -5,6 +5,8 @@
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef signed short s16;
+typedef signed int s32;
 typedef unsigned short u16;
 
 extern char D_09A9DFE8_download_task[8];
@@ -1190,9 +1192,9 @@ u32 D_09A9DE30_download_task[2] = {
 
 char D_09A9DE38_download_task[8] = "#%s\000\012";
 
-u16 D_09A9DE40_download_task[16] = {
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0001, 0x0001, 0x0001, 0x0001,
-    0x0002, 0x0002, 0x0002, 0x0002, 0x0003, 0x0003, 0x0003, 0x0003,
+s16 D_09A9DE40_download_task[16] = {
+    0, 0, 0, 0, 1, 1, 1, 1,
+    2, 2, 2, 2, 3, 3, 3, 3,
 };
 
 u32 D_09A9DE60_download_task[8] = {
@@ -1200,18 +1202,18 @@ u32 D_09A9DE60_download_task[8] = {
     0x004C003C, 0x004C0066, 0x004C003C, 0x004C00A2,
 };
 
-u16 D_09A9DE80_download_task[16] = {
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0001, 0x0001, 0x0001, 0x0001,
-    0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001,
+s16 D_09A9DE80_download_task[16] = {
+    0, 0, 0, 0, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1, 1,
 };
 
 u32 D_09A9DEA0_download_task[4] = {
     0x00140020, 0x001400DE, 0x00140020, 0x000000DE,
 };
 
-u16 D_09A9DEB0_download_task[16] = {
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0001, 0x0001, 0x0001, 0x0001,
-    0x0002, 0x0002, 0x0002, 0x0002, 0x0002, 0x0002, 0x0002, 0x0002,
+s16 D_09A9DEB0_download_task[16] = {
+    0, 0, 0, 0, 1, 1, 1, 1,
+    2, 2, 2, 2, 2, 2, 2, 2,
 };
 
 u32 D_09A9DED0_download_task[6] = {
@@ -1219,9 +1221,9 @@ u32 D_09A9DED0_download_task[6] = {
     0x001A001A, 0x00BA0034,
 };
 
-u16 D_09A9DEE8_download_task[16] = {
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0001, 0x0001, 0x0001, 0x0002,
-    0x0002, 0x0002, 0x0003, 0x0003, 0x0003, 0x0003, 0x0003, 0x0003,
+s16 D_09A9DEE8_download_task[16] = {
+    0, 0, 0, 0, 1, 1, 1, 2,
+    2, 2, 3, 3, 3, 3, 3, 3,
 };
 
 u32 D_09A9DF08_download_task[8] = {
@@ -1229,8 +1231,8 @@ u32 D_09A9DF08_download_task[8] = {
     0x001A001A, 0x00D4001A, 0x001A001A, 0x00D40034,
 };
 
-u16 D_09A9DF28_download_task[4] = {
-    0x0000, 0x0001, 0x0000, 0x0002,
+s16 D_09A9DF28_download_task[4] = {
+    0, 1, 0, 2,
 };
 
 u32 D_09A9DF30_download_task[6] = {
@@ -5494,21 +5496,21 @@ u32 D_09AA7EC0_download_task[40] = {
     0xFF986548, 0xFF5D4335, 0xFF222222, 0x00000000,
 };
 
-u32 D_09AA7F60_download_task[1] = {
-    0xFF05DAEC,
+s32 D_09AA7F60_download_task[1] = {
+    -16393492,
 };
 
-u32 D_09AA7F64_download_task[1] = {
-    0xFF585858,
+s32 D_09AA7F64_download_task[1] = {
+    -10987432,
 };
 
-u32 D_09AA7F68_download_task[1] = {
-    0xFF3F3F3F,
+s32 D_09AA7F68_download_task[1] = {
+    -12632257,
 };
 
-u32 D_09AA7F6C_download_task[5] = {
-    0xFF222222, 0xFF505050, 0xFFA1A1A1, 0xFFD3D3D3,
-    0xFFFFFFFF,
+s32 D_09AA7F6C_download_task[5] = {
+    -14540254, -11513776, -6184543, -2894893,
+    -1,
 };
 
 char D_09AA7F80_download_task[32] = "Error! file: %s line:%d\012";

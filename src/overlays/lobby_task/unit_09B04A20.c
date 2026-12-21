@@ -5,6 +5,7 @@
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef signed short s16;
 typedef unsigned short u16;
 
 char D_09B04A20_lobby_task[8] __attribute__((aligned(8))) = "%7dz";
@@ -71,19 +72,19 @@ u16 D_09B04B58_lobby_task[1] = {
     0x0000,
 };
 
-u16 D_09B04B5A_lobby_task[6] __attribute__((aligned(2))) = {
-    0x002A, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+s16 D_09B04B5A_lobby_task[6] __attribute__((aligned(2))) = {
+    42, 0, 0, 0, 0, 0,
 };
 
-u16 D_09B04B66_lobby_task[61] __attribute__((aligned(2))) = {
-    0x003E, 0x0000, 0x0000, 0x0000, 0x0000, 0x019A, 0x0052, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x019A, 0x0062, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x019A, 0x0084, 0x0000, 0x0000, 0x0000, 0x0000, 0x0148,
-    0x0052, 0x0000, 0x0000, 0x0000, 0x0000, 0x0148, 0x0062, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0148, 0x0074, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0148, 0x0084, 0x0000, 0x0000, 0x0000, 0x0000, 0x00F4,
-    0x00A6, 0x0000, 0x0000, 0x0000, 0x0000, 0x00F4, 0x00D8, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+s16 D_09B04B66_lobby_task[61] __attribute__((aligned(2))) = {
+    62, 0, 0, 0, 0, 410, 82, 0,
+    0, 0, 0, 410, 98, 0, 0, 0,
+    0, 410, 132, 0, 0, 0, 0, 328,
+    82, 0, 0, 0, 0, 328, 98, 0,
+    0, 0, 0, 328, 116, 0, 0, 0,
+    0, 328, 132, 0, 0, 0, 0, 244,
+    166, 0, 0, 0, 0, 244, 216, 0,
+    0, 0, 0, 0, 0,
 };
 
 char D_09B04BE0_lobby_task[8] = "%s%s%s";
@@ -106,17 +107,17 @@ u16 D_09B04BF6_lobby_task[1] __attribute__((aligned(2))) = {
     0x0018,
 };
 
-u16 D_09B04BF8_lobby_task[1] = {
-    0x0194,
+s16 D_09B04BF8_lobby_task[1] = {
+    404,
 };
 
-u16 D_09B04BFA_lobby_task[3] __attribute__((aligned(2))) = {
-    0x000A, 0x0000, 0x0000,
+s16 D_09B04BFA_lobby_task[3] __attribute__((aligned(2))) = {
+    10, 0, 0,
 };
 
 char D_09B04C00_lobby_task[8] = "%7dz";
 
-u32 D_09B04C08_lobby_task[8] = {
-    0x00430089, 0x00C20044, 0x00C400C3, 0x00A3005D,
-    0x00A700A4, 0x00B900AB, 0x00BB00BA, 0x000000BE,
+u16 D_09B04C08_lobby_task[16] = {
+    0x0089, 0x0043, 0x0044, 0x00C2, 0x00C3, 0x00C4, 0x005D, 0x00A3,
+    0x00A4, 0x00A7, 0x00AB, 0x00B9, 0x00BA, 0x00BB, 0x00BE, 0x0000,
 };

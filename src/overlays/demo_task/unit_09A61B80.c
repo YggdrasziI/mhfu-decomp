@@ -5,6 +5,7 @@
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef signed int s32;
 typedef float f32;
 
 u32 D_09A61B80_demo_task[2] __attribute__((aligned(8))) = {
@@ -119,9 +120,9 @@ f32 D_09A61C58_demo_task[2] = {
     3.996819e-33f, 0.0f,
 };
 
-u32 D_09A61C60_demo_task[6] = {
-    0x00000001, 0x00000003, 0x00000002, 0x00000004,
-    0x00000005, 0x00000000,
+s32 D_09A61C60_demo_task[6] = {
+    1, 3, 2, 4,
+    5, 0,
 };
 
 u32 D_09A61C78_demo_task[2] = {

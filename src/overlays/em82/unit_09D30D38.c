@@ -258,13 +258,13 @@ extern u32 D_09D34800_em82[8];
 extern u32 D_09D34820_em82[2];
 extern u32 D_09D34828_em82[6];
 extern u32 D_09D34840_em82[14];
-extern u32 D_09D34878_em82[4];
+extern void *D_09D34878_em82[4];
 extern u32 D_09D34888_em82[2];
 extern u32 D_09D34890_em82[2];
 extern u32 D_09D34898_em82[16];
-extern u32 D_09D348D8_em82[4];
+extern void *D_09D348D8_em82[4];
 extern u32 D_09D348E8_em82[2];
-extern u32 D_09D348F0_em82[2];
+extern void *D_09D348F0_em82[2];
 extern u32 D_09D348F8_em82[2];
 extern u32 D_09D34900_em82[2];
 extern u32 D_09D34908_em82[2];
@@ -335,8 +335,8 @@ extern u32 D_09D35270_em82[16];
 extern u32 D_09D352B0_em82[10];
 extern u32 D_09D352D8_em82[2];
 extern u32 D_09D352E0_em82[2];
-extern u32 D_09D352E8_em82[14];
-extern u32 D_09D35320_em82[2];
+extern void *D_09D352E8_em82[14];
+extern void *D_09D35320_em82[2];
 extern u32 D_09D35328_em82[2];
 extern u32 D_09D35330_em82[2];
 extern u32 D_09D35338_em82[2];
@@ -394,13 +394,13 @@ extern u32 D_09D35878_em82[8];
 extern u32 D_09D35898_em82[2];
 extern u32 D_09D358A0_em82[6];
 extern u32 D_09D358B8_em82[10];
-extern u32 D_09D358E0_em82[4];
+extern void *D_09D358E0_em82[4];
 extern u32 D_09D358F0_em82[2];
 extern u32 D_09D358F8_em82[2];
 extern u32 D_09D35900_em82[16];
-extern u32 D_09D35940_em82[4];
+extern void *D_09D35940_em82[4];
 extern u32 D_09D35950_em82[2];
-extern u32 D_09D35958_em82[2];
+extern void *D_09D35958_em82[2];
 extern u32 D_09D35960_em82[2];
 extern u32 D_09D35968_em82[2];
 extern u32 D_09D35970_em82[2];
@@ -455,11 +455,11 @@ extern u32 D_09D36090_em82[8];
 extern u32 D_09D360B0_em82[2];
 extern u32 D_09D360B8_em82[6];
 extern u32 D_09D360D0_em82[12];
-extern u32 D_09D36100_em82[2];
+extern void *D_09D36100_em82[2];
 extern u32 D_09D36108_em82[2];
 extern u32 D_09D36110_em82[2];
-extern u32 D_09D36118_em82[14];
-extern u32 D_09D36150_em82[4];
+extern void *D_09D36118_em82[14];
+extern void *D_09D36150_em82[4];
 extern u32 D_09D36160_em82[2];
 extern u32 D_09D36168_em82[2];
 extern u32 D_09D36170_em82[2];
@@ -525,13 +525,13 @@ extern u32 D_09D36AA8_em82[8];
 extern u32 D_09D36AC8_em82[2];
 extern u32 D_09D36AD0_em82[6];
 extern u32 D_09D36AE8_em82[14];
-extern u32 D_09D36B20_em82[8];
+extern void *D_09D36B20_em82[8];
 extern u32 D_09D36B40_em82[2];
 extern u32 D_09D36B48_em82[2];
 extern u32 D_09D36B50_em82[16];
 extern u32 D_09D36B90_em82[4];
 extern u32 D_09D36BA0_em82[2];
-extern u32 D_09D36BA8_em82[2];
+extern void *D_09D36BA8_em82[2];
 extern u32 D_09D36BB0_em82[2];
 extern u32 D_09D36BB8_em82[2];
 extern u32 D_09D36BC0_em82[2];
@@ -2368,8 +2368,8 @@ u32 D_09D34840_em82[14] = {
     (u32)&D_09D340E0_em82, (u32)&D_09D34148_em82,
 };
 
-u32 D_09D34878_em82[4] = {
-    (u32)&D_09D344B0_em82, (u32)&D_09D344C0_em82, (u32)&D_09D344C8_em82, (u32)&D_09D344D0_em82,
+void *D_09D34878_em82[4] = {
+    D_09D344B0_em82, D_09D344C0_em82, D_09D344C8_em82, D_09D344D0_em82,
 };
 
 u32 D_09D34888_em82[2] = {
@@ -2387,16 +2387,16 @@ u32 D_09D34898_em82[16] = {
     (u32)&D_09D346B8_em82, (u32)&D_09D346F0_em82, (u32)&D_09D34700_em82, 0x00000000,
 };
 
-u32 D_09D348D8_em82[4] = {
-    (u32)&D_09D34710_em82, (u32)&D_09D34720_em82, (u32)&D_09D34730_em82, (u32)&D_09D34740_em82,
+void *D_09D348D8_em82[4] = {
+    D_09D34710_em82, D_09D34720_em82, D_09D34730_em82, D_09D34740_em82,
 };
 
 u32 D_09D348E8_em82[2] = {
     (u32)&D_09D34750_em82, 0x00000000,
 };
 
-u32 D_09D348F0_em82[2] = {
-    (u32)&D_09D34760_em82, (u32)&D_09D34780_em82,
+void *D_09D348F0_em82[2] = {
+    D_09D34760_em82, D_09D34780_em82,
 };
 
 u32 D_09D348F8_em82[2] = {
@@ -2786,15 +2786,15 @@ u32 D_09D352E0_em82[2] = {
     (u32)&D_09D34F60_em82, 0x00000000,
 };
 
-u32 D_09D352E8_em82[14] = {
-    (u32)&D_09D35000_em82, (u32)&D_09D35010_em82, (u32)&D_09D35038_em82, (u32)&D_09D35048_em82,
-    (u32)&D_09D35058_em82, (u32)&D_09D35070_em82, (u32)&D_09D35088_em82, (u32)&D_09D350A0_em82,
-    (u32)&D_09D350B0_em82, (u32)&D_09D350B8_em82, (u32)&D_09D350D0_em82, (u32)&D_09D350F0_em82,
-    (u32)&D_09D35150_em82, (u32)&D_09D35170_em82,
+void *D_09D352E8_em82[14] = {
+    D_09D35000_em82, D_09D35010_em82, D_09D35038_em82, D_09D35048_em82,
+    D_09D35058_em82, D_09D35070_em82, D_09D35088_em82, D_09D350A0_em82,
+    D_09D350B0_em82, D_09D350B8_em82, D_09D350D0_em82, D_09D350F0_em82,
+    D_09D35150_em82, D_09D35170_em82,
 };
 
-u32 D_09D35320_em82[2] = {
-    (u32)&D_09D35180_em82, (u32)&D_09D35190_em82,
+void *D_09D35320_em82[2] = {
+    D_09D35180_em82, D_09D35190_em82,
 };
 
 u32 D_09D35328_em82[2] = {
@@ -3078,8 +3078,8 @@ u32 D_09D358B8_em82[10] = {
     (u32)&D_09D354F0_em82, 0x00000000,
 };
 
-u32 D_09D358E0_em82[4] = {
-    (u32)&D_09D35558_em82, (u32)&D_09D35568_em82, (u32)&D_09D35570_em82, (u32)&D_09D35578_em82,
+void *D_09D358E0_em82[4] = {
+    D_09D35558_em82, D_09D35568_em82, D_09D35570_em82, D_09D35578_em82,
 };
 
 u32 D_09D358F0_em82[2] = {
@@ -3097,16 +3097,16 @@ u32 D_09D35900_em82[16] = {
     (u32)&D_09D35760_em82, (u32)&D_09D35768_em82, (u32)&D_09D35778_em82, 0x00000000,
 };
 
-u32 D_09D35940_em82[4] = {
-    (u32)&D_09D35788_em82, (u32)&D_09D35798_em82, (u32)&D_09D357A8_em82, (u32)&D_09D357B8_em82,
+void *D_09D35940_em82[4] = {
+    D_09D35788_em82, D_09D35798_em82, D_09D357A8_em82, D_09D357B8_em82,
 };
 
 u32 D_09D35950_em82[2] = {
     (u32)&D_09D357C8_em82, 0x00000000,
 };
 
-u32 D_09D35958_em82[2] = {
-    (u32)&D_09D357D8_em82, (u32)&D_09D357F8_em82,
+void *D_09D35958_em82[2] = {
+    D_09D357D8_em82, D_09D357F8_em82,
 };
 
 u32 D_09D35960_em82[2] = {
@@ -3408,8 +3408,8 @@ u32 D_09D360D0_em82[12] = {
     (u32)&D_09D35B50_em82, (u32)&D_09D35B70_em82, (u32)&D_09D35BB0_em82, (u32)&D_09D35BD0_em82,
 };
 
-u32 D_09D36100_em82[2] = {
-    (u32)&D_09D35D68_em82, (u32)&D_09D35D78_em82,
+void *D_09D36100_em82[2] = {
+    D_09D35D68_em82, D_09D35D78_em82,
 };
 
 u32 D_09D36108_em82[2] = {
@@ -3420,15 +3420,15 @@ u32 D_09D36110_em82[2] = {
     (u32)&D_09D35E20_em82, 0x00000000,
 };
 
-u32 D_09D36118_em82[14] = {
-    (u32)&D_09D35ED8_em82, (u32)&D_09D35EE8_em82, (u32)&D_09D35F10_em82, (u32)&D_09D35F20_em82,
-    (u32)&D_09D35F30_em82, (u32)&D_09D35F48_em82, (u32)&D_09D35F60_em82, (u32)&D_09D35F78_em82,
-    (u32)&D_09D35F88_em82, (u32)&D_09D35FB8_em82, (u32)&D_09D35FB8_em82, (u32)&D_09D35FB8_em82,
-    (u32)&D_09D35FB8_em82, (u32)&D_09D35FD0_em82,
+void *D_09D36118_em82[14] = {
+    D_09D35ED8_em82, D_09D35EE8_em82, D_09D35F10_em82, D_09D35F20_em82,
+    D_09D35F30_em82, D_09D35F48_em82, D_09D35F60_em82, D_09D35F78_em82,
+    D_09D35F88_em82, D_09D35FB8_em82, D_09D35FB8_em82, D_09D35FB8_em82,
+    D_09D35FB8_em82, D_09D35FD0_em82,
 };
 
-u32 D_09D36150_em82[4] = {
-    (u32)&D_09D35FE0_em82, (u32)&D_09D35FE8_em82, (u32)&D_09D35FF0_em82, (u32)&D_09D35FF8_em82,
+void *D_09D36150_em82[4] = {
+    D_09D35FE0_em82, D_09D35FE8_em82, D_09D35FF0_em82, D_09D35FF8_em82,
 };
 
 u32 D_09D36160_em82[2] = {
@@ -3798,9 +3798,9 @@ u32 D_09D36AE8_em82[14] = {
     (u32)&D_09D363A8_em82, (u32)&D_09D363B8_em82,
 };
 
-u32 D_09D36B20_em82[8] = {
-    (u32)&D_09D36748_em82, (u32)&D_09D36758_em82, (u32)&D_09D36778_em82, (u32)&D_09D36780_em82,
-    (u32)&D_09D36788_em82, (u32)&D_09D36790_em82, (u32)&D_09D36798_em82, (u32)&D_09D367A0_em82,
+void *D_09D36B20_em82[8] = {
+    D_09D36748_em82, D_09D36758_em82, D_09D36778_em82, D_09D36780_em82,
+    D_09D36788_em82, D_09D36790_em82, D_09D36798_em82, D_09D367A0_em82,
 };
 
 u32 D_09D36B40_em82[2] = {
@@ -3826,8 +3826,8 @@ u32 D_09D36BA0_em82[2] = {
     (u32)&D_09D369F8_em82, 0x00000000,
 };
 
-u32 D_09D36BA8_em82[2] = {
-    (u32)&D_09D36A08_em82, (u32)&D_09D36A28_em82,
+void *D_09D36BA8_em82[2] = {
+    D_09D36A08_em82, D_09D36A28_em82,
 };
 
 u32 D_09D36BB0_em82[2] = {

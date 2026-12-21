@@ -5,36 +5,37 @@
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef signed short s16;
 typedef unsigned short u16;
 
 char D_089A8870[4] __attribute__((aligned(8))) = "%s";
 
-u16 D_089A8874[1] = {
-    0x0040,
+s16 D_089A8874[1] = {
+    64,
 };
 
-u16 D_089A8876[1] __attribute__((aligned(2))) = {
-    0x0060,
+s16 D_089A8876[1] __attribute__((aligned(2))) = {
+    96,
 };
 
-u32 D_089A8878[1] = {
-    0x0080013C,
+s16 D_089A8878[2] = {
+    316, 128,
 };
 
-u32 D_089A887C[1] = {
-    0x00A0013C,
+s16 D_089A887C[2] = {
+    316, 160,
 };
 
-u16 D_089A8880[1] = {
-    0x0040,
+s16 D_089A8880[1] = {
+    64,
 };
 
-u16 D_089A8882[1] __attribute__((aligned(2))) = {
-    0x00C0,
+s16 D_089A8882[1] __attribute__((aligned(2))) = {
+    192,
 };
 
-u32 D_089A8884[1] = {
-    0x00C00190,
+s16 D_089A8884[2] = {
+    400, 192,
 };
 
 u16 D_089A8888[1] = {
@@ -53,20 +54,20 @@ u16 D_089A888E[1] __attribute__((aligned(2))) = {
     0x007E,
 };
 
-u16 D_089A8890[1] = {
-    0x00E0,
+s16 D_089A8890[1] = {
+    224,
 };
 
-u16 D_089A8892[1] __attribute__((aligned(2))) = {
-    0x0080,
+s16 D_089A8892[1] __attribute__((aligned(2))) = {
+    128,
 };
 
-u16 D_089A8894[1] = {
-    0x00E0,
+s16 D_089A8894[1] = {
+    224,
 };
 
-u16 D_089A8896[1] __attribute__((aligned(2))) = {
-    0x00A0,
+s16 D_089A8896[1] __attribute__((aligned(2))) = {
+    160,
 };
 
 u16 D_089A8898[1] = {

@@ -93,8 +93,8 @@ u32 D_09A9DA30_download_task[4] __attribute__((aligned(8))) = {
     (u32)&func_09A6B550_download_task, (u32)&func_09A6B5A0_download_task, (u32)&func_09A6B5A8_download_task, 0x00000000,
 };
 
-u32 D_09A9DA40_download_task[4] = {
-    (u32)&func_09A6B838_download_task, (u32)&func_09A6BAA0_download_task, (u32)&func_09A6FEE0_download_task, (u32)&func_09A6B5B0_download_task,
+void *D_09A9DA40_download_task[4] = {
+    func_09A6B838_download_task, func_09A6BAA0_download_task, func_09A6FEE0_download_task, func_09A6B5B0_download_task,
 };
 
 u32 jtbl_09A9DA50_download_task[4] = {

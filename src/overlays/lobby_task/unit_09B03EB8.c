@@ -5,9 +5,12 @@
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef signed char s8;
+typedef signed short s16;
+typedef signed int s32;
 typedef unsigned short u16;
 
-extern u32 D_09B03F28_lobby_task[6];
+extern void *D_09B03F28_lobby_task[6];
 extern char D_09B22D78_lobby_task[];
 extern char D_09B22DD0_lobby_task[];
 extern char D_09B22E78_lobby_task[];
@@ -15,8 +18,8 @@ extern char D_09B22F20_lobby_task[];
 extern char D_09B23170_lobby_task[];
 extern char D_09B23218_lobby_task[];
 
-u8 D_09B03EB8_lobby_task[8] __attribute__((aligned(8))) = {
-    0x02, 0x03, 0x00, 0x07, 0x05, 0x00, 0x00, 0x00,
+s8 D_09B03EB8_lobby_task[8] __attribute__((aligned(8))) = {
+    2, 3, 0, 7, 5, 0, 0, 0,
 };
 
 u16 D_09B03EC0_lobby_task[44] = {
@@ -32,85 +35,85 @@ u16 D_09B03F18_lobby_task[8] = {
     0x12AD, 0x12AD, 0x12AF, 0x12AE, 0x12B1, 0x12B0, 0x12AD, 0x0000,
 };
 
-u32 D_09B03F28_lobby_task[6] = {
-    (u32)&D_09B22D78_lobby_task, (u32)&D_09B22DD0_lobby_task, (u32)&D_09B22E78_lobby_task, (u32)&D_09B22F20_lobby_task,
-    (u32)&D_09B23170_lobby_task, (u32)&D_09B23218_lobby_task,
+void *D_09B03F28_lobby_task[6] = {
+    D_09B22D78_lobby_task, D_09B22DD0_lobby_task, D_09B22E78_lobby_task, D_09B22F20_lobby_task,
+    D_09B23170_lobby_task, D_09B23218_lobby_task,
 };
 
 u32 D_09B03F40_lobby_task[1] = {
     0x00000001,
 };
 
-u32 D_09B03F44_lobby_task[1] = {
-    0x00000000,
+s32 D_09B03F44_lobby_task[1] = {
+    0,
 };
 
-u32 D_09B03F48_lobby_task[1] = {
-    0x00000000,
+s32 D_09B03F48_lobby_task[1] = {
+    0,
 };
 
-u32 D_09B03F4C_lobby_task[1] = {
-    0x00000000,
+s32 D_09B03F4C_lobby_task[1] = {
+    0,
 };
 
-u32 D_09B03F50_lobby_task[1] = {
-    0x00015F90,
+s32 D_09B03F50_lobby_task[1] = {
+    90000,
 };
 
-u32 D_09B03F54_lobby_task[1] = {
-    (u32)&D_09B03F28_lobby_task,
+void *D_09B03F54_lobby_task[1] = {
+    D_09B03F28_lobby_task,
 };
 
 u16 D_09B03F58_lobby_task[1] = {
     0x0001,
 };
 
-u8 D_09B03F5A_lobby_task[1] __attribute__((aligned(1))) = {
-    0x01,
+s8 D_09B03F5A_lobby_task[1] __attribute__((aligned(1))) = {
+    1,
 };
 
-u8 D_09B03F5B_lobby_task[1] __attribute__((aligned(1))) = {
-    0x00,
+s8 D_09B03F5B_lobby_task[1] __attribute__((aligned(1))) = {
+    0,
 };
 
-u8 D_09B03F5C_lobby_task[1] = {
-    0x02,
+s8 D_09B03F5C_lobby_task[1] = {
+    2,
 };
 
 u8 D_09B03F5D_lobby_task[1] __attribute__((aligned(1))) = {
     0x00,
 };
 
-u8 D_09B03F5E_lobby_task[1] __attribute__((aligned(1))) = {
-    0x01,
+s8 D_09B03F5E_lobby_task[1] __attribute__((aligned(1))) = {
+    1,
 };
 
-u8 D_09B03F5F_lobby_task[1] __attribute__((aligned(1))) = {
-    0x00,
+s8 D_09B03F5F_lobby_task[1] __attribute__((aligned(1))) = {
+    0,
 };
 
-u32 D_09B03F60_lobby_task[1] = {
-    0x00000000,
+s32 D_09B03F60_lobby_task[1] = {
+    0,
 };
 
 u16 D_09B03F64_lobby_task[1] = {
     0x0000,
 };
 
-u16 D_09B03F66_lobby_task[1] __attribute__((aligned(2))) = {
-    0x0000,
+s16 D_09B03F66_lobby_task[1] __attribute__((aligned(2))) = {
+    0,
 };
 
-u32 D_09B03F68_lobby_task[1] = {
-    0x00000000,
+s32 D_09B03F68_lobby_task[1] = {
+    0,
 };
 
 u16 D_09B03F6C_lobby_task[1] = {
     0x0000,
 };
 
-u16 D_09B03F6E_lobby_task[5] __attribute__((aligned(2))) = {
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+s16 D_09B03F6E_lobby_task[5] __attribute__((aligned(2))) = {
+    0, 0, 0, 0, 0,
 };
 
 u32 D_09B03F78_lobby_task[76] = {

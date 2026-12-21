@@ -5,6 +5,7 @@
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef signed int s32;
 
 char D_09A99AD0_download_task[8] __attribute__((aligned(8))) = "1.1.4";
 
@@ -14,9 +15,9 @@ u8 D_09A99AD8_download_task[32] = {
     0x18, 0x19, 0x1A, 0x1B, 0x1C, 0x1D, 0x1E, 0x1F,
 };
 
-u32 D_09A99AF8_download_task[14] = {
-    0x00000000, 0x00000001, 0x00000003, 0x00000007,
-    0x0000000F, 0x0000001F, 0x0000003F, 0x0000007F,
-    0x000000FF, 0x000001FF, 0x000003FF, 0x000007FF,
-    0x00000FFF, 0x00000000,
+s32 D_09A99AF8_download_task[14] = {
+    0, 1, 3, 7,
+    15, 31, 63, 127,
+    255, 511, 1023, 2047,
+    4095, 0,
 };

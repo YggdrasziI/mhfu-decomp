@@ -5,6 +5,7 @@
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef signed short s16;
 typedef unsigned short u16;
 typedef float f32;
 
@@ -117,13 +118,13 @@ extern u32 D_09D2DAA0_em21[2];
 extern u32 D_09D2DAA8_em21[2];
 extern u32 D_09D2DAB0_em21[4];
 extern u32 D_09D2DAC0_em21[4];
-extern u32 D_09D2DAD0_em21[4];
+extern void *D_09D2DAD0_em21[4];
 extern u32 D_09D2DAE0_em21[18];
 extern u32 D_09D2DB28_em21[2];
 extern u32 D_09D2DB30_em21[2];
 extern u32 D_09D2DB38_em21[2];
 extern u32 D_09D2DB40_em21[2];
-extern u32 D_09D2DB48_em21[2];
+extern void *D_09D2DB48_em21[2];
 extern u32 D_09D2DB50_em21[2];
 extern u32 D_09D2DB58_em21[2];
 extern u32 D_09D2DB60_em21[2];
@@ -542,8 +543,8 @@ u32 D_09D2B790_em21[8] = {
     0xFC36000E, 0x016C0012, 0x00000000, 0x00000000,
 };
 
-u32 D_09D2B7B0_em21[4] = {
-    (u32)&D_09D2B730_em21, (u32)&D_09D2B750_em21, (u32)&D_09D2B770_em21, (u32)&D_09D2B790_em21,
+void *D_09D2B7B0_em21[4] = {
+    D_09D2B730_em21, D_09D2B750_em21, D_09D2B770_em21, D_09D2B790_em21,
 };
 
 u32 D_09D2B7C0_em21[12] = {
@@ -568,24 +569,24 @@ u32 D_09D2B838_em21[8] = {
     0xFF900078, 0x002A009A, 0x00000000, 0x00000000,
 };
 
-u32 D_09D2B858_em21[4] = {
-    (u32)&D_09D2B7C0_em21, (u32)&D_09D2B7F0_em21, (u32)&D_09D2B820_em21, (u32)&D_09D2B838_em21,
+void *D_09D2B858_em21[4] = {
+    D_09D2B7C0_em21, D_09D2B7F0_em21, D_09D2B820_em21, D_09D2B838_em21,
 };
 
-u16 D_09D2B868_em21[4] = {
-    0x0000, 0x0000, 0x005A, 0x003C,
+s16 D_09D2B868_em21[4] = {
+    0, 0, 90, 60,
 };
 
-u16 D_09D2B870_em21[4] = {
-    0x0000, 0x0000, 0x0064, 0x0010,
+s16 D_09D2B870_em21[4] = {
+    0, 0, 100, 16,
 };
 
-u16 D_09D2B878_em21[4] = {
-    0x002E, 0x002E, 0x0090, 0x0092,
+s16 D_09D2B878_em21[4] = {
+    46, 46, 144, 146,
 };
 
-u16 D_09D2B880_em21[4] = {
-    0x0054, 0x0054, 0x00A0, 0x0036,
+s16 D_09D2B880_em21[4] = {
+    84, 84, 160, 54,
 };
 
 u16 D_09D2B888_em21[4] = {
@@ -1321,8 +1322,8 @@ u32 D_09D2DAC0_em21[4] = {
     0x01010206, 0x00020105, 0x00100205, 0x0000F6FF,
 };
 
-u32 D_09D2DAD0_em21[4] = {
-    (u32)&D_09D2C2F0_em21, (u32)&D_09D2C3A0_em21, (u32)&D_09D2C3F0_em21, (u32)&D_09D2C418_em21,
+void *D_09D2DAD0_em21[4] = {
+    D_09D2C2F0_em21, D_09D2C3A0_em21, D_09D2C3F0_em21, D_09D2C418_em21,
 };
 
 u32 D_09D2DAE0_em21[18] = {
@@ -1349,8 +1350,8 @@ u32 D_09D2DB40_em21[2] = {
     (u32)&D_09D2DA68_em21, 0x00000000,
 };
 
-u32 D_09D2DB48_em21[2] = {
-    (u32)&D_09D2DA70_em21, (u32)&D_09D2DA78_em21,
+void *D_09D2DB48_em21[2] = {
+    D_09D2DA70_em21, D_09D2DA78_em21,
 };
 
 u32 D_09D2DB50_em21[2] = {
@@ -1531,10 +1532,10 @@ u32 D_09D2E190_em21[20] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
 };
 
-u32 D_09D2E1E0_em21[12] = {
-    (u32)&D_09D2DC68_em21, (u32)&D_09D2DCB8_em21, (u32)&D_09D2DD30_em21, (u32)&D_09D2DDA8_em21,
-    (u32)&D_09D2DDF8_em21, (u32)&D_09D2DE98_em21, (u32)&D_09D2DF38_em21, (u32)&D_09D2DFB0_em21,
-    (u32)&D_09D2E028_em21, (u32)&D_09D2E0C8_em21, (u32)&D_09D2E140_em21, (u32)&D_09D2E190_em21,
+void *D_09D2E1E0_em21[12] = {
+    D_09D2DC68_em21, D_09D2DCB8_em21, D_09D2DD30_em21, D_09D2DDA8_em21,
+    D_09D2DDF8_em21, D_09D2DE98_em21, D_09D2DF38_em21, D_09D2DFB0_em21,
+    D_09D2E028_em21, D_09D2E0C8_em21, D_09D2E140_em21, D_09D2E190_em21,
 };
 
 u32 D_09D2E210_em21[162] = {

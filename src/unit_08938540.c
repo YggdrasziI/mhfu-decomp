@@ -5,6 +5,8 @@
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef signed char s8;
+typedef signed short s16;
 typedef unsigned short u16;
 
 char D_08938540[8] __attribute__((aligned(8))) = "%d/%d";
@@ -13,8 +15,8 @@ char D_08938548[4] = "%d";
 
 char D_0893854C[8] = "  %s";
 
-u16 D_08938554[4] = {
-    0x0000, 0xFFE0, 0xFFF4, 0x0000,
+s16 D_08938554[4] = {
+    0, -32, -12, 0,
 };
 
 char D_0893855C[4] = "%2d";
@@ -46,8 +48,8 @@ u16 D_08938598[1] = {
     0x00F8,
 };
 
-u16 D_0893859A[3] __attribute__((aligned(2))) = {
-    0x0118, 0x0114, 0x0130,
+s16 D_0893859A[3] __attribute__((aligned(2))) = {
+    280, 276, 304,
 };
 
 u8 D_089385A0[8] = {
@@ -70,8 +72,8 @@ u16 D_089385CA[5] __attribute__((aligned(2))) = {
     0x008C, 0x0008, 0x0086, 0x0008, 0x0086,
 };
 
-u32 D_089385D4[1] = {
-    0x0000FFFF,
+u16 D_089385D4[2] = {
+    0xFFFF, 0x0000,
 };
 
 char D_089385D8[4] = "%+d";
@@ -90,6 +92,7 @@ u8 D_08938600[8] = {
     0x00, 0x01, 0x02, 0x03, 0x07, 0x04, 0x05, 0x06,
 };
 
-u8 D_08938608[12] = {
-    0x07, 0x05, 0x06, 0xFF, 0x00, 0x01, 0x02, 0x04, 0x03, 0x00, 0x00, 0x00,
+s8 D_08938608[12] = {
+    7, 5, 6, -1, 0, 1, 2, 4,
+    3, 0, 0, 0,
 };

@@ -5,6 +5,7 @@
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef signed short s16;
 typedef unsigned short u16;
 
 extern u32 D_09D53F00_em75[14];
@@ -18,8 +19,8 @@ extern u32 D_09D54158_em75[14];
 extern u32 D_09D541F8_em75[14];
 extern u32 D_09D54230_em75[14];
 
-u16 D_09D53EF8_em75[4] __attribute__((aligned(8))) = {
-    0x0007, 0x0006, 0x0000, 0x0000,
+s16 D_09D53EF8_em75[4] __attribute__((aligned(8))) = {
+    7, 6, 0, 0,
 };
 
 u32 D_09D53F00_em75[14] = {
@@ -36,8 +37,8 @@ u32 D_09D53F38_em75[14] = {
     0xBF800000, 0x00000000,
 };
 
-u32 D_09D53F70_em75[2] = {
-    (u32)&D_09D53F00_em75, (u32)&D_09D53F38_em75,
+void *D_09D53F70_em75[2] = {
+    D_09D53F00_em75, D_09D53F38_em75,
 };
 
 u32 D_09D53F78_em75[14] = {
@@ -54,8 +55,8 @@ u32 D_09D53FB0_em75[14] = {
     0xBF800000, 0x00000000,
 };
 
-u32 D_09D53FE8_em75[2] = {
-    (u32)&D_09D53F78_em75, (u32)&D_09D53FB0_em75,
+void *D_09D53FE8_em75[2] = {
+    D_09D53F78_em75, D_09D53FB0_em75,
 };
 
 u32 D_09D53FF0_em75[14] = {
@@ -84,8 +85,8 @@ u32 D_09D54080_em75[14] = {
     0xBF800000, 0x00000000,
 };
 
-u32 D_09D540B8_em75[2] = {
-    (u32)&D_09D54048_em75, (u32)&D_09D54080_em75,
+void *D_09D540B8_em75[2] = {
+    D_09D54048_em75, D_09D54080_em75,
 };
 
 u32 D_09D540C0_em75[14] = {
@@ -115,8 +116,8 @@ u32 D_09D54158_em75[14] = {
     0xBF800000, 0x00000000,
 };
 
-u32 D_09D54190_em75[2] = {
-    (u32)&D_09D54120_em75, (u32)&D_09D54158_em75,
+void *D_09D54190_em75[2] = {
+    D_09D54120_em75, D_09D54158_em75,
 };
 
 u32 D_09D54198_em75[14] = {
@@ -146,8 +147,8 @@ u32 D_09D54230_em75[14] = {
     0xBF800000, 0x00000000,
 };
 
-u32 D_09D54268_em75[2] = {
-    (u32)&D_09D541F8_em75, (u32)&D_09D54230_em75,
+void *D_09D54268_em75[2] = {
+    D_09D541F8_em75, D_09D54230_em75,
 };
 
 u32 D_09D54270_em75[14] = {

@@ -14,8 +14,8 @@ char D_09AA8458_download_task[8] = "IEND";
 
 char D_09AA8460_download_task[8] = "tRNS";
 
-u32 D_09AA8468_download_task[2] = {
-    0x474E5089, 0x0A1A0A0D,
+u8 D_09AA8468_download_task[8] = {
+    0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A,
 };
 
 char D_09AA8470_download_task[8] = "PLTE";

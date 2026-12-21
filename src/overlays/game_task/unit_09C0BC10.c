@@ -5,6 +5,7 @@
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef signed short s16;
 typedef unsigned short u16;
 
 char D_09C0BC10_game_task[8] __attribute__((aligned(8))) = "~C";
@@ -39,8 +40,8 @@ u8 D_09C0BCF8_game_task[48] = {
     0x21, 0x22, 0x23, 0x24, 0x25, 0x25, 0x26, 0x26, 0x27, 0x28, 0x29, 0x00,
 };
 
-u16 D_09C0BD28_game_task[8] = {
-    0x0579, 0x057A, 0x057B, 0x058E, 0x0579, 0x0590, 0x0591, 0x0000,
+s16 D_09C0BD28_game_task[8] = {
+    1401, 1402, 1403, 1422, 1401, 1424, 1425, 0,
 };
 
 u8 D_09C0BD38_game_task[8] = {

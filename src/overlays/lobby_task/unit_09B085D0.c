@@ -5,6 +5,8 @@
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef signed short s16;
+typedef signed int s32;
 typedef unsigned short u16;
 typedef float f32;
 typedef double f64;
@@ -39,8 +41,8 @@ f32 D_09B08620_lobby_task[2] = {
     -142.0f, 0.0f,
 };
 
-u32 D_09B08628_lobby_task[2] = {
-    0x41000000, 0x00000000,
+f32 D_09B08628_lobby_task[2] = {
+    8.0f, 0.0f,
 };
 
 f64 D_09B08630_lobby_task[1] = {
@@ -63,20 +65,20 @@ u8 D_09B08658_lobby_task[8] = {
     0x10, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 
-u32 D_09B08660_lobby_task[3] = {
-    0x00000000, 0x00000000, 0x00000002,
+s32 D_09B08660_lobby_task[3] = {
+    0, 0, 2,
 };
 
-u32 D_09B0866C_lobby_task[3] = {
-    0x00000003, 0x00000004, 0x00000004,
+s32 D_09B0866C_lobby_task[3] = {
+    3, 4, 4,
 };
 
-u32 D_09B08678_lobby_task[1] = {
-    0x00000006,
+s32 D_09B08678_lobby_task[1] = {
+    6,
 };
 
-u32 D_09B0867C_lobby_task[1] = {
-    0x00000004,
+s32 D_09B0867C_lobby_task[1] = {
+    4,
 };
 
 u32 D_09B08680_lobby_task[22] = {
@@ -195,15 +197,15 @@ f32 D_09B08998_lobby_task[2] = {
     1.0f, 0.0f,
 };
 
-u32 D_09B089A0_lobby_task[2] = {
-    0x0000000A, 0x00000000,
+s32 D_09B089A0_lobby_task[2] = {
+    10, 0,
 };
 
-u32 D_09B089A8_lobby_task[6] = {
-    0x00000000, 0x00000012, 0x00000006, 0x0000000C,
-    0x00000018, 0x00000000,
+s32 D_09B089A8_lobby_task[6] = {
+    0, 18, 6, 12,
+    24, 0,
 };
 
-u16 D_09B089C0_lobby_task[8] = {
-    0x0002, 0x0000, 0x000E, 0x0006, 0x0010, 0x0000, 0x0000, 0x0000,
+s16 D_09B089C0_lobby_task[8] = {
+    2, 0, 14, 6, 16, 0, 0, 0,
 };

@@ -1,10 +1,11 @@
 /* unit_09CF80CC: module game_sub (ULES01213), data 0x09CF80CC-0x09CF8138
  * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label, raw words until their types are known.
+ * one global per label; element types from the code's accesses, raw words elsewhere.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef signed int s32;
 
 extern u32 D_09CF80E0_game_sub[4];
 extern u32 D_09CF80F0_game_sub[4];
@@ -15,8 +16,8 @@ u32 D_09CF80CC_game_sub[1] = {
     0x00000000,
 };
 
-u32 D_09CF80D0_game_sub[4] = {
-    0xFFFFB080, 0xFFA0A0FF, 0xFFA0FFA0, 0xFFFFFFFF,
+s32 D_09CF80D0_game_sub[4] = {
+    -20352, -6250241, -6226016, -1,
 };
 
 u32 D_09CF80E0_game_sub[4] = {

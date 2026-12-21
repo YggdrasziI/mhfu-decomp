@@ -5,6 +5,7 @@
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef signed short s16;
 typedef unsigned short u16;
 
 u16 D_089A88C8[1] __attribute__((aligned(8))) = {
@@ -87,22 +88,22 @@ u16 D_089A88EE[1] __attribute__((aligned(2))) = {
     0x0020,
 };
 
-u16 D_089A88F0[1] = {
-    0x0040,
+s16 D_089A88F0[1] = {
+    64,
 };
 
-u16 D_089A88F2[1] __attribute__((aligned(2))) = {
-    0x0060,
+s16 D_089A88F2[1] __attribute__((aligned(2))) = {
+    96,
 };
 
-u16 D_089A88F4[1] = {
-    0x0070,
+s16 D_089A88F4[1] = {
+    112,
 };
 
-u16 D_089A88F6[1] __attribute__((aligned(2))) = {
-    0x0090,
+s16 D_089A88F6[1] __attribute__((aligned(2))) = {
+    144,
 };
 
-u16 D_089A88F8[2] = {
-    0x011A, 0x0000,
+s16 D_089A88F8[2] = {
+    282, 0,
 };

@@ -1,10 +1,11 @@
 /* unit_09D63480: module stage184 (ULES01213), data 0x09D63480-0x09D63880
  * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label, raw words until their types are known.
+ * one global per label; element types from the code's accesses, raw words elsewhere.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef signed int s32;
 
 extern u32 D_09D63480_stage184[4];
 extern u32 D_09D63490_stage184[4];
@@ -47,9 +48,9 @@ u32 D_09D634C8_stage184[4] = {
     0x01140008, 0x030A0414, 0x0D0F0514, 0x00FF0B07,
 };
 
-u32 D_09D634D8_stage184[6] = {
-    (u32)&D_09D63480_stage184, (u32)&D_09D63490_stage184, (u32)&D_09D634A0_stage184, (u32)&D_09D634B0_stage184,
-    (u32)&D_09D634C0_stage184, (u32)&D_09D634C8_stage184,
+void *D_09D634D8_stage184[6] = {
+    D_09D63480_stage184, D_09D63490_stage184, D_09D634A0_stage184, D_09D634B0_stage184,
+    D_09D634C0_stage184, D_09D634C8_stage184,
 };
 
 u32 D_09D634F0_stage184[2] = {
@@ -90,16 +91,16 @@ u32 D_09D63600_stage184[17] = {
     0x00000000,
 };
 
-u32 D_09D63644_stage184[1] = {
-    0x00000006,
+s32 D_09D63644_stage184[1] = {
+    6,
 };
 
-u32 D_09D63648_stage184[1] = {
-    0x00000011,
+s32 D_09D63648_stage184[1] = {
+    17,
 };
 
-u32 D_09D6364C_stage184[1] = {
-    0x00000009,
+s32 D_09D6364C_stage184[1] = {
+    9,
 };
 
 u32 D_09D63650_stage184[5] = {
@@ -107,16 +108,16 @@ u32 D_09D63650_stage184[5] = {
     0x00000000,
 };
 
-u32 D_09D63664_stage184[1] = {
-    0x00000006,
+s32 D_09D63664_stage184[1] = {
+    6,
 };
 
-u32 D_09D63668_stage184[1] = {
-    0x00000011,
+s32 D_09D63668_stage184[1] = {
+    17,
 };
 
-u32 D_09D6366C_stage184[1] = {
-    0x00000009,
+s32 D_09D6366C_stage184[1] = {
+    9,
 };
 
 u32 D_09D63670_stage184[4] = {

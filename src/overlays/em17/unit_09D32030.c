@@ -1,6 +1,6 @@
 /* unit_09D32030: module em17 (ULES01213), data 0x09D32030-0x09D321B0
  * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label, raw words until their types are known.
+ * one global per label; element types from the code's accesses, raw words elsewhere.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
@@ -41,8 +41,8 @@ u32 D_09D32100_em17[6] = {
     0xFFFFFFFF, 0x00000000,
 };
 
-u32 D_09D32118_em17[2] = {
-    (u32)&D_09D320E8_em17, (u32)&D_09D32100_em17,
+void *D_09D32118_em17[2] = {
+    D_09D320E8_em17, D_09D32100_em17,
 };
 
 u32 D_09D32120_em17[36] = {

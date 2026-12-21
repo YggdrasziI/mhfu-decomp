@@ -5,6 +5,7 @@
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef signed short s16;
 typedef unsigned short u16;
 
 u32 D_09CE5614_game_sub[3] = {
@@ -226,8 +227,8 @@ u32 D_09CE5620_game_sub[848] = {
     0x3F4CCCCD, 0x40600000, 0x3F800000, 0x00000000,
 };
 
-u16 D_09CE6360_game_sub[4] = {
-    0x0002, 0x0000, 0x0000, 0x0000,
+s16 D_09CE6360_game_sub[4] = {
+    2, 0, 0, 0,
 };
 
 u32 D_09CE6368_game_sub[2] = {

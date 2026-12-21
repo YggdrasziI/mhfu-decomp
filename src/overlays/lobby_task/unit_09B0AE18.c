@@ -5,6 +5,7 @@
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef signed int s32;
 typedef unsigned short u16;
 
 u16 D_09B0AE18_lobby_task[1] __attribute__((aligned(8))) = {
@@ -25,8 +26,8 @@ u32 D_09B0AE34_lobby_task[1] = {
     0x00690022,
 };
 
-u32 D_09B0AE38_lobby_task[2] = {
-    0x00000010, 0x00000000,
+s32 D_09B0AE38_lobby_task[2] = {
+    16, 0,
 };
 
 u32 D_09B0AE40_lobby_task[3] = {
@@ -37,6 +38,6 @@ u32 D_09B0AE4C_lobby_task[1] = {
     0x00990022,
 };
 
-u32 D_09B0AE50_lobby_task[2] = {
-    0x00000010, 0x00000000,
+s32 D_09B0AE50_lobby_task[2] = {
+    16, 0,
 };

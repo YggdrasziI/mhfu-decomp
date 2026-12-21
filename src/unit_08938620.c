@@ -5,6 +5,7 @@
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef signed short s16;
 typedef unsigned short u16;
 
 char D_08938620[8] __attribute__((aligned(8))) = "%7dz";
@@ -13,8 +14,8 @@ u32 D_08938628[2] = {
     0x001C0008, 0x02000E0E,
 };
 
-u16 D_08938630[2] = {
-    0x0016, 0x0003,
+s16 D_08938630[2] = {
+    22, 3,
 };
 
 u32 D_08938634[1] = {

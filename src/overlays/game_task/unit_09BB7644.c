@@ -5,6 +5,8 @@
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef signed char s8;
+typedef signed short s16;
 typedef unsigned short u16;
 typedef float f32;
 typedef double f64;
@@ -13,9 +15,9 @@ u32 D_09BB7644_game_task[1] = {
     0x00000000,
 };
 
-u16 D_09BB7648_game_task[12] = {
-    0x0010, 0x0011, 0x0012, 0x0013, 0x0014, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000,
+s16 D_09BB7648_game_task[12] = {
+    16, 17, 18, 19, 20, 0, 0, 0,
+    0, 0, 0, 0,
 };
 
 u32 D_09BB7660_game_task[16] = {
@@ -25,16 +27,16 @@ u32 D_09BB7660_game_task[16] = {
     0xC1891026, 0x42CEA278, 0x41B8FCE6, 0x3F800000,
 };
 
-u16 D_09BB76A0_game_task[1] = {
-    0x026D,
+s16 D_09BB76A0_game_task[1] = {
+    621,
 };
 
-u16 D_09BB76A2_game_task[7] __attribute__((aligned(2))) = {
-    0x0008, 0x0277, 0x0006, 0x0278, 0x0006, 0x0280, 0x0006,
+s16 D_09BB76A2_game_task[7] __attribute__((aligned(2))) = {
+    8, 631, 6, 632, 6, 640, 6,
 };
 
-u8 D_09BB76B0_game_task[8] = {
-    0x0A, 0x0A, 0x05, 0x0A, 0x0A, 0x0F, 0x00, 0x00,
+s8 D_09BB76B0_game_task[8] = {
+    10, 10, 5, 10, 10, 15, 0, 0,
 };
 
 u8 D_09BB76B8_game_task[24] = {
@@ -56,9 +58,9 @@ u32 D_09BB76F8_game_task[2] = {
     0x3F800000, 0x00000000,
 };
 
-u8 D_09BB7700_game_task[16] = {
-    0x04, 0x06, 0x08, 0x04, 0x06, 0x06, 0x06, 0x04, 0x08, 0x04, 0x04, 0x00,
-    0x00, 0x00, 0x00, 0x00,
+s8 D_09BB7700_game_task[16] = {
+    4, 6, 8, 4, 6, 6, 6, 4,
+    8, 4, 4, 0, 0, 0, 0, 0,
 };
 
 u8 D_09BB7710_game_task[1] = {
@@ -95,16 +97,16 @@ u16 D_09BB7744_game_task[34] = {
     0x0000, 0x0000,
 };
 
-u16 D_09BB7788_game_task[1] = {
-    0x0046,
+s16 D_09BB7788_game_task[1] = {
+    70,
 };
 
-u16 D_09BB778A_game_task[35] __attribute__((aligned(2))) = {
-    0x0000, 0x0048, 0x0007, 0x0041, 0x0001, 0x0365, 0x0001, 0x0045,
-    0x0005, 0x0047, 0x000B, 0x0040, 0x0006, 0x00C8, 0x0008, 0x0042,
-    0x0009, 0x004A, 0x000A, 0x003A, 0x000C, 0x003B, 0x000D, 0x003C,
-    0x000E, 0x003D, 0x000F, 0x003E, 0x0015, 0x0049, 0x0017, 0x0000,
-    0x0000, 0x0000, 0x0000,
+s16 D_09BB778A_game_task[35] __attribute__((aligned(2))) = {
+    0, 72, 7, 65, 1, 869, 1, 69,
+    5, 71, 11, 64, 6, 200, 8, 66,
+    9, 74, 10, 58, 12, 59, 13, 60,
+    14, 61, 15, 62, 21, 73, 23, 0,
+    0, 0, 0,
 };
 
 f32 D_09BB77D0_game_task[4] = {

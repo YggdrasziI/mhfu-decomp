@@ -5,6 +5,7 @@
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef signed short s16;
 typedef unsigned short u16;
 
 extern u32 D_09CF25F0_game_sub[74];
@@ -192,8 +193,8 @@ u32 D_09CF2AB8_game_sub[4] = {
     0x00060029, 0x000E0008, 0x000C000C, 0x0000000C,
 };
 
-u16 D_09CF2AC8_game_sub[8] = {
-    0x0000, 0xFFD7, 0xFFD6, 0xFFD5, 0xFFD5, 0xFFD4, 0xFFD3, 0x0000,
+s16 D_09CF2AC8_game_sub[8] = {
+    0, -41, -42, -43, -43, -44, -45, 0,
 };
 
 u32 D_09CF2AD8_game_sub[18] = {
@@ -368,8 +369,8 @@ u32 D_09CF2F78_game_sub[8] = {
     0x00000038, 0x003FFF00, 0xFFFFFFFF, 0x00000000,
 };
 
-u32 D_09CF2F98_game_sub[4] = {
-    (u32)&D_09CF2F18_game_sub, (u32)&D_09CF2F38_game_sub, (u32)&D_09CF2F58_game_sub, (u32)&D_09CF2F78_game_sub,
+void *D_09CF2F98_game_sub[4] = {
+    D_09CF2F18_game_sub, D_09CF2F38_game_sub, D_09CF2F58_game_sub, D_09CF2F78_game_sub,
 };
 
 u32 D_09CF2FA8_game_sub[18] = {
@@ -463,25 +464,25 @@ u32 D_09CF3220_game_sub[22] = {
     0xBF800000, 0x00000000,
 };
 
-u32 D_09CF3278_game_sub[52] = {
-    (u32)&D_09CF25F0_game_sub, (u32)&D_09CF2718_game_sub, (u32)&D_09CF2890_game_sub, (u32)&D_09CF28A8_game_sub,
-    (u32)&D_09CF2998_game_sub, (u32)&D_09CF2A48_game_sub, (u32)&D_09CF28D0_game_sub, (u32)&D_09CF29C0_game_sub,
-    (u32)&D_09CF2A60_game_sub, (u32)&D_09CF2918_game_sub, (u32)&D_09CF29E8_game_sub, (u32)&D_09CF2A80_game_sub,
-    (u32)&D_09CF2960_game_sub, (u32)&D_09CF2A10_game_sub, (u32)&D_09CF2A98_game_sub, (u32)&D_09CF2960_game_sub,
-    (u32)&D_09CF2A10_game_sub, (u32)&D_09CF2A98_game_sub, (u32)&D_09CF2960_game_sub, (u32)&D_09CF2A10_game_sub,
-    (u32)&D_09CF2A98_game_sub, (u32)&D_09CF2AD8_game_sub, (u32)&D_09CF2B20_game_sub, (u32)&D_09CF2B78_game_sub,
-    (u32)&D_09CF2BA0_game_sub, (u32)&D_09CF2BC8_game_sub, (u32)&D_09CF2C00_game_sub, (u32)&D_09CF2C58_game_sub,
-    (u32)&D_09CF2CC0_game_sub, (u32)&D_09CF2E00_game_sub, (u32)&D_09CF2D18_game_sub, (u32)&D_09CF2E20_game_sub,
-    (u32)&D_09CF2D70_game_sub, (u32)&D_09CF2E38_game_sub, (u32)&D_09CF2DB8_game_sub, (u32)&D_09CF2E58_game_sub,
-    (u32)&D_09CF2E80_game_sub, (u32)&D_09CF2FA8_game_sub, (u32)&D_09CF3158_game_sub, (u32)&D_09CF2FF0_game_sub,
-    (u32)&D_09CF3178_game_sub, (u32)&D_09CF3038_game_sub, (u32)&D_09CF3198_game_sub, (u32)&D_09CF3038_game_sub,
-    (u32)&D_09CF3198_game_sub, (u32)&D_09CF3080_game_sub, (u32)&D_09CF31B8_game_sub, (u32)&D_09CF30C8_game_sub,
-    (u32)&D_09CF31D0_game_sub, (u32)&D_09CF3110_game_sub, (u32)&D_09CF31F0_game_sub, (u32)&D_09CF3220_game_sub,
+void *D_09CF3278_game_sub[52] = {
+    D_09CF25F0_game_sub, D_09CF2718_game_sub, D_09CF2890_game_sub, D_09CF28A8_game_sub,
+    D_09CF2998_game_sub, D_09CF2A48_game_sub, D_09CF28D0_game_sub, D_09CF29C0_game_sub,
+    D_09CF2A60_game_sub, D_09CF2918_game_sub, D_09CF29E8_game_sub, D_09CF2A80_game_sub,
+    D_09CF2960_game_sub, D_09CF2A10_game_sub, D_09CF2A98_game_sub, D_09CF2960_game_sub,
+    D_09CF2A10_game_sub, D_09CF2A98_game_sub, D_09CF2960_game_sub, D_09CF2A10_game_sub,
+    D_09CF2A98_game_sub, D_09CF2AD8_game_sub, D_09CF2B20_game_sub, D_09CF2B78_game_sub,
+    D_09CF2BA0_game_sub, D_09CF2BC8_game_sub, D_09CF2C00_game_sub, D_09CF2C58_game_sub,
+    D_09CF2CC0_game_sub, D_09CF2E00_game_sub, D_09CF2D18_game_sub, D_09CF2E20_game_sub,
+    D_09CF2D70_game_sub, D_09CF2E38_game_sub, D_09CF2DB8_game_sub, D_09CF2E58_game_sub,
+    D_09CF2E80_game_sub, D_09CF2FA8_game_sub, D_09CF3158_game_sub, D_09CF2FF0_game_sub,
+    D_09CF3178_game_sub, D_09CF3038_game_sub, D_09CF3198_game_sub, D_09CF3038_game_sub,
+    D_09CF3198_game_sub, D_09CF3080_game_sub, D_09CF31B8_game_sub, D_09CF30C8_game_sub,
+    D_09CF31D0_game_sub, D_09CF3110_game_sub, D_09CF31F0_game_sub, D_09CF3220_game_sub,
 };
 
-u16 D_09CF3348_game_sub[12] = {
-    0x0007, 0x0001, 0x0001, 0x0002, 0x0004, 0x0001, 0x0007, 0x0008,
-    0x0001, 0x0000, 0x0000, 0x0000,
+s16 D_09CF3348_game_sub[12] = {
+    7, 1, 1, 2, 4, 1, 7, 8,
+    1, 0, 0, 0,
 };
 
 u16 D_09CF3360_game_sub[12] = {
@@ -489,14 +490,14 @@ u16 D_09CF3360_game_sub[12] = {
     0x0006, 0x0000, 0x0000, 0x0000,
 };
 
-u16 D_09CF3378_game_sub[12] = {
-    0x0000, 0x0015, 0x0017, 0x001A, 0x001C, 0x0024, 0x0025, 0x0033,
-    0xFFFF, 0x0000, 0x0000, 0x0000,
+s16 D_09CF3378_game_sub[12] = {
+    0, 21, 23, 26, 28, 36, 37, 51,
+    -1, 0, 0, 0,
 };
 
-u16 D_09CF3390_game_sub[12] = {
-    0x0003, 0x0002, 0x0003, 0x0001, 0x0002, 0x0001, 0x0002, 0x0001,
-    0x0000, 0x0000, 0x0000, 0x0000,
+s16 D_09CF3390_game_sub[12] = {
+    3, 2, 3, 1, 2, 1, 2, 1,
+    0, 0, 0, 0,
 };
 
 u16 D_09CF33A8_game_sub[12] = {

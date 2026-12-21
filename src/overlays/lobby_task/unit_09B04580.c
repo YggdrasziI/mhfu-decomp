@@ -5,6 +5,8 @@
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef signed short s16;
+typedef signed int s32;
 typedef unsigned short u16;
 
 u32 D_09B04580_lobby_task[3] __attribute__((aligned(8))) = {
@@ -36,8 +38,8 @@ u16 D_09B045B6_lobby_task[1] __attribute__((aligned(2))) = {
     0x0090,
 };
 
-u32 D_09B045B8_lobby_task[2] = {
-    0x00000010, 0x00000000,
+s32 D_09B045B8_lobby_task[2] = {
+    16, 0,
 };
 
 u32 D_09B045C0_lobby_task[90] = {
@@ -139,8 +141,8 @@ u16 D_09B04898_lobby_task[1] = {
     0x0108,
 };
 
-u8 D_09B0489A_lobby_task[10] __attribute__((aligned(1))) = {
-    0x2A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+s16 D_09B0489A_lobby_task[5] __attribute__((aligned(2))) = {
+    42, 0, 0, 0, 0,
 };
 
 u16 D_09B048A4_lobby_task[1] = {
@@ -283,20 +285,20 @@ u32 D_09B04924_lobby_task[1] = {
     0x00000000,
 };
 
-u16 D_09B04928_lobby_task[1] = {
-    0x01AA,
+s16 D_09B04928_lobby_task[1] = {
+    426,
 };
 
-u16 D_09B0492A_lobby_task[5] __attribute__((aligned(2))) = {
-    0x0044, 0x0000, 0x0000, 0x0000, 0x0000,
+s16 D_09B0492A_lobby_task[5] __attribute__((aligned(2))) = {
+    68, 0, 0, 0, 0,
 };
 
-u16 D_09B04934_lobby_task[1] = {
-    0x01AA,
+s16 D_09B04934_lobby_task[1] = {
+    426,
 };
 
-u16 D_09B04936_lobby_task[5] __attribute__((aligned(2))) = {
-    0x0060, 0x0000, 0x0000, 0x0000, 0x0000,
+s16 D_09B04936_lobby_task[5] __attribute__((aligned(2))) = {
+    96, 0, 0, 0, 0,
 };
 
 u16 D_09B04940_lobby_task[1] = {
@@ -307,12 +309,12 @@ u16 D_09B04942_lobby_task[5] __attribute__((aligned(2))) = {
     0x0072, 0x0000, 0x0000, 0x0000, 0x0000,
 };
 
-u16 D_09B0494C_lobby_task[1] = {
-    0x01AA,
+s16 D_09B0494C_lobby_task[1] = {
+    426,
 };
 
-u16 D_09B0494E_lobby_task[5] __attribute__((aligned(2))) = {
-    0x0090, 0x0000, 0x0000, 0x0000, 0x0000,
+s16 D_09B0494E_lobby_task[5] __attribute__((aligned(2))) = {
+    144, 0, 0, 0, 0,
 };
 
 u16 D_09B04958_lobby_task[1] = {
