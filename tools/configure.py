@@ -291,17 +291,27 @@ def function_vram(path: Path) -> int:
 
 
 def write_target_asm(module: str, unit: str) -> Path | None:
-    """Assembly of the original functions of one C unit, in address order."""
+    """Assembly of the original functions of one C unit, in address order, then the
+    data splat wrote for it (`.data, <unit>` entries and the like), so that objdiff
+    compares the unit's data too."""
     asm_root = Path("asm") / version / module
     funcs = [f for d in ("matchings", "nonmatchings") for f in (ROOT / asm_root / d / unit).glob("*.s")]
-    if not funcs:
+    data = sorted((ROOT / asm_root / "data" / Path(unit).parent).glob(f"{Path(unit).name}.*.s"))
+    if funcs:
+        # the function files already hold the rodata splat migrated into them
+        data = [f for f in data if not f.name.endswith(".rodata.s")]
+    if not funcs and not data:
         return None
     funcs = sorted((f.relative_to(ROOT) for f in funcs), key=function_vram)
     out = build_dir / "target" / f"{unit}.s"
     (ROOT / out).parent.mkdir(parents=True, exist_ok=True)
     lines = ['.include "macro.inc"', ".set noat", ".set noreorder", '.section .text, "ax"']
     # Copied, not included: assemble.py turns VFPU instructions into words in this file only
-    text = "\n".join(lines + [(ROOT / f).read_text() for f in funcs]) + "\n"
+    # (each data file opens its own section; its include of macro.inc is already above;
+    # `nonmatching` would add a `D_x.NON_MATCHING` symbol objdiff counts as unmatched data)
+    data_text = [re.sub(r'^(\.include "macro\.inc"|nonmatching \S+)\n', "", f.read_text(), flags=re.M)
+                 for f in data]
+    text = "\n".join(lines + [(ROOT / f).read_text() for f in funcs] + data_text) + "\n"
     # Jump tables: the compiler's object refers to `function + offset`, GNU as would
     # turn a local label into `.text + offset`, and objdiff compares the addends as
     # data. Write each entry the compiler's way so that an identical table scores 100 %.
