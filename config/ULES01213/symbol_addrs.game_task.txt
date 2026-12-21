@@ -1,14 +1,14 @@
 // game_task.ovl only (overlays of one slot share addresses).
 // func_09AF1BA8_game_task is a vtable tail call (jr $t9, no frame) followed by
 // a second function that has no label of its own: both sizes are given so
-// splat ends the first one at its padding nop.
-func_09AF1BA8_game_task = 0x09AF1BA8; // type:func size:0x20
-func_09AF1BC8_game_task = 0x09AF1BC8; // type:func size:0x60
+// splat ends each function before its alignment nop.
+func_09AF1BA8_game_task = 0x09AF1BA8; // type:func size:0x1C
+func_09AF1BC8_game_task = 0x09AF1BC8; // type:func size:0x5C
 // The same shape at func_09B0DDC8_game_task, followed by func_09B0DE58_game_task.
 func_09B0DDC8_game_task = 0x09B0DDC8; // type:func size:0x90
 func_09B0DE58_game_task = 0x09B0DE58; // type:func size:0x1B0
 // The same shape at func_09B60268_game_task, followed by func_09B60288_game_task.
-func_09B60268_game_task = 0x09B60268; // type:func size:0x20
+func_09B60268_game_task = 0x09B60268; // type:func size:0x1C
 func_09B60288_game_task = 0x09B60288; // type:func size:0x52C
 // thunks with one label: vtable tail calls (jr $t9, 0x10 each) and func_09B672F8
 func_09B672C8_game_task = 0x09B672C8; // type:func size:0x10
