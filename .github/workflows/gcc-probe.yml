@@ -45,7 +45,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: psp-gcc
-          key: psp-gcc-${{ matrix.gcc.version }}-${{ matrix.gcc.ref }}-1
+          key: psp-gcc-${{ matrix.gcc.version }}-${{ matrix.gcc.ref }}-2
 
       - name: Build
         if: steps.cache.outputs.cache-hit != 'true'
@@ -70,7 +70,12 @@ jobs:
             --disable-libssp --disable-nls --disable-threads MAKEINFO=true >/dev/null
           make -j4 all-gcc MAKEINFO=true >/dev/null 2>build.err || { tail -n 60 build.err; exit 1; }
           make install-gcc MAKEINFO=true >/dev/null
-          /out/bin/psp-gcc --version | head -n 1
+          # cc1 links the host gmp/mpfr/mpc: ship them with it
+          mkdir -p /out/hostlib
+          for l in libgmp.so.10 libmpfr.so.4 libmpc.so.3; do
+            f=$(find /usr/lib -name "$l" | head -n 1); [ -n "$f" ] && cp -L "$f" /out/hostlib/
+          done
+          LD_LIBRARY_PATH=/out/hostlib /out/bin/psp-gcc --version | head -n 1
           EOS
           docker run --rm -v "$PWD/psp-gcc:/out" -v "$PWD/build.sh:/build.sh" ubuntu:14.04 \
             bash /build.sh "${{ matrix.gcc.version }}" "${{ matrix.gcc.ref }}"
@@ -103,10 +108,10 @@ jobs:
 
       - name: Prepare
         run: |
+          # the probe only reads the original image and needs objdump
           cp -a /orig/. ./orig/
           pip install -r tools/requirements.txt
-          python tools/configure.py
-          ninja
+          python tools/psp/download_tool.py binutils v0.10 --path tools/binutils
 
       - name: Compiler
         uses: actions/download-artifact@v4
@@ -128,6 +133,7 @@ jobs:
           FLAGS: ${{ inputs.flags }}
         run: |
           base="tools/compilers/psp-gcc-${{ matrix.gcc.version }}"
+          export LD_LIBRARY_PATH="$(pwd)/$base/hostlib"
           cc="$base/bin/psp-gcc"
           "$cc" --version | head -n 1
           extra=""
