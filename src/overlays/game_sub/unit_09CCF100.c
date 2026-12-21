@@ -1,6 +1,7 @@
 /* unit_09CCF100: module game_sub (ULES01213), data 0x09CCF100-0x09CD0568
  * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label; element types from the code's accesses, raw words elsewhere.
+ * one global per label; element types from the code's accesses, raw words elsewhere;
+ * pointer tables with null entries typed from the code that indexes them (D_09CCF2C8, D_09CCFDD8, D_09CCFEB8).
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
@@ -156,9 +157,9 @@ u32 D_09CCF2C0_game_sub[2] = {
     0x00212010, 0x00000000,
 };
 
-u32 D_09CCF2C8_game_sub[8] = {
-    (u32)&D_09CCF248_game_sub, (u32)&D_09CCF258_game_sub, (u32)&D_09CCF270_game_sub, (u32)&D_09CCF290_game_sub,
-    (u32)&D_09CCF2B0_game_sub, (u32)&D_09CCF2B8_game_sub, (u32)&D_09CCF2C0_game_sub, 0x00000000,
+void *D_09CCF2C8_game_sub[8] = {
+    D_09CCF248_game_sub, D_09CCF258_game_sub, D_09CCF270_game_sub, D_09CCF290_game_sub,
+    D_09CCF2B0_game_sub, D_09CCF2B8_game_sub, D_09CCF2C0_game_sub, 0,
 };
 
 s8 D_09CCF2E8_game_sub[8] = {
@@ -570,9 +571,9 @@ u32 D_09CCFDD0_game_sub[2] = {
     0x000E0D0C, 0x00000000,
 };
 
-u32 D_09CCFDD8_game_sub[8] = {
-    (u32)&D_09CCFD78_game_sub, (u32)&D_09CCFD80_game_sub, (u32)&D_09CCFD88_game_sub, (u32)&D_09CCFD98_game_sub,
-    (u32)&D_09CCFDA8_game_sub, (u32)&D_09CCFDB8_game_sub, (u32)&D_09CCFDD0_game_sub, 0x00000000,
+void *D_09CCFDD8_game_sub[8] = {
+    D_09CCFD78_game_sub, D_09CCFD80_game_sub, D_09CCFD88_game_sub, D_09CCFD98_game_sub,
+    D_09CCFDA8_game_sub, D_09CCFDB8_game_sub, D_09CCFDD0_game_sub, 0,
 };
 
 s8 D_09CCFDF8_game_sub[8] = {
@@ -616,9 +617,9 @@ u32 D_09CCFEB0_game_sub[2] = {
     0x00001301, 0x00000000,
 };
 
-u32 D_09CCFEB8_game_sub[6] = {
-    (u32)&D_09CCFE70_game_sub, (u32)&D_09CCFE80_game_sub, (u32)&D_09CCFE90_game_sub, (u32)&D_09CCFEA0_game_sub,
-    (u32)&D_09CCFEB0_game_sub, 0x00000000,
+void *D_09CCFEB8_game_sub[6] = {
+    D_09CCFE70_game_sub, D_09CCFE80_game_sub, D_09CCFE90_game_sub, D_09CCFEA0_game_sub,
+    D_09CCFEB0_game_sub, 0,
 };
 
 u8 D_09CCFED0_game_sub[8] = {

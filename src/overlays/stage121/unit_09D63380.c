@@ -1,10 +1,72 @@
 /* unit_09D63380: module stage121 (ULES01213), data 0x09D63380-0x09D63700
  * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label; element types from the code's accesses, raw words elsewhere.
+ * one global per label; the stage descriptor (vtable slot 0x28) and its tables typed.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef signed int s32;
+typedef float f32;
+
+/* Spot read with a 0x18-byte stride from descriptor field 0x10, count at 0x3E:
+ * func_09AAF190_lobby_task (Spot: x, y, z, r), func_088CA558 (lhu at 2 and 0x16). */
+typedef struct {
+    u16 unk0;
+    u16 unk2;
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+    f32 unk10;
+    u16 unk14;
+    u16 unk16;
+} UnkRec18;
+
+/* Record read with a 0x20-byte stride from descriptor field 0x34, count at 0x3F:
+ * func_088CA558, func_088CA39C (Rec), func_088C6D2C; unk10 is the vector read
+ * with lv.q by func_08884E44 (through func_088C6BCC). */
+typedef struct {
+    u32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    f32 unk10[4];
+} UnkRec20;
+
+/* Stage descriptor, returned by the function at vtable offset 0x28 of the stage
+ * object: func_088CA558, func_09AAF190_lobby_task (0x10, s8 count 0x3E),
+ * func_09A6EDE0_game_task (s16 0x14), func_088CB004 (s16 0x26), func_088CC478
+ * (0x28, 0x2C), func_088CAB34 (0x30), func_088CA508 (0x34, 0x3F),
+ * func_088CC508 (0x38, 0x40), func_088840A8 (0x38, 0x40), func_088405E4 (0x3C),
+ * func_088CAB64 (0x3D). */
+typedef struct {
+    u32 unk0;
+    u32 unk4;
+    u32 unk8;
+    void *unkC;
+    void *unk10;
+    s16 unk14;
+    u16 unk16;
+    u32 unk18;
+    u32 unk1C;
+    u32 unk20;
+    u16 unk24;
+    s16 unk26;
+    void *unk28;
+    void *unk2C;
+    void *unk30;
+    void *unk34;
+    void *unk38;
+    u8 unk3C;
+    u8 unk3D;
+    s8 unk3E;
+    u8 unk3F;
+    u8 unk40;
+    u8 unk41[3];
+    u32 unk44;
+} UnkRec48;
 
 extern u32 D_09D63380_stage121[4];
 extern u32 D_09D63390_stage121[4];
@@ -15,9 +77,9 @@ extern u32 D_09D633C0_stage121[4];
 extern u32 D_09D633E8_stage121[2];
 extern u32 D_09D633F0_stage121[12];
 extern u32 D_09D63420_stage121[24];
-extern u32 D_09D63480_stage121[30];
+extern UnkRec18 D_09D63480_stage121[5];
 extern u32 D_09D634F8_stage121[14];
-extern u32 D_09D63530_stage121[8];
+extern UnkRec20 D_09D63530_stage121[1];
 extern u32 D_09D63598_stage121[12];
 extern u32 D_09D635C8_stage121[2];
 extern u32 D_09D635D0_stage121[8];
@@ -72,15 +134,12 @@ u32 D_09D63420_stage121[24] = {
     0x3DCCCCCD, 0x3DCCCCCD, 0x3DCCCCCD, 0x00000000,
 };
 
-u32 D_09D63480_stage121[30] = {
-    0x00170000, 0x4613B800, 0xC39C0000, 0x463C5400,
-    0x43F50000, 0x00000000, 0x00170000, 0x460FA000,
-    0xC39C0000, 0x463BFC00, 0x43F50000, 0x00000000,
-    0x001E0000, 0x4611B800, 0xC1F00000, 0x460E4400,
-    0x43960000, 0x00008000, 0x00180000, 0x461FCC00,
-    0x00000000, 0x46137C00, 0x43480000, 0x00000000,
-    0x00210000, 0x4624E400, 0x00000000, 0x4617B800,
-    0x43480000, 0x00000000,
+UnkRec18 D_09D63480_stage121[5] = {
+    { 0x0000, 0x0017, 9454.0f, -312.0f, 12053.0f, 490.0f, 0x0000, 0x0000 },
+    { 0x0000, 0x0017, 9192.0f, -312.0f, 12031.0f, 490.0f, 0x0000, 0x0000 },
+    { 0x0000, 0x001E, 9326.0f, -30.0f, 9105.0f, 300.0f, 0x8000, 0x0000 },
+    { 0x0000, 0x0018, 10227.0f, 0.0f, 9439.0f, 200.0f, 0x0000, 0x0000 },
+    { 0x0000, 0x0021, 10553.0f, 0.0f, 9710.0f, 200.0f, 0x0000, 0x0000 },
 };
 
 u32 D_09D634F8_stage121[14] = {
@@ -90,17 +149,18 @@ u32 D_09D634F8_stage121[14] = {
     0x0000C000, 0x00000000,
 };
 
-u32 D_09D63530_stage121[8] = {
-    0x0000001F, 0x00000006, 0x00000049, 0x0000000B,
-    0x46103200, 0x43480000, 0x46509066, 0x00000000,
+UnkRec20 D_09D63530_stage121[1] = {
+    {
+        0x0000001F, 0x00000006, 0x00000049, 0x0000000B,
+        { 9228.5f, 200.0f, 13348.1f, 0.0f },
+    },
 };
 
-u32 D_09D63550_stage121[18] = {
-    0x00000000, 0x00000000, 0x00000000, (u32)&D_09D633E8_stage121,
-    (u32)&D_09D63480_stage121, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF,
-    0xFFFFFFFF, 0xFFFFFFFF, (u32)&D_09D633F0_stage121, (u32)&D_09D63420_stage121,
-    (u32)&D_09D634F8_stage121, (u32)&D_09D63530_stage121, 0x00000000, 0x01050100,
-    0x00000000, 0x00000000,
+UnkRec48 D_09D63550_stage121 = {
+    0x00000000, 0x00000000, 0x00000000, &D_09D633E8_stage121, &D_09D63480_stage121, -1,
+    0xFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFF, -1, &D_09D633F0_stage121,
+    &D_09D63420_stage121, &D_09D634F8_stage121, &D_09D63530_stage121, 0, 0x00, 0x01, 5,
+    0x01, 0x00, { 0x00, 0x00, 0x00 }, 0x00000000,
 };
 
 u32 D_09D63598_stage121[12] = {

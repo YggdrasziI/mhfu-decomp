@@ -1,6 +1,7 @@
 /* unit_0893329C: module boot (ULES01213), data 0x0893329C-0x089384F4
  * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label; element types from the code's accesses, raw words elsewhere.
+ * one global per label; element types from the code's accesses, raw words elsewhere;
+ * pairs, vectors and boxes typed from func_08812A08, func_088883C0, func_0882FC50.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
@@ -10,6 +11,34 @@ typedef signed int s32;
 typedef unsigned short u16;
 typedef float f32;
 typedef double f64;
+typedef signed char s8;
+
+/* {x, y} pair: func_08812A08 (V2). */
+typedef struct {
+    f32 unk0;
+    f32 unk4;
+} UnkRec8;
+
+/* Vector read with lv.q: func_088883C0 (Vec). */
+typedef struct {
+    f32 unk0;
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+} UnkRec10;
+
+/* Box, second argument of func_0882FC50 (Box), from func_088172D8; the reader
+ * also reads byte 0x10, past these globals. */
+typedef struct {
+    u16 unk0;
+    u16 unk2;
+    u16 unk4;
+    u16 unk6;
+    u8 unk8;
+    u8 unk9;
+    s8 unkA;
+    u8 unkB;
+} UnkRecC;
 
 extern u32 D_0893329C[5];
 extern u32 D_089332C8[154];
@@ -818,8 +847,8 @@ f64 D_08933A70[1] = {
     0.0,
 };
 
-u32 D_08933A78[2] = {
-    0xC2480000, 0x00000000,
+UnkRec8 D_08933A78 = {
+    -50.0f, 0.0f,
 };
 
 f64 D_08933A80[1] = {
@@ -847,12 +876,12 @@ f32 D_08933AA8[6] = {
     0.0f, 0.0f,
 };
 
-u32 D_08933AC0[4] = {
-    0x00000000, 0x00000000, 0x43A00000, 0x00000000,
+UnkRec10 D_08933AC0 = {
+    0.0f, 0.0f, 320.0f, 0.0f,
 };
 
-u32 D_08933AD0[4] = {
-    0x00000000, 0x00000000, 0xC47A0000, 0x00000000,
+UnkRec10 D_08933AD0 = {
+    0.0f, 0.0f, -1000.0f, 0.0f,
 };
 
 u32 D_08933AE0[9] = {
@@ -2274,8 +2303,8 @@ u16 D_0893843E[29] __attribute__((aligned(2))) = {
 
 char D_08938478[4] = "%s";
 
-u32 D_0893847C[3] = {
-    0x00280080, 0x003000C8, 0x01050E0E,
+UnkRecC D_0893847C = {
+    0x0080, 0x0028, 0x00C8, 0x0030, 0x0E, 0x0E, 5, 0x01,
 };
 
 u16 D_08938488[2] = {
@@ -2286,8 +2315,8 @@ s32 D_0893848C[1] = {
     16,
 };
 
-u32 D_08938490[3] = {
-    0x00580080, 0x003000C8, 0x01050E0E,
+UnkRecC D_08938490 = {
+    0x0080, 0x0058, 0x00C8, 0x0030, 0x0E, 0x0E, 5, 0x01,
 };
 
 u16 D_0893849C[1] = {
@@ -2334,8 +2363,8 @@ s16 D_089384C0[6] = {
     9, 2, -14844, 2202, -16320, -32768,
 };
 
-u32 D_089384CC[3] = {
-    0x002800A8, 0x003000A0, 0x01050E0E,
+UnkRecC D_089384CC = {
+    0x00A8, 0x0028, 0x00A0, 0x0030, 0x0E, 0x0E, 5, 0x01,
 };
 
 u16 D_089384D8[1] = {
@@ -2346,8 +2375,8 @@ u16 D_089384DA[3] __attribute__((aligned(2))) = {
     0x0031, 0x0010, 0x0000,
 };
 
-u32 D_089384E0[3] = {
-    0x005800A8, 0x003000A0, 0x01050E0E,
+UnkRecC D_089384E0 = {
+    0x00A8, 0x0058, 0x00A0, 0x0030, 0x0E, 0x0E, 5, 0x01,
 };
 
 u16 D_089384EC[2] = {

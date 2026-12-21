@@ -1,6 +1,7 @@
 /* unit_09A9DC88: module download_task (ULES01213), data 0x09A9DC88-0x09AA7FB8
  * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label; element types from the code's accesses, raw words elsewhere.
+ * one global per label; element types from the code's accesses, raw words elsewhere;
+ * rectangles, keywords, colour names and tag tables typed from the code that reads them.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
@@ -8,6 +9,43 @@ typedef unsigned char u8;
 typedef signed short s16;
 typedef signed int s32;
 typedef unsigned short u16;
+
+/* {x, y, w, h} rectangle: func_09A84760_download_task (Rect), passed to
+ * func_09A846C8_download_task. */
+typedef struct {
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+} UnkRec8;
+
+/* Keyword {name, length, id}: func_09A8D380_download_task (Key) compares the
+ * lower-case word with name over length bytes and returns id; tables passed by
+ * func_09A86B80, func_09A89978, func_09A8AAA0, func_09A8BA80, func_09A8BB08,
+ * func_09A8C1C8, func_09A8C250 (all _download_task). */
+typedef struct {
+    void *unk0;
+    u8 unk4;
+    u8 unk5;
+} UnkRec8_2;
+
+/* Colour name {name, length, r, g, b}: func_09A8CE90_download_task (Color). */
+typedef struct {
+    void *unk0;
+    u8 unk4;
+    u8 unk5;
+    u8 unk6;
+    u8 unk7;
+} UnkRec8_3;
+
+/* Tag {name, length + 1, id, reader}: func_09A873A0_download_task (Tag), the
+ * tables listed with their counts in D_09A9F610 (func_09A87C58_download_task). */
+typedef struct {
+    void *unk0;
+    s32 unk4;
+    s32 unk8;
+    void *unkC;
+} UnkRec10;
 
 extern char D_09A9DFE8_download_task[8];
 extern char D_09A9DFF0_download_task[8];
@@ -42,7 +80,7 @@ extern char D_09A9E238_download_task[8];
 extern char D_09A9E240_download_task[8];
 extern char D_09A9E248_download_task[8];
 extern char D_09A9E250_download_task[8];
-extern u32 D_09A9E258_download_task[48];
+extern UnkRec10 D_09A9E258_download_task[12];
 extern char D_09A9E318_download_task[8];
 extern char D_09A9E320_download_task[8];
 extern char D_09A9E328_download_task[8];
@@ -129,23 +167,23 @@ extern char D_09A9E600_download_task[8];
 extern char D_09A9E608_download_task[8];
 extern char D_09A9E610_download_task[8];
 extern char D_09A9E618_download_task[16];
-extern u32 D_09A9E628_download_task[348];
+extern UnkRec10 D_09A9E628_download_task[87];
 extern char D_09A9EB98_download_task[8];
 extern char D_09A9EBA0_download_task[8];
 extern char D_09A9EBA8_download_task[8];
 extern char D_09A9EBB0_download_task[8];
 extern char D_09A9EBB8_download_task[8];
-extern u32 D_09A9EBC0_download_task[20];
+extern UnkRec10 D_09A9EBC0_download_task[5];
 extern char D_09A9EC10_download_task[8];
-extern u32 D_09A9EC18_download_task[8];
+extern UnkRec10 D_09A9EC18_download_task[2];
 extern char D_09A9EC38_download_task[16];
-extern u32 D_09A9EC48_download_task[12];
+extern UnkRec10 D_09A9EC48_download_task[3];
 extern char D_09A9EC78_download_task[16];
-extern u32 D_09A9EC88_download_task[12];
+extern UnkRec10 D_09A9EC88_download_task[3];
 extern char D_09A9ECB8_download_task[8];
-extern u32 D_09A9ECC0_download_task[8];
-extern u32 D_09A9ECE0_download_task[4];
-extern u32 D_09A9ECF0_download_task[4];
+extern UnkRec10 D_09A9ECC0_download_task[2];
+extern UnkRec10 D_09A9ECE0_download_task[1];
+extern UnkRec10 D_09A9ECF0_download_task[1];
 extern char D_09A9ED00_download_task[16];
 extern char D_09A9ED10_download_task[8];
 extern char D_09A9ED18_download_task[16];
@@ -154,23 +192,23 @@ extern char D_09A9ED38_download_task[8];
 extern char D_09A9ED40_download_task[8];
 extern char D_09A9ED48_download_task[8];
 extern char D_09A9ED50_download_task[16];
-extern u32 D_09A9ED60_download_task[36];
+extern UnkRec10 D_09A9ED60_download_task[9];
 extern char D_09A9EDF0_download_task[8];
-extern u32 D_09A9EDF8_download_task[16];
+extern UnkRec10 D_09A9EDF8_download_task[4];
 extern char D_09A9EE38_download_task[8];
 extern char D_09A9EE40_download_task[8];
 extern char D_09A9EE48_download_task[8];
-extern u32 D_09A9EE50_download_task[40];
-extern u32 D_09A9EEF0_download_task[40];
-extern u32 D_09A9EF90_download_task[8];
+extern UnkRec10 D_09A9EE50_download_task[10];
+extern UnkRec10 D_09A9EEF0_download_task[10];
+extern UnkRec10 D_09A9EF90_download_task[2];
 extern char D_09A9EFB0_download_task[16];
 extern char D_09A9EFC0_download_task[8];
 extern char D_09A9EFC8_download_task[8];
 extern char D_09A9EFD0_download_task[8];
-extern u32 D_09A9EFD8_download_task[20];
+extern UnkRec10 D_09A9EFD8_download_task[5];
 extern char D_09A9F028_download_task[8];
 extern char D_09A9F030_download_task[8];
-extern u32 D_09A9F038_download_task[20];
+extern UnkRec10 D_09A9F038_download_task[5];
 extern char D_09A9F088_download_task[8];
 extern char D_09A9F090_download_task[8];
 extern char D_09A9F098_download_task[16];
@@ -178,30 +216,30 @@ extern char D_09A9F0A8_download_task[8];
 extern char D_09A9F0B0_download_task[16];
 extern char D_09A9F0C0_download_task[8];
 extern char D_09A9F0C8_download_task[8];
-extern u32 D_09A9F0D0_download_task[32];
+extern UnkRec10 D_09A9F0D0_download_task[8];
 extern char D_09A9F150_download_task[8];
-extern u32 D_09A9F158_download_task[12];
+extern UnkRec10 D_09A9F158_download_task[3];
 extern char D_09A9F188_download_task[8];
 extern char D_09A9F190_download_task[8];
 extern char D_09A9F198_download_task[16];
 extern char D_09A9F1A8_download_task[8];
 extern char D_09A9F1B0_download_task[8];
 extern char D_09A9F1B8_download_task[8];
-extern u32 D_09A9F1C0_download_task[48];
-extern u32 D_09A9F280_download_task[8];
+extern UnkRec10 D_09A9F1C0_download_task[12];
+extern UnkRec10 D_09A9F280_download_task[2];
 extern char D_09A9F2A0_download_task[16];
 extern char D_09A9F2B0_download_task[16];
 extern char D_09A9F2C0_download_task[16];
 extern char D_09A9F2D0_download_task[16];
-extern u32 D_09A9F2E0_download_task[24];
+extern UnkRec10 D_09A9F2E0_download_task[6];
 extern char D_09A9F340_download_task[16];
-extern u32 D_09A9F350_download_task[104];
-extern u32 D_09A9F4F0_download_task[12];
+extern UnkRec10 D_09A9F350_download_task[26];
+extern UnkRec10 D_09A9F4F0_download_task[3];
 extern char D_09A9F520_download_task[8];
-extern u32 D_09A9F528_download_task[20];
+extern UnkRec10 D_09A9F528_download_task[5];
 extern char D_09A9F578_download_task[8];
-extern u32 D_09A9F580_download_task[28];
-extern u32 D_09A9F5F0_download_task[8];
+extern UnkRec10 D_09A9F580_download_task[7];
+extern UnkRec10 D_09A9F5F0_download_task[2];
 extern char D_09A9F758_download_task[16];
 extern char D_09A9F768_download_task[8];
 extern char D_09A9F770_download_task[8];
@@ -1197,9 +1235,11 @@ s16 D_09A9DE40_download_task[16] = {
     2, 2, 2, 2, 3, 3, 3, 3,
 };
 
-u32 D_09A9DE60_download_task[8] = {
-    0x004C003C, 0x00000066, 0x004C003C, 0x000000A2,
-    0x004C003C, 0x004C0066, 0x004C003C, 0x004C00A2,
+UnkRec8 D_09A9DE60_download_task[4] = {
+    {60, 76, 102, 0},
+    {60, 76, 162, 0},
+    {60, 76, 102, 76},
+    {60, 76, 162, 76},
 };
 
 s16 D_09A9DE80_download_task[16] = {
@@ -1207,8 +1247,9 @@ s16 D_09A9DE80_download_task[16] = {
     1, 1, 1, 1, 1, 1, 1, 1,
 };
 
-u32 D_09A9DEA0_download_task[4] = {
-    0x00140020, 0x001400DE, 0x00140020, 0x000000DE,
+UnkRec8 D_09A9DEA0_download_task[2] = {
+    {32, 20, 222, 20},
+    {32, 20, 222, 0},
 };
 
 s16 D_09A9DEB0_download_task[16] = {
@@ -1216,9 +1257,10 @@ s16 D_09A9DEB0_download_task[16] = {
     2, 2, 2, 2, 2, 2, 2, 2,
 };
 
-u32 D_09A9DED0_download_task[6] = {
-    0x001A001A, 0x00BA0000, 0x001A001A, 0x00BA001A,
-    0x001A001A, 0x00BA0034,
+UnkRec8 D_09A9DED0_download_task[3] = {
+    {26, 26, 0, 186},
+    {26, 26, 26, 186},
+    {26, 26, 52, 186},
 };
 
 s16 D_09A9DEE8_download_task[16] = {
@@ -1226,27 +1268,26 @@ s16 D_09A9DEE8_download_task[16] = {
     2, 2, 3, 3, 3, 3, 3, 3,
 };
 
-u32 D_09A9DF08_download_task[8] = {
-    0x00010001, 0x00000000, 0x001A001A, 0x00D40000,
-    0x001A001A, 0x00D4001A, 0x001A001A, 0x00D40034,
+UnkRec8 D_09A9DF08_download_task[4] = {
+    {1, 1, 0, 0},
+    {26, 26, 0, 212},
+    {26, 26, 26, 212},
+    {26, 26, 52, 212},
 };
 
 s16 D_09A9DF28_download_task[4] = {
     0, 1, 0, 2,
 };
 
-u32 D_09A9DF30_download_task[6] = {
-    0x003E0066, 0x003E0000, 0x003E0066, 0x00000000,
-    0x003E0066, 0x007C0000,
+UnkRec8 D_09A9DF30_download_task[3] = {
+    {102, 62, 0, 62},
+    {102, 62, 0, 0},
+    {102, 62, 0, 124},
 };
 
-u32 D_09A9DF48_download_task[2] = {
-    0x003E002E, 0x00980094,
-};
+UnkRec8 D_09A9DF48_download_task = {46, 62, 148, 152};
 
-u32 D_09A9DF50_download_task[2] = {
-    0x00200032, 0x00D60094,
-};
+UnkRec8 D_09A9DF50_download_task = {50, 32, 148, 214};
 
 u32 D_09A9DF58_download_task[36] = {
     0x0054002E, 0x00980066, (u32)&func_09A7EAB0_download_task, (u32)&func_09A7F6E8_download_task,
@@ -1302,18 +1343,28 @@ char D_09A9E0B0_download_task[16] = "PIG_CHAR";
 
 char D_09A9E0C0_download_task[16] = "MOVE_CHAR";
 
-u32 D_09A9E0D0_download_task[42] = {
-    (u32)&D_09A9DFE8_download_task, 0x00000105, (u32)&D_09A9DFF0_download_task, 0x00000206,
-    (u32)&D_09A9DFF8_download_task, 0x00000305, (u32)&D_09A9E000_download_task, 0x00000404,
-    (u32)&D_09A9E008_download_task, 0x00000507, (u32)&D_09A9E010_download_task, 0x00000606,
-    (u32)&D_09A9E018_download_task, 0x00000706, (u32)&D_09A9E020_download_task, 0x00000806,
-    (u32)&D_09A9E028_download_task, 0x00000906, (u32)&D_09A9E030_download_task, 0x00000A09,
-    (u32)&D_09A9E040_download_task, 0x00000004, (u32)&D_09A9E048_download_task, 0x00000B0B,
-    (u32)&D_09A9E058_download_task, 0x00000C0B, (u32)&D_09A9E068_download_task, 0x00000D09,
-    (u32)&D_09A9E078_download_task, 0x00000E08, (u32)&D_09A9E088_download_task, 0x00000F08,
-    (u32)&D_09A9E098_download_task, 0x00001006, (u32)&D_09A9E0A0_download_task, 0x00001107,
-    (u32)&D_09A9E0A8_download_task, 0x00001207, (u32)&D_09A9E0B0_download_task, 0x00001308,
-    (u32)&D_09A9E0C0_download_task, 0x00001409,
+UnkRec8_2 D_09A9E0D0_download_task[21] = {
+    {D_09A9DFE8_download_task, 5, 1},
+    {D_09A9DFF0_download_task, 6, 2},
+    {D_09A9DFF8_download_task, 5, 3},
+    {D_09A9E000_download_task, 4, 4},
+    {D_09A9E008_download_task, 7, 5},
+    {D_09A9E010_download_task, 6, 6},
+    {D_09A9E018_download_task, 6, 7},
+    {D_09A9E020_download_task, 6, 8},
+    {D_09A9E028_download_task, 6, 9},
+    {D_09A9E030_download_task, 9, 10},
+    {D_09A9E040_download_task, 4, 0},
+    {D_09A9E048_download_task, 11, 11},
+    {D_09A9E058_download_task, 11, 12},
+    {D_09A9E068_download_task, 9, 13},
+    {D_09A9E078_download_task, 8, 14},
+    {D_09A9E088_download_task, 8, 15},
+    {D_09A9E098_download_task, 6, 16},
+    {D_09A9E0A0_download_task, 7, 17},
+    {D_09A9E0A8_download_task, 7, 18},
+    {D_09A9E0B0_download_task, 8, 19},
+    {D_09A9E0C0_download_task, 9, 20},
 };
 
 char D_09A9E178_download_task[8] = "=";
@@ -1376,19 +1427,19 @@ char D_09A9E248_download_task[8] = "<BODY ";
 
 char D_09A9E250_download_task[8] = "<BODY>";
 
-u32 D_09A9E258_download_task[48] = {
-    (u32)&D_09A9E1F8_download_task, 0x00000005, 0x00000000, (u32)&func_09A88618_download_task,
-    (u32)&D_09A9E200_download_task, 0x00000007, 0x00000013, (u32)&func_09A88618_download_task,
-    (u32)&D_09A9E208_download_task, 0x00000007, 0x00000001, (u32)&func_09A88620_download_task,
-    (u32)&D_09A9E210_download_task, 0x00000008, 0x00000001, (u32)&func_09A88728_download_task,
-    (u32)&D_09A9E218_download_task, 0x00000007, 0x00000001, (u32)&func_09A88750_download_task,
-    (u32)&D_09A9E220_download_task, 0x00000008, 0x00000001, (u32)&func_09A88750_download_task,
-    (u32)&D_09A9E228_download_task, 0x00000007, 0x0000000D, (u32)&func_09A8A678_download_task,
-    (u32)&D_09A9E230_download_task, 0x00000008, 0x00000002, (u32)&func_09A88750_download_task,
-    (u32)&D_09A9E238_download_task, 0x00000007, 0x00000003, (u32)&func_09A88750_download_task,
-    (u32)&D_09A9E240_download_task, 0x00000007, 0x00000001, (u32)&func_09A88750_download_task,
-    (u32)&D_09A9E248_download_task, 0x00000007, 0x00000004, (u32)&func_09A88750_download_task,
-    (u32)&D_09A9E250_download_task, 0x00000007, 0x00000002, (u32)&func_09A89438_download_task,
+UnkRec10 D_09A9E258_download_task[12] = {
+    {D_09A9E1F8_download_task, 5, 0, func_09A88618_download_task},
+    {D_09A9E200_download_task, 7, 19, func_09A88618_download_task},
+    {D_09A9E208_download_task, 7, 1, func_09A88620_download_task},
+    {D_09A9E210_download_task, 8, 1, func_09A88728_download_task},
+    {D_09A9E218_download_task, 7, 1, func_09A88750_download_task},
+    {D_09A9E220_download_task, 8, 1, func_09A88750_download_task},
+    {D_09A9E228_download_task, 7, 13, func_09A8A678_download_task},
+    {D_09A9E230_download_task, 8, 2, func_09A88750_download_task},
+    {D_09A9E238_download_task, 7, 3, func_09A88750_download_task},
+    {D_09A9E240_download_task, 7, 1, func_09A88750_download_task},
+    {D_09A9E248_download_task, 7, 4, func_09A88750_download_task},
+    {D_09A9E250_download_task, 7, 2, func_09A89438_download_task},
 };
 
 char D_09A9E318_download_task[8] = "<TD ";
@@ -1563,94 +1614,94 @@ char D_09A9E610_download_task[8] = "<AREA";
 
 char D_09A9E618_download_task[16] = "<BASEFONT ";
 
-u32 D_09A9E628_download_task[348] = {
-    (u32)&D_09A9E1F8_download_task, 0x00000005, 0x00000000, (u32)&func_09A88618_download_task,
-    (u32)&D_09A9E318_download_task, 0x00000005, 0x00000011, (u32)&func_09A8BF48_download_task,
-    (u32)&D_09A9E320_download_task, 0x00000005, 0x00000002, (u32)&func_09A8BFB8_download_task,
-    (u32)&D_09A9E328_download_task, 0x00000006, 0x00000002, (u32)&func_09A8C648_download_task,
-    (u32)&D_09A9E330_download_task, 0x00000005, 0x0000000F, (u32)&func_09A8B928_download_task,
-    (u32)&D_09A9E338_download_task, 0x00000005, 0x00000002, (u32)&func_09A8B998_download_task,
-    (u32)&D_09A9E340_download_task, 0x00000006, 0x00000002, (u32)&func_09A8BC10_download_task,
-    (u32)&D_09A9E348_download_task, 0x00000005, 0x00000010, (u32)&func_09A8BDD8_download_task,
-    (u32)&D_09A9E350_download_task, 0x00000005, 0x00000002, (u32)&func_09A8BE88_download_task,
-    (u32)&D_09A9E358_download_task, 0x00000006, 0x00000002, (u32)&func_09A8C648_download_task,
-    (u32)&D_09A9E360_download_task, 0x00000008, 0x0000000E, (u32)&func_09A8AEA0_download_task,
-    (u32)&D_09A9E368_download_task, 0x00000008, 0x00000002, (u32)&func_09A8AF10_download_task,
-    (u32)&D_09A9E370_download_task, 0x00000009, 0x00000002, (u32)&func_09A8B468_download_task,
-    (u32)&D_09A9E380_download_task, 0x00000005, 0x0000000A, (u32)&func_09A8A0F0_download_task,
-    (u32)&D_09A9E388_download_task, 0x00000005, 0x00000002, (u32)&func_09A8A0A8_download_task,
-    (u32)&D_09A9E390_download_task, 0x00000004, 0x0000000B, (u32)&func_09A89E28_download_task,
-    (u32)&D_09A9E398_download_task, 0x00000007, 0x00000006, (u32)&func_09A8A298_download_task,
-    (u32)&D_09A9E3A0_download_task, 0x00000007, 0x00000002, (u32)&func_09A8A260_download_task,
-    (u32)&D_09A9E3A8_download_task, 0x00000008, 0x00000002, (u32)&func_09A8A400_download_task,
-    (u32)&D_09A9E3B0_download_task, 0x00000009, 0x00000002, (u32)&func_09A889A8_download_task,
-    (u32)&D_09A9E3C0_download_task, 0x0000000A, 0x00000002, (u32)&func_09A88A50_download_task,
-    (u32)&D_09A9E3D0_download_task, 0x00000005, 0x00000002, (u32)&func_09A88B88_download_task,
-    (u32)&D_09A9E3D8_download_task, 0x00000006, 0x00000002, (u32)&func_09A88DA0_download_task,
-    (u32)&D_09A9E3E0_download_task, 0x00000005, 0x00000002, (u32)&func_09A88E78_download_task,
-    (u32)&D_09A9E3E8_download_task, 0x00000006, 0x00000002, (u32)&func_09A88ED0_download_task,
-    (u32)&D_09A9E3F0_download_task, 0x00000005, 0x00000002, (u32)&func_09A88DF8_download_task,
-    (u32)&D_09A9E3F8_download_task, 0x00000006, 0x00000002, (u32)&func_09A88ED0_download_task,
-    (u32)&D_09A9E400_download_task, 0x00000007, 0x00000005, (u32)&func_09A89608_download_task,
-    (u32)&D_09A9E408_download_task, 0x00000008, 0x00000002, (u32)&func_09A88BE8_download_task,
-    (u32)&D_09A9E410_download_task, 0x00000006, 0x0000000C, (u32)&func_09A88F30_download_task,
-    (u32)&D_09A9E418_download_task, 0x00000006, 0x00000002, (u32)&func_09A88EF8_download_task,
-    (u32)&D_09A9E420_download_task, 0x00000005, 0x00000002, (u32)&func_09A88728_download_task,
-    (u32)&D_09A9E428_download_task, 0x00000004, 0x00000002, (u32)&func_09A88CC0_download_task,
-    (u32)&D_09A9E430_download_task, 0x00000005, 0x00000002, (u32)&func_09A88D38_download_task,
-    (u32)&D_09A9E438_download_task, 0x00000004, 0x00000002, (u32)&func_09A887F8_download_task,
-    (u32)&D_09A9E440_download_task, 0x00000005, 0x00000002, (u32)&func_09A88860_download_task,
-    (u32)&D_09A9E448_download_task, 0x00000008, 0x00000002, (u32)&func_09A898F8_download_task,
-    (u32)&D_09A9E450_download_task, 0x00000008, 0x00000007, (u32)&func_09A89938_download_task,
-    (u32)&D_09A9E458_download_task, 0x00000009, 0x00000008, (u32)&func_09A8A578_download_task,
-    (u32)&D_09A9E468_download_task, 0x00000009, 0x00000009, (u32)&func_09A8A510_download_task,
-    (u32)&D_09A9E478_download_task, 0x00000005, 0x00000002, (u32)&func_09A8A020_download_task,
-    (u32)&D_09A9E480_download_task, 0x00000009, 0x00000002, (u32)&func_09A88940_download_task,
-    (u32)&D_09A9E490_download_task, 0x0000000A, 0x00000002, (u32)&func_09A88978_download_task,
-    (u32)&D_09A9E4A0_download_task, 0x00000004, 0x00000002, (u32)&func_09A88940_download_task,
-    (u32)&D_09A9E4A8_download_task, 0x00000005, 0x00000002, (u32)&func_09A88978_download_task,
-    (u32)&D_09A9E4B0_download_task, 0x00000004, 0x00000002, (u32)&func_09A888D8_download_task,
-    (u32)&D_09A9E4B8_download_task, 0x00000005, 0x00000002, (u32)&func_09A88910_download_task,
-    (u32)&D_09A9E4C0_download_task, 0x00000009, 0x00000002, (u32)&func_09A887F8_download_task,
-    (u32)&D_09A9E4D0_download_task, 0x0000000A, 0x00000002, (u32)&func_09A88860_download_task,
-    (u32)&D_09A9E4E0_download_task, 0x00000005, 0x00000002, (u32)&func_09A8ADB0_download_task,
-    (u32)&D_09A9E4E8_download_task, 0x00000005, 0x00000002, (u32)&func_09A8ADD8_download_task,
-    (u32)&D_09A9E4F0_download_task, 0x00000007, 0x00000002, (u32)&func_09A8AE00_download_task,
-    (u32)&D_09A9E4F8_download_task, 0x00000006, 0x00000002, (u32)&func_09A8AE28_download_task,
-    (u32)&D_09A9E500_download_task, 0x00000007, 0x00000002, (u32)&func_09A8AE50_download_task,
-    (u32)&D_09A9E508_download_task, 0x00000007, 0x00000002, (u32)&func_09A8AE00_download_task,
-    (u32)&D_09A9E510_download_task, 0x00000006, 0x00000002, (u32)&func_09A8AE00_download_task,
-    (u32)&D_09A9E518_download_task, 0x00000007, 0x00000002, (u32)&func_09A8AE78_download_task,
-    (u32)&D_09A9E520_download_task, 0x00000006, 0x00000002, (u32)&func_09A8AE78_download_task,
-    (u32)&D_09A9E528_download_task, 0x00000008, 0x00000001, (u32)&func_09A88728_download_task,
-    (u32)&D_09A9E530_download_task, 0x00000004, 0x00000002, (u32)&func_09A88AC8_download_task,
-    (u32)&D_09A9E538_download_task, 0x00000004, 0x00000002, (u32)&func_09A88AC8_download_task,
-    (u32)&D_09A9E540_download_task, 0x00000004, 0x00000002, (u32)&func_09A88AC8_download_task,
-    (u32)&D_09A9E548_download_task, 0x00000004, 0x00000002, (u32)&func_09A88AC8_download_task,
-    (u32)&D_09A9E550_download_task, 0x00000004, 0x00000002, (u32)&func_09A88AC8_download_task,
-    (u32)&D_09A9E558_download_task, 0x00000004, 0x00000002, (u32)&func_09A88AC8_download_task,
-    (u32)&D_09A9E560_download_task, 0x00000006, 0x00000002, (u32)&func_09A88B58_download_task,
-    (u32)&D_09A9E568_download_task, 0x00000006, 0x00000002, (u32)&func_09A88B58_download_task,
-    (u32)&D_09A9E570_download_task, 0x00000006, 0x00000002, (u32)&func_09A88B58_download_task,
-    (u32)&D_09A9E578_download_task, 0x00000006, 0x00000002, (u32)&func_09A88B58_download_task,
-    (u32)&D_09A9E580_download_task, 0x00000006, 0x00000002, (u32)&func_09A88B58_download_task,
-    (u32)&D_09A9E588_download_task, 0x00000006, 0x00000002, (u32)&func_09A88B58_download_task,
-    (u32)&D_09A9E590_download_task, 0x00000005, 0x00000002, (u32)&func_09A88B58_download_task,
-    (u32)&D_09A9E598_download_task, 0x00000009, 0x00000001, (u32)&func_09A88768_download_task,
-    (u32)&D_09A9E5A8_download_task, 0x00000006, 0x00000002, (u32)&func_09A8A948_download_task,
-    (u32)&D_09A9E5B0_download_task, 0x00000007, 0x00000002, (u32)&func_09A8A9C8_download_task,
-    (u32)&D_09A9E5B8_download_task, 0x00000005, 0x00000014, (u32)&func_09A8AA30_download_task,
-    (u32)&D_09A9E5C0_download_task, 0x00000007, 0x00000002, (u32)&func_09A8ABF0_download_task,
-    (u32)&D_09A9E5C8_download_task, 0x00000008, 0x00000002, (u32)&func_09A8ACE0_download_task,
-    (u32)&D_09A9E5D0_download_task, 0x00000009, 0x00000002, (u32)&func_09A8A400_download_task,
-    (u32)&D_09A9E5E0_download_task, 0x00000006, 0x00000002, (u32)&func_09A8AD48_download_task,
-    (u32)&D_09A9E5E8_download_task, 0x00000007, 0x00000002, (u32)&func_09A8A400_download_task,
-    (u32)&D_09A9E5F0_download_task, 0x00000008, 0x00000015, (u32)&func_09A88ED0_download_task,
-    (u32)&D_09A9E5F8_download_task, 0x00000007, 0x00000016, (u32)&func_09A88ED0_download_task,
-    (u32)&D_09A9E600_download_task, 0x00000005, 0x00000017, (u32)&func_09A88618_download_task,
-    (u32)&D_09A9E608_download_task, 0x00000007, 0x00000002, (u32)&func_09A890E8_download_task,
-    (u32)&D_09A9E610_download_task, 0x00000006, 0x00000018, (u32)&func_09A89120_download_task,
-    (u32)&D_09A9E618_download_task, 0x0000000B, 0x00000019, (u32)&func_09A8A430_download_task,
+UnkRec10 D_09A9E628_download_task[87] = {
+    {D_09A9E1F8_download_task, 5, 0, func_09A88618_download_task},
+    {D_09A9E318_download_task, 5, 17, func_09A8BF48_download_task},
+    {D_09A9E320_download_task, 5, 2, func_09A8BFB8_download_task},
+    {D_09A9E328_download_task, 6, 2, func_09A8C648_download_task},
+    {D_09A9E330_download_task, 5, 15, func_09A8B928_download_task},
+    {D_09A9E338_download_task, 5, 2, func_09A8B998_download_task},
+    {D_09A9E340_download_task, 6, 2, func_09A8BC10_download_task},
+    {D_09A9E348_download_task, 5, 16, func_09A8BDD8_download_task},
+    {D_09A9E350_download_task, 5, 2, func_09A8BE88_download_task},
+    {D_09A9E358_download_task, 6, 2, func_09A8C648_download_task},
+    {D_09A9E360_download_task, 8, 14, func_09A8AEA0_download_task},
+    {D_09A9E368_download_task, 8, 2, func_09A8AF10_download_task},
+    {D_09A9E370_download_task, 9, 2, func_09A8B468_download_task},
+    {D_09A9E380_download_task, 5, 10, func_09A8A0F0_download_task},
+    {D_09A9E388_download_task, 5, 2, func_09A8A0A8_download_task},
+    {D_09A9E390_download_task, 4, 11, func_09A89E28_download_task},
+    {D_09A9E398_download_task, 7, 6, func_09A8A298_download_task},
+    {D_09A9E3A0_download_task, 7, 2, func_09A8A260_download_task},
+    {D_09A9E3A8_download_task, 8, 2, func_09A8A400_download_task},
+    {D_09A9E3B0_download_task, 9, 2, func_09A889A8_download_task},
+    {D_09A9E3C0_download_task, 10, 2, func_09A88A50_download_task},
+    {D_09A9E3D0_download_task, 5, 2, func_09A88B88_download_task},
+    {D_09A9E3D8_download_task, 6, 2, func_09A88DA0_download_task},
+    {D_09A9E3E0_download_task, 5, 2, func_09A88E78_download_task},
+    {D_09A9E3E8_download_task, 6, 2, func_09A88ED0_download_task},
+    {D_09A9E3F0_download_task, 5, 2, func_09A88DF8_download_task},
+    {D_09A9E3F8_download_task, 6, 2, func_09A88ED0_download_task},
+    {D_09A9E400_download_task, 7, 5, func_09A89608_download_task},
+    {D_09A9E408_download_task, 8, 2, func_09A88BE8_download_task},
+    {D_09A9E410_download_task, 6, 12, func_09A88F30_download_task},
+    {D_09A9E418_download_task, 6, 2, func_09A88EF8_download_task},
+    {D_09A9E420_download_task, 5, 2, func_09A88728_download_task},
+    {D_09A9E428_download_task, 4, 2, func_09A88CC0_download_task},
+    {D_09A9E430_download_task, 5, 2, func_09A88D38_download_task},
+    {D_09A9E438_download_task, 4, 2, func_09A887F8_download_task},
+    {D_09A9E440_download_task, 5, 2, func_09A88860_download_task},
+    {D_09A9E448_download_task, 8, 2, func_09A898F8_download_task},
+    {D_09A9E450_download_task, 8, 7, func_09A89938_download_task},
+    {D_09A9E458_download_task, 9, 8, func_09A8A578_download_task},
+    {D_09A9E468_download_task, 9, 9, func_09A8A510_download_task},
+    {D_09A9E478_download_task, 5, 2, func_09A8A020_download_task},
+    {D_09A9E480_download_task, 9, 2, func_09A88940_download_task},
+    {D_09A9E490_download_task, 10, 2, func_09A88978_download_task},
+    {D_09A9E4A0_download_task, 4, 2, func_09A88940_download_task},
+    {D_09A9E4A8_download_task, 5, 2, func_09A88978_download_task},
+    {D_09A9E4B0_download_task, 4, 2, func_09A888D8_download_task},
+    {D_09A9E4B8_download_task, 5, 2, func_09A88910_download_task},
+    {D_09A9E4C0_download_task, 9, 2, func_09A887F8_download_task},
+    {D_09A9E4D0_download_task, 10, 2, func_09A88860_download_task},
+    {D_09A9E4E0_download_task, 5, 2, func_09A8ADB0_download_task},
+    {D_09A9E4E8_download_task, 5, 2, func_09A8ADD8_download_task},
+    {D_09A9E4F0_download_task, 7, 2, func_09A8AE00_download_task},
+    {D_09A9E4F8_download_task, 6, 2, func_09A8AE28_download_task},
+    {D_09A9E500_download_task, 7, 2, func_09A8AE50_download_task},
+    {D_09A9E508_download_task, 7, 2, func_09A8AE00_download_task},
+    {D_09A9E510_download_task, 6, 2, func_09A8AE00_download_task},
+    {D_09A9E518_download_task, 7, 2, func_09A8AE78_download_task},
+    {D_09A9E520_download_task, 6, 2, func_09A8AE78_download_task},
+    {D_09A9E528_download_task, 8, 1, func_09A88728_download_task},
+    {D_09A9E530_download_task, 4, 2, func_09A88AC8_download_task},
+    {D_09A9E538_download_task, 4, 2, func_09A88AC8_download_task},
+    {D_09A9E540_download_task, 4, 2, func_09A88AC8_download_task},
+    {D_09A9E548_download_task, 4, 2, func_09A88AC8_download_task},
+    {D_09A9E550_download_task, 4, 2, func_09A88AC8_download_task},
+    {D_09A9E558_download_task, 4, 2, func_09A88AC8_download_task},
+    {D_09A9E560_download_task, 6, 2, func_09A88B58_download_task},
+    {D_09A9E568_download_task, 6, 2, func_09A88B58_download_task},
+    {D_09A9E570_download_task, 6, 2, func_09A88B58_download_task},
+    {D_09A9E578_download_task, 6, 2, func_09A88B58_download_task},
+    {D_09A9E580_download_task, 6, 2, func_09A88B58_download_task},
+    {D_09A9E588_download_task, 6, 2, func_09A88B58_download_task},
+    {D_09A9E590_download_task, 5, 2, func_09A88B58_download_task},
+    {D_09A9E598_download_task, 9, 1, func_09A88768_download_task},
+    {D_09A9E5A8_download_task, 6, 2, func_09A8A948_download_task},
+    {D_09A9E5B0_download_task, 7, 2, func_09A8A9C8_download_task},
+    {D_09A9E5B8_download_task, 5, 20, func_09A8AA30_download_task},
+    {D_09A9E5C0_download_task, 7, 2, func_09A8ABF0_download_task},
+    {D_09A9E5C8_download_task, 8, 2, func_09A8ACE0_download_task},
+    {D_09A9E5D0_download_task, 9, 2, func_09A8A400_download_task},
+    {D_09A9E5E0_download_task, 6, 2, func_09A8AD48_download_task},
+    {D_09A9E5E8_download_task, 7, 2, func_09A8A400_download_task},
+    {D_09A9E5F0_download_task, 8, 21, func_09A88ED0_download_task},
+    {D_09A9E5F8_download_task, 7, 22, func_09A88ED0_download_task},
+    {D_09A9E600_download_task, 5, 23, func_09A88618_download_task},
+    {D_09A9E608_download_task, 7, 2, func_09A890E8_download_task},
+    {D_09A9E610_download_task, 6, 24, func_09A89120_download_task},
+    {D_09A9E618_download_task, 11, 25, func_09A8A430_download_task},
 };
 
 char D_09A9EB98_download_task[8] = ">";
@@ -1663,50 +1714,50 @@ char D_09A9EBB0_download_task[8] = "HREF";
 
 char D_09A9EBB8_download_task[8] = "ALT";
 
-u32 D_09A9EBC0_download_task[20] = {
-    (u32)&D_09A9EB98_download_task, 0x00000002, 0x00000002, (u32)&func_09A89300_download_task,
-    (u32)&D_09A9EBA0_download_task, 0x00000006, 0x00000018, (u32)&func_09A89150_download_task,
-    (u32)&D_09A9EBA8_download_task, 0x00000007, 0x00000018, (u32)&func_09A89180_download_task,
-    (u32)&D_09A9EBB0_download_task, 0x00000005, 0x00000018, (u32)&func_09A892A0_download_task,
-    (u32)&D_09A9EBB8_download_task, 0x00000004, 0x00000018, (u32)&func_09A892D0_download_task,
+UnkRec10 D_09A9EBC0_download_task[5] = {
+    {D_09A9EB98_download_task, 2, 2, func_09A89300_download_task},
+    {D_09A9EBA0_download_task, 6, 24, func_09A89150_download_task},
+    {D_09A9EBA8_download_task, 7, 24, func_09A89180_download_task},
+    {D_09A9EBB0_download_task, 5, 24, func_09A892A0_download_task},
+    {D_09A9EBB8_download_task, 4, 24, func_09A892D0_download_task},
 };
 
 char D_09A9EC10_download_task[8] = "NAME";
 
-u32 D_09A9EC18_download_task[8] = {
-    (u32)&D_09A9EB98_download_task, 0x00000002, 0x00000002, (u32)&func_09A88618_download_task,
-    (u32)&D_09A9EC10_download_task, 0x00000005, 0x00000017, (u32)&func_09A890B0_download_task,
+UnkRec10 D_09A9EC18_download_task[2] = {
+    {D_09A9EB98_download_task, 2, 2, func_09A88618_download_task},
+    {D_09A9EC10_download_task, 5, 23, func_09A890B0_download_task},
 };
 
 char D_09A9EC38_download_task[16] = "</STYLE>";
 
-u32 D_09A9EC48_download_task[12] = {
-    (u32)&D_09A9E1F8_download_task, 0x00000005, 0x00000000, (u32)&func_09A88618_download_task,
-    (u32)&D_09A9EB98_download_task, 0x00000002, 0x00000016, (u32)&func_09A88750_download_task,
-    (u32)&D_09A9EC38_download_task, 0x00000009, 0x00000002, (u32)&func_09A88750_download_task,
+UnkRec10 D_09A9EC48_download_task[3] = {
+    {D_09A9E1F8_download_task, 5, 0, func_09A88618_download_task},
+    {D_09A9EB98_download_task, 2, 22, func_09A88750_download_task},
+    {D_09A9EC38_download_task, 9, 2, func_09A88750_download_task},
 };
 
 char D_09A9EC78_download_task[16] = "</SCRIPT>";
 
-u32 D_09A9EC88_download_task[12] = {
-    (u32)&D_09A9E1F8_download_task, 0x00000005, 0x00000000, (u32)&func_09A88618_download_task,
-    (u32)&D_09A9EB98_download_task, 0x00000002, 0x00000015, (u32)&func_09A88750_download_task,
-    (u32)&D_09A9EC78_download_task, 0x0000000A, 0x00000002, (u32)&func_09A88750_download_task,
+UnkRec10 D_09A9EC88_download_task[3] = {
+    {D_09A9E1F8_download_task, 5, 0, func_09A88618_download_task},
+    {D_09A9EB98_download_task, 2, 21, func_09A88750_download_task},
+    {D_09A9EC78_download_task, 10, 2, func_09A88750_download_task},
 };
 
 char D_09A9ECB8_download_task[8] = "ALIGN";
 
-u32 D_09A9ECC0_download_task[8] = {
-    (u32)&D_09A9EB98_download_task, 0x00000002, 0x00000002, (u32)&func_09A88750_download_task,
-    (u32)&D_09A9ECB8_download_task, 0x00000006, 0x00000014, (u32)&func_09A8AAA0_download_task,
+UnkRec10 D_09A9ECC0_download_task[2] = {
+    {D_09A9EB98_download_task, 2, 2, func_09A88750_download_task},
+    {D_09A9ECB8_download_task, 6, 20, func_09A8AAA0_download_task},
 };
 
-u32 D_09A9ECE0_download_task[4] = {
-    (u32)&D_09A9EB98_download_task, 0x00000002, 0x00000001, (u32)&func_09A88620_download_task,
+UnkRec10 D_09A9ECE0_download_task[1] = {
+    {D_09A9EB98_download_task, 2, 1, func_09A88620_download_task},
 };
 
-u32 D_09A9ECF0_download_task[4] = {
-    (u32)&D_09A9E5B0_download_task, 0x00000007, 0x00000002, (u32)&func_09A8A9C8_download_task,
+UnkRec10 D_09A9ECF0_download_task[1] = {
+    {D_09A9E5B0_download_task, 7, 2, func_09A8A9C8_download_task},
 };
 
 char D_09A9ED00_download_task[16] = "BORDERCOLOR";
@@ -1725,25 +1776,25 @@ char D_09A9ED48_download_task[8] = "BGCOLOR";
 
 char D_09A9ED50_download_task[16] = "BACKGROUND";
 
-u32 D_09A9ED60_download_task[36] = {
-    (u32)&D_09A9EB98_download_task, 0x00000002, 0x00000002, (u32)&func_09A8AF98_download_task,
-    (u32)&D_09A9ED00_download_task, 0x0000000C, 0x0000000E, (u32)&func_09A8B398_download_task,
-    (u32)&D_09A9ED10_download_task, 0x00000007, 0x0000000E, (u32)&func_09A8B010_download_task,
-    (u32)&D_09A9ED18_download_task, 0x0000000C, 0x0000000E, (u32)&func_09A8B0D8_download_task,
-    (u32)&D_09A9ED28_download_task, 0x0000000C, 0x0000000E, (u32)&func_09A8B158_download_task,
-    (u32)&D_09A9ED38_download_task, 0x00000006, 0x0000000E, (u32)&func_09A8B1D8_download_task,
-    (u32)&D_09A9ED40_download_task, 0x00000007, 0x0000000E, (u32)&func_09A8B298_download_task,
-    (u32)&D_09A9ED48_download_task, 0x00000008, 0x0000000E, (u32)&func_09A8B318_download_task,
-    (u32)&D_09A9ED50_download_task, 0x0000000B, 0x0000000E, (u32)&func_09A8B438_download_task,
+UnkRec10 D_09A9ED60_download_task[9] = {
+    {D_09A9EB98_download_task, 2, 2, func_09A8AF98_download_task},
+    {D_09A9ED00_download_task, 12, 14, func_09A8B398_download_task},
+    {D_09A9ED10_download_task, 7, 14, func_09A8B010_download_task},
+    {D_09A9ED18_download_task, 12, 14, func_09A8B0D8_download_task},
+    {D_09A9ED28_download_task, 12, 14, func_09A8B158_download_task},
+    {D_09A9ED38_download_task, 6, 14, func_09A8B1D8_download_task},
+    {D_09A9ED40_download_task, 7, 14, func_09A8B298_download_task},
+    {D_09A9ED48_download_task, 8, 14, func_09A8B318_download_task},
+    {D_09A9ED50_download_task, 11, 14, func_09A8B438_download_task},
 };
 
 char D_09A9EDF0_download_task[8] = "VALIGN";
 
-u32 D_09A9EDF8_download_task[16] = {
-    (u32)&D_09A9EB98_download_task, 0x00000002, 0x00000002, (u32)&func_09A8BA20_download_task,
-    (u32)&D_09A9ECB8_download_task, 0x00000006, 0x0000000F, (u32)&func_09A8BA80_download_task,
-    (u32)&D_09A9EDF0_download_task, 0x00000007, 0x0000000F, (u32)&func_09A8BB08_download_task,
-    (u32)&D_09A9ED48_download_task, 0x00000008, 0x0000000F, (u32)&func_09A8BB90_download_task,
+UnkRec10 D_09A9EDF8_download_task[4] = {
+    {D_09A9EB98_download_task, 2, 2, func_09A8BA20_download_task},
+    {D_09A9ECB8_download_task, 6, 15, func_09A8BA80_download_task},
+    {D_09A9EDF0_download_task, 7, 15, func_09A8BB08_download_task},
+    {D_09A9ED48_download_task, 8, 15, func_09A8BB90_download_task},
 };
 
 char D_09A9EE38_download_task[8] = "ROWSPAN";
@@ -1752,35 +1803,35 @@ char D_09A9EE40_download_task[8] = "COLSPAN";
 
 char D_09A9EE48_download_task[8] = "NOWRAP";
 
-u32 D_09A9EE50_download_task[40] = {
-    (u32)&D_09A9EB98_download_task, 0x00000002, 0x00000002, (u32)&func_09A8C040_download_task,
-    (u32)&D_09A9ECB8_download_task, 0x00000006, 0x00000010, (u32)&func_09A8C1C8_download_task,
-    (u32)&D_09A9EDF0_download_task, 0x00000007, 0x00000010, (u32)&func_09A8C250_download_task,
-    (u32)&D_09A9ED38_download_task, 0x00000006, 0x00000010, (u32)&func_09A8C2D8_download_task,
-    (u32)&D_09A9ED40_download_task, 0x00000007, 0x00000010, (u32)&func_09A8C398_download_task,
-    (u32)&D_09A9EE38_download_task, 0x00000008, 0x00000010, (u32)&func_09A8C418_download_task,
-    (u32)&D_09A9EE40_download_task, 0x00000008, 0x00000010, (u32)&func_09A8C4B8_download_task,
-    (u32)&D_09A9ED48_download_task, 0x00000008, 0x00000010, (u32)&func_09A8C558_download_task,
-    (u32)&D_09A9EE48_download_task, 0x00000007, 0x00000010, (u32)&func_09A8C5E8_download_task,
-    (u32)&D_09A9ED50_download_task, 0x0000000B, 0x00000010, (u32)&func_09A8C618_download_task,
+UnkRec10 D_09A9EE50_download_task[10] = {
+    {D_09A9EB98_download_task, 2, 2, func_09A8C040_download_task},
+    {D_09A9ECB8_download_task, 6, 16, func_09A8C1C8_download_task},
+    {D_09A9EDF0_download_task, 7, 16, func_09A8C250_download_task},
+    {D_09A9ED38_download_task, 6, 16, func_09A8C2D8_download_task},
+    {D_09A9ED40_download_task, 7, 16, func_09A8C398_download_task},
+    {D_09A9EE38_download_task, 8, 16, func_09A8C418_download_task},
+    {D_09A9EE40_download_task, 8, 16, func_09A8C4B8_download_task},
+    {D_09A9ED48_download_task, 8, 16, func_09A8C558_download_task},
+    {D_09A9EE48_download_task, 7, 16, func_09A8C5E8_download_task},
+    {D_09A9ED50_download_task, 11, 16, func_09A8C618_download_task},
 };
 
-u32 D_09A9EEF0_download_task[40] = {
-    (u32)&D_09A9EB98_download_task, 0x00000002, 0x00000002, (u32)&func_09A8C040_download_task,
-    (u32)&D_09A9ECB8_download_task, 0x00000006, 0x00000011, (u32)&func_09A8C1C8_download_task,
-    (u32)&D_09A9EDF0_download_task, 0x00000007, 0x00000011, (u32)&func_09A8C250_download_task,
-    (u32)&D_09A9ED38_download_task, 0x00000006, 0x00000011, (u32)&func_09A8C2D8_download_task,
-    (u32)&D_09A9ED40_download_task, 0x00000007, 0x00000011, (u32)&func_09A8C398_download_task,
-    (u32)&D_09A9EE38_download_task, 0x00000008, 0x00000011, (u32)&func_09A8C418_download_task,
-    (u32)&D_09A9EE40_download_task, 0x00000008, 0x00000011, (u32)&func_09A8C4B8_download_task,
-    (u32)&D_09A9ED48_download_task, 0x00000008, 0x00000011, (u32)&func_09A8C558_download_task,
-    (u32)&D_09A9EE48_download_task, 0x00000007, 0x00000011, (u32)&func_09A8C5E8_download_task,
-    (u32)&D_09A9ED50_download_task, 0x0000000B, 0x00000011, (u32)&func_09A8C618_download_task,
+UnkRec10 D_09A9EEF0_download_task[10] = {
+    {D_09A9EB98_download_task, 2, 2, func_09A8C040_download_task},
+    {D_09A9ECB8_download_task, 6, 17, func_09A8C1C8_download_task},
+    {D_09A9EDF0_download_task, 7, 17, func_09A8C250_download_task},
+    {D_09A9ED38_download_task, 6, 17, func_09A8C2D8_download_task},
+    {D_09A9ED40_download_task, 7, 17, func_09A8C398_download_task},
+    {D_09A9EE38_download_task, 8, 17, func_09A8C418_download_task},
+    {D_09A9EE40_download_task, 8, 17, func_09A8C4B8_download_task},
+    {D_09A9ED48_download_task, 8, 17, func_09A8C558_download_task},
+    {D_09A9EE48_download_task, 7, 17, func_09A8C5E8_download_task},
+    {D_09A9ED50_download_task, 11, 17, func_09A8C618_download_task},
 };
 
-u32 D_09A9EF90_download_task[8] = {
-    (u32)&D_09A9EB98_download_task, 0x00000002, 0x00000001, (u32)&func_09A88618_download_task,
-    (u32)&D_09A9EBB0_download_task, 0x00000005, 0x00000003, (u32)&func_09A88788_download_task,
+UnkRec10 D_09A9EF90_download_task[2] = {
+    {D_09A9EB98_download_task, 2, 1, func_09A88618_download_task},
+    {D_09A9EBB0_download_task, 5, 3, func_09A88788_download_task},
 };
 
 char D_09A9EFB0_download_task[16] = "HTTP-EQUIV";
@@ -1791,24 +1842,24 @@ char D_09A9EFC8_download_task[8] = "URL";
 
 char D_09A9EFD0_download_task[8] = "CHARSET";
 
-u32 D_09A9EFD8_download_task[20] = {
-    (u32)&D_09A9EB98_download_task, 0x00000002, 0x00000001, (u32)&func_09A8A8D8_download_task,
-    (u32)&D_09A9EFB0_download_task, 0x0000000B, 0x0000000D, (u32)&func_09A8A6A8_download_task,
-    (u32)&D_09A9EFC0_download_task, 0x00000008, 0x0000000D, (u32)&func_09A8A718_download_task,
-    (u32)&D_09A9EFC8_download_task, 0x00000004, 0x0000000D, (u32)&func_09A8A790_download_task,
-    (u32)&D_09A9EFD0_download_task, 0x00000008, 0x0000000D, (u32)&func_09A8A7D0_download_task,
+UnkRec10 D_09A9EFD8_download_task[5] = {
+    {D_09A9EB98_download_task, 2, 1, func_09A8A8D8_download_task},
+    {D_09A9EFB0_download_task, 11, 13, func_09A8A6A8_download_task},
+    {D_09A9EFC0_download_task, 8, 13, func_09A8A718_download_task},
+    {D_09A9EFC8_download_task, 4, 13, func_09A8A790_download_task},
+    {D_09A9EFD0_download_task, 8, 13, func_09A8A7D0_download_task},
 };
 
 char D_09A9F028_download_task[8] = "TEXT";
 
 char D_09A9F030_download_task[8] = "LINK";
 
-u32 D_09A9F038_download_task[20] = {
-    (u32)&D_09A9EB98_download_task, 0x00000002, 0x00000002, (u32)&func_09A895E8_download_task,
-    (u32)&D_09A9ED48_download_task, 0x00000008, 0x00000004, (u32)&func_09A89468_download_task,
-    (u32)&D_09A9ED50_download_task, 0x0000000B, 0x00000004, (u32)&func_09A894D8_download_task,
-    (u32)&D_09A9F028_download_task, 0x00000005, 0x00000004, (u32)&func_09A89508_download_task,
-    (u32)&D_09A9F030_download_task, 0x00000005, 0x00000004, (u32)&func_09A89578_download_task,
+UnkRec10 D_09A9F038_download_task[5] = {
+    {D_09A9EB98_download_task, 2, 2, func_09A895E8_download_task},
+    {D_09A9ED48_download_task, 8, 4, func_09A89468_download_task},
+    {D_09A9ED50_download_task, 11, 4, func_09A894D8_download_task},
+    {D_09A9F028_download_task, 5, 4, func_09A89508_download_task},
+    {D_09A9F030_download_task, 5, 4, func_09A89578_download_task},
 };
 
 char D_09A9F088_download_task[8] = "ACTION";
@@ -1825,23 +1876,23 @@ char D_09A9F0C0_download_task[8] = "CSUM";
 
 char D_09A9F0C8_download_task[8] = "SIZE";
 
-u32 D_09A9F0D0_download_task[32] = {
-    (u32)&D_09A9EB98_download_task, 0x00000002, 0x00000002, (u32)&func_09A89808_download_task,
-    (u32)&D_09A9F088_download_task, 0x00000007, 0x00000005, (u32)&func_09A89648_download_task,
-    (u32)&D_09A9F090_download_task, 0x00000007, 0x00000005, (u32)&func_09A89678_download_task,
-    (u32)&D_09A9F098_download_task, 0x00000009, 0x00000005, (u32)&func_09A896E8_download_task,
-    (u32)&D_09A9F0A8_download_task, 0x00000007, 0x00000005, (u32)&func_09A89718_download_task,
-    (u32)&D_09A9F0B0_download_task, 0x0000000A, 0x00000005, (u32)&func_09A89748_download_task,
-    (u32)&D_09A9F0C0_download_task, 0x00000005, 0x00000005, (u32)&func_09A89778_download_task,
-    (u32)&D_09A9F0C8_download_task, 0x00000005, 0x00000005, (u32)&func_09A897C0_download_task,
+UnkRec10 D_09A9F0D0_download_task[8] = {
+    {D_09A9EB98_download_task, 2, 2, func_09A89808_download_task},
+    {D_09A9F088_download_task, 7, 5, func_09A89648_download_task},
+    {D_09A9F090_download_task, 7, 5, func_09A89678_download_task},
+    {D_09A9F098_download_task, 9, 5, func_09A896E8_download_task},
+    {D_09A9F0A8_download_task, 7, 5, func_09A89718_download_task},
+    {D_09A9F0B0_download_task, 10, 5, func_09A89748_download_task},
+    {D_09A9F0C0_download_task, 5, 5, func_09A89778_download_task},
+    {D_09A9F0C8_download_task, 5, 5, func_09A897C0_download_task},
 };
 
 char D_09A9F150_download_task[8] = "COLOR";
 
-u32 D_09A9F158_download_task[12] = {
-    (u32)&D_09A9EB98_download_task, 0x00000002, 0x00000002, (u32)&func_09A8A3E0_download_task,
-    (u32)&D_09A9F150_download_task, 0x00000006, 0x00000006, (u32)&func_09A8A2D0_download_task,
-    (u32)&D_09A9F0C8_download_task, 0x00000005, 0x00000006, (u32)&func_09A8A340_download_task,
+UnkRec10 D_09A9F158_download_task[3] = {
+    {D_09A9EB98_download_task, 2, 2, func_09A8A3E0_download_task},
+    {D_09A9F150_download_task, 6, 6, func_09A8A2D0_download_task},
+    {D_09A9F0C8_download_task, 5, 6, func_09A8A340_download_task},
 };
 
 char D_09A9F188_download_task[8] = "TYPE";
@@ -1856,24 +1907,24 @@ char D_09A9F1B0_download_task[8] = "SRC";
 
 char D_09A9F1B8_download_task[8] = "ANIME";
 
-u32 D_09A9F1C0_download_task[48] = {
-    (u32)&D_09A9EB98_download_task, 0x00000002, 0x00000002, (u32)&func_09A89B30_download_task,
-    (u32)&D_09A9F188_download_task, 0x00000005, 0x00000007, (u32)&func_09A89978_download_task,
-    (u32)&D_09A9EC10_download_task, 0x00000005, 0x00000007, (u32)&func_09A899E8_download_task,
-    (u32)&D_09A9F190_download_task, 0x00000006, 0x00000007, (u32)&func_09A89A18_download_task,
-    (u32)&D_09A9F0C8_download_task, 0x00000005, 0x00000007, (u32)&func_09A89A68_download_task,
-    (u32)&D_09A9F198_download_task, 0x0000000A, 0x00000007, (u32)&func_09A89AB8_download_task,
-    (u32)&D_09A9F1A8_download_task, 0x00000008, 0x00000007, (u32)&func_09A89B18_download_task,
-    (u32)&D_09A9F1B0_download_task, 0x00000004, 0x00000007, (u32)&func_09A89BA8_download_task,
-    (u32)&D_09A9ED38_download_task, 0x00000006, 0x00000007, (u32)&func_09A89BD8_download_task,
-    (u32)&D_09A9ED40_download_task, 0x00000007, 0x00000007, (u32)&func_09A89C08_download_task,
-    (u32)&D_09A9EBB8_download_task, 0x00000004, 0x00000007, (u32)&func_09A89C38_download_task,
-    (u32)&D_09A9F1B8_download_task, 0x00000006, 0x00000007, (u32)&func_09A89C78_download_task,
+UnkRec10 D_09A9F1C0_download_task[12] = {
+    {D_09A9EB98_download_task, 2, 2, func_09A89B30_download_task},
+    {D_09A9F188_download_task, 5, 7, func_09A89978_download_task},
+    {D_09A9EC10_download_task, 5, 7, func_09A899E8_download_task},
+    {D_09A9F190_download_task, 6, 7, func_09A89A18_download_task},
+    {D_09A9F0C8_download_task, 5, 7, func_09A89A68_download_task},
+    {D_09A9F198_download_task, 10, 7, func_09A89AB8_download_task},
+    {D_09A9F1A8_download_task, 8, 7, func_09A89B18_download_task},
+    {D_09A9F1B0_download_task, 4, 7, func_09A89BA8_download_task},
+    {D_09A9ED38_download_task, 6, 7, func_09A89BD8_download_task},
+    {D_09A9ED40_download_task, 7, 7, func_09A89C08_download_task},
+    {D_09A9EBB8_download_task, 4, 7, func_09A89C38_download_task},
+    {D_09A9F1B8_download_task, 6, 7, func_09A89C78_download_task},
 };
 
-u32 D_09A9F280_download_task[8] = {
-    (u32)&D_09A9EB98_download_task, 0x00000002, 0x00000009, (u32)&func_09A8A5F8_download_task,
-    (u32)&D_09A9EC10_download_task, 0x00000005, 0x00000008, (u32)&func_09A8A5C8_download_task,
+UnkRec10 D_09A9F280_download_task[2] = {
+    {D_09A9EB98_download_task, 2, 9, func_09A8A5F8_download_task},
+    {D_09A9EC10_download_task, 5, 8, func_09A8A5C8_download_task},
 };
 
 char D_09A9F2A0_download_task[16] = "<OPTION ";
@@ -1884,77 +1935,77 @@ char D_09A9F2C0_download_task[16] = "SELECTED";
 
 char D_09A9F2D0_download_task[16] = "</SELECT>";
 
-u32 D_09A9F2E0_download_task[24] = {
-    (u32)&D_09A9F2A0_download_task, 0x00000009, 0x00000009, (u32)&func_09A89D68_download_task,
-    (u32)&D_09A9F2B0_download_task, 0x00000009, 0x0000001A, (u32)&func_09A89D00_download_task,
-    (u32)&D_09A9EB98_download_task, 0x00000002, 0x0000001A, (u32)&func_09A88750_download_task,
-    (u32)&D_09A9F190_download_task, 0x00000006, 0x00000009, (u32)&func_09A89DB0_download_task,
-    (u32)&D_09A9F2C0_download_task, 0x00000009, 0x00000009, (u32)&func_09A89DE0_download_task,
-    (u32)&D_09A9F2D0_download_task, 0x0000000A, 0x00000002, (u32)&func_09A8A628_download_task,
+UnkRec10 D_09A9F2E0_download_task[6] = {
+    {D_09A9F2A0_download_task, 9, 9, func_09A89D68_download_task},
+    {D_09A9F2B0_download_task, 9, 26, func_09A89D00_download_task},
+    {D_09A9EB98_download_task, 2, 26, func_09A88750_download_task},
+    {D_09A9F190_download_task, 6, 9, func_09A89DB0_download_task},
+    {D_09A9F2C0_download_task, 9, 9, func_09A89DE0_download_task},
+    {D_09A9F2D0_download_task, 10, 2, func_09A8A628_download_task},
 };
 
 char D_09A9F340_download_task[16] = "</OPTION>";
 
-u32 D_09A9F350_download_task[104] = {
-    (u32)&D_09A9F2A0_download_task, 0x00000009, 0x00000009, (u32)&func_09A89D68_download_task,
-    (u32)&D_09A9F2B0_download_task, 0x00000009, 0x0000001A, (u32)&func_09A89D00_download_task,
-    (u32)&D_09A9F340_download_task, 0x0000000A, 0x0000001A, (u32)&func_09A89DF8_download_task,
-    (u32)&D_09A9F2D0_download_task, 0x0000000A, 0x00000002, (u32)&func_09A8A628_download_task,
-    (u32)&D_09A9E1F8_download_task, 0x00000005, 0x00000000, (u32)&func_09A88618_download_task,
-    (u32)&D_09A9E318_download_task, 0x00000005, 0x00000011, (u32)&func_09A8BF48_download_task,
-    (u32)&D_09A9E320_download_task, 0x00000005, 0x00000002, (u32)&func_09A8BFB8_download_task,
-    (u32)&D_09A9E330_download_task, 0x00000005, 0x0000000F, (u32)&func_09A8B928_download_task,
-    (u32)&D_09A9E338_download_task, 0x00000005, 0x00000002, (u32)&func_09A8B998_download_task,
-    (u32)&D_09A9E348_download_task, 0x00000005, 0x00000010, (u32)&func_09A8BDD8_download_task,
-    (u32)&D_09A9E350_download_task, 0x00000005, 0x00000002, (u32)&func_09A8BE88_download_task,
-    (u32)&D_09A9E360_download_task, 0x00000008, 0x0000000E, (u32)&func_09A8AEA0_download_task,
-    (u32)&D_09A9E368_download_task, 0x00000008, 0x00000002, (u32)&func_09A8AF10_download_task,
-    (u32)&D_09A9E448_download_task, 0x00000008, 0x00000002, (u32)&func_09A898F8_download_task,
-    (u32)&D_09A9E450_download_task, 0x00000008, 0x00000007, (u32)&func_09A89938_download_task,
-    (u32)&D_09A9E458_download_task, 0x00000009, 0x00000008, (u32)&func_09A8A578_download_task,
-    (u32)&D_09A9E468_download_task, 0x00000009, 0x00000009, (u32)&func_09A8A510_download_task,
-    (u32)&D_09A9E4E0_download_task, 0x00000005, 0x0000001A, (u32)&func_09A8ADB0_download_task,
-    (u32)&D_09A9E4E8_download_task, 0x00000005, 0x0000001A, (u32)&func_09A8ADD8_download_task,
-    (u32)&D_09A9E4F0_download_task, 0x00000007, 0x0000001A, (u32)&func_09A8AE00_download_task,
-    (u32)&D_09A9E4F8_download_task, 0x00000006, 0x0000001A, (u32)&func_09A8AE28_download_task,
-    (u32)&D_09A9E500_download_task, 0x00000007, 0x0000001A, (u32)&func_09A8AE50_download_task,
-    (u32)&D_09A9E508_download_task, 0x00000007, 0x0000001A, (u32)&func_09A8AE00_download_task,
-    (u32)&D_09A9E510_download_task, 0x00000006, 0x0000001A, (u32)&func_09A8AE00_download_task,
-    (u32)&D_09A9E518_download_task, 0x00000007, 0x0000001A, (u32)&func_09A8AE78_download_task,
-    (u32)&D_09A9E520_download_task, 0x00000006, 0x0000001A, (u32)&func_09A8AE78_download_task,
+UnkRec10 D_09A9F350_download_task[26] = {
+    {D_09A9F2A0_download_task, 9, 9, func_09A89D68_download_task},
+    {D_09A9F2B0_download_task, 9, 26, func_09A89D00_download_task},
+    {D_09A9F340_download_task, 10, 26, func_09A89DF8_download_task},
+    {D_09A9F2D0_download_task, 10, 2, func_09A8A628_download_task},
+    {D_09A9E1F8_download_task, 5, 0, func_09A88618_download_task},
+    {D_09A9E318_download_task, 5, 17, func_09A8BF48_download_task},
+    {D_09A9E320_download_task, 5, 2, func_09A8BFB8_download_task},
+    {D_09A9E330_download_task, 5, 15, func_09A8B928_download_task},
+    {D_09A9E338_download_task, 5, 2, func_09A8B998_download_task},
+    {D_09A9E348_download_task, 5, 16, func_09A8BDD8_download_task},
+    {D_09A9E350_download_task, 5, 2, func_09A8BE88_download_task},
+    {D_09A9E360_download_task, 8, 14, func_09A8AEA0_download_task},
+    {D_09A9E368_download_task, 8, 2, func_09A8AF10_download_task},
+    {D_09A9E448_download_task, 8, 2, func_09A898F8_download_task},
+    {D_09A9E450_download_task, 8, 7, func_09A89938_download_task},
+    {D_09A9E458_download_task, 9, 8, func_09A8A578_download_task},
+    {D_09A9E468_download_task, 9, 9, func_09A8A510_download_task},
+    {D_09A9E4E0_download_task, 5, 26, func_09A8ADB0_download_task},
+    {D_09A9E4E8_download_task, 5, 26, func_09A8ADD8_download_task},
+    {D_09A9E4F0_download_task, 7, 26, func_09A8AE00_download_task},
+    {D_09A9E4F8_download_task, 6, 26, func_09A8AE28_download_task},
+    {D_09A9E500_download_task, 7, 26, func_09A8AE50_download_task},
+    {D_09A9E508_download_task, 7, 26, func_09A8AE00_download_task},
+    {D_09A9E510_download_task, 6, 26, func_09A8AE00_download_task},
+    {D_09A9E518_download_task, 7, 26, func_09A8AE78_download_task},
+    {D_09A9E520_download_task, 6, 26, func_09A8AE78_download_task},
 };
 
-u32 D_09A9F4F0_download_task[12] = {
-    (u32)&D_09A9EB98_download_task, 0x00000002, 0x00000002, (u32)&func_09A8A130_download_task,
-    (u32)&D_09A9F0C8_download_task, 0x00000005, 0x0000000A, (u32)&func_09A8A180_download_task,
-    (u32)&D_09A9ED38_download_task, 0x00000006, 0x0000000A, (u32)&func_09A8A1D0_download_task,
+UnkRec10 D_09A9F4F0_download_task[3] = {
+    {D_09A9EB98_download_task, 2, 2, func_09A8A130_download_task},
+    {D_09A9F0C8_download_task, 5, 10, func_09A8A180_download_task},
+    {D_09A9ED38_download_task, 6, 10, func_09A8A1D0_download_task},
 };
 
 char D_09A9F520_download_task[8] = "QNAME";
 
-u32 D_09A9F528_download_task[20] = {
-    (u32)&D_09A9EB98_download_task, 0x00000002, 0x00000002, (u32)&func_09A8A018_download_task,
-    (u32)&D_09A9EBB0_download_task, 0x00000005, 0x0000000B, (u32)&func_09A89E88_download_task,
-    (u32)&D_09A9EC10_download_task, 0x00000005, 0x0000000B, (u32)&func_09A89F30_download_task,
-    (u32)&D_09A9F098_download_task, 0x00000009, 0x0000000B, (u32)&func_09A89FA0_download_task,
-    (u32)&D_09A9F520_download_task, 0x00000006, 0x0000000B, (u32)&func_09A89FD0_download_task,
+UnkRec10 D_09A9F528_download_task[5] = {
+    {D_09A9EB98_download_task, 2, 2, func_09A8A018_download_task},
+    {D_09A9EBB0_download_task, 5, 11, func_09A89E88_download_task},
+    {D_09A9EC10_download_task, 5, 11, func_09A89F30_download_task},
+    {D_09A9F098_download_task, 9, 11, func_09A89FA0_download_task},
+    {D_09A9F520_download_task, 6, 11, func_09A89FD0_download_task},
 };
 
 char D_09A9F578_download_task[8] = "USEMAP";
 
-u32 D_09A9F580_download_task[28] = {
-    (u32)&D_09A9EB98_download_task, 0x00000002, 0x00000002, (u32)&func_09A89090_download_task,
-    (u32)&D_09A9F1B0_download_task, 0x00000004, 0x0000000C, (u32)&func_09A88F60_download_task,
-    (u32)&D_09A9ED38_download_task, 0x00000006, 0x0000000C, (u32)&func_09A88F90_download_task,
-    (u32)&D_09A9ED40_download_task, 0x00000007, 0x0000000C, (u32)&func_09A88FC0_download_task,
-    (u32)&D_09A9EBB8_download_task, 0x00000004, 0x0000000C, (u32)&func_09A89020_download_task,
-    (u32)&D_09A9F578_download_task, 0x00000007, 0x0000000C, (u32)&func_09A89060_download_task,
-    (u32)&D_09A9F1B8_download_task, 0x00000006, 0x0000000C, (u32)&func_09A88FF0_download_task,
+UnkRec10 D_09A9F580_download_task[7] = {
+    {D_09A9EB98_download_task, 2, 2, func_09A89090_download_task},
+    {D_09A9F1B0_download_task, 4, 12, func_09A88F60_download_task},
+    {D_09A9ED38_download_task, 6, 12, func_09A88F90_download_task},
+    {D_09A9ED40_download_task, 7, 12, func_09A88FC0_download_task},
+    {D_09A9EBB8_download_task, 4, 12, func_09A89020_download_task},
+    {D_09A9F578_download_task, 7, 12, func_09A89060_download_task},
+    {D_09A9F1B8_download_task, 6, 12, func_09A88FF0_download_task},
 };
 
-u32 D_09A9F5F0_download_task[8] = {
-    (u32)&D_09A9EB98_download_task, 0x00000002, 0x00000002, (u32)&func_09A8A430_download_task,
-    (u32)&D_09A9F0C8_download_task, 0x00000005, 0x00000019, (u32)&func_09A8A438_download_task,
+UnkRec10 D_09A9F5F0_download_task[2] = {
+    {D_09A9EB98_download_task, 2, 2, func_09A8A430_download_task},
+    {D_09A9F0C8_download_task, 5, 25, func_09A8A438_download_task},
 };
 
 u32 D_09A9F610_download_task[82] = {
@@ -1997,12 +2048,16 @@ char D_09A9F798_download_task[8] = "IMAGE";
 
 char D_09A9F7A0_download_task[8] = "BUTTON";
 
-u32 D_09A9F7A8_download_task[18] = {
-    (u32)&D_09A9F028_download_task, 0x00000005, (u32)&D_09A9F758_download_task, 0x00000109,
-    (u32)&D_09A9F768_download_task, 0x00000207, (u32)&D_09A9F770_download_task, 0x00000306,
-    (u32)&D_09A9F778_download_task, 0x00000406, (u32)&D_09A9F780_download_task, 0x00000509,
-    (u32)&D_09A9F790_download_task, 0x00000607, (u32)&D_09A9F798_download_task, 0x00000706,
-    (u32)&D_09A9F7A0_download_task, 0x00000207,
+UnkRec8_2 D_09A9F7A8_download_task[9] = {
+    {D_09A9F028_download_task, 5, 0},
+    {D_09A9F758_download_task, 9, 1},
+    {D_09A9F768_download_task, 7, 2},
+    {D_09A9F770_download_task, 6, 3},
+    {D_09A9F778_download_task, 6, 4},
+    {D_09A9F780_download_task, 9, 5},
+    {D_09A9F790_download_task, 7, 6},
+    {D_09A9F798_download_task, 6, 7},
+    {D_09A9F7A0_download_task, 7, 2},
 };
 
 char D_09A9F7F0_download_task[8] = "LEFT";
@@ -2013,18 +2068,22 @@ char D_09A9F800_download_task[8] = "MIDDLE";
 
 char D_09A9F808_download_task[8] = "RIGHT";
 
-u32 D_09A9F810_download_task[8] = {
-    (u32)&D_09A9F7F0_download_task, 0x00000105, (u32)&D_09A9F7F8_download_task, 0x00000207,
-    (u32)&D_09A9F800_download_task, 0x00000207, (u32)&D_09A9F808_download_task, 0x00000306,
+UnkRec8_2 D_09A9F810_download_task[4] = {
+    {D_09A9F7F0_download_task, 5, 1},
+    {D_09A9F7F8_download_task, 7, 2},
+    {D_09A9F800_download_task, 7, 2},
+    {D_09A9F808_download_task, 6, 3},
 };
 
 char D_09A9F830_download_task[8] = "TOP";
 
 char D_09A9F838_download_task[8] = "BOTTOM";
 
-u32 D_09A9F840_download_task[8] = {
-    (u32)&D_09A9F800_download_task, 0x00000107, (u32)&D_09A9F7F8_download_task, 0x00000107,
-    (u32)&D_09A9F830_download_task, 0x00000204, (u32)&D_09A9F838_download_task, 0x00000307,
+UnkRec8_2 D_09A9F840_download_task[4] = {
+    {D_09A9F800_download_task, 7, 1},
+    {D_09A9F7F8_download_task, 7, 1},
+    {D_09A9F830_download_task, 4, 2},
+    {D_09A9F838_download_task, 7, 3},
 };
 
 u8 D_09A9F860_download_task[256] = {
@@ -2453,81 +2512,154 @@ char D_09AA0410_download_task[8] = "YELLOW";
 
 char D_09AA0418_download_task[16] = "YELLOWGREEN";
 
-u32 D_09AA0428_download_task[294] = {
-    (u32)&D_09A9FC68_download_task, 0xFFF8F00A, (u32)&D_09A9FC78_download_task, 0xD7EBFA0D,
-    (u32)&D_09A9FC88_download_task, 0xFFFF0005, (u32)&D_09A9FC90_download_task, 0xD4FF7F0B,
-    (u32)&D_09A9FCA0_download_task, 0xFFFFF006, (u32)&D_09A9FCA8_download_task, 0xDCF5F506,
-    (u32)&D_09A9FCB0_download_task, 0xC4E4FF07, (u32)&D_09A9FCB8_download_task, 0x00000006,
-    (u32)&D_09A9FCC0_download_task, 0xCDEBFF0F, (u32)&D_09A9FCD0_download_task, 0xFF000005,
-    (u32)&D_09A9FCD8_download_task, 0xE22B8A0B, (u32)&D_09A9FCE8_download_task, 0x42A6B506,
-    (u32)&D_09A9FCF0_download_task, 0x2A2AA506, (u32)&D_09A9FCF8_download_task, 0x87B8DE0A,
-    (u32)&D_09A9FD08_download_task, 0xA09E5F0A, (u32)&D_09A9FD18_download_task, 0x00FF7F0B,
-    (u32)&D_09A9FD28_download_task, 0x1E69D20A, (u32)&D_09A9FD38_download_task, 0xDFBFBF0B,
-    (u32)&D_09A9FD48_download_task, 0xDF00BF07, (u32)&D_09A9FD50_download_task, 0x507FFF06,
-    (u32)&D_09A9FD58_download_task, 0xDFEFBF0B, (u32)&D_09A9FD68_download_task, 0xEF90600F,
-    (u32)&D_09A9FD78_download_task, 0xDCF8FF09, (u32)&D_09A9FD88_download_task, 0x3C14DC08,
-    (u32)&D_09A9FD90_download_task, 0xFFFF0005, (u32)&D_09A9FD98_download_task, 0x8B000009,
-    (u32)&D_09A9FDA8_download_task, 0x000BDA0A, (u32)&D_09A9FDB8_download_task, 0x8B8B0009,
-    (u32)&D_09A9FDC8_download_task, 0x0B86B80E, (u32)&D_09A9FDD8_download_task, 0xA9A9A909,
-    (u32)&D_09A9FDE8_download_task, 0x0064000A, (u32)&D_09A9FDF8_download_task, 0x6BB7BD0A,
-    (u32)&D_09A9FE08_download_task, 0x8B008B0C, (u32)&D_09A9FE18_download_task, 0x2F6B550F,
-    (u32)&D_09A9FE28_download_task, 0x008CFF0B, (u32)&D_09A9FE38_download_task, 0xCC32990B,
-    (u32)&D_09A9FE48_download_task, 0x00008B08, (u32)&D_09A9FE50_download_task, 0x7A96E90B,
-    (u32)&D_09A9FE60_download_task, 0x8FBC8F0D, (u32)&D_09A9FE70_download_task, 0x8B3D480E,
-    (u32)&D_09A9FE80_download_task, 0x4F4F2F0E, (u32)&D_09A9FE90_download_task, 0xD1CD000E,
-    (u32)&D_09A9FEA0_download_task, 0xD300940B, (u32)&D_09A9FEB0_download_task, 0x9314FF09,
-    (u32)&D_09A9FEC0_download_task, 0xFFBF000C, (u32)&D_09A9FED0_download_task, 0x69696908,
-    (u32)&D_09A9FED8_download_task, 0xFF901E0B, (u32)&D_09A9FEE8_download_task, 0xE0D0FE09,
-    (u32)&D_09A9FEF8_download_task, 0x2222B20A, (u32)&D_09A9FF08_download_task, 0xF0FAFF0C,
-    (u32)&D_09A9FF18_download_task, 0x228B220C, (u32)&D_09A9FF28_download_task, 0xFF00FF08,
-    (u32)&D_09A9FF30_download_task, 0xDCDCDC0A, (u32)&D_09A9FF40_download_task, 0xFFF8F80B,
-    (u32)&D_09A9FF50_download_task, 0x00D7FF05, (u32)&D_09A9FF58_download_task, 0x20A5DA0A,
-    (u32)&D_09A9FF68_download_task, 0x80808005, (u32)&D_09A9FF70_download_task, 0x00800006,
-    (u32)&D_09A9FF78_download_task, 0x2FFFAD0C, (u32)&D_09A9FF88_download_task, 0xF0FFF009,
-    (u32)&D_09A9FF98_download_task, 0xB469FF08, (u32)&D_09A9FFA0_download_task, 0x5C5CCD0A,
-    (u32)&D_09A9FFB0_download_task, 0x82004B07, (u32)&D_09A9FFB8_download_task, 0xF0FFFF06,
-    (u32)&D_09A9FFC0_download_task, 0x8CE6F006, (u32)&D_09A9FFC8_download_task, 0xFAE6E609,
-    (u32)&D_09A9FFD8_download_task, 0xF5F0FF0E, (u32)&D_09A9FFE8_download_task, 0x00FC7C0A,
-    (u32)&D_09A9FFF8_download_task, 0xCDFAFF0D, (u32)&D_09AA0008_download_task, 0xE6D8AD0A,
-    (u32)&D_09AA0018_download_task, 0x8080F00B, (u32)&D_09AA0028_download_task, 0xFFFFE00A,
-    (u32)&D_09AA0038_download_task, 0xD2FAFA15, (u32)&D_09AA0050_download_task, 0x90EE900B,
-    (u32)&D_09AA0060_download_task, 0xD3D3D30A, (u32)&D_09AA0070_download_task, 0xC1B6FF0A,
-    (u32)&D_09AA0080_download_task, 0x7AA0FF0C, (u32)&D_09AA0090_download_task, 0xAAB2200E,
-    (u32)&D_09AA00A0_download_task, 0xFACE870D, (u32)&D_09AA00B0_download_task, 0x9988770F,
-    (u32)&D_09AA00C0_download_task, 0xDEC4B00F, (u32)&D_09AA00D0_download_task, 0xE0FFFF0C,
-    (u32)&D_09AA00E0_download_task, 0x00FF0005, (u32)&D_09AA00E8_download_task, 0x32CD320A,
-    (u32)&D_09AA00F8_download_task, 0xE6F0FA06, (u32)&D_09AA0100_download_task, 0xFF00FF08,
-    (u32)&D_09AA0108_download_task, 0x00008007, (u32)&D_09AA0110_download_task, 0xAACD6611,
-    (u32)&D_09AA0128_download_task, 0xCD00000B, (u32)&D_09AA0138_download_task, 0xD355BA0D,
-    (u32)&D_09AA0148_download_task, 0xDB70930D, (u32)&D_09AA0158_download_task, 0xB0000E0F,
-    (u32)&D_09AA0168_download_task, 0x71B33C0F, (u32)&D_09AA0178_download_task, 0x9AFA0012,
-    (u32)&D_09AA0190_download_task, 0xCCD14810, (u32)&D_09AA01A0_download_task, 0x8515C710,
-    (u32)&D_09AA01B0_download_task, 0x7019190D, (u32)&D_09AA01C0_download_task, 0xFAFFF50A,
-    (u32)&D_09AA01D0_download_task, 0xE1E4FF0A, (u32)&D_09AA01E0_download_task, 0xB5E4FF09,
-    (u32)&D_09AA01F0_download_task, 0xADDEFF0C, (u32)&D_09AA0200_download_task, 0x80000005,
-    (u32)&D_09AA0208_download_task, 0xE6F5FD08, (u32)&D_09AA0210_download_task, 0x00808006,
-    (u32)&D_09AA0218_download_task, 0x238E6B0A, (u32)&D_09AA0228_download_task, 0x00A5FF07,
-    (u32)&D_09AA0230_download_task, 0x0045FF0A, (u32)&D_09AA0240_download_task, 0xD670DA07,
-    (u32)&D_09AA0248_download_task, 0xAAE8EE0E, (u32)&D_09AA0258_download_task, 0x98FB980A,
-    (u32)&D_09AA0268_download_task, 0xEEEEAF0E, (u32)&D_09AA0278_download_task, 0x9370DB0E,
-    (u32)&D_09AA0288_download_task, 0xD5EFFF0B, (u32)&D_09AA0298_download_task, 0xB9DAFF0A,
-    (u32)&D_09AA02A8_download_task, 0x3F85CD05, (u32)&D_09AA02B0_download_task, 0xCBC0FF05,
-    (u32)&D_09AA02B8_download_task, 0xDDA0DD05, (u32)&D_09AA02C0_download_task, 0xE6E0B00B,
-    (u32)&D_09AA02D0_download_task, 0x80008007, (u32)&D_09AA02D8_download_task, 0x0000FF04,
-    (u32)&D_09AA02E0_download_task, 0xE0B00C09, (u32)&D_09AA02F0_download_task, 0x8F8FBC0A,
-    (u32)&D_09AA0300_download_task, 0xE159410A, (u32)&D_09AA0310_download_task, 0x13458B0C,
-    (u32)&D_09AA0320_download_task, 0x7280FA07, (u32)&D_09AA0328_download_task, 0x60A4F40B,
-    (u32)&D_09AA0338_download_task, 0x578B2E09, (u32)&D_09AA0348_download_task, 0xEEF5FF09,
-    (u32)&D_09AA0358_download_task, 0x2D52A007, (u32)&D_09AA0360_download_task, 0xC0C0C007,
-    (u32)&D_09AA0368_download_task, 0xEBCE8708, (u32)&D_09AA0370_download_task, 0xCD5A6A0A,
-    (u32)&D_09AA0380_download_task, 0x9080700A, (u32)&D_09AA0390_download_task, 0xFAFAFF05,
-    (u32)&D_09AA0398_download_task, 0x7FFF000C, (u32)&D_09AA03A8_download_task, 0xB482460A,
-    (u32)&D_09AA03B8_download_task, 0x8CB4D204, (u32)&D_09AA03C0_download_task, 0x80800005,
-    (u32)&D_09AA03C8_download_task, 0xD8BFD808, (u32)&D_09AA03D0_download_task, 0x4763FF07,
-    (u32)&D_09AA03D8_download_task, 0xD0E0400A, (u32)&D_09AA03E8_download_task, 0xEE82EE07,
-    (u32)&D_09AA03F0_download_task, 0xB3DEF506, (u32)&D_09AA03F8_download_task, 0xFFFFFF06,
-    (u32)&D_09AA0400_download_task, 0xF5F5F50B, (u32)&D_09AA0410_download_task, 0x00FFFF07,
-    (u32)&D_09AA0418_download_task, 0x32CD9A0C,
+UnkRec8_3 D_09AA0428_download_task[147] = {
+    {D_09A9FC68_download_task, 0x0A, 0xF0, 0xF8, 0xFF},
+    {D_09A9FC78_download_task, 0x0D, 0xFA, 0xEB, 0xD7},
+    {D_09A9FC88_download_task, 0x05, 0x00, 0xFF, 0xFF},
+    {D_09A9FC90_download_task, 0x0B, 0x7F, 0xFF, 0xD4},
+    {D_09A9FCA0_download_task, 0x06, 0xF0, 0xFF, 0xFF},
+    {D_09A9FCA8_download_task, 0x06, 0xF5, 0xF5, 0xDC},
+    {D_09A9FCB0_download_task, 0x07, 0xFF, 0xE4, 0xC4},
+    {D_09A9FCB8_download_task, 0x06, 0x00, 0x00, 0x00},
+    {D_09A9FCC0_download_task, 0x0F, 0xFF, 0xEB, 0xCD},
+    {D_09A9FCD0_download_task, 0x05, 0x00, 0x00, 0xFF},
+    {D_09A9FCD8_download_task, 0x0B, 0x8A, 0x2B, 0xE2},
+    {D_09A9FCE8_download_task, 0x06, 0xB5, 0xA6, 0x42},
+    {D_09A9FCF0_download_task, 0x06, 0xA5, 0x2A, 0x2A},
+    {D_09A9FCF8_download_task, 0x0A, 0xDE, 0xB8, 0x87},
+    {D_09A9FD08_download_task, 0x0A, 0x5F, 0x9E, 0xA0},
+    {D_09A9FD18_download_task, 0x0B, 0x7F, 0xFF, 0x00},
+    {D_09A9FD28_download_task, 0x0A, 0xD2, 0x69, 0x1E},
+    {D_09A9FD38_download_task, 0x0B, 0xBF, 0xBF, 0xDF},
+    {D_09A9FD48_download_task, 0x07, 0xBF, 0x00, 0xDF},
+    {D_09A9FD50_download_task, 0x06, 0xFF, 0x7F, 0x50},
+    {D_09A9FD58_download_task, 0x0B, 0xBF, 0xEF, 0xDF},
+    {D_09A9FD68_download_task, 0x0F, 0x60, 0x90, 0xEF},
+    {D_09A9FD78_download_task, 0x09, 0xFF, 0xF8, 0xDC},
+    {D_09A9FD88_download_task, 0x08, 0xDC, 0x14, 0x3C},
+    {D_09A9FD90_download_task, 0x05, 0x00, 0xFF, 0xFF},
+    {D_09A9FD98_download_task, 0x09, 0x00, 0x00, 0x8B},
+    {D_09A9FDA8_download_task, 0x0A, 0xDA, 0x0B, 0x00},
+    {D_09A9FDB8_download_task, 0x09, 0x00, 0x8B, 0x8B},
+    {D_09A9FDC8_download_task, 0x0E, 0xB8, 0x86, 0x0B},
+    {D_09A9FDD8_download_task, 0x09, 0xA9, 0xA9, 0xA9},
+    {D_09A9FDE8_download_task, 0x0A, 0x00, 0x64, 0x00},
+    {D_09A9FDF8_download_task, 0x0A, 0xBD, 0xB7, 0x6B},
+    {D_09A9FE08_download_task, 0x0C, 0x8B, 0x00, 0x8B},
+    {D_09A9FE18_download_task, 0x0F, 0x55, 0x6B, 0x2F},
+    {D_09A9FE28_download_task, 0x0B, 0xFF, 0x8C, 0x00},
+    {D_09A9FE38_download_task, 0x0B, 0x99, 0x32, 0xCC},
+    {D_09A9FE48_download_task, 0x08, 0x8B, 0x00, 0x00},
+    {D_09A9FE50_download_task, 0x0B, 0xE9, 0x96, 0x7A},
+    {D_09A9FE60_download_task, 0x0D, 0x8F, 0xBC, 0x8F},
+    {D_09A9FE70_download_task, 0x0E, 0x48, 0x3D, 0x8B},
+    {D_09A9FE80_download_task, 0x0E, 0x2F, 0x4F, 0x4F},
+    {D_09A9FE90_download_task, 0x0E, 0x00, 0xCD, 0xD1},
+    {D_09A9FEA0_download_task, 0x0B, 0x94, 0x00, 0xD3},
+    {D_09A9FEB0_download_task, 0x09, 0xFF, 0x14, 0x93},
+    {D_09A9FEC0_download_task, 0x0C, 0x00, 0xBF, 0xFF},
+    {D_09A9FED0_download_task, 0x08, 0x69, 0x69, 0x69},
+    {D_09A9FED8_download_task, 0x0B, 0x1E, 0x90, 0xFF},
+    {D_09A9FEE8_download_task, 0x09, 0xFE, 0xD0, 0xE0},
+    {D_09A9FEF8_download_task, 0x0A, 0xB2, 0x22, 0x22},
+    {D_09A9FF08_download_task, 0x0C, 0xFF, 0xFA, 0xF0},
+    {D_09A9FF18_download_task, 0x0C, 0x22, 0x8B, 0x22},
+    {D_09A9FF28_download_task, 0x08, 0xFF, 0x00, 0xFF},
+    {D_09A9FF30_download_task, 0x0A, 0xDC, 0xDC, 0xDC},
+    {D_09A9FF40_download_task, 0x0B, 0xF8, 0xF8, 0xFF},
+    {D_09A9FF50_download_task, 0x05, 0xFF, 0xD7, 0x00},
+    {D_09A9FF58_download_task, 0x0A, 0xDA, 0xA5, 0x20},
+    {D_09A9FF68_download_task, 0x05, 0x80, 0x80, 0x80},
+    {D_09A9FF70_download_task, 0x06, 0x00, 0x80, 0x00},
+    {D_09A9FF78_download_task, 0x0C, 0xAD, 0xFF, 0x2F},
+    {D_09A9FF88_download_task, 0x09, 0xF0, 0xFF, 0xF0},
+    {D_09A9FF98_download_task, 0x08, 0xFF, 0x69, 0xB4},
+    {D_09A9FFA0_download_task, 0x0A, 0xCD, 0x5C, 0x5C},
+    {D_09A9FFB0_download_task, 0x07, 0x4B, 0x00, 0x82},
+    {D_09A9FFB8_download_task, 0x06, 0xFF, 0xFF, 0xF0},
+    {D_09A9FFC0_download_task, 0x06, 0xF0, 0xE6, 0x8C},
+    {D_09A9FFC8_download_task, 0x09, 0xE6, 0xE6, 0xFA},
+    {D_09A9FFD8_download_task, 0x0E, 0xFF, 0xF0, 0xF5},
+    {D_09A9FFE8_download_task, 0x0A, 0x7C, 0xFC, 0x00},
+    {D_09A9FFF8_download_task, 0x0D, 0xFF, 0xFA, 0xCD},
+    {D_09AA0008_download_task, 0x0A, 0xAD, 0xD8, 0xE6},
+    {D_09AA0018_download_task, 0x0B, 0xF0, 0x80, 0x80},
+    {D_09AA0028_download_task, 0x0A, 0xE0, 0xFF, 0xFF},
+    {D_09AA0038_download_task, 0x15, 0xFA, 0xFA, 0xD2},
+    {D_09AA0050_download_task, 0x0B, 0x90, 0xEE, 0x90},
+    {D_09AA0060_download_task, 0x0A, 0xD3, 0xD3, 0xD3},
+    {D_09AA0070_download_task, 0x0A, 0xFF, 0xB6, 0xC1},
+    {D_09AA0080_download_task, 0x0C, 0xFF, 0xA0, 0x7A},
+    {D_09AA0090_download_task, 0x0E, 0x20, 0xB2, 0xAA},
+    {D_09AA00A0_download_task, 0x0D, 0x87, 0xCE, 0xFA},
+    {D_09AA00B0_download_task, 0x0F, 0x77, 0x88, 0x99},
+    {D_09AA00C0_download_task, 0x0F, 0xB0, 0xC4, 0xDE},
+    {D_09AA00D0_download_task, 0x0C, 0xFF, 0xFF, 0xE0},
+    {D_09AA00E0_download_task, 0x05, 0x00, 0xFF, 0x00},
+    {D_09AA00E8_download_task, 0x0A, 0x32, 0xCD, 0x32},
+    {D_09AA00F8_download_task, 0x06, 0xFA, 0xF0, 0xE6},
+    {D_09AA0100_download_task, 0x08, 0xFF, 0x00, 0xFF},
+    {D_09AA0108_download_task, 0x07, 0x80, 0x00, 0x00},
+    {D_09AA0110_download_task, 0x11, 0x66, 0xCD, 0xAA},
+    {D_09AA0128_download_task, 0x0B, 0x00, 0x00, 0xCD},
+    {D_09AA0138_download_task, 0x0D, 0xBA, 0x55, 0xD3},
+    {D_09AA0148_download_task, 0x0D, 0x93, 0x70, 0xDB},
+    {D_09AA0158_download_task, 0x0F, 0x0E, 0x00, 0xB0},
+    {D_09AA0168_download_task, 0x0F, 0x3C, 0xB3, 0x71},
+    {D_09AA0178_download_task, 0x12, 0x00, 0xFA, 0x9A},
+    {D_09AA0190_download_task, 0x10, 0x48, 0xD1, 0xCC},
+    {D_09AA01A0_download_task, 0x10, 0xC7, 0x15, 0x85},
+    {D_09AA01B0_download_task, 0x0D, 0x19, 0x19, 0x70},
+    {D_09AA01C0_download_task, 0x0A, 0xF5, 0xFF, 0xFA},
+    {D_09AA01D0_download_task, 0x0A, 0xFF, 0xE4, 0xE1},
+    {D_09AA01E0_download_task, 0x09, 0xFF, 0xE4, 0xB5},
+    {D_09AA01F0_download_task, 0x0C, 0xFF, 0xDE, 0xAD},
+    {D_09AA0200_download_task, 0x05, 0x00, 0x00, 0x80},
+    {D_09AA0208_download_task, 0x08, 0xFD, 0xF5, 0xE6},
+    {D_09AA0210_download_task, 0x06, 0x80, 0x80, 0x00},
+    {D_09AA0218_download_task, 0x0A, 0x6B, 0x8E, 0x23},
+    {D_09AA0228_download_task, 0x07, 0xFF, 0xA5, 0x00},
+    {D_09AA0230_download_task, 0x0A, 0xFF, 0x45, 0x00},
+    {D_09AA0240_download_task, 0x07, 0xDA, 0x70, 0xD6},
+    {D_09AA0248_download_task, 0x0E, 0xEE, 0xE8, 0xAA},
+    {D_09AA0258_download_task, 0x0A, 0x98, 0xFB, 0x98},
+    {D_09AA0268_download_task, 0x0E, 0xAF, 0xEE, 0xEE},
+    {D_09AA0278_download_task, 0x0E, 0xDB, 0x70, 0x93},
+    {D_09AA0288_download_task, 0x0B, 0xFF, 0xEF, 0xD5},
+    {D_09AA0298_download_task, 0x0A, 0xFF, 0xDA, 0xB9},
+    {D_09AA02A8_download_task, 0x05, 0xCD, 0x85, 0x3F},
+    {D_09AA02B0_download_task, 0x05, 0xFF, 0xC0, 0xCB},
+    {D_09AA02B8_download_task, 0x05, 0xDD, 0xA0, 0xDD},
+    {D_09AA02C0_download_task, 0x0B, 0xB0, 0xE0, 0xE6},
+    {D_09AA02D0_download_task, 0x07, 0x80, 0x00, 0x80},
+    {D_09AA02D8_download_task, 0x04, 0xFF, 0x00, 0x00},
+    {D_09AA02E0_download_task, 0x09, 0x0C, 0xB0, 0xE0},
+    {D_09AA02F0_download_task, 0x0A, 0xBC, 0x8F, 0x8F},
+    {D_09AA0300_download_task, 0x0A, 0x41, 0x59, 0xE1},
+    {D_09AA0310_download_task, 0x0C, 0x8B, 0x45, 0x13},
+    {D_09AA0320_download_task, 0x07, 0xFA, 0x80, 0x72},
+    {D_09AA0328_download_task, 0x0B, 0xF4, 0xA4, 0x60},
+    {D_09AA0338_download_task, 0x09, 0x2E, 0x8B, 0x57},
+    {D_09AA0348_download_task, 0x09, 0xFF, 0xF5, 0xEE},
+    {D_09AA0358_download_task, 0x07, 0xA0, 0x52, 0x2D},
+    {D_09AA0360_download_task, 0x07, 0xC0, 0xC0, 0xC0},
+    {D_09AA0368_download_task, 0x08, 0x87, 0xCE, 0xEB},
+    {D_09AA0370_download_task, 0x0A, 0x6A, 0x5A, 0xCD},
+    {D_09AA0380_download_task, 0x0A, 0x70, 0x80, 0x90},
+    {D_09AA0390_download_task, 0x05, 0xFF, 0xFA, 0xFA},
+    {D_09AA0398_download_task, 0x0C, 0x00, 0xFF, 0x7F},
+    {D_09AA03A8_download_task, 0x0A, 0x46, 0x82, 0xB4},
+    {D_09AA03B8_download_task, 0x04, 0xD2, 0xB4, 0x8C},
+    {D_09AA03C0_download_task, 0x05, 0x00, 0x80, 0x80},
+    {D_09AA03C8_download_task, 0x08, 0xD8, 0xBF, 0xD8},
+    {D_09AA03D0_download_task, 0x07, 0xFF, 0x63, 0x47},
+    {D_09AA03D8_download_task, 0x0A, 0x40, 0xE0, 0xD0},
+    {D_09AA03E8_download_task, 0x07, 0xEE, 0x82, 0xEE},
+    {D_09AA03F0_download_task, 0x06, 0xF5, 0xDE, 0xB3},
+    {D_09AA03F8_download_task, 0x06, 0xFF, 0xFF, 0xFF},
+    {D_09AA0400_download_task, 0x0B, 0xF5, 0xF5, 0xF5},
+    {D_09AA0410_download_task, 0x07, 0xFF, 0xFF, 0x00},
+    {D_09AA0418_download_task, 0x0C, 0x9A, 0xCD, 0x32},
 };
 
 char D_09AA08C0_download_task[8] = "#";

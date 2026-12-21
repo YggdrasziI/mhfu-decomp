@@ -1,13 +1,26 @@
 /* unit_09D63280: module stage242 (ULES01213), data 0x09D63280-0x09D63600
  * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label, raw words until their types are known.
+ * one global per label; the tables of the stage descriptor (vtable slot 0x28) typed.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef signed int s32;
+typedef float f32;
+
+/* Record read with a 0x20-byte stride from descriptor field 0x34, count at 0x3F:
+ * func_088CA558, func_088CA39C (Rec), func_088C6D2C; unk10 is the vector read
+ * with lv.q by func_08884E44 (through func_088C6BCC). */
+typedef struct {
+    u32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    f32 unk10[4];
+} UnkRec20;
 
 extern u32 D_09D63280_stage242[16];
-extern u32 D_09D632C0_stage242[32];
+extern UnkRec20 D_09D632C0_stage242[4];
 extern u32 D_09D63390_stage242[8];
 extern u32 D_09D633B0_stage242[8];
 extern u32 D_09D633D0_stage242[16];
@@ -28,15 +41,20 @@ u32 D_09D63280_stage242[16] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
 };
 
-u32 D_09D632C0_stage242[32] = {
-    0x0000000A, 0x00000006, 0x00000050, 0x0000000B,
-    0x45516000, 0x00000000, 0x00000000, 0x00000000,
-    0x0000000A, 0x00000006, 0x00000050, 0x0000000B,
-    0x45C99000, 0x00000000, 0x45160000, 0x00000000,
-    0x0000000A, 0x00000006, 0x00000050, 0x0000000B,
-    0x461F6000, 0x00000000, 0x45548000, 0x00000000,
-    0x0000000A, 0x00000006, 0x00000050, 0x0000000B,
-    0x465B8800, 0x00000000, 0x45354000, 0x00000000,
+UnkRec20 D_09D632C0_stage242[4] = {
+    { 0x0000000A, 0x00000006, 0x00000050, 0x0000000B, { 3350.0f, 0.0f, 0.0f, 0.0f } },
+    {
+        0x0000000A, 0x00000006, 0x00000050, 0x0000000B,
+        { 6450.0f, 0.0f, 2400.0f, 0.0f },
+    },
+    {
+        0x0000000A, 0x00000006, 0x00000050, 0x0000000B,
+        { 10200.0f, 0.0f, 3400.0f, 0.0f },
+    },
+    {
+        0x0000000A, 0x00000006, 0x00000050, 0x0000000B,
+        { 14050.0f, 0.0f, 2900.0f, 0.0f },
+    },
 };
 
 u32 D_09D63340_stage242[20] = {

@@ -1,6 +1,7 @@
 /* unit_09C1AE80: module demo_sub (ULES01213), data 0x09C1AE80-0x09C1B600
  * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label; element types from the code's accesses, raw words elsewhere.
+ * one global per label; element types from the code's accesses, raw words elsewhere;
+ * the tables of 0x09C1B588 typed as pointer tables from func_09C19B10_demo_sub (u8 ** entries).
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
@@ -12,66 +13,66 @@ extern u32 D_09C1AF08_demo_sub[6];
 extern u32 D_09C1AF20_demo_sub[6];
 extern u32 D_09C1AF38_demo_sub[6];
 extern u32 D_09C1AF50_demo_sub[8];
-extern u32 D_09C1AF70_demo_sub[8];
+extern void *D_09C1AF70_demo_sub[8];
 extern u32 D_09C1AF90_demo_sub[10];
 extern u32 D_09C1AFB8_demo_sub[8];
 extern u32 D_09C1AFD8_demo_sub[10];
 extern u32 D_09C1B000_demo_sub[8];
 extern u32 D_09C1B020_demo_sub[10];
-extern u32 D_09C1B048_demo_sub[8];
+extern void *D_09C1B048_demo_sub[8];
 extern u32 D_09C1B068_demo_sub[10];
 extern u32 D_09C1B090_demo_sub[8];
 extern u32 D_09C1B0B0_demo_sub[10];
 extern u32 D_09C1B0D8_demo_sub[8];
 extern u32 D_09C1B0F8_demo_sub[10];
-extern u32 D_09C1B120_demo_sub[8];
+extern void *D_09C1B120_demo_sub[8];
 extern u32 D_09C1B140_demo_sub[6];
 extern u32 D_09C1B158_demo_sub[2];
 extern u32 D_09C1B160_demo_sub[2];
 extern u32 D_09C1B168_demo_sub[2];
 extern u32 D_09C1B170_demo_sub[2];
 extern u32 D_09C1B178_demo_sub[2];
-extern u32 D_09C1B180_demo_sub[8];
+extern void *D_09C1B180_demo_sub[8];
 extern u32 D_09C1B1A0_demo_sub[4];
 extern u32 D_09C1B1B0_demo_sub[6];
 extern u32 D_09C1B1C8_demo_sub[4];
 extern u32 D_09C1B1D8_demo_sub[6];
 extern u32 D_09C1B1F0_demo_sub[4];
-extern u32 D_09C1B200_demo_sub[8];
+extern void *D_09C1B200_demo_sub[8];
 extern u32 D_09C1B220_demo_sub[4];
 extern u32 D_09C1B230_demo_sub[4];
 extern u32 D_09C1B240_demo_sub[4];
 extern u32 D_09C1B250_demo_sub[4];
 extern u32 D_09C1B260_demo_sub[6];
-extern u32 D_09C1B278_demo_sub[8];
+extern void *D_09C1B278_demo_sub[8];
 extern u32 D_09C1B298_demo_sub[4];
 extern u32 D_09C1B2A8_demo_sub[2];
 extern u32 D_09C1B2B0_demo_sub[2];
 extern u32 D_09C1B2B8_demo_sub[2];
 extern u32 D_09C1B2C0_demo_sub[2];
 extern u32 D_09C1B2C8_demo_sub[2];
-extern u32 D_09C1B2D0_demo_sub[8];
+extern void *D_09C1B2D0_demo_sub[8];
 extern u32 D_09C1B2F0_demo_sub[6];
 extern u32 D_09C1B308_demo_sub[6];
 extern u32 D_09C1B320_demo_sub[6];
 extern u32 D_09C1B338_demo_sub[6];
 extern u32 D_09C1B350_demo_sub[4];
 extern u32 D_09C1B360_demo_sub[2];
-extern u32 D_09C1B368_demo_sub[8];
+extern void *D_09C1B368_demo_sub[8];
 extern u32 D_09C1B388_demo_sub[10];
 extern u32 D_09C1B3B0_demo_sub[12];
 extern u32 D_09C1B3E0_demo_sub[12];
 extern u32 D_09C1B410_demo_sub[12];
 extern u32 D_09C1B440_demo_sub[12];
 extern u32 D_09C1B470_demo_sub[2];
-extern u32 D_09C1B478_demo_sub[8];
+extern void *D_09C1B478_demo_sub[8];
 extern u32 D_09C1B498_demo_sub[8];
 extern u32 D_09C1B4B8_demo_sub[8];
 extern u32 D_09C1B4D8_demo_sub[10];
 extern u32 D_09C1B500_demo_sub[8];
 extern u32 D_09C1B520_demo_sub[8];
 extern u32 D_09C1B540_demo_sub[10];
-extern u32 D_09C1B568_demo_sub[8];
+extern void *D_09C1B568_demo_sub[8];
 
 u16 D_09C1AE80_demo_sub[8] __attribute__((aligned(8))) = {
     0x001E, 0x001E, 0x0020, 0x001F, 0x0022, 0x0021, 0x001E, 0x0000,
@@ -133,9 +134,8 @@ u32 D_09C1AF50_demo_sub[8] = {
     0xA090A060, 0xA018B830, 0xFFFFB830, 0x00000000,
 };
 
-u32 D_09C1AF70_demo_sub[8] = {
-    (u32)&D_09C1AEF0_demo_sub, (u32)&D_09C1AEF0_demo_sub, (u32)&D_09C1AF08_demo_sub, (u32)&D_09C1AF20_demo_sub,
-    (u32)&D_09C1AF38_demo_sub, (u32)&D_09C1AF50_demo_sub, (u32)&D_09C1AEF0_demo_sub, 0x00000000,
+void *D_09C1AF70_demo_sub[8] = {
+    &D_09C1AEF0_demo_sub, &D_09C1AEF0_demo_sub, &D_09C1AF08_demo_sub, &D_09C1AF20_demo_sub, &D_09C1AF38_demo_sub, &D_09C1AF50_demo_sub, &D_09C1AEF0_demo_sub, 0,
 };
 
 u32 D_09C1AF90_demo_sub[10] = {
@@ -166,9 +166,8 @@ u32 D_09C1B020_demo_sub[10] = {
     0xB830A090, 0x0000FFFF,
 };
 
-u32 D_09C1B048_demo_sub[8] = {
-    (u32)&D_09C1AF90_demo_sub, (u32)&D_09C1AF90_demo_sub, (u32)&D_09C1AFB8_demo_sub, (u32)&D_09C1AFD8_demo_sub,
-    (u32)&D_09C1B000_demo_sub, (u32)&D_09C1B020_demo_sub, (u32)&D_09C1AF90_demo_sub, 0x00000000,
+void *D_09C1B048_demo_sub[8] = {
+    &D_09C1AF90_demo_sub, &D_09C1AF90_demo_sub, &D_09C1AFB8_demo_sub, &D_09C1AFD8_demo_sub, &D_09C1B000_demo_sub, &D_09C1B020_demo_sub, &D_09C1AF90_demo_sub, 0,
 };
 
 u32 D_09C1B068_demo_sub[10] = {
@@ -199,9 +198,8 @@ u32 D_09C1B0F8_demo_sub[10] = {
     0xB830A090, 0x0000FFFF,
 };
 
-u32 D_09C1B120_demo_sub[8] = {
-    (u32)&D_09C1B068_demo_sub, (u32)&D_09C1B068_demo_sub, (u32)&D_09C1B090_demo_sub, (u32)&D_09C1B0B0_demo_sub,
-    (u32)&D_09C1B0D8_demo_sub, (u32)&D_09C1B0F8_demo_sub, (u32)&D_09C1B068_demo_sub, 0x00000000,
+void *D_09C1B120_demo_sub[8] = {
+    &D_09C1B068_demo_sub, &D_09C1B068_demo_sub, &D_09C1B090_demo_sub, &D_09C1B0B0_demo_sub, &D_09C1B0D8_demo_sub, &D_09C1B0F8_demo_sub, &D_09C1B068_demo_sub, 0,
 };
 
 u32 D_09C1B140_demo_sub[6] = {
@@ -229,9 +227,8 @@ u32 D_09C1B178_demo_sub[2] = {
     0x0000FFFF, 0x00000000,
 };
 
-u32 D_09C1B180_demo_sub[8] = {
-    (u32)&D_09C1B140_demo_sub, (u32)&D_09C1B140_demo_sub, (u32)&D_09C1B158_demo_sub, (u32)&D_09C1B160_demo_sub,
-    (u32)&D_09C1B168_demo_sub, (u32)&D_09C1B170_demo_sub, (u32)&D_09C1B178_demo_sub, 0x00000000,
+void *D_09C1B180_demo_sub[8] = {
+    &D_09C1B140_demo_sub, &D_09C1B140_demo_sub, &D_09C1B158_demo_sub, &D_09C1B160_demo_sub, &D_09C1B168_demo_sub, &D_09C1B170_demo_sub, &D_09C1B178_demo_sub, 0,
 };
 
 u32 D_09C1B1A0_demo_sub[4] = {
@@ -256,9 +253,8 @@ u32 D_09C1B1F0_demo_sub[4] = {
     0xB848B830, 0xA090D030, 0xB818B830, 0xFFFFA090,
 };
 
-u32 D_09C1B200_demo_sub[8] = {
-    (u32)&D_09C1B1A0_demo_sub, (u32)&D_09C1B1A0_demo_sub, (u32)&D_09C1B1B0_demo_sub, (u32)&D_09C1B1C8_demo_sub,
-    (u32)&D_09C1B1D8_demo_sub, (u32)&D_09C1B1F0_demo_sub, (u32)&D_09C1B1A0_demo_sub, 0x00000000,
+void *D_09C1B200_demo_sub[8] = {
+    &D_09C1B1A0_demo_sub, &D_09C1B1A0_demo_sub, &D_09C1B1B0_demo_sub, &D_09C1B1C8_demo_sub, &D_09C1B1D8_demo_sub, &D_09C1B1F0_demo_sub, &D_09C1B1A0_demo_sub, 0,
 };
 
 u32 D_09C1B220_demo_sub[4] = {
@@ -282,9 +278,8 @@ u32 D_09C1B260_demo_sub[6] = {
     0x0000FFFF, 0x00000000,
 };
 
-u32 D_09C1B278_demo_sub[8] = {
-    (u32)&D_09C1B220_demo_sub, (u32)&D_09C1B220_demo_sub, (u32)&D_09C1B230_demo_sub, (u32)&D_09C1B240_demo_sub,
-    (u32)&D_09C1B250_demo_sub, (u32)&D_09C1B260_demo_sub, (u32)&D_09C1B220_demo_sub, 0x00000000,
+void *D_09C1B278_demo_sub[8] = {
+    &D_09C1B220_demo_sub, &D_09C1B220_demo_sub, &D_09C1B230_demo_sub, &D_09C1B240_demo_sub, &D_09C1B250_demo_sub, &D_09C1B260_demo_sub, &D_09C1B220_demo_sub, 0,
 };
 
 u32 D_09C1B298_demo_sub[4] = {
@@ -311,9 +306,8 @@ u32 D_09C1B2C8_demo_sub[2] = {
     0x0000FFFF, 0x00000000,
 };
 
-u32 D_09C1B2D0_demo_sub[8] = {
-    (u32)&D_09C1B298_demo_sub, (u32)&D_09C1B298_demo_sub, (u32)&D_09C1B2A8_demo_sub, (u32)&D_09C1B2B0_demo_sub,
-    (u32)&D_09C1B2B8_demo_sub, (u32)&D_09C1B2C0_demo_sub, (u32)&D_09C1B2C8_demo_sub, 0x00000000,
+void *D_09C1B2D0_demo_sub[8] = {
+    &D_09C1B298_demo_sub, &D_09C1B298_demo_sub, &D_09C1B2A8_demo_sub, &D_09C1B2B0_demo_sub, &D_09C1B2B8_demo_sub, &D_09C1B2C0_demo_sub, &D_09C1B2C8_demo_sub, 0,
 };
 
 u32 D_09C1B2F0_demo_sub[6] = {
@@ -344,9 +338,8 @@ u32 D_09C1B360_demo_sub[2] = {
     0x0000FFFF, 0x00000000,
 };
 
-u32 D_09C1B368_demo_sub[8] = {
-    (u32)&D_09C1B2F0_demo_sub, (u32)&D_09C1B2F0_demo_sub, (u32)&D_09C1B308_demo_sub, (u32)&D_09C1B320_demo_sub,
-    (u32)&D_09C1B338_demo_sub, (u32)&D_09C1B350_demo_sub, (u32)&D_09C1B360_demo_sub, 0x00000000,
+void *D_09C1B368_demo_sub[8] = {
+    &D_09C1B2F0_demo_sub, &D_09C1B2F0_demo_sub, &D_09C1B308_demo_sub, &D_09C1B320_demo_sub, &D_09C1B338_demo_sub, &D_09C1B350_demo_sub, &D_09C1B360_demo_sub, 0,
 };
 
 u32 D_09C1B388_demo_sub[10] = {
@@ -383,9 +376,8 @@ u32 D_09C1B470_demo_sub[2] = {
     0x0000FFFF, 0x00000000,
 };
 
-u32 D_09C1B478_demo_sub[8] = {
-    (u32)&D_09C1B388_demo_sub, (u32)&D_09C1B388_demo_sub, (u32)&D_09C1B3B0_demo_sub, (u32)&D_09C1B3E0_demo_sub,
-    (u32)&D_09C1B410_demo_sub, (u32)&D_09C1B440_demo_sub, (u32)&D_09C1B470_demo_sub, 0x00000000,
+void *D_09C1B478_demo_sub[8] = {
+    &D_09C1B388_demo_sub, &D_09C1B388_demo_sub, &D_09C1B3B0_demo_sub, &D_09C1B3E0_demo_sub, &D_09C1B410_demo_sub, &D_09C1B440_demo_sub, &D_09C1B470_demo_sub, 0,
 };
 
 u32 D_09C1B498_demo_sub[8] = {
@@ -420,9 +412,8 @@ u32 D_09C1B540_demo_sub[10] = {
     0xA090B8A8, 0x0000FFFF,
 };
 
-u32 D_09C1B568_demo_sub[8] = {
-    (u32)&D_09C1B498_demo_sub, (u32)&D_09C1B4B8_demo_sub, (u32)&D_09C1B4D8_demo_sub, (u32)&D_09C1B500_demo_sub,
-    (u32)&D_09C1B520_demo_sub, (u32)&D_09C1B540_demo_sub, (u32)&D_09C1B4B8_demo_sub, 0x00000000,
+void *D_09C1B568_demo_sub[8] = {
+    &D_09C1B498_demo_sub, &D_09C1B4B8_demo_sub, &D_09C1B4D8_demo_sub, &D_09C1B500_demo_sub, &D_09C1B520_demo_sub, &D_09C1B540_demo_sub, &D_09C1B4B8_demo_sub, 0,
 };
 
 void *D_09C1B588_demo_sub[10] = {

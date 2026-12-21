@@ -1,17 +1,48 @@
 /* unit_09D63280: module stage178 (ULES01213), data 0x09D63280-0x09D63680
  * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label, raw words until their types are known.
+ * one global per label; the tables of the stage descriptor (vtable slot 0x28) typed.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef unsigned short u16;
+typedef signed int s32;
+typedef float f32;
+
+/* Spot read with a 0x18-byte stride from descriptor field 0x10, count at 0x3E:
+ * func_09AAF190_lobby_task (Spot: x, y, z, r), func_088CA558 (lhu at 2 and 0x16). */
+typedef struct {
+    u16 unk0;
+    u16 unk2;
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+    f32 unk10;
+    u16 unk14;
+    u16 unk16;
+} UnkRec18;
+
+/* Record read with a 0x40-byte stride from descriptor field 0x38, count at 0x40:
+ * func_088840A8 (Entry: type, vectors a and b, unk30). */
+typedef struct {
+    s32 unk0;
+    u32 unk4;
+    u32 unk8;
+    u32 unkC;
+    f32 unk10[4];
+    f32 unk20[4];
+    s32 unk30;
+    u32 unk34;
+    u32 unk38;
+    u32 unk3C;
+} UnkRec40;
 
 extern u32 D_09D63280_stage178[2];
 extern u32 D_09D63288_stage178[12];
 extern u32 D_09D632B8_stage178[24];
-extern u32 D_09D63318_stage178[24];
+extern UnkRec18 D_09D63318_stage178[4];
 extern u32 D_09D63378_stage178[26];
-extern u32 D_09D633E0_stage178[16];
+extern UnkRec40 D_09D633E0_stage178[1];
 extern u32 D_09D63470_stage178[8];
 extern u32 D_09D63490_stage178[8];
 extern u32 D_09D634B0_stage178[18];
@@ -36,13 +67,11 @@ u32 D_09D632B8_stage178[24] = {
     0x3E4CCCCD, 0x3E800000, 0x3E99999A, 0x00000000,
 };
 
-u32 D_09D63318_stage178[24] = {
-    0x001F0000, 0x4604D000, 0x44228000, 0x460BD800,
-    0x43480000, 0x00020000, 0x001F0001, 0x461C4000,
-    0x44228000, 0x460BD800, 0x43480000, 0x00030000,
-    0x00200002, 0x460CA000, 0x44228000, 0x45EA6000,
-    0x43480000, 0x00040000, 0x00200003, 0x462BE000,
-    0x44228000, 0x45EA6000, 0x43480000, 0x00050000,
+UnkRec18 D_09D63318_stage178[4] = {
+    { 0x0000, 0x001F, 8500.0f, 650.0f, 8950.0f, 200.0f, 0x0000, 0x0002 },
+    { 0x0001, 0x001F, 10000.0f, 650.0f, 8950.0f, 200.0f, 0x0000, 0x0003 },
+    { 0x0002, 0x0020, 9000.0f, 650.0f, 7500.0f, 200.0f, 0x0000, 0x0004 },
+    { 0x0003, 0x0020, 11000.0f, 650.0f, 7500.0f, 200.0f, 0x0000, 0x0005 },
 };
 
 u32 D_09D63378_stage178[26] = {
@@ -55,11 +84,12 @@ u32 D_09D63378_stage178[26] = {
     0x46367C00, 0x00009C72,
 };
 
-u32 D_09D633E0_stage178[16] = {
-    0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x46379800, 0x44200000, 0x45802000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000002, 0x00000000, 0x00000000, 0x00000000,
+UnkRec40 D_09D633E0_stage178[1] = {
+    {
+        0x00000000, 0x00000000, 0x00000000, 0x00000000,
+        { 11750.0f, 640.0f, 4100.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, 0x00000002,
+        0x00000000, 0x00000000, 0x00000000,
+    },
 };
 
 u32 D_09D63420_stage178[20] = {

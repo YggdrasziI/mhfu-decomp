@@ -1,6 +1,6 @@
 /* unit_089AD230: module boot (ULES01213), data 0x089AD230-0x089B2A24
  * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label; element types from the code's accesses, raw words elsewhere.
+ * one global per label; D_089AF274 (rows of 3, func_088CF1B0) and D_089B1630 (func_08896C58) typed as pointers.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
@@ -846,12 +846,13 @@ u32 D_089AF148[75] = {
     0xBF800000, 0x00000000, 0x00000000,
 };
 
-u32 D_089AF274[18] = {
-    (u32)&D_089AE6C0, (u32)&D_089AE6C0, (u32)&D_089AE6C0, (u32)&D_089AE918,
-    (u32)&D_089AE918, (u32)&D_089AE918, 0x00000000, 0x00000000,
-    0x00000000, (u32)&D_089AEC38, (u32)&D_089AEC38, (u32)&D_089AEC38,
-    (u32)&D_089AEE9C, (u32)&D_089AEFA4, (u32)&D_089AF10C, (u32)&D_089AEED8,
-    (u32)&D_089AEFE0, (u32)&D_089AF148,
+void *D_089AF274[6][3] = {
+    {D_089AE6C0, D_089AE6C0, D_089AE6C0},
+    {D_089AE918, D_089AE918, D_089AE918},
+    {0, 0, 0},
+    {D_089AEC38, D_089AEC38, D_089AEC38},
+    {D_089AEE9C, D_089AEFA4, D_089AF10C},
+    {D_089AEED8, D_089AEFE0, D_089AF148},
 };
 
 u32 D_089AF2BC[434] = {
@@ -2085,12 +2086,12 @@ u32 D_089B1628[2] = {
     0x02450544, 0x00000446,
 };
 
-u32 D_089B1630[19] = {
-    0x00000000, (u32)&D_089B1578, (u32)&D_089B158C, (u32)&D_089B1598,
-    (u32)&D_089B15A8, (u32)&D_089B15B0, (u32)&D_089B15B8, (u32)&D_089B15C0,
-    (u32)&D_089B15D8, (u32)&D_089B15E0, (u32)&D_089B15E8, (u32)&D_089B15F0,
-    (u32)&D_089B15F8, (u32)&D_089B1600, (u32)&D_089B1608, (u32)&D_089B1610,
-    (u32)&D_089B1618, (u32)&D_089B1620, (u32)&D_089B1628,
+void *D_089B1630[19] = {
+    0, D_089B1578, D_089B158C, D_089B1598,
+    D_089B15A8, D_089B15B0, D_089B15B8, D_089B15C0,
+    D_089B15D8, D_089B15E0, D_089B15E8, D_089B15F0,
+    D_089B15F8, D_089B1600, D_089B1608, D_089B1610,
+    D_089B1618, D_089B1620, D_089B1628,
 };
 
 char D_089B167C[4] = "%s";

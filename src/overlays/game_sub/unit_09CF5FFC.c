@@ -1,6 +1,7 @@
 /* unit_09CF5FFC: module game_sub (ULES01213), data 0x09CF5FFC-0x09CF67B8
  * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label; element types from the code's accesses, raw words elsewhere.
+ * one global per label; element types from the code's accesses, raw words elsewhere;
+ * pointer tables with null entries typed from the code that indexes them (D_09CF6118, D_09CF6128).
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
@@ -86,12 +87,12 @@ s16 D_09CF6110_game_sub[4] = {
     16, 17, 81, 0,
 };
 
-u32 D_09CF6118_game_sub[4] = {
-    (u32)&D_09CF6000_game_sub, (u32)&D_09CF6048_game_sub, (u32)&D_09CF6090_game_sub, 0x00000000,
+void *D_09CF6118_game_sub[4] = {
+    D_09CF6000_game_sub, D_09CF6048_game_sub, D_09CF6090_game_sub, 0,
 };
 
-u32 D_09CF6128_game_sub[4] = {
-    (u32)&D_09CF60B8_game_sub, (u32)&D_09CF60D8_game_sub, (u32)&D_09CF60F8_game_sub, 0x00000000,
+void *D_09CF6128_game_sub[4] = {
+    D_09CF60B8_game_sub, D_09CF60D8_game_sub, D_09CF60F8_game_sub, 0,
 };
 
 u32 D_09CF6138_game_sub[10] = {

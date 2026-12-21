@@ -1,17 +1,48 @@
 /* unit_09D63380: module stage005 (ULES01213), data 0x09D63380-0x09D63700
  * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label, raw words until their types are known.
+ * one global per label; the tables of the stage descriptor (vtable slot 0x28) typed.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef unsigned short u16;
+typedef signed int s32;
+typedef float f32;
+
+/* Spot read with a 0x18-byte stride from descriptor field 0x10, count at 0x3E:
+ * func_09AAF190_lobby_task (Spot: x, y, z, r), func_088CA558 (lhu at 2 and 0x16). */
+typedef struct {
+    u16 unk0;
+    u16 unk2;
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+    f32 unk10;
+    u16 unk14;
+    u16 unk16;
+} UnkRec18;
+
+/* Record read with a 0x40-byte stride from descriptor field 0x38, count at 0x40:
+ * func_088840A8 (Entry: type, vectors a and b, unk30). */
+typedef struct {
+    s32 unk0;
+    u32 unk4;
+    u32 unk8;
+    u32 unkC;
+    f32 unk10[4];
+    f32 unk20[4];
+    s32 unk30;
+    u32 unk34;
+    u32 unk38;
+    u32 unk3C;
+} UnkRec40;
 
 extern u32 D_09D63380_stage005[4];
 extern u32 D_09D63390_stage005[12];
 extern u32 D_09D633C0_stage005[24];
-extern u32 D_09D63420_stage005[6];
+extern UnkRec18 D_09D63420_stage005[1];
 extern u32 D_09D63438_stage005[42];
-extern u32 D_09D634E0_stage005[16];
+extern UnkRec40 D_09D634E0_stage005[1];
 extern u32 D_09D63570_stage005[8];
 extern u32 D_09D63590_stage005[16];
 extern u32 D_09D635D0_stage005[8];
@@ -38,9 +69,8 @@ u32 D_09D633C0_stage005[24] = {
     0x3E99999A, 0x3E99999A, 0x3E99999A, 0x00000000,
 };
 
-u32 D_09D63420_stage005[6] = {
-    0x00170000, 0x45F6E000, 0xC2C80000, 0x4607F000,
-    0x43480000, 0x0000E800,
+UnkRec18 D_09D63420_stage005[1] = {
+    { 0x0000, 0x0017, 7900.0f, -100.0f, 8700.0f, 200.0f, 0xE800, 0x0000 },
 };
 
 u32 D_09D63438_stage005[42] = {
@@ -57,11 +87,12 @@ u32 D_09D63438_stage005[42] = {
     0x00000000, 0x00000000,
 };
 
-u32 D_09D634E0_stage005[16] = {
-    0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x45DAC000, 0xC22C0000, 0x458CA000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000002, 0x00000000, 0x00000000, 0x00000000,
+UnkRec40 D_09D634E0_stage005[1] = {
+    {
+        0x00000000, 0x00000000, 0x00000000, 0x00000000,
+        { 7000.0f, -43.0f, 4500.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, 0x00000002,
+        0x00000000, 0x00000000, 0x00000000,
+    },
 };
 
 u32 D_09D63520_stage005[20] = {

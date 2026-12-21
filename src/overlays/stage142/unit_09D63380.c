@@ -1,10 +1,25 @@
 /* unit_09D63380: module stage142 (ULES01213), data 0x09D63380-0x09D63A80
  * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label; element types from the code's accesses, raw words elsewhere.
+ * one global per label; the tables of the stage descriptor (vtable slot 0x28) typed.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef unsigned short u16;
+typedef float f32;
+
+/* Spot read with a 0x18-byte stride from descriptor field 0x10, count at 0x3E:
+ * func_09AAF190_lobby_task (Spot: x, y, z, r), func_088CA558 (lhu at 2 and 0x16). */
+typedef struct {
+    u16 unk0;
+    u16 unk2;
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+    f32 unk10;
+    u16 unk14;
+    u16 unk16;
+} UnkRec18;
 
 extern u32 D_09D63380_stage142[4];
 extern u32 D_09D63390_stage142[4];
@@ -15,7 +30,7 @@ extern u32 D_09D633D0_stage142[6];
 extern u32 D_09D63400_stage142[6];
 extern u32 D_09D63418_stage142[12];
 extern u32 D_09D63448_stage142[24];
-extern u32 D_09D634A8_stage142[6];
+extern UnkRec18 D_09D634A8_stage142[1];
 extern u32 D_09D634C0_stage142[40];
 extern u32 D_09D635B0_stage142[8];
 extern u32 D_09D635D0_stage142[20];
@@ -82,9 +97,8 @@ u32 D_09D63448_stage142[24] = {
     0x3DCCCCCD, 0x3DCCCCCD, 0x3DCCCCCD, 0x00000000,
 };
 
-u32 D_09D634A8_stage142[6] = {
-    0x00170000, 0x463B8000, 0x41A00000, 0x461F6000,
-    0x43160000, 0x00004000,
+UnkRec18 D_09D634A8_stage142[1] = {
+    { 0x0000, 0x0017, 12000.0f, 20.0f, 10200.0f, 150.0f, 0x4000, 0x0000 },
 };
 
 u32 D_09D634C0_stage142[40] = {

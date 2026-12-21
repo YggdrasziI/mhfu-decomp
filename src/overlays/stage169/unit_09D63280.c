@@ -1,16 +1,29 @@
 /* unit_09D63280: module stage169 (ULES01213), data 0x09D63280-0x09D63600
  * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label, raw words until their types are known.
+ * one global per label; the tables of the stage descriptor (vtable slot 0x28) typed.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef signed int s32;
+typedef float f32;
+
+/* Record read with a 0x20-byte stride from descriptor field 0x34, count at 0x3F:
+ * func_088CA558, func_088CA39C (Rec), func_088C6D2C; unk10 is the vector read
+ * with lv.q by func_08884E44 (through func_088C6BCC). */
+typedef struct {
+    u32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    f32 unk10[4];
+} UnkRec20;
 
 extern u32 D_09D63280_stage169[2];
 extern u32 D_09D63288_stage169[12];
 extern u32 D_09D632B8_stage169[24];
 extern u32 D_09D63318_stage169[26];
-extern u32 D_09D63380_stage169[8];
+extern UnkRec20 D_09D63380_stage169[1];
 extern u32 D_09D633F0_stage169[8];
 extern u32 D_09D63410_stage169[3];
 extern u32 D_09D6341C_stage169[5];
@@ -47,9 +60,11 @@ u32 D_09D63318_stage169[26] = {
     0x460AC000, 0x00001C72,
 };
 
-u32 D_09D63380_stage169[8] = {
-    0x0000000A, 0x00000006, 0x00000050, 0x0000000B,
-    0x461D0866, 0xC0E33333, 0x45FE2B33, 0x00000000,
+UnkRec20 D_09D63380_stage169[1] = {
+    {
+        0x0000000A, 0x00000006, 0x00000050, 0x0000000B,
+        { 10050.1f, -7.1f, 8133.4f, 0.0f },
+    },
 };
 
 u32 D_09D633A0_stage169[20] = {
