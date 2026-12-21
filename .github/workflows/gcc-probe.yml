@@ -62,8 +62,8 @@ jobs:
           tar -xjf "binutils-$bv.tar.bz2"
           (cd "binutils-$bv" && patch -p1 -s < ../bu.patch)
           mkdir bu-build && cd bu-build
-          CFLAGS="-O1 -w" ../binutils-$bv/configure --prefix=/out --target=psp --disable-werror \
-            --disable-nls MAKEINFO=true >/dev/null
+          CFLAGS="-O1 -w" MAKEINFO=true ../binutils-$bv/configure --prefix=/out --target=psp \
+            --disable-werror --disable-nls >/dev/null
           make -j4 all-gas MAKEINFO=true >/dev/null 2>gas.err || { tail -n 40 gas.err; exit 1; }
           make install-gas MAKEINFO=true >/dev/null
           cd /tmp
@@ -97,6 +97,7 @@ jobs:
 
   probe:
     needs: [matrix, build]
+    if: ${{ !cancelled() }}
     strategy:
       fail-fast: false
       matrix:
