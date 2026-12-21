@@ -54,7 +54,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: psp-gcc
-          key: psp-gcc-${{ matrix.gcc.id }}-${{ matrix.gcc.as }}-4
+          key: psp-gcc-${{ matrix.gcc.id }}-${{ matrix.gcc.as }}-5
 
       - name: Build
         if: steps.cache.outputs.cache-hit != 'true'
@@ -96,8 +96,12 @@ jobs:
           CFLAGS="-O1 -g0 -std=gnu89 -fcommon -w -U_FORTIFY_SOURCE" MAKEINFO=true ../gcc-$v/configure \
             --prefix=/out --target=psp --enable-languages=c --with-newlib --without-headers \
             --disable-shared --disable-libssp --disable-nls --disable-threads >/dev/null
-          make -j4 all-gcc MAKEINFO=true >/dev/null 2>build.err || { tail -n 60 build.err; exit 1; }
-          make install-gcc MAKEINFO=true >/dev/null
+          # only the compiler proper and its driver: libgcc would need a target assembler
+          make -j4 all-gcc MAKEINFO=true >/dev/null 2>build.err || true
+          make -C gcc cc1 xgcc MAKEINFO=true >/dev/null 2>>build.err || { tail -n 60 build.err; exit 1; }
+          mkdir -p /out/bin /out/libexec
+          cp gcc/xgcc /out/bin/psp-gcc
+          cp gcc/cc1 /out/libexec/cc1
           # cc1 may link the host gmp/mpfr/mpc: ship them with it
           mkdir -p /out/hostlib
           for l in libgmp.so.10 libmpfr.so.4 libmpc.so.3; do
