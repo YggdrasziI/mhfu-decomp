@@ -1,10 +1,11 @@
 /* unit_09D64A80: module stage210 (ULES01213), data 0x09D64A80-0x09D64E80
  * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label, raw words until their types are known.
+ * one global per label; element types from the code's accesses, raw words elsewhere.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef float f32;
 
 extern u32 D_09D64A80_stage210[28];
 extern u32 D_09D64BE0_stage210[4];
@@ -125,22 +126,22 @@ u32 D_09D64E50_stage210[2] = {
     0x00000000, 0x00000018,
 };
 
-u32 D_09D64E58_stage210[2] = {
-    0x00000000, 0x00000000,
+f32 D_09D64E58_stage210[2] = {
+    0.0f, 0.0f,
 };
 
 u32 D_09D64E60_stage210[2] = {
     0x00000000, 0x00000018,
 };
 
-u32 D_09D64E68_stage210[2] = {
-    0x00000000, 0x00000000,
+f32 D_09D64E68_stage210[2] = {
+    0.0f, 0.0f,
 };
 
 u32 D_09D64E70_stage210[2] = {
     0x00000000, 0x00000014,
 };
 
-u32 D_09D64E78_stage210[2] = {
-    0x00000000, 0x00000000,
+f32 D_09D64E78_stage210[2] = {
+    0.0f, 0.0f,
 };

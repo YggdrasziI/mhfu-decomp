@@ -1,10 +1,11 @@
 /* unit_09A6E380: module arcade_task (ULES01213), data 0x09A6E380-0x09A6E528
  * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label, raw words until their types are known.
+ * one global per label; element types from the code's accesses, raw words elsewhere.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef unsigned short u16;
 
 u32 D_09A6E380_arcade_task[96] __attribute__((aligned(8))) = {
     0x00000002, 0x00008000, 0x00000002, 0x00002800,
@@ -45,26 +46,26 @@ u32 D_09A6E504_arcade_task[1] = {
     0xFF646464,
 };
 
-u8 D_09A6E508_arcade_task[2] = {
-    0xDC, 0x00,
+u16 D_09A6E508_arcade_task[1] = {
+    0x00DC,
 };
 
-u8 D_09A6E50A_arcade_task[2] __attribute__((aligned(1))) = {
-    0xE3, 0x00,
+u16 D_09A6E50A_arcade_task[1] __attribute__((aligned(2))) = {
+    0x00E3,
 };
 
-u8 D_09A6E50C_arcade_task[2] = {
-    0xE2, 0x00,
+u16 D_09A6E50C_arcade_task[1] = {
+    0x00E2,
 };
 
-u8 D_09A6E50E_arcade_task[2] __attribute__((aligned(1))) = {
-    0xE0, 0x00,
+u16 D_09A6E50E_arcade_task[1] __attribute__((aligned(2))) = {
+    0x00E0,
 };
 
-u32 D_09A6E510_arcade_task[2] = {
-    0x000000DE, 0x00000000,
+u16 D_09A6E510_arcade_task[4] = {
+    0x00DE, 0x0000, 0x0000, 0x0000,
 };
 
-u32 D_09A6E518_arcade_task[4] = {
-    0x12B212B2, 0x12B312B4, 0x12B512B6, 0x000012B2,
+u16 D_09A6E518_arcade_task[8] = {
+    0x12B2, 0x12B2, 0x12B4, 0x12B3, 0x12B6, 0x12B5, 0x12B2, 0x0000,
 };

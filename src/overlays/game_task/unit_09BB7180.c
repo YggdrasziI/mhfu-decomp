@@ -1,10 +1,11 @@
 /* unit_09BB7180: module game_task (ULES01213), data 0x09BB7180-0x09BB7310
  * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label, raw words until their types are known.
+ * one global per label; element types from the code's accesses, raw words elsewhere.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef unsigned short u16;
 
 u32 D_09BB7180_game_task[96] __attribute__((aligned(8))) = {
     0x00000001, 0x00008000, 0x00000001, 0x00002800,
@@ -33,6 +34,6 @@ u32 D_09BB7180_game_task[96] __attribute__((aligned(8))) = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
 };
 
-u32 D_09BB7300_game_task[4] = {
-    0x12A812A8, 0x12A912AA, 0x12AB12AC, 0x000012A8,
+u16 D_09BB7300_game_task[8] = {
+    0x12A8, 0x12A8, 0x12AA, 0x12A9, 0x12AC, 0x12AB, 0x12A8, 0x0000,
 };

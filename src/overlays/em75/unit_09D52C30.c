@@ -1,10 +1,11 @@
 /* unit_09D52C30: module em75 (ULES01213), data 0x09D52C30-0x09D535E8
  * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label, raw words until their types are known.
+ * one global per label; element types from the code's accesses, raw words elsewhere.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef unsigned short u16;
 
 extern u32 D_09D52C40_em75[14];
 extern u32 D_09D52C78_em75[14];
@@ -33,12 +34,12 @@ extern u32 D_09D53500_em75[8];
 extern u32 D_09D53598_em75[8];
 extern u32 D_09D535B8_em75[8];
 
-u32 D_09D52C30_em75[2] __attribute__((aligned(8))) = {
-    0x00000001, 0x00000000,
+u16 D_09D52C30_em75[4] __attribute__((aligned(8))) = {
+    0x0001, 0x0000, 0x0000, 0x0000,
 };
 
-u32 D_09D52C38_em75[2] = {
-    0x0005004A, 0x00000005,
+u16 D_09D52C38_em75[4] = {
+    0x004A, 0x0005, 0x0005, 0x0000,
 };
 
 u32 D_09D52C40_em75[14] = {
@@ -76,8 +77,8 @@ u32 D_09D52D08_em75[10] = {
     0xBF800000, 0x00000000,
 };
 
-u32 D_09D52D30_em75[2] = {
-    0x005A005A, 0x00000032,
+u16 D_09D52D30_em75[4] = {
+    0x005A, 0x005A, 0x0032, 0x0000,
 };
 
 u32 D_09D52D38_em75[14] = {
@@ -276,12 +277,12 @@ u32 D_09D53258_em75[10] = {
     0xFFFFFFFF, 0x00000000,
 };
 
-u32 D_09D53280_em75[2] = {
-    0x00040005, 0x00000004,
+u16 D_09D53280_em75[4] = {
+    0x0005, 0x0004, 0x0004, 0x0000,
 };
 
-u32 D_09D53288_em75[2] = {
-    0x0063005A, 0x00000032,
+u16 D_09D53288_em75[4] = {
+    0x005A, 0x0063, 0x0032, 0x0000,
 };
 
 u32 D_09D53290_em75[6] = {
@@ -334,12 +335,12 @@ u32 D_09D533C8_em75[4] = {
     (u32)&D_09D53380_em75, (u32)&D_09D533A8_em75, (u32)&D_09D533A8_em75, 0x00000000,
 };
 
-u32 D_09D533D8_em75[2] = {
-    0x00060005, 0x00000006,
+u16 D_09D533D8_em75[4] = {
+    0x0005, 0x0006, 0x0006, 0x0000,
 };
 
-u32 D_09D533E0_em75[2] = {
-    0x00680060, 0x0000003A,
+u16 D_09D533E0_em75[4] = {
+    0x0060, 0x0068, 0x003A, 0x0000,
 };
 
 u32 D_09D533E8_em75[6] = {
@@ -392,8 +393,8 @@ u32 D_09D53520_em75[4] = {
     (u32)&D_09D534D8_em75, (u32)&D_09D53500_em75, (u32)&D_09D53500_em75, 0x00000000,
 };
 
-u32 D_09D53530_em75[2] = {
-    0x006E006E, 0x0000003C,
+u16 D_09D53530_em75[4] = {
+    0x006E, 0x006E, 0x003C, 0x0000,
 };
 
 u32 D_09D53538_em75[10] = {

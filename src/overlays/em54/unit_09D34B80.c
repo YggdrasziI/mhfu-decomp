@@ -1,10 +1,12 @@
 /* unit_09D34B80: module em54 (ULES01213), data 0x09D34B80-0x09D350C8
  * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label, raw words until their types are known.
+ * one global per label; element types from the code's accesses, raw words elsewhere.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef unsigned short u16;
+typedef float f32;
 
 extern u32 D_09D34B80_em54[20];
 extern u32 D_09D34BD0_em54[20];
@@ -100,8 +102,8 @@ u32 D_09D34E80_em54[2] = {
     (u32)&D_09D34D78_em54, 0x00000000,
 };
 
-u32 D_09D34E88_em54[2] = {
-    0x09010701, 0x00000000,
+u8 D_09D34E88_em54[8] = {
+    0x01, 0x07, 0x01, 0x09, 0x00, 0x00, 0x00, 0x00,
 };
 
 u32 D_09D34E90_em54[14] = {
@@ -195,15 +197,15 @@ u32 D_09D35090_em54[4] = {
     0x00000000, 0x00000000, 0xC4160000, 0x00000000,
 };
 
-u32 D_09D350A0_em54[2] = {
-    0x00000006, 0x00000006,
+u16 D_09D350A0_em54[4] = {
+    0x0006, 0x0000, 0x0006, 0x0000,
 };
 
-u32 D_09D350A8_em54[2] = {
-    0x00320032, 0x00040032,
+u16 D_09D350A8_em54[4] = {
+    0x0032, 0x0032, 0x0032, 0x0004,
 };
 
-u32 D_09D350B0_em54[6] = {
-    0x3F000000, 0x3ECCCCCD, 0x3F19999A, 0x3F000000,
-    0x3ECCCCCD, 0x3F19999A,
+f32 D_09D350B0_em54[6] = {
+    0.5f, 0.4f, 0.6f, 0.5f,
+    0.4f, 0.6f,
 };

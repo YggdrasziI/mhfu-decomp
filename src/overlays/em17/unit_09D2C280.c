@@ -1,10 +1,12 @@
 /* unit_09D2C280: module em17 (ULES01213), data 0x09D2C280-0x09D31C10
  * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label, raw words until their types are known.
+ * one global per label; element types from the code's accesses, raw words elsewhere.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef unsigned short u16;
+typedef float f32;
 
 extern u32 D_09D2C280_em17[24];
 extern u32 D_09D2C2E0_em17[16];
@@ -220,7 +222,7 @@ extern u32 D_09D30AC0_em17[4];
 extern u32 D_09D30AD0_em17[4];
 extern u32 D_09D30AE0_em17[4];
 extern u32 D_09D30AF0_em17[4];
-extern u32 D_09D30B00_em17[2];
+extern char D_09D30B00_em17[8];
 extern u32 D_09D30B08_em17[6];
 extern u32 D_09D30B20_em17[6];
 extern u32 D_09D30B38_em17[8];
@@ -966,13 +968,12 @@ u32 D_09D2DB48_em17[14] = {
     0x00000000, 0x00000000,
 };
 
-u8 D_09D2DB80_em17[2] = {
-    0x4C, 0x00,
+u16 D_09D2DB80_em17[1] = {
+    0x004C,
 };
 
-u8 D_09D2DB82_em17[14] __attribute__((aligned(1))) = {
-    0x8E, 0x03, 0x4A, 0x00, 0xE5, 0xF8, 0x5A, 0x00, 0x8E, 0x03, 0x48, 0x00,
-    0xE5, 0xF8,
+u16 D_09D2DB82_em17[7] __attribute__((aligned(2))) = {
+    0x038E, 0x004A, 0xF8E5, 0x005A, 0x038E, 0x0048, 0xF8E5,
 };
 
 u32 D_09D2DB90_em17[990] = {
@@ -2152,9 +2153,7 @@ u32 D_09D30AF0_em17[4] = {
     0x1203010F, 0x003F0100, 0x03FF0A9C, 0x00000000,
 };
 
-u32 D_09D30B00_em17[2] = {
-    0x00000020, 0x00000000,
-};
+char D_09D30B00_em17[8] = " ";
 
 u32 D_09D30B08_em17[6] = {
     0x05000819, 0x08000002, 0x08020502, 0x09020500,
@@ -2579,6 +2578,6 @@ u32 D_09D31C00_em17[2] = {
     0x00000000, 0x00000024,
 };
 
-u32 D_09D31C08_em17[2] = {
-    0x00000000, 0x00000000,
+f32 D_09D31C08_em17[2] = {
+    0.0f, 0.0f,
 };

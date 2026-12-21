@@ -1,10 +1,12 @@
 /* unit_09D30400: module em20 (ULES01213), data 0x09D30400-0x09D3C5F0
  * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label, raw words until their types are known.
+ * one global per label; element types from the code's accesses, raw words elsewhere.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef unsigned short u16;
+typedef float f32;
 
 extern u32 D_09D30420_em20[34];
 extern u32 D_09D304A8_em20[24];
@@ -754,22 +756,21 @@ extern char D_09D3CFB8_em20[];
 extern char D_09D3CFC0_em20[];
 extern char D_09D3CFC8_em20[];
 
-u8 D_09D30400_em20[2] __attribute__((aligned(8))) = {
-    0x00, 0x00,
+u16 D_09D30400_em20[1] __attribute__((aligned(8))) = {
+    0x0000,
 };
 
-u8 D_09D30402_em20[2] __attribute__((aligned(1))) = {
-    0x00, 0x00,
+u16 D_09D30402_em20[1] __attribute__((aligned(2))) = {
+    0x0000,
 };
 
-u8 D_09D30404_em20[2] = {
-    0x00, 0x00,
+u16 D_09D30404_em20[1] = {
+    0x0000,
 };
 
-u8 D_09D30406_em20[26] __attribute__((aligned(1))) = {
-    0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x03, 0x00, 0x04, 0x00, 0x01, 0x00,
-    0x04, 0x00, 0x03, 0x00, 0x01, 0x00, 0x01, 0x00, 0x01, 0x00, 0x05, 0x00,
-    0x00, 0x00,
+u16 D_09D30406_em20[13] __attribute__((aligned(2))) = {
+    0x0000, 0x0002, 0x0000, 0x0003, 0x0004, 0x0001, 0x0004, 0x0003,
+    0x0001, 0x0001, 0x0001, 0x0005, 0x0000,
 };
 
 u32 D_09D30420_em20[34] = {
@@ -1883,18 +1884,17 @@ u32 D_09D325B0_em20[16] = {
     0x00000000, 0x00000000, (u32)&D_09D324B0_em20, 0x00000000,
 };
 
-u8 D_09D325F0_em20[2] = {
-    0x20, 0x00,
+u16 D_09D325F0_em20[1] = {
+    0x0020,
 };
 
-u8 D_09D325F2_em20[14] __attribute__((aligned(1))) = {
-    0x8E, 0x03, 0x24, 0x00, 0xE5, 0xF8, 0x20, 0x00, 0x73, 0xFC, 0x20, 0x00,
-    0xAB, 0x2A,
+u16 D_09D325F2_em20[7] __attribute__((aligned(2))) = {
+    0x038E, 0x0024, 0xF8E5, 0x0020, 0xFC73, 0x0020, 0x2AAB,
 };
 
-u32 D_09D32600_em20[6] = {
-    0x00FD00FC, 0x00D700CC, 0x00CD00D8, 0x00D200D0,
-    0x00000041, 0x00000000,
+u16 D_09D32600_em20[12] = {
+    0x00FC, 0x00FD, 0x00CC, 0x00D7, 0x00D8, 0x00CD, 0x00D0, 0x00D2,
+    0x0041, 0x0000, 0x0000, 0x0000,
 };
 
 u32 D_09D32618_em20[24] = {
@@ -4906,16 +4906,16 @@ u32 D_09D39590_em20[2] = {
     0x00000000, 0x00000024,
 };
 
-u32 D_09D39598_em20[2] = {
-    0x00000000, 0x00000000,
+f32 D_09D39598_em20[2] = {
+    0.0f, 0.0f,
 };
 
 u32 D_09D395A0_em20[2] = {
     0x00000000, 0x00000028,
 };
 
-u32 D_09D395A8_em20[2] = {
-    0x00000000, 0x00000000,
+f32 D_09D395A8_em20[2] = {
+    0.0f, 0.0f,
 };
 
 u32 D_09D395B0_em20[2] = {

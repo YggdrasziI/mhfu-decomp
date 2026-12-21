@@ -1,10 +1,12 @@
 /* unit_09D520D8: module em75 (ULES01213), data 0x09D520D8-0x09D52570
  * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label, raw words until their types are known.
+ * one global per label; element types from the code's accesses, raw words elsewhere.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef unsigned short u16;
+typedef float f32;
 
 extern u32 D_09D52250_em75[6];
 extern u32 D_09D52268_em75[6];
@@ -150,13 +152,13 @@ u32 D_09D52470_em75[10] = {
     0xBF800000, 0x00000000,
 };
 
-u32 D_09D52498_em75[4] = {
-    0x00000024, 0x00000020, 0x00000020, 0x00000000,
+u16 D_09D52498_em75[8] = {
+    0x0024, 0x0000, 0x0020, 0x0000, 0x0020, 0x0000, 0x0000, 0x0000,
 };
 
-u32 D_09D524A8_em75[6] = {
-    0x00000025, 0x00000021, 0x00000021, 0x00000000,
-    0x00000000, 0x00000000,
+u16 D_09D524A8_em75[12] = {
+    0x0025, 0x0000, 0x0021, 0x0000, 0x0021, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000,
 };
 
 u32 D_09D524C0_em75[12] = {
@@ -165,8 +167,8 @@ u32 D_09D524C0_em75[12] = {
     0x00000000, 0x42F00000, 0x42C80000, 0x00000000,
 };
 
-u32 D_09D524F0_em75[4] = {
-    0x3F800000, 0x3FD9999A, 0x3FD9999A, 0x00000000,
+f32 D_09D524F0_em75[4] = {
+    1.0f, 1.7f, 1.7f, 0.0f,
 };
 
 u32 D_09D52500_em75[4] = {
@@ -177,22 +179,22 @@ u32 D_09D52510_em75[4] = {
     0x00000005, 0x0000000E, 0x0000000E, 0x00000000,
 };
 
-u32 D_09D52520_em75[4] = {
-    0x00000001, 0x00000000, 0x00000008, 0x00000000,
+u16 D_09D52520_em75[8] = {
+    0x0001, 0x0000, 0x0000, 0x0000, 0x0008, 0x0000, 0x0000, 0x0000,
 };
 
 u32 D_09D52530_em75[4] = {
     0x00000002, 0x00000006, 0x00000006, 0x00000000,
 };
 
-u32 D_09D52540_em75[4] = {
-    0x00000014, 0x00000010, 0x00000010, 0x00000000,
+u16 D_09D52540_em75[8] = {
+    0x0014, 0x0000, 0x0010, 0x0000, 0x0010, 0x0000, 0x0000, 0x0000,
 };
 
-u32 D_09D52550_em75[4] = {
-    0x3F800000, 0x3F8CCCCD, 0x3F8CCCCD, 0x00000000,
+f32 D_09D52550_em75[4] = {
+    1.0f, 1.1f, 1.1f, 0.0f,
 };
 
-u32 D_09D52560_em75[4] = {
-    0x3F800000, 0x3FA66666, 0x3FA66666, 0x00000000,
+f32 D_09D52560_em75[4] = {
+    1.0f, 1.3f, 1.3f, 0.0f,
 };

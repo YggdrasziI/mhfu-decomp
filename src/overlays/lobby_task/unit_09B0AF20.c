@@ -1,10 +1,11 @@
 /* unit_09B0AF20: module lobby_task (ULES01213), data 0x09B0AF20-0x09B0B088
  * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label, raw words until their types are known.
+ * one global per label; element types from the code's accesses, raw words elsewhere.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef unsigned short u16;
 
 u32 D_09B0AF20_lobby_task[6] __attribute__((aligned(8))) = {
     0x00780140, 0x03050E0E, 0x0006000C, 0x00000000,
@@ -21,34 +22,24 @@ u32 D_09B0AF50_lobby_task[6] = {
     0x8000C040, 0x00000000,
 };
 
-u8 D_09B0AF68_lobby_task[2] = {
-    0x04, 0x00,
+u16 D_09B0AF68_lobby_task[1] = {
+    0x0004,
 };
 
-u8 D_09B0AF6A_lobby_task[22] __attribute__((aligned(1))) = {
-    0x05, 0x00, 0x0E, 0x0E, 0x05, 0x01, 0x13, 0x00, 0x0E, 0x00, 0x00, 0x00,
-    0x00, 0x00, 0x40, 0xC0, 0x00, 0x80, 0x00, 0x00, 0x00, 0x00,
+u16 D_09B0AF6A_lobby_task[11] __attribute__((aligned(2))) = {
+    0x0005, 0x0E0E, 0x0105, 0x0013, 0x000E, 0x0000, 0x0000, 0xC040,
+    0x8000, 0x0000, 0x0000,
 };
 
-u32 D_09B0AF80_lobby_task[2] = {
-    0x00732520, 0x00000000,
-};
+char D_09B0AF80_lobby_task[8] = " %s";
 
-u32 D_09B0AF88_lobby_task[2] = {
-    0x00000052, 0x00000000,
-};
+char D_09B0AF88_lobby_task[8] = "R";
 
-u32 D_09B0AF90_lobby_task[2] = {
-    0x00000047, 0x00000000,
-};
+char D_09B0AF90_lobby_task[8] = "G";
 
-u32 D_09B0AF98_lobby_task[2] = {
-    0x00000042, 0x00000000,
-};
+char D_09B0AF98_lobby_task[8] = "B";
 
-u32 D_09B0AFA0_lobby_task[2] = {
-    0x64333025, 0x00000000,
-};
+char D_09B0AFA0_lobby_task[8] = "%03d";
 
 u32 D_09B0AFA8_lobby_task[6] = {
     0x00180010, 0x03000E0E, 0x00060014, 0x09B05058,
@@ -60,50 +51,49 @@ u32 D_09B0AFC0_lobby_task[8] = {
     0x00810020, 0x00FC0134, 0x002000AC, 0x00000081,
 };
 
-u32 D_09B0AFE0_lobby_task[1] = {
-    0x004800B0,
+u16 D_09B0AFE0_lobby_task[2] = {
+    0x00B0, 0x0048,
 };
 
-u32 D_09B0AFE4_lobby_task[5] = {
-    0x03000E0E, 0x0002000A, 0x09B05080, 0x8000C040,
-    0x00000000,
+u8 D_09B0AFE4_lobby_task[20] = {
+    0x0E, 0x0E, 0x00, 0x03, 0x0A, 0x00, 0x02, 0x00, 0x80, 0x50, 0xB0, 0x09,
+    0x40, 0xC0, 0x00, 0x80, 0x00, 0x00, 0x00, 0x00,
 };
 
-u8 D_09B0AFF8_lobby_task[2] = {
-    0x40, 0x01,
+u16 D_09B0AFF8_lobby_task[1] = {
+    0x0140,
 };
 
-u8 D_09B0AFFA_lobby_task[14] __attribute__((aligned(1))) = {
-    0xF0, 0x00, 0x78, 0x00, 0x48, 0x00, 0x60, 0x00, 0x2C, 0x00, 0x50, 0x00,
-    0x38, 0x00,
+u16 D_09B0AFFA_lobby_task[7] __attribute__((aligned(2))) = {
+    0x00F0, 0x0078, 0x0048, 0x0060, 0x002C, 0x0050, 0x0038,
 };
 
-u8 D_09B0B008_lobby_task[2] = {
-    0xE2, 0x00,
+u16 D_09B0B008_lobby_task[1] = {
+    0x00E2,
 };
 
-u8 D_09B0B00A_lobby_task[2] __attribute__((aligned(1))) = {
-    0xD0, 0x00,
+u16 D_09B0B00A_lobby_task[1] __attribute__((aligned(2))) = {
+    0x00D0,
 };
 
-u8 D_09B0B00C_lobby_task[2] = {
-    0x20, 0x00,
+u16 D_09B0B00C_lobby_task[1] = {
+    0x0020,
 };
 
-u8 D_09B0B00E_lobby_task[2] __attribute__((aligned(1))) = {
-    0x20, 0x00,
+u16 D_09B0B00E_lobby_task[1] __attribute__((aligned(2))) = {
+    0x0020,
 };
 
-u8 D_09B0B010_lobby_task[2] = {
-    0xE0, 0x00,
+u16 D_09B0B010_lobby_task[1] = {
+    0x00E0,
 };
 
-u8 D_09B0B012_lobby_task[2] __attribute__((aligned(1))) = {
-    0xF2, 0x00,
+u16 D_09B0B012_lobby_task[1] __attribute__((aligned(2))) = {
+    0x00F2,
 };
 
-u8 D_09B0B014_lobby_task[2] = {
-    0xD8, 0x00,
+u16 D_09B0B014_lobby_task[1] = {
+    0x00D8,
 };
 
 u8 D_09B0B016_lobby_task[18] __attribute__((aligned(1))) = {
@@ -119,18 +109,18 @@ u32 D_09B0B028_lobby_task[20] = {
     0x005000E0, 0x00000E0E, 0x00080008, 0x00000010,
 };
 
-u8 D_09B0B078_lobby_task[2] = {
-    0x90, 0x01,
+u16 D_09B0B078_lobby_task[1] = {
+    0x0190,
 };
 
-u8 D_09B0B07A_lobby_task[2] __attribute__((aligned(1))) = {
-    0xF0, 0x00,
+u16 D_09B0B07A_lobby_task[1] __attribute__((aligned(2))) = {
+    0x00F0,
 };
 
-u8 D_09B0B07C_lobby_task[2] = {
-    0xA0, 0x01,
+u16 D_09B0B07C_lobby_task[1] = {
+    0x01A0,
 };
 
-u8 D_09B0B07E_lobby_task[10] __attribute__((aligned(1))) = {
-    0xF1, 0x00, 0xB8, 0x00, 0x48, 0x00, 0xC8, 0x00, 0x49, 0x00,
+u16 D_09B0B07E_lobby_task[5] __attribute__((aligned(2))) = {
+    0x00F1, 0x00B8, 0x0048, 0x00C8, 0x0049,
 };

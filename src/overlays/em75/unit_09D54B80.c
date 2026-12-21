@@ -1,10 +1,12 @@
 /* unit_09D54B80: module em75 (ULES01213), data 0x09D54B80-0x09D61258
  * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label, raw words until their types are known.
+ * one global per label; element types from the code's accesses, raw words elsewhere.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef unsigned short u16;
+typedef float f32;
 
 extern u32 D_09D54C00_em75[26];
 extern u32 D_09D54C68_em75[8];
@@ -759,9 +761,9 @@ extern char D_09D62F88_em75[];
 extern char D_09D62F90_em75[];
 extern char D_09D62F98_em75[];
 
-u32 D_09D54B80_em75[6] __attribute__((aligned(8))) = {
-    0x00000000, 0x3EA8F5C3, 0x3F28F5C3, 0x3F800000,
-    0x3F28F5C3, 0x3EA8F5C3,
+f32 D_09D54B80_em75[6] __attribute__((aligned(8))) = {
+    0.0f, 0.33f, 0.66f, 1.0f,
+    0.66f, 0.33f,
 };
 
 u32 D_09D54B98_em75[26] = {
@@ -3098,29 +3100,29 @@ u32 D_09D58838_em75[36] = {
     (u32)&D_09D58828_em75, 0x00000000, (u32)&D_09D58838_em75, (u32)&D_09D58838_em75,
 };
 
-u32 D_09D588C8_em75[6] = {
-    0x00230000, 0x00690046, 0x00AF008C, 0x00F500D2,
-    0x013B0118, 0x0000270F,
+u16 D_09D588C8_em75[12] = {
+    0x0000, 0x0023, 0x0046, 0x0069, 0x008C, 0x00AF, 0x00D2, 0x00F5,
+    0x0118, 0x013B, 0x270F, 0x0000,
 };
 
-u32 D_09D588E0_em75[1] = {
-    0x44160000,
+f32 D_09D588E0_em75[1] = {
+    6e+02f,
 };
 
-u32 D_09D588E4_em75[49] = {
-    0x44FA0000, 0xC42F0000, 0x44E10000, 0x447A0000,
-    0x44BB8000, 0xC4960000, 0x447A0000, 0x44BB8000,
-    0x43480000, 0xC4BB8000, 0x43480000, 0x44898000,
-    0xC4480000, 0xC4160000, 0xC4160000, 0x447A0000,
-    0x00000000, 0xC4BB8000, 0x00000000, 0x437A0000,
-    0xC4FA0000, 0xC4480000, 0xC4FA0000, 0x44480000,
-    0x453B8000, 0xC3FA0000, 0x451C4000, 0x44160000,
-    0x451C4000, 0xC4160000, 0x453B8000, 0x00000000,
-    0x44FA0000, 0x44AF0000, 0x00000000, 0xC4AF0000,
-    0x00000000, 0x44610000, 0xC4160000, 0xC4610000,
-    0xC4480000, 0x43FA0000, 0x447A0000, 0xC3FA0000,
-    0xC47A0000, 0x43FA0000, 0x44160000, 0x44160000,
-    0x442F0000,
+f32 D_09D588E4_em75[49] = {
+    2e+03f, -7e+02f, 1.8e+03f, 1e+03f,
+    1.5e+03f, -1.2e+03f, 1e+03f, 1.5e+03f,
+    2e+02f, -1.5e+03f, 2e+02f, 1.1e+03f,
+    -8e+02f, -6e+02f, -6e+02f, 1e+03f,
+    0.0f, -1.5e+03f, 0.0f, 2.5e+02f,
+    -2e+03f, -8e+02f, -2e+03f, 8e+02f,
+    3e+03f, -5e+02f, 2.5e+03f, 6e+02f,
+    2.5e+03f, -6e+02f, 3e+03f, 0.0f,
+    2e+03f, 1.4e+03f, 0.0f, -1.4e+03f,
+    0.0f, 9e+02f, -6e+02f, -9e+02f,
+    -8e+02f, 5e+02f, 1e+03f, -5e+02f,
+    -1e+03f, 5e+02f, 6e+02f, 6e+02f,
+    7e+02f,
 };
 
 u32 D_09D589A8_em75[4] = {

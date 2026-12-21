@@ -1,10 +1,11 @@
 /* unit_09D2A300: module em15 (ULES01213), data 0x09D2A300-0x09D31980
  * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label, raw words until their types are known.
+ * one global per label; element types from the code's accesses, raw words elsewhere.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef float f32;
 
 extern u32 D_09D2A300_em15[230];
 extern u32 D_09D2A698_em15[228];
@@ -3444,16 +3445,16 @@ u32 D_09D31420_em15[2] = {
     0x00000000, 0x00000024,
 };
 
-u32 D_09D31428_em15[2] = {
-    0x00000000, 0x00000000,
+f32 D_09D31428_em15[2] = {
+    0.0f, 0.0f,
 };
 
 u32 D_09D31430_em15[2] = {
     0x00000000, 0x00000028,
 };
 
-u32 D_09D31438_em15[2] = {
-    0x00000000, 0x00000000,
+f32 D_09D31438_em15[2] = {
+    0.0f, 0.0f,
 };
 
 u32 D_09D31440_em15[2] = {

@@ -1,436 +1,435 @@
 /* unit_089B2A3C: module boot (ULES01213), data 0x089B2A3C-0x089B4E28
  * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label, raw words until their types are known.
+ * one global per label; element types from the code's accesses, raw words elsewhere.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef unsigned short u16;
+typedef float f32;
+typedef double f64;
 
 extern u32 D_089B2A68[6];
 extern u32 D_089B2A80[4];
 extern u32 D_089B2A90[6];
 extern u32 D_089B2AA8[5];
 extern u32 D_089B2ABC[6];
-extern u32 D_089B2E7C[2];
-extern u32 D_089B2E84[2];
-extern u32 D_089B2E8C[2];
-extern u32 D_089B2E94[2];
-extern u32 D_089B2E9C[2];
-extern u32 D_089B2EA4[2];
-extern u32 D_089B2EAC[2];
-extern u32 D_089B2EB4[3];
-extern u32 D_089B2EC0[2];
-extern u32 D_089B2EC8[2];
-extern u32 D_089B2ED0[1];
-extern u32 D_089B2ED4[2];
-extern u32 D_089B2EDC[2];
-extern u32 D_089B2EE4[2];
-extern u32 D_089B2EEC[1];
-extern u32 D_089B2EF0[2];
-extern u32 D_089B2EF8[2];
-extern u32 D_089B2F00[2];
-extern u32 D_089B2F08[2];
-extern u32 D_089B2F10[1];
-extern u32 D_089B2F14[2];
-extern u32 D_089B2F1C[2];
-extern u32 D_089B2F24[2];
-extern u32 D_089B2F2C[2];
-extern u32 D_089B2F34[3];
-extern u32 D_089B2F40[2];
-extern u32 D_089B2F48[2];
-extern u32 D_089B2F50[2];
-extern u32 D_089B2F58[1];
-extern u32 D_089B2F5C[1];
-extern u32 D_089B2F60[2];
-extern u32 D_089B2F68[2];
-extern u32 D_089B2F70[2];
-extern u32 D_089B2F78[2];
-extern u32 D_089B2F80[2];
-extern u32 D_089B2F88[2];
-extern u32 D_089B2F90[2];
-extern u32 D_089B2F98[2];
-extern u32 D_089B2FA0[2];
-extern u32 D_089B2FA8[1];
-extern u32 D_089B2FAC[2];
-extern u32 D_089B2FB4[2];
-extern u32 D_089B2FBC[1];
-extern u32 D_089B2FC0[3];
-extern u32 D_089B2FCC[2];
-extern u32 D_089B2FD4[2];
-extern u32 D_089B2FDC[1];
-extern u32 D_089B2FE0[2];
-extern u32 D_089B2FE8[1];
-extern u32 D_089B2FEC[2];
-extern u32 D_089B2FF4[2];
-extern u32 D_089B2FFC[2];
-extern u32 D_089B3004[2];
-extern u32 D_089B300C[2];
-extern u32 D_089B3014[2];
-extern u32 D_089B301C[1];
-extern u32 D_089B3020[2];
-extern u32 D_089B3028[2];
-extern u32 D_089B3030[2];
-extern u32 D_089B3038[3];
-extern u32 D_089B3044[2];
-extern u32 D_089B304C[1];
-extern u32 D_089B3050[2];
-extern u32 D_089B3058[2];
-extern u32 D_089B3060[2];
-extern u32 D_089B3068[2];
-extern u32 D_089B3070[1];
-extern u32 D_089B3074[2];
-extern u32 D_089B307C[2];
-extern u32 D_089B3084[2];
-extern u32 D_089B308C[2];
-extern u32 D_089B3094[2];
-extern u32 D_089B309C[2];
-extern u32 D_089B30A4[2];
-extern u32 D_089B30AC[2];
-extern u32 D_089B30B4[3];
-extern u32 D_089B30C0[2];
-extern u32 D_089B30C8[2];
-extern u32 D_089B30D0[2];
-extern u32 D_089B30D8[3];
-extern u32 D_089B30E4[2];
-extern u32 D_089B30EC[2];
-extern u32 D_089B30F4[2];
-extern u32 D_089B30FC[2];
-extern u32 D_089B3104[2];
-extern u32 D_089B310C[2];
-extern u32 D_089B3114[2];
-extern u32 D_089B311C[3];
-extern u32 D_089B3128[2];
-extern u32 D_089B3130[2];
-extern u32 D_089B3138[2];
-extern u32 D_089B3140[2];
-extern u32 D_089B3148[1];
-extern u32 D_089B314C[2];
-extern u32 D_089B3154[2];
-extern u32 D_089B315C[2];
-extern u32 D_089B3164[2];
-extern u32 D_089B316C[2];
-extern u32 D_089B3174[2];
-extern u32 D_089B317C[2];
-extern u32 D_089B3184[2];
-extern u32 D_089B318C[2];
-extern u32 D_089B3194[2];
-extern u32 D_089B319C[2];
-extern u32 D_089B31A4[2];
-extern u32 D_089B31AC[2];
-extern u32 D_089B31B4[2];
-extern u32 D_089B31BC[2];
-extern u32 D_089B31C4[1];
-extern u32 D_089B31C8[2];
-extern u32 D_089B31D0[2];
-extern u32 D_089B31D8[2];
-extern u32 D_089B31E0[2];
-extern u32 D_089B31E8[2];
-extern u32 D_089B31F0[1];
-extern u32 D_089B31F4[2];
-extern u32 D_089B31FC[2];
-extern u32 D_089B3204[3];
-extern u32 D_089B3210[2];
-extern u32 D_089B3218[2];
-extern u32 D_089B3220[2];
-extern u32 D_089B3228[2];
-extern u32 D_089B3230[2];
-extern u32 D_089B3238[2];
-extern u32 D_089B3240[1];
-extern u32 D_089B3244[2];
-extern u32 D_089B324C[2];
-extern u32 D_089B3254[2];
-extern u32 D_089B325C[2];
-extern u32 D_089B3264[1];
-extern u32 D_089B3268[1];
-extern u32 D_089B326C[2];
-extern u32 D_089B3274[2];
-extern u32 D_089B327C[2];
-extern u32 D_089B3284[2];
-extern u32 D_089B328C[2];
-extern u32 D_089B3294[2];
-extern u32 D_089B329C[2];
-extern u32 D_089B32A4[2];
-extern u32 D_089B32AC[2];
-extern u32 D_089B32B4[1];
-extern u32 D_089B32B8[3];
-extern u32 D_089B32C4[2];
-extern u32 D_089B32CC[2];
-extern u32 D_089B32D4[3];
-extern u32 D_089B32E0[2];
-extern u32 D_089B32E8[3];
-extern u32 D_089B32F4[2];
-extern u32 D_089B32FC[2];
-extern u32 D_089B3304[2];
-extern u32 D_089B330C[2];
-extern u32 D_089B3314[2];
-extern u32 D_089B331C[2];
-extern u32 D_089B3324[2];
-extern u32 D_089B332C[2];
-extern u32 D_089B3334[2];
-extern u32 D_089B333C[2];
-extern u32 D_089B3344[2];
-extern u32 D_089B334C[2];
-extern u32 D_089B3354[2];
-extern u32 D_089B335C[2];
-extern u32 D_089B3364[2];
-extern u32 D_089B336C[2];
-extern u32 D_089B3374[2];
-extern u32 D_089B337C[2];
-extern u32 D_089B3384[2];
-extern u32 D_089B338C[2];
-extern u32 D_089B3394[2];
-extern u32 D_089B339C[2];
-extern u32 D_089B33A4[2];
-extern u32 D_089B33AC[2];
-extern u32 D_089B33B4[2];
-extern u32 D_089B33BC[2];
-extern u32 D_089B33C4[2];
-extern u32 D_089B33CC[2];
-extern u32 D_089B33D4[2];
-extern u32 D_089B33DC[2];
-extern u32 D_089B33E4[2];
-extern u32 D_089B33EC[3];
-extern u32 D_089B33F8[2];
-extern u32 D_089B3400[2];
-extern u32 D_089B3408[2];
-extern u32 D_089B3410[2];
-extern u32 D_089B3418[2];
-extern u32 D_089B3420[2];
-extern u32 D_089B3428[1];
-extern u32 D_089B342C[3];
-extern u32 D_089B3438[2];
-extern u32 D_089B3440[2];
-extern u32 D_089B3448[2];
-extern u32 D_089B3450[2];
-extern u32 D_089B3458[2];
-extern u32 D_089B3460[2];
-extern u32 D_089B3468[1];
-extern u32 D_089B346C[2];
-extern u32 D_089B3474[1];
-extern u32 D_089B3478[2];
-extern u32 D_089B3480[2];
-extern u32 D_089B3488[2];
-extern u32 D_089B3490[2];
-extern u32 D_089B3498[2];
-extern u32 D_089B34A0[2];
-extern u32 D_089B34A8[2];
-extern u32 D_089B34B0[2];
-extern u32 D_089B34B8[3];
-extern u32 D_089B34C4[2];
-extern u32 D_089B34CC[1];
-extern u32 D_089B34D0[1];
-extern u32 D_089B34D4[2];
-extern u32 D_089B34DC[3];
-extern u32 D_089B34E8[2];
-extern u32 D_089B34F0[2];
-extern u32 D_089B34F8[3];
+extern char D_089B2E7C[8];
+extern char D_089B2E84[8];
+extern char D_089B2E8C[8];
+extern char D_089B2E94[8];
+extern char D_089B2E9C[8];
+extern char D_089B2EA4[8];
+extern char D_089B2EAC[8];
+extern char D_089B2EB4[12];
+extern char D_089B2EC0[8];
+extern char D_089B2EC8[8];
+extern char D_089B2ED0[4];
+extern char D_089B2ED4[8];
+extern char D_089B2EDC[8];
+extern char D_089B2EE4[8];
+extern char D_089B2EEC[4];
+extern char D_089B2EF0[8];
+extern char D_089B2EF8[8];
+extern char D_089B2F00[8];
+extern char D_089B2F08[8];
+extern char D_089B2F10[4];
+extern char D_089B2F14[8];
+extern char D_089B2F1C[8];
+extern char D_089B2F24[8];
+extern char D_089B2F2C[8];
+extern char D_089B2F34[12];
+extern char D_089B2F40[8];
+extern char D_089B2F48[8];
+extern char D_089B2F50[8];
+extern char D_089B2F58[4];
+extern char D_089B2F5C[4];
+extern char D_089B2F60[8];
+extern char D_089B2F68[8];
+extern char D_089B2F70[8];
+extern char D_089B2F78[8];
+extern char D_089B2F80[8];
+extern char D_089B2F88[8];
+extern char D_089B2F90[8];
+extern char D_089B2F98[8];
+extern char D_089B2FA0[8];
+extern char D_089B2FA8[4];
+extern char D_089B2FAC[8];
+extern char D_089B2FB4[8];
+extern char D_089B2FBC[4];
+extern char D_089B2FC0[12];
+extern char D_089B2FCC[8];
+extern char D_089B2FD4[8];
+extern char D_089B2FDC[4];
+extern char D_089B2FE0[8];
+extern char D_089B2FE8[4];
+extern char D_089B2FEC[8];
+extern char D_089B2FF4[8];
+extern char D_089B2FFC[8];
+extern char D_089B3004[8];
+extern char D_089B300C[8];
+extern char D_089B3014[8];
+extern char D_089B301C[4];
+extern char D_089B3020[8];
+extern char D_089B3028[8];
+extern char D_089B3030[8];
+extern char D_089B3038[12];
+extern char D_089B3044[8];
+extern char D_089B304C[4];
+extern char D_089B3050[8];
+extern char D_089B3058[8];
+extern char D_089B3060[8];
+extern char D_089B3068[8];
+extern char D_089B3070[4];
+extern char D_089B3074[8];
+extern char D_089B307C[8];
+extern char D_089B3084[8];
+extern char D_089B308C[8];
+extern char D_089B3094[8];
+extern char D_089B309C[8];
+extern char D_089B30A4[8];
+extern char D_089B30AC[8];
+extern char D_089B30B4[12];
+extern char D_089B30C0[8];
+extern char D_089B30C8[8];
+extern char D_089B30D0[8];
+extern char D_089B30D8[12];
+extern char D_089B30E4[8];
+extern char D_089B30EC[8];
+extern char D_089B30F4[8];
+extern char D_089B30FC[8];
+extern char D_089B3104[8];
+extern char D_089B310C[8];
+extern char D_089B3114[8];
+extern char D_089B311C[12];
+extern char D_089B3128[8];
+extern char D_089B3130[8];
+extern char D_089B3138[8];
+extern char D_089B3140[8];
+extern char D_089B3148[4];
+extern char D_089B314C[8];
+extern char D_089B3154[8];
+extern char D_089B315C[8];
+extern char D_089B3164[8];
+extern char D_089B316C[8];
+extern char D_089B3174[8];
+extern char D_089B317C[8];
+extern char D_089B3184[8];
+extern char D_089B318C[8];
+extern char D_089B3194[8];
+extern char D_089B319C[8];
+extern char D_089B31A4[8];
+extern char D_089B31AC[8];
+extern char D_089B31B4[8];
+extern char D_089B31BC[8];
+extern char D_089B31C4[4];
+extern char D_089B31C8[8];
+extern char D_089B31D0[8];
+extern char D_089B31D8[8];
+extern char D_089B31E0[8];
+extern char D_089B31E8[8];
+extern char D_089B31F0[4];
+extern char D_089B31F4[8];
+extern char D_089B31FC[8];
+extern char D_089B3204[12];
+extern char D_089B3210[8];
+extern char D_089B3218[8];
+extern char D_089B3220[8];
+extern char D_089B3228[8];
+extern char D_089B3230[8];
+extern char D_089B3238[8];
+extern char D_089B3240[4];
+extern char D_089B3244[8];
+extern char D_089B324C[8];
+extern char D_089B3254[8];
+extern char D_089B325C[8];
+extern char D_089B3264[4];
+extern char D_089B3268[4];
+extern char D_089B326C[8];
+extern char D_089B3274[8];
+extern char D_089B327C[8];
+extern char D_089B3284[8];
+extern char D_089B328C[8];
+extern char D_089B3294[8];
+extern char D_089B329C[8];
+extern char D_089B32A4[8];
+extern char D_089B32AC[8];
+extern char D_089B32B4[4];
+extern char D_089B32B8[12];
+extern char D_089B32C4[8];
+extern char D_089B32CC[8];
+extern char D_089B32D4[12];
+extern char D_089B32E0[8];
+extern char D_089B32E8[12];
+extern char D_089B32F4[8];
+extern char D_089B32FC[8];
+extern char D_089B3304[8];
+extern char D_089B330C[8];
+extern char D_089B3314[8];
+extern char D_089B331C[8];
+extern char D_089B3324[8];
+extern char D_089B332C[8];
+extern char D_089B3334[8];
+extern char D_089B333C[8];
+extern char D_089B3344[8];
+extern char D_089B334C[8];
+extern char D_089B3354[8];
+extern char D_089B335C[8];
+extern char D_089B3364[8];
+extern char D_089B336C[8];
+extern char D_089B3374[8];
+extern char D_089B337C[8];
+extern char D_089B3384[8];
+extern char D_089B338C[8];
+extern char D_089B3394[8];
+extern char D_089B339C[8];
+extern char D_089B33A4[8];
+extern char D_089B33AC[8];
+extern char D_089B33B4[8];
+extern char D_089B33BC[8];
+extern char D_089B33C4[8];
+extern char D_089B33CC[8];
+extern char D_089B33D4[8];
+extern char D_089B33DC[8];
+extern char D_089B33E4[8];
+extern char D_089B33EC[12];
+extern char D_089B33F8[8];
+extern char D_089B3400[8];
+extern char D_089B3408[8];
+extern char D_089B3410[8];
+extern char D_089B3418[8];
+extern char D_089B3420[8];
+extern char D_089B3428[4];
+extern char D_089B342C[12];
+extern char D_089B3438[8];
+extern char D_089B3440[8];
+extern char D_089B3448[8];
+extern char D_089B3450[8];
+extern char D_089B3458[8];
+extern char D_089B3460[8];
+extern char D_089B3468[4];
+extern char D_089B346C[8];
+extern char D_089B3474[4];
+extern char D_089B3478[8];
+extern char D_089B3480[8];
+extern char D_089B3488[8];
+extern char D_089B3490[8];
+extern char D_089B3498[8];
+extern char D_089B34A0[8];
+extern char D_089B34A8[8];
+extern char D_089B34B0[8];
+extern char D_089B34B8[12];
+extern char D_089B34C4[8];
+extern char D_089B34CC[4];
+extern char D_089B34D0[4];
+extern char D_089B34D4[8];
+extern char D_089B34DC[12];
+extern char D_089B34E8[8];
+extern char D_089B34F0[8];
+extern char D_089B34F8[12];
 extern u32 D_089B3504[3];
-extern u32 D_089B3510[2];
+extern char D_089B3510[8];
 extern u32 D_089B3518[3];
-extern u32 D_089B3524[2];
-extern u32 D_089B352C[2];
+extern char D_089B3524[8];
+extern char D_089B352C[8];
 extern u32 D_089B3534[2];
-extern u32 D_089B353C[1];
+extern char D_089B353C[4];
 extern u32 D_089B3540[2];
-extern u32 D_089B3548[2];
-extern u32 D_089B3550[2];
-extern u32 D_089B3558[2];
+extern char D_089B3548[8];
+extern char D_089B3550[8];
+extern char D_089B3558[8];
 extern u32 D_089B3560[3];
-extern u32 D_089B356C[2];
-extern u32 D_089B3574[2];
-extern u32 D_089B357C[2];
+extern char D_089B356C[8];
+extern char D_089B3574[8];
+extern char D_089B357C[8];
 extern u32 D_089B3584[3];
-extern u32 D_089B3590[2];
+extern char D_089B3590[8];
 extern u32 D_089B3598[2];
-extern u32 D_089B35A0[2];
-extern u32 D_089B35A8[3];
+extern char D_089B35A0[8];
+extern char D_089B35A8[12];
 extern u32 D_089B35B4[2];
-extern u32 D_089B35BC[2];
+extern char D_089B35BC[8];
 extern u32 D_089B35C4[2];
-extern u32 D_089B35CC[2];
+extern char D_089B35CC[8];
 extern u32 D_089B35D4[2];
-extern u32 D_089B35DC[2];
-extern u32 D_089B35E4[1];
-extern u32 D_089B35E8[3];
-extern u32 D_089B35F4[2];
-extern u32 D_089B35FC[2];
-extern u32 D_089B4504[2];
-extern u32 D_089B450C[3];
-extern u32 D_089B4518[2];
-extern u32 D_089B4520[2];
-extern u32 D_089B4528[2];
-extern u32 D_089B4530[2];
-extern u32 D_089B4538[3];
-extern u32 D_089B4544[3];
-extern u32 D_089B4550[2];
-extern u32 D_089B4558[2];
-extern u32 D_089B4560[3];
-extern u32 D_089B456C[3];
-extern u32 D_089B4578[3];
-extern u32 D_089B4584[3];
-extern u32 D_089B4590[3];
-extern u32 D_089B459C[3];
-extern u32 D_089B45A8[3];
-extern u32 D_089B45B4[2];
-extern u32 D_089B45BC[2];
-extern u32 D_089B45C4[3];
-extern u32 D_089B45D0[2];
-extern u32 D_089B45D8[2];
-extern u32 D_089B45E0[1];
-extern u32 D_089B45E4[2];
-extern u32 D_089B45EC[3];
-extern u32 D_089B45F8[2];
-extern u32 D_089B4600[3];
-extern u32 D_089B460C[3];
-extern u32 D_089B4618[3];
-extern u32 D_089B4624[3];
-extern u32 D_089B4630[2];
-extern u32 D_089B4638[3];
-extern u32 D_089B4644[2];
-extern u32 D_089B464C[3];
-extern u32 D_089B4658[3];
-extern u32 D_089B4664[2];
-extern u32 D_089B466C[2];
-extern u32 D_089B4674[2];
-extern u32 D_089B467C[3];
-extern u32 D_089B4688[3];
-extern u32 D_089B4694[3];
-extern u32 D_089B46A0[3];
-extern u32 D_089B46AC[3];
-extern u32 D_089B46B8[3];
-extern u32 D_089B46C4[3];
-extern u32 D_089B46D0[3];
-extern u32 D_089B46DC[3];
-extern u32 D_089B46E8[3];
-extern u32 D_089B46F4[3];
+extern char D_089B35DC[8];
+extern char D_089B35E4[4];
+extern char D_089B35E8[12];
+extern char D_089B35F4[8];
+extern char D_089B35FC[8];
+extern char D_089B4504[8];
+extern char D_089B450C[12];
+extern char D_089B4518[8];
+extern char D_089B4520[8];
+extern char D_089B4528[8];
+extern char D_089B4530[8];
+extern char D_089B4538[12];
+extern char D_089B4544[12];
+extern char D_089B4550[8];
+extern char D_089B4558[8];
+extern char D_089B4560[12];
+extern char D_089B456C[12];
+extern char D_089B4578[12];
+extern char D_089B4584[12];
+extern char D_089B4590[12];
+extern char D_089B459C[12];
+extern char D_089B45A8[12];
+extern char D_089B45B4[8];
+extern char D_089B45BC[8];
+extern char D_089B45C4[12];
+extern char D_089B45D0[8];
+extern char D_089B45D8[8];
+extern char D_089B45E0[4];
+extern char D_089B45E4[8];
+extern char D_089B45EC[12];
+extern char D_089B45F8[8];
+extern char D_089B4600[12];
+extern char D_089B460C[12];
+extern char D_089B4618[12];
+extern char D_089B4624[12];
+extern char D_089B4630[8];
+extern char D_089B4638[12];
+extern char D_089B4644[8];
+extern char D_089B464C[12];
+extern char D_089B4658[12];
+extern char D_089B4664[8];
+extern char D_089B466C[8];
+extern char D_089B4674[8];
+extern char D_089B467C[12];
+extern char D_089B4688[12];
+extern char D_089B4694[12];
+extern char D_089B46A0[12];
+extern char D_089B46AC[12];
+extern char D_089B46B8[12];
+extern char D_089B46C4[12];
+extern char D_089B46D0[12];
+extern char D_089B46DC[12];
+extern char D_089B46E8[12];
+extern char D_089B46F4[12];
 extern u32 D_089B4700[2];
-extern u32 D_089B4708[2];
-extern u32 D_089B4710[3];
-extern u32 D_089B471C[2];
-extern u32 D_089B4724[3];
-extern u32 D_089B4730[2];
-extern u32 D_089B4738[2];
+extern char D_089B4708[8];
+extern char D_089B4710[12];
+extern char D_089B471C[8];
+extern char D_089B4724[12];
+extern char D_089B4730[8];
+extern char D_089B4738[8];
 extern u32 D_089B4740[3];
-extern u32 D_089B474C[3];
-extern u32 D_089B4758[3];
-extern u32 D_089B4764[3];
-extern u32 D_089B4770[2];
-extern u32 D_089B4778[2];
-extern u32 D_089B4780[3];
+extern char D_089B474C[12];
+extern char D_089B4758[12];
+extern char D_089B4764[12];
+extern char D_089B4770[8];
+extern char D_089B4778[8];
+extern char D_089B4780[12];
 extern u32 D_089B478C[3];
-extern u32 D_089B4798[2];
-extern u32 D_089B47A0[2];
-extern u32 D_089B47A8[3];
-extern u32 D_089B47B4[3];
-extern u32 D_089B47C0[2];
-extern u32 D_089B47C8[3];
+extern char D_089B4798[8];
+extern char D_089B47A0[8];
+extern char D_089B47A8[12];
+extern char D_089B47B4[12];
+extern char D_089B47C0[8];
+extern char D_089B47C8[12];
 extern u32 D_089B47D4[3];
-extern u32 D_089B47E0[3];
-extern u32 D_089B47EC[3];
-extern u32 D_089B47F8[3];
-extern u32 D_089B4804[3];
-extern u32 D_089B4810[3];
-extern u32 D_089B481C[2];
-extern u32 D_089B4824[2];
+extern char D_089B47E0[12];
+extern char D_089B47EC[12];
+extern char D_089B47F8[12];
+extern char D_089B4804[12];
+extern char D_089B4810[12];
+extern char D_089B481C[8];
+extern char D_089B4824[8];
 extern u32 D_089B482C[3];
-extern u32 D_089B4838[2];
-extern u32 D_089B4840[2];
+extern char D_089B4838[8];
+extern char D_089B4840[8];
 extern u32 D_089B4848[2];
-extern u32 D_089B4850[2];
-extern u32 D_089B4858[2];
+extern char D_089B4850[8];
+extern char D_089B4858[8];
 extern u32 D_089B4860[2];
-extern u32 D_089B4868[3];
+extern char D_089B4868[12];
 extern u32 D_089B4874[3];
-extern u32 D_089B4880[3];
-extern u32 D_089B488C[3];
-extern u32 D_089B4898[2];
-extern u32 D_089B48A0[3];
-extern u32 D_089B48AC[3];
+extern char D_089B4880[12];
+extern char D_089B488C[12];
+extern char D_089B4898[8];
+extern char D_089B48A0[12];
+extern char D_089B48AC[12];
 extern u32 D_089B48B8[3];
 extern u32 D_089B48C4[2];
-extern u32 D_089B48CC[1];
-extern u32 D_089B48D0[2];
-extern u32 D_089B48D8[3];
-extern u32 D_089B48E4[3];
-extern u32 D_089B48F0[2];
-extern u32 D_089B48F8[2];
-extern u32 D_089B4900[3];
+extern char D_089B48CC[4];
+extern char D_089B48D0[8];
+extern char D_089B48D8[12];
+extern char D_089B48E4[12];
+extern char D_089B48F0[8];
+extern char D_089B48F8[8];
+extern char D_089B4900[12];
 extern u32 D_089B490C[3];
-extern u32 D_089B4918[3];
-extern u32 D_089B4924[3];
-extern u32 D_089B4930[3];
-extern u32 D_089B493C[3];
-extern u32 D_089B4948[3];
-extern u32 D_089B4954[2];
-extern u32 D_089B495C[2];
-extern u32 D_089B4964[3];
-extern u32 D_089B4970[2];
-extern u32 D_089B4978[2];
+extern char D_089B4918[12];
+extern char D_089B4924[12];
+extern char D_089B4930[12];
+extern char D_089B493C[12];
+extern char D_089B4948[12];
+extern char D_089B4954[8];
+extern char D_089B495C[8];
+extern char D_089B4964[12];
+extern char D_089B4970[8];
+extern char D_089B4978[8];
 extern u32 D_089B4980[1];
 extern u32 D_089B4984[2];
-extern u32 D_089B498C[2];
-extern u32 D_089B4994[1];
-extern u32 D_089B4998[3];
+extern char D_089B498C[8];
+extern char D_089B4994[4];
+extern char D_089B4998[12];
 extern u32 D_089B49A4[3];
-extern u32 D_089B49B0[3];
-extern u32 D_089B49BC[3];
+extern char D_089B49B0[12];
+extern char D_089B49BC[12];
 extern u32 D_089B49C8[3];
-extern u32 D_089B49D4[3];
-extern u32 D_089B49E0[2];
-extern u32 D_089B49E8[3];
+extern char D_089B49D4[12];
+extern char D_089B49E0[8];
+extern char D_089B49E8[12];
 extern u32 D_089B49F4[3];
-extern u32 D_089B4A00[2];
-extern u32 D_089B4A08[2];
-extern u32 D_089B4A10[3];
-extern u32 D_089B4A1C[3];
-extern u32 D_089B4A28[3];
-extern u32 D_089B4A34[2];
+extern char D_089B4A00[8];
+extern char D_089B4A08[8];
+extern char D_089B4A10[12];
+extern char D_089B4A1C[12];
+extern char D_089B4A28[12];
+extern char D_089B4A34[8];
 extern u32 D_089B4A3C[3];
-extern u32 D_089B4A48[3];
-extern u32 D_089B4A54[3];
-extern u32 D_089B4A60[3];
-extern u32 D_089B4A6C[3];
-extern u32 D_089B4A78[3];
-extern u32 D_089B4A84[2];
-extern u32 D_089B4A8C[2];
-extern u32 D_089B4A94[3];
-extern u32 D_089B4AA0[1];
+extern char D_089B4A48[12];
+extern char D_089B4A54[12];
+extern char D_089B4A60[12];
+extern char D_089B4A6C[12];
+extern char D_089B4A78[12];
+extern char D_089B4A84[8];
+extern char D_089B4A8C[8];
+extern char D_089B4A94[12];
+extern char D_089B4AA0[4];
 extern u32 D_089B4AA4[1];
-extern u32 D_089B4AA8[2];
-extern u32 D_089B4AB0[2];
-extern u32 D_089B4AB8[3];
+extern char D_089B4AA8[8];
+extern char D_089B4AB0[8];
+extern char D_089B4AB8[12];
 extern u32 D_089B4AC4[3];
-extern u32 D_089B4AD0[3];
-extern u32 D_089B4ADC[3];
-extern u32 D_089B4AE8[2];
-extern u32 D_089B4AF0[3];
-extern u32 D_089B4AFC[3];
-extern u32 D_089B4B08[2];
+extern char D_089B4AD0[12];
+extern char D_089B4ADC[12];
+extern char D_089B4AE8[8];
+extern char D_089B4AF0[12];
+extern char D_089B4AFC[12];
+extern char D_089B4B08[8];
 extern char D_08B7D836[];
 
-u32 D_089B2A3C[1] = {
-    0x00006425,
-};
+char D_089B2A3C[4] = "%d";
 
 u32 D_089B2A40[2] = {
     0x00000000, 0x00000010,
 };
 
-u32 D_089B2A48[2] = {
-    0x00000000, 0x00000000,
+f64 D_089B2A48[1] = {
+    0.0,
 };
 
 u32 D_089B2A50[1] = {
     0xFFFFFFFF,
 };
 
-u32 D_089B2A54[1] = {
-    0x09A5F280,
+f32 D_089B2A54[1] = {
+    3.995035e-33f,
 };
 
-u32 D_089B2A58[4] = {
-    0x656B6166, 0x73666F52, 0x616D6553, 0x00000000,
-};
+char D_089B2A58[16] = "fakeRofsSema";
 
 u32 D_089B2A68[6] = {
     0x00180000, 0xFFFE0030, 0x00180048, 0x00780060,
@@ -461,30 +460,30 @@ u32 D_089B2AD4[7] = {
     (u32)&D_089B2AA8, (u32)&D_089B2ABC, (u32)&D_089B2A68,
 };
 
-u32 D_089B2AF0[4] = {
-    0x00C200C2, 0x00DA013A, 0x00C2010A, 0x000000C2,
+u16 D_089B2AF0[8] = {
+    0x00C2, 0x00C2, 0x013A, 0x00DA, 0x010A, 0x00C2, 0x00C2, 0x0000,
 };
 
-u32 D_089B2B00[12] = {
-    0x00000000, 0x3F000000, 0x3F5DB22D, 0x3F800000,
-    0x3F5DB22D, 0x3F000000, 0x00000000, 0xBF000000,
-    0xBF5DB22D, 0xBF800000, 0xBF5DB22D, 0xBF000000,
+f32 D_089B2B00[12] = {
+    0.0f, 0.5f, 0.866f, 1.0f,
+    0.866f, 0.5f, 0.0f, -0.5f,
+    -0.866f, -1.0f, -0.866f, -0.5f,
 };
 
-u32 D_089B2B30[1] = {
-    0x00000080,
+u16 D_089B2B30[2] = {
+    0x0080, 0x0000,
 };
 
-u32 D_089B2B34[1] = {
-    0x00000000,
+f32 D_089B2B34[1] = {
+    0.0f,
 };
 
 u32 D_089B2B38[1] = {
     0x00000010,
 };
 
-u32 D_089B2B3C[1] = {
-    0x00000000,
+f32 D_089B2B3C[1] = {
+    0.0f,
 };
 
 u32 D_089B2B40[2] = {
@@ -499,8 +498,8 @@ u32 D_089B2B50[1] = {
     0x00000010,
 };
 
-u32 D_089B2B54[1] = {
-    0x00000000,
+f32 D_089B2B54[1] = {
+    0.0f,
 };
 
 u32 D_089B2B58[2] = {
@@ -515,8 +514,8 @@ u32 D_089B2B68[1] = {
     0x00000010,
 };
 
-u32 D_089B2B6C[1] = {
-    0x00000000,
+f32 D_089B2B6C[1] = {
+    0.0f,
 };
 
 u32 D_089B2B70[2] = {
@@ -531,16 +530,16 @@ u32 D_089B2B80[1] = {
     0x00000010,
 };
 
-u32 D_089B2B84[1] = {
-    0x00000000,
+f32 D_089B2B84[1] = {
+    0.0f,
 };
 
 u32 D_089B2B88[2] = {
     0x00000000, 0xFFFFFFFF,
 };
 
-u32 D_089B2B90[1] = {
-    0x09A96768,
+f32 D_089B2B90[1] = {
+    4.0782513e-33f,
 };
 
 u32 D_089B2B94[64] = {
@@ -586,9 +585,7 @@ u32 D_089B2D94[8] = {
     0x64656572, 0x55206D6F, 0x6574696E, 0x00A284E2,
 };
 
-u32 D_089B2DB4[3] = {
-    0x656D6147, 0x74614420, 0x00000061,
-};
+char D_089B2DB4[12] = "Game Data";
 
 u32 D_089B2DC0[12] = {
     0x656D6147, 0x74614420, 0x6F662061, 0x6F4D2072,
@@ -608,977 +605,511 @@ u32 D_089B2DF0[35] = {
     0x01000E0E, 0x0040013C, 0x00000010,
 };
 
-u32 D_089B2E7C[2] = {
-    0x68747241, 0x00007275,
-};
-
-u32 D_089B2E84[2] = {
-    0x6F6E7241, 0x0000646C,
-};
-
-u32 D_089B2E8C[2] = {
-    0x6F6D6C41, 0x0000646E,
-};
-
-u32 D_089B2E94[2] = {
-    0x6C687341, 0x00007965,
-};
-
-u32 D_089B2E9C[2] = {
-    0x6C707041, 0x00000065,
-};
-
-u32 D_089B2EA4[2] = {
-    0x696E6E41, 0x00000065,
-};
-
-u32 D_089B2EAC[2] = {
-    0x6E616C41, 0x00000000,
-};
-
-u32 D_089B2EB4[3] = {
-    0x616D6D45, 0x6C65756E, 0x0000656C,
-};
-
-u32 D_089B2EC0[2] = {
-    0x79726147, 0x00000000,
-};
-
-u32 D_089B2EC8[2] = {
-    0x6E61684B, 0x00000000,
-};
-
-u32 D_089B2ED0[1] = {
-    0x0064694B,
-};
-
-u32 D_089B2ED4[2] = {
-    0x626C6947, 0x00747265,
-};
-
-u32 D_089B2EDC[2] = {
-    0x68617247, 0x00006D61,
-};
-
-u32 D_089B2EE4[2] = {
-    0x73797243, 0x006C6174,
-};
-
-u32 D_089B2EEC[1] = {
-    0x0069654B,
-};
-
-u32 D_089B2EF0[2] = {
-    0x6E69614B, 0x00000000,
-};
-
-u32 D_089B2EF8[2] = {
-    0x6F636F43, 0x00000061,
-};
-
-u32 D_089B2F00[2] = {
-    0x616E6F43, 0x0000006E,
-};
-
-u32 D_089B2F08[2] = {
-    0x76696853, 0x00000061,
-};
-
-u32 D_089B2F10[1] = {
-    0x006D694A,
-};
-
-u32 D_089B2F14[2] = {
-    0x656F6853, 0x00000000,
-};
-
-u32 D_089B2F1C[2] = {
-    0x6D6D6153, 0x00000079,
-};
-
-u32 D_089B2F24[2] = {
-    0x746F6853, 0x00000000,
-};
-
-u32 D_089B2F2C[2] = {
-    0x766C6953, 0x00006169,
-};
-
-u32 D_089B2F34[3] = {
-    0x726F6353, 0x6E6F6970, 0x00000000,
-};
-
-u32 D_089B2F40[2] = {
-    0x746F6353, 0x00000074,
-};
-
-u32 D_089B2F48[2] = {
-    0x61726153, 0x00000068,
-};
-
-u32 D_089B2F50[2] = {
-    0x6E616944, 0x00000061,
-};
-
-u32 D_089B2F58[1] = {
-    0x006E6144,
-};
-
-u32 D_089B2F5C[1] = {
-    0x00626F52,
-};
-
-u32 D_089B2F60[2] = {
-    0x62696843, 0x00000069,
-};
-
-u32 D_089B2F68[2] = {
-    0x72616843, 0x0073656C,
-};
-
-u32 D_089B2F70[2] = {
-    0x69766144, 0x00000064,
-};
-
-u32 D_089B2F78[2] = {
-    0x6F6D6954, 0x00796874,
-};
-
-u32 D_089B2F80[2] = {
-    0x6C6C6554, 0x00000079,
-};
-
-u32 D_089B2F88[2] = {
-    0x77657244, 0x00000000,
-};
-
-u32 D_089B2F90[2] = {
-    0x6D6F6854, 0x00007361,
-};
-
-u32 D_089B2F98[2] = {
-    0x616E6F44, 0x0000646C,
-};
-
-u32 D_089B2FA0[2] = {
-    0x696E6F54, 0x00000000,
-};
-
-u32 D_089B2FA8[1] = {
-    0x006D6F54,
-};
-
-u32 D_089B2FAC[2] = {
-    0x61726F44, 0x00000000,
-};
-
-u32 D_089B2FB4[2] = {
-    0x6174614E, 0x0065696C,
-};
-
-u32 D_089B2FBC[1] = {
-    0x00696150,
-};
-
-u32 D_089B2FC0[3] = {
-    0x72746150, 0x61696369, 0x00000000,
-};
-
-u32 D_089B2FCC[2] = {
-    0x6B6E6148, 0x00000000,
-};
-
-u32 D_089B2FD4[2] = {
-    0x65746550, 0x00000000,
-};
-
-u32 D_089B2FDC[1] = {
-    0x00616950,
-};
-
-u32 D_089B2FE0[2] = {
-    0x6C656853, 0x0000796C,
-};
-
-u32 D_089B2FE8[1] = {
-    0x00796146,
-};
-
-u32 D_089B2FEC[2] = {
-    0x6B616C42, 0x00000065,
-};
-
-u32 D_089B2FF4[2] = {
-    0x676C6548, 0x00000061,
-};
-
-u32 D_089B2FFC[2] = {
-    0x64796F42, 0x00000000,
-};
-
-u32 D_089B3004[2] = {
-    0x6E617242, 0x006E6F64,
-};
-
-u32 D_089B300C[2] = {
-    0x6B63614D, 0x00000000,
-};
-
-u32 D_089B3014[2] = {
-    0x6372614D, 0x0000006F,
-};
-
-u32 D_089B301C[1] = {
-    0x0069614D,
-};
-
-u32 D_089B3020[2] = {
-    0x6863694D, 0x00000061,
-};
-
-u32 D_089B3028[2] = {
-    0x6F6C694D, 0x00000000,
-};
-
-u32 D_089B3030[2] = {
-    0x6173754D, 0x00696873,
-};
-
-u32 D_089B3038[3] = {
-    0x68736F59, 0x75737469, 0x0000656E,
-};
-
-u32 D_089B3044[2] = {
-    0x61666152, 0x00006C65,
-};
-
-u32 D_089B304C[1] = {
-    0x00796552,
-};
-
-u32 D_089B3050[2] = {
-    0x6E6F654C, 0x00000000,
-};
-
-u32 D_089B3058[2] = {
-    0x7275614C, 0x00000061,
-};
-
-u32 D_089B3060[2] = {
-    0x6163734F, 0x00000072,
-};
-
-u32 D_089B3068[2] = {
-    0x76696C4F, 0x00007265,
-};
-
-u32 D_089B3070[1] = {
-    0x006E654B,
-};
-
-u32 D_089B3074[2] = {
-    0x6B637542, 0x00000079,
-};
-
-u32 D_089B307C[2] = {
-    0x696A6F4B, 0x00006F72,
-};
-
-u32 D_089B3084[2] = {
-    0x6F6D6953, 0x0000006E,
-};
-
-u32 D_089B308C[2] = {
-    0x6F64754C, 0x00636976,
-};
-
-u32 D_089B3094[2] = {
-    0x7373654A, 0x00616369,
-};
-
-u32 D_089B309C[2] = {
-    0x7073654A, 0x00007265,
-};
-
-u32 D_089B30A4[2] = {
-    0x6D73614A, 0x00656E69,
-};
-
-u32 D_089B30AC[2] = {
-    0x6B63614A, 0x00000000,
-};
-
-u32 D_089B30B4[3] = {
-    0x6E616947, 0x6769756C, 0x00000069,
-};
-
-u32 D_089B30C0[2] = {
-    0x676E6947, 0x00007265,
-};
-
-u32 D_089B30C8[2] = {
-    0x69726E45, 0x00000063,
-};
-
-u32 D_089B30D0[2] = {
-    0x6B697053, 0x00000065,
-};
-
-u32 D_089B30D8[3] = {
-    0x61626553, 0x61697473, 0x0000006E,
-};
-
-u32 D_089B30E4[2] = {
-    0x69666F53, 0x00000065,
-};
-
-u32 D_089B30EC[2] = {
-    0x72616843, 0x0065696C,
-};
-
-u32 D_089B30F4[2] = {
-    0x63617254, 0x00000079,
-};
-
-u32 D_089B30FC[2] = {
-    0x7A6E6148, 0x0000006F,
-};
-
-u32 D_089B3104[2] = {
-    0x6B6E6542, 0x00006965,
-};
-
-u32 D_089B310C[2] = {
-    0x6C6C6F48, 0x00000079,
-};
-
-u32 D_089B3114[2] = {
-    0x6767614D, 0x00006569,
-};
-
-u32 D_089B311C[3] = {
-    0x6173614D, 0x656E756D, 0x00000000,
-};
-
-u32 D_089B3128[2] = {
-    0x7473694D, 0x00000079,
-};
-
-u32 D_089B3130[2] = {
-    0x656E614A, 0x00000074,
-};
-
-u32 D_089B3138[2] = {
-    0x6C6C6F4D, 0x00000079,
-};
-
-u32 D_089B3140[2] = {
-    0x726F6C46, 0x006E6169,
-};
-
-u32 D_089B3148[1] = {
-    0x00757952,
-};
-
-u32 D_089B314C[2] = {
-    0x6C6C694C, 0x00000079,
-};
-
-u32 D_089B3154[2] = {
-    0x7275614C, 0x00006569,
-};
-
-u32 D_089B315C[2] = {
-    0x6B636F52, 0x00000079,
-};
-
-u32 D_089B3164[2] = {
-    0x72696B41, 0x00000061,
-};
-
-u32 D_089B316C[2] = {
-    0x69726441, 0x00006E61,
-};
-
-u32 D_089B3174[2] = {
-    0x656C6C41, 0x0000006E,
-};
-
-u32 D_089B317C[2] = {
-    0x6B756249, 0x00000069,
-};
-
-u32 D_089B3184[2] = {
-    0x6E6F6455, 0x00000000,
-};
-
-u32 D_089B318C[2] = {
-    0x65676445, 0x00000000,
-};
-
-u32 D_089B3194[2] = {
-    0x61676445, 0x00000072,
-};
-
-u32 D_089B319C[2] = {
-    0x78656C41, 0x00007369,
-};
-
-u32 D_089B31A4[2] = {
-    0x6E697245, 0x00000000,
-};
-
-u32 D_089B31AC[2] = {
-    0x6769724F, 0x00696D61,
-};
-
-u32 D_089B31B4[2] = {
-    0x61697242, 0x0000006E,
-};
-
-u32 D_089B31BC[2] = {
-    0x63746147, 0x00006168,
-};
-
-u32 D_089B31C4[1] = {
-    0x006C6147,
-};
-
-u32 D_089B31C8[2] = {
-    0x7472614B, 0x00006169,
-};
-
-u32 D_089B31D0[2] = {
-    0x6572614B, 0x0000006E,
-};
-
-u32 D_089B31D8[2] = {
-    0x72616547, 0x0064696F,
-};
-
-u32 D_089B31E0[2] = {
-    0x676E6947, 0x006D6168,
-};
-
-u32 D_089B31E8[2] = {
-    0x69726843, 0x00797373,
-};
-
-u32 D_089B31F0[1] = {
-    0x0075754B,
-};
-
-u32 D_089B31F4[2] = {
-    0x6F646E41, 0x00006572,
-};
-
-u32 D_089B31FC[2] = {
-    0x72616D41, 0x00000000,
-};
-
-u32 D_089B3204[3] = {
-    0x616C6143, 0x6972616D, 0x00000000,
-};
-
-u32 D_089B3210[2] = {
-    0x74726148, 0x00000000,
-};
-
-u32 D_089B3218[2] = {
-    0x61746F4B, 0x00006F72,
-};
-
-u32 D_089B3220[2] = {
-    0x726F614B, 0x00000069,
-};
-
-u32 D_089B3228[2] = {
-    0x6D6D6F43, 0x00000061,
-};
-
-u32 D_089B3230[2] = {
-    0x656C6F43, 0x00000000,
-};
-
-u32 D_089B3238[2] = {
-    0x65726953, 0x0000006E,
-};
-
-u32 D_089B3240[1] = {
-    0x006B615A,
-};
-
-u32 D_089B3244[2] = {
-    0x69746153, 0x0000006E,
-};
-
-u32 D_089B324C[2] = {
-    0x736C6153, 0x00000061,
-};
-
-u32 D_089B3254[2] = {
-    0x636E6153, 0x007A6568,
-};
-
-u32 D_089B325C[2] = {
-    0x626D6153, 0x00000061,
-};
-
-u32 D_089B3264[1] = {
-    0x0074654A,
-};
-
-u32 D_089B3268[1] = {
-    0x006E6F4A,
-};
-
-u32 D_089B326C[2] = {
-    0x61677553, 0x00000072,
-};
-
-u32 D_089B3274[2] = {
-    0x65727543, 0x006E6F74,
-};
-
-u32 D_089B327C[2] = {
-    0x6172694A, 0x00617969,
-};
-
-u32 D_089B3284[2] = {
-    0x656D614A, 0x00000073,
-};
-
-u32 D_089B328C[2] = {
-    0x66657453, 0x00006E61,
-};
-
-u32 D_089B3294[2] = {
-    0x76657453, 0x00000065,
-};
-
-u32 D_089B329C[2] = {
-    0x73616D53, 0x00007968,
-};
-
-u32 D_089B32A4[2] = {
-    0x67696144, 0x0000006F,
-};
-
-u32 D_089B32AC[2] = {
-    0x656E7944, 0x00000000,
-};
-
-u32 D_089B32B4[1] = {
-    0x00706154,
-};
-
-u32 D_089B32B8[3] = {
-    0x63636952, 0x64726169, 0x00000069,
-};
-
-u32 D_089B32C4[2] = {
-    0x676E6154, 0x0000006F,
-};
-
-u32 D_089B32CC[2] = {
-    0x6D796843, 0x00000065,
-};
-
-u32 D_089B32D4[3] = {
-    0x65707045, 0x6E6F7372, 0x00000000,
-};
-
-u32 D_089B32E0[2] = {
-    0x61786554, 0x00000073,
-};
-
-u32 D_089B32E8[3] = {
-    0x76657453, 0x6F736E65, 0x0000006E,
-};
-
-u32 D_089B32F4[2] = {
-    0x75666F54, 0x00000000,
-};
-
-u32 D_089B32FC[2] = {
-    0x6E726F54, 0x006F6461,
-};
-
-u32 D_089B3304[2] = {
-    0x6D6D7553, 0x00007265,
-};
-
-u32 D_089B330C[2] = {
-    0x6C6C654E, 0x00000000,
-};
-
-u32 D_089B3314[2] = {
-    0x436B6F42, 0x00796F68,
-};
-
-u32 D_089B331C[2] = {
-    0x7A7A7550, 0x0000656C,
-};
-
-u32 D_089B3324[2] = {
-    0x74746150, 0x00006E6F,
-};
-
-u32 D_089B332C[2] = {
-    0x656E6F48, 0x00000079,
-};
-
-u32 D_089B3334[2] = {
-    0x6E6E6148, 0x00006861,
-};
-
-u32 D_089B333C[2] = {
-    0x61796148, 0x00006F74,
-};
-
-u32 D_089B3344[2] = {
-    0x62726142, 0x00617261,
-};
-
-u32 D_089B334C[2] = {
-    0x65746550, 0x00000072,
-};
-
-u32 D_089B3354[2] = {
-    0x6F63694E, 0x00000000,
-};
-
-u32 D_089B335C[2] = {
-    0x616E6948, 0x00006174,
-};
-
-u32 D_089B3364[2] = {
-    0x756F7948, 0x00696873,
-};
-
-u32 D_089B336C[2] = {
-    0x75746550, 0x0061696E,
-};
-
-u32 D_089B3374[2] = {
-    0x6E617246, 0x00006F63,
-};
-
-u32 D_089B337C[2] = {
-    0x63757242, 0x00000065,
-};
-
-u32 D_089B3384[2] = {
-    0x6C6C6542, 0x00000000,
-};
-
-u32 D_089B338C[2] = {
-    0x766C6556, 0x00007465,
-};
-
-u32 D_089B3394[2] = {
-    0x6F726546, 0x00000061,
-};
-
-u32 D_089B339C[2] = {
-    0x676F6F42, 0x00006569,
-};
-
-u32 D_089B33A4[2] = {
-    0x6B6C6F50, 0x00000061,
-};
-
-u32 D_089B33AC[2] = {
-    0x706C7550, 0x00000061,
-};
-
-u32 D_089B33B4[2] = {
-    0x7275614C, 0x00006E65,
-};
-
-u32 D_089B33BC[2] = {
-    0x426E6F42, 0x00006E6F,
-};
-
-u32 D_089B33C4[2] = {
-    0x646E6F42, 0x00000000,
-};
-
-u32 D_089B33CC[2] = {
-    0x656B694D, 0x00000000,
-};
-
-u32 D_089B33D4[2] = {
-    0x7567694D, 0x00006C65,
-};
-
-u32 D_089B33DC[2] = {
-    0x6F6B694D, 0x00000000,
-};
-
-u32 D_089B33E4[2] = {
-    0x636C654D, 0x00726F68,
-};
-
-u32 D_089B33EC[3] = {
-    0x73736F4D, 0x67726562, 0x00000000,
-};
-
-u32 D_089B33F8[2] = {
-    0x63616550, 0x00000068,
-};
-
-u32 D_089B3400[2] = {
-    0x6E696152, 0x00000000,
-};
-
-u32 D_089B3408[2] = {
-    0x6B6B6152, 0x00000061,
-};
-
-u32 D_089B3410[2] = {
-    0x68737552, 0x00000000,
-};
-
-u32 D_089B3418[2] = {
-    0x7474614C, 0x00000065,
-};
-
-u32 D_089B3420[2] = {
-    0x74756F52, 0x00000065,
-};
-
-u32 D_089B3428[1] = {
-    0x006E6952,
-};
-
-u32 D_089B342C[3] = {
-    0x616E6157, 0x656B616D, 0x00000072,
-};
-
-u32 D_089B3438[2] = {
-    0x796D6552, 0x00000000,
-};
-
-u32 D_089B3440[2] = {
-    0x6B636F52, 0x00000000,
-};
-
-u32 D_089B3448[2] = {
-    0x6F626F52, 0x00000000,
-};
-
-u32 D_089B3450[2] = {
-    0x656B6142, 0x00000072,
-};
-
-u32 D_089B3458[2] = {
-    0x73746157, 0x00006E6F,
-};
-
-u32 D_089B3460[2] = {
-    0x69626153, 0x0000656E,
-};
-
-u32 D_089B3468[1] = {
-    0x00617645,
-};
-
-u32 D_089B346C[2] = {
-    0x616A6E41, 0x00000000,
-};
-
-u32 D_089B3474[1] = {
-    0x0069614B,
-};
-
-u32 D_089B3478[2] = {
-    0x73726F54, 0x006E6574,
-};
-
-u32 D_089B3480[2] = {
-    0x76657453, 0x00006E65,
-};
-
-u32 D_089B3488[2] = {
-    0x6E617246, 0x0000796B,
-};
-
-u32 D_089B3490[2] = {
-    0x65626C41, 0x00007472,
-};
-
-u32 D_089B3498[2] = {
-    0x656E6E41, 0x00000000,
-};
-
-u32 D_089B34A0[2] = {
-    0x6D6D6F50, 0x00000065,
-};
-
-u32 D_089B34A8[2] = {
-    0x69616C41, 0x0000006E,
-};
-
-u32 D_089B34B0[2] = {
-    0x6D6C6156, 0x00746E6F,
-};
-
-u32 D_089B34B8[3] = {
-    0x69726843, 0x6C657473, 0x0000656C,
-};
-
-u32 D_089B34C4[2] = {
-    0x61636143, 0x0000006F,
-};
-
-u32 D_089B34CC[1] = {
-    0x00626F42,
-};
-
-u32 D_089B34D0[1] = {
-    0x00626553,
-};
-
-u32 D_089B34D4[2] = {
-    0x766C7953, 0x006E6961,
-};
-
-u32 D_089B34DC[3] = {
-    0x6F726143, 0x656E696C, 0x00000000,
-};
-
-u32 D_089B34E8[2] = {
-    0x72626146, 0x00656369,
-};
-
-u32 D_089B34F0[2] = {
-    0x616E6552, 0x00006475,
-};
-
-u32 D_089B34F8[3] = {
-    0x6874614E, 0x65696C61, 0x00000000,
-};
+char D_089B2E7C[8] = "Arthur";
+
+char D_089B2E84[8] = "Arnold";
+
+char D_089B2E8C[8] = "Almond";
+
+char D_089B2E94[8] = "Ashley";
+
+char D_089B2E9C[8] = "Apple";
+
+char D_089B2EA4[8] = "Annie";
+
+char D_089B2EAC[8] = "Alan";
+
+char D_089B2EB4[12] = "Emmanuelle";
+
+char D_089B2EC0[8] = "Gary";
+
+char D_089B2EC8[8] = "Khan";
+
+char D_089B2ED0[4] = "Kid";
+
+char D_089B2ED4[8] = "Gilbert";
+
+char D_089B2EDC[8] = "Graham";
+
+char D_089B2EE4[8] = "Crystal";
+
+char D_089B2EEC[4] = "Kei";
+
+char D_089B2EF0[8] = "Kain";
+
+char D_089B2EF8[8] = "Cocoa";
+
+char D_089B2F00[8] = "Conan";
+
+char D_089B2F08[8] = "Shiva";
+
+char D_089B2F10[4] = "Jim";
+
+char D_089B2F14[8] = "Shoe";
+
+char D_089B2F1C[8] = "Sammy";
+
+char D_089B2F24[8] = "Shot";
+
+char D_089B2F2C[8] = "Silvia";
+
+char D_089B2F34[12] = "Scorpion";
+
+char D_089B2F40[8] = "Scott";
+
+char D_089B2F48[8] = "Sarah";
+
+char D_089B2F50[8] = "Diana";
+
+char D_089B2F58[4] = "Dan";
+
+char D_089B2F5C[4] = "Rob";
+
+char D_089B2F60[8] = "Chibi";
+
+char D_089B2F68[8] = "Charles";
+
+char D_089B2F70[8] = "David";
+
+char D_089B2F78[8] = "Timothy";
+
+char D_089B2F80[8] = "Telly";
+
+char D_089B2F88[8] = "Drew";
+
+char D_089B2F90[8] = "Thomas";
+
+char D_089B2F98[8] = "Donald";
+
+char D_089B2FA0[8] = "Toni";
+
+char D_089B2FA8[4] = "Tom";
+
+char D_089B2FAC[8] = "Dora";
+
+char D_089B2FB4[8] = "Natalie";
+
+char D_089B2FBC[4] = "Pai";
+
+char D_089B2FC0[12] = "Patricia";
+
+char D_089B2FCC[8] = "Hank";
+
+char D_089B2FD4[8] = "Pete";
+
+char D_089B2FDC[4] = "Pia";
+
+char D_089B2FE0[8] = "Shelly";
+
+char D_089B2FE8[4] = "Fay";
+
+char D_089B2FEC[8] = "Blake";
+
+char D_089B2FF4[8] = "Helga";
+
+char D_089B2FFC[8] = "Boyd";
+
+char D_089B3004[8] = "Brandon";
+
+char D_089B300C[8] = "Mack";
+
+char D_089B3014[8] = "Marco";
+
+char D_089B301C[4] = "Mai";
+
+char D_089B3020[8] = "Micha";
+
+char D_089B3028[8] = "Milo";
+
+char D_089B3030[8] = "Musashi";
+
+char D_089B3038[12] = "Yoshitsune";
+
+char D_089B3044[8] = "Rafael";
+
+char D_089B304C[4] = "Rey";
+
+char D_089B3050[8] = "Leon";
+
+char D_089B3058[8] = "Laura";
+
+char D_089B3060[8] = "Oscar";
+
+char D_089B3068[8] = "Oliver";
+
+char D_089B3070[4] = "Ken";
+
+char D_089B3074[8] = "Bucky";
+
+char D_089B307C[8] = "Kojiro";
+
+char D_089B3084[8] = "Simon";
+
+char D_089B308C[8] = "Ludovic";
+
+char D_089B3094[8] = "Jessica";
+
+char D_089B309C[8] = "Jesper";
+
+char D_089B30A4[8] = "Jasmine";
+
+char D_089B30AC[8] = "Jack";
+
+char D_089B30B4[12] = "Gianluigi";
+
+char D_089B30C0[8] = "Ginger";
+
+char D_089B30C8[8] = "Enric";
+
+char D_089B30D0[8] = "Spike";
+
+char D_089B30D8[12] = "Sebastian";
+
+char D_089B30E4[8] = "Sofie";
+
+char D_089B30EC[8] = "Charlie";
+
+char D_089B30F4[8] = "Tracy";
+
+char D_089B30FC[8] = "Hanzo";
+
+char D_089B3104[8] = "Benkei";
+
+char D_089B310C[8] = "Holly";
+
+char D_089B3114[8] = "Maggie";
+
+char D_089B311C[12] = "Masamune";
+
+char D_089B3128[8] = "Misty";
+
+char D_089B3130[8] = "Janet";
+
+char D_089B3138[8] = "Molly";
+
+char D_089B3140[8] = "Florian";
+
+char D_089B3148[4] = "Ryu";
+
+char D_089B314C[8] = "Lilly";
+
+char D_089B3154[8] = "Laurie";
+
+char D_089B315C[8] = "Rocky";
+
+char D_089B3164[8] = "Akira";
+
+char D_089B316C[8] = "Adrian";
+
+char D_089B3174[8] = "Allen";
+
+char D_089B317C[8] = "Ibuki";
+
+char D_089B3184[8] = "Udon";
+
+char D_089B318C[8] = "Edge";
+
+char D_089B3194[8] = "Edgar";
+
+char D_089B319C[8] = "Alexis";
+
+char D_089B31A4[8] = "Erin";
+
+char D_089B31AC[8] = "Origami";
+
+char D_089B31B4[8] = "Brian";
+
+char D_089B31BC[8] = "Gatcha";
+
+char D_089B31C4[4] = "Gal";
+
+char D_089B31C8[8] = "Kartia";
+
+char D_089B31D0[8] = "Karen";
+
+char D_089B31D8[8] = "Gearoid";
+
+char D_089B31E0[8] = "Gingham";
+
+char D_089B31E8[8] = "Chrissy";
+
+char D_089B31F0[4] = "Kuu";
+
+char D_089B31F4[8] = "Andore";
+
+char D_089B31FC[8] = "Amar";
+
+char D_089B3204[12] = "Calamari";
+
+char D_089B3210[8] = "Hart";
+
+char D_089B3218[8] = "Kotaro";
+
+char D_089B3220[8] = "Kaori";
+
+char D_089B3228[8] = "Comma";
+
+char D_089B3230[8] = "Cole";
+
+char D_089B3238[8] = "Siren";
+
+char D_089B3240[4] = "Zak";
+
+char D_089B3244[8] = "Satin";
+
+char D_089B324C[8] = "Salsa";
+
+char D_089B3254[8] = "Sanchez";
+
+char D_089B325C[8] = "Samba";
+
+char D_089B3264[4] = "Jet";
+
+char D_089B3268[4] = "Jon";
+
+char D_089B326C[8] = "Sugar";
+
+char D_089B3274[8] = "Cureton";
+
+char D_089B327C[8] = "Jiraiya";
+
+char D_089B3284[8] = "James";
+
+char D_089B328C[8] = "Stefan";
+
+char D_089B3294[8] = "Steve";
+
+char D_089B329C[8] = "Smashy";
+
+char D_089B32A4[8] = "Daigo";
+
+char D_089B32AC[8] = "Dyne";
+
+char D_089B32B4[4] = "Tap";
+
+char D_089B32B8[12] = "Ricciardi";
+
+char D_089B32C4[8] = "Tango";
+
+char D_089B32CC[8] = "Chyme";
+
+char D_089B32D4[12] = "Epperson";
+
+char D_089B32E0[8] = "Texas";
+
+char D_089B32E8[12] = "Stevenson";
+
+char D_089B32F4[8] = "Tofu";
+
+char D_089B32FC[8] = "Tornado";
+
+char D_089B3304[8] = "Summer";
+
+char D_089B330C[8] = "Nell";
+
+char D_089B3314[8] = "BokChoy";
+
+char D_089B331C[8] = "Puzzle";
+
+char D_089B3324[8] = "Patton";
+
+char D_089B332C[8] = "Honey";
+
+char D_089B3334[8] = "Hannah";
+
+char D_089B333C[8] = "Hayato";
+
+char D_089B3344[8] = "Barbara";
+
+char D_089B334C[8] = "Peter";
+
+char D_089B3354[8] = "Nico";
+
+char D_089B335C[8] = "Hinata";
+
+char D_089B3364[8] = "Hyoushi";
+
+char D_089B336C[8] = "Petunia";
+
+char D_089B3374[8] = "Franco";
+
+char D_089B337C[8] = "Bruce";
+
+char D_089B3384[8] = "Bell";
+
+char D_089B338C[8] = "Velvet";
+
+char D_089B3394[8] = "Feroa";
+
+char D_089B339C[8] = "Boogie";
+
+char D_089B33A4[8] = "Polka";
+
+char D_089B33AC[8] = "Pulpa";
+
+char D_089B33B4[8] = "Lauren";
+
+char D_089B33BC[8] = "BonBon";
+
+char D_089B33C4[8] = "Bond";
+
+char D_089B33CC[8] = "Mike";
+
+char D_089B33D4[8] = "Miguel";
+
+char D_089B33DC[8] = "Miko";
+
+char D_089B33E4[8] = "Melchor";
+
+char D_089B33EC[12] = "Mossberg";
+
+char D_089B33F8[8] = "Peach";
+
+char D_089B3400[8] = "Rain";
+
+char D_089B3408[8] = "Rakka";
+
+char D_089B3410[8] = "Rush";
+
+char D_089B3418[8] = "Latte";
+
+char D_089B3420[8] = "Route";
+
+char D_089B3428[4] = "Rin";
+
+char D_089B342C[12] = "Wanamaker";
+
+char D_089B3438[8] = "Remy";
+
+char D_089B3440[8] = "Rock";
+
+char D_089B3448[8] = "Robo";
+
+char D_089B3450[8] = "Baker";
+
+char D_089B3458[8] = "Watson";
+
+char D_089B3460[8] = "Sabine";
+
+char D_089B3468[4] = "Eva";
+
+char D_089B346C[8] = "Anja";
+
+char D_089B3474[4] = "Kai";
+
+char D_089B3478[8] = "Torsten";
+
+char D_089B3480[8] = "Steven";
+
+char D_089B3488[8] = "Franky";
+
+char D_089B3490[8] = "Albert";
+
+char D_089B3498[8] = "Anne";
+
+char D_089B34A0[8] = "Pomme";
+
+char D_089B34A8[8] = "Alain";
+
+char D_089B34B0[8] = "Valmont";
+
+char D_089B34B8[12] = "Christelle";
+
+char D_089B34C4[8] = "Cacao";
+
+char D_089B34CC[4] = "Bob";
+
+char D_089B34D0[4] = "Seb";
+
+char D_089B34D4[8] = "Sylvain";
+
+char D_089B34DC[12] = "Caroline";
+
+char D_089B34E8[8] = "Fabrice";
+
+char D_089B34F0[8] = "Renaud";
+
+char D_089B34F8[12] = "Nathalie";
 
 u32 D_089B3504[3] = {
     0x76A9C353, 0x6E697265, 0x00000065,
 };
 
-u32 D_089B3510[2] = {
-    0x76696C4F, 0x00726569,
-};
+char D_089B3510[8] = "Olivier";
 
 u32 D_089B3518[3] = {
     0x62A9C353, 0x69747361, 0x00006E65,
 };
 
-u32 D_089B3524[2] = {
-    0x68706F53, 0x00006569,
-};
+char D_089B3524[8] = "Sophie";
 
-u32 D_089B352C[2] = {
-    0x69726441, 0x00006E65,
-};
+char D_089B352C[8] = "Adrien";
 
 u32 D_089B3534[2] = {
     0x6F726547, 0x0064AFC3,
 };
 
-u32 D_089B353C[1] = {
-    0x00646144,
-};
+char D_089B353C[4] = "Dad";
 
 u32 D_089B3540[2] = {
     0xC3726953, 0x00656EA8,
 };
 
-u32 D_089B3548[2] = {
-    0x72637553, 0x00000065,
-};
+char D_089B3548[8] = "Sucre";
 
-u32 D_089B3550[2] = {
-    0x696D6F44, 0x00000000,
-};
+char D_089B3550[8] = "Domi";
 
-u32 D_089B3558[2] = {
-    0x72646550, 0x0000006F,
-};
+char D_089B3558[8] = "Pedro";
 
 u32 D_089B3560[3] = {
     0xA9C37453, 0x6E616870, 0x00000065,
 };
 
-u32 D_089B356C[2] = {
-    0x6F6E6143, 0x00000075,
-};
+char D_089B356C[8] = "Canou";
 
-u32 D_089B3574[2] = {
-    0x756D6F53, 0x00000061,
-};
+char D_089B3574[8] = "Somua";
 
-u32 D_089B357C[2] = {
-    0x6C65694D, 0x00000000,
-};
+char D_089B357C[8] = "Miel";
 
 u32 D_089B3584[3] = {
     0x74A9C350, 0x61696E75, 0x00000000,
 };
 
-u32 D_089B3590[2] = {
-    0x72756F50, 0x00657270,
-};
+char D_089B3590[8] = "Pourpre";
 
 u32 D_089B3598[2] = {
     0x72A9C346, 0x0000616F,
 };
 
-u32 D_089B35A0[2] = {
-    0x756E614D, 0x00000000,
-};
+char D_089B35A0[8] = "Manu";
 
-u32 D_089B35A8[3] = {
-    0x636C654D, 0x726F6968, 0x00000000,
-};
+char D_089B35A8[12] = "Melchior";
 
 u32 D_089B35B4[2] = {
     0x63AAC350, 0x00006568,
 };
 
-u32 D_089B35BC[2] = {
-    0x6E696152, 0x00726569,
-};
+char D_089B35BC[8] = "Rainier";
 
 u32 D_089B35C4[2] = {
     0x6C6389C3, 0x00726961,
 };
 
-u32 D_089B35CC[2] = {
-    0x6E757250, 0x00000065,
-};
+char D_089B35CC[8] = "Prune";
 
 u32 D_089B35D4[2] = {
     0x6DA9C352, 0x00000069,
 };
 
-u32 D_089B35DC[2] = {
-    0x61626947, 0x00000000,
-};
+char D_089B35DC[8] = "Giba";
 
-u32 D_089B35E4[1] = {
-    0x00746150,
-};
+char D_089B35E4[4] = "Pat";
 
-u32 D_089B35E8[3] = {
-    0x736E654B, 0x6F726968, 0x00000000,
-};
+char D_089B35E8[12] = "Kenshiro";
 
-u32 D_089B35F4[2] = {
-    0x696C654D, 0x0000616E,
-};
+char D_089B35F4[8] = "Melina";
 
-u32 D_089B35FC[2] = {
-    0x61746F4A, 0x00006F72,
-};
+char D_089B35FC[8] = "Jotaro";
 
 u32 D_089B3604[960] = {
     (u32)&D_089B2E7C, (u32)&D_089B2E84, (u32)&D_089B2E8C, (u32)&D_089B2E94,
@@ -1823,373 +1354,205 @@ u32 D_089B3604[960] = {
     (u32)&D_089B3440, (u32)&D_089B3448, (u32)&D_089B3450, (u32)&D_089B3458,
 };
 
-u32 D_089B4504[2] = {
-    0x796C6546, 0x0000656E,
-};
+char D_089B4504[8] = "Felyne";
 
-u32 D_089B450C[3] = {
-    0x20616554, 0x796C6546, 0x0000656E,
-};
+char D_089B450C[12] = "Tea Felyne";
 
-u32 D_089B4518[2] = {
-    0x6F6D654C, 0x0000006E,
-};
+char D_089B4518[8] = "Lemon";
 
-u32 D_089B4520[2] = {
-    0x70617247, 0x00000065,
-};
+char D_089B4520[8] = "Grape";
 
-u32 D_089B4528[2] = {
-    0x6373754D, 0x0000746F,
-};
+char D_089B4528[8] = "Muscot";
 
-u32 D_089B4530[2] = {
-    0x796C654D, 0x0000786E,
-};
+char D_089B4530[8] = "Melynx";
 
-u32 D_089B4538[3] = {
-    0x206B6C42, 0x796C654D, 0x0000786E,
-};
+char D_089B4538[12] = "Blk Melynx";
 
-u32 D_089B4544[3] = {
-    0x20776C59, 0x796C654D, 0x0000786E,
-};
+char D_089B4544[12] = "Ylw Melynx";
 
-u32 D_089B4550[2] = {
-    0x646F6F4D, 0x00000079,
-};
+char D_089B4550[8] = "Moody";
 
-u32 D_089B4558[2] = {
-    0x72636553, 0x00007465,
-};
+char D_089B4558[8] = "Secret";
 
-u32 D_089B4560[3] = {
-    0x726F6853, 0x61482074, 0x00007269,
-};
+char D_089B4560[12] = "Short Hair";
 
-u32 D_089B456C[3] = {
-    0x20616554, 0x65676954, 0x00000072,
-};
+char D_089B456C[12] = "Tea Tiger";
 
-u32 D_089B4578[3] = {
-    0x20776C59, 0x65676954, 0x00000072,
-};
+char D_089B4578[12] = "Ylw Tiger";
 
-u32 D_089B4584[3] = {
-    0x20687341, 0x65676954, 0x00000072,
-};
+char D_089B4584[12] = "Ash Tiger";
 
-u32 D_089B4590[3] = {
-    0x766C6953, 0x69547265, 0x00007267,
-};
+char D_089B4590[12] = "SilverTigr";
 
-u32 D_089B459C[3] = {
-    0x73657246, 0x67695468, 0x00007265,
-};
+char D_089B459C[12] = "FreshTiger";
 
-u32 D_089B45A8[3] = {
-    0x20646552, 0x65676954, 0x00000072,
-};
+char D_089B45A8[12] = "Red Tiger";
 
-u32 D_089B45B4[2] = {
-    0x74696857, 0x00000065,
-};
+char D_089B45B4[8] = "White";
 
-u32 D_089B45BC[2] = {
-    0x63616C42, 0x0000006B,
-};
+char D_089B45BC[8] = "Black";
 
-u32 D_089B45C4[3] = {
-    0x70656544, 0x756C4220, 0x00000065,
-};
+char D_089B45C4[12] = "Deep Blue";
 
-u32 D_089B45D0[2] = {
-    0x6B6E6950, 0x00000000,
-};
+char D_089B45D0[8] = "Pink";
 
-u32 D_089B45D8[2] = {
-    0x65756C42, 0x00000000,
-};
+char D_089B45D8[8] = "Blue";
 
-u32 D_089B45E0[1] = {
-    0x00616554,
-};
+char D_089B45E0[4] = "Tea";
 
-u32 D_089B45E4[2] = {
-    0x776F7242, 0x0000006E,
-};
+char D_089B45E4[8] = "Brown";
 
-u32 D_089B45EC[3] = {
-    0x70706550, 0x696D7265, 0x0000746E,
-};
+char D_089B45EC[12] = "Peppermint";
 
-u32 D_089B45F8[2] = {
-    0x646C6F47, 0x00000000,
-};
+char D_089B45F8[8] = "Gold";
 
-u32 D_089B4600[3] = {
-    0x206B6C42, 0x68572026, 0x00000074,
-};
+char D_089B4600[12] = "Blk & Wht";
 
-u32 D_089B460C[3] = {
-    0x20616554, 0x746F7053, 0x00000073,
-};
+char D_089B460C[12] = "Tea Spots";
 
-u32 D_089B4618[3] = {
-    0x65756C42, 0x6F705320, 0x00007374,
-};
+char D_089B4618[12] = "Blue Spots";
 
-u32 D_089B4624[3] = {
-    0x20646552, 0x746F7053, 0x00000073,
-};
+char D_089B4624[12] = "Red Spots";
 
-u32 D_089B4630[2] = {
-    0x70727550, 0x0000656C,
-};
+char D_089B4630[8] = "Purple";
 
-u32 D_089B4638[3] = {
-    0x70656544, 0x61655320, 0x00000000,
-};
+char D_089B4638[12] = "Deep Sea";
 
-u32 D_089B4644[2] = {
-    0x6E61724F, 0x00006567,
-};
+char D_089B4644[8] = "Orange";
 
-u32 D_089B464C[3] = {
-    0x2074654A, 0x63616C42, 0x0000006B,
-};
+char D_089B464C[12] = "Jet Black";
 
-u32 D_089B4658[3] = {
-    0x2D656554, 0x796C6546, 0x0000656E,
-};
+char D_089B4658[12] = "Tee-Felyne";
 
-u32 D_089B4664[2] = {
-    0x7274695A, 0x00656E6F,
-};
+char D_089B4664[8] = "Zitrone";
 
-u32 D_089B466C[2] = {
-    0x75617254, 0x00006562,
-};
+char D_089B466C[8] = "Traube";
 
-u32 D_089B4674[2] = {
-    0x6B73754D, 0x00007461,
-};
+char D_089B4674[8] = "Muskat";
 
-u32 D_089B467C[3] = {
-    0x77686353, 0x796C654D, 0x0000786E,
-};
+char D_089B467C[12] = "SchwMelynx";
 
-u32 D_089B4688[3] = {
-    0x626C6547, 0x796C654D, 0x0000786E,
-};
+char D_089B4688[12] = "GelbMelynx";
 
-u32 D_089B4694[3] = {
-    0x6E75614C, 0x68637369, 0x00000000,
-};
+char D_089B4694[12] = "Launisch";
 
-u32 D_089B46A0[3] = {
-    0x6D696548, 0x6863696C, 0x00000000,
-};
+char D_089B46A0[12] = "Heimlich";
 
-u32 D_089B46AC[3] = {
-    0x7A72754B, 0x72616168, 0x00000000,
-};
+char D_089B46AC[12] = "Kurzhaar";
 
-u32 D_089B46B8[3] = {
-    0x74656554, 0x72656769, 0x00000000,
-};
+char D_089B46B8[12] = "Teetiger";
 
-u32 D_089B46C4[3] = {
-    0x626C6547, 0x65676954, 0x00000072,
-};
+char D_089B46C4[12] = "GelbTiger";
 
-u32 D_089B46D0[3] = {
-    0x68637341, 0x65676954, 0x00000072,
-};
+char D_089B46D0[12] = "AschTiger";
 
-u32 D_089B46DC[3] = {
-    0x626C6953, 0x69547265, 0x00007267,
-};
+char D_089B46DC[12] = "SilberTigr";
 
-u32 D_089B46E8[3] = {
-    0x73697246, 0x69546863, 0x00007267,
-};
+char D_089B46E8[12] = "FrischTigr";
 
-u32 D_089B46F4[3] = {
-    0x65746F52, 0x67695472, 0x00007265,
-};
+char D_089B46F4[12] = "RoterTiger";
 
 u32 D_089B4700[2] = {
     0xC3696557, 0x0000009F,
 };
 
-u32 D_089B4708[2] = {
-    0x77686353, 0x007A7261,
-};
+char D_089B4708[8] = "Schwarz";
 
-u32 D_089B4710[3] = {
-    0x6B6E7544, 0x6C626C65, 0x00007561,
-};
+char D_089B4710[12] = "Dunkelblau";
 
-u32 D_089B471C[2] = {
-    0x75616C42, 0x00000000,
-};
+char D_089B471C[8] = "Blau";
 
-u32 D_089B4724[3] = {
-    0x66656554, 0x65627261, 0x0000006E,
-};
+char D_089B4724[12] = "Teefarben";
 
-u32 D_089B4730[2] = {
-    0x75617242, 0x0000006E,
-};
+char D_089B4730[8] = "Braun";
 
-u32 D_089B4738[2] = {
-    0x7A6E694D, 0x00000065,
-};
+char D_089B4738[8] = "Minze";
 
 u32 D_089B4740[3] = {
     0x77686353, 0x65577A72, 0x009FC369,
 };
 
-u32 D_089B474C[3] = {
-    0x2D656554, 0x6B6E7550, 0x00006574,
-};
+char D_089B474C[12] = "Tee-Punkte";
 
-u32 D_089B4758[3] = {
-    0x75616C42, 0x6B6E7570, 0x00006574,
-};
+char D_089B4758[12] = "Blaupunkte";
 
-u32 D_089B4764[3] = {
-    0x70746F52, 0x746B6E75, 0x00000065,
-};
+char D_089B4764[12] = "Rotpunkte";
 
-u32 D_089B4770[2] = {
-    0x616C694C, 0x00000000,
-};
+char D_089B4770[8] = "Lila";
 
-u32 D_089B4778[2] = {
-    0x66656954, 0x00656573,
-};
+char D_089B4778[8] = "Tiefsee";
 
-u32 D_089B4780[3] = {
-    0x68636550, 0x77686373, 0x00007A72,
-};
+char D_089B4780[12] = "Pechschwrz";
 
 u32 D_089B478C[3] = {
     0x796C6546, 0x7420656E, 0x00A9C368,
 };
 
-u32 D_089B4798[2] = {
-    0x72746943, 0x00006E6F,
-};
+char D_089B4798[8] = "Citron";
 
-u32 D_089B47A0[2] = {
-    0x73696152, 0x00006E69,
-};
+char D_089B47A0[8] = "Raisin";
 
-u32 D_089B47A8[3] = {
-    0x796C654D, 0x6E20786E, 0x00000072,
-};
+char D_089B47A8[12] = "Melynx nr";
 
-u32 D_089B47B4[3] = {
-    0x796C654D, 0x6A20786E, 0x0000656E,
-};
+char D_089B47B4[12] = "Melynx jne";
 
-u32 D_089B47C0[2] = {
-    0x6F726F4D, 0x00006573,
-};
+char D_089B47C0[8] = "Morose";
 
-u32 D_089B47C8[3] = {
-    0x6C696F50, 0x756F6320, 0x00007472,
-};
+char D_089B47C8[12] = "Poil court";
 
 u32 D_089B47D4[3] = {
     0x72676954, 0x68742065, 0x0000A9C3,
 };
 
-u32 D_089B47E0[3] = {
-    0x72676954, 0x6E6A2065, 0x00000065,
-};
+char D_089B47E0[12] = "Tigre jne";
 
-u32 D_089B47EC[3] = {
-    0x72676954, 0x6E632065, 0x00007264,
-};
+char D_089B47EC[12] = "Tigre cndr";
 
-u32 D_089B47F8[3] = {
-    0x72676954, 0x72612065, 0x00002E67,
-};
+char D_089B47F8[12] = "Tigre arg.";
 
-u32 D_089B4804[3] = {
-    0x72676954, 0x72662065, 0x00000073,
-};
+char D_089B4804[12] = "Tigre frs";
 
-u32 D_089B4810[3] = {
-    0x72676954, 0x67722065, 0x00000065,
-};
+char D_089B4810[12] = "Tigre rge";
 
-u32 D_089B481C[2] = {
-    0x6E616C42, 0x00000063,
-};
+char D_089B481C[8] = "Blanc";
 
-u32 D_089B4824[2] = {
-    0x73697247, 0x00000000,
-};
+char D_089B4824[8] = "Gris";
 
 u32 D_089B482C[3] = {
     0x75656C42, 0x6E6F6620, 0x00A9C363,
 };
 
-u32 D_089B4838[2] = {
-    0x65736F52, 0x00000000,
-};
+char D_089B4838[8] = "Rose";
 
-u32 D_089B4840[2] = {
-    0x75656C42, 0x00000000,
-};
+char D_089B4840[8] = "Bleu";
 
 u32 D_089B4848[2] = {
     0xA9C36854, 0x00000000,
 };
 
-u32 D_089B4850[2] = {
-    0x6E757242, 0x00000000,
-};
+char D_089B4850[8] = "Brun";
 
-u32 D_089B4858[2] = {
-    0x746E654D, 0x006C6F68,
-};
+char D_089B4858[8] = "Menthol";
 
 u32 D_089B4860[2] = {
     0xC3726F44, 0x000000A9,
 };
 
-u32 D_089B4868[3] = {
-    0x72696F4E, 0x616C6226, 0x0000636E,
-};
+char D_089B4868[12] = "Noir&blanc";
 
 u32 D_089B4874[3] = {
     0x68636154, 0x74207365, 0x00A9C368,
 };
 
-u32 D_089B4880[3] = {
-    0x68636154, 0x62207365, 0x0000736C,
-};
+char D_089B4880[12] = "Taches bls";
 
-u32 D_089B488C[3] = {
-    0x68636154, 0x72207365, 0x00006567,
-};
+char D_089B488C[12] = "Taches rge";
 
-u32 D_089B4898[2] = {
-    0x6C6F6956, 0x00007465,
-};
+char D_089B4898[8] = "Violet";
 
-u32 D_089B48A0[3] = {
-    0x75656C42, 0x72616D20, 0x00006E69,
-};
+char D_089B48A0[12] = "Bleu marin";
 
-u32 D_089B48AC[3] = {
-    0x72696F4E, 0x69616A20, 0x00000073,
-};
+char D_089B48AC[12] = "Noir jais";
 
 u32 D_089B48B8[3] = {
     0x796C6546, 0x7420656E, 0x0000A9C3,
@@ -2199,77 +1562,43 @@ u32 D_089B48C4[2] = {
     0xC36D694C, 0x00006EB3,
 };
 
-u32 D_089B48CC[1] = {
-    0x00617655,
-};
+char D_089B48CC[4] = "Uva";
 
-u32 D_089B48D0[2] = {
-    0x6373614D, 0x0061746F,
-};
+char D_089B48D0[8] = "Mascota";
 
-u32 D_089B48D8[3] = {
-    0x796C654D, 0x6E20786E, 0x00006765,
-};
+char D_089B48D8[12] = "Melynx neg";
 
-u32 D_089B48E4[3] = {
-    0x796C654D, 0x6120786E, 0x00002E6D,
-};
+char D_089B48E4[12] = "Melynx am.";
 
-u32 D_089B48F0[2] = {
-    0x64726F42, 0x00000065,
-};
+char D_089B48F0[8] = "Borde";
 
-u32 D_089B48F8[2] = {
-    0x72636553, 0x006F7465,
-};
+char D_089B48F8[8] = "Secreto";
 
-u32 D_089B4900[3] = {
-    0x6F6C6550, 0x726F6320, 0x00006F74,
-};
+char D_089B4900[12] = "Pelo corto";
 
 u32 D_089B490C[3] = {
     0x72676954, 0xC3742065, 0x000000A9,
 };
 
-u32 D_089B4918[3] = {
-    0x72676954, 0x6D612065, 0x0000002E,
-};
+char D_089B4918[12] = "Tigre am.";
 
-u32 D_089B4924[3] = {
-    0x72676954, 0x65632065, 0x00002E6E,
-};
+char D_089B4924[12] = "Tigre cen.";
 
-u32 D_089B4930[3] = {
-    0x72676954, 0x6C702065, 0x00007461,
-};
+char D_089B4930[12] = "Tigre plat";
 
-u32 D_089B493C[3] = {
-    0x72676954, 0x72662065, 0x0000002E,
-};
+char D_089B493C[12] = "Tigre fr.";
 
-u32 D_089B4948[3] = {
-    0x72676954, 0x6F722065, 0x00006F6A,
-};
+char D_089B4948[12] = "Tigre rojo";
 
-u32 D_089B4954[2] = {
-    0x6E616C42, 0x00006F63,
-};
+char D_089B4954[8] = "Blanco";
 
-u32 D_089B495C[2] = {
-    0x7267654E, 0x0000006F,
-};
+char D_089B495C[8] = "Negro";
 
-u32 D_089B4964[3] = {
-    0x6C757A41, 0x746E6920, 0x0000002E,
-};
+char D_089B4964[12] = "Azul int.";
 
-u32 D_089B4970[2] = {
-    0x61736F52, 0x00000000,
-};
+char D_089B4970[8] = "Rosa";
 
-u32 D_089B4978[2] = {
-    0x6C757A41, 0x00000000,
-};
+char D_089B4978[8] = "Azul";
 
 u32 D_089B4980[1] = {
     0x00A9C354,
@@ -2279,157 +1608,93 @@ u32 D_089B4984[2] = {
     0x7272614D, 0x006EB3C3,
 };
 
-u32 D_089B498C[2] = {
-    0x746E654D, 0x00000061,
-};
+char D_089B498C[8] = "Menta";
 
-u32 D_089B4994[1] = {
-    0x006F724F,
-};
+char D_089B4994[4] = "Oro";
 
-u32 D_089B4998[3] = {
-    0x79206C42, 0x67656E20, 0x00000072,
-};
+char D_089B4998[12] = "Bl y negr";
 
 u32 D_089B49A4[3] = {
     0x636E614D, 0x20736168, 0x00A9C374,
 };
 
-u32 D_089B49B0[3] = {
-    0x636E614D, 0x20736168, 0x00007A61,
-};
+char D_089B49B0[12] = "Manchas az";
 
-u32 D_089B49BC[3] = {
-    0x636E614D, 0x20736168, 0x00006F72,
-};
+char D_089B49BC[12] = "Manchas ro";
 
 u32 D_089B49C8[3] = {
     0x72BAC350, 0x61727570, 0x00000000,
 };
 
-u32 D_089B49D4[3] = {
-    0x61746C41, 0x72616D20, 0x00000000,
-};
+char D_089B49D4[12] = "Alta mar";
 
-u32 D_089B49E0[2] = {
-    0x6172614E, 0x00616A6E,
-};
+char D_089B49E0[8] = "Naranja";
 
-u32 D_089B49E8[3] = {
-    0x7A61204E, 0x63616261, 0x00006568,
-};
+char D_089B49E8[12] = "N azabache";
 
 u32 D_089B49F4[3] = {
     0x20A8C354, 0x796C6546, 0x0000656E,
 };
 
-u32 D_089B4A00[2] = {
-    0x6F6D694C, 0x0000656E,
-};
+char D_089B4A00[8] = "Limone";
 
-u32 D_089B4A08[2] = {
-    0x63736F4D, 0x006F7461,
-};
+char D_089B4A08[8] = "Moscato";
 
-u32 D_089B4A10[3] = {
-    0x202E724E, 0x796C654D, 0x0000786E,
-};
+char D_089B4A10[12] = "Nr. Melynx";
 
-u32 D_089B4A1C[3] = {
-    0x2E616947, 0x796C654D, 0x0000786E,
-};
+char D_089B4A1C[12] = "Gia.Melynx";
 
-u32 D_089B4A28[3] = {
-    0x616E754C, 0x6F636974, 0x00000000,
-};
+char D_089B4A28[12] = "Lunatico";
 
-u32 D_089B4A34[2] = {
-    0x72676553, 0x006F7465,
-};
+char D_089B4A34[8] = "Segreto";
 
 u32 D_089B4A3C[3] = {
     0x20A8C354, 0x72676974, 0x00000065,
 };
 
-u32 D_089B4A48[3] = {
-    0x2E616947, 0x67695420, 0x00006572,
-};
+char D_089B4A48[12] = "Gia. Tigre";
 
-u32 D_089B4A54[3] = {
-    0x2E6E6543, 0x67695420, 0x00006572,
-};
+char D_089B4A54[12] = "Cen. Tigre";
 
-u32 D_089B4A60[3] = {
-    0x2E677241, 0x67695420, 0x00006572,
-};
+char D_089B4A60[12] = "Arg. Tigre";
 
-u32 D_089B4A6C[3] = {
-    0x73657246, 0x6769542E, 0x00006572,
-};
+char D_089B4A6C[12] = "Fres.Tigre";
 
-u32 D_089B4A78[3] = {
-    0x2E737352, 0x67695420, 0x00006572,
-};
+char D_089B4A78[12] = "Rss. Tigre";
 
-u32 D_089B4A84[2] = {
-    0x6E616942, 0x00006F63,
-};
+char D_089B4A84[8] = "Bianco";
 
-u32 D_089B4A8C[2] = {
-    0x6F72654E, 0x00000000,
-};
+char D_089B4A8C[8] = "Nero";
 
-u32 D_089B4A94[3] = {
-    0x20756C42, 0x666F7270, 0x0000002E,
-};
+char D_089B4A94[12] = "Blu prof.";
 
-u32 D_089B4AA0[1] = {
-    0x00756C42,
-};
+char D_089B4AA0[4] = "Blu";
 
 u32 D_089B4AA4[1] = {
     0x00A8C354,
 };
 
-u32 D_089B4AA8[2] = {
-    0x7272614D, 0x00656E6F,
-};
+char D_089B4AA8[8] = "Marrone";
 
-u32 D_089B4AB0[2] = {
-    0x746E654D, 0x006F6C6F,
-};
+char D_089B4AB0[8] = "Mentolo";
 
-u32 D_089B4AB8[3] = {
-    0x6E616942, 0x654E6F63, 0x00006F72,
-};
+char D_089B4AB8[12] = "BiancoNero";
 
 u32 D_089B4AC4[3] = {
     0x6363614D, 0x20656968, 0x00A8C374,
 };
 
-u32 D_089B4AD0[3] = {
-    0x6363614D, 0x20656968, 0x00006C62,
-};
+char D_089B4AD0[12] = "Macchie bl";
 
-u32 D_089B4ADC[3] = {
-    0x6363614D, 0x72202E68, 0x00007373,
-};
+char D_089B4ADC[12] = "Macch. rss";
 
-u32 D_089B4AE8[2] = {
-    0x6C6F6956, 0x00000061,
-};
+char D_089B4AE8[8] = "Viola";
 
-u32 D_089B4AF0[3] = {
-    0x6572614D, 0x6F727020, 0x00002E66,
-};
+char D_089B4AF0[12] = "Mare prof.";
 
-u32 D_089B4AFC[3] = {
-    0x6E617241, 0x6E6F6963, 0x00000065,
-};
+char D_089B4AFC[12] = "Arancione";
 
-u32 D_089B4B08[2] = {
-    0x6E616245, 0x0000006F,
-};
+char D_089B4B08[8] = "Ebano";
 
 u32 D_089B4B10[170] = {
     (u32)&D_089B4504, (u32)&D_089B450C, (u32)&D_089B4518, (u32)&D_089B4520,
@@ -2477,40 +1742,25 @@ u32 D_089B4B10[170] = {
     (u32)&D_089B4AFC, (u32)&D_089B4B08,
 };
 
-u32 D_089B4DB8[3] = {
-    0x53454C55, 0x31323130, 0x00000033,
+char D_089B4DB8[12] = "ULES01213";
+
+char D_089B4DC4[4] = "<>";
+
+char D_089B4DC8[12] = "MHP2NDG.BIN";
+
+char D_089B4DD4[16] = "ULES01213DAT";
+
+char D_089B4DE4[12] = "MSSample";
+
+char D_089B4DF0[8] = "fatms0:";
+
+char D_089B4DF8[24] = "3Nc94Hq1zOLh8d62Sb69";
+
+u16 D_089B4E10[3] = {
+    0x0118, 0x0052, 0x0014,
 };
 
-u32 D_089B4DC4[1] = {
-    0x00003E3C,
-};
-
-u32 D_089B4DC8[3] = {
-    0x3250484D, 0x2E47444E, 0x004E4942,
-};
-
-u32 D_089B4DD4[4] = {
-    0x53454C55, 0x31323130, 0x54414433, 0x00000000,
-};
-
-u32 D_089B4DE4[3] = {
-    0x6153534D, 0x656C706D, 0x00000000,
-};
-
-u32 D_089B4DF0[2] = {
-    0x6D746166, 0x003A3073,
-};
-
-u32 D_089B4DF8[6] = {
-    0x39634E33, 0x31714834, 0x684C4F7A, 0x32366438,
-    0x39366253, 0x00000000,
-};
-
-u8 D_089B4E10[6] = {
-    0x18, 0x01, 0x52, 0x00, 0x14, 0x00,
-};
-
-u8 D_089B4E16[18] __attribute__((aligned(1))) = {
-    0x30, 0x01, 0x54, 0x00, 0x14, 0x00, 0x14, 0x01, 0x44, 0x00, 0x1A, 0x00,
-    0x30, 0x01, 0x4A, 0x00, 0x1A, 0x00,
+u16 D_089B4E16[9] __attribute__((aligned(2))) = {
+    0x0130, 0x0054, 0x0014, 0x0114, 0x0044, 0x001A, 0x0130, 0x004A,
+    0x001A,
 };

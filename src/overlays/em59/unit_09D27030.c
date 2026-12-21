@@ -1,10 +1,11 @@
 /* unit_09D27030: module em59 (ULES01213), data 0x09D27030-0x09D2A980
  * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label, raw words until their types are known.
+ * one global per label; element types from the code's accesses, raw words elsewhere.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef float f32;
 
 extern u32 D_09D27040_em59[22];
 extern u32 D_09D27098_em59[44];
@@ -241,8 +242,8 @@ u32 D_09D27030_em59[2] __attribute__((aligned(8))) = {
     0x00000000, 0x00000038,
 };
 
-u32 D_09D27038_em59[2] = {
-    0x00000000, 0x00000000,
+f32 D_09D27038_em59[2] = {
+    0.0f, 0.0f,
 };
 
 u32 D_09D27040_em59[22] = {

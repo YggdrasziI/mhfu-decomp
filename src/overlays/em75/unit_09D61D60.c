@@ -1,10 +1,11 @@
 /* unit_09D61D60: module em75 (ULES01213), data 0x09D61D60-0x09D62580
  * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label, raw words until their types are known.
+ * one global per label; element types from the code's accesses, raw words elsewhere.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef float f32;
 
 extern u32 D_09D61D70_em75[20];
 extern u32 D_09D61DC0_em75[10];
@@ -18,8 +19,8 @@ u32 D_09D61D60_em75[2] __attribute__((aligned(8))) = {
     0x00000000, 0x00000038,
 };
 
-u32 D_09D61D68_em75[2] = {
-    0x00000000, 0x00000000,
+f32 D_09D61D68_em75[2] = {
+    0.0f, 0.0f,
 };
 
 u32 D_09D61D70_em75[20] = {
@@ -179,32 +180,32 @@ u32 D_09D621D8_em75[2] = {
     0x00000000, 0x00000028,
 };
 
-u32 D_09D621E0_em75[2] = {
-    0x00000000, 0x00000000,
+f32 D_09D621E0_em75[2] = {
+    0.0f, 0.0f,
 };
 
 u32 D_09D621E8_em75[2] = {
     0x00000000, 0x00000024,
 };
 
-u32 D_09D621F0_em75[2] = {
-    0x00000000, 0x00000000,
+f32 D_09D621F0_em75[2] = {
+    0.0f, 0.0f,
 };
 
 u32 D_09D621F8_em75[2] = {
     0x00000000, 0x00000028,
 };
 
-u32 D_09D62200_em75[2] = {
-    0x00000000, 0x00000000,
+f32 D_09D62200_em75[2] = {
+    0.0f, 0.0f,
 };
 
 u32 D_09D62208_em75[2] = {
     0x00000000, 0x00000038,
 };
 
-u32 D_09D62210_em75[2] = {
-    0x00000000, 0x00000000,
+f32 D_09D62210_em75[2] = {
+    0.0f, 0.0f,
 };
 
 u32 D_09D62218_em75[20] = {
@@ -299,13 +300,13 @@ u32 D_09D624E0_em75[12] = {
     0x00000000, 0x43AF0000, 0x42200000, 0x00000000,
 };
 
-u32 D_09D62510_em75[6] = {
-    0x3FF5BE0B, 0xBFF5BE0B, 0x3FB2B8C3, 0xBFB2B8C3,
-    0x3F9C61AB, 0xBF9C61AB,
+f32 D_09D62510_em75[6] = {
+    1.9198622f, -1.9198622f, 1.3962635f, -1.3962635f,
+    1.2217306f, -1.2217306f,
 };
 
-u32 D_09D62528_em75[2] = {
-    0x441C4444, 0x00004444,
+u8 D_09D62528_em75[8] = {
+    0x44, 0x44, 0x1C, 0x44, 0x44, 0x44, 0x00, 0x00,
 };
 
 u32 D_09D62530_em75[1] = {

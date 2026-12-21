@@ -1,10 +1,11 @@
 /* unit_09B03EB8: module lobby_task (ULES01213), data 0x09B03EB8-0x09B04130
  * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label, raw words until their types are known.
+ * one global per label; element types from the code's accesses, raw words elsewhere.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef unsigned short u16;
 
 extern u32 D_09B03F28_lobby_task[6];
 extern char D_09B22D78_lobby_task[];
@@ -14,21 +15,21 @@ extern char D_09B22F20_lobby_task[];
 extern char D_09B23170_lobby_task[];
 extern char D_09B23218_lobby_task[];
 
-u32 D_09B03EB8_lobby_task[2] __attribute__((aligned(8))) = {
-    0x07000302, 0x00000005,
+u8 D_09B03EB8_lobby_task[8] __attribute__((aligned(8))) = {
+    0x02, 0x03, 0x00, 0x07, 0x05, 0x00, 0x00, 0x00,
 };
 
-u32 D_09B03EC0_lobby_task[22] = {
-    0x15221522, 0x1527152C, 0x1527151D, 0x15221522,
-    0x1527152C, 0x1527151D, 0x15241524, 0x1529152E,
-    0x1529151F, 0x15231523, 0x1528152D, 0x1528151E,
-    0x15261526, 0x152B1530, 0x152B1521, 0x15251525,
-    0x152A152F, 0x152A1520, 0x15221522, 0x1527152C,
-    0x1527151D, 0x00000000,
+u16 D_09B03EC0_lobby_task[44] = {
+    0x1522, 0x1522, 0x152C, 0x1527, 0x151D, 0x1527, 0x1522, 0x1522,
+    0x152C, 0x1527, 0x151D, 0x1527, 0x1524, 0x1524, 0x152E, 0x1529,
+    0x151F, 0x1529, 0x1523, 0x1523, 0x152D, 0x1528, 0x151E, 0x1528,
+    0x1526, 0x1526, 0x1530, 0x152B, 0x1521, 0x152B, 0x1525, 0x1525,
+    0x152F, 0x152A, 0x1520, 0x152A, 0x1522, 0x1522, 0x152C, 0x1527,
+    0x151D, 0x1527, 0x0000, 0x0000,
 };
 
-u32 D_09B03F18_lobby_task[4] = {
-    0x12AD12AD, 0x12AE12AF, 0x12B012B1, 0x000012AD,
+u16 D_09B03F18_lobby_task[8] = {
+    0x12AD, 0x12AD, 0x12AF, 0x12AE, 0x12B1, 0x12B0, 0x12AD, 0x0000,
 };
 
 u32 D_09B03F28_lobby_task[6] = {
@@ -60,8 +61,8 @@ u32 D_09B03F54_lobby_task[1] = {
     (u32)&D_09B03F28_lobby_task,
 };
 
-u8 D_09B03F58_lobby_task[2] = {
-    0x01, 0x00,
+u16 D_09B03F58_lobby_task[1] = {
+    0x0001,
 };
 
 u8 D_09B03F5A_lobby_task[1] __attribute__((aligned(1))) = {
@@ -92,24 +93,24 @@ u32 D_09B03F60_lobby_task[1] = {
     0x00000000,
 };
 
-u8 D_09B03F64_lobby_task[2] = {
-    0x00, 0x00,
+u16 D_09B03F64_lobby_task[1] = {
+    0x0000,
 };
 
-u8 D_09B03F66_lobby_task[2] __attribute__((aligned(1))) = {
-    0x00, 0x00,
+u16 D_09B03F66_lobby_task[1] __attribute__((aligned(2))) = {
+    0x0000,
 };
 
 u32 D_09B03F68_lobby_task[1] = {
     0x00000000,
 };
 
-u8 D_09B03F6C_lobby_task[2] = {
-    0x00, 0x00,
+u16 D_09B03F6C_lobby_task[1] = {
+    0x0000,
 };
 
-u8 D_09B03F6E_lobby_task[10] __attribute__((aligned(1))) = {
-    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+u16 D_09B03F6E_lobby_task[5] __attribute__((aligned(2))) = {
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
 };
 
 u32 D_09B03F78_lobby_task[76] = {
@@ -134,8 +135,8 @@ u32 D_09B03F78_lobby_task[76] = {
     0x00000000, 0x45B21000, 0x00008000, 0x00000000,
 };
 
-u32 D_09B040A8_lobby_task[1] = {
-    0x0000008B,
+u16 D_09B040A8_lobby_task[2] = {
+    0x008B, 0x0000,
 };
 
 u32 D_09B040AC_lobby_task[25] = {
@@ -148,11 +149,9 @@ u32 D_09B040AC_lobby_task[25] = {
     0x00000000,
 };
 
-u32 D_09B04110_lobby_task[2] = {
-    0x00006425, 0x00000000,
-};
+char D_09B04110_lobby_task[8] = "%d";
 
-u32 D_09B04118_lobby_task[6] = {
-    0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xC0FFFFFF,
-    0x00004080, 0xFFC08040,
+u8 D_09B04118_lobby_task[24] = {
+    0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+    0xFF, 0xFF, 0xFF, 0xC0, 0x80, 0x40, 0x00, 0x00, 0x40, 0x80, 0xC0, 0xFF,
 };

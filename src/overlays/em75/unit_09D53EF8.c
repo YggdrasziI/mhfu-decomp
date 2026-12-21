@@ -1,10 +1,11 @@
 /* unit_09D53EF8: module em75 (ULES01213), data 0x09D53EF8-0x09D542D0
  * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label, raw words until their types are known.
+ * one global per label; element types from the code's accesses, raw words elsewhere.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef unsigned short u16;
 
 extern u32 D_09D53F00_em75[14];
 extern u32 D_09D53F38_em75[14];
@@ -17,8 +18,8 @@ extern u32 D_09D54158_em75[14];
 extern u32 D_09D541F8_em75[14];
 extern u32 D_09D54230_em75[14];
 
-u32 D_09D53EF8_em75[2] __attribute__((aligned(8))) = {
-    0x00060007, 0x00000000,
+u16 D_09D53EF8_em75[4] __attribute__((aligned(8))) = {
+    0x0007, 0x0006, 0x0000, 0x0000,
 };
 
 u32 D_09D53F00_em75[14] = {

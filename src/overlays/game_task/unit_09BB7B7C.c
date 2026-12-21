@@ -1,10 +1,12 @@
 /* unit_09BB7B7C: module game_task (ULES01213), data 0x09BB7B7C-0x09BB82B0
  * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label, raw words until their types are known.
+ * one global per label; element types from the code's accesses, raw words elsewhere.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef unsigned short u16;
+typedef float f32;
 
 u32 D_09BB7B7C_game_task[1] = {
     0x00000000,
@@ -105,16 +107,16 @@ u32 D_09BB7E08_game_task[2] = {
     0x00000000, 0x00000020,
 };
 
-u32 D_09BB7E10_game_task[2] = {
-    0x00000000, 0x00000000,
+f32 D_09BB7E10_game_task[2] = {
+    0.0f, 0.0f,
 };
 
 u32 D_09BB7E18_game_task[2] = {
     0x00000000, 0x00000024,
 };
 
-u32 D_09BB7E20_game_task[2] = {
-    0x00000000, 0x00000000,
+f32 D_09BB7E20_game_task[2] = {
+    0.0f, 0.0f,
 };
 
 u32 D_09BB7E28_game_task[6] = {
@@ -262,15 +264,15 @@ u32 D_09BB8148_game_task[8] = {
     0x00000004, 0x0060C0FF, 0xFFFFFFFF, 0x00000000,
 };
 
-u32 D_09BB8168_game_task[30] = {
-    0x00000412, 0x41400000, 0x447A0000, 0x41000000,
-    0x447A0000, 0x00000440, 0x00000000, 0x42A00000,
-    0x00000000, 0x42A00000, 0x00000413, 0x41800000,
-    0x447A0000, 0x00000000, 0x447A0000, 0x00000414,
-    0x00000000, 0x41A00000, 0x00000000, 0x42700000,
-    0x0000043E, 0x00000000, 0x42F00000, 0x41200000,
-    0x42DC0000, 0x0000FFFF, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000,
+u16 D_09BB8168_game_task[60] = {
+    0x0412, 0x0000, 0x0000, 0x4140, 0x0000, 0x447A, 0x0000, 0x4100,
+    0x0000, 0x447A, 0x0440, 0x0000, 0x0000, 0x0000, 0x0000, 0x42A0,
+    0x0000, 0x0000, 0x0000, 0x42A0, 0x0413, 0x0000, 0x0000, 0x4180,
+    0x0000, 0x447A, 0x0000, 0x0000, 0x0000, 0x447A, 0x0414, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x41A0, 0x0000, 0x0000, 0x0000, 0x4270,
+    0x043E, 0x0000, 0x0000, 0x0000, 0x0000, 0x42F0, 0x0000, 0x4120,
+    0x0000, 0x42DC, 0xFFFF, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000,
 };
 
 u32 D_09BB81E0_game_task[10] = {

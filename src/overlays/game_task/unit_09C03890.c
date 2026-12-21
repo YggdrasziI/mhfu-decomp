@@ -1,10 +1,12 @@
 /* unit_09C03890: module game_task (ULES01213), data 0x09C03890-0x09C03C70
  * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label, raw words until their types are known.
+ * one global per label; element types from the code's accesses, raw words elsewhere.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef unsigned short u16;
+typedef float f32;
 
 extern u32 D_09C038A0_game_task[20];
 extern u32 D_09C038F0_game_task[20];
@@ -17,8 +19,8 @@ u32 D_09C03890_game_task[2] __attribute__((aligned(8))) = {
     0x00000000, 0x00000038,
 };
 
-u32 D_09C03898_game_task[2] = {
-    0x00000000, 0x00000000,
+f32 D_09C03898_game_task[2] = {
+    0.0f, 0.0f,
 };
 
 u32 D_09C038A0_game_task[20] = {
@@ -107,27 +109,27 @@ u32 D_09C03C28_game_task[2] = {
     0x00000000, 0x00000024,
 };
 
-u32 D_09C03C30_game_task[2] = {
-    0x00000000, 0x00000000,
+f32 D_09C03C30_game_task[2] = {
+    0.0f, 0.0f,
 };
 
 u32 D_09C03C38_game_task[2] = {
     0x00000000, 0x00000028,
 };
 
-u32 D_09C03C40_game_task[2] = {
-    0x00000000, 0x00000000,
+f32 D_09C03C40_game_task[2] = {
+    0.0f, 0.0f,
 };
 
 u32 D_09C03C48_game_task[2] = {
     0x00000000, 0x00000038,
 };
 
-u32 D_09C03C50_game_task[2] = {
-    0x00000000, 0x00000000,
+f32 D_09C03C50_game_task[2] = {
+    0.0f, 0.0f,
 };
 
-u32 D_09C03C58_game_task[6] = {
-    0x00370037, 0x00370037, 0x00390037, 0x00390037,
-    0x00390037, 0x00000000,
+u16 D_09C03C58_game_task[12] = {
+    0x0037, 0x0037, 0x0037, 0x0037, 0x0037, 0x0039, 0x0037, 0x0039,
+    0x0037, 0x0039, 0x0000, 0x0000,
 };

@@ -1,107 +1,108 @@
 /* unit_089A88C8: module boot (ULES01213), data 0x089A88C8-0x089A88FC
  * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label, raw words until their types are known.
+ * one global per label; element types from the code's accesses, raw words elsewhere.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef unsigned short u16;
 
-u8 D_089A88C8[2] __attribute__((aligned(8))) = {
-    0x60, 0x00,
+u16 D_089A88C8[1] __attribute__((aligned(8))) = {
+    0x0060,
 };
 
-u8 D_089A88CA[2] __attribute__((aligned(1))) = {
-    0x06, 0x00,
+u16 D_089A88CA[1] __attribute__((aligned(2))) = {
+    0x0006,
 };
 
-u8 D_089A88CC[2] = {
-    0x20, 0x01,
+u16 D_089A88CC[1] = {
+    0x0120,
 };
 
-u8 D_089A88CE[2] __attribute__((aligned(1))) = {
-    0x20, 0x00,
+u16 D_089A88CE[1] __attribute__((aligned(2))) = {
+    0x0020,
 };
 
-u8 D_089A88D0[2] = {
-    0x10, 0x00,
+u16 D_089A88D0[1] = {
+    0x0010,
 };
 
-u8 D_089A88D2[2] __attribute__((aligned(1))) = {
-    0x26, 0x00,
+u16 D_089A88D2[1] __attribute__((aligned(2))) = {
+    0x0026,
 };
 
-u8 D_089A88D4[2] = {
-    0xC0, 0x01,
+u16 D_089A88D4[1] = {
+    0x01C0,
 };
 
-u8 D_089A88D6[2] __attribute__((aligned(1))) = {
-    0x82, 0x00,
+u16 D_089A88D6[1] __attribute__((aligned(2))) = {
+    0x0082,
 };
 
-u8 D_089A88D8[2] = {
-    0x10, 0x00,
+u16 D_089A88D8[1] = {
+    0x0010,
 };
 
-u8 D_089A88DA[2] __attribute__((aligned(1))) = {
-    0xA8, 0x00,
+u16 D_089A88DA[1] __attribute__((aligned(2))) = {
+    0x00A8,
 };
 
-u8 D_089A88DC[2] = {
-    0xC0, 0x01,
+u16 D_089A88DC[1] = {
+    0x01C0,
 };
 
-u8 D_089A88DE[2] __attribute__((aligned(1))) = {
-    0x40, 0x00,
+u16 D_089A88DE[1] __attribute__((aligned(2))) = {
+    0x0040,
 };
 
-u8 D_089A88E0[2] = {
-    0x10, 0x00,
+u16 D_089A88E0[1] = {
+    0x0010,
 };
 
-u8 D_089A88E2[2] __attribute__((aligned(1))) = {
-    0xE8, 0x00,
+u16 D_089A88E2[1] __attribute__((aligned(2))) = {
+    0x00E8,
 };
 
-u8 D_089A88E4[2] = {
-    0xE0, 0x00,
+u16 D_089A88E4[1] = {
+    0x00E0,
 };
 
-u8 D_089A88E6[2] __attribute__((aligned(1))) = {
-    0x20, 0x00,
+u16 D_089A88E6[1] __attribute__((aligned(2))) = {
+    0x0020,
 };
 
-u8 D_089A88E8[2] = {
-    0xF0, 0x00,
+u16 D_089A88E8[1] = {
+    0x00F0,
 };
 
-u8 D_089A88EA[2] __attribute__((aligned(1))) = {
-    0xE8, 0x00,
+u16 D_089A88EA[1] __attribute__((aligned(2))) = {
+    0x00E8,
 };
 
-u8 D_089A88EC[2] = {
-    0xE0, 0x00,
+u16 D_089A88EC[1] = {
+    0x00E0,
 };
 
-u8 D_089A88EE[2] __attribute__((aligned(1))) = {
-    0x20, 0x00,
+u16 D_089A88EE[1] __attribute__((aligned(2))) = {
+    0x0020,
 };
 
-u8 D_089A88F0[2] = {
-    0x40, 0x00,
+u16 D_089A88F0[1] = {
+    0x0040,
 };
 
-u8 D_089A88F2[2] __attribute__((aligned(1))) = {
-    0x60, 0x00,
+u16 D_089A88F2[1] __attribute__((aligned(2))) = {
+    0x0060,
 };
 
-u8 D_089A88F4[2] = {
-    0x70, 0x00,
+u16 D_089A88F4[1] = {
+    0x0070,
 };
 
-u8 D_089A88F6[2] __attribute__((aligned(1))) = {
-    0x90, 0x00,
+u16 D_089A88F6[1] __attribute__((aligned(2))) = {
+    0x0090,
 };
 
-u32 D_089A88F8[1] = {
-    0x0000011A,
+u16 D_089A88F8[2] = {
+    0x011A, 0x0000,
 };

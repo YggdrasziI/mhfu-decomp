@@ -1,45 +1,34 @@
 /* unit_089B849C: module boot (ULES01213), data 0x089B849C-0x089B84FC
  * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label, raw words until their types are known.
+ * one global per label; element types from the code's accesses, raw words elsewhere.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef unsigned short u16;
 
-u32 D_089B849C[2] = {
-    0x2F643225, 0x00643225,
+char D_089B849C[8] = "%2d/%2d";
+
+char D_089B84A4[4] = "%2d";
+
+char D_089B84A8[4] = "%s";
+
+char D_089B84AC[12] = "%4d.%02d";
+
+char D_089B84B8[16] = "%02d/%02d/%02d";
+
+char D_089B84C8[12] = "--/--/--";
+
+u16 D_089B84D4[1] = {
+    0x0060,
 };
 
-u32 D_089B84A4[1] = {
-    0x00643225,
+u16 D_089B84D6[17] __attribute__((aligned(2))) = {
+    0x001C, 0x0130, 0x00A8, 0x0E0E, 0x0100, 0x006C, 0x0058, 0x0010,
+    0x0000, 0x0000, 0x0000, 0xC040, 0x8000, 0x0064, 0x0057, 0x0000,
+    0x0000,
 };
 
-u32 D_089B84A8[1] = {
-    0x00007325,
-};
-
-u32 D_089B84AC[3] = {
-    0x2E643425, 0x64323025, 0x00000000,
-};
-
-u32 D_089B84B8[4] = {
-    0x64323025, 0x3230252F, 0x30252F64, 0x00006432,
-};
-
-u32 D_089B84C8[3] = {
-    0x2D2F2D2D, 0x2D2D2F2D, 0x00000000,
-};
-
-u8 D_089B84D4[2] = {
-    0x60, 0x00,
-};
-
-u8 D_089B84D6[34] __attribute__((aligned(1))) = {
-    0x1C, 0x00, 0x30, 0x01, 0xA8, 0x00, 0x0E, 0x0E, 0x00, 0x01, 0x6C, 0x00,
-    0x58, 0x00, 0x10, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x40, 0xC0,
-    0x00, 0x80, 0x64, 0x00, 0x57, 0x00, 0x00, 0x00, 0x00, 0x00,
-};
-
-u32 D_089B84F8[1] = {
-    0x002400EA,
+u16 D_089B84F8[2] = {
+    0x00EA, 0x0024,
 };

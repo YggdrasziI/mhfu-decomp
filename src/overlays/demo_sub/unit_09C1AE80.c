@@ -1,10 +1,11 @@
 /* unit_09C1AE80: module demo_sub (ULES01213), data 0x09C1AE80-0x09C1B600
  * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label, raw words until their types are known.
+ * one global per label; element types from the code's accesses, raw words elsewhere.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef unsigned short u16;
 
 extern u32 D_09C1AEF0_demo_sub[6];
 extern u32 D_09C1AF08_demo_sub[6];
@@ -72,41 +73,39 @@ extern u32 D_09C1B520_demo_sub[8];
 extern u32 D_09C1B540_demo_sub[10];
 extern u32 D_09C1B568_demo_sub[8];
 
-u32 D_09C1AE80_demo_sub[4] __attribute__((aligned(8))) = {
-    0x001E001E, 0x001F0020, 0x00210022, 0x0000001E,
+u16 D_09C1AE80_demo_sub[8] __attribute__((aligned(8))) = {
+    0x001E, 0x001E, 0x0020, 0x001F, 0x0022, 0x0021, 0x001E, 0x0000,
 };
 
-u32 D_09C1AE90_demo_sub[4] = {
-    0x00190019, 0x001A001B, 0x001C001D, 0x00000019,
+u16 D_09C1AE90_demo_sub[8] = {
+    0x0019, 0x0019, 0x001B, 0x001A, 0x001D, 0x001C, 0x0019, 0x0000,
 };
 
-u8 D_09C1AEA0_demo_sub[2] = {
-    0x00, 0x00,
+u16 D_09C1AEA0_demo_sub[1] = {
+    0x0000,
 };
 
-u8 D_09C1AEA2_demo_sub[2] __attribute__((aligned(1))) = {
-    0x88, 0x15,
+u16 D_09C1AEA2_demo_sub[1] __attribute__((aligned(2))) = {
+    0x1588,
 };
 
-u8 D_09C1AEA4_demo_sub[2] = {
-    0x87, 0x15,
+u16 D_09C1AEA4_demo_sub[1] = {
+    0x1587,
 };
 
-u8 D_09C1AEA6_demo_sub[42] __attribute__((aligned(1))) = {
-    0x89, 0x15, 0x01, 0x00, 0x3D, 0x15, 0x3C, 0x15, 0x3E, 0x15, 0x03, 0x00,
-    0x40, 0x15, 0x3F, 0x15, 0x41, 0x15, 0x06, 0x00, 0x4F, 0x15, 0x4E, 0x15,
-    0x4D, 0x15, 0x07, 0x00, 0x45, 0x15, 0x47, 0x15, 0x46, 0x15, 0xFF, 0xFF,
-    0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+u16 D_09C1AEA6_demo_sub[21] __attribute__((aligned(2))) = {
+    0x1589, 0x0001, 0x153D, 0x153C, 0x153E, 0x0003, 0x1540, 0x153F,
+    0x1541, 0x0006, 0x154F, 0x154E, 0x154D, 0x0007, 0x1545, 0x1547,
+    0x1546, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF,
 };
 
-u8 D_09C1AED0_demo_sub[2] = {
-    0x00, 0x00,
+u16 D_09C1AED0_demo_sub[1] = {
+    0x0000,
 };
 
-u8 D_09C1AED2_demo_sub[30] __attribute__((aligned(1))) = {
-    0xEA, 0x18, 0x01, 0x00, 0xEB, 0x18, 0x02, 0x00, 0xF6, 0x18, 0x03, 0x00,
-    0xF7, 0x18, 0x04, 0x00, 0xF8, 0x18, 0x05, 0x00, 0xF9, 0x18, 0xFF, 0xFF,
-    0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00,
+u16 D_09C1AED2_demo_sub[15] __attribute__((aligned(2))) = {
+    0x18EA, 0x0001, 0x18EB, 0x0002, 0x18F6, 0x0003, 0x18F7, 0x0004,
+    0x18F8, 0x0005, 0x18F9, 0xFFFF, 0xFFFF, 0x0000, 0x0000,
 };
 
 u32 D_09C1AEF0_demo_sub[6] = {
@@ -432,19 +431,10 @@ u32 D_09C1B588_demo_sub[10] = {
     (u32)&D_09C1B478_demo_sub, (u32)&D_09C1B568_demo_sub,
 };
 
-u32 D_09C1B5B0_demo_sub[4] = {
-    0x69766F6D, 0x616D2065, 0x6567616E, 0x00000072,
-};
+char D_09C1B5B0_demo_sub[16] = "movie manager";
 
-u32 D_09C1B5C0_demo_sub[4] = {
-    0x64616572, 0x65726854, 0x00006461, 0x00000000,
-};
+char D_09C1B5C0_demo_sub[16] = "readThread";
 
-u32 D_09C1B5D0_demo_sub[4] = {
-    0x65646976, 0x7268546F, 0x00646165, 0x00000000,
-};
+char D_09C1B5D0_demo_sub[16] = "videoThread";
 
-u32 D_09C1B5E0_demo_sub[8] = {
-    0x69647561, 0x7268546F, 0x00646165, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000,
-};
+char D_09C1B5E0_demo_sub[32] = "audioThread";

@@ -1,10 +1,11 @@
 /* unit_09B08A80: module lobby_task (ULES01213), data 0x09B08A80-0x09B0ADE8
  * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label, raw words until their types are known.
+ * one global per label; element types from the code's accesses, raw words elsewhere.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef float f32;
 
 extern u32 D_09B08AA8_lobby_task[18];
 extern u32 D_09B08AF0_lobby_task[2];
@@ -147,14 +148,14 @@ extern u32 D_09B0AA68_lobby_task[48];
 extern u32 D_09B0AB28_lobby_task[132];
 extern u32 D_09B0AD38_lobby_task[12];
 
-u32 D_09B08A80_lobby_task[1] __attribute__((aligned(8))) = {
-    0x3F800000,
+f32 D_09B08A80_lobby_task[1] __attribute__((aligned(8))) = {
+    1.0f,
 };
 
-u32 D_09B08A84_lobby_task[9] = {
-    0x3F800000, 0x40000000, 0x40000000, 0x40000000,
-    0x40000000, 0x40000000, 0x40000000, 0x40800000,
-    0x40C00000,
+f32 D_09B08A84_lobby_task[9] = {
+    1.0f, 2.0f, 2.0f, 2.0f,
+    2.0f, 2.0f, 2.0f, 4.0f,
+    6.0f,
 };
 
 u32 D_09B08AA8_lobby_task[18] = {
@@ -1300,14 +1301,15 @@ u32 D_09B0AD68_lobby_task[6] = {
     (u32)&D_09B0AA68_lobby_task, (u32)&D_09B0AD38_lobby_task,
 };
 
-u32 D_09B0AD80_lobby_task[2] = {
-    0x0A161002, 0x00000208,
+u8 D_09B0AD80_lobby_task[8] = {
+    0x02, 0x10, 0x16, 0x0A, 0x08, 0x02, 0x00, 0x00,
 };
 
-u32 D_09B0AD88_lobby_task[10] = {
-    0x19FF14FF, 0xFF17FFFF, 0x1518FF16, 0xFF17FFFF,
-    0x19FFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF,
-    0x00000000, 0x00000000,
+u8 D_09B0AD88_lobby_task[40] = {
+    0xFF, 0x14, 0xFF, 0x19, 0xFF, 0xFF, 0x17, 0xFF, 0x16, 0xFF, 0x18, 0x15,
+    0xFF, 0xFF, 0x17, 0xFF, 0xFF, 0xFF, 0xFF, 0x19, 0xFF, 0xFF, 0xFF, 0xFF,
+    0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00,
 };
 
 u32 D_09B0ADB0_lobby_task[8] = {
@@ -1315,7 +1317,7 @@ u32 D_09B0ADB0_lobby_task[8] = {
     0x00000004, 0x00000000, 0xFFFFFFFF, 0x00000000,
 };
 
-u32 D_09B0ADD0_lobby_task[6] = {
-    0x03020100, 0x0100FFFF, 0xFF040302, 0x03020100,
-    0x0100FF05, 0x05040302,
+u8 D_09B0ADD0_lobby_task[24] = {
+    0x00, 0x01, 0x02, 0x03, 0xFF, 0xFF, 0x00, 0x01, 0x02, 0x03, 0x04, 0xFF,
+    0x00, 0x01, 0x02, 0x03, 0x05, 0xFF, 0x00, 0x01, 0x02, 0x03, 0x04, 0x05,
 };

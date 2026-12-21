@@ -1,10 +1,13 @@
 /* unit_089B86C4: module boot (ULES01213), data 0x089B86C4-0x089CBA90
  * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label, raw words until their types are known.
+ * one global per label; element types from the code's accesses, raw words elsewhere.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef unsigned short u16;
+typedef float f32;
+typedef double f64;
 
 extern u32 D_089B8DF8[20];
 extern u32 D_089B8E48[22];
@@ -676,37 +679,23 @@ extern char func_0890C26C[];
 extern char func_0890CB64[];
 extern char func_0890D950[];
 
-u32 D_089B86C4[1] = {
-    0x00643825,
-};
+char D_089B86C4[4] = "%8d";
 
-u32 D_089B86C8[3] = {
-    0x3A643225, 0x64323025, 0x00000000,
-};
+char D_089B86C8[12] = "%2d:%02d";
 
-u32 D_089B86D4[1] = {
-    0x00643525,
-};
+char D_089B86D4[4] = "%5d";
 
-u32 D_089B86D8[2] = {
-    0x2D3A2D2D, 0x0000002D,
-};
+char D_089B86D8[8] = "--:--";
 
-u32 D_089B86E0[2] = {
-    0x2D2D2D2D, 0x0000002D,
-};
+char D_089B86E0[8] = "-----";
 
-u32 D_089B86E8[2] = {
-    0x2E643525, 0x00006425,
-};
+char D_089B86E8[8] = "%5d.%d";
 
 u32 D_089B86F0[1] = {
     0x00006081,
 };
 
-u32 D_089B86F4[1] = {
-    0x002D2D2D,
-};
+char D_089B86F4[4] = "---";
 
 u32 D_089B86F8[30] = {
     0x0000000A, 0x00000190, 0x00000320, 0x00000640,
@@ -918,18 +907,17 @@ u32 D_089B9100[16] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
 };
 
-u32 D_089B9140[4] = {
-    0x05050505, 0x05060605, 0x01050506, 0x00040302,
+u8 D_089B9140[16] = {
+    0x05, 0x05, 0x05, 0x05, 0x05, 0x06, 0x06, 0x05, 0x06, 0x05, 0x05, 0x01,
+    0x02, 0x03, 0x04, 0x00,
 };
 
-u32 D_089B9150[6] = {
-    0x002B0028, 0x002D0028, 0x00240026, 0x001F001F,
-    0x0018001E, 0x0000001A,
+u16 D_089B9150[12] = {
+    0x0028, 0x002B, 0x0028, 0x002D, 0x0026, 0x0024, 0x001F, 0x001F,
+    0x001E, 0x0018, 0x001A, 0x0000,
 };
 
-u32 D_089B9168[1] = {
-    0x00000020,
-};
+char D_089B9168[4] = " ";
 
 u32 D_089B916C[1] = {
     0x6D6D7564,
@@ -943,16 +931,16 @@ u32 D_089B9178[1] = {
     0x00000010,
 };
 
-u32 D_089B917C[1] = {
-    0x00000000,
+f32 D_089B917C[1] = {
+    0.0f,
 };
 
 u32 D_089B9180[2] = {
     0x00000000, 0xFFFFFFFF,
 };
 
-u32 D_089B9188[1] = {
-    0x09A5F280,
+f32 D_089B9188[1] = {
+    3.995035e-33f,
 };
 
 u32 D_089B918C[35] = {
@@ -967,24 +955,24 @@ u32 D_089B918C[35] = {
     0x00000000, 0x00000000, 0x00000000,
 };
 
-u32 D_089B9218[2] = {
-    0x00000000, 0x00000000,
+f64 D_089B9218[1] = {
+    0.0,
 };
 
 u32 D_089B9220[1] = {
     0x00000010,
 };
 
-u32 D_089B9224[1] = {
-    0x00000000,
+f32 D_089B9224[1] = {
+    0.0f,
 };
 
 u32 D_089B9228[2] = {
     0x00000000, 0xFFFFFFFF,
 };
 
-u32 D_089B9230[1] = {
-    0x09A5F280,
+f32 D_089B9230[1] = {
+    3.995035e-33f,
 };
 
 u32 D_089B9234[1] = {
@@ -1003,9 +991,7 @@ u32 D_089B9244[2] = {
     (u32)&func_0880B6E0, (u32)&func_08908E24,
 };
 
-u32 D_089B924C[4] = {
-    0x3A647473, 0x6378653A, 0x69747065, 0x00006E6F,
-};
+char D_089B924C[16] = "std::exception";
 
 u32 D_089B925C[1] = {
     (u32)&func_0890C26C,
@@ -1015,21 +1001,11 @@ u32 D_089B9260[1] = {
     (u32)&func_0890C248,
 };
 
-u32 D_089B9264[6] = {
-    0x64747321, 0x61623A3A, 0x78655F64, 0x74706563,
-    0x216E6F69, 0x00000021,
-};
+char D_089B9264[24] = "!std::bad_exception!!";
 
-u32 D_089B927C[10] = {
-    0x64747321, 0x78653A3A, 0x74706563, 0x216E6F69,
-    0x64747321, 0x61623A3A, 0x78655F64, 0x74706563,
-    0x216E6F69, 0x00000021,
-};
+char D_089B927C[40] = "!std::exception!!std::bad_exception!!";
 
-u32 D_089B92A4[5] = {
-    0x3A647473, 0x6461623A, 0x6378655F, 0x69747065,
-    0x00006E6F,
-};
+char D_089B92A4[20] = "std::bad_exception";
 
 u32 D_089B92B8[20] = {
     0x3C04089A, 0x2484CD24, 0x3C03FF00, 0x00831824,

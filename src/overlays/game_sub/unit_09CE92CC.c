@@ -1,10 +1,11 @@
 /* unit_09CE92CC: module game_sub (ULES01213), data 0x09CE92CC-0x09CE9610
  * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label, raw words until their types are known.
+ * one global per label; element types from the code's accesses, raw words elsewhere.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef unsigned short u16;
 
 extern u32 D_09CE92D0_game_sub[18];
 extern u32 D_09CE9318_game_sub[8];
@@ -111,22 +112,22 @@ u32 D_09CE9580_game_sub[12] = {
     (u32)&D_09CE94B0_game_sub, (u32)&D_09CE94E8_game_sub, (u32)&D_09CE9508_game_sub, (u32)&D_09CE9560_game_sub,
 };
 
-u32 D_09CE95B0_game_sub[6] = {
-    0x00020001, 0x00010001, 0x00060001, 0x00010002,
-    0x00030002, 0x00000001,
+u16 D_09CE95B0_game_sub[12] = {
+    0x0001, 0x0002, 0x0001, 0x0001, 0x0001, 0x0006, 0x0002, 0x0001,
+    0x0002, 0x0003, 0x0001, 0x0000,
 };
 
-u32 D_09CE95C8_game_sub[6] = {
-    0x0018000A, 0x0014000A, 0x00180019, 0x001A000C,
-    0x00180018, 0x00000018,
+u16 D_09CE95C8_game_sub[12] = {
+    0x000A, 0x0018, 0x000A, 0x0014, 0x0019, 0x0018, 0x000C, 0x001A,
+    0x0018, 0x0018, 0x0018, 0x0000,
 };
 
-u32 D_09CE95E0_game_sub[6] = {
-    0x00020002, 0x00020002, 0x00020002, 0x00020002,
-    0x00020002, 0x00000002,
+u16 D_09CE95E0_game_sub[12] = {
+    0x0002, 0x0002, 0x0002, 0x0002, 0x0002, 0x0002, 0x0002, 0x0002,
+    0x0002, 0x0002, 0x0002, 0x0000,
 };
 
-u32 D_09CE95F8_game_sub[6] = {
-    0x00020000, 0x00060004, 0x00020008, 0x000A0004,
-    0x00020002, 0x00000002,
+u16 D_09CE95F8_game_sub[12] = {
+    0x0000, 0x0002, 0x0004, 0x0006, 0x0008, 0x0002, 0x0004, 0x000A,
+    0x0002, 0x0002, 0x0002, 0x0000,
 };

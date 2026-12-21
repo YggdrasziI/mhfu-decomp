@@ -1,10 +1,12 @@
 /* unit_09B07B88: module lobby_task (ULES01213), data 0x09B07B88-0x09B07C60
  * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label, raw words until their types are known.
+ * one global per label; element types from the code's accesses, raw words elsewhere.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef float f32;
+typedef double f64;
 
 u32 D_09B07B88_lobby_task[2] __attribute__((aligned(8))) = {
     0x00000000, 0x00000000,
@@ -14,24 +16,24 @@ u32 D_09B07B90_lobby_task[4] = {
     0xC1200000, 0xC0000000, 0x00000000, 0x00000000,
 };
 
-u32 D_09B07BA0_lobby_task[1] = {
-    0x466CB800,
+f32 D_09B07BA0_lobby_task[1] = {
+    1.515e+04f,
 };
 
-u32 D_09B07BA4_lobby_task[1] = {
-    0x41200000,
+f32 D_09B07BA4_lobby_task[1] = {
+    1e+01f,
 };
 
 u32 D_09B07BA8_lobby_task[2] = {
     0x4500C000, 0x00000000,
 };
 
-u32 D_09B07BB0_lobby_task[2] = {
-    0x41200000, 0x41200000,
+f64 D_09B07BB0_lobby_task[1] = {
+    524288.1271972656,
 };
 
-u32 D_09B07BB8_lobby_task[2] = {
-    0x41200000, 0x00000000,
+f32 D_09B07BB8_lobby_task[2] = {
+    1e+01f, 0.0f,
 };
 
 u32 D_09B07BC0_lobby_task[10] = {
