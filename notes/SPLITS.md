@@ -243,6 +243,31 @@ GCC 4.1.0 (ps2dev patch, Windows build of the `Windows psp-gcc build` workflow) 
   `func_08907220` reads `$s0` without setting it) match no compiler tried. They may
   be hand-written assembly or come from another compiler (hypothesis).
 
+### Start of the C library region (2026-12-21)
+
+The functions of 0x08804000-0x088046E0 hold the system-call glue of the C library
+(roles from their calls and strings, not names: `_exit` by its `__func__` string
+`"_exit"` at 0x0890F900; others look like open, lseek, read, write, close and sbrk
+over `sceIo*`, `sceKernelStdin/Stdout/Stderr` and `sceKernelAllocPartitionMemory`).
+Only their trivial stubs come out of GCC 4.1.0. Nine of them were written from the
+assembly (`tools/probes/lib_sdk.c`): best 52-99 % with 4.1.0 whatever the flags, 0/9
+with GCC 3.3.3 (`psp-gcc-1.3.1` at `-O1`, `-O2`, `-Os`, sibling calls off). What
+neither does:
+
+- `movn` for `if (c) x |= k;` (func_08804000); 4.1.0 gives a branch.
+- temporaries in `$t0`-`$t9` and `$a3` chosen before `$v0`/`$v1`, as in the
+  command-list block (func_08804000, func_08804290).
+- a `switch` on 0, 1, 2 tested as `== 1`, `< 2` (then `== 0`), `== 2`, and one
+  shared epilogue with the result in `$v1` (func_08804098, func_08804380,
+  func_08804424, func_088044C8); 4.1.0 tests `== 1`, `== 2`, `== 0`.
+- the final call kept as `jal` while other objects of the region use tail jumps.
+- `return 0` scheduled before a store in the delay slot (func_0880454C,
+  func_08804660).
+
+So this object (or these objects) came from a third compiler or build, not found
+yet (hypothesis: the SDK's own build of its C library). The functions stay in
+assembly.
+
 Other hints that these regions are libraries (not proven): C string functions at
 0x0880ED04-0x0880EE10; `.data` starts with libc strings (`"_exit"`,
 `"libc:%s: should be called from main thread\n"` at 0x0890F900 and 0x0890F908); the
@@ -256,6 +281,7 @@ bounds are hypotheses until neighbours are split.
 | Unit | Range | Content | Status |
 |---|---|---|---|
 | `gcc/unit_0880B420` | 0x0880B420-0x0880B42C | 1 function (global getter), GCC 4.1.0 `-O2` | 100 % |
+| `gcc/unit_0880455C` ... `gcc/unit_08804670` | 0x0880455C-0x08804678 | 12 one-instruction stubs, one unit each (`return 1;`, eleven `return -1;`: 0880455C, 08804580-088045C0, 08804658, 08804670), GCC 4.1.0 `-O2` | 100 % |
 | `gcc/unit_0880C53C` | 0x0880C53C-0x0880C578 | 1 function (interrupts suspended, nesting counter), GCC 4.1.0 `-O2` | 100 % |
 | `gcc/unit_0880C578` | 0x0880C578-0x0880C5A0 | 1 function (counter down, interrupts resumed at 0: tail jump), GCC 4.1.0 `-O2` | 100 % |
 | `gcc/unit_0880D97C` | 0x0880D97C-0x0880D9A8 | 1 function (push on a hash bucket), GCC 4.1.0 `-O2` | 100 % |
