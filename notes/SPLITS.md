@@ -268,6 +268,17 @@ So this object (or these objects) came from a third compiler or build, not found
 yet (hypothesis: the SDK's own build of its C library). The functions stay in
 assembly.
 
+Also tried on `tools/probes/lib_sdk.c`: GCC 4.0.2 (ps2dev patch, `-O1`, `-O2`, `-Os`,
+sibling calls off), SNC 1.2.7503.0 (`-O1` to `-O3`), mwccpsp 3.0.1 builds 121 and 219
+(`-O0` to `-O4,s`): 0/9 each. Even the two four-instruction stubs keep the same
+difference with every compiler: the original sets the return value before the
+store that fills the delay slot of `jr $ra`.
+
+The rest of the region (0x088046E0-0x08811C84, 77 functions of at most 0x100
+bytes), drafted by m2c and compiled with GCC 4.1.0 `-O2`: 10 identical, all from
+0x08807C28 on, most of them in 0x0880B42C-0x0880E880, the part where the first
+probe matched too.
+
 Other hints that these regions are libraries (not proven): C string functions at
 0x0880ED04-0x0880EE10; `.data` starts with libc strings (`"_exit"`,
 `"libc:%s: should be called from main thread\n"` at 0x0890F900 and 0x0890F908); the
@@ -282,6 +293,7 @@ bounds are hypotheses until neighbours are split.
 |---|---|---|---|
 | `gcc/unit_0880B420` | 0x0880B420-0x0880B42C | 1 function (global getter), GCC 4.1.0 `-O2` | 100 % |
 | `gcc/unit_0880455C` ... `gcc/unit_08804670` | 0x0880455C-0x08804678 | 12 one-instruction stubs, one unit each (`return 1;`, eleven `return -1;`: 0880455C, 08804580-088045C0, 08804658, 08804670), GCC 4.1.0 `-O2` | 100 % |
+| `gcc/unit_08807C28`, `gcc/unit_08808BA4`, `gcc/unit_0880B42C`, `gcc/unit_0880B474`, `gcc/unit_0880B6B4`, `gcc/unit_0880B6E0`, `gcc/unit_0880E750`, `gcc/unit_0880E7B8`, `gcc/unit_0880E7D8`, `gcc/unit_0880E878` | 0x08807C28-0x0880E880 | 10 small functions, one unit each, from m2c drafts (calls through func_0880B368, whose result is passed on; func_0880B42C returns the address of D_089104C4 and ignores its argument), GCC 4.1.0 `-O2` | 100 % |
 | `gcc/unit_0880C53C` | 0x0880C53C-0x0880C578 | 1 function (interrupts suspended, nesting counter), GCC 4.1.0 `-O2` | 100 % |
 | `gcc/unit_0880C578` | 0x0880C578-0x0880C5A0 | 1 function (counter down, interrupts resumed at 0: tail jump), GCC 4.1.0 `-O2` | 100 % |
 | `gcc/unit_0880D97C` | 0x0880D97C-0x0880D9A8 | 1 function (push on a hash bucket), GCC 4.1.0 `-O2` | 100 % |
