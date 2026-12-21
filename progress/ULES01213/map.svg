@@ -9,13 +9,13 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 </style>
 <rect class="bg" x="0" y="0" width="1000" height="1316" rx="6"/>
 <text class="t b h" x="12" y="26">Monster Hunter Freedom Unite (ULES01213)</text>
-<text class="m" x="988" y="26" text-anchor="end">commit 827d5c5</text>
+<text class="m" x="988" y="26" text-anchor="end">commit 54c4da3</text>
 <text class="t b" x="12" y="60">Code</text>
 <rect class="todo" x="150" y="48" width="440" height="14" rx="3"/>
-<rect class="fuzzy" x="150" y="48" width="425.7" height="14" rx="2"/>
-<rect class="perfect" x="150" y="48" width="421.1" height="14" rx="2"/>
-<rect class="linked" x="150" y="48" width="421.0" height="14" rx="2"/>
-<text class="t" x="988" y="60" text-anchor="end"><tspan class="b">95.71 %</tspan> (5,550,792 / 5,799,884 bytes)</text>
+<rect class="fuzzy" x="150" y="48" width="425.8" height="14" rx="2"/>
+<rect class="perfect" x="150" y="48" width="421.2" height="14" rx="2"/>
+<rect class="linked" x="150" y="48" width="421.1" height="14" rx="2"/>
+<text class="t" x="988" y="60" text-anchor="end"><tspan class="b">95.72 %</tspan> (5,551,776 / 5,799,884 bytes)</text>
 <text class="t b" x="12" y="86">Data</text>
 <rect class="todo" x="150" y="74" width="440" height="14" rx="3"/>
 <rect class="fuzzy" x="150" y="74" width="435.0" height="14" rx="2"/>
@@ -31,7 +31,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <rect class="todo" x="387" y="102" width="12" height="12" rx="2"/>
 <text class="m" x="405" y="112">not matched</text>
 <text class="m" x="988" y="112" text-anchor="end">one cell = 2,048 bytes; percentages and counts: perfect / total</text>
-<text class="t b" x="14.0" y="144">BOOT.BIN: 87.92 % (970,648 / 1,104,032 bytes)</text>
+<text class="t b" x="14.0" y="144">BOOT.BIN: 88.01 % (971,632 / 1,104,032 bytes)</text>
 <g><title>Game (Metrowerks): 947,448 / 991,232 bytes perfect (95.58 %), fuzzy 99.27 %, linked 95.44 %</title>
 <rect class="linked" x="13.0" y="153.0" width="480.0" height="16.1"/>
 <rect class="linked" x="13.0" y="169.1" width="480.0" height="16.1"/>
@@ -56,9 +56,9 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <rect class="edge" x="12.0" y="152.0" width="482.0" height="260.0"/>
 <text class="t b s l" x="17.0" y="168.0">Game (Metrowerks)</text>
 </g>
-<g><title>Libraries: 8,240 / 85,428 bytes perfect (9.65 %), fuzzy 9.65 %, linked 9.65 %</title>
-<rect class="linked" x="13.0" y="413.0" width="45.3" height="8.7"/>
-<rect class="todo" x="58.3" y="413.0" width="113.3" height="8.7"/>
+<g><title>Libraries: 9,224 / 85,428 bytes perfect (10.80 %), fuzzy 10.80 %, linked 10.80 %</title>
+<rect class="linked" x="13.0" y="413.0" width="56.7" height="8.7"/>
+<rect class="todo" x="69.7" y="413.0" width="102.0" height="8.7"/>
 <rect class="todo" x="13.0" y="421.7" width="158.7" height="8.7"/>
 <rect class="todo" x="13.0" y="430.3" width="158.7" height="8.7"/>
 <path class="grid" d="M24.3 413.0v8.7M35.7 413.0v8.7M47.0 413.0v8.7M58.3 413.0v8.7M69.7 413.0v8.7M81.0 413.0v8.7M92.3 413.0v8.7M103.7 413.0v8.7M115.0 413.0v8.7M126.3 413.0v8.7M137.7 413.0v8.7M149.0 413.0v8.7M160.3 413.0v8.7M24.3 421.7v8.7M35.7 421.7v8.7M47.0 421.7v8.7M58.3 421.7v8.7M69.7 421.7v8.7M81.0 421.7v8.7M92.3 421.7v8.7M103.7 421.7v8.7M115.0 421.7v8.7M126.3 421.7v8.7M137.7 421.7v8.7M149.0 421.7v8.7M160.3 421.7v8.7M13.0 421.7h158.7M24.3 430.3v8.7M35.7 430.3v8.7M47.0 430.3v8.7M58.3 430.3v8.7M69.7 430.3v8.7M81.0 430.3v8.7M92.3 430.3v8.7M103.7 430.3v8.7M115.0 430.3v8.7M126.3 430.3v8.7M137.7 430.3v8.7M149.0 430.3v8.7M160.3 430.3v8.7M13.0 430.3h158.7"/>
