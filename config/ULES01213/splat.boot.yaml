@@ -20,6 +20,7 @@ options:
   build_path: build/ULES01213
   asset_path: build/ULES01213/bin
   cache_path: build/ULES01213/.splat_cache
+  reloc_addrs_path: config/ULES01213/reloc_addrs.boot.txt
   symbol_addrs_path:
     - config/ULES01213/symbol_addrs.boot.txt
     - config/ULES01213/symbol_addrs.txt
