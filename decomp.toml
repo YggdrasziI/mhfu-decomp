@@ -1887,6 +1887,8 @@ whole_badge = "Whole game"
 # Progress map of the README: BOOT.BIN by region and the overlays by group, together
 map = true
 map_label = "BOOT.BIN"
+# and a Data panel: BOOT.BIN, then each overlay (the stages as one tile)
+map_data = true
 
 # The region and overlay headings carry their totals; the libraries are one group
 section_totals = true

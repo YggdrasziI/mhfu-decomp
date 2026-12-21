@@ -43,7 +43,9 @@ Progress
 The badge and the map count the perfectly matched code of the whole game: `BOOT.BIN`
 and the 298 overlays, the ones not built yet counting as unmatched. On the map, each
 block is sized by its bytes of code: `BOOT.BIN` by region, the overlays by group, the
-smallest parts folded into one tile. The card in
+smallest parts folded into one tile. The Data panel below them sizes each module
+by its initialised data, the stage overlays as one tile; data counts as matched when
+objdiff finds every symbol of the original, not only the same bytes. The card in
 [`notes/PROGRESS.md`](notes/PROGRESS.md) gives the same counts as bars, with data and
 functions. After `ninja report`, `python tools/common/progress_badges.py --record`
 redraws `progress/ULES01213/` and adds the current commit to
