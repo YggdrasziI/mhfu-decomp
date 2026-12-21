@@ -58,11 +58,10 @@ jobs:
             --build=x86_64-linux-gnu --host=$host --target=psp --prefix=/opt/psp \
             --enable-languages=c --with-newlib --without-headers --disable-shared \
             --disable-libssp --disable-nls --disable-threads >/dev/null
-          make -j4 all-build-libiberty all-libiberty all-libcpp all-libdecnumber MAKEINFO=true \
-            >/dev/null 2>libs.err || true
+          make -j4 configure-gcc all-build-libiberty all-libiberty all-libcpp MAKEINFO=true \
+            >/dev/null 2>libs.err || { tail -n 60 libs.err; exit 1; }
           make -j4 -C gcc cc1.exe xgcc.exe MAKEINFO=true >/dev/null 2>gcc.err \
-            || make -j4 -C gcc cc1 xgcc MAKEINFO=true >/dev/null 2>>gcc.err \
-            || { tail -n 80 gcc.err; tail -n 20 libs.err; exit 1; }
+            || { tail -n 80 gcc.err; exit 1; }
           cp gcc/cc1.exe /out/cc1.exe
           cp gcc/xgcc.exe /out/psp-gcc.exe
           for f in /out/*.exe; do $host-objdump -p "$f" | grep "DLL Name" | sort -u | sed "s|^|$(basename $f): |"; done
