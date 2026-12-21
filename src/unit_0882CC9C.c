@@ -6,8 +6,9 @@
  * screen positions and depths of quad and a 5:5:5:1 vertex colour from
  * (r, g, b); twelve vertex words and eight display-list commands copied to
  * the display list of D_08A62C40.
- * NonMatching (97.46 %): the scheduler places the w[2] store, the w[6]/w[9]
- * stores and the pt[1].x/pt[2].x loads differently; statement order searched.
+ * NonMatching (98.61 %): the w[6]/w[9] stores and the pt[1].z/pt[1].x/pt[2].x
+ * loads come in another order and registers; statement order searched. The
+ * w[2] store is right once spr->w is read into a local just before it.
  * submit is the helper of func_0882B624 with the address words at w[15]/w[16].
  */
 
@@ -92,6 +93,7 @@ void func_0882CC9C(char *arg0, Point *pt, u8 r, u8 g, u8 b, s32 idx) {
     Packet pkt;
     Sprite *spr;
     u32 col;
+    s16 sw;
 
     spr = &D_089391A8[idx];
     func_088314A0(arg0, spr->u, spr->v);
@@ -106,10 +108,11 @@ void func_0882CC9C(char *arg0, Point *pt, u8 r, u8 g, u8 b, s32 idx) {
     pkt.w[19] = 0x08000000;
     pkt.w[0] = (spr->y << 16) | spr->x;
     pkt.w[1] = (pt[0].x << 16) | col;
+    sw = spr->w;
     pkt.w[2] = pt[0].z;
     pkt.w[3] = ((spr->y + spr->h) << 16) | spr->x;
-    pkt.w[6] = (spr->y << 16) | (spr->x + spr->w);
-    pkt.w[9] = ((spr->y + spr->h) << 16) | (spr->x + spr->w);
+    pkt.w[6] = (spr->y << 16) | (spr->x + sw);
+    pkt.w[9] = ((spr->y + spr->h) << 16) | (spr->x + sw);
     pkt.w[4] = (pt[1].x << 16) | col;
     pkt.w[7] = (pt[2].x << 16) | col;
     pkt.w[5] = pt[1].z;
