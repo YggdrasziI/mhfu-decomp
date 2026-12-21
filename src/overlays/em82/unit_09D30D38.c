@@ -10,46 +10,20 @@ typedef unsigned short u16;
 typedef float f32;
 typedef signed short s16;
 typedef signed int s32;
-
-/* {id, count, list} entries, 0xFFFF-terminated: func_09AD1BB8_game_task, func_09AD1D08_game_task,
- * func_09ABE5C8_game_task (entries of a group) */
-typedef struct {
-    s16 unk0;
-    s16 unk2;
-    void *unk4;
-} UnkRec8;
-
-/* Vec3 elements of the lists of the table at +0x158 (func_09AB9070_game_task) */
-typedef struct {
-    f32 unk0;
-    f32 unk4;
-    f32 unk8;
-} UnkRecC;
+#include "unk_records.h"
 
 /* list of the table at +0x158, then that table (func_09AB9070_game_task, func_09ABD530_game_task) */
 typedef struct {
-    UnkRec8 unk0[6];
+    UnkRec8_A unk0[6];
     void *unk30[6];
 } UnkRec48;
 
-/* group {key, entries}, key -1 ends the array: func_09ABE5C8_game_task */
-typedef struct {
-    s32 unk0;
-    void *unk4;
-} UnkRec8_2;
-
-/* {id, value} pairs, id -1 ends the list: func_09AD0A38_game_task, func_09AD0B88_game_task */
-typedef struct {
-    s16 unk0;
-    s16 unk2;
-} UnkRec4;
-
 /* group, table of groups (+0x15C, func_09ABE5C8_game_task), pair lists (+0x1BC, +0x1C0) */
 typedef struct {
-    UnkRec8_2 unk0;
+    UnkRec8_C unk0;
     void *unk8[32];
-    UnkRec4 unk88[2];
-    UnkRec4 unk90[14];
+    UnkRec4_A unk88[2];
+    UnkRec4_A unk90[14];
 } UnkRecC8;
 
 /* records read by func_09A84AF0_game_task and func_09A84CE0_game_task; id -1 ends the list */
@@ -83,66 +57,66 @@ typedef struct {
 
 extern u32 D_09D30D38_em82[34];
 extern u32 D_09D30DC0_em82[24];
-extern UnkRecC D_09D30E20_em82[16];
+extern UnkRecC_A D_09D30E20_em82[16];
 extern u32 D_09D30EE0_em82[46];
-extern UnkRecC D_09D30F98_em82[14];
-extern UnkRecC D_09D31040_em82[6];
-extern UnkRecC D_09D31088_em82[4];
+extern UnkRecC_A D_09D30F98_em82[14];
+extern UnkRecC_A D_09D31040_em82[6];
+extern UnkRecC_A D_09D31088_em82[4];
 extern u32 D_09D310B8_em82[10];
 extern u32 D_09D310E0_em82[10];
 extern u32 D_09D31108_em82[10];
-extern UnkRecC D_09D31130_em82[2];
-extern UnkRecC D_09D31148_em82[2];
+extern UnkRecC_A D_09D31130_em82[2];
+extern UnkRecC_A D_09D31148_em82[2];
 extern u32 D_09D31160_em82[22];
-extern UnkRecC D_09D311B8_em82[2];
+extern UnkRecC_A D_09D311B8_em82[2];
 extern u32 D_09D311D0_em82[10];
-extern UnkRecC D_09D311F8_em82[6];
-extern UnkRecC D_09D31240_em82[2];
+extern UnkRecC_A D_09D311F8_em82[6];
+extern UnkRecC_A D_09D31240_em82[2];
 extern u32 D_09D31258_em82[22];
-extern UnkRecC D_09D312B0_em82[2];
-extern UnkRecC D_09D312C8_em82[6];
+extern UnkRecC_A D_09D312B0_em82[2];
+extern UnkRecC_A D_09D312C8_em82[6];
 extern u32 D_09D31310_em82[40];
 extern u32 D_09D313B0_em82[40];
-extern UnkRecC D_09D31450_em82[14];
+extern UnkRecC_A D_09D31450_em82[14];
 extern u32 D_09D314F8_em82[22];
-extern UnkRecC D_09D31550_em82[16];
+extern UnkRecC_A D_09D31550_em82[16];
 extern u32 D_09D31610_em82[10];
 extern u32 D_09D31638_em82[16];
-extern UnkRecC D_09D31678_em82[4];
+extern UnkRecC_A D_09D31678_em82[4];
 extern u32 D_09D316A8_em82[10];
-extern UnkRecC D_09D316D0_em82[2];
+extern UnkRecC_A D_09D316D0_em82[2];
 extern u32 D_09D316E8_em82[10];
-extern UnkRec8 D_09D31710_em82[32];
-extern UnkRecC D_09D31810_em82[2];
-extern UnkRecC D_09D31828_em82[2];
-extern UnkRecC D_09D31840_em82[2];
-extern UnkRecC D_09D31858_em82[2];
-extern UnkRecC D_09D31870_em82[2];
-extern UnkRecC D_09D31888_em82[2];
-extern UnkRecC D_09D318A0_em82[2];
-extern UnkRecC D_09D318B8_em82[2];
-extern UnkRecC D_09D318D0_em82[2];
-extern UnkRecC D_09D318E8_em82[2];
-extern UnkRecC D_09D31900_em82[2];
-extern UnkRecC D_09D31918_em82[2];
-extern UnkRecC D_09D31930_em82[2];
-extern UnkRecC D_09D31948_em82[2];
-extern UnkRecC D_09D31960_em82[2];
-extern UnkRecC D_09D31978_em82[2];
-extern UnkRecC D_09D31990_em82[2];
-extern UnkRecC D_09D319A8_em82[2];
-extern UnkRecC D_09D319C0_em82[2];
-extern UnkRecC D_09D319D8_em82[2];
-extern UnkRecC D_09D319F0_em82[2];
-extern UnkRecC D_09D31A08_em82[2];
-extern UnkRecC D_09D31A20_em82[2];
+extern UnkRec8_A D_09D31710_em82[32];
+extern UnkRecC_A D_09D31810_em82[2];
+extern UnkRecC_A D_09D31828_em82[2];
+extern UnkRecC_A D_09D31840_em82[2];
+extern UnkRecC_A D_09D31858_em82[2];
+extern UnkRecC_A D_09D31870_em82[2];
+extern UnkRecC_A D_09D31888_em82[2];
+extern UnkRecC_A D_09D318A0_em82[2];
+extern UnkRecC_A D_09D318B8_em82[2];
+extern UnkRecC_A D_09D318D0_em82[2];
+extern UnkRecC_A D_09D318E8_em82[2];
+extern UnkRecC_A D_09D31900_em82[2];
+extern UnkRecC_A D_09D31918_em82[2];
+extern UnkRecC_A D_09D31930_em82[2];
+extern UnkRecC_A D_09D31948_em82[2];
+extern UnkRecC_A D_09D31960_em82[2];
+extern UnkRecC_A D_09D31978_em82[2];
+extern UnkRecC_A D_09D31990_em82[2];
+extern UnkRecC_A D_09D319A8_em82[2];
+extern UnkRecC_A D_09D319C0_em82[2];
+extern UnkRecC_A D_09D319D8_em82[2];
+extern UnkRecC_A D_09D319F0_em82[2];
+extern UnkRecC_A D_09D31A08_em82[2];
+extern UnkRecC_A D_09D31A20_em82[2];
 extern u32 D_09D31A38_em82[10];
-extern UnkRecC D_09D31A60_em82[4];
-extern UnkRecC D_09D31A90_em82[4];
+extern UnkRecC_A D_09D31A60_em82[4];
+extern UnkRecC_A D_09D31A90_em82[4];
 extern u32 D_09D31AC0_em82[10];
-extern UnkRecC D_09D31AE8_em82[2];
+extern UnkRecC_A D_09D31AE8_em82[2];
 extern u32 D_09D31B00_em82[10];
-extern UnkRec8 D_09D31B28_em82[30];
+extern UnkRec8_A D_09D31B28_em82[30];
 extern u32 D_09D31C18_em82[4];
 extern u32 D_09D31C28_em82[4];
 extern u32 D_09D31C38_em82[4];
@@ -160,7 +134,7 @@ extern u32 D_09D31CE8_em82[4];
 extern u32 D_09D31CF8_em82[4];
 extern u32 D_09D31D08_em82[4];
 extern u32 D_09D31D18_em82[4];
-extern UnkRec8 D_09D31D28_em82[18];
+extern UnkRec8_A D_09D31D28_em82[18];
 extern u32 D_09D31DB8_em82[4];
 extern u32 D_09D31DC8_em82[4];
 extern u32 D_09D31DD8_em82[4];
@@ -173,7 +147,7 @@ extern u32 D_09D31E70_em82[4];
 extern u32 D_09D31E80_em82[4];
 extern u32 D_09D31E90_em82[4];
 extern u32 D_09D31EA0_em82[4];
-extern UnkRec8 D_09D31EB0_em82[7];
+extern UnkRec8_A D_09D31EB0_em82[7];
 extern u32 D_09D31EE8_em82[4];
 extern u32 D_09D31EF8_em82[4];
 extern u32 D_09D31F08_em82[4];
@@ -181,7 +155,7 @@ extern u32 D_09D31F18_em82[4];
 extern u32 D_09D31F28_em82[4];
 extern u32 D_09D31F38_em82[4];
 extern u32 D_09D31F48_em82[4];
-extern UnkRec8 D_09D31F58_em82[8];
+extern UnkRec8_A D_09D31F58_em82[8];
 extern u32 D_09D31F98_em82[4];
 extern u32 D_09D31FA8_em82[4];
 extern u32 D_09D31FB8_em82[4];
@@ -192,12 +166,12 @@ extern u32 D_09D31FF8_em82[4];
 extern u32 D_09D32008_em82[4];
 extern u32 D_09D32018_em82[4];
 extern u32 D_09D32028_em82[4];
-extern UnkRec8 D_09D32038_em82[11];
+extern UnkRec8_A D_09D32038_em82[11];
 extern u32 D_09D32090_em82[4];
 extern u32 D_09D320A0_em82[4];
 extern u32 D_09D320B0_em82[4];
 extern u32 D_09D320C0_em82[4];
-extern UnkRec8 D_09D320D0_em82[5];
+extern UnkRec8_A D_09D320D0_em82[5];
 extern u32 D_09D320F8_em82[4];
 extern u32 D_09D32108_em82[4];
 extern u32 D_09D32118_em82[4];
@@ -205,11 +179,11 @@ extern u32 D_09D32128_em82[4];
 extern u32 D_09D32138_em82[4];
 extern u32 D_09D32148_em82[4];
 extern u32 D_09D32158_em82[4];
-extern UnkRec8 D_09D32168_em82[8];
-extern UnkRec8_2 D_09D321A8_em82[1];
-extern UnkRec8_2 D_09D321B0_em82[1];
-extern UnkRec8_2 D_09D321B8_em82[1];
-extern UnkRec8_2 D_09D321C0_em82[1];
+extern UnkRec8_A D_09D32168_em82[8];
+extern UnkRec8_C D_09D321A8_em82[1];
+extern UnkRec8_C D_09D321B0_em82[1];
+extern UnkRec8_C D_09D321B8_em82[1];
+extern UnkRec8_C D_09D321C0_em82[1];
 extern UnkRecC8 D_09D321C8_em82;
 extern u32 D_09D32290_em82[14];
 extern u32 D_09D322C8_em82[38];
@@ -671,7 +645,7 @@ u32 D_09D30DC0_em82[24] = {
     0x4629D333, 0x45F72400, 0x00000000, 0x46230E66,
 };
 
-UnkRecC D_09D30E20_em82[16] = {
+UnkRecC_A D_09D30E20_em82[16] = {
     { 11600.0f, 0.0f, 14000.0f },
     { 12100.0f, 0.0f, 13650.0f },
     { 9800.0f, 0.0f, 13500.0f },
@@ -705,7 +679,7 @@ u32 D_09D30EE0_em82[46] = {
     0x4629AACD, 0x00000000,
 };
 
-UnkRecC D_09D30F98_em82[14] = {
+UnkRecC_A D_09D30F98_em82[14] = {
     { 14400.0f, 0.0f, 14700.0f },
     { 12800.0f, 0.0f, 15500.0f },
     { 13000.0f, 0.0f, 17570.0f },
@@ -722,7 +696,7 @@ UnkRecC D_09D30F98_em82[14] = {
     { 12530.7f, 0.0f, 17481.1f },
 };
 
-UnkRecC D_09D31040_em82[6] = {
+UnkRecC_A D_09D31040_em82[6] = {
     { 10000.0f, 0.0f, 10300.0f },
     { 10500.0f, 0.0f, 9700.0f },
     { 9540.1f, 0.0f, 10259.0f },
@@ -731,7 +705,7 @@ UnkRecC D_09D31040_em82[6] = {
     { 11558.4f, 0.0f, 9088.4f },
 };
 
-UnkRecC D_09D31088_em82[4] = {
+UnkRecC_A D_09D31088_em82[4] = {
     { 7561.0f, 10.0f, 10680.9f },
     { 12037.3f, 10.0f, 9932.9f },
     { 12915.7f, 10.0f, 8133.8f },
@@ -756,12 +730,12 @@ u32 D_09D31108_em82[10] = {
     0x462AB800, 0x00000000,
 };
 
-UnkRecC D_09D31130_em82[2] = {
+UnkRecC_A D_09D31130_em82[2] = {
     { 8479.0f, -50.0f, 10780.0f },
     { 9481.0f, -50.0f, 8469.0f },
 };
 
-UnkRecC D_09D31148_em82[2] = {
+UnkRecC_A D_09D31148_em82[2] = {
     { 10548.0f, -59.0f, 9334.0f },
     { 7835.0f, -62.0f, 9940.0f },
 };
@@ -775,7 +749,7 @@ u32 D_09D31160_em82[22] = {
     0x46690000, 0x00000000,
 };
 
-UnkRecC D_09D311B8_em82[2] = {
+UnkRecC_A D_09D311B8_em82[2] = {
     { 12321.0f, 4.0f, 10252.0f },
     { 12434.0f, 37.0f, 9325.0f },
 };
@@ -786,7 +760,7 @@ u32 D_09D311D0_em82[10] = {
     0x461BDC00, 0x00000000,
 };
 
-UnkRecC D_09D311F8_em82[6] = {
+UnkRecC_A D_09D311F8_em82[6] = {
     { 11254.0f, 11.0f, 11140.0f },
     { 10793.0f, -20.0f, 8300.0f },
     { 8233.0f, -2.0f, 11845.0f },
@@ -795,7 +769,7 @@ UnkRecC D_09D311F8_em82[6] = {
     { 12543.0f, 24.0f, 9462.0f },
 };
 
-UnkRecC D_09D31240_em82[2] = {
+UnkRecC_A D_09D31240_em82[2] = {
     { 9895.0f, -7.0f, 8122.0f },
     { 6187.0f, -7.0f, 9290.0f },
 };
@@ -809,12 +783,12 @@ u32 D_09D31258_em82[22] = {
     0x46201800, 0x00000000,
 };
 
-UnkRecC D_09D312B0_em82[2] = {
+UnkRecC_A D_09D312B0_em82[2] = {
     { 8183.0f, 0.0f, 10660.0f },
     { 10512.0f, 3.0f, 11224.0f },
 };
 
-UnkRecC D_09D312C8_em82[6] = {
+UnkRecC_A D_09D312C8_em82[6] = {
     { 8183.0f, -7.0f, 10302.0f },
     { 10512.0f, -7.0f, 8624.0f },
     { 8570.0f, -7.0f, 10947.0f },
@@ -849,7 +823,7 @@ u32 D_09D313B0_em82[40] = {
     0x45E3F400, 0x00000000, 0x45C8F400, 0x00000000,
 };
 
-UnkRecC D_09D31450_em82[14] = {
+UnkRecC_A D_09D31450_em82[14] = {
     { 10494.4f, 0.0f, 11429.6f },
     { 10240.1f, 0.0f, 10150.8f },
     { 9417.9f, 0.0f, 9285.2f },
@@ -875,7 +849,7 @@ u32 D_09D314F8_em82[22] = {
     0x460E4D33, 0x00000000,
 };
 
-UnkRecC D_09D31550_em82[16] = {
+UnkRecC_A D_09D31550_em82[16] = {
     { 4020.7f, 0.0f, 16120.2f },
     { 7597.7f, 0.0f, 15936.2f },
     { 8033.8f, 0.0f, 14115.8f },
@@ -907,7 +881,7 @@ u32 D_09D31638_em82[16] = {
     0x45F6D800, 0x00000000, 0x46626800, 0x00000000,
 };
 
-UnkRecC D_09D31678_em82[4] = {
+UnkRecC_A D_09D31678_em82[4] = {
     { 9013.0f, 24.0f, 6096.0f },
     { 11238.0f, 18.0f, 7249.0f },
     { 8698.0f, 16.0f, 9274.0f },
@@ -920,7 +894,7 @@ u32 D_09D316A8_em82[10] = {
     0x46188C00, 0x00000000,
 };
 
-UnkRecC D_09D316D0_em82[2] = {
+UnkRecC_A D_09D316D0_em82[2] = {
     { 8502.0f, 0.0f, 11156.0f },
     { 11434.0f, 0.0f, 11563.0f },
 };
@@ -931,7 +905,7 @@ u32 D_09D316E8_em82[10] = {
     0x46044000, 0x00000000,
 };
 
-UnkRec8 D_09D31710_em82[32] = {
+UnkRec8_A D_09D31710_em82[32] = {
     { 0x21, 0xB, &D_09D30D38_em82 },
     { 0x22, 0x9, &D_09D30DC0_em82 },
     { 0x24, 0x10, &D_09D30E20_em82 },
@@ -966,117 +940,117 @@ UnkRec8 D_09D31710_em82[32] = {
     { -1, 0x0, 0 },
 };
 
-UnkRecC D_09D31810_em82[2] = {
+UnkRecC_A D_09D31810_em82[2] = {
     { 10240.0f, 0.0f, 11600.0f },
     { 10240.0f, 0.0f, 11600.0f },
 };
 
-UnkRecC D_09D31828_em82[2] = {
+UnkRecC_A D_09D31828_em82[2] = {
     { 11600.0f, 0.0f, 14000.0f },
     { 11600.0f, 0.0f, 14000.0f },
 };
 
-UnkRecC D_09D31840_em82[2] = {
+UnkRecC_A D_09D31840_em82[2] = {
     { 10900.0f, 0.0f, 8520.0f },
     { 10900.0f, 0.0f, 8520.0f },
 };
 
-UnkRecC D_09D31858_em82[2] = {
+UnkRecC_A D_09D31858_em82[2] = {
     { 13700.0f, 0.0f, 17750.0f },
     { 13700.0f, 0.0f, 17750.0f },
 };
 
-UnkRecC D_09D31870_em82[2] = {
+UnkRecC_A D_09D31870_em82[2] = {
     { 7561.0f, 10.0f, 10680.9f },
     { 15949.7f, 1010.0f, 7225.8f },
 };
 
-UnkRecC D_09D31888_em82[2] = {
+UnkRecC_A D_09D31888_em82[2] = {
     { 7371.0f, 9.0f, 11183.0f },
     { 7371.0f, 9.0f, 11183.0f },
 };
 
-UnkRecC D_09D318A0_em82[2] = {
+UnkRecC_A D_09D318A0_em82[2] = {
     { 10567.0f, 27.0f, 12480.0f },
     { 10567.0f, 27.0f, 12480.0f },
 };
 
-UnkRecC D_09D318B8_em82[2] = {
+UnkRecC_A D_09D318B8_em82[2] = {
     { 14275.0f, -7.0f, 8448.0f },
     { 14275.0f, -7.0f, 8448.0f },
 };
 
-UnkRecC D_09D318D0_em82[2] = {
+UnkRecC_A D_09D318D0_em82[2] = {
     { 8458.0f, -16.0f, 6733.0f },
     { 8458.0f, -16.0f, 6733.0f },
 };
 
-UnkRecC D_09D318E8_em82[2] = {
+UnkRecC_A D_09D318E8_em82[2] = {
     { 9078.0f, 0.0f, 11606.0f },
     { 9078.0f, 0.0f, 11606.0f },
 };
 
-UnkRecC D_09D31900_em82[2] = {
+UnkRecC_A D_09D31900_em82[2] = {
     { 9078.0f, -7.0f, 13161.0f },
     { 9078.0f, -7.0f, 13161.0f },
 };
 
-UnkRecC D_09D31918_em82[2] = {
+UnkRecC_A D_09D31918_em82[2] = {
     { 10961.0f, -50.0f, 5068.0f },
     { 10961.0f, -50.0f, 5068.0f },
 };
 
-UnkRecC D_09D31930_em82[2] = {
+UnkRecC_A D_09D31930_em82[2] = {
     { 10517.0f, 0.0f, 10946.0f },
     { 10517.0f, 0.0f, 10946.0f },
 };
 
-UnkRecC D_09D31948_em82[2] = {
+UnkRecC_A D_09D31948_em82[2] = {
     { 13418.0f, -25.0f, 8133.0f },
     { 13418.0f, -25.0f, 8133.0f },
 };
 
-UnkRecC D_09D31960_em82[2] = {
+UnkRecC_A D_09D31960_em82[2] = {
     { 9224.0f, -50.0f, 12988.0f },
     { 9224.0f, -50.0f, 12988.0f },
 };
 
-UnkRecC D_09D31978_em82[2] = {
+UnkRecC_A D_09D31978_em82[2] = {
     { 12746.0f, -59.0f, 10331.0f },
     { 12746.0f, -59.0f, 10331.0f },
 };
 
-UnkRecC D_09D31990_em82[2] = {
+UnkRecC_A D_09D31990_em82[2] = {
     { 12410.0f, 0.0f, 13621.0f },
     { 12410.0f, 0.0f, 13621.0f },
 };
 
-UnkRecC D_09D319A8_em82[2] = {
+UnkRecC_A D_09D319A8_em82[2] = {
     { 12434.0f, 37.0f, 9325.0f },
     { 12434.0f, 37.0f, 9325.0f },
 };
 
-UnkRecC D_09D319C0_em82[2] = {
+UnkRecC_A D_09D319C0_em82[2] = {
     { 12313.4f, 0.0f, 9310.0f },
     { 12313.4f, 0.0f, 9310.0f },
 };
 
-UnkRecC D_09D319D8_em82[2] = {
+UnkRecC_A D_09D319D8_em82[2] = {
     { 8792.7f, -50.0f, 5730.8f },
     { 9428.4f, 0.0f, 11295.0f },
 };
 
-UnkRecC D_09D319F0_em82[2] = {
+UnkRecC_A D_09D319F0_em82[2] = {
     { 10302.2f, 0.0f, 8079.4f },
     { 7070.2f, 0.0f, 9352.5f },
 };
 
-UnkRecC D_09D31A08_em82[2] = {
+UnkRecC_A D_09D31A08_em82[2] = {
     { 8469.5f, 0.0f, 9875.5f },
     { 8469.5f, 0.0f, 9875.5f },
 };
 
-UnkRecC D_09D31A20_em82[2] = {
+UnkRecC_A D_09D31A20_em82[2] = {
     { 4020.7f, 0.0f, 16120.2f },
     { 8570.5f, 0.0f, 13962.5f },
 };
@@ -1087,14 +1061,14 @@ u32 D_09D31A38_em82[10] = {
     0x45FCE800, 0x00000000,
 };
 
-UnkRecC D_09D31A60_em82[4] = {
+UnkRecC_A D_09D31A60_em82[4] = {
     { 10109.0f, 0.0f, 12855.0f },
     { 9835.0f, 0.0f, 10048.0f },
     { 8043.0f, 0.0f, 7873.0f },
     { 8457.0f, 0.0f, 13898.0f },
 };
 
-UnkRecC D_09D31A90_em82[4] = {
+UnkRecC_A D_09D31A90_em82[4] = {
     { 9013.0f, 24.0f, 6096.0f },
     { 11238.0f, 18.0f, 7249.0f },
     { 8698.0f, 16.0f, 9274.0f },
@@ -1107,7 +1081,7 @@ u32 D_09D31AC0_em82[10] = {
     0x46188C00, 0x00000000,
 };
 
-UnkRecC D_09D31AE8_em82[2] = {
+UnkRecC_A D_09D31AE8_em82[2] = {
     { 8502.0f, 0.0f, 11156.0f },
     { 11434.0f, 0.0f, 11563.0f },
 };
@@ -1118,7 +1092,7 @@ u32 D_09D31B00_em82[10] = {
     0x46044000, 0x00000000,
 };
 
-UnkRec8 D_09D31B28_em82[30] = {
+UnkRec8_A D_09D31B28_em82[30] = {
     { 0x22, 0x2, &D_09D31810_em82 },
     { 0x24, 0x2, &D_09D31828_em82 },
     { 0x25, 0x2, &D_09D31840_em82 },
@@ -1219,7 +1193,7 @@ u32 D_09D31D18_em82[4] = {
     0x457B4B33, 0x00000000, 0x467BE0CD, 0x00000000,
 };
 
-UnkRec8 D_09D31D28_em82[18] = {
+UnkRec8_A D_09D31D28_em82[18] = {
     { 0x21, 0x1, &D_09D31C18_em82 },
     { 0x22, 0x1, &D_09D31C28_em82 },
     { 0x24, 0x1, &D_09D31C38_em82 },
@@ -1296,7 +1270,7 @@ u32 D_09D31EA0_em82[4] = {
     0xFFFF0025, 0xFFFFFFFF, 0xFFFFFFFF, 0x0000FFFF,
 };
 
-UnkRec8 D_09D31EB0_em82[7] = {
+UnkRec8_A D_09D31EB0_em82[7] = {
     { 0x21, 0x0, &D_09D31E50_em82 },
     { 0x22, 0x0, &D_09D31E60_em82 },
     { 0x24, 0x0, &D_09D31E70_em82 },
@@ -1334,7 +1308,7 @@ u32 D_09D31F48_em82[4] = {
     0x009F009D, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF,
 };
 
-UnkRec8 D_09D31F58_em82[8] = {
+UnkRec8_A D_09D31F58_em82[8] = {
     { 0x98, 0x0, &D_09D31EE8_em82 },
     { 0x99, 0x0, &D_09D31EF8_em82 },
     { 0x9E, 0x0, &D_09D31F08_em82 },
@@ -1385,7 +1359,7 @@ u32 D_09D32028_em82[4] = {
     0xFFFF0071, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF,
 };
 
-UnkRec8 D_09D32038_em82[11] = {
+UnkRec8_A D_09D32038_em82[11] = {
     { 0x6F, 0x0, &D_09D31F98_em82 },
     { 0x70, 0x0, &D_09D31FA8_em82 },
     { 0x71, 0x0, &D_09D31FB8_em82 },
@@ -1415,7 +1389,7 @@ u32 D_09D320C0_em82[4] = {
     0x00CA00C9, 0xFFFFFFFF, 0xFFFFFFFF, 0x0000FFFF,
 };
 
-UnkRec8 D_09D320D0_em82[5] = {
+UnkRec8_A D_09D320D0_em82[5] = {
     { 0xC9, 0x0, &D_09D32090_em82 },
     { 0xCA, 0x0, &D_09D320A0_em82 },
     { 0xCB, 0x0, &D_09D320B0_em82 },
@@ -1451,7 +1425,7 @@ u32 D_09D32158_em82[4] = {
     0x00FC00FA, 0xFFFF00FD, 0xFFFFFFFF, 0xFFFFFFFF,
 };
 
-UnkRec8 D_09D32168_em82[8] = {
+UnkRec8_A D_09D32168_em82[8] = {
     { 0xF8, 0x0, &D_09D320F8_em82 },
     { 0xF9, 0x0, &D_09D32108_em82 },
     { 0xFA, 0x0, &D_09D32118_em82 },
@@ -1462,19 +1436,19 @@ UnkRec8 D_09D32168_em82[8] = {
     { -1, 0x0, 0 },
 };
 
-UnkRec8_2 D_09D321A8_em82[1] = {
+UnkRec8_C D_09D321A8_em82[1] = {
     { -1, &D_09D31EB0_em82 },
 };
 
-UnkRec8_2 D_09D321B0_em82[1] = {
+UnkRec8_C D_09D321B0_em82[1] = {
     { -1, &D_09D31F58_em82 },
 };
 
-UnkRec8_2 D_09D321B8_em82[1] = {
+UnkRec8_C D_09D321B8_em82[1] = {
     { -1, &D_09D32038_em82 },
 };
 
-UnkRec8_2 D_09D321C0_em82[1] = {
+UnkRec8_C D_09D321C0_em82[1] = {
     { -1, &D_09D320D0_em82 },
 };
 
