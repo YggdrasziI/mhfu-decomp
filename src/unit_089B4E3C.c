@@ -1,6 +1,6 @@
 /* unit_089B4E3C: module boot (ULES01213), data 0x089B4E3C-0x089B8444
  * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label; the 0x44-byte records at 0x089B5648-0x089B64A0 typed from func_088CC828 and its callees.
+ * one global per label; the 0x44-byte records at 0x089B5648-0x089B64A0 typed from func_088CC828 and its callees; D_089B7B38 from func_088CE75C.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
@@ -32,6 +32,21 @@ typedef struct {
     u32 unk3C;
     void *unk40;
 } UnkRec44;
+
+/* Entry of 0x18 bytes: func_088CE75C (Tbl18, stride 0x18; the byte list at 0
+ * is indexed). */
+typedef struct {
+    void *unk0;
+    u32 unk4[5];
+} UnkRec18;
+
+/* One entry, then the first 0x10 bytes of a second one (only its pointer is
+ * set) under the same label. */
+typedef struct {
+    UnkRec18 unk0;
+    void *unk18;
+    u32 unk1C[3];
+} UnkRec28;
 
 extern u32 D_089B5F7C[24];
 extern u32 D_089B659C[8];
@@ -1713,10 +1728,10 @@ u32 D_089B79F4[81] = {
     0x00000000,
 };
 
-u32 D_089B7B38[10] = {
-    (u32)&D_089B78B8, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, (u32)&D_089B79F4, 0x00000000,
-    0x00000000, 0x00000000,
+UnkRec28 D_089B7B38 = {
+    { D_089B78B8, { 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000 } },
+    D_089B79F4,
+    { 0x00000000, 0x00000000, 0x00000000 },
 };
 
 u8 D_089B7B60[696] = {

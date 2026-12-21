@@ -1,7 +1,7 @@
 /* unit_0893329C: module boot (ULES01213), data 0x0893329C-0x089384F4
  * Bounds (hypothesis): the initialised data of the module from this address,
  * one global per label; element types from the code's accesses, raw words elsewhere;
- * pairs, vectors and boxes typed from func_08812A08, func_088883C0, func_0882FC50.
+ * pairs, vectors, boxes and camera entries typed from func_08812A08, func_088883C0, func_0882FC50, func_08886E50.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
@@ -39,6 +39,26 @@ typedef struct {
     s8 unkA;
     u8 unkB;
 } UnkRecC;
+
+/* Camera table entry of 0x20 bytes: func_08886E50 (Ent, read at 0, 4, 8, 0x10,
+ * 0x18 through +0x6C/+0x70 of the camera, stride 0x20), func_08886B68 (Elem). */
+typedef struct {
+    f32 unk0;
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+    f32 unk10;
+    f32 unk14;
+    f32 unk18;
+    f32 unk1C;
+} UnkRec20;
+
+/* One entry, then one raw word (in D_08933AE0 the first word of the next entry:
+ * that table goes on across the labels that follow). */
+typedef struct {
+    UnkRec20 unk0;
+    u32 unk20;
+} UnkRec24;
 
 extern u32 D_0893329C[5];
 extern u32 D_089332C8[154];
@@ -884,9 +904,11 @@ UnkRec10 D_08933AD0 = {
     0.0f, 0.0f, -1000.0f, 0.0f,
 };
 
-u32 D_08933AE0[9] = {
-    0x3F5F66F3, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000,
+UnkRec24 D_08933AE0 = {
+    {
+        0.87266463f, 0.0f, 0.0f, 0.0f,
+        0.0f, 0.0f, 0.0f, 0.0f,
+    },
     0x00000000,
 };
 
@@ -979,9 +1001,11 @@ u32 D_08933BE0[7] = {
     0x432A0000, 0x00000000, 0x42A00000,
 };
 
-u32 D_08933BFC[9] = {
-    0x00000000, 0x437A0000, 0x42C80000, 0x00000000,
-    0x00000000, 0x00000000, 0x42A00000, 0x00000000,
+UnkRec24 D_08933BFC = {
+    {
+        0.0f, 250.0f, 100.0f, 0.0f,
+        0.0f, 0.0f, 80.0f, 0.0f,
+    },
     0x00000000,
 };
 

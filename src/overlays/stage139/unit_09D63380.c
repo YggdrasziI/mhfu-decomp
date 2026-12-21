@@ -55,10 +55,30 @@ typedef struct {
     u32 unk44;
 } UnkRec48;
 
+/* Spot read with a 0x18-byte stride from descriptor field 0x10, count at 0x3E:
+ * func_09AAF190_lobby_task (Spot: x, y, z, r), func_088CA558 (lhu at 2 and 0x16). */
+typedef struct {
+    u16 unk0;
+    u16 unk2;
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+    f32 unk10;
+    u16 unk14;
+    u16 unk16;
+} UnkRec18;
+
+/* Spots of descriptor field 0x10 (UnkRec18) followed by 0x8 bytes
+ * under the same label that no code proves: kept raw. */
+typedef struct {
+    UnkRec18 unk0[6];
+    u32 unk90[2];
+} UnkRec98;
+
 extern u32 D_09D63380_stage139[2];
 extern u32 D_09D63388_stage139[12];
 extern u32 D_09D633B8_stage139[24];
-extern u32 D_09D63418_stage139[38];
+extern UnkRec98 D_09D63418_stage139;
 extern UnkRec20 D_09D634B0_stage139[4];
 extern u32 D_09D63578_stage139[30];
 extern u32 D_09D635F0_stage139[4];
@@ -88,17 +108,16 @@ u32 D_09D633B8_stage139[24] = {
     0x3DCCCCCD, 0x3DCCCCCD, 0x3DCCCCCD, 0x00000000,
 };
 
-u32 D_09D63418_stage139[38] = {
-    0x00020000, 0x46156800, 0xC465C000, 0x4602E000,
-    0x43FA0000, 0x00020000, 0x00020000, 0x46296000,
-    0x00000000, 0x4640D000, 0x43FA0000, 0x00020000,
-    0x00030000, 0x4601E800, 0xC42F0000, 0x46185000,
-    0x43960000, 0x00040000, 0x00010000, 0x46207800,
-    0xC3480000, 0x46327000, 0x43960000, 0x00020000,
-    0x00010000, 0x460E9800, 0xC42F0000, 0x460EA800,
-    0x43480000, 0x00040000, 0x00010000, 0x463FEC00,
-    0xC2DC0000, 0x46382C00, 0x43FA0000, 0x00080000,
-    0x00000000, 0x00000000,
+UnkRec98 D_09D63418_stage139 = {
+    {
+        { 0x0000, 0x0002, 9562.0f, -919.0f, 8376.0f, 500.0f, 0x0000, 0x0002 },
+        { 0x0000, 0x0002, 10840.0f, 0.0f, 12340.0f, 500.0f, 0x0000, 0x0002 },
+        { 0x0000, 0x0003, 8314.0f, -700.0f, 9748.0f, 300.0f, 0x0000, 0x0004 },
+        { 0x0000, 0x0001, 10270.0f, -200.0f, 11420.0f, 300.0f, 0x0000, 0x0002 },
+        { 0x0000, 0x0001, 9126.0f, -700.0f, 9130.0f, 200.0f, 0x0000, 0x0004 },
+        { 0x0000, 0x0001, 12283.0f, -110.0f, 11787.0f, 500.0f, 0x0000, 0x0008 },
+    },
+    { 0x00000000, 0x00000000 },
 };
 
 UnkRec20 D_09D634B0_stage139[4] = {

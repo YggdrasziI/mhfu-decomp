@@ -1,7 +1,7 @@
 /* unit_09BCF18C: module game_task (ULES01213), data 0x09BCF18C-0x09BFB640
  * Bounds (hypothesis): the initialised data of the module from this address,
  * one global per label; element types from the code's accesses, raw words elsewhere;
- * records typed from the game_task readers of the entries of 0x09BB8B08 held here (list tables, lists, points, behaviour and area tables, id pairs) and the matched pointer tables.
+ * records typed from the game_task readers of the entries of 0x09BB8B08 held here (list tables, lists, points, behaviour and area tables, id pairs), the matched pointer tables and the node lists of func_09AD7188; trailing words after the records stay raw.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
@@ -13,12 +13,143 @@ typedef float f32;
 typedef double f64;
 #include "unk_records.h"
 
+typedef struct {
+    f32 unk0; /* node index, read as a float and converted */
+    UnkRecC_A unk4[4]; /* quad corners */
+} UnkRec34; /* func_09AD7188_game_task */
+
+typedef struct {
+    UnkRec34 unk0[4];
+    f32 unkD0; /* -1.0f ends the list */
+    u32 unkD4; /* trailing, read by no code */
+} UnkRecD8;
+
+typedef struct {
+    UnkRec34 unk0;
+    f32 unk34; /* -1.0f ends the list */
+} UnkRec38;
+
+typedef struct {
+    UnkRec34 unk0[37];
+    f32 unk784; /* -1.0f ends the list */
+} UnkRec788;
+
+typedef struct {
+    UnkRecC_A unk0[7];
+    u32 unk54; /* trailing, read by no code */
+} UnkRec58;
+
+typedef struct {
+    UnkRecC_A unk0[5];
+    u32 unk3C; /* trailing, read by no code */
+} UnkRec40;
+
+typedef struct {
+    UnkRecC_A unk0[6];
+    u32 unk48[4]; /* trailing, read by no code */
+} UnkRec58_2;
+
+typedef struct {
+    UnkRecC_A unk0[3];
+    u32 unk24; /* trailing, read by no code */
+} UnkRec28;
+
+typedef struct {
+    UnkRecC_A unk0[13];
+    u32 unk9C; /* trailing, read by no code */
+} UnkRecA0;
+
+typedef struct {
+    UnkRecC_A unk0[2];
+    u32 unk18[6]; /* trailing, read by no code */
+} UnkRec30;
+
+typedef struct {
+    UnkRec14_A unk0[3];
+    u32 unk3C; /* trailing, read by no code */
+} UnkRec40_2;
+
+typedef struct {
+    UnkRec14_A unk0[1];
+    u32 unk14; /* trailing, read by no code */
+} UnkRec18;
+
+typedef struct {
+    UnkRec4_A unk0[1];
+    u32 unk4; /* trailing, read by no code */
+} UnkRec8;
+
+typedef struct {
+    UnkRecC_A unk0[1];
+    u32 unkC; /* trailing, read by no code */
+} UnkRec10;
+
+typedef struct {
+    UnkRecC_A unk0[1];
+    u32 unkC[3]; /* trailing, read by no code */
+} UnkRec18_2;
+
+typedef struct {
+    UnkRecC_A unk0[9];
+    u32 unk6C; /* trailing, read by no code */
+} UnkRec70;
+
+typedef struct {
+    UnkRec14_A unk0[5];
+    u32 unk64; /* trailing, read by no code */
+} UnkRec68;
+
+typedef struct {
+    UnkRec14_A unk0[7];
+    u32 unk8C; /* trailing, read by no code */
+} UnkRec90;
+
+typedef struct {
+    UnkRec14_A unk0[9];
+    u32 unkB4; /* trailing, read by no code */
+} UnkRecB8;
+
+typedef struct {
+    UnkRec14_A unk0[11];
+    u32 unkDC; /* trailing, read by no code */
+} UnkRecE0;
+
+typedef struct {
+    UnkRec4_A unk0[19];
+    u32 unk4C; /* trailing, read by no code */
+} UnkRec50;
+
+typedef struct {
+    UnkRecC_A unk0[4];
+    u32 unk30[4]; /* trailing, read by no code */
+} UnkRec40_3;
+
+typedef struct {
+    UnkRec14_A unk0[3];
+    u32 unk3C[5]; /* trailing, read by no code */
+} UnkRec50_2;
+
+typedef struct {
+    UnkRec4_A unk0[41];
+    u32 unkA4; /* trailing, read by no code */
+} UnkRecA8;
+
+typedef struct {
+    UnkRecC_A unk0[9];
+    u32 unk6C[3]; /* trailing, read by no code */
+} UnkRec78;
+
+typedef struct {
+    UnkRecC_A unk0[3];
+    u32 unk24[3]; /* trailing, read by no code */
+} UnkRec30_2;
+
 extern char D_09BC93F0_game_task[];
 extern char D_09BCA960_game_task[];
 extern u32 D_09BCF198_game_task[2];
-extern u32 D_09BCF1A0_game_task[54];
-extern u32 D_09BCF278_game_task[14];
-extern u32 D_09BCF2B0_game_task[482];
+extern UnkRecD8 D_09BCF1A0_game_task;
+extern UnkRec38 D_09BCF278_game_task;
+extern UnkRec788 D_09BCF2B0_game_task;
 extern u32 D_09BCFD70_game_task[202];
 extern u32 D_09BD0098_game_task[202];
 extern u32 D_09BD03C0_game_task[202];
@@ -38,17 +169,17 @@ extern u32 D_09BD2E08_game_task[202];
 extern u32 D_09BD3130_game_task[202];
 extern u32 D_09BD3458_game_task[202];
 extern UnkRecC_A D_09BD3948_game_task[6];
-extern u32 D_09BD3990_game_task[22];
-extern u32 D_09BD39E8_game_task[16];
-extern u32 D_09BD3A28_game_task[16];
+extern UnkRec58 D_09BD3990_game_task;
+extern UnkRec40 D_09BD39E8_game_task;
+extern UnkRec40 D_09BD3A28_game_task;
 extern UnkRecC_A D_09BD3A68_game_task[8];
 extern UnkRecC_A D_09BD3AC8_game_task[6];
-extern u32 D_09BD3B10_game_task[22];
-extern u32 D_09BD3B68_game_task[16];
+extern UnkRec58_2 D_09BD3B10_game_task;
+extern UnkRec40 D_09BD3B68_game_task;
 extern UnkRecC_A D_09BD3BA8_game_task[8];
 extern UnkRecC_A D_09BD3C08_game_task[6];
-extern u32 D_09BD3C50_game_task[22];
-extern u32 D_09BD3CA8_game_task[22];
+extern UnkRec58 D_09BD3C50_game_task;
+extern UnkRec58 D_09BD3CA8_game_task;
 extern UnkRecC_A D_09BD3D00_game_task[6];
 extern UnkRec8_A D_09BD3D48_game_task[14];
 extern u32 D_09BD3DB8_game_task[4];
@@ -96,19 +227,19 @@ extern void *D_09BD4468_game_task[2];
 extern void *D_09BD4470_game_task[2];
 extern void *D_09BD4478_game_task[2];
 extern void *D_09BD4480_game_task[6];
-extern u32 D_09BD4548_game_task[10];
+extern UnkRec28 D_09BD4548_game_task;
 extern UnkRecC_A D_09BD4570_game_task[4];
-extern u32 D_09BD45A0_game_task[22];
+extern UnkRec58 D_09BD45A0_game_task;
 extern UnkRecC_A D_09BD45F8_game_task[18];
 extern UnkRecC_A D_09BD46D0_game_task[6];
 extern UnkRecC_A D_09BD4718_game_task[8];
-extern u32 D_09BD4778_game_task[40];
-extern u32 D_09BD4818_game_task[22];
-extern u32 D_09BD4870_game_task[22];
+extern UnkRecA0 D_09BD4778_game_task;
+extern UnkRec58 D_09BD4818_game_task;
+extern UnkRec58 D_09BD4870_game_task;
 extern UnkRecC_A D_09BD48C8_game_task[8];
-extern u32 D_09BD4928_game_task[10];
+extern UnkRec28 D_09BD4928_game_task;
 extern UnkRecC_A D_09BD4950_game_task[4];
-extern u32 D_09BD4980_game_task[10];
+extern UnkRec28 D_09BD4980_game_task;
 extern UnkRecC_A D_09BD49A8_game_task[4];
 extern UnkRec8_A D_09BD49D8_game_task[15];
 extern UnkRec8_A D_09BD4A50_game_task[1];
@@ -182,7 +313,7 @@ extern UnkRecC_A D_09BD5358_game_task[4];
 extern UnkRecC_A D_09BD5388_game_task[4];
 extern UnkRecC_A D_09BD53B8_game_task[4];
 extern UnkRecC_A D_09BD53E8_game_task[4];
-extern u32 D_09BD5418_game_task[12];
+extern UnkRec30 D_09BD5418_game_task;
 extern UnkRec8_A D_09BD5448_game_task[7];
 extern u32 D_09BD5480_game_task[18];
 extern u32 D_09BD54C8_game_task[12];
@@ -203,25 +334,25 @@ extern UnkRec8_A D_09BD5720_game_task[2];
 extern UnkRec8_A D_09BD5730_game_task[2];
 extern UnkRec14_A D_09BD5740_game_task[2];
 extern UnkRec18_A D_09BD5768_game_task[1];
-extern u32 D_09BD5780_game_task[16];
+extern UnkRec40_2 D_09BD5780_game_task;
 extern UnkRec18_A D_09BD57C0_game_task[1];
 extern UnkRec14_A D_09BD57D8_game_task[2];
 extern UnkRec14_A D_09BD5800_game_task[2];
 extern UnkRec18_A D_09BD5828_game_task[2];
-extern u32 D_09BD5858_game_task[6];
-extern u32 D_09BD5870_game_task[6];
+extern UnkRec18 D_09BD5858_game_task;
+extern UnkRec18 D_09BD5870_game_task;
 extern UnkRec18_A D_09BD5888_game_task[2];
-extern u32 D_09BD58B8_game_task[6];
-extern u32 D_09BD58D0_game_task[6];
+extern UnkRec18 D_09BD58B8_game_task;
+extern UnkRec18 D_09BD58D0_game_task;
 extern UnkRec18_A D_09BD58E8_game_task[2];
-extern u32 D_09BD5918_game_task[16];
-extern u32 D_09BD5958_game_task[16];
+extern UnkRec40_2 D_09BD5918_game_task;
+extern UnkRec40_2 D_09BD5958_game_task;
 extern UnkRec18_A D_09BD5998_game_task[2];
-extern u32 D_09BD59C8_game_task[16];
-extern u32 D_09BD5A08_game_task[16];
+extern UnkRec40_2 D_09BD59C8_game_task;
+extern UnkRec40_2 D_09BD5A08_game_task;
 extern UnkRec18_A D_09BD5A48_game_task[2];
-extern u32 D_09BD5A78_game_task[16];
-extern u32 D_09BD5AB8_game_task[16];
+extern UnkRec40_2 D_09BD5A78_game_task;
+extern UnkRec40_2 D_09BD5AB8_game_task;
 extern UnkRec18_A D_09BD5AF8_game_task[2];
 extern UnkRec8_A D_09BD5B28_game_task[9];
 extern u32 D_09BD5C30_game_task[30];
@@ -324,18 +455,18 @@ extern void *D_09BD6E28_game_task[2];
 extern void *D_09BD6E30_game_task[8];
 extern void *D_09BD6E50_game_task[10];
 extern void *D_09BD6E78_game_task[4];
-extern u32 D_09BD6EE8_game_task[22];
-extern u32 D_09BD6F40_game_task[4];
-extern u32 D_09BD6F50_game_task[4];
+extern UnkRec58 D_09BD6EE8_game_task;
+extern UnkRec10 D_09BD6F40_game_task;
+extern UnkRec10 D_09BD6F50_game_task;
 extern UnkRecC_A D_09BD6F60_game_task[2];
-extern u32 D_09BD6F78_game_task[6];
+extern UnkRec18_2 D_09BD6F78_game_task;
 extern UnkRecC_A D_09BD6F90_game_task[2];
-extern u32 D_09BD6FA8_game_task[16];
+extern UnkRec40 D_09BD6FA8_game_task;
 extern UnkRecC_A D_09BD6FE8_game_task[4];
-extern u32 D_09BD7018_game_task[4];
+extern UnkRec10 D_09BD7018_game_task;
 extern UnkRecC_A D_09BD7028_game_task[2];
 extern UnkRecC_A D_09BD7040_game_task[6];
-extern u32 D_09BD7088_game_task[28];
+extern UnkRec70 D_09BD7088_game_task;
 extern UnkRec8_A D_09BD70F8_game_task[13];
 extern u32 D_09BD7160_game_task[4];
 extern u32 D_09BD7170_game_task[4];
@@ -413,8 +544,8 @@ extern void *D_09BD7B58_game_task[2];
 extern void *D_09BD7B60_game_task[2];
 extern void *D_09BD7B68_game_task[2];
 extern void *D_09BD7B70_game_task[12];
-extern u32 D_09BD8E30_game_task[16];
-extern u32 D_09BD8E70_game_task[16];
+extern UnkRec40 D_09BD8E30_game_task;
+extern UnkRec40 D_09BD8E70_game_task;
 extern UnkRec8_A D_09BD8EB0_game_task[3];
 extern UnkRec8_A D_09BD8EC8_game_task[1];
 extern UnkRec8_A D_09BD8ED0_game_task[1];
@@ -691,58 +822,58 @@ extern void *D_09BDC228_game_task[2];
 extern void *D_09BDC230_game_task[2];
 extern void *D_09BDC238_game_task[14];
 extern UnkRecC_A D_09BDC2B8_game_task[4];
-extern u32 D_09BDC2E8_game_task[16];
+extern UnkRec40 D_09BDC2E8_game_task;
 extern UnkRecC_A D_09BDC328_game_task[4];
-extern u32 D_09BDC358_game_task[16];
+extern UnkRec40 D_09BDC358_game_task;
 extern UnkRecC_A D_09BDC398_game_task[4];
 extern UnkRecC_A D_09BDC3C8_game_task[6];
-extern u32 D_09BDC410_game_task[16];
+extern UnkRec40 D_09BDC410_game_task;
 extern UnkRecC_A D_09BDC450_game_task[6];
-extern u32 D_09BDC498_game_task[16];
+extern UnkRec40 D_09BDC498_game_task;
 extern UnkRecC_A D_09BDC4D8_game_task[4];
 extern UnkRecC_A D_09BDC508_game_task[6];
-extern u32 D_09BDC550_game_task[10];
+extern UnkRec28 D_09BDC550_game_task;
 extern UnkRecC_A D_09BDC578_game_task[2];
 extern UnkRecC_A D_09BDC590_game_task[8];
 extern UnkRecC_A D_09BDC5F0_game_task[2];
 extern UnkRecC_A D_09BDC608_game_task[2];
 extern UnkRecC_A D_09BDC620_game_task[4];
-extern u32 D_09BDC650_game_task[16];
+extern UnkRec40 D_09BDC650_game_task;
 extern UnkRecC_A D_09BDC690_game_task[6];
-extern u32 D_09BDC6D8_game_task[16];
-extern u32 D_09BDC718_game_task[16];
+extern UnkRec40 D_09BDC6D8_game_task;
+extern UnkRec40 D_09BDC718_game_task;
 extern UnkRecC_A D_09BDC758_game_task[6];
 extern UnkRecC_A D_09BDC7A0_game_task[6];
 extern UnkRecC_A D_09BDC7E8_game_task[6];
-extern u32 D_09BDC830_game_task[10];
-extern u32 D_09BDC858_game_task[16];
-extern u32 D_09BDC898_game_task[16];
-extern u32 D_09BDC8D8_game_task[22];
-extern u32 D_09BDC930_game_task[22];
+extern UnkRec28 D_09BDC830_game_task;
+extern UnkRec40 D_09BDC858_game_task;
+extern UnkRec40 D_09BDC898_game_task;
+extern UnkRec58 D_09BDC8D8_game_task;
+extern UnkRec58 D_09BDC930_game_task;
 extern UnkRecC_A D_09BDC988_game_task[6];
-extern u32 D_09BDC9D0_game_task[22];
+extern UnkRec58 D_09BDC9D0_game_task;
 extern UnkRecC_A D_09BDCA28_game_task[8];
 extern UnkRecC_A D_09BDCA88_game_task[10];
 extern UnkRecC_A D_09BDCB00_game_task[12];
-extern u32 D_09BDCB90_game_task[16];
+extern UnkRec40 D_09BDCB90_game_task;
 extern UnkRecC_A D_09BDCBD0_game_task[6];
-extern u32 D_09BDCC18_game_task[28];
+extern UnkRec70 D_09BDCC18_game_task;
 extern UnkRecC_A D_09BDCC88_game_task[6];
-extern u32 D_09BDCCD0_game_task[28];
+extern UnkRec70 D_09BDCCD0_game_task;
 extern UnkRecC_A D_09BDCD40_game_task[8];
-extern u32 D_09BDCDA0_game_task[22];
-extern u32 D_09BDCDF8_game_task[22];
-extern u32 D_09BDCE50_game_task[28];
+extern UnkRec58 D_09BDCDA0_game_task;
+extern UnkRec58 D_09BDCDF8_game_task;
+extern UnkRec70 D_09BDCE50_game_task;
 extern UnkRecC_A D_09BDCEC0_game_task[10];
-extern u32 D_09BDCF38_game_task[40];
-extern u32 D_09BDCFD8_game_task[22];
+extern UnkRecA0 D_09BDCF38_game_task;
+extern UnkRec58 D_09BDCFD8_game_task;
 extern UnkRecC_A D_09BDD030_game_task[8];
 extern UnkRecC_A D_09BDD090_game_task[8];
 extern UnkRecC_A D_09BDD0F0_game_task[10];
 extern UnkRecC_A D_09BDD168_game_task[8];
-extern u32 D_09BDD1C8_game_task[22];
-extern u32 D_09BDD220_game_task[28];
-extern u32 D_09BDD290_game_task[28];
+extern UnkRec58 D_09BDD1C8_game_task;
+extern UnkRec70 D_09BDD220_game_task;
+extern UnkRec70 D_09BDD290_game_task;
 extern UnkRec8_A D_09BDD300_game_task[54];
 extern UnkRec8_A D_09BDD4B0_game_task[1];
 extern UnkRec8_A D_09BDD4B8_game_task[1];
@@ -750,20 +881,20 @@ extern UnkRec8_A D_09BDD4C0_game_task[1];
 extern UnkRec14_A D_09BDD4C8_game_task[10];
 extern UnkRec14_A D_09BDD590_game_task[6];
 extern UnkRec18_A D_09BDD608_game_task[2];
-extern u32 D_09BDD638_game_task[26];
+extern UnkRec68 D_09BDD638_game_task;
 extern UnkRec18_A D_09BDD6A0_game_task[1];
-extern u32 D_09BDD6B8_game_task[36];
+extern UnkRec90 D_09BDD6B8_game_task;
 extern UnkRec18_A D_09BDD748_game_task[1];
-extern u32 D_09BDD760_game_task[26];
+extern UnkRec68 D_09BDD760_game_task;
 extern UnkRec14_A D_09BDD7C8_game_task[4];
 extern UnkRec18_A D_09BDD818_game_task[2];
 extern UnkRec14_A D_09BDD848_game_task[4];
-extern u32 D_09BDD898_game_task[16];
+extern UnkRec40_2 D_09BDD898_game_task;
 extern UnkRec18_A D_09BDD8D8_game_task[2];
 extern UnkRec14_A D_09BDD908_game_task[4];
 extern UnkRec18_A D_09BDD958_game_task[1];
-extern u32 D_09BDD970_game_task[26];
-extern u32 D_09BDD9D8_game_task[26];
+extern UnkRec68 D_09BDD970_game_task;
+extern UnkRec68 D_09BDD9D8_game_task;
 extern UnkRec18_A D_09BDDA40_game_task[2];
 extern UnkRec14_A D_09BDDA70_game_task[4];
 extern UnkRec14_A D_09BDDAC0_game_task[4];
@@ -775,11 +906,11 @@ extern UnkRec14_A D_09BDDC10_game_task[4];
 extern UnkRec18_A D_09BDDC60_game_task[1];
 extern UnkRec14_A D_09BDDC78_game_task[2];
 extern UnkRec18_A D_09BDDCA0_game_task[1];
-extern u32 D_09BDDCB8_game_task[46];
+extern UnkRecB8 D_09BDDCB8_game_task;
 extern UnkRec18_A D_09BDDD70_game_task[1];
 extern UnkRec14_A D_09BDDD88_game_task[4];
 extern UnkRec18_A D_09BDDDD8_game_task[1];
-extern u32 D_09BDDDF0_game_task[16];
+extern UnkRec40_2 D_09BDDDF0_game_task;
 extern UnkRec18_A D_09BDDE30_game_task[1];
 extern UnkRec14_A D_09BDDE48_game_task[4];
 extern UnkRec18_A D_09BDDE98_game_task[1];
@@ -788,13 +919,13 @@ extern UnkRec14_A D_09BDDF00_game_task[4];
 extern UnkRec18_A D_09BDDF50_game_task[2];
 extern UnkRec14_A D_09BDDF80_game_task[4];
 extern UnkRec18_A D_09BDDFD0_game_task[1];
-extern u32 D_09BDDFE8_game_task[16];
-extern u32 D_09BDE028_game_task[16];
+extern UnkRec40_2 D_09BDDFE8_game_task;
+extern UnkRec40_2 D_09BDE028_game_task;
 extern UnkRec18_A D_09BDE068_game_task[2];
-extern u32 D_09BDE098_game_task[26];
+extern UnkRec68 D_09BDE098_game_task;
 extern UnkRec18_A D_09BDE100_game_task[1];
-extern u32 D_09BDE118_game_task[16];
-extern u32 D_09BDE158_game_task[16];
+extern UnkRec40_2 D_09BDE118_game_task;
+extern UnkRec40_2 D_09BDE158_game_task;
 extern UnkRec18_A D_09BDE198_game_task[2];
 extern UnkRec14_A D_09BDE1C8_game_task[4];
 extern UnkRec14_A D_09BDE218_game_task[4];
@@ -805,13 +936,13 @@ extern UnkRec18_A D_09BDE338_game_task[2];
 extern UnkRec14_A D_09BDE368_game_task[2];
 extern UnkRec14_A D_09BDE390_game_task[2];
 extern UnkRec18_A D_09BDE3B8_game_task[2];
-extern u32 D_09BDE3E8_game_task[16];
+extern UnkRec40_2 D_09BDE3E8_game_task;
 extern UnkRec14_A D_09BDE428_game_task[4];
 extern UnkRec18_A D_09BDE478_game_task[2];
-extern u32 D_09BDE4A8_game_task[16];
+extern UnkRec40_2 D_09BDE4A8_game_task;
 extern UnkRec14_A D_09BDE4E8_game_task[4];
 extern UnkRec18_A D_09BDE538_game_task[2];
-extern u32 D_09BDE568_game_task[26];
+extern UnkRec68 D_09BDE568_game_task;
 extern UnkRec14_A D_09BDE5D0_game_task[4];
 extern UnkRec18_A D_09BDE620_game_task[2];
 extern UnkRec14_A D_09BDE650_game_task[4];
@@ -821,59 +952,59 @@ extern UnkRec14_A D_09BDE720_game_task[4];
 extern UnkRec14_A D_09BDE770_game_task[4];
 extern UnkRec18_A D_09BDE7C0_game_task[2];
 extern UnkRec14_A D_09BDE7F0_game_task[6];
-extern u32 D_09BDE868_game_task[36];
+extern UnkRec90 D_09BDE868_game_task;
 extern UnkRec18_A D_09BDE8F8_game_task[2];
-extern u32 D_09BDE928_game_task[36];
-extern u32 D_09BDE9B8_game_task[36];
+extern UnkRec90 D_09BDE928_game_task;
+extern UnkRec90 D_09BDE9B8_game_task;
 extern UnkRec18_A D_09BDEA48_game_task[2];
-extern u32 D_09BDEA78_game_task[46];
-extern u32 D_09BDEB30_game_task[46];
+extern UnkRecB8 D_09BDEA78_game_task;
+extern UnkRecB8 D_09BDEB30_game_task;
 extern UnkRec18_A D_09BDEBE8_game_task[2];
 extern UnkRec14_A D_09BDEC18_game_task[4];
 extern UnkRec14_A D_09BDEC68_game_task[4];
-extern u32 D_09BDECB8_game_task[26];
+extern UnkRec68 D_09BDECB8_game_task;
 extern UnkRec18_A D_09BDED20_game_task[3];
-extern u32 D_09BDED68_game_task[26];
+extern UnkRec68 D_09BDED68_game_task;
 extern UnkRec18_A D_09BDEDD0_game_task[1];
-extern u32 D_09BDEDE8_game_task[26];
+extern UnkRec68 D_09BDEDE8_game_task;
 extern UnkRec14_A D_09BDEE50_game_task[4];
 extern UnkRec18_A D_09BDEEA0_game_task[2];
-extern u32 D_09BDEED0_game_task[36];
-extern u32 D_09BDEF60_game_task[26];
+extern UnkRec90 D_09BDEED0_game_task;
+extern UnkRec68 D_09BDEF60_game_task;
 extern UnkRec18_A D_09BDEFC8_game_task[2];
 extern UnkRec14_A D_09BDEFF8_game_task[4];
 extern UnkRec18_A D_09BDF048_game_task[1];
-extern u32 D_09BDF060_game_task[26];
-extern u32 D_09BDF0C8_game_task[36];
+extern UnkRec68 D_09BDF060_game_task;
+extern UnkRec90 D_09BDF0C8_game_task;
 extern UnkRec18_A D_09BDF158_game_task[2];
-extern u32 D_09BDF188_game_task[16];
+extern UnkRec40_2 D_09BDF188_game_task;
 extern UnkRec18_A D_09BDF1C8_game_task[1];
-extern u32 D_09BDF1E0_game_task[36];
+extern UnkRec90 D_09BDF1E0_game_task;
 extern UnkRec18_A D_09BDF270_game_task[1];
-extern u32 D_09BDF288_game_task[36];
+extern UnkRec90 D_09BDF288_game_task;
 extern UnkRec18_A D_09BDF318_game_task[1];
-extern u32 D_09BDF330_game_task[46];
+extern UnkRecB8 D_09BDF330_game_task;
 extern UnkRec14_A D_09BDF3E8_game_task[8];
 extern UnkRec18_A D_09BDF488_game_task[2];
 extern UnkRec14_A D_09BDF4B8_game_task[4];
-extern u32 D_09BDF508_game_task[26];
+extern UnkRec68 D_09BDF508_game_task;
 extern UnkRec18_A D_09BDF570_game_task[2];
 extern UnkRec14_A D_09BDF5A0_game_task[6];
-extern u32 D_09BDF618_game_task[36];
+extern UnkRec90 D_09BDF618_game_task;
 extern UnkRec18_A D_09BDF6A8_game_task[2];
 extern UnkRec14_A D_09BDF6D8_game_task[6];
 extern UnkRec18_A D_09BDF750_game_task[1];
 extern UnkRec14_A D_09BDF768_game_task[8];
 extern UnkRec14_A D_09BDF808_game_task[8];
 extern UnkRec18_A D_09BDF8A8_game_task[2];
-extern u32 D_09BDF8D8_game_task[26];
-extern u32 D_09BDF940_game_task[36];
+extern UnkRec68 D_09BDF8D8_game_task;
+extern UnkRec90 D_09BDF940_game_task;
 extern UnkRec18_A D_09BDF9D0_game_task[2];
 extern UnkRec14_A D_09BDFA00_game_task[10];
-extern u32 D_09BDFAC8_game_task[56];
+extern UnkRecE0 D_09BDFAC8_game_task;
 extern UnkRec18_A D_09BDFBA8_game_task[2];
-extern u32 D_09BDFBD8_game_task[36];
-extern u32 D_09BDFC68_game_task[36];
+extern UnkRec90 D_09BDFBD8_game_task;
+extern UnkRec90 D_09BDFC68_game_task;
 extern UnkRec18_A D_09BDFCF8_game_task[2];
 extern UnkRec14_A D_09BDFD28_game_task[4];
 extern u32 D_09BDFD78_game_task[30];
@@ -1571,15 +1702,15 @@ extern u32 D_09BE6428_game_task[4];
 extern u32 D_09BE6438_game_task[4];
 extern u32 D_09BE6448_game_task[4];
 extern u32 D_09BE6458_game_task[32];
-extern u32 D_09BE64D8_game_task[22];
-extern u32 D_09BE6530_game_task[4];
-extern u32 D_09BE6540_game_task[4];
+extern UnkRec58 D_09BE64D8_game_task;
+extern UnkRec10 D_09BE6530_game_task;
+extern UnkRec10 D_09BE6540_game_task;
 extern UnkRecC_A D_09BE6550_game_task[2];
-extern u32 D_09BE6568_game_task[6];
+extern UnkRec18_2 D_09BE6568_game_task;
 extern UnkRecC_A D_09BE6580_game_task[2];
 extern UnkRecC_A D_09BE6598_game_task[4];
-extern u32 D_09BE65C8_game_task[4];
-extern u32 D_09BE65D8_game_task[10];
+extern UnkRec10 D_09BE65C8_game_task;
+extern UnkRec28 D_09BE65D8_game_task;
 extern UnkRecC_A D_09BE6600_game_task[6];
 extern UnkRecC_A D_09BE6648_game_task[2];
 extern UnkRec8_A D_09BE6660_game_task[20];
@@ -1635,28 +1766,28 @@ extern void *D_09BE6BF0_game_task[2];
 extern void *D_09BE6BF8_game_task[2];
 extern void *D_09BE6C00_game_task[2];
 extern void *D_09BE6C08_game_task[2];
-extern u32 D_09BE6CD0_game_task[10];
+extern UnkRec28 D_09BE6CD0_game_task;
 extern UnkRecC_A D_09BE6CF8_game_task[4];
 extern UnkRecC_A D_09BE6D28_game_task[4];
-extern u32 D_09BE6D58_game_task[22];
+extern UnkRec58 D_09BE6D58_game_task;
 extern UnkRecC_A D_09BE6DB0_game_task[4];
 extern UnkRecC_A D_09BE6DE0_game_task[4];
-extern u32 D_09BE6E10_game_task[10];
-extern u32 D_09BE6E38_game_task[10];
+extern UnkRec28 D_09BE6E10_game_task;
+extern UnkRec28 D_09BE6E38_game_task;
 extern UnkRecC_A D_09BE6E60_game_task[4];
 extern UnkRecC_A D_09BE6E90_game_task[4];
 extern UnkRecC_A D_09BE6EC0_game_task[4];
-extern u32 D_09BE6EF0_game_task[16];
-extern u32 D_09BE6F30_game_task[16];
-extern u32 D_09BE6F70_game_task[10];
-extern u32 D_09BE6F98_game_task[10];
-extern u32 D_09BE6FC0_game_task[16];
+extern UnkRec40_3 D_09BE6EF0_game_task;
+extern UnkRec40_3 D_09BE6F30_game_task;
+extern UnkRec28 D_09BE6F70_game_task;
+extern UnkRec28 D_09BE6F98_game_task;
+extern UnkRec40 D_09BE6FC0_game_task;
 extern UnkRecC_A D_09BE7000_game_task[6];
-extern u32 D_09BE7048_game_task[16];
+extern UnkRec40 D_09BE7048_game_task;
 extern UnkRecC_A D_09BE7088_game_task[4];
-extern u32 D_09BE70B8_game_task[10];
+extern UnkRec28 D_09BE70B8_game_task;
 extern UnkRecC_A D_09BE70E0_game_task[6];
-extern u32 D_09BE7128_game_task[10];
+extern UnkRec28 D_09BE7128_game_task;
 extern UnkRecC_A D_09BE7150_game_task[4];
 extern UnkRecC_A D_09BE7180_game_task[4];
 extern UnkRecC_A D_09BE71B0_game_task[6];
@@ -1665,22 +1796,22 @@ extern UnkRecC_A D_09BE7240_game_task[4];
 extern UnkRecC_A D_09BE7270_game_task[4];
 extern UnkRecC_A D_09BE72A0_game_task[4];
 extern UnkRecC_A D_09BE72D0_game_task[4];
-extern u32 D_09BE7300_game_task[10];
+extern UnkRec28 D_09BE7300_game_task;
 extern UnkRecC_A D_09BE7328_game_task[6];
 extern UnkRecC_A D_09BE7370_game_task[4];
-extern u32 D_09BE73A0_game_task[10];
-extern u32 D_09BE73C8_game_task[10];
+extern UnkRec28 D_09BE73A0_game_task;
+extern UnkRec28 D_09BE73C8_game_task;
 extern UnkRecC_A D_09BE73F0_game_task[4];
 extern UnkRecC_A D_09BE7420_game_task[6];
 extern UnkRecC_A D_09BE7468_game_task[6];
-extern u32 D_09BE74B0_game_task[16];
+extern UnkRec40 D_09BE74B0_game_task;
 extern UnkRecC_A D_09BE74F0_game_task[6];
 extern UnkRecC_A D_09BE7538_game_task[4];
 extern UnkRecC_A D_09BE7568_game_task[4];
-extern u32 D_09BE7598_game_task[10];
-extern u32 D_09BE75C0_game_task[22];
-extern u32 D_09BE7618_game_task[16];
-extern u32 D_09BE7658_game_task[16];
+extern UnkRec28 D_09BE7598_game_task;
+extern UnkRec58 D_09BE75C0_game_task;
+extern UnkRec40 D_09BE7618_game_task;
+extern UnkRec40 D_09BE7658_game_task;
 extern UnkRecC_A D_09BE7698_game_task[4];
 extern UnkRec8_A D_09BE76C8_game_task[54];
 extern u32 D_09BE7878_game_task[4];
@@ -1689,44 +1820,44 @@ extern u32 D_09BE7898_game_task[4];
 extern UnkRec8_A D_09BE78A8_game_task[2];
 extern u32 D_09BE78B8_game_task[4];
 extern UnkRec8_A D_09BE78C8_game_task[2];
-extern u32 D_09BE78D8_game_task[16];
+extern UnkRec40_2 D_09BE78D8_game_task;
 extern UnkRec18_A D_09BE7918_game_task[1];
 extern UnkRec14_A D_09BE7930_game_task[4];
 extern UnkRec14_A D_09BE7980_game_task[4];
-extern u32 D_09BE79D0_game_task[16];
+extern UnkRec40_2 D_09BE79D0_game_task;
 extern UnkRec18_A D_09BE7A10_game_task[3];
-extern u32 D_09BE7A58_game_task[26];
+extern UnkRec68 D_09BE7A58_game_task;
 extern UnkRec18_A D_09BE7AC0_game_task[1];
-extern u32 D_09BE7AD8_game_task[26];
-extern u32 D_09BE7B40_game_task[26];
+extern UnkRec68 D_09BE7AD8_game_task;
+extern UnkRec68 D_09BE7B40_game_task;
 extern UnkRec18_A D_09BE7BA8_game_task[2];
 extern UnkRec14_A D_09BE7BD8_game_task[4];
 extern UnkRec14_A D_09BE7C28_game_task[4];
 extern UnkRec18_A D_09BE7C78_game_task[2];
-extern u32 D_09BE7CA8_game_task[20];
+extern UnkRec50_2 D_09BE7CA8_game_task;
 extern UnkRec18_A D_09BE7CF8_game_task[1];
 extern UnkRec14_A D_09BE7D10_game_task[2];
 extern UnkRec18_A D_09BE7D38_game_task[1];
-extern u32 D_09BE7D50_game_task[16];
-extern u32 D_09BE7D90_game_task[16];
-extern u32 D_09BE7DD0_game_task[16];
+extern UnkRec40_2 D_09BE7D50_game_task;
+extern UnkRec40_2 D_09BE7D90_game_task;
+extern UnkRec40_2 D_09BE7DD0_game_task;
 extern UnkRec18_A D_09BE7E10_game_task[3];
-extern u32 D_09BE7E58_game_task[26];
-extern u32 D_09BE7EC0_game_task[26];
+extern UnkRec68 D_09BE7E58_game_task;
+extern UnkRec68 D_09BE7EC0_game_task;
 extern UnkRec18_A D_09BE7F28_game_task[2];
 extern UnkRec14_A D_09BE7F58_game_task[4];
 extern UnkRec18_A D_09BE7FA8_game_task[1];
-extern u32 D_09BE7FC0_game_task[16];
-extern u32 D_09BE8000_game_task[16];
+extern UnkRec40_2 D_09BE7FC0_game_task;
+extern UnkRec40_2 D_09BE8000_game_task;
 extern UnkRec18_A D_09BE8040_game_task[2];
 extern UnkRec14_A D_09BE8070_game_task[4];
 extern UnkRec18_A D_09BE80C0_game_task[1];
-extern u32 D_09BE80D8_game_task[16];
+extern UnkRec40_2 D_09BE80D8_game_task;
 extern UnkRec18_A D_09BE8118_game_task[1];
-extern u32 D_09BE8130_game_task[16];
+extern UnkRec40_2 D_09BE8130_game_task;
 extern UnkRec18_A D_09BE8170_game_task[1];
-extern u32 D_09BE8188_game_task[16];
-extern u32 D_09BE81C8_game_task[16];
+extern UnkRec40_2 D_09BE8188_game_task;
+extern UnkRec40_2 D_09BE81C8_game_task;
 extern UnkRec18_A D_09BE8208_game_task[2];
 extern UnkRec14_A D_09BE8238_game_task[4];
 extern UnkRec14_A D_09BE8288_game_task[4];
@@ -1734,27 +1865,27 @@ extern UnkRec18_A D_09BE82D8_game_task[2];
 extern UnkRec14_A D_09BE8308_game_task[4];
 extern UnkRec14_A D_09BE8358_game_task[4];
 extern UnkRec18_A D_09BE83A8_game_task[2];
-extern u32 D_09BE83D8_game_task[16];
-extern u32 D_09BE8418_game_task[16];
+extern UnkRec40_2 D_09BE83D8_game_task;
+extern UnkRec40_2 D_09BE8418_game_task;
 extern UnkRec18_A D_09BE8458_game_task[2];
-extern u32 D_09BE8488_game_task[16];
-extern u32 D_09BE84C8_game_task[16];
-extern u32 D_09BE8508_game_task[16];
+extern UnkRec40_2 D_09BE8488_game_task;
+extern UnkRec40_2 D_09BE84C8_game_task;
+extern UnkRec40_2 D_09BE8508_game_task;
 extern UnkRec18_A D_09BE8548_game_task[3];
-extern u32 D_09BE8590_game_task[16];
-extern u32 D_09BE85D0_game_task[16];
-extern u32 D_09BE8610_game_task[16];
-extern u32 D_09BE8650_game_task[16];
+extern UnkRec40_2 D_09BE8590_game_task;
+extern UnkRec40_2 D_09BE85D0_game_task;
+extern UnkRec40_2 D_09BE8610_game_task;
+extern UnkRec40_2 D_09BE8650_game_task;
 extern UnkRec18_A D_09BE8690_game_task[4];
 extern UnkRec14_A D_09BE86F0_game_task[4];
 extern UnkRec18_A D_09BE8740_game_task[1];
-extern u32 D_09BE8758_game_task[16];
+extern UnkRec40_2 D_09BE8758_game_task;
 extern UnkRec14_A D_09BE8798_game_task[4];
 extern UnkRec18_A D_09BE87E8_game_task[2];
 extern UnkRec14_A D_09BE8818_game_task[4];
 extern UnkRec18_A D_09BE8868_game_task[1];
 extern UnkRec14_A D_09BE8880_game_task[6];
-extern u32 D_09BE88F8_game_task[26];
+extern UnkRec68 D_09BE88F8_game_task;
 extern UnkRec18_A D_09BE8960_game_task[2];
 extern UnkRec14_A D_09BE8990_game_task[4];
 extern UnkRec14_A D_09BE89E0_game_task[4];
@@ -1769,25 +1900,25 @@ extern UnkRec18_A D_09BE8C38_game_task[2];
 extern UnkRec14_A D_09BE8C68_game_task[4];
 extern UnkRec14_A D_09BE8CB8_game_task[4];
 extern UnkRec18_A D_09BE8D08_game_task[2];
-extern u32 D_09BE8D38_game_task[16];
-extern u32 D_09BE8D78_game_task[16];
+extern UnkRec40_2 D_09BE8D38_game_task;
+extern UnkRec40_2 D_09BE8D78_game_task;
 extern UnkRec18_A D_09BE8DB8_game_task[2];
-extern u32 D_09BE8DE8_game_task[26];
-extern u32 D_09BE8E50_game_task[26];
+extern UnkRec68 D_09BE8DE8_game_task;
+extern UnkRec68 D_09BE8E50_game_task;
 extern UnkRec18_A D_09BE8EB8_game_task[2];
 extern UnkRec14_A D_09BE8EE8_game_task[4];
 extern UnkRec14_A D_09BE8F38_game_task[4];
 extern UnkRec14_A D_09BE8F88_game_task[4];
 extern UnkRec18_A D_09BE8FD8_game_task[3];
-extern u32 D_09BE9020_game_task[16];
-extern u32 D_09BE9060_game_task[16];
+extern UnkRec40_2 D_09BE9020_game_task;
+extern UnkRec40_2 D_09BE9060_game_task;
 extern UnkRec18_A D_09BE90A0_game_task[2];
-extern u32 D_09BE90D0_game_task[16];
-extern u32 D_09BE9110_game_task[16];
+extern UnkRec40_2 D_09BE90D0_game_task;
+extern UnkRec40_2 D_09BE9110_game_task;
 extern UnkRec18_A D_09BE9150_game_task[2];
-extern u32 D_09BE9180_game_task[16];
-extern u32 D_09BE91C0_game_task[16];
-extern u32 D_09BE9200_game_task[16];
+extern UnkRec40_2 D_09BE9180_game_task;
+extern UnkRec40_2 D_09BE91C0_game_task;
+extern UnkRec40_2 D_09BE9200_game_task;
 extern UnkRec18_A D_09BE9240_game_task[3];
 extern UnkRec14_A D_09BE9288_game_task[6];
 extern UnkRec14_A D_09BE9300_game_task[6];
@@ -1797,31 +1928,31 @@ extern UnkRec14_A D_09BE9438_game_task[6];
 extern UnkRec14_A D_09BE94B0_game_task[6];
 extern UnkRec14_A D_09BE9528_game_task[6];
 extern UnkRec18_A D_09BE95A0_game_task[3];
-extern u32 D_09BE95E8_game_task[26];
-extern u32 D_09BE9650_game_task[26];
+extern UnkRec68 D_09BE95E8_game_task;
+extern UnkRec68 D_09BE9650_game_task;
 extern UnkRec18_A D_09BE96B8_game_task[2];
-extern u32 D_09BE96E8_game_task[26];
-extern u32 D_09BE9750_game_task[26];
-extern u32 D_09BE97B8_game_task[26];
-extern u32 D_09BE9820_game_task[26];
+extern UnkRec68 D_09BE96E8_game_task;
+extern UnkRec68 D_09BE9750_game_task;
+extern UnkRec68 D_09BE97B8_game_task;
+extern UnkRec68 D_09BE9820_game_task;
 extern UnkRec18_A D_09BE9888_game_task[4];
-extern u32 D_09BE98E8_game_task[16];
-extern u32 D_09BE9928_game_task[16];
-extern u32 D_09BE9968_game_task[16];
+extern UnkRec40_2 D_09BE98E8_game_task;
+extern UnkRec40_2 D_09BE9928_game_task;
+extern UnkRec40_2 D_09BE9968_game_task;
 extern UnkRec18_A D_09BE99A8_game_task[3];
 extern UnkRec14_A D_09BE99F0_game_task[4];
 extern UnkRec14_A D_09BE9A40_game_task[4];
 extern UnkRec18_A D_09BE9A90_game_task[2];
-extern u32 D_09BE9AC0_game_task[16];
+extern UnkRec40_2 D_09BE9AC0_game_task;
 extern UnkRec18_A D_09BE9B00_game_task[1];
 extern UnkRec14_A D_09BE9B18_game_task[6];
 extern UnkRec14_A D_09BE9B90_game_task[6];
 extern UnkRec18_A D_09BE9C08_game_task[2];
-extern u32 D_09BE9C38_game_task[26];
-extern u32 D_09BE9CA0_game_task[26];
+extern UnkRec68 D_09BE9C38_game_task;
+extern UnkRec68 D_09BE9CA0_game_task;
 extern UnkRec18_A D_09BE9D08_game_task[2];
-extern u32 D_09BE9D38_game_task[26];
-extern u32 D_09BE9DA0_game_task[26];
+extern UnkRec68 D_09BE9D38_game_task;
+extern UnkRec68 D_09BE9DA0_game_task;
 extern UnkRec18_A D_09BE9E08_game_task[2];
 extern UnkRec14_A D_09BE9E38_game_task[4];
 extern UnkRec14_A D_09BE9E88_game_task[4];
@@ -2596,68 +2727,68 @@ extern void *D_09BF27E0_game_task[2];
 extern void *D_09BF27E8_game_task[4];
 extern UnkRecC_A D_09BF2878_game_task[4];
 extern UnkRecC_A D_09BF28A8_game_task[4];
-extern u32 D_09BF28D8_game_task[16];
+extern UnkRec40_3 D_09BF28D8_game_task;
 extern UnkRecC_A D_09BF2918_game_task[6];
-extern u32 D_09BF2960_game_task[22];
-extern u32 D_09BF29B8_game_task[16];
-extern u32 D_09BF29F8_game_task[16];
+extern UnkRec58 D_09BF2960_game_task;
+extern UnkRec40 D_09BF29B8_game_task;
+extern UnkRec40 D_09BF29F8_game_task;
 extern UnkRecC_A D_09BF2A38_game_task[6];
-extern u32 D_09BF2A80_game_task[16];
-extern u32 D_09BF2AC0_game_task[16];
-extern u32 D_09BF2B00_game_task[30];
+extern UnkRec40 D_09BF2A80_game_task;
+extern UnkRec40 D_09BF2AC0_game_task;
+extern UnkRec78 D_09BF2B00_game_task;
 extern UnkRecC_A D_09BF2B78_game_task[4];
-extern u32 D_09BF2BA8_game_task[16];
-extern u32 D_09BF2BE8_game_task[10];
-extern u32 D_09BF2C10_game_task[10];
+extern UnkRec40 D_09BF2BA8_game_task;
+extern UnkRec28 D_09BF2BE8_game_task;
+extern UnkRec28 D_09BF2C10_game_task;
 extern UnkRecC_A D_09BF2C38_game_task[4];
-extern u32 D_09BF2C68_game_task[16];
+extern UnkRec40 D_09BF2C68_game_task;
 extern UnkRecC_A D_09BF2CA8_game_task[4];
 extern UnkRecC_A D_09BF2CD8_game_task[6];
-extern u32 D_09BF2D20_game_task[22];
-extern u32 D_09BF2D78_game_task[10];
+extern UnkRec58 D_09BF2D20_game_task;
+extern UnkRec28 D_09BF2D78_game_task;
 extern UnkRecC_A D_09BF2DA0_game_task[4];
-extern u32 D_09BF2DD0_game_task[22];
-extern u32 D_09BF2E28_game_task[10];
-extern u32 D_09BF2E50_game_task[10];
-extern u32 D_09BF2E78_game_task[10];
-extern u32 D_09BF2EA0_game_task[16];
-extern u32 D_09BF2EE0_game_task[10];
+extern UnkRec58 D_09BF2DD0_game_task;
+extern UnkRec28 D_09BF2E28_game_task;
+extern UnkRec28 D_09BF2E50_game_task;
+extern UnkRec28 D_09BF2E78_game_task;
+extern UnkRec40 D_09BF2EA0_game_task;
+extern UnkRec28 D_09BF2EE0_game_task;
 extern UnkRecC_A D_09BF2F08_game_task[4];
 extern UnkRecC_A D_09BF2F38_game_task[6];
-extern u32 D_09BF2F80_game_task[16];
-extern u32 D_09BF2FC0_game_task[10];
+extern UnkRec40 D_09BF2F80_game_task;
+extern UnkRec28 D_09BF2FC0_game_task;
 extern UnkRecC_A D_09BF2FE8_game_task[6];
 extern UnkRecC_A D_09BF3030_game_task[4];
 extern UnkRecC_A D_09BF3060_game_task[4];
 extern UnkRecC_A D_09BF3090_game_task[4];
-extern u32 D_09BF30C0_game_task[10];
+extern UnkRec28 D_09BF30C0_game_task;
 extern UnkRecC_A D_09BF30E8_game_task[4];
-extern u32 D_09BF3118_game_task[22];
+extern UnkRec58 D_09BF3118_game_task;
 extern UnkRecC_A D_09BF3170_game_task[4];
-extern u32 D_09BF31A0_game_task[28];
+extern UnkRec70 D_09BF31A0_game_task;
 extern UnkRecC_A D_09BF3210_game_task[6];
 extern UnkRecC_A D_09BF3258_game_task[4];
-extern u32 D_09BF3288_game_task[16];
-extern u32 D_09BF32C8_game_task[16];
-extern u32 D_09BF3308_game_task[16];
-extern u32 D_09BF3348_game_task[16];
+extern UnkRec40 D_09BF3288_game_task;
+extern UnkRec40 D_09BF32C8_game_task;
+extern UnkRec40 D_09BF3308_game_task;
+extern UnkRec40 D_09BF3348_game_task;
 extern UnkRec8_A D_09BF3388_game_task[48];
 extern UnkRec8_A D_09BF3508_game_task[1];
 extern UnkRec8_A D_09BF3510_game_task[1];
 extern UnkRec8_A D_09BF3518_game_task[1];
-extern u32 D_09BF3520_game_task[16];
+extern UnkRec40_2 D_09BF3520_game_task;
 extern UnkRec18_A D_09BF3560_game_task[1];
 extern UnkRec14_A D_09BF3578_game_task[2];
-extern u32 D_09BF35A0_game_task[16];
+extern UnkRec40_2 D_09BF35A0_game_task;
 extern UnkRec18_A D_09BF35E0_game_task[3];
-extern u32 D_09BF3628_game_task[16];
-extern u32 D_09BF3668_game_task[16];
+extern UnkRec40_2 D_09BF3628_game_task;
+extern UnkRec40_2 D_09BF3668_game_task;
 extern UnkRec18_A D_09BF36A8_game_task[2];
-extern u32 D_09BF36D8_game_task[16];
-extern u32 D_09BF3718_game_task[16];
+extern UnkRec40_2 D_09BF36D8_game_task;
+extern UnkRec40_2 D_09BF3718_game_task;
 extern UnkRec18_A D_09BF3758_game_task[3];
-extern u32 D_09BF37A0_game_task[16];
-extern u32 D_09BF37E0_game_task[16];
+extern UnkRec40_2 D_09BF37A0_game_task;
+extern UnkRec40_2 D_09BF37E0_game_task;
 extern UnkRec18_A D_09BF3820_game_task[3];
 extern UnkRec14_A D_09BF3868_game_task[4];
 extern UnkRec18_A D_09BF38B8_game_task[2];
@@ -2676,19 +2807,19 @@ extern UnkRec14_A D_09BF3A90_game_task[2];
 extern UnkRec18_A D_09BF3AB8_game_task[2];
 extern UnkRec14_A D_09BF3AE8_game_task[4];
 extern UnkRec18_A D_09BF3B38_game_task[2];
-extern u32 D_09BF3B68_game_task[6];
+extern UnkRec18 D_09BF3B68_game_task;
 extern UnkRec14_A D_09BF3B80_game_task[2];
 extern UnkRec14_A D_09BF3BA8_game_task[2];
 extern UnkRec18_A D_09BF3BD0_game_task[3];
-extern u32 D_09BF3C18_game_task[16];
+extern UnkRec40_2 D_09BF3C18_game_task;
 extern UnkRec18_A D_09BF3C58_game_task[1];
-extern u32 D_09BF3C70_game_task[16];
+extern UnkRec40_2 D_09BF3C70_game_task;
 extern UnkRec18_A D_09BF3CB0_game_task[1];
-extern u32 D_09BF3CC8_game_task[16];
-extern u32 D_09BF3D08_game_task[16];
+extern UnkRec40_2 D_09BF3CC8_game_task;
+extern UnkRec40_2 D_09BF3D08_game_task;
 extern UnkRec18_A D_09BF3D48_game_task[2];
-extern u32 D_09BF3D78_game_task[16];
-extern u32 D_09BF3DB8_game_task[16];
+extern UnkRec40_2 D_09BF3D78_game_task;
+extern UnkRec40_2 D_09BF3DB8_game_task;
 extern UnkRec18_A D_09BF3DF8_game_task[2];
 extern UnkRec8_A D_09BF3E28_game_task[18];
 extern u32 D_09BF3ED8_game_task[4];
@@ -3314,57 +3445,57 @@ extern void *D_09BFA9E0_game_task[2];
 extern void *D_09BFA9E8_game_task[14];
 extern void *D_09BFAA20_game_task[8];
 extern UnkRecC_A D_09BFAA90_game_task[2];
-extern u32 D_09BFAAA8_game_task[10];
-extern u32 D_09BFAAD0_game_task[10];
+extern UnkRec28 D_09BFAAA8_game_task;
+extern UnkRec28 D_09BFAAD0_game_task;
 extern UnkRecC_A D_09BFAAF8_game_task[2];
 extern UnkRecC_A D_09BFAB10_game_task[2];
-extern u32 D_09BFAB28_game_task[12];
-extern u32 D_09BFAB58_game_task[16];
-extern u32 D_09BFAB98_game_task[16];
+extern UnkRec30_2 D_09BFAB28_game_task;
+extern UnkRec40 D_09BFAB58_game_task;
+extern UnkRec40 D_09BFAB98_game_task;
 extern UnkRecC_A D_09BFABD8_game_task[4];
-extern u32 D_09BFAC08_game_task[10];
-extern u32 D_09BFAC30_game_task[4];
+extern UnkRec28 D_09BFAC08_game_task;
+extern UnkRec10 D_09BFAC30_game_task;
 extern UnkRecC_A D_09BFAC40_game_task[2];
-extern u32 D_09BFAC58_game_task[10];
+extern UnkRec28 D_09BFAC58_game_task;
 extern UnkRec8_A D_09BFAC80_game_task[14];
 extern UnkRec8_A D_09BFACF0_game_task[1];
 extern UnkRec8_A D_09BFACF8_game_task[1];
 extern UnkRec8_A D_09BFAD00_game_task[1];
-extern u32 D_09BFAD08_game_task[16];
-extern u32 D_09BFAD48_game_task[16];
+extern UnkRec40_2 D_09BFAD08_game_task;
+extern UnkRec40_2 D_09BFAD48_game_task;
 extern UnkRec18_A D_09BFAD88_game_task[2];
 extern UnkRec14_A D_09BFADB8_game_task[2];
 extern UnkRec14_A D_09BFADE0_game_task[4];
 extern UnkRec18_A D_09BFAE30_game_task[2];
 extern UnkRec14_A D_09BFAE60_game_task[4];
 extern UnkRec18_A D_09BFAEB0_game_task[1];
-extern u32 D_09BFAEC8_game_task[26];
+extern UnkRec68 D_09BFAEC8_game_task;
 extern UnkRec18_A D_09BFAF30_game_task[1];
-extern u32 D_09BFAF48_game_task[16];
+extern UnkRec40_2 D_09BFAF48_game_task;
 extern UnkRec18_A D_09BFAF88_game_task[1];
-extern u32 D_09BFAFA0_game_task[16];
+extern UnkRec40_2 D_09BFAFA0_game_task;
 extern UnkRec14_A D_09BFAFE0_game_task[4];
 extern UnkRec18_A D_09BFB030_game_task[2];
-extern u32 D_09BFB060_game_task[16];
-extern u32 D_09BFB0A0_game_task[16];
+extern UnkRec40_2 D_09BFB060_game_task;
+extern UnkRec40_2 D_09BFB0A0_game_task;
 extern UnkRec18_A D_09BFB0E0_game_task[2];
-extern u32 D_09BFB110_game_task[16];
-extern u32 D_09BFB150_game_task[16];
+extern UnkRec40_2 D_09BFB110_game_task;
+extern UnkRec40_2 D_09BFB150_game_task;
 extern UnkRec18_A D_09BFB190_game_task[2];
 extern UnkRec14_A D_09BFB1C0_game_task[4];
 extern UnkRec14_A D_09BFB210_game_task[4];
 extern UnkRec18_A D_09BFB260_game_task[2];
-extern u32 D_09BFB290_game_task[16];
+extern UnkRec40_2 D_09BFB290_game_task;
 extern UnkRec14_A D_09BFB2D0_game_task[4];
-extern u32 D_09BFB320_game_task[16];
+extern UnkRec40_2 D_09BFB320_game_task;
 extern UnkRec18_A D_09BFB360_game_task[3];
-extern u32 D_09BFB3A8_game_task[16];
+extern UnkRec40_2 D_09BFB3A8_game_task;
 extern UnkRec14_A D_09BFB3E8_game_task[2];
 extern UnkRec18_A D_09BFB410_game_task[2];
-extern u32 D_09BFB440_game_task[16];
+extern UnkRec40_2 D_09BFB440_game_task;
 extern UnkRec18_A D_09BFB480_game_task[1];
-extern u32 D_09BFB498_game_task[16];
-extern u32 D_09BFB4D8_game_task[16];
+extern UnkRec40_2 D_09BFB498_game_task;
+extern UnkRec40_2 D_09BFB4D8_game_task;
 extern UnkRec18_A D_09BFB518_game_task[2];
 extern UnkRec8_A D_09BFB548_game_task[14];
 extern char D_09C12328_game_task[];
@@ -3426,157 +3557,68 @@ u32 D_09BCF198_game_task[2] = {
     0xBF800000, 0x00000000,
 };
 
-u32 D_09BCF1A0_game_task[54] = {
-    0x40400000, 0x43830000, 0x437F0000, 0x43E50000,
-    0x43E90000, 0x42EC0000, 0x43E50000, 0x43830000,
-    0x437F0000, 0xC3240000, 0x43E90000, 0x42EC0000,
-    0xC3240000, 0x40400000, 0x43830000, 0x437F0000,
-    0xC3240000, 0x00000000, 0x439B0000, 0xC3240000,
-    0x43830000, 0x437F0000, 0x43E50000, 0x00000000,
-    0x439B0000, 0x43E50000, 0x40400000, 0xC3830000,
-    0x437F0000, 0x43E50000, 0xC3E90000, 0x42EC0000,
-    0x43E50000, 0xC3830000, 0x437F0000, 0xC3240000,
-    0xC3E90000, 0x42EC0000, 0xC3240000, 0x40400000,
-    0xC3830000, 0x437F0000, 0xC3240000, 0x00000000,
-    0x439B0000, 0xC3240000, 0xC3830000, 0x437F0000,
-    0x43E50000, 0x00000000, 0x439B0000, 0x43E50000,
-    0xBF800000, 0x00000000,
+UnkRecD8 D_09BCF1A0_game_task = {
+    {
+        { 3.0f, { { 262.0f, 255.0f, 458.0f }, { 466.0f, 118.0f, 458.0f }, { 262.0f, 255.0f, -164.0f }, { 466.0f, 118.0f, -164.0f } } },
+        { 3.0f, { { 262.0f, 255.0f, -164.0f }, { 0.0f, 310.0f, -164.0f }, { 262.0f, 255.0f, 458.0f }, { 0.0f, 310.0f, 458.0f } } },
+        { 3.0f, { { -262.0f, 255.0f, 458.0f }, { -466.0f, 118.0f, 458.0f }, { -262.0f, 255.0f, -164.0f }, { -466.0f, 118.0f, -164.0f } } },
+        { 3.0f, { { -262.0f, 255.0f, -164.0f }, { 0.0f, 310.0f, -164.0f }, { -262.0f, 255.0f, 458.0f }, { 0.0f, 310.0f, 458.0f } } },
+    },
+    -1.0f,
+    0x00000000,
 };
 
-u32 D_09BCF278_game_task[14] = {
-    0x41600000, 0x43390000, 0x40C00000, 0xC2B40000,
-    0xC3390000, 0x40C00000, 0xC2B40000, 0x42EA0000,
-    0xC33E0000, 0xC3EF0000, 0xC2EA0000, 0xC33E0000,
-    0xC3EF0000, 0xBF800000,
+UnkRec38 D_09BCF278_game_task = {
+    { 14.0f, { { 185.0f, 6.0f, -90.0f }, { -185.0f, 6.0f, -90.0f }, { 117.0f, -190.0f, -478.0f }, { -117.0f, -190.0f, -478.0f } } },
+    -1.0f,
 };
 
-u32 D_09BCF2B0_game_task[482] = {
-    0x40000000, 0x44844000, 0x43CA0000, 0xC4140000,
-    0x44A2A000, 0x433E0000, 0xC3C08000, 0x44558000,
-    0x43920000, 0x42B20000, 0x44A0A000, 0xC1600000,
-    0x41100000, 0x40000000, 0x44A0A000, 0xC1600000,
-    0x41100000, 0x44B4C000, 0x42C40000, 0x4419C000,
-    0x44558000, 0x43920000, 0x42B20000, 0x447C0000,
-    0x43B58000, 0x44584000, 0x40000000, 0x4438C000,
-    0x43D68000, 0xC44E0000, 0x44844000, 0x43CA0000,
-    0xC4140000, 0x00000000, 0x43A38000, 0x42380000,
-    0x44558000, 0x43920000, 0x42B20000, 0x40000000,
-    0x44558000, 0x43920000, 0x42B20000, 0x447C0000,
-    0x43B58000, 0x44584000, 0x43960000, 0x43F80000,
-    0x44138000, 0x440E8000, 0x43250000, 0x44830000,
-    0x40000000, 0xC2940000, 0x438C0000, 0x446C8000,
-    0x43960000, 0x43F80000, 0x44138000, 0x43520000,
-    0x43530000, 0x449F2000, 0x440E8000, 0x43250000,
-    0x44830000, 0x40000000, 0x44558000, 0x43920000,
-    0x42B20000, 0x00000000, 0x43A38000, 0x42380000,
-    0x43960000, 0x43F80000, 0x44138000, 0xC2940000,
-    0x438C0000, 0x446C8000, 0x40000000, 0x4438C000,
-    0x43D68000, 0xC44E0000, 0x42540000, 0x43AA8000,
-    0xC48AC000, 0x00000000, 0x43A38000, 0x42380000,
-    0xC44B4000, 0x432C0000, 0xC4620000, 0x40000000,
-    0xC44B4000, 0x432C0000, 0xC4620000, 0x00000000,
-    0x43A38000, 0x42380000, 0xC48DA000, 0x436B0000,
-    0xC42D8000, 0xC45BC000, 0x434B0000, 0xC1880000,
-    0x40000000, 0xC48DA000, 0x436B0000, 0xC42D8000,
-    0xC45BC000, 0x434B0000, 0xC1880000, 0xC4A9E000,
-    0x80000000, 0xC403C000, 0xC4A62000, 0xC34A0000,
-    0xC1A00000, 0x40000000, 0xC45BC000, 0x434B0000,
-    0xC1880000, 0x00000000, 0x43A38000, 0x42380000,
-    0xC3D10000, 0x43E28000, 0x44084000, 0xC2940000,
-    0x438C0000, 0x446C8000, 0x40000000, 0xC2940000,
-    0x438C0000, 0x446C8000, 0xC3B68000, 0x43000000,
-    0x449AA000, 0xC3D10000, 0x43E28000, 0x44084000,
-    0xC4404000, 0x42040000, 0x44678000, 0x40000000,
-    0xC4404000, 0x42040000, 0x44678000, 0xC3D10000,
-    0x43E28000, 0x44084000, 0xC48D8000, 0x43560000,
-    0x44360000, 0xC45BC000, 0x434B0000, 0xC1880000,
-    0x40000000, 0xC48D8000, 0x43560000, 0x44360000,
-    0xC45BC000, 0x434B0000, 0xC1880000, 0xC4B58000,
-    0xC2800000, 0x43E10000, 0xC4A62000, 0xC34A0000,
-    0xC1A00000, 0x41E80000, 0x41B80000, 0xC3680000,
-    0xC3F88000, 0xC3A28000, 0xC2840000, 0xC3988000,
-    0x42B00000, 0x434A0000, 0xC3840000, 0xC3A38000,
-    0x43320000, 0xC2FA0000, 0x41E80000, 0x42B00000,
-    0x434A0000, 0xC3840000, 0xC3A38000, 0x43320000,
-    0xC2FA0000, 0x434B0000, 0x43500000, 0x43090000,
-    0xC39B0000, 0x43260000, 0x430B0000, 0x41F00000,
-    0x42B20000, 0x42EA0000, 0xC3910000, 0xC3850000,
-    0x42AA0000, 0xC3310000, 0x42920000, 0x436B0000,
-    0xC1500000, 0xC38B8000, 0x430F0000, 0x41B00000,
-    0x41F00000, 0x42920000, 0x436B0000, 0xC1500000,
-    0xC38B8000, 0x430F0000, 0x41B00000, 0x42BC0000,
-    0x42C20000, 0x43530000, 0xC3828000, 0x41800000,
-    0x43240000, 0x41F80000, 0xC3AC8000, 0x42680000,
-    0xC2AC0000, 0x43150000, 0x42AA0000, 0xC3310000,
-    0xC3AF8000, 0x42AA0000, 0x41000000, 0x43080000,
-    0x430F0000, 0x41B00000, 0x41F80000, 0xC3AF8000,
-    0x42AA0000, 0x41000000, 0x43080000, 0x430F0000,
-    0x41B00000, 0xC3AC8000, 0x42000000, 0x42B00000,
-    0x431A0000, 0x41800000, 0x43240000, 0x41B80000,
-    0x421C0000, 0xC3B30000, 0xC4034000, 0x43B70000,
-    0xC2960000, 0xC38F8000, 0xC3100000, 0x429A0000,
-    0xC3B20000, 0x43988000, 0x43190000, 0xC31D0000,
-    0x41B80000, 0xC3100000, 0x429A0000, 0xC3B20000,
-    0x43988000, 0x43190000, 0xC31D0000, 0xC3938000,
-    0x43020000, 0x429E0000, 0x43848000, 0x434A0000,
-    0x42CC0000, 0x41C00000, 0xC2B80000, 0x432D0000,
-    0xC3450000, 0x43940000, 0x42D80000, 0xC31D0000,
-    0xC2B00000, 0x43720000, 0x42A40000, 0x43958000,
-    0x42F60000, 0x40400000, 0x41C00000, 0xC2B00000,
-    0x43720000, 0x42A40000, 0x43958000, 0x42F60000,
-    0x40400000, 0xC2AA0000, 0x42B60000, 0x43998000,
-    0x43960000, 0x42280000, 0x43080000, 0x41C80000,
-    0x43998000, 0x424C0000, 0xC28C0000, 0xC2EE0000,
-    0x42D80000, 0xC31D0000, 0x43998000, 0x429A0000,
-    0x41C80000, 0xC2E80000, 0x42F60000, 0x40400000,
-    0x41C80000, 0x43998000, 0x429A0000, 0x41C80000,
-    0xC2E80000, 0x42F60000, 0x40400000, 0x43980000,
-    0x41900000, 0x42C00000, 0xC2E60000, 0x42280000,
-    0x43080000, 0x41300000, 0xC4058000, 0x43410000,
-    0xC2AC0000, 0xC3060000, 0x435E0000, 0xC2C00000,
-    0xC40C0000, 0x43320000, 0x43080000, 0xC34E0000,
-    0x433E0000, 0x43868000, 0x41300000, 0xC40C0000,
-    0x43320000, 0x43080000, 0xC34E0000, 0x433E0000,
-    0x43868000, 0xC4174000, 0x40800000, 0x43888000,
-    0xC3880000, 0xC2CE0000, 0x43E40000, 0x41500000,
-    0xC3A48000, 0x41E80000, 0xC3140000, 0x41C00000,
-    0x42DE0000, 0xC3540000, 0xC3A68000, 0x43010000,
-    0xC1500000, 0x41880000, 0x43680000, 0xC1B00000,
-    0x41500000, 0xC3A68000, 0x43010000, 0xC1500000,
-    0x41880000, 0x43680000, 0xC1B00000, 0xC3A68000,
-    0x42DC0000, 0x43100000, 0x41700000, 0x432F0000,
-    0x43500000, 0x41600000, 0xC3510000, 0x41880000,
-    0xC2B80000, 0x43660000, 0x41E80000, 0xC3140000,
-    0xC3510000, 0x42AC0000, 0xC1500000, 0x43620000,
-    0x43010000, 0xC1500000, 0x41600000, 0xC3510000,
-    0x42AC0000, 0xC1500000, 0x43620000, 0x43010000,
-    0xC1500000, 0xC34E0000, 0x428C0000, 0x42AC0000,
-    0x43620000, 0x42DC0000, 0x43100000, 0x40E00000,
-    0x44098000, 0x430B0000, 0xC3160000, 0x43010000,
-    0x43848000, 0xC3350000, 0x440CC000, 0x43390000,
-    0x42B20000, 0x43360000, 0x434C0000, 0x43460000,
-    0x40E00000, 0x440CC000, 0x43390000, 0x42B20000,
-    0x43360000, 0x434C0000, 0x43460000, 0x440FC000,
-    0x42860000, 0x439A8000, 0x43450000, 0xC2100000,
-    0x43F90000, 0x41000000, 0xC1F00000, 0x43020000,
-    0xC3330000, 0x438D0000, 0x42980000, 0xC30F0000,
-    0xC1200000, 0x43540000, 0x42400000, 0x43928000,
-    0x43070000, 0x40800000, 0x41000000, 0xC1200000,
-    0x43540000, 0x42400000, 0x43928000, 0x43070000,
-    0x40800000, 0xC1880000, 0x43090000, 0x438F8000,
-    0x438B0000, 0x425C0000, 0x43300000, 0x41100000,
-    0x436E0000, 0x42200000, 0xC2920000, 0xC38A8000,
-    0x42980000, 0xC30F0000, 0x43740000, 0x42A00000,
-    0xC0C00000, 0xC3850000, 0x43070000, 0x40800000,
-    0x41100000, 0x43740000, 0x42A00000, 0xC0C00000,
-    0xC3850000, 0x43070000, 0x40800000, 0x436D0000,
-    0x42100000, 0x42900000, 0xC38C8000, 0x425C0000,
-    0x43300000, 0xBF800000,
+UnkRec788 D_09BCF2B0_game_task = {
+    {
+        { 2.0f, { { 1058.0f, 404.0f, -592.0f }, { 1301.0f, 190.0f, -385.0f }, { 854.0f, 292.0f, 89.0f }, { 1285.0f, -14.0f, 9.0f } } },
+        { 2.0f, { { 1285.0f, -14.0f, 9.0f }, { 1446.0f, 98.0f, 615.0f }, { 854.0f, 292.0f, 89.0f }, { 1008.0f, 363.0f, 865.0f } } },
+        { 2.0f, { { 739.0f, 429.0f, -824.0f }, { 1058.0f, 404.0f, -592.0f }, { 0.0f, 327.0f, 46.0f }, { 854.0f, 292.0f, 89.0f } } },
+        { 2.0f, { { 854.0f, 292.0f, 89.0f }, { 1008.0f, 363.0f, 865.0f }, { 300.0f, 496.0f, 590.0f }, { 570.0f, 165.0f, 1048.0f } } },
+        { 2.0f, { { -74.0f, 280.0f, 946.0f }, { 300.0f, 496.0f, 590.0f }, { 210.0f, 211.0f, 1273.0f }, { 570.0f, 165.0f, 1048.0f } } },
+        { 2.0f, { { 854.0f, 292.0f, 89.0f }, { 0.0f, 327.0f, 46.0f }, { 300.0f, 496.0f, 590.0f }, { -74.0f, 280.0f, 946.0f } } },
+        { 2.0f, { { 739.0f, 429.0f, -824.0f }, { 53.0f, 341.0f, -1110.0f }, { 0.0f, 327.0f, 46.0f }, { -813.0f, 172.0f, -904.0f } } },
+        { 2.0f, { { -813.0f, 172.0f, -904.0f }, { 0.0f, 327.0f, 46.0f }, { -1133.0f, 235.0f, -694.0f }, { -879.0f, 203.0f, -17.0f } } },
+        { 2.0f, { { -1133.0f, 235.0f, -694.0f }, { -879.0f, 203.0f, -17.0f }, { -1359.0f, -0.0f, -527.0f }, { -1329.0f, -202.0f, -20.0f } } },
+        { 2.0f, { { -879.0f, 203.0f, -17.0f }, { 0.0f, 327.0f, 46.0f }, { -418.0f, 453.0f, 545.0f }, { -74.0f, 280.0f, 946.0f } } },
+        { 2.0f, { { -74.0f, 280.0f, 946.0f }, { -365.0f, 128.0f, 1237.0f }, { -418.0f, 453.0f, 545.0f }, { -769.0f, 33.0f, 926.0f } } },
+        { 2.0f, { { -769.0f, 33.0f, 926.0f }, { -418.0f, 453.0f, 545.0f }, { -1132.0f, 214.0f, 728.0f }, { -879.0f, 203.0f, -17.0f } } },
+        { 2.0f, { { -1132.0f, 214.0f, 728.0f }, { -879.0f, 203.0f, -17.0f }, { -1452.0f, -64.0f, 450.0f }, { -1329.0f, -202.0f, -20.0f } } },
+        { 29.0f, { { 23.0f, -232.0f, -497.0f }, { -325.0f, -66.0f, -305.0f }, { 88.0f, 202.0f, -264.0f }, { -327.0f, 178.0f, -125.0f } } },
+        { 29.0f, { { 88.0f, 202.0f, -264.0f }, { -327.0f, 178.0f, -125.0f }, { 203.0f, 208.0f, 137.0f }, { -310.0f, 166.0f, 139.0f } } },
+        { 30.0f, { { 89.0f, 117.0f, -290.0f }, { -266.0f, 85.0f, -177.0f }, { 73.0f, 235.0f, -13.0f }, { -279.0f, 143.0f, 22.0f } } },
+        { 30.0f, { { 73.0f, 235.0f, -13.0f }, { -279.0f, 143.0f, 22.0f }, { 94.0f, 97.0f, 211.0f }, { -261.0f, 16.0f, 164.0f } } },
+        { 31.0f, { { -345.0f, 58.0f, -86.0f }, { 149.0f, 85.0f, -177.0f }, { -351.0f, 85.0f, 8.0f }, { 136.0f, 143.0f, 22.0f } } },
+        { 31.0f, { { -351.0f, 85.0f, 8.0f }, { 136.0f, 143.0f, 22.0f }, { -345.0f, 32.0f, 88.0f }, { 154.0f, 16.0f, 164.0f } } },
+        { 23.0f, { { 39.0f, -358.0f, -525.0f }, { 366.0f, -75.0f, -287.0f }, { -144.0f, 77.0f, -356.0f }, { 305.0f, 153.0f, -157.0f } } },
+        { 23.0f, { { -144.0f, 77.0f, -356.0f }, { 305.0f, 153.0f, -157.0f }, { -295.0f, 130.0f, 79.0f }, { 265.0f, 202.0f, 102.0f } } },
+        { 24.0f, { { -92.0f, 173.0f, -197.0f }, { 296.0f, 108.0f, -157.0f }, { -88.0f, 242.0f, 82.0f }, { 299.0f, 123.0f, 3.0f } } },
+        { 24.0f, { { -88.0f, 242.0f, 82.0f }, { 299.0f, 123.0f, 3.0f }, { -85.0f, 91.0f, 307.0f }, { 300.0f, 42.0f, 136.0f } } },
+        { 25.0f, { { 307.0f, 51.0f, -70.0f }, { -119.0f, 108.0f, -157.0f }, { 307.0f, 77.0f, 25.0f }, { -116.0f, 123.0f, 3.0f } } },
+        { 25.0f, { { 307.0f, 77.0f, 25.0f }, { -116.0f, 123.0f, 3.0f }, { 304.0f, 18.0f, 96.0f }, { -115.0f, 42.0f, 136.0f } } },
+        { 11.0f, { { -534.0f, 193.0f, -86.0f }, { -134.0f, 222.0f, -96.0f }, { -560.0f, 178.0f, 136.0f }, { -206.0f, 190.0f, 269.0f } } },
+        { 11.0f, { { -560.0f, 178.0f, 136.0f }, { -206.0f, 190.0f, 269.0f }, { -605.0f, 4.0f, 273.0f }, { -272.0f, -103.0f, 456.0f } } },
+        { 13.0f, { { -329.0f, 29.0f, -148.0f }, { 24.0f, 111.0f, -212.0f }, { -333.0f, 129.0f, -13.0f }, { 17.0f, 232.0f, -22.0f } } },
+        { 13.0f, { { -333.0f, 129.0f, -13.0f }, { 17.0f, 232.0f, -22.0f }, { -333.0f, 110.0f, 144.0f }, { 15.0f, 175.0f, 208.0f } } },
+        { 14.0f, { { -209.0f, 17.0f, -92.0f }, { 230.0f, 29.0f, -148.0f }, { -209.0f, 86.0f, -13.0f }, { 226.0f, 129.0f, -13.0f } } },
+        { 14.0f, { { -209.0f, 86.0f, -13.0f }, { 226.0f, 129.0f, -13.0f }, { -206.0f, 70.0f, 86.0f }, { 226.0f, 110.0f, 144.0f } } },
+        { 7.0f, { { 550.0f, 139.0f, -150.0f }, { 129.0f, 265.0f, -181.0f }, { 563.0f, 185.0f, 89.0f }, { 182.0f, 204.0f, 198.0f } } },
+        { 7.0f, { { 563.0f, 185.0f, 89.0f }, { 182.0f, 204.0f, 198.0f }, { 575.0f, 67.0f, 309.0f }, { 197.0f, -36.0f, 498.0f } } },
+        { 8.0f, { { -30.0f, 130.0f, -179.0f }, { 282.0f, 76.0f, -143.0f }, { -10.0f, 212.0f, 48.0f }, { 293.0f, 135.0f, 4.0f } } },
+        { 8.0f, { { -10.0f, 212.0f, 48.0f }, { 293.0f, 135.0f, 4.0f }, { -17.0f, 137.0f, 287.0f }, { 278.0f, 55.0f, 176.0f } } },
+        { 9.0f, { { 238.0f, 40.0f, -73.0f }, { -277.0f, 76.0f, -143.0f }, { 244.0f, 80.0f, -6.0f }, { -266.0f, 135.0f, 4.0f } } },
+        { 9.0f, { { 244.0f, 80.0f, -6.0f }, { -266.0f, 135.0f, 4.0f }, { 237.0f, 36.0f, 72.0f }, { -281.0f, 55.0f, 176.0f } } },
+    },
+    -1.0f,
 };
 
 void *D_09BCFA38_game_task[78] = {
     D_09BCF198_game_task, D_09BCF198_game_task, D_09BCF198_game_task, D_09BCF198_game_task,
-    D_09BCF198_game_task, D_09BCF198_game_task, D_09BCF198_game_task, D_09BCF1A0_game_task,
+    D_09BCF198_game_task, D_09BCF198_game_task, D_09BCF198_game_task, &D_09BCF1A0_game_task,
     D_09BCF198_game_task, D_09BCF198_game_task, D_09BCF198_game_task, D_09BCF198_game_task,
     D_09BCF198_game_task, D_09BCF198_game_task, D_09BCF198_game_task, D_09BCF198_game_task,
     D_09BCF198_game_task, D_09BCF198_game_task, D_09BCF198_game_task, D_09BCF198_game_task,
@@ -3587,9 +3629,9 @@ void *D_09BCFA38_game_task[78] = {
     D_09BCF198_game_task, D_09BCF198_game_task, D_09BCF198_game_task, D_09BCF198_game_task,
     D_09BCF198_game_task, D_09BCF198_game_task, D_09BCF198_game_task, D_09BCF198_game_task,
     D_09BCF198_game_task, D_09BCF198_game_task, D_09BCF198_game_task, D_09BCF198_game_task,
-    D_09BCF198_game_task, D_09BCF198_game_task, D_09BCF1A0_game_task, D_09BCF198_game_task,
-    D_09BCF198_game_task, D_09BCF198_game_task, D_09BCF198_game_task, D_09BCF278_game_task,
-    D_09BCF198_game_task, D_09BCF198_game_task, D_09BCF2B0_game_task, D_09BCF198_game_task,
+    D_09BCF198_game_task, D_09BCF198_game_task, &D_09BCF1A0_game_task, D_09BCF198_game_task,
+    D_09BCF198_game_task, D_09BCF198_game_task, D_09BCF198_game_task, &D_09BCF278_game_task,
+    D_09BCF198_game_task, D_09BCF198_game_task, &D_09BCF2B0_game_task, D_09BCF198_game_task,
     D_09BCF198_game_task, D_09BCF198_game_task, D_09BCF198_game_task, D_09BCF198_game_task,
     D_09BCF198_game_task, D_09BCF198_game_task, D_09BCF198_game_task, D_09BCF198_game_task,
     D_09BCF198_game_task, D_09BCF198_game_task, D_09BCF198_game_task, D_09BCF198_game_task,
@@ -4685,27 +4727,39 @@ UnkRecC_A D_09BD3948_game_task[6] = {
     { 15333.3f, 0.0f, 8969.0f },
 };
 
-u32 D_09BD3990_game_task[22] = {
-    0x45F87000, 0xC3960000, 0x464BE800, 0x460EAF9A,
-    0x00000000, 0x462F719A, 0x45DEB8CD, 0x00000000,
-    0x45CD78CD, 0x460AF800, 0xC2480000, 0x45B320CD,
-    0x4619A333, 0x00000000, 0x460AAC66, 0x462DA933,
-    0x00000000, 0x46244600, 0x464B4A66, 0x00000000,
-    0x46648B9A, 0x00000000,
+UnkRec58 D_09BD3990_game_task = {
+    {
+        { 7950.0f, -300.0f, 13050.0f },
+        { 9131.9f, 0.0f, 11228.4f },
+        { 7127.1f, 0.0f, 6575.1f },
+        { 8894.0f, -50.0f, 5732.1f },
+        { 9832.8f, 0.0f, 8875.1f },
+        { 11114.3f, 0.0f, 10513.5f },
+        { 13010.6f, 0.0f, 14626.9f },
+    },
+    0x00000000,
 };
 
-u32 D_09BD39E8_game_task[16] = {
-    0x46298800, 0xC12CCCCD, 0x459C4000, 0x46226C00,
-    0x00000000, 0x45E32D9A, 0x46234A00, 0x00000000,
-    0x462F84CD, 0x45FF4733, 0x00000000, 0x4628EA00,
-    0x45F5A4CD, 0x00000000, 0x45FBFD9A, 0x00000000,
+UnkRec40 D_09BD39E8_game_task = {
+    {
+        { 10850.0f, -10.8f, 5000.0f },
+        { 10395.0f, 0.0f, 7269.7f },
+        { 10450.5f, 0.0f, 11233.2f },
+        { 8168.9f, 0.0f, 10810.5f },
+        { 7860.6f, 0.0f, 8063.7f },
+    },
+    0x00000000,
 };
 
-u32 D_09BD3A28_game_task[16] = {
-    0x45F88F33, 0x00000000, 0x45B744CD, 0x46178333,
-    0x00000000, 0x45BB199A, 0x46343866, 0x00000000,
-    0x45CE9733, 0x4654759A, 0x00000000, 0x4620199A,
-    0x4648319A, 0x00000000, 0x464AEE00, 0x00000000,
+UnkRec40 D_09BD3A28_game_task = {
+    {
+        { 7953.9f, 0.0f, 5864.6f },
+        { 9696.8f, 0.0f, 5987.2f },
+        { 11534.1f, 0.0f, 6610.9f },
+        { 13597.4f, 0.0f, 10246.4f },
+        { 12812.4f, 0.0f, 12987.5f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BD3A68_game_task[8] = {
@@ -4728,20 +4782,27 @@ UnkRecC_A D_09BD3AC8_game_task[6] = {
     { 9856.0f, 9.0f, 7072.3f },
 };
 
-u32 D_09BD3B10_game_task[22] = {
-    0x46048C66, 0x00000000, 0x461C6066, 0x46242266,
-    0x00000000, 0x4632D000, 0x4632DF33, 0x00000000,
-    0x462BE0CD, 0x46306F9A, 0x00000000, 0x4615C4CD,
-    0x46174600, 0x00000000, 0x46103B33, 0x460EFCCD,
-    0x00000000, 0x46000666, 0x460E24CD, 0x00000000,
-    0x45E4D4CD, 0x00000000,
+UnkRec58_2 D_09BD3B10_game_task = {
+    {
+        { 8483.1f, 0.0f, 10008.1f },
+        { 10504.6f, 0.0f, 11444.0f },
+        { 11447.8f, 0.0f, 11000.2f },
+        { 11291.9f, 0.0f, 9585.2f },
+        { 9681.5f, 0.0f, 9230.8f },
+        { 9151.2f, 0.0f, 8193.6f },
+    },
+    { 0x460E24CD, 0x00000000, 0x45E4D4CD, 0x00000000 },
 };
 
-u32 D_09BD3B68_game_task[16] = {
-    0x4598ED9A, 0x00000000, 0x461F2000, 0x46187666,
-    0x00000000, 0x4641279A, 0x4656CACD, 0x00000000,
-    0x463B0C00, 0x4644B19A, 0x00000000, 0x46248E00,
-    0x4647C266, 0x00000000, 0x460658CD, 0x00000000,
+UnkRec40 D_09BD3B68_game_task = {
+    {
+        { 4893.7f, 0.0f, 10184.0f },
+        { 9757.6f, 0.0f, 12361.9f },
+        { 13746.7f, 0.0f, 11971.0f },
+        { 12588.4f, 0.0f, 10531.5f },
+        { 12784.6f, 0.0f, 8598.2f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BD3BA8_game_task[8] = {
@@ -4764,22 +4825,30 @@ UnkRecC_A D_09BD3C08_game_task[6] = {
     { 8576.6f, 0.0f, 12082.2f },
 };
 
-u32 D_09BD3C50_game_task[22] = {
-    0x4616D333, 0x00000000, 0x45C90800, 0x461D939A,
-    0x00000000, 0x46120E00, 0x46196333, 0x00000000,
-    0x4627EA66, 0x461C9933, 0x00000000, 0x462C7466,
-    0x461ACB9A, 0x00000000, 0x463FAD33, 0x462C2933,
-    0x00000000, 0x46310066, 0x463A5533, 0x00000000,
-    0x46080666, 0x00000000,
+UnkRec58 D_09BD3C50_game_task = {
+    {
+        { 9652.8f, 0.0f, 6433.0f },
+        { 10084.9f, 0.0f, 9347.5f },
+        { 9816.8f, 0.0f, 10746.6f },
+        { 10022.3f, 0.0f, 11037.1f },
+        { 9906.9f, 0.0f, 12267.3f },
+        { 11018.3f, 0.0f, 11328.1f },
+        { 11925.3f, 0.0f, 8705.6f },
+    },
+    0x00000000,
 };
 
-u32 D_09BD3CA8_game_task[22] = {
-    0x45AE4A66, 0x00000000, 0x462D2ACD, 0x4650C19A,
-    0x00000000, 0x462DB133, 0x462B6933, 0x00000000,
-    0x464EDC66, 0x45FA08CD, 0x00000000, 0x4650C39A,
-    0x45E1B59A, 0x00000000, 0x45E628CD, 0x46152E66,
-    0x00000000, 0x45DF5D9A, 0x46186C00, 0x00000000,
-    0x45A3A000, 0x00000000,
+UnkRec58 D_09BD3CA8_game_task = {
+    {
+        { 5577.3f, 0.0f, 11082.7f },
+        { 13360.4f, 0.0f, 11116.3f },
+        { 10970.3f, 0.0f, 13239.1f },
+        { 8001.1f, 0.0f, 13360.9f },
+        { 7222.7f, 0.0f, 7365.1f },
+        { 9547.6f, 0.0f, 7147.7f },
+        { 9755.0f, 0.0f, 5236.0f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BD3D00_game_task[6] = {
@@ -5094,10 +5163,13 @@ u32 D_09BD4528_game_task[8] = {
     0x00000002, 0x00000005, 0x00000004, 0x00000000,
 };
 
-u32 D_09BD4548_game_task[10] = {
-    0x4620D866, 0x41B80000, 0x46305F33, 0x4614119A,
-    0x41C5999A, 0x460EDD9A, 0x45F14E66, 0x41B80000,
-    0x46161933, 0x00000000,
+UnkRec28 D_09BD4548_game_task = {
+    {
+        { 10294.1f, 23.0f, 11287.8f },
+        { 9476.4f, 24.7f, 9143.4f },
+        { 7721.8f, 23.0f, 9606.3f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BD4570_game_task[4] = {
@@ -5107,13 +5179,17 @@ UnkRecC_A D_09BD4570_game_task[4] = {
     { 10696.0f, 0.0f, 10470.8f },
 };
 
-u32 D_09BD45A0_game_task[22] = {
-    0x45FD2000, 0xC2C80000, 0x4612E000, 0x45FD2000,
-    0xC2C80000, 0x461E7000, 0x46197000, 0xC2300000,
-    0x460B1000, 0x4639F000, 0x40800000, 0x46179000,
-    0x462DC79A, 0x432CE666, 0x461FD733, 0x462E4ECD,
-    0x42F9999A, 0x460AF6CD, 0x46425F33, 0x4304E666,
-    0x4616DC00, 0x00000000,
+UnkRec58 D_09BD45A0_game_task = {
+    {
+        { 8100.0f, -100.0f, 9400.0f },
+        { 8100.0f, -100.0f, 10140.0f },
+        { 9820.0f, -44.0f, 8900.0f },
+        { 11900.0f, 4.0f, 9700.0f },
+        { 11121.9f, 172.9f, 10229.8f },
+        { 11155.7f, 124.8f, 8893.7f },
+        { 12439.8f, 132.9f, 9655.0f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BD45F8_game_task[18] = {
@@ -5157,35 +5233,49 @@ UnkRecC_A D_09BD4718_game_task[8] = {
     { 11722.0f, -59.0f, 9634.0f },
 };
 
-u32 D_09BD4778_game_task[40] = {
-    0x462BA000, 0x00000000, 0x45B17000, 0x46404400,
-    0x00000000, 0x45C80000, 0x46252400, 0x00000000,
-    0x45D59800, 0x4621E400, 0x00000000, 0x45FAE000,
-    0x46206400, 0x41600000, 0x4611A400, 0x461F5C00,
-    0xC0E00000, 0x462E1400, 0x4627E400, 0x420C0000,
-    0x4638B400, 0x4620E000, 0xC1200000, 0x4646CC00,
-    0x46199400, 0x00000000, 0x46419000, 0x461AB400,
-    0xC0000000, 0x46330400, 0x461BC800, 0xC0400000,
-    0x461E0C00, 0x461B5C00, 0x40C00000, 0x45FD6800,
-    0x461C6400, 0x00000000, 0x45D3F000, 0x00000000,
+UnkRecA0 D_09BD4778_game_task = {
+    {
+        { 10984.0f, 0.0f, 5678.0f },
+        { 12305.0f, 0.0f, 6400.0f },
+        { 10569.0f, 0.0f, 6835.0f },
+        { 10361.0f, 0.0f, 8028.0f },
+        { 10265.0f, 14.0f, 9321.0f },
+        { 10199.0f, -7.0f, 11141.0f },
+        { 10745.0f, 35.0f, 11821.0f },
+        { 10296.0f, -10.0f, 12723.0f },
+        { 9829.0f, 0.0f, 12388.0f },
+        { 9901.0f, -2.0f, 11457.0f },
+        { 9970.0f, -3.0f, 10115.0f },
+        { 9943.0f, 6.0f, 8109.0f },
+        { 10009.0f, 0.0f, 6782.0f },
+    },
+    0x00000000,
 };
 
-u32 D_09BD4818_game_task[22] = {
-    0x46353C00, 0x42820000, 0x46278C00, 0x461EF800,
-    0x41C80000, 0x46278400, 0x46179400, 0xC2480000,
-    0x460DE000, 0x4618A800, 0x42180000, 0x45E63800,
-    0x46355800, 0xC2480000, 0x45EA4000, 0x46345C00,
-    0x40A00000, 0x46089C00, 0x463CA800, 0x41B80000,
-    0x461DDC00, 0x00000000,
+UnkRec58 D_09BD4818_game_task = {
+    {
+        { 11599.0f, 65.0f, 10723.0f },
+        { 10174.0f, 25.0f, 10721.0f },
+        { 9701.0f, -50.0f, 9080.0f },
+        { 9770.0f, 38.0f, 7367.0f },
+        { 11606.0f, -50.0f, 7496.0f },
+        { 11543.0f, 5.0f, 8743.0f },
+        { 12074.0f, 23.0f, 10103.0f },
+    },
+    0x00000000,
 };
 
-u32 D_09BD4870_game_task[22] = {
-    0x45C21000, 0x00000000, 0x4623F000, 0x45D99000,
-    0x41000000, 0x46186400, 0x45E84800, 0x00000000,
-    0x45FAC800, 0x4619F400, 0x00000000, 0x4619D000,
-    0x46246000, 0x00000000, 0x46291800, 0x462FFC00,
-    0x00000000, 0x46391800, 0x460D8C00, 0x00000000,
-    0x4638CC00, 0x00000000,
+UnkRec58 D_09BD4870_game_task = {
+    {
+        { 6210.0f, 0.0f, 10492.0f },
+        { 6962.0f, 8.0f, 9753.0f },
+        { 7433.0f, 0.0f, 8025.0f },
+        { 9853.0f, 0.0f, 9844.0f },
+        { 10520.0f, 0.0f, 10822.0f },
+        { 11263.0f, 0.0f, 11846.0f },
+        { 9059.0f, 0.0f, 11827.0f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BD48C8_game_task[8] = {
@@ -5199,10 +5289,13 @@ UnkRecC_A D_09BD48C8_game_task[8] = {
     { 10528.0f, -7.0f, 9739.0f },
 };
 
-u32 D_09BD4928_game_task[10] = {
-    0x4625DC00, 0x00000000, 0x4617B2CD, 0x46161CCD,
-    0x00000000, 0x46123B33, 0x46162466, 0x00000000,
-    0x4624DA00, 0x00000000,
+UnkRec28 D_09BD4928_game_task = {
+    {
+        { 10615.0f, 0.0f, 9708.7f },
+        { 9607.2f, 0.0f, 9358.8f },
+        { 9609.1f, 0.0f, 10550.5f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BD4950_game_task[4] = {
@@ -5212,10 +5305,13 @@ UnkRecC_A D_09BD4950_game_task[4] = {
     { 8039.5f, 7.4f, 10734.9f },
 };
 
-u32 D_09BD4980_game_task[10] = {
-    0x46249866, 0x41200000, 0x462666CD, 0x462D34CD,
-    0x41200000, 0x463F0266, 0x4632739A, 0x41200000,
-    0x463330CD, 0x00000000,
+UnkRec28 D_09BD4980_game_task = {
+    {
+        { 10534.1f, 10.0f, 10649.7f },
+        { 11085.2f, 10.0f, 12224.6f },
+        { 11420.9f, 10.0f, 11468.2f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BD49A8_game_task[4] = {
@@ -5644,10 +5740,12 @@ UnkRecC_A D_09BD53E8_game_task[4] = {
     { 4000.0f, 0.0f, 10000.0f },
 };
 
-u32 D_09BD5418_game_task[12] = {
-    0x460CA000, 0x00000000, 0x46002000, 0x460E3000,
-    0x00000000, 0x46098000, 0x45FC6000, 0xC2A00000,
-    0x46438800, 0x45F8E800, 0xC2A00000, 0x46451000,
+UnkRec30 D_09BD5418_game_task = {
+    {
+        { 9000.0f, 0.0f, 8200.0f },
+        { 9100.0f, 0.0f, 8800.0f },
+    },
+    { 0x45FC6000, 0xC2A00000, 0x46438800, 0x45F8E800, 0xC2A00000, 0x46451000 },
 };
 
 UnkRec8_A D_09BD5448_game_task[7] = {
@@ -5768,11 +5866,13 @@ UnkRec18_A D_09BD5768_game_task[1] = {
     { 0x92, 0x2, &D_09BD5740_game_task, 11302.0f, -1000.0f, 6158.0f, 0x0, 0x0 },
 };
 
-u32 D_09BD5780_game_task[16] = {
-    0x45C78800, 0xC47A0000, 0x4650B800, 0x43FA0000,
-    0x00000001, 0x459C4000, 0xC47A0000, 0x461DAC00,
-    0x43FA0000, 0x00000001, 0x4625BC00, 0xC47A0000,
-    0x45F08800, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BD5780_game_task = {
+    {
+        { 6385.0f, -1000.0f, 13358.0f, 500.0f, 0x1, 0x0 },
+        { 5000.0f, -1000.0f, 10091.0f, 500.0f, 0x1, 0x0 },
+        { 10607.0f, -1000.0f, 7697.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BD57C0_game_task[1] = {
@@ -5794,14 +5894,18 @@ UnkRec18_A D_09BD5828_game_task[2] = {
     { 0x95, 0x2, &D_09BD5800_game_task, 9996.0f, -1000.0f, 11916.0f, 0x9555, 0x0 },
 };
 
-u32 D_09BD5858_game_task[6] = {
-    0x46309800, 0xC47A0000, 0x45C07000, 0x43FA0000,
-    0x00010001, 0x00000000,
+UnkRec18 D_09BD5858_game_task = {
+    {
+        { 11302.0f, -1000.0f, 6158.0f, 500.0f, 0x1, 0x1 },
+    },
+    0x00000000,
 };
 
-u32 D_09BD5870_game_task[6] = {
-    0x461D9400, 0xC47A0000, 0x4661E400, 0x43FA0000,
-    0x00010001, 0x00000000,
+UnkRec18 D_09BD5870_game_task = {
+    {
+        { 10085.0f, -1000.0f, 14457.0f, 500.0f, 0x1, 0x1 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BD5888_game_task[2] = {
@@ -5809,14 +5913,18 @@ UnkRec18_A D_09BD5888_game_task[2] = {
     { 0x91, 0x1, &D_09BD5870_game_task, 19369.0f, -34.0f, 9784.0f, 0xC000, 0x0 },
 };
 
-u32 D_09BD58B8_game_task[6] = {
-    0x4625E400, 0xC47A0000, 0x45F71000, 0x43FA0000,
-    0x00010001, 0x00000000,
+UnkRec18 D_09BD58B8_game_task = {
+    {
+        { 10617.0f, -1000.0f, 7906.0f, 500.0f, 0x1, 0x1 },
+    },
+    0x00000000,
 };
 
-u32 D_09BD58D0_game_task[6] = {
-    0x461C3000, 0xC47A0000, 0x463A3000, 0x43FA0000,
-    0x00010001, 0x00000000,
+UnkRec18 D_09BD58D0_game_task = {
+    {
+        { 9996.0f, -1000.0f, 11916.0f, 500.0f, 0x1, 0x1 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BD58E8_game_task[2] = {
@@ -5824,18 +5932,22 @@ UnkRec18_A D_09BD58E8_game_task[2] = {
     { 0x91, 0x1, &D_09BD58D0_game_task, 5026.0f, -1000.0f, 5987.0f, 0x2000, 0x0 },
 };
 
-u32 D_09BD5918_game_task[16] = {
-    0x447A0000, 0xC47A0000, 0x447A0000, 0x43FA0000,
-    0x00000001, 0x459C4000, 0xC47A0000, 0x459C4000,
-    0x43FA0000, 0x00000001, 0x461C4000, 0xC47A0000,
-    0x461C4000, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BD5918_game_task = {
+    {
+        { 1000.0f, -1000.0f, 1000.0f, 500.0f, 0x1, 0x0 },
+        { 5000.0f, -1000.0f, 5000.0f, 500.0f, 0x1, 0x0 },
+        { 10000.0f, -1000.0f, 10000.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BD5958_game_task[16] = {
-    0x46947000, 0xC47A0000, 0x447A0000, 0x43FA0000,
-    0x00000001, 0x459C4000, 0xC47A0000, 0x459C4000,
-    0x43FA0000, 0x00000001, 0x461C4000, 0xC47A0000,
-    0x461C4000, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BD5958_game_task = {
+    {
+        { 19000.0f, -1000.0f, 1000.0f, 500.0f, 0x1, 0x0 },
+        { 5000.0f, -1000.0f, 5000.0f, 500.0f, 0x1, 0x0 },
+        { 10000.0f, -1000.0f, 10000.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BD5998_game_task[2] = {
@@ -5843,18 +5955,22 @@ UnkRec18_A D_09BD5998_game_task[2] = {
     { 0xDF, 0x3, &D_09BD5958_game_task, 11200.0f, -1000.0f, 11000.0f, 0xA000, 0x0 },
 };
 
-u32 D_09BD59C8_game_task[16] = {
-    0x464B2000, 0xC47A0000, 0x46947000, 0x43FA0000,
-    0x00000001, 0x4633B000, 0xC47A0000, 0x467A0000,
-    0x43FA0000, 0x00000001, 0x461C4000, 0xC47A0000,
-    0x464B2000, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BD59C8_game_task = {
+    {
+        { 13000.0f, -1000.0f, 19000.0f, 500.0f, 0x1, 0x0 },
+        { 11500.0f, -1000.0f, 16000.0f, 500.0f, 0x1, 0x0 },
+        { 10000.0f, -1000.0f, 13000.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BD5A08_game_task[16] = {
-    0x46947000, 0xC47A0000, 0x464B2000, 0x43FA0000,
-    0x00000001, 0x4633B000, 0xC47A0000, 0x467A0000,
-    0x43FA0000, 0x00000001, 0x461C4000, 0xC47A0000,
-    0x464B2000, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BD5A08_game_task = {
+    {
+        { 19000.0f, -1000.0f, 13000.0f, 500.0f, 0x1, 0x0 },
+        { 11500.0f, -1000.0f, 16000.0f, 500.0f, 0x1, 0x0 },
+        { 10000.0f, -1000.0f, 13000.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BD5A48_game_task[2] = {
@@ -5862,18 +5978,22 @@ UnkRec18_A D_09BD5A48_game_task[2] = {
     { 0xDF, 0x3, &D_09BD5A08_game_task, 9400.0f, -1000.0f, 8000.0f, 0x0, 0x0 },
 };
 
-u32 D_09BD5A78_game_task[16] = {
-    0x4641C000, 0xC4898000, 0x463EA000, 0x442F0000,
-    0x00000001, 0x461C4000, 0xC47A0000, 0x461C4000,
-    0x43FA0000, 0x00000001, 0x45FA0000, 0xC47A0000,
-    0x45FA0000, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BD5A78_game_task = {
+    {
+        { 12400.0f, -1100.0f, 12200.0f, 700.0f, 0x1, 0x0 },
+        { 10000.0f, -1000.0f, 10000.0f, 500.0f, 0x1, 0x0 },
+        { 8000.0f, -1000.0f, 8000.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BD5AB8_game_task[16] = {
-    0x4612E000, 0xC4898000, 0x45D48000, 0x442F0000,
-    0x00000001, 0x45FA0000, 0xC47A0000, 0x45FA0000,
-    0x43FA0000, 0x00000001, 0x45DAC000, 0xC47A0000,
-    0x45DAC000, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BD5AB8_game_task = {
+    {
+        { 9400.0f, -1100.0f, 6800.0f, 700.0f, 0x1, 0x0 },
+        { 8000.0f, -1000.0f, 8000.0f, 500.0f, 0x1, 0x0 },
+        { 7000.0f, -1000.0f, 7000.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BD5AF8_game_task[2] = {
@@ -5907,8 +6027,11 @@ u32 D_09BD5BB0_game_task[4] = {
     0x45BB8000, 0x00000000, 0x461C4000, 0x00000000,
 };
 
-u32 D_09BD5BC0_game_task[2] = {
-    0x0258FFFF, 0x00000000,
+UnkRec8 D_09BD5BC0_game_task = {
+    {
+        { -1, 0x258 },
+    },
+    0x00000000,
 };
 
 UnkRec4_A D_09BD5BC8_game_task[4] = {
@@ -6591,21 +6714,31 @@ void *D_09BD6E88_game_task[24] = {
     &D_09BD6E50_game_task, &D_09C12328_game_task, &D_09BD6E78_game_task, 0,
 };
 
-u32 D_09BD6EE8_game_task[22] = {
-    0x46160000, 0x446D8000, 0x4652F000, 0x46403000,
-    0x45070000, 0x46610000, 0x45E8D000, 0x44F00000,
-    0x45B54000, 0x45C4E000, 0x447F0000, 0x448C0000,
-    0x45F6E000, 0x44834000, 0x46593000, 0x461C4000,
-    0x443B8000, 0x44960000, 0x4612E000, 0x44228000,
-    0x46115000, 0x00000000,
+UnkRec58 D_09BD6EE8_game_task = {
+    {
+        { 9600.0f, 950.0f, 13500.0f },
+        { 12300.0f, 2160.0f, 14400.0f },
+        { 7450.0f, 1920.0f, 5800.0f },
+        { 6300.0f, 1020.0f, 1120.0f },
+        { 7900.0f, 1050.0f, 13900.0f },
+        { 10000.0f, 750.0f, 1200.0f },
+        { 9400.0f, 650.0f, 9300.0f },
+    },
+    0x00000000,
 };
 
-u32 D_09BD6F40_game_task[4] = {
-    0x45834000, 0x40C00000, 0x45960000, 0x00000000,
+UnkRec10 D_09BD6F40_game_task = {
+    {
+        { 4200.0f, 6.0f, 4800.0f },
+    },
+    0x00000000,
 };
 
-u32 D_09BD6F50_game_task[4] = {
-    0x45BB8000, 0x00000000, 0x45BB8000, 0x00000000,
+UnkRec10 D_09BD6F50_game_task = {
+    {
+        { 6000.0f, 0.0f, 6000.0f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BD6F60_game_task[2] = {
@@ -6613,9 +6746,11 @@ UnkRecC_A D_09BD6F60_game_task[2] = {
     { 9500.0f, 500.0f, 8500.0f },
 };
 
-u32 D_09BD6F78_game_task[6] = {
-    0x461AB000, 0x442F0000, 0x4620F000, 0x461DD000,
-    0x00000000, 0x4607F000,
+UnkRec18_2 D_09BD6F78_game_task = {
+    {
+        { 9900.0f, 700.0f, 10300.0f },
+    },
+    { 0x461DD000, 0x00000000, 0x4607F000 },
 };
 
 UnkRecC_A D_09BD6F90_game_task[2] = {
@@ -6623,11 +6758,15 @@ UnkRecC_A D_09BD6F90_game_task[2] = {
     { 9000.0f, 0.0f, 10700.0f },
 };
 
-u32 D_09BD6FA8_game_task[16] = {
-    0x45FA5000, 0x00000000, 0x45FAB000, 0x4602C400,
-    0x00000000, 0x460EE000, 0x46165400, 0x00000000,
-    0x461C9400, 0x46148800, 0x00000000, 0x4632FC00,
-    0x46069800, 0x00000000, 0x46345400, 0x00000000,
+UnkRec40 D_09BD6FA8_game_task = {
+    {
+        { 8010.0f, 0.0f, 8022.0f },
+        { 8369.0f, 0.0f, 9144.0f },
+        { 9621.0f, 0.0f, 10021.0f },
+        { 9506.0f, 0.0f, 11455.0f },
+        { 8614.0f, 0.0f, 11541.0f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BD6FE8_game_task[4] = {
@@ -6637,8 +6776,11 @@ UnkRecC_A D_09BD6FE8_game_task[4] = {
     { 8240.0f, 750.0f, 8700.0f },
 };
 
-u32 D_09BD7018_game_task[4] = {
-    0x45BB8000, 0x00000000, 0x45BB8000, 0x00000000,
+UnkRec10 D_09BD7018_game_task = {
+    {
+        { 6000.0f, 0.0f, 6000.0f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BD7028_game_task[2] = {
@@ -6655,14 +6797,19 @@ UnkRecC_A D_09BD7040_game_task[6] = {
     { 7976.0f, -81.0f, 6293.0f },
 };
 
-u32 D_09BD7088_game_task[28] = {
-    0x45B22000, 0x424C0000, 0x45CBC000, 0x45A5A000,
-    0x41F80000, 0x45CE4000, 0x45A5A000, 0x41F80000,
-    0x45CE4000, 0x45AE1000, 0x41B80000, 0x45D9D000,
-    0x45BEC666, 0x41200000, 0x45C25666, 0x45A5A000,
-    0x41F80000, 0x45CE4000, 0x45AE1000, 0x41B80000,
-    0x45D9D000, 0x45C67000, 0xC2A00000, 0x45866000,
-    0x45D95800, 0xC2A20000, 0x45834000, 0x00000000,
+UnkRec70 D_09BD7088_game_task = {
+    {
+        { 5700.0f, 51.0f, 6520.0f },
+        { 5300.0f, 31.0f, 6600.0f },
+        { 5300.0f, 31.0f, 6600.0f },
+        { 5570.0f, 23.0f, 6970.0f },
+        { 6104.8f, 10.0f, 6218.8f },
+        { 5300.0f, 31.0f, 6600.0f },
+        { 5570.0f, 23.0f, 6970.0f },
+        { 6350.0f, -80.0f, 4300.0f },
+        { 6955.0f, -81.0f, 4200.0f },
+    },
+    0x00000000,
 };
 
 UnkRec8_A D_09BD70F8_game_task[13] = {
@@ -7429,18 +7576,26 @@ s32 D_09BD8E20_game_task[4] = {
     5, 6, 14, 0,
 };
 
-u32 D_09BD8E30_game_task[16] = {
-    0x46384933, 0x42C6CCCD, 0x468FD466, 0x463CA266,
-    0x41EB3333, 0x469211CD, 0x463B6B9A, 0x00000000,
-    0x4694C49A, 0x46429F33, 0x00000000, 0x4695FF00,
-    0x463D88CD, 0x00000000, 0x469A5966, 0x00000000,
+UnkRec40 D_09BD8E30_game_task = {
+    {
+        { 11794.3f, 99.4f, 18410.2f },
+        { 12072.6f, 29.4f, 18696.9f },
+        { 11994.9f, 0.0f, 19042.3f },
+        { 12455.8f, 0.0f, 19199.5f },
+        { 12130.2f, 0.0f, 19756.7f },
+    },
+    0x00000000,
 };
 
-u32 D_09BD8E70_game_task[16] = {
-    0x463DA133, 0x4216CCCD, 0x468CB433, 0x4640AF9A,
-    0x4241999A, 0x468FF166, 0x463A2E00, 0x42040000,
-    0x46926A00, 0x463DF533, 0x410E6666, 0x46964D66,
-    0x46380B9A, 0x41B40000, 0x46992933, 0x00000000,
+UnkRec40 D_09BD8E70_game_task = {
+    {
+        { 12136.3f, 37.7f, 18010.1f },
+        { 12331.9f, 48.4f, 18424.7f },
+        { 11915.5f, 33.0f, 18741.0f },
+        { 12157.3f, 8.9f, 19238.7f },
+        { 11778.9f, 22.5f, 19604.6f },
+    },
+    0x00000000,
 };
 
 UnkRec8_A D_09BD8EB0_game_task[3] = {
@@ -9259,11 +9414,15 @@ UnkRecC_A D_09BDC2B8_game_task[4] = {
     { 10400.0f, 23.0f, 10800.0f },
 };
 
-u32 D_09BDC2E8_game_task[16] = {
-    0x461F6000, 0x00000000, 0x463D1000, 0x46435000,
-    0x00000000, 0x46403000, 0x4670A000, 0x00000000,
-    0x4673C000, 0x46840800, 0x00000000, 0x468A4800,
-    0x46834000, 0x00000000, 0x4699E800, 0x00000000,
+UnkRec40 D_09BDC2E8_game_task = {
+    {
+        { 10200.0f, 0.0f, 12100.0f },
+        { 12500.0f, 0.0f, 12300.0f },
+        { 15400.0f, 0.0f, 15600.0f },
+        { 16900.0f, 0.0f, 17700.0f },
+        { 16800.0f, 0.0f, 19700.0f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BDC328_game_task[4] = {
@@ -9273,11 +9432,15 @@ UnkRecC_A D_09BDC328_game_task[4] = {
     { 12000.0f, 0.0f, 9500.0f },
 };
 
-u32 D_09BDC358_game_task[16] = {
-    0x46435000, 0x00000000, 0x45ABE000, 0x46228000,
-    0x00000000, 0x45DDE000, 0x46192000, 0x00000000,
-    0x46435000, 0x4636D000, 0x00000000, 0x4657A000,
-    0x46147000, 0x00000000, 0x465C5000, 0x00000000,
+UnkRec40 D_09BDC358_game_task = {
+    {
+        { 12500.0f, 0.0f, 5500.0f },
+        { 10400.0f, 0.0f, 7100.0f },
+        { 9800.0f, 0.0f, 12500.0f },
+        { 11700.0f, 0.0f, 13800.0f },
+        { 9500.0f, 0.0f, 14100.0f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BDC398_game_task[4] = {
@@ -9296,11 +9459,15 @@ UnkRecC_A D_09BDC3C8_game_task[6] = {
     { 9929.0f, 297.0f, 11533.0f },
 };
 
-u32 D_09BDC410_game_task[16] = {
-    0x46111C00, 0xC4124000, 0x45D0B800, 0x4613C000,
-    0xC2740000, 0x460D7000, 0x462F4C00, 0xC2680000,
-    0x4625D400, 0x45DE7800, 0xC2780000, 0x461C7000,
-    0x459ED000, 0xC3370000, 0x46134000, 0x00000000,
+UnkRec40 D_09BDC410_game_task = {
+    {
+        { 9287.0f, -585.0f, 6679.0f },
+        { 9456.0f, -61.0f, 9052.0f },
+        { 11219.0f, -58.0f, 10613.0f },
+        { 7119.0f, -62.0f, 10012.0f },
+        { 5082.0f, -183.0f, 9424.0f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BDC450_game_task[6] = {
@@ -9312,11 +9479,15 @@ UnkRecC_A D_09BDC450_game_task[6] = {
     { 15168.0f, 1287.0f, 2650.0f },
 };
 
-u32 D_09BDC498_game_task[16] = {
-    0x45CF8000, 0x43350000, 0x465FAC00, 0x45D95800,
-    0x41200000, 0x464D6C00, 0x461C9000, 0x00000000,
-    0x46182000, 0x46267000, 0xC1C80000, 0x45AA5800,
-    0x462A3400, 0xC3B78000, 0x45680000, 0x00000000,
+UnkRec40 D_09BDC498_game_task = {
+    {
+        { 6640.0f, 181.0f, 14315.0f },
+        { 6955.0f, 10.0f, 13147.0f },
+        { 10020.0f, 0.0f, 9736.0f },
+        { 10652.0f, -25.0f, 5451.0f },
+        { 10893.0f, -367.0f, 3712.0f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BDC4D8_game_task[4] = {
@@ -9335,10 +9506,13 @@ UnkRecC_A D_09BDC508_game_task[6] = {
     { 7727.0f, -534.0f, 1555.0f },
 };
 
-u32 D_09BDC550_game_task[10] = {
-    0x45AD0000, 0x42480000, 0x45B49000, 0x4615DC00,
-    0x42480000, 0x46144400, 0x45C04800, 0x42480000,
-    0x465CC000, 0x00000000,
+UnkRec28 D_09BDC550_game_task = {
+    {
+        { 5536.0f, 50.0f, 5778.0f },
+        { 9591.0f, 50.0f, 9489.0f },
+        { 6153.0f, 50.0f, 14128.0f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BDC578_game_task[2] = {
@@ -9374,11 +9548,15 @@ UnkRecC_A D_09BDC620_game_task[4] = {
     { 12602.0f, 4.0f, 7372.0f },
 };
 
-u32 D_09BDC650_game_task[16] = {
-    0x463FD800, 0x00000000, 0xC3E10000, 0x4656BC00,
-    0x41980000, 0x4532E000, 0x4681C600, 0x40800000,
-    0x459D6800, 0x46980600, 0xC0A00000, 0x461E1C00,
-    0x469A9A00, 0x428C0000, 0x46845600, 0x00000000,
+UnkRec40 D_09BDC650_game_task = {
+    {
+        { 12278.0f, 0.0f, -450.0f },
+        { 13743.0f, 19.0f, 2862.0f },
+        { 16611.0f, 4.0f, 5037.0f },
+        { 19459.0f, -5.0f, 10119.0f },
+        { 19789.0f, 70.0f, 16939.0f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BDC690_game_task[6] = {
@@ -9390,18 +9568,26 @@ UnkRecC_A D_09BDC690_game_task[6] = {
     { 2667.0f, 49.0f, 3107.0f },
 };
 
-u32 D_09BDC6D8_game_task[16] = {
-    0x46475000, 0xC0C00000, 0x45C2D800, 0x463BC000,
-    0xC1100000, 0x45D9A800, 0x46327400, 0xC0800000,
-    0x460A9400, 0x463BD000, 0xC0400000, 0x46330000,
-    0x4654F800, 0xC1F80000, 0x46415800, 0x00000000,
+UnkRec40 D_09BDC6D8_game_task = {
+    {
+        { 12756.0f, -6.0f, 6235.0f },
+        { 12016.0f, -9.0f, 6965.0f },
+        { 11421.0f, -4.0f, 8869.0f },
+        { 12020.0f, -3.0f, 11456.0f },
+        { 13630.0f, -31.0f, 12374.0f },
+    },
+    0x00000000,
 };
 
-u32 D_09BDC718_game_task[16] = {
-    0x46977E00, 0x00000000, 0x45FF4800, 0x46912400,
-    0xC1900000, 0x4603D800, 0x4672A400, 0x41A80000,
-    0x45C1C800, 0x463E8C00, 0x00000000, 0x460DFC00,
-    0x46658400, 0xC0800000, 0x462D5000, 0x00000000,
+UnkRec40 D_09BDC718_game_task = {
+    {
+        { 19391.0f, 0.0f, 8169.0f },
+        { 18578.0f, -18.0f, 8438.0f },
+        { 15529.0f, 21.0f, 6201.0f },
+        { 12195.0f, 0.0f, 9087.0f },
+        { 14689.0f, -4.0f, 11092.0f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BDC758_game_task[6] = {
@@ -9431,42 +9617,61 @@ UnkRecC_A D_09BDC7E8_game_task[6] = {
     { 6473.0f, 0.0f, 13212.0f },
 };
 
-u32 D_09BDC830_game_task[10] = {
-    0x46142400, 0x3F800000, 0x45B84800, 0x46199400,
-    0x00000000, 0x45CCB000, 0x46540400, 0xC2800000,
-    0x4610BC00, 0x00000000,
+UnkRec28 D_09BDC830_game_task = {
+    {
+        { 9481.0f, 1.0f, 5897.0f },
+        { 9829.0f, 0.0f, 6550.0f },
+        { 13569.0f, -64.0f, 9263.0f },
+    },
+    0x00000000,
 };
 
-u32 D_09BDC858_game_task[16] = {
-    0x45A3D000, 0xC0E00000, 0x462C5C00, 0x45DB8800,
-    0xC0E00000, 0x46106800, 0x460FD800, 0xC0E00000,
-    0x460EB400, 0x46333800, 0xC0E00000, 0x45ED0800,
-    0x46324000, 0xC0E00000, 0x45C18800, 0x00000000,
+UnkRec40 D_09BDC858_game_task = {
+    {
+        { 5242.0f, -7.0f, 11031.0f },
+        { 7025.0f, -7.0f, 9242.0f },
+        { 9206.0f, -7.0f, 9133.0f },
+        { 11470.0f, -7.0f, 7585.0f },
+        { 11408.0f, -7.0f, 6193.0f },
+    },
+    0x00000000,
 };
 
-u32 D_09BDC898_game_task[16] = {
-    0x46576400, 0xC3818000, 0x465E7400, 0x4638B800,
-    0xC1000000, 0x46495800, 0x46429000, 0x40000000,
-    0x46162800, 0x4651D000, 0x40000000, 0x45B16000,
-    0x4672BC00, 0x43D28000, 0x4590D800, 0x00000000,
+UnkRec40 D_09BDC898_game_task = {
+    {
+        { 13785.0f, -259.0f, 14237.0f },
+        { 11822.0f, -8.0f, 12886.0f },
+        { 12452.0f, 2.0f, 9610.0f },
+        { 13428.0f, 2.0f, 5676.0f },
+        { 15535.0f, 421.0f, 4635.0f },
+    },
+    0x00000000,
 };
 
-u32 D_09BDC8D8_game_task[22] = {
-    0x46444400, 0x43170000, 0x458C1800, 0x462E7800,
-    0xC0E00000, 0x45A60000, 0x46151000, 0xC2D20000,
-    0x45EC7000, 0x45FD7000, 0xC2A40000, 0x46047000,
-    0x45E45800, 0xC29C0000, 0x45EF2000, 0x45A04000,
-    0xC28A0000, 0x45AE7800, 0x45053000, 0x42D20000,
-    0x45810800, 0x00000000,
+UnkRec58 D_09BDC8D8_game_task = {
+    {
+        { 12561.0f, 151.0f, 4483.0f },
+        { 11166.0f, -7.0f, 5312.0f },
+        { 9540.0f, -105.0f, 7566.0f },
+        { 8110.0f, -82.0f, 8476.0f },
+        { 7307.0f, -78.0f, 7652.0f },
+        { 5128.0f, -69.0f, 5583.0f },
+        { 2131.0f, 105.0f, 4129.0f },
+    },
+    0x00000000,
 };
 
-u32 D_09BDC930_game_task[22] = {
-    0x46032000, 0x43060000, 0x45682000, 0x46005C00,
-    0x40000000, 0x4595D000, 0x46023000, 0x40000000,
-    0x45EA7800, 0x46104800, 0x40000000, 0x46248400,
-    0x460B9C00, 0x40000000, 0x46478000, 0x460DC000,
-    0x40000000, 0x4668CC00, 0x46109400, 0xC3898000,
-    0x4681FC00, 0x00000000,
+UnkRec58 D_09BDC930_game_task = {
+    {
+        { 8392.0f, 134.0f, 3714.0f },
+        { 8215.0f, 2.0f, 4794.0f },
+        { 8332.0f, 2.0f, 7503.0f },
+        { 9234.0f, 2.0f, 10529.0f },
+        { 8935.0f, 2.0f, 12768.0f },
+        { 9072.0f, 2.0f, 14899.0f },
+        { 9253.0f, -275.0f, 16638.0f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BDC988_game_task[6] = {
@@ -9478,13 +9683,17 @@ UnkRecC_A D_09BDC988_game_task[6] = {
     { 9929.0f, -777.0f, 17344.0f },
 };
 
-u32 D_09BDC9D0_game_task[22] = {
-    0x465ADC00, 0x00000000, 0x462C4000, 0x46444400,
-    0x00000000, 0x46262000, 0x46132C00, 0x00000000,
-    0x46370400, 0x461E9800, 0x00000000, 0x4610C000,
-    0x46409C00, 0x40C00000, 0x45F9A000, 0x4648B400,
-    0x00000000, 0x45C1A000, 0x464EF800, 0x42740000,
-    0x45B3A800, 0x00000000,
+UnkRec58 D_09BDC9D0_game_task = {
+    {
+        { 14007.0f, 0.0f, 11024.0f },
+        { 12561.0f, 0.0f, 10632.0f },
+        { 9419.0f, 0.0f, 11713.0f },
+        { 10150.0f, 0.0f, 9264.0f },
+        { 12327.0f, 6.0f, 7988.0f },
+        { 12845.0f, 0.0f, 6196.0f },
+        { 13246.0f, 61.0f, 5749.0f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BDCA28_game_task[8] = {
@@ -9526,11 +9735,15 @@ UnkRecC_A D_09BDCB00_game_task[12] = {
     { 12749.3f, 700.0f, 12368.1f },
 };
 
-u32 D_09BDCB90_game_task[16] = {
-    0x464BF066, 0x00000000, 0x4670AA00, 0x464B5E66,
-    0x00000000, 0x465D0600, 0x46369666, 0x00000000,
-    0x46356000, 0x4613B733, 0xC1133333, 0x46391933,
-    0x45FEDD9A, 0x00000000, 0x4605C733, 0x00000000,
+UnkRec40 D_09BDCB90_game_task = {
+    {
+        { 13052.1f, 0.0f, 15402.5f },
+        { 13015.6f, 0.0f, 14145.5f },
+        { 11685.6f, 0.0f, 11608.0f },
+        { 9453.8f, -9.2f, 11846.3f },
+        { 8155.7f, 0.0f, 8561.8f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BDCBD0_game_task[6] = {
@@ -9542,14 +9755,19 @@ UnkRecC_A D_09BDCBD0_game_task[6] = {
     { 9860.0f, 0.0f, 12930.0f },
 };
 
-u32 D_09BDCC18_game_task[28] = {
-    0x45A4C733, 0x00000000, 0x464E8466, 0x45DB1A66,
-    0x00000000, 0x46390933, 0x45D448CD, 0x00000000,
-    0x4618B466, 0x4600ECCD, 0x00000000, 0x46045D33,
-    0x462C3533, 0x00000000, 0x4607AE00, 0x4646DD9A,
-    0x00000000, 0x46221666, 0x464E7066, 0x00000000,
-    0x4644B933, 0x4619AECD, 0x00000000, 0x463DA39A,
-    0x4661BECD, 0x00000000, 0x465A179A, 0x00000000,
+UnkRec70 D_09BDCC18_game_task = {
+    {
+        { 5272.9f, 0.0f, 13217.1f },
+        { 7011.3f, 0.0f, 11842.3f },
+        { 6793.1f, 0.0f, 9773.1f },
+        { 8251.2f, 0.0f, 8471.3f },
+        { 11021.3f, 0.0f, 8683.5f },
+        { 12727.4f, 0.0f, 10373.6f },
+        { 13212.1f, 0.0f, 12590.3f },
+        { 9835.7f, 0.0f, 12136.9f },
+        { 14447.7f, 0.0f, 13957.9f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BDCC88_game_task[6] = {
@@ -9561,14 +9779,19 @@ UnkRecC_A D_09BDCC88_game_task[6] = {
     { 6959.3f, 38.0f, 6852.9f },
 };
 
-u32 D_09BDCCD0_game_task[28] = {
-    0x46557933, 0x00000000, 0x45D89A66, 0x46489A00,
-    0x00000000, 0x4603EC00, 0x46437D33, 0x00000000,
-    0x46252266, 0x4654AA00, 0x00000000, 0x4636CD33,
-    0x46110800, 0x00000000, 0x463A44CD, 0x45C36400,
-    0x00000000, 0x46318ACD, 0x458F14CD, 0x00000000,
-    0x4620AD9A, 0x46126CCD, 0x00000000, 0x4619C39A,
-    0x455344CD, 0x00000000, 0x46154400, 0x00000000,
+UnkRec70 D_09BDCCD0_game_task = {
+    {
+        { 13662.3f, 0.0f, 6931.3f },
+        { 12838.5f, 0.0f, 8443.0f },
+        { 12511.3f, 0.0f, 10568.6f },
+        { 13610.5f, 0.0f, 11699.3f },
+        { 9282.0f, 0.0f, 11921.2f },
+        { 6252.5f, 0.0f, 11362.7f },
+        { 4578.6f, 0.0f, 10283.4f },
+        { 9371.2f, 0.0f, 9840.9f },
+        { 3380.3f, 0.0f, 9553.0f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BDCD40_game_task[8] = {
@@ -9582,32 +9805,45 @@ UnkRecC_A D_09BDCD40_game_task[8] = {
     { 98.0f, 0.0f, 7185.3f },
 };
 
-u32 D_09BDCDA0_game_task[22] = {
-    0x45787666, 0x42A9CCCD, 0x468C2F66, 0x4576D666,
-    0x00000000, 0x467F479A, 0x45B9DF33, 0x00000000,
-    0x4666B666, 0x45F1DCCD, 0x00000000, 0x463E12CD,
-    0x45F7F59A, 0x00000000, 0x45FB0B33, 0x4617D400,
-    0x00000000, 0x45BD0400, 0x4630EECD, 0x00000000,
-    0x45AEE19A, 0x00000000,
+UnkRec58 D_09BDCDA0_game_task = {
+    {
+        { 3975.4f, 84.9f, 17943.7f },
+        { 3949.4f, 0.0f, 16337.9f },
+        { 5947.9f, 0.0f, 14765.6f },
+        { 7739.6f, 0.0f, 12164.7f },
+        { 7934.7f, 0.0f, 8033.4f },
+        { 9717.0f, 0.0f, 6048.5f },
+        { 11323.7f, 0.0f, 5596.2f },
+    },
+    0x00000000,
 };
 
-u32 D_09BDCDF8_game_task[22] = {
-    0x461A7A00, 0x41200000, 0x45B6D666, 0x45FAD4CD,
-    0x41200000, 0x4608EA66, 0x461570CD, 0x41200000,
-    0x46261ACD, 0x4628B133, 0x41200000, 0x463AF400,
-    0x4639519A, 0x41200000, 0x46171ACD, 0x4612FE66,
-    0x41200000, 0x45EFD800, 0x45E4A4CD, 0x41200000,
-    0x45E9419A, 0x00000000,
+UnkRec58 D_09BDCDF8_game_task = {
+    {
+        { 9886.5f, 10.0f, 5850.8f },
+        { 8026.6f, 10.0f, 8762.6f },
+        { 9564.2f, 10.0f, 10630.7f },
+        { 10796.3f, 10.0f, 11965.0f },
+        { 11860.4f, 10.0f, 9670.7f },
+        { 9407.6f, 10.0f, 7675.0f },
+        { 7316.6f, 10.0f, 7464.2f },
+    },
+    0x00000000,
 };
 
-u32 D_09BDCE50_game_task[28] = {
-    0x46144C66, 0x42480000, 0x46635A66, 0x4604E266,
-    0x42480000, 0x46451A00, 0x4615BD9A, 0x42480000,
-    0x461E2CCD, 0x4637D400, 0x42480000, 0x463EB8CD,
-    0x46499CCD, 0x42480000, 0x46597A00, 0x461424CD,
-    0x42480000, 0x46663E00, 0x46175F9A, 0x42480000,
-    0x464F7133, 0x4604E266, 0x42480000, 0x46451A00,
-    0x45E1E000, 0x42480000, 0x46514E66, 0x00000000,
+UnkRec70 D_09BDCE50_game_task = {
+    {
+        { 9491.1f, 50.0f, 14550.6f },
+        { 8504.6f, 50.0f, 12614.5f },
+        { 9583.4f, 50.0f, 10123.2f },
+        { 11765.0f, 50.0f, 12206.2f },
+        { 12903.2f, 50.0f, 13918.5f },
+        { 9481.2f, 50.0f, 14735.5f },
+        { 9687.9f, 50.0f, 13276.3f },
+        { 8504.6f, 50.0f, 12614.5f },
+        { 7228.0f, 50.0f, 13395.6f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BDCEC0_game_task[10] = {
@@ -9623,26 +9859,36 @@ UnkRecC_A D_09BDCEC0_game_task[10] = {
     { 9986.7f, 10.0f, 12846.6f },
 };
 
-u32 D_09BDCF38_game_task[40] = {
-    0x4672DCCD, 0x4184CCCD, 0x43B4C000, 0x466DC99A,
-    0x423E0000, 0x4554C99A, 0x460574CD, 0x00000000,
-    0x45C7099A, 0x45DD6D9A, 0x416E6666, 0x461154CD,
-    0x45E17CCD, 0x40A00000, 0x4653019A, 0x4644A0CD,
-    0x425A0000, 0x46622C66, 0x46466C00, 0x4114CCCD,
-    0x46938966, 0x46466C00, 0x4114CCCD, 0x46938966,
-    0x4644A0CD, 0x425A0000, 0x46622C66, 0x4683BA33,
-    0x00000000, 0x45F37C00, 0x467FB733, 0x40B33333,
-    0x4598FE66, 0x466DC99A, 0x423E0000, 0x4554C99A,
-    0x4672DCCD, 0x4184CCCD, 0x43B4C000, 0x00000000,
+UnkRecA0 D_09BDCF38_game_task = {
+    {
+        { 15543.2f, 16.6f, 361.5f },
+        { 15218.4f, 47.5f, 3404.6f },
+        { 8541.2f, 0.0f, 6369.2f },
+        { 7085.7f, 14.9f, 9301.2f },
+        { 7215.6f, 5.0f, 13504.4f },
+        { 12584.2f, 54.5f, 14475.1f },
+        { 12699.0f, 9.3f, 18884.7f },
+        { 12699.0f, 9.3f, 18884.7f },
+        { 12584.2f, 54.5f, 14475.1f },
+        { 16861.1f, 0.0f, 7791.5f },
+        { 16365.8f, 5.6f, 4895.8f },
+        { 15218.4f, 47.5f, 3404.6f },
+        { 15543.2f, 16.6f, 361.5f },
+    },
+    0x00000000,
 };
 
-u32 D_09BDCFD8_game_task[22] = {
-    0x465F78CD, 0x00000000, 0x464E1400, 0x4637D99A,
-    0x00000000, 0x463F92CD, 0x46219533, 0x4258CCCD,
-    0x46372133, 0x45DDC800, 0x00000000, 0x462C4C00,
-    0x46385200, 0x00000000, 0x46126A66, 0x464DC866,
-    0x00000000, 0x45E16000, 0x4602C666, 0x00000000,
-    0x4636E800, 0x00000000,
+UnkRec58 D_09BDCFD8_game_task = {
+    {
+        { 14302.2f, 0.0f, 13189.0f },
+        { 11766.4f, 0.0f, 12260.7f },
+        { 10341.3f, 54.2f, 11720.3f },
+        { 7097.0f, 0.0f, 11027.0f },
+        { 11796.5f, 0.0f, 9370.6f },
+        { 13170.1f, 0.0f, 7212.0f },
+        { 8369.6f, 0.0f, 11706.0f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BDD030_game_task[8] = {
@@ -9691,33 +9937,47 @@ UnkRecC_A D_09BDD168_game_task[8] = {
     { 10410.2f, 0.0f, 15795.2f },
 };
 
-u32 D_09BDD1C8_game_task[22] = {
-    0x45D95000, 0x00000000, 0x46562ACD, 0x45FF3C00,
-    0x00000000, 0x46437F33, 0x461AAF9A, 0x00000000,
-    0x462D119A, 0x463DD79A, 0x00000000, 0x4619679A,
-    0x461D9D33, 0x00000000, 0x46146400, 0x45F1C333,
-    0x00000000, 0x461D0466, 0x45BD4C00, 0x00000000,
-    0x460EE59A, 0x00000000,
+UnkRec58 D_09BDD1C8_game_task = {
+    {
+        { 6954.0f, 0.0f, 13706.7f },
+        { 8167.5f, 0.0f, 12511.8f },
+        { 9899.9f, 0.0f, 11076.4f },
+        { 12149.9f, 0.0f, 9817.9f },
+        { 10087.3f, 0.0f, 9497.0f },
+        { 7736.4f, 0.0f, 10049.1f },
+        { 6057.5f, 0.0f, 9145.4f },
+    },
+    0x00000000,
 };
 
-u32 D_09BDD220_game_task[28] = {
-    0x4654C8CD, 0x00000000, 0x4614C800, 0x4636FACD,
-    0x00000000, 0x4609B8CD, 0x462E0133, 0x00000000,
-    0x4626B800, 0x461C6C66, 0x00000000, 0x4638A59A,
-    0x4612FC66, 0x00000000, 0x4612C333, 0x461D5000,
-    0x00000000, 0x46021466, 0x4618759A, 0x00000000,
-    0x45DB2A66, 0x460DA800, 0x00000000, 0x4594E333,
-    0x463A6533, 0x00000000, 0x466F7933, 0x00000000,
+UnkRec70 D_09BDD220_game_task = {
+    {
+        { 13618.2f, 0.0f, 9522.0f },
+        { 11710.7f, 0.0f, 8814.2f },
+        { 11136.3f, 0.0f, 10670.0f },
+        { 10011.1f, 0.0f, 11817.4f },
+        { 9407.1f, 0.0f, 9392.8f },
+        { 10068.0f, 0.0f, 8325.1f },
+        { 9757.4f, 0.0f, 7013.3f },
+        { 9066.0f, 0.0f, 4764.4f },
+        { 11929.3f, 0.0f, 15326.3f },
+    },
+    0x00000000,
 };
 
-u32 D_09BDD290_game_task[28] = {
-    0x463D9200, 0x41F26666, 0x46486F9A, 0x461EA39A,
-    0x41E80000, 0x4645B200, 0x45F7959A, 0x41E80000,
-    0x4624B800, 0x460C5733, 0x41E80000, 0x45EFB99A,
-    0x46275266, 0x41E80000, 0x45D23266, 0x464F3D33,
-    0x41FD999A, 0x45E8D59A, 0x46584C66, 0x41E80000,
-    0x461B4200, 0x464A559A, 0x41E80000, 0x4635459A,
-    0x4628B400, 0x421E0000, 0x45A17C00, 0x00000000,
+UnkRec70 D_09BDD290_game_task = {
+    {
+        { 12132.5f, 30.3f, 12827.9f },
+        { 10152.9f, 29.0f, 12652.5f },
+        { 7922.7f, 29.0f, 10542.0f },
+        { 8981.8f, 29.0f, 7671.2f },
+        { 10708.6f, 29.0f, 6726.3f },
+        { 13263.3f, 31.7f, 7450.7f },
+        { 13843.1f, 29.0f, 9936.5f },
+        { 12949.4f, 29.0f, 11601.4f },
+        { 10797.0f, 39.5f, 5167.5f },
+    },
+    0x00000000,
 };
 
 UnkRec8_A D_09BDD300_game_task[54] = {
@@ -9816,44 +10076,47 @@ UnkRec18_A D_09BDD608_game_task[2] = {
     { 0x26, 0x6, &D_09BDD590_game_task, 13900.0f, 0.0f, 10600.0f, 0x1, 0x0 },
 };
 
-u32 D_09BDD638_game_task[26] = {
-    0x46629000, 0x43160000, 0x45EA6000, 0x43FA0000,
-    0x00000001, 0x46435000, 0x00000000, 0x46034000,
-    0x43480000, 0x00000001, 0x46322000, 0x00000000,
-    0x46066000, 0x43480000, 0x00000001, 0x4619C000,
-    0x00000000, 0x46273000, 0x43FA0000, 0x00000001,
-    0x46025000, 0x00000000, 0x462F0000, 0x43FA0000,
-    0x00000001, 0x00000000,
+UnkRec68 D_09BDD638_game_task = {
+    {
+        { 14500.0f, 150.0f, 7500.0f, 500.0f, 0x1, 0x0 },
+        { 12500.0f, 0.0f, 8400.0f, 200.0f, 0x1, 0x0 },
+        { 11400.0f, 0.0f, 8600.0f, 200.0f, 0x1, 0x0 },
+        { 9840.0f, 0.0f, 10700.0f, 500.0f, 0x1, 0x0 },
+        { 8340.0f, 0.0f, 11200.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BDD6A0_game_task[1] = {
     { 0x21, 0x5, &D_09BDD638_game_task, 10400.0f, 0.0f, 12000.0f, 0x4000, 0x0 },
 };
 
-u32 D_09BDD6B8_game_task[36] = {
-    0x465F7000, 0x00000000, 0x4604D000, 0x43FA0000,
-    0x00000001, 0x46642000, 0x00000000, 0x4612E000,
-    0x43FA0000, 0x00000001, 0x465DE000, 0x00000000,
-    0x46228000, 0x43FA0000, 0x00000001, 0x46559800,
-    0x00000000, 0x4639A000, 0x43FA0000, 0x00000001,
-    0x46548000, 0x00000000, 0x465DE000, 0x43FA0000,
-    0x00000001, 0x4644E000, 0x00000000, 0x46872800,
-    0x43FA0000, 0x00000001, 0x4634F000, 0x00000000,
-    0x468D6800, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec90 D_09BDD6B8_game_task = {
+    {
+        { 14300.0f, 0.0f, 8500.0f, 500.0f, 0x1, 0x0 },
+        { 14600.0f, 0.0f, 9400.0f, 500.0f, 0x1, 0x0 },
+        { 14200.0f, 0.0f, 10400.0f, 500.0f, 0x1, 0x0 },
+        { 13670.0f, 0.0f, 11880.0f, 500.0f, 0x1, 0x0 },
+        { 13600.0f, 0.0f, 14200.0f, 500.0f, 0x1, 0x0 },
+        { 12600.0f, 0.0f, 17300.0f, 500.0f, 0x1, 0x0 },
+        { 11580.0f, 0.0f, 18100.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BDD748_game_task[1] = {
     { 0x21, 0x7, &D_09BDD6B8_game_task, 17000.0f, 0.0f, 20000.0f, 0x8000, 0x0 },
 };
 
-u32 D_09BDD760_game_task[26] = {
-    0x461C1400, 0x00000000, 0x462B7C00, 0x43FA0000,
-    0x00010001, 0x4619A800, 0x00000000, 0x461FEC00,
-    0x43FA0000, 0x00000001, 0x4618E400, 0x00000000,
-    0x46163000, 0x43FA0000, 0x00000001, 0x45E99800,
-    0x00000000, 0x46228C00, 0x43FA0000, 0x00000001,
-    0x45B8C000, 0xC3120000, 0x462BE800, 0x43FA0000,
-    0x00000001, 0x00000000,
+UnkRec68 D_09BDD760_game_task = {
+    {
+        { 9989.0f, 0.0f, 10975.0f, 500.0f, 0x1, 0x1 },
+        { 9834.0f, 0.0f, 10235.0f, 500.0f, 0x1, 0x0 },
+        { 9785.0f, 0.0f, 9612.0f, 500.0f, 0x1, 0x0 },
+        { 7475.0f, 0.0f, 10403.0f, 500.0f, 0x1, 0x0 },
+        { 5912.0f, -146.0f, 11002.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec14_A D_09BDD7C8_game_task[4] = {
@@ -9875,11 +10138,13 @@ UnkRec14_A D_09BDD848_game_task[4] = {
     { 11219.0f, -58.0f, 10613.0f, 500.0f, 0x1, 0x0 },
 };
 
-u32 D_09BDD898_game_task[16] = {
-    0x46111C00, 0xC4124000, 0x45D0B800, 0x43FA0000,
-    0x00000001, 0x4613C000, 0xC2740000, 0x460D7000,
-    0x43FA0000, 0x00000001, 0x45DE7800, 0xC2780000,
-    0x461C7000, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BDD898_game_task = {
+    {
+        { 9287.0f, -585.0f, 6679.0f, 500.0f, 0x1, 0x0 },
+        { 9456.0f, -61.0f, 9052.0f, 500.0f, 0x1, 0x0 },
+        { 7119.0f, -62.0f, 10012.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BDD8D8_game_task[2] = {
@@ -9898,24 +10163,26 @@ UnkRec18_A D_09BDD958_game_task[1] = {
     { 0x77, 0x4, &D_09BDD908_game_task, 10976.0f, -151.0f, 6692.0f, 0x238E, 0x0 },
 };
 
-u32 D_09BDD970_game_task[26] = {
-    0x462A3400, 0xC3B78000, 0x45680000, 0x43FA0000,
-    0x00000001, 0x46267000, 0xC1C80000, 0x45AA5800,
-    0x43FA0000, 0x00000001, 0x461C9000, 0x00000000,
-    0x46182000, 0x43FA0000, 0x00000001, 0x45D95800,
-    0x41200000, 0x464D6C00, 0x43FA0000, 0x00000001,
-    0x45CF8000, 0x43350000, 0x465FAC00, 0x43FA0000,
-    0x00000001, 0x00000000,
+UnkRec68 D_09BDD970_game_task = {
+    {
+        { 10893.0f, -367.0f, 3712.0f, 500.0f, 0x1, 0x0 },
+        { 10652.0f, -25.0f, 5451.0f, 500.0f, 0x1, 0x0 },
+        { 10020.0f, 0.0f, 9736.0f, 500.0f, 0x1, 0x0 },
+        { 6955.0f, 10.0f, 13147.0f, 500.0f, 0x1, 0x0 },
+        { 6640.0f, 181.0f, 14315.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BDD9D8_game_task[26] = {
-    0x45CF8000, 0x43350000, 0x465FAC00, 0x43FA0000,
-    0x00000001, 0x45D95800, 0x41200000, 0x464D6C00,
-    0x43FA0000, 0x00000001, 0x461C9000, 0x00000000,
-    0x46182000, 0x43FA0000, 0x00000001, 0x46267000,
-    0xC1C80000, 0x45AA5800, 0x43FA0000, 0x00000001,
-    0x462A3400, 0xC3B78000, 0x45680000, 0x43FA0000,
-    0x00000001, 0x00000000,
+UnkRec68 D_09BDD9D8_game_task = {
+    {
+        { 6640.0f, 181.0f, 14315.0f, 500.0f, 0x1, 0x0 },
+        { 6955.0f, 10.0f, 13147.0f, 500.0f, 0x1, 0x0 },
+        { 10020.0f, 0.0f, 9736.0f, 500.0f, 0x1, 0x0 },
+        { 10652.0f, -25.0f, 5451.0f, 500.0f, 0x1, 0x0 },
+        { 10893.0f, -367.0f, 3712.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BDDA40_game_task[2] = {
@@ -9981,19 +10248,19 @@ UnkRec18_A D_09BDDCA0_game_task[1] = {
     { 0x8E, 0x2, &D_09BDDC78_game_task, 2916.0f, 49.0f, 3029.0f, 0x1800, 0x0 },
 };
 
-u32 D_09BDDCB8_game_task[46] = {
-    0x4677B000, 0x43D40000, 0x44504000, 0x43FA0000,
-    0x00000001, 0x466EBC00, 0x43D40000, 0x44F26000,
-    0x43FA0000, 0x00000001, 0x464F4000, 0x43BF8000,
-    0x451D5000, 0x43FA0000, 0x00000001, 0x461FE000,
-    0x43060000, 0x454F0000, 0x43FA0000, 0x00000001,
-    0x45FA2800, 0x42380000, 0x458A1000, 0x43FA0000,
-    0x00000001, 0x4602B400, 0x423C0000, 0x45CE6000,
-    0x43FA0000, 0x00000001, 0x45FAF000, 0x423C0000,
-    0x461F3400, 0x43FA0000, 0x00010001, 0x45E29000,
-    0x44128000, 0x461DF000, 0x43FA0000, 0x00000001,
-    0x45855000, 0x44128000, 0x461CF800, 0x43FA0000,
-    0x00000001, 0x00000000,
+UnkRecB8 D_09BDDCB8_game_task = {
+    {
+        { 15852.0f, 424.0f, 833.0f, 500.0f, 0x1, 0x0 },
+        { 15279.0f, 424.0f, 1939.0f, 500.0f, 0x1, 0x0 },
+        { 13264.0f, 383.0f, 2517.0f, 500.0f, 0x1, 0x0 },
+        { 10232.0f, 134.0f, 3312.0f, 500.0f, 0x1, 0x0 },
+        { 8005.0f, 46.0f, 4418.0f, 500.0f, 0x1, 0x0 },
+        { 8365.0f, 47.0f, 6604.0f, 500.0f, 0x1, 0x0 },
+        { 8030.0f, 47.0f, 10189.0f, 500.0f, 0x1, 0x1 },
+        { 7250.0f, 586.0f, 10108.0f, 500.0f, 0x1, 0x0 },
+        { 4266.0f, 586.0f, 10046.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BDDD70_game_task[1] = {
@@ -10011,11 +10278,13 @@ UnkRec18_A D_09BDDDD8_game_task[1] = {
     { 0x90, 0x4, &D_09BDDD88_game_task, 4283.0f, 586.0f, 11759.0f, 0x8800, 0x0 },
 };
 
-u32 D_09BDDDF0_game_task[16] = {
-    0x46316800, 0x42E00000, 0x4685AE00, 0x43FA0000,
-    0x00000001, 0x462E8000, 0x00000000, 0x466E7C00,
-    0x43FA0000, 0x00000001, 0x46308C00, 0x40C00000,
-    0x460E2800, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BDDDF0_game_task = {
+    {
+        { 11354.0f, 112.0f, 17111.0f, 500.0f, 0x1, 0x0 },
+        { 11168.0f, 0.0f, 15263.0f, 500.0f, 0x1, 0x0 },
+        { 11299.0f, 6.0f, 9098.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BDDE30_game_task[1] = {
@@ -10063,18 +10332,22 @@ UnkRec18_A D_09BDDFD0_game_task[1] = {
     { 0x31, 0x4, &D_09BDDF80_game_task, 12756.0f, -6.0f, 6235.0f, 0xE400, 0x0 },
 };
 
-u32 D_09BDDFE8_game_task[16] = {
-    0x4654F800, 0xC1F80000, 0x46415800, 0x43FA0000,
-    0x00000001, 0x463BD000, 0xC0400000, 0x46330000,
-    0x43FA0000, 0x00000001, 0x46327400, 0xC0800000,
-    0x460A9400, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BDDFE8_game_task = {
+    {
+        { 13630.0f, -31.0f, 12374.0f, 500.0f, 0x1, 0x0 },
+        { 12020.0f, -3.0f, 11456.0f, 500.0f, 0x1, 0x0 },
+        { 11421.0f, -4.0f, 8869.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BDE028_game_task[16] = {
-    0x46475000, 0xC0C00000, 0x45C2D800, 0x43FA0000,
-    0x00000001, 0x463BC000, 0xC1100000, 0x45D9A800,
-    0x43FA0000, 0x00000001, 0x46327400, 0xC0800000,
-    0x460A9400, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BDE028_game_task = {
+    {
+        { 12756.0f, -6.0f, 6235.0f, 500.0f, 0x1, 0x0 },
+        { 12016.0f, -9.0f, 6965.0f, 500.0f, 0x1, 0x0 },
+        { 11421.0f, -4.0f, 8869.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BDE068_game_task[2] = {
@@ -10082,32 +10355,37 @@ UnkRec18_A D_09BDE068_game_task[2] = {
     { 0x30, 0x3, &D_09BDE028_game_task, 2667.0f, 49.0f, 3107.0f, 0x1800, 0x0 },
 };
 
-u32 D_09BDE098_game_task[26] = {
-    0x46977E00, 0x00000000, 0x45FF4800, 0x43FA0000,
-    0x00000001, 0x46912400, 0xC1900000, 0x4603D800,
-    0x43FA0000, 0x00000001, 0x463E8C00, 0x00000000,
-    0x460DFC00, 0x43FA0000, 0x00000001, 0x460B57E1,
-    0x42190000, 0x45F6708F, 0x43FA0000, 0x00000001,
-    0x458F1785, 0x00000000, 0x45D79DC3, 0x43FA0000,
-    0x00000001, 0x00000000,
+UnkRec68 D_09BDE098_game_task = {
+    {
+        { 19391.0f, 0.0f, 8169.0f, 500.0f, 0x1, 0x0 },
+        { 18578.0f, -18.0f, 8438.0f, 500.0f, 0x1, 0x0 },
+        { 12195.0f, 0.0f, 9087.0f, 500.0f, 0x1, 0x0 },
+        { 8917.97f, 38.25f, 7886.07f, 500.0f, 0x1, 0x0 },
+        { 4578.94f, 0.0f, 6899.72f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BDE100_game_task[1] = {
     { 0x34, 0x5, &D_09BDE098_game_task, 11480.0f, 56.0f, 16505.0f, 0x8800, 0x0 },
 };
 
-u32 D_09BDE118_game_task[16] = {
-    0x46339800, 0x424C0000, 0x45A8E800, 0x43FA0000,
-    0x00000001, 0x46371800, 0xBF800000, 0x45E1F800,
-    0x43FA0000, 0x00000001, 0x464C3000, 0x00000000,
-    0x463D9800, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BDE118_game_task = {
+    {
+        { 11494.0f, 51.0f, 5405.0f, 500.0f, 0x1, 0x0 },
+        { 11718.0f, -1.0f, 7231.0f, 500.0f, 0x1, 0x0 },
+        { 13068.0f, 0.0f, 12134.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BDE158_game_task[16] = {
-    0x46336000, 0x42600000, 0x4680F200, 0x43FA0000,
-    0x00000001, 0x464C3000, 0x00000000, 0x463D9800,
-    0x43FA0000, 0x00000001, 0x4642F800, 0x00000000,
-    0x46174C00, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BDE158_game_task = {
+    {
+        { 11480.0f, 56.0f, 16505.0f, 500.0f, 0x1, 0x0 },
+        { 13068.0f, 0.0f, 12134.0f, 500.0f, 0x1, 0x0 },
+        { 12478.0f, 0.0f, 9683.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BDE198_game_task[2] = {
@@ -10168,11 +10446,13 @@ UnkRec18_A D_09BDE3B8_game_task[2] = {
     { 0xA0, 0x2, &D_09BDE390_game_task, 5242.0f, -7.0f, 11031.0f, 0x4000, 0x0 },
 };
 
-u32 D_09BDE3E8_game_task[16] = {
-    0x46324000, 0xC0E00000, 0x45C18800, 0x43FA0000,
-    0x00000001, 0x46333800, 0xC0E00000, 0x45ED0800,
-    0x43FA0000, 0x00000001, 0x460FD800, 0xC0E00000,
-    0x460EB400, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BDE3E8_game_task = {
+    {
+        { 11408.0f, -7.0f, 6193.0f, 500.0f, 0x1, 0x0 },
+        { 11470.0f, -7.0f, 7585.0f, 500.0f, 0x1, 0x0 },
+        { 9206.0f, -7.0f, 9133.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec14_A D_09BDE428_game_task[4] = {
@@ -10187,11 +10467,13 @@ UnkRec18_A D_09BDE478_game_task[2] = {
     { 0x9E, 0x4, &D_09BDE428_game_task, 13569.0f, -64.0f, 9263.0f, 0xC800, 0x0 },
 };
 
-u32 D_09BDE4A8_game_task[16] = {
-    0x46576400, 0xC3818000, 0x465E7400, 0x43FA0000,
-    0x00000001, 0x4638B800, 0xC1000000, 0x46495800,
-    0x43FA0000, 0x00000001, 0x46429000, 0x40000000,
-    0x46162800, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BDE4A8_game_task = {
+    {
+        { 13785.0f, -259.0f, 14237.0f, 500.0f, 0x1, 0x0 },
+        { 11822.0f, -8.0f, 12886.0f, 500.0f, 0x1, 0x0 },
+        { 12452.0f, 2.0f, 9610.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec14_A D_09BDE4E8_game_task[4] = {
@@ -10206,14 +10488,15 @@ UnkRec18_A D_09BDE538_game_task[2] = {
     { 0xA8, 0x4, &D_09BDE4E8_game_task, 2063.0f, -923.0f, 16190.0f, 0x7000, 0x0 },
 };
 
-u32 D_09BDE568_game_task[26] = {
-    0x45053000, 0x42D20000, 0x45810800, 0x43FA0000,
-    0x00000001, 0x45A04000, 0xC28A0000, 0x45AE7800,
-    0x43FA0000, 0x00000001, 0x45E45800, 0xC29C0000,
-    0x45EF2000, 0x43FA0000, 0x00000001, 0x45FD7000,
-    0xC2A40000, 0x46047000, 0x43FA0000, 0x00000001,
-    0x46151000, 0xC2D20000, 0x45EC7000, 0x43FA0000,
-    0x00000001, 0x00000000,
+UnkRec68 D_09BDE568_game_task = {
+    {
+        { 2131.0f, 105.0f, 4129.0f, 500.0f, 0x1, 0x0 },
+        { 5128.0f, -69.0f, 5583.0f, 500.0f, 0x1, 0x0 },
+        { 7307.0f, -78.0f, 7652.0f, 500.0f, 0x1, 0x0 },
+        { 8110.0f, -82.0f, 8476.0f, 500.0f, 0x1, 0x0 },
+        { 9540.0f, -105.0f, 7566.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec14_A D_09BDE5D0_game_task[4] = {
@@ -10275,16 +10558,17 @@ UnkRec14_A D_09BDE7F0_game_task[6] = {
     { 12561.0f, 0.0f, 10632.0f, 500.0f, 0x1, 0x0 },
 };
 
-u32 D_09BDE868_game_task[36] = {
-    0x465ADC00, 0x00000000, 0x462C4000, 0x43FA0000,
-    0x00000001, 0x46444400, 0x00000000, 0x46262000,
-    0x43FA0000, 0x00000001, 0x46132C00, 0x00000000,
-    0x46370400, 0x43FA0000, 0x00000001, 0x461E9800,
-    0x00000000, 0x4610C000, 0x43FA0000, 0x00000001,
-    0x46409C00, 0x40C00000, 0x45F9A000, 0x43FA0000,
-    0x00000001, 0x4648B400, 0x00000000, 0x45C1A000,
-    0x43FA0000, 0x00000001, 0x460AEC00, 0x00000000,
-    0x4665C800, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec90 D_09BDE868_game_task = {
+    {
+        { 14007.0f, 0.0f, 11024.0f, 500.0f, 0x1, 0x0 },
+        { 12561.0f, 0.0f, 10632.0f, 500.0f, 0x1, 0x0 },
+        { 9419.0f, 0.0f, 11713.0f, 500.0f, 0x1, 0x0 },
+        { 10150.0f, 0.0f, 9264.0f, 500.0f, 0x1, 0x0 },
+        { 12327.0f, 6.0f, 7988.0f, 500.0f, 0x1, 0x0 },
+        { 12845.0f, 0.0f, 6196.0f, 500.0f, 0x1, 0x0 },
+        { 8891.0f, 0.0f, 14706.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BDE8F8_game_task[2] = {
@@ -10292,28 +10576,30 @@ UnkRec18_A D_09BDE8F8_game_task[2] = {
     { 0x64, 0x7, &D_09BDE868_game_task, 5035.0f, 0.0f, 12304.0f, 0x5000, 0x0 },
 };
 
-u32 D_09BDE928_game_task[36] = {
-    0x45D43800, 0x43650000, 0x45E57000, 0x43FA0000,
-    0x00000001, 0x45D8D800, 0x43A88000, 0x46093400,
-    0x43FA0000, 0x00000001, 0x45D66000, 0x438A8000,
-    0x46234400, 0x43FA0000, 0x00000001, 0x461E6C00,
-    0x439F8000, 0x46150800, 0x43FA0000, 0x00000001,
-    0x46404000, 0x439E0000, 0x461BD000, 0x43FA0000,
-    0x00000001, 0x4652F000, 0x43C58000, 0x45FE3000,
-    0x43FA0000, 0x00000001, 0x4669FC00, 0x43BE0000,
-    0x45D6D000, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec90 D_09BDE928_game_task = {
+    {
+        { 6791.0f, 229.0f, 7342.0f, 500.0f, 0x1, 0x0 },
+        { 6939.0f, 337.0f, 8781.0f, 500.0f, 0x1, 0x0 },
+        { 6860.0f, 277.0f, 10449.0f, 500.0f, 0x1, 0x0 },
+        { 10139.0f, 319.0f, 9538.0f, 500.0f, 0x1, 0x0 },
+        { 12304.0f, 316.0f, 9972.0f, 500.0f, 0x1, 0x0 },
+        { 13500.0f, 395.0f, 8134.0f, 500.0f, 0x1, 0x0 },
+        { 14975.0f, 380.0f, 6874.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BDE9B8_game_task[36] = {
-    0x46719800, 0x43AD0000, 0x45C1E000, 0x43FA0000,
-    0x00000001, 0x4669FC00, 0x43BE0000, 0x45D6D000,
-    0x43FA0000, 0x00000001, 0x4652F000, 0x43C58000,
-    0x45FE3000, 0x43FA0000, 0x00000001, 0x46404000,
-    0x439E0000, 0x461BD000, 0x43FA0000, 0x00000001,
-    0x461E6C00, 0x439F8000, 0x46150800, 0x43FA0000,
-    0x00000001, 0x45D66000, 0x438A8000, 0x46234400,
-    0x43FA0000, 0x00000001, 0x45D8D800, 0x43A88000,
-    0x46093400, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec90 D_09BDE9B8_game_task = {
+    {
+        { 15462.0f, 346.0f, 6204.0f, 500.0f, 0x1, 0x0 },
+        { 14975.0f, 380.0f, 6874.0f, 500.0f, 0x1, 0x0 },
+        { 13500.0f, 395.0f, 8134.0f, 500.0f, 0x1, 0x0 },
+        { 12304.0f, 316.0f, 9972.0f, 500.0f, 0x1, 0x0 },
+        { 10139.0f, 319.0f, 9538.0f, 500.0f, 0x1, 0x0 },
+        { 6860.0f, 277.0f, 10449.0f, 500.0f, 0x1, 0x0 },
+        { 6939.0f, 337.0f, 8781.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BDEA48_game_task[2] = {
@@ -10321,34 +10607,34 @@ UnkRec18_A D_09BDEA48_game_task[2] = {
     { 0x64, 0x7, &D_09BDE9B8_game_task, 10754.0f, 36.0f, 3344.0f, 0xFE00, 0x0 },
 };
 
-u32 D_09BDEA78_game_task[46] = {
-    0x459D5800, 0x00000000, 0x46404000, 0x43FA0000,
-    0x00000001, 0x45BD3000, 0x00000000, 0x463DF800,
-    0x43FA0000, 0x00000001, 0x4606B400, 0x00000000,
-    0x46390C00, 0x43FA0000, 0x00000001, 0x461A2C00,
-    0x00000000, 0x4622F400, 0x43FA0000, 0x00000001,
-    0x45E9C800, 0x00000000, 0x46119000, 0x43FA0000,
-    0x00000001, 0x45D0C800, 0x00000000, 0x45EC9800,
-    0x43FA0000, 0x00000001, 0x46094000, 0x00000000,
-    0x45C9B800, 0x43FA0000, 0x00000001, 0x462B2400,
-    0x00000000, 0x45AF3000, 0x43FA0000, 0x00000001,
-    0x46280800, 0x42100000, 0x45510000, 0x43FA0000,
-    0x00000001, 0x00000000,
+UnkRecB8 D_09BDEA78_game_task = {
+    {
+        { 5035.0f, 0.0f, 12304.0f, 500.0f, 0x1, 0x0 },
+        { 6054.0f, 0.0f, 12158.0f, 500.0f, 0x1, 0x0 },
+        { 8621.0f, 0.0f, 11843.0f, 500.0f, 0x1, 0x0 },
+        { 9867.0f, 0.0f, 10429.0f, 500.0f, 0x1, 0x0 },
+        { 7481.0f, 0.0f, 9316.0f, 500.0f, 0x1, 0x0 },
+        { 6681.0f, 0.0f, 7571.0f, 500.0f, 0x1, 0x0 },
+        { 8784.0f, 0.0f, 6455.0f, 500.0f, 0x1, 0x0 },
+        { 10953.0f, 0.0f, 5606.0f, 500.0f, 0x1, 0x0 },
+        { 10754.0f, 36.0f, 3344.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BDEB30_game_task[46] = {
-    0x4626EC00, 0x42DE0000, 0x4527C000, 0x43FA0000,
-    0x00000001, 0x46280800, 0x42100000, 0x45510000,
-    0x43FA0000, 0x00000001, 0x462B2400, 0x00000000,
-    0x45AF3000, 0x43FA0000, 0x00000001, 0x46094000,
-    0x00000000, 0x45C9B800, 0x43FA0000, 0x00000001,
-    0x45D0C800, 0x00000000, 0x45EC9800, 0x43FA0000,
-    0x00000001, 0x45E9C800, 0x00000000, 0x46119000,
-    0x43FA0000, 0x00000001, 0x461A2C00, 0x00000000,
-    0x4622F400, 0x43FA0000, 0x00000001, 0x4606B400,
-    0x00000000, 0x46390C00, 0x43FA0000, 0x00000001,
-    0x45BD3000, 0x00000000, 0x463DF800, 0x43FA0000,
-    0x00000001, 0x00000000,
+UnkRecB8 D_09BDEB30_game_task = {
+    {
+        { 10683.0f, 111.0f, 2684.0f, 500.0f, 0x1, 0x0 },
+        { 10754.0f, 36.0f, 3344.0f, 500.0f, 0x1, 0x0 },
+        { 10953.0f, 0.0f, 5606.0f, 500.0f, 0x1, 0x0 },
+        { 8784.0f, 0.0f, 6455.0f, 500.0f, 0x1, 0x0 },
+        { 6681.0f, 0.0f, 7571.0f, 500.0f, 0x1, 0x0 },
+        { 7481.0f, 0.0f, 9316.0f, 500.0f, 0x1, 0x0 },
+        { 9867.0f, 0.0f, 10429.0f, 500.0f, 0x1, 0x0 },
+        { 8621.0f, 0.0f, 11843.0f, 500.0f, 0x1, 0x0 },
+        { 6054.0f, 0.0f, 12158.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BDEBE8_game_task[2] = {
@@ -10370,14 +10656,15 @@ UnkRec14_A D_09BDEC68_game_task[4] = {
     { 9592.0f, 0.0f, 11069.7f, 500.0f, 0x1, 0x0 },
 };
 
-u32 D_09BDECB8_game_task[26] = {
-    0x45F80D9A, 0x42BE999A, 0x45F6E8CD, 0x43FA0000,
-    0x00010001, 0x45F85000, 0x42C0999A, 0x4602C466,
-    0x43FA0000, 0x00010001, 0x45F74CCD, 0x00000000,
-    0x460D2733, 0x43FA0000, 0x00000001, 0x45E60800,
-    0x00000000, 0x4629A39A, 0x43FA0000, 0x00000001,
-    0x45CF299A, 0x00000000, 0x461B7B33, 0x43FA0000,
-    0x00000001, 0x00000000,
+UnkRec68 D_09BDECB8_game_task = {
+    {
+        { 7937.7f, 95.3f, 7901.1f, 500.0f, 0x1, 0x1 },
+        { 7946.0f, 96.3f, 8369.1f, 500.0f, 0x1, 0x1 },
+        { 7913.6f, 0.0f, 9033.8f, 500.0f, 0x1, 0x0 },
+        { 7361.0f, 0.0f, 10856.9f, 500.0f, 0x1, 0x0 },
+        { 6629.2f, 0.0f, 9950.8f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BDED20_game_task[3] = {
@@ -10386,28 +10673,30 @@ UnkRec18_A D_09BDED20_game_task[3] = {
     { 0xD3, 0x5, &D_09BDECB8_game_task, 3975.0f, 84.9f, 17943.4f, 0x7BBC, 0x0 },
 };
 
-u32 D_09BDED68_game_task[26] = {
-    0x464BF066, 0x00000000, 0x4670AA00, 0x43FA0000,
-    0x00000001, 0x464B5E66, 0x00000000, 0x465D0600,
-    0x43FA0000, 0x00000001, 0x46369666, 0x00000000,
-    0x46356000, 0x43FA0000, 0x00000001, 0x4613B733,
-    0xC1133333, 0x46391933, 0x43FA0000, 0x00000001,
-    0x45FEDD9A, 0x00000000, 0x4605C733, 0x43FA0000,
-    0x00000001, 0x00000000,
+UnkRec68 D_09BDED68_game_task = {
+    {
+        { 13052.1f, 0.0f, 15402.5f, 500.0f, 0x1, 0x0 },
+        { 13015.6f, 0.0f, 14145.5f, 500.0f, 0x1, 0x0 },
+        { 11685.6f, 0.0f, 11608.0f, 500.0f, 0x1, 0x0 },
+        { 9453.8f, -9.2f, 11846.3f, 500.0f, 0x1, 0x0 },
+        { 8155.7f, 0.0f, 8561.8f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BDEDD0_game_task[1] = {
     { 0xC9, 0x5, &D_09BDED68_game_task, 5025.4f, 0.0f, 9743.9f, 0x4000, 0x0 },
 };
 
-u32 D_09BDEDE8_game_task[26] = {
-    0x4629D466, 0xC121999A, 0x45912800, 0x43FA0000,
-    0x00000001, 0x462A5066, 0xC13CCCCD, 0x45954000,
-    0x43FA0000, 0x00000001, 0x4626EA66, 0xC0C33333,
-    0x45ADF333, 0x43FA0000, 0x00000001, 0x4624D2CD,
-    0xBFCCCCCD, 0x45FC259A, 0x43FA0000, 0x00000001,
-    0x45FD599A, 0x00000000, 0x4629BB9A, 0x43FA0000,
-    0x00000001, 0x00000000,
+UnkRec68 D_09BDEDE8_game_task = {
+    {
+        { 10869.1f, -10.1f, 4645.0f, 500.0f, 0x1, 0x0 },
+        { 10900.1f, -11.8f, 4776.0f, 500.0f, 0x1, 0x0 },
+        { 10682.6f, -6.1f, 5566.4f, 500.0f, 0x1, 0x0 },
+        { 10548.7f, -1.6f, 8068.7f, 500.0f, 0x1, 0x0 },
+        { 8107.2f, 0.0f, 10862.9f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec14_A D_09BDEE50_game_task[4] = {
@@ -10422,26 +10711,28 @@ UnkRec18_A D_09BDEEA0_game_task[2] = {
     { 0xD2, 0x4, &D_09BDEE50_game_task, 4656.0f, 38.0f, 8999.0f, 0x6000, 0x0 },
 };
 
-u32 D_09BDEED0_game_task[36] = {
-    0x4661BECD, 0x00000000, 0x465A179A, 0x43FA0000,
-    0x00000001, 0x464E7066, 0x00000000, 0x4644B933,
-    0x43FA0000, 0x00000001, 0x4646DD9A, 0x00000000,
-    0x46221666, 0x43FA0000, 0x00000001, 0x462C3533,
-    0x00000000, 0x4607AE00, 0x43FA0000, 0x00000001,
-    0x4600ECCD, 0x00000000, 0x46045D33, 0x43FA0000,
-    0x00000001, 0x45D448CD, 0x00000000, 0x4618B466,
-    0x43FA0000, 0x00000001, 0x45DB1A66, 0x00000000,
-    0x46390933, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec90 D_09BDEED0_game_task = {
+    {
+        { 14447.7f, 0.0f, 13957.9f, 500.0f, 0x1, 0x0 },
+        { 13212.1f, 0.0f, 12590.3f, 500.0f, 0x1, 0x0 },
+        { 12727.4f, 0.0f, 10373.6f, 500.0f, 0x1, 0x0 },
+        { 11021.3f, 0.0f, 8683.5f, 500.0f, 0x1, 0x0 },
+        { 8251.2f, 0.0f, 8471.3f, 500.0f, 0x1, 0x0 },
+        { 6793.1f, 0.0f, 9773.1f, 500.0f, 0x1, 0x0 },
+        { 7011.3f, 0.0f, 11842.3f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BDEF60_game_task[26] = {
-    0x45A4C733, 0x00000000, 0x464E8466, 0x43FA0000,
-    0x00000001, 0x45DB1A66, 0x00000000, 0x46390933,
-    0x43FA0000, 0x00000001, 0x4619AECD, 0x00000000,
-    0x463DA39A, 0x43FA0000, 0x00000001, 0x4646DD9A,
-    0x00000000, 0x46221666, 0x43FA0000, 0x00000001,
-    0x464E7066, 0x00000000, 0x4644B933, 0x43FA0000,
-    0x00000001, 0x00000000,
+UnkRec68 D_09BDEF60_game_task = {
+    {
+        { 5272.9f, 0.0f, 13217.1f, 500.0f, 0x1, 0x0 },
+        { 7011.3f, 0.0f, 11842.3f, 500.0f, 0x1, 0x0 },
+        { 9835.7f, 0.0f, 12136.9f, 500.0f, 0x1, 0x0 },
+        { 12727.4f, 0.0f, 10373.6f, 500.0f, 0x1, 0x0 },
+        { 13212.1f, 0.0f, 12590.3f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BDEFC8_game_task[2] = {
@@ -10460,26 +10751,28 @@ UnkRec18_A D_09BDF048_game_task[1] = {
     { 0xCB, 0x4, &D_09BDEFF8_game_task, 9837.8f, 11.4f, 13455.4f, 0x871C, 0x0 },
 };
 
-u32 D_09BDF060_game_task[26] = {
-    0x4657AD33, 0x00000000, 0x45C36266, 0x43FA0000,
-    0x00000001, 0x46557933, 0x00000000, 0x45D89A66,
-    0x43FA0000, 0x00000001, 0x46489A00, 0x00000000,
-    0x4603EC00, 0x43FA0000, 0x00000001, 0x46126CCD,
-    0x00000000, 0x4619C39A, 0x43FA0000, 0x00000001,
-    0x458F14CD, 0x00000000, 0x4620AD9A, 0x43FA0000,
-    0x00000001, 0x00000000,
+UnkRec68 D_09BDF060_game_task = {
+    {
+        { 13803.3f, 0.0f, 6252.3f, 500.0f, 0x1, 0x0 },
+        { 13662.3f, 0.0f, 6931.3f, 500.0f, 0x1, 0x0 },
+        { 12838.5f, 0.0f, 8443.0f, 500.0f, 0x1, 0x0 },
+        { 9371.2f, 0.0f, 9840.9f, 500.0f, 0x1, 0x0 },
+        { 4578.6f, 0.0f, 10283.4f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BDF0C8_game_task[36] = {
-    0x455344CD, 0x00000000, 0x46154400, 0x43FA0000,
-    0x00000001, 0x458F14CD, 0x00000000, 0x4620AD9A,
-    0x43FA0000, 0x00000001, 0x45C36400, 0x00000000,
-    0x46318ACD, 0x43FA0000, 0x00000001, 0x46110800,
-    0x00000000, 0x463A44CD, 0x43FA0000, 0x00000001,
-    0x4654AA00, 0x00000000, 0x4636CD33, 0x43FA0000,
-    0x00000001, 0x46437D33, 0x00000000, 0x46252266,
-    0x43FA0000, 0x00000001, 0x46489A00, 0x00000000,
-    0x4603EC00, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec90 D_09BDF0C8_game_task = {
+    {
+        { 3380.3f, 0.0f, 9553.0f, 500.0f, 0x1, 0x0 },
+        { 4578.6f, 0.0f, 10283.4f, 500.0f, 0x1, 0x0 },
+        { 6252.5f, 0.0f, 11362.7f, 500.0f, 0x1, 0x0 },
+        { 9282.0f, 0.0f, 11921.2f, 500.0f, 0x1, 0x0 },
+        { 13610.5f, 0.0f, 11699.3f, 500.0f, 0x1, 0x0 },
+        { 12511.3f, 0.0f, 10568.6f, 500.0f, 0x1, 0x0 },
+        { 12838.5f, 0.0f, 8443.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BDF158_game_task[2] = {
@@ -10487,62 +10780,66 @@ UnkRec18_A D_09BDF158_game_task[2] = {
     { 0xE7, 0x7, &D_09BDF0C8_game_task, 14381.2f, 0.0f, 9755.0f, 0xB1C7, 0x0 },
 };
 
-u32 D_09BDF188_game_task[16] = {
-    0x42C40000, 0x00000000, 0x45E08A66, 0x43FA0000,
-    0x00000001, 0x454D2000, 0x00000000, 0x45D3B19A,
-    0x43FA0000, 0x00000001, 0x461E2733, 0x00000000,
-    0x42C40000, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BDF188_game_task = {
+    {
+        { 98.0f, 0.0f, 7185.3f, 500.0f, 0x1, 0x0 },
+        { 3282.0f, 0.0f, 6774.2f, 500.0f, 0x1, 0x0 },
+        { 10121.8f, 0.0f, 98.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BDF1C8_game_task[1] = {
     { 0xDE, 0x3, &D_09BDF188_game_task, 12699.0f, 9.3f, 18884.7f, 0x8000, 0x0 },
 };
 
-u32 D_09BDF1E0_game_task[36] = {
-    0x45787666, 0x42A9CCCD, 0x468C2F66, 0x43FA0000,
-    0x00000001, 0x4576D666, 0x00000000, 0x467F479A,
-    0x43FA0000, 0x00000001, 0x45B9DF33, 0x00000000,
-    0x4666B666, 0x43FA0000, 0x00000001, 0x45F1DCCD,
-    0x00000000, 0x463E12CD, 0x43FA0000, 0x00000001,
-    0x45F7F59A, 0x00000000, 0x45FB0B33, 0x43FA0000,
-    0x00000001, 0x4617D400, 0x00000000, 0x45BD0400,
-    0x43FA0000, 0x00000001, 0x4630EECD, 0x00000000,
-    0x45AEE19A, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec90 D_09BDF1E0_game_task = {
+    {
+        { 3975.4f, 84.9f, 17943.7f, 500.0f, 0x1, 0x0 },
+        { 3949.4f, 0.0f, 16337.9f, 500.0f, 0x1, 0x0 },
+        { 5947.9f, 0.0f, 14765.6f, 500.0f, 0x1, 0x0 },
+        { 7739.6f, 0.0f, 12164.7f, 500.0f, 0x1, 0x0 },
+        { 7934.7f, 0.0f, 8033.4f, 500.0f, 0x1, 0x0 },
+        { 9717.0f, 0.0f, 6048.5f, 500.0f, 0x1, 0x0 },
+        { 11323.7f, 0.0f, 5596.2f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BDF270_game_task[1] = {
     { 0xC9, 0x7, &D_09BDF1E0_game_task, 7937.7f, 95.3f, 7901.1f, 0x0, 0x0 },
 };
 
-u32 D_09BDF288_game_task[36] = {
-    0x45DBB4CD, 0x41200000, 0x45E1699A, 0x43FA0000,
-    0x00000001, 0x4612FE66, 0x41200000, 0x45EFD800,
-    0x43FA0000, 0x00000001, 0x4639519A, 0x41200000,
-    0x46171ACD, 0x43FA0000, 0x00000001, 0x4628B133,
-    0x41200000, 0x463AF400, 0x43FA0000, 0x00000001,
-    0x461570CD, 0x41200000, 0x46261ACD, 0x43FA0000,
-    0x00000001, 0x45FAD4CD, 0x41200000, 0x4608EA66,
-    0x43FA0000, 0x00000001, 0x461A7A00, 0x41200000,
-    0x45B6D666, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec90 D_09BDF288_game_task = {
+    {
+        { 7030.6f, 10.0f, 7213.2f, 500.0f, 0x1, 0x0 },
+        { 9407.6f, 10.0f, 7675.0f, 500.0f, 0x1, 0x0 },
+        { 11860.4f, 10.0f, 9670.7f, 500.0f, 0x1, 0x0 },
+        { 10796.3f, 10.0f, 11965.0f, 500.0f, 0x1, 0x0 },
+        { 9564.2f, 10.0f, 10630.7f, 500.0f, 0x1, 0x0 },
+        { 8026.6f, 10.0f, 8762.6f, 500.0f, 0x1, 0x0 },
+        { 9886.5f, 10.0f, 5850.8f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BDF318_game_task[1] = {
     { 0xDF, 0x7, &D_09BDF288_game_task, 14100.0f, 0.0f, 12900.0f, 0xA5B0, 0x0 },
 };
 
-u32 D_09BDF330_game_task[46] = {
-    0x464C08CD, 0x42480000, 0x465DC600, 0x43FA0000,
-    0x00000001, 0x4637D400, 0x42480000, 0x463EB8CD,
-    0x43FA0000, 0x00000001, 0x4615BD9A, 0x42480000,
-    0x461E2CCD, 0x43FA0000, 0x00000001, 0x4604E266,
-    0x42480000, 0x46451A00, 0x43FA0000, 0x00000001,
-    0x46144C66, 0x42480000, 0x46635A66, 0x43FA0000,
-    0x00000001, 0x46179000, 0x42480000, 0x463B8000,
-    0x43FA0000, 0x00000001, 0x46214000, 0x42480000,
-    0x45D48000, 0x43FA0000, 0x00000001, 0x46034000,
-    0x42480000, 0x459C4000, 0x43FA0000, 0x00000001,
-    0x46214000, 0x42480000, 0x45D48000, 0x43FA0000,
-    0x00000001, 0x00000000,
+UnkRecB8 D_09BDF330_game_task = {
+    {
+        { 13058.2f, 50.0f, 14193.5f, 500.0f, 0x1, 0x0 },
+        { 11765.0f, 50.0f, 12206.2f, 500.0f, 0x1, 0x0 },
+        { 9583.4f, 50.0f, 10123.2f, 500.0f, 0x1, 0x0 },
+        { 8504.6f, 50.0f, 12614.5f, 500.0f, 0x1, 0x0 },
+        { 9491.1f, 50.0f, 14550.6f, 500.0f, 0x1, 0x0 },
+        { 9700.0f, 50.0f, 12000.0f, 500.0f, 0x1, 0x0 },
+        { 10320.0f, 50.0f, 6800.0f, 500.0f, 0x1, 0x0 },
+        { 8400.0f, 50.0f, 5000.0f, 500.0f, 0x1, 0x0 },
+        { 10320.0f, 50.0f, 6800.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec14_A D_09BDF3E8_game_task[8] = {
@@ -10568,14 +10865,15 @@ UnkRec14_A D_09BDF4B8_game_task[4] = {
     { 9334.4f, 10.0f, 8974.1f, 500.0f, 0x1, 0x0 },
 };
 
-u32 D_09BDF508_game_task[26] = {
-    0x461D32CD, 0x41200000, 0x464F2E66, 0x43FA0000,
-    0x00000001, 0x4619499A, 0x41200000, 0x46350ECD,
-    0x43FA0000, 0x00000001, 0x4602CD33, 0x41200000,
-    0x461A84CD, 0x43FA0000, 0x00000001, 0x46270F33,
-    0x41200000, 0x46200666, 0x43FA0000, 0x00000001,
-    0x4611D99A, 0x41200000, 0x460C3866, 0x43FA0000,
-    0x00000001, 0x00000000,
+UnkRec68 D_09BDF508_game_task = {
+    {
+        { 10060.7f, 10.0f, 13259.6f, 500.0f, 0x1, 0x0 },
+        { 9810.4f, 10.0f, 11587.7f, 500.0f, 0x1, 0x0 },
+        { 8371.3f, 10.0f, 9889.2f, 500.0f, 0x1, 0x0 },
+        { 10691.8f, 10.0f, 10241.6f, 500.0f, 0x1, 0x0 },
+        { 9334.4f, 10.0f, 8974.1f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BDF570_game_task[2] = {
@@ -10592,16 +10890,17 @@ UnkRec14_A D_09BDF5A0_game_task[6] = {
     { 15543.2f, 16.6f, 361.5f, 500.0f, 0x1, 0x0 },
 };
 
-u32 D_09BDF618_game_task[36] = {
-    0x4672DCCD, 0x4184CCCD, 0x43B4C000, 0x43FA0000,
-    0x00000001, 0x466DC99A, 0x423E0000, 0x4554C99A,
-    0x43FA0000, 0x00000001, 0x460574CD, 0x00000000,
-    0x45C7099A, 0x43FA0000, 0x00000001, 0x45DD6D9A,
-    0x416E6666, 0x461154CD, 0x43FA0000, 0x00000001,
-    0x45E17CCD, 0x40A00000, 0x4653019A, 0x43FA0000,
-    0x00000001, 0x4644A0CD, 0x425A0000, 0x46622C66,
-    0x43FA0000, 0x00000001, 0x46466C00, 0x4114CCCD,
-    0x46938966, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec90 D_09BDF618_game_task = {
+    {
+        { 15543.2f, 16.6f, 361.5f, 500.0f, 0x1, 0x0 },
+        { 15218.4f, 47.5f, 3404.6f, 500.0f, 0x1, 0x0 },
+        { 8541.2f, 0.0f, 6369.2f, 500.0f, 0x1, 0x0 },
+        { 7085.7f, 14.9f, 9301.2f, 500.0f, 0x1, 0x0 },
+        { 7215.6f, 5.0f, 13504.4f, 500.0f, 0x1, 0x0 },
+        { 12584.2f, 54.5f, 14475.1f, 500.0f, 0x1, 0x0 },
+        { 12699.0f, 9.3f, 18884.7f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BDF6A8_game_task[2] = {
@@ -10649,26 +10948,28 @@ UnkRec18_A D_09BDF8A8_game_task[2] = {
     { 0xF3, 0x8, &D_09BDF808_game_task, 7034.6f, -55.4f, 5103.0f, 0x1C72, 0x0 },
 };
 
-u32 D_09BDF8D8_game_task[26] = {
-    0x45D13F33, 0xC2F00000, 0x4682B733, 0x43FA0000,
-    0x00000001, 0x45C3A266, 0xC2F00000, 0x467FE666,
-    0x43FA0000, 0x00000001, 0x45A4E8CD, 0xC2F00000,
-    0x4634BD9A, 0x43FA0000, 0x00000001, 0x45422800,
-    0xC2F00000, 0x45F86000, 0x43FA0000, 0x00000001,
-    0x45596666, 0xC2F00000, 0x4590A333, 0x43FA0000,
-    0x00000001, 0x00000000,
+UnkRec68 D_09BDF8D8_game_task = {
+    {
+        { 6695.9f, -120.0f, 16731.6f, 500.0f, 0x1, 0x0 },
+        { 6260.3f, -120.0f, 16377.6f, 500.0f, 0x1, 0x0 },
+        { 5277.1f, -120.0f, 11567.4f, 500.0f, 0x1, 0x0 },
+        { 3106.5f, -120.0f, 7948.0f, 500.0f, 0x1, 0x0 },
+        { 3478.4f, -120.0f, 4628.4f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BDF940_game_task[36] = {
-    0x464C6000, 0xC2F00000, 0x46528800, 0x43FA0000,
-    0x00000001, 0x4642B800, 0xC2F00000, 0x4646AC00,
-    0x43FA0000, 0x00000001, 0x4635D99A, 0xC2F00000,
-    0x46401066, 0x43FA0000, 0x00000001, 0x4618C39A,
-    0xC2F00000, 0x46227F9A, 0x43FA0000, 0x00000001,
-    0x45FF1266, 0xC2F00000, 0x45E1AB33, 0x43FA0000,
-    0x00000001, 0x45B888CD, 0xC2F00000, 0x45B72E66,
-    0x43FA0000, 0x00000001, 0x45596666, 0xC2F00000,
-    0x4590A333, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec90 D_09BDF940_game_task = {
+    {
+        { 13080.0f, -120.0f, 13474.0f, 500.0f, 0x1, 0x0 },
+        { 12462.0f, -120.0f, 12715.0f, 500.0f, 0x1, 0x0 },
+        { 11638.4f, -120.0f, 12292.1f, 500.0f, 0x1, 0x0 },
+        { 9776.9f, -120.0f, 10399.9f, 500.0f, 0x1, 0x0 },
+        { 8162.3f, -120.0f, 7221.4f, 500.0f, 0x1, 0x0 },
+        { 5905.1f, -120.0f, 5861.8f, 500.0f, 0x1, 0x0 },
+        { 3478.4f, -120.0f, 4628.4f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BDF9D0_game_task[2] = {
@@ -10689,21 +10990,21 @@ UnkRec14_A D_09BDFA00_game_task[10] = {
     { 8884.0f, 0.0f, 14571.0f, 500.0f, 0x1, 0x0 },
 };
 
-u32 D_09BDFAC8_game_task[56] = {
-    0x466E1000, 0x42380000, 0x46017800, 0x43FA0000,
-    0x00000001, 0x466F1D9A, 0x418E6666, 0x4605EF33,
-    0x43FA0000, 0x00000001, 0x466A239A, 0x00000000,
-    0x4611AD33, 0x43FA0000, 0x00000001, 0x46436F9A,
-    0x00000000, 0x4614E133, 0x43FA0000, 0x00000001,
-    0x463A5400, 0x00000000, 0x4630E466, 0x43FA0000,
-    0x00000001, 0x460FF600, 0x00000000, 0x4626A800,
-    0x43FA0000, 0x00000001, 0x45EF8F33, 0x00000000,
-    0x4603CA66, 0x43FA0000, 0x00000001, 0x460564CD,
-    0x00000000, 0x45D34C00, 0x43FA0000, 0x00000001,
-    0x46359000, 0x00000000, 0x46340000, 0x43FA0000,
-    0x00000001, 0x4620A000, 0x00000000, 0x465F9800,
-    0x43FA0000, 0x00000001, 0x460AD000, 0x00000000,
-    0x4663AC00, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRecE0 D_09BDFAC8_game_task = {
+    {
+        { 15236.0f, 46.0f, 8286.0f, 500.0f, 0x1, 0x0 },
+        { 15303.4f, 17.8f, 8571.8f, 500.0f, 0x1, 0x0 },
+        { 14984.9f, 0.0f, 9323.3f, 500.0f, 0x1, 0x0 },
+        { 12507.9f, 0.0f, 9528.3f, 500.0f, 0x1, 0x0 },
+        { 11925.0f, 0.0f, 11321.1f, 500.0f, 0x1, 0x0 },
+        { 9213.5f, 0.0f, 10666.0f, 500.0f, 0x1, 0x0 },
+        { 7665.9f, 0.0f, 8434.6f, 500.0f, 0x1, 0x0 },
+        { 8537.2f, 0.0f, 6761.5f, 500.0f, 0x1, 0x0 },
+        { 11620.0f, 0.0f, 11520.0f, 500.0f, 0x1, 0x0 },
+        { 10280.0f, 0.0f, 14310.0f, 500.0f, 0x1, 0x0 },
+        { 8884.0f, 0.0f, 14571.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BDFBA8_game_task[2] = {
@@ -10711,28 +11012,30 @@ UnkRec18_A D_09BDFBA8_game_task[2] = {
     { 0xF4, 0xB, &D_09BDFAC8_game_task, 10350.2f, 0.0f, 15800.0f, 0x51C7, 0x0 },
 };
 
-u32 D_09BDFBD8_game_task[36] = {
-    0x45DEC4CD, 0x00000000, 0x45A4499A, 0x447A0000,
-    0x00000001, 0x45F44CCD, 0x00000000, 0x45A0599A,
-    0x43FA0000, 0x00000001, 0x46024266, 0x00000000,
-    0x45A2899A, 0x43FA0000, 0x00000001, 0x461C4B33,
-    0x00000000, 0x45E7F666, 0x43FA0000, 0x00000001,
-    0x46355400, 0x00000000, 0x4616739A, 0x43FA0000,
-    0x00000001, 0x46341333, 0x00000000, 0x4657F2CD,
-    0x43FA0000, 0x00000001, 0x4634FE00, 0x00000000,
-    0x466F6400, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec90 D_09BDFBD8_game_task = {
+    {
+        { 7128.6f, 0.0f, 5257.2f, 1000.0f, 0x1, 0x0 },
+        { 7817.6f, 0.0f, 5131.2f, 500.0f, 0x1, 0x0 },
+        { 8336.6f, 0.0f, 5201.2f, 500.0f, 0x1, 0x0 },
+        { 10002.8f, 0.0f, 7422.8f, 500.0f, 0x1, 0x0 },
+        { 11605.0f, 0.0f, 9628.9f, 500.0f, 0x1, 0x0 },
+        { 11524.8f, 0.0f, 13820.7f, 500.0f, 0x1, 0x0 },
+        { 11583.5f, 0.0f, 15321.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BDFC68_game_task[36] = {
-    0x461A8C00, 0x00000000, 0x467A70CD, 0x43FA0000,
-    0x00000001, 0x4622A8CD, 0x00000000, 0x4676CCCD,
-    0x43FA0000, 0x00000001, 0x4634FE00, 0x00000000,
-    0x466F6400, 0x43FA0000, 0x00000001, 0x46341333,
-    0x00000000, 0x4657F2CD, 0x43FA0000, 0x00000001,
-    0x460CD533, 0x00000000, 0x46432200, 0x43FA0000,
-    0x00000001, 0x45E9A266, 0x00000000, 0x460F8066,
-    0x43FA0000, 0x00000001, 0x461C4B33, 0x00000000,
-    0x45E7F666, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec90 D_09BDFC68_game_task = {
+    {
+        { 9891.0f, 0.0f, 16028.2f, 500.0f, 0x1, 0x0 },
+        { 10410.2f, 0.0f, 15795.2f, 500.0f, 0x1, 0x0 },
+        { 11583.5f, 0.0f, 15321.0f, 500.0f, 0x1, 0x0 },
+        { 11524.8f, 0.0f, 13820.7f, 500.0f, 0x1, 0x0 },
+        { 9013.3f, 0.0f, 12488.5f, 500.0f, 0x1, 0x0 },
+        { 7476.3f, 0.0f, 9184.1f, 500.0f, 0x1, 0x0 },
+        { 10002.8f, 0.0f, 7422.8f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BDFCF8_game_task[2] = {
@@ -10861,16 +11164,36 @@ void *D_09BE0198_game_task[8] = {
     &D_09BDD4B8_game_task, &D_09BDD4C0_game_task, &D_09BDFFF8_game_task, 0,
 };
 
-u32 D_09BE01B8_game_task[2] = {
-    0x0708FFFF, 0x00000000,
+UnkRec8 D_09BE01B8_game_task = {
+    {
+        { -1, 0x708 },
+    },
+    0x00000000,
 };
 
-u32 D_09BE01C0_game_task[20] = {
-    0x1C200061, 0x1518006F, 0x15180072, 0x15180073,
-    0x15180076, 0x0E100078, 0x1518008D, 0x1518008E,
-    0x15180090, 0x15180091, 0x15180093, 0x1518009C,
-    0x1518009D, 0x151800A0, 0x151800A3, 0x151800A6,
-    0x151800A7, 0x151800A8, 0x2328FFFF, 0x00000000,
+UnkRec50 D_09BE01C0_game_task = {
+    {
+        { 0x61, 0x1C20 },
+        { 0x6F, 0x1518 },
+        { 0x72, 0x1518 },
+        { 0x73, 0x1518 },
+        { 0x76, 0x1518 },
+        { 0x78, 0xE10 },
+        { 0x8D, 0x1518 },
+        { 0x8E, 0x1518 },
+        { 0x90, 0x1518 },
+        { 0x91, 0x1518 },
+        { 0x93, 0x1518 },
+        { 0x9C, 0x1518 },
+        { 0x9D, 0x1518 },
+        { 0xA0, 0x1518 },
+        { 0xA3, 0x1518 },
+        { 0xA6, 0x1518 },
+        { 0xA7, 0x1518 },
+        { 0xA8, 0x1518 },
+        { -1, 0x2328 },
+    },
+    0x00000000,
 };
 
 f32 D_09BE0210_game_task[1] = {
@@ -14872,21 +15195,31 @@ u32 D_09BE6458_game_task[32] = {
     0x0001001F, (u32)&D_09BE6448_game_task, 0x0000FFFF, 0x00000000,
 };
 
-u32 D_09BE64D8_game_task[22] = {
-    0x46160000, 0x446D8000, 0x4652F000, 0x46403000,
-    0x45070000, 0x46610000, 0x45E8D000, 0x44F00000,
-    0x45B54000, 0x45C4E000, 0x447F0000, 0x448C0000,
-    0x45F6E000, 0x44834000, 0x46593000, 0x461C4000,
-    0x443B8000, 0x44960000, 0x4612E000, 0x44228000,
-    0x46115000, 0x00000000,
+UnkRec58 D_09BE64D8_game_task = {
+    {
+        { 9600.0f, 950.0f, 13500.0f },
+        { 12300.0f, 2160.0f, 14400.0f },
+        { 7450.0f, 1920.0f, 5800.0f },
+        { 6300.0f, 1020.0f, 1120.0f },
+        { 7900.0f, 1050.0f, 13900.0f },
+        { 10000.0f, 750.0f, 1200.0f },
+        { 9400.0f, 650.0f, 9300.0f },
+    },
+    0x00000000,
 };
 
-u32 D_09BE6530_game_task[4] = {
-    0x45834000, 0x40C00000, 0x45960000, 0x00000000,
+UnkRec10 D_09BE6530_game_task = {
+    {
+        { 4200.0f, 6.0f, 4800.0f },
+    },
+    0x00000000,
 };
 
-u32 D_09BE6540_game_task[4] = {
-    0x45BB8000, 0x00000000, 0x45BB8000, 0x00000000,
+UnkRec10 D_09BE6540_game_task = {
+    {
+        { 6000.0f, 0.0f, 6000.0f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BE6550_game_task[2] = {
@@ -14894,9 +15227,11 @@ UnkRecC_A D_09BE6550_game_task[2] = {
     { 9500.0f, 500.0f, 8500.0f },
 };
 
-u32 D_09BE6568_game_task[6] = {
-    0x461AB000, 0x442F0000, 0x4620F000, 0x461DD000,
-    0x00000000, 0x4607F000,
+UnkRec18_2 D_09BE6568_game_task = {
+    {
+        { 9900.0f, 700.0f, 10300.0f },
+    },
+    { 0x461DD000, 0x00000000, 0x4607F000 },
 };
 
 UnkRecC_A D_09BE6580_game_task[2] = {
@@ -14911,14 +15246,20 @@ UnkRecC_A D_09BE6598_game_task[4] = {
     { 8240.0f, 750.0f, 8700.0f },
 };
 
-u32 D_09BE65C8_game_task[4] = {
-    0x45BB8000, 0x00000000, 0x45BB8000, 0x00000000,
+UnkRec10 D_09BE65C8_game_task = {
+    {
+        { 6000.0f, 0.0f, 6000.0f },
+    },
+    0x00000000,
 };
 
-u32 D_09BE65D8_game_task[10] = {
-    0x4613199A, 0x41B80000, 0x46046D9A, 0x4623AECD,
-    0x41B80000, 0x4606EC66, 0x461E14CD, 0x41B80000,
-    0x462EEA66, 0x00000000,
+UnkRec28 D_09BE65D8_game_task = {
+    {
+        { 9414.4f, 23.0f, 8475.4f },
+        { 10475.7f, 23.0f, 8635.1f },
+        { 10117.2f, 23.0f, 11194.6f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BE6600_game_task[6] = {
@@ -15254,10 +15595,13 @@ u32 D_09BE6CB0_game_task[8] = {
     0x0000000C, 0x0000000D, 0x0000000E, 0x00000000,
 };
 
-u32 D_09BE6CD0_game_task[10] = {
-    0x46197A66, 0x00000000, 0x45F98000, 0x46395400,
-    0x00000000, 0x4609D400, 0x461B8400, 0x00000000,
-    0x461E3000, 0x00000000,
+UnkRec28 D_09BE6CD0_game_task = {
+    {
+        { 9822.6f, 0.0f, 7984.0f },
+        { 11861.0f, 0.0f, 8821.0f },
+        { 9953.0f, 0.0f, 10124.0f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BE6CF8_game_task[4] = {
@@ -15274,13 +15618,17 @@ UnkRecC_A D_09BE6D28_game_task[4] = {
     { 9832.0f, -163.0f, 7788.0f },
 };
 
-u32 D_09BE6D58_game_task[22] = {
-    0x46437000, 0xC1C80000, 0x45E77000, 0x462C9C00,
-    0xC1C80000, 0x45FDA000, 0x46154400, 0xC1C80000,
-    0x45F93800, 0x45FC2800, 0xC1C80000, 0x4600E400,
-    0x4649C800, 0x00000000, 0x46227000, 0x4656B800,
-    0x00000000, 0x4633B400, 0x4630A000, 0x00000000,
-    0x46412C00, 0x00000000,
+UnkRec58 D_09BE6D58_game_task = {
+    {
+        { 12508.0f, -25.0f, 7406.0f },
+        { 11047.0f, -25.0f, 8116.0f },
+        { 9553.0f, -25.0f, 7975.0f },
+        { 8069.0f, -25.0f, 8249.0f },
+        { 12914.0f, 0.0f, 10396.0f },
+        { 13742.0f, 0.0f, 11501.0f },
+        { 11304.0f, 0.0f, 12363.0f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BE6DB0_game_task[4] = {
@@ -15297,16 +15645,22 @@ UnkRecC_A D_09BE6DE0_game_task[4] = {
     { 11965.0f, 0.0f, 13253.0f },
 };
 
-u32 D_09BE6E10_game_task[10] = {
-    0x46072C00, 0x40400000, 0x45F39800, 0x4606FC00,
-    0x40800000, 0x46093800, 0x46083800, 0xC1C80000,
-    0x46212800, 0x00000000,
+UnkRec28 D_09BE6E10_game_task = {
+    {
+        { 8651.0f, 3.0f, 7795.0f },
+        { 8639.0f, 4.0f, 8782.0f },
+        { 8718.0f, -25.0f, 10314.0f },
+    },
+    0x00000000,
 };
 
-u32 D_09BE6E38_game_task[10] = {
-    0x463CF800, 0xC0800000, 0x461FC400, 0x462A1800,
-    0xC0800000, 0x46174400, 0x4617EC00, 0xC0800000,
-    0x462D4800, 0x00000000,
+UnkRec28 D_09BE6E38_game_task = {
+    {
+        { 12094.0f, -4.0f, 10225.0f },
+        { 10886.0f, -4.0f, 9681.0f },
+        { 9723.0f, -4.0f, 11090.0f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BE6E60_game_task[4] = {
@@ -15330,37 +15684,53 @@ UnkRecC_A D_09BE6EC0_game_task[4] = {
     { 9552.0f, -3.0f, 11320.0f },
 };
 
-u32 D_09BE6EF0_game_task[16] = {
-    0x46497800, 0xC3690000, 0x4666A800, 0x4646A000,
-    0xC37A0000, 0x4615BC00, 0x465F4C00, 0xC36F0000,
-    0x4599B000, 0x468AD600, 0xC3780000, 0x460D0800,
-    0x45C1C000, 0xC3780000, 0x45DEB000, 0x00000000,
+UnkRec40_3 D_09BE6EF0_game_task = {
+    {
+        { 12894.0f, -233.0f, 14762.0f },
+        { 12712.0f, -250.0f, 9583.0f },
+        { 14291.0f, -239.0f, 4918.0f },
+        { 17771.0f, -248.0f, 9026.0f },
+    },
+    { 0x45C1C000, 0xC3780000, 0x45DEB000, 0x00000000 },
 };
 
-u32 D_09BE6F30_game_task[16] = {
-    0x464BAC00, 0x00000000, 0x46571C00, 0x46464000,
-    0x00000000, 0x463FB400, 0x464D0400, 0x3F800000,
-    0x4635A400, 0x463FD000, 0x40400000, 0x4623D800,
-    0x4648EC00, 0x00000000, 0x46005400, 0x00000000,
+UnkRec40_3 D_09BE6F30_game_task = {
+    {
+        { 13035.0f, 0.0f, 13767.0f },
+        { 12688.0f, 0.0f, 12269.0f },
+        { 13121.0f, 1.0f, 11625.0f },
+        { 12276.0f, 3.0f, 10486.0f },
+    },
+    { 0x4648EC00, 0x00000000, 0x46005400, 0x00000000 },
 };
 
-u32 D_09BE6F70_game_task[10] = {
-    0x463CE800, 0x00000000, 0x46085800, 0x4626D000,
-    0x00000000, 0x461D2C00, 0x461D6800, 0x00000000,
-    0x4632A400, 0x00000000,
+UnkRec28 D_09BE6F70_game_task = {
+    {
+        { 12090.0f, 0.0f, 8726.0f },
+        { 10676.0f, 0.0f, 10059.0f },
+        { 10074.0f, 0.0f, 11433.0f },
+    },
+    0x00000000,
 };
 
-u32 D_09BE6F98_game_task[10] = {
-    0x45E76000, 0x00000000, 0x460E0400, 0x4608D800,
-    0x40C00000, 0x46029800, 0x462FD800, 0x00000000,
-    0x4607B400, 0x00000000,
+UnkRec28 D_09BE6F98_game_task = {
+    {
+        { 7404.0f, 0.0f, 9089.0f },
+        { 8758.0f, 6.0f, 8358.0f },
+        { 11254.0f, 0.0f, 8685.0f },
+    },
+    0x00000000,
 };
 
-u32 D_09BE6FC0_game_task[16] = {
-    0x46380000, 0x4039999A, 0x45DE30CD, 0x463BB400,
-    0x42093333, 0x4613119A, 0x461BE000, 0x4239999A,
-    0x46420D9A, 0x460AD333, 0x00000000, 0x46403466,
-    0x461DEB33, 0x00000000, 0x45F6D59A, 0x00000000,
+UnkRec40 D_09BE6FC0_game_task = {
+    {
+        { 11776.0f, 2.9f, 7110.1f },
+        { 12013.0f, 34.3f, 9412.4f },
+        { 9976.0f, 46.4f, 12419.4f },
+        { 8884.8f, 0.0f, 12301.1f },
+        { 10106.8f, 0.0f, 7898.7f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BE7000_game_task[6] = {
@@ -15372,11 +15742,15 @@ UnkRecC_A D_09BE7000_game_task[6] = {
     { 11700.0f, 0.0f, 7000.0f },
 };
 
-u32 D_09BE7048_game_task[16] = {
-    0x46141000, 0x00000000, 0x461F1C00, 0x45FCF000,
-    0x00000000, 0x46149800, 0x46090C00, 0x00000000,
-    0x45DF6000, 0x4625B000, 0x00000000, 0x45E56800,
-    0x45F3C000, 0x00000000, 0x46132000, 0x00000000,
+UnkRec40 D_09BE7048_game_task = {
+    {
+        { 9476.0f, 0.0f, 10183.0f },
+        { 8094.0f, 0.0f, 9510.0f },
+        { 8771.0f, 0.0f, 7148.0f },
+        { 10604.0f, 0.0f, 7341.0f },
+        { 7800.0f, 0.0f, 9416.0f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BE7088_game_task[4] = {
@@ -15386,10 +15760,13 @@ UnkRecC_A D_09BE7088_game_task[4] = {
     { 9059.0f, -20.0f, 6696.0f },
 };
 
-u32 D_09BE70B8_game_task[10] = {
-    0x45D73800, 0x40C00000, 0x461EC400, 0x46178800,
-    0x3F800000, 0x463FA400, 0x4613BC00, 0x3F800000,
-    0x4618A800, 0x00000000,
+UnkRec28 D_09BE70B8_game_task = {
+    {
+        { 6887.0f, 6.0f, 10161.0f },
+        { 9698.0f, 1.0f, 12265.0f },
+        { 9455.0f, 1.0f, 9770.0f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BE70E0_game_task[6] = {
@@ -15401,10 +15778,13 @@ UnkRecC_A D_09BE70E0_game_task[6] = {
     { 9000.0f, 0.0f, 6660.0f },
 };
 
-u32 D_09BE7128_game_task[10] = {
-    0x45E0F000, 0xC0E00000, 0x4607DC00, 0x46084C00,
-    0xC0E00000, 0x46056800, 0x461FAC00, 0xC0E00000,
-    0x45F99800, 0x00000000,
+UnkRec28 D_09BE7128_game_task = {
+    {
+        { 7198.0f, -7.0f, 8695.0f },
+        { 8723.0f, -7.0f, 8538.0f },
+        { 10219.0f, -7.0f, 7987.0f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BE7150_game_task[4] = {
@@ -15467,10 +15847,13 @@ UnkRecC_A D_09BE72D0_game_task[4] = {
     { 7000.0f, 0.0f, 8500.0f },
 };
 
-u32 D_09BE7300_game_task[10] = {
-    0x457A0000, 0x42180000, 0x45DAC000, 0x45BB8000,
-    0x42180000, 0x45DAC000, 0x45EA6000, 0x00000000,
-    0x45EA6000, 0x00000000,
+UnkRec28 D_09BE7300_game_task = {
+    {
+        { 4000.0f, 38.0f, 7000.0f },
+        { 6000.0f, 38.0f, 7000.0f },
+        { 7500.0f, 0.0f, 7500.0f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BE7328_game_task[6] = {
@@ -15489,16 +15872,22 @@ UnkRecC_A D_09BE7370_game_task[4] = {
     { 14000.0f, 0.0f, 11000.0f },
 };
 
-u32 D_09BE73A0_game_task[10] = {
-    0x462BE000, 0x41200000, 0x46147000, 0x46147000,
-    0x41200000, 0x4633B000, 0x460CA000, 0x41200000,
-    0x460CA000, 0x00000000,
+UnkRec28 D_09BE73A0_game_task = {
+    {
+        { 11000.0f, 10.0f, 9500.0f },
+        { 9500.0f, 10.0f, 11500.0f },
+        { 9000.0f, 10.0f, 9000.0f },
+    },
+    0x00000000,
 };
 
-u32 D_09BE73C8_game_task[10] = {
-    0x465AC000, 0x00000000, 0x459C4000, 0x45F3C000,
-    0x00000000, 0x45F3C000, 0x462BE000, 0x80000000,
-    0x462BE000, 0x00000000,
+UnkRec28 D_09BE73C8_game_task = {
+    {
+        { 14000.0f, 0.0f, 5000.0f },
+        { 7800.0f, 0.0f, 7800.0f },
+        { 11000.0f, -0.0f, 11000.0f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BE73F0_game_task[4] = {
@@ -15526,11 +15915,15 @@ UnkRecC_A D_09BE7468_game_task[6] = {
     { 8000.0f, 0.0f, 9500.0f },
 };
 
-u32 D_09BE74B0_game_task[16] = {
-    0x461C4000, 0x00000000, 0x45EA6000, 0x461C4000,
-    0x00000000, 0x460CA000, 0x461C4000, 0x00000000,
-    0x46241000, 0x462BE000, 0x00000000, 0x4604D000,
-    0x461C4000, 0x00000000, 0x45EA6000, 0x00000000,
+UnkRec40 D_09BE74B0_game_task = {
+    {
+        { 10000.0f, 0.0f, 7500.0f },
+        { 10000.0f, 0.0f, 9000.0f },
+        { 10000.0f, 0.0f, 10500.0f },
+        { 11000.0f, 0.0f, 8500.0f },
+        { 10000.0f, 0.0f, 7500.0f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BE74F0_game_task[6] = {
@@ -15556,33 +15949,48 @@ UnkRecC_A D_09BE7568_game_task[4] = {
     { 11500.0f, 0.0f, 10000.0f },
 };
 
-u32 D_09BE7598_game_task[10] = {
-    0x461C4000, 0x00000000, 0x460CA000, 0x462BE000,
-    0x00000000, 0x4604D000, 0x4604D000, 0x00000000,
-    0x46147000, 0x00000000,
+UnkRec28 D_09BE7598_game_task = {
+    {
+        { 10000.0f, 0.0f, 9000.0f },
+        { 11000.0f, 0.0f, 8500.0f },
+        { 8500.0f, 0.0f, 9500.0f },
+    },
+    0x00000000,
 };
 
-u32 D_09BE75C0_game_task[22] = {
-    0x45FA0000, 0xC2A00000, 0x45BB8000, 0x459C4000,
-    0xC2A00000, 0x45DAC000, 0x45BB8000, 0xC2A00000,
-    0x461C4000, 0x45FA0000, 0xC2A00000, 0x45FA0000,
-    0x46241000, 0xC2A00000, 0x45ABE000, 0x45FA0000,
-    0xC2A00000, 0x45BB8000, 0x45BB8000, 0xC2A00000,
-    0x45ABE000, 0x00000000,
+UnkRec58 D_09BE75C0_game_task = {
+    {
+        { 8000.0f, -80.0f, 6000.0f },
+        { 5000.0f, -80.0f, 7000.0f },
+        { 6000.0f, -80.0f, 10000.0f },
+        { 8000.0f, -80.0f, 8000.0f },
+        { 10500.0f, -80.0f, 5500.0f },
+        { 8000.0f, -80.0f, 6000.0f },
+        { 6000.0f, -80.0f, 5500.0f },
+    },
+    0x00000000,
 };
 
-u32 D_09BE7618_game_task[16] = {
-    0x453B8000, 0xC2F00000, 0x45FA0000, 0x459C4000,
-    0xC2F00000, 0x45EA6000, 0x4604D000, 0xC2F00000,
-    0x45EA6000, 0x45FA0000, 0xC2F00000, 0x461C4000,
-    0x459C4000, 0xC2F00000, 0x45DAC000, 0x00000000,
+UnkRec40 D_09BE7618_game_task = {
+    {
+        { 3000.0f, -120.0f, 8000.0f },
+        { 5000.0f, -120.0f, 7500.0f },
+        { 8500.0f, -120.0f, 7500.0f },
+        { 8000.0f, -120.0f, 10000.0f },
+        { 5000.0f, -120.0f, 7000.0f },
+    },
+    0x00000000,
 };
 
-u32 D_09BE7658_game_task[16] = {
-    0x462BE000, 0x00000000, 0x4604D000, 0x464B2000,
-    0x42C80000, 0x45DAC000, 0x4604D000, 0x00000000,
-    0x45DAC000, 0x460CA000, 0x00000000, 0x4633B000,
-    0x462BE000, 0x00000000, 0x46147000, 0x00000000,
+UnkRec40 D_09BE7658_game_task = {
+    {
+        { 11000.0f, 0.0f, 8500.0f },
+        { 13000.0f, 100.0f, 7000.0f },
+        { 8500.0f, 0.0f, 7000.0f },
+        { 9000.0f, 0.0f, 11500.0f },
+        { 11000.0f, 0.0f, 9500.0f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BE7698_game_task[4] = {
@@ -15676,11 +16084,13 @@ UnkRec8_A D_09BE78C8_game_task[2] = {
     { -1, 0x0, 0 },
 };
 
-u32 D_09BE78D8_game_task[16] = {
-    0x4606D000, 0xC1C80000, 0x462A9C00, 0x43FA0000,
-    0x00000001, 0x4606FC00, 0x40800000, 0x46093800,
-    0x43FA0000, 0x00000001, 0x46072C00, 0x40400000,
-    0x45F39800, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BE78D8_game_task = {
+    {
+        { 8628.0f, -25.0f, 10919.0f, 500.0f, 0x1, 0x0 },
+        { 8639.0f, 4.0f, 8782.0f, 500.0f, 0x1, 0x0 },
+        { 8651.0f, 3.0f, 7795.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BE7918_game_task[1] = {
@@ -15701,11 +16111,13 @@ UnkRec14_A D_09BE7980_game_task[4] = {
     { 12508.0f, -25.0f, 7406.0f, 500.0f, 0x1, 0x0 },
 };
 
-u32 D_09BE79D0_game_task[16] = {
-    0x4658EC00, 0x00000000, 0x463A0000, 0x43FA0000,
-    0x00000001, 0x4649C800, 0x00000000, 0x46227000,
-    0x43FA0000, 0x00000001, 0x46437000, 0xC1C80000,
-    0x45E77000, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BE79D0_game_task = {
+    {
+        { 13883.0f, 0.0f, 11904.0f, 500.0f, 0x1, 0x0 },
+        { 12914.0f, 0.0f, 10396.0f, 500.0f, 0x1, 0x0 },
+        { 12508.0f, -25.0f, 7406.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BE7A10_game_task[3] = {
@@ -15714,38 +16126,41 @@ UnkRec18_A D_09BE7A10_game_task[3] = {
     { 0x78, 0x4, &D_09BE7930_game_task, 8651.0f, 3.0f, 7795.0f, 0x8000, 0x0 },
 };
 
-u32 D_09BE7A58_game_task[26] = {
-    0x45C6B800, 0xC2C80000, 0x45CD0000, 0x43FA0000,
-    0x00000001, 0x460E9800, 0xC2480000, 0x45F85000,
-    0x43FA0000, 0x00000001, 0x460CB400, 0xC2480000,
-    0x4611E000, 0x43FA0000, 0x00000001, 0x46049C00,
-    0xC2480000, 0x4626E000, 0x43FA0000, 0x00000001,
-    0x4604F000, 0xC2480000, 0x46414C00, 0x43FA0000,
-    0x00000001, 0x00000000,
+UnkRec68 D_09BE7A58_game_task = {
+    {
+        { 6359.0f, -100.0f, 6560.0f, 500.0f, 0x1, 0x0 },
+        { 9126.0f, -50.0f, 7946.0f, 500.0f, 0x1, 0x0 },
+        { 9005.0f, -50.0f, 9336.0f, 500.0f, 0x1, 0x0 },
+        { 8487.0f, -50.0f, 10680.0f, 500.0f, 0x1, 0x0 },
+        { 8508.0f, -50.0f, 12371.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BE7AC0_game_task[1] = {
     { 0x71, 0x5, &D_09BE7A58_game_task, 8069.0f, -25.0f, 8249.0f, 0x5C72, 0x0 },
 };
 
-u32 D_09BE7AD8_game_task[26] = {
-    0x4642D800, 0xC3020000, 0x46748800, 0x43FA0000,
-    0x00000001, 0x46285C00, 0xC1400000, 0x464EB400,
-    0x43FA0000, 0x00000001, 0x461F5800, 0xC0C00000,
-    0x46300000, 0x43FA0000, 0x00000001, 0x461EEC00,
-    0x00000000, 0x45D74000, 0x43FA0000, 0x00000001,
-    0x46343800, 0x00000000, 0x45B46800, 0x43FA0000,
-    0x00000001, 0x00000000,
+UnkRec68 D_09BE7AD8_game_task = {
+    {
+        { 12470.0f, -130.0f, 15650.0f, 500.0f, 0x1, 0x0 },
+        { 10775.0f, -12.0f, 13229.0f, 500.0f, 0x1, 0x0 },
+        { 10198.0f, -6.0f, 11264.0f, 500.0f, 0x1, 0x0 },
+        { 10171.0f, 0.0f, 6888.0f, 500.0f, 0x1, 0x0 },
+        { 11534.0f, 0.0f, 5773.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BE7B40_game_task[26] = {
-    0x4649A400, 0xC2600000, 0x4590F000, 0x43FA0000,
-    0x00000001, 0x46343800, 0x00000000, 0x45B46800,
-    0x43FA0000, 0x00000001, 0x461EEC00, 0x00000000,
-    0x45D74000, 0x43FA0000, 0x00000001, 0x461F5800,
-    0xC0C00000, 0x46300000, 0x43FA0000, 0x00000001,
-    0x46285C00, 0xC1400000, 0x464EB400, 0x43FA0000,
-    0x00000001, 0x00000000,
+UnkRec68 D_09BE7B40_game_task = {
+    {
+        { 12905.0f, -56.0f, 4638.0f, 500.0f, 0x1, 0x0 },
+        { 11534.0f, 0.0f, 5773.0f, 500.0f, 0x1, 0x0 },
+        { 10171.0f, 0.0f, 6888.0f, 500.0f, 0x1, 0x0 },
+        { 10198.0f, -6.0f, 11264.0f, 500.0f, 0x1, 0x0 },
+        { 10775.0f, -12.0f, 13229.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BE7BA8_game_task[2] = {
@@ -15772,12 +16187,13 @@ UnkRec18_A D_09BE7C78_game_task[2] = {
     { 0x74, 0x4, &D_09BE7C28_game_task, 9746.0f, 0.0f, 13100.0f, 0x8E39, 0x0 },
 };
 
-u32 D_09BE7CA8_game_task[20] = {
-    0x4613FC00, 0xC35A0000, 0x45E73800, 0x43FA0000,
-    0x00000001, 0x46259000, 0xC21C0000, 0x4607E000,
-    0x43FA0000, 0x00000001, 0x46258800, 0x00000000,
-    0x462EA800, 0x43FA0000, 0x00000001, 0x462D4400,
-    0x00000000, 0x4652C000, 0x43FA0000, 0x00000001,
+UnkRec50_2 D_09BE7CA8_game_task = {
+    {
+        { 9471.0f, -218.0f, 7399.0f, 500.0f, 0x1, 0x0 },
+        { 10596.0f, -39.0f, 8696.0f, 500.0f, 0x1, 0x0 },
+        { 10594.0f, 0.0f, 11178.0f, 500.0f, 0x1, 0x0 },
+    },
+    { 0x462D4400, 0x00000000, 0x4652C000, 0x43FA0000, 0x00000001 },
 };
 
 UnkRec18_A D_09BE7CF8_game_task[1] = {
@@ -15793,25 +16209,31 @@ UnkRec18_A D_09BE7D38_game_task[1] = {
     { 0x91, 0x2, &D_09BE7D10_game_task, 12894.0f, -233.0f, 14762.0f, 0x2000, 0x0 },
 };
 
-u32 D_09BE7D50_game_task[16] = {
-    0x4693D400, 0xC3780000, 0x4600D400, 0x43FA0000,
-    0x00000001, 0x4646A000, 0xC37A0000, 0x4615BC00,
-    0x43FA0000, 0x00000001, 0x46497800, 0xC3690000,
-    0x4666A800, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BE7D50_game_task = {
+    {
+        { 18922.0f, -248.0f, 8245.0f, 500.0f, 0x1, 0x0 },
+        { 12712.0f, -250.0f, 9583.0f, 500.0f, 0x1, 0x0 },
+        { 12894.0f, -233.0f, 14762.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BE7D90_game_task[16] = {
-    0x465B7800, 0xC36F0000, 0x452F6000, 0x43FA0000,
-    0x00000001, 0x4646A000, 0xC37A0000, 0x4615BC00,
-    0x43FA0000, 0x00000001, 0x46497800, 0xC3690000,
-    0x4666A800, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BE7D90_game_task = {
+    {
+        { 14046.0f, -239.0f, 2806.0f, 500.0f, 0x1, 0x0 },
+        { 12712.0f, -250.0f, 9583.0f, 500.0f, 0x1, 0x0 },
+        { 12894.0f, -233.0f, 14762.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BE7DD0_game_task[16] = {
-    0x459D7800, 0xC36F0000, 0x45CCD800, 0x43FA0000,
-    0x00000001, 0x4646A000, 0xC37A0000, 0x4615BC00,
-    0x43FA0000, 0x00000001, 0x46497800, 0xC3690000,
-    0x4666A800, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BE7DD0_game_task = {
+    {
+        { 5039.0f, -239.0f, 6555.0f, 500.0f, 0x1, 0x0 },
+        { 12712.0f, -250.0f, 9583.0f, 500.0f, 0x1, 0x0 },
+        { 12894.0f, -233.0f, 14762.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BE7E10_game_task[3] = {
@@ -15820,24 +16242,26 @@ UnkRec18_A D_09BE7E10_game_task[3] = {
     { 0x95, 0x3, &D_09BE7DD0_game_task, 10074.0f, 0.0f, 11433.0f, 0xA000, 0x0 },
 };
 
-u32 D_09BE7E58_game_task[26] = {
-    0x4641B800, 0x00000000, 0x45EED800, 0x43FA0000,
-    0x00000001, 0x463FD000, 0x40400000, 0x4623D800,
-    0x43FA0000, 0x00000001, 0x464D0400, 0x3F800000,
-    0x4635A400, 0x43FA0000, 0x00000001, 0x46464000,
-    0x00000000, 0x463FB400, 0x43FA0000, 0x00000001,
-    0x464BAC00, 0x00000000, 0x46571C00, 0x43FA0000,
-    0x00000001, 0x00000000,
+UnkRec68 D_09BE7E58_game_task = {
+    {
+        { 12398.0f, 0.0f, 7643.0f, 500.0f, 0x1, 0x0 },
+        { 12276.0f, 3.0f, 10486.0f, 500.0f, 0x1, 0x0 },
+        { 13121.0f, 1.0f, 11625.0f, 500.0f, 0x1, 0x0 },
+        { 12688.0f, 0.0f, 12269.0f, 500.0f, 0x1, 0x0 },
+        { 13035.0f, 0.0f, 13767.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BE7EC0_game_task[26] = {
-    0x462CCC00, 0x00000000, 0x466B1C00, 0x43FA0000,
-    0x00000001, 0x46464000, 0x00000000, 0x463FB400,
-    0x43FA0000, 0x00000001, 0x464D0400, 0x3F800000,
-    0x4635A400, 0x43FA0000, 0x00000001, 0x463FD000,
-    0x40400000, 0x4623D800, 0x43FA0000, 0x00000001,
-    0x4641B800, 0x00000000, 0x45EED800, 0x43FA0000,
-    0x00000001, 0x00000000,
+UnkRec68 D_09BE7EC0_game_task = {
+    {
+        { 11059.0f, 0.0f, 15047.0f, 500.0f, 0x1, 0x0 },
+        { 12688.0f, 0.0f, 12269.0f, 500.0f, 0x1, 0x0 },
+        { 13121.0f, 1.0f, 11625.0f, 500.0f, 0x1, 0x0 },
+        { 12276.0f, 3.0f, 10486.0f, 500.0f, 0x1, 0x0 },
+        { 12398.0f, 0.0f, 7643.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BE7F28_game_task[2] = {
@@ -15856,18 +16280,22 @@ UnkRec18_A D_09BE7FA8_game_task[1] = {
     { 0x8F, 0x4, &D_09BE7F58_game_task, 12094.0f, -4.0f, 10225.0f, 0x9555, 0x0 },
 };
 
-u32 D_09BE7FC0_game_task[16] = {
-    0x4617EC00, 0xC0800000, 0x462D4800, 0x43FA0000,
-    0x00000001, 0x462A1800, 0xC0800000, 0x46174400,
-    0x43FA0000, 0x00000001, 0x463CF800, 0xC0800000,
-    0x461FC400, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BE7FC0_game_task = {
+    {
+        { 9723.0f, -4.0f, 11090.0f, 500.0f, 0x1, 0x0 },
+        { 10886.0f, -4.0f, 9681.0f, 500.0f, 0x1, 0x0 },
+        { 12094.0f, -4.0f, 10225.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BE8000_game_task[16] = {
-    0x46154000, 0xC0400000, 0x4630E000, 0x43FA0000,
-    0x00000001, 0x462A1800, 0xC0800000, 0x46174400,
-    0x43FA0000, 0x00000001, 0x463CF800, 0xC0800000,
-    0x461FC400, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BE8000_game_task = {
+    {
+        { 9552.0f, -3.0f, 11320.0f, 500.0f, 0x1, 0x0 },
+        { 10886.0f, -4.0f, 9681.0f, 500.0f, 0x1, 0x0 },
+        { 12094.0f, -4.0f, 10225.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BE8040_game_task[2] = {
@@ -15886,40 +16314,48 @@ UnkRec18_A D_09BE80C0_game_task[1] = {
     { 0x96, 0x4, &D_09BE8070_game_task, 7404.0f, 0.0f, 9089.0f, 0x2000, 0x0 },
 };
 
-u32 D_09BE80D8_game_task[16] = {
-    0x462FD800, 0x00000000, 0x4607B400, 0x43FA0000,
-    0x00000001, 0x4608D800, 0x40C00000, 0x46029800,
-    0x43FA0000, 0x00000001, 0x45E76000, 0x00000000,
-    0x460E0400, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BE80D8_game_task = {
+    {
+        { 11254.0f, 0.0f, 8685.0f, 500.0f, 0x1, 0x0 },
+        { 8758.0f, 6.0f, 8358.0f, 500.0f, 0x1, 0x0 },
+        { 7404.0f, 0.0f, 9089.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BE8118_game_task[1] = {
     { 0x91, 0x3, &D_09BE80D8_game_task, 12894.0f, -233.0f, 14762.0f, 0x4000, 0x0 },
 };
 
-u32 D_09BE8130_game_task[16] = {
-    0x461DE800, 0x00000000, 0x45F6D000, 0x43FA0000,
-    0x00000001, 0x460AD000, 0x00000000, 0x46403400,
-    0x43FA0000, 0x00000001, 0x4637D000, 0x00000000,
-    0x46305000, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BE8130_game_task = {
+    {
+        { 10106.0f, 0.0f, 7898.0f, 500.0f, 0x1, 0x0 },
+        { 8884.0f, 0.0f, 12301.0f, 500.0f, 0x1, 0x0 },
+        { 11764.0f, 0.0f, 11284.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BE8170_game_task[1] = {
     { 0x9A, 0x3, &D_09BE8130_game_task, 11472.0f, 0.0f, 7842.0f, 0x9C72, 0x0 },
 };
 
-u32 D_09BE8188_game_task[16] = {
-    0x46302000, 0x00000000, 0x45EED000, 0x43FA0000,
-    0x00000001, 0x4617B800, 0x00000000, 0x460C4800,
-    0x43FA0000, 0x00000001, 0x4637D000, 0x00000000,
-    0x46305000, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BE8188_game_task = {
+    {
+        { 11272.0f, 0.0f, 7642.0f, 500.0f, 0x1, 0x0 },
+        { 9710.0f, 0.0f, 8978.0f, 500.0f, 0x1, 0x0 },
+        { 11764.0f, 0.0f, 11284.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BE81C8_game_task[16] = {
-    0x46302000, 0x00000000, 0x45FB5000, 0x43FA0000,
-    0x00000001, 0x4617B800, 0x00000000, 0x460C4800,
-    0x43FA0000, 0x00000001, 0x4637D000, 0x00000000,
-    0x46305000, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BE81C8_game_task = {
+    {
+        { 11272.0f, 0.0f, 8042.0f, 500.0f, 0x1, 0x0 },
+        { 9710.0f, 0.0f, 8978.0f, 500.0f, 0x1, 0x0 },
+        { 11764.0f, 0.0f, 11284.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BE8208_game_task[2] = {
@@ -15965,18 +16401,22 @@ UnkRec18_A D_09BE83A8_game_task[2] = {
     { 0x9F, 0x4, &D_09BE8358_game_task, 9409.0f, 0.0f, 6580.0f, 0x0, 0x0 },
 };
 
-u32 D_09BE83D8_game_task[16] = {
-    0x4613BC00, 0x3F800000, 0x46158800, 0x43FA0000,
-    0x00000001, 0x46178800, 0x3F800000, 0x463FA400,
-    0x43FA0000, 0x00000001, 0x45D73800, 0x40C00000,
-    0x461EC400, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BE83D8_game_task = {
+    {
+        { 9455.0f, 1.0f, 9570.0f, 500.0f, 0x1, 0x0 },
+        { 9698.0f, 1.0f, 12265.0f, 500.0f, 0x1, 0x0 },
+        { 6887.0f, 6.0f, 10161.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BE8418_game_task[16] = {
-    0x4613BC00, 0x3F800000, 0x46158800, 0x43FA0000,
-    0x00000001, 0x46178800, 0x3F800000, 0x463FA400,
-    0x43FA0000, 0x00000001, 0x45D73800, 0x40C00000,
-    0x461EC400, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BE8418_game_task = {
+    {
+        { 9455.0f, 1.0f, 9570.0f, 500.0f, 0x1, 0x0 },
+        { 9698.0f, 1.0f, 12265.0f, 500.0f, 0x1, 0x0 },
+        { 6887.0f, 6.0f, 10161.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BE8458_game_task[2] = {
@@ -15984,25 +16424,31 @@ UnkRec18_A D_09BE8458_game_task[2] = {
     { 0xA0, 0x3, &D_09BE8418_game_task, 7198.0f, -7.0f, 8695.0f, 0x5555, 0x0 },
 };
 
-u32 D_09BE8488_game_task[16] = {
-    0x46289C00, 0x00000000, 0x46103400, 0x43FA0000,
-    0x00000001, 0x46045400, 0x00000000, 0x46331C00,
-    0x43FA0000, 0x00000001, 0x45CB7800, 0x00000000,
-    0x46050000, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BE8488_game_task = {
+    {
+        { 10791.0f, 0.0f, 9229.0f, 500.0f, 0x1, 0x0 },
+        { 8469.0f, 0.0f, 11463.0f, 500.0f, 0x1, 0x0 },
+        { 6511.0f, 0.0f, 8512.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BE84C8_game_task[16] = {
-    0x45C53800, 0x00000000, 0x46050000, 0x43FA0000,
-    0x00000001, 0x46045400, 0x00000000, 0x46331C00,
-    0x43FA0000, 0x00000001, 0x46257C00, 0x00000000,
-    0x46103400, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BE84C8_game_task = {
+    {
+        { 6311.0f, 0.0f, 8512.0f, 500.0f, 0x1, 0x0 },
+        { 8469.0f, 0.0f, 11463.0f, 500.0f, 0x1, 0x0 },
+        { 10591.0f, 0.0f, 9229.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BE8508_game_task[16] = {
-    0x45C53800, 0x00000000, 0x46050000, 0x43FA0000,
-    0x00000001, 0x46045400, 0x00000000, 0x46331C00,
-    0x43FA0000, 0x00000001, 0x46257C00, 0x00000000,
-    0x46103400, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BE8508_game_task = {
+    {
+        { 6311.0f, 0.0f, 8512.0f, 500.0f, 0x1, 0x0 },
+        { 8469.0f, 0.0f, 11463.0f, 500.0f, 0x1, 0x0 },
+        { 10591.0f, 0.0f, 9229.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BE8548_game_task[3] = {
@@ -16011,32 +16457,40 @@ UnkRec18_A D_09BE8548_game_task[3] = {
     { 0xA0, 0x3, &D_09BE8508_game_task, 7198.0f, -7.0f, 8695.0f, 0x8E39, 0x0 },
 };
 
-u32 D_09BE8590_game_task[16] = {
-    0x4622CC00, 0xC0E00000, 0x45F99800, 0x43FA0000,
-    0x00000001, 0x46084C00, 0xC0E00000, 0x46056800,
-    0x43FA0000, 0x00000001, 0x45E0F000, 0xC0E00000,
-    0x4607DC00, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BE8590_game_task = {
+    {
+        { 10419.0f, -7.0f, 7987.0f, 500.0f, 0x1, 0x0 },
+        { 8723.0f, -7.0f, 8538.0f, 500.0f, 0x1, 0x0 },
+        { 7198.0f, -7.0f, 8695.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BE85D0_game_task[16] = {
-    0x4622CC00, 0xC0E00000, 0x45F99800, 0x43FA0000,
-    0x00000001, 0x46084C00, 0xC0E00000, 0x46056800,
-    0x43FA0000, 0x00000001, 0x45E0F000, 0xC0E00000,
-    0x4607DC00, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BE85D0_game_task = {
+    {
+        { 10419.0f, -7.0f, 7987.0f, 500.0f, 0x1, 0x0 },
+        { 8723.0f, -7.0f, 8538.0f, 500.0f, 0x1, 0x0 },
+        { 7198.0f, -7.0f, 8695.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BE8610_game_task[16] = {
-    0x45DAB000, 0xC0E00000, 0x4607DC00, 0x43FA0000,
-    0x00000001, 0x46084C00, 0xC0E00000, 0x46056800,
-    0x43FA0000, 0x00000001, 0x461FAC00, 0xC0E00000,
-    0x45F99800, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BE8610_game_task = {
+    {
+        { 6998.0f, -7.0f, 8695.0f, 500.0f, 0x1, 0x0 },
+        { 8723.0f, -7.0f, 8538.0f, 500.0f, 0x1, 0x0 },
+        { 10219.0f, -7.0f, 7987.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BE8650_game_task[16] = {
-    0x45DAB000, 0xC0E00000, 0x4607DC00, 0x43FA0000,
-    0x00000001, 0x46084C00, 0xC0E00000, 0x46056800,
-    0x43FA0000, 0x00000001, 0x461FAC00, 0xC0E00000,
-    0x45F99800, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BE8650_game_task = {
+    {
+        { 6998.0f, -7.0f, 8695.0f, 500.0f, 0x1, 0x0 },
+        { 8723.0f, -7.0f, 8538.0f, 500.0f, 0x1, 0x0 },
+        { 10219.0f, -7.0f, 7987.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BE8690_game_task[4] = {
@@ -16057,11 +16511,13 @@ UnkRec18_A D_09BE8740_game_task[1] = {
     { 0xA3, 0x4, &D_09BE86F0_game_task, 6159.0f, 2.0f, 8590.0f, 0x8000, 0x0 },
 };
 
-u32 D_09BE8758_game_task[16] = {
-    0x4625A000, 0x40000000, 0x4615F000, 0x43FA0000,
-    0x00000001, 0x45C5F800, 0x40000000, 0x461E2C00,
-    0x43FA0000, 0x00000001, 0x45C07800, 0x40000000,
-    0x46063800, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BE8758_game_task = {
+    {
+        { 10600.0f, 2.0f, 9596.0f, 500.0f, 0x1, 0x0 },
+        { 6335.0f, 2.0f, 10123.0f, 500.0f, 0x1, 0x0 },
+        { 6159.0f, 2.0f, 8590.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec14_A D_09BE8798_game_task[4] = {
@@ -16096,14 +16552,15 @@ UnkRec14_A D_09BE8880_game_task[6] = {
     { 9888.0f, 29.0f, 10548.0f, 500.0f, 0x1, 0x0 },
 };
 
-u32 D_09BE88F8_game_task[26] = {
-    0x45A8C000, 0x40000000, 0x462A1C00, 0x43FA0000,
-    0x00000001, 0x4605B000, 0x40000000, 0x4601C400,
-    0x43FA0000, 0x00000001, 0x4611E800, 0x40000000,
-    0x45DD4000, 0x43FA0000, 0x00000001, 0x4639FC00,
-    0x40000000, 0x45F26800, 0x43FA0000, 0x00000001,
-    0x461A8000, 0x41E80000, 0x4624D000, 0x43FA0000,
-    0x00000001, 0x00000000,
+UnkRec68 D_09BE88F8_game_task = {
+    {
+        { 5400.0f, 2.0f, 10887.0f, 500.0f, 0x1, 0x0 },
+        { 8556.0f, 2.0f, 8305.0f, 500.0f, 0x1, 0x0 },
+        { 9338.0f, 2.0f, 7080.0f, 500.0f, 0x1, 0x0 },
+        { 11903.0f, 2.0f, 7757.0f, 500.0f, 0x1, 0x0 },
+        { 9888.0f, 29.0f, 10548.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BE8960_game_task[2] = {
@@ -16195,18 +16652,22 @@ UnkRec18_A D_09BE8D08_game_task[2] = {
     { 0xD2, 0x4, &D_09BE8CB8_game_task, 4000.0f, 38.0f, 7000.0f, 0x8000, 0x0 },
 };
 
-u32 D_09BE8D38_game_task[16] = {
-    0x45EA6000, 0x00000000, 0x45EA6000, 0x43FA0000,
-    0x00000001, 0x45BB8000, 0x42180000, 0x45DAC000,
-    0x43FA0000, 0x00000001, 0x457A0000, 0x42180000,
-    0x45DAC000, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BE8D38_game_task = {
+    {
+        { 7500.0f, 0.0f, 7500.0f, 500.0f, 0x1, 0x0 },
+        { 6000.0f, 38.0f, 7000.0f, 500.0f, 0x1, 0x0 },
+        { 4000.0f, 38.0f, 7000.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BE8D78_game_task[16] = {
-    0x45EA6000, 0x00000000, 0x45EA6000, 0x43FA0000,
-    0x00000001, 0x45BB8000, 0x42180000, 0x45DAC000,
-    0x43FA0000, 0x00000001, 0x457A0000, 0x42180000,
-    0x45DAC000, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BE8D78_game_task = {
+    {
+        { 7500.0f, 0.0f, 7500.0f, 500.0f, 0x1, 0x0 },
+        { 6000.0f, 38.0f, 7000.0f, 500.0f, 0x1, 0x0 },
+        { 4000.0f, 38.0f, 7000.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BE8DB8_game_task[2] = {
@@ -16214,24 +16675,26 @@ UnkRec18_A D_09BE8DB8_game_task[2] = {
     { 0xCB, 0x3, &D_09BE8D78_game_task, 8000.0f, 0.0f, 9000.0f, 0x4000, 0x0 },
 };
 
-u32 D_09BE8DE8_game_task[26] = {
-    0x463B8000, 0x00000000, 0x45FA0000, 0x43FA0000,
-    0x00000001, 0x4604D000, 0x00000000, 0x45DAC000,
-    0x43FA0000, 0x00000001, 0x461C4000, 0x00000000,
-    0x45DAC000, 0x43FA0000, 0x00000001, 0x45FA0000,
-    0x00000000, 0x46147000, 0x43FA0000, 0x00000001,
-    0x45FA0000, 0x00000000, 0x466A6000, 0x43FA0000,
-    0x00000001, 0x00000000,
+UnkRec68 D_09BE8DE8_game_task = {
+    {
+        { 12000.0f, 0.0f, 8000.0f, 500.0f, 0x1, 0x0 },
+        { 8500.0f, 0.0f, 7000.0f, 500.0f, 0x1, 0x0 },
+        { 10000.0f, 0.0f, 7000.0f, 500.0f, 0x1, 0x0 },
+        { 8000.0f, 0.0f, 9500.0f, 500.0f, 0x1, 0x0 },
+        { 8000.0f, 0.0f, 15000.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BE8E50_game_task[26] = {
-    0x463B8000, 0x00000000, 0x45FA0000, 0x43FA0000,
-    0x00000001, 0x4604D000, 0x00000000, 0x45DAC000,
-    0x43FA0000, 0x00000001, 0x461C4000, 0x00000000,
-    0x45DAC000, 0x43FA0000, 0x00000001, 0x45FA0000,
-    0x00000000, 0x46147000, 0x43FA0000, 0x00000001,
-    0x45FA0000, 0x00000000, 0x466A6000, 0x43FA0000,
-    0x00000001, 0x00000000,
+UnkRec68 D_09BE8E50_game_task = {
+    {
+        { 12000.0f, 0.0f, 8000.0f, 500.0f, 0x1, 0x0 },
+        { 8500.0f, 0.0f, 7000.0f, 500.0f, 0x1, 0x0 },
+        { 10000.0f, 0.0f, 7000.0f, 500.0f, 0x1, 0x0 },
+        { 8000.0f, 0.0f, 9500.0f, 500.0f, 0x1, 0x0 },
+        { 8000.0f, 0.0f, 15000.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BE8EB8_game_task[2] = {
@@ -16266,18 +16729,22 @@ UnkRec18_A D_09BE8FD8_game_task[3] = {
     { 0xDF, 0x4, &D_09BE8F88_game_task, 9500.0f, 0.0f, 8000.0f, 0x8000, 0x0 },
 };
 
-u32 D_09BE9020_game_task[16] = {
-    0x462BE000, 0x00000000, 0x46147000, 0x43FA0000,
-    0x00000001, 0x46147000, 0x00000000, 0x4633B000,
-    0x43FA0000, 0x00000001, 0x460CA000, 0x00000000,
-    0x460CA000, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BE9020_game_task = {
+    {
+        { 11000.0f, 0.0f, 9500.0f, 500.0f, 0x1, 0x0 },
+        { 9500.0f, 0.0f, 11500.0f, 500.0f, 0x1, 0x0 },
+        { 9000.0f, 0.0f, 9000.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BE9060_game_task[16] = {
-    0x462BE000, 0x00000000, 0x46147000, 0x43FA0000,
-    0x00000001, 0x46147000, 0x00000000, 0x4633B000,
-    0x43FA0000, 0x00000001, 0x460CA000, 0x00000000,
-    0x460CA000, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BE9060_game_task = {
+    {
+        { 11000.0f, 0.0f, 9500.0f, 500.0f, 0x1, 0x0 },
+        { 9500.0f, 0.0f, 11500.0f, 500.0f, 0x1, 0x0 },
+        { 9000.0f, 0.0f, 9000.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BE90A0_game_task[2] = {
@@ -16285,18 +16752,22 @@ UnkRec18_A D_09BE90A0_game_task[2] = {
     { 0xDF, 0x3, &D_09BE9060_game_task, 9500.0f, 0.0f, 8000.0f, 0xC000, 0x0 },
 };
 
-u32 D_09BE90D0_game_task[16] = {
-    0x465AC000, 0x00000000, 0x459C4000, 0x43FA0000,
-    0x00000001, 0x45F3C000, 0x00000000, 0x45F3C000,
-    0x43FA0000, 0x00000001, 0x462BE000, 0x00000000,
-    0x462BE000, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BE90D0_game_task = {
+    {
+        { 14000.0f, 0.0f, 5000.0f, 500.0f, 0x1, 0x0 },
+        { 7800.0f, 0.0f, 7800.0f, 500.0f, 0x1, 0x0 },
+        { 11000.0f, 0.0f, 11000.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BE9110_game_task[16] = {
-    0x465AC000, 0x00000000, 0x459C4000, 0x43FA0000,
-    0x00000001, 0x45F3C000, 0x00000000, 0x45F3C000,
-    0x43FA0000, 0x00000001, 0x462BE000, 0x00000000,
-    0x462BE000, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BE9110_game_task = {
+    {
+        { 14000.0f, 0.0f, 5000.0f, 500.0f, 0x1, 0x0 },
+        { 7800.0f, 0.0f, 7800.0f, 500.0f, 0x1, 0x0 },
+        { 11000.0f, 0.0f, 11000.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BE9150_game_task[2] = {
@@ -16304,25 +16775,31 @@ UnkRec18_A D_09BE9150_game_task[2] = {
     { 0xDF, 0x3, &D_09BE9110_game_task, 9500.0f, 0.0f, 8000.0f, 0x4000, 0x0 },
 };
 
-u32 D_09BE9180_game_task[16] = {
-    0x46147000, 0x00000000, 0x45FA0000, 0x43FA0000,
-    0x00000001, 0x46386000, 0x00000000, 0x46241000,
-    0x43FA0000, 0x00000001, 0x460CA000, 0x00000000,
-    0x463B8000, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BE9180_game_task = {
+    {
+        { 9500.0f, 0.0f, 8000.0f, 500.0f, 0x1, 0x0 },
+        { 11800.0f, 0.0f, 10500.0f, 500.0f, 0x1, 0x0 },
+        { 9000.0f, 0.0f, 12000.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BE91C0_game_task[16] = {
-    0x46147000, 0x00000000, 0x45FA0000, 0x43FA0000,
-    0x00000001, 0x46386000, 0x00000000, 0x46241000,
-    0x43FA0000, 0x00000001, 0x460CA000, 0x00000000,
-    0x463B8000, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BE91C0_game_task = {
+    {
+        { 9500.0f, 0.0f, 8000.0f, 500.0f, 0x1, 0x0 },
+        { 11800.0f, 0.0f, 10500.0f, 500.0f, 0x1, 0x0 },
+        { 9000.0f, 0.0f, 12000.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BE9200_game_task[16] = {
-    0x46147000, 0x00000000, 0x45FA0000, 0x43FA0000,
-    0x00000001, 0x46386000, 0x00000000, 0x46241000,
-    0x43FA0000, 0x00000001, 0x460CA000, 0x00000000,
-    0x463B8000, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BE9200_game_task = {
+    {
+        { 9500.0f, 0.0f, 8000.0f, 500.0f, 0x1, 0x0 },
+        { 11800.0f, 0.0f, 10500.0f, 500.0f, 0x1, 0x0 },
+        { 9000.0f, 0.0f, 12000.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BE9240_game_task[3] = {
@@ -16397,24 +16874,26 @@ UnkRec18_A D_09BE95A0_game_task[3] = {
     { 0xE9, 0x6, &D_09BE9528_game_task, 11500.0f, 0.0f, 8000.0f, 0xC000, 0x0 },
 };
 
-u32 D_09BE95E8_game_task[26] = {
-    0x461C4000, 0x00000000, 0x45EA6000, 0x43FA0000,
-    0x00000001, 0x461C4000, 0x00000000, 0x460CA000,
-    0x43FA0000, 0x00000001, 0x461C4000, 0x00000000,
-    0x46241000, 0x43FA0000, 0x00000001, 0x462BE000,
-    0x00000000, 0x4604D000, 0x43FA0000, 0x00000001,
-    0x461C4000, 0x00000000, 0x45EA6000, 0x43FA0000,
-    0x00000001, 0x00000000,
+UnkRec68 D_09BE95E8_game_task = {
+    {
+        { 10000.0f, 0.0f, 7500.0f, 500.0f, 0x1, 0x0 },
+        { 10000.0f, 0.0f, 9000.0f, 500.0f, 0x1, 0x0 },
+        { 10000.0f, 0.0f, 10500.0f, 500.0f, 0x1, 0x0 },
+        { 11000.0f, 0.0f, 8500.0f, 500.0f, 0x1, 0x0 },
+        { 10000.0f, 0.0f, 7500.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BE9650_game_task[26] = {
-    0x461C4000, 0x00000000, 0x45EA6000, 0x43FA0000,
-    0x00000001, 0x461C4000, 0x00000000, 0x460CA000,
-    0x43FA0000, 0x00000001, 0x461C4000, 0x00000000,
-    0x46241000, 0x43FA0000, 0x00000001, 0x462BE000,
-    0x00000000, 0x4604D000, 0x43FA0000, 0x00000001,
-    0x461C4000, 0x00000000, 0x45EA6000, 0x43FA0000,
-    0x00000001, 0x00000000,
+UnkRec68 D_09BE9650_game_task = {
+    {
+        { 10000.0f, 0.0f, 7500.0f, 500.0f, 0x1, 0x0 },
+        { 10000.0f, 0.0f, 9000.0f, 500.0f, 0x1, 0x0 },
+        { 10000.0f, 0.0f, 10500.0f, 500.0f, 0x1, 0x0 },
+        { 11000.0f, 0.0f, 8500.0f, 500.0f, 0x1, 0x0 },
+        { 10000.0f, 0.0f, 7500.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BE96B8_game_task[2] = {
@@ -16422,44 +16901,48 @@ UnkRec18_A D_09BE96B8_game_task[2] = {
     { 0xE9, 0x5, &D_09BE9650_game_task, 11500.0f, 0.0f, 8000.0f, 0x4000, 0x0 },
 };
 
-u32 D_09BE96E8_game_task[26] = {
-    0x4633B000, 0x00000000, 0x45FA0000, 0x43FA0000,
-    0x00000001, 0x46435000, 0x00000000, 0x464B2000,
-    0x43FA0000, 0x00000001, 0x461C4000, 0x00000000,
-    0x464B2000, 0x43FA0000, 0x00000001, 0x45FA0000,
-    0x00000000, 0x46435000, 0x43FA0000, 0x00000001,
-    0x4633B000, 0x00000000, 0x45FA0000, 0x43FA0000,
-    0x00000001, 0x00000000,
+UnkRec68 D_09BE96E8_game_task = {
+    {
+        { 11500.0f, 0.0f, 8000.0f, 500.0f, 0x1, 0x0 },
+        { 12500.0f, 0.0f, 13000.0f, 500.0f, 0x1, 0x0 },
+        { 10000.0f, 0.0f, 13000.0f, 500.0f, 0x1, 0x0 },
+        { 8000.0f, 0.0f, 12500.0f, 500.0f, 0x1, 0x0 },
+        { 11500.0f, 0.0f, 8000.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BE9750_game_task[26] = {
-    0x4633B000, 0x00000000, 0x45FA0000, 0x43FA0000,
-    0x00000001, 0x46435000, 0x00000000, 0x464B2000,
-    0x43FA0000, 0x00000001, 0x461C4000, 0x00000000,
-    0x464B2000, 0x43FA0000, 0x00000001, 0x45FA0000,
-    0x00000000, 0x46435000, 0x43FA0000, 0x00000001,
-    0x4633B000, 0x00000000, 0x45FA0000, 0x43FA0000,
-    0x00000001, 0x00000000,
+UnkRec68 D_09BE9750_game_task = {
+    {
+        { 11500.0f, 0.0f, 8000.0f, 500.0f, 0x1, 0x0 },
+        { 12500.0f, 0.0f, 13000.0f, 500.0f, 0x1, 0x0 },
+        { 10000.0f, 0.0f, 13000.0f, 500.0f, 0x1, 0x0 },
+        { 8000.0f, 0.0f, 12500.0f, 500.0f, 0x1, 0x0 },
+        { 11500.0f, 0.0f, 8000.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BE97B8_game_task[26] = {
-    0x4633B000, 0x00000000, 0x45FA0000, 0x43FA0000,
-    0x00000001, 0x46435000, 0x00000000, 0x464B2000,
-    0x43FA0000, 0x00000001, 0x461C4000, 0x00000000,
-    0x464B2000, 0x43FA0000, 0x00000001, 0x45FA0000,
-    0x00000000, 0x46435000, 0x43FA0000, 0x00000001,
-    0x4633B000, 0x00000000, 0x45FA0000, 0x43FA0000,
-    0x00000001, 0x00000000,
+UnkRec68 D_09BE97B8_game_task = {
+    {
+        { 11500.0f, 0.0f, 8000.0f, 500.0f, 0x1, 0x0 },
+        { 12500.0f, 0.0f, 13000.0f, 500.0f, 0x1, 0x0 },
+        { 10000.0f, 0.0f, 13000.0f, 500.0f, 0x1, 0x0 },
+        { 8000.0f, 0.0f, 12500.0f, 500.0f, 0x1, 0x0 },
+        { 11500.0f, 0.0f, 8000.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BE9820_game_task[26] = {
-    0x4633B000, 0x00000000, 0x45FA0000, 0x43FA0000,
-    0x00000001, 0x46435000, 0x00000000, 0x464B2000,
-    0x43FA0000, 0x00000001, 0x461C4000, 0x00000000,
-    0x464B2000, 0x43FA0000, 0x00000001, 0x45FA0000,
-    0x00000000, 0x46435000, 0x43FA0000, 0x00000001,
-    0x4633B000, 0x00000000, 0x45FA0000, 0x43FA0000,
-    0x00000001, 0x00000000,
+UnkRec68 D_09BE9820_game_task = {
+    {
+        { 11500.0f, 0.0f, 8000.0f, 500.0f, 0x1, 0x0 },
+        { 12500.0f, 0.0f, 13000.0f, 500.0f, 0x1, 0x0 },
+        { 10000.0f, 0.0f, 13000.0f, 500.0f, 0x1, 0x0 },
+        { 8000.0f, 0.0f, 12500.0f, 500.0f, 0x1, 0x0 },
+        { 11500.0f, 0.0f, 8000.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BE9888_game_task[4] = {
@@ -16469,25 +16952,31 @@ UnkRec18_A D_09BE9888_game_task[4] = {
     { 0xEB, 0x5, &D_09BE9820_game_task, 10000.0f, 0.0f, 7500.0f, 0xC000, 0x0 },
 };
 
-u32 D_09BE98E8_game_task[16] = {
-    0x461C4000, 0x00000000, 0x463B8000, 0x43FA0000,
-    0x00000001, 0x461C4000, 0x00000000, 0x4604D000,
-    0x43FA0000, 0x00000001, 0x4604D000, 0x00000000,
-    0x461C4000, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BE98E8_game_task = {
+    {
+        { 10000.0f, 0.0f, 12000.0f, 500.0f, 0x1, 0x0 },
+        { 10000.0f, 0.0f, 8500.0f, 500.0f, 0x1, 0x0 },
+        { 8500.0f, 0.0f, 10000.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BE9928_game_task[16] = {
-    0x461C4000, 0x00000000, 0x463B8000, 0x43FA0000,
-    0x00000001, 0x461C4000, 0x00000000, 0x4604D000,
-    0x43FA0000, 0x00000001, 0x4604D000, 0x00000000,
-    0x461C4000, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BE9928_game_task = {
+    {
+        { 10000.0f, 0.0f, 12000.0f, 500.0f, 0x1, 0x0 },
+        { 10000.0f, 0.0f, 8500.0f, 500.0f, 0x1, 0x0 },
+        { 8500.0f, 0.0f, 10000.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BE9968_game_task[16] = {
-    0x461C4000, 0x00000000, 0x463B8000, 0x43FA0000,
-    0x00000001, 0x461C4000, 0x00000000, 0x4604D000,
-    0x43FA0000, 0x00000001, 0x4604D000, 0x00000000,
-    0x461C4000, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BE9968_game_task = {
+    {
+        { 10000.0f, 0.0f, 12000.0f, 500.0f, 0x1, 0x0 },
+        { 10000.0f, 0.0f, 8500.0f, 500.0f, 0x1, 0x0 },
+        { 8500.0f, 0.0f, 10000.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BE99A8_game_task[3] = {
@@ -16515,11 +17004,13 @@ UnkRec18_A D_09BE9A90_game_task[2] = {
     { 0xEA, 0x4, &D_09BE9A40_game_task, 10000.0f, 0.0f, 12000.0f, 0x0, 0x0 },
 };
 
-u32 D_09BE9AC0_game_task[16] = {
-    0x461C4000, 0x00000000, 0x460CA000, 0x43FA0000,
-    0x00000001, 0x462BE000, 0x00000000, 0x4604D000,
-    0x43FA0000, 0x00000001, 0x4604D000, 0x00000000,
-    0x46147000, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BE9AC0_game_task = {
+    {
+        { 10000.0f, 0.0f, 9000.0f, 500.0f, 0x1, 0x0 },
+        { 11000.0f, 0.0f, 8500.0f, 500.0f, 0x1, 0x0 },
+        { 8500.0f, 0.0f, 9500.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BE9B00_game_task[1] = {
@@ -16549,24 +17040,26 @@ UnkRec18_A D_09BE9C08_game_task[2] = {
     { 0xF5, 0x6, &D_09BE9B90_game_task, 11000.0f, 0.0f, 8500.0f, 0x4000, 0x0 },
 };
 
-u32 D_09BE9C38_game_task[26] = {
-    0x453B8000, 0xC2F00000, 0x45FA0000, 0x43FA0000,
-    0x00000001, 0x459C4000, 0xC2F00000, 0x45EA6000,
-    0x43FA0000, 0x00000001, 0x4604D000, 0xC2F00000,
-    0x45EA6000, 0x43FA0000, 0x00000001, 0x45FA0000,
-    0xC2F00000, 0x461C4000, 0x43FA0000, 0x00000001,
-    0x459C4000, 0xC2F00000, 0x45DAC000, 0x43FA0000,
-    0x00000001, 0x00000000,
+UnkRec68 D_09BE9C38_game_task = {
+    {
+        { 3000.0f, -120.0f, 8000.0f, 500.0f, 0x1, 0x0 },
+        { 5000.0f, -120.0f, 7500.0f, 500.0f, 0x1, 0x0 },
+        { 8500.0f, -120.0f, 7500.0f, 500.0f, 0x1, 0x0 },
+        { 8000.0f, -120.0f, 10000.0f, 500.0f, 0x1, 0x0 },
+        { 5000.0f, -120.0f, 7000.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BE9CA0_game_task[26] = {
-    0x453B8000, 0xC2F00000, 0x45FA0000, 0x43FA0000,
-    0x00000001, 0x459C4000, 0xC2F00000, 0x45EA6000,
-    0x43FA0000, 0x00000001, 0x4604D000, 0xC2F00000,
-    0x45EA6000, 0x43FA0000, 0x00000001, 0x45FA0000,
-    0xC2F00000, 0x461C4000, 0x43FA0000, 0x00000001,
-    0x459C4000, 0xC2F00000, 0x45DAC000, 0x43FA0000,
-    0x00000001, 0x00000000,
+UnkRec68 D_09BE9CA0_game_task = {
+    {
+        { 3000.0f, -120.0f, 8000.0f, 500.0f, 0x1, 0x0 },
+        { 5000.0f, -120.0f, 7500.0f, 500.0f, 0x1, 0x0 },
+        { 8500.0f, -120.0f, 7500.0f, 500.0f, 0x1, 0x0 },
+        { 8000.0f, -120.0f, 10000.0f, 500.0f, 0x1, 0x0 },
+        { 5000.0f, -120.0f, 7000.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BE9D08_game_task[2] = {
@@ -16574,24 +17067,26 @@ UnkRec18_A D_09BE9D08_game_task[2] = {
     { 0xF6, 0x5, &D_09BE9CA0_game_task, 11000.0f, 0.0f, 13000.0f, 0x4000, 0x0 },
 };
 
-u32 D_09BE9D38_game_task[26] = {
-    0x462BE000, 0x00000000, 0x4604D000, 0x43FA0000,
-    0x00000001, 0x464B2000, 0x42C80000, 0x45DAC000,
-    0x43FA0000, 0x00000001, 0x4604D000, 0x00000000,
-    0x45DAC000, 0x43FA0000, 0x00000001, 0x460CA000,
-    0x00000000, 0x4633B000, 0x43FA0000, 0x00000001,
-    0x462BE000, 0x00000000, 0x46147000, 0x43FA0000,
-    0x00000001, 0x00000000,
+UnkRec68 D_09BE9D38_game_task = {
+    {
+        { 11000.0f, 0.0f, 8500.0f, 500.0f, 0x1, 0x0 },
+        { 13000.0f, 100.0f, 7000.0f, 500.0f, 0x1, 0x0 },
+        { 8500.0f, 0.0f, 7000.0f, 500.0f, 0x1, 0x0 },
+        { 9000.0f, 0.0f, 11500.0f, 500.0f, 0x1, 0x0 },
+        { 11000.0f, 0.0f, 9500.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BE9DA0_game_task[26] = {
-    0x462BE000, 0x00000000, 0x4604D000, 0x43FA0000,
-    0x00000001, 0x464B2000, 0x42C80000, 0x45DAC000,
-    0x43FA0000, 0x00000001, 0x4604D000, 0x00000000,
-    0x45DAC000, 0x43FA0000, 0x00000001, 0x460CA000,
-    0x00000000, 0x4633B000, 0x43FA0000, 0x00000001,
-    0x462BE000, 0x00000000, 0x46147000, 0x43FA0000,
-    0x00000001, 0x00000000,
+UnkRec68 D_09BE9DA0_game_task = {
+    {
+        { 11000.0f, 0.0f, 8500.0f, 500.0f, 0x1, 0x0 },
+        { 13000.0f, 100.0f, 7000.0f, 500.0f, 0x1, 0x0 },
+        { 8500.0f, 0.0f, 7000.0f, 500.0f, 0x1, 0x0 },
+        { 9000.0f, 0.0f, 11500.0f, 500.0f, 0x1, 0x0 },
+        { 11000.0f, 0.0f, 9500.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BE9E08_game_task[2] = {
@@ -16672,22 +17167,58 @@ void *D_09BEA078_game_task[8] = {
     &D_09BE78A8_game_task, &D_09BE78C8_game_task, &D_09BE9F08_game_task, 0,
 };
 
-u32 D_09BEA098_game_task[2] = {
-    0x0708FFFF, 0x00000000,
+UnkRec8 D_09BEA098_game_task = {
+    {
+        { -1, 0x708 },
+    },
+    0x00000000,
 };
 
-u32 D_09BEA0A0_game_task[42] = {
-    0x15180043, 0x23280044, 0x1C200045, 0x1C200047,
-    0x1C200048, 0x15180049, 0x0E10004B, 0x0E100457,
-    0x23280071, 0x23280072, 0x1518008C, 0x1518008D,
-    0x2328008E, 0x1518008F, 0x15180091, 0x23280094,
-    0x15180095, 0x23280096, 0x384000A6, 0x0E1000A7,
-    0x2A3000C9, 0x151800CA, 0x0E1000CB, 0x232800D2,
-    0x151800D3, 0x2A3000D4, 0x0E1004C1, 0x2A3000DE,
-    0x1C2000DF, 0x151800E2, 0x232800E4, 0x151800E7,
-    0x1C2000E9, 0x151800EA, 0x232800EB, 0x232800EC,
-    0x2A3000EF, 0x151800F0, 0x2A3000F5, 0x1C2000F6,
-    0x1518FFFF, 0x00000000,
+UnkRecA8 D_09BEA0A0_game_task = {
+    {
+        { 0x43, 0x1518 },
+        { 0x44, 0x2328 },
+        { 0x45, 0x1C20 },
+        { 0x47, 0x1C20 },
+        { 0x48, 0x1C20 },
+        { 0x49, 0x1518 },
+        { 0x4B, 0xE10 },
+        { 0x457, 0xE10 },
+        { 0x71, 0x2328 },
+        { 0x72, 0x2328 },
+        { 0x8C, 0x1518 },
+        { 0x8D, 0x1518 },
+        { 0x8E, 0x2328 },
+        { 0x8F, 0x1518 },
+        { 0x91, 0x1518 },
+        { 0x94, 0x2328 },
+        { 0x95, 0x1518 },
+        { 0x96, 0x2328 },
+        { 0xA6, 0x3840 },
+        { 0xA7, 0xE10 },
+        { 0xC9, 0x2A30 },
+        { 0xCA, 0x1518 },
+        { 0xCB, 0xE10 },
+        { 0xD2, 0x2328 },
+        { 0xD3, 0x1518 },
+        { 0xD4, 0x2A30 },
+        { 0x4C1, 0xE10 },
+        { 0xDE, 0x2A30 },
+        { 0xDF, 0x1C20 },
+        { 0xE2, 0x1518 },
+        { 0xE4, 0x2328 },
+        { 0xE7, 0x1518 },
+        { 0xE9, 0x1C20 },
+        { 0xEA, 0x1518 },
+        { 0xEB, 0x2328 },
+        { 0xEC, 0x2328 },
+        { 0xEF, 0x2A30 },
+        { 0xF0, 0x1518 },
+        { 0xF5, 0x2A30 },
+        { 0xF6, 0x1C20 },
+        { -1, 0x1518 },
+    },
+    0x00000000,
 };
 
 u32 D_09BEA148_game_task[136] = {
@@ -21445,11 +21976,14 @@ UnkRecC_A D_09BF28A8_game_task[4] = {
     { 8802.0f, 0.0f, 10088.0f },
 };
 
-u32 D_09BF28D8_game_task[16] = {
-    0x463E6000, 0x455AC000, 0x45E25000, 0x462F2C00,
-    0x455AC000, 0x45EF1800, 0x4620E000, 0x455AC000,
-    0x45FDF800, 0x46145000, 0x455AC000, 0x46099800,
-    0x461C4000, 0x455AC000, 0x460CA000, 0x00000000,
+UnkRec40_3 D_09BF28D8_game_task = {
+    {
+        { 12184.0f, 3500.0f, 7242.0f },
+        { 11211.0f, 3500.0f, 7651.0f },
+        { 10296.0f, 3500.0f, 8127.0f },
+        { 9492.0f, 3500.0f, 8806.0f },
+    },
+    { 0x461C4000, 0x455AC000, 0x460CA000, 0x00000000 },
 };
 
 UnkRecC_A D_09BF2918_game_task[6] = {
@@ -21461,27 +21995,39 @@ UnkRecC_A D_09BF2918_game_task[6] = {
     { 12080.0f, 0.0f, 10355.0f },
 };
 
-u32 D_09BF2960_game_task[22] = {
-    0x4624C000, 0x43A10000, 0x46112000, 0x461EF800,
-    0x43930000, 0x46236C00, 0x46099800, 0x438E0000,
-    0x46227C00, 0x45EAA000, 0x439A0000, 0x46112C00,
-    0x462F6C00, 0x43938000, 0x46228000, 0x4644B000,
-    0x43A30000, 0x46176800, 0x46593C00, 0x43AC0000,
-    0x45F93800, 0x00000000,
+UnkRec58 D_09BF2960_game_task = {
+    {
+        { 10544.0f, 322.0f, 9288.0f },
+        { 10174.0f, 294.0f, 10459.0f },
+        { 8806.0f, 284.0f, 10399.0f },
+        { 7508.0f, 308.0f, 9291.0f },
+        { 11227.0f, 295.0f, 10400.0f },
+        { 12588.0f, 326.0f, 9690.0f },
+        { 13903.0f, 344.0f, 7975.0f },
+    },
+    0x00000000,
 };
 
-u32 D_09BF29B8_game_task[16] = {
-    0x4645D400, 0x00000000, 0x45FF2000, 0x46520000,
-    0x00000000, 0x4601AC00, 0x4660D800, 0x00000000,
-    0x46076800, 0x466D4C00, 0x00000000, 0x460FA400,
-    0x466AF000, 0x00000000, 0x461A0400, 0x00000000,
+UnkRec40 D_09BF29B8_game_task = {
+    {
+        { 12661.0f, 0.0f, 8164.0f },
+        { 13440.0f, 0.0f, 8299.0f },
+        { 14390.0f, 0.0f, 8666.0f },
+        { 15187.0f, 0.0f, 9193.0f },
+        { 15036.0f, 0.0f, 9857.0f },
+    },
+    0x00000000,
 };
 
-u32 D_09BF29F8_game_task[16] = {
-    0x45F4C000, 0x00000000, 0x461FD400, 0x461D3800,
-    0x00000000, 0x45C0B000, 0x46106C00, 0x00000000,
-    0x45E27800, 0x45F9A000, 0x00000000, 0x46011000,
-    0x460A8400, 0x00000000, 0x462EA800, 0x00000000,
+UnkRec40 D_09BF29F8_game_task = {
+    {
+        { 7832.0f, 0.0f, 10229.0f },
+        { 10062.0f, 0.0f, 6166.0f },
+        { 9243.0f, 0.0f, 7247.0f },
+        { 7988.0f, 0.0f, 8260.0f },
+        { 8865.0f, 0.0f, 11178.0f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BF2A38_game_task[6] = {
@@ -21493,29 +22039,41 @@ UnkRecC_A D_09BF2A38_game_task[6] = {
     { 14604.0f, 0.0f, 7030.0f },
 };
 
-u32 D_09BF2A80_game_task[16] = {
-    0x4655A800, 0x00000000, 0x46534000, 0x46475C00,
-    0x00000000, 0x463EC000, 0x463D7400, 0x00000000,
-    0x46272400, 0x46348400, 0x00000000, 0x461B1C00,
-    0x46251000, 0xC2800000, 0x4603A800, 0x00000000,
+UnkRec40 D_09BF2A80_game_task = {
+    {
+        { 13674.0f, 0.0f, 13520.0f },
+        { 12759.0f, 0.0f, 12208.0f },
+        { 12125.0f, 0.0f, 10697.0f },
+        { 11553.0f, 0.0f, 9927.0f },
+        { 10564.0f, -64.0f, 8426.0f },
+    },
+    0x00000000,
 };
 
-u32 D_09BF2AC0_game_task[16] = {
-    0x46463400, 0x00000000, 0x46056000, 0x46408000,
-    0x00000000, 0x46158400, 0x4653C000, 0x00000000,
-    0x4618D400, 0x46618C00, 0x00000000, 0x46269000,
-    0x46578C00, 0x00000000, 0x4631A800, 0x00000000,
+UnkRec40 D_09BF2AC0_game_task = {
+    {
+        { 12685.0f, 0.0f, 8536.0f },
+        { 12320.0f, 0.0f, 9569.0f },
+        { 13552.0f, 0.0f, 9781.0f },
+        { 14435.0f, 0.0f, 10660.0f },
+        { 13795.0f, 0.0f, 11370.0f },
+    },
+    0x00000000,
 };
 
-u32 D_09BF2B00_game_task[30] = {
-    0x4638F400, 0x00000000, 0x45A74000, 0x46292800,
-    0x00000000, 0x45C93000, 0x461D6800, 0x3F800000,
-    0x45F3C000, 0x461E3400, 0x41400000, 0x4611D000,
-    0x461D4800, 0xC1000000, 0x46296000, 0x461CDC00,
-    0xC0E00000, 0x4637BC00, 0x461E4400, 0xC1800000,
-    0x46462800, 0x46126800, 0x00000000, 0x465B9C00,
-    0x462B0400, 0xC1500000, 0x46595000, 0x46129400,
-    0xC1600000, 0x465D4000,
+UnkRec78 D_09BF2B00_game_task = {
+    {
+        { 11837.0f, 0.0f, 5352.0f },
+        { 10826.0f, 0.0f, 6438.0f },
+        { 10074.0f, 1.0f, 7800.0f },
+        { 10125.0f, 12.0f, 9332.0f },
+        { 10066.0f, -8.0f, 10840.0f },
+        { 10039.0f, -7.0f, 11759.0f },
+        { 10129.0f, -16.0f, 12682.0f },
+        { 9370.0f, 0.0f, 14055.0f },
+        { 10945.0f, -13.0f, 13908.0f },
+    },
+    { 0x46129400, 0xC1600000, 0x465D4000 },
 };
 
 UnkRecC_A D_09BF2B78_game_task[4] = {
@@ -21525,23 +22083,33 @@ UnkRecC_A D_09BF2B78_game_task[4] = {
     { 10834.0f, 0.0f, 8532.0f },
 };
 
-u32 D_09BF2BA8_game_task[16] = {
-    0x460CE000, 0x00000000, 0x45CE8000, 0x4609F000,
-    0x00000000, 0x45EA1000, 0x46030000, 0x40000000,
-    0x46061000, 0x4604E800, 0xC1C80000, 0x461E2000,
-    0x46085C00, 0xC1C80000, 0x46323C00, 0x00000000,
+UnkRec40 D_09BF2BA8_game_task = {
+    {
+        { 9016.0f, 0.0f, 6608.0f },
+        { 8828.0f, 0.0f, 7490.0f },
+        { 8384.0f, 2.0f, 8580.0f },
+        { 8506.0f, -25.0f, 10120.0f },
+        { 8727.0f, -25.0f, 11407.0f },
+    },
+    0x00000000,
 };
 
-u32 D_09BF2BE8_game_task[10] = {
-    0x462BE000, 0x00000000, 0x45F3C000, 0x459C4000,
-    0x00000000, 0x45FA0000, 0x461C4000, 0x00000000,
-    0x46467000, 0x00000000,
+UnkRec28 D_09BF2BE8_game_task = {
+    {
+        { 11000.0f, 0.0f, 7800.0f },
+        { 5000.0f, 0.0f, 8000.0f },
+        { 10000.0f, 0.0f, 12700.0f },
+    },
+    0x00000000,
 };
 
-u32 D_09BF2C10_game_task[10] = {
-    0x4604D000, 0x00000000, 0x45EA6000, 0x46241000,
-    0x00000000, 0x4628C000, 0x46273000, 0x00000000,
-    0x45E10000, 0x00000000,
+UnkRec28 D_09BF2C10_game_task = {
+    {
+        { 8500.0f, 0.0f, 7500.0f },
+        { 10500.0f, 0.0f, 10800.0f },
+        { 10700.0f, 0.0f, 7200.0f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BF2C38_game_task[4] = {
@@ -21551,11 +22119,15 @@ UnkRecC_A D_09BF2C38_game_task[4] = {
     { 9500.0f, 0.0f, 10000.0f },
 };
 
-u32 D_09BF2C68_game_task[16] = {
-    0x46273000, 0x00000000, 0x461C4000, 0x464B2000,
-    0x00000000, 0x46098000, 0x4604D000, 0x00000000,
-    0x46241000, 0x46273000, 0x00000000, 0x461C4000,
-    0x464B2000, 0x00000000, 0x460CA000, 0x00000000,
+UnkRec40 D_09BF2C68_game_task = {
+    {
+        { 10700.0f, 0.0f, 10000.0f },
+        { 13000.0f, 0.0f, 8800.0f },
+        { 8500.0f, 0.0f, 10500.0f },
+        { 10700.0f, 0.0f, 10000.0f },
+        { 13000.0f, 0.0f, 9000.0f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BF2CA8_game_task[4] = {
@@ -21574,19 +22146,26 @@ UnkRecC_A D_09BF2CD8_game_task[6] = {
     { 5098.0f, -7.0f, 9299.0f },
 };
 
-u32 D_09BF2D20_game_task[22] = {
-    0x462ADC00, 0xC2480000, 0x45F71800, 0x4614D800,
-    0xC2480000, 0x460B5400, 0x46039000, 0x41F80000,
-    0x46174800, 0x45CCA000, 0xC0800000, 0x46239800,
-    0x45F70000, 0x40C00000, 0x462E4400, 0x4611A000,
-    0xC2480000, 0x462AA000, 0x462BA800, 0x42480000,
-    0x462EE400, 0x00000000,
+UnkRec58 D_09BF2D20_game_task = {
+    {
+        { 10935.0f, -50.0f, 7907.0f },
+        { 9526.0f, -50.0f, 8917.0f },
+        { 8420.0f, 31.0f, 9682.0f },
+        { 6548.0f, -4.0f, 10470.0f },
+        { 7904.0f, 6.0f, 11153.0f },
+        { 9320.0f, -50.0f, 10920.0f },
+        { 10986.0f, 50.0f, 11193.0f },
+    },
+    0x00000000,
 };
 
-u32 D_09BF2D78_game_task[10] = {
-    0x4614C000, 0x00000000, 0x45E00000, 0x46164400,
-    0x00000000, 0x4615F800, 0x46304C00, 0x00000000,
-    0x461F3400, 0x00000000,
+UnkRec28 D_09BF2D78_game_task = {
+    {
+        { 9520.0f, 0.0f, 7168.0f },
+        { 9617.0f, 0.0f, 9598.0f },
+        { 11283.0f, 0.0f, 10189.0f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BF2DA0_game_task[4] = {
@@ -21596,44 +22175,64 @@ UnkRecC_A D_09BF2DA0_game_task[4] = {
     { 8604.0f, 0.0f, 7835.0f },
 };
 
-u32 D_09BF2DD0_game_task[22] = {
-    0x45F98000, 0xC0E00000, 0x46118C00, 0x45E16000,
-    0xC0E00000, 0x462D2000, 0x45DDA000, 0xC0E00000,
-    0x464FFC00, 0x46068800, 0xC0E00000, 0x464C6000,
-    0x462B3C00, 0xC0E00000, 0x4645C400, 0x46364000,
-    0xC0E00000, 0x4638E400, 0x463FD400, 0xC0E00000,
-    0x461EA400, 0x00000000,
+UnkRec58 D_09BF2DD0_game_task = {
+    {
+        { 7984.0f, -7.0f, 9315.0f },
+        { 7212.0f, -7.0f, 11080.0f },
+        { 7092.0f, -7.0f, 13311.0f },
+        { 8610.0f, -7.0f, 13080.0f },
+        { 10959.0f, -7.0f, 12657.0f },
+        { 11664.0f, -7.0f, 11833.0f },
+        { 12277.0f, -7.0f, 10153.0f },
+    },
+    0x00000000,
 };
 
-u32 D_09BF2E28_game_task[10] = {
-    0x45421000, 0xC4830000, 0x457D9000, 0x45F5A000,
-    0x40400000, 0x45F14800, 0x46310000, 0x40000000,
-    0x4620AC00, 0x00000000,
+UnkRec28 D_09BF2E28_game_task = {
+    {
+        { 3105.0f, -1048.0f, 4057.0f },
+        { 7860.0f, 3.0f, 7721.0f },
+        { 11328.0f, 2.0f, 10283.0f },
+    },
+    0x00000000,
 };
 
-u32 D_09BF2E50_game_task[10] = {
-    0x46183400, 0x40000000, 0x46013C00, 0x462AC800,
-    0x40000000, 0x46258C00, 0x46322000, 0x40000000,
-    0x464B9400, 0x00000000,
+UnkRec28 D_09BF2E50_game_task = {
+    {
+        { 9741.0f, 2.0f, 8271.0f },
+        { 10930.0f, 2.0f, 10595.0f },
+        { 11400.0f, 2.0f, 13029.0f },
+    },
+    0x00000000,
 };
 
-u32 D_09BF2E78_game_task[10] = {
-    0x45F7E800, 0xC4980000, 0x44230000, 0x460B0000,
-    0xC2960000, 0x45C50800, 0x46105400, 0xC29C0000,
-    0x45FD4800, 0x00000000,
+UnkRec28 D_09BF2E78_game_task = {
+    {
+        { 7933.0f, -1216.0f, 652.0f },
+        { 8896.0f, -75.0f, 6305.0f },
+        { 9237.0f, -78.0f, 8105.0f },
+    },
+    0x00000000,
 };
 
-u32 D_09BF2EA0_game_task[16] = {
-    0x45E06000, 0x40000000, 0x45D22000, 0x460AD400,
-    0x40000000, 0x45E22000, 0x4633A800, 0x40000000,
-    0x45EC1800, 0x4650F800, 0x40000000, 0x460B4800,
-    0x464E2000, 0x40000000, 0x46361C00, 0x00000000,
+UnkRec40 D_09BF2EA0_game_task = {
+    {
+        { 7180.0f, 2.0f, 6724.0f },
+        { 8885.0f, 2.0f, 7236.0f },
+        { 11498.0f, 2.0f, 7555.0f },
+        { 13374.0f, 2.0f, 8914.0f },
+        { 13192.0f, 2.0f, 11655.0f },
+    },
+    0x00000000,
 };
 
-u32 D_09BF2EE0_game_task[10] = {
-    0x46162000, 0x00000000, 0x46054400, 0x46092400,
-    0x00000000, 0x46037800, 0x46177800, 0x00000000,
-    0x46338400, 0x00000000,
+UnkRec28 D_09BF2EE0_game_task = {
+    {
+        { 9608.0f, 0.0f, 8529.0f },
+        { 8777.0f, 0.0f, 8414.0f },
+        { 9694.0f, 0.0f, 11489.0f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BF2F08_game_task[4] = {
@@ -21652,17 +22251,24 @@ UnkRecC_A D_09BF2F38_game_task[6] = {
     { 6900.0f, -32.0f, 8200.0f },
 };
 
-u32 D_09BF2F80_game_task[16] = {
-    0x460CA000, 0x00000000, 0x45DAC000, 0x461C4000,
-    0x00000000, 0x460CA000, 0x45DAC000, 0x00000000,
-    0x461C4000, 0x45EA6000, 0x00000000, 0x460CA000,
-    0x45FA0000, 0x00000000, 0x45FA0000, 0x00000000,
+UnkRec40 D_09BF2F80_game_task = {
+    {
+        { 9000.0f, 0.0f, 7000.0f },
+        { 10000.0f, 0.0f, 9000.0f },
+        { 7000.0f, 0.0f, 10000.0f },
+        { 7500.0f, 0.0f, 9000.0f },
+        { 8000.0f, 0.0f, 8000.0f },
+    },
+    0x00000000,
 };
 
-u32 D_09BF2FC0_game_task[10] = {
-    0x462BE000, 0x00000000, 0x462BE000, 0x46147000,
-    0x00000000, 0x46241000, 0x461C4000, 0x00000000,
-    0x460CA000, 0x00000000,
+UnkRec28 D_09BF2FC0_game_task = {
+    {
+        { 11000.0f, 0.0f, 11000.0f },
+        { 9500.0f, 0.0f, 10500.0f },
+        { 10000.0f, 0.0f, 9000.0f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BF2FE8_game_task[6] = {
@@ -21695,10 +22301,13 @@ UnkRecC_A D_09BF3090_game_task[4] = {
     { 17400.0f, 0.0f, 11400.0f },
 };
 
-u32 D_09BF30C0_game_task[10] = {
-    0x46115000, 0x00000000, 0x4639C800, 0x4633B000,
-    0x00000000, 0x46241000, 0x46147000, 0x00000000,
-    0x45EA6000, 0x00000000,
+UnkRec28 D_09BF30C0_game_task = {
+    {
+        { 9300.0f, 0.0f, 11890.0f },
+        { 11500.0f, 0.0f, 10500.0f },
+        { 9500.0f, 0.0f, 7500.0f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BF30E8_game_task[4] = {
@@ -21708,13 +22317,17 @@ UnkRecC_A D_09BF30E8_game_task[4] = {
     { 13850.0f, -550.0f, 5870.0f },
 };
 
-u32 D_09BF3118_game_task[22] = {
-    0x4628C000, 0xC3960000, 0x45D0C000, 0x456D8000,
-    0xC2F00000, 0x45FA0000, 0x45C1C000, 0xC2F00000,
-    0x461C4000, 0x45FD2000, 0xC2F00000, 0x4612E000,
-    0x45ED8000, 0xC2F00000, 0x45DDE000, 0x4600E800,
-    0xC2F00000, 0x45F46000, 0x4625A000, 0xC3960000,
-    0x45ABE000, 0x00000000,
+UnkRec58 D_09BF3118_game_task = {
+    {
+        { 10800.0f, -300.0f, 6680.0f },
+        { 3800.0f, -120.0f, 8000.0f },
+        { 6200.0f, -120.0f, 10000.0f },
+        { 8100.0f, -120.0f, 9400.0f },
+        { 7600.0f, -120.0f, 7100.0f },
+        { 8250.0f, -120.0f, 7820.0f },
+        { 10600.0f, -300.0f, 5500.0f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BF3170_game_task[4] = {
@@ -21724,14 +22337,19 @@ UnkRecC_A D_09BF3170_game_task[4] = {
     { 10300.0f, 0.0f, 9700.0f },
 };
 
-u32 D_09BF31A0_game_task[28] = {
-    0x4564C000, 0xC41B0000, 0x456B0000, 0x45CEE000,
-    0x00000000, 0x45D07000, 0x463E2800, 0x00000000,
-    0x45D31800, 0x46313000, 0x00000000, 0x4614E800,
-    0x45FF0000, 0xC2A00000, 0x464AF800, 0x45DBB000,
-    0x00000000, 0x466D3000, 0x460CF000, 0xC1F00000,
-    0x465CC800, 0x4648F000, 0xC3520000, 0x464BE800,
-    0x46764000, 0xC46B0000, 0x4679B000, 0x00000000,
+UnkRec70 D_09BF31A0_game_task = {
+    {
+        { 3660.0f, -620.0f, 3760.0f },
+        { 6620.0f, 0.0f, 6670.0f },
+        { 12170.0f, 0.0f, 6755.0f },
+        { 11340.0f, 0.0f, 9530.0f },
+        { 8160.0f, -80.0f, 12990.0f },
+        { 7030.0f, 0.0f, 15180.0f },
+        { 9020.0f, -30.0f, 14130.0f },
+        { 12860.0f, -210.0f, 13050.0f },
+        { 15760.0f, -940.0f, 15980.0f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BF3210_game_task[6] = {
@@ -21750,32 +22368,48 @@ UnkRecC_A D_09BF3258_game_task[4] = {
     { 10000.0f, 0.0f, 13000.0f },
 };
 
-u32 D_09BF3288_game_task[16] = {
-    0x46241000, 0x41400000, 0x460CA000, 0x45DAC000,
-    0x41400000, 0x45FA0000, 0x45EA6000, 0x41400000,
-    0x46147000, 0x45960000, 0x414E6666, 0x46098000,
-    0x46147000, 0x41300000, 0x4604D000, 0x00000000,
+UnkRec40 D_09BF3288_game_task = {
+    {
+        { 10500.0f, 12.0f, 9000.0f },
+        { 7000.0f, 12.0f, 8000.0f },
+        { 7500.0f, 12.0f, 9500.0f },
+        { 4800.0f, 12.9f, 8800.0f },
+        { 9500.0f, 11.0f, 8500.0f },
+    },
+    0x00000000,
 };
 
-u32 D_09BF32C8_game_task[16] = {
-    0x463B8000, 0x00000000, 0x463B8000, 0x465AC000,
-    0x00000000, 0x465AC000, 0x466A6000, 0x00000000,
-    0x463B8000, 0x463B8000, 0x00000000, 0x461C4000,
-    0x463B8000, 0x00000000, 0x463B8000, 0x00000000,
+UnkRec40 D_09BF32C8_game_task = {
+    {
+        { 12000.0f, 0.0f, 12000.0f },
+        { 14000.0f, 0.0f, 14000.0f },
+        { 15000.0f, 0.0f, 12000.0f },
+        { 12000.0f, 0.0f, 10000.0f },
+        { 12000.0f, 0.0f, 12000.0f },
+    },
+    0x00000000,
 };
 
-u32 D_09BF3308_game_task[16] = {
-    0x462BE000, 0x00000000, 0x45FA0000, 0x463B8000,
-    0x00000000, 0x462BE000, 0x461C4000, 0x00000000,
-    0x463B8000, 0x462BE000, 0x00000000, 0x46147000,
-    0x464FD000, 0x00000000, 0x463B8000, 0x00000000,
+UnkRec40 D_09BF3308_game_task = {
+    {
+        { 11000.0f, 0.0f, 8000.0f },
+        { 12000.0f, 0.0f, 11000.0f },
+        { 10000.0f, 0.0f, 12000.0f },
+        { 11000.0f, 0.0f, 9500.0f },
+        { 13300.0f, 0.0f, 12000.0f },
+    },
+    0x00000000,
 };
 
-u32 D_09BF3348_game_task[16] = {
-    0x461C4000, 0x00000000, 0x462BE000, 0x45FA0000,
-    0x00000000, 0x4604D000, 0x4633B000, 0x00000000,
-    0x46147000, 0x461C4000, 0x00000000, 0x462BE000,
-    0x46147000, 0x00000000, 0x462BE000, 0x00000000,
+UnkRec40 D_09BF3348_game_task = {
+    {
+        { 10000.0f, 0.0f, 11000.0f },
+        { 8000.0f, 0.0f, 8500.0f },
+        { 11500.0f, 0.0f, 9500.0f },
+        { 10000.0f, 0.0f, 11000.0f },
+        { 9500.0f, 0.0f, 11000.0f },
+    },
+    0x00000000,
 };
 
 UnkRec8_A D_09BF3388_game_task[48] = {
@@ -21841,11 +22475,13 @@ UnkRec8_A D_09BF3518_game_task[1] = {
     { -1, 0x0, 0 },
 };
 
-u32 D_09BF3520_game_task[16] = {
-    0x463A9000, 0x00000000, 0x460A4C00, 0x43C80000,
-    0x00000001, 0x460EEC00, 0x00000000, 0x4648BA66,
-    0x43FA0000, 0x00000001, 0x46237000, 0xC2DC0000,
-    0x46814400, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BF3520_game_task = {
+    {
+        { 11940.0f, 0.0f, 8851.0f, 400.0f, 0x1, 0x0 },
+        { 9147.0f, 0.0f, 12846.6f, 500.0f, 0x1, 0x0 },
+        { 10460.0f, -110.0f, 16546.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BF3560_game_task[1] = {
@@ -21857,11 +22493,13 @@ UnkRec14_A D_09BF3578_game_task[2] = {
     { 12714.0f, 0.0f, 9737.0f, 400.0f, 0x1, 0x0 },
 };
 
-u32 D_09BF35A0_game_task[16] = {
-    0x463A9000, 0x00000000, 0x460A4C00, 0x43C80000,
-    0x00000001, 0x4631CC00, 0x00000000, 0x45FDE000,
-    0x43C80000, 0x00000001, 0x4646A800, 0x00000000,
-    0x46182400, 0x43C80000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BF35A0_game_task = {
+    {
+        { 11940.0f, 0.0f, 8851.0f, 400.0f, 0x1, 0x0 },
+        { 11379.0f, 0.0f, 8124.0f, 400.0f, 0x1, 0x0 },
+        { 12714.0f, 0.0f, 9737.0f, 400.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BF35E0_game_task[3] = {
@@ -21870,18 +22508,22 @@ UnkRec18_A D_09BF35E0_game_task[3] = {
     { 0x77, 0x3, &D_09BF35A0_game_task, 0.0f, 0.0f, 0.0f, 0x0, 0x0 },
 };
 
-u32 D_09BF3628_game_task[16] = {
-    0x4655A800, 0x00000000, 0x46534000, 0x43C80000,
-    0x00000001, 0x4646B400, 0x00000000, 0x46359800,
-    0x43C80000, 0x00000001, 0x462AD800, 0x00000000,
-    0x46103800, 0x43C80000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BF3628_game_task = {
+    {
+        { 13674.0f, 0.0f, 13520.0f, 400.0f, 0x1, 0x0 },
+        { 12717.0f, 0.0f, 11622.0f, 400.0f, 0x1, 0x0 },
+        { 10934.0f, 0.0f, 9230.0f, 400.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BF3668_game_task[16] = {
-    0x46251000, 0xC2800000, 0x4603A800, 0x43C80000,
-    0x00000001, 0x4646B400, 0x00000000, 0x46359800,
-    0x43C80000, 0x00000001, 0x4655A800, 0x00000000,
-    0x46534000, 0x43C80000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BF3668_game_task = {
+    {
+        { 10564.0f, -64.0f, 8426.0f, 400.0f, 0x1, 0x0 },
+        { 12717.0f, 0.0f, 11622.0f, 400.0f, 0x1, 0x0 },
+        { 13674.0f, 0.0f, 13520.0f, 400.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BF36A8_game_task[2] = {
@@ -21889,18 +22531,22 @@ UnkRec18_A D_09BF36A8_game_task[2] = {
     { 0x71, 0x3, &D_09BF3668_game_task, 0.0f, 0.0f, 0.0f, 0x0, 0x0 },
 };
 
-u32 D_09BF36D8_game_task[16] = {
-    0x46463400, 0x00000000, 0x46056000, 0x43C80000,
-    0x00000001, 0x465F4C00, 0x00000000, 0x46121400,
-    0x43C80000, 0x00000001, 0x46033400, 0xC1C80000,
-    0x4600F000, 0x43C80000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BF36D8_game_task = {
+    {
+        { 12685.0f, 0.0f, 8536.0f, 400.0f, 0x1, 0x0 },
+        { 14291.0f, 0.0f, 9349.0f, 400.0f, 0x1, 0x0 },
+        { 8397.0f, -25.0f, 8252.0f, 400.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BF3718_game_task[16] = {
-    0x46578C00, 0x00000000, 0x4631A800, 0x43C80000,
-    0x00000001, 0x465F4C00, 0x00000000, 0x46121400,
-    0x43C80000, 0x00000001, 0x46033400, 0xC1C80000,
-    0x4600F000, 0x43C80000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BF3718_game_task = {
+    {
+        { 13795.0f, 0.0f, 11370.0f, 400.0f, 0x1, 0x0 },
+        { 14291.0f, 0.0f, 9349.0f, 400.0f, 0x1, 0x0 },
+        { 8397.0f, -25.0f, 8252.0f, 400.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BF3758_game_task[3] = {
@@ -21909,18 +22555,22 @@ UnkRec18_A D_09BF3758_game_task[3] = {
     { 0x78, 0x3, &D_09BF3718_game_task, 0.0f, 0.0f, 0.0f, 0x0, 0x0 },
 };
 
-u32 D_09BF37A0_game_task[16] = {
-    0x462B0400, 0xC1500000, 0x46595000, 0x43C80000,
-    0x00000001, 0x461FF400, 0x00000000, 0x463EDC00,
-    0x43C80000, 0x00000001, 0x46261400, 0x00000000,
-    0x45E87800, 0x43C80000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BF37A0_game_task = {
+    {
+        { 10945.0f, -13.0f, 13908.0f, 400.0f, 0x1, 0x0 },
+        { 10237.0f, 0.0f, 12215.0f, 400.0f, 0x1, 0x0 },
+        { 10629.0f, 0.0f, 7439.0f, 400.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BF37E0_game_task[16] = {
-    0x4638F400, 0x00000000, 0x45A74000, 0x43C80000,
-    0x00000001, 0x46261400, 0x00000000, 0x45E87800,
-    0x43C80000, 0x00000001, 0x461FF400, 0x00000000,
-    0x463EDC00, 0x43C80000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BF37E0_game_task = {
+    {
+        { 11837.0f, 0.0f, 5352.0f, 400.0f, 0x1, 0x0 },
+        { 10629.0f, 0.0f, 7439.0f, 400.0f, 0x1, 0x0 },
+        { 10237.0f, 0.0f, 12215.0f, 400.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BF3820_game_task[3] = {
@@ -22016,9 +22666,11 @@ UnkRec18_A D_09BF3B38_game_task[2] = {
     { 0xA0, 0x4, &D_09BF3AE8_game_task, 0.0f, 0.0f, 0.0f, 0x0, 0x0 },
 };
 
-u32 D_09BF3B68_game_task[6] = {
-    0x462B3C00, 0xC0E00000, 0x4645C400, 0x43C80000,
-    0x00000001, 0x00000000,
+UnkRec18 D_09BF3B68_game_task = {
+    {
+        { 10959.0f, -7.0f, 12657.0f, 400.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec14_A D_09BF3B80_game_task[2] = {
@@ -22037,40 +22689,48 @@ UnkRec18_A D_09BF3BD0_game_task[3] = {
     { 0x9F, 0x2, &D_09BF3BA8_game_task, 0.0f, 0.0f, 0.0f, 0x0, 0x0 },
 };
 
-u32 D_09BF3C18_game_task[16] = {
-    0x45421000, 0xC4830000, 0x457D9000, 0x43C80000,
-    0x00000001, 0x46076C00, 0xC1500000, 0x45E40800,
-    0x43C80000, 0x00000001, 0x46037000, 0x40A00000,
-    0x4641B000, 0x43C80000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BF3C18_game_task = {
+    {
+        { 3105.0f, -1048.0f, 4057.0f, 400.0f, 0x1, 0x0 },
+        { 8667.0f, -13.0f, 7297.0f, 400.0f, 0x1, 0x0 },
+        { 8412.0f, 5.0f, 12396.0f, 400.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BF3C58_game_task[1] = {
     { 0xFFFF, 0x3, &D_09BF3C18_game_task, 0.0f, 0.0f, 0.0f, 0x0, 0x0 },
 };
 
-u32 D_09BF3C70_game_task[16] = {
-    0x45F7E800, 0xC4980000, 0x44230000, 0x43C80000,
-    0x00000001, 0x4609F400, 0xC2DC0000, 0x45F33800,
-    0x43C80000, 0x00000001, 0x46119800, 0xC29C0000,
-    0x460F7C00, 0x43C80000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BF3C70_game_task = {
+    {
+        { 7933.0f, -1216.0f, 652.0f, 400.0f, 0x1, 0x0 },
+        { 8829.0f, -110.0f, 7783.0f, 400.0f, 0x1, 0x0 },
+        { 9318.0f, -78.0f, 9183.0f, 400.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BF3CB0_game_task[1] = {
     { 0xFFFF, 0x3, &D_09BF3C70_game_task, 0.0f, 0.0f, 0.0f, 0x0, 0x0 },
 };
 
-u32 D_09BF3CC8_game_task[16] = {
-    0x4628C000, 0xC3960000, 0x45D0C000, 0x43FA0000,
-    0x00000001, 0x456D8000, 0xC2F00000, 0x45FA0000,
-    0x43FA0000, 0x00000001, 0x45C1C000, 0xC2F00000,
-    0x461C4000, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BF3CC8_game_task = {
+    {
+        { 10800.0f, -300.0f, 6680.0f, 500.0f, 0x1, 0x0 },
+        { 3800.0f, -120.0f, 8000.0f, 500.0f, 0x1, 0x0 },
+        { 6200.0f, -120.0f, 10000.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BF3D08_game_task[16] = {
-    0x4625A000, 0xC3960000, 0x45ABE000, 0x43FA0000,
-    0x00000001, 0x46010400, 0xC2F00000, 0x45F46000,
-    0x43FA0000, 0x00000001, 0x45ED8000, 0xC2F00000,
-    0x45DDE000, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BF3D08_game_task = {
+    {
+        { 10600.0f, -300.0f, 5500.0f, 500.0f, 0x1, 0x0 },
+        { 8257.0f, -120.0f, 7820.0f, 500.0f, 0x1, 0x0 },
+        { 7600.0f, -120.0f, 7100.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BF3D48_game_task[2] = {
@@ -22078,18 +22738,22 @@ UnkRec18_A D_09BF3D48_game_task[2] = {
     { 0xFFFF, 0x3, &D_09BF3D08_game_task, 0.0f, 0.0f, 0.0f, 0x0, 0x0 },
 };
 
-u32 D_09BF3D78_game_task[16] = {
-    0x45CF7800, 0xC2BC0000, 0x463EF400, 0x43FA0000,
-    0x00000001, 0x45FA5000, 0x00000000, 0x46102400,
-    0x43FA0000, 0x00000001, 0x460B6000, 0x00000000,
-    0x45BEA000, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BF3D78_game_task = {
+    {
+        { 6639.0f, -94.0f, 12221.0f, 500.0f, 0x1, 0x0 },
+        { 8010.0f, 0.0f, 9225.0f, 500.0f, 0x1, 0x0 },
+        { 8920.0f, 0.0f, 6100.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BF3DB8_game_task[16] = {
-    0x4690C400, 0xC4520000, 0x4646C000, 0x43FA0000,
-    0x00000001, 0x46612800, 0x00000000, 0x461BC800,
-    0x43FA0000, 0x00000001, 0x46453000, 0x00000000,
-    0x45EA6000, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BF3DB8_game_task = {
+    {
+        { 18530.0f, -840.0f, 12720.0f, 500.0f, 0x1, 0x0 },
+        { 14410.0f, 0.0f, 9970.0f, 500.0f, 0x1, 0x0 },
+        { 12620.0f, 0.0f, 7500.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BF3DF8_game_task[2] = {
@@ -22534,22 +23198,58 @@ u16 D_09BF4648_game_task[8] = {
     0x0361, 0x0030, 0x0031, 0x002F, 0x002B, 0x0032, 0x0033, 0x0034,
 };
 
-u32 D_09BF4658_game_task[2] = {
-    0x0708FFFF, 0x00000000,
+UnkRec8 D_09BF4658_game_task = {
+    {
+        { -1, 0x708 },
+    },
+    0x00000000,
 };
 
-u32 D_09BF4660_game_task[42] = {
-    0x0E10005E, 0x0708005F, 0x23280060, 0x15180061,
-    0x1C200063, 0x23280064, 0x1C20006F, 0x23280070,
-    0x1C200071, 0x0E100074, 0x1C200077, 0x07080078,
-    0x2328008E, 0x1518008F, 0x23280091, 0x23280095,
-    0x232800A2, 0x232800A5, 0x1C2000A6, 0x151800A7,
-    0x232800A8, 0x151800C9, 0x151800CA, 0x0E1000CB,
-    0x151800CF, 0x151800D3, 0x232800DA, 0x151800DB,
-    0x232800DE, 0x232800DF, 0x232800EF, 0x232800F0,
-    0x151800F4, 0x232800F5, 0x232800F6, 0x15180103,
-    0x1C200105, 0x0E100106, 0x15180107, 0x23280108,
-    0x2328FFFF, 0x00000000,
+UnkRecA8 D_09BF4660_game_task = {
+    {
+        { 0x5E, 0xE10 },
+        { 0x5F, 0x708 },
+        { 0x60, 0x2328 },
+        { 0x61, 0x1518 },
+        { 0x63, 0x1C20 },
+        { 0x64, 0x2328 },
+        { 0x6F, 0x1C20 },
+        { 0x70, 0x2328 },
+        { 0x71, 0x1C20 },
+        { 0x74, 0xE10 },
+        { 0x77, 0x1C20 },
+        { 0x78, 0x708 },
+        { 0x8E, 0x2328 },
+        { 0x8F, 0x1518 },
+        { 0x91, 0x2328 },
+        { 0x95, 0x2328 },
+        { 0xA2, 0x2328 },
+        { 0xA5, 0x2328 },
+        { 0xA6, 0x1C20 },
+        { 0xA7, 0x1518 },
+        { 0xA8, 0x2328 },
+        { 0xC9, 0x1518 },
+        { 0xCA, 0x1518 },
+        { 0xCB, 0xE10 },
+        { 0xCF, 0x1518 },
+        { 0xD3, 0x1518 },
+        { 0xDA, 0x2328 },
+        { 0xDB, 0x1518 },
+        { 0xDE, 0x2328 },
+        { 0xDF, 0x2328 },
+        { 0xEF, 0x2328 },
+        { 0xF0, 0x2328 },
+        { 0xF4, 0x1518 },
+        { 0xF5, 0x2328 },
+        { 0xF6, 0x2328 },
+        { 0x103, 0x1518 },
+        { 0x105, 0x1C20 },
+        { 0x106, 0xE10 },
+        { 0x107, 0x1518 },
+        { 0x108, 0x2328 },
+        { -1, 0x2328 },
+    },
+    0x00000000,
 };
 
 u16 D_09BF4708_game_task[8] = {
@@ -26066,16 +26766,22 @@ UnkRecC_A D_09BFAA90_game_task[2] = {
     { 11590.0f, 0.0f, 13660.0f },
 };
 
-u32 D_09BFAAA8_game_task[10] = {
-    0x46101800, 0x00000000, 0x460C5C00, 0x463CF400,
-    0x00000000, 0x460C9800, 0x4667A400, 0x00000000,
-    0x4610DC00, 0x00000000,
+UnkRec28 D_09BFAAA8_game_task = {
+    {
+        { 9222.0f, 0.0f, 8983.0f },
+        { 12093.0f, 0.0f, 8998.0f },
+        { 14825.0f, 0.0f, 9271.0f },
+    },
+    0x00000000,
 };
 
-u32 D_09BFAAD0_game_task[10] = {
-    0x46592000, 0xC2400000, 0x46191000, 0x461CEC00,
-    0xC26C0000, 0x46129400, 0x45FBF000, 0xC2000000,
-    0x4616DC00, 0x00000000,
+UnkRec28 D_09BFAAD0_game_task = {
+    {
+        { 13896.0f, -48.0f, 9796.0f },
+        { 10043.0f, -59.0f, 9381.0f },
+        { 8062.0f, -32.0f, 9655.0f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BFAAF8_game_task[2] = {
@@ -26088,24 +26794,35 @@ UnkRecC_A D_09BFAB10_game_task[2] = {
     { 10493.0f, 0.0f, 7738.0f },
 };
 
-u32 D_09BFAB28_game_task[12] = {
-    0x460F4C00, 0x00000000, 0x46366C00, 0x462AD800,
-    0x40400000, 0x46029800, 0x463CF400, 0x00000000,
-    0x4621E000, 0x460E8000, 0x00000000, 0x465FAC00,
+UnkRec30_2 D_09BFAB28_game_task = {
+    {
+        { 9171.0f, 0.0f, 11675.0f },
+        { 10934.0f, 3.0f, 8358.0f },
+        { 12093.0f, 0.0f, 10360.0f },
+    },
+    { 0x460E8000, 0x00000000, 0x465FAC00 },
 };
 
-u32 D_09BFAB58_game_task[16] = {
-    0x45EBE800, 0x439E0000, 0x46053C00, 0x4609AC00,
-    0x43958000, 0x461A9800, 0x462ADC00, 0x439C8000,
-    0x46191000, 0x464C1800, 0x43A88000, 0x460D5400,
-    0x4667A400, 0x43B08000, 0x45E66000, 0x00000000,
+UnkRec40 D_09BFAB58_game_task = {
+    {
+        { 7549.0f, 316.0f, 8527.0f },
+        { 8811.0f, 299.0f, 9894.0f },
+        { 10935.0f, 313.0f, 9796.0f },
+        { 13062.0f, 337.0f, 9045.0f },
+        { 14825.0f, 353.0f, 7372.0f },
+    },
+    0x00000000,
 };
 
-u32 D_09BFAB98_game_task[16] = {
-    0x4628E400, 0x00000000, 0x4588B800, 0x460C0400,
-    0x00000000, 0x45B34800, 0x45E63800, 0x00000000,
-    0x45C22000, 0x45E1C800, 0x00000000, 0x46025000,
-    0x45E19000, 0x00000000, 0x4626FC00, 0x00000000,
+UnkRec40 D_09BFAB98_game_task = {
+    {
+        { 10809.0f, 0.0f, 4375.0f },
+        { 8961.0f, 0.0f, 5737.0f },
+        { 7367.0f, 0.0f, 6212.0f },
+        { 7225.0f, 0.0f, 8340.0f },
+        { 7218.0f, 0.0f, 10687.0f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BFABD8_game_task[4] = {
@@ -26115,14 +26832,20 @@ UnkRecC_A D_09BFABD8_game_task[4] = {
     { 16737.0f, -7.0f, 12407.0f },
 };
 
-u32 D_09BFAC08_game_task[10] = {
-    0x462FE800, 0xC1F00000, 0x46107000, 0x4638EC00,
-    0xC2280000, 0x45C91800, 0x45E80800, 0xC1980000,
-    0x4619F800, 0x00000000,
+UnkRec28 D_09BFAC08_game_task = {
+    {
+        { 11258.0f, -30.0f, 9244.0f },
+        { 11835.0f, -42.0f, 6435.0f },
+        { 7425.0f, -19.0f, 9854.0f },
+    },
+    0x00000000,
 };
 
-u32 D_09BFAC30_game_task[4] = {
-    0x46199400, 0x00000000, 0x45CCB000, 0x00000000,
+UnkRec10 D_09BFAC30_game_task = {
+    {
+        { 9829.0f, 0.0f, 6550.0f },
+    },
+    0x00000000,
 };
 
 UnkRecC_A D_09BFAC40_game_task[2] = {
@@ -26130,10 +26853,13 @@ UnkRecC_A D_09BFAC40_game_task[2] = {
     { 5972.0f, 0.0f, 8302.0f },
 };
 
-u32 D_09BFAC58_game_task[10] = {
-    0x45DB8800, 0xC0E00000, 0x46106800, 0x460FD800,
-    0xC0E00000, 0x460EB400, 0x46333800, 0xC0E00000,
-    0x45ED0800, 0x00000000,
+UnkRec28 D_09BFAC58_game_task = {
+    {
+        { 7025.0f, -7.0f, 9242.0f },
+        { 9206.0f, -7.0f, 9133.0f },
+        { 11470.0f, -7.0f, 7585.0f },
+    },
+    0x00000000,
 };
 
 UnkRec8_A D_09BFAC80_game_task[14] = {
@@ -26165,18 +26891,22 @@ UnkRec8_A D_09BFAD00_game_task[1] = {
     { -1, 0x0, 0 },
 };
 
-u32 D_09BFAD08_game_task[16] = {
-    0x46806400, 0x433D0000, 0x46146000, 0x43FA0000,
-    0x00000001, 0x4667A400, 0x00000000, 0x4610DC00,
-    0x43FA0000, 0x00000001, 0x462EE800, 0xC0D9999A,
-    0x46026400, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BFAD08_game_task = {
+    {
+        { 16434.0f, 189.0f, 9496.0f, 500.0f, 0x1, 0x0 },
+        { 14825.0f, 0.0f, 9271.0f, 500.0f, 0x1, 0x0 },
+        { 11194.0f, -6.8f, 8345.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BFAD48_game_task[16] = {
-    0x4659A400, 0x42BE0000, 0x4646CC00, 0x43FA0000,
-    0x00000001, 0x46593800, 0x00000000, 0x46354000,
-    0x43FA0000, 0x00000001, 0x462EE800, 0xC0D9999A,
-    0x46026400, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BFAD48_game_task = {
+    {
+        { 13929.0f, 95.0f, 12723.0f, 500.0f, 0x1, 0x0 },
+        { 13902.0f, 0.0f, 11600.0f, 500.0f, 0x1, 0x0 },
+        { 11194.0f, -6.8f, 8345.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BFAD88_game_task[2] = {
@@ -26212,36 +26942,41 @@ UnkRec18_A D_09BFAEB0_game_task[1] = {
     { 0x76, 0x4, &D_09BFAE60_game_task, 6328.0f, 340.0f, 14773.0f, 0x6FA5, 0x0 },
 };
 
-u32 D_09BFAEC8_game_task[26] = {
-    0x462C8C00, 0xC3D80000, 0x454F5000, 0x43FA0000,
-    0x00000001, 0x4620CECD, 0x00000000, 0x45B7C800,
-    0x43FA0000, 0x00000001, 0x461D0000, 0x00000000,
-    0x45EDB800, 0x43FA0000, 0x00000001, 0x46200400,
-    0x00000000, 0x46212C00, 0x43FA0000, 0x00000001,
-    0x460BB800, 0x00000000, 0x462D2000, 0x43FA0000,
-    0x00000001, 0x00000000,
+UnkRec68 D_09BFAEC8_game_task = {
+    {
+        { 11043.0f, -432.0f, 3317.0f, 500.0f, 0x1, 0x0 },
+        { 10291.7f, 0.0f, 5881.0f, 500.0f, 0x1, 0x0 },
+        { 10048.0f, 0.0f, 7607.0f, 500.0f, 0x1, 0x0 },
+        { 10241.0f, 0.0f, 10315.0f, 500.0f, 0x1, 0x0 },
+        { 8942.0f, 0.0f, 11080.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BFAF30_game_task[1] = {
     { 0x71, 0x5, &D_09BFAEC8_game_task, 5760.0f, -146.0f, 10827.0f, 0x6000, 0x0 },
 };
 
-u32 D_09BFAF48_game_task[16] = {
-    0x46522400, 0xC3470000, 0x456FA000, 0x43FA0000,
-    0x00000001, 0x46207C00, 0x00000000, 0x45DF6800,
-    0x43FA0000, 0x00000001, 0x46179000, 0x4289999A,
-    0x46379800, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BFAF48_game_task = {
+    {
+        { 13449.0f, -199.0f, 3834.0f, 500.0f, 0x1, 0x0 },
+        { 10271.0f, 0.0f, 7149.0f, 500.0f, 0x1, 0x0 },
+        { 9700.0f, 68.8f, 11750.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BFAF88_game_task[1] = {
     { 0x71, 0x3, &D_09BFAF48_game_task, 13929.0f, 95.0f, 12723.0f, 0x8000, 0x0 },
 };
 
-u32 D_09BFAFA0_game_task[16] = {
-    0x464EFC00, 0x42680000, 0x45B42000, 0x43FA0000,
-    0x00000001, 0x460F4C00, 0x00000000, 0x46366C00,
-    0x43FA0000, 0x00000001, 0x460D1400, 0x00000000,
-    0x4654FC00, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BFAFA0_game_task = {
+    {
+        { 13247.0f, 58.0f, 5764.0f, 500.0f, 0x1, 0x0 },
+        { 9171.0f, 0.0f, 11675.0f, 500.0f, 0x1, 0x0 },
+        { 9029.0f, 0.0f, 13631.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec14_A D_09BFAFE0_game_task[4] = {
@@ -26256,18 +26991,22 @@ UnkRec18_A D_09BFB030_game_task[2] = {
     { 0x64, 0x4, &D_09BFAFE0_game_task, 4979.0f, 0.0f, 12423.0f, 0x5555, 0x0 },
 };
 
-u32 D_09BFB060_game_task[16] = {
-    0x45D64800, 0x43870000, 0x45EEF800, 0x43FA0000,
-    0x00000001, 0x46035400, 0x438F8000, 0x461C3800,
-    0x43FA0000, 0x00000001, 0x464B7400, 0x43A98000,
-    0x460D9400, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BFB060_game_task = {
+    {
+        { 6857.0f, 270.0f, 7647.0f, 500.0f, 0x1, 0x0 },
+        { 8405.0f, 287.0f, 9998.0f, 500.0f, 0x1, 0x0 },
+        { 13021.0f, 339.0f, 9061.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BFB0A0_game_task[16] = {
-    0x46759400, 0x43A90000, 0x45BD7800, 0x43FA0000,
-    0x00000001, 0x464B7400, 0x43A98000, 0x460D9400,
-    0x43FA0000, 0x00000001, 0x46035400, 0x438F8000,
-    0x461C3800, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BFB0A0_game_task = {
+    {
+        { 15717.0f, 338.0f, 6063.0f, 500.0f, 0x1, 0x0 },
+        { 13021.0f, 339.0f, 9061.0f, 500.0f, 0x1, 0x0 },
+        { 8405.0f, 287.0f, 9998.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BFB0E0_game_task[2] = {
@@ -26275,18 +27014,22 @@ UnkRec18_A D_09BFB0E0_game_task[2] = {
     { 0x64, 0x3, &D_09BFB0A0_game_task, 10530.0f, 103.0f, 2816.0f, 0x0, 0x0 },
 };
 
-u32 D_09BFB110_game_task[16] = {
-    0x459B9800, 0x00000000, 0x46421C00, 0x43FA0000,
-    0x00000001, 0x46247C00, 0x00000000, 0x45C10000,
-    0x43FA0000, 0x00000001, 0x460DDC00, 0x00000000,
-    0x461CE800, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BFB110_game_task = {
+    {
+        { 4979.0f, 0.0f, 12423.0f, 500.0f, 0x1, 0x0 },
+        { 10527.0f, 0.0f, 6176.0f, 500.0f, 0x1, 0x0 },
+        { 9079.0f, 0.0f, 10042.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BFB150_game_task[16] = {
-    0x46248800, 0x42CE0000, 0x45300000, 0x43FA0000,
-    0x00000001, 0x45F4E000, 0x00000000, 0x4625B400,
-    0x43FA0000, 0x00000001, 0x45EE7800, 0x00000000,
-    0x45E53800, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BFB150_game_task = {
+    {
+        { 10530.0f, 103.0f, 2816.0f, 500.0f, 0x1, 0x0 },
+        { 7836.0f, 0.0f, 10605.0f, 500.0f, 0x1, 0x0 },
+        { 7631.0f, 0.0f, 7335.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BFB190_game_task[2] = {
@@ -26313,11 +27056,13 @@ UnkRec18_A D_09BFB260_game_task[2] = {
     { 0xA0, 0x4, &D_09BFB210_game_task, 11408.0f, -7.0f, 6193.0f, 0x0, 0x0 },
 };
 
-u32 D_09BFB290_game_task[16] = {
-    0x463E9C00, 0x42480000, 0x459EE800, 0x43FA0000,
-    0x00000001, 0x462FE800, 0xC1F00000, 0x46107000,
-    0x43FA0000, 0x00000001, 0x45ED4800, 0xC1A00000,
-    0x45E7D000, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BFB290_game_task = {
+    {
+        { 12199.0f, 50.0f, 5085.0f, 500.0f, 0x1, 0x0 },
+        { 11258.0f, -30.0f, 9244.0f, 500.0f, 0x1, 0x0 },
+        { 7593.0f, -20.0f, 7418.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec14_A D_09BFB2D0_game_task[4] = {
@@ -26327,11 +27072,13 @@ UnkRec14_A D_09BFB2D0_game_task[4] = {
     { 7593.0f, -20.0f, 7418.0f, 500.0f, 0x1, 0x0 },
 };
 
-u32 D_09BFB320_game_task[16] = {
-    0x4653BC00, 0xC3410000, 0x4623D400, 0x43FA0000,
-    0x00000001, 0x462FE800, 0xC1F00000, 0x46107000,
-    0x43FA0000, 0x00000001, 0x45ED4800, 0xC1A00000,
-    0x45E7D000, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BFB320_game_task = {
+    {
+        { 13551.0f, -193.0f, 10485.0f, 500.0f, 0x1, 0x0 },
+        { 11258.0f, -30.0f, 9244.0f, 500.0f, 0x1, 0x0 },
+        { 7593.0f, -20.0f, 7418.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BFB360_game_task[3] = {
@@ -26340,11 +27087,13 @@ UnkRec18_A D_09BFB360_game_task[3] = {
     { 0x9F, 0x3, &D_09BFB320_game_task, 2187.0f, 0.0f, 8413.0f, 0x9555, 0x0 },
 };
 
-u32 D_09BFB3A8_game_task[16] = {
-    0x46142400, 0x3F800000, 0x45B84800, 0x43FA0000,
-    0x00000001, 0x46199400, 0x00000000, 0x45CCB000,
-    0x43FA0000, 0x00000001, 0x4613C800, 0x00000000,
-    0x4614EC00, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BFB3A8_game_task = {
+    {
+        { 9481.0f, 1.0f, 5897.0f, 500.0f, 0x1, 0x0 },
+        { 9829.0f, 0.0f, 6550.0f, 500.0f, 0x1, 0x0 },
+        { 9458.0f, 0.0f, 9531.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec14_A D_09BFB3E8_game_task[2] = {
@@ -26357,29 +27106,35 @@ UnkRec18_A D_09BFB410_game_task[2] = {
     { 0xA0, 0x2, &D_09BFB3E8_game_task, 5242.0f, -7.0f, 11031.0f, 0x4000, 0x0 },
 };
 
-u32 D_09BFB440_game_task[16] = {
-    0x4508B000, 0x00000000, 0x46037400, 0x43FA0000,
-    0x00000001, 0x4552B000, 0x00000000, 0x46011800,
-    0x43FA0000, 0x00000001, 0x460BAC00, 0x00000000,
-    0x460C4C00, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BFB440_game_task = {
+    {
+        { 2187.0f, 0.0f, 8413.0f, 500.0f, 0x1, 0x0 },
+        { 3371.0f, 0.0f, 8262.0f, 500.0f, 0x1, 0x0 },
+        { 8939.0f, 0.0f, 8979.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BFB480_game_task[1] = {
     { 0x9D, 0x3, &D_09BFB440_game_task, 13551.0f, -193.0f, 10485.0f, 0x9555, 0x0 },
 };
 
-u32 D_09BFB498_game_task[16] = {
-    0x46324000, 0xC0E00000, 0x45C18800, 0x43FA0000,
-    0x00000001, 0x46333800, 0xC0E00000, 0x45ED0800,
-    0x43FA0000, 0x00000001, 0x46307800, 0xC0E00000,
-    0x460DF400, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BFB498_game_task = {
+    {
+        { 11408.0f, -7.0f, 6193.0f, 500.0f, 0x1, 0x0 },
+        { 11470.0f, -7.0f, 7585.0f, 500.0f, 0x1, 0x0 },
+        { 11294.0f, -7.0f, 9085.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
-u32 D_09BFB4D8_game_task[16] = {
-    0x45A3D000, 0xC0E00000, 0x462C5C00, 0x43FA0000,
-    0x00000001, 0x45DB8800, 0xC0E00000, 0x46106800,
-    0x43FA0000, 0x00000001, 0x46307800, 0xC0E00000,
-    0x460DF400, 0x43FA0000, 0x00000001, 0x00000000,
+UnkRec40_2 D_09BFB4D8_game_task = {
+    {
+        { 5242.0f, -7.0f, 11031.0f, 500.0f, 0x1, 0x0 },
+        { 7025.0f, -7.0f, 9242.0f, 500.0f, 0x1, 0x0 },
+        { 11294.0f, -7.0f, 9085.0f, 500.0f, 0x1, 0x0 },
+    },
+    0x00000000,
 };
 
 UnkRec18_A D_09BFB518_game_task[2] = {
@@ -26409,8 +27164,11 @@ void *D_09BFB5B8_game_task[8] = {
     &D_09BFACF8_game_task, &D_09BFAD00_game_task, &D_09BFB548_game_task, 0,
 };
 
-u32 D_09BFB5D8_game_task[2] = {
-    0x0708FFFF, 0x00000000,
+UnkRec8 D_09BFB5D8_game_task = {
+    {
+        { -1, 0x708 },
+    },
+    0x00000000,
 };
 
 UnkRec4_A D_09BFB5E0_game_task[14] = {

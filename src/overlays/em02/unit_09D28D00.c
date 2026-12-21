@@ -1,7 +1,7 @@
 /* unit_09D28D00: module em02 (ULES01213), data 0x09D28D00-0x09D30580
  * Bounds (hypothesis): the initialised data of the module from this address,
  * one global per label; element types from the code's accesses, raw words elsewhere;
- * curve keys and their tables, the {id, count, list} lists, D_09D29838 and D_09D29FA0 typed from the code that reads them.
+ * curve keys and their tables, the {id, count, list} lists, D_09D29838 and D_09D29FA0 typed from the code that reads them; point and UnkRec14_A item lists followed by one zero word typed as containers.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
@@ -25,6 +25,16 @@ typedef struct {
     UnkRec1C_A unk0;
     u32 unk1C[7];
 } UnkRec38;
+
+typedef struct {
+    UnkRecC_A unk0;
+    u32 unkC; /* trailing word, read by no code */
+} UnkRec10;
+
+typedef struct {
+    UnkRecC_A unk0[5];
+    u32 unk3C; /* trailing word, read by no code */
+} UnkRec40_2;
 
 extern u32 D_09D28D08_em02[16];
 extern u32 D_09D28D48_em02[4];
@@ -99,17 +109,17 @@ extern u32 D_09D29620_em02[6];
 extern u32 D_09D29638_em02[14];
 extern u32 D_09D29670_em02[30];
 extern UnkRecC_A D_09D296E8_em02[6];
-extern u32 D_09D29730_em02[4];
-extern u32 D_09D29740_em02[16];
+extern UnkRec10 D_09D29730_em02;
+extern UnkRec40_2 D_09D29740_em02;
 extern UnkRec8_A D_09D29780_em02[5];
-extern u32 D_09D297A8_em02[4];
-extern u32 D_09D297B8_em02[4];
+extern UnkRec10 D_09D297A8_em02;
+extern UnkRec10 D_09D297B8_em02;
 extern UnkRec8_A D_09D297C8_em02[3];
-extern u32 D_09D297E0_em02[4];
-extern u32 D_09D297F0_em02[4];
+extern UnkRec10 D_09D297E0_em02;
+extern UnkRec10 D_09D297F0_em02;
 extern UnkRec8_A D_09D29800_em02[3];
-extern u32 D_09D29818_em02[4];
-extern u32 D_09D29828_em02[4];
+extern UnkRec10 D_09D29818_em02;
+extern UnkRec10 D_09D29828_em02;
 extern UnkRec40 D_09D29838_em02;
 extern UnkRec8_B D_09D29878_em02[17];
 extern UnkRec8_B D_09D29908_em02[38];
@@ -744,15 +754,20 @@ UnkRecC_A D_09D296E8_em02[6] = {
     { 13281.0f, 0.0f, 23368.0f },
 };
 
-u32 D_09D29730_em02[4] = {
-    0x463AE39A, 0x42BD6666, 0x461AC533, 0x00000000,
+UnkRec10 D_09D29730_em02 = {
+    { 11960.9f, 94.7f, 9905.3f },
+    0x0,
 };
 
-u32 D_09D29740_em02[16] = {
-    0x465DBC00, 0x45600000, 0x46010C00, 0x465C6800,
-    0x45600000, 0x46022400, 0x46468400, 0x44C36000,
-    0x46782C00, 0x45C3F800, 0x44200000, 0x46423800,
-    0x45AE9000, 0x44926000, 0x45DE1800, 0x00000000,
+UnkRec40_2 D_09D29740_em02 = {
+    {
+        { 14191.0f, 3584.0f, 8259.0f },
+        { 14106.0f, 3584.0f, 8329.0f },
+        { 12705.0f, 1563.0f, 15883.0f },
+        { 6271.0f, 640.0f, 12430.0f },
+        { 5586.0f, 1171.0f, 7107.0f },
+    },
+    0x0,
 };
 
 UnkRec8_A D_09D29780_em02[5] = {
@@ -763,12 +778,14 @@ UnkRec8_A D_09D29780_em02[5] = {
     { -1, 0x0, 0 },
 };
 
-u32 D_09D297A8_em02[4] = {
-    0x45F6E000, 0x44834000, 0x46593000, 0x00000000,
+UnkRec10 D_09D297A8_em02 = {
+    { 7900.0f, 1050.0f, 13900.0f },
+    0x0,
 };
 
-u32 D_09D297B8_em02[4] = {
-    0x463AE39A, 0x42BD6666, 0x461AC533, 0x00000000,
+UnkRec10 D_09D297B8_em02 = {
+    { 11960.9f, 94.7f, 9905.3f },
+    0x0,
 };
 
 UnkRec8_A D_09D297C8_em02[3] = {
@@ -777,12 +794,14 @@ UnkRec8_A D_09D297C8_em02[3] = {
     { -1, 0x0, 0 },
 };
 
-u32 D_09D297E0_em02[4] = {
-    0x46610000, 0x43480000, 0x461C4000, 0x00000000,
+UnkRec10 D_09D297E0_em02 = {
+    { 14400.0f, 200.0f, 10000.0f },
+    0x0,
 };
 
-u32 D_09D297F0_em02[4] = {
-    0x463AE39A, 0x42BD6666, 0x461AC533, 0x00000000,
+UnkRec10 D_09D297F0_em02 = {
+    { 11960.9f, 94.7f, 9905.3f },
+    0x0,
 };
 
 UnkRec8_A D_09D29800_em02[3] = {
@@ -791,12 +810,14 @@ UnkRec8_A D_09D29800_em02[3] = {
     { -1, 0x0, 0 },
 };
 
-u32 D_09D29818_em02[4] = {
-    0x46480000, 0x43020000, 0x45B86000, 0x00000000,
+UnkRec10 D_09D29818_em02 = {
+    { 12800.0f, 130.0f, 5900.0f },
+    0x0,
 };
 
-u32 D_09D29828_em02[4] = {
-    0x463AE39A, 0x42BD6666, 0x461AC533, 0x00000000,
+UnkRec10 D_09D29828_em02 = {
+    { 11960.9f, 94.7f, 9905.3f },
+    0x0,
 };
 
 UnkRec40 D_09D29838_em02 = {

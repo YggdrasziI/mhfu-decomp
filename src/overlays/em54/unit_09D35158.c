@@ -2,7 +2,7 @@
  * Bounds (hypothesis): the initialised data of the module from this address,
  * one global per label; element types from the code's accesses, raw words elsewhere;
  * records typed from their readers: the lists and group tables of entry 54 of the game_task
- * records at 0x09BB89B0, the curve keys of func_09D20968/09D20A98, the Param of func_09AD8880.
+ * records at 0x09BB89B0, the curve keys of func_09D20968/09D20A98, the Param of func_09AD8880; point and UnkRec14_A item lists followed by one zero word typed as containers.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
@@ -33,6 +33,21 @@ typedef struct {
     UnkRec8_C unk0;
     void *unk8[32];
 } UnkRec88;
+
+typedef struct {
+    UnkRecC_A unk0;
+    u32 unkC; /* trailing word, read by no code */
+} UnkRec10;
+
+typedef struct {
+    UnkRecC_A unk0[3];
+    u32 unk24; /* trailing word, read by no code */
+} UnkRec28;
+
+typedef struct {
+    UnkRecC_A unk0[5];
+    u32 unk3C; /* trailing word, read by no code */
+} UnkRec40;
 
 extern u32 D_09D35158_em54[80];
 extern u32 D_09D35298_em54[60];
@@ -254,82 +269,82 @@ extern UnkRec8_B D_09D3A8E0_em54[11];
 extern UnkRec8_B D_09D3A938_em54[14];
 extern UnkRec8_B D_09D3A9A8_em54[14];
 extern UnkRecC_A D_09D3AA58_em54[4];
-extern u32 D_09D3AA88_em54[4];
-extern u32 D_09D3AA98_em54[10];
-extern u32 D_09D3AAC0_em54[10];
+extern UnkRec10 D_09D3AA88_em54;
+extern UnkRec28 D_09D3AA98_em54;
+extern UnkRec28 D_09D3AAC0_em54;
 extern UnkRecC_A D_09D3AAE8_em54[2];
 extern UnkRecC_A D_09D3AB00_em54[6];
 extern UnkRecC_A D_09D3AB48_em54[2];
-extern u32 D_09D3AB60_em54[16];
+extern UnkRec40 D_09D3AB60_em54;
 extern UnkRecC_A D_09D3ABA0_em54[2];
-extern u32 D_09D3ABB8_em54[4];
-extern u32 D_09D3ABC8_em54[10];
-extern u32 D_09D3ABF0_em54[10];
-extern u32 D_09D3AC18_em54[10];
+extern UnkRec10 D_09D3ABB8_em54;
+extern UnkRec28 D_09D3ABC8_em54;
+extern UnkRec28 D_09D3ABF0_em54;
+extern UnkRec28 D_09D3AC18_em54;
 extern UnkRecC_A D_09D3AC40_em54[6];
 extern UnkRecC_A D_09D3AC88_em54[2];
-extern u32 D_09D3ACA0_em54[10];
+extern UnkRec28 D_09D3ACA0_em54;
 extern UnkRecC_A D_09D3ACC8_em54[8];
 extern UnkRecC_A D_09D3AD28_em54[6];
-extern u32 D_09D3AD70_em54[10];
+extern UnkRec28 D_09D3AD70_em54;
 extern UnkRecC_A D_09D3AD98_em54[4];
-extern u32 D_09D3ADC8_em54[10];
+extern UnkRec28 D_09D3ADC8_em54;
 extern UnkRecC_A D_09D3ADF0_em54[2];
 extern UnkRecC_A D_09D3AE08_em54[4];
 extern UnkRecC_A D_09D3AE38_em54[4];
-extern u32 D_09D3AE68_em54[10];
-extern u32 D_09D3AE90_em54[10];
+extern UnkRec28 D_09D3AE68_em54;
+extern UnkRec28 D_09D3AE90_em54;
 extern UnkRec8_A D_09D3AEB8_em54[27];
-extern u32 D_09D3AF90_em54[4];
-extern u32 D_09D3AFA0_em54[4];
-extern u32 D_09D3AFB0_em54[4];
-extern u32 D_09D3AFC0_em54[4];
-extern u32 D_09D3AFD0_em54[4];
-extern u32 D_09D3AFE0_em54[4];
-extern u32 D_09D3AFF0_em54[4];
-extern u32 D_09D3B000_em54[4];
-extern u32 D_09D3B010_em54[4];
-extern u32 D_09D3B020_em54[4];
-extern u32 D_09D3B030_em54[4];
-extern u32 D_09D3B040_em54[4];
-extern u32 D_09D3B050_em54[4];
-extern u32 D_09D3B060_em54[4];
-extern u32 D_09D3B070_em54[4];
-extern u32 D_09D3B080_em54[4];
-extern u32 D_09D3B090_em54[4];
-extern u32 D_09D3B0A0_em54[4];
-extern u32 D_09D3B0B0_em54[4];
-extern u32 D_09D3B0C0_em54[4];
-extern u32 D_09D3B0D0_em54[4];
-extern u32 D_09D3B0E0_em54[4];
-extern u32 D_09D3B0F0_em54[4];
-extern u32 D_09D3B100_em54[4];
-extern u32 D_09D3B110_em54[4];
-extern u32 D_09D3B120_em54[4];
+extern UnkRec10 D_09D3AF90_em54;
+extern UnkRec10 D_09D3AFA0_em54;
+extern UnkRec10 D_09D3AFB0_em54;
+extern UnkRec10 D_09D3AFC0_em54;
+extern UnkRec10 D_09D3AFD0_em54;
+extern UnkRec10 D_09D3AFE0_em54;
+extern UnkRec10 D_09D3AFF0_em54;
+extern UnkRec10 D_09D3B000_em54;
+extern UnkRec10 D_09D3B010_em54;
+extern UnkRec10 D_09D3B020_em54;
+extern UnkRec10 D_09D3B030_em54;
+extern UnkRec10 D_09D3B040_em54;
+extern UnkRec10 D_09D3B050_em54;
+extern UnkRec10 D_09D3B060_em54;
+extern UnkRec10 D_09D3B070_em54;
+extern UnkRec10 D_09D3B080_em54;
+extern UnkRec10 D_09D3B090_em54;
+extern UnkRec10 D_09D3B0A0_em54;
+extern UnkRec10 D_09D3B0B0_em54;
+extern UnkRec10 D_09D3B0C0_em54;
+extern UnkRec10 D_09D3B0D0_em54;
+extern UnkRec10 D_09D3B0E0_em54;
+extern UnkRec10 D_09D3B0F0_em54;
+extern UnkRec10 D_09D3B100_em54;
+extern UnkRec10 D_09D3B110_em54;
+extern UnkRec10 D_09D3B120_em54;
 extern UnkRec8_A D_09D3B130_em54[42];
-extern u32 D_09D3B280_em54[4];
-extern u32 D_09D3B290_em54[4];
-extern u32 D_09D3B2A0_em54[4];
-extern u32 D_09D3B2B0_em54[4];
-extern u32 D_09D3B2C0_em54[4];
-extern u32 D_09D3B2D0_em54[4];
-extern u32 D_09D3B2E0_em54[4];
-extern u32 D_09D3B2F0_em54[4];
-extern u32 D_09D3B300_em54[4];
-extern u32 D_09D3B310_em54[4];
-extern u32 D_09D3B320_em54[4];
-extern u32 D_09D3B330_em54[4];
-extern u32 D_09D3B340_em54[4];
-extern u32 D_09D3B350_em54[4];
-extern u32 D_09D3B360_em54[4];
-extern u32 D_09D3B370_em54[4];
+extern UnkRec10 D_09D3B280_em54;
+extern UnkRec10 D_09D3B290_em54;
+extern UnkRec10 D_09D3B2A0_em54;
+extern UnkRec10 D_09D3B2B0_em54;
+extern UnkRec10 D_09D3B2C0_em54;
+extern UnkRec10 D_09D3B2D0_em54;
+extern UnkRec10 D_09D3B2E0_em54;
+extern UnkRec10 D_09D3B2F0_em54;
+extern UnkRec10 D_09D3B300_em54;
+extern UnkRec10 D_09D3B310_em54;
+extern UnkRec10 D_09D3B320_em54;
+extern UnkRec10 D_09D3B330_em54;
+extern UnkRec10 D_09D3B340_em54;
+extern UnkRec10 D_09D3B350_em54;
+extern UnkRec10 D_09D3B360_em54;
+extern UnkRec10 D_09D3B370_em54;
 extern UnkRec8_A D_09D3B380_em54[17];
-extern u32 D_09D3B408_em54[4];
-extern u32 D_09D3B418_em54[4];
-extern u32 D_09D3B428_em54[4];
-extern u32 D_09D3B438_em54[4];
-extern u32 D_09D3B448_em54[4];
-extern u32 D_09D3B458_em54[4];
+extern UnkRec10 D_09D3B408_em54;
+extern UnkRec10 D_09D3B418_em54;
+extern UnkRec10 D_09D3B428_em54;
+extern UnkRec10 D_09D3B438_em54;
+extern UnkRec10 D_09D3B448_em54;
+extern UnkRec10 D_09D3B458_em54;
 extern UnkRec50 D_09D3B468_em54;
 extern u32 D_09D3B4B8_em54[4];
 extern u32 D_09D3B4C8_em54[4];
@@ -3058,20 +3073,27 @@ UnkRecC_A D_09D3AA58_em54[4] = {
     { 9786.0f, 0.0f, 10117.0f },
 };
 
-u32 D_09D3AA88_em54[4] = {
-    0x46608000, 0x00000000, 0x46336000, 0x00000000,
+UnkRec10 D_09D3AA88_em54 = {
+    { 14368.0f, 0.0f, 11480.0f },
+    0x0,
 };
 
-u32 D_09D3AA98_em54[10] = {
-    0x45EFC000, 0x00000000, 0x461A5800, 0x46177400,
-    0x00000000, 0x460F8000, 0x464E9000, 0x00000000,
-    0x46284400, 0x00000000,
+UnkRec28 D_09D3AA98_em54 = {
+    {
+        { 7672.0f, 0.0f, 9878.0f },
+        { 9693.0f, 0.0f, 9184.0f },
+        { 13220.0f, 0.0f, 10769.0f },
+    },
+    0x0,
 };
 
-u32 D_09D3AAC0_em54[10] = {
-    0x45FC3000, 0xC2AA0000, 0x463F1C00, 0x46051000,
-    0xC2B40000, 0x46137800, 0x46067400, 0xC2480000,
-    0x45E1E800, 0x00000000,
+UnkRec28 D_09D3AAC0_em54 = {
+    {
+        { 8070.0f, -85.0f, 12231.0f },
+        { 8516.0f, -90.0f, 9438.0f },
+        { 8605.0f, -50.0f, 7229.0f },
+    },
+    0x0,
 };
 
 UnkRecC_A D_09D3AAE8_em54[2] = {
@@ -3093,11 +3115,15 @@ UnkRecC_A D_09D3AB48_em54[2] = {
     { 13490.0f, 6658.0f, 7953.0f },
 };
 
-u32 D_09D3AB60_em54[16] = {
-    0x46223000, 0x00000000, 0x4639CC00, 0x45FD5000,
-    0x00000000, 0x4641B800, 0x4628DC00, 0x00000000,
-    0x46036800, 0x46188C00, 0x00000000, 0x464FA000,
-    0x461A7800, 0x00000000, 0x4656B400, 0x00000000,
+UnkRec40 D_09D3AB60_em54 = {
+    {
+        { 10380.0f, 0.0f, 11891.0f },
+        { 8106.0f, 0.0f, 12398.0f },
+        { 10807.0f, 0.0f, 8410.0f },
+        { 9763.0f, 0.0f, 13288.0f },
+        { 9886.0f, 0.0f, 13741.0f },
+    },
+    0x0,
 };
 
 UnkRecC_A D_09D3ABA0_em54[2] = {
@@ -3105,26 +3131,36 @@ UnkRecC_A D_09D3ABA0_em54[2] = {
     { 12524.0f, 39.0f, 9355.0f },
 };
 
-u32 D_09D3ABB8_em54[4] = {
-    0x46046000, 0xC1C80000, 0x4631C800, 0x00000000,
+UnkRec10 D_09D3ABB8_em54 = {
+    { 8472.0f, -25.0f, 11378.0f },
+    0x0,
 };
 
-u32 D_09D3ABC8_em54[10] = {
-    0x46322800, 0x00000000, 0x461C3C00, 0x460D9400,
-    0x00000000, 0x461C5800, 0x460F9800, 0x00000000,
-    0x462C2000, 0x00000000,
+UnkRec28 D_09D3ABC8_em54 = {
+    {
+        { 11402.0f, 0.0f, 9999.0f },
+        { 9061.0f, 0.0f, 10006.0f },
+        { 9190.0f, 0.0f, 11016.0f },
+    },
+    0x0,
 };
 
-u32 D_09D3ABF0_em54[10] = {
-    0x4626B000, 0x455AC000, 0x45EC3000, 0x463C8800,
-    0x455AC000, 0x45E9E800, 0x461E2000, 0x455AC000,
-    0x4606C000, 0x00000000,
+UnkRec28 D_09D3ABF0_em54 = {
+    {
+        { 10668.0f, 3500.0f, 7558.0f },
+        { 12066.0f, 3500.0f, 7485.0f },
+        { 10120.0f, 3500.0f, 8624.0f },
+    },
+    0x0,
 };
 
-u32 D_09D3AC18_em54[10] = {
-    0x46347000, 0x00000000, 0x46156000, 0x46154400,
-    0x00000000, 0x4631C000, 0x46104800, 0x00000000,
-    0x465AE000, 0x00000000,
+UnkRec28 D_09D3AC18_em54 = {
+    {
+        { 11548.0f, 0.0f, 9560.0f },
+        { 9553.0f, 0.0f, 11376.0f },
+        { 9234.0f, 0.0f, 14008.0f },
+    },
+    0x0,
 };
 
 UnkRecC_A D_09D3AC40_em54[6] = {
@@ -3141,10 +3177,13 @@ UnkRecC_A D_09D3AC88_em54[2] = {
     { 15891.0f, 0.0f, 10182.0f },
 };
 
-u32 D_09D3ACA0_em54[10] = {
-    0x46124C00, 0x00000000, 0x46250400, 0x45F5E800,
-    0x00000000, 0x45F92000, 0x46244000, 0x00000000,
-    0x45C1B800, 0x00000000,
+UnkRec28 D_09D3ACA0_em54 = {
+    {
+        { 9363.0f, 0.0f, 10561.0f },
+        { 7869.0f, 0.0f, 7972.0f },
+        { 10512.0f, 0.0f, 6199.0f },
+    },
+    0x0,
 };
 
 UnkRecC_A D_09D3ACC8_em54[8] = {
@@ -3167,10 +3206,13 @@ UnkRecC_A D_09D3AD28_em54[6] = {
     { 8926.0f, 3000.0f, 10675.0f },
 };
 
-u32 D_09D3AD70_em54[10] = {
-    0x460DB400, 0xC3710000, 0x45378000, 0x46558000,
-    0xC37E0000, 0x45A3E000, 0x468A9A00, 0xC3818000,
-    0x46085000, 0x00000000,
+UnkRec28 D_09D3AD70_em54 = {
+    {
+        { 9069.0f, -241.0f, 2936.0f },
+        { 13664.0f, -254.0f, 5244.0f },
+        { 17741.0f, -259.0f, 8724.0f },
+    },
+    0x0,
 };
 
 UnkRecC_A D_09D3AD98_em54[4] = {
@@ -3180,10 +3222,13 @@ UnkRecC_A D_09D3AD98_em54[4] = {
     { 7832.0f, 50.0f, 12101.0f },
 };
 
-u32 D_09D3ADC8_em54[10] = {
-    0x4617EC00, 0xC0800000, 0x462D4800, 0x462A1800,
-    0xC0800000, 0x46174400, 0x463CF800, 0xC0800000,
-    0x461FC400, 0x00000000,
+UnkRec28 D_09D3ADC8_em54 = {
+    {
+        { 9723.0f, -4.0f, 11090.0f },
+        { 10886.0f, -4.0f, 9681.0f },
+        { 12094.0f, -4.0f, 10225.0f },
+    },
+    0x0,
 };
 
 UnkRecC_A D_09D3ADF0_em54[2] = {
@@ -3205,313 +3250,367 @@ UnkRecC_A D_09D3AE38_em54[4] = {
     { 13158.0f, 1.0f, 10639.0f },
 };
 
-u32 D_09D3AE68_em54[10] = {
-    0x46001800, 0x00000000, 0x4609B000, 0x45BCD800,
-    0x00000000, 0x46097400, 0x45BCD800, 0x00000000,
-    0x46097400, 0x00000000,
+UnkRec28 D_09D3AE68_em54 = {
+    {
+        { 8198.0f, 0.0f, 8812.0f },
+        { 6043.0f, 0.0f, 8797.0f },
+        { 6043.0f, 0.0f, 8797.0f },
+    },
+    0x0,
 };
 
-u32 D_09D3AE90_em54[10] = {
-    0x463CE800, 0x00000000, 0x46085800, 0x4626D000,
-    0x00000000, 0x461D2C00, 0x461D6800, 0x00000000,
-    0x4632A400, 0x00000000,
+UnkRec28 D_09D3AE90_em54 = {
+    {
+        { 12090.0f, 0.0f, 8726.0f },
+        { 10676.0f, 0.0f, 10059.0f },
+        { 10074.0f, 0.0f, 11433.0f },
+    },
+    0x0,
 };
 
 UnkRec8_A D_09D3AEB8_em54[27] = {
     { 0x6F, 0x4, D_09D3AA58_em54 },
-    { 0x70, 0x1, D_09D3AA88_em54 },
-    { 0x71, 0x3, D_09D3AA98_em54 },
-    { 0x72, 0x3, D_09D3AAC0_em54 },
+    { 0x70, 0x1, &D_09D3AA88_em54 },
+    { 0x71, 0x3, &D_09D3AA98_em54 },
+    { 0x72, 0x3, &D_09D3AAC0_em54 },
     { 0x73, 0x2, D_09D3AAE8_em54 },
     { 0x74, 0x6, D_09D3AB00_em54 },
     { 0x75, 0x2, D_09D3AB48_em54 },
-    { 0x76, 0x5, D_09D3AB60_em54 },
+    { 0x76, 0x5, &D_09D3AB60_em54 },
     { 0x77, 0x2, D_09D3ABA0_em54 },
-    { 0x78, 0x1, D_09D3ABB8_em54 },
-    { 0x5E, 0x3, D_09D3ABC8_em54 },
-    { 0x5F, 0x3, D_09D3ABF0_em54 },
-    { 0x60, 0x3, D_09D3AC18_em54 },
+    { 0x78, 0x1, &D_09D3ABB8_em54 },
+    { 0x5E, 0x3, &D_09D3ABC8_em54 },
+    { 0x5F, 0x3, &D_09D3ABF0_em54 },
+    { 0x60, 0x3, &D_09D3AC18_em54 },
     { 0x61, 0x6, D_09D3AC40_em54 },
     { 0x63, 0x2, D_09D3AC88_em54 },
-    { 0x64, 0x3, D_09D3ACA0_em54 },
+    { 0x64, 0x3, &D_09D3ACA0_em54 },
     { 0xB0, 0x8, D_09D3ACC8_em54 },
     { 0xB2, 0x6, D_09D3AD28_em54 },
-    { 0x8D, 0x3, D_09D3AD70_em54 },
+    { 0x8D, 0x3, &D_09D3AD70_em54 },
     { 0x8E, 0x4, D_09D3AD98_em54 },
-    { 0x8F, 0x3, D_09D3ADC8_em54 },
+    { 0x8F, 0x3, &D_09D3ADC8_em54 },
     { 0x90, 0x2, D_09D3ADF0_em54 },
     { 0x91, 0x4, D_09D3AE08_em54 },
     { 0x92, 0x2, D_09D3AE38_em54 },
-    { 0x93, 0x3, D_09D3AE68_em54 },
-    { 0x95, 0x3, D_09D3AE90_em54 },
+    { 0x93, 0x3, &D_09D3AE68_em54 },
+    { 0x95, 0x3, &D_09D3AE90_em54 },
     { -1, 0x0, 0 },
 };
 
-u32 D_09D3AF90_em54[4] = {
-    0x462EA800, 0xC2480000, 0x45A22000, 0x00000000,
+UnkRec10 D_09D3AF90_em54 = {
+    { 11178.0f, -50.0f, 5188.0f },
+    0x0,
 };
 
-u32 D_09D3AFA0_em54[4] = {
-    0x465B6C00, 0x00000000, 0x46082800, 0x00000000,
+UnkRec10 D_09D3AFA0_em54 = {
+    { 14043.0f, 0.0f, 8714.0f },
+    0x0,
 };
 
-u32 D_09D3AFB0_em54[4] = {
-    0x45E63800, 0x00000000, 0x46202C00, 0x00000000,
+UnkRec10 D_09D3AFB0_em54 = {
+    { 7367.0f, 0.0f, 10251.0f },
+    0x0,
 };
 
-u32 D_09D3AFC0_em54[4] = {
-    0x46112400, 0xC2340000, 0x4650F800, 0x00000000,
+UnkRec10 D_09D3AFC0_em54 = {
+    { 9289.0f, -45.0f, 13374.0f },
+    0x0,
 };
 
-u32 D_09D3AFD0_em54[4] = {
-    0x45FDD800, 0xC2820000, 0x4636B800, 0x00000000,
+UnkRec10 D_09D3AFD0_em54 = {
+    { 8123.0f, -65.0f, 11694.0f },
+    0x0,
 };
 
-u32 D_09D3AFE0_em54[4] = {
-    0x461D6800, 0xC1500000, 0x464A2800, 0x00000000,
+UnkRec10 D_09D3AFE0_em54 = {
+    { 10074.0f, -13.0f, 12938.0f },
+    0x0,
 };
 
-u32 D_09D3AFF0_em54[4] = {
-    0x464BEC00, 0x00000000, 0x45832000, 0x00000000,
+UnkRec10 D_09D3AFF0_em54 = {
+    { 13051.0f, 0.0f, 4196.0f },
+    0x0,
 };
 
-u32 D_09D3B000_em54[4] = {
-    0x4617C400, 0x00000000, 0x46290800, 0x00000000,
+UnkRec10 D_09D3B000_em54 = {
+    { 9713.0f, 0.0f, 10818.0f },
+    0x0,
 };
 
-u32 D_09D3B010_em54[4] = {
-    0x4643B000, 0x421C0000, 0x46122C00, 0x00000000,
+UnkRec10 D_09D3B010_em54 = {
+    { 12524.0f, 39.0f, 9355.0f },
+    0x0,
 };
 
-u32 D_09D3B020_em54[4] = {
-    0x46064400, 0xC1C80000, 0x46194C00, 0x00000000,
+UnkRec10 D_09D3B020_em54 = {
+    { 8593.0f, -25.0f, 9811.0f },
+    0x0,
 };
 
-u32 D_09D3B030_em54[4] = {
-    0x46148000, 0x00000000, 0x462A8000, 0x00000000,
+UnkRec10 D_09D3B030_em54 = {
+    { 9504.0f, 0.0f, 10912.0f },
+    0x0,
 };
 
-u32 D_09D3B040_em54[4] = {
-    0x4616E000, 0x455AC000, 0x46078C00, 0x00000000,
+UnkRec10 D_09D3B040_em54 = {
+    { 9656.0f, 3500.0f, 8675.0f },
+    0x0,
 };
 
-u32 D_09D3B050_em54[4] = {
-    0x46427000, 0x00000000, 0x45D49800, 0x00000000,
+UnkRec10 D_09D3B050_em54 = {
+    { 12444.0f, 0.0f, 6803.0f },
+    0x0,
 };
 
-u32 D_09D3B060_em54[4] = {
-    0x46124400, 0x43930000, 0x46211800, 0x00000000,
+UnkRec10 D_09D3B060_em54 = {
+    { 9361.0f, 294.0f, 10310.0f },
+    0x0,
 };
 
-u32 D_09D3B070_em54[4] = {
-    0x4648F400, 0x00000000, 0x45FC8000, 0x00000000,
+UnkRec10 D_09D3B070_em54 = {
+    { 12861.0f, 0.0f, 8080.0f },
+    0x0,
 };
 
-u32 D_09D3B080_em54[4] = {
-    0x46187000, 0x00000000, 0x45F96000, 0x00000000,
+UnkRec10 D_09D3B080_em54 = {
+    { 9756.0f, 0.0f, 7980.0f },
+    0x0,
 };
 
-u32 D_09D3B090_em54[4] = {
-    0x461F2400, 0x00000000, 0x465CB000, 0x00000000,
+UnkRec10 D_09D3B090_em54 = {
+    { 10185.0f, 0.0f, 14124.0f },
+    0x0,
 };
 
-u32 D_09D3B0A0_em54[4] = {
-    0x46180400, 0x44230000, 0x45FC0800, 0x00000000,
+UnkRec10 D_09D3B0A0_em54 = {
+    { 9729.0f, 652.0f, 8065.0f },
+    0x0,
 };
 
-u32 D_09D3B0B0_em54[4] = {
-    0x460DB400, 0xC3710000, 0x45378000, 0x00000000,
+UnkRec10 D_09D3B0B0_em54 = {
+    { 9069.0f, -241.0f, 2936.0f },
+    0x0,
 };
 
-u32 D_09D3B0C0_em54[4] = {
-    0x45B7B800, 0x42480000, 0x46212400, 0x00000000,
+UnkRec10 D_09D3B0C0_em54 = {
+    { 5879.0f, 50.0f, 10313.0f },
+    0x0,
 };
 
-u32 D_09D3B0D0_em54[4] = {
-    0x4617EC00, 0xC0800000, 0x462D4800, 0x00000000,
+UnkRec10 D_09D3B0D0_em54 = {
+    { 9723.0f, -4.0f, 11090.0f },
+    0x0,
 };
 
-u32 D_09D3B0E0_em54[4] = {
-    0x461DBC00, 0x423C0000, 0x461B2800, 0x00000000,
+UnkRec10 D_09D3B0E0_em54 = {
+    { 10095.0f, 47.0f, 9930.0f },
+    0x0,
 };
 
-u32 D_09D3B0F0_em54[4] = {
-    0x4620D000, 0xC3980000, 0x4667AC00, 0x00000000,
+UnkRec10 D_09D3B0F0_em54 = {
+    { 10292.0f, -304.0f, 14827.0f },
+    0x0,
 };
 
-u32 D_09D3B100_em54[4] = {
-    0x46179000, 0xC0800000, 0x46172800, 0x00000000,
+UnkRec10 D_09D3B100_em54 = {
+    { 9700.0f, -4.0f, 9674.0f },
+    0x0,
 };
 
-u32 D_09D3B110_em54[4] = {
-    0x46001800, 0x00000000, 0x4609B000, 0x00000000,
+UnkRec10 D_09D3B110_em54 = {
+    { 8198.0f, 0.0f, 8812.0f },
+    0x0,
 };
 
-u32 D_09D3B120_em54[4] = {
-    0x463CE800, 0x00000000, 0x46085800, 0x00000000,
+UnkRec10 D_09D3B120_em54 = {
+    { 12090.0f, 0.0f, 8726.0f },
+    0x0,
 };
 
 UnkRec8_A D_09D3B130_em54[42] = {
-    { 0x6F, 0x1, D_09D3AF90_em54 },
-    { 0x70, 0x1, D_09D3AFA0_em54 },
-    { 0x71, 0x1, D_09D3AFB0_em54 },
-    { 0x72, 0x1, D_09D3AFC0_em54 },
-    { 0x73, 0x1, D_09D3AFD0_em54 },
-    { 0x74, 0x1, D_09D3AFE0_em54 },
-    { 0x75, 0x1, D_09D3AFF0_em54 },
-    { 0x76, 0x1, D_09D3B000_em54 },
-    { 0x77, 0x1, D_09D3B010_em54 },
-    { 0x78, 0x1, D_09D3B020_em54 },
-    { 0x2, 0x1, D_09D3AF90_em54 },
-    { 0x3, 0x1, D_09D3AFA0_em54 },
-    { 0x4, 0x1, D_09D3AFB0_em54 },
-    { 0x5, 0x1, D_09D3AFC0_em54 },
-    { 0x12, 0x1, D_09D3AFD0_em54 },
-    { 0x13, 0x1, D_09D3AFE0_em54 },
-    { 0x16, 0x1, D_09D3AFF0_em54 },
-    { 0x17, 0x1, D_09D3B000_em54 },
-    { 0x1A, 0x1, D_09D3B010_em54 },
-    { 0x5E, 0x1, D_09D3B030_em54 },
-    { 0x5F, 0x1, D_09D3B040_em54 },
-    { 0x60, 0x1, D_09D3B050_em54 },
-    { 0x61, 0x1, D_09D3B060_em54 },
-    { 0x63, 0x1, D_09D3B070_em54 },
-    { 0x64, 0x1, D_09D3B080_em54 },
-    { 0x67, 0x1, D_09D3B030_em54 },
-    { 0x68, 0x1, D_09D3B040_em54 },
-    { 0x69, 0x1, D_09D3B050_em54 },
-    { 0x6A, 0x1, D_09D3B060_em54 },
-    { 0x6C, 0x1, D_09D3B070_em54 },
-    { 0x6D, 0x1, D_09D3B080_em54 },
-    { 0xB0, 0x1, D_09D3B090_em54 },
-    { 0xB2, 0x1, D_09D3B0A0_em54 },
-    { 0x8D, 0x1, D_09D3B0B0_em54 },
-    { 0x8E, 0x1, D_09D3B0C0_em54 },
-    { 0x8F, 0x1, D_09D3B0D0_em54 },
-    { 0x90, 0x1, D_09D3B0E0_em54 },
-    { 0x91, 0x1, D_09D3B0F0_em54 },
-    { 0x92, 0x1, D_09D3B100_em54 },
-    { 0x93, 0x1, D_09D3B110_em54 },
-    { 0x95, 0x1, D_09D3B120_em54 },
+    { 0x6F, 0x1, &D_09D3AF90_em54 },
+    { 0x70, 0x1, &D_09D3AFA0_em54 },
+    { 0x71, 0x1, &D_09D3AFB0_em54 },
+    { 0x72, 0x1, &D_09D3AFC0_em54 },
+    { 0x73, 0x1, &D_09D3AFD0_em54 },
+    { 0x74, 0x1, &D_09D3AFE0_em54 },
+    { 0x75, 0x1, &D_09D3AFF0_em54 },
+    { 0x76, 0x1, &D_09D3B000_em54 },
+    { 0x77, 0x1, &D_09D3B010_em54 },
+    { 0x78, 0x1, &D_09D3B020_em54 },
+    { 0x2, 0x1, &D_09D3AF90_em54 },
+    { 0x3, 0x1, &D_09D3AFA0_em54 },
+    { 0x4, 0x1, &D_09D3AFB0_em54 },
+    { 0x5, 0x1, &D_09D3AFC0_em54 },
+    { 0x12, 0x1, &D_09D3AFD0_em54 },
+    { 0x13, 0x1, &D_09D3AFE0_em54 },
+    { 0x16, 0x1, &D_09D3AFF0_em54 },
+    { 0x17, 0x1, &D_09D3B000_em54 },
+    { 0x1A, 0x1, &D_09D3B010_em54 },
+    { 0x5E, 0x1, &D_09D3B030_em54 },
+    { 0x5F, 0x1, &D_09D3B040_em54 },
+    { 0x60, 0x1, &D_09D3B050_em54 },
+    { 0x61, 0x1, &D_09D3B060_em54 },
+    { 0x63, 0x1, &D_09D3B070_em54 },
+    { 0x64, 0x1, &D_09D3B080_em54 },
+    { 0x67, 0x1, &D_09D3B030_em54 },
+    { 0x68, 0x1, &D_09D3B040_em54 },
+    { 0x69, 0x1, &D_09D3B050_em54 },
+    { 0x6A, 0x1, &D_09D3B060_em54 },
+    { 0x6C, 0x1, &D_09D3B070_em54 },
+    { 0x6D, 0x1, &D_09D3B080_em54 },
+    { 0xB0, 0x1, &D_09D3B090_em54 },
+    { 0xB2, 0x1, &D_09D3B0A0_em54 },
+    { 0x8D, 0x1, &D_09D3B0B0_em54 },
+    { 0x8E, 0x1, &D_09D3B0C0_em54 },
+    { 0x8F, 0x1, &D_09D3B0D0_em54 },
+    { 0x90, 0x1, &D_09D3B0E0_em54 },
+    { 0x91, 0x1, &D_09D3B0F0_em54 },
+    { 0x92, 0x1, &D_09D3B100_em54 },
+    { 0x93, 0x1, &D_09D3B110_em54 },
+    { 0x95, 0x1, &D_09D3B120_em54 },
     { -1, 0x0, 0 },
 };
 
-u32 D_09D3B280_em54[4] = {
-    0x4604D000, 0x00000000, 0x46179000, 0x00000000,
+UnkRec10 D_09D3B280_em54 = {
+    { 8500.0f, 0.0f, 9700.0f },
+    0x0,
 };
 
-u32 D_09D3B290_em54[4] = {
-    0x465F7000, 0x00000000, 0x465DE000, 0x00000000,
+UnkRec10 D_09D3B290_em54 = {
+    { 14300.0f, 0.0f, 14200.0f },
+    0x0,
 };
 
-u32 D_09D3B2A0_em54[4] = {
-    0x46147000, 0x00000000, 0x46309000, 0x00000000,
+UnkRec10 D_09D3B2A0_em54 = {
+    { 9500.0f, 0.0f, 11300.0f },
+    0x0,
 };
 
-u32 D_09D3B2B0_em54[4] = {
-    0x46179000, 0x00000000, 0x4652F000, 0x00000000,
+UnkRec10 D_09D3B2B0_em54 = {
+    { 9700.0f, 0.0f, 13500.0f },
+    0x0,
 };
 
-u32 D_09D3B2C0_em54[4] = {
-    0x461C4000, 0x00000000, 0x46188000, 0x00000000,
+UnkRec10 D_09D3B2C0_em54 = {
+    { 10000.0f, 0.0f, 9760.0f },
+    0x0,
 };
 
-u32 D_09D3B2D0_em54[4] = {
-    0x464FD000, 0x00000000, 0x46840800, 0x00000000,
+UnkRec10 D_09D3B2D0_em54 = {
+    { 13300.0f, 0.0f, 16900.0f },
+    0x0,
 };
 
-u32 D_09D3B2E0_em54[4] = {
-    0x463BD000, 0x00000000, 0x4601C000, 0x00000000,
+UnkRec10 D_09D3B2E0_em54 = {
+    { 12020.0f, 0.0f, 8304.0f },
+    0x0,
 };
 
-u32 D_09D3B2F0_em54[4] = {
-    0x46611000, 0x00000000, 0x46502800, 0x00000000,
+UnkRec10 D_09D3B2F0_em54 = {
+    { 14404.0f, 0.0f, 13322.0f },
+    0x0,
 };
 
-u32 D_09D3B300_em54[4] = {
-    0x4621B400, 0x00000000, 0x46184000, 0x00000000,
+UnkRec10 D_09D3B300_em54 = {
+    { 10349.0f, 0.0f, 9744.0f },
+    0x0,
 };
 
-u32 D_09D3B310_em54[4] = {
-    0x46051000, 0xC2B40000, 0x46137800, 0x00000000,
+UnkRec10 D_09D3B310_em54 = {
+    { 8516.0f, -90.0f, 9438.0f },
+    0x0,
 };
 
-u32 D_09D3B320_em54[4] = {
-    0x46570000, 0xC2680000, 0x4626FC00, 0x00000000,
+UnkRec10 D_09D3B320_em54 = {
+    { 13760.0f, -58.0f, 10687.0f },
+    0x0,
 };
 
-u32 D_09D3B330_em54[4] = {
-    0x4620D000, 0xC0800000, 0x461F2800, 0x00000000,
+UnkRec10 D_09D3B330_em54 = {
+    { 10292.0f, -4.0f, 10186.0f },
+    0x0,
 };
 
-u32 D_09D3B340_em54[4] = {
-    0x465A3800, 0x00000000, 0x456E3000, 0x00000000,
+UnkRec10 D_09D3B340_em54 = {
+    { 13966.0f, 0.0f, 3811.0f },
+    0x0,
 };
 
-u32 D_09D3B350_em54[4] = {
-    0x46223000, 0x00000000, 0x4639CC00, 0x00000000,
+UnkRec10 D_09D3B350_em54 = {
+    { 10380.0f, 0.0f, 11891.0f },
+    0x0,
 };
 
-u32 D_09D3B360_em54[4] = {
-    0x4621E800, 0xC1900000, 0x46122400, 0x00000000,
+UnkRec10 D_09D3B360_em54 = {
+    { 10362.0f, -18.0f, 9353.0f },
+    0x0,
 };
 
-u32 D_09D3B370_em54[4] = {
-    0x46046000, 0xC1C80000, 0x4631C800, 0x00000000,
+UnkRec10 D_09D3B370_em54 = {
+    { 8472.0f, -25.0f, 11378.0f },
+    0x0,
 };
 
 UnkRec8_A D_09D3B380_em54[17] = {
-    { 0x20, 0x1, D_09D3B280_em54 },
-    { 0x21, 0x1, D_09D3B290_em54 },
-    { 0x22, 0x1, D_09D3B2A0_em54 },
-    { 0x24, 0x1, D_09D3B2B0_em54 },
-    { 0x25, 0x1, D_09D3B2C0_em54 },
-    { 0x26, 0x1, D_09D3B2D0_em54 },
-    { 0x6F, 0x1, D_09D3B2E0_em54 },
-    { 0x70, 0x1, D_09D3B2F0_em54 },
-    { 0x71, 0x1, D_09D3B300_em54 },
-    { 0x72, 0x1, D_09D3B310_em54 },
-    { 0x73, 0x1, D_09D3B320_em54 },
-    { 0x74, 0x1, D_09D3B330_em54 },
-    { 0x75, 0x1, D_09D3B340_em54 },
-    { 0x76, 0x1, D_09D3B350_em54 },
-    { 0x77, 0x1, D_09D3B360_em54 },
-    { 0x78, 0x1, D_09D3B370_em54 },
+    { 0x20, 0x1, &D_09D3B280_em54 },
+    { 0x21, 0x1, &D_09D3B290_em54 },
+    { 0x22, 0x1, &D_09D3B2A0_em54 },
+    { 0x24, 0x1, &D_09D3B2B0_em54 },
+    { 0x25, 0x1, &D_09D3B2C0_em54 },
+    { 0x26, 0x1, &D_09D3B2D0_em54 },
+    { 0x6F, 0x1, &D_09D3B2E0_em54 },
+    { 0x70, 0x1, &D_09D3B2F0_em54 },
+    { 0x71, 0x1, &D_09D3B300_em54 },
+    { 0x72, 0x1, &D_09D3B310_em54 },
+    { 0x73, 0x1, &D_09D3B320_em54 },
+    { 0x74, 0x1, &D_09D3B330_em54 },
+    { 0x75, 0x1, &D_09D3B340_em54 },
+    { 0x76, 0x1, &D_09D3B350_em54 },
+    { 0x77, 0x1, &D_09D3B360_em54 },
+    { 0x78, 0x1, &D_09D3B370_em54 },
     { -1, 0x0, 0 },
 };
 
-u32 D_09D3B408_em54[4] = {
-    0x461DD000, 0x41B80000, 0x46273000, 0x00000000,
+UnkRec10 D_09D3B408_em54 = {
+    { 10100.0f, 23.0f, 10700.0f },
+    0x0,
 };
 
-u32 D_09D3B418_em54[4] = {
-    0x4684D000, 0x00000000, 0x4684D000, 0x00000000,
+UnkRec10 D_09D3B418_em54 = {
+    { 17000.0f, 0.0f, 17000.0f },
+    0x0,
 };
 
-u32 D_09D3B428_em54[4] = {
-    0x46273000, 0x00000000, 0x4604D000, 0x00000000,
+UnkRec10 D_09D3B428_em54 = {
+    { 10700.0f, 0.0f, 8500.0f },
+    0x0,
 };
 
-u32 D_09D3B438_em54[4] = {
-    0x4619E800, 0x00000000, 0x45DAC000, 0x00000000,
+UnkRec10 D_09D3B438_em54 = {
+    { 9850.0f, 0.0f, 7000.0f },
+    0x0,
 };
 
-u32 D_09D3B448_em54[4] = {
-    0x46002000, 0x00000000, 0x4601B000, 0x00000000,
+UnkRec10 D_09D3B448_em54 = {
+    { 8200.0f, 0.0f, 8300.0f },
+    0x0,
 };
 
-u32 D_09D3B458_em54[4] = {
-    0x465C5000, 0x00000000, 0x464B2000, 0x00000000,
+UnkRec10 D_09D3B458_em54 = {
+    { 14100.0f, 0.0f, 13000.0f },
+    0x0,
 };
 
 UnkRec50 D_09D3B468_em54 = {
     {
-        { 0x20, 0x1, D_09D3B408_em54 },
-        { 0x21, 0x1, D_09D3B418_em54 },
-        { 0x22, 0x1, D_09D3B428_em54 },
-        { 0x24, 0x1, D_09D3B438_em54 },
-        { 0x25, 0x1, D_09D3B448_em54 },
-        { 0x26, 0x1, D_09D3B458_em54 },
+        { 0x20, 0x1, &D_09D3B408_em54 },
+        { 0x21, 0x1, &D_09D3B418_em54 },
+        { 0x22, 0x1, &D_09D3B428_em54 },
+        { 0x24, 0x1, &D_09D3B438_em54 },
+        { 0x25, 0x1, &D_09D3B448_em54 },
+        { 0x26, 0x1, &D_09D3B458_em54 },
         { -1, 0x0, 0 },
     },
     { (void *)0x09BC93F0, D_09D3AEB8_em54, (void *)0x09BCA960, D_09D3B130_em54, D_09D3B380_em54, &D_09D3B468_em54 },

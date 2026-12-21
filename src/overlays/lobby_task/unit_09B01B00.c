@@ -1,13 +1,15 @@
 /* unit_09B01B00: module lobby_task (ULES01213), data 0x09B01B00-0x09B02D60
  * Bounds (hypothesis): the initialised data of the module from this address,
  * one global per label; element types from the code's accesses, raw words elsewhere;
- * page entries typed from the readers of the tables of 0x09B02BD0 (0x09B02630 to 0x09B02BD0).
+ * page entries typed from the readers of the tables of 0x09B02BD0 (0x09B02630 to 0x09B02BD0);
+ * 0x09B02C80 positions from func_09A61F40_lobby_task.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
 typedef signed int s32;
 typedef unsigned short u16;
+typedef signed short s16;
 
 /* Entry of a page of the tables of 0x09B02BD0: func_09A5F618_lobby_task,
  * func_09A5F830_lobby_task, func_09A5FAB8_lobby_task (Entry: unk8, unkA, unkC, unkD),
@@ -21,6 +23,20 @@ typedef struct {
     u8 unkD;
     u8 unkE[2];
 } UnkRec10;
+
+/* {x, y, flag} position, chosen by a flag of the caller: func_09A61F40_lobby_task (Rec6). */
+typedef struct {
+    s16 unk0;
+    s16 unk2;
+    u8 unk4;
+    u8 unk5;
+} UnkRec6;
+
+/* 2 positions, then a word read by no code. */
+typedef struct {
+    UnkRec6 unk0[2];
+    u32 unkC;
+} UnkRec10_2;
 
 extern u32 D_09B01B00_lobby_task[1];
 extern u32 D_09B01B10_lobby_task[2];
@@ -1213,8 +1229,12 @@ u32 D_09B02C78_lobby_task[2] = {
     0x8000C040, 0x00000000,
 };
 
-u32 D_09B02C80_lobby_task[4] = {
-    0x00DC0000, 0x00000080, 0x008000DC, 0x00000000,
+UnkRec10_2 D_09B02C80_lobby_task = {
+    {
+        { 0x0, 0xDC, 0x80, 0x0 },
+        { 0x0, 0xDC, 0x80, 0x0 },
+    },
+    0x0,
 };
 
 u32 D_09B02C90_lobby_task[6] = {

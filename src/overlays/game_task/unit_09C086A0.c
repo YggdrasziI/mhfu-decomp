@@ -1,10 +1,11 @@
 /* unit_09C086A0: module game_task (ULES01213), data 0x09C086A0-0x09C08740
  * Bounds (hypothesis): the initialised data of the module from this address,
  * one global per label; element types from the code's accesses, raw words elsewhere;
- * typed from the code: 0x18-byte records of func_09B67338/09B674D0 (09C08708); pointer tables (2).
+ * typed from the code: 0x18-byte records of func_09B67338/09B674D0 (09C08708); pointer tables (2); 0x28-byte record lists stored at +0x34 of the object (func_09C42650_game_sub).
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
+typedef signed short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
@@ -38,7 +39,28 @@ typedef struct {
     u8 unk17;
 } UnkRec18;
 
-extern u32 D_09C086B0_game_task[20];
+/* Record list read through the word at +0x34 of the object (stored there from the
+ * tables of 09C08700 (func_09B90BA8)): func_09C42650_game_sub (Rec, stride 0x28, id -1 ends the list, 0x7D/0x7E/0x7F),
+ * func_09C37798_game_sub (lh 0/2, lwc1 0xC-0x24), func_09C37950_game_sub. */
+typedef struct {
+    s16 unk0;
+    s16 unk2;
+    u16 unk4;
+    u16 unk6;
+    u8 unk8;
+    u8 unk9;
+    u8 unkA;
+    u8 unkB;
+    f32 unkC;
+    f32 unk10;
+    f32 unk14;
+    f32 unk18;
+    f32 unk1C;
+    f32 unk20;
+    f32 unk24;
+} UnkRec28;
+
+extern UnkRec28 D_09C086B0_game_task[2];
 extern UnkRec18 D_09C08708_game_task[2];
 
 u32 D_09C086A0_game_task[2] __attribute__((aligned(8))) = {
@@ -49,12 +71,9 @@ f32 D_09C086A8_game_task[2] = {
     0.0f, 0.0f,
 };
 
-u32 D_09C086B0_game_task[20] = {
-    0x0000007F, 0x00000000, 0x00000000, 0x41F00000,
-    0x00000000, 0x41700000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0xFFFFFFFF, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000,
+UnkRec28 D_09C086B0_game_task[2] = {
+    { 0x7F, 0x0, 0x0, 0x0, 0x00, 0x00, 0x00, 0x00, 30.0f, 0.0f, 15.0f, 0.0f, 0.0f, 0.0f, 0.0f },
+    { -1, -1, 0x0, 0x0, 0x00, 0x00, 0x00, 0x00, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f },
 };
 
 void *D_09C08700_game_task[2] = {

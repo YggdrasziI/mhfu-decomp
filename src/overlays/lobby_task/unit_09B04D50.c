@@ -1,7 +1,8 @@
 /* unit_09B04D50: module lobby_task (ULES01213), data 0x09B04D50-0x09B07970
  * Bounds (hypothesis): the initialised data of the module from this address,
  * one global per label; element types from the code's accesses, raw words elsewhere;
- * records typed from func_09A95EE8_lobby_task (0x09B062A0 sets and the line lists that fill whole records).
+ * records typed from func_09A95EE8_lobby_task (0x09B062A0 sets and their line lists) and
+ * func_09AA6410_lobby_task (0x09B07900 picks).
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
@@ -24,14 +25,54 @@ typedef struct {
     s32 unk4;
 } UnkRec8;
 
-extern u32 D_09B05E00_lobby_task[8];
-extern u32 D_09B05E20_lobby_task[2];
-extern u32 D_09B05E28_lobby_task[2];
-extern u32 D_09B05E30_lobby_task[14];
+/* 1 line (the 0xFFFF end line), then 2 bytes read by no code. */
+typedef struct {
+    UnkRec6 unk0[1];
+    u16 unk6;
+} UnkRec8_2;
+
+/* 2 lines (the last is the 0xFFFF end line), then 4 bytes read by no code. */
+typedef struct {
+    UnkRec6 unk0[2];
+    u32 unkC;
+} UnkRec10;
+
+/* 5 lines (the last is the 0xFFFF end line), then 2 bytes read by no code. */
+typedef struct {
+    UnkRec6 unk0[5];
+    u16 unk1E;
+} UnkRec20;
+
+/* 9 lines (the last is the 0xFFFF end line), then 2 bytes read by no code. */
+typedef struct {
+    UnkRec6 unk0[9];
+    u16 unk36;
+} UnkRec38;
+
+/* {id, kind, ids by chance} pick, id 0 ends the list: func_09AA6410_lobby_task (Pick). */
+typedef struct {
+    u16 unk0;
+    u8 unk2;
+    u8 unk3;
+    u16 unk4;
+    u16 unk6;
+    u16 unk8;
+} UnkRecA;
+
+/* 11 picks (the last, id 0, ends them), then 2 bytes read by no code. */
+typedef struct {
+    UnkRecA unk0[11];
+    u16 unk6E;
+} UnkRec70;
+
+extern UnkRec20 D_09B05E00_lobby_task;
+extern UnkRec8_2 D_09B05E20_lobby_task;
+extern UnkRec8_2 D_09B05E28_lobby_task;
+extern UnkRec38 D_09B05E30_lobby_task;
 extern UnkRec6 D_09B05E68_lobby_task[4];
-extern u32 D_09B05E80_lobby_task[2];
+extern UnkRec8_2 D_09B05E80_lobby_task;
 extern UnkRec6 D_09B05E88_lobby_task[4];
-extern u32 D_09B05EA0_lobby_task[2];
+extern UnkRec8_2 D_09B05EA0_lobby_task;
 extern UnkRec6 D_09B05EA8_lobby_task[16];
 extern UnkRec6 D_09B05F08_lobby_task[16];
 extern UnkRec6 D_09B05F68_lobby_task[16];
@@ -39,25 +80,25 @@ extern UnkRec6 D_09B05FC8_lobby_task[16];
 extern UnkRec6 D_09B06028_lobby_task[16];
 extern UnkRec6 D_09B06088_lobby_task[16];
 extern UnkRec6 D_09B060E8_lobby_task[16];
-extern u32 D_09B06148_lobby_task[2];
-extern u32 D_09B06150_lobby_task[4];
-extern u32 D_09B06160_lobby_task[2];
-extern u32 D_09B06168_lobby_task[2];
+extern UnkRec8_2 D_09B06148_lobby_task;
+extern UnkRec10 D_09B06150_lobby_task;
+extern UnkRec8_2 D_09B06160_lobby_task;
+extern UnkRec8_2 D_09B06168_lobby_task;
 extern UnkRec6 D_09B06170_lobby_task[16];
 extern UnkRec6 D_09B061D0_lobby_task[16];
-extern u32 D_09B06230_lobby_task[2];
-extern u32 D_09B06238_lobby_task[2];
-extern u32 D_09B06240_lobby_task[2];
-extern u32 D_09B06248_lobby_task[2];
-extern u32 D_09B06250_lobby_task[2];
-extern u32 D_09B06258_lobby_task[2];
-extern u32 D_09B06260_lobby_task[2];
-extern u32 D_09B06268_lobby_task[2];
-extern u32 D_09B06270_lobby_task[2];
-extern u32 D_09B06278_lobby_task[4];
-extern u32 D_09B06288_lobby_task[2];
-extern u32 D_09B06290_lobby_task[2];
-extern u32 D_09B06298_lobby_task[2];
+extern UnkRec8_2 D_09B06230_lobby_task;
+extern UnkRec8_2 D_09B06238_lobby_task;
+extern UnkRec8_2 D_09B06240_lobby_task;
+extern UnkRec8_2 D_09B06248_lobby_task;
+extern UnkRec8_2 D_09B06250_lobby_task;
+extern UnkRec8_2 D_09B06258_lobby_task;
+extern UnkRec8_2 D_09B06260_lobby_task;
+extern UnkRec8_2 D_09B06268_lobby_task;
+extern UnkRec8_2 D_09B06270_lobby_task;
+extern UnkRec10 D_09B06278_lobby_task;
+extern UnkRec8_2 D_09B06288_lobby_task;
+extern UnkRec8_2 D_09B06290_lobby_task;
+extern UnkRec8_2 D_09B06298_lobby_task;
 extern u32 D_09B06410_lobby_task[28];
 extern u32 D_09B06480_lobby_task[30];
 extern u32 D_09B064F8_lobby_task[32];
@@ -1345,24 +1386,44 @@ u16 D_09B05D90_lobby_task[56] = {
     0x07A4, 0x07A5, 0x07A6, 0x07A7, 0x07A8, 0x07A9, 0x07AA, 0x0000,
 };
 
-u32 D_09B05E00_lobby_task[8] = {
-    0x000C0007, 0x0005000C, 0x000B000B, 0x000A0002,
-    0x0001000A, 0x00000000, 0x0094FFFF, 0x00000094,
+UnkRec20 D_09B05E00_lobby_task = {
+    {
+        { 0x7, 0xC, 0xC },
+        { 0x5, 0xB, 0xB },
+        { 0x2, 0xA, 0xA },
+        { 0x1, 0x0, 0x0 },
+        { 0xFFFF, 0x94, 0x94 },
+    },
+    0x0,
 };
 
-u32 D_09B05E20_lobby_task[2] = {
-    0x0000FFFF, 0x00000000,
+UnkRec8_2 D_09B05E20_lobby_task = {
+    {
+        { 0xFFFF, 0x0, 0x0 },
+    },
+    0x0,
 };
 
-u32 D_09B05E28_lobby_task[2] = {
-    0x0000FFFF, 0x00000000,
+UnkRec8_2 D_09B05E28_lobby_task = {
+    {
+        { 0xFFFF, 0x0, 0x0 },
+    },
+    0x0,
 };
 
-u32 D_09B05E30_lobby_task[14] = {
-    0x000D0009, 0x0008000D, 0x000C000C, 0x000B0007,
-    0x0006000B, 0x000A000A, 0x00090005, 0x00040009,
-    0x00080008, 0x00070003, 0x00020007, 0x00060006,
-    0x0000FFFF, 0x00000000,
+UnkRec38 D_09B05E30_lobby_task = {
+    {
+        { 0x9, 0xD, 0xD },
+        { 0x8, 0xC, 0xC },
+        { 0x7, 0xB, 0xB },
+        { 0x6, 0xA, 0xA },
+        { 0x5, 0x9, 0x9 },
+        { 0x4, 0x8, 0x8 },
+        { 0x3, 0x7, 0x7 },
+        { 0x2, 0x6, 0x6 },
+        { 0xFFFF, 0x0, 0x0 },
+    },
+    0x0,
 };
 
 UnkRec6 D_09B05E68_lobby_task[4] = {
@@ -1372,8 +1433,11 @@ UnkRec6 D_09B05E68_lobby_task[4] = {
     { 0x0, 0x0, 0x0 },
 };
 
-u32 D_09B05E80_lobby_task[2] = {
-    0x0000FFFF, 0x00000000,
+UnkRec8_2 D_09B05E80_lobby_task = {
+    {
+        { 0xFFFF, 0x0, 0x0 },
+    },
+    0x0,
 };
 
 UnkRec6 D_09B05E88_lobby_task[4] = {
@@ -1383,8 +1447,11 @@ UnkRec6 D_09B05E88_lobby_task[4] = {
     { 0x0, 0x0, 0x0 },
 };
 
-u32 D_09B05EA0_lobby_task[2] = {
-    0x0000FFFF, 0x00000000,
+UnkRec8_2 D_09B05EA0_lobby_task = {
+    {
+        { 0xFFFF, 0x0, 0x0 },
+    },
+    0x0,
 };
 
 UnkRec6 D_09B05EA8_lobby_task[16] = {
@@ -1520,20 +1587,33 @@ UnkRec6 D_09B060E8_lobby_task[16] = {
     { 0x0, 0x0, 0x0 },
 };
 
-u32 D_09B06148_lobby_task[2] = {
-    0x0000FFFF, 0x00000000,
+UnkRec8_2 D_09B06148_lobby_task = {
+    {
+        { 0xFFFF, 0x0, 0x0 },
+    },
+    0x0,
 };
 
-u32 D_09B06150_lobby_task[4] = {
-    0x00000007, 0xFFFF0000, 0x000D000D, 0x00000000,
+UnkRec10 D_09B06150_lobby_task = {
+    {
+        { 0x7, 0x0, 0x0 },
+        { 0xFFFF, 0xD, 0xD },
+    },
+    0x0,
 };
 
-u32 D_09B06160_lobby_task[2] = {
-    0x0000FFFF, 0x00000000,
+UnkRec8_2 D_09B06160_lobby_task = {
+    {
+        { 0xFFFF, 0x0, 0x0 },
+    },
+    0x0,
 };
 
-u32 D_09B06168_lobby_task[2] = {
-    0x0000FFFF, 0x00000000,
+UnkRec8_2 D_09B06168_lobby_task = {
+    {
+        { 0xFFFF, 0x0, 0x0 },
+    },
+    0x0,
 };
 
 UnkRec6 D_09B06170_lobby_task[16] = {
@@ -1574,56 +1654,96 @@ UnkRec6 D_09B061D0_lobby_task[16] = {
     { 0x0, 0x0, 0x0 },
 };
 
-u32 D_09B06230_lobby_task[2] = {
-    0x0000FFFF, 0x00000000,
+UnkRec8_2 D_09B06230_lobby_task = {
+    {
+        { 0xFFFF, 0x0, 0x0 },
+    },
+    0x0,
 };
 
-u32 D_09B06238_lobby_task[2] = {
-    0x0000FFFF, 0x00000000,
+UnkRec8_2 D_09B06238_lobby_task = {
+    {
+        { 0xFFFF, 0x0, 0x0 },
+    },
+    0x0,
 };
 
-u32 D_09B06240_lobby_task[2] = {
-    0x0000FFFF, 0x00000000,
+UnkRec8_2 D_09B06240_lobby_task = {
+    {
+        { 0xFFFF, 0x0, 0x0 },
+    },
+    0x0,
 };
 
-u32 D_09B06248_lobby_task[2] = {
-    0x0000FFFF, 0x00000000,
+UnkRec8_2 D_09B06248_lobby_task = {
+    {
+        { 0xFFFF, 0x0, 0x0 },
+    },
+    0x0,
 };
 
-u32 D_09B06250_lobby_task[2] = {
-    0x0000FFFF, 0x00000000,
+UnkRec8_2 D_09B06250_lobby_task = {
+    {
+        { 0xFFFF, 0x0, 0x0 },
+    },
+    0x0,
 };
 
-u32 D_09B06258_lobby_task[2] = {
-    0x0000FFFF, 0x00000000,
+UnkRec8_2 D_09B06258_lobby_task = {
+    {
+        { 0xFFFF, 0x0, 0x0 },
+    },
+    0x0,
 };
 
-u32 D_09B06260_lobby_task[2] = {
-    0x0000FFFF, 0x00000000,
+UnkRec8_2 D_09B06260_lobby_task = {
+    {
+        { 0xFFFF, 0x0, 0x0 },
+    },
+    0x0,
 };
 
-u32 D_09B06268_lobby_task[2] = {
-    0x0000FFFF, 0x00000000,
+UnkRec8_2 D_09B06268_lobby_task = {
+    {
+        { 0xFFFF, 0x0, 0x0 },
+    },
+    0x0,
 };
 
-u32 D_09B06270_lobby_task[2] = {
-    0x0000FFFF, 0x00000000,
+UnkRec8_2 D_09B06270_lobby_task = {
+    {
+        { 0xFFFF, 0x0, 0x0 },
+    },
+    0x0,
 };
 
-u32 D_09B06278_lobby_task[4] = {
-    0x00000009, 0xFFFF0000, 0x000D000D, 0x00000000,
+UnkRec10 D_09B06278_lobby_task = {
+    {
+        { 0x9, 0x0, 0x0 },
+        { 0xFFFF, 0xD, 0xD },
+    },
+    0x0,
 };
 
-u32 D_09B06288_lobby_task[2] = {
-    0x0000FFFF, 0x00000000,
+UnkRec8_2 D_09B06288_lobby_task = {
+    {
+        { 0xFFFF, 0x0, 0x0 },
+    },
+    0x0,
 };
 
-u32 D_09B06290_lobby_task[2] = {
-    0x0000FFFF, 0x00000000,
+UnkRec8_2 D_09B06290_lobby_task = {
+    {
+        { 0xFFFF, 0x0, 0x0 },
+    },
+    0x0,
 };
 
-u32 D_09B06298_lobby_task[2] = {
-    0x0000FFFF, 0x00000000,
+UnkRec8_2 D_09B06298_lobby_task = {
+    {
+        { 0xFFFF, 0x0, 0x0 },
+    },
+    0x0,
 };
 
 UnkRec8 D_09B062A0_lobby_task[35] = {
@@ -2254,12 +2374,19 @@ u8 D_09B078F8_lobby_task[8] = {
     0x01, 0x02, 0x03, 0x04, 0x00, 0x00, 0x00, 0x00,
 };
 
-u32 D_09B07900_lobby_task[28] = {
-    0x00050334, 0x0012002C, 0x03360003, 0x00C50005,
-    0x009E0220, 0x00050335, 0x0040005F, 0x03370039,
-    0x00960005, 0x00670078, 0x00060333, 0x00470020,
-    0x03390005, 0x01220005, 0x00080001, 0x0005033B,
-    0x009C016A, 0x033A0222, 0x01360005, 0x003C0037,
-    0x0005033C, 0x0069014C, 0x0338006C, 0x00430006,
-    0x00150054, 0x00000000, 0x00000000, 0x00000000,
+UnkRec70 D_09B07900_lobby_task = {
+    {
+        { 0x334, 0x5, 0x0, 0x2C, 0x12, 0x3 },
+        { 0x336, 0x5, 0x0, 0xC5, 0x220, 0x9E },
+        { 0x335, 0x5, 0x0, 0x5F, 0x40, 0x39 },
+        { 0x337, 0x5, 0x0, 0x96, 0x78, 0x67 },
+        { 0x333, 0x6, 0x0, 0x20, 0x47, 0x5 },
+        { 0x339, 0x5, 0x0, 0x122, 0x1, 0x8 },
+        { 0x33B, 0x5, 0x0, 0x16A, 0x9C, 0x222 },
+        { 0x33A, 0x5, 0x0, 0x136, 0x37, 0x3C },
+        { 0x33C, 0x5, 0x0, 0x14C, 0x69, 0x6C },
+        { 0x338, 0x6, 0x0, 0x43, 0x54, 0x15 },
+        { 0x0, 0x0, 0x0, 0x0, 0x0, 0x0 },
+    },
+    0x0,
 };

@@ -1,6 +1,6 @@
 /* unit_089A8A10: module boot (ULES01213), data 0x089A8A10-0x089AD220
  * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label; element types from the code's accesses, raw words elsewhere.
+ * one global per label; element types from the code's accesses, raw words elsewhere; D_089AB710 typed from func_088849B4.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
@@ -10,6 +10,14 @@ typedef signed int s32;
 typedef unsigned short u16;
 typedef float f32;
 typedef double f64;
+
+/* 35 row pointers indexed by kind: func_088849B4 (row = D_089AB710[kind]); then
+ * a block of words read by no code under this label (the em overlays read
+ * 0x089AB79C by its own address). */
+typedef struct {
+    void *unk0[35];
+    u32 unk8C[23];
+} UnkRecE8;
 
 extern u32 D_089A8A34[78];
 extern u32 D_089A8B6C[86];
@@ -1020,22 +1028,26 @@ u32 D_089AB688[34] = {
     0x00000000, 0x00000000,
 };
 
-u32 D_089AB710[58] = {
-    (u32)&D_089AA500, (u32)&D_089AA588, (u32)&D_089AA610, (u32)&D_089AA698,
-    (u32)&D_089AA720, (u32)&D_089AA7A8, (u32)&D_089AA830, (u32)&D_089AA8B8,
-    (u32)&D_089AA940, (u32)&D_089AA9C8, (u32)&D_089AAA50, (u32)&D_089AAAD8,
-    (u32)&D_089AAB60, (u32)&D_089AABE8, (u32)&D_089AAC70, (u32)&D_089AACF8,
-    (u32)&D_089AAD80, (u32)&D_089AAE08, (u32)&D_089AAE90, (u32)&D_089AAF18,
-    (u32)&D_089AAFA0, (u32)&D_089AB028, (u32)&D_089AB0B0, (u32)&D_089AB138,
-    (u32)&D_089AB1C0, (u32)&D_089AB248, (u32)&D_089AB2D0, (u32)&D_089AB358,
-    (u32)&D_089AB3E0, (u32)&D_089AB468, (u32)&D_089AB4F0, (u32)&D_08A62CB8,
-    (u32)&D_089AB578, (u32)&D_089AB600, (u32)&D_089AB688, 0x06080300,
-    0x0A030506, 0x030F0607, 0x03030505, 0x06050305,
-    0x06030303, 0x07030506, 0x07050B07, 0x05070706,
-    0x03030308, 0x03030303, 0x03030303, 0x070A0303,
-    0x08030307, 0x120A0606, 0x05151503, 0x03050303,
-    0x08050603, 0x030F070A, 0x06030703, 0x03030307,
-    0x03030707, 0x00000303,
+UnkRecE8 D_089AB710 = {
+    {
+        D_089AA500, D_089AA588, D_089AA610, D_089AA698,
+        D_089AA720, D_089AA7A8, D_089AA830, D_089AA8B8,
+        D_089AA940, D_089AA9C8, D_089AAA50, D_089AAAD8,
+        D_089AAB60, D_089AABE8, D_089AAC70, D_089AACF8,
+        D_089AAD80, D_089AAE08, D_089AAE90, D_089AAF18,
+        D_089AAFA0, D_089AB028, D_089AB0B0, D_089AB138,
+        D_089AB1C0, D_089AB248, D_089AB2D0, D_089AB358,
+        D_089AB3E0, D_089AB468, D_089AB4F0, D_08A62CB8,
+        D_089AB578, D_089AB600, D_089AB688,
+    },
+    {
+        0x06080300, 0x0A030506, 0x030F0607, 0x03030505,
+        0x06050305, 0x06030303, 0x07030506, 0x07050B07,
+        0x05070706, 0x03030308, 0x03030303, 0x03030303,
+        0x070A0303, 0x08030307, 0x120A0606, 0x05151503,
+        0x03050303, 0x08050603, 0x030F070A, 0x06030703,
+        0x03030307, 0x03030707, 0x00000303,
+    },
 };
 
 s32 D_089AB7F8[17] = {
