@@ -23,10 +23,12 @@ typedef struct Sub {
     u8 unk1B;
 } Sub;
 
+#include "unk_records.h"
+
 extern char *D_09C18FD0;
 extern char *D_089CC438;
 extern char *D_08A631A0;
-extern char D_09BB89F0[];
+extern UnkRec1D0_A D_09BB89B0[];
 extern char *D_09D1A060;
 extern s32 func_08864348(char *, s32, f32);
 extern s32 func_08864408(f32, char *, s32);
@@ -377,10 +379,10 @@ void func_09D1AED0_em17(char *p) {
             func_09B64AA0(D_09C18FD0, p, 0x18);
         }
         if (window(p, 64.0f, 88.0f) && ((*(u16 *)(D_089CC438 + 0x1C) & 3) == 0)) {
-            func_09C8A430(p, 0x1a, 0x0, *(f32 *)(p + 0x220) / *(f32 *)(D_09BB89F0 + *(u8 *)(p + 0x1E8) * 0x1D0));
+            func_09C8A430(p, 0x1a, 0x0, *(f32 *)(p + 0x220) / D_09BB89B0[*(u8 *)(p + 0x1E8)].unk40[0]);
         }
         if (window(p, 208.0f, 268.0f) && ((*(u16 *)(D_089CC438 + 0x1C) & 3) == 0)) {
-            func_09C8A430(p, 0x1a, 0x1, *(f32 *)(p + 0x220) / *(f32 *)(D_09BB89F0 + *(u8 *)(p + 0x1E8) * 0x1D0));
+            func_09C8A430(p, 0x1a, 0x1, *(f32 *)(p + 0x220) / D_09BB89B0[*(u8 *)(p + 0x1E8)].unk40[0]);
         }
         break;
     case 0x452:

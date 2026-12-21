@@ -12,6 +12,8 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
+#include "unk_records.h"
+
 typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
@@ -45,11 +47,6 @@ struct C {
 };
 typedef void (C::*PMF)();
 
-typedef struct Rec {
-    f32 scale;
-    char pad4[0x1CC];
-} Rec;
-
 struct Obj {
     virtual void v0();
     virtual void v1();
@@ -72,7 +69,7 @@ struct Obj {
 
 extern "C" {
 
-extern Rec D_09BB89F0[];
+extern UnkRec1D0_A D_09BB89B0[];
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -113,7 +110,7 @@ void func_09D22830_em75(Obj *o) {
     o->h38 = 0;
     o->h3A = 0;
     owner = o->owner;
-    s = owner->scale / D_09BB89F0[owner->b1E8].scale;
+    s = owner->scale / D_09BB89B0[owner->b1E8].unk40[0];
     vec_set(&o->scale, s, s, s, 0.0f);
     if (owner->b2B8 & 1) {
         vec_scale(&o->scale, 0.8f);

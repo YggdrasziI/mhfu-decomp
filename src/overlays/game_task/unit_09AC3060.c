@@ -10,12 +10,15 @@ typedef unsigned short u16;
 typedef float f32;
 typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 typedef struct Vec3 { f32 x, y, z; } Vec3;
-extern char D_09BB8B10_game_task[];
+
+#include "unk_records.h"
+
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern u16 func_09AC8AF0_game_task(char *self, Vec *a, Vec *b);
 u8 *func_09AC3060_game_task(char *self, u8 *cmd) {
     Vec v;
     Vec3 *t;
-    t = *(Vec3 **)(D_09BB8B10_game_task + *(u8 *)(self + 0x1E8) * 0x1D0);
+    t = (Vec3 *)D_09BB89B0_game_task[*(u8 *)(self + 0x1E8)].unk160;
     v.x = t[*cmd].x;
     v.y = t[*cmd].y;
     v.z = t[*cmd].z;

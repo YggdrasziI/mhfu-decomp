@@ -2,7 +2,7 @@
  * Bounds (hypothesis): one function, func_09D26F98_em14.
  */
 /* func_09D26F98_em14: unless +0x280 is 4, sets +0x4B6 to 10, loads the
- * halfword of the 0x1D0-byte record of D_09BB8B04 selected by +0x1E8 into
+ * halfword of the 0x1D0-byte record of D_09BB89B0 (field 0x154) selected by +0x1E8 into
  * +0x4C4, calls func_09C97120(obj, 2, 0x22, 150.0f, 3.0f, +0x4C4); then when
  * +0x6DB is set, func_09AD8588(obj) is not 1 and bit 3 of +0x522 is clear:
  * clears +0x4B5 and calls the virtual method at vtable +0x88 with 4, 9 when
@@ -44,8 +44,10 @@ struct Obj {
     u8 flag6DB; /* 0x6DB */
 };
 
+#include "unk_records.h"
+
 extern "C" {
-extern char D_09BB8B04[];
+extern UnkRec1D0_A D_09BB89B0[];
 
 u8 func_09AD8588(Obj *);
 void func_09C97120(Obj *ent, s32 a, s32 b, f32 x, f32 y, s32 c);
@@ -55,7 +57,7 @@ void func_09D26F98_em14(Obj *obj) {
         return;
     }
     obj->b4B6 = 10;
-    obj->time4C4 = *(s16 *)(D_09BB8B04 + obj->kind * 0x1D0);
+    obj->time4C4 = D_09BB89B0[obj->kind].unk154;
     func_09C97120(obj, 2, 0x22, 150.0f, 3.0f, obj->time4C4);
     if ((s32)(obj->flag6DB != 0) != 0 && func_09AD8588(obj) != 1 &&
         (obj->flags522 & 8) == 0) {

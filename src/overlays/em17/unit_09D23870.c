@@ -7,9 +7,11 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
+#include "unk_records.h"
+
 extern char *D_09C18FD0;
 extern char *D_089CC438;
-extern char D_09BB89F0[];
+extern UnkRec1D0_A D_09BB89B0[];
 extern s32 func_08864348(f32, char *, s32);
 extern s32 func_08864408(f32, char *, s32);
 extern void func_09AC5228(char *, s32, s32, s32);
@@ -28,7 +30,7 @@ static inline s32 window(char *p, f32 a, f32 b) {
 }
 
 static inline void effect(char *p, s32 kind) {
-    func_09C8A430(*(f32 *)(p + 0x220) / *(f32 *)(D_09BB89F0 + *(u8 *)(p + 0x1E8) * 0x1D0), p, 0x1A, kind);
+    func_09C8A430(*(f32 *)(p + 0x220) / D_09BB89B0[*(u8 *)(p + 0x1E8)].unk40[0], p, 0x1A, kind);
 }
 
 void func_09D23870_em17(char *p, s32 arg1) {

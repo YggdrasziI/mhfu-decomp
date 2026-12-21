@@ -30,11 +30,6 @@ struct Sub {
     u8 b82;            /* 0x82 */
 };
 
-struct Tbl {
-    s16 h0;
-    char pad02[0x1D0 - 0x2];
-};
-
 struct VObj {
     virtual void vfunc_08();
     virtual void vfunc_0C();
@@ -125,7 +120,9 @@ struct VObj {
 };
 
 extern "C" {
-extern Tbl D_09BB8AF8_game_task[];
+#include "unk_records.h"
+
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 s32 func_09AC9020_game_task(VObj *a0, s16 a1);
 void func_09ACF500_game_task(VObj *p);
 void func_09ACD2B0_game_task(VObj *p);
@@ -172,7 +169,7 @@ extern "C" void func_09B07060_game_task(VObj *p) {
         break;
     }
     if (p->b1E8 == 0x1E && p->h4AE == 1) {
-        func_09AC92B0_game_task(p, 1, D_09BB8AF8_game_task[p->b1E8].h0);
+        func_09AC92B0_game_task(p, 1, D_09BB89B0_game_task[p->b1E8].unk148);
     }
     p->w408 = 5;
 }

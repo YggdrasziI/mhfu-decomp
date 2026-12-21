@@ -127,7 +127,9 @@ extern "C" {
 extern char *D_089CC438;
 extern char *D_09A4F060;
 extern char *D_09C121B0_game_task;
-extern char D_09BB89B0_game_task[];
+#include "unk_records.h"
+
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern u16 D_09CE4808[];
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
@@ -240,7 +242,7 @@ extern "C" void func_09AFEA90_game_task(VObj *p) {
             for (i = 0; i < 20; i++) {
                 e = get_entry(D_09C121B0_game_task, i);
                 if (e != 0 && (s32)(p->h29A == e->h29A) != 0) {
-                    if (((Flags *)(D_09BB89B0_game_task + e->b1E8 * 0x1D0 + 0x5C))->f2) {
+                    if (((Flags *)D_09BB89B0_game_task[e->b1E8].unk5C)->f2) {
                         if (e->b4B9 == 1) {
                             hit = 1;
                             break;

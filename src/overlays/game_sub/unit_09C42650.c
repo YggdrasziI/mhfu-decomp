@@ -16,6 +16,8 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
+#include "unk_records.h"
+
 typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
@@ -48,7 +50,7 @@ typedef struct Capsule {
     f32 bound;
 } Capsule;
 
-extern char D_09BB89B0;
+extern UnkRec1D0_A D_09BB89B0[];
 extern s32 D_09D19760_game_sub;
 extern void func_09C386A0_game_sub(char *p, Rec **prec);
 extern void func_09C38658_game_sub(char *e, Rec **prec);
@@ -139,7 +141,7 @@ void func_09C42650_game_sub(char *a, char *b, char *e) {
                 }
             }
         } else {
-            rec2 = *(Rec **)(&D_09BB89B0 + *(u8 *)(e + 0x1E8) * 0x1D0 + 0x50);
+            rec2 = (Rec *)D_09BB89B0[*(u8 *)(e + 0x1E8)].unk50;
             while (rec2->id != -1) {
                 switch (rec2->id) {
                 case 0x7F:

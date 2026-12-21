@@ -17,11 +17,13 @@ typedef struct Vec {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
+#include "unk_records.h"
+
 extern char *D_08A631A0;
 extern char *D_09A4F0D0;
 extern char *D_09C18FD0;
 extern char *D_09D19760;
-extern char D_09BB89F0[];
+extern UnkRec1D0_A D_09BB89B0[];
 extern char D_09D305F0_em15[];
 extern char D_09D30608_em15[];
 extern char D_09D30618_em15[];
@@ -81,7 +83,7 @@ void func_09D23D98_em15(char *p, s32 kind) {
         if (kind == 1 && (u8)func_08865BAC(p) == 1 && func_08864348(p + 0x80, 0, 10.0f) != 0) {
             idx = func_088DE060(D_09A4F0D0, *(u8 *)(p + 0x1E8));
             if (idx >= 0) {
-                s = *(f32 *)(p + 0x220) / *(f32 *)(D_09BB89F0 + *(u8 *)(p + 0x1E8) * 0x1D0);
+                s = *(f32 *)(p + 0x220) / D_09BB89B0[*(u8 *)(p + 0x1E8)].unk40[0];
                 vec_set(&scl, s, s, s, 0.0f);
                 func_08865F68(p, 0xC);
                 vec_set(&pos, 0.0f, 0.0f, 0.0f, 0.0f);

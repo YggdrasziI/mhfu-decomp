@@ -8,8 +8,8 @@
  * Stores the s16 head of the table entry selected by the u8 at 0x1E8 (or -1
  * when the entry is empty) at 0x570, clears 0x56C and 0x56E and bit 0x20 of
  * the flags at 0x638, calls the virtual function at vtable offset 0x8C, then
- * clears bit 0x400. C++ for the virtual call. Obj and Tbl are placeholder
- * types; field names are their offsets.
+ * clears bit 0x400. C++ for the virtual call. Obj is a placeholder
+ * type; field names are their offsets.
  */
 
 typedef unsigned char u8;
@@ -17,10 +17,7 @@ typedef short s16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct Tbl {
-    s16 *p0;
-    char pad4[0x1CC];
-} Tbl;
+#include "unk_records.h"
 
 struct Obj {
     virtual void v08();
@@ -69,13 +66,13 @@ struct Obj {
 };
 
 extern "C" {
-extern Tbl D_09BB8B5C_game_task[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 void func_09AD4F28_game_task(Obj *o);
 }
 
 void func_09AD4F28_game_task(Obj *o) {
-    s16 *e = D_09BB8B5C_game_task[o->b1E8].p0;
+    s16 *e = (s16 *)D_09BB89B0_game_task[o->b1E8].unk1A8[1];
 
     if (e != 0) {
         o->h570 = *e;

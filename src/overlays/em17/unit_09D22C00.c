@@ -9,9 +9,11 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
+#include "unk_records.h"
+
 extern char *D_089CC438;
 extern char *D_09C18FD0;
-extern char D_09BB89F0[];
+extern UnkRec1D0_A D_09BB89B0[];
 extern char D_09D2DB80_em17[];
 extern char D_09D2DB82_em17[];
 extern s32 func_08864348(f32, char *, s32);
@@ -60,10 +62,10 @@ void func_09D22C00_em17(char *p, s32 idx) {
         break;
     case 2:
         if (window(p, 64.0f, 88.0f) && (*(u16 *)(D_089CC438 + 0x1C) & 3) == 0) {
-            func_09C8A430(*(f32 *)(p + 0x220) / *(f32 *)(D_09BB89F0 + *(u8 *)(p + 0x1E8) * 0x1D0), p, 0x1A, 0);
+            func_09C8A430(*(f32 *)(p + 0x220) / D_09BB89B0[*(u8 *)(p + 0x1E8)].unk40[0], p, 0x1A, 0);
         }
         if (window(p, 208.0f, 268.0f) && (*(u16 *)(D_089CC438 + 0x1C) & 3) == 0) {
-            func_09C8A430(*(f32 *)(p + 0x220) / *(f32 *)(D_09BB89F0 + *(u8 *)(p + 0x1E8) * 0x1D0), p, 0x1A, 1);
+            func_09C8A430(*(f32 *)(p + 0x220) / D_09BB89B0[*(u8 *)(p + 0x1E8)].unk40[0], p, 0x1A, 1);
         }
         if (func_08864348(136.0f, p + 0x80, 0) != 0) {
             func_09D2B860_em17(p);

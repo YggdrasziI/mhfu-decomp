@@ -222,8 +222,9 @@ static inline void ang_to_vec(Vec *dst, IVec *src) {
     dst->w = 0.0f;
 }
 
-extern char D_09BB8B08_game_task[];
-extern char D_09BB8B10_game_task[];
+#include "unk_records.h"
+
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern Mgr *D_09C121B0_game_task;
 extern s32 D_09A4F0C4;
 extern Area D_09CDEF40[];
@@ -281,7 +282,7 @@ void func_09AB9070_game_task(Obj *o, Vec3 *out) {
     u16 ang;
     f32 scale;
 
-    tbl = *(char ***)(D_09BB8B08_game_task + o->b1E8 * 0x1D0);
+    tbl = (char **)D_09BB89B0_game_task[o->b1E8].unk158;
     o->h50A = o->h506;
     o->h50C = o->h508;
     o->h50E = o->h504;
@@ -411,7 +412,7 @@ void func_09AB9070_game_task(Obj *o, Vec3 *out) {
         o->h504 = o->h2E0;
         break;
     case 5:
-        t = *(Vec3 **)(D_09BB8B10_game_task + o->b1E8 * 0x1D0);
+        t = (Vec3 *)D_09BB89B0_game_task[o->b1E8].unk160;
         out->x = t[o->h50E].x;
         out->y = t[o->h50E].y;
         out->z = t[o->h50E].z;

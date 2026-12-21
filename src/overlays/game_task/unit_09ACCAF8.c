@@ -19,8 +19,10 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
+#include "unk_records.h"
+
 extern s32 D_09A4F0C4;
-extern char D_09BB89B0_game_task[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern f32 D_09BC83C0_game_task[][4];
 
 extern char *func_088DCEBC(s32, s32);
@@ -88,7 +90,7 @@ void func_09ACCAF8_game_task(char *self) {
             continue;
         }
         if (*(u16 *)(self + 0x29A) == *(u16 *)(e + 0x29A) && *(u8 *)(e + 0x298) != 3) {
-            row = D_09BC83C0_game_task[*(s8 *)(D_09BB89B0_game_task + *(u8 *)(self + 0x1E8) * 0x1D0 + 0x150)];
+            row = D_09BC83C0_game_task[D_09BB89B0_game_task[*(u8 *)(self + 0x1E8)].unk14C[4]];
             func_09AB9FC8_game_task(self, i, &t, 1);
             *(f32 *)(self + 0x658 + i * 4) = vec_dist((Vec *)(self + 0x200), &t);
             vec_set(&a, *(f32 *)(self + 0x200), 0.0f, *(f32 *)(self + 0x208), 1.0f);
@@ -103,7 +105,7 @@ void func_09ACCAF8_game_task(char *self) {
                 if (*d <= row[k]) {
                     *(u8 *)(self + 0x503) |= (u8)bit;
                     *(s16 *)(self + 0x514 + i * 2) =
-                        *(s16 *)(D_09BB89B0_game_task + *(u8 *)(self + 0x1E8) * 0x1D0 + 0x146);
+                        D_09BB89B0_game_task[*(u8 *)(self + 0x1E8)].unk146;
                 }
                 if (*(f32 *)(self + 0x678) >= *d && *(f32 *)(self + 0x678) >= 0.0f) {
                     s32 *r = func_09AD2B18_game_task(self, 3, i);

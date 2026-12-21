@@ -18,6 +18,8 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
+#include "unk_records.h"
+
 typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
@@ -45,7 +47,7 @@ typedef struct Hit {
     f32 r;
 } Hit;
 
-extern char D_09BB8A00[];
+extern UnkRec1D0_A D_09BB89B0[];
 extern void func_09C38658_game_sub(char *e, Rec **prec);
 extern void func_09C37798_game_sub(char *e, Rec *rec, Hit *hit);
 extern s32 func_09C346C8_game_sub(Vec *a, Vec *b, Vec *out, f32 *outd, f32 r1, f32 r2);
@@ -155,7 +157,7 @@ void func_09C37F30_game_sub(char *a, char *b) {
 
     vec_copy_s((Vec *)(a + 0x200), &saved);
     n = 0;
-    rec = *(Rec **)(D_09BB8A00 + *(u8 *)(b + 0x1E8) * 0x1D0);
+    rec = (Rec *)D_09BB89B0[*(u8 *)(b + 0x1E8)].unk50;
     while (rec->id != -1) {
         if ((rec->f8 & 4) || (rec->f9 & 2) || (rec->f9 & 8) || (rec->fA & 8) || (rec->fA & 2) || (rec->fB & 4) || (rec->fB & 1)) {
             rec++;

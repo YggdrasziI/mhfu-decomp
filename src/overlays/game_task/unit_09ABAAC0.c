@@ -9,31 +9,11 @@ typedef int s32;
 typedef short s16;
 typedef signed char s8;
 
-/* 0x1D0-byte records; each symbol is one word field of the same table. */
-typedef struct {
-    s32 w0;
-    char pad[0x1D0 - 0x4];
-} Rec1D0;
-
 extern char *D_089CC438;
 extern char *D_09C121B0_game_task;
-extern Rec1D0 D_09BB8B14_game_task[];
-extern Rec1D0 D_09BB8B18_game_task[];
-extern Rec1D0 D_09BB8B1C_game_task[];
-extern Rec1D0 D_09BB8B20_game_task[];
-extern Rec1D0 D_09BB8B24_game_task[];
-extern Rec1D0 D_09BB8B28_game_task[];
-extern Rec1D0 D_09BB8B2C_game_task[];
-extern Rec1D0 D_09BB8B30_game_task[];
-extern Rec1D0 D_09BB8B34_game_task[];
-extern Rec1D0 D_09BB8B38_game_task[];
-extern Rec1D0 D_09BB8B3C_game_task[];
-extern Rec1D0 D_09BB8B40_game_task[];
-extern Rec1D0 D_09BB8B44_game_task[];
-extern Rec1D0 D_09BB8B48_game_task[];
-extern Rec1D0 D_09BB8B4C_game_task[];
-extern Rec1D0 D_09BB8B50_game_task[];
-extern Rec1D0 D_09BB8B54_game_task[];
+#include "unk_records.h"
+
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern s32 func_09ABAA90_game_task(u8 *p);
 
 void func_09ABAAC0_game_task(u8 *p) {
@@ -46,34 +26,34 @@ void func_09ABAAC0_game_task(u8 *p) {
     switch (*(u8 *)(D_089CC438 + 0x6AF10)) {
     case 0:
     case 1:
-        *(s32 *)(p + 0x4C8) = D_09BB8B14_game_task[*(u8 *)(p + 0x1E8)].w0;
+        *(s32 *)(p + 0x4C8) = (s32)D_09BB89B0_game_task[*(u8 *)(p + 0x1E8)].unk164[0];
         break;
     case 2:
     case 16:
-        *(s32 *)(p + 0x4C8) = D_09BB8B18_game_task[*(u8 *)(p + 0x1E8)].w0;
+        *(s32 *)(p + 0x4C8) = (s32)D_09BB89B0_game_task[*(u8 *)(p + 0x1E8)].unk164[1];
         break;
     case 3:
     case 17:
-        *(s32 *)(p + 0x4C8) = D_09BB8B1C_game_task[*(u8 *)(p + 0x1E8)].w0;
+        *(s32 *)(p + 0x4C8) = (s32)D_09BB89B0_game_task[*(u8 *)(p + 0x1E8)].unk164[2];
         break;
     case 4:
     case 18:
-        *(s32 *)(p + 0x4C8) = D_09BB8B20_game_task[*(u8 *)(p + 0x1E8)].w0;
+        *(s32 *)(p + 0x4C8) = (s32)D_09BB89B0_game_task[*(u8 *)(p + 0x1E8)].unk164[3];
         break;
     case 5:
     case 19:
-        *(s32 *)(p + 0x4C8) = D_09BB8B24_game_task[*(u8 *)(p + 0x1E8)].w0;
+        *(s32 *)(p + 0x4C8) = (s32)D_09BB89B0_game_task[*(u8 *)(p + 0x1E8)].unk164[4];
         break;
     case 6:
     case 20:
-        *(s32 *)(p + 0x4C8) = D_09BB8B28_game_task[*(u8 *)(p + 0x1E8)].w0;
+        *(s32 *)(p + 0x4C8) = (s32)D_09BB89B0_game_task[*(u8 *)(p + 0x1E8)].unk164[5];
         break;
     case 7:
-        *(s32 *)(p + 0x4C8) = D_09BB8B2C_game_task[*(u8 *)(p + 0x1E8)].w0;
+        *(s32 *)(p + 0x4C8) = (s32)D_09BB89B0_game_task[*(u8 *)(p + 0x1E8)].unk164[6];
         break;
     case 8:
     case 23:
-        *(s32 *)(p + 0x4C8) = D_09BB8B30_game_task[*(u8 *)(p + 0x1E8)].w0;
+        *(s32 *)(p + 0x4C8) = (s32)D_09BB89B0_game_task[*(u8 *)(p + 0x1E8)].unk164[7];
         break;
     case 9:
     case 10:
@@ -81,37 +61,37 @@ void func_09ABAAC0_game_task(u8 *p) {
     case 22:
     case 24:
     case 25:
-        *(s32 *)(p + 0x4C8) = D_09BB8B34_game_task[*(u8 *)(p + 0x1E8)].w0;
+        *(s32 *)(p + 0x4C8) = (s32)D_09BB89B0_game_task[*(u8 *)(p + 0x1E8)].unk164[8];
         break;
     case 11:
     case 21:
-        *(s32 *)(p + 0x4C8) = D_09BB8B38_game_task[*(u8 *)(p + 0x1E8)].w0;
+        *(s32 *)(p + 0x4C8) = (s32)D_09BB89B0_game_task[*(u8 *)(p + 0x1E8)].unk164[9];
         break;
     case 12:
-        *(s32 *)(p + 0x4C8) = D_09BB8B3C_game_task[*(u8 *)(p + 0x1E8)].w0;
+        *(s32 *)(p + 0x4C8) = (s32)D_09BB89B0_game_task[*(u8 *)(p + 0x1E8)].unk164[10];
         break;
     case 14:
     case 15:
-        *(s32 *)(p + 0x4C8) = D_09BB8B40_game_task[*(u8 *)(p + 0x1E8)].w0;
+        *(s32 *)(p + 0x4C8) = (s32)D_09BB89B0_game_task[*(u8 *)(p + 0x1E8)].unk164[11];
         break;
     case 26:
-        *(s32 *)(p + 0x4C8) = D_09BB8B44_game_task[*(u8 *)(p + 0x1E8)].w0;
+        *(s32 *)(p + 0x4C8) = (s32)D_09BB89B0_game_task[*(u8 *)(p + 0x1E8)].unk164[12];
         break;
     case 27:
-        *(s32 *)(p + 0x4C8) = D_09BB8B48_game_task[*(u8 *)(p + 0x1E8)].w0;
+        *(s32 *)(p + 0x4C8) = (s32)D_09BB89B0_game_task[*(u8 *)(p + 0x1E8)].unk164[13];
         break;
     case 28:
-        *(s32 *)(p + 0x4C8) = D_09BB8B4C_game_task[*(u8 *)(p + 0x1E8)].w0;
+        *(s32 *)(p + 0x4C8) = (s32)D_09BB89B0_game_task[*(u8 *)(p + 0x1E8)].unk164[14];
         break;
     case 29:
-        *(s32 *)(p + 0x4C8) = D_09BB8B50_game_task[*(u8 *)(p + 0x1E8)].w0;
+        *(s32 *)(p + 0x4C8) = (s32)D_09BB89B0_game_task[*(u8 *)(p + 0x1E8)].unk164[15];
         break;
     case 30:
     case 31:
-        *(s32 *)(p + 0x4C8) = D_09BB8B54_game_task[*(u8 *)(p + 0x1E8)].w0;
+        *(s32 *)(p + 0x4C8) = (s32)D_09BB89B0_game_task[*(u8 *)(p + 0x1E8)].unk164[16];
         break;
     default:
-        *(s32 *)(p + 0x4C8) = D_09BB8B34_game_task[*(u8 *)(p + 0x1E8)].w0;
+        *(s32 *)(p + 0x4C8) = (s32)D_09BB89B0_game_task[*(u8 *)(p + 0x1E8)].unk164[8];
         break;
     }
     *(s32 *)(p + 0x4CC) = func_09ABAA90_game_task(p);

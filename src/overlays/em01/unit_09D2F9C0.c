@@ -1,7 +1,7 @@
 /* unit_09D2F9C0: module em01 (ULES01213)
  * Bounds (hypothesis): one function, func_09D2F9C0_em01.
  * Rotates around Y the matrices at +0x150 of four parts of the model at
- * +0x80 (part indices: s8 bytes 9, 8, 7, 6 of D_09BB8B68) by the angles
+ * +0x80 (part indices: s8 bytes 9, 8, 7, 6 of D_09BB89B0[0].unk1A8[4]) by the angles
  * held in the words at +0x608, +0x604, +0x600 and +0x5FC.
  */
 #pragma optimize_for_size off
@@ -11,8 +11,10 @@ typedef unsigned int u32;
 typedef signed char s8;
 typedef float f32;
 
+#include "unk_records.h"
+
 extern char *func_0886421C(char *, s32);
-extern char *D_09BB8B68;
+extern UnkRec1D0_A D_09BB89B0[];
 
 static inline void rot_y(float *d, float *m, float ang) {
     float *pa = &ang;
@@ -38,7 +40,7 @@ static inline void rot_y(float *d, float *m, float ang) {
 }
 
 void func_09D2F9C0_em01(char *p) {
-    char *t = D_09BB8B68;
+    char *t = (char *)D_09BB89B0[0].unk1A8[4];
 
     rot_y((float *)(func_0886421C(p + 0x80, *(s8 *)(t + 9)) + 0x150),
           (float *)(func_0886421C(p + 0x80, *(s8 *)(t + 9)) + 0x150),

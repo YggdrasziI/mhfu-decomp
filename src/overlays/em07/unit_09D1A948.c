@@ -9,8 +9,10 @@ typedef unsigned int u32;
 typedef signed char s8;
 typedef float f32;
 
+#include "unk_records.h"
+
 extern char *func_0886421C(char *, s32);
-extern char *D_09BB8B68;
+extern UnkRec1D0_A D_09BB89B0[];
 
 static inline void rot_y(float *d, float *m, float ang) {
     float *pa = &ang;
@@ -36,7 +38,7 @@ static inline void rot_y(float *d, float *m, float ang) {
 }
 
 void func_09D1A948_em07(char *p) {
-    char *t = D_09BB8B68;
+    char *t = (char *)D_09BB89B0[0].unk1A8[4];
 
     rot_y((float *)(func_0886421C(p + 0x80, *(s8 *)(t + 9)) + 0x150),
           (float *)(func_0886421C(p + 0x80, *(s8 *)(t + 9)) + 0x150),

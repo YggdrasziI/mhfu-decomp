@@ -69,11 +69,13 @@ typedef struct Obj {
     u8 b574;
 } Obj;
 
+#include "unk_records.h"
+
 extern s32 D_09A4F0C4;
 extern Mgr *D_09C121B0_game_task;
 extern char *D_09D1A060;
 extern char *D_089CC438;
-extern s8 D_09BB8AFD_game_task[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern Ent D_09BC7E90_game_task[];
 
 extern Pl *func_088DCEBC(s32, s32);
@@ -108,7 +110,7 @@ u8 func_09AD20E8_game_task(Obj *o) {
 
     best = -1.0f;
     found = 0;
-    t = &D_09BC7E90_game_task[D_09BB8AFD_game_task[o->b1E8 * 0x1D0]];
+    t = &D_09BC7E90_game_task[D_09BB89B0_game_task[o->b1E8].unk14C[1]];
     if (o->w494 <= t->w8 && o->b280 == 0) {
         n = 0;
         i = 0;

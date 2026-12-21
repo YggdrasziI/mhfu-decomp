@@ -23,7 +23,9 @@ typedef struct Vec3 {
 } Vec3;
 
 extern char *D_089CC438;
-extern char D_09BB8B08_game_task[];
+#include "unk_records.h"
+
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 extern Vec3 *func_09AD1D08_game_task(char *, char *);
 extern s32 func_09AC9640_game_task(char *, u8);
@@ -64,7 +66,7 @@ void func_09B14E18_game_task(char *self) {
         return;
     }
     r = func_09AD1D08_game_task(self,
-        **(char ***)(D_09BB8B08_game_task + *(u8 *)(self + 0x1E8) * 0x1D0));
+        *(char **)D_09BB89B0_game_task[*(u8 *)(self + 0x1E8)].unk158);
     if (r == 0) {
         return;
     }

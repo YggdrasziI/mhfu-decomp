@@ -13,11 +13,13 @@ typedef struct Entry {
     s32 w14;
 } Entry;
 
-extern s8 D_09BB8AFE_game_task[];
+#include "unk_records.h"
+
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern Entry D_09BC7F20_game_task[];
 
 void func_09AD0820_game_task(char *p) {
-    Entry *e = &D_09BC7F20_game_task[D_09BB8AFE_game_task[*(u8 *)(p + 0x1E8) * 0x1D0]];
+    Entry *e = &D_09BC7F20_game_task[D_09BB89B0_game_task[*(u8 *)(p + 0x1E8)].unk14C[2]];
     s32 d = e->w14;
     s32 v = *(s32 *)(p + 0x498);
 

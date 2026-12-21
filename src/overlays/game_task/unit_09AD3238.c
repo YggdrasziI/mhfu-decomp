@@ -8,6 +8,8 @@ typedef signed char s8;
 typedef unsigned short u16;
 typedef int s32;
 
+#include "unk_records.h"
+
 typedef struct {
     u8 b0 : 1;
     u8 b1 : 1;
@@ -15,23 +17,20 @@ typedef struct {
 } Flags;
 
 extern s32 D_09A4F0C4;
-extern char D_09BB89B0_game_task[];
-extern s8 D_09BB8B02_game_task[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern u8 D_09BCCA8C_game_task[];
 
 extern char *func_088DCEBC(s32, s32);
 
 void func_09AD3238_game_task(char *p) {
-    s32 off;
     u8 v;
     s8 i;
     char *o;
 
-    off = *(u8 *)(p + 0x1E8) * 0x1D0;
-    if (((Flags *)(D_09BB89B0_game_task + off + 0x5C))->b1 == 0) {
+    if (((Flags *)D_09BB89B0_game_task[*(u8 *)(p + 0x1E8)].unk5C)->b1 == 0) {
         return;
     }
-    v = D_09BCCA8C_game_task[*(s8 *)(D_09BB8B02_game_task + off) * 8];
+    v = D_09BCCA8C_game_task[D_09BB89B0_game_task[*(u8 *)(p + 0x1E8)].unk152 * 8];
     if (*(u8 *)(p + 0x544) == 1 && *(u8 *)(p + 0x545) == v) {
         i = 0;
         do {

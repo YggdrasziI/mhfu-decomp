@@ -77,9 +77,11 @@ struct Obj {
     Vec pos5D0; /* 0x5D0 */
 };
 
+#include "unk_records.h"
+
 extern "C" {
 extern char *D_09A4F060;
-extern char D_09BB8B08[];
+extern UnkRec1D0_A D_09BB89B0[];
 extern Vec D_09CE10A0[];
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
@@ -175,7 +177,7 @@ static inline s32 first_point(u16 id) {
 }
 
 extern "C" void func_09D202F8_em17(Obj *obj) {
-    char *tbl = *(char **)(D_09BB8B08 + obj->kind1E8 * 0x1D0);
+    char *tbl = (char *)D_09BB89B0[obj->kind1E8].unk158;
     Vec3 *pts;
     s32 side;
     s32 base;

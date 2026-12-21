@@ -8,13 +8,10 @@
 typedef int s32;
 typedef unsigned char u8;
 
-typedef struct Entry {
-    char *table;
-    char pad[0x1CC];
-} Entry;
+#include "unk_records.h"
 
 extern s32 D_09A4F0C4;
-extern Entry D_09BB8B60_game_task[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 extern char *func_088DCEBC(s32, u8);
 extern u8 func_088D6A1C(char *, s32);
@@ -26,7 +23,7 @@ char *func_09AD2B18_game_task(char *self, u8 kind, s32 id) {
     char *table;
 
     obj = func_088DCEBC(D_09A4F0C4, id);
-    table = D_09BB8B60_game_task[*(u8 *)(self + 0x1E8)].table;
+    table = (char *)D_09BB89B0_game_task[*(u8 *)(self + 0x1E8)].unk1A8[2];
     switch (kind) {
     case 1:
         if (func_088D6A1C(obj, 0x10) == 1) {

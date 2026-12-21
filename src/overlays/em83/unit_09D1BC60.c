@@ -12,6 +12,8 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
+#include "unk_records.h"
+
 typedef struct Vec3 {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec3;
@@ -27,7 +29,7 @@ extern char *D_08A631A0;
 extern char *D_089CBBE4;
 extern char *D_09A4F0D0;
 extern char *D_09D19760;
-extern char D_09BB89F0[];
+extern UnkRec1D0_A D_09BB89B0[];
 extern char D_09D2F3F0_em83[];
 extern char D_09D2F418_em83[];
 extern char D_09D2F460_em83[];
@@ -116,7 +118,7 @@ static inline void effect_100C(char *p) {
     if (idx != -1) {
         func_08865F24(p, &pos, 2);
         pos.y = *(f32 *)(p + 0x2CC);
-        vec_scale(&scl, (Vec3 *)(p + 0x220), 1.0f / *(f32 *)(D_09BB89F0 + *(u8 *)(p + 0x1E8) * 0x1D0));
+        vec_scale(&scl, (Vec3 *)(p + 0x220), 1.0f / D_09BB89B0[*(u8 *)(p + 0x1E8)].unk40[0]);
         vec_set(&ang, 0.0f, 0.0f, 0.0f, 0.0f);
         func_09CACF28(0x100C, D_09D19760 + (u8)idx * 0x20 + 0x194A0, D_09D19760 + (u8)idx * 0x10 + 0x19A20, 0x15, 8,
                       &pos, &ang, &scl, D_09D2F3F0_em83, D_09D2F418_em83, D_09D2F460_em83);

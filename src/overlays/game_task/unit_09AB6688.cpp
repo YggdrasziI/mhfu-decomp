@@ -7,8 +7,8 @@
  *
  * Dispatches on the byte at `cmd` (values 0-5 and 0xF5-0xFF) for the object
  * `o` and returns a pointer (hypothesis: the next command position).
- * VFPU code in asm blocks. Obj, Hdr, Rec, Item
- * and Tbl are placeholder types; field names are their offsets. C++ for
+ * VFPU code in asm blocks. Obj, Hdr, Rec and
+ * Item are placeholder types; field names are their offsets. C++ for
  * the virtual call at vtable offset 0x48. `#pragma opt_rebuildconditionals
  * off` for the id remapping helpers (same as unit_0886AA28.cpp); the
  * D_09A4F060 read before the 0xFFFF test is hoisted into the branch slot.
@@ -47,13 +47,6 @@ typedef struct Hdr {
     s16 h2;
     Rec *recs;
 } Hdr;
-
-typedef struct Tbl {
-    s16 h0;
-    char pad2[0xE];
-    char *p10;
-    char pad14[0x1BC];
-} Tbl;
 
 struct Obj {
     virtual void v08();
@@ -155,14 +148,15 @@ struct Obj {
 };
 
 
+#include "unk_records.h"
+
 extern "C" {
 extern char *D_09A4F060;
 extern char *D_09D1A060;
 extern u16 D_09CE4808[];
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
-extern Tbl D_09BB8AF8_game_task[];
-extern char *D_09BB8B08_game_task[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 extern char *func_09AB7390_game_task(Obj *);
 extern void func_09AB9070_game_task(Obj *, Vec *);
@@ -295,7 +289,7 @@ char *func_09AB6688_game_task(Obj *o, u8 *cmd) {
         break;
     case 4:
     case 5:
-        h = func_09AD1BB8_game_task(o, *(char **)(D_09BB8B08_game_task[o->b1E8 * 0x74] + 0x18), (s16)o->h29A);
+        h = func_09AD1BB8_game_task(o, *(char **)((char *)D_09BB89B0_game_task[o->b1E8].unk158 + 0x18), (s16)o->h29A);
         recs = h->recs;
         if (recs == 0) {
             r = o->p4FC;
@@ -449,7 +443,7 @@ char *func_09AB6688_game_task(Obj *o, u8 *cmd) {
         break;
     case 0xFC:
         if (o->b6DB != 0) {
-            func_09AC92B0_game_task(o, 1, D_09BB8AF8_game_task[o->b1E8].h0);
+            func_09AC92B0_game_task(o, 1, D_09BB89B0_game_task[o->b1E8].unk148);
             o->b543 = o->b4B9;
         }
         o->h500 = 0;

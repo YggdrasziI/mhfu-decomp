@@ -13,6 +13,8 @@ typedef short s16;
 typedef int s32;
 typedef float f32;
 
+#include "unk_records.h"
+
 typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
@@ -28,7 +30,7 @@ typedef struct Rec {
     u8 pad10[0x18];
 } Rec;
 
-extern char D_09BB8A00_game_task[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern void func_09C38658(char *e, Rec **prec);
 extern void func_09A84CE0_game_task(char *, char *, Rec *, Vec *);
 extern u8 func_09A87428_game_task(char *, char *);
@@ -73,7 +75,7 @@ Rec *func_09A84AF0_game_task(char *self, char *e) {
     Vec v;
     f32 d;
 
-    rec = *(Rec **)(D_09BB8A00_game_task + *(u8 *)(e + 0x1E8) * 0x1D0);
+    rec = (Rec *)D_09BB89B0_game_task[*(u8 *)(e + 0x1E8)].unk50;
     best = 0;
     while (rec->id != -1) {
         if (rec->id == 0x7D) {

@@ -9,7 +9,9 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-extern char D_09BB89B0[];
+#include "unk_records.h"
+
+extern UnkRec1D0_A D_09BB89B0[];
 extern void func_09AD0B88(char *p);
 extern u8 func_09AD8338(char *p);
 extern void func_09ACC640(char *p);
@@ -56,7 +58,7 @@ void func_09D1A950_em58(char *p, s32 a1, u8 a2) {
         *(u8 *)(q + 0) = 3;
         func_09AD0B88(p);
         *(s32 *)(p + 0x414) = 600;
-        r = D_09BB89B0 + *(u8 *)(p + 0x1E8) * 0x1D0 + 0x12E;
+        r = (char *)&D_09BB89B0[*(u8 *)(p + 0x1E8)].unk110[15];
         if (func_09AD8338(p) == 1) {
             if (*(u8 *)(p + 0x527) < 6) {
                 *(u8 *)(p + 0x527) += 1;

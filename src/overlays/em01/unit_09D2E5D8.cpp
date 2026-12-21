@@ -34,9 +34,11 @@ struct Obj {
     virtual void v88(s32 a, s32 b, s32 c);
 };
 
+#include "unk_records.h"
+
 extern "C" {
 
-extern char D_09BB8B08[];
+extern UnkRec1D0_A D_09BB89B0[];
 
 Vec3 *func_09AD1D08(char *p, s32 id);
 s32 func_09AB9FC8(char *p, u8 id, Vec *out, s32 flag);
@@ -102,7 +104,7 @@ extern "C" void func_09D2E5D8_em01(char *p) {
     u8 idx;
     Vec3 *e;
 
-    tbl = *(char **)(D_09BB8B08 + *(u8 *)(p + 0x1E8) * 0x1D0);
+    tbl = (char *)D_09BB89B0[*(u8 *)(p + 0x1E8)].unk158;
     if (*(u8 *)(p + 0x542) == 0xFF) {
         ((Obj *)p)->v88(2, 6, 1);
         return;

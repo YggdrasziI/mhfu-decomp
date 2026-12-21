@@ -42,10 +42,7 @@ typedef struct G {
     Rec rec[4];
 } G;
 
-typedef struct Tbl {
-    s16 h0;
-    char pad2[0x1CE];
-} Tbl;
+#include "unk_records.h"
 
 typedef struct Obj {
     char pad0[0x1D4];
@@ -251,7 +248,7 @@ typedef union Pkt {
 extern char *D_089CC438;
 extern char *D_09A4F060;
 extern char *D_09C121B0_game_task;
-extern Tbl D_09BB8AF8_game_task[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 extern void func_088AB500(u8 *, u8 *, Pkt *);
 extern u16 func_088C77D8(s32, s32);
@@ -329,7 +326,7 @@ void func_09ACE878_game_task(Obj *o, s32 arg1, Pkt *pkt) {
             if (pkt->p1.f3F_b0 == 0) {
                 func_09AC92B0_game_task(o, 0, 0);
             } else {
-                func_09AC92B0_game_task(o, 1, D_09BB8AF8_game_task[o->b1E8].h0);
+                func_09AC92B0_game_task(o, 1, D_09BB89B0_game_task[o->b1E8].unk148);
             }
             func_09AD7FC0_game_task(o, pkt->p1.b3D);
             func_09ACE1E8_game_task(o, &pkt->p1.b22);
@@ -369,7 +366,7 @@ void func_09ACE878_game_task(Obj *o, s32 arg1, Pkt *pkt) {
             if (pkt->p2.f3B_b0 == 0) {
                 func_09AC92B0_game_task(o, 0, 0);
             } else {
-                func_09AC92B0_game_task(o, 1, D_09BB8AF8_game_task[o->b1E8].h0);
+                func_09AC92B0_game_task(o, 1, D_09BB89B0_game_task[o->b1E8].unk148);
             }
             if (o->b1D4 > 0) {
                 if (o->b298 != (a & 0xFF) && o->b299 != (b & 0xFF)) {
@@ -418,7 +415,7 @@ void func_09ACE878_game_task(Obj *o, s32 arg1, Pkt *pkt) {
             if (pkt->p3.f3C_b0 == 0) {
                 func_09AC92B0_game_task(o, 0, 0);
             } else {
-                func_09AC92B0_game_task(o, 1, D_09BB8AF8_game_task[o->b1E8].h0);
+                func_09AC92B0_game_task(o, 1, D_09BB89B0_game_task[o->b1E8].unk148);
             }
             func_09AD7FC0_game_task(o, pkt->p3.b3B);
             func_09ACE1E8_game_task(o, &pkt->p3.b22);

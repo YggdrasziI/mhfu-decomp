@@ -12,12 +12,14 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
+#include "unk_records.h"
+
 typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
 extern s32 D_09A4F0C4;
-extern char D_09BB89B0[];
+extern UnkRec1D0_A D_09BB89B0[];
 extern f32 D_09BC83C0[][4];
 
 extern char *func_088DCEBC(s32, s32);
@@ -85,7 +87,7 @@ void func_09D3F580_em75(char *self) {
             continue;
         }
         if (*(u16 *)(self + 0x29A) == *(u16 *)(e + 0x29A) && *(u8 *)(e + 0x298) != 3) {
-            row = D_09BC83C0[*(s8 *)(D_09BB89B0 + *(u8 *)(self + 0x1E8) * 0x1D0 + 0x150)];
+            row = D_09BC83C0[D_09BB89B0[*(u8 *)(self + 0x1E8)].unk14C[4]];
             func_09AB9FC8(self, i, &t, 1);
             vec_set(&a, *(f32 *)(self + 0x200), 0.0f, *(f32 *)(self + 0x208), 1.0f);
             vec_set(&b, t.x, 0.0f, t.z, 1.0f);
@@ -105,7 +107,7 @@ void func_09D3F580_em75(char *self) {
                 if (*d <= row[k]) {
                     *(u8 *)(self + 0x503) |= (u8)bit;
                     *(s16 *)(self + 0x514 + i * 2) =
-                        *(s16 *)(D_09BB89B0 + *(u8 *)(self + 0x1E8) * 0x1D0 + 0x146);
+                        D_09BB89B0[*(u8 *)(self + 0x1E8)].unk146;
                 }
                 if (*(f32 *)(self + 0x678) >= *d && *(f32 *)(self + 0x678) >= 0.0f) {
                     s32 *r = func_09AD2B18(self, 3, i);

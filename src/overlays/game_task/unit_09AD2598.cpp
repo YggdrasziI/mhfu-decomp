@@ -4,13 +4,15 @@
  */
 
 /* func_09AD2598_game_task (game_task.ovl, ULES01213): per-frame timers of
- * an object; the record at D_09BB89B0_game_task + type * 0x1D0 gives the
- * reload values. VObj is a placeholder class (virtual slot 0xF0).
+ * an object; record D_09BB89B0_game_task[type] gives the reload values
+ * (five 10-byte records at 0x110). VObj is a placeholder class (virtual slot 0xF0).
  */
 typedef int s32;
 typedef short s16;
 typedef signed char s8;
 typedef unsigned char u8;
+
+#include "unk_records.h"
 
 struct VObj {
     virtual void vfunc_08();
@@ -74,17 +76,17 @@ struct VObj {
     virtual void vfunc_F0();
 };
 
-extern "C" char D_09BB89B0_game_task[];
+extern "C" UnkRec1D0_A D_09BB89B0_game_task[];
 extern "C" u8 func_09AD8338_game_task(void);
 
 extern "C" void func_09AD2598_game_task(VObj *o) {
     char *p = (char *)o;
-    char *e = D_09BB89B0_game_task + *(u8 *)(p + 0x1E8) * 0x1D0;
-    char *t4 = e + 0x138;
-    char *t3 = e + 0x110;
-    char *t2 = e + 0x11A;
-    char *t1 = e + 0x12E;
-    char *t0 = e + 0x124;
+    UnkRec1D0_A *e = &D_09BB89B0_game_task[*(u8 *)(p + 0x1E8)];
+    char *t4 = (char *)&e->unk110[20];
+    char *t3 = (char *)&e->unk110[0];
+    char *t2 = (char *)&e->unk110[5];
+    char *t1 = (char *)&e->unk110[15];
+    char *t0 = (char *)&e->unk110[10];
 
     if (*(u8 *)(p + 0x522) & 4) {
         if (--*(s16 *)(p + 0x454) > 0) {

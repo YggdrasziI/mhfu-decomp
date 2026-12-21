@@ -9,12 +9,14 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
+#include "unk_records.h"
+
 typedef struct Lim {
     char pad[0x10];
     u16 lim[4];
 } Lim;
 
-extern char D_09BB8B68_game_task[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 static inline void step_pos(u32 *f, u32 e, u32 d) {
     u32 cur, diff;
@@ -72,7 +74,7 @@ void func_09AD5BF0_game_task(char *p, u32 a, u16 b) {
     Lim *l;
     u32 d2;
 
-    l = *(Lim **)(D_09BB8B68_game_task + *(u8 *)(p + 0x1E8) * 0x1D0);
+    l = (Lim *)D_09BB89B0_game_task[*(u8 *)(p + 0x1E8)].unk1A8[4];
     k = a >> 6;
     t = b;
     d0 = (u16)((a >> 1) + k);

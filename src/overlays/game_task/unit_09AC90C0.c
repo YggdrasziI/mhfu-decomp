@@ -9,11 +9,6 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 
-typedef struct Entry {
-    s16 *values;
-    char pad[0x1D0 - 4];
-} Entry;
-
 typedef struct Slot {
     u8 active;
     u8 index;
@@ -31,13 +26,15 @@ typedef struct Self {
     Slot slots[9];
 } Self;
 
-extern Entry D_09BB8B64_game_task[];
+#include "unk_records.h"
+
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 void func_09AD3B88_game_task(Self *self, s32 index, s32 value);
 
 void func_09AC90C0_game_task(Self *self) {
     s32 i;
-    s16 *p = D_09BB8B64_game_task[*((u8 *)self + 0x1E8)].values;
+    s16 *p = (s16 *)D_09BB89B0_game_task[*((u8 *)self + 0x1E8)].unk1A8[3];
 
     for (i = 0; i < 9; i++) {
         if (*p > 0) {

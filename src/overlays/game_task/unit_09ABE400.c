@@ -19,12 +19,9 @@ typedef struct {
     Ent *list;
 } Key;
 
-typedef struct {
-    Key **tbl;
-    char pad[0x1CC];
-} Rec;
+#include "unk_records.h"
 
-extern Rec D_09BB8B0C_game_task[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern char *D_089CC438;
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
@@ -68,7 +65,7 @@ s32 func_09ABE400_game_task(char *self) {
     u16 a;
     u16 b;
 
-    tbl = D_09BB8B0C_game_task[*(u8 *)(self + 0x1E8)].tbl;
+    tbl = (Key **)D_09BB89B0_game_task[*(u8 *)(self + 0x1E8)].unk15C;
     if (tbl == 0) {
         return 0;
     }

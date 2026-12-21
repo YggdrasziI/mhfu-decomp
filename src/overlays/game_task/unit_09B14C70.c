@@ -24,7 +24,9 @@ typedef struct Pt {
 
 extern char *D_089CC438;
 extern s32 D_09A4F0C4;
-extern char *D_09BB8B08_game_task[];
+#include "unk_records.h"
+
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 extern char *func_088DCEBC(s32, s32);
 extern Pt *func_09AD1D08_game_task(char *, char *);
@@ -59,7 +61,7 @@ void func_09B14C70_game_task(char *o) {
             return;
         }
     }
-    p = func_09AD1D08_game_task(o, *(char **)D_09BB8B08_game_task[*(u8 *)(o + 0x1E8) * 0x74]);
+    p = func_09AD1D08_game_task(o, *(char **)D_09BB89B0_game_task[*(u8 *)(o + 0x1E8)].unk158);
     if (p != 0) {
         if (*(f32 *)(o + 0x204) > p->y + 500.0f && *(f32 *)(o + 0x204) > *(f32 *)(o + 0x214)) {
             *(f32 *)(o + 0x204) = *(f32 *)(o + 0x214);

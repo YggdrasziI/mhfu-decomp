@@ -9,11 +9,13 @@ typedef signed char s8;
 typedef short s16;
 typedef unsigned char u8;
 
-extern s8 D_09BB8AFC_game_task[];
+#include "unk_records.h"
+
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern s16 D_09BCF168_game_task[];
 
 void func_09AD81B0_game_task(u8 *p) {
-    s32 k = D_09BB8AFC_game_task[p[0x1E8] * 0x1D0];
+    s32 k = D_09BB89B0_game_task[p[0x1E8]].unk14C[0];
 
     p[0x4B5] = 0;
     if (k == -1) {

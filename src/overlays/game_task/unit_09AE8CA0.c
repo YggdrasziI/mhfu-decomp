@@ -8,12 +8,14 @@ typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
+#include "unk_records.h"
+
 typedef struct Hdr {
     s16 h0;
     s16 h2;
 } Hdr;
 
-extern char D_09BB8B08_game_task[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 extern Hdr *func_09AD1BB8_game_task(char *, char *, s32);
@@ -47,7 +49,7 @@ static inline u16 get_id(char *o) {
 }
 
 void func_09AE8CA0_game_task(char *o, u8 dir) {
-    char *rec = *(char **)(D_09BB8B08_game_task + *(u8 *)(o + 0x1E8) * 0x1D0);
+    char *rec = (char *)D_09BB89B0_game_task[*(u8 *)(o + 0x1E8)].unk158;
     Hdr *h;
 
     if (*(u8 *)(o + 0x1E8) == 0x22) {

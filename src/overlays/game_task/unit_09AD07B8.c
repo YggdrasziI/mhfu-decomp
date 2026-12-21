@@ -13,11 +13,13 @@ typedef struct Ent {
     s32 w14;
 } Ent;
 
-extern s8 D_09BB8AFD_game_task[];
+#include "unk_records.h"
+
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern Ent D_09BC7E90_game_task[];
 
 void func_09AD07B8_game_task(char *p) {
-    Ent *e = &D_09BC7E90_game_task[D_09BB8AFD_game_task[*(u8 *)(p + 0x1E8) * 0x1D0]];
+    Ent *e = &D_09BC7E90_game_task[D_09BB89B0_game_task[*(u8 *)(p + 0x1E8)].unk14C[1]];
     s32 v = e->w14;
     if (v < *(s32 *)(p + 0x494)) {
         *(s32 *)(p + 0x494) -= v;

@@ -35,8 +35,9 @@ typedef struct Obj {
     s32 w638;
 } Obj;
 
-extern s8 D_09BB8AFA_game_task[];
-extern u8 D_09BB8AFB_game_task[];
+#include "unk_records.h"
+
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 void func_09AD37F8_game_task(Obj *o, s16 n);
 void func_09ACC070_game_task(Obj *o, s32 v);
@@ -73,9 +74,9 @@ void func_09AC8350_game_task(Obj *o, s16 *gain, s16 *loss) {
         }
     }
     off = o->b1E8 * 0x1D0;
-    k = D_09BB8AFA_game_task[off];
+    k = (&D_09BB89B0_game_task[0].unk14A)[off];
     if (k != -1) {
-        m = D_09BB8AFB_game_task[off];
+        m = (&D_09BB89B0_game_task[0].unk14B)[off];
         if ((m & o->b3B0[k = (s8)k]) == m) {
             o->h3C8 = o->h3B8[k];
             if (o->h3C8 < 0) {

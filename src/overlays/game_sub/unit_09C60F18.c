@@ -12,13 +12,12 @@ typedef int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct {
-    f32 v[0x1D0 / 4];
-} Row;
+#include "unk_records.h"
+
 
 extern char *D_09D19760_game_sub;
 extern f32 D_09CE8FE8_game_sub[];
-extern Row D_09BB89FC[];
+extern UnkRec1D0_A D_09BB89B0[];
 extern s32 func_08865BAC(void *);
 extern char *func_09C647B8_game_sub(char *, s32, s32);
 extern void func_09C56ED8_game_sub(char *);
@@ -48,7 +47,7 @@ void func_09C60F18_game_sub(char *p, s32 a, s32 b) {
                 if (*(u8 *)(p + 0x1E9) == 0) {
                     *(f32 *)(o + 0x3C) = 0.75f;
                 } else {
-                    *(f32 *)(o + 0x3C) = *(f32 *)(p + 0x220) * D_09BB89FC[*(u8 *)(p + 0x1E8)].v[0];
+                    *(f32 *)(o + 0x3C) = *(f32 *)(p + 0x220) * D_09BB89B0[*(u8 *)(p + 0x1E8)].unk40[3];
                 }
                 break;
             default:

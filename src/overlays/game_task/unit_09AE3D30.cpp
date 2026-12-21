@@ -6,7 +6,7 @@
 /* func_09AE3D30_game_task: when the byte at +0x1E8 is 4, the byte at +0x6DB
  * is set, +0x280 is clear, the byte at +0x298 is not 4, 5 or 6 and
  * func_08865CB8(obj, 4, 4) is zero: clears +0x4B5, loads the halfword of the
- * 0x1D0-byte record of D_09BB8B04_game_task selected by +0x1E8 into +0x4C4
+ * record of D_09BB89B0_game_task (field 0x154) selected by +0x1E8 into +0x4C4
  * and +0x414, calls func_09C97120(obj, 2, 0, 100.0f, 1.0f, +0x4C4) and its
  * virtual method at vtable +0x88 with (4, 4, 0). C++ for the virtual call. */
 
@@ -17,6 +17,8 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 typedef float f32;
+
+#include "unk_records.h"
 
 struct Obj {
     virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14();
@@ -45,7 +47,7 @@ struct Obj {
 };
 
 extern "C" {
-extern char D_09BB8B04_game_task[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 u8 func_08865CB8(Obj *, s32, s32);
 void func_09C97120(Obj *ent, s32 a, s32 b, f32 x, f32 y, s32 c);
@@ -58,7 +60,7 @@ void func_09AE3D30_game_task(Obj *obj) {
         if ((s32)(obj->flag6DB != 0) != 0 && obj->flag280 == 0 && obj->mode298 != 4 &&
             obj->mode298 != 5 && obj->mode298 != 6 && func_08865CB8(obj, 4, 4) == 0) {
             obj->flag4B5 = 0;
-            t = *(s16 *)(D_09BB8B04_game_task + obj->kind * 0x1D0);
+            t = D_09BB89B0_game_task[obj->kind].unk154;
             obj->time4C4 = t;
             obj->timer = t;
             func_09C97120(obj, 2, 0, 100.0f, 1.0f, obj->time4C4);

@@ -16,6 +16,8 @@ typedef short s16;
 typedef int s32;
 typedef float f32;
 
+#include "unk_records.h"
+
 struct Sub {
     char pad00[0x10];
     f32 f10;           /* 0x10 */
@@ -28,11 +30,6 @@ struct Sub {
     s16 h56;           /* 0x56 */
     char pad58[0x5B - 0x58];
     u8 b5B;            /* 0x5B */
-};
-
-struct Tbl {
-    s16 h0;
-    char pad02[0x1D0 - 0x2];
 };
 
 struct VObj {
@@ -125,7 +122,7 @@ struct VObj {
 };
 
 extern "C" {
-extern Tbl D_09BB8AF8_game_task[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 s32 func_09AC9020_game_task(VObj *a0, s16 a1);
 void func_09ACF500_game_task(VObj *p);
 void func_09AC7668_game_task(VObj *p);
@@ -163,7 +160,7 @@ extern "C" void func_09AF3CB0_game_task(VObj *p) {
     switch (p->b492) {
     case 1:
         p->b492 = 0;
-        func_09AC92B0_game_task(p, 1, D_09BB8AF8_game_task[p->b1E8].h0);
+        func_09AC92B0_game_task(p, 1, D_09BB89B0_game_task[p->b1E8].unk148);
         break;
     }
     p->vfunc_F4();

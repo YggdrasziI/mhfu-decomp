@@ -9,11 +9,13 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
+#include "unk_records.h"
+
 extern char *D_089CC438;
 extern s32 D_09A4F0C4;
 extern char *D_08A62C7C;
 extern s32 D_09C121B0_game_task;
-extern char D_09BB89B0_game_task[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 extern char *func_088DCEBC(s32, s32);
 extern s32 func_088564F8(char *);
@@ -56,7 +58,7 @@ s32 func_09A64C20_game_task(s32 arg0) {
         if (t == 59) {
             found = 1;
         }
-        if ((*(u8 *)(D_09BB89B0_game_task + (u8)t * 0x1D0 + 0x5C) & 1) == 1 && *(u8 *)(e + 0x298) != 5 &&
+        if ((D_09BB89B0_game_task[(u8)t].unk5C[0] & 1) == 1 && *(u8 *)(e + 0x298) != 5 &&
             *(u8 *)(e + 0x4B9) == 1 && *(u16 *)(e + 0x29A) == *(u16 *)(D_089CC438 + 0x6AF0E) && t != 29) {
             if (t == 59) {
                 if ((s32)((*(s32 *)(e + 0x638) & 0x20) != 0) != 0) {

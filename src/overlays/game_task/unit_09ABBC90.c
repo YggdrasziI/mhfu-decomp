@@ -70,13 +70,15 @@ typedef struct Obj {
     u8 b578;
 } Obj;
 
+#include "unk_records.h"
+
 extern char *D_09A4F060;
 extern char *D_09D1A060;
 extern char *D_089CC438;
 extern u16 D_09CE4808[];
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
-extern char *D_09BB8B08_game_task[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 extern char *func_09AC32C8_game_task(Obj *, u8);
 extern Hdr *func_09AD1BB8_game_task(Obj *, char *, s32);
@@ -232,7 +234,7 @@ char *func_09ABBC90_game_task(Obj *o, u8 *cmd) {
     Vec b;
     Vec a;
 
-    tbl = D_09BB8B08_game_task[o->b1E8 * 0x74];
+    tbl = (char *)D_09BB89B0_game_task[o->b1E8].unk158;
     found = 0;
     o->b56A = 0;
     id = (u16)(cmd[0] << 8) | cmd[1];

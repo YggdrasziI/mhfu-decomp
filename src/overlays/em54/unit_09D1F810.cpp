@@ -16,6 +16,8 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
+#include "unk_records.h"
+
 extern "C" {
 
 /* ---- unit_09D1F810 ---- */
@@ -3611,7 +3613,7 @@ struct Obj_09D25068 {
 };
 
 extern char D_09CDEF40[];
-extern char D_09BB8B08[];
+extern UnkRec1D0_A D_09BB89B0[];
 extern Vec *func_09AD1D08(char *p, s32 id);
 extern "C" void func_09D25068_em54(char *p) {
     char *s;
@@ -3631,7 +3633,7 @@ extern "C" void func_09D25068_em54(char *p) {
         func_08865E40(p);
         *(f32 *)(p + 0x248) = 80.0f;
         *(f32 *)(p + 0x5D4) = *(f32 *)(e + 0x18);
-        v = func_09AD1D08(p, **(s32 **)(D_09BB8B08 + *(u8 *)(p + 0x1E8) * 0x1D0));
+        v = func_09AD1D08(p, *(s32 *)D_09BB89B0[*(u8 *)(p + 0x1E8)].unk158);
         if (v == 0) {
             *(f32 *)(p + 0x5D0) = *(f32 *)(e + 0x10) / 2.0f;
             *(f32 *)(p + 0x5D8) = *(f32 *)(e + 0x14) / 2.0f;

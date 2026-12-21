@@ -21,7 +21,9 @@ typedef struct Vec3 {
     f32 x, y, z;
 } Vec3;
 
-extern char D_09BB8B08[];
+#include "unk_records.h"
+
+extern UnkRec1D0_A D_09BB89B0[];
 
 Vec3 *func_09AD1D08(char *p, s32 id);
 
@@ -82,7 +84,7 @@ s32 func_09D1E308_em83(char *p, Vec3 *out) {
     u8 idx;
     Vec3 *e;
 
-    v = func_09AD1D08(p, *(s32 *)(*(char **)(D_09BB8B08 + *(u8 *)(p + 0x1E8) * 0x1D0) + 8));
+    v = func_09AD1D08(p, *(s32 *)((char *)D_09BB89B0[*(u8 *)(p + 0x1E8)].unk158 + 8));
     if (v == 0) {
         k = 0;
         out->x = 1000.0f;

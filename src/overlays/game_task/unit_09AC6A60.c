@@ -48,11 +48,10 @@ typedef struct Pair {
     u8 pad[0x10];
 } Pair;
 
+#include "unk_records.h"
+
 extern char *D_089CC438;
-extern char D_09BB89B0_game_task[];
-extern char D_09BB89F0_game_task[];
-extern s8 D_09BB8AFD_game_task[];
-extern s8 D_09BB8AFE_game_task[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern Pair D_09BC7E90_game_task[];
 extern Pair D_09BC7F20_game_task[];
 extern Pair D_09BC7F50_game_task[];
@@ -99,7 +98,7 @@ void func_09AC6A60_game_task(char *p) {
     *(s32 *)(p + 0xD4) = 0x40000000;
     *(s32 *)(p + 0x114) = 0x40000000;
     *(s32 *)(p + 0x154) = 0x40000000;
-    *(f32 *)(p + 0x220) = *(f32 *)(p + 0x270) = *(f32 *)(D_09BB89F0_game_task + *(u8 *)(p + 0x1E8) * 0x1D0);
+    *(f32 *)(p + 0x220) = *(f32 *)(p + 0x270) = D_09BB89B0_game_task[*(u8 *)(p + 0x1E8)].unk40[0];
     *(f32 *)(p + 0x224) = *(f32 *)(p + 0x270);
     *(f32 *)(p + 0x228) = *(f32 *)(p + 0x270);
     *(s32 *)(p + 0x22C) = 0;
@@ -116,7 +115,7 @@ void func_09AC6A60_game_task(char *p) {
     *(u8 *)(p + 0x3D0) = 0;
     *(s32 *)(p + 0x3F4) = 0;
     func_09AC9608_game_task(p);
-    *(u8 *)(p + 0x2C8) = ((Nib *)(D_09BB89B0_game_task + *(u8 *)(p + 0x1E8) * 0x1D0 + 0x5C))->hi;
+    *(u8 *)(p + 0x2C8) = ((Nib *)D_09BB89B0_game_task[*(u8 *)(p + 0x1E8)].unk5C)->hi;
     *(s32 *)(p + 0x5FC) = 0;
     *(s32 *)(p + 0x600) = 0;
     *(s32 *)(p + 0x604) = 0;
@@ -137,9 +136,9 @@ void func_09AC6A60_game_task(char *p) {
     *(s16 *)(p + 0x516) = 0;
     *(s16 *)(p + 0x518) = 0;
     *(s16 *)(p + 0x51A) = 0;
-    e1 = &D_09BC7E90_game_task[D_09BB8AFD_game_task[*(u8 *)(p + 0x1E8) * 0x1D0]];
+    e1 = &D_09BC7E90_game_task[D_09BB89B0_game_task[*(u8 *)(p + 0x1E8)].unk14C[1]];
     e3 = D_09BC7F50_game_task;
-    e2 = &D_09BC7F20_game_task[D_09BB8AFE_game_task[*(u8 *)(p + 0x1E8) * 0x1D0]];
+    e2 = &D_09BC7F20_game_task[D_09BB89B0_game_task[*(u8 *)(p + 0x1E8)].unk14C[2]];
     *(s32 *)(p + 0x4A0) = e2->a;
     *(s32 *)(p + 0x4A4) = e1->a;
     *(s32 *)(p + 0x4A8) = e3->a;

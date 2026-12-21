@@ -43,7 +43,9 @@ typedef struct Obj {
     u8 b536;
 } Obj;
 
-extern char D_09BB8B08_game_task[];
+#include "unk_records.h"
+
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern void func_09AB73D0_game_task(char *self, u8 *p);
 extern Hdr *func_09AD1BB8_game_task(Obj *, char *, s32);
 extern char *func_09ABDA28_game_task(Obj *, u8);
@@ -53,7 +55,7 @@ char *func_09ABD530_game_task(Obj *o, u8 *cmd) {
     Hdr *h;
     u8 n;
 
-    tbl = *(char **)(D_09BB8B08_game_task + o->b1E8 * 0x1D0);
+    tbl = (char *)D_09BB89B0_game_task[o->b1E8].unk158;
     o->b533 = 0;
     o->b534 = -1;
     o->b531 = cmd[0];

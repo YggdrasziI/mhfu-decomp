@@ -59,12 +59,9 @@ typedef struct Obj {
 extern char *D_08A631A0;
 extern u16 func_088900C4(char *, s32);
 
-typedef struct Row {
-    f32 f0;
-    char pad4[0x1D0 - 4];
-} Row;
+#include "unk_records.h"
 
-extern Row D_09BB89F0_game_task[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern s16 D_09C09700_game_task[];
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -127,7 +124,7 @@ void func_09B9A170_game_task(Obj *o, Ent *e, s32 far)
     vec_copy(&o->v50, &e->pos);
     switch (e->b0) {
     case 0:
-        e->f40 = 1.0f - 0.1f * (o->own->f220 / D_09BB89F0_game_task[o->own->type].f0);
+        e->f40 = 1.0f - 0.1f * (o->own->f220 / D_09BB89B0_game_task[o->own->type].unk40[0]);
         break;
     case 1:
     case 2:

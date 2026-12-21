@@ -13,8 +13,10 @@ typedef struct {
     u8 pad1 : 5;
 } Flags;
 
+#include "unk_records.h"
+
 extern char *D_08A62C7C;
-extern char D_09BB89B0_game_task[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 extern int func_0886A73C(char *o);
 
@@ -27,7 +29,7 @@ s32 func_09AB14E8_game_task(char *self, char *e) {
     do {
         if (*(char **)(p + 0x1220) == 0) {
             if ((i < func_0886A73C(D_08A62C7C) &&
-                 ((Flags *)(D_09BB89B0_game_task + *(u8 *)(e + 0x1E8) * 0x1D0 + 0x5C))->f2) ||
+                 ((Flags *)D_09BB89B0_game_task[*(u8 *)(e + 0x1E8)].unk5C)->f2) ||
                 i >= func_0886A73C(D_08A62C7C)) {
                 *(char **)((char *)(i * 4) + (s32)self + 0x1220) = e;
                 *(u8 *)(e + 0x1E4) = i;

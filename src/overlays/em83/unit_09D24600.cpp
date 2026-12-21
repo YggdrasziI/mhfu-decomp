@@ -14,10 +14,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-typedef struct Tbl {
-    s16 h0;
-    char pad2[0x1D0 - 0x2];
-} Tbl;
+#include "unk_records.h"
 
 struct VObj {
     virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14();
@@ -70,7 +67,7 @@ struct VObj {
 };
 
 extern "C" {
-extern Tbl D_09BB8AF8[];
+extern UnkRec1D0_A D_09BB89B0[];
 extern void func_09AD8778(VObj *, s32);
 extern void func_09D1E958_em83(VObj *, u8, u8);
 extern void func_09AC5228(VObj *, s32, s32, s32);
@@ -138,7 +135,7 @@ void func_09D24600_em83(VObj *o)
         o->f254 = -10.0f;
         o->f244 = (o->tgt.y - o->pos.y) / (f32)o->w414 - o->f254 * (f32)o->w414 / 2.0f;
         o->f248 = dist_xz(&o->pos, &o->tgt) / (f32)o->w414;
-        func_09AC92B0(o, 1, D_09BB8AF8[o->b1E8].h0);
+        func_09AC92B0(o, 1, D_09BB89B0[o->b1E8].unk148);
         w[8] = 0;
         w[10] = 0;
         func_09ABAEF0(o);

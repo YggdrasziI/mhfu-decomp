@@ -8,9 +8,12 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 
-extern char D_09BB89B0_game_task[];
+#include "unk_records.h"
+
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 void func_09AD8550_game_task(char *e) {
-    *(s32 *)(e + 0x414) = *(s16 *)(D_09BB89B0_game_task + *(u8 *)(e + 0x1E8) * 0x1D0 + 0x120);
+    /* field unk110[8] (0x120) of the record: the offset stays in the load */
+    *(s32 *)(e + 0x414) = *(s16 *)((char *)&D_09BB89B0_game_task[*(u8 *)(e + 0x1E8)] + 0x120);
     *(u8 *)(e + 0x4B5) = 0;
 }

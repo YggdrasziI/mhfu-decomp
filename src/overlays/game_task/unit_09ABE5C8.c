@@ -27,7 +27,9 @@ typedef struct Group {
 extern char *D_089CC438;
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
-extern char D_09BB8B0C_game_task[];
+#include "unk_records.h"
+
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 static inline u8 is_plain(u16 id) {
     if (id == 0xFFFF) {
@@ -66,7 +68,7 @@ void *func_09ABE5C8_game_task(char *self, u16 id) {
     Entry *e;
     s32 i;
 
-    tbl = *(Group ***)(D_09BB8B0C_game_task + *(u8 *)(self + 0x1E8) * 0x1D0);
+    tbl = (Group **)D_09BB89B0_game_task[*(u8 *)(self + 0x1E8)].unk15C;
     if (tbl == 0) {
         return 0;
     }

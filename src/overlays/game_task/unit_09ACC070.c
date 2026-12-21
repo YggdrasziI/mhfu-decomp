@@ -9,10 +9,12 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 
-extern char D_09BB89B0_game_task[];
+#include "unk_records.h"
+
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 void func_09ACC070_game_task(char *p, s32 n) {
-    s16 *e = (s16 *)(D_09BB89B0_game_task + *(u8 *)(p + 0x1E8) * 0x1D0 + 0x12E);
+    s16 *e = &D_09BB89B0_game_task[*(u8 *)(p + 0x1E8)].unk110[15];
 
     if (n != 0 && *(s16 *)(p + 0x44A) > 0) {
         if (!(*(u8 *)(p + 0x522) & 1)) {

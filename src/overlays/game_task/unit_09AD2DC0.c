@@ -12,10 +12,11 @@ typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
+#include "unk_records.h"
+
 extern s32 D_09A4F0C4;
 extern char *D_089CC438;
-extern char D_09BB89B0_game_task[];
-extern char D_09BB8B03_game_task[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern s32 *D_09BCE2C0_game_task[];
 extern u16 D_09CE4808[];
 
@@ -37,7 +38,7 @@ void func_09AD2DC0_game_task(char *self) {
     s32 *p;
 
     k = *(u8 *)(self + 0x511);
-    tbl = D_09BCE2C0_game_task[*(s8 *)(D_09BB8B03_game_task + *(u8 *)(self + 0x1E8) * 0x1D0)];
+    tbl = D_09BCE2C0_game_task[D_09BB89B0_game_task[*(u8 *)(self + 0x1E8)].unk153];
     if (k != 0xFF) {
         e = func_088DCEBC(D_09A4F0C4, k & 0xF);
         if (*(u8 *)(self + 0x4B9) == 1 && e != 0) {
@@ -102,7 +103,7 @@ void func_09AD2DC0_game_task(char *self) {
             if (r[0] != 0) {
                 *(u8 *)(self + 0x503) |= (u8)bit;
                 *(s16 *)(self + 0x514 + i * 2) =
-                    *(s16 *)(D_09BB89B0_game_task + *(u8 *)(self + 0x1E8) * 0x1D0 + 0x146);
+                    D_09BB89B0_game_task[*(u8 *)(self + 0x1E8)].unk146;
             }
         }
     }

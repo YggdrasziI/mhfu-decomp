@@ -5,10 +5,11 @@
 
 typedef unsigned char u8;
 
-extern char D_09BB89F4_game_task[];
-extern char D_09BB89F8_game_task[];
+#include "unk_records.h"
+
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 void func_09AC5130_game_task(char *a0, float *a1, float *a2) {
-    *a1 = *(float *)(a0 + 0x220) * *(float *)(D_09BB89F4_game_task + *(u8 *)(a0 + 0x1E8) * 0x1D0);
-    *a2 = *(float *)(a0 + 0x228) * *(float *)(D_09BB89F8_game_task + *(u8 *)(a0 + 0x1E8) * 0x1D0);
+    *a1 = *(float *)(a0 + 0x220) * D_09BB89B0_game_task[*(u8 *)(a0 + 0x1E8)].unk40[1];
+    *a2 = *(float *)(a0 + 0x228) * D_09BB89B0_game_task[*(u8 *)(a0 + 0x1E8)].unk40[2];
 }

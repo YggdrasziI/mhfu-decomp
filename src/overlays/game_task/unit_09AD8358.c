@@ -11,17 +11,14 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Rec {
-    f32 f0;
-    char pad[0x1D0 - 4];
-} Rec;
+#include "unk_records.h"
 
-extern Rec D_09BB8AB8_game_task[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern s32 func_09AD82C8_game_task(char *p);
 
 s32 func_09AD8358_game_task(char *p) {
     u8 k = *(u8 *)(p + 0x1E8);
-    f32 base = D_09BB8AB8_game_task[k].f0;
+    f32 base = D_09BB89B0_game_task[k].unk108;
     f32 f;
 
     if (base == 0.0f) {

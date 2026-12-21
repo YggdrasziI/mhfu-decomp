@@ -7,8 +7,8 @@
  *
  * Per-frame update of the object `o`: flag maintenance, timers counted down,
  * several state callees, then the position update through func_09C3ED98.
- * C++ for the virtual calls at vtable offsets 0x7C, 0x90 and 0xEC. Obj, Tbl
- * and Tbl2 are placeholder types; field names are their offsets (typed
+ * C++ for the virtual calls at vtable offsets 0x7C, 0x90 and 0xEC. Obj is a
+ * placeholder type; field names are their offsets (typed
  * members: raw offsets let the compiler keep field addresses in saved
  * registers). The u16 at D_089CC438 + 0x6AF0E is read through an inline
  * with a `char *` local so that the offset constant stays in s0. VFPU code
@@ -27,15 +27,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-typedef struct Tbl {
-    s16 h0;
-    char pad2[0x1CE];
-} Tbl;
-
-typedef struct Tbl2 {
-    f32 *p0;
-    char pad4[0x1CC];
-} Tbl2;
+#include "unk_records.h"
 
 struct Obj {
     virtual void v08();
@@ -214,9 +206,7 @@ extern char *D_089CC438;
 extern char *D_09D1A060;
 extern s32 D_09A4F0C4;
 extern u16 D_09CE4808[];
-extern Tbl D_09BB8AF8_game_task[];
-extern Tbl2 D_09BB8B5C_game_task[];
-extern char *D_09BC2CAC_game_task;
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 extern void func_09AC6EF8_game_task(Obj *);
 extern void func_09ACF3A0_game_task(Obj *);
@@ -387,7 +377,7 @@ void func_09AC5B30_game_task(Obj *o) {
             o->b4BB &= ~2;
         }
         if (o->b4B9 == 1 && s != 0) {
-            o->h4BE = D_09BB8AF8_game_task[o->b1E8].h0;
+            o->h4BE = D_09BB89B0_game_task[o->b1E8].unk148;
         }
         if (o->h50A == 1 && o->h50C == 0 && o->b542 != 0xFF) {
             p = (Obj *)func_088DCEBC(D_09A4F0C4, o->b542);
@@ -425,7 +415,7 @@ void func_09AC5B30_game_task(Obj *o) {
         }
     }
     if ((s32)((o->w638 & 0x20) != 0) != 0) {
-        f32 *t = D_09BB8B5C_game_task[o->b1E8].p0;
+        f32 *t = (f32 *)D_09BB89B0_game_task[o->b1E8].unk1A8[1];
         if (t != 0) {
             o->f4B0 = t[1];
         }
@@ -433,7 +423,7 @@ void func_09AC5B30_game_task(Obj *o) {
             func_09AD87E8_game_task(o);
         }
     } else if ((o->b1E8 == 0x59) == 1) {
-        o->f4B0 = F(D_09BC2CAC_game_task, 0x40);
+        o->f4B0 = F(D_09BB89B0_game_task[89].unk1A8[1], 0x40);
     }
     idx = B(D_089CC438, 0x6AF10);
     sel = D_09CE4808[idx];

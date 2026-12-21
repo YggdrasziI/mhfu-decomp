@@ -11,6 +11,8 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
+#include "unk_records.h"
+
 typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
@@ -120,7 +122,7 @@ extern "C" {
 
 extern char *D_089CBBEC;
 extern Ent D_09CDEF40[];
-extern char D_09BB8B08[];
+extern UnkRec1D0_A D_09BB89B0[];
 extern char D_09D296F0_em59[];
 void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
 void func_08865E40(Obj *o);
@@ -151,7 +153,7 @@ void func_09D20C00_em59(Obj *o) {
         func_08865E40(o);
         o->f248 = 80.0f;
         o->tgt.y = e->f18;
-        v = func_09AD1D08(o, **(char ***)(D_09BB8B08 + o->b1E8 * 0x1D0));
+        v = func_09AD1D08(o, *(char **)D_09BB89B0[o->b1E8].unk158);
         if (v == 0) {
             o->tgt.x = e->f10 / 2.0f;
             o->tgt.z = e->f14 / 2.0f;

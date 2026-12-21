@@ -7,11 +7,13 @@
 typedef short s16;
 typedef unsigned char u8;
 
-extern char D_09BB89B0_game_task[];
+#include "unk_records.h"
+
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern u8 func_09AD8338_game_task(void);
 
 void func_09ACC7B8_game_task(char *p) {
-    char *e = D_09BB89B0_game_task + *(u8 *)(p + 0x1E8) * 0x1D0 + 0x110;
+    s16 *e = D_09BB89B0_game_task[*(u8 *)(p + 0x1E8)].unk110;
 
     *(s16 *)(p + 0x458) = 0;
     *(s16 *)(p + 0x45A) = 0;
@@ -22,12 +24,12 @@ void func_09ACC7B8_game_task(char *p) {
         if (func_09AD8338_game_task() == 1) {
             if (*(u8 *)(p + 0x526) < 6) {
                 *(u8 *)(p + 0x526) += 1;
-                *(s16 *)(p + 0x456) += *(s16 *)(e + 8);
+                *(s16 *)(p + 0x456) += e[4];
             }
         } else {
             if (*(u8 *)(p + 0x526) < 4) {
                 *(u8 *)(p + 0x526) += 1;
-                *(s16 *)(p + 0x456) += *(s16 *)(e + 8);
+                *(s16 *)(p + 0x456) += e[4];
             }
         }
     }

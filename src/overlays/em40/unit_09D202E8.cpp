@@ -1,7 +1,7 @@
 /* unit_09D202E8: module em40 (ULES01213)
  * Bounds (hypothesis): one function, func_09D202E8_em40.
  * Same code as func_09D20C80_em20 (src/overlays/em20/unit_09D20C80.cpp) with another
- * sub-object layout at 0x790 and the D_09BB8B08 entry read before the switch.
+ * sub-object layout at 0x790 and the D_09BB89B0[].unk158 entry read before the switch.
  */
 /* func_09D202E8_em40 (em40.ovl, ULES01213) */
 #pragma exceptions off
@@ -85,11 +85,13 @@ struct Obj {
     Sub sub;                 /* 0x790 */
 };
 
+#include "unk_records.h"
+
 extern "C" {
 
 extern char *D_089CBBEC;
 extern Ent D_09CDEF40[];
-extern char D_09BB8B08[];
+extern UnkRec1D0_A D_09BB89B0[];
 extern char D_09D38D40_em40[];
 void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
 void func_08865E40(Obj *o);
@@ -132,7 +134,7 @@ void func_09D202E8_em40(Obj *o) {
     f32 *r;
 
     s = &o->sub;
-    e = *(char ***)(D_09BB8B08 + o->b1E8 * 0x1D0);
+    e = (char **)D_09BB89B0[o->b1E8].unk158;
     switch (o->state) {
     case 0:
         o->state++;

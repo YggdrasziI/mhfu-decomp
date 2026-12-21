@@ -20,13 +20,14 @@ typedef struct Flag {
     u8 pad1[0x7];
 } Flag;
 
-extern s8 D_09BB8AFE_game_task[];
-extern s8 D_09BB8B02_game_task[];
+#include "unk_records.h"
+
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern Entry D_09BC7F20_game_task[];
 extern Flag D_09BCCA8A_game_task[];
 
 void func_09AD3370_game_task(char *p) {
-    Entry *e = &D_09BC7F20_game_task[D_09BB8AFE_game_task[*(u8 *)(p + 0x1E8) * 0x1D0]];
+    Entry *e = &D_09BC7F20_game_task[D_09BB89B0_game_task[*(u8 *)(p + 0x1E8)].unk14C[2]];
     s32 d;
 
     if (*(u8 *)(p + 0x4B9) == 0) {
@@ -35,7 +36,7 @@ void func_09AD3370_game_task(char *p) {
         d = e->w10;
     }
     *(s32 *)(p + 0x498) -= d;
-    if (D_09BCCA8A_game_task[D_09BB8B02_game_task[*(u8 *)(p + 0x1E8) * 0x1D0]].b0 != 0) {
+    if (D_09BCCA8A_game_task[D_09BB89B0_game_task[*(u8 *)(p + 0x1E8)].unk152].b0 != 0) {
         if (*(s32 *)(p + 0x498) < 0) {
             *(s32 *)(p + 0x498) = 0;
         }

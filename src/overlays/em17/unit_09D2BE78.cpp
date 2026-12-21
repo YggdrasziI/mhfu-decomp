@@ -2,7 +2,7 @@
 /* unit_09D2BE78: module em17 (ULES01213)
  * Bounds (hypothesis): one function, func_09D2BE78_em17.
  * Initialisation: counters, random scale at +0x70 (relative to the species
- * size in D_09BB89F0), position copied to +0x80, random angle at +0x60.
+ * size in D_09BB89B0[kind].unk40[0]), position copied to +0x80, random angle at +0x60.
  * Owns one pointer to virtual member {0, 0x20, 0} (C::v6) at 0x09D321B0,
  * 12 bytes, 8-aligned. Names are hypotheses read from the code.
  */
@@ -36,11 +36,6 @@ typedef struct Owner {
     f32 size;
 } Owner;
 
-typedef struct Row {
-    f32 size;
-    char pad4[0x1CC];
-} Row;
-
 typedef struct Obj {
     char pad0[0xC];
     Owner *owner;
@@ -61,11 +56,13 @@ typedef struct Obj {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
+#include "unk_records.h"
+
 extern "C" {
 
 extern char *D_089CC438;
 extern char *D_08A631A0;
-extern Row D_09BB89F0[];
+extern UnkRec1D0_A D_09BB89B0[];
 
 extern f32 func_088526B4(char *);
 extern u32 func_088900C4(char *, s32);
@@ -104,7 +101,7 @@ void func_09D2BE78_em17(Obj *o) {
     o->frame = 0;
     o->count = 0;
     s = 0.8f + 0.3f * func_088526B4(D_089CC438);
-    s = s * (o->owner->size / D_09BB89F0[o->owner->kind].size);
+    s = s * (o->owner->size / D_09BB89B0[o->owner->kind].unk40[0]);
     vec_set(&o->scl, s, s, s, 0.0f);
     vec_copy(&o->pos, &o->owner->pos);
     o->ang = ANG(func_088900C4(D_08A631A0, 1));

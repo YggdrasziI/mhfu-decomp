@@ -12,12 +12,9 @@ typedef short s16;
 typedef int s32;
 typedef float f32;
 
-typedef struct {
-    char *info;
-    char pad_4[0x1CC];
-} Entry; /* 0x1D0 */
+#include "unk_records.h"
 
-extern Entry D_09BB8B08[];
+extern UnkRec1D0_A D_09BB89B0[];
 extern char *func_09AD1D08(char *p, s32 a1);
 
 void func_09D216F8_em58(char *p, s8 mode, s32 frames, f32 f) {
@@ -25,7 +22,7 @@ void func_09D216F8_em58(char *p, s8 mode, s32 frames, f32 f) {
     f32 y;
     char *sub = p + 0x790;
 
-    rec = func_09AD1D08(p, *(s32 *)(D_09BB8B08[*(u8 *)(p + 0x1E8)].info + 4));
+    rec = func_09AD1D08(p, *(s32 *)((char *)D_09BB89B0[*(u8 *)(p + 0x1E8)].unk158 + 4));
     if (rec == 0) {
         y = *(f32 *)(p + 0x204);
     } else {

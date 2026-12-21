@@ -1,7 +1,7 @@
 /* unit_09AD37F8: 0x09AD37F8-0x09AD3B10, overlay game_task.ovl (ULES01213)
  *
  * Bounds (hypothesis): one function, func_09AD37F8_game_task.
- * Ent and Tbl are placeholder types; field names are their offsets.
+ * Ent is a placeholder type; field names are their offsets.
  */
 
 /* func_09AD37F8_game_task (game_task.ovl, ULES01213) */
@@ -20,17 +20,14 @@ typedef struct Ent {
     f32 f10[11];
 } Ent;
 
-typedef struct Tbl {
-    Ent *p0;
-    char pad4[0x1CC];
-} Tbl;
+#include "unk_records.h"
 
-extern Tbl D_09BB8B5C_game_task[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 extern s32 func_09AD7708_game_task(char *p, unsigned short arg1);
 
 void func_09AD37F8_game_task(char *p, s16 v) {
-    Ent *e = D_09BB8B5C_game_task[*(u8 *)(p + 0x1E8)].p0;
+    Ent *e = (Ent *)D_09BB89B0_game_task[*(u8 *)(p + 0x1E8)].unk1A8[1];
     f32 r;
     s32 lvl;
 

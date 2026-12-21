@@ -20,6 +20,8 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
+#include "unk_records.h"
+
 typedef struct {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
@@ -43,7 +45,7 @@ typedef struct Obj {
     u16 h29A;
 } Obj;
 
-extern char *D_09BB8B08_game_task[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 extern Hdr *func_09AD1BB8_game_task(Obj *, char *, s32);
 extern Pt *func_09AD1D08_game_task(Obj *, char *);
@@ -104,7 +106,7 @@ u8 func_09AE8A90_game_task(Obj *o, Pt *out) {
     f32 d;
     Vec v;
 
-    tbl = D_09BB8B08_game_task[o->b1E8 * 0x74];
+    tbl = (char *)D_09BB89B0_game_task[o->b1E8].unk158;
     sel = 0;
     hdr = func_09AD1BB8_game_task(o, *(char **)(tbl + 8), (s16)o->h29A);
     pts = func_09AD1D08_game_task(o, *(char **)(tbl + 8));

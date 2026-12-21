@@ -15,7 +15,9 @@ typedef unsigned char u8;
 extern char *D_089CC438;
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
-extern char D_09BB8B74_game_task[];
+#include "unk_records.h"
+
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 static inline u8 is_plain(u16 id) {
     if (id == 0xFFFF) {
@@ -52,7 +54,7 @@ u8 func_09ABE788_game_task(char *self, u16 id) {
     u16 **tbl;
     u16 *e;
 
-    tbl = *(u16 ***)(D_09BB8B74_game_task + *(u8 *)(self + 0x1E8) * 0x1D0);
+    tbl = (u16 **)D_09BB89B0_game_task[*(u8 *)(self + 0x1E8)].unk1C4;
     if (*(u16 *)(self + 0x29A) == id) {
         return 1;
     }

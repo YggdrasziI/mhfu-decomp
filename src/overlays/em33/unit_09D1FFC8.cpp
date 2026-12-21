@@ -23,8 +23,10 @@ typedef struct Vec {
     f32 x, y, z, w;
 } Vec;
 
+#include "unk_records.h"
+
 extern "C" {
-extern char D_09BB89F0[];
+extern UnkRec1D0_A D_09BB89B0[];
 extern F2 D_09D263B8_em33;
 extern f32 D_09D263C0_em33;
 extern s32 __ptmf_test(f32 *);
@@ -63,7 +65,7 @@ void func_09D1FFC8_em33(C *arg0) {
 
     *(short *)(o + 0x38) = 0;
     p = *(char **)(o + 0xC);
-    s = *(f32 *)(p + 0x220) / *(f32 *)(D_09BB89F0 + *(u8 *)(p + 0x1E8) * 0x1D0);
+    s = *(f32 *)(p + 0x220) / D_09BB89B0[*(u8 *)(p + 0x1E8)].unk40[0];
     vec_set((Vec *)(o + 0x70), s, s, s, 0.0f);
     set_pmf(o);
     arg0->v6();

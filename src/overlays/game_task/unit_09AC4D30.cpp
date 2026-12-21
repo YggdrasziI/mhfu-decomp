@@ -42,12 +42,14 @@ typedef struct Obj {
     virtual s32 vfunc_70(s16);
 } Obj;
 
+#include "unk_records.h"
+
 extern "C" {
 
 extern s32 *D_089CC000;
 extern s32 D_089CBFFC;
 extern s32 D_08A62C58;
-extern char D_09BB89B0_game_task[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 extern void func_08860A78(s32, char *);
 extern void func_08860EC0(s32, char *);
@@ -72,7 +74,7 @@ void func_09AC4D30_game_task(char *o) {
     func_08860EC0(D_08A62C58, o);
     func_0884CDE4(D_089CBFFC, o + 0x10);
     func_088641C0(o + 0x80);
-    list = (s8 *)(D_09BB89B0_game_task + *(u8 *)(o + 0x1E8) * 0x1D0 + 0x56);
+    list = (s8 *)&D_09BB89B0_game_task[*(u8 *)(o + 0x1E8)].unk56;
     c = *list;
     for (i = 0; i < *(u16 *)(*(char **)(o + 0x50) + 0x1C); i++) {
         if (*(s8 *)(o + i + 0x2FF) == 0) {

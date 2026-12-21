@@ -11,6 +11,8 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
+#include "unk_records.h"
+
 typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
@@ -191,7 +193,7 @@ typedef struct Obj {
     u8 f610;
 } Obj;
 
-extern char D_09BB8B68_game_task[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 extern void func_09AD5BF0_game_task(Obj *, s32, u16);
 
@@ -256,7 +258,7 @@ void func_09AD52C8_game_task(Obj *p, f32 *pos, s32 on) {
     Vec out;
     Vec d0;
 
-    r = *(Rec **)(D_09BB8B68_game_task + p->f1E8 * 0x1D0);
+    r = (Rec *)D_09BB89B0_game_task[p->f1E8].unk1A8[4];
     base = r->fA;
     lim = r->fC;
     acc = r->fE;

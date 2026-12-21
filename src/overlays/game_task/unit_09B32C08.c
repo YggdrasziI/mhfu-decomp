@@ -48,7 +48,9 @@ extern char *D_09A4F060;
 extern Vec D_09CE10A0[];
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
-extern char *D_09BB8B08_game_task[];
+#include "unk_records.h"
+
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 extern Hdr *func_09AD1BB8_game_task(Obj *, char *, s32);
 extern u16 func_09AC8AF0_game_task(Obj *, Vec *, Vec *);
@@ -111,7 +113,7 @@ void func_09B32C08_game_task(Obj *o) {
 
     o->h53E = o->h29A;
     o->h29A = o->h2E0;
-    h = func_09AD1BB8_game_task(o, *(char **)(D_09BB8B08_game_task[o->b1E8 * 0x74] + 4), (s16)o->h29A);
+    h = func_09AD1BB8_game_task(o, *(char **)((char *)D_09BB89B0_game_task[o->b1E8].unk158 + 4), (s16)o->h29A);
     pts = h->pts;
     if (pts == 0) {
         Vec *p = &D_09CE10A0[*(u16 *)(D_09A4F060 + 0x288)];

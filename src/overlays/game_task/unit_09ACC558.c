@@ -8,19 +8,14 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 
-typedef struct Rec {
-    char pad0[0x124];
-    char pad124[8];
-    s16 add;
-    char pad12E[0x1D0 - 0x12E];
-} Rec;
+#include "unk_records.h"
 
-extern Rec D_09BB89B0_game_task[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern u8 func_09AD8338_game_task(void);
 
 void func_09ACC558_game_task(char *p)
 {
-    char *e = (char *)&D_09BB89B0_game_task[*(u8 *)(p + 0x1E8)] + 0x124;
+    s16 *e = &D_09BB89B0_game_task[*(u8 *)(p + 0x1E8)].unk110[10];
 
     *(u8 *)(p + 0x3CF) = 0;
     *(u8 *)(p + 0x522) &= 0xFC;
@@ -30,12 +25,12 @@ void func_09ACC558_game_task(char *p)
         if (func_09AD8338_game_task() == 1) {
             if (*(u8 *)(p + 0x524) < 6) {
                 *(u8 *)(p + 0x524) += 1;
-                *(s16 *)(p + 0x444) += *(s16 *)(e + 8);
+                *(s16 *)(p + 0x444) += e[4];
             }
         } else {
             if (*(u8 *)(p + 0x524) < 4) {
                 *(u8 *)(p + 0x524) += 1;
-                *(s16 *)(p + 0x444) += *(s16 *)(e + 8);
+                *(s16 *)(p + 0x444) += e[4];
             }
         }
     }

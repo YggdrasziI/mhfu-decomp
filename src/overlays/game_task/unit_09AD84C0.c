@@ -6,12 +6,14 @@
 /* func_09AD84C0_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
 
-extern char D_09BB8AB8_game_task[];
+#include "unk_records.h"
+
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 extern int func_09AD82C8_game_task(char *p);
 
 float func_09AD84C0_game_task(char *self) {
-    float f = *(float *)(D_09BB8AB8_game_task + *(unsigned char *)(self + 0x1E8) * 0x1D0);
+    float f = D_09BB89B0_game_task[*(unsigned char *)(self + 0x1E8)].unk108;
 
     switch ((signed char)func_09AD82C8_game_task(self)) {
     case 0:

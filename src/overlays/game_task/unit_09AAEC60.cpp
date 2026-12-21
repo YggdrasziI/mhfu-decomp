@@ -15,6 +15,8 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
+#include "unk_records.h"
+
 struct C {
     virtual void v0();
     virtual void v1();
@@ -32,7 +34,7 @@ typedef struct Vec {
 } Vec;
 
 extern "C" {
-extern char D_09BB89F0_game_task[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 void func_09AAEC60_game_task(C *arg0);
 }
 
@@ -76,7 +78,7 @@ void func_09AAEC60_game_task(C *arg0) {
 
         *(short *)(o + 0x38) = 0;
         p = *(char **)(o + 0xC);
-        s = *(f32 *)(p + 0x220) / *(f32 *)(D_09BB89F0_game_task + *(u8 *)(p + 0x1E8) * 0x1D0);
+        s = *(f32 *)(p + 0x220) / D_09BB89B0_game_task[*(u8 *)(p + 0x1E8)].unk40[0];
         vec_set((Vec *)(o + 0x60), s, s, s, 0.0f);
         arg0->v6();
         set_pm6(o);

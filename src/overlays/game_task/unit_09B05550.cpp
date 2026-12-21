@@ -3,8 +3,8 @@
  * Bounds (hypothesis): one function, func_09B05550_game_task.
  */
 
-/* func_09B05550_game_task: sets +0x4B6 to 10, loads the halfword of the
- * 0x1D0-byte record of D_09BB8B04_game_task selected by +0x1E8 into +0x4C4,
+/* func_09B05550_game_task: sets +0x4B6 to 10, loads the halfword +0x154 of
+ * the D_09BB89B0_game_task record selected by +0x1E8 into +0x4C4,
  * calls func_09C97120(obj, 2, 15, 100.0f or 50.0f (kind 0x46 or not), 1.5f,
  * +0x4C4); then when +0x6DB is set, func_09AD8588_game_task(obj) is not 1 and
  * bit 3 of +0x522 is clear: clears +0x4B5 and, unless +0x324 is 0x427 or
@@ -46,14 +46,16 @@ struct Obj {
 };
 
 extern "C" {
-extern char D_09BB8B04_game_task[];
+#include "unk_records.h"
+
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 u8 func_09AD8588_game_task(Obj *);
 void func_09C97120(Obj *ent, s32 a, s32 b, f32 x, f32 y, s32 c);
 
 void func_09B05550_game_task(Obj *obj) {
     obj->b4B6 = 10;
-    obj->time4C4 = *(s16 *)(D_09BB8B04_game_task + obj->kind * 0x1D0);
+    obj->time4C4 = D_09BB89B0_game_task[obj->kind].unk154;
     if (obj->kind == 0x46) {
         func_09C97120(obj, 2, 15, 100.0f, 1.5f, obj->time4C4);
     } else {

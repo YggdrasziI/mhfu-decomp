@@ -88,7 +88,6 @@ extern "C" {
 
 extern char *D_089CBBEC;
 extern Ent D_09CDEF40[];
-extern char D_09BB8B08[];
 extern char D_09D32618_em20[];
 void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
 void func_08865E40(Obj *o);

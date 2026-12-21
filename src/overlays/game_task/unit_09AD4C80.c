@@ -10,8 +10,9 @@ typedef unsigned short u16;
 typedef signed char s8;
 typedef unsigned char u8;
 
-extern s8 D_09BB8B02_game_task[];
-extern s16 *D_09BB8B58_game_task[];
+#include "unk_records.h"
+
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern u8 D_09BCCA88_game_task[];
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
@@ -49,8 +50,8 @@ void func_09AD4C80_game_task(u8 *self) {
 
     if (self[0x544] == 1) {
         t = self[0x1E8];
-        if (self[0x545] == D_09BCCA88_game_task[D_09BB8B02_game_task[t * 0x1D0] * 8]) {
-            list = *(s16 **)((u8 *)D_09BB8B58_game_task + t * 0x1D0);
+        if (self[0x545] == D_09BCCA88_game_task[D_09BB89B0_game_task[t].unk152 * 8]) {
+            list = (s16 *)D_09BB89B0_game_task[t].unk1A8[0];
             if (list != 0) {
                 if (self[0x4B9] == 1) {
                     while (*list != -1) {
