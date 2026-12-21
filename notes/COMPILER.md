@@ -441,3 +441,11 @@ compares each one with `BOOT.BIN`, relocated fields masked.
   `py -3.13 tools/common/compiler_sweep.py --compiler "mwccpsp_3.0.1_*"` after a
   full build and `ninja report`.
 - Which parts are C++ (two functions proven, see C and C++), and which are C.
+
+GCC 4.1.0 stack slots depend on the host (2026-12-21): the compiler sorts the
+stack variables of a function with `qsort` on size and alignment only, so two
+variables of the same size can take either order, and glibc (Linux, the CI build)
+and the Windows C library order them differently. func_0880D744 with `int ka, kb;`
+matched with the Windows compiler and not with the Linux one. A source whose
+address-taken locals share a size must not depend on that order: one array or
+one struct instead of separate variables.
