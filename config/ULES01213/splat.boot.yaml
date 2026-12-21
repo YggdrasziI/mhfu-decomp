@@ -60,6 +60,8 @@ segments:
     align: 4
     subsegments:
       - [0x25B4, asm, text]               # .text
+      - [0x99D4, c, gcc/unit_0880B420]
+      - [0x99E0, asm, text_0880B42C]
       - [0x10238, c, unit_08811C84]
       - [0x103CC, c, unit_08811E18]
       - [0x106F8, c, unit_08812144]

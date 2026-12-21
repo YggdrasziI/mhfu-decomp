@@ -1824,6 +1824,19 @@ flags = "-O4 -sdatathreshold 0 -inline bottomup"
 "src/jpeg-6b" = "-O4,p -gccinc -Iinclude/libc"
 "src/zlib-1.1.4" = "-O4,p -gccinc -Iinclude/libc -DDEBUG -DMY_ZCALLOC"
 
+# The C library and graphics code at the start and end of BOOT.BIN were not built by
+# Metrowerks (notes/SPLITS.md, "Compiler of the outer regions"): their sources in
+# src/gcc use GCC 4.1.0 with the ps2dev Allegrex patch, from the psp-gcc release of
+# the shared tools (tools/psp/.github/workflows/psp-gcc.yml).
+[compiler.dirs."src/gcc"]
+release = "psp-gcc-4.1.0-7be303fec4"
+exe = "psp-gcc-4.1.0/psp-gcc"
+flags = "-O2 -G0 -mpreferred-stack-boundary=4 -mexplicit-relocs"
+# the ELF flags of the Metrowerks objects: GNU ld would copy the Allegrex machine
+# number of GCC (0xa2) into the linked ELF, which the project's objdump reads as
+# another CPU (the image is the same)
+e_flags = "10970001"
+
 # Functions and data of a source that are not in the image (unused, dropped by the original
 # linker: hypothesis): compile.py removes them from the object, the source stays as
 # it is (notes/PROVENANCE.md).
