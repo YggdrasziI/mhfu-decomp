@@ -12,12 +12,46 @@ extern void sceKernelCpuResumeIntr(int);
 
 int func_0880B420(void) { return D_08933658; }
 
+/* source shapes of func_0880EDF8, picked with -DSTRLEN=<n> */
+#ifndef STRLEN
+#define STRLEN 0
+#endif
+#if STRLEN == 0
 int func_0880EDF8(const unsigned char *s) {
     const unsigned char *start = s + 1;
     while (*s++) {
     }
     return s - start;
 }
+#elif STRLEN == 1
+int func_0880EDF8(const char *s) {
+    const char *p = s;
+    while (*p++) {
+    }
+    return p - s - 1;
+}
+#elif STRLEN == 2
+int func_0880EDF8(const char *s) {
+    const char *p = s;
+    while (*p++) {
+    }
+    return (p - 1) - s;
+}
+#elif STRLEN == 3
+int func_0880EDF8(const char *s) {
+    const char *p = s;
+    while (*p++ != '\0') {
+    }
+    return p - (s + 1);
+}
+#elif STRLEN == 4
+unsigned int func_0880EDF8(const char *s) {
+    const char *p;
+    for (p = s; *p++;) {
+    }
+    return p - s - 1;
+}
+#endif
 
 void func_0880C53C(void) {
     int s = sceKernelCpuSuspendIntr();
