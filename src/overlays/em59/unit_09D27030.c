@@ -1,11 +1,47 @@
 /* unit_09D27030: module em59 (ULES01213), data 0x09D27030-0x09D2A980
  * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label; element types from the code's accesses, raw words elsewhere.
+ * one global per label; element types from the code's accesses, raw words elsewhere;
+ * records typed from the game_task readers of entry 59 of 0x09BB8B08 (words 0 and 4: 0x09D28C28-0x09D295C0).
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
+typedef signed short s16;
+typedef unsigned short u16;
+typedef signed int s32;
+
+/* {id, count, list} entries, 0xFFFF-terminated: func_09AD1BB8_game_task, func_09AD1D08_game_task */
+typedef struct {
+    s16 unk0;
+    s16 unk2;
+    void *unk4;
+} UnkRec8;
+
+/* {id, data} entries, 0xFFFF-terminated: func_09ABE400_game_task, func_09ABE5C8_game_task */
+typedef struct {
+    s16 unk0;
+    u16 unk2;
+    void *unk4;
+} UnkRec8_2;
+
+/* {key, entries} groups, -1-terminated: func_09ABE400_game_task, func_09ABE5C8_game_task */
+typedef struct {
+    s32 unk0;
+    void *unk4;
+} UnkRec8_3;
+
+typedef struct {
+    UnkRec8 unk0[26];
+    void *unkD0[6];
+    u32 unkE8[16];
+} UnkRec128;
+
+/* group, then the per-area table of groups read by func_09ABE400/09ABE5C8_game_task */
+typedef struct {
+    UnkRec8_3 unk0;
+    void *unk8[32];
+} UnkRec88;
 
 extern u32 D_09D27040_em59[22];
 extern u32 D_09D27098_em59[44];
@@ -138,7 +174,7 @@ extern u32 D_09D28A68_em59[28];
 extern u32 D_09D28AD8_em59[28];
 extern u32 D_09D28B48_em59[28];
 extern u32 D_09D28BB8_em59[28];
-extern u32 D_09D28C28_em59[54];
+extern UnkRec8 D_09D28C28_em59[27];
 extern u32 D_09D28D00_em59[4];
 extern u32 D_09D28D10_em59[4];
 extern u32 D_09D28D20_em59[4];
@@ -158,14 +194,14 @@ extern u32 D_09D28DF0_em59[4];
 extern u32 D_09D28E00_em59[4];
 extern u32 D_09D28E10_em59[4];
 extern u32 D_09D28E20_em59[4];
-extern u32 D_09D28E30_em59[54];
+extern UnkRec8 D_09D28E30_em59[27];
 extern u32 D_09D28F08_em59[4];
 extern u32 D_09D28F18_em59[4];
 extern u32 D_09D28F28_em59[4];
 extern u32 D_09D28F38_em59[4];
 extern u32 D_09D28F48_em59[4];
 extern u32 D_09D28F58_em59[4];
-extern u32 D_09D28F68_em59[14];
+extern UnkRec8 D_09D28F68_em59[7];
 extern u32 D_09D28FA0_em59[4];
 extern u32 D_09D28FB0_em59[4];
 extern u32 D_09D28FC0_em59[4];
@@ -184,7 +220,7 @@ extern u32 D_09D29080_em59[4];
 extern u32 D_09D29090_em59[4];
 extern u32 D_09D290A0_em59[4];
 extern u32 D_09D290B0_em59[4];
-extern u32 D_09D290C0_em59[74];
+extern UnkRec128 D_09D290C0_em59;
 extern u32 D_09D291E8_em59[4];
 extern u32 D_09D291F8_em59[4];
 extern u32 D_09D29208_em59[4];
@@ -192,8 +228,8 @@ extern u32 D_09D29218_em59[4];
 extern u32 D_09D29228_em59[4];
 extern u32 D_09D29238_em59[4];
 extern u32 D_09D29248_em59[4];
-extern u32 D_09D29258_em59[16];
-extern u32 D_09D29298_em59[2];
+extern UnkRec8_2 D_09D29258_em59[8];
+extern UnkRec8_3 D_09D29298_em59[1];
 extern u32 D_09D292A0_em59[4];
 extern u32 D_09D292B0_em59[4];
 extern u32 D_09D292C0_em59[4];
@@ -202,8 +238,8 @@ extern u32 D_09D292E0_em59[4];
 extern u32 D_09D292F0_em59[4];
 extern u32 D_09D29300_em59[4];
 extern u32 D_09D29310_em59[4];
-extern u32 D_09D29320_em59[18];
-extern u32 D_09D29368_em59[2];
+extern UnkRec8_2 D_09D29320_em59[9];
+extern UnkRec8_3 D_09D29368_em59[1];
 extern u32 D_09D29370_em59[4];
 extern u32 D_09D29380_em59[4];
 extern u32 D_09D29390_em59[4];
@@ -213,8 +249,8 @@ extern u32 D_09D293C0_em59[4];
 extern u32 D_09D293D0_em59[4];
 extern u32 D_09D293E0_em59[4];
 extern u32 D_09D293F0_em59[4];
-extern u32 D_09D29400_em59[20];
-extern u32 D_09D29450_em59[2];
+extern UnkRec8_2 D_09D29400_em59[10];
+extern UnkRec8_3 D_09D29450_em59[1];
 extern u32 D_09D29458_em59[4];
 extern u32 D_09D29468_em59[4];
 extern u32 D_09D29478_em59[4];
@@ -224,8 +260,8 @@ extern u32 D_09D294A8_em59[4];
 extern u32 D_09D294B8_em59[4];
 extern u32 D_09D294C8_em59[4];
 extern u32 D_09D294D8_em59[4];
-extern u32 D_09D294E8_em59[20];
-extern u32 D_09D29538_em59[34];
+extern UnkRec8_2 D_09D294E8_em59[10];
+extern UnkRec88 D_09D29538_em59;
 extern u32 D_09D295C0_em59[12];
 extern u32 D_09D295F0_em59[18];
 extern u32 D_09D29638_em59[10];
@@ -1111,21 +1147,34 @@ u32 D_09D28BB8_em59[28] = {
     0x4639E400, 0xC0E00000, 0x461CC400, 0x00000000,
 };
 
-u32 D_09D28C28_em59[54] = {
-    0x00090020, (u32)&D_09D283D8_em59, 0x00090021, (u32)&D_09D28448_em59,
-    0x00090022, (u32)&D_09D284B8_em59, 0x00090024, (u32)&D_09D28528_em59,
-    0x00090025, (u32)&D_09D28598_em59, 0x00090026, (u32)&D_09D28608_em59,
-    0x00090028, (u32)&D_09D28678_em59, 0x0009006F, (u32)&D_09D286E8_em59,
-    0x00090070, (u32)&D_09D28758_em59, 0x00090071, (u32)&D_09D287C8_em59,
-    0x00090072, (u32)&D_09D28838_em59, 0x00090073, (u32)&D_09D288A8_em59,
-    0x00090074, (u32)&D_09D28918_em59, 0x00090077, (u32)&D_09D28988_em59,
-    0x00090099, (u32)&D_09D289F8_em59, 0x0009009C, (u32)&D_09D28A68_em59,
-    0x0009009D, (u32)&D_09D28AD8_em59, 0x0009009E, (u32)&D_09D28B48_em59,
-    0x000900A0, (u32)&D_09D28BB8_em59, 0x00090002, (u32)&D_09D286E8_em59,
-    0x00090003, (u32)&D_09D28758_em59, 0x00090004, (u32)&D_09D287C8_em59,
-    0x00090005, (u32)&D_09D28838_em59, 0x00090012, (u32)&D_09D288A8_em59,
-    0x00090013, (u32)&D_09D28918_em59, 0x0009001A, (u32)&D_09D28988_em59,
-    0x0000FFFF, 0x00000000,
+UnkRec8 D_09D28C28_em59[27] = {
+    { 0x20, 0x9, &D_09D283D8_em59 },
+    { 0x21, 0x9, &D_09D28448_em59 },
+    { 0x22, 0x9, &D_09D284B8_em59 },
+    { 0x24, 0x9, &D_09D28528_em59 },
+    { 0x25, 0x9, &D_09D28598_em59 },
+    { 0x26, 0x9, &D_09D28608_em59 },
+    { 0x28, 0x9, &D_09D28678_em59 },
+    { 0x6F, 0x9, &D_09D286E8_em59 },
+    { 0x70, 0x9, &D_09D28758_em59 },
+    { 0x71, 0x9, &D_09D287C8_em59 },
+    { 0x72, 0x9, &D_09D28838_em59 },
+    { 0x73, 0x9, &D_09D288A8_em59 },
+    { 0x74, 0x9, &D_09D28918_em59 },
+    { 0x77, 0x9, &D_09D28988_em59 },
+    { 0x99, 0x9, &D_09D289F8_em59 },
+    { 0x9C, 0x9, &D_09D28A68_em59 },
+    { 0x9D, 0x9, &D_09D28AD8_em59 },
+    { 0x9E, 0x9, &D_09D28B48_em59 },
+    { 0xA0, 0x9, &D_09D28BB8_em59 },
+    { 0x2, 0x9, &D_09D286E8_em59 },
+    { 0x3, 0x9, &D_09D28758_em59 },
+    { 0x4, 0x9, &D_09D287C8_em59 },
+    { 0x5, 0x9, &D_09D28838_em59 },
+    { 0x12, 0x9, &D_09D288A8_em59 },
+    { 0x13, 0x9, &D_09D28918_em59 },
+    { 0x1A, 0x9, &D_09D28988_em59 },
+    { -1, 0x0, 0 },
 };
 
 u32 D_09D28D00_em59[4] = {
@@ -1204,21 +1253,34 @@ u32 D_09D28E20_em59[4] = {
     0x460DD800, 0xC0E00000, 0x464DA400, 0x00000000,
 };
 
-u32 D_09D28E30_em59[54] = {
-    0x00010020, (u32)&D_09D28D00_em59, 0x00010021, (u32)&D_09D28D10_em59,
-    0x00010022, (u32)&D_09D28D20_em59, 0x00010024, (u32)&D_09D28D30_em59,
-    0x00010025, (u32)&D_09D28D40_em59, 0x00010026, (u32)&D_09D28D50_em59,
-    0x00010098, (u32)&D_09D28DD0_em59, 0x00010099, (u32)&D_09D28DE0_em59,
-    0x0001009C, (u32)&D_09D28DF0_em59, 0x0001009D, (u32)&D_09D28E00_em59,
-    0x0001009E, (u32)&D_09D28E10_em59, 0x000100A0, (u32)&D_09D28E20_em59,
-    0x0001006F, (u32)&D_09D28D60_em59, 0x00010070, (u32)&D_09D28D70_em59,
-    0x00010071, (u32)&D_09D28D80_em59, 0x00010072, (u32)&D_09D28D90_em59,
-    0x00010073, (u32)&D_09D28DA0_em59, 0x00010074, (u32)&D_09D28DB0_em59,
-    0x00010077, (u32)&D_09D28DC0_em59, 0x00010002, (u32)&D_09D28D60_em59,
-    0x00010003, (u32)&D_09D28D70_em59, 0x00010004, (u32)&D_09D28D80_em59,
-    0x00010005, (u32)&D_09D28D90_em59, 0x00010012, (u32)&D_09D28DA0_em59,
-    0x00010013, (u32)&D_09D28DB0_em59, 0x0001001A, (u32)&D_09D28DC0_em59,
-    0x0000FFFF, 0x00000000,
+UnkRec8 D_09D28E30_em59[27] = {
+    { 0x20, 0x1, &D_09D28D00_em59 },
+    { 0x21, 0x1, &D_09D28D10_em59 },
+    { 0x22, 0x1, &D_09D28D20_em59 },
+    { 0x24, 0x1, &D_09D28D30_em59 },
+    { 0x25, 0x1, &D_09D28D40_em59 },
+    { 0x26, 0x1, &D_09D28D50_em59 },
+    { 0x98, 0x1, &D_09D28DD0_em59 },
+    { 0x99, 0x1, &D_09D28DE0_em59 },
+    { 0x9C, 0x1, &D_09D28DF0_em59 },
+    { 0x9D, 0x1, &D_09D28E00_em59 },
+    { 0x9E, 0x1, &D_09D28E10_em59 },
+    { 0xA0, 0x1, &D_09D28E20_em59 },
+    { 0x6F, 0x1, &D_09D28D60_em59 },
+    { 0x70, 0x1, &D_09D28D70_em59 },
+    { 0x71, 0x1, &D_09D28D80_em59 },
+    { 0x72, 0x1, &D_09D28D90_em59 },
+    { 0x73, 0x1, &D_09D28DA0_em59 },
+    { 0x74, 0x1, &D_09D28DB0_em59 },
+    { 0x77, 0x1, &D_09D28DC0_em59 },
+    { 0x2, 0x1, &D_09D28D60_em59 },
+    { 0x3, 0x1, &D_09D28D70_em59 },
+    { 0x4, 0x1, &D_09D28D80_em59 },
+    { 0x5, 0x1, &D_09D28D90_em59 },
+    { 0x12, 0x1, &D_09D28DA0_em59 },
+    { 0x13, 0x1, &D_09D28DB0_em59 },
+    { 0x1A, 0x1, &D_09D28DC0_em59 },
+    { -1, 0x0, 0 },
 };
 
 u32 D_09D28F08_em59[4] = {
@@ -1245,11 +1307,14 @@ u32 D_09D28F58_em59[4] = {
     0x464FD000, 0x00000000, 0x46840800, 0x00000000,
 };
 
-u32 D_09D28F68_em59[14] = {
-    0x00010020, (u32)&D_09D28F08_em59, 0x00010021, (u32)&D_09D28F18_em59,
-    0x00010022, (u32)&D_09D28F28_em59, 0x00010024, (u32)&D_09D28F38_em59,
-    0x00010025, (u32)&D_09D28F48_em59, 0x00010026, (u32)&D_09D28F58_em59,
-    0x0000FFFF, 0x00000000,
+UnkRec8 D_09D28F68_em59[7] = {
+    { 0x20, 0x1, &D_09D28F08_em59 },
+    { 0x21, 0x1, &D_09D28F18_em59 },
+    { 0x22, 0x1, &D_09D28F28_em59 },
+    { 0x24, 0x1, &D_09D28F38_em59 },
+    { 0x25, 0x1, &D_09D28F48_em59 },
+    { 0x26, 0x1, &D_09D28F58_em59 },
+    { -1, 0x0, 0 },
 };
 
 u32 D_09D28FA0_em59[4] = {
@@ -1324,26 +1389,43 @@ u32 D_09D290B0_em59[4] = {
     0x463E8400, 0xC0E00000, 0x46217800, 0x00000000,
 };
 
-u32 D_09D290C0_em59[74] = {
-    0x00010020, (u32)&D_09D28FA0_em59, 0x00010021, (u32)&D_09D28FB0_em59,
-    0x00010022, (u32)&D_09D28FC0_em59, 0x00010024, (u32)&D_09D28FD0_em59,
-    0x00010025, (u32)&D_09D28FE0_em59, 0x00010026, (u32)&D_09D28FF0_em59,
-    0x0001006F, (u32)&D_09D29000_em59, 0x00010070, (u32)&D_09D29010_em59,
-    0x00010071, (u32)&D_09D29020_em59, 0x00010072, (u32)&D_09D29030_em59,
-    0x00010073, (u32)&D_09D29040_em59, 0x00010074, (u32)&D_09D29050_em59,
-    0x00010077, (u32)&D_09D29060_em59, 0x00010099, (u32)&D_09D29070_em59,
-    0x0001009C, (u32)&D_09D29080_em59, 0x0001009D, (u32)&D_09D29090_em59,
-    0x0001009E, (u32)&D_09D290A0_em59, 0x000100A0, (u32)&D_09D290B0_em59,
-    0x00010002, (u32)&D_09D29000_em59, 0x00010003, (u32)&D_09D29010_em59,
-    0x00010004, (u32)&D_09D29020_em59, 0x00010005, (u32)&D_09D29030_em59,
-    0x00010012, (u32)&D_09D29040_em59, 0x00010013, (u32)&D_09D29050_em59,
-    0x0001001A, (u32)&D_09D29060_em59, 0x0000FFFF, 0x00000000,
-    0x09BC93F0, (u32)&D_09D28C28_em59, 0x09BCA960, (u32)&D_09D28E30_em59,
-    (u32)&D_09D28F68_em59, (u32)&D_09D290C0_em59, 0x0708FFFF, 0x00000000,
-    0x2328006F, 0x23280070, 0x15180071, 0x23280072,
-    0x15180073, 0x23280074, 0x15180077, 0x15180098,
-    0x23280099, 0x2328009C, 0x2328009D, 0x2328009E,
-    0x232800A0, 0x2328FFFF,
+UnkRec128 D_09D290C0_em59 = {
+    {
+        { 0x20, 0x1, &D_09D28FA0_em59 },
+        { 0x21, 0x1, &D_09D28FB0_em59 },
+        { 0x22, 0x1, &D_09D28FC0_em59 },
+        { 0x24, 0x1, &D_09D28FD0_em59 },
+        { 0x25, 0x1, &D_09D28FE0_em59 },
+        { 0x26, 0x1, &D_09D28FF0_em59 },
+        { 0x6F, 0x1, &D_09D29000_em59 },
+        { 0x70, 0x1, &D_09D29010_em59 },
+        { 0x71, 0x1, &D_09D29020_em59 },
+        { 0x72, 0x1, &D_09D29030_em59 },
+        { 0x73, 0x1, &D_09D29040_em59 },
+        { 0x74, 0x1, &D_09D29050_em59 },
+        { 0x77, 0x1, &D_09D29060_em59 },
+        { 0x99, 0x1, &D_09D29070_em59 },
+        { 0x9C, 0x1, &D_09D29080_em59 },
+        { 0x9D, 0x1, &D_09D29090_em59 },
+        { 0x9E, 0x1, &D_09D290A0_em59 },
+        { 0xA0, 0x1, &D_09D290B0_em59 },
+        { 0x2, 0x1, &D_09D29000_em59 },
+        { 0x3, 0x1, &D_09D29010_em59 },
+        { 0x4, 0x1, &D_09D29020_em59 },
+        { 0x5, 0x1, &D_09D29030_em59 },
+        { 0x12, 0x1, &D_09D29040_em59 },
+        { 0x13, 0x1, &D_09D29050_em59 },
+        { 0x1A, 0x1, &D_09D29060_em59 },
+        { -1, 0x0, 0 },
+    },
+    /* read through word 0 of entry 59 of the 0x1D0-byte records at 0x09BB8B08 (game_task) */
+    { (void *)0x09BC93F0, &D_09D28C28_em59, (void *)0x09BCA960, &D_09D28E30_em59, &D_09D28F68_em59, &D_09D290C0_em59 },
+    {
+        0x0708FFFF, 0x00000000, 0x2328006F, 0x23280070,
+        0x15180071, 0x23280072, 0x15180073, 0x23280074,
+        0x15180077, 0x15180098, 0x23280099, 0x2328009C,
+        0x2328009D, 0x2328009E, 0x232800A0, 0x2328FFFF,
+    },
 };
 
 u32 D_09D291E8_em59[4] = {
@@ -1374,15 +1456,19 @@ u32 D_09D29248_em59[4] = {
     0x00250020, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF,
 };
 
-u32 D_09D29258_em59[16] = {
-    0x00000020, (u32)&D_09D291E8_em59, 0x00000021, (u32)&D_09D291F8_em59,
-    0x00000022, (u32)&D_09D29208_em59, 0x00000024, (u32)&D_09D29218_em59,
-    0x00000025, (u32)&D_09D29228_em59, 0x00000026, (u32)&D_09D29238_em59,
-    0x00000028, (u32)&D_09D29248_em59, 0x0000FFFF, 0x00000000,
+UnkRec8_2 D_09D29258_em59[8] = {
+    { 0x20, 0x0, &D_09D291E8_em59 },
+    { 0x21, 0x0, &D_09D291F8_em59 },
+    { 0x22, 0x0, &D_09D29208_em59 },
+    { 0x24, 0x0, &D_09D29218_em59 },
+    { 0x25, 0x0, &D_09D29228_em59 },
+    { 0x26, 0x0, &D_09D29238_em59 },
+    { 0x28, 0x0, &D_09D29248_em59 },
+    { -1, 0x0, 0 },
 };
 
-u32 D_09D29298_em59[2] = {
-    0xFFFFFFFF, (u32)&D_09D29258_em59,
+UnkRec8_3 D_09D29298_em59[1] = {
+    { -1, &D_09D29258_em59 },
 };
 
 u32 D_09D292A0_em59[4] = {
@@ -1417,16 +1503,20 @@ u32 D_09D29310_em59[4] = {
     0x009E0099, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF,
 };
 
-u32 D_09D29320_em59[18] = {
-    0x00000098, (u32)&D_09D292A0_em59, 0x00000099, (u32)&D_09D292B0_em59,
-    0x0000009A, (u32)&D_09D292C0_em59, 0x0000009B, (u32)&D_09D292D0_em59,
-    0x0000009C, (u32)&D_09D292E0_em59, 0x0000009D, (u32)&D_09D292F0_em59,
-    0x0000009E, (u32)&D_09D29300_em59, 0x000000A0, (u32)&D_09D29310_em59,
-    0x0000FFFF, 0x00000000,
+UnkRec8_2 D_09D29320_em59[9] = {
+    { 0x98, 0x0, &D_09D292A0_em59 },
+    { 0x99, 0x0, &D_09D292B0_em59 },
+    { 0x9A, 0x0, &D_09D292C0_em59 },
+    { 0x9B, 0x0, &D_09D292D0_em59 },
+    { 0x9C, 0x0, &D_09D292E0_em59 },
+    { 0x9D, 0x0, &D_09D292F0_em59 },
+    { 0x9E, 0x0, &D_09D29300_em59 },
+    { 0xA0, 0x0, &D_09D29310_em59 },
+    { -1, 0x0, 0 },
 };
 
-u32 D_09D29368_em59[2] = {
-    0xFFFFFFFF, (u32)&D_09D29320_em59,
+UnkRec8_3 D_09D29368_em59[1] = {
+    { -1, &D_09D29320_em59 },
 };
 
 u32 D_09D29370_em59[4] = {
@@ -1465,16 +1555,21 @@ u32 D_09D293F0_em59[4] = {
     0x0075006F, 0x00740073, 0xFFFFFFFF, 0xFFFFFFFF,
 };
 
-u32 D_09D29400_em59[20] = {
-    0x0000006F, (u32)&D_09D29370_em59, 0x00000070, (u32)&D_09D29380_em59,
-    0x00000071, (u32)&D_09D29390_em59, 0x00000072, (u32)&D_09D293A0_em59,
-    0x00000073, (u32)&D_09D293B0_em59, 0x00000074, (u32)&D_09D293C0_em59,
-    0x00000075, (u32)&D_09D293D0_em59, 0x00000076, (u32)&D_09D293E0_em59,
-    0x00000077, (u32)&D_09D293F0_em59, 0x0000FFFF, 0x00000000,
+UnkRec8_2 D_09D29400_em59[10] = {
+    { 0x6F, 0x0, &D_09D29370_em59 },
+    { 0x70, 0x0, &D_09D29380_em59 },
+    { 0x71, 0x0, &D_09D29390_em59 },
+    { 0x72, 0x0, &D_09D293A0_em59 },
+    { 0x73, 0x0, &D_09D293B0_em59 },
+    { 0x74, 0x0, &D_09D293C0_em59 },
+    { 0x75, 0x0, &D_09D293D0_em59 },
+    { 0x76, 0x0, &D_09D293E0_em59 },
+    { 0x77, 0x0, &D_09D293F0_em59 },
+    { -1, 0x0, 0 },
 };
 
-u32 D_09D29450_em59[2] = {
-    0xFFFFFFFF, (u32)&D_09D29400_em59,
+UnkRec8_3 D_09D29450_em59[1] = {
+    { -1, &D_09D29400_em59 },
 };
 
 u32 D_09D29458_em59[4] = {
@@ -1513,24 +1608,32 @@ u32 D_09D294D8_em59[4] = {
     0x00160002, 0x00130012, 0xFFFFFFFF, 0xFFFFFFFF,
 };
 
-u32 D_09D294E8_em59[20] = {
-    0x00000002, (u32)&D_09D29458_em59, 0x00000003, (u32)&D_09D29468_em59,
-    0x00000004, (u32)&D_09D29478_em59, 0x00000005, (u32)&D_09D29488_em59,
-    0x00000012, (u32)&D_09D29498_em59, 0x00000013, (u32)&D_09D294A8_em59,
-    0x00000016, (u32)&D_09D294B8_em59, 0x00000017, (u32)&D_09D294C8_em59,
-    0x0000001A, (u32)&D_09D294D8_em59, 0x0000FFFF, 0x00000000,
+UnkRec8_2 D_09D294E8_em59[10] = {
+    { 0x2, 0x0, &D_09D29458_em59 },
+    { 0x3, 0x0, &D_09D29468_em59 },
+    { 0x4, 0x0, &D_09D29478_em59 },
+    { 0x5, 0x0, &D_09D29488_em59 },
+    { 0x12, 0x0, &D_09D29498_em59 },
+    { 0x13, 0x0, &D_09D294A8_em59 },
+    { 0x16, 0x0, &D_09D294B8_em59 },
+    { 0x17, 0x0, &D_09D294C8_em59 },
+    { 0x1A, 0x0, &D_09D294D8_em59 },
+    { -1, 0x0, 0 },
 };
 
-u32 D_09D29538_em59[34] = {
-    0xFFFFFFFF, (u32)&D_09D294E8_em59, (u32)&D_09D29298_em59, (u32)&D_09D29298_em59,
-    (u32)&D_09D29298_em59, (u32)&D_09D29298_em59, (u32)&D_09D29368_em59, (u32)&D_09D29298_em59,
-    (u32)&D_09D29450_em59, (u32)&D_09D29298_em59, (u32)&D_09D29298_em59, (u32)&D_09D29298_em59,
-    (u32)&D_09D29298_em59, (u32)&D_09D29298_em59, (u32)&D_09D29298_em59, (u32)&D_09D29298_em59,
-    (u32)&D_09D29298_em59, (u32)&D_09D29298_em59, (u32)&D_09D29298_em59, (u32)&D_09D29298_em59,
-    (u32)&D_09D29368_em59, (u32)&D_09D29298_em59, (u32)&D_09D29538_em59, (u32)&D_09D29298_em59,
-    (u32)&D_09D29298_em59, (u32)&D_09D29298_em59, (u32)&D_09D29298_em59, (u32)&D_09D29298_em59,
-    (u32)&D_09D29298_em59, (u32)&D_09D29298_em59, (u32)&D_09D29298_em59, (u32)&D_09D29298_em59,
-    (u32)&D_09D29298_em59, (u32)&D_09D29298_em59,
+UnkRec88 D_09D29538_em59 = {
+    { -1, &D_09D294E8_em59 },
+    /* word 4 of entry 59 of the records at 0x09BB8B08 points here (func_09ABE400/09ABE5C8_game_task) */
+    {
+        &D_09D29298_em59, &D_09D29298_em59, &D_09D29298_em59, &D_09D29298_em59,
+        &D_09D29368_em59, &D_09D29298_em59, &D_09D29450_em59, &D_09D29298_em59,
+        &D_09D29298_em59, &D_09D29298_em59, &D_09D29298_em59, &D_09D29298_em59,
+        &D_09D29298_em59, &D_09D29298_em59, &D_09D29298_em59, &D_09D29298_em59,
+        &D_09D29298_em59, &D_09D29298_em59, &D_09D29368_em59, &D_09D29298_em59,
+        &D_09D29538_em59, &D_09D29298_em59, &D_09D29298_em59, &D_09D29298_em59,
+        &D_09D29298_em59, &D_09D29298_em59, &D_09D29298_em59, &D_09D29298_em59,
+        &D_09D29298_em59, &D_09D29298_em59, &D_09D29298_em59, &D_09D29298_em59,
+    },
 };
 
 u32 D_09D295C0_em59[12] = {
