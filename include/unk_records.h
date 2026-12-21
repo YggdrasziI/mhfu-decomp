@@ -117,4 +117,57 @@ typedef struct {
     signed char unk1;
 } UnkRec2_A;
 
+/* 0x1D0-byte monster record, 90 of them at 0x09BB89B0 (one per monster kind, as
+ * D_09BB8830[90]). Fields from the code that reads table[i].field through the
+ * labels of record 0 (linker aliases of game_task):
+ * f32 0x00-0x10/0x20-0x30 func_09AB1420; 0x40 func_09AAEC60, func_09AC6A60, em17/33/40/75/83;
+ * 0x44/0x48 func_09AC5130, func_09A86F90; 0x4C func_09ACD3F0; 0x50 collision records
+ * func_09A84AF0; 0x54 func_08865D54; 0x56 func_09AC4D30; 0x5C bits func_0886D5E4;
+ * 0x60 func_09AC7378; 0xA0 func_09AC73B0; 0x108 func_09AD8358; 0x10C rows func_09C43458_game_sub;
+ * 0x110-0x141 five 10-byte {s16..} records func_09ACC020, func_09AC9A20/9A58/9A90;
+ * 0x146/0x148 s16 (0x148 timer of em33/40/54/83); 0x14A-0x153 bytes func_09AC8350,
+ * func_09AD81B0, func_09AD07B8, func_09AD3238; 0x154 s16 func_09ADF758; 0x158 list table
+ * func_09AB9070; 0x15C groups func_09ABE400; 0x160 func_09AC2FE8; 0x164-0x1A4 tables chosen by
+ * game mode func_09ABAAC0; 0x1A8-0x1C0 func_09AD4C80, func_09AC5B30, func_09AD2B18,
+ * func_09AC90C0, func_09AD52C8, text_09AD0A38/0B88; 0x1C4 id list func_09ABE788.
+ * Fields read by no code stay u32. */
+typedef struct {
+    float unk0[5];
+    unsigned int unk14[3];
+    float unk20[5];
+    unsigned int unk34[3];
+    float unk40[4];
+    void *unk50;
+    unsigned short unk54;
+    signed char unk56;
+    unsigned char unk57;
+    unsigned int unk58;
+    unsigned char unk5C[4];
+    unsigned int unk60[16];
+    float unkA0[16];
+    unsigned int unkE0[10];
+    float unk108;
+    void *unk10C;
+    signed short unk110[25];
+    signed short unk142;
+    signed short unk144;
+    signed short unk146;
+    signed short unk148;
+    signed char unk14A;
+    unsigned char unk14B;
+    signed char unk14C[5];
+    unsigned char unk151;
+    signed char unk152;
+    signed char unk153;
+    signed short unk154;
+    unsigned short unk156;
+    void *unk158;
+    void *unk15C;
+    void *unk160;
+    void *unk164[17];
+    void *unk1A8[7];
+    void *unk1C4;
+    unsigned int unk1C8[2];
+} UnkRec1D0_A;
+
 #endif

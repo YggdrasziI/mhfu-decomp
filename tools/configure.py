@@ -263,7 +263,8 @@ def source_module(source: str) -> str:
 def undefined_symbols(module: project.Module) -> list[Path]:
     """Symbol files passed to ld for one module: the two splat writes (its yaml options),
     then config/<version>/<module>.aliases.ld if present (hand-written `a = b;` lines for
-    symbols a C++ unit emits under another name, such as a pointer to member)."""
+    symbols a C++ unit emits under another name, such as a pointer to member, and
+    `label = base + offset;` lines for labels inside a global the C defines whole)."""
     options = split_options(module.splat)
     files = [Path(options[k]) for k in ("undefined_syms_auto_path", "undefined_funcs_auto_path")]
     aliases = config_dir / f"{module.name}.aliases.ld"
@@ -290,6 +291,33 @@ def function_vram(path: Path) -> int:
     return int(m.group(1), 16) if m else 0
 
 
+def interior_labels(module: str) -> dict[str, str]:
+    """Labels of the module's aliases file written `label = base + offset;`: field
+    references the C defines as part of one larger global (alias -> base)."""
+    path = ROOT / config_dir / f"{module}.aliases.ld"
+    if not path.is_file():
+        return {}
+    return {m.group(1): m.group(2) for m in
+            re.finditer(r"^(\w+) = (\w+) \+ 0x[0-9A-Fa-f]+;", path.read_text(), re.M)}
+
+
+def merge_interior_labels(module: str, text: str) -> str:
+    """Data of the target with each interior label folded into its base symbol, as the
+    C defines them: the alias labels go, and the base ends where its last alias ended."""
+    aliases = interior_labels(module)
+    for base in set(aliases.values()):
+        names = {base} | {a for a, b in aliases.items() if b == base}
+        ends = [m for m in re.finditer(r"^enddlabel (\w+)\n", text, re.M) if m.group(1) in names]
+        if not ends:
+            continue
+        last = ends[-1].start()
+        head = re.sub(r"^(d|endd)label (\w+)\n",
+                      lambda m: "" if m.group(2) in names and m.group(0) != f"dlabel {base}\n"
+                      else m.group(0), text[:last], flags=re.M)
+        text = head + f"enddlabel {base}\n" + text[ends[-1].end():]
+    return text
+
+
 def write_target_asm(module: str, unit: str) -> Path | None:
     """Assembly of the original functions of one C unit, in address order, then the
     data splat wrote for it (`.data, <unit>` entries and the like), so that objdiff
@@ -311,6 +339,7 @@ def write_target_asm(module: str, unit: str) -> Path | None:
     # `nonmatching` would add a `D_x.NON_MATCHING` symbol objdiff counts as unmatched data)
     data_text = [re.sub(r'^(\.include "macro\.inc"|nonmatching \S+)\n', "", f.read_text(), flags=re.M)
                  for f in data]
+    data_text = [merge_interior_labels(module, t) for t in data_text]
     text = "\n".join(lines + [(ROOT / f).read_text() for f in funcs] + data_text) + "\n"
     # Jump tables: the compiler's object refers to `function + offset`, GNU as would
     # turn a local label into `.text + offset`, and objdiff compares the addends as
