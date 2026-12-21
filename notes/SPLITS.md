@@ -215,6 +215,34 @@ What rules each one out, or not:
   loop, every GCC 4.x build after it. It may come from another object or another
   option.
 
+### Per block (2026-12-21)
+
+Probe `tools/probes/lib_blocks.c`, 11 small functions taken from each block.
+GCC 4.1.0 (ps2dev patch, Windows build of the `Windows psp-gcc build` workflow) with
+`-G0 -mpreferred-stack-boundary=4 -mexplicit-relocs`; GCC 3.3.3 is `psp-gcc-1.3.1`
+(`Compiler probe` workflow); SNC is `pspsnc_1.2.7503.0`.
+
+| Block | Function | 4.1.0 | 3.3.3 | SNC |
+|---|---|---|---|---|
+| C library | `func_08804564` (`sceIoRename` wrapper, no tail jump) | `-O1`, `-O2 -fno-optimize-sibling-calls` | `-O1`, `-O2`, `-Os` | `-O2`, `-O3` |
+| soft float | `func_08905268` (16-byte record to a packer) | `-O2`, `-Os` | no | no |
+| soft float | `func_089066B0` (24-byte record to a packer) | no: one move scheduled before the first store | no | no |
+| command list | `func_08907638`, `func_08907664`, `func_089076B8`, `func_089077E0` | no | no | no |
+| command list | `func_08907774` (call with 0, no tail jump) | `-O1`, `-O2 -fno-optimize-sibling-calls` | `-O1`, `-O2`, `-Os` | no |
+| display list | `func_08909770` (3 stores under a null test) | `-O1` | `-O1` | `-O2`, `-O3` |
+| display list | `func_0890978C` (call with 0xFFFF, no tail jump) | `-O1`, `-O2 -fno-optimize-sibling-calls` | `-O1`, `-O2`, `-Os` | `-O2`, `-O3` |
+| display list | `func_0890ABB8` (16-bit read, shared epilogue) | no (the epilogue is duplicated) | `-O2` | no |
+
+- The blocks were not all built the same way: the probe of the first region
+  (4.1.0 `-O2`, tail jumps) and these wrappers (no tail jump: `-O1` or
+  sibling calls off) cannot come from one compiler with one set of flags.
+- The soft-float packers have the shape of libgcc `fp-bit.c` (`__make_fp`,
+  `__make_dp`: a record of class, sign, exponent and fraction passed by address);
+  hypothesis, from the shape only.
+- The command-list functions (`$t0`-`$t5` and `$a3` chosen before `$v0`/`$v1`;
+  `func_08907220` reads `$s0` without setting it) match no compiler tried. They may
+  be hand-written assembly or come from another compiler (hypothesis).
+
 Other hints that these regions are libraries (not proven): C string functions at
 0x0880ED04-0x0880EE10; `.data` starts with libc strings (`"_exit"`,
 `"libc:%s: should be called from main thread\n"` at 0x0890F900 and 0x0890F908); the
