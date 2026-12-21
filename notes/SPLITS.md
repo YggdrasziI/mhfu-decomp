@@ -171,9 +171,16 @@ bucket, `func_0880EDF8` string length). 2026-11-11:
 | `psp-gcc-1.3.1` (GCC 3.3.3, allegrex 2.2.1), decomp.me archive | `-O1`, `-O2`, `-O3`, `-Os` (with `-G0`), `-O2 -G0 -fno-optimize-sibling-calls` | **1/5 at `-O2`**: `func_0880B420` identical; `func_0880C53C` identical but for 2 swapped instructions |
 | `psp-gcc-1.7.1` (GCC 3.3.3, allegrex 2.2.2), assembler of 1.3.1 | same | same output as 1.3.1 |
 | pspdev `psp-gcc` 15.2.0 (release v20261101, homebrew), 2026-11-12 | `-O1`, `-O2`, `-O3`, `-Os` (with `-G0`), `-O2 -G0 -fno-schedule-insns2` | **1/5 at `-O2`, `-O3`**: `func_0880C578` identical (the tail jump GCC 3.3.3 misses); `func_0880B420`, identical with 3.3.3, differs at 2 of 3 instructions |
+| GCC 4.3.2, 4.5.3 (binutils 2.16.1) and 4.6.3 (binutils 2.22) + pspdev/psptoolchain patches (commits `00f2bb1e29`, `ee6481f229`, `7d59441b96`), 2026-12-21 | `-O1`, `-O2`, `-O3`, `-Os` (with `-G0`), `-mpreferred-stack-boundary=4`, `-mtune=r4000` | 4.3.2: **2/5 at `-O2`** (`func_0880B420`, `func_0880C578`); 4.5.3 and 4.6.3 at most 2/5 and lose `func_0880B420` |
+| GCC 4.0.2 + ps2dev psptoolchain patch `65aaa94632` (2007, with `-mpreferred-stack-boundary`), Sony assembler of `psp-gcc-1.3.1`, 2026-12-21 | `-O1`, `-O2`, `-Os` (with `-G0`), `-mpreferred-stack-boundary=4`, `-mexplicit-relocs`, `-mtune=r4000` | **3/5 at `-O2 -G0 -mpreferred-stack-boundary=4 -mexplicit-relocs`** (all but `func_0880D97C`, `func_0880EDF8`) |
+| GCC 4.1.0 + ps2dev psptoolchain patch `7be303fec4` (`gcc-4.1.0-PSP.patch`), Sony assembler of `psp-gcc-1.3.1`, 2026-12-21 | same | **4/5 at `-O2 -G0 -mpreferred-stack-boundary=4 -mexplicit-relocs`** (with or without `-mtune=r4000`): all but `func_0880EDF8`; without `-mexplicit-relocs` the globals come out as `lui`/`lw 0(reg)` pairs (`func_0880B420` differs) |
 
 psp-gcc is Linux-only (32-bit x86): it runs in the manual `Compiler probe` workflow
 (`.github/workflows/probe.yml`, inputs `compiler`, `as_from`, `probe`, `flags`).
+The GCC 4.x builds come from the manual `Old psp-gcc probe` workflow
+(`.github/workflows/gcc-probe.yml`): a GNU GCC release with the public Allegrex
+patch of pspdev/psptoolchain or of its ps2dev svn mirror, only `cc1` and the
+driver, built in an Ubuntu 14.04 container.
 
 What rules each one out, or not:
 
@@ -193,10 +200,20 @@ What rules each one out, or not:
   `func_0880C578` into `j sceKernelCpuResumeIntr` (the original has no frame at
   all there), even at `-O3`. A later GCC (one that emits MIPS sibling calls) is
   the next candidate; none is in the decomp.me archive. pspdev GCC 15.2.0 gives
-  that tail jump but loses the global getter and the four others: the original
-  sits between the two, a GCC later than 3.3.3 and much older than 15 (hypothesis).
-- `func_0880D97C` and `func_0880EDF8` still differ in register choice with every
-  compiler; their source shape may be wrong too.
+  that tail jump but loses the global getter and the four others.
+- **GCC 4.1.0 with the ps2dev Allegrex patch** (2026-12-21), at
+  `-O2 -G0 -mpreferred-stack-boundary=4 -mexplicit-relocs`, gives 4 of the 5
+  functions byte for byte, with the Sony assembler of `psp-gcc-1.3.1`: the
+  16-byte frame with `$ra` at 0, the tail jump and the `%hi`/`%lo` global
+  accesses. GCC 4.0.2 with the same flags gives 3/5, GCC 4.3.2 2/5 (its frame
+  layout differs). The compiler of this function sample is therefore a GCC 4.0 or
+  4.1 Allegrex build; whether Sony's own build differs elsewhere is not known. It is
+  the working candidate, not a proof for the whole region: other objects of the
+  library may have been built with other flags.
+- `func_0880EDF8` (string length) differs with every build and with five source
+  shapes (`-DSTRLEN=<n>` in the probe): the original computes `s + 1` before the
+  loop, every GCC 4.x build after it. It may come from another object or another
+  option.
 
 Other hints that these regions are libraries (not proven): C string functions at
 0x0880ED04-0x0880EE10; `.data` starts with libc strings (`"_exit"`,
