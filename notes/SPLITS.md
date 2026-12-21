@@ -279,6 +279,30 @@ bytes), drafted by m2c and compiled with GCC 4.1.0 `-O2`: 10 identical, all from
 0x08807C28 on, most of them in 0x0880B42C-0x0880E880, the part where the first
 probe matched too.
 
+Agents on 0x0880B438-0x0880F68C (66 functions, 2026-12-21): 5 at 100 % with GCC
+4.1.0 `-O2`; the other 61 stay in assembly. The original has what this GCC 4.1.0
+build never emits:
+
+- `ins rd, $zero, pos, n` for bit clears (`x & ~3`, `flags &= ~0x1000`): 4.1.0
+  gives `and`/`andi` (a bitfield store of 0 gives `ins` for widths over 1 only);
+- `madd`/`msub` with `mtlo` for `a * b + c` (mprec multiply-add, strtol);
+- `movn`/`movz` (4.1.0 emits them only with `-mips32r2`);
+- shifts for signed `/ 4`, `% 32` and a multiply for `/ 9`: 4.1.0 with the
+  default tune emits `div` (the shift forms come with `-mtune=r4000`);
+- argument copies placed between the prologue stores, and return values kept in
+  `$v1`/`$a1` with a shared epilogue.
+
+Probe `tools/probes/lib_stdio.c` (7 functions of 0x0880DA44-0x0880EB20): GCC
+4.1.0, 4.3.2, 4.5.3, 4.6.3 (pspdev/ps2dev Allegrex patches) at `-O2`, `-O2` with
+the project flags, `-Os`, `-O1`: 0/7 each, and none of them emits `ins` there.
+4.3.2 places the argument copies between the prologue stores like the original.
+So most of this region comes from another build (hypothesis: the SDK's own
+compiler for its C library), as does the start of the region.
+
+Split fixes: 0x0880C690-0x0880C7E0, 0x0880F32C-0x0880F394 and
+0x0880F404-0x0880F5E4 are one function each (a `j` inside the function had been
+taken for a function start).
+
 Other hints that these regions are libraries (not proven): C string functions at
 0x0880ED04-0x0880EE10; `.data` starts with libc strings (`"_exit"`,
 `"libc:%s: should be called from main thread\n"` at 0x0890F900 and 0x0890F908); the
@@ -293,6 +317,7 @@ bounds are hypotheses until neighbours are split.
 |---|---|---|---|
 | `gcc/unit_0880B420` | 0x0880B420-0x0880B42C | 1 function (global getter), GCC 4.1.0 `-O2` | 100 % |
 | `gcc/unit_0880455C` ... `gcc/unit_08804670` | 0x0880455C-0x08804678 | 12 one-instruction stubs, one unit each (`return 1;`, eleven `return -1;`: 0880455C, 08804580-088045C0, 08804658, 08804670), GCC 4.1.0 `-O2` | 100 % |
+| `gcc/unit_0880B50C`, `gcc/unit_0880CC64`, `gcc/unit_0880CC6C`, `gcc/unit_0880CC84`, `gcc/unit_0880D744` | 0x0880B50C-0x0880D808 | 5 functions of the C library, one unit each, GCC 4.1.0 `-O2` (B50C: unsigned short flags field, the no-stat path as a goto into the failed-stat block; CC64/CC6C: `__builtin_clz`, `__builtin_ctz` give `clz` and `bitrev` + `clz`; D744: address-taken locals take stack slots in declaration order) | 100 % |
 | `gcc/unit_08807C28`, `gcc/unit_08808BA4`, `gcc/unit_0880B42C`, `gcc/unit_0880B474`, `gcc/unit_0880B6B4`, `gcc/unit_0880B6E0`, `gcc/unit_0880E750`, `gcc/unit_0880E7B8`, `gcc/unit_0880E7D8`, `gcc/unit_0880E878` | 0x08807C28-0x0880E880 | 10 small functions, one unit each, from m2c drafts (calls through func_0880B368, whose result is passed on; func_0880B42C returns the address of D_089104C4 and ignores its argument), GCC 4.1.0 `-O2` | 100 % |
 | `gcc/unit_0880C53C` | 0x0880C53C-0x0880C578 | 1 function (interrupts suspended, nesting counter), GCC 4.1.0 `-O2` | 100 % |
 | `gcc/unit_0880C578` | 0x0880C578-0x0880C5A0 | 1 function (counter down, interrupts resumed at 0: tail jump), GCC 4.1.0 `-O2` | 100 % |
