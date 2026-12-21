@@ -54,13 +54,15 @@ jobs:
           cd /tmp
 
           mkdir gb && cd gb
-          CC=$host-gcc CFLAGS="$HF" CC_FOR_BUILD=gcc MAKEINFO=true ../gcc-$gv/configure \
+          # host compiler found by its prefix; generator programs built with the native gcc
+          CFLAGS="$HF" CC_FOR_BUILD=gcc MAKEINFO=true ../gcc-$gv/configure \
             --build=x86_64-linux-gnu --host=$host --target=psp --prefix=/opt/psp \
             --enable-languages=c --with-newlib --without-headers --disable-shared \
             --disable-libssp --disable-nls --disable-threads >/dev/null
-          make -j4 configure-gcc all-build-libiberty all-libiberty all-libcpp MAKEINFO=true \
+          make -j4 configure-gcc all-build-libiberty all-libiberty all-libcpp MAKEINFO=true CC_FOR_BUILD=gcc \
             >/dev/null 2>libs.err || { tail -n 60 libs.err; exit 1; }
-          make -j4 -C gcc cc1.exe xgcc.exe MAKEINFO=true >/dev/null 2>gcc.err \
+          grep -E "^(CC|CC_FOR_BUILD|BUILD_CFLAGS) *=" gcc/Makefile
+          make -j4 -C gcc cc1.exe xgcc.exe MAKEINFO=true CC_FOR_BUILD=gcc >/dev/null 2>gcc.err \
             || { tail -n 80 gcc.err; exit 1; }
           cp gcc/cc1.exe /out/cc1.exe
           cp gcc/xgcc.exe /out/psp-gcc.exe
