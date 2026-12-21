@@ -6,17 +6,12 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-/* D_089A880A (0x089A880A) is inside the global before it */
-/* D_089A8822 (0x089A8822) is inside the global before it */
-/* D_089A8826 (0x089A8826) is inside the global before it */
-/* D_089A882A (0x089A882A) is inside the global before it */
-/* D_089A882E (0x089A882E) is inside the global before it */
-/* D_089A883A (0x089A883A) is inside the global before it */
-/* D_089A8842 (0x089A8842) is inside the global before it */
-/* D_089A8846 (0x089A8846) is inside the global before it */
+u8 D_089A8808[2] __attribute__((aligned(8))) = {
+    0x18, 0x00,
+};
 
-u32 D_089A8808[1] __attribute__((aligned(8))) = {
-    0x002C0018,
+u8 D_089A880A[2] __attribute__((aligned(1))) = {
+    0x2C, 0x00,
 };
 
 u32 D_089A880C[5] = {
@@ -24,23 +19,50 @@ u32 D_089A880C[5] = {
     0x00090074,
 };
 
-u32 D_089A8820[1] = {
-    0x003E0020,
+u8 D_089A8820[2] = {
+    0x20, 0x00,
 };
 
-u32 D_089A8824[1] = {
-    0x00400038,
+u8 D_089A8822[2] __attribute__((aligned(1))) = {
+    0x3E, 0x00,
 };
 
-u32 D_089A8828[1] = {
-    0x001000D8,
+u8 D_089A8824[2] = {
+    0x38, 0x00,
 };
 
-u32 D_089A882C[3] = {
-    0x00100010, 0x00A80010, 0x004001C0,
+u8 D_089A8826[2] __attribute__((aligned(1))) = {
+    0x40, 0x00,
 };
 
-u32 D_089A8838[6] = {
-    0x004000AC, 0x00B200FE, 0x00C200FE, 0x009000FE,
-    0x0030002C, 0x000E0188,
+u8 D_089A8828[2] = {
+    0xD8, 0x00,
+};
+
+u8 D_089A882A[2] __attribute__((aligned(1))) = {
+    0x10, 0x00,
+};
+
+u8 D_089A882C[2] = {
+    0x10, 0x00,
+};
+
+u8 D_089A882E[10] __attribute__((aligned(1))) = {
+    0x10, 0x00, 0x10, 0x00, 0xA8, 0x00, 0xC0, 0x01, 0x40, 0x00,
+};
+
+u8 D_089A8838[2] = {
+    0xAC, 0x00,
+};
+
+u8 D_089A883A[8] __attribute__((aligned(1))) = {
+    0x40, 0x00, 0xFE, 0x00, 0xB2, 0x00, 0xFE, 0x00,
+};
+
+u8 D_089A8842[4] __attribute__((aligned(1))) = {
+    0xC2, 0x00, 0xFE, 0x00,
+};
+
+u8 D_089A8846[10] __attribute__((aligned(1))) = {
+    0x90, 0x00, 0x2C, 0x00, 0x30, 0x00, 0x88, 0x01, 0x0E, 0x00,
 };

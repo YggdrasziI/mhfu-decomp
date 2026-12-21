@@ -73,8 +73,6 @@ extern u32 D_09CEADA0_game_sub[6];
 extern u32 D_09CEADD8_game_sub[14];
 extern u32 D_09CEAE10_game_sub[14];
 extern u32 D_09CEAE48_game_sub[8];
-/* D_09CEABE9_game_sub (0x09CEABE9) is inside the global before it */
-/* D_09CEABEA_game_sub (0x09CEABEA) is inside the global before it */
 
 u32 D_09CEA01C_game_sub[1] = {
     0x00000000,
@@ -464,9 +462,17 @@ u32 D_09CEABD0_game_sub[6] = {
     0xBF800000, 0x00000000,
 };
 
-u32 D_09CEABE8_game_sub[6] = {
-    0x3F3F3FFF, 0xFFFFFFBF, 0xBFFF3F3F, 0x3FBFFF3F,
-    0xFF3FBFFF, 0xBFFF3FBF,
+u8 D_09CEABE8_game_sub[1] = {
+    0xFF,
+};
+
+u8 D_09CEABE9_game_sub[1] __attribute__((aligned(1))) = {
+    0x3F,
+};
+
+u8 D_09CEABEA_game_sub[22] __attribute__((aligned(1))) = {
+    0x3F, 0x3F, 0xBF, 0xFF, 0xFF, 0xFF, 0x3F, 0x3F, 0xFF, 0xBF, 0x3F, 0xFF,
+    0xBF, 0x3F, 0xFF, 0xBF, 0x3F, 0xFF, 0xBF, 0x3F, 0xFF, 0xBF,
 };
 
 u32 D_09CEAC00_game_sub[18] = {

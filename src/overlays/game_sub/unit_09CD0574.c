@@ -6,14 +6,6 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-/* D_09CD059A_game_sub (0x09CD059A) is inside the global before it */
-/* D_09CD059D_game_sub (0x09CD059D) is inside the global before it */
-/* D_09CD059E_game_sub (0x09CD059E) is inside the global before it */
-/* D_09CD059F_game_sub (0x09CD059F) is inside the global before it */
-/* D_09CD05A2_game_sub (0x09CD05A2) is inside the global before it */
-/* D_09CD05BA_game_sub (0x09CD05BA) is inside the global before it */
-/* D_09CD05BE_game_sub (0x09CD05BE) is inside the global before it */
-
 u32 D_09CD0574_game_sub[1] = {
     0x00000000,
 };
@@ -34,16 +26,36 @@ u32 D_09CD0590_game_sub[2] = {
     0x09C1FBD0, 0x00000000,
 };
 
-u32 D_09CD0598_game_sub[1] = {
-    0x00200158,
+u8 D_09CD0598_game_sub[2] = {
+    0x58, 0x01,
 };
 
-u32 D_09CD059C_game_sub[1] = {
-    0x03050E0E,
+u8 D_09CD059A_game_sub[2] __attribute__((aligned(1))) = {
+    0x20, 0x00,
 };
 
-u32 D_09CD05A0_game_sub[1] = {
-    0x00060010,
+u8 D_09CD059C_game_sub[1] = {
+    0x0E,
+};
+
+u8 D_09CD059D_game_sub[1] __attribute__((aligned(1))) = {
+    0x0E,
+};
+
+u8 D_09CD059E_game_sub[1] __attribute__((aligned(1))) = {
+    0x05,
+};
+
+u8 D_09CD059F_game_sub[1] __attribute__((aligned(1))) = {
+    0x03,
+};
+
+u8 D_09CD05A0_game_sub[2] = {
+    0x10, 0x00,
+};
+
+u8 D_09CD05A2_game_sub[2] __attribute__((aligned(1))) = {
+    0x06, 0x00,
 };
 
 u32 D_09CD05A4_game_sub[1] = {
@@ -58,14 +70,22 @@ u32 D_09CD05B0_game_sub[2] = {
     0x7E732520, 0x00303043,
 };
 
-u32 D_09CD05B8_game_sub[1] = {
-    0x00CC00D8,
+u8 D_09CD05B8_game_sub[2] = {
+    0xD8, 0x00,
 };
 
-u32 D_09CD05BC_game_sub[9] = {
-    0x00400100, 0x00000E0E, 0x00D500E0, 0x00000010,
-    0x00CC0100, 0x004000D8, 0x00000E0E, 0x00D50108,
-    0x00000010,
+u8 D_09CD05BA_game_sub[2] __attribute__((aligned(1))) = {
+    0xCC, 0x00,
+};
+
+u8 D_09CD05BC_game_sub[2] = {
+    0x00, 0x01,
+};
+
+u8 D_09CD05BE_game_sub[34] __attribute__((aligned(1))) = {
+    0x40, 0x00, 0x0E, 0x0E, 0x00, 0x00, 0xE0, 0x00, 0xD5, 0x00, 0x10, 0x00,
+    0x00, 0x00, 0x00, 0x01, 0xCC, 0x00, 0xD8, 0x00, 0x40, 0x00, 0x0E, 0x0E,
+    0x00, 0x00, 0x08, 0x01, 0xD5, 0x00, 0x10, 0x00, 0x00, 0x00,
 };
 
 u32 D_09CD05E0_game_sub[2] = {

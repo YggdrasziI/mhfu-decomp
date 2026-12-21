@@ -18,55 +18,22 @@ extern char D_089ACFE0[];
 extern char D_089ACFEC[];
 extern char D_09B050F0[];
 extern char D_09B051C8[];
-/* D_08938656 (0x08938656) is inside the global before it */
-/* D_0893865A (0x0893865A) is inside the global before it */
-/* D_0893867E (0x0893867E) is inside the global before it */
-/* D_08938682 (0x08938682) is inside the global before it */
-/* D_0893868A (0x0893868A) is inside the global before it */
-/* D_089386F2 (0x089386F2) is inside the global before it */
-/* D_089386F6 (0x089386F6) is inside the global before it */
-/* D_089386FE (0x089386FE) is inside the global before it */
-/* D_08938702 (0x08938702) is inside the global before it */
-/* D_08938706 (0x08938706) is inside the global before it */
-/* D_0893870A (0x0893870A) is inside the global before it */
-/* D_0893870E (0x0893870E) is inside the global before it */
-/* D_08938712 (0x08938712) is inside the global before it */
-/* D_08938716 (0x08938716) is inside the global before it */
-/* D_0893875A (0x0893875A) is inside the global before it */
-/* D_08938861 (0x08938861) is inside the global before it */
-/* D_08938862 (0x08938862) is inside the global before it */
-/* D_08938863 (0x08938863) is inside the global before it */
-/* D_0893AA5D (0x0893AA5D) is inside the global before it */
-/* D_0893AA5E (0x0893AA5E) is inside the global before it */
-/* D_0893ABAD (0x0893ABAD) is inside the global before it */
-/* D_0893ABAE (0x0893ABAE) is inside the global before it */
-/* D_0893ACD2 (0x0893ACD2) is inside the global before it */
-/* D_0893B03A (0x0893B03A) is inside the global before it */
-/* D_0893B042 (0x0893B042) is inside the global before it */
-/* D_0893B046 (0x0893B046) is inside the global before it */
-/* D_0893B049 (0x0893B049) is inside the global before it */
-/* D_0893B04A (0x0893B04A) is inside the global before it */
-/* D_0893B04B (0x0893B04B) is inside the global before it */
-/* D_0893B04E (0x0893B04E) is inside the global before it */
-/* D_0893B052 (0x0893B052) is inside the global before it */
-/* D_0893B05E (0x0893B05E) is inside the global before it */
-/* D_0893B062 (0x0893B062) is inside the global before it */
-/* D_0893B066 (0x0893B066) is inside the global before it */
-/* D_0893B09E (0x0893B09E) is inside the global before it */
-/* D_0893B0F6 (0x0893B0F6) is inside the global before it */
-/* D_0893B0FA (0x0893B0FA) is inside the global before it */
-/* D_0893B0FD (0x0893B0FD) is inside the global before it */
-/* D_0893B0FE (0x0893B0FE) is inside the global before it */
-/* D_0893B0FF (0x0893B0FF) is inside the global before it */
-/* D_0893B102 (0x0893B102) is inside the global before it */
-/* D_0893B166 (0x0893B166) is inside the global before it */
 
-u32 D_08938654[1] = {
-    0x00CC00D8,
+u8 D_08938654[2] = {
+    0xD8, 0x00,
 };
 
-u32 D_08938658[4] = {
-    0x00400100, 0x00000E0E, 0x00D500E0, 0x00000010,
+u8 D_08938656[2] __attribute__((aligned(1))) = {
+    0xCC, 0x00,
+};
+
+u8 D_08938658[2] = {
+    0x00, 0x01,
+};
+
+u8 D_0893865A[14] __attribute__((aligned(1))) = {
+    0x40, 0x00, 0x0E, 0x0E, 0x00, 0x00, 0xE0, 0x00, 0xD5, 0x00, 0x10, 0x00,
+    0x00, 0x00,
 };
 
 u32 D_08938668[5] = {
@@ -74,16 +41,28 @@ u32 D_08938668[5] = {
     0x00007A64,
 };
 
-u32 D_0893867C[1] = {
-    0x00CC00D8,
+u8 D_0893867C[2] = {
+    0xD8, 0x00,
 };
 
-u32 D_08938680[2] = {
-    0x00400100, 0x00000E0E,
+u8 D_0893867E[2] __attribute__((aligned(1))) = {
+    0xCC, 0x00,
 };
 
-u32 D_08938688[2] = {
-    0x00D500E0, 0x00000010,
+u8 D_08938680[2] = {
+    0x00, 0x01,
+};
+
+u8 D_08938682[6] __attribute__((aligned(1))) = {
+    0x40, 0x00, 0x0E, 0x0E, 0x00, 0x00,
+};
+
+u8 D_08938688[2] = {
+    0xE0, 0x00,
+};
+
+u8 D_0893868A[6] __attribute__((aligned(1))) = {
+    0xD5, 0x00, 0x10, 0x00, 0x00, 0x00,
 };
 
 u32 D_08938690[1] = {
@@ -121,44 +100,80 @@ u32 D_089386E8[2] = {
     0x64323025, 0x00000000,
 };
 
-u32 D_089386F0[1] = {
-    0x000C000A,
+u8 D_089386F0[2] = {
+    0x0A, 0x00,
 };
 
-u32 D_089386F4[1] = {
-    0x0018000A,
+u8 D_089386F2[2] __attribute__((aligned(1))) = {
+    0x0C, 0x00,
+};
+
+u8 D_089386F4[2] = {
+    0x0A, 0x00,
+};
+
+u8 D_089386F6[2] __attribute__((aligned(1))) = {
+    0x18, 0x00,
 };
 
 u32 D_089386F8[1] = {
     0x00000014,
 };
 
-u32 D_089386FC[1] = {
-    0x00800030,
+u8 D_089386FC[2] = {
+    0x30, 0x00,
 };
 
-u32 D_08938700[1] = {
-    0x000C0010,
+u8 D_089386FE[2] __attribute__((aligned(1))) = {
+    0x80, 0x00,
 };
 
-u32 D_08938704[1] = {
-    0x00020004,
+u8 D_08938700[2] = {
+    0x10, 0x00,
 };
 
-u32 D_08938708[1] = {
-    0x00100020,
+u8 D_08938702[2] __attribute__((aligned(1))) = {
+    0x0C, 0x00,
 };
 
-u32 D_0893870C[1] = {
-    0x001E00F0,
+u8 D_08938704[2] = {
+    0x04, 0x00,
 };
 
-u32 D_08938710[1] = {
-    0x00040010,
+u8 D_08938706[2] __attribute__((aligned(1))) = {
+    0x02, 0x00,
 };
 
-u32 D_08938714[1] = {
-    0x00F00040,
+u8 D_08938708[2] = {
+    0x20, 0x00,
+};
+
+u8 D_0893870A[2] __attribute__((aligned(1))) = {
+    0x10, 0x00,
+};
+
+u8 D_0893870C[2] = {
+    0xF0, 0x00,
+};
+
+u8 D_0893870E[2] __attribute__((aligned(1))) = {
+    0x1E, 0x00,
+};
+
+u8 D_08938710[2] = {
+    0x10, 0x00,
+};
+
+u8 D_08938712[2] __attribute__((aligned(1))) = {
+    0x04, 0x00,
+};
+
+u8 D_08938714[2] = {
+    0x40, 0x00,
+};
+
+u8 D_08938716[2] __attribute__((aligned(1))) = {
+    0xF0, 0x00,
 };
 
 u32 D_08938718[8] = {
@@ -182,9 +197,13 @@ u32 D_08938750[2] = {
     0x3F800000, 0x3F800000,
 };
 
-u32 D_08938758[6] = {
-    0x007E0100, 0x00000000, 0x007800F0, 0x00000000,
-    0x007E00F0, 0x00000000,
+u8 D_08938758[2] = {
+    0x00, 0x01,
+};
+
+u8 D_0893875A[22] __attribute__((aligned(1))) = {
+    0x7E, 0x00, 0x00, 0x00, 0x00, 0x00, 0xF0, 0x00, 0x78, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0xF0, 0x00, 0x7E, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 
 u32 D_08938770[5] = {
@@ -236,9 +255,22 @@ u32 D_08938858[2] = {
     0x0A0A0B0C, 0x000A0A0A,
 };
 
-u32 D_08938860[7] = {
-    0xFF0000FF, 0x00000000, 0x00000000, 0xFF00D35E,
-    0xFFEE6830, 0xFFF0F0F0, 0xFFF000F0,
+u8 D_08938860[1] = {
+    0xFF,
+};
+
+u8 D_08938861[1] __attribute__((aligned(1))) = {
+    0x00,
+};
+
+u8 D_08938862[1] __attribute__((aligned(1))) = {
+    0x00,
+};
+
+u8 D_08938863[25] __attribute__((aligned(1))) = {
+    0xFF, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x5E, 0xD3, 0x00,
+    0xFF, 0x30, 0x68, 0xEE, 0xFF, 0xF0, 0xF0, 0xF0, 0xFF, 0xF0, 0x00, 0xF0,
+    0xFF,
 };
 
 u32 D_0893887C[1] = {
@@ -896,10 +928,19 @@ u32 D_0893A36C[444] = {
     0x00008001, 0x00500084, 0x00100008, 0x00008001,
 };
 
-u32 D_0893AA5C[11] = {
-    0x01FFFFFF, 0x015D5DFF, 0x018DCB73, 0x01FDB596,
-    0x015DD3FF, 0x01C695B8, 0x01F0DF9B, 0x015D98FF,
-    0x01A493ED, 0x01000000, 0x01A0A0A0,
+u8 D_0893AA5C[1] = {
+    0xFF,
+};
+
+u8 D_0893AA5D[1] __attribute__((aligned(1))) = {
+    0xFF,
+};
+
+u8 D_0893AA5E[42] __attribute__((aligned(1))) = {
+    0xFF, 0x01, 0xFF, 0x5D, 0x5D, 0x01, 0x73, 0xCB, 0x8D, 0x01, 0x96, 0xB5,
+    0xFD, 0x01, 0xFF, 0xD3, 0x5D, 0x01, 0xB8, 0x95, 0xC6, 0x01, 0x9B, 0xDF,
+    0xF0, 0x01, 0xFF, 0x98, 0x5D, 0x01, 0xED, 0x93, 0xA4, 0x01, 0x00, 0x00,
+    0x00, 0x01, 0xA0, 0xA0, 0xA0, 0x01,
 };
 
 u32 D_0893AA88[3] = {
@@ -933,8 +974,17 @@ u32 D_0893AACC[56] = {
     0x019B00DB, 0x019D019C, 0x00DB019E, 0x01F101F2,
 };
 
-u32 D_0893ABAC[4] = {
-    0xFF3742D1, 0xFFD0D010, 0xFF10D0D0, 0xFF10D010,
+u8 D_0893ABAC[1] = {
+    0xD1,
+};
+
+u8 D_0893ABAD[1] __attribute__((aligned(1))) = {
+    0x42,
+};
+
+u8 D_0893ABAE[14] __attribute__((aligned(1))) = {
+    0x37, 0xFF, 0x10, 0xD0, 0xD0, 0xFF, 0xD0, 0xD0, 0x10, 0xFF, 0x10, 0xD0,
+    0x10, 0xFF,
 };
 
 u32 D_0893ABBC[12] = {
@@ -1023,8 +1073,13 @@ u32 D_0893ACC4[3] = {
     0x00040002, 0x00100008, 0x00400020,
 };
 
-u32 D_0893ACD0[4] = {
-    0x0022001C, 0x0022001C, 0x0022001C, 0x0000001C,
+u8 D_0893ACD0[2] = {
+    0x1C, 0x00,
+};
+
+u8 D_0893ACD2[14] __attribute__((aligned(1))) = {
+    0x22, 0x00, 0x1C, 0x00, 0x22, 0x00, 0x1C, 0x00, 0x22, 0x00, 0x1C, 0x00,
+    0x00, 0x00,
 };
 
 u32 D_0893ACE0[8] = {
@@ -1164,32 +1219,64 @@ u32 D_0893B02C[3] = {
     0x00280000, 0x007000E0, 0x00050E0E,
 };
 
-u32 D_0893B038[1] = {
-    0x00300008,
+u8 D_0893B038[2] = {
+    0x08, 0x00,
+};
+
+u8 D_0893B03A[2] __attribute__((aligned(1))) = {
+    0x30, 0x00,
 };
 
 u32 D_0893B03C[1] = {
     0x00000010,
 };
 
-u32 D_0893B040[1] = {
-    0x002800F0,
+u8 D_0893B040[2] = {
+    0xF0, 0x00,
 };
 
-u32 D_0893B044[1] = {
-    0x00E000E8,
+u8 D_0893B042[2] __attribute__((aligned(1))) = {
+    0x28, 0x00,
 };
 
-u32 D_0893B048[1] = {
-    0x01050E0E,
+u8 D_0893B044[2] = {
+    0xE8, 0x00,
 };
 
-u32 D_0893B04C[1] = {
-    0x004000FC,
+u8 D_0893B046[2] __attribute__((aligned(1))) = {
+    0xE0, 0x00,
 };
 
-u32 D_0893B050[1] = {
-    0x000D0010,
+u8 D_0893B048[1] = {
+    0x0E,
+};
+
+u8 D_0893B049[1] __attribute__((aligned(1))) = {
+    0x0E,
+};
+
+u8 D_0893B04A[1] __attribute__((aligned(1))) = {
+    0x05,
+};
+
+u8 D_0893B04B[1] __attribute__((aligned(1))) = {
+    0x01,
+};
+
+u8 D_0893B04C[2] = {
+    0xFC, 0x00,
+};
+
+u8 D_0893B04E[2] __attribute__((aligned(1))) = {
+    0x40, 0x00,
+};
+
+u8 D_0893B050[2] = {
+    0x10, 0x00,
+};
+
+u8 D_0893B052[2] __attribute__((aligned(1))) = {
+    0x0D, 0x00,
 };
 
 u32 D_0893B054[1] = {
@@ -1200,16 +1287,28 @@ u32 D_0893B058[1] = {
     0x8000C040,
 };
 
-u32 D_0893B05C[1] = {
-    0x00000000,
+u8 D_0893B05C[2] = {
+    0x00, 0x00,
 };
 
-u32 D_0893B060[1] = {
-    0x00000000,
+u8 D_0893B05E[2] __attribute__((aligned(1))) = {
+    0x00, 0x00,
 };
 
-u32 D_0893B064[1] = {
-    0x002F0100,
+u8 D_0893B060[2] = {
+    0x00, 0x00,
+};
+
+u8 D_0893B062[2] __attribute__((aligned(1))) = {
+    0x00, 0x00,
+};
+
+u8 D_0893B064[2] = {
+    0x00, 0x01,
+};
+
+u8 D_0893B066[2] __attribute__((aligned(1))) = {
+    0x2F, 0x00,
 };
 
 u32 D_0893B068[10] = {
@@ -1222,8 +1321,12 @@ u32 D_0893B090[1] = {
     0x002800E8,
 };
 
-u32 D_0893B094[4] = {
-    0x00C000F0, 0x00000E0E, 0x003200F0, 0x00000010,
+u8 D_0893B094[10] = {
+    0xF0, 0x00, 0xC0, 0x00, 0x0E, 0x0E, 0x00, 0x00, 0xF0, 0x00,
+};
+
+u8 D_0893B09E[6] __attribute__((aligned(1))) = {
+    0x32, 0x00, 0x10, 0x00, 0x00, 0x00,
 };
 
 u32 D_0893B0A4[5] = {
@@ -1246,20 +1349,44 @@ u32 D_0893B0E0[5] = {
     0x8000C040,
 };
 
-u32 D_0893B0F4[1] = {
-    0x00980098,
+u8 D_0893B0F4[2] = {
+    0x98, 0x00,
 };
 
-u32 D_0893B0F8[1] = {
-    0x002000B0,
+u8 D_0893B0F6[2] __attribute__((aligned(1))) = {
+    0x98, 0x00,
 };
 
-u32 D_0893B0FC[1] = {
-    0x00020E0E,
+u8 D_0893B0F8[2] = {
+    0xB0, 0x00,
 };
 
-u32 D_0893B100[1] = {
-    0x00A200A4,
+u8 D_0893B0FA[2] __attribute__((aligned(1))) = {
+    0x20, 0x00,
+};
+
+u8 D_0893B0FC[1] = {
+    0x0E,
+};
+
+u8 D_0893B0FD[1] __attribute__((aligned(1))) = {
+    0x0E,
+};
+
+u8 D_0893B0FE[1] __attribute__((aligned(1))) = {
+    0x02,
+};
+
+u8 D_0893B0FF[1] __attribute__((aligned(1))) = {
+    0x00,
+};
+
+u8 D_0893B100[2] = {
+    0xA4, 0x00,
+};
+
+u8 D_0893B102[2] __attribute__((aligned(1))) = {
+    0xA2, 0x00,
 };
 
 u32 D_0893B104[1] = {
@@ -1290,8 +1417,12 @@ u32 D_0893B158[3] = {
     0x00280048, 0x00400100, 0x00000E0E,
 };
 
-u32 D_0893B164[1] = {
-    0x00310050,
+u8 D_0893B164[2] = {
+    0x50, 0x00,
+};
+
+u8 D_0893B166[2] __attribute__((aligned(1))) = {
+    0x31, 0x00,
 };
 
 u32 D_0893B168[1] = {

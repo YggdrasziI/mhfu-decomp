@@ -6,14 +6,17 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-/* D_09A60C09_option_task (0x09A60C09) is inside the global before it */
-
 u32 D_09A60C00_option_task[2] __attribute__((aligned(8))) = {
     0x00000000, 0x00000000,
 };
 
-u32 D_09A60C08_option_task[4] = {
-    0x03010000, 0x07000700, 0x01000100, 0x00000100,
+u8 D_09A60C08_option_task[1] = {
+    0x00,
+};
+
+u8 D_09A60C09_option_task[15] __attribute__((aligned(1))) = {
+    0x00, 0x01, 0x03, 0x00, 0x07, 0x00, 0x07, 0x00, 0x01, 0x00, 0x01, 0x00,
+    0x01, 0x00, 0x00,
 };
 
 u32 D_09A60C18_option_task[10] = {

@@ -33,8 +33,6 @@ extern u32 D_09BFECD0_game_task[2];
 extern u32 D_09BFECD8_game_task[2];
 extern u32 D_09BFECE0_game_task[2];
 extern u32 D_09BFECE8_game_task[2];
-/* D_09BFED59_game_task (0x09BFED59) is inside the global before it */
-/* D_09BFED5A_game_task (0x09BFED5A) is inside the global before it */
 
 u32 D_09BFE140_game_task[20] __attribute__((aligned(8))) = {
     0x0001007E, 0x00000000, 0x00000000, 0x41F00000,
@@ -339,8 +337,17 @@ u32 D_09BFED48_game_task[4] = {
     0x00030020, 0x00040020, 0x00050020, 0x00000000,
 };
 
-u32 D_09BFED58_game_task[4] = {
-    0x48FFFFFF, 0x41A74848, 0x3F3F3F41, 0x00000000,
+u8 D_09BFED58_game_task[1] = {
+    0xFF,
+};
+
+u8 D_09BFED59_game_task[1] __attribute__((aligned(1))) = {
+    0xFF,
+};
+
+u8 D_09BFED5A_game_task[14] __attribute__((aligned(1))) = {
+    0xFF, 0x48, 0x48, 0x48, 0xA7, 0x41, 0x41, 0x3F, 0x3F, 0x3F, 0x00, 0x00,
+    0x00, 0x00,
 };
 
 u32 D_09BFED68_game_task[4] = {

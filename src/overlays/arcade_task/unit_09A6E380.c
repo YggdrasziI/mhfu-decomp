@@ -6,10 +6,6 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-/* D_09A6E501_arcade_task (0x09A6E501) is inside the global before it */
-/* D_09A6E50A_arcade_task (0x09A6E50A) is inside the global before it */
-/* D_09A6E50E_arcade_task (0x09A6E50E) is inside the global before it */
-
 u32 D_09A6E380_arcade_task[96] __attribute__((aligned(8))) = {
     0x00000002, 0x00008000, 0x00000002, 0x00002800,
     0x00000002, 0x00004800, 0x00000002, 0x00007800,
@@ -37,20 +33,32 @@ u32 D_09A6E380_arcade_task[96] __attribute__((aligned(8))) = {
     0x00000002, 0x00005800, 0x00000002, 0x00002000,
 };
 
-u32 D_09A6E500_arcade_task[1] = {
-    0x0A060C00,
+u8 D_09A6E500_arcade_task[1] = {
+    0x00,
+};
+
+u8 D_09A6E501_arcade_task[3] __attribute__((aligned(1))) = {
+    0x0C, 0x06, 0x0A,
 };
 
 u32 D_09A6E504_arcade_task[1] = {
     0xFF646464,
 };
 
-u32 D_09A6E508_arcade_task[1] = {
-    0x00E300DC,
+u8 D_09A6E508_arcade_task[2] = {
+    0xDC, 0x00,
 };
 
-u32 D_09A6E50C_arcade_task[1] = {
-    0x00E000E2,
+u8 D_09A6E50A_arcade_task[2] __attribute__((aligned(1))) = {
+    0xE3, 0x00,
+};
+
+u8 D_09A6E50C_arcade_task[2] = {
+    0xE2, 0x00,
+};
+
+u8 D_09A6E50E_arcade_task[2] __attribute__((aligned(1))) = {
+    0xE0, 0x00,
 };
 
 u32 D_09A6E510_arcade_task[2] = {

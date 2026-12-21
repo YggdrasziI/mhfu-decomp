@@ -3406,7 +3406,6 @@ extern char D_09C126F8_game_task[];
 extern char D_09C12700_game_task[];
 extern char D_09C12708_game_task[];
 extern char D_09C12710_game_task[];
-/* D_09BEC59A_game_task (0x09BEC59A) is inside the global before it */
 
 u32 D_09BCF18C_game_task[1] = {
     0x00000000,
@@ -18035,8 +18034,12 @@ u32 D_09BEC518_game_task[32] = {
     (u32)&D_09BEC4D8_game_task, (u32)&D_09BEC4E8_game_task, (u32)&D_09BEC4F8_game_task, (u32)&D_09BEC508_game_task,
 };
 
-u32 D_09BEC598_game_task[2] = {
-    0x00120001, 0x00000000,
+u8 D_09BEC598_game_task[2] = {
+    0x01, 0x00,
+};
+
+u8 D_09BEC59A_game_task[6] __attribute__((aligned(1))) = {
+    0x12, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 
 u32 D_09BEC5A0_game_task[256] = {

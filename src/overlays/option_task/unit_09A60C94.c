@@ -6,13 +6,6 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-/* D_09A60CA2_option_task (0x09A60CA2) is inside the global before it */
-/* D_09A60CA6_option_task (0x09A60CA6) is inside the global before it */
-/* D_09A60CA9_option_task (0x09A60CA9) is inside the global before it */
-/* D_09A60CAA_option_task (0x09A60CAA) is inside the global before it */
-/* D_09A60CAB_option_task (0x09A60CAB) is inside the global before it */
-/* D_09A60CAE_option_task (0x09A60CAE) is inside the global before it */
-
 u32 D_09A60C94_option_task[1] = {
     0x00000000,
 };
@@ -21,20 +14,44 @@ u32 D_09A60C98_option_task[2] = {
     0x00007325, 0x00000000,
 };
 
-u32 D_09A60CA0_option_task[1] = {
-    0x0054000C,
+u8 D_09A60CA0_option_task[2] = {
+    0x0C, 0x00,
 };
 
-u32 D_09A60CA4_option_task[1] = {
-    0x006801C8,
+u8 D_09A60CA2_option_task[2] __attribute__((aligned(1))) = {
+    0x54, 0x00,
 };
 
-u32 D_09A60CA8_option_task[1] = {
-    0x00000E0E,
+u8 D_09A60CA4_option_task[2] = {
+    0xC8, 0x01,
 };
 
-u32 D_09A60CAC_option_task[1] = {
-    0x00720018,
+u8 D_09A60CA6_option_task[2] __attribute__((aligned(1))) = {
+    0x68, 0x00,
+};
+
+u8 D_09A60CA8_option_task[1] = {
+    0x0E,
+};
+
+u8 D_09A60CA9_option_task[1] __attribute__((aligned(1))) = {
+    0x0E,
+};
+
+u8 D_09A60CAA_option_task[1] __attribute__((aligned(1))) = {
+    0x00,
+};
+
+u8 D_09A60CAB_option_task[1] __attribute__((aligned(1))) = {
+    0x00,
+};
+
+u8 D_09A60CAC_option_task[2] = {
+    0x18, 0x00,
+};
+
+u8 D_09A60CAE_option_task[2] __attribute__((aligned(1))) = {
+    0x72, 0x00,
 };
 
 u32 D_09A60CB0_option_task[20] = {

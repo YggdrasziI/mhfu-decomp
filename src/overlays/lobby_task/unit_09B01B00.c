@@ -189,19 +189,6 @@ extern u32 D_09B02600_lobby_task[6];
 extern u32 D_09B02618_lobby_task[2];
 extern u32 D_09B02620_lobby_task[4];
 extern u32 D_09B02630_lobby_task[60];
-/* D_09B01B6A_lobby_task (0x09B01B6A) is inside the global before it */
-/* D_09B02C52_lobby_task (0x09B02C52) is inside the global before it */
-/* D_09B02C55_lobby_task (0x09B02C55) is inside the global before it */
-/* D_09B02C56_lobby_task (0x09B02C56) is inside the global before it */
-/* D_09B02C57_lobby_task (0x09B02C57) is inside the global before it */
-/* D_09B02C5A_lobby_task (0x09B02C5A) is inside the global before it */
-/* D_09B02CB2_lobby_task (0x09B02CB2) is inside the global before it */
-/* D_09B02CF2_lobby_task (0x09B02CF2) is inside the global before it */
-/* D_09B02D22_lobby_task (0x09B02D22) is inside the global before it */
-/* D_09B02D25_lobby_task (0x09B02D25) is inside the global before it */
-/* D_09B02D26_lobby_task (0x09B02D26) is inside the global before it */
-/* D_09B02D27_lobby_task (0x09B02D27) is inside the global before it */
-/* D_09B02D2A_lobby_task (0x09B02D2A) is inside the global before it */
 
 u32 D_09B01B00_lobby_task[1] __attribute__((aligned(8))) = {
     0x00020001,
@@ -240,8 +227,12 @@ u32 D_09B01B58_lobby_task[4] = {
     0x00220021, 0x00240023, 0x00260025, 0x00000027,
 };
 
-u32 D_09B01B68_lobby_task[1] = {
-    0x00290028,
+u8 D_09B01B68_lobby_task[2] = {
+    0x28, 0x00,
+};
+
+u8 D_09B01B6A_lobby_task[2] __attribute__((aligned(1))) = {
+    0x29, 0x00,
 };
 
 u32 D_09B01B6C_lobby_task[1] = {
@@ -1165,16 +1156,36 @@ u32 D_09B02C48_lobby_task[2] = {
     0x00007325, 0x00000000,
 };
 
-u32 D_09B02C50_lobby_task[1] = {
-    0x00280158,
+u8 D_09B02C50_lobby_task[2] = {
+    0x58, 0x01,
 };
 
-u32 D_09B02C54_lobby_task[1] = {
-    0x03000E0E,
+u8 D_09B02C52_lobby_task[2] __attribute__((aligned(1))) = {
+    0x28, 0x00,
 };
 
-u32 D_09B02C58_lobby_task[1] = {
-    0x00030010,
+u8 D_09B02C54_lobby_task[1] = {
+    0x0E,
+};
+
+u8 D_09B02C55_lobby_task[1] __attribute__((aligned(1))) = {
+    0x0E,
+};
+
+u8 D_09B02C56_lobby_task[1] __attribute__((aligned(1))) = {
+    0x00,
+};
+
+u8 D_09B02C57_lobby_task[1] __attribute__((aligned(1))) = {
+    0x03,
+};
+
+u8 D_09B02C58_lobby_task[2] = {
+    0x10, 0x00,
+};
+
+u8 D_09B02C5A_lobby_task[2] __attribute__((aligned(1))) = {
+    0x03, 0x00,
 };
 
 u32 D_09B02C5C_lobby_task[1] = {
@@ -1206,9 +1217,13 @@ u32 D_09B02CA8_lobby_task[2] = {
     0x73252020, 0x00000000,
 };
 
-u32 D_09B02CB0_lobby_task[6] = {
-    0x002800D8, 0x01050E0E, 0x00070022, 0x00000000,
-    0x8000C040, 0x00000000,
+u8 D_09B02CB0_lobby_task[2] = {
+    0xD8, 0x00,
+};
+
+u8 D_09B02CB2_lobby_task[22] __attribute__((aligned(1))) = {
+    0x28, 0x00, 0x0E, 0x0E, 0x05, 0x01, 0x22, 0x00, 0x07, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x40, 0xC0, 0x00, 0x80, 0x00, 0x00, 0x00, 0x00,
 };
 
 u32 D_09B02CC8_lobby_task[2] = {
@@ -1227,9 +1242,13 @@ u32 D_09B02CE0_lobby_task[2] = {
     0x30253A42, 0x00006433,
 };
 
-u32 D_09B02CE8_lobby_task[6] = {
-    0x00280138, 0x03050E0E, 0x00080014, 0x00000000,
-    0x8000C040, 0x00000000,
+u8 D_09B02CE8_lobby_task[10] = {
+    0x38, 0x01, 0x28, 0x00, 0x0E, 0x0E, 0x05, 0x03, 0x14, 0x00,
+};
+
+u8 D_09B02CF2_lobby_task[14] __attribute__((aligned(1))) = {
+    0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x40, 0xC0, 0x00, 0x80, 0x00, 0x00,
+    0x00, 0x00,
 };
 
 u32 D_09B02D00_lobby_task[8] = {
@@ -1237,16 +1256,36 @@ u32 D_09B02D00_lobby_task[8] = {
     0xFF00D7FF, 0xFFFFFFFF, 0xFFCD8287, 0xFFA0F0BE,
 };
 
-u32 D_09B02D20_lobby_task[1] = {
-    0x00280138,
+u8 D_09B02D20_lobby_task[2] = {
+    0x38, 0x01,
 };
 
-u32 D_09B02D24_lobby_task[1] = {
-    0x03050E0E,
+u8 D_09B02D22_lobby_task[2] __attribute__((aligned(1))) = {
+    0x28, 0x00,
 };
 
-u32 D_09B02D28_lobby_task[1] = {
-    0x00070014,
+u8 D_09B02D24_lobby_task[1] = {
+    0x0E,
+};
+
+u8 D_09B02D25_lobby_task[1] __attribute__((aligned(1))) = {
+    0x0E,
+};
+
+u8 D_09B02D26_lobby_task[1] __attribute__((aligned(1))) = {
+    0x05,
+};
+
+u8 D_09B02D27_lobby_task[1] __attribute__((aligned(1))) = {
+    0x03,
+};
+
+u8 D_09B02D28_lobby_task[2] = {
+    0x14, 0x00,
+};
+
+u8 D_09B02D2A_lobby_task[2] __attribute__((aligned(1))) = {
+    0x07, 0x00,
 };
 
 u32 D_09B02D2C_lobby_task[1] = {

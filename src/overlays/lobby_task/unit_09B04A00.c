@@ -6,18 +6,26 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-/* D_09B04A02_lobby_task (0x09B04A02) is inside the global before it */
-/* D_09B04A06_lobby_task (0x09B04A06) is inside the global before it */
-/* D_09B04A0A_lobby_task (0x09B04A0A) is inside the global before it */
-
-u32 D_09B04A00_lobby_task[1] __attribute__((aligned(8))) = {
-    0x00040168,
+u8 D_09B04A00_lobby_task[2] __attribute__((aligned(8))) = {
+    0x68, 0x01,
 };
 
-u32 D_09B04A04_lobby_task[1] = {
-    0x00180070,
+u8 D_09B04A02_lobby_task[2] __attribute__((aligned(1))) = {
+    0x04, 0x00,
 };
 
-u32 D_09B04A08_lobby_task[2] = {
-    0x000A0194, 0x00000000,
+u8 D_09B04A04_lobby_task[2] = {
+    0x70, 0x00,
+};
+
+u8 D_09B04A06_lobby_task[2] __attribute__((aligned(1))) = {
+    0x18, 0x00,
+};
+
+u8 D_09B04A08_lobby_task[2] = {
+    0x94, 0x01,
+};
+
+u8 D_09B04A0A_lobby_task[6] __attribute__((aligned(1))) = {
+    0x0A, 0x00, 0x00, 0x00, 0x00, 0x00,
 };

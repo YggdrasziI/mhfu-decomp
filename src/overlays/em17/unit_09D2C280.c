@@ -269,7 +269,6 @@ extern char D_09D32580_em17[];
 extern char D_09D32588_em17[];
 extern char D_09D32590_em17[];
 extern char D_09D32598_em17[];
-/* D_09D2DB82_em17 (0x09D2DB82) is inside the global before it */
 
 u32 D_09D2C280_em17[24] __attribute__((aligned(8))) = {
     0x46857A00, 0xC0E00000, 0x46462C00, 0x467A5400,
@@ -967,8 +966,13 @@ u32 D_09D2DB48_em17[14] = {
     0x00000000, 0x00000000,
 };
 
-u32 D_09D2DB80_em17[4] = {
-    0x038E004C, 0xF8E5004A, 0x038E005A, 0xF8E50048,
+u8 D_09D2DB80_em17[2] = {
+    0x4C, 0x00,
+};
+
+u8 D_09D2DB82_em17[14] __attribute__((aligned(1))) = {
+    0x8E, 0x03, 0x4A, 0x00, 0xE5, 0xF8, 0x5A, 0x00, 0x8E, 0x03, 0x48, 0x00,
+    0xE5, 0xF8,
 };
 
 u32 D_09D2DB90_em17[990] = {

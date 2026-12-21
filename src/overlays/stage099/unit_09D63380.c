@@ -25,8 +25,6 @@ extern u32 D_09D63660_stage099[8];
 extern u32 D_09D63680_stage099[2];
 extern u32 D_09D63688_stage099[10];
 extern u32 D_09D63700_stage099[32];
-/* D_09D636C2_stage099 (0x09D636C2) is inside the global before it */
-/* D_09D636C6_stage099 (0x09D636C6) is inside the global before it */
 
 u32 D_09D63380_stage099[6] __attribute__((aligned(8))) = {
     0x0114000F, 0x030D0205, 0x070D0510, 0x0C08080A,
@@ -150,12 +148,20 @@ u32 D_09D636B0_stage099[4] = {
     0x00050009, (u32)&D_09D635F8_stage099, (u32)&D_09D63688_stage099, 0x00000000,
 };
 
-u32 D_09D636C0_stage099[1] = {
-    0x02000000,
+u8 D_09D636C0_stage099[2] = {
+    0x00, 0x00,
 };
 
-u32 D_09D636C4_stage099[3] = {
-    0x00000200, 0x00000000, 0x00000000,
+u8 D_09D636C2_stage099[2] __attribute__((aligned(1))) = {
+    0x00, 0x02,
+};
+
+u8 D_09D636C4_stage099[2] = {
+    0x00, 0x02,
+};
+
+u8 D_09D636C6_stage099[10] __attribute__((aligned(1))) = {
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 
 u32 D_09D636D0_stage099[12] = {

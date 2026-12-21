@@ -6,17 +6,16 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-/* D_09B04C46_lobby_task (0x09B04C46) is inside the global before it */
-/* D_09B04C5E_lobby_task (0x09B04C5E) is inside the global before it */
-/* D_09B04C6E_lobby_task (0x09B04C6E) is inside the global before it */
-/* D_09B04CBE_lobby_task (0x09B04CBE) is inside the global before it */
-
 u32 D_09B04C38_lobby_task[3] __attribute__((aligned(8))) = {
     0x00500010, 0x005000B0, 0x03000E0E,
 };
 
-u32 D_09B04C44_lobby_task[1] = {
-    0x00680018,
+u8 D_09B04C44_lobby_task[2] = {
+    0x18, 0x00,
+};
+
+u8 D_09B04C46_lobby_task[2] __attribute__((aligned(1))) = {
+    0x68, 0x00,
 };
 
 u32 D_09B04C48_lobby_task[5] = {
@@ -24,16 +23,24 @@ u32 D_09B04C48_lobby_task[5] = {
     0x001200A4,
 };
 
-u32 D_09B04C5C_lobby_task[1] = {
-    0x00580078,
+u8 D_09B04C5C_lobby_task[2] = {
+    0x78, 0x00,
+};
+
+u8 D_09B04C5E_lobby_task[2] __attribute__((aligned(1))) = {
+    0x58, 0x00,
 };
 
 u32 D_09B04C60_lobby_task[3] = {
     0x00080010, 0x00400100, 0x00000E0E,
 };
 
-u32 D_09B04C6C_lobby_task[3] = {
-    0x00100016, 0x00000010, 0x00000000,
+u8 D_09B04C6C_lobby_task[2] = {
+    0x16, 0x00,
+};
+
+u8 D_09B04C6E_lobby_task[10] __attribute__((aligned(1))) = {
+    0x10, 0x00, 0x10, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 
 u32 D_09B04C78_lobby_task[2] = {
@@ -61,8 +68,12 @@ u32 D_09B04CB0_lobby_task[3] = {
     0x00280158, 0x00400080, 0x03000E0E,
 };
 
-u32 D_09B04CBC_lobby_task[1] = {
-    0x00300160,
+u8 D_09B04CBC_lobby_task[2] = {
+    0x60, 0x01,
+};
+
+u8 D_09B04CBE_lobby_task[2] __attribute__((aligned(1))) = {
+    0x30, 0x00,
 };
 
 u32 D_09B04CC0_lobby_task[2] = {

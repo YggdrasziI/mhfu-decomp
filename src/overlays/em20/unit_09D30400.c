@@ -753,17 +753,23 @@ extern char D_09D3CFB0_em20[];
 extern char D_09D3CFB8_em20[];
 extern char D_09D3CFC0_em20[];
 extern char D_09D3CFC8_em20[];
-/* D_09D30402_em20 (0x09D30402) is inside the global before it */
-/* D_09D30406_em20 (0x09D30406) is inside the global before it */
-/* D_09D325F2_em20 (0x09D325F2) is inside the global before it */
 
-u32 D_09D30400_em20[1] __attribute__((aligned(8))) = {
-    0x00000000,
+u8 D_09D30400_em20[2] __attribute__((aligned(8))) = {
+    0x00, 0x00,
 };
 
-u32 D_09D30404_em20[7] = {
-    0x00000000, 0x00000002, 0x00040003, 0x00040001,
-    0x00010003, 0x00010001, 0x00000005,
+u8 D_09D30402_em20[2] __attribute__((aligned(1))) = {
+    0x00, 0x00,
+};
+
+u8 D_09D30404_em20[2] = {
+    0x00, 0x00,
+};
+
+u8 D_09D30406_em20[26] __attribute__((aligned(1))) = {
+    0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x03, 0x00, 0x04, 0x00, 0x01, 0x00,
+    0x04, 0x00, 0x03, 0x00, 0x01, 0x00, 0x01, 0x00, 0x01, 0x00, 0x05, 0x00,
+    0x00, 0x00,
 };
 
 u32 D_09D30420_em20[34] = {
@@ -1877,8 +1883,13 @@ u32 D_09D325B0_em20[16] = {
     0x00000000, 0x00000000, (u32)&D_09D324B0_em20, 0x00000000,
 };
 
-u32 D_09D325F0_em20[4] = {
-    0x038E0020, 0xF8E50024, 0xFC730020, 0x2AAB0020,
+u8 D_09D325F0_em20[2] = {
+    0x20, 0x00,
+};
+
+u8 D_09D325F2_em20[14] __attribute__((aligned(1))) = {
+    0x8E, 0x03, 0x24, 0x00, 0xE5, 0xF8, 0x20, 0x00, 0x73, 0xFC, 0x20, 0x00,
+    0xAB, 0x2A,
 };
 
 u32 D_09D32600_em20[6] = {

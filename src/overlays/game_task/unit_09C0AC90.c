@@ -30,8 +30,6 @@ extern u32 D_09C0B588_game_task[20];
 extern u32 D_09C0B5E0_game_task[42];
 extern u32 D_09C0B7F8_game_task[20];
 extern u32 D_09C0B850_game_task[12];
-/* D_09C0B321_game_task (0x09C0B321) is inside the global before it */
-/* D_09C0B341_game_task (0x09C0B341) is inside the global before it */
 
 u32 D_09C0AC90_game_task[2] __attribute__((aligned(8))) = {
     0x00000000, 0x00000038,
@@ -277,13 +275,23 @@ u32 D_09C0B318_game_task[2] = {
     (u32)&D_09C0B2A0_game_task, 0x00000000,
 };
 
-u32 D_09C0B320_game_task[8] = {
-    0x0618040C, 0x050F0912, 0x0B160820, 0x0A280612,
-    0x07150E1C, 0x10200B2C, 0x0C300818, 0x00001224,
+u8 D_09C0B320_game_task[1] = {
+    0x0C,
 };
 
-u32 D_09C0B340_game_task[4] = {
-    0x0C240A1E, 0x0F2D0E2A, 0x00001030, 0x00000000,
+u8 D_09C0B321_game_task[31] __attribute__((aligned(1))) = {
+    0x04, 0x18, 0x06, 0x12, 0x09, 0x0F, 0x05, 0x20, 0x08, 0x16, 0x0B, 0x12,
+    0x06, 0x28, 0x0A, 0x1C, 0x0E, 0x15, 0x07, 0x2C, 0x0B, 0x20, 0x10, 0x18,
+    0x08, 0x30, 0x0C, 0x24, 0x12, 0x00, 0x00,
+};
+
+u8 D_09C0B340_game_task[1] = {
+    0x1E,
+};
+
+u8 D_09C0B341_game_task[15] __attribute__((aligned(1))) = {
+    0x0A, 0x24, 0x0C, 0x2A, 0x0E, 0x2D, 0x0F, 0x30, 0x10, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00,
 };
 
 u32 D_09C0B350_game_task[2] = {

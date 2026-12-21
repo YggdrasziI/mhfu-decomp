@@ -13,13 +13,6 @@ extern char D_09B22E78_lobby_task[];
 extern char D_09B22F20_lobby_task[];
 extern char D_09B23170_lobby_task[];
 extern char D_09B23218_lobby_task[];
-/* D_09B03F5A_lobby_task (0x09B03F5A) is inside the global before it */
-/* D_09B03F5B_lobby_task (0x09B03F5B) is inside the global before it */
-/* D_09B03F5D_lobby_task (0x09B03F5D) is inside the global before it */
-/* D_09B03F5E_lobby_task (0x09B03F5E) is inside the global before it */
-/* D_09B03F5F_lobby_task (0x09B03F5F) is inside the global before it */
-/* D_09B03F66_lobby_task (0x09B03F66) is inside the global before it */
-/* D_09B03F6E_lobby_task (0x09B03F6E) is inside the global before it */
 
 u32 D_09B03EB8_lobby_task[2] __attribute__((aligned(8))) = {
     0x07000302, 0x00000005,
@@ -67,28 +60,56 @@ u32 D_09B03F54_lobby_task[1] = {
     (u32)&D_09B03F28_lobby_task,
 };
 
-u32 D_09B03F58_lobby_task[1] = {
-    0x00010001,
+u8 D_09B03F58_lobby_task[2] = {
+    0x01, 0x00,
 };
 
-u32 D_09B03F5C_lobby_task[1] = {
-    0x00010002,
+u8 D_09B03F5A_lobby_task[1] __attribute__((aligned(1))) = {
+    0x01,
+};
+
+u8 D_09B03F5B_lobby_task[1] __attribute__((aligned(1))) = {
+    0x00,
+};
+
+u8 D_09B03F5C_lobby_task[1] = {
+    0x02,
+};
+
+u8 D_09B03F5D_lobby_task[1] __attribute__((aligned(1))) = {
+    0x00,
+};
+
+u8 D_09B03F5E_lobby_task[1] __attribute__((aligned(1))) = {
+    0x01,
+};
+
+u8 D_09B03F5F_lobby_task[1] __attribute__((aligned(1))) = {
+    0x00,
 };
 
 u32 D_09B03F60_lobby_task[1] = {
     0x00000000,
 };
 
-u32 D_09B03F64_lobby_task[1] = {
-    0x00000000,
+u8 D_09B03F64_lobby_task[2] = {
+    0x00, 0x00,
+};
+
+u8 D_09B03F66_lobby_task[2] __attribute__((aligned(1))) = {
+    0x00, 0x00,
 };
 
 u32 D_09B03F68_lobby_task[1] = {
     0x00000000,
 };
 
-u32 D_09B03F6C_lobby_task[3] = {
-    0x00000000, 0x00000000, 0x00000000,
+u8 D_09B03F6C_lobby_task[2] = {
+    0x00, 0x00,
+};
+
+u8 D_09B03F6E_lobby_task[10] __attribute__((aligned(1))) = {
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 
 u32 D_09B03F78_lobby_task[76] = {

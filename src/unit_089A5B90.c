@@ -62,13 +62,6 @@ extern u32 D_089A80E8[8];
 extern u32 D_089A8108[8];
 extern u32 D_089A8128[8];
 extern char D_08A62CB0[];
-/* D_089A7EA5 (0x089A7EA5) is inside the global before it */
-/* D_089A7EA6 (0x089A7EA6) is inside the global before it */
-/* D_089A7EA7 (0x089A7EA7) is inside the global before it */
-/* D_089A7EA9 (0x089A7EA9) is inside the global before it */
-/* D_089A7EAA (0x089A7EAA) is inside the global before it */
-/* D_089A7EAB (0x089A7EAB) is inside the global before it */
-/* D_089A7EAD (0x089A7EAD) is inside the global before it */
 
 u32 D_089A5B90[1] __attribute__((aligned(8))) = {
     0xBF800000,
@@ -847,16 +840,44 @@ u32 D_089A7D1C[98] = {
     0x0000AFC8, 0x0000C350,
 };
 
-u32 D_089A7EA4[1] = {
-    0x69646464,
+u8 D_089A7EA4[1] = {
+    0x64,
 };
 
-u32 D_089A7EA8[1] = {
-    0x725F7364,
+u8 D_089A7EA5[1] __attribute__((aligned(1))) = {
+    0x64,
 };
 
-u32 D_089A7EAC[1] = {
-    0x00007D55,
+u8 D_089A7EA6[1] __attribute__((aligned(1))) = {
+    0x64,
+};
+
+u8 D_089A7EA7[1] __attribute__((aligned(1))) = {
+    0x69,
+};
+
+u8 D_089A7EA8[1] = {
+    0x64,
+};
+
+u8 D_089A7EA9[1] __attribute__((aligned(1))) = {
+    0x73,
+};
+
+u8 D_089A7EAA[1] __attribute__((aligned(1))) = {
+    0x5F,
+};
+
+u8 D_089A7EAB[1] __attribute__((aligned(1))) = {
+    0x72,
+};
+
+u8 D_089A7EAC[1] = {
+    0x55,
+};
+
+u8 D_089A7EAD[3] __attribute__((aligned(1))) = {
+    0x7D, 0x00, 0x00,
 };
 
 u32 D_089A7EB0[45] = {

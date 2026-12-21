@@ -6,35 +6,52 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-/* D_0893B24A (0x0893B24A) is inside the global before it */
-/* D_0893B24E (0x0893B24E) is inside the global before it */
-/* D_0893B251 (0x0893B251) is inside the global before it */
-/* D_0893B252 (0x0893B252) is inside the global before it */
-/* D_0893B253 (0x0893B253) is inside the global before it */
-/* D_0893B256 (0x0893B256) is inside the global before it */
-/* D_0893B25A (0x0893B25A) is inside the global before it */
-/* D_0893B266 (0x0893B266) is inside the global before it */
-/* D_0893B26A (0x0893B26A) is inside the global before it */
-/* D_0893B26E (0x0893B26E) is inside the global before it */
-
-u32 D_0893B248[1] __attribute__((aligned(8))) = {
-    0x00200170,
+u8 D_0893B248[2] __attribute__((aligned(8))) = {
+    0x70, 0x01,
 };
 
-u32 D_0893B24C[1] = {
-    0x00500068,
+u8 D_0893B24A[2] __attribute__((aligned(1))) = {
+    0x20, 0x00,
 };
 
-u32 D_0893B250[1] = {
-    0x03000E0E,
+u8 D_0893B24C[2] = {
+    0x68, 0x00,
 };
 
-u32 D_0893B254[1] = {
-    0x002A0178,
+u8 D_0893B24E[2] __attribute__((aligned(1))) = {
+    0x50, 0x00,
 };
 
-u32 D_0893B258[1] = {
-    0x00030010,
+u8 D_0893B250[1] = {
+    0x0E,
+};
+
+u8 D_0893B251[1] __attribute__((aligned(1))) = {
+    0x0E,
+};
+
+u8 D_0893B252[1] __attribute__((aligned(1))) = {
+    0x00,
+};
+
+u8 D_0893B253[1] __attribute__((aligned(1))) = {
+    0x03,
+};
+
+u8 D_0893B254[2] = {
+    0x78, 0x01,
+};
+
+u8 D_0893B256[2] __attribute__((aligned(1))) = {
+    0x2A, 0x00,
+};
+
+u8 D_0893B258[2] = {
+    0x10, 0x00,
+};
+
+u8 D_0893B25A[2] __attribute__((aligned(1))) = {
+    0x03, 0x00,
 };
 
 u32 D_0893B25C[1] = {
@@ -45,14 +62,26 @@ u32 D_0893B260[1] = {
     0x8000C040,
 };
 
-u32 D_0893B264[1] = {
-    0x00280178,
+u8 D_0893B264[2] = {
+    0x78, 0x01,
 };
 
-u32 D_0893B268[1] = {
-    0x000E0048,
+u8 D_0893B266[2] __attribute__((aligned(1))) = {
+    0x28, 0x00,
 };
 
-u32 D_0893B26C[1] = {
-    0x00000000,
+u8 D_0893B268[2] = {
+    0x48, 0x00,
+};
+
+u8 D_0893B26A[2] __attribute__((aligned(1))) = {
+    0x0E, 0x00,
+};
+
+u8 D_0893B26C[2] = {
+    0x00, 0x00,
+};
+
+u8 D_0893B26E[2] __attribute__((aligned(1))) = {
+    0x00, 0x00,
 };
