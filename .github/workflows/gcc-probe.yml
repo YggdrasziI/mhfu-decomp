@@ -170,7 +170,15 @@ jobs:
           export LD_LIBRARY_PATH="$(pwd)/$base/hostlib"
           cc="$base/bin/psp-gcc"
           "$cc" --version | head -n 1
-          if [ "${{ matrix.gcc.as }}" = sony ]; then asdir=$(dirname "$(find tools/compilers/psp-gcc-1.3.1 -type f -name as | head -n 1)"); else asdir="$base/psp/bin"; fi
+          if [ "${{ matrix.gcc.as }}" = sony ]; then
+            # the Sony kit assembler predates -mno-pdr, which a driver configured without it passes
+            real=$(pwd)/$(find tools/compilers/psp-gcc-1.3.1 -type f -name as | head -n 1)
+            asdir=tools/compilers/sony-as; mkdir -p "$asdir"
+            printf '#!/bin/sh\nfor a in "$@"; do shift; [ "$a" = -mno-pdr ] || set -- "$@" "$a"; done\nexec "%s" "$@"\n' "$real" > "$asdir/as"
+            chmod +x "$asdir/as"
+          else
+            asdir="$base/psp/bin"
+          fi
           extra=""
           for p in $(find "$base" -type f -name cc1 -exec dirname {} \;) "$asdir"; do
             extra="$extra -B$(pwd)/$p/"
