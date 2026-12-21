@@ -63,6 +63,9 @@ CC_FLAGS = project.CONFIG["compiler"]["flags"] + " -Iinclude -Isrc"
 DIR_FLAGS = project.CONFIG["compiler"].get("dir_flags", {})
 # functions removed from the object of a source ([compiler.drop_functions])
 DROP_FUNCTIONS = project.CONFIG["compiler"].get("drop_functions", {})
+# other compilers for the sources of a directory ([compiler.dirs] of decomp.toml):
+# a psp-gcc release of the shared tools (tools/psp/download_tool.py psp-gcc)
+COMPILER_DIRS = project.CONFIG["compiler"].get("dirs", {})
 
 AS_FLAGS = "-EL -march=mips32r2 -mabi=32 -G0 -no-pad-sections -Iinclude"
 LD_FLAGS = "-EL --no-check-sections"
@@ -121,6 +124,29 @@ def drop_functions() -> dict[str, list[str]]:
     if not ok:
         sys.exit("decomp.toml: [compiler.drop_functions] must be a table of lists of function names")
     return {Path(source.replace("\\", "/")).as_posix(): names for source, names in DROP_FUNCTIONS.items()}
+
+
+def compiler_dirs() -> list[tuple[str, dict]]:
+    """[compiler.dirs] as (directory, settings), the most specific directory first."""
+    out = []
+    for d, settings in COMPILER_DIRS.items():
+        key = Path(d.replace("\\", "/")).as_posix()
+        if not isinstance(settings, dict) or not all(
+                isinstance(settings.get(k), str) for k in ("release", "exe", "flags")):
+            sys.exit(f"decomp.toml: [compiler.dirs.\"{d}\"] needs release, exe and flags")
+        if not (ROOT / key).is_dir():
+            sys.exit(f"decomp.toml: [compiler.dirs]: no directory {d}")
+        out.append((key, settings))
+    return sorted(out, key=lambda item: -len(item[0]))
+
+
+def cc_rule(source: str) -> str:
+    """ninja rule that compiles a source: `cc` (the [compiler]) or the rule of the
+    most specific [compiler.dirs] entry holding it."""
+    for i, (d, _) in enumerate(compiler_dirs()):
+        if source.startswith(d + "/"):
+            return f"cc_dir{i}"
+    return "cc"
 
 
 dropping = set()  # sources of [compiler.drop_functions] that a compile used
@@ -408,6 +434,23 @@ def main() -> None:
         n.build("tools/wibo", "download_wibo")
         cc_deps.append("tools/wibo")
         cc_command = f"tools/wibo {posix(cc)}"
+    # [compiler.dirs]: a GCC with its own assembler, all three programs in one folder
+    # (cc1, driver, as) given to the driver with -B; native on every platform
+    rule_deps = {"cc": cc_deps}
+    for i, (d, s) in enumerate(compiler_dirs()):
+        folder = Path("tools") / "compilers" / s["release"]
+        exe = folder / f"{s['exe']}{platform.exe}"
+        n.rule(f"download_dir{i}",
+               f"$python {psp}/download_tool.py psp-gcc {s['release']} --path {posix(folder)}",
+               description=f"DOWNLOAD {s['release']}")
+        n.build(posix(exe), f"download_dir{i}")
+        # e_flags: the ELF flags the object takes (compile.py --e-flags)
+        e_flags = f"--e-flags {s['e_flags']} " if s.get("e_flags") else ""
+        n.rule(f"cc_dir{i}",
+               f"$python {psp}/compile.py ${{cc_wrap}}{e_flags}{posix(tool('objcopy'))} $out {posix(exe)} "
+               f"-B{posix(exe.parent)}/ -c {s['flags']} -Iinclude -Isrc -o $out $in",
+               description="CC $in")
+        rule_deps[f"cc_dir{i}"] = [posix(exe), f"{psp}/compile.py"]
     n.newline()
 
     n.rule("as", f"$python {psp}/assemble.py ${{as_wrap}}{posix(tool('as'))} $in $out $as_flags",
@@ -469,7 +512,7 @@ def main() -> None:
                     unit_objs.append(obj)
             elif src.endswith((".c", ".cpp")):
                 source = src[len(posix(build_dir)) + 1:]
-                n.build(obj, "cc", source, implicit=cc_deps + [posix(binutils_stamp)],
+                n.build(obj, cc_rule(source), source, implicit=rule_deps[cc_rule(source)] + [posix(binutils_stamp)],
                         variables=cc_variables(source, module))
                 unit = Path(source).with_suffix("").relative_to("src").as_posix()
                 target_asm = write_target_asm(module.name, unit)
@@ -500,7 +543,7 @@ def main() -> None:
             if target_obj not in objs:
                 continue  # another module's, or no piece starts there yet
             obj = posix(build_dir / source) + ".o"
-            n.build(obj, "cc", source, implicit=cc_deps + [posix(binutils_stamp)],
+            n.build(obj, cc_rule(source), source, implicit=rule_deps[cc_rule(source)] + [posix(binutils_stamp)],
                     variables=cc_variables(source, module))
             unit = Path(source).with_suffix("").relative_to("src").as_posix()
             units = [u for u in units if u.get("target_path") != target_obj]
