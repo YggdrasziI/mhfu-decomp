@@ -1,23 +1,28 @@
 name: Old psp-gcc probe
 
-# Manual run: build the C compiler of an old pspdev toolchain (GCC with the PSP
-# patch of github.com/pspdev/psptoolchain at a given commit), then compile a probe
-# file with it and compare each func_XXXXXXXX with BOOT.BIN
-# (tools/psp/compiler_probe.py). The log shows OK/DIFF per function and the
-# probe's own disassembly, no game bytes.
+# Manual run: build the C compiler of an old homebrew PSP toolchain (a GNU GCC
+# release with the public Allegrex patch of pspdev/psptoolchain or of its ps2dev
+# svn mirror, badboy/ps2dev-psptoolchain), then compile a probe file with it and
+# compare each func_XXXXXXXX with BOOT.BIN (tools/psp/compiler_probe.py). The log
+# shows OK/DIFF per function and the probe's own disassembly, no game bytes.
 
 on:
   workflow_dispatch:
     inputs:
       versions:
-        description: gcc@psptoolchain commit@binutils, separated by ','
-        default: 4.3.2@00f2bb1e29@2.16.1,4.5.3@ee6481f229@2.16.1,4.6.3@7d59441b96@2.22
+        description: >-
+          gcc@patch@assembler separated by ','. patch: pspdev/<ref>/<path> or
+          ps2dev/<ref>/<path>; assembler: sony (psp-gcc-1.3.1 kit) or a binutils
+          version built with the patch of the same ref
+        default: >-
+          4.0.2@ps2dev/65aaa94632/gcc-4.0.2.patch@sony,4.1.0@ps2dev/7be303fec4/patches/gcc-4.1.0-PSP.patch@sony,4.3.2@pspdev/00f2bb1e29/patches/gcc-4.3.2-PSP.patch@2.16.1
       probe:
         description: probe source
         default: tools/probes/lib_leaf.c
       flags:
         description: flag sets, separated by ';'
-        default: -O1 -G0;-O2 -G0;-O3 -G0;-Os -G0
+        default: >-
+          -O2 -G0;-Os -G0;-O2 -G0 -mpreferred-stack-boundary=4;-Os -G0 -mpreferred-stack-boundary=4;-O2 -G0 -mpreferred-stack-boundary=4 -mtune=r4000;-Os -G0 -mpreferred-stack-boundary=4 -mtune=r4000
 
 jobs:
   matrix:
@@ -27,7 +32,14 @@ jobs:
     steps:
       - id: m
         run: |
-          python3 -c "import json, sys; print('list=' + json.dumps([dict(zip(('version', 'ref', 'binutils'), v.split('@'))) for v in sys.argv[1].split(',')]))" "${{ inputs.versions }}" >> "$GITHUB_OUTPUT"
+          python3 - "${{ inputs.versions }}" >> "$GITHUB_OUTPUT" <<'EOF'
+          import json, sys
+          out = []
+          for v in sys.argv[1].split(","):
+              gcc, patch, asm = v.strip().split("@")
+              out.append({"version": gcc, "patch": patch, "as": asm, "id": f"{gcc}-{patch.split('/')[1]}"})
+          print("list=" + json.dumps(out))
+          EOF
 
   build:
     needs: matrix
@@ -42,7 +54,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: psp-gcc
-          key: psp-gcc-${{ matrix.gcc.version }}-${{ matrix.gcc.ref }}-${{ matrix.gcc.binutils }}-3
+          key: psp-gcc-${{ matrix.gcc.id }}-${{ matrix.gcc.as }}-4
 
       - name: Build
         if: steps.cache.outputs.cache-hit != 'true'
@@ -54,31 +66,39 @@ jobs:
           apt-get update -qq
           apt-get install -y -qq --no-install-recommends build-essential wget ca-certificates patch \
             libgmp-dev libmpfr-dev libmpc-dev flex bison texinfo >/dev/null
-          v=$1; ref=$2; bv=$3
+          v=$1; patch=$2; asm=$3
+          case $patch in
+            pspdev/*) repo=https://raw.githubusercontent.com/pspdev/psptoolchain ;;
+            ps2dev/*) repo=https://raw.githubusercontent.com/badboy/ps2dev-psptoolchain ;;
+          esac
+          rest=${patch#*/}; ref=${rest%%/*}
           cd /tmp
-          # assembler of the same toolchain commit (GCC passes it options old ones lack)
-          wget -q "https://ftp.gnu.org/gnu/binutils/binutils-$bv.tar.bz2"
-          wget -q -O bu.patch "https://raw.githubusercontent.com/pspdev/psptoolchain/$ref/patches/binutils-$bv-PSP.patch"
-          tar -xjf "binutils-$bv.tar.bz2"
-          (cd "binutils-$bv" && patch -p1 -s < ../bu.patch)
-          mkdir bu-build && cd bu-build
-          CFLAGS="-O1 -w" MAKEINFO=true ../binutils-$bv/configure --prefix=/out --target=psp \
-            --disable-werror --disable-nls >/dev/null
-          make -j4 all-gas MAKEINFO=true >/dev/null 2>gas.err || { tail -n 40 gas.err; exit 1; }
-          make install-gas MAKEINFO=true >/dev/null
-          cd /tmp
+          if [ "$asm" != sony ]; then
+            # assembler of the same toolchain commit (GCC 4.3+ passes options older ones lack)
+            wget -q "https://ftp.gnu.org/gnu/binutils/binutils-$asm.tar.bz2"
+            wget -q -O bu.patch "$repo/$ref/patches/binutils-$asm-PSP.patch"
+            tar -xjf "binutils-$asm.tar.bz2"
+            (cd "binutils-$asm" && patch -p1 -s < ../bu.patch)
+            mkdir bu-build && cd bu-build
+            CFLAGS="-O1 -w" MAKEINFO=true ../binutils-$asm/configure --prefix=/out --target=psp \
+              --disable-werror --disable-nls >/dev/null
+            make -j4 all-gas MAKEINFO=true >/dev/null 2>gas.err || { tail -n 40 gas.err; exit 1; }
+            make install-gas MAKEINFO=true >/dev/null
+            cd /tmp
+          fi
           wget -q "https://ftp.gnu.org/gnu/gcc/gcc-$v/gcc-$v.tar.bz2"
-          wget -q -O psp.patch "https://raw.githubusercontent.com/pspdev/psptoolchain/$ref/patches/gcc-$v-PSP.patch"
+          wget -q -O psp.patch "$repo/$rest"
           tar -xjf "gcc-$v.tar.bz2"
           cd "gcc-$v"
-          patch -p1 -s < ../psp.patch
+          patch -p1 -s -F3 < ../psp.patch || true
+          find . -name '*.rej' | head
           mkdir ../build && cd ../build
-          CFLAGS="-O1 -fgnu89-inline -w" ../gcc-$v/configure --prefix=/out --target=psp \
-            --enable-languages=c --with-newlib --without-headers --disable-shared \
-            --disable-libssp --disable-nls --disable-threads MAKEINFO=true >/dev/null
+          CFLAGS="-O1 -g0 -std=gnu89 -fcommon -w -U_FORTIFY_SOURCE" MAKEINFO=true ../gcc-$v/configure \
+            --prefix=/out --target=psp --enable-languages=c --with-newlib --without-headers \
+            --disable-shared --disable-libssp --disable-nls --disable-threads >/dev/null
           make -j4 all-gcc MAKEINFO=true >/dev/null 2>build.err || { tail -n 60 build.err; exit 1; }
           make install-gcc MAKEINFO=true >/dev/null
-          # cc1 links the host gmp/mpfr/mpc: ship them with it
+          # cc1 may link the host gmp/mpfr/mpc: ship them with it
           mkdir -p /out/hostlib
           for l in libgmp.so.10 libmpfr.so.4 libmpc.so.3; do
             f=$(find /usr/lib -name "$l" | head -n 1); [ -n "$f" ] && cp -L "$f" /out/hostlib/
@@ -86,12 +106,12 @@ jobs:
           LD_LIBRARY_PATH=/out/hostlib /out/bin/psp-gcc --version | head -n 1
           EOS
           docker run --rm -v "$PWD/psp-gcc:/out" -v "$PWD/build.sh:/build.sh" ubuntu:14.04 \
-            bash /build.sh "${{ matrix.gcc.version }}" "${{ matrix.gcc.ref }}" "${{ matrix.gcc.binutils }}"
+            bash /build.sh "${{ matrix.gcc.version }}" "${{ matrix.gcc.patch }}" "${{ matrix.gcc.as }}"
 
       - name: Upload
         uses: actions/upload-artifact@v4
         with:
-          name: psp-gcc-${{ matrix.gcc.version }}
+          name: psp-gcc-${{ matrix.gcc.id }}
           path: psp-gcc
           retention-days: 7
 
@@ -125,28 +145,35 @@ jobs:
       - name: Compiler
         uses: actions/download-artifact@v4
         with:
-          name: psp-gcc-${{ matrix.gcc.version }}
-          path: tools/compilers/psp-gcc-${{ matrix.gcc.version }}
+          name: psp-gcc-${{ matrix.gcc.id }}
+          path: tools/compilers/psp-gcc-${{ matrix.gcc.id }}
 
-      - name: Permissions
-        run: chmod -R u+x tools/compilers
+      - name: Sony assembler
+        if: matrix.gcc.as == 'sony'
+        run: |
+          # the psp-gcc 1.3.1 kit holds 32-bit x86 binaries
+          dpkg --add-architecture i386
+          apt-get update -qq && apt-get install -y -qq --no-install-recommends libc6:i386 >/dev/null
+          python tools/psp/download_tool.py compiler psp-gcc-1.3.1 --path tools/compilers/psp-gcc-1.3.1
 
       - name: Probe
         env:
           PROBE: ${{ inputs.probe }}
           FLAGS: ${{ inputs.flags }}
         run: |
-          base="tools/compilers/psp-gcc-${{ matrix.gcc.version }}"
+          chmod -R u+x tools/compilers
+          base="tools/compilers/psp-gcc-${{ matrix.gcc.id }}"
           export LD_LIBRARY_PATH="$(pwd)/$base/hostlib"
           cc="$base/bin/psp-gcc"
           "$cc" --version | head -n 1
+          if [ "${{ matrix.gcc.as }}" = sony ]; then asdir=$(dirname "$(find tools/compilers/psp-gcc-1.3.1 -type f -name as | head -n 1)"); else asdir="$base/psp/bin"; fi
           extra=""
-          for p in $(find "$base" -type f -name cc1 -exec dirname {} \;) "$base/psp/bin"; do
+          for p in $(find "$base" -type f -name cc1 -exec dirname {} \;) "$asdir"; do
             extra="$extra -B$(pwd)/$p/"
           done
           IFS=';'
           for f in $FLAGS; do
-            echo "=== ${{ matrix.gcc.version }} $f"
+            echo "=== ${{ matrix.gcc.id }} $f"
             IFS=' '
             python tools/psp/compiler_probe.py "$PROBE" --cc "$cc" -- $extra $f || true
             echo "::group::disassembly ($f)"
