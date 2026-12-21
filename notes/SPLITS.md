@@ -256,6 +256,9 @@ bounds are hypotheses until neighbours are split.
 | Unit | Range | Content | Status |
 |---|---|---|---|
 | `gcc/unit_0880B420` | 0x0880B420-0x0880B42C | 1 function (global getter), GCC 4.1.0 `-O2` | 100 % |
+| `gcc/unit_0880C53C` | 0x0880C53C-0x0880C578 | 1 function (interrupts suspended, nesting counter), GCC 4.1.0 `-O2` | 100 % |
+| `gcc/unit_0880C578` | 0x0880C578-0x0880C5A0 | 1 function (counter down, interrupts resumed at 0: tail jump), GCC 4.1.0 `-O2` | 100 % |
+| `gcc/unit_0880D97C` | 0x0880D97C-0x0880D9A8 | 1 function (push on a hash bucket), GCC 4.1.0 `-O2` | 100 % |
 | `unit_08811C84` | 0x08811C84-0x08811E18 | 1 function, speed (manager set-up: EDRAM address and size, 46 slots, four func_08811E18 calls) | 100 % |
 | `unit_08811E18` | 0x08811E18-0x08812144 | 1 function (allocation by type; owns the jump table jtbl_08910894) | 100 % |
 | `unit_08812144` | 0x08812144-0x08812264 | 1 function (frees an entry) | 100 % |

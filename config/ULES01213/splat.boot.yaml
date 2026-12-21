@@ -62,6 +62,11 @@ segments:
       - [0x25B4, asm, text]               # .text
       - [0x99D4, c, gcc/unit_0880B420]
       - [0x99E0, asm, text_0880B42C]
+      - [0xAAF0, c, gcc/unit_0880C53C]
+      - [0xAB2C, c, gcc/unit_0880C578]
+      - [0xAB54, asm, text_0880C5A0]
+      - [0xBF30, c, gcc/unit_0880D97C]
+      - [0xBF5C, asm, text_0880D9A8]
       - [0x10238, c, unit_08811C84]
       - [0x103CC, c, unit_08811E18]
       - [0x106F8, c, unit_08812144]
