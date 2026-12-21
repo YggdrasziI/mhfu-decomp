@@ -167,6 +167,17 @@ from about 0x08904000 to the end of `.text`) and probes it: no mwccpsp build and
 SNC 1.2.7503.0; GCC (psp-gcc 1.3.1 / 1.7.1 at `-O2 -G0`) reproduces one function and
 comes within two instructions of another, but is not the exact version.
 
+Since 2026-12-21 the build has a second compiler for these regions: GCC 4.1.0 with
+the ps2dev Allegrex patch, at `-O2 -G0 -mpreferred-stack-boundary=4
+-mexplicit-relocs`, for the sources of `src/gcc` (`[compiler.dirs]` of
+`decomp.toml`). It reproduces 4 of the 5 functions of the first probe; the blocks of
+these regions were not all built with the same flags (`notes/SPLITS.md`, "Compiler
+of the outer regions"). The compiler is a release of the shared tools, built for
+Linux and Windows from the GNU sources and the public patches
+(`tools/psp/.github/workflows/psp-gcc.yml`); its objects get the ELF flags of the
+Metrowerks ones (`e_flags`), or the linked ELF would take the Allegrex machine
+number, which the project's objdump decodes as another CPU.
+
 ## C and C++
 
 At least some of the game code is C++. `func_088131B8` and `func_088298E4` turn a
