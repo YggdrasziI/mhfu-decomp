@@ -12,21 +12,7 @@ typedef signed int s32;
 typedef unsigned short u16;
 typedef float f32;
 typedef double f64;
-
-/* Box template, second argument of func_0882FA24 (Src), also through
- * func_0882F9A8. */
-typedef struct {
-    u16 unk0;
-    u16 unk2;
-    u8 unk4;
-    u8 unk5;
-    u8 unk6;
-    u8 unk7;
-    u16 unk8;
-    u16 unkA;
-    void *unkC;
-    s32 unk10;
-} UnkRec14;
+#include "unk_records.h"
 
 /* Entry of the table indexed by func_08821D48 (Ent): bytes, then masks. */
 typedef struct {
@@ -49,19 +35,6 @@ typedef struct {
     u8 unk10;
     u8 unk11[3];
 } UnkRec14_3;
-
-/* Box, second argument of func_0882FC50 (Box); the reader also reads byte 0x10,
- * past this global. */
-typedef struct {
-    u16 unk0;
-    u16 unk2;
-    u16 unk4;
-    u16 unk6;
-    u8 unk8;
-    u8 unk9;
-    s8 unkA;
-    u8 unkB;
-} UnkRecC;
 
 /* Sprite of the table indexed by func_0882A9DC, func_0882AC18, func_0882B1CC
  * and the other drawing functions (Sprite, 12-byte stride). */
@@ -197,11 +170,11 @@ u8 D_089386AC[20] = {
     0x53, 0x54, 0x55, 0x56, 0x5D, 0x63, 0x00, 0x00,
 };
 
-UnkRec14 D_089386C0 = {
+UnkRec14_B D_089386C0 = {
     0x00E8, 0x0068, 0x0E, 0x0E, 0x00, 0x03, 0x000B, 0x0003, 0, -2147434432,
 };
 
-UnkRec14 D_089386D4 = {
+UnkRec14_B D_089386D4 = {
     0x00F2, 0x0086, 0x0E, 0x0E, 0x00, 0x03, 0x000B, 0x0003, 0, -2147434432,
 };
 
@@ -1280,39 +1253,39 @@ u8 D_0893AF74[24] = {
     0xFF, 0x00, 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
 };
 
-UnkRec14 D_0893AF8C = {
+UnkRec14_B D_0893AF8C = {
     0x0158, 0x0028, 0x0E, 0x0E, 0x05, 0x03, 0x0010, 0x0006, 0, -2147434432,
 };
 
-UnkRec14 D_0893AFA0 = {
+UnkRec14_B D_0893AFA0 = {
     0x0158, 0x0028, 0x0E, 0x0E, 0x05, 0x03, 0x0010, 0x0007, 0, -2147434432,
 };
 
-UnkRec14 D_0893AFB4 = {
+UnkRec14_B D_0893AFB4 = {
     0x00D8, 0x005C, 0x0E, 0x0E, 0x00, 0x01, 0x0010, 0x0003, D_089AC608, -2147434432,
 };
 
-UnkRec14 D_0893AFC8 = {
+UnkRec14_B D_0893AFC8 = {
     0x0100, 0x0028, 0x0E, 0x0E, 0x05, 0x03, 0x001C, 0x0009, 0, -2147434432,
 };
 
-UnkRec14 D_0893AFDC = {
+UnkRec14_B D_0893AFDC = {
     0x0100, 0x0068, 0x0E, 0x0E, 0x00, 0x01, 0x0008, 0x0004, 0, -2147434432,
 };
 
-UnkRec14 D_0893AFF0 = {
+UnkRec14_B D_0893AFF0 = {
     0x0100, 0x00B8, 0x0E, 0x0E, 0x00, 0x01, 0x0008, 0x0002, D_089AC584, -2147434432,
 };
 
-UnkRec14 D_0893B004 = {
+UnkRec14_B D_0893B004 = {
     0x0100, 0x0068, 0x0E, 0x0E, 0x00, 0x01, 0x0008, 0x0002, D_089AC584, -2147434432,
 };
 
-UnkRec14 D_0893B018 = {
+UnkRec14_B D_0893B018 = {
     0x00E0, 0x0028, 0x0E, 0x0E, 0x05, 0x00, 0x0022, 0x000A, 0, 0,
 };
 
-UnkRecC D_0893B02C = {
+UnkRecC_B D_0893B02C = {
     0x0000, 0x0028, 0x00E0, 0x0070, 0x0E, 0x0E, 5, 0x00,
 };
 
@@ -1424,19 +1397,19 @@ u16 D_0893B09E[3] __attribute__((aligned(2))) = {
     0x0032, 0x0010, 0x0000,
 };
 
-UnkRec14 D_0893B0A4 = {
+UnkRec14_B D_0893B0A4 = {
     0x0138, 0x0028, 0x0E, 0x0E, 0x05, 0x01, 0x0014, 0x0008, 0, -2147434432,
 };
 
-UnkRec14 D_0893B0B8 = {
+UnkRec14_B D_0893B0B8 = {
     0x0098, 0x0028, 0x0E, 0x0E, 0x05, 0x00, 0x0014, 0x0007, D_089AC610, 0,
 };
 
-UnkRec14 D_0893B0CC = {
+UnkRec14_B D_0893B0CC = {
     0x00D0, 0x0028, 0x0E, 0x0E, 0x05, 0x00, 0x0023, 0x000C, 0, 0,
 };
 
-UnkRec14 D_0893B0E0 = {
+UnkRec14_B D_0893B0E0 = {
     0x0148, 0x0028, 0x0E, 0x0E, 0x05, 0x03, 0x0012, 0x0008, 0, -2147434432,
 };
 
@@ -1492,7 +1465,7 @@ UnkRec14_3 D_0893B11C = {
     0x00C8, 0x0088, 0x0080, 0x0030, 0x0E, 0x0E, 0, 0x00, 208, 145, 0x10, 0x00, 0x00, 0x00,
 };
 
-UnkRec14 D_0893B130 = {
+UnkRec14_B D_0893B130 = {
     0x00E0, 0x00B8, 0x0E, 0x0E, 0x00, 0x01, 0x000C, 0x0002, D_089AC584, -2147434432,
 };
 

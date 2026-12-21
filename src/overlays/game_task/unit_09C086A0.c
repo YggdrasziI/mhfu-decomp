@@ -9,59 +9,10 @@ typedef signed short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
+#include "unk_records.h"
 
-/* Record read field by field (lbu, lhu at 0xC) with a 0x18-byte stride by
- * func_09B67338_game_task and func_09B674D0_game_task (Ent18), through the
- * table stored at +0xC8 by func_09B674C0_game_task / func_09B67620_game_task. */
-typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
-    u8 unk4;
-    u8 unk5;
-    u8 unk6;
-    u8 unk7;
-    u8 unk8;
-    u8 unk9;
-    u8 unkA;
-    u8 unkB;
-    u16 unkC;
-    u8 unkE;
-    u8 unkF;
-    u8 unk10;
-    u8 unk11;
-    u8 unk12;
-    u8 unk13;
-    u8 unk14;
-    u8 unk15;
-    u8 unk16;
-    u8 unk17;
-} UnkRec18;
-
-/* Record list read through the word at +0x34 of the object (stored there from the
- * tables of 09C08700 (func_09B90BA8)): func_09C42650_game_sub (Rec, stride 0x28, id -1 ends the list, 0x7D/0x7E/0x7F),
- * func_09C37798_game_sub (lh 0/2, lwc1 0xC-0x24), func_09C37950_game_sub. */
-typedef struct {
-    s16 unk0;
-    s16 unk2;
-    u16 unk4;
-    u16 unk6;
-    u8 unk8;
-    u8 unk9;
-    u8 unkA;
-    u8 unkB;
-    f32 unkC;
-    f32 unk10;
-    f32 unk14;
-    f32 unk18;
-    f32 unk1C;
-    f32 unk20;
-    f32 unk24;
-} UnkRec28;
-
-extern UnkRec28 D_09C086B0_game_task[2];
-extern UnkRec18 D_09C08708_game_task[2];
+extern UnkRec28_B D_09C086B0_game_task[2];
+extern UnkRec18_C D_09C08708_game_task[2];
 
 u32 D_09C086A0_game_task[2] __attribute__((aligned(8))) = {
     0x00000000, 0x00000038,
@@ -71,7 +22,7 @@ f32 D_09C086A8_game_task[2] = {
     0.0f, 0.0f,
 };
 
-UnkRec28 D_09C086B0_game_task[2] = {
+UnkRec28_B D_09C086B0_game_task[2] = {
     { 0x7F, 0x0, 0x0, 0x0, 0x00, 0x00, 0x00, 0x00, 30.0f, 0.0f, 15.0f, 0.0f, 0.0f, 0.0f, 0.0f },
     { -1, -1, 0x0, 0x0, 0x00, 0x00, 0x00, 0x00, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f },
 };
@@ -80,7 +31,7 @@ void *D_09C08700_game_task[2] = {
     D_09C086B0_game_task, 0,
 };
 
-UnkRec18 D_09C08708_game_task[2] = {
+UnkRec18_C D_09C08708_game_task[2] = {
     { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x0000, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 },
     { 0x01, 0x63, 0x08, 0x01, 0x00, 0x00, 0x00, 0xE0, 0x28, 0x02, 0x00, 0x0B, 0x0000, 0x00, 0x01, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 },
 };

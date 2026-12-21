@@ -9,33 +9,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef signed char s8;
 typedef signed int s32;
-
-/* Box template, second argument of func_0882FA24 (Src). */
-typedef struct {
-    u16 unk0;
-    u16 unk2;
-    u8 unk4;
-    u8 unk5;
-    u8 unk6;
-    u8 unk7;
-    u16 unk8;
-    u16 unkA;
-    void *unkC;
-    s32 unk10;
-} UnkRec14;
-
-/* Box, second argument of func_0882FC50 (Box); the reader also reads byte 0x10,
- * past this global. */
-typedef struct {
-    u16 unk0;
-    u16 unk2;
-    u16 unk4;
-    u16 unk6;
-    u8 unk8;
-    u8 unk9;
-    s8 unkA;
-    u8 unkB;
-} UnkRecC;
+#include "unk_records.h"
 
 extern char D_09B05220[];
 extern char D_09B05C98[];
@@ -65,7 +39,7 @@ char D_0893B300[16] = ":%2d%s%3d%s/%2d";
 
 char D_0893B310[8] = "~C10%s";
 
-UnkRec14 D_0893B318 = {
+UnkRec14_B D_0893B318 = {
     0x0000, 0x0000, 0x0E, 0x0E, 0x05, 0x00, 0x0022, 0x000A, 0, 0,
 };
 
@@ -113,11 +87,11 @@ u32 D_0893B33C[1] = {
     0x00000010,
 };
 
-UnkRec14 D_0893B340 = {
+UnkRec14_B D_0893B340 = {
     0x00F0, 0x0068, 0x0E, 0x0E, 0x00, 0x01, 0x000C, 0x0004, 0, (s32)0x8000C040,
 };
 
-UnkRec14 D_0893B354 = {
+UnkRec14_B D_0893B354 = {
     0x00F0, 0x0078, 0x0E, 0x0E, 0x00, 0x01, 0x000C, 0x0003, 0, (s32)0x8000C040,
 };
 
@@ -137,7 +111,7 @@ u16 D_0893B36E[7] __attribute__((aligned(2))) = {
     0x0040, 0x0E0E, 0x0000, 0x0108, 0x00D5, 0x0010, 0x0000,
 };
 
-UnkRec14 D_0893B37C = {
+UnkRec14_B D_0893B37C = {
     0x00E8, 0x0028, 0x0E, 0x0E, 0x05, 0x03, 0x0020, 0x0003, D_09B05C98, (s32)0x8000C040,
 };
 
@@ -147,11 +121,11 @@ u32 D_0893B398[1] = {
     0x00000000,
 };
 
-UnkRec14 D_0893B39C = {
+UnkRec14_B D_0893B39C = {
     0x00F8, 0x0008, 0x0E, 0x0E, 0x05, 0x00, 0x001D, 0x0003, D_09B05220, 0,
 };
 
-UnkRecC D_0893B3B0 = {
+UnkRecC_B D_0893B3B0 = {
     0x00F8, 0x0098, 0x00E0, 0x0070, 0x0E, 0x0E, 0x05, 0x00,
 };
 
@@ -189,7 +163,7 @@ u16 D_0893B3CE[1] __attribute__((aligned(2))) = {
 
 char D_0893B3D0[4] = "%d";
 
-UnkRec14 D_0893B3D4 = {
+UnkRec14_B D_0893B3D4 = {
     0x0000, 0x0000, 0x0E, 0x0E, 0x00, 0x03, 0x000C, 0x0003, 0, (s32)0x8000C040,
 };
 

@@ -10,81 +10,14 @@ typedef signed int s32;
 typedef float f32;
 typedef signed char s8;
 typedef signed short s16;
-
-/* Spot read with a 0x18-byte stride from descriptor field 0x10, count at 0x3E:
- * func_09AAF190_lobby_task (Spot: x, y, z, r), func_088CA558 (lhu at 2 and 0x16). */
-typedef struct {
-    u16 unk0;
-    u16 unk2;
-    f32 unk4;
-    f32 unk8;
-    f32 unkC;
-    f32 unk10;
-    u16 unk14;
-    u16 unk16;
-} UnkRec18;
-
-/* Record read with a 0x40-byte stride from descriptor field 0x38, count at 0x40:
- * func_088840A8 (Entry: type, vectors a and b, unk30). */
-typedef struct {
-    s32 unk0;
-    u32 unk4;
-    u32 unk8;
-    u32 unkC;
-    f32 unk10[4];
-    f32 unk20[4];
-    s32 unk30;
-    u32 unk34;
-    u32 unk38;
-    u32 unk3C;
-} UnkRec40;
-
-/* Stage descriptor, returned by the function at vtable offset 0x28 of the stage
- * object: func_088CA558, func_09AAF190_lobby_task (0x10, s8 count 0x3E),
- * func_09A6EDE0_game_task (s16 0x14), func_088CB004 (s16 0x26), func_088CC478
- * (0x28, 0x2C), func_088CAB34 (0x30), func_088CA508 (0x34, 0x3F),
- * func_088CC508 (0x38, 0x40), func_088840A8 (0x38, 0x40), func_088405E4 (0x3C),
- * func_088CAB64 (0x3D). */
-typedef struct {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8;
-    void *unkC;
-    void *unk10;
-    s16 unk14;
-    u16 unk16;
-    u32 unk18;
-    u32 unk1C;
-    u32 unk20;
-    u16 unk24;
-    s16 unk26;
-    void *unk28;
-    void *unk2C;
-    void *unk30;
-    void *unk34;
-    void *unk38;
-    u8 unk3C;
-    u8 unk3D;
-    s8 unk3E;
-    u8 unk3F;
-    u8 unk40;
-    u8 unk41[3];
-    u32 unk44;
-} UnkRec48;
-
-/* Stage descriptor (UnkRec48) followed by 0x8 bytes
- * under the same label that no code proves: kept raw. */
-typedef struct {
-    UnkRec48 unk0;
-    u32 unk48[2];
-} UnkRec50;
+#include "unk_records.h"
 
 extern u32 D_09D63300_stage204[2];
 extern u32 D_09D63308_stage204[12];
 extern u32 D_09D63338_stage204[24];
-extern UnkRec18 D_09D63398_stage204[3];
+extern UnkRec18_B D_09D63398_stage204[3];
 extern u32 D_09D633E0_stage204[28];
-extern UnkRec40 D_09D63450_stage204[1];
+extern UnkRec40_A D_09D63450_stage204[1];
 extern u32 D_09D634E0_stage204[8];
 extern u32 D_09D63500_stage204[16];
 extern u32 D_09D63540_stage204[8];
@@ -111,7 +44,7 @@ u32 D_09D63338_stage204[24] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
 };
 
-UnkRec18 D_09D63398_stage204[3] = {
+UnkRec18_B D_09D63398_stage204[3] = {
     { 0x0000, 0x001E, 9765.0f, 0.0f, 7431.0f, 300.0f, 0x0000, 0x0000 },
     { 0x0000, 0x0018, 9560.0f, -30.0f, 6700.0f, 200.0f, 0x7000, 0x0000 },
     { 0x0000, 0x0021, 10270.0f, -30.0f, 7280.0f, 150.0f, 0x7000, 0x0000 },
@@ -127,7 +60,7 @@ u32 D_09D633E0_stage204[28] = {
     0x45BD1000, 0x00004000, 0x00000000, 0x00000000,
 };
 
-UnkRec40 D_09D63450_stage204[1] = {
+UnkRec40_A D_09D63450_stage204[1] = {
     {
         0x00000000, 0x00000000, 0x00000000, 0x00000000,
         { 14030.0f, 65.0f, 8170.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, 0x00000003,
@@ -135,7 +68,7 @@ UnkRec40 D_09D63450_stage204[1] = {
     },
 };
 
-UnkRec50 D_09D63490_stage204 = {
+UnkRec50_B D_09D63490_stage204 = {
     {
         0x00000000, 0x00000000, 0x00000000, &D_09D63300_stage204, &D_09D63398_stage204,
         -1, 0x0000, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFF, -1,

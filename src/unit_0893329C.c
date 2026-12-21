@@ -12,33 +12,7 @@ typedef unsigned short u16;
 typedef float f32;
 typedef double f64;
 typedef signed char s8;
-
-/* {x, y} pair: func_08812A08 (V2). */
-typedef struct {
-    f32 unk0;
-    f32 unk4;
-} UnkRec8;
-
-/* Vector read with lv.q: func_088883C0 (Vec). */
-typedef struct {
-    f32 unk0;
-    f32 unk4;
-    f32 unk8;
-    f32 unkC;
-} UnkRec10;
-
-/* Box, second argument of func_0882FC50 (Box), from func_088172D8; the reader
- * also reads byte 0x10, past these globals. */
-typedef struct {
-    u16 unk0;
-    u16 unk2;
-    u16 unk4;
-    u16 unk6;
-    u8 unk8;
-    u8 unk9;
-    s8 unkA;
-    u8 unkB;
-} UnkRecC;
+#include "unk_records.h"
 
 /* Camera table entry of 0x20 bytes: func_08886E50 (Ent, read at 0, 4, 8, 0x10,
  * 0x18 through +0x6C/+0x70 of the camera, stride 0x20), func_08886B68 (Elem). */
@@ -867,7 +841,7 @@ f64 D_08933A70[1] = {
     0.0,
 };
 
-UnkRec8 D_08933A78 = {
+UnkRec8_B D_08933A78 = {
     -50.0f, 0.0f,
 };
 
@@ -896,11 +870,11 @@ f32 D_08933AA8[6] = {
     0.0f, 0.0f,
 };
 
-UnkRec10 D_08933AC0 = {
+UnkRec10_B D_08933AC0 = {
     0.0f, 0.0f, 320.0f, 0.0f,
 };
 
-UnkRec10 D_08933AD0 = {
+UnkRec10_B D_08933AD0 = {
     0.0f, 0.0f, -1000.0f, 0.0f,
 };
 
@@ -2327,7 +2301,7 @@ u16 D_0893843E[29] __attribute__((aligned(2))) = {
 
 char D_08938478[4] = "%s";
 
-UnkRecC D_0893847C = {
+UnkRecC_B D_0893847C = {
     0x0080, 0x0028, 0x00C8, 0x0030, 0x0E, 0x0E, 5, 0x01,
 };
 
@@ -2339,7 +2313,7 @@ s32 D_0893848C[1] = {
     16,
 };
 
-UnkRecC D_08938490 = {
+UnkRecC_B D_08938490 = {
     0x0080, 0x0058, 0x00C8, 0x0030, 0x0E, 0x0E, 5, 0x01,
 };
 
@@ -2387,7 +2361,7 @@ s16 D_089384C0[6] = {
     9, 2, -14844, 2202, -16320, -32768,
 };
 
-UnkRecC D_089384CC = {
+UnkRecC_B D_089384CC = {
     0x00A8, 0x0028, 0x00A0, 0x0030, 0x0E, 0x0E, 5, 0x01,
 };
 
@@ -2399,7 +2373,7 @@ u16 D_089384DA[3] __attribute__((aligned(2))) = {
     0x0031, 0x0010, 0x0000,
 };
 
-UnkRecC D_089384E0 = {
+UnkRecC_B D_089384E0 = {
     0x00A8, 0x0058, 0x00A0, 0x0030, 0x0E, 0x0E, 5, 0x01,
 };
 

@@ -12,13 +12,7 @@ typedef signed char s8;
 typedef signed short s16;
 typedef signed int s32;
 typedef unsigned short u16;
-
-/* {id, kind, mask} candidate, id 0 ends the table: func_09C27E38_game_sub (Cand). */
-typedef struct {
-    u16 unk0;
-    u8 unk2;
-    u8 unk3;
-} UnkRec4;
+#include "unk_records.h"
 
 /* {weight, a, b, c, d, e} roll entry, read until the draw falls in its weight:
  * func_09C25EE8_game_sub (Roll), through the table D_09CD01C8_game_sub and
@@ -906,7 +900,7 @@ u8 D_09CD0258_game_sub[40] = {
     0x00, 0x00, 0x00, 0x00,
 };
 
-UnkRec4 D_09CD0280_game_sub[52] = {
+UnkRec4_B D_09CD0280_game_sub[52] = {
     { 0x19, 0x0, 0x7 },
     { 0x1B, 0x0, 0x7 },
     { 0x1D, 0x0, 0x7 },
@@ -961,7 +955,7 @@ UnkRec4 D_09CD0280_game_sub[52] = {
     { 0x0, 0x0, 0x0 },
 };
 
-UnkRec4 D_09CD0350_game_sub[44] = {
+UnkRec4_B D_09CD0350_game_sub[44] = {
     { 0xDD, 0x0, 0x1 },
     { 0xE0, 0x0, 0x2 },
     { 0xE3, 0x0, 0x4 },
@@ -1008,7 +1002,7 @@ UnkRec4 D_09CD0350_game_sub[44] = {
     { 0x0, 0x0, 0x0 },
 };
 
-UnkRec4 D_09CD0400_game_sub[40] = {
+UnkRec4_B D_09CD0400_game_sub[40] = {
     { 0xDD, 0x0, 0x1 },
     { 0xE0, 0x0, 0x2 },
     { 0xE3, 0x0, 0x4 },

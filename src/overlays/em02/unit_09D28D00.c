@@ -26,16 +26,6 @@ typedef struct {
     u32 unk1C[7];
 } UnkRec38;
 
-typedef struct {
-    UnkRecC_A unk0;
-    u32 unkC; /* trailing word, read by no code */
-} UnkRec10;
-
-typedef struct {
-    UnkRecC_A unk0[5];
-    u32 unk3C; /* trailing word, read by no code */
-} UnkRec40_2;
-
 extern u32 D_09D28D08_em02[16];
 extern u32 D_09D28D48_em02[4];
 extern u32 D_09D28D58_em02[10];
@@ -109,17 +99,17 @@ extern u32 D_09D29620_em02[6];
 extern u32 D_09D29638_em02[14];
 extern u32 D_09D29670_em02[30];
 extern UnkRecC_A D_09D296E8_em02[6];
-extern UnkRec10 D_09D29730_em02;
-extern UnkRec40_2 D_09D29740_em02;
+extern UnkRec10_A D_09D29730_em02;
+extern UnkRec40_B D_09D29740_em02;
 extern UnkRec8_A D_09D29780_em02[5];
-extern UnkRec10 D_09D297A8_em02;
-extern UnkRec10 D_09D297B8_em02;
+extern UnkRec10_A D_09D297A8_em02;
+extern UnkRec10_A D_09D297B8_em02;
 extern UnkRec8_A D_09D297C8_em02[3];
-extern UnkRec10 D_09D297E0_em02;
-extern UnkRec10 D_09D297F0_em02;
+extern UnkRec10_A D_09D297E0_em02;
+extern UnkRec10_A D_09D297F0_em02;
 extern UnkRec8_A D_09D29800_em02[3];
-extern UnkRec10 D_09D29818_em02;
-extern UnkRec10 D_09D29828_em02;
+extern UnkRec10_A D_09D29818_em02;
+extern UnkRec10_A D_09D29828_em02;
 extern UnkRec40 D_09D29838_em02;
 extern UnkRec8_B D_09D29878_em02[17];
 extern UnkRec8_B D_09D29908_em02[38];
@@ -754,12 +744,12 @@ UnkRecC_A D_09D296E8_em02[6] = {
     { 13281.0f, 0.0f, 23368.0f },
 };
 
-UnkRec10 D_09D29730_em02 = {
+UnkRec10_A D_09D29730_em02 = {
     { 11960.9f, 94.7f, 9905.3f },
     0x0,
 };
 
-UnkRec40_2 D_09D29740_em02 = {
+UnkRec40_B D_09D29740_em02 = {
     {
         { 14191.0f, 3584.0f, 8259.0f },
         { 14106.0f, 3584.0f, 8329.0f },
@@ -778,12 +768,12 @@ UnkRec8_A D_09D29780_em02[5] = {
     { -1, 0x0, 0 },
 };
 
-UnkRec10 D_09D297A8_em02 = {
+UnkRec10_A D_09D297A8_em02 = {
     { 7900.0f, 1050.0f, 13900.0f },
     0x0,
 };
 
-UnkRec10 D_09D297B8_em02 = {
+UnkRec10_A D_09D297B8_em02 = {
     { 11960.9f, 94.7f, 9905.3f },
     0x0,
 };
@@ -794,12 +784,12 @@ UnkRec8_A D_09D297C8_em02[3] = {
     { -1, 0x0, 0 },
 };
 
-UnkRec10 D_09D297E0_em02 = {
+UnkRec10_A D_09D297E0_em02 = {
     { 14400.0f, 200.0f, 10000.0f },
     0x0,
 };
 
-UnkRec10 D_09D297F0_em02 = {
+UnkRec10_A D_09D297F0_em02 = {
     { 11960.9f, 94.7f, 9905.3f },
     0x0,
 };
@@ -810,12 +800,12 @@ UnkRec8_A D_09D29800_em02[3] = {
     { -1, 0x0, 0 },
 };
 
-UnkRec10 D_09D29818_em02 = {
+UnkRec10_A D_09D29818_em02 = {
     { 12800.0f, 130.0f, 5900.0f },
     0x0,
 };
 
-UnkRec10 D_09D29828_em02 = {
+UnkRec10_A D_09D29828_em02 = {
     { 11960.9f, 94.7f, 9905.3f },
     0x0,
 };

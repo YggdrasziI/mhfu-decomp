@@ -9,42 +9,14 @@ typedef unsigned char u8;
 typedef signed short s16;
 typedef unsigned short u16;
 typedef float f32;
-
-/* Record read field by field (lbu, lhu at 0xC) with a 0x18-byte stride by
- * func_09B67338_game_task and func_09B674D0_game_task (Ent18), through the
- * table stored at +0xC8 by func_09B674C0_game_task / func_09B67620_game_task. */
-typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
-    u8 unk4;
-    u8 unk5;
-    u8 unk6;
-    u8 unk7;
-    u8 unk8;
-    u8 unk9;
-    u8 unkA;
-    u8 unkB;
-    u16 unkC;
-    u8 unkE;
-    u8 unkF;
-    u8 unk10;
-    u8 unk11;
-    u8 unk12;
-    u8 unk13;
-    u8 unk14;
-    u8 unk15;
-    u8 unk16;
-    u8 unk17;
-} UnkRec18;
+#include "unk_records.h"
 
 extern u32 D_09C038A0_game_task[20];
 extern u32 D_09C038F0_game_task[20];
 extern u32 D_09C03940_game_task[20];
 extern u32 D_09C03990_game_task[30];
 extern u32 D_09C03A08_game_task[20];
-extern UnkRec18 D_09C03A70_game_task[18];
+extern UnkRec18_C D_09C03A70_game_task[18];
 
 u32 D_09C03890_game_task[2] __attribute__((aligned(8))) = {
     0x00000000, 0x00000038,
@@ -102,7 +74,7 @@ void *D_09C03A58_game_task[6] = {
     D_09C03A08_game_task, 0,
 };
 
-UnkRec18 D_09C03A70_game_task[18] = {
+UnkRec18_C D_09C03A70_game_task[18] = {
     { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x0000, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 },
     { 0x00, 0x18, 0x0F, 0x01, 0x00, 0x00, 0x00, 0xE0, 0x0E, 0x01, 0x00, 0x00, 0x0000, 0x00, 0x01, 0x05, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00 },
     { 0x00, 0x3C, 0x14, 0x02, 0x00, 0x00, 0x00, 0xE0, 0x28, 0x01, 0x00, 0x00, 0x0000, 0x00, 0x01, 0x05, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00 },
