@@ -8,7 +8,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 </style>
 <rect class="bg" x="0.5" y="0.5" width="787" height="563" rx="6"/>
 <text class="t b" x="16" y="34">Monster Hunter Freedom Unite (ULES01213)</text>
-<text class="m" x="772" y="34" text-anchor="end">commit 6cf70a3</text>
+<text class="m" x="772" y="34" text-anchor="end">commit 4a49946</text>
 <text class="t" x="16" y="60">Code</text>
 <rect class="track" x="214" y="49" width="300" height="12" rx="3"/>
 <rect class="fuzzy" x="214" y="49" width="273.6" height="12" rx="2"/>
@@ -18,11 +18,11 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <text class="m" x="772" y="60" text-anchor="end">87.90 %</text>
 <text class="t" x="16" y="86">Data</text>
 <rect class="track" x="214" y="75" width="300" height="12" rx="3"/>
-<rect class="fuzzy" x="214" y="75" width="138.9" height="12" rx="2"/>
-<rect class="perfect" x="214" y="75" width="138.9" height="12" rx="2"/>
-<rect class="linked" x="214" y="75" width="138.9" height="12" rx="2"/>
-<text class="t" x="702" y="86" text-anchor="end">362,140 / 781,888 bytes</text>
-<text class="m" x="772" y="86" text-anchor="end">46.32 %</text>
+<rect class="fuzzy" x="214" y="75" width="295.7" height="12" rx="2"/>
+<rect class="perfect" x="214" y="75" width="295.7" height="12" rx="2"/>
+<rect class="linked" x="214" y="75" width="295.7" height="12" rx="2"/>
+<text class="t" x="702" y="86" text-anchor="end">770,728 / 781,888 bytes</text>
+<text class="m" x="772" y="86" text-anchor="end">98.57 %</text>
 <text class="t" x="16" y="112">Functions</text>
 <rect class="track" x="214" y="101" width="300" height="12" rx="3"/>
 <rect class="fuzzy" x="214" y="101" width="269.3" height="12" rx="2"/>
