@@ -10,14 +10,11 @@ on:
   workflow_dispatch:
     inputs:
       versions:
-        description: GCC versions with their psptoolchain commit, version@commit separated by ','
-        default: 4.3.2@00f2bb1e29,4.5.3@ee6481f229,4.6.3@7d59441b96
+        description: gcc@psptoolchain commit@binutils, separated by ','
+        default: 4.3.2@00f2bb1e29@2.16.1,4.5.3@ee6481f229@2.16.1,4.6.3@7d59441b96@2.22
       probe:
         description: probe source
         default: tools/probes/lib_leaf.c
-      as_from:
-        description: assembler from this decomp.me compiler id
-        default: psp-gcc-1.3.1
       flags:
         description: flag sets, separated by ';'
         default: -O1 -G0;-O2 -G0;-O3 -G0;-Os -G0
@@ -30,7 +27,7 @@ jobs:
     steps:
       - id: m
         run: |
-          python3 -c "import json, sys; print('list=' + json.dumps([{'version': v.split('@')[0], 'ref': v.split('@')[1]} for v in sys.argv[1].split(',')]))" "${{ inputs.versions }}" >> "$GITHUB_OUTPUT"
+          python3 -c "import json, sys; print('list=' + json.dumps([dict(zip(('version', 'ref', 'binutils'), v.split('@'))) for v in sys.argv[1].split(',')]))" "${{ inputs.versions }}" >> "$GITHUB_OUTPUT"
 
   build:
     needs: matrix
@@ -45,7 +42,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: psp-gcc
-          key: psp-gcc-${{ matrix.gcc.version }}-${{ matrix.gcc.ref }}-2
+          key: psp-gcc-${{ matrix.gcc.version }}-${{ matrix.gcc.ref }}-${{ matrix.gcc.binutils }}-3
 
       - name: Build
         if: steps.cache.outputs.cache-hit != 'true'
@@ -57,7 +54,18 @@ jobs:
           apt-get update -qq
           apt-get install -y -qq --no-install-recommends build-essential wget ca-certificates patch \
             libgmp-dev libmpfr-dev libmpc-dev flex bison texinfo >/dev/null
-          v=$1; ref=$2
+          v=$1; ref=$2; bv=$3
+          cd /tmp
+          # assembler of the same toolchain commit (GCC passes it options old ones lack)
+          wget -q "https://ftp.gnu.org/gnu/binutils/binutils-$bv.tar.bz2"
+          wget -q -O bu.patch "https://raw.githubusercontent.com/pspdev/psptoolchain/$ref/patches/binutils-$bv-PSP.patch"
+          tar -xjf "binutils-$bv.tar.bz2"
+          (cd "binutils-$bv" && patch -p1 -s < ../bu.patch)
+          mkdir bu-build && cd bu-build
+          CFLAGS="-O1 -w" ../binutils-$bv/configure --prefix=/out --target=psp --disable-werror \
+            --disable-nls MAKEINFO=true >/dev/null
+          make -j4 all-gas MAKEINFO=true >/dev/null 2>gas.err || { tail -n 40 gas.err; exit 1; }
+          make install-gas MAKEINFO=true >/dev/null
           cd /tmp
           wget -q "https://ftp.gnu.org/gnu/gcc/gcc-$v/gcc-$v.tar.bz2"
           wget -q -O psp.patch "https://raw.githubusercontent.com/pspdev/psptoolchain/$ref/patches/gcc-$v-PSP.patch"
@@ -78,7 +86,7 @@ jobs:
           LD_LIBRARY_PATH=/out/hostlib /out/bin/psp-gcc --version | head -n 1
           EOS
           docker run --rm -v "$PWD/psp-gcc:/out" -v "$PWD/build.sh:/build.sh" ubuntu:14.04 \
-            bash /build.sh "${{ matrix.gcc.version }}" "${{ matrix.gcc.ref }}"
+            bash /build.sh "${{ matrix.gcc.version }}" "${{ matrix.gcc.ref }}" "${{ matrix.gcc.binutils }}"
 
       - name: Upload
         uses: actions/upload-artifact@v4
@@ -119,13 +127,8 @@ jobs:
           name: psp-gcc-${{ matrix.gcc.version }}
           path: tools/compilers/psp-gcc-${{ matrix.gcc.version }}
 
-      - name: Assembler
-        run: |
-          dpkg --add-architecture i386
-          apt-get update -qq
-          apt-get install -y -qq --no-install-recommends libc6:i386 libgmp10 libmpfr6 libmpc3 >/dev/null || true
-          python tools/psp/download_tool.py compiler "${{ inputs.as_from }}" --path "tools/compilers/${{ inputs.as_from }}"
-          chmod -R u+x tools/compilers
+      - name: Permissions
+        run: chmod -R u+x tools/compilers
 
       - name: Probe
         env:
@@ -137,8 +140,7 @@ jobs:
           cc="$base/bin/psp-gcc"
           "$cc" --version | head -n 1
           extra=""
-          for p in $(find "$base" -type f -name cc1 -exec dirname {} \;) \
-                   $(find "tools/compilers/${{ inputs.as_from }}" -type f -name as -exec dirname {} \;); do
+          for p in $(find "$base" -type f -name cc1 -exec dirname {} \;) "$base/psp/bin"; do
             extra="$extra -B$(pwd)/$p/"
           done
           IFS=';'
