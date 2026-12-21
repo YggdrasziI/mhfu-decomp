@@ -144,8 +144,14 @@ compiler download) stubs the FLEXlm checkout like wibo does.
   `#pragma explicit_zero_data on`. So a range of initialised data is rebuilt by a C
   file that defines one global per 4-aligned label, in address order: that is how
   every data piece of `BOOT.BIN` and of the overlays became a data unit (raw words
-  for now). A label that is not 4-aligned stays inside the global before it; its
-  address still reaches the link through splat's undefined symbols. A data unit is
+  for now). The 4-byte alignment is that of arrays and of 4-byte scalars: a `char`
+  scalar gets 1, a `short` 2, and `__attribute__((aligned(1)))` brings an array down
+  to 1 (`#pragma pack` does not pack a structure of bytes and words). So a label that
+  is not 4-aligned is its own `u8` global with `aligned(1)`. A word that is a pointer
+  cannot sit in such a global; when one does, its label stays inside the global
+  before it (`unit_0899CD24`, `unit_0893B2A0`). Its address then reaches the link
+  through splat's undefined symbols, and objdiff counts the merged symbols as
+  different. A data unit is
   not given the module's `.data` alignment of 8 (`tools/configure.py`): that
   alignment is for the initialised local constants of code units.
 
