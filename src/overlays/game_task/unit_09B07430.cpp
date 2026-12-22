@@ -2,12 +2,15 @@
  *
  * Bounds (hypothesis): one function, func_09B07430_game_task.
  *
- * NonMatching (99.90 %): registers only, in the inlined id mapping: the id
- * loaded from +0x29A is in a2 instead of a3, and the last fallback copies v0
- * instead of a3. The inlines pass the id several times: found by search, a
- * matching device, not evidence of the original source. This file is compiled
- * for the report only. Its jump table (0x09C0DD20, 19 words + 1 zero word)
- * stays in data.
+ * NonMatching for the report: the code is identical; only the jump table name
+ * differs (the compiler's own table against jtbl_09C0DD20_game_task, still in
+ * the data unit unit_09C0DD20). It will own that table (19 words + 1 zero
+ * word) once it is linked.
+ *
+ * The inlined id mapping on +0x29A passes the id twice and needs
+ * `#pragma opt_dead_assignments off` and a `const s32 &` parameter in
+ * base_id: found by search, a matching device, not evidence of the
+ * original source.
  */
 
 /* func_09B07430_game_task (game_task.ovl, ULES01213)
@@ -16,10 +19,11 @@
  * by func_09AC7908_game_task (jump table jtbl_09C0DD20_game_task, 19 words)
  * to virtual slot 0x88, choosing among four variants by the angle between
  * +0x360 and +0x1F4. VObj is a placeholder class; field names are their
- * offsets. Speed setting and
- * `#pragma opt_rebuildconditionals off`.
+ * offsets. Speed setting, `#pragma opt_rebuildconditionals off` and
+ * `#pragma opt_dead_assignments off`.
  */
 
+#pragma opt_dead_assignments off
 #pragma optimize_for_size off
 #pragma opt_rebuildconditionals off
 
@@ -130,7 +134,7 @@ static inline s32 cur_flag(char *g) {
     return 1;
 }
 
-static inline u16 base_id(char *g, u32 id, const u16 & d, s32 e) {
+static inline u16 base_id(char *g, u32 id, const u16 & d, const s32 & e) {
     s32 f = cur_flag(g);
     if (f == D_09CE5008[d]) {
         return d;
@@ -144,7 +148,7 @@ static inline u16 conv_id(u16 id, s32 e) {
     if (e == 0xFFFF) {
         return id;
     }
-    return base_id(g, e, id, e);
+    return base_id(g, id, id, e);
 }
 
 extern "C" void func_09B07430_game_task(VObj *p) {

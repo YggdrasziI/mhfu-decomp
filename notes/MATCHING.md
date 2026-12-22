@@ -7384,3 +7384,25 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
 - `t->tbl[t->idx]` address computed in $v0 where the original uses the
   register of the result (a1) (func_088A2498, 99.92 %; the clear() counter
   now in v0 with the clear written out on its own `char *q; u32 k;`).
+
+### Structure copy from a global table in a loop (2026-12-22, func_088FD170)
+
+Symptom: a member-by-member copy of a table entry inside a loop, where the
+original reloads the first member after the test that read it and keeps the
+destination pointer in the index register; a plain structure assignment computes
+a later address early into an extra register and every register of the loop
+shifts. Source form: declare the table `const` and read it through a non-const
+cast in every use, `((Entry *)D_x)[i]`, in the test as in the copy. The `const`
+stops the loads depending on the stores; the cast keeps the second read apart
+from the first; one cast form for both uses keeps one loop pointer.
+
+### +0x29A id mapping, the other allocation (2026-12-22, func_09B07430_game_task)
+
+Symptom: the id loaded from +0x29A in a2 instead of a3, and the fallback `beql`
+slot copying v0 instead of a3. Source form (found by search, a matching device):
+conv_id passes its own `u16 id` as both the id and `d` of base_id and the
+caller's `s32` copy as `e` (`base_id(g, id, id, e)`), base_id takes
+`const s32 &e`, and `#pragma opt_dead_assignments off` is set. Neither change
+works alone. Tried without success on the other members of the family in the
+same wave (they ran before this was found): game_task 09B1E000, em58 09D1FE08,
+em82 09D1B5E8, em75 09D35328.

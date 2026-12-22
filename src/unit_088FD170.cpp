@@ -1,17 +1,12 @@
-/* unit_088FD170: 0x088FD170-0x089015F8 (ULES01213), NonMatching
+/* unit_088FD170: 0x088FD170-0x089015F8 (ULES01213)
  *
  * Bounds (hypothesis): 1 function.
- * NonMatching, 99.88 %: the code stays in the assembly piece text_088FD170.
- * Gap: the entry copy to arg0 + 0xBC28 is a block copy here (lh, lh, sh,
- * sh); the original copies it member by member (lhu/sh, lbu, lbu, sb, sb).
- * Every register and the count addressing match. A member-by-member C++
- * copy (Entry assignment) gives the right loads but one register more and
- * the count address hoisted (99.82 %); `e = arg0 + COUNT * 4;` with an
- * Entry assignment to `e + 0xBC28` folds the offsets (99.83 %). Tried:
- * bit test forms, destination forms, inline helpers, operator= and
- * set() members, per-member copies (the id load is shared with the test),
- * wrapper structures, pointer loops, count forms, pragmas, 50 declaration
- * orders. A C build gives the same 99.88 % (block copy).
+ * Matching. The entry copy (lhu/sh for the id, read again after the test,
+ * then lbu, lbu, sb, sb for the two bytes) is a C++ structure assignment
+ * from the table declared `const` and read through a non-const cast
+ * `((Entry *)D_089B8770)[i]`, in the test as well: a plain declaration
+ * hoists the count address of the increment into another register, a
+ * `const` read without the cast reuses the id loaded by the test.
  *
  * Recomputes the bit set at D_089CC438 + 0x479C (0x1A2 bits): sets each bit
  * whose condition holds (func_08850044 / func_08854BEC / func_08854C5C /
@@ -22,8 +17,8 @@
  * entries of D_089B8770 whose bit is set to arg0 + 0xBC28 (count at
  * arg0 + 0xC2B0) and fills the rest of the 0x1A2 entries with id 0x1A2.
  *
- * C++ (the original copies the 4-byte entry member by member, the two bytes
- * as a sub-structure). Optimized for speed: unrolled sums, the last loop is
+ * C++ (the 4-byte entry is copied member by member, the two bytes as a
+ * sub-structure). Optimized for speed: unrolled sums, the last loop is
  * unrolled by 8. One variable (sum) holds every sum and count, as in the
  * original register allocation.
  */
@@ -48,10 +43,6 @@ typedef struct {
 } Entry;
 
 typedef struct {
-    Entry e;
-} Slot;
-
-typedef struct {
     char pad[0xBC28];
     Entry list[0x1A2];
     u16 count;
@@ -69,7 +60,7 @@ extern char *D_089CBBEC;
 extern char *D_08A62C50;
 extern u32 D_089B86F8[];
 extern u32 D_089B839C[];
-extern Entry D_089B8770[];
+extern const Entry D_089B8770[];
 
 extern s32 func_0880BFF0(void *, void *, s32);
 extern u8 func_08830728(char *, s8, s16, s16);
@@ -540,9 +531,8 @@ void func_088FD170(char *arg0) {
     }
     COUNT = 0;
     for (i = 0; i < 0x1A2; i++) {
-        if (test_flag(D_089CC438, D_089B8770[i].id)) {
-            e = arg0 + COUNT * 4;
-            *(Slot *)(e + 0xBC28) = *(Slot *)&D_089B8770[i];
+        if (test_flag(D_089CC438, ((Entry *)D_089B8770)[i].id)) {
+            ((Obj *)arg0)->list[COUNT] = ((Entry *)D_089B8770)[i];
             COUNT = COUNT + 1;
         }
     }

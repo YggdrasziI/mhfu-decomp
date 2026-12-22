@@ -2826,7 +2826,7 @@ bounds are hypotheses until neighbours are split.
 | `unit_088FCF40` | 0x088FCF40-0x088FCF84 | 1 function: counts the rows of kind 2 and a given id | 100 % |
 | `unit_088FCF84` | 0x088FCF84-0x088FD168 | 1 function: box with a title and the matching rows | 100 % |
 | `unit_088FD168` | 0x088FD168-0x088FD170 | 1 small function | 100 % |
-| `unit_088FD170` | 0x088FD170-0x089015F8 | 1 function, NonMatching (C++, speed, 99.88 %, block copy of the entries): recomputes the 0x1A2-bit set at +0x479C of D_089CC438, then lists the set entries of D_089B8770 | not linked |
+| `unit_088FD170` | 0x088FD170-0x089015F8 | 1 function (C++, speed; the entry copy is a structure assignment from the table declared `const` and read through a non-const cast): recomputes the 0x1A2-bit set at +0x479C of D_089CC438, then lists the set entries of D_089B8770 | 100 % |
 | `unit_089015F8` | 0x089015F8-0x08901664 | 1 function: counts the used entries of kind 1 or 2 among 31 | 100 % |
 | `unit_08901664` | 0x08901664-0x08901814 | 1 function (speed): counts the 0xC-byte records matching a kind and a list | 100 % |
 | `unit_08901814` | 0x08901814-0x08901924 | 1 function (speed, three inline levels): ages the ten slots of unit_088FC810 | 100 % |

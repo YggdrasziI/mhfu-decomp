@@ -2678,7 +2678,7 @@ segments:
       - [0xFB4F4, c, unit_088FCF40]
       - [0xFB538, c, unit_088FCF84]
       - [0xFB71C, c, unit_088FD168]
-      - [0xFB724, asm, text_088FD170]
+      - [0xFB724, cpp, unit_088FD170]
       - [0xFFBAC, c, unit_089015F8]
       - [0xFFC18, c, unit_08901664]
       - [0xFFDC8, c, unit_08901814]
