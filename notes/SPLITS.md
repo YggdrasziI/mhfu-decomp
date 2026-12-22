@@ -397,6 +397,9 @@ the project flags, `-Os`, `-O1`: 0/7 each, and none of them emits `ins` there.
 So most of this region comes from another build (hypothesis: the SDK's own
 compiler for its C library), as does the start of the region.
 
+Solved on 2026-12-22 for 0x0880B438-0x0880F68C: GCC 4.0.4 (`src/gcc404`,
+`notes/COMPILER.md`).
+
 ### Soft-float and 64-bit arithmetic block, 0x08903A94-0x08906744 (2026-12-22)
 
 Cut into its 30 functions. Roles from code shape and the symbols the binary
@@ -430,7 +433,7 @@ second region holds the entry point.
 
 ## Units
 
-In the Metrowerks regions unless the source is in `src/gcc` (GCC 4.1.0) or `src/gcc3` (Sony GCC 3.3.3, `notes/COMPILER.md`);
+In the Metrowerks regions unless the source is in `src/gcc` (GCC 4.1.0), `src/gcc404` (GCC 4.0.4) or `src/gcc3` (Sony GCC 3.3.3, `notes/COMPILER.md`);
 bounds are hypotheses until neighbours are split.
 
 | Unit | Range | Content | Status |
@@ -442,6 +445,8 @@ bounds are hypotheses until neighbours are split.
 | `gcc/unit_0880C53C` | 0x0880C53C-0x0880C578 | 1 function (interrupts suspended, nesting counter), GCC 4.1.0 `-O2` | 100 % |
 | `gcc/unit_0880C578` | 0x0880C578-0x0880C5A0 | 1 function (counter down, interrupts resumed at 0: tail jump), GCC 4.1.0 `-O2` | 100 % |
 | `gcc/unit_0880D97C` | 0x0880D97C-0x0880D9A8 | 1 function (push on a hash bucket), GCC 4.1.0 `-O2` | 100 % |
+| `gcc404/unit_0880B438` ... `gcc404/unit_0880F5E4` | 0x0880B438-0x0880F630 | 23 functions of the C library, one unit each (B438, B494, C5A0, C7E0, D9A8, D9EC, DA44, DAFC, E154, E430, E4A0, E504, E5B0, E69C, E77C, E804, E880, E8F0, E978, EA08, EA8C, EB20, F5E4), GCC 4.0.4 `-O2` | 100 % |
+| `gcc404/unit_08905268`, `gcc404/unit_089066B0` | 0x08905268-0x08905294, 0x089066B0-0x089066E0 | 2 callers of the soft-float packers, GCC 4.0.4 `-O2` | 100 % |
 | `unit_08811C84` | 0x08811C84-0x08811E18 | 1 function, speed (manager set-up: EDRAM address and size, 46 slots, four func_08811E18 calls) | 100 % |
 | `unit_08811E18` | 0x08811E18-0x08812144 | 1 function (allocation by type; owns the jump table jtbl_08910894) | 100 % |
 | `unit_08812144` | 0x08812144-0x08812264 | 1 function (frees an entry) | 100 % |

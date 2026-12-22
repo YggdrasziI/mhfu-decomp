@@ -76,6 +76,19 @@ the project's compiler, give the original code, strings and tables byte for byte
 Functions and data of these files that are not in the image (unused, dropped by the
 original linker: hypothesis) are listed in `[compiler.drop_functions]` of `decomp.toml`.
 
+## Compiler of `src/gcc404`
+
+`tools/build_gcc404.sh` downloads and builds GCC 4.0.4 (`notes/COMPILER.md`) at pinned
+versions; nothing of these projects is copied into this repository or distributed by it.
+
+| Part | Origin | License |
+|---|---|---|
+| compiler sources | GNU GCC 4.0.4 release | GPL-2.0-or-later |
+| Allegrex patch | ps2dev / pspdev psptoolchain, fetched by the kit | GPL-2.0-or-later |
+| build kit, build 4.0.4c | `Jstar269/LBP-PSP-Decomp`, `toolchain/gcc4` | GPL-3.0-or-later |
+| diffs to build 4.0.4a | `YggdrasziI/invizimals-decomp`, `tools/gcc` (this project's owner) | GPL-3.0-or-later (`host-qsort`: BSD-3-Clause too) |
+| assembler | decomp.me archive `psp-gcc-1.3.1` | as the other compilers |
+
 ## Project documents
 
 `SPEC.md` and `notes/` follow the structure of the owner's sibling projects, rewritten

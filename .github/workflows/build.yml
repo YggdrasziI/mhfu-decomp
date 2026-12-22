@@ -24,7 +24,41 @@ jobs:
           python3 tools/common/check_traces.py
           python3 tools/common/check_traces.py --log "$RANGE"
 
+  # The compiler of src/gcc404, built from source once, then cached. Same image as the
+  # build: the programs run with its C library.
+  gcc404:
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/yggdraszii/mhfu-decomp-build:main
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Compiler cache
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/lbp-gcc4
+            ~/hst-gcc
+          key: gcc404-${{ hashFiles('tools/build_gcc404.sh') }}
+
+      - name: Build compiler
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          dpkg --add-architecture i386
+          apt-get update -qq
+          apt-get install -y -qq --no-install-recommends libc6:i386 file build-essential \
+            patch bzip2 gpgv wget git libgmp-dev libmpfr-dev bison flex texinfo >/dev/null
+          sh tools/build_gcc404.sh
+
   build:
+    needs: gcc404
     # This is a *private* build container (YggdrasziI/mhfu-decomp-build):
     # it holds the extracted game files in /orig.
     container:
@@ -58,6 +92,15 @@ jobs:
           dpkg --add-architecture i386
           apt-get update -qq
           apt-get install -y -qq --no-install-recommends libc6:i386 >/dev/null
+
+      - name: Compiler of src/gcc404
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/lbp-gcc4
+            ~/hst-gcc
+          key: gcc404-${{ hashFiles('tools/build_gcc404.sh') }}
+          fail-on-cache-miss: true
 
       # splat, assemble, link, SHA-1 check
       - name: Build

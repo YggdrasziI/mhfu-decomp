@@ -65,7 +65,8 @@ DIR_FLAGS = project.CONFIG["compiler"].get("dir_flags", {})
 DROP_FUNCTIONS = project.CONFIG["compiler"].get("drop_functions", {})
 # other compilers for the sources of a directory ([compiler.dirs] of decomp.toml):
 # a psp-gcc release of the shared tools (tools/psp/download_tool.py psp-gcc), or with
-# `linux32` a decomp.me archive of a 32-bit Linux GCC (tools/psp/linux32_cc.py)
+# `linux32` a decomp.me archive of a 32-bit Linux GCC (tools/psp/linux32_cc.py), or with
+# `linux` a Linux program built on this machine (tools/common/linux_run.py: WSL on Windows)
 COMPILER_DIRS = project.CONFIG["compiler"].get("dirs", {})
 
 AS_FLAGS = "-EL -march=mips32r2 -mabi=32 -G0 -no-pad-sections -Iinclude"
@@ -132,7 +133,8 @@ def compiler_dirs() -> list[tuple[str, dict]]:
     out = []
     for d, settings in COMPILER_DIRS.items():
         key = Path(d.replace("\\", "/")).as_posix()
-        needed = ("linux32", "flags") if "linux32" in settings else ("release", "exe", "flags")
+        needed = next(((k, "flags") for k in ("linux", "linux32") if k in settings),
+                      ("release", "exe", "flags"))
         if not all(isinstance(settings.get(k), str) for k in needed):
             sys.exit(f"decomp.toml: [compiler.dirs.\"{d}\"] needs {', '.join(needed)}")
         if not (ROOT / key).is_dir():
@@ -456,6 +458,13 @@ def main() -> None:
                    f"$python {psp}/linux32_cc.py {posix(folder)} {s['flags']} -Iinclude -c -o $out $in",
                    description="CC $in")
             rule_deps[f"cc_dir{i}"] = [posix(exe), f"{psp}/compile.py", f"{psp}/linux32_cc.py"]
+            continue
+        if "linux" in s:
+            n.rule(f"cc_dir{i}",
+                   f"$python {psp}/compile.py ${{cc_wrap}}{e_flags}{posix(tool('objcopy'))} $out "
+                   f"$python tools/common/linux_run.py {s['linux']} {s['flags']} -Iinclude -c -o $out $in",
+                   description="CC $in")
+            rule_deps[f"cc_dir{i}"] = [f"{psp}/compile.py", "tools/common/linux_run.py"]
             continue
         folder = Path("tools") / "compilers" / s["release"]
         exe = folder / f"{s['exe']}{platform.exe}"

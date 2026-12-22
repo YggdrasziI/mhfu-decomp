@@ -184,6 +184,27 @@ graphics library, system-call glue (`notes/SPLITS.md`, "Sony GCC 3.3.3 at `-O3`"
 at `-O2 -G0 -mext -fno-merge-constants` for the image library (`src/gcc3_o2`). It
 is a 32-bit Linux program: `tools/psp/linux32_cc.py` runs it through WSL on Windows.
 
+The same day, the compiler of most of the C library and of the soft float was found:
+GCC 4.0.4 with public Allegrex patches, at `-O2 -G0 -mpreferred-stack-boundary=4`, for
+the sources of `src/gcc404`. Evidence:
+
+- `tools/probes/lib_stdio.c`: 7 of 7 functions identical, 0 of 7 with every compiler
+  tried before (GCC 3.3.3, 4.0.2, 4.1.0, 4.3.2, 4.5.3, 4.6.3);
+- it emits what `notes/SPLITS.md` listed as never emitted: `ins` from `$zero`, `madd`,
+  `movn`, shifts for a signed `/ 4`;
+- 23 functions of 0x0880B438-0x0880F630 and the two callers of the soft-float packers
+  (`func_08905268`, `func_089066B0`), written before for GCC 4.1.0, are identical
+  unchanged;
+- the descriptions of the SDK say that psp-gcc 1.x derives from GCC 3.3.x and 2.x from
+  GCC 4.0.x (retroreversing.com, "Official Sony PSP SDK").
+
+It is a rebuild, not Sony's program: the GNU sources, the pspdev patch, the changes of
+LBP-PSP-Decomp (build 4.0.4c) and those of invizimals-decomp (4.0.4a), each measured on
+other games. `tools/build_gcc404.sh` builds it from pinned versions. It is not the
+compiler of the start-up code, the system-call glue and the graphics library: those
+stay with GCC 3.3.3, and `func_0880D97C` still needs GCC 4.1.0. The other sources of
+`src/gcc` match with 4.0.4 as well as with 4.1.0.
+
 ## C and C++
 
 At least some of the game code is C++. `func_088131B8` and `func_088298E4` turn a
