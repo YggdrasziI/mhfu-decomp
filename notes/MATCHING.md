@@ -7403,6 +7403,22 @@ slot copying v0 instead of a3. Source form (found by search, a matching device):
 conv_id passes its own `u16 id` as both the id and `d` of base_id and the
 caller's `s32` copy as `e` (`base_id(g, id, id, e)`), base_id takes
 `const s32 &e`, and `#pragma opt_dead_assignments off` is set. Neither change
-works alone. Tried without success on the other members of the family in the
-same wave (they ran before this was found): game_task 09B1E000, em58 09D1FE08,
-em82 09D1B5E8, em75 09D35328.
+works alone. The call site keeps an `s32` copy: `(id = p->h29A, conv_id(p->h29A,
+id)) == K && id == UH(D_089CC438, 0x6AF0E)`.
+
+It solved the whole family (2026-12-22): em17 09D1A2B0, em20 09D1A318, em40
+09D1A300, em54 09D2B328, em58 09D1FE08, em59 09D248C8, em75 09D35328, em82
+09D1B5E8, game_task 09B07430 and 09B1E000. With two chains, give each its own
+`s32` copy (`id`, `id2`) (em20, em82). With five chains (em54, em75), one shared
+function-level `s32 id` plus `#pragma opt_lifetimes off`: one copy per chain
+swaps two saved registers instead.
+
+### Submit colouring: one interfering value too many (2026-12-22, open)
+
+Functions: install 09A61480, arcade 09A6B790, demo_task 09A609F0, demo_sub
+09C19440, boot 0882E86C. The list cursor of the last inlined submit takes v0 in
+ours, t0 in the original, with identical instructions. Removing any one value
+from the submit block (a constant, the `>> 8`, one of the two `nVtx` loads)
+flips our colouring to the original's, but changes the code: the original's
+block has one value fewer interfering with the cursor. No source form with the
+same instructions and one value fewer is known yet.
