@@ -19,6 +19,10 @@ digest of those inputs is kept in build/<version>/split/. A file that a new spli
 writes with the same content keeps its modification time, so ninja assembles and
 links again only what changed. `--force-split` splits every module again.
 
+Headers: each compiler writes the list of the headers a source includes (compile.py
+`--depfile`, `--depfile-mw`) and ninja keeps it, so a changed header compiles again
+every source that includes it.
+
 NonMatching units: a `src/unit_<addr>.c` that the splat yaml does not name (the code
 is still the assembly subsegment `text_<addr>`, which must start at the same address
 and end with the unit) is compiled and compared with that piece for the report, but
@@ -454,16 +458,16 @@ def main() -> None:
                 n.build(posix(exe), f"download_dir{i}")
                 downloads.add(posix(exe))
             n.rule(f"cc_dir{i}",
-                   f"$python {psp}/compile.py ${{cc_wrap}}{e_flags}{posix(tool('objcopy'))} $out "
+                   f"$python {psp}/compile.py --depfile $out.d ${{cc_wrap}}{e_flags}{posix(tool('objcopy'))} $out "
                    f"$python {psp}/linux32_cc.py {posix(folder)} {s['flags']} -Iinclude -c -o $out $in",
-                   description="CC $in")
+                   description="CC $in", depfile="$out.d", deps="gcc")
             rule_deps[f"cc_dir{i}"] = [posix(exe), f"{psp}/compile.py", f"{psp}/linux32_cc.py"]
             continue
         if "linux" in s:
             n.rule(f"cc_dir{i}",
-                   f"$python {psp}/compile.py ${{cc_wrap}}{e_flags}{posix(tool('objcopy'))} $out "
+                   f"$python {psp}/compile.py --depfile $out.d ${{cc_wrap}}{e_flags}{posix(tool('objcopy'))} $out "
                    f"$python tools/common/linux_run.py {s['linux']} {s['flags']} -Iinclude -c -o $out $in",
-                   description="CC $in")
+                   description="CC $in", depfile="$out.d", deps="gcc")
             rule_deps[f"cc_dir{i}"] = [f"{psp}/compile.py", "tools/common/linux_run.py"]
             continue
         folder = Path("tools") / "compilers" / s["release"]
@@ -473,17 +477,17 @@ def main() -> None:
                description=f"DOWNLOAD {s['release']}")
         n.build(posix(exe), f"download_dir{i}")
         n.rule(f"cc_dir{i}",
-               f"$python {psp}/compile.py ${{cc_wrap}}{e_flags}{posix(tool('objcopy'))} $out {posix(exe)} "
+               f"$python {psp}/compile.py --depfile $out.d ${{cc_wrap}}{e_flags}{posix(tool('objcopy'))} $out {posix(exe)} "
                f"-B{posix(exe.parent)}/ -c {s['flags']} -Iinclude -Isrc -o $out $in",
-               description="CC $in")
+               description="CC $in", depfile="$out.d", deps="gcc")
         rule_deps[f"cc_dir{i}"] = [posix(exe), f"{psp}/compile.py"]
     n.newline()
 
     n.rule("as", f"$python {psp}/assemble.py ${{as_wrap}}{posix(tool('as'))} $in $out $as_flags",
            description="AS $in")
     renames = "".join(f"--rename-section {r} " for r in project.CONFIG["compiler"].get("rename_sections", []))
-    n.rule("cc", f"$python {psp}/compile.py ${{cc_wrap}}{renames}{posix(tool('objcopy'))} $out {posix(cc_command)} -c $cc_flags -o $out $in",
-           description="CC $in")
+    n.rule("cc", f"$python {psp}/compile.py --depfile-mw $out.d ${{cc_wrap}}{renames}{posix(tool('objcopy'))} $out {posix(cc_command)} -c $cc_flags -o $out $in",
+           description="CC $in", depfile="$out.d", deps="gcc")
     n.rule("bin", f"{tool('objcopy')} -I binary -O elf32-littlemips -B mips $in $out",
            description="BIN $in")
     n.rule("ld", f"$python {psp}/link.py {posix(tool('ld'))} $script $map $out $ld_flags $undefined",
