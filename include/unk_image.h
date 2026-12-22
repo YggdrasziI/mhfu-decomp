@@ -121,18 +121,52 @@ extern void func_08908D5C(int pool, void *p);
 extern void func_08908F58(Pic *p);
 extern int func_089090A0(Pic *p, Block *data);
 extern void func_0890931C(Pic *p);
+extern void func_0890941C(Pic *p);
+extern void *func_089095FC(Pic *p, int level, int frame);
+extern void *func_08909674(Pic *p, int level, int frame);
 extern void func_089096EC(Pic *p, int level);
 extern void func_08909770(Pic *p, int shift, int mask, int off);
 extern void func_0890978C(Pic *p);
 extern int func_08909814(int a, void **p, int *size, int c);
+extern int func_0890A310(Pic *p, int format, int w, int h, int levels, int frames, void *data);
+extern int func_0890A588(Pic *p, int format, int n, int levels, int frames, void *data);
 extern int func_0890A7B0(Pic *p, void *data, u32 size, int n);
 extern int func_0890B35C(Pic *p, void *data, u32 size, int n);
 extern int func_0890B918(Pic *p, void *data, u32 size, int n);
+
+/* Row copies: d and s, width and height (negative: rows from top to bottom). */
+extern void func_0890AC34(u8 *d, u8 *s, int w, int h);
+extern void func_0890ACD0(u8 *d, u8 *s, int w, int h);
+extern void func_0890AD50(u16 *d, u16 *s, int w, int h);
+extern void func_0890ADFC(u16 *d, u16 *s, int w, int h);
+extern void func_0890AEA0(u8 *d, u8 *s, int w, int h);
+extern void func_0890AF44(u8 *d, u8 *s, int w, int h, int alpha);
+extern void func_0890AFDC(u8 *d, u8 *s, int w, int h);
+extern void func_0890B1E4(u8 *d, u8 *s, int w, int h);
 
 /* Little-endian readers for unaligned data: they return the address after the value. */
 extern u8 *func_0890ABB8(u8 *p, u16 *out);
 extern u8 *func_0890ABE8(u8 *p, u32 *out);
 extern u8 *func_0890B78C(u8 *p, u8 *out);
 extern u8 *func_0890B79C(u8 *p, u16 *out);
+
+/* Clears the low bits of a size (rounding down to a power of two). The original has the
+ * one instruction "ins x, $zero, 0, n", which this GCC writes only from a bit-field
+ * store of $zero or from its builtin; the three forms differ in the instruction order
+ * around them. ALIGN_USE adds a read of the value before the store. */
+register u32 zero __asm__("$0");
+
+typedef union Size {
+    int i;
+    struct { u32 low : 2; u32 high : 30; } b2;
+    struct { u32 low : 3; u32 high : 29; } b3;
+    struct { u32 low : 4; u32 high : 28; } b4;
+} Size;
+
+#define ALIGN(x, n) (x).b##n.low = zero
+#define ALIGN_USE(x, n) \
+    __asm__("" : : "r"((x).i)); \
+    (x).b##n.low = zero
+#define ALIGN_INS(x, n) __builtin_allegrex_ins(x, zero, 0, n)
 
 #endif

@@ -309,7 +309,7 @@ types in `include/unk_displist.h`).
 The code earlier called "display list" (0x08908A04-0x0890BE00) is an image library: it
 reads GIM files (`"MIG.00.1PSP"`), TIM2 (`"TIM2"`), BMP (`"BM"`) and a header with the
 fields of a TGA file. It is the same compiler at `-O2 -G0` (`$v0`/`$v1` first, no
-`-frename-registers`): `src/gcc3_o2`, 27 functions in 9 units, shared types in
+`-frename-registers`): `src/gcc3_o2`, first 27 functions in 9 units, shared types in
 `include/unk_image.h`. The two functions in between, `func_08908A8C` and
 `func_0890978C`, match at both levels and stay in `src/gcc3`.
 
@@ -318,14 +318,21 @@ fields of a TGA file. It is the same compiler at `-O2 -G0` (`$v0`/`$v1` first, n
   otherwise, which the linker script drops). The report counts these 16 bytes as
   unmatched although the linked image has them. The word before them is the last entry
   of `jtbl_08932FD4` (22 entries): there was no `double` at 0x08933028.
-- Written but not matching: the row copies `func_0890AC34`, `func_0890ACD0`,
-  `func_0890AEA0`, `func_0890AF44` (one `ins` one place too early), `func_0890AD50`,
-  `func_0890ADFC`, `func_0890B7CC` (also the 16-bit colour expression),
-  `func_0890941C`, `func_0890BD68`, `func_089095FC`, `func_08909674`.
-- Not written yet: `func_089090A0`, `func_08909814`, `func_08909960`,
-  `func_089099F4`, `func_0890A0C4`, `func_0890A310`, `func_0890A588`,
-  `func_0890A7B0`, `func_0890AFDC`, `func_0890B1E4`, `func_0890B35C`,
-  `func_0890B918`, `func_0890BB58`.
+- The BMP loader and what it needs followed (15 units, 38 functions): `func_0890A7B0`
+  with its jump table (0x089330E4), the row copies, RLE8, the flags of a texture
+  (`func_0890941C`), the address of a level and frame, the TIM2 colour-table order.
+- `ins x, $zero, 0, n` (rounding down): the builtin of this GCC reserves a scratch
+  register, which fixes its place among the neighbouring instructions. A bit-field store
+  of the `$zero` register variable gives the same instruction without it (`ALIGN` in
+  `include/unk_image.h`), and matches two row copies as it is. It has no dependency on
+  the value it changes, so three others need an empty `asm` reading it (`ALIGN_USE`).
+- Variables that only one block uses are declared in that block: the original gives them
+  different registers from one block to the next.
+- Written but not matching: `func_089090A0`, `func_08909814` (three instructions each),
+  `func_0890ACD0` (two instructions swapped), `func_0890BB58`, `func_0890B7CC`,
+  `func_08909960`, `func_0890A0C4`, `func_0890A310`, `func_0890A588`,
+  `func_0890AFDC`, `func_0890B35C`, `func_0890B918`.
+- Not written yet: `func_089099F4`.
 
 ### Start of the C library region (2026-12-21)
 

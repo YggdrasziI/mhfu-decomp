@@ -2765,17 +2765,23 @@ segments:
       - [0x1073E0, c, gcc3_o2/unit_08908E2C]
       - [0x107654, asm, text_089090A0]
       - [0x1078D0, c, gcc3_o2/unit_0890931C]
-      - [0x1079D0, asm, text_0890941C]
+      - [0x1079D0, c, gcc3_o2/unit_0890941C]
       - [0x107CA0, c, gcc3_o2/unit_089096EC]
       - [0x107D40, c, gcc3/unit_0890978C]
       - [0x107D5C, c, gcc3_o2/unit_089097A8]
       - [0x107DC8, asm, text_08909814]
       - [0x108D14, c, gcc3_o2/unit_0890A760]
-      - [0x108D64, asm, text_0890A7B0]
+      - [0x108D64, c, gcc3_o2/unit_0890A7B0]
       - [0x109090, c, gcc3_o2/unit_0890AADC]
-      - [0x1091E8, asm, text_0890AC34]
+      - [0x1091E8, c, gcc3_o2/unit_0890AC34]
+      - [0x109284, asm, text_0890ACD0]
+      - [0x109304, c, gcc3_o2/unit_0890AD50]
+      - [0x109590, asm, text_0890AFDC]
+      - [0x109798, c, gcc3_o2/unit_0890B1E4]
+      - [0x109910, asm, text_0890B35C]
       - [0x109C8C, c, gcc3_o2/unit_0890B6D8]
       - [0x109D80, asm, text_0890B7CC]
+      - [0x10A31C, c, gcc3_o2/unit_0890BD68]
       - [0x10A3B4, c, unit_0890BE00]
       - [0x10A408, c, unit_0890BE54]
       - [0x10A474, c, unit_0890BEC0]
@@ -2961,6 +2967,8 @@ segments:
       - [0x131588, .data, unit_08932FD4]
       - { start: 0x1315E0, type: .rodata, name: gcc3_o2/unit_08908E2C, linker_section_order: .data }
       - [0x1315F0, .data, unit_0893303C]
+      - { start: 0x131698, type: .rodata, name: gcc3_o2/unit_0890A7B0, linker_section_order: .data }
+      - [0x13170C, .data, unit_08933158]
       - { start: 0x131750, type: .rodata, name: unit_0890C6C8, linker_section_order: .data }
       - { start: 0x131790, type: .rodata, name: unit_0890CBC0, linker_section_order: .data }
       - { start: 0x1317D0, type: .rodata, name: unit_0890CD14, linker_section_order: .data }
