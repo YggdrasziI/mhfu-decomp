@@ -180,7 +180,8 @@ number, which the project's objdump decodes as another CPU.
 
 Since 2026-12-22 there is a third one: Sony's own GCC 3.3.3 (`psp-gcc-1.3.1` of the
 decomp.me archive) at `-O3 -G0 -mext`, for the sources of `src/gcc3`: start-up code,
-graphics library, system-call glue (`notes/SPLITS.md`, "Sony GCC 3.3.3 at `-O3`"). It
+graphics library, system-call glue (`notes/SPLITS.md`, "Sony GCC 3.3.3 at `-O3`"), and
+at `-O2 -G0 -mext -fno-merge-constants` for the image library (`src/gcc3_o2`). It
 is a 32-bit Linux program: `tools/psp/linux32_cc.py` runs it through WSL on Windows.
 
 ## C and C++

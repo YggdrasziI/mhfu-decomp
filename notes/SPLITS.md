@@ -304,6 +304,29 @@ types in `include/unk_displist.h`).
   `lib_leaf.c`, `lib_blocks.c` and `lib_sdk.c` give the same matches with and without
   it; `-O3 -mext` and `-Os -mext` add none.
 
+#### The image library at `-O2` (2026-12-22)
+
+The code earlier called "display list" (0x08908A04-0x0890BE00) is an image library: it
+reads GIM files (`"MIG.00.1PSP"`), TIM2 (`"TIM2"`), BMP (`"BM"`) and a header with the
+fields of a TGA file. It is the same compiler at `-O2 -G0` (`$v0`/`$v1` first, no
+`-frename-registers`): `src/gcc3_o2`, 27 functions in 9 units, shared types in
+`include/unk_image.h`. The two functions in between, `func_08908A8C` and
+`func_0890978C`, match at both levels and stay in `src/gcc3`.
+
+- The constants of `func_08908E2C` (1.0, -1e6, 1e6, 12.0 at 0x0893302C) are the
+  `.rodata` of its unit (`-fno-merge-constants`: GCC puts them in `.rodata.cst4`
+  otherwise, which the linker script drops). The report counts these 16 bytes as
+  unmatched although the linked image has them. The word before them is the last entry
+  of `jtbl_08932FD4` (22 entries): there was no `double` at 0x08933028.
+- Written but not matching: the row copies `func_0890AC34`, `func_0890ACD0`,
+  `func_0890AEA0`, `func_0890AF44` (one `ins` one place too early), `func_0890AD50`,
+  `func_0890ADFC`, `func_0890B7CC` (also the 16-bit colour expression),
+  `func_0890941C`, `func_0890BD68`, `func_089095FC`, `func_08909674`.
+- Not written yet: `func_089090A0`, `func_08909814`, `func_08909960`,
+  `func_089099F4`, `func_0890A0C4`, `func_0890A310`, `func_0890A588`,
+  `func_0890A7B0`, `func_0890AFDC`, `func_0890B1E4`, `func_0890B35C`,
+  `func_0890B918`, `func_0890BB58`.
+
 ### Start of the C library region (2026-12-21)
 
 The functions of 0x08804000-0x088046E0 hold the system-call glue of the C library

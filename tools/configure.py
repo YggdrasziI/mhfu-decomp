@@ -438,16 +438,19 @@ def main() -> None:
     # [compiler.dirs]: a GCC with its own assembler, all three programs in one folder
     # (cc1, driver, as) given to the driver with -B; native on every platform
     rule_deps = {"cc": cc_deps}
+    downloads = set()
     for i, (d, s) in enumerate(compiler_dirs()):
         # e_flags: the ELF flags the object takes (compile.py --e-flags)
         e_flags = f"--e-flags {s['e_flags']} " if s.get("e_flags") else ""
         if "linux32" in s:
             folder = Path("tools") / "compilers" / s["linux32"]
             exe = folder / "bin" / "psp-gcc"
-            n.rule(f"download_dir{i}",
-                   f"$python {psp}/download_tool.py compiler {s['linux32']} --path {posix(folder)}",
-                   description=f"DOWNLOAD {s['linux32']}")
-            n.build(posix(exe), f"download_dir{i}")
+            if posix(exe) not in downloads:  # several directories may share a compiler
+                n.rule(f"download_dir{i}",
+                       f"$python {psp}/download_tool.py compiler {s['linux32']} --path {posix(folder)}",
+                       description=f"DOWNLOAD {s['linux32']}")
+                n.build(posix(exe), f"download_dir{i}")
+                downloads.add(posix(exe))
             n.rule(f"cc_dir{i}",
                    f"$python {psp}/compile.py ${{cc_wrap}}{e_flags}{posix(tool('objcopy'))} $out "
                    f"$python {psp}/linux32_cc.py {posix(folder)} {s['flags']} -Iinclude -c -o $out $in",

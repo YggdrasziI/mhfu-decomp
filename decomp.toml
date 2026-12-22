@@ -1846,6 +1846,13 @@ command = ["{python}", "tools/psp/linux32_cc.py", "tools/compilers/psp-gcc-1.3.1
 flags = "-O3 -G0 -mext"
 e_flags = "10970001"
 
+# The image library (GIM, TIM2, BMP) is the same compiler at -O2.
+[compiler.dirs."src/gcc3_o2"]
+linux32 = "psp-gcc-1.3.1"
+command = ["{python}", "tools/psp/linux32_cc.py", "tools/compilers/psp-gcc-1.3.1"]  # try_unit.py
+flags = "-O2 -G0 -mext -fno-merge-constants"
+e_flags = "10970001"
+
 # Functions and data of a source that are not in the image (unused, dropped by the original
 # linker: hypothesis): compile.py removes them from the object, the source stays as
 # it is (notes/PROVENANCE.md).
