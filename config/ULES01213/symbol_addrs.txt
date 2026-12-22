@@ -312,3 +312,6 @@ D_089B4E16 = 0x089B4E16; // size:0x12
 // corner table of func_0882D220 (4 pairs of floats), read by a loop over
 // its elements: one symbol, not four
 D_08938718 = 0x08938718; // size:0x20
+// Graphics library: the cases of their switches are not functions.
+func_089070AC = 0x089070AC; // type:func size:0x1A4
+func_0890782C = 0x0890782C; // type:func size:0x6C

@@ -1,0 +1,88 @@
+/* unit_08932FD4: module boot (ULES01213), data 0x08932FD4-0x0893319C
+ * Bounds (hypothesis): the initialised data of the module after the jump table of
+ * gcc3/unit_0890782C, one global per label; element types from the code's accesses,
+ * raw words elsewhere.
+ */
+#pragma explicit_zero_data on /* all-zero globals stay in .data */
+typedef unsigned int u32;
+typedef unsigned char u8;
+typedef float f32;
+typedef double f64;
+
+u32 jtbl_08932FD4[21] = {
+    0x08908060, 0x0890807C, 0x08908088, 0x08908120,
+    0x0890812C, 0x08908138, 0x08908144, 0x08908150,
+    0x0890815C, 0x08908168, 0x08908174, 0x08908180,
+    0x0890818C, 0x08908198, 0x089081A4, 0x089081B0,
+    0x089081BC, 0x089081C8, 0x089081D4, 0x089081E0,
+    0x089081EC,
+};
+
+f64 D_08933028[1] = {
+    0.007812500249259266,
+};
+
+f32 D_08933030[1] = {
+    -1e+06f,
+};
+
+f32 D_08933034[1] = {
+    1e+06f,
+};
+
+f32 D_08933038[2] = {
+    12.0f, 0.0f,
+};
+
+u32 D_08933040[4] = {
+    0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF,
+};
+
+u32 D_08933050[4] = {
+    0x00000000, 0x00000000, 0x3F800000, 0x3F800000,
+};
+
+u32 D_08933060[28] = {
+    0x00000000, 0x0000000A, 0x0000000A, 0x00000000,
+    0x00000000, 0x00000002, 0x00000003, 0xFFFFFFFF,
+    0x00000000, 0x00000002, 0x0000000A, 0xFFFFFFFF,
+    0x00000002, 0x00000002, 0x0000000A, 0xFFFFFFFF,
+    0x00000003, 0x00000002, 0x0000000A, 0xFFFFFFFF,
+    0x00000004, 0x00000002, 0x0000000A, 0xFFFFFFFF,
+    0x00000005, 0x00000002, 0x0000000A, 0xFFFFFFFF,
+};
+
+f32 D_089330D0[1] = {
+    16.0f,
+};
+
+u8 D_089330D4[8] = {
+    0x10, 0x10, 0x10, 0x20, 0x04, 0x08, 0x10, 0x20,
+};
+
+u8 D_089330DC[8] = {
+    0x10, 0x10, 0x10, 0x20, 0x04, 0x08, 0x10, 0x20,
+};
+
+u32 jtbl_089330E4[29] = {
+    0x0890A8BC, 0x0890AA80, 0x0890AA80, 0x0890AA80,
+    0x0890A94C, 0x0890AA80, 0x0890AA80, 0x0890AA80,
+    0x0890AA80, 0x0890AA80, 0x0890AA80, 0x0890AA80,
+    0x0890A9B8, 0x0890AA80, 0x0890AA80, 0x0890AA80,
+    0x0890AA80, 0x0890AA80, 0x0890AA80, 0x0890AA80,
+    0x0890AA30, 0x0890AA80, 0x0890AA80, 0x0890AA80,
+    0x0890AA80, 0x0890AA80, 0x0890AA80, 0x0890AA80,
+    0x0890AA88,
+};
+
+u32 D_08933158[6] = {
+    0xFFFFFFFF, 0x00000001, 0x00000003, 0x00000003,
+    0x00000004, 0x00000005,
+};
+
+u32 jtbl_08933170[8] = {
+    0x0890BBD8, 0x0890BB84, 0x0890BBE0, 0x0890BC44,
+    0x0890BCC8, 0x0890BD20, 0x089B924C, 0x00000000,
+};
+
+char D_08933190[12] = "exception";

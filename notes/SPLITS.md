@@ -269,8 +269,40 @@ Identical (relocated fields masked; `Compiler probe` workflow):
 - Other flags in the display list block: `func_0890ABB8` matches at `-O2` only,
   `func_08909770` at `-O1` only (as written in the probe).
 - The soft-float packers and the five functions of `lib_leaf.c` do not match at `-O3`.
-- All 18 are in the build: `src/gcc3`, one unit per function but
+- These 18 are in the build: `src/gcc3`, one unit per function but
   `gcc3/unit_08907638` (0x08907638-0x089076B8, 3 functions).
+
+#### The graphics library and `-mext` (2026-12-22)
+
+`src/gcc3` is compiled at `-O3 -G0 -mext` since then. `-mext` ("Use insert extract
+instructions" in the `--target-help` of `cc1`) turns `(x >> 24) & 0xF` into one `ext`,
+as the original has it. It changes nothing in the 18 functions above. With it, 33 more
+functions of 0x08906D08-0x08908A04 are identical and in the build (16 units; shared
+types in `include/unk_displist.h`).
+
+- The original clears bits with `ins $x, $zero, pos, size` (`& 0xFFFFFF`, `& ~3`, and
+  the remainder of `% 16`, which no source writes by hand). 1.3.1 and 1.7.1 give `ext`
+  or `li`/`and` there. So the library was built by a later version of the same compiler
+  (hypothesis); no such version is in the decomp.me archives. The same source with
+  `& 0xFFFFFF` in `func_08907CAC` gives the original's registers and order, only with
+  `ext` in place of `move`/`ins`.
+- `__builtin_allegrex_ins(x, zero, 24, 8)` with `zero` a global register variable on
+  `$0` gives the instruction (`gcc3/unit_08907EBC`). In 1.7.1 the same builtin with a
+  literal 0 is wrong: it clears bits in a register that does not hold `x`.
+- False function starts: `func_089071CC`, `func_08907220` are cases of `func_089070AC`;
+  `func_08907874`, `func_0890788C` of `func_0890782C`. The sizes are now in
+  `symbol_addrs.txt`. The jump table of `func_0890782C` (0x08932FC0) is in its unit.
+  The report counts its 20 bytes as unmatched: same bytes and relocations, but GCC
+  names the section symbol where the target names the function (as in zlib `infblock`).
+- A loop over the five lists matches with its own pointer (`l = g->lists; ... l++`), not
+  with an index; `x1` must be computed before `y1` in `func_08908740`.
+- Not matching yet: `func_08907CAC`, `func_08907FE0`, `func_0890797C`,
+  `func_08907E3C`, `func_08907790`, `func_08907A84`, `func_089073F4`,
+  `func_08908640`, `func_089087EC` (bit clearing); `func_08906E44`, `func_089070AC`,
+  `func_08908038`, `func_08908598`, `func_089088A0` (registers or order).
+- `-mext` does not help the C library: at `-O2`, the probes `lib_stdio.c`,
+  `lib_leaf.c`, `lib_blocks.c` and `lib_sdk.c` give the same matches with and without
+  it; `-O3 -mext` and `-Os -mext` add none.
 
 ### Start of the C library region (2026-12-21)
 

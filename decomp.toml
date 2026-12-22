@@ -1842,7 +1842,8 @@ e_flags = "10970001"
 # `linux32`, a 32-bit Linux program (tools/psp/linux32_cc.py: WSL on Windows).
 [compiler.dirs."src/gcc3"]
 linux32 = "psp-gcc-1.3.1"
-flags = "-O3 -G0"
+command = ["{python}", "tools/psp/linux32_cc.py", "tools/compilers/psp-gcc-1.3.1"]  # try_unit.py
+flags = "-O3 -G0 -mext"
 e_flags = "10970001"
 
 # Functions and data of a source that are not in the image (unused, dropped by the original
