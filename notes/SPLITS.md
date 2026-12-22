@@ -286,6 +286,12 @@ types in `include/unk_displist.h`).
   (hypothesis); no such version is in the decomp.me archives. The same source with
   `& 0xFFFFFF` in `func_08907CAC` gives the original's registers and order, only with
   `ext` in place of `move`/`ins`.
+- Diagnosis of that hypothesis (2026-12-22): in an experimental copy of `cc1`, not used by
+  the build, the `ext` pattern used for a low mask was made to need the same input and
+  output register, as `ins` does. With a plain `& 0xFFFFFF`, and `ext r,r,0,24` counted
+  as `ins r,$zero,24,8`, `func_08907CAC`, `func_0890797C` and `func_08907E3C` are then
+  identical: for these three, the missing compiler version is what is left to explain.
+  It does not explain the others so far.
 - `__builtin_allegrex_ins(x, zero, 24, 8)` with `zero` a global register variable on
   `$0` gives the instruction (`gcc3/unit_08907EBC`). In 1.7.1 the same builtin with a
   literal 0 is wrong: it clears bits in a register that does not hold `x`.
