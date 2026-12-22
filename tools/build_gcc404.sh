@@ -5,8 +5,8 @@
 #
 #   sh tools/build_gcc404.sh        from the root of the project
 #
-# Needs: git, python3, wget, gpgv, patch, bzip2, file, a C compiler and make, bison,
-# flex, texinfo, libgmp-dev, libmpfr-dev, and the 32-bit C library (libc6:i386) for
+# Needs: git, python3 with the requests module, wget, gpgv, patch, bzip2, file, a C
+# compiler and make, bison, flex, texinfo, libgmp-dev, libmpfr-dev, and the 32-bit C library (libc6:i386) for
 # the assembler. Nothing of those projects is copied here (notes/PROVENANCE.md):
 #   - the build kit of LBP-PSP-Decomp (its build 4.0.4c) fetches and checks the GNU
 #     sources, and the pspdev binutils it needs to configure;
