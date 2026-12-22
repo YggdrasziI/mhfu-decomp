@@ -269,7 +269,8 @@ Identical (relocated fields masked; `Compiler probe` workflow):
 - Other flags in the display list block: `func_0890ABB8` matches at `-O2` only,
   `func_08909770` at `-O1` only (as written in the probe).
 - The soft-float packers and the five functions of `lib_leaf.c` do not match at `-O3`.
-- None is in the build yet: this compiler is a 32-bit Linux program.
+- All 18 are in the build: `src/gcc3`, one unit per function but
+  `gcc3/unit_08907638` (0x08907638-0x089076B8, 3 functions).
 
 ### Start of the C library region (2026-12-21)
 
@@ -356,7 +357,7 @@ second region holds the entry point.
 
 ## Units
 
-In the Metrowerks regions unless the source is in `src/gcc` (GCC 4.1.0, `notes/COMPILER.md`);
+In the Metrowerks regions unless the source is in `src/gcc` (GCC 4.1.0) or `src/gcc3` (Sony GCC 3.3.3, `notes/COMPILER.md`);
 bounds are hypotheses until neighbours are split.
 
 | Unit | Range | Content | Status |

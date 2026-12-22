@@ -59,9 +59,12 @@ Dependencies
 - [ninja](https://github.com/ninja-build/ninja/releases) in `%PATH%`
   (`pip install ninja` works too).
 - [7-Zip](https://www.7-zip.org/) to extract the ISO.
-- On Windows use native tooling; WSL or msys2 are not required.
+- On Windows use native tooling, except for one compiler: Sony's GCC 3.3.3 (the
+  sources of `src/gcc3`) is a 32-bit Linux program, run through the default WSL
+  distribution. It needs the 32-bit C library there, as on Linux (Ubuntu, Debian:
+  `dpkg --add-architecture i386`, then `apt-get install libc6:i386`).
 
-The MIPS binutils, the compiler (from the decomp.me compiler archive), wibo (on Linux
+The MIPS binutils, the compilers (from the decomp.me compiler archive), wibo (on Linux
 and macOS) and objdiff-cli are downloaded by the first `ninja` run.
 
 Building

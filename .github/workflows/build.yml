@@ -52,6 +52,13 @@ jobs:
       - name: Python packages
         run: pip install -r tools/requirements.txt
 
+      # the compiler of src/gcc3 is a 32-bit x86 program
+      - name: 32-bit C library
+        run: |
+          dpkg --add-architecture i386
+          apt-get update -qq
+          apt-get install -y -qq --no-install-recommends libc6:i386 >/dev/null
+
       # splat, assemble, link, SHA-1 check
       - name: Build
         run: |
