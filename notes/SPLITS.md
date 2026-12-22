@@ -262,8 +262,10 @@ Identical (relocated fields masked; `Compiler probe` workflow):
   enough for the functions above.
 - Command-list words match when written `*l->cur++ = x;`, not through a copy of `cur`.
 - Not matching yet: `func_08906A48` (the register for the `struct _reent` pointer and
-  the ones after it), `func_089086D0`, `func_089077E0`, `func_08804000`,
-  `func_08804290`, `func_08804424`, `func_088044C8`.
+  the ones after it).
+- With `-mext`, the rest of the system-call glue matches too (0x08804000-0x088046E0 is
+  entirely in C): an inline function maps descriptors 0-2 to the kernel's
+  (`include/unk_fd.h`), and the `switch` on the open flags is on an unsigned value.
 - Other flags in the display list block: `func_0890ABB8` matches at `-O2` only,
   `func_08909770` at `-O1` only (as written in the probe).
 - The soft-float packers and the five functions of `lib_leaf.c` do not match at `-O3`.

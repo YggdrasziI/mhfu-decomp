@@ -59,13 +59,9 @@ segments:
     subalign: null
     align: 4
     subsegments:
-      - [0x25B4, asm, text]               # .text
-      - [0x264C, asm, text_08804098]
+      - [0x25B4, c, gcc3/unit_08804000]   # .text
       - [0x277C, c, gcc3/unit_088041C8]
-      - [0x2844, asm, text_08804290]
-      - [0x2934, asm, text_08804380]
-      - [0x29D8, asm, text_08804424]
-      - [0x2A7C, asm, text_088044C8]
+      - [0x2844, c, gcc3/unit_08804290]
       - [0x2B00, c, gcc3/unit_0880454C]
       - [0x2B10, c, gcc/unit_0880455C]
       - [0x2B18, c, gcc3/unit_08804564]
@@ -79,9 +75,7 @@ segments:
       - [0x2B6C, c, gcc/unit_088045B8]
       - [0x2B74, c, gcc/unit_088045C0]
       - [0x2B7C, c, gcc3/unit_088045C8]
-      - [0x2BB8, asm, text_08804604]
-      - [0x2BD4, asm, text_08804620]
-      - [0x2BF0, asm, text_0880463C]
+      - [0x2BB8, c, gcc3/unit_08804604]
       - [0x2C0C, c, gcc/unit_08804658]
       - [0x2C14, c, gcc3/unit_08804660]
       - [0x2C24, c, gcc/unit_08804670]
