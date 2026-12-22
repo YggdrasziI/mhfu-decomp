@@ -296,7 +296,7 @@ types in `include/unk_displist.h`).
   names the section symbol where the target names the function (as in zlib `infblock`).
 - A loop over the five lists matches with its own pointer (`l = g->lists; ... l++`), not
   with an index; `x1` must be computed before `y1` in `func_08908740`.
-- Not matching yet: `func_08907CAC`, `func_08907FE0`, `func_0890797C`,
+- Not matching yet: `func_08907CAC`, `func_0890797C`,
   `func_08907E3C`, `func_08907790`, `func_08907A84`, `func_089073F4`,
   `func_08908640`, `func_089087EC` (bit clearing); `func_08906E44`, `func_089070AC`,
   `func_08908038`, `func_08908598`, `func_089088A0` (registers or order).
@@ -318,9 +318,11 @@ fields of a TGA file. It is the same compiler at `-O2 -G0` (`$v0`/`$v1` first, n
   otherwise, which the linker script drops). The report counts these 16 bytes as
   unmatched although the linked image has them. The word before them is the last entry
   of `jtbl_08932FD4` (22 entries): there was no `double` at 0x08933028.
-- The BMP loader and what it needs followed (15 units, 38 functions): `func_0890A7B0`
+- The BMP loader and what it needs followed (17 units, 40 functions): `func_0890A7B0`
   with its jump table (0x089330E4), the row copies, RLE8, the flags of a texture
-  (`func_0890941C`), the address of a level and frame, the TIM2 colour-table order.
+  (`func_0890941C`), the address of a level and frame, the TIM2 colour-table order,
+  the picture blocks of a GIM file (`func_089090A0`) and the TIM2 rows (`func_0890BB58`,
+  jump table 0x08933170).
 - `ins x, $zero, 0, n` (rounding down): the builtin of this GCC reserves a scratch
   register, which fixes its place among the neighbouring instructions. A bit-field store
   of the `$zero` register variable gives the same instruction without it (`ALIGN` in
@@ -328,8 +330,8 @@ fields of a TGA file. It is the same compiler at `-O2 -G0` (`$v0`/`$v1` first, n
   the value it changes, so three others need an empty `asm` reading it (`ALIGN_USE`).
 - Variables that only one block uses are declared in that block: the original gives them
   different registers from one block to the next.
-- Written but not matching: `func_089090A0`, `func_08909814` (three instructions each),
-  `func_0890ACD0` (two instructions swapped), `func_0890BB58`, `func_0890B7CC`,
+- Written but not matching: `func_08909814` (three instructions), `func_0890ACD0` (two
+  instructions swapped), `func_0890B7CC`,
   `func_08909960`, `func_0890A0C4`, `func_0890A310`, `func_0890A588`,
   `func_0890AFDC`, `func_0890B35C`, `func_0890B918`.
 - Not written yet: `func_089099F4`.

@@ -63,6 +63,7 @@ typedef struct {
 } UnkRecBC;
 
 
+extern u32 D_08933188[2];
 extern u16 D_089B8DF8[40];
 extern u16 D_089B8E48[44];
 extern u16 D_089B8EA0[40];
@@ -1683,7 +1684,7 @@ UnkRec14 D_089BAEC8 = {
 };
 
 UnkRec10 D_089BAEDC = {
-    0x08933188, 0x00000000,
+    (u32)D_08933188, 0x00000000,
     {
         func_0890BE00, func_0890BE48,
     },
