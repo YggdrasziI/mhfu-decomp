@@ -49,14 +49,14 @@ extern Page *D_09AAE4D0_download_task;
 extern void func_09A8FE98_download_task(s32, u8);
 extern void func_09A90360_download_task(void);
 extern void func_09A903A8_download_task(void);
-extern char *func_0880F394(char *, char *);
+extern char *strstr(char *, char *);
 extern u8 D_09A9E1D0_download_task[];
 extern char D_09A9EB98_download_task[];
 
 s32 func_09A88AC8_download_task(char **arg0, s32 arg1) {
     func_09A90360_download_task();
     D_09AAE4D0_download_task->unk9DC = D_09A9E1D0_download_task[(u8)(((u8 *)*arg0)[-1] - '0')];
-    *arg0 = func_0880F394(*arg0, D_09A9EB98_download_task) + 1;
+    *arg0 = strstr(*arg0, D_09A9EB98_download_task) + 1;
     func_09A8FE98_download_task(arg1, 1);
     func_09A903A8_download_task();
     return 0;

@@ -12,7 +12,7 @@ typedef int s32;
 
 extern char *D_09A0B544;
 extern char *func_0889C518(char *);
-extern s32 func_0880BFF0(void *, void *, s32);
+extern s32 memcmp(void *, void *, s32);
 
 char *func_0883B3D4(s32 arg0, s32 n) {
     s32 found;
@@ -22,7 +22,7 @@ char *func_0883B3D4(s32 arg0, s32 n) {
     found = 0;
     for (i = 0; i < *(s8 *)(D_09A0B544 + 0xEE3); i++) {
         e = D_09A0B544 + (u8)i * 0xC8 + 0x57C;
-        if (func_0880BFF0(func_0889C518(D_09A0B544), e, 6) != 0) {
+        if (memcmp(func_0889C518(D_09A0B544), e, 6) != 0) {
             if (found == n) {
                 return e;
             }

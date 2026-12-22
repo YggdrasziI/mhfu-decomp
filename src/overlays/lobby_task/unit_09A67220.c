@@ -57,10 +57,10 @@ extern u16 D_09B02F52_lobby_task;
 extern u16 D_09B02F54_lobby_task;
 extern u16 D_09B02F56_lobby_task;
 
-extern int func_0880ED70(char *, char *);
-extern char *func_0880F32C(char *, s32);
-extern int func_0880E8F0(char *, char *, ...);
-extern int func_0880EB4C(char *, char *);
+extern int strcpy(char *, char *);
+extern char *strrchr(char *, s32);
+extern int sprintf(char *, char *, ...);
+extern int strcat(char *, char *);
 extern void func_0882FC50(char *, u16 *, char *, s32);
 extern char *func_0885151C(char *, u16);
 extern s16 func_08853064(char *, char *, s16, s16);
@@ -81,11 +81,11 @@ void func_09A67220_lobby_task(Shop *arg0) {
         price = arg0->ent[arg0->sel].price * arg0->count;
     }
     if (arg0->msg != 0) {
-        func_0880ED70(buf, arg0->msg);
-        p = func_0880F32C(buf, '$');
+        strcpy(buf, arg0->msg);
+        p = strrchr(buf, '$');
         if (p != 0) {
-            func_0880E8F0(p, D_09B02F68_lobby_task, price);
-            func_0880EB4C(buf, func_0880F32C(arg0->msg, '$') + 1);
+            sprintf(p, D_09B02F68_lobby_task, price);
+            strcat(buf, strrchr(arg0->msg, '$') + 1);
         }
         func_0882FC50(D_089CBBEC, &D_09B02F50_lobby_task, buf, 0xFF);
         if (arg0->flags & 1) {

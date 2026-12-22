@@ -1862,6 +1862,15 @@ command = ["{python}", "tools/common/linux_run.py", "~/lbp-gcc4/psp-gcc-4.0.4a/b
 flags = "-O2 -G0 -mpreferred-stack-boundary=4"
 e_flags = "10970001"
 
+# newlib 1.12.0, the C library of BOOT.BIN (notes/PROVENANCE.md): upstream sources,
+# unmodified, with the same compiler. wchar_t has 2 bytes and _REENT is a call
+# (`__DYNAMIC_REENT__`), as in the original code.
+[compiler.dirs."src/newlib-1.12.0"]
+linux = "~/lbp-gcc4/psp-gcc-4.0.4a/bin/psp-gcc"
+command = ["{python}", "tools/common/linux_run.py", "~/lbp-gcc4/psp-gcc-4.0.4a/bin/psp-gcc"]  # try_unit.py
+flags = "-O2 -G0 -mpreferred-stack-boundary=4 -fshort-wchar -fno-merge-constants -D__DYNAMIC_REENT__ -w -nostdinc -Iinclude/gcc -Isrc/newlib-1.12.0/libc/include -Isrc/newlib-1.12.0/libm/common"
+e_flags = "10970001"
+
 # Functions and data of a source that are not in the image (unused, dropped by the original
 # linker: hypothesis): compile.py removes them from the object, the source stays as
 # it is (notes/PROVENANCE.md).
@@ -1870,6 +1879,7 @@ e_flags = "10970001"
 "src/jpeg-6b/jdapistd.c" = ["jpeg_read_raw_data", "jpeg_start_output", "jpeg_finish_output"]
 "src/jpeg-6b/jdmarker.c" = ["save_marker", "jpeg_save_markers", "jpeg_set_marker_processor"]
 "src/jpeg-6b/jdmaster.c" = ["jpeg_new_colormap"]
+"src/newlib-1.12.0/libc/stdio/findfp.c" = ["lock.2603"]
 "src/zlib-1.1.4/infblock.c" = ["inflate_set_dictionary", "inflate_blocks_sync_point"]
 "src/zlib-1.1.4/inflate.c" = ["inflateSetDictionary", "inflateSync", "inflateSyncPoint"]
 "src/zlib-1.1.4/inftrees.c" = ["inflate_copyright"]

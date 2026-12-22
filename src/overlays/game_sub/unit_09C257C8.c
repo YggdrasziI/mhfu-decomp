@@ -38,7 +38,7 @@ extern void func_08890E40(char *, s32);
 extern void func_08890E38(char *, s8);
 extern char *func_09A7B790(s32, u16);
 extern void func_08827918(char *, s32, s32, char *, s32, s32);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern void func_088912BC(char *, s16, s16, char *);
 extern void func_088920A8(char *, s16, s16, char *, ...);
 extern void func_08833290(char *, s32, s32, char *, s32);
@@ -103,16 +103,16 @@ void func_09C257C8_game_sub(char *arg0) {
                 } while (*p != 0);
             }
             buf[len] = 0;
-            func_0880E8F0(out, text, buf);
+            sprintf(out, text, buf);
             {
                 s16 t[21] = { 0, 0, 0, 11, 3, 0, 12, 3, 0, 8, 3, 4, 8, 3, 4, 8, 3, 4, 0, 0, 0 };
                 func_088912BC(D_08A631A8, x + 8 + t[k * 3] * 8 + t[k * 3 + 2], y + t[k * 3 + 1] * 16 + 10,
                               arg0 + 0x2F0);
             }
         } else if (i == 11) {
-            func_0880E8F0(out, text, *(u8 *)(arg0 + 0x1F8) / 30 + 1);
+            sprintf(out, text, *(u8 *)(arg0 + 0x1F8) / 30 + 1);
         } else {
-            func_0880E8F0(out, text);
+            sprintf(out, text);
         }
         func_088920A8(D_08A631A8, x + 6, y + 10, out);
     }

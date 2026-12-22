@@ -38,7 +38,7 @@ extern Reader *D_09AAE4D0_download_task;
 extern u8 D_09A9FA60_download_task[];
 extern char D_09A9FBF8_download_task[];
 
-extern int func_0880ED04(char *, char *);
+extern int strcmp(char *, char *);
 extern void func_09A8EFE0_download_task(void);
 
 #pragma optimize_for_size off
@@ -49,7 +49,7 @@ s32 func_09A89300_download_task(void) {
     for (i = 0; i < 16; i++) {
         D_09AAE4D0_download_task->elem.shape[i] = D_09A9FA60_download_task[D_09AAE4D0_download_task->elem.shape[i]];
     }
-    if (func_0880ED04((char *)D_09AAE4D0_download_task->elem.shape, D_09A9FBF8_download_task) == 0) {
+    if (strcmp((char *)D_09AAE4D0_download_task->elem.shape, D_09A9FBF8_download_task) == 0) {
         func_09A8EFE0_download_task();
     }
     return 0;

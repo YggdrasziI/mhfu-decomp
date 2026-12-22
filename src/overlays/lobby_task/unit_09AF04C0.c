@@ -134,7 +134,7 @@ extern char *D_09CFB898;
 extern char *D_09CFBBC8;
 extern char *D_09B23A98_lobby_task;
 extern u8 func_0884FB38(Game *, s32);
-extern s32 func_0880BFF0(void *, void *, s32);
+extern s32 memcmp(void *, void *, s32);
 extern void func_09A7BA50_lobby_task(char *, s32);
 extern void func_0884FBA4(Game *, s32);
 extern void func_09C267D0(char *, Rec *);
@@ -257,7 +257,7 @@ void func_09AF04C0_lobby_task(Menu *m) {
             func_09C26678(D_09CFBBC8);
         } else {
             if (func_09ADC438_lobby_task(D_09B23A98_lobby_task, 7) != 0 && e->rec.unk1 == m->last &&
-                func_0880BFF0(m->name, &e->rec.name, 0x10) == 0) {
+                memcmp(m->name, &e->rec.name, 0x10) == 0) {
                 m->last = 0xFF;
                 func_0884FAC4(D_089CC438, 0x30);
                 d = &save->special;

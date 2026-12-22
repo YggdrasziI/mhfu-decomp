@@ -46,11 +46,11 @@ extern int func_08832548(char *, s32);
 extern void func_08832228(char *, u16, u16, u16, u16, s32);
 extern void func_08890DE8(char *, u8, u8);
 extern void memcpy(void *, void *, s32);
-extern char *func_0880EBF0(char *, s32);
+extern char *strchr(char *, s32);
 extern void func_08890DFC(char *, s32, s16);
 extern void func_08892004(char *, char *, ...);
 extern char *func_0885151C(char *, u16);
-extern int func_0880ED70(char *, char *);
+extern int strcpy(char *, char *);
 extern s16 func_08853004(char *, char *, s16, s16);
 extern s32 func_08890E48(char *, char *);
 extern int func_0889134C(char *, char *, ...);
@@ -106,7 +106,7 @@ void func_09C2B278_game_sub(Win *p) {
     if (*s != 0) {
         do {
             memcpy(buf, s, 0x100);
-            q = func_0880EBF0(buf, 10);
+            q = strchr(buf, 10);
             if (q != 0) {
                 *q = 0;
                 s = q + 1;
@@ -128,7 +128,7 @@ void func_09C2B278_game_sub(Win *p) {
         if ((*(s32 *)(D_08A631A0 + 0xF7A554) & 0x20) == 0) {
             return;
         }
-        func_0880ED70(buf, func_0885151C(D_089CC438, D_089AD050));
+        strcpy(buf, func_0885151C(D_089CC438, D_089AD050));
         x = func_08853004(D_089CC438, buf, 0xF0, p->size);
         func_08890E38(D_08A631A8, 6);
         func_08890DFC(D_08A631A8, (s16)x, (s16)y);
@@ -138,7 +138,7 @@ void func_09C2B278_game_sub(Win *p) {
         if (p->f5 == 0) {
             return;
         }
-        func_0880ED70(buf, func_0885151C(D_089CC438, D_089AC584));
+        strcpy(buf, func_0885151C(D_089CC438, D_089AC584));
         sz = p->size;
         x5 = 0xF0 - sz - sz * func_08890E48(D_08A631A8, buf) / 2;
         func_08890E38(D_08A631A8, p->f4 ? 10 : 6);
@@ -152,7 +152,7 @@ void func_09C2B278_game_sub(Win *p) {
             h = (u8)sz4 + 4;
             func_08831F3C(D_089CBBEC, x5 - half, y - 2, w, h, 0, 0x80, 0);
         }
-        func_0880ED70(buf, func_0885151C(D_089CC438, D_089AC586));
+        strcpy(buf, func_0885151C(D_089CC438, D_089AC586));
         x = p->size + 0xF0;
         func_08890E38(D_08A631A8, p->f4 ? 6 : 10);
         func_08890DFC(D_08A631A8, (s16)x, ys);

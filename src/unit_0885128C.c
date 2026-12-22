@@ -8,7 +8,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern s32 func_0880BFF0(void *, void *, s32);
+extern s32 memcmp(void *, void *, s32);
 
 void func_0885128C(char *arg0, s32 arg1)
 {
@@ -29,13 +29,13 @@ void func_0885128C(char *arg0, s32 arg1)
         if (*(s8 *)q == 0) {
             continue;
         }
-        if (func_0880BFF0(arg0 + 0x679A0, q + 0x2A, 8) != 0) {
+        if (memcmp(arg0 + 0x679A0, q + 0x2A, 8) != 0) {
             continue;
         }
         p = arg0 + 0x69BEC;
         j = 0;
         do {
-            if (*(s8 *)p != 0 && func_0880BFF0(p + 0x60, q + 0x2A, 0x10) == 0) {
+            if (*(s8 *)p != 0 && memcmp(p + 0x60, q + 0x2A, 0x10) == 0) {
                 lv = *(u8 *)(q + 0xB);
                 if (lv >= 50 && !((f = *(u16 *)(p + 0x20)) & 0x40)) {
                     *(u16 *)(p + 0x20) = f | 0x80;

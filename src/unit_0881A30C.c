@@ -47,7 +47,7 @@ extern char D_08938478;
 
 extern char *func_0885151C(char *, u16);
 extern char *func_08851528(char *, u16);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern void func_0882FA24(Box *, char *, s32, s32, s32);
 extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
 extern void func_0882FB38(char *, Box *, u16, u16, s32, s32);
@@ -78,7 +78,7 @@ void func_0881A30C(char *arg0) {
     char *t2;
     char *t1;
 
-    func_0880E8F0(text, &D_0893854C, func_0885151C(D_089CC438, D_089AC608));
+    sprintf(text, &D_0893854C, func_0885151C(D_089CC438, D_089AC608));
     func_0882FA24(&b1, &D_0893B0A4, 1, 0, 0);
     if (*(char **)(arg0 + 0x5A8) == 0) {
         return;

@@ -17,7 +17,7 @@ extern char *D_08A631A8;
 
 extern char *func_088298E4(s32);
 extern char *func_0885151C(char *, u16);
-extern int func_0880EB4C(char *, char *);
+extern int strcat(char *, char *);
 extern void func_0889134C(char *, char *, ...);
 
 void func_0881A9D8(s32 arg0, s32 n) {
@@ -29,7 +29,7 @@ void func_0881A9D8(s32 arg0, s32 n) {
     p = buf;
     v = *(u16 *)(func_088298E4(arg0) + 0x18);
     if ((v < 10000 || v > 11999) && n >= 9) {
-        func_0880EB4C(p, func_0885151C(D_089CC438, D_089AC57A));
+        strcat(p, func_0885151C(D_089CC438, D_089AC57A));
         p++;
         n -= 8;
     }

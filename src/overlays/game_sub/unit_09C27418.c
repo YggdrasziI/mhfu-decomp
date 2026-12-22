@@ -17,7 +17,7 @@ typedef unsigned int u32;
 typedef int s32;
 
 extern char *D_089CC438;
-extern s32 func_0880BFF0(void *, void *, s32);
+extern s32 memcmp(void *, void *, s32);
 
 s32 func_09C27418_game_sub(char *arg0)
 {
@@ -35,10 +35,10 @@ s32 func_09C27418_game_sub(char *arg0)
             return 1;
         }
         e = D_089CC438 + i * 0x70 + 0x69BEC;
-        if (func_0880BFF0(e + 0x4E, arg0 + i * 0x70 + 0x4E, 0x12) != 0) {
+        if (memcmp(e + 0x4E, arg0 + i * 0x70 + 0x4E, 0x12) != 0) {
             return 1;
         }
-        if (func_0880BFF0(e + 0x60, arg0 + i * 0x70 + 0x60, 0x10) != 0) {
+        if (memcmp(e + 0x60, arg0 + i * 0x70 + 0x60, 0x10) != 0) {
             return 1;
         }
     }

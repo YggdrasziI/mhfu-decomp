@@ -43,7 +43,7 @@ extern void func_088A3AB0(Param *);
 extern s32 func_088A356C(void);
 extern s32 sceKernelCreateThread(const char *, void *, s32, s32, s32, void *);
 extern s32 sceKernelStartThread(s32, s32, void *);
-extern int func_0880D9EC(char *, ...);
+extern int printf(char *, ...);
 extern s32 func_088A407C(void);
 /* func_088A40D4 reads one argument (src/unit_088A407C.c), but this call
  * sets no $a0: the original passes whatever func_088A407C left there. */
@@ -72,9 +72,9 @@ s32 func_088A32A0(s32 arg0, s32 arg1) {
     if (arg1 < 0 || arg1 > 2) { return -1; }
     D_09A0DA80 = sceKernelCreateThread(D_089B2530, func_088A356C, arg0, 0x1000, 0, 0);
     if (D_09A0DA80 < 0) {
-        func_0880D9EC(D_089B2544);
-        func_0880D9EC(D_089B254C);
-        func_0880D9EC(D_089B2554, D_09A0DA80);
+        printf(D_089B2544);
+        printf(D_089B254C);
+        printf(D_089B2554, D_09A0DA80);
         return -1;
     }
     D_09A0DA74 = arg1;
@@ -85,9 +85,9 @@ s32 func_088A32A0(s32 arg0, s32 arg1) {
     func_08897B48(D_09A0DA74, 0);
     ret = sceKernelStartThread(D_09A0DA80, 0, 0);
     if (ret != 0) {
-        func_0880D9EC(D_089B2544);
-        func_0880D9EC(D_089B254C);
-        func_0880D9EC(D_089B2570, ret);
+        printf(D_089B2544);
+        printf(D_089B254C);
+        printf(D_089B2570, ret);
         return -1;
     }
     D_09A0DA78 = 0;

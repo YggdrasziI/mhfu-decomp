@@ -81,7 +81,7 @@ extern u16 D_09B04F10_lobby_task;
 extern u16 D_09B04F12_lobby_task;
 
 extern char *func_09A7B790_lobby_task(char *, u16);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 
 void func_09AA7FD0_lobby_task(Menu *o) {
     Entry *e = &o->list[o->cur];
@@ -97,7 +97,7 @@ void func_09AA7FD0_lobby_task(Menu *o) {
             o->text = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04F00_lobby_task);
         } else {
             fmt = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04EFE_lobby_task);
-            func_0880E8F0(D_09B236A0_lobby_task, fmt, e->unkE);
+            sprintf(D_09B236A0_lobby_task, fmt, e->unkE);
             o->text = D_09B236A0_lobby_task;
         }
         break;

@@ -17,7 +17,7 @@ extern char D_089B2120;
 extern char D_089B2148;
 extern s32 D_09A0B564;
 extern s32 D_09A0B568;
-extern int func_0880D9EC(char *, ...);
+extern int printf(char *, ...);
 extern s32 func_0889F0D8(s32, s32 *, s32);
 extern s32 func_088A1554(s32 *);
 extern s32 func_088A16A4(s32 *, void *);
@@ -70,9 +70,9 @@ s32 func_0889F764(s32 arg0, s32 *msg, s32 *out) {
         ret = locked(msg);
         break;
     default:
-        func_0880D9EC(&D_089B2110);
-        func_0880D9EC(&D_089B2118);
-        func_0880D9EC(&D_089B2120, *msg);
+        printf(&D_089B2110);
+        printf(&D_089B2118);
+        printf(&D_089B2120, *msg);
         break;
     }
     *out = ret;
@@ -90,9 +90,9 @@ s32 func_0889F8F4(s32 arg0, s32 *arg1, s32 *arg2) {
         func_088A16A4(arg2, arg1 + 2);
         break;
     default:
-        func_0880D9EC(&D_089B2110);
-        func_0880D9EC(&D_089B2118);
-        func_0880D9EC(&D_089B2148, *arg1);
+        printf(&D_089B2110);
+        printf(&D_089B2118);
+        printf(&D_089B2148, *arg1);
         break;
     }
     *arg2 = ret;

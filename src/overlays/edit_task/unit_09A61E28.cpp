@@ -132,7 +132,7 @@ extern char D_09A67DF8_edit_task[];
 extern char D_09A67E00_edit_task[];
 extern char D_09A67E08_edit_task[];
 
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern s32 func_088167F4(char *, u16 *);
 extern void func_08825DA8(char *);
 extern void func_08827918(char *, s32, s32, char *, s32, s32);
@@ -194,18 +194,18 @@ void func_09A61E28_edit_task(Edit *self, u8 full) {
     func_08890DE8(D_08A631A8, 14, 14);
     func_08827918(D_089CBBEC, D_09A67D84_edit_task, D_09A67D86_edit_task + 0xe, func_0885151C(D_089CC438, D_089ACAD0[info->unk13]), 14, 16);
     func_0882E604(D_089CBBEC, D_09A67D88_edit_task, D_09A67D8A_edit_task + 0xe, D_09A67D8C_edit_task, D_09A67DA0_edit_task, D_09A67DA1_edit_task, D_09A67DA2_edit_task, D_09A67DA3_edit_task);
-    func_0880E8F0(buf, func_0885151C(D_089CC438, D_089ACAD4), info->unk15 + 1);
+    sprintf(buf, func_0885151C(D_089CC438, D_089ACAD4), info->unk15 + 1);
     func_08827918(D_089CBBEC, D_09A67D84_edit_task, D_09A67D86_edit_task + 0x1c, buf, 14, 16);
     func_0882E604(D_089CBBEC, D_09A67D88_edit_task, D_09A67D8A_edit_task + 0x1c, D_09A67D8C_edit_task, D_09A67DA0_edit_task, D_09A67DA1_edit_task, D_09A67DA2_edit_task, D_09A67DA3_edit_task);
-    func_0880E8F0(buf, func_0885151C(D_089CC438, D_089ACAD4), info->unk16 + 1);
+    sprintf(buf, func_0885151C(D_089CC438, D_089ACAD4), info->unk16 + 1);
     func_08827918(D_089CBBEC, D_09A67D84_edit_task, D_09A67D86_edit_task + 0x2a, buf, 14, 16);
     func_0882E604(D_089CBBEC, D_09A67D88_edit_task, D_09A67D8A_edit_task + 0x2a, D_09A67D8C_edit_task, D_09A67DA0_edit_task, D_09A67DA1_edit_task, D_09A67DA2_edit_task, D_09A67DA3_edit_task);
-    func_0880E8F0(buf, func_0885151C(D_089CC438, D_089ACAD4), info->unk17 + 1);
+    sprintf(buf, func_0885151C(D_089CC438, D_089ACAD4), info->unk17 + 1);
     func_08827918(D_089CBBEC, D_09A67D84_edit_task, D_09A67D86_edit_task + 0x38, buf, 14, 16);
     func_0882E604(D_089CBBEC, D_09A67D88_edit_task, D_09A67D8A_edit_task + 0x38, D_09A67D8C_edit_task, D_09A67DA0_edit_task, D_09A67DA1_edit_task, D_09A67DA2_edit_task, D_09A67DA3_edit_task);
-    func_0880E8F0(buf, D_09A67DE0_edit_task, info->color.c.r, info->color.c.g, info->color.c.b);
+    sprintf(buf, D_09A67DE0_edit_task, info->color.c.r, info->color.c.g, info->color.c.b);
     func_08827918(D_089CBBEC, D_09A67D84_edit_task, D_09A67D86_edit_task + 0x46, buf, 14, 16);
-    func_0880E8F0(buf, func_0885151C(D_089CC438, D_089ACAD4), info->unk14 + 1);
+    sprintf(buf, func_0885151C(D_089CC438, D_089ACAD4), info->unk14 + 1);
     func_08827918(D_089CBBEC, D_09A67D84_edit_task, D_09A67D86_edit_task + 0x54, buf, 14, 16);
     func_0882E604(D_089CBBEC, D_09A67D88_edit_task, D_09A67D8A_edit_task + 0x54, D_09A67D8C_edit_task, D_09A67DA0_edit_task, D_09A67DA1_edit_task, D_09A67DA2_edit_task, D_09A67DA3_edit_task);
     if (full == 0) {

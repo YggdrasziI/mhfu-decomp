@@ -5,8 +5,8 @@
 
 typedef int s32;
 
-extern void func_0880EDF8(s32);
+extern void strlen(s32);
 
 void func_08890F68(s32 arg0, s32 arg1) {
-    func_0880EDF8(arg1);
+    strlen(arg1);
 }

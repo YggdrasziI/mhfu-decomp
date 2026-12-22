@@ -103,7 +103,7 @@ extern char D_09A9E1B8_download_task[];
 extern char D_09A9E1C0_download_task[];
 extern char D_09A9E1C8_download_task[];
 extern void *memset(void *, s32, u32);
-extern char *func_0880ED70(char *, char *);
+extern char *strcpy(char *, char *);
 extern s32 func_09A668C8_download_task(void);
 extern void func_09A8CAC0_download_task(s32);
 extern s32 func_09A8CE90_download_task(char *);
@@ -145,7 +145,7 @@ void func_09A878B0_download_task(s32 mode) {
     D_09AAE4D0_download_task->unk290 = func_09A8CE90_download_task(D_09A9E1B0_download_task);
     D_09AAE4D0_download_task->unk294 = func_09A8CE90_download_task(D_09A9E1B8_download_task);
     D_09AAE4D0_download_task->unk28C = func_09A8CE90_download_task(D_09A9E1C0_download_task);
-    func_0880ED70(D_09AAE4D0_download_task->unk18C, D_09A9E1C8_download_task);
+    strcpy(D_09AAE4D0_download_task->unk18C, D_09A9E1C8_download_task);
     D_09AAE4D0_download_task->depth = 0;
     D_09AAE4D0_download_task->unk164[D_09AAE4D0_download_task->depth] = 3;
     D_09AAE4D0_download_task->unkF641 = 3;

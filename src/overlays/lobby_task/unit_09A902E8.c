@@ -54,7 +54,7 @@ extern char *D_09B22D70_lobby_task;
 extern u32 func_0882E7B4(char *);
 extern void func_0882BE60(char *, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_0882B94C(char *, u16, u16, u8, u8, u8, u8, s32);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern void func_08890DE8(char *, s8, u8);
 extern char *func_09A7B790_lobby_task(char *, u16);
 extern void func_0889198C(char *, s16, s16, s32, s8, char *, s16, s16);
@@ -95,7 +95,7 @@ void func_09A902E8_lobby_task(Obj *self) {
             func_0882B94C(D_089CBBEC, t[0].x, t[0].y + t[0].step * i, color >> 16, color >> 8, color, color >> 24, 0x8E);
         }
         func_08890DE8(D_08A631A8, 0x12, 0x10);
-        func_0880E8F0(buf, D_09B04BE8_lobby_task, i + 1);
+        sprintf(buf, D_09B04BE8_lobby_task, i + 1);
         x = t[6].x + off;
         y = t[6].y + t[6].step * i;
         func_0889198C(D_08A631A8, x, y, 1, col, buf, 2, 2);
@@ -123,7 +123,7 @@ void func_09A902E8_lobby_task(Obj *self) {
             func_08890DE8(D_08A631A8, 0x10, 0x10);
             a = TXT(D_09B04E08_lobby_task[e->count]);
             b = TXT(D_09B04E1E_lobby_task);
-            func_0880E8F0(buf, D_09B04BE0_lobby_task, a, b, TXT(D_09B04E08_lobby_task[e->max]));
+            sprintf(buf, D_09B04BE0_lobby_task, a, b, TXT(D_09B04E08_lobby_task[e->max]));
             x = t[4].x + off;
             y = t[4].y + t[4].step * i;
             func_0889198C(D_08A631A8, x, y, 1, col, buf, 2, 2);

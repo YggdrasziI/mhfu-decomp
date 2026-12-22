@@ -81,7 +81,7 @@ typedef struct Element {
 
 extern Element *D_09AAD8A8_download_task[];
 
-extern int func_0880ED04(char *, char *);
+extern int strcmp(char *, char *);
 
 void func_09A6FC60_download_task(void) {
     s32 i;
@@ -94,7 +94,7 @@ void func_09A6FC60_download_task(void) {
             break;
         }
         if (D_09AAD8A8_download_task[i]->type == 0xE) {
-            if (func_0880ED04(D_09AAD8A8_download_task[i]->name, D_09AAD6E0_download_task->anchor) == 0) {
+            if (strcmp(D_09AAD8A8_download_task[i]->name, D_09AAD6E0_download_task->anchor) == 0) {
                 Element **e = &D_09AAD8A8_download_task[i];
                 s32 x = (s32)(*e)->x;
 

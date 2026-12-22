@@ -6,10 +6,10 @@
 
 typedef struct G { struct G *next; } G;
 
-extern void func_0880AA40(void *, void *);
+extern void _free_r(void *, void *);
 
 void func_0880E154(void *ptr, G *g) {
     if (g->next)
         func_0880E154(ptr, g->next);
-    func_0880AA40(ptr, g);
+    _free_r(ptr, g);
 }

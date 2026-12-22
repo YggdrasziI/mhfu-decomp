@@ -106,8 +106,8 @@ typedef struct State {
 
 extern State D_09A9F610_download_task[];
 extern char D_09A9E198_download_task[];
-extern u32 func_0880EDF8(char *);
-extern char *func_0880F394(char *, char *);
+extern u32 strlen(char *);
+extern char *strstr(char *, char *);
 extern void func_09A876E0_download_task(void);
 extern s32 func_09A873A0_download_task(u8 **, State *, TextBuf *);
 extern void func_09A8FE98_download_task(TextBuf *, u8);
@@ -123,12 +123,12 @@ s32 func_09A87C58_download_task(u16 max) {
     while (*D_09AAE4D0_download_task->buf.cur != 0 && D_09AAE4D0_download_task->buf.cur < D_09AAE4D0_download_task->buf.end) {
         if (D_09AAE4D0_download_task->inComment != 0) {
             func_09A876E0_download_task();
-            D_09AAE4D0_download_task->commentEnd = func_0880F394((char *)D_09AAE4D0_download_task->buf.cur, D_09A9E198_download_task);
+            D_09AAE4D0_download_task->commentEnd = strstr((char *)D_09AAE4D0_download_task->buf.cur, D_09A9E198_download_task);
             if (D_09AAE4D0_download_task->commentEnd != 0) {
                 D_09AAE4D0_download_task->inComment = 0;
                 D_09AAE4D0_download_task->buf.cur = (u8 *)D_09AAE4D0_download_task->commentEnd + 3;
             } else {
-                D_09AAE4D0_download_task->buf.cur += func_0880EDF8((char *)D_09AAE4D0_download_task->buf.cur);
+                D_09AAE4D0_download_task->buf.cur += strlen((char *)D_09AAE4D0_download_task->buf.cur);
             }
         } else {
             keep = D_09A9F610_download_task[D_09AAE4D0_download_task->state].keep;

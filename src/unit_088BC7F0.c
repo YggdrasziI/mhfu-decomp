@@ -72,8 +72,8 @@ extern void func_08880874(s32, s32);
 extern void func_088BA664(s32, s32);
 extern s32 func_088855C4(s32, s32, s32, s32);
 extern void func_088900A0(char *);
-extern int func_0880ED04(char *, char *);
-extern int func_0880ED70(char *, char *);
+extern int strcmp(char *, char *);
+extern int strcpy(char *, char *);
 extern void memcpy(void *, void *, s32);
 extern void memset(void *, s32, s32);
 
@@ -338,7 +338,7 @@ s32 func_088BC7F0(char *p) {
             i = 0;
             q1 = n1.e;
             do {
-                if (func_0880ED04(D_089CC438 + 0x6A210, *q1) == 0) {
+                if (strcmp(D_089CC438 + 0x6A210, *q1) == 0) {
                     f1 = 1;
                     break;
                 }
@@ -350,13 +350,13 @@ s32 func_088BC7F0(char *p) {
                     i %= 0xC0;
                 }
                 memset(D_089CC438 + 0x6A210, 0, 0x13);
-                func_0880ED70(D_089CC438 + 0x6A210, n1.e[i + (old - 1) * 0xC0]);
+                strcpy(D_089CC438 + 0x6A210, n1.e[i + (old - 1) * 0xC0]);
             }
             f2 = 0;
             i2 = 0;
             q2 = n2.e;
             do {
-                if (func_0880ED04(D_089CC438 + 0x6A224, *q2) == 0) {
+                if (strcmp(D_089CC438 + 0x6A224, *q2) == 0) {
                     f2 = 1;
                     break;
                 }
@@ -368,7 +368,7 @@ s32 func_088BC7F0(char *p) {
                     i2 %= 0x22;
                 }
                 memset(D_089CC438 + 0x6A224, 0, 0x10);
-                func_0880ED70(D_089CC438 + 0x6A224, n2.e[i2 + (old - 1) * 0x22]);
+                strcpy(D_089CC438 + 0x6A224, n2.e[i2 + (old - 1) * 0x22]);
             }
         }
         *(s32 *)(p + 0xC) = 7;

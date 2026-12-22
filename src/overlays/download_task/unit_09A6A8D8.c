@@ -26,7 +26,7 @@ typedef struct {
 extern s32 D_09A9D7F8_download_task;
 extern s32 func_09A6A7E0_download_task(s32, void *);
 
-extern s32 func_0880EE10(char *, char *, u32);
+extern s32 strncasecmp(char *, char *, u32);
 extern s32 sceHttpGetStatusCode(s32, s32 *);
 extern s32 sceHttpGetContentLength(s32, u64 *);
 extern s32 sceHttpGetAllHeader(s32, char **, u32 *);
@@ -89,9 +89,9 @@ void func_09A6A8D8_download_task(char *arg0) {
             r = sceHttpGetAllHeader(S32(0x144), &header, &size);
             if (r == 0 && header != 0) {
                 while (key.len < size) {
-                    if (func_0880EE10(header, key.name, key.len) == 0) {
+                    if (strncasecmp(header, key.name, key.len) == 0) {
                         for (r = 0; sets[r].len != 0; r++) {
-                            if (func_0880EE10(header + key.len, (char *)sets + r * 24, sets[r].len) == 0) {
+                            if (strncasecmp(header + key.len, (char *)sets + r * 24, sets[r].len) == 0) {
                                 S8(0x2D) = sets[r].val;
                                 size = 1;
                                 break;

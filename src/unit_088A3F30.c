@@ -4,7 +4,7 @@ typedef int s32;
 
 extern s32 sceKernelCreateThread(const char *, void *, s32, s32, s32, void *);
 extern s32 sceKernelStartThread(s32, s32, void *);
-extern int func_0880D9EC(char *, ...);
+extern int printf(char *, ...);
 extern s32 func_088A4004(s32, void *);
 
 extern s32 D_09A0E384;
@@ -25,9 +25,9 @@ s32 func_088A3F30(s32 arg0) {
     D_09A0E38C = 0;
     thread = sceKernelCreateThread(D_089B2590, func_088A4004, arg0, 0x1000, 0, 0);
     if (thread < 0) {
-        func_0880D9EC(D_089B25A4);
-        func_0880D9EC(D_089B25AC);
-        func_0880D9EC(D_089B25B4, thread);
+        printf(D_089B25A4);
+        printf(D_089B25AC);
+        printf(D_089B25B4, thread);
         return -1;
     }
     D_09A0E384 = thread;

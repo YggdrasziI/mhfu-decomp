@@ -32,7 +32,7 @@ int func_08804000(const char *path, int flags, ...) {
     return sceIoOpen(path, m, 0644);
 }
 
-int func_08804098(int fd, int offset, int whence) {
+int _lseek(int fd, int offset, int whence) {
     int w;
     fd = fdOf(fd);
     if (fd < 0) return -9;

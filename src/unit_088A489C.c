@@ -11,7 +11,7 @@ extern char D_089B2604;
 extern s32 D_09A0EA80;
 extern s32 D_09A0EA84[];
 extern char *D_09A0EB04;
-extern int func_0880D9EC(char *, ...);
+extern int printf(char *, ...);
 
 s32 func_088A489C(u32 arg0) {
     s32 *src;
@@ -21,9 +21,9 @@ s32 func_088A489C(u32 arg0) {
 
     base = D_09A0EB04;
     if (*(u32 *)(base + 8) <= arg0) {
-        func_0880D9EC(&D_089B25DC);
-        func_0880D9EC(&D_089B25E4);
-        func_0880D9EC(&D_089B2604);
+        printf(&D_089B25DC);
+        printf(&D_089B25E4);
+        printf(&D_089B2604);
         return 0x80000003;
     }
     D_09A0EA80 = arg0;

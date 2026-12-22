@@ -54,7 +54,7 @@ extern void func_08832B98(char *, s32);
 extern s32 func_088303B8(char *, u8, s32);
 extern void func_0882C11C(char *, u16, u16, s32, s32, u8, u8, u8, u8, s32);
 extern char *func_08851528(char *, u16);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern char *func_0885151C(char *, u16);
 extern void func_0887D02C(s32, s32, char *, s32);
 
@@ -150,23 +150,23 @@ void func_0882545C(char *arg0, s16 sel, u8 dark, s8 hint) {
         slot = &((Game *)D_089CC438)->slots[sel];
         id = slot->id;
         if (id == 0) {
-            func_0880E8F0(buf, func_08851528(D_089CC438, 0));
+            sprintf(buf, func_08851528(D_089CC438, 0));
         } else {
             s = func_0885151C(D_089CC438, D_089AD054);
-            func_0880E8F0(buf, D_08938668, a, s, b, slot->count * D_0899D1A8[id][0]);
+            sprintf(buf, D_08938668, a, s, b, slot->count * D_0899D1A8[id][0]);
             func_0887D02C(0x1C8, 0xA4, buf, 0xE);
             id2 = slot->id;
             switch (D_0899D19B[id2][0]) {
             case 1:
-                func_0880E8F0(buf, func_08851528(D_089CC438, id2));
+                sprintf(buf, func_08851528(D_089CC438, id2));
                 break;
             case 0xFF:
                 s = func_0885151C(D_089CC438, D_089AC85A);
-                func_0880E8F0(buf, s, func_08851528(D_089CC438, id2));
+                sprintf(buf, s, func_08851528(D_089CC438, id2));
                 break;
             default:
                 s = func_0885151C(D_089CC438, D_089AC85C);
-                func_0880E8F0(buf, s, func_08851528(D_089CC438, id2), slot->count);
+                sprintf(buf, s, func_08851528(D_089CC438, id2), slot->count);
                 break;
             }
         }
@@ -178,7 +178,7 @@ void func_0882545C(char *arg0, s16 sel, u8 dark, s8 hint) {
         }
     } else {
         s = func_0885151C(D_089CC438, D_089AD056);
-        func_0880E8F0(buf, D_08938668, a, s, b, func_088790F4(D_08A62CB4));
+        sprintf(buf, D_08938668, a, s, b, func_088790F4(D_08A62CB4));
         func_0887D02C(0x1C8, 0xA4, buf, 0xE);
     }
     func_08832B98(arg0, 0);

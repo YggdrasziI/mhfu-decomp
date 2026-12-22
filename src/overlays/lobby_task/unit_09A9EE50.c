@@ -37,7 +37,7 @@ extern u16 D_089AC8AC[];
 
 extern u16 func_0884FB6C(char *);
 extern char *func_0885151C(char *, u16);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern s32 func_0883095C(char *, char *, s32, s32, s32);
 extern char *func_09A9F420_lobby_task(Talk *, u16);
 extern s32 func_09A9F480_lobby_task(Talk *, u16);
@@ -54,16 +54,16 @@ s32 func_09A9EE50_lobby_task(Talk *p) {
     if (p->kind == 0x20) {
         switch (p->id) {
         case 0x170:
-            func_0880E8F0(p->buf, p->line, func_0885151C(D_089CC438, D_089AC8AC[p->itemA]));
+            sprintf(p->buf, p->line, func_0885151C(D_089CC438, D_089AC8AC[p->itemA]));
             p->line = p->buf;
             break;
         case 0x16F:
         case 0x16D:
-            func_0880E8F0(p->buf, p->line, func_0885151C(D_089CC438, D_089AC8AC[p->itemB]));
+            sprintf(p->buf, p->line, func_0885151C(D_089CC438, D_089AC8AC[p->itemB]));
             p->line = p->buf;
             break;
         case 0x16E:
-            func_0880E8F0(p->buf, p->line, func_0885151C(D_089CC438, D_089AC8AC[p->itemA]), func_0885151C(D_089CC438, D_089AC8AC[p->itemB]));
+            sprintf(p->buf, p->line, func_0885151C(D_089CC438, D_089AC8AC[p->itemA]), func_0885151C(D_089CC438, D_089AC8AC[p->itemB]));
             p->line = p->buf;
             break;
         }

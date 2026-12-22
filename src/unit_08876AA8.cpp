@@ -65,7 +65,7 @@ extern void func_08892004(char *, char *, ...);
 extern char *func_09A63198(s32, u16);
 extern void func_0887D02C(s32, s32, char *, s32);
 extern void func_08891474(char *, s32, s16, char *, ...);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern s32 func_0886A30C(char *, s32);
 extern void func_0887941C(char *, s32, char *);
 extern char *func_0886BEA4(char *, s32);
@@ -126,9 +126,9 @@ void func_08876AA8(char *arg0) {
         func_08891474(D_08A631A8, 0xF4, D_089A87E2, func_09A63198(D_09A44C5C, D_089B541A), val);
     case 1:
         if (func_0886A30C(D_08A62C7C, 1) == 1) {
-            func_0880E8F0(text, func_09A63198(D_09A44C5C, D_089B53C2));
+            sprintf(text, func_09A63198(D_09A44C5C, D_089B53C2));
         } else {
-            func_0880E8F0(text, func_09A63198(D_09A44C5C, D_089B53C4));
+            sprintf(text, func_09A63198(D_09A44C5C, D_089B53C4));
         }
         func_0887941C(arg0, 0x30, text);
         func_0887941C(arg0, D_089A87E0, func_0886BEA4(D_08A62C7C, 0));

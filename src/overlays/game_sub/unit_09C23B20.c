@@ -31,7 +31,7 @@ extern char D_09CD05E0_game_sub[];
 
 extern char *func_09A7B790(s32, u16);
 extern char *func_0885151C(char *, u16);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern void func_0882FC50(char *, char *, char *, s32);
 extern void func_088920A8(char *, s16, s16, char *, ...);
 
@@ -60,7 +60,7 @@ void func_09C23B20_game_sub(char *arg0, s8 arg1, s8 arg2, u8 arg3) {
     switch (arg2) {
     case 0x15:
         text = func_09A7B790(D_09B22D70, D_09B05D10[arg2]);
-        func_0880E8F0(buf, text, func_0885151C(D_089CC438, D_089AD120[*(u8 *)(arg0 + 0x167)]));
+        sprintf(buf, text, func_0885151C(D_089CC438, D_089AD120[*(u8 *)(arg0 + 0x167)]));
         text = buf;
         break;
     case 0x17:
@@ -76,7 +76,7 @@ void func_09C23B20_game_sub(char *arg0, s8 arg1, s8 arg2, u8 arg3) {
                 count++;
             }
         }
-        func_0880E8F0(buf, func_09A7B790(D_09B22D70, D_09B05D10[arg2]), (u32)D_09CD0110_game_sub[bit] >> 1);
+        sprintf(buf, func_09A7B790(D_09B22D70, D_09B05D10[arg2]), (u32)D_09CD0110_game_sub[bit] >> 1);
         text = buf;
         break;
     case 0x64:

@@ -27,7 +27,7 @@ typedef struct {
 extern char *D_09A0B544;
 extern u8 *func_0889C518(char *);
 extern void func_0889D8A8(char *, char *, s32, s32 *);
-extern s32 func_0880BFF0(void *, void *, s32);
+extern s32 memcmp(void *, void *, s32);
 
 static inline s32 cmp6(u8 *a, u8 *b) {
     s32 i;
@@ -62,7 +62,7 @@ static inline Entry *partner(char *s) {
     }
     for (i = 0; i < *(s8 *)(s + 0xEE3); i++) {
         e = &((Sys *)s)->entries[(u8)i];
-        if (func_0880BFF0(me->keyB8, e, 6) == 0) {
+        if (memcmp(me->keyB8, e, 6) == 0) {
             return e;
         }
     }

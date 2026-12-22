@@ -11,8 +11,8 @@ typedef int s32;
 
 extern char *D_08A631A8;
 extern s32 D_089CBBE8;
-extern char *func_0880EBF0(char *, s32);
-extern void func_0880F178(char *, char *, s32);
+extern char *strchr(char *, s32);
+extern void strncpy(char *, char *, s32);
 extern s32 func_08890F70(char *, char *);
 extern void func_088920A8(char *, s16, s16, char *, ...);
 extern s32 func_08816930(s32, s32);
@@ -32,10 +32,10 @@ void func_08827918(char *arg0, s32 x, s32 y, char *str, s32 scale, s32 step) {
     max = 0;
     if (*p != 0) {
         do {
-            nl = func_0880EBF0(p, 0xA);
+            nl = strchr(p, 0xA);
             if (nl != 0) {
                 len = nl - start;
-                func_0880F178(buf, start, len);
+                strncpy(buf, start, len);
                 buf[len] = 0;
                 w = func_08890F70(D_08A631A8, buf);
                 if (max < w) {
@@ -58,7 +58,7 @@ void func_08827918(char *arg0, s32 x, s32 y, char *str, s32 scale, s32 step) {
     while (1) {
         c = *str;
         if (c == 0 || c == 0xA) {
-            func_0880F178(buf, start, len);
+            strncpy(buf, start, len);
             buf[len] = 0;
             func_088920A8(D_08A631A8, (s16)x, (s16)y, buf);
             y += step;

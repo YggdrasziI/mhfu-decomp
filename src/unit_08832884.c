@@ -12,7 +12,7 @@ extern char D_089386E8[];
 extern char D_08938784[];
 extern u16 D_089AD048[];
 
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern char *func_0885151C(char *, u16);
 
 void func_08832884(s32 arg0, s32 arg1, char *arg2) {
@@ -27,6 +27,6 @@ void func_08832884(s32 arg0, s32 arg1, char *arg2) {
         c = (u32)(((flags & 4) != 0) ^ 1) < 1;
     }
     idx = c ? 2 : 1;
-    func_0880E8F0(buf, D_089386E8, arg1 + 1);
-    func_0880E8F0(arg2, D_08938784, func_0885151C(D_089CC438, D_089AD048[idx]), buf);
+    sprintf(buf, D_089386E8, arg1 + 1);
+    sprintf(arg2, D_08938784, func_0885151C(D_089CC438, D_089AD048[idx]), buf);
 }

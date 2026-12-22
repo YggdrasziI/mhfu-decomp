@@ -19,7 +19,7 @@ extern char D_089B237C;
 extern char D_089B2384;
 extern s32 D_09A0B564;
 extern s32 D_09A0B568;
-extern int func_0880D9EC(char *, ...);
+extern int printf(char *, ...);
 extern s32 func_0889F1CC(s32, Msg *);
 extern s32 func_0889FB94(void);
 extern void func_088A0958(void);
@@ -105,9 +105,9 @@ s32 func_0889F9C4(void) {
         case 0x10000008:
             break;
         default:
-            func_0880D9EC(&D_089B2374);
-            func_0880D9EC(&D_089B237C);
-            func_0880D9EC(&D_089B2384, msg.unk0);
+            printf(&D_089B2374);
+            printf(&D_089B237C);
+            printf(&D_089B2384, msg.unk0);
             break;
         }
         i++;

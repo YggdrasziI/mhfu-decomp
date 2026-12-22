@@ -67,7 +67,7 @@ extern u16 D_09B0B23E_lobby_task;
 extern s32 D_09B0B240_lobby_task;
 
 extern void *memset(void *, int, unsigned int);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern void func_08826FCC(char *, Player *, char *);
 extern void func_088277DC(char *, Player *);
 extern void func_0882E6F0(char *, u16, u16, u16, u8);
@@ -189,7 +189,7 @@ void func_09AEA9F8_lobby_task(char *self, s32 mode, u16 *slots, s32 page, s32 se
                       page + 1);
         if (flags & 1) {
             func_0882E6F0(D_089CBBEC, 0xE0, 7, 0xF2, 0xF0);
-            func_0880E8F0(buf, D_09B0B178_lobby_task, page + 1, count);
+            sprintf(buf, D_09B0B178_lobby_task, page + 1, count);
             x = 0x1CB - func_08890E48(D_08A631A8, buf) * 7;
             if (*(u8 *)(self + 0x1E) == 1 && *(u8 *)(self + 0x20) > 1) {
                 x -= 0x14;

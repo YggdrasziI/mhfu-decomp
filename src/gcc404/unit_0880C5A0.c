@@ -7,7 +7,7 @@
 /* func_0880C5A0: looks up the key stored at 0x37C of the structure pointed to
  * by word 1 of the block in $k0, in the chained table at D_089CBADC (32 slots
  * per node), with interrupts suspended. Returns the value found, or the word
- * D_089332C0 after printing a message. */
+ * _impure_ptr after printing a message. */
 
 typedef struct Node {
     /* 0x00 */ struct Node *next;
@@ -16,7 +16,7 @@ typedef struct Node {
 } Node; /* size 0x104 */
 
 extern Node D_089CBADC;
-extern int D_089332C0;
+extern int _impure_ptr;
 extern char D_08910504[];
 extern char D_08910524[];
 extern char D_089104F4[];
@@ -44,14 +44,14 @@ static int lookup(char *r) {
     sceKernelCpuResumeIntr(s);
     if (sceKernelPrintf)
         sceKernelPrintf(D_08910524, D_089104F4);
-    return D_089332C0;
+    return _impure_ptr;
 }
 int func_0880C5A0(void) {
     char *r = k0 ? (char *)k0[1] : 0;
     if (r == 0) {
         if (sceKernelPrintf)
             sceKernelPrintf(D_08910504, D_089104F4);
-        return D_089332C0;
+        return _impure_ptr;
     }
     return lookup(r);
 }

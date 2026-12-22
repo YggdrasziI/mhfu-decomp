@@ -37,7 +37,7 @@ extern char D_09CCFFE0_game_sub[];
 extern char *func_09A7B790(s32, u16);
 extern u8 func_088307BC(char *, char *);
 extern u8 func_08830850(char *, char *);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 
 void func_09C1D7C0_game_sub(char *a0)
 {
@@ -74,9 +74,9 @@ void func_09C1D7C0_game_sub(char *a0)
     }
     if (n > 0) {
         if (n == 1) {
-            func_0880E8F0(str, D_09CCFFD8_game_sub, txt[0]);
+            sprintf(str, D_09CCFFD8_game_sub, txt[0]);
         } else if (n == 2) {
-            func_0880E8F0(str, D_09CCFFE0_game_sub, txt[0], txt[1]);
+            sprintf(str, D_09CCFFE0_game_sub, txt[0], txt[1]);
         }
         func_08830850(D_089CBBEC, str);
     }

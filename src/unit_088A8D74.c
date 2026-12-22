@@ -9,7 +9,7 @@
 
 #include "unk_peer.h"
 
-extern int func_0880C1A8(void *, void *, s32);
+extern int memmove(void *, void *, s32);
 extern s32 func_088A8C78(Session *, char *, s32, Header *);
 extern s32 func_088A8988(Session *, s32, u8, char *, u8);
 
@@ -37,7 +37,7 @@ s32 func_088A8D74(Session *arg0, Store *b) {
     n = b->pos - pos;
     b->pos = n;
     if (n > 0) {
-        func_0880C1A8(b->buf, b->buf + pos, n);
+        memmove(b->buf, b->buf + pos, n);
     }
     return 0;
 }

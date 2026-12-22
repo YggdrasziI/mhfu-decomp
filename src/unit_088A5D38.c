@@ -21,7 +21,7 @@ extern T D_09A0EB80[];
 extern char D_089B2710[];
 extern char D_089B2718[];
 extern char D_089B2748[];
-extern int func_0880D9EC(char *, ...);
+extern int printf(char *, ...);
 extern s32 func_088A4654(s32, s32, s32);
 extern int sceKernelCpuResumeIntr(s32);
 extern s32 sceKernelCpuSuspendIntr(void);
@@ -60,9 +60,9 @@ s32 func_088A5D38(void) {
                 D_09A0EB50--;
             }
         } else {
-            func_0880D9EC(D_089B2710);
-            func_0880D9EC(D_089B2718);
-            func_0880D9EC(D_089B2748);
+            printf(D_089B2710);
+            printf(D_089B2718);
+            printf(D_089B2748);
             break;
         }
         D_09A0EB70 = (D_09A0EB70 + 1) & 0x3F;

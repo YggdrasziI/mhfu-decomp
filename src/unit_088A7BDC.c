@@ -6,7 +6,7 @@
 #include "unk_peer.h"
 
 extern int memcpy(void *, void *, s32);
-extern int func_0880BFF0(void *, void *, int);
+extern int memcmp(void *, void *, int);
 extern s32 func_088AAF28(s32, char *, u16 *, char *, s32);
 extern int func_088A8028(Session *, int, int);
 extern s32 func_088A8C78(Session *, char *, s32, u8 *);
@@ -46,12 +46,12 @@ s32 func_088A7BDC(Session *arg0) {
                 if (i != arg0->self) {
                     switch (arg0->unk20) {
                     case 1:
-                        if (func_0880BFF0(s + 0x24, addr, 6) != 0) {
+                        if (memcmp(s + 0x24, addr, 6) != 0) {
                             break;
                         }
                         goto done;
                     case 2:
-                        if (func_0880BFF0(s + 0x24, addr, 4) == 0) {
+                        if (memcmp(s + 0x24, addr, 4) == 0) {
                             goto done;
                         }
                         break;

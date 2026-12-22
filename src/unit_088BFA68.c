@@ -12,7 +12,7 @@ extern char D_089B4DC8;
 extern char *D_08A62C64;
 extern s32 D_08A631A0;
 extern int memset(void *, s32, s32);
-extern int func_0880ED70(void *, void *);
+extern int strcpy(void *, void *);
 extern s32 func_088903BC(s32);
 extern int sceUtilitySavedataInitStart(void *);
 
@@ -28,9 +28,9 @@ void func_088BFA68(char *arg0) {
     *(s32 *)(arg0 + 0x2C) = 0x33;
     *(s32 *)(arg0 + 0x30) = 0x29;
     *(s32 *)(arg0 + 0x48) = 8;
-    func_0880ED70(arg0 + 0x54, &D_089B4DB8);
-    func_0880ED70(arg0 + 0x64, &D_089B4DC4);
-    func_0880ED70(arg0 + 0x7C, &D_089B4DC8);
+    strcpy(arg0 + 0x54, &D_089B4DB8);
+    strcpy(arg0 + 0x64, &D_089B4DC4);
+    strcpy(arg0 + 0x7C, &D_089B4DC8);
     *(s32 *)(arg0 + 0x8C) = (s32) *(s32 *)(arg0 + 0x94C);
     *(s32 *)(arg0 + 0x90) = 0x16A100;
     *(s32 *)(arg0 + 0x94) = 0x16A100;
@@ -52,8 +52,8 @@ void func_088BFA68(char *arg0) {
     *(char **)(arg0 + 0x5E8) = (char *) (arg0 + 0x618);
     temp_a0 = arg0 + 0x62C;
     *(char **)(arg0 + 0x5EC) = temp_a0;
-    func_0880ED70(temp_a0, &D_089B4DB8);
-    func_0880ED70(arg0 + 0x63C, &D_089B4DC4);
+    strcpy(temp_a0, &D_089B4DB8);
+    strcpy(arg0 + 0x63C, &D_089B4DC4);
     *(char **)(arg0 + 0x5F0) = (char *) (arg0 + 0x66C);
     sceUtilitySavedataInitStart(arg0 + 0x18);
     *(s8 *)(arg0 + 0x970) = 1;

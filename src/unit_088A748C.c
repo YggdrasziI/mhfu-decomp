@@ -14,7 +14,7 @@ typedef struct {
 } SockAddr;
 
 extern int memcpy(void *, void *, s32);
-extern int func_0880BFF0(void *, void *, int);
+extern int memcmp(void *, void *, int);
 extern s32 func_088AA9B4(s32, char *);
 extern s32 func_088AA370(SockAddr *);
 extern s32 func_088AA520(s32);
@@ -104,7 +104,7 @@ s32 func_088A748C(Session *arg0) {
                     e->state = 7;
                     break;
                 }
-                if (arg0->unk20 == 2 || func_0880BFF0(mac, e->addr, 6) == 0) {
+                if (arg0->unk20 == 2 || memcmp(mac, e->addr, 6) == 0) {
                     func_088AAE10((char *) &e->unk1C);
                     e->unk1C = r;
                     e->state = 6;

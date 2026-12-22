@@ -24,7 +24,7 @@ extern "C" {
 extern s32 D_09A0B540;
 extern char *D_09CFBBC8;
 extern Peer *func_08898694(s32, s32, s32);
-extern s32 func_0880BFF0(void *, void *, s32);
+extern s32 memcmp(void *, void *, s32);
 extern s32 func_09C28A50(char *, char *);
 extern void memcpy(void *, void *, s32);
 extern void memset(void *, s32, s32);
@@ -138,7 +138,7 @@ extern "C" s32 func_09AEEC58_lobby_task(s32 argc, void *argp) {
                 state = 0x12D;
                 break;
             }
-            if (func_0880BFF0(mac, peer.mac, 6) != 0) {
+            if (memcmp(mac, peer.mac, 6) != 0) {
                 if (sceKernelGetSystemTimeWide() >= limit) {
                     ret = 2;
                     state = 0x12D;

@@ -88,7 +88,7 @@ extern void func_0882FA24(Box *, Style *, char *, s32, s32);
 extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
 extern s32 func_09C25E70_game_sub(char *, u64);
 extern char *func_0885151C(char *, u16);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern void func_0882E6F0(char *, u16, u16, u16, s32);
 extern void func_0882FC50(char *, char *, char *, s32);
 
@@ -329,7 +329,7 @@ void func_09C24730_game_sub(char *a0)
                 char *s4;
                 char *s5;
                 char *s6;
-                func_0880E8F0(tmp, D_09CD06C8_game_sub, func_09A7B790(D_09B22D70, D_09B04DD0), func_09A7B790(D_09B22D70, D_09B04DD0), func_09A7B790(D_09B22D70, D_09B04DD0), func_09A7B790(D_09B22D70, D_09B04DD0), func_09A7B790(D_09B22D70, D_09B04DD0), func_09A7B790(D_09B22D70, D_09B04DD0), func_09A7B790(D_09B22D70, D_09B04DD0), func_09A7B790(D_09B22D70, D_09B04DD0));
+                sprintf(tmp, D_09CD06C8_game_sub, func_09A7B790(D_09B22D70, D_09B04DD0), func_09A7B790(D_09B22D70, D_09B04DD0), func_09A7B790(D_09B22D70, D_09B04DD0), func_09A7B790(D_09B22D70, D_09B04DD0), func_09A7B790(D_09B22D70, D_09B04DD0), func_09A7B790(D_09B22D70, D_09B04DD0), func_09A7B790(D_09B22D70, D_09B04DD0), func_09A7B790(D_09B22D70, D_09B04DD0));
                 func_08891474(D_08A631A8, box.x, (s16)y, D_09CD05E0_game_sub, tmp);
             }
             t = func_09A7B790(D_09B22D70, D_09B05CFA);

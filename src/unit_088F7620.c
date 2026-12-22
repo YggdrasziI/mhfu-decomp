@@ -96,7 +96,7 @@ extern u16 D_09B05664;
 extern u16 D_09B05666;
 extern u16 D_09B05668;
 
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern void func_08825DA8(char *);
 extern void func_08827918(char *, s32, s32, char *, s32, s32);
 extern void func_0882A9DC(char *, u16, u16, s32);
@@ -176,21 +176,21 @@ void func_088F7620(char *arg0, char *arg1, s32 arg2) {
             switch (R->type) {
             case 1:
                 if (VISIBLE(line)) {
-                    func_0880E8F0(buf, STR(D_09B0562A), R->text);
+                    sprintf(buf, STR(D_09B0562A), R->text);
                     func_08890E38(D_08A631A8, 3);
                     PUT(line, 0x24);
                 }
                 break;
             case 0:
                 if (VISIBLE(line)) {
-                    func_0880E8F0(buf, STR(D_09B0562C), R->text);
+                    sprintf(buf, STR(D_09B0562C), R->text);
                     func_08890E38(D_08A631A8, 3);
                     PUT(line, 0x24);
                 }
                 break;
             case 4:
                 if (VISIBLE(line)) {
-                    func_0880E8F0(buf, STR(D_09B05628[0]), R->text);
+                    sprintf(buf, STR(D_09B05628[0]), R->text);
                     func_08890E38(D_08A631A8, 3);
                     PUT(line, 0x24);
                 }
@@ -213,7 +213,7 @@ void func_088F7620(char *arg0, char *arg1, s32 arg2) {
                     if (VISIBLE(line)) {
                         char *s = func_0885151C(D_089CC438, D_089AC65C[R->a[j]]);
 
-                        func_0880E8F0(buf, STR(D_09B05638), s, R->b[j] * 10);
+                        sprintf(buf, STR(D_09B05638), s, R->b[j] * 10);
                         func_08890E38(D_08A631A8, 6);
                         PUT(line, 0x30);
                     }
@@ -221,7 +221,7 @@ void func_088F7620(char *arg0, char *arg1, s32 arg2) {
                     break;
                 case 0x14:
                     if (VISIBLE(line)) {
-                        func_0880E8F0(buf, STR(D_09B0563A), R->a[j] * 100);
+                        sprintf(buf, STR(D_09B0563A), R->a[j] * 100);
                         func_08890E38(D_08A631A8, 6);
                         PUT(line, 0x30);
                     }
@@ -230,7 +230,7 @@ void func_088F7620(char *arg0, char *arg1, s32 arg2) {
                 case 0x1B:
                     if (VISIBLE(line)) {
                         func_08890E38(D_08A631A8, 6);
-                        func_0880E8F0(buf, STR(D_09B05640), R->a[j] + 1);
+                        sprintf(buf, STR(D_09B05640), R->a[j] + 1);
                         PUT(line, 0x30);
                     }
                     line++;
@@ -256,7 +256,7 @@ void func_088F7620(char *arg0, char *arg1, s32 arg2) {
                             p++;
                         }
                         func_08890E38(D_08A631A8, 0);
-                        func_0880E8F0(buf, STR(D_09B05642), R->b[j]);
+                        sprintf(buf, STR(D_09B05642), R->b[j]);
                         func_08891474(D_08A631A8, widths[lang] + 0x30 + len * 7, Y(line), buf);
                     }
                     line++;
@@ -264,7 +264,7 @@ void func_088F7620(char *arg0, char *arg1, s32 arg2) {
                 case 0x17:
                     if (VISIBLE(line)) {
                         func_08890E38(D_08A631A8, 0);
-                        func_0880E8F0(buf, STR(D_09B05644), R->a[j] * 100);
+                        sprintf(buf, STR(D_09B05644), R->a[j] * 100);
                         PUT(line, 0x30);
                     }
                     line++;
@@ -272,7 +272,7 @@ void func_088F7620(char *arg0, char *arg1, s32 arg2) {
                 case 0xA:
                     if (VISIBLE(line)) {
                         func_08890E38(D_08A631A8, 0);
-                        func_0880E8F0(buf, STR(D_09B05662), R->a[j]);
+                        sprintf(buf, STR(D_09B05662), R->a[j]);
                         PUT(line, 0x30);
                     }
                     line++;
@@ -297,7 +297,7 @@ void func_088F7620(char *arg0, char *arg1, s32 arg2) {
 
                         func_08890E38(D_08A631A8, 0);
                         s = STR(D_09B05634);
-                        func_0880E8F0(buf, s, func_08851528(D_089CC438, R->a[j]));
+                        sprintf(buf, s, func_08851528(D_089CC438, R->a[j]));
                         PUT(line, 0x30);
                     }
                     line++;
@@ -308,7 +308,7 @@ void func_088F7620(char *arg0, char *arg1, s32 arg2) {
 
                         func_08890E38(D_08A631A8, 6);
                         s = STR(D_09B0563C);
-                        func_0880E8F0(buf, s, STR(D_09B05150[R->a[j] + 0x17]));
+                        sprintf(buf, s, STR(D_09B05150[R->a[j] + 0x17]));
                         PUT(line, 0x30);
                     }
                     line++;
@@ -324,7 +324,7 @@ void func_088F7620(char *arg0, char *arg1, s32 arg2) {
                         }
                         func_08890E38(D_08A631A8, 6);
                         s = STR(D_09B05668);
-                        func_0880E8F0(buf, s, STR(D_09B05150[n]));
+                        sprintf(buf, s, STR(D_09B05150[n]));
                         PUT(line, 0x30);
                     }
                     line++;
@@ -332,7 +332,7 @@ void func_088F7620(char *arg0, char *arg1, s32 arg2) {
                 case 0x16:
                     if (VISIBLE(line)) {
                         func_08890E38(D_08A631A8, 6);
-                        func_0880E8F0(buf, STR(D_09B05636), R->a[j] * 100);
+                        sprintf(buf, STR(D_09B05636), R->a[j] * 100);
                         PUT(line, 0x30);
                     }
                     line++;
@@ -340,7 +340,7 @@ void func_088F7620(char *arg0, char *arg1, s32 arg2) {
                 case 0x1C:
                     if (VISIBLE(line)) {
                         func_08890E38(D_08A631A8, 0);
-                        func_0880E8F0(buf, STR(D_09B05666), R->a[j]);
+                        sprintf(buf, STR(D_09B05666), R->a[j]);
                         PUT(line, 0x30);
                     }
                     line++;
@@ -352,7 +352,7 @@ void func_088F7620(char *arg0, char *arg1, s32 arg2) {
 
                         func_0882A9DC(D_089CBBEC, widths[l] + 0x8C + offs[l], Y(line), D_0893AE80[R->a[j] + 0xB]);
                         func_08890E38(D_08A631A8, 6);
-                        func_0880E8F0(buf, STR(D_09B0565A), R->b[j] * 100);
+                        sprintf(buf, STR(D_09B0565A), R->b[j] * 100);
                         func_08891474(D_08A631A8, widths[l] + 0x30, Y(line), buf);
                     }
                     line++;
@@ -372,7 +372,7 @@ void func_088F7620(char *arg0, char *arg1, s32 arg2) {
                         func_08890E38(D_08A631A8, 0);
                         n = R->b[j];
                         s = func_0885151C(D_089CC438, D_089AC65C[R->a[j]]);
-                        func_0880E8F0(buf, STR(D_09B0565E), s, n / 10, n % 10);
+                        sprintf(buf, STR(D_09B0565E), s, n / 10, n % 10);
                         PUT(line, 0x30);
                     }
                     line++;
@@ -385,7 +385,7 @@ void func_088F7620(char *arg0, char *arg1, s32 arg2) {
                         func_08890E38(D_08A631A8, 0);
                         n = R->b[j];
                         s = func_0885151C(D_089CC438, D_089AC65C[R->a[j]]);
-                        func_0880E8F0(buf, STR(D_09B05660), s, n / 10, n % 10);
+                        sprintf(buf, STR(D_09B05660), s, n / 10, n % 10);
                         PUT(line, 0x30);
                     }
                     line++;
@@ -396,7 +396,7 @@ void func_088F7620(char *arg0, char *arg1, s32 arg2) {
 
                         func_08890E38(D_08A631A8, 5);
                         s = STR(D_09B0564C);
-                        func_0880E8F0(buf, s, STR(D_09B05650));
+                        sprintf(buf, s, STR(D_09B05650));
                         PUT(line, 0x30);
                     }
                     line++;
@@ -407,7 +407,7 @@ void func_088F7620(char *arg0, char *arg1, s32 arg2) {
 
                         func_08890E38(D_08A631A8, 5);
                         s = STR(D_09B0564C);
-                        func_0880E8F0(buf, s, STR(D_09B0564E));
+                        sprintf(buf, s, STR(D_09B0564E));
                         PUT(line, 0x30);
                     }
                     line++;
@@ -418,7 +418,7 @@ void func_088F7620(char *arg0, char *arg1, s32 arg2) {
 
                         func_08890E38(D_08A631A8, 5);
                         s = STR(D_09B0564C);
-                        func_0880E8F0(buf, s, STR(D_09B05654));
+                        sprintf(buf, s, STR(D_09B05654));
                         PUT(line, 0x30);
                     }
                     line++;
@@ -429,7 +429,7 @@ void func_088F7620(char *arg0, char *arg1, s32 arg2) {
 
                         func_08890E38(D_08A631A8, 5);
                         s = STR(D_09B0564C);
-                        func_0880E8F0(buf, s, STR(D_09B05664));
+                        sprintf(buf, s, STR(D_09B05664));
                         PUT(line, 0x30);
                     }
                     line++;
@@ -440,7 +440,7 @@ void func_088F7620(char *arg0, char *arg1, s32 arg2) {
 
                         func_08890E38(D_08A631A8, 5);
                         s = STR(D_09B0564C);
-                        func_0880E8F0(buf, s, STR(D_09B05652));
+                        sprintf(buf, s, STR(D_09B05652));
                         PUT(line, 0x30);
                     }
                     line++;
@@ -453,7 +453,7 @@ void func_088F7620(char *arg0, char *arg1, s32 arg2) {
                 s16 offs2[7] = { 0xE, 0x4C, 0, 0x4C, 0x42, 0x4C, 0xE };
 
                 func_0882A9DC(D_089CBBEC, widths[lang] + 0x24 + offs2[lang], Y(line), D_0893AE80[R->a[0] + 0xB]);
-                func_0880E8F0(buf, STR(D_09B0562E), R->b[0]);
+                sprintf(buf, STR(D_09B0562E), R->b[0]);
                 func_08890E38(D_08A631A8, 3);
                 PUT(line, 0x24);
             }
@@ -467,13 +467,13 @@ void func_088F7620(char *arg0, char *arg1, s32 arg2) {
                 n = R->b[0];
                 if (n > 0x5DC) {
                     s = STR(D_09B05630);
-                    func_0880E8F0(buf, s, func_0885151C(D_089CC438, D_089AC8E4));
+                    sprintf(buf, s, func_0885151C(D_089CC438, D_089AC8E4));
                 } else if (R->a[0] == 5) {
                     s = STR(D_09B05630);
-                    func_0880E8F0(buf, s, func_08851540(D_089CC438, n));
+                    sprintf(buf, s, func_08851540(D_089CC438, n));
                 } else {
                     s = STR(D_09B05630);
-                    func_0880E8F0(buf, s, func_0885156C(D_089CC438, n));
+                    sprintf(buf, s, func_0885156C(D_089CC438, n));
                 }
                 func_08890E38(D_08A631A8, 3);
                 PUT(line, 0x24);
@@ -484,7 +484,7 @@ void func_088F7620(char *arg0, char *arg1, s32 arg2) {
             if (VISIBLE(line)) {
                 char *s = func_0885151C(D_089CC438, D_089AD058[R->unk6]);
 
-                func_0880E8F0(buf, STR(D_09B0563E), s);
+                sprintf(buf, STR(D_09B0563E), s);
                 func_08890E38(D_08A631A8, 3);
                 PUT(line, 0x24);
             }
@@ -502,7 +502,7 @@ void func_088F7620(char *arg0, char *arg1, s32 arg2) {
                     n = 0x18;
                 }
                 s = STR(D_09B05300[R->unk6]);
-                func_0880E8F0(buf, STR(D_09B05628[n]), s);
+                sprintf(buf, STR(D_09B05628[n]), s);
                 func_08890E38(D_08A631A8, 3);
                 PUT(line, 0x24);
             }

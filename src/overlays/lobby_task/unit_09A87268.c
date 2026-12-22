@@ -48,10 +48,10 @@ extern char D_09B049D0_lobby_task[];
 extern char *D_09B22D70_lobby_task;
 extern char D_09B23828_lobby_task[];
 
-extern int func_0880E8F0(char *, char *, ...);
-extern int func_0880EB4C(char *, char *);
-extern int func_0880ED70(char *, char *);
-extern char *func_0880F32C(char *, s32);
+extern int sprintf(char *, char *, ...);
+extern int strcat(char *, char *);
+extern int strcpy(char *, char *);
+extern char *strrchr(char *, s32);
 extern s32 func_0883095C(char *, char *, s32, s32, s32);
 extern char *func_09A9F420_lobby_task(char *, u16);
 extern s32 func_09A9F480_lobby_task(char *, u16);
@@ -66,11 +66,11 @@ void func_09A87268_lobby_task(Menu *arg0) {
         n = func_09A9F480_lobby_task(D_09B22D70_lobby_task, box->unk10);
         switch (arg0->unk66) {
         case 7:
-            func_0880ED70(D_09B23828_lobby_task, box->unk4);
-            p = func_0880F32C(D_09B23828_lobby_task, 0x24);
+            strcpy(D_09B23828_lobby_task, box->unk4);
+            p = strrchr(D_09B23828_lobby_task, 0x24);
             if (p != 0) {
-                func_0880E8F0(p, D_09B049D0_lobby_task, arg0->unk6C);
-                func_0880EB4C(D_09B23828_lobby_task, func_0880F32C(box->unk4, 0x24) + 1);
+                sprintf(p, D_09B049D0_lobby_task, arg0->unk6C);
+                strcat(D_09B23828_lobby_task, strrchr(box->unk4, 0x24) + 1);
             }
             box->unkE = func_0883095C(D_089CBBEC, D_09B23828_lobby_task, box->unk8, n, box->unkC);
             break;

@@ -94,7 +94,7 @@ typedef struct Result {
 extern void func_09A94128_download_task(char *, int);
 extern Result *func_09A68228_download_task(char **);
 extern void func_09A6EF80_download_task(s32);
-extern int func_0880ED04(char *, char *);
+extern int strcmp(char *, char *);
 
 s32 func_09A6EF88_download_task(void) {
     char *url;
@@ -147,7 +147,7 @@ s32 func_09A6EF88_download_task(void) {
                     if (D_09AAD6E0_download_task->unk6E4[j] == 0) {
                         break;
                     }
-                    if (func_0880ED04(D_09AAD6E0_download_task->unk6E4[j], D_09AAD8A8_download_task[i]->value) == 0) {
+                    if (strcmp(D_09AAD6E0_download_task->unk6E4[j], D_09AAD8A8_download_task[i]->value) == 0) {
                         D_09AAD8A8_download_task[i]->unk6 = j;
                         (*(Element *volatile *)&D_09AAD8A8_download_task[i])->unk5 = 2;
                         break;

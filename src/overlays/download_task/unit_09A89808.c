@@ -30,8 +30,8 @@ typedef struct Reader {
 } Reader;
 
 extern Reader *D_09AAE4D0_download_task;
-extern int func_0880ED70(char *, char *);
-extern int func_0880EB4C(char *, char *);
+extern int strcpy(char *, char *);
+extern int strcat(char *, char *);
 extern void func_09A823D8_download_task(char *, s32, char *, char *);
 extern char D_09A9FC08_download_task[];
 extern char D_09A9FC18_download_task[];
@@ -41,13 +41,13 @@ s32 func_09A89808_download_task(char **src, void *elem) {
     if (D_09AAE4D0_download_task->unkF642 != 0) {
         D_09AAE4D0_download_task->buf[0] = 0;
         if (D_09AAE4D0_download_task->unk8CD == 1) {
-            func_0880ED70(D_09AAE4D0_download_task->buf, D_09A9FC08_download_task);
+            strcpy(D_09AAE4D0_download_task->buf, D_09A9FC08_download_task);
         } else if (D_09AAE4D0_download_task->unk8CD == 2) {
-            func_0880ED70(D_09AAE4D0_download_task->buf, D_09A9FC18_download_task);
+            strcpy(D_09AAE4D0_download_task->buf, D_09A9FC18_download_task);
         } else if (D_09AAE4D0_download_task->unk8CD == 3) {
-            func_0880ED70(D_09AAE4D0_download_task->buf, D_09A9FC20_download_task);
+            strcpy(D_09AAE4D0_download_task->buf, D_09A9FC20_download_task);
         }
-        func_0880EB4C(D_09AAE4D0_download_task->buf, D_09AAE4D0_download_task->unk7BC);
+        strcat(D_09AAE4D0_download_task->buf, D_09AAE4D0_download_task->unk7BC);
         func_09A823D8_download_task(D_09AAE4D0_download_task->buf, D_09AAE4D0_download_task->unk8CC, D_09AAE4D0_download_task->unk8BC, D_09AAE4D0_download_task->unk8C4);
     }
     return 0;

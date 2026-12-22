@@ -26,7 +26,7 @@ extern E D_09A0EB80[];
 extern char D_089B2710[];
 extern char D_089B2718[];
 extern char D_089B2720[];
-extern int func_0880D9EC(char *, ...);
+extern int printf(char *, ...);
 extern s32 func_088A4AC0(void);
 extern s32 func_088A5AFC(void);
 extern int memcpy(void *, void *, s32);
@@ -74,9 +74,9 @@ s32 func_088A5B50(s32 arg0, T *arg1, s32 arg2) {
         }
     }
     if (id == 0) {
-        func_0880D9EC(D_089B2710);
-        func_0880D9EC(D_089B2718);
-        func_0880D9EC(D_089B2720);
+        printf(D_089B2710);
+        printf(D_089B2718);
+        printf(D_089B2720);
     }
     sceKernelSignalSema(D_09A0EB68, 1);
     if (p != 0) {

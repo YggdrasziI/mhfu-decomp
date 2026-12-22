@@ -4,7 +4,7 @@ typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern int func_0880D9EC(char *, ...);
+extern int printf(char *, ...);
 extern s32 func_088A53A4(s32);
 extern s32 func_088A53D0(s32);
 extern s32 func_088A53FC(s32);
@@ -59,27 +59,27 @@ s32 func_088A5548(s32 *out, Header *hdr, u8 arg2, u8 arg3, u8 arg4) {
     p2 = (char *) hdr + hdr->unk18;
     p3 = (char *) hdr + hdr->unk1C;
     if (func_088A53A4((s32) hdr) != 1) {
-        func_0880D9EC(&D_089B269C);
-        func_0880D9EC(&D_089B26A4);
-        func_0880D9EC(&D_089B26AC);
+        printf(&D_089B269C);
+        printf(&D_089B26A4);
+        printf(&D_089B26AC);
         return 0x80000006;
     }
     if (func_088A53D0((s32) p1) != 1) {
-        func_0880D9EC(&D_089B269C);
-        func_0880D9EC(&D_089B26A4);
-        func_0880D9EC(&D_089B26C0);
+        printf(&D_089B269C);
+        printf(&D_089B26A4);
+        printf(&D_089B26C0);
         return 0x80000007;
     }
     if (func_088A53FC((s32) p2) != 1) {
-        func_0880D9EC(&D_089B269C);
-        func_0880D9EC(&D_089B26A4);
-        func_0880D9EC(&D_089B26D4);
+        printf(&D_089B269C);
+        printf(&D_089B26A4);
+        printf(&D_089B26D4);
         return 0x80000008;
     }
     if (func_088A5428((s32) p3) != 1) {
-        func_0880D9EC(&D_089B269C);
-        func_0880D9EC(&D_089B26A4);
-        func_0880D9EC(&D_089B26E8);
+        printf(&D_089B269C);
+        printf(&D_089B26A4);
+        printf(&D_089B26E8);
         return 0x80000009;
     }
     base = p1 + ((s32 *) (p1 + 0x10))[arg2];

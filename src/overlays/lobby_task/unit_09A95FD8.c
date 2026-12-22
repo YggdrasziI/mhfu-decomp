@@ -22,7 +22,7 @@ extern u16 D_09B054F8_lobby_task;
 extern u16 D_09B054FA_lobby_task;
 extern char D_09B063C8_lobby_task[];
 
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern void func_08813388(char *, s32);
 extern u8 func_08813498(char *);
 extern u8 func_08830728(char *, s8, s16, s32);
@@ -248,7 +248,7 @@ void func_09A95FD8_lobby_task(char *self) {
                             } else {
                                 s1 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B054F8_lobby_task);
                                 s3 = func_08851598(D_089CC438, 0x1B3);
-                                func_0880E8F0(buf, D_09B063C8_lobby_task, s1, s3, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B054FA_lobby_task));
+                                sprintf(buf, D_09B063C8_lobby_task, s1, s3, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B054FA_lobby_task));
                                 func_08830850(D_089CBBEC, buf);
                             }
                             break;

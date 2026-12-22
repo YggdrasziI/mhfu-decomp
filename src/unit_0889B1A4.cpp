@@ -46,7 +46,7 @@ extern char D_089B16DC[];
 
 extern void func_088B09A4(char *);
 extern char *func_0889C518(char *);
-extern s32 func_0880BFF0(void *, void *, s32);
+extern s32 memcmp(void *, void *, s32);
 extern s32 func_088FC810(char *, char *, char *, char *, s32, s32, s32, s32);
 extern void func_0889D8A8(char *, char *, s32, s32 *);
 extern void func_088FC724(char *, char *, s32);
@@ -69,7 +69,7 @@ extern void func_09C267D0(s32, char *);
 extern int func_09C26678(s32);
 extern void func_08858840(char *, s32, s32);
 extern char *func_09A7B790(s32, u16);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern void func_08830850(char *, char *);
 extern void func_09C27B30(s32, char *, char *);
 extern void func_0889D608(char *);
@@ -164,8 +164,8 @@ extern "C" void func_0889B1A4(Rec *arg0) {
     p = *(char **) &t.a.v[2];
     func_088B09A4(buf);
     m = buf + 0x20;
-    if (func_0880BFF0(m + 4, func_0889C518(p), 6) != 0 &&
-        func_0880BFF0(m + 4, D_089B16DC, 6) != 0) {
+    if (memcmp(m + 4, func_0889C518(p), 6) != 0 &&
+        memcmp(m + 4, D_089B16DC, 6) != 0) {
         return;
     }
     switch (*(s32 *) m) {
@@ -337,7 +337,7 @@ extern "C" void func_0889B1A4(Rec *arg0) {
     case 17:
         q = func_088DCEBC(D_09A4F0C4, 0);
         if (cmp_self((Self *) q, (u8 *) buf) == 0 &&
-            func_0880BFF0(q + 0x5DC, m + 0xC, 0x10) == 0 &&
+            memcmp(q + 0x5DC, m + 0xC, 0x10) == 0 &&
             *(u8 *) (q + 0x5C8) == 0) {
             v17 = 0;
             func_0889D8A8(p, buf, 0x12, &v17);
@@ -373,7 +373,7 @@ extern "C" void func_0889B1A4(Rec *arg0) {
             }
             func_08858840(D_089CC438, 3, *(u8 *) (m + 0xD));
             fmt = func_09A7B790(D_09B22D70, D_09B05D0A);
-            func_0880E8F0(str, fmt,
+            sprintf(str, fmt,
                           func_09A7B790(D_09B22D70, D_09B05300[*(u8 *) (D_089CC438 + *(s32 *) (q + 0x5D8) * 0x70 + 0x69BED)]));
             func_08830850(D_089CBBEC, str);
             func_09C27B30(D_09CFBBC8, m + 0xC, m + 0x7C);

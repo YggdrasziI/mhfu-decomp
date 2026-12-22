@@ -61,7 +61,7 @@ extern void func_08892004(char *, char *, ...);
 extern char *func_09A63198(s32, u16);
 extern void func_0887D02C(s32, s32, char *, s32);
 extern void func_08891474(char *, s16, s16, char *, ...);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern s32 func_0886A30C(char *, s32);
 extern void func_0887941C(char *, s32, char *);
 extern char *func_0886BEA4(char *, s32);
@@ -94,14 +94,14 @@ void func_0887A34C(char *arg0) {
         func_0887D02C(0xF4, D_089A88F6, func_09A63198(D_09A44C5C, D_089B53CC), 0x10);
         func_08891474(D_08A631A8, 0xF4, D_089A88F6, &D_089A891C, *(s32 *)(arg0 + 0x14));
     case 3:
-        func_0880E8F0(text, func_09A63198(D_09A44C5C, D_089B53CE), -(*(u8 *)(obj + 0x113E) * 10));
+        sprintf(text, func_09A63198(D_09A44C5C, D_089B53CE), -(*(u8 *)(obj + 0x113E) * 10));
         func_0887D02C(0xF4, D_089A88F4, text, 0x10);
         if (*(u8 *)(obj + 0x113E) > 0) {
             func_08890DFC(D_08A631A8, D_089A88F8, D_089A88F4);
             func_08892004(D_08A631A8, func_09A63198(D_09A44C5C, D_089B53D0), *(u8 *)(obj + 0x113E));
         }
     case 2:
-        func_0880E8F0(text, func_09A63198(D_09A44C5C, D_089B53D6), *(s32 *)(D_08A62CB4 + 0x18));
+        sprintf(text, func_09A63198(D_09A44C5C, D_089B53D6), *(s32 *)(D_08A62CB4 + 0x18));
         func_0887D02C(0xF4, D_089A88F2, text, 0x10);
         func_08890DFC(D_08A631A8, D_089A88F8, D_089A88F2);
         if (func_0886A30C(D_08A62C7C, 1) == 1) {
@@ -111,9 +111,9 @@ void func_0887A34C(char *arg0) {
         }
     case 1:
         if (func_0886A30C(D_08A62C7C, 1) == 1) {
-            func_0880E8F0(text, func_09A63198(D_09A44C5C, D_089B53C2));
+            sprintf(text, func_09A63198(D_09A44C5C, D_089B53C2));
         } else {
-            func_0880E8F0(text, func_09A63198(D_09A44C5C, D_089B53C4));
+            sprintf(text, func_09A63198(D_09A44C5C, D_089B53C4));
         }
         func_0887941C(arg0, 0x30, text);
         func_0887941C(arg0, D_089A88F0, func_0886BEA4(D_08A62C7C, 0));

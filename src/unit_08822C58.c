@@ -44,8 +44,8 @@ extern void func_088915B0(char *, s16, s16, s8, char *, ...);
 extern void func_08891474(char *, s16, s16, char *, ...);
 extern void func_08890DFC(char *, s16, s16);
 extern void func_0889134C(char *, char *, ...);
-extern int func_0880E8F0(char *, char *, ...);
-extern int func_0880ED70(char *, char *);
+extern int sprintf(char *, char *, ...);
+extern int strcpy(char *, char *);
 
 void func_08822C58(s32 arg0, Rec *arg1, u16 x, u16 y, u8 arg4, s32 flags) {
     u8 *recs[2];
@@ -115,8 +115,8 @@ void func_08822C58(s32 arg0, Rec *arg1, u16 x, u16 y, u8 arg4, s32 flags) {
     for (j = 0; j < 2; j++) {
         if (recs[j] == 0) {
             if (j == 0) {
-                func_0880E8F0(buf54, D_08938548, func_0885E748(D_08A62C54, arg1));
-                func_0880ED70(buf4C, buf54);
+                sprintf(buf54, D_08938548, func_0885E748(D_08A62C54, arg1));
+                strcpy(buf4C, buf54);
                 func_088915B0(D_08A631A8, (s16)x, (s16)y, (s8)col, func_0885151C(D_089CC438, D_089AC994), buf4C);
             }
             break;

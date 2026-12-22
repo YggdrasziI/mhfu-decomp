@@ -101,8 +101,8 @@ extern Free D_089B9240[3];
 extern Pool *D_09A5F0F8[3];
 extern Pool *D_09A5F104[3];
 
-extern void *func_0880B6B4(u32 size);
-extern void func_0880B6E0(void *p);
+extern void *malloc(u32 size);
+extern void free(void *p);
 extern void *func_089077E0(int *size);
 extern void func_0890781C(void *p);
 

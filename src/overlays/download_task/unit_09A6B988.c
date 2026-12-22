@@ -80,7 +80,7 @@ typedef struct Names {
 extern Names D_09AAD728_download_task;
 extern s32 D_09AAD6F0_download_task;
 extern int memset(void *, s32, s32);
-extern int func_0880ED70(char *, char *);
+extern int strcpy(char *, char *);
 extern s32 func_09A97748_download_task(s32, void *);
 extern void func_09A785E8_download_task(void);
 
@@ -103,10 +103,10 @@ void func_09A6B988_download_task(void) {
                 slot.index = i;
                 func_09A97748_download_task(0x12, &slot);
                 if (slot.a[0] != 0) {
-                    func_0880ED70(a, slot.a);
+                    strcpy(a, slot.a);
                 }
                 if (slot.b[0] != 0) {
-                    func_0880ED70(b + 0x9C, slot.b);
+                    strcpy(b + 0x9C, slot.b);
                 }
             }
             D_09AAD6E0_download_task->unk8874 = 0;

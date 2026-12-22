@@ -9,7 +9,7 @@ typedef int s32;
 extern char D_089B4DC4;
 extern char D_089B4DD4;
 extern int memset(void *, s32, s32);
-extern int func_0880ED70(void *, void *);
+extern int strcpy(void *, void *);
 extern int sceUtilitySavedataInitStart(void *);
 
 void func_088BFBEC(char *arg0) {
@@ -25,8 +25,8 @@ void func_088BFBEC(char *arg0) {
     *(s32 *)(arg0 + 0x2C) = 0x33;
     *(s32 *)(arg0 + 0x30) = 0x29;
     *(s32 *)(arg0 + 0x48) = 0xC;
-    func_0880ED70(arg0 + 0x54, &D_089B4DD4);
-    func_0880ED70(arg0 + 0x64, &D_089B4DC4);
+    strcpy(arg0 + 0x54, &D_089B4DD4);
+    strcpy(arg0 + 0x64, &D_089B4DC4);
     *(s32 *)(arg0 + 0x604) = 0;
     *(s32 *)(arg0 + 0x608) = 0;
     *(char **)(arg0 + 0x610) = (char *) (arg0 + 0xAEC);

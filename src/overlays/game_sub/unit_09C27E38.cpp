@@ -52,7 +52,7 @@ extern u16 D_09CD0530_game_sub[];
 extern u16 D_09CD0538_game_sub[];
 extern u16 D_09CD0550_game_sub[];
 
-extern s32 func_0880BFF0(void *, void *, s32);
+extern s32 memcmp(void *, void *, s32);
 extern char *func_09C28958_game_sub(s32, char *);
 extern s32 func_088581C0(char *, s32);
 extern u16 func_088900C4(char *, s32);
@@ -106,7 +106,7 @@ s32 func_09C27E38_game_sub(s32 a0, s32 a1)
 
     rec = D_089CC438 + a1 * 0x70 + 0x69BEC;
     other = 0;
-    if (func_0880BFF0(D_089CC438 + 0x679A0, rec + 0x60, 8) == 0) {
+    if (memcmp(D_089CC438 + 0x679A0, rec + 0x60, 8) == 0) {
         s0 = D_089CC438 + 0x67758;
         tbl = D_09CD0280_game_sub;
     } else if ((s0 = func_09C28958_game_sub(a0, rec)) != 0) {

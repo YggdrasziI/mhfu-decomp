@@ -55,7 +55,7 @@ typedef struct Gif {
 
 extern u8 D_09A99B50_download_task[];
 extern void func_0890931C(void *);
-extern s32 func_0880BFF0(void *, void *, s32);
+extern s32 memcmp(void *, void *, s32);
 extern u8 func_0890A310(void *, s32, s32, s32, s32, s32, s32);
 extern u8 *func_089095FC(void *, s32, s32);
 extern u8 func_0890A588(void *, s32, s32, s32, s32, s32);
@@ -78,7 +78,7 @@ s32 func_09A65568_download_task(void *tex, u8 *data, s32 size, u16 *width, u16 *
     }
     func_0890931C(tex);
     func_09A62D08_download_task();
-    if (func_0880BFF0(data, D_09A99B50_download_task, 3) != 0) {
+    if (memcmp(data, D_09A99B50_download_task, 3) != 0) {
         return -2;
     }
     gif = func_09A62DE0_download_task(sizeof(Gif));

@@ -76,7 +76,7 @@ extern u16 D_0893B064;
 extern u16 D_0893B066;
 
 extern char *func_0885151C(char *, u16);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
 extern int func_088915B0(char *, s16, s16, s32, char *, ...);
 extern void func_0882FB38(char *, Box *, u16, u16, s32, s32);
@@ -97,7 +97,7 @@ void func_08818264(char *arg0) {
     u8 m;
     s16 x;
 
-    func_0880E8F0(text, &D_0893854C, func_0885151C(D_089CC438, D_089AC7C4));
+    sprintf(text, &D_0893854C, func_0885151C(D_089CC438, D_089AC7C4));
     if (!(*(s32 *)(arg0 + 0x528) & 0x40)) {
         func_0882F580(arg0, &D_0893B040, text, -1, 0xFF, 0);
         func_088915B0(D_08A631A8, 0xFC, 0x86, 0, &D_08938478, func_0885151C(D_089CC438, D_089AC7C6));
@@ -129,7 +129,7 @@ void func_08818264(char *arg0) {
     }
     m = (u8)n;
     if (m == 0) {
-        func_0880E8F0(text, &D_0893854C, func_0885151C(D_089CC438, D_089AC7C8));
+        sprintf(text, &D_0893854C, func_0885151C(D_089CC438, D_089AC7C8));
     }
     box.text = (s32)(D_089AC7CC + (n & 0xFF) * 26);
     func_0882F580(arg0, &box, text, -1, 0xFF, 0);

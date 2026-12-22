@@ -50,7 +50,7 @@ extern char D_089B86D4[];
 extern char D_089B86D8[];
 extern char D_089B86E0[];
 
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern void func_08825DA8(char *);
 extern void func_08827918(char *, s32, s32, char *, s32, s32);
 extern void func_0882A9DC(char *, u16, u16, s32);
@@ -97,10 +97,10 @@ void func_088FAE30(char *arg0, Save *arg1, s32 arg2) {
                 if (shown < first + 9) {
                     y = (shown - first) * 0x12 + 0x44;
                     func_08891474(D_08A631A8, 0x26, y, func_09A7B790(D_09B22D70, D_09B05670[i]));
-                    func_0880E8F0(arg0 + 0x88, D_089B86C8, time->value / 60, time->value % 60);
+                    sprintf(arg0 + 0x88, D_089B86C8, time->value / 60, time->value % 60);
                     func_0887D02C(0x124, y, arg0 + 0x88, 0xE);
                     func_0882A9DC(D_089CBBEC, 0x12A, y, D_0893AE68[time->icon % 12U]);
-                    func_0880E8F0(arg0 + 0x88, D_089B86D4, count->value);
+                    sprintf(arg0 + 0x88, D_089B86D4, count->value);
                     func_0887D02C(0x19E, y, arg0 + 0x88, 0xE);
                     func_0882A9DC(D_089CBBEC, 0x1A4, y, D_0893AE68[count->icon % 12U]);
                 }

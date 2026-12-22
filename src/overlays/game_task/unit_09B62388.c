@@ -66,7 +66,7 @@ extern void func_0882E6F0(char *, u16, u16, u16, s32);
 extern void func_0882E2C0(char *, u16, u16, u16, s32, s32, s32, s32);
 extern char *func_08851528(char *, u16);
 extern void func_08891474(char *, s16, s16, char *, ...);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern char *func_088DCEBC(s32, u8);
 
 void func_09B62388_game_task(char *p) {
@@ -119,9 +119,9 @@ void func_09B62388_game_task(char *p) {
         i++;
     } while (i < 2);
     s = func_09A63198_game_task(D_09A44C5C, D_089B559C);
-    func_0880E8F0(buf, s, func_09B62848_game_task(p));
+    sprintf(buf, s, func_09B62848_game_task(p));
     func_08827918(D_089CBBEC, D_09BFB680_game_task[0] + (D_09BFB684_game_task >> 1), D_09BFB680_game_task[1] + D_09BFB692_game_task, buf, 0xE, 0x10);
     s = func_09A63198_game_task(D_09A44C5C, D_089B559A);
-    func_0880E8F0(buf, s, *(s32 *)((char *)(*(u16 *)(func_088DCEBC(D_09A4F0C4, D_089CC438[0x28]) + 0x1E6) * 4) + (s32)D_08A62C7C + 0x5B0));
+    sprintf(buf, s, *(s32 *)((char *)(*(u16 *)(func_088DCEBC(D_09A4F0C4, D_089CC438[0x28]) + 0x1E6) * 4) + (s32)D_08A62C7C + 0x5B0));
     func_08827918(D_089CBBEC, 0xF0, D_09BFB68A_game_task + D_09BFB696_game_task, buf, 0xE, 0x10);
 }

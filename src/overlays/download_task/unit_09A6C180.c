@@ -66,7 +66,7 @@ extern Browser *D_09AAD6E0_download_task;
 
 extern u16 D_09B895C4_download_task;
 extern char D_09A9DAF8_download_task[];
-extern char *func_0880F394(char *, char *);
+extern char *strstr(char *, char *);
 extern s64 sceKernelGetSystemTimeWide(void);
 extern void func_09A68570_download_task(void);
 extern void func_09A786B8_download_task(void);
@@ -86,7 +86,7 @@ void func_09A6C180_download_task(void) {
         }
         func_09A6EF88_download_task();
     } else if (D_09AAD6E0_download_task->unk8995 == 1) {
-        if (func_0880F394(D_09AAD6E0_download_task->url, D_09A9DAF8_download_task) != 0) {
+        if (strstr(D_09AAD6E0_download_task->url, D_09A9DAF8_download_task) != 0) {
             Browser *g;
 
             func_09A97748_download_task(0x14, 0);

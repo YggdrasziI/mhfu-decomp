@@ -79,7 +79,7 @@ extern u16 D_09B056D0[];
 extern u16 D_09B05A18[];
 extern u16 D_09B05AD8[];
 
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern void func_08825DA8(char *);
 extern void func_0882B624(char *, s32, s32, s32, s32, s32, s32, s32);
 extern void func_0882DCA0(char *, u16, u16, u16, u16, s32);
@@ -185,10 +185,10 @@ void func_088F5C88(char *arg0, u32 *arg1) {
     }
     if (M->entries[idx].count != 0) {
         fmt = func_09A7B790(D_09B22D70, D_09B05AD8[M->entries[idx].kind]);
-        func_0880E8F0(text, fmt, M->entries[idx].count);
+        sprintf(text, fmt, M->entries[idx].count);
     } else {
         fmt = func_09A7B790(D_09B22D70, D_09B05AD8[M->entries[idx].kind]);
-        func_0880E8F0(text, fmt);
+        sprintf(text, fmt);
     }
     switch (*(s32 *)(D_08A631A0 + 0xF7A574)) {
     case 3:

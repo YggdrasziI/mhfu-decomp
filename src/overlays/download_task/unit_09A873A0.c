@@ -67,9 +67,9 @@ typedef struct TagList {
 extern char D_09A9E190_download_task[];
 extern u8 D_09A9FA60_download_task[];
 
-extern s32 func_0880EFF8(char *, char *, u32);
-extern char *func_0880F394(char *, char *);
-extern s32 func_0880EDF8(char *);
+extern s32 strncmp(char *, char *, u32);
+extern char *strstr(char *, char *);
+extern s32 strlen(char *);
 
 s32 func_09A873A0_download_task(u8 **pos, TagList *list, void *arg) {
     char name[0x10];
@@ -90,7 +90,7 @@ s32 func_09A873A0_download_task(u8 **pos, TagList *list, void *arg) {
             name[i] = D_09A9FA60_download_task[(*pos)[i]];
         }
         for (n = 0; n < list->count; n++, tag++) {
-            if (func_0880EFF8(name, tag->name, tag->len - 1) == 0) {
+            if (strncmp(name, tag->name, tag->len - 1) == 0) {
                 D_09AAE4D0_download_task->tagCount++;
                 if (tag->id != 0) {
                     D_09AAE4D0_download_task->tag = tag->id;
@@ -112,12 +112,12 @@ s32 func_09A873A0_download_task(u8 **pos, TagList *list, void *arg) {
         }
         D_09AAE4D0_download_task->state = 0;
         if (n == list->count && **pos != '&') {
-            end = (u8 *)func_0880F394((char *)*pos, D_09A9E190_download_task);
+            end = (u8 *)strstr((char *)*pos, D_09A9E190_download_task);
             if (end != 0) {
                 *pos = end + 1;
                 return 0;
             }
-            *pos += func_0880EDF8((char *)*pos);
+            *pos += strlen((char *)*pos);
         }
         break;
     default:
@@ -126,7 +126,7 @@ s32 func_09A873A0_download_task(u8 **pos, TagList *list, void *arg) {
             name[i] = D_09A9FA60_download_task[(*pos)[i]];
         }
         for (n = 0; n < list->count; n++, tag++) {
-            if (func_0880EFF8(name, tag->name, tag->len - 1) == 0) {
+            if (strncmp(name, tag->name, tag->len - 1) == 0) {
                 if (tag->id != 0) {
                     D_09AAE4D0_download_task->tag = tag->id;
                 } else {

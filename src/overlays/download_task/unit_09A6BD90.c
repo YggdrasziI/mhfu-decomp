@@ -65,7 +65,7 @@ typedef struct Browser {
 extern Browser *D_09AAD6E0_download_task;
 
 extern char D_09A9DAD0_download_task[];
-extern int func_0880ED04(char *, char *);
+extern int strcmp(char *, char *);
 extern void func_09A6CB90_download_task(void);
 extern void func_09A94168_download_task(void);
 extern void func_09A93B88_download_task(void);
@@ -78,7 +78,7 @@ void func_09A6BD90_download_task(void) {
     func_09A93B88_download_task();
     func_09A93BA8_download_task(D_09AAD6E0_download_task->unk8860);
     D_09AAD6E0_download_task->unk858 = 0;
-    if (func_0880ED04(func_09A668A8_download_task(), D_09A9DAD0_download_task) == 0) {
+    if (strcmp(func_09A668A8_download_task(), D_09A9DAD0_download_task) == 0) {
         D_09AAD6E0_download_task->unk858 = 1;
     }
     D_09AAD6E0_download_task->unk39 = 0;

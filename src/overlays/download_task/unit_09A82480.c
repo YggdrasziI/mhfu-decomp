@@ -22,7 +22,7 @@ typedef struct Browser {
 
 extern Browser *D_09AAD6E0_download_task;
 
-extern int func_0880ED70(char *, char *);
+extern int strcpy(char *, char *);
 extern void func_09A82698_download_task(void);
 
 void func_09A82480_download_task(u16 flags, char *arg1, char *arg2, char *arg3, u8 arg4) {
@@ -35,9 +35,9 @@ void func_09A82480_download_task(u16 flags, char *arg1, char *arg2, char *arg3, 
             *p += 8;
         }
     }
-    func_0880ED70(D_09AAD6E0_download_task->unk242, arg1);
-    func_0880ED70(D_09AAD6E0_download_task->unk342, arg2);
-    func_0880ED70(D_09AAD6E0_download_task->unk442, arg3);
+    strcpy(D_09AAD6E0_download_task->unk242, arg1);
+    strcpy(D_09AAD6E0_download_task->unk342, arg2);
+    strcpy(D_09AAD6E0_download_task->unk442, arg3);
     D_09AAD6E0_download_task->unk642 = arg4;
     D_09AAD6E0_download_task->unk3A = 10;
     D_09AAD6E0_download_task->unk39 = 1;

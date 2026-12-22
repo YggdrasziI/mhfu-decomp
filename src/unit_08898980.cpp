@@ -51,7 +51,7 @@ extern s32 D_08A62D8C;
 extern char *D_09A0B544;
 
 extern u8 *func_0889C518(char *);
-extern s32 func_0880BFF0(void *, void *, s32);
+extern s32 memcmp(void *, void *, s32);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_0889CF34(char *, u8);
 extern void func_0889D6EC(char *);
@@ -106,7 +106,7 @@ static inline Member *find_host(char *s) {
     }
     for (i = 0; i < *(s8 *)(s + 0xEE3); i++) {
         Member *m = get_member(s, i);
-        if (func_0880BFF0(me->st.host, m, 6) == 0) {
+        if (memcmp(me->st.host, m, 6) == 0) {
             return m;
         }
     }
@@ -160,7 +160,7 @@ void func_08898980(char *s) {
                 if (find_host(s) == 0) {
                     continue;
                 }
-                if (func_0880BFF0(find_host(s), e->members[0].st.host, 6) != 0) {
+                if (memcmp(find_host(s), e->members[0].st.host, 6) != 0) {
                     continue;
                 }
                 ok1 = 1;
@@ -185,7 +185,7 @@ void func_08898980(char *s) {
                 if (find_host(s) == 0) {
                     continue;
                 }
-                if (func_0880BFF0(find_host(s), e->members[0].st.host, 6) != 0) {
+                if (memcmp(find_host(s), e->members[0].st.host, 6) != 0) {
                     continue;
                 }
                 ok2 = 1;

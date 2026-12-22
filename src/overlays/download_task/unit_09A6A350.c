@@ -43,7 +43,7 @@ typedef struct Job {
 extern s32 D_09AAE508_download_task;
 extern char D_09AAE510_download_task[];
 
-extern s32 func_0880EDF8(char *);
+extern s32 strlen(char *);
 extern s32 sceHttpSendRequest(s32, void *, u32);
 extern s32 sceKernelGetThreadId(void);
 extern s32 sceNetFreeThreadinfo(s32);
@@ -57,7 +57,7 @@ s32 func_09A6A350_download_task(s32 size, Job **arg) {
         if (D_09AAE508_download_task != 0) {
             ret = sceHttpSendRequest(job->request, D_09AAE510_download_task, D_09AAE508_download_task);
         } else {
-            ret = sceHttpSendRequest(job->request, job->post, func_0880EDF8(job->post));
+            ret = sceHttpSendRequest(job->request, job->post, strlen(job->post));
         }
     } else {
         ret = sceHttpSendRequest(job->request, 0, 0);

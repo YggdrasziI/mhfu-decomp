@@ -23,7 +23,7 @@ extern u8 *func_08856884(char *, s32);
 extern void func_08890E38(char *, s8);
 extern char *func_08851528(char *, u16);
 extern char *func_0885151C(char *, u16);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern s32 func_08890E48(char *, char *);
 extern void func_08891474(char *, s16, s32, char *, ...);
 
@@ -68,13 +68,13 @@ s32 func_088474DC(char *arg0, s32 arg1, s32 arg2) {
     }
     func_08890E38(D_08A631A8, v);
     if (id == 0x80) {
-        func_0880E8F0(buf, D_0893B650, func_08851528(D_089CC438, id));
+        sprintf(buf, D_0893B650, func_08851528(D_089CC438, id));
         ofs = 4;
     } else if (ent[3] == 0xFF) {
         char *fmt = func_0885151C(D_089CC438, D_089AC848);
-        func_0880E8F0(buf, fmt, func_08851528(D_089CC438, id));
+        sprintf(buf, fmt, func_08851528(D_089CC438, id));
     } else {
-        func_0880E8F0(buf, D_0893B6F4, func_08851528(D_089CC438, id), cnt);
+        sprintf(buf, D_0893B6F4, func_08851528(D_089CC438, id), cnt);
     }
     w = func_08890E48(D_08A631A8, buf);
     func_08891474(D_08A631A8, (s16)(u16)(D_0893B6F2 - ofs - ((w * 14) >> 2)), arg2, D_0893B650, buf);

@@ -44,16 +44,16 @@ typedef struct Reader {
 extern Reader *D_09AAE4D0_download_task;
 extern char D_09A9FC30_download_task[];
 extern char D_09A9FC38_download_task[];
-extern int func_0880ED70(char *, char *);
+extern int strcpy(char *, char *);
 extern void func_09A8E710_download_task(void);
 
 s32 func_09A89B30_download_task(char **cur, char *text)
 {
     if (D_09AAE4D0_download_task->unkDE2 == 0) {
         if (D_09AAE4D0_download_task->unkBDC == 2) {
-            func_0880ED70(D_09AAE4D0_download_task->unkAD8, D_09A9FC30_download_task);
+            strcpy(D_09AAE4D0_download_task->unkAD8, D_09A9FC30_download_task);
         } else if (D_09AAE4D0_download_task->unkBDC == 3) {
-            func_0880ED70(D_09AAE4D0_download_task->unkAD8, D_09A9FC38_download_task);
+            strcpy(D_09AAE4D0_download_task->unkAD8, D_09A9FC38_download_task);
         }
     }
     func_09A8E710_download_task();

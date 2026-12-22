@@ -12,7 +12,7 @@ typedef unsigned int u32;
 extern char *D_09AAD6E0_download_task;
 extern s8 D_09AB6910_download_task;
 
-extern s32 func_0880EDF8(char *);
+extern s32 strlen(char *);
 extern void *memset(void *, s32, u32);
 extern void *memcpy(void *, const void *, u32);
 extern s32 func_09A95A00_download_task(char *);
@@ -22,7 +22,7 @@ void func_09A6CF78_download_task(u16 *len, char *src, char *dst, u16 x0, u16 y0,
     s32 w;
     u16 n;
 
-    *len = func_0880EDF8(src);
+    *len = strlen(src);
     memset(dst, 0, 0xFF);
     if (D_09AB6910_download_task != 0) {
         if (*(s8 *)(D_09AAD6E0_download_task + 0x642) != 4) {
@@ -39,7 +39,7 @@ void func_09A6CF78_download_task(u16 *len, char *src, char *dst, u16 x0, u16 y0,
                 }
                 memcpy(dst, src, n);
                 dst[n] = 0;
-                *len = func_0880EDF8(dst);
+                *len = strlen(dst);
                 return;
             }
         }

@@ -33,7 +33,7 @@ typedef struct Element {
 } Element;
 
 extern Element *D_09AAD8A8_download_task[];
-extern int func_0880ED04(char *, char *);
+extern int strcmp(char *, char *);
 
 void func_09A7B718_download_task(Element *self) {
     s32 i;
@@ -43,7 +43,7 @@ void func_09A7B718_download_task(Element *self) {
             if (D_09AAD8A8_download_task[i] == 0 || D_09AAD8A8_download_task[i]->used == 0) {
                 break;
             }
-            if (D_09AAD8A8_download_task[i]->type == 0xD && D_09AAD8A8_download_task[i]->unk5 == 2 && func_0880ED04(D_09AAD8A8_download_task[i]->value, self->value) == 0) {
+            if (D_09AAD8A8_download_task[i]->type == 0xD && D_09AAD8A8_download_task[i]->unk5 == 2 && strcmp(D_09AAD8A8_download_task[i]->value, self->value) == 0) {
                 self->unk6 = D_09AAD8A8_download_task[i]->unk6;
                 self->unk5 = 2;
                 break;

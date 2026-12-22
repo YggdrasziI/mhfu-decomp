@@ -62,7 +62,7 @@ extern char D_0893B44C;
 extern char D_0893B458;
 extern u8 D_0899D198[][24];
 
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern void func_0882FA24(Box *, Style *, char *, s32, s32);
 extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
 extern void func_0882FB38(char *, Box *, u16, u16, s32, s32);
@@ -95,7 +95,7 @@ void func_0883DF88(char *arg0, s32 arg1, s32 arg2, s32 arg3, Rec *arg4, s32 arg5
 
     first = arg1 / 8;
     base = first * 8;
-    func_0880E8F0(text, &D_0893B218, func_0885151C(D_089CC438, D_089AC870));
+    sprintf(text, &D_0893B218, func_0885151C(D_089CC438, D_089AC870));
     func_0882FA24(&box, &style, text, 0, 0);
     if (arg2 != 0) {
         sel = arg1 - base;

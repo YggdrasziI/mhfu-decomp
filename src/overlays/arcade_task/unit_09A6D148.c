@@ -32,7 +32,7 @@ extern u32 func_0882E7B4(char *);
 extern void func_0882BE60(char *, u16, u16, u16, u16, s32, s32, s32, s32);
 extern void func_0882B94C(char *, u16, u16, u8, u8, u8, u8, s32);
 extern void func_0889198C(char *, s16, s16, s32, s8, char *, s16, s16);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern char *func_09A6E348_arcade_task(char *, u16);
 
 typedef struct {
@@ -91,7 +91,7 @@ void func_09A6D148_arcade_task(char *arg0) {
             func_0882B94C(D_089CBBEC, 0x100, i * 0x24 + 0x28, col >> 16, col >> 8, col, col >> 24, 0x8E);
         }
         func_08890DE8(D_08A631A8, 0x12, 0x10);
-        func_0880E8F0(buf, D_09A6E9B0_arcade_task, i + 1);
+        sprintf(buf, D_09A6E9B0_arcade_task, i + 1);
         func_0889198C(D_08A631A8, x + 0x118, i * 0x24 + 0x28, 1, color, buf, 2, 2);
         info = &r->kind;
         if (used && r->num < r->max) {
@@ -103,7 +103,7 @@ void func_09A6D148_arcade_task(char *arg0) {
             func_08890DE8(D_08A631A8, 0x10, 0x10);
             num = func_09A6E348_arcade_task(arg0, D_089B8180[r->num]);
             sep = func_09A6E348_arcade_task(arg0, D_089B8196);
-            func_0880E8F0(buf, D_09A6E9B8_arcade_task, num, sep, func_09A6E348_arcade_task(arg0, D_089B8180[r->max]));
+            sprintf(buf, D_09A6E9B8_arcade_task, num, sep, func_09A6E348_arcade_task(arg0, D_089B8180[r->max]));
             func_0889198C(D_08A631A8, x + 0x1B8, i * 0x24 + 0x21, 1, color, buf, 2, 2);
         } else if (used && r->num >= r->max) {
             func_08890DE8(D_08A631A8, 0x10, 0x10);

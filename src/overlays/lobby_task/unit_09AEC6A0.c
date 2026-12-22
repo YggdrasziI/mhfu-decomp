@@ -61,7 +61,7 @@ extern char D_09B0B380_lobby_task[];
 extern char D_09B0B388_lobby_task[];
 extern char D_09B0B390_lobby_task[];
 
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern void func_0882A9DC(char *, u16, u16, s32);
 extern void func_0882C11C(char *, u16, u16, s16, s16, u8, u8, u8, u8, s32);
 extern void func_0882D8DC(char *, u16, u16, u16, u16, u8, u8, u8, u8);
@@ -327,21 +327,21 @@ void func_09AEC6A0_lobby_task(char *arg0, s16 idx, s32 flags, s32 layer) {
             id = it->id;
             if (!hide) {
                 if (id == 0) {
-                    func_0880E8F0(buf, D_09B0AE20_lobby_task, func_08851528(D_089CC438, 0));
+                    sprintf(buf, D_09B0AE20_lobby_task, func_08851528(D_089CC438, 0));
                     price = -1;
                 } else {
                     switch (D_0899D19B[id].v) {
                     case 0xFF:
-                        func_0880E8F0(buf, D_09B0B380_lobby_task, func_08851528(D_089CC438, id), TXT(D_09B04DD6_lobby_task));
+                        sprintf(buf, D_09B0B380_lobby_task, func_08851528(D_089CC438, id), TXT(D_09B04DD6_lobby_task));
                         break;
                     default: {
                         s32 n = it->n;
 
                         if (n >= 99) {
-                            func_0880E8F0(buf, D_09B0B380_lobby_task, func_08851528(D_089CC438, id), TXT(D_09B04DD8_lobby_task));
+                            sprintf(buf, D_09B0B380_lobby_task, func_08851528(D_089CC438, id), TXT(D_09B04DD8_lobby_task));
                             full = 1;
                         } else {
-                            func_0880E8F0(buf, D_09B0B388_lobby_task, func_08851528(D_089CC438, id), TXT(D_09B04DD8_lobby_task), n);
+                            sprintf(buf, D_09B0B388_lobby_task, func_08851528(D_089CC438, id), TXT(D_09B04DD8_lobby_task), n);
                         }
                         break;
                     }
@@ -354,10 +354,10 @@ void func_09AEC6A0_lobby_task(char *arg0, s16 idx, s32 flags, s32 layer) {
 
             q = (Equip *)list + idx;
             if (q->kind == 0) {
-                func_0880E8F0(buf, D_09B0AE20_lobby_task, func_08851528(D_089CC438, 0));
+                sprintf(buf, D_09B0AE20_lobby_task, func_08851528(D_089CC438, 0));
                 price = -1;
             } else {
-                func_0880E8F0(buf, D_09B0AE20_lobby_task, func_0885C968(D_08A62C54, q->type, q->id));
+                sprintf(buf, D_09B0AE20_lobby_task, func_0885C968(D_08A62C54, q->type, q->id));
                 price = func_0885DD38(D_08A62C54, (char *)q);
             }
         }

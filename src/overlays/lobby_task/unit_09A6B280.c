@@ -22,10 +22,10 @@ extern s32 D_09B22D70_lobby_task;
 
 extern void func_08890DE8(char *, s8, u8);
 extern char *func_09A7B790_lobby_task(s32, u16);
-extern int func_0880ED70(char *, char *);
-extern char *func_0880F32C(char *, s32);
-extern int func_0880E8F0(char *, char *, ...);
-extern int func_0880EB4C(char *, char *);
+extern int strcpy(char *, char *);
+extern char *strrchr(char *, s32);
+extern int sprintf(char *, char *, ...);
+extern int strcat(char *, char *);
 extern void func_088920A8(char *, s16, s16, char *, ...);
 extern char *func_0885151C(char *, u16);
 extern void func_0883DF88(char *, s32, s32, s32, char *, s32);
@@ -63,11 +63,11 @@ void func_09A6B280_lobby_task(char *self) {
         on = 1;
         msg = -1;
         s = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05540_lobby_task);
-        func_0880ED70(buf, s);
-        p = func_0880F32C(buf, '$');
+        strcpy(buf, s);
+        p = strrchr(buf, '$');
         if (p != 0) {
-            func_0880E8F0(p, D_09B03128_lobby_task, *(u16 *)(self + 0x1A));
-            func_0880EB4C(buf, func_0880F32C(s, '$') + 1);
+            sprintf(p, D_09B03128_lobby_task, *(u16 *)(self + 0x1A));
+            strcat(buf, strrchr(s, '$') + 1);
         }
         func_088920A8(D_08A631A8, 0xE0, 0xD5, buf);
         func_088920A8(D_08A631A8, 0x140, 0xF5, D_09B03130_lobby_task, func_0885151C(D_089CC438, D_089AC588[*(s8 *)(self + 0xA)]));

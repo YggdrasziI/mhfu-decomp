@@ -38,7 +38,7 @@ typedef struct Reader {
 } Reader;
 
 extern Reader *D_09AAE4D0_download_task;
-extern int func_0880ED70(char *, char *);
+extern int strcpy(char *, char *);
 extern void func_09A8CE88_download_task(char **, char *, s32, s32);
 
 s32 func_09A89E88_download_task(char **src, char *text) {
@@ -48,10 +48,10 @@ s32 func_09A89E88_download_task(char **src, char *text) {
     }
     if (D_09AAE4D0_download_task->value[0] == '#') {
         D_09AAE4D0_download_task->state = 1;
-        func_0880ED70(D_09AAE4D0_download_task->unk49B, (char *)D_09AAE4D0_download_task->value);
+        strcpy(D_09AAE4D0_download_task->unk49B, (char *)D_09AAE4D0_download_task->value);
     } else {
         D_09AAE4D0_download_task->state = 2;
-        func_0880ED70(D_09AAE4D0_download_task->unk59B, (char *)D_09AAE4D0_download_task->value);
+        strcpy(D_09AAE4D0_download_task->unk59B, (char *)D_09AAE4D0_download_task->value);
     }
     return 0;
 }

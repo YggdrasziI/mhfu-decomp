@@ -23,7 +23,7 @@ extern char D_089CC020[];
 extern char D_0899A170[];
 
 extern char *func_08851680(char *, u16);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern void func_088BFEF8(char *, char *);
 extern void func_088B8A58(char *);
 
@@ -60,9 +60,9 @@ void func_0884DBB8(char *arg0) {
                 }
                 if (sub != 0) {
                     a = func_08851680(*(char * volatile *)&D_089CC438, msg);
-                    func_0880E8F0(D_089CC020, a, func_08851680(p, sub));
+                    sprintf(D_089CC020, a, func_08851680(p, sub));
                 } else {
-                    func_0880E8F0(D_089CC020, func_08851680(p, msg), D_0899A170);
+                    sprintf(D_089CC020, func_08851680(p, msg), D_0899A170);
                 }
                 func_088BFEF8(D_09A44C60, D_089CC020);
                 *(u8 *)(D_08A62C64 + 0x17) = 1;

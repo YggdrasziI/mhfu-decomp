@@ -9,7 +9,7 @@ typedef unsigned int u32;
 
 #pragma optimize_for_size off
 
-extern s32 func_0880EDF8(char *);
+extern s32 strlen(char *);
 
 /* Shift JIS character to EUC-JP. */
 static s32 func_09A95030_download_task(u32 code) {
@@ -61,7 +61,7 @@ void func_09A95100_download_task(char *text, s32 size) {
     s32 c;
 
     if (size - 1 > 0) {
-        len = func_0880EDF8(text);
+        len = strlen(text);
         i = 0;
         n = 0;
         for (; i < len; i++) {
@@ -102,7 +102,7 @@ void func_09A95218_download_task(char *text, s32 size) {
     s32 c;
 
     if (size - 1 > 0) {
-        len = func_0880EDF8(text);
+        len = strlen(text);
         i = 0;
         n = 0;
         for (; i < len; i++) {

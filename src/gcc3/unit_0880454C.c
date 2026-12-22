@@ -10,7 +10,7 @@ typedef struct {
     int mode;
 } Stat;
 
-int func_0880454C(int fd, Stat *st) {
+int _fstat(int fd, Stat *st) {
     st->mode = 0x2000;
     return 0;
 }

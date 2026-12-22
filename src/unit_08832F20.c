@@ -22,7 +22,7 @@ extern char D_0893879C;
 extern Rec D_08939430;
 extern Rec D_08939850;
 extern char *D_08A631A8;
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern s32 func_0882A9DC(char *, u16, u16, s32);
 extern void func_0882C11C(char *, u16, u16, s32, s32, u8, u8, u8, u8, s32);
 extern void func_0882C7B4(char *, u16, u16, s16, s16, u8, u8, u8, u8, s32, s32);
@@ -41,9 +41,9 @@ void func_08832F20(char *arg0, s32 x, s32 y, u8 idx, u8 cnt, s32 flags) {
 
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     if (flags & 4) {
-        func_0880E8F0(buf, &D_08938540, idx + 1, cnt);
+        sprintf(buf, &D_08938540, idx + 1, cnt);
     } else {
-        func_0880E8F0(buf, &D_0893879C, idx + 1, cnt);
+        sprintf(buf, &D_0893879C, idx + 1, cnt);
     }
     func_08890E48(D_08A631A8, buf);
     w = func_08890E48(D_08A631A8, buf) * 7;

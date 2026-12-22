@@ -9,7 +9,7 @@
 typedef int s32;
 
 extern s32 func_0880C5A0(void) __attribute__((weak));
-extern s32 func_0880B368(void);
+extern s32 __getreent(void);
 extern void func_0880E19C(s32);
 extern s32 func_0880C7E0(s32);
 extern char D_0890F900[];
@@ -27,7 +27,7 @@ void func_088041C8(s32 arg0) {
 
     if (func_0880C5A0 != 0) {
         id = func_0880C5A0();
-        if (id != func_0880B368()) {
+        if (id != __getreent()) {
             sceKernelPrintf(D_0890F908, D_0890F900);
             sceKernelExitThread(arg0);
         }

@@ -46,7 +46,7 @@ extern u16 D_089B8678[];
 extern u32 D_089B8688[];
 extern char D_089B86C4[];
 
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern void func_08825DA8(char *);
 extern void func_08827918(char *, s32, s32, char *, s32, s32);
 extern s32 func_0882A9DC(char *, u16, u16, s32);
@@ -149,7 +149,7 @@ void func_088F9EF4(char *arg0, char *arg1, s32 arg2) {
             } else if (*(u32 *)(arg1 + 0xA8 + line * 4) >= D_089B8688[line]) {
                 func_08890E38(D_08A631A8, 0xB);
             }
-            func_0880E8F0(arg0 + 0x88, D_089B86C4, *(u32 *)(arg1 + 0xA8 + line * 4));
+            sprintf(arg0 + 0x88, D_089B86C4, *(u32 *)(arg1 + 0xA8 + line * 4));
             func_0887D02C(0x1C4, y, arg0 + 0x88, 0xE);
             func_08890E38(D_08A631A8, 0);
             if (*(u32 *)(arg1 + 0xA8 + line * 4) >= D_089B839C[line]) {

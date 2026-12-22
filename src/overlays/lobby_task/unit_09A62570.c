@@ -46,7 +46,7 @@ extern char *D_08A631A8;
 extern s32 D_09B22D70_lobby_task;
 extern char D_09B02C48_lobby_task[];
 
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern void func_08890E38(char *, s8);
 extern void func_08891474(char *, s16, s16, char *, ...);
 extern char *func_09A7B7C0_lobby_task(s32, u16);
@@ -86,7 +86,7 @@ void func_09A62570_lobby_task(char *arg0) {
     s16 by;
     s32 a;
 
-    func_0880E8F0(buf, D_09B02CC8_lobby_task,
+    sprintf(buf, D_09B02CC8_lobby_task,
                   func_09A7B7C0_lobby_task(D_09B22D70_lobby_task, D_09B01B6C_lobby_task));
     func_0882F9A8(D_089CBBEC, (char *)&D_09B02CB0_lobby_task, buf, -1, 0xFF, 0);
     switch (*(u8 *)(arg0 + 0x2B)) {

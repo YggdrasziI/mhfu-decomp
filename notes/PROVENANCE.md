@@ -76,6 +76,37 @@ the project's compiler, give the original code, strings and tables byte for byte
 Functions and data of these files that are not in the image (unused, dropped by the
 original linker: hypothesis) are listed in `[compiler.drop_functions]` of `decomp.toml`.
 
+## newlib 1.12.0 (`src/newlib-1.12.0/`)
+
+The C library of `BOOT.BIN` (0x088046E0-0x08811C84) is newlib. Evidence (2026-12-22):
+59 unmodified files of release 1.12.0, built with GCC 4.0.4 (`notes/COMPILER.md`), give
+the original code byte for byte as whole files, with their constants, in link order
+(alphabetical in `libm`, then in `libc`). 1.13.0 and 1.14.0 were compared too: `signal.c`,
+`fwalk.c` and `__sfp`, `__sinit` of `findfp.c` match 1.12.0 only.
+
+- Source: `newlib-1.12.0.tar.gz` from https://sourceware.org/pub/newlib/ (SHA-256
+  `93ed7c1df0f04656b119745671b08b43befdc0a420b5752ea99ff0057f0238ea`). The paths are those
+  of its `newlib/` directory.
+- License: permissive ones, listed in `src/newlib-1.12.0/COPYING.NEWLIB`, with the
+  notices of the files themselves. These files stay under them, not under the
+  project's `LICENSE`.
+- Build (`decomp.toml`): `-fshort-wchar` (`_wcsrtombs_r` reads 2-byte characters) and
+  `__DYNAMIC_REENT__` (`_REENT` is a call of `__getreent`, 0x0880B368).
+- Names: the functions these files define, call and refer to have their newlib names
+  in `symbol_addrs.txt`, used by all the sources of the game.
+- Some files are chosen by their place in the link order and the function they call:
+  the code of `closer.c`, `sbrkr.c`... or of `fprintf.c` and `fiprintf.c` is the same.
+
+| Our file | Source | Changes |
+|---|---|---|
+| `libm/math/ef_sqrt.c`, `libm/math/k_cos.c`, `libm/math/k_rem_pio2.c`, `libm/math/k_sin.c`, `libm/math/kf_cos.c`, `libm/math/kf_rem_pio2.c`, `libm/math/kf_sin.c`, `libm/common/s_copysign.c`, `libm/math/s_fabs.c`, `libm/math/s_floor.c`, `libm/math/s_isinf.c`, `libm/math/s_isnan.c`, `libm/common/s_rint.c`, `libm/math/s_sin.c`, `libm/common/sf_copysign.c`, `libm/math/sf_cos.c`, `libm/math/sf_fabs.c`, `libm/common/sf_finite.c`, `libm/math/sf_floor.c`, `libm/math/sf_isnan.c`, `libm/math/sf_sin.c`, `libc/stdlib/atoi.c`, `libc/reent/closer.c`, `libc/errno/errno.c`, `libc/stdio/fflush.c`, `libc/stdio/findfp.c`, `libc/stdio/fprintf.c`, `libc/reent/fstatr.c`, `libc/stdio/fvwrite.c`, `libc/stdio/fwalk.c`, `libc/reent/lseekr.c`, `libc/stdio/makebuf.c`, `libc/stdlib/malloc.c`, `libc/string/memchr.c`, `libc/string/memcmp.c`, `libc/machine/mips/memset.c`, `libc/stdio/printf.c`, `libc/reent/readr.c`, `libc/reent/sbrkr.c`, `libc/signal/signal.c`, `libc/reent/signalr.c`, `libc/stdio/sprintf.c`, `libc/stdio/stdio.c`, `libc/string/strcat.c`, `libc/string/strchr.c`, `libc/machine/mips/strcmp.c`, `libc/string/strcpy.c`, `libc/string/strncasecmp.c`, `libc/string/strncat.c`, `libc/string/strncmp.c`, `libc/machine/mips/strncpy.c`, `libc/string/strrchr.c`, `libc/string/strstr.c`, `libc/stdlib/strtol.c`, `libc/stdlib/wcrtomb.c`, `libc/stdlib/wcsrtombs.c`, `libc/stdlib/wctomb_r.c`, `libc/reent/writer.c`, `libc/stdio/wsetup.c` and the headers they include | release 1.12.0 | none |
+| `include/gcc/limits.h`, `newlib.h`, `stdarg.h`, `stddef.h` | written for this project | the compiler's own headers and the one `configure` writes |
+
+Not from newlib as released (changed by Sony, or not matched yet), still in assembly or
+written from it: `mprec.c` and `quorem` (a few instructions in another order),
+`reent.c`, `_vfprintf_r`, the allocator (`_malloc_r`, `_free_r`, `_realloc_r`),
+`memcpy`, `memmove`, `__getreent`, `exit`, `atexit`.
+
 ## Compiler of `src/gcc404`
 
 `tools/build_gcc404.sh` downloads and builds GCC 4.0.4 (`notes/COMPILER.md`) at pinned

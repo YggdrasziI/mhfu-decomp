@@ -67,7 +67,7 @@ extern void func_09A7BA50_lobby_task(char *, s32);
 extern char *D_089CBBEC;
 extern s32 func_0881C2E4(char *, u8 *, u16, u8);
 extern u8 func_0881C5D8(u8, s32);
-extern s32 func_0880BFF0(void *, void *, s32);
+extern s32 memcmp(void *, void *, s32);
 extern void func_088571E8(Game *);
 extern void func_088571F8(Game *, Ent *);
 extern s32 func_09A69730_lobby_task(char *, Ent *, u8);
@@ -92,7 +92,7 @@ static inline u8 is_current(Game *g, Ent *e) {
         if ((s8)slot == -1) {
             return 0;
         }
-        if (func_0880BFF0(g->ent[slot].name, e->name, 0x10) == 0) {
+        if (memcmp(g->ent[slot].name, e->name, 0x10) == 0) {
             return 1;
         }
     }

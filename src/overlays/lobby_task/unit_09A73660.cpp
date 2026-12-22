@@ -59,7 +59,7 @@ extern void func_08882F58(char *, s32);
 extern void func_08885530(char *, s32);
 extern void func_0888571C(char *, s32, s32);
 extern void func_08885870(char *, s32, s32);
-extern s32 func_0880BFF0(void *, void *, s32);
+extern s32 memcmp(void *, void *, s32);
 extern void func_08812BD0(char *);
 extern void func_08813560(char *, s8, s32, s8);
 extern void func_08813DAC(char *);
@@ -106,7 +106,7 @@ static inline u8 is_selected(char *g, char *e) {
         if ((s8)b == -1) {
             return 0;
         }
-        if (func_0880BFF0(g + b * 0x70 + 0x6975C, e + 0x60, 0x10) == 0) {
+        if (memcmp(g + b * 0x70 + 0x6975C, e + 0x60, 0x10) == 0) {
             return 1;
         }
     }

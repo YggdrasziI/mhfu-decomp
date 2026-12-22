@@ -29,7 +29,7 @@ extern char D_089B4E3C;
 extern char D_089B4E58;
 
 extern char *func_08851680(char *, u16);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern void func_088BA5BC(s16, s16, s16, s16);
 extern void func_08891474(char *, s32, s16, char *, ...);
 extern void func_08890DE8(char *, s8, u8);
@@ -55,9 +55,9 @@ void func_088C0BBC(char *arg0) {
             p = REC;
             t = *(u32 *)(p + 0x4334) / 60;
             unit = func_08851680(D_089CC438, 0xF);
-            func_0880E8F0(text, &D_089B4E3C, i + 1, unit, t / 60, t % 60, name, func_08851680(D_089CC438, 0x12), *(s32 *)(p + 0x106C));
+            sprintf(text, &D_089B4E3C, i + 1, unit, t / 60, t % 60, name, func_08851680(D_089CC438, 0x12), *(s32 *)(p + 0x106C));
         } else {
-            func_0880E8F0(text, &D_089B4E58, i + 1, func_08851680(D_089CC438, 0x13));
+            sprintf(text, &D_089B4E58, i + 1, func_08851680(D_089CC438, 0x13));
         }
         e = D_089B2DF0[i + 2];
         func_088BA5BC(e[0], e[1], e[2], e[3]);

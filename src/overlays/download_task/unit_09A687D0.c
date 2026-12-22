@@ -50,7 +50,7 @@ extern char D_09A9D6B0_download_task[];
 extern char D_09A9D6D0_download_task[];
 extern char D_09A9D700_download_task[];
 extern char D_09A9D720_download_task[];
-extern int func_0880D9EC(char *, ...);
+extern int printf(char *, ...);
 extern s32 sceFontNewLib(void *params, s32 *err);
 extern s32 sceFontFindOptimumFont(s32 lib, FontStyle *style, s32 *err);
 extern s32 sceFontOpen(s32 lib, s32 index, s32 mode, s32 *err);
@@ -66,14 +66,14 @@ s32 func_09A687D0_download_task(void) {
 
     D_09AA95E0_download_task = sceFontNewLib(&params, &err);
     if (err != 0) {
-        func_0880D9EC(D_09A9D690_download_task, err);
+        printf(D_09A9D690_download_task, err);
         return -1;
     }
     D_09AA95D8_download_task = arg.size = 0x10000;
     func_09A97748_download_task(2, &arg);
     D_09AA95D0_download_task = arg.p;
     if (arg.p == 0) {
-        func_0880D9EC(D_09A9D6B0_download_task);
+        printf(D_09A9D6B0_download_task);
         return -1;
     }
     memset(&style, 0, sizeof(FontStyle));
@@ -83,17 +83,17 @@ s32 func_09A687D0_download_task(void) {
     style.unk1A = 1;
     index = sceFontFindOptimumFont(D_09AA95E0_download_task, &style, &err);
     if (err != 0) {
-        func_0880D9EC(D_09A9D6D0_download_task, err);
+        printf(D_09A9D6D0_download_task, err);
         return -1;
     }
     D_09AA96F0_download_task = sceFontOpen(D_09AA95E0_download_task, index, 0, &err);
     if (err != 0) {
-        func_0880D9EC(D_09A9D700_download_task, err);
+        printf(D_09A9D700_download_task, err);
         return -1;
     }
     err = sceFontGetFontInfo(D_09AA96F0_download_task, D_09AA95E8_download_task);
     if (err != 0) {
-        func_0880D9EC(D_09A9D720_download_task, err);
+        printf(D_09A9D720_download_task, err);
         return -1;
     }
     func_09A685C0_download_task();

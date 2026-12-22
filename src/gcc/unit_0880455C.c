@@ -4,6 +4,6 @@
  * (decomp.toml [compiler.dirs."src/gcc"]).
  */
 
-int func_0880455C(int fd) {
+int isatty(int fd) {
     return 1;
 }

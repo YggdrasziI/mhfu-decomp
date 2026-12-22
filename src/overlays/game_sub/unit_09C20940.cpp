@@ -69,7 +69,7 @@ extern void func_09A7BA50(s32, s32);
 extern char *func_08857C38(char *);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern char *func_09A7B790(s32, u16);
-extern int func_0880ED70(char *, char *);
+extern int strcpy(char *, char *);
 
 #define REC(i) ((Rec *)(D_089CC438 + (i) * 0x70 + 0x69BEC))
 
@@ -119,8 +119,8 @@ s32 func_09C20940_game_sub(char *p)
                                 }
                                 r = REC(*(u8 *)(p + 0x154));
                                 r->f00 |= 2;
-                                func_0880ED70(D_089CC438 + 0x6A210, func_09A7B790(D_09B22D70, D_09B05300[r->f01]));
-                                func_0880ED70(D_089CC438 + 0x6A224, func_09A7B790(D_09B22D70, D_09B05480[r->f02]));
+                                strcpy(D_089CC438 + 0x6A210, func_09A7B790(D_09B22D70, D_09B05300[r->f01]));
+                                strcpy(D_089CC438 + 0x6A224, func_09A7B790(D_09B22D70, D_09B05480[r->f02]));
                             }
                         } else {
                             func_09A7BA50(D_09B22D70, 7);

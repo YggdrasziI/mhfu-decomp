@@ -88,7 +88,7 @@ typedef struct Element {
 extern Element *D_09AAD8A8_download_task[];
 
 extern char D_09A9DB08_download_task[];
-extern int func_0880ED04(char *, char *);
+extern int strcmp(char *, char *);
 extern void func_09A6CB90_download_task(void);
 extern void func_09A66E08_download_task(void);
 extern void func_09A66A60_download_task(char *, char *);
@@ -110,7 +110,7 @@ void func_09A6C510_download_task(void) {
         if (D_09AAD8A8_download_task[i] == 0 || D_09AAD8A8_download_task[i]->used == 0) {
             break;
         }
-        if (D_09AAD8A8_download_task[i]->type == 0x14 && func_0880ED04(D_09AAD8A8_download_task[i]->name, D_09A9DB08_download_task) == 0) {
+        if (D_09AAD8A8_download_task[i]->type == 0x14 && strcmp(D_09AAD8A8_download_task[i]->name, D_09A9DB08_download_task) == 0) {
             found = i;
         }
     }
@@ -122,7 +122,7 @@ void func_09A6C510_download_task(void) {
             if ((*f) == 0 || (*f)->used == 0) {
                 break;
             }
-            if ((*f)->type == 0x14 && func_0880ED04((*f)->name, D_09A9DB08_download_task) != 0) {
+            if ((*f)->type == 0x14 && strcmp((*f)->name, D_09A9DB08_download_task) != 0) {
                 func_09A66A60_download_task((*f)->name, (*f)->value);
             }
         }

@@ -39,7 +39,7 @@ extern char *D_089CC438;
 extern char *D_08A631A0;
 extern s32 D_09CFBBC8_game_sub;
 extern s8 D_09CCFED8_game_sub[][13];
-extern s32 func_0880BFF0(void *, void *, s32);
+extern s32 memcmp(void *, void *, s32);
 extern u16 func_088900C4(char *, s32);
 extern u8 func_09C275C8_game_sub(s32);
 extern void func_09C1C0F0_game_sub(Obj *, s32);
@@ -52,7 +52,7 @@ static inline u8 same_id(char *g, char *p)
         if ((s8)b == -1) {
             return 0;
         }
-        if (func_0880BFF0(g + b * 0x70 + 0x6975C, p + 0x60, 0x10) == 0) {
+        if (memcmp(g + b * 0x70 + 0x6975C, p + 0x60, 0x10) == 0) {
             return 1;
         }
     }

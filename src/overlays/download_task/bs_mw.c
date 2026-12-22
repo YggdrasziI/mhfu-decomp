@@ -15,7 +15,7 @@ typedef float f32;
 
 extern void *func_08908E2C(s32);
 extern void func_08908F58(void *);
-extern int func_0880D9EC(char *, ...);
+extern int printf(char *, ...);
 extern s32 func_09A64510_download_task(void *, u8 *, s32, u16 *, u16 *);
 extern s32 func_09A65568_download_task(void *, u8 *, s32, u16 *, u16 *);
 extern s32 func_088EF894(void *, void *, s32, u16 *, u16 *);
@@ -37,16 +37,16 @@ s32 func_09A792F0_download_task(u8 *data, s32 size, s32 unused, u16 *width, u16 
     s32 err;
 
     if ((tex = func_08908E2C(0)) == 0) {
-        func_0880D9EC(D_09A9DD08_download_task, D_09A9DD28_download_task, 0x16f);
+        printf(D_09A9DD08_download_task, D_09A9DD28_download_task, 0x16f);
         return -2;
     }
     err = func_09A64510_download_task(tex, data, size, width, height);
     if (err < 0) {
         func_08908F58(tex);
-        func_0880D9EC(D_09A9DD30_download_task, D_09A9DD28_download_task, 0x175, err);
+        printf(D_09A9DD30_download_task, D_09A9DD28_download_task, 0x175, err);
         return err;
     }
-    func_0880D9EC(D_09A9DD50_download_task, tex);
+    printf(D_09A9DD50_download_task, tex);
     return (s32)tex;
 }
 
@@ -61,16 +61,16 @@ s32 func_09A793D0_download_task(u8 *data, s32 size, s32 unused, u16 *width, u16 
     s32 err;
 
     if ((tex = func_08908E2C(0)) == 0) {
-        func_0880D9EC(D_09A9DD08_download_task, D_09A9DD28_download_task, 0x191);
+        printf(D_09A9DD08_download_task, D_09A9DD28_download_task, 0x191);
         return -2;
     }
     err = func_09A65568_download_task(tex, data, size, width, height);
     if (err < 0) {
         func_08908F58(tex);
-        func_0880D9EC(D_09A9DD30_download_task, D_09A9DD28_download_task, 0x197, err);
+        printf(D_09A9DD30_download_task, D_09A9DD28_download_task, 0x197, err);
         return err;
     }
-    func_0880D9EC(D_09A9DD68_download_task, tex);
+    printf(D_09A9DD68_download_task, tex);
     return (s32)tex;
 }
 
@@ -85,15 +85,15 @@ s32 func_09A794B0_download_task(void *data, s32 size, s32 unused, u16 *width, u1
     s32 err;
 
     if ((tex = func_08908E2C(0)) == 0) {
-        func_0880D9EC(D_09A9DD08_download_task, D_09A9DD28_download_task, 0x1ac);
+        printf(D_09A9DD08_download_task, D_09A9DD28_download_task, 0x1ac);
         return -2;
     }
     err = func_088EF894(tex, data, size, width, height);
     if (err < 0) {
         func_08908F58(tex);
-        func_0880D9EC(D_09A9DD30_download_task, D_09A9DD28_download_task, 0x1b2, err);
+        printf(D_09A9DD30_download_task, D_09A9DD28_download_task, 0x1b2, err);
         return err;
     }
-    func_0880D9EC(D_09A9DD80_download_task, tex);
+    printf(D_09A9DD80_download_task, tex);
     return (s32)tex;
 }

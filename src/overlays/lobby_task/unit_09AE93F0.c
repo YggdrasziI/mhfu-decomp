@@ -43,7 +43,7 @@ extern char D_09B0B168_lobby_task[];
 extern char D_09B0B170_lobby_task[];
 extern char D_09B0B178_lobby_task[];
 
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern char *func_0885151C(char *, u16);
 extern void func_0882FA24(Box *, char *, char *, s32, s32);
 extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
@@ -79,7 +79,7 @@ void func_09AE93F0_lobby_task(char *self, char *arg1, s32 x, s32 y, u32 flags) {
     }
     page = flags & 0xF;
     func_0882FA24(&box, D_09B0B138_lobby_task, buf, x, y);
-    func_0880E8F0(buf, D_09B0B168_lobby_task);
+    sprintf(buf, D_09B0B168_lobby_task);
     if (*(u8 *)(self + 0x20) > 1) {
         func_0882F580(D_089CBBEC, &box, buf, -1, 0xFF, 0);
         if (!(flags & 0x40000000)) {
@@ -89,7 +89,7 @@ void func_09AE93F0_lobby_task(char *self, char *arg1, s32 x, s32 y, u32 flags) {
                 tx += 0x14;
             }
             func_088915B0(D_08A631A8, tx, (s16)box.h26, 5, D_09B0B170_lobby_task, func_0885151C(D_089CC438, D_089AC8CE));
-            func_0880E8F0(buf, D_09B0B178_lobby_task, page + 1, *(u8 *)(self + 0x20));
+            sprintf(buf, D_09B0B178_lobby_task, page + 1, *(u8 *)(self + 0x20));
             tx = box.x + box.w - 0x15 - (box.b8[0] >> 1) * func_08890E48(D_08A631A8, buf);
             if (arrows) {
                 tx -= 0x14;
@@ -103,7 +103,7 @@ void func_09AE93F0_lobby_task(char *self, char *arg1, s32 x, s32 y, u32 flags) {
         }
     } else {
         if (!(flags & 0x40000000)) {
-            func_0880E8F0(buf, D_09B0AF80_lobby_task, func_0885151C(D_089CC438, D_089AC8CE));
+            sprintf(buf, D_09B0AF80_lobby_task, func_0885151C(D_089CC438, D_089AC8CE));
         }
         func_0882F580(D_089CBBEC, &box, buf, -1, 0xFF, 0);
     }

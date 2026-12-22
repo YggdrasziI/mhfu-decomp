@@ -17,7 +17,7 @@ extern char *D_08A62C64;
 extern s32 D_08A631A0;
 
 extern void memset(void *, s32, s32);
-extern void func_0880F178(char *, char *, s32);
+extern void strncpy(char *, char *, s32);
 extern s32 func_088903BC(s32);
 extern s32 sceUtilityMsgDialogInitStart(void *);
 extern s32 sceUtilityMsgDialogGetStatus(void);
@@ -40,7 +40,7 @@ void func_088BFEF8(char *arg0, char *arg1) {
     *(s32 *) (arg0 + 0x6A0) = 0x29;
     *(s32 *) (arg0 + 0x6BC) = 1;
     *(s32 *) (arg0 + 0x8C4) = 0;
-    func_0880F178(arg0 + 0x6C4, arg1, 0x200);
+    strncpy(arg0 + 0x6C4, arg1, 0x200);
     p = (s8 *) (arg0 + 0x6C4);
     while (p[0] != 0 && p[1] != 0 && p[2] != 0) {
         if (p[0] == '~' && p[1] == '1' && p[2] == '2') {

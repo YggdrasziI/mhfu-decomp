@@ -6,9 +6,9 @@
 
 /* func_0880B438: reentrant wrapper, passes the reentrancy pointer to the worker */
 
-extern int func_0880B368(void);
+extern int __getreent(void);
 extern int func_0880B38C(int, int, void *);
 
 int func_0880B438(int arg0, void *arg1) {
-    return func_0880B38C(func_0880B368(), arg0, arg1);
+    return func_0880B38C(__getreent(), arg0, arg1);
 }

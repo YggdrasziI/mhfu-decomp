@@ -30,7 +30,7 @@ extern char *D_08A631A8;
 extern char D_08938540;
 extern char D_08938478;
 
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern s32 func_08890E48(char *, char *);
 extern void func_088915B0(char *, s16, s16, s8, char *, ...);
 extern void func_0882E6F0(char *, u16, u16, u16, u8);
@@ -42,7 +42,7 @@ void func_0882FB38(char *arg0, Box *box, u16 index, u16 count, s32 colour, s32 f
     s32 px;
 
     if (count > 0) {
-        func_0880E8F0(buf, &D_08938540, index + 1, count);
+        sprintf(buf, &D_08938540, index + 1, count);
         px = box->x + box->w - 0x15 - (box->size >> 1) * func_08890E48(D_08A631A8, buf);
         func_088915B0(D_08A631A8, px, box->titleY, (s8)colour, &D_08938478, buf);
     }

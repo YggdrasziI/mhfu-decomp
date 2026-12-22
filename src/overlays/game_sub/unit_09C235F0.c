@@ -59,7 +59,7 @@ extern int func_08890E08(char *, s32);
 extern void func_08825DA8(char *);
 extern u8 func_09C27528_game_sub(char *);
 extern char *func_09A7B790(s32, u16);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern void func_0882FA24(Box *, Style *, char *, s32, s32);
 extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
 extern int func_088915B0(char *, s32, s16, s8, char *, ...);
@@ -119,7 +119,7 @@ void func_09C235F0_game_sub(char *arg0)
         if (*(u8 *)(arg0 + 0x151) > 1) {
             st.color = 0x80808080;
         }
-        func_0880E8F0(buf, &D_09CD05B0_game_sub, func_09A7B790(D_09B22D70, D_09B05CF4));
+        sprintf(buf, &D_09CD05B0_game_sub, func_09A7B790(D_09B22D70, D_09B05CF4));
         func_0882FA24(&box, &st, buf, 0, 0);
         func_0882F580(D_089CBBEC, &box, buf, *(u8 *)(arg0 + 0x153), 0xFF, 0);
         y = box.y;

@@ -5,10 +5,10 @@
 
 typedef unsigned short u16;
 
-extern int func_0880BFF0(void *a, void *b, int n);
+extern int memcmp(void *a, void *b, int n);
 extern char D_08979804[][20];
 extern char D_089CC420[];
 
 int func_0884F3FC(void *unused, u16 i) {
-    return func_0880BFF0(D_08979804[i], D_089CC420, 0x14) != 0;
+    return memcmp(D_08979804[i], D_089CC420, 0x14) != 0;
 }

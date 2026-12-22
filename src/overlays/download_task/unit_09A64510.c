@@ -22,7 +22,7 @@ extern u8 D_09AA8468_download_task[];
 extern char D_09AA8CE0_download_task[];
 extern void *memset(void *, int, unsigned int);
 extern void func_0890931C(void *);
-extern s32 func_0880BFF0(void *, void *, s32);
+extern s32 memcmp(void *, void *, s32);
 extern u8 func_0890A588(void *, s32, s32, s32, s32, s32);
 extern u8 *func_08909674(void *, s32, s32);
 extern u8 func_0890A310(void *, s32, s32, s32, s32, s32, s32);
@@ -49,7 +49,7 @@ s32 func_09A64510_download_task(void *tex, u8 *data, s32 size, u16 *width, u16 *
     D_09AA8CB4_download_task = size;
     D_09AA8CB0_download_task = (u8 *)size;
     D_09AA8CB8_download_task = 0;
-    if (func_0880BFF0(data, D_09AA8468_download_task, 8) != 0) {
+    if (memcmp(data, D_09AA8468_download_task, 8) != 0) {
         return -2;
     }
     if (func_09A639D8_download_task(data) < 0) {

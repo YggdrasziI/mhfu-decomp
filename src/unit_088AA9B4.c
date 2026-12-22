@@ -56,7 +56,7 @@ typedef struct PtpStat {
 
 extern s32 sceNetInetGetTcpcbstat(s32 *, void *);
 extern s32 sceNetAdhocGetPtpStat(s32 *, void *);
-extern s32 func_0880BFF0(void *, void *, s32);
+extern s32 memcmp(void *, void *, s32);
 extern s32 func_088AA14C(s32);
 extern s32 D_09A1D728;
 extern Conn D_09A1D72C[16];
@@ -103,7 +103,7 @@ s32 func_088AA9B4(s32 sock, ConnStat *st) {
         t = (TcpStat *) D_09A1D8AC;
         if (t != 0) {
             do {
-                if (func_0880BFF0(t->faddr, c->addr, 4) == 0 &&
+                if (memcmp(t->faddr, c->addr, 4) == 0 &&
                     t->fport == c->port) {
                     switch (t->state) {
                     case 0:

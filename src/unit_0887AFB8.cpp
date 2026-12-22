@@ -60,7 +60,7 @@ extern void func_08892004(char *, char *, ...);
 extern char *func_09A63198(s32, u16);
 extern void func_0887D02C(s32, s32, char *, s32);
 extern void func_08891474(char *, s32, s16, char *, ...);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern s32 func_0886A30C(char *, s32);
 extern void func_0887941C(char *, s32, char *);
 extern char *func_0886BEA4(char *, s32);
@@ -119,11 +119,11 @@ void func_0887AFB8(char *arg0) {
         func_08891474(D_08A631A8, 0xF4, 0x90, &D_089A891C, *(s32 *)(arg0 + 0x14));
     case 3:
         func_08890E38(D_08A631A8, 2);
-        func_0880E8F0(text, &D_089A8948, *(s32 *)(arg0 + 0xB0));
+        sprintf(text, &D_089A8948, *(s32 *)(arg0 + 0xB0));
         func_088920A8(D_08A631A8, pos[4], pos[5], &D_089A8870, text);
         if ((bool) (*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0 && src != 0 && *(u16 *)src != 0) {
             func_08890E38(D_08A631A8, 0xE);
-            func_0880E8F0(text, &D_089A8948, *(s32 *)(arg0 + 0xB4));
+            sprintf(text, &D_089A8948, *(s32 *)(arg0 + 0xB4));
             n = func_08890F70(D_08A631A8, text);
             func_088920A8(D_08A631A8, pos[6] - n * 8, pos[7], &D_089A8870, text);
         }
@@ -161,9 +161,9 @@ void func_0887AFB8(char *arg0) {
         }
     case 1:
         if (func_0886A30C(D_08A62C7C, 1) == 1) {
-            func_0880E8F0(text, func_09A63198(D_09A44C5C, D_089B53C2));
+            sprintf(text, func_09A63198(D_09A44C5C, D_089B53C2));
         } else {
-            func_0880E8F0(text, func_09A63198(D_09A44C5C, D_089B53C4));
+            sprintf(text, func_09A63198(D_09A44C5C, D_089B53C4));
         }
         func_0887941C(arg0, 0x30, text);
         func_0887941C(arg0, pos[4], func_0886BEA4(D_08A62C7C, 0));

@@ -13,7 +13,7 @@
 #include "unk_peer.h"
 
 extern int memcpy(void *, void *, s32);
-extern int func_0880C1A8(void *, void *, s32);
+extern int memmove(void *, void *, s32);
 extern s32 func_088A7860(Session *);
 extern void func_088A7F6C(Session *);
 extern s32 func_088AA9B4(s32, char *);
@@ -122,7 +122,7 @@ s32 func_088A812C(Session *arg0, Store *g, s32 arg2) {
         }
         rest = g->pos - off;
         if (rest > 0) {
-            func_0880C1A8(g->buf, g->buf + off, rest);
+            memmove(g->buf, g->buf + off, rest);
         }
         g->pos = rest;
     }

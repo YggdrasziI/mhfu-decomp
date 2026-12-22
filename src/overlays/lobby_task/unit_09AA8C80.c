@@ -84,7 +84,7 @@ extern u16 D_09B04F14_lobby_task;
 
 extern s32 func_0885E748(char *, Equip *);
 extern char *func_09A7B790_lobby_task(char *, u16);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 
 void func_09AA8C80_lobby_task(Menu *o) {
     Entry *e = &o->list[o->cur];
@@ -101,7 +101,7 @@ void func_09AA8C80_lobby_task(Menu *o) {
         switch (e->unkE) {
         case 0:
             r = func_0885E748(D_08A62C54, &o->unk52);
-            func_0880E8F0(D_09B236A0_lobby_task, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04F0A_lobby_task), r);
+            sprintf(D_09B236A0_lobby_task, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04F0A_lobby_task), r);
             o->text = D_09B236A0_lobby_task;
             break;
         case 1:

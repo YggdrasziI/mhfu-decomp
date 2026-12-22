@@ -12,7 +12,7 @@ typedef signed char s8;
 typedef int s32;
 
 extern char *D_089CC438;
-extern s32 func_0880BFF0(void *, void *, s32);
+extern s32 memcmp(void *, void *, s32);
 
 s32 func_09C28A50_game_sub(s32 a0, char *e)
 {
@@ -24,7 +24,7 @@ s32 func_09C28A50_game_sub(s32 a0, char *e)
     p = D_089CC438 + 0x69BEC;
     i = 0;
     do {
-        if (*(s8 *)p != 0 && func_0880BFF0(p + 0x60, e + 0x60, 0x10) == 0) {
+        if (*(s8 *)p != 0 && memcmp(p + 0x60, e + 0x60, 0x10) == 0) {
             return 1;
         }
         i++;
@@ -33,7 +33,7 @@ s32 func_09C28A50_game_sub(s32 a0, char *e)
     q = D_089CC438 + 0x696FC;
     j = 0;
     do {
-        if (*(s8 *)q != 0 && func_0880BFF0(q + 0x60, e + 0x60, 0x10) == 0) {
+        if (*(s8 *)q != 0 && memcmp(q + 0x60, e + 0x60, 0x10) == 0) {
             return 1;
         }
         j++;

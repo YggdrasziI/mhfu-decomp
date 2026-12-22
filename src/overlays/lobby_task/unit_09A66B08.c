@@ -67,7 +67,7 @@ extern s32 func_08890E48(char *, char *);
 extern void func_08891474(char *, s16, s16, char *, ...);
 extern void func_088915B0(char *, s16, s16, s8, char *, ...);
 extern void func_088920A8(char *, s16, s16, char *, ...);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern void func_0882D8DC(char *, u16, u16, u16, u16, u8, u8, u8, u8);
 extern void func_0882E53C(char *, s32, u8, u16, u16, u16, u16);
 extern void func_0882F580(char *, char *, char *, s32, s32, s32);
@@ -116,7 +116,7 @@ void func_09A66B08_lobby_task(char *arg0) {
         if (e->state == 2) {
             char buf[0x40];
 
-            func_0880E8F0(buf, D_09B02F20_lobby_task, TXT(D_09B04DD0_lobby_task), TXT(D_09B04DD0_lobby_task),
+            sprintf(buf, D_09B02F20_lobby_task, TXT(D_09B04DD0_lobby_task), TXT(D_09B04DD0_lobby_task),
                           TXT(D_09B04DD0_lobby_task), TXT(D_09B04DD0_lobby_task), TXT(D_09B04DD0_lobby_task),
                           TXT(D_09B04DD0_lobby_task), TXT(D_09B04DD0_lobby_task), TXT(D_09B04DD0_lobby_task));
             func_08891474(D_08A631A8, D_09B02EDC_lobby_task, ROW_Y(i), D_09B02EC8_lobby_task, buf);

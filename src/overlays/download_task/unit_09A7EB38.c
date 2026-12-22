@@ -29,10 +29,10 @@ typedef struct Work {
 } Work;
 
 extern void memset(void *, s32, s32);
-extern void func_0880F178(char *, char *, s32);
-extern int func_0880ED04(char *, char *);
-extern int func_0880ED70(char *, char *);
-extern u32 func_0880EDF8(char *);
+extern void strncpy(char *, char *, s32);
+extern int strcmp(char *, char *);
+extern int strcpy(char *, char *);
+extern u32 strlen(char *);
 extern Work *D_09AAD6E0_download_task;
 extern Ent *D_09AAD8A8_download_task[];
 extern char D_09A9DDF8_download_task[];
@@ -50,10 +50,10 @@ void func_09A7EB38_download_task(u8 *out) {
     if (D_09AAD6E0_download_task->mode == 4) {
         e = D_09AAD8A8_download_task[D_09AAD6E0_download_task->index];
         if (e->kind == 2) {
-            func_0880F178((char *)buf, e->text, 0x100);
+            strncpy((char *)buf, e->text, 0x100);
         } else if (e->kind == 13) {
             if (e->unk0 == 3 || e->unk0 == 5) {
-                func_0880F178((char *)buf, e->text2, 0x100);
+                strncpy((char *)buf, e->text2, 0x100);
             }
         }
     } else {
@@ -69,15 +69,15 @@ void func_09A7EB38_download_task(u8 *out) {
                 break;
             }
             if (e->kind == 2 || (e->kind == 13 && type == 3)) {
-                if (func_0880ED04(D_09AAD8A8_download_task[i]->name, e->name) == 0) {
+                if (strcmp(D_09AAD8A8_download_task[i]->name, e->name) == 0) {
                     break;
                 }
             }
         }
-        if (func_0880EDF8(D_09AAD8A8_download_task[j]->text) == 0) {
-            func_0880ED70((char *)buf, D_09A9DDF8_download_task);
+        if (strlen(D_09AAD8A8_download_task[j]->text) == 0) {
+            strcpy((char *)buf, D_09A9DDF8_download_task);
         } else {
-            func_0880ED70((char *)buf, D_09AAD8A8_download_task[j]->text);
+            strcpy((char *)buf, D_09AAD8A8_download_task[j]->text);
             s = buf;
             for (;;) {
                 if (*s == 0) {
@@ -107,5 +107,5 @@ void func_09A7EB38_download_task(u8 *out) {
         *out++ = *s++;
     } while (*s != 0);
     *out = 0;
-    func_0880EDF8((char *)buf);
+    strlen((char *)buf);
 }

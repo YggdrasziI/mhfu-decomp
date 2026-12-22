@@ -14,7 +14,7 @@ extern char D_08938620;
 extern char *D_089CC438;
 extern char *D_08A631A8;
 
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern void func_0882DCA0(s32, s32, s32, s32, s32, s32);
 extern void func_0887D02C(s32, s32, char *, s32);
 extern void func_08890DE8(char *, s8, u8);
@@ -29,7 +29,7 @@ void func_08823CBC(s32 arg0, u8 arg1, s32 arg2) {
         pos[5] += 0x1C;
     }
     func_0882DCA0(arg0, pos[0], pos[1], pos[2], pos[3], 0xFF);
-    func_0880E8F0(text, &D_08938620, *(s32 *)(D_089CC438 + 0x696F0));
+    sprintf(text, &D_08938620, *(s32 *)(D_089CC438 + 0x696F0));
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     func_08890E38(D_08A631A8, arg1 == 0 ? 0 : 0xA);
     func_0887D02C(pos[4], pos[5], text, 0xE);

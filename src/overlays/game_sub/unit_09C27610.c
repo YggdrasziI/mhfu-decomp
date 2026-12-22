@@ -27,7 +27,7 @@ extern u16 D_089AD120[];
 
 extern char *func_09A7B790(s32, u16);
 extern char *func_0885151C(char *, u16);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern u8 func_08830850(char *, char *);
 
 /* func_09C27610_game_sub: for each of 13 records (stride 0x70 from
@@ -68,7 +68,7 @@ void func_09C27610_game_sub(void)
                 g = D_089CC438;
                 v = *(u64 *)(k + (s32)g);
                 if ((v & mask) != 0) {
-                    func_0880E8F0(buf, func_09A7B790(D_09B22D70, D_09B05D02), func_09A7B790(D_09B22D70, D_09B05300[(u8)rec[1]]), func_0885151C(g, D_089AD120[j]));
+                    sprintf(buf, func_09A7B790(D_09B22D70, D_09B05D02), func_09A7B790(D_09B22D70, D_09B05300[(u8)rec[1]]), func_0885151C(g, D_089AD120[j]));
                     func_08830850(D_089CBBEC, buf);
                 }
                 j++;
@@ -79,12 +79,12 @@ void func_09C27610_game_sub(void)
         if (((Game *)D_089CC438)->flags & (1 << i)) {
             a = func_09A7B790(D_09B22D70, D_09B05D00);
             b = func_09A7B790(D_09B22D70, D_09B05300[(u8)rec[1]]);
-            func_0880E8F0(buf, a, b, (u8)rec[0x16] + 1);
+            sprintf(buf, a, b, (u8)rec[0x16] + 1);
             func_08830850(D_089CBBEC, buf);
         }
         if (rec[0] & 0x80) {
             a = func_09A7B790(D_09B22D70, D_09B05D0E);
-            func_0880E8F0(buf, a, func_09A7B790(D_09B22D70, D_09B05300[(u8)rec[1]]));
+            sprintf(buf, a, func_09A7B790(D_09B22D70, D_09B05300[(u8)rec[1]]));
             func_08830850(D_089CBBEC, buf);
             rec[0] &= 0x7F;
         }

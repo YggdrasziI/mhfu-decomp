@@ -40,7 +40,7 @@ typedef struct {
 extern char *D_089CC438;
 extern char *D_09B22D70_lobby_task;
 
-extern int func_0880ED70(char *, char *);
+extern int strcpy(char *, char *);
 extern u8 func_09A7BFA8_lobby_task(char *);
 extern Text *func_09A87D08_lobby_task(Menu *, u16);
 extern Text *func_09A87D18_lobby_task(Menu *, u16);
@@ -55,6 +55,6 @@ void func_09A87C50_lobby_task(Menu *arg0) {
         arg0->unk58 = arg0->unk80[arg0->unk5A][arg0->unk60];
         text = func_09A87D18_lobby_task(arg0, arg0->unk58);
     }
-    func_0880ED70(D_089CC438 + 0x428, func_09A8A4B0_lobby_task(arg0, 0));
+    strcpy(D_089CC438 + 0x428, func_09A8A4B0_lobby_task(arg0, 0));
     arg0->unk6C = text->unk4;
 }

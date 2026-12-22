@@ -47,7 +47,7 @@ extern s32 D_09CFBBC8;
 
 extern u8 func_0884FB38(char *, s32);
 extern void func_0884FAC4(char *, s32);
-extern s32 func_0880BFF0(void *, void *, s32);
+extern s32 memcmp(void *, void *, s32);
 extern s32 func_09C27E38(s32, s32);
 extern void func_09A9ED58_lobby_task(Talk *, char *, s32);
 
@@ -74,7 +74,7 @@ void func_09A9EA38_lobby_task(Talk *p, char *a1, s32 a2) {
         if (func_0884FB38(D_089CC438, 0xCE) == 0) {
             func_0884FAC4(D_089CC438, 0xCE);
             p->id = 3;
-        } else if (func_0880BFF0(D_089CC438 + 0x67758, (char *)r + 0x4E, 0x12) == 0) {
+        } else if (memcmp(D_089CC438 + 0x67758, (char *)r + 0x4E, 0x12) == 0) {
             p->id = 0x16;
         } else {
             p->id = 0xDB;

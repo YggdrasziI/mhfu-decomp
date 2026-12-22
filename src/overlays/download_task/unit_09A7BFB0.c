@@ -71,9 +71,9 @@ extern char D_09A9DDC0_download_task[];
 extern char D_09A9DDD0_download_task[];
 
 extern void *memcpy(void *, const void *, u32);
-extern u32 func_0880EDF8(char *);
-extern s32 func_0880EFF8(char *, char *, u32);
-extern char *func_0880F394(char *, char *);
+extern u32 strlen(char *);
+extern s32 strncmp(char *, char *, u32);
+extern char *strstr(char *, char *);
 extern s32 func_09A95A00_download_task(char *);
 extern s32 func_09A958A0_download_task(char *, char *, s32, s32);
 extern void func_09A97748_download_task(s32, void *);
@@ -168,7 +168,7 @@ void func_09A7BFB0_download_task(Elem *e) {
                     if (D_09AAD728_download_task[i][0] == 0) {
                         break;
                     }
-                    if (func_0880EFF8(D_09AAD728_download_task[i], e->link, func_0880EDF8(e->link)) == 0) {
+                    if (strncmp(D_09AAD728_download_task[i], e->link, strlen(e->link)) == 0) {
                         color = 0x606060;
                         break;
                     }
@@ -199,7 +199,7 @@ void func_09A7BFB0_download_task(Elem *e) {
         switch (e->state) {
         case 0:
             func_09A79980_download_task(8, x, y, e->w, e->h, 0);
-            if (func_0880EDF8(e->value) == 1) {
+            if (strlen(e->value) == 1) {
                 TEXT(x + 6.0f, y + 2.0f, e->color, e->size, e->value);
             } else {
                 TEXT(x + 3.0f, y + 2.0f, e->color, e->size, e->value);
@@ -213,11 +213,11 @@ void func_09A7BFB0_download_task(Elem *e) {
         break;
     case 6:
         func_09A79980_download_task(7, x, y, e->w, e->h, 0);
-        if (func_0880EDF8(e->value) != 0) {
+        if (strlen(e->value) != 0) {
             if (D_09AB6910_download_task != 0) {
                 size = e->size;
                 n = (u16)(u32)e->w;
-                len = func_0880EDF8(e->value) + 2;
+                len = strlen(e->value) + 2;
                 if (n < size * len / 2) {
                     n = (u16)(n / (size / 2) - 2);
                     memcpy(tmp, e->value, n);
@@ -242,7 +242,7 @@ void func_09A7BFB0_download_task(Elem *e) {
         break;
     case 7:
         func_09A79980_download_task(7, x, y, e->w, e->h, 0);
-        if (func_0880EDF8(e->value) != 0) {
+        if (strlen(e->value) != 0) {
             TEXT(x + 4.0f, y + 3.0f, e->color, e->size, D_09A9DDA0_download_task);
         }
         break;
@@ -320,7 +320,7 @@ void func_09A7BFB0_download_task(Elem *e) {
                             if (e->frame >= CELLS()) {
                                 e->frame = 1;
                             }
-                            if (func_0880F394(e->value, D_09A9DDB0_download_task) != 0) {
+                            if (strstr(e->value, D_09A9DDB0_download_task) != 0) {
                                 e->unk12++;
                                 if (e->unk12 > 2) {
                                     e->unk12 = 1;
@@ -328,7 +328,7 @@ void func_09A7BFB0_download_task(Elem *e) {
                                 if (e->unk12 == 2) {
                                     func_09A97748_download_task(27, 0);
                                 }
-                            } else if (func_0880F394(e->value, D_09A9DDC0_download_task) != 0) {
+                            } else if (strstr(e->value, D_09A9DDC0_download_task) != 0) {
                                 e->unk12++;
                                 switch (e->unk12) {
                                 case 0:
@@ -350,7 +350,7 @@ void func_09A7BFB0_download_task(Elem *e) {
                                     func_09A97748_download_task(26, 0);
                                     break;
                                 }
-                            } else if (func_0880F394(e->value, D_09A9DDD0_download_task) != 0) {
+                            } else if (strstr(e->value, D_09A9DDD0_download_task) != 0) {
                                 e->unk12++;
                                 switch (e->unk12) {
                                 case 4:
@@ -395,7 +395,7 @@ void func_09A7BFB0_download_task(Elem *e) {
         TEXT(x, y, e->color, e->size, e->value);
         mid = bottom - (e->size / 2);
         func_09A79590_download_task(e->color | 0xFF000000, x, mid - 1.0f, right, mid + 2.0f);
-        if (func_0880EDF8(e->text) != 0) {
+        if (strlen(e->text) != 0) {
             func_09A79590_download_task(e->color | 0xFF000000, x, bottom - 2.0f, right, bottom);
         }
         break;

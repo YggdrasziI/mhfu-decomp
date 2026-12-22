@@ -15,7 +15,7 @@ extern char D_089B269C[];
 extern char D_089B26A4[];
 extern char D_089B26AC[];
 extern char D_089B26C0[];
-extern int func_0880D9EC(char *, ...);
+extern int printf(char *, ...);
 extern s32 func_088A53A4(s32);
 extern s32 func_088A53D0(T *);
 
@@ -24,16 +24,16 @@ s32 func_088A5454(char *arg0, u8 arg1) {
     s32 off;
 
     if (func_088A53A4((s32) arg0) != 1) {
-        func_0880D9EC(D_089B269C);
-        func_0880D9EC(D_089B26A4);
-        func_0880D9EC(D_089B26AC);
+        printf(D_089B269C);
+        printf(D_089B26A4);
+        printf(D_089B26AC);
         return 0x80000006;
     }
     p = (T *) (arg0 + *(s32 *) (arg0 + 0x14));
     if (func_088A53D0(p) != 1) {
-        func_0880D9EC(D_089B269C);
-        func_0880D9EC(D_089B26A4);
-        func_0880D9EC(D_089B26C0);
+        printf(D_089B269C);
+        printf(D_089B26A4);
+        printf(D_089B26C0);
         return 0x80000007;
     }
     if (p->unk8 < arg1) {

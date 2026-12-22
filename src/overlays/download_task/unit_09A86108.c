@@ -91,7 +91,7 @@ typedef struct Element {
 extern Browser *D_09AAD6E0_download_task;
 extern Page *D_09AAD6E8_download_task;
 extern Element *D_09AAD8A8_download_task[0x2F7];
-extern int func_0880ED04(char *, char *);
+extern int strcmp(char *, char *);
 extern void func_09A796D8_download_task(u8, f32, f32);
 extern void func_09A7DDC0_download_task(u16, s32);
 extern void func_09A86938_download_task(Task *, s32, s32);
@@ -210,13 +210,13 @@ void func_09A86108_download_task(Task *t) {
             func_09A7DDC0_download_task(i, color);
             if (D_09AAD8A8_download_task[i]->type == 2) {
                 for (j = i - 1; j > 0; j--) {
-                    if (D_09AAD8A8_download_task[j] == 0 || D_09AAD8A8_download_task[j]->used == 0 || D_09AAD8A8_download_task[j]->type != 2 || func_0880ED04(D_09AAD8A8_download_task[j]->name, D_09AAD8A8_download_task[i]->name) != 0) {
+                    if (D_09AAD8A8_download_task[j] == 0 || D_09AAD8A8_download_task[j]->used == 0 || D_09AAD8A8_download_task[j]->type != 2 || strcmp(D_09AAD8A8_download_task[j]->name, D_09AAD8A8_download_task[i]->name) != 0) {
                         break;
                     }
                     func_09A7DDC0_download_task(j, color);
                 }
                 for (j = i + 1; j < 0x2F7; j++) {
-                    if (D_09AAD8A8_download_task[j] == 0 || D_09AAD8A8_download_task[j]->used == 0 || D_09AAD8A8_download_task[j]->type != 2 || func_0880ED04(D_09AAD8A8_download_task[j]->name, D_09AAD8A8_download_task[i]->name) != 0) {
+                    if (D_09AAD8A8_download_task[j] == 0 || D_09AAD8A8_download_task[j]->used == 0 || D_09AAD8A8_download_task[j]->type != 2 || strcmp(D_09AAD8A8_download_task[j]->name, D_09AAD8A8_download_task[i]->name) != 0) {
                         break;
                     }
                     func_09A7DDC0_download_task(j, color);

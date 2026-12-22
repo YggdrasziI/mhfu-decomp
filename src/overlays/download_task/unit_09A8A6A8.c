@@ -53,11 +53,11 @@ typedef struct Reader {
 extern Reader *D_09AAE4D0_download_task;
 extern char D_09A9FC40_download_task[];
 extern void func_09A8CE88_download_task(char **, char *, s32, s32);
-extern s32 func_0880EFF8(char *, char *, u32);
+extern s32 strncmp(char *, char *, u32);
 
 s32 func_09A8A6A8_download_task(char **src, char *tag) {
     func_09A8CE88_download_task(src, (char *)D_09AAE4D0_download_task->text, 0x100, 1);
-    if (func_0880EFF8((char *)D_09AAE4D0_download_task->text, D_09A9FC40_download_task, 7) == 0) {
+    if (strncmp((char *)D_09AAE4D0_download_task->text, D_09A9FC40_download_task, 7) == 0) {
         D_09AAE4D0_download_task->unk9D4 = 1;
     }
     return 0;

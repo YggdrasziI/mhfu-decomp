@@ -30,7 +30,7 @@ extern char D_09AA8E68_download_task[];
 extern char *D_09AAD6E8_download_task;
 extern s32 D_09AAD8A8_download_task[];
 
-extern void func_0880F178(char *, char *, s32);
+extern void strncpy(char *, char *, s32);
 extern void func_09A97748_download_task(s32, s32 *);
 extern s32 func_09A95B30_download_task(char *);
 extern void memset(void *, s32, s32);
@@ -47,7 +47,7 @@ extern void func_09A73820_download_task(void);
 void func_09A6AFF8_download_task(char *arg0, u8 arg1) {
     u16 i;
 
-    func_0880F178(D_09AA8D68_download_task, arg0, 0xFF);
+    strncpy(D_09AA8D68_download_task, arg0, 0xFF);
     func_09A97748_download_task(0x27, &D_09AAE4F0_download_task);
     func_09A95B30_download_task(D_09AA8D68_download_task);
     D_09AB6920_download_task = 0;

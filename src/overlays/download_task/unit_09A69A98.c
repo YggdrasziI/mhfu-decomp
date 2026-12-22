@@ -11,7 +11,7 @@ typedef float f32;
 extern s32 func_09A97748_download_task(s32, void *);
 extern s32 sceFontClose(s32);
 extern s32 sceFontDoneLib(s32);
-extern int func_0880D9EC(char *, ...);
+extern int printf(char *, ...);
 
 extern void *D_09AA95D0_download_task;
 extern s32 D_09AA95E0_download_task;
@@ -27,11 +27,11 @@ void func_09A69A98_download_task(void) {
     }
     err = sceFontClose(D_09AA96F0_download_task);
     if (err != 0) {
-        func_0880D9EC(D_09A9D7A8_download_task, err);
+        printf(D_09A9D7A8_download_task, err);
         return;
     }
     err = sceFontDoneLib(D_09AA95E0_download_task);
     if (err != 0) {
-        func_0880D9EC(D_09A9D7C8_download_task, err);
+        printf(D_09A9D7C8_download_task, err);
     }
 }

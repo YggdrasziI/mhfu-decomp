@@ -55,7 +55,7 @@ extern char D_0893B0CC;
 extern char D_08938478;
 
 extern char *func_0885151C(char *, u16);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern void func_0882FA24(Box *, char *, char *, s32, s32);
 extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
 extern void func_0882FB38(char *, Box *, u16, u16, s32, s32);
@@ -91,7 +91,7 @@ void func_08819E10(char *arg0) {
     float f2;
     s16 v;
 
-    func_0880E8F0(text, &D_0893854C, func_0885151C(D_089CC438, D_089AC60A));
+    sprintf(text, &D_0893854C, func_0885151C(D_089CC438, D_089AC60A));
     func_0882FA24(&box, &D_0893B0CC, text, 0, 0);
     func_0882F580(arg0, &box, text, -1, 0xFF, 0);
     if (*(s8 *)(arg0 + 0x5D9) >= 0) {
@@ -116,8 +116,8 @@ void func_08819E10(char *arg0) {
                 v = func_08850338(D_089CC438, e->id, &b);
                 f2 = func_08850238(D_089CC438, b, v);
                 func_0881A7A4(arg0, e, box.x + 0x4D, box.y + 0x3E, v);
-                func_0880E8F0(buf1, func_0885151C(D_089CC438, D_089AC642), f1);
-                func_0880E8F0(buf2, func_0885151C(D_089CC438, D_089AC642), f2);
+                sprintf(buf1, func_0885151C(D_089CC438, D_089AC642), f1);
+                sprintf(buf2, func_0885151C(D_089CC438, D_089AC642), f2);
                 p1 = buf1;
                 p2 = buf2;
             } else {

@@ -10,7 +10,7 @@ extern char D_089AD270[];
 extern char D_089AD26C[];
 
 extern s32 func_08890ED4(s32 arg0, char *arg1);
-extern char *func_0880F394(char *arg0, char *arg1);
+extern char *strstr(char *arg0, char *arg1);
 extern char *func_08894B0C(s32 arg0, char *arg1, s16 *arg2, s16 arg3, s32 arg4);
 
 s32 func_08891074(s32 arg0, char *arg1) {
@@ -24,8 +24,8 @@ s32 func_08891074(s32 arg0, char *arg1) {
     flag = 0;
     total = func_08890ED4(arg0, arg1);
     while (*p != 0 && *p != 10) {
-        end = func_0880F394(p, D_089AD270);
-        p = func_0880F394(p, D_089AD26C);
+        end = strstr(p, D_089AD270);
+        p = strstr(p, D_089AD26C);
         if (p == 0) {
             goto ret;
         }

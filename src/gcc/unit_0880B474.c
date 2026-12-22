@@ -4,9 +4,9 @@
  * (decomp.toml [compiler.dirs."src/gcc"]).
  */
 
-extern int func_0880B368(void);
+extern int __getreent(void);
 extern char *func_0880B42C(int);
 
 void func_0880B474(void) {
-    func_0880B42C(func_0880B368());
+    func_0880B42C(__getreent());
 }

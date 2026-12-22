@@ -31,7 +31,7 @@ extern void func_08890E38(char *, s8);
 extern void func_08891474(char *, s16, s16, char *, ...);
 extern void func_08892148(char *, s16, s16, s8, char *, ...);
 extern u32 func_088DCB00(void);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern char *func_09A7B790_lobby_task(char *, u16);
 extern void func_09AE6698_lobby_task(char *, s32);
 extern u8 func_09AEE320_lobby_task(char *, u8, s32);
@@ -123,7 +123,7 @@ void func_09AE5448_lobby_task(char *o) {
             out.w[3] = 0xD0;
             out.n = 11;
         }
-        func_0880E8F0(title, D_09B0AE20_lobby_task, TXT(D_09B050BC_lobby_task));
+        sprintf(title, D_09B0AE20_lobby_task, TXT(D_09B050BC_lobby_task));
         func_0882F580(D_089CBBEC, &out, title, *(u8 *)(o + 0x67), 0xFF, 1);
         y = out.y;
         one = 1;

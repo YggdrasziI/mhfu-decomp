@@ -89,7 +89,7 @@ extern char *func_088DCEBC(s32, s32);
 extern s32 func_0883B498(char *, s32);
 extern void func_0883B53C(char *, s16, s16, s32, s32);
 extern u8 *func_0889C518(char *);
-extern s32 func_0880BFF0(void *, void *, s32);
+extern s32 memcmp(void *, void *, s32);
 
 void func_088378A8(char *arg0, u32 arg1) {
     char *p;
@@ -163,7 +163,7 @@ void func_088378A8(char *arg0, u32 arg1) {
         n = 1;
         for (i = 0; i < *(s8 *)(D_09A0B544 + 0xEE3); i++) {
             p = D_09A0B544;
-            if (func_0880BFF0(func_0889C518(p), p + (u8)i * 0xC8 + 0x57C, 6) != 0) {
+            if (memcmp(func_0889C518(p), p + (u8)i * 0xC8 + 0x57C, 6) != 0) {
                 func_0883B53C(arg0, (s16)lay.hC, lay.hE + lay.h10 * n, i, 0);
                 n++;
             }

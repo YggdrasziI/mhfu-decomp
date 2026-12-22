@@ -60,7 +60,7 @@ extern void func_0882B624(char *, s32, s32, s32, s32, s32, s32, s32);
 extern void func_0882BE60(char *, u16, u16, u16, u16, u8, u8, u8, s32);
 extern void func_0882DAC0(char *, s32, s32, s32, s32, s32, s32, s32);
 extern void func_0887D02C(s32, s32, char *, s32);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern s32 func_0882A9DC(char *, u16, u16, s32);
 
 static inline float sin_vfpu(float x) {
@@ -208,14 +208,14 @@ void func_088FB2B0(char *arg0, char *arg1, s32 arg2) {
         if (*a >> 15) {
             draw_digits(a, 0x11F, row * 0x24 + 0x46);
             t = *a >> 15;
-            func_0880E8F0(arg0 + 0x88, D_089B86C8, t / 60, t % 60);
+            sprintf(arg0 + 0x88, D_089B86C8, t / 60, t % 60);
             func_0887D02C(0x160, row * 0x24 + 0x58, arg0 + 0x88, 0xE);
         } else {
             func_0887D02C(0x160, row * 0x24 + 0x58, D_089B86D8, 0xE);
         }
         if (*b >> 15) {
             draw_digits(b, 0x176, row * 0x24 + 0x46);
-            func_0880E8F0(arg0 + 0x88, D_089B86D4, *b >> 15);
+            sprintf(arg0 + 0x88, D_089B86D4, *b >> 15);
             func_0887D02C(0x1B6, row * 0x24 + 0x58, arg0 + 0x88, 0xE);
         } else {
             func_0887D02C(0x1B6, row * 0x24 + 0x58, D_089B86E0, 0xE);

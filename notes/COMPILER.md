@@ -195,6 +195,8 @@ the sources of `src/gcc404`. Evidence:
 - 23 functions of 0x0880B438-0x0880F630 and the two callers of the soft-float packers
   (`func_08905268`, `func_089066B0`), written before for GCC 4.1.0, are identical
   unchanged;
+- 59 unmodified files of newlib 1.12.0 (`src/newlib-1.12.0`, `notes/PROVENANCE.md`) are
+  identical as whole files, constants included;
 - the descriptions of the SDK say that psp-gcc 1.x derives from GCC 3.3.x and 2.x from
   GCC 4.0.x (retroreversing.com, "Official Sony PSP SDK").
 

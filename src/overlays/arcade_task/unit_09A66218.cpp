@@ -47,7 +47,7 @@ extern void func_09A6CFF0_arcade_task(char *);
 extern void func_09A6D600_arcade_task(char *);
 extern s32 func_09A6D818_arcade_task(char *);
 extern char *func_09A6E348_arcade_task(char *, u16);
-extern int func_0880ED70(char *, char *);
+extern int strcpy(char *, char *);
 extern void func_08882B68(char *, s32);
 extern s32 func_088855C4(char *, s32, s32, s32);
 extern void func_0889A044(char *);
@@ -211,7 +211,7 @@ extern "C" void func_09A66218_arcade_task(char *arg0) {
         if (!busy()) {
             *(u16 *)(D_089CC438 + 0x6AF12) = QUEST(arg0);
             *(s32 *)(D_089CC438 + 0x47C) = 0;
-            func_0880ED70(D_089CC438 + 0x428, func_09A6DFE0_arcade_task(arg0, QUEST(arg0), 0));
+            strcpy(D_089CC438 + 0x428, func_09A6DFE0_arcade_task(arg0, QUEST(arg0), 0));
             *(u8 *)(arg0 + 0xA2) = 1;
             {
                 PMF pm = &C::func_09A6B4B0_arcade_task;

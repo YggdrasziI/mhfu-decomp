@@ -3,9 +3,9 @@
  */
 typedef int s32;
 
-extern void func_0880F178(char *, char *, s32);
+extern void strncpy(char *, char *, s32);
 
 void func_09A940F8_download_task(char *dst, char *src) {
-    func_0880F178(dst, src, 0xFF);
+    strncpy(dst, src, 0xFF);
     dst[0xFF] = 0;
 }

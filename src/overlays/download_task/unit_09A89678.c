@@ -31,12 +31,12 @@ typedef struct Reader {
 
 extern Reader *D_09AAE4D0_download_task;
 extern void func_09A8CE88_download_task(char **, char *, s32, s32);
-extern s32 func_0880EFF8(char *, char *, u32);
+extern s32 strncmp(char *, char *, u32);
 extern char D_09A9FC00_download_task[];
 
 s32 func_09A89678_download_task(char **src, void *elem) {
     func_09A8CE88_download_task(src, D_09AAE4D0_download_task->buf, 0x100, 1);
-    if (func_0880EFF8(D_09AAE4D0_download_task->buf, D_09A9FC00_download_task, 4) == 0) {
+    if (strncmp(D_09AAE4D0_download_task->buf, D_09A9FC00_download_task, 4) == 0) {
         D_09AAE4D0_download_task->unk8CC = 1;
     }
     return 0;

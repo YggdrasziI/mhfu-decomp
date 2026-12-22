@@ -62,7 +62,7 @@ extern u32 D_089B86F8[];
 extern u32 D_089B839C[];
 extern const Entry D_089B8770[];
 
-extern s32 func_0880BFF0(void *, void *, s32);
+extern s32 memcmp(void *, void *, s32);
 extern u8 func_08830728(char *, s8, s16, s16);
 extern s32 func_0884FB38(char *, s32);
 extern u16 func_0884FF4C(char *, u8);
@@ -471,7 +471,7 @@ void func_088FD170(char *arg0) {
         if (*(s8 *)e != 0) {
             sum += func_088581C0(D_089CC438, *(u16 *)(e + 0x2A));
             if (((u64)*(u32 *)(e + 0x3C) + ((u64)*(u32 *)(e + 0x40) << 32)) == 0xFFFFFFFFFULL
-                && func_0880BFF0(D_089CC438 + 0x67758, e + 0x4E, 0x12) == 0) {
+                && memcmp(D_089CC438 + 0x67758, e + 0x4E, 0x12) == 0) {
                 found = 1;
             }
         }

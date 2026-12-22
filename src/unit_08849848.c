@@ -49,7 +49,7 @@ extern u16 D_089B5554;
 
 extern void func_0882FA24(Box *, char *, s32, s16, s16);
 extern char *func_09A63198(s32, u16);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
 extern void func_08890E38(char *, s8);
 extern s32 func_08890E48(char *, char *);
@@ -87,7 +87,7 @@ void func_08849848(char *arg0) {
 
     func_0882FA24(&box, &D_0893AFC8, 1, 0, 0);
     box.w14 = D_089B54F8 + *(u8 *)(arg0 + 0x5DC) * 18;
-    func_0880E8F0(buf, &D_0893B758, func_09A63198(D_09A44C5C, D_089B54F2));
+    sprintf(buf, &D_0893B758, func_09A63198(D_09A44C5C, D_089B54F2));
     func_0882F580(arg0, &box, buf, -1, 0xFF, 4);
     func_08890E38(D_08A631A8, 5);
     y = (s16)box.hE;

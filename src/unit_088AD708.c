@@ -29,7 +29,7 @@ typedef struct Entry {
 
 extern Peer D_09A1FC5C[16];
 
-extern int func_0880BFF0(void *, void *, int);
+extern int memcmp(void *, void *, int);
 extern void memcpy(void *, const void *, s32);
 
 s32 func_088AD708(Entry *list, s32 valid) {
@@ -47,7 +47,7 @@ s32 func_088AD708(Entry *list, s32 valid) {
             i = 1;
             e = t + 1;
             do {
-                if (e->active != 0 && func_0880BFF0(e, p->mac, 6) == 0) {
+                if (e->active != 0 && memcmp(e, p->mac, 6) == 0) {
                     break;
                 }
                 i++;
@@ -78,7 +78,7 @@ s32 func_088AD708(Entry *list, s32 valid) {
             q = valid ? list : 0;
             if (q != 0) {
                 do {
-                    if (func_0880BFF0(e, q->mac, 6) == 0) {
+                    if (memcmp(e, q->mac, 6) == 0) {
                         break;
                     }
                     q = q->next;

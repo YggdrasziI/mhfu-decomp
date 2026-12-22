@@ -92,7 +92,7 @@ extern Browser *D_09AAE4D0_download_task;
 
 extern u8 D_09A9F860_download_task[];
 
-extern s32 func_0880EDF8(char *);
+extern s32 strlen(char *);
 extern s32 func_09A8CA38_download_task(u16);
 extern u16 func_09A8CA40_download_task(char *);
 extern void func_09A81860_download_task(char *, char *, u8);
@@ -120,7 +120,7 @@ void func_09A8E930_download_task(char *text) {
     }
     if (!G->singleByte) {
         len = 0;
-        n = func_0880EDF8(text);
+        n = strlen(text);
         for (i = 0; i < n; i++) {
             u8 c = text[i];
             if (c & 0x80) {
@@ -139,7 +139,7 @@ void func_09A8E930_download_task(char *text) {
             }
         }
     } else {
-        len = func_0880EDF8(text);
+        len = strlen(text);
     }
     if (len) {
         p = text + ((u16)len - 1);

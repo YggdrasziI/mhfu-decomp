@@ -10,7 +10,7 @@ typedef unsigned int u32;
 
 extern u16 func_09A8CA40_download_task(char *);
 extern s32 func_09A8CA38_download_task(u16);
-extern u32 func_0880EDF8(char *);
+extern u32 strlen(char *);
 extern s8 D_09AB6910_download_task;
 
 /* Width of a text in half characters: UTF-8, or one byte per half character. */
@@ -44,7 +44,7 @@ s32 func_09A95A88_download_task(char *text) {
         }
     }
     } else {
-        n = func_0880EDF8(text);
+        n = strlen(text);
     }
     return n;
 }

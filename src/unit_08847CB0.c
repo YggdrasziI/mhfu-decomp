@@ -61,7 +61,7 @@ extern s32 func_0882A9DC(char *, u16, u16, s32);
 extern s16 func_088569F8(G *, u16);
 extern s32 func_088568AC(G *, u16);
 extern int func_088915B0(char *, s16, s16, s32, char *, ...);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern s32 func_08890E48(char *, char *);
 extern void func_08825ADC(char *, s32, u16, s32);
 
@@ -175,13 +175,13 @@ void func_08847CB0(char *arg0) {
                 }
                 switch (D_0899D19B[id][0]) {
                 case 1:
-                    func_0880E8F0(buf, func_08851528(D_089CC438, id));
+                    sprintf(buf, func_08851528(D_089CC438, id));
                     break;
                 case 0xFF:
-                    func_0880E8F0(buf, func_0885151C(D_089CC438, D_089AC85A), func_08851528(D_089CC438, id));
+                    sprintf(buf, func_0885151C(D_089CC438, D_089AC85A), func_08851528(D_089CC438, id));
                     break;
                 default:
-                    func_0880E8F0(buf, func_0885151C(D_089CC438, D_089AC85C), func_08851528(D_089CC438, id), lvl);
+                    sprintf(buf, func_0885151C(D_089CC438, D_089AC85C), func_08851528(D_089CC438, id), lvl);
                     break;
                 }
                 text = buf;

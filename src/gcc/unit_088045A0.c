@@ -4,6 +4,6 @@
  * (decomp.toml [compiler.dirs."src/gcc"]).
  */
 
-int func_088045A0(void) {
+int _kill(void) {
     return -1;
 }

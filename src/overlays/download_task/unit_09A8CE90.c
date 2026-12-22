@@ -23,8 +23,8 @@ extern u8 D_09A9FA60_download_task[]; /* lower case */
 extern Color D_09AA0428_download_task[];
 extern char D_09AA08C0_download_task[]; /* "#" */
 
-extern s32 func_0880EDF8(char *);
-extern s32 func_0880EFF8(char *, char *, u32);
+extern s32 strlen(char *);
+extern s32 strncmp(char *, char *, u32);
 
 static inline u8 hex(u8 c) {
     return D_09A9F960_download_task[c];
@@ -33,13 +33,13 @@ static inline u8 hex(u8 c) {
 s32 func_09A8CE90_download_task(char *s) {
     char buf[0x100];
     s32 value = 0;
-    s32 len = func_0880EDF8(s);
+    s32 len = strlen(s);
     s32 i;
     s32 j;
     char *p;
     Color *c;
 
-    if (func_0880EFF8(s, D_09AA08C0_download_task, 1) == 0) {
+    if (strncmp(s, D_09AA08C0_download_task, 1) == 0) {
         for (i = 1, p = s + 1; i < len; i++, p++) {
             s32 d = hex((u8)*p);
             if (d != 0) {
@@ -48,13 +48,13 @@ s32 func_09A8CE90_download_task(char *s) {
         }
         return value;
     }
-    len = func_0880EDF8(s);
+    len = strlen(s);
     for (j = 0; j < len; j++) {
         buf[j] = D_09A9FA60_download_task[(u8)s[j]];
     }
     buf[j] = 0;
     for (c = D_09AA0428_download_task, i = 0; i < 0x93; i++, c++) {
-        if (func_0880EFF8(buf, c->name, c->len) == 0) {
+        if (strncmp(buf, c->name, c->len) == 0) {
             return (c->r << 16) + (c->g << 8) + c->b;
         }
     }

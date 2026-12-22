@@ -41,7 +41,7 @@ extern char *D_089CBBEC;
 extern char *D_089CC438;
 extern char D_09BA4D20_download_task[];
 
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern void func_08827918(char *, s32, s32, char *, s32, s32);
 extern char *func_08851680(char *, u16);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
@@ -185,7 +185,7 @@ s32 func_09A96FC0_download_task(Menu *self) {
             v = self->count[i4];
 
             if (v > 0) {
-                func_0880E8F0(D_09BA4D20_download_task, func_08851680(D_089CC438, i4 + 0x34), v);
+                sprintf(D_09BA4D20_download_task, func_08851680(D_089CC438, i4 + 0x34), v);
                 func_08827918(D_089CBBEC, 0xF0, (row + 2) * 16 + 0x50, D_09BA4D20_download_task, 0xE, 0x10);
                 row++;
             }

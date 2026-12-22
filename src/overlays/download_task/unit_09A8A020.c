@@ -38,14 +38,14 @@ typedef struct Reader {
 } Reader;
 
 extern Reader *D_09AAE4D0_download_task;
-extern u32 func_0880EDF8(char *);
+extern u32 strlen(char *);
 extern void func_09A8FE98_download_task(char *, u8);
 
 s32 func_09A8A020_download_task(char **src, char *text) {
     u32 n;
     u8 *t = (u8 *)text;
 
-    n = func_0880EDF8(text);
+    n = strlen(text);
     if (n != 0 && t[n - 1] == ' ') {
         do {
             t[n - 1] = 0;

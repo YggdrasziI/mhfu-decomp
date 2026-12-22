@@ -32,7 +32,7 @@ extern u16 D_09B051B4;
 extern u16 D_09B05C90[];
 extern u16 D_09B05C98[];
 
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern void func_0882FA24(Box *, char *, s32, s16, s16);
 extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
 extern char *func_09A7B790(s32, u16);
@@ -54,7 +54,7 @@ void func_08839824(char *arg0) {
         D_0893B386 = 3;
     }
     func_0882FA24(&box, &D_0893B37C, 1, 0, 0);
-    func_0880E8F0(text, &D_0893B390, func_09A7B790(D_09B22D70, D_09B051B4));
+    sprintf(text, &D_0893B390, func_09A7B790(D_09B22D70, D_09B051B4));
     func_0882F580(arg0, &box, text, -1, 0xFF, 1);
     func_08890E38(D_08A631A8, 5);
 

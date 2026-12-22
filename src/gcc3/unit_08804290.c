@@ -20,7 +20,7 @@ extern char *D_089CBA94; /* start of the heap */
 extern char *D_089CBA98; /* limit of the heap */
 extern int D_089CBA9C;   /* its partition block */
 
-void *func_08804290(int n) {
+void *_sbrk(int n) {
     if (D_089CBA94 == 0) {
         u32 size = 0x10000;
         if (&D_089B5380) {
@@ -48,19 +48,19 @@ void *func_08804290(int n) {
     return (void *)-1;
 }
 
-int func_08804380(int fd, void *data, u32 size) {
+int _read(int fd, void *data, u32 size) {
     fd = fdOf(fd);
     if (fd < 0) return -9;
     return sceIoRead(fd, data, size);
 }
 
-int func_08804424(int fd, const void *data, u32 size) {
+int _write(int fd, const void *data, u32 size) {
     fd = fdOf(fd);
     if (fd < 0) return -9;
     return sceIoWrite(fd, data, size);
 }
 
-int func_088044C8(int fd) {
+int _close(int fd) {
     fd = fdOf(fd);
     if (fd < 0) return -9;
     return sceIoClose(fd);

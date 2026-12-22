@@ -106,15 +106,15 @@ extern s32 func_0884FBA4(char *, s32);
 extern int func_08890E08(char *, s32);
 extern void func_08825DA8(char *);
 extern void func_08890DE8(char *, s8, u8);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern s16 func_08853004(char *, char *, s16, s16);
 extern void func_0882F580(char *, void *, char *, s32, s32, s32);
 extern void func_0882FB38(char *, void *, u16, u16, s32, s32);
 extern int func_088915B0(char *, s32, s32, s32, char *, ...);
 extern void func_0882FC50(char *, void *, char *, s32);
-extern int func_0880ED70(char *, char *);
-extern char *func_0880F32C(char *, s32);
-extern int func_0880EB4C(char *, char *);
+extern int strcpy(char *, char *);
+extern char *strrchr(char *, s32);
+extern int strcat(char *, char *);
 extern char *func_0885151C(char *, u16);
 extern void func_088920A8(char *, s16, s16, char *, ...);
 extern void func_0883E400(char *);
@@ -287,7 +287,7 @@ s32 func_09C1CB38_game_sub(Menu *p)
     } else {
         sel = p->cursor;
     }
-    func_0880E8F0(txt, func_09A7B790(D_09B22D70, D_09B04F3E));
+    sprintf(txt, func_09A7B790(D_09B22D70, D_09B04F3E));
     D_09CCFF5C_game_sub = func_08853004(D_089CC438, txt, (s16)(D_09CCFF38_game_sub + (s32)((u32)D_09CCFF3C_game_sub >> 1)), 14);
     D_09CCFF5C_game_sub -= 12;
     func_0882F580(D_089CBBEC, &D_09CCFF38_game_sub, txt, sel, 0xFF, 1);
@@ -343,10 +343,10 @@ s32 func_09C1CB38_game_sub(Menu *p)
     st.h = 0;
     func_0882FC50(D_089CBBEC, &st, 0, 0xFF);
     s = func_09A7B790(D_09B22D70, D_09B04F20);
-    func_0880ED70(buf, s);
-    if ((q = func_0880F32C(buf, '$')) != 0) {
-        func_0880E8F0(q, D_09CCFFD0_game_sub, total);
-        func_0880EB4C(buf, func_0880F32C(s, '$') + 1);
+    strcpy(buf, s);
+    if ((q = strrchr(buf, '$')) != 0) {
+        sprintf(q, D_09CCFFD0_game_sub, total);
+        strcat(buf, strrchr(s, '$') + 1);
     }
     func_088915B0(D_08A631A8, st.x, st.y, 0, buf);
     func_088920A8(D_08A631A8, 0x140, 0xF1, D_09CCFFD8_game_sub, func_0885151C(D_089CC438, D_089AC588[p->yes]));

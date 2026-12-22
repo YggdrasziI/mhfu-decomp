@@ -34,7 +34,7 @@ extern char D_09CD0030_game_sub[];
 
 extern char *func_09A7B790(s32, u16);
 extern char *func_0885151C(char *, u16);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern u8 func_08830850(char *, char *);
 
 void func_09C1DFD0_game_sub(char *arg0)
@@ -54,7 +54,7 @@ void func_09C1DFD0_game_sub(char *arg0)
     do {
         g = D_089CC438;
         if (((u8 *)(g + i))[0x69942] != 0) {
-            func_0880E8F0(*p, func_09A7B790(D_09B22D70, D_09B04F46), func_09A7B790(D_09B22D70, D_09B05300[*(u8 *)(rec + *(s8 *)(arg0 + 0xDD + i) * 0x70 + 9)]), func_0885151C(g, D_089ACEEC[*(u8 *)(rec + 0x24E + i)]));
+            sprintf(*p, func_09A7B790(D_09B22D70, D_09B04F46), func_09A7B790(D_09B22D70, D_09B05300[*(u8 *)(rec + *(s8 *)(arg0 + 0xDD + i) * 0x70 + 9)]), func_0885151C(g, D_089ACEEC[*(u8 *)(rec + 0x24E + i)]));
             p++;
             n++;
         }
@@ -63,19 +63,19 @@ void func_09C1DFD0_game_sub(char *arg0)
     if (n <= 0) return;
     switch (n) {
     case 1:
-        func_0880E8F0(out, D_09CCFFD8_game_sub, line[0]);
+        sprintf(out, D_09CCFFD8_game_sub, line[0]);
         break;
     case 2:
-        func_0880E8F0(out, D_09CCFFE0_game_sub, line[0], line[1]);
+        sprintf(out, D_09CCFFE0_game_sub, line[0], line[1]);
         break;
     case 3:
-        func_0880E8F0(out, D_09CD0010_game_sub, line[0], line[1], line[2]);
+        sprintf(out, D_09CD0010_game_sub, line[0], line[1], line[2]);
         break;
     case 4:
-        func_0880E8F0(out, D_09CD0020_game_sub, line[0], line[1], line[2], line[3]);
+        sprintf(out, D_09CD0020_game_sub, line[0], line[1], line[2], line[3]);
         break;
     case 5:
-        func_0880E8F0(out, D_09CD0030_game_sub, line[0], line[1], line[2], line[3], line[4]);
+        sprintf(out, D_09CD0030_game_sub, line[0], line[1], line[2], line[3], line[4]);
         break;
     default:
         return;

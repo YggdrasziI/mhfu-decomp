@@ -39,7 +39,7 @@ extern s32 D_09B0B18C_lobby_task;
 extern s32 D_09B0B190_lobby_task;
 extern char D_09B0B198_lobby_task[];
 
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern char *func_0885151C(char *, u16);
 extern void func_0882F9A8(char *, Style *, char *, s32, s32, s32);
 extern void func_0882FC50(char *, char *, char *, s32);
@@ -50,9 +50,9 @@ void func_09AE9A20_lobby_task(char *self, s32 x, s32 y, s32 untitled) {
     char buf[0x40];
 
     if (untitled == 1) {
-        func_0880E8F0(buf, D_09B0B168_lobby_task);
+        sprintf(buf, D_09B0B168_lobby_task);
     } else {
-        func_0880E8F0(buf, D_09B0AF80_lobby_task, func_0885151C(D_089CC438, D_089AC8CE));
+        sprintf(buf, D_09B0AF80_lobby_task, func_0885151C(D_089CC438, D_089AC8CE));
     }
     st.b4 = D_09B0B184_lobby_task;
     st.b5 = D_09B0B185_lobby_task;

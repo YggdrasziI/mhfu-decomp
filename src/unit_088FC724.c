@@ -20,7 +20,7 @@ typedef struct {
     /* 0x16 */ char id[6];
 } Entry; /* size 0x1C */
 
-extern s32 func_0880BFF0(void *, void *, s32);
+extern s32 memcmp(void *, void *, s32);
 
 void func_088FC724(char *arg0, char *id, u16 value) {
     Entry *e;
@@ -28,7 +28,7 @@ void func_088FC724(char *arg0, char *id, u16 value) {
 
     e = (Entry *)(arg0 + 0x2C);
     for (i = 0; i < 3; i++, e++) {
-        if (e->type == 2 && func_0880BFF0(e->id, id, 6) == 0) {
+        if (e->type == 2 && memcmp(e->id, id, 6) == 0) {
             e->value = value;
             return;
         }

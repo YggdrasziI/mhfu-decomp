@@ -1,7 +1,7 @@
 /* unit_08893C6C: 0x08893C6C-0x08894754 (ULES01213)
  *
  * Bounds (hypothesis): 1 function. func_08893C6C formats fmt with a va_list
- * into buf (size bytes): %d %u %x %X %o %s %c %f go through func_0880E8F0,
+ * into buf (size bytes): %d %u %x %X %o %s %c %f go through sprintf,
  * %b writes up to 32 binary digits, %N% writes N percent signs; other bytes
  * are copied, multi-byte characters as a whole (func_08816930 when mode is 1,
  * Shift-JIS lead-byte ranges otherwise). Returns the length written.
@@ -26,10 +26,10 @@ typedef unsigned int u32;
 extern "C" {
 
 extern void memcpy(void *, void *, s32);
-extern int func_0880E8F0(char *, char *, ...);
-extern int func_0880ED70(char *, char *);
-extern s32 func_0880EDF8(char *);
-extern int func_0880EB4C(char *, char *);
+extern int sprintf(char *, char *, ...);
+extern int strcpy(char *, char *);
+extern s32 strlen(char *);
+extern int strcat(char *, char *);
 extern s32 func_088169FC(s32, char *);
 extern s32 func_08816930(s32, s32);
 extern s32 D_089CBBE8;
@@ -70,14 +70,14 @@ s32 func_08893C6C(char *arg0, char *buf, s32 size, char *fmt, va_list ap, u8 mod
                     c++;
                     memcpy(spec, fmt, c);
                     spec[c] = 0;
-                    func_0880E8F0(out, spec, *(*(s32 **) &ap)++);
+                    sprintf(out, spec, *(*(s32 **) &ap)++);
                     again = 0;
                     break;
                 case 'u':
                     c++;
                     memcpy(spec, fmt, c);
                     spec[c] = 0;
-                    func_0880E8F0(out, spec, *(*(s32 **) &ap)++);
+                    sprintf(out, spec, *(*(s32 **) &ap)++);
                     again = 0;
                     break;
                 case 'x':
@@ -85,14 +85,14 @@ s32 func_08893C6C(char *arg0, char *buf, s32 size, char *fmt, va_list ap, u8 mod
                     c++;
                     memcpy(spec, fmt, c);
                     spec[c] = 0;
-                    func_0880E8F0(out, spec, *(*(s32 **) &ap)++);
+                    sprintf(out, spec, *(*(s32 **) &ap)++);
                     again = 0;
                     break;
                 case 'o':
                     c++;
                     memcpy(spec, fmt, c);
                     spec[c] = 0;
-                    func_0880E8F0(out, spec, *(*(s32 **) &ap)++);
+                    sprintf(out, spec, *(*(s32 **) &ap)++);
                     again = 0;
                     break;
                 case 'b':
@@ -130,21 +130,21 @@ s32 func_08893C6C(char *arg0, char *buf, s32 size, char *fmt, va_list ap, u8 mod
                         ap += 8 - ((u32) ap & 7);
                     }
                     ap += (((u32) ap & 7) ? 4 : 0) + 8;
-                    func_0880E8F0(out, spec, *(double *) (ap - 8));
+                    sprintf(out, spec, *(double *) (ap - 8));
                     again = 0;
                     break;
                 case 'c':
                     c++;
                     memcpy(spec, fmt, c);
                     spec[c] = 0;
-                    func_0880E8F0(out, spec, *(s8 *) (*(s32 **) &ap)++);
+                    sprintf(out, spec, *(s8 *) (*(s32 **) &ap)++);
                     again = 0;
                     break;
                 case 's':
                     c++;
                     memcpy(spec, fmt, c);
                     spec[c] = 0;
-                    func_0880E8F0(out, spec, *(char **) ((ap += 4) - 4));
+                    sprintf(out, spec, *(char **) ((ap += 4) - 4));
                     again = 0;
                     break;
                 case '%':
@@ -170,7 +170,7 @@ s32 func_08893C6C(char *arg0, char *buf, s32 size, char *fmt, va_list ap, u8 mod
                     c++;
                     memcpy(spec, fmt, c);
                     spec[c] = 0;
-                    func_0880ED70(out, spec);
+                    strcpy(out, spec);
                     again = 0;
                     cont = 0;
                     break;
@@ -179,7 +179,7 @@ s32 func_08893C6C(char *arg0, char *buf, s32 size, char *fmt, va_list ap, u8 mod
                         c++;
                         memcpy(spec, fmt, c);
                         spec[c] = 0;
-                        func_0880ED70(out, spec);
+                        strcpy(out, spec);
                         again = 0;
                     } else {
                         c++;
@@ -190,13 +190,13 @@ s32 func_08893C6C(char *arg0, char *buf, s32 size, char *fmt, va_list ap, u8 mod
             if (mode == 1) {
                 len = func_088169FC(D_089CBBE8, out);
             } else {
-                len = func_0880EDF8(out);
+                len = strlen(out);
             }
             if (pos + len >= size - 1) {
                 buf[pos] = 0;
                 cont = 0;
             } else {
-                func_0880EB4C(buf, out);
+                strcat(buf, out);
                 pos += len;
                 fmt += c;
             }

@@ -123,7 +123,7 @@ extern const char D_09AA8458_download_task[];
 extern const char D_09AA8460_download_task[];
 extern const char D_09AA8470_download_task[];
 
-extern s32 func_0880BFF0(void *, void *, s32);
+extern s32 memcmp(void *, void *, s32);
 extern void memcpy(void *, void *, s32);
 extern void memset(void *, s32, s32);
 extern s32 inflateReset(void *);
@@ -273,8 +273,8 @@ void func_09A636B0_download_task(u8 *dst) {
                 func_09A62E78_download_task(&D_09AA8CB0_download_task, 4);
                 D_09AA8CB0_download_task.idat_size = be32(D_09AA8CB0_download_task.ptr);
                 func_09A62E78_download_task(&D_09AA8CB0_download_task, 4);
-                if (func_0880BFF0(D_09AA8CB0_download_task.ptr, (void *)D_09AA8450_download_task, 4) != 0) {
-                    if (func_0880BFF0(D_09AA8CB0_download_task.ptr, (void *)D_09AA8458_download_task, 4) == 0) {
+                if (memcmp(D_09AA8CB0_download_task.ptr, (void *)D_09AA8450_download_task, 4) != 0) {
+                    if (memcmp(D_09AA8CB0_download_task.ptr, (void *)D_09AA8458_download_task, 4) == 0) {
                         goto done;
                     }
                     func_09A62E78_download_task(&D_09AA8CB0_download_task, D_09AA8CB0_download_task.idat_size);
@@ -352,7 +352,7 @@ s32 func_09A639D8_download_task(u8 *data) {
         func_09A62E78_download_task(&D_09AA8CB0_download_task, 4);
         len = be32(D_09AA8CB8_download_task);
         func_09A62E78_download_task(&D_09AA8CB0_download_task, 4);
-        if (func_0880BFF0(D_09AA8CB8_download_task, (void *)D_09AA8448_download_task, 4) == 0) {
+        if (memcmp(D_09AA8CB8_download_task, (void *)D_09AA8448_download_task, 4) == 0) {
             u8 *p;
 
             func_09A62E78_download_task(&D_09AA8CB0_download_task, 13);
@@ -382,7 +382,7 @@ s32 func_09A639D8_download_task(u8 *data) {
             }
             D_09AA8CD6_download_task = D_09AA8CD0_download_task * D_09AA8CD5_download_task;
             D_09AA8CD8_download_task = (D_09AA8CC0_download_task * D_09AA8CD6_download_task + 7) >> 3;
-        } else if (func_0880BFF0(D_09AA8CB8_download_task, (void *)D_09AA8460_download_task, 4) == 0) {
+        } else if (memcmp(D_09AA8CB8_download_task, (void *)D_09AA8460_download_task, 4) == 0) {
             if (D_09AA8CD1_download_task == 2) {
                 u8 *p;
 
@@ -399,12 +399,12 @@ s32 func_09A639D8_download_task(u8 *data) {
                 D_09AA8D62_download_task = len;
             }
             func_09A62E78_download_task(&D_09AA8CB0_download_task, 4);
-        } else if (func_0880BFF0(D_09AA8CB8_download_task, (void *)D_09AA8458_download_task, 4) == 0) {
+        } else if (memcmp(D_09AA8CB8_download_task, (void *)D_09AA8458_download_task, 4) == 0) {
             break;
-        } else if (func_0880BFF0(D_09AA8CB8_download_task, (void *)D_09AA8450_download_task, 4) == 0) {
+        } else if (memcmp(D_09AA8CB8_download_task, (void *)D_09AA8450_download_task, 4) == 0) {
             D_09AA8D3C_download_task = len;
             break;
-        } else if (func_0880BFF0(D_09AA8CB8_download_task, (void *)D_09AA8470_download_task, 4) == 0) {
+        } else if (memcmp(D_09AA8CB8_download_task, (void *)D_09AA8470_download_task, 4) == 0) {
             D_09AA8D58_download_task = D_09AA8CB8_download_task + 4;
             func_09A62E78_download_task(&D_09AA8CB0_download_task, len);
             D_09AA8D60_download_task = len / 3;

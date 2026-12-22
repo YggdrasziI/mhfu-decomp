@@ -81,7 +81,7 @@ extern void func_08892004(char *, char *, ...);
 extern char *func_09A63198(s32, u16);
 extern void func_0887D02C(s32, s32, char *, s32);
 extern void func_08891474(char *, s32, s16, char *, ...);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern s32 func_0886A30C(char *, s32);
 extern void func_0887941C(char *, s32, char *);
 extern char *func_0886BEA4(char *, s32);
@@ -136,7 +136,7 @@ void func_088775F0(char *arg0) {
             func_08891474(D_08A631A8, 0x192, 0x30, func_09A63198(D_09A44C5C, D_089B5420), *(s32 *)(arg0 + 0x20) + 1, (*(s32 *)(arg0 + 0x24) - 1) / 10 + 1);
         }
     case 1:
-        func_0880E8F0(text, func_09A63198(D_09A44C5C, D_089B53EA));
+        sprintf(text, func_09A63198(D_09A44C5C, D_089B53EA));
         func_0887941C(arg0, 0x30, text);
     case 0:
         break;

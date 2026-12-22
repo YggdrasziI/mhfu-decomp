@@ -51,10 +51,10 @@ typedef struct Layout {
 
 extern Layout *D_09AAE4D0_download_task;
 
-extern s32 func_0880EDF8(char *);
+extern s32 strlen(char *);
 
 s32 func_09A8D0C0_download_task(u8 *s, s32 base) {
-    s32 len = func_0880EDF8((char *)s);
+    s32 len = strlen((char *)s);
     s32 n = D_09AAE4D0_download_task->size[D_09AAE4D0_download_task->depth];
     s32 i;
 

@@ -45,7 +45,7 @@ extern char D_0893B0E0;
 
 extern char *func_0885151C(char *, u16);
 extern char *func_08851528(char *, u16);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern void func_0882FA24(Box *, char *, char *, s32, s32);
 extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
 extern void func_0882FB38(char *, Box *, u16, u16, s32, s32);
@@ -78,7 +78,7 @@ void func_088198E4(char *arg0, Entry *list, s32 pos, s32 sel, s32 flags, s32 tit
 
     page = pos / 8;
     first = page * 8;
-    func_0880E8F0(text, &D_0893854C, func_0885151C(D_089CC438, D_089AC870[flags & 1]));
+    sprintf(text, &D_0893854C, func_0885151C(D_089CC438, D_089AC870[flags & 1]));
     func_0882FA24(&box, &D_0893B0E0, text, 0, D_08938554[title]);
     if (sel != 0) {
         box.color = sel;

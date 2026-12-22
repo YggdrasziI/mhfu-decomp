@@ -99,7 +99,7 @@ typedef struct Reader {
 
 extern Reader *D_09AAE4D0_download_task;
 extern void func_09A81E20_download_task(u16, u16, u16, u16, s32, s32, s32, u8);
-extern int func_0880ED04(char *, char *);
+extern int strcmp(char *, char *);
 extern char D_09AA08D8_download_task[];
 
 /* Looks for the anchor of the address among those of the page. */
@@ -114,7 +114,7 @@ void func_09A8EFE0_download_task(void) {
     a = D_09AAE4D0_download_task->anchors;
     i = 0;
     do {
-        if (func_0880ED04(a->name + 1, D_09AAE4D0_download_task->anchor) == 0) {
+        if (strcmp(a->name + 1, D_09AAE4D0_download_task->anchor) == 0) {
             t = &D_09AAE4D0_download_task->cur;
             func_09A81E20_download_task((u16)(a->x + D_09AAE4D0_download_task->unkCE8), (u16)(a->y + D_09AAE4D0_download_task->unkCEA), (u16)(a->x + D_09AAE4D0_download_task->unkCEC),
                                         (u16)(a->y + D_09AAE4D0_download_task->unkCEE), (s32)D_09AA08D8_download_task, (s32)t->anchor,

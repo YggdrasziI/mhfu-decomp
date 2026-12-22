@@ -9,7 +9,7 @@
 
 extern s32 func_088A5B50(s32, void *, s32);
 extern void *func_088A5EF8(s32, void *, s32);
-extern int func_0880D9EC(char *, ...);
+extern int printf(char *, ...);
 extern char D_089B2788;
 extern char D_089B2790;
 extern char D_089B2798;
@@ -59,15 +59,15 @@ s32 func_088A6D64(R *r) {
     f = r->h.f.flags;
     if (f & 0x20) {
         if ((f & 0xE) == 0) {
-            func_0880D9EC(&D_089B2788);
-            func_0880D9EC(&D_089B2790);
-            func_0880D9EC(&D_089B2798);
+            printf(&D_089B2788);
+            printf(&D_089B2790);
+            printf(&D_089B2798);
             return 0x80000012;
         }
     } else if (f & 0x40) {
-        func_0880D9EC(&D_089B2788);
-        func_0880D9EC(&D_089B2790);
-        func_0880D9EC(&D_089B27D4);
+        printf(&D_089B2788);
+        printf(&D_089B2790);
+        printf(&D_089B27D4);
         return 0x80000013;
     }
     if (f & 0x10) {
@@ -87,9 +87,9 @@ s32 func_088A6E44(R *r, s32 type) {
     case 0x10000001:
         break;
     default:
-        func_0880D9EC(&D_089B2788);
-        func_0880D9EC(&D_089B2790);
-        func_0880D9EC(&D_089B27E8);
+        printf(&D_089B2788);
+        printf(&D_089B2790);
+        printf(&D_089B27E8);
         return 0;
     }
     m.type = type;

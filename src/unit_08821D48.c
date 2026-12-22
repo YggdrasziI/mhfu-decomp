@@ -38,22 +38,22 @@ extern char D_089385E4;
 extern void func_08890DFC(char *, s16, s16);
 extern void func_08890E38(char *, s32);
 extern char *func_0885151C(char *, u16);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern void func_08892004(char *, char *, ...);
 
 static inline void stepA(char *dst, char *src, u8 prev, u8 cur) {
     if (prev != cur) {
-        func_0880E8F0(dst, func_0885151C(D_089CC438, D_089AC974), src, cur);
+        sprintf(dst, func_0885151C(D_089CC438, D_089AC974), src, cur);
     } else {
-        func_0880E8F0(dst, func_0885151C(D_089CC438, D_089AC976), src);
+        sprintf(dst, func_0885151C(D_089CC438, D_089AC976), src);
     }
 }
 
 static inline void stepB(char *dst, char *src, u8 prev, u8 cur, u8 *v) {
     if (prev != cur) {
-        func_0880E8F0(dst, func_0885151C(D_089CC438, D_089AC972), src, cur, *v);
+        sprintf(dst, func_0885151C(D_089CC438, D_089AC972), src, cur, *v);
     } else {
-        func_0880E8F0(dst, &D_089385E4, src, *v);
+        sprintf(dst, &D_089385E4, src, *v);
     }
 }
 
@@ -96,9 +96,9 @@ void func_08821D48(char *arg0, s16 x, s16 y, u8 *p, u32 mask, u32 mask2, s32 arg
         z2 = 0;
     }
     if (z0 != c1) {
-        func_0880E8F0(b, func_0885151C(D_089CC438, D_089AC970), c1, u.v[0]);
+        sprintf(b, func_0885151C(D_089CC438, D_089AC970), c1, u.v[0]);
     } else {
-        func_0880E8F0(b, &D_0893855C, u.v[0]);
+        sprintf(b, &D_0893855C, u.v[0]);
     }
     if (e->b[0] > 1) {
         stepA(a, b, c1, z1);

@@ -34,7 +34,7 @@ typedef struct {
 
 extern void func_088AD188(Heap *);
 extern void func_088AD1BC(Heap *);
-extern int func_0880C1A8(void *, void *, s32);
+extern int memmove(void *, void *, s32);
 
 /* First free entry (size 0) of the 0xC-byte block table. */
 static Node *func_088AD2FC(Heap *arg0_) {
@@ -185,9 +185,9 @@ s32 func_088AD4EC(Heap *h, s32 addr, s32 size) {
     func_088AD46C(h, addr);
     h->unk14 = lock;
     if (old < size) {
-        func_0880C1A8((void *) m, (void *) addr, old);
+        memmove((void *) m, (void *) addr, old);
     } else {
-        func_0880C1A8((void *) m, (void *) addr, size);
+        memmove((void *) m, (void *) addr, size);
     }
     func_088AD1BC(h);
     return m;

@@ -97,8 +97,8 @@ extern u32 D_09AAE500_download_task;
 extern Result *func_09A68228_download_task(char **);
 extern s32 func_09A68410_download_task(char **);
 extern void func_09A6EF80_download_task(s32);
-extern u32 func_0880EDF8(char *);
-extern s32 func_0880EFF8(char *, u8 *, u32);
+extern u32 strlen(char *);
+extern s32 strncmp(char *, u8 *, u32);
 
 static s32 func_09A6F368_download_task(u8 *p, s32 size) {
     s32 sum = 0;
@@ -262,10 +262,10 @@ s32 func_09A6F8F0_download_task(void) {
     } else if (D_09AAD6E0_download_task->unk8871 == 1) {
         if (r->size < 0) {
             err = 1;
-        } else if (func_0880EFF8(D_09A9DB60_download_task, p, func_0880EDF8(D_09A9DB60_download_task)) != 0) {
+        } else if (strncmp(D_09A9DB60_download_task, p, strlen(D_09A9DB60_download_task)) != 0) {
             err = 1;
         } else {
-            p += func_0880EDF8(D_09A9DB60_download_task);
+            p += strlen(D_09A9DB60_download_task);
             if (func_09A6F368_download_task(p, 0x1E) != 0) {
                 err = 1;
             } else {

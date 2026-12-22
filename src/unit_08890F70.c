@@ -9,7 +9,7 @@ typedef short s16;
 extern char D_089AD26C;
 
 extern s32 func_08890E48(char *, char *);
-extern char *func_0880F394(char *, char *);
+extern char *strstr(char *, char *);
 extern char *func_08894B0C(char *, char *, s16 *, s16, s32);
 
 s32 func_08890F70(char *arg0, void *arg1) {
@@ -22,7 +22,7 @@ s32 func_08890F70(char *arg0, void *arg1) {
     total = func_08890E48(arg0, (char *) arg1);
     if (*str != 0) {
         do {
-            str = func_0880F394(str, &D_089AD26C);
+            str = strstr(str, &D_089AD26C);
             if (str == 0) {
                 break;
             }

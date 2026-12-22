@@ -9,7 +9,7 @@ typedef unsigned int u32;
 #pragma optimize_for_size off
 
 extern void *memcpy(void *, const void *, u32);
-extern s32 func_0880EDF8(char *);
+extern s32 strlen(char *);
 extern s32 func_09A8CA38_download_task(u16);
 extern u16 func_09A8CA40_download_task(char *);
 
@@ -24,7 +24,7 @@ s32 func_09A958A0_download_task(char *dst, char *src, s32 w, s32 size) {
 
     width = 0;
     end = 0;
-    len = func_0880EDF8(src);
+    len = strlen(src);
     for (i = 0; i < len; i++) {
         if (src[i] & 0x80) {
             c = src[i];

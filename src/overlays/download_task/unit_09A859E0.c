@@ -81,7 +81,7 @@ extern void func_09A79188_download_task(s32);
 extern s32 func_09A96048_download_task(void);
 extern void func_09A79190_download_task(void);
 extern void func_09A95BE0_download_task(void);
-extern s32 func_0880EDF8(s8 *);
+extern s32 strlen(s8 *);
 
 void func_09A859E0_download_task(Obj *obj) {
     s32 done;
@@ -119,7 +119,7 @@ void func_09A859E0_download_task(Obj *obj) {
         return;
     }
     max = D_09AAD8A8_download_task[D_09AAD6E8_download_task->unk24]->unk5;
-    len = func_0880EDF8((s8 *)D_09AAD6E0_download_task + 0x748);
+    len = strlen((s8 *)D_09AAD6E0_download_task + 0x748);
     if (D_09AAD8A8_download_task[D_09AAD6E8_download_task->unk24]->unk5 < len) {
         len = max;
     }

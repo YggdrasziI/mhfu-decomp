@@ -40,7 +40,7 @@ extern void func_08882D20(s32, s32, s32);
 extern s32 func_088BFCF0(char *);
 extern void func_088BA860(char *);
 extern char *func_08851680(char *, u16);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern void func_088BFEF8(char *, char *);
 extern int func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_08852C20(char *, s32);
@@ -139,9 +139,9 @@ void func_09A5F280_option_task(char *arg0) {
         }
         if (msg != 0) {
             char *a = func_08851680(D_089CC438, title);
-            func_0880E8F0(D_09A60D80_option_task, a, func_08851680(D_089CC438, msg));
+            sprintf(D_09A60D80_option_task, a, func_08851680(D_089CC438, msg));
         } else {
-            func_0880E8F0(D_09A60D80_option_task, func_08851680(D_089CC438, title), D_09A60C00_option_task);
+            sprintf(D_09A60D80_option_task, func_08851680(D_089CC438, title), D_09A60C00_option_task);
         }
         func_088BFEF8(D_09A44C60, D_09A60D80_option_task);
         *(u8 *)(D_08A62C64 + 0x17) = 1;

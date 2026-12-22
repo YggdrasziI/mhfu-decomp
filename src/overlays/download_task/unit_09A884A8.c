@@ -14,9 +14,9 @@ extern char *D_09A9FBA8_download_task[9]; /* entity names */
 extern char D_09A9FBD0_download_task[];   /* their characters */
 extern char D_09A9FBE0_download_task[];   /* "&" */
 
-extern u32 func_0880EDF8(char *);
-extern s32 func_0880EFF8(char *, char *, u32);
-extern char *func_0880F394(char *, char *);
+extern u32 strlen(char *);
+extern s32 strncmp(char *, char *, u32);
+extern char *strstr(char *, char *);
 
 /* Replaces the character entities of a string by their characters. */
 void func_09A884A8_download_task(char *s) {
@@ -25,13 +25,13 @@ void func_09A884A8_download_task(char *s) {
     char *src;
     s32 i;
 
-    while ((p = func_0880F394(s, D_09A9FBE0_download_task)) != 0) {
+    while ((p = strstr(s, D_09A9FBE0_download_task)) != 0) {
         s = p + 1;
         for (i = 0; i < 9; i++) {
             name = D_09A9FBA8_download_task[i];
-            if (func_0880EFF8(p + 1, name, func_0880EDF8(name)) == 0) {
+            if (strncmp(p + 1, name, strlen(name)) == 0) {
                 *p = D_09A9FBD0_download_task[i];
-                src = p + func_0880EDF8(name);
+                src = p + strlen(name);
                 do {
                     *++p = *++src;
                 } while (*src != 0);

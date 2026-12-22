@@ -40,7 +40,7 @@ extern char D_08979804[];
 
 extern int sceKernelSleepThread(void);
 extern int sceKernelWaitSema(s32, s32, s32);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern s32 sceIoOpen(char *, s32, s32);
 extern s32 sceKernelDelayThreadCB(u32);
 extern void func_0884F5F4(char *, s32);
@@ -53,7 +53,7 @@ extern int sceKernelClearEventFlag(s32, s32);
 extern int sceKernelSetEventFlag(s32, s32);
 extern int sceKernelWaitEventFlag(s32, s32, s32, s32, s32);
 extern void func_0884E788(char *, Ent *);
-extern s32 func_0880BFF0(void *, void *, s32);
+extern s32 memcmp(void *, void *, s32);
 extern void func_0884E478(char *, Ent *);
 extern s32 sceKernelSuspendDispatchThread(void);
 extern void func_088B85F8(char *);
@@ -92,7 +92,7 @@ void func_0884DE3C(s32 argc, void *argp) {
                 *(s32 *)(s + 0x100C) = 7;
                 continue;
             }
-            func_0880E8F0(buf, D_0899A174, x);
+            sprintf(buf, D_0899A174, x);
             i = 30;
             do {
                 fd = sceIoOpen(buf, 1, 0);
@@ -133,7 +133,7 @@ void func_0884DE3C(s32 argc, void *argp) {
                     sceKernelSetEventFlag(*(s32 *)(s + 0x2FBC0), 1);
                     sceKernelWaitEventFlag(*(s32 *)(s + 0x2FBC0), 0x10, 0, 0, 0);
                     if (ent->f1C != 0 && ent->f1A != 0 &&
-                        func_0880BFF0(s + 0x2FB4C, D_08979804 + ent->f2 * 20, 20) != 0) {
+                        memcmp(s + 0x2FB4C, D_08979804 + ent->f2 * 20, 20) != 0) {
                         sceIoClose(fd);
                         *(s32 *)(s + 0x100C) = 7;
                         func_0884F5F4(s, r);

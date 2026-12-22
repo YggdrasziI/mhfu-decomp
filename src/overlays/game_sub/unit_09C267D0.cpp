@@ -50,7 +50,7 @@ typedef struct {
 
 extern "C" {
 extern char *D_089CC438;
-extern s32 func_0880BFF0(void *, void *, s32);
+extern s32 memcmp(void *, void *, s32);
 extern unsigned int func_088581C0(char *, s32);
 extern int sceRtcGetCurrentClockLocalTime(ScePspDateTime *);
 extern void memcpy(void *, void *, s32);
@@ -67,7 +67,7 @@ extern "C" void func_09C267D0_game_sub(char *p, char *r)
 
     s = ((Tbl *)D_089CC438)->s;
     for (i = 0; i < 5; i++) {
-        if (func_0880BFF0(((Tbl *)D_089CC438)->s[i].unk8, r + 0x4E, 0x12) == 0) {
+        if (memcmp(((Tbl *)D_089CC438)->s[i].unk8, r + 0x4E, 0x12) == 0) {
             d = D_089CC438;
             if (((Tbl *)d)->s[i].unk0 == *(u8 *)(r + 1)) {
                 if ((*(Slot *)((char *)(i * 0x1C) + (s32)d + 0x68740)).unk1 <= func_088581C0(d, *(u16 *)(r + 0x2A))) {

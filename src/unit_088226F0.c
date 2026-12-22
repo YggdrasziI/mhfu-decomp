@@ -27,8 +27,8 @@ extern u8 func_088D6A1C(s32, s32);
 extern void func_08890E38(char *, s8);
 extern char *func_0885151C(char *, u16);
 extern void func_08891474(char *, s32, s16, char *, ...);
-extern int func_0880E8F0(char *, char *, ...);
-extern int func_0880ED70(char *, char *);
+extern int sprintf(char *, char *, ...);
+extern int strcpy(char *, char *);
 extern void func_08891700(char *, s16, s16, char *, ...);
 
 void func_088226F0(char *arg0, s32 arg1, u8 *arg2, u16 x, u16 y, s32 arg5) {
@@ -73,7 +73,7 @@ void func_088226F0(char *arg0, s32 arg1, u8 *arg2, u16 x, u16 y, s32 arg5) {
     func_08890E38(D_08A631A8, colour);
     func_08891474(D_08A631A8, (s16) x, y, func_0885151C(D_089CC438, D_089AC98A));
     func_08890E38(D_08A631A8, mark);
-    func_0880E8F0(text, &D_089385F0, own);
-    func_0880ED70(name, text);
+    sprintf(text, &D_089385F0, own);
+    strcpy(name, text);
     func_08891700(D_08A631A8, x + 0x38, y, name);
 }

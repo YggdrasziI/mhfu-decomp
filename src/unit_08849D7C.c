@@ -58,7 +58,7 @@ extern s16 func_08872DD4(char *, s32);
 extern s32 func_08872DE4(char *, s32);
 extern s16 func_0886C768(char *, s32, s32);
 extern s16 func_0886E578(char *, s32, u16);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern s32 func_0886F78C(char *);
 extern char *func_088298E4(char *);
 extern void func_0881A8E0(char *, s16, s16, s32);
@@ -187,7 +187,7 @@ void func_08849D7C(char *arg0) {
     }
     case 3:
     case 4:
-        func_0880E8F0(buf, D_0893B64C, (10 - *(s8 *)(D_089CC438 + 0x38F)) * 10);
+        sprintf(buf, D_0893B64C, (10 - *(s8 *)(D_089CC438 + 0x38F)) * 10);
         func_08891474(D_08A631A8, 0x150, 0x60, func_09A63198(D_09A44C5C, D_089B5590), buf);
         func_08891474(D_08A631A8, 0xFC, 0x70, D_0893B650, func_09A63198(D_09A44C5C, D_089B558E));
         break;

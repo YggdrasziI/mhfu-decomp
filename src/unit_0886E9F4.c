@@ -50,7 +50,7 @@ extern u16 D_089AC5AE;
 extern u16 D_089AC5B0;
 
 extern char *func_0885151C(char *, u16);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern u8 func_08830850(char *, char *);
 extern void func_0886DFAC(char *, s32);
 extern void func_088709D4(char *);
@@ -102,7 +102,7 @@ s16 func_0886E9F4(char *arg0, char *arg1, s16 pc) {
                 s32 v = D_089A77C4[n].time;
                 if (v >= t) {
                     s = func_0885151C(D_089CC438, D_089AC5A8);
-                    func_0880E8F0(buf, s, v / 1800);
+                    sprintf(buf, s, v / 1800);
                     buf[0x7F] = 0;
                     func_08830850(D_089CBBEC, buf);
                     *(s8 *)(arg0 + 0x83) -= 1;
@@ -290,7 +290,7 @@ s16 func_0886E9F4(char *arg0, char *arg1, s16 pc) {
         case 0x1B:
             *(s8 *)(arg0 + 8) = cmd->arg;
             s = func_0885151C(D_089CC438, D_089AC5AE);
-            func_0880E8F0(buf, s, func_0886A35C(arg0, 1) / 1800);
+            sprintf(buf, s, func_0886A35C(arg0, 1) / 1800);
             buf[0x7F] = 0;
             func_08830850(D_089CBBEC, buf);
             pc++;

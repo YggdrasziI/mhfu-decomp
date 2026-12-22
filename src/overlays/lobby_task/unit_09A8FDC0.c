@@ -32,7 +32,7 @@ extern char *D_089CC438;
 
 extern char *func_09A8F988_lobby_task(char *);
 extern char *func_09A8F9C8_lobby_task(char *, s32);
-extern int func_0880ED70(char *, char *);
+extern int strcpy(char *, char *);
 
 /* Copies the selected quest record and its texts to the current quest. */
 void func_09A8FDC0_lobby_task(char *self) {
@@ -58,11 +58,11 @@ void func_09A8FDC0_lobby_task(char *self) {
     D_09B03F6C_lobby_task = *(u16 *)(rec + 0x2C);
     D_09B03F6E_lobby_task = *(s16 *)(rec + 0x2E);
     dst = D_09B03F54_lobby_task;
-    func_0880ED70(*dst++, func_09A8F9C8_lobby_task(self, 0));
-    func_0880ED70(*dst++, func_09A8F9C8_lobby_task(self, 1));
-    func_0880ED70(*dst++, func_09A8F9C8_lobby_task(self, 2));
-    func_0880ED70(*dst++, func_09A8F9C8_lobby_task(self, 3));
-    func_0880ED70(*dst++, func_09A8F9C8_lobby_task(self, 4));
-    func_0880ED70(*dst, func_09A8F9C8_lobby_task(self, 5));
-    func_0880ED70(D_089CC438 + 0x428, func_09A8F9C8_lobby_task(self, 0));
+    strcpy(*dst++, func_09A8F9C8_lobby_task(self, 0));
+    strcpy(*dst++, func_09A8F9C8_lobby_task(self, 1));
+    strcpy(*dst++, func_09A8F9C8_lobby_task(self, 2));
+    strcpy(*dst++, func_09A8F9C8_lobby_task(self, 3));
+    strcpy(*dst++, func_09A8F9C8_lobby_task(self, 4));
+    strcpy(*dst, func_09A8F9C8_lobby_task(self, 5));
+    strcpy(D_089CC438 + 0x428, func_09A8F9C8_lobby_task(self, 0));
 }

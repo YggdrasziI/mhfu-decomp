@@ -90,7 +90,7 @@ typedef struct {
 extern Browser *D_09AAE4D0_download_task;
 #define G D_09AAE4D0_download_task
 
-extern s32 func_0880EDF8(char *);
+extern s32 strlen(char *);
 extern s32 func_09A8CA38_download_task(u16);
 extern u16 func_09A8CA40_download_task(char *);
 extern void func_09A8E340_download_task(u16);
@@ -122,7 +122,7 @@ void func_09A8E710_download_task(void) {
             if (size != 0) {
                 len = size;
             } else if (!G->singleByte) {
-                s32 n = func_0880EDF8(el->value);
+                s32 n = strlen(el->value);
                 u8 c;
                 s32 i;
                 for (i = 0; i < n; i++) {
@@ -144,7 +144,7 @@ void func_09A8E710_download_task(void) {
                     }
                 }
             } else {
-                len = func_0880EDF8(el->value);
+                len = strlen(el->value);
             }
             break;
         case 7:

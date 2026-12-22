@@ -23,7 +23,7 @@ extern s32 D_09CFBBC8;
 
 extern s32 func_0886A30C(char *, s32);
 extern char *func_088DCEBC(s32, s32);
-extern s32 func_0880BFF0(void *, void *, s32);
+extern s32 memcmp(void *, void *, s32);
 extern s32 func_08873488(char *);
 extern char *func_08857C38(char *);
 extern s32 func_088D6A1C(char *, u8);
@@ -128,10 +128,10 @@ extern "C" void func_088795F4(char *arg0) {
                         if ((bool)*(u8 *)(D_089CC438 + (u8)j * 0x8C + 0x30) == 0) {
                             continue;
                         }
-                        if (func_0880BFF0(ent + 0x248, q + 0x71, 8) != 0) {
+                        if (memcmp(ent + 0x248, q + 0x71, 8) != 0) {
                             continue;
                         }
-                        if (func_0880BFF0(ent, (char *)&((Pl *)(D_09A0B544 + 0xBC8))[j], 0x10) != 0) {
+                        if (memcmp(ent, (char *)&((Pl *)(D_09A0B544 + 0xBC8))[j], 0x10) != 0) {
                             continue;
                         }
                         *(u32 *)(tot + 0x30) += add;

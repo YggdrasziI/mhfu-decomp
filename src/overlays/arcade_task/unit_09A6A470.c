@@ -15,7 +15,7 @@ extern char *D_089CC438;
 extern char *D_08A62C54;
 extern char *D_08A631A8;
 extern char D_09A6E8B8_arcade_task[];
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern void func_08827918(char *, s32, s32, char *, s32, s32);
 extern void func_0882DCA0(char *, u16, u16, u16, u16, s32);
 extern void func_0882E6F0(char *, u16, u16, u16, u8);
@@ -44,7 +44,7 @@ void func_09A6A470_arcade_task(char *self, s32 unused, s8 idx) {
     func_0882DCA0(D_089CBBEC, 0x108, 8, 0xD0, 0x88, 0xFF);
     func_0882E6F0(D_089CBBEC, 0x108, 0xF, 0xC3, 0xF0);
     func_08890DE8(D_08A631A8, 0xE, 0xE);
-    func_0880E8F0(buf, func_09A6E348_arcade_task(self, D_089B7EC8), idx + 1);
+    sprintf(buf, func_09A6E348_arcade_task(self, D_089B7EC8), idx + 1);
     func_08827918(D_089CBBEC, 0x170, 0x10, buf, 0xE, 0x10);
     m = (char *)&((Member *)func_09A6DF80_arcade_task(self, *(u16 *)(self + 0x9E)))[idx];
     {

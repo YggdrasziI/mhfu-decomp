@@ -10,7 +10,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef int s32;
 
-extern s32 func_0880BFF0(void *, void *, s32);
+extern s32 memcmp(void *, void *, s32);
 extern char *D_09A0B544;
 extern char *D_09A0FDC4;
 
@@ -21,7 +21,7 @@ s32 func_0883B498(s32 a0, s32 idx) {
     key = D_09A0FDC4 + idx * 8 + 0x50;
 
     for (i = 0; i < *(s8 *)(D_09A0B544 + 0xEE3); i++) {
-        if (func_0880BFF0(key, D_09A0B544 + (u8)i * 200 + 0x57C, 6) == 0) {
+        if (memcmp(key, D_09A0B544 + (u8)i * 200 + 0x57C, 6) == 0) {
             return i;
         }
     }

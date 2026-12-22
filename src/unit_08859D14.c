@@ -62,8 +62,8 @@ extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern char *func_0885151C(char *, u16);
 extern char *func_08851528(char *, u16);
 extern char *func_08851598(char *, u16);
-extern int func_0880E8F0(char *, char *, ...);
-extern char *func_0880EBF0(char *, s32);
+extern int sprintf(char *, char *, ...);
+extern char *strchr(char *, s32);
 extern s32 func_08890F70(char *, char *);
 extern s32 func_08891074(char *, char *);
 extern void func_0885A23C(Box *);
@@ -86,42 +86,42 @@ void func_08859D14(Box *arg0) {
     func_08883988(D_08A62D8C, 0, 0x10, 0, 0, 0, 0, 0, 0);
     switch (arg0->unk1) {
     case 0:
-        func_0880E8F0(buf, D_0899D114,
+        sprintf(buf, D_0899D114,
                       func_0885151C(D_089CC438, D_089ACA0C[arg0->unkA]));
         break;
     case 1:
-        func_0880E8F0(buf,
+        sprintf(buf,
                       func_0885151C(D_089CC438, D_089ACA40[arg0->unkA]),
                       func_08851528(D_089CC438, (u16)arg0->unk8));
         break;
     case 2:
-        func_0880E8F0(buf, D_0899D118,
+        sprintf(buf, D_0899D118,
                       func_0885151C(D_089CC438, D_089ACA68[arg0->unkA]),
                       func_08851528(D_089CC438, (u16)arg0->unk8));
         break;
     case 3:
-        func_0880E8F0(buf, D_0899D118, D_0899D120,
+        sprintf(buf, D_0899D118, D_0899D120,
                       func_0885151C(D_089CC438, D_089ACA7C[arg0->unkA]));
         break;
     case 4:
     case 6:
-        func_0880E8F0(buf, D_0899D114, arg0->unk20);
+        sprintf(buf, D_0899D114, arg0->unk20);
         break;
     case 5:
-        func_0880E8F0(buf, D_0899D12C,
+        sprintf(buf, D_0899D12C,
                       func_08851528(D_089CC438, (u16)arg0->unkA),
                       func_0885151C(D_089CC438, D_089ACA84),
                       arg0->unk8,
                       func_0885151C(D_089CC438, D_089ACA86));
         break;
     case 7:
-        func_0880E8F0(buf, D_0899D138,
+        sprintf(buf, D_0899D138,
                       func_0885151C(D_089CC438, D_089ACA88),
                       func_0885151C(D_089CC438, D_089AD058[arg0->unkA]),
                       func_0885151C(D_089CC438, D_089ACA8A));
         break;
     case 8:
-        func_0880E8F0(buf,
+        sprintf(buf,
                       func_0885151C(D_089CC438, D_089ACA40[arg0->unkA]),
                       func_08851598(D_089CC438, (u16)arg0->unk8));
         break;
@@ -131,7 +131,7 @@ void func_08859D14(Box *arg0) {
     maxw = 0;
     line = s;
     while (1) {
-        p = func_0880EBF0(line, 10);
+        p = strchr(line, 10);
         if (p == 0) {
             w = func_08890F70(D_08A631A8, s);
             if (maxw < w) {

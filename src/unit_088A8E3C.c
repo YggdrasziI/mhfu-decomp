@@ -20,7 +20,7 @@ extern Store D_09A1D578;
 extern s32 func_088A7BDC(Session *);
 extern s32 func_088A7F6C(Session *);
 extern int memcpy(void *, void *, s32);
-extern int func_0880C1A8(void *, void *, s32);
+extern int memmove(void *, void *, s32);
 extern s32 func_088AAC80(s32, char *, s16);
 extern void func_088A84B4(Session *, s32, u8);
 extern s32 func_088A8C78(Session *, char *, s32, Header *);
@@ -96,7 +96,7 @@ s32 func_088A8E3C(Session *arg0) {
         r = st->pos - n;
         st->pos = r;
         if (r > 0) {
-            func_0880C1A8(st->buf, st->buf + n, r);
+            memmove(st->buf, st->buf + n, r);
         }
     }
     return 0;

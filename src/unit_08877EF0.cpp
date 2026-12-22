@@ -63,7 +63,7 @@ extern void func_0882DCA0(char *, u16, u16, u16, u16, s32);
 extern char *func_09A63198(s32, u16);
 extern void func_0887941C(char *, s32, char *);
 extern char *func_0885151C(char *, u16);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern s16 func_0887959C(char *, char *, s16);
 extern void func_0887D02C(u16, u16, char *, s32);
 extern float func_08850238(char *, u8, u16);
@@ -104,7 +104,7 @@ void func_08877EF0(char *arg0) {
     func_0882DCA0(D_089CBBEC, 0x18, 0x30, 0x1B0, 0xB0, 0xFF);
     func_0887941C(arg0, D_089A8874, func_09A63198(D_09A44C5C, D_089B53AA));
     g = func_0885151C(D_089CC438, D_089AC63A);
-    func_0880E8F0(text, g, func_0885151C(D_089CC438, D_089AC65C[e[0]]));
+    sprintf(text, g, func_0885151C(D_089CC438, D_089AC65C[e[0]]));
     func_0887941C(arg0, D_089A8876, text);
     switch (func_0887959C(arg0, r, *(s16 *) (e + 2))) {
     case 1:
@@ -128,11 +128,11 @@ void func_08877EF0(char *arg0) {
     func_0887D02C(D_089A8878[0], D_089A8878[1], func_09A63198(D_09A44C5C, *msg), 0x10);
     f = func_08850238(D_089CC438, e[0], *(u16 *) (e + 2)) + 0.05f;
     if (*(u16 *) (e + 2) == 0) {
-        func_0880E8F0(text, func_09A63198(D_09A44C5C, D_089B53B0));
+        sprintf(text, func_09A63198(D_09A44C5C, D_089B53B0));
     } else {
         a = f;
         b = (s32) (10.0f * f) % 10;
-        func_0880E8F0(text, func_09A63198(D_09A44C5C, D_089B53B6), a, b);
+        sprintf(text, func_09A63198(D_09A44C5C, D_089B53B6), a, b);
     }
     func_08891474(D_08A631A8, D_089A8878[0], D_089A8878[1], text);
     if (e[1] != 2) {

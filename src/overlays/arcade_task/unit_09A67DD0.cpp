@@ -132,7 +132,7 @@ extern void func_0884D754(void *, s16, s8, s32);
 extern void func_0884FAC4(char *, s32);
 extern char *func_088DCEBC(s32, s32);
 extern void func_08882B68(s32, s32);
-extern int func_0880ED70(char *, char *);
+extern int strcpy(char *, char *);
 extern void func_088B96D8(Queue *, s32, s32);
 extern void func_088B871C(Queue *);
 extern char *func_0885151C(char *, u16);
@@ -358,7 +358,7 @@ extern "C" void func_09A67DD0_arcade_task(Work *o) {
         if (!busy()) {
             *(u16 *)(D_089CC438 + 0x6AF12) = o->unk9E;
             ((Save *)D_089CC438)->unk47C = 0;
-            func_0880ED70(((Save *)D_089CC438)->unk428, func_09A6DFE0_arcade_task(o, o->unk9E, 0));
+            strcpy(((Save *)D_089CC438)->unk428, func_09A6DFE0_arcade_task(o, o->unk9E, 0));
             func_088B96D8(D_089CC434, 0, 0);
             func_088B96D8(D_089CC434, 2, (s32)func_0885151C(D_089CC438, D_089ACBFA));
             func_0884D754(D_089CC01C, 1, 0, 0);

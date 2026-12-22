@@ -18,8 +18,8 @@ extern u16 D_09B05A18[];
 extern char D_089B916C[];
 
 extern char *func_09A7B790(s32, u16);
-extern int func_0880ED70(char *, char *);
-extern int func_0880ED04(char *, char *);
+extern int strcpy(char *, char *);
+extern int strcmp(char *, char *);
 
 s32 func_0890383C(char *arg0) {
     char buf[128];
@@ -27,8 +27,8 @@ s32 func_0890383C(char *arg0) {
     s32 i;
 
     for (i = 0; i < 94; i++) {
-        func_0880ED70(buf, func_09A7B790(D_09B22D70, D_09B05A18[i]));
-        if (func_0880ED04(buf, D_089B916C) == 0) {
+        strcpy(buf, func_09A7B790(D_09B22D70, D_09B05A18[i]));
+        if (strcmp(buf, D_089B916C) == 0) {
             break;
         }
         n++;

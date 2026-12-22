@@ -568,8 +568,8 @@ extern char D_09D1E638[];
 extern char D_09D1E678[];
 extern char D_09D1E698[];
 extern char func_08804000[];
-extern char func_0880B6B4[];
-extern char func_0880B6E0[];
+extern char malloc[];
+extern char free[];
 extern char func_08826EEC[];
 extern char func_0884B010[];
 extern char func_0884B058[];
@@ -1009,19 +1009,19 @@ f32 D_089B9230[1] = {
 };
 
 void *D_089B9234[1] = {
-    func_0880B6B4,
+    malloc,
 };
 
 void *D_089B9238[2] = {
-    func_0880B6B4, func_08908E1C,
+    malloc, func_08908E1C,
 };
 
 void *D_089B9240[1] = {
-    func_0880B6E0,
+    free,
 };
 
 void *D_089B9244[2] = {
-    func_0880B6E0, func_08908E24,
+    free, func_08908E24,
 };
 
 char D_089B924C[16] = "std::exception";

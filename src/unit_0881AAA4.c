@@ -62,7 +62,7 @@ extern s32 D_0893ABBC[];
 
 extern u8 func_08826F80(char *, int);
 extern char *func_0885151C(char *, u16);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern void func_0882FA24(Box *, char *, char *, s32, s32);
 extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
 extern void func_0882FB38(char *, Box *, u16, u16, s32, s32);
@@ -106,7 +106,7 @@ void func_0881AAA4(char *arg0, char *arg1, u8 arg2) {
 
     sel = 1;
     n = func_08826F80(arg0, 9) + 2;
-    func_0880E8F0(text, &D_0893854C, func_0885151C(D_089CC438, D_089AC884));
+    sprintf(text, &D_0893854C, func_0885151C(D_089CC438, D_089AC884));
     func_0882FA24(&box, &D_0893B018, text, 0, 0);
     switch (arg2) {
     case 0:

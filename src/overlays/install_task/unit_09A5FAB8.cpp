@@ -147,8 +147,8 @@ extern s32 D_09A0B540;
 extern char *D_09A44C60;
 
 extern void *memset(void *, s32, u32);
-extern int func_0880ED70(char *, char *);
-extern int func_0880E8F0(char *, char *, ...);
+extern int strcpy(char *, char *);
+extern int sprintf(char *, char *, ...);
 extern s32 func_08816638(s32, char *, s32, char *);
 extern int func_0884F3FC(void *, u16);
 extern void func_0884D790(char *, s16, s32);
@@ -216,8 +216,8 @@ extern "C" s32 func_09A5FAB8_install_task(Task *o) {
         o->param.mode = 0x16;
         o->param.multi = 0;
         o->param.overwrite = 1;
-        func_0880ED70(o->param.game, D_09A62290_install_task);
-        func_0880ED70(o->param.save, D_09A622A0_install_task);
+        strcpy(o->param.game, D_09A62290_install_task);
+        strcpy(o->param.save, D_09A622A0_install_task);
         o->param.icon0.buf = (void *)0x8800000;
         o->param.icon0.bufSize = 0x7000;
         o->param.icon0.size = 0x7000;
@@ -243,7 +243,7 @@ extern "C" s32 func_09A5FAB8_install_task(Task *o) {
                     o->info.num++;
                 }
                 if (o->entries[o->info.num].size == 0) {
-                    func_0880E8F0(o->entries[o->info.num].name, D_09A622A8_install_task, o->info.num);
+                    sprintf(o->entries[o->info.num].name, D_09A622A8_install_task, o->info.num);
                 }
                 o->entries[o->info.num].size += size;
             }
@@ -416,15 +416,15 @@ extern "C" s32 func_09A5FAB8_install_task(Task *o) {
             o->param.thread[3] = 0x29;
             o->param.mode = 13;
             o->param.overwrite = 1;
-            func_0880ED70(o->param.game, D_09A62290_install_task);
-            func_0880ED70(o->param.save, D_09A622A0_install_task);
-            func_0880ED70(o->param.file, D_09A622B0_install_task);
+            strcpy(o->param.game, D_09A62290_install_task);
+            strcpy(o->param.save, D_09A622A0_install_task);
+            strcpy(o->param.file, D_09A622B0_install_task);
             o->param.data = 0;
             o->param.dataBuf = 0;
             o->param.dataSize = 0;
-            func_0880ED70(o->param.title, D_09A622B8_install_task);
+            strcpy(o->param.title, D_09A622B8_install_task);
             func_08816638(D_089CBBE8, o->param.subtitle, 0x80, D_09A622D8_install_task);
-            func_0880ED70(o->param.detail, D_09A622E8_install_task);
+            strcpy(o->param.detail, D_09A622E8_install_task);
             o->param.parental = 5;
             o->param.icon0.buf = o->icon;
             o->param.icon0.bufSize = 0x7000;
@@ -541,9 +541,9 @@ extern "C" s32 func_09A5FAB8_install_task(Task *o) {
         o->param.thread[3] = 0x29;
         o->param.mode = 18;
         o->param.overwrite = 1;
-        func_0880ED70(o->param.game, D_09A62290_install_task);
-        func_0880ED70(o->param.save, D_09A622A0_install_task);
-        func_0880E8F0(o->param.file, D_09A622A8_install_task, o->part);
+        strcpy(o->param.game, D_09A62290_install_task);
+        strcpy(o->param.save, D_09A622A0_install_task);
+        sprintf(o->param.file, D_09A622A8_install_task, o->part);
         o->part++;
         o->param.data = (s32)o->buf[o->cur];
         o->param.dataSize = o->param.dataBuf = o->fill;

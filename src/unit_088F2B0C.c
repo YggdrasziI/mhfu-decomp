@@ -36,7 +36,7 @@ extern u16 D_09B055B0;
 extern u16 D_09B055B6;
 extern u16 D_09B055B8;
 
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern void func_08825DA8(char *);
 extern void func_08827918(char *, s32, s32, char *, s32, s32);
 extern void func_0882A9DC(char *, u16, u16, s32);
@@ -202,10 +202,10 @@ s32 func_088F2B0C(char *arg0, u16 arg1) {
         func_08890DE8(D_08A631A8, 0xE, 0xE);
         func_08827918(D_089CBBEC, 0xF0, 0x58, func_09A7B790(D_09B22D70, D_09B055AE), 0xE, 0x10);
         str = func_09A7B790(D_09B22D70, D_09B055B6);
-        func_0880E8F0(arg0 + 0x88, str, count_full(arg0));
+        sprintf(arg0 + 0x88, str, count_full(arg0));
         func_08827918(D_089CBBEC, 0xF0, 0x88, arg0 + 0x88, 0xE, 0x10);
         str = func_09A7B790(D_09B22D70, D_09B055B8);
-        func_0880E8F0(arg0 + 0x88, str, 0x60 - count_used());
+        sprintf(arg0 + 0x88, str, 0x60 - count_used());
         func_08827918(D_089CBBEC, 0xF0, 0x98, arg0 + 0x88, 0xE, 0x10);
         func_0882A9DC(D_089CBBEC, 0x95, 0xA8, 0x33);
         func_0882A9DC(D_089CBBEC, 0xDB, 0xA8, 0x35);

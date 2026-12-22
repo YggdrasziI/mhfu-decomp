@@ -107,7 +107,7 @@ extern s16 D_0893B3CE;
 extern const s32 D_0893AEB8[];
 
 extern char *func_09A7B790(s32, u16);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern void func_0882FA24(Box *, char *, char *, s32, s32);
 extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
 extern void func_0882FB38(char *, Box *, u16, u16, s32, s32);
@@ -146,7 +146,7 @@ void func_0883A07C(char *arg0, s32 arg1, char *arg2) {
     s16 x;
 
     set = (Set *)(arg2 + 0x20);
-    func_0880E8F0(text, &D_0893B218, func_09A7B790(D_09B22D70, D_09B051AE));
+    sprintf(text, &D_0893B218, func_09A7B790(D_09B22D70, D_09B051AE));
     func_0882FA24(&box, &D_0893B39C, text, 0, 0);
     switch (arg1) {
     case 1:

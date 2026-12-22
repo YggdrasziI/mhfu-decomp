@@ -33,9 +33,9 @@ extern char *func_088DCEBC(s32, u8);
 extern s32 func_0884FA5C(char *, s32);
 extern void func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern char *func_09A63198_game_task(s32, u16);
-extern int func_0880ED70(char *, char *);
-extern char *func_0880EBF0(char *, s32);
-extern int func_0880EB4C(char *, char *);
+extern int strcpy(char *, char *);
+extern char *strchr(char *, s32);
+extern int strcat(char *, char *);
 extern char *func_08851528(char *, u16);
 extern s32 func_0883095C(char *, char *, s32, s32, s32);
 extern u8 func_09A702C8_game_task(char *);
@@ -84,13 +84,13 @@ s32 func_09AFA0B8_game_task(char *self) {
         return 0;
     }
     name = func_09A63198_game_task(D_09A44C5C, *(u16 *)(row + 4));
-    func_0880ED70(D_09C12330_game_task, name);
-    p = func_0880EBF0(D_09C12330_game_task, '#');
+    strcpy(D_09C12330_game_task, name);
+    p = strchr(D_09C12330_game_task, '#');
     if (p != 0) {
         *p = 0;
-        func_0880ED70(D_09C12430_game_task, D_09C12330_game_task);
-        func_0880EB4C(D_09C12430_game_task, func_08851528(D_089CC438, *(u16 *)(self + 0x7D2)));
-        func_0880EB4C(D_09C12430_game_task, p + 1);
+        strcpy(D_09C12430_game_task, D_09C12330_game_task);
+        strcat(D_09C12430_game_task, func_08851528(D_089CC438, *(u16 *)(self + 0x7D2)));
+        strcat(D_09C12430_game_task, p + 1);
         name = D_09C12430_game_task;
     }
     if (func_0883095C(D_089CBBEC, name, *(u16 *)(self + 0x472), row[3], sub[0x27]) == 0) {

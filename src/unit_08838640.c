@@ -38,7 +38,7 @@ extern char D_0893B318[];
 extern Rec D_0893B32C;
 
 extern char *func_0885151C(char *, u16);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern void func_0882FA24(Box *, char *, char *, s32, s32);
 extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
 extern void func_0882FC50(char *, Rec *, char *, s32);
@@ -54,7 +54,7 @@ void func_08838640(char *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 sel = arg4 & 0xF;
     u8 n;
 
-    func_0880E8F0(text, D_0893B218, func_0885151C(D_089CC438, D_089AC8CE));
+    sprintf(text, D_0893B218, func_0885151C(D_089CC438, D_089AC8CE));
     func_0882FA24(&box, D_0893B318, text, arg2, arg3);
     if (*(u8 *)(p + 0x1E) == 0) {
         rec = D_0893B32C;

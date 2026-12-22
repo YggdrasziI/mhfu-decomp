@@ -5,8 +5,8 @@
 /* func_09A940F0_download_task (download_task.ovl, ULES01213) */
 typedef int s32;
 
-extern void func_0880EFF8(void *a0, s32 a1, s32 a2);
+extern void strncmp(void *a0, s32 a1, s32 a2);
 
 void func_09A940F0_download_task(void *a0, s32 a1) {
-    func_0880EFF8(a0, a1, 256);
+    strncmp(a0, a1, 256);
 }

@@ -53,7 +53,7 @@ extern void func_08890E38(char *, s8);
 extern void func_0887D02C(s32, s32, char *, s32);
 extern void func_0882F9A8(char *, char *, char *, s32, s32, s32);
 extern char *func_09A63198(s32, u16);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern void func_088197A0(char *, s32, s32, s32, s32);
 
 void func_08824B14(char *p, s32 flag) {
@@ -162,7 +162,7 @@ void func_08824B14(char *p, s32 flag) {
             func_0882F9A8(p, &D_08938628, 0, *(u8 *)(p + 0x120B), 0xFF, 4);
         }
         if (flag == 0) {
-            func_0880E8F0(buf, func_09A63198(D_09A44C5C, D_089B53E4), *(s32 *)(p + 0x1214) / 30);
+            sprintf(buf, func_09A63198(D_09A44C5C, D_089B53E4), *(s32 *)(p + 0x1214) / 30);
             func_0882FC50(p, &D_0893863C, buf, 0xFF);
         }
         if (*(u8 *)(p + 0x120A) == 3) {

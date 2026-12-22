@@ -48,7 +48,7 @@ extern Entry D_09AA9140_download_task;
 extern char D_09AB6928_download_task[];
 extern void func_09A65AC8_download_task(Entry *, s8, Flags *, char *);
 extern char *func_09A93D80_download_task(s32, s32);
-extern void func_0880F178(char *, char *, s32);
+extern void strncpy(char *, char *, s32);
 
 void func_09A68038_download_task(Entry *e, Entry *c, Result *out) {
     switch (e->result) {
@@ -64,29 +64,29 @@ void func_09A68038_download_task(Entry *e, Entry *c, Result *out) {
         case 1:
         case 7:
         case 8:
-            func_0880F178(D_09AB6928_download_task, func_09A93D80_download_task(2, 1), 0x200);
+            strncpy(D_09AB6928_download_task, func_09A93D80_download_task(2, 1), 0x200);
             break;
         case 2:
-            func_0880F178(D_09AB6928_download_task, func_09A93D80_download_task(2, 2), 0x200);
+            strncpy(D_09AB6928_download_task, func_09A93D80_download_task(2, 2), 0x200);
             break;
         case 3:
-            func_0880F178(D_09AB6928_download_task, func_09A93D80_download_task(2, 3), 0x200);
+            strncpy(D_09AB6928_download_task, func_09A93D80_download_task(2, 3), 0x200);
             break;
         case 4:
-            func_0880F178(D_09AB6928_download_task, func_09A93D80_download_task(2, 4), 0x200);
+            strncpy(D_09AB6928_download_task, func_09A93D80_download_task(2, 4), 0x200);
             break;
         case 5:
-            func_0880F178(D_09AB6928_download_task, func_09A93D80_download_task(2, 5), 0x200);
+            strncpy(D_09AB6928_download_task, func_09A93D80_download_task(2, 5), 0x200);
             break;
         case 6:
-            func_0880F178(D_09AB6928_download_task, func_09A93D80_download_task(2, 6), 0x200);
+            strncpy(D_09AB6928_download_task, func_09A93D80_download_task(2, 6), 0x200);
             break;
         }
         out->data = (s32)D_09AB6928_download_task;
         break;
     case 7:
         func_09A65AC8_download_task(&D_09AA9140_download_task, e->u.b.op, &e->flags, 0);
-        func_0880F178(D_09AB6928_download_task, func_09A93D80_download_task(2, 0), 0x200);
+        strncpy(D_09AB6928_download_task, func_09A93D80_download_task(2, 0), 0x200);
         out->data = (s32)D_09AB6928_download_task;
         break;
     }

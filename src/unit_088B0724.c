@@ -40,9 +40,9 @@ extern char D_089B2A3C[];
 extern s32 sceNetAdhocctlGetScanInfo(u32 *, void *);
 extern void memset(void *, s32, s32);
 extern void memcpy(void *, void *, s32);
-extern int func_0880E8F0(char *, char *, ...);
-extern u32 func_0880EDF8(char *);
-extern int func_0880BFF0(void *, void *, int);
+extern int sprintf(char *, char *, ...);
+extern u32 strlen(char *);
+extern int memcmp(void *, void *, int);
 
 s32 func_088B0724(u8 *arg0, char *arg1) {
     u32 len;
@@ -59,8 +59,8 @@ s32 func_088B0724(u8 *arg0, char *arg1) {
     i = 0;
     do {
         memcpy(p, D_09A28528, 6);
-        func_0880E8F0(num, D_089B2A3C, i);
-        if (func_0880EDF8(num) == 1) {
+        sprintf(num, D_089B2A3C, i);
+        if (strlen(num) == 1) {
             p[6] = '0';
             p[7] = num[0];
         } else {
@@ -83,7 +83,7 @@ s32 func_088B0724(u8 *arg0, char *arg1) {
         p = D_09A28950;
         i = 0;
         do {
-            if (!func_0880BFF0(p, s->name, 8)) {
+            if (!memcmp(p, s->name, 8)) {
                 D_09A2851C.tbl[i].flag = 1;
                 break;
             }

@@ -84,7 +84,7 @@ extern u8 D_09BA4D00_download_task;
 
 extern void *memcpy(void *, const void *, u32);
 extern void *memset(void *, s32, u32);
-extern int func_0880ED70(char *, char *);
+extern int strcpy(char *, char *);
 extern char *func_08851680(char *, u16);
 extern void func_08882B58(char *, s32, s32);
 extern void func_08882D20(char *, s32, s32);
@@ -106,7 +106,7 @@ static inline void save_options(Store *st) {
 static inline void save_quest(Store *st, s32 index, char *data, char *name) {
     memcpy(st->save->quest[index].data, data, 0x6800);
     memset(st->save->quest[index].name, 0, 0x10);
-    func_0880ED70(st->save->quest[index].name, name);
+    strcpy(st->save->quest[index].name, name);
 }
 
 static inline void save_flags(s32 flags) {

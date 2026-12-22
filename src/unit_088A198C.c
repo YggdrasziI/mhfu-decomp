@@ -27,7 +27,7 @@ extern char D_089B2460[];
 extern char D_089B2480[];
 extern char D_089B2498[];
 extern char D_089B24B4[];
-extern int func_0880D9EC(char *, ...);
+extern int printf(char *, ...);
 extern s32 func_088A2498(s32, void *);
 extern s32 sceKernelCreateThread(const char *, void *, s32, s32, s32, void *);
 extern s32 sceKernelStartThread(s32, s32, void *);
@@ -52,16 +52,16 @@ char *func_088A198C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
     e = D_09A0D260 + arg0 * 0x204;
     if (*(s32 *)e == 1) {
-        func_0880D9EC(D_089B2450);
-        func_0880D9EC(D_089B2458);
-        func_0880D9EC(D_089B2460);
+        printf(D_089B2450);
+        printf(D_089B2458);
+        printf(D_089B2460);
         return e;
     }
     tid = sceKernelCreateThread(D_089B2480, func_088A2498, D_09A0D254, 0x8000, 0, 0);
     if (tid < 0) {
-        func_0880D9EC(D_089B2450);
-        func_0880D9EC(D_089B2458);
-        func_0880D9EC(D_089B2498, tid);
+        printf(D_089B2450);
+        printf(D_089B2458);
+        printf(D_089B2498, tid);
         return 0;
     }
     p = e;
@@ -148,9 +148,9 @@ char *func_088A198C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_08897A08(*(s32 *)(p + 0x24), 0x40);
     ret = sceKernelStartThread(*(s32 *)(p + 0x4), 4, &p);
     if (ret != 0) {
-        func_0880D9EC(D_089B2450);
-        func_0880D9EC(D_089B2458);
-        func_0880D9EC(D_089B24B4, ret);
+        printf(D_089B2450);
+        printf(D_089B2458);
+        printf(D_089B24B4, ret);
         return 0;
     }
     *(s32 *)p = 1;

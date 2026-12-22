@@ -34,11 +34,11 @@ typedef struct Browser {
 extern Browser *D_09AAD6E0_download_task;
 
 extern void *memset(void *, int, unsigned);
-extern int func_0880ED70(char *, char *);
+extern int strcpy(char *, char *);
 extern void func_09A94130_download_task(char *);
 
 void func_09A810E0_download_task(char *src) {
     memset(D_09AAD6E0_download_task->url + 0x100, 0, 0x100);
-    func_0880ED70(D_09AAD6E0_download_task->url + 0x100, src);
+    strcpy(D_09AAD6E0_download_task->url + 0x100, src);
     func_09A94130_download_task(D_09AAD6E0_download_task->url + 0x100);
 }

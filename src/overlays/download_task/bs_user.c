@@ -22,7 +22,7 @@ extern s32 func_09A97748_download_task(s32, void *);
 extern void *memset(void *, s32, u32);
 extern void *func_08908E2C(s32);
 extern s32 func_08908FA4(void *, void *, s32, s32);
-extern int func_0880D9EC(char *, ...);
+extern int printf(char *, ...);
 extern void *D_09B8C608_download_task;
 extern void *D_09B8C610_download_task;
 extern void *D_09B8C618_download_task;
@@ -50,12 +50,12 @@ void func_09A95DC0_download_task(void) {
         read.data = D_09B8C620_download_task;
         func_09A97748_download_task(0, &read);
         if ((D_09B8C608_download_task = func_08908E2C(0)) == 0) {
-            func_0880D9EC(D_09AA7F80_download_task, D_09AA7FA0_download_task, 0x26E);
+            printf(D_09AA7F80_download_task, D_09AA7FA0_download_task, 0x26E);
             for (;;) {
             }
         }
         if (func_08908FA4(D_09B8C608_download_task, D_09B8C620_download_task, len, 0) == 0) {
-            func_0880D9EC(D_09AA7F80_download_task, D_09AA7FA0_download_task, 0x273);
+            printf(D_09AA7F80_download_task, D_09AA7FA0_download_task, 0x273);
             for (;;) {
             }
         }
@@ -76,12 +76,12 @@ void func_09A95DC0_download_task(void) {
         read.data = D_09B8C618_download_task;
         func_09A97748_download_task(0, &read);
         if ((D_09B8C610_download_task = func_08908E2C(0)) == 0) {
-            func_0880D9EC(D_09AA7F80_download_task, D_09AA7FA0_download_task, 0x29D);
+            printf(D_09AA7F80_download_task, D_09AA7FA0_download_task, 0x29D);
             for (;;) {
             }
         }
         if (func_08908FA4(D_09B8C610_download_task, D_09B8C618_download_task, len, 0) == 0) {
-            func_0880D9EC(D_09AA7F80_download_task, D_09AA7FA0_download_task, 0x2A1);
+            printf(D_09AA7F80_download_task, D_09AA7FA0_download_task, 0x2A1);
             for (;;) {
             }
         }

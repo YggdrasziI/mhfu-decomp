@@ -44,7 +44,7 @@ extern char *D_08A631A8;
 extern s32 D_09B22D70_lobby_task;
 extern char D_09B02C48_lobby_task[];
 
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern void func_0882FA24(Box *, char *, char *, s32, s32);
 extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
 extern void func_08890E38(char *, s8);
@@ -86,7 +86,7 @@ void func_09A62B88_lobby_task(char *arg0) {
         st.w10 = D_09B02D30_lobby_task;
         st.hA = D_09B02D2A_lobby_task;
         st.hA = *(u8 *)(arg0 + 0xA);
-        func_0880E8F0(buf, D_09B02C48_lobby_task,
+        sprintf(buf, D_09B02C48_lobby_task,
                       func_09A7B7C0_lobby_task(D_09B22D70_lobby_task, D_09B01B04_lobby_task));
         func_0882FA24(&box, (char *)&st, buf, 0, 0);
         box.h24 = func_08853004(D_089CC438, buf, box.x + (box.w / 2), 0xE);

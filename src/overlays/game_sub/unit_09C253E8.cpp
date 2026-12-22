@@ -77,7 +77,7 @@ extern char D_09CD0718_game_sub[];
 
 extern char *func_0885151C(char *, u16);
 extern char *func_09A7B790(s32, u16);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern void func_0882FA24(Box *, Style *, char *, s32, s32);
 extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
 extern void func_08890E38(char *, s8);
@@ -105,9 +105,9 @@ void func_09C253E8_game_sub(char *arg0)
     u.f.q = D_09CD06E8_game_sub;
     u.f.r = D_09CD06F0_game_sub;
     if (*(s32 *)(D_08A631A0 + 0xF7A574) == 4) {
-        func_0880E8F0(buf, D_09CD0710_game_sub, func_09A7B790(D_09B22D70, D_09B05CFE));
+        sprintf(buf, D_09CD0710_game_sub, func_09A7B790(D_09B22D70, D_09B05CFE));
     } else {
-        func_0880E8F0(buf, D_09CD0718_game_sub, func_09A7B790(D_09B22D70, D_09B05CFE));
+        sprintf(buf, D_09CD0718_game_sub, func_09A7B790(D_09B22D70, D_09B05CFE));
     }
     func_0882FA24(&box, &u.s, buf, 0, 0);
     func_0882F580(D_089CBBEC, &box, buf, -1, 0xFF, 0);

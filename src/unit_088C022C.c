@@ -27,8 +27,8 @@ extern u8 D_089B2C94[];
 extern u8 D_089B4DF8[];
 extern void memcpy(void *, void *, s32);
 extern void memset(void *, s32, s32);
-extern s32 func_0880BFF0(void *, void *, s32);
-extern void func_0880ED70(char *, char *);
+extern s32 memcmp(void *, void *, s32);
+extern void strcpy(char *, char *);
 extern char *func_08898694(s32, s32, s32);
 extern void func_08898748(s32, s32);
 extern s32 func_088C2BE0(char *, char *, char *);
@@ -51,7 +51,7 @@ s32 func_088C022C(char *arg0, char *buf, s32 nocopy) {
     memcpy(buf + 0x16A0DC, D_089B4DF8, 0x14);
     func_089040A0(buf, 0x16A0F0, digest);
     memcpy(buf + 0x16A0DC, &hdr, sizeof(Hdr));
-    if (func_0880BFF0(digest, hdr.digest, 0x14) == 0) {
+    if (memcmp(digest, hdr.digest, 0x14) == 0) {
         tmp = func_08898694(D_09A0B540, 0x17, 0x6800);
         memset(arg0 + 0x9B0, 0, 0xF0);
         for (i = 0, p = 0; i < 6; i++, p += 0x6810) {
@@ -80,5 +80,5 @@ void func_088C03CC(char *arg0, char *blk, s32 i) {
     t = (char **) (blk + (s32) e);
     t = &t[*(s32 *) (D_08A631A0 + 0xF7A574)];
     e = *t;
-    func_0880ED70(arg0 + i * 0x28 + 0x9B0, *(char **) (e + (s32) blk) + (s32) blk);
+    strcpy(arg0 + i * 0x28 + 0x9B0, *(char **) (e + (s32) blk) + (s32) blk);
 }

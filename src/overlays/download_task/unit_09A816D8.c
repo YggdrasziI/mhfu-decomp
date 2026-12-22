@@ -8,7 +8,7 @@ typedef unsigned int u32;
 
 extern char D_09A9DE20_download_task[];
 
-extern u32 func_0880EDF8(char *);
+extern u32 strlen(char *);
 extern void func_09A82570_download_task(s32, s32);
 extern s32 func_09A6D568_download_task(u8, u8, u16, u16, u16, u16, u32, u8, u8, u8, char *, char *,
                                        char *);
@@ -19,7 +19,7 @@ void func_09A816D8_download_task(u16 x0, u16 y0, u16 x1, u16 y1, char *title, ch
     if (kind > 0 && kind < 4 && max > 16) {
         max = 16;
     }
-    if (max < func_0880EDF8(text)) {
+    if (max < strlen(text)) {
         text = D_09A9DE20_download_task;
     }
     if (max > 0xFF) {

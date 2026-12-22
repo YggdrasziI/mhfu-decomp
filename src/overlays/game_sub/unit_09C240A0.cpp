@@ -60,7 +60,7 @@ extern u16 D_09B05D68[];
 extern u16 D_089AC876;
 
 extern char *func_09A7B790(s32, u16);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern void func_0882FA24(Out *, Box *, char *, s32, s32);
 extern s32 func_08853004(char *, char *, s16, s16);
 extern void func_0882F580(char *, Out *, char *, s32, s32, s32);
@@ -109,10 +109,10 @@ void func_09C240A0_game_sub(u8 mode, u8 col, u8 lv, s8 sel, s8 kind, u8 flag) {
     if (mode != 0) {
         box.x += 0x40;
         box.h = 0x10;
-        func_0880E8F0(buf, D_09CD0628_game_sub, str, k + 1);
+        sprintf(buf, D_09CD0628_game_sub, str, k + 1);
         func_0882FA24(&out, &box, buf, 0, 0);
     } else {
-        func_0880E8F0(buf, D_09CD0638_game_sub, func_09A7B790(D_09B22D70, D_09B05D76));
+        sprintf(buf, D_09CD0638_game_sub, func_09A7B790(D_09B22D70, D_09B05D76));
         func_0882FA24(&out, &box, buf, 0, 0);
         out.bx += 0x70;
         out.bw -= 0x70;

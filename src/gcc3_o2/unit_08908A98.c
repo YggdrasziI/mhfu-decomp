@@ -32,8 +32,8 @@ Block *func_08908AF0(Block *b, int type, int n) {
 }
 
 void func_08908B58(Alloc a, Free f) {
-    if (a == 0) a = func_0880B6B4;
-    if (f == 0) f = func_0880B6E0;
+    if (a == 0) a = malloc;
+    if (f == 0) f = free;
     D_089B9234[0] = a;
     D_089B9234[1] = a;
     D_089B9240[0] = f;
@@ -41,8 +41,8 @@ void func_08908B58(Alloc a, Free f) {
 }
 
 void func_08908B9C(Alloc a, Free f) {
-    if (a == 0) a = func_0880B6B4;
-    if (f == 0) f = func_0880B6E0;
+    if (a == 0) a = malloc;
+    if (f == 0) f = free;
     D_089B9238 = a;
     D_089B9244 = f;
 }

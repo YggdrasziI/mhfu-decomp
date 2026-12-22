@@ -74,7 +74,7 @@ extern char *D_08A631A8;
 extern u16 D_09B04E06;
 extern s32 D_09B22D70;
 
-extern void func_0880E8F0(char *, char *, ...);
+extern void sprintf(char *, char *, ...);
 extern void func_08819128(char *, s32, u16, s32);
 extern void func_088197A0(char *, s32, s32, s32, s32);
 extern s32 func_0882A9DC(char *, u16, u16, s32);
@@ -118,7 +118,7 @@ extern "C" void func_0883E4B8(char *p) {
         } else {
             char buf[64];
 
-            func_0880E8F0(buf, func_0885151C(D_089CC438, D_089AC84E), func_08851528(D_089CC438, *(u16 *)(p + 0x590)), lvl);
+            sprintf(buf, func_0885151C(D_089CC438, D_089AC84E), func_08851528(D_089CC438, *(u16 *)(p + 0x590)), lvl);
             func_0882FC50(p, (Frame *)&D_0893B11C, buf, 0xFF);
         }
     }

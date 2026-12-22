@@ -52,13 +52,13 @@ extern Layout *D_09AAE4D0_download_task;
 
 extern char D_09AA08C8_download_task[];
 
-extern int func_0880EB4C(char *, char *);
-extern int func_0880ED70(char *, char *);
+extern int strcat(char *, char *);
+extern int strcpy(char *, char *);
 
 void func_09A8D5E0_download_task(void) {
     D_09AAE4D0_download_task->word[0] = 0;
     if (D_09AAE4D0_download_task->unk6AB != 0) {
-        func_0880ED70(D_09AAE4D0_download_task->word, D_09AA08C8_download_task);
+        strcpy(D_09AAE4D0_download_task->word, D_09AA08C8_download_task);
     }
-    func_0880EB4C(D_09AAE4D0_download_task->word, D_09AAE4D0_download_task->unk59B);
+    strcat(D_09AAE4D0_download_task->word, D_09AAE4D0_download_task->unk59B);
 }

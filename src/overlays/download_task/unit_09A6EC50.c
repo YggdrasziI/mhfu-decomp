@@ -37,7 +37,7 @@ extern Browser *D_09AAD6E0_download_task;
 extern void func_09A94128_download_task(char **, char *);
 extern s32 func_09A66E38_download_task(char **);
 extern void *memset(void *, s32, u32);
-extern int func_0880ED04(char *, char *);
+extern int strcmp(char *, char *);
 
 void func_09A6EC50_download_task(void) {
     char *request;
@@ -64,7 +64,7 @@ void func_09A6EC50_download_task(void) {
                     if (names[j] == 0) {
                         break;
                     }
-                    if (func_0880ED04(names[j], D_09AAD8A8_download_task[i]->value) == 0) {
+                    if (strcmp(names[j], D_09AAD8A8_download_task[i]->value) == 0) {
                         D_09AAD8A8_download_task[i]->unk5 = 3;
                         i++;
                         goto retry;

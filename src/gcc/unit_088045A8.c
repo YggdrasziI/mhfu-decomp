@@ -4,6 +4,6 @@
  * (decomp.toml [compiler.dirs."src/gcc"]).
  */
 
-int func_088045A8(void) {
+int _getpid(void) {
     return -1;
 }

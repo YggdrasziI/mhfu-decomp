@@ -60,7 +60,7 @@ extern char D_09A9D958_download_task[];
 extern char D_09A9D980_download_task[];
 extern char D_09A9D990_download_task[];
 
-extern u32 func_0880EDF8(char *);
+extern u32 strlen(char *);
 extern s32 sceHttpCreateRequestWithURL(s32, s32, char *, unsigned long long);
 extern s32 sceHttpAddExtraHeader(s32, char *, char *, s32);
 extern s32 sceHttpSetRedirectCallback(s32, void *, void *);
@@ -92,7 +92,7 @@ void func_09A6A0E0_download_task(Job *job) {
                 return;
             }
         } else {
-            job->request = sceHttpCreateRequestWithURL(job->connection, method, job->url, func_0880EDF8(job->post));
+            job->request = sceHttpCreateRequestWithURL(job->connection, method, job->url, strlen(job->post));
             if (sceHttpAddExtraHeader(job->request, D_09A9D900_download_task, D_09A9D958_download_task, 0) < 0) {
                 job_fail(job, 3, 1);
                 return;

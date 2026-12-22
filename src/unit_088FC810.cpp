@@ -81,7 +81,7 @@ typedef struct {
 
 extern char *D_089CC438;
 
-extern s32 func_0880BFF0(void *, void *, s32);
+extern s32 memcmp(void *, void *, s32);
 extern void func_08854BAC(char *, char *);
 extern void func_0885128C(char *, s32);
 extern void memcpy(void *, void *, s32);
@@ -97,11 +97,11 @@ s32 func_088FC810(Box *arg0, char *arg1, char *arg2, char *arg3, s32 arg4, s32 a
     u16 *flags;
     char *rec;
 
-    if (func_0880BFF0(D_089CC438 + 0x679A0, arg2, 8) == 0) {
+    if (memcmp(D_089CC438 + 0x679A0, arg2, 8) == 0) {
         return 0;
     }
     for (i = 0; i < 10; i++) {
-        if (func_0880BFF0(arg0->slot[i].key, arg2, 8) == 0 && arg0->slot[i].unk14 == arg5) {
+        if (memcmp(arg0->slot[i].key, arg2, 8) == 0 && arg0->slot[i].unk14 == arg5) {
             flags = &((Slot *)arg0->slot)[i].flags;
             if ((*flags & 0x3F) != 0x3F) {
                 rec = (char *)&arg0->slot[i].rec;
@@ -114,7 +114,7 @@ s32 func_088FC810(Box *arg0, char *arg1, char *arg2, char *arg3, s32 arg4, s32 a
                 if ((*flags & 0x3F) == 0x3F) {
                     s = &arg0->slot[i];
                     for (j = 0; j < 0x60; j++) {
-                        if (func_0880BFF0(((Record *)(D_089CC438 + j * 0x1078 + 0x4A58))->unk248, arg2, 8) == 0) {
+                        if (memcmp(((Record *)(D_089CC438 + j * 0x1078 + 0x4A58))->unk248, arg2, 8) == 0) {
                             *(Record *)(D_089CC438 + j * 0x1078 + 0x4A58) = s->rec;
                             func_08854BAC(D_089CC438, D_089CC438 + j * 0x28 + 0x687D0);
                             func_0885128C(D_089CC438, j);
@@ -129,7 +129,7 @@ s32 func_088FC810(Box *arg0, char *arg1, char *arg2, char *arg3, s32 arg4, s32 a
                     }
                     for (m = 0; m < 10; m++) {
                         if (m != i) {
-                            if (func_0880BFF0(arg0->slot[m].key, arg0->slot[i].key, 8) == 0 && (arg0->slot[m].flags & 0x3F) == 0x3F) {
+                            if (memcmp(arg0->slot[m].key, arg0->slot[i].key, 8) == 0 && (arg0->slot[m].flags & 0x3F) == 0x3F) {
                                 arg0->slot[m].flags = 0;
                             }
                         }

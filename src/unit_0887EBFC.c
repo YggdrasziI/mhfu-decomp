@@ -29,7 +29,7 @@ extern u8 func_08854C5C(char *, u32);
 extern void func_0884FAC4(char *, u32);
 extern void memcpy(void *, void *, s32);
 extern char *func_0886BEA4(char *, s32);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern void func_08858904(char *, char *);
 
 void func_0887EBFC(char *arg0) {
@@ -171,6 +171,6 @@ void func_0887EBFC(char *arg0) {
             }
         }
     }
-    func_0880E8F0(D_08A62C7C + 0x6DE, func_0886BEA4(D_08A62C7C, 0));
+    sprintf(D_08A62C7C + 0x6DE, func_0886BEA4(D_08A62C7C, 0));
     func_08858904(D_089CC438, D_08A62C7C + 0x684);
 }

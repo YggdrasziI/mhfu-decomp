@@ -99,7 +99,7 @@ extern char *func_0889F4F0(void);
 extern char *func_0889F544(void);
 extern s32 func_0889F6A0(void);
 extern s32 func_0889FD08(char *);
-extern int func_0880D9EC(char *, ...);
+extern int printf(char *, ...);
 extern s32 func_088A00B0(char *);
 extern s32 func_088A00D0(void);
 extern s32 func_088A1500(void *);
@@ -193,9 +193,9 @@ s32 func_088A01D8(u8 *a, u8 *b, s32 m) {
             }
             break;
         default:
-            func_0880D9EC(D_089B2374);
-            func_0880D9EC(D_089B237C);
-            func_0880D9EC(D_089B239C);
+            printf(D_089B2374);
+            printf(D_089B237C);
+            printf(D_089B239C);
             break;
         }
         mask &= ~bit;
@@ -557,9 +557,9 @@ void func_088A0DB8(char *a) {
     func_088A13A4(a + 8);
     o = func_0889F544();
     if (o == 0) {
-        func_0880D9EC(D_089B2374);
-        func_0880D9EC(D_089B237C);
-        func_0880D9EC(D_089B23CC);
+        printf(D_089B2374);
+        printf(D_089B237C);
+        printf(D_089B23CC);
         return;
     }
     *(s32 *)(o + 0x8) = *(s32 *)(a + 0x1C);

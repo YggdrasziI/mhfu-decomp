@@ -8,7 +8,7 @@
  *
  * func_088A2498 is NonMatching (99.87 %): thread loop; optional per-sample
  * gain limiter on a double-buffered s16 block, then func_08897AE0 with values
- * scaled by func_0880816C / func_088084C4 of the same angle-like argument.
+ * scaled by cosf / sinf of the same angle-like argument.
  * The byte clear of cnt is written out with its own q/k locals after the
  * buffer and u assignments (this moves the counter to v0; 99.92 %).
  * Remaining (99.92 %): the t->unk98[t->unk28] address temporaries use v0
@@ -118,8 +118,8 @@ extern s32 D_09A0DA70;
 extern float D_089B24D0;
 extern s32 D_089B24D4;
 
-extern float func_0880816C(float);
-extern float func_088084C4(float);
+extern float cosf(float);
+extern float sinf(float);
 extern void func_088979B4(s32, s32, s32);
 extern int func_08897A08(s32, s32);
 extern void func_08897AE0(s32, s32, s32, char *);
@@ -285,9 +285,9 @@ s32 func_088A2498(s32 arg0, Mixer **arg1) {
                 u->unk74[3] = g3;
             }
             a = (float)t->unk74 / 127.0f * D_089B24D0;
-            x = (float)D_09A0DA70 * ((float)t->unk70 * func_0880816C(a)) / 127.0f;
+            x = (float)D_09A0DA70 * ((float)t->unk70 * cosf(a)) / 127.0f;
             func_08897AE0(t->unk24, x,
-                          (float)D_09A0DA70 * ((float)t->unk70 * func_088084C4(a)) / 127.0f,
+                          (float)D_09A0DA70 * ((float)t->unk70 * sinf(a)) / 127.0f,
                           t->unk98[t->unk28]);
             t->unk28 = (t->unk28 + 1) & 1;
         } else {

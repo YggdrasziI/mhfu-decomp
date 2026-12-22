@@ -27,7 +27,7 @@ extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_0884FB38(char *, s32);
 extern char *func_09A7B790(s32, u16);
 extern u8 func_088307BC(char *, char *);
-extern s32 func_0880BFF0(void *, void *, s32);
+extern s32 memcmp(void *, void *, s32);
 extern void memcpy(void *, void *, s32);
 extern void func_0889D8A8(s32, char *, s32, s32 *);
 extern void func_09AAEE70(char *, s32, s32, s32);
@@ -62,7 +62,7 @@ void func_0883AE3C(char *a, char *b) {
     p = D_089CC438 + 0x696FC;
     for (i = 0; i < 5; i++, p += 0x70) {
         if (*(s8 *)p != 0) {
-            if (func_0880BFF0(key, p + 0x60, 0x10) == 0) {
+            if (memcmp(key, p + 0x60, 0x10) == 0) {
                 found = 1;
             }
         }
@@ -70,7 +70,7 @@ void func_0883AE3C(char *a, char *b) {
     p = D_089CC438 + 0x69BEC;
     for (j = 0; j < 13; j++, p += 0x70) {
         if (*(s8 *)p != 0) {
-            if (func_0880BFF0(key, p + 0x60, 0x10) == 0) {
+            if (memcmp(key, p + 0x60, 0x10) == 0) {
                 found = 1;
             }
         } else if (j >= 3) {

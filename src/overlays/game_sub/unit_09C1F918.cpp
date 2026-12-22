@@ -29,7 +29,7 @@ extern s32 __ptmf_test(f32 *);
 extern void func_09A7BA50(s32, s32);
 extern s32 func_08855278(char *, s32);
 extern void func_088551F0(char *, s32);
-extern s32 func_0880BFF0(void *, void *, s32);
+extern s32 memcmp(void *, void *, s32);
 extern u8 func_08830728(char *, s8, s16, s16);
 extern s32 func_09C1FDF0_game_sub(char *);
 extern void func_09C26678_game_sub(char *);
@@ -51,7 +51,7 @@ void func_09C1F918_game_sub(char *arg0) {
                 e = D_089CC438 + i * 0x70 + 0x69BEC;
                 if (*(s8 *)e != 0
                     && *(u32 *)(e + 0x3C) + ((u64)*(u32 *)(e + 0x40) << 32) == 0xFFFFFFFFFULL
-                    && func_0880BFF0(D_089CC438 + 0x67758, e + 0x4E, 0x12) == 0) {
+                    && memcmp(D_089CC438 + 0x67758, e + 0x4E, 0x12) == 0) {
                     func_088551F0(D_089CC438, 0x2B);
                     func_08830728(D_089CBBEC, 7, 0x2B, 0);
                     break;

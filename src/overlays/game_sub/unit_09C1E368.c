@@ -31,7 +31,7 @@ extern u16 D_09B05300[];
 extern u16 D_09B04E08[];
 
 extern char *func_09A7B790(s32, u16);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern u8 func_08830850(char *, char *);
 
 void func_09C1E368_game_sub(char *arg0, u8 arg1)
@@ -40,6 +40,6 @@ void func_09C1E368_game_sub(char *arg0, u8 arg1)
     Rec *rec;
 
     rec = (Rec *)(D_089CC438 + 0x696F4);
-    func_0880E8F0(buf, func_09A7B790(D_09B22D70, D_09B04F48), func_09A7B790(D_09B22D70, D_09B05300[rec[arg1].a]), func_09A7B790(D_09B22D70, D_09B04E08[rec[arg1].b]));
+    sprintf(buf, func_09A7B790(D_09B22D70, D_09B04F48), func_09A7B790(D_09B22D70, D_09B05300[rec[arg1].a]), func_09A7B790(D_09B22D70, D_09B04E08[rec[arg1].b]));
     func_08830850(D_089CBBEC, buf);
 }

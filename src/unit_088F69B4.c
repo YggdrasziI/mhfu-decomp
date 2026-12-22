@@ -44,7 +44,7 @@ extern u8 D_089B8590[];
 extern char D_089B8598[];
 extern char D_089B85A0[];
 
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern void func_08825DA8(char *);
 extern int func_08827918(char *, s32, s32, char *, s32, s32);
 extern s32 func_0882A9DC(char *, u16, u16, s32);
@@ -95,7 +95,7 @@ void func_088F69B4(char *arg0, char *arg1, s32 arg2) {
     func_088912BC(D_08A631A8, 0x16, 0x2F, arg1);
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     func_08890E38(D_08A631A8, 0);
-    func_0880E8F0(arg0 + 0x88, D_089B8598, func_09A7B790(D_09B22D70, D_09B0556C), *(u8 *)(arg1 + 0x97) + 1);
+    sprintf(arg0 + 0x88, D_089B8598, func_09A7B790(D_09B22D70, D_09B0556C), *(u8 *)(arg1 + 0x97) + 1);
     func_08891474(D_08A631A8, 0x126, 0x12, arg0 + 0x88);
     for (j = 0, y = 0x4A, p = D_089B8590; j < 7; j++, y += 0x10, p++) {
         func_08891474(D_08A631A8, 0x6C, y, func_09A7B790(D_09B22D70, D_09B05576));

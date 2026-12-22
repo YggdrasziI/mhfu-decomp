@@ -30,7 +30,7 @@ extern void func_08827918(char *, s32, s32, char *, s32, s32);
 extern char *func_0885151C(char *, u16);
 extern char *func_09A6E348_arcade_task(char *, u16);
 extern void func_08890E38(char *, s8);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 
 void func_09A691C8_arcade_task(char *arg0, s8 arg1, s32 arg2) {
     char buf[0x80];
@@ -46,7 +46,7 @@ void func_09A691C8_arcade_task(char *arg0, s8 arg1, s32 arg2) {
     k = arg2 ? 8 : 0x6E;
     n = arg1;
     str = func_09A6E348_arcade_task(arg0, D_089B7E94[k]);
-    func_0880E8F0(buf, D_09A6E898_arcade_task, n + 1, str);
+    sprintf(buf, D_09A6E898_arcade_task, n + 1, str);
     func_08827918(D_089CBBEC, 0x16C, 0x10, buf, 0xE, 0x10);
     func_08890E38(D_08A631A8, 5);
     if (arg2) {

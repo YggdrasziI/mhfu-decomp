@@ -12,8 +12,8 @@ typedef unsigned int u32;
 
 extern s32 func_09A96750_download_task(s8);
 extern void func_09A79008_download_task(s32, s32, s16, s16, s16, s16, s16, s16, s16, s16);
-extern double func_08808024(double);
-extern s32 func_089065E0(double);
+extern double sin(double);
+extern s32 __fixdfsi(double);
 extern char *D_09AAD6E0_download_task;
 extern s32 D_09AAE4F0_download_task;
 
@@ -42,7 +42,7 @@ void func_09A96200_download_task(s32 time) {
             s32 c = *p;
             if (c != 0) {
                 s32 tex = func_09A96750_download_task(3);
-                func_09A79008_download_task(-1, tex, x, (s16)func_089065E0(6.0 * func_08808024(phase)) + 0xF2, 24, 24, (c - 1) * 24, 0x110, c * 24, 0x128);
+                func_09A79008_download_task(-1, tex, x, (s16)__fixdfsi(6.0 * sin(phase)) + 0xF2, 24, 24, (c - 1) * 24, 0x110, c * 24, 0x128);
             }
         }
     }

@@ -60,11 +60,11 @@ typedef struct Key {
 
 extern u8 D_09A9FA60_download_task[]; /* lower case */
 
-extern s32 func_0880EDF8(char *);
-extern s32 func_0880EFF8(char *, char *, u32);
+extern s32 strlen(char *);
+extern s32 strncmp(char *, char *, u32);
 
 s32 func_09A8D380_download_task(char *s, Key *key, u16 count) {
-    s32 len = (u16)func_0880EDF8(s);
+    s32 len = (u16)strlen(s);
     u16 i;
 
     for (i = 0; i < len; i++) {
@@ -72,7 +72,7 @@ s32 func_09A8D380_download_task(char *s, Key *key, u16 count) {
     }
     D_09AAE4D0_download_task->word[i] = 0;
     for (i = 0; i < count; i++, key++) {
-        if (func_0880EFF8(D_09AAE4D0_download_task->word, key->name, key->len) == 0) {
+        if (strncmp(D_09AAE4D0_download_task->word, key->name, key->len) == 0) {
             return key->id;
         }
     }

@@ -86,7 +86,7 @@ extern B6 D_09A29174;
 extern AB D_09A2917A;
 extern u8 D_09A2917E;
 
-extern s32 func_0880BFF0(void *, void *, s32);
+extern s32 memcmp(void *, void *, s32);
 extern void memset(void *, s32, s32);
 extern void func_088AEF64(RecC8 *);
 extern void func_088AEF98(Info14 *);
@@ -144,7 +144,7 @@ void func_088B4FAC(void) {
         err = 0x8031;
     } else if (D_09A28BF0 != port) {
         err = 0x8014;
-    } else if (func_0880BFF0(key, D_09A291BC, 0x12) != 0) {
+    } else if (memcmp(key, D_09A291BC, 0x12) != 0) {
         err = 0x8012;
     }
     if (err == 0) {

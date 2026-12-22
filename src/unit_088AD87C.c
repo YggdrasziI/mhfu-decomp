@@ -41,7 +41,7 @@ extern Buf D_09A1FC50;
 
 extern s32 func_088AAF28(s32, u8 *, u16 *, void *, s32);
 extern u32 func_088AD12C(u32);
-extern int func_0880BFF0(void *, void *, int);
+extern int memcmp(void *, void *, int);
 extern void memcpy(void *, const void *, s32);
 
 s32 func_088AD87C(s32 id, u8 *mac, u16 *port, void *out, s16 len) {
@@ -68,7 +68,7 @@ s32 func_088AD87C(s32 id, u8 *mac, u16 *port, void *out, s16 len) {
         e = t + 1;
         do {
             found = e;
-            if (e->active != 0 && func_0880BFF0(e, from, 6) == 0) {
+            if (e->active != 0 && memcmp(e, from, 6) == 0) {
                 break;
             }
             i++;

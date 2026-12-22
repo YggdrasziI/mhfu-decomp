@@ -61,8 +61,8 @@ extern Element *D_09AAD8A8_download_task[];
 extern u8 D_09AB6920_download_task;
 extern char D_09A9DB40_download_task[];
 
-extern int func_0880D9EC(char *, ...);
-extern u32 func_0880EDF8(char *);
+extern int printf(char *, ...);
+extern u32 strlen(char *);
 extern Element *func_09A96560_download_task(s32, s32);
 extern void func_09A6B5B8_download_task(void);
 extern void func_09A6B5C0_download_task(u16);
@@ -99,7 +99,7 @@ s32 func_09A6D568_download_task(u8 type, u8 kind, u16 x, u16 y, u16 x2, u16 y2, 
             }
         }
         if (idx == 0x2F7) {
-            func_0880D9EC(D_09A9DB40_download_task, idx);
+            printf(D_09A9DB40_download_task, idx);
             return -1;
         }
     }
@@ -128,7 +128,7 @@ s32 func_09A6D568_download_task(u8 type, u8 kind, u16 x, u16 y, u16 x2, u16 y2, 
         }
     }
     if (ok) {
-        len = func_0880EDF8(name);
+        len = strlen(name);
         if (len == 0) {
             E[idx]->name = G->text - 1;
         } else {
@@ -153,7 +153,7 @@ s32 func_09A6D568_download_task(u8 type, u8 kind, u16 x, u16 y, u16 x2, u16 y2, 
                 return -1;
             }
             E[idx]->value = G->text;
-            len = func_0880EDF8(value);
+            len = strlen(value);
             for (i = 0; i < len; i++) {
                 *G->text++ = value[i];
             }
@@ -166,7 +166,7 @@ s32 func_09A6D568_download_task(u8 type, u8 kind, u16 x, u16 y, u16 x2, u16 y2, 
             *G->text++ = 0;
             break;
         default:
-            len = func_0880EDF8(value);
+            len = strlen(value);
             if (len == 0) {
                 E[idx]->value = G->text - 1;
             } else {
@@ -182,7 +182,7 @@ s32 func_09A6D568_download_task(u8 type, u8 kind, u16 x, u16 y, u16 x2, u16 y2, 
                 }
                 *G->text++ = 0;
             }
-            len = func_0880EDF8(text);
+            len = strlen(text);
             if (type == 0xD && (kind == 2 || kind == 3 || kind == 5)) {
                 func_09A6CF78_download_task(&size, text, buf, x, y, x2, y2);
                 len = size;

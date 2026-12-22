@@ -88,7 +88,7 @@ extern u8 D_09AAE4C8_download_task; /* step */
 extern Reader D_09B795C0_download_task;
 
 extern void *memset(void *, s32, u32);
-extern u32 func_0880EDF8(char *);
+extern u32 strlen(char *);
 extern void func_09A878B0_download_task(s32);
 extern s32 func_09A87C58_download_task(u16);
 extern void func_09A81018_download_task(void);
@@ -110,7 +110,7 @@ s32 func_09A88130_download_task(char *text, u16 arg1, s32 arg2) {
         D_09AAE4D0_download_task->pageW = 0x1D0;
         D_09AAE4D0_download_task->width = 0x1D0;
         D_09AAE4D0_download_task->src = text;
-        D_09AAE4D0_download_task->srcEnd = D_09AAE4D0_download_task->src + func_0880EDF8(text);
+        D_09AAE4D0_download_task->srcEnd = D_09AAE4D0_download_task->src + strlen(text);
         func_09A878B0_download_task(-10);
         D_09AAE4D0_download_task->unkDD6A = arg2;
         D_09AAE4D0_download_task->unkEEBE = 0x2EF;

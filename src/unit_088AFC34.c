@@ -23,9 +23,9 @@ extern G1FDE0 D_09A1FDE0;
 extern char D_09A201F0;
 extern char D_09A202C0;
 
-extern int func_0880BFF0(void *, void *, int);
+extern int memcmp(void *, void *, int);
 extern int memcpy(void *, void *, s32);
-extern int func_0880C1A8(void *, void *, s32);
+extern int memmove(void *, void *, s32);
 extern s32 func_088AD87C(void *, char *, u16 *, void *, s16);
 
 u8 *func_088AFC34(void *arg0, s32 arg1, s32 *arg2) {
@@ -45,7 +45,7 @@ u8 *func_088AFC34(void *arg0, s32 arg1, s32 *arg2) {
         }
         D_09A28518 -= len;
         if (D_09A28518 != 0) {
-            func_0880C1A8(buf, &D_09A1FDE0.words[len], D_09A28518);
+            memmove(buf, &D_09A1FDE0.words[len], D_09A28518);
             if (D_09A28518 < ((buf[4] << 8) | buf[5]) + 0x14) {
                 *arg2 = -1;
                 return 0;
@@ -64,11 +64,11 @@ u8 *func_088AFC34(void *arg0, s32 arg1, s32 *arg2) {
             *arg2 = n;
             return 0;
         }
-        if (func_0880BFF0(&D_09A201F0, from, 6) == 0) {
+        if (memcmp(&D_09A201F0, from, 6) == 0) {
             continue;
         }
-        if (func_0880BFF0(buf + 0xA, any, 6) != 0 &&
-            func_0880BFF0(&D_09A201F0, buf + 0xA, 6) != 0) {
+        if (memcmp(buf + 0xA, any, 6) != 0 &&
+            memcmp(&D_09A201F0, buf + 0xA, 6) != 0) {
             continue;
         }
         if (type != arg1) {

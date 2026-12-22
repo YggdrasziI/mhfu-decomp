@@ -35,8 +35,8 @@ extern char *D_08A631A8;
 extern char *D_089CC438;
 extern u16 D_089AD050;
 
-extern char *func_0880EBF0(char *, s32);
-extern void func_0880F178(char *, char *, s32);
+extern char *strchr(char *, s32);
+extern void strncpy(char *, char *, s32);
 extern s32 func_08890F70(char *, char *);
 extern char *func_0885151C(char *, u16);
 
@@ -77,11 +77,11 @@ void func_09C2B730_game_sub(Box *b, u8 flags, char *text, u8 size) {
     maxw = 0;
     if (*text != 0) {
         do {
-            nl = func_0880EBF0(text, 10);
+            nl = strchr(text, 10);
             lines++;
             if (nl != 0) {
                 len = nl - p;
-                func_0880F178(buf, p, len);
+                strncpy(buf, p, len);
                 buf[len] = 0;
                 w = func_08890F70(D_08A631A8, buf);
                 text = nl + 1;

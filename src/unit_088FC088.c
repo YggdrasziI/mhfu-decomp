@@ -43,7 +43,7 @@ extern char D_089B86F4[];
 extern char D_089B8670[];
 extern char *func_0885151C(char *, u16);
 extern void func_08891474(char *, s16, s16, char *, ...);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern void func_0887D02C(s32, s32, char *, s32);
 extern void func_08891700(char *, s16, s16, char *, ...);
 extern void func_0882A9DC(char *, u16, u16, s32);
@@ -59,9 +59,9 @@ void func_088FC088(char *buf, s32 x, s32 y, Base *base, s32 idx) {
             func_08891474(D_08A631A8, x, y, func_0885151C(D_089CC438, D_089AC8E4));
         }
         if (base->ents[idx].count > 0) {
-            func_0880E8F0(buf + 0x88, D_089B86E8, base->ents[idx].a / 10, base->ents[idx].a % 10);
+            sprintf(buf + 0x88, D_089B86E8, base->ents[idx].a / 10, base->ents[idx].a % 10);
             func_0887D02C(x + 0x12A, y, buf + 0x88, 0xE);
-            func_0880E8F0(buf + 0x88, D_089B86E8, base->ents[idx].b / 10, base->ents[idx].b % 10);
+            sprintf(buf + 0x88, D_089B86E8, base->ents[idx].b / 10, base->ents[idx].b % 10);
             func_0887D02C(x + 0xC4, y, buf + 0x88, 0xE);
             func_08891700(D_08A631A8, 0xF6, y, D_089B86F0);
         } else {
@@ -70,7 +70,7 @@ void func_088FC088(char *buf, s32 x, s32 y, Base *base, s32 idx) {
             func_0887D02C(x + 0xC4, y, s, 0xE);
             func_08891700(D_08A631A8, 0xF6, y, D_089B86F0);
         }
-        func_0880E8F0(buf + 0x88, D_089B8670, base->ents[idx].count);
+        sprintf(buf + 0x88, D_089B8670, base->ents[idx].count);
         func_0887D02C(x + 0x178, y, buf + 0x88, 0xE);
         if (base->ents[idx].count > 0) {
             if (base->ents[idx].k1 >= 2) {

@@ -138,9 +138,9 @@ extern char D_09AEBD40_download_task[];
 
 extern void memset(void *, s32, s32);
 extern void memcpy(void *, const void *, u32);
-extern int func_0880E8F0(char *, char *, ...);
-extern u32 func_0880EDF8(char *);
-extern void func_0880F178(char *, char *, s32);
+extern int sprintf(char *, char *, ...);
+extern u32 strlen(char *);
+extern void strncpy(char *, char *, s32);
 extern Entry *func_09A65810_download_task(Entry *, char *);
 extern Entry *func_09A65940_download_task(Entry *, char *);
 extern void func_09A68570_download_task(void);
@@ -609,9 +609,9 @@ s32 func_09A66A60_download_task(char *key, char *value) {
     u32 keyLen;
     u32 valueLen;
 
-    pos = func_0880EDF8(D_09ACED40_download_task);
-    keyLen = func_0880EDF8(key);
-    valueLen = func_0880EDF8(value);
+    pos = strlen(D_09ACED40_download_task);
+    keyLen = strlen(key);
+    valueLen = strlen(value);
     if ((s32)(valueLen + (pos + keyLen) + 2) > 0xFFF) {
         return -1;
     }
@@ -625,14 +625,14 @@ s32 func_09A66A60_download_task(char *key, char *value) {
     }
     if (func_09A65BE0_download_task(func_09A667A0_download_task(), 8)) {
         memset(buf, 0, 0x100);
-        func_0880F178(buf, key, 0xFF);
+        strncpy(buf, key, 0xFF);
         func_09A95100_download_task(buf, 0x100);
         pos += func_09A94EE0_download_task(&D_09ACED40_download_task[pos], buf, 0x1000 - pos);
         D_09ACED40_download_task[pos] = '=';
         pos++;
         D_09ACED40_download_task[pos] = 0;
         memset(buf, 0, 0x100);
-        func_0880F178(buf, value, 0xFF);
+        strncpy(buf, value, 0xFF);
         func_09A95100_download_task(buf, 0x100);
         pos += func_09A94EE0_download_task(&D_09ACED40_download_task[pos], buf, 0x1000 - pos);
         D_09ACED40_download_task[pos] = 0;
@@ -649,25 +649,25 @@ s32 func_09A66A60_download_task(char *key, char *value) {
 }
 
 s32 func_09A66C68_download_task(char *name, char *value) {
-    u32 nameLen = func_0880EDF8(name);
-    u32 valueLen = func_0880EDF8(value);
+    u32 nameLen = strlen(name);
+    u32 valueLen = strlen(value);
 
     if (valueLen + (D_09AAE508_download_task + nameLen) + 0x34 > 0x8400) {
         return -1;
     }
-    D_09AAE508_download_task += func_0880E8F0(D_09AAE510_download_task + D_09AAE508_download_task,
+    D_09AAE508_download_task += sprintf(D_09AAE510_download_task + D_09AAE508_download_task,
                                               D_09A99B58_download_task, D_09A99B90_download_task, name, value);
     return D_09AAE508_download_task;
 }
 
 s32 func_09A66D10_download_task(char *arg0, s32 arg1, char *arg2, char *arg3) {
-    u32 len = func_0880EDF8(arg2);
-    u32 len2 = func_0880EDF8(arg3);
+    u32 len = strlen(arg2);
+    u32 len2 = strlen(arg3);
 
     if (arg1 + (len2 + (D_09AAE508_download_task + len) + 0x67) > 0x8400) {
         return -1;
     }
-    D_09AAE508_download_task += func_0880E8F0(D_09AAE510_download_task + D_09AAE508_download_task, D_09A99BB8_download_task, D_09A99B90_download_task, arg2, arg3);
+    D_09AAE508_download_task += sprintf(D_09AAE510_download_task + D_09AAE508_download_task, D_09A99BB8_download_task, D_09A99B90_download_task, arg2, arg3);
     memcpy(D_09AAE510_download_task + D_09AAE508_download_task, arg0, arg1);
     D_09AAE508_download_task += arg1;
     return D_09AAE508_download_task;

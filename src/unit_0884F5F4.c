@@ -6,7 +6,7 @@
 typedef int s32;
 
 extern char D_0899A1B8;
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern void func_0884F670(s32, s32);
 extern int sceIoDclose(s32);
 extern s32 sceIoDopen(char *);
@@ -16,7 +16,7 @@ void func_0884F5F4(s32 arg0, s32 arg1) {
     s32 temp_v0;
 
     if (arg1 == 0x80010002) {
-        func_0880E8F0(sp10, &D_0899A1B8);
+        sprintf(sp10, &D_0899A1B8);
         temp_v0 = sceIoDopen(sp10);
         if (temp_v0 >= 0) {
             sceIoDclose(temp_v0);

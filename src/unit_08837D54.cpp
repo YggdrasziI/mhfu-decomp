@@ -42,7 +42,7 @@ extern Rec12 D_08939850[];
 
 extern s32 func_08838004(char *);
 extern char *func_09A7B790(s32, u16);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E38(char *, s8);
 extern void func_08890DFC(char *, s16, s16);
@@ -70,13 +70,13 @@ void func_08837D54(char *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
     }
     switch (n) {
     case 0:
-        func_0880E8F0(text, &D_0893B278, arg3 + 1, func_09A7B790(D_09B22D70, D_09B04E1E), arg4);
+        sprintf(text, &D_0893B278, arg3 + 1, func_09A7B790(D_09B22D70, D_09B04E1E), arg4);
         break;
     case 1:
-        func_0880E8F0(text, &D_0893B280, arg3 + 1, func_09A7B790(D_09B22D70, D_09B04E1E), arg4);
+        sprintf(text, &D_0893B280, arg3 + 1, func_09A7B790(D_09B22D70, D_09B04E1E), arg4);
         break;
     case 2:
-        func_0880E8F0(text, &D_0893B28C, arg3 + 1, func_09A7B790(D_09B22D70, D_09B04E1E), arg4);
+        sprintf(text, &D_0893B28C, arg3 + 1, func_09A7B790(D_09B22D70, D_09B04E1E), arg4);
         break;
     }
     func_08890DE8(D_08A631A8, 0xE, 0xE);

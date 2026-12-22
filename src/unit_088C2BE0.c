@@ -26,8 +26,8 @@ typedef struct {
 
 extern char D_089B4F08[];
 
-extern s32 func_0880BFF0(void *, void *, s32);
-extern void func_0880ED70(char *, char *);
+extern s32 memcmp(void *, void *, s32);
+extern void strcpy(char *, char *);
 extern void func_088C2B54(Dec *, s32, u16);
 extern void func_088C2CE0(Dec *, void *, u16 *, s32, s32, u32);
 extern void func_089040A0(char *, s32, u8 *);
@@ -48,9 +48,9 @@ u32 func_088C2BE0(Dec *arg0, char *out, u16 *key) {
     func_088C2CE0(arg0, &hdr, key, 0, 8, sizeof(BlkHdr));
     if (hdr.len < 0x6800) {
         func_088C2CE0(arg0, out, key, 0, 0x20, hdr.len);
-        func_0880ED70(out + hdr.len, D_089B4F08);
+        strcpy(out + hdr.len, D_089B4F08);
         func_089040A0(out, hdr.len + 0x10, digest);
-        if (func_0880BFF0(digest, hdr.digest, 0x14) == 0) {
+        if (memcmp(digest, hdr.digest, 0x14) == 0) {
             return hdr.len;
         }
     }

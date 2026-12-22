@@ -70,7 +70,7 @@ extern char **D_09B03F54_lobby_task;
 extern char D_09B049D8_lobby_task;
 extern char *D_08A631A0;
 
-extern int func_0880ED70(char *, char *);
+extern int strcpy(char *, char *);
 extern Quest *func_09A88328_lobby_task(Board *, u16);
 extern Quest *func_09A88400_lobby_task(Board *, u16);
 
@@ -103,13 +103,13 @@ static inline Quest *load_extra(Board *o, u16 id) {
         D_09B03F6C_lobby_task = 0;
         D_09B03F6E_lobby_task = 0;
         d = D_09B03F54_lobby_task;
-        func_0880ED70(*d++, &D_09B049D8_lobby_task);
-        func_0880ED70(*d++, &D_09B049D8_lobby_task);
-        func_0880ED70(*d++, &D_09B049D8_lobby_task);
-        func_0880ED70(*d++, &D_09B049D8_lobby_task);
+        strcpy(*d++, &D_09B049D8_lobby_task);
+        strcpy(*d++, &D_09B049D8_lobby_task);
+        strcpy(*d++, &D_09B049D8_lobby_task);
+        strcpy(*d++, &D_09B049D8_lobby_task);
         e = d;
-        func_0880ED70(*e++, &D_09B049D8_lobby_task);
-        func_0880ED70(*e, &D_09B049D8_lobby_task);
+        strcpy(*e++, &D_09B049D8_lobby_task);
+        strcpy(*e, &D_09B049D8_lobby_task);
     } else {
         r = (Quest *)&D_09B03F40_lobby_task;
         D_09B03F40_lobby_task = q->flags;
@@ -132,13 +132,13 @@ static inline Quest *load_extra(Board *o, u16 id) {
         D_09B03F6E_lobby_task = q->unk2E;
         t = (s32 *)(*(char **)(q->text + o->extra + *(s32 *)(D_08A631A0 + 0xF7A574) * 4) + o->extra);
         d = D_09B03F54_lobby_task;
-        func_0880ED70(*d++, (char *)(t[0] + o->extra));
-        func_0880ED70(*d++, (char *)(t[1] + o->extra));
-        func_0880ED70(*d++, (char *)(t[2] + o->extra));
-        func_0880ED70(*d++, (char *)(t[3] + o->extra));
+        strcpy(*d++, (char *)(t[0] + o->extra));
+        strcpy(*d++, (char *)(t[1] + o->extra));
+        strcpy(*d++, (char *)(t[2] + o->extra));
+        strcpy(*d++, (char *)(t[3] + o->extra));
         e = d;
-        func_0880ED70(*e++, (char *)(t[4] + o->extra));
-        func_0880ED70(*e, (char *)(t[5] + o->extra));
+        strcpy(*e++, (char *)(t[4] + o->extra));
+        strcpy(*e, (char *)(t[5] + o->extra));
     }
     return r;
 }
@@ -172,13 +172,13 @@ static inline Quest *load_base(Board *o, u16 id) {
         D_09B03F6C_lobby_task = 0;
         D_09B03F6E_lobby_task = 0;
         d = D_09B03F54_lobby_task;
-        func_0880ED70(*d++, &D_09B049D8_lobby_task);
-        func_0880ED70(*d++, &D_09B049D8_lobby_task);
-        func_0880ED70(*d++, &D_09B049D8_lobby_task);
-        func_0880ED70(*d++, &D_09B049D8_lobby_task);
+        strcpy(*d++, &D_09B049D8_lobby_task);
+        strcpy(*d++, &D_09B049D8_lobby_task);
+        strcpy(*d++, &D_09B049D8_lobby_task);
+        strcpy(*d++, &D_09B049D8_lobby_task);
         e = d;
-        func_0880ED70(*e++, &D_09B049D8_lobby_task);
-        func_0880ED70(*e, &D_09B049D8_lobby_task);
+        strcpy(*e++, &D_09B049D8_lobby_task);
+        strcpy(*e, &D_09B049D8_lobby_task);
     } else {
         r = (Quest *)&D_09B03F40_lobby_task;
         D_09B03F40_lobby_task = q->flags;
@@ -201,13 +201,13 @@ static inline Quest *load_base(Board *o, u16 id) {
         D_09B03F6E_lobby_task = q->unk2E;
         t = (s32 *)(*(char **)(q->text + o->base + *(s32 *)(D_08A631A0 + 0xF7A574) * 4) + o->base);
         d = D_09B03F54_lobby_task;
-        func_0880ED70(*d++, (char *)(t[0] + o->base));
-        func_0880ED70(*d++, (char *)(t[1] + o->base));
-        func_0880ED70(*d++, (char *)(t[2] + o->base));
-        func_0880ED70(*d++, (char *)(t[3] + o->base));
+        strcpy(*d++, (char *)(t[0] + o->base));
+        strcpy(*d++, (char *)(t[1] + o->base));
+        strcpy(*d++, (char *)(t[2] + o->base));
+        strcpy(*d++, (char *)(t[3] + o->base));
         e = d;
-        func_0880ED70(*e++, (char *)(t[4] + o->base));
-        func_0880ED70(*e, (char *)(t[5] + o->base));
+        strcpy(*e++, (char *)(t[4] + o->base));
+        strcpy(*e, (char *)(t[5] + o->base));
     }
     return r;
 }

@@ -82,7 +82,7 @@ extern s16 D_09B0B1DC_lobby_task;
 extern s16 D_09B0B1DE_lobby_task;
 extern s16 D_09B0B1E0_lobby_task;
 
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
 extern void func_0882FB38(char *, Box *, u16, u16, s32, s32);
 extern void func_08831338(char *, s32, s32, s32, s32, s32, s32, s32, u8);
@@ -131,7 +131,7 @@ void func_09AE9BD8_lobby_task(char *self, u16 *slots, s32 page, s32 sel, s32 cou
     if (flags & 2) {
         box.color = 0x80808080;
     }
-    func_0880E8F0(buf, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05C68_lobby_task), page + 1);
+    sprintf(buf, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05C68_lobby_task), page + 1);
     func_0882F580(D_089CBBEC, &box, buf, sel, 0xFF, 0);
     if (flags & 1) {
         func_0882FB38(D_089CBBEC, &box, page, count, 0, 0);

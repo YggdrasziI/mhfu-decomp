@@ -27,7 +27,7 @@ extern char D_0899A19C;
 extern "C" {
 
 extern void memset(void *, s32, s32);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern s32 sceIoOpen(char *, s32, s32);
 extern s32 sceIoClose(s32);
 extern s32 sceKernelDelayThreadCB(u32);
@@ -48,7 +48,7 @@ s32 func_0884F2E0(char *p, u16 idx, s32 part) {
     opt.mpiddata = part;
     opt.position = 0;
     name = *(char **)((char *)(idx * 4) + (s32)p + 0x2AC0);
-    func_0880E8F0(p + 0x101C, &D_0899A19C, *(char **)(p + 0x1018) + (s32)name,
+    sprintf(p + 0x101C, &D_0899A19C, *(char **)(p + 0x1018) + (s32)name,
                   ((V18 *)p)->vfunc_18(idx));
     while (1) {
         fd = sceIoOpen(p + 0x101C, 1, 0);

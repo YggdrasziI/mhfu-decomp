@@ -14,7 +14,7 @@ typedef unsigned int u32;
 extern s32 D_089CBBE8;
 extern char D_089AD274[];
 
-extern void func_0880F178(char *, char *, s32);
+extern void strncpy(char *, char *, s32);
 extern void memset(void *, s32, s32);
 extern char *func_08894B0C(char *, char *, s16 *, s32, s32);
 extern int func_0889134C(char *, char *, ...);
@@ -22,7 +22,7 @@ extern void func_08890DFC(char *, s16, s32);
 extern void func_08890E38(char *, s8);
 extern void func_08894EE4(char *, char *, s16, s32);
 extern s32 func_088169FC(s32, char *);
-extern void func_0880EF34(char *, char *, s32);
+extern void strncat(char *, char *, s32);
 extern void func_08895220(char *, s16, s32, u8, s8, s16);
 extern s32 func_08891B5C(char *, char *);
 extern s32 func_08816930(s32, s32);
@@ -59,7 +59,7 @@ void func_088921FC(char *arg0, s32 arg1, char *arg2) {
     bufs[0] = buf0;
     mode = 0;
     cur = 0;
-    func_0880F178(buf0, arg2, 0x300);
+    strncpy(buf0, arg2, 0x300);
     buf0[0x2FF] = 0;
     memset(buf1, 0, 0x300);
     x0 = *(s16 *) (arg0 + 0x120);
@@ -97,7 +97,7 @@ void func_088921FC(char *arg0, s32 arg1, char *arg2) {
                 slot = &bufs[cur];
                 func_08894EE4(arg0, *slot, code & 0xFF, 1);
                 n = func_088169FC(D_089CBBE8, *slot);
-                func_0880EF34(*slot, p, 0x300 - n);
+                strncat(*slot, p, 0x300 - n);
                 p = *slot;
                 p[0x2FF] = 0;
                 continue;

@@ -11,7 +11,7 @@ extern char D_089B9168;
 extern char D_09B056D0;
 extern char D_09B05A18;
 extern s32 D_09B22D70;
-extern int func_0880EB4C(s8 *, char *);
+extern int strcat(s8 *, char *);
 extern char *func_09A7B790(s32, u16);
 
 void func_08901924(s32 arg0, s8 *arg1, char *arg2) {
@@ -21,23 +21,23 @@ void func_08901924(s32 arg0, s8 *arg1, char *arg2) {
         *arg1 = 0;
         temp_v1 = *(u16 *)arg2;
         if (temp_v1 != 0) {
-            func_0880EB4C(arg1, func_09A7B790(D_09B22D70, ((u16 *)&D_09B056D0)[temp_v1]));
+            strcat(arg1, func_09A7B790(D_09B22D70, ((u16 *)&D_09B056D0)[temp_v1]));
         }
         if (*(u16 *)(arg2 + 2) != 0) {
             if (*(u16 *)arg2 != 0) {
-                func_0880EB4C(arg1, &D_089B9168);
+                strcat(arg1, &D_089B9168);
             }
-            func_0880EB4C(arg1, func_09A7B790(D_09B22D70, ((u16 *)&D_09B05A18)[*(u16 *)(arg2 + 2)]));
+            strcat(arg1, func_09A7B790(D_09B22D70, ((u16 *)&D_09B05A18)[*(u16 *)(arg2 + 2)]));
         }
         if (*(u16 *)(arg2 + 4) != 0) {
             if (*(u16 *)(arg2 + 2) != 0) {
-                func_0880EB4C(arg1, &D_089B9168);
+                strcat(arg1, &D_089B9168);
             } else {
                 if (*(u16 *)arg2 != 0) {
-                    func_0880EB4C(arg1, &D_089B9168);
+                    strcat(arg1, &D_089B9168);
                 }
             }
-            func_0880EB4C(arg1, func_09A7B790(D_09B22D70, ((u16 *)&D_09B056D0)[*(u16 *)(arg2 + 4)]));
+            strcat(arg1, func_09A7B790(D_09B22D70, ((u16 *)&D_09B056D0)[*(u16 *)(arg2 + 4)]));
         }
     }
 }

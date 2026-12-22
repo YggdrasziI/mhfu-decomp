@@ -8,7 +8,7 @@
 #include "unk_peer.h"
 
 extern int memcpy(void *, void *, s32);
-extern int func_0880C1A8(void *, void *, s32);
+extern int memmove(void *, void *, s32);
 extern s32 func_088AD0D4(s32);
 extern s32 func_088AAFA4(s32, char *, u16, Packet *, s16);
 extern s32 func_088A8048(Session *, char *, s32, s32);
@@ -84,7 +84,7 @@ s32 func_088A7860(Session *arg0) {
         func_088A8048(arg0, g->buf, off, 3);
         rem = g->pos - off;
         if (rem > 0) {
-            func_0880C1A8(g->buf, g->buf + off, rem);
+            memmove(g->buf, g->buf + off, rem);
         }
         g->pos = rem;
     }

@@ -67,7 +67,7 @@ extern void func_09A7BA50_lobby_task(char *, s32);
 extern char *func_09A7B790_lobby_task(char *, u16);
 extern void func_09C2B730(char *, u8, char *, u8);
 extern void func_09A7B178_lobby_task(char *, s32);
-extern int func_0880E8F0(char *, char *, ...);
+extern int sprintf(char *, char *, ...);
 extern Room *func_09A8F678_lobby_task(Menu *);
 extern s32 func_09A8F798_lobby_task(Menu *);
 
@@ -106,7 +106,7 @@ s32 func_09A8F4B8_lobby_task(Menu *o) {
     r = func_09A8F678_lobby_task(o);
     a = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04E08_lobby_task[r->count]);
     b = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04E1E_lobby_task);
-    func_0880E8F0(o->text, D_09B04BE0_lobby_task, a, b,
+    sprintf(o->text, D_09B04BE0_lobby_task, a, b,
                   func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04E08_lobby_task[r->max]));
     return 2;
 }

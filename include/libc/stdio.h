@@ -5,15 +5,15 @@
 
 typedef struct FILE FILE;
 
-/* stderr is a field of the structure func_0880B368 returns (seen in zlib's z_error) */
+/* stderr is a field of the structure __getreent returns (seen in zlib's z_error) */
 typedef struct LibcReent {
     int unk0[3];
     FILE *err;
 } LibcReent;
 
-LibcReent *func_0880B368(void);
+LibcReent *__getreent(void);
 
-#define stderr (func_0880B368()->err)
+#define stderr (__getreent()->err)
 
 int fprintf(FILE *, const char *, ...);
 

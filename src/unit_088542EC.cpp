@@ -66,7 +66,7 @@ extern "C" {
 
 extern char *D_089CC438;
 
-extern s32 func_0880BFF0(void *, void *, s32);
+extern s32 memcmp(void *, void *, s32);
 extern void func_08854BAC(char *, char *);
 extern void func_0885128C(char *, s32);
 
@@ -74,8 +74,8 @@ s32 func_088542EC(Obj *arg0, Rec *arg1) {
     s32 i;
 
     for (i = 0; i < 0x60; i++) {
-        if (func_0880BFF0(arg0->recs[i].name, arg1->name, 0x12) == 0 &&
-            func_0880BFF0(arg0->recs[i].unk248, arg1->unk248, 8) == 0) {
+        if (memcmp(arg0->recs[i].name, arg1->name, 0x12) == 0 &&
+            memcmp(arg0->recs[i].unk248, arg1->unk248, 8) == 0) {
             arg0->recs[i] = *arg1;
             func_08854BAC((char *)arg0, (char *)arg0 + i * 40 + 0x687D0);
             func_0885128C((char *)arg0, i);

@@ -68,8 +68,8 @@ extern u8 D_09AB6918_download_task;
 
 extern void *memset(void *, s32, u32);
 extern void *memcpy(void *, const void *, u32);
-extern s32 func_0880EFF8(char *, char *, u32);
-extern char *func_0880F394(char *, char *);
+extern s32 strncmp(char *, char *, u32);
+extern char *strstr(char *, char *);
 extern s32 func_09A8D380_download_task(char *, Keyword *, u16);
 extern s32 func_09A869D8_download_task(char *, s32);
 extern s32 func_09A86AC8_download_task(s32 *, u8 *);
@@ -96,14 +96,14 @@ void func_09A86B80_download_task(void) {
             return;
         }
         key = func_09A8D380_download_task(text, D_09A9E0D0_download_task, 0x15);
-        p = (u8 *)func_0880F394(text, D_09A9E178_download_task);
+        p = (u8 *)strstr(text, D_09A9E178_download_task);
         if (p == 0) {
             continue;
         }
         word[0] = D_09A9FA60_download_task[p[1]];
         word[1] = D_09A9FA60_download_task[p[2]];
         on = 0;
-        if (func_0880EFF8(word, D_09A9E180_download_task, 2) == 0) {
+        if (strncmp(word, D_09A9E180_download_task, 2) == 0) {
             on = 1;
         }
         switch (key) {
@@ -125,7 +125,7 @@ void func_09A86B80_download_task(void) {
                 } else if (p[3] == ';') {
                     p += 4;
                     for (i = 0; i < D_09AB6918_download_task; i++) {
-                        p = (u8 *)func_0880F394((char *)p, D_09A9E188_download_task);
+                        p = (u8 *)strstr((char *)p, D_09A9E188_download_task);
                         if (p == 0) {
                             return;
                         }

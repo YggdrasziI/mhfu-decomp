@@ -5,8 +5,8 @@
  */
 
 typedef struct { char pad[0xA8]; unsigned long long rand_next; } R;
-extern R *func_0880B368(void);
+extern R *__getreent(void);
 
 void func_0880DA44(unsigned int seed) {
-    func_0880B368()->rand_next = seed;
+    __getreent()->rand_next = seed;
 }
