@@ -9,19 +9,19 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 </style>
 <rect class="bg" x="0" y="0" width="1000" height="1316" rx="6"/>
 <text class="t b h" x="12" y="26">Monster Hunter Freedom Unite (ULES01213)</text>
-<text class="m" x="988" y="26" text-anchor="end">commit 90c572c</text>
+<text class="m" x="988" y="26" text-anchor="end">commit c0f4dd5</text>
 <text class="t b" x="12" y="60">Code</text>
 <rect class="todo" x="150" y="48" width="440" height="14" rx="3"/>
-<rect class="fuzzy" x="150" y="48" width="428.3" height="14" rx="2"/>
-<rect class="perfect" x="150" y="48" width="426.4" height="14" rx="2"/>
-<rect class="linked" x="150" y="48" width="426.3" height="14" rx="2"/>
-<text class="t" x="988" y="60" text-anchor="end"><tspan class="b">96.91 %</tspan> (5,620,828 / 5,799,884 bytes)</text>
+<rect class="fuzzy" x="150" y="48" width="429.7" height="14" rx="2"/>
+<rect class="perfect" x="150" y="48" width="427.8" height="14" rx="2"/>
+<rect class="linked" x="150" y="48" width="427.7" height="14" rx="2"/>
+<text class="t" x="988" y="60" text-anchor="end"><tspan class="b">97.23 %</tspan> (5,639,148 / 5,799,884 bytes)</text>
 <text class="t b" x="12" y="86">Data</text>
 <rect class="todo" x="150" y="74" width="440" height="14" rx="3"/>
 <rect class="fuzzy" x="150" y="74" width="435.0" height="14" rx="2"/>
 <rect class="perfect" x="150" y="74" width="435.0" height="14" rx="2"/>
 <rect class="linked" x="150" y="74" width="435.0" height="14" rx="2"/>
-<text class="t" x="988" y="86" text-anchor="end"><tspan class="b">98.86 %</tspan> (2,287,229 / 2,313,601 bytes)</text>
+<text class="t" x="988" y="86" text-anchor="end"><tspan class="b">98.86 %</tspan> (2,287,245 / 2,313,601 bytes)</text>
 <rect class="linked" x="12" y="102" width="12" height="12" rx="2"/>
 <text class="m" x="30" y="112">linked from source</text>
 <rect class="perfect" x="162" y="102" width="12" height="12" rx="2"/>
@@ -31,7 +31,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <rect class="todo" x="387" y="102" width="12" height="12" rx="2"/>
 <text class="m" x="405" y="112">not matched</text>
 <text class="m" x="988" y="112" text-anchor="end">one cell = 2,048 bytes; percentages and counts: perfect / total</text>
-<text class="t b" x="14.0" y="144">BOOT.BIN: 91.24 % (1,007,320 / 1,104,032 bytes)</text>
+<text class="t b" x="14.0" y="144">BOOT.BIN: 92.90 % (1,025,640 / 1,104,032 bytes)</text>
 <g><title>Game (Metrowerks): 967,932 / 991,232 bytes perfect (97.65 %), fuzzy 99.56 %, linked 97.51 %</title>
 <rect class="linked" x="13.0" y="153.0" width="480.0" height="16.1"/>
 <rect class="linked" x="13.0" y="169.1" width="480.0" height="16.1"/>
@@ -56,10 +56,10 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <rect class="edge" x="12.0" y="152.0" width="482.0" height="260.0"/>
 <text class="t b s l" x="17.0" y="168.0">Game (Metrowerks)</text>
 </g>
-<g><title>Libraries: 24,012 / 85,428 bytes perfect (28.11 %), fuzzy 28.11 %, linked 28.11 %</title>
-<rect class="linked" x="13.0" y="413.0" width="136.0" height="8.7"/>
-<rect class="todo" x="149.0" y="413.0" width="22.7" height="8.7"/>
-<rect class="todo" x="13.0" y="421.7" width="158.7" height="8.7"/>
+<g><title>Libraries: 42,332 / 85,428 bytes perfect (49.55 %), fuzzy 49.55 %, linked 49.55 %</title>
+<rect class="linked" x="13.0" y="413.0" width="158.7" height="8.7"/>
+<rect class="linked" x="13.0" y="421.7" width="79.3" height="8.7"/>
+<rect class="todo" x="92.3" y="421.7" width="79.3" height="8.7"/>
 <rect class="todo" x="13.0" y="430.3" width="158.7" height="8.7"/>
 <path class="grid" d="M24.3 413.0v8.7M35.7 413.0v8.7M47.0 413.0v8.7M58.3 413.0v8.7M69.7 413.0v8.7M81.0 413.0v8.7M92.3 413.0v8.7M103.7 413.0v8.7M115.0 413.0v8.7M126.3 413.0v8.7M137.7 413.0v8.7M149.0 413.0v8.7M160.3 413.0v8.7M24.3 421.7v8.7M35.7 421.7v8.7M47.0 421.7v8.7M58.3 421.7v8.7M69.7 421.7v8.7M81.0 421.7v8.7M92.3 421.7v8.7M103.7 421.7v8.7M115.0 421.7v8.7M126.3 421.7v8.7M137.7 421.7v8.7M149.0 421.7v8.7M160.3 421.7v8.7M13.0 421.7h158.7M24.3 430.3v8.7M35.7 430.3v8.7M47.0 430.3v8.7M58.3 430.3v8.7M69.7 430.3v8.7M81.0 430.3v8.7M92.3 430.3v8.7M103.7 430.3v8.7M115.0 430.3v8.7M126.3 430.3v8.7M137.7 430.3v8.7M149.0 430.3v8.7M160.3 430.3v8.7M13.0 430.3h158.7"/>
 <rect class="edge" x="12.0" y="412.0" width="160.7" height="28.0"/>
@@ -436,8 +436,8 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <rect class="edge" x="12.0" y="860.0" width="976.0" height="90.0"/>
 <text class="t b s l" x="17.0" y="876.0">Stage overlays (267)</text>
 </g>
-<text class="t b" x="14.0" y="980">Data: 98.86 % (2,287,229 / 2,313,601 bytes)</text>
-<g><title>BOOT.BIN: 770,552 / 781,888 bytes perfect (98.55 %), fuzzy 98.55 %, linked 98.55 %</title>
+<text class="t b" x="14.0" y="980">Data: 98.86 % (2,287,245 / 2,313,601 bytes)</text>
+<g><title>BOOT.BIN: 770,568 / 781,888 bytes perfect (98.55 %), fuzzy 98.55 %, linked 98.55 %</title>
 <rect class="linked" x="13.0" y="989.0" width="336.7" height="15.2"/>
 <rect class="linked" x="13.0" y="1004.2" width="336.7" height="15.2"/>
 <rect class="linked" x="13.0" y="1019.4" width="336.7" height="15.2"/>
