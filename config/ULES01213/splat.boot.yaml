@@ -109,13 +109,14 @@ segments:
       - [0x6A78, c, newlib-1.12.0/libm/math/sf_sin]
       - [0x6B58, c, newlib-1.12.0/libm/math/wf_pow]
       - [0x705C, c, newlib-1.12.0/libc/stdlib/abort]
-      - [0x7074, asm, text_08808AC0]
+      - [0x7074, c, newlib-1.12.0/libc/stdlib/abs]
+      - [0x7080, c, newlib-1.12.0/libc/stdlib/atexit]
       - [0x7158, c, newlib-1.12.0/libc/stdlib/atoi]
       - [0x7170, c, newlib-1.12.0/libc/stdlib/callocr]
       - [0x7234, c, newlib-1.12.0/libc/reent/closer]
       - [0x72A4, c, newlib-1.12.0/libc/stdlib/dtoa]
       - [0x8A4C, c, newlib-1.12.0/libc/errno/errno]
-      - [0x8A68, asm, text_0880A4B4]
+      - [0x8A68, c, newlib-1.12.0/libc/stdlib/exit]
       - [0x8B34, c, newlib-1.12.0/libc/stdio/fflush]
       - [0x8C38, c, newlib-1.12.0/libc/stdio/findfp]
       - [0x8E94, c, newlib-1.12.0/libc/stdio/fprintf]
@@ -185,8 +186,7 @@ segments:
       - [0xD8E0, c, newlib-1.12.0/libc/string/strrchr]
       - [0xD948, c, newlib-1.12.0/libc/string/strstr]
       - [0xD9B8, c, newlib-1.12.0/libc/stdlib/strtol]
-      - [0xDBE4, asm, text_0880F630]
-      - [0xDC40, asm, text_0880F68C]
+      - [0xDBE4, c, newlib-1.12.0/libc/stdio/vfprintf]
       - [0xFAD4, c, newlib-1.12.0/libc/stdlib/wcrtomb]
       - [0xFB94, c, newlib-1.12.0/libc/stdlib/wcsrtombs]
       - [0xFD78, c, newlib-1.12.0/libc/stdlib/wctomb_r]
@@ -2872,6 +2872,7 @@ segments:
       - [0x10E758, data, data_089101A4]
       - { start: 0x10E9DC, type: .rodata, name: newlib-1.12.0/libc/stdlib/dtoa, linker_section_order: .data }
       - [0x10EA5C, data, data_089104A8]
+      - { start: 0x10EC3C, type: .rodata, name: newlib-1.12.0/libc/stdio/vfprintf, linker_section_order: .data }
       - { start: 0x10EE28, type: .rodata, name: newlib-1.12.0/libc/stdlib/wctomb_r, linker_section_order: .data }
       - { start: 0x10EE48, type: .rodata, name: unit_08811E18, linker_section_order: .data }  # jump tables of the units, in address order
       - { start: 0x10EE74, type: .rodata, name: unit_08813E20, linker_section_order: .data }

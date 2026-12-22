@@ -18,7 +18,7 @@ extern char *D_089CC438;
 extern s32 D_09A4F0C4;
 extern s32 D_089CBBE4;
 
-extern s32 func_08808AC0(s32);
+extern s32 abs(s32);
 extern void func_08815964(s32);
 extern void func_088DB068(s32);
 extern void func_088DB0A0(s32);
@@ -43,7 +43,7 @@ void func_088C1178(char *arg0, s16 sel) {
                 v = *(u16 *) (arg0 + 0x9A0);
                 if (v == 0) {
                     a = *(s16 *) (o + 0x1F4);
-                    if (func_08808AC0(a) > 0x1000) {
+                    if (abs(a) > 0x1000) {
                         if (a < 0) {
                             *(s32 *) (o + 0x1F4) += 0x1000;
                         } else {

@@ -7,6 +7,6 @@
 extern int __getreent(void);
 extern char *func_0880B42C(int);
 
-void func_0880B474(void) {
+void localeconv(void) {
     func_0880B42C(__getreent());
 }

@@ -223,7 +223,7 @@ extern char D_09AA8D68_download_task[];
 /* Strings and memory, from the main executable. */
 extern void *memcpy(void *, const void *, u32);
 extern void *memset(void *, s32, u32);
-extern s32 func_08808AC0(s32);
+extern s32 abs(s32);
 extern s32 memcmp(void *, void *, s32);
 extern int strcat(char *, char *);
 extern int strcmp(char *, char *);
@@ -1888,13 +1888,13 @@ s32 func_09A73E30_download_task(void) {
         if ((D_09B895C0_download_task & 0x10) || (D_09B895C0_download_task & 0x40)) {
             old = cx - bestX;
             cur = cx - x;
-            if (func_08808AC0(cur) <= func_08808AC0(old)) {
-                if (func_08808AC0(cur) == func_08808AC0(old)) {
-                    if (func_08808AC0(cy - y) > func_08808AC0(cy - bestY)) {
+            if (abs(cur) <= abs(old)) {
+                if (abs(cur) == abs(old)) {
+                    if (abs(cy - y) > abs(cy - bestY)) {
                         continue;
                     }
                 } else {
-                    if (func_08808AC0(cy - y) > func_08808AC0(cy - bestY) && left < D_09AAD8A8_download_task[best]->x + D_09AAD8A8_download_task[best]->w && right > D_09AAD8A8_download_task[best]->x) {
+                    if (abs(cy - y) > abs(cy - bestY) && left < D_09AAD8A8_download_task[best]->x + D_09AAD8A8_download_task[best]->w && right > D_09AAD8A8_download_task[best]->x) {
                         continue;
                     }
                 }
@@ -1902,7 +1902,7 @@ s32 func_09A73E30_download_task(void) {
                 bestY = y;
                 best = i;
             } else {
-                if (func_08808AC0(cy - y) < func_08808AC0(cy - bestY) && left < D_09AAD8A8_download_task[i]->x + D_09AAD8A8_download_task[i]->w && right > D_09AAD8A8_download_task[i]->x) {
+                if (abs(cy - y) < abs(cy - bestY) && left < D_09AAD8A8_download_task[i]->x + D_09AAD8A8_download_task[i]->w && right > D_09AAD8A8_download_task[i]->x) {
                     bestX = x;
                     bestY = y;
                     best = i;
@@ -1911,13 +1911,13 @@ s32 func_09A73E30_download_task(void) {
         } else {
             old = cy - bestY;
             cur = cy - y;
-            if (func_08808AC0(cur) <= func_08808AC0(old)) {
-                if (func_08808AC0(cur) == func_08808AC0(old)) {
-                    if (func_08808AC0(cx - x) > func_08808AC0(cx - bestX)) {
+            if (abs(cur) <= abs(old)) {
+                if (abs(cur) == abs(old)) {
+                    if (abs(cx - x) > abs(cx - bestX)) {
                         continue;
                     }
                 } else {
-                    if (func_08808AC0(cx - x) > func_08808AC0(cx - bestX) && top < D_09AAD8A8_download_task[best]->y + D_09AAD8A8_download_task[best]->h && bottom > D_09AAD8A8_download_task[best]->y) {
+                    if (abs(cx - x) > abs(cx - bestX) && top < D_09AAD8A8_download_task[best]->y + D_09AAD8A8_download_task[best]->h && bottom > D_09AAD8A8_download_task[best]->y) {
                         continue;
                     }
                 }
@@ -1925,7 +1925,7 @@ s32 func_09A73E30_download_task(void) {
                 bestY = y;
                 best = i;
             } else {
-                if (func_08808AC0(cx - x) < func_08808AC0(cx - bestX) && top < D_09AAD8A8_download_task[i]->y + D_09AAD8A8_download_task[i]->h && bottom > D_09AAD8A8_download_task[i]->y) {
+                if (abs(cx - x) < abs(cx - bestX) && top < D_09AAD8A8_download_task[i]->y + D_09AAD8A8_download_task[i]->h && bottom > D_09AAD8A8_download_task[i]->y) {
                     bestX = x;
                     bestY = y;
                     best = i;

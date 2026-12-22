@@ -1815,7 +1815,7 @@ section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
 [compiler]
 name = "mwccpsp_3.0.1_219"
 exe = "mwccpsp.exe"
-flags = "-O4 -sdatathreshold 0 -inline bottomup"
+flags = "-O4 -opt nointrinsics -sdatathreshold 0 -inline bottomup"
 
 # Extra flags for the sources of one directory (tools/configure.py). The IJG JPEG
 # library is built for speed (`-O4,p`) and finds <stddef.h>... in include/libc
@@ -1857,8 +1857,8 @@ e_flags = "10970001"
 # Linux program built from source by tools/build_gcc404.sh (WSL on Windows);
 # notes/COMPILER.md.
 [compiler.dirs."src/gcc404"]
-linux = "~/lbp-gcc4/psp-gcc-4.0.4a-mthilo/bin/psp-gcc"
-command = ["{python}", "tools/common/linux_run.py", "~/lbp-gcc4/psp-gcc-4.0.4a-mthilo/bin/psp-gcc"]  # try_unit.py
+linux = "~/lbp-gcc4/psp-gcc-4.0.4a-mhfu/bin/psp-gcc"
+command = ["{python}", "tools/common/linux_run.py", "~/lbp-gcc4/psp-gcc-4.0.4a-mhfu/bin/psp-gcc"]  # try_unit.py
 flags = "-O2 -G0 -mpreferred-stack-boundary=4"
 e_flags = "10970001"
 
@@ -1867,11 +1867,17 @@ e_flags = "10970001"
 # (`__DYNAMIC_REENT__`), as in the original code. The constants of a file come in the
 # order of its sections (strings, doubles, floats), joined under one name for the linker.
 [compiler.dirs."src/newlib-1.12.0"]
-linux = "~/lbp-gcc4/psp-gcc-4.0.4a-mthilo/bin/psp-gcc"
-command = ["{python}", "tools/common/linux_run.py", "~/lbp-gcc4/psp-gcc-4.0.4a-mthilo/bin/psp-gcc"]  # try_unit.py
+linux = "~/lbp-gcc4/psp-gcc-4.0.4a-mhfu/bin/psp-gcc"
+command = ["{python}", "tools/common/linux_run.py", "~/lbp-gcc4/psp-gcc-4.0.4a-mhfu/bin/psp-gcc"]  # try_unit.py
 flags = "-O2 -G0 -mpreferred-stack-boundary=4 -fshort-wchar -fno-builtin -D__DYNAMIC_REENT__ -w -nostdinc -Iinclude/gcc -Isrc/newlib-1.12.0/libc/include -Isrc/newlib-1.12.0/libm/common"
 e_flags = "10970001"
 rename_sections = [".rodata.str1.4=.rodata", ".rodata.cst8=.rodata", ".rodata.cst4=.rodata"]
+
+# Extra flags of one source of a [compiler.dirs] directory. vfprintf.c: `-fshort-enums` is
+# newlib's own flag for this file; the original keeps `__sbprintf` out of `_vfprintf_r`, for
+# a reason not known: the two limits stand for it (notes/COMPILER.md).
+[compiler.file_flags]
+"src/newlib-1.12.0/libc/stdio/vfprintf.c" = "-fshort-enums -DWANT_PRINTF_LONG_LONG --param large-function-growth=0 --param large-function-insns=1970"
 
 # Functions and data of a source that are not in the image (unused, dropped by the original
 # linker: hypothesis): compile.py removes them from the object, the source stays as

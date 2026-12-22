@@ -72,6 +72,7 @@ DROP_FUNCTIONS = project.CONFIG["compiler"].get("drop_functions", {})
 # `linux32` a decomp.me archive of a 32-bit Linux GCC (tools/psp/linux32_cc.py), or with
 # `linux` a Linux program built on this machine (tools/common/linux_run.py: WSL on Windows)
 COMPILER_DIRS = project.CONFIG["compiler"].get("dirs", {})
+FILE_FLAGS = project.CONFIG["compiler"].get("file_flags", {})  # one source: extra flags
 
 AS_FLAGS = "-EL -march=mips32r2 -mabi=32 -G0 -no-pad-sections -Iinclude"
 LD_FLAGS = "-EL --no-check-sections"
@@ -165,6 +166,9 @@ def cc_variables(source: str, module: project.Module) -> dict | None:
     compile.py removes from its object and the module's alignment of .text."""
     extra = [ninja_syntax.escape(flags) for d, flags in dir_flags() if source.startswith(d + "/")]
     variables = {"cc_flags": " ".join(["$cc_flags"] + extra)} if extra else {}
+    # [compiler.file_flags]: extra flags of one source, for the compilers of [compiler.dirs]
+    if source in FILE_FLAGS:
+        variables["file_flags"] = ninja_syntax.escape(FILE_FLAGS[source]) + " "
     dropped = drop_functions().get(source, [])
     if dropped:
         dropping.add(source)
@@ -461,14 +465,14 @@ def main() -> None:
                 downloads.add(posix(exe))
             n.rule(f"cc_dir{i}",
                    f"$python {psp}/compile.py --depfile $out.d ${{cc_wrap}}{e_flags}{posix(tool('objcopy'))} $out "
-                   f"$python {psp}/linux32_cc.py {posix(folder)} {s['flags']} -Iinclude -c -o $out $in",
+                   f"$python {psp}/linux32_cc.py {posix(folder)} {s['flags']} ${{file_flags}}-Iinclude -c -o $out $in",
                    description="CC $in", depfile="$out.d", deps="gcc")
             rule_deps[f"cc_dir{i}"] = [posix(exe), f"{psp}/compile.py", f"{psp}/linux32_cc.py"]
             continue
         if "linux" in s:
             n.rule(f"cc_dir{i}",
                    f"$python {psp}/compile.py --depfile $out.d ${{cc_wrap}}{e_flags}{posix(tool('objcopy'))} $out "
-                   f"$python tools/common/linux_run.py {s['linux']} {s['flags']} -Iinclude -c -o $out $in",
+                   f"$python tools/common/linux_run.py {s['linux']} {s['flags']} ${{file_flags}}-Iinclude -c -o $out $in",
                    description="CC $in", depfile="$out.d", deps="gcc")
             rule_deps[f"cc_dir{i}"] = [f"{psp}/compile.py", "tools/common/linux_run.py"]
             continue
@@ -480,7 +484,7 @@ def main() -> None:
         n.build(posix(exe), f"download_dir{i}")
         n.rule(f"cc_dir{i}",
                f"$python {psp}/compile.py --depfile $out.d ${{cc_wrap}}{e_flags}{posix(tool('objcopy'))} $out {posix(exe)} "
-               f"-B{posix(exe.parent)}/ -c {s['flags']} -Iinclude -Isrc -o $out $in",
+               f"-B{posix(exe.parent)}/ -c {s['flags']} ${{file_flags}}-Iinclude -Isrc -o $out $in",
                description="CC $in", depfile="$out.d", deps="gcc")
         rule_deps[f"cc_dir{i}"] = [posix(exe), f"{psp}/compile.py"]
     n.newline()

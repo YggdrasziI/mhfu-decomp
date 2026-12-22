@@ -79,7 +79,7 @@ original linker: hypothesis) are listed in `[compiler.drop_functions]` of `decom
 ## newlib 1.12.0 (`src/newlib-1.12.0/`)
 
 The C library of `BOOT.BIN` (0x088046E0-0x08811C84) is newlib. Evidence (2026-12-22):
-68 unmodified files of release 1.12.0, built with GCC 4.0.4 (`notes/COMPILER.md`), give
+69 unmodified files of release 1.12.0, built with GCC 4.0.4 (`notes/COMPILER.md`), give
 the original code byte for byte as whole files, with their constants, in link order
 (alphabetical in `libm`, then in `libc`). 1.13.0 and 1.14.0 were compared too: `signal.c`,
 `fwalk.c` and `__sfp`, `__sinit` of `findfp.c` match 1.12.0 only.
@@ -101,15 +101,15 @@ the original code byte for byte as whole files, with their constants, in link or
 
 | Our file | Source | Changes |
 |---|---|---|
-| `libm/math/ef_sqrt.c`, `libm/math/k_cos.c`, `libm/math/k_rem_pio2.c`, `libm/math/k_sin.c`, `libm/math/kf_cos.c`, `libm/math/kf_rem_pio2.c`, `libm/math/kf_sin.c`, `libm/common/s_copysign.c`, `libm/math/s_fabs.c`, `libm/math/s_floor.c`, `libm/math/s_isinf.c`, `libm/math/s_isnan.c`, `libm/common/s_rint.c`, `libm/math/s_sin.c`, `libm/common/sf_copysign.c`, `libm/math/sf_cos.c`, `libm/math/sf_fabs.c`, `libm/common/sf_finite.c`, `libm/math/sf_floor.c`, `libm/math/sf_isnan.c`, `libm/math/sf_sin.c`, `libc/stdlib/atoi.c`, `libc/reent/closer.c`, `libc/errno/errno.c`, `libc/stdio/fflush.c`, `libc/stdio/findfp.c`, `libc/stdio/fprintf.c`, `libc/reent/fstatr.c`, `libc/stdio/fvwrite.c`, `libc/stdio/fwalk.c`, `libc/reent/lseekr.c`, `libc/stdio/makebuf.c`, `libc/stdlib/malloc.c`, `libc/string/memchr.c`, `libc/string/memcmp.c`, `libc/machine/mips/memset.c`, `libc/stdio/printf.c`, `libc/reent/readr.c`, `libc/reent/sbrkr.c`, `libc/signal/signal.c`, `libc/reent/signalr.c`, `libc/stdio/sprintf.c`, `libc/stdio/stdio.c`, `libc/string/strcat.c`, `libc/string/strchr.c`, `libc/machine/mips/strcmp.c`, `libc/string/strcpy.c`, `libc/string/strncasecmp.c`, `libc/string/strncat.c`, `libc/string/strncmp.c`, `libc/machine/mips/strncpy.c`, `libc/string/strrchr.c`, `libc/string/strstr.c`, `libc/stdlib/strtol.c`, `libc/stdlib/wcrtomb.c`, `libc/stdlib/wcsrtombs.c`, `libc/stdlib/wctomb_r.c`, `libc/reent/writer.c`, `libc/stdio/wsetup.c`, `libm/math/e_rem_pio2.c`, `libm/math/ef_pow.c`, `libm/math/ef_rem_pio2.c`, `libm/common/s_scalbn.c`, `libm/common/sf_scalbn.c`, `libm/math/wf_pow.c`, `libc/stdlib/abort.c`, `libc/stdlib/dtoa.c`, `libc/stdlib/mallocr.c` and the headers they include | release 1.12.0 | none |
+| `libm/math/ef_sqrt.c`, `libm/math/k_cos.c`, `libm/math/k_rem_pio2.c`, `libm/math/k_sin.c`, `libm/math/kf_cos.c`, `libm/math/kf_rem_pio2.c`, `libm/math/kf_sin.c`, `libm/common/s_copysign.c`, `libm/math/s_fabs.c`, `libm/math/s_floor.c`, `libm/math/s_isinf.c`, `libm/math/s_isnan.c`, `libm/common/s_rint.c`, `libm/math/s_sin.c`, `libm/common/sf_copysign.c`, `libm/math/sf_cos.c`, `libm/math/sf_fabs.c`, `libm/common/sf_finite.c`, `libm/math/sf_floor.c`, `libm/math/sf_isnan.c`, `libm/math/sf_sin.c`, `libc/stdlib/atoi.c`, `libc/reent/closer.c`, `libc/errno/errno.c`, `libc/stdio/fflush.c`, `libc/stdio/findfp.c`, `libc/stdio/fprintf.c`, `libc/reent/fstatr.c`, `libc/stdio/fvwrite.c`, `libc/stdio/fwalk.c`, `libc/reent/lseekr.c`, `libc/stdio/makebuf.c`, `libc/stdlib/malloc.c`, `libc/string/memchr.c`, `libc/string/memcmp.c`, `libc/machine/mips/memset.c`, `libc/stdio/printf.c`, `libc/reent/readr.c`, `libc/reent/sbrkr.c`, `libc/signal/signal.c`, `libc/reent/signalr.c`, `libc/stdio/sprintf.c`, `libc/stdio/stdio.c`, `libc/string/strcat.c`, `libc/string/strchr.c`, `libc/machine/mips/strcmp.c`, `libc/string/strcpy.c`, `libc/string/strncasecmp.c`, `libc/string/strncat.c`, `libc/string/strncmp.c`, `libc/machine/mips/strncpy.c`, `libc/string/strrchr.c`, `libc/string/strstr.c`, `libc/stdlib/strtol.c`, `libc/stdlib/wcrtomb.c`, `libc/stdlib/wcsrtombs.c`, `libc/stdlib/wctomb_r.c`, `libc/reent/writer.c`, `libc/stdio/wsetup.c`, `libm/math/e_rem_pio2.c`, `libm/math/ef_pow.c`, `libm/math/ef_rem_pio2.c`, `libm/common/s_scalbn.c`, `libm/common/sf_scalbn.c`, `libm/math/wf_pow.c`, `libc/stdlib/abort.c`, `libc/stdlib/dtoa.c`, `libc/stdlib/mallocr.c`, `libc/stdio/vfprintf.c` and the headers they include | release 1.12.0 | none |
+| `libc/stdlib/abs.c`, `atexit.c`, `exit.c` | release 1.12.0 | changed to match the original code, as the head of each file says: `abs` is one comparison, `atexit` and `exit` take the reent of func_0880C5A0, `atexit` suspends the interrupts instead of taking a lock, `exit` does not call `__cleanup` |
 | `libc/stdlib/callocr.c`, `freer.c`, `malloc_r.c`, `reallocr.c` | written for this project | each defines the macros of newlib's `Makefile.am` and includes `mallocr.c` |
 | `include/gcc/float.h`, `limits.h`, `newlib.h`, `stdarg.h`, `stddef.h` | written for this project | the compiler's own headers and the one `configure` writes |
 
 Not from newlib as released (changed by Sony, or not matched yet), still in assembly or
 written from it: `mprec.c` (`_hi0bits` and `_lo0bits` are `clz` and `ctz`, the rest is identical),
-`locale.c` and `rand.c` (identical, still separate units), `vfprintf.c` (identical with
-`WANT_PRINTF_LONG_LONG` but one instruction, if `__sbprintf` is not inlined), `reent.c`,
-`memcpy`, `memmove`, `__getreent`, `exit`, `atexit`.
+`locale.c` and `rand.c` (identical, still separate units), `reent.c`, `memcpy`, `memmove`,
+`__getreent`.
 
 ## Compiler of `src/gcc404`
 
@@ -122,7 +122,7 @@ versions; nothing of these projects is copied into this repository or distribute
 | Allegrex patch | ps2dev / pspdev psptoolchain, fetched by the kit | GPL-2.0-or-later |
 | build kit, build 4.0.4c | `Jstar269/LBP-PSP-Decomp`, `toolchain/gcc4` | GPL-3.0-or-later |
 | diffs to build 4.0.4a | `YggdrasziI/invizimals-decomp`, `tools/gcc` (this project's owner) | GPL-3.0-or-later (`host-qsort`: BSD-3-Clause too) |
-| latency of `mthi`/`mtlo` (4.0.4a-mthilo) | written for this project, in `tools/build_gcc404.sh` | as GCC |
+| latency of `mthi`/`mtlo`, largest alignment (4.0.4a-mhfu) | written for this project, in `tools/build_gcc404.sh` | as GCC |
 | assembler | decomp.me archive `psp-gcc-1.3.1` | as the other compilers |
 
 ## Project documents

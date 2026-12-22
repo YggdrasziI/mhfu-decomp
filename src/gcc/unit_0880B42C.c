@@ -6,7 +6,7 @@
 
 extern char D_089104C4;
 
-/* the argument is not read: func_0880B474 passes one */
+/* the argument is not read: localeconv passes one */
 char *func_0880B42C(int arg0) {
     return &D_089104C4;
 }

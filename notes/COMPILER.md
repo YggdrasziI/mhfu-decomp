@@ -195,7 +195,7 @@ the sources of `src/gcc404`. Evidence:
 - 23 functions of 0x0880B438-0x0880F630 and the two callers of the soft-float packers
   (`func_08905268`, `func_089066B0`), written before for GCC 4.1.0, are identical
   unchanged;
-- 68 unmodified files of newlib 1.12.0 (`src/newlib-1.12.0`, `notes/PROVENANCE.md`) are
+- 69 unmodified files of newlib 1.12.0 (`src/newlib-1.12.0`, `notes/PROVENANCE.md`) are
   identical as whole files, constants included;
 - the descriptions of the SDK say that psp-gcc 1.x derives from GCC 3.3.x and 2.x from
   GCC 4.0.x (retroreversing.com, "Official Sony PSP SDK").
@@ -215,9 +215,21 @@ doubles (`.rodata.cst8`), floats (`.rodata.cst4`), each aligned on its own. So
 `-fno-merge-constants` is wrong there: `rename_sections` in `decomp.toml` joins them under
 the name `.rodata` for the linker.
 
-Not explained yet: in `_wrapup_reent`, `exit` and one instruction of `_vfprintf_r`, the
-original adds the base before the index (`addu v0,s3,v0`, then `+8`), this build the other
-way round, with every version and flag tried.
+`BIGGEST_ALIGNMENT` is 128 bits, not 64 (`tools/build_gcc404.sh`): in `_wrapup_reent` and
+`exit` the original adds the base of a structure to the index first and the offset of the
+array last (`addu v0,s3,v0`, then `+8`). GCC counts an offset below that alignment as a bit
+position, added last. With 128 both match and none of the 102 other objects changes.
+
+`vfprintf.c` takes `-fshort-enums`, as in newlib's makefile: without it one instruction of
+`_vfprintf_r` has its operands the other way round. The original does not inline
+`__sbprintf` there; GCC 4.0.4 does with its default limits. Why is not known: two
+`--param` limits in `[compiler.file_flags]` give the same decision.
+
+## Metrowerks: intrinsics off
+
+`func_088C1178` and `func_09A73E30` (download_task) call `abs` (0x08808AC0) for real. With
+`-O4` alone the compiler expands a function of that name in line, so the game was built
+with `-opt nointrinsics` (2026-12-22): no other object of the project changes with it.
 
 ## C and C++
 

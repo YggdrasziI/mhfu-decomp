@@ -2,4 +2,3 @@
  * library (passed to ld by tools/configure.py after the undefined_*_auto files). */
 zcalloc = func_09A62D70_download_task;
 zcfree = func_09A62DD0_download_task;
-exit = func_0880A4B4;
