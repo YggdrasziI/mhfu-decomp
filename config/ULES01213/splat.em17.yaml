@@ -70,7 +70,7 @@ segments:
       - { start: 0x000, type: bin, name: em17_header, linker_section_order: .text }
       - [0x040, pad, pad_09D1A1C0]
       - [0x080, cpp, overlays/em17/unit_09D1A200]
-      - [0x130, asm, text_09D1A2B0]
+      - [0x130, cpp, overlays/em17/unit_09D1A2B0]
       - [0xA08, c, overlays/em17/unit_09D1AB88]
       - [0xA40, c, overlays/em17/unit_09D1ABC0]
       - [0xB30, c, overlays/em17/unit_09D1ACB0]
@@ -246,6 +246,8 @@ segments:
       - [0x18040, .data, overlays/em17/unit_09D2C018]  # pointer to virtual member {0, 0x24, 0}, 8-aligned
       - [0x1804C, .data, overlays/em17/unit_09D321CC]
       - [0x18050, .data, overlays/em17/unit_09D321D0]
+      - { start: 0x18080, type: .rodata, name: overlays/em17/unit_09D1A2B0, linker_section_order: .data }  # jump tables
+      - [0x180EC, .data, overlays/em17/unit_09D3226C]
       - { start: 0x180F0, type: .rodata, name: overlays/em17/unit_09D1D1D0, linker_section_order: .data }  # jump table
       - { start: 0x18110, type: .rodata, name: overlays/em17/unit_09D1D298, linker_section_order: .data }  # jump table
       - { start: 0x18130, type: .rodata, name: overlays/em17/unit_09D1DAE0, linker_section_order: .data }  # jump table
