@@ -11,7 +11,7 @@ on:
         description: decomp.me compiler id, or pspdev-<release tag> (pspdev-latest) for the pspdev toolchain
         default: psp-gcc-1.3.1
       probe:
-        description: probe source
+        description: probe sources, separated by spaces
         default: tools/probes/lib_leaf.c
       as_from:
         description: take the assembler from this other compiler id (optional)
@@ -39,10 +39,10 @@ jobs:
 
       - name: Prepare
         run: |
+          # the probe only reads the original image and needs objdump
           cp -a /orig/. ./orig/
           pip install -r tools/requirements.txt
-          python tools/configure.py
-          ninja
+          python tools/psp/download_tool.py binutils v0.10 --path tools/binutils
 
       - name: Compiler
         run: |
@@ -95,9 +95,12 @@ jobs:
           for f in $FLAGS; do
             echo "=== $f"
             IFS=' '
-            python tools/psp/compiler_probe.py "$PROBE" --cc "$cc" -- $extra $f || true
-            echo "::group::disassembly ($f)"
-            tools/binutils/mips-ps2-decompals-objdump -d --no-show-raw-insn "${PROBE%.*}.o" || true
+            for src in $PROBE; do
+              echo "--- $src"
+              python tools/psp/compiler_probe.py "$src" --cc "$cc" -- $extra $f || true
+              echo "::group::disassembly ($src, $f)"
+              tools/binutils/mips-ps2-decompals-objdump -d --no-show-raw-insn "${src%.*}.o" || true
+              echo "::endgroup::"
+            done
             IFS=';'
-            echo "::endgroup::"
           done
