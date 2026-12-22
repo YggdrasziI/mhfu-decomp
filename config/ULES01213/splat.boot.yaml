@@ -1740,7 +1740,7 @@ segments:
       - [0x95854, c, gcc3/unit_088972A0]
       - [0x95E04, c, gcc3/unit_08897850]
       - [0x95E20, c, gcc3/unit_0889786C]
-      - [0x96174, asm, text_08897BC0]
+      - [0x96174, c, gcc3/unit_08897BC0]
       - [0x963D0, c, unit_08897E1C]
       - [0x96410, c, unit_08897E5C]
       - [0x9648C, cpp, unit_08897ED8]

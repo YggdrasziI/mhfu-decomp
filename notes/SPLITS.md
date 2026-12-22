@@ -9,7 +9,7 @@
 |---|---|---|
 | 0x08804000 - 0x08811C84 | SDK C library (hypothesis), not Metrowerks | below; contents in "Outer regions" |
 | 0x08811C84 - 0x08903A94 | Metrowerks `mwccpsp` (game and engine) | 923 functions linked from C; style markers |
-| 0x08903A94 - 0x08906744 | not Metrowerks: unidentified VFPU code | style markers |
+| 0x08903A94 - 0x08906744 | not Metrowerks: SHA-1, 64-bit helpers and soft float; unknown compiler | "Soft-float and 64-bit arithmetic block" below |
 | 0x08906744 - 0x08906934 | Metrowerks, one game object (hypothesis) | 3 functions, `$ra` saved first, no exclusive marker; they call game code and `__ptmf_test` (C++ runtime); 2 linked from C (2026-11-14) |
 | 0x08906934 - 0x0890BE00 (edge between 0x0890BD68 and 0x0890BE00) | not Metrowerks: start-up code (entry point 0x08906934), GU graphics library | style markers; imports and strings below |
 | 0x0890BE00 - 0x0890DE38 | Metrowerks, C++ runtime (hypothesis) | 7 functions linked from C (2026-11-12); `std::exception` strings |
@@ -18,7 +18,9 @@ Inside the Metrowerks region, 0x088972A0 - 0x08897E1C is Sony GCC 3.3.3 code, at
 `-O3 -G0 -mext` like the graphics library (`src/gcc3`, 2026-12-22): 13 wrappers of the
 `__sceSas*` imports, which test the flag D_08A8B1EC and return 0x8042xxxx errors
 (`unit_088972A0`); `func_08897850`, whose call to `func_088972F8` is not inlined, so it
-comes from another file; 7 wrappers of `sceAudio*` (`unit_0889786C`). All match.
+comes from another file; 7 wrappers of `sceAudio*` (`unit_0889786C`). Then
+9 small VFPU functions (`unit_08897BC0`): GCC `asm` blocks under `.set noreorder`, since
+Sony's assembler takes the VFPU mnemonics. All match.
 
 Inside the Metrowerks region, 0x088DE804 - 0x088EF2C0 is the IJG JPEG library,
 release 6b, decoder side (`notes/PROVENANCE.md`). Survey of 2026-11-20: 42 files of
