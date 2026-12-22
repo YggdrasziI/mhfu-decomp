@@ -2,6 +2,8 @@
  *
  * Bounds (hypothesis): one function, func_09C6B460_game_sub.
  */
+#include "unk_objects.h"
+
 /* func_09C6B460_game_sub (game_sub.ovl, ULES01213): creates an effect object
  * for an owner (kind 3 skips the func_08865BAC test), links it at the head of
  * the list at D_09D19760_game_sub + 0x19030 and places it by kind: 6 between
@@ -65,8 +67,8 @@ extern s32 func_08865BAC(void *);
 extern Obj *func_09C2E478_game_sub(char *);
 extern void func_09C56ED8_game_sub(Obj *);
 extern char *func_09C343B0_game_sub(char *, u16);
-extern char *func_08865F68(char *, s32);
-extern void func_08865F24(char *, Vec *, s16);
+extern char *func_08865F68(UnkObj_A *, s32);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern void func_09C6EDF0_game_sub(Obj *, Vec *, char *, Vec *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -209,7 +211,7 @@ static inline void mul33(Mtx *dst, Mtx *a, char *b) {
     }
 }
 
-void func_09C6B460_game_sub(char *owner, s32 kind) {
+void func_09C6B460_game_sub(UnkObj_A *owner, s32 kind) {
     Vec off;
     Vec scale;
     Vec ang;
@@ -224,7 +226,7 @@ void func_09C6B460_game_sub(char *owner, s32 kind) {
         return;
     }
     k = kind;
-    if (k != 3 && !(u8)func_08865BAC(owner)) {
+    if (k != 3 && !(u8)func_08865BAC((char *)owner)) {
         return;
     }
     o = func_09C2E478_game_sub(D_09D19760_game_sub);
@@ -233,9 +235,9 @@ void func_09C6B460_game_sub(char *owner, s32 kind) {
     }
     func_09C56ED8_game_sub(o);
     o->b24 = kind;
-    o->owner = owner;
-    o->h200 = *(u16 *)(owner + 0x29A);
-    o->h3A = *(s32 *)(owner + 0x1F4);
+    o->owner = (char *)owner;
+    o->h200 = owner->unk29A;
+    o->h3A = owner->unk1F4;
     w = D_09D19760_game_sub;
     o->prev = 0;
     o->next = 0;
@@ -247,7 +249,7 @@ void func_09C6B460_game_sub(char *owner, s32 kind) {
     ((List *)(w + 0x19030))->count++;
     switch (k) {
     case 3:
-        vec_copy((Vec *)(owner + 0x200), &o->pos);
+        vec_copy((Vec *)&owner->unk200, &o->pos);
         o->b2A = 0;
         off.y = 13.0f;
         off.z = 50.0f;
@@ -259,12 +261,12 @@ void func_09C6B460_game_sub(char *owner, s32 kind) {
         o->flags |= 4;
         o->b40 = *(u16 *)(o->owner + 0x1E6);
         g = D_089CC438;
-        if ((s32)(*(u16 *)(owner + 0x1E6) == *(u8 *)(g + 0x28)) == 1) {
+        if ((s32)(owner->unk1E6 == *(u8 *)(g + 0x28)) == 1) {
             (*(u8 *)(g + 0x38D))++;
         }
         break;
     case 4:
-        o->hB0 = *(u16 *)(owner + 0x113A);
+        o->hB0 = *(u16 *)((char *)owner + 0x113A);
         mt = &o->mtx;
         switch (((u8 *)func_09C343B0_game_sub(D_09D19760_game_sub, o->hB0))[2]) {
         case 0:
@@ -319,7 +321,7 @@ void func_09C6B460_game_sub(char *owner, s32 kind) {
         o->pos.y += 15.0f;
         break;
     default:
-        vec_copy((Vec *)(owner + 0x200), &o->pos);
+        vec_copy((Vec *)&owner->unk200, &o->pos);
         break;
     }
 }

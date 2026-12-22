@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CB1C58_game_sub.
  */
+#include "unk_objects.h"
 
 /* func_09CB1C58_game_sub (game_sub.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -79,7 +80,7 @@ static inline void vec_rot_y(Vec *v, f32 a) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void func_09CB1C58_game_sub(char *obj, s32 kind, f32 arg2) {
+void func_09CB1C58_game_sub(UnkObj_A *obj, s32 kind, f32 arg2) {
     Vec pos;
     Vec ofs;
     f32 h;
@@ -88,11 +89,11 @@ void func_09CB1C58_game_sub(char *obj, s32 kind, f32 arg2) {
 
     if ((u8)kind == 10) {
         hit = 0;
-        vec_copy((Vec *)(obj + 0x200), &pos);
+        vec_copy((Vec *)&obj->unk200, &pos);
         vec_set(&ofs, 25.0f, 0.0f, 120.0f, 0.0f);
-        vec_rot_y(&ofs, ANG(*(s32 *)(obj + 0x1F4)));
+        vec_rot_y(&ofs, ANG(obj->unk1F4));
         vec_add(&pos, &ofs, &pos);
-        pos.y = *(f32 *)(obj + 0x2CC);
+        pos.y = obj->unk2CC;
         if (func_09C397D8_game_sub(D_09D1A060_game_sub, &h, &pos) != 0 && h >= pos.y - 18.0f) {
             pos.y = 5.0f + h;
             hit = 1;
@@ -110,5 +111,5 @@ void func_09CB1C58_game_sub(char *obj, s32 kind, f32 arg2) {
             return;
         }
     }
-    func_09CB1ED8_game_sub(obj, kind, 0, arg2, 0);
+    func_09CB1ED8_game_sub((char *)obj, kind, 0, arg2, 0);
 }

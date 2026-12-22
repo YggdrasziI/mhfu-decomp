@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AD3DF8_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AD3DF8_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
@@ -25,7 +26,7 @@ typedef struct Arg {
 
 extern char *D_09C121B0_game_task;
 
-extern u16 func_09AC8AF0_game_task(char *self, Vec *a, Vec *b);
+extern u16 func_09AC8AF0_game_task(UnkObj_A *self, Vec *a, Vec *b);
 
 static inline f32 vec_dist(Vec *a, Vec *b) {
     f32 r;
@@ -42,16 +43,16 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
     return r;
 }
 
-void func_09AD3DF8_game_task(char *self, Arg *arg) {
+void func_09AD3DF8_game_task(UnkObj_A *self, Arg *arg) {
     s32 i;
     s32 k;
     Vec *e;
 
-    if (*(u16 *)(self + 0x35E) > 0 || *(s8 *)(self + 0x4C0) > 0 ||
-        *(u8 *)(self + 0x6DB) == 0) {
+    if (*(u16 *)((char *)self + 0x35E) > 0 || *(s8 *)((char *)self + 0x4C0) > 0 ||
+        self->unk6DB == 0) {
         return;
     }
-    k = *(u8 *)(self + 0x1E8);
+    k = self->unk1E8;
     if (k == 0x2 || k == 0x24 || k == 0x47 || k == 0x5 || k == 0x7 ||
         k == 0x32 || k == 0x8 || k == 0xF || k == 0x2D || k == 0x14 ||
         k == 0x27 || k == 0x15 || k == 0x2E || k == 0x18 || k == 0x1D ||
@@ -61,10 +62,10 @@ void func_09AD3DF8_game_task(char *self, Arg *arg) {
         return;
     }
     if ((k == 0xE || k == 0x2B || k == 0x1A || k == 0x2C || k == 0x58) &&
-        *(u8 *)(self + 0x280) == 4) {
+        self->unk280 == 4) {
         return;
     }
-    if (*(u8 *)(self + 0x522) & 0x10) {
+    if (*(u8 *)((char *)self + 0x522) & 0x10) {
         return;
     }
     if (*(s8 *)(D_09C121B0_game_task + 0x20A) == 0) {
@@ -73,12 +74,12 @@ void func_09AD3DF8_game_task(char *self, Arg *arg) {
     i = 0;
     do {
         e = *(Vec **)(D_09C121B0_game_task + 0x188 + i * 4);
-        if (e != 0 && *(u16 *)((char *)e + 0x18) == *(u16 *)(self + 0x29A)) {
+        if (e != 0 && *(u16 *)((char *)e + 0x18) == self->unk29A) {
             if (vec_dist(e, arg->pos) <= *(f32 *)((char *)e + 0x10)) {
                 u16 v = func_09AC8AF0_game_task(self, arg->pos, e);
                 if ((u16)((v + arg->range - arg->base) & 0xFFFF) <=
                     arg->range * 2) {
-                    *(u32 *)(self + 0x638) |= 0x1000;
+                    *(u32 *)((char *)self + 0x638) |= 0x1000;
                 }
             }
         }

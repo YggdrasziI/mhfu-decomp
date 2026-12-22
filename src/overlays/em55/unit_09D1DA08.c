@@ -1,4 +1,5 @@
 /* func_09D1DA08_em55 (em55.ovl, ULES01213) */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
@@ -12,12 +13,12 @@ typedef struct Vec {
 
 extern char D_09D2A360_em55[];
 
-extern void func_09AC5228(char *, s32, s32, s32);
-extern u16 func_09AC8AF0(char *, char *, char *);
-extern void func_09ACD460(char *, Vec *);
-extern void func_09AD9DD0(char *, char *);
-extern s32 func_09AD9DE0(char *, char *);
-extern void func_08865A9C(char *, s32);
+extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
+extern u16 func_09AC8AF0(UnkObj_A *, char *, char *);
+extern void func_09ACD460(UnkObj_A *, Vec *);
+extern void func_09AD9DD0(UnkObj_A *, char *);
+extern s32 func_09AD9DE0(UnkObj_A *, char *);
+extern void func_08865A9C(UnkObj_A *, s32);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -52,58 +53,58 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-void func_09D1DA08_em55(char *o) {
+void func_09D1DA08_em55(UnkObj_A *o) {
     Vec v;
     s32 d;
     u8 st;
 
-    *(u8 *)(o + 0x4B4) = 5;
-    *(s16 *)(o + 0x35E) = 5;
-    st = *(u8 *)(o + 0x1D5);
+    o->unk4B4 = 5;
+    o->unk35E = 5;
+    st = o->unk1D5;
     switch (st) {
     case 0:
-        *(u8 *)(o + 0x1D5) = st + 1;
-        *(u8 *)(o + 0x280) = 1;
+        o->unk1D5 = st + 1;
+        o->unk280 = 1;
         func_09AC5228(o, 1, 0, 0);
-        *(f32 *)(o + 0x200) = 7248.0f;
-        *(f32 *)(o + 0x204) = -2.0f;
-        *(f32 *)(o + 0x208) = 14498.0f;
-        *(f32 *)(o + 0x5D0) = 5481.0f;
-        *(f32 *)(o + 0x5D4) = -2.0f;
-        *(f32 *)(o + 0x5D8) = 16020.0f;
-        *(s32 *)(o + 0x1F4) = 0x7000;
+        o->unk200 = 7248.0f;
+        o->unk204 = -2.0f;
+        o->unk208 = 14498.0f;
+        o->unk5D0 = 5481.0f;
+        o->unk5D4 = -2.0f;
+        o->unk5D8 = 16020.0f;
+        o->unk1F4 = 0x7000;
         func_09AD9DD0(o, D_09D2A360_em55);
         break;
     case 1:
         if ((u8)func_09AD9DE0(o, D_09D2A360_em55) == 1) {
-            *(u8 *)(o + 0x1D5) += 1;
+            o->unk1D5 += 1;
             func_08865A9C(o, 0x20000);
-            *(s32 *)(o + 0x414) = 300;
+            o->unk414 = 300;
             func_09AC5228(o, 2, 0, 0);
         }
         break;
     case 2:
         func_09ACD460(o, &v);
-        *(f32 *)(o + 0x76C) -= v.z;
-        if (*(f32 *)(o + 0x76C) <= 0.0f) {
-            *(f32 *)(o + 0x5D0) = 3264.0f;
-            *(f32 *)(o + 0x5D4) = -2.0f;
-            *(f32 *)(o + 0x5D8) = 19269.0f;
-            *(u8 *)(o + 0x1D5) += 1;
-            *(f32 *)(o + 0x76C) = dist_xz((Vec *)(o + 0x200), (Vec *)(o + 0x5D0));
+        o->unk76C -= v.z;
+        if (o->unk76C <= 0.0f) {
+            o->unk5D0 = 3264.0f;
+            o->unk5D4 = -2.0f;
+            o->unk5D8 = 19269.0f;
+            o->unk1D5 += 1;
+            o->unk76C = dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0);
         }
         break;
     case 3:
-        d = (u16)(func_09AC8AF0(o, o + 0x200, o + 0x5D0) - *(s32 *)(o + 0x1F4));
+        d = (u16)(func_09AC8AF0(o, (char *)&o->unk200, (char *)&o->unk5D0) - o->unk1F4);
         if (d <= 0x8000) {
-            if (d < 0x40) *(s32 *)(o + 0x1F4) += d; else *(s32 *)(o + 0x1F4) += 0x40;
+            if (d < 0x40) o->unk1F4 += d; else o->unk1F4 += 0x40;
         } else {
-            if (d > 0xFFC0) *(s32 *)(o + 0x1F4) += d; else *(s32 *)(o + 0x1F4) -= 0x40;
+            if (d > 0xFFC0) o->unk1F4 += d; else o->unk1F4 -= 0x40;
         }
         func_09ACD460(o, &v);
-        *(f32 *)(o + 0x76C) -= v.z;
-        if (*(f32 *)(o + 0x76C) <= 0.0f) {
-            *(u8 *)(o + 0x1D5) += 1;
+        o->unk76C -= v.z;
+        if (o->unk76C <= 0.0f) {
+            o->unk1D5 += 1;
             func_09AC5228(o, 3, 0, 0);
         }
         break;

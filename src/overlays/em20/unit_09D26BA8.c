@@ -1,3 +1,5 @@
+#include "unk_objects.h"
+
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -11,11 +13,11 @@ typedef struct Mtx {
     f32 m[16];
 } __attribute__((aligned(16))) Mtx;
 
-extern void func_09ABAEF0(char *);
-extern void func_09AC5228(char *, s32, s32, s32);
-extern char *func_08865F68(char *, s32);
-extern void func_09C58D68(char *, s32, s32, s32, Vec *, f32);
-extern void func_09D27448_em20(char *);
+extern void func_09ABAEF0(UnkObj_A *);
+extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
+extern char *func_08865F68(UnkObj_A *, s32);
+extern void func_09C58D68(UnkObj_A *, s32, s32, s32, Vec *, f32);
+extern void func_09D27448_em20(UnkObj_A *);
 
 static inline void mtx_copy(Mtx *dst, char *src) {
     asm {
@@ -42,16 +44,16 @@ static inline void vec_xform(Mtx *mtx, Vec *src, Vec *dst) {
     }
 }
 
-void func_09D26BA8_em20(char *p) {
+void func_09D26BA8_em20(UnkObj_A *p) {
     Mtx m;
     Vec off;
     Vec pos;
 
-    switch (*(u8 *)(p + 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
-        (*(u8 *)(p + 0x1D5))++;
-        *(u8 *)(p + 0x280) = 0;
-        *(s32 *)(p + 0x410) &= ~2;
+        (p->unk1D5)++;
+        p->unk280 = 0;
+        p->unk410 &= ~2;
         func_09ABAEF0(p);
         func_09AC5228(p, 0x3F, 0, 0);
         off.y = 90.0f;
@@ -65,8 +67,8 @@ void func_09D26BA8_em20(char *p) {
         func_09C58D68(p, 0, 10, 0, &pos, 1.0f);
         break;
     case 1:
-        if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
-            (*(u8 *)(p + 0x1D5))++;
+        if ((s32)((p->unkBC & 1) != 0) == 0) {
+            (p->unk1D5)++;
             func_09D27448_em20(p);
         }
         break;

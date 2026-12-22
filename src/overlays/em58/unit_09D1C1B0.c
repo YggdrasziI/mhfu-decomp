@@ -1,6 +1,8 @@
 /* unit_09D1C1B0: module em58 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1C1B0_em58.
  */
+#include "unk_objects.h"
+
 /* func_09D1C1B0_em58: state machine on the byte at +0x1D5. It stores the
  * distance from +0x200 to +0x5D0 at +0x76C, then moves toward that point with a
  * speed (+0x248) that oscillates with the timer at +0x414; `kind` selects the
@@ -20,11 +22,11 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern void func_08865E40(char *);
-extern void func_09AC5228(char *, s32, s32, s32);
-extern void func_09AC8CF8(char *, char *);
-extern void func_09D1B1A8_em58(char *p);
-extern void func_09D1B788_em58(char *p);
+extern void func_08865E40(UnkObj_A *);
+extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
+extern void func_09AC8CF8(UnkObj_A *, char *);
+extern void func_09D1B1A8_em58(UnkObj_A *p);
+extern void func_09D1B788_em58(UnkObj_A *p);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     asm {
@@ -79,25 +81,25 @@ static inline f32 abs_vfpu(f32 x) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void func_09D1C1B0_em58(char *p, s32 kind) {
-    char *q = p + 0x790;
+void func_09D1C1B0_em58(UnkObj_A *p, s32 kind) {
+    char *q = p->unk790;
     Vec a;
     Vec b;
 
-    switch (*(u8 *)(p + 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) += 1;
-        *(s32 *)(p + 0x410) &= ~2;
-        *(u8 *)(p + 0x280) = 2;
+        p->unk1D5 += 1;
+        p->unk410 &= ~2;
+        p->unk280 = 2;
         func_08865E40(p);
-        *(f32 *)(p + 0x76C) = dist_vfpu((Vec *)(p + 0x200), (Vec *)(p + 0x5D0));
+        p->unk76C = dist_vfpu((Vec *)&p->unk200, (Vec *)&p->unk5D0);
         func_09D1B1A8_em58(p);
-        if (*(u16 *)(p + 0x50A) == 0) {
-            *(u8 *)(p + 0x637) = 0;
+        if (p->unk50A == 0) {
+            p->unk637 = 0;
         } else {
-            *(u8 *)(p + 0x637) = 1;
+            p->unk637 = 1;
         }
-        *(s32 *)(p + 0x414) = 0;
+        p->unk414 = 0;
         switch (kind) {
         case 1:
             *(u8 *)(q + 0x48) = 1;
@@ -109,53 +111,53 @@ void func_09D1C1B0_em58(char *p, s32 kind) {
         case 0:
         case 3:
             func_09AC5228(p, 0x16, 0, 0);
-            *(u8 *)(p + 0x1D5) += 1;
+            p->unk1D5 += 1;
             break;
         }
         break;
     case 1:
         if (--*(s8 *)(q + 0xB) <= 0) {
-            *(u8 *)(p + 0x1D5) += 1;
+            p->unk1D5 += 1;
             func_09AC5228(p, 0x17, 0, 0);
         }
     case 2:
         switch (kind) {
         case 1:
-            *(f32 *)(p + 0x248) = 20.0f + 2.0f * vsin(ANG(*(s32 *)(p + 0x414) << 10));
+            p->unk248 = 20.0f + 2.0f * vsin(ANG(p->unk414 << 10));
             break;
         case 2:
         case 0:
-            *(f32 *)(p + 0x248) = 10.0f + vsin(ANG(*(s32 *)(p + 0x414) << 10));
+            p->unk248 = 10.0f + vsin(ANG(p->unk414 << 10));
             break;
         case 3:
-            *(f32 *)(p + 0x248) = 15.0f + 1.5f * vsin(ANG(*(s32 *)(p + 0x414) << 10));
+            p->unk248 = 15.0f + 1.5f * vsin(ANG(p->unk414 << 10));
             break;
         }
-        *(s32 *)(p + 0x414) += 1;
+        p->unk414 += 1;
         func_09D1B1A8_em58(p);
         func_09AC8CF8(p, q + 0x10);
-        vec_copy(&a, (Vec *)(p + 0x200));
-        vec_copy(&b, (Vec *)(p + 0x5D0));
+        vec_copy(&a, (Vec *)&p->unk200);
+        vec_copy(&b, (Vec *)&p->unk5D0);
         a.y = 0.0f;
         b.y = 0.0f;
         if (dist_vfpu(&a, &b) < 10.0f) {
-            *(f32 *)(p + 0x200) = *(f32 *)(p + 0x5D0);
-            *(f32 *)(p + 0x208) = *(f32 *)(p + 0x5D8);
+            p->unk200 = p->unk5D0;
+            p->unk208 = p->unk5D8;
         }
-        if (abs_vfpu(*(f32 *)(p + 0x5D4) - *(f32 *)(p + 0x204)) < 10.0f) {
-            *(f32 *)(p + 0x204) = *(f32 *)(p + 0x5D4);
+        if (abs_vfpu(p->unk5D4 - p->unk204) < 10.0f) {
+            p->unk204 = p->unk5D4;
         }
-        *(f32 *)(p + 0x76C) -= *(f32 *)(p + 0x248);
-        if (*(f32 *)(p + 0x76C) <= 0.0f) {
-            *(u8 *)(p + 0x1D5) = 3;
+        p->unk76C -= p->unk248;
+        if (p->unk76C <= 0.0f) {
+            p->unk1D5 = 3;
             if (kind == 1) {
                 func_09AC5228(p, 0x18, 0, 0);
             }
         }
         break;
     case 3:
-        if (!(u8)((*(u16 *)(p + 0xBC) & 1) != 0)) {
-            *(u8 *)(p + 0x1D5) += 1;
+        if (!(u8)((p->unkBC & 1) != 0)) {
+            p->unk1D5 += 1;
             func_09D1B788_em58(p);
         }
         break;

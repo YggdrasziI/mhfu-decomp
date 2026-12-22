@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B378D8_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B378D8_game_task: sets the bytes at +0x613 and +0x523 to 1 and the
  * halfword at +0x2BA to 2; when func_09B31CC8_game_task returns 0 calls
@@ -17,30 +18,30 @@ typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern u8 func_09B31CC8_game_task(char *);
-extern void func_09B31A10_game_task(char *, s32, s32);
-extern void func_09B31A40_game_task(char *);
-extern void func_09AC5228_game_task(char *, s32, s32, s32);
+extern u8 func_09B31CC8_game_task(UnkObj_A *);
+extern void func_09B31A10_game_task(UnkObj_A *, s32, s32);
+extern void func_09B31A40_game_task(UnkObj_A *);
+extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 
-void func_09B378D8_game_task(char *o) {
-    *(u8 *)(o + 0x613) = 1;
-    *(s16 *)(o + 0x2BA) = 2;
-    *(u8 *)(o + 0x523) = 1;
+void func_09B378D8_game_task(UnkObj_A *o) {
+    *(u8 *)((char *)o + 0x613) = 1;
+    o->unk2BA = 2;
+    o->unk523 = 1;
     if (func_09B31CC8_game_task(o) == 0) {
         func_09B31A10_game_task(o, 0, 0);
         return;
     }
-    switch (*(u8 *)(o + 0x1D5)) {
+    switch (o->unk1D5) {
     case 0:
-        *(u8 *)(o + 0x1D5) = *(u8 *)(o + 0x1D5) + 1;
-        *(u8 *)(o + 0x280) = 0;
-        *(u8 *)(o + 0x5F7) = 0;
+        o->unk1D5 = o->unk1D5 + 1;
+        o->unk280 = 0;
+        *(u8 *)((char *)o + 0x5F7) = 0;
         func_09AC5228_game_task(o, 4, 0, 0);
-        *(s32 *)(o + 0x414) = (*(u16 *)(o + 0x322) & 0xF) + 1;
+        o->unk414 = (o->unk322 & 0xF) + 1;
         break;
     case 1:
-        if (--*(s32 *)(o + 0x414) <= 0) {
-            *(u8 *)(o + 0x1D5) = *(u8 *)(o + 0x1D5) + 1;
+        if (--o->unk414 <= 0) {
+            o->unk1D5 = o->unk1D5 + 1;
             func_09B31A40_game_task(o);
         }
         break;

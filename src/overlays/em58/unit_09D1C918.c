@@ -1,6 +1,8 @@
 /* unit_09D1C918: module em58 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1C918_em58.
  */
+#include "unk_objects.h"
+
 /* func_09D1C918_em58 (em58.ovl, ULES01213): byte state machine at +0x1D5
  * (states 0 and 1); state 1 ends when the horizontal distance between the
  * vectors at +0x200 and +0x5D0 is under 500. */
@@ -12,10 +14,10 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern void func_09AC5228(char *p, s32 idx, s32 a2, s32 a3);
-extern void func_09D1A200_em58(char *p, s32 a1);
-extern u8 func_09D1A530_em58(char *p);
-extern void func_09D1B788_em58(char *p);
+extern void func_09AC5228(UnkObj_A *p, s32 idx, s32 a2, s32 a3);
+extern void func_09D1A200_em58(UnkObj_A *p, s32 a1);
+extern u8 func_09D1A530_em58(UnkObj_A *p);
+extern void func_09D1B788_em58(UnkObj_A *p);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -50,15 +52,15 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-void func_09D1C918_em58(char *p, s32 arg1) {
+void func_09D1C918_em58(UnkObj_A *p, s32 arg1) {
     char *s;
 
-    s = p + 0x790;
+    s = p->unk790;
 
-    switch (*(u8 *)(p + 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) += 1;
-        *(u8 *)(p + 0x280) = 2;
+        p->unk1D5 += 1;
+        p->unk280 = 2;
         func_09AC5228(p, 5, 0, 0);
         func_09D1A200_em58(p, 4);
         if (arg1 != 0) {
@@ -67,13 +69,13 @@ void func_09D1C918_em58(char *p, s32 arg1) {
         break;
     case 1:
         func_09D1A530_em58(p);
-        if (dist_xz((Vec *)(p + 0x200), (Vec *)(p + 0x5D0)) < 500.0f) {
-            *(u8 *)(p + 0x1D5) += 1;
+        if (dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0) < 500.0f) {
+            p->unk1D5 += 1;
             func_09D1B788_em58(p);
         }
         break;
     }
-    if (*(f32 *)(p + 0x204) < *(f32 *)(p + 0x2CC)) {
-        *(f32 *)(p + 0x204) = *(f32 *)(p + 0x2CC);
+    if (p->unk204 < p->unk2CC) {
+        p->unk204 = p->unk2CC;
     }
 }

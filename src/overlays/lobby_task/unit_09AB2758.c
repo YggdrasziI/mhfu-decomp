@@ -1,6 +1,7 @@
 /* unit_09AB2758: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB2758_lobby_task.
  */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 typedef unsigned char u8;
 typedef short s16;
@@ -180,8 +181,8 @@ extern char *D_08A62D90;
 extern u16 D_089ACA8E;
 extern Menu *D_09B22D70_lobby_task;
 extern char *D_09A0FDC4;
-extern void func_088D5C74(char *, s32, s32, s32);
-extern void func_09AAF0B0_lobby_task(char *, s32, s32, s32);
+extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
+extern void func_09AAF0B0_lobby_task(UnkObj_A *, s32, s32, s32);
 extern s32 func_08864348(char *, s32, f32);
 extern void func_08885E3C(char *, s16);
 extern char *func_0885151C(char *, u16);
@@ -189,35 +190,35 @@ extern u8 func_088307BC(char *, char *);
 extern void func_09A78AF8_lobby_task(char *);
 
 /* Checks a stock entry at the key frame: message when it is empty, else opens its menu. */
-void func_09AB2758_lobby_task(char *o) {
+void func_09AB2758_lobby_task(UnkObj_A *o) {
     Stock *s = (Stock *)(D_089CC438 + 0x6A238);
     s32 i = s->unk5 - 1;
     Vec v;
 
-    v.x = *(f32 *)(o + 0x650) - *(f32 *)(o + 0x200);
+    v.x = *(f32 *)((char *)o + 0x650) - o->unk200;
     v.y = 0.0f;
-    v.z = *(f32 *)(o + 0x658) - *(f32 *)(o + 0x208);
+    v.z = *(f32 *)((char *)o + 0x658) - o->unk208;
     v.w = 0.0f;
     vec_normalize(&v);
-    *(u16 *)(o + 0x320) = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-v.z, v.x) / 6.2831855f) + 0x4000;
+    *(u16 *)((char *)o + 0x320) = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-v.z, v.x) / 6.2831855f) + 0x4000;
 
-    switch (*(u8 *)(o + 0x1D5)) {
+    switch (o->unk1D5) {
     case 0:
         func_088D5C74(o, 0x739, -0xE, 0);
-        *(u8 *)(o + 0x1D7) = 0;
-        *(u8 *)(o + 0x1D5) += 1;
+        o->unk1D7 = 0;
+        o->unk1D5 += 1;
         break;
     case 1:
     default:
-        if (func_08864348(o + 0x80, 0, 90.0f)) {
+        if (func_08864348(o->unk80, 0, 90.0f)) {
             if (s->d[i].item == 0) {
                 func_08885E3C(D_08A62D90, 0x18F9);
                 func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089ACA8E));
-                *(u8 *)(o + 0x1D7) = 1;
+                o->unk1D7 = 1;
             }
         }
-        if ((*(u16 *)(o + 0xBC) & 1) == 0) {
-            if (*(u8 *)(o + 0x1D7) == 0) {
+        if ((o->unkBC & 1) == 0) {
+            if (o->unk1D7 == 0) {
                 D_09B22D70_lobby_task->unk8 = 1;
                 func_09A78AF8_lobby_task(D_09A0FDC4);
             } else {

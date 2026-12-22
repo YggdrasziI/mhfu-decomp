@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09D1F580_em40.
  * Same code as func_09D1FC50_em20 (src/overlays/em20/unit_09D1FC50.c) with other symbols and constants.
  */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -10,49 +12,49 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern char *D_089CBBE4;
-extern void func_09AC5228(char *, s32, s32, s32);
+extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern s32 func_08864408(char *, s32, f32);
-extern void func_08812F90(char *arg0, s32 arg1, char *arg2);
-extern void func_09D1C988_em40(char *, s32);
-extern u8 func_09D1CCA0_em40(char *);
-extern void func_09D1CDC8_em40(char *);
+extern void func_08812F90(char *arg0, s32 arg1, UnkObj_A *arg2);
+extern void func_09D1C988_em40(UnkObj_A *, s32);
+extern u8 func_09D1CCA0_em40(UnkObj_A *);
+extern void func_09D1CDC8_em40(UnkObj_A *);
 
-void func_09D1F580_em40(char *p) {
-    char *q = p + 0x790;
+void func_09D1F580_em40(UnkObj_A *p) {
+    char *q = p->unk790;
     s32 ok = 0;
 
-    switch (*(u8 *)(p + 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) += 1;
-        *(u8 *)(p + 0x280) = 0;
-        *(u32 *)(p + 0x410) &= ~2;
+        p->unk1D5 += 1;
+        p->unk280 = 0;
+        *(u32 *)((char *)p + 0x410) &= ~2;
         func_09AC5228(p, 0x12, 0, 0);
         func_09D1C988_em40(p, 3);
-        *(f32 *)(p + 0x248) = 20.0f;
+        p->unk248 = 20.0f;
         q[0x18] = 0;
         break;
     case 1:
-        if (func_08864408(p + 0x80, 0, 30.0f) != 0) {
-            *(u8 *)(p + 0x280) = 2;
+        if (func_08864408(p->unk80, 0, 30.0f) != 0) {
+            p->unk280 = 2;
             ok = func_09D1CCA0_em40(p);
         }
-        if (ok != 0 && *(f32 *)(p + 0x204) <= *(f32 *)(p + 0x2CC)) {
+        if (ok != 0 && p->unk204 <= p->unk2CC) {
             func_09AC5228(p, 0x13, 0, 0);
-            *(u8 *)(p + 0x1D5) += 1;
-            *(u8 *)(p + 0x280) = 0;
-            *(f32 *)(p + 0x204) = *(f32 *)(p + 0x2CC);
+            p->unk1D5 += 1;
+            p->unk280 = 0;
+            p->unk204 = p->unk2CC;
             func_08812F90(D_089CBBE4, 2, p);
         }
         break;
     case 2:
-        if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
+        if ((s32)((p->unkBC & 1) != 0) == 0) {
             *(s16 *)(q + 0x6) = 0x96;
-            *(u8 *)(p + 0x1D5) += 1;
+            p->unk1D5 += 1;
             func_09D1CDC8_em40(p);
         }
         break;
     }
-    if (*(f32 *)(p + 0x204) < *(f32 *)(p + 0x2CC)) {
-        *(f32 *)(p + 0x204) = *(f32 *)(p + 0x2CC);
+    if (p->unk204 < p->unk2CC) {
+        p->unk204 = p->unk2CC;
     }
 }

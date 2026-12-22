@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AA8CB0_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AA8CB0_game_task (game_task.ovl, ULES01213)
  *
@@ -105,9 +106,9 @@ typedef struct SVec {
 
 extern char *D_09D1A060;
 
-extern s32 func_09C3F640(char *, char *, Vec *, float *);
+extern s32 func_09C3F640(char *, UnkObj_A *, Vec *, float *);
 
-s32 func_09AA8CB0_game_task(char *o, f32 *dst, f32 dist, f32 lo, f32 range) {
+s32 func_09AA8CB0_game_task(UnkObj_A *o, f32 *dst, f32 dist, f32 lo, f32 range) {
     f32 h;
     Vec in;
     Vec out;
@@ -121,7 +122,7 @@ s32 func_09AA8CB0_game_task(char *o, f32 *dst, f32 dist, f32 lo, f32 range) {
     in.y = 0.0f;
     in.w = 0.0f;
     ang.x = 0;
-    ang.y = *(s32 *)(o + 0x1F4);
+    ang.y = o->unk1F4;
     ang.z = 0;
     ang.w = 0;
     fv.x = a2r(ang.x);
@@ -131,10 +132,10 @@ s32 func_09AA8CB0_game_task(char *o, f32 *dst, f32 dist, f32 lo, f32 range) {
     mtx_identity(&m);
     mtx_euler(&m, fv.x, fv.y, fv.z);
     vec_xform2(&m, &in, &out);
-    in.x = *(f32 *)(o + 0x200) + out.x;
-    in.y = *(f32 *)(o + 0x204) + out.y;
-    top = *(f32 *)(o + 0x204) + lo;
-    in.z = *(f32 *)(o + 0x208) + out.z;
+    in.x = o->unk200 + out.x;
+    in.y = o->unk204 + out.y;
+    top = o->unk204 + lo;
+    in.z = o->unk208 + out.z;
     if (func_09C3F640(D_09D1A060, o, &in, &h) != 1) {
         return 1;
     }

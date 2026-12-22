@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AE3EF8_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AE3EF8_game_task: refreshes the state copy at +0x790+0x16 from
  * +0x324 and dispatches func_09ACB520_game_task calls per state (same shape
@@ -12,19 +13,19 @@ typedef unsigned short u16;
 typedef int s32;
 
 extern s32 D_08A62D8C;
-extern s32 func_08865BAC(char *);
+extern s32 func_08865BAC(UnkObj_A *);
 extern s32 func_0888080C(s32 arg0, u16 arg1, s32 arg2);
 extern s32 func_0888553C(s32, s32, u16, s32, u16);
-extern s32 func_09ACB520_game_task(char *p, s32 n, s32 a, s32 b);
+extern s32 func_09ACB520_game_task(UnkObj_A *p, s32 n, s32 a, s32 b);
 
-void func_09AE3EF8_game_task(char *p) {
-    char *s = p + 0x790;
+void func_09AE3EF8_game_task(UnkObj_A *p) {
+    char *s = p->unk790;
 
     if ((u8)func_08865BAC(p) == 1) {
-        *(s32 *)(p + 0x40C) = func_0888080C(D_08A62D8C, *(u16 *)(p + 0x29A), 1);
+        p->unk40C = func_0888080C(D_08A62D8C, p->unk29A, 1);
     }
-    if (*(u16 *)(p + 0x324) != *(s16 *)(s + 0x16)) {
-        *(s16 *)(s + 0x16) = *(u16 *)(p + 0x324);
+    if (p->unk324 != *(s16 *)(s + 0x16)) {
+        *(s16 *)(s + 0x16) = p->unk324;
     }
     switch (*(s16 *)(s + 0x16)) {
     case 0x3E9:
@@ -32,7 +33,7 @@ void func_09AE3EF8_game_task(char *p) {
         func_09ACB520_game_task(p, 0x4C, func_0888553C(D_08A62D8C, 1, 2, 2, 2), 0);
         break;
     case 0x3EA:
-        switch (*(u8 *)(p + 0x1E8)) {
+        switch (p->unk1E8) {
         case 0x20:
         case 4:
         case 5:
@@ -133,7 +134,7 @@ void func_09AE3EF8_game_task(char *p) {
         func_09ACB520_game_task(p, 0x4A, 0x10, 0);
         break;
     case 0x3F7:
-        switch (*(u8 *)(p + 0x1E8)) {
+        switch (p->unk1E8) {
         case 0x20:
             func_09ACB520_game_task(p, 0x14, 8, 0);
             func_09ACB520_game_task(p, 0x18, 0x13, 0);
@@ -223,7 +224,7 @@ void func_09AE3EF8_game_task(char *p) {
         func_09ACB520_game_task(p, 0xC, func_0888553C(D_08A62D8C, 9, 4, 0xA, 4), 0);
         break;
     case 0x427:
-        switch (*(u8 *)(p + 0x1E8)) {
+        switch (p->unk1E8) {
         case 0x20:
             func_09ACB520_game_task(p, 0xE, 0x11, 0);
             func_09ACB520_game_task(p, 0x40, 0x10, 0);

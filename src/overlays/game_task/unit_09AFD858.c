@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09AFD858_game_task, which owns the
  * jump table jtbl_09C0DA28_game_task (0x09C0DA28, 53 words + 1 pad word).
  */
+#include "unk_objects.h"
 
 /* func_09AFD858_game_task: refreshes the state copy at +0x790+0x54 from
  * +0x324, refreshes +0x40C when func_08865BAC accepts the entity, then
@@ -14,23 +15,23 @@ typedef unsigned short u16;
 typedef int s32;
 
 extern s32 D_08A62D8C;
-extern s32 func_08865BAC(char *);
+extern s32 func_08865BAC(UnkObj_A *);
 extern s32 func_0888080C(s32 arg0, u16 arg1, s32 arg2);
 extern s32 func_0888553C(s32, s32, u16, s32, u16);
-extern void func_09B1C898_game_task(char *p, s32 n, s32 a, s32 b);
+extern void func_09B1C898_game_task(UnkObj_A *p, s32 n, s32 a, s32 b);
 
-void func_09AFD858_game_task(char *p) {
-    char *s = p + 0x790;
+void func_09AFD858_game_task(UnkObj_A *p) {
+    char *s = p->unk790;
 
-    if (*(u16 *)(p + 0x324) != *(s16 *)(s + 0x54)) {
-        *(s16 *)(s + 0x54) = *(u16 *)(p + 0x324);
+    if (p->unk324 != *(s16 *)(s + 0x54)) {
+        *(s16 *)(s + 0x54) = p->unk324;
     }
     if ((u8)func_08865BAC(p) == 1) {
-        *(s32 *)(p + 0x40C) = func_0888080C(D_08A62D8C, *(u16 *)(p + 0x29A), 2);
+        p->unk40C = func_0888080C(D_08A62D8C, p->unk29A, 2);
     }
     switch (*(s16 *)(s + 0x54)) {
     case 0x3E9:
-        if (*(u8 *)(p + 0x1E8) == 0x1B && *(u8 *)(p + 0x298) == 6 && *(u8 *)(p + 0x299) == 2) {
+        if (p->unk1E8 == 0x1B && p->unk298 == 6 && p->unk299 == 2) {
             break;
         }
         func_09B1C898_game_task(p, 0xC8, func_0888553C(D_08A62D8C, 0xE, 2, 0xE, 2), 0);

@@ -1,37 +1,39 @@
 /* unit_09D25DA8: module em20 (ULES01213)
  * Bounds (hypothesis): one function, func_09D25DA8_em20.
  */
+#include "unk_objects.h"
+
 /* func_09D25DA8_em20: two-step state on the byte at +0x1D5. */
 typedef int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-extern void func_09ABAEF0(char *);
-extern void func_09AC5228(char *, s32, s32, s32);
+extern void func_09ABAEF0(UnkObj_A *);
+extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern s32 func_08864348(char *, s32, f32);
-extern void func_09AC8CF8(char *, char *);
-extern void func_09D1C5D8_em20(char *, u8);
+extern void func_09AC8CF8(UnkObj_A *, char *);
+extern void func_09D1C5D8_em20(UnkObj_A *, u8);
 
-void func_09D25DA8_em20(char *self) {
-    char *p = self + 0x790;
+void func_09D25DA8_em20(UnkObj_A *self) {
+    char *p = self->unk790;
 
-    switch (*(u8 *)(self + 0x1D5)) {
+    switch (self->unk1D5) {
     case 0:
-        *(u8 *)(self + 0x1D5) += 1;
-        *(u8 *)(self + 0x280) = 2;
-        *(u32 *)(self + 0x410) &= ~2;
+        self->unk1D5 += 1;
+        self->unk280 = 2;
+        *(u32 *)((char *)self + 0x410) &= ~2;
         func_09AC5228(self, 0x4D, 0, 0);
-        if (*(f32 *)(self + 0x244) > -50.0f) {
-            *(f32 *)(self + 0x244) = -50.0f;
+        if (self->unk244 > -50.0f) {
+            self->unk244 = -50.0f;
         }
         func_09ABAEF0(self);
         break;
     case 1:
-        if (func_08864348(self + 0x80, 0, 14.0f)) {
-            *(u8 *)(self + 0x1D5) += 1;
+        if (func_08864348(self->unk80, 0, 14.0f)) {
+            self->unk1D5 += 1;
             func_09D1C5D8_em20(self, 1);
-            *(f32 *)(self + 0x244) = 0.0f;
+            self->unk244 = 0.0f;
         }
         func_09AC8CF8(self, p + 0x10);
         break;

@@ -1,6 +1,7 @@
 /* unit_09D2D5C0: module em01 (ULES01213)
  * Bounds (hypothesis): one function, func_09D2D5C0_em01.
  */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -13,9 +14,9 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern f32 func_09AD84C0(char *self);
-extern void func_09AD9860(char *s, f32 a, f32 b, u16 flags);
-extern void func_09AC8690(char *arg0, s32 arg1, s32 arg2, u8 arg3);
+extern f32 func_09AD84C0(UnkObj_A *self);
+extern void func_09AD9860(UnkObj_A *s, f32 a, f32 b, u16 flags);
+extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -50,20 +51,20 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-void func_09D2D5C0_em01(char *p, s32 a1, u8 a2) {
+void func_09D2D5C0_em01(UnkObj_A *p, s32 a1, u8 a2) {
     f32 rate;
 
-    *(u8 *)(p + 0x280) = 0;
-    *(f32 *)(p + 0x4B0) = 1.0f;
+    p->unk280 = 0;
+    p->unk4B0 = 1.0f;
     switch ((u16)a1) {
     case 0:
     case 2:
         rate = func_09AD84C0(p);
-        if (*(s16 *)(p + 0x2E4) < (s16)(*(s16 *)(p + 0x41E) * rate)) {
+        if (p->unk2E4 < (s16)(p->unk41E * rate)) {
             a1 = 6;
             goto state6;
         }
-        if ((u16)a1 == 2 && *(u8 *)(p + 0x4B9) == 1) {
+        if ((u16)a1 == 2 && p->unk4B9 == 1) {
             a1 = 4;
             goto state4;
         }
@@ -73,31 +74,31 @@ void func_09D2D5C0_em01(char *p, s32 a1, u8 a2) {
         func_09AD9860(p, 1000.0f, 500.0f, 0);
         break;
     case 1:
-        *(u8 *)(p + 0x4B5) = 1;
+        p->unk4B5 = 1;
         return;
     case 3:
-        if (*(u8 *)(p + 0x4B9) == 1) {
+        if (p->unk4B9 == 1) {
             a1 = 5;
         }
         break;
     case 8:
-        *(f32 *)(p + 0x4B0) = 0.7f;
+        p->unk4B0 = 0.7f;
     case 4:
     state4:
         func_09AD9860(p, 1000.0f, 500.0f, 2);
         break;
     case 6:
     state6:
-        if (*(u16 *)(p + 0x50A) == 0) {
-            *(u8 *)(p + 0x637) = 0;
-            *(s32 *)(p + 0x414) = (*(u16 *)(p + 0x322) % 120 + 180) / 2;
+        if (p->unk50A == 0) {
+            p->unk637 = 0;
+            p->unk414 = (p->unk322 % 120 + 180) / 2;
         } else {
-            *(u8 *)(p + 0x637) = 1;
-            *(f32 *)(p + 0x76C) = dist_xz((Vec *)(p + 0x200), (Vec *)(p + 0x5D0));
-            *(s32 *)(p + 0x414) = (s32)*(f32 *)(p + 0x76C) / 7;
+            p->unk637 = 1;
+            p->unk76C = dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0);
+            p->unk414 = (s32)p->unk76C / 7;
         }
-        if (*(s32 *)(p + 0x414) > 300) {
-            *(s32 *)(p + 0x414) = 300;
+        if (p->unk414 > 300) {
+            p->unk414 = 300;
         }
         break;
     default:

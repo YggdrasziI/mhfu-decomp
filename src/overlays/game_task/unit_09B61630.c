@@ -4,6 +4,7 @@
  * byte +0x552 of the record and func_0884FA5C, 2: wait for bit 0 of +0xBC).
  * Offsets are raw; bounds are a hypothesis.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -14,18 +15,18 @@ extern s32 D_09A4F0C4;
 
 extern char *func_088DCEBC(s32, s32);
 extern s32 func_0884FA5C(char *, s32);
-extern void func_09AC5228_game_task(char *, s32, s32, s32);
-extern void func_09B61758_game_task(char *, u16, u16);
-extern s32 func_09B61C20_game_task(char *);
+extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
+extern void func_09B61758_game_task(UnkObj_A *, u16, u16);
+extern s32 func_09B61C20_game_task(UnkObj_A *);
 
-void func_09B61630_game_task(char *p) {
+void func_09B61630_game_task(UnkObj_A *p) {
     char *r = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
 
-    *(u8 *)(p + 0x7F6) = 0;
-    switch (*(u8 *)(p + 0x1D5)) {
+    *(u8 *)((char *)p + 0x7F6) = 0;
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) = *(u8 *)(p + 0x1D5) + 1;
-        *(u8 *)(p + 0x1D6) = 0;
+        p->unk1D5 = p->unk1D5 + 1;
+        p->unk1D6 = 0;
         func_09AC5228_game_task(p, 8, 4, 0);
         break;
     case 1:
@@ -33,14 +34,14 @@ void func_09B61630_game_task(char *p) {
         if (*(u8 *)(r + 0x552) == 0) {
             if (func_0884FA5C(D_089CC438, 1) == 0) {
                 func_09AC5228_game_task(p, 0x1C, 8, 0);
-                *(u8 *)(p + 0x1D5) = *(u8 *)(p + 0x1D5) + 1;
+                p->unk1D5 = p->unk1D5 + 1;
             } else {
                 func_09B61758_game_task(p, 4, 0);
             }
         }
         break;
     case 2:
-        if ((u8)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
+        if ((u8)((p->unkBC & 1) != 0) == 0) {
             func_09B61758_game_task(p, 4, 0);
         }
         break;

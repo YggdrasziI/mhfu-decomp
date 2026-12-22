@@ -1,4 +1,6 @@
 /* func_09D20DB8_em02 (em02.ovl, ULES01213) */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef unsigned short u16;
@@ -9,41 +11,41 @@ typedef struct Vec {
     f32 x, y, z, w;
 } Vec;
 
-extern void func_09AC5228(char *, s32, s32, s32);
-extern u16 func_09AC8AF0(char *, char *, Vec *);
-extern void func_09AC8CF8(char *, char *);
-extern void func_08865E40(char *);
-extern void func_09D1FAA0_em02(char *, s32);
+extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
+extern u16 func_09AC8AF0(UnkObj_A *, char *, Vec *);
+extern void func_09AC8CF8(UnkObj_A *, char *);
+extern void func_08865E40(UnkObj_A *);
+extern void func_09D1FAA0_em02(UnkObj_A *, s32);
 
-void func_09D20DB8_em02(char *p) {
-    char *s = p + 0x790;
+void func_09D20DB8_em02(UnkObj_A *p) {
+    char *s = p->unk790;
     Vec v;
 
-    switch (*(u8 *)(p + 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) += 1;
-        *(s32 *)(p + 0x410) &= ~2;
-        *(u8 *)(p + 0x280) = 2;
+        p->unk1D5 += 1;
+        p->unk410 &= ~2;
+        p->unk280 = 2;
         *(s32 *)(s + 0x54) = 0x100;
         func_09AC5228(p, 10, 0, 0);
         *(u8 *)(s + 0x18) = 0;
         *(s32 *)(s + 0x40) = 0;
         *(s32 *)(s + 0x48) = 0;
         func_08865E40(p);
-        *(f32 *)(p + 0x244) = -10.0f;
+        p->unk244 = -10.0f;
         break;
     case 1:
-        *(s32 *)(s + 0x44) = func_09AC8AF0(p, p + 0x200, &v);
+        *(s32 *)(s + 0x44) = func_09AC8AF0(p, (char *)&p->unk200, &v);
         func_09AC8CF8(p, s + 0x40);
-        if (--*(s32 *)(p + 0x414) <= 0 ||
-            *(f32 *)(p + 0x204) <= *(f32 *)(p + 0x2CC) + 500.0f) {
-            *(u8 *)(p + 0x1D5) += 1;
+        if (--p->unk414 <= 0 ||
+            p->unk204 <= p->unk2CC + 500.0f) {
+            p->unk1D5 += 1;
             func_08865E40(p);
             func_09D1FAA0_em02(p, 0);
         }
         break;
     }
-    if (*(f32 *)(p + 0x204) < *(f32 *)(p + 0x2CC)) {
-        *(f32 *)(p + 0x204) = *(f32 *)(p + 0x2CC);
+    if (p->unk204 < p->unk2CC) {
+        p->unk204 = p->unk2CC;
     }
 }

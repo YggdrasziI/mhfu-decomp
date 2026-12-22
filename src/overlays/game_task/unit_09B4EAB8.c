@@ -4,6 +4,7 @@
  * Speed setting (`#pragma optimize_for_size off`): needed for the float
  * constants built by lui/ori.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned short u16;
@@ -19,40 +20,40 @@ typedef struct Sub {
     f32 f14; /* 0x14 */
 } Sub;
 
-extern u16 func_09AC8AF0_game_task(char *, Vec *, Vec *);
-extern void func_08865E40(char *);
-extern void func_09B4E4C8_game_task(char *, u8);
-extern void func_09B4E768_game_task(char *);
-extern s32 func_09B4E2F0_game_task(char *);
+extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
+extern void func_08865E40(UnkObj_A *);
+extern void func_09B4E4C8_game_task(UnkObj_A *, u8);
+extern void func_09B4E768_game_task(UnkObj_A *);
+extern s32 func_09B4E2F0_game_task(UnkObj_A *);
 
 #pragma optimize_for_size off
 
-void func_09B4EAB8_game_task(char *p) {
-    Sub *s = (Sub *)(p + 0x790);
+void func_09B4EAB8_game_task(UnkObj_A *p) {
+    Sub *s = (Sub *)((char *)p + 0x790);
 
-    *(u8 *)(p + 0x7CA) = 1;
-    switch (*(u8 *)(p + 0x1D5)) {
+    *(u8 *)((char *)p + 0x7CA) = 1;
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x280) = 2;
-        *(u8 *)(p + 0x1D5) += 1;
+        p->unk280 = 2;
+        p->unk1D5 += 1;
         s->f14 = 0.6f;
-        *(s32 *)(p + 0x1F4) = func_09AC8AF0_game_task(p, (Vec *)(p + 0x200), (Vec *)(p + 0x5D0));
-        *(f32 *)(p + 0x76C) = -800.0f;
-        *(f32 *)(p + 0x258) = -0.421f;
+        p->unk1F4 = func_09AC8AF0_game_task(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        p->unk76C = -800.0f;
+        p->unk258 = -0.421f;
         break;
     case 1:
         func_09B4E4C8_game_task(p, 0);
-        if (*(f32 *)(p + 0x248) < -6.4f) {
-            *(f32 *)(p + 0x248) = -6.4f;
+        if (p->unk248 < -6.4f) {
+            p->unk248 = -6.4f;
         }
-        *(f32 *)(p + 0x76C) -= *(f32 *)(p + 0x248);
-        if (*(f32 *)(p + 0x76C) >= 0.0f) {
-            *(f32 *)(p + 0x258) = 0.0625f * -*(f32 *)(p + 0x248);
-            *(u8 *)(p + 0x1D5) += 1;
+        p->unk76C -= p->unk248;
+        if (p->unk76C >= 0.0f) {
+            p->unk258 = 0.0625f * -p->unk248;
+            p->unk1D5 += 1;
         }
         break;
     case 2:
-        if (*(f32 *)(p + 0x248) - *(f32 *)(p + 0x258) >= 0.0f) {
+        if (p->unk248 - p->unk258 >= 0.0f) {
             s->f14 = 1.0f;
             func_08865E40(p);
             func_09B4E768_game_task(p);

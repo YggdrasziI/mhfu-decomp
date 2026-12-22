@@ -1,6 +1,7 @@
 /* unit_09AD24A0: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AD24A0_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AD24A0_game_task (game_task.ovl, ULES01213)
  *
@@ -39,7 +40,7 @@ static inline void dist3(Vec *a, Vec *b, f32 *pr) {
     }
 }
 
-s32 func_09AD24A0_game_task(char *self) {
+s32 func_09AD24A0_game_task(UnkObj_A *self) {
     s32 i;
     char *e;
     Vec a;
@@ -51,20 +52,20 @@ s32 func_09AD24A0_game_task(char *self) {
         if (e == 0) {
             continue;
         }
-        if (*(u16 *)(e + 0x18) != *(u16 *)(self + 0x29A)) {
+        if (*(u16 *)(e + 0x18) != self->unk29A) {
             continue;
         }
         if (!(*(u8 *)(e + 0x16) & 2)) {
             continue;
         }
-        if (*(u8 *)(self + 0x280) != 0 && *(u8 *)(self + 0x280) != 1) {
+        if (self->unk280 != 0 && self->unk280 != 1) {
             continue;
         }
-        if (*(u8 *)(self + 0x53D) >= 0x80) {
+        if (*(u8 *)((char *)self + 0x53D) >= 0x80) {
             continue;
         }
         vec_copy((Vec *)e, &a);
-        vec_copy((Vec *)(self + 0x200), &b);
+        vec_copy((Vec *)&self->unk200, &b);
         a.y = 0.0f;
         b.y = 0.0f;
         dist3(&a, &b, &d);

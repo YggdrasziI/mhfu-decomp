@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -15,9 +15,9 @@ typedef unsigned short u16;
 extern char *D_09C121B0;
 
 extern char *func_0886DE78(char *, s32, s32);
-extern void func_09AC9608(char *);
-extern void func_09AC8630(char *, s32, s32);
-extern void func_0886AEEC(char *, char *);
+extern void func_09AC9608(UnkObj_A *);
+extern void func_09AC8630(UnkObj_A *, s32, s32);
+extern void func_0886AEEC(char *, UnkObj_A *);
 extern s32 func_0886AF2C(char *, s32);
 extern void func_0886BD84(char *, u16);
 
@@ -37,7 +37,7 @@ inline u8 test(char *p) { return (*(u32 *) (p + 4) & 1) != 0; }
 
 void func_088707D4(char *arg0, s16 *arg1) {
     char *s;
-    char *p;
+    UnkObj_A *p;
     u16 lvl;
     s16 flags;
     s32 i;
@@ -54,27 +54,27 @@ void func_088707D4(char *arg0, s16 *arg1) {
         return;
     }
     for (i = 0; i < 20; i++) {
-        p = get(D_09C121B0, i);
+        p = (UnkObj_A *)get(D_09C121B0, i);
         if (p == 0) {
             continue;
         }
-        if (*(u16 *) (p + 0x1E6) != *(s8 *) (s + 0x34)) {
+        if (p->unk1E6 != *(s8 *) (s + 0x34)) {
             continue;
         }
-        if (*(s16 *) (p + 0x4AC) != *(u8 *) (s + 0x2C)) {
+        if (*(s16 *)((char *)p + 0x4AC) != *(u8 *) (s + 0x2C)) {
             continue;
         }
-        if (*(u8 *) (p + 0x1E8) != *(s16 *) s) {
+        if (p->unk1E8 != *(s16 *) s) {
             return;
         }
-        if (!test(p)) {
+        if (!test((char *)p)) {
             return;
         }
         if (!(flags & 4)) {
-            if (*(u8 *) (p + 0x1D4) >= 2) {
+            if (p->unk1D4 >= 2) {
                 return;
             }
-            if (*(u8 *) (p + 0x298) == 5) {
+            if (p->unk298 == 5) {
                 return;
             }
         } else {
@@ -82,13 +82,13 @@ void func_088707D4(char *arg0, s16 *arg1) {
                 return;
             }
         }
-        if (*(u8 *) (p + 0x1D4) >= 2 || *(u8 *) (p + 0x298) == 5) {
+        if (p->unk1D4 >= 2 || p->unk298 == 5) {
             func_09AC9608(p);
         }
         func_09AC8630(p, 5, 0);
-        *(u8 *) (p + 0x230) = 0xFF;
+        p->unk230 = 0xFF;
         *(s16 *) (s + 0x2E) = 2;
-        *(s16 *) (p + 0x2E4) = 0;
+        p->unk2E4 = 0;
         func_0886AEEC(arg0, p);
         return;
     }

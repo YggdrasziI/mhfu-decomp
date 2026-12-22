@@ -1,6 +1,8 @@
 /* unit_09D20158: module em83 (ULES01213)
  * Bounds (hypothesis): one function, func_09D20158_em83.
  */
+#include "unk_objects.h"
+
 /*
  * func_09D20158_em83: turn, state byte at +0x1D5. State 0 computes the angle
  * from +0x1F4 to the one given by func_09AC8AF0, limits or replaces it
@@ -24,28 +26,28 @@ typedef struct {
 } Work;
 
 extern s32 func_08864408(char *, s32, f32);
-extern void func_08865A64(char *, s32);
-extern void func_08865E40(char *);
-extern void func_09AC5228(char *, s32, s32, s32);
-extern u16 func_09AC8AF0(char *, char *, char *);
-extern void func_09D1E850_em83(char *, s32);
-extern void func_09D1E958_em83(char *, u8, u8);
+extern void func_08865A64(UnkObj_A *, s32);
+extern void func_08865E40(UnkObj_A *);
+extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
+extern u16 func_09AC8AF0(UnkObj_A *, char *, char *);
+extern void func_09D1E850_em83(UnkObj_A *, s32);
+extern void func_09D1E958_em83(UnkObj_A *, u8, u8);
 
-void func_09D20158_em83(char *p, s32 kind) {
-    Work *w = (Work *)(p + 0x790);
+void func_09D20158_em83(UnkObj_A *p, s32 kind) {
+    Work *w = (Work *)((char *)p + 0x790);
 
-    switch (*(u8 *)(p + 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) += 1;
-        *(s32 *)(p + 0x410) &= ~2;
+        p->unk1D5 += 1;
+        p->unk410 &= ~2;
         func_09D1E958_em83(p, 0, 0);
-        if (*(u16 *)(p + 0x324) != 0x462) {
-            *(u8 *)(p + 0x280) = 1;
+        if (p->unk324 != 0x462) {
+            p->unk280 = 1;
             func_09AC5228(p, 0x7A, 0, 0);
         }
         func_08865A64(p, 0x20000);
-        *(u16 *)(p + 0x76A) = func_09AC8AF0(p, p + 0x200, p + 0x5D0);
-        w->angle = (*(u16 *)(p + 0x76A) - *(s32 *)(p + 0x1F4)) & 0xFFFF;
+        p->unk76A = func_09AC8AF0(p, (char *)&p->unk200, (char *)&p->unk5D0);
+        w->angle = (p->unk76A - p->unk1F4) & 0xFFFF;
         switch (kind) {
         case 0:
             if (w->angle >= 0x2000 && w->angle <= 0x8000) {
@@ -86,17 +88,17 @@ void func_09D20158_em83(char *p, s32 kind) {
         break;
     case 1:
     case 2:
-        if (*(s8 *)(p + 0xBE) == 0) {
-            if (func_08864408(p + 0x80, 0, 48.0f)) {
-                *(s32 *)(p + 0x1F4) = (*(s32 *)(p + 0x1F4) + w->angle) & 0xFFFF;
+        if (p->unkBE == 0) {
+            if (func_08864408(p->unk80, 0, 48.0f)) {
+                p->unk1F4 = (p->unk1F4 + w->angle) & 0xFFFF;
             }
-            if (kind == 0 || *(u8 *)(p + 0x1D5) == 2) {
-                if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
-                    *(u8 *)(p + 0x1D5) = 3;
+            if (kind == 0 || p->unk1D5 == 2) {
+                if ((s32)((p->unkBC & 1) != 0) == 0) {
+                    p->unk1D5 = 3;
                     func_09D1E850_em83(p, 1);
                 }
-            } else if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
-                *(u8 *)(p + 0x1D5) += 1;
+            } else if ((s32)((p->unkBC & 1) != 0) == 0) {
+                p->unk1D5 += 1;
             }
         }
         break;

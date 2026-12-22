@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1CC00_em59.
  * Owns the jump table at 0x09D2AAB0 (8 words).
  */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -14,9 +15,9 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern f32 func_09AD84C0(char *self);
-extern void func_09AD9860(char *s, f32 a, f32 b, u16 flags);
-extern void func_09AC8690(char *arg0, s32 arg1, s32 arg2, u8 arg3);
+extern f32 func_09AD84C0(UnkObj_A *self);
+extern void func_09AD9860(UnkObj_A *s, f32 a, f32 b, u16 flags);
+extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -51,15 +52,15 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-void func_09D1CC00_em59(char *p, s32 a1, u8 a2) {
+void func_09D1CC00_em59(UnkObj_A *p, s32 a1, u8 a2) {
     f32 r;
 
-    *(u8 *)(p + 0x280) = 0;
-    *(f32 *)(p + 0x4B0) = 1.0f;
+    p->unk280 = 0;
+    p->unk4B0 = 1.0f;
     switch ((u16)a1) {
     case 0:
         r = func_09AD84C0(p);
-        if (*(s16 *)(p + 0x2E4) < (s16)(*(s16 *)(p + 0x41E) * r)) {
+        if (p->unk2E4 < (s16)(p->unk41E * r)) {
             a1 = 1;
             goto state1;
         }
@@ -67,16 +68,16 @@ void func_09D1CC00_em59(char *p, s32 a1, u8 a2) {
         break;
     case 1:
     state1:
-        if (*(u16 *)(p + 0x50A) == 0) {
-            *(u8 *)(p + 0x637) = 0;
-            *(s32 *)(p + 0x414) = (*(u16 *)(p + 0x322) % 120 + 180) / 2;
+        if (p->unk50A == 0) {
+            p->unk637 = 0;
+            p->unk414 = (p->unk322 % 120 + 180) / 2;
         } else {
-            *(u8 *)(p + 0x637) = 1;
-            *(f32 *)(p + 0x76C) = dist_xz((Vec *)(p + 0x200), (Vec *)(p + 0x5D0));
-            *(s32 *)(p + 0x414) = (s32)*(f32 *)(p + 0x76C) / 7;
+            p->unk637 = 1;
+            p->unk76C = dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0);
+            p->unk414 = (s32)p->unk76C / 7;
         }
-        if (*(s32 *)(p + 0x414) > 300) {
-            *(s32 *)(p + 0x414) = 300;
+        if (p->unk414 > 300) {
+            p->unk414 = 300;
         }
         break;
     case 2:
@@ -84,7 +85,7 @@ void func_09D1CC00_em59(char *p, s32 a1, u8 a2) {
     case 3:
         break;
     case 4:
-        *(f32 *)(p + 0x4B0) = 1.15f;
+        p->unk4B0 = 1.15f;
         func_09AD9860(p, 1000.0f, 500.0f, 2);
         break;
     case 5:
@@ -92,8 +93,8 @@ void func_09D1CC00_em59(char *p, s32 a1, u8 a2) {
     case 6:
         break;
     case 7:
-        *(u8 *)(p + 0x637) = 0;
-        *(f32 *)(p + 0x76C) = 1000.0f;
+        p->unk637 = 0;
+        p->unk76C = 1000.0f;
         break;
     }
     func_09AC8690(p, 1, a1, a2);

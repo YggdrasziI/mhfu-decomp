@@ -1,4 +1,6 @@
 /* func_09D1B7A0_em33 (em33.ovl, ULES01213) */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef unsigned short u16;
@@ -8,12 +10,12 @@ typedef float f32;
 
 typedef struct Vec Vec;
 
-extern u16 func_09AC8AF0(char *, Vec *, Vec *);
-extern void func_09AC5228(char *, s32, s32, s32);
-extern void func_09D1E330_em33(char *);
+extern u16 func_09AC8AF0(UnkObj_A *, Vec *, Vec *);
+extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
+extern void func_09D1E330_em33(UnkObj_A *);
 extern s32 func_08864408(f32, char *, s32);
 
-void func_09D1B7A0_em33(char *p) {
+void func_09D1B7A0_em33(UnkObj_A *p) {
     u32 a;
     u32 v;
     u32 d;
@@ -21,14 +23,14 @@ void func_09D1B7A0_em33(char *p) {
     u32 diff;
     f32 f;
 
-    switch (*(u8 *)(p + 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) += 1;
-        *(u8 *)(p + 0x280) = 0;
-        *(s32 *)(p + 0x410) &= ~2;
-        v = func_09AC8AF0(p, (Vec *)(p + 0x200), (Vec *)(p + 0x5D0));
-        *(s32 *)(p + 0x464) = v;
-        a = (u16)(v - *(s32 *)(p + 0x1F4));
+        p->unk1D5 += 1;
+        p->unk280 = 0;
+        p->unk410 &= ~2;
+        v = func_09AC8AF0(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        *(s32 *)((char *)p + 0x464) = v;
+        a = (u16)(v - p->unk1F4);
         if (a <= 0x3000 || a >= 0xD000) {
             func_09AC5228(p, 0x12, 0, 0);
         } else if (a >= 0x8000) {
@@ -38,31 +40,31 @@ void func_09D1B7A0_em33(char *p) {
         }
         break;
     case 1:
-        if (*(s8 *)(p + 0xBE) == 0) {
-            if (*(u16 *)(p + 0x324) == 0x3FA) {
+        if (p->unkBE == 0) {
+            if (p->unk324 == 0x3FA) {
                 f = 26.0f;
                 d = 0x4000 / (u32)(f * 0.5f);
             } else {
                 f = 30.0f;
                 d = 0x8000 / (u32)(f * 0.5f);
             }
-            cur = *(s32 *)(p + 0x1F4);
-            diff = (u16)(*(s32 *)(p + 0x464) - (u16)cur);
+            cur = p->unk1F4;
+            diff = (u16)(*(s32 *)((char *)p + 0x464) - (u16)cur);
             if ((u16)(diff + d) < d * 2) {
-                *(s32 *)(p + 0x1F4) = *(s32 *)(p + 0x464);
+                p->unk1F4 = *(s32 *)((char *)p + 0x464);
             } else if (diff < 0x8000) {
-                *(s32 *)(p + 0x1F4) = (u16)(cur + d);
+                p->unk1F4 = (u16)(cur + d);
             } else {
-                *(s32 *)(p + 0x1F4) = (u16)(cur - d);
+                p->unk1F4 = (u16)(cur - d);
             }
-            if (func_08864408(f, p + 0x80, 0) != 0) {
-                *(u8 *)(p + 0x1D5) += 1;
+            if (func_08864408(f, p->unk80, 0) != 0) {
+                p->unk1D5 += 1;
             }
         }
         break;
     case 2:
-        if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
-            *(u8 *)(p + 0x1D5) += 1;
+        if ((s32)((p->unkBC & 1) != 0) == 0) {
+            p->unk1D5 += 1;
             func_09D1E330_em33(p);
         }
         break;

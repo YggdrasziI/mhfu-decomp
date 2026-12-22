@@ -1,4 +1,6 @@
 /* func_09D1C778_em55 (em55.ovl, ULES01213) */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
@@ -10,10 +12,10 @@ extern u16 D_09CE5220[];
 extern char *D_089CC438;
 
 extern s32 func_08864348(char *, s32, f32);
-extern void func_09AC5228(char *, s32, s32, s32);
-extern void func_09D20B08_em55(char *);
-extern void func_09D20400_em55(char *, s32);
-extern void func_09D1B0F0_em55(char *);
+extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
+extern void func_09D20B08_em55(UnkObj_A *);
+extern void func_09D20400_em55(UnkObj_A *, s32);
+extern void func_09D1B0F0_em55(UnkObj_A *);
 
 static inline s32 func_test(u16 id) {
     if (id == 0xFFFF) {
@@ -43,24 +45,24 @@ static inline u16 get_id(char *p) {
     return id == 0xFFFF ? id : func_id(id);
 }
 
-void func_09D1C778_em55(char *p, s32 a1) {
-    u8 *s = (u8 *)(p + 0x790);
+void func_09D1C778_em55(UnkObj_A *p, s32 a1) {
+    u8 *s = (u8 *)((char *)p + 0x790);
 
-    switch (*(u8 *)(p + 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) += 1;
-        *(u32 *)(p + 0x410) &= ~2;
-        *(u8 *)(p + 0x280) = 1;
+        p->unk1D5 += 1;
+        *(u32 *)((char *)p + 0x410) &= ~2;
+        p->unk280 = 1;
         func_09AC5228(p, 0x10, 0, 0);
         break;
     case 1:
-        if (func_08864348(p + 0x80, 0, 134.0f)) {
+        if (func_08864348(p->unk80, 0, 134.0f)) {
             if (a1 != 0) {
                 func_09D20B08_em55(p);
                 func_09D20400_em55(p, 0);
             } else {
-                if (*(u8 *)(p + 0x6DB) != 0) {
-                    if (get_id(p) == 0x1C && *s < 8) {
+                if (p->unk6DB != 0) {
+                    if (get_id((char *)p) == 0x1C && *s < 8) {
                         *s = 8;
                     }
                 }
@@ -68,8 +70,8 @@ void func_09D1C778_em55(char *p, s32 a1) {
                 func_09D20400_em55(p, 0);
             }
         }
-        if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
-            *(u8 *)(p + 0x1D5) += 1;
+        if ((s32)((p->unkBC & 1) != 0) == 0) {
+            p->unk1D5 += 1;
             func_09D1B0F0_em55(p);
         }
         break;

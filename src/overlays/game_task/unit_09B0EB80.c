@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B0EB80_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B0EB80_game_task (game_task.ovl, ULES01213): two-state step on the
  * byte at 0x1D5; state 0 applies id 2 when the half at 0x324 is not 0x3EA and
@@ -12,22 +13,22 @@ typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern void func_09AC5228_game_task(char *, s32, s32, s32);
+extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 
-void func_09B0EB80_game_task(char *self) {
-    switch (*(u8 *)(self + 0x1D5)) {
+void func_09B0EB80_game_task(UnkObj_A *self) {
+    switch (self->unk1D5) {
     case 0:
-        (*(u8 *)(self + 0x1D5))++;
-        if (*(u16 *)(self + 0x324) != 0x3EA) {
+        (self->unk1D5)++;
+        if (self->unk324 != 0x3EA) {
             func_09AC5228_game_task(self, 2, 0, 0);
         }
-        *(s32 *)(self + 0x414) = 600;
+        self->unk414 = 600;
         break;
     case 1:
-        *(s32 *)(self + 0x1F4) += 0x70;
-        *(s32 *)(self + 0x1F4) = *(u16 *)(self + 0x1F4);
-        if (--*(s32 *)(self + 0x414) <= 0) {
-            *(u8 *)(self + 0x4B5) = 1;
+        self->unk1F4 += 0x70;
+        self->unk1F4 = *(u16 *)((char *)self + 0x1F4);
+        if (--self->unk414 <= 0) {
+            self->unk4B5 = 1;
         }
         break;
     }

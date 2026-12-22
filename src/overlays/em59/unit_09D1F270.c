@@ -1,6 +1,7 @@
 /* unit_09D1F270: module em59 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1F270_em59.
  */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
@@ -13,10 +14,10 @@ typedef struct Vec {
 } __attribute__((aligned(16))) Vec;
 
 extern char D_09D297B0_em59[];
-extern void func_09AD9DD0(char *, char *);
-extern s32 func_09AD9DE0(char *, char *);
-extern void func_08865A9C(char *, u32);
-extern void func_09D1DFA8_em59(char *p);
+extern void func_09AD9DD0(UnkObj_A *, char *);
+extern s32 func_09AD9DE0(UnkObj_A *, char *);
+extern void func_08865A9C(UnkObj_A *, u32);
+extern void func_09D1DFA8_em59(UnkObj_A *p);
 
 static inline void vec_rot_y(Vec *v, f32 a) {
     f32 *pa = &a;
@@ -40,16 +41,16 @@ static inline void vec_rot_y(Vec *v, f32 a) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(u32)(x) / 65536.0f / 360.0f))
 
-void func_09D1F270_em59(char *p, s32 arg1) {
-    u8 st = *(u8 *)(p + 0x1D5);
+void func_09D1F270_em59(UnkObj_A *p, s32 arg1) {
+    u8 st = p->unk1D5;
     Vec v;
 
     switch (st) {
     case 0:
-        *(u8 *)(p + 0x1D5) = st + 1;
-        *(u8 *)(p + 0x280) = 0;
-        *(s32 *)(p + 0x410) &= ~2;
-        *(u8 *)(p + 0x769) = 0x1E;
+        p->unk1D5 = st + 1;
+        p->unk280 = 0;
+        p->unk410 &= ~2;
+        p->unk769 = 0x1E;
         switch ((u8)arg1) {
         case 0:
             break;
@@ -57,17 +58,17 @@ void func_09D1F270_em59(char *p, s32 arg1) {
             v.x = 0.0f;
             v.y = 0.0f;
             v.z = 500.0f;
-            vec_rot_y(&v, ANG(*(u16 *)(p + 0x322)));
-            *(f32 *)(p + 0x5D0) = *(f32 *)(p + 0x200) + v.x;
-            *(f32 *)(p + 0x5D4) = *(f32 *)(p + 0x204);
-            *(f32 *)(p + 0x5D8) = *(f32 *)(p + 0x208) + v.z;
+            vec_rot_y(&v, ANG(p->unk322));
+            p->unk5D0 = p->unk200 + v.x;
+            p->unk5D4 = p->unk204;
+            p->unk5D8 = p->unk208 + v.z;
             break;
         }
         func_09AD9DD0(p, D_09D297B0_em59);
         break;
     case 1:
         if ((u8)func_09AD9DE0(p, D_09D297B0_em59) == 1) {
-            *(u8 *)(p + 0x1D5) += 1;
+            p->unk1D5 += 1;
             func_08865A9C(p, 0x20000);
             func_09D1DFA8_em59(p);
         }

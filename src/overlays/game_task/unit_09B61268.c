@@ -2,6 +2,8 @@
  *
  * Bounds (hypothesis): one function, func_09B61268_game_task.
  */
+#include "unk_objects.h"
+
 /* func_09B61268_game_task (game_task.ovl, ULES01213)
  *
  * State step on the byte at 0x1D5: state 0 turns the object to face away
@@ -155,32 +157,32 @@ extern s8 D_089AA212;
 extern char *func_088DCEBC(s32, s32);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_0884FA5C(char *, s32);
-extern void func_09AC5228_game_task(char *, s32, s32, s32);
-extern void func_09AC8630_game_task(char *, s32, s32);
-extern void func_09B61758_game_task(char *, u16, u16);
-extern void func_09B61A18_game_task(char *, s32);
-extern s32 func_09B61C20_game_task(char *);
+extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
+extern void func_09AC8630_game_task(UnkObj_A *, s32, s32);
+extern void func_09B61758_game_task(UnkObj_A *, u16, u16);
+extern void func_09B61A18_game_task(UnkObj_A *, s32);
+extern s32 func_09B61C20_game_task(UnkObj_A *);
 
 #define FLAG_BC(o) ((s32)((*(u16 *)((o) + 0xBC) & 1) != 0))
 
-void func_09B61268_game_task(char *self) {
+void func_09B61268_game_task(UnkObj_A *self) {
     char *p = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
     Vec v;
 
-    switch (*(u8 *)(self + 0x1D5)) {
+    switch (self->unk1D5) {
     case 0:
-        *(u8 *)(self + 0x1D5) += 1;
-        *(u8 *)(self + 0x280) = 0;
+        self->unk1D5 += 1;
+        self->unk280 = 0;
         func_09AC5228_game_task(self, 7, 8, 0);
-        *(u8 *)(self + 0x7F6) = 0;
-        v.x = *(f32 *)(self + 0x200) - *(f32 *)(p + 0x200);
+        *(u8 *)((char *)self + 0x7F6) = 0;
+        v.x = self->unk200 - *(f32 *)(p + 0x200);
         v.y = 0.0f;
-        v.z = *(f32 *)(self + 0x208) - *(f32 *)(p + 0x208);
+        v.z = self->unk208 - *(f32 *)(p + 0x208);
         v.w = 0.0f;
         vec_normalize(&v);
-        *(u16 *)(self + 0x320) = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-v.z, v.x) / 6.2831855f) - 0x4000;
-        func_08883988(D_08A62D8C, *(u8 *)(self + 0x5F6), 0x1E, D_089AA212, 0, 0, 0, 0, 0);
-        switch (*(s32 *)(self + 0x800)) {
+        *(u16 *)((char *)self + 0x320) = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-v.z, v.x) / 6.2831855f) - 0x4000;
+        func_08883988(D_08A62D8C, *(u8 *)((char *)self + 0x5F6), 0x1E, D_089AA212, 0, 0, 0, 0, 0);
+        switch (*(s32 *)((char *)self + 0x800)) {
         case 0:
             func_09B61A18_game_task(self, 0);
             break;
@@ -193,21 +195,21 @@ void func_09B61268_game_task(char *self) {
         }
         break;
     case 1:
-        *(u8 *)(self + 0x7F6) = 0;
+        *(u8 *)((char *)self + 0x7F6) = 0;
         func_09B61C20_game_task(self);
         if (*(u8 *)(p + 0x552) == 0) {
             if (func_0884FA5C(D_089CC438, 1) == 0) {
                 func_09AC5228_game_task(self, 0x1C, 8, 0);
-                *(u8 *)(self + 0x1D5) += 1;
+                self->unk1D5 += 1;
             } else {
                 func_09B61758_game_task(self, 4, 0);
             }
-        } else if (FLAG_BC(self) == 0) {
+        } else if (FLAG_BC((char *)self) == 0) {
             func_09AC8630_game_task(self, 0, 2);
         }
         break;
     case 2:
-        if (FLAG_BC(self) == 0) {
+        if (FLAG_BC((char *)self) == 0) {
             func_09B61758_game_task(self, 4, 0);
         }
         break;

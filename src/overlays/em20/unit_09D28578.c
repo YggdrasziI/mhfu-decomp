@@ -1,4 +1,5 @@
 /* func_09D28578_em20 (em20.ovl, ULES01213) */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -14,11 +15,11 @@ typedef struct Vec {
 
 extern char *D_089CC438;
 
-extern u16 func_09AC8AF0(char *, Vec *, Vec *);
-extern void func_09AC5228(char *, s32, s32, s32);
-extern void func_08865E40(char *);
+extern u16 func_09AC8AF0(UnkObj_A *, Vec *, Vec *);
+extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
+extern void func_08865E40(UnkObj_A *);
 extern u8 func_0884FB38(char *, s32);
-extern void func_09D1C5D0_em20(char *p);
+extern void func_09D1C5D0_em20(UnkObj_A *p);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -53,117 +54,117 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-void func_09D28578_em20(char *self) {
-    char *sub = self + 0x790;
+void func_09D28578_em20(UnkObj_A *self) {
+    char *sub = self->unk790;
     u8 s;
 
-    *(u8 *)(self + 0x4B4) = 5;
-    *(s16 *)(self + 0x35E) = 5;
-    s = *(u8 *)(self + 0x1D5);
+    self->unk4B4 = 5;
+    self->unk35E = 5;
+    s = self->unk1D5;
     switch (s) {
     case 0:
-        *(u8 *)(self + 0x1D5) = s + 1;
-        *(s32 *)(self + 0x410) &= ~2;
-        *(u8 *)(self + 0x280) = 0;
-        *(f32 *)(self + 0x200) = 11143.0f;
-        *(f32 *)(self + 0x204) = 0.0f;
-        *(f32 *)(self + 0x208) = 8410.0f;
-        *(f32 *)(self + 0x5D0) = 12337.0f;
-        *(f32 *)(self + 0x5D4) = 0.0f;
-        *(f32 *)(self + 0x5D8) = 6924.0f;
-        *(s32 *)(self + 0x1F0) = 0;
-        *(s32 *)(self + 0x1F4) =
-            func_09AC8AF0(self, (Vec *)(self + 0x200), (Vec *)(self + 0x5D0));
-        *(s32 *)(self + 0x1F8) = 0;
+        self->unk1D5 = s + 1;
+        self->unk410 &= ~2;
+        self->unk280 = 0;
+        self->unk200 = 11143.0f;
+        self->unk204 = 0.0f;
+        self->unk208 = 8410.0f;
+        self->unk5D0 = 12337.0f;
+        self->unk5D4 = 0.0f;
+        self->unk5D8 = 6924.0f;
+        self->unk1F0 = 0;
+        self->unk1F4 =
+            func_09AC8AF0(self, (Vec *)&self->unk200, (Vec *)&self->unk5D0);
+        self->unk1F8 = 0;
         func_09AC5228(self, 1, 0, 0);
         func_08865E40(self);
-        *(s32 *)(self + 0x414) = 150;
+        self->unk414 = 150;
         break;
     case 1:
-        if (--*(s32 *)(self + 0x414) <= 0) {
-            (*(u8 *)(self + 0x1D5))++;
-            *(s32 *)(self + 0x1F0) = 0;
-            *(s32 *)(self + 0x1F4) =
-                func_09AC8AF0(self, (Vec *)(self + 0x200), (Vec *)(self + 0x5D0));
-            *(s32 *)(self + 0x1F8) = 0;
+        if (--self->unk414 <= 0) {
+            (self->unk1D5)++;
+            self->unk1F0 = 0;
+            self->unk1F4 =
+                func_09AC8AF0(self, (Vec *)&self->unk200, (Vec *)&self->unk5D0);
+            self->unk1F8 = 0;
             func_09AC5228(self, 3, 0, 0);
-            *(s32 *)(self + 0x414) = 180;
+            self->unk414 = 180;
         }
         break;
     case 2:
     case 3: {
-        f32 d = dist_xz((Vec *)(self + 0x200), (Vec *)(self + 0x5D0));
-        if (--*(s32 *)(self + 0x414) <= 0 || d <= 200.0f) {
-            switch (*(u8 *)(self + 0x1D5)) {
+        f32 d = dist_xz((Vec *)&self->unk200, (Vec *)&self->unk5D0);
+        if (--self->unk414 <= 0 || d <= 200.0f) {
+            switch (self->unk1D5) {
             case 2:
-                *(f32 *)(self + 0x5D0) = 8847.0f;
-                *(f32 *)(self + 0x5D4) = 0.0f;
-                *(f32 *)(self + 0x5D8) = 12034.0f;
+                self->unk5D0 = 8847.0f;
+                self->unk5D4 = 0.0f;
+                self->unk5D8 = 12034.0f;
                 func_09AC5228(self, 0x68, 0, 0);
                 break;
             case 3:
-                *(f32 *)(self + 0x200) = 12337.0f;
-                *(f32 *)(self + 0x204) = 0.0f;
-                *(f32 *)(self + 0x208) = 6924.0f;
-                *(f32 *)(self + 0x5D0) = 9316.0f;
-                *(f32 *)(self + 0x5D4) = 0.0f;
-                *(f32 *)(self + 0x5D8) = 10795.0f;
+                self->unk200 = 12337.0f;
+                self->unk204 = 0.0f;
+                self->unk208 = 6924.0f;
+                self->unk5D0 = 9316.0f;
+                self->unk5D4 = 0.0f;
+                self->unk5D8 = 10795.0f;
                 break;
             }
-            (*(u8 *)(self + 0x1D5))++;
-            *(s32 *)(self + 0x1F0) = 0;
-            *(s32 *)(self + 0x1F4) =
-                func_09AC8AF0(self, (Vec *)(self + 0x200), (Vec *)(self + 0x5D0));
-            *(s32 *)(self + 0x1F8) = 0;
-            *(s32 *)(self + 0x414) = 300;
+            (self->unk1D5)++;
+            self->unk1F0 = 0;
+            self->unk1F4 =
+                func_09AC8AF0(self, (Vec *)&self->unk200, (Vec *)&self->unk5D0);
+            self->unk1F8 = 0;
+            self->unk414 = 300;
         }
         break;
     }
     case 4: {
-        f32 d = dist_xz((Vec *)(self + 0x200), (Vec *)(self + 0x5D0));
-        if (--*(s32 *)(self + 0x414) <= 0 || d <= 200.0f) {
-            (*(u8 *)(self + 0x1D5))++;
-            *(f32 *)(self + 0x5D0) = 8530.0f;
-            *(f32 *)(self + 0x5D4) = 0.0f;
-            *(f32 *)(self + 0x5D8) = 12074.0f;
+        f32 d = dist_xz((Vec *)&self->unk200, (Vec *)&self->unk5D0);
+        if (--self->unk414 <= 0 || d <= 200.0f) {
+            (self->unk1D5)++;
+            self->unk5D0 = 8530.0f;
+            self->unk5D4 = 0.0f;
+            self->unk5D8 = 12074.0f;
             func_09AC5228(self, 0x65, 0, 0);
         }
         break;
     }
     case 5:
-        if ((s32)((*(u16 *)(self + 0xBC) & 1) != 0) == 0) {
-            *(u8 *)(self + 0x1D5) = s + 1;
-            *(s32 *)(self + 0x1F0) = 0;
-            *(s32 *)(self + 0x1F4) =
-                func_09AC8AF0(self, (Vec *)(self + 0x200), (Vec *)(self + 0x5D0));
-            *(s32 *)(self + 0x1F8) = 0;
+        if ((s32)((self->unkBC & 1) != 0) == 0) {
+            self->unk1D5 = s + 1;
+            self->unk1F0 = 0;
+            self->unk1F4 =
+                func_09AC8AF0(self, (Vec *)&self->unk200, (Vec *)&self->unk5D0);
+            self->unk1F8 = 0;
             func_09AC5228(self, 3, 0, 0);
-            *(s32 *)(self + 0x414) = 150;
+            self->unk414 = 150;
         }
         break;
     case 6: {
         f32 d;
-        *(u8 *)(sub + 0x38) = *(s32 *)(self + 0x414) & 1;
-        d = dist_xz((Vec *)(self + 0x200), (Vec *)(self + 0x5D0));
-        if (--*(s32 *)(self + 0x414) <= 0 || d <= 200.0f) {
-            (*(u8 *)(self + 0x1D5))++;
+        *(u8 *)(sub + 0x38) = self->unk414 & 1;
+        d = dist_xz((Vec *)&self->unk200, (Vec *)&self->unk5D0);
+        if (--self->unk414 <= 0 || d <= 200.0f) {
+            (self->unk1D5)++;
             func_09AC5228(self, 0x33, 0, 0);
             *(u8 *)(sub + 0x38) = 0;
-            *(s32 *)(self + 0x414) = 300;
+            self->unk414 = 300;
         }
         break;
     }
     case 7:
-        if (--*(s32 *)(self + 0x414) <= 0) {
-            (*(u8 *)(self + 0x1D5))++;
+        if (--self->unk414 <= 0) {
+            (self->unk1D5)++;
             func_09AC5228(self, 1, 0, 0);
         }
         break;
     case 8:
         if (func_0884FB38(D_089CC438, 0x145) == 1) {
-            (*(u8 *)(self + 0x1D5))++;
-            *(u8 *)(self + 0x4B4) = 0;
-            *(s16 *)(self + 0x35E) = 0;
+            (self->unk1D5)++;
+            self->unk4B4 = 0;
+            self->unk35E = 0;
             func_09D1C5D0_em20(self);
         }
         break;

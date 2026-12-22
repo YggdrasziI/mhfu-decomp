@@ -1,6 +1,8 @@
 /* unit_09D1AF88: module em58 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1AF88_em58.
  */
+#include "unk_objects.h"
+
 /* func_09D1AF88_em58: picks an effect id from the quest mode (6 when flag
  * 0x400000 of D_08A62C7C+0x28 is set, else the s8 at +0x44 of its +0x4C
  * object), builds a stack request (key/count from D_09D28E20_em58, w from
@@ -38,14 +40,14 @@ typedef struct Key {
 
 extern Key D_09D28E20_em58[];
 extern float D_09D28E28_em58[];
-extern void func_08865F24(char *, Vec *, s32);
+extern void func_08865F24(UnkObj_A *, Vec *, s32);
 extern s32 func_0886CC24(void *, Ent *, Vec *);
 
-void func_09D1AF88_em58(char *p) {
+void func_09D1AF88_em58(UnkObj_A *p) {
     Vec pos;
     Ent e;
     s8 mode;
-    char *s = p + 0x790;
+    char *s = p->unk790;
     Key *k;
     s32 i;
     float *fp;
@@ -78,11 +80,11 @@ void func_09D1AF88_em58(char *p) {
     }
     for (i = 0, fp = D_09D28E28_em58, k = D_09D28E20_em58; i < 1; i++, fp++, k++) {
         e.w = *fp;
-        e.v18 = *(u16 *)(p + 0x29A);
+        e.v18 = p->unk29A;
         e.v1A = 1;
         e.v1C = 0;
         func_08865F24(p, &pos, k->key);
-        pos.y = *(float *)(p + 0x2CC);
+        pos.y = p->unk2CC;
         e.kind = 2;
         e.count = k->count;
         *(s8 *)(s + i + 0x49) = func_0886CC24(D_08A62C7C, &e, &pos);

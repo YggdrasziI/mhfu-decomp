@@ -2,25 +2,26 @@
  *
  * Bounds (hypothesis): one function, func_09B44838_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B44838_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
 typedef signed char s8;
 typedef unsigned char u8;
 
-s32 func_09B44838_game_task(char *self) {
+s32 func_09B44838_game_task(UnkObj_A *self) {
     u8 kind;
 
-    switch (*(s8 *)(self + 0x579)) {
+    switch (self->unk579) {
     case 0:
-        kind = *(u8 *)(self + 0x1E8);
+        kind = self->unk1E8;
         if (kind == 0x33 || kind == 0x54) {
-            if (*(u8 *)(self + 0x280) == 0) {
+            if (self->unk280 == 0) {
                 return 1;
             }
             return 0;
         }
-        if ((kind == 0x35 || kind == 0x59) && (s32)((*(s32 *)(self + 0x638) & 0x20) != 0) != 0 && *(u8 *)(self + 0x280) == 0) {
+        if ((kind == 0x35 || kind == 0x59) && (s32)((*(s32 *)((char *)self + 0x638) & 0x20) != 0) != 0 && self->unk280 == 0) {
             return 1;
         }
         break;

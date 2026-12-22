@@ -1,6 +1,7 @@
 /* unit_09AB0A58: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB0A58_lobby_task.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef short s16;
@@ -22,23 +23,23 @@ typedef struct {
 extern char *D_09A0B544;
 extern char *D_09B22D70_lobby_task;
 extern void func_0889D8A8(char *, char *, s32, s32 *);
-extern s32 func_09AB0C50_lobby_task(char *, Rec *);
+extern s32 func_09AB0C50_lobby_task(UnkObj_A *, Rec *);
 
-void func_09AB0A58_lobby_task(char *o) {
+void func_09AB0A58_lobby_task(UnkObj_A *o) {
     Rec r;
 
-    if (*(u16 *)(o + 0x1E6) != 0) {
+    if (o->unk1E6 != 0) {
         return;
     }
-    r.bB = *(u8 *)(o + 0x298);
-    r.bC = *(u8 *)(o + 0x299);
+    r.bB = o->unk298;
+    r.bC = o->unk299;
     if (--*(s16 *)(D_09B22D70_lobby_task + 0x2A) > 0) {
         return;
     }
-    r.x = *(f32 *)(o + 0x200);
-    r.y = *(f32 *)(o + 0x208);
-    r.angle = *(s32 *)(o + 0x1F4);
-    if (func_09AB0C50_lobby_task(o, &r) != 0 || *(u8 *)(o + 0x299) == 4) {
+    r.x = o->unk200;
+    r.y = o->unk208;
+    r.angle = o->unk1F4;
+    if (func_09AB0C50_lobby_task(o, &r) != 0 || o->unk299 == 4) {
         *(s16 *)(D_09B22D70_lobby_task + 0x2A) = 20;
         func_0889D8A8(D_09A0B544, 0, 10, (s32 *)&r);
     }

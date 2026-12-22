@@ -4,6 +4,8 @@
  * D_09D2A3C0_em55, position from func_08865F24 with y from +0x2CC) and
  * stores the slot returned by func_0886CC24 at +0x7B6. One-iteration loop
  * over the key tables (same form as func_09D1AE80_em55). Offsets are raw. */
+#include "unk_objects.h"
+
 typedef unsigned char u8;
 typedef signed char s8;
 typedef short s16;
@@ -36,14 +38,14 @@ typedef struct Key {
 extern char *D_08A62C7C;
 extern Key D_09D2A3B8_em55[];
 extern f32 D_09D2A3C0_em55[];
-extern void func_08865F24(char *, Vec *, s32);
+extern void func_08865F24(UnkObj_A *, Vec *, s32);
 extern s32 func_0886CC24(void *, Ent *, Vec *);
 
-void func_09D1AD68_em55(char *p) {
+void func_09D1AD68_em55(UnkObj_A *p) {
     Vec pos;
     Ent e;
     s8 mode;
-    char *s = p + 0x790;
+    char *s = p->unk790;
     Key *k;
     s32 i;
     f32 *fp;
@@ -70,11 +72,11 @@ void func_09D1AD68_em55(char *p) {
     }
     for (i = 0, fp = D_09D2A3C0_em55, k = D_09D2A3B8_em55; i < 1; i++, fp++, k++) {
         e.w = *fp;
-        e.v18 = *(u16 *)(p + 0x29A);
+        e.v18 = p->unk29A;
         e.v1A = 1;
         e.v1C = 0;
         func_08865F24(p, &pos, k->key);
-        pos.y = *(f32 *)(p + 0x2CC);
+        pos.y = p->unk2CC;
         e.kind = 2;
         e.count = k->count;
         *(s8 *)(s + i + 0x26) = func_0886CC24(D_08A62C7C, &e, &pos);

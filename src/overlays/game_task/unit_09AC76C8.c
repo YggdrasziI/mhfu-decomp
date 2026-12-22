@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AC76C8_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AC76C8_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -43,7 +44,7 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-s32 func_09AC76C8_game_task(char *self, char *other) {
+s32 func_09AC76C8_game_task(UnkObj_A *self, char *other) {
     s8 i;
     char *e;
     u8 k;
@@ -52,7 +53,7 @@ s32 func_09AC76C8_game_task(char *self, char *other) {
     if (*(s8 *)(D_09C121B0_game_task + 0x80) == 0) {
         return 0;
     }
-    if (*(s8 *)(self + 0x4B4) != 0) {
+    if (*(s8 *)((char *)self + 0x4B4) != 0) {
         return 0;
     }
     for (i = 0; i < 32; i++) {
@@ -63,43 +64,43 @@ s32 func_09AC76C8_game_task(char *self, char *other) {
         if (e == other) {
             continue;
         }
-        if (*(u16 *)(e + 0x18) != *(u16 *)(self + 0x29A)) {
+        if (*(u16 *)(e + 0x18) != self->unk29A) {
             continue;
         }
         switch (*(u8 *)(e + 0x16)) {
         case 0:
-            k = *(u8 *)(self + 0x1E8);
+            k = self->unk1E8;
             if (k != 16 && k != 35 && k != 27) {
                 continue;
             }
             break;
         case 1:
-            if (*(u8 *)(self + 0x1E8) != 9) {
+            if (self->unk1E8 != 9) {
                 continue;
             }
             break;
         case 2:
-            k = *(u8 *)(self + 0x1E8);
+            k = self->unk1E8;
             if (k != 12 && k != 70 && k != 25) {
                 continue;
             }
             break;
         case 3:
-            k = *(u8 *)(self + 0x1E8);
+            k = self->unk1E8;
             if (k != 51 && k != 84 && k != 61) {
                 continue;
             }
             break;
         case 4:
-            k = *(u8 *)(self + 0x1E8);
+            k = self->unk1E8;
             if (k != 51 && k != 84 && k != 61) {
                 continue;
             }
             break;
         }
-        dist3((Vec *)(self + 0x200), (Vec *)e, &d);
+        dist3((Vec *)&self->unk200, (Vec *)e, &d);
         if (*(f32 *)(e + 0x10) >= d) {
-            vec_set((Vec *)(self + 0x5E0), *(f32 *)(e + 0), *(f32 *)(e + 4), *(f32 *)(e + 8), 0.0f);
+            vec_set((Vec *)((char *)self + 0x5E0), *(f32 *)(e + 0), *(f32 *)(e + 4), *(f32 *)(e + 8), 0.0f);
             return 1;
         }
     }

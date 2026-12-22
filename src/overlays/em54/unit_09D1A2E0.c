@@ -6,6 +6,8 @@
  * (+0x5030 last added, +0x5034 count).
  * Names are hypotheses read from the code.
  */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
@@ -56,8 +58,8 @@ typedef struct Obj {
 
 extern char *D_09C18FD0;
 extern Vec D_09D35080_em54;
-extern void func_08865F24(char *, Vec *, s32);
-extern Mtx *func_08865F68(char *, s32);
+extern void func_08865F24(UnkObj_A *, Vec *, s32);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -78,7 +80,7 @@ static inline void vec_xform(Mtx *mtx, Vec *v) {
     }
 }
 
-void func_09D1A2E0_em54(Obj *p, char *o, s32 key, s32 kind, s32 idx, s32 ax, s32 ay) {
+void func_09D1A2E0_em54(Obj *p, UnkObj_A *o, s32 key, s32 kind, s32 idx, s32 ax, s32 ay) {
     Vec off;
     Mtx *m;
     Sub *sub;
@@ -91,15 +93,15 @@ void func_09D1A2E0_em54(Obj *p, char *o, s32 key, s32 kind, s32 idx, s32 ax, s32
     p->b89 = 0;
     p->b8A = 0;
     p->b8B = 0;
-    p->b15 = *(u16 *)(o + 0x1E6);
-    p->bF = *(u8 *)(o + 0x1E9);
+    p->b15 = o->unk1E6;
+    p->bF = o->unk1E9;
     sub = &p->sub;
     func_08865F24(o, &p->pos, key);
-    p->hC4 = *(u8 *)(o + 0x1E8);
-    p->owner = o;
-    p->h66 = *(s32 *)(o + 0x1F4);
+    p->hC4 = o->unk1E8;
+    p->owner = (char *)o;
+    p->h66 = o->unk1F4;
     p->angX = (u16)ax;
-    p->angY = (u16)ay + *(s32 *)(o + 0x1F4);
+    p->angY = (u16)ay + o->unk1F4;
     p->angZ = 0;
     p->wA0 = 0;
     p->wA4 = 0;
@@ -115,7 +117,7 @@ void func_09D1A2E0_em54(Obj *p, char *o, s32 key, s32 kind, s32 idx, s32 ax, s32
         p->pos.z += off.z;
         break;
     }
-    p->h18 = *(u16 *)(o + 0x29A);
+    p->h18 = o->unk29A;
     sub->idx = idx;
     sub->key = key;
     g = D_09C18FD0;

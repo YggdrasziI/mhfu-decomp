@@ -1,45 +1,47 @@
 /* func_09D1BC38_em33 (em33.ovl, ULES01213) */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern char *D_09C18FD0;
-extern s32 func_09AD9A10(char *p, s32 arg1, u8 flags);
-extern void func_09AC5228(char *, s32, s32, s32);
-extern void func_09AC5520(char *self, s32 id, s32 a2, s32 a3, s32 i);
-extern s32 func_09B63140(char *, char *, s32);
-extern void func_08865A64(char *, s32);
-extern void func_08865A9C(char *, s32);
-extern void func_09D1E330_em33(char *);
+extern s32 func_09AD9A10(UnkObj_A *p, s32 arg1, u8 flags);
+extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
+extern void func_09AC5520(UnkObj_A *self, s32 id, s32 a2, s32 a3, s32 i);
+extern s32 func_09B63140(char *, UnkObj_A *, s32);
+extern void func_08865A64(UnkObj_A *, s32);
+extern void func_08865A9C(UnkObj_A *, s32);
+extern void func_09D1E330_em33(UnkObj_A *);
 
-void func_09D1BC38_em33(char *p) {
-    u8 st = *(u8 *)(p + 0x1D5);
+void func_09D1BC38_em33(UnkObj_A *p) {
+    u8 st = p->unk1D5;
 
     switch (st) {
     case 0:
-        *(u8 *)(p + 0x1D5) = st + 1;
+        p->unk1D5 = st + 1;
         func_09AC5228(p, 0xB, 0, 0);
         break;
     case 1:
         func_09B63140(D_09C18FD0, p, 0x10);
-        *(u8 *)(p + 0x1D5) += 1;
+        p->unk1D5 += 1;
     case 2:
         if ((u8)func_09AD9A10(p, 0x40, 0) == 1) {
-            *(u8 *)(p + 0x1D5) += 1;
+            p->unk1D5 += 1;
             func_08865A64(p, 0x20000);
         }
         break;
     case 3:
-        if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
-            *(u8 *)(p + 0x1D5) = st + 1;
+        if ((s32)((p->unkBC & 1) != 0) == 0) {
+            p->unk1D5 = st + 1;
             func_08865A9C(p, 0x20000);
             func_09AC5520(p, 0x3F6, 0, 2, 0);
             func_09AC5520(p, 0x4BE, 0, 2, 1);
         }
         break;
     case 4:
-        if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
-            *(u8 *)(p + 0x1D5) = st + 1;
+        if ((s32)((p->unkBC & 1) != 0) == 0) {
+            p->unk1D5 = st + 1;
             func_09D1E330_em33(p);
         }
         break;

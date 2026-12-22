@@ -1,6 +1,8 @@
 /* unit_09D1E7A0: module em59 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1E7A0_em59.
  */
+#include "unk_objects.h"
+
 /* func_09D1E7A0_em59: state 0 starts animation 0x31 and sets the repeat count at
  * +0x414 (3 when `kind` is 1, else 1). State 1 fires an effect at frame 36 (for
  * `kind` 1, at a point 200 * (+0x228) ahead of the part 0x29), and replays the
@@ -20,22 +22,22 @@ typedef struct Vec {
 
 extern s32 D_08A62D8C;
 extern s32 func_08864348(char *, s32, f32);
-extern s32 func_08865BAC(char *);
-extern void func_08865F24(char *, Vec *, s32);
-extern s32 func_08866284(char *);
+extern s32 func_08865BAC(UnkObj_A *);
+extern void func_08865F24(UnkObj_A *, Vec *, s32);
+extern s32 func_08866284(UnkObj_A *);
 extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
-extern void func_09AC5228(char *, s32, s32, s32);
-extern void func_09AC7378(char *, s32);
-extern void func_09AC73B0(char *, s32);
-extern void func_09ACF510(char *, s32);
-extern void func_09ACF548(char *, s32);
-extern void func_09ACF570(char *, s32);
-extern void func_09AD4F08(char *);
-extern void func_09AD4F18(char *);
-extern void func_09AD8778(char *, s32);
+extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
+extern void func_09AC7378(UnkObj_A *, s32);
+extern void func_09AC73B0(UnkObj_A *, s32);
+extern void func_09ACF510(UnkObj_A *, s32);
+extern void func_09ACF548(UnkObj_A *, s32);
+extern void func_09ACF570(UnkObj_A *, s32);
+extern void func_09AD4F08(UnkObj_A *);
+extern void func_09AD4F18(UnkObj_A *);
+extern void func_09AD8778(UnkObj_A *, s32);
 extern void func_09C670A8(Vec *, s32, s32, f32, Vec *);
-extern void func_09D1DFA8_em59(char *);
-extern void func_09D25310_em59(char *p, s32 k, u8 type, f32 scale);
+extern void func_09D1DFA8_em59(UnkObj_A *);
+extern void func_09D25310_em59(UnkObj_A *p, s32 k, u8 type, f32 scale);
 
 static inline void rot_yp(f32 *pa, Vec *v) {
     asm {
@@ -62,57 +64,57 @@ static inline void rot_y(Vec *v, f32 a) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void func_09D1E7A0_em59(char *p, u8 kind) {
+void func_09D1E7A0_em59(UnkObj_A *p, u8 kind) {
     Vec pos;
     Vec off;
 
     func_09AD8778(p, 3);
-    switch (*(u8 *)(p + 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) += 1;
-        *(u8 *)(p + 0x280) = 0;
-        *(s32 *)(p + 0x410) &= ~2;
+        p->unk1D5 += 1;
+        p->unk280 = 0;
+        p->unk410 &= ~2;
         func_09AC5228(p, 0x31, 0, 0);
         func_09AC7378(p, 1);
         func_09AC73B0(p, 1);
         switch (kind) {
         case 0:
         default:
-            *(s32 *)(p + 0x414) = 1;
+            p->unk414 = 1;
             break;
         case 1:
-            *(s32 *)(p + 0x414) = 3;
+            p->unk414 = 3;
             break;
         }
         break;
     case 1:
-        if (func_08864348(p + 0x80, 0, 36.0f)) {
+        if (func_08864348(p->unk80, 0, 36.0f)) {
             if (kind != 1) {
                 func_09D25310_em59(p, 0x29, 0x14, 4.0f);
             } else {
                 if (func_08865BAC(p)) {
                     off.x = 0.0f;
                     off.y = 0.0f;
-                    off.z = 200.0f * *(f32 *)(p + 0x228);
+                    off.z = 200.0f * p->unk228;
                     func_08865F24(p, &pos, 0x29);
-                    rot_y(&off, ANG(*(s32 *)(p + 0x1F4)));
+                    rot_y(&off, ANG(p->unk1F4));
                     pos.x += off.x;
-                    pos.y = 5.0f + *(f32 *)(p + 0x2CC);
+                    pos.y = 5.0f + p->unk2CC;
                     pos.z += off.z;
                     func_09C670A8(&pos, 0, 0, 2.0f, 0);
                     func_08883B54(D_08A62D8C, 1, 0x2E, 0, func_08866284(p), 0, &pos, 3, 0, 0, 0);
                 }
             }
         }
-        if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
-            if (--*(s32 *)(p + 0x414) <= 0) {
-                *(u8 *)(p + 0x1D5) += 1;
-                func_09ACF510(p, (s32)(0.05f * (f32)*(s16 *)(p + 0x41E)));
+        if ((s32)((p->unkBC & 1) != 0) == 0) {
+            if (--p->unk414 <= 0) {
+                p->unk1D5 += 1;
+                func_09ACF510(p, (s32)(0.05f * (f32)p->unk41E));
                 if (kind != 1) {
-                    func_09ACF570(p, *(s32 *)(p + 0x4A4));
+                    func_09ACF570(p, *(s32 *)((char *)p + 0x4A4));
                     func_09AD4F08(p);
                 } else {
-                    func_09ACF548(p, *(s32 *)(p + 0x4A0));
+                    func_09ACF548(p, *(s32 *)((char *)p + 0x4A0));
                     func_09AD4F18(p);
                 }
                 func_09AC7378(p, 0);

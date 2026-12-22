@@ -1,4 +1,6 @@
 /* func_09D21180_em02 (em02.ovl, ULES01213) */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -10,12 +12,12 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern void func_09AC5228(char *, s32, s32, s32);
-extern void func_09D1F000_em02(char *p, s32 idx);
-extern void func_09AD9B50(char *, u16, s32);
-extern void func_09ACF980(char *, char *, f32, f32);
-extern void func_09AC8CF8(char *, char *);
-extern void func_09D1FAA0_em02(char *, s32);
+extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
+extern void func_09D1F000_em02(UnkObj_A *p, s32 idx);
+extern void func_09AD9B50(UnkObj_A *, u16, s32);
+extern void func_09ACF980(UnkObj_A *, char *, f32, f32);
+extern void func_09AC8CF8(UnkObj_A *, char *);
+extern void func_09D1FAA0_em02(UnkObj_A *, s32);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -50,19 +52,19 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-void func_09D21180_em02(char *o, s32 flag) {
-    char *p = o + 0x790;
+void func_09D21180_em02(UnkObj_A *o, s32 flag) {
+    char *p = o->unk790;
     f32 d;
     f32 k;
 
-    if (*(u8 *)(o + 0x299) == 0x10) {
-        *(u8 *)(o + 0x4C0) = 5;
+    if (o->unk299 == 0x10) {
+        o->unk4C0 = 5;
     }
-    switch (*(u8 *)(o + 0x1D5)) {
+    switch (o->unk1D5) {
     case 0:
-        *(u8 *)(o + 0x1D5) += 1;
-        *(u32 *)(o + 0x410) &= ~2;
-        *(u8 *)(o + 0x280) = 2;
+        o->unk1D5 += 1;
+        *(u32 *)((char *)o + 0x410) &= ~2;
+        o->unk280 = 2;
         *(s32 *)(p + 0x54) = 0x100;
         func_09AC5228(o, 10, 0, 0);
         *(u8 *)(p + 0x18) = 0;
@@ -71,16 +73,16 @@ void func_09D21180_em02(char *o, s32 flag) {
     case 1:
         func_09D1F000_em02(o, 1);
         func_09AD9B50(o, *(u16 *)(p + 0x54), 1);
-        *(s32 *)(p + 0x44) = *(s32 *)(o + 0x1F4);
+        *(s32 *)(p + 0x44) = o->unk1F4;
         func_09ACF980(o, p + 0x40, 0.0f, 0.0f);
         func_09AC8CF8(o, p + 0x40);
-        d = dist_xz((Vec *)(o + 0x200), (Vec *)(o + 0x5D0));
-        if (*(u32 *)(o + 0x278) & 0xF000000F) {
-            *(f32 *)(o + 0x204) += 20.0f;
+        d = dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0);
+        if (*(u32 *)((char *)o + 0x278) & 0xF000000F) {
+            o->unk204 += 20.0f;
         }
         k = flag == 0 ? 100.0f : 10.0f;
-        if (--*(s32 *)(o + 0x414) <= 0 || d <= *(f32 *)(o + 0x248) * k) {
-            *(u8 *)(o + 0x1D5) += 1;
+        if (--o->unk414 <= 0 || d <= o->unk248 * k) {
+            o->unk1D5 += 1;
             func_09D1FAA0_em02(o, 0);
         }
         break;
@@ -88,7 +90,7 @@ void func_09D21180_em02(char *o, s32 flag) {
         func_09D1F000_em02(o, 1);
         break;
     }
-    if (*(f32 *)(o + 0x204) < *(f32 *)(o + 0x2CC)) {
-        *(f32 *)(o + 0x204) = *(f32 *)(o + 0x2CC);
+    if (o->unk204 < o->unk2CC) {
+        o->unk204 = o->unk2CC;
     }
 }

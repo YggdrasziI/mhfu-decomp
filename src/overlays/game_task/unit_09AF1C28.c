@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AF1C28_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AF1C28_game_task: refreshes the state copy at +0x790+4 from +0x324
  * and dispatches func_09AF10E8_game_task calls per state (same shape as
@@ -13,26 +14,26 @@ typedef unsigned short u16;
 typedef int s32;
 
 extern s32 D_08A62D8C;
-extern s32 func_08865BAC(char *);
+extern s32 func_08865BAC(UnkObj_A *);
 extern s32 func_0888080C(s32 arg0, u16 arg1, s32 arg2);
 extern s32 func_0888553C(s32, s32, u16, s32, u16);
-extern s32 func_09ACB9C8_game_task(char *p, s32 t0, s32 t1, s32 arg3, s32 arg4,
+extern s32 func_09ACB9C8_game_task(UnkObj_A *p, s32 t0, s32 t1, s32 arg3, s32 arg4,
                                    s32 arg5, s32 arg6);
-extern s32 func_09ACBBA8_game_task(char *p, s32 x, s32 id, s32 arg3);
-extern void func_09AF10E8_game_task(char *p, s32 a, s32 b, s32 c, s32 d);
+extern s32 func_09ACBBA8_game_task(UnkObj_A *p, s32 x, s32 id, s32 arg3);
+extern void func_09AF10E8_game_task(UnkObj_A *p, s32 a, s32 b, s32 c, s32 d);
 
-void func_09AF1C28_game_task(char *p) {
-    char *s = p + 0x790;
+void func_09AF1C28_game_task(UnkObj_A *p) {
+    char *s = p->unk790;
 
     if ((u8)func_08865BAC(p) == 1) {
-        if (*(u8 *)(p + 0x1E8) == 8) {
-            *(s32 *)(p + 0x40C) = func_0888080C(D_08A62D8C, *(u16 *)(p + 0x29A), 2);
+        if (p->unk1E8 == 8) {
+            p->unk40C = func_0888080C(D_08A62D8C, p->unk29A, 2);
         } else {
-            *(s32 *)(p + 0x40C) = func_0888080C(D_08A62D8C, *(u16 *)(p + 0x29A), 1);
+            p->unk40C = func_0888080C(D_08A62D8C, p->unk29A, 1);
         }
     }
-    if (*(u16 *)(p + 0x324) != *(s16 *)(s + 4)) {
-        *(s16 *)(s + 4) = *(u16 *)(p + 0x324);
+    if (p->unk324 != *(s16 *)(s + 4)) {
+        *(s16 *)(s + 4) = p->unk324;
     }
     switch (*(s16 *)(s + 4)) {
     case 0x3E9:
@@ -100,7 +101,7 @@ void func_09AF1C28_game_task(char *p) {
         func_09AF10E8_game_task(p, 0xE, 9, 0, 0);
         break;
     case 0x401:
-        if (*(u8 *)(p + 0x1E8) == 8 && *(u8 *)(p + 0x298) == 6) {
+        if (p->unk1E8 == 8 && p->unk298 == 6) {
             func_09ACBBA8_game_task(p, 4, 0x1F, 0x23);
             func_09ACBBA8_game_task(p, 0x6C, 0x22, 0x23);
             func_09ACBBA8_game_task(p, 0xAA, 0x20, 0x23);
@@ -369,7 +370,7 @@ void func_09AF1C28_game_task(char *p) {
         func_09AF10E8_game_task(p, 0x42, 0x13, 0x22, 0);
         break;
     case 0x460:
-        if (*(u8 *)(p + 0x298) == 2 && *(u8 *)(p + 0x299) == 0x1D) {
+        if (p->unk298 == 2 && p->unk299 == 0x1D) {
             func_09AF10E8_game_task(p, 4, 0x5B, 0x23, 0);
         }
         func_09AF10E8_game_task(p, 4, 0x16, 0x23, 0);

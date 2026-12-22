@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AF7088_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AF7088_game_task (game_task.ovl, ULES01213): three-state step on
  * the byte at 0x1D5: state 0 advances, plays 0x1F and calls two helpers;
@@ -14,29 +15,29 @@ typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern void func_09AC5228_game_task(char *, s32, s32, s32);
-extern void func_09AD0F70_game_task(char *, u8, u8);
-extern void func_09ABAEF0_game_task(char *);
-extern void func_09AF4288_game_task(char *);
+extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
+extern void func_09AD0F70_game_task(UnkObj_A *, u8, u8);
+extern void func_09ABAEF0_game_task(UnkObj_A *);
+extern void func_09AF4288_game_task(UnkObj_A *);
 
-void func_09AF7088_game_task(char *self) {
-    u8 st = *(u8 *)(self + 0x1D5);
+void func_09AF7088_game_task(UnkObj_A *self) {
+    u8 st = self->unk1D5;
 
     switch (st) {
     case 0:
-        *(u8 *)(self + 0x1D5) = st + 1;
+        self->unk1D5 = st + 1;
         func_09AC5228_game_task(self, 0x1F, 0, 0);
         func_09AD0F70_game_task(self, 0, 0x90);
         func_09ABAEF0_game_task(self);
         break;
     case 1:
-        if (--*(s32 *)(self + 0x414) <= 0) {
-            (*(u8 *)(self + 0x1D5))++;
+        if (--self->unk414 <= 0) {
+            (self->unk1D5)++;
             func_09AC5228_game_task(self, 0x3F, 0, 0);
         }
         break;
     case 2:
-        if ((s32)((*(u16 *)(self + 0xBC) & 1) != 0) == 0) {
+        if ((s32)((self->unkBC & 1) != 0) == 0) {
             func_09AF4288_game_task(self);
         }
         break;

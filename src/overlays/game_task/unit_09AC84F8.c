@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AC84F8_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AC84F8_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
@@ -9,9 +10,9 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-extern void func_09AD0998_game_task(char *p);
+extern void func_09AD0998_game_task(UnkObj_A *p);
 
-s32 func_09AC84F8_game_task(char *p) {
+s32 func_09AC84F8_game_task(UnkObj_A *p) {
     s32 r;
     u8 f;
     u8 k;
@@ -20,9 +21,9 @@ s32 func_09AC84F8_game_task(char *p) {
     u32 g;
 
     r = 0;
-    if (*(u16 *)(p + 0x3CA) != 8 && *(u16 *)(p + 0x3CA) != 12) {
-        f = *(u8 *)(p + 0x522) & ~4;
-        k = *(u8 *)(p + 0x521);
+    if (*(u16 *)((char *)p + 0x3CA) != 8 && *(u16 *)((char *)p + 0x3CA) != 12) {
+        f = *(u8 *)((char *)p + 0x522) & ~4;
+        k = *(u8 *)((char *)p + 0x521);
         if (k == 4) {
             f &= ~8;
         }
@@ -36,11 +37,11 @@ s32 func_09AC84F8_game_task(char *p) {
             f &= ~0x10;
         }
         if (f) {
-            m = *(u8 *)(p + 0x280);
+            m = p->unk280;
             if (m == 2) {
                 goto call;
             }
-            t = *(u8 *)(p + 0x1E8);
+            t = p->unk1E8;
             if (t == 0x36 || t == 0x3C || (u32)(t - 0x40) < 2) {
                 if (m == 1) {
                 call:

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B5D088_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B5D088_game_task (game_task.ovl, ULES01213) */
 
@@ -17,8 +18,8 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern void func_09AD10A0_game_task(char *p, char *q);
-extern void func_09AC8690_game_task(char *arg0, s32 arg1, s32 arg2, u8 arg3);
+extern void func_09AD10A0_game_task(UnkObj_A *p, char *q);
+extern void func_09AC8690_game_task(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -53,24 +54,24 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-void func_09B5D088_game_task(char *s, s32 mode, u8 arg2) {
+void func_09B5D088_game_task(UnkObj_A *s, s32 mode, u8 arg2) {
     switch ((u16)mode) {
     case 0:
     case 1:
     case 2:
-        func_09AD10A0_game_task(s, s + 0x5D0);
-        if (*(u8 *)(s + 0x542) == 0xFF) {
-            *(u8 *)(s + 0x637) = 0;
+        func_09AD10A0_game_task(s, (char *)&s->unk5D0);
+        if (s->unk542 == 0xFF) {
+            s->unk637 = 0;
         } else {
-            *(u8 *)(s + 0x637) = 1;
-            *(f32 *)(s + 0x76C) = 300.0f + dist_xz((Vec *)(s + 0x200), (Vec *)(s + 0x5D0));
+            s->unk637 = 1;
+            s->unk76C = 300.0f + dist_xz((Vec *)&s->unk200, (Vec *)&s->unk5D0);
         }
-        *(s32 *)(s + 0x414) = 0x5A;
+        s->unk414 = 0x5A;
         if ((u16)mode == 2) {
-            *(s32 *)(s + 0x414) = 0x1E;
+            s->unk414 = 0x1E;
         }
         break;
     }
-    *(u8 *)(s + 0x280) = 0;
+    s->unk280 = 0;
     func_09AC8690_game_task(s, 3, mode, arg2);
 }

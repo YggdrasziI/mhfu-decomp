@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A6DF60_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09A6DF60_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -19,7 +20,7 @@ typedef struct Vec {
 
 extern char *D_09C121B0_game_task;
 
-extern void func_08865F24(char *, Vec *, s16);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 
 static inline char *get_entry(char *base, s32 i) {
     if (i < 0 || i >= 20) {
@@ -42,22 +43,22 @@ static inline void dist3(Vec *b, Vec *a, f32 *pr) {
 
 s32 func_09A6DF60_game_task(char *self) {
     s16 i;
-    char *e;
+    UnkObj_A *e;
     Vec v;
     f32 d;
 
     for (i = 0; i < 20; i++) {
-        e = get_entry(D_09C121B0_game_task, i);
+        e = (UnkObj_A *)get_entry(D_09C121B0_game_task, i);
         if (e == 0) {
             continue;
         }
-        if (*(u16 *)(e + 0x29A) != *(u16 *)(self + 0x29A)) {
+        if (e->unk29A != *(u16 *)(self + 0x29A)) {
             continue;
         }
-        if (*(s8 *)(e + 0x635) == 0) {
+        if (*(s8 *)((char *)e + 0x635) == 0) {
             continue;
         }
-        switch (*(u8 *)(e + 0x1E8)) {
+        switch (e->unk1E8) {
         case 0x41:
         case 0x40:
             break;
@@ -66,7 +67,7 @@ s32 func_09A6DF60_game_task(char *self) {
         }
         func_08865F24(e, &v, 2);
         dist3(&v, (Vec *)(self + 0x200), &d);
-        if (d <= 750.0f * *(f32 *)(e + 0x220)) {
+        if (d <= 750.0f * e->unk220) {
             return 1;
         }
     }

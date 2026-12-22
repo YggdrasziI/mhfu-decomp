@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1D4D0_em15.
  * Owns jump tables jtbl_09D31A10_em15 (12 words) and jtbl_09D31A40_em15 (8 words).
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned short u16;
@@ -13,25 +14,25 @@ extern char *D_089CC438;
 extern f32 D_09BCC5A8[];
 extern u16 D_09CE4808[];
 
-extern void func_09AD0FA8(char *p);
-extern void func_09AC73B0(char *p, s32 a1);
-extern s32 func_0886A58C(char *arg0, char *arg1);
-extern void func_09ADA340(char *p);
-extern void func_09AC8690(char *arg0, s32 arg1, s32 arg2, u8 arg3);
-extern void func_09ACC480(char *p);
-extern void func_09ACC558(char *p);
-extern void func_09ACC640(char *p);
-extern void func_09ACC728(char *p);
-extern void func_09ACC7B8(char *p);
-extern void func_09ACC8A0(char *p);
-extern void func_09ACC930(char *p);
-extern void func_09AD0918(char *p);
-extern void func_09D1D850_em15(char *p, s32 a1, u8 a2);
+extern void func_09AD0FA8(UnkObj_A *p);
+extern void func_09AC73B0(UnkObj_A *p, s32 a1);
+extern s32 func_0886A58C(char *arg0, UnkObj_A *arg1);
+extern void func_09ADA340(UnkObj_A *p);
+extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
+extern void func_09ACC480(UnkObj_A *p);
+extern void func_09ACC558(UnkObj_A *p);
+extern void func_09ACC640(UnkObj_A *p);
+extern void func_09ACC728(UnkObj_A *p);
+extern void func_09ACC7B8(UnkObj_A *p);
+extern void func_09ACC8A0(UnkObj_A *p);
+extern void func_09ACC930(UnkObj_A *p);
+extern void func_09AD0918(UnkObj_A *p);
+extern void func_09D1D850_em15(UnkObj_A *p, s32 a1, u8 a2);
 /* The definition takes a u16 (its code needs it); with u16 here the call would
  * add an `andi 0xffff` that the original does not have. */
-extern void func_09D1DAD8_em15(char *p, s32 a1, u8 a2);
-extern void func_09D1DD40_em15(char *p, s32 a1, u8 a2);
-extern void func_09D1E2C8_em15(char *p, s32 a1, u8 a2);
+extern void func_09D1DAD8_em15(UnkObj_A *p, s32 a1, u8 a2);
+extern void func_09D1DD40_em15(UnkObj_A *p, s32 a1, u8 a2);
+extern void func_09D1E2C8_em15(UnkObj_A *p, s32 a1, u8 a2);
 
 static inline u16 cur_quest(void) {
     u8 idx = *(u8 *)(D_089CC438 + 0x6AF10);
@@ -39,8 +40,8 @@ static inline u16 cur_quest(void) {
     return (k != 0xFFFF) ? k : idx;
 }
 
-void func_09D1D4D0_em15(char *p, s32 a1, s32 a2, u8 a3) {
-    if (*(u8 *)(p + 0x6DB) != 0) {
+void func_09D1D4D0_em15(UnkObj_A *p, s32 a1, s32 a2, u8 a3) {
+    if (p->unk6DB != 0) {
         func_09AD0FA8(p);
     } else if (a3 == 3 || a3 == 4) {
         return;
@@ -65,7 +66,7 @@ void func_09D1D4D0_em15(char *p, s32 a1, s32 a2, u8 a3) {
                 func_09ADA340(p);
             }
         }
-        *(f32 *)(p + 0x4B0) = 1.0f;
+        p->unk4B0 = 1.0f;
         func_09AC8690(p, a1, a2, a3);
         break;
     case 4:
@@ -96,7 +97,7 @@ void func_09D1D4D0_em15(char *p, s32 a1, s32 a2, u8 a3) {
             func_09ACC930(p);
             break;
         }
-        *(f32 *)(p + 0x4B0) = 1.0f;
+        p->unk4B0 = 1.0f;
         func_09AC8690(p, a1, a2, a3);
         break;
     case 6:
@@ -107,8 +108,8 @@ void func_09D1D4D0_em15(char *p, s32 a1, s32 a2, u8 a3) {
         }
     case 7:
         if ((u16)a2 == 0x10) {
-            *(f32 *)(p + 0x204) = D_09BCC5A8[*(u16 *)(p + 0x29A)];
-            *(u8 *)(p + 0x280) = 2;
+            p->unk204 = D_09BCC5A8[p->unk29A];
+            p->unk280 = 2;
             if (cur_quest() == 0x16) {
                 a2 = 0;
             }

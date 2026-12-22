@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AAAA40_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AAAA40_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -27,25 +28,25 @@ extern char *D_08A631A0;
 
 extern Rec *func_08869570(char *a, u16 b);
 extern s32 func_08870AC4(char *, s32);
-extern s32 func_088D6AC8(char *, s32);
-extern u8 func_088D6A1C(char *, s32);
-extern s32 func_088D6A54(char *, s32);
+extern s32 func_088D6AC8(UnkObj_A *, s32);
+extern u8 func_088D6A1C(UnkObj_A *, s32);
+extern s32 func_088D6A54(UnkObj_A *, s32);
 extern u16 func_088900C4(char *, s32);
 
-u16 func_09AAAA40_game_task(char *self) {
+u16 func_09AAAA40_game_task(UnkObj_A *self) {
     u16 id;
     u16 s1;
     Rec *r;
     f32 dx, dz;
 
-    r = func_08869570(D_08A62C7C, *(u16 *)(self + 0x29A));
+    r = func_08869570(D_08A62C7C, self->unk29A);
     if (r == 0) {
         return 0xFFFF;
     }
     while (r->x != -1.0f) {
-        if (*(f32 *)(self + 0x204) >= r->y - 200.0f && *(f32 *)(self + 0x204) < 100.0f + r->y) {
-            dx = *(f32 *)(self + 0x200) - r->x;
-            dz = *(f32 *)(self + 0x208) - r->z;
+        if (self->unk204 >= r->y - 200.0f && self->unk204 < 100.0f + r->y) {
+            dx = self->unk200 - r->x;
+            dz = self->unk208 - r->z;
             if (dx * dx + dz * dz <= r->r * r->r) {
                 if (r->n > 0) {
                 id = func_08870AC4(D_08A62C7C, r->id & 0x7FFF);

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09ACF3A0_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09ACF3A0_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
@@ -14,9 +15,9 @@ typedef float f32;
 extern s32 D_09A4F060;
 
 extern u16 func_088C77D8(s32, s32);
-extern void func_09AC89F0_game_task(char *self, s32 a, s32 b, s32 c);
+extern void func_09AC89F0_game_task(UnkObj_A *self, s32 a, s32 b, s32 c);
 
-void func_09ACF3A0_game_task(char *self) {
+void func_09ACF3A0_game_task(UnkObj_A *self) {
     s8 i;
     char *p;
     s16 *t;
@@ -25,33 +26,33 @@ void func_09ACF3A0_game_task(char *self) {
 
     i = 0;
     off = 0;
-    q = self;
+    q = (char *)self;
     do {
-        p = self + off;
+        p = (char *)self + off;
         t = (s16 *)(p + 0x6E8);
         if (*t != 0) {
             if (--*t <= 0) {
                 *t = 0;
-                if (*(u8 *)(self + 0x6DB) == 0) {
+                if (self->unk6DB == 0) {
                     return;
                 }
-                if (*(u8 *)(self + 0x1D4) > 0 && *(u8 *)(self + 0x298) != 4 && *(u8 *)(self + 0x298) != 5 &&
+                if (self->unk1D4 > 0 && self->unk298 != 4 && self->unk298 != 5 &&
                     *(u8 *)(p + 0x6EA) == 0) {
-                    *(f32 *)(self + 0x200) = *(f32 *)(p + 0x6F4);
-                    *(f32 *)(self + 0x204) = *(f32 *)(p + 0x6F8);
-                    *(f32 *)(self + 0x208) = *(f32 *)(p + 0x6FC);
-                    *(s32 *)(self + 0x1F0) = *(u16 *)(p + 0x700);
-                    *(s32 *)(self + 0x1F4) = *(u16 *)(p + 0x702);
-                    *(s32 *)(self + 0x1F8) = *(u16 *)(p + 0x704);
-                    *(u8 *)(self + 0x298) = *(u8 *)(p + 0x71E);
-                    *(u8 *)(self + 0x299) = *(u8 *)(p + 0x71F);
-                    *(s16 *)(self + 0x50A) = *(u8 *)(p + 0x6ED);
-                    *(u16 *)(self + 0x50C) = *(u16 *)(p + 0x6F0);
-                    *(u16 *)(self + 0x50E) = *(u16 *)(p + 0x6EE);
-                    *(u16 *)(self + 0x29A) = func_088C77D8(D_09A4F060, *(u8 *)(q + 0x726) & 0xF);
-                    *(s32 *)(self + 0x414) = *(s16 *)(p + 0x720);
-                    *(u16 *)(self + 0x322) = *(u16 *)(p + 0x722);
-                    func_09AC89F0_game_task(self, *(u8 *)(self + 0x298), *(u8 *)(self + 0x299), 0);
+                    self->unk200 = *(f32 *)(p + 0x6F4);
+                    self->unk204 = *(f32 *)(p + 0x6F8);
+                    self->unk208 = *(f32 *)(p + 0x6FC);
+                    self->unk1F0 = *(u16 *)(p + 0x700);
+                    self->unk1F4 = *(u16 *)(p + 0x702);
+                    self->unk1F8 = *(u16 *)(p + 0x704);
+                    self->unk298 = *(u8 *)(p + 0x71E);
+                    self->unk299 = *(u8 *)(p + 0x71F);
+                    *(s16 *)((char *)self + 0x50A) = *(u8 *)(p + 0x6ED);
+                    *(u16 *)((char *)self + 0x50C) = *(u16 *)(p + 0x6F0);
+                    self->unk50E = *(u16 *)(p + 0x6EE);
+                    self->unk29A = func_088C77D8(D_09A4F060, *(u8 *)(q + 0x726) & 0xF);
+                    self->unk414 = *(s16 *)(p + 0x720);
+                    self->unk322 = *(u16 *)(p + 0x722);
+                    func_09AC89F0_game_task(self, self->unk298, self->unk299, 0);
                 }
             }
         }

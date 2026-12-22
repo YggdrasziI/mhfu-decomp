@@ -3,29 +3,31 @@
  * (+0x790)+0x30. Then copies the animation id at +0x324 into (+0x790)+0x32
  * when it changed and dispatches on that id (jump table jtbl_09D3CD90_em20):
  * each case schedules timed calls. */
+#include "unk_objects.h"
+
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
 extern s32 D_08A62D8C;
-extern s32 func_08865BAC(char *);
+extern s32 func_08865BAC(UnkObj_A *);
 extern s32 func_0888080C(s32 arg0, u16 arg1, s32 arg2);
 extern s32 func_0888553C(s32, s32, u16, s32, u16);
-extern s32 func_09ACB520(char *p, s32 n, s32 a, s32 b);
+extern s32 func_09ACB520(UnkObj_A *p, s32 n, s32 a, s32 b);
 
-void func_09D2CE08_em20(char *p) {
-    char *s = p + 0x790;
+void func_09D2CE08_em20(UnkObj_A *p) {
+    char *s = p->unk790;
 
     if ((u8)func_08865BAC(p) == 1) {
-        *(s32 *)(p + 0x40C) = func_0888080C(D_08A62D8C, *(u16 *)(p + 0x29A), 2);
+        p->unk40C = func_0888080C(D_08A62D8C, p->unk29A, 2);
     }
     if (*(u8 *)(s + 0x30) == 0) {
         (*(u8 *)(s + 0x30))++;
         return;
     }
-    if (*(u16 *)(p + 0x324) != *(s16 *)(s + 0x32)) {
-        *(s16 *)(s + 0x32) = *(u16 *)(p + 0x324);
+    if (p->unk324 != *(s16 *)(s + 0x32)) {
+        *(s16 *)(s + 0x32) = p->unk324;
     }
     switch (*(s16 *)(s + 0x32)) {
     case 0x3e9:
@@ -150,7 +152,7 @@ void func_09D2CE08_em20(char *p) {
         func_09ACB520(p, 0x8, 0xe, 0x6);
         break;
     case 0x407:
-        if (*(u8 *)(p + 0x1E8) == 0x14 || *(u8 *)(p + 0x1E8) == 0x27) {
+        if (p->unk1E8 == 0x14 || p->unk1E8 == 0x27) {
             func_09ACB520(p, 0x2, 0x55, 0x23);
             func_09ACB520(p, 0xb6, 0x55, 0x23);
             func_09ACB520(p, 0x16c, 0x55, 0x23);
@@ -343,7 +345,7 @@ void func_09D2CE08_em20(char *p) {
         func_09ACB520(p, 0x10, 0x1, 0x14);
         break;
     case 0x41b:
-        if (*(u8 *)(p + 0x1E8) == 0x14 || *(u8 *)(p + 0x1E8) == 0x27) {
+        if (p->unk1E8 == 0x14 || p->unk1E8 == 0x27) {
             func_09ACB520(p, 0x4, 0x16, 0x0);
             func_09ACB520(p, 0x20, 0x20, 0x23);
             if (*(u8 *)(s + 0x4B) == 1) {

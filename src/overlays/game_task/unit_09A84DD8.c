@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A84DD8_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09A84DD8_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -112,13 +113,13 @@ static inline char *get_entry(char *base, s32 i) {
     return *(char **)(base + i * 4 + 0x1220);
 }
 
-Rec *func_09A84DD8_game_task(char *self) {
+Rec *func_09A84DD8_game_task(UnkObj_A *self) {
     f32 best_d;
     Rec *best;
     Rec *r;
     u8 hit;
     s32 i;
-    char *e;
+    UnkObj_A *e;
     Vec pos;
     char buf[0x20] __attribute__((aligned(16)));
     Vec t;
@@ -128,29 +129,29 @@ Rec *func_09A84DD8_game_task(char *self) {
     best_d = 1000.0f;
     best = 0;
     if (!(u8)func_0884FA5C(D_089CC438, 1)) {
-        r = func_08869570(D_08A62C7C, *(u16 *)(self + 0x29A));
+        r = func_08869570(D_08A62C7C, self->unk29A);
         if (r != 0) {
             while (r->x != -1.0f) {
                 if (r->n > 0) {
                     vec_set(&pos, r->x, r->y, r->z, 1.0f);
-                    vec_copy((Vec *)(self + 0x200), &a);
+                    vec_copy((Vec *)&self->unk200, &a);
                     vec_copy(&pos, &b);
                     a.y = 0.0f;
                     b.y = 0.0f;
                     dd = dist3(&b, &a);
-                    if (dd <= best_d && *(f32 *)(self + 0x204) >= r->y - 600.0f &&
-                        *(f32 *)(self + 0x204) <= 600.0f + r->y) {
+                    if (dd <= best_d && self->unk204 >= r->y - 600.0f &&
+                        self->unk204 <= 600.0f + r->y) {
                         hit = 0;
                         for (i = 0; i < 20; i++) {
-                            e = get_entry(D_09C121B0_game_task, i);
+                            e = (UnkObj_A *)get_entry(D_09C121B0_game_task, i);
                             if (e != 0) {
-                                if ((s32)(*(u8 *)(e + 0x1E8) == 0x1D) == 1 &&
-                                    (s32)(*(u16 *)(self + 0x29A) == *(u16 *)(e + 0x29A)) == 1) {
-                                    func_09AB1420_game_task(D_09C121B0_game_task, *(u8 *)(e + 0x1E8), 1, buf);
-                                    vec_mul((Vec *)(e + 0x220), (Vec *)buf, &t);
-                                    vec_add(&t, (Vec *)(e + 0x200), &t);
+                                if ((s32)(e->unk1E8 == 0x1D) == 1 &&
+                                    (s32)(self->unk29A == e->unk29A) == 1) {
+                                    func_09AB1420_game_task(D_09C121B0_game_task, e->unk1E8, 1, buf);
+                                    vec_mul((Vec *)&e->unk220, (Vec *)buf, &t);
+                                    vec_add(&t, (Vec *)&e->unk200, &t);
                                     {
-                                        f32 rad = *(f32 *)(buf + 0x10) * *(f32 *)(e + 0x220);
+                                        f32 rad = *(f32 *)(buf + 0x10) * e->unk220;
                                         if (dist3r(&pos, &t) <= rad) {
                                             hit = 1;
                                         }

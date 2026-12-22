@@ -2,41 +2,43 @@
  * when func_08865BAC holds, then copies the animation id at +0x324 into
  * (+0x790)+0x2 when it changed and dispatches on that id: each case
  * schedules timed calls. */
+#include "unk_objects.h"
+
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
 extern s32 D_08A62D8C;
-extern s32 func_08865BAC(char *);
+extern s32 func_08865BAC(UnkObj_A *);
 extern s32 func_0888080C(s32 arg0, u16 arg1, s32 arg2);
-extern s32 func_09ACB520(char *p, s32 n, s32 a, s32 b);
-extern s32 func_09ACB9C8(char *p, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
+extern s32 func_09ACB520(UnkObj_A *p, s32 n, s32 a, s32 b);
+extern s32 func_09ACB9C8(UnkObj_A *p, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
 
-void func_09D27190_em14(char *p) {
-    char *s = p + 0x790;
+void func_09D27190_em14(UnkObj_A *p) {
+    char *s = p->unk790;
 
     if ((u8)func_08865BAC(p) == 1) {
-        *(s32 *)(p + 0x40C) = func_0888080C(D_08A62D8C, *(u16 *)(p + 0x29A), 2);
+        p->unk40C = func_0888080C(D_08A62D8C, p->unk29A, 2);
     }
-    if (*(u16 *)(p + 0x324) != *(s16 *)(s + 0x2)) {
-        *(s16 *)(s + 0x2) = *(u16 *)(p + 0x324);
+    if (p->unk324 != *(s16 *)(s + 0x2)) {
+        *(s16 *)(s + 0x2) = p->unk324;
     }
     switch (*(s16 *)(s + 0x2)) {
     case 0x3eb:
-        if (*(u8 *)(p + 0x280) != 0x4) {
+        if (p->unk280 != 0x4) {
             func_09ACB520(p, 0x34, 0x1, 0x14);
             func_09ACB520(p, 0x74, 0x1, 0x1a);
         }
         break;
     case 0x3ed:
-        if (*(u8 *)(p + 0x280) != 0x4) {
+        if (p->unk280 != 0x4) {
             func_09ACB520(p, 0x19, 0x1, 0x14);
             func_09ACB520(p, 0x38, 0x1, 0x1a);
         }
         break;
     case 0x3ee:
-        if (*(u8 *)(p + 0x280) != 0x4) {
+        if (p->unk280 != 0x4) {
             func_09ACB520(p, 0x19, 0x1, 0x1a);
             func_09ACB520(p, 0x38, 0x1, 0x14);
         }
@@ -90,7 +92,7 @@ void func_09D27190_em14(char *p) {
         func_09ACB520(p, 0xd8, 0xb, 0xc);
         break;
     case 0x3f9:
-        if (*(u8 *)(p + 0x280) != 0x4) {
+        if (p->unk280 != 0x4) {
             func_09ACB520(p, 0x4, 0x27, 0x23);
             func_09ACB520(p, 0x4, 0x16, 0x0);
             func_09ACB520(p, 0x4, 0xb, 0x6);

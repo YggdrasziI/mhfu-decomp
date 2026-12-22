@@ -2,22 +2,23 @@
  *
  * Bounds (hypothesis): one function, func_09A98CE8_game_task.
  */
+#include "unk_objects.h"
 
 typedef signed int s32;
 typedef unsigned char u8;
 
-extern void func_09A98E38_game_task(char *, s32);
-extern void func_09A98FE0_game_task(char *);
-extern void func_09A99128_game_task(char *);
-extern void func_09A99370_game_task(char *, s32);
-extern void func_09A99828_game_task(char *, s32);
-extern void func_09A99B40_game_task(char *, s32);
-extern void func_09A99C18_game_task(char *);
-extern void func_09A677F8_game_task(char *, s32, s32, s32);
+extern void func_09A98E38_game_task(UnkObj_A *, s32);
+extern void func_09A98FE0_game_task(UnkObj_A *);
+extern void func_09A99128_game_task(UnkObj_A *);
+extern void func_09A99370_game_task(UnkObj_A *, s32);
+extern void func_09A99828_game_task(UnkObj_A *, s32);
+extern void func_09A99B40_game_task(UnkObj_A *, s32);
+extern void func_09A99C18_game_task(UnkObj_A *);
+extern void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
 
-void func_09A98CE8_game_task(char *arg0) {
-    *(s32 *)(arg0 + 0x410) &= ~8;
-    switch (*(u8 *)(arg0 + 0x299)) {
+void func_09A98CE8_game_task(UnkObj_A *arg0) {
+    arg0->unk410 &= ~8;
+    switch (arg0->unk299) {
     case 0: func_09A98E38_game_task(arg0, 0); break;
     case 1: func_09A98FE0_game_task(arg0); break;
     case 2: func_09A99128_game_task(arg0); break;

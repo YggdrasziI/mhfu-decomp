@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A907F0_game_task.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef short s16;
@@ -9,16 +10,16 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern char *D_089CC438;
-extern void func_088D5C74(char *, s32, s32, s32);
-extern void func_08865CEC(char *arg0, s16 arg1);
-extern void func_09A6F4C0_game_task(char *obj, s32 arg1, s16 a, s16 b);
-extern void func_09A67778_game_task(char *, u16, s32, s32);
-extern void func_09C9A5F0(u8, char *);
+extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
+extern void func_08865CEC(UnkObj_A *arg0, s16 arg1);
+extern void func_09A6F4C0_game_task(UnkObj_A *obj, s32 arg1, s16 a, s16 b);
+extern void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
+extern void func_09C9A5F0(u8, UnkObj_A *);
 
-void func_09A907F0_game_task(char *p, s32 arg1) {
-    switch (*(u8 *)(p + 0x1D5)) {
+void func_09A907F0_game_task(UnkObj_A *p, s32 arg1) {
+    switch (p->unk1D5) {
     case 0:
-        (*(u8 *)(p + 0x1D5))++;
+        (p->unk1D5)++;
         if (arg1 == 0) {
             func_088D5C74(p, 0x39, 0, 0);
         } else {
@@ -29,7 +30,7 @@ void func_09A907F0_game_task(char *p, s32 arg1) {
         break;
     case 1:
     default:
-        if (!(*(u16 *)(p + 0xBC) & 1)) {
+        if (!(p->unkBC & 1)) {
             func_09A67778_game_task(p, 2, 0x1E, 2);
         }
         break;

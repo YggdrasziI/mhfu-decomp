@@ -1,6 +1,7 @@
 /* unit_09D2D818: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D2D818_em75.
  */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
@@ -25,13 +26,13 @@ extern s16 D_09D588C8_em75[];
 extern Off D_09D588E0_em75[];
 extern Off D_09D588E4_em75[]; /* D_09D588E0_em75 + 4: the z column */
 extern s8 *D_09D589E0_em75[];
-extern void func_09AC5228(char *, s32, s32, s32);
-extern void func_08865F24(char *, Vec *, s32);
-extern void func_09B664A0(f32, char *, char *, Vec *, s32);
+extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
+extern void func_08865F24(UnkObj_A *, Vec *, s32);
+extern void func_09B664A0(f32, char *, UnkObj_A *, Vec *, s32);
 extern s32 func_08864348(char *, s32, f32);
 extern s32 func_08864408(char *, s32, f32);
-extern void func_09D1C910_em75(f32, char *, s32, s32);
-extern void func_09D26158_em75(char *, s16, s32);
+extern void func_09D1C910_em75(f32, UnkObj_A *, s32, s32);
+extern void func_09D26158_em75(UnkObj_A *, s16, s32);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -76,7 +77,7 @@ static inline void vec_add(Vec *a, Vec *b) {
     }
 }
 
-void func_09D2D818_em75(char *o, s32 arg1) {
+void func_09D2D818_em75(UnkObj_A *o, s32 arg1) {
     Vec pos;
     Vec v;
     s8 *e;
@@ -84,32 +85,32 @@ void func_09D2D818_em75(char *o, s32 arg1) {
     s8 i;
     u32 seed;
 
-    switch (*(u8 *)(o + 0x1D5)) {
+    switch (o->unk1D5) {
     case 0:
-        *(u8 *)(o + 0x1D5) += 1;
-        *(u8 *)(o + 0x280) = 0;
-        *(s32 *)(o + 0x410) &= ~2;
+        o->unk1D5 += 1;
+        o->unk280 = 0;
+        o->unk410 &= ~2;
         func_09AC5228(o, 0x2E, 0, 0);
         break;
     case 1:
-        if ((u8)func_08864408(o + 0x80, 0, 200.0f) == 1) {
-            *(u8 *)(o + 0x1D5) += 1;
-            *(s32 *)(o + 0x414) = 0;
-            *(u8 *)(o + 0x1D6) = 0;
+        if ((u8)func_08864408(o->unk80, 0, 200.0f) == 1) {
+            o->unk1D5 += 1;
+            o->unk414 = 0;
+            o->unk1D6 = 0;
         }
         break;
     case 2:
-        if ((u8)func_08864348(o + 0x80, 0, 222.0f) == 1) {
+        if ((u8)func_08864348(o->unk80, 0, 222.0f) == 1) {
             func_09D1C910_em75(1.8f, o, 0, 0);
         }
-        if ((*(s32 *)(o + 0x414))++ == D_09D588C8_em75[*(u8 *)(o + 0x1D6)]) {
-            e = D_09D589E0_em75[(s8)arg1] + *(u8 *)(o + 0x1D6);
+        if ((o->unk414)++ == D_09D588C8_em75[o->unk1D6]) {
+            e = D_09D589E0_em75[(s8)arg1] + o->unk1D6;
             func_08865F24(o, &pos, 2);
-            n = *(u8 *)(o + 0x1D6) & 7;
+            n = o->unk1D6 & 7;
             vec_set(&v, D_09D588E0_em75[e[0]].x, 0.0f, D_09D588E4_em75[e[0]].x, 0.0f);
-            vec_rot_y(&v, ANG(*(s32 *)(o + 0x1F4)));
+            vec_rot_y(&v, ANG(o->unk1F4));
             vec_add(&pos, &v);
-            seed = *(u16 *)(o + 0x322);
+            seed = o->unk322;
             for (i = 0; i < n; i++) {
                 if (seed == 0) {
                     seed = 1;
@@ -119,18 +120,18 @@ void func_09D2D818_em75(char *o, s32 arg1) {
             vec_set(&v, 0.0f, 0.0f, (f32)(seed & 0xFF), 0.0f);
             vec_rot_y(&v, ANG(seed));
             vec_add(&pos, &v);
-            if (*(u8 *)(o + 0x1E8) == 0x4C) {
+            if (o->unk1E8 == 0x4C) {
                 func_09B664A0(3.0f, D_09C18FD0, o, &pos, 1);
             }
             if (e[1] == -1) {
-                *(u8 *)(o + 0x1D5) += 1;
+                o->unk1D5 += 1;
             } else {
-                *(u8 *)(o + 0x1D6) += 1;
+                o->unk1D6 += 1;
             }
         }
     case 3:
-        if ((s32)((*(u16 *)(o + 0xBC) & 1) != 0) == 0) {
-            *(u8 *)(o + 0x1D5) += 1;
+        if ((s32)((o->unkBC & 1) != 0) == 0) {
+            o->unk1D5 += 1;
             func_09D26158_em75(o, 0, 0);
         }
         break;

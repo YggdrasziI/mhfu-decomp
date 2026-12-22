@@ -1,6 +1,7 @@
 /* unit_09D23D30: module em01 (ULES01213)
  * Bounds (hypothesis): one function, func_09D23D30_em01.
  */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 typedef unsigned char u8;
 typedef short s16;
@@ -9,49 +10,49 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-extern s32 func_09AD95B8(char *, u16, u16, u16, u16);
+extern s32 func_09AD95B8(UnkObj_A *, u16, u16, u16, u16);
 extern char *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_09C18FD0;
 extern s32 func_08864348(char *, s32, f32);
 extern s32 func_08864408(f32, char *, s32);
 extern u16 func_088900C4(char *, s32);
-extern void func_09AC5228(char *, s32, s32, s32);
-extern void func_09AC8630(char *, s32, s32);
-extern void func_09AD9508(char *);
-extern void func_09B63D30(char *, char *, s32, s32, s32, s32, s32);
-extern void func_09C7F280(char *, s32, s32, s32);
-extern void func_09C8A430(f32, char *, s32, s32);
-extern void func_09D1A350_em01(char *, s16, s32);
+extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
+extern void func_09AC8630(UnkObj_A *, s32, s32);
+extern void func_09AD9508(UnkObj_A *);
+extern void func_09B63D30(char *, UnkObj_A *, s32, s32, s32, s32, s32);
+extern void func_09C7F280(UnkObj_A *, s32, s32, s32);
+extern void func_09C8A430(f32, UnkObj_A *, s32, s32);
+extern void func_09D1A350_em01(UnkObj_A *, s16, s32);
 
-void func_09D23D30_em01(char *p) {
-    char *q = p + 0x790;
+void func_09D23D30_em01(UnkObj_A *p) {
+    char *q = p->unk790;
 
-    switch (*(u8 *)(p + 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) += 1;
-        *(u8 *)(p + 0x280) = 0;
+        p->unk1D5 += 1;
+        p->unk280 = 0;
         break;
     case 1:
         if (func_09AD95B8(p, 0xE38, 3, 6, 5) != 0) {
-            *(u8 *)(p + 0x1D5) += 1;
-            *(s32 *)(p + 0x410) &= ~2;
+            p->unk1D5 += 1;
+            p->unk410 &= ~2;
             func_09AC5228(p, 0x2F, 0, 0);
         }
         break;
     case 2:
-        if (func_08864408(154.0f, p + 0x80, 0) != 0 && func_08864408(276.0f, p + 0x80, 0) == 0) {
+        if (func_08864408(154.0f, p->unk80, 0) != 0 && func_08864408(276.0f, p->unk80, 0) == 0) {
             if ((*(u16 *)(D_089CC438 + 0x1C) & 3) == 0) {
                 func_09C8A430(1.0f, p, 0x1A, func_088900C4(D_08A631A0, 1) & 1);
             }
-        } else if (func_08864348(p + 0x80, 0, 78.0f) != 0) {
+        } else if (func_08864348(p->unk80, 0, 78.0f) != 0) {
             func_09C7F280(p, 0x24, 1, 0);
             func_09C7F280(p, 0x24, 2, 0);
             func_09B63D30(D_09C18FD0, p, 0x22, 0, 0, 0xF1C8, 0);
         }
-        if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
-            *(s32 *)(p + 0x410) &= ~2;
-            *(u8 *)(p + 0x1D5) += 1;
+        if ((s32)((p->unkBC & 1) != 0) == 0) {
+            p->unk410 &= ~2;
+            p->unk1D5 += 1;
             if (--*(s8 *)(q + 0x1A) <= 0) {
                 func_09D1A350_em01(p, 0, 0);
             } else {

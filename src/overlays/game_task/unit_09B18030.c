@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B18030_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B18030_game_task: two-step state at +0x1D5; step 1 waits for the
  * key frame, plays a sound chosen by the id at +0x1E8, then advances when
@@ -14,21 +15,21 @@ typedef int s32;
 
 extern char *D_09C18FD0_game_task;
 extern s32 func_08864348(float, char *, s32);
-extern void func_09AC5228_game_task(char *, s32, s32, s32);
-extern s32 func_09AD9B50_game_task(char *, u16, u8);
-extern void func_09B16F60_game_task(char *, s32, s32);
-extern void func_09B64778_game_task(char *, char *, s32);
+extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
+extern s32 func_09AD9B50_game_task(UnkObj_A *, u16, u8);
+extern void func_09B16F60_game_task(UnkObj_A *, s32, s32);
+extern void func_09B64778_game_task(char *, UnkObj_A *, s32);
 
-void func_09B18030_game_task(char *p) {
-    switch (*(u8 *)(p + 0x1D5)) {
+void func_09B18030_game_task(UnkObj_A *p) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) = *(u8 *)(p + 0x1D5) + 1;
-        *(u8 *)(p + 0x280) = 0;
+        p->unk1D5 = p->unk1D5 + 1;
+        p->unk280 = 0;
         func_09AC5228_game_task(p, 0x16, 0, 0);
         break;
     case 1:
-        if (func_08864348(40.0f, p + 0x80, 0)) {
-            switch (*(u8 *)(p + 0x1E8)) {
+        if (func_08864348(40.0f, p->unk80, 0)) {
+            switch (p->unk1E8) {
             case 0x1B:
                 func_09B64778_game_task(D_09C18FD0_game_task, p, 1);
                 break;
@@ -44,8 +45,8 @@ void func_09B18030_game_task(char *p) {
             }
         }
         func_09AD9B50_game_task(p, 0x80, 0);
-        if (!(u8)((*(u16 *)(p + 0xBC) & 1) != 0)) {
-            *(u8 *)(p + 0x1D5) = *(u8 *)(p + 0x1D5) + 1;
+        if (!(u8)((p->unkBC & 1) != 0)) {
+            p->unk1D5 = p->unk1D5 + 1;
             func_09B16F60_game_task(p, 0, 0);
         }
         break;

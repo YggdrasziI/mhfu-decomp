@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A8FE98_game_task.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef short s16;
@@ -9,16 +10,16 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-extern void func_088D5C74(char *, s32, s32, s32);
-extern void func_09A6F4C0_game_task(char *obj, s32 arg1, s16 a, s16 b);
-extern void func_08865A64(char *arg0, s32 arg1);
-extern void func_09A67778_game_task(char *, u16, s32, s32);
+extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
+extern void func_09A6F4C0_game_task(UnkObj_A *obj, s32 arg1, s16 a, s16 b);
+extern void func_08865A64(UnkObj_A *arg0, s32 arg1);
+extern void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
 
-void func_09A8FE98_game_task(char *obj) {
-    switch (*(u8 *)(obj + 0x1D5)) {
+void func_09A8FE98_game_task(UnkObj_A *obj) {
+    switch (obj->unk1D5) {
     case 0:
-        *(u8 *)(obj + 0x1D5) += 1;
-        switch (*(u8 *)(obj + 0x1E8)) {
+        obj->unk1D5 += 1;
+        switch (obj->unk1E8) {
         case 0:
         case 7:
         case 4:
@@ -29,11 +30,11 @@ void func_09A8FE98_game_task(char *obj) {
         }
         func_09A6F4C0_game_task(obj, 0, 0, 0);
         func_08865A64(obj, 0x8000);
-        *(u32 *)(obj + 0x410) |= 8;
+        *(u32 *)((char *)obj + 0x410) |= 8;
         break;
     case 1:
     default:
-        if (!(*(u16 *)(obj + 0xBC) & 1)) {
+        if (!(obj->unkBC & 1)) {
             func_09A67778_game_task(obj, 2, 12, 0);
         }
         break;

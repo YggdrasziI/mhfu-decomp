@@ -1,6 +1,7 @@
 /* unit_09AD3250: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AD3250_lobby_task.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -10,26 +11,26 @@ typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-extern void func_09ABD108_lobby_task(char *, s32, s32, s32, s32);
+extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
 
-void func_09AD3250_lobby_task(char *p) {
-    switch (*(u8 *)(p + 0x1D5)) {
+void func_09AD3250_lobby_task(UnkObj_A *p) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x4EE) = 0;
+        *(u8 *)((char *)p + 0x4EE) = 0;
         func_09ABD108_lobby_task(p, 0x448, -4, 0, 0);
-        *(u8 *)(p + 0x1D5) += 1;
+        p->unk1D5 += 1;
         break;
     case 1:
-        if ((*(u16 *)(p + 0xBC) & 1) == 0) {
+        if ((p->unkBC & 1) == 0) {
             func_09ABD108_lobby_task(p, 0x3F7, 2, 0xA, 0);
-            *(s32 *)(p + 0x1F4) += 0x4000;
-            *(u8 *)(p + 0x1D6) = 0xA;
-            *(u8 *)(p + 0x1D5) += 1;
+            p->unk1F4 += 0x4000;
+            p->unk1D6 = 0xA;
+            p->unk1D5 += 1;
         }
         break;
     case 2:
-        if (*(u8 *)(p + 0x1D6) > 0) {
-            *(u8 *)(p + 0x1D6) -= 1;
+        if (p->unk1D6 > 0) {
+            p->unk1D6 -= 1;
         }
         break;
     }

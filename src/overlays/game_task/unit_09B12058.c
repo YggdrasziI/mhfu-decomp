@@ -1,3 +1,4 @@
+#include "unk_objects.h"
 #pragma optimize_for_size off
 /* unit_09B12058: 0x09B12058-0x09B12118, overlay game_task.ovl (ULES01213)
  *
@@ -38,12 +39,12 @@ static inline void vec_rot_y(Vec *v, f32 ang) {
     }
 }
 
-void func_09B12058_game_task(char *p) {
+void func_09B12058_game_task(UnkObj_A *p) {
     Vec v;
 
-    vec_copy((Vec *)(p + 0x240), &v);
-    vec_rot_y(&v, 6.2831855f * ((360.0f * (f32)*(s32 *)(p + 0x1F4) / 65536.0f) / 360.0f));
-    *(f32 *)(p + 0x200) += v.x;
-    *(f32 *)(p + 0x204) += v.y;
-    *(f32 *)(p + 0x208) += v.z;
+    vec_copy((Vec *)&p->unk240, &v);
+    vec_rot_y(&v, 6.2831855f * ((360.0f * (f32)p->unk1F4 / 65536.0f) / 360.0f));
+    p->unk200 += v.x;
+    p->unk204 += v.y;
+    p->unk208 += v.z;
 }

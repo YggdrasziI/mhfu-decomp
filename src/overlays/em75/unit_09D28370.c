@@ -1,6 +1,8 @@
 /* unit_09D28370: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D28370_em75.
  */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned int u32;
@@ -24,49 +26,49 @@ typedef struct Turn {
 extern Turn D_09D586E4_em75;
 extern Turn D_09D58700_em75;
 
-extern void func_08865A64(char *, s32);
-extern void func_08865A9C(char *, s32);
+extern void func_08865A64(UnkObj_A *, s32);
+extern void func_08865A9C(UnkObj_A *, s32);
 extern s32 func_08864408(f32, char *, s32);
-extern void func_09AC5228(char *, s32, s32, s32);
-extern void func_09AD9DD0(char *, char *);
-extern void func_09D26158_em75(char *, s16, s32);
+extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
+extern void func_09AD9DD0(UnkObj_A *, char *);
+extern void func_09D26158_em75(UnkObj_A *, s16, s32);
 
-static inline u8 in_range(char *p, f32 a, f32 b) {
-    if ((u8)func_08864408(a, p + 0x80, 0) && !(u8)func_08864408(b, p + 0x80, 0)) {
+static inline u8 in_range(UnkObj_A *p, f32 a, f32 b) {
+    if ((u8)func_08864408(a, p->unk80, 0) && !(u8)func_08864408(b, p->unk80, 0)) {
         return 1;
     }
     return 0;
 }
 
-void func_09D28370_em75(char *p) {
+void func_09D28370_em75(UnkObj_A *p) {
     Turn *t;
     u32 step;
     u32 d;
     s32 flag;
 
-    if (*(u8 *)(p + 0x1E8) == 0x4C || *(u8 *)(p + 0x1E8) == 0x58) {
+    if (p->unk1E8 == 0x4C || p->unk1E8 == 0x58) {
         t = &D_09D58700_em75;
     } else {
         t = &D_09D586E4_em75;
     }
-    switch (*(u8 *)(p + 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) += 1;
-        *(u8 *)(p + 0x280) = 0;
-        *(s32 *)(p + 0x410) &= ~2;
+        p->unk1D5 += 1;
+        p->unk280 = 0;
+        p->unk410 &= ~2;
         func_09AD9DD0(p, (char *)t);
         break;
     case 1:
-        if (*(s8 *)(p + 0xBE) != 0) {
+        if (p->unkBE != 0) {
             break;
         }
-        if (*(u16 *)(p + 0x324) == 0x3EA) {
-            step = *(f32 *)(p + 0x4B0) * (f32)(*(u8 *)(p + 0x769) + 100) / 100.0f * ((f32)(u32)t->hE / (*(f32 *)(p + 0x9C) / 2.0f));
+        if (p->unk324 == 0x3EA) {
+            step = p->unk4B0 * (f32)(p->unk769 + 100) / 100.0f * ((f32)(u32)t->hE / (*(f32 *)((char *)p + 0x9C) / 2.0f));
         } else {
-            step = (f32)(u32)t->hC / ((t->end - t->start) / 2.0f) * (*(f32 *)(p + 0x4B0) * (f32)(*(u8 *)(p + 0x769) + 100) / 100.0f);
+            step = (f32)(u32)t->hC / ((t->end - t->start) / 2.0f) * (p->unk4B0 * (f32)(p->unk769 + 100) / 100.0f);
         }
-        flag = (s32)((*(u16 *)(p + 0xBC) & 1) != 0);
-        d = (u16)(*(u16 *)(p + 0x76A) - *(u16 *)(p + 0x1F4));
+        flag = (s32)((p->unkBC & 1) != 0);
+        d = (u16)(p->unk76A - *(u16 *)((char *)p + 0x1F4));
         if (flag == 0) {
             if ((u16)(d + step) < step * 2) {
                 func_08865A9C(p, 0x20000);
@@ -82,13 +84,13 @@ void func_09D28370_em75(char *p) {
                     func_09AC5228(p, t->w18, 0, 0);
                 }
             }
-        } else if (*(u16 *)(p + 0x324) == 0x3EA || in_range(p, t->start, t->end) == 1) {
+        } else if (p->unk324 == 0x3EA || in_range(p, t->start, t->end) == 1) {
             if ((u16)(d + step) < step * 2) {
-                *(s32 *)(p + 0x1F4) = *(u16 *)(p + 0x76A);
+                p->unk1F4 = p->unk76A;
             } else if (d < 0x8000U) {
-                *(s32 *)(p + 0x1F4) = (u16)(*(s32 *)(p + 0x1F4) + step);
+                p->unk1F4 = (u16)(p->unk1F4 + step);
             } else {
-                *(s32 *)(p + 0x1F4) = (u16)(*(s32 *)(p + 0x1F4) - step);
+                p->unk1F4 = (u16)(p->unk1F4 - step);
             }
         }
         break;

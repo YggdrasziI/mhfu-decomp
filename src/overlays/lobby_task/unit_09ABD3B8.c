@@ -1,7 +1,7 @@
 /* unit_09ABD3B8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ABD3B8_lobby_task.
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -15,28 +15,28 @@ typedef float f32;
 extern char *D_08A631A0;
 
 extern u16 func_088900C4(char *, s32);
-extern void func_09ABD480_lobby_task(char *, s32);
+extern void func_09ABD480_lobby_task(UnkObj_A *, s32);
 
-void func_09ABD3B8_lobby_task(char *self, s32 a, s32 b) {
+void func_09ABD3B8_lobby_task(UnkObj_A *self, s32 a, s32 b) {
     s32 i;
 
-    if (*(u8 *)(self + 0x4E8) == 0) {
-        *(u8 *)(self + 0x460) = *(u8 *)(self + 0x298);
-        *(u8 *)(self + 0x461) = *(u8 *)(self + 0x299);
-        *(u16 *)(self + 0x322) = func_088900C4(D_08A631A0, 1);
+    if (*(u8 *)((char *)self + 0x4E8) == 0) {
+        self->unk460 = self->unk298;
+        self->unk461 = self->unk299;
+        self->unk322 = func_088900C4(D_08A631A0, 1);
     } else {
         for (i = 0; i < 4; i++) {
-            *(u8 *)(self + i + 0x1A8) = 0;
-            *(u16 *)(self + i * 2 + 0x1B8) = 0;
-            *(u16 *)(self + i * 2 + 0x1B0) = 0;
+            *(u8 *)((char *)self + i + 0x1A8) = 0;
+            *(u16 *)((char *)self + i * 2 + 0x1B8) = 0;
+            *(u16 *)((char *)self + i * 2 + 0x1B0) = 0;
         }
     }
-    *(u8 *)(self + 0x298) = a;
-    *(u8 *)(self + 0x299) = b;
-    *(u8 *)(self + 0x1D5) = 0;
-    *(u8 *)(self + 0x1D6) = 0;
-    *(u8 *)(self + 0x1D7) = 0;
+    self->unk298 = a;
+    self->unk299 = b;
+    self->unk1D5 = 0;
+    self->unk1D6 = 0;
+    self->unk1D7 = 0;
     func_09ABD480_lobby_task(self, 0);
-    *(f32 *)(self + 0x94) = 2.0f;
-    *(f32 *)(self + 0xD4) = 2.0f;
+    self->unk94 = 2.0f;
+    *(f32 *)((char *)self + 0xD4) = 2.0f;
 }

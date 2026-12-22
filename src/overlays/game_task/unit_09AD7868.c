@@ -2,6 +2,8 @@
  *
  * Bounds (hypothesis): one function, func_09AD7868_game_task.
  */
+#include "unk_objects.h"
+
 typedef unsigned char u8;
 typedef signed char s8;
 typedef short s16;
@@ -44,7 +46,7 @@ extern u16 func_088900C4(char *, s32);
 extern s32 func_0886CC24(void *, Ent *, float *);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 
-void func_09AD7868_game_task(char *arg0, float *arg1) {
+void func_09AD7868_game_task(UnkObj_A *arg0, float *arg1) {
     Ent e;
     Row *row;
     s32 mode;
@@ -52,10 +54,10 @@ void func_09AD7868_game_task(char *arg0, float *arg1) {
     char *g;
 
     g = D_089CC438;
-    if (*(u16 *)(arg0 + 0x29A) != *(u16 *)(g + 0x6AF0E)) {
+    if (arg0->unk29A != *(u16 *)(g + 0x6AF0E)) {
         return;
     }
-    k = *(u8 *)(arg0 + 0x1E8);
+    k = arg0->unk1E8;
     row = &D_09CD8FB0[k - 1];
     if (*(s32 *)(D_08A62C7C + 0x28) & 0x400000) {
         mode = 6;
@@ -66,7 +68,7 @@ void func_09AD7868_game_task(char *arg0, float *arg1) {
         func_088D6A54(func_088DCEBC(D_09A4F0C4, *(u8 *)(g + 0x28)), 0x2E) ||
         (func_088900C4(D_08A631A0, 0) & 0x1F) < 0x11) {
         e.type = row->ids[mode + 14];
-        e.v18 = *(u16 *)(arg0 + 0x29A);
+        e.v18 = arg0->unk29A;
         e.count = 1;
         e.kind = 0;
         e.w = 150.0f;

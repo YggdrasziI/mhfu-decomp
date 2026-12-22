@@ -1,4 +1,5 @@
 /* func_09D23B18_em40 (em40.ovl, ULES01213) */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -9,58 +10,58 @@ typedef float f32;
 extern char *D_089CC438;
 extern char *D_09C18FD0;
 
-extern s32 func_09AD95B8(char *, u16, u16, u16, u16);
-extern void func_09AC5228(char *, s32, s32, s32);
+extern s32 func_09AD95B8(UnkObj_A *, u16, u16, u16, u16);
+extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern s32 func_08864408(f32, char *, s32);
 extern s32 func_08864348(char *, s32, float);
-extern void func_09C8A430(float, char *, s32, s32);
-extern void func_09C7F280(char *, s32, s32, s32);
-extern void func_09B63D30(char *, char *, s32, s32, s32, s32, s32);
-extern void func_09D1CDC8_em40(char *);
+extern void func_09C8A430(float, UnkObj_A *, s32, s32);
+extern void func_09C7F280(UnkObj_A *, s32, s32, s32);
+extern void func_09B63D30(char *, UnkObj_A *, s32, s32, s32, s32, s32);
+extern void func_09D1CDC8_em40(UnkObj_A *);
 
-void func_09D23B18_em40(char *self) {
+void func_09D23B18_em40(UnkObj_A *self) {
     u8 s;
 
-    s = *(u8 *)(self + 0x1D5);
+    s = self->unk1D5;
     switch (s) {
     case 0:
-        *(u8 *)(self + 0x1D5) = s + 1;
-        *(u8 *)(self + 0x280) = 0;
+        self->unk1D5 = s + 1;
+        self->unk280 = 0;
         break;
     case 1:
         if (func_09AD95B8(self, 0xE38, 3, 6, 5)) {
-            (*(u8 *)(self + 0x1D5))++;
-            *(s32 *)(self + 0x410) &= ~2;
+            (self->unk1D5)++;
+            self->unk410 &= ~2;
             func_09AC5228(self, 0x69, 0, 0);
         }
         break;
     case 2:
-        if (func_08864408(256.0f, self + 0x80, 0) && !func_08864408(316.0f, self + 0x80, 0)) {
+        if (func_08864408(256.0f, self->unk80, 0) && !func_08864408(316.0f, self->unk80, 0)) {
             if ((*(u16 *)(D_089CC438 + 0x1C) & 3) == 0) {
                 func_09C8A430(1.0f, self, 0x1A, 1);
             }
         }
-        if (func_08864348(self + 0x80, 0, 78.0f)) {
+        if (func_08864348(self->unk80, 0, 78.0f)) {
             func_09C7F280(self, 0x24, 1, 0);
             func_09C7F280(self, 0x24, 2, 0);
             func_09B63D30(D_09C18FD0, self, 0x22, 0, 0,
-                          (u16)(s32)(0.5f + 65536.0f * (f32)((*(u16 *)(self + 0x322) & 1) * 2 + 42) / 360.0f), 0);
+                          (u16)(s32)(0.5f + 65536.0f * (f32)((self->unk322 & 1) * 2 + 42) / 360.0f), 0);
         }
-        if (func_08864348(self + 0x80, 0, 120.0f)) {
+        if (func_08864348(self->unk80, 0, 120.0f)) {
             func_09C7F280(self, 0x24, 1, 0);
             func_09C7F280(self, 0x24, 2, 0);
             func_09B63D30(D_09C18FD0, self, 0x22, 0, 0,
-                          (u16)(s32)(0.5f + 65536.0f * (f32)((*(u16 *)(self + 0x322) & 1) * 2 + 42) / 360.0f), 0xF1C8);
+                          (u16)(s32)(0.5f + 65536.0f * (f32)((self->unk322 & 1) * 2 + 42) / 360.0f), 0xF1C8);
         }
-        if (func_08864348(self + 0x80, 0, 164.0f)) {
+        if (func_08864348(self->unk80, 0, 164.0f)) {
             func_09C7F280(self, 0x24, 1, 0);
             func_09C7F280(self, 0x24, 2, 0);
             func_09B63D30(D_09C18FD0, self, 0x22, 0, 0,
-                          (u16)(s32)(0.5f + 65536.0f * (f32)((*(u16 *)(self + 0x322) & 1) * 2 + 42) / 360.0f), 0x9F5);
+                          (u16)(s32)(0.5f + 65536.0f * (f32)((self->unk322 & 1) * 2 + 42) / 360.0f), 0x9F5);
         }
-        if ((s32)((*(u16 *)(self + 0xBC) & 1) != 0) == 0) {
-            (*(u8 *)(self + 0x1D5))++;
-            *(s32 *)(self + 0x410) &= ~2;
+        if ((s32)((self->unkBC & 1) != 0) == 0) {
+            (self->unk1D5)++;
+            self->unk410 &= ~2;
             func_09D1CDC8_em40(self);
         }
         break;

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B3AED8_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B3AED8_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -14,31 +15,31 @@ typedef float f32;
 
 extern char *D_09C18FD0_game_task;
 
-extern void func_09B31A10_game_task(char *, s32, s32);
-extern void func_09AC5228_game_task(char *, s32, s32, s32);
+extern void func_09B31A10_game_task(UnkObj_A *, s32, s32);
+extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern s32 func_08864348(f32, char *, s32);
-extern void func_09B653C8_game_task(char *, char *, s32);
-extern void func_09B63D30_game_task(char *, char *, s32, s32, s32, u16, s32);
+extern void func_09B653C8_game_task(char *, UnkObj_A *, s32);
+extern void func_09B63D30_game_task(char *, UnkObj_A *, s32, s32, s32, u16, s32);
 
-void func_09B3AED8_game_task(char *p, s32 kind, s32 val) {
+void func_09B3AED8_game_task(UnkObj_A *p, s32 kind, s32 val) {
     s32 a3;
     u16 col;
 
-    if (*(u8 *)(p + 0x1E8) != 0x33 && *(u8 *)(p + 0x1E8) != 0x54) {
+    if (p->unk1E8 != 0x33 && p->unk1E8 != 0x54) {
         func_09B31A10_game_task(p, 0, 0);
         return;
     }
-    switch (*(u8 *)(p + 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
-        (*(u8 *)(p + 0x1D5))++;
-        *(u8 *)(p + 0x280) = 0;
+        (p->unk1D5)++;
+        p->unk280 = 0;
         func_09AC5228_game_task(p, 0x2F, 0, 0);
         break;
     case 1:
-        if (func_08864348(98.0f, p + 0x80, 0)) {
+        if (func_08864348(98.0f, p->unk80, 0)) {
             func_09B653C8_game_task(D_09C18FD0_game_task, p, 0x13);
         }
-        if (func_08864348(102.0f, p + 0x80, 0)) {
+        if (func_08864348(102.0f, p->unk80, 0)) {
             switch (kind) {
             default:
                 col = 0xFF00;
@@ -59,8 +60,8 @@ void func_09B3AED8_game_task(char *p, s32 kind, s32 val) {
             }
             func_09B63D30_game_task(D_09C18FD0_game_task, p, 0xD, a3, (s16)val, col, 0);
         }
-        if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
-            (*(u8 *)(p + 0x1D5))++;
+        if ((s32)((p->unkBC & 1) != 0) == 0) {
+            (p->unk1D5)++;
             func_09B31A10_game_task(p, 0, 0);
         }
         break;

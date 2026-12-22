@@ -1,28 +1,30 @@
 /* unit_09D20A10: module em83 (ULES01213)
  * Bounds (hypothesis): one function, func_09D20A10_em83.
  */
+#include "unk_objects.h"
+
 /* func_09D20A10_em83 (em83.ovl, ULES01213) */
 typedef unsigned char u8;
 typedef int s32;
 
-extern void func_09AC5228(char *, s32, s32, s32);
-extern void func_09D1E4D0_em83(char *, u8);
-extern s32 func_09D1E778_em83(char *);
-extern void func_09D1E8D0_em83(char *, s32);
-extern void func_09D1E958_em83(char *, u8, u8);
+extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
+extern void func_09D1E4D0_em83(UnkObj_A *, u8);
+extern s32 func_09D1E778_em83(UnkObj_A *);
+extern void func_09D1E8D0_em83(UnkObj_A *, s32);
+extern void func_09D1E958_em83(UnkObj_A *, u8, u8);
 
-void func_09D20A10_em83(char *p) {
-    switch (*(u8 *)(p + 0x1D5)) {
+void func_09D20A10_em83(UnkObj_A *p) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) += 1;
-        *(s32 *)(p + 0x410) &= ~2;
+        p->unk1D5 += 1;
+        p->unk410 &= ~2;
         func_09D1E958_em83(p, 4, 0);
         func_09AC5228(p, 0x6E, 0, 0);
         func_09D1E4D0_em83(p, 0);
         break;
     case 1:
         if (func_09D1E778_em83(p) != 0) {
-            *(u8 *)(p + 0x1D5) += 1;
+            p->unk1D5 += 1;
             func_09D1E8D0_em83(p, 0);
         }
         break;

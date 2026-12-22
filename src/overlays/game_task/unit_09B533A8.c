@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B533A8_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B533A8_game_task: state machine on the byte at +0x1D5; step 0
  * starts a timer at +0x414 and an animation chosen by the byte argument,
@@ -18,9 +19,9 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern void func_09AC5228_game_task(char *, s32, s32, s32);
-extern u16 func_09AC8AF0_game_task(char *, Vec *, Vec *);
-extern void func_09B52478_game_task(char *);
+extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
+extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
+extern void func_09B52478_game_task(UnkObj_A *);
 
 static inline void vec_dist(Vec *a, Vec *b, f32 *pr) {
     asm {
@@ -34,7 +35,7 @@ static inline void vec_dist(Vec *a, Vec *b, f32 *pr) {
     }
 }
 
-void func_09B533A8_game_task(char *p, u8 k) {
+void func_09B533A8_game_task(UnkObj_A *p, u8 k) {
     s32 diff;
     s32 abs;
     s32 step;
@@ -43,10 +44,10 @@ void func_09B533A8_game_task(char *p, u8 k) {
     Vec *a;
     Vec *b;
 
-    switch (*(u8 *)(p + 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) += 1;
-        *(s32 *)(p + 0x414) = 300;
+        p->unk1D5 += 1;
+        p->unk414 = 300;
         switch (k) {
         case 0:
         default:
@@ -56,20 +57,20 @@ void func_09B533A8_game_task(char *p, u8 k) {
             func_09AC5228_game_task(p, 0xD, 0, 0);
             break;
         }
-        *(s32 *)(p + 0x464) = func_09AC8AF0_game_task(p, (Vec *)(p + 0x200), (Vec *)(p + 0x5D0));
+        *(s32 *)((char *)p + 0x464) = func_09AC8AF0_game_task(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
         break;
     case 1:
         pr = &r;
-        a = (Vec *)(p + 0x200);
-        b = (Vec *)(p + 0x5D0);
+        a = (Vec *)&p->unk200;
+        b = (Vec *)&p->unk5D0;
         vec_dist(a, b, pr);
         if (r < 100.0f ||
-            --*(s32 *)(p + 0x414) <= 0) {
+            --p->unk414 <= 0) {
             func_09B52478_game_task(p);
             break;
         }
-        *(s32 *)(p + 0x464) = *(u16 *)(p + 0x464);
-        diff = (u16)(*(s32 *)(p + 0x464) - *(s32 *)(p + 0x1F4));
+        *(s32 *)((char *)p + 0x464) = *(u16 *)((char *)p + 0x464);
+        diff = (u16)(*(s32 *)((char *)p + 0x464) - p->unk1F4);
         step = 0x800;
         if (diff >= 0x8000) {
             abs = (u16)-diff;
@@ -80,9 +81,9 @@ void func_09B533A8_game_task(char *p, u8 k) {
             step = abs;
         }
         if (diff >= 0x8000) {
-            *(s32 *)(p + 0x1F4) -= step;
+            p->unk1F4 -= step;
         } else {
-            *(s32 *)(p + 0x1F4) += step;
+            p->unk1F4 += step;
         }
         break;
     }

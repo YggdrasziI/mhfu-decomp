@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -55,7 +56,7 @@ void func_088392F4(char *arg0, char *arg1) {
     float mtx[16] __attribute__((aligned(16)));
     float in[4] __attribute__((aligned(16)));
     float out[4] __attribute__((aligned(16)));
-    char *obj;
+    UnkObj_A *obj;
     char *rec;
     char *str;
     s32 col;
@@ -68,26 +69,26 @@ void func_088392F4(char *arg0, char *arg1) {
     func_08890DE8(D_08A631A8, 0xC, 0xC);
     i = 0;
     do {
-        obj = func_09ADC408(D_09B23A98, i);
+        obj = (UnkObj_A *)func_09ADC408(D_09B23A98, i);
         if (obj == 0) {
             goto next;
         }
-        if ((s32)((*(s32 *)(obj + 4) & 1) != 0) != 1) {
+        if ((s32)((*(s32 *)((char *)obj + 4) & 1) != 0) != 1) {
             goto next;
         }
-        if (*(u8 *)(obj + 0x480) == 0x1C) {
-            rec = D_089CC438 + *(u16 *)(obj + 0x1E6) * 0x70 + 0x696FC;
-        } else if (*(u8 *)(obj + 0x480) == 0x20) {
+        if (*(u8 *)((char *)obj + 0x480) == 0x1C) {
+            rec = D_089CC438 + obj->unk1E6 * 0x70 + 0x696FC;
+        } else if (*(u8 *)((char *)obj + 0x480) == 0x20) {
             if (*(u8 *)(arg0 + 0x1190) != 0) {
-                rec = (char *)D_09CFBBC8 + *(u16 *)(obj + 0x1E6) * 0x70;
+                rec = (char *)D_09CFBBC8 + obj->unk1E6 * 0x70;
             } else {
-                rec = D_089CC438 + *(u16 *)(obj + 0x1E6) * 0x70 + 0x69BEC;
+                rec = D_089CC438 + obj->unk1E6 * 0x70 + 0x69BEC;
             }
         } else {
             goto next;
         }
         mtx_identity(mtx);
-        vec_set(in, *(float *)(obj + 0x200), 110.0f + *(float *)(obj + 0x204), *(float *)(obj + 0x208), 0.0f);
+        vec_set(in, obj->unk200, 110.0f + obj->unk204, obj->unk208, 0.0f);
         func_08814674(D_089CBBE4, out, in);
         if (out[2] < 0.0f) {
             goto next;
@@ -95,7 +96,7 @@ void func_088392F4(char *arg0, char *arg1) {
         if ((u32)out[2] > 0xFFFF) {
             goto next;
         }
-        if (*(u8 *)(obj + 0x480) == 0x1C) {
+        if (*(u8 *)((char *)obj + 0x480) == 0x1C) {
             s8 v = *(s8 *)(rec + 3);
             if (v >= 9) col = 2;
             else if (v >= 7) col = 7;

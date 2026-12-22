@@ -4,19 +4,20 @@
  * 6 and 0; state 1 calls func_09B5D6B0_game_task once func_09AD9A10_game_task
  * (0x200, 0) returns 1. Offsets are raw; bounds are a hypothesis.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned char u8;
 
-extern void func_09AC5228_game_task(char *, s32, s32, s32);
-extern u8 func_09AD9A10_game_task(char *, s32, u8);
-extern void func_09B5D6B0_game_task(char *);
+extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
+extern u8 func_09AD9A10_game_task(UnkObj_A *, s32, u8);
+extern void func_09B5D6B0_game_task(UnkObj_A *);
 
-void func_09B5E008_game_task(char *p, s32 flag) {
-    switch (*(u8 *)(p + 0x1D5)) {
+void func_09B5E008_game_task(UnkObj_A *p, s32 flag) {
+    switch (p->unk1D5) {
     case 0:
-        (*(u8 *)(p + 0x1D5))++;
-        *(u8 *)(p + 0x280) = 0;
+        (p->unk1D5)++;
+        p->unk280 = 0;
         func_09AC5228_game_task(p, (u8)flag == 0 ? 2 : 3, 6, 0);
         break;
     case 1:

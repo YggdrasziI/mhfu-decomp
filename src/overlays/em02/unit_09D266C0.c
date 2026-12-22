@@ -1,6 +1,8 @@
 /* unit_09D266C0: module em02 (ULES01213)
  * Bounds (hypothesis): one function, func_09D266C0_em02.
  */
+#include "unk_objects.h"
+
 /* func_09D266C0_em02: per-animation sound/effect events. Copies the animation
  * id at +0x324 into (+0x790)+0x2 when it changed, refreshes +0x40C when
  * func_08865BAC holds, then dispatches on that id (jump table 0x3E9-0x411):
@@ -13,24 +15,24 @@ typedef int s32;
 
 extern s32 D_08A62D8C;
 extern s8 D_089AB79C[];
-extern s32 func_08865BAC(char *);
+extern s32 func_08865BAC(UnkObj_A *);
 extern s32 func_0888080C(s32 arg0, u16 arg1, s32 arg2);
-extern s32 func_09ACB520(char *p, s32 n, s32 a, s32 b);
-extern s32 func_09ACB9C8(char *p, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
-extern s32 func_09ACBBA8(char *p, s32 n, s32 a, s32 b);
+extern s32 func_09ACB520(UnkObj_A *p, s32 n, s32 a, s32 b);
+extern s32 func_09ACB9C8(UnkObj_A *p, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
+extern s32 func_09ACBBA8(UnkObj_A *p, s32 n, s32 a, s32 b);
 
-void func_09D266C0_em02(char *p) {
-    char *s = p + 0x790;
+void func_09D266C0_em02(UnkObj_A *p) {
+    char *s = p->unk790;
 
-    if (*(u16 *)(p + 0x324) != *(s16 *)(p + 0x792)) {
-        *(s16 *)(s + 0x2) = *(u16 *)(p + 0x324);
+    if (p->unk324 != *(s16 *)((char *)p + 0x792)) {
+        *(s16 *)(s + 0x2) = p->unk324;
     }
     if ((u8)func_08865BAC(p) == 1) {
-        *(s32 *)(p + 0x40C) = func_0888080C(D_08A62D8C, *(u16 *)(p + 0x29A), 2);
+        p->unk40C = func_0888080C(D_08A62D8C, p->unk29A, 2);
     }
     switch (*(s16 *)(s + 0x2)) {
     case 0x3e9:
-        if (*(u8 *)(p + 0x1E8) == 2 && *(u8 *)(p + 0x298) == 6) {
+        if (p->unk1E8 == 2 && p->unk298 == 6) {
             break;
         }
         func_09ACB520(p, 0x6, 0x5b, 0x34);
@@ -125,15 +127,15 @@ void func_09D266C0_em02(char *p) {
     case 0x3f2:
         func_09ACB520(p, 0x1e, 0xa, 0x22);
         func_09ACB520(p, 0x22, 0xa, 0x28);
-        if (*(u8 *)(p + 0x1E8) == 2 && *(u8 *)(p + 0x298) == 6 && *(u8 *)(p + 0x1D5) == 4
-            && *(s32 *)(p + 0x414) >= 0x31 && *(s32 *)(p + 0x414) < 0x56) {
-            func_09ACB9C8(p, 0x64, 0x9a, 0xa, 0x22, D_089AB79C[*(u8 *)(p + 0x1E8)], 0x0);
+        if (p->unk1E8 == 2 && p->unk298 == 6 && p->unk1D5 == 4
+            && p->unk414 >= 0x31 && p->unk414 < 0x56) {
+            func_09ACB9C8(p, 0x64, 0x9a, 0xa, 0x22, D_089AB79C[p->unk1E8], 0x0);
         } else {
             func_09ACB520(p, 0x64, 0xa, 0x22);
         }
-        if (*(u8 *)(p + 0x1E8) == 2 && *(u8 *)(p + 0x298) == 6 && *(u8 *)(p + 0x1D5) == 4
-            && *(s32 *)(p + 0x414) >= 0x33 && *(s32 *)(p + 0x414) < 0x56) {
-            func_09ACB9C8(p, 0x68, 0x9a, 0xa, 0x28, D_089AB79C[*(u8 *)(p + 0x1E8)], 0x0);
+        if (p->unk1E8 == 2 && p->unk298 == 6 && p->unk1D5 == 4
+            && p->unk414 >= 0x33 && p->unk414 < 0x56) {
+            func_09ACB9C8(p, 0x68, 0x9a, 0xa, 0x28, D_089AB79C[p->unk1E8], 0x0);
         } else {
             func_09ACB520(p, 0x68, 0xa, 0x28);
         }
@@ -339,7 +341,7 @@ void func_09D266C0_em02(char *p) {
         func_09ACB520(p, 0x138, 0x18, 0x11);
         break;
     case 0x404:
-        if (*(u8 *)(p + 0x1E8) == 0x24 && *(u8 *)(p + 0x298) == 6) {
+        if (p->unk1E8 == 0x24 && p->unk298 == 6) {
             func_09ACBBA8(p, 0x4, 0x50, 0x34);
             break;
         }

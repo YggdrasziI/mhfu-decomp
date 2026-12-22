@@ -1,31 +1,33 @@
+#include "unk_objects.h"
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern void func_09AC5228(char *, s32, s32, s32);
-extern void func_09D1E460_em21(char *, u8, u8);
-extern void func_09D1E3D8_em21(char *);
+extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
+extern void func_09D1E460_em21(UnkObj_A *, u8, u8);
+extern void func_09D1E3D8_em21(UnkObj_A *);
 
-void func_09D1E790_em21(char *p) {
-    u8 s = *(u8 *)(p + 0x1D5);
+void func_09D1E790_em21(UnkObj_A *p) {
+    u8 s = p->unk1D5;
 
     switch (s) {
     case 0:
-        *(u8 *)(p + 0x1D5) = s + 1;
+        p->unk1D5 = s + 1;
         func_09D1E460_em21(p, 0, 0);
-        *(u32 *)(p + 0x410) &= ~2;
+        *(u32 *)((char *)p + 0x410) &= ~2;
         func_09AC5228(p, 0x19, 0, 0);
         break;
     case 1:
-        if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
-            *(u8 *)(p + 0x1D5) = s + 1;
+        if ((s32)((p->unkBC & 1) != 0) == 0) {
+            p->unk1D5 = s + 1;
             func_09AC5228(p, 1, 0, 0x5C);
         }
         break;
     case 2:
-        if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
-            *(u8 *)(p + 0x1D5) = s + 1;
+        if ((s32)((p->unkBC & 1) != 0) == 0) {
+            p->unk1D5 = s + 1;
             func_09D1E3D8_em21(p);
         }
         break;

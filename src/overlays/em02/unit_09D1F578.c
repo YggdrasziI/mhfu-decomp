@@ -1,3 +1,5 @@
+#include "unk_objects.h"
+
 typedef unsigned char u8;
 typedef signed char s8;
 typedef short s16;
@@ -25,10 +27,10 @@ typedef struct {
 extern char *D_08A62C7C;
 extern s8 D_09D2A020_em02[][2];
 extern float D_09D2A028_em02[];
-extern void func_08865F24(char *, Vec *, s32);
+extern void func_08865F24(UnkObj_A *, Vec *, s32);
 extern s32 func_0886CC24(void *, Ent *, float *);
 
-void func_09D1F578_em02(char *arg0) {
+void func_09D1F578_em02(UnkObj_A *arg0) {
     Ent e;
     Vec pos;
     char *p;
@@ -37,13 +39,13 @@ void func_09D1F578_em02(char *arg0) {
     float *w;
     s8 *t;
 
-    p = arg0 + 0x790;
+    p = arg0->unk790;
     if (*(s32 *)(D_08A62C7C + 0x28) & 0x400000) {
         mode = 6;
     } else {
         mode = *(s8 *)(*(char **)(D_08A62C7C + 0x4C) + 0x44);
     }
-    if (*(u8 *)(arg0 + 0x1E8) == 2) {
+    if (arg0->unk1E8 == 2) {
         switch (mode) {
         case 0:
         default:
@@ -65,7 +67,7 @@ void func_09D1F578_em02(char *arg0) {
             e.type = 0x41F;
             break;
         }
-    } else if (*(u8 *)(arg0 + 0x1E8) == 0x47) {
+    } else if (arg0->unk1E8 == 0x47) {
         switch (mode) {
         case 0:
         default:
@@ -115,11 +117,11 @@ void func_09D1F578_em02(char *arg0) {
     t = &D_09D2A020_em02[0][0];
     for (; i < 3; i++, w++, t += 2) {
         e.w = *w;
-        e.v18 = *(u16 *)(arg0 + 0x29A);
+        e.v18 = arg0->unk29A;
         e.v1A = 1;
         e.v1C = 0;
         func_08865F24(arg0, &pos, t[0]);
-        pos.y = *(float *)(arg0 + 0x2CC);
+        pos.y = arg0->unk2CC;
         e.kind = 2;
         e.count = t[1];
         p[i + 0x6C] = func_0886CC24(D_08A62C7C, &e, &pos.x);

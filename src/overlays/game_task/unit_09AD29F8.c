@@ -10,13 +10,14 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
+#include "unk_objects.h"
 #include "unk_records.h"
 
 extern s32 D_09A4F0C4;
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern char *func_088DCEBC(s32, s32);
 
-void func_09AD29F8_game_task(char *self, s32 add, s32 max, u8 arg3) {
+void func_09AD29F8_game_task(UnkObj_A *self, s32 add, s32 max, u8 arg3) {
     char *e;
     s32 *p;
     s32 v;
@@ -34,7 +35,7 @@ void func_09AD29F8_game_task(char *self, s32 add, s32 max, u8 arg3) {
         return;
     }
     j = idx;
-    p = (s32 *)(self + 0x554) + j;
+    p = (s32 *)((char *)self + 0x554) + j;
     v = *p + add;
     if (v < max) {
         *p = v;
@@ -42,10 +43,10 @@ void func_09AD29F8_game_task(char *self, s32 add, s32 max, u8 arg3) {
     if (*p < 9000) {
         return;
     }
-    if (*(u16 *)(self + 0x29A) != *(u16 *)(e + 0x29A)) {
+    if (self->unk29A != *(u16 *)(e + 0x29A)) {
         return;
     }
-    *(u8 *)(self + 0x503) |= (u8)(1 << idx);
-    ((s16 *)(self + 0x514))[j] =
-        D_09BB89B0_game_task[*(u8 *)(self + 0x1E8)].unk146;
+    *(u8 *)((char *)self + 0x503) |= (u8)(1 << idx);
+    ((s16 *)((char *)self + 0x514))[j] =
+        D_09BB89B0_game_task[self->unk1E8].unk146;
 }

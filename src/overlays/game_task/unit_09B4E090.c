@@ -5,6 +5,7 @@
  * and the floats at 0x204 / 0x2CC (names are hypotheses). The floats are
  * read inside the conditions: with locals the compare is scheduled early.
  */
+#include "unk_objects.h"
 
 typedef unsigned short u16;
 typedef int s32;
@@ -19,14 +20,14 @@ typedef struct Motion {
     f32 e;
 } Motion;
 
-void func_09B4E090_game_task(char *self) {
-    Motion *m = (Motion *)(self + 0x790);
-    u16 flags = *(u16 *)(self + 0x322);
+void func_09B4E090_game_task(UnkObj_A *self) {
+    Motion *m = (Motion *)((char *)self + 0x790);
+    u16 flags = self->unk322;
     f32 v = (f32)(-15 - ((flags >> 8) & 3) * 3);
 
-    if (*(f32 *)(self + 0x204) > *(f32 *)(self + 0x2CC) + 300.0f) {
+    if (self->unk204 > self->unk2CC + 300.0f) {
         v = -v;
-    } else if (*(f32 *)(self + 0x204) > *(f32 *)(self + 0x2CC) + 60.0f) {
+    } else if (self->unk204 > self->unk2CC + 60.0f) {
         if (flags & 0x8000) {
             v = -v;
         }

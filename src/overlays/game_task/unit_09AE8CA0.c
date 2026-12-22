@@ -8,6 +8,7 @@ typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
+#include "unk_objects.h"
 #include "unk_records.h"
 
 typedef struct Hdr {
@@ -18,7 +19,7 @@ typedef struct Hdr {
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
-extern Hdr *func_09AD1BB8_game_task(char *, char *, s32);
+extern Hdr *func_09AD1BB8_game_task(UnkObj_A *, char *, s32);
 
 static inline s32 func_test(u16 id) {
     if (id == 0xFFFF) {
@@ -43,16 +44,16 @@ static inline u16 func_id(u16 id) {
     return func_remap(id);
 }
 
-static inline u16 get_id(char *o) {
-    u16 id = *(u16 *)(o + 0x29A);
+static inline u16 get_id(UnkObj_A *o) {
+    u16 id = o->unk29A;
     return id == 0xFFFF ? id : func_id(id);
 }
 
-void func_09AE8CA0_game_task(char *o, u8 dir) {
-    char *rec = (char *)D_09BB89B0_game_task[*(u8 *)(o + 0x1E8)].unk158;
+void func_09AE8CA0_game_task(UnkObj_A *o, u8 dir) {
+    char *rec = (char *)D_09BB89B0_game_task[o->unk1E8].unk158;
     Hdr *h;
 
-    if (*(u8 *)(o + 0x1E8) == 0x22) {
+    if (o->unk1E8 == 0x22) {
         switch (get_id(o)) {
         case 0x8D:
         case 0x91:
@@ -60,9 +61,9 @@ void func_09AE8CA0_game_task(char *o, u8 dir) {
         case 0xD4:
         case 0xDE:
         case 0xDF:
-            if ((*(u16 *)(o + 0x322) & 7) == 0) {
-                *(u16 *)(o + 0x50E) += 2;
-                *(u16 *)(o + 0x50E) &= 3;
+            if ((o->unk322 & 7) == 0) {
+                o->unk50E += 2;
+                o->unk50E &= 3;
             }
             break;
         case 0x8E:
@@ -71,37 +72,37 @@ void func_09AE8CA0_game_task(char *o, u8 dir) {
     } else {
         switch (get_id(o)) {
         case 0x8D:
-            if ((*(u16 *)(o + 0x322) & 7) == 0) {
-                switch (*(u16 *)(o + 0x50E)) {
+            if ((o->unk322 & 7) == 0) {
+                switch (o->unk50E) {
                 case 0:
-                    *(u16 *)(o + 0x50E) = 3;
+                    o->unk50E = 3;
                     return;
                 case 1:
-                    *(u16 *)(o + 0x50E) = 4;
+                    o->unk50E = 4;
                     return;
                 case 3:
-                    *(u16 *)(o + 0x50E) = 0;
+                    o->unk50E = 0;
                     return;
                 case 4:
-                    *(u16 *)(o + 0x50E) = 1;
+                    o->unk50E = 1;
                     return;
                 }
             }
             break;
         case 0x91:
-            if ((*(u16 *)(o + 0x322) & 7) == 0) {
-                switch (*(u16 *)(o + 0x50E)) {
+            if ((o->unk322 & 7) == 0) {
+                switch (o->unk50E) {
                 case 0:
-                    *(u16 *)(o + 0x50E) = 2;
+                    o->unk50E = 2;
                     return;
                 case 1:
-                    *(u16 *)(o + 0x50E) = 4;
+                    o->unk50E = 4;
                     return;
                 case 2:
-                    *(u16 *)(o + 0x50E) = 0;
+                    o->unk50E = 0;
                     return;
                 case 4:
-                    *(u16 *)(o + 0x50E) = 1;
+                    o->unk50E = 1;
                     return;
                 }
             }
@@ -111,26 +112,26 @@ void func_09AE8CA0_game_task(char *o, u8 dir) {
         case 0xD4:
         case 0xDE:
         case 0xDF:
-            if ((*(u16 *)(o + 0x322) & 7) == 0) {
-                *(u16 *)(o + 0x50E) += 2;
-                *(u16 *)(o + 0x50E) &= 3;
+            if ((o->unk322 & 7) == 0) {
+                o->unk50E += 2;
+                o->unk50E &= 3;
             }
             break;
         }
     }
     if (dir == 0) {
-        *(u16 *)(o + 0x50E) += 1;
+        o->unk50E += 1;
     } else {
-        *(u16 *)(o + 0x50E) -= 1;
+        o->unk50E -= 1;
     }
-    h = func_09AD1BB8_game_task(o, *(char **)(rec + 8), *(s16 *)(o + 0x29A));
+    h = func_09AD1BB8_game_task(o, *(char **)(rec + 8), *(s16 *)((char *)o + 0x29A));
     if (h != 0) {
-        if (*(u16 *)(o + 0x50E) >= h->h2) {
+        if (o->unk50E >= h->h2) {
             do {
-                *(u16 *)(o + 0x50E) -= (u16)h->h2;
-            } while (*(u16 *)(o + 0x50E) >= h->h2);
+                o->unk50E -= (u16)h->h2;
+            } while (o->unk50E >= h->h2);
         }
     } else {
-        *(u16 *)(o + 0x50E) = 0;
+        o->unk50E = 0;
     }
 }

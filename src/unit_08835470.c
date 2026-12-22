@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 #pragma opt_propagation off
 
@@ -78,7 +78,7 @@ void func_08835470(char *arg0, s32 arg1) {
     s32 h;
     char *name;
     s32 i;
-    char *e;
+    UnkObj_A *e;
     u8 kind;
     u8 *rec;
     s16 w;
@@ -112,23 +112,23 @@ void func_08835470(char *arg0, s32 arg1) {
     func_08890DE8(D_08A631A8, h, 0xE);
     i = 0;
     do {
-        e = func_088DCEBC(D_09A4F0C4, i);
+        e = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, i);
         if (e == 0) continue;
-        if ((s32)((*(s32 *)(e + 4) & 1) != 0) == 0) continue;
-        if ((s32)((*(s32 *)(e + 4) & 4) != 0) == 1) continue;
+        if ((s32)((*(s32 *)((char *)e + 4) & 1) != 0) == 0) continue;
+        if ((s32)((*(s32 *)((char *)e + 4) & 4) != 0) == 1) continue;
         if ((s32)((*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0) {
             kind = D_089CC438[0x44BC];
             name = D_089CC438 + 0x4A0;
         } else {
-            if (func_0883B498(arg0, *(u16 *)(e + 0x1E6)) == -1) continue;
-            rec = D_09A0B544 + (u8)func_0883B498(arg0, *(u16 *)(e + 0x1E6)) * 200;
+            if (func_0883B498(arg0, e->unk1E6) == -1) continue;
+            rec = D_09A0B544 + (u8)func_0883B498(arg0, e->unk1E6) * 200;
             name = (char *)(s32)(rec + 0x57C) + 8;
             kind = rec[0x604];
         }
         mtx_identity(mtx);
-        in[0] = *(float *)(e + 0x200);
-        in[1] = *(float *)(e + 0x204) + 190.0f;
-        in[2] = *(float *)(e + 0x208);
+        in[0] = e->unk200;
+        in[1] = e->unk204 + 190.0f;
+        in[2] = e->unk208;
         in[3] = 1.0f;
         func_08814674(D_089CBBE4, out, in);
         if (out[0] >= 700.0f) continue;
@@ -138,7 +138,7 @@ void func_08835470(char *arg0, s32 arg1) {
         if (out[3] <= 0.0f) continue;
         w = (func_088167F4(D_089CBBE8, name) << 4) >> 2;
         func_0882A9DC(arg0, (u16)(u32)out[0] - w - 14, (u16)(u32)out[1] - 2,
-                      D_0893AE68[*(u8 *)(e + 0x1E8)]);
+                      D_0893AE68[e->unk1E8]);
         func_08890E38(D_08A631A8, 1);
         func_088912BC(D_08A631A8, (u16)(u32)out[0] - w + 1, (u16)(u32)out[1] + 1, name);
         switch (kind) {
@@ -171,10 +171,10 @@ void func_08835470(char *arg0, s32 arg1) {
                 put_icon(p, &D_0893AF74[func_09A884C8(D_09B23820, func_088298E4(arg0))], out, h, 0x8C);
             }
         } else {
-            k = D_09A0B544[(u8)func_0883B498(arg0, *(u16 *)(e + 0x1E6)) * 200 + 0x63B];
+            k = D_09A0B544[(u8)func_0883B498(arg0, e->unk1E6) * 200 + 0x63B];
             if (k == 3) {
-                c = &D_0893AF74[func_0889E1BC(D_09A0B544, func_0883B498(arg0, *(u16 *)(e + 0x1E6)))];
-                if ((s32)(D_09A0B544[(u8)func_0883B498(arg0, *(u16 *)(e + 0x1E6)) * 200 + 0x63A] != 0) == 1) {
+                c = &D_0893AF74[func_0889E1BC(D_09A0B544, func_0883B498(arg0, e->unk1E6))];
+                if ((s32)(D_09A0B544[(u8)func_0883B498(arg0, e->unk1E6) * 200 + 0x63A] != 0) == 1) {
                     p = &D_08939838;
                     put_icon(p, c, out, h, 0x8C);
                 } else {
@@ -182,8 +182,8 @@ void func_08835470(char *arg0, s32 arg1) {
                     put_icon(p, c, out, h, 0x8B);
                 }
             } else if (k == 4) {
-                c = &D_0893AF74[func_0889E1BC(D_09A0B544, func_0883B498(arg0, *(u16 *)(e + 0x1E6)))];
-                if ((s32)(D_09A0B544[(u8)func_0883B498(arg0, *(u16 *)(e + 0x1E6)) * 200 + 0x63A] != 0) == 1) {
+                c = &D_0893AF74[func_0889E1BC(D_09A0B544, func_0883B498(arg0, e->unk1E6))];
+                if ((s32)(D_09A0B544[(u8)func_0883B498(arg0, e->unk1E6) * 200 + 0x63A] != 0) == 1) {
                     p = &D_08939838;
                     put_icon(p, c, out, h, 0x8C);
                 } else if (*(s32 *)(D_08A631A0 + 0xF7A554) & 0x10) {

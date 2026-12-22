@@ -1,6 +1,7 @@
 /* unit_09D1C2C8: module em55 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1C2C8_em55.
  */
+#include "unk_objects.h"
 #pragma opt_rebuildconditionals off
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -12,11 +13,11 @@ extern u16 D_09CE4808[];
 extern u16 D_09CE5020, D_09CE5238, D_09CE516A, D_09CE5382, D_09CE516C, D_09CE5384;
 
 extern s32 func_08864348(float, char *, s32);
-extern void func_09AC5228(char *, s32, s32, s32);
-extern void func_09B658B8(char *, char *, s32, s32, s32, s32);
-extern void func_09B659B8(char *, char *, u16, s32, s32);
-extern void func_09D1B0F0_em55(char *);
-extern void func_09D20B08_em55(char *);
+extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
+extern void func_09B658B8(char *, UnkObj_A *, s32, s32, s32, s32);
+extern void func_09B659B8(char *, UnkObj_A *, u16, s32, s32);
+extern void func_09D1B0F0_em55(UnkObj_A *);
+extern void func_09D20B08_em55(UnkObj_A *);
 
 static inline s32 cur_flag(char *g) {
     if (D_09CE4808[*(s32 *)(g + 0x284)] == 0xFFFF) {
@@ -42,31 +43,31 @@ static inline u8 is_busy(char *p) {
     return (*(u16 *)(p + 0xBC) & 1) != 0;
 }
 
-void func_09D1C2C8_em55(char *p, s32 mode) {
-    switch (*(u8 *)(p + 0x1D5)) {
+void func_09D1C2C8_em55(UnkObj_A *p, s32 mode) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) += 1;
-        *(s32 *)(p + 0x410) &= ~2;
-        *(u8 *)(p + 0x280) = 0;
+        p->unk1D5 += 1;
+        p->unk410 &= ~2;
+        p->unk280 = 0;
         if (mode == 0) {
-            *(s32 *)(p + 0x414) = 0x186;
+            p->unk414 = 0x186;
         } else {
-            *(s32 *)(p + 0x414) = 0x96;
+            p->unk414 = 0x96;
         }
         func_09AC5228(p, 0x2B, 0, 0);
         break;
     case 1:
-        if (--*(s32 *)(p + 0x414) < 0) {
-            *(u8 *)(p + 0x1D5) += 1;
-            *(s32 *)(p + 0x414) = 1;
+        if (--p->unk414 < 0) {
+            p->unk1D5 += 1;
+            p->unk414 = 1;
             func_09AC5228(p, 0x2C, 0, 0);
         }
         break;
     case 2:
-        if (func_08864348(4.0f, p + 0x80, 0)) {
+        if (func_08864348(4.0f, p->unk80, 0)) {
             switch (mode) {
             case 0:
-                if (*(u16 *)(p + 0x29A) != CONV(0xC, D_09CE5020, D_09CE5238)) {
+                if (p->unk29A != CONV(0xC, D_09CE5020, D_09CE5238)) {
                     func_09B658B8(D_09C18FD0, p, 5, 0, 0xE800, 0x8000);
                     func_09B659B8(D_09C18FD0, p, CONV(0xC, D_09CE5020, D_09CE5238), 0x6000, 0);
                 } else {
@@ -84,16 +85,16 @@ void func_09D1C2C8_em55(char *p, s32 mode) {
                 break;
             }
         }
-        if (!is_busy(p)) {
-            if (--*(s32 *)(p + 0x414) <= 0) {
-                *(u8 *)(p + 0x1D5) += 1;
+        if (!is_busy((char *)p)) {
+            if (--p->unk414 <= 0) {
+                p->unk1D5 += 1;
                 func_09AC5228(p, 0x2D, 0, 0);
             }
         }
         break;
     case 3:
-        if (!is_busy(p)) {
-            *(u8 *)(p + 0x1D5) += 1;
+        if (!is_busy((char *)p)) {
+            p->unk1D5 += 1;
             func_09D1B0F0_em55(p);
         }
         break;

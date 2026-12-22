@@ -5,6 +5,7 @@
  * block at +0x790. While that counter runs, moves the float at +0x204.
  * Offsets are raw; bounds are a hypothesis.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef short s16;
@@ -17,18 +18,18 @@ typedef float f32;
 extern f32 D_09BF6860_game_task[];
 extern u8 func_08864348(float, char *, s32);
 
-void func_09B58730_game_task(char *p) {
-    char *q = p + 0x790;
+void func_09B58730_game_task(UnkObj_A *p) {
+    char *q = p->unk790;
     s16 i;
     f32 f;
 
-    if (*(u16 *)(p + 0x324) == 0x3E9) {
+    if (p->unk324 == 0x3E9) {
         for (i = 0; i < 3; i++) {
             f = D_09BF6860_game_task[i];
-            if (*(f32 *)(p + 0x4B0) != 1.0f && f == 2.0f) {
-                f *= *(f32 *)(p + 0x4B0);
+            if (p->unk4B0 != 1.0f && f == 2.0f) {
+                f *= p->unk4B0;
             }
-            if (func_08864348(f, p + 0x80, 0) != 0) {
+            if (func_08864348(f, p->unk80, 0) != 0) {
                 *(s16 *)(q + 0x4A) = 0x22;
                 *(f32 *)(q + 0x40) = 14.0f;
                 *(f32 *)(q + 0x44) =
@@ -38,11 +39,11 @@ void func_09B58730_game_task(char *p) {
         }
         if (*(s16 *)(q + 0x4A) > 0) {
             (*(s16 *)(q + 0x4A))--;
-            if (*(f32 *)(p + 0x204) <= 800.0f + *(f32 *)(q + 0x24)) {
-                *(f32 *)(p + 0x204) = *(f32 *)(p + 0x204) + *(f32 *)(q + 0x40);
+            if (p->unk204 <= 800.0f + *(f32 *)(q + 0x24)) {
+                p->unk204 = p->unk204 + *(f32 *)(q + 0x40);
                 *(f32 *)(q + 0x40) = *(f32 *)(q + 0x40) + *(f32 *)(q + 0x44);
             } else {
-                *(f32 *)(p + 0x204) = *(f32 *)(p + 0x204) - *(f32 *)(q + 0x40);
+                p->unk204 = p->unk204 - *(f32 *)(q + 0x40);
             }
         }
     }

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B4FBE0_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B4FBE0_game_task: state machine on the byte at +0x1D5. State 0 sets
  * +0x280 to 2, advances the state and calls func_09ABAEF0_game_task; state 1
@@ -11,18 +12,18 @@ typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern void func_09ABAEF0_game_task(char *p);
-extern void func_09B4E768_game_task(char *p);
+extern void func_09ABAEF0_game_task(UnkObj_A *p);
+extern void func_09B4E768_game_task(UnkObj_A *p);
 
-void func_09B4FBE0_game_task(char *p) {
-    switch (*(u8 *)(p + 0x1D5)) {
+void func_09B4FBE0_game_task(UnkObj_A *p) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x280) = 2;
-        (*(u8 *)(p + 0x1D5))++;
+        p->unk280 = 2;
+        (p->unk1D5)++;
         func_09ABAEF0_game_task(p);
         break;
     case 1:
-        if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
+        if ((s32)((p->unkBC & 1) != 0) == 0) {
             func_09B4E768_game_task(p);
         }
         break;

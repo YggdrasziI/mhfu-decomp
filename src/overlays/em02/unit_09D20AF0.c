@@ -1,4 +1,5 @@
 /* func_09D20AF0_em02 (em02.ovl, ULES01213) */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
@@ -10,40 +11,40 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern void func_09AC5228(char *, s32, s32, s32);
-extern void func_08865E40(char *);
-extern u16 func_09AC8AF0(char *, char *, char *);
-extern void func_09AC8CF8(char *, char *);
-extern void func_09D1FAA0_em02(char *, s32);
+extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
+extern void func_08865E40(UnkObj_A *);
+extern u16 func_09AC8AF0(UnkObj_A *, char *, char *);
+extern void func_09AC8CF8(UnkObj_A *, char *);
+extern void func_09D1FAA0_em02(UnkObj_A *, s32);
 
-void func_09D20AF0_em02(char *o) {
-    char *p = o + 0x790;
+void func_09D20AF0_em02(UnkObj_A *o) {
+    char *p = o->unk790;
     Vec v;
 
-    switch (*(u8 *)(o + 0x1D5)) {
+    switch (o->unk1D5) {
     case 0:
-        *(u8 *)(o + 0x1D5) += 1;
-        *(u32 *)(o + 0x410) &= ~2;
-        *(u8 *)(o + 0x280) = 2;
+        o->unk1D5 += 1;
+        *(u32 *)((char *)o + 0x410) &= ~2;
+        o->unk280 = 2;
         *(s32 *)(p + 0x54) = 0x100;
         func_09AC5228(o, 10, 0, 0);
         *(u8 *)(p + 0x18) = 0;
         *(s32 *)(p + 0x40) = 0;
         *(s32 *)(p + 0x48) = 0;
         func_08865E40(o);
-        *(s32 *)(o + 0x244) = 0x41200000;
+        *(s32 *)((char *)o + 0x244) = 0x41200000;
         break;
     case 1:
-        *(s32 *)(p + 0x44) = func_09AC8AF0(o, o + 0x200, (char *)&v);
+        *(s32 *)(p + 0x44) = func_09AC8AF0(o, (char *)&o->unk200, (char *)&v);
         func_09AC8CF8(o, p + 0x40);
-        if (--*(s32 *)(o + 0x414) <= 0 || *(f32 *)(o + 0x204) > *(f32 *)(o + 0x5D4) + 1500.0f) {
-            *(u8 *)(o + 0x1D5) += 1;
+        if (--o->unk414 <= 0 || o->unk204 > o->unk5D4 + 1500.0f) {
+            o->unk1D5 += 1;
             func_08865E40(o);
             func_09D1FAA0_em02(o, 0);
         }
         break;
     }
-    if (*(f32 *)(o + 0x204) < *(f32 *)(o + 0x2CC)) {
-        *(f32 *)(o + 0x204) = *(f32 *)(o + 0x2CC);
+    if (o->unk204 < o->unk2CC) {
+        o->unk204 = o->unk2CC;
     }
 }

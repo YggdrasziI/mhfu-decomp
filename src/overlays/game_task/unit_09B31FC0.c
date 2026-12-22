@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B31FC0_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B31FC0_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -10,15 +11,15 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-u32 func_09B31FC0_game_task(char *self) {
+u32 func_09B31FC0_game_task(UnkObj_A *self) {
     f32 s = 1.0f;
     f32 d;
 
-    if (*(u8 *)(self + 0x298) == 2) {
-        switch (*(u8 *)(self + 0x299)) {
+    if (self->unk298 == 2) {
+        switch (self->unk299) {
         case 8:
         case 9:
-            d = *(f32 *)(self + 0x204) - *(f32 *)(self + 0x2CC);
+            d = self->unk204 - self->unk2CC;
             if (d < 2000.0f) {
                 s = 1.0f;
             } else if (d < 3500.0f) {
@@ -32,5 +33,5 @@ u32 func_09B31FC0_game_task(char *self) {
             break;
         }
     }
-    return (u32)(s * (f32)(u32)*(u8 *)(self + 0x230));
+    return (u32)(s * (f32)(u32)self->unk230);
 }

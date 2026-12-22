@@ -1,4 +1,5 @@
 /* func_09D1CD68_em82 (em82.ovl, ULES01213) */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -12,11 +13,11 @@ typedef struct Vec {
 
 extern s32 D_09A4F0C4;
 
-extern void func_09AD9508(char *);
+extern void func_09AD9508(UnkObj_A *);
 extern char *func_088DCEBC(s32, s32);
-extern void func_09AB9FC8(char *, u8, Vec *, s32);
-extern void func_09D25AE8_em82(char *);
-extern void func_09AC8690(char *arg0, s32 arg1, s32 arg2, u8 arg3);
+extern void func_09AB9FC8(UnkObj_A *, u8, Vec *, s32);
+extern void func_09D25AE8_em82(UnkObj_A *);
+extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -65,14 +66,14 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-void func_09D1CD68_em82(char *s, s32 a1, u8 a2) {
+void func_09D1CD68_em82(UnkObj_A *s, s32 a1, u8 a2) {
     char *w;
     char *p;
     Vec v;
     f32 d;
 
-    *(f32 *)(s + 0x4B0) = 1.0f;
-    w = s + 0x790;
+    s->unk4B0 = 1.0f;
+    w = s->unk790;
     switch ((u16)a1) {
     case 41: case 42: case 43: case 44: case 45: case 46: case 47:
     case 50: case 51: case 52: case 53: case 54: case 55: case 56:
@@ -106,30 +107,30 @@ void func_09D1CD68_em82(char *s, s32 a1, u8 a2) {
         break;
     case 2:
         func_09AD9508(s);
-        p = func_088DCEBC(D_09A4F0C4, *(u8 *)(s + 0x542));
+        p = func_088DCEBC(D_09A4F0C4, s->unk542);
         if (p == 0) {
-            *(s32 *)(s + 0x76C) = 0x451C4000;
+            *(s32 *)((char *)s + 0x76C) = 0x451C4000;
             break;
         }
-        *(char **)(s + 0x2F4) = p;
-        func_09AB9FC8(s, *(u8 *)(s + 0x542), &v, 0);
-        vec_set((Vec *)(s + 0x5D0), v.x, v.y, v.z, 1.0f);
-        d = dist_xz((Vec *)(s + 0x200), (Vec *)(s + 0x5D0));
-        *(f32 *)(s + 0x76C) = d;
+        *(char * *)((char *)s + 0x2F4) = p;
+        func_09AB9FC8(s, s->unk542, &v, 0);
+        vec_set((Vec *)&s->unk5D0, v.x, v.y, v.z, 1.0f);
+        d = dist_xz((Vec *)&s->unk200, (Vec *)&s->unk5D0);
+        s->unk76C = d;
         if (d > 5000.0f) {
-            *(f32 *)(s + 0x76C) = 5000.0f;
+            s->unk76C = 5000.0f;
         } else if (d < 2500.0f) {
-            *(f32 *)(s + 0x76C) = 2500.0f;
+            s->unk76C = 2500.0f;
         }
         break;
     case 4: case 5:
-        if (*(u8 *)(s + 0x6DB) != 0) {
+        if (s->unk6DB != 0) {
             func_09D25AE8_em82(s);
-            *(s32 *)(s + 0x414) = 1.5f * dist_xz((Vec *)(s + 0x200), (Vec *)(s + 0x5D0)) / 50.0f;
+            s->unk414 = 1.5f * dist_xz((Vec *)&s->unk200, (Vec *)&s->unk5D0) / 50.0f;
         }
         break;
     }
     /* Dead inlined copy: reserves the 0x20 bytes at sp+0x10..0x2F of the original frame. */
-    if (0) { d = dist_xz((Vec *)(s + 0x200), (Vec *)(s + 0x5D0)); }
+    if (0) { d = dist_xz((Vec *)&s->unk200, (Vec *)&s->unk5D0); }
     func_09AC8690(s, 3, a1, a2);
 }

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B59960_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B59960_game_task: dispatches on the +0x299 state (27 cases, jump
  * table jtbl_09C0F908_game_task), then calls func_09B58730_game_task and
@@ -11,24 +12,24 @@ typedef unsigned char u8;
 typedef int s32;
 typedef float f32;
 
-extern void func_09B588A0_game_task(char *);
-extern void func_09B58988_game_task(char *);
-extern void func_09B589F8_game_task(char *, signed char);
-extern void func_09B58CE8_game_task(char *, signed char, signed char);
-extern void func_09B58E78_game_task(char *, signed char);
-extern void func_09B58F88_game_task(char *, signed char);
-extern void func_09B59090_game_task(char *);
-extern void func_09B59180_game_task(char *, signed char);
-extern void func_09B592F8_game_task(char *);
-extern void func_09B59588_game_task(char *);
-extern void func_09B596A0_game_task(char *);
-extern void func_09B59780_game_task(char *, signed char);
-extern void func_09B58730_game_task(char *);
+extern void func_09B588A0_game_task(UnkObj_A *);
+extern void func_09B58988_game_task(UnkObj_A *);
+extern void func_09B589F8_game_task(UnkObj_A *, signed char);
+extern void func_09B58CE8_game_task(UnkObj_A *, signed char, signed char);
+extern void func_09B58E78_game_task(UnkObj_A *, signed char);
+extern void func_09B58F88_game_task(UnkObj_A *, signed char);
+extern void func_09B59090_game_task(UnkObj_A *);
+extern void func_09B59180_game_task(UnkObj_A *, signed char);
+extern void func_09B592F8_game_task(UnkObj_A *);
+extern void func_09B59588_game_task(UnkObj_A *);
+extern void func_09B596A0_game_task(UnkObj_A *);
+extern void func_09B59780_game_task(UnkObj_A *, signed char);
+extern void func_09B58730_game_task(UnkObj_A *);
 
-void func_09B59960_game_task(char *p) {
+void func_09B59960_game_task(UnkObj_A *p) {
     f32 y;
 
-    switch (*(u8 *)(p + 0x299)) {
+    switch (p->unk299) {
     case 0: func_09B588A0_game_task(p); break;
     case 1: func_09B58988_game_task(p); break;
     case 2: func_09B589F8_game_task(p, 0); break;
@@ -58,8 +59,8 @@ void func_09B59960_game_task(char *p) {
     case 26: func_09B59180_game_task(p, 1); break;
     }
     func_09B58730_game_task(p);
-    y = *(f32 *)(p + 0x2CC);
-    if (*(f32 *)(p + 0x204) <= y) {
-        *(f32 *)(p + 0x204) = y;
+    y = p->unk2CC;
+    if (p->unk204 <= y) {
+        p->unk204 = y;
     }
 }

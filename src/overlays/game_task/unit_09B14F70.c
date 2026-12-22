@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B14F70_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B14F70_game_task, overlay game_task.ovl (ULES01213). */
 #pragma optimize_for_size off
@@ -22,14 +23,14 @@ static inline char *slot_get(char *base, s32 i)
 
 s32 func_09B14F70_game_task(char *self, s32 mode) {
     char *base;
-    char *e;
+    UnkObj_A *e;
     u8 i;
 
     base = D_09C121B0_game_task;
     for (i = 0; i < 20; i++) {
-        e = slot_get(base, i);
-        if (e != 0 && (s32)(*(u16 *)(self + 0x29A) == *(u16 *)(e + 0x29A)) != 0 &&
-            *(u8 *)(e + 0x1E8) == 0x50) {
+        e = (UnkObj_A *)slot_get(base, i);
+        if (e != 0 && (s32)(*(u16 *)(self + 0x29A) == e->unk29A) != 0 &&
+            e->unk1E8 == 0x50) {
             break;
         }
     }
@@ -38,12 +39,12 @@ s32 func_09B14F70_game_task(char *self, s32 mode) {
     }
     switch ((u8)mode) {
     case 0:
-        if (*(u8 *)(e + 0x298) == 3 && *(u8 *)(e + 0x299) == 5) {
+        if (e->unk298 == 3 && e->unk299 == 5) {
             return 1;
         }
         break;
     case 1:
-        if (*(u8 *)(e + 0x298) == 3 && *(u8 *)(e + 0x299) == 6) {
+        if (e->unk298 == 3 && e->unk299 == 6) {
             return 1;
         }
         break;

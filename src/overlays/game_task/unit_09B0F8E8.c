@@ -5,6 +5,7 @@
  * The order of the inline helpers' parameters and their nesting set the
  * registers and stack slots of the VFPU blocks.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -19,15 +20,15 @@ typedef struct Vec {
 
 extern char *D_08A62C7C;
 
-extern void func_08865E40(char *);
-extern s32 func_0886A58C(char *arg0, char *arg1);
-extern void func_09AC8690_game_task(char *arg0, s32 arg1, s32 arg2, u8 arg3);
-extern void func_09ACC3A0_game_task(char *p);
-extern void func_09ACC558_game_task(char *p);
-extern void func_09ACC728_game_task(char *p);
-extern void func_09ACC7B8_game_task(char *p);
-extern void func_09AD9860_game_task(char *s, f32 a, f32 b, u16 flags);
-extern void func_09ADA340_game_task(char *p);
+extern void func_08865E40(UnkObj_A *);
+extern s32 func_0886A58C(char *arg0, UnkObj_A *arg1);
+extern void func_09AC8690_game_task(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
+extern void func_09ACC3A0_game_task(UnkObj_A *p);
+extern void func_09ACC558_game_task(UnkObj_A *p);
+extern void func_09ACC728_game_task(UnkObj_A *p);
+extern void func_09ACC7B8_game_task(UnkObj_A *p);
+extern void func_09AD9860_game_task(UnkObj_A *s, f32 a, f32 b, u16 flags);
+extern void func_09ADA340_game_task(UnkObj_A *p);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -115,8 +116,8 @@ static inline void vec_normalize(Vec *v) {
     }
 }
 
-void func_09B0F8E8_game_task(char *a0, s32 a1, s32 a2, u8 a3) {
-    char *p = a0 + 0x790;
+void func_09B0F8E8_game_task(UnkObj_A *a0, s32 a1, s32 a2, u8 a3) {
+    char *p = a0->unk790;
     u16 m;
     Vec dir;
 
@@ -134,27 +135,27 @@ void func_09B0F8E8_game_task(char *a0, s32 a1, s32 a2, u8 a3) {
     case 1:
         switch ((u16)a2) {
         case 0:
-            if (*(u16 *)(a0 + 0x506) == 0) {
-                *(u8 *)(a0 + 0x637) = 1;
-                vec_copy((Vec *)(a0 + 0x5D0), (Vec *)(p + 0x20));
-                *(f32 *)(a0 + 0x76C) = 600.0f + dist_xz((Vec *)(a0 + 0x200), (Vec *)(a0 + 0x5D0));
+            if (a0->unk506 == 0) {
+                a0->unk637 = 1;
+                vec_copy((Vec *)&a0->unk5D0, (Vec *)(p + 0x20));
+                a0->unk76C = 600.0f + dist_xz((Vec *)&a0->unk200, (Vec *)&a0->unk5D0);
             } else {
-                *(u8 *)(a0 + 0x637) = 1;
-                *(f32 *)(a0 + 0x76C) = 600.0f + dist_xz((Vec *)(a0 + 0x200), (Vec *)(a0 + 0x5D0));
-                if (*(u16 *)(a0 + 0x50A) == 1 && *(u16 *)(a0 + 0x50C) == 0) {
-                    if ((*(f32 *)(a0 + 0x76C) -= 50.0f) <= 0.0f) {
-                        *(u8 *)(a0 + 0x4B5) = 1;
+                a0->unk637 = 1;
+                a0->unk76C = 600.0f + dist_xz((Vec *)&a0->unk200, (Vec *)&a0->unk5D0);
+                if (a0->unk50A == 1 && *(u16 *)((char *)a0 + 0x50C) == 0) {
+                    if ((a0->unk76C -= 50.0f) <= 0.0f) {
+                        a0->unk4B5 = 1;
                         return;
                     }
                 }
             }
             break;
         case 1:
-            func_09AD9860_game_task(a0, *(f32 *)(a0 + 0x76C), 50.0f, 2);
-            if (*(u16 *)(a0 + 0x506) == 0) {
-                *(s32 *)(a0 + 0x414) = (*(u16 *)(a0 + 0x322) % 120 + 90) / 2;
-            } else if (*(f32 *)(a0 + 0x76C) <= 0.0f) {
-                *(u8 *)(a0 + 0x4B5) = 1;
+            func_09AD9860_game_task(a0, a0->unk76C, 50.0f, 2);
+            if (a0->unk506 == 0) {
+                a0->unk414 = (a0->unk322 % 120 + 90) / 2;
+            } else if (a0->unk76C <= 0.0f) {
+                a0->unk4B5 = 1;
                 return;
             }
             break;
@@ -167,73 +168,73 @@ void func_09B0F8E8_game_task(char *a0, s32 a1, s32 a2, u8 a3) {
         case 10:
         case 11:
             func_08865E40(a0);
-            if (*(u16 *)(a0 + 0x506) == 0) {
-                *(u8 *)(a0 + 0x637) = 0;
-                *(s32 *)(a0 + 0x414) = (*(u16 *)(a0 + 0x322) % 120 + 90) / 2;
+            if (a0->unk506 == 0) {
+                a0->unk637 = 0;
+                a0->unk414 = (a0->unk322 % 120 + 90) / 2;
                 break;
             }
-            *(u8 *)(a0 + 0x637) = 1;
-            if (*(u8 *)(a0 + 0x1E8) != 0x50) {
-                *(f32 *)(a0 + 0x5D4) += 20.0f;
+            a0->unk637 = 1;
+            if (a0->unk1E8 != 0x50) {
+                a0->unk5D4 += 20.0f;
             }
             if (m == 10) {
-                char *t = *(char **)(a0 + 0x5C4);
+                char *t = *(char * *)((char *)a0 + 0x5C4);
                 if (t != 0) {
-                    vec_copy_from((Vec *)(t + 0x200), (Vec *)(a0 + 0x5D0));
+                    vec_copy_from((Vec *)(t + 0x200), (Vec *)&a0->unk5D0);
                 }
-                func_09AD9860_game_task(a0, *(f32 *)(a0 + 0x76C), 100.0f, 10);
+                func_09AD9860_game_task(a0, a0->unk76C, 100.0f, 10);
             } else {
-                func_09AD9860_game_task(a0, *(f32 *)(a0 + 0x76C), 5.0f, 10);
-                if (*(u16 *)(a0 + 0x50A) == 1 && *(u16 *)(a0 + 0x50C) == 0
-                    && *(f32 *)(a0 + 0x76C) <= 0.0f) {
-                    *(u8 *)(a0 + 0x4B5) = 1;
+                func_09AD9860_game_task(a0, a0->unk76C, 5.0f, 10);
+                if (a0->unk50A == 1 && *(u16 *)((char *)a0 + 0x50C) == 0
+                    && a0->unk76C <= 0.0f) {
+                    a0->unk4B5 = 1;
                     return;
                 }
             }
-            vec_sub((Vec *)(a0 + 0x200), (Vec *)(a0 + 0x5D0), &dir);
+            vec_sub((Vec *)&a0->unk200, (Vec *)&a0->unk5D0, &dir);
             vec_normalize(&dir);
             if ((u16)a2 == 10 || (u16)a2 == 11) {
-                *(f32 *)(a0 + 0x240) = 30.0f * dir.x;
-                *(f32 *)(a0 + 0x244) = 30.0f * dir.y;
-                *(f32 *)(a0 + 0x248) = 30.0f * dir.z;
+                a0->unk240 = 30.0f * dir.x;
+                a0->unk244 = 30.0f * dir.y;
+                a0->unk248 = 30.0f * dir.z;
             } else {
-                *(f32 *)(a0 + 0x240) = 10.0f * dir.x;
-                *(f32 *)(a0 + 0x244) = 10.0f * dir.y;
-                *(f32 *)(a0 + 0x248) = 10.0f * dir.z;
+                a0->unk240 = 10.0f * dir.x;
+                a0->unk244 = 10.0f * dir.y;
+                a0->unk248 = 10.0f * dir.z;
             }
             break;
         case 8:
-            if (*(u16 *)(a0 + 0x506) == 0) {
-                *(u8 *)(a0 + 0x637) = 0;
+            if (a0->unk506 == 0) {
+                a0->unk637 = 0;
             } else {
-                *(u8 *)(a0 + 0x637) = 1;
+                a0->unk637 = 1;
             }
             break;
         case 9:
             func_08865E40(a0);
-            vec_copy((Vec *)(a0 + 0x5D0), (Vec *)(p + 0x20));
-            *(f32 *)(a0 + 0x5D4) += 20.0f;
-            *(f32 *)(a0 + 0x76C) = dist3((Vec *)(a0 + 0x200), (Vec *)(a0 + 0x5D0));
-            *(s32 *)(a0 + 0x240) = 0;
-            *(s32 *)(a0 + 0x244) = 0;
-            *(f32 *)(a0 + 0x248) = 10.0f;
+            vec_copy((Vec *)&a0->unk5D0, (Vec *)(p + 0x20));
+            a0->unk5D4 += 20.0f;
+            a0->unk76C = dist3((Vec *)&a0->unk200, (Vec *)&a0->unk5D0);
+            *(s32 *)((char *)a0 + 0x240) = 0;
+            *(s32 *)((char *)a0 + 0x244) = 0;
+            a0->unk248 = 10.0f;
             break;
         case 14:
-            *(u32 *)(a0 + 0x638) &= ~0x8000;
+            *(u32 *)((char *)a0 + 0x638) &= ~0x8000;
             break;
         case 15:
-            *(u32 *)(a0 + 0x638) |= 0x8000;
+            *(u32 *)((char *)a0 + 0x638) |= 0x8000;
             break;
         }
         break;
     case 3:
         switch ((u16)a2) {
         case 3:
-            func_09AD9860_game_task(a0, *(f32 *)(a0 + 0x76C), -100.0f, 2);
-            if (*(u16 *)(a0 + 0x506) == 0) {
-                *(s32 *)(a0 + 0x414) = (*(u16 *)(a0 + 0x322) % 120 + 90) / 2;
-            } else if (*(f32 *)(a0 + 0x76C) <= 0.0f) {
-                *(u8 *)(a0 + 0x4B5) = 1;
+            func_09AD9860_game_task(a0, a0->unk76C, -100.0f, 2);
+            if (a0->unk506 == 0) {
+                a0->unk414 = (a0->unk322 % 120 + 90) / 2;
+            } else if (a0->unk76C <= 0.0f) {
+                a0->unk4B5 = 1;
                 return;
             }
             break;

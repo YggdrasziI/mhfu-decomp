@@ -1,6 +1,8 @@
 /* unit_09D1FF50: module em20 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1FF50_em20.
  */
+#include "unk_objects.h"
+
 /* func_09D1FF50_em20 (em20.ovl, ULES01213) */
 #pragma optimize_for_size off
 
@@ -17,14 +19,14 @@ typedef struct Vec {
 
 extern char D_09D32618_em20[];
 
-extern void func_09AC5228(char *, s32, s32, s32);
-extern void func_08865E64(char *);
-extern void func_09D1C5D8_em20(char *, u8);
-extern void func_09AD10A0(char *, char *);
-extern void func_09AC8630(char *, s32, s32);
-extern u16 func_09AC8AF0(char *, char *, char *);
-extern void func_09AD8880(char *, s32, char *);
-extern void func_09AC8CF8(char *, char *);
+extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
+extern void func_08865E64(UnkObj_A *);
+extern void func_09D1C5D8_em20(UnkObj_A *, u8);
+extern void func_09AD10A0(UnkObj_A *, char *);
+extern void func_09AC8630(UnkObj_A *, s32, s32);
+extern u16 func_09AC8AF0(UnkObj_A *, char *, char *);
+extern void func_09AD8880(UnkObj_A *, s32, char *);
+extern void func_09AC8CF8(UnkObj_A *, char *);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -59,55 +61,55 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-void func_09D1FF50_em20(char *o) {
-    char *p = o + 0x790;
-    u8 st = *(u8 *)(o + 0x1D5);
+void func_09D1FF50_em20(UnkObj_A *o) {
+    char *p = o->unk790;
+    u8 st = o->unk1D5;
 
     switch (st) {
     case 0:
-        *(u8 *)(o + 0x280) = 2;
+        o->unk280 = 2;
         func_09AC5228(o, 0xC, 0, 0);
-        *(u8 *)(o + 0x1D5) += 1;
-        *(u8 *)(o + 0x1D7) = 0;
-        *(u32 *)(o + 0x410) &= ~2;
-        *(s32 *)(o + 0x240) = 0;
-        *(s32 *)(o + 0x244) = 0;
+        o->unk1D5 += 1;
+        o->unk1D7 = 0;
+        *(u32 *)((char *)o + 0x410) &= ~2;
+        *(s32 *)((char *)o + 0x240) = 0;
+        *(s32 *)((char *)o + 0x244) = 0;
         func_08865E64(o);
-        if (*(f32 *)(o + 0x248) <= 50.0f) {
-            *(f32 *)(o + 0x248) = 50.0f;
+        if (o->unk248 <= 50.0f) {
+            o->unk248 = 50.0f;
         }
         *(u8 *)(p + 0x48) = 1;
         break;
     case 1:
-        if (*(u8 *)(o + 0x1D7) == 0) {
-            if ((s32)((*(u16 *)(o + 0xBC) & 1) != 0) == 0) {
-                *(u8 *)(o + 0x1D7) += 1;
+        if (o->unk1D7 == 0) {
+            if ((s32)((o->unkBC & 1) != 0) == 0) {
+                o->unk1D7 += 1;
                 func_09AC5228(o, 0xE, 0, 0);
             }
         }
-        if (dist_xz((Vec *)(o + 0x200), (Vec *)(o + 0x5D0)) <= 3000.0f ||
-            --*(s32 *)(o + 0x414) <= 0) {
+        if (dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0) <= 3000.0f ||
+            --o->unk414 <= 0) {
             if (--*(u8 *)(p + 0x35) <= 0) {
                 func_09D1C5D8_em20(o, 1);
             } else {
-                *(u16 *)(o + 0x50E) += 1;
-                *(u16 *)(o + 0x50E) &= 3;
-                func_09AD10A0(o, o + 0x5D0);
-                *(s32 *)(o + 0x414) =
-                    (s32)(1.5f * dist_xz((Vec *)(o + 0x200), (Vec *)(o + 0x5D0)) / 50.0f);
+                o->unk50E += 1;
+                o->unk50E &= 3;
+                func_09AD10A0(o, (char *)&o->unk5D0);
+                o->unk414 =
+                    (s32)(1.5f * dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0) / 50.0f);
                 func_09AC8630(o, 2, 6);
             }
         }
-        *(u16 *)(o + 0x76A) = func_09AC8AF0(o, o + 0x200, o + 0x5D0);
-        *(u16 *)(o + 0x76A) = *(u16 *)(o + 0x76A) - *(s32 *)(o + 0x1F4);
+        o->unk76A = func_09AC8AF0(o, (char *)&o->unk200, (char *)&o->unk5D0);
+        o->unk76A = o->unk76A - o->unk1F4;
         func_09AD8880(o, 0xE1, D_09D32618_em20);
-        *(s32 *)(p + 0x10) = *(s32 *)(o + 0x1F0);
-        *(s32 *)(p + 0x14) = *(s32 *)(o + 0x1F4);
+        *(s32 *)(p + 0x10) = o->unk1F0;
+        *(s32 *)(p + 0x14) = o->unk1F4;
         *(s32 *)(p + 0x18) = 0;
         func_09AC8CF8(o, p + 0x10);
         break;
     }
-    if (*(f32 *)(o + 0x204) < *(f32 *)(o + 0x2CC)) {
-        *(f32 *)(o + 0x204) = *(f32 *)(o + 0x2CC);
+    if (o->unk204 < o->unk2CC) {
+        o->unk204 = o->unk2CC;
     }
 }

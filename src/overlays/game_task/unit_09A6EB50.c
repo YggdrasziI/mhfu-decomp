@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A6EB50_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09A6EB50_game_task (game_task.ovl, ULES01213)
  *
@@ -104,7 +105,7 @@ extern void func_08890E08(char *, s32);
 extern void func_08825DA8(char *);
 extern void func_08832940(char *, s32, s32, u32);
 
-void func_09A6EB50_game_task(char *o) {
+void func_09A6EB50_game_task(UnkObj_A *o) {
     Mtx m;
     Vec in;
     Vec out;
@@ -114,11 +115,11 @@ void func_09A6EB50_game_task(char *o) {
     in.x = 0.0f;
     in.z = 1000.0f;
     mtx_identity(&m);
-    mtx_euler(&m, 9.58738e-5f * (f32)-*(s16 *)(o + 0x680), 9.58738e-5f * (f32)*(s32 *)(o + 0x1F4), 0.0f);
+    mtx_euler(&m, 9.58738e-5f * (f32)-*(s16 *)((char *)o + 0x680), 9.58738e-5f * (f32)o->unk1F4, 0.0f);
     vec_xform(&in, &m, &in);
-    in.x += *(f32 *)(o + 0x200);
-    in.y += 100.0f + *(f32 *)(o + 0x204);
-    in.z += *(f32 *)(o + 0x208);
+    in.x += o->unk200;
+    in.y += 100.0f + o->unk204;
+    in.z += o->unk208;
     func_08814674(D_089CBBE4, &out.x, &in.x);
     if (out.w > 0.0f) {
         g = D_089CBBEC;

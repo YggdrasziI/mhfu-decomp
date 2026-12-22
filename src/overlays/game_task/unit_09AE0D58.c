@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AE0D58_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AE0D58_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
@@ -11,26 +12,26 @@ typedef unsigned char u8;
 
 typedef struct Vec Vec;
 
-extern void func_09AC5228_game_task(char *, s32, s32, s32);
-extern u16 func_09AC8AF0_game_task(char *, Vec *, Vec *);
-extern void func_09AE0AD0_game_task(char *);
+extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
+extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
+extern void func_09AE0AD0_game_task(UnkObj_A *);
 
-void func_09AE0D58_game_task(char *p, s32 count) {
+void func_09AE0D58_game_task(UnkObj_A *p, s32 count) {
     s32 diff;
     s32 abs;
     s32 step;
 
-    switch (*(u8 *)(p + 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) += 1;
-        *(u8 *)(p + 0x280) = 0;
-        *(s32 *)(p + 0x414) = count;
+        p->unk1D5 += 1;
+        p->unk280 = 0;
+        p->unk414 = count;
         func_09AC5228_game_task(p, 0xE, 6, 0);
-        *(s32 *)(p + 0x464) = func_09AC8AF0_game_task(p, (Vec *)(p + 0x200), (Vec *)(p + 0x5D0));
+        *(s32 *)((char *)p + 0x464) = func_09AC8AF0_game_task(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
         break;
     case 1:
-        *(s32 *)(p + 0x464) = *(u16 *)(p + 0x464);
-        diff = (u16)(*(s32 *)(p + 0x464) - *(s32 *)(p + 0x1F4));
+        *(s32 *)((char *)p + 0x464) = *(u16 *)((char *)p + 0x464);
+        diff = (u16)(*(s32 *)((char *)p + 0x464) - p->unk1F4);
         step = 0x200;
         if (diff >= 0x8000) {
             abs = (u16)-diff;
@@ -41,12 +42,12 @@ void func_09AE0D58_game_task(char *p, s32 count) {
             step = abs;
         }
         if (diff >= 0x8000) {
-            *(s32 *)(p + 0x1F4) -= step;
+            p->unk1F4 -= step;
         } else {
-            *(s32 *)(p + 0x1F4) += step;
+            p->unk1F4 += step;
         }
-        if (!(u8)((*(u16 *)(p + 0xBC) & 1) != 0)) {
-            if (--*(s32 *)(p + 0x414) <= 0) {
+        if (!(u8)((p->unkBC & 1) != 0)) {
+            if (--p->unk414 <= 0) {
                 func_09AE0AD0_game_task(p);
             }
         }

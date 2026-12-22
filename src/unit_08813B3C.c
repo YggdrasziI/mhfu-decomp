@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 
 typedef unsigned char u8;
 typedef signed char s8;
@@ -9,15 +10,15 @@ typedef int s32;
 
 extern s32 func_08813C8C(char *arg0);
 extern void func_08813DAC(char *arg0);
-extern void func_08813560(char *arg0, s8 arg1, char *arg2, s8 arg3);
+extern void func_08813560(char *arg0, s8 arg1, UnkObj_A *arg2, s8 arg3);
 
-void func_08813B3C(char *arg0, char *arg1) {
+void func_08813B3C(char *arg0, UnkObj_A *arg1) {
     s8 k;
 
     if ((u8)func_08813C8C(arg0) == 1) {
         func_08813DAC(arg0);
     }
-    switch (*(u8 *)(arg1 + 0x1E8)) {
+    switch (arg1->unk1E8) {
     case 0x07:
     case 0x32:
         k = 0xB;
@@ -25,7 +26,7 @@ void func_08813B3C(char *arg0, char *arg1) {
     case 0x02:
     case 0x24:
     case 0x47:
-        if (*(u8 *)(arg1 + 0x280) != 2) {
+        if (arg1->unk280 != 2) {
             k = 0xC;
         } else {
             k = 0xD;

@@ -1,6 +1,8 @@
 /* unit_09D25700: module em59 (ULES01213)
  * Bounds (hypothesis): one function, func_09D25700_em59.
  */
+#include "unk_objects.h"
+
 /* func_09D25700_em59: per-animation frame events. Copies the animation id at
  * +0x324 into +0x792 when it changed and dispatches on it: each case
  * triggers effect calls at given frames. Offsets are raw. */
@@ -22,28 +24,28 @@ typedef struct Sub {
 
 extern char *D_09C18FD0;
 extern s32 func_08864348(char *, s32, f32);
-extern s32 func_08865BAC(char *);
-extern s32 func_08865CB8(char *, s32, s32);
-extern void func_08865F24(char *, Vec *, s32);
-extern void func_09B63C58(char *, char *, Vec *, s32);
-extern void func_09B66058(char *, char *, s32);
+extern s32 func_08865BAC(UnkObj_A *);
+extern s32 func_08865CB8(UnkObj_A *, s32, s32);
+extern void func_08865F24(UnkObj_A *, Vec *, s32);
+extern void func_09B63C58(char *, UnkObj_A *, Vec *, s32);
+extern void func_09B66058(char *, UnkObj_A *, s32);
 extern void func_09C7F420(Vec *, u16, s32, s32, f32);
-extern void func_09C8A430(char *, s32, s32, f32);
-extern void func_09D25310_em59(char *p, s32 k, u8 type, f32 scale);
-extern void func_09D25390_em59(char *p, s32 k, u8 type, f32 scale, Vec *offset);
-extern void func_09D254D8_em59(char *p, s32 k, u8 type, f32 scale, s32 flag);
-extern void func_09D25550_em59(char *p, u8 a, u8 b, f32 scale, s32 flag);
-extern void func_09D255D8_em59(char *p, s16 id);
+extern void func_09C8A430(UnkObj_A *, s32, s32, f32);
+extern void func_09D25310_em59(UnkObj_A *p, s32 k, u8 type, f32 scale);
+extern void func_09D25390_em59(UnkObj_A *p, s32 k, u8 type, f32 scale, Vec *offset);
+extern void func_09D254D8_em59(UnkObj_A *p, s32 k, u8 type, f32 scale, s32 flag);
+extern void func_09D25550_em59(UnkObj_A *p, u8 a, u8 b, f32 scale, s32 flag);
+extern void func_09D255D8_em59(UnkObj_A *p, s16 id);
 
-#define FRAME(t) func_08864348(p + 0x80, 0, t)
+#define FRAME(t) func_08864348(p->unk80, 0, t)
 
-void func_09D25700_em59(char *p) {
-    Sub *sub = (Sub *)(p + 0x790);
+void func_09D25700_em59(UnkObj_A *p) {
+    Sub *sub = (Sub *)((char *)p + 0x790);
     Vec pos;
     Vec ofs;
 
-    if (*(u16 *)(p + 0x324) != *(s16 *)(p + 0x792)) {
-        sub->id = *(u16 *)(p + 0x324);
+    if (p->unk324 != *(s16 *)((char *)p + 0x792)) {
+        sub->id = p->unk324;
     }
     if (func_08865CB8(p, 2, 0x19) || func_08865CB8(p, 2, 0x1A) || func_08865CB8(p, 2, 0x1B) ||
         func_08865CB8(p, 2, 0x1C) || func_08865CB8(p, 2, 0x1D)) {
@@ -77,7 +79,7 @@ void func_09D25700_em59(char *p) {
         break;
     case 0x3F1:
         if (FRAME(50.0f)) {
-            func_09C8A430(p, 2, 0x29, 1.5f * *(f32 *)(p + 0x220));
+            func_09C8A430(p, 2, 0x29, 1.5f * p->unk220);
         }
         if (FRAME(86.0f)) {
             func_09D25310_em59(p, 1, 7, 8.0f);
@@ -85,7 +87,7 @@ void func_09D25700_em59(char *p) {
         break;
     case 0x3F2:
         if (FRAME(60.0f)) {
-            func_09C8A430(p, 0x13, 0, *(f32 *)(p + 0x220));
+            func_09C8A430(p, 0x13, 0, p->unk220);
         }
         break;
     case 0x3F3:
@@ -124,7 +126,7 @@ void func_09D25700_em59(char *p) {
             func_09B66058(D_09C18FD0, p, 8);
         }
         if (FRAME(74.0f) || FRAME(102.0f)) {
-            func_09C8A430(p, 2, 0x2B, 1.5f * *(f32 *)(p + 0x220));
+            func_09C8A430(p, 2, 0x2B, 1.5f * p->unk220);
         }
         break;
     case 0x412:
@@ -140,7 +142,7 @@ void func_09D25700_em59(char *p) {
             func_09D25310_em59(p, 0x1F, 0x14, 8.0f);
         }
         if (FRAME(50.0f)) {
-            func_09C8A430(p, 2, 0x2F, 1.5f * *(f32 *)(p + 0x220));
+            func_09C8A430(p, 2, 0x2F, 1.5f * p->unk220);
         }
         break;
     case 0x416:
@@ -150,22 +152,22 @@ void func_09D25700_em59(char *p) {
         if (FRAME(84.0f)) {
             func_09D25310_em59(p, 0x10, 0xC, 8.0f);
             func_08865F24(p, &pos, 0x10);
-            pos.y = *(f32 *)(p + 0x2CC);
+            pos.y = p->unk2CC;
             if ((u8)func_08865BAC(p)) {
-                func_09C7F420(&pos, *(u16 *)(p + 0x1F4), 0xA, 0, 1.0f);
+                func_09C7F420(&pos, *(u16 *)((char *)p + 0x1F4), 0xA, 0, 1.0f);
             }
-            func_09B63C58(D_09C18FD0, p, (Vec *)(p + 0x200), 3);
+            func_09B63C58(D_09C18FD0, p, (Vec *)&p->unk200, 3);
         }
         break;
     case 0x418:
         if (FRAME(66.0f) || FRAME(162.0f) || FRAME(258.0f) || FRAME(356.0f)) {
             func_09D25310_em59(p, 0x10, 7, 8.5f);
             func_08865F24(p, &pos, 0x10);
-            pos.y = *(f32 *)(p + 0x2CC);
+            pos.y = p->unk2CC;
             if ((u8)func_08865BAC(p)) {
-                func_09C7F420(&pos, *(u16 *)(p + 0x1F4), 0xA, 0, 1.0f);
+                func_09C7F420(&pos, *(u16 *)((char *)p + 0x1F4), 0xA, 0, 1.0f);
             }
-            func_09B63C58(D_09C18FD0, p, (Vec *)(p + 0x200), 3);
+            func_09B63C58(D_09C18FD0, p, (Vec *)&p->unk200, 3);
         }
         if (FRAME(64.0f) || FRAME(160.0f) || FRAME(256.0f) || FRAME(354.0f)) {
             func_09B66058(D_09C18FD0, p, 7);
@@ -217,7 +219,7 @@ void func_09D25700_em59(char *p) {
         break;
     case 0x429:
         if (FRAME(12.0f)) {
-            func_09C8A430(p, 0xB, 0, *(f32 *)(p + 0x220));
+            func_09C8A430(p, 0xB, 0, p->unk220);
         }
         break;
     case 0x42A:
@@ -227,22 +229,22 @@ void func_09D25700_em59(char *p) {
         break;
     case 0x42C:
         if (FRAME(468.0f)) {
-            func_09C8A430(p, 0, 0, *(f32 *)(p + 0x220));
+            func_09C8A430(p, 0, 0, p->unk220);
         }
         break;
     case 0x42F:
         if (FRAME(182.0f)) {
-            func_09C8A430(p, 0, 0, *(f32 *)(p + 0x220));
+            func_09C8A430(p, 0, 0, p->unk220);
         }
         break;
     case 0x431:
         if (FRAME(166.0f)) {
-            func_09C8A430(p, 0, 0, *(f32 *)(p + 0x220));
+            func_09C8A430(p, 0, 0, p->unk220);
         }
         break;
     case 0x432:
         if (FRAME(54.0f)) {
-            func_09C8A430(p, 0, 0, *(f32 *)(p + 0x220));
+            func_09C8A430(p, 0, 0, p->unk220);
         }
         break;
     }

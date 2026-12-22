@@ -3,25 +3,27 @@
  * refreshes +0x40C when func_08865BAC holds, then dispatches on that id
  * (s16 at +0x792, jump table jtbl_09D3BB18_em40): each case schedules
  * timed calls. */
+#include "unk_objects.h"
+
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
 extern s32 D_08A62D8C;
-extern s32 func_08865BAC(char *);
+extern s32 func_08865BAC(UnkObj_A *);
 extern s32 func_0888080C(s32 arg0, u16 arg1, s32 arg2);
-extern s32 func_09ACB520(char *p, s32 n, s32 a, s32 b);
-extern void func_09D2BF20_em40(char *p, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+extern s32 func_09ACB520(UnkObj_A *p, s32 n, s32 a, s32 b);
+extern void func_09D2BF20_em40(UnkObj_A *p, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
-void func_09D2C488_em40(char *p) {
-    char *s = p + 0x790;
+void func_09D2C488_em40(UnkObj_A *p) {
+    char *s = p->unk790;
 
-    if (*(u16 *)(p + 0x324) != *(s16 *)(s + 2)) {
-        *(s16 *)(s + 2) = *(u16 *)(p + 0x324);
+    if (p->unk324 != *(s16 *)(s + 2)) {
+        *(s16 *)(s + 2) = p->unk324;
     }
     if ((u8)func_08865BAC(p) == 1) {
-        *(s32 *)(p + 0x40C) = func_0888080C(D_08A62D8C, *(u16 *)(p + 0x29A), 2);
+        p->unk40C = func_0888080C(D_08A62D8C, p->unk29A, 2);
     }
     switch (*(s16 *)(s + 2)) {
     case 0x3e9:
@@ -321,7 +323,7 @@ void func_09D2C488_em40(char *p) {
         func_09ACB520(p, 0xee, 0x16, 0x0);
         break;
     case 0x41c:
-        if (*(u8 *)(p + 0x298) == 2 && *(u8 *)(p + 0x299) == 0xc) {
+        if (p->unk298 == 2 && p->unk299 == 0xc) {
             func_09D2BF20_em40(p, 0x48, 0xb2, 0x60, 0x23, 0x3, 0x0);
         } else {
             func_09D2BF20_em40(p, 0x48, 0xb2, 0x4f, 0x23, 0x3, 0x0);

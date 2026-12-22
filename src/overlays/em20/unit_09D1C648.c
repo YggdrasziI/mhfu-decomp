@@ -1,4 +1,6 @@
 /* func_09D1C648_em20 */
+#include "unk_objects.h"
+
 typedef unsigned char u8;
 typedef signed char s8;
 typedef short s16;
@@ -23,14 +25,14 @@ typedef struct {
 } Ent;
 
 extern char *D_08A62C7C;
-extern void func_08865F24(char *, Vec *, s16);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern s32 func_0886CC24(void *, Ent *, Vec *);
 
-void func_09D1C648_em20(char *p) {
+void func_09D1C648_em20(UnkObj_A *p) {
     Vec pos;
     Ent e;
     s32 mode;
-    char *s = p + 0x790;
+    char *s = p->unk790;
 
     *(s32 *)&e.w = 0x43A68000;
     if (*(s32 *)(D_08A62C7C + 0x28) & 0x400000) {
@@ -38,7 +40,7 @@ void func_09D1C648_em20(char *p) {
     } else {
         mode = *(s8 *)(*(char **)(D_08A62C7C + 0x4C) + 0x44);
     }
-    if (*(u8 *)(p + 0x1E8) == 0x14) {
+    if (p->unk1E8 == 0x14) {
         switch (mode) {
         default:
             e.type = 0x404;
@@ -71,10 +73,10 @@ void func_09D1C648_em20(char *p) {
     }
     e.kind = 2;
     e.count = 3;
-    e.v18 = *(u16 *)(p + 0x29A);
+    e.v18 = p->unk29A;
     e.v1A = 1;
     e.v1C = 0;
     func_08865F24(p, &pos, 2);
-    pos.y = *(float *)(p + 0x2CC);
+    pos.y = p->unk2CC;
     *(s8 *)(s + 0x39) = func_0886CC24(D_08A62C7C, &e, &pos);
 }

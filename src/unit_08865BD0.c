@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 
 /* func_08865BD0: offset a position by an entry of the D_09CDEF40 table. */
 
@@ -17,10 +18,10 @@ typedef struct {
 
 extern Unk09CDEF40 D_09CDEF40[];
 
-void func_08865BD0(char *arg0) {
-    Unk09CDEF40 *e = &D_09CDEF40[*(u16 *)(arg0 + 0x29A)];
+void func_08865BD0(UnkObj_A *arg0) {
+    Unk09CDEF40 *e = &D_09CDEF40[arg0->unk29A];
 
-    *(float *)(arg0 + 0x260) = *(float *)(arg0 + 0x200) + e->x;
-    *(float *)(arg0 + 0x264) = *(float *)(arg0 + 0x204) + (e->h0 + e->h1) / 2.0f;
-    *(float *)(arg0 + 0x268) = *(float *)(arg0 + 0x208) + e->y;
+    *(float *)((char *)arg0 + 0x260) = arg0->unk200 + e->x;
+    *(float *)((char *)arg0 + 0x264) = arg0->unk204 + (e->h0 + e->h1) / 2.0f;
+    *(float *)((char *)arg0 + 0x268) = arg0->unk208 + e->y;
 }

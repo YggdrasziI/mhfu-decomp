@@ -11,21 +11,22 @@ typedef struct Vec3 {
     f32 x, y, z;
 } Vec3;
 
+#include "unk_objects.h"
 #include "unk_records.h"
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
-u8 *func_09AC2FE8_game_task(char *self, u8 *p) {
+u8 *func_09AC2FE8_game_task(UnkObj_A *self, u8 *p) {
     Vec3 *t;
-    u8 i = *(u8 *)(self + 0x1E8);
+    u8 i = self->unk1E8;
 
     t = (Vec3 *)D_09BB89B0_game_task[i].unk160;
     t += *p;
-    *(f32 *)(self + 0x200) = t->x;
-    *(f32 *)(self + 0x204) = t->y;
-    *(f32 *)(self + 0x208) = t->z;
-    *(f32 *)(self + 0x210) = *(f32 *)(self + 0x200);
-    *(f32 *)(self + 0x214) = *(f32 *)(self + 0x204);
-    *(f32 *)(self + 0x218) = *(f32 *)(self + 0x208);
+    self->unk200 = t->x;
+    self->unk204 = t->y;
+    self->unk208 = t->z;
+    *(f32 *)((char *)self + 0x210) = self->unk200;
+    *(f32 *)((char *)self + 0x214) = self->unk204;
+    *(f32 *)((char *)self + 0x218) = self->unk208;
     return p + 1;
 }

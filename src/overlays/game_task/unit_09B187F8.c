@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B187F8_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B187F8_game_task: three-step state machine on +0x1D5.
  * Offsets are raw. */
@@ -12,28 +13,28 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern char *D_09C18FD0_game_task;
-extern void func_09AC5228_game_task(char *, s32, s32, s32);
-extern void func_08865E40(char *);
+extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
+extern void func_08865E40(UnkObj_A *);
 extern s32 func_08864348(char *, s32, float);
 extern s32 func_08864408(char *, s32, float);
-extern void func_09B64778_game_task(char *, char *, s32);
-extern void func_09AC8DE0_game_task(char *, char *);
-extern s32 func_09AD9B50_game_task(char *, u16, u8);
-extern void func_09B16F60_game_task(char *, s32, s32);
+extern void func_09B64778_game_task(char *, UnkObj_A *, s32);
+extern void func_09AC8DE0_game_task(UnkObj_A *, char *);
+extern s32 func_09AD9B50_game_task(UnkObj_A *, u16, u8);
+extern void func_09B16F60_game_task(UnkObj_A *, s32, s32);
 
-void func_09B187F8_game_task(char *p) {
-    char *s = p + 0x790;
+void func_09B187F8_game_task(UnkObj_A *p) {
+    char *s = p->unk790;
     s32 flag = 0;
 
-    switch (*(u8 *)(p + 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
-        (*(u8 *)(p + 0x1D5))++;
+        (p->unk1D5)++;
         func_09AC5228_game_task(p, 0x14, 0, 0);
         func_08865E40(p);
-        *(f32 *)(p + 0x244) = 150.0f;
-        *(f32 *)(p + 0x254) = -20.0f;
-        *(f32 *)(p + 0x248) = 25.0f;
-        *(f32 *)(p + 0x258) = -3.0f;
+        p->unk244 = 150.0f;
+        p->unk254 = -20.0f;
+        p->unk248 = 25.0f;
+        p->unk258 = -3.0f;
         *(s32 *)(s + 0x0) = 0;
         *(s32 *)(s + 0x4) = 0;
         *(s32 *)(s + 0x8) = 0;
@@ -42,8 +43,8 @@ void func_09B187F8_game_task(char *p) {
         *(s32 *)(s + 0x18) = 0;
         break;
     case 1:
-        if (func_08864348(p + 0x80, 0, 40.0f)) {
-            switch (*(u8 *)(p + 0x1E8)) {
+        if (func_08864348(p->unk80, 0, 40.0f)) {
+            switch (p->unk1E8) {
             case 0x1B:
                 func_09B64778_game_task(D_09C18FD0_game_task, p, 3);
                 break;
@@ -58,38 +59,38 @@ void func_09B187F8_game_task(char *p) {
                 break;
             }
         }
-        if (func_08864408(p + 0x80, 0, 22.0f)) {
-            *(u8 *)(p + 0x280) = 2;
+        if (func_08864408(p->unk80, 0, 22.0f)) {
+            p->unk280 = 2;
             *(s32 *)(s + 0x20) = 0;
-            *(s32 *)(s + 0x24) = *(s32 *)(p + 0x1F4);
+            *(s32 *)(s + 0x24) = p->unk1F4;
             *(s32 *)(s + 0x28) = 0;
             flag = 1;
-            if (*(u32 *)(p + 0x278) & 0xF000000F) {
-                *(f32 *)(s + 0x8) = *(f32 *)(p + 0x248);
-                *(f32 *)(p + 0x248) = 0.0f;
+            if (*(u32 *)((char *)p + 0x278) & 0xF000000F) {
+                *(f32 *)(s + 0x8) = p->unk248;
+                p->unk248 = 0.0f;
             }
             func_09AC8DE0_game_task(p, s + 0x20);
             if (*(f32 *)(s + 0x8) != 0.0f) {
-                *(f32 *)(p + 0x248) = *(f32 *)(s + 0x8);
+                p->unk248 = *(f32 *)(s + 0x8);
                 *(f32 *)(s + 0x8) = 0.0f;
             }
-            if (*(f32 *)(p + 0x248) < 10.0f) {
-                *(f32 *)(p + 0x248) = 10.0f;
-                *(f32 *)(p + 0x258) = 0.0f;
+            if (p->unk248 < 10.0f) {
+                p->unk248 = 10.0f;
+                p->unk258 = 0.0f;
             }
         }
-        if (*(u8 *)(p + 0x637) != 0 && *(u8 *)(p + 0x280) == 2) {
+        if (p->unk637 != 0 && p->unk280 == 2) {
             func_09AD9B50_game_task(p, 0x100, 0);
         }
-        if (flag && *(f32 *)(p + 0x204) <= *(f32 *)(p + 0x2CC)) {
-            (*(u8 *)(p + 0x1D5))++;
-            *(u8 *)(p + 0x280) = 0;
-            *(f32 *)(p + 0x204) = *(f32 *)(p + 0x2CC);
+        if (flag && p->unk204 <= p->unk2CC) {
+            (p->unk1D5)++;
+            p->unk280 = 0;
+            p->unk204 = p->unk2CC;
             func_09AC5228_game_task(p, 0x15, 0, 0);
         }
         break;
     case 2:
-        if (!(u8)((*(u16 *)(p + 0xBC) & 1) != 0)) {
+        if (!(u8)((p->unkBC & 1) != 0)) {
             func_09B16F60_game_task(p, 0, 0);
         }
         break;

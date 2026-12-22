@@ -1,6 +1,8 @@
 /* unit_09B8C5F8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B8C5F8_game_task.
  */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -20,8 +22,8 @@ extern char *func_08859B44(void *, s32, s32);
 extern void memset(void *, s32, s32);
 extern char *func_09B67158_game_task(s32, char *);
 extern char *func_09B8C320_game_task(char *);
-extern void func_09B8C7B0_game_task(char *, char *, char *);
-extern void func_09B8C7D8_game_task(char *, char *, char *);
+extern void func_09B8C7B0_game_task(char *, char *, UnkObj_A *);
+extern void func_09B8C7D8_game_task(char *, char *, UnkObj_A *);
 
 static inline void link(char *p) {
     char *g;
@@ -52,7 +54,7 @@ static inline char *make(char *mem) {
     return p;
 }
 
-void func_09B8C5F8_game_task(char *o, char *owner, u16 ang, u8 kind, u8 idx, u8 lv, s16 type) {
+void func_09B8C5F8_game_task(char *o, UnkObj_A *owner, u16 ang, u8 kind, u8 idx, u8 lv, s16 type) {
     char *mem;
     char *p;
     char *hit;
@@ -62,16 +64,16 @@ void func_09B8C5F8_game_task(char *o, char *owner, u16 ang, u8 kind, u8 idx, u8 
     if (p != 0) {
         *(u8 *)(p + 0xC) = 0x18;
         *(u8 *)(p + 0xD) = kind;
-        *(u8 *)(p + 0x15) = *(u16 *)(owner + 0x1E6);
-        *(char **)(p + 0x10) = owner;
-        *(u8 *)(p + 0xF) = *(u8 *)(owner + 0x1E9);
-        *(u16 *)(p + 0x18) = *(u16 *)(owner + 0x29A);
+        *(u8 *)(p + 0x15) = owner->unk1E6;
+        *(char **)(p + 0x10) = (char *)owner;
+        *(u8 *)(p + 0xF) = owner->unk1E9;
+        *(u16 *)(p + 0x18) = owner->unk29A;
         *(s32 *)(p + 0x90) = 0;
         *(s32 *)(p + 0x94) = ang;
         *(u8 *)(p + 0x8B) = idx;
         hit = p + 0xE0;
-        *(u16 *)(p + 0xD0) = *(u16 *)(owner + 0x322) * (idx * 2 + 1);
-        *(u8 *)(hit + 0xD) = *(s8 *)(owner + 0x60E) & 3;
+        *(u16 *)(p + 0xD0) = owner->unk322 * (idx * 2 + 1);
+        *(u8 *)(hit + 0xD) = *(s8 *)((char *)owner + 0x60E) & 3;
         *(u8 *)(hit + 0xF) = D_09C0BD40_game_task[kind].h0;
         func_09B8C7B0_game_task(o, hit, owner);
         func_09B8C7D8_game_task(o, hit, owner);

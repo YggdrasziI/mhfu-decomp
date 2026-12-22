@@ -12,6 +12,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
+#include "unk_objects.h"
 #include "unk_records.h"
 
 typedef struct Vec {
@@ -23,13 +24,13 @@ extern UnkRec1D0_A D_09BB89B0[];
 extern f32 D_09BC83C0[][4];
 
 extern char *func_088DCEBC(s32, s32);
-extern s32 func_09ADA6B0(char *self, char *e);
-extern void func_09AB9FC8(char *self, u8 id, Vec *out, s32 flag);
-extern u16 func_09AC8AF0(char *self, Vec *a, Vec *b);
-extern s32 func_09ACCFA0(char *self, s32 i);
-extern s32 *func_09AD2B18(char *self, s32 k, u8 i);
-extern void func_09AD29F8(char *self, s32 a, s32 b, u8 i);
-extern void func_09ACCFF8(char *self, u8 i, s32 k, s32 m);
+extern s32 func_09ADA6B0(UnkObj_A *self, char *e);
+extern void func_09AB9FC8(UnkObj_A *self, u8 id, Vec *out, s32 flag);
+extern u16 func_09AC8AF0(UnkObj_A *self, Vec *a, Vec *b);
+extern s32 func_09ACCFA0(UnkObj_A *self, s32 i);
+extern s32 *func_09AD2B18(UnkObj_A *self, s32 k, u8 i);
+extern void func_09AD29F8(UnkObj_A *self, s32 a, s32 b, u8 i);
+extern void func_09ACCFF8(UnkObj_A *self, u8 i, s32 k, s32 m);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -63,7 +64,7 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
     return r;
 }
 
-void func_09D3F580_em75(char *self) {
+void func_09D3F580_em75(UnkObj_A *self) {
     Vec b;
     Vec a;
     Vec t;
@@ -86,53 +87,53 @@ void func_09D3F580_em75(char *self) {
         if ((u8)func_09ADA6B0(self, e) == 1) {
             continue;
         }
-        if (*(u16 *)(self + 0x29A) == *(u16 *)(e + 0x29A) && *(u8 *)(e + 0x298) != 3) {
-            row = D_09BC83C0[D_09BB89B0[*(u8 *)(self + 0x1E8)].unk14C[4]];
+        if (self->unk29A == *(u16 *)(e + 0x29A) && *(u8 *)(e + 0x298) != 3) {
+            row = D_09BC83C0[D_09BB89B0[self->unk1E8].unk14C[4]];
             func_09AB9FC8(self, i, &t, 1);
-            vec_set(&a, *(f32 *)(self + 0x200), 0.0f, *(f32 *)(self + 0x208), 1.0f);
+            vec_set(&a, self->unk200, 0.0f, self->unk208, 1.0f);
             vec_set(&b, t.x, 0.0f, t.z, 1.0f);
-            *(f32 *)(self + 0x668 + i * 4) = vec_dist(&a, &b);
-            *(u16 *)(self + 0x698 + i * 2) = func_09AC8AF0(self, &a, &b);
-            if (*(u8 *)(self + 0x1E8) == 0x51 && *(u8 *)(self + 0x3CF) == 2) {
-                *(f32 *)(self + 0x658 + i * 4) = *(f32 *)(self + 0x668 + i * 4);
+            *(f32 *)((char *)self + 0x668 + i * 4) = vec_dist(&a, &b);
+            *(u16 *)((char *)self + 0x698 + i * 2) = func_09AC8AF0(self, &a, &b);
+            if (self->unk1E8 == 0x51 && *(u8 *)((char *)self + 0x3CF) == 2) {
+                *(f32 *)((char *)self + 0x658 + i * 4) = *(f32 *)((char *)self + 0x668 + i * 4);
             } else {
-                *(f32 *)(self + 0x658 + i * 4) = vec_dist((Vec *)(self + 0x200), &t);
+                *(f32 *)((char *)self + 0x658 + i * 4) = vec_dist((Vec *)&self->unk200, &t);
             }
-            d = (f32 *)(self + 0x658 + i * 4);
-            if (*d <= *(f32 *)(*(char **)(self + 0x644) + 0x1C)) {
+            d = (f32 *)((char *)self + 0x658 + i * 4);
+            if (*d <= *(f32 *)(*(char * *)((char *)self + 0x644) + 0x1C)) {
                 bit = 1 << i;
-                *(u8 *)(self + 0x6D8) |= (u8)bit;
+                *(u8 *)((char *)self + 0x6D8) |= (u8)bit;
                 k = func_09ACCFA0(self, i);
                 k = (s8)k;
                 if (*d <= row[k]) {
-                    *(u8 *)(self + 0x503) |= (u8)bit;
-                    *(s16 *)(self + 0x514 + i * 2) =
-                        D_09BB89B0[*(u8 *)(self + 0x1E8)].unk146;
+                    *(u8 *)((char *)self + 0x503) |= (u8)bit;
+                    *(s16 *)((char *)self + 0x514 + i * 2) =
+                        D_09BB89B0[self->unk1E8].unk146;
                 }
-                if (*(f32 *)(self + 0x678) >= *d && *(f32 *)(self + 0x678) >= 0.0f) {
+                if (*(f32 *)((char *)self + 0x678) >= *d && *(f32 *)((char *)self + 0x678) >= 0.0f) {
                     s32 *r = func_09AD2B18(self, 3, i);
                     func_09AD29F8(self, r[0], r[1], i);
                     func_09ACCFF8(self, i, 0, k);
-                } else if (*(f32 *)(self + 0x67C) >= *d && *(f32 *)(self + 0x67C) >= 0.0f) {
+                } else if (*(f32 *)((char *)self + 0x67C) >= *d && *(f32 *)((char *)self + 0x67C) >= 0.0f) {
                     s32 *r = func_09AD2B18(self, 4, i);
                     func_09AD29F8(self, r[0], r[1], i);
                     func_09ACCFF8(self, i, 1, k);
-                } else if (*(f32 *)(self + 0x680) >= *d && *(f32 *)(self + 0x680) >= 0.0f) {
+                } else if (*(f32 *)((char *)self + 0x680) >= *d && *(f32 *)((char *)self + 0x680) >= 0.0f) {
                     s32 *r = func_09AD2B18(self, 5, i);
                     func_09AD29F8(self, r[0], r[1], i);
                     func_09ACCFF8(self, i, 2, k);
-                } else if (*(f32 *)(self + 0x684) >= *d && *(f32 *)(self + 0x684) >= 0.0f) {
+                } else if (*(f32 *)((char *)self + 0x684) >= *d && *(f32 *)((char *)self + 0x684) >= 0.0f) {
                     s32 *r = func_09AD2B18(self, 6, i);
                     func_09AD29F8(self, r[0], r[1], i);
                     func_09ACCFF8(self, i, 3, k);
                 }
             } else {
-                *(u8 *)(self + 0x6D8) &= (u8)~(1 << i);
-                *(s32 *)(self + 0x688 + i * 4) = 0;
+                *(u8 *)((char *)self + 0x6D8) &= (u8)~(1 << i);
+                *(s32 *)((char *)self + 0x688 + i * 4) = 0;
             }
         } else {
-            *(u8 *)(self + 0x6D8) &= (u8)~(1 << i);
-            *(s32 *)(self + 0x688 + i * 4) = 0;
+            *(u8 *)((char *)self + 0x6D8) &= (u8)~(1 << i);
+            *(s32 *)((char *)self + 0x688 + i * 4) = 0;
         }
     } while (++i < 4);
 }

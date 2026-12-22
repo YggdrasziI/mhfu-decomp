@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B206F8_game_task.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef short s16;
@@ -13,10 +14,10 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern u16 func_09AC8AF0_game_task(char *, Vec *, Vec *);
-extern void func_09AC5228_game_task(char *, s32, s32, s32);
-extern void func_09ACD460_game_task(char *arg0, void *arg1);
-extern void func_09B27728_game_task(char *);
+extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
+extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
+extern void func_09ACD460_game_task(UnkObj_A *arg0, void *arg1);
+extern void func_09B27728_game_task(UnkObj_A *);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     asm {
@@ -48,16 +49,16 @@ static inline f32 vfabs(f32 x) {
     return r;
 }
 
-void func_09B206F8_game_task(char *p, s32 b) {
+void func_09B206F8_game_task(UnkObj_A *p, s32 b) {
     Vec buf;
     u16 step;
     u16 ang;
     u16 d;
     s32 cur;
 
-    switch (*(u8 *)(p + 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) += 1;
+        p->unk1D5 += 1;
         if (b == 0 || b == 2 || b == 4) {
             func_09AC5228_game_task(p, 0x14, 0, 0);
         } else {
@@ -68,46 +69,46 @@ void func_09B206F8_game_task(char *p, s32 b) {
         case 3:
         case 4:
         case 5:
-            if (*(u8 *)(p + 0x1E8) == 0x42 || *(u8 *)(p + 0x1E8) == 0x49) {
-                *(u8 *)(p + 0x769) = 200;
+            if (p->unk1E8 == 0x42 || p->unk1E8 == 0x49) {
+                p->unk769 = 200;
             } else {
-                *(u8 *)(p + 0x769) = 10;
+                p->unk769 = 10;
             }
             break;
         }
         break;
     case 1:
-        if (*(u8 *)(p + 0x637) != 0) {
-            if (*(u8 *)(p + 0x1E8) == 0x42 || *(u8 *)(p + 0x1E8) == 0x49) {
+        if (p->unk637 != 0) {
+            if (p->unk1E8 == 0x42 || p->unk1E8 == 0x49) {
                 step = 0x400;
             } else {
                 step = 0x40;
             }
             if (b == 0 || b == 2) {
-                ang = func_09AC8AF0_game_task(p, (Vec *)(p + 0x200), (Vec *)(p + 0x5D0)) + 0x4000;
+                ang = func_09AC8AF0_game_task(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0) + 0x4000;
             } else {
-                ang = func_09AC8AF0_game_task(p, (Vec *)(p + 0x200), (Vec *)(p + 0x5D0)) + 0xC000;
+                ang = func_09AC8AF0_game_task(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0) + 0xC000;
             }
-            cur = *(s32 *)(p + 0x1F4);
+            cur = p->unk1F4;
             d = ang - cur;
             if (d <= 0x8000) {
                 if (d < step) {
-                    *(s32 *)(p + 0x1F4) = cur + d;
+                    p->unk1F4 = cur + d;
                 } else {
-                    *(s32 *)(p + 0x1F4) = cur + step;
+                    p->unk1F4 = cur + step;
                 }
             } else {
                 if (d > 0x10000 - step) {
-                    *(s32 *)(p + 0x1F4) = cur + d;
+                    p->unk1F4 = cur + d;
                 } else {
-                    *(s32 *)(p + 0x1F4) = cur - step;
+                    p->unk1F4 = cur - step;
                 }
             }
         }
-        if ((*(u8 *)(p + 0x1E8) == 0x42 || *(u8 *)(p + 0x1E8) == 0x49) &&
-            *(u16 *)(p + 0x50A) == 1 && *(u16 *)(p + 0x50C) == 0) {
-            if (vec_dist((Vec *)(p + 0x200), (Vec *)(p + 0x5D0)) < 200.0f ||
-                --*(s32 *)(p + 0x414) <= 0) {
+        if ((p->unk1E8 == 0x42 || p->unk1E8 == 0x49) &&
+            p->unk50A == 1 && *(u16 *)((char *)p + 0x50C) == 0) {
+            if (vec_dist((Vec *)&p->unk200, (Vec *)&p->unk5D0) < 200.0f ||
+                --p->unk414 <= 0) {
                 func_09B27728_game_task(p);
             }
         } else {
@@ -115,9 +116,9 @@ void func_09B206F8_game_task(char *p, s32 b) {
             if (b != 0) {
                 buf.x *= -1.0f;
             }
-            *(f32 *)(p + 0x76C) -= vfabs(buf.x);
-            if (*(f32 *)(p + 0x76C) <= 0.0f) {
-                *(u8 *)(p + 0x1D5) += 1;
+            p->unk76C -= vfabs(buf.x);
+            if (p->unk76C <= 0.0f) {
+                p->unk1D5 += 1;
                 func_09B27728_game_task(p);
             }
         }

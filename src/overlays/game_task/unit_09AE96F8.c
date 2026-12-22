@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AE96F8_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AE96F8_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -13,29 +14,29 @@ typedef unsigned short u16;
 typedef float f32;
 
 extern s32 func_08864348(char *, s32, float);
-extern void func_09C8A430(float, char *, s32, s32);
-extern void func_09AC5228_game_task(char *, s32, s32, s32);
-extern void func_09AC7378_game_task(char *, s32);
-extern void func_09AC73B0_game_task(char *, s32);
-extern void func_09ACB610_game_task(char *, s32, s32, s32);
-extern void func_09ACF510_game_task(char *, s32);
-extern void func_09ACF548_game_task(char *, s32);
-extern void func_09AD4F18_game_task(char *);
-extern void func_09AD8778_game_task(char *, s32);
-extern void func_09AE93A8_game_task(char *);
+extern void func_09C8A430(float, UnkObj_A *, s32, s32);
+extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
+extern void func_09AC7378_game_task(UnkObj_A *, s32);
+extern void func_09AC73B0_game_task(UnkObj_A *, s32);
+extern void func_09ACB610_game_task(UnkObj_A *, s32, s32, s32);
+extern void func_09ACF510_game_task(UnkObj_A *, s32);
+extern void func_09ACF548_game_task(UnkObj_A *, s32);
+extern void func_09AD4F18_game_task(UnkObj_A *);
+extern void func_09AD8778_game_task(UnkObj_A *, s32);
+extern void func_09AE93A8_game_task(UnkObj_A *);
 
-#define KEY(k) func_08864348(p + 0x80, 0, k)
+#define KEY(k) func_08864348(p->unk80, 0, k)
 
-void func_09AE96F8_game_task(char *p) {
+void func_09AE96F8_game_task(UnkObj_A *p) {
     u8 st;
 
     func_09AD8778_game_task(p, 3);
-    st = *(u8 *)(p + 0x1D5);
+    st = p->unk1D5;
     switch (st) {
     case 0:
-        *(u8 *)(p + 0x1D5) = st + 1;
-        *(u8 *)(p + 0x280) = 0;
-        *(s32 *)(p + 0x410) &= ~2;
+        p->unk1D5 = st + 1;
+        p->unk280 = 0;
+        p->unk410 &= ~2;
         func_09AC5228_game_task(p, 0x4F, 0, 0);
         func_09AC7378_game_task(p, 1);
         func_09AC73B0_game_task(p, 1);
@@ -63,15 +64,15 @@ void func_09AE96F8_game_task(char *p) {
         if (KEY(192.0f)) {
             func_09C8A430(1.0f, p, 0x10, 0);
         }
-        if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
-            (*(u8 *)(p + 0x1D5))++;
+        if ((s32)((p->unkBC & 1) != 0) == 0) {
+            (p->unk1D5)++;
             func_09AC5228_game_task(p, 0x3B, 0, 0);
-            func_09ACF510_game_task(p, (s32)(0.05f * (f32)*(s16 *)(p + 0x41E)));
+            func_09ACF510_game_task(p, (s32)(0.05f * (f32)p->unk41E));
         }
         break;
     case 2:
-        if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
-            *(u8 *)(p + 0x1D5) = st + 1;
+        if ((s32)((p->unkBC & 1) != 0) == 0) {
+            p->unk1D5 = st + 1;
             func_09AC7378_game_task(p, 0);
             func_09AC73B0_game_task(p, 0);
             func_09AD4F18_game_task(p);

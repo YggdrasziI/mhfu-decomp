@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B08DC0_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B08DC0_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -11,21 +12,21 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern s32 func_08864348(char *, s32, float);
-extern void func_09B63D30_game_task(s32, char *, s32, s32, s32, s32, s32);
-extern void func_09AC5228_game_task(char *, s32, s32, s32);
-extern void func_09B0DDC8_game_task(char *);
+extern void func_09B63D30_game_task(s32, UnkObj_A *, s32, s32, s32, s32, s32);
+extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
+extern void func_09B0DDC8_game_task(UnkObj_A *);
 
 extern s32 D_09C18FD0_game_task;
 
-#define KEY(k) func_08864348(p + 0x80, 0, k)
+#define KEY(k) func_08864348(p->unk80, 0, k)
 
-void func_09B08DC0_game_task(char *p, s32 a1, s32 mode) {
+void func_09B08DC0_game_task(UnkObj_A *p, s32 a1, s32 mode) {
     u8 st;
 
-    st = *(u8 *)(p + 0x1D5);
+    st = p->unk1D5;
     switch (st) {
     case 0:
-        *(u8 *)(p + 0x1D5) = st + 1;
+        p->unk1D5 = st + 1;
         func_09AC5228_game_task(p, 0x1A, 0, 0);
         break;
     case 1:
@@ -38,7 +39,7 @@ void func_09B08DC0_game_task(char *p, s32 a1, s32 mode) {
                 func_09B63D30_game_task(D_09C18FD0_game_task, p, 0xF, 9, 2, 0xF8E5, 0);
             }
         }
-        if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
+        if ((s32)((p->unkBC & 1) != 0) == 0) {
             func_09B0DDC8_game_task(p);
         }
         break;

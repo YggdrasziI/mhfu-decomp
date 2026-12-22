@@ -1,4 +1,5 @@
 /* func_09D28470_em21 (em21.ovl, ULES01213) */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned short u16;
@@ -10,7 +11,7 @@ typedef struct Vec {
 
 extern char *D_089CC438;
 extern void func_09C670A8(Vec *, s32, s32, f32, Vec *);
-extern void func_09D27D70_em21(char *p, s32 a1, s32 a2);
+extern void func_09D27D70_em21(UnkObj_A *p, s32 a1, s32 a2);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -26,21 +27,21 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-void func_09D28470_em21(char *p, f32 f) {
+void func_09D28470_em21(UnkObj_A *p, f32 f) {
     char *g = D_089CC438;
     Vec v;
 
-    if (*(u16 *)(p + 0x29A) != *(u16 *)(g + 0x6AF0E)) {
+    if (p->unk29A != *(u16 *)(g + 0x6AF0E)) {
         return;
     }
     if (*(u16 *)(g + 0x1C) & 3) {
         return;
     }
-    if (*(f32 *)(p + 0x204) < *(f32 *)(p + 0x2A0) - 100.0f) {
+    if (p->unk204 < *(f32 *)((char *)p + 0x2A0) - 100.0f) {
         return;
     }
-    vec_set(&v, *(f32 *)(p + 0x200), 10.0f + (*(f32 *)(p + 0x2A0) + *(f32 *)(p + 0x2A8)),
-            *(f32 *)(p + 0x208), 1.0f);
+    vec_set(&v, p->unk200, 10.0f + (*(f32 *)((char *)p + 0x2A0) + *(f32 *)((char *)p + 0x2A8)),
+            p->unk208, 1.0f);
     func_09C670A8(&v, 2, 0, f, 0);
     func_09D27D70_em21(p, 0x1B, 6);
 }

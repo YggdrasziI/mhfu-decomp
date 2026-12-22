@@ -1,6 +1,8 @@
 /* unit_09B6D278: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B6D278_game_task.
  */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
@@ -59,17 +61,17 @@ static inline void list_add(List *l, Obj *o) {
     l->count++;
 }
 
-void func_09B6D278_game_task(Obj *o, char *owner, s32 kind, s16 life, u8 b, f32 f) {
+void func_09B6D278_game_task(Obj *o, UnkObj_A *owner, s32 kind, s16 life, u8 b, f32 f) {
     o->bC = 6;
     o->kind = kind;
     o->life = life;
-    o->b15 = *(u16 *)(owner + 0x1E6);
-    o->bF = *(u8 *)(owner + 0x1E9);
-    o->owner = owner;
-    o->h66 = *(s32 *)(owner + 0x1F4);
-    o->hD0 = *(u16 *)(owner + 0x322);
+    o->b15 = owner->unk1E6;
+    o->bF = owner->unk1E9;
+    o->owner = (char *)owner;
+    o->h66 = owner->unk1F4;
+    o->hD0 = owner->unk322;
     o->state = 0;
-    o->id = *(u16 *)(owner + 0x29A);
+    o->id = owner->unk29A;
     if (kind == 0xC || kind == 0xD || kind == 0xE) {
         o->bE0 = 0;
     } else {

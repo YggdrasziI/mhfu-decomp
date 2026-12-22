@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CCA9D0_game_sub.
  */
+#include "unk_objects.h"
 
 /* func_09CCA9D0_game_sub (game_sub.ovl, ULES01213)
  *
@@ -57,7 +58,7 @@ extern s32 D_09A4F0C4;
 extern s32 D_08A62D8C;
 
 extern char *func_088DCEBC(s32, s32);
-extern s32 func_08865BAC(char *);
+extern s32 func_08865BAC(UnkObj_A *);
 extern s32 func_08864408(char *, s32, f32);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
@@ -84,7 +85,7 @@ void func_09CCA9D0_game_sub(Obj *o) {
     Vec v;
     u32 flags;
     u8 found;
-    char *e;
+    UnkObj_A *e;
     s32 i;
 
     if (o->t38 > 0) {
@@ -96,7 +97,7 @@ void func_09CCA9D0_game_sub(Obj *o) {
     found = 0;
     i = 0;
     do {
-        e = func_088DCEBC(D_09A4F0C4, i);
+        e = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, i);
         if (e == 0) {
             continue;
         }
@@ -104,16 +105,16 @@ void func_09CCA9D0_game_sub(Obj *o) {
             continue;
         }
         flags = *(u32 *)(D_089CC438 + 0x6AF14);
-        if (((s32)((flags & 0x200) != 0) == 1 && *(u16 *)(e + 0x324) == 0x19E) ||
-            ((s32)((flags & 1) != 0) == 1 && *(u16 *)(e + 0x324) == 0x586)) {
-            if (func_08864408(e + 0x80, 0, 66.0f) == 0) {
+        if (((s32)((flags & 0x200) != 0) == 1 && e->unk324 == 0x19E) ||
+            ((s32)((flags & 1) != 0) == 1 && e->unk324 == 0x586)) {
+            if (func_08864408(e->unk80, 0, 66.0f) == 0) {
                 continue;
             }
-            v.y = *(f32 *)(e + 0x204);
+            v.y = e->unk204;
             v.x = o->child->pos.x;
             v.z = o->child->pos.z;
-            if (vec_dist(&v, (Vec *)(e + 0x200)) <= 200.0f) {
-                if (o->t38 == 0 && o->h3C != *(s32 *)(e + 0x1F4)) {
+            if (vec_dist(&v, (Vec *)&e->unk200) <= 200.0f) {
+                if (o->t38 == 0 && o->h3C != e->unk1F4) {
                     if (o->w28 & 1) {
                         func_08883988(D_08A62D8C, 6, o->child->b8, 0, 0x80, o->b18, 0, 0, 0);
                     } else {
@@ -121,7 +122,7 @@ void func_09CCA9D0_game_sub(Obj *o) {
                     }
                     o->t38 = 10;
                 }
-                if (o->t39 == 0 && o->h3A != *(s16 *)(e + 0x680)) {
+                if (o->t39 == 0 && o->h3A != *(s16 *)((char *)e + 0x680)) {
                     if (o->w28 & 1) {
                         func_08883988(D_08A62D8C, 6, o->child->b9, 0, 0x80, o->b18, 0, 0, 0);
                     } else {
@@ -129,8 +130,8 @@ void func_09CCA9D0_game_sub(Obj *o) {
                     }
                     o->t39 = 10;
                 }
-                o->h3A = *(s16 *)(e + 0x680);
-                o->h3C = *(s32 *)(e + 0x1F4);
+                o->h3A = *(s16 *)((char *)e + 0x680);
+                o->h3C = e->unk1F4;
                 found = 1;
             }
         }

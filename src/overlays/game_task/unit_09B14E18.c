@@ -23,12 +23,13 @@ typedef struct Vec3 {
 } Vec3;
 
 extern char *D_089CC438;
+#include "unk_objects.h"
 #include "unk_records.h"
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
-extern Vec3 *func_09AD1D08_game_task(char *, char *);
-extern s32 func_09AC9640_game_task(char *, u8);
+extern Vec3 *func_09AD1D08_game_task(UnkObj_A *, char *);
+extern s32 func_09AC9640_game_task(UnkObj_A *, u8);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     asm {
@@ -42,7 +43,7 @@ static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     }
 }
 
-void func_09B14E18_game_task(char *self) {
+void func_09B14E18_game_task(UnkObj_A *self) {
     Vec3 *r;
     Vec v;
     f32 d;
@@ -50,42 +51,42 @@ void func_09B14E18_game_task(char *self) {
     u8 c;
     char *g;
 
-    if (*(u8 *)(self + 0x1E8) != 0x50) {
+    if (self->unk1E8 != 0x50) {
         return;
     }
-    t = (*(u8 *)(self + 0x6DB) != 0) ^ 1;
+    t = (self->unk6DB != 0) ^ 1;
     c = (t != 0) ^ 1;
     if (c == 0) {
         return;
     }
     g = D_089CC438;
-    if (*(u16 *)(self + 0x29A) != *(u16 *)(g + 0x6AF0E)) {
+    if (self->unk29A != *(u16 *)(g + 0x6AF0E)) {
         return;
     }
-    if (*(u8 *)(self + 0x503) != 0) {
+    if (*(u8 *)((char *)self + 0x503) != 0) {
         return;
     }
     r = func_09AD1D08_game_task(self,
-        *(char **)D_09BB89B0_game_task[*(u8 *)(self + 0x1E8)].unk158);
+        *(char **)D_09BB89B0_game_task[self->unk1E8].unk158);
     if (r == 0) {
         return;
     }
     v.x = r->x;
     v.y = r->y;
     v.z = r->z;
-    dist3(&v, (Vec *)(self + 0x200), &d);
+    dist3(&v, (Vec *)&self->unk200, &d);
     if (!(d >= 5000.0f)) {
         return;
     }
     if (func_09AC9640_game_task(self, 0x80) != 0) {
         return;
     }
-    if (*(u8 *)(self + 0x52D) != 0) {
+    if (*(u8 *)((char *)self + 0x52D) != 0) {
         return;
     }
-    if (*(u8 *)(self + 0x523) != 0) {
+    if (self->unk523 != 0) {
         return;
     }
-    *(u32 *)(self + 0x638) |= 0x10;
-    *(u8 *)(self + 0x4BB) |= 0x80;
+    *(u32 *)((char *)self + 0x638) |= 0x10;
+    *(u8 *)((char *)self + 0x4BB) |= 0x80;
 }

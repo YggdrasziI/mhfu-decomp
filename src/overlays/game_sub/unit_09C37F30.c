@@ -18,6 +18,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
+#include "unk_objects.h"
 #include "unk_records.h"
 
 typedef struct Vec {
@@ -48,8 +49,8 @@ typedef struct Hit {
 } Hit;
 
 extern UnkRec1D0_A D_09BB89B0[];
-extern void func_09C38658_game_sub(char *e, Rec **prec);
-extern void func_09C37798_game_sub(char *e, Rec *rec, Hit *hit);
+extern void func_09C38658_game_sub(UnkObj_A *e, Rec **prec);
+extern void func_09C37798_game_sub(UnkObj_A *e, Rec *rec, Hit *hit);
 extern s32 func_09C346C8_game_sub(Vec *a, Vec *b, Vec *out, f32 *outd, f32 r1, f32 r2);
 extern void func_09C344D8_game_sub(Vec *src, void *dst);
 extern s32 func_09C35D88_game_sub(void *seg, Vec *b, Vec *out, f32 *outd, f32 r);
@@ -139,7 +140,7 @@ static inline void vec_sub_r(Vec *b, Vec *a, Vec *dst) {
     }
 }
 
-void func_09C37F30_game_sub(char *a, char *b) {
+void func_09C37F30_game_sub(UnkObj_A *a, UnkObj_A *b) {
     f32 outd[2];
     Rec *rec;
     Vec out[2];
@@ -155,9 +156,9 @@ void func_09C37F30_game_sub(char *a, char *b) {
     f32 lim;
     f32 y;
 
-    vec_copy_s((Vec *)(a + 0x200), &saved);
+    vec_copy_s((Vec *)&a->unk200, &saved);
     n = 0;
-    rec = (Rec *)D_09BB89B0[*(u8 *)(b + 0x1E8)].unk50;
+    rec = (Rec *)D_09BB89B0[b->unk1E8].unk50;
     while (rec->id != -1) {
         if ((rec->f8 & 4) || (rec->f9 & 2) || (rec->f9 & 8) || (rec->fA & 8) || (rec->fA & 2) || (rec->fB & 4) || (rec->fB & 1)) {
             rec++;
@@ -174,18 +175,18 @@ void func_09C37F30_game_sub(char *a, char *b) {
         func_09C37798_game_sub(b, rec, &hit);
         for (i = 0; i < 2; i++) {
             if (hit.type == 1) {
-                r = (u8)func_09C346C8_game_sub((Vec *)(a + i * 0x20 + 0x4A0), &hit.a, &out[n], &outd[n],
-                                           *(f32 *)(a + i * 0x20 + 0x4B0), hit.b.x);
+                r = (u8)func_09C346C8_game_sub((Vec *)((char *)a + i * 0x20 + 0x4A0), &hit.a, &out[n], &outd[n],
+                                           *(f32 *)((char *)a + i * 0x20 + 0x4B0), hit.b.x);
             } else {
                 Vec *o;
                 func_09C344D8_game_sub(&hit.a, seg);
                 o = (Vec *)((char *)out + n * 16);
-                r = (u8)func_09C35D88_game_sub(seg, (Vec *)(a + i * 0x20 + 0x4A0), o, &outd[n],
-                                           *(f32 *)(a + i * 0x20 + 0x4B0));
+                r = (u8)func_09C35D88_game_sub(seg, (Vec *)((char *)a + i * 0x20 + 0x4A0), o, &outd[n],
+                                           *(f32 *)((char *)a + i * 0x20 + 0x4B0));
                 vec_scale((Vec *)((char *)out + n * 16), &out[n], -1.0f);
             }
             if ((u8)r) {
-                if (*(u8 *)(a + 0x280) != 2) {
+                if (a->unk280 != 2) {
                     out[n].y = 0.0f;
                 }
                 n++;
@@ -213,36 +214,36 @@ void func_09C37F30_game_sub(char *a, char *b) {
         vec_normalize(&sum, &sum);
         vec_scale(&sum, &sum, outd[0]);
     }
-    if ((u32)(*(u8 *)(a + 0x298) - 2) < 2) {
+    if ((u32)(a->unk298 - 2) < 2) {
         if (sum.y > 0.0f) {
             sum.y = 0.0f;
         }
     }
-    if (*(u8 *)(b + 0x2C8) < *(u8 *)(a + 0x2C8)) {
-        vec_sub_s((Vec *)(b + 0x200), &sum, (Vec *)(b + 0x200));
-        *(s32 *)(b + 0x410) |= 0x80;
-    } else if (*(u8 *)(b + 0x2C8) == *(u8 *)(a + 0x2C8)) {
+    if (*(u8 *)((char *)b + 0x2C8) < *(u8 *)((char *)a + 0x2C8)) {
+        vec_sub_s((Vec *)&b->unk200, &sum, (Vec *)&b->unk200);
+        b->unk410 |= 0x80;
+    } else if (*(u8 *)((char *)b + 0x2C8) == *(u8 *)((char *)a + 0x2C8)) {
         vec_scale_s(&sum, &tmp, 0.5f);
-        vec_add((Vec *)(a + 0x200), (Vec *)(a + 0x200), &tmp);
+        vec_add((Vec *)&a->unk200, (Vec *)&a->unk200, &tmp);
         vec_scale_s(&sum, &tmp, -0.5f);
-        vec_add((Vec *)(b + 0x200), (Vec *)(b + 0x200), &tmp);
-        *(s32 *)(a + 0x410) |= 0x80;
-        *(s32 *)(b + 0x410) |= 0x80;
+        vec_add((Vec *)&b->unk200, (Vec *)&b->unk200, &tmp);
+        a->unk410 |= 0x80;
+        b->unk410 |= 0x80;
     } else {
-        vec_add_s((Vec *)(a + 0x200), &sum, (Vec *)(a + 0x200));
-        *(s32 *)(a + 0x410) |= 0x80;
+        vec_add_s((Vec *)&a->unk200, &sum, (Vec *)&a->unk200);
+        a->unk410 |= 0x80;
     }
-    lim = *(f32 *)(a + 0x2CC);
-    y = *(f32 *)(a + 0x204);
+    lim = a->unk2CC;
+    y = a->unk204;
     if (y < lim) {
-        *(f32 *)(a + 0x204) = lim;
+        a->unk204 = lim;
     } else {
         f32 top = 480.0f + lim;
         if (saved.y < top && y > top) {
-            *(f32 *)(a + 0x204) = top;
+            a->unk204 = top;
         }
     }
-    vec_sub_r(&saved, (Vec *)(a + 0x200), &sum);
-    vec_add((Vec *)(a + 0x4A0), (Vec *)(a + 0x4A0), &sum);
-    vec_add((Vec *)(a + 0x4C0), (Vec *)(a + 0x4C0), &sum);
+    vec_sub_r(&saved, (Vec *)&a->unk200, &sum);
+    vec_add((Vec *)((char *)a + 0x4A0), (Vec *)((char *)a + 0x4A0), &sum);
+    vec_add((Vec *)&a->unk4C0, (Vec *)&a->unk4C0, &sum);
 }

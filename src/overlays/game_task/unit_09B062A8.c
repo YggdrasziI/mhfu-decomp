@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B062A8_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B062A8_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
@@ -13,22 +14,22 @@ extern s32 D_08A62D8C;
 
 extern s32 func_08865BAC(void *);
 extern s32 func_0888080C(s32 arg0, u16 arg1, s32 arg2);
-extern s32 func_09ACBBA8_game_task(char *p, s32 x, s32 id, s32 arg3);
-extern s32 func_09B05678_game_task(char *p, s32 x, s32 y, s32 k);
+extern s32 func_09ACBBA8_game_task(UnkObj_A *p, s32 x, s32 id, s32 arg3);
+extern s32 func_09B05678_game_task(UnkObj_A *p, s32 x, s32 y, s32 k);
 
-void func_09B062A8_game_task(char *p) {
-    char *s = p + 0x790;
+void func_09B062A8_game_task(UnkObj_A *p) {
+    char *s = p->unk790;
 
-    if ((u8)func_08865BAC(p) == 1) {
-        *(s32 *)(p + 0x40C) = func_0888080C(D_08A62D8C, *(u16 *)(p + 0x29A), 1);
+    if ((u8)func_08865BAC((char *)p) == 1) {
+        p->unk40C = func_0888080C(D_08A62D8C, p->unk29A, 1);
     }
     switch (*(u8 *)s) {
     case 0:
         (*(u8 *)s)++;
         break;
     case 1:
-        if (*(u16 *)(p + 0x324) != *(s16 *)(s + 6)) {
-            *(s16 *)(s + 6) = *(u16 *)(p + 0x324);
+        if (p->unk324 != *(s16 *)(s + 6)) {
+            *(s16 *)(s + 6) = p->unk324;
         }
         switch (*(s16 *)(s + 6)) {
     case 0x3E9:
@@ -80,7 +81,7 @@ void func_09B062A8_game_task(char *p) {
         func_09B05678_game_task(p, 0x3A, 6, 0x17);
         break;
     case 0x3FD:
-        if ((*(u8 *)(p + 0x1E8) == 0x46) && (*(u8 *)(p + 0x298) == 6) && (*(u8 *)(p + 0x299) == 8)) {
+        if ((p->unk1E8 == 0x46) && (p->unk298 == 6) && (p->unk299 == 8)) {
             func_09ACBBA8_game_task(p, 0x40, 1, 6);
             func_09ACBBA8_game_task(p, 0x60, 1, 0xA);
             func_09ACBBA8_game_task(p, 0x8A, 4, 0x17);
@@ -203,7 +204,7 @@ void func_09B062A8_game_task(char *p) {
         func_09B05678_game_task(p, 0x96, 0xE, 0x14);
         break;
     case 0x429:
-        if ((*(u8 *)(p + 0x298) != 6) || (*(u8 *)(p + 0x1E8) != 0x19) || (*(u8 *)(p + 0x1D5) < 0xD)) {
+        if ((p->unk298 != 6) || (p->unk1E8 != 0x19) || (p->unk1D5 < 0xD)) {
             func_09B05678_game_task(p, 6, 8, 0x10);
             func_09B05678_game_task(p, 0x42, 8, 0x10);
             break;

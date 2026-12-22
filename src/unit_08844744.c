@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 
@@ -29,9 +29,9 @@ extern u8 D_0893914C[];
 extern s32 D_0893B614[];
 extern s16 D_0893B620[];
 
-extern s32 func_08844A78(char *, char *);
+extern s32 func_08844A78(char *, UnkObj_A *);
 extern void func_0884424C(char *, s32, f32, f32, f32);
-extern s32 func_08844EA0(char *, char *);
+extern s32 func_08844EA0(char *, UnkObj_A *);
 extern void func_0882CC9C(char *, s16 *, u8, u8, u8, s32);
 
 static inline void mtx_identity(Mtx *dst) {
@@ -79,7 +79,7 @@ static inline void vec_tfm3(Vec *dst, Mtx *mtx, Vec *src) {
     }
 }
 
-void func_08844744(char *arg0, char *arg1, f32 x, f32 y, f32 z) {
+void func_08844744(char *arg0, UnkObj_A *arg1, f32 x, f32 y, f32 z) {
     s16 pts[8];
     B4 c;
     Mtx m;
@@ -91,7 +91,7 @@ void func_08844744(char *arg0, char *arg1, f32 x, f32 y, f32 z) {
     f32 s;
     f32 w;
 
-    k = D_0893914C[*(u8 *)(arg1 + 0x1E8)];
+    k = D_0893914C[arg1->unk1E8];
     if (k == 0xFF) {
         return;
     }
@@ -114,10 +114,10 @@ void func_08844744(char *arg0, char *arg1, f32 x, f32 y, f32 z) {
         k = 7;
         ang = 0;
     } else {
-        if (*(u8 *)(arg1 + 0x280) != 2) {
+        if (arg1->unk280 != 2) {
             k |= 8;
         }
-        ang = (u16)(0x18000 - *(s32 *)(arg1 + 0x1F4));
+        ang = (u16)(0x18000 - arg1->unk1F4);
     }
     h = D_0893B620[k];
     mtx_identity(&m);

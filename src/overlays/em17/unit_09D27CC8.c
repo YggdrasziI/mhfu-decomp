@@ -1,6 +1,8 @@
 /* unit_09D27CC8: module em17 (ULES01213)
  * Bounds (hypothesis): one function, func_09D27CC8_em17.
  */
+#include "unk_objects.h"
+
 /* func_09D27CC8_em17: per-animation sound/effect events. Copies the animation
  * id at +0x324 into (+0x790)+0x2 when it changed, refreshes +0x40C when
  * func_08865BAC holds, then dispatches on that id: each case schedules timed
@@ -11,20 +13,20 @@ typedef unsigned short u16;
 typedef int s32;
 
 extern s32 D_08A62D8C;
-extern s32 func_08865BAC(char *);
+extern s32 func_08865BAC(UnkObj_A *);
 extern s32 func_0888080C(s32 arg0, u16 arg1, s32 arg2);
-extern s32 func_09ACB9C8(char *p, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
-extern void func_09D278D0_em17(char *p, s32 frame, s32 a, s32 b);
-extern void func_09D279D0_em17(char *p, s32 frame, s32 id);
+extern s32 func_09ACB9C8(UnkObj_A *p, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
+extern void func_09D278D0_em17(UnkObj_A *p, s32 frame, s32 a, s32 b);
+extern void func_09D279D0_em17(UnkObj_A *p, s32 frame, s32 id);
 
-void func_09D27CC8_em17(char *p) {
-    char *s = p + 0x790;
+void func_09D27CC8_em17(UnkObj_A *p) {
+    char *s = p->unk790;
 
-    if (*(u16 *)(p + 0x324) != *(s16 *)(p + 0x792)) {
-        *(s16 *)(s + 0x2) = *(u16 *)(p + 0x324);
+    if (p->unk324 != *(s16 *)((char *)p + 0x792)) {
+        *(s16 *)(s + 0x2) = p->unk324;
     }
     if ((u8)func_08865BAC(p) == 1) {
-        *(s32 *)(p + 0x40C) = func_0888080C(D_08A62D8C, *(u16 *)(p + 0x29A), 2);
+        p->unk40C = func_0888080C(D_08A62D8C, p->unk29A, 2);
     }
     switch (*(s16 *)(s + 0x2)) {
     case 0x3e9:
@@ -546,7 +548,7 @@ void func_09D27CC8_em17(char *p) {
         func_09D278D0_em17(p, 0x196, 0x0, 0x1a);
         break;
     case 0x451:
-        if (*(u8 *)(p + 0x298) == 3 && *(u8 *)(p + 0x299) == 0xd) {
+        if (p->unk298 == 3 && p->unk299 == 0xd) {
             func_09D278D0_em17(p, 0x3e, 0x27, 0x23);
             func_09D278D0_em17(p, 0x72, 0x2c, 0x23);
             func_09D278D0_em17(p, 0xe, 0xd, 0x6);
@@ -600,8 +602,8 @@ void func_09D27CC8_em17(char *p) {
         func_09D278D0_em17(p, 0x98, 0x16, 0x0);
         break;
     case 0x456:
-        if (*(u8 *)(p + 0x1E8) == 0x11 || *(u8 *)(p + 0x1E8) == 0x2f) {
-            if (*(u8 *)(p + 0x298) != 0 && *(u8 *)(p + 0x298) != 6) {
+        if (p->unk1E8 == 0x11 || p->unk1E8 == 0x2f) {
+            if (p->unk298 != 0 && p->unk298 != 6) {
                 func_09D278D0_em17(p, 0x82, 0x51, 0x23);
                 func_09D278D0_em17(p, 0xe, 0xd, 0x6);
                 func_09D278D0_em17(p, 0x12, 0xd, 0xc);
@@ -633,7 +635,7 @@ void func_09D27CC8_em17(char *p) {
         }
         break;
     case 0x457:
-        if (*(u8 *)(p + 0x298) == 3 && *(u8 *)(p + 0x299) == 0x15) {
+        if (p->unk298 == 3 && p->unk299 == 0x15) {
             func_09D278D0_em17(p, 0x7e, 0x56, 0x23);
             func_09D278D0_em17(p, 0x14, 0x23, 0x23);
             func_09D278D0_em17(p, 0x58, 0x24, 0x23);
@@ -665,7 +667,7 @@ void func_09D27CC8_em17(char *p) {
         func_09D278D0_em17(p, 0x112, 0x13, 0x2a);
         break;
     case 0x459:
-        if (*(u8 *)(p + 0x298) == 3 && *(u8 *)(p + 0x299) == 0x15) {
+        if (p->unk298 == 3 && p->unk299 == 0x15) {
             func_09D278D0_em17(p, 0xa, 0x1c, 0x0);
             func_09D278D0_em17(p, 0x10, 0x21, 0x1a);
             func_09D278D0_em17(p, 0x20, 0x21, 0x14);
@@ -681,8 +683,8 @@ void func_09D27CC8_em17(char *p) {
         }
         break;
     case 0x45a:
-        if (*(u8 *)(p + 0x1E8) == 0x11 || *(u8 *)(p + 0x1E8) == 0x2f) {
-            if (*(u8 *)(p + 0x298) == 3 && *(u8 *)(p + 0x299) == 0x4) {
+        if (p->unk1E8 == 0x11 || p->unk1E8 == 0x2f) {
+            if (p->unk298 == 3 && p->unk299 == 0x4) {
                 func_09D278D0_em17(p, 0xa, 0x20, 0x23);
                 func_09D278D0_em17(p, 0x7a, 0x16, 0x0);
                 func_09D278D0_em17(p, 0x78, 0x1f, 0x23);
@@ -725,7 +727,7 @@ void func_09D27CC8_em17(char *p) {
         func_09D278D0_em17(p, 0x1c8, 0x16, 0x0);
         break;
     case 0x45d:
-        if (*(u8 *)(p + 0x298) == 3 && *(u8 *)(p + 0x299) == 0x12) {
+        if (p->unk298 == 3 && p->unk299 == 0x12) {
             func_09D278D0_em17(p, 0x4, 0xd, 0x6);
             func_09D278D0_em17(p, 0x8, 0xd, 0xc);
             func_09D278D0_em17(p, 0x16, 0x6, 0x14);

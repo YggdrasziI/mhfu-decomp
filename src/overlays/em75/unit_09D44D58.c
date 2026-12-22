@@ -1,6 +1,8 @@
 /* unit_09D44D58: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D44D58_em75.
  */
+#include "unk_objects.h"
+
 /* func_09D44D58_em75: per-animation sound/effect events. Copies the animation
  * id at +0x324 into (+0x790)+0x2 when it changed, refreshes +0x40C when
  * func_08865BAC returns 1, then dispatches on that id: each case schedules
@@ -14,30 +16,30 @@ typedef int s32;
 typedef float f32;
 
 extern s32 D_08A62D8C;
-extern s32 func_08865BAC(char *);
+extern s32 func_08865BAC(UnkObj_A *);
 extern s32 func_0888080C(s32 arg0, u16 arg1, s32 arg2);
 extern s32 func_0888553C(s32 arg0, s32 arg1, u16 arg2, s32 arg3, u16 arg4);
-extern s32 func_09ACB9C8(char *p, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
-extern s32 func_09ACBBA8(char *p, s32 n, s32 a, s32 b);
-extern s32 func_09ACBCD0(char *p, s32 n, s32 a, s32 b, f32 x, f32 y, f32 z, f32 w);
-extern void func_09D36BF0_em75(char *p, s32 frame, s32 arg2, s32 arg3);
+extern s32 func_09ACB9C8(UnkObj_A *p, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
+extern s32 func_09ACBBA8(UnkObj_A *p, s32 n, s32 a, s32 b);
+extern s32 func_09ACBCD0(UnkObj_A *p, s32 n, s32 a, s32 b, f32 x, f32 y, f32 z, f32 w);
+extern void func_09D36BF0_em75(UnkObj_A *p, s32 frame, s32 arg2, s32 arg3);
 
-void func_09D44D58_em75(char *p) {
-    char *s = p + 0x790;
+void func_09D44D58_em75(UnkObj_A *p) {
+    char *s = p->unk790;
 
-    if (*(u16 *)(p + 0x324) != *(s16 *)(p + 0x792)) {
-        *(s16 *)(s + 0x2) = *(u16 *)(p + 0x324);
+    if (p->unk324 != *(s16 *)((char *)p + 0x792)) {
+        *(s16 *)(s + 0x2) = p->unk324;
     }
     if ((u8)func_08865BAC(p) == 1) {
-        *(s32 *)(p + 0x40C) = func_0888080C(D_08A62D8C, *(u16 *)(p + 0x29A), 2);
+        p->unk40C = func_0888080C(D_08A62D8C, p->unk29A, 2);
     }
     switch (*(s16 *)(s + 0x2)) {
     case 0x3E9:
-        if (*(u8 *)(p + 0x298) == 0x6) {
-            if (*(u8 *)(p + 0x1D5) == 0x1 && *(s32 *)(p + 0x414) == 0xb2) {
+        if (p->unk298 == 0x6) {
+            if (p->unk1D5 == 0x1 && p->unk414 == 0xb2) {
                 func_09ACBCD0(p, 0x12, func_0888553C(D_08A62D8C, 0x36, 0x4, 0x37, 0x4), 0x25, 13184.4f, 1621.8f, 8889.8f, 0.0f);
             } else {
-                if (*(u8 *)(p + 0x1D5) == 0x2 && *(s32 *)(p + 0x414) == 0x57) {
+                if (p->unk1D5 == 0x2 && p->unk414 == 0x57) {
                     func_09ACBBA8(p, 0x12, func_0888553C(D_08A62D8C, 0x36, 0x4, 0x37, 0x4), 0x25);
                 } else {
                     func_09D36BF0_em75(p, 0x12, func_0888553C(D_08A62D8C, 0x36, 0x4, 0x37, 0x4), 0x25);
@@ -193,7 +195,7 @@ void func_09D44D58_em75(char *p) {
         func_09D36BF0_em75(p, 0xb6, 0x5, 0x19);
         break;
     case 0x41B:
-        if (*(u8 *)(p + 0x298) == 0x6) {
+        if (p->unk298 == 0x6) {
             func_09ACBBA8(p, 0x8, 0x32, 0x25);
             func_09ACBBA8(p, 0x3a, 0x2b, 0x25);
             func_09ACBBA8(p, 0xae, 0x37, 0x25);
@@ -274,7 +276,7 @@ void func_09D44D58_em75(char *p) {
         func_09D36BF0_em75(p, 0x28, 0x12, 0x0);
         break;
     case 0x426:
-        if (*(u8 *)(p + 0x298) == 0 && *(u8 *)(p + 0x299) == 0x21) {
+        if (p->unk298 == 0 && p->unk299 == 0x21) {
             func_09D36BF0_em75(p, 0x4, 0x29, 0x25);
             func_09D36BF0_em75(p, 0x4, 0x30, 0x25);
             func_09D36BF0_em75(p, 0x54, 0x38, 0x25);

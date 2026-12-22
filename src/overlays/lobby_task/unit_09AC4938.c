@@ -1,6 +1,7 @@
 /* unit_09AC4938: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AC4938_lobby_task.
  */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -149,7 +150,7 @@ extern s32 D_09A4F0C4;
 extern char *D_09CFBBF0;
 extern char *D_09B23940_lobby_task;
 extern char *func_088DCEBC(s32, u8);
-extern void func_09ABD108_lobby_task(char *, s32, s32, s32, s32);
+extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
 
 static inline void mtx_rot_y(Mtx *m, f32 a) {
     f32 *pa = &a;
@@ -222,77 +223,77 @@ static inline u8 playing(char *p) {
     return (*(u16 *)(p + 0xBC) & 1) != 0;
 }
 
-void func_09AC4938_lobby_task(char *obj) {
+void func_09AC4938_lobby_task(UnkObj_A *obj) {
     char *pl;
 
     pl = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
-    if (*(u8 *)(obj + 0x1D5) >= 4 && *(s32 *)(D_09CFBBF0 + 8) == 4) {
-        if (*(u8 *)(obj + 0x1D5) == 4) {
+    if (obj->unk1D5 >= 4 && *(s32 *)(D_09CFBBF0 + 8) == 4) {
+        if (obj->unk1D5 == 4) {
             switch (*(s8 *)(D_09B23940_lobby_task + 6)) {
             case 0:
                 func_09ABD108_lobby_task(obj, 0x446, 4, 0, 0);
-                *(u8 *)(obj + 0x1D5) = 0x15;
+                obj->unk1D5 = 0x15;
                 break;
             case 1:
                 func_09ABD108_lobby_task(obj, 0x42E, 4, 0, 0);
-                *(u8 *)(obj + 0x1D5) = 0x15;
+                obj->unk1D5 = 0x15;
                 break;
             case 2:
                 func_09ABD108_lobby_task(obj, 0x3EB, 4, 0, 0);
-                *(u8 *)(obj + 0x1D5) = 0xA;
+                obj->unk1D5 = 0xA;
                 break;
             default:
                 func_09ABD108_lobby_task(obj, 0x407, 4, 0, 0);
-                *(u8 *)(obj + 0x1D5) = 0x15;
+                obj->unk1D5 = 0x15;
                 break;
             }
         }
         set_statep(D_09CFBBF0, 5);
     }
-    switch (*(u8 *)(obj + 0x1D5)) {
+    switch (obj->unk1D5) {
     case 0:
         *(u8 *)(D_09CFBBF0 + 4) = 1;
-        *(u8 *)(obj + 0x4EE) = 0;
+        *(u8 *)((char *)obj + 0x4EE) = 0;
         func_09ABD108_lobby_task(obj, 0x3E9, 4, 0, 0);
-        *(f32 *)(obj + 0x200) = 7730.0f;
-        *(f32 *)(obj + 0x204) = 110.0f;
-        *(f32 *)(obj + 0x208) = 9580.0f;
-        *(s32 *)(obj + 0x1F4) = 0x8000;
-        *(f32 *)(obj + 0x2CC) = *(f32 *)(obj + 0x204);
-        (*(u8 *)(obj + 0x1D5))++;
+        obj->unk200 = 7730.0f;
+        obj->unk204 = 110.0f;
+        obj->unk208 = 9580.0f;
+        obj->unk1F4 = 0x8000;
+        obj->unk2CC = obj->unk204;
+        (obj->unk1D5)++;
         break;
     case 1:
         if (*(s32 *)(D_09CFBBF0 + 8) == 1) {
             func_09ABD108_lobby_task(obj, 0x445, 4, 0, 0);
-            (*(u8 *)(obj + 0x1D5))++;
+            (obj->unk1D5)++;
         }
         break;
     case 2:
         if (flag1000(pl) == 1) {
-            vec_sub((Vec *)(pl + 0x200), (Vec *)(obj + 0x200), (Vec *)(obj + 0x4B0));
-            *(s16 *)(obj + 0x4D4) = *(s32 *)(pl + 0x1F4);
-            (*(u8 *)(obj + 0x1D5))++;
+            vec_sub((Vec *)(pl + 0x200), (Vec *)&obj->unk200, (Vec *)&obj->unk4B0);
+            *(s16 *)((char *)obj + 0x4D4) = *(s32 *)(pl + 0x1F4);
+            (obj->unk1D5)++;
         }
         break;
     case 3:
         if (flag1000(pl) == 0) {
-            *(f32 *)(obj + 0x200) = 8250.0f;
-            *(f32 *)(obj + 0x204) = 105.0f;
-            *(f32 *)(obj + 0x208) = 9600.0f;
-            *(s32 *)(obj + 0x1F4) = 0x8E39;
-            (*(u8 *)(obj + 0x1D5))++;
+            obj->unk200 = 8250.0f;
+            obj->unk204 = 105.0f;
+            obj->unk208 = 9600.0f;
+            obj->unk1F4 = 0x8E39;
+            (obj->unk1D5)++;
         } else {
             Mtx m;
             Vec off;
             f32 ang;
             s16 d;
 
-            d = *(s32 *)(pl + 0x1F4) - *(s16 *)(obj + 0x4D4);
+            d = *(s32 *)(pl + 0x1F4) - *(s16 *)((char *)obj + 0x4D4);
             ang = 9.58738019107841e-05f * (f32)(d & 0xFFFF);
             mtx_rot_y(&m, ang);
-            vec_xform(&off, &m, (Vec *)(obj + 0x4B0));
-            vec_add(&off, (Vec *)(pl + 0x200), (Vec *)(obj + 0x200));
-            *(s32 *)(obj + 0x1F4) = heading((Vec *)(obj + 0x200), (Vec *)(pl + 0x200));
+            vec_xform(&off, &m, (Vec *)&obj->unk4B0);
+            vec_add(&off, (Vec *)(pl + 0x200), (Vec *)&obj->unk200);
+            obj->unk1F4 = heading((Vec *)&obj->unk200, (Vec *)(pl + 0x200));
         }
         break;
     case 4:
@@ -300,34 +301,34 @@ void func_09AC4938_lobby_task(char *obj) {
             switch (*(s8 *)(D_09B23940_lobby_task + 6)) {
             case 0:
                 func_09ABD108_lobby_task(obj, 0x446, 4, 0, 0);
-                *(u8 *)(obj + 0x1D5) = 0x15;
+                obj->unk1D5 = 0x15;
                 break;
             case 1:
                 func_09ABD108_lobby_task(obj, 0x42E, 4, 0, 0);
-                *(u8 *)(obj + 0x1D5) = 0x15;
+                obj->unk1D5 = 0x15;
                 break;
             case 2:
                 func_09ABD108_lobby_task(obj, 0x3EB, 4, 0, 0);
-                *(u8 *)(obj + 0x1D5) = 0xA;
+                obj->unk1D5 = 0xA;
                 break;
             default:
                 func_09ABD108_lobby_task(obj, 0x407, 4, 0, 0);
-                *(u8 *)(obj + 0x1D5) = 0x15;
+                obj->unk1D5 = 0x15;
                 break;
             }
         }
         break;
     case 0xA:
-        if (!playing(obj)) {
+        if (!playing((char *)obj)) {
             func_09ABD108_lobby_task(obj, 0x3E9, 0, 0, 0);
             func_09ABD108_lobby_task(obj, 0x3EB, 4, 0, 0);
         }
         *(u8 *)(D_09CFBBF0 + 4) = 0;
         break;
     case 0x14:
-        if (!playing(obj)) {
+        if (!playing((char *)obj)) {
             func_09ABD108_lobby_task(obj, 0x3E9, 4, 0, 0);
-            (*(u8 *)(obj + 0x1D5))++;
+            (obj->unk1D5)++;
         }
         break;
     case 0x15:

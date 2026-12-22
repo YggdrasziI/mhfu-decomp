@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B10F00_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B10F00_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
@@ -9,43 +10,43 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-extern void func_08865E94(char *);
-extern void func_09AC5228_game_task(char *, s32, s32, s32);
-extern void func_09B0FF10_game_task(char *);
+extern void func_08865E94(UnkObj_A *);
+extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
+extern void func_09B0FF10_game_task(UnkObj_A *);
 
-void func_09B10F00_game_task(char *o) {
+void func_09B10F00_game_task(UnkObj_A *o) {
     f32 t;
     f32 c;
-    u8 st = *(u8 *)(o + 0x1D5);
+    u8 st = o->unk1D5;
 
     switch (st) {
     case 0:
-        *(u8 *)(o + 0x280) = 2;
-        *(u8 *)(o + 0x1D5) = *(u8 *)(o + 0x1D5) + 1;
-        *(f32 *)(o + 0x240) = 0.0f;
-        *(f32 *)(o + 0x244) = -5.0f;
-        *(f32 *)(o + 0x248) = 0.0f;
-        *(f32 *)(o + 0x250) = 0.0f;
-        *(f32 *)(o + 0x254) = 0.0f;
-        *(f32 *)(o + 0x258) = 0.0f;
+        o->unk280 = 2;
+        o->unk1D5 = o->unk1D5 + 1;
+        o->unk240 = 0.0f;
+        o->unk244 = -5.0f;
+        o->unk248 = 0.0f;
+        o->unk250 = 0.0f;
+        o->unk254 = 0.0f;
+        o->unk258 = 0.0f;
         func_09AC5228_game_task(o, 1, 0, 0);
         break;
     case 1:
         func_08865E94(o);
-        t = *(f32 *)(o + 0x2CC);
-        c = *(f32 *)(o + 0x204);
+        t = o->unk2CC;
+        c = o->unk204;
         if (c < t) {
-            *(u8 *)(o + 0x1D5) = *(u8 *)(o + 0x1D5) + 1;
-            *(f32 *)(o + 0x204) = *(f32 *)(o + 0x2CC);
+            o->unk1D5 = o->unk1D5 + 1;
+            o->unk204 = o->unk2CC;
             func_09AC5228_game_task(o, 0x11, 0, 0);
-            *(u8 *)(o + 0x280) = 0;
+            o->unk280 = 0;
         } else if (c > t + 1000.0f) {
-            *(f32 *)(o + 0x204) = c - 20.0f;
+            o->unk204 = c - 20.0f;
         }
         break;
     case 2:
-        if ((s32)((*(u16 *)(o + 0xBC) & 1) != 0) == 0) {
-            *(u8 *)(o + 0x1D5) = st + 1;
+        if ((s32)((o->unkBC & 1) != 0) == 0) {
+            o->unk1D5 = st + 1;
             func_09B0FF10_game_task(o);
         }
         break;

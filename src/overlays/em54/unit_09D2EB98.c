@@ -1,6 +1,8 @@
 /* unit_09D2EB98: module em54 (ULES01213)
  * Bounds (hypothesis): one function, func_09D2EB98_em54.
  */
+#include "unk_objects.h"
+
 /* func_09D2EB98_em54: per-animation sound/effect events. Refreshes +0x40C
  * when func_08865BAC returns 1, then dispatches on the s16 animation id at
  * +0x7D0 (jump table jtbl_09D436F8_em54, 75 words): each case schedules timed
@@ -11,16 +13,16 @@ typedef unsigned short u16;
 typedef int s32;
 
 extern s32 D_08A62D8C;
-extern s32 func_08865BAC(char *);
+extern s32 func_08865BAC(UnkObj_A *);
 extern s32 func_0888080C(s32 arg0, u16 arg1, s32 arg2);
-extern s32 func_09ACB520(char *p, s32 n, s32 a, s32 b);
-extern s32 func_09ACB9C8(char *p, s32 n, s32 a, s32 b, s32 c, s32 d, s32 e);
+extern s32 func_09ACB520(UnkObj_A *p, s32 n, s32 a, s32 b);
+extern s32 func_09ACB9C8(UnkObj_A *p, s32 n, s32 a, s32 b, s32 c, s32 d, s32 e);
 
-void func_09D2EB98_em54(char *p) {
-    char *s = p + 0x790;
+void func_09D2EB98_em54(UnkObj_A *p) {
+    char *s = p->unk790;
 
     if ((u8)func_08865BAC(p) == 1) {
-        *(s32 *)(p + 0x40C) = func_0888080C(D_08A62D8C, *(u16 *)(p + 0x29A), 2);
+        p->unk40C = func_0888080C(D_08A62D8C, p->unk29A, 2);
     }
     switch (*(s16 *)(s + 0x40)) {
     case 0x3EA:
@@ -207,7 +209,7 @@ void func_09D2EB98_em54(char *p) {
         func_09ACB520(p, 0x2C, 0x4, 0xD);
         break;
     case 0x401:
-        if (*(u8 *)(p + 0x298) == 1 && *(u8 *)(p + 0x299) == 0x12) {
+        if (p->unk298 == 1 && p->unk299 == 0x12) {
             func_09ACB520(p, 0x2C, 0x4C, 0x26);
             func_09ACB520(p, 0x6, 0x20, 0x26);
             func_09ACB520(p, 0x36, 0x18, 0x26);

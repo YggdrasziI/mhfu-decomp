@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B50870_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B50870_game_task: refreshes +0x40C when func_08865BAC accepts the
  * entity, copies +0x324 into the state at +0x790 + 0x6, then dispatches
@@ -13,22 +14,22 @@ typedef unsigned short u16;
 typedef int s32;
 
 extern s32 D_08A62D8C;
-extern s32 func_08865BAC(char *);
+extern s32 func_08865BAC(UnkObj_A *);
 extern s32 func_0888080C(s32 arg0, u16 arg1, s32 arg2);
 extern s32 func_0888553C(s32, s32, u16, s32, u16);
-extern s32 func_09ACB520_game_task(char *p, s32 n, s32 a, s32 b);
-extern s32 func_09ACB888_game_task(char *self, s32 n, s32 a, s32 b, s32 c);
+extern s32 func_09ACB520_game_task(UnkObj_A *p, s32 n, s32 a, s32 b);
+extern s32 func_09ACB888_game_task(UnkObj_A *self, s32 n, s32 a, s32 b, s32 c);
 
 #define PICK(a, b, c, d) func_0888553C(D_08A62D8C, a, b, c, d)
 
-void func_09B50870_game_task(char *p) {
-    char *s = p + 0x790;
+void func_09B50870_game_task(UnkObj_A *p) {
+    char *s = p->unk790;
 
     if ((u8)func_08865BAC(p) == 1) {
-        *(s32 *)(p + 0x40C) = func_0888080C(D_08A62D8C, *(u16 *)(p + 0x29A), 1);
+        p->unk40C = func_0888080C(D_08A62D8C, p->unk29A, 1);
     }
-    if (*(u16 *)(p + 0x324) != *(s16 *)(s + 6)) {
-        *(s16 *)(s + 6) = *(u16 *)(p + 0x324);
+    if (p->unk324 != *(s16 *)(s + 6)) {
+        *(s16 *)(s + 6) = p->unk324;
     }
     switch (*(s16 *)(s + 6)) {
     case 0x3E9:
@@ -209,7 +210,7 @@ void func_09B50870_game_task(char *p) {
         func_09ACB520_game_task(p, 0x74, 0xA, 0);
         break;
     case 0x426:
-        if (*(u8 *)(p + 0x299) == 9 && *(u8 *)(p + 0x299) == 9) {
+        if (p->unk299 == 9 && p->unk299 == 9) {
             func_09ACB520_game_task(p, 8, 0x38, 0);
             func_09ACB520_game_task(p, 0x48, PICK(0x39, 2, 0x39, 2), 0);
         }

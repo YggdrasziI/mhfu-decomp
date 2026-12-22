@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B203F0_game_task.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned short u16;
@@ -14,11 +15,11 @@ typedef struct Vec {
 
 extern void *D_09C18FD0_game_task;
 
-extern void func_09AC5228_game_task(char *, s32, s32, s32);
-extern void func_09B65300_game_task(void *, char *, s32);
-extern u16 func_09AC8AF0_game_task(char *, Vec *, Vec *);
-extern void func_09ACD460_game_task(char *arg0, void *arg1);
-extern void func_09B27728_game_task(char *);
+extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
+extern void func_09B65300_game_task(void *, UnkObj_A *, s32);
+extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
+extern void func_09ACD460_game_task(UnkObj_A *arg0, void *arg1);
+extern void func_09B27728_game_task(UnkObj_A *);
 
 static inline void vec_dist(Vec *a, Vec *b, f32 *pr) {
     asm {
@@ -32,7 +33,7 @@ static inline void vec_dist(Vec *a, Vec *b, f32 *pr) {
     }
 }
 
-void func_09B203F0_game_task(char *p, s32 mode, s32 flag) {
+void func_09B203F0_game_task(UnkObj_A *p, s32 mode, s32 flag) {
     u16 d;
     Vec v;
     Vec *a;
@@ -40,9 +41,9 @@ void func_09B203F0_game_task(char *p, s32 mode, s32 flag) {
     f32 *pr;
     f32 r;
 
-    switch (*(u8 *)(p + 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
-        (*(u8 *)(p + 0x1D5))++;
+        (p->unk1D5)++;
         switch (mode) {
         case 0:
             func_09AC5228_game_task(p, 0x2D, 0, 0);
@@ -57,52 +58,52 @@ void func_09B203F0_game_task(char *p, s32 mode, s32 flag) {
             break;
         }
         if (flag == 1) {
-            if (*(u8 *)(p + 0x1E8) == 0x42 || *(u8 *)(p + 0x1E8) == 0x49) {
-                *(u8 *)(p + 0x769) = 200;
+            if (p->unk1E8 == 0x42 || p->unk1E8 == 0x49) {
+                p->unk769 = 200;
             } else {
-                *(u8 *)(p + 0x769) = 10;
+                p->unk769 = 10;
             }
         } else {
-            if (*(u8 *)(p + 0x1E8) == 0x42 || *(u8 *)(p + 0x1E8) == 0x49) {
-                *(u8 *)(p + 0x769) = 100;
+            if (p->unk1E8 == 0x42 || p->unk1E8 == 0x49) {
+                p->unk769 = 100;
             } else {
-                *(u8 *)(p + 0x769) = 10;
+                p->unk769 = 10;
             }
         }
         break;
     case 1:
-        if (*(u8 *)(p + 0x637) != 0) {
-            if (*(u8 *)(p + 0x1E8) == 0x42 || *(u8 *)(p + 0x1E8) == 0x49) {
+        if (p->unk637 != 0) {
+            if (p->unk1E8 == 0x42 || p->unk1E8 == 0x49) {
                 flag = 0x400;
             } else {
                 flag = 0x40;
             }
-            d = (u16)(func_09AC8AF0_game_task(p, (Vec *)(p + 0x200), (Vec *)(p + 0x5D0)) - *(s32 *)(p + 0x1F4));
+            d = (u16)(func_09AC8AF0_game_task(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0) - p->unk1F4);
             if (mode != 0) {
                 d += 0x8000;
             }
             if (d <= 0x8000) {
                 if (d < (u16)flag) {
-                    *(s32 *)(p + 0x1F4) += d;
+                    p->unk1F4 += d;
                 } else {
-                    *(s32 *)(p + 0x1F4) += (u16)flag;
+                    p->unk1F4 += (u16)flag;
                 }
             } else {
                 if (0x10000 - (u16)flag < d) {
-                    *(s32 *)(p + 0x1F4) += d;
+                    p->unk1F4 += d;
                 } else {
-                    *(s32 *)(p + 0x1F4) -= (u16)flag;
+                    p->unk1F4 -= (u16)flag;
                 }
             }
         }
-        if ((*(u8 *)(p + 0x1E8) == 0x42 || *(u8 *)(p + 0x1E8) == 0x49) &&
-            *(u16 *)(p + 0x50A) == 1 && *(u16 *)(p + 0x50C) == 0) {
+        if ((p->unk1E8 == 0x42 || p->unk1E8 == 0x49) &&
+            p->unk50A == 1 && *(u16 *)((char *)p + 0x50C) == 0) {
             pr = &r;
-            a = (Vec *)(p + 0x200);
-            b = (Vec *)(p + 0x5D0);
+            a = (Vec *)&p->unk200;
+            b = (Vec *)&p->unk5D0;
             vec_dist(a, b, pr);
             if (r < 200.0f ||
-                --*(s32 *)(p + 0x414) <= 0) {
+                --p->unk414 <= 0) {
                 func_09B27728_game_task(p);
             }
         } else {
@@ -110,9 +111,9 @@ void func_09B203F0_game_task(char *p, s32 mode, s32 flag) {
             if (mode == 1) {
                 v.z *= -1.0f;
             }
-            *(f32 *)(p + 0x76C) -= v.z;
-            if (*(f32 *)(p + 0x76C) <= 0.0f) {
-                (*(u8 *)(p + 0x1D5))++;
+            p->unk76C -= v.z;
+            if (p->unk76C <= 0.0f) {
+                (p->unk1D5)++;
                 func_09B27728_game_task(p);
             }
         }

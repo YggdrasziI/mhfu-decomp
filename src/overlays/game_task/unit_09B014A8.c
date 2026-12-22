@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B014A8_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B014A8_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
@@ -11,25 +12,25 @@ typedef unsigned char u8;
 typedef signed char s8;
 
 extern s32 func_08864408(char *, s32, float);
-extern void func_09AC5228_game_task(char *, s32, s32, s32);
-extern void func_09B049F0_game_task(char *);
+extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
+extern void func_09B049F0_game_task(UnkObj_A *);
 
-void func_09B014A8_game_task(char *p) {
+void func_09B014A8_game_task(UnkObj_A *p) {
     u8 st;
 
-    st = *(u8 *)(p + 0x1D5);
+    st = p->unk1D5;
     switch (st) {
     case 0:
-        *(u8 *)(p + 0x1D5) = st + 1;
+        p->unk1D5 = st + 1;
         func_09AC5228_game_task(p, 0x25, 0, 0);
         break;
     case 1:
-        if (!func_08864408(p + 0x80, 0, 128.0f)) {
-            if (*(s8 *)(p + 0xBE) == 0) {
-                *(s32 *)(p + 0x1F4) += 0x1C7;
+        if (!func_08864408(p->unk80, 0, 128.0f)) {
+            if (p->unkBE == 0) {
+                p->unk1F4 += 0x1C7;
             }
         }
-        if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
+        if ((s32)((p->unkBC & 1) != 0) == 0) {
             func_09B049F0_game_task(p);
         }
         break;

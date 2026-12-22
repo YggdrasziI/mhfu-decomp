@@ -1,6 +1,7 @@
 /* unit_09ABF320: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ABF320_lobby_task.
  */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -168,9 +169,9 @@ extern char *D_089CC438;
 extern char *D_09A4F0C4;
 extern char *D_09B22D70_lobby_task;
 extern char *func_088DCEBC(char *, u8);
-extern u8 func_09A9F6B0_lobby_task(char *, char *);
-extern void func_09ABD0A0_lobby_task(char *, s32, s32, s32);
-extern void func_09ABD3B8_lobby_task(char *, s32, u16);
+extern u8 func_09A9F6B0_lobby_task(char *, UnkObj_A *);
+extern void func_09ABD0A0_lobby_task(UnkObj_A *, s32, s32, s32);
+extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, u16);
 
 static inline s32 heading(Vec *p, Vec *q) {
     Vec v;
@@ -183,31 +184,31 @@ static inline s32 heading(Vec *p, Vec *q) {
     return ((u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-v.z, v.x) / 6.2831855f) + 0x4000) & 0xFFFF;
 }
 
-void func_09ABF320_lobby_task(char *o) {
+void func_09ABF320_lobby_task(UnkObj_A *o) {
     char *pl = D_09B22D70_lobby_task;
     char *p;
     Vec pos;
     Point *path;
     Point *pt;
 
-    switch (*(u8 *)(o + 0x1D5)) {
+    switch (o->unk1D5) {
     case 0:
-        *(u8 *)(o + 0x482) = 1;
-        if (*(s8 *)(o + 0x4EA) == 1) {
-            *(s16 *)(o + 0x504) = 0;
-            *(s16 *)(o + 0x320) = 0;
-            *(s16 *)(o + 0x502) = 0;
+        *(u8 *)((char *)o + 0x482) = 1;
+        if (*(s8 *)((char *)o + 0x4EA) == 1) {
+            *(s16 *)((char *)o + 0x504) = 0;
+            *(s16 *)((char *)o + 0x320) = 0;
+            *(s16 *)((char *)o + 0x502) = 0;
         } else {
-            *(s16 *)(o + 0x504) = 10;
+            *(s16 *)((char *)o + 0x504) = 10;
             p = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
             pos.x = *(f32 *)(p + 0x200);
             pos.y = *(f32 *)(p + 0x204);
             pos.z = *(f32 *)(p + 0x208);
             pos.w = 0.0f;
-            *(s16 *)(o + 0x320) = heading(&pos, (Vec *)(o + 0x200)) - *(s32 *)(o + 0x1F4);
-            *(s16 *)(o + 0x502) = *(s16 *)(o + 0x320) / 10;
+            *(s16 *)((char *)o + 0x320) = heading(&pos, (Vec *)&o->unk200) - o->unk1F4;
+            *(s16 *)((char *)o + 0x502) = *(s16 *)((char *)o + 0x320) / 10;
         }
-        switch (*(u16 *)(o + 0x324)) {
+        switch (o->unk324) {
         case 0x293:
         case 0x294:
             func_09ABD0A0_lobby_task(o, 0x295, 8, 0);
@@ -219,31 +220,31 @@ void func_09ABF320_lobby_task(char *o) {
             func_09ABD0A0_lobby_task(o, 0x292, 8, 0);
             break;
         }
-        ++*(u8 *)(o + 0x1D5);
+        ++o->unk1D5;
         break;
     case 1:
-        *(u8 *)(o + 0x482) = 1;
-        *(s32 *)(o + 0x1F4) += *(s16 *)(o + 0x502);
-        if (--*(s16 *)(o + 0x504) <= 0) {
-            ++*(u8 *)(o + 0x1D5);
+        *(u8 *)((char *)o + 0x482) = 1;
+        o->unk1F4 += *(s16 *)((char *)o + 0x502);
+        if (--*(s16 *)((char *)o + 0x504) <= 0) {
+            ++o->unk1D5;
         }
         break;
     case 2:
-        *(u8 *)(o + 0x482) = 1;
+        *(u8 *)((char *)o + 0x482) = 1;
         if (func_09A9F6B0_lobby_task(pl, o) == 1) {
-            *(s32 *)(o + 0x414) = 16;
-            ++*(u8 *)(o + 0x1D5);
+            o->unk414 = 16;
+            ++o->unk1D5;
         }
         break;
     case 3:
-        *(u8 *)(o + 0x482) = 1;
-        if (--*(s32 *)(o + 0x414) <= 0) {
-            if (*(s8 *)(o + 0x4EA) == 1) {
-                *(s16 *)(o + 0x504) = 0;
+        *(u8 *)((char *)o + 0x482) = 1;
+        if (--o->unk414 <= 0) {
+            if (*(s8 *)((char *)o + 0x4EA) == 1) {
+                *(s16 *)((char *)o + 0x504) = 0;
             } else {
-                *(s16 *)(o + 0x504) = 10;
+                *(s16 *)((char *)o + 0x504) = 10;
             }
-            switch (*(u16 *)(o + 0x324)) {
+            switch (o->unk324) {
             case 0x295:
                 break;
             case 0x35B:
@@ -253,16 +254,16 @@ void func_09ABF320_lobby_task(char *o) {
                 func_09ABD0A0_lobby_task(o, 1, 10, 0);
                 break;
             }
-            ++*(u8 *)(o + 0x1D5);
+            ++o->unk1D5;
         }
         break;
     case 4:
-        *(u8 *)(o + 0x482) = 1;
-        *(s32 *)(o + 0x1F4) -= *(s16 *)(o + 0x502);
-        if (--*(s16 *)(o + 0x504) <= 0) {
-            path = *(Point **)(o + 0x4E0);
+        *(u8 *)((char *)o + 0x482) = 1;
+        o->unk1F4 -= *(s16 *)((char *)o + 0x502);
+        if (--*(s16 *)((char *)o + 0x504) <= 0) {
+            path = *(Point * *)((char *)o + 0x4E0);
             if (path != 0) {
-                pt = &path[*(s16 *)(o + 0x4D6)];
+                pt = &path[*(s16 *)((char *)o + 0x4D6)];
                 func_09ABD3B8_lobby_task(o, 0, pt->next);
             } else {
                 func_09ABD3B8_lobby_task(o, 0, 0x66);

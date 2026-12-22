@@ -1,4 +1,5 @@
 /* func_09D1C6A0_em82 (em82.ovl, ULES01213) */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -7,57 +8,57 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-extern f32 func_09AD84C0(char *self);
-extern void func_09AD9860(char *s, f32 a, f32 b, u16 flags);
-extern void func_09AC8690(char *arg0, s32 arg1, s32 arg2, u8 arg3);
+extern f32 func_09AD84C0(UnkObj_A *self);
+extern void func_09AD9860(UnkObj_A *s, f32 a, f32 b, u16 flags);
+extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
 
-void func_09D1C6A0_em82(char *p, s32 a1, u8 a2) {
+void func_09D1C6A0_em82(UnkObj_A *p, s32 a1, u8 a2) {
     s16 cur;
 
-    *(u8 *)(p + 0x280) = 0;
-    *(f32 *)(p + 0x4B0) = 1.0f;
+    p->unk280 = 0;
+    p->unk4B0 = 1.0f;
     switch ((u16)a1) {
     case 0:
-        cur = *(s16 *)(p + 0x2E4);
-        if (cur < (s16)(*(s16 *)(p + 0x41E) * func_09AD84C0(p))) {
+        cur = p->unk2E4;
+        if (cur < (s16)(p->unk41E * func_09AD84C0(p))) {
             a1 = 6;
             goto state6;
         }
         func_09AD9860(p, 1000.0f, 500.0f, 0);
-        if (*(u8 *)(p + 0x6DB) != 0 && *(u16 *)(p + 0x506) == 0) {
-            *(u8 *)(p + 0x637) = 0;
-            *(s32 *)(p + 0x414) = (*(u16 *)(p + 0x322) % 120 + 180) / 2;
+        if (p->unk6DB != 0 && p->unk506 == 0) {
+            p->unk637 = 0;
+            p->unk414 = (p->unk322 % 120 + 180) / 2;
         }
         break;
     case 1:
-        *(u8 *)(p + 0x4B5) = 1;
+        p->unk4B5 = 1;
         return;
     case 3:
-        if (*(u8 *)(p + 0x4B9) == 1) {
+        if (p->unk4B9 == 1) {
             a1 = 5;
         }
         break;
     case 2:
     case 10:
-        if (*(u16 *)(p + 0x50A) == 0) {
-            *(u8 *)(p + 0x637) = 0;
-            *(s32 *)(p + 0x414) = (*(u16 *)(p + 0x322) % 120 + 180) / 2;
+        if (p->unk50A == 0) {
+            p->unk637 = 0;
+            p->unk414 = (p->unk322 % 120 + 180) / 2;
         } else {
             func_09AD9860(p, 1000.0f, 500.0f, 2);
-            *(s32 *)(p + 0x414) = (s32)*(f32 *)(p + 0x76C) / 7;
+            p->unk414 = (s32)p->unk76C / 7;
         }
         break;
     case 6:
     state6:
-        if (*(u16 *)(p + 0x50A) == 0) {
-            *(u8 *)(p + 0x637) = 0;
-            *(s32 *)(p + 0x414) = (*(u16 *)(p + 0x322) % 120 + 180) / 2;
+        if (p->unk50A == 0) {
+            p->unk637 = 0;
+            p->unk414 = (p->unk322 % 120 + 180) / 2;
         } else {
-            func_09AD9860(p, *(f32 *)(p + 0x76C), 0.0f, 6);
-            *(s32 *)(p + 0x414) = (s32)*(f32 *)(p + 0x76C) / 7;
+            func_09AD9860(p, p->unk76C, 0.0f, 6);
+            p->unk414 = (s32)p->unk76C / 7;
         }
-        if (*(s32 *)(p + 0x414) > 300) {
-            *(s32 *)(p + 0x414) = 300;
+        if (p->unk414 > 300) {
+            p->unk414 = 300;
         }
         break;
     case 4:

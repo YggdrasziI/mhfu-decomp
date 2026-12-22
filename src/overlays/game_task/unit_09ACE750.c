@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09ACE750_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09ACE750_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
@@ -40,41 +41,41 @@ typedef struct Owner {
 extern s32 D_09A4F060;
 extern s32 func_088C7774(s32, s32);
 
-void func_09ACE750_game_task(char *p, u8 b) {
+void func_09ACE750_game_task(UnkObj_A *p, u8 b) {
     s32 i;
     char *q;
     Owner *o = (Owner *)p;
 
-    q = p;
+    q = (char *)p;
     i = 0;
     do {
         if (*(s16 *)(q + 0x6E8) == 0) {
             o->slot[i].active = 1;
             o->slot[i].b2 = b;
-            o->slot[i].pos[0] = *(f32 *)(p + 0x200);
-            o->slot[i].pos[1] = *(f32 *)(p + 0x204);
-            o->slot[i].pos[2] = *(f32 *)(p + 0x208);
-            o->slot[i].rot[0] = *(s32 *)(p + 0x1F0);
-            o->slot[i].rot[1] = *(s32 *)(p + 0x1F4);
-            o->slot[i].rot[2] = *(s32 *)(p + 0x1F8);
-            if (*(u8 *)(p + 0x6DB) != 0) {
-                o->slot[i].b36 = *(u8 *)(p + 0x6DF);
-                o->slot[i].b37 = *(u8 *)(p + 0x6E0);
+            o->slot[i].pos[0] = p->unk200;
+            o->slot[i].pos[1] = p->unk204;
+            o->slot[i].pos[2] = p->unk208;
+            o->slot[i].rot[0] = p->unk1F0;
+            o->slot[i].rot[1] = p->unk1F4;
+            o->slot[i].rot[2] = p->unk1F8;
+            if (p->unk6DB != 0) {
+                o->slot[i].b36 = *(u8 *)((char *)p + 0x6DF);
+                o->slot[i].b37 = *(u8 *)((char *)p + 0x6E0);
             } else {
-                o->slot[i].b36 = *(u8 *)(p + 0x298);
-                o->slot[i].b37 = *(u8 *)(p + 0x299);
-                if (*(u8 *)(p + 0x298) != 5) {
+                o->slot[i].b36 = p->unk298;
+                o->slot[i].b37 = p->unk299;
+                if (p->unk298 != 5) {
                     o->slot[i].active = 1;
                 } else {
                     o->slot[i].active = 0;
                 }
             }
-            o->slot[i].h3A = *(u16 *)(p + 0x6E6);
-            o->slot[i].b5 = *(u8 *)(p + 0x6E1);
-            o->slot[i].h8 = *(u16 *)(p + 0x6E2);
-            o->slot[i].h6 = *(u16 *)(p + 0x6E4);
-            o->slot[i].lo = func_088C7774(D_09A4F060, *(u16 *)(p + 0x29A));
-            o->slot[i].h38 = *(s32 *)(p + 0x414);
+            o->slot[i].h3A = *(u16 *)((char *)p + 0x6E6);
+            o->slot[i].b5 = *(u8 *)((char *)p + 0x6E1);
+            o->slot[i].h8 = *(u16 *)((char *)p + 0x6E2);
+            o->slot[i].h6 = *(u16 *)((char *)p + 0x6E4);
+            o->slot[i].lo = func_088C7774(D_09A4F060, p->unk29A);
+            o->slot[i].h38 = p->unk414;
             return;
         }
         i++;

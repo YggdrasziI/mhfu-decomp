@@ -8,11 +8,12 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 
+#include "unk_objects.h"
 #include "unk_records.h"
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
-void func_09AC9A20_game_task(char *e) {
-    *(s32 *)(e + 0x414) = ((UnkRec1D0_A *)(D_09BB89B0_game_task + *(u8 *)(e + 0x1E8)))->unk110[3];
-    *(u8 *)(e + 0x4B5) = 0;
+void func_09AC9A20_game_task(UnkObj_A *e) {
+    e->unk414 = ((UnkRec1D0_A *)(D_09BB89B0_game_task + e->unk1E8))->unk110[3];
+    e->unk4B5 = 0;
 }

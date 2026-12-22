@@ -1,6 +1,7 @@
 /* unit_09AD1AE8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AD1AE8_lobby_task.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef short s16;
@@ -34,10 +35,10 @@ extern const f32 D_09B08998_lobby_task;
 
 void func_09AD1AE8_lobby_task(char *self) {
     Vec pos;
-    char *other;
+    UnkObj_A *other;
 
     if (U8(0x1E4) == 0) {
-        other = func_09ADC408_lobby_task(D_09B23A98_lobby_task, 1);
+        other = (UnkObj_A *)func_09ADC408_lobby_task(D_09B23A98_lobby_task, 1);
         switch (U8(0x1D5)) {
         case 0:
             func_09ABE3A8_lobby_task(self);
@@ -48,7 +49,7 @@ void func_09AD1AE8_lobby_task(char *self) {
         case 4:
         case 7:
             if (func_08864348(196.0f, self + 0x80, 0) != 0) {
-                (*(u8 *)(other + 0x1D5))++;
+                (other->unk1D5)++;
                 F32(0x204) -= 500.0f;
                 U8(0x1D5)++;
             }
@@ -65,7 +66,7 @@ void func_09AD1AE8_lobby_task(char *self) {
             break;
         }
     } else {
-        other = func_09ADC408_lobby_task(D_09B23A98_lobby_task, 0);
+        other = (UnkObj_A *)func_09ADC408_lobby_task(D_09B23A98_lobby_task, 0);
         switch (U8(0x1D5)) {
         case 0:
             func_09ABE3A8_lobby_task(self);
@@ -91,14 +92,14 @@ void func_09AD1AE8_lobby_task(char *self) {
         case 3:
         case 6:
             if (func_08864348(28.0f, self + 0x80, 0) != 0) {
-                (*(u8 *)(other + 0x1D5))++;
+                (other->unk1D5)++;
                 F32(0x204) -= 500.0f;
                 U8(0x1D5)++;
             }
             break;
         case 9:
             if (func_08864348(72.0f, self + 0x80, 0) != 0) {
-                (*(u8 *)(other + 0x1D5))++;
+                (other->unk1D5)++;
                 func_09ABD108_lobby_task(self, 0x442, 4, 12, 0);
                 U8(0x1D5)++;
             }

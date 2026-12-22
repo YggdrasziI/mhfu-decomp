@@ -15,6 +15,7 @@ typedef unsigned char u8;
 extern char *D_089CC438;
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
+#include "unk_objects.h"
 #include "unk_records.h"
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
@@ -50,12 +51,12 @@ static inline u16 cur_id(u16 id) {
     return base_id(id);
 }
 
-u8 func_09ABE788_game_task(char *self, u16 id) {
+u8 func_09ABE788_game_task(UnkObj_A *self, u16 id) {
     u16 **tbl;
     u16 *e;
 
-    tbl = (u16 **)D_09BB89B0_game_task[*(u8 *)(self + 0x1E8)].unk1C4;
-    if (*(u16 *)(self + 0x29A) == id) {
+    tbl = (u16 **)D_09BB89B0_game_task[self->unk1E8].unk1C4;
+    if (self->unk29A == id) {
         return 1;
     }
     if (tbl == 0) {

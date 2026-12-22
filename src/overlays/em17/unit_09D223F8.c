@@ -1,6 +1,7 @@
 /* unit_09D223F8: module em17 (ULES01213)
  * Bounds (hypothesis): one function, func_09D223F8_em17.
  */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
@@ -12,12 +13,12 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern void func_08865E40(char *);
-extern void func_09AC5228(char *, s32, s32, s32);
-extern u16 func_09AC8AF0(char *, Vec *, Vec *);
-extern void func_09AC8CF8(char *, char *);
-extern void func_09ACF980(char *, char *, f32, f32);
-extern void func_09D1E7F8_em17(char *);
+extern void func_08865E40(UnkObj_A *);
+extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
+extern u16 func_09AC8AF0(UnkObj_A *, Vec *, Vec *);
+extern void func_09AC8CF8(UnkObj_A *, char *);
+extern void func_09ACF980(UnkObj_A *, char *, f32, f32);
+extern void func_09D1E7F8_em17(UnkObj_A *);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     asm {
@@ -37,33 +38,33 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
     return r;
 }
 
-void func_09D223F8_em17(char *p) {
-    char *q = p + 0x790;
+void func_09D223F8_em17(UnkObj_A *p) {
+    char *q = p->unk790;
     f32 d;
 
-    switch (*(u8 *)(p + 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) += 1;
-        *(u8 *)(p + 0x280) = 2;
-        *(s32 *)(p + 0x410) &= ~2;
+        p->unk1D5 += 1;
+        p->unk280 = 2;
+        p->unk410 &= ~2;
         *(s32 *)(q + 0x54) = 0x100;
         func_09AC5228(p, 0xF, 0, 0);
         *(u8 *)(q + 0x18) = 0;
         break;
     case 1:
-        *(s32 *)(q + 0x44) = func_09AC8AF0(p, (Vec *)(p + 0x200), (Vec *)(p + 0x5D0));
+        *(s32 *)(q + 0x44) = func_09AC8AF0(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
         *(s32 *)(q + 0x48) = 0;
         func_09ACF980(p, q + 0x40, 0.0f, 0.0f);
         func_09AC8CF8(p, q + 0x40);
-        d = vec_dist((Vec *)(p + 0x200), (Vec *)(p + 0x5D0));
-        if (--*(s32 *)(p + 0x414) <= 0 || d <= 10.0f * *(f32 *)(p + 0x248)) {
-            *(u8 *)(p + 0x1D5) += 1;
+        d = vec_dist((Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        if (--p->unk414 <= 0 || d <= 10.0f * p->unk248) {
+            p->unk1D5 += 1;
             func_08865E40(p);
             func_09D1E7F8_em17(p);
         }
         break;
     }
-    if (*(f32 *)(p + 0x204) < *(f32 *)(p + 0x2CC)) {
-        *(f32 *)(p + 0x204) = *(f32 *)(p + 0x2CC);
+    if (p->unk204 < p->unk2CC) {
+        p->unk204 = p->unk2CC;
     }
 }

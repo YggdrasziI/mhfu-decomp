@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_objects.h"
 
 typedef unsigned short u16;
 typedef int s32;
@@ -9,7 +10,7 @@ typedef float f32;
 
 extern s32 D_09A4F060;
 
-char *func_0886CEA8(s32 arg0, char *arg1) {
+char *func_0886CEA8(s32 arg0, UnkObj_A *arg1) {
     f32 temp_f0;
     f32 temp_f1;
     f32 temp_f2;
@@ -21,12 +22,12 @@ char *func_0886CEA8(s32 arg0, char *arg1) {
     var_a3 = 0;
     var_v0 = (char *) (D_09A4F060 + 4);
 loop_1:
-    if ((*(u16 *)(var_v0 + 0x10) != 0xFFFF) && (*(u16 *)(var_v0 + 0x18) == *(u16 *)(arg1 + 0x29A))) {
+    if ((*(u16 *)(var_v0 + 0x10) != 0xFFFF) && (*(u16 *)(var_v0 + 0x18) == arg1->unk29A)) {
         temp_f2 = *(f32 *)(var_v0 + 4);
-        temp_f1 = *(f32 *)(arg1 + 0x204);
+        temp_f1 = arg1->unk204;
         if ((temp_f1 >= (temp_f2 - 200.0f)) && (temp_f1 < (100.0f + temp_f2))) {
-            temp_f3 = *(f32 *)(arg1 + 0x200) - *(f32 *)var_v0;
-            temp_f0 = *(f32 *)(arg1 + 0x208) - *(f32 *)(var_v0 + 8);
+            temp_f3 = arg1->unk200 - *(f32 *)var_v0;
+            temp_f0 = arg1->unk208 - *(f32 *)(var_v0 + 8);
             temp_f2_2 = *(f32 *)(var_v0 + 0xC);
             if ((temp_f2_2 * temp_f2_2) >= ((temp_f3 * temp_f3) + (temp_f0 * temp_f0))) {
                 return var_v0;

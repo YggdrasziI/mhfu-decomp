@@ -1,6 +1,8 @@
 /* unit_09D1FB28: module em40 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1FB28_em40.
  */
+#include "unk_objects.h"
+
 /* func_09D1FB28_em40 (em40.ovl, ULES01213) */
 #pragma optimize_for_size off
 
@@ -39,13 +41,13 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
     return r;
 }
 
-extern void func_09AC5228(char *, s32, s32, s32);
-extern void func_09AD9B50(char *, u16, s32);
-extern void func_09ACF980(char *, char *, f32, f32);
-extern void func_09AC8CF8(char *, char *);
-extern void func_09D1C880_em40(char *, s32);
-extern void func_08865E40(char *);
-extern void func_09D1CDD8_em40(char *, s32);
+extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
+extern void func_09AD9B50(UnkObj_A *, u16, s32);
+extern void func_09ACF980(UnkObj_A *, char *, f32, f32);
+extern void func_09AC8CF8(UnkObj_A *, char *);
+extern void func_09D1C880_em40(UnkObj_A *, s32);
+extern void func_08865E40(UnkObj_A *);
+extern void func_09D1CDD8_em40(UnkObj_A *, s32);
 
 static inline f32 dist_xz(Vec *a, Vec *b) {
     Vec ta;
@@ -58,36 +60,36 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-void func_09D1FB28_em40(char *o) {
-    char *p = o + 0x790;
-    u8 st = *(u8 *)(o + 0x1D5);
+void func_09D1FB28_em40(UnkObj_A *o) {
+    char *p = o->unk790;
+    u8 st = o->unk1D5;
     f32 d;
 
     switch (st) {
     case 0:
-        *(u8 *)(o + 0x1D5) = st + 1;
-        *(u8 *)(o + 0x280) = 2;
-        *(u32 *)(o + 0x410) &= ~2;
+        o->unk1D5 = st + 1;
+        o->unk280 = 2;
+        *(u32 *)((char *)o + 0x410) &= ~2;
         *(s32 *)(p + 0x44) = 0x100;
         func_09AC5228(o, 0xF, 0, 0);
         *(u8 *)(p + 0x18) = 0;
         break;
     case 1:
         func_09AD9B50(o, *(u16 *)(p + 0x44), 1);
-        *(s32 *)(p + 0x34) = *(s32 *)(o + 0x1F4);
+        *(s32 *)(p + 0x34) = o->unk1F4;
         *(s32 *)(p + 0x38) = 0;
         func_09ACF980(o, p + 0x30, 0.0f, 0.0f);
         func_09AC8CF8(o, p + 0x30);
         func_09D1C880_em40(o, 1);
-        d = dist_xz((Vec *)(o + 0x200), (Vec *)(o + 0x5D0));
-        if (--*(s32 *)(o + 0x414) <= 0 || d <= 10.0f * *(f32 *)(o + 0x248)) {
-            *(u8 *)(o + 0x1D5) += 1;
+        d = dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0);
+        if (--o->unk414 <= 0 || d <= 10.0f * o->unk248) {
+            o->unk1D5 += 1;
             func_08865E40(o);
             func_09D1CDD8_em40(o, 0);
         }
         break;
     }
-    if (*(f32 *)(o + 0x204) < *(f32 *)(o + 0x2CC)) {
-        *(f32 *)(o + 0x204) = *(f32 *)(o + 0x2CC);
+    if (o->unk204 < o->unk2CC) {
+        o->unk204 = o->unk2CC;
     }
 }

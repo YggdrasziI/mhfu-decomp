@@ -1,4 +1,5 @@
 /* func_09D22CC8_em40 (em40.ovl, ULES01213) */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -14,14 +15,14 @@ typedef struct Vec {
 extern char *D_089CC438;
 extern char *D_09C18FD0;
 
-extern s32 func_09AD95B8(char *, u16, u16, u16, u16);
-extern void func_09AC5228(char *, s32, s32, s32);
+extern s32 func_09AD95B8(UnkObj_A *, u16, u16, u16, u16);
+extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern s32 func_08864408(f32, char *, s32);
 extern s32 func_08864348(char *, s32, float);
-extern void func_09C8A430(float, char *, s32, s32);
-extern void func_09C7F280(char *, s32, s32, s32);
-extern void func_09B63D30(char *, char *, s32, s32, s32, s32, s32);
-extern void func_09D1CDC8_em40(char *);
+extern void func_09C8A430(float, UnkObj_A *, s32, s32);
+extern void func_09C7F280(UnkObj_A *, s32, s32, s32);
+extern void func_09B63D30(char *, UnkObj_A *, s32, s32, s32, s32, s32);
+extern void func_09D1CDC8_em40(UnkObj_A *);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     asm {
@@ -43,84 +44,84 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
 
 #define ANG(d) (u16)(s32)(0.5f + 65536.0f * (f32)(d) / 360.0f)
 
-void func_09D22CC8_em40(char *self) {
+void func_09D22CC8_em40(UnkObj_A *self) {
     f32 d;
     u8 s;
 
-    s = *(u8 *)(self + 0x1D5);
+    s = self->unk1D5;
     switch (s) {
     case 0:
-        *(u8 *)(self + 0x1D5) = s + 1;
-        *(u8 *)(self + 0x280) = 0;
+        self->unk1D5 = s + 1;
+        self->unk280 = 0;
         break;
     case 1:
         if (func_09AD95B8(self, 0xE38, 3, 6, 5)) {
-            (*(u8 *)(self + 0x1D5))++;
-            *(s32 *)(self + 0x410) &= ~2;
+            (self->unk1D5)++;
+            self->unk410 &= ~2;
             func_09AC5228(self, 0x69, 0, 0);
         }
         break;
     case 2:
-        d = vec_dist((Vec *)(self + 0x200), (Vec *)(self + 0x5D0));
-        if (func_08864408(256.0f, self + 0x80, 0) && !func_08864408(316.0f, self + 0x80, 0)) {
+        d = vec_dist((Vec *)&self->unk200, (Vec *)&self->unk5D0);
+        if (func_08864408(256.0f, self->unk80, 0) && !func_08864408(316.0f, self->unk80, 0)) {
             if ((*(u16 *)(D_089CC438 + 0x1C) & 3) == 0) {
                 func_09C8A430(1.0f, self, 0x1A, 1);
             }
         }
-        if (func_08864348(self + 0x80, 0, 78.0f)) {
+        if (func_08864348(self->unk80, 0, 78.0f)) {
             func_09C7F280(self, 0x24, 1, 0);
             func_09C7F280(self, 0x24, 2, 0);
-            if ((s32)(*(u8 *)(self + 0x1E8) == 0x28) == 1) {
+            if ((s32)(self->unk1E8 == 0x28) == 1) {
                 if (d <= 1800.0f) {
-                    func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0xFA51, ANG((*(u16 *)(self + 0x322) & 1) * 2));
+                    func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0xFA51, ANG((self->unk322 & 1) * 2));
                 } else if (d <= 2800.0f) {
-                    func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0xFB07, ANG((*(u16 *)(self + 0x322) & 1) * 2));
+                    func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0xFB07, ANG((self->unk322 & 1) * 2));
                 } else if (d <= 3800.0f) {
-                    func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0xFC73, ANG((*(u16 *)(self + 0x322) & 1) * 2));
+                    func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0xFC73, ANG((self->unk322 & 1) * 2));
                 } else {
-                    func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0xFBBD, ANG((*(u16 *)(self + 0x322) & 1) * 2));
+                    func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0xFBBD, ANG((self->unk322 & 1) * 2));
                 }
             } else {
-                func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, ANG((*(u16 *)(self + 0x322) & 1) * 2 - 6), 0);
+                func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, ANG((self->unk322 & 1) * 2 - 6), 0);
             }
         }
-        if (func_08864348(self + 0x80, 0, 120.0f)) {
+        if (func_08864348(self->unk80, 0, 120.0f)) {
             func_09C7F280(self, 0x24, 1, 0);
             func_09C7F280(self, 0x24, 2, 0);
-            if ((s32)(*(u8 *)(self + 0x1E8) == 0x28) == 1) {
+            if ((s32)(self->unk1E8 == 0x28) == 1) {
                 if (d <= 1800.0f) {
-                    func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0xFA51, ANG((*(u16 *)(self + 0x322) & 1) * 2));
+                    func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0xFA51, ANG((self->unk322 & 1) * 2));
                 } else if (d <= 2800.0f) {
-                    func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0xFB07, ANG((*(u16 *)(self + 0x322) & 1) * 2));
+                    func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0xFB07, ANG((self->unk322 & 1) * 2));
                 } else if (d <= 3800.0f) {
-                    func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0xFC73, ANG((*(u16 *)(self + 0x322) & 1) * 2));
+                    func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0xFC73, ANG((self->unk322 & 1) * 2));
                 } else {
-                    func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0xFB07, ANG((*(u16 *)(self + 0x322) & 1) * 2));
+                    func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0xFB07, ANG((self->unk322 & 1) * 2));
                 }
             } else {
-                func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, ANG((*(u16 *)(self + 0x322) & 1) * 2 - 5), 0xFDDF);
+                func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, ANG((self->unk322 & 1) * 2 - 5), 0xFDDF);
             }
         }
-        if (func_08864348(self + 0x80, 0, 164.0f)) {
+        if (func_08864348(self->unk80, 0, 164.0f)) {
             func_09C7F280(self, 0x24, 1, 0);
             func_09C7F280(self, 0x24, 2, 0);
-            if ((s32)(*(u8 *)(self + 0x1E8) == 0x28) == 1) {
+            if ((s32)(self->unk1E8 == 0x28) == 1) {
                 if (d <= 1800.0f) {
-                    func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0xFA51, ANG((*(u16 *)(self + 0x322) & 1) * 2));
+                    func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0xFA51, ANG((self->unk322 & 1) * 2));
                 } else if (d <= 2800.0f) {
-                    func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0xFB07, ANG((*(u16 *)(self + 0x322) & 1) * 2));
+                    func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0xFB07, ANG((self->unk322 & 1) * 2));
                 } else if (d <= 3800.0f) {
-                    func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0xFC73, ANG((*(u16 *)(self + 0x322) & 1) * 2));
+                    func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0xFC73, ANG((self->unk322 & 1) * 2));
                 } else {
-                    func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0xFB07, ANG((*(u16 *)(self + 0x322) & 1) * 2));
+                    func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0xFB07, ANG((self->unk322 & 1) * 2));
                 }
             } else {
-                func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, ANG((*(u16 *)(self + 0x322) & 1) * 2 - 6), 0x222);
+                func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, ANG((self->unk322 & 1) * 2 - 6), 0x222);
             }
         }
-        if ((s32)((*(u16 *)(self + 0xBC) & 1) != 0) == 0) {
-            (*(u8 *)(self + 0x1D5))++;
-            *(s32 *)(self + 0x410) &= ~2;
+        if ((s32)((self->unkBC & 1) != 0) == 0) {
+            (self->unk1D5)++;
+            self->unk410 &= ~2;
             func_09D1CDC8_em40(self);
         }
         break;

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AC0CC8_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AC0CC8_game_task (game_task.ovl, ULES01213)
  *
@@ -22,8 +23,8 @@ static inline s32 flag_bit0(char *o) {
 extern s32 D_09A4F0C4;
 extern char *D_09D19760;
 extern char *func_088DCEBC(s32, s32);
-extern s32 func_08865C88(char *, s32);
-extern s32 func_09C33678(char *, char *);
+extern s32 func_08865C88(UnkObj_A *, s32);
+extern s32 func_09C33678(char *, UnkObj_A *);
 extern u8 *func_09AB7628_game_task(char *self, u8 *p, s32 a2, s32 a3);
 extern u8 *func_09AB7758_game_task(char *self, u8 *p);
 extern u8 *func_09AB8938_game_task(char *self, u8 *p, s32 a2);
@@ -32,7 +33,7 @@ extern u8 *func_09AB8938_game_task(char *self, u8 *p, s32 a2);
 u8 *func_09AC0CC8_game_task(char *self, u8 *p) {
     s8 n;
     u8 found;
-    char *o;
+    UnkObj_A *o;
     s8 i;
     s8 cnt;
     u8 *bp;
@@ -46,10 +47,10 @@ u8 *func_09AC0CC8_game_task(char *self, u8 *p) {
         found = 0;
         bp = buf;
         for (; i < 4; i++) {
-            o = func_088DCEBC(D_09A4F0C4, i);
-            if (o != 0 && *(u8 *)(o + 0x1E8) != 0xC
-                && (u8)((*(s32 *)(o + 4) & 1) != 0) != 0
-                && *(u16 *)(self + 0x29A) == *(u16 *)(o + 0x29A)) {
+            o = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, i);
+            if (o != 0 && o->unk1E8 != 0xC
+                && (u8)((*(s32 *)((char *)o + 4) & 1) != 0) != 0
+                && *(u16 *)(self + 0x29A) == o->unk29A) {
                 cnt++;
                 if (cnt > 1) {
                     found = 0;

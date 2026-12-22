@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09ADA730_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09ADA730_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -52,7 +53,7 @@ extern char *D_089CC438;
 extern char *D_09C121B0_game_task;
 
 extern char *func_09AB2958_game_task(char *, Param *);
-extern Mtx *func_08865F68(char *, s32);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 
 static inline void mtx_copy(Mtx *dst, Mtx *src) {
     asm {
@@ -96,7 +97,7 @@ static inline void fsqrt(f32 *src, f32 *dst) {
     }
 }
 
-void func_09ADA730_game_task(char *p) {
+void func_09ADA730_game_task(UnkObj_A *p) {
     Param prm;
     f32 sq;
     f32 d;
@@ -105,14 +106,14 @@ void func_09ADA730_game_task(char *p) {
     char *c;
     char *g = D_089CC438;
 
-    if (*(u16 *)(p + 0x29A) != *(u16 *)(g + 0x6AF0E)) {
+    if (p->unk29A != *(u16 *)(g + 0x6AF0E)) {
         return;
     }
     prm.type = 0x38;
     prm.h2 = 1;
     prm.h32 = -1;
     prm.h30 = 100;
-    prm.b5 = *(s8 *)(p + 0x4BC);
+    prm.b5 = *(s8 *)((char *)p + 0x4BC);
     prm.h2C = -1;
     prm.b6 = 1;
     c = func_09AB2958_game_task(D_09C121B0_game_task, &prm);
@@ -132,6 +133,6 @@ void func_09ADA730_game_task(char *p) {
     sq = m.r[3].x * m.r[3].x + m.r[3].z * m.r[3].z;
     fsqrt(&sq, &d);
     *(s32 *)(c + 0x1F0) = 0;
-    *(s32 *)(c + 0x1F4) = *(s32 *)(p + 0x1F4);
+    *(s32 *)(c + 0x1F4) = p->unk1F4;
     *(s32 *)(c + 0x1F8) = 0;
 }

@@ -1,3 +1,5 @@
+#include "unk_objects.h"
+
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -8,11 +10,11 @@ typedef struct Vec {
 } __attribute__((aligned(16))) Vec;
 
 extern char *D_09C18FD0;
-extern void func_09AC5228(char *, s32, s32, s32);
-extern char *func_08865F68(char *, s32);
-extern void func_09B63C58(char *, char *, Vec *, s32);
-extern void func_09AD7A08(char *, char *, s32);
-extern void func_09D1FAB0_em14(char *);
+extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
+extern char *func_08865F68(UnkObj_A *, s32);
+extern void func_09B63C58(char *, UnkObj_A *, Vec *, s32);
+extern void func_09AD7A08(UnkObj_A *, char *, s32);
+extern void func_09D1FAB0_em14(UnkObj_A *);
 
 static inline void vec_xform(char *mtx, Vec *src, Vec *dst) {
     asm {
@@ -26,18 +28,18 @@ static inline void vec_xform(char *mtx, Vec *src, Vec *dst) {
     }
 }
 
-void func_09D1FD80_em14(char *p) {
+void func_09D1FD80_em14(UnkObj_A *p) {
     Vec off;
     Vec pos;
     char *m;
 
-    switch (*(u8 *)(p + 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
-        (*(u8 *)(p + 0x1D5))++;
-        *(u8 *)(p + 0x280) = 0;
-        *(s32 *)(p + 0x410) &= ~2;
+        (p->unk1D5)++;
+        p->unk280 = 0;
+        p->unk410 &= ~2;
         func_09AC5228(p, 0x72, 0, 0);
-        *(s32 *)(p + 0x414) = 0xF0;
+        p->unk414 = 0xF0;
         break;
     case 1:
         off.y = 270.0f;
@@ -52,17 +54,17 @@ void func_09D1FD80_em14(char *p) {
         pos.y += off.y;
         pos.z += off.z;
         func_09B63C58(D_09C18FD0, p, &pos, 8);
-        func_09AD7A08(p, p + 0x200, 0);
-        (*(u8 *)(p + 0x1D5))++;
+        func_09AD7A08(p, (char *)&p->unk200, 0);
+        (p->unk1D5)++;
     case 2:
-        if (--*(s32 *)(p + 0x414) == 0) {
-            (*(u8 *)(p + 0x1D5))++;
+        if (--p->unk414 == 0) {
+            (p->unk1D5)++;
             func_09AC5228(p, 0x73, 0, 0);
         }
         break;
     case 3:
-        if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
-            (*(u8 *)(p + 0x1D5))++;
+        if ((s32)((p->unkBC & 1) != 0) == 0) {
+            (p->unk1D5)++;
             func_09D1FAB0_em14(p);
         }
         break;

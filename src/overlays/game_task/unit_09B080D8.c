@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B080D8_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B080D8_game_task (game_task.ovl, ULES01213)
  *
@@ -22,10 +23,10 @@ typedef struct Vec {
 extern char *D_09C121B0_game_task;
 
 extern s32 func_08864408(f32, char *, s32);
-extern void func_09AC5228_game_task(char *, s32, s32, s32);
+extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern s32 func_09AB34A0_game_task(char *list, char *item);
 extern void func_09AB3460_game_task(char *s, char *id);
-extern void func_09B0DDC8_game_task(char *);
+extern void func_09B0DDC8_game_task(UnkObj_A *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -45,25 +46,25 @@ static inline u8 flag_bc(char *o) {
     return (*(u16 *)(o + 0xBC) & 1) != 0;
 }
 
-void func_09B080D8_game_task(char *o, char *s) {
-    u8 st = *(u8 *)(o + 0x1D5);
+void func_09B080D8_game_task(UnkObj_A *o, char *s) {
+    u8 st = o->unk1D5;
 
     switch (st) {
     case 0:
-        *(u8 *)(o + 0x1D5) = st + 1;
+        o->unk1D5 = st + 1;
         func_09AC5228_game_task(o, 0x33, 0, 0);
         break;
     case 1:
-        if (func_08864408(40.0f, o + 0x80, 0) != 0) {
-            vec_set((Vec *)(s + 0x40), *(f32 *)(o + 0x200), *(f32 *)(o + 0x204),
-                    *(f32 *)(o + 0x208), 1.0f);
+        if (func_08864408(40.0f, o->unk80, 0) != 0) {
+            vec_set((Vec *)(s + 0x40), o->unk200, o->unk204,
+                    o->unk208, 1.0f);
             *(s32 *)(s + 0x50) = 0x447A0000; /* 1000.0f */
-            *(u16 *)(s + 0x58) = *(u16 *)(o + 0x29A);
+            *(u16 *)(s + 0x58) = o->unk29A;
             *(u8 *)(s + 0x56) = 0;
             func_09AB34A0_game_task(D_09C121B0_game_task, s + 0x40);
             *(u8 *)(s + 0x6E) = 1;
         }
-        if (!flag_bc(o)) {
+        if (!flag_bc((char *)o)) {
             if (*(u8 *)(s + 0x6E) != 0) {
                 func_09AB3460_game_task(D_09C121B0_game_task, s + 0x40);
                 *(u8 *)(s + 0x6E) = 0;

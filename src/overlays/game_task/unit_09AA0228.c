@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AA0228_game_task.
  */
+#include "unk_objects.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -12,26 +13,26 @@ typedef short s16;
 extern char *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_09C18FD0_game_task;
-extern void func_09A6F4C0_game_task(char *obj, s32 arg1, s16 a, s16 b);
-extern void func_088D5C74(char *, s32, s32, s32);
-extern void func_08865CEC(char *arg0, s16 arg1);
+extern void func_09A6F4C0_game_task(UnkObj_A *obj, s32 arg1, s16 a, s16 b);
+extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
+extern void func_08865CEC(UnkObj_A *arg0, s16 arg1);
 extern s32 func_088568AC(char *, u16);
-extern s32 func_088D72A4(char *, u16, s16, s32);
-extern void func_09B64CF8_game_task(char *, char *, s32);
-extern void func_09A67778_game_task(char *, u16, s32, s32);
-extern void func_09A677F8_game_task(char *, s32, s32, s32);
-extern void func_09AAD0F0_game_task(char *);
+extern s32 func_088D72A4(UnkObj_A *, u16, s16, s32);
+extern void func_09B64CF8_game_task(char *, UnkObj_A *, s32);
+extern void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
+extern void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
+extern void func_09AAD0F0_game_task(UnkObj_A *);
 
-void func_09AA0228_game_task(char *p) {
-    *(s16 *)(p + 0x2BA) = 2;
-    switch (*(u8 *)(p + 0x1D5)) {
+void func_09AA0228_game_task(UnkObj_A *p) {
+    p->unk2BA = 2;
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) += 1;
+        p->unk1D5 += 1;
         func_09A6F4C0_game_task(p, 0, 0, 0);
         func_088D5C74(p, 0x19E, 0, 0x42);
         func_08865CEC(p, 0);
-        *(s32 *)(p + 0x414) = 60;
-        if ((s32)(*(u16 *)(p + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) == 1) {
+        p->unk414 = 60;
+        if ((s32)(p->unk1E6 == *(u8 *)(D_089CC438 + 0x28)) == 1) {
             if (func_088568AC(D_089CC438, 0x369) == 0) {
                 return;
             }
@@ -41,8 +42,8 @@ void func_09AA0228_game_task(char *p) {
         break;
     case 1:
     default:
-        if ((s32)(*(u16 *)(p + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) == 1) {
-            if (--*(s32 *)(p + 0x414) == 0) {
+        if ((s32)(p->unk1E6 == *(u8 *)(D_089CC438 + 0x28)) == 1) {
+            if (--p->unk414 == 0) {
                 if (func_088568AC(D_089CC438, 0x369) > 0) {
                     func_09A67778_game_task(p, 0, 0x7A, 0xC);
                 } else {

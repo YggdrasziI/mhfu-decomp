@@ -5,7 +5,7 @@
  * +0x244..+0x258; names are hypotheses). Built for speed (float constants as
  * lui/ori).
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -15,11 +15,11 @@ typedef float f32;
 
 extern char D_09BF54C0_game_task[];
 
-extern void func_08865E40(char *);
-extern void func_09B4E4C8_game_task(char *o, u8 k);
-extern void func_09B4E3C8_game_task(char *o, void *lim);
-extern void func_09B4E768_game_task(char *o);
-extern s32 func_09B4E2F0_game_task(char *o);
+extern void func_08865E40(UnkObj_A *);
+extern void func_09B4E4C8_game_task(UnkObj_A *o, u8 k);
+extern void func_09B4E3C8_game_task(UnkObj_A *o, void *lim);
+extern void func_09B4E768_game_task(UnkObj_A *o);
+extern s32 func_09B4E2F0_game_task(UnkObj_A *o);
 
 static inline f32 vfabs(f32 x) {
     f32 r;
@@ -34,42 +34,42 @@ static inline f32 vfabs(f32 x) {
 }
 
 /* func_09B4ECC0_game_task (game_task.ovl, ULES01213) */
-void func_09B4ECC0_game_task(char *o) {
-    *(u8 *)(o + 0x7CA) = 1;
-    switch (*(u8 *)(o + 0x1D5)) {
+void func_09B4ECC0_game_task(UnkObj_A *o) {
+    *(u8 *)((char *)o + 0x7CA) = 1;
+    switch (o->unk1D5) {
     case 0:
-        *(u8 *)(o + 0x1D5) += 1;
-        if (*(u8 *)(o + 0x280) == 0) {
+        o->unk1D5 += 1;
+        if (o->unk280 == 0) {
             func_08865E40(o);
-            *(s32 *)(o + 0x414) = 10;
+            o->unk414 = 10;
             break;
         }
-        *(s32 *)(o + 0x414) = 0;
+        o->unk414 = 0;
     case 1:
-        if (--*(s32 *)(o + 0x414) <= 0) {
-            *(u8 *)(o + 0x1D5) += 1;
-            *(u8 *)(o + 0x280) = 2;
-            *(s32 *)(o + 0x414) = (*(u16 *)(o + 0x322) & 3) * 8 + 30;
-            *(f32 *)(o + 0x254) = 0.777f;
-            *(f32 *)(o + 0x258) = 0.55f;
+        if (--o->unk414 <= 0) {
+            o->unk1D5 += 1;
+            o->unk280 = 2;
+            o->unk414 = (o->unk322 & 3) * 8 + 30;
+            o->unk254 = 0.777f;
+            o->unk258 = 0.55f;
         }
         break;
     case 2:
         func_09B4E4C8_game_task(o, 0);
         func_09B4E3C8_game_task(o, D_09BF54C0_game_task);
-        if (--*(s32 *)(o + 0x414) > 0) {
+        if (--o->unk414 > 0) {
             break;
         }
-        *(u8 *)(o + 0x1D5) += 1;
-        *(f32 *)(o + 0x258) = 0.0f;
-        *(f32 *)(o + 0x254) = 0.0f;
+        o->unk1D5 += 1;
+        o->unk258 = 0.0f;
+        o->unk254 = 0.0f;
     case 3:
-        *(f32 *)(o + 0x244) *= 0.876f;
-        *(f32 *)(o + 0x248) *= 0.876f;
-        if (vfabs(*(f32 *)(o + 0x244)) < 0.05f) {
-            *(u8 *)(o + 0x1D5) += 1;
-            *(f32 *)(o + 0x248) = 0.0f;
-            *(f32 *)(o + 0x244) = 0.0f;
+        o->unk244 *= 0.876f;
+        o->unk248 *= 0.876f;
+        if (vfabs(o->unk244) < 0.05f) {
+            o->unk1D5 += 1;
+            o->unk248 = 0.0f;
+            o->unk244 = 0.0f;
             func_09B4E768_game_task(o);
             return;
         }

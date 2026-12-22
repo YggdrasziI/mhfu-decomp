@@ -1,27 +1,29 @@
 /* unit_09D2D3F0: module em01 (ULES01213)
  * Bounds (hypothesis): one function, func_09D2D3F0_em01.
  */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-extern void func_09ACC3A0(char *p);
-extern void func_09ACC480(char *p);
-extern void func_09ACC558(char *p);
-extern void func_09ACC640(char *p);
-extern void func_09ACC7B8(char *p);
-extern void func_09ACC930(char *p);
-extern void func_09ACF5C8(char *p);
-extern void func_09ACF688(char *p);
-extern void func_09AD8780(char *p, s32 a);
-extern void func_09AC8690(char *arg0, s32 arg1, s32 arg2, u8 arg3);
+extern void func_09ACC3A0(UnkObj_A *p);
+extern void func_09ACC480(UnkObj_A *p);
+extern void func_09ACC558(UnkObj_A *p);
+extern void func_09ACC640(UnkObj_A *p);
+extern void func_09ACC7B8(UnkObj_A *p);
+extern void func_09ACC930(UnkObj_A *p);
+extern void func_09ACF5C8(UnkObj_A *p);
+extern void func_09ACF688(UnkObj_A *p);
+extern void func_09AD8780(UnkObj_A *p, s32 a);
+extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
 
-void func_09D2D3F0_em01(char *p, s32 a1, u8 a2) {
-    *(f32 *)(p + 0x4B0) = 1.0f;
+void func_09D2D3F0_em01(UnkObj_A *p, s32 a1, u8 a2) {
+    p->unk4B0 = 1.0f;
     switch ((u16)a1) {
     case 0x1:
-        if (*(u8 *)(p + 0x4B9) == 1) {
+        if (p->unk4B9 == 1) {
             a1 = 0x11;
         }
         break;
@@ -59,12 +61,12 @@ void func_09D2D3F0_em01(char *p, s32 a1, u8 a2) {
         func_09ACC930(p);
         break;
     case 0x23:
-        *(u8 *)(p + 0x5F2) = 0;
+        *(u8 *)((char *)p + 0x5F2) = 0;
         break;
     case 0x28:
         func_09AD8780(p, 10000);
         break;
     }
-    *(u8 *)(p + 0x280) = 0;
+    p->unk280 = 0;
     func_09AC8690(p, 0, a1, a2);
 }
