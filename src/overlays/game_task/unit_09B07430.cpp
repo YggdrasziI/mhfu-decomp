@@ -2,10 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B07430_game_task.
  *
- * NonMatching for the report: the code is identical; only the jump table name
- * differs (the compiler's own table against jtbl_09C0DD20_game_task, still in
- * the data unit unit_09C0DD20). It will own that table (19 words + 1 zero
- * word) once it is linked.
+ * Owns jump table jtbl_09C0DD20_game_task (19 words + 1 zero word).
  *
  * The inlined id mapping on +0x29A passes the id twice and needs
  * `#pragma opt_dead_assignments off` and a `const s32 &` parameter in

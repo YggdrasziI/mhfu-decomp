@@ -79,7 +79,7 @@ segments:
       - [0x1358, cpp, overlays/em82/unit_09D1B4D8]
       - [0x1398, c, overlays/em82/unit_09D1B518]
       - [0x13A0, c, overlays/em82/unit_09D1B520]
-      - [0x1468, asm, text_09D1B5E8]
+      - [0x1468, cpp, overlays/em82/unit_09D1B5E8]
       - [0x2088, c, overlays/em82/unit_09D1C208]
       - [0x2150, c, overlays/em82/unit_09D1C2D0]
       - [0x2368, c, overlays/em82/unit_09D1C4E8]
@@ -244,7 +244,8 @@ segments:
       - [0x16BA0, .data, overlays/em82/unit_09D24420]  # initialised local arrays 0x09D30D20 (16 bytes) and 0x09D30D30 (8 bytes)
       - [0x16BB8, .data, overlays/em82/unit_09D30D38]
       - { start: 0x1DB00, type: .rodata, name: overlays/em82/unit_09D1A428, linker_section_order: .data }  # jump table
-      - [0x1DB20, .data, overlays/em82/unit_09D37CA0]
+      - { start: 0x1DB20, type: .rodata, name: overlays/em82/unit_09D1B5E8, linker_section_order: .data }  # jump tables
+      - [0x1DB8C, .data, overlays/em82/unit_09D37D0C]
       - { start: 0x1DB90, type: .rodata, name: overlays/em82/unit_09D1C208, linker_section_order: .data }  # jump table
       - { start: 0x1DBB0, type: .rodata, name: overlays/em82/unit_09D1C2D0, linker_section_order: .data }  # jump table
       - { start: 0x1DBD0, type: .rodata, name: overlays/em82/unit_09D1C6A0, linker_section_order: .data }  # jump table

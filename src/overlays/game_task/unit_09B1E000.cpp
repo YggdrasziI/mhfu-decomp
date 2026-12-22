@@ -1,11 +1,12 @@
 /* unit_09B1E000: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B1E000_game_task.
  * Owns the jump tables 0x09C0E4F8 (8 words) and 0x09C0E518 (19 words).
- * NonMatching (99.91 %): registers only, in the two inlined id mappings: the
- * id loaded from +0x29A is in a2 instead of a3, and the last fallback copies
- * v0 instead of a3. The inlines pass the id several times: found by search, a
- * matching device, not evidence of the original source.
+ * The inlined id mappings on +0x29A pass the id twice and need
+ * `#pragma opt_dead_assignments off` and a `const s32 &` parameter in
+ * base_id: found by search, a matching device, not evidence of the
+ * original source.
  */
+#pragma opt_dead_assignments off
 #pragma opt_rebuildconditionals off
 
 typedef signed char s8;
@@ -190,7 +191,7 @@ static inline s32 cur_flag(char *g) {
     return 1;
 }
 
-static inline u16 base_id(char *g, u32 id, const u16 & d, s32 e) {
+static inline u16 base_id(char *g, u32 id, const u16 & d, const s32 & e) {
     s32 f = cur_flag(g);
     if (f == D_09CE5008[d]) {
         return d;
@@ -204,7 +205,7 @@ static inline u16 conv_id(u16 id, s32 e) {
     if (e == 0xFFFF) {
         return id;
     }
-    return base_id(g, e, id, e);
+    return base_id(g, id, id, e);
 }
 
 extern "C" void func_09B1E000_game_task(VObj *p) {

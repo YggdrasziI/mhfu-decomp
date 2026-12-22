@@ -2,10 +2,10 @@
  * Bounds (hypothesis): one function, func_09D1B5E8_em82.
  * Owns jump tables jtbl_09D37CA0_em82 (8 words) and jtbl_09D37CC0_em82
  * (19 words + 1 zero word). C++ for the virtual call.
- * NonMatching (99.86 %): register allocation in the fallback of the inlined
- * conv_id/base_id/map_id chain on +0x29A (two copies). The const reference
- * parameter passes the id twice: a matching device found by search, not
- * evidence of the original source.
+ * The inlined conv_id/base_id/map_id chain on +0x29A (two copies, one id
+ * copy each) passes the id twice and needs `#pragma opt_dead_assignments off`
+ * and a `const s32 &` parameter in base_id: found by search, a matching
+ * device, not evidence of the original source.
  */
 #pragma exceptions off
 #pragma opt_rebuildconditionals off
@@ -113,14 +113,14 @@ static inline s32 flag20(VObj *p) {
     return (W(p, 0x638) & 0x20) != 0;
 }
 
-static inline u16 map_id(s32 id, const u16 &d) {
-    u32 v;
+static inline u16 map_id(s32 id, const u16 & d, s32 e) {
+    u16 v;
 
-    if (id == 0xFFFF) {
-        return id;
+    if (e == 0xFFFF) {
+        return d;
     }
     v = D_09CE5220[d];
-    return (v != 0xFFFF) ? v : d;
+    return (v != 0xFFFF) ? v : id;
 }
 
 static inline s32 cur_flag(char *g) {
@@ -130,27 +130,29 @@ static inline s32 cur_flag(char *g) {
     return 1;
 }
 
-static inline u32 base_id(char *g, u32 id, const u16 &d) {
+static inline u16 base_id(char *g, u32 id, const u16 & d, const s32 & e) {
     s32 f = cur_flag(g);
     if (f == D_09CE5008[d]) {
-        return id;
+        return d;
     }
-    return map_id(d, d);
+    return map_id(id, d, e);
 }
 
-static inline u16 conv_id(u16 id) {
+static inline u16 conv_id(u16 id, s32 e) {
     char *g = D_09A4F060;
 
-    if (id == 0xFFFF) {
+    if (e == 0xFFFF) {
         return id;
     }
-    return base_id(g, id, id);
+    return base_id(g, id, id, e);
 }
 
 extern "C" void func_09D1B5E8_em82(VObj *p) {
     Sub *q = (Sub *)((char *)p + 0x790);
     s32 out;
     u8 i;
+    s32 id;
+    s32 id2;
 
     func_09AC9810(p);
     func_09AD3128(p);
@@ -389,7 +391,7 @@ extern "C" void func_09D1B5E8_em82(VObj *p) {
     switch (UH(D_089CC438, 0x6AF12)) {
     case 0x277E:
         if ((u8)func_0884FB38(D_089CC438, 0x143) == 0) {
-            if (conv_id(p->h29A) == 0x1A && p->h29A == UH(D_089CC438, 0x6AF0E)) {
+            if ((id = p->h29A, conv_id(p->h29A, id)) == 0x1A && id == UH(D_089CC438, 0x6AF0E)) {
                 if (B(D_089CC438, 0x422) == 1 && p->b298 != 6) {
                     p->v88(6, 0, 1);
                 }
@@ -399,7 +401,7 @@ extern "C" void func_09D1B5E8_em82(VObj *p) {
         break;
     case 0x2AFD:
         if ((u8)func_0884FB38(D_089CC438, 0x165) == 0) {
-            if (conv_id(p->h29A) == 0xFB && p->h29A == UH(D_089CC438, 0x6AF0E)) {
+            if ((id2 = p->h29A, conv_id(p->h29A, id2)) == 0xFB && id2 == UH(D_089CC438, 0x6AF0E)) {
                 if (B(D_089CC438, 0x422) == 1 && p->b298 != 6) {
                     p->v88(6, 6, 1);
                 }
