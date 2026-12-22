@@ -14,15 +14,11 @@
 | 0x08906934 - 0x0890BE00 (edge between 0x0890BD68 and 0x0890BE00) | not Metrowerks: start-up code (entry point 0x08906934), GU graphics library | style markers; imports and strings below |
 | 0x0890BE00 - 0x0890DE38 | Metrowerks, C++ runtime (hypothesis) | 7 functions linked from C (2026-11-12); `std::exception` strings |
 
-Inside the Metrowerks region, 0x088972A0 - 0x08897E1C is probably not Metrowerks
-either (2026-11-22, hypothesis): thin wrappers of the `__sceSas*` imports (Init,
-Core, SetKeyOn/Off, SetVolume, SetPitch, SetSimpleADSR, GetEndFlag, GetOutputmode,
-Rev*) that test the flag D_08A8B1EC and return 0x8042xxxx errors, then wrappers
-of `sceAudio*` (ChReserve/Release, SetChannelDataLen, OutputPannedBlocking...).
-Nine of the pieces save `$ra` at 0x0 of a 16-byte frame, others at 0x4, 0x8 or
-under the saved registers, and several place a call block after `jr $ra` and
-jump back with `j` (the "Markers" below). mwccpsp versions of six of them score
-0-47 %. It stays in assembly (pieces `text_088972A0`, `text_088977BC`).
+Inside the Metrowerks region, 0x088972A0 - 0x08897E1C is Sony GCC 3.3.3 code, at
+`-O3 -G0 -mext` like the graphics library (`src/gcc3`, 2026-12-22): 13 wrappers of the
+`__sceSas*` imports, which test the flag D_08A8B1EC and return 0x8042xxxx errors
+(`unit_088972A0`); `func_08897850`, whose call to `func_088972F8` is not inlined, so it
+comes from another file; 7 wrappers of `sceAudio*` (`unit_0889786C`). All match.
 
 Inside the Metrowerks region, 0x088DE804 - 0x088EF2C0 is the IJG JPEG library,
 release 6b, decoder side (`notes/PROVENANCE.md`). Survey of 2026-11-20: 42 files of
@@ -407,6 +403,10 @@ double-precision soft float (`__adddf3`, `__muldf3`, `__divdf3`, `__extendsfdf2`
 - The `libgcc.a` of `psp-gcc-1.3.1` (GCC 3.3.3) matches none of the block's
   functions (relocated fields masked, over 60 % of the words for 3 functions
   outside the block only).
+
+- Eight of its small functions written in C and built with that GCC 3.3.3 at `-O2`,
+  `-O3` and `-Os`, with and without `-mext`: none matches (`__ashldi3` has 8 of 17
+  instructions in place).
 
 So the block's compiler is not known; it stays in assembly.
 
