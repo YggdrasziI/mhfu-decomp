@@ -357,9 +357,8 @@ neither does:
 - `return 0` scheduled before a store in the delay slot (func_0880454C,
   func_08804660).
 
-So this object (or these objects) came from a third compiler or build, not found
-yet (hypothesis: the SDK's own build of its C library). The functions stay in
-assembly.
+Solved on 2026-12-22: the compiler is Sony's GCC 3.3.3 at `-O3 -G0 -mext` (`src/gcc3`),
+a level the probes above had not tried. The whole block is in C.
 
 Also tried on `tools/probes/lib_sdk.c`: GCC 4.0.2 (ps2dev patch, `-O1`, `-O2`, `-Os`,
 sibling calls off), SNC 1.2.7503.0 (`-O1` to `-O3`), mwccpsp 3.0.1 builds 121 and 219
