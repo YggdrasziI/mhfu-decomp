@@ -2,11 +2,11 @@
  * graphics library after it, written from their assembly. module_start is
  * func_08906934, module_stop func_08906CD8. The weak symbols are tested by address.
  * python tools/psp/compiler_probe.py tools/probes/start.c --cc <compiler> -- <flags>
- * Source shapes: -DN=0..3 (thread name), -DL=0..1 (thread arguments in locals),
+ * Source shapes: -DN=0, 2, 3 (thread name; 3 matches), -DL=0..1 (thread arguments in locals),
  * -DW=0..2 (argument loop).
  */
 #ifndef N
-#define N 0
+#define N 3
 #endif
 #ifndef L
 #define L 0
@@ -52,8 +52,6 @@ int func_08906934(int args, void *argp) {
     }
 #if N == 0
 #define NAME (D_089B5384 ? D_089B5384 : "user_main")
-#elif N == 1
-#define NAME (D_089B5384 ?: "user_main")
 #else
 #define NAME name
 #endif

@@ -243,6 +243,34 @@ GCC 4.1.0 (ps2dev patch, Windows build of the `Windows psp-gcc build` workflow) 
   `func_08907220` reads `$s0` without setting it) match no compiler tried. They may
   be hand-written assembly or come from another compiler (hypothesis).
 
+### Sony GCC 3.3.3 at `-O3` (2026-12-22)
+
+`psp-gcc-1.3.1` (GCC 3.3.3+allegrex-2.2.1) at `-O3 -G0` reproduces the start-up code,
+functions of the graphics library and of the system-call glue. The earlier probes of
+these blocks used it at `-O1`, `-O2` and `-Os` only. `-O2 -G0 -frename-registers` gives
+the same results on these probes: that pass, on at `-O3` in GCC 3.3, is what picks
+`$t0`-`$t9` and `$a3` before `$v0`/`$v1`. `psp-gcc-1.7.1` gives the same results as 1.3.1.
+Identical (relocated fields masked; `Compiler probe` workflow):
+
+| Block | Functions | Probe |
+|---|---|---|
+| start-up | `module_start` (0x08906934, 69 instructions), `module_stop` (0x08906CD8) | `start.c` |
+| graphics library | `func_08907638`, `func_08907664`, `func_0890768C`, `func_08907774`, `func_0890781C`, `func_08907B54`, `func_08907C44`, `func_08907D40`, `func_08908A8C` | `start.c`, `lib_blocks.c` |
+| display list | `func_0890978C` | `lib_blocks.c` |
+| system-call glue | `func_088041C8` (50 instructions), `func_0880454C`, `func_08804564`, `func_088045C8`, `func_08804660`, `func_08804678` | `lib_sdk.c`, `lib_blocks.c` |
+
+- `module_start` passes 0x30306 to `sceKernelSetCompilerVersion`: GCC 3.3.6 if the
+  value is major/minor/patch (hypothesis). That build is not available; 3.3.3 is
+  enough for the functions above.
+- Command-list words match when written `*l->cur++ = x;`, not through a copy of `cur`.
+- Not matching yet: `func_08906A48` (the register for the `struct _reent` pointer and
+  the ones after it), `func_089086D0`, `func_089077E0`, `func_08804000`,
+  `func_08804290`, `func_08804424`, `func_088044C8`.
+- Other flags in the display list block: `func_0890ABB8` matches at `-O2` only,
+  `func_08909770` at `-O1` only (as written in the probe).
+- The soft-float packers and the five functions of `lib_leaf.c` do not match at `-O3`.
+- None is in the build yet: this compiler is a 32-bit Linux program.
+
 ### Start of the C library region (2026-12-21)
 
 The functions of 0x08804000-0x088046E0 hold the system-call glue of the C library
