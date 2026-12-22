@@ -1,5 +1,5 @@
 #!/bin/sh
-# Build psp-gcc-4.0.4a, the compiler of src/gcc404 (notes/COMPILER.md), in
+# Build psp-gcc-4.0.4a-mthilo, the compiler of src/gcc404 and src/newlib-1.12.0 (notes/COMPILER.md), in
 # $HOME/lbp-gcc4: GNU GCC 4.0.4 and public Allegrex patches, all at pinned versions.
 # Linux only (WSL on Windows); a few minutes. Used by the CI too.
 #
@@ -11,6 +11,7 @@
 #   - the build kit of LBP-PSP-Decomp (its build 4.0.4c) fetches and checks the GNU
 #     sources, and the pspdev binutils it needs to configure;
 #   - invizimals-decomp has the diffs from 4.0.4c to 4.0.4a;
+#   - this project adds one instruction latency (below);
 #   - the assembler is the one of the decomp.me archive psp-gcc-1.3.1.
 set -eu
 KIT_COMMIT=754764d14759c58969bfe29cdc9ab5346255b7ee    # Jstar269/LBP-PSP-Decomp
@@ -19,8 +20,9 @@ PSPDEV_TAG=v20261001                                   # pspdev/pspdev release
 
 ROOT=$HOME/lbp-gcc4
 AS_KIT=$HOME/hst-gcc/psp-gcc-1.3.1  # where the kit looks for it
-if [ -x "$ROOT/psp-gcc-4.0.4a/bin/psp-gcc" ]; then
-    echo "$ROOT/psp-gcc-4.0.4a is already there"
+NAME=psp-gcc-4.0.4a-mthilo
+if [ -x "$ROOT/$NAME/bin/psp-gcc" ]; then
+    echo "$ROOT/$NAME is already there"
     exit 0
 fi
 TMP=$(mktemp -d)
@@ -49,3 +51,19 @@ tar -xzf "$TMP/pspdev.tar.gz" -C "$TMP/pspdev" --strip-components=1
 PSPDEV_BIN=$TMP/pspdev/bin LBP_GCC4_DL=$TMP/dl LBP_GCC4_WORK=$TMP/work \
     sh "$TMP/kit/toolchain/gcc4/build.sh" 4.0.4c
 LBP_GCC4_WORK=$TMP/work sh "$TMP/diffs/tools/gcc/build_404a.sh"
+
+# mthi/mtlo: generic.md makes them wait for the multiplier, which the mflo before them
+# holds for 3 cycles; the original code never waits (notes/COMPILER.md)
+TREE=$TMP/work/psp-gcc-4.0.4a
+cat >> "$TREE/gcc-4.0.4/gcc/config/mips/allegrex-sched.md" <<'EOF'
+(define_insn_reservation "alg_mthilo" 1
+  (and (eq_attr "cpu" "allegrex") (eq_attr "type" "mthilo"))
+  "alu")
+EOF
+(cd "$TREE/build/gcc" && make -j"$JOBS" cc1 cc1plus MAKEINFO=true \
+    CFLAGS="-O1 -g0 -std=gnu89 -fcommon -fpermissive -w -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0" \
+    > ../make-mthilo.log 2>&1) || { tail -20 "$TREE/build/make-mthilo.log"; exit 1; }
+cp -a "$ROOT/psp-gcc-4.0.4a" "$ROOT/$NAME.new"
+cp "$TREE/build/gcc/cc1" "$TREE/build/gcc/cc1plus" "$ROOT/$NAME.new/libexec/gcc/psp/4.0.4/"
+mv "$ROOT/$NAME.new" "$ROOT/$NAME"
+echo "BUILD_OK $NAME"

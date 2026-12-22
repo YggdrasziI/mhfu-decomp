@@ -9,10 +9,10 @@ typedef int s32;
 
 extern "C" {
 
-extern s32 func_08808AA8(void);
+extern s32 abort(void);
 
 void func_0890C26C(void) {
-    func_08808AA8();
+    abort();
 }
 
 }

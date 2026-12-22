@@ -11,12 +11,12 @@ typedef struct _Bigint {
     ULong _x[1];
 } _Bigint;
 
-extern _Bigint *func_0880D8C4(void *ptr, int k);
+extern _Bigint *_Balloc(void *ptr, int k);
 
-_Bigint *func_0880CC84(void *ptr, int i) {
+_Bigint *_i2b(void *ptr, int i) {
     _Bigint *b;
 
-    b = func_0880D8C4(ptr, 1);
+    b = _Balloc(ptr, 1);
     b->_x[0] = i;
     b->_wds = 1;
     return b;

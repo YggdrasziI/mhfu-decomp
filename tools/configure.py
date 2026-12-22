@@ -448,6 +448,8 @@ def main() -> None:
     for i, (d, s) in enumerate(compiler_dirs()):
         # e_flags: the ELF flags the object takes (compile.py --e-flags)
         e_flags = f"--e-flags {s['e_flags']} " if s.get("e_flags") else ""
+        # rename_sections: as in [compiler], for the objects of this directory
+        e_flags += "".join(f"--rename-section {r} " for r in s.get("rename_sections", []))
         if "linux32" in s:
             folder = Path("tools") / "compilers" / s["linux32"]
             exe = folder / "bin" / "psp-gcc"

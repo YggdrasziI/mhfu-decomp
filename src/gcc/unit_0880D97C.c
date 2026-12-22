@@ -7,7 +7,7 @@
 typedef struct N { struct N *next; int key; } N;
 typedef struct { char pad[0x4C]; N **tbl; } H;
 
-void func_0880D97C(H *h, N *n) {
+void _Bfree(H *h, N *n) {
     if (n) {
         N **b = &h->tbl[n->key];
         n->next = *b;

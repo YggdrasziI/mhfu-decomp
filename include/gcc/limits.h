@@ -5,6 +5,7 @@
 
 #define CHAR_BIT __CHAR_BIT__
 #define SCHAR_MAX __SCHAR_MAX__
+#define CHAR_MAX __SCHAR_MAX__ /* char is signed */
 #define SHRT_MAX __SHRT_MAX__
 #define INT_MAX __INT_MAX__
 #define INT_MIN (-INT_MAX - 1)

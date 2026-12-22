@@ -4,6 +4,6 @@
  * (decomp.toml [compiler.dirs."src/gcc"]).
  */
 
-int func_08807C28(void) {
+int matherr(void) {
     return 0;
 }

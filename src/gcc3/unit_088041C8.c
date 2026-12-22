@@ -21,7 +21,7 @@ extern int sceKernelStopModule(s32, s32, void *, int *, void *);
 extern int sceKernelUnloadModule(s32);
 extern int sceKernelStopUnloadSelfModuleWithStatus(s32, s32, void *, int *, void *);
 
-void func_088041C8(s32 arg0) {
+void _exit(s32 arg0) {
     s32 id;
     int status;
 

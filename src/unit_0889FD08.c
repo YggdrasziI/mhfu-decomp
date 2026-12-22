@@ -27,7 +27,7 @@ extern s32 D_09A0D13C;
 extern s32 func_088A0AB0(char *);
 extern s16 func_088A0BE4(s32);
 extern s16 func_088A0AFC(s32);
-extern float func_088085A4(float, float);
+extern float powf(float, float);
 
 /* a * b / 4095 as a helper: gives the operand order of the first mult. */
 static inline s32 sc(s32 a, s32 b) { return a * b / 4095; }
@@ -65,7 +65,7 @@ s32 func_0889FD08(char *arg0) {
     sum += func_088A0AB0(arg0 + 0x38);
     f = (float) sum / 1200.0f;
     base = *(u32 *)(arg0 + 0x34);
-    rate = ((u32) ((float) base * func_088085A4(2.0f, f)) << 12) / 44100;
+    rate = ((u32) ((float) base * powf(2.0f, f)) << 12) / 44100;
     if (D_09A0D13C == 0) {
         t = l;
     } else {

@@ -8,7 +8,7 @@ extern int D_089CBAD8;
 extern int D_089CBAD4;
 extern int sceKernelCpuSuspendIntr(void);
 
-void func_0880C53C(void) {
+void __malloc_lock(void) {
     int s = sceKernelCpuSuspendIntr();
     if (D_089CBAD8 == 0) {
         D_089CBAD4 = s;

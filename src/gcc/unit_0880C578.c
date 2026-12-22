@@ -8,7 +8,7 @@ extern int D_089CBAD8;
 extern int D_089CBAD4;
 extern int sceKernelCpuResumeIntr(int);
 
-void func_0880C578(void) {
+void __malloc_unlock(void) {
     if (--D_089CBAD8 == 0) {
         sceKernelCpuResumeIntr(D_089CBAD4);
     }

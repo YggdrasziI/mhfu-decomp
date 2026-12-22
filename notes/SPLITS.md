@@ -398,7 +398,7 @@ So most of this region comes from another build (hypothesis: the SDK's own
 compiler for its C library), as does the start of the region.
 
 Solved on 2026-12-22: the region 0x088046E0-0x08811C84 is newlib 1.12.0 built with GCC
-4.0.4 (`src/newlib-1.12.0`, `notes/PROVENANCE.md`), 59 whole files in the build. The
+4.0.4 (`src/newlib-1.12.0`, `notes/PROVENANCE.md`), whole files in the build, 71 units. The
 units of `src/gcc` and `src/gcc404` these files replace are gone from the table below.
 
 ### Soft-float and 64-bit arithmetic block, 0x08903A94-0x08906744 (2026-12-22)
@@ -447,7 +447,7 @@ bounds are hypotheses until neighbours are split.
 | `gcc/unit_0880C578` | 0x0880C578-0x0880C5A0 | 1 function (counter down, interrupts resumed at 0: tail jump), GCC 4.1.0 `-O2` | 100 % |
 | `gcc/unit_0880D97C` | 0x0880D97C-0x0880D9A8 | 1 function (push on a hash bucket), GCC 4.1.0 `-O2` | 100 % |
 | `gcc404/unit_0880B438` ... `gcc404/unit_0880E154` | 0x0880B438-0x0880E19C | 5 functions of the C library, one unit each (B438, C5A0, C7E0, DA44, E154), GCC 4.0.4 `-O2` | 100 % |
-| `newlib-1.12.0/...` | 0x08805978-0x08811C84 | 59 whole files of newlib 1.12.0 (list in `notes/PROVENANCE.md`), GCC 4.0.4 `-O2` | 100 % |
+| `newlib-1.12.0/...` | 0x088046E0-0x08811C84 | 71 units, whole files of newlib 1.12.0 (list in `notes/PROVENANCE.md`), GCC 4.0.4 `-O2` | 100 % |
 | `gcc404/unit_08905268`, `gcc404/unit_089066B0` | 0x08905268-0x08905294, 0x089066B0-0x089066E0 | 2 callers of the soft-float packers, GCC 4.0.4 `-O2` | 100 % |
 | `unit_08811C84` | 0x08811C84-0x08811E18 | 1 function, speed (manager set-up: EDRAM address and size, 46 slots, four func_08811E18 calls) | 100 % |
 | `unit_08811E18` | 0x08811E18-0x08812144 | 1 function (allocation by type; owns the jump table jtbl_08910894) | 100 % |

@@ -4,6 +4,6 @@
  * (decomp.toml [compiler.dirs."src/gcc"]).
  */
 
-int func_0880CC64(unsigned long x) {
+int _hi0bits(unsigned long x) {
     return __builtin_clz(x);
 }

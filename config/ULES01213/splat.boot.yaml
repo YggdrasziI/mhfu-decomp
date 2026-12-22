@@ -80,7 +80,9 @@ segments:
       - [0x2C14, c, gcc3/unit_08804660]
       - [0x2C24, c, gcc/unit_08804670]
       - [0x2C2C, c, gcc3/unit_08804678]
-      - [0x2C94, asm, text_088046E0]
+      - [0x2C94, c, newlib-1.12.0/libm/math/e_rem_pio2]
+      - [0x33F4, c, newlib-1.12.0/libm/math/ef_pow]
+      - [0x3B9C, c, newlib-1.12.0/libm/math/ef_rem_pio2]
       - [0x3F2C, c, newlib-1.12.0/libm/math/ef_sqrt]
       - [0x4064, c, newlib-1.12.0/libm/math/k_cos]
       - [0x4424, c, newlib-1.12.0/libm/math/k_rem_pio2]
@@ -95,7 +97,7 @@ segments:
       - [0x61B4, c, newlib-1.12.0/libm/math/s_isnan]
       - [0x61DC, c, gcc/unit_08807C28]
       - [0x61E4, c, newlib-1.12.0/libm/common/s_rint]
-      - [0x6404, asm, text_08807E50]
+      - [0x6404, c, newlib-1.12.0/libm/common/s_scalbn]
       - [0x65D8, c, newlib-1.12.0/libm/math/s_sin]
       - [0x6704, c, newlib-1.12.0/libm/common/sf_copysign]
       - [0x6720, c, newlib-1.12.0/libm/math/sf_cos]
@@ -103,19 +105,21 @@ segments:
       - [0x6810, c, newlib-1.12.0/libm/common/sf_finite]
       - [0x682C, c, newlib-1.12.0/libm/math/sf_floor]
       - [0x6918, c, newlib-1.12.0/libm/math/sf_isnan]
-      - [0x692C, asm, text_08808378]
+      - [0x692C, c, newlib-1.12.0/libm/common/sf_scalbn]
       - [0x6A78, c, newlib-1.12.0/libm/math/sf_sin]
-      - [0x6B58, asm, text_088085A4]
+      - [0x6B58, c, newlib-1.12.0/libm/math/wf_pow]
+      - [0x705C, c, newlib-1.12.0/libc/stdlib/abort]
+      - [0x7074, asm, text_08808AC0]
       - [0x7158, c, newlib-1.12.0/libc/stdlib/atoi]
-      - [0x7170, asm, text_08808BBC]
+      - [0x7170, c, newlib-1.12.0/libc/stdlib/callocr]
       - [0x7234, c, newlib-1.12.0/libc/reent/closer]
-      - [0x72A4, asm, text_08808CF0]
+      - [0x72A4, c, newlib-1.12.0/libc/stdlib/dtoa]
       - [0x8A4C, c, newlib-1.12.0/libc/errno/errno]
       - [0x8A68, asm, text_0880A4B4]
       - [0x8B34, c, newlib-1.12.0/libc/stdio/fflush]
       - [0x8C38, c, newlib-1.12.0/libc/stdio/findfp]
       - [0x8E94, c, newlib-1.12.0/libc/stdio/fprintf]
-      - [0x8ED0, asm, text_0880A91C]
+      - [0x8ED0, c, newlib-1.12.0/libc/stdlib/freer]
       - [0x9304, c, newlib-1.12.0/libc/reent/fstatr]
       - [0x9378, c, newlib-1.12.0/libc/stdio/fvwrite]
       - [0x97F8, c, newlib-1.12.0/libc/stdio/fwalk]
@@ -127,7 +131,7 @@ segments:
       - [0x9A48, c, newlib-1.12.0/libc/reent/lseekr]
       - [0x9AC0, c, newlib-1.12.0/libc/stdio/makebuf]
       - [0x9C68, c, newlib-1.12.0/libc/stdlib/malloc]
-      - [0x9CC0, asm, text_0880B70C]
+      - [0x9CC0, c, newlib-1.12.0/libc/stdlib/malloc_r]
       - [0xA4B4, c, newlib-1.12.0/libc/string/memchr]
       - [0xA5A4, c, newlib-1.12.0/libc/string/memcmp]
       - [0xA638, asm, text_0880C084]
@@ -160,7 +164,7 @@ segments:
       - [0xBFF8, c, gcc404/unit_0880DA44]
       - [0xC030, asm, text_0880DA7C]
       - [0xC0B0, c, newlib-1.12.0/libc/reent/readr]
-      - [0xC128, asm, text_0880DB74]
+      - [0xC128, c, newlib-1.12.0/libc/stdlib/reallocr]
       - [0xC708, c, gcc404/unit_0880E154]
       - [0xC750, asm, text_0880E19C]
       - [0xC918, asm, text_0880E364]
@@ -2849,6 +2853,9 @@ segments:
       - [0x10CF34, rodata, sceresident]   # .rodata.sceModuleInfo, .rodata.sceResident
       - [0x10D22C, rodata, scenid]        # .rodata.sceNid
       - [0x10DEAC, data, data]            # .data
+      - { start: 0x10DEF8, type: .rodata, name: newlib-1.12.0/libm/math/e_rem_pio2, linker_section_order: .data }
+      - { start: 0x10E0D4, type: .rodata, name: newlib-1.12.0/libm/math/ef_pow, linker_section_order: .data }
+      - { start: 0x10E168, type: .rodata, name: newlib-1.12.0/libm/math/ef_rem_pio2, linker_section_order: .data }
       - { start: 0x10E52C, type: .rodata, name: newlib-1.12.0/libm/math/k_cos, linker_section_order: .data }
       - { start: 0x10E57C, type: .rodata, name: newlib-1.12.0/libm/math/k_rem_pio2, linker_section_order: .data }
       - { start: 0x10E604, type: .rodata, name: newlib-1.12.0/libm/math/k_sin, linker_section_order: .data }
@@ -2858,9 +2865,13 @@ segments:
       - { start: 0x10E6D4, type: .rodata, name: newlib-1.12.0/libm/math/s_floor, linker_section_order: .data }
       - [0x10E6DC, data, data_08910128]
       - { start: 0x10E6EC, type: .rodata, name: newlib-1.12.0/libm/common/s_rint, linker_section_order: .data }
-      - [0x10E6FC, data, data_08910148]
+      - { start: 0x10E6FC, type: .rodata, name: newlib-1.12.0/libm/common/s_scalbn, linker_section_order: .data }
       - { start: 0x10E71C, type: .rodata, name: newlib-1.12.0/libm/math/sf_floor, linker_section_order: .data }
-      - [0x10E720, data, data_0891016C]
+      - { start: 0x10E720, type: .rodata, name: newlib-1.12.0/libm/common/sf_scalbn, linker_section_order: .data }
+      - { start: 0x10E730, type: .rodata, name: newlib-1.12.0/libm/math/wf_pow, linker_section_order: .data }
+      - [0x10E758, data, data_089101A4]
+      - { start: 0x10E9DC, type: .rodata, name: newlib-1.12.0/libc/stdlib/dtoa, linker_section_order: .data }
+      - [0x10EA5C, data, data_089104A8]
       - { start: 0x10EE28, type: .rodata, name: newlib-1.12.0/libc/stdlib/wctomb_r, linker_section_order: .data }
       - { start: 0x10EE48, type: .rodata, name: unit_08811E18, linker_section_order: .data }  # jump tables of the units, in address order
       - { start: 0x10EE74, type: .rodata, name: unit_08813E20, linker_section_order: .data }
@@ -3014,6 +3025,9 @@ segments:
       - { start: 0x1317D0, type: .rodata, name: unit_0890CD14, linker_section_order: .data }
       - { start: 0x131810, type: .rodata, name: unit_0890D4C4, linker_section_order: .data }
       - [0x131850, .data, unit_0893329C]
+      - [0x131C10, .data, newlib-1.12.0/libc/stdlib/malloc_r]
+      - [0x132020, pad, pad_08933A6C]     # 4 bytes of padding before the double
+      - [0x132024, .data, unit_08933A70]
       - [0x136AA8, .data, unit_088172D8]
       - [0x136AF4, .data, unit_08938540]
       - [0x136BC8, .data, unit_08823CBC]
@@ -3098,6 +3112,8 @@ segments:
       - [0x1B6C76, pad, pad_089B86C2]     # 2 bytes of padding after the second s16[7] table
       - [0x1B6C78, .data, unit_089B86C4]
       - { start: 0x1CA044, type: bss, vram: 0x089CBA90, name: bss }
+      - { start: 0x1CA044, type: .bss, vram: 0x089CBAA0, name: newlib-1.12.0/libc/stdlib/malloc_r }
+      - { start: 0x1CA044, type: bss, vram: 0x089CBAD4, name: bss_089CBAD4 }
 
   - [0x1CA044, bin, elf_tail]
   - [0x1D251C]
