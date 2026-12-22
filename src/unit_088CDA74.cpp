@@ -8,6 +8,7 @@
  *
  * C++: the flag tests are bool conversions.
  */
+#include "unk_game.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -16,7 +17,7 @@ typedef unsigned int u32;
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
 extern char *D_08A631A0;
 extern s32 D_08A62C6C;
@@ -36,12 +37,12 @@ u8 func_088CDA74(char *arg0) {
     }
     if (*(u8 *)(arg0 + 0x9A) != 0) {
         if ((bool) (*(u32 *)(D_08A631A0 + 0xF7A57C) & 1) == 0) {
-            if ((D_08A62C6C & 1) && *(u8 *)(D_089CC438 + 0x480) == 0) {
+            if ((D_08A62C6C & 1) && D_089CC438->unk480 == 0) {
                 *(u8 *)(arg0 + 0x99) = 1;
                 return 1;
             }
         } else {
-            bit = 1 << *(u8 *)(D_089CC438 + 0x28);
+            bit = 1 << D_089CC438->unk28;
             if ((*(u8 *)(arg0 + 0x98) & bit) == 0 && (D_08A62C6C & 1)) {
                 *(u8 *)(arg0 + 0x98) |= (u8) bit;
                 func_088AB514(D_09A1DAEC, 0xD, 0);
@@ -49,7 +50,7 @@ u8 func_088CDA74(char *arg0) {
             ok = 1;
             i = 0;
             do {
-                if ((bool) *(u8 *)(D_089CC438 + (u8) i * 0x8C + 0x30) != 0) {
+                if ((bool) *(u8 *)((char *)D_089CC438 + (u8) i * 0x8C + 0x30) != 0) {
                     if ((*(u8 *)(arg0 + 0x98) & (1 << i)) == 0) {
                         ok = 0;
                     }

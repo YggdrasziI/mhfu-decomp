@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CC4D08_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09CC4D08_game_sub (game_sub.ovl, ULES01213)
  *
@@ -14,7 +15,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 void func_09CC4D08_game_sub(char *p)
 {
@@ -22,7 +23,7 @@ void func_09CC4D08_game_sub(char *p)
 
     if (flags & 0x38) {
         if (flags & 0x40) {
-            if ((s32)*(u16 *)(D_089CC438 + 0x1C) % 2 == 0) {
+            if ((s32)D_089CC438->unk1C % 2 == 0) {
                 *(u32 *)(p + 0x5C) += 1;
                 *(u32 *)(p + 0x60) += 1;
             }

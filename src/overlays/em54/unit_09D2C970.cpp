@@ -1,6 +1,8 @@
 /* unit_09D2C970: module em54 (ULES01213)
  * Bounds (hypothesis): one function, func_09D2C970_em54.
  */
+#include "unk_game.h"
+
 /* func_09D2C970_em54: per-animation frame events. Copies the animation id at
  * +0x324 into +0x7D0 when it changed, calls func_09D2C838_em54 with it, stores
  * the result of func_09C411A8 at +0x797, then dispatches on the id: each case
@@ -37,7 +39,7 @@ struct Obj {
 
 extern "C" {
 extern char *D_09C18FD0;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09D1A060;
 extern s32 func_08864348(char *, s32, f32);
 extern s32 func_08864408(char *, s32, f32);
@@ -334,7 +336,7 @@ void func_09D2C970_em54(char *p) {
     case 0x41a:
         if (KIND(p) == 0x36 || KIND(p) == 0x3C) {
             if (func_08864348(p + 0x80, 0, 24.0f)) {
-                if (*(u8 *)(D_089CC438 + 0x6AF10) == 0xB || *(u8 *)(D_089CC438 + 0x6AF10) == 0x15) {
+                if (D_089CC438->unk6AF10 == 0xB || D_089CC438->unk6AF10 == 0x15) {
                     func_09B63E40(D_09C18FD0, p, 0x25, 0x12, 1, 0x2000, 0, (s32)(131.0f * *(f32 *)(p + 0x4B0)));
                 } else {
                     func_09B63E40(D_09C18FD0, p, 0x25, 0x12, 0, 0x2000, 0, (s32)(131.0f * *(f32 *)(p + 0x4B0)));

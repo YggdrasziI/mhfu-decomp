@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A9D378_game_task.
  */
+#include "unk_game.h"
 
 /* func_09A9D378_game_task: state machine on the byte at +0x1D5 (names and
  * structures are hypotheses). Speed setting (0.8f built by lui/ori). The
@@ -67,7 +68,7 @@ static inline void vec_xform(char *m, Vec *src, Vec *dst) {
 }
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 extern void func_088D5C74(char *, s32, s32, s32);
 extern void func_09A6F4C0_game_task(char *obj, s32 arg1, s16 a, s16 b);
@@ -176,7 +177,7 @@ extern "C" void func_09A9D378_game_task(char *o, s32 mode)
         B(o, 0x280) = 0;
         B(o, 0x29C) = 0;
         if (H(o, 0x2E4) <= 0) {
-            if ((s32)(UH(o, 0x1E6) == B(D_089CC438, 0x28)) == 1) {
+            if ((s32)(UH(o, 0x1E6) == D_089CC438->unk28) == 1) {
                 func_09A6CE38_game_task(o);
                 break;
             }

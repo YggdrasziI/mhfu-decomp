@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 
@@ -15,7 +16,7 @@ typedef unsigned int u32;
 
 extern char *D_08A631A8;
 extern s32 D_09A4F0C4;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
 extern s32 D_089CBBE8;
 extern char *D_09A0B544;
@@ -52,7 +53,7 @@ void func_08842628(char *arg0) {
     for (i = 0; i < 4; i++) {
         e = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, i);
         if (e == 0) continue;
-        if (e->unk1E6 == (u8)D_089CC438[0x28]) continue;
+        if (e->unk1E6 == D_089CC438->unk28) continue;
         if ((s32)((*(u32 *)((char *)e + 4) & 1) != 0) == 0) continue;
         if ((s32)((*(u32 *)((char *)e + 4) & 2) != 0) == 0) continue;
         if ((u8)func_08865BAC((char *)e) == 0) continue;

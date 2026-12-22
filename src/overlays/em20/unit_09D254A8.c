@@ -1,3 +1,4 @@
+#include "unk_game.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
@@ -6,7 +7,7 @@ typedef unsigned short u16;
 typedef signed char s8;
 typedef unsigned char u8;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C7C;
 extern char *D_08A62C50;
 extern char *D_089CBBEC;
@@ -26,7 +27,7 @@ void func_09D254A8_em20(char *o, char *p) {
     s32 j;
     s16 id;
 
-    if ((s32)(*(u16 *)(p + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) == 0) {
+    if ((s32)(*(u16 *)(p + 0x1E6) == D_089CC438->unk28) == 0) {
         return;
     }
     if (func_0886A30C(D_08A62C7C, 1) != 0) {
@@ -37,9 +38,9 @@ void func_09D254A8_em20(char *o, char *p) {
     }
     n = 0;
     for (i = 0; i < 24; i++) {
-        if (*(u16 *)func_08856884(D_089CC438, i) != 0) {
+        if (*(u16 *)func_08856884((char *)D_089CC438, i) != 0) {
             for (j = 0; j < 9; j++) {
-                if (D_09D32600_em20[j] == *(u16 *)func_08856884(D_089CC438, i)) {
+                if (D_09D32600_em20[j] == *(u16 *)func_08856884((char *)D_089CC438, i)) {
                     buf[n++] = i;
                 }
             }
@@ -47,7 +48,7 @@ void func_09D254A8_em20(char *o, char *p) {
     }
     if (n == 0) {
         for (i = 0; i < 24; i++) {
-            if (*(u16 *)func_08856884(D_089CC438, i) != 0) {
+            if (*(u16 *)func_08856884((char *)D_089CC438, i) != 0) {
                 if (*(u8 *)func_0885C580(D_08A62C50, i) == 0 &&
                     *(u8 *)(func_0885C580(D_08A62C50, i) + 2) < 4) {
                     buf[n++] = i;
@@ -58,9 +59,9 @@ void func_09D254A8_em20(char *o, char *p) {
             return;
         }
     }
-    id = *(s16 *)func_08856884(D_089CC438, buf[*(u16 *)(o + 0x322) % n]);
+    id = *(s16 *)func_08856884((char *)D_089CC438, buf[*(u16 *)(o + 0x322) % n]);
     func_088D72A4(p, id, -1, 0);
-    if (*(u16 *)(p + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) {
+    if (*(u16 *)(p + 0x1E6) == D_089CC438->unk28) {
         func_08830728(D_089CBBEC, 1, 6, id);
     }
 }

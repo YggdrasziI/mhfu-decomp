@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A9B0E0_game_task.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
@@ -26,7 +26,7 @@ struct VObj {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09A4F060;
 
 extern u8 func_088D6A1C(char *, s32);
@@ -40,7 +40,7 @@ extern void func_09AA5170_game_task(char *, s32, s32);
 
 static inline s32 is_self(char *o)
 {
-    if (*(u16 *)(o + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) {
+    if (*(u16 *)(o + 0x1E6) == D_089CC438->unk28) {
         return 1;
     }
     return 0;
@@ -101,7 +101,7 @@ void func_09A9B0E0_game_task(char *o, s32 a1)
         }
         break;
     case 5:
-        if ((*(u16 *)(D_089CC438 + 0x1C) & 0x1F) == 0) {
+        if ((D_089CC438->unk1C & 0x1F) == 0) {
             func_09C59158(o, 8, 0x14, 0.1f);
         }
         k = (*(VObj **)D_09A4F060)->vfunc_28()[0x3C];

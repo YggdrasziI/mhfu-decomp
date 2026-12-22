@@ -6,6 +6,7 @@
  * C++: virtual calls (record table at vtable offset 0xB0, count at 0xAC,
  * as unit_088CA944). Registers each 0x20-byte record.
  */
+#include "unk_game.h"
 
 typedef unsigned char u8;
 typedef int s32;
@@ -26,7 +27,7 @@ typedef struct List {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
 extern s32 D_09A4F060;
 extern s32 D_09A4F06C;
@@ -44,7 +45,7 @@ void func_088CA39C(List *arg0) {
     i = 0;
     if (arg0->vfunc_AC() > 0) {
         do {
-            if ((bool) (*(s32 *)(D_089CC438 + 0x6AF14) & 1) == 0 && (u8) func_0884FA5C(D_089CC438, 0) == 1) {
+            if ((bool) (D_089CC438->unk6AF14 & 1) == 0 && (u8) func_0884FA5C((char *)D_089CC438, 0) == 1) {
                 func_08885494(D_08A62D8C, rec->unk4, 0xC0, i + 1, 0);
             } else if ((u8) func_088CDEDC(D_09A4F06C, rec->unk8, 0) == 0) {
                 if (rec->unk0 == 0) {

@@ -6,6 +6,7 @@
  * widths and by const reference): found by search for the register allocation,
  * a matching device, not evidence of the original source.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 #pragma exceptions off
 #pragma opt_rebuildconditionals off
@@ -83,7 +84,7 @@ struct VObj {
 #define UH(p, o) (*(u16 *)((char *)(p) + (o)))
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09A4F060;
 extern char *D_09D1A060;
 extern u16 D_09CE4808[];
@@ -164,7 +165,7 @@ extern "C" void func_09D1A3B8_em15(VObj *p) {
     u8 ev;
 
     p->w638 &= ~0x80;
-    if (p->h29A == UH(D_089CC438, 0x6AF0E)) {
+    if (p->h29A == D_089CC438->unk6AF0E) {
         q->b53 = func_09C400D0(D_09D1A060, p->pos200, &p->f2A0, q->rec48);
     } else if ((u8)func_09D27C10_em15(p, p->h29A) == 1) {
         q->b53 = 1;
@@ -178,7 +179,7 @@ extern "C" void func_09D1A3B8_em15(VObj *p) {
     func_09AD3128(p);
     func_09AC9810(p);
     if (p->b52D != 1) {
-        switch (quest_kind(B(D_089CC438, 0x6AF10))) {
+        switch (quest_kind(D_089CC438->unk6AF10)) {
         case 0xB:
             func_09AD3538(p);
             func_09AD35A8(p);
@@ -418,9 +419,9 @@ extern "C" void func_09D1A3B8_em15(VObj *p) {
     if (p->e580[0].b2 > 0 && p->e580[6].b2 >= 2) {
         func_09AD7F48(p, 1);
     }
-    if (UH(D_089CC438, 0x6AF12) == 0x27DB && func_0884FB38(D_089CC438, 0x149) == 0) {
-            if (conv_id(p->h29A) == 0x5E && p->h29A == UH(D_089CC438, 0x6AF0E)) {
-                if (B(D_089CC438, 0x422) == 1 && p->b298 != 6) {
+    if (D_089CC438->unk6AF12 == 0x27DB && func_0884FB38((char *)D_089CC438, 0x149) == 0) {
+            if (conv_id(p->h29A) == 0x5E && p->h29A == D_089CC438->unk6AF0E) {
+                if (D_089CC438->unk422 == 1 && p->b298 != 6) {
                     p->v88(6, 0, 1);
                 }
             }

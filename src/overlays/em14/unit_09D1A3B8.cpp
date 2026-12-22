@@ -6,6 +6,7 @@
  * widths and by const reference): found by search for the register allocation,
  * a matching device, not evidence of the original source.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 #pragma exceptions off
 #pragma opt_rebuildconditionals off
@@ -84,7 +85,7 @@ struct VObj {
 #define UH(p, o) (*(u16 *)((char *)(p) + (o)))
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09A4F060;
 extern u16 D_09CE4808[];
 extern u16 D_09CE5008[];
@@ -400,12 +401,12 @@ extern "C" void func_09D1A3B8_em14(VObj *p) {
     case 14:
         break;
     }
-    switch (UH(D_089CC438, 0x6AF12)) {
+    switch (D_089CC438->unk6AF12) {
     case 0x28A6:
-        if ((p->b1E8 == 0xE || p->b1E8 == 0x2B) && func_0884FB38(D_089CC438, 0x14D) == 0) {
+        if ((p->b1E8 == 0xE || p->b1E8 == 0x2B) && func_0884FB38((char *)D_089CC438, 0x14D) == 0) {
             id = p->h29A;
-            if (conv_id(id) == 0x8E && id == UH(D_089CC438, 0x6AF0E)) {
-                if (B(D_089CC438, 0x422) == 1 && p->b298 != 6) {
+            if (conv_id(id) == 0x8E && id == D_089CC438->unk6AF0E) {
+                if (D_089CC438->unk422 == 1 && p->b298 != 6) {
                     p->v88(6, 0, 1);
                 }
             }
@@ -413,10 +414,10 @@ extern "C" void func_09D1A3B8_em14(VObj *p) {
         }
         break;
     case 0x2843:
-        if ((p->b1E8 == 0x1A || p->b1E8 == 0x2C) && func_0884FB38(D_089CC438, 0x154) == 0) {
+        if ((p->b1E8 == 0x1A || p->b1E8 == 0x2C) && func_0884FB38((char *)D_089CC438, 0x154) == 0) {
             id = p->h29A;
-            if (conv_id(id) == 0x30 && id == UH(D_089CC438, 0x6AF0E)) {
-                if (B(D_089CC438, 0x422) == 1 && p->b298 != 6) {
+            if (conv_id(id) == 0x30 && id == D_089CC438->unk6AF0E) {
+                if (D_089CC438->unk422 == 1 && p->b298 != 6) {
                     p->v88(6, 1, 1);
                 }
             }
@@ -433,7 +434,7 @@ skip:
         p->b4B7 = 0;
     }
     if (flag40(p)) {
-        if (p->h29A == UH(D_089CC438, 0x6AF0E)) {
+        if (p->h29A == D_089CC438->unk6AF0E) {
             if (p->b280 == 4) {
                 f32 d = p->f2A0 - p->f2A8;
                 if (p->f204 > d) {

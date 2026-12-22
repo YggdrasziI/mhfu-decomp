@@ -1,6 +1,7 @@
 /* unit_09D24590: module em40 (ULES01213)
  * Bounds (hypothesis): one function, func_09D24590_em40.
  */
+#include "unk_game.h"
 #include "unk_objects.h"
 
 /* func_09D24590_em40 (em40.ovl, ULES01213) */
@@ -23,7 +24,7 @@ extern void func_09D1CDC8_em40(UnkObj_A *);
 extern void func_09AD9508(UnkObj_A *);
 extern void func_09AC8630(UnkObj_A *, s32, s32);
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_09C18FD0;
 
@@ -43,7 +44,7 @@ void func_09D24590_em40(UnkObj_A *p) {
         break;
     case 2:
         if (func_08864408(p->unk80, 0, 154.0f) && !func_08864408(p->unk80, 0, 276.0f)) {
-            if ((*(u16 *)(D_089CC438 + 0x1C) & 3) == 0) {
+            if ((D_089CC438->unk1C & 3) == 0) {
                 func_09C8A430(1.0f, p, 0x1A, func_088900C4(D_08A631A0, 1) & 1);
             }
         } else if (func_08864348(p->unk80, 0, 78.0f)) {

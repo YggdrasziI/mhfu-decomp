@@ -1,6 +1,7 @@
 /* unit_09A88528: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A88528_lobby_task.
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -49,7 +50,7 @@ typedef struct Board {
     u8 counts[8];  /* 0x8BA */
 } Board;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09B22D70_lobby_task;
 extern char *D_09CFBC28;
 extern char *D_09A0B544;
@@ -69,7 +70,7 @@ s32 func_09A88528_lobby_task(Board *o) {
     Quest *q;
     s16 old;
 
-    pad = func_0884FB6C(D_089CC438);
+    pad = func_0884FB6C((char *)D_089CC438);
     q = func_09A87D08_lobby_task(o, o->questId);
     switch (o->step) {
     case 0:
@@ -79,7 +80,7 @@ s32 func_09A88528_lobby_task(Board *o) {
     case 1:
         if (pad & 0x4000) {
             if ((u8)func_09A887C8_lobby_task(o, q->cond, q->id >= 60000) == 1) {
-                *(u16 *)(D_089CC438 + 0x6AF12) = q->id;
+                D_089CC438->unk6AF12 = q->id;
                 o->questId = q->id;
                 func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 0);
                 return 0;

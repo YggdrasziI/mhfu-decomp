@@ -12,7 +12,7 @@
  * C++: virtual calls. Optimized for speed (unrolled loop; the loop over
  * entries 0x15-0x2A is written `i <= 42`).
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -60,7 +60,7 @@ struct Table {
 extern "C" {
 
 extern Mgr *D_089CC434;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C7C;
 extern s32 D_09A0B540;
 
@@ -118,7 +118,7 @@ void func_088DDA44(Table *arg0) {
     Entry *e;
     s32 i;
 
-    if (arg0->unk216 != 0 && *(u8 *)(D_089CC438 + 0x480) == 0 && arg0->unk215 != 0 && arg0->unk214 == 0
+    if (arg0->unk216 != 0 && D_089CC438->unk480 == 0 && arg0->unk215 != 0 && arg0->unk214 == 0
         && func_088DE4BC(arg0) != 0) {
         arg0->unk214 = 1;
         table_rewind(arg0);

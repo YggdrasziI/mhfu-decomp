@@ -1,6 +1,7 @@
 /* unit_09A93F80: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A93F80_lobby_task.
  */
+#include "unk_game.h"
 
 /* Takes one of the chosen item from the pouch, or from the box when the pouch has none. */
 
@@ -30,7 +31,7 @@ typedef struct Scene {
 
 extern s32 D_09A4F0C4;
 extern char *D_08A62C50;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 extern u16 func_0885ACA8(char *, u16, s16);
 extern s16 func_0885B9E0(char *, u16, s16);
@@ -41,7 +42,7 @@ void func_09A93F80_lobby_task(Scene *arg0) {
     arg0->item = arg0->ent[arg0->cur].id;
     if (arg0->ent[arg0->cur].a > 0) {
         func_0885ACA8(D_08A62C50, arg0->item, -1);
-        func_088D893C((s32)func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28)));
+        func_088D893C((s32)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
     } else {
         func_0885B9E0(D_08A62C50, arg0->item, 1);
     }

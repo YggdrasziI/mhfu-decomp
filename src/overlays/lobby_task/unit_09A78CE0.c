@@ -1,6 +1,7 @@
 /* unit_09A78CE0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A78CE0_lobby_task.
  */
+#include "unk_game.h"
 
 /* Same walk as func_09A78B38_lobby_task on another list (step at +0x24); returns 1
  * at the end of the list.
@@ -24,7 +25,7 @@ typedef struct Ent {
 } Ent;
 
 extern char *D_08A62D8C;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09A4F060;
 extern Quad D_09B03D60_lobby_task[];
 extern Quad D_09B03D98_lobby_task[];
@@ -51,7 +52,7 @@ s32 func_09A78CE0_lobby_task(char *arg0) {
 
     func_088854C4(D_08A62D8C, 0, 0);
     if ((u8)func_08881970(D_08A62D8C) == 0) {
-        idx = func_088C722C(D_09A4F060, 0, *(u16 *)(D_089CC438 + 0x6AF0E));
+        idx = func_088C722C(D_09A4F060, 0, D_089CC438->unk6AF0E);
         e = tbl[idx].list;
         e += *(s32 *)(arg0 + 0x24);
         if (e->a != 0xFFFF) {

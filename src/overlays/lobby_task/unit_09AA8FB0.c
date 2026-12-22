@@ -1,6 +1,7 @@
 /* unit_09AA8FB0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA8FB0_lobby_task.
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -21,7 +22,7 @@ typedef struct Obj {
     u8 equip[0xC]; /* 0x5E */
 } Obj;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C54;
 extern s32 D_09B22D70_lobby_task;
 extern u16 D_09B04EC0_lobby_task;
@@ -37,7 +38,7 @@ extern void func_09AA16F8_lobby_task(char *, u8);
 void func_09AA8FB0_lobby_task(Obj *o) {
     u8 k;
 
-    if ((u8)func_08850C9C(D_089CC438, o->idx) == 1) {
+    if ((u8)func_08850C9C((char *)D_089CC438, o->idx) == 1) {
         func_09AA66D0_lobby_task((char *)o);
         func_09AA15E8_lobby_task((char *)o);
         o->b2A = 0;
@@ -45,9 +46,9 @@ void func_09AA8FB0_lobby_task(Obj *o) {
         o->b2A = 1;
     } else {
         o->text = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04EC0_lobby_task);
-        k = *(u8 *)((char *)(o->idx * 12) + (s32)D_089CC438 + 0x549);
+        k = *(u8 *)((char *)(o->idx * 12) + (s32)(char *)D_089CC438 + 0x549);
         func_09AA16F8_lobby_task((char *)o, k);
-        if ((k == 5 || k == 6) && *(u8 *)(D_089CC438 + 0x4C1) != k) {
+        if ((k == 5 || k == 6) && D_089CC438->unk4C1 != k) {
             o->text = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04EC4_lobby_task);
         }
         o->b2A = 2;

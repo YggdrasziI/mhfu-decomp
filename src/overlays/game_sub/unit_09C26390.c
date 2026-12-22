@@ -1,6 +1,7 @@
 /* unit_09C26390: 0x09C26390-0x09C264A8, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C26390_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09C26390_game_sub: for each of the thirteen 0x70-byte records at
  * D_089CC438 + 0x69BEC whose first byte is set, advances the level byte at
@@ -24,7 +25,7 @@ typedef struct {
     u8 b5;
 } Lvl;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern Lvl D_09CD01E0_game_sub[];
 
 void func_09C26390_game_sub(char *arg0)
@@ -36,7 +37,7 @@ void func_09C26390_game_sub(char *arg0)
     Lvl *t;
 
     for (i = 0, off = 0; i < 13; i++, off += 0x70) {
-        e = D_089CC438 + off + 0x69BEC;
+        e = (char *)D_089CC438 + off + 0x69BEC;
         if (*(s8 *)e != 0) {
             while (1) {
                 h = D_09CD01E0_game_sub[*(u8 *)(e + 0x16)].h;
@@ -50,7 +51,7 @@ void func_09C26390_game_sub(char *arg0)
                 *(f32 *)(e + 0x1C) = t->b3 + 10;
                 *(u8 *)(e + 0x28) = t->b4 + 100;
                 *(u8 *)(e + 0x29) = t->b5 + 11;
-                *(u16 *)(D_089CC438 + 0x6A1A0) |= (u16)(1 << i);
+                D_089CC438->unk6A1A0 |= (u16)(1 << i);
             }
         }
     }

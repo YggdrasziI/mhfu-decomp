@@ -10,7 +10,7 @@
  * Optimized for speed, as unit_088DD8A8 (same unrolled loop, written
  * `i <= 42`).
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -41,7 +41,7 @@ struct Table {
 extern "C" {
 
 extern char *D_089CC434;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 extern void func_0884EB00(char *);
 extern void func_088B87B0(char *, u8);
@@ -77,7 +77,7 @@ s32 func_088DE560(s32 arg0, s32 arg1, Table *arg2) {
         }
     }
     {
-        *(u8 *)(D_089CC438 + 0x2A) |= 1;
+        D_089CC438->unk2A |= 1;
         arg2->unk215 = 0;
         if (arg2->unk214 != 0) {
             func_0884EB00(D_089CC434);

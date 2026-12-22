@@ -1,6 +1,7 @@
 /* unit_09AC1C18: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AC1C18_lobby_task.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
@@ -179,7 +180,7 @@ static inline s32 heading(Vec *p, Vec *q) {
 #define VEC(p, o) ((Vec *)((p) + (o)))
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern s32 D_09A4F0C4;
 extern Vec D_09B087C0_lobby_task;
@@ -378,7 +379,7 @@ void func_09AC1C18_lobby_task(char *p) {
             S16(p, 0x502) = 0;
         } else {
             S16(p, 0x504) = 10;
-            t = func_088DCEBC(D_09A4F0C4, U8(D_089CC438, 0x28));
+            t = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
             q.x = F32(t, 0x200);
             q.y = F32(t, 0x204);
             q.z = F32(t, 0x208);
@@ -568,9 +569,9 @@ void func_09AC1C18_lobby_task(char *p) {
                         vec_copy(&D_09B087C0_lobby_task, &off);
                         vec_rot_y(&off, ANG(S32(p, 0x1F4)));
                         vec_add(&pos, &off);
-                        pos.x += 15.0f * func_088526F8(D_089CC438);
+                        pos.x += 15.0f * func_088526F8((char *)D_089CC438);
                         vec_set(&ang, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
-                        s = 0.8f + 0.4f * func_088526B4(D_089CC438);
+                        s = 0.8f + 0.4f * func_088526B4((char *)D_089CC438);
                         vec_set(&scl, s, s, 1.0f, 0.0f);
                         func_09CAE3D0(0x210D, D_09D19760 + 0x19040, D_09D19760 + 0x19460, 0x23, 0xA, &pos, &ang, &scl,
                                       D_09B087D0_lobby_task, D_09B08818_lobby_task);

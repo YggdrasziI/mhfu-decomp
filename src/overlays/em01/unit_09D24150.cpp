@@ -8,6 +8,7 @@
  * (func_09D27368_em01). C++ for the virtual calls; the functions first written
  * in C compile the same way.
  */
+#include "unk_game.h"
 #pragma exceptions off
 
 typedef signed char s8;
@@ -249,7 +250,7 @@ struct Obj_09D26FB8 {
 extern "C" {
 
 extern char *D_089CBBE4;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_09C18FD0;
 extern Rec D_09CDEF40[];
@@ -775,7 +776,7 @@ void func_09D24D78_em01(char *p, s8 kind) {
                 func_09AC5228(p, 0x3A, 0, 0);
             }
             if (func_08864408(p + 0x80, 0, 154.0f) && !func_08864408(p + 0x80, 0, 276.0f)) {
-                if ((*(u16 *)(D_089CC438 + 0x1C) & 3) == 0) {
+                if ((D_089CC438->unk1C & 3) == 0) {
                     func_09C8A430(1.0f, p, 0x1A, func_088900C4(D_08A631A0, 1) & 1);
                 }
             } else if (func_08864348(p + 0x80, 0, 78.0f)) {
@@ -790,7 +791,7 @@ void func_09D24D78_em01(char *p, s8 kind) {
                 func_09AC5228(p, 0x3A, 0, 0);
             }
             if (func_08864408(p + 0x80, 0, 256.0f) && !func_08864408(p + 0x80, 0, 316.0f) &&
-                (*(u16 *)(D_089CC438 + 0x1C) & 3) == 0) {
+                (D_089CC438->unk1C & 3) == 0) {
                 func_09C8A430(1.0f, p, 0x1A, 1);
             }
             if (func_08864348(p + 0x80, 0, 78.0f)) {
@@ -870,7 +871,7 @@ void func_09D25418_em01(char *p) {
         break;
     case 2:
         if (func_08864408(p + 0x80, 0, 154.0f) && !func_08864408(p + 0x80, 0, 276.0f)) {
-            if ((*(u16 *)(D_089CC438 + 0x1C) & 3) == 0) {
+            if ((D_089CC438->unk1C & 3) == 0) {
                 func_09C8A430(1.0f, p, 0x1A, func_088900C4(D_08A631A0, 1) & 1);
             }
         } else if (func_08864348(p + 0x80, 0, 78.0f)) {

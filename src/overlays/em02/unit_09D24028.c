@@ -1,6 +1,7 @@
 /* func_09D24028_em02: state machine on the byte at +0x1D5 (states 0 to 3
  * and 0x63), timer at +0x414. Same shape as func_09D256C0_em14
  * (src/overlays/em14/unit_09D256C0.cpp) with other calls and constants. */
+#include "unk_game.h"
 
 typedef int s32;
 typedef short s16;
@@ -35,7 +36,7 @@ typedef struct Obj {
 } Obj;
 
 extern char *D_08A62C7C;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 void func_09AC92B0(Obj *o, s32 a, s32 b);
 void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
@@ -57,7 +58,7 @@ void func_09D24028_em02(Obj *o) {
         func_09AC5228(o, 0x1D, 0, 0);
         o->w410 &= ~2;
         o->b280 = 3;
-        *(u8 *)(D_089CC438 + 0x419) |= 2;
+        D_089CC438->unk419 |= 2;
         func_0886AB7C(D_08A62C7C, o);
         break;
     case 1:

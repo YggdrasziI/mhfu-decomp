@@ -1,7 +1,7 @@
 /* unit_09A6D818: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6D818_arcade_task.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -23,7 +23,7 @@ extern char *D_09A1FDDC;
 extern char *D_09A0B544;
 extern char *D_09CFBC28;
 extern char *D_089CC01C;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D94;
 extern u16 D_089B7E94[];
 
@@ -75,7 +75,7 @@ extern "C" s32 func_09A6D818_arcade_task(char *arg0) {
             func_09C2B9A8(D_09CFBC28, 0);
             func_09C2B278(D_09CFBC28);
             func_0884D754(D_089CC01C, 1, 0, 0);
-            vol = *(s8 *)(D_089CC438 + 0x6ADDA) * 100 / 7;
+            vol = D_089CC438->unk6ADDA * 100 / 7;
             func_08886870(D_08A62D94, 0, 1, vol);
             func_08886870(D_08A62D94, 1, 1, vol);
             memset(D_09A0B544 + 0x12C8, 0, 8);

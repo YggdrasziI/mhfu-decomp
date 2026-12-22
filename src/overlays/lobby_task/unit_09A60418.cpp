@@ -3,6 +3,7 @@
  * The volatile read of +0x30 is only a matching device: the original reads the
  * field again after the comparison.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef short s16;
@@ -19,7 +20,7 @@ struct Obj {
 extern "C" {
 extern char *D_089CBBE4;
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C5C;
 extern s32 D_08A62D8C;
 extern s32 D_09A4F0C4;
@@ -50,7 +51,7 @@ static inline void destroy(char *g, char *p) {
 }
 
 extern "C" s32 func_09A60418_lobby_task(char *arg0) {
-    u16 pad = func_0884FB6C(D_089CC438);
+    u16 pad = func_0884FB6C((char *)D_089CC438);
     s16 sel;
     s32 changed;
     char *p;
@@ -75,7 +76,7 @@ extern "C" s32 func_09A60418_lobby_task(char *arg0) {
         *(s8 *)(arg0 + 0x2A) += 1;
         break;
     case 1:
-        if (*(s8 *)(D_089CC438 + 0x70000 - 0x5222) == 0 && *(s32 *)(arg0 + 0x38) == 1) {
+        if (*(s8 *)((char *)D_089CC438 + 0x70000 - 0x5222) == 0 && *(s32 *)(arg0 + 0x38) == 1) {
             pad &= 0xC06;
         }
         if (pad & 0x2000) {
@@ -92,7 +93,7 @@ extern "C" s32 func_09A60418_lobby_task(char *arg0) {
             *(s8 *)(arg0 + 3) = 0;
             *(u8 *)(arg0 + 0x2B) = 0;
             *(u8 *)(arg0 + 0x2D) = 0;
-            *(s32 *)(arg0 + 0x30) = *(s32 *)(D_089CC438 + 0x4BC);
+            *(s32 *)(arg0 + 0x30) = D_089CC438->unk4BC;
             *(u8 *)(arg0 + 0x12) = 4;
             func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 0);
         } else {
@@ -106,7 +107,7 @@ extern "C" s32 func_09A60418_lobby_task(char *arg0) {
         }
         break;
     case 2:
-        if (*(s8 *)(D_089CC438 + 0x70000 - 0x5222) == 0 && *(s32 *)(arg0 + 0x38) == 1) {
+        if (*(s8 *)((char *)D_089CC438 + 0x70000 - 0x5222) == 0 && *(s32 *)(arg0 + 0x38) == 1) {
             pad &= 0xC06;
         }
         switch (*(s8 *)(arg0 + 3)) {
@@ -114,7 +115,7 @@ extern "C" s32 func_09A60418_lobby_task(char *arg0) {
             switch (func_09A609F8_lobby_task(arg0, pad)) {
             case 3:
                 *(s8 *)(arg0 + 0x2A) -= 1;
-                *(s32 *)(arg0 + 0x30) = *(s32 *)(D_089CC438 + 0x4BC);
+                *(s32 *)(arg0 + 0x30) = D_089CC438->unk4BC;
                 *(u8 *)(arg0 + 0x12) = 3;
                 *(s16 *)(arg0 + 6) = 1;
                 func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 3);
@@ -143,8 +144,8 @@ extern "C" s32 func_09A60418_lobby_task(char *arg0) {
                 func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 3);
                 break;
             case 0:
-                p = D_089CC438 + 0x4A0;
-                q = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+                p = (char *)D_089CC438 + 0x4A0;
+                q = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
                 changed = 0;
                 if (*(u16 *)(arg0 + 0x18) > 0) {
                     *(u8 *)(q + 0x532) = *(u8 *)(p + 0x17) = *(u16 *)(arg0 + 0x18) - 1;

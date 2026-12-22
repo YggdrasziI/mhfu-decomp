@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CA8E60_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09CA8E60_game_sub (game_sub.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -10,7 +11,7 @@ typedef signed int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
 extern s32 D_089CBFFC;
 extern s32 func_08814048(char *, char *);
@@ -44,7 +45,7 @@ void func_09CA8E60_game_sub(char *obj) {
     case 2:
         if (*(char **)(obj + 0x44) != 0) {
             p = *(char **)(obj + 0xC);
-            if ((s32)(*(u16 *)(p + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) == 1) {
+            if ((s32)(*(u16 *)(p + 0x1E6) == D_089CC438->unk28) == 1) {
                 if ((u8)func_08814048(D_089CBBE4, p) == 0) {
                     func_0884CBD8(D_089CBFFC, 5, *(char **)(obj + 0x44), *(char **)(obj + 0x44) + 0x10, 0);
                 }

@@ -12,6 +12,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
+#include "unk_game.h"
 #include "unk_objects.h"
 #include "unk_records.h"
 
@@ -25,7 +26,7 @@ typedef struct Sub {
 } Sub;
 
 extern char *D_09C18FD0;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_089CBBE4;
 extern char *D_09A4F0D0;
@@ -164,7 +165,7 @@ void func_09D1BC60_em83(UnkObj_A *p) {
         if (func_08864348(30.0f, p->unk80, 0)) {
             func_09B66588(D_09C18FD0, p, 0x6);
         }
-        if (flag20(p) && window(p, 2.0f, 78.0f) && (*(u16 *)(D_089CC438 + 0x1C) & 3) == 0) {
+        if (flag20(p) && window(p, 2.0f, 78.0f) && (D_089CC438->unk1C & 3) == 0) {
             func_09C8A430(1.0f, p, 0x1f, 0x1);
         }
         break;
@@ -176,7 +177,7 @@ void func_09D1BC60_em83(UnkObj_A *p) {
         if (frame_scaled(p, 2.0f)) {
             func_09B66588(D_09C18FD0, p, 0x8);
         }
-        if (flag20(p) && window(p, 2.0f, 78.0f) && (*(u16 *)(D_089CC438 + 0x1C) & 3) == 0) {
+        if (flag20(p) && window(p, 2.0f, 78.0f) && (D_089CC438->unk1C & 3) == 0) {
             func_09C8A430(1.0f, p, 0x1f, 0x0);
         }
         break;
@@ -323,13 +324,13 @@ void func_09D1BC60_em83(UnkObj_A *p) {
         if (func_08864348(10.0f, p->unk80, 0)) {
             func_09C8A430(1.0f, p, 0xb, 0x80);
         }
-        if (flag20(p) && window(p, 4.0f, 60.0f) && (*(u16 *)(D_089CC438 + 0x1C) & 3) == 0) {
+        if (flag20(p) && window(p, 4.0f, 60.0f) && (D_089CC438->unk1C & 3) == 0) {
             func_09C8A430(1.0f, p, 0x1f, func_088900C4(D_08A631A0, 1) & 1);
         }
         break;
     case 0x448:
         func_09D28538_em83(p, 0x1);
-        if (flag20(p) && (window(p, 12.0f, 24.0f) || window(p, 46.0f, 90.0f)) && (*(u16 *)(D_089CC438 + 0x1C) & 3) == 0) {
+        if (flag20(p) && (window(p, 12.0f, 24.0f) || window(p, 46.0f, 90.0f)) && (D_089CC438->unk1C & 3) == 0) {
             func_09C8A430(1.0f, p, 0x1f, func_088900C4(D_08A631A0, 1) & 1);
         }
         break;
@@ -483,7 +484,7 @@ void func_09D1BC60_em83(UnkObj_A *p) {
         if (func_08864348(94.0f, p->unk80, 0)) {
             func_09B66588(D_09C18FD0, p, 0x13);
         }
-        if (flag20(p) && window(p, 6.0f, 38.0f) && (*(u16 *)(D_089CC438 + 0x1C) & 3) == 0) {
+        if (flag20(p) && window(p, 6.0f, 38.0f) && (D_089CC438->unk1C & 3) == 0) {
             func_09C8A430(1.0f, p, 0x1f, 0x1);
         }
         break;

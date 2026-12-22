@@ -13,9 +13,10 @@ typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
+#include "unk_game.h"
 #include "unk_records.h"
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 extern UnkRec1D0_A D_09BB89B0_game_task[];
@@ -62,7 +63,7 @@ u8 func_09ADA4D8_game_task(char *self) {
     if (tbl == 0) {
         return 1;
     }
-    e = tbl[*(u8 *)(D_089CC438 + 0x6AF10)];
+    e = tbl[D_089CC438->unk6AF10];
     if (e == 0) {
         return 1;
     }
@@ -70,7 +71,7 @@ u8 func_09ADA4D8_game_task(char *self) {
         if (cur_id(*e) == cur_id(*(u16 *)(self + 0x29A))) {
             flags = *(u16 *)(self + 0x292);
             if (flags == 0 || (flags & 0x8000)) {
-                if (*(u16 *)(self + 0x29A) != *(u16 *)(D_089CC438 + 0x6AF0E)) {
+                if (*(u16 *)(self + 0x29A) != D_089CC438->unk6AF0E) {
                     ret = 1;
                 }
             } else {

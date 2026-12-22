@@ -3,6 +3,7 @@
  * Owns jump tables jtbl_09D44EA8_em01 (8 words) and jtbl_09D44EC8_em01
  * (19 words + 1 zero word). C++ for the virtual calls.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 #pragma exceptions off
 #pragma opt_rebuildconditionals off
@@ -81,7 +82,7 @@ struct VObj {
 #define W(p, o) (*(s32 *)((char *)(p) + (o)))
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u16 D_09CE4808[];
 
 extern s32 func_09AC9810(VObj *p);
@@ -130,7 +131,7 @@ extern "C" void func_09D29A48_em01(VObj *p) {
     func_09AD3128(p);
     func_09AD84C0(p);
     if (p->b52D != 1 && !flag20(p)) {
-        switch (quest_kind(B(D_089CC438, 0x6AF10))) {
+        switch (quest_kind(D_089CC438->unk6AF10)) {
         case 2:
             if (B(p, 0x5F3) == 1) {
                 if (p->b1E8 == 1 || p->b1E8 == 0x2A || p->b1E8 == 0x25) {

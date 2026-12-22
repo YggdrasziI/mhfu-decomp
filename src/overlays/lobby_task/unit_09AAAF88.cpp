@@ -1,7 +1,7 @@
 /* unit_09AAAF88: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AAAF88_lobby_task.
  */
-
+#include "unk_game.h"
 #pragma exceptions off
 
 typedef int s32;
@@ -33,7 +33,7 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern void func_08865ADC(char *, s32, s32, s32);
 extern void func_08865A64(char *, s32);
@@ -83,7 +83,7 @@ void func_09AAAF88_lobby_task(char *p) {
         break;
     case 1:
     default:
-        if (*(u8 *)(D_089CC438 + 0x28) == *(u16 *)(p + 0x1E6) && *(u16 *)(p + 0x49E) >= 0x28) {
+        if (D_089CC438->unk28 == *(u16 *)(p + 0x1E6) && *(u16 *)(p + 0x49E) >= 0x28) {
             *(u16 *)(p + 0x320) = func_088D71F0(p);
         }
         v.x = 0.0f;
@@ -94,13 +94,13 @@ void func_09AAAF88_lobby_task(char *p) {
             v.z = 5.0f;
         }
         vec_xform((Mtx *)(p + 0x10), &v, &d);
-        if (*(u8 *)(D_089CC438 + 0x28) == *(u16 *)(p + 0x1E6)) {
+        if (D_089CC438->unk28 == *(u16 *)(p + 0x1E6)) {
             *(f32 *)(p + 0x200) += d.x;
             *(f32 *)(p + 0x208) += d.z;
         }
-        if ((s32)(*(u16 *)(p + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) != 0) {
+        if ((s32)(*(u16 *)(p + 0x1E6) == D_089CC438->unk28) != 0) {
             r = func_09AA97E0_lobby_task(p);
-            if (r != 5 && (*(u8 *)(D_089CC438 + 0x28) == *(u16 *)(p + 0x1E6) ||
+            if (r != 5 && (D_089CC438->unk28 == *(u16 *)(p + 0x1E6) ||
                            (s32)((*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0)) {
                 if (r != 0) {
                     if (*(s16 *)(p + 0x630) == 0) {

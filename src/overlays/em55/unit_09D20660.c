@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D20660_em55.
  * Same code as func_09AD2900_game_task (src/overlays/game_task/unit_09AD2900.c) with other symbols.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -16,14 +17,14 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern void func_09C60E48(char *, s32, u8, Vec *, f32);
 
 void func_09D20660_em55(char *arg0)
 {
     Vec v;
 
-    if (*(u16 *)(D_089CC438 + 0x1C) % 60 == 0) {
+    if (D_089CC438->unk1C % 60 == 0) {
         v.y = 50.0f;
         *(s32 *)&v.x = 0;
         *(s32 *)&v.z = 0;

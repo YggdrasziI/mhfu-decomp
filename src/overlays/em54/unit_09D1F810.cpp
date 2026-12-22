@@ -16,6 +16,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
+#include "unk_game.h"
 #include "unk_records.h"
 
 extern "C" {
@@ -1101,7 +1102,7 @@ struct Obj_09D20E40 {
 };
 
 #define UH(o, off) (*(u16 *)((char *)(o) + (off)))
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09A4F060;
 extern u16 D_09CE4808[];
 extern u16 D_09CE508A;
@@ -1139,9 +1140,9 @@ ID_HELPERS(0x41, D_09CE508A, D_09CE52A2)
 void func_09D20E40_em54(Obj_09D20E40 *p) {
     func_09D20CE8_em54((char *)p);
     if (p->b1E8 == 0x36 || p->b1E8 == 0x3C) {
-        switch (UH(D_089CC438, 0x6AF12)) {
+        switch (D_089CC438->unk6AF12) {
         case 0x284E:
-            if ((u8)func_0884FB38(D_089CC438, 0x148) == 0) {
+            if ((u8)func_0884FB38((char *)D_089CC438, 0x148) == 0) {
                 p->h29A = base_0x71(D_09A4F060);
                 p->pos[0] = 0x45DF5000;
                 p->pos[1] = 0x43480000;
@@ -1151,9 +1152,9 @@ void func_09D20E40_em54(Obj_09D20E40 *p) {
             break;
         }
     } else {
-        switch (UH(D_089CC438, 0x6AF12)) {
+        switch (D_089CC438->unk6AF12) {
         case 0x28AE:
-            if ((u8)func_0884FB38(D_089CC438, 0x152) == 0) {
+            if ((u8)func_0884FB38((char *)D_089CC438, 0x152) == 0) {
                 p->h29A = base_0x7C(D_09A4F060);
                 p->pos[0] = 0x46354000;
                 p->pos[1] = 0xC1A00000;
@@ -1162,7 +1163,7 @@ void func_09D20E40_em54(Obj_09D20E40 *p) {
             }
             break;
         case 0x290A:
-            if ((u8)func_0884FB38(D_089CC438, 0x150) == 0) {
+            if ((u8)func_0884FB38((char *)D_089CC438, 0x150) == 0) {
                 p->h29A = base_0x41(D_09A4F060);
                 p->pos[0] = 0x4611C400;
                 p->pos[1] = 0x453B8000;
@@ -1313,7 +1314,7 @@ void func_09D21260_em54(char *p, s32 i) {
 extern char *D_09C18FD0;
 extern void func_09B65568(char *arg0, void *ent, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 void func_09D213D0_em54(void *ent, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    u8 k = *(u8 *)(D_089CC438 + 0x6AF10);
+    u8 k = D_089CC438->unk6AF10;
 
     if (k == 0xB || k == 0x15) {
         switch ((u8)arg2) {

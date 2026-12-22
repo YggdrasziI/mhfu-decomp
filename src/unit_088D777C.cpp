@@ -14,6 +14,7 @@
  * C++: bool conversion, an inline test of the object id against the global
  * one. The id is an `int` masked where it is used, as in unit_088D773C.
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -29,7 +30,7 @@ typedef struct Pair {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C7C;
 extern u8 D_0899D19B[];
 
@@ -47,7 +48,7 @@ static inline u8 get_max(u16 id) {
 }
 
 static inline bool is_own(char *obj) {
-    return *(u16 *)(obj + 0x1E6) == *(u8 *)(D_089CC438 + 0x28);
+    return *(u16 *)(obj + 0x1E6) == D_089CC438->unk28;
 }
 
 s32 func_088D777C(char *arg0, s32 arg1, s16 arg2) {
@@ -69,7 +70,7 @@ s32 func_088D777C(char *arg0, s32 arg1, s16 arg2) {
         return 0xFF;
     }
     own = func_088D773C(arg0, arg1);
-    all = func_088568AC(D_089CC438, arg1);
+    all = func_088568AC((char *)D_089CC438, arg1);
     if (own == 0 && all == 0) {
         return 0xFF;
     }

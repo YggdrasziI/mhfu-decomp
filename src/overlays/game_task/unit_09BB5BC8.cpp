@@ -1,6 +1,7 @@
 /* unit_09BB5BC8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BB5BC8_game_task.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -17,7 +18,7 @@ typedef unsigned short u16;
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern void func_088D5C74(char *, s32, s32, s32);
 extern void func_09A8B328_game_task(char *, u16, u16);
 extern void func_09A6F4C0_game_task(char *, s32, s16, s16);
@@ -26,7 +27,7 @@ extern void func_09BB67C8_game_task(char *, s32);
 extern void func_09BB6C98_game_task(char *, s32);
 
 static inline bool is_self(char *p) {
-    return U16(p, 0x1E6) == U8(D_089CC438, 0x28);
+    return U16(p, 0x1E6) == D_089CC438->unk28;
 }
 
 static inline u8 guard(char *p) {

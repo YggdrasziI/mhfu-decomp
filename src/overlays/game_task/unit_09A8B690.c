@@ -2,13 +2,14 @@
  *
  * Bounds (hypothesis): one function, func_09A8B690_game_task.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef unsigned int u32;
 typedef signed char s8;
 typedef unsigned short u16;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
 extern u16 func_088147C8(char *);
 extern s32 func_09AA5EB0_game_task(char *);
@@ -17,7 +18,7 @@ s32 func_09A8B690_game_task(char *arg0, u32 arg1) {
     u16 a;
     u16 d;
 
-    if (*(s8 *)(D_089CC438 + 0x6ADE4) == 1) {
+    if (D_089CC438->unk6ADE4 == 1) {
         if (func_09AA5EB0_game_task(arg0) > 0) {
             a = *(u16 *)(arg0 + 0x49C) + 0x4000;
             d = a - (*(s32 *)(arg0 + 0x1F4) - 0x4000 - func_088147C8(D_089CBBE4));

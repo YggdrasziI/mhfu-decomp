@@ -1,6 +1,7 @@
 /* unit_09AAA688: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AAA688_lobby_task.
  */
+#include "unk_game.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 
@@ -13,7 +14,7 @@ typedef unsigned short u16;
 typedef float f32;
 
 extern char *D_08A631A0;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern char *D_09A0B544;
 extern s32 func_08838AB4(char *, u8, u8);
@@ -108,7 +109,7 @@ static inline void member_clear(char *o) {
 
 void func_09AAA688_lobby_task(UnkObj_A *p) {
     if ((s32)((*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) != 0) {
-        if (p->unk1E6 == *(u8 *)(D_089CC438 + 0x28) &&
+        if (p->unk1E6 == D_089CC438->unk28 &&
             func_08838AB4(D_089CBBEC, p->unk298, p->unk299) != 0 &&
             member_conflict(D_09A0B544) != 0) {
             func_09AAEEA8_lobby_task(p, 0, 0);
@@ -214,7 +215,7 @@ void func_09AAA688_lobby_task(UnkObj_A *p) {
         func_09AACCD0_lobby_task(p);
         break;
     }
-    if (p->unk1E6 != *(u8 *)(D_089CC438 + 0x28)) {
+    if (p->unk1E6 != D_089CC438->unk28) {
         func_09AAE308_lobby_task(p);
     }
 }

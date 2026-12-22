@@ -1,6 +1,7 @@
 /* unit_09A730A8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A730A8_lobby_task.
  */
+#include "unk_game.h"
 
 /* Scene state machine step (state at +0x1C, timer at +0x28), then the per-frame updates; sets the next step at +0x2C. */
 
@@ -17,7 +18,7 @@ typedef void (C::*PMF)();
 
 extern "C" {
 extern char *D_089CC01C;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
 extern char *D_08A62C58;
 extern char *D_08A62D8C;
@@ -66,14 +67,14 @@ static inline u8 busy(void) {
 }
 
 extern "C" void func_09A730A8_lobby_task(char *arg0) {
-    func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+    func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     switch (STATE(arg0)) {
     case 0:
         *(s32 *)D_09B22D70_lobby_task = 0x27;
         *(u8 *)(D_09B22D70_lobby_task + 0x8) = 1;
         func_09C1C0F0(D_09CFB898, 4);
         func_0884D790(D_089CC01C, 0x10, 0);
-        func_08882D9C(D_08A62D8C, 1, 0x19F0, func_08880884(D_08A62D8C, 0x7F, *(s8 *)(D_089CC438 + 0x6ADDA)), 0);
+        func_08882D9C(D_08A62D8C, 1, 0x19F0, func_08880884(D_08A62D8C, 0x7F, D_089CC438->unk6ADDA), 0);
         func_08813560(D_089CBBE4, 0x59, 0, 0);
         func_09C1C030(D_09CFB898);
         func_08885530(D_08A62D8C, 0);
@@ -99,7 +100,7 @@ extern "C" void func_09A730A8_lobby_task(char *arg0) {
         if (busy() == 0) {
             func_08813DAC(D_089CBBE4);
             func_08882F58(D_08A62D8C, 1);
-            func_0884FAC4(D_089CC438, 0x33);
+            func_0884FAC4((char *)D_089CC438, 0x33);
             STATE(arg0) = 0;
             {
                 PMF pm = &C::func_09A747F0_lobby_task;

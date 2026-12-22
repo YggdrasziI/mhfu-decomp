@@ -5,7 +5,7 @@
  * One step of the equipment set registration: writes the current items and
  * the colours of the five armour parts to the selected set.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -74,7 +74,7 @@ typedef struct Rec {
     Color color[5];
 } Rec;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern s32 D_08A62D8C;
 
@@ -86,14 +86,14 @@ extern void func_09AE8F50_lobby_task(Menu *, u8);
 extern u8 func_09AEE320_lobby_task(Menu *, s32, u8);
 
 u16 func_09AE1440_lobby_task(Menu *arg0, u16 arg1) {
-    Rec *rec = (Rec *)(D_089CC438 + 0x4A0);
+    Rec *rec = (Rec *)((char *)D_089CC438 + 0x4A0);
     s32 i;
 
     switch (arg0->unk3A) {
     case 0:
         if (arg1 & 0x4000) {
             arg0->unk3A++;
-            if ((s32)((*(u8 *)(D_089CC438 + 0x6AC3D) & 1) != 0) == 1 || (s32)((*(u8 *)(D_089CC438 + 0x6AC3D) & 4) != 0) == 1) {
+            if ((s32)((D_089CC438->unk6AC3D & 1) != 0) == 1 || (s32)((D_089CC438->unk6AC3D & 4) != 0) == 1) {
                 *(u16 *)(D_089CBBEC + 0x5FC) = 0x2F;
             } else {
                 *(u16 *)(D_089CBBEC + 0x5FC) = 0x28;

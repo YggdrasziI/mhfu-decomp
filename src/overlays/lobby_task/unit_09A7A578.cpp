@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A7A578_lobby_task.
  */
+#include "unk_game.h"
 
 typedef signed int s32;
 typedef signed short s16;
@@ -22,7 +23,7 @@ extern "C" {
 extern char *D_089CBBE4;
 extern char *D_089CBBEC;
 extern V *D_089CC434;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C60;
 extern char *D_08A62C7C;
 extern s32 D_08A62D8C;
@@ -130,8 +131,8 @@ extern "C" void func_09A7A578_lobby_task(char *p) {
     s8 a;
     s8 b;
 
-    pad = func_0884FB6C(D_089CC438);
-    pl = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+    pad = func_0884FB6C((char *)D_089CC438);
+    pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     func_09A7C440_lobby_task(p);
     switch (STATE(p)) {
     case 0:
@@ -140,7 +141,7 @@ extern "C" void func_09A7A578_lobby_task(char *p) {
         } else if (flag((s32 *)(D_08A631A0 + 0xF7A57C), 1) && all_out() && func_09AB1A08_lobby_task(pl) == 0 && func_09AB1A30_lobby_task(pl) == 0) {
             STATE(D_09B22D70_lobby_task) = 0x28;
             func_088F0020(D_09A5242C);
-        } else if ((pad & 8) && *(u8 *)(D_089CC438 + 0x10) == 0) {
+        } else if ((pad & 8) && D_089CC438->unk10 == 0) {
             if (func_08828938(D_089CBBEC, 0) == 0) {
                 func_08834400(D_089CBBEC);
             }
@@ -187,10 +188,10 @@ extern "C" void func_09A7A578_lobby_task(char *p) {
         break;
     case 0xC:
         if (func_088344FC(D_089CBBEC) == 1) {
-            *(u8 *)(D_089CC438 + 0x10) = 0;
+            D_089CC438->unk10 = 0;
             STATE(p) = 0;
             {
-                char *me = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+                char *me = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
 
                 *(s32 *)(me + 0x484) &= ~0xC000;
                 *(s32 *)(me + 0x2F4) = 0;

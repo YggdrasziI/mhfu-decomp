@@ -11,7 +11,7 @@
  * of the entry moves. func_08844FC8 takes s32 for its two u16 fields: with
  * u16 the last call keeps the pointer in a2 instead of a0.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -32,7 +32,7 @@ typedef struct {
 } Ent;
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern f32 D_08938A7C[];
 extern f32 D_0893897C[];
 extern f32 D_08938980[];
@@ -96,7 +96,7 @@ extern "C" void func_08842F70(char *arg0, u16 arg1, u16 arg2, f32 scale, s32 arg
     s16 h;
     u8 side;
 
-    idx = *(u8 *)(D_089CC438 + 0x6AF10);
+    idx = D_089CC438->unk6AF10;
     rate = D_08938A7C[idx];
     p = *(char **)(arg0 + 0x530);
     func_088444A4(arg0, p);
@@ -192,7 +192,7 @@ extern "C" void func_08842F70(char *arg0, u16 arg1, u16 arg2, f32 scale, s32 arg
         if (ent == 0) {
             continue;
         }
-        if ((bool)(*(s32 *)(ent + 4) & 1) != 0 && i != *(u8 *)(D_089CC438 + 0x28)) {
+        if ((bool)(*(s32 *)(ent + 4) & 1) != 0 && i != D_089CC438->unk28) {
             side = *(u8 *)(arg0 + 0x578);
             if (side == (u8)func_088446CC(arg0, *(u16 *)(ent + 0x29A))) {
                 x = *(f32 *)(ent + 0x260) * sx;

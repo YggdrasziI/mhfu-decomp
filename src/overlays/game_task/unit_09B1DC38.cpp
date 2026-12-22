@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B1DC38_game_task.
  */
+#include "unk_game.h"
 
 /* func_09B1DC38_game_task (game_task.ovl, ULES01213): resets a few fields,
  * refreshes the halfwords at 0x2E4/0x41E, sets up kinds 0x43/0x57 from the
@@ -126,7 +127,7 @@ struct VObj {
     Sub sub;           /* 0x790 */
 };
 
-extern "C" char *D_089CC438;
+extern "C" Unk089CC438 *D_089CC438;
 extern "C" char *D_09A4F060;
 extern "C" u16 D_09CE4808[];
 extern "C" u16 D_09CE5086;
@@ -178,9 +179,9 @@ extern "C" void func_09B1DC38_game_task(VObj *p, s32 a1) {
         p->h4AE = p->b4BC % 3;
     }
     if (p->b1E8 == 0x43 || p->b1E8 == 0x57) {
-        switch (*(u16 *)(D_089CC438 + 0x6AF12)) {
+        switch (D_089CC438->unk6AF12) {
         case 0x2849:
-            if (func_0884FB38(D_089CC438, 0x14C) == 0) {
+            if (func_0884FB38((char *)D_089CC438, 0x14C) == 0) {
                 k = is_set(*(s32 *)(D_09A4F060 + 0x284));
                 if (k == D_09CE5086) {
                     n = 0x3F;
@@ -200,7 +201,7 @@ extern "C" void func_09B1DC38_game_task(VObj *p, s32 a1) {
         }
     }
     if ((s16)a1 == 0) {
-        if (lookup(*(u8 *)(D_089CC438 + 0x6AF10)) == 0x16) {
+        if (lookup(D_089CC438->unk6AF10) == 0x16) {
             func_09AC8EE0_game_task(p, 0x23, 0, 0);
             p->vfunc_88(3, 0x11, 0);
         } else if (p->h4AE == 0) {

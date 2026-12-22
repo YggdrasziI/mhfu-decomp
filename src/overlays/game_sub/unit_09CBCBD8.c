@@ -8,6 +8,7 @@
  * with parameters (b, dst, a) for its base registers; func_088C5364 is
  * called with (s16, u16) and func_09B64DF8 with a u16 last argument.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -48,7 +49,7 @@ typedef struct Obj {
     s16 timer;
 } Obj;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C7C;
 extern s32 D_08A62D8C;
 extern s32 D_09A4F060;
@@ -129,7 +130,7 @@ void func_09CBCBD8_game_sub(Obj *o) {
     vec_set(&v, 0.0f, 0.0f, 0.0f, 0.0f);
     switch (o->state) {
     case 0:
-        if (*(u8 *)(D_089CC438 + 0x418)) {
+        if (D_089CC438->unk418) {
             o->state++;
             o->timer = 0;
         }
@@ -149,7 +150,7 @@ void func_09CBCBD8_game_sub(Obj *o) {
                 func_09C752D0_game_sub(&p, 8, o->info->f24);
             }
             if (o->info->count != 0) {
-                func_09B64DF8(D_09C18FD0, &o->info->pos, o->info->b22, *(u16 *)(D_089CC438 + 0x6AF0E), o->info->h20);
+                func_09B64DF8(D_09C18FD0, &o->info->pos, o->info->b22, D_089CC438->unk6AF0E, o->info->h20);
             }
             o->timer = 0;
             o->state++;
@@ -185,7 +186,7 @@ void func_09CBCBD8_game_sub(Obj *o) {
             o->state = 1;
             o->timer = 0;
         } else {
-            if (*(u8 *)(D_089CC438 + 0x418) == 0) {
+            if (D_089CC438->unk418 == 0) {
                 o->state = 0;
             }
             o->timer = *(s32 *)(D_08A62C7C + 0x678);

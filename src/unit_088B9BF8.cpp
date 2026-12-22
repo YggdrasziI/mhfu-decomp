@@ -7,6 +7,7 @@
  * declared as float arrays: as char symbols cast to float, the two loads come in
  * the other order.
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -20,7 +21,7 @@ extern s32 __ptmf_test(void *);
 extern float D_089B2B58[2];
 extern float D_089B2B60;
 extern char *D_089CC01C;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A631A0;
 extern void func_0884D754(void *, s16, s8, s32);
 extern int func_08890144(s32, s32, s32);
@@ -33,7 +34,7 @@ void func_088B9BF8(char *arg0, s32 arg1) {
 
     switch (*(s32 *)(arg0 + 0x1C)) {
     case 0:
-        *(u8 *)(D_089CC438 + 0x494) = 1;
+        D_089CC438->unk494 = 1;
         func_0884D754(D_089CC01C, 1, 0, 1);
         if ((func_08890284(D_08A631A0, 0x3F, 1) & 0xFF) == 0) {
             func_08890144(D_08A631A0, 0x3F, 1);

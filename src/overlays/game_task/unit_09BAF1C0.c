@@ -1,6 +1,7 @@
 /* unit_09BAF1C0: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BAF1C0_game_task.
  */
+#include "unk_game.h"
 #include "unk_objects.h"
 
 typedef unsigned char u8;
@@ -10,7 +11,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09C18FD0_game_task;
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_08865CEC(UnkObj_A *, s16);
@@ -58,7 +59,7 @@ void func_09BAF1C0_game_task(UnkObj_A *p) {
         }
         if (!(p->unkBC & 1)) {
             func_09A677F8_game_task(p, 0, 6, 0);
-        } else if ((s32)(p->unk1E6 == *(u8 *)(D_089CC438 + 0x28)) == 1) {
+        } else if ((s32)(p->unk1E6 == D_089CC438->unk28) == 1) {
             if ((u8)in_frames(p, 32.0f, 70.0f)) {
                 if (p->unk1D6 == 0 && pressed(p)) {
                     p->unk1D6 = 1;

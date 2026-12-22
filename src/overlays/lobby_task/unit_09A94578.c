@@ -1,6 +1,7 @@
 /* unit_09A94578: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A94578_lobby_task.
  */
+#include "unk_game.h"
 
 /* State machine of the destination and price dialogue. */
 
@@ -11,7 +12,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern char *D_09B22D70_lobby_task;
 extern s32 D_09A4F0C4;
@@ -42,7 +43,7 @@ extern void func_09A949A8_lobby_task(char *);
 
 void func_09A94578_lobby_task(char *arg0) {
     char *m = D_09B22D70_lobby_task;
-    char *w = *(char **)(func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28)) + 0x2F4);
+    char *w = *(char **)(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x2F4);
 
     switch (*(s8 *)arg0) {
     case 0:
@@ -50,15 +51,15 @@ void func_09A94578_lobby_task(char *arg0) {
         if (func_09A94A08_lobby_task(arg0) == 1) {
             func_09A9F840_lobby_task(m, 0xA, 0);
             *(s8 *)arg0 = 7;
-            if (func_08855278(D_089CC438, 0x2A) == 0 && *(u8 *)(D_089CC438 + 0x6ADA9) >= 100) {
-                func_088551F0(D_089CC438, 0x2A);
+            if (func_08855278((char *)D_089CC438, 0x2A) == 0 && D_089CC438->unk6ADA9 >= 100) {
+                func_088551F0((char *)D_089CC438, 0x2A);
                 func_08830728(D_089CBBEC, 7, 0x2A, 0);
             }
         } else if (func_09A94DD8_lobby_task(arg0) == 1) {
             func_09A9F840_lobby_task(m, 0xC, 0);
             *(s8 *)arg0 = 6;
-        } else if (func_0884FB38(D_089CC438, 0x3E) == 0) {
-            func_0884FAC4(D_089CC438, 0x3E);
+        } else if (func_0884FB38((char *)D_089CC438, 0x3E) == 0) {
+            func_0884FAC4((char *)D_089CC438, 0x3E);
             func_09A9F840_lobby_task(m, 0xF, 0);
             *(s8 *)arg0 = 5;
         } else {

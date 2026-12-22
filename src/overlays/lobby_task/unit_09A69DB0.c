@@ -1,6 +1,7 @@
 /* unit_09A69DB0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A69DB0_lobby_task.
  */
+#include "unk_game.h"
 
 /* Returns 1 when nothing changed since func_09A69D30_lobby_task: flag b21 clear,
  * same byte at +0x69935, same record ids, and order[] still the identity. */
@@ -40,7 +41,7 @@ typedef struct {
     } ent[1];
 } Obj;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 s32 func_09A69DB0_lobby_task(Obj *o)
 {
@@ -49,12 +50,12 @@ s32 func_09A69DB0_lobby_task(Obj *o)
     if (o->b21 != 0) {
         return 0;
     }
-    if (o->b11 != *(u8 *)(D_089CC438 + 0x69935)) {
+    if (o->b11 != D_089CC438->unk69935) {
         return 0;
     }
     for (i = 0; i < 5; i++) {
         if (o->id[i] != -1) {
-            if (o->id[i] != *(s8 *)(D_089CC438 + (s8)i * 0x70 + 0x696FC)) {
+            if (o->id[i] != *(s8 *)((char *)D_089CC438 + (s8)i * 0x70 + 0x696FC)) {
                 return 0;
             }
         }

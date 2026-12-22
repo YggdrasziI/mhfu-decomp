@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef unsigned short u16;
@@ -15,7 +15,7 @@ typedef struct {
     u16 unk4;
 } Entry;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C7C;
 extern Entry D_089A8624[];
 extern Entry D_089A857C[];
@@ -32,32 +32,32 @@ s32 func_08874278(s32 arg0, s32 arg1) {
     s32 i;
     s32 idx;
 
-    if (*(u16 *)(D_089CC438 + 0x6AF12) == 0xC22 && func_0886A30C(D_08A62C7C, 1) == 1) {
-        func_0884FAC4(D_089CC438, 0x164);
+    if (D_089CC438->unk6AF12 == 0xC22 && func_0886A30C(D_08A62C7C, 1) == 1) {
+        func_0884FAC4((char *)D_089CC438, 0x164);
     }
-    idx = func_08857294(D_089CC438, arg1);
-    if (idx < 0 || func_08850618(D_089CC438, idx)) {
+    idx = func_08857294((char *)D_089CC438, arg1);
+    if (idx < 0 || func_08850618((char *)D_089CC438, idx)) {
         return 0;
     }
     if (idx >= 0x2C && idx < 0x33) {
-        if (func_0884FB38(D_089CC438, idx + 0xB8)) {
+        if (func_0884FB38((char *)D_089CC438, idx + 0xB8)) {
             return 1;
         }
     } else if (idx == 0x33) {
-        if (func_0884FB38(D_089CC438, 0xED)) {
+        if (func_0884FB38((char *)D_089CC438, 0xED)) {
             return 1;
         }
     } else if (idx >= 0xB && idx < 0x39) {
         e = D_089A8624;
         for (i = 0; i < 0x26; i++, e++) {
-            if (idx == e->key && func_0884FB38(D_089CC438, e->id)) {
+            if (idx == e->key && func_0884FB38((char *)D_089CC438, e->id)) {
                 return 1;
             }
         }
     } else if (idx >= 0 && idx < 0xB) {
         e = D_089A857C;
         for (i = 0; i < 0x1C; i++, e++) {
-            if (idx == e->key && func_0884FE80(D_089CC438, e->id)) {
+            if (idx == e->key && func_0884FE80((char *)D_089CC438, e->id)) {
                 return 1;
             }
         }

@@ -8,6 +8,7 @@
  * Each loop has its own counter and flag: their declaration order sets the
  * registers.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -45,7 +46,7 @@ typedef struct Member {
 
 extern "C" {
 extern char *D_089CC434;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern s32 D_08A62D8C;
 extern char *D_09A0B544;
@@ -114,7 +115,7 @@ static inline Member *find_host(char *s) {
 }
 
 static inline bool flag8(void) {
-    return (bool)(*(s32 *)(D_089CC438 + 0x6AF14) & 8);
+    return (bool)(D_089CC438->unk6AF14 & 8);
 }
 
 void func_08898980(char *s) {

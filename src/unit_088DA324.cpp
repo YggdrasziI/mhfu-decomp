@@ -11,7 +11,7 @@
  * C++: bool conversions, an inline test of the object id against the
  * global one. Optimized for speed (float constants as immediates).
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -23,7 +23,7 @@ typedef unsigned int u32;
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 /* Fields of the 0x18-byte records at 0x08959FD8 and of the 0x1C-byte
  * records at 0x08960B9C (one symbol per field in the original code). */
@@ -43,7 +43,7 @@ extern s32 func_088DAE98(char *, s32);
 s16 func_088DA740(char *arg0, u16 arg1, s16 arg2);
 
 static inline bool is_own(char *obj) {
-    return *(u16 *)(obj + 0x1E6) == *(u8 *)(D_089CC438 + 0x28);
+    return *(u16 *)(obj + 0x1E6) == D_089CC438->unk28;
 }
 
 s32 func_088DA324(char *arg0, char *arg1) {

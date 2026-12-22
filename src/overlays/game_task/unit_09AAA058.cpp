@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AAA058_game_task.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
@@ -13,13 +13,13 @@ typedef unsigned short u16;
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 extern void func_09AAA240_game_task(char *, s16);
 
 static inline s32 is_self(char *o)
 {
-    if (*(u16 *)(o + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) {
+    if (*(u16 *)(o + 0x1E6) == D_089CC438->unk28) {
         return 1;
     }
     return 0;
@@ -46,7 +46,7 @@ void func_09AAA058_game_task(char *p, u16 id)
             x = *(u32 *)(p + 0x480);
             if ((x & 0xF00000) && *(u16 *)(p + 0x49E) >= 0x28) {
                 if (x & 0x500000) {
-                    d = flip(4, *(s8 *)(D_089CC438 + 0x6ADDF));
+                    d = flip(4, D_089CC438->unk6ADDF);
                     if (x & 0x100000) {
                         func_09AAA240_game_task(p, (s16)(d << 6));
                     } else {
@@ -56,7 +56,7 @@ void func_09AAA058_game_task(char *p, u16 id)
                 }
                 if (*(u32 *)(p + 0x480) & 0x800000) {
                     *(u8 *)(p + 0x564) = 10;
-                    if (*(s8 *)(D_089CC438 + 0x6ADDF) == 2) {
+                    if (D_089CC438->unk6ADDF == 2) {
                         *(u16 *)(p + 0x320) -= 0xC0;
                     } else {
                         *(u16 *)(p + 0x320) += 0xC0;
@@ -64,7 +64,7 @@ void func_09AAA058_game_task(char *p, u16 id)
                 }
                 if (*(u32 *)(p + 0x480) & 0x200000) {
                     *(u8 *)(p + 0x564) = 10;
-                    if (*(s8 *)(D_089CC438 + 0x6ADDF) == 2) {
+                    if (D_089CC438->unk6ADDF == 2) {
                         *(u16 *)(p + 0x320) += 0xC0;
                     } else {
                         *(u16 *)(p + 0x320) -= 0xC0;

@@ -11,6 +11,7 @@
  * typed `G *` local for D_089CC438 and a `u8` bit number used as
  * `bits[b / 32]` and `1 << (b % 32)`.
  */
+#include "unk_game.h"
 
 typedef unsigned char u8;
 typedef short s16;
@@ -35,7 +36,7 @@ typedef struct {
     s32 unk8;
 } Slots;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern char *D_08A62C7C;
 extern s32 D_09A4F0C4;
@@ -82,7 +83,7 @@ void func_088AB980(s32 arg0, s32 arg1, Msg *msg) {
     case 0:
         break;
     case 1:
-        gg = (G *) D_089CC438;
+        gg = (G *) (char *)D_089CC438;
         if (*((u8 *) gg + 0x420) == *((u8 *) gg + 0x28)) {
             slots.unk0 = arg1;
             b = msg->unk5;
@@ -92,28 +93,28 @@ void func_088AB980(s32 arg0, s32 arg1, Msg *msg) {
                 slots.unk1 = b;
                 gg->bits[b / 32] |= (1 << (b % 32));
             }
-            slots.unk4 = *(s32 *) (D_089CC438 + 0x410);
-            slots.unk8 = *(s32 *) (D_089CC438 + 0x414);
+            slots.unk4 = D_089CC438->unk410;
+            slots.unk8 = D_089CC438->unk414;
             func_088AB6D0(arg0, 2, &slots);
         }
         break;
     case 2:
         n = msg->unk5;
-        if (n != 0xFF && *(u8 *) (D_089CC438 + 0x28) == msg->unk4) {
+        if (n != 0xFF && D_089CC438->unk28 == msg->unk4) {
             p = func_088DCEBC(D_09A4F0C4, msg->unk4);
             *(s32 *) (p + 0x614) &= ~0x10000;
-            arg0 = ((u16 *) (D_089CC438 + 0x390))[(u8) n * 2];
-            func_088D72A4(p, arg0, ((s16 *) (D_089CC438 + 0x392))[(u8) n * 2], 0);
+            arg0 = ((u16 *) ((char *)D_089CC438 + 0x390))[(u8) n * 2];
+            func_088D72A4(p, arg0, ((s16 *) ((char *)D_089CC438 + 0x392))[(u8) n * 2], 0);
             func_0884853C(D_089CBBEC, arg0, n);
         } else {
             p = func_088DCEBC(D_09A4F0C4, msg->unk4);
             *(s16 *) (p + 0x5EC) = 1;
         }
-        *(s32 *) (D_089CC438 + 0x410) = msg->unk8;
-        *(s32 *) (D_089CC438 + 0x414) = msg->unkC;
+        D_089CC438->unk410 = msg->unk8;
+        D_089CC438->unk414 = msg->unkC;
         break;
     case 3:
-        if (*(u8 *) (D_089CC438 + 0x420) == *(u8 *) (D_089CC438 + 0x28)) {
+        if (D_089CC438->unk420 == D_089CC438->unk28) {
             b38[0] = arg1;
             n = msg->unk5;
             if ((u8) func_08872E2C(D_08A62C7C, n) == 1) {
@@ -134,7 +135,7 @@ void func_088AB980(s32 arg0, s32 arg1, Msg *msg) {
         break;
     case 4:
         n = msg->unk5;
-        if (n != 0xFF && *(u8 *) (D_089CC438 + 0x28) == msg->unk4) {
+        if (n != 0xFF && D_089CC438->unk28 == msg->unk4) {
             p = func_088DCEBC(D_09A4F0C4, msg->unk4);
             if ((u8) func_08865CB8(p, 0, 0x7F) == 1) {
                 func_09A6FE20(p, n);
@@ -149,7 +150,7 @@ void func_088AB980(s32 arg0, s32 arg1, Msg *msg) {
         func_08872EA0(D_08A62C7C, (char *) msg + 6);
         break;
     case 5:
-        if (*(u8 *) (D_089CC438 + 0x420) == *(u8 *) (D_089CC438 + 0x28)) {
+        if (D_089CC438->unk420 == D_089CC438->unk28) {
             func_08872E48(D_08A62C7C, msg->unk5);
             i = 0;
             q = b28;
@@ -165,11 +166,11 @@ void func_088AB980(s32 arg0, s32 arg1, Msg *msg) {
         func_08872EA0(D_08A62C7C, (char *) msg + 6);
         break;
     case 7:
-        if (*(u8 *) (D_089CC438 + 0x420) == *(u8 *) (D_089CC438 + 0x28)) {
+        if (D_089CC438->unk420 == D_089CC438->unk28) {
             b20[0] = arg1;
             if ((u8) func_08872E2C(D_08A62C7C, 0) == 1) {
                 b20[1] = 0xFF;
-            } else if ((u8) func_0884FA5C(D_089CC438, 1) == 0) {
+            } else if ((u8) func_0884FA5C((char *)D_089CC438, 1) == 0) {
                 b20[1] = 0;
                 func_08872DF4(D_08A62C7C, 0, 0x7F);
             }
@@ -184,7 +185,7 @@ void func_088AB980(s32 arg0, s32 arg1, Msg *msg) {
         }
         break;
     case 8:
-        if (msg->unk5 != 0xFF && *(u8 *) (D_089CC438 + 0x28) == msg->unk4) {
+        if (msg->unk5 != 0xFF && D_089CC438->unk28 == msg->unk4) {
             func_09A70068(func_088DCEBC(D_09A4F0C4, msg->unk4));
         }
         *(s16 *) (func_088DCEBC(D_09A4F0C4, msg->unk4) + 0x5EC) = 0;

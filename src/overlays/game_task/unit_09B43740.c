@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B43740_game_task.
  */
+#include "unk_game.h"
 
 /* func_09B43740_game_task: every 60 frames (halfword +0x1C of D_089CC438),
  * calls func_09C60E48(arg0, 3, 17, {0, 40, 45}, 1.0f). */
@@ -15,14 +16,14 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern void func_09C60E48(char *, s32, u8, Vec *, f32);
 
 void func_09B43740_game_task(char *arg0)
 {
     Vec v;
 
-    if (*(u16 *)(D_089CC438 + 0x1C) % 60 == 0) {
+    if (D_089CC438->unk1C % 60 == 0) {
         *(s32 *)&v.x = 0;
         v.y = 40.0f;
         v.z = 45.0f;

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AF9F38_game_task.
  */
+#include "unk_game.h"
 
 /* func_09AF9F38_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -15,7 +16,7 @@ typedef struct Pick {
     u16 id;
 } Pick;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern s32 D_09A4F0C4;
 extern Pick D_09BD8DD8_game_task[];
@@ -34,7 +35,7 @@ void func_09AF9F38_game_task(char *self) {
     s16 sum;
 
     sub = self + 0x7A0;
-    obj = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+    obj = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     func_088900C4(D_08A631A0, 1);
     r = func_088900C4(D_08A631A0, 1) % 101;
     sum = 0;
@@ -42,7 +43,7 @@ void func_09AF9F38_game_task(char *self) {
     while (p->weight != 0xFFFF) {
         sum += (s16)p->weight;
         if (sum >= r) {
-            if (func_088569F8(D_089CC438, p->id) > 0) {
+            if (func_088569F8((char *)D_089CC438, p->id) > 0) {
                 *(u16 *)(self + 0x7D0) = p->id;
                 *(s16 *)(self + 0x470) = 9;
                 func_09AC8630_game_task(self, 0, 9);

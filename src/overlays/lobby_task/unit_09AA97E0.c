@@ -1,6 +1,7 @@
 /* unit_09AA97E0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA97E0_lobby_task.
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -27,7 +28,7 @@ typedef struct Obj {
     s16 h630;
 } Obj;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09B22D70_lobby_task;
 
 static inline u8 pressed(Obj *o) {
@@ -42,11 +43,11 @@ static inline u8 pressed(Obj *o) {
 static inline u8 cls(Obj *o) {
     u8 r;
 
-    if (*(u8 *)(D_09B22D70_lobby_task + 8) == 1 && *(u8 *)(D_089CC438 + 0x28) == o->h1E6) {
+    if (*(u8 *)(D_09B22D70_lobby_task + 8) == 1 && D_089CC438->unk28 == o->h1E6) {
         return 0;
     }
     r = 0;
-    if (*(u8 *)(D_089CC438 + 0x28) == o->h1E6) {
+    if (D_089CC438->unk28 == o->h1E6) {
         if (o->h49E >= 0x78) {
             r = 3;
         } else if (o->h49E >= 0x55) {

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CC4DF8_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09CC4DF8_game_sub (game_sub.ovl, ULES01213)
  * C++ (pointer to member). Sets +4 = 3, clears +8/+0xC, stores the pointer
@@ -25,7 +26,7 @@ typedef void (C::*PMF)();
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 void func_09CC4DF8_game_sub(char *arg0, u8 arg1)
 {
@@ -37,7 +38,7 @@ void func_09CC4DF8_game_sub(char *arg0, u8 arg1)
         *(PMF *)(arg0 + 0x1C) = pm;
     }
     *(u8 *)(arg0 + 0x3C) = arg1;
-    *(s32 *)(D_089CC438 + 0x6AF14) |= 2;
+    D_089CC438->unk6AF14 |= 2;
 }
 
 }

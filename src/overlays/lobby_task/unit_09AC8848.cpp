@@ -1,6 +1,7 @@
 /* unit_09AC8848: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AC8848_lobby_task.
  */
+#include "unk_game.h"
 #pragma exceptions off
 
 typedef int s32;
@@ -57,7 +58,7 @@ struct VObj {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern Node *D_09B09C34_lobby_task;
 extern Talk *D_09B22D70_lobby_task;
@@ -79,11 +80,11 @@ void func_09AC8848_lobby_task(Actor *self) {
             self->unk4F4 = func_088900C4(D_08A631A0, 1) % 5 + 3;
         }
     }
-    p = func_088DCEBC(D_09A4F0C4, U8(D_089CC438, 0x28));
+    p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     switch (self->unk1D5) {
     case 0:
         t->unk1C = 1;
-        func_0884FAC4(D_089CC438, 0x1AB);
+        func_0884FAC4((char *)D_089CC438, 0x1AB);
         self->unk1D5++;
         self->unk488 = 3.0f;
         func_09ABD108_lobby_task(self, 0x3F6, 4, 0x26, 0);

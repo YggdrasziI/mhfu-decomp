@@ -1,4 +1,5 @@
 /* func_09D1E468_em14 (em14.ovl, ULES01213) */
+#include "unk_game.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 
@@ -10,7 +11,7 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern char *D_08A62C7C;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09D1A060;
 extern u16 D_09CE4808[];
 extern void func_09AD0FA8(UnkObj_A *p);
@@ -34,7 +35,7 @@ extern void func_09D1EE08_em14(UnkObj_A *arg0, s32 arg1, u8 arg2);
 extern void func_09D1F1A8_em14(UnkObj_A *arg0, s32 arg1, u8 arg2);
 
 static inline u16 quest_id(void) {
-    u8 idx = *(u8 *)(D_089CC438 + 0x6AF10);
+    u8 idx = D_089CC438->unk6AF10;
     u16 k = D_09CE4808[idx];
     return (k != 0xFFFF) ? k : idx;
 }

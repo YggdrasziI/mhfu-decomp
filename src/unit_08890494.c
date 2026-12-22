@@ -3,11 +3,12 @@
  * Bounds (hypothesis): a thread entry that never returns, followed by
  * func_08890544 which wakes it up.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef unsigned char u8;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 sceKernelSuspendDispatchThread(void);
 extern s32 sceKernelResumeDispatchThread(s32);
 extern s32 sceKernelCpuSuspendIntr(void);
@@ -22,7 +23,7 @@ void func_08890494(s32 args, char **argp) {
     s32 intr;
 
     for (;;) {
-        if ((*(s32 *)(D_089CC438 + 0x6AF14) & 0x200) == 0) {
+        if ((D_089CC438->unk6AF14 & 0x200) == 0) {
             goto sleep;
         }
         {

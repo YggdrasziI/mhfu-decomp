@@ -4,6 +4,7 @@
  *
  * C++: virtual call.
  */
+#include "unk_game.h"
 
 /* func_0884DE3C */
 
@@ -34,7 +35,7 @@ typedef struct V18 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual v
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char D_0899A174[];
 extern char D_08979804[];
 
@@ -80,7 +81,7 @@ void func_0884DE3C(s32 argc, void *argp) {
         switch (*(s32 *)(s + 0x100C)) {
         case 0:
             sceKernelWaitSema(*(s32 *)(s + 0x2931C), 1, 0);
-            if (*(s8 *)(D_089CC438 + 0x6ADDE) == 0) {
+            if (D_089CC438->unk6ADDE == 0) {
                 *(s32 *)(s + 0x100C) = 7;
             } else {
                 *(s32 *)(s + 0x100C) = 1;

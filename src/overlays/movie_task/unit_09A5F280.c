@@ -7,6 +7,7 @@
  * func_09A5F280_movie_task and func_09A5F580_movie_task pass their second argument on to
  * func_088901E0 ($a1 is not set before the call).
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -23,7 +24,7 @@ extern f32 D_09A5F698_movie_task;
 extern F2 D_09A5F6A0_movie_task;
 extern f32 D_09A5F6A8_movie_task;
 extern s32 D_09A5F700_movie_task;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C6C;
 extern char *D_08A631A0;
 extern char *D_09C1C0C8;
@@ -75,7 +76,7 @@ void func_09A5F380_movie_task(char *arg0) {
 
     switch (state) {
     case 0:
-        func_09C1A248(D_09C1C0C8, *(s8 *)(D_089CC438 + 0x6ADDA));
+        func_09C1A248(D_09C1C0C8, D_089CC438->unk6ADDA);
         func_09C1A308(D_09C1C0C8, 0x32);
         *(s32 *)(arg0 + 0x1C) = *(s32 *)(arg0 + 0x1C) + 1;
         break;

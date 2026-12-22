@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AE57A8_game_task.
  */
+#include "unk_game.h"
 
 /* func_09AE57A8_game_task (game_task.ovl, ULES01213)
  *
@@ -104,7 +105,7 @@ struct VObj {
 #define UH(p, o) (*(u16 *)((char *)(p) + (o)))
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 
@@ -376,10 +377,10 @@ extern "C" void func_09AE57A8_game_task(VObj *p) {
     case 14:
         break;
     }
-    if (UH(D_089CC438, 0x6AF12) == 0x2784 && (u8)func_0884FB38(D_089CC438, 0x144) == 0 &&
+    if (D_089CC438->unk6AF12 == 0x2784 && (u8)func_0884FB38((char *)D_089CC438, 0x144) == 0 &&
         conv_id(p->h29A) == 0x91) {
         id = p->h29A;
-        if (id == UH(D_089CC438, 0x6AF0E) && B(D_089CC438, 0x422) == 1 && p->b298 != 6) {
+        if (id == D_089CC438->unk6AF0E && D_089CC438->unk422 == 1 && p->b298 != 6) {
             if (p->b1E8 == 8) {
                 p->v88(6, 0, 1);
             } else {
@@ -396,7 +397,7 @@ extern "C" void func_09AE57A8_game_task(VObj *p) {
         p->b4B7 = 0;
     }
     if ((s32)((p->w410 & 0x40) != 0) != 0 || (s32)((p->w410 & 0x20) != 0) != 0) {
-        if (p->h29A == UH(D_089CC438, 0x6AF0E)) {
+        if (p->h29A == D_089CC438->unk6AF0E) {
             if (p->b280 == 4) {
                 if (p->f204 > p->f2A0 - p->f2A8) {
                     p->f204 = p->f2A0 - p->f2A8;

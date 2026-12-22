@@ -1,6 +1,7 @@
 /* unit_09A61948: module edit_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A61948_edit_task.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef short s16;
@@ -15,7 +16,7 @@ typedef void (C::*PMF)();
 
 extern "C" {
 extern char *D_089CC01C;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C5C;
 extern char *D_09A4F0D0;
 extern char *D_09C1B720;
@@ -54,9 +55,9 @@ static inline void set_state(char *p) {
 }
 
 static inline void add_item(u8 kind, s16 id) {
-    s16 n = func_08850724(D_089CC438, kind, id, 0);
+    s16 n = func_08850724((char *)D_089CC438, kind, id, 0);
 
-    func_08850868(D_089CC438, n);
+    func_08850868((char *)D_089CC438, n);
 }
 
 extern "C" void func_09A61948_edit_task(char *arg0) {
@@ -64,7 +65,7 @@ extern "C" void func_09A61948_edit_task(char *arg0) {
 
     switch (*(s32 *)(arg0 + 0x1C)) {
     case 0:
-        g = D_089CC438;
+        g = (char *)D_089CC438;
         func_08856BC8(g);
         if (func_0884FB38(g, 0xCA) == 0 && (*(s32 *)(g + 0x6ADF8) & 0x1000000)) {
             func_0884FC0C(g, 3000);
@@ -75,7 +76,7 @@ extern "C" void func_09A61948_edit_task(char *arg0) {
             add_item(3, 0xED);
             add_item(4, 0xEC);
             add_item(0, 0xEB);
-            func_08850910(D_089CC438);
+            func_08850910((char *)D_089CC438);
         }
         *(s32 *)(arg0 + 0x1C) += 1;
         break;
@@ -88,8 +89,8 @@ extern "C" void func_09A61948_edit_task(char *arg0) {
             func_088669F4(D_08A62C5C);
             func_088665A8(D_08A62C5C);
             func_09C19228(D_09C1B720);
-            *(s8 *)(D_089CC438 + 0x6AF18) = -1;
-            if (func_0884FB38(D_089CC438, 0x63) != 0) {
+            D_089CC438->unk6AF18 = -1;
+            if (func_0884FB38((char *)D_089CC438, 0x63) != 0) {
                 *(u8 *)(arg0 + 0x11) = 1;
                 *(s32 *)(arg0 + 0x18) = 10;
             } else {

@@ -1,6 +1,7 @@
 /* unit_09A5FE38: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A5FE38_lobby_task.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef short s16;
@@ -31,7 +32,7 @@ static inline void equip_copy(Equip *d, Equip *s) {
 
 extern char *D_089CBBE4;
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern s32 D_09B22D70_lobby_task;
 extern char *D_09B23690_lobby_task;
@@ -60,7 +61,7 @@ static inline void set_anim(char *g, u8 kind, u8 flag) {
 }
 
 s32 func_09A5FE38_lobby_task(char *arg0) {
-    u16 pad = func_0884FB6C(D_089CC438);
+    u16 pad = func_0884FB6C((char *)D_089CC438);
     char *p;
 
     switch (*(s8 *)(arg0 + 2)) {
@@ -68,10 +69,10 @@ s32 func_09A5FE38_lobby_task(char *arg0) {
         if (*(u8 *)(arg0 + 0x3E) == 1) {
             if ((u8)func_09A7D3E0_lobby_task(D_09B23690_lobby_task) == 1 ||
                 (u8)func_09A7C9A8_lobby_task(D_09B23690_lobby_task) == 0) {
-                *(s32 *)(func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28)) + 0x614) |= 0x20000;
+                *(s32 *)(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x614) |= 0x20000;
             }
         } else {
-            *(s32 *)(func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28)) + 0x614) |= 0x20000;
+            *(s32 *)(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x614) |= 0x20000;
         }
         if ((u8)func_09A7C9A8_lobby_task(D_09B23690_lobby_task) == 0 && (u8)func_088134C0(D_089CBBE4) == 0) {
             *(s8 *)(arg0 + 2) = 1;
@@ -94,18 +95,18 @@ s32 func_09A5FE38_lobby_task(char *arg0) {
             *(s8 *)(arg0 + 2) = 2;
         } else if (pad & 0x2000) {
             if (*(u8 *)(arg0 + 0x3E) == 1) {
-                p = D_089CC438 + 0x4A0;
+                p = (char *)D_089CC438 + 0x4A0;
                 *(u16 *)(p + 0x4024) = *(u16 *)(arg0 + 0x20);
                 *(u16 *)(p + 0x4022) = *(u16 *)(arg0 + 0x22);
                 *(u16 *)(p + 0x4026) = *(u16 *)(arg0 + 0x24);
                 *(u16 *)(p + 0x4028) = *(u16 *)(arg0 + 0x26);
                 *(u16 *)(p + 0x402A) = *(u16 *)(arg0 + 0x28);
-                func_08850910(D_089CC438);
-                equip_copy((Equip *)(D_089CC438 + 0x78), (Equip *)(p + 0x38));
-                equip_copy((Equip *)(D_089CC438 + 0x6C), (Equip *)(p + 0x2C));
-                equip_copy((Equip *)(D_089CC438 + 0x84), (Equip *)(p + 0x44));
-                equip_copy((Equip *)(D_089CC438 + 0x90), (Equip *)(p + 0x50));
-                equip_copy((Equip *)(D_089CC438 + 0x9C), (Equip *)(p + 0x5C));
+                func_08850910((char *)D_089CC438);
+                equip_copy((Equip *)((char *)D_089CC438 + 0x78), (Equip *)(p + 0x38));
+                equip_copy((Equip *)((char *)D_089CC438 + 0x6C), (Equip *)(p + 0x2C));
+                equip_copy((Equip *)((char *)D_089CC438 + 0x84), (Equip *)(p + 0x44));
+                equip_copy((Equip *)((char *)D_089CC438 + 0x90), (Equip *)(p + 0x50));
+                equip_copy((Equip *)((char *)D_089CC438 + 0x9C), (Equip *)(p + 0x5C));
                 func_09A7D290_lobby_task(D_09B23690_lobby_task);
             }
             *(s8 *)(arg0 + 2) = 6;
@@ -150,7 +151,7 @@ s32 func_09A5FE38_lobby_task(char *arg0) {
     case 6:
         if ((u8)func_09A7D3E0_lobby_task(D_09B23690_lobby_task) == 1 ||
             (u8)func_09A7C9A8_lobby_task(D_09B23690_lobby_task) == 0) {
-            *(s32 *)(func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28)) + 0x614) &= ~0x20000;
+            *(s32 *)(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x614) &= ~0x20000;
         }
         if ((u8)func_09A7C9A8_lobby_task(D_09B23690_lobby_task) == 0 && (u8)func_088134C0(D_089CBBE4) == 0) {
             return 3;

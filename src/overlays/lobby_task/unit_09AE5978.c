@@ -1,7 +1,7 @@
 /* unit_09AE5978: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE5978_lobby_task.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -43,7 +43,7 @@ typedef struct Box {
 } Box;
 
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern const u16 D_089AC57E;
 extern u32 D_089B7E54[];
@@ -77,11 +77,11 @@ extern u8 func_09AEE458_lobby_task(char *);
 extern s32 func_09AEE5A8_lobby_task(char *, u8);
 
 static inline Skin get_skin(u8 idx) {
-    return ((Skin *)(D_089CC438 + 0x6AC3E))[idx];
+    return ((Skin *)((char *)D_089CC438 + 0x6AC3E))[idx];
 }
 
 static inline Skin get_skin2(u8 idx) {
-    Skin t = *(Skin *)(D_089CC438 + idx * 4 + 0x6AC3E);
+    Skin t = *(Skin *)((char *)D_089CC438 + idx * 4 + 0x6AC3E);
 
     return t;
 }
@@ -209,7 +209,7 @@ void func_09AE5978_lobby_task(char *self) {
         s16 px;
         s16 py;
 
-        alpha = (u8)(u32)(207.0f + 48.0f * sin_vfpu(6.2831855f * (360.0f * (f32)(*(u16 *)(D_089CC438 + 0x1C) << 10) / 65536.0f / 360.0f)));
+        alpha = (u8)(u32)(207.0f + 48.0f * sin_vfpu(6.2831855f * (360.0f * (f32)(D_089CC438->unk1C << 10) / 65536.0f / 360.0f)));
         x = D_09B0AF68_lobby_task[0] + 0x1D;
         x2 = D_09B0AF68_lobby_task[0] + 0xE;
         x3 = D_09B0AF68_lobby_task[0] + 0x70;
@@ -244,7 +244,7 @@ void func_09AE5978_lobby_task(char *self) {
         px = x + 6;
         py = D_09B0AF6A_lobby_task + 0x1B;
         draw_bars(px, py, &val, &red, &green, &blue);
-        n = has_flag(*(u8 *)(D_089CC438 + 0x6AC3D), 2) == 1 ? 12 : 11;
+        n = has_flag(D_089CC438->unk6AC3D, 2) == 1 ? 12 : 11;
         px = x2;
         py = D_09B0AF6A_lobby_task + 0x24;
         tbl = D_089B7E54;
@@ -269,7 +269,7 @@ void func_09AE5978_lobby_task(char *self) {
         }
         func_08832684(D_089CBBEC, px - 3, py + 1, 0x24, 0x14, alpha);
         func_08890E38(D_08A631A8, 0);
-        func_08891474(D_08A631A8, px + 1, py + 5, func_0885151C(D_089CC438, D_089AC57E));
+        func_08891474(D_08A631A8, px + 1, py + 5, func_0885151C((char *)D_089CC438, D_089AC57E));
         func_09AE6698_lobby_task(self, 2);
     }
 }

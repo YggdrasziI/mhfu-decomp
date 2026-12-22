@@ -7,6 +7,7 @@
  * The three saved keys are Rec locals never set on every path: their
  * initial values are loaded from the stack in the prologue.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -19,7 +20,7 @@ typedef struct {
     s16 val;
 } Rec;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern char *func_088DCEBC(s32, s32);
 extern Rec *func_08856884(char *, s32);
@@ -44,13 +45,13 @@ void func_088292AC(s32 arg0, u8 arg1) {
     u8 s0;
     u8 s1;
 
-    p = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+    p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     if (arg1 == 0) {
-        tbl = func_08856884(D_089CC438, 0);
+        tbl = func_08856884((char *)D_089CC438, 0);
     } else {
-        tbl = (Rec *)(D_089CC438 + 0x43C8);
+        tbl = (Rec *)((char *)D_089CC438 + 0x43C8);
     }
-    flags = *(u32 *)(D_089CC438 + 0x6AF14);
+    flags = *(u32 *)((char *)D_089CC438 + 0x6AF14);
     if (!((s32)((flags & 1) != 0) != 0 || (s32)((flags & 8) != 0) != 0)) {
         if (func_088295C0(arg0, p) < 0) {
             return;
@@ -61,14 +62,14 @@ void func_088292AC(s32 arg0, u8 arg1) {
         func_088D8000(p);
         *(u8 *)(p + 0x67C) = s0;
         *(u8 *)(p + 0x5F6) = s1;
-        a.key = func_08856884(D_089CC438, *(u16 *)(p + 0x648))->key;
+        a.key = func_08856884((char *)D_089CC438, *(u16 *)(p + 0x648))->key;
         if (*(u8 *)(p + 0x686) != 0xFF) {
-            b.key = func_08856884(D_089CC438, *(u8 *)(p + 0x686))->key;
+            b.key = func_08856884((char *)D_089CC438, *(u8 *)(p + 0x686))->key;
         } else {
             b.key = 0;
         }
         if (*(u8 *)(p + 0x5F6) != 0xFF) {
-            c.key = func_08856884(D_089CC438, *(u8 *)(p + 0x5F6))->key;
+            c.key = func_08856884((char *)D_089CC438, *(u8 *)(p + 0x5F6))->key;
         }
     }
     j = 0x18;
@@ -97,10 +98,10 @@ void func_088292AC(s32 arg0, u8 arg1) {
         }
     }
     func_0885C5DC(tbl, n);
-    flags = *(u32 *)(D_089CC438 + 0x6AF14);
+    flags = *(u32 *)((char *)D_089CC438 + 0x6AF14);
     if (!((s32)((flags & 1) != 0) != 0 || (s32)((flags & 8) != 0) != 0)) {
         if (arg1 == 0) {
-            e = func_08856884(D_089CC438, 0);
+            e = func_08856884((char *)D_089CC438, 0);
             i = 0;
             do {
                     if (e->key == a.key) {
@@ -110,7 +111,7 @@ void func_088292AC(s32 arg0, u8 arg1) {
                     i++;
                     e++;
             } while (i < 0x18);
-            e = func_08856884(D_089CC438, 0);
+            e = func_08856884((char *)D_089CC438, 0);
             i = 0;
             do {
                     if (e->key == b.key) {
@@ -121,7 +122,7 @@ void func_088292AC(s32 arg0, u8 arg1) {
                     e++;
             } while (i < 0x18);
             if (*(u8 *)(p + 0x5F6) != 0xFF) {
-                e = func_08856884(D_089CC438, 0);
+                e = func_08856884((char *)D_089CC438, 0);
                 i = 0;
                 do {
                         if (e->key == c.key) {

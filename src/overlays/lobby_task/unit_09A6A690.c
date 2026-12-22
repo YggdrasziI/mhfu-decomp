@@ -1,6 +1,7 @@
 /* unit_09A6A690: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6A690_lobby_task.
  */
+#include "unk_game.h"
 
 /* Stores the chosen item (h14), its count (h16) and the record in the block at
  * +0x696F4, takes the items from the stock first, then from the box, and takes
@@ -51,7 +52,7 @@ typedef struct {
     u8 b23D[4];
 } Sub;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C50;
 extern s32 D_09A4F0C4;
 
@@ -68,8 +69,8 @@ void func_09A6A690_lobby_task(Obj *o, s32 sel)
     s8 *r;
     s32 n;
 
-    s = (Sub *)(D_089CC438 + 0x696F4);
-    r = (s8 *)(D_089CC438 + o->order[(u8)sel] * 0x70 + 0x696FC);
+    s = (Sub *)((char *)D_089CC438 + 0x696F4);
+    r = (s8 *)((char *)D_089CC438 + o->order[(u8)sel] * 0x70 + 0x696FC);
     s->b238 = 1;
     s->b239 = func_09A6BF60_lobby_task(o, o->h14);
     s->b23A = o->h16;
@@ -85,10 +86,10 @@ void func_09A6A690_lobby_task(Obj *o, s32 sel)
             o->h16 = 0;
         }
         func_0885ACA8(D_08A62C50, o->h14, -n);
-        func_088D893C(func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28)));
+        func_088D893C(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
     }
     if (o->h16 > 0) {
         func_0885B9E0(D_08A62C50, o->h14, o->h16);
     }
-    func_0884FBA4(D_089CC438, -o->h1A);
+    func_0884FBA4((char *)D_089CC438, -o->h1A);
 }

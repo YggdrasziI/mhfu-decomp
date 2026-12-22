@@ -8,6 +8,7 @@
  * over 0x16A0F0 bytes with the digest field set to D_089B4DF8.
  * Seals the image (digest, a word at +0x16A0FC) and writes it.
  */
+#include "unk_game.h"
 
 typedef unsigned char u8;
 typedef int s32;
@@ -19,7 +20,7 @@ typedef struct {
     u8 pad20[4];
 } Hdr;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern u8 D_089B2B94[];
 extern u8 D_089B4DF8[];
@@ -37,8 +38,8 @@ void func_088C0468(char *arg0) {
     memcpy(*(char **) (arg0 + 0x94C) + 0x16A0DC, D_089B4DF8, 0x14);
     func_089040A0(*(char **) (arg0 + 0x94C), 0x16A0F0, hdr.digest);
     memcpy(*(char **) (arg0 + 0x94C) + 0x16A0DC, &hdr, sizeof(Hdr));
-    func_088572E8(D_089CC438);
+    func_088572E8((char *)D_089CC438);
     *(s32 *) (*(char **) (arg0 + 0x94C) + 0x16A0FC) =
-        *(u32 *) (D_089CC438 + 0x4468) + *(s32 *) (D_08A631A0 + 0xF7A554);
+        D_089CC438->unk4468 + *(s32 *) (D_08A631A0 + 0xF7A554);
     func_088C2D74(arg0, *(char **) (arg0 + 0x94C), 0x16A100, D_089B2B94, 0);
 }

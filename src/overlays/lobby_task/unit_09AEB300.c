@@ -1,7 +1,7 @@
 /* unit_09AEB300: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AEB300_lobby_task.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -13,7 +13,7 @@ typedef unsigned int u32;
 typedef float f32;
 
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C54;
 extern char *D_08A631A8;
 extern s32 D_09A4F0C4;
@@ -68,8 +68,8 @@ void func_09AEB300_lobby_task(char *self, u16 *slots) {
     if (slots[0] == 0xFFFF) {
         return;
     }
-    p = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
-    sep = func_0885151C(D_089CC438, D_089AC8AA);
+    p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    sep = func_0885151C((char *)D_089CC438, D_089AC8AA);
     val[0] = *(s16 *)(p + 0x41E);
     val[1] = *(s16 *)(p + 0x62E) / 3;
     rate = &D_0893ABBC[func_0885CD18(D_08A62C54, *(u8 *)(p + 0x4E9), *(u16 *)(p + 0x4EA))];
@@ -81,7 +81,7 @@ void func_09AEB300_lobby_task(char *self, u16 *slots) {
     x3 = x2 + 0xE;
     y = D_09B0B256_lobby_task + D_09B0B251_lobby_task * 2;
     for (t = D_089AC896, i = 0, v = val; i < 4; i++, v++, t++, y += D_09B0B251_lobby_task) {
-        func_088915B0(D_08A631A8, x, y, 5, func_0885151C(D_089CC438, *t));
+        func_088915B0(D_08A631A8, x, y, 5, func_0885151C((char *)D_089CC438, *t));
         func_08891474(D_08A631A8, x2, y, sep);
         func_088915B0(D_08A631A8, x3, y, 0, D_09B0B260_lobby_task, *v);
     }
@@ -92,7 +92,7 @@ void func_09AEB300_lobby_task(char *self, u16 *slots) {
     val[4] = *(f32 *)(p + 0x3A8);
     z = D_09B0B256_lobby_task + D_09B0B251_lobby_task * 7;
     for (u = D_089AC8A0, j = 0, w = val; j < 5; j++, w++, u++, z += D_09B0B251_lobby_task) {
-        func_088915B0(D_08A631A8, x, z, 5, func_0885151C(D_089CC438, *u));
+        func_088915B0(D_08A631A8, x, z, 5, func_0885151C((char *)D_089CC438, *u));
         func_08891474(D_08A631A8, x2, z, sep);
         func_088915B0(D_08A631A8, x3, z, 0, D_09B0B260_lobby_task, *w);
     }

@@ -1,6 +1,7 @@
 /* unit_09A69E80: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A69E80_lobby_task.
  */
+#include "unk_game.h"
 
 /* Applies order[]: sorts the five 0x70-byte records at D_089CC438 + 0x696FC by
  * swaps, follows the record selected by the byte at +0x6992F, writes the byte
@@ -97,7 +98,7 @@ typedef struct {
     } ent[1];
 } Obj;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 extern "C" s32 func_09A69E80_lobby_task(Obj *o)
 {
@@ -112,8 +113,8 @@ extern "C" s32 func_09A69E80_lobby_task(Obj *o)
         o->b21 = 0;
         ret = 0;
     }
-    if (o->b11 != *(u8 *)(D_089CC438 + 0x69935)) {
-        *(u8 *)(D_089CC438 + 0x69935) = o->b11;
+    if (o->b11 != D_089CC438->unk69935) {
+        D_089CC438->unk69935 = o->b11;
         ret = 0;
     }
     for (i = 0; i < 5; i++) {
@@ -125,7 +126,7 @@ extern "C" s32 func_09A69E80_lobby_task(Obj *o)
         }
     }
     {
-        u8 *p = (u8 *)(D_089CC438 + 0x6992F);
+        u8 *p = (u8 *)((char *)D_089CC438 + 0x6992F);
         if ((s8)*p != -1) {
             *p = pos[*p];
         }
@@ -138,8 +139,8 @@ extern "C" s32 func_09A69E80_lobby_task(Obj *o)
             ret = 0;
             for (j = i + 1; j < 5; j++) {
                 if (pos[j] == i) {
-                    Rec *a = (Rec *)(D_089CC438 + (s8)i * 0x70 + 0x696FC);
-                    Rec *b = (Rec *)(D_089CC438 + (s8)j * 0x70 + 0x696FC);
+                    Rec *a = (Rec *)((char *)D_089CC438 + (s8)i * 0x70 + 0x696FC);
+                    Rec *b = (Rec *)((char *)D_089CC438 + (s8)j * 0x70 + 0x696FC);
                     tmp = *a;
                     *a = *b;
                     *b = tmp;

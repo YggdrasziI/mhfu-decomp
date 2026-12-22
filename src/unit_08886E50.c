@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_08886E50: VFPU asm blocks (notes/COMPILER.md, "VFPU in asm blocks").
  *
@@ -135,7 +136,7 @@ typedef struct {
 } __attribute__((aligned(16))) Ang;
 
 extern G *D_089CBBE4;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09D1A060;
 extern Ent D_08933AE0[];
 extern Ent D_08933BE0[];
@@ -434,7 +435,7 @@ void func_08886E50(Obj *arg0) {
         return;
     }
     c = &arg0->unkA0;
-    if ((s32)((*(s32 *)(D_089CC438 + 0x6AF14) & 1) != 0) == 1) {
+    if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 1) {
         vec_copy(&c->unk0, &arg0->unk0);
         vec_copy(&c->unk10, &arg0->unk10);
         arg0->unk80 = c->unk68;
@@ -463,7 +464,7 @@ void func_08886E50(Obj *arg0) {
         mode = 6;
     } else {
         mode = g->unk14;
-        if (*(s8 *)(D_089CC438 + 0x6ADE1) == 0) {
+        if (D_089CC438->unk6ADE1 == 0) {
             if (c->unk86 & 0x40) {
                 if (mode > 0) {
                     g->unk14 = mode - 1;
@@ -519,7 +520,7 @@ void func_08886E50(Obj *arg0) {
         c->unk82 = c->unk80 = angle_of(&g->unk20, &g->unk30);
     } else if (c->unk84 & 0xA0) {
         s16 d;
-        if (*(s8 *)(D_089CC438 + 0x6ADE1) != 2) {
+        if (D_089CC438->unk6ADE1 != 2) {
             d = 0x47E;
         } else {
             d = -0x47E;
@@ -536,7 +537,7 @@ void func_08886E50(Obj *arg0) {
         c->unk8E = 1;
         c->unk8D = 20;
         hold = c->unk8F;
-    } else if ((u8)func_0888D734(arg0) == 0 && c->unk91 >= 0 && *(s8 *)(D_089CC438 + 0x6ADE0) != 1) {
+    } else if ((u8)func_0888D734(arg0) == 0 && c->unk91 >= 0 && D_089CC438->unk6ADE0 != 1) {
         u32 da = (u16)((pl->unk1F4 ^ 0x8000) - c->unk80);
         if (c->unk91 == 0) {
             c->unk80 = c->unk80 + func_0888E634(arg0, da, 4096.0f, 26624.0f, 0.000217013891f);
@@ -560,7 +561,7 @@ void func_08886E50(Obj *arg0) {
 
     if (g->unkA8C == 1 && c->unk8F == 0) {
         func_0888E324(arg0, 20);
-        if (*(s8 *)(D_089CC438 + 0x6ADE0) != 0) {
+        if (D_089CC438->unk6ADE0 != 0) {
             Ent *t;
             f32 best;
             f32 d;

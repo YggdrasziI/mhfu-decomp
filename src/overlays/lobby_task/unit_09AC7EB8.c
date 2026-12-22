@@ -1,6 +1,7 @@
 /* unit_09AC7EB8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AC7EB8_lobby_task.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef short s16;
@@ -46,7 +47,7 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
     return r;
 }
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09B22D70_lobby_task;
 extern s32 D_09A4F0C4;
 extern char *func_088DCEBC(s32, s32);
@@ -58,7 +59,7 @@ extern void func_09ABD3B8_lobby_task(Actor *, s32, s32);
 
 void func_09AC7EB8_lobby_task(Actor *self, s8 kind) {
     s32 *t = (s32 *)D_09B22D70_lobby_task;
-    char *p = func_088DCEBC(D_09A4F0C4, U8(D_089CC438, 0x28));
+    char *p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
 
     switch (self->unk1D5) {
     case 0:
@@ -80,7 +81,7 @@ void func_09AC7EB8_lobby_task(Actor *self, s8 kind) {
                 func_09ABD108_lobby_task(self, 0x431, 4, 0, 0);
                 self->unk1D5++;
             }
-        } else if (func_0884FB38(D_089CC438, 0x1D) == 0) {
+        } else if (func_0884FB38((char *)D_089CC438, 0x1D) == 0) {
             func_08865A9C(self, 0x20000);
             func_09ABD108_lobby_task(self, 0x431, 4, 0, 0);
             self->unk1D5++;

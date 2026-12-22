@@ -3,6 +3,7 @@
  * call) and func_09D63888_stage046, which has no label of its own (sizes in
  * config/ULES01213/symbol_addrs.stage046.txt).
  */
+#include "unk_game.h"
 #pragma exceptions off
 #pragma optimize_for_size off
 typedef int s32;
@@ -26,7 +27,7 @@ typedef struct V20 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual v
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern s32 D_09A4F060;
 extern char *D_08A62D8C;
@@ -73,7 +74,7 @@ void func_09D63888_stage046(char *self) {
     s32 a, b, c;
 
     q = (u8 *)D_089CC438 + 0x6A238;
-    ent = func_088DCEBC(D_09A4F0C4, D_089CC438[0x28]);
+    ent = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     best.w = 0;
     best.y = 0;
     bestd = -1.0f;

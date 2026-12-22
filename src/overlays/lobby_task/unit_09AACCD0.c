@@ -1,6 +1,7 @@
 /* unit_09AACCD0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AACCD0_lobby_task.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -151,7 +152,7 @@ static inline s32 heading(Vec *p, Vec *q) {
     return ((u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-v.z, v.x) / 6.2831855f) + 0x4000) & 0xFFFF;
 }
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
 extern char *D_08A62D8C;
 extern char *D_08A62D90;
@@ -169,7 +170,7 @@ extern void func_09ABD3B8_lobby_task(char *, s32, s32);
 void func_09AACCD0_lobby_task(char *p) {
     char *npc;
 
-    if ((s32)(*(u16 *)(p + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) == 0) {
+    if ((s32)(*(u16 *)(p + 0x1E6) == D_089CC438->unk28) == 0) {
         func_09AAEEA8_lobby_task(p, 0, 0);
         return;
     }
@@ -180,7 +181,7 @@ void func_09AACCD0_lobby_task(char *p) {
         *(s16 *)(p + 0x698) = 0;
         func_088D5C74(p, 0x25B, 6, 0);
         func_08885E3C(D_08A62D90, 0x18EC);
-        if (*(u16 *)(D_089CC438 + 0x6AF0E) == 0x8B) {
+        if (D_089CC438->unk6AF0E == 0x8B) {
             func_08882C24(D_08A62D8C, 0, 0xF, 0x32);
         }
         break;

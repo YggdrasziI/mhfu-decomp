@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AA4170_game_task.
  */
+#include "unk_game.h"
 
 /* func_09AA4170_game_task: state machine on the byte at +0x1D5 (names and
  * structures are hypotheses; Obj is a placeholder class for the virtual at
@@ -67,7 +68,7 @@ struct Obj {
 };
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
 extern void func_088D5C74(char *, s32, s32, s32);
 extern void func_08865CEC(char *arg0, s16 arg1);
@@ -171,7 +172,7 @@ extern "C" void func_09AA4170_game_task(char *p, s32 kind)
             }
         }
         if ((u8)func_08864408(F(p, 0x9C) - 30.0f, p + 0x80, 0) != 0
-            && (s32)(UH(p, 0x1E6) == B(D_089CC438, 0x28)) == 1) {
+            && (s32)(UH(p, 0x1E6) == D_089CC438->unk28) == 1) {
             switch (B(p, 0x1E8)) {
             case 3:
                 m = W(p, 0x1120);
@@ -218,7 +219,7 @@ extern "C" void func_09AA4170_game_task(char *p, s32 kind)
                 }
                 if (W(p, 0x480) & 0xF00000) {
                     a = UH(p, 0x49C) - 0x1555;
-                    if (SB(D_089CC438, 0x6ADE4) == 1) {
+                    if (D_089CC438->unk6ADE4 == 1) {
                         a = a - (W(p, 0x1F4) - 0x4000 - func_088147C8(D_089CBBE4));
                     }
                     if (a >= 0xAAAB) {

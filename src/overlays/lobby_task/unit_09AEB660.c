@@ -1,7 +1,7 @@
 /* unit_09AEB660: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AEB660_lobby_task.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -44,7 +44,7 @@ typedef struct {
 } Set;
 
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern u32 D_089B7E54[];
 extern char *D_09B22D70_lobby_task;
@@ -75,7 +75,7 @@ extern s32 func_09AEE410_lobby_task(char *, s32, u8, u16);
 extern s32 func_09AEE5A8_lobby_task(char *, u8);
 
 static inline u8 flag(s32 m) {
-    return (*(u8 *)(D_089CC438 + 0x6AC3D) & m) != 0;
+    return (D_089CC438->unk6AC3D & m) != 0;
 }
 
 /* Colour window of one equipment set. */

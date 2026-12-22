@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AAA290_game_task.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
@@ -13,13 +13,13 @@ typedef unsigned short u16;
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 extern void func_09AAA640_game_task(char *, s8);
 
 static inline s32 is_self(char *o)
 {
-    if (*(u16 *)(o + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) {
+    if (*(u16 *)(o + 0x1E6) == D_089CC438->unk28) {
         return 1;
     }
     return 0;
@@ -60,7 +60,7 @@ void func_09AAA290_game_task(char *p, s32 arg1)
                 }
                 if (*(u8 *)(p + 0x564) == 0 && (bool)(*(u32 *)(p + 0x614) & 0x1000) == 0) {
                     if (x & 0x500000) {
-                        d = flip(d, *(s8 *)(D_089CC438 + 0x6ADE2));
+                        d = flip(d, D_089CC438->unk6ADE2);
                         if (x & 0x100000) {
                             func_09AAA640_game_task(p, d);
                         } else {
@@ -70,7 +70,7 @@ void func_09AAA290_game_task(char *p, s32 arg1)
                     }
                     if (*(u32 *)(p + 0x480) & 0x800000) {
                         *(u8 *)(p + 0x564) = 10;
-                        if (*(s8 *)(D_089CC438 + 0x6ADE2) == 2) {
+                        if (D_089CC438->unk6ADE2 == 2) {
                             *(u16 *)(p + 0x320) = *(u16 *)(p + 0x320) - step;
                         } else {
                             *(u16 *)(p + 0x320) = *(u16 *)(p + 0x320) + step;
@@ -78,7 +78,7 @@ void func_09AAA290_game_task(char *p, s32 arg1)
                     }
                     if (*(u32 *)(p + 0x480) & 0x200000) {
                         *(u8 *)(p + 0x564) = 10;
-                        if (*(s8 *)(D_089CC438 + 0x6ADE2) == 2) {
+                        if (D_089CC438->unk6ADE2 == 2) {
                             *(u16 *)(p + 0x320) = *(u16 *)(p + 0x320) + step;
                         } else {
                             *(u16 *)(p + 0x320) = *(u16 *)(p + 0x320) - step;
@@ -86,7 +86,7 @@ void func_09AAA290_game_task(char *p, s32 arg1)
                     }
                 } else {
                     if (x & 0x500000) {
-                        d = flip(d, *(s8 *)(D_089CC438 + 0x6ADDF));
+                        d = flip(d, D_089CC438->unk6ADDF);
                         if (x & 0x100000) {
                             func_09AAA640_game_task(p, d);
                         } else {
@@ -96,7 +96,7 @@ void func_09AAA290_game_task(char *p, s32 arg1)
                     }
                     if (*(u32 *)(p + 0x480) & 0x800000) {
                         *(u8 *)(p + 0x564) = 10;
-                        if (*(s8 *)(D_089CC438 + 0x6ADDF) == 2) {
+                        if (D_089CC438->unk6ADDF == 2) {
                             *(u16 *)(p + 0x320) = *(u16 *)(p + 0x320) - step;
                         } else {
                             *(u16 *)(p + 0x320) = *(u16 *)(p + 0x320) + step;
@@ -104,7 +104,7 @@ void func_09AAA290_game_task(char *p, s32 arg1)
                     }
                     if (*(u32 *)(p + 0x480) & 0x200000) {
                         *(u8 *)(p + 0x564) = 10;
-                        if (*(s8 *)(D_089CC438 + 0x6ADDF) == 2) {
+                        if (D_089CC438->unk6ADDF == 2) {
                             *(u16 *)(p + 0x320) = *(u16 *)(p + 0x320) + step;
                         } else {
                             *(u16 *)(p + 0x320) = *(u16 *)(p + 0x320) - step;

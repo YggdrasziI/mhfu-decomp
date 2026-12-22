@@ -1,7 +1,7 @@
 /* unit_09A6B150: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6B150_arcade_task.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -67,7 +67,7 @@ struct VObj {
 extern "C" {
 
 extern char *D_09A4F0C4;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 extern char *func_09A6DF80_arcade_task(char *, u16);
 extern s32 func_088DBBBC(char *, s32);
@@ -85,15 +85,15 @@ s32 func_09A6B150_arcade_task(char *arg0, s8 arg1) {
     s32 j;
     s16 n;
 
-    d = (Slot *)(D_089CC438 + arg1 * 0x8C + 0x30);
+    d = (Slot *)((char *)D_089CC438 + arg1 * 0x8C + 0x30);
     di = &d->info;
     s = (Src *)(func_09A6DF80_arcade_task(arg0, *(u16 *)(arg0 + 0x9E)) + arg1 * 0x9A);
     d->used = 1;
-    di->name[0] = *(u8 *)(D_089CC438 + 0x4B3);
-    di->name[2] = *(u8 *)(D_089CC438 + 0x4B5);
-    di->name[3] = *(u8 *)(D_089CC438 + 0x4B6);
-    di->name[4] = *(u8 *)(D_089CC438 + 0x4B7);
-    di->v1C = *(s32 *)(D_089CC438 + 0x4BC);
+    di->name[0] = D_089CC438->unk4B3;
+    di->name[2] = D_089CC438->unk4B5;
+    di->name[3] = D_089CC438->unk4B6;
+    di->name[4] = D_089CC438->unk4B7;
+    di->v1C = D_089CC438->unk4BC;
     di->v20 = s->v20;
     di->v21 = s->v21;
     di->v22 = s->v22;
@@ -105,7 +105,7 @@ s32 func_09A6B150_arcade_task(char *arg0, s8 arg1) {
         di->ent[j].c = s->ent[j].c;
         di->ent[j].d = s->ent[j].d;
         di->ent[j].pos = s->ent[j].pos;
-        u8 *e = (u8 *)(D_089CC438 + j * 4 + 0x6AC3E);
+        u8 *e = (u8 *)((char *)D_089CC438 + j * 4 + 0x6AC3E);
         di->extra[j][0] = e[0];
         di->extra[j][1] = e[1];
         di->extra[j][2] = e[2];
@@ -116,7 +116,7 @@ s32 func_09A6B150_arcade_task(char *arg0, s8 arg1) {
         obj = func_088DB608(D_09A4F0C4, n);
         obj->vfunc_24(1, obj->vfunc_20(1), -1);
         *(s32 *)((char *)obj + 4) |= 4;
-        *(s16 *)((char *)obj + 0x53A) = func_0885187C(D_089CC438, n, 2);
+        *(s16 *)((char *)obj + 0x53A) = func_0885187C((char *)D_089CC438, n, 2);
         func_088D2C14(obj);
         return 1;
     }

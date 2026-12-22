@@ -7,6 +7,7 @@
  * base_id: found by search, a matching device, not evidence of the
  * original source.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 #pragma exceptions off
 #pragma opt_dead_assignments off
@@ -73,7 +74,7 @@ struct VObj {
 #define W(p, o) (*(s32 *)((char *)(p) + (o)))
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
 extern char *D_08A62C7C;
 extern char *D_09A4F060;
@@ -155,7 +156,7 @@ extern "C" void func_09D248C8_em59(VObj *p) {
     func_09AC9810(p);
     func_09AD3128(p);
     if (p->b52D != 1 && !flag20(p)) {
-        switch (quest_kind(B(D_089CC438, 0x6AF10))) {
+        switch (quest_kind(D_089CC438->unk6AF10)) {
         case 2:
             func_09AD35A8(p);
             func_09AD3370(p);
@@ -296,13 +297,13 @@ extern "C" void func_09D248C8_em59(VObj *p) {
     case 18:
         break;
     }
-    switch (UH(D_089CC438, 0x6AF12)) {
+    switch (D_089CC438->unk6AF12) {
     case 0x28AF:
-        if ((u8)func_0884FB38(D_089CC438, 0x155) != 0) {
+        if ((u8)func_0884FB38((char *)D_089CC438, 0x155) != 0) {
             break;
         }
-        if ((id = p->h29A, conv_id(p->h29A, id)) == 0x24 && id == UH(D_089CC438, 0x6AF0E)) {
-            if (B(D_089CC438, 0x422) == 1 && p->b298 != 6) {
+        if ((id = p->h29A, conv_id(p->h29A, id)) == 0x24 && id == D_089CC438->unk6AF0E) {
+            if (D_089CC438->unk422 == 1 && p->b298 != 6) {
                 p->v88(6, 0, 1);
             }
         }
@@ -314,7 +315,7 @@ extern "C" void func_09D248C8_em59(VObj *p) {
             if (p->b280 == 2) {
                 p->v88(6, 2, 0);
             } else {
-                if (p->h29A == UH(D_089CC438, 0x6AF0E)) {
+                if (p->h29A == D_089CC438->unk6AF0E) {
                     func_08813B3C(D_089CBBE4, p);
                 }
                 p->v88(6, 1, 0);

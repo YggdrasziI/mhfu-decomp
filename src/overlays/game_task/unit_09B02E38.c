@@ -1,3 +1,4 @@
+#include "unk_game.h"
 #pragma optimize_for_size off
 /* unit_09B02E38: 0x09B02E38-0x09B02FE8, overlay game_task.ovl (ULES01213)
  *
@@ -39,13 +40,13 @@ static inline void vec_rot_y(Vec *v, f32 ang) {
     }
 }
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern void func_09B04AD0_game_task(float);
 
 void func_09B02E38_game_task(char *p) {
     Vec v;
 
-    if ((*(u16 *)(D_089CC438 + 0x1C) & 3) == 0) {
+    if ((D_089CC438->unk1C & 3) == 0) {
         func_09B04AD0_game_task(0.8f);
     }
     *(s16 *)(p + 0x2BA) = 5;

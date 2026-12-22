@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09AFA0B8_game_task.
  * Owns the jump table jtbl_09C0D840_game_task (10 words).
  */
+#include "unk_game.h"
 
 /* func_09AFA0B8_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -18,7 +19,7 @@ typedef struct Ent {
     u16 rare;
 } Ent;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern char *D_08A631A0;
 extern s32 D_08A62D8C;
@@ -64,7 +65,7 @@ s32 func_09AFA0B8_game_task(char *self) {
     u8 r;
 
     sub = (u8 *)self + 0x7A0;
-    obj = func_088DCEBC(D_09A4F0C4, D_089CC438[0x28]);
+    obj = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     row = D_089B5440[*(u16 *)(self + 0x470)];
     if (*(u8 *)(obj + 0x552) != 0) {
         obj[0x552] = 5;
@@ -76,7 +77,7 @@ s32 func_09AFA0B8_game_task(char *self) {
     } else {
         *(u16 *)(self + 0x472) = 1000;
     }
-    if (func_0884FA5C(D_089CC438, 1) != 0) {
+    if (func_0884FA5C((char *)D_089CC438, 1) != 0) {
         D_089CBBEC[0x5F0] = 0;
         obj[0x552] = 0;
         func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);
@@ -89,7 +90,7 @@ s32 func_09AFA0B8_game_task(char *self) {
     if (p != 0) {
         *p = 0;
         strcpy(D_09C12430_game_task, D_09C12330_game_task);
-        strcat(D_09C12430_game_task, func_08851528(D_089CC438, *(u16 *)(self + 0x7D2)));
+        strcat(D_09C12430_game_task, func_08851528((char *)D_089CC438, *(u16 *)(self + 0x7D2)));
         strcat(D_09C12430_game_task, p + 1);
         name = D_09C12430_game_task;
     }
@@ -107,7 +108,7 @@ s32 func_09AFA0B8_game_task(char *self) {
                 e = func_09AFBF28_game_task(self);
                 r = 0;
                 while (e->id != 0xFFFF) {
-                    if (func_088568AC(D_089CC438, e->id) > 0) {
+                    if (func_088568AC((char *)D_089CC438, e->id) > 0) {
                         *(u16 *)(self + 0x7D2) = e->id;
                         if (func_088D6A54(obj, 3) != 0) {
                             *(u16 *)(self + 0x7D0) = e->rare;
@@ -116,7 +117,7 @@ s32 func_09AFA0B8_game_task(char *self) {
                         } else {
                             *(u16 *)(self + 0x7D0) = e->rare;
                         }
-                        if (func_088569F8(D_089CC438, *(u16 *)(self + 0x7D0)) > 0) {
+                        if (func_088569F8((char *)D_089CC438, *(u16 *)(self + 0x7D0)) > 0) {
                             r = 2;
                             break;
                         }
@@ -176,7 +177,7 @@ s32 func_09AFA0B8_game_task(char *self) {
                     }
                     func_088D72A4(obj, *(u16 *)(self + 0x7D2), n, 0);
                     func_088D72A4(obj, *(u16 *)(self + 0x7D0), 1, 0);
-                    func_08858F1C(D_089CC438, *(u16 *)(self + 0x7D0));
+                    func_08858F1C((char *)D_089CC438, *(u16 *)(self + 0x7D0));
                     if (n != -99) {
                         func_08830728(D_089CBBEC, 1, 0x10, *(s16 *)(self + 0x7D2));
                     } else {

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A9CFB0_game_task.
  */
+#include "unk_game.h"
 #include "unk_objects.h"
 
 /* func_09A9CFB0_game_task (game_task.ovl, ULES01213)
@@ -107,7 +108,7 @@ typedef struct SVec {
     s32 x, y, z, w;
 } __attribute__((aligned(16))) SVec;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09D1A060;
 
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
@@ -175,7 +176,7 @@ void func_09A9CFB0_game_task(UnkObj_A *o, s32 arg) {
                 o->unk414 = 0;
             }
         }
-        if ((s32)(o->unk1E6 == *(u8 *)(D_089CC438 + 0x28)) != 1) break;
+        if ((s32)(o->unk1E6 == D_089CC438->unk28) != 1) break;
         if (!(o->unkBC & 1) || (*(u32 *)((char *)o + 0x484) & 0x2000) || (*(u32 *)((char *)o + 0x480) & 0x100000)) {
             func_09A67778_game_task(o, 0, 0x3A, 0xC);
         } else if (((*(u32 *)((char *)o + 0x484) & 0x400000) || (*(u32 *)((char *)o + 0x484) & 0x4000)) && o->unk414 == 0) {

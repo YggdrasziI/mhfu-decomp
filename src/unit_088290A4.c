@@ -5,7 +5,7 @@
  * Position from func_0882900C, scaled by a table, or the
  * centre of a D_09CDEF40 entry when its third output is zero.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -22,7 +22,7 @@ typedef struct {
     char pad18[0x8];
 } Ent;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern f32 D_0893887C[];
 extern f32 D_08938880[];
 extern Ent D_09CDEF40[];
@@ -36,7 +36,7 @@ s32 func_088290A4(char *arg0, f32 *x, f32 *y, u16 idx) {
 
     func_0882900C(arg0, x, y, &z, idx);
     if (z != 0.0f) {
-        k = *(u8 *)(D_089CC438 + 0x6AF10);
+        k = D_089CC438->unk6AF10;
         k = k + k;
         *x = 0.0065789474f * *x * D_0893887C[k];
         *y = 0.0065789474f * *y * D_08938880[k];

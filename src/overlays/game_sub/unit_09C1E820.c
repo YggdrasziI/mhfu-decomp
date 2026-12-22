@@ -1,6 +1,7 @@
 /* unit_09C1E820: 0x09C1E820-0x09C1E8C8, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1E820_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09C1E820_game_sub (overlay game_sub, ULES01213)
  *
@@ -11,7 +12,7 @@
 
 typedef int s32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern void memset(void *, s32, s32);
 extern void func_09C1E8C8_game_sub(s32, char *, s32);
 
@@ -20,8 +21,8 @@ void func_09C1E820_game_sub(s32 arg0)
     char *base;
     s32 flags;
 
-    base = D_089CC438 + 0x4A0;
-    flags = *(s32 *)(D_089CC438 + 0x6ADF8);
+    base = (char *)D_089CC438 + 0x4A0;
+    flags = D_089CC438->unk6ADF8;
     if ((s32)((flags & 1) != 0) == 1 || (s32)((flags & 2) != 0) == 1 ||
         (s32)((flags & 4) != 0) == 1) {
         memset(base + 0x694A8, 0, 0x70);

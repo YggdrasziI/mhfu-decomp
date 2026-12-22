@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CBFF78_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09CBFF78_game_sub (game_sub.ovl, ULES01213)
  *
@@ -59,7 +60,7 @@ struct Obj : C {
 
 extern "C" {
 
-extern u8 *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -76,7 +77,7 @@ static inline void set_pm(Obj *o) {
 }
 
 void func_09CBFF78_game_sub(Obj *o) {
-    if (D_089CC438[0x419] & 1) {
+    if (D_089CC438->unk419 & 1) {
         o->mode = 2;
     } else {
         o->mode = 0;

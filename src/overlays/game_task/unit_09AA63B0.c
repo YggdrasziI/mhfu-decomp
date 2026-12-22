@@ -1,3 +1,4 @@
+#include "unk_game.h"
 #pragma optimize_for_size off
 /* unit_09AA63B0: overlay game_task.ovl (ULES01213)
  *
@@ -261,7 +262,7 @@ typedef struct Buf {
     char rest[0x2C];
 } Buf;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C7C;
 extern char *D_08A62CB4;
 extern char *D_089CBBEC;
@@ -350,7 +351,7 @@ void func_09AA63B0_game_task(Obj *p, s32 a1) {
         func_09A67778_game_task(p, 0, 0x33, 0);
         break;
     case 0x23:
-        if (*(u8 *)(D_089CC438 + 0x418) == 0) {
+        if (D_089CC438->unk418 == 0) {
             d.x = p->f200 - buf.x;
             d.y = 0.0f;
             d.z = p->f208 - buf.z;
@@ -360,7 +361,7 @@ void func_09AA63B0_game_task(Obj *p, s32 a1) {
         }
         break;
     case 0x21:
-        if ((u8)func_0884FA5C(D_089CC438, 0) == 1) {
+        if ((u8)func_0884FA5C((char *)D_089CC438, 0) == 1) {
             return;
         }
         if ((s32)((p->f614 & 1) != 0) != 0) {

@@ -27,6 +27,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
+#include "unk_game.h"
 #include "unk_records.h"
 
 struct Obj {
@@ -202,7 +203,7 @@ struct Obj {
 
 extern "C" {
 extern char *D_08A631A0;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09D1A060;
 extern s32 D_09A4F0C4;
 extern u16 D_09CE4808[];
@@ -244,7 +245,7 @@ void func_09AC5B30_game_task(Obj *o);
 }
 
 static inline u16 cur_area(void) {
-    char *p = D_089CC438;
+    char *p = (char *)D_089CC438;
     return *(u16 *)(p + 0x6AF0E);
 }
 
@@ -425,7 +426,7 @@ void func_09AC5B30_game_task(Obj *o) {
     } else if ((o->b1E8 == 0x59) == 1) {
         o->f4B0 = F(D_09BB89B0_game_task[89].unk1A8[1], 0x40);
     }
-    idx = B(D_089CC438, 0x6AF10);
+    idx = D_089CC438->unk6AF10;
     sel = D_09CE4808[idx];
     sel = (sel != 0xFFFF) ? sel : idx;
     switch (o->b1E8) {

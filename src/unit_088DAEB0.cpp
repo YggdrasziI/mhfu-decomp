@@ -6,7 +6,7 @@
  *
  * C++: bool test.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -16,7 +16,7 @@ typedef unsigned short u16;
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 u8 func_088DAEB0(char *arg0) {
     u8 n = *(s16 *)(arg0 + 0x672) / 30;
@@ -24,7 +24,7 @@ u8 func_088DAEB0(char *arg0) {
     if (n > 3) {
         n = 3;
     }
-    if ((bool) (*(u16 *)(arg0 + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) == 1) {
+    if ((bool) (*(u16 *)(arg0 + 0x1E6) == D_089CC438->unk28) == 1) {
         *(u8 *)(arg0 + 0x60E) = n;
         return n;
     }

@@ -1,6 +1,7 @@
 /* unit_09ABC588: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ABC588_lobby_task.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -194,7 +195,7 @@ static inline void rot_y(char *m, f32 ang) {
     }
 }
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern char *func_088DCEBC(s32, s32);
 extern void func_088652DC(char *);
@@ -224,7 +225,7 @@ void func_09ABC588_lobby_task(char *self) {
             bone = model + 0x2BF0;
             bone += 0x150;
         }
-        ang = to_deg(heading((Vec *)(func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28)) + 0x200),
+        ang = to_deg(heading((Vec *)(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x200),
                                      (Vec *)(self + 0x200)) - *(s32 *)(self + 0x1F4));
         ang = to_rad(ang);
         if (ang > 3.1415927f) {

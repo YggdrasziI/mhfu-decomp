@@ -4,7 +4,7 @@
  *
  * C++: bool conversions. Optimized for speed.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -23,7 +23,7 @@ typedef struct Vec {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09D19760;
 
 extern s32 func_0886171C(char *, s32, char *, u8);
@@ -133,7 +133,7 @@ u8 func_088D1BA8(char *arg0) {
     } else {
         r = 3;
     }
-    if (((*(u16 *)(arg0 + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) == 1)) {
+    if (((*(u16 *)(arg0 + 0x1E6) == D_089CC438->unk28) == 1)) {
         *(u8 *)(arg0 + 0x60E) = r;
     } else {
         r = *(u8 *)(arg0 + 0x60E);

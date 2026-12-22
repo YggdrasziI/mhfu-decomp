@@ -3,6 +3,7 @@
  * Owns the jump tables 0x09C102E8 (first switch) and 0x09C102C8 (second), 8
  * words each.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed int s32;
@@ -81,7 +82,7 @@ typedef struct Mgr {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
 extern Mgr *D_09C18FD0_game_task;
 extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
@@ -201,13 +202,13 @@ void func_09B82110_game_task(Obj *o, char *owner, Vec *pos, s32 kind, s32 id) {
     case 7:
     default:
         o->pos.y += 50.0f;
-        if (o->id == *(u16 *)(D_089CC438 + 0x6AF0E)) {
+        if (o->id == D_089CC438->unk6AF0E) {
             func_08883B54(D_08A62D8C, 1, 0x3C, 0, func_09B67BE8_game_task(o), 0, &o->pos, 1, 0, 0, 0);
         }
         break;
     case 1:
         o->pos.y += 75.0f;
-        if (o->id == *(u16 *)(D_089CC438 + 0x6AF0E)) {
+        if (o->id == D_089CC438->unk6AF0E) {
             func_08883B54(D_08A62D8C, 1, 0x3C, 0, func_09B67BE8_game_task(o), 0, &o->pos, 1, 0, 0, 0);
         }
         break;
@@ -223,7 +224,7 @@ void func_09B82110_game_task(Obj *o, char *owner, Vec *pos, s32 kind, s32 id) {
     case 5:
         sub = &o->sub;
         if ((u8)func_09AD7188_game_task((s32)owner, pos, &sub->w4, &sub->h20, &sub->v10) == 0) {
-            if ((u16)id == *(u16 *)(D_089CC438 + 0x6AF0E)) {
+            if ((u16)id == D_089CC438->unk6AF0E) {
                 func_09C752D0(pos, 0x10, 0.5f);
             }
             unlink(D_09C18FD0_game_task, o);
@@ -231,7 +232,7 @@ void func_09B82110_game_task(Obj *o, char *owner, Vec *pos, s32 kind, s32 id) {
             return;
         }
         o->b77 = 0xFA;
-        if (o->id == *(u16 *)(D_089CC438 + 0x6AF0E)) {
+        if (o->id == D_089CC438->unk6AF0E) {
             func_08883B54(D_08A62D8C, 1, 0x3C, 0, func_09B67BE8_game_task(o), 0, &o->pos, 1, 0, 0, 0);
             func_08883B54(D_08A62D8C, 1, 0x94, 0, func_09B67BE8_game_task(o), 0, &o->pos, 1, 0, 0, 0);
         }
@@ -241,7 +242,7 @@ void func_09B82110_game_task(Obj *o, char *owner, Vec *pos, s32 kind, s32 id) {
         break;
     case 6:
         o->pos.y += 35.0f;
-        if (o->id == *(u16 *)(D_089CC438 + 0x6AF0E)) {
+        if (o->id == D_089CC438->unk6AF0E) {
             func_08883B54(D_08A62D8C, 1, 0x3C, 0, func_09B67BE8_game_task(o), 0, &o->pos, 1, 0, 0, 0);
         }
         break;

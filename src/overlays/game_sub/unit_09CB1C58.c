@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CB1C58_game_sub.
  */
+#include "unk_game.h"
 #include "unk_objects.h"
 
 /* func_09CB1C58_game_sub (game_sub.ovl, ULES01213) */
@@ -18,7 +19,7 @@ typedef struct {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
 extern s8 D_09CD3278_game_sub[];
 extern s32 D_09D1A060_game_sub;
@@ -98,7 +99,7 @@ void func_09CB1C58_game_sub(UnkObj_A *obj, s32 kind, f32 arg2) {
             pos.y = 5.0f + h;
             hit = 1;
         }
-        k = D_09CD3278_game_sub[*(u16 *)(D_089CC438 + 0x6AF0E)];
+        k = D_09CD3278_game_sub[D_089CC438->unk6AF0E];
         if (k == 10 || k == 14) {
             pos.y += 5.0f;
             hit = 1;

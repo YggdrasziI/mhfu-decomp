@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AA6120_game_task.
  */
+#include "unk_game.h"
 
 /* func_09AA6120_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -49,7 +50,7 @@ struct VObj {
 
 extern "C" char *D_08A631A0;
 extern "C" s32 D_09A4F0C4;
-extern "C" char *D_089CC438;
+extern "C" Unk089CC438 *D_089CC438;
 extern "C" char *D_089CBBEC;
 extern "C" u16 D_089ACA8C;
 extern "C" Item18 D_0899D198[];
@@ -114,7 +115,7 @@ extern "C" s32 func_09AA6120_game_task(char *self) {
         if (D_0899D198[*(u16 *)(e + 0x5CA)].rank >= 3) {
             continue;
         }
-        if (func_088568AC(D_089CC438, *(u16 *)(e + 0x5CA)) == 0) {
+        if (func_088568AC((char *)D_089CC438, *(u16 *)(e + 0x5CA)) == 0) {
             if (func_088D722C(self) & 0xFF) {
                 *(u16 *)(self + 0x5CA) = *(u16 *)(e + 0x5CA);
                 *(s16 *)(self + 0x5CC) = *(s16 *)(e + 0x5CC);
@@ -122,14 +123,14 @@ extern "C" s32 func_09AA6120_game_task(char *self) {
                 func_09A67778_game_task(self, 0, 0x68, 0);
                 return 1;
             }
-            func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089ACA8C));
+            func_088307BC(D_089CBBEC, func_0885151C((char *)D_089CC438, D_089ACA8C));
             *(u8 *)(self + 0x62C) = 0x5A;
         } else {
-            if (func_08856920(D_089CC438, *(u16 *)(e + 0x5CA)) >= *(s16 *)(e + 0x5CC)) {
+            if (func_08856920((char *)D_089CC438, *(u16 *)(e + 0x5CA)) >= *(s16 *)(e + 0x5CC)) {
                 *(u16 *)(self + 0x5CA) = *(u16 *)(e + 0x5CA);
                 *(s16 *)(self + 0x5CC) = *(s16 *)(e + 0x5CC);
                 ((VObj *)self)->vfunc_54(7, *(u16 *)(e + 0x1E6), 0, 0);
-                *(u8 *)(self + 0x5EE) = *(u8 *)(D_089CC438 + 0x420);
+                *(u8 *)(self + 0x5EE) = D_089CC438->unk420;
                 func_09A67778_game_task(self, 0, 0x68, 0);
                 return 1;
             }

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A68EC8_game_task.
  */
+#include "unk_game.h"
 
 /* func_09A68EC8_game_task: per-frame update of an object: counts down its
  * timers, plays the matching sounds for the local entity and runs the
@@ -149,7 +150,7 @@ struct Obj {
 extern "C" {
 
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
 extern char *D_08A62D90;
 extern char *D_08A631A0;
@@ -203,41 +204,41 @@ void func_09A68EC8_game_task(Obj *o)
         if (--o->h10F4 <= 0) o->h10F4 = 0;
     }
     if (o->t622 != 0) {
-        if (--o->t622 == 0 && (s32)(o->h1E6 == *(u8 *)(D_089CC438 + 0x28)) == 1 &&
-            (u8)func_0884FA5C(D_089CC438, 1) == 0 && o->h6A0[5] == 0) {
+        if (--o->t622 == 0 && (s32)(o->h1E6 == D_089CC438->unk28) == 1 &&
+            (u8)func_0884FA5C((char *)D_089CC438, 1) == 0 && o->h6A0[5] == 0) {
             func_08830728(D_089CBBEC, 0, 0x15, 0);
         }
     }
     if (o->t624 != 0) {
         if (mode() == 2) {
-            s32 m = ((*(u16 *)(D_089CC438 + 0x1C) & 1) == 0) ? 2 : 1;
+            s32 m = ((D_089CC438->unk1C & 1) == 0) ? 2 : 1;
             if (o->t624 < m) o->t624 = 0;
             else o->t624 -= m;
         } else {
             o->t624--;
         }
-        if (o->t624 == 0 && (s32)(o->h1E6 == *(u8 *)(D_089CC438 + 0x28)) == 1 &&
-            (u8)func_0884FA5C(D_089CC438, 1) == 0 && o->h6A0[10] == 0) {
+        if (o->t624 == 0 && (s32)(o->h1E6 == D_089CC438->unk28) == 1 &&
+            (u8)func_0884FA5C((char *)D_089CC438, 1) == 0 && o->h6A0[10] == 0) {
             func_08830728(D_089CBBEC, 0, 0x12, 0);
         }
     }
     if (o->t626 != 0) {
         if (mode() == 4) {
-            s32 m = ((*(u16 *)(D_089CC438 + 0x1C) & 1) == 0) ? 2 : 1;
+            s32 m = ((D_089CC438->unk1C & 1) == 0) ? 2 : 1;
             if (o->t626 < m) o->t626 = 0;
             else o->t626 -= m;
         } else {
             o->t626--;
         }
-        if (o->t626 == 0 && (s32)(o->h1E6 == *(u8 *)(D_089CC438 + 0x28)) == 1 &&
-            (u8)func_0884FA5C(D_089CC438, 1) == 0 && o->h6A0[9] == 0) {
+        if (o->t626 == 0 && (s32)(o->h1E6 == D_089CC438->unk28) == 1 &&
+            (u8)func_0884FA5C((char *)D_089CC438, 1) == 0 && o->h6A0[9] == 0) {
             func_08830728(D_089CBBEC, 0, 0x13, 0);
         }
     }
     if (o->t628 != 0) {
         o->t628--;
-        if (o->t628 == 0 && (s32)(o->h1E6 == *(u8 *)(D_089CC438 + 0x28)) == 1 &&
-            (u8)func_0884FA5C(D_089CC438, 1) == 0 && o->h6A0[7] == 0) {
+        if (o->t628 == 0 && (s32)(o->h1E6 == D_089CC438->unk28) == 1 &&
+            (u8)func_0884FA5C((char *)D_089CC438, 1) == 0 && o->h6A0[7] == 0) {
             func_08830728(D_089CBBEC, 0, 0x16, 0);
         }
     }
@@ -274,7 +275,7 @@ void func_09A68EC8_game_task(Obj *o)
         if (--o->h1112 < 0) o->h1112 = 0;
     }
     if (o->b1E8 == 7) {
-        if (o->h610 == 0 && o->h1140 != 0 && *(u16 *)(D_089CC438 + 0x1C) % 10 == 0) {
+        if (o->h610 == 0 && o->h1140 != 0 && D_089CC438->unk1C % 10 == 0) {
             o->h1140--;
         }
     }
@@ -283,7 +284,7 @@ void func_09A68EC8_game_task(Obj *o)
             if (--o->h672 == 0) {
                 o->w111C &= ~0x10;
                 func_09C556E0(o, 0x15, 0, &o->f200, 1, 0);
-                if ((s32)(o->h1E6 == *(u8 *)(D_089CC438 + 0x28)) == 1) {
+                if ((s32)(o->h1E6 == D_089CC438->unk28) == 1) {
                     func_08883988(D_08A62D8C, 1, 0x21, 0, 0, 0, 0, 0, 0);
                 }
                 o->h610 = 10;
@@ -382,7 +383,7 @@ void func_09A68EC8_game_task(Obj *o)
                 else if ((u8)func_088D6A1C(o, 0x17) == 1) d = 0x1E;
                 else if ((u8)func_088D6A1C(o, 0x19) == 1) d = 0x78;
                 else if ((u8)func_088D6A1C(o, 0x1A) == 1) d = 0xF0;
-                if (*(u16 *)(D_089CC438 + 0x1C) % d == 0 && o->h2E4 < o->h41C) {
+                if (D_089CC438->unk1C % d == 0 && o->h2E4 < o->h41C) {
                     diff = o->h41C - o->h2E4;
                     n = 1;
                     if (o->t628 != 0) n += 1;
@@ -416,7 +417,7 @@ void func_09A68EC8_game_task(Obj *o)
                (u8)func_08865CB8(o, 5, 0xC) == 0 && (u8)func_08865CB8(o, 5, 0xD) == 0) {
         id = func_09A99FD0_game_task(o);
         if (id != 0xFFFF) {
-            if ((s32)(o->h1E6 == *(u8 *)(D_089CC438 + 0x28)) == 1 && (u8)func_0884FA5C(D_089CC438, 1) == 0) {
+            if ((s32)(o->h1E6 == D_089CC438->unk28) == 1 && (u8)func_0884FA5C((char *)D_089CC438, 1) == 0) {
                 func_088862A8(D_08A62D90, 4);
                 func_08885E3C(D_08A62D90, 0x18FA);
                 func_08830728(D_089CBBEC, 1, 5, id);
@@ -439,8 +440,8 @@ void func_09A68EC8_game_task(Obj *o)
                         *(s16 *)(D_089CBBEC + 0x560) = v;
                     }
                     if (o->h41E < o->h41C) o->h41C = o->h41E;
-                } else if ((s32)(o->h1E6 == *(u8 *)(D_089CC438 + 0x28)) == 1 &&
-                           (u8)func_0884FA5C(D_089CC438, 1) == 0) {
+                } else if ((s32)(o->h1E6 == D_089CC438->unk28) == 1 &&
+                           (u8)func_0884FA5C((char *)D_089CC438, 1) == 0) {
                     snd = -1;
                     switch (j) {
                     case 5:

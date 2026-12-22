@@ -1,4 +1,5 @@
 /* func_09D206D0_em55 (em55.ovl, ULES01213) */
+#include "unk_game.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
@@ -7,7 +8,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 static inline f32 vsin(f32 ang) {
     f32 r;
@@ -38,9 +39,9 @@ void func_09D206D0_em55(char *a0, u8 *out, u16 idx) {
     if (c == 0) {
         f = 25.0f;
     } else if (c == 1) {
-        f = 100.0f + 30.0f * (0.5f * (1.0f + vsin(ANG(*(u16 *)(D_089CC438 + 0x1C) << 14))));
+        f = 100.0f + 30.0f * (0.5f * (1.0f + vsin(ANG(D_089CC438->unk1C << 14))));
     } else {
-        f = 220.0f + 35.0f * (0.5f * (1.0f + vsin(ANG(*(u16 *)(D_089CC438 + 0x1C) << 14))));
+        f = 220.0f + 35.0f * (0.5f * (1.0f + vsin(ANG(D_089CC438->unk1C << 14))));
     }
     set_col(out, f);
     set_col(out + 4, f);

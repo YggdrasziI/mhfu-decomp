@@ -1,6 +1,7 @@
 /* unit_09ADD8B8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ADD8B8_lobby_task.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -72,7 +73,7 @@ typedef struct {
 } ItemInfo;
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern Window *D_089CBBEC;
 extern s32 D_08A62C50;
 extern s32 D_08A62D8C;
@@ -101,7 +102,7 @@ u16 func_09ADD8B8_lobby_task(Menu *m, u16 pad);
 
 /* Item box to pouch menu: item, pouch slot, quantity, exchange, end message. */
 u16 func_09ADD8B8_lobby_task(Menu *m, u16 pad) {
-    Box *box = (Box *)(D_089CC438 + 0x4A0);
+    Box *box = (Box *)((char *)D_089CC438 + 0x4A0);
     u32 i;
     u16 id;
 
@@ -150,7 +151,7 @@ u16 func_09ADD8B8_lobby_task(Menu *m, u16 pad) {
                 }
                 D_089CBBEC->help = m->help = 7;
                 m->step = 4;
-                func_088D893C(func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28)));
+                func_088D893C(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
                 func_08883988(D_08A62D8C, 1, 0x88, 0, 0, 0, 0, 0, 0);
             } else {
                 D_089CBBEC->help = 5;
@@ -181,7 +182,7 @@ u16 func_09ADD8B8_lobby_task(Menu *m, u16 pad) {
             } else if (pad & 0x4000) {
                 if (m->no == 0) {
                     func_088292AC(D_089CBBEC, 1);
-                    func_088D893C(func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28)));
+                    func_088D893C(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
                     func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
                     m->slot = (s32)m->slot % 8;
                 } else {
@@ -284,7 +285,7 @@ u16 func_09ADD8B8_lobby_task(Menu *m, u16 pad) {
                 }
                 D_089CBBEC->help = m->help = 7;
                 m->step = 4;
-                func_088D893C(func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28)));
+                func_088D893C(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
                 func_08883988(D_08A62D8C, 1, 0x88, 0, 0, 0, 0, 0, 0);
             }
             break;
@@ -313,7 +314,7 @@ u16 func_09ADD8B8_lobby_task(Menu *m, u16 pad) {
                     }
                     D_089CBBEC->help = m->help = 7;
                     m->step = 4;
-                    func_088D893C(func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28)));
+                    func_088D893C(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
                     func_08883988(D_08A62D8C, 1, 0x88, 0, 0, 0, 0, 0, 0);
                 } else {
                     D_089CBBEC->help = 8;
@@ -330,7 +331,7 @@ u16 func_09ADD8B8_lobby_task(Menu *m, u16 pad) {
                 }
                 D_089CBBEC->help = m->help = 7;
                 m->step = 4;
-                func_088D893C(func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28)));
+                func_088D893C(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
                 func_08883988(D_08A62D8C, 1, 0x88, 0, 0, 0, 0, 0, 0);
             }
         } else {
@@ -359,16 +360,16 @@ u16 func_09ADD8B8_lobby_task(Menu *m, u16 pad) {
                 box->pouch[m->slot] = box->item[m->cur];
                 box->pouch[m->slot].num = m->num;
                 box->item[m->cur].num -= m->num;
-                func_08853ABC(D_089CC438, old.id, old.num, 0xFFFF);
+                func_08853ABC((char *)D_089CC438, old.id, old.num, 0xFFFF);
             } else {
                 box->pouch[m->slot] = box->item[m->cur];
                 box->item[m->cur].id = 0;
                 box->item[m->cur].num = 0;
-                func_08853ABC(D_089CC438, old.id, old.num, 0xFFFF);
+                func_08853ABC((char *)D_089CC438, old.id, old.num, 0xFFFF);
             }
             m->help = 7;
             m->step = 4;
-            func_088D893C(func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28)));
+            func_088D893C(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
             func_08883988(D_08A62D8C, 1, 0x88, 0, 0, 0, 0, 0, 0);
         } else {
             D_089CBBEC->help = 8;
@@ -385,7 +386,7 @@ u16 func_09ADD8B8_lobby_task(Menu *m, u16 pad) {
                 if (m->no == 0) {
                     id = box->pouch[m->slot].id;
                     func_088292AC(D_089CBBEC, 1);
-                    func_088D893C(func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28)));
+                    func_088D893C(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
                     func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
                     for (m->slot = 0; m->slot < 24; m->slot++) {
                         if (box->pouch[m->slot].id == id) {

@@ -1,6 +1,7 @@
 /* unit_09A747F0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A747F0_lobby_task.
  */
+#include "unk_game.h"
 
 /* Scene state machine step (state at +0x1C): returns to the hall scene (camera,
  * music, fade), then sets the next step at +0x2C (pointer to member).
@@ -39,7 +40,7 @@ struct VObj {
 };
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CC01C;
 extern char *D_08A62D8C;
 extern char *D_08A62D90;
@@ -86,7 +87,7 @@ static inline void reset_entries(void) {
     s32 i;
 
     for (i = 0; i < 5; i++) {
-        s8 *e = (s8 *)(D_089CC438 + i * 0x70 + 0x696FC);
+        s8 *e = (s8 *)((char *)D_089CC438 + i * 0x70 + 0x696FC);
 
         if (*e == 1) {
             *e = 3;
@@ -100,16 +101,16 @@ extern "C" void func_09A747F0_lobby_task(char *arg0) {
         func_09C2C0F8(D_09D19760);
         func_09ADC250_lobby_task(D_09B23A98_lobby_task);
         reset_entries();
-        *(s32 *)(D_089CC438 + 0x696F4) = 1;
+        D_089CC438->unk696F4 = 1;
         func_09C1AEC0(D_09CFB898);
-        func_09ADBB50_lobby_task(D_09B23A98_lobby_task, *(u16 *)(D_089CC438 + 0x6AF0E));
+        func_09ADBB50_lobby_task(D_09B23A98_lobby_task, D_089CC438->unk6AF0E);
         if ((u8)func_08882F64(D_08A62D8C, 0) == 0) {
             func_08882E24(D_08A62D8C, 0, func_08886048(D_08A62D90), func_08886064(D_08A62D90));
             func_08886074(D_08A62D90, func_08886048(D_08A62D90));
         } else {
             func_08882BB8(D_08A62D8C, 0, 8);
         }
-        func_09C57BA0(func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28)), 1);
+        func_09C57BA0(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28), 1);
         *(u8 *)D_09CFB898 = 1;
         func_0884D790(D_089CC01C, 8, 0);
         STATE(arg0)++;
@@ -120,7 +121,7 @@ extern "C" void func_09A747F0_lobby_task(char *arg0) {
             func_09C1C0F0(D_09CFB898, 0);
             *(s32 *)D_09B22D70_lobby_task = 0;
             if (*(u8 *)D_09CFB898 == 1) {
-                func_09C9A010(func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28)));
+                func_09C9A010(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
             }
             func_088C6B84((char *)D_09A4F060);
             func_088C6D2C((char *)D_09A4F060);
@@ -138,12 +139,12 @@ extern "C" void func_09A747F0_lobby_task(char *arg0) {
     case 11:
         func_09ADC250_lobby_task(D_09B23A98_lobby_task);
         reset_entries();
-        *(s32 *)(D_089CC438 + 0x696F4) = 1;
+        D_089CC438->unk696F4 = 1;
         func_09C1AEC0(D_09CFB898);
-        func_09ADBB50_lobby_task(D_09B23A98_lobby_task, *(u16 *)(D_089CC438 + 0x6AF0E));
+        func_09ADBB50_lobby_task(D_09B23A98_lobby_task, D_089CC438->unk6AF0E);
         func_08882E24(D_08A62D8C, 0, func_08886048(D_08A62D90), func_08886064(D_08A62D90));
         func_08886074(D_08A62D90, func_08886048(D_08A62D90));
-        func_09C57BA0(func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28)), 1);
+        func_09C57BA0(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28), 1);
         if (STATE(arg0) == 10) {
             func_0884D790(D_089CC01C, 8, 0);
         } else {

@@ -1,4 +1,5 @@
 /* func_09D1C918_em82 (em82.ovl, ULES01213) */
+#include "unk_game.h"
 #pragma exceptions off
 
 typedef unsigned char u8;
@@ -49,7 +50,7 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern u16 D_09CE4808[];
 void func_08865E40(Obj *o);
@@ -112,7 +113,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 }
 
 static inline u16 quest_id(void) {
-    u8 idx = *(u8 *)(D_089CC438 + 0x6AF10);
+    u8 idx = D_089CC438->unk6AF10;
     u16 k = D_09CE4808[idx];
     return (k != 0xFFFF) ? k : idx;
 }

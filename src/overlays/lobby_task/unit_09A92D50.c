@@ -1,7 +1,7 @@
 /* unit_09A92D50: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A92D50_lobby_task.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -50,7 +50,7 @@ typedef struct Block {
     Rec rec[3];   /* 0xB0 */
 } Block;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C50;
 extern s32 D_09A4F0C4;
 
@@ -61,7 +61,7 @@ extern u16 func_08853ABC(char *, u16, u16, u16);
 extern void func_09A92C80_lobby_task(Menu *);
 
 void func_09A92D50_lobby_task(Menu *o) {
-    char *pl = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+    char *pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     Rec *r;
     s32 i;
 
@@ -72,11 +72,11 @@ void func_09A92D50_lobby_task(Menu *o) {
                 func_088D893C(pl);
             }
             if (o->used[i].box != 0) {
-                func_08853ABC(D_089CC438, o->used[i].id, o->used[i].box, 0xFFFF);
+                func_08853ABC((char *)D_089CC438, o->used[i].id, o->used[i].box, 0xFFFF);
             }
         }
     }
-    r = (Rec *)(D_089CC438 + 0x6A2E8);
+    r = (Rec *)((char *)D_089CC438 + 0x6A2E8);
     r[0].id = o->oldId[0];
     r[0].num = o->oldNum[0];
     r[1].id = o->oldId[1];

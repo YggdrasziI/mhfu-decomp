@@ -6,10 +6,11 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
+#include "unk_game.h"
 #include "unk_objects.h"
 #include "unk_records.h"
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09C18FD0;
 extern UnkRec1D0_A D_09BB89B0[];
 
@@ -47,14 +48,14 @@ void func_09D23E98_em17(UnkObj_A *p, s32 flag) {
             if (func_08864348(118.0f, p->unk80, 0)) {
                 func_09B63E40(D_09C18FD0, p, 0x22, 4, 3, 0x38E, 0, 0x28);
             }
-            if (window(p, 64.0f, 88.0f) && (*(u16 *)(D_089CC438 + 0x1C) & 3) == 0) {
+            if (window(p, 64.0f, 88.0f) && (D_089CC438->unk1C & 3) == 0) {
                 func_09C8A430(scale_ratio(p), p, 0x1A, 0);
             }
-            if (window(p, 208.0f, 268.0f) && (*(u16 *)(D_089CC438 + 0x1C) & 3) == 0) {
+            if (window(p, 208.0f, 268.0f) && (D_089CC438->unk1C & 3) == 0) {
                 func_09C8A430(scale_ratio(p), p, 0x1A, 1);
             }
         } else {
-            if (window(p, 64.0f, 268.0f) && (*(u16 *)(D_089CC438 + 0x1C) & 3) == 0) {
+            if (window(p, 64.0f, 268.0f) && (D_089CC438->unk1C & 3) == 0) {
                 func_09C8A430(scale_ratio(p), p, 0x1A, 0);
             }
         }

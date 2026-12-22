@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function (constructor shape) before unit_088B9884.
  * Class layout and names are guesses from the code.
  */
+#include "unk_game.h"
 
 typedef short s16;
 typedef int s32;
@@ -13,7 +14,7 @@ extern float D_089B2B38;
 extern float D_089B2B3C;
 extern char D_089BAB98;
 extern char D_089BAC6C;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A44C5C;
 extern s32 __ptmf_test(void *);
 }
@@ -39,6 +40,6 @@ extern "C" D *func_088B97BC(D *d) {
     d->vt = &D_089BAC6C;
     d->f5C = 0;
     *(s32 *)((char *)d + 0x34) = 0;
-    *(s32 *)(D_089CC438 + 0x6AF14) &= ~1;
+    D_089CC438->unk6AF14 &= ~1;
     return d;
 }

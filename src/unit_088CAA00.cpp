@@ -9,6 +9,7 @@
  * runs the two optional parts (func_088C7914, func_088C7CDC), then writes
  * three GE commands.
  */
+#include "unk_game.h"
 
 typedef unsigned short u16;
 typedef int s32;
@@ -29,7 +30,7 @@ typedef struct Obj {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 *D_089CC000;
 extern s32 D_08A62C58;
 extern void func_088C7914(Obj *);
@@ -48,7 +49,7 @@ static inline void mtx_identity(float *m) {
 }
 
 void func_088CAA00(Obj *arg0) {
-    if (*(u16 *)(D_089CC438 + 0x6AF0E) == 0) {
+    if (D_089CC438->unk6AF0E == 0) {
         return;
     }
     if (arg0->vfunc_48() != 0) {

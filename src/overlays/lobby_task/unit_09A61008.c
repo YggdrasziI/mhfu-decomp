@@ -1,6 +1,7 @@
 /* unit_09A61008: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A61008_lobby_task.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef short s16;
@@ -8,7 +9,7 @@ typedef signed char s8;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
 extern char *D_089CBBEC;
 extern s32 D_08A62D8C;
@@ -29,7 +30,7 @@ s32 func_09A61008_lobby_task(char *arg0) {
     char *save;
     char *pl;
 
-    pad = func_0884FB6C(D_089CC438);
+    pad = func_0884FB6C((char *)D_089CC438);
     if (pad & 8) {
         *(u8 *)(arg0 + 0x3F) = !*(u8 *)(arg0 + 0x3F);
         if (*(u8 *)(arg0 + 0x3F) == 1) {
@@ -52,7 +53,7 @@ s32 func_09A61008_lobby_task(char *arg0) {
         *(u8 *)(arg0 + 0x12) = 0xC;
         func_0881C2E4(D_089CBBEC, (u8 *)(arg0 + 0x3D), pad, 8);
         if (pad & 0x4000) {
-            pl = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+            pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
             if (*(u8 *)(pl + 0x530) != *(u8 *)(arg0 + 0x3D)) {
                 *(s8 *)(arg0 + 0x3C) = 2;
                 *(u8 *)(arg0 + 0x12) = 6;
@@ -67,8 +68,8 @@ s32 func_09A61008_lobby_task(char *arg0) {
         }
         break;
     case 2:
-        save = D_089CC438 + 0x4A0;
-        pl = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+        save = (char *)D_089CC438 + 0x4A0;
+        pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
         if (*(u8 *)(pl + 0x530) != *(u8 *)(arg0 + 0x3D)) {
             *(u8 *)(pl + 0x530) = *(u8 *)(save + 0x15) = *(u8 *)(arg0 + 0x3D);
             func_09A7D290_lobby_task(D_09B23690_lobby_task);

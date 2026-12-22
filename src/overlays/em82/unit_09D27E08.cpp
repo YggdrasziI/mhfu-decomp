@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D27E08_em82.
  * Same code as func_09D27D68_em20 (src/overlays/em20/unit_09D27D68.cpp) with other symbols.
  */
+#include "unk_game.h"
 #pragma opt_rebuildconditionals off
 
 typedef int s32;
@@ -56,7 +57,7 @@ struct Obj {
 extern "C" {
 
 extern char *D_08A62C7C;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09A4F060;
 extern u16 D_09CE4808[];
 extern u16 D_09CE50BC;
@@ -94,7 +95,7 @@ void func_09D27E08_em82(Obj *p) {
     switch (B(p, 0x1D5)) {
     case 0:
         if (func_0886A58C(D_08A62C7C, (char *)p) != 0) {
-            idx = *(u8 *)(D_089CC438 + 0x6AF10);
+            idx = D_089CC438->unk6AF10;
             k = D_09CE4808[idx];
             k = (k != 0xFFFF) ? k : idx;
             switch (k) {

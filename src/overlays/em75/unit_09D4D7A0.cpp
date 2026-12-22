@@ -1,6 +1,8 @@
 /* unit_09D4D7A0: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D4D7A0_em75.
  */
+#include "unk_game.h"
+
 /* func_09D4D7A0_em75: per-frame update of a thrown object. The type at +0xD
  * selects the motion: type 1 moves through func_09D4EDA0_em75 until it meets
  * the surface (func_09C397D8) or the ground (func_09C3FB70), then spawns its
@@ -111,7 +113,7 @@ typedef struct Obj {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
 extern char *D_08A631A0;
 extern s8 D_089AA1C8[];
@@ -351,29 +353,29 @@ void func_09D4D7A0_em75(Obj *o) {
                 if (o->pos.y < ground) {
                     o->pos.y += o->prev.y;
                     o->pos.y /= 2.0f;
-                    if (o->id == cur_id(D_089CC438)) {
+                    if (o->id == cur_id((char *)D_089CC438)) {
                         Vec pos;
                         Vec rot;
                         Vec spin;
                         Vec scl;
                         f32 s;
 
-                        s = 1.4f + 0.2f * func_088526B4(D_089CC438);
+                        s = 1.4f + 0.2f * func_088526B4((char *)D_089CC438);
                         vec_copy(&o->pos, &pos);
                         vec_set(&scl, s, s, s, 0.0f);
-                        vec_set(&spin, 0.0f, 0.0f, D2R(1.0f + func_088526B4(D_089CC438)), 0.0f);
+                        vec_set(&spin, 0.0f, 0.0f, D2R(1.0f + func_088526B4((char *)D_089CC438)), 0.0f);
                         vec_set(&rot, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
                         func_09CADA50(0x102D, get_a(D_09D19760), get_b(D_09D19760), 0x4A, 0x1E, &o->pos, &rot, &scl,
                                       D_09D618A0_em75, &spin, D_09D618D8_em75, D_09D61910_em75);
-                        vec_set(&spin, 0.0f, 0.0f, D2R(1.0f + func_088526B4(D_089CC438)), 0.0f);
+                        vec_set(&spin, 0.0f, 0.0f, D2R(1.0f + func_088526B4((char *)D_089CC438)), 0.0f);
                         vec_set(&rot, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
                         func_09CADA50(0x102D, get_a(D_09D19760), get_b(D_09D19760), 0x4A, 0x1E, &o->pos, &rot, &scl,
                                       D_09D61938_em75, &spin, D_09D61970_em75, D_09D619A8_em75);
-                        vec_set(&spin, 0.0f, 0.0f, D2R(1.0f + func_088526B4(D_089CC438)), 0.0f);
+                        vec_set(&spin, 0.0f, 0.0f, D2R(1.0f + func_088526B4((char *)D_089CC438)), 0.0f);
                         vec_set(&rot, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
                         func_09CADA50(0x102D, get_a(D_09D19760), get_b(D_09D19760), 0x4A, 0x1E, &o->pos, &rot, &scl,
                                       D_09D619D0_em75, &spin, D_09D61A08_em75, D_09D61A40_em75);
-                        vec_set(&spin, 0.0f, 0.0f, D2R(1.0f + func_088526B4(D_089CC438)), 0.0f);
+                        vec_set(&spin, 0.0f, 0.0f, D2R(1.0f + func_088526B4((char *)D_089CC438)), 0.0f);
                         vec_set(&rot, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
                         func_09CADA50(0x102D, get_a(D_09D19760), get_b(D_09D19760), 0x4A, 0x1E, &o->pos, &rot, &scl,
                                       D_09D61A68_em75, &spin, D_09D61AA0_em75, D_09D61AD8_em75);
@@ -386,7 +388,7 @@ void func_09D4D7A0_em75(Obj *o) {
                     o->wait = 0x1E;
                     set_shape(o, 1);
                 } else if (o->b8A == 0) {
-                    Owner *q = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+                    Owner *q = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
 
                     if (q != 0 && is_active(q) && owner->h29A == q->h29A) {
                         if (vec_dist(&o->pos, &q->pos) <= 500.0f) {
@@ -407,7 +409,7 @@ void func_09D4D7A0_em75(Obj *o) {
                 s8 k;
 
                 k = func_088DE060(D_09A4F0D0, o->owner->kind);
-                s = 1.4f + 0.2f * func_088526B4(D_089CC438);
+                s = 1.4f + 0.2f * func_088526B4((char *)D_089CC438);
                 vec_copy(&o->pos, &pos);
                 vec_set(&scl, s, s, s, 0.0f);
                 vec_set(&rot, 0.0f, 0.0f, 0.0f, 0.0f);
@@ -440,7 +442,7 @@ void func_09D4D7A0_em75(Obj *o) {
             rot_y(&off, ANG(o->ry));
             vec_add(&off, &o->org, &o->pos);
             move_node(o);
-            func_08852114(D_089CC438, (f32)o->time, D_09D61C88_em75, &o->v140);
+            func_08852114((char *)D_089CC438, (f32)o->time, D_09D61C88_em75, &o->v140);
             ground = func_09C3FB70(D_09D1A060, &o->pos, &o->prev);
             if (o->pos.y < ground) {
                 o->pos.y += o->prev.y;
@@ -465,7 +467,7 @@ void func_09D4D7A0_em75(Obj *o) {
                 vec_add(&off, &o->org, &o->node->pos);
                 o->node->flags &= ~4;
             }
-            func_08852114(D_089CC438, (f32)o->life, D_09D61C88_em75, &o->v140);
+            func_08852114((char *)D_089CC438, (f32)o->life, D_09D61C88_em75, &o->v140);
             break;
         }
         switch (o->state2) {

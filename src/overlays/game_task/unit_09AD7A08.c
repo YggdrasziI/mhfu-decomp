@@ -2,6 +2,8 @@
  *
  * Bounds (hypothesis): one function, func_09AD7A08_game_task.
  */
+#include "unk_game.h"
+
 typedef unsigned char u8;
 typedef signed char s8;
 typedef short s16;
@@ -27,7 +29,7 @@ typedef struct {
     u16 ids[12]; /* row size 0x34 */
 } Row;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C7C;
 extern char *D_08A62D8C;
 extern char *D_08A631A0;
@@ -53,7 +55,7 @@ void func_09AD7A08_game_task(char *arg0, void *arg1, s32 arg2) {
         return;
     }
     if (*(s8 *)(arg0 + 0x631) <= 0
-        || *(u16 *)(arg0 + 0x29A) != *(u16 *)(D_089CC438 + 0x6AF0E)) {
+        || *(u16 *)(arg0 + 0x29A) != D_089CC438->unk6AF0E) {
         *(s8 *)(arg0 + 0x630) = -1;
         return;
     }
@@ -86,7 +88,7 @@ void func_09AD7A08_game_task(char *arg0, void *arg1, s32 arg2) {
         break;
     default:
         if (id != 0x33 && id != 0x54) {
-            if (func_088D6A54(func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28)), 0x2E) == 0
+            if (func_088D6A54(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28), 0x2E) == 0
                 && (func_088900C4(D_08A631A0, 0) & 0x1F) > 0x10) {
                 return;
             }

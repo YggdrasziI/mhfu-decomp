@@ -1,6 +1,7 @@
 /* unit_09C725B8: 0x09C725B8-0x09C72700, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C725B8_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09C725B8_game_sub: returns the halfword of D_09CEB0F8_game_sub
  * selected by the low byte of idx (0 if it is zero). Takes the height from
@@ -21,7 +22,7 @@ typedef struct {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s8 D_09CD3278_game_sub[];
 extern s16 D_09CEB0F8_game_sub[];
 extern s32 D_09D1A060_game_sub;
@@ -53,7 +54,7 @@ s16 func_09C725B8_game_sub(s32 obj, Vec *pos, s32 idx, s32 flags) {
         return *p;
     }
     {
-        s8 k = D_09CD3278_game_sub[*(u16 *)(D_089CC438 + 0x6AF0E)];
+        s8 k = D_09CD3278_game_sub[D_089CC438->unk6AF0E];
         if (k == 10 || k == 14) {
             pos->y += 5.0f;
             return *p;

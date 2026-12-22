@@ -3,6 +3,7 @@
  * Owns 0x09B03420-0x09B0359C (.data): pointers to member, 16 bytes apart, and two vectors
  * at 0x09B034A0 and 0x09B034B0.
  */
+#include "unk_game.h"
 
 /* Main step of the lobby scene: network check, timers, peers of the session, then
  * the request flags at +0x20 choose the next step at +0x2C (pointer to member).
@@ -48,7 +49,7 @@ extern "C" {
 
 extern char *D_089CBBE4;
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C5C;
 extern char *D_08A631A0;
 extern char *D_09A0B544;
@@ -240,7 +241,7 @@ extern "C" void func_09A6DDD0_lobby_task(char *arg0) {
     } else if (FLAGS(arg0) & 4) {
         STATE(arg0) = 0;
         SET_NEXT(arg0, func_09A78518_lobby_task);
-        func_08868678(D_08A62C5C, func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28)));
+        func_08868678(D_08A62C5C, func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
         func_088DDF50(D_09A4F0D0, 1);
     } else if (FLAGS(arg0) & 8) {
         {
@@ -262,9 +263,9 @@ extern "C" void func_09A6DDD0_lobby_task(char *arg0) {
         STATE(arg0) = 0;
         *(u8 *)(arg0 + 0x73) = 0;
         if (FLAGS(arg0) & 0x10000) {
-            *(s32 *)(D_089CC438 + 0x696F4) = 6;
+            D_089CC438->unk696F4 = 6;
         } else if (FLAGS(arg0) & 0x20000) {
-            *(s32 *)(D_089CC438 + 0x696F4) = 7;
+            D_089CC438->unk696F4 = 7;
         }
         SET_NEXT(arg0, func_09A74330_lobby_task);
     } else if (FLAGS(arg0) & 0x20) {

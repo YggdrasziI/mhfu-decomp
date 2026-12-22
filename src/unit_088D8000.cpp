@@ -10,6 +10,7 @@
  * C++: bool conversion, an inline test of the object id against the global
  * one.
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -35,7 +36,7 @@ typedef struct Rec {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C50;
 extern Rec D_08960BAC[];
 extern u8 D_089786F8[][0x20];
@@ -48,7 +49,7 @@ extern void func_088D81E4(char *);
 extern void func_088D81F0(char *);
 
 static inline bool is_own(char *obj) {
-    return *(u16 *)(obj + 0x1E6) == *(u8 *)(D_089CC438 + 0x28);
+    return *(u16 *)(obj + 0x1E6) == D_089CC438->unk28;
 }
 
 void func_088D8000(char *arg0) {
@@ -67,7 +68,7 @@ void func_088D8000(char *arg0) {
     if (*(u8 *)(func_0885C580(D_08A62C50, *(u16 *)(arg0 + 0x686)) + 3) == 0xFF) {
         *(s16 *)(arg0 + 0x646) = 0xFF;
     } else {
-        *(s16 *)(arg0 + 0x646) = func_08856884(D_089CC438, *(u16 *)(arg0 + 0x686))->unk2;
+        *(s16 *)(arg0 + 0x646) = func_08856884((char *)D_089CC438, *(u16 *)(arg0 + 0x686))->unk2;
     }
     *(u8 *)(arg0 + 0x67D) = D_089786F8[D_08960BAC[*(u16 *)(arg0 + 0x4EA)].unk0][*(u8 *)(arg0 + 0x55C)];
     if (func_088D6A1C(arg0, 0xAA) == 1) {
@@ -76,12 +77,12 @@ void func_088D8000(char *arg0) {
     *(u8 *)(arg0 + 0x67C) = 0;
     if (*(u8 *)(arg0 + 0x1E8) == 0xA) {
         if (func_088D6A1C(arg0, 0xD9) == 1) {
-            id = ((Pair *)(D_089CC438 + 0x6AEA6))[*(u16 *)(arg0 + 0x686)].unk0;
+            id = ((Pair *)((char *)D_089CC438 + 0x6AEA6))[*(u16 *)(arg0 + 0x686)].unk0;
             if (id == 0x80 || id == 0) {
                 func_088D81F0(arg0);
             } else {
                 func_088D81E4(arg0);
-                *(u8 *)(arg0 + 0x55C) = D_0899D1A0[((Pair *)(D_089CC438 + 0x6AEA6))[*(u8 *)(arg0 + 0x5F6)].unk0].unk0;
+                *(u8 *)(arg0 + 0x55C) = D_0899D1A0[((Pair *)((char *)D_089CC438 + 0x6AEA6))[*(u8 *)(arg0 + 0x5F6)].unk0].unk0;
             }
         } else {
             func_088D81F0(arg0);

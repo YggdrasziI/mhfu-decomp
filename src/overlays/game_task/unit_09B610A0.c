@@ -6,13 +6,14 @@
  * entry of D_09BFB670_game_task passed to func_09AC5228_game_task).
  * Offsets are raw; bounds are a hypothesis.
  */
+#include "unk_game.h"
 #include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern char *D_08A631A0;
 extern s32 D_09BFB670_game_task[];
@@ -28,7 +29,7 @@ extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 #define FLAG(p) ((s32)((*(u16 *)((p) + 0xBC) & 1) != 0))
 
 void func_09B610A0_game_task(UnkObj_A *p) {
-    char *r = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+    char *r = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
 
     if ((u8)func_09B61950_game_task(p) == 1 && *(u8 *)(r + 0x552) != 0) {
         *(u8 *)((char *)p + 0x790) = 0;

@@ -1,6 +1,7 @@
 /* unit_09A5F280: 0x09A5F280-0x09A5F8B0, overlay cont_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F280_cont_task.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -12,7 +13,7 @@ typedef float f32;
 typedef struct { f32 a, b; } F2;
 typedef struct { f32 a, b, c; } F3;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern char *D_089CBFFC;
 extern char *D_089CC01C;
@@ -73,14 +74,14 @@ void func_09A5F280_cont_task(char *arg0) {
     s32 r;
     F3 sp14;
 
-    *(u16 *)(D_089CC438 + 0x1C) += 1;
+    D_089CC438->unk1C += 1;
     g = D_089CBBEC;
     *(u8 *)(g + 0x534) = 9;
     func_08890E08(D_08A631A8, 0);
     func_08825DA8(g);
     switch (*(s32 *)(arg0 + 0x1C)) {
     case 0:
-        *(s32 *)(D_089CC438 + 0x6AF14) |= 0x20;
+        D_089CC438->unk6AF14 |= 0x20;
         func_0884B284(D_089CBFFC);
         func_08860A04(D_08A62C58, 0);
         func_0884D790(D_089CC01C, 0x10, 0);
@@ -122,29 +123,29 @@ void func_09A5F280_cont_task(char *arg0) {
         break;
     case 4:
         func_09C19228(D_09C1B720);
-        *(s8 *)(D_089CC438 + 0x6AF18) = -1;
+        D_089CC438->unk6AF18 = -1;
         func_08866D40(D_08A62C5C);
         func_088669F4(D_08A62C5C);
         func_088665A8(D_08A62C5C);
-        func_08880760(D_08A62D8C, *(s8 *)(D_089CC438 + 0x6ADD9));
-        func_08856C34(D_089CC438);
-        g = D_089CC438;
+        func_08880760(D_08A62D8C, D_089CC438->unk6ADD9);
+        func_08856C34((char *)D_089CC438);
+        g = (char *)D_089CC438;
         if (func_0884FB38(g, 0xCA) == 0 && (*(u32 *)(g + 0x6ADF8) & 0x1000000)) {
             func_0884FC0C(g, 0xBB8);
             func_0884FAC4(g, 0xCA);
         }
-        func_088577E0(D_089CC438);
-        *(s32 *)(D_089CC438 + 0x6AF14) &= ~0x20;
-        if (func_0884FB38(D_089CC438, 2) == 0) {
-        if (func_0884FB38(D_089CC438, 0x63) != 0) {
+        func_088577E0((char *)D_089CC438);
+        D_089CC438->unk6AF14 &= ~0x20;
+        if (func_0884FB38((char *)D_089CC438, 2) == 0) {
+        if (func_0884FB38((char *)D_089CC438, 0x63) != 0) {
             *(u8 *)(arg0 + 0x11) = 1;
             *(s32 *)(arg0 + 0x18) = 10;
         } else {
-            func_08850868(D_089CC438, (s16)func_08850724(D_089CC438, 2, 0xF2, 0));
-            func_08850868(D_089CC438, (s16)func_08850724(D_089CC438, 3, 0xED, 0));
-            func_08850868(D_089CC438, (s16)func_08850724(D_089CC438, 4, 0xEC, 0));
-            func_08850868(D_089CC438, (s16)func_08850724(D_089CC438, 0, 0xEB, 0));
-            func_08850910(D_089CC438);
+            func_08850868((char *)D_089CC438, (s16)func_08850724((char *)D_089CC438, 2, 0xF2, 0));
+            func_08850868((char *)D_089CC438, (s16)func_08850724((char *)D_089CC438, 3, 0xED, 0));
+            func_08850868((char *)D_089CC438, (s16)func_08850724((char *)D_089CC438, 4, 0xEC, 0));
+            func_08850868((char *)D_089CC438, (s16)func_08850724((char *)D_089CC438, 0, 0xEB, 0));
+            func_08850910((char *)D_089CC438);
             *(s32 *)(arg0 + 0x1C) = 0;
             sp14.a = D_09A5FC00_cont_task.a;
             sp14.b = D_09A5FC00_cont_task.b;
@@ -168,7 +169,7 @@ void func_09A5F280_cont_task(char *arg0) {
         func_088669F4(D_08A62C5C);
         func_088665A8(D_08A62C5C);
         func_088C13E8(D_09A44C60);
-        *(s32 *)(D_089CC438 + 0x6AF14) &= ~0x20;
+        D_089CC438->unk6AF14 &= ~0x20;
         *(u8 *)(arg0 + 0x11) = 1;
         *(s32 *)(arg0 + 0x18) = 3;
         return;

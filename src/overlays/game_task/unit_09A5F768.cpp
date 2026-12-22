@@ -6,6 +6,7 @@
  * two: the original sets no $a1 before this call (it holds a leftover of an
  * earlier call or of the switch), and every two-argument form adds code.
  */
+#include "unk_game.h"
 
 /* func_09A5F768_game_task: state machine on o->state (+0x34), 18 states
  * (jump table jtbl_09C0BF80_game_task, 18 words at 0x09C0BF80). State 17
@@ -83,7 +84,7 @@ extern char *D_08A62C7C;
 extern char *D_08A62D8C;
 extern char *D_08A62D90;
 extern char *D_08A631A0;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CC434;
 extern char *D_089CC01C;
 extern char *D_089CBBEC;
@@ -160,11 +161,11 @@ void func_09A5F768_game_task(Task *o) {
     case 0:
         memset(D_08A62C7C + 0x684, 0, 0x88);
         func_088832B4(D_08A62D8C, 1, 0);
-        if (*(u8 *)(D_089CC438 + 0x480) == 0) {
-            func_088B96D8(D_089CC434, 2, func_0885151C(D_089CC438, D_089ACBFA));
+        if (D_089CC438->unk480 == 0) {
+            func_088B96D8(D_089CC434, 2, func_0885151C((char *)D_089CC438, D_089ACBFA));
             o->unk60 = 0;
         } else {
-            func_088B96D8(D_089CC434, 2, D_089CC438 + 0x428);
+            func_088B96D8(D_089CC434, 2, (char *)D_089CC438 + 0x428);
             o->unk60 = 0;
         }
         o->unk64 = 0;
@@ -184,14 +185,14 @@ void func_09A5F768_game_task(Task *o) {
         }
         break;
     case 2:
-        n = *(u16 *)(D_089CC438 + 0x6AF12);
+        n = D_089CC438->unk6AF12;
         if ((u8)func_08870AEC(D_08A62C7C, n, 0) == 1) {
             func_08869904(D_08A62C7C);
-            i = *(u8 *)(D_089CC438 + 0x6AF10);
+            i = D_089CC438->unk6AF10;
             p = D_09A4F060;
             *(s32 *)(p + 0x284) = i;
             *(u16 *)(p + 0x288) = *(u16 *)D_09CE470C[i * 2];
-            *(u16 *)(D_09A4F060 + 0x288) = *(u16 *)(D_089CC438 + 0x6AF0E);
+            *(u16 *)(D_09A4F060 + 0x288) = D_089CC438->unk6AF0E;
             o->state++;
         }
         break;
@@ -200,8 +201,8 @@ void func_09A5F768_game_task(Task *o) {
         func_088DDBD8(p, 0xD, 0x17CE, 0);
         func_088DDBD8(p, 0xE, 0x17CC, 0);
         func_088DDBD8(p, 0xF, 0x17CD, 0);
-        if (*(u8 *)(D_089CC438 + 0x480) == 0) {
-            if (func_08856DA0(D_089CC438, 0x1E) != 0 || func_0886B8DC(D_08A62C7C) % 100 < 0x1E) {
+        if (D_089CC438->unk480 == 0) {
+            if (func_08856DA0((char *)D_089CC438, 0x1E) != 0 || func_0886B8DC(D_08A62C7C) % 100 < 0x1E) {
                 func_09CA6B20();
             }
         }
@@ -225,7 +226,7 @@ void func_09A5F768_game_task(Task *o) {
         }
         break;
     case 6:
-        p = D_089CC438;
+        p = (char *)D_089CC438;
         if (*(u8 *)(p + 0x480) == 0) {
             func_088B96D8(D_089CC434, 2, p + 0x428);
         }
@@ -244,18 +245,18 @@ void func_09A5F768_game_task(Task *o) {
         }
         break;
     case 9:
-        if (*(u8 *)(D_089CC438 + 0x480) == 0) {
-            func_088B96D8(D_089CC434, 2, func_0885151C(D_089CC438, D_089ACBF8));
+        if (D_089CC438->unk480 == 0) {
+            func_088B96D8(D_089CC434, 2, func_0885151C((char *)D_089CC438, D_089ACBF8));
         }
         func_08885E00(D_08A62D90);
-        n = *(u16 *)(D_089CC438 + 0x6AF0E);
+        n = D_089CC438->unk6AF0E;
         func_088CDBF4(D_09A4F06C, n);
-        func_09A65018_game_task(D_08A62D90, *(u16 *)(D_089CC438 + 0x6AF0E));
+        func_09A65018_game_task(D_08A62D90, D_089CC438->unk6AF0E);
         func_09A63988_game_task(o);
         if ((u8)func_0888607C(D_08A62D90, 0xFFFF) == 0) {
             if (func_08882C9C(D_08A62D8C, func_08886048(D_08A62D90)) == -1) {
                 func_088813E0(D_08A62D8C);
-                if (*(u8 *)(D_089CC438 + 0x480) == 0) {
+                if (D_089CC438->unk480 == 0) {
                     s32 a, b, c;
                     a = func_08886048(D_08A62D90);
                     b = func_08886050(D_08A62D90, 0);
@@ -270,13 +271,13 @@ void func_09A5F768_game_task(Task *o) {
         break;
     case 10:
         if ((u8)func_08881970(D_08A62D8C) == 0) {
-            func_08890144(D_08A631A0, (u16)(*(u16 *)(D_089CC438 + 0x6AF0E) + 0x15A6), 4);
+            func_08890144(D_08A631A0, (u16)(D_089CC438->unk6AF0E + 0x15A6), 4);
             o->state++;
         }
         break;
     case 11:
         if (func_088901E0(D_08A631A0) == 0) {
-            func_088901F8(D_08A631A0, (u16)(*(u16 *)(D_089CC438 + 0x6AF0E) + 0x15A6), 4);
+            func_088901F8(D_08A631A0, (u16)(D_089CC438->unk6AF0E + 0x15A6), 4);
             func_088C6A3C(D_09A4F060);
             o->unk44 = 0;
             o->state++;
@@ -286,23 +287,23 @@ void func_09A5F768_game_task(Task *o) {
         if (func_09A62C10_game_task(o) != 0) {
             Rec10 *r;
             func_08871BC4(D_08A62C7C);
-            o->unk1C = *(u16 *)(D_089CC438 + 0x6AF0E);
+            o->unk1C = D_089CC438->unk6AF0E;
             r = &D_09CE10A0[*(u16 *)(D_09A4F060 + 0x288)];
             o->unk20 = r->x;
             o->unk24 = r->y;
             o->unk28 = r->z;
             o->unk2C = r->w;
-            e = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+            e = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
             e->vfunc_54(3, 0, &o->unk1C, 0);
             func_088DB068(D_09A4F0C4);
             func_088DB338(D_09A4F0C4);
-            func_09A62E70_game_task(o, *(u16 *)(D_089CC438 + 0x6AF0E));
+            func_09A62E70_game_task(o, D_089CC438->unk6AF0E);
             o->state++;
         }
         break;
     case 13:
         p = D_09A4F06C;
-        if (*(s32 *)(p + 0x88) != 0 && *(u8 *)(D_089CC438 + 0x480) == 0) {
+        if (*(s32 *)(p + 0x88) != 0 && D_089CC438->unk480 == 0) {
             char *q = *(char **)(p + 0x20);
             s32 k = q ? *(u8 *)(q + 4) : 0;
             if (k == 0x3B) {
@@ -315,7 +316,7 @@ void func_09A5F768_game_task(Task *o) {
         o->state++;
     case 14:
         if (*(s32 *)(D_09A4F06C + 0x88) != 0) {
-            if (*(u8 *)(D_089CC438 + 0x480) == 0) {
+            if (D_089CC438->unk480 == 0) {
                 if (func_088DDF10(D_09A4F0D0, 0x2A) != 0) {
                     return;
                 }
@@ -346,7 +347,7 @@ void func_09A5F768_game_task(Task *o) {
             if ((s32)((*(u8 *)(D_09A1DAEC + 0x172) & (1 << (u8)j)) != 0) != 0) {
                 cnt++;
             } else if ((e = func_088DCEBC(D_09A4F0C4, j)) != 0) {
-                if (*(u16 *)((char *)e + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) {
+                if (*(u16 *)((char *)e + 0x1E6) == D_089CC438->unk28) {
                     cnt++;
                 } else if ((s32)((*(u32 *)((char *)e + 0x111C) & 2) != 0) != 0) {
                     cnt++;
@@ -365,7 +366,7 @@ void func_09A5F768_game_task(Task *o) {
         func_088B97A0(D_089CC434);
         func_0884D754(D_089CC01C, 1, 0, 1);
         func_088DB15C(D_09A4F0C4);
-        func_08851078(D_089CC438);
+        func_08851078((char *)D_089CC438);
         o->unk5C = 1;
         PMF pm = &C::func_09A60198_game_task;
         if (pm) {

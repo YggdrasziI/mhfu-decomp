@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AEC2C0_game_task.
  */
+#include "unk_game.h"
 
 /* func_09AEC2C0_game_task: steps the byte state at +0x1D5 (states 0 to 3
  * and 99). State 1 waits for +0x204 to rise above +0x2A0 - +0x2A8, then
@@ -73,7 +74,7 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
 
 void func_08812F90(char *arg0, s32 arg1, Obj *arg2);
@@ -153,7 +154,7 @@ void func_09AEC2C0_game_task(Obj *o) {
             o->b280 = 4;
         }
         if (o->f244 < 0.0f) {
-            if (o->h29A == *(u16 *)(D_089CC438 + 0x6AF0E)) {
+            if (o->h29A == D_089CC438->unk6AF0E) {
                 if ((s32)((o->w410 & 0x40) != 0) == 1) {
                     start_fall(o, s);
                 } else if (o->f204 < o->f2CC) {

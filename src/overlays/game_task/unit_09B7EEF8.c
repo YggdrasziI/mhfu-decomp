@@ -1,6 +1,8 @@
 /* unit_09B7EEF8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B7EEF8_game_task.
  */
+#include "unk_game.h"
+
 /* Next shot of a burst: places the object around its owner (random ring for
  * kinds 16-19, table offset otherwise) on the ground, with effects for the
  * local player. */
@@ -22,7 +24,7 @@ typedef struct {
     f32 x, z;
 } XZ;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_09D1A060;
 extern XZ *D_09C01470_game_task[];
@@ -37,7 +39,7 @@ extern s32 func_08866284(char *);
 extern s32 func_09ACB3E0_game_task(char *, s32, s32, s32, s32, Vec *, s32);
 
 static inline s32 is_own(char *self) {
-    char *g = D_089CC438;
+    char *g = (char *)D_089CC438;
     return *(u16 *)(self + 0x18) == *(u16 *)(g + 0x6AF0E);
 }
 
@@ -171,7 +173,7 @@ void func_09B7EEF8_game_task(char *self) {
     w.x = *(f32 *)(self + 0x40);
     w.y = 1000.0f + *(f32 *)(self + 0x44);
     w.z = *(f32 *)(self + 0x48);
-    if (*(u16 *)(self + 0x18) == *(u16 *)(D_089CC438 + 0x6AF0E)) {
+    if (*(u16 *)(self + 0x18) == D_089CC438->unk6AF0E) {
         func_09C5B9C8(&w, 6, *(u8 *)(*(char **)(self + 0x10) + 0x1E8), 1.0f);
         func_09C5B9C8((Vec *)(self + 0x40), 7, *(u8 *)(*(char **)(self + 0x10) + 0x1E8), 1.0f);
     }

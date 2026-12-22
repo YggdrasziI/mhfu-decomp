@@ -8,7 +8,7 @@
  * parameter of func_0884FBA4 / func_0884FC0C is a pointer here: as s32 the
  * D_089CC438 load is scheduled before the D_08A62CB4 one.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -16,7 +16,7 @@ typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62CB4;
 extern s32 D_08A62C6C;
 extern s32 D_08A62D8C;
@@ -33,18 +33,18 @@ s32 func_08877100(char *arg0) {
     s32 old;
     s32 n;
 
-    func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+    func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     if (*(s16 *)(arg0 + 0xAA) > 0) {
         (*(s16 *)(arg0 + 0xAA))--;
     }
     if (*(s16 *)(arg0 + 0xA4) >= 2) {
         old = *(s32 *)(arg0 + 0x20);
         n = (*(s32 *)(arg0 + 0x24) - 1) / 10 + 1;
-        if ((u16) func_0884FB6C((s32) D_089CC438) & 0x80) {
+        if ((u16) func_0884FB6C((s32) (char *)D_089CC438) & 0x80) {
             if (--*(s32 *)(arg0 + 0x20) < 0) {
                 *(s32 *)(arg0 + 0x20) = n - 1;
             }
-        } else if ((u16) func_0884FB6C((s32) D_089CC438) & 0x20) {
+        } else if ((u16) func_0884FB6C((s32) (char *)D_089CC438) & 0x20) {
             if (++*(s32 *)(arg0 + 0x20) > n - 1) {
                 *(s32 *)(arg0 + 0x20) = 0;
             }
@@ -94,17 +94,17 @@ s32 func_08877100(char *arg0) {
                 (*(s16 *)(arg0 + 0xAE))++;
             }
             if (D_08A62C6C & 0x4000) {
-                func_0884FBA4(D_089CC438, *(s32 *)(D_08A62CB4 + 0x10));
-                func_0884FC0C(D_089CC438, *(s32 *)(D_08A62CB4 + 0x14));
+                func_0884FBA4((char *)D_089CC438, *(s32 *)(D_08A62CB4 + 0x10));
+                func_0884FC0C((char *)D_089CC438, *(s32 *)(D_08A62CB4 + 0x14));
                 *(s32 *)(D_08A62CB4 + 0x10) = 0;
                 *(s32 *)(D_08A62CB4 + 0x14) = 0;
             } else {
                 if (*(s32 *)(D_08A62CB4 + 0x10) > 0) {
                     (*(s32 *)(D_08A62CB4 + 0x10))--;
-                    func_0884FBA4(D_089CC438, 1);
+                    func_0884FBA4((char *)D_089CC438, 1);
                 }
                 if (*(s32 *)(D_08A62CB4 + 0x14) > 0) {
-                    func_0884FC0C(D_089CC438, 1);
+                    func_0884FC0C((char *)D_089CC438, 1);
                     (*(s32 *)(D_08A62CB4 + 0x14))--;
                 }
             }
@@ -115,7 +115,7 @@ s32 func_08877100(char *arg0) {
         }
         break;
     case 5:
-        if (*(s16 *)(arg0 + 0xAA) <= 0 || ((u16) func_0884FB6C((s32) D_089CC438) & 0x4000)) {
+        if (*(s16 *)(arg0 + 0xAA) <= 0 || ((u16) func_0884FB6C((s32) (char *)D_089CC438) & 0x4000)) {
             func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
             return 1;
         }

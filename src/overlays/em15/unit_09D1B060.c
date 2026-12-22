@@ -1,6 +1,7 @@
 /* unit_09D1B060: module em15 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1B060_em15.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
@@ -8,7 +9,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 *D_089CC000;
 extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);
@@ -24,7 +25,7 @@ void func_09D1B060_em15(char *a0, s16 a1) {
     w = a0 + 0x790;
     if (a1 == 2) {
         /* GE command 0x4A: texture U offset, as a 24-bit float. */
-        f = (f32)(*(u16 *)(D_089CC438 + 0x1C) & 0x3F) / 64.0f;
+        f = (f32)(D_089CC438->unk1C & 0x3F) / 64.0f;
         if (*(s16 *)(a0 + 0x2E4) == 0) {
             if (*(u8 *)(w + 0xC) == 0) {
                 if (f == 0.0f) {

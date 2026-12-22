@@ -18,6 +18,7 @@
  *
  * C++: bool conversions and virtual calls.
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -74,7 +75,7 @@ struct Group {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern Heap *D_08A62C5C;
 extern Entry *D_09A4F0D0;
 
@@ -138,7 +139,7 @@ Obj *func_088DB608(Group *arg0, s32 arg1) {
             return 0;
         }
     }
-    flags = *(s32 *)(D_089CC438 + 0x6AF14);
+    flags = D_089CC438->unk6AF14;
     if ((bool) (flags & 1) != 0) {
         CREATE(obj, 0x1120, func_09AA9218);
     } else if ((bool) (flags & 8) == 1 || (bool) (flags & 0x20) == 1 || (bool) (flags & 0x40) == 1) {

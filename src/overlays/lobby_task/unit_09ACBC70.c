@@ -1,6 +1,7 @@
 /* unit_09ACBC70: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ACBC70_lobby_task.
  */
+#include "unk_game.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -33,7 +34,7 @@ extern void func_09ACD3F0_lobby_task(UnkObj_A *);
 extern void func_09ACD5A0_lobby_task(UnkObj_A *);
 extern void func_09ACD620_lobby_task(UnkObj_A *);
 extern void func_09ACD670_lobby_task(UnkObj_A *);
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09CFB898;
 
 /* Columns of one table of 16-byte rows (position, angle), one symbol per column. */
@@ -46,7 +47,7 @@ extern const HRow D_09B08924_lobby_task[];
 
 void func_09ACBC70_lobby_task(UnkObj_A *self) {
     if (self->unk1D5 == 0) {
-        s32 mode = *(s32 *)(D_089CC438 + 0x696F4);
+        s32 mode = D_089CC438->unk696F4;
 
         if (mode == 1) {
             s32 i = func_09C1B640(D_09CFB898, self->unk1E6);

@@ -1,7 +1,7 @@
 /* unit_09AEA9F8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AEA9F8_lobby_task.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -49,7 +49,7 @@ typedef struct {
 extern "C" {
 
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern s32 D_09A4F0C4;
 extern char *D_09B22D70_lobby_task;
@@ -89,7 +89,7 @@ extern void func_09AEBA60_lobby_task(char *, Player *, s32, s16, s16);
 extern u8 func_09AEE2D0_lobby_task(char *);
 
 static inline u8 flag(s32 m) {
-    return (*(u8 *)(D_089CC438 + 0x6AC3D) & m) != 0;
+    return (D_089CC438->unk6AC3D & m) != 0;
 }
 
 static inline s32 self_flag(char *self, s32 m) {
@@ -104,7 +104,7 @@ void func_09AEA9F8_lobby_task(char *self, s32 mode, u16 *slots, s32 page, s32 se
     Item boxArmor[5];
     Item weapon;
     Item armor[5];
-    Chest *chest = (Chest *)(D_089CC438 + 0x4A0);
+    Chest *chest = (Chest *)((char *)D_089CC438 + 0x4A0);
     Player *p;
     s32 tab;
     s32 b1E8;
@@ -122,7 +122,7 @@ void func_09AEA9F8_lobby_task(char *self, s32 mode, u16 *slots, s32 page, s32 se
     } else {
         D_09B0B23A_lobby_task = 5;
     }
-    p = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+    p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     b1E8 = p->b1E8;
     h534 = p->h534;
     if (slots[0] != 0xFFFF) {
@@ -155,7 +155,7 @@ void func_09AEA9F8_lobby_task(char *self, s32 mode, u16 *slots, s32 page, s32 se
     case 0:
         func_09AE9BD8_lobby_task(self, slots, page, sel, count, flags);
         if (self_flag(self, 8) == 0) {
-            func_0882FC50(D_089CBBEC, (char *)D_09B0B230_lobby_task, func_0885151C(D_089CC438, D_089AC8C6), 0xFF);
+            func_0882FC50(D_089CBBEC, (char *)D_09B0B230_lobby_task, func_0885151C((char *)D_089CC438, D_089AC8C6), 0xFF);
             if (slots[0] != 0xFFFF) {
                 func_08838894(D_089CBBEC, p, 0, D_09B0B23C_lobby_task, D_09B0B23E_lobby_task + D_09B0B240_lobby_task);
             }

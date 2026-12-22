@@ -1,6 +1,7 @@
 /* unit_09BA33A0: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BA33A0_game_task.
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -27,7 +28,7 @@ extern s32 func_08864408(char *, s32, f32);
 
 typedef struct { u16 v; u16 pad; } Row4;
 extern char *D_09C18FD0_game_task;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
 extern void func_088D5C74(char *, s32, s32, s32);
 extern void func_09A6F4C0_game_task(char *, s32, s16, s16);
@@ -44,7 +45,7 @@ extern void func_09BA4240_game_task(char *);
 extern s32 func_09BA43F8_game_task(char *);
 
 static inline u8 is_cur(char *p) {
-    return U16(p, 0x1E6) == U8(D_089CC438, 0x28);
+    return U16(p, 0x1E6) == D_089CC438->unk28;
 }
 
 static inline u32 rep(char *p) {
@@ -109,8 +110,8 @@ void func_09BA33A0_game_task(char *p, s32 a, s32 b) {
                 if ((u8)func_088D6A1C(p, 0xD9) == 0 || b == 1) {
                     U8(p, 0x67C) -= 1;
                 }
-                if ((u8)func_0884FA5C(D_089CC438, 1) == 0) {
-                    func_088D72A4(p, ((Row4 *)(D_089CC438 + 0x6AEA6))[U16(p, 0x686)].v, -1, 0);
+                if ((u8)func_0884FA5C((char *)D_089CC438, 1) == 0) {
+                    func_088D72A4(p, ((Row4 *)((char *)D_089CC438 + 0x6AEA6))[U16(p, 0x686)].v, -1, 0);
                 }
                 if (S16(p, 0x646) == 0) {
                     U8(p, 0x67C) = 0;

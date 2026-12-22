@@ -1,6 +1,7 @@
 /* unit_09A941E8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A941E8_lobby_task.
  */
+#include "unk_game.h"
 
 /* State machine of a dialogue that asks for two units of one item. */
 
@@ -17,7 +18,7 @@ typedef struct Ent {
     /* 0x4 */ u16 unk4;
 } Ent;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09B22D70_lobby_task;
 extern s32 D_09CFBBF0;
 extern s32 D_09A4F0C4;
@@ -38,17 +39,17 @@ extern void func_09A7B988_lobby_task(char *);
 
 void func_09A941E8_lobby_task(char *arg0) {
     char *m = D_09B22D70_lobby_task;
-    char *w = *(char **)(func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28)) + 0x2F4);
+    char *w = *(char **)(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x2F4);
 
     switch (*(s8 *)arg0) {
     case 0:
         func_09A95C08_lobby_task(m, w);
         *(s32 *)(arg0 + 4) = func_0885C75C(D_08A62C50, D_09B04D30_lobby_task, 1, (Ent *)(arg0 + 8));
-        if (func_0884FB38(D_089CC438, 0x3D) == 1) {
+        if (func_0884FB38((char *)D_089CC438, 0x3D) == 1) {
             func_09A9F840_lobby_task(m, 0xA, 0);
             *(s8 *)arg0 = 3;
-        } else if (func_0884FB38(D_089CC438, 0x3C) == 0) {
-            func_0884FAC4(D_089CC438, 0x3C);
+        } else if (func_0884FB38((char *)D_089CC438, 0x3C) == 0) {
+            func_0884FAC4((char *)D_089CC438, 0x3C);
             func_09A9F840_lobby_task(m, 0xC, 0);
             *(s8 *)arg0 = 5;
         } else {

@@ -1,6 +1,7 @@
 /* unit_09A75EA0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A75EA0_lobby_task.
  */
+#include "unk_game.h"
 
 /* State machine step (state at +0x1C): fades, waits for the fade, then sets
  * the next step at +0x2C (pointer to member function). C++ for the virtual
@@ -43,7 +44,7 @@ extern "C" {
 
 extern s32 D_09A4F0C4;
 extern VObj **D_09A4F060;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CC01C;
 extern char *D_089CBBE4;
 extern char *D_089CBBEC;
@@ -99,8 +100,8 @@ static inline u8 busy(void) {
 }
 
 extern "C" void func_09A75EA0_lobby_task(char *arg0) {
-    char *obj = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
-    char *quest = D_089CC438 + 0x6A238;
+    char *obj = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    char *quest = (char *)D_089CC438 + 0x6A238;
 
     switch (STATE(arg0)) {
     case 0:
@@ -135,7 +136,7 @@ extern "C" void func_09A75EA0_lobby_task(char *arg0) {
         char *r;
 
         *(u8 *)(D_09CFBBF0 + 0x5) = 3;
-        func_09ADBB50_lobby_task(D_09B23A98_lobby_task, *(u16 *)(D_089CC438 + 0x6AF0E));
+        func_09ADBB50_lobby_task(D_09B23A98_lobby_task, D_089CC438->unk6AF0E);
         r = func_09ADC438_lobby_task(D_09B23A98_lobby_task, 0x18);
         if (r == 0) {
             PMF pm;
@@ -230,9 +231,9 @@ extern "C" void func_09A75EA0_lobby_task(char *arg0) {
             *(u8 *)(D_08A62D8C + 0x562465) = 0;
             func_09AAF0B0_lobby_task(obj, 0, 0, 0);
             func_09ADC3C8_lobby_task(D_09B23A98_lobby_task);
-            func_0884FAC4(D_089CC438, 0x61);
+            func_0884FAC4((char *)D_089CC438, 0x61);
             list = *D_09A4F060;
-            n = *(u8 *)(D_089CC438 + 0x6A239);
+            n = D_089CC438->unk6A239;
             for (i = 0; i < list->v40() && i < n + 1; i++) {
                 func_09C94810(list->v44() + i * 0x20, list->v3C(i));
             }

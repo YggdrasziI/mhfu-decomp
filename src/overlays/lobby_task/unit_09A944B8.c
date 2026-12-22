@@ -1,6 +1,7 @@
 /* unit_09A944B8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A944B8_lobby_task.
  */
+#include "unk_game.h"
 
 /* Takes two units of the item, from the pouch first, then from the box. */
 
@@ -11,7 +12,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern char *D_08A62C50;
 
@@ -35,7 +36,7 @@ void func_09A944B8_lobby_task(char *arg0) {
             need = 0;
         }
         func_0885ACA8(D_08A62C50, id, (s16)-use);
-        func_088D893C(func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28)));
+        func_088D893C(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
     }
     if (need > 0) {
         func_0885B9E0(D_08A62C50, id, need);

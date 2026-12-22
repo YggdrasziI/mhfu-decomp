@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A664F0_game_task.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -72,7 +73,7 @@ struct Obj : VB {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
 extern char *D_089CBBEC;
 extern char *D_08A62D8C;
@@ -125,7 +126,7 @@ extern void func_09A6EB50_game_task(Obj *);
 extern void func_09A6EA30_game_task(Obj *);
 
 static inline bool is_local(Obj *o) {
-    return o->h1E6 == *(u8 *)(D_089CC438 + 0x28);
+    return o->h1E6 == D_089CC438->unk28;
 }
 
 void func_09A664F0_game_task(Obj *o) {
@@ -226,12 +227,12 @@ void func_09A664F0_game_task(Obj *o) {
     if (((u8)func_08865CB8(o, 0, 0x1B) == 0 || (u8)func_08865CB8(o, 0, 0x1E) == 0) && (u8)func_08865BAC(o) != 0) {
         func_09C416E0(o, 0);
     }
-    if (o->h1E6 == *(u8 *)(D_089CC438 + 0x28) && o->b298 == 0 && (o->b299 == 1 || o->b299 == 3 || o->b299 == 0x13) &&
+    if (o->h1E6 == D_089CC438->unk28 && o->b298 == 0 && (o->b299 == 1 || o->b299 == 3 || o->b299 == 0x13) &&
         (u8)func_08865BAC(o) != 0) {
         func_09C3D3E8(D_09D1A060, &v20, o, 1);
     }
     func_09A6E638_game_task(o);
-    if (o->h1E6 == *(u8 *)(D_089CC438 + 0x28) &&
+    if (o->h1E6 == D_089CC438->unk28 &&
         func_09C3E598(D_09D1A060, o, (char *)&o->f200, o->c290, &h48, o->c2A0, 0) == 1) {
         o->f2CC = h48;
     }
@@ -257,7 +258,7 @@ void func_09A664F0_game_task(Obj *o) {
             }
         }
     }
-    if (o->h1E6 == *(u8 *)(D_089CC438 + 0x28) && o->b280 != 2 && o->b29C == 0 && (u8)func_08865CB8(o, 0, 0x3A) == 0 &&
+    if (o->h1E6 == D_089CC438->unk28 && o->b280 != 2 && o->b29C == 0 && (u8)func_08865CB8(o, 0, 0x3A) == 0 &&
         o->b298 != 4 && (u8)func_08865BAC(o) != 0) {
         f32 f2 = o->f2CC;
         f32 f0 = o->f204;
@@ -388,7 +389,7 @@ void func_09A664F0_game_task(Obj *o) {
             } else if ((o->b1E8 == 1 || o->b1E8 == 5) && o->b564 == 0 && (s32)((o->f410 & 8) != 0) == 1 &&
                        o->b298 != 2 && o->b298 != 6 &&
                        (*(u8 *)(D_089CBBE4 + 0x1DF) != 0 || *(u8 *)(D_089CBBE4 + 0xA8D) != 0 ||
-                        *(s8 *)(D_089CC438 + 0x6ADE0) == 1)) {
+                        D_089CC438->unk6ADE0 == 1)) {
                 func_09A6EA30_game_task(o);
             }
         }

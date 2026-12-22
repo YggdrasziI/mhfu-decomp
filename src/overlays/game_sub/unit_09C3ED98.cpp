@@ -1,7 +1,7 @@
 /* unit_09C3ED98: 0x09C3ED98-0x09C3F640, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C3ED98_game_sub.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 /* func_09C3ED98_game_sub: collects up to five planes under a point (heights
  * from the plane equations, ids from the plane records), picks the highest
@@ -82,7 +82,7 @@ typedef struct Obj {
 extern "C" {
 
 extern Store **D_09A4F060;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern Area D_09CDEF40_game_sub[];
 extern s32 func_08865BAC(void *);
 extern u8 func_09C3A360_game_sub(char *, f32 *);
@@ -211,7 +211,7 @@ s32 func_09C3ED98_game_sub(char *arg0, Obj *obj, f32 *pos, Id *out, f32 *outH, f
             }
         }
     } else {
-        Area *ar = &D_09CDEF40_game_sub[*(u16 *)(D_089CC438 + 0x6AF0E)];
+        Area *ar = &D_09CDEF40_game_sub[D_089CC438->unk6AF0E];
 
         *outH = ar->f1C;
         *outH2 = 0;

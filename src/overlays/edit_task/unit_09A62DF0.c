@@ -1,6 +1,8 @@
 /* unit_09A62DF0: module edit_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A62DF0_edit_task.
  */
+#include "unk_game.h"
+
 /* Resets the save block (D_089CC438 + 0x4A0) for a new character, then copies
  * the name and looks of the imported or existing save when there is one. */
 
@@ -58,7 +60,7 @@ typedef struct {
     Dye dye[5];
 } Save;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09A44C60;
 extern char *D_08A62C50;
 extern char *D_08A631A0;
@@ -88,7 +90,7 @@ static inline void dye_set(Dye *d, u8 lo, u8 hi) {
 }
 
 void func_09A62DF0_edit_task(char *arg0) {
-    Save *s = (Save *)(D_089CC438 + 0x4A0);
+    Save *s = (Save *)((char *)D_089CC438 + 0x4A0);
     char *t;
     char *q;
     s32 i;
@@ -111,7 +113,7 @@ void func_09A62DF0_edit_task(char *arg0) {
     s->v6948C = 0;
     s->v6948E = 0;
     s->v6948F = 0xFF;
-    t = D_089CC438 + 0x696F4;
+    t = (char *)D_089CC438 + 0x696F4;
     *(u8 *)(t + 0x246) = 0;
     *(u8 *)(t + 0x247) = 0;
     *(u8 *)(t + 0x248) = 0;
@@ -122,15 +124,15 @@ void func_09A62DF0_edit_task(char *arg0) {
     *(u8 *)(t + 0x24C) = 0;
     *(u8 *)(t + 0x24D) = 0;
     *(u8 *)(t + 0x24E) = 0;
-    *(u8 *)(D_089CC438 + 0xA9) = 0;
+    D_089CC438->unkA9 = 0;
     *(u8 *)(t + 0x24F) = 0;
-    *(u8 *)(D_089CC438 + 0xAA) = 0;
+    D_089CC438->unkAA = 0;
     *(u8 *)(t + 0x250) = 0;
-    *(u8 *)(D_089CC438 + 0xAB) = 0;
+    D_089CC438->unkAB = 0;
     *(u8 *)(t + 0x251) = 0;
-    *(u8 *)(D_089CC438 + 0xAC) = 0;
+    D_089CC438->unkAC = 0;
     *(u8 *)(t + 0x252) = 0;
-    *(u8 *)(D_089CC438 + 0xAD) = 0;
+    D_089CC438->unkAD = 0;
     *(u8 *)(t + 0x242) = 0;
     for (j = 0; j < 20; j++) {
         s->sets[j].weapon = 0xFFFF;
@@ -145,27 +147,27 @@ void func_09A62DF0_edit_task(char *arg0) {
     s->v4022[3] = 0xFFFF;
     s->v4022[4] = 0xFFFF;
     if (*(u8 *)(arg0 + 0x90) == 0 || *(u8 *)(arg0 + 0x39) == 0) {
-        func_08850868(D_089CC438, (s16)func_08850724(D_089CC438, 5, 0xB2, 0));
-        func_08850910(D_089CC438);
+        func_08850868((char *)D_089CC438, (s16)func_08850724((char *)D_089CC438, 5, 0xB2, 0));
+        func_08850910((char *)D_089CC438);
     }
-    func_08855ED0(D_089CC438);
-    func_08855F98(D_089CC438);
+    func_08855ED0((char *)D_089CC438);
+    func_08855F98((char *)D_089CC438);
     s->v69EE0 = func_088900C4(D_08A631A0, 1);
     s->v69232 = -1;
     if (*(u8 *)(arg0 + 0x90) == 0 || *(u8 *)(arg0 + 0x39) == 0) {
-        func_08850724(D_089CC438, 5, 0x1C, 0);
-        func_08850724(D_089CC438, 5, 0x30, 0);
-        func_08850724(D_089CC438, 5, 0x200, 0);
-        func_08850724(D_089CC438, 5, 0x20A, 0);
-        func_08850724(D_089CC438, 5, 0xF6, 0);
-        func_08850724(D_089CC438, 5, 0x63, 0);
-        func_08850724(D_089CC438, 5, 0x245, 0);
-        func_08850724(D_089CC438, 6, 1, 0);
-        func_08850724(D_089CC438, 6, 0x46, 0);
-        func_08850724(D_089CC438, 6, 0x74, 0);
-        func_08850724(D_089CC438, 1, 0xFC, 0);
+        func_08850724((char *)D_089CC438, 5, 0x1C, 0);
+        func_08850724((char *)D_089CC438, 5, 0x30, 0);
+        func_08850724((char *)D_089CC438, 5, 0x200, 0);
+        func_08850724((char *)D_089CC438, 5, 0x20A, 0);
+        func_08850724((char *)D_089CC438, 5, 0xF6, 0);
+        func_08850724((char *)D_089CC438, 5, 0x63, 0);
+        func_08850724((char *)D_089CC438, 5, 0x245, 0);
+        func_08850724((char *)D_089CC438, 6, 1, 0);
+        func_08850724((char *)D_089CC438, 6, 0x46, 0);
+        func_08850724((char *)D_089CC438, 6, 0x74, 0);
+        func_08850724((char *)D_089CC438, 1, 0xFC, 0);
     }
-    func_0884FAC4(D_089CC438, 0xEB);
+    func_0884FAC4((char *)D_089CC438, 0xEB);
     s->v401E = func_088900C4(D_08A631A0, 1);
     func_088900A0(D_08A631A0);
     if (*(u8 *)(arg0 + 0x90) != 0) {
@@ -198,10 +200,10 @@ void func_09A62DF0_edit_task(char *arg0) {
             func_09A64080_edit_task(arg0, q + 0x2F88, 0x3E8);
             func_09A64080_edit_task(arg0, q + 0x3F28, 0x18);
             func_09A64600_edit_task(arg0, q + 0xA8, 0x3E8);
-            *(s32 *)(D_089CC438 + 0x696F0) += *(s32 *)(q + 0x69250);
-            *(s32 *)(D_089CC438 + 0x696F0) /= 100;
-            if (*(s32 *)(D_089CC438 + 0x696F0) > 99999) {
-                *(s32 *)(D_089CC438 + 0x696F0) = 99999;
+            D_089CC438->unk696F0 += *(s32 *)(q + 0x69250);
+            D_089CC438->unk696F0 /= 100;
+            if (D_089CC438->unk696F0 > 99999) {
+                D_089CC438->unk696F0 = 99999;
             }
         }
     }

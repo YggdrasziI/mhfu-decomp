@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A5F280_game_task.
  */
+#include "unk_game.h"
 
 /* func_09A5F280_game_task, overlay game_task.ovl (ULES01213).
  * The pointer to member is a local initialised from a constant: the compiler
@@ -32,7 +33,7 @@ extern char *D_08A62C5C;
 extern char *D_09D19760;
 extern char *D_09A4F060;
 extern char *D_09C18FD0_game_task;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CC01C;
 extern char *D_08A631A0;
 extern char *D_09A0B544;
@@ -86,34 +87,34 @@ void func_09A5F280_game_task(char *arg0) {
     func_0886691C(D_08A62C5C, D_09BB7180_game_task);
     func_088C31D0(D_09A4F060);
     func_09B62A80_game_task(D_09C18FD0_game_task);
-    func_088520C8(D_089CC438);
-    if ((s32)((*(s32 *)(D_089CC438 + 0x6AF14) & 8) != 0) == 0) {
+    func_088520C8((char *)D_089CC438);
+    if ((s32)((D_089CC438->unk6AF14 & 8) != 0) == 0) {
         func_0884D754(D_089CC01C, 1, 0, 0);
     }
     if ((s32)((*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) != 0) {
         s = (Sub *)(D_09A0B544 + 0xBBC);
         func_088AB068(D_09A1DAEC, (char *)s);
-        *(u8 *)(D_089CC438 + 0x420) = 0;
-        *(u8 *)(D_089CC438 + 0x28) = *(u8 *)(D_09A0B544 + 0xBBC);
+        D_089CC438->unk420 = 0;
+        D_089CC438->unk28 = *(u8 *)(D_09A0B544 + 0xBBC);
         for (i = 0; s = (Sub *)(D_09A0B544 + 0xBBC), i < s->n; i++) {
-            *(u8 *)(D_089CC438 + (u8)i * 0x8C + 0x30) = 1;
-            memcpy(D_089CC438 + i * 0x8C + 0x40, &((Pl *)(D_09A0B544 + 0xBE0))[i], 0x7C);
+            *(u8 *)((char *)D_089CC438 + (u8)i * 0x8C + 0x30) = 1;
+            memcpy((char *)D_089CC438 + i * 0x8C + 0x40, &((Pl *)(D_09A0B544 + 0xBE0))[i], 0x7C);
         }
         for (j = s->n; j < 6; j++) {
-            *(u8 *)(D_089CC438 + j * 0x8C + 0x30) = 0;
+            *(u8 *)((char *)D_089CC438 + j * 0x8C + 0x30) = 0;
         }
         *(u8 *)(D_09A1DAEC + 0x176) = 1;
     }
     func_088DAFC8(D_09A4F0C4);
-    g = D_089CC438;
+    g = (char *)D_089CC438;
     *(s32 *)(g + 0x6AF14) &= ~1;
     *(s32 *)(g + 0x6AF14) |= 0x200;
     func_088698B8(D_08A62C7C);
     *(s32 *)(arg0 + 0x54) = 0;
-    *(u8 *)(D_089CC438 + 0x419) = 0;
-    *(u8 *)(D_089CC438 + 0x418) = 0;
-    *(u8 *)(D_089CC438 + 0x38F) = 0;
-    func_08856550(D_089CC438);
+    D_089CC438->unk419 = 0;
+    D_089CC438->unk418 = 0;
+    *(u8 *)((char *)D_089CC438 + 0x38F) = 0;
+    func_08856550((char *)D_089CC438);
     PMF pm = &C::func_09A5F768_game_task;
     if (pm) {
         *(PMF *)(arg0 + 0x4) = pm;

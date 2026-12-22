@@ -9,10 +9,11 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
+#include "unk_game.h"
 #include "unk_objects.h"
 #include "unk_records.h"
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern char *D_08A62C7C;
 extern s32 D_09C121B0_game_task;
@@ -37,11 +38,11 @@ s32 func_09A64C20_game_task(s32 arg0) {
     s32 t;
 
     found = 0;
-    if (*(u8 *)(D_089CC438 + 0x422) != 0) {
+    if (D_089CC438->unk422 != 0) {
         return 0;
     }
-    id = *(u16 *)(func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28)) + 0x29A);
-    if (id == func_088564F8(D_089CC438)) {
+    id = *(u16 *)(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x29A);
+    if (id == func_088564F8((char *)D_089CC438)) {
         return 0;
     }
     if (*(s32 *)(D_08A62C7C + 0x28) & 0x600) {
@@ -60,7 +61,7 @@ s32 func_09A64C20_game_task(s32 arg0) {
             found = 1;
         }
         if ((D_09BB89B0_game_task[(u8)t].unk5C[0] & 1) == 1 && e->unk298 != 5 &&
-            e->unk4B9 == 1 && e->unk29A == *(u16 *)(D_089CC438 + 0x6AF0E) && t != 29) {
+            e->unk4B9 == 1 && e->unk29A == D_089CC438->unk6AF0E && t != 29) {
             if (t == 59) {
                 if ((s32)((*(s32 *)((char *)e + 0x638) & 0x20) != 0) != 0) {
                     return 2;
@@ -75,7 +76,7 @@ s32 func_09A64C20_game_task(s32 arg0) {
     }
     for (j = 0; j < 4; j++) {
         e = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, j);
-        if (e != 0 && *(u8 *)((char *)e + 0x566) != 0 && e->unk29A == *(u16 *)(D_089CC438 + 0x6AF0E)) {
+        if (e != 0 && *(u8 *)((char *)e + 0x566) != 0 && e->unk29A == D_089CC438->unk6AF0E) {
             return 1;
         }
     }

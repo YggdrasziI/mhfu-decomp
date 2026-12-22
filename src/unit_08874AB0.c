@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -32,7 +32,7 @@ typedef struct {
     Slot slots[30];
 } Obj;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern Item18 D_0899D198[];
 
@@ -51,14 +51,14 @@ s32 func_08874AB0(Obj *arg0) {
     s32 k;
     s32 sum;
 
-    obj = func_088DCEBC(D_09A4F0C4, *(u8 *) (D_089CC438 + 0x28));
+    obj = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     arg0->unk1E = 0;
     r = arg0->slots;
     for (j = 0; j < 30; j++, r++) {
         r->id = 0;
         r->count = 0;
     }
-    p = func_08856884(D_089CC438, 0);
+    p = func_08856884((char *)D_089CC438, 0);
     arg0->unk24 = 0;
     q = arg0->slots;
     for (i = 0; i < 24; i++, p++) {

@@ -12,7 +12,7 @@
  * followed by the call after the loop adds a guard, a `beql` exit or a
  * jump to the test.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -32,7 +32,7 @@ typedef struct {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09C121B0;
 
 extern char *func_088697D4(char *, u16, s32, s8);
@@ -108,7 +108,7 @@ void func_088714F8(char *arg0) {
     char *e;
     Spot *s;
 
-    id = *(u16 *)(D_089CC438 + 0x6AF0E);
+    id = D_089CC438->unk6AF0E;
     for (i = 0; i < 20; i++) {
         obj = get_obj(i);
         if (obj != 0) {
@@ -125,7 +125,7 @@ void func_088714F8(char *arg0) {
                 if (func_09AB2958(D_09C121B0, e) == 0) {
                     break;
                 }
-                *(u16 *)(e + 8) = *(u16 *)(D_089CC438 + 0x6AF0E);
+                *(u16 *)(e + 8) = D_089CC438->unk6AF0E;
             }
             e += 0x3C;
         }

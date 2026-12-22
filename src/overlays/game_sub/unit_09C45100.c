@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09C45100_game_sub. Owns its jump
  * table at 0x09CF9888 (11 words).
  */
+#include "unk_game.h"
 
 /* func_09C45100_game_sub: per-frame effects of an object: clears the bit
  * other objects of the same group hold for it at +0x10FE (and plays an effect
@@ -85,7 +86,7 @@ typedef struct F4 {
     F2 b;
 } __attribute__((aligned(16))) F4;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern s32 D_09A4F0C4;
 extern char *D_09D19760_game_sub;
@@ -220,7 +221,7 @@ void func_09C45100_game_sub(Obj *o) {
     u16 me;
     u8 f;
 
-    if (!((s32)(o->u1E6 == U8(D_089CC438, 0x28)) == 1 || o->u298 == 3)) {
+    if (!((s32)(o->u1E6 == D_089CC438->unk28) == 1 || o->u298 == 3)) {
         i = 0;
         do {
             p = func_088DCEBC(D_09A4F0C4, i);
@@ -300,15 +301,15 @@ void func_09C45100_game_sub(Obj *o) {
     }
 
     if (o->u1E8 == 9 && o->u672 != 0 && (s32)((o->u410 & 8) != 0) == 1 &&
-        U16(D_089CC438, 0x1C) % 7 == 0) {
+        D_089CC438->unk1C % 7 == 0) {
         vec_copy(&pos, &D_089AFC20[U8(o->u7F4, 5)]);
         vec_copy(&dir, &pos);
         vec_normalize(&dir);
-        vec_scale(&dir, -10.0f - 70.0f * func_088526B4(D_089CC438));
+        vec_scale(&dir, -10.0f - 70.0f * func_088526B4((char *)D_089CC438));
         vec_add_to(&pos, &dir);
-        pos.x += 10.0f * func_088526F8(D_089CC438);
-        pos.y += 10.0f * func_088526F8(D_089CC438);
-        pos.z += 10.0f * func_088526F8(D_089CC438);
+        pos.x += 10.0f * func_088526F8((char *)D_089CC438);
+        pos.y += 10.0f * func_088526F8((char *)D_089CC438);
+        pos.z += 10.0f * func_088526F8((char *)D_089CC438);
         m = func_08865F68(o, 0xE);
         to_world(m, &pos, &world);
         vec_set(&scale, 1.0f, 1.0f, 1.0f, 0.0f);
@@ -326,7 +327,7 @@ void func_09C45100_game_sub(Obj *o) {
         func_088D2674(o, 10.0f, 5, 1);
         break;
     case 0x30:
-        if ((u8)func_08864408(16.0f, o->anim, 0) == 0 && (U16(D_089CC438, 0x1C) & 1)) {
+        if ((u8)func_08864408(16.0f, o->anim, 0) == 0 && (D_089CC438->unk1C & 1)) {
             func_09C6EF18_game_sub(o, 0xA, 0xA);
         }
         break;
@@ -360,7 +361,7 @@ void func_09C45100_game_sub(Obj *o) {
             break;
         }
         if (o->u1138 != 0 && (U16(func_09C343B0_game_sub(D_09D19760_game_sub, o->u113A), 4) & 1) &&
-            (U16(D_089CC438, 0x1C) & 0x1F) == 0) {
+            (D_089CC438->unk1C & 0x1F) == 0) {
             col.a = D_09CD3870_game_sub;
             col.b = D_09CD3878_game_sub;
             func_09C60CA0_game_sub(o, 2, 0xF, 0xA, &col, 2.0f);
@@ -449,7 +450,7 @@ void func_09C45100_game_sub(Obj *o) {
         }
         break;
     case 0x323:
-        if (kind == 0x323 && U16(D_089CC438, 0x1C) % 20 == 0) {
+        if (kind == 0x323 && D_089CC438->unk1C % 20 == 0) {
             func_09C75620_game_sub(o, 6, 0, 1.0f);
         }
         break;
@@ -528,7 +529,7 @@ void func_09C45100_game_sub(Obj *o) {
             break;
         case 0x57B:
             if ((u8)func_08864408(10.0f, o->anim, 0) != 0 && (u8)func_08864408(66.0f, o->anim, 0) == 0 &&
-                (U16(D_089CC438, 0x1C) & 3) == 0) {
+                (D_089CC438->unk1C & 3) == 0) {
                 func_09C6EF18_game_sub(o, 2, 0xD);
             }
             break;

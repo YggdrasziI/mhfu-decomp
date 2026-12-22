@@ -2,7 +2,7 @@
  * Bounds (hypothesis): one function, func_09B14958_game_task.
  * Owns jtbl_09C0E1A8_game_task and jtbl_09C0E188_game_task (.data).
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -12,7 +12,7 @@ typedef int s32;
 typedef short s16;
 typedef float f32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);
 extern s32 func_08864408(char *, s32, f32);
@@ -28,7 +28,7 @@ void func_09B14958_game_task(char *self, s16 arg1)
 
     count = (u8)func_08862748(*(char **)(self + 0x50), arg1);
     ids = func_08862768(*(char **)(self + 0x50), arg1, 0);
-    mod = *(u16 *)(D_089CC438 + 0x1C) % 9;
+    mod = D_089CC438->unk1C % 9;
     for (i = 0; i < count; i++, ids++) {
         e = *(u8 **)(self + 0x58) + *ids * 16;
         e[3] = *(u8 *)(self + 0x230);
@@ -93,7 +93,7 @@ void func_09B14958_game_task(char *self, s16 arg1)
                 case 7:
                         e[3] = 0;
                     }
-                } else if (*(u16 *)(D_089CC438 + 0x1C) & 1) {
+                } else if (D_089CC438->unk1C & 1) {
                     switch (i) {
                 case 7:
                         e[3] = 0;

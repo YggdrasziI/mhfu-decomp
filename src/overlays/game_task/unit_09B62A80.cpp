@@ -9,7 +9,7 @@
  *
  * C++: virtual call, pointer to member cleared from __ptmf_null.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -46,7 +46,7 @@ struct Task {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern void func_08859C40(void *, Node *);
 
 void func_09B62A80_game_task(Task *arg0) {
@@ -82,8 +82,8 @@ void func_09B62A80_game_task(Task *arg0) {
         arg0->ent[i].d = 0;
         arg0->ent[i].f = 0;
     }
-    *(u8 *)(D_089CC438 + 0x38C) = 0;
-    *(u8 *)(D_089CC438 + 0x38E) = 0;
+    D_089CC438->unk38C = 0;
+    D_089CC438->unk38E = 0;
 }
 
 }

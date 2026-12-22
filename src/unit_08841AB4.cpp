@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_08841AB4 (ULES01213)
  *
@@ -43,7 +44,7 @@ extern u16 D_0893B5A6;
 extern u16 D_0893B5A8;
 extern char *D_08A631A0;
 extern char *D_08A631A8;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern char *D_09C121B0;
 
@@ -95,7 +96,7 @@ void func_08841AB4(char *arg0, char *arg1, u16 arg2, u16 arg3) {
     } else {
         func_0882B624(arg0, arg2 + D_0893B598, arg3, col[0], col[1], col[2], 0x1F3, 0);
     }
-    if (*(u16 *)(arg1 + 0x1E6) != *(u8 *)(D_089CC438 + 0x28) && *(u8 *)(arg1 + 0x1E8) != 0xC) {
+    if (*(u16 *)(arg1 + 0x1E6) != D_089CC438->unk28 && *(u8 *)(arg1 + 0x1E8) != 0xC) {
         s16 a = *(s16 *)(arg1 + 0x41E);
         s16 b = *(s16 *)(arg1 + 0x2E4);
         float r = (float)b / (float)a;
@@ -114,7 +115,7 @@ void func_08841AB4(char *arg0, char *arg1, u16 arg2, u16 arg3) {
         if (*(u8 *)(arg1 + 0x15CF) == 1) {
             func_08890E38(D_08A631A8, 10);
         }
-        func_0889134C(D_08A631A8, D_089CC438 + 0x6A210);
+        func_0889134C(D_08A631A8, (char *)D_089CC438 + 0x6A210);
     }
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     found = 0;

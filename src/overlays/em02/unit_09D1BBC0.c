@@ -1,6 +1,7 @@
 /* func_09D1BBC0_em02: per-animation frame events. Copies the animation id at
  * +0x324 into +0x792 when it changed, runs func_09D26308_em02 and dispatches
  * on the id: each case triggers sound/effect calls at given frames. */
+#include "unk_game.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 typedef unsigned char u8;
@@ -16,7 +17,7 @@ typedef struct Sub {
 } Sub;
 
 extern char *D_09C18FD0;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern s32 func_08864348(char *, s32, f32);
 extern s32 func_08864408(f32, char *, s32);
@@ -249,7 +250,7 @@ void func_09D1BBC0_em02(UnkObj_A *p) {
         }
         break;
     case 0x3f5:
-        if ((window(p, 10.0f, 32.0f) || window(p, 54.0f, 72.0f) || window(p, 158.0f, 212.0f)) && ((*(u16 *)(D_089CC438 + 0x1C) & 3) == 0)) {
+        if ((window(p, 10.0f, 32.0f) || window(p, 54.0f, 72.0f) || window(p, 158.0f, 212.0f)) && ((D_089CC438->unk1C & 3) == 0)) {
             func_09C8A430(1.0f, p, 0x1a, func_088900C4(D_08A631A0, 1) & 0x1);
         }
         if (func_08864348(p->unk80, 0, 80.0f)) {
@@ -257,7 +258,7 @@ void func_09D1BBC0_em02(UnkObj_A *p) {
         }
         break;
     case 0x3f6:
-        if ((window(p, 10.0f, 32.0f) || window(p, 54.0f, 72.0f) || window(p, 158.0f, 212.0f)) && ((*(u16 *)(D_089CC438 + 0x1C) & 3) == 0)) {
+        if ((window(p, 10.0f, 32.0f) || window(p, 54.0f, 72.0f) || window(p, 158.0f, 212.0f)) && ((D_089CC438->unk1C & 3) == 0)) {
             func_09C8A430(1.0f, p, 0x1a, func_088900C4(D_08A631A0, 1) & 0x1);
         }
         if (func_08864348(p->unk80, 0, 80.0f)) {
@@ -277,7 +278,7 @@ void func_09D1BBC0_em02(UnkObj_A *p) {
         }
         break;
     case 0x3f8:
-        if (window(p, 98.0f, 130.0f) && ((*(u16 *)(D_089CC438 + 0x1C) & 3) == 0)) {
+        if (window(p, 98.0f, 130.0f) && ((D_089CC438->unk1C & 3) == 0)) {
             func_09C8A430(1.0f, p, 0x1a, func_088900C4(D_08A631A0, 1) & 0x1);
         }
         if (frame_scaled(p, 2.0f)) {
@@ -470,7 +471,7 @@ void func_09D1BBC0_em02(UnkObj_A *p) {
         if (func_08864348(p->unk80, 0, 76.0f) || func_08864348(p->unk80, 0, 252.0f)) {
             func_09B63270(D_09C18FD0, p, 0x1b);
         }
-        if ((window(p, 124.0f, 132.0f) || window(p, 154.0f, 170.0f)) && ((*(u16 *)(D_089CC438 + 0x1C) & 3) == 0)) {
+        if ((window(p, 124.0f, 132.0f) || window(p, 154.0f, 170.0f)) && ((D_089CC438->unk1C & 3) == 0)) {
             func_09C8A430(1.0f, p, 0x1a, func_088900C4(D_08A631A0, 1) & 0x1);
         }
         break;
@@ -492,7 +493,7 @@ void func_09D1BBC0_em02(UnkObj_A *p) {
         }
         break;
     case 0x40c:
-        if (window(p, 30.0f, 70.0f) && NEAR((char *)p) && ((*(u16 *)(D_089CC438 + 0x1C) & 3) == 0)) {
+        if (window(p, 30.0f, 70.0f) && NEAR((char *)p) && ((D_089CC438->unk1C & 3) == 0)) {
             func_09C8A430(1.0f, p, 0xa, 0x80);
         }
         if (func_08864348(p->unk80, 0, 96.0f) && NEAR((char *)p)) {
@@ -505,7 +506,7 @@ void func_09D1BBC0_em02(UnkObj_A *p) {
         }
         break;
     case 0x410:
-        if (NEAR((char *)p) && ((*(u16 *)(D_089CC438 + 0x1C) & 3) == 0)) {
+        if (NEAR((char *)p) && ((D_089CC438->unk1C & 3) == 0)) {
             func_09C8A430(0.8f, p, 0xa, 0x80);
         }
         break;

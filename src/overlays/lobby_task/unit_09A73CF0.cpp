@@ -1,6 +1,7 @@
 /* unit_09A73CF0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A73CF0_lobby_task.
  */
+#include "unk_game.h"
 
 /* Scene state machine step (state at +0x1C): removes the marked entry of a
  * table, then sets the next step at +0x2C (pointer to member); draws the scene
@@ -41,7 +42,7 @@ struct VObj {
 };
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CC01C;
 extern char *D_089CBBE4;
 extern char *D_089CBBEC;
@@ -101,9 +102,9 @@ typedef unsigned long long u64;
 
 /* Clears entry idx of the 13-entry table and its side data. */
 static inline void clear_entry(u8 idx) {
-    memset(D_089CC438 + idx * 0x70 + 0x69BEC, 0, 0x70);
-    *(u16 *)(D_089CC438 + 0x6A1A0) &= (u16)~(1 << (u32)idx);
-    ((u64 *)(D_089CC438 + 0x6A1A8))[(s32)idx] = 0;
+    memset((char *)D_089CC438 + idx * 0x70 + 0x69BEC, 0, 0x70);
+    D_089CC438->unk6A1A0 &= (u16)~(1 << (u32)idx);
+    ((u64 *)((char *)D_089CC438 + 0x6A1A8))[(s32)idx] = 0;
     func_09C26678(D_09CFBBC8);
 }
 
@@ -124,9 +125,9 @@ extern "C" void func_09A73CF0_lobby_task(char *arg0) {
         if (busy() == 0) {
             func_09C1C0F0(D_09CFB898, 6);
             func_09ADC250_lobby_task(D_09B23A98_lobby_task);
-            *(s32 *)(D_089CC438 + 0x696F4) = 5;
+            D_089CC438->unk696F4 = 5;
             func_09C1AEC0(D_09CFB898);
-            func_09ADBB50_lobby_task(D_09B23A98_lobby_task, *(u16 *)(D_089CC438 + 0x6AF0E));
+            func_09ADBB50_lobby_task(D_09B23A98_lobby_task, D_089CC438->unk6AF0E);
             func_0884D790(D_089CC01C, 0x10, 0);
             func_08882F58(D_08A62D8C, 0);
             func_08882EA0(D_08A62D8C, 0, 0x19F1, 4, 0x7F);
@@ -153,7 +154,7 @@ extern "C" void func_09A73CF0_lobby_task(char *arg0) {
             s32 i;
 
             for (i = 0; i < 13; i++) {
-                if (*(s8 *)(D_089CC438 + i * 0x70 + 0x69BEC) & 0x10) {
+                if (*(s8 *)((char *)D_089CC438 + i * 0x70 + 0x69BEC) & 0x10) {
                     n++;
                 }
             }
@@ -173,7 +174,7 @@ extern "C" void func_09A73CF0_lobby_task(char *arg0) {
             s32 i;
 
             for (i = 0; i < 13; i++) {
-                if ((((*(s8 *)(D_089CC438 + i * 0x70 + 0x69BEC) & 0x10) != 0) ^ 1) == 0) {
+                if ((((*(s8 *)((char *)D_089CC438 + i * 0x70 + 0x69BEC) & 0x10) != 0) ^ 1) == 0) {
                     clear_entry(i);
                     found = 1;
                     break;

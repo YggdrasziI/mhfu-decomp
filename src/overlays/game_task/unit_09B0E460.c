@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B0E460_game_task.
  * Owns the jump table jtbl_09C0DFF0_game_task (8 words).
  */
+#include "unk_game.h"
 
 /* func_09B0E460_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -11,7 +12,7 @@ typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);
 
@@ -26,7 +27,7 @@ void func_09B0E460_game_task(char *self, s16 id) {
     if (*(u8 *)(self + 0x812) != 0) {
         mode = 0;
     } else {
-        mode = *(u16 *)(D_089CC438 + 0x1C) % 98;
+        mode = D_089CC438->unk1C % 98;
     }
     n = func_08862748(*(char **)(self + 0x50), id) & 0xFF;
     p = func_08862768(*(char **)(self + 0x50), id, 0);

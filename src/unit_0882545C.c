@@ -3,7 +3,7 @@
  * Bounds (hypothesis): 1 function (grid of item slots with a selection
  * cursor and its caption) between code still in assembly.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -22,7 +22,7 @@ typedef struct {
     Slot slots[32];
 } Game;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern char *D_089CBBEC;
 extern char *D_08A631A8;
@@ -83,7 +83,7 @@ void func_0882545C(char *arg0, s16 sel, u8 dark, s8 hint) {
     u16 id;
     s32 cur;
 
-    func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+    func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     if (*(u8 *)(arg0 + 0x1218) == 0) {
         x = 0xE8;
         y = 0x2C;
@@ -109,7 +109,7 @@ void func_0882545C(char *arg0, s16 sel, u8 dark, s8 hint) {
         func_08890E38(D_08A631A8, 0);
         func_08890DE8(D_08A631A8, 0xE, 0xE);
         func_088920A8(D_08A631A8, x + 0x1C, y - 0x18,
-                      func_09A63198(D_09A44C5C, D_089B5574), D_089CC438 + 0x6A210);
+                      func_09A63198(D_09A44C5C, D_089B5574), (char *)D_089CC438 + 0x6A210);
     }
     yy = y;
     for (r2 = rows; r2 > 0; r2--) {
@@ -126,7 +126,7 @@ void func_0882545C(char *arg0, s16 sel, u8 dark, s8 hint) {
     for (r = 0; r < rows; r++, yy2 += 0x18) {
         xx = x;
         for (c2 = 0; c2 < cols; c2++, xx += 0x1C) {
-            id = *(u16 *)(D_089CC438 + n * 4 + 0x390);
+            id = *(u16 *)((char *)D_089CC438 + n * 4 + 0x390);
             if (id != 0) {
                 e = D_0899D198[id];
                 if (e[5] != 0xFF) {
@@ -150,23 +150,23 @@ void func_0882545C(char *arg0, s16 sel, u8 dark, s8 hint) {
         slot = &((Game *)D_089CC438)->slots[sel];
         id = slot->id;
         if (id == 0) {
-            sprintf(buf, func_08851528(D_089CC438, 0));
+            sprintf(buf, func_08851528((char *)D_089CC438, 0));
         } else {
-            s = func_0885151C(D_089CC438, D_089AD054);
+            s = func_0885151C((char *)D_089CC438, D_089AD054);
             sprintf(buf, D_08938668, a, s, b, slot->count * D_0899D1A8[id][0]);
             func_0887D02C(0x1C8, 0xA4, buf, 0xE);
             id2 = slot->id;
             switch (D_0899D19B[id2][0]) {
             case 1:
-                sprintf(buf, func_08851528(D_089CC438, id2));
+                sprintf(buf, func_08851528((char *)D_089CC438, id2));
                 break;
             case 0xFF:
-                s = func_0885151C(D_089CC438, D_089AC85A);
-                sprintf(buf, s, func_08851528(D_089CC438, id2));
+                s = func_0885151C((char *)D_089CC438, D_089AC85A);
+                sprintf(buf, s, func_08851528((char *)D_089CC438, id2));
                 break;
             default:
-                s = func_0885151C(D_089CC438, D_089AC85C);
-                sprintf(buf, s, func_08851528(D_089CC438, id2), slot->count);
+                s = func_0885151C((char *)D_089CC438, D_089AC85C);
+                sprintf(buf, s, func_08851528((char *)D_089CC438, id2), slot->count);
                 break;
             }
         }
@@ -174,10 +174,10 @@ void func_0882545C(char *arg0, s16 sel, u8 dark, s8 hint) {
         func_0887D02C(0x1C8, 0x94, buf, 0xE);
         if (hint >= 0) {
             func_08890E38(D_08A631A8, flag == 0 ? 2 : 0xD);
-            func_0887D02C(0x1C8, 0xB4, func_0885151C(D_089CC438, D_089AC85E), 0xE);
+            func_0887D02C(0x1C8, 0xB4, func_0885151C((char *)D_089CC438, D_089AC85E), 0xE);
         }
     } else {
-        s = func_0885151C(D_089CC438, D_089AD056);
+        s = func_0885151C((char *)D_089CC438, D_089AD056);
         sprintf(buf, D_08938668, a, s, b, func_088790F4(D_08A62CB4));
         func_0887D02C(0x1C8, 0xA4, buf, 0xE);
     }

@@ -1,6 +1,7 @@
 /* unit_09A5F8B0: 0x09A5F8B0-0x09A5FA5C, overlay cont_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F8B0_cont_task.
  */
+#include "unk_game.h"
 
 /* func_09A5F8B0_cont_task: state machine step (state at +0x1C), same shape as
  * func_09A5F380_movie_task. */
@@ -10,7 +11,7 @@ typedef unsigned int u32;
 typedef signed char s8;
 typedef unsigned char u8;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C6C;
 extern char *D_09C1C0C8;
 extern s32 D_09A5FD00_cont_task;
@@ -26,8 +27,8 @@ void func_09A5F8B0_cont_task(char *arg0) {
 
     switch (state) {
     case 0:
-        func_09C1A248(D_09C1C0C8, *(s8 *)(D_089CC438 + 0x6ADDA));
-        if (*(u8 *)(D_089CC438 + 0x4B3) == 0) {
+        func_09C1A248(D_09C1C0C8, D_089CC438->unk6ADDA);
+        if (D_089CC438->unk4B3 == 0) {
             func_09C1A308(D_09C1C0C8, 0x30);
         } else {
             func_09C1A308(D_09C1C0C8, 0x31);

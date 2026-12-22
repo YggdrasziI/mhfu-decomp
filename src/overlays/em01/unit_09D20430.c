@@ -1,6 +1,7 @@
 /* unit_09D20430: module em01 (ULES01213)
  * Bounds (hypothesis): one function, func_09D20430_em01.
  */
+#include "unk_game.h"
 #include "unk_objects.h"
 
 typedef unsigned char u8;
@@ -11,7 +12,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_09C18FD0;
 extern s32 func_08864348(f32, char *, s32);
@@ -47,7 +48,7 @@ void func_09D20430_em01(UnkObj_A *p) {
         break;
     case 2:
         if (func_08864408(154.0f, p->unk80, 0) != 0 && func_08864408(276.0f, p->unk80, 0) == 0) {
-            if ((*(u16 *)(D_089CC438 + 0x1C) & 3) == 0) {
+            if ((D_089CC438->unk1C & 3) == 0) {
                 func_09C8A430(1.0f, p, 0x1A, func_088900C4(D_08A631A0, 1) & 1);
             }
         } else if (func_08864348(78.0f, p->unk80, 0) != 0) {

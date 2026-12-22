@@ -1,6 +1,7 @@
 /* unit_09B83E80: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B83E80_game_task.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed int s32;
@@ -129,7 +130,7 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
 extern char *D_08A631A0;
 extern s32 D_09A4F0C4;
@@ -195,7 +196,7 @@ u8 func_09B83E80_game_task(Obj *o) {
         if (o->b16 != 0) {
             r = 1;
             if (o->b76 == 0) {
-                VObj *q = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+                VObj *q = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
                 q->v54(9, 0, o, 0);
             }
         } else {
@@ -220,7 +221,7 @@ u8 func_09B83E80_game_task(Obj *o) {
                 return 1;
             }
             sub->state++;
-            if (o->id == *(u16 *)(D_089CC438 + 0x6AF0E)) {
+            if (o->id == D_089CC438->unk6AF0E) {
                 func_09C79178(&o->pos, 7, (u16)o->w94, 0, 1.0f);
             }
         }
@@ -285,7 +286,7 @@ u8 func_09B83E80_game_task(Obj *o) {
                 }
             }
             if (p->h8 == 0) {
-                if (o->id == *(u16 *)(D_089CC438 + 0x6AF0E)) {
+                if (o->id == D_089CC438->unk6AF0E) {
                     func_08883B54(D_08A62D8C, 1, 0x8A, 0, func_09B67BE8_game_task(o), 0, &o->pos, 1, 0, 0, 0);
                 }
             }

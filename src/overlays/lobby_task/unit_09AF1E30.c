@@ -1,6 +1,7 @@
 /* unit_09AF1E30: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AF1E30_lobby_task.
  */
+#include "unk_game.h"
 
 /* Draws the money window: frame, amount, then the five rows and the detail window. */
 
@@ -16,7 +17,7 @@ typedef struct Pos {
 } Pos;
 
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern char D_09B0D638_lobby_task[];
 
@@ -34,7 +35,7 @@ void func_09AF1E30_lobby_task(char *arg0) {
         Pos p[3] = {{0x168, 0}, {0x70, 0x18}, {0x194, 6}};
 
         func_0882DCA0(D_089CBBEC, p[0].x, p[0].y, p[1].x, p[1].y, 0xFF);
-        func_08891474(D_08A631A8, p[2].x, p[2].y, D_09B0D638_lobby_task, *(s32 *)(D_089CC438 + 0x696F0));
+        func_08891474(D_08A631A8, p[2].x, p[2].y, D_09B0D638_lobby_task, D_089CC438->unk696F0);
     }
     func_09AF1F08_lobby_task(arg0);
     func_09AF2148_lobby_task(arg0);

@@ -2,13 +2,14 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
 
 extern char *D_089CBBE4;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 extern "C" s32 func_09A6F6B0(char *);
 
@@ -40,7 +41,7 @@ extern "C" void func_0888FBD4(char *arg0) {
     s8 r;
 
     arg0[0x133] = 0;
-    if ((bool)(*(s32 *)(D_089CC438 + 0x6AF14) & 1) == 0) {
+    if ((bool)(D_089CC438->unk6AF14 & 1) == 0) {
         if ((u8)check(obj) == 1) {
             p->b93 = 1;
         }

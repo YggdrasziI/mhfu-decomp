@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B61950_game_task.
  */
+#include "unk_game.h"
 
 /* func_09B61950_game_task: looks up an entity with func_088DCEBC; returns 1
  * when it exists, func_08865BAC accepts arg0, both share the halfword +0x29A
@@ -16,7 +17,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 
 extern char *func_088DCEBC(s32, u8);
@@ -38,7 +39,7 @@ s32 func_09B61950_game_task(char *self) {
     char *e;
     f32 d;
 
-    e = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+    e = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     if (e != 0) {
         if (func_08865BAC(self) == 1 && *(u16 *)(self + 0x29A) == *(u16 *)(e + 0x29A)) {
             dist3((Vec *)(self + 0x200), (Vec *)(e + 0x200), &d);

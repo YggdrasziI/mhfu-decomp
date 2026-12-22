@@ -3,7 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  * Speed setting (`#pragma optimize_for_size off`): needed to match.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -16,7 +16,7 @@ typedef struct { char pad[0x542]; Ent ent[4]; } Big;
 typedef struct { s32 flags; u16 id; u16 pad; } Slot;
 typedef struct { char pad[0x728]; Slot slot[2]; } Obj;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern Big *func_088DCEBC(s32, s32);
 
@@ -41,7 +41,7 @@ s32 func_0886E6F4(Obj *arg0, s32 arg1) {
         return 0;
     }
     if (p->flags & 0x80) {
-        e = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+        e = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
         for (i = 0; i < 4; i++) {
             if (e->ent[i].id == id) {
                 sum = e->ent[i].val;

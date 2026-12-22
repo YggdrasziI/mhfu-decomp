@@ -6,6 +6,7 @@
  * C++: builds a message in bit-field records (allocated from the low bit)
  * and hands it to func_088AB4DC. One-bit flags are if/else stores.
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -285,7 +286,7 @@ typedef union {
 extern "C" {
 
 extern char *D_08A631A0;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern Flags *D_09A1DAEC;
 extern s32 D_09A4F060;
 extern char *D_08A62C7C;
@@ -302,7 +303,7 @@ void func_09A70930_game_task(Obj *o, s32 type, u16 flags, Arg *arg, s32 arg4) {
     if ((bool)(*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) == 0) {
         return;
     }
-    if (o->h1E6 != *(u8 *)(D_089CC438 + 0x28)) {
+    if (o->h1E6 != D_089CC438->unk28) {
         return;
     }
     switch ((u8)type) {
@@ -378,7 +379,7 @@ void func_09A70930_game_task(Obj *o, s32 type, u16 flags, Arg *arg, s32 arg4) {
         msg.m2.b18 = o->b294;
         msg.m2.h1C = o->h292;
         msg.m2.b16 = o->b67E;
-        if (*(u8 *)(D_089CC438 + 0x422) == 0) {
+        if (D_089CC438->unk422 == 0) {
             msg.m2.a18 = func_0886A35C(D_08A62C7C, 0);
         } else {
             msg.m2.a18 = func_0886A35C(D_08A62C7C, 1);

@@ -2,6 +2,8 @@
  *
  * Bounds (hypothesis): one function, func_09C8FBF0_game_sub.
  */
+#include "unk_game.h"
+
 /* func_09C8FBF0_game_sub (game_sub.ovl, ULES01213) */
 #pragma optimize_for_size off
 
@@ -12,7 +14,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s8 D_09CD3278_game_sub[];
 extern s16 D_09CF2390_game_sub[];
 extern char *D_09D1A060_game_sub;
@@ -44,7 +46,7 @@ s32 func_09C8FBF0_game_sub(char *obj, f32 *pos, u8 idx) {
     } else {
         pos[1] = y;
     }
-    k = D_09CD3278_game_sub[*(u16 *)(D_089CC438 + 0x6AF0E)];
+    k = D_09CD3278_game_sub[D_089CC438->unk6AF0E];
     if (k == 10 || k == 14) {
         pos[1] = 5.0f + y;
         return *p;

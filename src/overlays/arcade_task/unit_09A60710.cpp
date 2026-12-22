@@ -1,6 +1,7 @@
 /* unit_09A60710: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A60710_arcade_task.
  */
+#include "unk_game.h"
 
 /* Network search: hall list, cursor at D_089CC438 + 0x6AF0B, connection. */
 
@@ -71,7 +72,7 @@ extern u16 D_089B7F2C;
 extern u16 D_089B7F5A;
 extern char *D_089CBBEC;
 extern char *D_089CC01C;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62D8C;
 extern char *D_08A631A0;
 extern char *D_09A0B544;
@@ -145,7 +146,7 @@ extern "C" void func_09A60710_arcade_task(C *self) {
         return;
     }
     self->state = self->stateNext;
-    func_08850FB8(D_089CC438);
+    func_08850FB8((char *)D_089CC438);
     switch (self->state) {
     case 0:
         self->bA4 = 0;
@@ -156,7 +157,7 @@ extern "C" void func_09A60710_arcade_task(C *self) {
         func_088906A8(D_08A631A0);
         func_088ADD80(D_09A1FDDC);
         self->stateNext = 2;
-        *(s32 *)(D_089CC438 + 0x6AF14) |= 0x80;
+        D_089CC438->unk6AF14 |= 0x80;
         break;
     case 2:
         if (func_088ADDF4(D_09A1FDDC) != 0) {
@@ -170,7 +171,7 @@ extern "C" void func_09A60710_arcade_task(C *self) {
         break;
     case 4:
         if ((s32)((*(s32 *)(D_09A0B544 + 0x12C0) & 1) != 0) == 0) {
-            if (*(s8 *)(D_089CC438 + 0x6ADE3) == 0) {
+            if (D_089CC438->unk6ADE3 == 0) {
                 func_0889990C(D_09A0B544, self->bA4);
                 self->stateNext = 6;
             } else {
@@ -181,7 +182,7 @@ extern "C" void func_09A60710_arcade_task(C *self) {
         break;
     case 5:
         if (D_08A62C74 & 0x10) {
-            cur = (s8 *)(D_089CC438 + 0x6AF0B);
+            cur = (s8 *)((char *)D_089CC438 + 0x6AF0B);
             if (*cur == 0) {
                 *cur = *(s8 *)(D_09A0B544 + 0xEE0) / 2 - 1;
             } else if (*cur == *(s8 *)(D_09A0B544 + 0xEE0) / 2) {
@@ -192,7 +193,7 @@ extern "C" void func_09A60710_arcade_task(C *self) {
             play_se(0x17);
         } else if (D_08A62C74 & 0x40) {
             num = *(s8 *)(D_09A0B544 + 0xEE0);
-            cur = (s8 *)(D_089CC438 + 0x6AF0B);
+            cur = (s8 *)((char *)D_089CC438 + 0x6AF0B);
             pos = *cur;
             if (pos == num / 2 - 1) {
                 *cur = 0;
@@ -204,7 +205,7 @@ extern "C" void func_09A60710_arcade_task(C *self) {
             play_se(0x17);
         } else if (D_08A62C74 & 0xA0) {
             num = *(s8 *)(D_09A0B544 + 0xEE0);
-            cur = (s8 *)(D_089CC438 + 0x6AF0B);
+            cur = (s8 *)((char *)D_089CC438 + 0x6AF0B);
             half = num / 2;
             if (*cur < half) {
                 *cur += (s8)half;
@@ -213,7 +214,7 @@ extern "C" void func_09A60710_arcade_task(C *self) {
             }
             play_se(0x17);
         } else if (D_08A62C6C & 0x4000) {
-            func_0889990C(D_09A0B544, *(s8 *)(D_089CC438 + 0x6AF0B));
+            func_0889990C(D_09A0B544, D_089CC438->unk6AF0B);
             self->stateNext = 6;
             func_09C2B730(D_09CFBC28, 1, func_09A6E348_arcade_task(self, D_089B7F0A), 0x12);
             play_se(0x13);
@@ -221,7 +222,7 @@ extern "C" void func_09A60710_arcade_task(C *self) {
             func_08898948(D_09A0B544);
             func_088ADE7C(D_09A1FDDC);
             self->stateNext = 0xE;
-            *(s32 *)(D_089CC438 + 0x6AF14) &= ~0x80;
+            D_089CC438->unk6AF14 &= ~0x80;
             play_se(0x14);
         }
         break;
@@ -230,7 +231,7 @@ extern "C" void func_09A60710_arcade_task(C *self) {
             s32 err = *(s32 *)(D_09A0B544 + 0x1AF8);
 
             if (err == 0x8052) {
-                if (*(s8 *)(D_089CC438 + 0x6ADE3) == 0) {
+                if (D_089CC438->unk6ADE3 == 0) {
                     self->bA4++;
                     if (self->bA4 < *(s8 *)(D_09A0B544 + 0xEE0)) {
                         func_08898948(D_09A0B544);
@@ -242,7 +243,7 @@ extern "C" void func_09A60710_arcade_task(C *self) {
                         self->stateNext = 0xF;
                         func_09C2B730(D_09CFBC28, 2, func_09A6E348_arcade_task(self, D_089B7F2C), 0x12);
                         func_09C2B9A8(D_09CFBC28, 0);
-                        *(s32 *)(D_089CC438 + 0x6AF14) &= ~0x80;
+                        D_089CC438->unk6AF14 &= ~0x80;
                     }
                 } else {
                     func_09C2B998(D_09CFBC28);
@@ -250,15 +251,15 @@ extern "C" void func_09A60710_arcade_task(C *self) {
                     self->stateNext = 0xF;
                     func_09C2B730(D_09CFBC28, 2, func_09A6E348_arcade_task(self, D_089B7F2C), 0x12);
                     func_09C2B9A8(D_09CFBC28, 0);
-                    *(s32 *)(D_089CC438 + 0x6AF14) &= ~0x80;
+                    D_089CC438->unk6AF14 &= ~0x80;
                 }
             } else if (err == 0x8003) {
                 func_09A6D818_arcade_task(self);
             } else {
-                if (*(s8 *)(D_089CC438 + 0x6ADE3) == 0) {
+                if (D_089CC438->unk6ADE3 == 0) {
                     *(s8 *)(D_089CBBEC + 0x536) = self->bA4;
                 } else {
-                    *(s8 *)(D_089CBBEC + 0x536) = *(s8 *)(D_089CC438 + 0x6AF0B);
+                    *(s8 *)(D_089CBBEC + 0x536) = D_089CC438->unk6AF0B;
                 }
                 self->stateNext = 7;
             }
@@ -270,7 +271,7 @@ extern "C" void func_09A60710_arcade_task(C *self) {
         }
         break;
     case 7:
-        func_08899954(D_09A0B544, D_089CC438 + 0x4A0, D_089CC438 + 0x40, 0x7C);
+        func_08899954(D_09A0B544, (char *)D_089CC438 + 0x4A0, (char *)D_089CC438 + 0x40, 0x7C);
         self->stateNext = 8;
         break;
     case 8:
@@ -281,7 +282,7 @@ extern "C" void func_09A60710_arcade_task(C *self) {
     case 9:
         func_08899BB0(D_09A0B544);
         self->stateNext = 0xA;
-        func_08853E20(D_089CC438);
+        func_08853E20((char *)D_089CC438);
         func_088EFFD8(D_09A5242C);
         data[0] = 0;
         data[1] = func_088900C4(D_08A631A0, 1);
@@ -341,7 +342,7 @@ extern "C" void func_09A60710_arcade_task(C *self) {
     }
     func_09A6B790_arcade_task(self, 2);
     {
-        s8 mode = *(s8 *)(D_089CC438 + 0x6ADE3);
+        s8 mode = D_089CC438->unk6ADE3;
 
         if (mode == 0 || (mode != 0 && self->state < 5)) {
             items[0] = D_089B7EEC;

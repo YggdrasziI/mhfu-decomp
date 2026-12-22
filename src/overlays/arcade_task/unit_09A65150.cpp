@@ -1,6 +1,7 @@
 /* unit_09A65150: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A65150_arcade_task.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -74,7 +75,7 @@ struct Rec {            /* 0x9A bytes */
 extern "C" {
 extern char *D_089CC01C;
 extern V38 *D_089CC434;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C6C;
 extern char *D_08A62CB4;
 extern s32 D_08A62D8C;
@@ -178,7 +179,7 @@ extern "C" void func_09A65150_arcade_task(Task *arg0) {
         return;
     }
     o->step = o->next;
-    func_08850FB8(D_089CC438);
+    func_08850FB8((char *)D_089CC438);
     ev = (u32 *)(D_09A0B544 + 0x12C4);
     if (has_event(ev)) {
         *ev &= ~0x400;
@@ -347,11 +348,11 @@ extern "C" void func_09A65150_arcade_task(Task *arg0) {
     }
     case 4:
         if (!busy()) {
-            *(u16 *)(D_089CC438 + 0x6AF12) = o->h9E;
-            *(s32 *)(D_089CC438 + 0x47C) = 0;
-            strcpy(D_089CC438 + 0x428, func_09A6DFE0_arcade_task(o, o->h9E, 0));
+            D_089CC438->unk6AF12 = o->h9E;
+            D_089CC438->unk47C = 0;
+            strcpy((char *)D_089CC438 + 0x428, func_09A6DFE0_arcade_task(o, o->h9E, 0));
             func_088B96D8(D_089CC434, 0, 0);
-            func_088B96D8(D_089CC434, 2, func_0885151C(D_089CC438, D_089ACBFA));
+            func_088B96D8(D_089CC434, 2, func_0885151C((char *)D_089CC438, D_089ACBFA));
             func_0884D754(D_089CC01C, 1, 0, 0);
             o->next = 5;
         }

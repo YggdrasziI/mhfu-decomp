@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B278E0_game_task.
  */
+#include "unk_game.h"
 
 /* func_09B278E0_game_task: refreshes the state copy at +0x796 from +0x324
  * and dispatches keyed calls per state (effects, sounds, flags at
@@ -18,7 +19,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern void *D_09C18FD0_game_task;
 extern s32 func_08864348(char *, s32, float);
@@ -230,7 +231,7 @@ void func_09B278E0_game_task(char *p) {
     case 0x40B:
         *(u8 *)(p + 0x276) = *(u8 *)(p + 0x575) = 2;
         if (KIND == 0x42 || KIND == 0x49) {
-            if ((*(u16 *)(D_089CC438 + 0x1C) & 0x7F) == 0) {
+            if ((D_089CC438->unk1C & 0x7F) == 0) {
                 if (func_088900C4(D_08A631A0, 1) & 3) {
                     func_09C6F5E8(p + 0x200, 4, 8.0f * SPD(p));
                 }

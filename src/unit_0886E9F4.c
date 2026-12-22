@@ -7,7 +7,7 @@
  *
  * Optimized for speed: divisions by a constant are multiplications.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -37,7 +37,7 @@ typedef struct {
     s32 unk8;
 } Msg;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern char *D_089CBBE4;
 extern char *D_09A1DAEC;
@@ -94,14 +94,14 @@ s16 func_0886E9F4(char *arg0, char *arg1, s16 pc) {
     char *s;
     u8 *f;
 
-    if (*(u8 *)(D_089CC438 + 0x2E) == 2) {
+    if (D_089CC438->unk2E == 2) {
         t = *(s32 *)(arg0 + 0x10);
         if (t >= 0) {
             n = *(s8 *)(arg0 + 0x83);
             if (n > 0) {
                 s32 v = D_089A77C4[n].time;
                 if (v >= t) {
-                    s = func_0885151C(D_089CC438, D_089AC5A8);
+                    s = func_0885151C((char *)D_089CC438, D_089AC5A8);
                     sprintf(buf, s, v / 1800);
                     buf[0x7F] = 0;
                     func_08830850(D_089CBBEC, buf);
@@ -187,7 +187,7 @@ s16 func_0886E9F4(char *arg0, char *arg1, s16 pc) {
             }
             break;
         case 0xB:
-            func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089AC5A0[cmd->arg]));
+            func_088307BC(D_089CBBEC, func_0885151C((char *)D_089CC438, D_089AC5A0[cmd->arg]));
             pc++;
             break;
         case 5:
@@ -236,11 +236,11 @@ s16 func_0886E9F4(char *arg0, char *arg1, s16 pc) {
                 *(u8 *)(arg0 + *(u8 *)(s + 0x1E8) + 0x5C2) = *(u16 *)(s + 0x774);
                 func_0886F65C(arg0, s);
             }
-            *(u8 *)(D_089CC438 + 0xC) = 0x81;
+            D_089CC438->unkC = 0x81;
             *(s8 *)(arg0 + 6) = 3;
-            *(u8 *)(D_089CC438 + 0x2E) = 3;
+            D_089CC438->unk2E = 3;
             pc++;
-            *(s32 *)(arg0 + 0x110) |= 1 << (*(u8 *)(D_089CC438 + 0x28) + 8);
+            *(s32 *)(arg0 + 0x110) |= 1 << (D_089CC438->unk28 + 8);
             msg.kind = 2;
             msg.a = 0;
             msg.b = 0;
@@ -268,7 +268,7 @@ s16 func_0886E9F4(char *arg0, char *arg1, s16 pc) {
             pc++;
             continue;
         case -2:
-            *(u8 *)(D_089CC438 + 0x2E) = 5;
+            D_089CC438->unk2E = 5;
             pc++;
             *(s8 *)(arg0 + 6) = 5;
             msg.kind = 4;
@@ -278,18 +278,18 @@ s16 func_0886E9F4(char *arg0, char *arg1, s16 pc) {
             func_088AB514(D_09A1DAEC, 6, &msg);
             continue;
         case 0x1F:
-            *(u8 *)(D_089CC438 + 0x2E) = 6;
+            D_089CC438->unk2E = 6;
             *(s8 *)(arg0 + 6) = 6;
             pc = -1;
-            func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089AC5AC));
-            if ((s32)((*(u32 *)(D_089CC438 + 0x6AF14) & 4) != 0) == 1) {
+            func_088307BC(D_089CBBEC, func_0885151C((char *)D_089CC438, D_089AC5AC));
+            if ((s32)((*(u32 *)((char *)D_089CC438 + 0x6AF14) & 4) != 0) == 1) {
                 break;
             }
             func_08830728(D_089CBBEC, 0, 0xF, 0);
             break;
         case 0x1B:
             *(s8 *)(arg0 + 8) = cmd->arg;
-            s = func_0885151C(D_089CC438, D_089AC5AE);
+            s = func_0885151C((char *)D_089CC438, D_089AC5AE);
             sprintf(buf, s, func_0886A35C(arg0, 1) / 1800);
             buf[0x7F] = 0;
             func_08830850(D_089CBBEC, buf);
@@ -315,10 +315,10 @@ s16 func_0886E9F4(char *arg0, char *arg1, s16 pc) {
             pc++;
             break;
         case 0x25:
-            *(u8 *)(D_089CC438 + 0x2E) = 5;
+            D_089CC438->unk2E = 5;
             pc++;
             *(s8 *)(arg0 + 6) = 5;
-            func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089AC5B0));
+            func_088307BC(D_089CBBEC, func_0885151C((char *)D_089CC438, D_089AC5B0));
             msg.kind = 0xA;
             msg.a = 0;
             msg.b = 0;
@@ -333,9 +333,9 @@ s16 func_0886E9F4(char *arg0, char *arg1, s16 pc) {
                 func_0886F65C(arg0, s);
             }
             *(s8 *)(arg0 + 6) = 3;
-            *(u8 *)(D_089CC438 + 0x2E) = 3;
+            D_089CC438->unk2E = 3;
             pc++;
-            *(s32 *)(arg0 + 0x110) |= 1 << (*(u8 *)(D_089CC438 + 0x28) + 8);
+            *(s32 *)(arg0 + 0x110) |= 1 << (D_089CC438->unk28 + 8);
             msg.kind = 0xB;
             msg.a = 0;
             msg.b = 0;
@@ -476,7 +476,7 @@ s16 func_0886E9F4(char *arg0, char *arg1, s16 pc) {
         break;
     }
 
-    f = (u8 *)(D_089CC438 + 0xC);
+    f = (u8 *)((char *)D_089CC438 + 0xC);
     if (*f == 0x80) {
         *f = 0;
         func_08813594(D_089CBBE4, 0);

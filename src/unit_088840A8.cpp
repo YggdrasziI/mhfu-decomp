@@ -1,3 +1,4 @@
+#include "unk_game.h"
 #pragma optimize_for_size off
 /* unit_088840A8: 0x088840A8-0x088846F4 (ULES01213)
  *
@@ -39,7 +40,7 @@ struct Store {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern Store **D_09A4F060;
 
@@ -107,7 +108,7 @@ s32 func_088840A8(char *arg0, u32 arg1, s32 arg2, f32 *arg3, s32 *arg4, f32 *arg
     f32 d2;
     f32 y;
 
-    p = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+    p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     dist2 = 0.0f;
     result = 0;
     e = (*D_09A4F060)->vfunc_28()->ent;

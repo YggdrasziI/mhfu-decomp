@@ -5,6 +5,7 @@
  * the original split). func_09B60288_game_task owns the jump table
  * jtbl_09C0FB78_game_task (0x09C0FB78, 19 words).
  */
+#include "unk_game.h"
 
 /* func_09B60288_game_task (game_task.ovl, ULES01213)
  *
@@ -80,7 +81,7 @@ struct VObj {
 #define UH(p, o) (*(u16 *)((char *)(p) + (o)))
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u16 D_09CE4808[];
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
@@ -155,7 +156,7 @@ void func_09B60288_game_task(VObj *p) {
     func_09AD50E8_game_task(p);
     func_09AD4FC0_game_task(p, 0, 1);
     if (p->b52D != 1 && p->b4B9 == 1) {
-        switch (quest_kind(B(D_089CC438, 0x6AF10))) {
+        switch (quest_kind(D_089CC438->unk6AF10)) {
         case 6:
         case 4:
         case 0xB:
@@ -234,10 +235,10 @@ void func_09B60288_game_task(VObj *p) {
     case 16:
         break;
     }
-    if (UH(D_089CC438, 0x6AF12) == 0x2779 && (u8)func_0884FB38(D_089CC438, 0x140) == 0) {
+    if (D_089CC438->unk6AF12 == 0x2779 && (u8)func_0884FB38((char *)D_089CC438, 0x140) == 0) {
         if (conv_id(p->h29A) == 0x60) {
             id = p->h29A;
-            if (id == UH(D_089CC438, 0x6AF0E) && B(D_089CC438, 0x422) == 1 && p->b298 != 6) {
+            if (id == D_089CC438->unk6AF0E && D_089CC438->unk422 == 1 && p->b298 != 6) {
                 p->v88(6, 1, 1);
             }
         }

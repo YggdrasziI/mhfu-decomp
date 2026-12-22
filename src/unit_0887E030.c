@@ -6,7 +6,7 @@
  *
  * Optimized for speed: divisions by a constant are multiplications.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -24,7 +24,7 @@ extern u16 D_089B543A;
 extern u16 D_089B543C;
 extern u16 D_089B543E;
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_08A631A8;
 extern s32 D_09A44C5C;
@@ -77,8 +77,8 @@ void func_0887E030(char *arg0) {
         x = offsets[*(s32 *)(D_08A631A0 + 0xF7A574)] + 0xF4;
     }
     func_0887D02C(x, 0xF, func_09A63198(D_09A44C5C, D_089B53C8), 0x10);
-    func_088912BC(D_08A631A8, x, 0xF, (s32) (D_089CC438 + 0x4A0));
+    func_088912BC(D_08A631A8, x, 0xF, (s32) ((char *)D_089CC438 + 0x4A0));
     func_0887941C((s32) arg0, 0x30, (s32) func_09A63198(D_09A44C5C, D_089B543E));
     func_0887D02C(0xF4, 0xB2, func_09A63198(D_09A44C5C, D_089B5418), 0x10);
-    func_08891474(D_08A631A8, 0xF4, 0xB2, &D_089A891C, *(s32 *)(D_089CC438 + 0x696E8));
+    func_08891474(D_08A631A8, 0xF4, 0xB2, &D_089A891C, D_089CC438->unk696E8);
 }

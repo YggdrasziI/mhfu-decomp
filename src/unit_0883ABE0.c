@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function, between unrelated code.
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -9,7 +10,7 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern s32 D_09A0B544;
 extern s32 D_08A62D8C;
@@ -33,7 +34,7 @@ void func_0883ABE0(char *p, char *q) {
     char *w;
     s16 r;
 
-    if (*(u8 *)(func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28)) + 0x62C) > 0) {
+    if (*(u8 *)(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x62C) > 0) {
         return;
     }
     e = func_0889D7E8(D_09A0B544, q);
@@ -43,9 +44,9 @@ void func_0883ABE0(char *p, char *q) {
     }
     r = func_0885AF28(D_08A62C50, e->a);
     if (r <= 0) {
-        func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089ACA8C));
+        func_088307BC(D_089CBBEC, func_0885151C((char *)D_089CC438, D_089ACA8C));
         func_08883988(D_08A62D8C, 0, 0x15, 0, 0, 0, 0, 0, 0);
-        w = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+        w = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
         *(u8 *)(w + 0x62C) = 0x5A;
         return;
     }
@@ -53,13 +54,13 @@ void func_0883ABE0(char *p, char *q) {
     if (r < e->b) {
         func_08830728(D_089CBBEC, 1, 0xF, e->a);
         func_08883988(D_08A62D8C, 0, 0x15, 0, 0, 0, 0, 0, 0);
-        w = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+        w = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
         *(u8 *)(w + 0x62C) = 0x5A;
         return;
     }
     func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
     *(u8 *)(p + 0x580) = 0x96;
-    w = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+    w = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     *(u16 *)(w + 0x5CA) = e->a;
     *(s16 *)(w + 0x5CC) = e->b;
     func_0889D8A8(D_09A0B544, q, 7, 0);

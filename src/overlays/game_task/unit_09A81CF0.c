@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A81CF0_game_task.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -17,7 +17,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 func_08864348(char *, s32, f32);
 extern void func_09C60E48(char *, s32, u8, Vec *, f32);
 extern void func_09A75930_game_task(char *, s32, s32, s32);
@@ -48,7 +48,7 @@ void func_09A81CF0_game_task(char *arg0)
         *(s32 *)&v.x = 0;
         *(s32 *)&v.y = 0;
         v.z = 10.0f * *(f32 *)(arg0 + 0x220);
-        k = *(u16 *)(D_089CC438 + 0x1C) % 90;
+        k = D_089CC438->unk1C % 90;
         if (k == 0 || k == 10 || k == 20) {
             func_09C60E48(arg0, 4, 10, &v, 0.6f * *(f32 *)(arg0 + 0x220));
         }

@@ -2,10 +2,11 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_0885D300: copies six 12-byte entries (from arg1 + 0x4E8, or from
  * D_089CC438 + 0x4C0 when flags 4/8 of D_089CC438 + 0x6AF14 are clear, the
- * u16 at arg1 + 0x1E6 equals D_089CC438[0x28] and arg3 != 1) into a local
+ * u16 at arg1 + 0x1E6 equals D_089CC438->unk28 and arg3 != 1) into a local
  * array, then returns an s16 value selected by arg2 (switch, jump table
  * owned by the unit: jtbl_08931530, 14 words, 0x38 bytes): sums of signed
  * bytes from five 40-byte-row tables, sums of func_0885EAA4 results, or the
@@ -37,7 +38,7 @@ typedef struct {
     Vec unk6;
 } Item;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u8 D_08959FD6[];
 extern u8 D_08959FD8[];
 extern u8 D_08960BA6[];
@@ -82,7 +83,7 @@ s16 func_0885D300(s32 arg0, char *arg1, u8 arg2, u8 arg3) {
     Item *src;
     char *g;
 
-    g = D_089CC438;
+    g = (char *)D_089CC438;
     if ((s32)((*(s32 *)(g + 0x6AF14) & 4) != 0) == 1
         || (s32)((*(s32 *)(g + 0x6AF14) & 8) != 0) == 1
         || (s32)(*(u16 *)(arg1 + 0x1E6) == (u8)g[0x28]) == 0

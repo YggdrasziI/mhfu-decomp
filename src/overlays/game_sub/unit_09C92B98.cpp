@@ -1,6 +1,8 @@
 /* unit_09C92B98: 0x09C92B98-0x09C930C0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C92B98_game_sub.
  */
+#include "unk_game.h"
+
 /* func_09C92B98_game_sub (game_sub.ovl, ULES01213)
  *
  * Set-up of an effect object: model animation by kind, position copy,
@@ -79,7 +81,7 @@ typedef struct Obj {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09D19760_game_sub;
 
 extern void func_08862DAC(char *, u16, u8);
@@ -148,16 +150,16 @@ void func_09C92B98_game_sub(Obj *o) {
     vec_copy(&o->pos, &o->v80);
     o->h3A = o->owner->w1F4;
     o->h62 = 0;
-    o->v70.x = func_088526F8(D_089CC438);
-    o->v70.y = 2.0f + 2.0f * func_088526B4(D_089CC438);
-    o->v70.z = 30.0f + 2.0f * func_088526B4(D_089CC438);
+    o->v70.x = func_088526F8((char *)D_089CC438);
+    o->v70.y = 2.0f + 2.0f * func_088526B4((char *)D_089CC438);
+    o->v70.z = 30.0f + 2.0f * func_088526B4((char *)D_089CC438);
     o->f94 = -2.0f;
     if (o->kind != 1) {
         o->f98 = 1.0f;
     } else {
         o->f98 = 0.3f;
     }
-    switch (*(u16 *)(D_089CC438 + 0x6AF0E)) {
+    switch (D_089CC438->unk6AF0E) {
     case 4:
     case 0x71:
         o->f90 = -12.0f;

@@ -3,6 +3,7 @@
  * Owns 0x09B035A0-0x09B035FC (.data): two vectors, then four pointers to member
  * {0, -1, func_09A6DDD0_lobby_task}, 16 bytes apart.
  */
+#include "unk_game.h"
 
 /* Scene step (state at +0x1C): event scenes with camera cuts and fades, then sets
  * the next step at +0x2C (pointer to member).
@@ -57,7 +58,7 @@ extern "C" {
 
 extern char *D_089CBBE4;
 extern char *D_089CC01C;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62D8C;
 extern char *D_08A62D90;
 extern char *D_09A4F0C4;
@@ -111,7 +112,7 @@ static inline void place(char *o, s32 motion, s32 angle) {
 }
 
 extern "C" void func_09A6EB98_lobby_task(char *arg0) {
-    char *o = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+    char *o = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
 
     switch (STATE(arg0)) {
     case 0:
@@ -169,7 +170,7 @@ extern "C" void func_09A6EB98_lobby_task(char *arg0) {
     case 6:
         func_09A6C180_lobby_task(arg0);
         if (busy() == 0) {
-            char *g = D_089CC438;
+            char *g = (char *)D_089CC438;
 
             *(u16 *)(g + 0x44C2) = 0xFFFF;
             *(u16 *)(g + 0x44C4) = 0xFFFF;
@@ -226,7 +227,7 @@ extern "C" void func_09A6EB98_lobby_task(char *arg0) {
             STATE(arg0)++;
         }
         if (func_08813DD8(D_089CBBE4) != 1) {
-            func_0884FAC4(D_089CC438, 2);
+            func_0884FAC4((char *)D_089CC438, 2);
             STATE(arg0) = 0;
             SET_NEXT(arg0, func_09A6DDD0_lobby_task);
         }
@@ -275,7 +276,7 @@ extern "C" void func_09A6EB98_lobby_task(char *arg0) {
     case 52:
         func_09A6C180_lobby_task(arg0);
         if (busy() == 0) {
-            func_0884FAC4(D_089CC438, 2);
+            func_0884FAC4((char *)D_089CC438, 2);
             *(u8 *)(D_09B22D70_lobby_task + 8) = 0;
             *(s32 *)(D_09B22D70_lobby_task + 0) = 0;
             *(u8 *)(arg0 + 0x73) = 0;

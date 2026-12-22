@@ -4,6 +4,7 @@
  * `#pragma opt_propagation off`: without it the early `return ret` is
  * folded to the constant -1 and two saved registers swap (98.97 %).
  */
+#include "unk_game.h"
 
 /* func_09AAA720_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
@@ -12,7 +13,7 @@ typedef unsigned short u16;
 typedef signed char s8;
 typedef unsigned char u8;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern char *D_08A62C7C;
 extern char *D_08A62C50;
@@ -41,10 +42,10 @@ s32 func_09AAA720_game_task(char *self, s32 arg1) {
     u16 id;
 
     ret = -1;
-    if (!((s32)(*(u16 *)(self + 0x1E6) == (u8)D_089CC438[0x28]) != 0)) {
+    if (!((s32)(*(u16 *)(self + 0x1E6) == D_089CC438->unk28) != 0)) {
         return ret;
     }
-    if (func_0884FA5C(D_089CC438, 1) == 1) {
+    if (func_0884FA5C((char *)D_089CC438, 1) == 1) {
         return ret;
     }
     m = arg1;
@@ -55,7 +56,7 @@ s32 func_09AAA720_game_task(char *self, s32 arg1) {
     case 1:
     case 3:
         id = func_0886CFA0(D_08A62C7C, self);
-        func_08858F1C(D_089CC438, id);
+        func_08858F1C((char *)D_089CC438, id);
         break;
     default:
         return ret;
@@ -77,10 +78,10 @@ s32 func_09AAA720_game_task(char *self, s32 arg1) {
                 return -1;
             }
         } else {
-            if (*(u16 *)(self + 0x1E6) == (u8)D_089CC438[0x28]) {
+            if (*(u16 *)(self + 0x1E6) == D_089CC438->unk28) {
                 func_08885E3C(D_08A62D90, 0x18F9);
             }
-            func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089ACA8E));
+            func_088307BC(D_089CBBEC, func_0885151C((char *)D_089CC438, D_089ACA8E));
         }
     } else {
         if (k == 0x372) {
@@ -97,7 +98,7 @@ s32 func_09AAA720_game_task(char *self, s32 arg1) {
                     func_08830728(D_089CBBEC, 1, 0x13, (s16)id);
                 }
             }
-            if (*func_08856884(D_089CC438, *(u16 *)(self + 0x648)) != 0) {
+            if (*func_08856884((char *)D_089CC438, *(u16 *)(self + 0x648)) != 0) {
                 if (!(func_0885C580(D_08A62C50, *(u16 *)(self + 0x648))[1] & 1)) {
                     *(u16 *)(self + 0x648) = func_088D81FC(self, *(u16 *)(self + 0x648), 0);
                 }

@@ -2,12 +2,13 @@
  *
  * Bounds (hypothesis): one function, func_09A636A8_game_task.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef unsigned char u8;
 
 extern char *D_08A62D8C;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 func_088808DC(char *, s32, s32, s32, s32);
 extern s32 func_08881970(char *);
 
@@ -20,7 +21,7 @@ s32 func_09A636A8_game_task(char *arg0)
         break;
     case 1:
         if ((u8)func_08881970(D_08A62D8C) != 1) {
-            if (*(u8 *)(D_089CC438 + 0x41A) == 1) {
+            if (D_089CC438->unk41A == 1) {
                 *(s32 *)(arg0 + 0x40) += 1;
             } else {
                 *(s32 *)(arg0 + 0x40) = 0;

@@ -6,6 +6,7 @@
  * base_id, which takes `const s32 &`, with opt_dead_assignments off: found by
  * search, a matching device, not evidence of the original source.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 #pragma exceptions off
 #pragma opt_dead_assignments off
@@ -74,7 +75,7 @@ struct Sub {
 
 extern "C" {
 extern char *D_08A62C7C;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09A4F060;
 extern u16 D_09CE4808[];
 extern u16 D_09CE5008[];
@@ -260,9 +261,9 @@ extern "C" void func_09D1FE08_em58(VObj *p) {
     case 18:
         break;
     }
-    if (p->b1E8 == 0x3A && (u8)func_0884FB38(D_089CC438, 0x162) == 0 &&
+    if (p->b1E8 == 0x3A && (u8)func_0884FB38((char *)D_089CC438, 0x162) == 0 &&
         (id = p->h29A, conv_id(p->h29A, id)) == 0x79) {
-        if (id == UH(D_089CC438, 0x6AF0E)) {
+        if (id == D_089CC438->unk6AF0E) {
             if ((u8)func_09AD7F00(p) == 1) {
                 p->v88(6, 0, 0);
             }

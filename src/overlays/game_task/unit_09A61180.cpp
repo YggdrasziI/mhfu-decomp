@@ -6,6 +6,7 @@
  * two: the original sets no $a1 before this call (it holds a leftover of an
  * earlier call or of the switch), and every two-argument form adds code.
  */
+#include "unk_game.h"
 
 /* func_09A61180_game_task: a state machine on a task object (state at
  * +0x34) that ends by setting the next step at +0x4, a pointer to member
@@ -100,7 +101,7 @@ typedef struct {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern Mgr *D_089CC434;
 extern char *D_089CC01C;
 extern char *D_08A62D8C;
@@ -147,8 +148,8 @@ void func_09A61180_game_task(Task *o) {
 
     switch (o->state) {
     case 0: {
-        u16 id = *(u16 *)(D_089CC438 + 0x6AF0E);
-        if (id == func_088564F8(D_089CC438)) {
+        u16 id = D_089CC438->unk6AF0E;
+        if (id == func_088564F8((char *)D_089CC438)) {
             o->flags |= 8;
         } else {
             func_088B96D8(D_089CC434, 1, 0);
@@ -184,15 +185,15 @@ void func_09A61180_game_task(Task *o) {
         func_088DDF50(D_09A4F0D0, 0);
         func_09C2C0F8(D_09D19760);
         if (o->flags & 4) {
-            *(u16 *)(D_089CC438 + 0x6AF0E) = func_088564F8(D_089CC438);
+            D_089CC438->unk6AF0E = func_088564F8((char *)D_089CC438);
         } else {
-            *(u16 *)(D_089CC438 + 0x6AF0E) =
+            D_089CC438->unk6AF0E =
                 *(u16 *)D_09CE470C[*(s32 *)(D_09A4F060 + 0x284)][0];
         }
-        *(u16 *)(D_09A4F060 + 0x288) = *(u16 *)(D_089CC438 + 0x6AF0E);
+        *(u16 *)(D_09A4F060 + 0x288) = D_089CC438->unk6AF0E;
         o->w50 = &D_09CE10A0[*(u16 *)(D_09A4F060 + 0x288)];
         o->w4C = 0;
-        o->h1C = *(u16 *)(D_089CC438 + 0x6AF0E);
+        o->h1C = D_089CC438->unk6AF0E;
         {
             Pos *p = o->w50;
             o->f20 = p->x;
@@ -201,7 +202,7 @@ void func_09A61180_game_task(Task *o) {
             o->h2C = p->h;
         }
         func_09A65130_game_task(D_08A62D90, o->h1C);
-        m = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+        m = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
         if (o->flags & 4) {
             m->v_19(4, 0, &o->h1C, 0);
         } else {
@@ -223,14 +224,14 @@ void func_09A61180_game_task(Task *o) {
         if (D_089CC434->v_12() != 0) {
             return;
         }
-        func_08890144(D_08A631A0, (u16)(*(u16 *)(D_089CC438 + 0x6AF0E) + 0x15A6), 4);
+        func_08890144(D_08A631A0, (u16)(D_089CC438->unk6AF0E + 0x15A6), 4);
         o->state++;
         break;
     case 6:
         if (func_088901E0(D_08A631A0) != 0) {
             return;
         }
-        func_088901F8(D_08A631A0, (u16)(*(u16 *)(D_089CC438 + 0x6AF0E) + 0x15A6), 4);
+        func_088901F8(D_08A631A0, (u16)(D_089CC438->unk6AF0E + 0x15A6), 4);
         func_088C6A3C(D_09A4F060);
         o->w44 = 0;
         o->state++;
@@ -256,7 +257,7 @@ void func_09A61180_game_task(Task *o) {
         func_088DB0B0(D_09A4F0C4, 1);
         func_088DB338(D_09A4F0C4);
         o->flags = 0;
-        func_09A62E70_game_task(o, *(u16 *)(D_089CC438 + 0x6AF0E));
+        func_09A62E70_game_task(o, D_089CC438->unk6AF0E);
         func_0888571C(D_08A62D8C, 1, 1);
         pm = &C::func_09A60198_game_task;
         if (pm) {

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CBC4B0_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09CBC4B0_game_sub (game_sub.ovl, ULES01213)
  *
@@ -38,7 +39,7 @@ typedef struct Obj {
     Vec v50;            /* 0x50 */
 } Obj;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
 extern s32 D_09A4F060;
 extern u8 func_0884FA5C(char *, s32);
@@ -77,14 +78,14 @@ void func_09CBC4B0_game_sub(Obj *o) {
         func_08897BD8(&o->v50, o->p3C, &d);
         o->h48++;
     }
-    if ((s32)((*(u32 *)(D_089CC438 + 0x6AF14) & 1) != 0) == 0 && func_0884FA5C(D_089CC438, 0) == 1) {
+    if ((s32)((*(u32 *)((char *)D_089CC438 + 0x6AF14) & 1) != 0) == 0 && func_0884FA5C((char *)D_089CC438, 0) == 1) {
         if (func_088855C4(D_08A62D8C, 6, 0x80, 0) != 0) {
             func_08885494(D_08A62D8C, 6, 0x80, 0, 0);
         }
     } else if (!(o->w28 & 4) || !(((u8 *)D_089CC438)[0x419] & 1)) {
-        if (*(u16 *)(D_089CC438 + 0x6AF0E) == 0x2E) {
+        if (D_089CC438->unk6AF0E == 0x2E) {
             func_088C6BCC(D_09A4F060, 6, 0x6D, 0, 0x80, 0, (char *)&o->v50, 6);
-        } else if (*(u16 *)(D_089CC438 + 0x6AF0E) != 0x52) {
+        } else if (D_089CC438->unk6AF0E != 0x52) {
             func_088C6BCC(D_09A4F060, 6, 0x52, 0, 0x80, 0, (char *)&o->v50, 0x19);
         }
     }

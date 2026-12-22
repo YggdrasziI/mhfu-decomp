@@ -3,6 +3,7 @@
  * Owns jump tables jtbl_09D30C80_em83 (8 words) and jtbl_09D30CA0_em83
  * (19 words + 1 zero word). C++ for the virtual calls.
  */
+#include "unk_game.h"
 #pragma exceptions off
 
 typedef signed char s8;
@@ -74,7 +75,7 @@ struct VObj {
 #define UH(p, o) (*(u16 *)((char *)(p) + (o)))
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 
@@ -148,7 +149,7 @@ extern "C" void func_09D1A368_em83(VObj *p) {
         } else if (p->b280 == 4) {
             func_09AD4FC0(p, 2, 0);
         }
-    } else if (p->h29A == UH(D_089CC438, 0x6AF0E) && p->b298 != 5 && p->b298 != 6) {
+    } else if (p->h29A == D_089CC438->unk6AF0E && p->b298 != 5 && p->b298 != 6) {
         switch (p->b280) {
         case 0:
             if ((u8)func_09D28EA0_em83(p, 1) == 1) {
@@ -437,12 +438,12 @@ extern "C" void func_09D1A368_em83(VObj *p) {
     case 15:
         break;
     }
-    switch (UH(D_089CC438, 0x6AF12)) {
+    switch (D_089CC438->unk6AF12) {
     case 0x27E3:
-        if (func_0884FB38(D_089CC438, 0x14B) == 0) {
+        if (func_0884FB38((char *)D_089CC438, 0x14B) == 0) {
             if (conv_id(p->h29A) == 0x8E) {
                 id = p->h29A;
-                if (id == UH(D_089CC438, 0x6AF0E) && B(D_089CC438, 0x422) == 1 && p->b298 != 6) {
+                if (id == D_089CC438->unk6AF0E && D_089CC438->unk422 == 1 && p->b298 != 6) {
                     p->v88(6, 1, 1);
                 }
             }
@@ -450,10 +451,10 @@ extern "C" void func_09D1A368_em83(VObj *p) {
         }
         break;
     case 0xC352:
-        if (func_0884FB38(D_089CC438, 0x164) == 0) {
+        if (func_0884FB38((char *)D_089CC438, 0x164) == 0) {
             if (conv_id(p->h29A) == 0x4C) {
                 id = p->h29A;
-                if (id == UH(D_089CC438, 0x6AF0E) && B(D_089CC438, 0x422) == 1 && p->b298 != 6) {
+                if (id == D_089CC438->unk6AF0E && D_089CC438->unk422 == 1 && p->b298 != 6) {
                     p->v88(6, 3, 1);
                 }
             }
@@ -469,7 +470,7 @@ skip:
         func_09D1D618_em83(p);
         p->b4B7 = 0;
     }
-    if (flag40(p) && p->h29A == UH(D_089CC438, 0x6AF0E)) {
+    if (flag40(p) && p->h29A == D_089CC438->unk6AF0E) {
         if (p->b280 == 4) {
             if (p->f204 > p->f2A0 - p->f2A8) {
                 p->f204 = p->f2A0 - p->f2A8;

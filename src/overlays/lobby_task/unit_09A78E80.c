@@ -1,6 +1,7 @@
 /* unit_09A78E80: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A78E80_lobby_task.
  */
+#include "unk_game.h"
 
 /* Calls func_08880A70 with ids 0x1255, 0x1256 and 0x1257 and the two ids found from the bytes
  * +0x40 and +0x41 of the current player record.
@@ -19,7 +20,7 @@ typedef struct Player {
     u8 pad42[0x4A];
 } Player; /* size 0x8C */
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62D8C;
 extern u16 D_089AA140[][17][2];
 extern u16 D_089AA142[][17][2];
@@ -27,7 +28,7 @@ extern u16 D_089AA142[][17][2];
 extern s32 func_08880A70(char *, s32, u16 *, u16 *, s32, s32);
 
 void func_09A78E80_lobby_task(char *arg0) {
-    Player *p = &((Player *)D_089CC438)[*(u8 *)(D_089CC438 + 0x28)];
+    Player *p = &((Player *)D_089CC438)[D_089CC438->unk28];
     u16 first[2];
     u16 second[2];
 

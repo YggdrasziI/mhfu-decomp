@@ -1,6 +1,7 @@
 /* unit_09A78B38: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A78B38_lobby_task.
  */
+#include "unk_game.h"
 
 /* Plays the voice list of the current quest, one entry per call (step at +0x24);
  * returns 1 at the end of the list (hypothesis: voice).
@@ -28,7 +29,7 @@ typedef struct Ent {
 extern char *D_08A62D8C;
 extern char *D_08A62D90;
 extern char *D_08A62D94;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09A4F060;
 extern Pair D_09B03C50_lobby_task[];
 extern Pair D_09B03C80_lobby_task[];
@@ -56,7 +57,7 @@ s32 func_09A78B38_lobby_task(char *arg0) {
     Pair *e;
 
     if ((u8)func_08881970(D_08A62D8C) == 0) {
-        idx = func_088C722C(D_09A4F060, 0, *(u16 *)(D_089CC438 + 0x6AF0E));
+        idx = func_088C722C(D_09A4F060, 0, D_089CC438->unk6AF0E);
         e = tbl[idx].list;
         step = *(s32 *)(arg0 + 0x24);
         e += step;

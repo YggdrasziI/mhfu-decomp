@@ -1,6 +1,7 @@
 /* unit_09A733B0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A733B0_lobby_task.
  */
+#include "unk_game.h"
 
 /* Scene state machine step (state at +0x1C): starts the scene, waits for its
  * sound and the fade, then sets the next step at +0x2C (pointer to member).
@@ -36,7 +37,7 @@ struct VObj {
 };
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CC01C;
 extern char *D_089CBBE4;
 extern char *D_08A62D8C;
@@ -81,7 +82,7 @@ static inline u8 busy(void) {
 }
 
 extern "C" void func_09A733B0_lobby_task(char *arg0) {
-    func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+    func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     switch (STATE(arg0)) {
     case 0:
         *(s32 *)D_09B22D70_lobby_task = 0x27;

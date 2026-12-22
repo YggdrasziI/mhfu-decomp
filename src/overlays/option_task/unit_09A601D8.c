@@ -1,6 +1,7 @@
 /* unit_09A601D8: 0x09A601D8-0x09A60308, overlay option_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A601D8_option_task.
  */
+#include "unk_game.h"
 
 /* func_09A601D8_option_task, overlay option_task.ovl (ULES01213) */
 
@@ -10,7 +11,7 @@ typedef short s16;
 typedef signed char s8;
 
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern u16 D_089ACF80[];
 extern u16 D_089ACF98;
@@ -25,15 +26,15 @@ void func_09A601D8_option_task(char *arg0) {
     func_0882DCA0(D_089CBBEC, 0x10, 0xC0, 0x1C0, 0x48, 0xFF);
     if (*(s32 *)(arg0 + 0x1C) < 5) {
         k = *(s32 *)(arg0 + 0x20);
-        if (k == 1 && *(s8 *)(D_089CC438 + 0x6ADD9) == 2) {
+        if (k == 1 && D_089CC438->unk6ADD9 == 2) {
             k = 10;
-        } else if (k == 1 && *(s8 *)(D_089CC438 + 0x6ADD9) == 3) {
+        } else if (k == 1 && D_089CC438->unk6ADD9 == 3) {
             k = 11;
         }
         func_088920A8(D_08A631A8, 0x17, 0xD0, D_09A60C98_option_task,
-                      func_0885151C(D_089CC438, D_089ACF80[k]));
+                      func_0885151C((char *)D_089CC438, D_089ACF80[k]));
     } else {
         func_088920A8(D_08A631A8, 0x17, 0xD0, D_09A60C98_option_task,
-                      func_0885151C(D_089CC438, D_089ACF98));
+                      func_0885151C((char *)D_089CC438, D_089ACF98));
     }
 }

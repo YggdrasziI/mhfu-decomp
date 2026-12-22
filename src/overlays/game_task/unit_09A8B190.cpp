@@ -1,6 +1,7 @@
 /* unit_09A8B190: 0x09A8B190-0x09A8B2F0, overlay game_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A8B190_game_task.
  */
+#include "unk_game.h"
 
 /* func_09A8B190_game_task: C++ for the virtual call at vtable +0x6C. */
 
@@ -42,7 +43,7 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
 extern u16 func_088147C8(char *);
 extern void func_09A8BB90_game_task(Obj *);
@@ -53,7 +54,7 @@ s32 func_09A8B190_game_task(Obj *arg0) {
     if (*(s16 *)((char *)arg0 + 0x55A) >= 0x4B) {
     if (*(u32 *)((char *)arg0 + 0x480) & 0xF00000) {
         a = *(u16 *)((char *)arg0 + 0x49C) + 0x2000;
-        if (*(s8 *)(D_089CC438 + 0x6ADE4) == 1) {
+        if (D_089CC438->unk6ADE4 == 1) {
             a = a - (*(s32 *)((char *)arg0 + 0x1F4) - 0x4000 - func_088147C8(D_089CBBE4));
         }
         if (a < 0x6000) {

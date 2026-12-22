@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_08857E74 (ULES01213)
  *
@@ -17,7 +18,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef unsigned long long u64;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern s32 D_09A4F0C4;
 extern char *func_08857C38(char *);
@@ -43,7 +44,7 @@ s32 func_08857E74(char *arg0, char *arg1, u8 arg2) {
         if (v & 0x400000) r += 0x14;
         if (v & 0x20000000) r += 0x1E;
         if (v & 0x100000000ULL) r += 0x32;
-        p = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+        p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
         if (p != 0) {
             if (func_088D6A1C(p, 0xC0) == 1) r += 0x28;
         }

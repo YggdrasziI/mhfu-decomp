@@ -7,7 +7,7 @@
  * inline helper: written in place, the branch after its `||` test becomes a
  * branch-likely.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -204,7 +204,7 @@ typedef struct Obj {
 } Obj;
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
 extern s32 D_089CBFFC;
 extern char *D_08A631A0;
@@ -345,7 +345,7 @@ void func_09C62F48_game_sub(Obj *o) {
     case 7:
         if (o->b2B == 0xFF) return;
         if ((u8)func_08865BAC(o->owner) == 0) return;
-        if (*(u8 *)(D_089CC438 + 0x422) == 1) return;
+        if (D_089CC438->unk422 == 1) return;
         if ((s32)((*(s32 *)(owner + 0x111C) & 0x400) != 0) == 1) return;
         if ((u8)func_088DAC58(owner) == 1) {
             func_08865F24(o->owner, &vB0, o->b2A);
@@ -384,7 +384,7 @@ void func_09C62F48_game_sub(Obj *o) {
     }
     if (o->mode == 6) {
         if (o->b2B != 0xFF) {
-            if (*(u16 *)(D_089CC438 + 0x6AF0E) == 0x2E) {
+            if (D_089CC438->unk6AF0E == 0x2E) {
                 if ((u8)func_08865CB8(o->owner, 8, 10) != 1 || (*(u16 *)(o->owner + 0x324) != 0x731 && (*(u16 *)(o->owner + 0x324) != 0x732 || func_08864408(o->owner + 0x80, 0, 8.0f) != 0))) {
                     o->b2B = 0xFF;
                 }
@@ -802,12 +802,12 @@ rec++;                    continue;
             break;
         }
         if (cnt > 0) {
-            s32 k = D_09CE82D8_game_sub[snd++]; func_08852114(D_089CC438, k, rec, (f32)rec->timer);
+            s32 k = D_09CE82D8_game_sub[snd++]; func_08852114((char *)D_089CC438, k, rec, (f32)rec->timer);
         }
         { u16 t = rec->h34; t = rec->h32 + t; rec->h32 = t; }
         if (rec->h3A != 0) {
             if (eff != -1) {
-                func_088522CC(D_089CC438, D_09CE8D68_game_sub[eff++], rec->timer, &rec->col);
+                func_088522CC((char *)D_089CC438, D_09CE8D68_game_sub[eff++], rec->timer, &rec->col);
             }
         }
         if (rec->obj != 0) {

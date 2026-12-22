@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A6D318_game_task.
  */
+#include "unk_game.h"
 
 /* unit_09A6D318: overlay game_task.ovl (ULES01213)
  *
@@ -78,7 +79,7 @@ struct Obj {
 };
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
 extern VObj **D_09A4F060;
 
@@ -112,8 +113,8 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-#define G_B28 (*(u8 *)(D_089CC438 + 0x28))
-#define G_H1C (*(u16 *)(D_089CC438 + 0x1C))
+#define G_B28 (D_089CC438->unk28)
+#define G_H1C (D_089CC438->unk1C)
 
 void func_09A6D318_game_task(Obj *o) {
     Vec v;

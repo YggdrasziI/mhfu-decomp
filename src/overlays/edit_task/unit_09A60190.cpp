@@ -1,6 +1,7 @@
 /* unit_09A60190: module edit_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A60190_edit_task.
  */
+#include "unk_game.h"
 
 /* Character edit screen (state at +0x1C, yes/no cursor at +0x29): item choice,
  * name entry, colour step, reset, confirmation, then the next step at +0x4. */
@@ -35,7 +36,7 @@ extern "C" {
 extern char *D_089CBBE4;
 extern s32 D_089CBBEC;
 extern char *D_089CC01C;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C5C;
 extern char *D_08A62C60;
 extern s32 D_08A62C6C;
@@ -87,8 +88,8 @@ static inline bool busy(void) {
 }
 
 extern "C" void func_09A60190_edit_task(char *arg0) {
-    char *src = D_089CC438 + 0x4A0;
-    char *dst = D_089CC438 + 0x30;
+    char *src = (char *)D_089CC438 + 0x4A0;
+    char *dst = (char *)D_089CC438 + 0x30;
     s32 i;
 
     func_08815964(D_089CBBE4);
@@ -182,8 +183,8 @@ extern "C" void func_09A60190_edit_task(char *arg0) {
                 *(u8 *)(arg0 + 0x29) = 1;
                 *(u16 *)(*(char **)(arg0 + 0x60) + 0x320) = 0;
                 *(u16 *)(*(char **)(arg0 + 0x64) + 0x320) = 0;
-                func_08853C88(D_089CC438);
-                func_08856C94(D_089CC438);
+                func_08853C88((char *)D_089CC438);
+                func_08856C94((char *)D_089CC438);
                 if (*(u8 *)(arg0 + 0x90) != 0) {
                     SOUND(0x13);
                     STATE(arg0) = 0xA;
@@ -211,35 +212,35 @@ extern "C" void func_09A60190_edit_task(char *arg0) {
         }
         break;
     case 0xA:
-        func_0884FAC4(D_089CC438, 0x2C);
-        *(u16 *)(D_089CC438 + 0x677F2) = 2;
+        func_0884FAC4((char *)D_089CC438, 0x2C);
+        D_089CC438->unk677F2 = 2;
         if (*(u8 *)(arg0 + 0x39) != 0) {
             func_09A63568_edit_task(arg0);
-            func_0884FAC4(D_089CC438, 0x63);
-            func_0884FAC4(D_089CC438, 0);
-            func_0884FAC4(D_089CC438, 0x2C);
+            func_0884FAC4((char *)D_089CC438, 0x63);
+            func_0884FAC4((char *)D_089CC438, 0);
+            func_0884FAC4((char *)D_089CC438, 0x2C);
             func_09A65430_edit_task(arg0);
-            func_0884FAC4(D_089CC438, 0xEB);
-            if (func_0884FB38(D_089CC438, 2) == 0) {
-                func_08850724(D_089CC438, 2, 0xF2, 0);
-                func_08850724(D_089CC438, 3, 0xED, 0);
-                func_08850724(D_089CC438, 4, 0xEC, 0);
-                func_08850724(D_089CC438, 0, 0xEB, 0);
+            func_0884FAC4((char *)D_089CC438, 0xEB);
+            if (func_0884FB38((char *)D_089CC438, 2) == 0) {
+                func_08850724((char *)D_089CC438, 2, 0xF2, 0);
+                func_08850724((char *)D_089CC438, 3, 0xED, 0);
+                func_08850724((char *)D_089CC438, 4, 0xEC, 0);
+                func_08850724((char *)D_089CC438, 0, 0xEB, 0);
             }
-            func_0884FAFC(D_089CC438, 2);
-            func_088578A0(D_089CC438);
-            func_0884FAC4(D_089CC438, 0xCB);
+            func_0884FAFC((char *)D_089CC438, 2);
+            func_088578A0((char *)D_089CC438);
+            func_0884FAC4((char *)D_089CC438, 0xCB);
             func_09A65258_edit_task(arg0);
-            if (*(u16 *)(D_089CC438 + 0x4B8) >= 7) {
-                func_0884FAC4(D_089CC438, 0xEF);
+            if (D_089CC438->unk4B8 >= 7) {
+                func_0884FAC4((char *)D_089CC438, 0xEF);
             }
-            if (*(u16 *)(D_089CC438 + 0x4B8) >= 8) {
-                func_0884FAC4(D_089CC438, 0xEE);
+            if (D_089CC438->unk4B8 >= 8) {
+                func_0884FAC4((char *)D_089CC438, 0xEE);
             }
-            if (func_08857C98(D_089CC438 + 0x4A0, 0x340) != 0) {
+            if (func_08857C98((char *)D_089CC438 + 0x4A0, 0x340) != 0) {
                 func_0883D66C(D_089CBBEC, 0x340);
             }
-            if (func_08857C98(D_089CC438 + 0x4A0, 0x341) != 0) {
+            if (func_08857C98((char *)D_089CC438 + 0x4A0, 0x341) != 0) {
                 func_0883D66C(D_089CBBEC, 0x341);
             }
             func_09A662B0_edit_task(arg0);
@@ -257,11 +258,11 @@ extern "C" void func_09A60190_edit_task(char *arg0) {
     case 5:
         if (D_08A62C6C & 0x4000) {
             if (*(u8 *)(arg0 + 0x29) == 1) {
-                func_0884FAFC(D_089CC438, 0x2C);
-                *(u16 *)(D_089CC438 + 0x677F2) = 1;
+                func_0884FAFC((char *)D_089CC438, 0x2C);
+                D_089CC438->unk677F2 = 1;
             } else {
-                func_0884FAC4(D_089CC438, 0x2C);
-                *(u16 *)(D_089CC438 + 0x677F2) = 2;
+                func_0884FAC4((char *)D_089CC438, 0x2C);
+                D_089CC438->unk677F2 = 2;
             }
             func_09A61E28_edit_task(arg0, 1);
             STATE(arg0) = 0;
@@ -275,8 +276,8 @@ extern "C" void func_09A60190_edit_task(char *arg0) {
             SOUND(0x13);
             return;
         } else if (D_08A62C6C & 0x2000) {
-            func_0884FAC4(D_089CC438, 0x2C);
-            *(u16 *)(D_089CC438 + 0x677F2) = 2;
+            func_0884FAC4((char *)D_089CC438, 0x2C);
+            D_089CC438->unk677F2 = 2;
             func_09A61E28_edit_task(arg0, 1);
             STATE(arg0) = 0;
             {

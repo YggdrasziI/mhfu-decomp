@@ -1,6 +1,8 @@
 /* unit_09A9ADF8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A9ADF8_lobby_task.
  */
+#include "unk_game.h"
+
 typedef unsigned char u8;
 typedef signed short s16;
 typedef signed int s32;
@@ -12,13 +14,13 @@ typedef struct {
     s16 message;      /* 0x3C */
 } Talk;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u8 func_0884FB38(char *, s32);
 extern void func_09A9EDC8_lobby_task(Talk *, s32, s32);
 extern void func_09A9ED58_lobby_task(Talk *, s32, s32);
 
 void func_09A9ADF8_lobby_task(Talk *p, s32 a1, s32 a2) {
-    if (func_0884FB38(D_089CC438, 0x2B) == 0) {
+    if (func_0884FB38((char *)D_089CC438, 0x2B) == 0) {
         func_09A9EDC8_lobby_task(p, 0x2B, a2);
         func_09A9ED58_lobby_task(p, a1, a2);
         p->message = 0;
@@ -41,7 +43,7 @@ void func_09A9ADF8_lobby_task(Talk *p, s32 a1, s32 a2) {
             break;
         }
     } else {
-        switch (*(u8 *)(D_089CC438 + 0x44BD)) {
+        switch (D_089CC438->unk44BD) {
         case 0:
             p->message = 9;
             break;

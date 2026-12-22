@@ -1,6 +1,7 @@
 /* unit_09A79A60: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A79A60_lobby_task.
  */
+#include "unk_game.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -11,7 +12,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C60;
 extern s32 D_09A4F0C4;
 extern char *D_09B23A98_lobby_task;
@@ -32,9 +33,9 @@ void func_09A79A60_lobby_task(char *arg0) {
     s32 n;
     f32 range;
 
-    p = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+    p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     old = *(char **)(p + 0x2F4);
-    id = *(u16 *)(D_089CC438 + 0x6AF0E);
+    id = D_089CC438->unk6AF0E;
     list = 0;
     if (*(u8 *)(p + 0x299) == 0x1F) {
         return;
@@ -44,7 +45,7 @@ void func_09A79A60_lobby_task(char *arg0) {
         return;
     }
     if (*(u8 *)(arg0 + 8) == 1 || *(s32 *)arg0 != 0) {
-        if (*(u8 *)(D_089CC438 + 0x10) != 0 || *(u8 *)(D_08A62C60 + 0x74) == 1 || *(s32 *)arg0 != 0) {
+        if (D_089CC438->unk10 != 0 || *(u8 *)(D_08A62C60 + 0x74) == 1 || *(s32 *)arg0 != 0) {
             *(u8 *)(arg0 + 0x1F) = 1;
         }
         return;
@@ -76,7 +77,7 @@ void func_09A79A60_lobby_task(char *arg0) {
     for (i = 0; i < 4; i++) {
         o = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, i);
 
-        if (o != 0 && (*(s32 *)((char *)o + 4) & 1) && o->unk1E6 != *(u8 *)(D_089CC438 + 0x28) &&
+        if (o != 0 && (*(s32 *)((char *)o + 4) & 1) && o->unk1E6 != D_089CC438->unk28 &&
             func_09A7A508_lobby_task(arg0, o) != 0) {
             n += func_09A79DF0_lobby_task(arg0, p, o, &list, 300.0f, 0x238E);
         }

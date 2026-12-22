@@ -9,6 +9,7 @@
  *
  * Matching (100 %).
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -48,7 +49,7 @@ typedef struct Mgr {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
 extern Mgr *D_09A4F060;
 extern s32 D_09A4F06C;
@@ -70,7 +71,7 @@ void func_088CA558(List *arg0) {
     Rec *rec;
     s32 i;
 
-    if ((bool) (*(s32 *)(D_089CC438 + 0x6AF14) & 1) != 1) {
+    if ((bool) (D_089CC438->unk6AF14 & 1) != 1) {
         p = D_09A4F060->store->vfunc_28()->unk10;
         j = 0;
         if (D_09A4F060->store->vfunc_28()->count > 0) {
@@ -81,8 +82,8 @@ void func_088CA558(List *arg0) {
                 if (p == 0) {
                     goto done;
                 }
-                if ((bool) (*(s32 *)(D_089CC438 + 0x6AF14) & 1) == 0) {
-                    switch (*(u8 *)(D_089CC438 + 0x2E)) {
+                if ((bool) (D_089CC438->unk6AF14 & 1) == 0) {
+                    switch (D_089CC438->unk2E) {
                     case 6:
                     case 5:
                     case 7:
@@ -112,7 +113,7 @@ done:
     i = 0;
     if (arg0->vfunc_AC() > 0) {
         do {
-            if ((bool) (*(s32 *)(D_089CC438 + 0x6AF14) & 1) == 0 && (u8) func_0884FA5C(D_089CC438, 0) == 1) {
+            if ((bool) (D_089CC438->unk6AF14 & 1) == 0 && (u8) func_0884FA5C((char *)D_089CC438, 0) == 1) {
                 j = i + 1;
                 if (func_088855C4(D_08A62D8C, rec->unk4, 0xC0, j) != 0) {
                     func_08885494(D_08A62D8C, rec->unk4, 0xC0, j, 0);
@@ -120,7 +121,7 @@ done:
             } else if ((u8) func_088CDEDC(D_09A4F06C, rec->unk8, 1) == 0) {
                 if (rec->unk0 == 0) {
                     func_088C6BCC(D_09A4F060, rec->unk4, rec->unk8, 0, 0xC0, i + 1, rec->unk10, rec->unkC);
-                } else if (*(u16 *)(D_089CC438 + 0x1C) % rec->unk0 == 0) {
+                } else if (D_089CC438->unk1C % rec->unk0 == 0) {
                     func_08883B54(D_08A62D8C, rec->unk4, rec->unk8, 0, 0xC0, i + 1, rec->unk10, rec->unkC, 0, 0, 0);
                 }
                 if (rec->unk0 != 0 && rec->unk8 != 0x50) {

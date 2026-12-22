@@ -4,7 +4,7 @@
  * the owner (VFPU distance, normalize and atan2 in asm blocks). Structure
  * and member names are hypotheses read from the code.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -44,7 +44,7 @@ typedef struct Ent {
 } Ent;
 
 extern char *D_09D19760_game_sub;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern Ent *func_09C33980_game_sub(char *p, s32 n);
 extern u8 func_09C94EA0_game_sub(char *self, u16 id, s8 k);
 
@@ -227,7 +227,7 @@ Ent *func_09C94F68_game_sub(char *self, s32 mode) {
         if (e->unk2B != 0) {
             continue;
         }
-        if ((s32)(e->sub->unk1E6 == *(u8 *)(D_089CC438 + 0x28)) != 1) {
+        if ((s32)(e->sub->unk1E6 == D_089CC438->unk28) != 1) {
             continue;
         }
         if (func_09C94EA0_game_sub(self, e->sub->unk694, *(s8 *)(s + 0x60)) == 0) {

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between other units.
  */
+#include "unk_game.h"
 
 /* func_088C95B0: VFPU identity matrix (asm block) with a translation. */
 
@@ -19,7 +20,7 @@ typedef struct Ent {
     float pos[3];
 } Ent;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern Ent *func_088DCEBC(s32, s32);
 extern void func_08862354(char *, char *);
@@ -40,7 +41,7 @@ void func_088C95B0(char *arg0, char *arg1, Box *arg2, s32 arg3) {
     Ent *c;
     float x, y, z;
 
-    c = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+    c = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     if (c != 0) {
         if (c->pos[0] < arg2->min[0] || arg2->max[0] < c->pos[0] ||
             c->pos[1] < arg2->min[1] || arg2->max[1] < c->pos[1] ||

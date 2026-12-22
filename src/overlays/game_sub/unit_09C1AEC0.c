@@ -1,6 +1,7 @@
 /* unit_09C1AEC0: 0x09C1AEC0-0x09C1B318, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1AEC0_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09C1AEC0_game_sub (game_sub.ovl, ULES01213), 0x09C1AEC0-0x09C1B314.
  * When the word at +0x696F4 of D_089CC438 is 1, fills the five slots of a0
@@ -35,7 +36,7 @@ typedef struct {
     Ent ent[9];
 } Obj;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern s32 D_09CFBBC8_game_sub;
 extern s8 D_09CCFED8_game_sub[][13];
@@ -110,13 +111,13 @@ void func_09C1AEC0_game_sub(Obj *a0)
     s32 m;
     s32 off;
 
-    if (*(s32 *)(D_089CC438 + 0x696F4) == 1) {
+    if (D_089CC438->unk696F4 == 1) {
         mask = 0;
         i = 0;
         off = 0;
         e = a0->ent;
         for (; i < 5; i++, off += 0x70, e++) {
-            g = D_089CC438;
+            g = (char *)D_089CC438;
             p = g + off + 0x696FC;
             if (*p == 0) {
                 continue;
@@ -191,7 +192,7 @@ void func_09C1AEC0_game_sub(Obj *a0)
         {
             u32 t;
             for (t = 0; t < 3; t++) {
-                g = D_089CC438;
+                g = (char *)D_089CC438;
                 if (*(s8 *)(g + t * 0x70 + 0x69BEC) != 0) {
                     a0->ent[t + 5].unk8 = *(u8 *)(g + t + 0x6A19D);
                     a0->ent[t + 5].unk4 = n;

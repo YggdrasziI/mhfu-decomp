@@ -1,6 +1,7 @@
 /* unit_09AC8130: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AC8130_lobby_task.
  */
+#include "unk_game.h"
 #pragma exceptions off
 #pragma optimize_for_size off
 
@@ -222,7 +223,7 @@ static inline s32 heading(Vec *p, Vec *q) {
 extern "C" {
 
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern Talk *D_09B22D70_lobby_task;
 extern s32 D_09A4F0C4;
 extern VObj *func_088DCEBC(s32, s32);
@@ -245,7 +246,7 @@ void func_09AC8130_lobby_task(Actor *self) {
     Vec to;
 
     self->unk482 = 1;
-    p = func_088DCEBC(D_09A4F0C4, U8(D_089CC438, 0x28));
+    p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     switch (self->unk1D5) {
     case 0:
         self->unk488 = 1.0f;
@@ -300,7 +301,7 @@ void func_09AC8130_lobby_task(Actor *self) {
         self->unk1F4 += (s16)(u16)(heading(&to, &self->unk200) - self->unk1F4) / 5;
         break;
     }
-    if (func_0884FB38(D_089CC438, 0x1D) == 0) {
+    if (func_0884FB38((char *)D_089CC438, 0x1D) == 0) {
         draw_help(t);
     }
 }

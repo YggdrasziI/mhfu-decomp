@@ -4,6 +4,7 @@
  * Owns the jump table jtbl_09C0E1C8_game_task (0x09C0E1C8, 19 words; the
  * zero word at 0x09C0E214 after it stays in data).
  */
+#include "unk_game.h"
 
 /* func_09B152D8_game_task (game_task.ovl, ULES01213)
  *
@@ -86,7 +87,7 @@ struct VObj {
 #define UH(p, o) (*(u16 *)((char *)(p) + (o)))
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 
@@ -314,21 +315,21 @@ extern "C" void func_09B152D8_game_task(VObj *p) {
     case 16:
         break;
     }
-    if (UH(D_089CC438, 0x6AF12) == 0x277D && p->b1E8 == 0x1B &&
-        (u8)func_0884FB38(D_089CC438, 0x141) == 0) {
+    if (D_089CC438->unk6AF12 == 0x277D && p->b1E8 == 0x1B &&
+        (u8)func_0884FB38((char *)D_089CC438, 0x141) == 0) {
         if (conv_id(p->h29A) == 0x75) {
             id = p->h29A;
-            if (id == UH(D_089CC438, 0x6AF0E) && B(D_089CC438, 0x422) == 1 && p->b298 != 6) {
+            if (id == D_089CC438->unk6AF0E && D_089CC438->unk422 == 1 && p->b298 != 6) {
                 p->v88(6, 2, 1);
             }
         }
         goto skip;
     }
-    if (UH(D_089CC438, 0x6AF12) == 0x2778 && p->b1E8 == 0x4D &&
-        (u8)func_0884FB38(D_089CC438, 0x142) == 0) {
+    if (D_089CC438->unk6AF12 == 0x2778 && p->b1E8 == 0x4D &&
+        (u8)func_0884FB38((char *)D_089CC438, 0x142) == 0) {
         if (conv_id(p->h29A) == 0x64) {
             id = p->h29A;
-            if (id == UH(D_089CC438, 0x6AF0E) && B(D_089CC438, 0x422) == 1 && p->b298 != 6) {
+            if (id == D_089CC438->unk6AF0E && D_089CC438->unk422 == 1 && p->b298 != 6) {
                 p->v88(6, 3, 1);
             }
         }

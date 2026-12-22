@@ -9,6 +9,7 @@
  * (notes/COMPILER.md, "VFPU in asm blocks") and passes them to
  * func_088C5764.
  */
+#include "unk_game.h"
 
 typedef unsigned short u16;
 typedef short s16;
@@ -48,7 +49,7 @@ typedef struct Obj {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C7C;
 extern Mgr **D_09A4F060;
 extern Entry *func_08869570(char *, s32);
@@ -94,8 +95,8 @@ void func_088CB004(Obj *arg0) {
     }
 
     e = 0;
-    if ((s32)((*(s32 *)(D_089CC438 + 0x6AF14) & 1) != 0) != 1) {
-        e = func_08869570(D_08A62C7C, *(u16 *)(D_089CC438 + 0x6AF0E));
+    if ((s32)((D_089CC438->unk6AF14 & 1) != 0) != 1) {
+        e = func_08869570(D_08A62C7C, D_089CC438->unk6AF0E);
     }
     if (e != 0) {
         if (e->x != -1.0f) do {
@@ -103,7 +104,7 @@ void func_088CB004(Obj *arg0) {
                 (arg0->unk1C0 & 0x7F) == 0) {
                 vec_set(a, e->x, e->y + 65.0f, e->z, 0.0f);
                 vec_set(b, 64.0f, 64.0f, 64.0f, 0.0f);
-                switch (*(u16 *)(D_089CC438 + 0x6AF0E)) {
+                switch (D_089CC438->unk6AF0E) {
                 case 0x82:
                 case 0x103:
                     func_088C5764(D_09A4F060, 4, (*D_09A4F060)->vfunc_28()->unk26, a, b);

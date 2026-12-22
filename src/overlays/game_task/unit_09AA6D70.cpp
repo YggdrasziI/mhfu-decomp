@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AA6D70_game_task.
  */
+#include "unk_game.h"
 
 /* func_09AA6D70_game_task (game_task.ovl, ULES01213): C++ for the virtual
  * calls at vtable +0x6C. */
@@ -66,7 +67,7 @@ struct Obj : ObjBase {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C7C;
 extern char *D_08A62D8C;
 
@@ -215,7 +216,7 @@ void func_09AA6D70_game_task(Obj *o, s32 a1) {
     u32 none;
     u16 k;
 
-    if ((s32)(o->f1E6 == *(u8 *)(D_089CC438 + 0x28)) == 0) {
+    if ((s32)(o->f1E6 == D_089CC438->unk28) == 0) {
         return;
     }
     if (((u8)func_09AA6B88_game_task(o) || (u8)func_09AA6C70_game_task(o)) && (u8)a1 != 2) {
@@ -241,7 +242,7 @@ void func_09AA6D70_game_task(Obj *o, s32 a1) {
             break;
         case 3:
             if ((u8)a1 == 2) {
-                e = func_08856884(D_089CC438, o->f648);
+                e = func_08856884((char *)D_089CC438, o->f648);
                 switch (*e) {
                 case 0x90:
                 case 0x91:
@@ -253,7 +254,7 @@ void func_09AA6D70_game_task(Obj *o, s32 a1) {
                     d.w = 0.0f;
                     o->f320 = (u16)(s32)(0.5f + 65536.0f * vec_yaw(&d) / 6.2831855f) - 0x4000;
                     none = 0xFFFF;
-                    o->f694 = *func_08856884(D_089CC438, o->f648);
+                    o->f694 = *func_08856884((char *)D_089CC438, o->f648);
                     o->vfunc_6C(0, 0x51, 0);
                     break;
                 case 0x94:
@@ -267,13 +268,13 @@ void func_09AA6D70_game_task(Obj *o, s32 a1) {
             break;
         case 4:
             if ((u8)a1 == 2) {
-                e = func_08856884(D_089CC438, o->f648);
+                e = func_08856884((char *)D_089CC438, o->f648);
                 switch (*e) {
                 case 0x94:
                 case 0x95:
                 case 0x96:
                 case 0x4CA:
-                    o->f694 = *func_08856884(D_089CC438, o->f648);
+                    o->f694 = *func_08856884((char *)D_089CC438, o->f648);
                     o->vfunc_6C(0, 0x52, 0);
                     break;
                 case 0x90:

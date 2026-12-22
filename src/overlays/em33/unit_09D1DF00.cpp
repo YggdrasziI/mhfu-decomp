@@ -1,6 +1,8 @@
 /* unit_09D1DF00: module em33 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1DF00_em33.
  */
+#include "unk_game.h"
+
 /* Update step (meaning is a hypothesis): dispatches on the code returned
  * by func_09AC7908 (jump table jtbl_09D266E8_em33, 19 words) to virtual
  * slot 0x88, then a quest check on D_089CC438 with the id mapping of
@@ -50,7 +52,7 @@ struct VObj {
 #define UH(p, o) (*(u16 *)((char *)(p) + (o)))
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09A4F060;
 extern u16 D_09CE4808[];
 extern u16 D_09CE5008[];
@@ -158,11 +160,11 @@ extern "C" void func_09D1DF00_em33(VObj *p) {
     case 18:
         break;
     }
-    switch (UH(D_089CC438, 0x6AF12)) {
+    switch (D_089CC438->unk6AF12) {
     case 0x28A2:
-        if ((u8)func_0884FB38(D_089CC438, 0x153) == 0) {
-            if (conv_id(p->h29A) == 0x6D && p->h29A == UH(D_089CC438, 0x6AF0E)) {
-                if (B(D_089CC438, 0x422) == 1 && p->b298 != 6) {
+        if ((u8)func_0884FB38((char *)D_089CC438, 0x153) == 0) {
+            if (conv_id(p->h29A) == 0x6D && p->h29A == D_089CC438->unk6AF0E) {
+                if (D_089CC438->unk422 == 1 && p->b298 != 6) {
                     p->v88(6, 1, 1);
                 }
             }

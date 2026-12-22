@@ -1,7 +1,7 @@
 /* unit_09ABA240: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ABA240_lobby_task.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 #pragma opt_strength_reduction off
 
@@ -33,7 +33,7 @@ typedef struct Obj {
     u8 vis[0x20];
 } Obj;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u8 D_0899C9B8[];
 extern char *D_09CFB898;
 extern const u8 D_09B08650_lobby_task[];
@@ -46,16 +46,16 @@ extern void func_0885821C(float *, void *, int);
 extern s32 func_09C1B720(char *, s32);
 
 static inline s16 get_group(char *rec) {
-    if (*(u8 *)(D_089CC438 + 0x6A19C) == 2) {
+    if (D_089CC438->unk6A19C == 2) {
         if (*(u8 *)(rec + 0x2C) == 1) {
             return 0xC;
         }
         return 0xD;
     }
     if (*(u8 *)(rec + 0x2C) == 1) {
-        return func_08858184(D_089CC438, rec) + 6;
+        return func_08858184((char *)D_089CC438, rec) + 6;
     }
-    return func_08858184(D_089CC438, rec) + 9;
+    return func_08858184((char *)D_089CC438, rec) + 9;
 }
 
 #define MODEL (*(char **)(a0 + 0x50))
@@ -123,7 +123,7 @@ void func_09ABA240_lobby_task(char *a0, Hdr *a1) {
         return;
     }
     if (*(u8 *)(a0 + 0x480) == 0x20) {
-        rec = D_089CC438 + *(u16 *)(a0 + 0x1E6) * 0x70 + 0x69BEC;
+        rec = (char *)D_089CC438 + *(u16 *)(a0 + 0x1E6) * 0x70 + 0x69BEC;
         if ((u32)(*(s32 *)(*(char **)(a0 + 0x4E0) + 0xC) - 0xAB) < 2) {
             n = (u8)func_08862748(MODEL, 1);
             p = func_08862768(MODEL, 1, 0);
@@ -150,7 +150,7 @@ void func_09ABA240_lobby_task(char *a0, Hdr *a1) {
             }
         }
         p = func_08862768(MODEL, 1, 0);
-        switch (*(u8 *)(D_089CC438 + 0x6A19C)) {
+        switch (D_089CC438->unk6A19C) {
         case 0:
             *(u8 *)(a0 + 0x301) = 1;
             *(u8 *)(MATS + p[5] * 16 + 3) = 0;
@@ -187,10 +187,10 @@ void func_09ABA240_lobby_task(char *a0, Hdr *a1) {
             ((u8 *)(a0 + 0x2FF))[id] = 1;
             p = func_08862768(MODEL, id, 0);
             e = (u8 *)(MATS + p[1] * 16);
-            sel = func_08857D88(D_089CC438, rec);
-            func_0885821C((float *)&f0, D_089CC438, sel);
+            sel = func_08857D88((char *)D_089CC438, rec);
+            func_0885821C((float *)&f0, (char *)D_089CC438, sel);
             *(s32 *)(e + 0) = f0;
-            func_0885821C((float *)&f1, D_089CC438, sel);
+            func_0885821C((float *)&f1, (char *)D_089CC438, sel);
             *(s32 *)(e + 4) = f1;
             break;
         }

@@ -1,4 +1,5 @@
 /* em14 0x09D1A208: monster state init. */
+#include "unk_game.h"
 #include "unk_objects.h"
 
 typedef signed char s8;
@@ -11,7 +12,7 @@ typedef float f32;
 
 #pragma optimize_for_size off
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 extern void func_09AD3108(UnkObj_A *p, s32 bit);
 extern void func_09AC8EE0(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
@@ -24,7 +25,7 @@ void func_09D1A208_em14(UnkObj_A *p) {
     func_09AD3108(p, 3);
     func_09AD3108(p, 4);
     func_09AD3108(p, 8);
-    if (*(u16 *)(D_089CC438 + 0x6AF12) == 0) {
+    if (D_089CC438->unk6AF12 == 0) {
         p->unk1F4 = 0x8000;
         p->unk200 = 5000.0f + 1500.0f * (f32)(u32)*(u8 *)((char *)p + 0x1E4);
         p->unk204 = 0.0f;

@@ -11,7 +11,7 @@
  * bytes of padding). func_08891474's third parameter is s16 here: with s32
  * its load is scheduled first.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -23,7 +23,7 @@ typedef unsigned short u16;
 extern "C" {
 
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_08A631A8;
 extern char *D_08A62C7C;
@@ -77,7 +77,7 @@ void func_0887A34C(char *arg0) {
     g[0x534] = 9;
     func_08890E08(D_08A631A8, 0);
     func_08825DA8(g);
-    obj = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+    obj = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     func_08879488(arg0);
     func_08890E38(D_08A631A8, 0);
     func_08890DE8(D_08A631A8, 0x10, 0x10);
@@ -125,9 +125,9 @@ void func_0887A34C(char *arg0) {
     s16 dx2[7] = {0, 0, 0, 0, 0, 0x1C, 0};
     s32 x2 = dx2[sel] + 0xF4;
     func_0887D02C(x2, 0xF, func_09A63198(D_09A44C5C, D_089B53C8), 0x10);
-    func_088912BC(D_08A631A8, x2, 0xF, (s32) (D_089CC438 + 0x4A0));
+    func_088912BC(D_08A631A8, x2, 0xF, (s32) ((char *)D_089CC438 + 0x4A0));
     func_0887D02C(0xF4, 0xB2, func_09A63198(D_09A44C5C, D_089B53E0), 0x10);
-    func_08891474(D_08A631A8, 0xF4, 0xB2, &D_089A891C, *(s32 *)(D_089CC438 + 0x696EC));
+    func_08891474(D_08A631A8, 0xF4, 0xB2, &D_089A891C, *(s32 *)((char *)D_089CC438 + 0x696EC));
 }
 
 }

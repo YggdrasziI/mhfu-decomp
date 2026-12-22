@@ -1,3 +1,4 @@
+#include "unk_game.h"
 #pragma optimize_for_size off
 /* unit_09AFB0D0: 0x09AFB0D0-0x09AFB4F8, overlay game_task.ovl (ULES01213)
  *
@@ -145,7 +146,7 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
     return r;
 }
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern s8 D_089AA1D2;
 extern s32 D_08A62D8C;
@@ -170,7 +171,7 @@ void func_09AFB0D0_game_task(char *p) {
     Vec d;
 
     s = p + 0x7A0;
-    o = func_088DCEBC(D_09A4F0C4, D_089CC438[0x28]);
+    o = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     switch (((u8 *)p)[0x1D5]) {
     case 0:
         p[0x1D5] = ((u8 *)p)[0x1D5] + 1;

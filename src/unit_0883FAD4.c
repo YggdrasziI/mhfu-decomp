@@ -4,11 +4,12 @@
  *
  * Owns the jump table jtbl_0893115C (0x0893115C, 0x2C bytes).
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef unsigned char u8;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 
 extern int func_08890E08(char *, s32);
@@ -37,8 +38,8 @@ void func_0883FAD4(char *arg0) {
     *(u8 *)(arg0 + 0x534) = 10;
     func_08890E08(D_08A631A8, 1);
     func_08825DA8(arg0);
-    if (func_088567B4(D_089CC438) == 1) {
-        if ((s32)((*(s32 *)(D_089CC438 + 0x6AF14) & 0x100) != 0) == 1) {
+    if (func_088567B4((char *)D_089CC438) == 1) {
+        if ((s32)((D_089CC438->unk6AF14 & 0x100) != 0) == 1) {
             if (*(u8 *)(arg0 + 0x52D) != 0) {
                 if (*(u8 *)(arg0 + 0x57C) == 1 && *(u8 *)(arg0 + 0x57D) == 4) {
                     func_08896484(arg0);
@@ -47,7 +48,7 @@ void func_0883FAD4(char *arg0) {
             func_0889645C(arg0);
         }
     } else if (*(u8 *)(arg0 + 0x604) != 0) {
-        if ((s32)((*(s32 *)(D_089CC438 + 0x6AF14) & 0x100) != 0) == 0) {
+        if ((s32)((D_089CC438->unk6AF14 & 0x100) != 0) == 0) {
             func_08842EE8(arg0);
         }
     } else if (*(u8 *)(arg0 + 0x52F) != 0) {

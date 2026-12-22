@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_0886BEA4: returns an entry of an offset table relative to a base
  * pointer, or the result of func_09A8A4B0 when a global flag bit is set.
@@ -11,7 +12,7 @@
 typedef int s32;
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern void *D_09B23820;
 s32 func_09A8A4B0(void *);
@@ -26,7 +27,7 @@ typedef struct {
 
 extern "C" s32 func_0886BEA4(T *p, s32 idx)
 {
-    if ((bool)(*(s32 *)(D_089CC438 + 0x6AF14) & 1) != false) {
+    if ((bool)(D_089CC438->unk6AF14 & 1) != false) {
         return func_09A8A4B0(D_09B23820);
     }
     s32 *t = p->tbl;

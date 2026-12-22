@@ -1,6 +1,7 @@
 /* unit_09C23E60: 0x09C23E60-0x09C240A0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C23E60_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09C23E60_game_sub */
 #pragma optimize_for_size off
@@ -14,7 +15,7 @@ typedef float f32;
 typedef union { f32 w[5]; struct { s16 x; u16 y; s16 a, b, c, f, g, h, i, j; } s; } Box;
 typedef struct { s16 w[6]; s16 x; u16 y; u16 h; s16 r[11]; } Out;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_08A631A8;
 extern char *D_089CBBEC;
@@ -48,7 +49,7 @@ void func_09C23E60_game_sub(char *arg0) {
     buf[1] = 0;
     buf[0] = 0;
     if (*(u8 *)(arg0 + 0x153) == 3) {
-        u8 k = *(u8 *)(D_089CC438 + 0x6A19C);
+        u8 k = D_089CC438->unk6A19C;
         for (i = 0; i < *(u8 *)(arg0 + 0x161); i++) {
             buf[i] = (i == k) ? 5 : 0;
         }

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_08869904 (0x08869904-0x0886A054): clears and sets up many fields of arg0 (role unknown). */
 
@@ -22,7 +23,7 @@ typedef struct {
     s16 d[90];
 } S134;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_089CBBEC;
 extern char *D_08A62CB4;
@@ -69,7 +70,7 @@ void func_08869904(char *arg0) {
     char *p;
     char *q;
 
-    D_089CC438[0x2E] = 2;
+    D_089CC438->unk2E = 2;
     func_0886CA74(arg0);
     func_0886E23C(arg0);
     func_0886BE34(arg0);
@@ -125,11 +126,11 @@ void func_08869904(char *arg0) {
     arg0[0x5AC] = 0;
     *(s32 *)(arg0 + 0x5B8) = 0;
     *(s32 *)(arg0 + 0x5BC) = 0;
-    arg0[0x85 + *(u8 *)(D_089CC438 + 0x28) * 2] = func_0884FCB0(D_089CC438);
-    D_089CC438[0x24] = 0;
-    D_089CC438[0x25] = 0;
-    D_089CC438[0x26] = 0;
-    D_089CC438[0x27] = 0;
+    arg0[0x85 + D_089CC438->unk28 * 2] = func_0884FCB0((char *)D_089CC438);
+    ((char *)D_089CC438)[0x24] = 0;
+    ((char *)D_089CC438)[0x25] = 0;
+    ((char *)D_089CC438)[0x26] = 0;
+    ((char *)D_089CC438)[0x27] = 0;
     for (i = 0; i < 5; i++) {
         *(s16 *)(arg0 + 0x6C + i * 4) = 0;
         *(s8 *)(arg0 + 0x6E + i * 4) = 0;
@@ -149,7 +150,7 @@ void func_08869904(char *arg0) {
     *(char **)(arg0 + 0x50) = base;
     *(char **)(arg0 + 0x4C) = base;
     *(s32 *)(arg0 + 0x68) = **(s32 **)(arg0 + 0x4C) + *(s32 *)(arg0 + 0x50);
-    D_089CC438[0x6AF10] = *(s8 *)(*(char **)(arg0 + 0x68) + 0x1C);
+    D_089CC438->unk6AF10 = *(s8 *)(*(char **)(arg0 + 0x68) + 0x1C);
     func_0886A0B4(arg0, 0xFF);
     *(s32 *)(arg0 + 0x10) = func_0886A35C(arg0, 1);
     arg0[0x83] = (*(s32 *)(arg0 + 0x10) - 1) / 9000;
@@ -171,9 +172,9 @@ void func_08869904(char *arg0) {
     arg0[0x116] = *(s8 *)(base + 0x49);
     func_08872BFC(arg0, arg0 + 0x7C0);
     if (func_088698EC(arg0) == 1) {
-        D_089CC438[0x41A] = 1;
+        D_089CC438->unk41A = 1;
     } else {
-        D_089CC438[0x41A] = 0;
+        D_089CC438->unk41A = 0;
     }
     arg0[0x12D] = *(s8 *)(base + 0x46);
     arg0[0x12E] = *(s8 *)(base + 0x47);
@@ -189,9 +190,9 @@ void func_08869904(char *arg0) {
     func_0886A444(arg0);
     func_0886D4D8(arg0);
     func_08895EA0(D_089CBBEC);
-    if (func_08855410(D_089CC438) != 0) {
-        p = D_089CC438 + 0x4A0;
-        memcpy(D_089CC438 + 0x6ADFC, p + 0x3F28, 0x60);
+    if (func_08855410((char *)D_089CC438) != 0) {
+        p = (char *)D_089CC438 + 0x4A0;
+        memcpy((char *)D_089CC438 + 0x6ADFC, p + 0x3F28, 0x60);
         for (i = 0; i < 24; i++) {
             *(s16 *)(p + 0x3F2A + i * 4) = 0;
             *(s16 *)(p + 0x3F28 + i * 4) = 0;
@@ -201,8 +202,8 @@ void func_08869904(char *arg0) {
         func_08872E48(arg0, i);
     }
     q = D_08A62CB4;
-    *(s32 *)(q + 0x104) = *(s32 *)(D_089CC438 + 0x696F0);
-    *(s32 *)(q + 0x108) = *(s32 *)(D_089CC438 + 0x696E8);
+    *(s32 *)(q + 0x104) = D_089CC438->unk696F0;
+    *(s32 *)(q + 0x108) = D_089CC438->unk696E8;
     func_08873554(arg0, arg0 + 0x404);
     arg0[0x767] = 1;
     if (func_08873488(D_08A62C7C) != 0) {

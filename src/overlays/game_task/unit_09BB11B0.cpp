@@ -2,7 +2,7 @@
  * Bounds (hypothesis): one function, func_09BB11B0_game_task.
  * Owns the jump table jtbl_09C10B08_game_task (42 words, 0xA8 bytes).
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
@@ -75,7 +75,7 @@ struct Vec4 {
 extern "C" {
 
 extern u8 D_09C0BCF8_game_task[];
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern s32 D_09A4F0C4;
 extern char *D_09C18FD0_game_task;
@@ -95,7 +95,7 @@ extern void func_09C60CA0(Obj *, s32, s32, s32, s32, f32);
 extern Obj *func_088DCEBC(s32, s32);
 
 static inline s32 is_local(Obj *o) {
-    return o->h1E6 == *(u8 *)(D_089CC438 + 0x28);
+    return o->h1E6 == D_089CC438->unk28;
 }
 
 /* Add to the timer of effect n, up to max. */
@@ -908,12 +908,12 @@ void func_09BB11B0_game_task(Obj *o, u8 item, u8 quiet) {
         func_088D2B90(o, &pos, 3);
         if (big == 1) {
             func_09B64140_game_task(D_09C18FD0_game_task, o, &pos, 13);
-            if (o->h29A == *(u16 *)(D_089CC438 + 0x6AF0E)) {
+            if (o->h29A == D_089CC438->unk6AF0E) {
                 func_09C79288(&pos, 4, 0, 0.5f);
             }
         } else {
             func_09B64140_game_task(D_09C18FD0_game_task, o, &pos, 49);
-            if (o->h29A == *(u16 *)(D_089CC438 + 0x6AF0E)) {
+            if (o->h29A == D_089CC438->unk6AF0E) {
                 func_09C79288(&pos, 4, 0, 1.0f / 3.0f);
             }
         }

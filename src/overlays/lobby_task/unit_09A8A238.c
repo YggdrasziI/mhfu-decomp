@@ -1,6 +1,8 @@
 /* unit_09A8A238: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A8A238_lobby_task.
  */
+#include "unk_game.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -8,7 +10,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 u8 func_09A8A238_lobby_task(char *o, s8 idx) {
     switch (idx) {
@@ -19,42 +21,42 @@ u8 func_09A8A238_lobby_task(char *o, s8 idx) {
     case 2:
         return 1;
     case 3:
-        if (*(u8 *)(D_089CC438 + 0x44BC) >= 1) {
+        if (D_089CC438->unk44BC >= 1) {
             return 1;
         }
         break;
     case 4:
-        if (*(u8 *)(D_089CC438 + 0x44BC) >= 2) {
+        if (D_089CC438->unk44BC >= 2) {
             return 1;
         }
         break;
     case 5:
-        if (*(u8 *)(D_089CC438 + 0x44BC) >= 3) {
+        if (D_089CC438->unk44BC >= 3) {
             return 1;
         }
         break;
     case 6:
-        if (*(u8 *)(D_089CC438 + 0x44BC) >= 4) {
+        if (D_089CC438->unk44BC >= 4) {
             return 1;
         }
         break;
     case 7:
-        if (*(u8 *)(D_089CC438 + 0x44BC) >= 5) {
+        if (D_089CC438->unk44BC >= 5) {
             return 1;
         }
         break;
     case 8:
-        if (*(u8 *)(D_089CC438 + 0x44BC) >= 6) {
+        if (D_089CC438->unk44BC >= 6) {
             return 1;
         }
         break;
     case 9:
-        if (*(u8 *)(D_089CC438 + 0x44BC) >= 7) {
+        if (D_089CC438->unk44BC >= 7) {
             return 1;
         }
         break;
     case 10:
-        if (*(u8 *)(D_089CC438 + 0x44BC) >= 8) {
+        if (D_089CC438->unk44BC >= 8) {
             return 1;
         }
         break;

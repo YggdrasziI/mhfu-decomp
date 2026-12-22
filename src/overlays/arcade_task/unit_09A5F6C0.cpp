@@ -1,6 +1,7 @@
 /* unit_09A5F6C0: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F6C0_arcade_task.
  */
+#include "unk_game.h"
 
 /* Loading step: one resource per state, then picks the next step. */
 
@@ -98,7 +99,7 @@ extern Mgr *D_089CC434;
 extern s32 D_09A0B540;
 extern u16 D_089B7F0A;
 extern char *D_089CC01C;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62D8C;
 extern char *D_08A62D94;
 extern char *D_08A631A0;
@@ -232,8 +233,8 @@ extern "C" void func_09A5F6C0_arcade_task(C *self) {
             }
             func_088B97A0(D_089CC434);
             func_09A6BDF8_arcade_task(self);
-            flags = (s32 *)(D_089CC438 + 0x6AF14);
-            if ((s32)((*flags & 4) != 0) == 0 || *(u8 *)(D_089CC438 + 0x6AEA4) != 0) {
+            flags = (s32 *)((char *)D_089CC438 + 0x6AF14);
+            if ((s32)((*flags & 4) != 0) == 0 || D_089CC438->unk6AEA4 != 0) {
                 {
                     PMF pm = &C::func_09A5FE58_arcade_task;
                     if (pm) {
@@ -241,7 +242,7 @@ extern "C" void func_09A5F6C0_arcade_task(C *self) {
                     }
                 }
                 self->stateNext = 0;
-                *(u8 *)(D_089CC438 + 0x6AEA4) = 0;
+                D_089CC438->unk6AEA4 = 0;
             } else if ((s32)((*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0) {
                 if ((s32)((*flags & 0x100) != 0) == 0) {
                     {
@@ -269,13 +270,13 @@ extern "C" void func_09A5F6C0_arcade_task(C *self) {
                     }
                 }
                 self->stateNext = 7;
-                *(s32 *)(D_089CC438 + 0x6AF14) |= 0x80;
+                D_089CC438->unk6AF14 |= 0x80;
                 func_09C2B730(D_09CFBC28, 1, func_09A6E348_arcade_task(self, D_089B7F0A), 0x12);
             }
             func_0884D790(D_089CC01C, 0x10, 0);
             self->b98 = 0;
             self->b97 = 0;
-            if ((s32)((*(s32 *)(D_089CC438 + 0x6AF14) & 4) != 0) != 0) {
+            if ((s32)((D_089CC438->unk6AF14 & 4) != 0) != 0) {
                 self->bA1 = 0;
             } else {
                 self->bA1 = 1;

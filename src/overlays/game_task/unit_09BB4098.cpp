@@ -1,7 +1,7 @@
 /* unit_09BB4098: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BB4098_game_task.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -75,7 +75,7 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09C18FD0_game_task;
 extern void func_09A6F4C0_game_task(Obj *, s32, s16, s16);
 extern void func_088D5C74(Obj *, s32, s32, s32);
@@ -154,7 +154,7 @@ void func_09BB4098_game_task(Obj *p, s32 mode) {
                 p->f200 += out.x;
                 p->f208 += out.z;
             }
-            if ((s32)(p->h1E6 == B(D_089CC438, 0x28)) == 1) {
+            if ((s32)(p->h1E6 == D_089CC438->unk28) == 1) {
                 if (p->b1D7 == 0xFF) {
                     if ((u8)in_range(p->anim, 78.0f, 100.0f)) {
                         p->b1D7 = func_09BB4850_game_task(p);

@@ -1,6 +1,7 @@
 /* unit_09BB6C98: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BB6C98_game_task.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -15,12 +16,12 @@ typedef unsigned short u16;
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern void func_09A8B328_game_task(char *, u16, u16);
 extern void func_088D5EF0(char *, s8);
 
 static inline s32 is_self_s(char *p) {
-    return U16(p, 0x1E6) == U8(D_089CC438, 0x28);
+    return U16(p, 0x1E6) == D_089CC438->unk28;
 }
 
 static inline u8 guard(char *p) {
@@ -50,7 +51,7 @@ void func_09BB6C98_game_task(char *p, s32 kind) {
         if (guard(p) != 0 && (bool)(U32(p, 0x111C) & 8) != 1) {
             if (x & 0x50) {
                 d = 5;
-                if (S8(D_089CC438, 0x6ADE2) == 1 || S8(D_089CC438, 0x6ADE2) == 2) {
+                if (D_089CC438->unk6ADE2 == 1 || D_089CC438->unk6ADE2 == 2) {
                     d *= -1;
                 }
                 if (x & 0x10) {
@@ -62,7 +63,7 @@ void func_09BB6C98_game_task(char *p, s32 kind) {
             }
             if (U32(p, 0x480) & 0x80) {
                 U8(p, 0x564) = 10;
-                if (S8(D_089CC438, 0x6ADE2) == 2) {
+                if (D_089CC438->unk6ADE2 == 2) {
                     U16(p, 0x320) -= 0x240;
                 } else {
                     U16(p, 0x320) += 0x240;
@@ -70,7 +71,7 @@ void func_09BB6C98_game_task(char *p, s32 kind) {
             }
             if (U32(p, 0x480) & 0x20) {
                 U8(p, 0x564) = 10;
-                if (S8(D_089CC438, 0x6ADE2) == 2) {
+                if (D_089CC438->unk6ADE2 == 2) {
                     U16(p, 0x320) += 0x240;
                 } else {
                     U16(p, 0x320) -= 0x240;

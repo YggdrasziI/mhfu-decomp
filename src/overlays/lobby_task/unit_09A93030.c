@@ -1,6 +1,7 @@
 /* unit_09A93030: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A93030_lobby_task.
  */
+#include "unk_game.h"
 
 /* Talk scene with a fee of 300 and a choice of three lines, then its drawing.
  * Owns the jump table of 0x09B0EB28 (7 words).
@@ -16,7 +17,7 @@ typedef float f32;
 
 extern s32 D_09A4F0C4;
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09B22D70_lobby_task;
 
 extern s32 func_0883095C(char *, char *, s32, s32, s32);
@@ -35,12 +36,12 @@ extern void func_09A9F840_lobby_task(char *, s32, s32);
 
 void func_09A93030_lobby_task(char *arg0) {
     char *menu = D_09B22D70_lobby_task;
-    char *npc = *(char **)(func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28)) + 0x2F4);
+    char *npc = *(char **)(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x2F4);
 
     switch (*(s8 *)arg0) {
     case 0:
         func_09A95C08_lobby_task(menu, npc);
-        if (func_0884FB38(D_089CC438, 0x61) == 1) {
+        if (func_0884FB38((char *)D_089CC438, 0x61) == 1) {
             func_09A9F840_lobby_task(menu, 0xD, 0);
             *(s8 *)arg0 = 6;
         } else {

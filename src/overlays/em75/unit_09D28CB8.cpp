@@ -15,6 +15,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
+#include "unk_game.h"
 #include "unk_records.h"
 
 extern "C" {
@@ -871,7 +872,7 @@ struct Obj_09D29AD8 {
     Sub_09D29AD8 sub; /* 0x790 */
 };
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
 extern void func_08812F90(void *, s32, void *);
 extern void func_09D36B58_em75(void *, s32, s32);
@@ -922,7 +923,7 @@ void func_09D29AD8_em75(Obj_09D29AD8 *o, s8 arg1) {
         if (o->b637 != 0) {
             func_09AD9B50(o, 0x40, 0);
         }
-        if ((*(u16 *)(D_089CC438 + 0x1C) & 7) == 0) {
+        if ((D_089CC438->unk1C & 7) == 0) {
             func_08812F90(D_089CBBE4, 5, o);
             func_09D36B58_em75(o, 0x3C, 0x21);
         }
@@ -975,7 +976,7 @@ void func_09D29D10_em75(Obj_09D29D10 *o) {
         o->timer414 = 0x1E;
         break;
     case 1:
-        if ((*(u16 *)(D_089CC438 + 0x1C) & 7) == 0) {
+        if ((D_089CC438->unk1C & 7) == 0) {
             func_08812F90(D_089CBBE4, 5, o);
             func_09D36B58_em75(o, 0x3C, 0x21);
         }
@@ -1074,12 +1075,12 @@ void func_09D29E90_em75(Obj_09D29E90 *o) {
             }
         }
         func_09ACD460(o, &v);
-        func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, &v, &o->pos200));
+        func_08884C9C(D_08A62D8C, func_088575C0((char *)D_089CC438, &v, &o->pos200));
         if ((u8)func_09AD9A10(o, 0x40, 0) == 1 && (s32)((o->flagsBC & 1) != 0) == 0) {
             o->state++;
             o->vfunc_88(1, 0x1C, 4);
         }
-        if ((*(u16 *)(D_089CC438 + 0x1C) & 7) == 0) {
+        if ((D_089CC438->unk1C & 7) == 0) {
             func_08812F90(D_089CBBE4, 5, o);
             func_09D36B58_em75(o, 0x3C, 0x21);
         }

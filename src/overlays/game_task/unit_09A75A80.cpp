@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A75A80_game_task.
  */
+#include "unk_game.h"
 
 /* func_09A75A80_game_task: picks the next action of an object (calls
  * func_09A77750_game_task with an action id) from its state bytes, timers,
@@ -146,7 +147,7 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_08A62C7C;
 extern char *D_09A4F060;
@@ -190,7 +191,7 @@ void func_09A75A80_game_task(Obj *p) {
             if (p->h13B6 < 15 && p->b15D1 == 0) {
                 p->h13B6++;
             }
-        } else if (p->b280 == 1 && func_09A84DD8_game_task(p) != 0 && func_0884FA5C(D_089CC438, 1) == 0 &&
+        } else if (p->b280 == 1 && func_09A84DD8_game_task(p) != 0 && func_0884FA5C((char *)D_089CC438, 1) == 0 &&
                    (bool)(p->flags & 0x20000000) == 0 && p->h13C6 == 0 && p->tgt->b298 == 0 &&
                    p->tgt->b299 == 0x5D) {
             if (p->h13B6 < 15) {
@@ -440,11 +441,11 @@ void func_09A75A80_game_task(Obj *p) {
     case 17:
         s = func_09A83318_game_task(p, 1000, 200000, 300);
         if (p->b1E0 == 0) {
-            if (*(u8 *)(D_089CC438 + 0x2E) == 4) {
+            if (D_089CC438->unk2E == 4) {
                 func_09A77750_game_task(p, 0xB);
                 return;
             }
-            if ((u32)(*(u8 *)(D_089CC438 + 0x2E) - 5) < 3) {
+            if ((u32)(D_089CC438->unk2E - 5) < 3) {
                 func_09A77750_game_task(p, 0xC);
                 return;
             }
@@ -502,8 +503,8 @@ void func_09A75A80_game_task(Obj *p) {
                 found = 0;
                 i = 0;
                 do {
-                    if (func_08856884(D_089CC438, i)->n != 0) {
-                        switch (func_08856884(D_089CC438, i)->id) {
+                    if (func_08856884((char *)D_089CC438, i)->n != 0) {
+                        switch (func_08856884((char *)D_089CC438, i)->id) {
                         case 0x36C:
                         case 0x36D:
                         case 0x36A:
@@ -649,7 +650,7 @@ void func_09A75A80_game_task(Obj *p) {
                 func_09A77750_game_task(p, 0xF);
                 return;
             }
-            if (func_0884FA5C(D_089CC438, 0) == 1) {
+            if (func_0884FA5C((char *)D_089CC438, 0) == 1) {
                 if (func_09A87328_game_task(p, s) == 1) {
                     func_09A77750_game_task(p, 0x10);
                     return;
@@ -703,7 +704,7 @@ void func_09A75A80_game_task(Obj *p) {
             func_09A77750_game_task(p, 0xE);
             return;
         }
-        if ((p->w1220 = (s32)func_09A84DD8_game_task(p)) != 0 && func_0884FA5C(D_089CC438, 1) == 0 &&
+        if ((p->w1220 = (s32)func_09A84DD8_game_task(p)) != 0 && func_0884FA5C((char *)D_089CC438, 1) == 0 &&
             (bool)(p->flags & 0x20000000) == 0 && p->h13C6 == 0) {
             if (func_088900C4(D_08A631A0, 1) % 100 < p->c11F1 && (bool)(p->flags & 0x40000000) == 0) {
                 func_09A77750_game_task(p, 2);

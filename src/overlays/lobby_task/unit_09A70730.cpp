@@ -6,6 +6,7 @@
  * Owns the pointer to member at 0x09B036A0 ({0, -1, func_09A6DDD0_lobby_task}).
  * Owns the pointer to member at 0x09B036B0 ({0, -1, func_09A71338_lobby_task}).
  */
+#include "unk_game.h"
 
 /* Enters a network hall: connects, hall list with its cursor (D_089CC438 + 0x6AF0A) or search of
  * the first free hall (+0x39), error box. */
@@ -28,7 +29,7 @@ extern "C" {
 extern s32 D_08A62C6C;
 extern s32 D_08A62C74;
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62D8C;
 extern char *D_08A631A0;
 extern char *D_09A0B544;
@@ -110,7 +111,7 @@ extern "C" void func_09A70730_lobby_task(char *arg0) {
     case 0:
         *(u8 *)(D_09B22D70_lobby_task + 0x8) = 1;
         *(s32 *)D_09B22D70_lobby_task = 0x26;
-        *(s32 *)(D_089CC438 + 0x47C) = 0;
+        D_089CC438->unk47C = 0;
         *(s8 *)(arg0 + 0x38) = 0;
         *(s8 *)(arg0 + 0x39) = 0;
         STATE(arg0) = STATE(arg0) + 1;
@@ -146,14 +147,14 @@ extern "C" void func_09A70730_lobby_task(char *arg0) {
         if (net_flag(D_09A0B544, 1)) {
             break;
         }
-        if (*(s8 *)(D_089CC438 + 0x6ADE3) == 0) {
+        if (D_089CC438->unk6ADE3 == 0) {
             STATE(arg0) = 10;
             break;
         }
         STATE(arg0) = STATE(arg0) + 1;
     case 5:
         if (D_08A62C74 & 0x10) {
-            cur = (s8 *)(D_089CC438 + 0x6AF0A);
+            cur = (s8 *)((char *)D_089CC438 + 0x6AF0A);
             if (*cur == 0) {
                 *cur = *(s8 *)(D_09A0B544 + 0xEE0) / 2 - 1;
             } else if (*cur == *(s8 *)(D_09A0B544 + 0xEE0) / 2) {
@@ -164,7 +165,7 @@ extern "C" void func_09A70730_lobby_task(char *arg0) {
             play_se(0x17);
         } else if (D_08A62C74 & 0x40) {
             num = *(s8 *)(D_09A0B544 + 0xEE0);
-            cur = (s8 *)(D_089CC438 + 0x6AF0A);
+            cur = (s8 *)((char *)D_089CC438 + 0x6AF0A);
             pos = *cur;
             if (pos == num / 2 - 1) {
                 *cur = 0;
@@ -176,7 +177,7 @@ extern "C" void func_09A70730_lobby_task(char *arg0) {
             play_se(0x17);
         } else if (D_08A62C74 & 0xA0) {
             num = *(s8 *)(D_09A0B544 + 0xEE0);
-            cur = (s8 *)(D_089CC438 + 0x6AF0A);
+            cur = (s8 *)((char *)D_089CC438 + 0x6AF0A);
             half = num / 2;
             if (*cur < half) {
                 *cur += (s8)half;
@@ -191,11 +192,11 @@ extern "C" void func_09A70730_lobby_task(char *arg0) {
             STATE(arg0) = 0x1E;
             play_se(0x14);
         }
-        func_09A78F30_lobby_task(arg0, *(s8 *)(D_089CC438 + 0x6AF0A));
+        func_09A78F30_lobby_task(arg0, D_089CC438->unk6AF0A);
         break;
     case 6:
-        func_0889990C(D_09A0B544, *(s8 *)(D_089CC438 + 0x6AF0A));
-        *(s8 *)(D_089CBBEC + 0x536) = *(s8 *)(D_089CC438 + 0x6AF0A);
+        func_0889990C(D_09A0B544, D_089CC438->unk6AF0A);
+        *(s8 *)(D_089CBBEC + 0x536) = D_089CC438->unk6AF0A;
         STATE(arg0) = STATE(arg0) + 1;
         break;
     case 7:

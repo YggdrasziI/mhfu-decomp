@@ -1,6 +1,7 @@
 /* unit_09B84750: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B84750_game_task.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -44,7 +45,7 @@ typedef struct Obj {
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 #define TO_ANG(r) ((s32)(0.5f + 65536.0f * (r) / 6.2831855f))
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
 extern char *D_09D1A060;
 
@@ -93,11 +94,11 @@ void func_09B84750_game_task(Obj *o) {
             o->acc.z = 1.0f;
             rot_y(&o->vel, ANG(o->ry));
             rot_y(&o->acc, ANG(o->ry));
-            if (o->id == *(u16 *)(D_089CC438 + 0x6AF0E)) {
+            if (o->id == D_089CC438->unk6AF0E) {
                 func_08883B54(D_08A62D8C, 1, 0x99, 0, func_09B67BE8_game_task(o), 0, &o->pos, 0xE, 0, 0, 0);
             }
         } else if (o->time == 22) {
-            if (o->id == *(u16 *)(D_089CC438 + 0x6AF0E)) {
+            if (o->id == D_089CC438->unk6AF0E) {
                 Vec v;
 
                 v.x = o->pos.x;
@@ -116,7 +117,7 @@ void func_09B84750_game_task(Obj *o) {
             func_09B67650_game_task(o, 0x100);
         }
     case 2:
-        if (o->id == *(u16 *)(D_089CC438 + 0x6AF0E)) {
+        if (o->id == D_089CC438->unk6AF0E) {
             if (func_09C3FB70(D_09D1A060, &o->pos, 0) > o->pos.y) {
                 o->b3C = 1;
             }
@@ -134,7 +135,7 @@ void func_09B84750_game_task(Obj *o) {
         if (o->vel.y < 0.0f) {
             o->acc.y = -3.0f;
         }
-        if (o->id == *(u16 *)(D_089CC438 + 0x6AF0E)) {
+        if (o->id == D_089CC438->unk6AF0E) {
             if (o->time & 1) {
                 s32 ry = (u16)TO_ANG(func_09B84D48_game_task(o->vel.x, o->vel.z));
                 u16 rx = TO_ANG(-func_09B84D48_game_task(o->vel.y,
@@ -147,7 +148,7 @@ void func_09B84750_game_task(Obj *o) {
     default:
         return;
     }
-    if (o->id == *(u16 *)(D_089CC438 + 0x6AF0E)) {
+    if (o->id == D_089CC438->unk6AF0E) {
         if (o->time == 1) {
             func_08883B54(D_08A62D8C, 1, 0x24, 0, func_09B67BE8_game_task(o), 0, &o->pos, 1, 0, 0, 0);
         }

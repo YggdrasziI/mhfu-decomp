@@ -1,6 +1,8 @@
 /* unit_09AB3F30: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB3F30_lobby_task.
  */
+#include "unk_game.h"
+
 /* State byte at +0x1D5: aims (angle at +0x320, height at +0x2C4) and draws the prompt. */
 
 #pragma optimize_for_size off
@@ -19,7 +21,7 @@ extern char *D_09B22D70_lobby_task;
 extern char *D_09A4F060;
 extern char *D_089CBBE4;
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern char *D_09D19760;
 extern u16 D_09B04DE0_lobby_task[];
@@ -51,7 +53,7 @@ extern void func_09AB5098_lobby_task(char *);
 #define SB(o, k) (*(s8 *)((o) + (k)))
 
 static inline f32 flip(f32 d) {
-    if (SB(D_089CC438, 0x6ADDF) == 2) {
+    if (D_089CC438->unk6ADDF == 2) {
         return -d;
     }
     return d;
@@ -99,7 +101,7 @@ void func_09AB3F30_lobby_task(char *p) {
                 }
                 if (W(p, 0x480) & 0x800000) {
                     B(p, 0x564) = 10;
-                    if (SB(D_089CC438, 0x6ADDF) == 2) {
+                    if (D_089CC438->unk6ADDF == 2) {
                         UH(p, 0x320) = UH(p, 0x320) - v;
                     } else {
                         UH(p, 0x320) = UH(p, 0x320) + v;
@@ -107,7 +109,7 @@ void func_09AB3F30_lobby_task(char *p) {
                 }
                 if (W(p, 0x480) & 0x200000) {
                     B(p, 0x564) = 10;
-                    if (SB(D_089CC438, 0x6ADDF) == 2) {
+                    if (D_089CC438->unk6ADDF == 2) {
                         UH(p, 0x320) = UH(p, 0x320) + v;
                     } else {
                         UH(p, 0x320) = UH(p, 0x320) - v;

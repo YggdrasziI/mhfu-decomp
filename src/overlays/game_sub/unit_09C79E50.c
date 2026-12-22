@@ -1,4 +1,5 @@
 /* func_09C79E50_game_sub (game_sub.ovl, ULES01213) */
+#include "unk_game.h"
 
 typedef signed int s32;
 typedef short s16;
@@ -6,7 +7,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 
 extern s16 D_09CEC118_game_sub[];
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
 extern s32 D_089CBFFC;
 extern s32 func_08814048(char *, char *);
@@ -25,7 +26,7 @@ void func_09C79E50_game_sub(char *p) {
 
     if (kind == 2 || kind == 8 || kind == 9) {
         if (*(u8 *)(p + 0x2B) == 1
-            && (s32)(*(u16 *)(*(char **)(p + 0xC) + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) == 1
+            && (s32)(*(u16 *)(*(char **)(p + 0xC) + 0x1E6) == D_089CC438->unk28) == 1
             && (u8)func_08814048(D_089CBBE4, *(char **)(p + 0xC)) == 1) {
             return;
         }

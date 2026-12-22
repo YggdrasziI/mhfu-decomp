@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A654F0_game_task.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -231,7 +232,7 @@ typedef struct {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_089CBBEC;
 extern s32 D_08A62C68;
 extern char *D_09A44C5C;
@@ -271,15 +272,15 @@ extern void func_09A6FB80_game_task(Obj *);
 extern void func_09A8BB90_game_task(Obj *);
 
 static inline bool isA(Obj *p) {
-    return (s32)(*(u8 *)((char *)((u8)UH(p, 0x1E6) * 0x8C) + (s32)D_089CC438 + 0x30) != 0) != 0;
+    return (s32)(*(u8 *)((char *)((u8)UH(p, 0x1E6) * 0x8C) + (s32)(char *)D_089CC438 + 0x30) != 0) != 0;
 }
 
 static inline void setA(u16 v) {
-    func_08856884(D_089CC438, 0x18)->a = v;
+    func_08856884((char *)D_089CC438, 0x18)->a = v;
 }
 
 static inline void setB(u16 v) {
-    func_08856884(D_089CC438, 0x18)->b = v;
+    func_08856884((char *)D_089CC438, 0x18)->b = v;
 }
 
 void func_09A654F0_game_task(Obj *p) {
@@ -304,11 +305,11 @@ void func_09A654F0_game_task(Obj *p) {
         B(p, 0x3D8) = 0;
         H(p, 0x3D6) = 0;
         H(p, 0x3DA) = 0;
-        if ((s32)(UH(p, 0x1E6) == RB(D_089CC438, 0x28)) == 1) {
-            func_09A6A638_game_task(p, *(s16 *)(D_089CC438 + 0x69938));
-            SB(p, 0x38A) = *(s8 *)(D_089CC438 + 0x6993A);
-            SB(p, 0x38B) = *(s8 *)(D_089CC438 + 0x6993B);
-            H(p, 0x41E) += *(s8 *)(D_089CC438 + 0x6993C);
+        if ((s32)(UH(p, 0x1E6) == D_089CC438->unk28) == 1) {
+            func_09A6A638_game_task(p, D_089CC438->unk69938);
+            SB(p, 0x38A) = D_089CC438->unk6993A;
+            SB(p, 0x38B) = D_089CC438->unk6993B;
+            H(p, 0x41E) += D_089CC438->unk6993C;
             if ((H(p, 0x41E) = H(p, 0x41E) + func_08828658(D_089CBBEC, p)) > 0x96) {
                 H(p, 0x41E) = 0x96;
             }
@@ -355,7 +356,7 @@ void func_09A654F0_game_task(Obj *p) {
         B(p, 0x67D) = 0;
         B(p, 0x2E6) = 0;
         W(p, 0x111C) &= ~0x10;
-        if (isA(p) || (s32)(UH(p, 0x1E6) == RB(D_089CC438, 0x28)) == 1) {
+        if (isA(p) || (s32)(UH(p, 0x1E6) == D_089CC438->unk28) == 1) {
             B(p, 0x298) = 0;
             B(p, 0x299) = 0;
         } else {
@@ -393,19 +394,19 @@ void func_09A654F0_game_task(Obj *p) {
         }
         UH(p, 0x686) = func_088D7AD8(p, 0, 2);
         if (UH(p, 0x686) != 0xFF) {
-            H(p, 0x646) = func_08856884(D_089CC438, UH(p, 0x686))->b;
+            H(p, 0x646) = func_08856884((char *)D_089CC438, UH(p, 0x686))->b;
         } else {
             H(p, 0x646) = 0;
         }
         func_088D8000(p);
         if (B(p, 0x1E8) == 10) {
             if ((u8)func_088D6A1C(p, 0xD9) == 1) {
-                k = *(u16 *)((char *)(UH(p, 0x686) * 4) + (s32)D_089CC438 + 0x6AEA6);
+                k = *(u16 *)((char *)(UH(p, 0x686) * 4) + (s32)(char *)D_089CC438 + 0x6AEA6);
                 if (k == 0x80 || k == 0) {
                     func_088D81F0(p);
                 } else {
                     func_088D81E4(p);
-                    B(p, 0x55C) = *(s16 *)(D_0899D1A0 + *(u16 *)((char *)(B(p, 0x5F6) * 4) + (s32)D_089CC438 + 0x6AEA6) * 0x18);
+                    B(p, 0x55C) = *(s16 *)(D_0899D1A0 + *(u16 *)((char *)(B(p, 0x5F6) * 4) + (s32)(char *)D_089CC438 + 0x6AEA6) * 0x18);
                 }
             } else {
                 func_088D81F0(p);
@@ -424,14 +425,14 @@ void func_09A654F0_game_task(Obj *p) {
         func_09A70160_game_task(p);
         B(p, 0x2A4) = 0;
         B(p, 0x2E6) = 0;
-        if (isA(p) || (s32)(UH(p, 0x1E6) == RB(D_089CC438, 0x28)) == 1) {
+        if (isA(p) || (s32)(UH(p, 0x1E6) == D_089CC438->unk28) == 1) {
             B(p, 0x298) = 0;
             B(p, 0x299) = 0;
-            if ((s32)(UH(p, 0x1E6) == RB(D_089CC438, 0x28)) == 1) {
+            if ((s32)(UH(p, 0x1E6) == D_089CC438->unk28) == 1) {
                 if (H(p, 0x2E4) <= 0) {
                     H(p, 0x2E4) = 1;
                 }
-                if ((u8)func_08857C2C(D_089CC438) == 1 &&
+                if ((u8)func_08857C2C((char *)D_089CC438) == 1 &&
                     func_09C3E598(D_09D1A060, p, (char *)&p->f0x200, (char *)&p->f0x290, &h, (char *)&p->f0x2A0, 0) == 1 &&
                     F(p, 0x204) - h >= 300.0f) {
                     B(p, 0x299) = 0x76;
@@ -478,12 +479,12 @@ void func_09A654F0_game_task(Obj *p) {
         B(p, 0x3D8) = 0;
         H(p, 0x3D6) = 0;
         H(p, 0x3DA) = 0;
-        if ((s32)(UH(p, 0x1E6) == RB(D_089CC438, 0x28)) == 1) {
+        if ((s32)(UH(p, 0x1E6) == D_089CC438->unk28) == 1) {
             if ((u8)func_088D6A54(p, 0x2F) == 1) {
-                func_09A6A638_game_task(p, *(s16 *)(D_089CC438 + 0x69938));
-                SB(p, 0x38A) = *(s8 *)(D_089CC438 + 0x6993A);
-                SB(p, 0x38B) = *(s8 *)(D_089CC438 + 0x6993B);
-                H(p, 0x41E) += *(s8 *)(D_089CC438 + 0x6993C);
+                func_09A6A638_game_task(p, D_089CC438->unk69938);
+                SB(p, 0x38A) = D_089CC438->unk6993A;
+                SB(p, 0x38B) = D_089CC438->unk6993B;
+                H(p, 0x41E) += D_089CC438->unk6993C;
             }
             if ((H(p, 0x41E) = H(p, 0x41E) + func_08828658(D_089CBBEC, p)) > 0x96) {
                 H(p, 0x41E) = 0x96;
@@ -526,12 +527,12 @@ void func_09A654F0_game_task(Obj *p) {
             func_09A68600_game_task(p);
             func_09A68230_game_task(p, 0, 0);
         }
-        if ((u8)func_088D6A54(p, 0x2F) == 0 && (s32)(UH(p, 0x1E6) == RB(D_089CC438, 0x28)) == 1) {
-            *(u8 *)(D_089CC438 + 0x6993D) = 0;
-            *(u8 *)(D_089CC438 + 0x6993E) = 0;
-            *(u8 *)(D_089CC438 + 0x6993F) = 0;
-            *(u8 *)(D_089CC438 + 0x69940) = 0;
-            *(u8 *)(D_089CC438 + 0x69941) = 0;
+        if ((u8)func_088D6A54(p, 0x2F) == 0 && (s32)(UH(p, 0x1E6) == D_089CC438->unk28) == 1) {
+            *(u8 *)((char *)D_089CC438 + 0x6993D) = 0;
+            *(u8 *)((char *)D_089CC438 + 0x6993E) = 0;
+            *(u8 *)((char *)D_089CC438 + 0x6993F) = 0;
+            *(u8 *)((char *)D_089CC438 + 0x69940) = 0;
+            *(u8 *)((char *)D_089CC438 + 0x69941) = 0;
         }
         B(p, 0x2A4) = 0;
         W(p, 0x614) &= ~1;

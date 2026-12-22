@@ -20,6 +20,7 @@
  * (`#pragma optimize_for_size off` ... `reset`) or built without exception
  * tables (`#pragma exceptions off` ... `reset`).
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -189,7 +190,7 @@ struct VObj {
 extern "C" {
 
 extern char *D_089CBBE4;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C7C;
 extern char *D_08A631A0;
 extern s32 D_09A4F0C4;
@@ -518,7 +519,7 @@ void func_09B21588_game_task(u8 *o, s32 arg1) {
                 *(s32 *)(o + 0x1F4) -= 0x40;
             }
         }
-        if ((*(u16 *)(D_089CC438 + 0x1C) & 7) == 0) {
+        if ((D_089CC438->unk1C & 7) == 0) {
             func_08812F90(D_089CBBE4, 5, o);
             func_09B28E60_game_task(o, 0x45, 0xE);
         }
@@ -1511,12 +1512,12 @@ void func_09B23568_game_task(char *o, s32 a1) {
         break;
     case 1:
         if (!func_08864408(16.0f, o + 0x80, 0) || func_08864408(210.0f, o + 0x80, 0)) {
-            if ((*(u16 *)(D_089CC438 + 0x1C) & 7) == 0) {
+            if ((D_089CC438->unk1C & 7) == 0) {
                 func_09C9BAF8(o, 0x22, 1.0f, 0);
             }
         } else {
             if (!func_08864408(40.0f, o + 0x80, 0) || func_08864408(164.0f, o + 0x80, 0)) {
-                if (*(u16 *)(D_089CC438 + 0x1C) % 12 == 0) {
+                if (D_089CC438->unk1C % 12 == 0) {
                     func_09C9BAF8(o, 0x22, 1.0f, 1);
                 }
             }
@@ -2627,7 +2628,7 @@ void func_09B259F0_game_task(VObj *p)
         func_09AC5228_game_task(p, 0x34, 0, 0);
         break;
     case 6:
-        if (func_0884FB38(D_089CC438, 0x146) == 1) {
+        if (func_0884FB38((char *)D_089CC438, 0x146) == 1) {
             p->b4B4 = 0;
             p->h35E = 0;
             func_09B27728_game_task(p);
@@ -2758,7 +2759,7 @@ void func_09B25CC8_game_task(char *p) {
         if ((bool)(U16(p, 0xBC) & 1) != 0) {
             break;
         }
-        if ((u8)func_0884FB38(D_089CC438, 0x14C) == 1) {
+        if ((u8)func_0884FB38((char *)D_089CC438, 0x14C) == 1) {
             U8(p, 0x4B4) = 0;
             U16(p, 0x35E) = 0;
             func_09B27728_game_task(p);
@@ -2768,7 +2769,7 @@ void func_09B25CC8_game_task(char *p) {
         }
         break;
     case 12:
-        if ((u8)func_0884FB38(D_089CC438, 0x14C) == 1) {
+        if ((u8)func_0884FB38((char *)D_089CC438, 0x14C) == 1) {
             U8(p, 0x4B4) = 0;
             U16(p, 0x35E) = 0;
             func_09B27728_game_task(p);

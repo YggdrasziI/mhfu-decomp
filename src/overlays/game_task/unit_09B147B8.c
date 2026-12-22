@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B147B8_game_task.
  */
+#include "unk_game.h"
 
 /* func_09B147B8_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
@@ -13,14 +14,14 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern void func_09C60E48(char *, s32, u8, Vec *, f32);
 
 void func_09B147B8_game_task(char *arg0)
 {
     Vec v;
 
-    if (*(u16 *)(D_089CC438 + 0x1C) % 60 == 0) {
+    if (D_089CC438->unk1C % 60 == 0) {
         v.x = 0.0f;
         v.y = 0.0f;
         v.z = 0.0f;

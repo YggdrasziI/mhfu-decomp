@@ -1,6 +1,7 @@
 /* unit_09A887C8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A887C8_lobby_task.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -50,7 +51,7 @@ typedef struct Board {
     u8 counts[8];  /* 0x8BA */
 } Board;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 
 extern u8 *func_088DCEBC(s32, s32);
@@ -59,49 +60,49 @@ s32 func_09A887C8_lobby_task(Board *o, u8 kind, s32 flag) {
     u8 *p;
     s32 i;
 
-    p = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+    p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     switch (kind) {
     case 0:
     default:
         return 1;
     case 1:
-        if (*(u8 *)(D_089CC438 + 0x44BC) > 0 || flag == 0) {
+        if (D_089CC438->unk44BC > 0 || flag == 0) {
             return 1;
         }
         break;
     case 2:
-        if (*(u8 *)(D_089CC438 + 0x44BC) > 1 || flag == 0) {
+        if (D_089CC438->unk44BC > 1 || flag == 0) {
             return 1;
         }
         break;
     case 3:
     case 21:
-        if (*(u8 *)(D_089CC438 + 0x44BC) > 2 || flag == 0) {
+        if (D_089CC438->unk44BC > 2 || flag == 0) {
             return 1;
         }
         break;
     case 4:
-        if (*(u8 *)(D_089CC438 + 0x44BC) > 3 || flag == 0) {
+        if (D_089CC438->unk44BC > 3 || flag == 0) {
             return 1;
         }
         break;
     case 5:
-        if (*(u8 *)(D_089CC438 + 0x44BC) > 4 || flag == 0) {
+        if (D_089CC438->unk44BC > 4 || flag == 0) {
             return 1;
         }
         break;
     case 6:
-        if (*(u8 *)(D_089CC438 + 0x44BC) > 5 || flag == 0) {
+        if (D_089CC438->unk44BC > 5 || flag == 0) {
             return 1;
         }
         break;
     case 7:
-        if (*(u8 *)(D_089CC438 + 0x44BC) > 6 || flag == 0) {
+        if (D_089CC438->unk44BC > 6 || flag == 0) {
             return 1;
         }
         break;
     case 8:
-        if (*(u8 *)(D_089CC438 + 0x44BC) > 7 || flag == 0) {
+        if (D_089CC438->unk44BC > 7 || flag == 0) {
             return 1;
         }
         break;

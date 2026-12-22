@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AD62C8_game_task.
  */
+#include "unk_game.h"
 
 /* func_09AD62C8_game_task: for an owner whose kind (+0x1E8) is 7, 0x32,
  * 0x37, 0x3A or 0x48, walks the four objects of the list D_09A4F0C4 that
@@ -95,7 +96,7 @@ static inline void vec_xform(Mtx *m, Vec *src, Vec *dst) {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern f32 *D_09BCFA38_game_task[];
 extern Obj *func_088DCEBC(s32, s32);
@@ -121,7 +122,7 @@ void func_09AD62C8_game_task(Obj *a0) {
     s32 idx;
     f32 f;
 
-    func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+    func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     if (a0->kind != 7 && a0->kind != 0x32 && a0->kind != 0x37 && a0->kind != 0x3A && a0->kind != 0x48) {
         return;
     }

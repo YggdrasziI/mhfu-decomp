@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A66098_game_task.
  */
+#include "unk_game.h"
 
 /* func_09A66098_game_task: per-frame update of an entity (p). Resets the
  * resource table entries 0x15-0x2A (table_rewind, inlined as in
@@ -61,7 +62,7 @@ struct Table {
 extern "C" {
 
 extern Mgr *D_089CC434;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
 extern char *D_09A44C5C;
 extern char *D_09A4F060;
@@ -120,7 +121,7 @@ static inline bool same(u16 a, u16 b) { return a == b; }
 void func_09A66098_game_task(char *p) {
     u16 id;
 
-    if (*(u16 *)(p + 0x29A) != *(u16 *)(D_089CC438 + 0x6AF0E)) {
+    if (*(u16 *)(p + 0x29A) != D_089CC438->unk6AF0E) {
         *(s32 *)(p + 4) |= 4;
         func_09A686C0_game_task(p);
         if (*(s16 *)(p + 0x6A0) > 0) {
@@ -133,26 +134,26 @@ void func_09A66098_game_task(char *p) {
         *(s32 *)(p + 4) &= ~4;
     }
     if (*(u8 *)(D_09A44C5C + 0x5C) == 0
-        || ((s32)(*(u16 *)(p + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) == 1
+        || ((s32)(*(u16 *)(p + 0x1E6) == D_089CC438->unk28) == 1
             && (u8)func_08814048(D_089CBBE4, p) == 1)
-        || ((s32)(*(u16 *)(p + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) == 0
+        || ((s32)(*(u16 *)(p + 0x1E6) == D_089CC438->unk28) == 0
             && (s32)((*(s32 *)(p + 0x111C) & 2) != 0) == 0)) {
         *(s32 *)(p + 4) |= 4;
     }
-    if (*(u16 *)(p + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) {
+    if (*(u16 *)(p + 0x1E6) == D_089CC438->unk28) {
         if (func_09A631A8_game_task(D_09A44C5C) != 0) {
             *(u8 *)(p + 0x2A4) = 1;
             *(s32 *)(D_09A44C5C + 0x54) |= 1;
-        } else if (*(s16 *)(p + 0x2E4) <= 0 || (u8)func_0884FA5C(D_089CC438, 1) == 1) {
+        } else if (*(s16 *)(p + 0x2E4) <= 0 || (u8)func_0884FA5C((char *)D_089CC438, 1) == 1) {
             if (func_088C72B0(D_09A4F060, p + 0x200) != 0) {
                 func_09A635D8_game_task(D_09A44C5C);
             }
         }
-        if (func_088DE7C8(D_09A4F0D0) != 0 && func_0884FA5C(D_089CC438, 1) == 0) {
+        if (func_088DE7C8(D_09A4F0D0) != 0 && func_0884FA5C((char *)D_089CC438, 1) == 0) {
             if (*(u8 *)(p + 0x298) != 3) {
                 id = func_088C7424(D_09A4F060, *(u16 *)(p + 0x29A), p + 0x200);
             } else {
-                id = (u16)func_088564F8(D_089CC438);
+                id = (u16)func_088564F8((char *)D_089CC438);
             }
             {
                 u16 want = id + 0x16B0;

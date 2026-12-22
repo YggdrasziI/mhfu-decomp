@@ -11,7 +11,7 @@
  * `&pos` (the second declared after the first `set`), and a `setyz` member
  * whose locals take the repeated value in one chained assignment.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 #pragma opt_common_subs off
 
@@ -31,7 +31,7 @@ typedef struct Vec {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 extern s32 func_08864408(float, char *, s32);
 extern void func_08865044(char *, float *, s32, Vec *, Vec *, Vec *);
@@ -84,7 +84,7 @@ void func_088D168C(char *arg0) {
     s16 id;
 
     id = *(s16 *)(arg0 + 0x324);
-    if ((s32) ((*(s32 *)(D_089CC438 + 0x6AF14) & 1) != 0) == 1) {
+    if ((s32) ((D_089CC438->unk6AF14 & 1) != 0) == 1) {
         id -= 0x3E8;
     }
     scale.x = scale.y = scale.z = 1.0f;

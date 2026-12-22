@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A6B030_game_task.
  */
+#include "unk_game.h"
 
 /* func_09A6B030_game_task: per-frame state check of an object (damage,
  * timers, state change through the virtual at 0x6C). Obj is a placeholder
@@ -132,7 +133,7 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
 extern char *D_08A62D90;
 extern char *D_08A631A0;
@@ -170,7 +171,7 @@ extern void func_09C557E8(Obj *);
 extern void func_09C60CA0(Obj *, s32, s32, s32, s32, f32);
 extern void func_09C7BBA8(Obj *, f32 *, u8, u8, f32, s16, u8);
 
-#define IS_LOCAL(o) ((s32)((o)->f1E6 == *(u8 *)(D_089CC438 + 0x28)))
+#define IS_LOCAL(o) ((s32)((o)->f1E6 == D_089CC438->unk28))
 
 void func_09A6B030_game_task(Obj *o)
 {
@@ -613,7 +614,7 @@ void func_09A6B030_game_task(Obj *o)
         func_09A6CE38_game_task(o);
     }
 end:
-    if (done == 0 && o->f1E6 == *(u8 *)(D_089CC438 + 0x28)) {
+    if (done == 0 && o->f1E6 == D_089CC438->unk28) {
         func_08885E9C(D_08A62D90);
     }
 }

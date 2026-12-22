@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -22,7 +23,7 @@ typedef struct {
     s32 handle; /* 0xC8 */
 } Obj;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62CB4;
 extern s32 D_08A62D8C;
 extern s32 D_09A4F0C4;
@@ -36,7 +37,7 @@ extern void func_0885058C(char *, s32);
 s32 func_08879FA4(Obj *obj) {
     s32 n;
 
-    func_088DCEBC(D_09A4F0C4, D_089CC438[0x28]);
+    func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     if (obj->delay > 0) {
         obj->delay--;
     }
@@ -85,11 +86,11 @@ s32 func_08879FA4(Obj *obj) {
             break;
         }
         n = 1;
-        if (func_0884FB6C(D_089CC438) & 0x4000) {
+        if (func_0884FB6C((char *)D_089CC438) & 0x4000) {
             n = *(s32 *)(D_08A62CB4 + 0x14);
         }
         *(s32 *)(D_08A62CB4 + 0x14) -= n;
-        func_0885058C(D_089CC438, n);
+        func_0885058C((char *)D_089CC438, n);
         if (obj->count == 0) {
             obj->handle = func_08883988(D_08A62D8C, 0, 8, 0, 0, 0, 0, 0, 0);
             obj->count++;
@@ -97,7 +98,7 @@ s32 func_08879FA4(Obj *obj) {
         break;
     case 6:
         if (obj->delay > 0) {
-            if (!(func_0884FB6C(D_089CC438) & 0x4000)) {
+            if (!(func_0884FB6C((char *)D_089CC438) & 0x4000)) {
                 break;
             }
         }

@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A60D80_game_task.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned short u16;
@@ -15,7 +15,7 @@ extern char *D_08A62D90;
 extern char *D_08A62D8C;
 extern s32 D_09A4F060;
 extern char *D_09A4F06C;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern V38_0 *D_089CC434;
 extern Ent D_09CE4F10[];
 
@@ -52,7 +52,7 @@ void func_09A60D80_game_task(s32 arg0) {
         a = func_08882CFC(D_08A62D8C, func_088C6AD4(D_09A4F060) + 0x12);
         b = func_08886124(D_08A62D90);
         for (e = D_09CE4F10, found = 0; e->id != 0xFFFF; e++) {
-            if (e->id == *(u16 *)(D_089CC438 + 0x6AF0E)) {
+            if (e->id == D_089CC438->unk6AF0E) {
                 found = 1;
                 break;
             }
@@ -71,7 +71,7 @@ void func_09A60D80_game_task(s32 arg0) {
     } else {
         func_08882F58(D_08A62D8C, 0);
     }
-    func_09A65018_game_task(D_08A62D90, *(u16 *)(D_089CC438 + 0x6AF0E));
+    func_09A65018_game_task(D_08A62D90, D_089CC438->unk6AF0E);
     state = func_0888612C(D_08A62D90);
     if (*(s32 *)(D_09A4F06C + 0x88) == 1 && func_088CDD24(D_09A4F06C)) {
         state = 1;

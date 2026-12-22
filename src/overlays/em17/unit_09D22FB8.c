@@ -1,6 +1,7 @@
 /* unit_09D22FB8: module em17 (ULES01213)
  * Bounds (hypothesis): one function, func_09D22FB8_em17.
  */
+#include "unk_game.h"
 #include "unk_objects.h"
 
 /* func_09D22FB8_em17: three-state machine on the u8 at +0x1D5; arg1 selects
@@ -13,7 +14,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09C18FD0;
 extern s32 func_08864348(f32, char *, s32);
 extern s32 func_08864408(f32, char *, s32);
@@ -63,7 +64,7 @@ void func_09D22FB8_em17(UnkObj_A *p, s32 kind) {
                 break;
             }
         }
-        if (func_08864408(124.0f, p->unk80, 0) != 0 && *(u16 *)(D_089CC438 + 0x1C) % 24 == 0) {
+        if (func_08864408(124.0f, p->unk80, 0) != 0 && D_089CC438->unk1C % 24 == 0) {
             switch ((s16)kind) {
             case 0:
             default:
@@ -90,7 +91,7 @@ void func_09D22FB8_em17(UnkObj_A *p, s32 kind) {
         }
         break;
     case 2:
-        if (func_08864408(50.0f, p->unk80, 0) == 0 && *(u16 *)(D_089CC438 + 0x1C) % 24 == 0) {
+        if (func_08864408(50.0f, p->unk80, 0) == 0 && D_089CC438->unk1C % 24 == 0) {
             switch ((s16)kind) {
             case 0:
                 func_09C8A430(p->unk220, p, 0x1D, 0);

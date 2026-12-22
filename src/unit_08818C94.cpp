@@ -13,7 +13,7 @@
  * `s8` here, `s32` in unit_0883488C: each is the only type that matches its
  * unit (the real prototype is not settled).
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -34,7 +34,7 @@ typedef struct Box {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_08A631A8;
 extern s32 D_09A44C5C;
@@ -67,13 +67,13 @@ void func_08818C94(char *arg0, s32 arg1) {
     u16 *ids;
     s8 *m;
 
-    if ((bool) (*(s32 *)(D_089CC438 + 0x6AF14) & 1) == 1) {
+    if ((bool) (D_089CC438->unk6AF14 & 1) == 1) {
         func_0883488C(arg0, arg1);
         return;
     }
     q = *(u8 *)(arg0 + 0x57D) / 6;
     first = (s16) (q * 6);
-    sprintf(text, &D_0893854C, func_0885151C(D_089CC438, D_089AC850));
+    sprintf(text, &D_0893854C, func_0885151C((char *)D_089CC438, D_089AC850));
     func_0882FA24(&box, &D_0893AF8C, text, 0, 0);
     if ((s8) arg1 != 0) {
         box.color = 0x80808080;
@@ -96,10 +96,10 @@ void func_08818C94(char *arg0, s32 arg1) {
         if ((bool) *(u8 *)(o + 0x1E0) == 1) {
             marks[3] = 10;
         }
-        if ((bool) (*(s32 *)(D_089CC438 + 0x6AF14) & 0x100) == 0) {
+        if ((bool) (D_089CC438->unk6AF14 & 0x100) == 0) {
             marks[4] = 10;
         }
-        if ((u8) func_0884FA5C(D_089CC438, 0) == 1) {
+        if ((u8) func_0884FA5C((char *)D_089CC438, 0) == 1) {
             marks[5] = 10;
             marks[4] = 10;
         }
@@ -107,7 +107,7 @@ void func_08818C94(char *arg0, s32 arg1) {
             marks[5] = 10;
         }
     } else {
-        if ((u8) func_0884FA5C(D_089CC438, 0) == 1) {
+        if ((u8) func_0884FA5C((char *)D_089CC438, 0) == 1) {
             marks[4] = 10;
         }
         marks[5] = 10;

@@ -3,6 +3,7 @@
  * Owns jump tables jtbl_09D32200_em17 (8 words) and jtbl_09D32220_em17
  * (19 words + 1 zero word).
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 #pragma exceptions off
 #pragma opt_dead_assignments off
@@ -88,7 +89,7 @@ struct VObj {
 #define UH(p, o) (*(u16 *)((char *)(p) + (o)))
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09A4F060;
 extern u16 D_09CE4808[];
 extern u16 D_09CE5008[];
@@ -328,9 +329,9 @@ extern "C" void func_09D1A2B0_em17(VObj *p) {
     case 16:
         break;
     }
-    if (UH(D_089CC438, 0x6AF12) == 0x28AB && (u8)func_0884FB38(D_089CC438, 0x151) == 0) {
-        if ((id = p->h29A, conv_id(p->h29A, id)) == 0xA7 && id == UH(D_089CC438, 0x6AF0E)) {
-            if (B(D_089CC438, 0x422) == 1 && p->b298 != 6) {
+    if (D_089CC438->unk6AF12 == 0x28AB && (u8)func_0884FB38((char *)D_089CC438, 0x151) == 0) {
+        if ((id = p->h29A, conv_id(p->h29A, id)) == 0xA7 && id == D_089CC438->unk6AF0E) {
+            if (D_089CC438->unk422 == 1 && p->b298 != 6) {
                 p->v88(6, 0, 1);
             }
         }

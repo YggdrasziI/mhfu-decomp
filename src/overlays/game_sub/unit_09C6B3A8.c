@@ -2,6 +2,8 @@
  *
  * Bounds (hypothesis): one function, func_09C6B3A8_game_sub.
  */
+#include "unk_game.h"
+
 /* func_09C6B3A8_game_sub: destructor shape (store the vtable D_089BDD50;
  * type byte 0x24: 3 -> decrement a counter in the game state when the
  * byte 0x40 matches, 1 -> release the entry at 0x1E0 in D_09C121B0;
@@ -14,7 +16,7 @@ extern void *func_09C56E20_game_sub(void *self, s16 flags);
 extern void func_09C56ED0_game_sub(void *p);
 extern void func_09AB3B08(char *tbl, char *e);
 extern char D_089BDD50[];
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09C121B0;
 
 void *func_09C6B3A8_game_sub(char *self, s16 flags) {
@@ -25,8 +27,8 @@ void *func_09C6B3A8_game_sub(char *self, s16 flags) {
             func_09AB3B08(D_09C121B0, self + 0x1E0);
             break;
         case 3:
-            if (*(u8 *)(self + 0x40) == *(u8 *)(D_089CC438 + 0x28)) {
-                *(u8 *)(D_089CC438 + 0x38D) -= 1;
+            if (*(u8 *)(self + 0x40) == D_089CC438->unk28) {
+                D_089CC438->unk38D -= 1;
             }
             break;
         }

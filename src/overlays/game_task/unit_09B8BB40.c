@@ -1,6 +1,7 @@
 /* unit_09B8BB40: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B8BB40_game_task.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -19,7 +20,7 @@ typedef struct List {
     s16 idx[1];
 } List;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 extern Vec D_09C05210_game_task[];
@@ -76,7 +77,7 @@ s32 func_09B8BB40_game_task(char *o, Vec *out, s16 idx) {
     s16 i;
     s16 n;
 
-    switch (conv_id(*(u16 *)(D_089CC438 + 0x6AF0E))) {
+    switch (conv_id(D_089CC438->unk6AF0E)) {
     case 0x5E:
         sel = 1;
         tbl = D_09C05288_game_task;

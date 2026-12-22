@@ -1,6 +1,8 @@
 /* unit_09B7F490: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B7F490_game_task.
  */
+#include "unk_game.h"
+
 /* Impact of a projectile by kind (+0xD) at pos: sounds and effects for the
  * local player, secondary objects for everyone. arg1 is the impact type. */
 #pragma optimize_for_size off
@@ -17,7 +19,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
 extern char *D_08A631A0;
 extern char *D_09D1A060;
@@ -49,7 +51,7 @@ extern void func_09CB9A60(Vec *, u16, f32);
 extern void func_09D1A298(Vec *, s32, f32, u16, u16);
 
 static inline s32 is_own(char *self) {
-    char *g = D_089CC438;
+    char *g = (char *)D_089CC438;
     return *(u16 *)(self + 0x18) == *(u16 *)(g + 0x6AF0E);
 }
 
@@ -76,7 +78,7 @@ static inline void vec_copy(Vec *src, Vec *dst) {
 #define YAW (*(s32 *)(self + 0x94))
 #define YAWH (*(u16 *)(self + 0x94))
 #define PITCHH (*(u16 *)(self + 0x90))
-#define OWN ((s32)(*(u16 *)(self + 0x18) == *(u16 *)(D_089CC438 + 0x6AF0E)) == 1)
+#define OWN ((s32)(*(u16 *)(self + 0x18) == D_089CC438->unk6AF0E) == 1)
 #define SPAWN(n) func_09B64140_game_task(D_09C18FD0_game_task, OWNER, pos, n)
 #define SHOT(n, d) func_09B73670_game_task(self, OWNER, n, 0, pos, 0xE000, d)
 #define RING(d) func_09B63F60_game_task(D_09C18FD0_game_task, OWNER, pos, 0x27, 0, 0xEAAC, d)
@@ -339,7 +341,7 @@ void func_09B7F490_game_task(char *self, s32 arg1, Vec *pos) {
         if (is_own(self)) {
             play(OWNER, 0x25, 0, POS, 0xE);
         }
-        if ((s32)(*(u16 *)(self + 0x18) == own_id(D_089CC438)) == 1) {
+        if ((s32)(*(u16 *)(self + 0x18) == own_id((char *)D_089CC438)) == 1) {
             switch (KIND) {
             case 36:
             case 37:

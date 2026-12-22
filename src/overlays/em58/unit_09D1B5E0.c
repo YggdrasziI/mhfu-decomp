@@ -1,6 +1,7 @@
 /* unit_09D1B5E0: module em58 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1B5E0_em58.
  */
+#include "unk_game.h"
 #include "unk_objects.h"
 
 /* em58 0x09D1B5E0: monster state init. */
@@ -16,7 +17,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } Vec;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09A4F060;
 extern Vec D_09CE10A0[];
 extern f32 D_09D27480_em58;
@@ -32,7 +33,7 @@ void func_09D1B5E0_em58(UnkObj_A *p) {
     char *q = p->unk790;
     s16 r;
 
-    if (*(u16 *)(D_089CC438 + 0x6AF12) == 0) {
+    if (D_089CC438->unk6AF12 == 0) {
         Vec *v = &D_09CE10A0[*(u16 *)(D_09A4F060 + 0x288)];
         p->unk200 = v->x;
         p->unk204 = v->y;

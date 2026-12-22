@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A98A10_game_task.
  */
+#include "unk_game.h"
 
 /* func_09A98A10_game_task: unless func_08865CB8(a0, 5, 9) is set with state
  * 0x33 at +0x324 and the byte at +0xBE set, looks up an entry with
@@ -28,7 +29,7 @@ typedef unsigned int u32;
 typedef float f32;
 
 extern s32 *D_089CC000;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09D19760;
 extern char D_09CD3630[];
 extern f32 D_09CD35F8[];
@@ -91,7 +92,7 @@ void func_09A98A10_game_task(char *a0, s32 a1) {
     }
     if (*(u16 *)(e + 4) & 2) {
         func_08862BB8(mdl, *(u16 *)rec,
-            (u32)(255.0f * (0.875f + 0.075f * sin_vfpu(6.2831855f * (360.0f * (f32)(*(u16 *)(D_089CC438 + 0x1C) << 9) / 65536.0f / 360.0f)))));
+            (u32)(255.0f * (0.875f + 0.075f * sin_vfpu(6.2831855f * (360.0f * (f32)(D_089CC438->unk1C << 9) / 65536.0f / 360.0f)))));
     } else {
         func_08862BB8(mdl, *(u16 *)rec, 0xFF);
     }

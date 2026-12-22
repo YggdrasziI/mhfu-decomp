@@ -6,6 +6,7 @@
  * count, and two formatted footer lines. Offsets are raw; bounds are a
  * hypothesis.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef short s16;
@@ -19,7 +20,7 @@ typedef struct Entry {
 } Entry;
 
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern char *D_08A62C7C;
 extern s32 D_09A44C5C;
@@ -109,7 +110,7 @@ void func_09B62388_game_task(char *p) {
                           (u16)D_09BFB6A4_game_task, (u16)D_09BFB6A6_game_task, 1, 0xFF);
             x = D_09BFB680_game_task[0] + D_09BFB69C_game_task + D_09BFB6A0_game_task * i;
             y = D_09BFB680_game_task[1] + D_09BFB69E_game_task + D_09BFB6A2_game_task * j;
-            func_08891474(D_08A631A8, x, y, func_08851528(D_089CC438, e->id));
+            func_08891474(D_08A631A8, x, y, func_08851528((char *)D_089CC438, e->id));
             func_08891474(D_08A631A8, x + 0x77, y, D_09BFB6B0_game_task, *(char **)(D_0899D198[e->id] + 0xC));
             func_08891474(D_08A631A8, x + 0x9A, y, func_09A63198_game_task(D_09A44C5C, D_089B559E));
             func_08891474(D_08A631A8, x + 0xA8, y, D_09BFB6B8_game_task, e->n);
@@ -122,6 +123,6 @@ void func_09B62388_game_task(char *p) {
     sprintf(buf, s, func_09B62848_game_task(p));
     func_08827918(D_089CBBEC, D_09BFB680_game_task[0] + (D_09BFB684_game_task >> 1), D_09BFB680_game_task[1] + D_09BFB692_game_task, buf, 0xE, 0x10);
     s = func_09A63198_game_task(D_09A44C5C, D_089B559A);
-    sprintf(buf, s, *(s32 *)((char *)(*(u16 *)(func_088DCEBC(D_09A4F0C4, D_089CC438[0x28]) + 0x1E6) * 4) + (s32)D_08A62C7C + 0x5B0));
+    sprintf(buf, s, *(s32 *)((char *)(*(u16 *)(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x1E6) * 4) + (s32)D_08A62C7C + 0x5B0));
     func_08827918(D_089CBBEC, 0xF0, D_09BFB68A_game_task + D_09BFB696_game_task, buf, 0xE, 0x10);
 }

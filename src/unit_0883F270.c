@@ -8,6 +8,7 @@
  * slots of the original. func_088476F4 takes the object pointer read from
  * arg0 + 0x530 as its second argument (it reads $a1).
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef signed char s8;
@@ -16,7 +17,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern u8 *D_09A4F06C;
-extern u8 *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u8 *D_08A631A0;
 extern u8 *D_089CBBE4;
 extern s32 D_08A62D8C;
@@ -57,13 +58,13 @@ void func_0883F270(u8 *arg0) {
     if (*(s32 *)(D_09A4F06C + 0x88) != 0) {
         return;
     }
-    if (func_0884FA5C(D_089CC438, 1) == 1) {
+    if (func_0884FA5C((u8 *)D_089CC438, 1) == 1) {
         func_08828884(arg0);
         arg0[0x52D] = 0;
         arg0[0x52E] = 0;
         arg0[0x52F] = 0;
         arg0[0x57C] = 0;
-        D_089CC438[0x10] = 0;
+        D_089CC438->unk10 = 0;
         arg0[0x604] = 0;
         func_08823A50(arg0);
         func_0884A72C(arg0);
@@ -80,7 +81,7 @@ void func_0883F270(u8 *arg0) {
         return;
     }
 
-    btn = func_0884FB6C(D_089CC438);
+    btn = func_0884FB6C((u8 *)D_089CC438);
     if (*(s32 *)(arg0 + 0x528) & 0x20) {
         btn &= 0xFFFE;
     }
@@ -88,7 +89,7 @@ void func_0883F270(u8 *arg0) {
     switch (*(u8 *)(arg0 + 0x52C)) {
     case 0:
         arg0[0x52C]++;
-        D_089CC438[0x10] = 0;
+        D_089CC438->unk10 = 0;
         *(s16 *)(arg0 + 0x560) = *(s16 *)(*(u8 **)(arg0 + 0x530) + 0x2E4);
         *(s16 *)(arg0 + 0x562) = *(s16 *)(*(u8 **)(arg0 + 0x530) + 0x41C);
         break;
@@ -152,18 +153,18 @@ void func_0883F270(u8 *arg0) {
             (*(u8 *)(arg0 + 0x5A1))--;
         }
 
-        v = D_089CC438[0x2A];
+        v = D_089CC438->unk2A;
         if ((v & 0xF0) == 0) {
             if (v & 1) {
                 if ((s32)((*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0 &&
-                    func_0884FA5C(D_089CC438, 0) == 0 && func_088567B4(D_089CC438) == 0) {
-                    func_088567C8(D_089CC438);
-                    D_089CC438[0x2A] |= 0x10;
+                    func_0884FA5C((u8 *)D_089CC438, 0) == 0 && func_088567B4((u8 *)D_089CC438) == 0) {
+                    func_088567C8((u8 *)D_089CC438);
+                    D_089CC438->unk2A |= 0x10;
                     arg0[0x11AB] = 1;
                     return;
                 }
-                if (func_088567B4(D_089CC438) == 0) {
-                    D_089CC438[0x2A] = 0;
+                if (func_088567B4((u8 *)D_089CC438) == 0) {
+                    D_089CC438->unk2A = 0;
                 }
             }
             if (func_08895FFC(arg0, btn) != 0) {
@@ -194,8 +195,8 @@ void func_0883F270(u8 *arg0) {
             func_0882A168(arg0);
         } else {
             if ((v & 0xF) == 0 && (btn & 0x6008)) {
-                func_0885683C(D_089CC438);
-                D_089CC438[0x2A] = 0;
+                func_0885683C((u8 *)D_089CC438);
+                D_089CC438->unk2A = 0;
                 arg0[0x11AB] = 0;
                 func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);
             }

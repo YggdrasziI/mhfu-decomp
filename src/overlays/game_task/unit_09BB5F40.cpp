@@ -1,6 +1,7 @@
 /* unit_09BB5F40: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BB5F40_game_task.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -21,7 +22,7 @@ typedef struct { Vec r[4]; } Mtx;
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern void func_088D5C74(char *, s32, s32, s32);
 extern void func_09A6F4C0_game_task(char *, s32, s16, s16);
 extern void func_09A677F8_game_task(char *, s32, s32, s32);
@@ -35,7 +36,7 @@ extern s32 func_08864348(char *, s32, f32);
 extern u8 func_088D6A1C(char *, s32);
 
 static inline bool is_self(char *p) {
-    if (U16(p, 0x1E6) == U8(D_089CC438, 0x28)) {
+    if (U16(p, 0x1E6) == D_089CC438->unk28) {
         return 1;
     }
     return 0;

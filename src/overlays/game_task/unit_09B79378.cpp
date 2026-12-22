@@ -1,3 +1,4 @@
+#include "unk_game.h"
 #pragma optimize_for_size off
 /* unit_09B79378: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B79378_game_task.
@@ -136,7 +137,7 @@ extern "C" {
 
 extern char *D_09C121B0_game_task;
 extern char *D_09D1A060;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
 extern char *D_08A62D8C;
 extern char *D_08A631A0;
@@ -522,13 +523,13 @@ static inline s32 is_on(Owner *w) {
     return (w->w4 & 1) != 0;
 }
 
-#define SAME() (same_id(o->h18, my_id(D_089CC438)) == 1)
-#define FRAME() (*(u16 *)(D_089CC438 + 0x1C))
+#define SAME() (same_id(o->h18, my_id((char *)D_089CC438)) == 1)
+#define FRAME() (D_089CC438->unk1C)
 #define CAM ((Mtx *)(D_089CBBE4 + 0xC80))
 #define GROUND(v) func_09C3FB70(D_09D1A060, v, 0)
 #define KEY(k) \
     key = D_09C00D08_game_task[k]; \
-    func_08852114(D_089CC438, key, &p->scale, (f32)p->h12)
+    func_08852114((char *)D_089CC438, key, &p->scale, (f32)p->h12)
 
 static inline void play_splash(Vec *p, s32 c) {
     func_08883B54(D_08A62D8C, 1, 0x76, 0, 0xA0, c, p, 0xE, 0, 0, 0);
@@ -687,12 +688,12 @@ void func_09B79378_game_task(Obj *o) {
                     play(o->owner, 0x42, 0, &o->pos, 8);
                 }
                 if (o->hC2 % 5 == 0) {
-                    func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, &o->vel, &o->pos));
+                    func_08884C9C(D_08A62D8C, func_088575C0((char *)D_089CC438, &o->vel, &o->pos));
                     play(o->owner, 0x3B, 0, &o->pos, 0x11);
                 }
             } else {
                 if (o->hC2 % 5 == 0) {
-                    func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, &o->vel, &o->pos));
+                    func_08884C9C(D_08A62D8C, func_088575C0((char *)D_089CC438, &o->vel, &o->pos));
                     play(o->owner, 0x3A, 0, &o->pos, 0x11);
                 }
             }

@@ -1,7 +1,7 @@
 /* unit_09AAD250: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AAD250_lobby_task.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 #pragma exceptions off
 
@@ -56,7 +56,7 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern char *D_08A631A0;
 extern char *D_08A62D8C;
@@ -215,7 +215,7 @@ void func_09AAD250_lobby_task(char *p) {
     case 2:
     case 3:
         if (*(u8 *)(p + 0x299) != 1 && *(u8 *)(p + 0x299) != 2) {
-            if (*(u16 *)(p + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) {
+            if (*(u16 *)(p + 0x1E6) == D_089CC438->unk28) {
                 *(u16 *)(p + 0x320) = func_088D71F0(p);
             }
             ((Obj *)p)->vfunc_6C(0, 1, 0);
@@ -225,7 +225,7 @@ void func_09AAD250_lobby_task(char *p) {
         if (*(u8 *)(p + 0x299) != 2 && *(u8 *)(p + 0x299) != 3) {
             u32 d;
 
-            if (*(u16 *)(p + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) {
+            if (*(u16 *)(p + 0x1E6) == D_089CC438->unk28) {
                 *(u16 *)(p + 0x320) = func_088D71F0(p);
             }
             d = (u16)(*(u16 *)(p + 0x320) + 0x10000 - *(s32 *)(p + 0x1F4));
@@ -239,7 +239,7 @@ void func_09AAD250_lobby_task(char *p) {
     default:
         break;
     }
-    if (*(u16 *)(p + 0x1E6) != *(u8 *)(D_089CC438 + 0x28)) {
+    if (*(u16 *)(p + 0x1E6) != D_089CC438->unk28) {
         return;
     }
     if (*(u8 *)(p + 0x565) != 0) {
@@ -359,7 +359,7 @@ void func_09AAD250_lobby_task(char *p) {
             } else if (func_09A7BFA8_lobby_task(m) == 0) {
                 return;
             }
-            if (*(u16 *)(D_089CC438 + 0x6AF0E) == 0x55 && online() == 1) {
+            if (D_089CC438->unk6AF0E == 0x55 && online() == 1) {
                 stop_ride(p);
                 if (*(u8 *)(D_09A0B544 + 0x12D6) != 0) {
                     s8 n;
@@ -399,7 +399,7 @@ void func_09AAD250_lobby_task(char *p) {
                     m->unk10 = 0;
                     m->unk22 = SPOT(p)->arg;
                 }
-            } else if (*(u16 *)(D_089CC438 + 0x6AF0E) == 0x55) {
+            } else if (D_089CC438->unk6AF0E == 0x55) {
                 func_09A7B9E8_lobby_task(m, SPOT(p)->arg);
             } else {
                 func_09A7B810_lobby_task(m, SPOT(p)->arg);
@@ -465,7 +465,7 @@ void func_09AAD250_lobby_task(char *p) {
                 func_09A7B100_lobby_task(m, 0);
                 return;
             }
-            if (func_0885057C(D_089CC438) != 0) {
+            if (func_0885057C((char *)D_089CC438) != 0) {
                 func_09A7B890_lobby_task(m);
             }
             break;

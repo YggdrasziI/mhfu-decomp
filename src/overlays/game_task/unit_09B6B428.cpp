@@ -1,6 +1,7 @@
 /* unit_09B6B428: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B6B428_game_task.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -96,7 +97,7 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s8 D_09BFDEF0_game_task[];
 extern char D_09BFDEE8_game_task[];
 extern u8 func_088D6A1C(char *, s32);
@@ -112,7 +113,7 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-#define IS_LOCAL(o) ((o)->id == *(u16 *)(D_089CC438 + 0x6AF0E))
+#define IS_LOCAL(o) ((o)->id == D_089CC438->unk6AF0E)
 
 void func_09B6B428_game_task(Obj *o) {
     char *owner = o->owner;

@@ -1,3 +1,4 @@
+#include "unk_game.h"
 #pragma optimize_for_size off
 /* unit_09A9FCC0: overlay game_task.ovl (ULES01213)
  *
@@ -57,7 +58,7 @@ struct VObj {
 #define B(o, k) (*(u8 *)((char *)(o) + (k)))
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 
 extern void func_09A6F4C0_game_task(VObj *obj, s32 arg1, s16 a, s16 b);
@@ -89,7 +90,7 @@ void func_09A9FCC0_game_task(VObj *o)
         break;
     }
     if (--W(o, 0x414) <= 0) {
-        if ((s32)(o->h1E6 == B(D_089CC438, 0x28)) == 1) {
+        if ((s32)(o->h1E6 == D_089CC438->unk28) == 1) {
             func_09A67778_game_task(o, 0, 0x35, 0);
             return;
         }
@@ -109,7 +110,7 @@ next:
     *(s32 *)&v.x = 0;
     v.y = 20.0f;
     *(s32 *)&v.z = 0;
-    switch (*(u16 *)(D_089CC438 + 0x1C) % 60) {
+    switch (D_089CC438->unk1C % 60) {
     case 0:
     case 10:
     case 20:

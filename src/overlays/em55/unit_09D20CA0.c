@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09D20CA0_em55.
  * Same code as func_09D21748_em07 (src/overlays/em07/unit_09D21748.c) with other symbols.
  */
+#include "unk_game.h"
+
 /* em07: func_09D20CA0_em55 */
 typedef unsigned char u8;
 typedef signed char s8;
@@ -13,7 +15,7 @@ typedef struct {
     s8 b;
 } Sub790;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F060;
 extern u16 func_088C77D8(s32, s32);
 extern void func_09ABAEF0(char *);
@@ -27,7 +29,7 @@ void func_09D20CA0_em55(char *self, char *p) {
     if (s->b < *(s8 *)(p + 0x1E)) {
         s->b = *(s8 *)(p + 0x1E);
     }
-    *(s8 *)(D_089CC438 + 0x38F) = s->b;
+    D_089CC438->unk38F = s->b;
     if (*(u16 *)(self + 0x29A) != func_088C77D8(D_09A4F060, *(u8 *)(p + 0x3C) & 0xF)) {
         s->a = 0;
         func_09ABAEF0(self);

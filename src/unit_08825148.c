@@ -5,6 +5,7 @@
  * The value read at 0x538 is an s32 local declared before p and cast to
  * u32 at its two uses: as u32 its saved register swaps with p's.
  */
+#include "unk_game.h"
 
 typedef unsigned char u8;
 typedef int s32;
@@ -25,7 +26,7 @@ typedef struct {
     /* 0x80198 */ s32 *cur;
 } List;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern List *D_08A62C40;
 
 extern s32 func_088596C8(List *, s32 *, s32, s32);
@@ -74,7 +75,7 @@ void func_08825148(char *arg0) {
     s32 *p;
     u32 hi;
 
-    if (*(u8 *)(D_089CC438 + 0xD) != 0) {
+    if (D_089CC438->unkD != 0) {
         t = *(s32 *)(arg0 + 0x538);
         p = func_088597FC(D_08A62C40);
         p[0] = 0x22000000;

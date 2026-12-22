@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A67530_game_task.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef short s16;
@@ -33,7 +34,7 @@ struct VObj {
 };
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 u16 func_088900C4(char *, s32);
 void func_09A8B2F0_game_task(char *);
@@ -48,7 +49,7 @@ void func_09A67530_game_task(char *p, u16 a1, u8 a2, s32 a3) {
     s32 keep;
     s32 lo;
 
-    if ((s32)(*(u16 *)(p + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) == 1 && *(u8 *)(p + 0x2A4) != 0 && a1 != 4) {
+    if ((s32)(*(u16 *)(p + 0x1E6) == D_089CC438->unk28) == 1 && *(u8 *)(p + 0x2A4) != 0 && a1 != 4) {
         return;
     }
     flags = (u16)a3;
@@ -82,7 +83,7 @@ void func_09A67530_game_task(char *p, u16 a1, u8 a2, s32 a3) {
     *(s32 *)(p + 0x28C) = 0;
     *(f32 *)(p + 0x94) = 2.0f;
     *(f32 *)(p + 0xD4) = 2.0f;
-    if ((s32)(*(u16 *)(p + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) == 1) {
+    if ((s32)(*(u16 *)(p + 0x1E6) == D_089CC438->unk28) == 1) {
         if (!(flags & 2)) {
             if (flags & 0x10) {
                 ((VObj *)p)->vfunc_54(6, a3, 0, 0);

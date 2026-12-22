@@ -1,6 +1,7 @@
 /* unit_09A73660: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A73660_lobby_task.
  */
+#include "unk_game.h"
 
 /* Scene state machine step (state at +0x1C): removes the marked entry of a
  * table, then sets the next step at +0x2C (pointer to member); draws the scene
@@ -40,7 +41,7 @@ struct VObj {
 };
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CC01C;
 extern char *D_089CBBE4;
 extern char *D_089CBBEC;
@@ -130,10 +131,10 @@ extern "C" void func_09A73660_lobby_task(char *arg0) {
         if (busy() == 0) {
             func_09C1C0F0(D_09CFB898, 6);
             func_09ADC250_lobby_task(D_09B23A98_lobby_task);
-            *(s32 *)(D_089CC438 + 0x696F4) = 4;
+            D_089CC438->unk696F4 = 4;
             func_09A6A560_lobby_task(D_09B22D70_lobby_task + 0xDA88);
             func_09C1AEC0(D_09CFB898);
-            func_09ADBB50_lobby_task(D_09B23A98_lobby_task, *(u16 *)(D_089CC438 + 0x6AF0E));
+            func_09ADBB50_lobby_task(D_09B23A98_lobby_task, D_089CC438->unk6AF0E);
             func_0884D790(D_089CC01C, 0x10, 0);
             func_08882F58(D_08A62D8C, 0);
             func_08882EA0(D_08A62D8C, 0, 0x19F1, 4, 0x7F);
@@ -160,7 +161,7 @@ extern "C" void func_09A73660_lobby_task(char *arg0) {
             s32 i;
 
             for (i = 0; i < 5; i++) {
-                if (*(s8 *)(D_089CC438 + i * 0x70 + 0x696FC) == 4) {
+                if (*(s8 *)((char *)D_089CC438 + i * 0x70 + 0x696FC) == 4) {
                     n++;
                 }
             }
@@ -180,11 +181,11 @@ extern "C" void func_09A73660_lobby_task(char *arg0) {
             s32 i;
 
             for (i = 0; i < 5; i++) {
-                if (*(s8 *)(D_089CC438 + i * 0x70 + 0x696FC) == 4) {
-                    if (is_selected(D_089CC438, D_089CC438 + i * 0x70 + 0x696FC) == 1) {
-                        func_088571E8(D_089CC438);
+                if (*(s8 *)((char *)D_089CC438 + i * 0x70 + 0x696FC) == 4) {
+                    if (is_selected((char *)D_089CC438, (char *)D_089CC438 + i * 0x70 + 0x696FC) == 1) {
+                        func_088571E8((char *)D_089CC438);
                     }
-                    func_088571F8(D_089CC438, (s8 *)(D_089CC438 + i * 0x70 + 0x696FC));
+                    func_088571F8((char *)D_089CC438, (s8 *)((char *)D_089CC438 + i * 0x70 + 0x696FC));
                     func_09C1BBC8(D_09CFB898, i);
                     found = 1;
                     break;

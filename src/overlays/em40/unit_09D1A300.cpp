@@ -7,6 +7,7 @@
  * `#pragma opt_dead_assignments off`: found by search, a matching device,
  * not evidence of the original source.
  */
+#include "unk_game.h"
 #pragma exceptions off
 #pragma opt_dead_assignments off
 #pragma opt_rebuildconditionals off
@@ -71,7 +72,7 @@ struct VObj {
 #define W(p, o) (*(s32 *)((char *)(p) + (o)))
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09A4F060;
 extern u16 D_09CE4808[];
 extern u16 D_09CE5008[];
@@ -347,11 +348,11 @@ extern "C" void func_09D1A300_em40(VObj *p) {
     if (p->e580[2].b2 >= 2) {
         func_09AD7F48(p, 4);
     }
-    switch (UH(D_089CC438, 0x6AF12)) {
+    switch (D_089CC438->unk6AF12) {
     case 0x2840:
-        if ((u8)func_0884FB38(D_089CC438, 0x157) == 0) {
-            if ((id = p->h29A, conv_id(p->h29A, id)) == 0x1A && id == UH(D_089CC438, 0x6AF0E)) {
-                if (B(D_089CC438, 0x422) == 1 && p->b298 != 6) {
+        if ((u8)func_0884FB38((char *)D_089CC438, 0x157) == 0) {
+            if ((id = p->h29A, conv_id(p->h29A, id)) == 0x1A && id == D_089CC438->unk6AF0E) {
+                if (D_089CC438->unk422 == 1 && p->b298 != 6) {
                     p->v88(6, 0, 1);
                 }
             }

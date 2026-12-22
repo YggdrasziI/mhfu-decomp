@@ -1,6 +1,7 @@
 /* unit_09AA1288: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA1288_lobby_task.
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -73,7 +74,7 @@ typedef struct {
     u8 unk9E1A;
 } Menu;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C54;
 extern char *D_09B22D70_lobby_task;
 extern char *D_09B23690_lobby_task;
@@ -109,7 +110,7 @@ s32 func_09AA1288_lobby_task(Menu *arg0) {
         if ((u8)func_0885DD9C(D_08A62C54, &rec) == 1) {
             arg0->unk8 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04E64_lobby_task);
             if (rec.unk1 == 5 || rec.unk1 == 6) {
-                if (rec.unk1 != *(u8 *)(D_089CC438 + 0x4C1)) {
+                if (rec.unk1 != D_089CC438->unk4C1) {
                     arg0->unk8 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04E66_lobby_task);
                 }
             }
@@ -118,12 +119,12 @@ s32 func_09AA1288_lobby_task(Menu *arg0) {
             ret = 0;
         }
         func_09AA1940_lobby_task(arg0, &rec);
-        func_0884FBA4(D_089CC438, -arg0->unk10[arg0->unk40].unk0);
+        func_0884FBA4((char *)D_089CC438, -arg0->unk10[arg0->unk40].unk0);
         return ret;
     case 1:
-        func_0884FBA4(D_089CC438, arg0->unk10[arg0->unk40].unk0);
+        func_0884FBA4((char *)D_089CC438, arg0->unk10[arg0->unk40].unk0);
         func_09AEA948_lobby_task(D_09B22D70_lobby_task + 0x2890 + 0x7FF8, arg0->unk40, 0);
-        func_088507F4(D_089CC438, (u16)arg0->unk40);
+        func_088507F4((char *)D_089CC438, (u16)arg0->unk40);
         break;
     }
     return 1;

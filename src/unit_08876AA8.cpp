@@ -11,7 +11,7 @@
  * bytes of padding). Same layout as func_0887A34C, with case 6 listed
  * beside `default`; the `(bool) (x & 1) == 1` test needs C++.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -23,7 +23,7 @@ typedef unsigned short u16;
 extern "C" {
 
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_08A631A8;
 extern char *D_08A62C7C;
@@ -114,7 +114,7 @@ void func_08876AA8(char *arg0) {
         func_08891474(D_08A631A8, 0xF4, D_089A87E4, func_09A63198(D_09A44C5C, D_089B541E), val);
     case 2:
         if (func_0886A30C(D_08A62C7C, 1) == 1) {
-            if (func_088D6A54(func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28)), 0x31) == 0) {
+            if (func_088D6A54(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28), 0x31) == 0) {
                 val = *(s32 *)(D_08A62C7C + 0x14);
             } else {
                 val = *(s32 *)(D_08A62C7C + 0x14) * 2;
@@ -140,9 +140,9 @@ void func_08876AA8(char *arg0) {
     s16 dx2[7] = {0, 0, 0, 0, 0, 0x1C, 0};
     s32 x2 = dx2[sel] + 0xF4;
     func_0887D02C(x2, 0xF, func_09A63198(D_09A44C5C, D_089B53C8), 0x10);
-    func_088912BC(D_08A631A8, x2, 0xF, (s32) (D_089CC438 + 0x4A0));
+    func_088912BC(D_08A631A8, x2, 0xF, (s32) ((char *)D_089CC438 + 0x4A0));
     func_0887D02C(0xF4, 0xB2, func_09A63198(D_09A44C5C, D_089B53CA), 0x10);
-    func_08891474(D_08A631A8, 0xF4, 0xB2, func_09A63198(D_09A44C5C, D_089B541A), *(s32 *)(D_089CC438 + 0x696F0));
+    func_08891474(D_08A631A8, 0xF4, 0xB2, func_09A63198(D_09A44C5C, D_089B541A), D_089CC438->unk696F0);
 }
 
 }

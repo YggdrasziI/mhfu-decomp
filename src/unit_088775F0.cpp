@@ -12,7 +12,7 @@
  * gives the `slti at` compare; func_0882E2C0 / func_0882E6F0 take s32 for
  * the halfwords loaded last, so the D_089CBBEC load comes after them.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -24,7 +24,7 @@ typedef unsigned short u16;
 extern "C" {
 
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_08A631A8;
 extern char *D_08A62C7C;
@@ -125,7 +125,7 @@ void func_088775F0(char *arg0) {
             for (col = 0; col < 5; col++, p += 2) {
                 if (p[0] != 0) {
                     func_0882E2C0(D_089CBBEC, p[0], D_089A8820 + D_089A8828 * row, D_089A8822 + D_089A882A * col, D_089A882C, D_089A882E, 1, 0xFF);
-                    func_08891474(D_08A631A8, (s16) (D_089A8824 + D_089A8828 * row), D_089A8826 + D_089A882A * col, func_08851528(D_089CC438, p[0]));
+                    func_08891474(D_08A631A8, (s16) (D_089A8824 + D_089A8828 * row), D_089A8826 + D_089A882A * col, func_08851528((char *)D_089CC438, p[0]));
                     func_08891474(D_08A631A8, (s16) (D_089A8838 + D_089A8828 * row), D_089A883A + D_089A882A * col, func_09A63198(D_09A44C5C, D_089B5412), *(s32 *)(&D_0899D198 + p[0] * 0x18 + 0x10), (s16) p[1]);
                 }
             }
@@ -146,11 +146,11 @@ void func_088775F0(char *arg0) {
     s16 dx2[7] = {0, 0, 0, 0, 0, 0x1C, 0};
     s32 x2 = dx2[sel] + 0xF4;
     func_0887D02C(x2, 0xF, func_09A63198(D_09A44C5C, D_089B53C8), 0x10);
-    func_088912BC(D_08A631A8, x2, 0xF, (s32) (D_089CC438 + 0x4A0));
+    func_088912BC(D_08A631A8, x2, 0xF, (s32) ((char *)D_089CC438 + 0x4A0));
     func_0887D02C(0xF4, 0xB2, func_09A63198(D_09A44C5C, D_089B53CA), 0x10);
-    func_08891474(D_08A631A8, 0xF4, 0xB2, func_09A63198(D_09A44C5C, D_089B541A), *(s32 *)(D_089CC438 + 0x696F0));
+    func_08891474(D_08A631A8, 0xF4, 0xB2, func_09A63198(D_09A44C5C, D_089B541A), D_089CC438->unk696F0);
     func_0887D02C(0xF4, D_089A8842, func_09A63198(D_09A44C5C, D_089B5418), 0x10);
-    func_08891474(D_08A631A8, 0xF4, D_089A8842, func_09A63198(D_09A44C5C, D_089B541C), *(s32 *)(D_089CC438 + 0x696E8));
+    func_08891474(D_08A631A8, 0xF4, D_089A8842, func_09A63198(D_09A44C5C, D_089B541C), D_089CC438->unk696E8);
 }
 
 }

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A9E590_game_task.
  */
+#include "unk_game.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -50,7 +51,7 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern void func_09A6F4C0_game_task(Obj *, s32, s16, s16);
 extern void func_08865A64(Obj *, s32);
@@ -149,9 +150,9 @@ void func_09A9E590_game_task(Obj *o, s32 mode) {
     vec_xform(o->mtx, &v, &t);
     o->f200 += t.x;
     o->f208 += t.z;
-    if ((s32)(o->h1E6 == *(u8 *)(D_089CC438 + 0x28)) != 0) {
+    if ((s32)(o->h1E6 == D_089CC438->unk28) != 0) {
         r = func_09AA5EB0_game_task(o);
-        if (r != 5 && ((o->h1E6 == *(u8 *)(D_089CC438 + 0x28)) == 1 ||
+        if (r != 5 && ((o->h1E6 == D_089CC438->unk28) == 1 ||
                        (s32)((*(u32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0)) {
             if ((u8)func_08865CB8(o, 0, 0x22) == 0 || o->h55A > 0) {
                 if (r == 3 && mode != 1) {

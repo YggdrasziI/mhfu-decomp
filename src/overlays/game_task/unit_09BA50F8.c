@@ -1,6 +1,8 @@
 /* unit_09BA50F8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BA50F8_game_task.
  */
+#include "unk_game.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef signed char s8;
@@ -41,7 +43,7 @@ struct Obj {
     s32 w1120; /* 0x1120 */
 };
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
 extern char *D_09C18FD0_game_task;
 extern s32 func_08864348(f32, char *, s32);
@@ -56,7 +58,7 @@ extern u16 func_088147C8(char *);
 extern s32 func_09AA5EB0_game_task(Obj *);
 
 static inline s32 is_local(Obj *o) {
-    return (s32)(o->h1E6 == *(u8 *)(D_089CC438 + 0x28));
+    return (s32)(o->h1E6 == D_089CC438->unk28);
 }
 
 void func_09BA50F8_game_task(Obj *o) {
@@ -105,7 +107,7 @@ void func_09BA50F8_game_task(Obj *o) {
             break;
         }
         if (is_local(o) == 1) {
-            if (*(s8 *)(D_089CC438 + 0x6ADE4) == 1) {
+            if (D_089CC438->unk6ADE4 == 1) {
                 if (func_09AA5EB0_game_task(o) > 0) {
                     a = o->h49C + func_088147C8(D_089CBBE4);
                     d = (u16)(a - o->w1F4);

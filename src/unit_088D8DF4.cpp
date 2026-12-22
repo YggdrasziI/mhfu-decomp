@@ -12,7 +12,7 @@
  * C++: bool conversions, an inline test of the object id against the
  * global one.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -24,7 +24,7 @@ typedef unsigned int u32;
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C54;
 
 extern s8 func_0885CF9C(char *, char *, s32);
@@ -36,7 +36,7 @@ extern s32 func_088D6A54(char *, u8);
 extern s32 func_088DAE98(char *, s32);
 
 static inline bool is_own(char *obj) {
-    return *(u16 *)(obj + 0x1E6) == *(u8 *)(D_089CC438 + 0x28);
+    return *(u16 *)(obj + 0x1E6) == D_089CC438->unk28;
 }
 
 s8 func_088D8DF4(char *arg0, s32 arg1) {
@@ -56,11 +56,11 @@ void func_088D8ED4(char *arg0) {
 
     if (is_own(arg0) == 1) {
         v += func_0885D300(D_08A62C54, arg0, 0, 0);
-        if ((bool) (*(s32 *)(D_089CC438 + 0x6AF14) & 8) == 0) {
-            if (func_088568AC(D_089CC438, 0x26) > 0) {
+        if ((bool) (D_089CC438->unk6AF14 & 8) == 0) {
+            if (func_088568AC((char *)D_089CC438, 0x26) > 0) {
                 v += 6;
             }
-            if (func_088568AC(D_089CC438, 0x27) > 0) {
+            if (func_088568AC((char *)D_089CC438, 0x27) > 0) {
                 v += 9;
             }
         }

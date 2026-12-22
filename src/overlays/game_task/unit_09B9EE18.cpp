@@ -3,6 +3,7 @@
  * Owns two pointers to virtual members {0, 0x28, 0} (C::v8), 12 bytes each,
  * 8-aligned: 0x09C0B8A8 and 0x09C0B8B8.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -78,7 +79,7 @@ struct Obj : C {
 extern "C" {
 
 extern char *D_09C18FD0_game_task;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09D1A060;
 extern s32 func_09B52158_game_task(char *);
 extern void func_09B9F548_game_task(Obj *, char *);
@@ -131,7 +132,7 @@ void func_09B9EE18_game_task(Obj *o) {
         func_09B9F6D0_game_task(o);
         y = func_09C3FB70(D_09D1A060, &o->pos, &o->prev);
         if (o->pos.y < y) {
-            if (o->h18 == *(u16 *)(D_089CC438 + 0x6AF0E)) {
+            if (o->h18 == D_089CC438->unk6AF0E) {
                 switch (o->kind) {
                 case 0:
                     if (o->f128 == 1.0f) {

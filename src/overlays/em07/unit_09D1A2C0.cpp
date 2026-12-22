@@ -1,6 +1,7 @@
 /* unit_09D1A2C0: module em07 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1A2C0_em07.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 #pragma exceptions off
 #pragma opt_rebuildconditionals off
@@ -74,7 +75,7 @@ struct Sub {
 
 extern "C" {
 extern char *D_08A62C7C;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
 
 extern void func_09D1E728_em07(VObj *, Vec *);
@@ -189,14 +190,14 @@ extern "C" void func_09D1A2C0_em07(VObj *p) {
     switch (p->h29A) {
     case 14:
         if (p->b1E8 == 7) {
-            if ((u8)func_0884FB38(D_089CC438, 0x158) == 0) {
+            if ((u8)func_0884FB38((char *)D_089CC438, 0x158) == 0) {
                 if ((u8)func_09AD7F00(p) == 1) {
                     p->v88(6, 0, 0);
                 }
                 goto skip;
             }
         } else {
-            if ((u8)func_0884FB38(D_089CC438, 0x159) == 0) {
+            if ((u8)func_0884FB38((char *)D_089CC438, 0x159) == 0) {
                 if ((u8)func_09AD7F00(p) == 1) {
                     p->v88(6, 0, 0);
                 }
@@ -207,7 +208,7 @@ extern "C" void func_09D1A2C0_em07(VObj *p) {
     case 12:
         if (func_0886A30C(D_08A62C7C, 0) == 1 && p->b298 != 6 && p->b298 != 5) {
             p->b4B5 = 0;
-            if (p->h29A == UH(D_089CC438, 0x6AF0E)) {
+            if (p->h29A == D_089CC438->unk6AF0E) {
                 func_08813B3C(D_089CBBE4, p);
             }
             p->v88(6, 1, 0);

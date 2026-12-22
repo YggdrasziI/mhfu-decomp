@@ -6,6 +6,7 @@
  * (8 words, switch on mode in the first state). Float constants are
  * stored as their s32 bit patterns (sw, not swc1).
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -46,7 +47,7 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern char *D_08A631A0;
 extern char *D_08A62D90;
@@ -78,7 +79,7 @@ void func_09AA0D08_game_task(Obj *o, s32 mode) {
     u8 ok;
     u8 r;
 
-    if ((s32)(*(u16 *)(p + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) == 1) {
+    if ((s32)(*(u16 *)(p + 0x1E6) == D_089CC438->unk28) == 1) {
         func_088268E0(D_089CBBEC, (u16 *)(p + 0x64A));
     }
     *(s16 *)(p + 0x2BA) = 2;
@@ -106,7 +107,7 @@ void func_09AA0D08_game_task(Obj *o, s32 mode) {
             }
             break;
         case 2:
-            if ((s32)(*(u16 *)(p + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) == 1) {
+            if ((s32)(*(u16 *)(p + 0x1E6) == D_089CC438->unk28) == 1) {
                 func_08830728(D_089CBBEC, 0, 10, 0);
             }
             func_088D5C74(o, 0x195, -14, 0);
@@ -148,12 +149,12 @@ void func_09AA0D08_game_task(Obj *o, s32 mode) {
     case 1:
     default:
 
-            if ((s32)(*(u16 *)(p + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) == 1) {
+            if ((s32)(*(u16 *)(p + 0x1E6) == D_089CC438->unk28) == 1) {
                 if (*(s32 *)(p + 0x414) > 0) {
                     *(s32 *)(p + 0x414) -= 1;
                 }
                 if (*(s32 *)(p + 0x414) == 0 && *(u8 *)(p + 0x1D6) == 0 &&
-                    func_0884FA5C(D_089CC438, 1) == 0) {
+                    func_0884FA5C((char *)D_089CC438, 1) == 0) {
                     switch (mode) {
                     case 4:
                     case 5:

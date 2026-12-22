@@ -5,6 +5,7 @@
  * Owns the jump table at 0x09B0F4C0 (9 words). Names are hypotheses read from
  * the code.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -56,7 +57,7 @@ typedef struct Obj {
 } Obj;
 
 extern u32 *D_089CC000;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char **D_09A4F060;
 extern char *D_09D19760;
 extern char *D_09B23948_lobby_task;
@@ -400,7 +401,7 @@ void func_09AB8780_lobby_task(Obj *o) {
 
     switch (o->kind) {
     case 2:
-        if (*(u16 *)(D_089CC438 + 0x6AF0E) == 0x2E) {
+        if (D_089CC438->unk6AF0E == 0x2E) {
             if (o->b480 == 0x1B) {
                 Mtx m;
                 Vec rot;
@@ -427,13 +428,13 @@ void func_09AB8780_lobby_task(Obj *o) {
                     func_0886171C(mdl, 0, tex, (u8)part0);
                     break;
                 default:
-                    n = *(u8 *)(D_089CC438 + 0x6A382);
+                    n = D_089CC438->unk6A382;
                     if (n > 0 && n < 4) {
                         mtx_identity(&m);
                         func_08862354(&m, mdl + 0x10);
                         func_0886171C(mdl, 0, tex, (u8)(n + 0x23));
                     }
-                    if (n == 3 && (*(u16 *)(D_089CC438 + 0x1C) & 0x1F) == 0) {
+                    if (n == 3 && (D_089CC438->unk1C & 0x1F) == 0) {
                         v.lo = D_09B08630_lobby_task;
                         v.hi = D_09B08638_lobby_task;
                         func_09C610C8(&v, 2, 3.0f);
@@ -563,7 +564,7 @@ void func_09AB8780_lobby_task(Obj *o) {
                     break;
                 }
             }
-        } else if (*(u16 *)(D_089CC438 + 0x6AF0E) == 0x11) {
+        } else if (D_089CC438->unk6AF0E == 0x11) {
             if (o->id == 0x444 && func_08864408(48.0f, o->anim, 0) != 0) {
                 Vec rot;
                 Vec pos;

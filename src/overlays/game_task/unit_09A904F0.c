@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A904F0_game_task.
  */
+#include "unk_game.h"
 
 /* func_09A904F0_game_task: two-state motion: state 0 sets up a jump
  * (two variants on arg1), state 1 integrates the velocity, moves the
@@ -36,7 +37,7 @@ static inline void vec_xform(Mtx *m, Vec *src, Vec *dst) {
     }
 }
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 extern void func_088D5C74(char *, s32, s32, s32);
 extern void func_08865DD4(char *, s32);
@@ -130,7 +131,7 @@ void func_09A904F0_game_task(char *o, s32 kind)
         }
         break;
     }
-    if (UH(D_089CC438, 0x1C) % 10 == 0) {
+    if (D_089CC438->unk1C % 10 == 0) {
         func_09C9A5F0(1, o);
     }
 }

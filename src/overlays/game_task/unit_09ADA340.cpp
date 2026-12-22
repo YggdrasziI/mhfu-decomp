@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09ADA340_game_task.
  */
-
+#include "unk_game.h"
 #pragma opt_rebuildconditionals off
 
 typedef int s32;
@@ -51,7 +51,7 @@ struct Obj {
 extern "C" {
 
 extern char *D_08A62C7C;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09A4F060;
 extern u16 D_09CE4808[];
 extern u16 D_09CE50BC;
@@ -91,7 +91,7 @@ void func_09ADA340_game_task(Obj *p) {
     p->v_28();
     B(p, 0x4B5) = 0;
     if (((W(p, 0x638) & 4) != 0) == 1) {
-        idx = *(u8 *)(D_089CC438 + 0x6AF10);
+        idx = D_089CC438->unk6AF10;
         k = D_09CE4808[idx];
         k = (k != 0xFFFF) ? k : idx;
         switch (k) {

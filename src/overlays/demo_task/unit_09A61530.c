@@ -1,6 +1,7 @@
 /* unit_09A61530: 0x09A61530-0x09A61B64, overlay demo_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A61530_demo_task.
  */
+#include "unk_game.h"
 
 /* func_09A61530_demo_task (overlay demo_task, ULES01213)
  *
@@ -18,7 +19,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 
 extern char *D_089CC01C;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern char *D_08A631A0;
 extern char *D_08A631A8;
@@ -98,15 +99,15 @@ void func_09A61530_demo_task(char *arg0) {
         flags = D_08A62C74;
         if (flags & 0x10) {
             func_08883988(D_08A62D8C, 1, 0x72, 0, 0, 0, 0, 0, 0);
-            *(s32 *)(D_089CC438 + 0x498) = *(s32 *)(D_089CC438 + 0x498) - 1;
-            if (*(s32 *)(D_089CC438 + 0x498) < 0) {
-                *(s32 *)(D_089CC438 + 0x498) = 5;
+            D_089CC438->unk498 = D_089CC438->unk498 - 1;
+            if (D_089CC438->unk498 < 0) {
+                D_089CC438->unk498 = 5;
             }
         } else if (flags & 0x40) {
             func_08883988(D_08A62D8C, 1, 0x72, 0, 0, 0, 0, 0, 0);
-            *(s32 *)(D_089CC438 + 0x498) = *(s32 *)(D_089CC438 + 0x498) + 1;
-            if (*(s32 *)(D_089CC438 + 0x498) >= 6) {
-                *(s32 *)(D_089CC438 + 0x498) = 0;
+            D_089CC438->unk498 = D_089CC438->unk498 + 1;
+            if (D_089CC438->unk498 >= 6) {
+                D_089CC438->unk498 = 0;
             }
         } else {
             flags = D_08A62C6C;
@@ -130,7 +131,7 @@ void func_09A61530_demo_task(char *arg0) {
     case 4:
         if (busy() == 0) {
             if (func_088855C4(D_08A62D8C, 1, 0, 1) == 0) {
-                switch (*(s32 *)(D_089CC438 + 0x498)) {
+                switch (D_089CC438->unk498) {
                 case 0:
                     *(u8 *)(arg0 + 0x11) = 1;
                     *(s32 *)(arg0 + 0x18) = 4;
@@ -179,9 +180,9 @@ void func_09A61530_demo_task(char *arg0) {
     tbl = D_089ACAEC;
     y = 0x46;
     for (; i < 6; i++, tbl++, y += 0x20) {
-        e = func_0885151C(D_089CC438, *tbl);
+        e = func_0885151C((char *)D_089CC438, *tbl);
         x = (0x1E0 - func_08891F1C(D_08A631A8, e) * 20) / 2;
-        if (i == *(s32 *)(D_089CC438 + 0x498)) {
+        if (i == D_089CC438->unk498) {
             col = 2;
             pal = 0;
             cursor(col, y);

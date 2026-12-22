@@ -7,6 +7,7 @@
  * zero default of the reduction is set before the subtraction, the
  * subtrahend reads the field twice, and 80.0f sits in a local.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -123,7 +124,7 @@ struct Obj : VB {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern void func_09B677B8(Hit *, s32, s32, s32, s32);
 extern void func_09C44E70_game_sub(Hit *);
 extern s32 func_09B67628(Hit *, s32);
@@ -189,7 +190,7 @@ void func_09C42F00_game_sub(Hit *arg0, Atk *arg1, Obj *arg2, Vec *arg3) {
         arg2->f2F0 = (char *)arg0;
         return;
     }
-    if ((arg2->f1E6 == *(u8 *)(D_089CC438 + 0x28)) == 1) {
+    if ((arg2->f1E6 == D_089CC438->unk28) == 1) {
         switch (arg0->f1F) {
         case 14:
             if (arg2->f38A < 3) {

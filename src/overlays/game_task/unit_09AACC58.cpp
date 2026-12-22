@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AACC58_game_task.
  */
+#include "unk_game.h"
 
 /* func_09AACC58_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
@@ -10,7 +11,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 
 s32 func_09A70210_game_task(char *);
@@ -22,7 +23,7 @@ void func_09AACC58_game_task(char *p);
 
 static inline bool same_id(char *p)
 {
-    return *(u16 *)(p + 0x1E6) == *(u8 *)(D_089CC438 + 0x28);
+    return *(u16 *)(p + 0x1E6) == D_089CC438->unk28;
 }
 
 void func_09AACC58_game_task(char *p)

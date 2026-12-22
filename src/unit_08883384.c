@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_08883384: VFPU asm blocks (notes/COMPILER.md, "VFPU in asm blocks"). */
 
@@ -18,7 +19,7 @@ typedef struct {
 } __attribute__((aligned(16))) Vec;
 
 extern s32 D_089CBBE4;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F06C;
 extern s32 D_09A4F0C4;
 extern s32 D_08A62D84;
@@ -191,22 +192,22 @@ void func_08883384(char *arg0) {
         *(s32 *)&d.w = 0;
         vec_normalize(&d, (Vec *)(arg0 + 0x562400));
         *(f32 *)(arg0 + 0x562410) = atan2_vfpu(*(f32 *)(arg0 + 0x562400), *(f32 *)(arg0 + 0x562408));
-        if ((s32)((*(s32 *)(D_089CC438 + 0x6AF14) & 1) != 0) == 0) {
+        if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 0) {
             if ((u8)func_088CDCF4(D_09A4F06C) != 0 && (u8)func_08813F04(D_089CBBE4) == 1) {
                 vec_scale(&d, (Vec *)(arg0 + 0x562400), 0.0f);
                 vec_add(&b, &d, (Vec *)(arg0 + 0x5623F0));
                 return;
             }
             if ((u8)func_08813E90(D_089CBBE4) == 0 && func_0887FBBC(D_08A62D84) == 2 &&
-                (e = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28))) != 0) {
+                (e = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28)) != 0) {
                 vec_scale(&d, (Vec *)(arg0 + 0x562400), -150.0f);
                 vec_add((Vec *)(e + 0x200), &d, (Vec *)(arg0 + 0x5623F0));
                 return;
             }
         }
-        if ((s32)((*(s32 *)(D_089CC438 + 0x6AF14) & 1) != 0) == 1) {
+        if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 1) {
             if (func_0887FBBC(D_08A62D84) == 2) {
-                e = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+                e = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
                 if (e != 0 && func_08865C88(e, 0x80000) != 0) {
                     vec_scale(&d, (Vec *)(arg0 + 0x562400), -150.0f);
                     vec_add((Vec *)(e + 0x200), &d, (Vec *)(arg0 + 0x5623F0));

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_0881DB5C: 0x0881DB5C-0x0881E8F8 (ULES01213)
  *
@@ -30,7 +31,7 @@ typedef struct Pair {
     u16 b;
 } Pair;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
 extern char *D_08A62C50;
 extern s32 D_08A62C74;
@@ -60,7 +61,7 @@ extern s32 func_0885B5B8(char *, s32, s32, s32, s32, s32);
 u16 func_0881DB5C(char *arg0, s32 pad)
 {
     char *work = *(char **)(arg0 + 0x530);
-    Pair *tbl = func_08856884(D_089CC438, 0);
+    Pair *tbl = func_08856884((char *)D_089CC438, 0);
     u16 ret = pad;
     u16 p;
     u32 i;
@@ -130,7 +131,7 @@ u16 func_0881DB5C(char *arg0, s32 pad)
                 *(u8 *)(arg0 + 0x586) = 0;
                 i = 0;
                 do {
-                    if (*(u16 *)(arg0 + 0x5AC) == func_08856884(D_089CC438, i)->a) {
+                    if (*(u16 *)(arg0 + 0x5AC) == func_08856884((char *)D_089CC438, i)->a) {
                         *(u8 *)(arg0 + 0x5B0) = i;
                         break;
                     }
@@ -185,20 +186,20 @@ u16 func_0881DB5C(char *arg0, s32 pad)
         *(s8 *)(arg0 + 0x5BA) = 0;
         *(s32 *)(arg0 + 0x528) &= ~0x80;
         if ((u8)func_088286E4(arg0, *(u8 *)(arg0 + 0x5B0), *(u16 *)(arg0 + 0x5AC)) == 0) {
-            *(u8 *)(arg0 + 0x5B0) = func_08857558(D_089CC438, *(u16 *)(arg0 + 0x5AC));
+            *(u8 *)(arg0 + 0x5B0) = func_08857558((char *)D_089CC438, *(u16 *)(arg0 + 0x5AC));
             if (*(u8 *)(arg0 + 0x5B0) == 0xFF) {
                 *(s8 *)(arg0 + 0x5BA) |= 4;
             }
         }
         if ((u8)func_088286E4(arg0, *(u8 *)(arg0 + 0x5B1), *(u16 *)(arg0 + 0x5AE)) == 0) {
-            *(u8 *)(arg0 + 0x5B1) = func_08857558(D_089CC438, *(u16 *)(arg0 + 0x5AE));
+            *(u8 *)(arg0 + 0x5B1) = func_08857558((char *)D_089CC438, *(u16 *)(arg0 + 0x5AE));
             if (*(u8 *)(arg0 + 0x5B1) == 0xFF) {
                 *(s8 *)(arg0 + 0x5BA) |= 4;
             }
         }
         if (*(s8 *)(arg0 + 0x5BA) == 0) {
             if (func_0885B7D0(D_08A62C50, *(s16 *)(arg0 + 0x5AC), *(s16 *)(arg0 + 0x5AE)) != 0) {
-                r = func_088569F8(D_089CC438, *(u16 *)(arg0 + 0x5B4));
+                r = func_088569F8((char *)D_089CC438, *(u16 *)(arg0 + 0x5B4));
                 if (r == 0) {
                     *(s8 *)(arg0 + 0x5BA) |= 1;
                     *(s16 *)(arg0 + 0x5FC) = 0xC;
@@ -302,7 +303,7 @@ u16 func_0881DB5C(char *arg0, s32 pad)
         case 1:
             if (!(*(s32 *)(arg0 + 0x528) & 0x80)) {
                 if (*(s16 *)(arg0 + 0x5B6) != 0x9B) {
-                    if (*(u16 *)(work + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) {
+                    if (*(u16 *)(work + 0x1E6) == D_089CC438->unk28) {
                         func_088860A0(D_08A62D90, *(s16 *)(arg0 + 0x5B6));
                     }
                 } else {

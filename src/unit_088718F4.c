@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -13,7 +13,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern char *D_09C121B0;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0D0;
 
 extern s32 func_0887184C(char *, s32);
@@ -67,14 +67,14 @@ void func_088718F4(char *arg0) {
         func_08871B34(arg0, obj);
         func_09AB2E68(D_09C121B0, i);
     }
-    func_0886D2E4(arg0, *(u16 *)(D_089CC438 + 0x6AF0E));
+    func_0886D2E4(arg0, D_089CC438->unk6AF0E);
     func_09AB46A8(D_09C121B0, 0x12);
     func_09AB46A8(D_09C121B0, 0xA);
     func_09AB46A8(D_09C121B0, 0x4A);
     func_088DE3D4(D_09A4F0D0, 0x12);
     func_088DE3D4(D_09A4F0D0, 0xA);
     func_088DE3D4(D_09A4F0D0, 0x4A);
-    list = func_088697D4(arg0, *(u16 *)(D_089CC438 + 0x6AF0E), 0, *(s8 *)(arg0 + 0x82));
+    list = func_088697D4(arg0, D_089CC438->unk6AF0E, 0, *(s8 *)(arg0 + 0x82));
     if (list == 0) {
         return;
     }

@@ -7,6 +7,7 @@
  * func_08823AE4 takes (p, p[0x58D]): its second argument stays in a1
  * from the compare (the callee masks a1 with 0xFF).
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -15,7 +16,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C50;
 extern s32 D_08A62D8C;
 extern s32 D_09B22D70;
@@ -47,7 +48,7 @@ s32 func_0883E928(u8 *p, u16 pad) {
             p[0x58D] = func_08830728((char *)p, 1, 0, *(s16 *)(p + 0x590));
             *(s8 *)(p + 0x592) = -1;
         } else {
-            if (*(u8 *)(p + 0x58D) == *(u8 *)(D_089CC438 + 0x381)) {
+            if (*(u8 *)(p + 0x58D) == D_089CC438->unk381) {
                 p[0x52F] = p[0x52F] + 1;
                 p[0x592] = 4;
                 *(u32 *)(p + 0x528) |= 0x100;
@@ -154,7 +155,7 @@ s32 func_0883E928(u8 *p, u16 pad) {
             if (p[0x537] == 0) {
                 func_088D839C(*(char **)(p + 0x530), p[0x586]);
                 func_088D72A4(*(char **)(p + 0x530), *(u16 *)(p + 0x590), *(s8 *)(p + 0x593), 0);
-                if ((s32)((*(u32 *)(D_089CC438 + 0x6AF14) & 1) != 0) == 1) {
+                if ((s32)((*(u32 *)((char *)D_089CC438 + 0x6AF14) & 1) != 0) == 1) {
                     func_088D8900(*(char **)(p + 0x530));
                 }
                 p[0x52F] = 6;
@@ -182,7 +183,7 @@ s32 func_0883E928(u8 *p, u16 pad) {
         p[0x580]--;
         if (p[0x580] == 0) {
             func_09A7B178(D_09B22D70, 0x14);
-            func_08853ABC(D_089CC438, *(u16 *)(p + 0x590), *(s8 *)(p + 0x593), 0xFFFF);
+            func_08853ABC((char *)D_089CC438, *(u16 *)(p + 0x590), *(s8 *)(p + 0x593), 0xFFFF);
             p[0x52F] = 0;
             *(s16 *)(p + 0x590) = 0;
             if (p[0x52D] != 0 && p[0x57D] == 0) {
@@ -200,7 +201,7 @@ s32 func_0883E928(u8 *p, u16 pad) {
         if (t > 0) {
             p[0x592] = t - 1;
         }
-        if (*(u8 *)(p + 0x58D) != *(u8 *)(D_089CC438 + 0x381)) {
+        if (*(u8 *)(p + 0x58D) != D_089CC438->unk381) {
             *(s8 *)(p + 0x592) = -1;
         }
     }

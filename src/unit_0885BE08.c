@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 /* func_0885BE08: computes a percentage (capped at 100) for arg1: -1 when
@@ -20,7 +20,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern u8 D_089A5B58[];
 extern u16 D_089A5B60[];
@@ -41,7 +41,7 @@ s8 func_0885BE08(s32 arg0, u8 *arg1, s32 arg2) {
     s32 found;
 
     v = (arg2 == 1) ? 1 : 0;
-    p = func_088DCEBC(D_09A4F0C4, D_089CC438[0x28]);
+    p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     if (func_0885B160(arg0, p, arg1, v) != 1) {
         return -1;
     }
@@ -72,7 +72,7 @@ s8 func_0885BE08(s32 arg0, u8 *arg1, s32 arg2) {
     }
     if (arg2 == 0) {
         for (i = 0; i < 5; i++) {
-            if (func_088568AC(D_089CC438, D_089A5B60[i]) == 0) {
+            if (func_088568AC((char *)D_089CC438, D_089A5B60[i]) == 0) {
                 break;
             }
         }
@@ -81,10 +81,10 @@ s8 func_0885BE08(s32 arg0, u8 *arg1, s32 arg2) {
     if (arg2 == 1) {
         for (i = 0; i < 5; i++) {
             found = 0;
-            if (func_088568AC(D_089CC438, D_089A5B60[i]) != 0) {
+            if (func_088568AC((char *)D_089CC438, D_089A5B60[i]) != 0) {
                 found = 1;
             }
-            if ((s32)((*(s32 *)(D_089CC438 + 0x6AF14) & 1) != 0) == 1) {
+            if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 1) {
                 if (func_0885BD0C(arg0, D_089A5B60[i]) != 0xFFFF) {
                     found = 1;
                 }

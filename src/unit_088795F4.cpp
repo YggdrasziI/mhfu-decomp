@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -15,7 +15,7 @@ typedef unsigned char u8;
 extern "C" {
 extern char *D_08A62C7C;
 extern char *D_08A62CB4;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_09A0B544;
 extern s32 D_09A4F0C4;
@@ -95,7 +95,7 @@ extern "C" void func_088795F4(char *arg0) {
         *(s32 *)(D_08A62CB4 + 0x14) = *(s32 *)(*(char **)(D_08A62C7C + 0x4C) + 0x40);
     }
     *(s32 *)(D_08A62CB4 + 0x18) = *(s32 *)(D_08A62CB4 + 0x14);
-    p = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+    p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     *(s32 *)(D_08A62CB4 + 0x14) -= *(u8 *)(p + 0x113E) * 10;
     pp = (s32 *)(D_08A62CB4 + 0x14);
     if (*pp < 0) {
@@ -111,10 +111,10 @@ extern "C" void func_088795F4(char *arg0) {
                 add = (*(s32 *)(rec + 0x5B0) + *(s32 *)(rec + 0x5B4)) / 400;
             } else if (flags & 0x1000000) {
                 add = *(u32 *)(arg0 + 0x120) / 200;
-            } else if (!id_in_list(*(u16 *)(D_089CC438 + 0x6AF12))) {
+            } else if (!id_in_list(D_089CC438->unk6AF12)) {
                 add = *(u32 *)(D_08A62CB4 + 0x14) / 20;
             }
-            base = D_089CC438;
+            base = (char *)D_089CC438;
             sub = base + 0x4A0;
             tot = sub + 0x672B8;
             if (n > 1) {
@@ -125,7 +125,7 @@ extern "C" void func_088795F4(char *arg0) {
                     }
                     for (j = 0; j < n; j++) {
                         q = (char *)&((Pl *)(D_09A0B544 + 0xBE0))[j];
-                        if ((bool)*(u8 *)(D_089CC438 + (u8)j * 0x8C + 0x30) == 0) {
+                        if ((bool)*(u8 *)((char *)D_089CC438 + (u8)j * 0x8C + 0x30) == 0) {
                             continue;
                         }
                         if (memcmp(ent + 0x248, q + 0x71, 8) != 0) {
@@ -148,14 +148,14 @@ extern "C" void func_088795F4(char *arg0) {
                             break;
                         }
                         if (k != 0 && k < 6) {
-                            *(u8 *)(D_089CC438 + 0x6AC3B) += 2;
-                            cp = (u8 *)(D_089CC438 + 0x6AC3B);
+                            D_089CC438->unk6AC3B += 2;
+                            cp = (u8 *)((char *)D_089CC438 + 0x6AC3B);
                             if (*cp > 99) {
                                 *cp = 99;
                             }
                         } else {
-                            *(u8 *)(D_089CC438 + 0x6AC3C) += 1;
-                            cp = (u8 *)(D_089CC438 + 0x6AC3C);
+                            D_089CC438->unk6AC3C += 1;
+                            cp = (u8 *)((char *)D_089CC438 + 0x6AC3C);
                             if (*cp > 99) {
                                 *cp = 99;
                             }
@@ -169,10 +169,10 @@ extern "C" void func_088795F4(char *arg0) {
     if (func_08873488(D_08A62C7C) == 0) {
         return;
     }
-    rec = func_08857C38(D_089CC438);
-    p = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+    rec = func_08857C38((char *)D_089CC438);
+    p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     k = *(u32 *)(D_08A62CB4 + 0x18);
-    if (!id_in_list(*(u16 *)(D_089CC438 + 0x6AF12))) {
+    if (!id_in_list(D_089CC438->unk6AF12)) {
         a = k / 10;
         b = *(u32 *)(D_08A62CB4 + 0x18) / 100;
         c = *(u32 *)(D_08A62CB4 + 0x18) / 10;
@@ -204,7 +204,7 @@ extern "C" void func_088795F4(char *arg0) {
             *(s16 *)(rec + 0x2A) += (s16)(u16)c;
             if (*(s16 *)(rec + 0x2A) >= 7000) {
                 *(s16 *)(rec + 0x2A) = 7000;
-                cp = (u8 *)(D_089CC438 + 0x687CF);
+                cp = (u8 *)((char *)D_089CC438 + 0x687CF);
                 if (*cp < 250) {
                     *cp += 1;
                 }

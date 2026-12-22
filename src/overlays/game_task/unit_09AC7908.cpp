@@ -30,6 +30,7 @@ typedef struct Ent {
     char pad3[5];
 } Ent;
 
+#include "unk_game.h"
 #include "unk_records.h"
 
 struct Obj {
@@ -134,7 +135,7 @@ struct Obj {
 };
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u16 D_09CE4808[];
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
@@ -311,14 +312,14 @@ extern "C" s32 func_09AC7908_game_task(Obj *o, u8 *out) {
                 }
             }
             if (o->b1E8 == 0x37 && o->h29A != 0xC) {
-                if (map_id(*(u8 *)(D_089CC438 + 0x6AF10)) == 1 && o->h2E4 < 1000) {
+                if (map_id(D_089CC438->unk6AF10) == 1 && o->h2E4 < 1000) {
                     o->h2E4 = 1000;
                 }
             }
             if (o->h2E4 <= 0) {
                 o->b4B5 = 0;
                 if ((s32)((o->w638 & 2) != 0) != 0) {
-                    if (o->h29A == *(u16 *)(D_089CC438 + 0x6AF0E)) {
+                    if (o->h29A == D_089CC438->unk6AF0E) {
                         o->h2E4 = 0;
                         o->b4BA = 0;
                         return 1;

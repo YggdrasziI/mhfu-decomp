@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_088487B8 (ULES01213)
  *
@@ -36,7 +37,7 @@ typedef struct {
 extern char *D_08A62CB4;
 extern char *D_089CBBEC;
 extern char *D_08A631A8;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A44C5C;
 extern Item18 D_0899D198[];
 extern u16 D_0893B710, D_0893B712, D_0893B714;
@@ -103,7 +104,7 @@ void func_088487B8(char *arg0) {
             func_0882E2C0(D_089CBBEC, p->id, D_0893B728 + D_0893B730 * i, D_0893B72A + D_0893B732 * j,
                           D_0893B734, D_0893B736, 1, 0xFF);
             func_08891474(D_08A631A8, D_0893B72C + D_0893B730 * i, D_0893B72E + D_0893B732 * j,
-                          func_08851528(D_089CC438, p->id));
+                          func_08851528((char *)D_089CC438, p->id));
             func_08891474(D_08A631A8, D_0893B740 + D_0893B730 * i, D_0893B742 + D_0893B732 * j,
                           func_09A63198(D_09A44C5C, D_089B5412), D_0899D198[p->id].price, p->qty);
         }
@@ -133,8 +134,8 @@ void func_088487B8(char *arg0) {
     func_08891474(D_08A631A8, D_0893B74C, D_0893B74E, func_09A63198(D_09A44C5C, D_089B5416), sum, total);
     func_0887D02C(D_0893B744, D_0893B746, func_09A63198(D_09A44C5C, D_089B53CA), 0xE);
     func_08891474(D_08A631A8, D_0893B744, D_0893B746, func_09A63198(D_09A44C5C, D_089B541A),
-                  *(s32 *)(D_089CC438 + 0x696F0));
+                  D_089CC438->unk696F0);
     func_0887D02C(D_0893B748, D_0893B74A, func_09A63198(D_09A44C5C, D_089B5418), 0xE);
     func_08891474(D_08A631A8, D_0893B748, D_0893B74A, func_09A63198(D_09A44C5C, D_089B541C),
-                  *(s32 *)(D_089CC438 + 0x696E8));
+                  D_089CC438->unk696E8);
 }

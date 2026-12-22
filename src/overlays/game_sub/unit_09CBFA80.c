@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CBFA80_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09CBFA80_game_sub (game_sub.ovl, ULES01213)
  *
@@ -41,7 +42,7 @@ typedef struct Obj {
     f32 f44;            /* 0x44 */
 } Obj;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
 extern char *D_08A631A0;
 extern s32 D_08A62D8C;
@@ -65,8 +66,8 @@ static inline void vec_add(Vec *dst, Vec *a, Vec *b) {
 void func_09CBFA80_game_sub(Obj *o) {
     char *pl;
 
-    pl = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
-    if ((s32)((*(u32 *)(D_089CC438 + 0x6AF14) & 1) != 0) == 0 && func_0884FA5C(D_089CC438, 0) == 1) {
+    pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    if ((s32)((*(u32 *)((char *)D_089CC438 + 0x6AF14) & 1) != 0) == 0 && func_0884FA5C((char *)D_089CC438, 0) == 1) {
         return;
     }
     switch (o->state) {

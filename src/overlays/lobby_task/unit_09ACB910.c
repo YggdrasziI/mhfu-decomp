@@ -1,6 +1,7 @@
 /* unit_09ACB910: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ACB910_lobby_task.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -71,7 +72,7 @@ typedef struct Npc {
     s16 h504;
 } Npc;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09CFB898;
 extern s32 func_09C1B810(char *, s32);
 extern void func_09ABF7E8_lobby_task(Npc *);
@@ -183,7 +184,7 @@ void func_09ACB910_lobby_task(Npc *self) {
         func_09AD3F28_lobby_task(self);
         break;
     }
-    if (*(s32 *)(D_089CC438 + 0x696F4) == 1) {
+    if (D_089CC438->unk696F4 == 1) {
         if (func_09C1B810(D_09CFB898, self->h1E6) != 0) {
             self->f2CC = self->v200.y;
         } else {

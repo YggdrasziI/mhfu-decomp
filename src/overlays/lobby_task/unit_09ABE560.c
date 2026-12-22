@@ -1,12 +1,14 @@
 /* unit_09ABE560: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ABE560_lobby_task.
  */
+#include "unk_game.h"
+
 typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
 extern s32 D_09B08660_lobby_task[3];
 extern s32 D_09B0866C_lobby_task[3];
@@ -21,21 +23,21 @@ extern s32 func_09ABE8F0_lobby_task(char *, s32);
 extern void func_09ABE400_lobby_task(char *);
 
 void func_09ABE560_lobby_task(char *o, s32 a1, f32 frame) {
-    char *rec = D_089CC438 + *(u16 *)(o + 0x1E6) * 0x70 + 0x69BEC;
+    char *rec = (char *)D_089CC438 + *(u16 *)(o + 0x1E6) * 0x70 + 0x69BEC;
     s32 id;
     s32 kind;
 
     if (func_08864348(o + 0x80, 0, frame) != 0 && (u8)func_08865BAC(o) == 1) {
-        if (*(u8 *)(D_089CC438 + 0x6A19C) == 2) {
+        if (D_089CC438->unk6A19C == 2) {
             if (*(u8 *)(rec + 0x2C) == 1) {
                 kind = D_09B08678_lobby_task;
             } else {
                 kind = D_09B0867C_lobby_task;
             }
         } else if (*(u8 *)(rec + 0x2C) == 1) {
-            kind = D_09B08660_lobby_task[func_08858184((s32)D_089CC438, (s32)rec)];
+            kind = D_09B08660_lobby_task[func_08858184((s32)(char *)D_089CC438, (s32)rec)];
         } else {
-            kind = D_09B0866C_lobby_task[func_08858184((s32)D_089CC438, (s32)rec)];
+            kind = D_09B0866C_lobby_task[func_08858184((s32)(char *)D_089CC438, (s32)rec)];
         }
         func_09ABE400_lobby_task(o);
         id = func_09ABE8F0_lobby_task(o, a1);

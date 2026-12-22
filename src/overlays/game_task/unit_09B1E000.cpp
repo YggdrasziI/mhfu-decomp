@@ -6,6 +6,7 @@
  * base_id: found by search, a matching device, not evidence of the
  * original source.
  */
+#include "unk_game.h"
 #pragma opt_dead_assignments off
 #pragma opt_rebuildconditionals off
 
@@ -130,7 +131,7 @@ struct VObj {
 #define W(p, o) (*(s32 *)((char *)(p) + (o)))
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09A4F060;
 extern char *D_09D1A060;
 extern s8 D_089AA1C8[];
@@ -243,7 +244,7 @@ extern "C" void func_09B1E000_game_task(VObj *p) {
     }
     if (p->b1E8 != 0x42 && p->b1E8 != 0x49) {
         if (p->b1E8 == 0x43 || p->b1E8 == 0x57) {
-            if (p->h29A == UH(D_089CC438, 0x6AF0E)) {
+            if (p->h29A == D_089CC438->unk6AF0E) {
                 q->b6D = func_09C400D0(D_09D1A060, (char *)p + 0x200, (char *)p + 0x2A0, (char *)q + 0x60);
             } else if ((u8)func_09B28EE8_game_task(p, p->h29A) == 1) {
                 q->b6D = 1;
@@ -258,7 +259,7 @@ extern "C" void func_09B1E000_game_task(VObj *p) {
         func_09AD4FC0_game_task(p, 0, 1);
         scale = func_09AD84C0_game_task(p);
         if (p->b52D != 1 && !flag20(p)) {
-            switch (quest_kind(B(D_089CC438, 0x6AF10))) {
+            switch (quest_kind(D_089CC438->unk6AF10)) {
             case 3:
             case 0x1A:
             case 0x1B:
@@ -537,16 +538,16 @@ extern "C" void func_09B1E000_game_task(VObj *p) {
     case 9:
         break;
     }
-    if (UH(D_089CC438, 0x6AF12) == 0x27E2 && (p->b1E8 == 0x30 || p->b1E8 == 0x56) &&
-        (u8)func_0884FB38(D_089CC438, 0x146) == 0 && (id = p->h29A, conv_id(p->h29A, id)) == 0x95) {
-        if (id == UH(D_089CC438, 0x6AF0E) && B(D_089CC438, 0x422) == 1 && p->b298 != 6) {
+    if (D_089CC438->unk6AF12 == 0x27E2 && (p->b1E8 == 0x30 || p->b1E8 == 0x56) &&
+        (u8)func_0884FB38((char *)D_089CC438, 0x146) == 0 && (id = p->h29A, conv_id(p->h29A, id)) == 0x95) {
+        if (id == D_089CC438->unk6AF0E && D_089CC438->unk422 == 1 && p->b298 != 6) {
             p->v88(6, 2, 1);
         }
         goto skip;
     }
-    if (UH(D_089CC438, 0x6AF12) == 0x2849 && (p->b1E8 == 0x43 || p->b1E8 == 0x57) &&
-        (u8)func_0884FB38(D_089CC438, 0x14C) == 0 && (id2 = p->h29A, conv_id(p->h29A, id2)) == 0x3F) {
-        if (id2 == UH(D_089CC438, 0x6AF0E) && B(D_089CC438, 0x422) == 1 && p->b298 != 6) {
+    if (D_089CC438->unk6AF12 == 0x2849 && (p->b1E8 == 0x43 || p->b1E8 == 0x57) &&
+        (u8)func_0884FB38((char *)D_089CC438, 0x14C) == 0 && (id2 = p->h29A, conv_id(p->h29A, id2)) == 0x3F) {
+        if (id2 == D_089CC438->unk6AF0E && D_089CC438->unk422 == 1 && p->b298 != 6) {
             p->v88(6, 3, 1);
         }
         goto skip;

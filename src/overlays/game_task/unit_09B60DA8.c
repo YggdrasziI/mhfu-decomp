@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B60DA8_game_task.
  */
+#include "unk_game.h"
 
 /* func_09B60DA8_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -12,12 +13,12 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef float f32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 extern void func_09C9BAF0(char *p, s32 b, f32 f);
 
 #define F(o) (*(f32 *)(p + (o)))
-#define G_H1C (*(u16 *)(D_089CC438 + 0x1C))
+#define G_H1C (D_089CC438->unk1C)
 
 void func_09B60DA8_game_task(char *p, s16 id) {
     switch (id) {

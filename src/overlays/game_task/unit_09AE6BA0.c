@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AE6BA0_game_task.
  */
+#include "unk_game.h"
 #include "unk_objects.h"
 
 /* func_09AE6BA0_game_task (game_task.ovl, ULES01213) */
@@ -17,7 +18,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern s32 func_08864348(char *, s32, float);
 extern s32 func_08864408(char *, s32, float);
@@ -101,7 +102,7 @@ void func_09AE6BA0_game_task(UnkObj_A *p) {
             } else {
                 b = 0;
             }
-            if (b && !(*(u16 *)(D_089CC438 + 0x1C) & 3)) {
+            if (b && !(D_089CC438->unk1C & 3)) {
                 func_09C8A430(1.0f, p, 0x1A, 1);
             }
         }
@@ -124,7 +125,7 @@ void func_09AE6BA0_game_task(UnkObj_A *p) {
             } else {
                 b = 0;
             }
-            if (b && !(*(u16 *)(D_089CC438 + 0x1C) & 3)) {
+            if (b && !(D_089CC438->unk1C & 3)) {
                 func_09C8A430(1.0f, p, 0x1A, 0);
             }
         }
@@ -222,7 +223,7 @@ void func_09AE6BA0_game_task(UnkObj_A *p) {
             } else {
                 b = 0;
             }
-            if (b && !(*(u16 *)(D_089CC438 + 0x1C) & 3)) {
+            if (b && !(D_089CC438->unk1C & 3)) {
                 func_09C8A430(1.0f, p, 0x1A, 1);
             }
         }

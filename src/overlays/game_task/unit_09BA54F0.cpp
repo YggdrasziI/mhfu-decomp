@@ -1,6 +1,7 @@
 /* unit_09BA54F0: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BA54F0_game_task.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
@@ -72,7 +73,7 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09C18FD0_game_task;
 extern s32 func_08864408(char *, s32, f32);
 extern s32 func_08864348(f32, char *, s32);
@@ -85,7 +86,7 @@ extern s32 func_09BA6598_game_task(Obj *);
 extern void func_09BA6220_game_task(Obj *, s32);
 
 static inline s32 is_local(Obj *o) {
-    return (s32)(o->h1E6 == *(u8 *)(D_089CC438 + 0x28));
+    return (s32)(o->h1E6 == D_089CC438->unk28);
 }
 
 static inline s32 in_frames(Obj *o, f32 lo, f32 hi) {

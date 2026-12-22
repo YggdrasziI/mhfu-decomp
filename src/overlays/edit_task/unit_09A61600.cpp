@@ -1,6 +1,7 @@
 /* unit_09A61600: module edit_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A61600_edit_task.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef short s16;
@@ -24,7 +25,7 @@ extern "C" {
 extern char *D_089CBBEC;
 extern char *D_089CBFFC;
 extern char *D_089CC01C;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C58;
 extern char *D_08A62C5C;
 extern char *D_08A62D8C;
@@ -133,12 +134,12 @@ extern "C" void func_09A61600_edit_task(char *arg0) {
     }
     func_0884C22C(D_089CBFFC);
     func_088607F8(D_08A62C58);
-    e = D_089CC438 + 0x4A0;
+    e = (char *)D_089CC438 + 0x4A0;
     for (i = 0; i < 2; i++, arg0 += 4) {
         func_09A66B08_edit_task(*(char **)(arg0 + 0x60), *(u8 *)(e + 0x16), *(u8 *)(e + 0x17),
                                 *(s32 *)(e + 0x1C), *(u8 *)(e + 0x15));
         (*(Model **)(arg0 + 0x60))->v14();
-        if (*(u8 *)(D_089CC438 + 0x4B3) == i) {
+        if (D_089CC438->unk4B3 == i) {
             *(u8 *)(*(char **)(arg0 + 0x60) + 0x230) = 0xFF;
         } else {
             *(u8 *)(*(char **)(arg0 + 0x60) + 0x230) = 0;

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_0885B3A0: one `void *` local holds the group range pointer of both
  * loops and the entry pointer of the second loop (it sets the s0 / s1 choice
@@ -27,7 +28,7 @@ typedef struct {
 
 extern Range D_089A4E88[];
 extern Entry D_089A47D0[];
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 
 extern s32 func_088DCEBC(s32, u8);
@@ -50,7 +51,7 @@ s32 func_0885B3A0(s32 arg0, s32 arg1, s32 arg2, s32 mode) {
             case 1:
                 return 1;
             case 0:
-                if (func_0885B160(arg0, func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28)), e, arg2) == 1) {
+                if (func_0885B160(arg0, func_088DCEBC(D_09A4F0C4, D_089CC438->unk28), e, arg2) == 1) {
                     return 1;
                 }
                 break;
@@ -77,7 +78,7 @@ s32 func_0885B3A0(s32 arg0, s32 arg1, s32 arg2, s32 mode) {
             case 1:
                 return 1;
             case 0:
-                if (func_0885B160(arg0, func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28)), p, arg2) == 1) {
+                if (func_0885B160(arg0, func_088DCEBC(D_09A4F0C4, D_089CC438->unk28), p, arg2) == 1) {
                     return 1;
                 }
                 break;

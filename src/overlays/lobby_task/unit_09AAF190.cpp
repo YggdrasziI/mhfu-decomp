@@ -1,7 +1,7 @@
 /* unit_09AAF190: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AAF190_lobby_task.
  */
-
+#include "unk_game.h"
 #pragma exceptions off
 
 #pragma optimize_for_size off
@@ -30,7 +30,7 @@ struct Mgr {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern Mgr **D_09A4F060;
 extern u8 func_09AAF308_lobby_task(char *, Spot *);
 
@@ -38,7 +38,7 @@ void func_09AAF190_lobby_task(char *p) {
     Spot *e;
     s32 i;
 
-    if (*(u16 *)(p + 0x1E6) != *(u8 *)(D_089CC438 + 0x28)) {
+    if (*(u16 *)(p + 0x1E6) != D_089CC438->unk28) {
         return;
     }
     *(Spot **)(p + 0x554) = 0;

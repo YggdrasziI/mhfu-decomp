@@ -1,7 +1,7 @@
 /* unit_09D1A200: module em15 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1A200_em15.
  */
-
+#include "unk_game.h"
 #pragma opt_rebuildconditionals off
 
 typedef int s32;
@@ -66,7 +66,7 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09A4F060;
 extern u16 D_09CE4808[];
 extern u16 D_09CE50C4;
@@ -99,7 +99,7 @@ static inline u16 base_id(char *g) {
 }
 
 static inline u16 cur_quest(void) {
-    u8 idx = B(D_089CC438, 0x6AF10);
+    u8 idx = D_089CC438->unk6AF10;
     u16 k = D_09CE4808[idx];
     return (k != 0xFFFF) ? k : idx;
 }
@@ -107,9 +107,9 @@ static inline u16 cur_quest(void) {
 void func_09D1A200_em15(Obj *p) {
     func_09D1D798_em15(p);
     if (p->b1E8 == 0xF || p->b1E8 == 0x2D) {
-        switch (UH(D_089CC438, 0x6AF12)) {
+        switch (D_089CC438->unk6AF12) {
         case 0x27DB:
-            if ((u8)func_0884FB38(D_089CC438, 0x149) == 0) {
+            if ((u8)func_0884FB38((char *)D_089CC438, 0x149) == 0) {
                 p->h29A = base_id(D_09A4F060);
                 p->pos.x = 0x463EF000;
                 p->pos.y = 0;

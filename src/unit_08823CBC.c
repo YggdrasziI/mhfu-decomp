@@ -4,6 +4,7 @@
  * unit_08823DB0. Its initialised array (0x08938614-0x08938620, in .data) is
  * linked from this unit.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef signed char s8;
@@ -11,7 +12,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern char D_08938620;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 
 extern int sprintf(char *, char *, ...);
@@ -29,7 +30,7 @@ void func_08823CBC(s32 arg0, u8 arg1, s32 arg2) {
         pos[5] += 0x1C;
     }
     func_0882DCA0(arg0, pos[0], pos[1], pos[2], pos[3], 0xFF);
-    sprintf(text, &D_08938620, *(s32 *)(D_089CC438 + 0x696F0));
+    sprintf(text, &D_08938620, D_089CC438->unk696F0);
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     func_08890E38(D_08A631A8, arg1 == 0 ? 0 : 0xA);
     func_0887D02C(pos[4], pos[5], text, 0xE);

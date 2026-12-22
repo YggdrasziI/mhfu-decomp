@@ -17,6 +17,7 @@
  * temporaries); func_09AB37A8 takes &o->v220 (left in a1 by the copy);
  * the spawn flag is a u8 so that the constant 1 is not propagated from it.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -207,7 +208,7 @@ DEFINE_STOP(3)
 DEFINE_STOP(4)
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
 extern char *D_08A631A0;
 extern Game **D_09A4F060;
@@ -307,7 +308,7 @@ void func_09C771A8_game_sub(Obj *o) {
                 o->f230 = 2500.0f;
                 o->b234 = o->owner->h1E6;
                 o->h23A = 5;
-                o->h238 = *(u16 *)(D_089CC438 + 0x6AF0E);
+                o->h238 = D_089CC438->unk6AF0E;
                 func_09AB37A8(D_09C121B0, &o->v220);
             }
             o->b29++;
@@ -362,7 +363,7 @@ void func_09C771A8_game_sub(Obj *o) {
 
                     b = (Bone *)(ow->p190 + 0x1970);
                     vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
-                    if (*(u16 *)(D_089CC438 + 0x1C) % 8 == 0) {
+                    if (D_089CC438->unk1C % 8 == 0) {
                         func_08865F24(o->owner, &own, 0xB);
                         vec_xform_to(&D_09CEB860_game_sub, &pos, &b->m);
                         vec_add(&own, &pos, &pos);
@@ -371,7 +372,7 @@ void func_09C771A8_game_sub(Obj *o) {
                         func_09CAD4A8_game_sub(0x210D, o->p2C, o->p30, 0x23, 0xC, &pos, &ang, &scl,
                                                D_09CEB870_game_sub, &rnd, D_09CEB880_game_sub, D_09CEB8A8_game_sub);
                     }
-                    if ((*(u16 *)(D_089CC438 + 0x1C) - 4) % 8 == 0) {
+                    if ((D_089CC438->unk1C - 4) % 8 == 0) {
                         func_08865F24(o->owner, &own, 0xB);
                         vec_xform_to(&D_09CEB8D0_game_sub, &pos, &b->m);
                         vec_add(&own, &pos, &pos);
@@ -380,7 +381,7 @@ void func_09C771A8_game_sub(Obj *o) {
                         func_09CAD4A8_game_sub(0x210D, o->p2C, o->p30, 0x23, 0xC, &pos, &ang, &scl,
                                                D_09CEB8E0_game_sub, &rnd, D_09CEB8F0_game_sub, D_09CEB918_game_sub);
                     }
-                    if (*(u16 *)(D_089CC438 + 0x1C) % 12 == 0) {
+                    if (D_089CC438->unk1C % 12 == 0) {
                         func_08865F24(o->owner, &pos, 0xB);
                         vec_set(&ang, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)func_088900C4(D_08A631A0, 1) / 65536.0f / 360.0f), 0.0f);
                         vec_set(&rnd, 0.0f, 0.0f, 6.2831855f * (0.1f * (f32)((u16)func_088900C4(D_08A631A0, 1) % 51) / 360.0f) / 12.0f, 0.0f);
@@ -592,13 +593,13 @@ void func_09C771A8_game_sub(Obj *o) {
         case 17:
             kk = D_09CEB750_game_sub[k];
             k++;
-            func_08852114(D_089CC438, kk, &e->v00, (f32)e->timer);
+            func_08852114((char *)D_089CC438, kk, &e->v00, (f32)e->timer);
             break;
         }
         if (o->kind != 9 && e->state != 0xFF) {
             kk = D_09CEB750_game_sub[k];
             k++;
-            func_08852618(D_089CC438, kk, &e->f24, (f32)e->timer);
+            func_08852618((char *)D_089CC438, kk, &e->f24, (f32)e->timer);
         }
         if ((o->kind == 0 || o->kind == 11 || o->kind == 16) && (u32)e->state < 3) {
             for (j = 0; D_09CEB7C8_game_sub[j] != -1; j++) {

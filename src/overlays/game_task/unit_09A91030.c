@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A91030_game_task.
  */
+#include "unk_game.h"
 #include "unk_objects.h"
 
 /* func_09A91030_game_task (game_task.ovl, ULES01213) */
@@ -29,7 +30,7 @@ typedef struct {
 
 extern char *D_09A4F0D0;
 extern char *D_09C121B0_game_task;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
 
 extern s32 func_088DDF94(char *, s32);
@@ -77,7 +78,7 @@ void func_09A91030_game_task(UnkObj_A *p) {
         }
         p->unk1D7 = 0;
         func_088D5C74(p, 0xDD, 0, 0);
-        if ((s32)(p->unk1E6 == *(u8 *)(D_089CC438 + 0x28)) == 1) {
+        if ((s32)(p->unk1E6 == D_089CC438->unk28) == 1) {
             func_08813CF8(D_089CBBE4);
         }
         break;

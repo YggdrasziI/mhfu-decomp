@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AA1DA0_game_task.
  */
+#include "unk_game.h"
 
 /* func_09AA1DA0_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -51,7 +52,7 @@ typedef struct Obj {
 
 #define B(o, k) (*(u8 *)((char *)(o) + (k)))
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern char *D_08A62D90;
 extern char *D_09C121B0_game_task;
@@ -83,7 +84,7 @@ void func_09AA1DA0_game_task(Obj *o) {
     s32 j;
     Obj *e;
 
-    if ((s32)(o->h1E6 == B(D_089CC438, 0x28)) == 1) {
+    if ((s32)(o->h1E6 == D_089CC438->unk28) == 1) {
         func_088268E0(D_089CBBEC, (u16 *)&o->h64A);
     }
     o->h2BA = 2;
@@ -130,7 +131,7 @@ void func_09AA1DA0_game_task(Obj *o) {
                 o->b1D5 = 3;
                 o->b1D6 = 0;
                 func_088D5C74(o, 0x32A, 4, 0);
-                if ((u8)func_0884FA5C(D_089CC438, 1) == 0) {
+                if ((u8)func_0884FA5C((char *)D_089CC438, 1) == 0) {
                     func_088D72A4(o, o->h694, -1, 0);
                 }
             }
@@ -138,16 +139,16 @@ void func_09AA1DA0_game_task(Obj *o) {
         break;
     case 2:
     default:
-        if ((s32)(o->h1E6 == B(D_089CC438, 0x28)) == 1 && o->b1D6 == 0 &&
+        if ((s32)(o->h1E6 == D_089CC438->unk28) == 1 && o->b1D6 == 0 &&
             func_08864348(104.0f, o->a80, 0)) {
             o->b1D6 = 1;
             func_088862A8(D_08A62D90, 4);
         }
         if (func_08864348(120.0f, o->a80, 0)) {
-            if ((s32)(o->h1E6 == B(D_089CC438, 0x28)) == 1 &&
-                (u8)func_0884FA5C(D_089CC438, 1) == 0) {
+            if ((s32)(o->h1E6 == D_089CC438->unk28) == 1 &&
+                (u8)func_0884FA5C((char *)D_089CC438, 1) == 0) {
                 func_08830728(D_089CBBEC, 1, 0xB, o->h692);
-                if ((s32)(o->h1E6 == B(D_089CC438, 0x28)) == 1) {
+                if ((s32)(o->h1E6 == D_089CC438->unk28) == 1) {
                     func_08885E3C(D_08A62D90, 0x18F6);
                 }
                 func_088D72A4(o, o->h694, -1, 0);
@@ -169,7 +170,7 @@ void func_09AA1DA0_game_task(Obj *o) {
     case 4:
         if (!(o->hBC & 1)) {
             func_09A677F8_game_task(o, 0, 4, 0);
-            func_0884FAC4(D_089CC438, 8);
+            func_0884FAC4((char *)D_089CC438, 8);
         }
         break;
     }

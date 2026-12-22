@@ -1,6 +1,7 @@
 /* unit_09D63120: module stage210 (ULES01213)
  * Bounds (hypothesis): one function, func_09D63120_stage210.
  */
+#include "unk_game.h"
 #pragma exceptions off
 #pragma optimize_for_size off
 typedef int s32;
@@ -22,7 +23,7 @@ typedef struct Ent {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern s32 D_09A4F060;
 extern char *D_08A62D8C;
@@ -58,12 +59,12 @@ void func_09D63120_stage210(char *self) {
     s32 i;
     s32 a, b, c;
 
-    ent = func_088DCEBC(D_09A4F0C4, D_089CC438[0x28]);
+    ent = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     bestd = -1.0f;
     e = D_09D64AF0_stage210;
     best.w = 0;
     best.y = 0;
-    if ((s32)((*(s32 *)(D_089CC438 + 0x6AF14) & 1) != 0) == 0 && func_0884FA5C(D_089CC438, 0) == 1) {
+    if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 0 && func_0884FA5C((char *)D_089CC438, 0) == 1) {
         if (func_088855C4(D_08A62D8C, 6, 0xC0, 10) != 0) {
             func_08885494(D_08A62D8C, 6, 0xC0, 10, 0);
         }

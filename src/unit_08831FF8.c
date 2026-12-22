@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef short s16;
@@ -9,7 +10,7 @@ typedef signed char s8;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62D90;
 extern char *D_08A62C50;
 extern u16 func_088D72A4(char *, s32, s32, s32);
@@ -32,7 +33,7 @@ s16 func_08831FF8(char *arg0, char *arg1, s32 arg2, s32 arg3, u8 arg4, s32 arg5)
     case 0:
     case 1:
         if (arg4 & 2) {
-            if (*(u16 *)(arg1 + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) {
+            if (*(u16 *)(arg1 + 0x1E6) == D_089CC438->unk28) {
                 func_088860A0(D_08A62D90, arg2);
             }
         }
@@ -58,7 +59,7 @@ s16 func_08831FF8(char *arg0, char *arg1, s32 arg2, s32 arg3, u8 arg4, s32 arg5)
         *(s16 *)(arg0 + 0x58E) = arg2;
         *(u8 *)(arg0 + 0x593) = arg5;
         if (arg4 & 2) {
-            if (*(u16 *)(arg1 + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) {
+            if (*(u16 *)(arg1 + 0x1E6) == D_089CC438->unk28) {
                 func_088860A0(D_08A62D90, arg2);
             }
         }

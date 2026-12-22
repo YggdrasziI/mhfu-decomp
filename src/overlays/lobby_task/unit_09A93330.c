@@ -1,6 +1,7 @@
 /* unit_09A93330: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A93330_lobby_task.
  */
+#include "unk_game.h"
 
 /* Whether the money reaches the fee of 300. */
 
@@ -12,8 +13,8 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 s32 func_09A93330_lobby_task(char *arg0) {
-    return *(s32 *)(D_089CC438 + 0x696F0) >= 300;
+    return D_089CC438->unk696F0 >= 300;
 }

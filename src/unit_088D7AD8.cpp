@@ -11,6 +11,7 @@
  * range test, and the search loop is a plain `for`: together they give the
  * saved registers of the index, mode and count (none alone does).
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -35,14 +36,14 @@ typedef struct Info {
 #pragma optimize_for_size off
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern Info D_0899D198[];
 
 extern Pair *func_08856884(char *, s32);
 extern s32 func_088D7D6C(char *);
 
 static inline bool is_own(char *obj) {
-    return *(u16 *)(obj + 0x1E6) == *(u8 *)(D_089CC438 + 0x28);
+    return *(u16 *)(obj + 0x1E6) == D_089CC438->unk28;
 }
 
 u16 func_088D7AD8(char *arg0, u16 arg1, u8 arg2) {
@@ -95,8 +96,8 @@ u16 func_088D7AD8(char *arg0, u16 arg1, u8 arg2) {
     }
     for (i = 0; i < n; i++) {
         idx = arg1;
-        if (func_08856884(D_089CC438, idx)->unk0 != 0 && func_08856884(D_089CC438, idx)->unk2 > 0) {
-            id = func_08856884(D_089CC438, idx)->unk0;
+        if (func_08856884((char *)D_089CC438, idx)->unk0 != 0 && func_08856884((char *)D_089CC438, idx)->unk2 > 0) {
+            id = func_08856884((char *)D_089CC438, idx)->unk0;
             info = &D_0899D198[id];
             if (flag & info->unk1) {
                 if (flag == 4 && id == 0x80) {

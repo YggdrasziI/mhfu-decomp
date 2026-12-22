@@ -1,6 +1,7 @@
 /* unit_09C57BA0: 0x09C57BA0-0x09C57D08, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C57BA0_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09C57BA0_game_sub: allocates an entry with func_09C2D5C0_game_sub,
  * initialises it with func_09C56ED8_game_sub, records the owner (+0xC) and
@@ -15,7 +16,7 @@ typedef short s16;
 typedef float f32;
 
 extern char *D_09D19760_game_sub;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 extern char *func_09C2D5C0_game_sub(char *arg0, s32 arg1, s32 arg2);
 extern void func_09C56ED8_game_sub(char *e);
@@ -44,7 +45,7 @@ void func_09C57BA0_game_sub(char *p, s32 kind)
             *(char **)(b + 0x19030) = e;
             *(s32 *)(b + 0x19034) += 1;
             if (*(u8 *)(e + 0x24) == 1 && *(u8 *)(p + 0x1E9) == 0) {
-                if ((s32)((*(s32 *)(D_089CC438 + 0x6AF14) & 1) != 0) == 0) {
+                if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 0) {
                     *(s32 *)(e + 0x48) |= 4;
                 }
             } else {

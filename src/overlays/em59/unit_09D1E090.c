@@ -1,6 +1,8 @@
 /* unit_09D1E090: module em59 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1E090_em59.
  */
+#include "unk_game.h"
+
 /* func_09D1E090_em59: for the local player only, picks one of the 24 item slots
  * that can be taken (slots accepted by func_09A6EE40 first, then the others),
  * removes one item of it and shows the message. */
@@ -13,7 +15,7 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C7C;
 extern char *D_08A62C50;
 extern char *D_089CBBEC;
@@ -35,7 +37,7 @@ void func_09D1E090_em59(char *o, char *p) {
     s16 id;
     s16 delta;
 
-    if ((s32)(*(u16 *)(p + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) == 0) {
+    if ((s32)(*(u16 *)(p + 0x1E6) == D_089CC438->unk28) == 0) {
         return;
     }
     if (func_0886A30C(D_08A62C7C, 1) != 0) {
@@ -47,10 +49,10 @@ void func_09D1E090_em59(char *o, char *p) {
     n = 0;
     m = 0;
     for (i = 0; i < 24; i++) {
-        if (*(u16 *)func_08856884(D_089CC438, i) != 0) {
+        if (*(u16 *)func_08856884((char *)D_089CC438, i) != 0) {
             if (*(u8 *)func_0885C580(D_08A62C50, i) == 0 &&
                 *(u8 *)(func_0885C580(D_08A62C50, i) + 2) < 4) {
-                if (func_09A6EE40(p, *(u16 *)func_08856884(D_089CC438, i)) == 1) {
+                if (func_09A6EE40(p, *(u16 *)func_08856884((char *)D_089CC438, i)) == 1) {
                     first[n++] = i;
                 } else {
                     other[m++] = i;
@@ -59,16 +61,16 @@ void func_09D1E090_em59(char *o, char *p) {
         }
     }
     if (n > 0) {
-        id = *(s16 *)func_08856884(D_089CC438, first[*(u16 *)(o + 0x322) % n]);
+        id = *(s16 *)func_08856884((char *)D_089CC438, first[*(u16 *)(o + 0x322) % n]);
         delta = -1;
     } else if (m > 0) {
-        id = *(s16 *)func_08856884(D_089CC438, other[*(u16 *)(o + 0x322) % m]);
+        id = *(s16 *)func_08856884((char *)D_089CC438, other[*(u16 *)(o + 0x322) % m]);
         delta = -1;
     } else {
         return;
     }
     func_088D72A4(p, id, delta, 0);
-    if (*(u16 *)(p + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) {
+    if (*(u16 *)(p + 0x1E6) == D_089CC438->unk28) {
         func_08830728(D_089CBBEC, 1, 6, id);
     }
 }

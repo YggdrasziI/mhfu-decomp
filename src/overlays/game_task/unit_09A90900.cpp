@@ -1,6 +1,7 @@
 /* unit_09A90900: 0x09A90900-0x09A90C20, overlay game_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A90900_game_task.
  */
+#include "unk_game.h"
 
 /* func_09A90900_game_task: C++ for the virtual call at vtable +0x6C. */
 
@@ -71,7 +72,7 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
 extern u16 *func_08856884(char *, s32);
 extern u8 func_09A6FA00_game_task(char *, u16);
@@ -98,7 +99,7 @@ static inline u8 flag_b(Obj *p) {
 }
 
 void func_09A90900_game_task(Obj *p, s32 a1) {
-    if ((s32)(p->f1E6 == *(u8 *)(D_089CC438 + 0x28)) != 0) {
+    if ((s32)(p->f1E6 == D_089CC438->unk28) != 0) {
         s8 t = p->f1148;
         if (t == 0) {
             if (p->f484 & 0xF00000) {
@@ -115,7 +116,7 @@ void func_09A90900_game_task(Obj *p, s32 a1) {
         }
         if (flag_a(p) == 1) {
             if (p->f641 == 0 && (s32)((p->f614 & 1) != 0) == 0) {
-                p->f694 = *func_08856884(D_089CC438, p->f648);
+                p->f694 = *func_08856884((char *)D_089CC438, p->f648);
                 p->f674 |= 1;
                 if (func_09A6FA00_game_task((char *)p, p->f694) == 1) {
                     func_088D72A4((char *)p, p->f694, -1, 0);

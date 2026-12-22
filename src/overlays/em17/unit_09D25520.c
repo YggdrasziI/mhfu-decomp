@@ -1,6 +1,8 @@
 /* unit_09D25520: module em17 (ULES01213)
  * Bounds (hypothesis): one function, func_09D25520_em17.
  */
+#include "unk_game.h"
+
 /* Scripted sequence: state machine on the byte at +0x1D5 (states 0 to 10,
  * jump table jtbl_09D32310_em17), timer at +0x414. Names are hypotheses. */
 #pragma optimize_for_size off
@@ -46,7 +48,7 @@ typedef struct Obj {
     Vec tgt; /* 0x5D0 */
 } Obj;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09C18FD0;
 
 extern void func_09AD8638(Obj *);
@@ -203,10 +205,10 @@ void func_09D25520_em17(Obj *o) {
         }
         break;
     case 8:
-        if (window(o, 64.0f, 88.0f) && (*(u16 *)(D_089CC438 + 0x1C) & 3) == 0) {
+        if (window(o, 64.0f, 88.0f) && (D_089CC438->unk1C & 3) == 0) {
             func_09C8A430(1.0f, o, 0x1A, 0);
         }
-        if (window(o, 208.0f, 268.0f) && (*(u16 *)(D_089CC438 + 0x1C) & 3) == 0) {
+        if (window(o, 208.0f, 268.0f) && (D_089CC438->unk1C & 3) == 0) {
             func_09C8A430(1.0f, o, 0x1A, 1);
         }
         if ((s32)((o->hBC & 1) != 0) == 0) {
@@ -224,7 +226,7 @@ void func_09D25520_em17(Obj *o) {
         }
         break;
     case 10:
-        if (func_0884FB38(D_089CC438, 0x151) == 1) {
+        if (func_0884FB38((char *)D_089CC438, 0x151) == 1) {
             o->b4B4 = 0;
             o->h35E = 0;
             func_09D1E7B8_em17(o);

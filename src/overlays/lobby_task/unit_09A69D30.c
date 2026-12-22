@@ -1,6 +1,7 @@
 /* unit_09A69D30: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A69D30_lobby_task.
  */
+#include "unk_game.h"
 
 /* Records the first byte of each of the five 0x70-byte records at
  * D_089CC438 + 0x696FC in id[] and its index in order[] (-1 for an empty one),
@@ -40,7 +41,7 @@ typedef struct {
     } ent[1];
 } Obj;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 void func_09A69D30_lobby_task(Obj *o)
 {
@@ -48,7 +49,7 @@ void func_09A69D30_lobby_task(Obj *o)
     s8 c;
 
     for (i = 0; i < 5; i++) {
-        c = *(s8 *)(D_089CC438 + (s8)i * 0x70 + 0x696FC);
+        c = *(s8 *)((char *)D_089CC438 + (s8)i * 0x70 + 0x696FC);
         if (c != 0) {
             o->id[i] = c;
             o->order[i] = i;
@@ -57,5 +58,5 @@ void func_09A69D30_lobby_task(Obj *o)
             o->order[i] = -1;
         }
     }
-    o->b11 = *(u8 *)(D_089CC438 + 0x69935);
+    o->b11 = D_089CC438->unk69935;
 }

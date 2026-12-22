@@ -1,6 +1,7 @@
 /* unit_09A5F280: 0x09A5F280-0x09A5FB60, overlay option_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F280_option_task.
  */
+#include "unk_game.h"
 
 /* func_09A5F280_option_task: state machine over the word at +0x1C (jump table
  * jtbl_09A60D00_option_task). C++ for the virtual call through D_089CC434. */
@@ -19,7 +20,7 @@ extern "C" {
 
 extern V38 *D_089CC434;
 extern char *D_089CC01C;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern s32 D_08A62D8C;
 extern char *D_08A62C64;
@@ -82,7 +83,7 @@ void func_09A5F280_option_task(char *arg0) {
     case 0:
         func_0884D790(D_089CC01C, 0x10, 0);
         func_088812B4(D_08A62D8C, 6, 0x1A00, 0, 0);
-        p = D_089CC438 + 0x6ADD8;
+        p = (char *)D_089CC438 + 0x6ADD8;
         *(s8 *)(arg0 + 0x28) = p[0];
         *(s8 *)(arg0 + 0x29) = p[1];
         *(s8 *)(arg0 + 0x2A) = p[2];
@@ -138,14 +139,14 @@ void func_09A5F280_option_task(char *arg0) {
             }
         }
         if (msg != 0) {
-            char *a = func_08851680(D_089CC438, title);
-            sprintf(D_09A60D80_option_task, a, func_08851680(D_089CC438, msg));
+            char *a = func_08851680((char *)D_089CC438, title);
+            sprintf(D_09A60D80_option_task, a, func_08851680((char *)D_089CC438, msg));
         } else {
-            sprintf(D_09A60D80_option_task, func_08851680(D_089CC438, title), D_09A60C00_option_task);
+            sprintf(D_09A60D80_option_task, func_08851680((char *)D_089CC438, title), D_09A60C00_option_task);
         }
         func_088BFEF8(D_09A44C60, D_09A60D80_option_task);
         *(u8 *)(D_08A62C64 + 0x17) = 1;
-        *(s8 *)(D_089CC438 + 0x6ADDE) = 0;
+        D_089CC438->unk6ADDE = 0;
         *(s32 *)(arg0 + 0x1C) = 3;
         break;
     case 3:
@@ -162,12 +163,12 @@ void func_09A5F280_option_task(char *arg0) {
                 break;
             }
             func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 1, 0, 0, 0);
-            func_08852C20(D_089CC438, 0);
+            func_08852C20((char *)D_089CC438, 0);
             func_08882AEC(D_08A62D8C, 0, 0x7F);
         } else if (D_08A62C6C & 0x2000) {
             func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);
             func_08882B58(D_08A62D8C, 0, 0x10);
-            if ((u32)(*(s8 *)(D_089CC438 + 0x6ADD9) - 2) < 2) {
+            if ((u32)(D_089CC438->unk6ADD9 - 2) < 2) {
                 *(s32 *)(arg0 + 0x24) = 0x96;
                 *(u8 *)(arg0 + 0x2F) = 1;
                 *(s32 *)(arg0 + 0x1C) = 5;
@@ -197,7 +198,7 @@ void func_09A5F280_option_task(char *arg0) {
             } else {
                 func_09A5FB60_option_task(arg0, *(s32 *)(arg0 + 0x20), 1);
             }
-            if (*(s32 *)(arg0 + 0x20) == 6 && *(s8 *)(D_089CC438 + 0x6ADDE) != 0) {
+            if (*(s32 *)(arg0 + 0x20) == 6 && D_089CC438->unk6ADDE != 0) {
                 *(s32 *)(arg0 + 0x1C) = 2;
                 func_088BA760(D_09A44C60, 0x80, 0);
                 func_088BFBEC(D_09A44C60);
@@ -213,7 +214,7 @@ void func_09A5F280_option_task(char *arg0) {
         }
         break;
     case 6:
-        if ((u8)func_09A604A0_option_task() == 1 && (u8)func_088574A4(D_089CC438, 1) == 1) {
+        if ((u8)func_09A604A0_option_task() == 1 && (u8)func_088574A4((char *)D_089CC438, 1) == 1) {
             func_0884D790(D_089CC01C, 0x10, 1);
             *(s32 *)(arg0 + 0x1C) = 9;
             break;
@@ -249,9 +250,9 @@ void func_09A5F280_option_task(char *arg0) {
         if (busy()) {
             break;
         }
-        func_08880760(D_08A62D8C, *(s8 *)(D_089CC438 + 0x6ADD9));
+        func_08880760(D_08A62D8C, D_089CC438->unk6ADD9);
         func_08882F58(D_08A62D8C, 0);
-        c = *(s8 *)(D_089CC438 + 0x6ADD8);
+        c = *(s8 *)((char *)D_089CC438 + 0x6ADD8);
         q = D_08A631A0;
         *(s32 *)(q + 0xF7A574) = c;
         D_09A1DB50 = c;
@@ -275,7 +276,7 @@ void func_09A5F280_option_task(char *arg0) {
         return;
     case 12:
         if ((u8)func_09C1A130(D_09C1B720) == 1) {
-            func_0885115C(D_089CC438);
+            func_0885115C((char *)D_089CC438);
             *(s32 *)(arg0 + 0x1C) = 0xD;
         }
         return;

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_08848E04 (ULES01213)
  *
@@ -16,7 +17,7 @@ typedef int s32;
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_08A62D8C;
 extern s32 D_09A1DAEC;
@@ -46,7 +47,7 @@ void func_08848E04(char *arg0, s32 arg1) {
         }
         if ((bool) (*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) == 1) {
             if (arg1 & 0x1000) {
-                p = (s16 *)((char *)(*(u8 *)(D_089CC438 + 0x28) * 2) + (s32)arg0 + 0x56C);
+                p = (s16 *)((char *)(D_089CC438->unk28 * 2) + (s32)arg0 + 0x56C);
                 if (*p < 0) {
                     *p = 0;
                     func_088AB514(D_09A1DAEC, 9, 0);

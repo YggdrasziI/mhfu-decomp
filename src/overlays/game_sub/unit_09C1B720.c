@@ -1,6 +1,7 @@
 /* unit_09C1B720: 0x09C1B720-0x09C1B788, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1B720_game_sub.
  */
+#include "unk_game.h"
 
 /* unit_09C1B720: 0x09C1B720-0x09C1B788, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1B720_game_sub.
@@ -23,14 +24,14 @@ typedef struct {
     Ent ent[3];
 } Obj;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 s32 func_09C1B720_game_sub(Obj *a0, s32 a1)
 {
     if (a1 >= 3) {
         return 0;
     }
-    switch (*(s32 *)(D_089CC438 + 0x696F4)) {
+    switch (D_089CC438->unk696F4) {
     case 6:
     case 7:
         return 0;

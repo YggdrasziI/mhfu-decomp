@@ -1,6 +1,8 @@
 /* unit_09BA05D8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BA05D8_game_task.
  */
+#include "unk_game.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -13,7 +15,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s8 D_09CD3278[];
 extern s16 D_09C0BA78_game_task[];
 extern char *D_09D1A060;
@@ -35,7 +37,7 @@ s32 func_09BA05D8_game_task(char *obj, Vec *pos, s32 idx) {
         return *p;
     }
     {
-        s8 k = D_09CD3278[*(u16 *)(D_089CC438 + 0x6AF0E)];
+        s8 k = D_09CD3278[D_089CC438->unk6AF0E];
         if (k == 10 || k == 14) {
             pos->y += 5.0f;
             return *p;

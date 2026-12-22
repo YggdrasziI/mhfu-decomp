@@ -8,7 +8,7 @@
  * C++: member-wise structure copies, a bool comparison and virtual calls.
  * Optimized for speed: the 32-byte clear is unrolled by 8.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -56,7 +56,7 @@ typedef struct V20 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual v
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C54;
 extern char *D_08A62C58;
 extern char *D_09A4F060;
@@ -105,13 +105,13 @@ void func_088CE298(char *arg0) {
     *(s16 *)(arg0 + 0x41E) = 0x64;
     *(s16 *)(arg0 + 0x2E4) = 0x64;
     *(s16 *)(arg0 + 0x62E) = 0x12C;
-    *(u16 *)(arg0 + 0x29A) = *(u16 *)(D_089CC438 + 0x6AF0E);
+    *(u16 *)(arg0 + 0x29A) = D_089CC438->unk6AF0E;
     func_088DA940(arg0, D_09CE10A0 + *(u16 *)(D_09A4F060 + 0x288) * 0x10);
     *(u16 *)(arg0 + 0x320) = *(s32 *)(arg0 + 0x1F4);
     for (i = 0; i < 0x20; i++) {
         (arg0 + i)[0x2FF] = 0;
     }
-    rec = D_089CC438 + *(u16 *)(arg0 + 0x1E6) * 0x8C;
+    rec = (char *)D_089CC438 + *(u16 *)(arg0 + 0x1E6) * 0x8C;
     p = (Sub30 *) (rec + 0x30);
     *(u8 *)(arg0 + 0x4E0) = p->unk10;
     *(u8 *)(arg0 + 0x4E1) = p->unk11;
@@ -123,8 +123,8 @@ void func_088CE298(char *arg0) {
     *(u8 *)(arg0 + 0x530) = p->unk12;
     *(u8 *)(arg0 + 0x531) = p->unk13;
     *(u8 *)(arg0 + 0x532) = p->unk14;
-    *(u16 *)(arg0 + 0x53A) = func_0885187C(D_089CC438, *(u16 *)(arg0 + 0x1E6), 2);
-    *(u16 *)(arg0 + 0x534) = func_08851F20(D_089CC438, *(u16 *)(arg0 + 0x1E6));
+    *(u16 *)(arg0 + 0x53A) = func_0885187C((char *)D_089CC438, *(u16 *)(arg0 + 0x1E6), 2);
+    *(u16 *)(arg0 + 0x534) = func_08851F20((char *)D_089CC438, *(u16 *)(arg0 + 0x1E6));
     *(u8 *)(arg0 + 0x1E8) = func_0885CCD0(D_08A62C54, *(u16 *)(arg0 + 0x534));
     *(u8 *)(arg0 + 0x55C) = 0;
     *(s16 *)(arg0 + 0x646) = 0x63;
@@ -134,8 +134,8 @@ void func_088CE298(char *arg0) {
     *(u16 *)(arg0 + 0x684) = 0xFFFF;
     func_09C57BA0(arg0, 1);
     func_088D897C(arg0);
-    if ((*(u16 *)(arg0 + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) == 1) {
-        func_088DA974(arg0, D_089CC438 + 0x6AC3E, 0xFF);
+    if ((*(u16 *)(arg0 + 0x1E6) == D_089CC438->unk28) == 1) {
+        func_088DA974(arg0, (char *)D_089CC438 + 0x6AC3E, 0xFF);
     } else {
         func_088DA974(arg0, p->unk15, 0xFF);
     }

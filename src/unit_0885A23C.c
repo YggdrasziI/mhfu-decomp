@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_0885A23C */
 
@@ -57,7 +58,7 @@ extern u16 D_0899D150;
 extern u16 D_0899D152;
 extern u32 D_0899D154;
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern char D_0899D114[];
 extern char D_0899D118[];
@@ -116,22 +117,22 @@ void func_0885A23C(Banner *p) {
     case 0:
         func_08890E38(D_08A631A8, 0);
         func_08891474(D_08A631A8, (s16)box.x, (s16)box.y, D_0899D114,
-                      func_0885151C(D_089CC438, D_089ACA0C[p->index]));
+                      func_0885151C((char *)D_089CC438, D_089ACA0C[p->index]));
         break;
     case 1:
         func_08890E38(D_08A631A8, 0);
-        s0 = func_0885151C(D_089CC438, D_089ACA40[p->index]);
-        s2 = func_08851528(D_089CC438, p->arg8);
+        s0 = func_0885151C((char *)D_089CC438, D_089ACA40[p->index]);
+        s2 = func_08851528((char *)D_089CC438, p->arg8);
         func_088920A8(D_08A631A8, (s16)box.x, (s16)box.y, s0, s2);
         break;
     case 2:
         func_08890E38(D_08A631A8, 0);
         func_08891474(D_08A631A8, (s16)box.x, (s16)box.y, D_0899D114,
-                      func_0885151C(D_089CC438, D_089ACA68[p->index]));
-        w = func_08890E48(D_08A631A8, func_0885151C(D_089CC438, D_089ACA68[p->index]));
+                      func_0885151C((char *)D_089CC438, D_089ACA68[p->index]));
+        w = func_08890E48(D_08A631A8, func_0885151C((char *)D_089CC438, D_089ACA68[p->index]));
         func_08890E38(D_08A631A8, 2);
         func_08891474(D_08A631A8, (s16)(box.x + w * 7), box.y, D_0899D114,
-                      func_08851528(D_089CC438, p->arg8));
+                      func_08851528((char *)D_089CC438, p->arg8));
         break;
     case 3:
         func_08890E38(D_08A631A8, 2);
@@ -140,7 +141,7 @@ void func_0885A23C(Banner *p) {
         func_08890DE8(D_08A631A8, 0xE, 0xE);
         func_08890E38(D_08A631A8, 0);
         func_08891474(D_08A631A8, (s16)box.x, (s16)box.y, D_0899D118, D_0899D120,
-                      func_0885151C(D_089CC438, D_089ACA7C[p->index]));
+                      func_0885151C((char *)D_089CC438, D_089ACA7C[p->index]));
         break;
     case 4:
     case 6:
@@ -148,22 +149,22 @@ void func_0885A23C(Banner *p) {
         func_088920A8(D_08A631A8, (s16)box.x, (s16)box.y, D_0899D114, p->x20);
         break;
     case 5:
-        s0 = func_08851528(D_089CC438, (u16)p->index);
-        s2 = func_0885151C(D_089CC438, D_089ACA84);
+        s0 = func_08851528((char *)D_089CC438, (u16)p->index);
+        s2 = func_0885151C((char *)D_089CC438, D_089ACA84);
         func_088920A8(D_08A631A8, (s16)box.x, (s16)box.y, D_0899D158, s0, s2, (s16)p->arg8,
-                      func_0885151C(D_089CC438, D_089ACA86));
+                      func_0885151C((char *)D_089CC438, D_089ACA86));
         break;
     case 7:
         func_08890E38(D_08A631A8, 0);
-        s0 = func_0885151C(D_089CC438, D_089ACA88);
-        s2 = func_0885151C(D_089CC438, D_089AD058[p->index]);
+        s0 = func_0885151C((char *)D_089CC438, D_089ACA88);
+        s2 = func_0885151C((char *)D_089CC438, D_089AD058[p->index]);
         func_08891474(D_08A631A8, (s16)box.x, (s16)box.y, D_0899D138, s0, s2,
-                      func_0885151C(D_089CC438, D_089ACA8A));
+                      func_0885151C((char *)D_089CC438, D_089ACA8A));
         break;
     case 8:
         func_08890E38(D_08A631A8, 0);
-        s0 = func_0885151C(D_089CC438, D_089ACA40[p->index]);
-        s2 = func_08851598(D_089CC438, p->arg8);
+        s0 = func_0885151C((char *)D_089CC438, D_089ACA40[p->index]);
+        s2 = func_08851598((char *)D_089CC438, p->arg8);
         func_088920A8(D_08A631A8, (s16)box.x, (s16)box.y, s0, s2);
         break;
     }
@@ -180,7 +181,7 @@ void func_0885A23C(Banner *p) {
         t = --p->timer;
         if (t <= 0 || (t < 0x1F && *(s8 *)(D_089CBBEC + 0x10F8) > 0)) {
             p->speed *= -1.0f;
-            *(u8 *)(D_089CC438 + 0x381) = 0xFF;
+            D_089CC438->unk381 = 0xFF;
             p->state++;
         }
         break;

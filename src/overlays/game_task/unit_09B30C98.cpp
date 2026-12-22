@@ -9,6 +9,7 @@
  * 4-0x21), jtbl_09C0EAB0_game_task (18 words, kind 1, codes 0-0x11) and
  * jtbl_09C0EAF8_game_task (8 words, kinds 0-7), in that data order.
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -135,7 +136,7 @@ struct VObj {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C7C;
 extern char *D_08A631A0;
 extern f32 D_09BCC5A8_game_task[];
@@ -224,7 +225,7 @@ static inline u16 pick(u16 *flag, u16 *pv, u16 def) {
 }
 
 static inline u16 cur_id(void) {
-    s32 idx = *(u8 *)(D_089CC438 + 0x6AF10);
+    s32 idx = D_089CC438->unk6AF10;
     u16 k = D_09CE4808[idx];
 
     return (k != 0xFFFF) ? k : idx;

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CC4FB8_game_sub.
  */
+#include "unk_game.h"
 
 /* unit_09CC4FB8: func_09CC4FB8_game_sub, overlay game_sub.ovl (ULES01213)
  *
@@ -33,7 +34,7 @@ struct C {
 typedef void (C::*PMF)();
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09C121B0;
 extern f32 D_09CF8E20_game_sub[];
 extern f32 D_09CF8E24_game_sub[];
@@ -60,7 +61,7 @@ void func_09CC4FB8_game_sub(C *self) {
     *(u8 *)(o + 0x35) = 0;
     *(u16 *)(o + 0x36) = 0;
     *(s32 *)(o + 0x38) = 0;
-    if ((s32)((*(s32 *)(D_089CC438 + 0x6AF14) & 2) != 0) != 0) {
+    if ((s32)((D_089CC438->unk6AF14 & 2) != 0) != 0) {
         *(f32 *)(o + 0x40) = D_09CF8E20_game_sub[*(u8 *)(o + 0x3C) * 3];
         *(f32 *)(o + 0x44) = D_09CF8E24_game_sub[*(u8 *)(o + 0x3C) * 3];
         *(f32 *)(o + 0x48) = D_09CF8E28_game_sub[*(u8 *)(o + 0x3C) * 3];
@@ -69,7 +70,7 @@ void func_09CC4FB8_game_sub(C *self) {
         *(f32 *)(o + 0x44) = D_09CF8E3C_game_sub[*(u8 *)(o + 0x3C) * 3];
         *(f32 *)(o + 0x48) = D_09CF8E40_game_sub[*(u8 *)(o + 0x3C) * 3];
     }
-    if (*(u8 *)(D_089CC438 + 0x419) & 2) {
+    if (D_089CC438->unk419 & 2) {
         for (i = 0; i < 20; i++) {
             e = get_entry(D_09C121B0, i);
             if (e != 0 && (u8)func_08865BAC(e) != 0) {

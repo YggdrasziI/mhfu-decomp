@@ -1,6 +1,7 @@
 /* unit_09C2C270: 0x09C2C270-0x09C2D2E0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C2C270_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09C2C270_game_sub: reaction of an actor (obj) to a hit record (rec)
  * coming from an optional source (src): picks the reaction by the 6-bit kind
@@ -82,7 +83,7 @@ typedef struct ObjD {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern char *func_088DCEBC(s32, s32);
 extern void func_09CB22F8_game_sub(s32, s32, s32, s32, float);
@@ -121,7 +122,7 @@ void func_09C2C270_game_sub(s32 a0, Rec *rec, char *src, ObjD *obj, s32 h)
     if ((rec->f2B & 0x3F) == 0) {
         return;
     }
-    if (rec->f18 != *(u16 *)(D_089CC438 + 0x6AF0E)) {
+    if (rec->f18 != D_089CC438->unk6AF0E) {
         return;
     }
     cnt = 0;
@@ -153,7 +154,7 @@ void func_09C2C270_game_sub(s32 a0, Rec *rec, char *src, ObjD *obj, s32 h)
             kind = OB(src, 0x1E8);
             break;
         }
-        if (((s32)(*(u16 *)(src + 0x1E6) == OB(D_089CC438, 0x28)) == 1 || OB(src, 0x1E8) == 0xC) &&
+        if (((s32)(*(u16 *)(src + 0x1E6) == OB((char *)D_089CC438, 0x28)) == 1 || OB(src, 0x1E8) == 0xC) &&
             obj->f1E9 != 0) {
             v = 1;
         }

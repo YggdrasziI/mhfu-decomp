@@ -1,6 +1,7 @@
 /* unit_09AF6878: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AF6878_lobby_task.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -82,7 +83,7 @@ typedef struct List {
 extern "C" {
 
 extern char *D_09D19760;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern Obj *func_09C31148(char *);
 extern void func_09C56ED8(Obj *);
 extern s32 D_09A4F0C4;
@@ -131,7 +132,7 @@ void func_09AF6878_lobby_task(s32 kind, s32 time, s32 step, Vec *pos, char *keys
     o->kind = kind;
     o->h62 = time;
     o->step = step;
-    o->ent = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+    o->ent = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     o->h60 = 0x5E;
     vec_copy(pos, &o->pos);
     vec_copy(pos, &o->base);

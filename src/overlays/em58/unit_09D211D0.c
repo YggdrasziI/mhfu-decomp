@@ -1,6 +1,8 @@
 /* unit_09D211D0: module em58 (ULES01213)
  * Bounds (hypothesis): one function, func_09D211D0_em58.
  */
+#include "unk_game.h"
+
 /* func_09D211D0_em58: for each of the 4 x 2 joints listed in D_09D28E88_em58,
  * set the byte flag at +0x7DC to 1 when the joint is above the ground height
  * returned by func_09C3DA00, else to 0; the flags are cleared when the
@@ -29,7 +31,7 @@ typedef struct {
     Sub sub; /* +0x790 */
 } Obj;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09D1A060;
 extern s8 D_09D28E88_em58[4][2];
 
@@ -44,7 +46,7 @@ void func_09D211D0_em58(Obj *self) {
 
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 2; j++) {
-            if (self->h29A != *(u16 *)(D_089CC438 + 0x6AF0E)) {
+            if (self->h29A != D_089CC438->unk6AF0E) {
                 sub->above[i][j] = 0;
             } else {
                 func_08865F24(self, &pos, D_09D28E88_em58[i][j]);

@@ -4,6 +4,7 @@
  * member-pointer constants {0, 0x28, 0} at 0x09BFEF78-0x09BFF038 (16 bytes
  * apart). C++ for the pointers to member; class names are placeholders.
  */
+#include "unk_game.h"
 #pragma exceptions off
 #pragma optimize_for_size off
 
@@ -109,7 +110,7 @@ struct Obj {
 };
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern char *D_09C121B0_game_task;
 extern s32 D_09C18FD0_game_task;
@@ -393,7 +394,7 @@ SET_PM(10)
 SET_PM(11)
 
 static inline u16 cur_id(void) {
-    return *(u16 *)(D_089CC438 + 0x6AF0E);
+    return D_089CC438->unk6AF0E;
 }
 
 extern "C" void func_09B70CA8_game_task(Obj *o) {

@@ -5,6 +5,7 @@
  * .rodata: the jump tables of the two switches (jtbl_08931018, 36 entries;
  * jtbl_089310A8, 6 entries).
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -13,7 +14,7 @@ typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern s32 D_09A4F0C4;
 extern char *D_08A631A8;
@@ -125,7 +126,7 @@ void func_08835F7C(char *arg0, u32 arg1) {
     s16 y;
     s32 t;
 
-    p = func_088DCEBC(D_09A4F0C4, D_089CC438[0x28]);
+    p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     if ((p->b != 0x10 && (u8)func_08838AB4(arg0, p->a, p->b) == 1) ||
         p->a != 0 || (u8)func_0882A864(arg0, 0) == 0 ||
         (p->a == 0 && (p->b == 13 || p->b == 14))) {
@@ -170,14 +171,14 @@ void func_08835F7C(char *arg0, u32 arg1) {
             r = (Ent *)func_09A7B7D0(D_09B22D70, *(u16 *)(q + 0x16));
             switch (r->id) {
             case 0x42:
-                if (*(u16 *)(D_089CC438 + 0x6AF0E) == 0xD) {
+                if (D_089CC438->unk6AF0E == 0xD) {
                     MSG2(D_09B05258);
                 } else {
                     MSG2(D_09B0524A);
                 }
                 break;
             case 0x8B:
-                if (*(u16 *)(D_089CC438 + 0x6AF0E) == 0x2E) {
+                if (D_089CC438->unk6AF0E == 0x2E) {
                     MSG2(D_09B05254);
                 } else {
                     MSG2(D_09B0524C);
@@ -202,7 +203,7 @@ void func_08835F7C(char *arg0, u32 arg1) {
                 if ((u8)func_09C19580(D_09CFB798, 5) == 0) {
                     return;
                 }
-                if (*(u16 *)(D_089CC438 + 0x6AF0E) == 0x11) {
+                if (D_089CC438->unk6AF0E == 0x11) {
                     MSG2(D_09B0525C);
                 } else {
                     MSG2(D_09B05252);
@@ -261,7 +262,7 @@ void func_08835F7C(char *arg0, u32 arg1) {
             }
             break;
         case 3:
-            if ((u8)func_0885057C(D_089CC438) == 0) {
+            if ((u8)func_0885057C((char *)D_089CC438) == 0) {
                 return;
             }
             MSG(D_09B05262);
@@ -348,7 +349,7 @@ void func_08835F7C(char *arg0, u32 arg1) {
             func_08838B08(arg0, 0, 0x10, w2, 0x10, 0x801D3905, 0);
             func_08838E0C(arg0, 0x10, 0x10, 0x35, *(s8 *)(arg0 + 0x535), 0x14);
             func_08891474(D_08A631A8, 8, 0x22, D_0893B22C, TXT(D_09B05268),
-                          TXT(D_09B04E08[(u8)D_089CC438[0x6A23F]]), TXT(D_09B0526A));
+                          TXT(D_09B04E08[D_089CC438->unk6A23F]), TXT(D_09B0526A));
             func_08838B08(arg0, 0, 0x20, w2, 0x10, 0x801D3905, 0);
             return;
         case 20:

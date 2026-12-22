@@ -1,6 +1,8 @@
 /* unit_09D26BB8: module em17 (ULES01213)
  * Bounds (hypothesis): one function, func_09D26BB8_em17.
  */
+#include "unk_game.h"
+
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
@@ -73,7 +75,7 @@ struct Obj {
 extern "C" {
 
 extern char *D_089CBBE4;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u16 D_09CE4808[];
 
 extern void func_09AC5228(char *, s32, s32, s32);
@@ -91,7 +93,7 @@ void func_09D26BB8_em17(Obj *p) {
 
     p->b4C0 = 2;
     p->b4B6 = 2;
-    idx = *(u8 *)(D_089CC438 + 0x6AF10);
+    idx = D_089CC438->unk6AF10;
     k = D_09CE4808[idx];
     k = (k != 0xFFFF) ? k : idx;
     switch (k) {

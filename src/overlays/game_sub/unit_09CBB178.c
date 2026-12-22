@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CBB178_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09CBB178_game_sub (game_sub.ovl, ULES01213)
  *
@@ -47,7 +48,7 @@ typedef struct Obj {
 
 extern char **D_09A4F060;
 extern s32 D_09A4F0C4;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
 
 extern char *func_088DCEBC(s32, s32);
@@ -126,7 +127,7 @@ void func_09CBB178_game_sub(Obj *obj) {
     p = *D_09A4F060;
     vec_set(&v, *(f32 *)(p + 0x3A4), *(f32 *)(p + 0x3A8), *(f32 *)(p + 0x3AC), 0.0f);
     flag = func_09CBB388_game_sub(obj, &v);
-    pl = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+    pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     a = obj->area;
     if (*(f32 *)(pl + 0x200) < a->x0 || *(f32 *)(pl + 0x200) > a->x1
         || *(f32 *)(pl + 0x208) < a->z0 || *(f32 *)(pl + 0x208) > a->z1) {

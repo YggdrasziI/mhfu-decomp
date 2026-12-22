@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B3C078_game_task.
  */
+#include "unk_game.h"
 
 /* func_09B3C078_game_task: sets the byte at +0x5F0 to 5, then steps the byte
  * state at +0x1D5: state 0 advances and starts animation 0x4A; state 1 may
@@ -54,7 +55,7 @@ struct Obj {
 };
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09C18FD0_game_task;
 void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
 void func_09C9BAF0(Obj *p, s32 b, f32 f);
@@ -72,7 +73,7 @@ void func_09B3C078_game_task(Obj *obj) {
         break;
     case 1:
         if ((obj->kind1E8 == 0x34 || obj->kind1E8 == 0x55) && (bool)(obj->w638 & 0x20) != 0 &&
-            (*(u16 *)(D_089CC438 + 0x1C) & 0x1F) == obj->h1E6 * 2) {
+            (D_089CC438->unk1C & 0x1F) == obj->h1E6 * 2) {
             func_09C9BAF0(obj, 0x13, 0.3f);
         }
         if ((bool)(obj->hBC & 1) == 0) {

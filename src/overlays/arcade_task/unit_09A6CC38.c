@@ -1,7 +1,7 @@
 /* unit_09A6CC38: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6CC38_arcade_task.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -14,7 +14,7 @@ typedef float f32;
 
 extern char *D_089CBBEC;
 extern char *D_08A631A8;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09A0B544;
 extern u16 D_089B7EF8;
 extern char D_09A6E950_arcade_task[];
@@ -58,7 +58,7 @@ void func_09A6CC38_arcade_task(char *arg0) {
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     func_08827918(D_089CBBEC, 0xF0, D_09A6E99A_arcade_task, func_09A6E348_arcade_task(arg0, D_089B7EF8), 0xE, 0x10);
     for (i = 0; i < n; i++) {
-        if (i != *(s8 *)(D_089CC438 + 0x6AF0B)) {
+        if (i != D_089CC438->unk6AF0B) {
             func_08890E38(D_08A631A8, 0);
         } else {
             func_08890E38(D_08A631A8, 2);
@@ -74,7 +74,7 @@ void func_09A6CC38_arcade_task(char *arg0) {
         func_08891474(D_08A631A8, x, y, D_09A6E950_arcade_task, name);
     }
     half = n / 2;
-    cur = *(s8 *)(D_089CC438 + 0x6AF0B);
+    cur = D_089CC438->unk6AF0B;
     if (cur < half) {
         x = D_09A6E9A2_arcade_task;
         y = D_09A6E99E_arcade_task + D_09A6E9A0_arcade_task * cur;

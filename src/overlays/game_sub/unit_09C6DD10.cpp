@@ -5,6 +5,8 @@
  * D_09CE9FC0_game_sub and D_09CE9FD0_game_sub ({0, 0x24, 0} each) in its
  * .data, created in use order (FB0, FC0, FD0), 12 bytes each.
  */
+#include "unk_game.h"
+
 /* func_09C6DD10_game_sub (game_sub.ovl, ULES01213)
  *
  * C++ (pointer to member). Increments 0x38 and 0x2A, sets flag 0x10.
@@ -77,7 +79,7 @@ typedef struct Obj {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
 extern char *D_09C18FD0;
 extern char *D_09D19760_game_sub;
@@ -101,7 +103,7 @@ void func_09C6DD10_game_sub(Obj *o) {
             f = func_09C343B0_game_sub(D_09D19760_game_sub, e->id)->flags;
             if (f & 0x20) {
                 finish(o);
-                if (o->h200 == *(u16 *)(D_089CC438 + 0x6AF0E)) {
+                if (o->h200 == D_089CC438->unk6AF0E) {
                     func_09C752D0_game_sub(o->p44 + 0x10, 0, 1.0f);
                 }
                 func_09B64070(D_09C18FD0, o->p44 + 0x10, 0, o->h200, 0);
@@ -110,7 +112,7 @@ void func_09C6DD10_game_sub(Obj *o) {
                 *(f32 *)(o->p44 + 0x14) = o->y;
                 o->timer = 0;
                 o->state++;
-                if (o->h200 == *(u16 *)(D_089CC438 + 0x6AF0E)) {
+                if (o->h200 == D_089CC438->unk6AF0E) {
                     func_08883B54(D_08A62D8C, 1, 0x74, 0, 0x60, (u8)((o->w20 & 0xFF000000) >> 24),
                                   o->p44 + 0x10, 1, 0, 0, 0);
                 }

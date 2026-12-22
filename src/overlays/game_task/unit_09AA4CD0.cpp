@@ -7,7 +7,7 @@
  * func_088D5EF0 is declared with an s8 second parameter (s32 in its
  * definition) so that no extra seb is emitted before the calls.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
@@ -18,7 +18,7 @@ typedef unsigned short u16;
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 extern s32 func_088D27CC(char *);
 extern void func_088D5EF0(char *, s8);
@@ -26,7 +26,7 @@ extern void func_09A8B328_game_task(char *, u16, u16);
 
 static inline s32 is_self(char *o)
 {
-    if (*(u16 *)(o + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) {
+    if (*(u16 *)(o + 0x1E6) == D_089CC438->unk28) {
         return 1;
     }
     return 0;
@@ -62,7 +62,7 @@ void func_09AA4CD0_game_task(char *p)
             if (x & 0x50) {
                 d = 5;
                 if ((bool)(*(u32 *)(p + 0x614) & 0x8000) != 0) {
-                    if (*(s8 *)(D_089CC438 + 0x6ADE2) == 1 || *(s8 *)(D_089CC438 + 0x6ADE2) == 2) {
+                    if (D_089CC438->unk6ADE2 == 1 || D_089CC438->unk6ADE2 == 2) {
                         d *= -1;
                     }
                 }
@@ -75,7 +75,7 @@ void func_09AA4CD0_game_task(char *p)
             }
             if (*(u32 *)(p + 0x480) & 0x80) {
                 *(u8 *)(p + 0x564) = 10;
-                if ((bool)(*(u32 *)(p + 0x614) & 0x8000) != 0 && *(s8 *)(D_089CC438 + 0x6ADE2) == 2) {
+                if ((bool)(*(u32 *)(p + 0x614) & 0x8000) != 0 && D_089CC438->unk6ADE2 == 2) {
                     *(u16 *)(p + 0x320) -= 0x240;
                 } else {
                     *(u16 *)(p + 0x320) += 0x240;
@@ -83,7 +83,7 @@ void func_09AA4CD0_game_task(char *p)
             }
             if (*(u32 *)(p + 0x480) & 0x20) {
                 *(u8 *)(p + 0x564) = 10;
-                if ((bool)(*(u32 *)(p + 0x614) & 0x8000) != 0 && *(s8 *)(D_089CC438 + 0x6ADE2) == 2) {
+                if ((bool)(*(u32 *)(p + 0x614) & 0x8000) != 0 && D_089CC438->unk6ADE2 == 2) {
                     *(u16 *)(p + 0x320) += 0x240;
                 } else {
                     *(u16 *)(p + 0x320) -= 0x240;
@@ -129,7 +129,7 @@ void func_09AA4CD0_game_task(char *p)
                     lvl = 0x80;
                 }
                 if (bits & 0x50) {
-                    d = flip(d, *(s8 *)(D_089CC438 + 0x6ADDF));
+                    d = flip(d, D_089CC438->unk6ADDF);
                     e = d;
                     if (bits & 0x10) {
                         func_088D5EF0(p, e);
@@ -141,7 +141,7 @@ void func_09AA4CD0_game_task(char *p)
                 }
                 if (bits & 0x80) {
                     *(u8 *)(p + 0x564) = 10;
-                    if (*(s8 *)(D_089CC438 + 0x6ADDF) == 2) {
+                    if (D_089CC438->unk6ADDF == 2) {
                         *(u16 *)(p + 0x320) = *(u16 *)(p + 0x320) - lvl;
                     } else {
                         *(u16 *)(p + 0x320) = *(u16 *)(p + 0x320) + lvl;
@@ -149,7 +149,7 @@ void func_09AA4CD0_game_task(char *p)
                 }
                 if (bits & 0x20) {
                     *(u8 *)(p + 0x564) = 10;
-                    if (*(s8 *)(D_089CC438 + 0x6ADDF) == 2) {
+                    if (D_089CC438->unk6ADDF == 2) {
                         *(u16 *)(p + 0x320) = *(u16 *)(p + 0x320) + lvl;
                     } else {
                         *(u16 *)(p + 0x320) = *(u16 *)(p + 0x320) - lvl;

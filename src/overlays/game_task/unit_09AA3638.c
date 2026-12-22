@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AA3638_game_task.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef short s16;
@@ -10,7 +11,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef signed char s8;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern char *D_08A631A0;
 extern void func_088D5C74(char *, s32, s32, s32);
@@ -39,7 +40,7 @@ void func_09AA3638_game_task(char *p, s32 mode) {
             func_088D5C74(p, 0x1A5, 2, 0);
         } else {
             func_088D5C74(p, 0x1A9, 4, 0);
-            if ((s32)(*(u16 *)(p + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) == 1) {
+            if ((s32)(*(u16 *)(p + 0x1E6) == D_089CC438->unk28) == 1) {
                 func_09AAADF0_game_task(p);
             }
             switch (*(u16 *)(p + 0x694)) {
@@ -57,8 +58,8 @@ void func_09AA3638_game_task(char *p, s32 mode) {
                 break;
             }
         }
-        if ((s32)(*(u16 *)(p + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) == 1) {
-            if (func_0884FA5C(D_089CC438, 1) == 0) {
+        if ((s32)(*(u16 *)(p + 0x1E6) == D_089CC438->unk28) == 1) {
+            if (func_0884FA5C((char *)D_089CC438, 1) == 0) {
                 lim = 0;
                 if ((u8)func_088D6A1C(p, 0x8E) == 1) {
                     if ((func_088900C4(D_08A631A0, 1) & 3) == 0) {

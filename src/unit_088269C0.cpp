@@ -4,6 +4,7 @@
  *
  * C++: virtual call.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef short s16;
@@ -17,7 +18,7 @@ typedef struct VA0_0 {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern VA0_0 **D_09A4F060;
 extern s32 D_08A62C7C;
@@ -51,7 +52,7 @@ u8 func_088269C0(char *arg0, u16 arg1) {
     char buf[0x1E];
     char *q;
 
-    p = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+    p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     r = func_09A6FA00(p, arg1);
     if (func_09A6E5A8(p) == 1) {
         return r;
@@ -125,7 +126,7 @@ u8 func_088269C0(char *arg0, u16 arg1) {
     case 0x2C:
     case 0x2E:
     case 0x2D:
-        return func_08852A44(D_089CC438);
+        return func_08852A44((char *)D_089CC438);
     case 0x90:
     case 0x91:
     case 0x92:

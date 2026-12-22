@@ -3,6 +3,7 @@
  * Owns 0x09B033D0 (.data, 12 bytes): pointer to member {0, -1, func_09A6D7E0_lobby_task};
  * jump table 0x09B0E728 (6 words).
  */
+#include "unk_game.h"
 
 /* Scene step (state at +0x1C): opens the network session when the entry asks for
  * it, then sets the next step at +0x2C (pointer to member).
@@ -22,7 +23,7 @@ typedef void (C::*PMF)();
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_09A0B544;
 extern char *D_09A1FDDC;
@@ -62,7 +63,7 @@ extern "C" void func_09A6D540_lobby_task(char *arg0) {
     }
     switch (STATE(arg0)) {
     case 0:
-        *(u8 *)(D_089CC438 + 0x28) = 0;
+        D_089CC438->unk28 = 0;
         func_09A7C4E0_lobby_task(D_09B22D70_lobby_task);
         if (*(s32 *)(D_09B22D70_lobby_task + 0x24) == -1) {
             STATE(arg0) = -1;
@@ -82,8 +83,8 @@ extern "C" void func_09A6D540_lobby_task(char *arg0) {
         }
         STATE(arg0)++;
     case 2:
-        func_08852A60(D_089CC438);
-        func_08899954(D_09A0B544, D_089CC438 + 0x4A0, D_089CC438 + 0x40, 0x7C);
+        func_08852A60((char *)D_089CC438);
+        func_08899954(D_09A0B544, (char *)D_089CC438 + 0x4A0, (char *)D_089CC438 + 0x40, 0x7C);
         func_0889942C(D_09A0B544, arg0 + 0x50);
         STATE(arg0)++;
         break;
@@ -101,7 +102,7 @@ extern "C" void func_09A6D540_lobby_task(char *arg0) {
         }
         STATE(arg0) = -1;
     default:
-        func_08853E20(D_089CC438);
+        func_08853E20((char *)D_089CC438);
         func_088EFFD8(D_09A5242C);
         *(s32 *)(D_09A5242C + 4) = 0;
         if (online()) {

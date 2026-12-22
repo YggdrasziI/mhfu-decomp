@@ -3,6 +3,7 @@
  * Owns the pointer to member at 0x09B036F0 ({0, -1, func_09A71A10_lobby_task}).
  * Owns the pointer to member at 0x09B03700 ({0, -1, func_09A6DDD0_lobby_task}).
  */
+#include "unk_game.h"
 
 /* Asks for a service with a price: refuses when the money is missing, else fades to the next step. */
 
@@ -23,7 +24,7 @@ extern "C" {
 extern char *D_089CBBE4;
 extern char *D_089CBBEC;
 extern char *D_089CC01C;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62D8C;
 extern s32 D_09A4F0C4;
 extern char *D_09CFB898;
@@ -73,7 +74,7 @@ extern "C" void func_09A71740_lobby_task(char *arg0) {
         } else {
             s32 price = func_09C1BFE8(D_09CFB898, item);
 
-            if (*(s32 *)(D_089CC438 + 0x696F0) < price) {
+            if (D_089CC438->unk696F0 < price) {
                 func_088307BC(D_089CBBEC, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04F42_lobby_task));
                 STATE(arg0) = 10;
             } else {
@@ -101,7 +102,7 @@ extern "C" void func_09A71740_lobby_task(char *arg0) {
         }
         break;
     case 10: {
-        char *o = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+        char *o = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
 
         func_08813558(D_089CBBE4, 0);
         func_09AB20D8_lobby_task(o, 1);

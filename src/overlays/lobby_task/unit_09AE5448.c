@@ -1,6 +1,7 @@
 /* unit_09AE5448: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE5448_lobby_task.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -14,7 +15,7 @@ typedef struct { s16 x, y; u8 a, b, c, d; s16 w; u16 n; s32 unk_0C; u32 color; }
 typedef struct { s16 w[6]; s16 x, y, h; u16 n; s16 r[10]; } Out;
 
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern char *D_09B22D70_lobby_task;
 extern char D_09B0AE20_lobby_task[];
@@ -59,7 +60,7 @@ static inline u32 slotColor(u32 k) {
 }
 
 void func_09AE5448_lobby_task(char *o) {
-    Slot cur = *(Slot *)((char *)(*(u8 *)(o + 0x69) * 4) + (s32)D_089CC438 + 0x6AC3E);
+    Slot cur = *(Slot *)((char *)(*(u8 *)(o + 0x69) * 4) + (s32)(char *)D_089CC438 + 0x6AC3E);
     Out out;
     Kind kind;
     s16 y;
@@ -116,7 +117,7 @@ void func_09AE5448_lobby_task(char *o) {
         s32 i2;
 
         func_0882FA24(&out, &D_09B0AF38_lobby_task, title, 0, 0);
-        if (*(u8 *)(D_089CC438 + 0x6AC3D) & 2) {
+        if (D_089CC438->unk6AC3D & 2) {
             out.w[3] = 0xE0;
             out.n = 12;
         } else {

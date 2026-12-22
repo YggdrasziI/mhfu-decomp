@@ -48,9 +48,10 @@ typedef struct Pair {
     u8 pad[0x10];
 } Pair;
 
+#include "unk_game.h"
 #include "unk_records.h"
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern Pair D_09BC7E90_game_task[];
 extern Pair D_09BC7F20_game_task[];
@@ -106,7 +107,7 @@ void func_09AC6A60_game_task(char *p) {
     if (k != 0x12 && k != 0xA && k != 0x4A) {
         func_09AC7668_game_task(p);
     }
-    if (*(u16 *)(D_089CC438 + 0x6AF12) == 0) {
+    if (D_089CC438->unk6AF12 == 0) {
         *(s32 *)(p + 0x1F0) = 0;
         *(s32 *)(p + 0x1F4) = 0;
         *(s32 *)(p + 0x1F8) = 0;

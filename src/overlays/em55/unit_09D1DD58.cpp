@@ -3,6 +3,7 @@
  * Owns jump tables jtbl_09D2C0F8_em55, jtbl_09D2C118_em55 (8 words each)
  * and jtbl_09D2C138_em55 (19 words + 1 pad word). C++ for the virtual call.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 #pragma exceptions off
 #pragma opt_rebuildconditionals off
@@ -77,7 +78,7 @@ struct Sub {
 
 extern "C" {
 extern char *D_08A62C7C;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
 extern char *D_09A4F060;
 extern u16 D_09CE4808[];
@@ -288,8 +289,8 @@ extern "C" void func_09D1DD58_em55(VObj *p) {
     if (p->b592 >= 2) {
         p->b2B8 |= 8;
     }
-    if (conv_id(p->h29A) == 14 && (u8)func_0884FB38(D_089CC438, 0x15A) == 0) {
-        if (p->h29A == UH(D_089CC438, 0x6AF0E)) {
+    if (conv_id(p->h29A) == 14 && (u8)func_0884FB38((char *)D_089CC438, 0x15A) == 0) {
+        if (p->h29A == D_089CC438->unk6AF0E) {
             if ((u8)func_09AD7F00(p) == 1) {
                 p->v88(6, 0, 0);
             }
@@ -300,7 +301,7 @@ extern "C" void func_09D1DD58_em55(VObj *p) {
     case 12:
         if (func_0886A30C(D_08A62C7C, 0) == 1 && p->b298 != 6 && p->b298 != 5) {
             p->b4B5 = 0;
-            if (p->h29A == UH(D_089CC438, 0x6AF0E)) {
+            if (p->h29A == D_089CC438->unk6AF0E) {
                 func_08813B3C(D_089CBBE4, p);
             }
             p->v88(6, 1, 0);

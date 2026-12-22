@@ -1,6 +1,7 @@
 /* unit_09D633E0: module stage046 (ULES01213)
  * Bounds (hypothesis): one function, func_09D633E0_stage046.
  */
+#include "unk_game.h"
 
 /* func_09D633E0_stage046: every 15 frames spawns an effect at
  * D_09D64CA0_stage046 (func_09C610C8), then for each active slot of the
@@ -39,7 +40,7 @@ typedef struct Obj {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern Mgr **D_09A4F060;
 extern s32 D_09CFBBF0;
 extern Vec D_09D64CA0_stage046;
@@ -79,12 +80,12 @@ void func_09D633E0_stage046(Obj *arg0) {
         break;
     }
 
-    p = D_089CC438 + 0x6A238;
+    p = (char *)D_089CC438 + 0x6A238;
     n = *(u8 *)(p + 3) + 1;
     i = 0;
     if (i < n) do {
         if (*(u16 *)(p + i * 8 + 0x30) != 0) {
-            if (((*(u16 *)(D_089CC438 + 0x1C) + i * 32) & 0x7F) == 0) {
+            if (((D_089CC438->unk1C + i * 32) & 0x7F) == 0) {
                 vec_set(a, D_09D64CB0_stage046[i].x, D_09D64CB0_stage046[i].y + 65.0f, D_09D64CB0_stage046[i].z, 0.0f);
                 vec_set(b, 64.0f, 64.0f, 64.0f, 0.0f);
                 func_088C5764(D_09A4F060, 5, (*D_09A4F060)->vfunc_28()->unk26, a, b);

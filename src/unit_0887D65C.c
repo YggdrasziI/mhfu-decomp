@@ -3,13 +3,14 @@
  * Bounds (hypothesis): 1 function between code still in assembly. Its jump
  * table (0x08931910-0x08931934) is linked from this unit.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C6C;
 extern char *D_08A62CB4;
 extern s32 D_08A62D8C;
@@ -21,7 +22,7 @@ extern void func_088854A0(s32, s32, s32);
 extern s32 func_088DCEBC(s32, s32);
 
 s32 func_0887D65C(char *arg0) {
-    func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+    func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     if (*(s16 *)(arg0 + 0xAA) > 0) {
         *(s16 *)(arg0 + 0xAA) -= 1;
     }
@@ -62,7 +63,7 @@ s32 func_0887D65C(char *arg0) {
         break;
     case 8:
         if (*(s16 *)(arg0 + 0xAA) > 0) {
-            if (!((u16) func_0884FB6C((s32) D_089CC438) & 0x4000)) {
+            if (!((u16) func_0884FB6C((s32) (char *)D_089CC438) & 0x4000)) {
                 break;
             }
         }

@@ -1,6 +1,7 @@
 /* unit_09AD2308: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AD2308_lobby_task.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -24,7 +25,7 @@ typedef struct Vec {
 extern void func_09ABD108_lobby_task(char *, s32, s32, s32, s32);
 extern void func_09ABD158_lobby_task(char *, s32, s32, s32, s32);
 extern s32 func_08864408(f32, char *, s32);
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 void func_09AD2308_lobby_task(char *self) {
     switch (U8(0x1D5)) {
@@ -36,7 +37,7 @@ void func_09AD2308_lobby_task(char *self) {
         S32(0x1F4) = 0;
         U8(0x4FB) = 2;
         func_09ABD108_lobby_task(self, 0x43E, 1, 0, 0);
-        if (*(s8 *)(D_089CC438 + 0x6976C) == 3) {
+        if (D_089CC438->unk6976C == 3) {
             U8(0x1D6) = 1;
             U8(0x1D5) = 1;
         } else {

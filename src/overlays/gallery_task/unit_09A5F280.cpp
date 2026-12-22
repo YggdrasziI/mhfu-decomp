@@ -1,6 +1,7 @@
 /* unit_09A5F280: 0x09A5F280-0x09A5F500, overlay gallery_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F280_gallery_task.
  */
+#include "unk_game.h"
 
 /* func_09A5F280_gallery_task, overlay gallery_task.ovl (ULES01213)
  *
@@ -30,7 +31,7 @@ extern u8 D_09A60F86_gallery_task[];
 extern u8 D_09A61260_gallery_task[];
 extern char *D_089CC01C;
 extern V38_0 *D_089CC434;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A0B540;
 extern char *D_08A62D8C;
 extern s32 __ptmf_test(f32 *);
@@ -69,11 +70,11 @@ void func_09A5F280_gallery_task(char *arg0) {
             *(F3 *)(arg0 + 0x4) = sp14;
         }
         *(s32 *)(arg0 + 0x1C) = 0;
-        if (*(u8 *)(D_089CC438 + 0x480) != 0) {
-            *(s8 *)(arg0 + 0x20) = *(u16 *)(D_089CC438 + 0x482) >> 8;
-            *(s8 *)(arg0 + 0x21) = *(u16 *)(D_089CC438 + 0x482);
-            if (*(u8 *)(D_089CC438 + 0x423) != 0) {
-                func_0884FAFC(D_089CC438,
+        if (D_089CC438->unk480 != 0) {
+            *(s8 *)(arg0 + 0x20) = D_089CC438->unk482 >> 8;
+            *(s8 *)(arg0 + 0x21) = D_089CC438->unk482;
+            if (D_089CC438->unk423 != 0) {
+                func_0884FAFC((char *)D_089CC438,
                     *(s16 *)(D_09A61260_gallery_task + *(u16 *)(D_09A60F86_gallery_task + (arg0 + 0x22)[*(s8 *)(arg0 + 0x21)] * 12) * 4));
             }
             func_0888571C(D_08A62D8C, 1, 1);
@@ -81,8 +82,8 @@ void func_09A5F280_gallery_task(char *arg0) {
         } else {
             *(s8 *)(arg0 + 0x20) = 0;
             *(s8 *)(arg0 + 0x21) = 0;
-            *(s32 *)(D_089CC438 + 0x48C) = *(s32 *)(D_089CC438 + 0x6ADF0);
-            *(s32 *)(D_089CC438 + 0x490) = *(s32 *)(D_089CC438 + 0x6ADF4);
+            D_089CC438->unk48C = D_089CC438->unk6ADF0;
+            D_089CC438->unk490 = D_089CC438->unk6ADF4;
         }
         *(s8 *)(arg0 + 0x5F) = 0;
         for (i = 0; i < 0x3D; i++) {
@@ -91,7 +92,7 @@ void func_09A5F280_gallery_task(char *arg0) {
                 *(s8 *)(arg0 + 0x5F) = *(s8 *)(arg0 + 0x5F) + 1;
             }
         }
-        *(u8 *)(D_089CC438 + 0x480) = 1;
+        D_089CC438->unk480 = 1;
         func_0884D790(D_089CC01C, 0x10, 0);
         break;
     }

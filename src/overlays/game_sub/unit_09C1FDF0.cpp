@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09C1FDF0_game_sub, and its jump
  * tables at 0x09CF9400 and 0x09CF9418 (6 words each).
  */
+#include "unk_game.h"
 
 /* func_09C1FDF0_game_sub, overlay game_sub.ovl (ULES01213): step machine on
  * the byte at +0x151 (menu input through func_0881C2E4/func_0881C398).
@@ -66,7 +67,7 @@ typedef struct Rec {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern s32 D_09B22D70;
 extern s32 D_09CFB898_game_sub;
@@ -96,7 +97,7 @@ s32 func_09C1FDF0_game_sub(char *arg0) {
     s32 k;
 
     ret = 2;
-    btn = func_0884FB6C(D_089CC438);
+    btn = func_0884FB6C((char *)D_089CC438);
     switch (*(u8 *)(arg0 + 0x151)) {
     case 0:
         *(u8 *)(arg0 + 0x151) = 1;
@@ -105,13 +106,13 @@ s32 func_09C1FDF0_game_sub(char *arg0) {
         *(s8 *)(arg0 + 0x156) = -1;
         *(u8 *)(arg0 + 0x306) = 0;
         for (i = 0; i < 3; i++) {
-            *(Rec *)(arg0 + i * 0x70) = *(Rec *)(D_089CC438 + i * 0x70 + 0x69BEC);
-            *(u8 *)(arg0 + i + 0x1E4) = *(u8 *)(arg0 + i + 0x1E0) = *(u8 *)(D_089CC438 + i + 0x6A19D);
+            *(Rec *)(arg0 + i * 0x70) = *(Rec *)((char *)D_089CC438 + i * 0x70 + 0x69BEC);
+            *(u8 *)(arg0 + i + 0x1E4) = *(u8 *)(arg0 + i + 0x1E0) = *(u8 *)((char *)D_089CC438 + i + 0x6A19D);
         }
         for (; i < 13; i++) {
             *(u8 *)(arg0 + i + 0x1E4) = 0;
         }
-        *(u8 *)(arg0 + 0x1E3) = *(u8 *)(D_089CC438 + 0x6A19C);
+        *(u8 *)(arg0 + 0x1E3) = D_089CC438->unk6A19C;
         *(u8 *)(D_089CBBEC + 0x1190) = 1;
         break;
     case 1:
@@ -134,14 +135,14 @@ s32 func_09C1FDF0_game_sub(char *arg0) {
                         break;
                     case 3:
                         *(u8 *)(arg0 + 0x151) = 2;
-                        if (*(u32 *)(D_089CC438 + 0x6ADF8) & 0x2000000) {
+                        if (*(u32 *)((char *)D_089CC438 + 0x6ADF8) & 0x2000000) {
                             *(u8 *)(arg0 + 0x161) = 3;
                         } else {
                             *(u8 *)(arg0 + 0x161) = 2;
                         }
                         *(u8 **)(arg0 + 0x15C) = &D_09B05D88;
                         *(u8 *)(arg0 + 0x156) = 7;
-                        *(u8 *)((char *)*(u8 *)(D_089CC438 + 0x6A19C) + (s32)arg0 + 0x162) = 0;
+                        *(u8 *)((char *)D_089CC438->unk6A19C + (s32)arg0 + 0x162) = 0;
                         func_09A7BA50(D_09B22D70, 0);
                         break;
                     case 0:
@@ -221,7 +222,7 @@ s32 func_09C1FDF0_game_sub(char *arg0) {
                     }
                     break;
                 case 3:
-                    *(u8 *)(D_089CC438 + 0x6A19C) = *(u8 *)(arg0 + 0x160);
+                    D_089CC438->unk6A19C = *(u8 *)(arg0 + 0x160);
                     *(u8 *)(arg0 + 0x151) = 5;
                     break;
                 case 2:
@@ -283,7 +284,7 @@ s32 func_09C1FDF0_game_sub(char *arg0) {
             break;
         }
         if (btn & 0x4000) {
-            r = D_089CC438 + (*(u8 *)(arg0 + 0x154) + D_09CF93F8_game_sub[*(s8 *)(arg0 + 0x158)]) * 0x70 + 0x69BEC;
+            r = (char *)D_089CC438 + (*(u8 *)(arg0 + 0x154) + D_09CF93F8_game_sub[*(s8 *)(arg0 + 0x158)]) * 0x70 + 0x69BEC;
             *(char **)(arg0 + 0x1F4) = r;
             if (*(s8 *)r != 0) {
             if (*(u8 *)(arg0 + 0x153) != 1 || *(u8 *)(arg0 + 0x160) == 0
@@ -305,7 +306,7 @@ s32 func_09C1FDF0_game_sub(char *arg0) {
                 *(u8 *)(arg0 + 0x1F9) = 0;
                 *(u8 *)(arg0 + 0x1FA) = 0x14;
                 *(u8 *)(arg0 + 0x166) = 1;
-                *(u8 *)(D_089CC438 + 0x6AF0C) = 0;
+                D_089CC438->unk6AF0C = 0;
             }
             } else {
                 func_09A7BA50(D_09B22D70, 7);

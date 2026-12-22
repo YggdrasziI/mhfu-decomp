@@ -4,6 +4,7 @@
  *
  * C++: virtual calls through D_089CC434.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef short s16;
@@ -17,7 +18,7 @@ extern "C" {
 extern s32 D_08A62C6C;
 extern s32 D_08A62D8C;
 extern V38_0 *D_089CC434;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CC01C;
 extern char *D_09A1FDDC;
 
@@ -107,8 +108,8 @@ s32 func_088BD75C(char *arg0) {
                 func_088C30B8(arg0, 1, 0);
                 *(s32 *)(arg0 + 0xC) = 3;
             } else if (e == (s32)0x80110307) {
-                memcpy(*(char **)(arg0 + 0x94C), D_089CC438 + 0x6ADD8, 0xE);
-                memcpy(*(char **)(arg0 + 0x94C) + 0x10, D_089CC438 + 0x6ADE8, 0x14);
+                memcpy(*(char **)(arg0 + 0x94C), (char *)D_089CC438 + 0x6ADD8, 0xE);
+                memcpy(*(char **)(arg0 + 0x94C) + 0x10, (char *)D_089CC438 + 0x6ADE8, 0x14);
                 func_088C3054(arg0);
                 *(s32 *)(arg0 + 0xC) = 7;
             } else if (e == 2 && *(s32 *)(arg0 + 0x5E4) == 1) {
@@ -130,7 +131,7 @@ s32 func_088BD75C(char *arg0) {
     case 3:
         if (*(u8 *)(arg0 + 0x4A88) == 0) {
             if (*(u8 *)(arg0 + 0x4A89) == 0) {
-                func_088BFEF8(arg0, func_08851680(D_089CC438, 2));
+                func_088BFEF8(arg0, func_08851680((char *)D_089CC438, 2));
                 *(s32 *)(arg0 + 0xC) = 9;
                 *(u8 *)(arg0 + 0x995) = 1;
                 *(s32 *)(arg0 + 0x9A8) = *(s32 *)(arg0 + 0x34);
@@ -151,13 +152,13 @@ s32 func_088BD75C(char *arg0) {
             *(u8 *)(arg0 + 0x9AC) = 0;
             *(s32 *)(arg0 + 0xC) = 0;
         } else if (r == 2) {
-            memcpy(*(char **)(arg0 + 0x94C), D_089CC438 + 0x6ADD8, 0xE);
-            *(s32 *)(D_089CC438 + 0x6ADE8) |= *(s32 *)(*(char **)(arg0 + 0x94C) + 0x10);
-            *(s32 *)(D_089CC438 + 0x6ADEC) |= *(s32 *)(*(char **)(arg0 + 0x94C) + 0x14);
-            *(s32 *)(D_089CC438 + 0x6ADF0) |= *(s32 *)(*(char **)(arg0 + 0x94C) + 0x18);
-            *(s32 *)(D_089CC438 + 0x6ADF4) |= *(s32 *)(*(char **)(arg0 + 0x94C) + 0x1C);
-            *(s32 *)(D_089CC438 + 0x6ADF8) |= *(s32 *)(*(char **)(arg0 + 0x94C) + 0x20);
-            memcpy(*(char **)(arg0 + 0x94C) + 0x10, D_089CC438 + 0x6ADE8, 0x14);
+            memcpy(*(char **)(arg0 + 0x94C), (char *)D_089CC438 + 0x6ADD8, 0xE);
+            D_089CC438->unk6ADE8 |= *(s32 *)(*(char **)(arg0 + 0x94C) + 0x10);
+            D_089CC438->unk6ADEC |= *(s32 *)(*(char **)(arg0 + 0x94C) + 0x14);
+            D_089CC438->unk6ADF0 |= *(s32 *)(*(char **)(arg0 + 0x94C) + 0x18);
+            D_089CC438->unk6ADF4 |= *(s32 *)(*(char **)(arg0 + 0x94C) + 0x1C);
+            D_089CC438->unk6ADF8 |= *(s32 *)(*(char **)(arg0 + 0x94C) + 0x20);
+            memcpy(*(char **)(arg0 + 0x94C) + 0x10, (char *)D_089CC438 + 0x6ADE8, 0x14);
             func_088C3054(arg0);
             *(s32 *)(arg0 + 0xC) = 7;
             *(u8 *)(arg0 + 0x9AC) = 0;
@@ -175,7 +176,7 @@ s32 func_088BD75C(char *arg0) {
             *(s32 *)(arg0 + 0xC) = 5;
         } else if (*(s32 *)(arg0 + 0) == 0) {
             *(u8 *)(arg0 + 0x9AC) = 0;
-            func_088BFEF8(arg0, func_08851680(D_089CC438, 0x3D));
+            func_088BFEF8(arg0, func_08851680((char *)D_089CC438, 0x3D));
             *(u8 *)(arg0 + 0x995) = 0;
             *(s32 *)(arg0 + 0xC) = 9;
         }

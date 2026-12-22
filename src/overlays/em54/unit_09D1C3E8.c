@@ -1,6 +1,7 @@
 /* unit_09D1C3E8: module em54 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1C3E8_em54.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -71,7 +72,7 @@ typedef struct Obj2 {
 
 extern s32 *D_089CC000;
 extern char *D_089CBBE4;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09A4F0D0;
 extern char *D_09D19760;
 extern u16 D_09CE4808[];
@@ -200,7 +201,7 @@ static inline void rot_xyz(Mtx *m, f32 x, f32 y, f32 z) {
 }
 
 static inline u16 quest_id(void) {
-    u8 idx = *(u8 *)(D_089CC438 + 0x6AF10);
+    u8 idx = D_089CC438->unk6AF10;
     u16 k = D_09CE4808[idx];
 
     return (k != 0xFFFF) ? k : idx;
@@ -241,7 +242,7 @@ void func_09D1C3E8_em54(Obj *o, Obj2 *a1) {
     Sub *sub = &o->sub;
 
     k = 1;
-    g = D_089CC438;
+    g = (char *)D_089CC438;
     if (o->h18 != *(u16 *)(g + 0x6AF0E)) {
         return;
     }

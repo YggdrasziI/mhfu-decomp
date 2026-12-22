@@ -1,6 +1,8 @@
 /* unit_09AA5FD8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA5FD8_lobby_task.
  */
+#include "unk_game.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -54,7 +56,7 @@ typedef struct {
 } Shop;
 typedef struct { char unk0[0xC]; s32 kind; char unk10[8]; s32 id; char unk1C[0x6C]; } Record;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C54;
 extern char *D_09B22D70_lobby_task;
 extern u16 D_09B04EC0_lobby_task;
@@ -93,21 +95,21 @@ s32 func_09AA5FD8_lobby_task(Shop *o) {
                 if ((u8)func_0885C83C(D_08A62C54, kind, id) >= 4) {
                     Record rec;
 
-                    func_088588BC(D_089CC438, &rec, 6, 0);
+                    func_088588BC((char *)D_089CC438, &rec, 6, 0);
                     rec.kind = e->kind;
                     rec.id = e->id;
-                    func_08858904(D_089CC438, &rec);
+                    func_08858904((char *)D_089CC438, &rec);
                 }
             }
         }
         o->text = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04EC0_lobby_task);
         func_09AA16F8_lobby_task(o, kind);
         func_09AA69C8_lobby_task(o);
-        if ((u8)func_08850C9C(D_089CC438, o->slot) == 1) {
+        if ((u8)func_08850C9C((char *)D_089CC438, o->slot) == 1) {
             if (kind == 5 || kind == 6) {
-                a = func_08851F94(D_089CC438, o->owner + 0x4E8);
+                a = func_08851F94((char *)D_089CC438, o->owner + 0x4E8);
                 func_09AA5D20_lobby_task(o, kind, id);
-                b = func_08851EC8(D_089CC438, kind, id);
+                b = func_08851EC8((char *)D_089CC438, kind, id);
             } else {
                 func_09AA5D20_lobby_task(o, kind, id);
                 a = 0;
@@ -122,7 +124,7 @@ s32 func_09AA5FD8_lobby_task(Shop *o) {
             return 3;
         }
         if (kind == 5 || kind == 6) {
-            if (*(u8 *)(D_089CC438 + 0x4C1) != kind) {
+            if (D_089CC438->unk4C1 != kind) {
                 o->text = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04EC4_lobby_task);
             }
         }
@@ -132,17 +134,17 @@ s32 func_09AA5FD8_lobby_task(Shop *o) {
                 if ((u8)func_0885C83C(D_08A62C54, kind, id) >= 4) {
                     Record rec;
 
-                    func_088588BC(D_089CC438, &rec, 6, 0);
+                    func_088588BC((char *)D_089CC438, &rec, 6, 0);
                     rec.kind = e->kind;
                     rec.id = e->id;
-                    func_08858904(D_089CC438, &rec);
+                    func_08858904((char *)D_089CC438, &rec);
                 }
                 {
                     Equip eq;
 
                     eq.kind = e->kind;
                     eq.id = e->id;
-                    func_08858E48(D_089CC438, &eq);
+                    func_08858E48((char *)D_089CC438, &eq);
                 }
             }
             return 3;
@@ -155,19 +157,19 @@ s32 func_09AA5FD8_lobby_task(Shop *o) {
             if ((u8)func_0885C83C(D_08A62C54, e->kind, e->id) >= 4) {
                 Record rec;
 
-                func_088588BC(D_089CC438, &rec, 6, 0);
+                func_088588BC((char *)D_089CC438, &rec, 6, 0);
                 rec.kind = e->kind;
                 rec.id = e->id;
-                func_08858904(D_089CC438, &rec);
+                func_08858904((char *)D_089CC438, &rec);
             }
             {
                 Equip eq;
 
                 eq.kind = e->kind;
                 eq.id = e->id;
-                func_08858E48(D_089CC438, &eq);
+                func_08858E48((char *)D_089CC438, &eq);
             }
-            if (*(u8 *)(D_089CC438 + 0x4C1) != kind) {
+            if (D_089CC438->unk4C1 != kind) {
                 o->text = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04EC4_lobby_task);
             }
         }

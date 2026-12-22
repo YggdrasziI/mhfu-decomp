@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CA7180_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09CA7180_game_sub (game_sub.ovl, ULES01213)
  *
@@ -45,7 +46,7 @@ typedef struct Obj {
 } Obj;
 
 extern char *D_09A4F060;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern Entry D_09CE2150_game_sub[];
 
@@ -92,7 +93,7 @@ void func_09CA7180_game_sub(Obj *o) {
     Vec out;
     f32 ang;
 
-    if (is_active() == 1 && *(u8 *)(D_089CC438 + 0x422) == 0) {
+    if (is_active() == 1 && D_089CC438->unk422 == 0) {
         o->w48 |= 0x10;
     } else {
         o->w48 &= ~0x10;
@@ -112,7 +113,7 @@ void func_09CA7180_game_sub(Obj *o) {
     vec_copy(&out, (Vec *)(D_09A4F060 + 0x22D8 + 0x7FF8));
     o->f3C = 0.7f * base.w;
     if (o->b29 == 0) {
-        if (*(u16 *)(func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28)) + 0x10F6) != 0) {
+        if (*(u16 *)(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x10F6) != 0) {
             o->b29 = 1;
         }
     } else {

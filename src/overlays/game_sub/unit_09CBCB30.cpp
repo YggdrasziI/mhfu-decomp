@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CBCB30_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09CBCB30_game_sub, overlay game_sub.ovl (ULES01213)
  *
@@ -35,13 +36,13 @@ struct Obj {
 };
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C7C;
 
 void func_09CBCB30_game_sub(Obj *o) {
     o->h52 = 0;
     o->b51 = 0;
-    if (*(u8 *)(D_089CC438 + 0x418) == 0) {
+    if (D_089CC438->unk418 == 0) {
         o->b50 = 0;
     } else {
         o->h52 = *(s32 *)(D_08A62C7C + 0x678);

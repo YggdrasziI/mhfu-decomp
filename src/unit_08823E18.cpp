@@ -9,6 +9,7 @@
  * 0x390 table is indexed as `(char *)(idx * 4) + (s32)base` (index first in
  * the addu), except for the store of the swapped record (`base + idx * 4`).
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef short s16;
@@ -23,7 +24,7 @@ typedef struct {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C50;
 extern s32 D_08A62CB4;
 extern s32 D_08A62D8C;
@@ -49,7 +50,7 @@ extern char *func_088DCEBC(s32, u8);
 
 }
 
-#define ENT(o) ((char *)(*(u8 *)(p + 0x120C) * 4) + (s32)D_089CC438 + (o))
+#define ENT(o) ((char *)(*(u8 *)(p + 0x120C) * 4) + (s32)(char *)D_089CC438 + (o))
 
 extern "C" s32 func_08823E18(char *p, s32 arg1) {
     s32 pad;
@@ -63,7 +64,7 @@ extern "C" s32 func_08823E18(char *p, s32 arg1) {
     Pair *q;
     Pair *e;
 
-    pad = func_0884FB6C(D_089CC438);
+    pad = func_0884FB6C((char *)D_089CC438);
     if (*(u8 *)(p + 0x1218) == 0) {
         cols = 8;
         rows = 4;
@@ -75,7 +76,7 @@ extern "C" s32 func_08823E18(char *p, s32 arg1) {
         func_08883988(D_08A62D8C, 0, 0x11, 0, 0, 0, 0, 0, 0);
         *(u8 *)(p + 0x120F) = 1;
     }
-    obj = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+    obj = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     id = *(u16 *)ENT(0x390);
     *(s8 *)(p + 0x1210) = -1;
     if (arg1 != 0) {
@@ -84,7 +85,7 @@ extern "C" s32 func_08823E18(char *p, s32 arg1) {
     switch (*(u8 *)(p + 0x120A)) {
     case 1:
     case 3:
-        cnt = (s16)func_088569F8(D_089CC438, id);
+        cnt = (s16)func_088569F8((char *)D_089CC438, id);
         if (cnt == 0xFF || cnt == 0) {
             *(s8 *)(p + 0x1210) = 0;
         }
@@ -134,13 +135,13 @@ extern "C" s32 func_08823E18(char *p, s32 arg1) {
                 switch (func_088D72A4(obj, id, *(s16 *)ENT(0x392), 0)) {
                 case 0:
                 case 1:
-                    func_08858F1C(D_089CC438, *(u16 *)ENT(0x390));
+                    func_08858F1C((char *)D_089CC438, *(u16 *)ENT(0x390));
                     *(u16 *)ENT(0x390) = 0;
                     *(u16 *)ENT(0x392) = 0;
                     func_08883988(D_08A62D8C, 0, 0x19, 0, 0, 0, 0, 0, 0);
                     break;
                 case 2:
-                    func_08858F1C(D_089CC438, *(u16 *)ENT(0x390));
+                    func_08858F1C((char *)D_089CC438, *(u16 *)ENT(0x390));
                     *(s16 *)ENT(0x392) -= (s16)cnt;
                     func_08883988(D_08A62D8C, 0, 0x15, 0, 0, 0, 0, 0, 0);
                     break;
@@ -187,8 +188,8 @@ extern "C" s32 func_08823E18(char *p, s32 arg1) {
             *(u8 *)(p + 0x120C) = col + row * cols;
         } else if ((u16)pad & 0x4000) {
             if (id != 0 && *(s8 *)(p + 0x1210) < 0) {
-                id = func_08853ABC(D_089CC438, id, *(u16 *)ENT(0x392), 0xFFFF);
-                func_08858F1C(D_089CC438, *(u16 *)ENT(0x390));
+                id = func_08853ABC((char *)D_089CC438, id, *(u16 *)ENT(0x392), 0xFFFF);
+                func_08858F1C((char *)D_089CC438, *(u16 *)ENT(0x390));
                 if (id == 0) {
                     *(u16 *)ENT(0x390) = 0;
                     *(u16 *)ENT(0x392) = 0;
@@ -223,11 +224,11 @@ extern "C" s32 func_08823E18(char *p, s32 arg1) {
     case 3:
         if ((u16)pad & 0x4000) {
             Pair tmp = *(Pair *)ENT(0x390);
-            q = func_08856884(D_089CC438, *(u8 *)(p + 0x586));
-            e = (Pair *)(D_089CC438 + *(u8 *)(p + 0x120C) * 4 + 0x390);
+            q = func_08856884((char *)D_089CC438, *(u8 *)(p + 0x586));
+            e = (Pair *)((char *)D_089CC438 + *(u8 *)(p + 0x120C) * 4 + 0x390);
             e->a = q->a;
             e->b = q->b;
-            q = func_08856884(D_089CC438, *(u8 *)(p + 0x586));
+            q = func_08856884((char *)D_089CC438, *(u8 *)(p + 0x586));
             *q = tmp;
             func_0885ACA0(D_08A62C50, tmp.a);
             *(u8 *)(p + 0x120A) = 1;
@@ -269,7 +270,7 @@ extern "C" s32 func_08823E18(char *p, s32 arg1) {
         }
         break;
     case 5:
-        func_0884FBA4(D_089CC438, func_088790F4(D_08A62CB4));
+        func_0884FBA4((char *)D_089CC438, func_088790F4(D_08A62CB4));
         func_08883988(D_08A62D8C, 0, 0x24, 0, 0, 0, 0, 0, 0);
         *(u8 *)(p + 0x120A) = 6;
         return 1;
@@ -280,7 +281,7 @@ extern "C" s32 func_08823E18(char *p, s32 arg1) {
         return 0;
     }
     if (*(s32 *)(p + 0x1214) <= 0) {
-        func_0884FBA4(D_089CC438, func_088790F4(D_08A62CB4));
+        func_0884FBA4((char *)D_089CC438, func_088790F4(D_08A62CB4));
         func_08883988(D_08A62D8C, 0, 0x24, 0, 0, 0, 0, 0, 0);
         *(u8 *)(p + 0x120A) = 6;
     }

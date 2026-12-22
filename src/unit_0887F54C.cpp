@@ -6,6 +6,7 @@
  *
  * C++: the flag test is a bool conversion.
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -22,7 +23,7 @@ extern float D_089A8A24;
 extern float D_089A8A28[2];
 extern float D_089A8A30;
 extern char *D_089CC01C;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09A44C60;
 extern char *D_09C1B720;
 extern char *D_08A631A0;
@@ -66,14 +67,14 @@ void func_0887F54C(char *arg0, s32 arg1) {
         }
         func_088901F8(D_08A631A0, 0x4B, 2);
     default:
-        if (*(u8 *)(D_089CC438 + 0x494) != 0) {
+        if (D_089CC438->unk494 != 0) {
             if (*(u8 *)(D_09A44C60 + 0x9A2) == 0) {
-                *(s32 *)(D_089CC438 + 0x498) = 0;
+                D_089CC438->unk498 = 0;
             } else {
-                *(s32 *)(D_089CC438 + 0x498) = 1;
+                D_089CC438->unk498 = 1;
             }
         }
-        *(u8 *)(D_089CC438 + 0x494) = 0;
+        D_089CC438->unk494 = 0;
         *(s32 *)(arg0 + 0x1C) = 0;
         if ((bool) *(u8 *)D_09C1B720 != 0) {
             t1.v[0] = D_089A8A18[1];

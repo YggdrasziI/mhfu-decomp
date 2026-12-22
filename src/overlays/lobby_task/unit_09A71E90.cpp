@@ -1,6 +1,7 @@
 /* unit_09A71E90: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A71E90_lobby_task.
  */
+#include "unk_game.h"
 
 /* Scene state machine step (state at +0x1C, timer at +0x28), ends by setting the next step at +0x2C. */
 
@@ -19,7 +20,7 @@ typedef void (C::*PMF)();
 
 extern "C" {
 extern char *D_089CC01C;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
 extern s32 D_08A62C6C;
 extern char *D_08A62D8C;
@@ -75,9 +76,9 @@ extern "C" void func_09A71E90_lobby_task(char *arg0) {
     case 0:
         func_09C1C0F0(D_09CFB898, 2);
         func_09C1C088(D_09CFB898, 0x97);
-        func_09AB20D8_lobby_task(func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28)), 2);
+        func_09AB20D8_lobby_task(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28), 2);
         func_08813DAC(D_089CBBE4);
-        if (*(s8 *)(D_089CC438 + 0x698BC) == 3) {
+        if (D_089CC438->unk698BC == 3) {
             func_08813560(D_089CBBE4, 0x53, 0, 0);
         } else {
             func_08813560(D_089CBBE4, 0x52, 0, 0);
@@ -90,7 +91,7 @@ extern "C" void func_09A71E90_lobby_task(char *arg0) {
             s32 v;
 
             *(s32 *)(arg0 + 0x28) = 0;
-            v = func_08880884(D_08A62D8C, 0x7F, *(s8 *)(D_089CC438 + 0x6ADDA));
+            v = func_08880884(D_08A62D8C, 0x7F, D_089CC438->unk6ADDA);
             func_08882D9C(D_08A62D8C, 1, (u16)(func_09C1DD50(D_09CFB898) == 0 ? 0x19EE : 0x19F4), v, 0);
             STATE(arg0) += 1;
         }

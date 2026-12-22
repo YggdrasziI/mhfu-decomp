@@ -4,7 +4,7 @@
  * "VFPU in asm blocks"). Other values of the state byte at +0x9C return an
  * unset result, as in the original.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -14,7 +14,7 @@ typedef int s32;
 typedef float f32;
 
 extern char *D_089CBBE4;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08938234[];
 
 extern s32 func_0888B1C0(char *);
@@ -33,7 +33,7 @@ s32 func_0888AFEC(char *arg0) {
     u8 st;
 
     if (*(u8 *)(arg0 + 0x13A) != 0 && (*(u16 *)(g + 0xA72) & 1) &&
-        *(u8 *)(D_089CC438 + 0x480) == 0) {
+        D_089CC438->unk480 == 0) {
         return 1;
     }
     st = *(u8 *)(arg0 + 0x9C);

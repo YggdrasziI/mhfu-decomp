@@ -1,6 +1,7 @@
 /* unit_09ABCB48: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ABCB48_lobby_task.
  */
+#include "unk_game.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 
@@ -12,7 +13,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09A0FDC4;
 extern s32 D_09CFB798;
 extern s32 D_09B09C38_lobby_task;
@@ -38,8 +39,8 @@ void func_09ABCB48_lobby_task(UnkObj_A *self) {
         }
         break;
     case 0x16:
-        if ((*(u8 *)(D_089CC438 + 0x6A23E) & 2) != 0) {
-            if (func_0884FB38(D_089CC438, 0x40) == 0) {
+        if ((D_089CC438->unk6A23E & 2) != 0) {
+            if (func_0884FB38((char *)D_089CC438, 0x40) == 0) {
                 *(s32 *)((char *)self + 0x4E0) = D_09B09C44_lobby_task;
             } else {
                 *(s32 *)((char *)self + 0x4E0) = D_09B09C48_lobby_task;
@@ -48,13 +49,13 @@ void func_09ABCB48_lobby_task(UnkObj_A *self) {
         }
         break;
     case 0x17:
-        if ((*(u8 *)(D_089CC438 + 0x6A23E) & 1) != 0) {
+        if ((D_089CC438->unk6A23E & 1) != 0) {
             *(s32 *)((char *)self + 0x4E0) = D_09B09C40_lobby_task;
             self->unk1F4 = 0x638E;
         }
         break;
     case 0x18:
-        if ((*(u8 *)(D_089CC438 + 0x6A23E) & 4) != 0) {
+        if ((D_089CC438->unk6A23E & 4) != 0) {
             *(s32 *)((char *)self + 0x4E0) = D_09B09C4C_lobby_task;
             self->unk1F4 = 0x960B;
         }
@@ -67,7 +68,7 @@ void func_09ABCB48_lobby_task(UnkObj_A *self) {
         }
         break;
     case 0x1B:
-        if (*(u8 *)(D_089CC438 + 0x6A362) >= 3) {
+        if (D_089CC438->unk6A362 >= 3) {
             *(s32 *)((char *)self + 0x4E0) = D_09B09C54_lobby_task;
             self->unk1F4 = 0x638E;
         }
@@ -76,7 +77,7 @@ void func_09ABCB48_lobby_task(UnkObj_A *self) {
         if (func_09A794C8_lobby_task(D_09A0FDC4) == 1) {
             *(u8 *)((char *)self + 0x4E9) &= 0xEF;
         }
-        if (func_0884FB38(D_089CC438, 0x1D) == 1 && *(u8 *)(D_09B22D70_lobby_task + 0x1C) == 2) {
+        if (func_0884FB38((char *)D_089CC438, 0x1D) == 1 && *(u8 *)(D_09B22D70_lobby_task + 0x1C) == 2) {
             switch (self->unk29A) {
             case 0x42:
                 *(s32 *)((char *)self + 0x4E0) = D_09B09C38_lobby_task;

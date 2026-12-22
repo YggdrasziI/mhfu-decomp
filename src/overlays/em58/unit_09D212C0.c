@@ -1,6 +1,8 @@
 /* unit_09D212C0: module em58 (ULES01213)
  * Bounds (hypothesis): one function, func_09D212C0_em58.
  */
+#include "unk_game.h"
+
 /* func_09D212C0_em58: ground contact check of eight attach points (four pairs).
  * Arms a point's state (+0x7DC) once it is above the ground, then sets its pair
  * to 2 and calls func_09C6F4B8 when it comes back down. */
@@ -27,7 +29,7 @@ typedef struct Obj {
     u16 h29A; /* 0x29A */
 } Obj;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09D1A060;
 extern s8 D_09D28E88_em58[4][2];
 extern void func_08865F24(Obj *, Vec *, s32);
@@ -44,7 +46,7 @@ void func_09D212C0_em58(Obj *p) {
     f32 y;
 
     q = (Work *)((char *)p + 0x790);
-    if (p->h29A == *(u16 *)(D_089CC438 + 0x6AF0E)) {
+    if (p->h29A == D_089CC438->unk6AF0E) {
         for (i = 0, t = D_09D28E88_em58[0]; i < 4; i++) {
             for (j = 0; j < 2; j++) {
                 func_08865F24(p, &v, t[j]);

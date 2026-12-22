@@ -1,6 +1,7 @@
 /* unit_09C1FBD0: 0x09C1FBD0-0x09C1FDF0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1FBD0_game_sub.
  */
+#include "unk_game.h"
 
 /* unit_09C1FBD0: 0x09C1FBD0-0x09C1FDEC, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1FBD0_game_sub.
@@ -23,7 +24,7 @@ typedef void (C::*PMF)();
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CC01C;
 extern char *D_089CBBEC;
 extern s32 D_09A4F0C4;
@@ -47,7 +48,7 @@ extern void func_09ADBB50(s32, u16);
 static inline u8 busy(void) { s32 x = *(s32 *)(D_089CC01C + 0x1C); if (x == 0 || x == 3) return 0; return 1; }
 
 void func_09C1FBD0_game_sub(char *arg0) {
-    char *p = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+    char *p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
 
     switch (*(u8 *)(arg0 + 0x151)) {
     case 0:
@@ -75,7 +76,7 @@ void func_09C1FBD0_game_sub(char *arg0) {
         func_09C57BA0_game_sub(p, 1);
         (*D_09A4F060)->vfunc_24();
         func_09C1AEC0_game_sub(D_09CFB898_game_sub);
-        func_09ADBB50(D_09B23A98, *(u16 *)(D_089CC438 + 0x6AF0E));
+        func_09ADBB50(D_09B23A98, D_089CC438->unk6AF0E);
         func_0884D790(D_089CC01C, 8, 0);
         *(u8 *)(arg0 + 0x151) = 4;
         break;

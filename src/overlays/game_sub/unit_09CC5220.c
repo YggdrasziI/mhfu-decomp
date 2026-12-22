@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CC5220_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09CC5220_game_sub (game_sub.ovl, ULES01213)
  *
@@ -40,7 +41,7 @@ typedef struct Obj {
     Vec pos;            /* 0x40 */
 } Obj;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09C121B0;
 extern char *D_089CBBE4;
 extern s32 D_09C18FD0;
@@ -69,7 +70,7 @@ void func_09CC5220_game_sub(Obj *o) {
 
     switch (o->idx) {
     case 1:
-    if ((s32)((*(s32 *)(D_089CC438 + 0x6AF14) & 2) != 0) == 1) {
+    if ((s32)((D_089CC438->unk6AF14 & 2) != 0) == 1) {
     switch (o->state) {
     case 0:
         for (i = 0; i < 20; i++) {
@@ -84,7 +85,7 @@ void func_09CC5220_game_sub(Obj *o) {
         if (i == 20) {
             return;
         }
-        if (!(*(u8 *)(D_089CC438 + 0x419) & 2)) {
+        if (!(D_089CC438->unk419 & 2)) {
             if (*(u8 *)(e + 0x280) != 0) {
                 return;
             }

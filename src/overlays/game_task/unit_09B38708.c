@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B38708_game_task.
  */
+#include "unk_game.h"
 
 /* func_09B38708_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -11,7 +12,7 @@ typedef unsigned short u16;
 typedef signed char s8;
 typedef unsigned char u8;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern char *D_08A62C7C;
 extern u16 D_09BF4648_game_task[];
@@ -22,7 +23,7 @@ extern u16 *func_08856884(char *, s32);
 extern s32 func_088D72A4(char *, u16, s16, s32);
 extern u8 func_08830728(char *, s8, s16, s16);
 
-#define IS_LOCAL(o) ((s32)(*(u16 *)((o) + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)))
+#define IS_LOCAL(o) ((s32)(*(u16 *)((o) + 0x1E6) == D_089CC438->unk28))
 
 void func_09B38708_game_task(char *self, char *obj) {
     s32 list[24];
@@ -42,18 +43,18 @@ void func_09B38708_game_task(char *self, char *obj) {
         }
         n = 0;
         for (i = 0; i < 24; i++) {
-            if (*func_08856884(D_089CC438, i) != 0) {
+            if (*func_08856884((char *)D_089CC438, i) != 0) {
                 for (j = 0; j < 8; j++) {
-                    if (D_09BF4648_game_task[j] == *func_08856884(D_089CC438, i)) {
+                    if (D_09BF4648_game_task[j] == *func_08856884((char *)D_089CC438, i)) {
                         list[n++] = i;
                     }
                 }
             }
         }
         if (n != 0) {
-            id = *(s16 *)func_08856884(D_089CC438, list[*(u16 *)(self + 0x322) % n]);
+            id = *(s16 *)func_08856884((char *)D_089CC438, list[*(u16 *)(self + 0x322) % n]);
             func_088D72A4(obj, id, -1, 0);
-            if (*(u16 *)(obj + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) {
+            if (*(u16 *)(obj + 0x1E6) == D_089CC438->unk28) {
                 func_08830728(D_089CBBEC, 1, 6, id);
             }
         }

@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A932C0_game_task.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -55,7 +55,7 @@ extern "C" {
 
 extern s32 *D_089CC000;
 extern s32 D_089CBFFC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern float D_089AD418[][6];
 extern float D_089AD520[][6];
 extern float D_089AD628[][6];
@@ -722,7 +722,7 @@ void func_09A932C0_game_task(char *arg0) {
         }
         mtx_euler(m2, DEG_TO_RAD(rot.x), 0.0f, 0.0f);
         RST_pos(2);
-        if ((s32)((*(s32 *)(D_089CC438 + 0x6AF14) & 1) != 0) != 0) {
+        if ((s32)((D_089CC438->unk6AF14 & 1) != 0) != 0) {
             vec_set(&rot, 0.0f, 0.0f, 0.0f, 0.0f);
         } else if (*(s16 *)(arg0 + 0x672) > 0) {
             if (K324 == 0x580) {
@@ -955,7 +955,7 @@ void func_09A932C0_game_task(char *arg0) {
         RST_ofs(3);
         break;
     }
-    if (!(u8)func_088567B4(D_089CC438)) {
+    if (!(u8)func_088567B4((char *)D_089CC438)) {
         func_088CF2C8(arg0, *(u8 *)(arg0 + 0x612), 0x30);
     } else {
         func_088CF2C8(arg0, *(u8 *)(arg0 + 0x612), 0x20);
@@ -1064,7 +1064,7 @@ void func_09A932C0_game_task(char *arg0) {
                 }
             }
         }
-        if (!(u8)func_088567B4(D_089CC438)) {
+        if (!(u8)func_088567B4((char *)D_089CC438)) {
             func_088D08D4(arg0, *(u8 *)(arg0 + 0x612), i, 0x30);
         } else {
             func_088D08D4(arg0, *(u8 *)(arg0 + 0x612), i, 0x20);

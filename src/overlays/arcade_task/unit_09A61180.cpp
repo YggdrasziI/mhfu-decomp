@@ -1,6 +1,7 @@
 /* unit_09A61180: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A61180_arcade_task.
  */
+#include "unk_game.h"
 
 /* Hall menu: four entries, cursor at +0x96. */
 
@@ -75,7 +76,7 @@ extern u16 D_089B7F36;
 extern u16 D_089B7F3A;
 extern u16 D_089B7F74;
 extern char *D_089CC01C;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62D8C;
 extern char *D_08A631A0;
 extern char *D_09A0B544;
@@ -131,7 +132,7 @@ extern "C" void func_09A61180_arcade_task(C *self) {
         return;
     }
     self->state = self->stateNext;
-    func_08850FB8(D_089CC438);
+    func_08850FB8((char *)D_089CC438);
     switch (self->state) {
     case 0:
         self->bC4 = 0;
@@ -219,7 +220,7 @@ extern "C" void func_09A61180_arcade_task(C *self) {
             func_08898948(D_09A0B544);
             func_088ADE7C(D_09A1FDDC);
             self->stateNext = 4;
-            *(s32 *)(D_089CC438 + 0x6AF14) &= ~0x80;
+            D_089CC438->unk6AF14 &= ~0x80;
         }
         break;
     case 4:

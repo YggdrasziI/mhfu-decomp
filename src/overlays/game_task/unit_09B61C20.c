@@ -5,13 +5,14 @@
  * by the u16 at +0x470 in the 6-byte table D_089B54B4.
  * Offsets are raw; bounds are a hypothesis.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern u8 D_089B54B4[];
 extern char *D_089CBBEC;
@@ -35,7 +36,7 @@ s32 func_09B61C20_game_task(char *p) {
     u8 *e;
     char *g;
 
-    g = func_088DCEBC(D_09A4F0C4, D_089CC438[0x28]);
+    g = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     e = D_089B54B4 + *(u16 *)(p + 0x470) * 6;
     g[0x552] = 5;
     *(s32 *)(g + 0x614) &= ~0x40000;
@@ -44,7 +45,7 @@ s32 func_09B61C20_game_task(char *p) {
     } else {
         *(u16 *)(p + 0x472) = 1000;
     }
-    if (func_0884FA5C(D_089CC438, 1)) {
+    if (func_0884FA5C((char *)D_089CC438, 1)) {
         D_089CBBEC[0x5F0] = 0;
         g[0x552] = 0;
         func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);

@@ -1,6 +1,7 @@
 /* func_09D1BA68_em21: per-animation frame events. Copies the animation id at
  * +0x324 into +0x794 when it changed and dispatches on it: each case
  * triggers sound/effect calls at given frames, then func_09D28338_em21 runs. */
+#include "unk_game.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 typedef unsigned char u8;
@@ -20,7 +21,7 @@ typedef struct Sub {
 } Sub;
 
 extern char *D_09C18FD0;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern s32 func_08864348(f32, char *, s32);
 extern s32 func_08864408(f32, char *, s32);
@@ -113,7 +114,7 @@ void func_09D1BA68_em21(UnkObj_A *p) {
         if (func_08864348(30.0f, p->unk80, 0)) {
             func_09B64B68(D_09C18FD0, p, 0x6);
         }
-        if (flag20(p) && window(p, 2.0f, 78.0f) && (*(u16 *)(D_089CC438 + 0x1C) & 3) == 0) {
+        if (flag20(p) && window(p, 2.0f, 78.0f) && (D_089CC438->unk1C & 3) == 0) {
             func_09C8A430(1.0f, p, 0x1a, 0x1);
         }
         break;
@@ -125,7 +126,7 @@ void func_09D1BA68_em21(UnkObj_A *p) {
         if (frame_scaled(p, 2.0f)) {
             func_09B64B68(D_09C18FD0, p, 0x8);
         }
-        if (flag20(p) && window(p, 2.0f, 78.0f) && (*(u16 *)(D_089CC438 + 0x1C) & 3) == 0) {
+        if (flag20(p) && window(p, 2.0f, 78.0f) && (D_089CC438->unk1C & 3) == 0) {
             func_09C8A430(1.0f, p, 0x1a, 0x0);
         }
         break;
@@ -198,7 +199,7 @@ void func_09D1BA68_em21(UnkObj_A *p) {
         if (func_08864348(30.0f, p->unk80, 0)) {
             func_09B64B68(D_09C18FD0, p, 0x10);
         }
-        if (flag20(p) && window(p, 6.0f, 38.0f) && (*(u16 *)(D_089CC438 + 0x1C) & 3) == 0) {
+        if (flag20(p) && window(p, 6.0f, 38.0f) && (D_089CC438->unk1C & 3) == 0) {
             func_09C8A430(1.0f, p, 0x1a, 0x1);
         }
         break;
@@ -281,13 +282,13 @@ void func_09D1BA68_em21(UnkObj_A *p) {
         if (func_08864348(10.0f, p->unk80, 0)) {
             func_09C8A430(1.0f, p, 0xb, 0x80);
         }
-        if (flag20(p) && window(p, 4.0f, 60.0f) && (*(u16 *)(D_089CC438 + 0x1C) & 3) == 0) {
+        if (flag20(p) && window(p, 4.0f, 60.0f) && (D_089CC438->unk1C & 3) == 0) {
             func_09C8A430(1.0f, p, 0x1a, func_088900C4(D_08A631A0, 1) & 1);
         }
         break;
     case 0x448:
         func_09D28390_em21(p, 0x1);
-        if (flag20(p) && (window(p, 12.0f, 24.0f) || window(p, 46.0f, 90.0f)) && (*(u16 *)(D_089CC438 + 0x1C) & 3) == 0) {
+        if (flag20(p) && (window(p, 12.0f, 24.0f) || window(p, 46.0f, 90.0f)) && (D_089CC438->unk1C & 3) == 0) {
             func_09C8A430(1.0f, p, 0x1a, func_088900C4(D_08A631A0, 1) & 1);
         }
         break;

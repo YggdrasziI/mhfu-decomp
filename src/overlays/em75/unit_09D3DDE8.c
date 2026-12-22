@@ -3,6 +3,7 @@
  * Owns the jump tables at 0x09D62D88 (10 words) and 0x09D62DB0 (7 words, then
  * one word of padding).
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned short u16;
@@ -13,7 +14,7 @@ typedef union {
     s32 i;
 } FloatInt;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 *D_089CC000;
 
 extern u8 func_08862748(char *, s32);
@@ -41,7 +42,7 @@ void func_09D3DDE8_em75(char *p, s32 kind) {
     n = (u8)func_08862748(*(char **)(p + 0x50), kind);
     idx = func_08862768(*(char **)(p + 0x50), kind, 0);
     if (*(u8 *)(p + 0x1E8) == 0x4B && kind == 2) {
-        ge_tex_offset_u((*(u16 *)(D_089CC438 + 0x1C) & 0x3F) / 64.0f);
+        ge_tex_offset_u((D_089CC438->unk1C & 0x3F) / 64.0f);
     }
     for (i = 0; i < n; i++, idx++) {
         e = *(char **)(p + 0x58) + *idx * 16;

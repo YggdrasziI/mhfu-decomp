@@ -1,7 +1,7 @@
 /* unit_09AA09D0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA09D0_lobby_task.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -75,7 +75,7 @@ typedef struct {
     u8 unk9E1A;
 } Menu;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern char *D_09B22D70_lobby_task;
 extern char *D_09B23690_lobby_task;
@@ -95,14 +95,14 @@ extern void func_09AA0FA0_lobby_task(Menu *);
 /* Input of the list: 0 accepted, 1 refused, 2 nothing, 3 cancelled. */
 s32 func_09AA09D0_lobby_task(Menu *arg0) {
     Entry *e = &arg0->unk10[arg0->unk40];
-    u16 pad = func_0884FB6C(D_089CC438);
+    u16 pad = func_0884FB6C((char *)D_089CC438);
     s16 n = func_09A80160_lobby_task(arg0);
     s32 old = arg0->unk40;
     u8 tens;
     u8 ones;
 
     func_09A85510_lobby_task(arg0);
-    if ((u8)func_09A85AF8_lobby_task(arg0) == 1 && *(s8 *)(D_089CC438 + 0x6ADDE) == 0) {
+    if ((u8)func_09A85AF8_lobby_task(arg0) == 1 && D_089CC438->unk6ADDE == 0) {
         return 2;
     }
     if (pad & 0x2000) {
@@ -171,9 +171,9 @@ s32 func_09AA09D0_lobby_task(Menu *arg0) {
             arg0->unk3A = (arg0->unk3A + arg0->unk34 - 1) % arg0->unk34;
             func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 1);
         }
-    } else if ((pad & 1) || *(s8 *)(D_089CC438 + 0x6ADDE) != 0) {
+    } else if ((pad & 1) || D_089CC438->unk6ADDE != 0) {
         if (arg0->unk29 == 1 && e->unk8 != 2 && !(arg0->unk4C & 0x10) && (u8)func_09A85B68_lobby_task(arg0) == 1) {
-            if (*(s8 *)(D_089CC438 + 0x6ADDE) == 0) {
+            if (D_089CC438->unk6ADDE == 0) {
                 if (arg0->unk2B == 1 && arg0->unk2C == 0) {
                     func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 0x13);
                     arg0->unk2C++;

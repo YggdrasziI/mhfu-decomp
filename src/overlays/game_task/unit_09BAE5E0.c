@@ -1,6 +1,7 @@
 /* unit_09BAE5E0: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BAE5E0_game_task.
  */
+#include "unk_game.h"
 #include "unk_objects.h"
 
 typedef unsigned char u8;
@@ -16,7 +17,7 @@ typedef struct Range {
     f32 hi;
 } Range;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern s32 func_08864408(f32, char *, s32);
 extern void func_09CB1C58(f32, UnkObj_A *, s32);
@@ -112,7 +113,7 @@ void func_09BAE5E0_game_task(UnkObj_A *p, s32 kind, s32 mode) {
         break;
     case 3:
     default:
-        if ((s32)(p->unk1E6 == *(u8 *)(D_089CC438 + 0x28)) == 1) {
+        if ((s32)(p->unk1E6 == D_089CC438->unk28) == 1) {
             if (p->unk1D7 == 0) {
                 p->unk1D7 = 0x3C;
                 func_09CB1C58(1.0f, p, 0xB);

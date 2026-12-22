@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09C4D750_game_sub. Owns its jump
  * table at 0x09CF98B8 (11 words).
  */
+#include "unk_game.h"
 
 /* func_09C4D750_game_sub: timed events of an object by its mode byte at
  * +0x1E8 (jump table) then by its action id at +0x324. Each inner switch
@@ -43,7 +44,7 @@ typedef struct Obj {
 } Obj;
 
 extern s32 D_08A62D8C;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern s32 D_09CD3890_game_sub[3];
 extern s32 D_09CD389C_game_sub[3];
@@ -249,7 +250,7 @@ void func_09C4D750_game_sub(Obj *o) {
             func_09C55F28_game_sub(o, 0x80, 3);
             break;
         case 0x57B:
-            if (func_08851F20(D_089CC438, o->u1E6) == 0x185) {
+            if (func_08851F20((char *)D_089CC438, o->u1E6) == 0x185) {
                 func_09C55950_game_sub(o, 4, func_0888553C(D_08A62D8C, 0x23, 3, 0x23, 3), 0);
             } else {
                 func_09C55950_game_sub(o, 4, func_0888553C(D_08A62D8C, 0x26, 3, 0x26, 3), 0);
@@ -262,7 +263,7 @@ void func_09C4D750_game_sub(Obj *o) {
             func_09C55950_game_sub(o, 0x26, 6, 0);
             break;
         case 0x57C:
-            if (func_08851F20(D_089CC438, o->u1E6) == 0x185) {
+            if (func_08851F20((char *)D_089CC438, o->u1E6) == 0x185) {
                 func_09C55950_game_sub(o, 0x1A, 0x25, 0);
             }
             func_09C55950_game_sub(o, 0xC0, func_0888553C(D_08A62D8C, 0x26, 3, 0x26, 3), 0);
@@ -292,7 +293,7 @@ void func_09C4D750_game_sub(Obj *o) {
             func_09C55F28_game_sub(o, 0x30, 0);
             break;
         case 0x57E:
-            if (func_08851F20(D_089CC438, o->u1E6) == 0x185) {
+            if (func_08851F20((char *)D_089CC438, o->u1E6) == 0x185) {
                 func_09C55950_game_sub(o, 0x14, 0x23, 0);
             } else {
                 func_09C55950_game_sub(o, 0x14, 0x26, 0);
@@ -649,7 +650,7 @@ void func_09C4D750_game_sub(Obj *o) {
         case 0x57D:
         case 0x57E:
         case 0x57F:
-            if (func_08851F20(D_089CC438, o->u1E6) == 0x186) {
+            if (func_08851F20((char *)D_089CC438, o->u1E6) == 0x186) {
                 if ((u8)func_088D27F4(o) == 1) {
                     func_09C55950_game_sub(o, 0xF, 0x2C, 0);
                 } else {
@@ -682,7 +683,7 @@ void func_09C4D750_game_sub(Obj *o) {
         case 0x579:
         case 0x57A:
         case 0x57B:
-            if (func_08851F20(D_089CC438, o->u1E6) == 0x186) {
+            if (func_08851F20((char *)D_089CC438, o->u1E6) == 0x186) {
                 func_09C55950_game_sub(o, 0xF, 0x25, 0);
             }
             func_09C55950_game_sub(o, 0x1E, 5, 0);
@@ -699,7 +700,7 @@ void func_09C4D750_game_sub(Obj *o) {
             func_09C55950_game_sub(o, 0x68, 4, 0);
             break;
         case 0x580:
-            if (func_08851F20(D_089CC438, o->u1E6) == 0x186) {
+            if (func_08851F20((char *)D_089CC438, o->u1E6) == 0x186) {
                 func_09C55950_game_sub(o, 0xF, 0x25, 0);
             }
             func_09C55950_game_sub(o, 0x1E, 5, 0);
@@ -711,7 +712,7 @@ void func_09C4D750_game_sub(Obj *o) {
             break;
         case 0x581:
         case 0x582:
-            if (func_08851F20(D_089CC438, o->u1E6) == 0x186) {
+            if (func_08851F20((char *)D_089CC438, o->u1E6) == 0x186) {
                 func_09C55950_game_sub(o, 0xF, 0x25, 0);
             }
             func_09C55950_game_sub(o, 0x1E, 5, 0);
@@ -1505,7 +1506,7 @@ void func_09C4D750_game_sub(Obj *o) {
             func_09C55950_game_sub(o, 0x22, 0xC, 0);
             func_09C55830_game_sub(o, 0x22, 0x36);
             if ((s32)((*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 1) {
-                if ((u8)D_089CC438[0x28] != (func_08866284(o) & 0xF)) {
+                if (D_089CC438->unk28 != (func_08866284(o) & 0xF)) {
                     func_09C55830_game_sub(o, 0x20, 0x9A);
                 } else {
                     func_09C55830_game_sub(o, 0x20, 0x3F);

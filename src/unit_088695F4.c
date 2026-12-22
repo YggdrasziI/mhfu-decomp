@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef unsigned short u16;
@@ -23,7 +23,7 @@ typedef struct Entry {
 } Entry;
 
 extern Entry D_089A609C[];
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 static inline void vec_set(Vec *dst, float x, float y, float z, float w) {
     float *px = &x;
@@ -64,7 +64,7 @@ void func_088695F4(void *arg0, f32 *out, f32 *pos) {
     vec_set(&base, pos[0], pos[1], pos[2], 1.0f);
     n = 0;
     for (i = 0; i < 0x172; i++, e++) {
-        if (e->id == *(u16 *)(D_089CC438 + 0x6AF0E)) {
+        if (e->id == D_089CC438->unk6AF0E) {
             vec_set(&v, e->x, e->y, e->z, 1.0f);
             if (vec_dist2(&base, &v) <= pos[3] * pos[3]) {
                 out[0] = v.x;

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CA79F0_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09CA79F0_game_sub (game_sub.ovl, ULES01213)
  *
@@ -84,7 +85,7 @@ static inline void vec_add(Vec *b, Vec *dst, Vec *a) {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_09D19760_game_sub;
 u16 func_088900C4(char *, s32);
@@ -105,7 +106,7 @@ void func_09CA79F0_game_sub(Obj *p) {
     }
     func_09C56DF8_game_sub(p->rec, p);
     p->b41 = 1;
-    p->h60 = *(u16 *)(D_089CC438 + 0x6AF0E);
+    p->h60 = D_089CC438->unk6AF0E;
     switch (p->h60) {
     case 0xD:
         p->h62 = 0xD;

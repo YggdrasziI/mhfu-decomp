@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_0881CB2C: 0x0881CB2C-0x0881DB5C (ULES01213)
  *
@@ -40,7 +41,7 @@ typedef struct Name8 {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62D90;
 extern s32 D_08A62D8C;
 extern char *D_08A62C50;
@@ -74,7 +75,7 @@ extern void func_08834548(char *);
 
 u16 func_0881CB2C(char *arg0, u16 pad) {
     char *w = *(char **)(arg0 + 0x530);
-    Pair *tbl = func_08856884(D_089CC438, 0);
+    Pair *tbl = func_08856884((char *)D_089CC438, 0);
     u8 ok;
 
     if (*(u8 *)(arg0 + 0x1207) != 0) {
@@ -250,13 +251,13 @@ u16 func_0881CB2C(char *arg0, u16 pad) {
                     break;
                 }
                 *(s16 *)(arg0 + 0x5FC) = 1;
-                if ((bool)(*(s32 *)(D_089CC438 + 0x6AF14) & 1) == 1) {
+                if ((bool)(D_089CC438->unk6AF14 & 1) == 1) {
                     func_0881C2E4(arg0, (u8 *)(arg0 + 0x587), pad, 3);
                 } else if (pad & 0x10) {
                     if (--*(s8 *)(arg0 + 0x587) < 0) {
                         *(s8 *)(arg0 + 0x587) = 3;
                     }
-                    if (*(s8 *)(arg0 + 0x587) == *(u8 *)(D_089CC438 + 0x28)) {
+                    if (*(s8 *)(arg0 + 0x587) == D_089CC438->unk28) {
                         *(s8 *)(arg0 + 0x587) = *(s8 *)(arg0 + 0x587) - 1;
                     }
                     if (*(s8 *)(arg0 + 0x587) < 0) {
@@ -267,7 +268,7 @@ u16 func_0881CB2C(char *arg0, u16 pad) {
                     if (++*(s8 *)(arg0 + 0x587) > 3) {
                         *(s8 *)(arg0 + 0x587) = 0;
                     }
-                    if (*(s8 *)(arg0 + 0x587) == *(u8 *)(D_089CC438 + 0x28)) {
+                    if (*(s8 *)(arg0 + 0x587) == D_089CC438->unk28) {
                         *(s8 *)(arg0 + 0x587) = *(s8 *)(arg0 + 0x587) + 1;
                     }
                     if (*(s8 *)(arg0 + 0x587) > 3) {
@@ -276,8 +277,8 @@ u16 func_0881CB2C(char *arg0, u16 pad) {
                     func_08883988(D_08A62D8C, 0, 0x17, 0, 0, 0, 0, 0, 0);
                 }
                 if (pad & 0x4000) {
-                    if ((bool)(*(s32 *)(D_089CC438 + 0x6AF14) & 1) == 0) {
-                        ok = *(u8 *)((char *)(*(u8 *)(arg0 + 0x587) * 0x8C) + (s32)D_089CC438 + 0x30) != 0;
+                    if ((bool)(D_089CC438->unk6AF14 & 1) == 0) {
+                        ok = *(u8 *)((char *)(*(u8 *)(arg0 + 0x587) * 0x8C) + (s32)(char *)D_089CC438 + 0x30) != 0;
                     } else {
                         char *e = func_0883B3D4(arg0, *(s8 *)(arg0 + 0x587));
                         if (e == 0 || *(u8 *)(e + 0xBF) == 5) {
@@ -291,7 +292,7 @@ u16 func_0881CB2C(char *arg0, u16 pad) {
                         *(u16 *)(w + 0x5CA) = tbl[*(u8 *)(arg0 + 0x586)].a;
                         *(s16 *)(w + 0x5CC) = *(u8 *)(arg0 + 0x58A);
                         *(s32 *)(w + 0x614) |= 0x40;
-                        if ((bool)(*(s32 *)(D_089CC438 + 0x6AF14) & 1) != 0) {
+                        if ((bool)(D_089CC438->unk6AF14 & 1) != 0) {
                             char *e = func_0883B3D4(arg0, *(s8 *)(arg0 + 0x587));
                             *(Name8 *)(w + 0x5CE) = *(Name8 *)e;
                             func_0889D3FC(D_09A0B544, e, tbl[*(u8 *)(arg0 + 0x586)].a, *(u8 *)(arg0 + 0x58A));
@@ -345,7 +346,7 @@ u16 func_0881CB2C(char *arg0, u16 pad) {
                 }
                 if (pad & 0x2000) {
                     pad &= ~0x2000;
-                    if (func_08856884(D_089CC438, *(u8 *)(arg0 + 0x586))->b != 1 &&
+                    if (func_08856884((char *)D_089CC438, *(u8 *)(arg0 + 0x586))->b != 1 &&
                         func_0885C580(D_08A62C50, *(u8 *)(arg0 + 0x586))[3] != 0xFF) {
                         *(u8 *)(arg0 + 0x589) = 0;
                         func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);
@@ -381,7 +382,7 @@ u16 func_0881CB2C(char *arg0, u16 pad) {
                     r = &tbl[*(u8 *)(arg0 + 0x595)];
                     r->a = ta;
                     r->b = tb;
-                    if ((bool)(*(s32 *)(D_089CC438 + 0x6AF14) & 1) == 0) {
+                    if ((bool)(D_089CC438->unk6AF14 & 1) == 0) {
                         if (*(u8 *)(arg0 + 0x586) == *(u8 *)(w + 0x686)) {
                             *(s16 *)(w + 0x686) = *(u8 *)(arg0 + 0x595);
                         } else if (*(u8 *)(arg0 + 0x595) == *(u8 *)(w + 0x686)) {
@@ -409,7 +410,7 @@ u16 func_0881CB2C(char *arg0, u16 pad) {
         break;
     case 3:
         if ((bool)(*(s32 *)(w + 0x614) & 8) != 0) {
-            if ((bool)(*(s32 *)(D_089CC438 + 0x6AF14) & 1) == 0) {
+            if ((bool)(D_089CC438->unk6AF14 & 1) == 0) {
                 func_088490C8(arg0);
             } else {
                 func_08834548(arg0);

@@ -3,6 +3,7 @@
  * Owns the pointer to member at 0x09B036D0 ({0, -1, func_09A6CF80_lobby_task}).
  * Owns the pointer to member at 0x09B036E0 ({0, -1, func_09A78518_lobby_task}).
  */
+#include "unk_game.h"
 
 /* Leaves the current area: fades, waits for the pending loads, removes the other players, then
  * places the player in the next area. */
@@ -39,7 +40,7 @@ typedef void (C::*PMF)();
 extern "C" {
 extern char *D_089CC01C;
 extern V *D_089CC434;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C5C;
 extern char *D_08A62D8C;
 extern char *D_08A62D90;
@@ -94,11 +95,11 @@ extern "C" void func_09A71338_lobby_task(char *arg0) {
     if (online() && *(u8 *)(D_09A1FDDC + 0xD) != 0) {
         *(u8 *)(D_09A0B544 + 0x1AFC) = 1;
     }
-    o = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+    o = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     switch (STATE(arg0)) {
     case 0:
         func_088854D0(D_08A62D8C, 1, 10, 0);
-        func_088807CC(D_08A62D8C, *(u16 *)(D_089CC438 + 0x6AF0E));
+        func_088807CC(D_08A62D8C, D_089CC438->unk6AF0E);
         func_08882B58(D_08A62D8C, 0, 4);
         *(s32 *)(o + 0x10F8) &= ~1;
         func_08865ADC(o, 0, 0, 0);
@@ -121,7 +122,7 @@ extern "C" void func_09A71338_lobby_task(char *arg0) {
         break;
     case 3:
         for (i = 1, off = 0x8C; i < 6; i++, off += 0x8C) {
-            *(u8 *)(D_089CC438 + off + 0x30) = 0;
+            *(u8 *)((char *)D_089CC438 + off + 0x30) = 0;
             func_088DB534(D_09A4F0C4, i);
         }
         func_09A7C898_lobby_task(D_09B23690_lobby_task);
@@ -151,8 +152,8 @@ extern "C" void func_09A71338_lobby_task(char *arg0) {
                     func_088DDF50(D_09A4F0D0, 0);
                 }
             }
-            *(u16 *)(D_089CC438 + 0x6AF0E) = *(u16 *)(arg0 + 0x3C);
-            *(u16 *)(D_09A4F060 + 0x288) = *(u16 *)(D_089CC438 + 0x6AF0E);
+            D_089CC438->unk6AF0E = *(u16 *)(arg0 + 0x3C);
+            *(u16 *)(D_09A4F060 + 0x288) = D_089CC438->unk6AF0E;
             func_09A79200_lobby_task(D_08A62D90);
             STATE(arg0) = 0;
             {

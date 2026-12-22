@@ -1,6 +1,8 @@
 /* unit_09AA4960: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA4960_lobby_task.
  */
+#include "unk_game.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -53,7 +55,7 @@ typedef struct {
     u8 unk9E1A;            /* 0x9E1A */
 } Shop;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern char *D_09B22D70_lobby_task;
 extern char *D_09B23690_lobby_task;
@@ -72,12 +74,12 @@ extern void func_09AA4E38_lobby_task(Shop *);
 
 s32 func_09AA4960_lobby_task(Shop *o) {
     Entry *e = &o->list[o->idx];
-    u16 pad = func_0884FB6C(D_089CC438);
+    u16 pad = func_0884FB6C((char *)D_089CC438);
     s32 old = o->idx;
 
     func_09A85510_lobby_task(o);
     if ((u8)func_09A85AF8_lobby_task(o) == 1) {
-        if (*(s8 *)(D_089CC438 + 0x6ADDE) == 0) {
+        if (D_089CC438->unk6ADDE == 0) {
             return 2;
         }
     }
@@ -136,9 +138,9 @@ s32 func_09AA4960_lobby_task(Shop *o) {
                 o->flags |= 0x20;
             }
         }
-    } else if ((pad & 1) || *(s8 *)(D_089CC438 + 0x6ADDE) != 0) {
+    } else if ((pad & 1) || D_089CC438->unk6ADDE != 0) {
         if (o->count != 0 && e->state != 2 && !(o->flags & 0x10) && (u8)func_09A85B68_lobby_task(o) == 1) {
-            if (*(s8 *)(D_089CC438 + 0x6ADDE) == 0) {
+            if (D_089CC438->unk6ADDE == 0) {
                 if (o->unk2B == 1 && o->unk2C == 0) {
                     func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 0x13);
                     o->unk2C++;

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A65130_game_task.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -24,7 +25,7 @@ typedef struct {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62D8C;
 extern Pair D_09CE4848[];
 
@@ -37,7 +38,7 @@ void func_09A65130_game_task(Task *o, u16 id) {
     s32 r;
 
     o->w24 = 0;
-    switch (*(u16 *)(D_089CC438 + 0x6AF0E)) {
+    switch (D_089CC438->unk6AF0E) {
     case 1:
         if (!(o->flags & 4)) {
             o->w24 = 7;

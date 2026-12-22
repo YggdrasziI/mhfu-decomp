@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -16,7 +17,7 @@ typedef struct {
 } State;
 
 extern char *D_089CBBE4;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 func_0888D708(char *);
 extern u8 func_0888A73C(char *, State *);
 
@@ -34,7 +35,7 @@ void func_0888A668(char *arg0, State *arg1) {
     if (arg1->unk0 == 0) {
         arg1->unk0++;
         arg1->unk8 = *(s32 *)(p + 0x554);
-        if (*(u16 *)(D_089CC438 + 0x6AF0E) != 0x4B) {
+        if (D_089CC438->unk6AF0E != 0x4B) {
             *(s32 *)(arg0 + 0x88) = 0x3F75BE0B;
         } else {
             *(s32 *)(arg0 + 0x88) = 0x3F5F66F3;

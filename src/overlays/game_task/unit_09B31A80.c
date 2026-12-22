@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B31A80_game_task.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned short u16;
@@ -13,13 +13,13 @@ typedef struct Pair {
     u16 b;
 } Pair;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u16 D_09CE4808[];
 extern Pair D_09BF4628_game_task[];
 extern Pair D_09BF4638_game_task[];
 
 u16 func_09B31A80_game_task(s32 unused, u16 r) {
-    s32 idx = *(u8 *)(D_089CC438 + 0x6AF10);
+    s32 idx = D_089CC438->unk6AF10;
     u16 k = D_09CE4808[idx];
     u16 total;
     Pair *tbl;

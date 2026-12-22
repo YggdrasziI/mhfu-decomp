@@ -4,6 +4,7 @@
  *
  * C++: the code only matches when compiled as C++.
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -12,7 +13,7 @@ typedef int s32;
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s16 func_08826734(s32, s32);
 
 s32 func_0881C884(char *arg0) {
@@ -23,9 +24,9 @@ s32 func_0881C884(char *arg0) {
     *(s8 *)(arg0 + 0x589) = 0;
     *(s8 *)(arg0 + 0x588) = 0;
     *(s8 *)(arg0 + 0x587) = 0;
-    if (((bool) (*(s32 *)(D_089CC438 + 0x6AF14) & 1) == 0)) {
+    if (((bool) (D_089CC438->unk6AF14 & 1) == 0)) {
         temp_v1 = *(s8 *)(arg0 + 0x587);
-        if (temp_v1 == *(u8 *)(D_089CC438 + 0x28)) {
+        if (temp_v1 == D_089CC438->unk28) {
             *(s8 *)(arg0 + 0x587) = (s8) (temp_v1 + 1);
         }
     }

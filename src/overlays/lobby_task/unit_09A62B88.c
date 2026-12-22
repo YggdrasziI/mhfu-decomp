@@ -1,6 +1,7 @@
 /* unit_09A62B88: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A62B88_lobby_task.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef signed char s8;
@@ -39,7 +40,7 @@ typedef struct {
 } Box;
 
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern s32 D_09B22D70_lobby_task;
 extern char D_09B02C48_lobby_task[];
@@ -89,13 +90,13 @@ void func_09A62B88_lobby_task(char *arg0) {
         sprintf(buf, D_09B02C48_lobby_task,
                       func_09A7B7C0_lobby_task(D_09B22D70_lobby_task, D_09B01B04_lobby_task));
         func_0882FA24(&box, (char *)&st, buf, 0, 0);
-        box.h24 = func_08853004(D_089CC438, buf, box.x + (box.w / 2), 0xE);
+        box.h24 = func_08853004((char *)D_089CC438, buf, box.x + (box.w / 2), 0xE);
         func_0882F580(D_089CBBEC, &box, buf, *(u8 *)(arg0 + 0x9), 0xFF, 5);
         y = box.hE;
         for (i = 0; i < *(u8 *)(arg0 + 0xA); i++) {
             u8 *p = (u8 *)(arg0 + i + 0x40);
 
-            func_08890E38(D_08A631A8, *p == *(u8 *)(D_089CC438 + 0x6A5EB) ? 5 : 0);
+            func_08890E38(D_08A631A8, *p == D_089CC438->unk6A5EB ? 5 : 0);
             func_08891474(D_08A631A8, (s16)box.hC, y,
                           func_09A7B7C0_lobby_task(D_09B22D70_lobby_task, D_09B01BE0_lobby_task[*p]));
             y += box.h10;

@@ -1,6 +1,8 @@
 /* unit_09AC2CE0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AC2CE0_lobby_task.
  */
+#include "unk_game.h"
+
 /* Villager event scene: enters, walks to a point, leaves, comes back. */
 #pragma optimize_for_size off
 
@@ -211,7 +213,7 @@ static inline void set_state(char *scene, s32 state) {
     *(s32 *)(scene + 8) = state;
 }
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern s32 D_08A62D8C;
 extern char *D_09CFBBF0;
@@ -233,7 +235,7 @@ extern void func_09ABD108_lobby_task(Npc *, s32, s32, s32, s32);
 extern void func_09ABD158_lobby_task(Npc *, s32, s32, s32, s32);
 
 void func_09AC2CE0_lobby_task(Npc *p) {
-    Npc *pl = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+    Npc *pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
 
     if (*(s32 *)(D_09CFBBF0 + 8) == 2) {
         p->pos.x = 12338.8f;

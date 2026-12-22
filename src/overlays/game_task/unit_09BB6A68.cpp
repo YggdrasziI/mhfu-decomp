@@ -1,6 +1,7 @@
 /* unit_09BB6A68: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BB6A68_game_task.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -16,12 +17,12 @@ typedef unsigned short u16;
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u8 D_08960BA7[][28];
 extern u8 func_088D6A1C(char *, s32);
 
 static inline bool is_self(char *p) {
-    return U16(p, 0x1E6) == U8(D_089CC438, 0x28);
+    return U16(p, 0x1E6) == D_089CC438->unk28;
 }
 
 static inline u8 limit(char *p) {

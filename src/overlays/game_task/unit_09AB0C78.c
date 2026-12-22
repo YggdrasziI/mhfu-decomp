@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AB0C78_game_task.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -14,7 +14,7 @@ typedef float f32;
 
 extern s32 *D_089CC000;
 extern s32 D_089CBFFC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C58;
 
 extern u8 func_08862748(s32, s32);
@@ -76,7 +76,7 @@ void func_09AB0C78_game_task(char *o) {
                         e[3] = 0;
                         break;
                     }
-                } else if (*(u16 *)(D_089CC438 + 0x1C) & 1) {
+                } else if (D_089CC438->unk1C & 1) {
                     switch (i) {
                     case 7:
                         e[3] = 0;

@@ -9,10 +9,11 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
+#include "unk_game.h"
 #include "unk_objects.h"
 #include "unk_records.h"
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09C18FD0;
 extern UnkRec1D0_A D_09BB89B0[];
 extern char D_09D2DB80_em17[];
@@ -62,10 +63,10 @@ void func_09D22C00_em17(UnkObj_A *p, s32 idx) {
         }
         break;
     case 2:
-        if (window(p, 64.0f, 88.0f) && (*(u16 *)(D_089CC438 + 0x1C) & 3) == 0) {
+        if (window(p, 64.0f, 88.0f) && (D_089CC438->unk1C & 3) == 0) {
             func_09C8A430(p->unk220 / D_09BB89B0[p->unk1E8].unk40[0], p, 0x1A, 0);
         }
-        if (window(p, 208.0f, 268.0f) && (*(u16 *)(D_089CC438 + 0x1C) & 3) == 0) {
+        if (window(p, 208.0f, 268.0f) && (D_089CC438->unk1C & 3) == 0) {
             func_09C8A430(p->unk220 / D_09BB89B0[p->unk1E8].unk40[0], p, 0x1A, 1);
         }
         if (func_08864348(136.0f, p->unk80, 0) != 0) {

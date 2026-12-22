@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09D2C380_em54.
  * Same code as func_09D2A508_em01 (src/overlays/em01/unit_09D2A508.c) with other symbols and constants.
  */
+#include "unk_game.h"
+
 /* func_09D2C380_em54 (em01.ovl, ULES01213) */
 
 typedef int s32;
@@ -9,7 +11,7 @@ typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u16 D_09CE4808[];
 
 extern void func_09D2A898_em54(char *self);
@@ -25,7 +27,7 @@ void func_09D2C380_em54(char *self) {
     *(u8 *)(self + 0x460) = *(u8 *)(self + 0x298);
     *(u8 *)(self + 0x461) = *(u8 *)(self + 0x299);
     if (*(u8 *)(self + 0x298) == 2 && *(u8 *)(self + 0x299) == 10) {
-        u8 idx = *(u8 *)(D_089CC438 + 0x6AF10);
+        u8 idx = D_089CC438->unk6AF10;
         u16 k = D_09CE4808[idx];
         k = (k != 0xFFFF) ? k : idx;
         switch (k) {

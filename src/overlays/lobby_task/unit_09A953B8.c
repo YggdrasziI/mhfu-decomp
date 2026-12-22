@@ -1,6 +1,7 @@
 /* unit_09A953B8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A953B8_lobby_task.
  */
+#include "unk_game.h"
 
 /* Draws the money window. */
 
@@ -11,7 +12,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern char *D_08A631A8;
 extern char *D_08A631A0;
@@ -37,13 +38,13 @@ void func_09A953B8_lobby_task(char *arg0) {
     func_0882DCA8(D_089CBBEC, 0x168, 0, 0x70, 0x18, 0xFF);
     switch (*(s32 *)(D_08A631A0 + 0xF7A574)) {
     case 2:
-        func_08891474(D_08A631A8, 0x18C, 6, D_09B04DB8_lobby_task, *(s32 *)(D_089CC438 + 0x696E8));
+        func_08891474(D_08A631A8, 0x18C, 6, D_09B04DB8_lobby_task, D_089CC438->unk696E8);
         break;
     case 5:
-        func_08891474(D_08A631A8, 0x18C, 6, D_09B04DC0_lobby_task, *(s32 *)(D_089CC438 + 0x696E8));
+        func_08891474(D_08A631A8, 0x18C, 6, D_09B04DC0_lobby_task, D_089CC438->unk696E8);
         break;
     default:
-        func_08891474(D_08A631A8, 0x18C, 6, D_09B04DC8_lobby_task, *(s32 *)(D_089CC438 + 0x696E8));
+        func_08891474(D_08A631A8, 0x18C, 6, D_09B04DC8_lobby_task, D_089CC438->unk696E8);
         break;
     }
 }

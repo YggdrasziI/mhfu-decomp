@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AAACC0_game_task.
  */
+#include "unk_game.h"
 #include "unk_objects.h"
 
 /* func_09AAACC0_game_task: for the local player's object, picks the next
@@ -13,19 +14,19 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 extern s32 func_0884FA5C(char *, s32);
 extern void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
 
 void func_09AAACC0_game_task(UnkObj_A *p) {
-    if ((s32)(p->unk1E6 == *(u8 *)(D_089CC438 + 0x28)) != 0) {
+    if ((s32)(p->unk1E6 == D_089CC438->unk28) != 0) {
         if (p->unk298 != 0) {
             func_09A677F8_game_task(p, 0, 4, 0);
             return;
         }
-        if ((u8)func_0884FA5C(D_089CC438, 1) == 1) {
+        if ((u8)func_0884FA5C((char *)D_089CC438, 1) == 1) {
             func_09A677F8_game_task(p, 0, 4, 0);
         } else {
             switch (p->unk299) {

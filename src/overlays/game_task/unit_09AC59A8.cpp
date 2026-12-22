@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AC59A8_game_task.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 #pragma opt_strength_reduction off
 
@@ -85,7 +85,7 @@ struct Obj {
 extern "C" {
 
 extern s32 D_08A62C7C;
-extern u8 *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u8 *D_09C121B0_game_task;
 
 extern void func_08872FB8(s32, Obj *);
@@ -124,7 +124,7 @@ void func_09AC59A8_game_task(Obj *p) {
     if (((W(p, 0x638) & 2) != 0) == 1) {
         g = D_09C121B0_game_task;
         if (g[0x1278] != 0 && UH(p, 0x1E6) == W(g, 0x127C)) {
-            if (D_089CC438[0x28] == W(g, 0x1280)) {
+            if (D_089CC438->unk28 == W(g, 0x1280)) {
                 B(p, 0x6DB) = 1;
             } else {
                 B(p, 0x6DB) = 0;
@@ -132,7 +132,7 @@ void func_09AC59A8_game_task(Obj *p) {
             D_09C121B0_game_task[0x1278] = 0;
         } else {
             B(p, 0x6DC) = 0;
-            if (D_089CC438[0x28] == B(p, 0x6DC)) {
+            if (D_089CC438->unk28 == B(p, 0x6DC)) {
                 B(p, 0x6DB) = 1;
             } else {
                 B(p, 0x6DB) = 0;

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B02FE8_game_task.
  */
+#include "unk_game.h"
 
 /* func_09B02FE8_game_task: sets the halfword at +0x2BA to 5, calls
  * func_09B04AD0_game_task(0.6f) when the low two bits of the halfword at
@@ -33,7 +34,7 @@ struct Obj {
 };
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 void func_09B04AD0_game_task(f32 a);
 void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
 
@@ -43,7 +44,7 @@ void func_09B02FE8_game_task(Obj *obj) {
     u8 k;
 
     *(u16 *)(b + 0x2BA) = 5;
-    if ((*(u16 *)(D_089CC438 + 0x1C) & 3) == 0) {
+    if ((D_089CC438->unk1C & 3) == 0) {
         func_09B04AD0_game_task(0.6f);
     }
     switch (*(u8 *)(b + 0x1D5)) {

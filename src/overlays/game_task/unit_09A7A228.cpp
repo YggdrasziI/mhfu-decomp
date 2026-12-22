@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A7A228_game_task.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 /* func_09A7A228_game_task: twelve-step state machine on the byte at
  * +0x120C (jump table). Names and structures are hypotheses read from the
@@ -246,7 +246,7 @@ static inline void mtx_rot(Mtx *m, s32 x, s32 y, s32 z) {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09D1A060;
 
 extern void func_09A75930_game_task(Obj *, s32, s32, s32);
@@ -451,7 +451,7 @@ void func_09A7A228_game_task(Obj *o) {
         v.x = zero;
         v.y = 10.0f * o->f220;
         v.z = zero;
-        k = *(u16 *)(D_089CC438 + 0x1C) % 90;
+        k = D_089CC438->unk1C % 90;
         if (k == 0 || k == 10 || k == 20) {
             func_09C60E48(o, 4, 10, &v, 0.6f * o->f220);
         }

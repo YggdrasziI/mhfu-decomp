@@ -1,6 +1,8 @@
 /* unit_09A77F68: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A77F68_lobby_task.
  */
+#include "unk_game.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
@@ -11,7 +13,7 @@ typedef struct { f32 v[3]; } F3;
 
 extern char *D_089CBBE4;
 extern char *D_089CC01C;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62D8C;
 extern char *D_08A62D90;
 extern s32 D_09A4F0C4;
@@ -61,7 +63,7 @@ void func_09A77F68_lobby_task(char *arg0) {
     case 0:
         if ((u8)func_08881970(D_08A62D8C) == 0) {
             func_0884D790(D_089CC01C, 0x10, 0);
-            func_09C9A010(func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28)));
+            func_09C9A010(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
             *(s32 *)D_09B22D70_lobby_task = 0x36;
             *(s8 *)(D_09B22D70_lobby_task + 8) = 1;
             func_08813560(D_089CBBE4, func_09C2AB58(D_09CFBBF0) + 0x60, 0, 0);
@@ -99,7 +101,7 @@ void func_09A77F68_lobby_task(char *arg0) {
     case 3:
         if (busy() == 0) {
             func_08813DAC(D_089CBBE4);
-            *(u16 *)(D_089CC438 + 0x6A2E6) |= (u16)(1 << func_09C2AB58(D_09CFBBF0));
+            D_089CC438->unk6A2E6 |= (u16)(1 << func_09C2AB58(D_09CFBBF0));
             *(s32 *)(arg0 + 0x1C) = *(s32 *)(arg0 + 0x1C) + 1;
         }
         break;

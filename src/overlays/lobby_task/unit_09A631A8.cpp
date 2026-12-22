@@ -1,6 +1,7 @@
 /* unit_09A631A8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A631A8_lobby_task.
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -17,7 +18,7 @@ typedef void (C::*PMF)();
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62D8C;
 extern s32 D_08A62C6C;
 extern s32 D_08A62C74;
@@ -41,7 +42,7 @@ static inline void toggle(char *arg0, s32 on) {
 
 void func_09A631A8_lobby_task(char *arg0) {
     if (D_08A62C74 & 0x10) {
-        s8 *cur = (s8 *)(D_089CC438 + 0x6AF0A);
+        s8 *cur = (s8 *)((char *)D_089CC438 + 0x6AF0A);
 
         if (*cur == 0) {
             *cur = *(s8 *)(D_09A0B544 + 0xEE0) / 2 - 1;
@@ -53,7 +54,7 @@ void func_09A631A8_lobby_task(char *arg0) {
         func_08883988(D_08A62D8C, 0, 0x17, 0, 0, 0, 0, 0, 0);
     } else if (D_08A62C74 & 0x40) {
         s32 n = *(s8 *)(D_09A0B544 + 0xEE0);
-        s8 *cur = (s8 *)(D_089CC438 + 0x6AF0A);
+        s8 *cur = (s8 *)((char *)D_089CC438 + 0x6AF0A);
         s32 c = *cur;
 
         if (c == n / 2 - 1) {
@@ -67,7 +68,7 @@ void func_09A631A8_lobby_task(char *arg0) {
     } else if (D_08A62C74 & 0xA0) {
         /* volatile keeps the load of D_09A0B544 first */
         s32 n = *(volatile s8 *)(D_09A0B544 + 0xEE0);
-        s8 *cur = (s8 *)(D_089CC438 + 0x6AF0A);
+        s8 *cur = (s8 *)((char *)D_089CC438 + 0x6AF0A);
 
         if (*cur < n / 2) {
             *cur += (s8)(n / 2);
@@ -98,7 +99,7 @@ void func_09A631A8_lobby_task(char *arg0) {
         }
         func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);
     }
-    func_09A78F30_lobby_task(D_09A0FDC4, *(s8 *)(D_089CC438 + 0x6AF0A));
+    func_09A78F30_lobby_task(D_09A0FDC4, D_089CC438->unk6AF0A);
 }
 
 }

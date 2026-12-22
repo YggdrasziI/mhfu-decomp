@@ -1,3 +1,4 @@
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 /* unit_09A90858: module lobby_task (ULES01213)
@@ -56,7 +57,7 @@ extern u16 D_09B04DE4_lobby_task;
 extern u16 D_089ACC04[];
 extern u16 D_089ACC44[];
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern char *D_09B22D70_lobby_task;
 extern char *D_09B23820_lobby_task;
@@ -96,17 +97,17 @@ void func_09A90858_lobby_task(char *self) {
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     func_08890E38(D_08A631A8, 0);
     func_0882DCA0(D_089CBBEC, D_09B04BF0_lobby_task, D_09B04BF2_lobby_task, D_09B04BF4_lobby_task, D_09B04BF6_lobby_task, 0xFF);
-    func_08891474(D_08A631A8, D_09B04BF8_lobby_task, D_09B04BFA_lobby_task, D_09B04C00_lobby_task, *(s32 *)(D_089CC438 + 0x696F0));
+    func_08891474(D_08A631A8, D_09B04BF8_lobby_task, D_09B04BFA_lobby_task, D_09B04C00_lobby_task, D_089CC438->unk696F0);
     func_09A91220_lobby_task(self, rec);
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     str = TXT(D_09B05228_lobby_task[kind]);
     x = D_09B04ABC_lobby_task;
-    x = func_08853004(D_089CC438, str, (s16)(x + D_09B04AC0_lobby_task / 2), 0xE);
+    x = func_08853004((char *)D_089CC438, str, (s16)(x + D_09B04AC0_lobby_task / 2), 0xE);
     y = D_09B04B5A_lobby_task;
     DRAW(x, y, D_09B03EB8_lobby_task[kind], str);
     str = func_09A8F9C8_lobby_task(self, 0);
     x = D_09B04ABC_lobby_task;
-    x = func_08853004(D_089CC438, str, (s16)(x + D_09B04AC0_lobby_task / 2), 0xE);
+    x = func_08853004((char *)D_089CC438, str, (s16)(x + D_09B04AC0_lobby_task / 2), 0xE);
     y = D_09B04B66_lobby_task;
     DRAW(x, y, 0, str);
     x = D_09B04B1C_lobby_task;
@@ -179,7 +180,7 @@ void func_09A90858_lobby_task(char *self) {
         DRAW(v[7].x, v[7].y, 0, buf);
         x = v[8].x;
         y = v[8].y;
-        DRAW(x, y, 0, func_0885151C(D_089CC438, D_089ACC04[*(s8 *)(rec + 0x1C)]));
+        DRAW(x, y, 0, func_0885151C((char *)D_089CC438, D_089ACC04[*(s8 *)(rec + 0x1C)]));
         func_08890E40(D_08A631A8, 0x10);
         x = v[9].x;
         y = v[9].y;
@@ -189,7 +190,7 @@ void func_09A90858_lobby_task(char *self) {
         if (*(u8 *)(rec + 0x1D) < 0x16) {
             x = v[10].x;
             y = v[10].y;
-            DRAW(x, y, 0, func_0885151C(D_089CC438, D_089ACC44[*(u8 *)(rec + 0x1D)]));
+            DRAW(x, y, 0, func_0885151C((char *)D_089CC438, D_089ACC44[*(u8 *)(rec + 0x1D)]));
         }
         func_08890E40(D_08A631A8, 0xE);
         break;

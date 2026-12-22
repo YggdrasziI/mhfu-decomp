@@ -1,7 +1,7 @@
 /* unit_09AB03C8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB03C8_lobby_task.
  */
-
+#include "unk_game.h"
 #pragma exceptions off
 
 typedef int s32;
@@ -43,7 +43,7 @@ public:
     virtual void v6C(s32, s32, s32);
 };
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern void func_088D5C74(char *, s32, s32, s32);
 extern void func_08865ADC(char *, s32, s32, s32);
 extern void func_088DAA54(char *);
@@ -63,7 +63,7 @@ void func_09AB03C8_lobby_task(char *o) {
     if (*(s32 *)(o + 0x414) > 0) {
         *(s32 *)(o + 0x414) = *(s32 *)(o + 0x414) - 1;
     }
-    if ((s32)(*(u16 *)(o + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) == 1 && *(s32 *)(o + 0x414) == 0) {
+    if ((s32)(*(u16 *)(o + 0x1E6) == D_089CC438->unk28) == 1 && *(s32 *)(o + 0x414) == 0) {
         if (*(u16 *)(o + 0x49E) >= 40) {
             ((Obj *)o)->v6C(6, 17, 0);
         } else if (*(u8 *)(o + 0x565) != 0) {

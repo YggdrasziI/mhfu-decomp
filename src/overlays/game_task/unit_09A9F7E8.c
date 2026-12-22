@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A9F7E8_game_task.
  */
+#include "unk_game.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -31,7 +32,7 @@ static inline void vec_xform(Mtx *m, Vec *src, Vec *dst) {
     }
 }
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern void func_09A8B618_game_task(UnkObj_A *p, s32 a1);
 extern void func_09A6F4C0_game_task(UnkObj_A *obj, s32 arg1, s16 a, s16 b);
 extern void func_09A6A498_game_task(UnkObj_A *, s32);
@@ -101,7 +102,7 @@ void func_09A9F7E8_game_task(UnkObj_A *p, s32 arg1) {
             p->unk200 = p->unk200 + out.x;
             p->unk208 = p->unk208 + out.z;
         }
-        if ((s32)(p->unk1E6 == *(u8 *)(D_089CC438 + 0x28)) == 1 &&
+        if ((s32)(p->unk1E6 == D_089CC438->unk28) == 1 &&
             (s32)((*(u32 *)((char *)p + 0x410) & 8) != 0) != 0) {
             switch (p->unk1E8) {
             case 4:

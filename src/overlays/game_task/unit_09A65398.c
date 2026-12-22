@@ -2,14 +2,14 @@
  *
  * Bounds (hypothesis): one function, func_09A65398_game_task.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern void func_088CE298(char *);
 extern void func_088DAAA0(char *);
 extern u8 func_088DAB94(char *, s16);
@@ -30,7 +30,7 @@ void func_09A65398_game_task(char *p) {
     v = *(s16 *)(p + 0x60C);
     *(s16 *)(p + 0x10F2) = v;
     *(u8 *)(p + 0x5F2) = func_088DAB94(p, v);
-    if (*(u16 *)(p + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) {
+    if (*(u16 *)(p + 0x1E6) == D_089CC438->unk28) {
         func_088D6924(p);
     }
     func_09C60CA0(p, 7, 0, 1, 0, 1.0f);
@@ -40,7 +40,7 @@ void func_09A65398_game_task(char *p) {
         func_09C5ADD0(p, 0);
         break;
     case 10:
-        if ((s32)(*(u16 *)(p + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) == 1) {
+        if ((s32)(*(u16 *)(p + 0x1E6) == D_089CC438->unk28) == 1) {
             func_09CB8130(p);
         }
         break;

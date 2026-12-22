@@ -1,6 +1,7 @@
 /* unit_09AC4938: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AC4938_lobby_task.
  */
+#include "unk_game.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 
@@ -145,7 +146,7 @@ typedef struct Mtx {
     f32 m[16];
 } __attribute__((aligned(16))) Mtx;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern char *D_09CFBBF0;
 extern char *D_09B23940_lobby_task;
@@ -226,7 +227,7 @@ static inline u8 playing(char *p) {
 void func_09AC4938_lobby_task(UnkObj_A *obj) {
     char *pl;
 
-    pl = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+    pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     if (obj->unk1D5 >= 4 && *(s32 *)(D_09CFBBF0 + 8) == 4) {
         if (obj->unk1D5 == 4) {
             switch (*(s8 *)(D_09B23940_lobby_task + 6)) {

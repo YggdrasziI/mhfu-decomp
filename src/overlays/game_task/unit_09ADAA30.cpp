@@ -29,6 +29,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
+#include "unk_game.h"
 #include "unk_records.h"
 
 typedef struct {
@@ -103,7 +104,7 @@ struct VObj {
 #define UH(p, o) (*(u16 *)((char *)(p) + (o)))
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09A4F060;
 extern char *D_09C121B0_game_task;
 extern UnkRec1D0_A D_09BB89B0_game_task[];
@@ -266,12 +267,12 @@ extern "C" void func_09ADAA30_game_task(VObj *p) {
         func_09ABAEF0_game_task(p);
         p->b4B5 = 1;
     }
-    switch (UH(D_089CC438, 0x6AF12)) {
+    switch (D_089CC438->unk6AF12) {
     case 0x2BC1:
-        if ((u8)func_0884FB38(D_089CC438, 0x166) == 0) {
+        if ((u8)func_0884FB38((char *)D_089CC438, 0x166) == 0) {
             id = p->h29A;
-            if (conv_id(id) == 0xFC && id == UH(D_089CC438, 0x6AF0E)) {
-                if (B(D_089CC438, 0x422) == 1) {
+            if (conv_id(id) == 0xFC && id == D_089CC438->unk6AF0E) {
+                if (D_089CC438->unk422 == 1) {
                     if (p->b298 != 6) {
                         switch (p->b492) {
                         case 2:

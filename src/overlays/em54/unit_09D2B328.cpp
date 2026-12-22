@@ -1,3 +1,4 @@
+#include "unk_game.h"
 #pragma optimize_for_size off
 #pragma exceptions off
 #pragma opt_dead_assignments off
@@ -70,7 +71,7 @@ struct VObj {
 #define UH(p, o) (*(u16 *)((char *)(p) + (o)))
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C7C;
 extern char *D_089CBBE4;
 extern char *D_09A4F060;
@@ -208,7 +209,7 @@ extern "C" void func_09D2B328_em54(VObj *p) {
             p->b635 = 2;
         }
     }
-    k = quest_kind(B(D_089CC438, 0x6AF10));
+    k = quest_kind(D_089CC438->unk6AF10);
     if (p->b52D != 1 && !flag20(p)) {
         setup(p, k);
     }
@@ -383,12 +384,12 @@ extern "C" void func_09D2B328_em54(VObj *p) {
     case 16:
         break;
     }
-    switch (UH(D_089CC438, 0x6AF12)) {
+    switch (D_089CC438->unk6AF12) {
     case 0x284E:
         if (p->b1E8 == 0x36 || p->b1E8 == 0x3C) {
-            if (func_0884FB38(D_089CC438, 0x148) == 0) {
-                if ((id = p->h29A, conv_id(p->h29A, id)) == 4 && id == UH(D_089CC438, 0x6AF0E)) {
-                    if (B(D_089CC438, 0x422) == 1 && p->b298 != 6) {
+            if (func_0884FB38((char *)D_089CC438, 0x148) == 0) {
+                if ((id = p->h29A, conv_id(p->h29A, id)) == 4 && id == D_089CC438->unk6AF0E) {
+                    if (D_089CC438->unk422 == 1 && p->b298 != 6) {
                         p->v88(6, 6, 1);
                     }
                 }
@@ -398,9 +399,9 @@ extern "C" void func_09D2B328_em54(VObj *p) {
         break;
     case 0x284D:
         if (p->b1E8 == 0x36 || p->b1E8 == 0x3C) {
-            if (func_0884FB38(D_089CC438, 0x14E) == 0) {
-                if ((id = p->h29A, conv_id(p->h29A, id)) == 0x6A && id == UH(D_089CC438, 0x6AF0E)) {
-                    if (B(D_089CC438, 0x422) == 1 && p->b298 != 6) {
+            if (func_0884FB38((char *)D_089CC438, 0x14E) == 0) {
+                if ((id = p->h29A, conv_id(p->h29A, id)) == 0x6A && id == D_089CC438->unk6AF0E) {
+                    if (D_089CC438->unk422 == 1 && p->b298 != 6) {
                         p->v88(6, 2, 1);
                     }
                 }
@@ -409,9 +410,9 @@ extern "C" void func_09D2B328_em54(VObj *p) {
         }
         break;
     case 0x28AE:
-        if (func_0884FB38(D_089CC438, 0x152) == 0) {
-                if ((id = p->h29A, conv_id(p->h29A, id)) == 0x7C && id == UH(D_089CC438, 0x6AF0E)) {
-                if (B(D_089CC438, 0x422) == 1 && p->b298 != 6) {
+        if (func_0884FB38((char *)D_089CC438, 0x152) == 0) {
+                if ((id = p->h29A, conv_id(p->h29A, id)) == 0x7C && id == D_089CC438->unk6AF0E) {
+                if (D_089CC438->unk422 == 1 && p->b298 != 6) {
                     p->v88(6, 7, 1);
                 }
             }
@@ -419,9 +420,9 @@ extern "C" void func_09D2B328_em54(VObj *p) {
         }
         break;
     case 0x28AD:
-        if (func_0884FB38(D_089CC438, 0x14F) == 0) {
-                if ((id = p->h29A, conv_id(p->h29A, id)) == 0xA9 && id == UH(D_089CC438, 0x6AF0E)) {
-                if (B(D_089CC438, 0x422) == 1 && p->b298 != 6) {
+        if (func_0884FB38((char *)D_089CC438, 0x14F) == 0) {
+                if ((id = p->h29A, conv_id(p->h29A, id)) == 0xA9 && id == D_089CC438->unk6AF0E) {
+                if (D_089CC438->unk422 == 1 && p->b298 != 6) {
                     p->v88(6, 3, 1);
                 }
             }
@@ -429,9 +430,9 @@ extern "C" void func_09D2B328_em54(VObj *p) {
         }
         break;
     case 0x290A:
-        if (func_0884FB38(D_089CC438, 0x150) == 0) {
-                if ((id = p->h29A, conv_id(p->h29A, id)) == 0x41 && id == UH(D_089CC438, 0x6AF0E)) {
-                if (B(D_089CC438, 0x422) == 1 && p->b298 != 6) {
+        if (func_0884FB38((char *)D_089CC438, 0x150) == 0) {
+                if ((id = p->h29A, conv_id(p->h29A, id)) == 0x41 && id == D_089CC438->unk6AF0E) {
+                if (D_089CC438->unk422 == 1 && p->b298 != 6) {
                     p->v88(6, 5, 1);
                 }
             }
@@ -445,7 +446,7 @@ extern "C" void func_09D2B328_em54(VObj *p) {
             if (p->b280 == 2) {
                 p->v88(6, 1, 0);
             } else {
-                if (p->h29A == UH(D_089CC438, 0x6AF0E)) {
+                if (p->h29A == D_089CC438->unk6AF0E) {
                     func_08813B3C(D_089CBBE4, p);
                 }
                 p->v88(6, 0, 0);

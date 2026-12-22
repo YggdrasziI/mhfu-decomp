@@ -1,6 +1,7 @@
 /* unit_09A66C38: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A66C38_arcade_task.
  */
+#include "unk_game.h"
 
 /* Menu state (step at +0x8C, next step at +0x8D); the next
  * state is a pointer to member at +0x4. C++ for the pointers to member and
@@ -38,7 +39,7 @@ struct VObj {
 extern "C" {
 
 extern char *D_089CC01C;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62D8C;
 extern s32 D_08A62C6C;
 extern char *D_09A0B544;
@@ -127,7 +128,7 @@ extern "C" void func_09A66C38_arcade_task(char *arg0) {
         return;
     }
     STEP(arg0) = NEXT(arg0);
-    func_08850FB8(D_089CC438);
+    func_08850FB8((char *)D_089CC438);
     if ((s32)((NET_FLAGS & 0x400) != 0) != 0) {
         NET_FLAGS &= ~0x400;
         STEP(arg0) = 2;
@@ -147,9 +148,9 @@ extern "C" void func_09A66C38_arcade_task(char *arg0) {
                     UI_MSG = 7;
                 }
             } else if (D_08A62C6C & 0x4000) {
-                u8 saved = *(u8 *)(D_089CC438 + 0x28);
+                u8 saved = D_089CC438->unk28;
 
-                *(u8 *)(D_089CC438 + 0x28) = *(u16 *)(func_088DCEBC(D_09A4F0C4, SLOT(arg0)) + 0x1E6);
+                D_089CC438->unk28 = *(u16 *)(func_088DCEBC(D_09A4F0C4, SLOT(arg0)) + 0x1E6);
                 *(char **)(D_089CBBEC + 0x530) = func_088DCEBC(D_09A4F0C4, SLOT(arg0));
                 func_088277DC(D_089CBBEC, *(char **)(D_089CBBEC + 0x530));
                 switch (UI_TAB) {
@@ -163,7 +164,7 @@ extern "C" void func_09A66C38_arcade_task(char *arg0) {
                     UI_582 = 0;
                     break;
                 }
-                *(u8 *)(D_089CC438 + 0x28) = saved;
+                D_089CC438->unk28 = saved;
                 UI_PAGE++;
                 UI_57F = 0;
                 SE(0x13);
@@ -183,7 +184,7 @@ extern "C" void func_09A66C38_arcade_task(char *arg0) {
             case 0:
                 func_0881C098(D_089CBBEC, (u8 *)(D_089CBBEC + 0x586), D_08A62C74, 0x18);
                 UI_KIND = 1;
-                UI_MSG = ((Item *)(D_089CC438 + 0x43C8))[UI_CUR].id + 0x18;
+                UI_MSG = ((Item *)((char *)D_089CC438 + 0x43C8))[UI_CUR].id + 0x18;
                 break;
             case 1:
                 if (D_08A62C74 & 0xA0) {
@@ -283,7 +284,7 @@ extern "C" void func_09A66C38_arcade_task(char *arg0) {
     func_08825DA8(ui);
     switch (UI_PAGE) {
     case 0:
-        sprintf(buf, D_09A6E808_arcade_task, func_0885151C(D_089CC438, D_089AC850));
+        sprintf(buf, D_09A6E808_arcade_task, func_0885151C((char *)D_089CC438, D_089AC850));
         func_0882F9A8(D_089CBBEC, D_09A6E7F0_arcade_task, buf, UI_TAB, 0xFF, 6);
         func_09A6C770_arcade_task(arg0, UI_KIND, UI_MSG);
         break;

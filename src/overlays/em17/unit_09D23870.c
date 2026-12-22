@@ -7,11 +7,12 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
+#include "unk_game.h"
 #include "unk_objects.h"
 #include "unk_records.h"
 
 extern char *D_09C18FD0;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern UnkRec1D0_A D_09BB89B0[];
 extern s32 func_08864348(f32, char *, s32);
 extern s32 func_08864408(f32, char *, s32);
@@ -47,13 +48,13 @@ void func_09D23870_em17(UnkObj_A *p, s32 arg1) {
             if (func_08864348(118.0f, p->unk80, 0) != 0) {
                 func_09B63E40(D_09C18FD0, p, 0x22, 4, 0, 0x38E, 0, 0x28);
             }
-            if (window(p, 64.0f, 88.0f) && (*(u16 *)(D_089CC438 + 0x1C) & 3) == 0) {
+            if (window(p, 64.0f, 88.0f) && (D_089CC438->unk1C & 3) == 0) {
                 effect(p, 0);
             }
-            if (window(p, 208.0f, 268.0f) && (*(u16 *)(D_089CC438 + 0x1C) & 3) == 0) {
+            if (window(p, 208.0f, 268.0f) && (D_089CC438->unk1C & 3) == 0) {
                 effect(p, 1);
             }
-        } else if (window(p, 64.0f, 268.0f) && (*(u16 *)(D_089CC438 + 0x1C) & 3) == 0) {
+        } else if (window(p, 64.0f, 268.0f) && (D_089CC438->unk1C & 3) == 0) {
             effect(p, 0);
         }
         if ((s32)((p->unkBC & 1) != 0) == 0) {

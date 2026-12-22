@@ -1,4 +1,6 @@
 /* func_09D2BF20_em40 */
+#include "unk_game.h"
+
 typedef int s32;
 typedef short s16;
 typedef signed char s8;
@@ -10,7 +12,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } Vec;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
 extern s8 D_089AA1C8[];
 extern s32 func_08864348(char *, s32, f32);
@@ -46,7 +48,7 @@ void func_09D2BF20_em40(char *p, s32 t0, s32 t1, s32 arg3, s32 arg4,
                       func_08866284(p), 0, &v, arg5);
     }
     if (edge(p, arg6, t0, t1)) {
-        if (*(u16 *)(D_089CC438 + 0x1C) % 4 == 0) {
+        if (D_089CC438->unk1C % 4 == 0) {
             m = func_0886421C(p + 0x80, arg4);
             v.x = *(f32 *)(m + 0x100);
             v.y = *(f32 *)(m + 0x104);

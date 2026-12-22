@@ -3,6 +3,7 @@
  * Owns jump tables jtbl_09D2EF00_em21 (8 words) and jtbl_09D2EF20_em21
  * (19 words + 1 zero word). C++ for the virtual calls.
  */
+#include "unk_game.h"
 #pragma exceptions off
 
 typedef signed char s8;
@@ -77,7 +78,7 @@ struct VObj {
 #define UH(p, o) (*(u16 *)((char *)(p) + (o)))
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 
@@ -151,7 +152,7 @@ extern "C" void func_09D1A368_em21(VObj *p) {
         } else if (p->b280 == 4) {
             func_09AD4FC0(p, 2, 0);
         }
-    } else if (p->h29A == UH(D_089CC438, 0x6AF0E) && p->b298 != 5 && p->b298 != 6) {
+    } else if (p->h29A == D_089CC438->unk6AF0E && p->b298 != 5 && p->b298 != 6) {
         switch (p->b280) {
         case 0:
             if ((u8)func_09D288F0_em21(p, 1) == 1) {
@@ -458,10 +459,10 @@ extern "C" void func_09D1A368_em21(VObj *p) {
     case 11:
         break;
     }
-    if (UH(D_089CC438, 0x6AF12) == 0x27E3 && func_0884FB38(D_089CC438, 0x14B) == 0) {
+    if (D_089CC438->unk6AF12 == 0x27E3 && func_0884FB38((char *)D_089CC438, 0x14B) == 0) {
         if (conv_id(p->h29A) == 0x8E) {
             id = p->h29A;
-            if (id == UH(D_089CC438, 0x6AF0E) && B(D_089CC438, 0x422) == 1 && p->b298 != 6) {
+            if (id == D_089CC438->unk6AF0E && D_089CC438->unk422 == 1 && p->b298 != 6) {
                 p->v88(6, 1, 1);
             }
         }

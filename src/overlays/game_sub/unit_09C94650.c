@@ -1,6 +1,8 @@
 /* unit_09C94650: 0x09C94650-0x09C947B0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C94650_game_sub.
  */
+#include "unk_game.h"
+
 /* func_09C94650_game_sub (game_sub.ovl, ULES01213) */
 typedef int s32;
 typedef unsigned char u8;
@@ -11,7 +13,7 @@ typedef struct {
     f32 x, y, z, w;
 } Vec;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern void func_09C670A8_game_sub(Vec *, s32, s32, f32, Vec *);
 
 void func_09C94650_game_sub(void *self, Vec *p, u8 kind, f32 h, f32 f)
@@ -45,7 +47,7 @@ void func_09C94650_game_sub(void *self, Vec *p, u8 kind, f32 h, f32 f)
         lv.s S003, 0(pw)
         sv.q C000, 0(dst)
     }
-    if (*(u16 *)(D_089CC438 + 0x6AF0E) == 0xEF) {
+    if (D_089CC438->unk6AF0E == 0xEF) {
         flag = 1;
     }
     switch (kind) {

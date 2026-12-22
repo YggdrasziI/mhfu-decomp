@@ -1,6 +1,8 @@
 /* unit_09D1A208: module em02 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1A208_em02.
  */
+#include "unk_game.h"
+
 /* func_09D1A208_em02: monster state init. Unless the global flag at
  * D_089CC438 + 0x6AF12 is set, a state 0x19 sets two floats from the byte at
  * +0x1E4; then sets up the slot from func_0887276C / func_088727CC and the
@@ -30,7 +32,7 @@ struct Obj {
 };
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C7C;
 
 u8 func_0887276C(char *, u8);
@@ -43,7 +45,7 @@ void func_09D1A208_em02(char *p) {
     char *q = p + 0x790;
     s16 r;
 
-    if (*(u16 *)(D_089CC438 + 0x6AF12) == 0) {
+    if (D_089CC438->unk6AF12 == 0) {
         switch (*(u16 *)(p + 0x29A)) {
         case 0x19:
             *(f32 *)(p + 0x200) = 12000.0f - 300.0f * (f32)(u32)*(u8 *)(p + 0x1E4);

@@ -1,6 +1,7 @@
 /* unit_09D1DB28: module em58 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1DB28_em58.
  */
+#include "unk_game.h"
 #include "unk_objects.h"
 
 /* em58 0x09D1DB28: three-step action on the state byte at +0x1D5. Step 0
@@ -20,7 +21,7 @@ typedef signed int s32;
 typedef float f32;
 
 extern char *D_089CBBE4;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C7C;
 
 extern void func_08813024(char *, s32, UnkObj_A *, s8);
@@ -55,7 +56,7 @@ void func_09D1DB28_em58(UnkObj_A *p, s32 kind) {
                     if (*(s8 *)(q + 1) >= 10) {
                         func_08869564(D_08A62C7C);
                     }
-                    D_089CC438[0x38F] = *(s8 *)(q + 1);
+                    D_089CC438->unk38F = *(s8 *)(q + 1);
                 }
                 func_09D20FE8_em58(p);
             }

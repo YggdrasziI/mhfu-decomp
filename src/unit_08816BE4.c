@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -11,7 +12,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern char *D_08A62C7C;
 extern f32 D_08938A7C[];
@@ -28,14 +29,14 @@ void func_08816BE4(char *p) {
     s32 k;
     f32 f;
 
-    *(char **)(p + 0x530) = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+    *(char **)(p + 0x530) = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     *(u8 *)(p + 0x52F) = 0;
     *(u8 *)(p + 0x52E) = 0;
     *(u8 *)(p + 0x52D) = 0;
     *(u8 *)(p + 0x52C) = 0;
     *(u32 *)(p + 0x528) &= ~0x2400;
     *(u8 *)(p + 0x57C) = 0;
-    *(u8 *)(D_089CC438 + 0x10) = 0;
+    D_089CC438->unk10 = 0;
     *(u8 *)(p + 0x554) = 0;
     func_0883D274(p);
     *(u8 *)(p + 0x604) = 0;
@@ -54,11 +55,11 @@ void func_08816BE4(char *p) {
     *(s32 *)(p + 0x5EC) = 0;
     *(s32 *)(p + 0x5F4) = -1;
     *(u8 *)(p + 0x5F0) = 0;
-    if ((s32)((*(u32 *)(D_089CC438 + 0x6AF14) & 1) != 0) == 1) {
-        *(s8 *)(p + 0x608) = *(s8 *)(D_089CC438 + 0x6ADE3);
-        *(u8 *)(D_089CC438 + 0x422) = 0;
+    if ((s32)((*(u32 *)((char *)D_089CC438 + 0x6AF14) & 1) != 0) == 1) {
+        *(s8 *)(p + 0x608) = D_089CC438->unk6ADE3;
+        D_089CC438->unk422 = 0;
     } else {
-        idx = *(u8 *)(D_089CC438 + 0x6AF10);
+        idx = D_089CC438->unk6AF10;
         f = D_08938A7C[idx];
         k = idx;
         k = k + k;
@@ -79,12 +80,12 @@ void func_08816BE4(char *p) {
         *(s16 *)(p + 0x59C) = *(u8 *)(*(char **)(p + 0x530) + 0x686);
         *(u8 *)(p + 0x5DC) = 0;
         *(u8 *)(p + 0x5DD) = 0;
-        *(s8 *)(p + 0x5DF) = *(s8 *)(D_089CC438 + 0x6ADDF);
-        *(s8 *)(p + 0x5E1) = *(s8 *)(D_089CC438 + 0x6ADE0);
-        *(s8 *)(p + 0x5DE) = *(s8 *)(D_089CC438 + 0x6ADE1);
-        *(s8 *)(p + 0x5E0) = *(s8 *)(D_089CC438 + 0x6ADE2);
-        *(s8 *)(p + 0x5E2) = *(s8 *)(D_089CC438 + 0x6ADE4);
-        *(s8 *)(p + 0x5E3) = *(s8 *)(D_089CC438 + 0x6ADE5);
+        *(s8 *)(p + 0x5DF) = D_089CC438->unk6ADDF;
+        *(s8 *)(p + 0x5E1) = D_089CC438->unk6ADE0;
+        *(s8 *)(p + 0x5DE) = D_089CC438->unk6ADE1;
+        *(s8 *)(p + 0x5E0) = D_089CC438->unk6ADE2;
+        *(s8 *)(p + 0x5E2) = D_089CC438->unk6ADE4;
+        *(s8 *)(p + 0x5E3) = D_089CC438->unk6ADE5;
         *(s32 *)(p + 0x558) = func_0886A35C(D_08A62C7C, 0);
         *(s32 *)(p + 0x55C) = func_0886A35C(D_08A62C7C, 1);
         func_08829674(p);

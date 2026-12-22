@@ -5,6 +5,7 @@
  *
  * C++: the two flag tests are bool comparisons (`sltu` kept).
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef signed char s8;
@@ -14,7 +15,7 @@ typedef unsigned short u16;
 extern "C" {
 
 extern char *D_08A631A0;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char D_089B12A0[];
 extern char D_089B1338[];
 extern char D_089B1358[];
@@ -32,10 +33,10 @@ s32 func_088966C0(char *arg0, u16 arg1) {
     if ((bool) (*(s32 *) (D_08A631A0 + 0xF7A57C) & 1) == 1) {
         return 0;
     }
-    if ((bool) (*(s32 *) (D_089CC438 + 0x6AF14) & 0x100) == 0) {
+    if ((bool) (D_089CC438->unk6AF14 & 0x100) == 0) {
         return 0;
     }
-    if (func_0884FA5C(D_089CC438, 0) == 1) {
+    if (func_0884FA5C((char *)D_089CC438, 0) == 1) {
         return 0;
     }
     *(s8 *) (arg0 + 0x1113) = -1;

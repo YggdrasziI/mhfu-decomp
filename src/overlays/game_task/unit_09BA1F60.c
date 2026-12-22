@@ -1,6 +1,7 @@
 /* unit_09BA1F60: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BA1F60_game_task.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -18,7 +19,7 @@ typedef float f32;
 #define S32(p, o) (*(s32 *)((p) + (o)))
 #define F32(p, o) (*(f32 *)((p) + (o)))
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern void func_088D5C74(char *, s32, s32, s32);
 extern void func_09A6F4C0_game_task(char *, s32, s16, s16);
 extern void func_09A67778_game_task(char *, u16, s32, s32);
@@ -29,7 +30,7 @@ extern s32 func_088D1BA8(char *);
 extern void func_09CB1C58(char *, s32, f32);
 
 static inline u8 is_cur(char *p) {
-    return U16(p, 0x1E6) == U8(D_089CC438, 0x28);
+    return U16(p, 0x1E6) == D_089CC438->unk28;
 }
 
 void func_09BA1F60_game_task(char *p, s32 idx) {

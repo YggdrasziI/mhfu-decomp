@@ -2,18 +2,19 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef short s16;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 void func_0886E978(char *arg0, s32 arg1) {
     s16 *p = *(s16 **)(arg0 + 0x54);
     s16 i = 0;
     s16 key;
 
-    switch (*(unsigned char *)(D_089CC438 + 0x2E)) {
+    switch (D_089CC438->unk2E) {
     case 0:
     case 1:
     case 2:
@@ -25,7 +26,7 @@ void func_0886E978(char *arg0, s32 arg1) {
         goto loop;
     done:
         *(s16 *)(arg0 + 0x1C) = i;
-        D_089CC438[0x2E] = 3;
+        D_089CC438->unk2E = 3;
         break;
     }
 }

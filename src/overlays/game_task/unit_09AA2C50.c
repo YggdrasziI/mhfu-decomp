@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AA2C50_game_task.
  */
+#include "unk_game.h"
 
 /* func_09AA2C50_game_task */
 
@@ -32,7 +33,7 @@ typedef struct {
     Entry e[1];
 } List;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern char *D_08A62CB4;
 extern s32 D_08A62D8C;
@@ -72,7 +73,7 @@ void func_09AA2C50_game_task(char *arg0, s32 arg1) {
             if ((s32)((*(s32 *)(arg0 + 0x111C) & 0x40) != 0) == 1) {
                 *(s32 *)(arg0 + 0x111C) &= ~0x40;
                 *(s32 *)(arg0 + 0x614) |= 0x200;
-                if ((s32)(*(u16 *)(arg0 + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) == 1) {
+                if ((s32)(*(u16 *)(arg0 + 0x1E6) == D_089CC438->unk28) == 1) {
                     m = (List *)(D_08A62CB4 + 0x10);
                     sum = 0;
                     p = m->e;
@@ -83,7 +84,7 @@ void func_09AA2C50_game_task(char *arg0, s32 arg1) {
                         }
                         sum += p->qty * D_0899D198[id].price;
                     }
-                    func_0884FBA4(D_089CC438, sum);
+                    func_0884FBA4((char *)D_089CC438, sum);
                     m = (List *)(D_08A62CB4 + 0x10);
                     sum = 0;
                     p = m->e;
@@ -94,14 +95,14 @@ void func_09AA2C50_game_task(char *arg0, s32 arg1) {
                         }
                         sum += p->qty * D_0899D198[id].price;
                     }
-                    func_0884FC0C(D_089CC438, func_0887E9AC((s32)D_08A62CB4, sum, 1));
+                    func_0884FC0C((char *)D_089CC438, func_0887E9AC((s32)D_08A62CB4, sum, 1));
                     func_08848620(D_089CBBEC);
                 }
             }
             *(u8 *)(arg0 + 0x1D6) = 0;
         }
         *(u8 *)(arg0 + 0x55E) = 0;
-        if ((s32)(*(u16 *)(arg0 + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) == 1) {
+        if ((s32)(*(u16 *)(arg0 + 0x1E6) == D_089CC438->unk28) == 1) {
             func_08883988(D_08A62D8C, 0, 0x23, 0, 0, 0, 0, 0, 0);
         }
         break;
@@ -111,7 +112,7 @@ void func_09AA2C50_game_task(char *arg0, s32 arg1) {
             flag = (*(s32 *)(arg0 + 0x614) & 2) != 0;
         } else {
             flag = (*(s32 *)(arg0 + 0x614) & 0x200) != 0;
-            if (*(u16 *)(arg0 + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) {
+            if (*(u16 *)(arg0 + 0x1E6) == D_089CC438->unk28) {
                 if (*(u8 *)(arg0 + 0x1D6) == 0) {
                     *(u8 *)(arg0 + 0x1D6) = 1;
                     if ((s32)((*(s32 *)(arg0 + 0x111C) & 0x80) != 0) == 1) {
@@ -125,7 +126,7 @@ void func_09AA2C50_game_task(char *arg0, s32 arg1) {
                 break;
             }
         }
-        if (flag == 0 || func_0884FA5C(D_089CC438, 1) == 1) {
+        if (flag == 0 || func_0884FA5C((char *)D_089CC438, 1) == 1) {
             *(s16 *)(arg0 + 0x35E) = 0;
             func_09A677F8_game_task(arg0, 0, 6, 0);
         }

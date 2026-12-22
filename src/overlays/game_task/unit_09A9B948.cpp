@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A9B948_game_task.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -93,7 +94,7 @@ struct VObj {
 };
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern s8 D_09BB7700_game_task[];
 
@@ -188,7 +189,7 @@ void func_09A9B948_game_task(VObj *o, s32 mode) {
         }
         o->f3F4 = 0;
     }
-    if ((s32)(o->h1E6 == *(u8 *)(D_089CC438 + 0x28)) == 0) {
+    if ((s32)(o->h1E6 == D_089CC438->unk28) == 0) {
         if ((s32)((*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 1) {
             return;
         }
@@ -245,7 +246,7 @@ void func_09A9B948_game_task(VObj *o, s32 mode) {
             func_09A8B478_game_task(o);
         }
     }
-    b = *(u8 *)(D_089CC438 + 0x28);
+    b = D_089CC438->unk28;
     same = (o->h1E6 == b);
     if (same != 0) {
         if (mode == 2 && o->b1E8 == 8 && same == 1 && o->h324 == 0x3EC &&
@@ -259,7 +260,7 @@ void func_09A9B948_game_task(VObj *o, s32 mode) {
             o->pos.z = o->pos.z + out.z;
         }
         if (mode == 2 && o->b1E8 == 6 &&
-            (s32)(o->h1E6 == *(u8 *)(D_089CC438 + 0x28)) == 1 && o->h324 == 0x3EC &&
+            (s32)(o->h1E6 == D_089CC438->unk28) == 1 && o->h324 == 0x3EC &&
             (s32)((o->f410 & 0x10) != 0) == 1) {
             in.z = 2.0f;
             in.x = 0.0f;

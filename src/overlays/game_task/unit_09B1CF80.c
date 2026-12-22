@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B1CF80_game_task.
  */
+#include "unk_game.h"
 
 /* func_09B1CF80_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -25,7 +26,7 @@ typedef struct Entry {
 
 extern Entry D_09BE6AC8_game_task[];
 extern s8 D_089AA1C8[];
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09C18FD0_game_task;
 
 extern s32 func_08866284(char *);
@@ -54,7 +55,7 @@ void func_09B1CF80_game_task(char *self) {
     func_09C58D68(self, 0, 9, 1, (Vec *)(self + 0x200), *(f32 *)(self + 0x220));
     func_09C6F590(self, (Vec *)(self + 0x200), 0x22, 5.0f * *(f32 *)(self + 0x220));
     if (*(s16 *)(self + 0x4AE) == 4) {
-        if (*(u16 *)(self + 0x29A) == *(u16 *)(D_089CC438 + 0x6AF0E)) {
+        if (*(u16 *)(self + 0x29A) == D_089CC438->unk6AF0E) {
             func_09C752D0((Vec *)(self + 0x200), 0, 3.0f);
         }
         func_09B64070_game_task(D_09C18FD0_game_task, (Vec *)(self + 0x200), 0x10, *(u16 *)(self + 0x29A), 0);

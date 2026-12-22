@@ -5,6 +5,7 @@
  * id several times: found by search for the register allocation, a matching
  * device, not evidence of the original source.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 #pragma exceptions off
 #pragma opt_rebuildconditionals off
@@ -102,7 +103,7 @@ struct VObj {
 #define UH(p, o) (*(u16 *)((char *)(p) + (o)))
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09A4F060;
 extern u16 D_09CE4808[];
 extern u16 D_09CE5008[];
@@ -287,7 +288,7 @@ extern "C" void func_09B3FFE8_game_task(VObj *p) {
         func_09B44A70_game_task(p, 0);
     }
     if (p->b52D != 1 && !flag20(p)) {
-        u8 kind = quest_kind(B(D_089CC438, 0x6AF10));
+        u8 kind = quest_kind(D_089CC438->unk6AF10);
         switch (p->b1E8) {
         case 0x33:
         case 0x54:
@@ -621,11 +622,11 @@ extern "C" void func_09B3FFE8_game_task(VObj *p) {
         break;
     }
 done:
-    switch (UH(D_089CC438, 0x6AF12)) {
+    switch (D_089CC438->unk6AF12) {
     case 0x277F:
-        if ((p->b1E8 == 0x34 || p->b1E8 == 0x55) && func_0884FB38(D_089CC438, 0x147) == 0 &&
+        if ((p->b1E8 == 0x34 || p->b1E8 == 0x55) && func_0884FB38((char *)D_089CC438, 0x147) == 0 &&
             conv_id(p->h29A) == 4) {
-            if (p->h29A == UH(D_089CC438, 0x6AF0E) && B(D_089CC438, 0x422) == 1 && p->b298 != 6) {
+            if (p->h29A == D_089CC438->unk6AF0E && D_089CC438->unk422 == 1 && p->b298 != 6) {
                 p->v88(6, 2, 1);
             }
             goto skip;
@@ -633,17 +634,17 @@ done:
         break;
     case 0x283E:
         if ((p->b1E8 == 0x33 || p->b1E8 == 0x54 || p->b1E8 == 0x3D) &&
-            func_0884FB38(D_089CC438, 0x14A) == 0 && conv_id(p->h29A) == 0x61) {
-            if (p->h29A == UH(D_089CC438, 0x6AF0E) && B(D_089CC438, 0x422) == 1 && p->b298 != 6) {
+            func_0884FB38((char *)D_089CC438, 0x14A) == 0 && conv_id(p->h29A) == 0x61) {
+            if (p->h29A == D_089CC438->unk6AF0E && D_089CC438->unk422 == 1 && p->b298 != 6) {
                 p->v88(6, 3, 1);
             }
             goto skip;
         }
         break;
     case 0x290E:
-        if ((p->b1E8 == 0x35 || p->b1E8 == 0x59) && func_0884FB38(D_089CC438, 0x156) == 0 &&
+        if ((p->b1E8 == 0x35 || p->b1E8 == 0x59) && func_0884FB38((char *)D_089CC438, 0x156) == 0 &&
             conv_id(p->h29A) == 0x5A) {
-            if (p->h29A == UH(D_089CC438, 0x6AF0E) && B(D_089CC438, 0x422) == 1 && p->b298 != 6) {
+            if (p->h29A == D_089CC438->unk6AF0E && D_089CC438->unk422 == 1 && p->b298 != 6) {
                 if (p->h4AE == 0) {
                     p->v88(6, 9, 1);
                 } else {

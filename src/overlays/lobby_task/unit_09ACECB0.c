@@ -1,6 +1,7 @@
 /* unit_09ACECB0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ACECB0_lobby_task.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -140,7 +141,7 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
     return r;
 }
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern char *D_09B22D70_lobby_task;
 extern char *D_09CFB898;
@@ -184,7 +185,7 @@ void func_09ACECB0_lobby_task(char *self) {
     *(u8 *)(self + 0x482) = 1;
     switch (STEP(self)) {
     case 0:
-        p = *(char **)(func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28)) + 0x2F4);
+        p = *(char **)(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x2F4);
         if (p != 0) {
             id = *(u16 *)(p + 0x1E6);
         } else {
@@ -359,7 +360,7 @@ void func_09ACECB0_lobby_task(char *self) {
             *(s16 *)(self + 0x502) = 0;
         } else {
             *(s16 *)(self + 0x504) = 0xA;
-            p = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+            p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
             pos.x = *(f32 *)(p + 0x200);
             pos.y = *(f32 *)(p + 0x204);
             pos.z = *(f32 *)(p + 0x208);
@@ -519,7 +520,7 @@ void func_09ACECB0_lobby_task(char *self) {
         break;
     case 0x78:
         *(s16 *)(self + 0x504) = 0xA;
-        p = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+        p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
         pos.x = *(f32 *)(p + 0x200);
         pos.y = *(f32 *)(p + 0x204);
         pos.z = *(f32 *)(p + 0x208);

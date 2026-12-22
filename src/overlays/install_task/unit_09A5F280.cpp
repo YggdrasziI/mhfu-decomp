@@ -1,6 +1,7 @@
 /* unit_09A5F280: module install_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F280_install_task.
  */
+#include "unk_game.h"
 
 /* State machine of the install task (step at +0x1C): pages of explanation, yes / no
  * choice, the install itself (func_09A5FAB8_install_task), then the end pages. */
@@ -50,7 +51,7 @@ struct Task {
 extern "C" {
 extern char *D_089CC01C;
 extern Files *D_089CC434;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C6C;
 extern s32 D_08A62D8C;
 extern char *D_09A44C60;
@@ -147,8 +148,8 @@ extern "C" void func_09A5F280_install_task(Task *o) {
                 sound(0x13);
                 o->sub = 0;
                 o->step = 20;
-                o->saved = *(s8 *)(D_089CC438 + 0x6ADDE);
-                *(s8 *)(D_089CC438 + 0x6ADDE) = 0;
+                o->saved = D_089CC438->unk6ADDE;
+                D_089CC438->unk6ADDE = 0;
             } else {
                 func_0884D790(D_089CC01C, 0x10, 1);
                 o->step++;
@@ -175,12 +176,12 @@ extern "C" void func_09A5F280_install_task(Task *o) {
             if (r == 2) {
                 o->step = 30;
                 sound(0x24);
-                *(s8 *)(D_089CC438 + 0x6ADDE) = 1;
+                D_089CC438->unk6ADDE = 1;
             } else {
                 o->yes = 0;
                 o->page = 2;
                 o->step = 10;
-                *(s8 *)(D_089CC438 + 0x6ADDE) = o->saved;
+                D_089CC438->unk6ADDE = o->saved;
             }
         }
         break;

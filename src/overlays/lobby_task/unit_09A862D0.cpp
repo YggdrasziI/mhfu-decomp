@@ -1,6 +1,7 @@
 /* unit_09A862D0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A862D0_lobby_task.
  */
+#include "unk_game.h"
 
 /* State machine of a menu window: step at +0x66, kind of menu at +0x69, cursor at +0x62. */
 
@@ -64,7 +65,7 @@ struct Menu {
 };
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern V38 *D_089CC434;
 extern char *D_08A631A0;
 extern s32 D_08A62D8C;
@@ -131,7 +132,7 @@ static inline s32 busy(char *p) { return *(s32 *)(p + 0x12C0) != 0; }
 
 void func_09A862D0_lobby_task(Obj *o) {
     Menu *m = D_09B22D70_lobby_task;
-    char *player = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+    char *player = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     char *work = *(char **)(player + 0x2F4);
 
     switch (o->step) {
@@ -174,7 +175,7 @@ void func_09A862D0_lobby_task(Obj *o) {
                 func_09A9F840_lobby_task(m, 8, 0);
                 o->step = 0x10;
                 o->wait = 0x14;
-                o->unk58 = *(u16 *)(D_089CC438 + 0x6AF12);
+                o->unk58 = D_089CC438->unk6AF12;
                 func_09A87C50_lobby_task(o);
             }
         } else {
@@ -187,7 +188,7 @@ void func_09A862D0_lobby_task(Obj *o) {
                 func_09A9F840_lobby_task(m, 0xA, 0);
                 o->step = 0x10;
                 o->wait = 0x14;
-                o->unk58 = *(u16 *)(D_089CC438 + 0x6AF12);
+                o->unk58 = D_089CC438->unk6AF12;
                 func_09A87C50_lobby_task(o);
             }
         }
@@ -299,7 +300,7 @@ void func_09A862D0_lobby_task(Obj *o) {
         if (m->unk34 >= 0) {
             m->unk34++;
         }
-        if (func_0884FB6C(D_089CC438) & 0x6000) {
+        if (func_0884FB6C((char *)D_089CC438) & 0x6000) {
             m->unk34 = -1;
         }
         if (D_089CC434->v38() == 0) {
@@ -484,7 +485,7 @@ void func_09A862D0_lobby_task(Obj *o) {
                 o->step = 0xE;
                 func_09A7BA50_lobby_task(m, 3);
             }
-        } else if (func_0884FB6C(D_089CC438) & 0x8000) {
+        } else if (func_0884FB6C((char *)D_089CC438) & 0x8000) {
             o->unk6A++;
             if (o->unk6A >= 3) {
                 o->unk6A = 0;
@@ -575,7 +576,7 @@ void func_09A862D0_lobby_task(Obj *o) {
         break;
     }
     case 0x18:
-        if (func_0884FB6C(D_089CC438) & 0x4000) {
+        if (func_0884FB6C((char *)D_089CC438) & 0x4000) {
             func_09C2B998(D_09CFBC28);
             func_09A7BA50_lobby_task(m, 6);
             o->step = 3;

@@ -7,6 +7,7 @@
  * reference): found by search for the register allocation, a matching
  * device, not evidence of the original source.
  */
+#include "unk_game.h"
 
 /* func_09B0F370_game_task (game_task.ovl, ULES01213)
  *
@@ -88,7 +89,7 @@ struct VObj {
 #define UH(p, o) (*(u16 *)((char *)(p) + (o)))
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09A4F060;
 extern u16 D_09CE4808[];
 extern u16 D_09CE5008[];
@@ -225,12 +226,12 @@ extern "C" void func_09B0F370_game_task(VObj *p) {
     case 18:
         break;
     }
-    switch (UH(D_089CC438, 0x6AF12)) {
+    switch (D_089CC438->unk6AF12) {
     case 0xC352:
-        if ((u8)func_0884FB38(D_089CC438, 0x164) == 0) {
+        if ((u8)func_0884FB38((char *)D_089CC438, 0x164) == 0) {
             id = p->h29A;
-            if (conv_id(id) == 0x4C && id == UH(D_089CC438, 0x6AF0E)) {
-                if (B(D_089CC438, 0x422) != 0) {
+            if (conv_id(id) == 0x4C && id == D_089CC438->unk6AF0E) {
+                if (D_089CC438->unk422 != 0) {
                     if (p->b298 != 6 && p->b1E8 == 0x13) {
                         p->v88(6, 3, 1);
                     }

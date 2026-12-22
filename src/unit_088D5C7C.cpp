@@ -12,7 +12,7 @@
  * constants built with `lui` / `ori`). func_088D5F30 and func_088D5FE4 keep
  * the result of the virtual call in their third argument.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -62,7 +62,7 @@ typedef struct Obj {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 extern void func_08863D58(Anim *, s32, s32, float);
 extern void func_08863DF4(Anim *, s32, u32, s32, float);
@@ -86,7 +86,7 @@ void func_088D5C7C(Obj *arg0) {
         switch (arg0->unk324[0]) {
         case 0x587:
         case 0x58A:
-            if ((bool) (*(s32 *)(D_089CC438 + 0x6AF14) & 1) == 0) {
+            if ((bool) (D_089CC438->unk6AF14 & 1) == 0) {
                 f = 2.0f * arg0->unk69C;
                 anim->unk54 = f;
                 anim->unk14 = f;

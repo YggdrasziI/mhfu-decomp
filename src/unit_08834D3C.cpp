@@ -5,6 +5,7 @@
  *
  * C++: flag tests keep their `sltu` (bool).
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef signed char s8;
@@ -14,7 +15,7 @@ typedef unsigned int u32;
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern s32 D_09A4F0C4;
 
@@ -30,7 +31,7 @@ extern s32 func_0881E8F8(char *arg0);
 extern s32 func_08838AB4(s32, u8, u8);
 
 s32 func_08834D3C(char *arg0, u8 arg1) {
-    s32 obj = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+    s32 obj = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     s32 ret = 1;
 
     switch (arg1) {
@@ -72,9 +73,9 @@ s32 func_08834D3C(char *arg0, u8 arg1) {
             *(s32 *)(arg0 + 0x5E8) |= 4;
             arg0[0x57E] = 0;
             arg0[0x57F] = 0;
-            *(char **)(arg0 + 0x118C) = D_089CC438 + 0x69BEC;
+            *(char **)(arg0 + 0x118C) = (char *)D_089CC438 + 0x69BEC;
             count = 0;
-            rec = D_089CC438;
+            rec = (char *)D_089CC438;
             for (i = 0; i < 13; i++) {
                 if (*(s8 *)(rec + 0x69BEC) != 0) {
                     count++;
@@ -92,8 +93,8 @@ s32 func_08834D3C(char *arg0, u8 arg1) {
     case 10: {
         s8 v;
 
-        arg0[0x609] = *(s8 *)(D_089CC438 + 0x6ADDE);
-        v = *(s8 *)(D_089CC438 + 0x6ADD9);
+        arg0[0x609] = D_089CC438->unk6ADDE;
+        v = D_089CC438->unk6ADD9;
         switch (v) {
         case 1:
             arg0[0x60A] = 0;

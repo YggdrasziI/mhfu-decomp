@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A6C668_lobby_task.
  * Owns 0x09B033A0 (12 bytes of .data): pointer to member {0, -1, func_09A6CF80_lobby_task}.
  */
+#include "unk_game.h"
 
 /* First step of the lobby scene (state at +0x1C): memory, start position, resources
  * and sounds, then sets the next step at +0x2C (pointer to member).
@@ -47,7 +48,7 @@ extern "C" {
 
 extern char *D_089CC01C;
 extern Mgr *D_089CC434;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C5C;
 extern char *D_08A62C7C;
 extern char *D_08A62D8C;
@@ -137,8 +138,8 @@ extern "C" void func_09A6C668_lobby_task(char *arg0) {
     case 0:
         STATE(arg0) = 10;
     case 10:
-        func_0885100C(D_089CC438);
-        *(s32 *)(D_089CC438 + 0x6AF14) |= 1;
+        func_0885100C((char *)D_089CC438);
+        D_089CC438->unk6AF14 |= 1;
         func_088664F8(D_08A62C5C);
         func_09C2BF00(D_09D19760);
         if (*(u8 *)(D_08A62C5C + 0x800A4) == 0) {
@@ -149,16 +150,16 @@ extern "C" void func_09A6C668_lobby_task(char *arg0) {
         func_0886691C(D_08A62C5C, D_09B031E0_lobby_task);
         func_088C31D0(D_09A4F060);
         func_088DAFC8(D_09A4F0C4);
-        start = *(s8 *)(D_089CC438 + 0x6AF18);
+        start = D_089CC438->unk6AF18;
         if (start == -1) {
             func_09C19340(D_09CFB798);
-            if (func_0884FB38(D_089CC438, 0x32) == 1) {
+            if (func_0884FB38((char *)D_089CC438, 0x32) == 1) {
                 func_09C1E820(D_09CFB898);
-                func_0884FAFC(D_089CC438, 0x32);
+                func_0884FAFC((char *)D_089CC438, 0x32);
             }
-            if (func_0884FB38(D_089CC438, 0xCD) == 1) {
+            if (func_0884FB38((char *)D_089CC438, 0xCD) == 1) {
                 func_09C1E7A0(D_09CFB898);
-                func_0884FAFC(D_089CC438, 0xCD);
+                func_0884FAFC((char *)D_089CC438, 0xCD);
             }
             if (func_09A794C8_lobby_task(arg0) == 1) {
                 Pos *p;
@@ -180,33 +181,33 @@ extern "C" void func_09A6C668_lobby_task(char *arg0) {
                 *(u16 *)(arg0 + 0x4C) = p->w;
             }
         } else {
-            if (*(u8 *)(D_089CC438 + 0x6AF19) == 1) {
+            if (D_089CC438->unk6AF19 == 1) {
                 if (!online()) {
-                    *(u8 *)(D_089CC438 + 0xBC) = 0;
-                    *(u8 *)(D_089CC438 + 0x148) = 0;
-                    *(u8 *)(D_089CC438 + 0x1D4) = 0;
-                    *(u8 *)(D_089CC438 + 0x260) = 0;
-                    *(u8 *)(D_089CC438 + 0x2EC) = 0;
+                    D_089CC438->unkBC = 0;
+                    D_089CC438->unk148 = 0;
+                    D_089CC438->unk1D4 = 0;
+                    D_089CC438->unk260 = 0;
+                    D_089CC438->unk2EC = 0;
                     func_09A7C898_lobby_task(D_09B23690_lobby_task);
                 }
             }
             *(u16 *)(arg0 + 0x3C) = D_09B040A8_lobby_task[start].id;
             *(F4 *)(arg0 + 0x40) = *(F4 *)&D_09B040AC_lobby_task[start];
             if (start == 4) {
-                *(s32 *)(D_089CC438 + 0x6AF14) &= ~4;
-                *(s32 *)(D_089CC438 + 0x6AF14) &= ~0x100;
+                D_089CC438->unk6AF14 &= ~4;
+                D_089CC438->unk6AF14 &= ~0x100;
             }
         }
-        *(u8 *)(D_089CC438 + 0x6AF10) = 0;
-        MAP_ID(D_089CC438) = *(u16 *)(arg0 + 0x3C);
+        D_089CC438->unk6AF10 = 0;
+        MAP_ID((char *)D_089CC438) = *(u16 *)(arg0 + 0x3C);
         {
-            s32 area = *(u8 *)(D_089CC438 + 0x6AF10);
+            s32 area = D_089CC438->unk6AF10;
             char *w = D_09A4F060;
 
             *(s32 *)(w + 0x284) = area;
             *(u16 *)(w + 0x288) = *(u16 *)D_09CE470C[area][0];
         }
-        *(u16 *)(D_09A4F060 + 0x288) = MAP_ID(D_089CC438);
+        *(u16 *)(D_09A4F060 + 0x288) = MAP_ID((char *)D_089CC438);
         {
             char *p = D_089CC01C;
 
@@ -215,7 +216,7 @@ extern "C" void func_09A6C668_lobby_task(char *arg0) {
         }
         func_088B96D8(D_089CC434, 0, 0);
         if (online()) {
-            func_08899954(D_09A0B544, D_089CC438 + 0x4A0, D_089CC438 + 0x40, 0x7C);
+            func_08899954(D_09A0B544, (char *)D_089CC438 + 0x4A0, (char *)D_089CC438 + 0x40, 0x7C);
             func_0889942C(D_09A0B544, arg0 + 0x50);
             STATE(arg0)++;
         } else {
@@ -257,7 +258,7 @@ extern "C" void func_09A6C668_lobby_task(char *arg0) {
         if ((u8)func_088DC16C(D_09A4F0C4) == 0) {
             break;
         }
-        func_09ADB4B0_lobby_task(D_09B23A98_lobby_task, MAP_ID(D_089CC438));
+        func_09ADB4B0_lobby_task(D_09B23A98_lobby_task, MAP_ID((char *)D_089CC438));
         STATE(arg0)++;
     case 17:
         func_088DDBD8(D_09A4F0D0, 0xD, 0x17CB, 0);
@@ -314,7 +315,7 @@ extern "C" void func_09A6C668_lobby_task(char *arg0) {
         }
     case 25:
         func_088698B8(D_08A62C7C);
-        *(u8 *)(D_089CC438 + 0x10) = 0;
+        D_089CC438->unk10 = 0;
         STATE(arg0) = 0;
         SET_NEXT(arg0, func_09A6CF80_lobby_task);
         break;

@@ -1,6 +1,7 @@
 /* unit_09A601B8: 0x09A601B8-0x09A603F8, overlay gallery_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A601B8_gallery_task.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -17,7 +18,7 @@ extern F2 D_09A614B8_gallery_task;
 extern f32 D_09A614C0_gallery_task;
 extern s32 D_09A61500_gallery_task;
 extern u16 D_09A60F86_gallery_task;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C6C;
 extern s32 D_08A62D8C;
 extern char *D_09C1C0C8;
@@ -38,7 +39,7 @@ void func_09A601B8_gallery_task(char *arg0) {
         if (func_088855C4(D_08A62D8C, 1, 0, 0) != 0) {
             break;
         }
-        func_09C1A248(D_09C1C0C8, *(s8 *)(D_089CC438 + 0x6ADDA));
+        func_09C1A248(D_09C1C0C8, D_089CC438->unk6ADDA);
         func_09C1A308(D_09C1C0C8, *(u16 *)((char *)&D_09A60F86_gallery_task + ((s8 *)(arg0 + 0x22))[*(s8 *)(arg0 + 0x21)] * 12));
         *(s32 *)(arg0 + 0x1C) = *(s32 *)(arg0 + 0x1C) + 1;
         break;

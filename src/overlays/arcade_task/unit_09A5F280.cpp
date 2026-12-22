@@ -1,6 +1,7 @@
 /* unit_09A5F280: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F280_arcade_task.
  */
+#include "unk_game.h"
 
 /* First step: resets the menu header and takes the saved quest selection. */
 #pragma optimize_for_size off
@@ -71,7 +72,7 @@ extern u16 D_09A6E510_arcade_task;
 extern s32 D_09A6E380_arcade_task[];
 extern char *D_089CBBEC;
 extern char *D_089CBFFC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C58;
 extern char *D_08A62C5C;
 extern char *D_08A62D8C;
@@ -129,12 +130,12 @@ struct Game {
 extern "C" void func_09A5F280_arcade_task(C *self) {
     func_088832B4(D_08A62D8C, 0, 0);
     func_08882A74(D_08A62D8C, 6, 1);
-    *(s32 *)(D_089CC438 + 0x6AF14) |= 8;
+    D_089CC438->unk6AF14 |= 8;
     func_0884B284(D_089CBFFC);
     func_088DAFC8(D_09A4F0C4);
     func_088DB068(D_09A4F0C4);
     func_08860A04(D_08A62C58, 0);
-    func_08852A50(D_089CC438);
+    func_08852A50((char *)D_089CC438);
     func_09C2B270(D_09CFBC28);
     func_088306DC(D_089CBBEC);
     {
@@ -172,25 +173,25 @@ extern "C" void func_09A5F280_arcade_task(C *self) {
             self->next = pm;
         }
     }
-    memcpy(self->bB4, D_089CC438 + 0x69942, 5);
-    memset(D_089CC438 + 0x69942, 0, 5);
-    self->hBA = *(s16 *)(D_089CC438 + 0x69938);
-    self->bBC = *(s8 *)(D_089CC438 + 0x6993A);
-    self->bBD = *(s8 *)(D_089CC438 + 0x6993B);
-    self->bBE = *(s8 *)(D_089CC438 + 0x6993C);
-    self->bBF = *(s8 *)(D_089CC438 + 0x6993D);
-    self->bC0 = *(s8 *)(D_089CC438 + 0x6993E);
-    self->bC1 = *(s8 *)(D_089CC438 + 0x6993F);
-    self->bC2 = *(s8 *)(D_089CC438 + 0x69940);
-    self->bC3 = *(s8 *)(D_089CC438 + 0x69941);
-    *(s16 *)(D_089CC438 + 0x69938) = 0;
-    *(s8 *)(D_089CC438 + 0x6993A) = 0;
-    *(s8 *)(D_089CC438 + 0x6993B) = 0;
-    *(s8 *)(D_089CC438 + 0x6993C) = 0;
-    *(s8 *)(D_089CC438 + 0x6993D) = 0;
-    *(s8 *)(D_089CC438 + 0x6993E) = 0;
-    *(s8 *)(D_089CC438 + 0x6993F) = 0;
-    *(s8 *)(D_089CC438 + 0x69940) = 0;
-    *(s8 *)(D_089CC438 + 0x69941) = 0;
-    *(u8 *)(D_089CC438 + 0x28) = 0;
+    memcpy(self->bB4, (char *)D_089CC438 + 0x69942, 5);
+    memset((char *)D_089CC438 + 0x69942, 0, 5);
+    self->hBA = D_089CC438->unk69938;
+    self->bBC = D_089CC438->unk6993A;
+    self->bBD = D_089CC438->unk6993B;
+    self->bBE = D_089CC438->unk6993C;
+    self->bBF = D_089CC438->unk6993D;
+    self->bC0 = D_089CC438->unk6993E;
+    self->bC1 = D_089CC438->unk6993F;
+    self->bC2 = D_089CC438->unk69940;
+    self->bC3 = D_089CC438->unk69941;
+    D_089CC438->unk69938 = 0;
+    D_089CC438->unk6993A = 0;
+    D_089CC438->unk6993B = 0;
+    D_089CC438->unk6993C = 0;
+    D_089CC438->unk6993D = 0;
+    D_089CC438->unk6993E = 0;
+    D_089CC438->unk6993F = 0;
+    D_089CC438->unk69940 = 0;
+    D_089CC438->unk69941 = 0;
+    D_089CC438->unk28 = 0;
 }

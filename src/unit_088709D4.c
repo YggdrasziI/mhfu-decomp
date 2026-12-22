@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef short s16;
@@ -18,7 +19,7 @@ typedef struct {
     s32 unk8;
 } Msg;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A1DAEC;
 
 extern void func_088AB514(s32, s32, char *);
@@ -26,7 +27,7 @@ extern void func_088AB514(s32, s32, char *);
 void func_088709D4(char *arg0) {
     Msg m;
 
-    if ((u8) D_089CC438[0x422] != 0) {
+    if (D_089CC438->unk422 != 0) {
         return;
     }
     m.type = 5;

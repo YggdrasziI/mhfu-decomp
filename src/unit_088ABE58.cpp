@@ -11,6 +11,7 @@
  * in unk171 of the session object, clears the bit and the record's active
  * flag and removes or resets the member's object.
  */
+#include "unk_game.h"
 
 typedef unsigned char u8;
 typedef signed char s8;
@@ -29,7 +30,7 @@ typedef struct {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern char *D_08A62C7C;
 extern s32 D_09A4F0C4;
@@ -64,7 +65,7 @@ void func_088ABE58(Lobby *l) {
     on = sceWlanGetSwitchState() == 1;
     if (l->unk176 != on) {
         if (sceWlanGetSwitchState() != 1) {
-            func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089ACF9C));
+            func_088307BC(D_089CBBEC, func_0885151C((char *)D_089CC438, D_089ACF9C));
         }
     }
     if (l->unk176 != 0) {
@@ -72,11 +73,11 @@ void func_088ABE58(Lobby *l) {
     }
     for (i = 0; i < 4; i++) {
         if (clearBit(&D_09A1DAEC->unk171, i)) {
-            *(u8 *) (D_089CC438 + (u8) i * 0x8C + 0x30) = 0;
+            *(u8 *) ((char *)D_089CC438 + (u8) i * 0x8C + 0x30) = 0;
             func_08830728(D_089CBBEC, 3, 3, i);
             p = func_088DCEBC(D_09A4F0C4, i);
             if (p != 0) {
-                if (*(u16 *) (p + 0x29A) != *(u16 *) (D_089CC438 + 0x6AF0E)) {
+                if (*(u16 *) (p + 0x29A) != D_089CC438->unk6AF0E) {
                     func_088DB534(D_09A4F0C4, *(u8 *) (p + 0x1E6));
                     func_088DBE70(D_09A4F0C4, *(u16 *) (p + 0x1E6));
                     func_08865D84(p);

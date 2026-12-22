@@ -9,6 +9,7 @@
  * are placeholders. Flag tests keep their `sltu` (bool). Speed setting:
  * the 3-byte copy loops are unrolled.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -78,7 +79,7 @@ struct Rec {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
 extern s32 D_09CFBBC8;
 extern char *D_09A0B544;
@@ -116,7 +117,7 @@ s32 func_0883BB10(char *arg0, s32 arg1) {
                 char *rec;
 
                 count = 0;
-                rec = D_089CC438;
+                rec = (char *)D_089CC438;
                 for (i = 0; i < 13; i++) {
                     if (*(s8 *)(rec + 0x69BEC) != 0) {
                         count++;
@@ -139,7 +140,7 @@ s32 func_0883BB10(char *arg0, s32 arg1) {
                         *(u8 *)(arg0 + 0x117D) = 2;
                         *(u16 *)(arg0 + 0x5FC) = 0xE;
                         for (k = 0; k < 3; k++) {
-                            *(u8 *)(arg0 + 0x117F + k) = *(u8 *)(D_089CC438 + 0x6A19D + k);
+                            *(u8 *)(arg0 + 0x117F + k) = *(u8 *)((char *)D_089CC438 + 0x6A19D + k);
                         }
                         for (; k < 13; k++) {
                             (arg0 + 0x117F)[k] = 0;
@@ -154,7 +155,7 @@ s32 func_0883BB10(char *arg0, s32 arg1) {
                     *(u8 *)(arg0 + 0x117C) = 0;
                     *(s32 *)(arg0 + 0x5E8) &= ~4;
                     *(u8 *)(arg0 + 0x117E) = 0;
-                    *(char **)(arg0 + 0x118C) = D_089CC438 + *(u8 *)(arg0 + 0x117E) * 0x70 + 0x69BEC;
+                    *(char **)(arg0 + 0x118C) = (char *)D_089CC438 + *(u8 *)(arg0 + 0x117E) * 0x70 + 0x69BEC;
                     break;
                 }
             }
@@ -166,7 +167,7 @@ s32 func_0883BB10(char *arg0, s32 arg1) {
 
             func_0881C2E4(arg0, (u8 *)(arg0 + 0x57F), arg1, 3);
             count = 0;
-            rec = D_089CC438;
+            rec = (char *)D_089CC438;
             for (i = 0; i < 13; i++) {
                 if (*(s8 *)(rec + 0x69BEC) != 0) {
                     count++;
@@ -205,7 +206,7 @@ s32 func_0883BB10(char *arg0, s32 arg1) {
         if ((u16) arg1 & 0x4000) {
             switch (*(u8 *)(arg0 + 0x57F)) {
             case 0:
-                if (*(s8 *)((char *) (*(u8 *)(arg0 + 0x117E) * 0x70) + (s32) D_089CC438 + 0x69BEC) != 0) {
+                if (*(s8 *)((char *) (*(u8 *)(arg0 + 0x117E) * 0x70) + (s32) (char *)D_089CC438 + 0x69BEC) != 0) {
                     *(u8 *)(arg0 + 0x57E) = 10;
                     *(u16 *)(arg0 + 0x5FC) = 0x28;
                     func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
@@ -221,7 +222,7 @@ s32 func_0883BB10(char *arg0, s32 arg1) {
                     a = *(u8 *)(arg0 + 0x117E);
                     b = *(u8 *)(arg0 + 0x117B);
                     if (b != a) {
-                        char *r = D_089CC438 + 0x69BEC;
+                        char *r = (char *)D_089CC438 + 0x69BEC;
 
                         if (((*(s8 *)(r + a * 0x70) & 2) || (*(s8 *)(r + b * 0x70) & 2)) && (a >= 3 || b >= 3)) {
                             *(u8 *)(arg0 + 0x57E) = 3;
@@ -238,7 +239,7 @@ s32 func_0883BB10(char *arg0, s32 arg1) {
                 func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
                 break;
             case 2:
-                if (*(s8 *)((char *) (*(u8 *)(arg0 + 0x117E) * 0x70) + (s32) D_089CC438 + 0x69BEC) != 0) {
+                if (*(s8 *)((char *) (*(u8 *)(arg0 + 0x117E) * 0x70) + (s32) (char *)D_089CC438 + 0x69BEC) != 0) {
                     *(u16 *)(arg0 + 0x5FC) = 0x1F;
                     *(u8 *)(arg0 + 0x57E) = 3;
                     *(u8 *)(arg0 + 0x537) = 1;
@@ -282,15 +283,15 @@ s32 func_0883BB10(char *arg0, s32 arg1) {
         }
         func_0881C2E4(arg0, (u8 *)(arg0 + 0x117A), arg1, n);
         *(u8 *)(arg0 + 0x117E) = *(u8 *)(arg0 + 0x117A) + base;
-        *(char **)(arg0 + 0x118C) = D_089CC438 + *(u8 *)(arg0 + 0x117E) * 0x70 + 0x69BEC;
+        *(char **)(arg0 + 0x118C) = (char *)D_089CC438 + *(u8 *)(arg0 + 0x117E) * 0x70 + 0x69BEC;
         break;
     }
     case 3:
         if ((u16) arg1 & 0x4000) {
             if (*(u8 *)(arg0 + 0x537) == 0) {
                 if (*(u8 *)(arg0 + 0x57F) == 1) {
-                    *(s8 *)((char *) (*(u8 *)(arg0 + 0x117E) * 0x70) + (s32) D_089CC438 + 0x69BEC) &= ~2;
-                    *(s8 *)((char *) (*(u8 *)(arg0 + 0x117B) * 0x70) + (s32) D_089CC438 + 0x69BEC) &= ~2;
+                    *(s8 *)((char *) (*(u8 *)(arg0 + 0x117E) * 0x70) + (s32) (char *)D_089CC438 + 0x69BEC) &= ~2;
+                    *(s8 *)((char *) (*(u8 *)(arg0 + 0x117B) * 0x70) + (s32) (char *)D_089CC438 + 0x69BEC) &= ~2;
                 }
                 *(u8 *)(arg0 + 0x57E) = 4;
                 func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
@@ -316,16 +317,16 @@ s32 func_0883BB10(char *arg0, s32 arg1) {
             u8 t;
             s32 k;
 
-            a = *(Rec *)(D_089CC438 + *(u8 *)(arg0 + 0x117E) * 0x70 + 0x69BEC);
-            b = *(Rec *)(D_089CC438 + *(u8 *)(arg0 + 0x117B) * 0x70 + 0x69BEC);
+            a = *(Rec *)((char *)D_089CC438 + *(u8 *)(arg0 + 0x117E) * 0x70 + 0x69BEC);
+            b = *(Rec *)((char *)D_089CC438 + *(u8 *)(arg0 + 0x117B) * 0x70 + 0x69BEC);
 
-            *(Rec *)(D_089CC438 + *(u8 *)(arg0 + 0x117E) * 0x70 + 0x69BEC) = b;
-            *(Rec *)(D_089CC438 + *(u8 *)(arg0 + 0x117B) * 0x70 + 0x69BEC) = a;
+            *(Rec *)((char *)D_089CC438 + *(u8 *)(arg0 + 0x117E) * 0x70 + 0x69BEC) = b;
+            *(Rec *)((char *)D_089CC438 + *(u8 *)(arg0 + 0x117B) * 0x70 + 0x69BEC) = a;
             t = *(u8 *)((char *) (s32) *(u8 *)(arg0 + 0x117E) + (s32) arg0 + 0x117F);
             *(u8 *)((char *) (s32) *(u8 *)(arg0 + 0x117E) + (s32) arg0 + 0x117F) = *(u8 *)((char *) (s32) *(u8 *)(arg0 + 0x117B) + (s32) arg0 + 0x117F);
             *(u8 *)((char *) (s32) *(u8 *)(arg0 + 0x117B) + (s32) arg0 + 0x117F) = t;
             for (k = 0; k < 3; k++) {
-                *(u8 *)(D_089CC438 + 0x6A19D + k) = *(u8 *)(arg0 + 0x117F + k);
+                *(u8 *)((char *)D_089CC438 + 0x6A19D + k) = *(u8 *)(arg0 + 0x117F + k);
             }
             *(u8 *)(arg0 + 0x57E) = 1;
             *(u8 *)(arg0 + 0x117B) = 0xFF;
@@ -333,9 +334,9 @@ s32 func_0883BB10(char *arg0, s32 arg1) {
         } else {
             s32 e = *(u8 *)(arg0 + 0x117E);
 
-            memset(D_089CC438 + e * 0x70 + 0x69BEC, 0, 0x70);
-            *(u16 *)(D_089CC438 + 0x6A1A0) &= ~(1 << (u8) e);
-            ((long long *)(D_089CC438 + 0x6A1A8))[e] = 0;
+            memset((char *)D_089CC438 + e * 0x70 + 0x69BEC, 0, 0x70);
+            D_089CC438->unk6A1A0 &= ~(1 << (u8) e);
+            ((long long *)((char *)D_089CC438 + 0x6A1A8))[e] = 0;
             func_09C26678(D_09CFBBC8);
             arg1 = (u16) (arg1 | 0x2000);
         }
@@ -348,13 +349,13 @@ s32 func_0883BB10(char *arg0, s32 arg1) {
             func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);
             break;
         }
-        if ((bool) (*(s32 *)(D_089CC438 + 0x6AF14) & 1) == 1) {
+        if ((bool) (D_089CC438->unk6AF14 & 1) == 1) {
             func_0881C2E4(arg0, (u8 *)(arg0 + 0x587), arg1, 3);
         } else if ((u16) arg1 & 0x10) {
             if (--*(s8 *)(arg0 + 0x587) < 0) {
                 *(s8 *)(arg0 + 0x587) = 3;
             }
-            if (*(s8 *)(arg0 + 0x587) == *(u8 *)(D_089CC438 + 0x28)) {
+            if (*(s8 *)(arg0 + 0x587) == D_089CC438->unk28) {
                 *(s8 *)(arg0 + 0x587) = *(s8 *)(arg0 + 0x587) - 1;
             }
             if (*(s8 *)(arg0 + 0x587) < 0) {
@@ -365,7 +366,7 @@ s32 func_0883BB10(char *arg0, s32 arg1) {
             if (++*(s8 *)(arg0 + 0x587) > 3) {
                 *(s8 *)(arg0 + 0x587) = 0;
             }
-            if (*(s8 *)(arg0 + 0x587) == *(u8 *)(D_089CC438 + 0x28)) {
+            if (*(s8 *)(arg0 + 0x587) == D_089CC438->unk28) {
                 *(s8 *)(arg0 + 0x587) = *(s8 *)(arg0 + 0x587) + 1;
             }
             if (*(s8 *)(arg0 + 0x587) > 3) {
@@ -376,8 +377,8 @@ s32 func_0883BB10(char *arg0, s32 arg1) {
         if ((u16) arg1 & 0x4000) {
             u8 ok;
 
-            if ((bool) (*(s32 *)(D_089CC438 + 0x6AF14) & 1) == 0) {
-                ok = *(u8 *)((char *) (*(u8 *)(arg0 + 0x587) * 0x8C) + (s32) D_089CC438 + 0x30) != 0;
+            if ((bool) (D_089CC438->unk6AF14 & 1) == 0) {
+                ok = *(u8 *)((char *) (*(u8 *)(arg0 + 0x587) * 0x8C) + (s32) (char *)D_089CC438 + 0x30) != 0;
             } else {
                 char *p = func_0883B3D4((s32) arg0, *(s8 *)(arg0 + 0x587));
 
@@ -394,13 +395,13 @@ s32 func_0883BB10(char *arg0, s32 arg1) {
                 o[0x5C9] = *(s8 *)(arg0 + 0x587);
                 e = *(u8 *)(arg0 + 0x117E);
                 *(s32 *)(o + 0x5D8) = e;
-                memcpy(o + 0x5DC, D_089CC438 + e * 0x70 + 0x69C4C, 0x10);
+                memcpy(o + 0x5DC, (char *)D_089CC438 + e * 0x70 + 0x69C4C, 0x10);
                 *(s32 *)(o + 0x614) |= 0x40;
-                if ((bool) (*(s32 *)(D_089CC438 + 0x6AF14) & 1) != 0) {
+                if ((bool) (D_089CC438->unk6AF14 & 1) != 0) {
                     char *p = func_0883B3D4((s32) arg0, *(s8 *)(arg0 + 0x587));
 
                     *(Id8 *)(o + 0x5CE) = *(Id8 *)p;
-                    func_0889D504(D_09A0B544, p, D_089CC438 + *(u8 *)(arg0 + 0x117E) * 0x70 + 0x69C4C);
+                    func_0889D504(D_09A0B544, p, (char *)D_089CC438 + *(u8 *)(arg0 + 0x117E) * 0x70 + 0x69C4C);
                     func_0889D6EC(D_09A0B544);
                 }
                 (*(u8 *)(arg0 + 0x57E))++;
@@ -412,7 +413,7 @@ s32 func_0883BB10(char *arg0, s32 arg1) {
         break;
     case 11:
         if ((bool) (*(s32 *)(*(char **)(arg0 + 0x530) + 0x614) & 8) != 0) {
-            if ((bool) (*(s32 *)(D_089CC438 + 0x6AF14) & 1) == 0) {
+            if ((bool) (D_089CC438->unk6AF14 & 1) == 0) {
                 func_088490C8(arg0);
             } else {
                 func_08834548(arg0);

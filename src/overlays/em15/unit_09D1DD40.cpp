@@ -1,6 +1,8 @@
 /* unit_09D1DD40: module em15 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1DD40_em15.
  */
+#include "unk_game.h"
+
 /* Action request filter; close relative of func_09D1DD58_em83
  * (src/overlays/em83/unit_09D1DD58.cpp). */
 #pragma optimize_for_size off
@@ -42,7 +44,7 @@ extern void func_08865E40(char *);
 extern char *func_088DCEBC(s32, s32);
 extern void func_09AB9FC8(char *, u8, Vec *, s32);
 extern s32 func_09C400D0(char *a0, char *pos, f32 *out, void *rec);
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern char *D_09D1A060;
 
@@ -206,7 +208,7 @@ void func_09D1DD40_em15(char *p, s32 a1, u8 a2) {
         break;
     case 0x21:
         if (*(u8 *)(p + 0x6DB)) {
-            r = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+            r = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
             *(u8 *)(p + 0x637) = 0;
             if (*(u8 *)(p + 0x542) == 0xFF) {
                 a1 = 0x22;

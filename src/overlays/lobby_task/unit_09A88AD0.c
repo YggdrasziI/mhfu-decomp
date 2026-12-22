@@ -1,6 +1,7 @@
 /* unit_09A88AD0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A88AD0_lobby_task.
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -49,7 +50,7 @@ typedef struct Board {
     u8 counts[8];  /* 0x8BA */
 } Board;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09B22D70_lobby_task;
 extern char *D_09CFBC28;
 extern char *D_09A0B544;
@@ -62,11 +63,11 @@ s32 func_09A88AD0_lobby_task(Board *o, u16 id) {
     Quest *q;
 
     q = func_09A87D08_lobby_task(o, id);
-    if (*(s32 *)(D_089CC438 + 0x696F0) < q->fee) {
+    if (D_089CC438->unk696F0 < q->fee) {
         return 1;
     }
-    *(s32 *)(D_089CC438 + 0x47C) = q->fee;
-    func_0884FBA4(D_089CC438, -q->fee);
+    D_089CC438->unk47C = q->fee;
+    func_0884FBA4((char *)D_089CC438, -q->fee);
     func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 8);
     return 0;
 }

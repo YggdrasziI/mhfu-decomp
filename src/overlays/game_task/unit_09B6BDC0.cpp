@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09B6BDC0_game_task.
  * Owns the pointer(s) to member at 0x09BFE0F0 (virtual, +0x28).
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -98,7 +99,7 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62D8C;
 extern char *D_09C18FD0_game_task;
 extern s32 func_08883B54(char *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, s32);
@@ -117,7 +118,7 @@ static inline void set_step(Obj *o) {
     }
 }
 
-#define IS_LOCAL(o) ((o)->id == *(u16 *)(D_089CC438 + 0x6AF0E))
+#define IS_LOCAL(o) ((o)->id == D_089CC438->unk6AF0E)
 
 void func_09B6BDC0_game_task(Obj *o) {
     if (++o->timer >= 0x4B) {

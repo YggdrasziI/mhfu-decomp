@@ -1,6 +1,7 @@
 /* unit_09AC4850: overlay game_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09AC4850_game_task.
  */
+#include "unk_game.h"
 
 /* func_09AC4850_game_task: per-frame update of an object driven by its state
  * byte at 0x1D4 (0..3). VObj is a placeholder class (virtual call at vtable
@@ -47,7 +48,7 @@ struct VObj {
 };
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 void func_09AC58D0_game_task(VObj *);
 void func_09AC59A8_game_task(VObj *);
 void func_09AC5B30_game_task(VObj *);
@@ -94,7 +95,7 @@ extern "C" void func_09AC4850_game_task(VObj *p) {
     }
     p->vfunc_80();
     p->flags |= 4;
-    if (U16(0x29A) == *(u16 *)(D_089CC438 + 0x6AF0E) && (bool)(U32(0x638) & 0x8000) != 0) {
+    if (U16(0x29A) == D_089CC438->unk6AF0E && (bool)(U32(0x638) & 0x8000) != 0) {
         p->flags &= ~4;
     }
     func_08865BD0(p);

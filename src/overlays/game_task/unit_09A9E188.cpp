@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A9E188_game_task.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef short s16;
@@ -68,7 +69,7 @@ struct VObj {
 #define B(o, k) (*(u8 *)((char *)(o) + (k)))
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 
 extern void func_09A6F4C0_game_task(VObj *obj, s32 arg1, s16 a, s16 b);
@@ -124,7 +125,7 @@ void func_09A9E188_game_task(VObj *o, s32 arg1)
         func_09A67778_game_task(o, 0, 0x22, 0);
         return;
     }
-    if ((W(o, 0x484) & 0x4000) && H(o, 0x55A) >= 0x4B && func_0884FA5C(D_089CC438, 1) == 0) {
+    if ((W(o, 0x484) & 0x4000) && H(o, 0x55A) >= 0x4B && func_0884FA5C((char *)D_089CC438, 1) == 0) {
         H(o, 0x320) = W(o, 0x1F4);
         o->vfunc_6C(0, 0x1C, 4);
         return;
@@ -148,9 +149,9 @@ void func_09A9E188_game_task(VObj *o, s32 arg1)
     vec_xform((char *)o + 0x10, &in, &out);
     F(o, 0x200) += out.x;
     F(o, 0x208) += out.z;
-    if ((s32)(o->h1E6 == B(D_089CC438, 0x28)) != 0) {
+    if ((s32)(o->h1E6 == D_089CC438->unk28) != 0) {
         r = func_09AA5EB0_game_task(o);
-        if (r != 5 && ((s32)(o->h1E6 == B(D_089CC438, 0x28)) == 1 ||
+        if (r != 5 && ((s32)(o->h1E6 == D_089CC438->unk28) == 1 ||
                    (s32)((UW(D_08A631A0, 0xF7A57C) & 1) != 0) == 0)) {
             if (func_08865CB8(o, 0, 0x22) == 0 || H(o, 0x55A) > 0) {
             if (r == 3) {

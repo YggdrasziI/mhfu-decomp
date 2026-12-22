@@ -1,6 +1,7 @@
 /* unit_09A61820: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A61820_arcade_task.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -38,7 +39,7 @@ typedef struct { Mac8 id; u8 pad08[92]; } Peer; /* 100 bytes */
 
 extern "C" {
 extern V *D_089CC434;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CC01C;
 extern char *D_089CBBEC;
 extern s32 D_08A62C6C;
@@ -142,7 +143,7 @@ static inline void release(s32 id) {
 }
 
 static inline s32 rank_too_low(s32 rank) {
-    return U8(D_089CC438, 0x44BC) < rank;
+    return D_089CC438->unk44BC < rank;
 }
 
 static inline bool mac_set(s8 *m) {
@@ -208,7 +209,7 @@ extern "C" void func_09A61820_arcade_task(char *arg0) {
         return;
     }
     S8(arg0, 0x8C) = S8(arg0, 0x8D);
-    func_08850FB8(D_089CC438);
+    func_08850FB8((char *)D_089CC438);
     switch (S8(arg0, 0x8C)) {
     case 0:
         S8(arg0, 0xA3) = 0;

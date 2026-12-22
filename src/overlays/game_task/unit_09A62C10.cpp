@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A62C10_game_task.
  */
+#include "unk_game.h"
 
 /* func_09A62C10_game_task: step state machine (state word at +0x44), each
  * step falls through to the next; returns 1 when done, 0 while waiting.
@@ -52,7 +53,7 @@ struct Table {
 extern "C" {
 
 extern Mgr *D_089CC434;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern Table *D_09A4F0D0;
 extern char *D_09A4F060;
 extern char *D_08A62C7C;
@@ -79,7 +80,7 @@ s32 func_09A62C10_game_task(char *arg0) {
     u16 v;
     Table *t;
 
-    v = *(u16 *)(D_089CC438 + 0x6AF0E);
+    v = D_089CC438->unk6AF0E;
     switch (*(s32 *)(arg0 + 0x44)) {
     case 0:
         if (D_089CC434->vfunc_38() != 0) {

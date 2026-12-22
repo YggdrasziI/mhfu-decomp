@@ -1,6 +1,7 @@
 /* unit_09BAF848: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BAF848_game_task.
  */
+#include "unk_game.h"
 #include "unk_objects.h"
 
 typedef unsigned char u8;
@@ -18,7 +19,7 @@ typedef struct Row {
     u8 bA;      /* 0xA */
 } Row;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
 extern char *D_09C18FD0_game_task;
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
@@ -97,7 +98,7 @@ void func_09BAF848_game_task(UnkObj_A *p, s32 idx) {
             p->unk1D6 = p->unk1D6 + 1;
             func_08812F90(D_089CBBE4, 0, p);
         }
-        if ((s32)(p->unk1E6 == *(u8 *)(D_089CC438 + 0x28)) == 1) {
+        if ((s32)(p->unk1E6 == D_089CC438->unk28) == 1) {
             switch (p->unk324) {
             case 0x580:
                 if ((u8)in_frames(p, 112.0f, 132.0f)) {

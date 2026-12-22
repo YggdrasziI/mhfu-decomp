@@ -2,7 +2,7 @@
  * Bounds (hypothesis): one function, func_09BB5340_game_task.
  * It owns the jump table jtbl_09C10CD8_game_task (6 words).
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -44,7 +44,7 @@ typedef struct Obj {
     s32 w1124;
 } Obj;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern void func_09A6F4C0_game_task(Obj *, s32, s16, s16);
 extern void func_088D5C74(Obj *, s32, s32, s32);
 extern void func_09A8B328_game_task(Obj *, u16, u16);
@@ -139,7 +139,7 @@ void func_09BB5340_game_task(Obj *p, s32 mode) {
     default:
         func_09BB6C10_game_task(p);
         if ((u8)func_08864408(40.0f, p->anim, 0)) {
-            if ((s32)(p->h1E6 == B(D_089CC438, 0x28)) == 1) {
+            if ((s32)(p->h1E6 == D_089CC438->unk28) == 1) {
                 if (p->w1124 != 2 || p->h55A <= 0) {
                     if ((u8)func_09BB6A68_game_task(p) == 0) {
                         func_09BB6C40_game_task(p);

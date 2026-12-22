@@ -9,7 +9,7 @@
  * pointers: a device that reproduces the field reloads after the
  * comparison, not a claim about the original source.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -30,7 +30,7 @@ typedef struct {
     s16 v;
 } Slot;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_08A62C7C;
 extern s32 D_09A4F0C4;
@@ -80,13 +80,13 @@ void func_0886F894(char *arg0) {
     s16 tv;
     u16 bid;
 
-    obj = func_088DCEBC(D_09A4F0C4, D_089CC438[0x28]);
+    obj = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     flag = 0;
-    *(s32 *)(D_089CC438 + 0x410) = 0;
-    *(s32 *)(D_089CC438 + 0x414) = 0;
+    D_089CC438->unk410 = 0;
+    D_089CC438->unk414 = 0;
     for (i = 0; i < 32; i++) {
-        *(u16 *)(D_089CC438 + i * 4 + 0x390) = 0;
-        *(u16 *)(D_089CC438 + i * 4 + 0x392) = 0;
+        *(u16 *)((char *)D_089CC438 + i * 4 + 0x390) = 0;
+        *(u16 *)((char *)D_089CC438 + i * 4 + 0x392) = 0;
     }
     cnt = 0;
     e = *(Ent **)(arg0 + 0x5C);
@@ -102,7 +102,7 @@ void func_0886F894(char *arg0) {
             } else {
                 switch (e->id) {
                 case 0x8000:
-                    bit = (*(s32 *)(D_089CC438 + 0x70000 - 0x50EC) & 4) != 0;
+                    bit = (*(s32 *)((char *)D_089CC438 + 0x70000 - 0x50EC) & 4) != 0;
                     if (bit == 1) {
                         chances = D_089A7F68;
                         break;
@@ -147,7 +147,7 @@ void func_0886F894(char *arg0) {
                 case 0x110: case 0x111: case 0x112: case 0x113:
                 case 0x114: case 0x115: case 0x116: case 0x117:
                 case 0x118: case 0x119:
-                    w = *(u16 *)(D_089CC438 + 0x70000 - 0x50EE);
+                    w = *(u16 *)((char *)D_089CC438 + 0x70000 - 0x50EE);
                     if (func_0886F78C(arg0) < *(s32 *)(D_089A7D1C + w * 56 + e->id * 4 - 0x36F68)) {
                         goto next;
                     }
@@ -198,8 +198,8 @@ void func_0886F894(char *arg0) {
                 item = p[0];
                 if (item != 0) {
                     cnt++;
-                    *(u16 *)(D_089CC438 + off + 0x390) = item;
-                    *(u16 *)(D_089CC438 + off + 0x392) = p[1];
+                    *(u16 *)((char *)D_089CC438 + off + 0x390) = item;
+                    *(u16 *)((char *)D_089CC438 + off + 0x392) = p[1];
                     off += 4;
                 }
                 if (cnt >= 16) {
@@ -214,9 +214,9 @@ void func_0886F894(char *arg0) {
         } while (e->id != 0xFFFF);
     }
     func_08872444(arg0);
-    a = (Slot *)(D_089CC438 + 0x390);
+    a = (Slot *)((char *)D_089CC438 + 0x390);
     for (si = 0; si < 15; si++, a++) {
-        b = (Slot *)(D_089CC438 + (si + 1) * 4 + 0x390);
+        b = (Slot *)((char *)D_089CC438 + (si + 1) * 4 + 0x390);
         for (sj = si + 1; sj <= 15; sj++, b++) {
             bid = b->id;
             if (bid != 0 && bid < a->id) {
@@ -229,9 +229,9 @@ void func_0886F894(char *arg0) {
             }
         }
     }
-    a = (Slot *)(D_089CC438 + 0x3D0);
+    a = (Slot *)((char *)D_089CC438 + 0x3D0);
     for (si = 16; si < 31; si++, a++) {
-        b = (Slot *)(D_089CC438 + (si + 1) * 4 + 0x390);
+        b = (Slot *)((char *)D_089CC438 + (si + 1) * 4 + 0x390);
         for (sj = si + 1; sj <= 31; sj++, b++) {
             bid = b->id;
             if (bid != 0 && bid < a->id) {

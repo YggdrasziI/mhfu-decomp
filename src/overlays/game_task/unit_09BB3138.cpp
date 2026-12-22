@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09BB3138_game_task.
  * Owns jtbl_09C10C40_game_task and jtbl_09C10C60_game_task (7 words each).
  */
+#include "unk_game.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -63,7 +64,7 @@ struct Obj {
 #define U8(o, k) (*(u8 *)((char *)(o) + (k)))
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09C18FD0_game_task;
 extern s16 D_09C0BD28_game_task[];
 extern u8 D_09C0BD38_game_task[];
@@ -190,7 +191,7 @@ extern "C" void func_09BB3138_game_task(Obj *o, s32 mode) {
             id = 0x1A;
             break;
         }
-        if ((s32)(o->h1E6 == U8(D_089CC438, 0x28)) == 1) {
+        if ((s32)(o->h1E6 == D_089CC438->unk28) == 1) {
             if ((u8)in_range(o, lo, hi) && o->w1120 == 1) {
                 if (o->b67C == 0 || (u8)func_09BB4D10_game_task(o) == 0) {
                     func_09A67778_game_task(o, 1, 0xE, 0xC);

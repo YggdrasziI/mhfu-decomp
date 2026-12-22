@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AF1808_game_task.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef unsigned short u16;
@@ -11,7 +12,7 @@ typedef struct {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern void func_09C670A8(Vec *, s32, s32, f32, Vec *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
@@ -31,8 +32,8 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
 void func_09AF1808_game_task(char *obj, f32 f) {
     Vec v;
 
-    if (*(u16 *)(obj + 0x29A) == *(u16 *)(D_089CC438 + 0x6AF0E)) {
-        if ((*(u16 *)(D_089CC438 + 0x1C) & 3) == 0) {
+    if (*(u16 *)(obj + 0x29A) == D_089CC438->unk6AF0E) {
+        if ((D_089CC438->unk1C & 3) == 0) {
             if (!(*(f32 *)(obj + 0x204) < *(f32 *)(obj + 0x2A0) - *(f32 *)(obj + 0x2A8) - 100.0f)) {
                 vec_set(&v, *(f32 *)(obj + 0x200), *(f32 *)(obj + 0x2A0), *(f32 *)(obj + 0x208), 1.0f);
                 func_09C670A8(&v, 2, 2, f * *(f32 *)(obj + 0x220), 0);

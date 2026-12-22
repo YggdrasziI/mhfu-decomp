@@ -1,6 +1,7 @@
 /* unit_09AEC6A0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AEC6A0_lobby_task.
  */
+#include "unk_game.h"
 
 /* Draws one page (10 x 10 slots) of the item or equipment box, the cursor and the name of
  * the selected slot. The flag 0x10 selects the equipment box.
@@ -22,7 +23,7 @@ typedef struct { s32 v; u8 unk4[0x14]; } Price;
 typedef struct { u8 v; u8 unk1[0x17]; } Max;
 
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern char *D_08A62C54;
 extern s32 D_08A62C50;
@@ -128,8 +129,8 @@ void func_09AEC6A0_lobby_task(char *arg0, s16 idx, s32 flags, s32 layer) {
     Box *box;
     Save *save;
 
-    func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
-    save = (Save *)(D_089CC438 + 0x4A0);
+    func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    save = (Save *)((char *)D_089CC438 + 0x4A0);
     raw = (flags & 0x10) != 0;
     alpha = (flags & 0x20) == 0 ? 0xFF : 0x60;
     if (!(flags & 0x100)) {
@@ -165,7 +166,7 @@ void func_09AEC6A0_lobby_task(char *arg0, s16 idx, s32 flags, s32 layer) {
             func_0882D8DC(D_089CBBEC, H.x + i % 10 * H.dx, H.y + i / 10 * H.dy, H.w, H.h, 0, 0, 0, alpha);
         }
         mode = -1;
-        if (func_0885B160(D_08A62C50, func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28)), 0, 1) == 1) {
+        if (func_0885B160(D_08A62C50, func_088DCEBC(D_09A4F0C4, D_089CC438->unk28), 0, 1) == 1) {
             mode = 1;
         }
         it = (Item *)list + start;
@@ -202,7 +203,7 @@ void func_09AEC6A0_lobby_task(char *arg0, s16 idx, s32 flags, s32 layer) {
             func_08832B98(D_089CBBEC, 1);
         }
         for (i = 0; i < 100; i++) {
-            if (!(flags & 0x100) && (u8)func_08850C9C(D_089CC438, start + i) == 1) {
+            if (!(flags & 0x100) && (u8)func_08850C9C((char *)D_089CC438, start + i) == 1) {
                 FILL(i, 8, 0x3C, 0x6A);
             } else {
                 FILL(i, 0, 0, 0);
@@ -214,14 +215,14 @@ void func_09AEC6A0_lobby_task(char *arg0, s16 idx, s32 flags, s32 layer) {
             if (e->kind != 0) {
                 func_0885C83C(D_08A62C54, e->type, e->id);
                 if (flags & 0x200) {
-                    if ((u8)func_08850C9C(D_089CC438, slot) == 1) {
+                    if ((u8)func_08850C9C((char *)D_089CC438, slot) == 1) {
                         ICON(j, 1);
                         MARKC(j, 0x8D);
                     } else {
                         ICON(j, 0);
                     }
                 } else if (flags & 0x8000000) {
-                    if ((u8)func_08850C9C(D_089CC438, slot) == 1) {
+                    if ((u8)func_08850C9C((char *)D_089CC438, slot) == 1) {
                         type = e->type;
                         off = 0;
                         if (type == 5 || type == 6) {
@@ -257,14 +258,14 @@ void func_09AEC6A0_lobby_task(char *arg0, s16 idx, s32 flags, s32 layer) {
                         off = 1;
                     }
                     ICON(j, off);
-                    if ((u8)func_08850C9C(D_089CC438, slot) == 1) {
+                    if ((u8)func_08850C9C((char *)D_089CC438, slot) == 1) {
                         if (off == 0) {
                             MARK(j, 0xFF, 0xFF, 0, 0x8D);
                         } else {
                             MARK(j, 0x80, 0x80, 0x10, 0x8D);
                         }
                     }
-                } else if (!(flags & 0x100) && (u8)func_08850C9C(D_089CC438, slot) == 1) {
+                } else if (!(flags & 0x100) && (u8)func_08850C9C((char *)D_089CC438, slot) == 1) {
                     ICON(j, 0);
                     if (G.w <= 16) {
                         MARKC(j, 0x16C);
@@ -292,7 +293,7 @@ void func_09AEC6A0_lobby_task(char *arg0, s16 idx, s32 flags, s32 layer) {
             func_08891474(D_08A631A8, box->tx + D_09B0B368_lobby_task - D_09B0B360_lobby_task - D_09B0B358_lobby_task, box->ty + 2,
                           D_09B0AE20_lobby_task, TXT(D_09B0514A_lobby_task));
             func_08890E38(D_08A631A8, 0);
-            n = func_08850E58(D_089CC438);
+            n = func_08850E58((char *)D_089CC438);
             if (n > 1) {
                 func_08891474(D_08A631A8, box->tx + D_09B0B370_lobby_task, box->ty + 2, D_09B0B378_lobby_task,
                               *(u16 *)(arg0 + 0x42) / 100 + 1, n);
@@ -327,21 +328,21 @@ void func_09AEC6A0_lobby_task(char *arg0, s16 idx, s32 flags, s32 layer) {
             id = it->id;
             if (!hide) {
                 if (id == 0) {
-                    sprintf(buf, D_09B0AE20_lobby_task, func_08851528(D_089CC438, 0));
+                    sprintf(buf, D_09B0AE20_lobby_task, func_08851528((char *)D_089CC438, 0));
                     price = -1;
                 } else {
                     switch (D_0899D19B[id].v) {
                     case 0xFF:
-                        sprintf(buf, D_09B0B380_lobby_task, func_08851528(D_089CC438, id), TXT(D_09B04DD6_lobby_task));
+                        sprintf(buf, D_09B0B380_lobby_task, func_08851528((char *)D_089CC438, id), TXT(D_09B04DD6_lobby_task));
                         break;
                     default: {
                         s32 n = it->n;
 
                         if (n >= 99) {
-                            sprintf(buf, D_09B0B380_lobby_task, func_08851528(D_089CC438, id), TXT(D_09B04DD8_lobby_task));
+                            sprintf(buf, D_09B0B380_lobby_task, func_08851528((char *)D_089CC438, id), TXT(D_09B04DD8_lobby_task));
                             full = 1;
                         } else {
-                            sprintf(buf, D_09B0B388_lobby_task, func_08851528(D_089CC438, id), TXT(D_09B04DD8_lobby_task), n);
+                            sprintf(buf, D_09B0B388_lobby_task, func_08851528((char *)D_089CC438, id), TXT(D_09B04DD8_lobby_task), n);
                         }
                         break;
                     }
@@ -354,7 +355,7 @@ void func_09AEC6A0_lobby_task(char *arg0, s16 idx, s32 flags, s32 layer) {
 
             q = (Equip *)list + idx;
             if (q->kind == 0) {
-                sprintf(buf, D_09B0AE20_lobby_task, func_08851528(D_089CC438, 0));
+                sprintf(buf, D_09B0AE20_lobby_task, func_08851528((char *)D_089CC438, 0));
                 price = -1;
             } else {
                 sprintf(buf, D_09B0AE20_lobby_task, func_0885C968(D_08A62C54, q->type, q->id));
@@ -396,6 +397,6 @@ void func_09AEC6A0_lobby_task(char *arg0, s16 idx, s32 flags, s32 layer) {
         func_0882DCA0(D_089CBBEC, box->x + box->w - 0x50, box->y - 0x18, 0x50, 0x18, alpha);
         func_08890E38(D_08A631A8, 0);
         func_08890DE8(D_08A631A8, 14, 14);
-        func_08891474(D_08A631A8, box->x + box->w - 0x44, box->y - 0x12, D_09B0B390_lobby_task, *(s32 *)(D_089CC438 + 0x696F0));
+        func_08891474(D_08A631A8, box->x + box->w - 0x44, box->y - 0x12, D_09B0B390_lobby_task, D_089CC438->unk696F0);
     }
 }

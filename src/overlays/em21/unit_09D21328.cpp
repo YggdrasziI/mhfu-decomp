@@ -1,4 +1,6 @@
 /* func_09D21328_em21 (em21.ovl, ULES01213) */
+#include "unk_game.h"
+
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -77,7 +79,7 @@ struct Tgt {
 
 extern "C" {
 extern s32 D_09A4F0C4;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern Tgt *func_088DCEBC(s32, s32);
 extern s32 func_08865CB8(Tgt *, s32, s32);
 extern void func_09AC5228(VObj *, s32, s32, s32);
@@ -90,7 +92,7 @@ void func_09D21328_em21(VObj *o);
 
 static inline s32 is_local(Tgt *p)
 {
-    return p->h1E6 == B(D_089CC438, 0x28);
+    return p->h1E6 == D_089CC438->unk28;
 }
 
 static inline s32 is_active(Tgt *p)

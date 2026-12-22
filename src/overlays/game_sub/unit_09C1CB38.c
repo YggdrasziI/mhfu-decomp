@@ -1,6 +1,7 @@
 /* unit_09C1CB38: 0x09C1CB38-0x09C1D620, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1CB38_game_sub.
  */
+#include "unk_game.h"
 
 /* unit_09C1CB38: 0x09C1CB38-0x09C1D61C, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1CB38_game_sub.
@@ -57,7 +58,7 @@ typedef struct Style {
     s32 i;
 } Style;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern char *D_08A631A0;
 extern char *D_08A631A8;
@@ -141,7 +142,7 @@ s32 func_09C1CB38_game_sub(Menu *p)
     char *s;
     s32 k;
 
-    cnt = D_09CCFA1F_game_sub[*(s8 *)(D_089CC438 + 0x696FF)];
+    cnt = D_09CCFA1F_game_sub[D_089CC438->unk696FF];
     total = func_09C1BFE8_game_sub(p, func_09C1BFA0_game_sub(p));
     if (p->state != 3 && cnt > 8 && (D_08A62C74 & 0xA0)) {
         func_09A7BA50(D_09B22D70, 1);
@@ -223,7 +224,7 @@ s32 func_09C1CB38_game_sub(Menu *p)
             if (p->yes == 0) {
                 func_09A7BA50(D_09B22D70, 0);
                 func_09A7BA50(D_09B22D70, 8);
-                func_0884FBA4(D_089CC438, -total);
+                func_0884FBA4((char *)D_089CC438, -total);
                 p->state = 0;
                 return 1;
             }
@@ -288,7 +289,7 @@ s32 func_09C1CB38_game_sub(Menu *p)
         sel = p->cursor;
     }
     sprintf(txt, func_09A7B790(D_09B22D70, D_09B04F3E));
-    D_09CCFF5C_game_sub = func_08853004(D_089CC438, txt, (s16)(D_09CCFF38_game_sub + (s32)((u32)D_09CCFF3C_game_sub >> 1)), 14);
+    D_09CCFF5C_game_sub = func_08853004((char *)D_089CC438, txt, (s16)(D_09CCFF38_game_sub + (s32)((u32)D_09CCFF3C_game_sub >> 1)), 14);
     D_09CCFF5C_game_sub -= 12;
     func_0882F580(D_089CBBEC, &D_09CCFF38_game_sub, txt, sel, 0xFF, 1);
     if (cnt > 8) {
@@ -349,7 +350,7 @@ s32 func_09C1CB38_game_sub(Menu *p)
         strcat(buf, strrchr(s, '$') + 1);
     }
     func_088915B0(D_08A631A8, st.x, st.y, 0, buf);
-    func_088920A8(D_08A631A8, 0x140, 0xF1, D_09CCFFD8_game_sub, func_0885151C(D_089CC438, D_089AC588[p->yes]));
+    func_088920A8(D_08A631A8, 0x140, 0xF1, D_09CCFFD8_game_sub, func_0885151C((char *)D_089CC438, D_089AC588[p->yes]));
 end:
     func_0883E400(D_089CBBEC);
     return 0;

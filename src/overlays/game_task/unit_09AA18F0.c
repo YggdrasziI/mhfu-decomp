@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AA18F0_game_task.
  */
+#include "unk_game.h"
 #include "unk_objects.h"
 
 typedef signed char s8;
@@ -14,7 +15,7 @@ typedef float f32;
 
 extern char *D_089CBBE4;
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62D90;
 
 extern s32 func_088268E0(char *, u16 *);
@@ -25,7 +26,7 @@ extern void func_088862A8(char *, s32);
 extern void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
 
 void func_09AA18F0_game_task(UnkObj_A *arg0) {
-    if ((s32)(arg0->unk1E6 == *(u8 *)(D_089CC438 + 0x28)) == 1) {
+    if ((s32)(arg0->unk1E6 == D_089CC438->unk28) == 1) {
         func_088268E0(D_089CBBEC, (u16 *)((char *)arg0 + 0x64A));
     }
     arg0->unk2BA = 2;
@@ -44,7 +45,7 @@ void func_09AA18F0_game_task(UnkObj_A *arg0) {
     case 1:
         break;
     }
-    if ((s32)(arg0->unk1E6 == *(u8 *)(D_089CC438 + 0x28)) == 1) {
+    if ((s32)(arg0->unk1E6 == D_089CC438->unk28) == 1) {
         if (arg0->unk1D6 == 0 && *(f32 *)((char *)arg0 + 0x9C) - *(f32 *)((char *)arg0 + 0x90) <= 16.0f) {
             arg0->unk1D6 = 1;
             func_088862A8(D_08A62D90, 4);

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A70068_game_task.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -9,7 +10,7 @@ typedef unsigned short u16;
 typedef short s16;
 typedef signed char s8;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern s32 D_09A44C5C;
 extern u16 D_089B55A0;
@@ -31,14 +32,14 @@ extern void func_08885E3C(char *, s16);
 s32 func_09A70068_game_task(char *arg0) {
     char buf[64];
 
-    if (func_0884FA5C(D_089CC438, 1) == 1) {
+    if (func_0884FA5C((char *)D_089CC438, 1) == 1) {
         return 0;
     }
     func_088D72A4(arg0, 0x4EC, -1, 0);
     func_08830728(D_089CBBEC, 1, 8, 0x4EC);
     sprintf(buf, (char *)func_09A63198_game_task(D_09A44C5C, D_089B55A0), 0xBB8);
     func_08830850(D_089CBBEC, buf);
-    func_0886F79C(D_08A62C7C, func_088DCEBC(D_09A4F0C4, D_089CC438[0x28]), 0xBB8);
+    func_0886F79C(D_08A62C7C, func_088DCEBC(D_09A4F0C4, D_089CC438->unk28), 0xBB8);
     func_088862A8(D_08A62D90, 4);
     func_08885E3C(D_08A62D90, 0x18F8);
     return 1;

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AAB210_game_task.
  */
+#include "unk_game.h"
 
 /* func_09AAB210_game_task: dispatch on the state at +0x694 of the object,
  * with a partner object from func_088DCEBC. Names and structures are
@@ -63,7 +64,7 @@ struct Ent {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern s32 D_09A4F0C4;
 extern Ent D_09BB77E0_game_task[];
@@ -101,7 +102,7 @@ extern void func_09AACE80_game_task(Obj *, s32);
 extern void func_09AACF70_game_task(Obj *);
 extern void func_09AAD200_game_task(Obj *);
 
-#define IS_LOCAL(o) ((s32)((o)->h1E6 == *(u8 *)(D_089CC438 + 0x28)))
+#define IS_LOCAL(o) ((s32)((o)->h1E6 == D_089CC438->unk28))
 
 void func_09AAB210_game_task(Obj *o) {
     Obj *p;
@@ -109,9 +110,9 @@ void func_09AAB210_game_task(Obj *o) {
     u16 id;
     u16 n;
 
-    p = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+    p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     func_09AAD200_game_task(o);
-    if (o->h694 != 0xED && o->h694 != 0xEE && func_0884FA5C(D_089CC438, 1) == 0) {
+    if (o->h694 != 0xED && o->h694 != 0xEE && func_0884FA5C((char *)D_089CC438, 1) == 0) {
         func_088D72A4(o, o->h694, -1, 0);
     }
     switch (o->h694) {

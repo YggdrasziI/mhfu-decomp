@@ -1,6 +1,7 @@
 /* unit_09BA9DC0: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BA9DC0_game_task.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -41,7 +42,7 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern void func_088D5C74(char *, s32, s32, s32);
 extern void func_09A6F4C0_game_task(char *obj, s32 arg1, s16 a, s16 b);
 extern void func_09A677F8_game_task(char *, s32, s32, s32);
@@ -51,7 +52,7 @@ extern void func_09C6B460(char *, s32);
 extern void func_09BAAD38_game_task(char *, s32, s32);
 
 static inline s32 is_own(char *p) {
-    return *(u16 *)(p + 0x1E6) == *(u8 *)(D_089CC438 + 0x28);
+    return *(u16 *)(p + 0x1E6) == D_089CC438->unk28;
 }
 
 

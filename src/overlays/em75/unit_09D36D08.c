@@ -1,6 +1,8 @@
 /* unit_09D36D08: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D36D08_em75.
  */
+#include "unk_game.h"
+
 /* func_09D36D08_em75: per-animation frame events. Dispatches on the animation
  * id at +0x2 of the second argument: each case triggers sound/effect calls at
  * given frames, some on a countdown kept at +0x800. */
@@ -26,7 +28,7 @@ typedef struct Sub {
 } Sub;
 
 extern char *D_09C18FD0;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern s32 func_08864348(char *, s32, f32);
 extern s32 func_08864408(f32, char *, s32);
@@ -286,7 +288,7 @@ void func_09D36D08_em75(char *p, Sub *s) {
                 func_09C58D68(p, 0, 9, 1, &v, 1.0f);
                 func_09C6F590(p, (Vec *)(p + 0x200), 0x22, 10.0f);
             }
-            if ((*(u16 *)(D_089CC438 + 0x1C) & 0x1F) == 0) {
+            if ((D_089CC438->unk1C & 0x1F) == 0) {
                 func_09C91548(p, 2);
             }
         }

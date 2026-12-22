@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -15,7 +15,7 @@ typedef struct Vec {
 } __attribute__((aligned(16))) Vec;
 
 extern char *D_089CBBE4;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 typedef struct Pair {
     f32 a[3];
     f32 b[3];
@@ -55,7 +55,7 @@ s32 func_0888A73C(char *arg0, void *arg1) {
     Vec v;
 
     e = *(char **)(D_089CBBE4 + 0xA84);
-    k = D_089340E4[*(u16 *)(D_089CC438 + 0x6AF0E)];
+    k = D_089340E4[D_089CC438->unk6AF0E];
     t = &D_08933CA0[k];
     ang = 9.58738e-05f * (f32)(s32)*(u16 *)(e + 0x320);
     *(f32 *)(arg0 + 0x88) = D_08934048[k];

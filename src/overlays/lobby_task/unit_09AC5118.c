@@ -1,6 +1,8 @@
 /* unit_09AC5118: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AC5118_lobby_task.
  */
+#include "unk_game.h"
+
 /* func_09AC5118_lobby_task: scripted walk of a character, by step (+0x1D5).
  * It goes from point to point (+0x4B0), turning a tenth of the angle error each
  * frame, with effects and sounds at given animation frames, then fades out
@@ -19,7 +21,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
 extern char *D_08A631A0;
 extern char *D_09CFBBF0;
@@ -282,7 +284,7 @@ static inline char *tbl_b(char *g) {
 #define YAW S32(0x1F4)
 #define TIMER S32(0x414)
 #define PLAYING (U16(0xBC) & 1)
-#define CLOCK (*(u16 *)(D_089CC438 + 0x1C))
+#define CLOCK (D_089CC438->unk1C)
 #define RND() ((u16)func_088900C4(D_08A631A0, 1))
 #define KIND ((s8)(*(s8 *)(D_09B239D8_lobby_task + 4) % 3))
 #define AT(f) func_08864348(f, p + 0x80, 0)
@@ -538,7 +540,7 @@ void func_09AC5118_lobby_task(char *p) {
                 vec_copy(POS, &pos);
                 pos.y -= 30.0f;
                 vec_zero(&ang);
-                func_08852114(D_089CC438, (f32)TIMER, D_09B08680_lobby_task, &scl);
+                func_08852114((char *)D_089CC438, (f32)TIMER, D_09B08680_lobby_task, &scl);
                 func_09CAE3D0(0x100D, tbl_a(D_09D19760), tbl_b(D_09D19760), n, 0x10, &pos, &ang, &scl,
                               D_09B086D8_lobby_task, D_09B08710_lobby_task);
             }

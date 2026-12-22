@@ -14,7 +14,7 @@
  * C++: bool conversions, an inline test of the object id against the
  * global one. Optimized for speed (float constants as immediates).
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -26,7 +26,7 @@ typedef unsigned int u32;
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C54;
 
 extern s32 func_0885D300(char *, char *, s32, s32);
@@ -44,7 +44,7 @@ extern s32 func_088DA150(char *, s32);
 extern s16 D_089B64F0[];
 
 static inline bool is_own(char *obj) {
-    return *(u16 *)(obj + 0x1E6) == *(u8 *)(D_089CC438 + 0x28);
+    return *(u16 *)(obj + 0x1E6) == D_089CC438->unk28;
 }
 
 void func_088D92F8(char *arg0) {
@@ -56,11 +56,11 @@ void func_088D92F8(char *arg0) {
     }
     v = 1;
     v += (s16) func_0885D300(D_08A62C54, arg0, v, 0);
-    if ((bool) (*(s32 *)(D_089CC438 + 0x6AF14) & 8) == 0) {
-        if (func_088568AC(D_089CC438, 0x28) > 0) {
+    if ((bool) (D_089CC438->unk6AF14 & 8) == 0) {
+        if (func_088568AC((char *)D_089CC438, 0x28) > 0) {
             v += 0x10;
         }
-        if (func_088568AC(D_089CC438, 0x29) > 0) {
+        if (func_088568AC((char *)D_089CC438, 0x29) > 0) {
             v += 0x18;
         }
     }
@@ -110,7 +110,7 @@ void func_088D92F8(char *arg0) {
     if (*(s16 *)(arg0 + 0x2E4) <= 10 && func_088D6A54(arg0, 0x15) != 0) {
         *(u16 *)(arg0 + 0x422) += *(u16 *)(arg0 + 0x422) / 2;
     }
-    if ((u8) func_08856E34(D_089CC438) == 1) {
+    if ((u8) func_08856E34((char *)D_089CC438) == 1) {
         if (*(s16 *)(arg0 + 0x110E) > 0) {
             *(u16 *)(arg0 + 0x422) = *(u16 *)(arg0 + 0x422) >> 1;
         }

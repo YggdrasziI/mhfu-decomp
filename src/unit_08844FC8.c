@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 
@@ -21,7 +21,7 @@ typedef struct Mtx {
     float m[16];
 } __attribute__((aligned(16))) Mtx;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u8 D_0893ABAC[];
 extern u8 D_0893ABAD[];
 extern u8 D_0893ABAE[];
@@ -112,7 +112,7 @@ void func_08844FC8(char *arg0, u16 a, f32 x, f32 y, f32 z, s32 idx) {
         pts[i * 2] = (s32)(x + v.x);
         pts[i * 2 + 1] = (s32)(y + v.y);
     }
-    h = (idx == *(u8 *)(D_089CC438 + 0x28)) ? 0x92 : 0x97;
+    h = (idx == D_089CC438->unk28) ? 0x92 : 0x97;
     k = (idx & 3) * 4;
     func_0882CC9C(arg0, pts, D_0893ABAC[k], D_0893ABAD[k], D_0893ABAE[k], h);
     if (*(s16 *)((char *)(idx * 2) + (s32)arg0 + 0x56C) >= 0) {

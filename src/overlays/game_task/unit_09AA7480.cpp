@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09AA7480_game_task.
  * C++ for the virtual call (slot 0xA0) on *D_09A4F060.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -43,7 +44,7 @@ struct Entry {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
 extern char *D_08A62C7C;
 extern char *D_08A631A0;
@@ -85,10 +86,10 @@ void func_09AA7480_game_task(Obj *p, s32 a1) {
     Entry *e;
     u16 r;
 
-    if ((s32)(p->f1E6 == *(u8 *)(D_089CC438 + 0x28)) == 0) {
+    if ((s32)(p->f1E6 == D_089CC438->unk28) == 0) {
         return;
     }
-    e = func_08856884(D_089CC438, p->f648);
+    e = func_08856884((char *)D_089CC438, p->f648);
     if (e->n <= 0) {
         func_09AA8270_game_task(p, a1);
         return;
@@ -186,7 +187,7 @@ void func_09AA7480_game_task(Obj *p, s32 a1) {
     case 0x2C:
     case 0x2E:
     case 0x2D:
-        if (func_08852A44(D_089CC438) == 1) {
+        if (func_08852A44((char *)D_089CC438) == 1) {
             func_09AA82F0_game_task(p, e->id);
         } else {
             func_09AA8270_game_task(p, a1);
@@ -260,7 +261,7 @@ void func_09AA7480_game_task(Obj *p, s32 a1) {
                 msg[1] = func_09AACFC8_game_task(p);
                 func_088AB6D0(D_09A1DAEC, 3, msg);
                 func_09A67778_game_task(p, 0, 0x7F, 0);
-                p->f5EE = *(u8 *)(D_089CC438 + 0x420);
+                p->f5EE = D_089CC438->unk420;
             } else {
                 p->f650 = pos[0];
                 p->f654 = pos[1];

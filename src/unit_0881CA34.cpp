@@ -4,25 +4,26 @@
  *
  * C++: the code only matches when compiled as C++.
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef int s32;
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 func_0881ECDC(s32);
 extern unsigned char func_08829674(s32);
 
 s32 func_0881CA34(s32 arg0) {
     s8 var_v0;
 
-    if (((bool) (*(s32 *)(D_089CC438 + 0x6AF14) & 1) == 0)) {
+    if (((bool) (D_089CC438->unk6AF14 & 1) == 0)) {
         func_08829674(arg0);
     }
     func_0881ECDC(arg0);
     *(s8 *)(arg0 + 0x57F) = 0;
-    if ((bool) (*(s32 *)(D_089CC438 + 0x6AF14) & 1) == 0) {
+    if ((bool) (D_089CC438->unk6AF14 & 1) == 0) {
         var_v0 = 4;
     } else {
         var_v0 = 3;

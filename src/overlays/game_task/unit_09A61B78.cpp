@@ -6,6 +6,7 @@
  * four: the original sets only $a0 before this call, and every four-argument
  * form adds code.
  */
+#include "unk_game.h"
 
 /* func_09A61B78_game_task: C++ for the virtual call at vtable +0x38. */
 
@@ -21,7 +22,7 @@ typedef struct V38 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual v
 extern "C" {
 
 extern V38 *D_089CC434;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern char *D_089CBBE0;
 extern char *D_089CC01C;
@@ -114,11 +115,11 @@ void func_09A61B78_game_task(char *arg0) {
         }
         break;
     case 1:
-        if (*(u8 *)(arg0 + 0x5D) == 0 && *(u8 *)(D_089CC438 + 0x2E) != 7) {
+        if (*(u8 *)(arg0 + 0x5D) == 0 && D_089CC438->unk2E != 7) {
             func_09C1ADE0(D_09CFB898);
             func_09C1F6B8(D_09CFBBC8);
             func_09C28BE8(D_09CFBBF0);
-            func_08855428(D_089CC438);
+            func_08855428((char *)D_089CC438);
         }
         if (*(s32 *)(D_089CBBEC + 0x538) != 0) {
             func_08898748(D_09A0B540, 9);
@@ -151,7 +152,7 @@ void func_09A61B78_game_task(char *arg0) {
             func_08866864(D_08A62C5C);
         } else {
             for (i = 0; i < 4; i++) {
-                if (i != *(u8 *)(D_089CC438 + 0x28)) {
+                if (i != D_089CC438->unk28) {
                     func_088DB534(D_09A4F0C4, (u8)i);
                 }
             }
@@ -161,7 +162,7 @@ void func_09A61B78_game_task(char *arg0) {
         func_088DE458(D_09A4F0D0);
         func_088DBB5C(D_09A4F0C4);
         if ((s32)((*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) != 0 || *(u8 *)(D_09A1DAEC + 0x170) != 0) {
-            u8 n = *(u8 *)(D_089CC438 + 0x28);
+            u8 n = D_089CC438->unk28;
             if (n != 0) {
                 func_08867260(D_08A62C5C, 0, n);
             }
@@ -175,10 +176,10 @@ void func_09A61B78_game_task(char *arg0) {
         }
         func_088DD91C(D_09A4F0D0);
         func_08812264(D_089CBBE0, 0x2B);
-        h = *(u16 *)(D_089CC438 + 0x4B8);
+        h = D_089CC438->unk4B8;
         func_09C19340(D_09CFB798);
         {
-            char *p = D_089CC438;
+            char *p = (char *)D_089CC438;
             u16 n = *(u16 *)(p + 0x4B8);
 
             if (n != h) {
@@ -187,20 +188,20 @@ void func_09A61B78_game_task(char *arg0) {
                 }
             }
         }
-        if ((u8)func_0884FE80(D_089CC438, 0x2BD9) == 1 && (u8)func_0884FB38(D_089CC438, 0x60) == 0) {
-            func_0884FAC4(D_089CC438, 0x60);
+        if ((u8)func_0884FE80((char *)D_089CC438, 0x2BD9) == 1 && (u8)func_0884FB38((char *)D_089CC438, 0x60) == 0) {
+            func_0884FAC4((char *)D_089CC438, 0x60);
             *(s32 *)(arg0 + 0x38) = 1;
-            if ((u8)func_08850618(D_089CC438, 0x39) == 0) {
-                func_088505E0(D_089CC438, 0x39);
-                func_08850648(D_089CC438, 0x39);
-                func_0884FAC4(D_089CC438, 0xCC);
+            if ((u8)func_08850618((char *)D_089CC438, 0x39) == 0) {
+                func_088505E0((char *)D_089CC438, 0x39);
+                func_08850648((char *)D_089CC438, 0x39);
+                func_0884FAC4((char *)D_089CC438, 0xCC);
             }
         } else {
             *(s32 *)(arg0 + 0x38) = 0;
         }
         func_09C1AE30(D_09CFB898);
-        func_0884FAFC(D_089CC438, 0x1AB);
-        func_0884FAFC(D_089CC438, 0x1AC);
+        func_0884FAFC((char *)D_089CC438, 0x1AB);
+        func_0884FAFC((char *)D_089CC438, 0x1AC);
         func_0884D754(D_089CC01C, 1, 0, 0);
         func_088BA760(D_09A44C60, 1, 0);
         if (*(s32 *)(D_09A44C60 + 0x97C) == -1) {
@@ -231,9 +232,9 @@ void func_09A61B78_game_task(char *arg0) {
         }
         break;
     case 4:
-        *(u32 *)(D_089CC438 + 0x6AF14) &= ~0x200;
+        *(u32 *)((char *)D_089CC438 + 0x6AF14) &= ~0x200;
         *(u8 *)((char *)D_089CC434 + 0x2FBDC) = 1;
-        if ((s32)((*(u32 *)(D_089CC438 + 0x6AF14) & 4) != 0) == 0) {
+        if ((s32)((*(u32 *)((char *)D_089CC438 + 0x6AF14) & 4) != 0) == 0) {
             if (*(s32 *)(arg0 + 0x38) == 1) {
                 arg0[0x11] = 1;
                 *(s32 *)(arg0 + 0x18) = 0xE;

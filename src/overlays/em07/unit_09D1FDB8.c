@@ -1,10 +1,12 @@
+#include "unk_game.h"
+
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C7C;
 
 extern void func_09AC5228(char *, s32, s32, s32);
@@ -31,7 +33,7 @@ void func_09D1FDB8_em07(char *p) {
                 if (*(s8 *)(q + 1) >= 10) {
                     func_08869564(D_08A62C7C);
                 }
-                D_089CC438[0x38F] = *(s8 *)(q + 1);
+                D_089CC438->unk38F = *(s8 *)(q + 1);
             }
         }
         if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {

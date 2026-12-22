@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* Optimized for speed: the inner loop is guarded and tested at the bottom.
  * The flag bytes are read into a u8 local so that the `and` takes the byte
@@ -26,7 +27,7 @@ extern s8 D_089A7F64[];
 extern s8 D_089A7F74[];
 extern s8 D_089A7F78[];
 extern s8 D_089A7F7C[];
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern s32 D_09A4F0C4;
 
@@ -75,7 +76,7 @@ void func_08872444(char *arg0) {
         if (rec->bit != 0x80) {
             chances = D_089A7F64;
         } else {
-            obj = func_088DCEBC(D_09A4F0C4, D_089CC438[0x28]);
+            obj = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
             if (func_088D6A1C(obj, 0xCE)) {
                 chances = D_089A7F7C;
             } else if (func_088D6A1C(obj, 0xCD)) {
@@ -89,7 +90,7 @@ void func_08872444(char *arg0) {
             if ((s32)((u16)func_088900C4(D_08A631A0, 0) & 0x1F) >= c) {
                 break;
             }
-            *(u16 *)(D_089CC438 + i * 4 + 0x390) = func_0887265C(val, D_089CC438 + i * 4 + 0x392);
+            *(u16 *)((char *)D_089CC438 + i * 4 + 0x390) = func_0887265C(val, (char *)D_089CC438 + i * 4 + 0x392);
             chances++;
         }
     }

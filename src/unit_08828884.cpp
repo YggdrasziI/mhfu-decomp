@@ -4,13 +4,14 @@
  *
  * C++: the code only matches when compiled as C++.
  */
+#include "unk_game.h"
 
 typedef unsigned short u16;
 typedef int s32;
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 func_088D72A4(s32, s32, s32, s32);
 extern void func_088D8900(s32);
 
@@ -30,7 +31,7 @@ void func_08828884(char *arg0) {
             var_s2 += 1;
             var_s1 += 2;
         } while (var_s2 < 2);
-        if ((bool) (*(s32 *)(D_089CC438 + 0x6AF14) & 1) == 1) {
+        if ((bool) (D_089CC438->unk6AF14 & 1) == 1) {
             func_088D8900(*(s32 *)(arg0 + 0x530));
         }
         *(s32 *)(arg0 + 0x528) = (s32) (*(s32 *)(arg0 + 0x528) & ~8);

@@ -4,6 +4,7 @@
  * members, 12 bytes each, 8-aligned, all {0, 0x28, 0} (v28): 0x09C03088,
  * 0x09C03098, 0x09C030A8 and 0x09C030B8.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed int s32;
@@ -94,7 +95,7 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
 extern s32 D_09A4F0C4;
 extern char *D_09C18FD0_game_task;
@@ -128,7 +129,7 @@ static inline u16 cur_id(char *g) {
 void func_09B83920_game_task(Obj *o) {
     if (++o->timer > 9000) {
         if (o->b76 == 0) {
-            VObj *p = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+            VObj *p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
             p->v54(0xF, 0, o, 0);
         }
         o->b14 = 0;
@@ -146,27 +147,27 @@ void func_09B83920_game_task(Obj *o) {
         if (o->b3C != 0) {
             if (o->b76 == 0) {
                 s32 m = D_09A4F0C4;
-                VObj *p = func_088DCEBC(m, *(u8 *)(D_089CC438 + 0x28));
+                VObj *p = func_088DCEBC(m, D_089CC438->unk28);
                 p->v54(9, 0, o, 0);
             }
             set_pm(o, &C::v28);
             if (o->kind == 0) {
-                if (o->id == cur_id(D_089CC438)) {
+                if (o->id == cur_id((char *)D_089CC438)) {
                     func_09C752D0(&o->pos, 0x10, 2.0f);
                 }
                 func_09B642D0_game_task((s32)D_09C18FD0_game_task, (s32)o->owner, (s32)&o->pos, 2, o->id, o->b8A);
             } else if (o->kind == 1) {
-                if (o->id == cur_id(D_089CC438)) {
+                if (o->id == cur_id((char *)D_089CC438)) {
                     func_09C752D0(&o->pos, 0x10, 3.0f);
                 }
                 func_09B642D0_game_task((s32)D_09C18FD0_game_task, (s32)o->owner, (s32)&o->pos, 0x16, o->id, o->b8A);
             } else if (o->kind == 7) {
-                if (o->id == cur_id(D_089CC438)) {
+                if (o->id == cur_id((char *)D_089CC438)) {
                     func_09C752D0(&o->pos, 0x10, 2.0f);
                 }
                 func_09B642D0_game_task((s32)D_09C18FD0_game_task, (s32)o->owner, (s32)&o->pos, 0x29, o->id, o->b8A);
             } else {
-                if (o->id == cur_id(D_089CC438)) {
+                if (o->id == cur_id((char *)D_089CC438)) {
                     func_09CB22E8(&o->pos, 0xD, 1.0f);
                     func_09CB22E8(&o->pos, 0xE, 1.0f);
                     func_08883B54(D_08A62D8C, 1, 0x93, 0, func_09B67BE8_game_task(o), 0, &o->pos, 1, 0, 0, 0);
@@ -191,7 +192,7 @@ void func_09B83920_game_task(Obj *o) {
             o->b1C = 0x63;
         } else if (o->hC4 == 0) {
             o->b1C = 5;
-            if (o->id == cur_id(D_089CC438)) {
+            if (o->id == cur_id((char *)D_089CC438)) {
                 func_08883B54(D_08A62D8C, 1, 0x4F, 0, func_09B67BE8_game_task(o), 0, &o->pos, 0xE, 0, 0, 0);
                 func_09C752D0(&o->pos, 0x10, 2.0f);
             }

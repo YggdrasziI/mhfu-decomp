@@ -3,6 +3,7 @@
  * State handler keyed by the byte at 0x57E; returns the input flags with
  * bit 0x2000 cleared (hypothesis on meaning).
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -11,7 +12,7 @@ typedef unsigned short u16;
 typedef int s32;
 
 extern s32 D_09A4F0C4;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A0B544;
 extern char *D_08A62D8C;
 extern s32 D_09B22D70;
@@ -37,7 +38,7 @@ u16 func_0883B190(char *p, u16 b) {
     case 0:
         if (func_0881C2E4(p, (u8 *)(p + 0x57F), b, 3) == 0) {
             if (b & 0x4000) {
-                if (*(u8 *)(func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28)) + 0x62C) <= 0) {
+                if (*(u8 *)(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x62C) <= 0) {
                     if (func_0889D7E8(D_09A0B544, func_0883B3D4(p, *(u8 *)(p + 0x57F))) != 0) {
                         func_0883ABE0(p, func_0883B3D4(p, *(u8 *)(p + 0x57F)));
                     } else {

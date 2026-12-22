@@ -1,6 +1,7 @@
 /* unit_09A662A0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A662A0_lobby_task.
  */
+#include "unk_game.h"
 
 /* Buys the selected entry: pays its price, then gives the item. */
 
@@ -26,7 +27,7 @@ typedef struct Shop {
     Ent ent[1];
 } Shop;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C50;
 extern s32 D_089CBBEC;
 extern s32 D_09A4F0C4;
@@ -49,7 +50,7 @@ void func_09A662A0_lobby_task(Shop *arg0) {
     s32 id = arg0->ent[arg0->sel].id;
 
     func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 8);
-    func_0884FC0C(D_089CC438, -(arg0->ent[arg0->sel].price * arg0->count));
+    func_0884FC0C((char *)D_089CC438, -(arg0->ent[arg0->sel].price * arg0->count));
     if ((u8)func_09A80100_lobby_task(D_09B23698_lobby_task, id) == 1) {
         func_0885C5BC(D_08A62C50, id);
         func_0883D66C(D_089CBBEC, id);
@@ -64,5 +65,5 @@ void func_09A662A0_lobby_task(Shop *arg0) {
     } else {
         func_0885ACA8(D_08A62C50, id, arg0->count);
     }
-    func_088D893C(func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28)));
+    func_088D893C(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
 }

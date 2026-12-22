@@ -7,6 +7,7 @@
  * A save/load menu state machine (+0xC); the yes/no question block is a
  * static inline helper used five times.
  */
+#include "unk_game.h"
 
 typedef unsigned char u8;
 typedef short s16;
@@ -20,7 +21,7 @@ extern "C" {
 typedef struct Pair { u16 a; u16 b; } Pair;
 
 extern V38_0 *D_089CC434;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CC01C;
 extern char *D_09A1FDDC;
 extern char *D_09A4F060;
@@ -95,7 +96,7 @@ s32 func_088BA870(char *p) {
         st = *(s32 *)(p + 0xC);
         if (st != 0 && st != 0x10 && st != 0x11 && *(u8 *)(p + 0x971) == 0 && *(u8 *)(p + 0x970) == 0) {
             if (*(u8 *)(p + 0x978) == 0) {
-                func_088BFEF8(p, func_08851680(D_089CC438, 0x3D));
+                func_088BFEF8(p, func_08851680((char *)D_089CC438, 0x3D));
                 *(u8 *)(p + 0x9AC) = 0;
                 *(s32 *)(p + 0xC) = 0x10;
             } else if (*(u8 *)(D_09A1FDDC + 0xD) != 0) {
@@ -190,7 +191,7 @@ s32 func_088BA870(char *p) {
     case 0x13:
         if (*(u8 *)(p + 0x4A88) == 0) {
             if (*(u8 *)(p + 0x4A89) == 0) {
-                func_088BFEF8(p, func_08851680(D_089CC438, 2));
+                func_088BFEF8(p, func_08851680((char *)D_089CC438, 2));
                 *(u8 *)(p + 0x995) = 1;
                 *(s32 *)(p + 0xC) = 5;
                 break;
@@ -246,19 +247,19 @@ s32 func_088BA870(char *p) {
             *(u8 *)(p + 0x9AC) = 0;
             func_088C0594(p, *(char **)(p + 0x94C) + 0x16A0E0);
             memcpy(p + 0x988, *(char **)(p + 0x94C) + 0x16A0E0, 8);
-            memcpy(*(char **)(p + 0x94C), D_089CC438 + 0x6ADD8, 0xE);
-            *(s32 *)(D_089CC438 + 0x6ADE8) |= *(s32 *)(*(char **)(p + 0x94C) + 0x10);
-            *(s32 *)(D_089CC438 + 0x6ADEC) |= *(s32 *)(*(char **)(p + 0x94C) + 0x14);
-            *(s32 *)(D_089CC438 + 0x6ADF0) |= *(s32 *)(*(char **)(p + 0x94C) + 0x18);
-            *(s32 *)(D_089CC438 + 0x6ADF4) |= *(s32 *)(*(char **)(p + 0x94C) + 0x1C);
-            *(s32 *)(D_089CC438 + 0x6ADF8) |= *(s32 *)(*(char **)(p + 0x94C) + 0x20);
-            q = D_089CC438;
+            memcpy(*(char **)(p + 0x94C), (char *)D_089CC438 + 0x6ADD8, 0xE);
+            D_089CC438->unk6ADE8 |= *(s32 *)(*(char **)(p + 0x94C) + 0x10);
+            D_089CC438->unk6ADEC |= *(s32 *)(*(char **)(p + 0x94C) + 0x14);
+            D_089CC438->unk6ADF0 |= *(s32 *)(*(char **)(p + 0x94C) + 0x18);
+            D_089CC438->unk6ADF4 |= *(s32 *)(*(char **)(p + 0x94C) + 0x1C);
+            D_089CC438->unk6ADF8 |= *(s32 *)(*(char **)(p + 0x94C) + 0x20);
+            q = (char *)D_089CC438;
             if (func_0884FB38(q, 0xCA) == 0 && (*(s32 *)(q + 0x6ADF8) & 0x1000000)) {
                 func_0884FC0C(q, 0xBB8);
                 func_0884FAC4(q, 0xCA);
             }
-            memcpy(*(char **)(p + 0x94C) + 0x10, D_089CC438 + 0x6ADE8, 0x14);
-            memcpy(*(char **)(p + 0x94C) + *(s32 *)(p + 0x8) * 0x6B100 + 0x1000, D_089CC438 + 0x4A0, 0x6A938);
+            memcpy(*(char **)(p + 0x94C) + 0x10, (char *)D_089CC438 + 0x6ADE8, 0x14);
+            memcpy(*(char **)(p + 0x94C) + *(s32 *)(p + 0x8) * 0x6B100 + 0x1000, (char *)D_089CC438 + 0x4A0, 0x6A938);
             (*(u8 **)(p + 0x94C) + *(s32 *)(p + 0x8) * 0x6B100)[0x1012] = 1;
             *(s32 *)(*(char **)(p + 0x94C) + 0x24) = *(s32 *)(p + 0x8) + 1;
             *(u8 *)(p + 0x9A2) = 1;

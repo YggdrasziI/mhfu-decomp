@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AED950_game_task.
  */
+#include "unk_game.h"
 
 /* func_09AED950_game_task: steps the byte state at +0x1D5 (states 0 to 5
  * and 0x63). C++ for the virtual call at vtable +0x88. */
@@ -67,7 +68,7 @@ struct Obj {
 extern "C" {
 
 extern char *D_089CBBE4;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
 void func_08865E40(Obj *o);
@@ -131,7 +132,7 @@ void func_09AED950_game_task(Obj *o, s32 mode) {
     case 4:
         s->w24 = o->w1F4;
         func_09AC8DE0_game_task(o, &s->w20);
-        if (o->h29A != *(u16 *)(D_089CC438 + 0x6AF0E) || (s32)((o->w410 & 0x40) != 0) != 0) {
+        if (o->h29A != D_089CC438->unk6AF0E || (s32)((o->w410 & 0x40) != 0) != 0) {
             if (o->f204 <= o->f2A0 - o->f2A8) {
                 if (o->f244 < 0.0f) {
                     o->state++;

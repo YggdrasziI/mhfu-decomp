@@ -1,4 +1,5 @@
 /* func_09D26568_em40 (em40.ovl, ULES01213) */
+#include "unk_game.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 
@@ -13,7 +14,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 extern u16 func_09AC8AF0(UnkObj_A *, Vec *, Vec *);
 extern void func_09AC8CF8(UnkObj_A *, s32 *);
@@ -193,7 +194,7 @@ void func_09D26568_em40(UnkObj_A *self) {
         break;
     case 8:
         if (func_08864408(self->unk80, 0, 256.0f) && !func_08864408(self->unk80, 0, 316.0f)) {
-            if ((*(u16 *)(D_089CC438 + 0x1C) & 3) == 0) {
+            if ((D_089CC438->unk1C & 3) == 0) {
                 func_09C8A430(1.0f, self, 0x1A, 1);
             }
         }
@@ -239,7 +240,7 @@ void func_09D26568_em40(UnkObj_A *self) {
         }
         break;
     case 9:
-        if (func_0884FB38(D_089CC438, 0x157) == 1) {
+        if (func_0884FB38((char *)D_089CC438, 0x157) == 1) {
             (self->unk1D5)++;
             self->unk4B4 = 0;
             self->unk35E = 0;

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CB81F8_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09CB81F8_game_sub (game_sub.ovl, ULES01213)
  *
@@ -63,7 +64,7 @@ typedef struct Obj {
 
 extern s32 *D_089CC000;
 extern s32 D_089CBFFC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 extern void func_09BB70C8(char *, s32, Vec *, f32 *, s16 *);
 extern void func_08860648(Bone *);
@@ -224,11 +225,11 @@ void func_09CB81F8_game_sub(Obj *o) {
     col.a = 0xC0;
     switch (o->kind) {
     case 0:
-        col.r = (u8)(u32)(63.0f * sin_vfpu(6.2831855f * (360.0f * (f32)(s32)((*(u16 *)(D_089CC438 + 0x1C) & 0xF) << 12) / 65536.0f / 360.0f))) + 0xA0;
-        col.g = (u8)(u32)(63.0f * sin_vfpu(6.2831855f * (360.0f * (f32)(s32)((*(u16 *)(D_089CC438 + 0x1C) & 0xF) << 12) / 65536.0f / 360.0f))) + 0xA0;
+        col.r = (u8)(u32)(63.0f * sin_vfpu(6.2831855f * (360.0f * (f32)(s32)((D_089CC438->unk1C & 0xF) << 12) / 65536.0f / 360.0f))) + 0xA0;
+        col.g = (u8)(u32)(63.0f * sin_vfpu(6.2831855f * (360.0f * (f32)(s32)((D_089CC438->unk1C & 0xF) << 12) / 65536.0f / 360.0f))) + 0xA0;
         break;
     case 1:
-        col.r = (u8)(u32)(63.0f * sin_vfpu(6.2831855f * (360.0f * (f32)(s32)((*(u16 *)(D_089CC438 + 0x1C) & 0xF) << 12) / 65536.0f / 360.0f))) + 0xB0;
+        col.r = (u8)(u32)(63.0f * sin_vfpu(6.2831855f * (360.0f * (f32)(s32)((D_089CC438->unk1C & 0xF) << 12) / 65536.0f / 360.0f))) + 0xB0;
         break;
     }
     func_088629DC(o->mdl, mode & 0xFFFF, col.r, col.g, col.b);

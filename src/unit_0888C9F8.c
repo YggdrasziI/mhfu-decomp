@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -17,7 +17,7 @@ typedef struct {
 } Entry;
 
 extern char *D_089CBBE4;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 typedef struct {
     u16 flags;
     u16 pad;
@@ -39,7 +39,7 @@ s32 func_0888C9F8(char *arg0) {
     Res *r;
 
     if (*(u8 *)(arg0 + 0x13A) != 0 && (*(u16 *)(g + 0xA72) & 1) &&
-        *(u8 *)(D_089CC438 + 0x480) == 0) {
+        D_089CC438->unk480 == 0) {
         return 1;
     }
     ret = 0;

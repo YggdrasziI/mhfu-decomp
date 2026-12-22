@@ -1,7 +1,7 @@
 /* unit_09C37B68: 0x09C37B68-0x09C37F2C, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C37B68_game_sub.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 /* func_09C37B68_game_sub (game_sub.ovl, ULES01213): clears flag 0x80 of
  * the entries of D_09C121B0, then pairs entries with the same id at 0x29A.
@@ -15,7 +15,7 @@ typedef unsigned short u16;
 typedef int s32;
 
 extern char *D_09C121B0;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern char *func_088DCEBC(s32, s32);
 extern s32 func_08865BAC(void *);
@@ -43,7 +43,7 @@ void func_09C37B68_game_sub(void) {
             *(s32 *)(e + 0x410) &= ~0x80;
         }
     }
-    r = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+    r = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     p = r;
     if (r != 0) {
         *(s32 *)(r + 0x410) &= ~0x80;

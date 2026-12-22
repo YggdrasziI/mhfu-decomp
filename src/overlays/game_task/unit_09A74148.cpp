@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A74148_game_task.
  */
+#include "unk_game.h"
 
 /* func_09A74148_game_task: initialises an object from its owner entity
  * (func_088DCEBC) and a parameter record (func_08857C38): stats, 64-bit flag
@@ -243,7 +244,7 @@ static inline f32 a2r(s32 a) {
 }
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09A4F0C4;
 extern char *D_09A4F060;
 extern Rec10 D_09CE10A0[];
@@ -294,8 +295,8 @@ void func_09A74148_game_task(Obj *o) {
     o->u280 = 0;
     o->u410 |= 1;
     mgr = D_09A4F0C4;
-    o->parent = func_088DCEBC(mgr, *(u8 *)(D_089CC438 + 0x28));
-    g = func_08857C38(D_089CC438);
+    o->parent = func_088DCEBC(mgr, D_089CC438->unk28);
+    g = func_08857C38((char *)D_089CC438);
     o->u11C0 = *(u8 *)(g + 0x16);
     o->u11C4 = *(u16 *)(g + 0x26);
     o->u11C8 = *(f32 *)(g + 0x18) + (f32)(u32)*(u8 *)(g + 0x4C);
@@ -327,7 +328,7 @@ void func_09A74148_game_task(Obj *o) {
     o->u11EA = D_09BB7516_game_task[D_09BB753A_game_task[*(u8 *)(g + 0x4B) * 4]];
     o->u11EB = D_09BB7526_game_task[D_09BB753C_game_task[*(u8 *)(g + 0x4B) * 4]];
     o->u11EC = D_09BB753E_game_task[*(u8 *)(g + 0x4B) * 4];
-    o->u11EE = *(u8 *)(D_089CC438 + 0x6A19C);
+    o->u11EE = D_089CC438->unk6A19C;
     o->flags = 0;
     { u64 x = *(u32 *)(g + 0x34) + ((u64)*(u32 *)(g + 0x38) << 32); o->flags |= x; }
     if ((s32)((o->flags & 0x40) != 0) == 1) {

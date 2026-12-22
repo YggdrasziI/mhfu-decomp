@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09BAA078_game_task.
  * Owns jtbl_09C10928_game_task (7 words).
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -43,7 +44,7 @@ struct Obj {
 extern "C" {
 
 extern char *D_09C18FD0_game_task;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
 extern void func_088D5C74(char *, s32, s32, s32);
 extern void func_09A6F4C0_game_task(char *obj, s32 arg1, s16 a, s16 b);
@@ -57,7 +58,7 @@ extern u16 func_088147C8(char *);
 extern void func_09BAAD38_game_task(char *, s32, s32);
 
 static inline s32 is_own(char *p) {
-    return *(u16 *)(p + 0x1E6) == *(u8 *)(D_089CC438 + 0x28);
+    return *(u16 *)(p + 0x1E6) == D_089CC438->unk28;
 }
 
 
@@ -124,7 +125,7 @@ void func_09BAA078_game_task(char *p, s32 arg1) {
                 if ((*(u32 *)(p + 0x484) & 0x4000) && *(s16 *)(p + 0x55A) >= 0x4B) {
                     if (*(u32 *)(p + 0x480) & 0xF00000) {
                         a = *(u16 *)(p + 0x49C) + 0x4000;
-                        if (*(s8 *)(D_089CC438 + 0x6ADE4) == 1) {
+                        if (D_089CC438->unk6ADE4 == 1) {
                             a = a - (*(s32 *)(p + 0x1F4) - 0x4000 - func_088147C8(D_089CBBE4));
                         }
                         if (a < 0x5C72) {

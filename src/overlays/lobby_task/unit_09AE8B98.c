@@ -1,6 +1,7 @@
 /* unit_09AE8B98: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE8B98_lobby_task.
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -24,7 +25,7 @@ typedef struct {
     Slots slots;
 } Equip; /* 0xC */
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 
 extern char *func_088DCEBC(s32, s32);
@@ -49,6 +50,6 @@ void func_09AE8B98_lobby_task(char *self) {
         equip_copy(&e, *(Equip **)(self + 0x50));
     }
     *(u8 *)(self + 0x64) =
-        func_09AE8CF0_lobby_task(self, func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28)), &e, 5);
+        func_09AE8CF0_lobby_task(self, func_088DCEBC(D_09A4F0C4, D_089CC438->unk28), &e, 5);
     *(u8 *)(self + 0x63) = 0;
 }

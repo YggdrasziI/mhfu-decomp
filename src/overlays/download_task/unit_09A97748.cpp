@@ -3,6 +3,7 @@
  *
  * Services the page browser asks of the game: memory, sounds, save data.
  */
+#include "unk_game.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -71,7 +72,7 @@ struct Store {
 
 extern "C" {
 extern Mgr *D_089CC434;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62D8C;
 extern s32 **D_08A62D94;
 extern char *D_08A631A0;
@@ -99,8 +100,8 @@ extern void func_088C0468(Store *);
 
 /* Copies the two option blocks of the game to the save data. */
 static inline void save_options(Store *st) {
-    memcpy(st->save, D_089CC438 + 0x6ADD8, 0xE);
-    memcpy(st->save->unk10, D_089CC438 + 0x6ADE8, 0x14);
+    memcpy(st->save, (char *)D_089CC438 + 0x6ADD8, 0xE);
+    memcpy(st->save->unk10, (char *)D_089CC438 + 0x6ADE8, 0x14);
 }
 
 static inline void save_quest(Store *st, s32 index, char *data, char *name) {
@@ -111,7 +112,7 @@ static inline void save_quest(Store *st, s32 index, char *data, char *name) {
 
 static inline void save_flags(s32 flags) {
     D_09A44C60->save->flags |= flags;
-    *(s32 *)(D_089CC438 + 0x6ADF8) |= flags;
+    D_089CC438->unk6ADF8 |= flags;
 }
 
 void func_09A97748_download_task(s32 service, void *arg) {
@@ -239,7 +240,7 @@ void func_09A97748_download_task(s32 service, void *arg) {
         func_088BFE54(D_09A44C60, ((s32 *)arg)[1]);
         break;
     case 0x10:
-        func_088BFEF8(D_09A44C60, func_08851680(D_089CC438, 2));
+        func_088BFEF8(D_09A44C60, func_08851680((char *)D_089CC438, 2));
         break;
     case 0x11:
         if (D_09A44C60->unk971 != 0) {

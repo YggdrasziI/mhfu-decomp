@@ -11,7 +11,7 @@
  * C++: an inline test of the object id against the global one. Optimized
  * for speed (loop over the pairs through a stepped pointer).
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -62,7 +62,7 @@ typedef struct Kind {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern Info D_0899D198[];
 extern Kind D_08960B9C[];
 extern u8 D_08978488[];
@@ -72,18 +72,18 @@ extern void func_088D897C(char *);
 extern s32 func_088D7D6C(char *);
 
 static inline bool is_own(char *obj) {
-    return *(u16 *)(obj + 0x1E6) == *(u8 *)(D_089CC438 + 0x28);
+    return *(u16 *)(obj + 0x1E6) == D_089CC438->unk28;
 }
 
 s32 func_088DA168(char *arg0) {
     if (is_own(arg0) == 0) {
         return 0;
     }
-    return func_088568AC(D_089CC438, 0x2B) != 0;
+    return func_088568AC((char *)D_089CC438, 0x2B) != 0;
 }
 
 s32 func_088DA1B0(char *arg0) {
-    Rec *rec = (Rec *)(D_089CC438 + 0x4A0);
+    Rec *rec = (Rec *)((char *)D_089CC438 + 0x4A0);
     s32 mask;
     s32 i;
     s32 id;

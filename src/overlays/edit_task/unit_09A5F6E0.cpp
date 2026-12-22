@@ -1,6 +1,7 @@
 /* unit_09A5F6E0: module edit_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F6E0_edit_task.
  */
+#include "unk_game.h"
 
 /* Loading step (state at +0x1C): creates the two models (+0x60, +0x64) as their
  * files arrive, waits for the fade, then sets the next step at +0x4. */
@@ -49,7 +50,7 @@ extern "C" {
 extern char *D_089CBFFC;
 extern char *D_089CC01C;
 extern VObj *D_089CC434;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C58;
 extern char *D_08A62C5C;
 extern s32 D_08A62D8C;
@@ -122,7 +123,7 @@ extern "C" void func_09A5F6E0_edit_task(char *arg0) {
         func_08866C04(D_08A62C5C, 0x510000, 0);
         func_0886691C(D_08A62C5C, D_09A66C00_edit_task);
         func_088B96D8(D_089CC434, 3, 0);
-        *(u16 *)(D_089CC438 + 0x6AF0E) = 0;
+        D_089CC438->unk6AF0E = 0;
         func_088DDBD8(D_09A4F0D0, 7, 0x151C, 0);
         func_08883A80(D_08A62D8C, 1, 0, 0, 0, 0, 0, 0);
         STATE(arg0)++;

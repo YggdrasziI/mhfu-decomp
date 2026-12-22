@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B30938_game_task.
  */
+#include "unk_game.h"
 
 /* func_09B30938_game_task (game_task.ovl, ULES01213): state update of an
  * object by its kind byte at 0x1E8; calls virtual slot 0x88 with a state
@@ -54,7 +55,7 @@ struct Obj {
 };
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C7C;
 extern char *D_09A4F060;
 extern u16 D_09CE4808[];
@@ -83,8 +84,8 @@ void func_09B30938_game_task(Obj *p) {
     func_09B306D8_game_task(p);
     k = p->b1E8;
     if (k == 0x34 || k == 0x55) {
-        if (*(u16 *)(D_089CC438 + 0x6AF12) == 0x277F &&
-            func_0884FB38(D_089CC438, 0x147) == 0) {
+        if (D_089CC438->unk6AF12 == 0x277F &&
+            func_0884FB38((char *)D_089CC438, 0x147) == 0) {
             if (D_09CE4808[*(s32 *)(D_09A4F060 + 0x284)] == 0xFFFF) {
                 v = 0;
             } else {
@@ -106,7 +107,7 @@ void func_09B30938_game_task(Obj *p) {
     }
     k = p->b1E8;
     if (k == 0x35 || k == 0x59) {
-        w = *(u16 *)(D_089CC438 + 0x6AF12);
+        w = D_089CC438->unk6AF12;
         if (w == 0x290E) {
             if (p->h4AE == 1) {
                 p->h274 += 0x27;
@@ -131,7 +132,7 @@ void func_09B30938_game_task(Obj *p) {
         p->vfunc_88(0, 0x18, 0);
         return;
     }
-    idx = *(u8 *)(D_089CC438 + 0x6AF10);
+    idx = D_089CC438->unk6AF10;
     r = D_09CE4808[idx];
     r = (r != 0xFFFF) ? r : idx;
     if ((u16)r == 0x16) {

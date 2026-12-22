@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_0885B048
  *
@@ -23,7 +24,7 @@ typedef struct {
     u8 pad8[2];
 } Entry;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern Entry D_089A47D0[];
 
@@ -38,7 +39,7 @@ u16 func_0885B048(s32 arg0, u8 mode) {
     unsigned int i;
 
     base = (u8 *)D_089CC438 + 0x4A0;
-    p = func_088DCEBC(D_09A4F0C4, D_089CC438[0x28]);
+    p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     if (!mode) {
         switch ((u8)func_0885B160(arg0, (s32)p, 0, 0)) {
         case 1:

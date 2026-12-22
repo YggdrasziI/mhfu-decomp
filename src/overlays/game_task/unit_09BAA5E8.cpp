@@ -1,7 +1,7 @@
 /* unit_09BAA5E8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BAA5E8_game_task.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -44,7 +44,7 @@ struct Obj {
 extern "C" {
 
 extern char *D_09C18FD0_game_task;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern const f32 D_09C0BAE0_game_task[];
 extern const u8 D_09C0BB08_game_task[];
 extern void func_088D5C74(char *, s32, s32, s32);
@@ -56,7 +56,7 @@ extern s32 func_08864348(float, char *, s32);
 extern void func_09BAAB38_game_task(char *, s32);
 
 static inline s32 is_own(char *p) {
-    return *(u16 *)(p + 0x1E6) == *(u8 *)(D_089CC438 + 0x28);
+    return *(u16 *)(p + 0x1E6) == D_089CC438->unk28;
 }
 
 

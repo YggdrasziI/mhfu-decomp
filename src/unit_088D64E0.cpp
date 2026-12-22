@@ -13,6 +13,7 @@
  * global one. The distance is a VFPU `asm` block (notes/COMPILER.md, "VFPU
  * in asm blocks").
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -27,14 +28,14 @@ typedef struct Vec {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 extern s32 func_0884FA5C(char *, s32);
 extern s32 func_088D6A1C(char *, u8);
 extern void func_09CB1C58(char *, s32, float);
 
 static inline bool is_own(char *obj) {
-    return *(u16 *)(obj + 0x1E6) == *(u8 *)(D_089CC438 + 0x28);
+    return *(u16 *)(obj + 0x1E6) == D_089CC438->unk28;
 }
 
 static inline float vec_dist(Vec &ra, Vec &rb) {
@@ -75,7 +76,7 @@ s32 func_088D6594(char *arg0, s16 arg1) {
     if (is_own(arg0) == 0) {
         return 0;
     }
-    if ((u8) func_0884FA5C(D_089CC438, 0) == 1) {
+    if ((u8) func_0884FA5C((char *)D_089CC438, 0) == 1) {
         if (arg1 < 0) {
             return 0;
         }

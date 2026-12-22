@@ -1,6 +1,8 @@
 /* unit_09A6DA80: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6DA80_arcade_task.
  */
+#include "unk_game.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -34,7 +36,7 @@ extern "C" {
 extern char *D_08A631A0;
 extern char *D_08A62C60;
 extern s32 D_08A62D8C;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern Task *D_089CC434;
 extern s32 D_09A0B540;
 extern char *D_09A0B544;
@@ -68,8 +70,8 @@ extern "C" void func_09A6DA80_arcade_task(char *arg0) {
     u16 pad;
 
     *(s8 *)(arg0 + 0x8C) = *(s8 *)(arg0 + 0x8D);
-    func_08850FB8(D_089CC438);
-    pad = func_0884FB6C(D_089CC438);
+    func_08850FB8((char *)D_089CC438);
+    pad = func_0884FB6C((char *)D_089CC438);
     switch (*(s8 *)(arg0 + 0x8C)) {
     case 0:
         *(s8 *)(arg0 + 0x8D) = 1;
@@ -83,7 +85,7 @@ extern "C" void func_09A6DA80_arcade_task(char *arg0) {
         func_08898948(D_09A0B544);
         func_088ADE7C(D_09A1FDDC);
         *(s8 *)(arg0 + 0x8D) = 2;
-        *(s32 *)(D_089CC438 + 0x6AF14) &= ~0x80;
+        D_089CC438->unk6AF14 &= ~0x80;
         break;
     case 2:
         if (func_088ADEAC(D_09A1FDDC) != 0 && D_089CC434->vfunc_38() == 0) {

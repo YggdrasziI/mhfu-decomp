@@ -1,6 +1,7 @@
 /* unit_09A8A4E8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A8A4E8_lobby_task.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -10,7 +11,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_08A62D8C;
 extern char *D_09A0B544;
@@ -46,16 +47,16 @@ s32 func_09A8A4E8_lobby_task(char *o) {
     u8 b;
     u8 c;
 
-    pad = func_0884FB6C(D_089CC438);
+    pad = func_0884FB6C((char *)D_089CC438);
     switch (*(s8 *)(o + 0x67)) {
     case 0:
         *(s8 *)(o + 0x67) = *(s8 *)(o + 0x67) + 1;
         break;
     case 1:
         func_09A8BD30_lobby_task(o);
-        a = *(s16 *)(D_089CC438 + 0x388);
-        b = *(u8 *)(D_089CC438 + 0x38A);
-        c = *(u8 *)(D_089CC438 + 0x38B);
+        a = D_089CC438->unk388;
+        b = D_089CC438->unk38A;
+        c = D_089CC438->unk38B;
         *(u32 *)(o + 0x5C) = (*(u32 *)(o + 0x5C) & 0xFFFF0000) | *(u16 *)(o + 0x58);
         *(u32 *)(o + 0x5C) = *(u16 *)(o + 0x5C) | (a << 16);
         e = func_09A87D08_lobby_task(o, *(u16 *)(o + 0x58));

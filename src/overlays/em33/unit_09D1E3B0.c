@@ -4,6 +4,7 @@
  * by func_0886421C for indices 0x18 and 0x19, X rotation unless the byte at
  * +0x298 is 5) and copies their 3x3 part to +0x150. Meaning is a hypothesis.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned short u16;
@@ -18,7 +19,7 @@ typedef struct Vec3 {
     f32 x, y, z;
 } Vec3;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *func_0886421C(char *, s32);
 
 static inline void mtx_identity(f32 *dst) {
@@ -74,7 +75,7 @@ void func_09D1E3B0_em33(char *a0) {
     tmp.m[13] = *(f32 *)(p + 0x184);
     tmp.m[14] = *(f32 *)(p + 0x188);
     if (*(u8 *)(a0 + 0x298) != 5) {
-        rot_x(tmp.m, ANG(-((*(u16 *)(D_089CC438 + 0x1C) & 0xF) << 12)));
+        rot_x(tmp.m, ANG(-((D_089CC438->unk1C & 0xF) << 12)));
     }
     copy3x3(dst, &tmp);
 
@@ -85,7 +86,7 @@ void func_09D1E3B0_em33(char *a0) {
     tmp.m[13] = *(f32 *)(p + 0x184);
     tmp.m[14] = *(f32 *)(p + 0x188);
     if (*(u8 *)(a0 + 0x298) != 5) {
-        rot_x(tmp.m, ANG(-(((*(u16 *)(D_089CC438 + 0x1C) & 0xF) - 5) << 12)));
+        rot_x(tmp.m, ANG(-(((D_089CC438->unk1C & 0xF) - 5) << 12)));
     }
     copy3x3(dst, &tmp);
 }

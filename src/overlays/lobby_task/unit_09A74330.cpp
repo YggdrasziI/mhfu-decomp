@@ -1,6 +1,7 @@
 /* unit_09A74330: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A74330_lobby_task.
  */
+#include "unk_game.h"
 
 /* Scene state machine step (state at +0x1C): waits for the fades, removes the
  * marked entries of two tables, then sets the next step at +0x2C (pointer to
@@ -41,7 +42,7 @@ struct VObj {
 };
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CC01C;
 extern char *D_089CBBE4;
 extern char *D_08A62D8C;
@@ -101,10 +102,10 @@ static inline u8 busy(void) {
 
 /* Clears entry idx of the 13-entry table and its side data. */
 static inline void clear_entry(u8 idx) {
-    memset(D_089CC438 + idx * 0x70 + 0x69BEC, 0, 0x70);
-    *(u16 *)(D_089CC438 + 0x6A1A0) &= (u16)~(1 << (u32)idx);
+    memset((char *)D_089CC438 + idx * 0x70 + 0x69BEC, 0, 0x70);
+    D_089CC438->unk6A1A0 &= (u16)~(1 << (u32)idx);
     {
-        char *p = D_089CC438 + idx * 8;
+        char *p = (char *)D_089CC438 + idx * 8;
 
         *(s32 *)(p + 0x6A1A8) = 0;
         *(s32 *)(p + 0x6A1AC) = 0;
@@ -130,11 +131,11 @@ extern "C" void func_09A74330_lobby_task(char *arg0) {
         if (busy() == 0) {
             func_09C1C0F0(D_09CFB898, 7);
             func_09ADC250_lobby_task(D_09B23A98_lobby_task);
-            if (*(s32 *)(D_089CC438 + 0x696F4) == 6) {
+            if (D_089CC438->unk696F4 == 6) {
                 func_09A6A5A8_lobby_task(D_09B22D70_lobby_task + 0xDA88);
             }
             func_09C1AEC0(D_09CFB898);
-            func_09ADBB50_lobby_task(D_09B23A98_lobby_task, *(u16 *)(D_089CC438 + 0x6AF0E));
+            func_09ADBB50_lobby_task(D_09B23A98_lobby_task, D_089CC438->unk6AF0E);
             func_0884D790(D_089CC01C, 0x10, 0);
             func_08813560(D_089CBBE4, 0x5F, 0, 0);
             func_08882D20(D_08A62D8C, 1, 0x19F5);
@@ -159,12 +160,12 @@ extern "C" void func_09A74330_lobby_task(char *arg0) {
             *(u8 *)(arg0 + 0x73) = 0;
             func_08813DAC(D_089CBBE4);
             for (i = 4; i >= 0; i--) {
-                if (*(s8 *)(D_089CC438 + i * 0x70 + 0x696FC) == 5) {
+                if (*(s8 *)((char *)D_089CC438 + i * 0x70 + 0x696FC) == 5) {
                     func_09C1BBC8(D_09CFB898, i);
                 }
             }
             for (j = 0; j < 13; j++) {
-                if (*(s8 *)(D_089CC438 + j * 0x70 + 0x69BEC) & 0x20) {
+                if (*(s8 *)((char *)D_089CC438 + j * 0x70 + 0x69BEC) & 0x20) {
                     clear_entry(j);
                 }
             }

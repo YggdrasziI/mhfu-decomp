@@ -3,6 +3,7 @@
  * Owns the pointers to member at 0x09B03360 ({0, -1, func_09A6C668_lobby_task})
  * and 0x09B03370 ({0, -1, func_09A6C148_lobby_task}).
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -27,7 +28,7 @@ extern u8 *D_09CFBC28;
 extern char *D_08A62D90;
 extern char *D_09CFB898;
 extern s32 D_09B23690_lobby_task;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 extern void func_088832B4(char *, s32, s32);
 extern void func_08812A08(char *);
@@ -55,12 +56,12 @@ void func_09A6BFA8_lobby_task(char *arg0) {
     func_08885E00(D_08A62D90);
     func_09C1AD18(D_09CFB898);
     func_09A7C898_lobby_task(D_09B23690_lobby_task);
-    func_08852A50(D_089CC438);
+    func_08852A50((char *)D_089CC438);
     func_08852A60((u8 *)D_089CC438);
-    *(u8 *)(D_089CC438 + 0x28) = 0;
-    *(s32 *)(D_089CC438 + 0x47C) = 0;
+    D_089CC438->unk28 = 0;
+    D_089CC438->unk47C = 0;
     if (func_09A794C8_lobby_task(arg0) == 1) {
-        if (func_0884FB38(D_089CC438, 0x63) == 0) {
+        if (func_0884FB38((char *)D_089CC438, 0x63) == 0) {
             *(u8 *)(arg0 + 0x74) = 1;
         } else {
             *(u8 *)(arg0 + 0x74) = 3;

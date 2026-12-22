@@ -1,6 +1,7 @@
 /* unit_09B3E118: overlay game_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09B3E118_game_task.
  */
+#include "unk_game.h"
 
 /* func_09B3E118_game_task: four-step sequence on p[0x1D5] with a countdown
  * at +0x414 (1800 then 150 frames); same shape as func_09AEF988_game_task.
@@ -51,7 +52,7 @@ struct VObj {
 };
 
 extern "C" char *D_08A62C7C;
-extern "C" char *D_089CC438;
+extern "C" Unk089CC438 *D_089CC438;
 extern "C" void func_09B327F0_game_task(char *p, u8 a1);
 extern "C" void func_09AD8708_game_task(char *p, int b);
 extern "C" void func_0886AD58(char *arg0, char *arg1);
@@ -101,10 +102,10 @@ extern "C" void func_09B3E118_game_task(char *p) {
         }
         break;
     case 2:
-        if (*(u16 *)(D_089CC438 + 0x1C) % 0x87 == 0) {
+        if (D_089CC438->unk1C % 0x87 == 0) {
             func_09B41820_game_task(p, 0x51, 0x13);
         }
-        if (*(u16 *)(D_089CC438 + 0x1C) % 0x87 == 0x44) {
+        if (D_089CC438->unk1C % 0x87 == 0x44) {
             func_09B41820_game_task(p, 0x52, 0x13);
         }
         if (*(u8 *)(p + 0x1E8) == 0x34 || *(u8 *)(p + 0x1E8) == 0x55) {

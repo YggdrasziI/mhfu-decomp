@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A69F50_game_task.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -23,7 +24,7 @@ struct V {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern V **D_09A4F060;
 
 extern u8 func_088D6A1C(char *, s32);
@@ -35,7 +36,7 @@ void func_09A69F50_game_task(char *o) {
     s32 k;
     s16 n;
 
-    if ((s32)(*(u16 *)(o + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) != 0) {
+    if ((s32)(*(u16 *)(o + 0x1E6) == D_089CC438->unk28) != 0) {
         if (func_09A6A708_game_task(o) == 1) {
             return;
         }
@@ -66,12 +67,12 @@ void func_09A69F50_game_task(char *o) {
             }
         }
         if (func_088D6A1C(o, 0x47) == 0) {
-            if (func_088D6A1C(o, 0x46) == 0 || (*(u16 *)(D_089CC438 + 0x1C) & 1)) {
+            if (func_088D6A1C(o, 0x46) == 0 || (D_089CC438->unk1C & 1)) {
                 n++;
             }
             if (func_088D6A1C(o, 0x49) == 1) {
                 n++;
-            } else if (func_088D6A1C(o, 0x48) == 1 && !(*(u16 *)(D_089CC438 + 0x1C) & 1)) {
+            } else if (func_088D6A1C(o, 0x48) == 1 && !(D_089CC438->unk1C & 1)) {
                 n++;
             }
         }

@@ -5,7 +5,7 @@
  *
  * Optimized for speed: divisions by a constant are multiplications.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -15,7 +15,7 @@ typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C50;
 extern char *D_08A62C7C;
 extern s32 D_08A631A0;
@@ -34,17 +34,17 @@ extern s16 func_088D72A4(s32, u16, s16, u8);
 extern s32 func_088DCEBC(s32, s32);
 
 void func_08879198(char *arg0) {
-    s32 obj = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+    s32 obj = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     s32 i;
     s32 j;
 
     func_08890114(D_08A631A0);
-    *(s32 *)(D_089CC438 + 0x47C) = 0;
+    D_089CC438->unk47C = 0;
     for (i = 0; i < 0x18; i++) {
         if (*(u8 *)(func_0885C580(D_08A62C50, i) + 4) & 4) {
-            u16 *slot = func_08856884(D_089CC438, i);
+            u16 *slot = func_08856884((char *)D_089CC438, i);
 
-            func_088D72A4(obj, slot[0], (s16) -((s16 *) func_08856884(D_089CC438, i))[1], 0);
+            func_088D72A4(obj, slot[0], (s16) -((s16 *) func_08856884((char *)D_089CC438, i))[1], 0);
         }
     }
     for (j = 0; j <= 0x59; j++) {
@@ -67,22 +67,22 @@ void func_08879198(char *arg0) {
                     p++;
                 } while (*p != 0);
             }
-            have = func_08850520(D_089CC438, j);
+            have = func_08850520((char *)D_089CC438, j);
             total = have + i;
             if (total <= 0x270E) {
                 if (i + have % unit >= unit) {
-                    func_088585E8(D_089CC438, D_08A62C7C + 0x684, 0x15, j, unit / 10 * (total / unit));
+                    func_088585E8((char *)D_089CC438, D_08A62C7C + 0x684, 0x15, j, unit / 10 * (total / unit));
                 }
             }
         }
         if (*(u16 *)(D_08A62C7C + j * 2 + 0x29C) > 0) {
-            func_0884FEEC(D_089CC438, j, *(u16 *)(D_08A62C7C + j * 2 + 0x29C));
+            func_0884FEEC((char *)D_089CC438, j, *(u16 *)(D_08A62C7C + j * 2 + 0x29C));
         }
         if (*(u16 *)(D_08A62C7C + j * 2 + 0x350) > 0) {
-            func_0884FF80(D_089CC438, j, *(u16 *)(D_08A62C7C + j * 2 + 0x350));
+            func_0884FF80((char *)D_089CC438, j, *(u16 *)(D_08A62C7C + j * 2 + 0x350));
         }
     }
     func_08874454(arg0);
-    *(s8 *)(arg0 + 0xC0) = func_0884FCB0(D_089CC438);
+    *(s8 *)(arg0 + 0xC0) = func_0884FCB0((char *)D_089CC438);
     *(s8 *)(arg0 + 0xC1) = 0;
 }

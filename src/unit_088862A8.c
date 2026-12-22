@@ -2,11 +2,12 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_game.h"
 
 typedef unsigned short u16;
 typedef int s32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
 extern void func_08882C24(s32, s32, s32, s32);
 
@@ -24,7 +25,7 @@ void func_088862A8(char *arg0, s32 arg1) {
         var_v1 = temp_a0_2 & ~2;
         *(s32 *)(arg0 + 0x14) = temp_a0_2;
         *(s32 *)(arg0 + 0x14) = var_v1;
-    } else if ((temp_a0 >= 4) || (temp_a1 = *(u16 *)(D_089CC438 + 0x6AF0E), (temp_a1 == 0x5B)) || ((temp_a1 == 0x59) && (*(u16 *)(arg0 + 8) == 0x19D4))) {
+    } else if ((temp_a0 >= 4) || (temp_a1 = D_089CC438->unk6AF0E, (temp_a1 == 0x5B)) || ((temp_a1 == 0x59) && (*(u16 *)(arg0 + 8) == 0x19D4))) {
         func_08882C24(D_08A62D8C, 0, arg1, 0x32);
         temp_a0_3 = *(s32 *)(arg0 + 0x14) | 0x400;
         var_v1 = temp_a0_3 & ~2;

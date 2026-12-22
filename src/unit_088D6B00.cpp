@@ -13,7 +13,7 @@
  * C++: bool conversions. The vector code is VFPU `asm` blocks
  * (notes/COMPILER.md, "VFPU in asm blocks").
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -29,7 +29,7 @@ typedef struct Vec {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09B23A98;
 extern char *D_09C121B0;
 
@@ -262,7 +262,7 @@ void func_088D6D10(char *arg0) {
 
     *(u8 *)(arg0 + 0x68B) = 0;
     if (*(u16 *)(arg0 + 0x324) == 0x26) {
-        if ((bool) (*(s32 *)(D_089CC438 + 0x6AF14) & 1) != 0) {
+        if ((bool) (D_089CC438->unk6AF14 & 1) != 0) {
             for (i = 0; i < 0x14; i++) {
                 obj = func_09ADC408(D_09B23A98, i);
                 if (obj != 0) {

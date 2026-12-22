@@ -1,11 +1,12 @@
 /* func_09D238E8_em02 (em02.ovl, ULES01213) */
+#include "unk_game.h"
 #include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 extern void func_09AD0918(UnkObj_A *p);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
@@ -22,7 +23,7 @@ void func_09D238E8_em02(UnkObj_A *p) {
         func_09AC5228(p, 0x1B, 0, 0);
         p->unk414 = 0x78;
         func_09ABAEF0(p);
-        *(u8 *)(D_089CC438 + 0x419) |= 2;
+        D_089CC438->unk419 |= 2;
         *(u8 *)((char *)p + 0x3CF) = 3;
         break;
     case 1:

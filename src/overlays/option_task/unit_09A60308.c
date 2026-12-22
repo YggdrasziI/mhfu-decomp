@@ -1,6 +1,7 @@
 /* unit_09A60308: 0x09A60308-0x09A60448, overlay option_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A60308_option_task.
  */
+#include "unk_game.h"
 
 /* func_09A60308_option_task: copies a 0x14-byte box description from the
  * overlay data to the stack, sets a field of the main state, then draws a
@@ -40,7 +41,7 @@ extern u16 D_09A60CAE_option_task;
 extern u32 D_09A60CB0_option_task;
 
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern u16 D_089ACF80[];
 
@@ -71,11 +72,11 @@ void func_09A60308_option_task(s32 arg0) {
     func_08890E08(D_08A631A8, 1);
     func_08825DA8(st);
     box.wE = 0x6A;
-    mode = D_089CC438[0x6ADD9];
+    mode = D_089CC438->unk6ADD9;
     if (mode == 2) {
         idx = 8;
     } else if (mode == 3) {
         idx = 9;
     }
-    func_0882FC50(D_089CBBEC, &box, func_0885151C(D_089CC438, D_089ACF80[idx]), 0xFF);
+    func_0882FC50(D_089CBBEC, &box, func_0885151C((char *)D_089CC438, D_089ACF80[idx]), 0xFF);
 }

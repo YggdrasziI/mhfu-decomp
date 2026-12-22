@@ -14,7 +14,7 @@
  *
  * C++: virtual call. Optimized for speed (float constants as immediates).
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -72,7 +72,7 @@ union Color {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern Heap *D_08A62C5C;
 extern s32 D_08A62D8C;
 extern u16 D_089ABFE8[];
@@ -172,7 +172,7 @@ u32 func_088DCB00(void) {
     u8 *q;
     float v;
 
-    t = *(u16 *)(D_089CC438 + 0x1C);
+    t = D_089CC438->unk1C;
     n = (t >> 4) & 7;
     p = &D_089B657C[n * 4];
     f = 0.0625f * (float) (t & 0xF);

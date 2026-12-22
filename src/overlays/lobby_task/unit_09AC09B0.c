@@ -1,6 +1,8 @@
 /* unit_09AC09B0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AC09B0_lobby_task.
  */
+#include "unk_game.h"
+
 /* Villager idle: random wait, then another animation; breath effect when visible. */
 typedef int s32;
 typedef short s16;
@@ -24,7 +26,7 @@ typedef struct Npc {
     s32 timer; /* 0x414 */
 } Npc;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern u16 func_088900C4(char *, s32);
 extern void func_08865F24(Npc *, Vec *, s32);
@@ -42,7 +44,7 @@ void func_09AC09B0_lobby_task(Npc *p) {
         break;
     case 1:
         if (p->alpha == 0xFF) {
-            if ((*(u16 *)(D_089CC438 + 0x1C) & 0xF) == 0) {
+            if ((D_089CC438->unk1C & 0xF) == 0) {
                 func_08865F24(p, &v, 0xC);
                 func_09C610C8(&v, 0xB, 1.0f);
             }

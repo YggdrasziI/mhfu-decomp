@@ -1,9 +1,11 @@
 /* func_09AC3450_game_task (game_task.ovl, ULES01213) */
+#include "unk_game.h"
+
 typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u16 D_09CE4808[];
 extern u8 *func_09AB7628_game_task(char *self, u8 *p, s32 a2, s32 a3);
 extern u8 *func_09AB7758_game_task(char *self, u8 *p);
@@ -15,7 +17,7 @@ u8 *func_09AC3450_game_task(char *self, u8 *p) {
 
     switch (*p++) {
     case 0:
-        idx = *(u8 *)(D_089CC438 + 0x6AF10);
+        idx = D_089CC438->unk6AF10;
         k = D_09CE4808[idx];
         k = (k != 0xFFFF) ? k : idx;
         switch ((u8)k) {

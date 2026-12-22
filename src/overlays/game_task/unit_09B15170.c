@@ -5,6 +5,7 @@
  * D_089AB79C bytes of the type byte at +0x1E8.
  * Offsets are raw; bounds are a hypothesis.
  */
+#include "unk_game.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -18,7 +19,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } Vec;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s8 D_089AA1C8[];
 extern s8 D_089AB79C[];
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
@@ -31,7 +32,7 @@ void func_09B15170_game_task(UnkObj_A *p, s32 a, s32 b) {
     if (p->unk298 == 2 && p->unk299 == 14) {
         return;
     }
-    if (*(u16 *)(D_089CC438 + 0x1C) % 19 == 0) {
+    if (D_089CC438->unk1C % 19 == 0) {
         func_08865F24(p, &v, b);
         func_09ACB3E0_game_task(p, a, D_089AA1C8[p->unk1E8],
                                 func_08866284(p), b, &v,

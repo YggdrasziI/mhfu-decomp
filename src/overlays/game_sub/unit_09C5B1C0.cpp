@@ -3,6 +3,8 @@
  * Owns its pointer-to-member constant (12 bytes, its .data) at 0x09CE6390
  * (split by splat as D_09CE6390_game_sub + D_09CE6398_game_sub).
  */
+#include "unk_game.h"
+
 /* func_09C5B1C0_game_sub: clears flag 0x10; when flag 2 is set, sets the
  * pointer to member at +0x4C to virtual slot 7 and returns. Otherwise, when
  * the owner is in a suitable state, sets flag 0x10 and, for each of the
@@ -83,7 +85,7 @@ typedef struct Obj {
 } Obj;
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s16 D_09CE6360_game_sub[];
 extern s32 func_08865BAC(void *);
 extern s32 func_08864408(float, char *, s32);
@@ -109,7 +111,7 @@ void func_09C5B1C0_game_sub(Obj *o) {
         return;
     }
     if ((s32)((*(s32 *)(owner + 4) & 4) != 0) == 1 || (u8)func_08865BAC(owner) == 0) return;
-    if (*(u8 *)(D_089CC438 + 0x422) == 1) return;
+    if (D_089CC438->unk422 == 1) return;
     if (*(u8 *)(owner + 0x298) == 2 || *(u8 *)(owner + 0x298) == 6) return;
     if ((*(u16 *)(owner + 0x424) & 0x8000) == 0) {
         if (*(u16 *)(owner + 0x324) != 0x3FB) return;

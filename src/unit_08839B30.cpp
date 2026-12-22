@@ -4,6 +4,7 @@
  * 0x80110322 branch with a goto: an `||` of the two consecutive codes becomes
  * a range check (`addu; sltiu 2`).
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef short s16;
@@ -14,7 +15,7 @@ typedef unsigned int u32;
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern char *D_08A631A0;
 extern char *D_09A44C60;
@@ -50,14 +51,14 @@ s32 func_08839B30(char *arg0, s32 arg1) {
             switch (*(u8 *)(arg0 + 0x57F)) {
             case 0:
                 *(s8 *)(arg0 + 0x608) ^= 1;
-                *(s8 *)(D_089CC438 + 0x6ADE3) = *(s8 *)(D_089CBBEC + 0x608);
+                D_089CC438->unk6ADE3 = *(s8 *)(D_089CBBEC + 0x608);
                 func_08883988(D_08A62D8C, 0, 0x17, 0, 0, 0, 0, 0, 0);
                 break;
             case 2: {
                 s8 v = *(s8 *)(arg0 + 0x609) ^ 1;
                 *(s8 *)(arg0 + 0x609) = v;
-                *(s8 *)(D_089CC438 + 0x6ADDE) = v;
-                if (*(s8 *)(D_089CC438 + 0x6ADDE) != 0) {
+                D_089CC438->unk6ADDE = v;
+                if (D_089CC438->unk6ADDE != 0) {
                     (*(s32 *)(arg0 + 0x121C))++;
                     func_088BA760(D_09A44C60, 0x80, 0);
                     func_088BFBEC(D_09A44C60);
@@ -87,8 +88,8 @@ s32 func_08839B30(char *arg0, s32 arg1) {
                     mode = 3;
                     break;
                 }
-                *(s8 *)(D_089CC438 + 0x6ADD9) = mode;
-                func_08880760(D_08A62D8C, *(s8 *)(D_089CC438 + 0x6ADD9));
+                D_089CC438->unk6ADD9 = mode;
+                func_08880760(D_08A62D8C, D_089CC438->unk6ADD9);
                 func_08883988(D_08A62D8C, 0, 0x17, 0, 0, 0, 0, 0, 0);
                 break;
             }
@@ -128,15 +129,15 @@ s32 func_08839B30(char *arg0, s32 arg1) {
             msg = 0x40;
         }
         if (sel != 0) {
-            char *a = func_08851680(D_089CC438, msg);
-            sprintf(D_089CBBF0, a, func_08851680(D_089CC438, sel));
+            char *a = func_08851680((char *)D_089CC438, msg);
+            sprintf(D_089CBBF0, a, func_08851680((char *)D_089CC438, sel));
         } else {
-            sprintf(D_089CBBF0, func_08851680(D_089CC438, msg), &D_0893B398);
+            sprintf(D_089CBBF0, func_08851680((char *)D_089CC438, msg), &D_0893B398);
         }
         func_088BFEF8(D_09A44C60, D_089CBBF0);
         *(u8 *)(D_08A62C64 + 0x17) = 1;
         *(s8 *)(arg0 + 0x609) = 0;
-        *(s8 *)(D_089CC438 + 0x6ADDE) = 0;
+        D_089CC438->unk6ADDE = 0;
         (*(s32 *)(arg0 + 0x121C))++;
         break;
     }

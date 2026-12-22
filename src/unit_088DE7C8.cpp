@@ -9,6 +9,7 @@
  * C++: bool conversion. Takes one unused argument: func_09A66098_game_task
  * passes D_09A4F0D0.
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -16,13 +17,13 @@ typedef int s32;
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 s32 func_088DE7C8(void *unused) {
     s32 r = 0;
 
-    if (*(s8 *)(D_089CC438 + 0x6ADDD)) {
-        if ((bool) *(u8 *)(D_089CC438 + 0x480) ^ 1) {
+    if (D_089CC438->unk6ADDD) {
+        if ((bool) D_089CC438->unk480 ^ 1) {
             r = 1;
         }
     }

@@ -1,7 +1,7 @@
 /* unit_09C3F640: 0x09C3F640-0x09C3FB6C, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C3F640_game_sub.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 /* func_09C3F640_game_sub: collects the heights of the planes returned by
  * func_09C3B670_game_sub that contain the x/z position (at most five, the
@@ -63,7 +63,7 @@ struct Mgr {
 extern "C" {
 
 extern Mgr **D_09A4F060;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern Area D_09CDEF40_game_sub[];
 
 extern s32 func_08865BAC(void *);
@@ -137,7 +137,7 @@ s32 func_09C3F640_game_sub(void *arg0, char *ent, Vec *pos, f32 *out) {
         }
     }
     } else {
-        *out = *(f32 *)((char *)D_09CDEF40_game_sub + *(u16 *)(D_089CC438 + 0x6AF0E) * 32 + 0x1C);
+        *out = *(f32 *)((char *)D_09CDEF40_game_sub + D_089CC438->unk6AF0E * 32 + 0x1C);
         return 0;
     }
     if (n != 1) {

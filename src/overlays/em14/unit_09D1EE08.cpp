@@ -1,4 +1,5 @@
 /* func_09D1EE08_em14 (em14.ovl, ULES01213) */
+#include "unk_game.h"
 #pragma exceptions off
 #pragma optimize_for_size off
 
@@ -51,7 +52,7 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 void func_08865E40(Obj *o);
 void func_09AD9860(Obj *o, f32 a, f32 b, u16 flags);
 void func_09AC8690(Obj *o, s32 a1, s32 a2, u8 a3);
@@ -83,7 +84,7 @@ void func_09D1EE08_em14(Obj *o, s32 id, u8 a2) {
     switch ((u16)id) {
     case 0:
         if ((s32)((o->w410 & 0x40) != 0) == 0) {
-            if (o->h29A == *(u16 *)(D_089CC438 + 0x6AF0E)) {
+            if (o->h29A == D_089CC438->unk6AF0E) {
                 o->v88(0, 3, 1);
                 return;
             }

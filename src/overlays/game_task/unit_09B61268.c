@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B61268_game_task.
  */
+#include "unk_game.h"
 #include "unk_objects.h"
 
 /* func_09B61268_game_task (game_task.ovl, ULES01213)
@@ -150,7 +151,7 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
 }
 
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern s32 D_08A62D8C;
 extern s8 D_089AA212;
@@ -166,7 +167,7 @@ extern s32 func_09B61C20_game_task(UnkObj_A *);
 #define FLAG_BC(o) ((s32)((*(u16 *)((o) + 0xBC) & 1) != 0))
 
 void func_09B61268_game_task(UnkObj_A *self) {
-    char *p = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+    char *p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     Vec v;
 
     switch (self->unk1D5) {
@@ -198,7 +199,7 @@ void func_09B61268_game_task(UnkObj_A *self) {
         *(u8 *)((char *)self + 0x7F6) = 0;
         func_09B61C20_game_task(self);
         if (*(u8 *)(p + 0x552) == 0) {
-            if (func_0884FA5C(D_089CC438, 1) == 0) {
+            if (func_0884FA5C((char *)D_089CC438, 1) == 0) {
                 func_09AC5228_game_task(self, 0x1C, 8, 0);
                 self->unk1D5 += 1;
             } else {

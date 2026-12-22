@@ -4,6 +4,7 @@
  * member, 12 bytes each, 8-aligned, both {0, 0x28, 0} (v28): 0x09C03870 and
  * 0x09C03880.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed int s32;
@@ -130,7 +131,7 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern s32 D_09A4F0C4;
 extern char *D_09C121B0_game_task;
@@ -204,7 +205,7 @@ void func_09B85EC8_game_task(Obj *o) {
     switch (o->b8A) {
     case 0:
         if (o->timer < 0x37) {
-            if (o->id == cur_id(D_089CC438)) {
+            if (o->id == cur_id((char *)D_089CC438)) {
                 if ((o->timer & 7) == 0) {
                     func_09C58C50(0xC000, 0, 2, &o->pos, 1.0f);
                 }
@@ -213,7 +214,7 @@ void func_09B85EC8_game_task(Obj *o) {
                 }
             }
         } else if (o->timer == 0x37) {
-            if (o->id == cur_id(D_089CC438)) {
+            if (o->id == cur_id((char *)D_089CC438)) {
                 func_09C8A570(&o->pos, 0xC, func_088900C4(D_08A631A0, 1), 0.8f);
                 func_09C7F420(&o->pos, func_088900C4(D_08A631A0, 1), 0xA, 0, 0.4f);
                 func_09C8A570(&o->pos, 0x14, func_088900C4(D_08A631A0, 1), 2.0f);
@@ -235,7 +236,7 @@ void func_09B85EC8_game_task(Obj *o) {
     case 2:
         if (o->timer >= 0x23A1) {
             if (o->b76 == 0) {
-                VObj *q = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+                VObj *q = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
                 q->v54(0xF, 0, o, 0);
             }
             o->b14 = 0;
@@ -247,7 +248,7 @@ void func_09B85EC8_game_task(Obj *o) {
             r = 1;
             if (o->b76 == 0) {
                 s32 m = D_09A4F0C4;
-                VObj *q = func_088DCEBC(m, *(u8 *)(D_089CC438 + 0x28));
+                VObj *q = func_088DCEBC(m, D_089CC438->unk28);
                 q->v54(9, 0, o, 0);
             }
         } else {

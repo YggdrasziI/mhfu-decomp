@@ -6,6 +6,7 @@
  * D_089CC438 is a multiple of 4, calls func_08884748 on D_08A62D8C.
  * Offsets are raw; bounds are a hypothesis.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef short s16;
@@ -18,7 +19,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } Vec;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
 extern s8 D_089AA1C8[];
 extern s32 func_08864348(char *, s32, f32);
@@ -54,7 +55,7 @@ s32 func_09ACB9C8_game_task(char *p, s32 t0, s32 t1, s32 arg3, s32 arg4,
     }
     flag = edge(p, arg6, t0, t1);
     if (flag) {
-        if (*(u16 *)(D_089CC438 + 0x1C) % 4 == 0) {
+        if (D_089CC438->unk1C % 4 == 0) {
             func_08865F24(p, &v, arg4);
             func_08884748(D_08A62D8C, *(u8 *)(p + 0x5F6),
                           D_089AA1C8[*(u8 *)(p + 0x1E8)], func_08866284(p),

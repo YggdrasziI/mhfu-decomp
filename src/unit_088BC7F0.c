@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_088BC7F0 (ULES01213), piece text_088BC7F0 (0xF6C bytes).
  *
@@ -32,7 +33,7 @@ typedef struct {
 extern Names1 D_089B3604;
 extern Names2 D_089B4B10;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CC434;
 extern char *D_089CBBEC;
 extern char *D_08A62C64;
@@ -135,7 +136,7 @@ s32 func_088BC7F0(char *p) {
     r = 0;
     switch (*(s32 *)(p + 0xC)) {
     case 0:
-        func_08852A50(D_089CC438);
+        func_08852A50((char *)D_089CC438);
         func_088C12BC(p, 0);
         *(u8 *)(p + 4) = 1;
         *(s32 *)(p + 0x97C) = -1;
@@ -143,7 +144,7 @@ s32 func_088BC7F0(char *p) {
         *(s32 *)(p + 0xC) = 1;
         memset(*(char **)(p + 0x94C), 0, 0x16A100);
         func_088BF858(p, 0);
-        *(u8 *)(p + 0x964) = *(s8 *)(D_089CC438 + 0x6ADDC) != 0;
+        *(u8 *)(p + 0x964) = D_089CC438->unk6ADDC != 0;
     case 1:
         if (*(u8 *)(p + 0x970) == 0) {
             err = *(s32 *)(p + 0x34);
@@ -151,7 +152,7 @@ s32 func_088BC7F0(char *p) {
                 func_088C30B8(p, 0, 0);
                 *(s32 *)(p + 0xC) = 8;
             } else if (err == (s32)0x80110307) {
-                func_088BFEF8(p, func_08851680(D_089CC438, 0x3E));
+                func_088BFEF8(p, func_08851680((char *)D_089CC438, 0x3E));
                 *(s32 *)(p + 0xC) = 9;
             } else if (err == 2 && *(s32 *)(p + 0x5E4) == 1) {
                 memset(*(char **)(p + 0x94C), 0, 0x16A100);
@@ -167,10 +168,10 @@ s32 func_088BC7F0(char *p) {
     case 8:
         if (*(u8 *)(p + 0x4A88) == 0) {
             if (*(u8 *)(p + 0x4A89) == 0) {
-                func_088BFEF8(p, func_08851680(D_089CC438, 2));
+                func_088BFEF8(p, func_08851680((char *)D_089CC438, 2));
                 *(s32 *)(p + 0xC) = 9;
             } else if (!has_save(*(Slot **)(p + 0x94C))) {
-                func_088BFEF8(p, func_08851680(D_089CC438, 0xB));
+                func_088BFEF8(p, func_08851680((char *)D_089CC438, 0xB));
                 *(s32 *)(p + 0xC) = 9;
             } else {
                 memcpy(p + 0x988, *(char **)(p + 0x94C) + 0x16A0E0, 8);
@@ -282,12 +283,12 @@ s32 func_088BC7F0(char *p) {
                 break;
             }
             r = 1;
-            memcpy(D_089CC438 + 0x4A0, *(char **)(p + 0x94C) + *(s32 *)(p + 8) * 0x6B100 + 0x1000, 0x6A938);
-            memcpy(D_089CC438 + 0x6ADD8, *(char **)(p + 0x94C), 0xE);
-            memcpy(D_089CC438 + 0x6ADE8, *(char **)(p + 0x94C) + 0x10, 0x14);
-            func_08880864(D_08A62D8C, *(s8 *)(D_089CC438 + 0x6ADDB));
-            func_08880874(D_08A62D8C, *(s8 *)(D_089CC438 + 0x6ADDA));
-            *(u8 *)(D_089CC438 + 0x6ADD8) = *(s32 *)(D_08A631A0 + 0xF7A574);
+            memcpy((char *)D_089CC438 + 0x4A0, *(char **)(p + 0x94C) + *(s32 *)(p + 8) * 0x6B100 + 0x1000, 0x6A938);
+            memcpy((char *)D_089CC438 + 0x6ADD8, *(char **)(p + 0x94C), 0xE);
+            memcpy((char *)D_089CC438 + 0x6ADE8, *(char **)(p + 0x94C) + 0x10, 0x14);
+            func_08880864(D_08A62D8C, D_089CC438->unk6ADDB);
+            func_08880874(D_08A62D8C, D_089CC438->unk6ADDA);
+            D_089CC438->unk6ADD8 = *(s32 *)(D_08A631A0 + 0xF7A574);
             *(s32 *)(p + 0x97C) = *(s32 *)(p + 8);
             memcpy(p + 0x980, p + 0x988, 8);
             *(s32 *)(p + 0xC) = 7;
@@ -323,22 +324,22 @@ s32 func_088BC7F0(char *p) {
             break;
         }
         r = 1;
-        memcpy(D_089CC438 + 0x4A0, *(char **)(p + 0x94C) + *(s32 *)(p + 8) * 0x6B100 + 0x1000, 0x6A938);
-        memcpy(D_089CC438 + 0x6ADD8, *(char **)(p + 0x94C), 0xE);
-        memcpy(D_089CC438 + 0x6ADE8, *(char **)(p + 0x94C) + 0x10, 0x14);
-        func_08880864(D_08A62D8C, *(s8 *)(D_089CC438 + 0x6ADDB));
-        func_08880874(D_08A62D8C, *(s8 *)(D_089CC438 + 0x6ADDA));
-        *(u8 *)(D_089CC438 + 0x6ADD8) = *(s32 *)(D_08A631A0 + 0xF7A574);
+        memcpy((char *)D_089CC438 + 0x4A0, *(char **)(p + 0x94C) + *(s32 *)(p + 8) * 0x6B100 + 0x1000, 0x6A938);
+        memcpy((char *)D_089CC438 + 0x6ADD8, *(char **)(p + 0x94C), 0xE);
+        memcpy((char *)D_089CC438 + 0x6ADE8, *(char **)(p + 0x94C) + 0x10, 0x14);
+        func_08880864(D_08A62D8C, D_089CC438->unk6ADDB);
+        func_08880874(D_08A62D8C, D_089CC438->unk6ADDA);
+        D_089CC438->unk6ADD8 = *(s32 *)(D_08A631A0 + 0xF7A574);
         func_088900A0(D_08A631A0);
         *(s32 *)(p + 0x97C) = *(s32 *)(p + 8);
         memcpy(p + 0x980, p + 0x988, 8);
         f1 = 0;
         old = *(s32 *)(D_08A631A0 + 0xF7A574);
-        if (*(u8 *)(D_089CC438 + 0x6A210) != 0) {
+        if (D_089CC438->unk6A210 != 0) {
             i = 0;
             q1 = n1.e;
             do {
-                if (strcmp(D_089CC438 + 0x6A210, *q1) == 0) {
+                if (strcmp((char *)D_089CC438 + 0x6A210, *q1) == 0) {
                     f1 = 1;
                     break;
                 }
@@ -349,14 +350,14 @@ s32 func_088BC7F0(char *p) {
                 if (i >= 0xC0) {
                     i %= 0xC0;
                 }
-                memset(D_089CC438 + 0x6A210, 0, 0x13);
-                strcpy(D_089CC438 + 0x6A210, n1.e[i + (old - 1) * 0xC0]);
+                memset((char *)D_089CC438 + 0x6A210, 0, 0x13);
+                strcpy((char *)D_089CC438 + 0x6A210, n1.e[i + (old - 1) * 0xC0]);
             }
             f2 = 0;
             i2 = 0;
             q2 = n2.e;
             do {
-                if (strcmp(D_089CC438 + 0x6A224, *q2) == 0) {
+                if (strcmp((char *)D_089CC438 + 0x6A224, *q2) == 0) {
                     f2 = 1;
                     break;
                 }
@@ -367,8 +368,8 @@ s32 func_088BC7F0(char *p) {
                 if (i2 >= 0x22) {
                     i2 %= 0x22;
                 }
-                memset(D_089CC438 + 0x6A224, 0, 0x10);
-                strcpy(D_089CC438 + 0x6A224, n2.e[i2 + (old - 1) * 0x22]);
+                memset((char *)D_089CC438 + 0x6A224, 0, 0x10);
+                strcpy((char *)D_089CC438 + 0x6A224, n2.e[i2 + (old - 1) * 0x22]);
             }
         }
         *(s32 *)(p + 0xC) = 7;

@@ -4,6 +4,8 @@
  * their calls.
  * Owns the pointers to member at 0x09BFE100, 0x09BFE110 and 0x09BFE120.
  */
+#include "unk_game.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -98,7 +100,7 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62D8C;
 extern char *D_09C18FD0_game_task;
 extern s32 func_08883B54(char *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, s32);
@@ -120,7 +122,7 @@ extern void func_09B6C8E8_game_task(Obj *);
 static f32 func_09B6C5C8_game_task(f32);
 static f32 func_09B6C5F0_game_task(f32, f32);
 
-#define IS_LOCAL(o) ((o)->id == *(u16 *)(D_089CC438 + 0x6AF0E))
+#define IS_LOCAL(o) ((o)->id == D_089CC438->unk6AF0E)
 
 #define RAD(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 

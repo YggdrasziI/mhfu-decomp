@@ -1,4 +1,5 @@
 /* func_09D21560_em21 (em21.ovl, ULES01213) */
+#include "unk_game.h"
 #pragma exceptions off
 
 typedef int s32;
@@ -58,7 +59,7 @@ struct VObj {
 
 extern "C" {
 extern s32 D_09A4F0C4;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_089CBBE4;
 extern char *func_088DCEBC(s32, s32);
 extern void func_09D1E418_em21(char *);
@@ -165,7 +166,7 @@ void func_09D21560_em21(char *p) {
         *(s32 *)(q + 0x20) = 0;
         *(s32 *)(q + 0x28) = 0;
         func_09D28560_em21(p, 8.0f);
-        if (t != 0 && (*(u16 *)(t + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) == 1) {
+        if (t != 0 && (*(u16 *)(t + 0x1E6) == D_089CC438->unk28) == 1) {
             func_08813D9C(D_089CBBE4, p);
         }
         break;

@@ -1,6 +1,7 @@
 /* unit_09ADD070: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ADD070_lobby_task.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -54,7 +55,7 @@ typedef struct Menu {
 } Menu;
 
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern ItemData D_0899D198[];
 extern s32 D_08A62C50;
 extern s32 D_08A62D8C;
@@ -79,7 +80,7 @@ extern void func_09AE7F70_lobby_task(Menu *, u16, u8);
 u16 func_09ADD070_lobby_task(Menu *arg0, u16 pad) {
     Item *e;
     u8 bad;
-    Save *s = (Save *)(D_089CC438 + 0x4A0);
+    Save *s = (Save *)((char *)D_089CC438 + 0x4A0);
     s32 r;
     Item *b;
     s32 i;
@@ -98,7 +99,7 @@ u16 func_09ADD070_lobby_task(Menu *arg0, u16 pad) {
                     if (pad & 0x4000) {
                         if (arg0->unk47 == 0) {
                             func_088292AC(D_089CBBEC, 1);
-                            func_088D893C(func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28)));
+                            func_088D893C(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
                             SOUND(0, 0x13);
                             arg0->cursor = arg0->cursor % 8;
                         } else {
@@ -198,7 +199,7 @@ u16 func_09ADD070_lobby_task(Menu *arg0, u16 pad) {
                 if (arg0->unk3A == 0) {
                     arg0->count = s->pouch[arg0->cursor].n;
                 }
-                r = func_08853ABC(D_089CC438, s->pouch[arg0->cursor].id, arg0->count, 0xFFFF);
+                r = func_08853ABC((char *)D_089CC438, s->pouch[arg0->cursor].id, arg0->count, 0xFFFF);
                 if (r == 0) {
                     s->pouch[arg0->cursor].n -= arg0->count;
                     if (s->pouch[arg0->cursor].n == 0) {
@@ -211,13 +212,13 @@ u16 func_09ADD070_lobby_task(Menu *arg0, u16 pad) {
                     arg0->result = 2;
                     SOUND(0, 0x15);
                 }
-                func_088D893C(func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28)));
+                func_088D893C(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
                 HELP = arg0->result;
                 arg0->unk5D = 0;
                 arg0->flags |= 1;
                 arg0->unk39++;
                 arg0->unk40 = 0;
-                i = func_08850EC4(D_089CC438) - 1;
+                i = func_08850EC4((char *)D_089CC438) - 1;
                 for (b = &s->box[i]; i != 0; i--, b--) {
                     if (b->id == arg0->id) {
                         arg0->unk40 = i;

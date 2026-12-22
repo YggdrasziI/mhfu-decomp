@@ -7,6 +7,7 @@
  * `#pragma opt_lifetimes off`: found by search, a matching device, not
  * evidence of the original source.
  */
+#include "unk_game.h"
 #pragma exceptions off
 #pragma opt_dead_assignments off
 #pragma opt_lifetimes off
@@ -96,7 +97,7 @@ struct VObj {
 #define UH(p, o) (*(u16 *)((char *)(p) + (o)))
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09A4F060;
 extern u16 D_09CE4808[];
 extern u16 D_09CE5008[];
@@ -195,7 +196,7 @@ extern "C" void func_09D35328_em75(VObj *p) {
     func_09AD3128(p);
     if (p->b1E8 == 0x4B || p->b1E8 == 0x51) {
         if (p->b52D != 1 && !flag20(p)) {
-            switch (quest_kind(B(D_089CC438, 0x6AF10))) {
+            switch (quest_kind(D_089CC438->unk6AF10)) {
             case 3:
             case 0x1B:
                 func_09AD35A8(p);
@@ -545,11 +546,11 @@ extern "C" void func_09D35328_em75(VObj *p) {
         break;
     }
     if (p->b1E8 == 0x4B || p->b1E8 == 0x51) {
-        switch (UH(D_089CC438, 0x6AF12)) {
+        switch (D_089CC438->unk6AF12) {
         case 0x2714:
-            if ((u8)func_0884FB38(D_089CC438, 0x15B) == 0) {
-                if ((id = p->h29A, conv_id(p->h29A, id)) == 0x6D && id == UH(D_089CC438, 0x6AF0E)) {
-                    if (B(D_089CC438, 0x422) == 1 && p->b298 != 6) {
+            if ((u8)func_0884FB38((char *)D_089CC438, 0x15B) == 0) {
+                if ((id = p->h29A, conv_id(p->h29A, id)) == 0x6D && id == D_089CC438->unk6AF0E) {
+                    if (D_089CC438->unk422 == 1 && p->b298 != 6) {
                         p->v88(6, 0, 0);
                     }
                 }
@@ -557,9 +558,9 @@ extern "C" void func_09D35328_em75(VObj *p) {
             }
             break;
         case 0x28A1:
-            if ((u8)func_0884FB38(D_089CC438, 0x15C) == 0) {
-                if ((id = p->h29A, conv_id(p->h29A, id)) == 0x6A && id == UH(D_089CC438, 0x6AF0E)) {
-                    if (B(D_089CC438, 0x422) == 1 && p->b298 != 6) {
+            if ((u8)func_0884FB38((char *)D_089CC438, 0x15C) == 0) {
+                if ((id = p->h29A, conv_id(p->h29A, id)) == 0x6A && id == D_089CC438->unk6AF0E) {
+                    if (D_089CC438->unk422 == 1 && p->b298 != 6) {
                         p->v88(6, 1, 0);
                     }
                 }
@@ -567,9 +568,9 @@ extern "C" void func_09D35328_em75(VObj *p) {
             }
             break;
         case 0x2BC1:
-            if ((u8)func_0884FB38(D_089CC438, 0x166) == 0) {
-                if ((id = p->h29A, conv_id(p->h29A, id)) == 0xFC && id == UH(D_089CC438, 0x6AF0E)) {
-                    if (B(D_089CC438, 0x422) == 1 && p->b298 != 6) {
+            if ((u8)func_0884FB38((char *)D_089CC438, 0x166) == 0) {
+                if ((id = p->h29A, conv_id(p->h29A, id)) == 0xFC && id == D_089CC438->unk6AF0E) {
+                    if (D_089CC438->unk422 == 1 && p->b298 != 6) {
                         p->v88(6, 7, 0);
                     }
                 }
@@ -577,15 +578,15 @@ extern "C" void func_09D35328_em75(VObj *p) {
             }
             break;
         }
-    } else if (p->b1E8 == 0x4C && (u8)func_0884FB38(D_089CC438, 0x160) == 0) {
-        if ((id = p->h29A, conv_id(p->h29A, id)) == 0x58 && id == UH(D_089CC438, 0x6AF0E)) {
+    } else if (p->b1E8 == 0x4C && (u8)func_0884FB38((char *)D_089CC438, 0x160) == 0) {
+        if ((id = p->h29A, conv_id(p->h29A, id)) == 0x58 && id == D_089CC438->unk6AF0E) {
             if ((u8)func_09AD7F00(p) == 1) {
                 p->v88(6, 2, 0);
             }
         }
         goto skip;
-    } else if (p->b1E8 == 0x58 && (u8)func_0884FB38(D_089CC438, 0x163) == 0) {
-        if ((id = p->h29A, conv_id(p->h29A, id)) == 0x50 && id == UH(D_089CC438, 0x6AF0E)) {
+    } else if (p->b1E8 == 0x58 && (u8)func_0884FB38((char *)D_089CC438, 0x163) == 0) {
+        if ((id = p->h29A, conv_id(p->h29A, id)) == 0x50 && id == D_089CC438->unk6AF0E) {
             if ((u8)func_09AD7F00(p) == 1) {
                 p->v88(6, 6, 0);
             }

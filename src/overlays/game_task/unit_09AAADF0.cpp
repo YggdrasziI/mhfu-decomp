@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AAADF0_game_task.
  */
+#include "unk_game.h"
 
 /* func_09AAADF0_game_task: unless the object is the local one and shares the
  * id at +0x29A with the local player, calls func_09AAD200_game_task and
@@ -36,7 +37,7 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern Obj *func_088DCEBC(s32, s32);
 extern void func_09C60CA0(Obj *, s32, s32, s32, s32, f32);
@@ -44,10 +45,10 @@ extern void func_09A703A8_game_task(Obj *);
 extern void func_09A6FB78_game_task(Obj *);
 extern void func_09AAD200_game_task(Obj *);
 
-#define IS_LOCAL(o) ((s32)((o)->h1E6 == *(u8 *)(D_089CC438 + 0x28)))
+#define IS_LOCAL(o) ((s32)((o)->h1E6 == D_089CC438->unk28))
 
 void func_09AAADF0_game_task(Obj *o) {
-    Obj *p = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+    Obj *p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     if (IS_LOCAL(o) == 0 && o->h29A != p->h29A) {
         return;
     }

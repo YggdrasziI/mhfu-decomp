@@ -1,7 +1,7 @@
 /* unit_09A638E0: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A638E0_arcade_task.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -28,7 +28,7 @@ typedef void (C::*PMF)();
 extern "C" {
 extern char *D_089CC01C;
 extern Work *D_089CC434;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C6C;
 extern s32 D_08A62D8C;
 extern char *D_08A631A0;
@@ -122,7 +122,7 @@ extern "C" void func_09A638E0_arcade_task(char *arg0) {
         return;
     }
     *(s8 *)(arg0 + 0x8C) = *(s8 *)(arg0 + 0x8D);
-    func_08850FB8(D_089CC438);
+    func_08850FB8((char *)D_089CC438);
     switch (*(s8 *)(arg0 + 0x8C)) {
     case 0:
         if (online() == 0) {
@@ -239,7 +239,7 @@ extern "C" void func_09A638E0_arcade_task(char *arg0) {
                 u8 rank = *(u8 *)(func_09A6DE38_arcade_task(arg0, (*(u16 **)(arg0 + 0xD0))[*(s8 *)(arg0 + 0x9C)]) + 0x1D);
 
                 SE(0, 0x13);
-                if (*(u8 *)(D_089CC438 + 0x44BC) >= rank) {
+                if (D_089CC438->unk44BC >= rank) {
                     SET_STATE(func_09A64558_arcade_task);
                     *(s8 *)(arg0 + 0x8D) = 0;
                     if (online() != 0 && *(s32 *)(arg0 + 0xB0) != 0) {

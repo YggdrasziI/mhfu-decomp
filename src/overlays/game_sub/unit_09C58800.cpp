@@ -3,6 +3,8 @@
  * Bounds (hypothesis): one function, func_09C58800_game_sub.
  * Owns its pointer-to-member constants (12 bytes each, its .data) at 0x09CE5548.
  */
+#include "unk_game.h"
+
 /* func_09C58800_game_sub, overlay game_sub.ovl (ULES01213)
  * C++: the pointer to member is a local initialised from a constant to a
  * VIRTUAL member: {0, 0x24, 0} (this delta, vtable slot offset, vptr
@@ -66,7 +68,7 @@ typedef struct Obj {
 } Obj;
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09D1A060_game_sub;
 extern s16 D_09CE54E0_game_sub[];
 extern s32 func_08865BAC(void *);
@@ -99,7 +101,7 @@ void func_09C58800_game_sub(Obj *o) {
     switch (*(u8 *)(o->owner + 0x276)) {
     case 0:
         if (*(u8 *)(o->owner + 0x1E9) != 0 ||
-            (s32)(*(u16 *)(o->owner + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) != 1 ||
+            (s32)(*(u16 *)(o->owner + 0x1E6) == D_089CC438->unk28) != 1 ||
             (s32)(*(u8 *)(o->owner + 0x564) != 0) != 1) {
             switch (o->mode) {
             case 1:

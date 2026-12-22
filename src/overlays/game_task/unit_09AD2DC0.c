@@ -12,10 +12,11 @@ typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
+#include "unk_game.h"
 #include "unk_records.h"
 
 extern s32 D_09A4F0C4;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern s32 *D_09BCE2C0_game_task[];
 extern u16 D_09CE4808[];
@@ -88,7 +89,7 @@ void func_09AD2DC0_game_task(char *self) {
             }
         }
         if (*(u16 *)(e + 0x1138) != 0) {
-            idx = *(u8 *)(D_089CC438 + 0x6AF10);
+            idx = D_089CC438->unk6AF10;
             m = D_09CE4808[(u8)idx];
             m = (m != 0xFFFF) ? m : idx;
             if (m != 0xC || (*(u8 *)(self + 0x1E8) != 0x36 && *(u8 *)(self + 0x1E8) != 0x3C &&

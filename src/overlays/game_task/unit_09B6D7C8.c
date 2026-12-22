@@ -1,6 +1,7 @@
 /* unit_09B6D7C8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B6D7C8_game_task.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -53,7 +54,7 @@ typedef struct Info {
 } Info;
 
 extern u32 *D_089CC000;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09D19760;
 extern Info D_09BFE6E0_game_task[];
 extern u8 D_09BFED58_game_task[][3];
@@ -270,14 +271,14 @@ static inline f32 sqrt_vfpu(f32 x) {
 
 #define TO_ANG(x) ((u16)(s32)(0.5f + 65536.0f * (x) / 6.2831855f))
 
-#define IS_LOCAL(o) ((o)->id == *(u16 *)(D_089CC438 + 0x6AF0E))
+#define IS_LOCAL(o) ((o)->id == D_089CC438->unk6AF0E)
 
 static inline u16 cur_id(char *g) {
     return *(u16 *)(g + 0x6AF0E);
 }
 
 static inline u8 is_local(Obj *o) {
-    return o->id == cur_id(D_089CC438);
+    return o->id == cur_id((char *)D_089CC438);
 }
 
 static inline void tex_scale(f32 v, f32 u) {

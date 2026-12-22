@@ -1,6 +1,8 @@
 /* unit_09C886F8: 0x09C886F8-0x09C88848, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C886F8_game_sub.
  */
+#include "unk_game.h"
+
 /* func_09C886F8_game_sub (game_sub.ovl, ULES01213) */
 
 typedef signed int s32;
@@ -9,7 +11,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 
 extern s16 D_09CEEE10_game_sub[];
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
 extern s32 D_089CBFFC;
 extern s32 func_08814048(char *, char *);
@@ -27,7 +29,7 @@ void func_09C886F8_game_sub(char *p) {
     slot = p + 0xD0;
 
     if (kind == 0 || kind == 1 || kind == 5 || kind == 6) {
-        if ((s32)(*(u16 *)(*(char **)(p + 0xC) + 0x1E6) == *(u8 *)(D_089CC438 + 0x28)) == 1
+        if ((s32)(*(u16 *)(*(char **)(p + 0xC) + 0x1E6) == D_089CC438->unk28) == 1
             && (u8)func_08814048(D_089CBBE4, *(char **)(p + 0xC)) == 1) {
             return;
         }
@@ -36,7 +38,7 @@ void func_09C886F8_game_sub(char *p) {
     if (n > 0) {
         do {
             if (*(u8 *)(p + 0x24) == 10 && *(s16 *)(slot + 0x34) == 1
-                && (s32)((*(s32 *)(D_089CC438 + 0x6AF14) & 1) != 0) == 1) {
+                && (s32)((D_089CC438->unk6AF14 & 1) != 0) == 1) {
             } else {
                 e = *(char **)(slot + 0x30);
                 if (e != 0 && (s32)((*(s32 *)(e + 4) & 4) != 0) == 0) {

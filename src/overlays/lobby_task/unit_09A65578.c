@@ -1,6 +1,7 @@
 /* unit_09A65578: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A65578_lobby_task.
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -26,7 +27,7 @@ typedef struct Shop {
     Ent ent[1]; /* 0x1C */
 } Shop;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern char *D_09B22D70_lobby_task;
 
@@ -41,13 +42,13 @@ extern void func_09A7B178_lobby_task(char *, s32);
 
 void func_09A65578_lobby_task(Shop *o) {
     Ent *e = &o->ent[o->cursor];
-    u8 *st = (u8 *)(D_089CC438 + 0x6A238);
+    u8 *st = (u8 *)((char *)D_089CC438 + 0x6A238);
 
     if (o->busy != 0) {
         return;
     }
     func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 8);
-    func_0884FC0C(D_089CC438, -e->price);
+    func_0884FC0C((char *)D_089CC438, -e->price);
     switch (e->id) {
     case 0:
     case 1:
@@ -60,12 +61,12 @@ void func_09A65578_lobby_task(Shop *o) {
     case 3:
         if (st[0] < 2) {
             st[0] = 2;
-            if ((u8)func_08855278(D_089CC438, 0x13) == 0) {
-                func_088551F0(D_089CC438, 0x13);
+            if ((u8)func_08855278((char *)D_089CC438, 0x13) == 0) {
+                func_088551F0((char *)D_089CC438, 0x13);
                 func_08830728(D_089CBBEC, 7, 0x13, 0);
             }
-            if (func_0884FB38(D_089CC438, 0xEC) == 0) {
-                func_0884FAC4(D_089CC438, 0xEC);
+            if (func_0884FB38((char *)D_089CC438, 0xEC) == 0) {
+                func_0884FAC4((char *)D_089CC438, 0xEC);
                 func_09A7B178_lobby_task(D_09B22D70_lobby_task, 0x13);
             }
         }
@@ -75,15 +76,15 @@ void func_09A65578_lobby_task(Shop *o) {
     case 5:
         if (st[1] < 1) {
             st[1] = 1;
-            *(u8 *)(D_089CC438 + 0x6A23F) += 3;
+            D_089CC438->unk6A23F += 3;
         }
         break;
     case 6:
         if (st[1] < 2) {
             st[1] = 2;
-            *(u8 *)(D_089CC438 + 0x6A23F) += 3;
-            if ((u8)func_08855278(D_089CC438, 0x12) == 0) {
-                func_088551F0(D_089CC438, 0x12);
+            D_089CC438->unk6A23F += 3;
+            if ((u8)func_08855278((char *)D_089CC438, 0x12) == 0) {
+                func_088551F0((char *)D_089CC438, 0x12);
                 func_08830728(D_089CBBEC, 7, 0x12, 0);
             }
         }
@@ -112,8 +113,8 @@ void func_09A65578_lobby_task(Shop *o) {
     case 12:
         if (st[2] < 4) {
             st[2] = 4;
-            if ((u8)func_08855278(D_089CC438, 0x10) == 0) {
-                func_088551F0(D_089CC438, 0x10);
+            if ((u8)func_08855278((char *)D_089CC438, 0x10) == 0) {
+                func_088551F0((char *)D_089CC438, 0x10);
                 func_08830728(D_089CBBEC, 7, 0x10, 0);
             }
         }
@@ -141,8 +142,8 @@ void func_09A65578_lobby_task(Shop *o) {
     case 18:
         if (st[3] < 4) {
             st[3] = 4;
-            if ((u8)func_08855278(D_089CC438, 0x11) == 0) {
-                func_088551F0(D_089CC438, 0x11);
+            if ((u8)func_08855278((char *)D_089CC438, 0x11) == 0) {
+                func_088551F0((char *)D_089CC438, 0x11);
                 func_08830728(D_089CBBEC, 7, 0x11, 0);
             }
         }

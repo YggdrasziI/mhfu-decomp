@@ -6,6 +6,7 @@
  * locals (jtbl_08931220, 6 words; D_0893B760 and D_0893B770, s16[7] each),
  * which this unit owns once it is linked.
  */
+#include "unk_game.h"
 
 /* func_08849D7C (ULES01213), piece text_08849D7C, 0x08849D7C-0x0884A66C.
  *
@@ -28,7 +29,7 @@ typedef unsigned int u32;
 extern char *D_08A631A0;
 extern char *D_08A631A8;
 extern char *D_08A62C7C;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A44C5C;
 extern u16 D_089B558C;
 extern u16 D_089B5592;
@@ -80,7 +81,7 @@ void func_08849D7C(char *arg0) {
     s32 n2;
 
     func_088915B0(D_08A631A8, 0xFC, 0xE0, 5, D_0893B650, func_09A63198(D_09A44C5C, D_089B558C));
-    func_08890E38(D_08A631A8, func_0884FA5C(D_089CC438, 0) == 1 ? 10 : 0);
+    func_08890E38(D_08A631A8, func_0884FA5C((char *)D_089CC438, 0) == 1 ? 10 : 0);
     func_0881A8F8(arg0, xs[idx] + 0x142, 0xE0, 0);
     func_088915B0(D_08A631A8, 0xFC, 0x60, 5, D_0893B650,
                   func_09A63198(D_09A44C5C, D_089B5578[*(u8 *)(arg0 + 0x584)]));
@@ -91,7 +92,7 @@ void func_08849D7C(char *arg0) {
         if (*(u8 *)(arg0 + 0x5E6) & 1) {
             s32 v0;
             k0 = *(s8 *)(D_08A62C7C + 0x77C);
-            func_08891474(D_08A631A8, 0xFC, 0x70, func_09A63198(D_09A44C5C, D_089B5592), func_0885151C(D_089CC438, D_089AC710[k0]));
+            func_08891474(D_08A631A8, 0xFC, 0x70, func_09A63198(D_09A44C5C, D_089B5592), func_0885151C((char *)D_089CC438, D_089AC710[k0]));
             g0 = D_08A62C7C;
             if (*(s8 *)(g0 + 0x7B2) == 0) {
                 func_08890DFC(D_08A631A8, 0x188, 0x70);
@@ -112,7 +113,7 @@ void func_08849D7C(char *arg0) {
                     }
                     func_08890DFC(D_08A631A8, 0x188, 0x70);
                     func_0884A66C(arg0, a0, 0);
-                    func_08891474(D_08A631A8, 0xFC, 0x80, func_09A63198(D_09A44C5C, D_089B5592), func_0885151C(D_089CC438, D_089AC710[v0]));
+                    func_08891474(D_08A631A8, 0xFC, 0x80, func_09A63198(D_09A44C5C, D_089B5592), func_0885151C((char *)D_089CC438, D_089AC710[v0]));
                     g0 = D_08A62C7C;
                     a0 = *(u8 *)(g0 + 0x7AD);
                     a0 = (s32)a0 - *(s8 *)(*(char **)(g0 + 0x794) + 4);
@@ -143,7 +144,7 @@ void func_08849D7C(char *arg0) {
                     b1 = a1 - func_08872DE4(D_08A62C7C, i1);
                 }
                 k1 = func_08872DC4(D_08A62C7C, i1);
-                func_08891474(D_08A631A8, 0xFC, y, func_09A63198(D_09A44C5C, D_089B5592), func_0885151C(D_089CC438, D_089AC710[k1]));
+                func_08891474(D_08A631A8, 0xFC, y, func_09A63198(D_09A44C5C, D_089B5592), func_0885151C((char *)D_089CC438, D_089AC710[k1]));
                 func_08890DFC(D_08A631A8, 0x188, y);
                 func_0884A66C(arg0, b1, a1);
                 y += 0x10;
@@ -159,7 +160,7 @@ void func_08849D7C(char *arg0) {
                 }
                 a0 = v2 - *(s8 *)(*(char **)(g2 + i1 * 4 + 0x768) + 4);
                 k0 = *(s8 *)(g2 + i1 + 0x77C);
-                func_08891474(D_08A631A8, 0xFC, y, func_09A63198(D_09A44C5C, D_089B5592), func_0885151C(D_089CC438, D_089AC710[k0]));
+                func_08891474(D_08A631A8, 0xFC, y, func_09A63198(D_09A44C5C, D_089B5592), func_0885151C((char *)D_089CC438, D_089AC710[k0]));
                 func_08890DFC(D_08A631A8, 0x188, y);
                 func_0884A66C(arg0, a0, (u8)v2);
                 y += 0x10;
@@ -176,7 +177,7 @@ void func_08849D7C(char *arg0) {
         for (i1 = 0; i1 < 2; i1++) {
             if (func_08872D74(D_08A62C7C, i1) == 1) {
                 n3 = (u16)func_08872DC4(D_08A62C7C, i1);
-                func_08891474(D_08A631A8, 0xFC, y, func_09A63198(D_09A44C5C, D_089B5592), func_08851528(D_089CC438, n3));
+                func_08891474(D_08A631A8, 0xFC, y, func_09A63198(D_09A44C5C, D_089B5592), func_08851528((char *)D_089CC438, n3));
                 func_08890DFC(D_08A631A8, 0x181, y);
                 x3 = (u16)func_0886C768(D_08A62C7C, n3, 0);
                 func_0884A66C(arg0, x3, (u16)func_0886E578(D_08A62C7C, n3, i1));
@@ -187,7 +188,7 @@ void func_08849D7C(char *arg0) {
     }
     case 3:
     case 4:
-        sprintf(buf, D_0893B64C, (10 - *(s8 *)(D_089CC438 + 0x38F)) * 10);
+        sprintf(buf, D_0893B64C, (10 - D_089CC438->unk38F) * 10);
         func_08891474(D_08A631A8, 0x150, 0x60, func_09A63198(D_09A44C5C, D_089B5590), buf);
         func_08891474(D_08A631A8, 0xFC, 0x70, D_0893B650, func_09A63198(D_09A44C5C, D_089B558E));
         break;

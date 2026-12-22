@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_088BE550 (ULES01213), piece text_088BE550, size 0x970.
  *
@@ -27,7 +28,7 @@ typedef struct {
 } Slot;
 
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_08A631A8;
 extern s32 D_08A62C6C;
@@ -110,7 +111,7 @@ s32 func_088BE550(char *arg0) {
             } else if (st == 2 && *(s32 *)(arg0 + 0x5E4) == 1) {
                 memset(*(char **)(arg0 + 0x94C), 0, 0x16A100);
                 func_088BF858(arg0, 0);
-                *(u8 *)(D_089CC438 + 0x6ADD8) = *(s32 *)(D_08A631A0 + 0xF7A574);
+                D_089CC438->unk6ADD8 = *(s32 *)(D_08A631A0 + 0xF7A574);
             } else {
                 if (st == 0x80110309 || st == 0x80110307) {
                     *(s32 *)(arg0 + 0xC) = 8;
@@ -118,7 +119,7 @@ s32 func_088BE550(char *arg0) {
                     func_088BFE54(arg0, st);
                     *(s32 *)(arg0 + 0xC) = 4;
                 }
-                *(u8 *)(D_089CC438 + 0x6ADD8) = *(s32 *)(D_08A631A0 + 0xF7A574);
+                D_089CC438->unk6ADD8 = *(s32 *)(D_08A631A0 + 0xF7A574);
             }
         }
         func_088BA5BC(0x10, 0x54, 0x1C0, 0x68);
@@ -127,14 +128,14 @@ s32 func_088BE550(char *arg0) {
     case 2:
         if (*(u8 *)(arg0 + 0x4A88) == 0) {
             if (*(u8 *)(arg0 + 0x4A89) == 0) {
-                func_088BFEF8(arg0, func_08851680(D_089CC438, 2));
+                func_088BFEF8(arg0, func_08851680((char *)D_089CC438, 2));
                 *(s32 *)(arg0 + 0xC) = 4;
             } else {
-                memcpy(D_089CC438 + 0x6ADD8, *(char **)(arg0 + 0x94C), 0xE);
-                memcpy(D_089CC438 + 0x6ADE8, *(char **)(arg0 + 0x94C) + 0x10, 0x14);
-                func_08880760(D_08A62D8C, *(s8 *)(D_089CC438 + 0x6ADD9));
-                func_08880864(D_08A62D8C, *(s8 *)(D_089CC438 + 0x6ADDB));
-                func_08880874(D_08A62D8C, *(s8 *)(D_089CC438 + 0x6ADDA));
+                memcpy((char *)D_089CC438 + 0x6ADD8, *(char **)(arg0 + 0x94C), 0xE);
+                memcpy((char *)D_089CC438 + 0x6ADE8, *(char **)(arg0 + 0x94C) + 0x10, 0x14);
+                func_08880760(D_08A62D8C, D_089CC438->unk6ADD9);
+                func_08880864(D_08A62D8C, D_089CC438->unk6ADDB);
+                func_08880874(D_08A62D8C, D_089CC438->unk6ADDA);
                 p = *(char **)(arg0 + 0x94C);
                 if (*(u8 *)(p + 0x1012) != 0 || *(u8 *)(p + 0x6C112) != 0 || *(u8 *)(p + 0xD7212) != 0) {
                     *(u8 *)(arg0 + 0x9A2) = 1;
@@ -143,7 +144,7 @@ s32 func_088BE550(char *arg0) {
                 *(s32 *)(arg0 + 0xC) = 5;
                 func_08883988(D_08A62D8C, 0, 0x24, 0, 0, 0, 0, 0, 0);
             }
-            *(u8 *)(D_089CC438 + 0x6ADD8) = *(s32 *)(D_08A631A0 + 0xF7A574);
+            D_089CC438->unk6ADD8 = *(s32 *)(D_08A631A0 + 0xF7A574);
         }
         func_088BA5BC(0x10, 0x54, 0x1C0, 0x68);
         func_088BA494(0xF0, 0x60, 0);
@@ -234,7 +235,7 @@ s32 func_088BE550(char *arg0) {
         break;
     case 10:
         if (*(u8 *)(arg0 + 0x9AC) != 0 && *(u8 *)(arg0 + 0x978) == 0) {
-            func_088BFEF8(arg0, func_08851680(D_089CC438, 0x3D));
+            func_088BFEF8(arg0, func_08851680((char *)D_089CC438, 0x3D));
             *(u8 *)(arg0 + 0x9AC) = 0;
             *(s32 *)(arg0 + 0xC) = 0xB;
         } else if (*(u8 *)(arg0 + 0x9AC) != 0 && *(u8 *)(D_09A1FDDC + 0xD) != 0) {

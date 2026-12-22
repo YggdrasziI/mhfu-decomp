@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -27,7 +27,7 @@ extern "C" {
 
 extern u32 *D_089CC000;
 extern char *D_089CBBE4;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern Obj **D_09A4F060;
 extern s8 D_0893B7BC[];
 extern s32 func_0884C89C(char *, u8);
@@ -96,7 +96,7 @@ void func_0884BB58(char *arg0) {
                 n = n->next;
             }
         }
-        if (i == 8 && *(u16 *)(D_089CC438 + 0x6AF0E) != 0 && *D_09A4F060 != 0
+        if (i == 8 && D_089CC438->unk6AF0E != 0 && *D_09A4F060 != 0
             && (*D_09A4F060)->unk3D4 == 1) {
             func_088CACD4(*D_09A4F060);
         }

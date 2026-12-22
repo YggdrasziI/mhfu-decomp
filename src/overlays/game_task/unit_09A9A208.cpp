@@ -1,6 +1,7 @@
 /* unit_09A9A208: overlay game_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A9A208_game_task.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -39,7 +40,7 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C7C;
 extern char *D_08A62CB4;
 extern char *D_089CBBEC;
@@ -84,8 +85,8 @@ void func_09A9A208_game_task(Obj *p, s32 a1) {
     u8 hb[4];
     char buf[0x1C];
 
-    if ((s32)(p->f1E6 == *(u8 *)(D_089CC438 + 0x28)) != 0) {
-        switch (*(u8 *)(D_089CC438 + 0x2E)) {
+    if ((s32)(p->f1E6 == D_089CC438->unk28) != 0) {
+        switch (D_089CC438->unk2E) {
         case 4:
             if ((s32)((p->f614 & 0x2000) != 0) == 0) {
                 func_09A67778_game_task(p, 4, 2, 0);
@@ -123,7 +124,7 @@ void func_09A9A208_game_task(Obj *p, s32 a1) {
                 func_09A67778_game_task(p, 5, 0, 0);
             }
         }
-        if ((u8)func_0884FA5C(D_089CC438, 1) == 1) return;
+        if ((u8)func_0884FA5C((char *)D_089CC438, 1) == 1) return;
         if (p->f484 & 0x4000) {
             if (p->f49E >= 0x55) {
                 if (p->f55A >= 0x4B) {

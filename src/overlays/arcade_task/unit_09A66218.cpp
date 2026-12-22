@@ -1,6 +1,7 @@
 /* unit_09A66218: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A66218_arcade_task.
  */
+#include "unk_game.h"
 
 /* Menu state (step at +0x8C, next step at +0x8D); the next
  * state is a pointer to member at +0x4. C++ for the pointers to member.
@@ -22,7 +23,7 @@ typedef void (C::*PMF)();
 extern "C" {
 
 extern char *D_089CC01C;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62D8C;
 extern s32 D_08A62C6C;
 extern char *D_09A0B544;
@@ -89,7 +90,7 @@ extern "C" void func_09A66218_arcade_task(char *arg0) {
         return;
     }
     STEP(arg0) = NEXT(arg0);
-    func_08850FB8(D_089CC438);
+    func_08850FB8((char *)D_089CC438);
     if ((s32)((NET_FLAGS & 0x400) != 0) != 0 && *(u8 *)(D_09A0B544 + 0x12D5) != 5) {
         NET_FLAGS &= ~0x400;
         STEP(arg0) = 6;
@@ -209,9 +210,9 @@ extern "C" void func_09A66218_arcade_task(char *arg0) {
         break;
     case 5:
         if (!busy()) {
-            *(u16 *)(D_089CC438 + 0x6AF12) = QUEST(arg0);
-            *(s32 *)(D_089CC438 + 0x47C) = 0;
-            strcpy(D_089CC438 + 0x428, func_09A6DFE0_arcade_task(arg0, QUEST(arg0), 0));
+            D_089CC438->unk6AF12 = QUEST(arg0);
+            D_089CC438->unk47C = 0;
+            strcpy((char *)D_089CC438 + 0x428, func_09A6DFE0_arcade_task(arg0, QUEST(arg0), 0));
             *(u8 *)(arg0 + 0xA2) = 1;
             {
                 PMF pm = &C::func_09A6B4B0_arcade_task;
@@ -220,7 +221,7 @@ extern "C" void func_09A66218_arcade_task(char *arg0) {
                     *(PMF *)(arg0 + 0x4) = pm;
                 }
             }
-            *(s32 *)(D_089CC438 + 0x6AF14) &= ~0x80;
+            D_089CC438->unk6AF14 &= ~0x80;
         }
         break;
     case 6:

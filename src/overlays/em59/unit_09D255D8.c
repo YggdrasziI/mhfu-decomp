@@ -1,6 +1,8 @@
 /* unit_09D255D8: module em59 (ULES01213)
  * Bounds (hypothesis): one function, func_09D255D8_em59.
  */
+#include "unk_game.h"
+
 /* func_09D255D8_em59: for a list of animation ids, when bit 5 of the flags at
  * +0x638 is set, calls func_09C9BAF0 every 45 ticks. Offsets are raw. */
 
@@ -10,7 +12,7 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef float f32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 extern void func_09C9BAF0(char *p, s32 b, f32 f);
 
@@ -33,7 +35,7 @@ void func_09D255D8_em59(char *p, s16 id) {
     case 0x42E:
     case 0x433:
         if ((s32)((*(u32 *)(p + 0x638) & 0x20) != 0) != 0) {
-            if (*(u16 *)(D_089CC438 + 0x1C) % 0x2D == 0) {
+            if (D_089CC438->unk1C % 0x2D == 0) {
                 func_09C9BAF0(p, 0xD, 2.0f * *(f32 *)(p + 0x220));
             }
         }

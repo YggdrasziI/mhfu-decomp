@@ -1,6 +1,7 @@
 /* unit_09ABF320: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ABF320_lobby_task.
  */
+#include "unk_game.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 
@@ -165,7 +166,7 @@ typedef struct Point {
     s32 time;
 } Point;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09A4F0C4;
 extern char *D_09B22D70_lobby_task;
 extern char *func_088DCEBC(char *, u8);
@@ -200,7 +201,7 @@ void func_09ABF320_lobby_task(UnkObj_A *o) {
             *(s16 *)((char *)o + 0x502) = 0;
         } else {
             *(s16 *)((char *)o + 0x504) = 10;
-            p = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+            p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
             pos.x = *(f32 *)(p + 0x200);
             pos.y = *(f32 *)(p + 0x204);
             pos.z = *(f32 *)(p + 0x208);

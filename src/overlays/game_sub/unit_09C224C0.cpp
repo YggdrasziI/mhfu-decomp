@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09C224C0_game_sub, and its jump
  * table at 0x09CF9438 (10 words).
  */
+#include "unk_game.h"
 
 /* func_09C224C0_game_sub (game_sub.ovl, ULES01213), 0x09C224C0-0x09C23428.
  * State machine (state byte at +0x152) driven by the button word returned
@@ -72,7 +73,7 @@ typedef struct {
 } Obj;
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
 extern s32 D_09B22D70;
 extern char *D_09B23B10;
@@ -123,7 +124,7 @@ extern "C" s32 func_09C224C0_game_sub(char *p)
     char *q;
     s32 off;
 
-    b = func_0884FB6C(D_089CC438);
+    b = func_0884FB6C((char *)D_089CC438);
     switch (*(u8 *)(p + 0x152)) {
     case 0:
         if (b & 0x80) {
@@ -143,7 +144,7 @@ extern "C" s32 func_09C224C0_game_sub(char *p)
         if ((b & 0x4000) && *(u8 *)(p + 0x166) == 0) {
             if ((s32)(sceWlanGetSwitchState() == 1) == 1) {
                 *(u8 *)(p + 0x152) = 1;
-                *(u8 *)(D_089CC438 + 0x6AF0C) = 0;
+                D_089CC438->unk6AF0C = 0;
                 *(u8 *)(p + 0x1F8) = 10;
                 func_08885870(D_08A62D8C, *(u8 *)(p + 0x1F8), 0);
                 func_08882B58(D_08A62D8C, 0, *(u8 *)(p + 0x1F8));
@@ -177,7 +178,7 @@ extern "C" s32 func_09C224C0_game_sub(char *p)
             break;
         }
         *(Ent *)(p + 0x1FC) = **(Ent **)(p + 0x1F4);
-        memcpy(p + 0x26C, D_089CC438 + 0x4A0, 0x12);
+        memcpy(p + 0x26C, (char *)D_089CC438 + 0x4A0, 0x12);
         func_09AEEB50(D_09B23B10, p + 0x1FC, 0x84);
         func_09AEEB60(D_09B23B10, p + 0x280, 0x84);
         func_09AEEB70(D_09B23B10, p + 0x304, 1);
@@ -188,10 +189,10 @@ extern "C" s32 func_09C224C0_game_sub(char *p)
         if (*(u8 *)(p + 0x1F8) > 0) {
             *(u8 *)(p + 0x1F8) -= 1;
         }
-        if (func_09AEEB40(D_09B23B10) != 0 && *(u8 *)(D_089CC438 + 0x6AF0C) == 1
+        if (func_09AEEB40(D_09B23B10) != 0 && D_089CC438->unk6AF0C == 1
             && *(u8 *)(p + 0x1FB) == 0) {
             *(s8 *)(p + 0x1F9) = 1;
-            *(u8 *)(D_089CC438 + 0x6AF0C) = 0;
+            D_089CC438->unk6AF0C = 0;
             *(u8 *)(p + 0x1FB) = 1;
         }
         func_09AEE810(D_09B23B10);
@@ -214,7 +215,7 @@ extern "C" s32 func_09C224C0_game_sub(char *p)
         st = *(s32 *)(D_09B23B10 + 0x5C);
         if (st == 0) {
             if (*(u8 *)(p + 0x305) == 0) {
-                func_088511B4(D_089CC438, *(char **)(p + 0x1F4));
+                func_088511B4((char *)D_089CC438, *(char **)(p + 0x1F4));
                 func_09C278F0_game_sub(D_09CFBBC8_game_sub, *(char **)(p + 0x1F4), p + 0x2F0);
             }
             if (*(u8 *)(p + 0x304) == 0) {
@@ -232,22 +233,22 @@ extern "C" s32 func_09C224C0_game_sub(char *p)
                 i = 3;
                 off = 0x150;
                 do {
-                    if (*(s8 *)(D_089CC438 + off + 0x69BEC) == 0) {
+                    if (*(s8 *)((char *)D_089CC438 + off + 0x69BEC) == 0) {
                         idx = (u8)i;
                         if (idx < 13) {
-                            func_09C23428_game_sub((Ent *)(D_089CC438 + idx * 0x70 + 0x69BEC), (Ent *)(p + 0x280));
+                            func_09C23428_game_sub((Ent *)((char *)D_089CC438 + idx * 0x70 + 0x69BEC), (Ent *)(p + 0x280));
                             if (idx < 3) {
-                                *(s8 *)((char *)(idx * 0x70) + (s32)D_089CC438 + 0x69BEC) = 8;
+                                *(s8 *)((char *)(idx * 0x70) + (s32)(char *)D_089CC438 + 0x69BEC) = 8;
                             } else {
-                                *(s8 *)((char *)(idx * 0x70) + (s32)D_089CC438 + 0x69BEC) = 4;
+                                *(s8 *)((char *)(idx * 0x70) + (s32)(char *)D_089CC438 + 0x69BEC) = 4;
                             }
-                            *(u16 *)((char *)(idx * 0x70) + (s32)D_089CC438 + 0x69BFC) = 0;
-                            *(u8 *)((char *)idx + (s32)D_089CC438 + 0x6A19D) = 0;
+                            *(u16 *)((char *)(idx * 0x70) + (s32)(char *)D_089CC438 + 0x69BFC) = 0;
+                            *(u8 *)((char *)idx + (s32)(char *)D_089CC438 + 0x6A19D) = 0;
                             func_09C267D0_game_sub(p, p + 0x280);
                             func_09C26678_game_sub(p);
                         }
-                        func_08858840(D_089CC438, 3, *(u8 *)(p + 0x281));
-                        ((Obj *)p)->r280.e = *(Ent *)(D_089CC438 + i * 0x70 + 0x69BEC);
+                        func_08858840((char *)D_089CC438, 3, *(u8 *)(p + 0x281));
+                        ((Obj *)p)->r280.e = *(Ent *)((char *)D_089CC438 + i * 0x70 + 0x69BEC);
                         break;
                     }
                     i++;
@@ -295,13 +296,13 @@ extern "C" s32 func_09C224C0_game_sub(char *p)
         if (*(u8 *)(p + 0x1F8) != 0) {
             break;
         }
-        *(u8 *)(D_089CC438 + 0x6AF0C) = 0;
+        D_089CC438->unk6AF0C = 0;
         sceNetAdhocDiscoverRequestSuspend();
         *(u8 *)(p + 0x152) = 5;
         *(s8 *)(p + 0x1F9) = -1;
         break;
     case 5:
-        q = D_089CC438 + 0x6AF0C;
+        q = (char *)D_089CC438 + 0x6AF0C;
         if (*(u8 *)q == 1) {
             *(u8 *)q = 0;
             *(s8 *)(p + 0x1F9) = 4;
@@ -336,7 +337,7 @@ extern "C" s32 func_09C224C0_game_sub(char *p)
         if (*(u8 *)(p + 0x1F8) != 0) {
             break;
         }
-        *(u8 *)(D_089CC438 + 0x6AF0C) = 0;
+        D_089CC438->unk6AF0C = 0;
         if (sceNetAdhocDiscoverRequestSuspend() < 0) {
             *(s8 *)(p + 0x1FA) = 0x18;
             if (*(s8 *)(p + 0x1F9) >= 99) {
@@ -352,7 +353,7 @@ extern "C" s32 func_09C224C0_game_sub(char *p)
         *(u8 *)(p + 0x152) = 7;
         break;
     case 7:
-        q = D_089CC438 + 0x6AF0C;
+        q = (char *)D_089CC438 + 0x6AF0C;
         if (*(u8 *)q == 1) {
             *(u8 *)q = 0;
             *(s8 *)(p + 0x1FA) = 0x18;
@@ -383,7 +384,7 @@ extern "C" s32 func_09C224C0_game_sub(char *p)
         if ((b & 0x4000) && *(u8 *)(p + 0x166) == 0) {
             if ((s32)(sceWlanGetSwitchState() == 1) == 1) {
                 *(u8 *)(p + 0x152) = 1;
-                *(u8 *)(D_089CC438 + 0x6AF0C) = 0;
+                D_089CC438->unk6AF0C = 0;
                 *(u8 *)(p + 0x1F8) = 10;
                 func_08885870(D_08A62D8C, *(u8 *)(p + 0x1F8), 0);
                 func_08882B58(D_08A62D8C, 0, *(u8 *)(p + 0x1F8));
@@ -434,7 +435,7 @@ extern "C" s32 func_09C224C0_game_sub(char *p)
         *(u8 *)(p + 0x152) = 1;
         *(s8 *)(p + 0x1F9) = -1;
         *(s8 *)(p + 0x1FA) = 0;
-        *(u8 *)(D_089CC438 + 0x6AF0C) = 0;
+        D_089CC438->unk6AF0C = 0;
         break;
     case 9:
         if (b & 0x4000) {

@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B41C00_game_task, and its jump
  * table jtbl_09C0EF98_game_task (0x09C0EF98, 90 words, cases 0x3E9-0x442).
  */
+#include "unk_game.h"
 
 /* func_09B41C00_game_task: refreshes the motion id at +0x7D4 from +0x324,
  * then, per motion id, fires sounds and effects on given animation frames
@@ -96,7 +97,7 @@ static inline void rot_yp(Vec *v, f32 a) {
 }
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09C18FD0_game_task;
 s32 func_08864348(f32, char *, s32);
 s32 func_08865BAC(Obj *);
@@ -438,7 +439,7 @@ void func_09B41C00_game_task(Obj *o) {
                 }
             }
         } else if (o->b1E8 == 0x34 || o->b1E8 == 0x55) {
-            if (*(u8 *)(D_089CC438 + 0x422) != 0) {
+            if (D_089CC438->unk422 != 0) {
                 break;
             }
             if (KEY(70.0f)) {

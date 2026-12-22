@@ -4,7 +4,7 @@
  * two initialised vectors (0x09B03A10, 0x09B03A20), pointer to member
  * {0, -1, func_09A77DD0_lobby_task} (0x09B03A30).
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -23,7 +23,7 @@ typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern char *D_08A62D8C;
 extern s32 D_08A62C6C;
@@ -74,7 +74,7 @@ void func_09A76AB8_lobby_task(char *arg0) {
     char *q;
     f32 sp4C;
 
-    o = func_088DCEBC(D_09A4F0C4, *(u8 *)(D_089CC438 + 0x28));
+    o = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     switch (*(s32 *)(arg0 + 0x1C)) {
     case 0:
         func_08882C24(D_08A62D8C, 0, 8, 0x37);
@@ -94,7 +94,7 @@ void func_09A76AB8_lobby_task(char *arg0) {
         break;
     case 3: {
         *(u8 *)(D_09CFBBF0 + 5) = 5;
-        func_09ADBB50_lobby_task(D_09B23A98_lobby_task, *(u16 *)(D_089CC438 + 0x6AF0E));
+        func_09ADBB50_lobby_task(D_09B23A98_lobby_task, D_089CC438->unk6AF0E);
         q = func_09ADC438_lobby_task(D_09B23A98_lobby_task, 0x1A);
         if (q == 0) {
             *(s32 *)D_09B22D70_lobby_task = 0;
@@ -184,7 +184,7 @@ void func_09A76AB8_lobby_task(char *arg0) {
         if ((u8)busy() == 0) {
             func_08813558(D_089CBBE4, 1);
             func_09ADC3C8_lobby_task(D_09B23A98_lobby_task);
-            func_0884FAC4(D_089CC438, 0x3D);
+            func_0884FAC4((char *)D_089CC438, 0x3D);
             *(s32 *)(arg0 + 0x1C) = 0;
             {
                 PMF pm = &C::func_09A77DD0_lobby_task;
