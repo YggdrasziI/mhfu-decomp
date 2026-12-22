@@ -141,7 +141,7 @@ segments:
       - [0xAAF0, c, gcc/unit_0880C53C]
       - [0xAB2C, c, gcc/unit_0880C578]
       - [0xAB54, c, gcc404/unit_0880C5A0]
-      - [0xAC44, asm, text_0880C690]
+      - [0xAC44, c, gcc404/unit_0880C690]
       - [0xAD94, c, gcc404/unit_0880C7E0]
       - [0xAE28, asm, text_0880C874]
       - [0xAFB4, asm, text_0880CA00]
