@@ -2,9 +2,9 @@
  * Bounds (hypothesis): one function, func_09D1A300_em40.
  * Owns jump tables jtbl_09D3B680_em40 (8 words) and jtbl_09D3B6A0_em40
  * (19 words + 1 zero word). C++ for the virtual call.
- * NonMatching (99.85 %): only the last fallback of the inlined id mapping on
- * +0x29A differs (the original picks the result in $v1, this source in $a3).
- * The inlines pass the id several times: found by search, a matching device,
+ * The inlined id mapping on +0x29A passes the id twice (conv_id takes the
+ * caller's s32 copy as `e`, base_id a `const s32 &e`) and needs
+ * `#pragma opt_dead_assignments off`: found by search, a matching device,
  * not evidence of the original source.
  */
 #pragma exceptions off
@@ -106,14 +106,14 @@ static inline s32 flag20(VObj *p) {
     return (W(p, 0x638) & 0x20) != 0;
 }
 
-static inline u16 map_id(u32 id, const u16 &d, u16 e) {
-    s32 v;
+static inline u16 map_id(s32 id, const u16 & d, s32 e) {
+    u16 v;
 
     if (e == 0xFFFF) {
-        return id;
+        return d;
     }
     v = D_09CE5220[d];
-    return (v == 0xFFFF) ? id : v;
+    return (v != 0xFFFF) ? v : id;
 }
 
 static inline s32 cur_flag(char *g) {
@@ -123,7 +123,7 @@ static inline s32 cur_flag(char *g) {
     return 1;
 }
 
-static inline u16 base_id(char *g, u32 id, const u16 &d, u16 e) {
+static inline u16 base_id(char *g, u32 id, const u16 & d, const s32 & e) {
     s32 f = cur_flag(g);
     if (f == D_09CE5008[d]) {
         return d;
@@ -131,19 +131,20 @@ static inline u16 base_id(char *g, u32 id, const u16 &d, u16 e) {
     return map_id(id, d, e);
 }
 
-static inline u16 conv_id(u16 id) {
+static inline u16 conv_id(u16 id, s32 e) {
     char *g = D_09A4F060;
 
-    if (id == 0xFFFF) {
+    if (e == 0xFFFF) {
         return id;
     }
-    return base_id(g, id, id, id);
+    return base_id(g, id, id, e);
 }
 
 extern "C" void func_09D1A300_em40(VObj *p) {
     Sub *q = (Sub *)((char *)p + 0x790);
     s32 out;
     u8 i;
+    s32 id;
 
     func_09AC9810(p);
     func_09AD3128(p);
@@ -349,7 +350,7 @@ extern "C" void func_09D1A300_em40(VObj *p) {
     switch (UH(D_089CC438, 0x6AF12)) {
     case 0x2840:
         if ((u8)func_0884FB38(D_089CC438, 0x157) == 0) {
-            if (conv_id(p->h29A) == 0x1A && p->h29A == UH(D_089CC438, 0x6AF0E)) {
+            if ((id = p->h29A, conv_id(p->h29A, id)) == 0x1A && id == UH(D_089CC438, 0x6AF0E)) {
                 if (B(D_089CC438, 0x422) == 1 && p->b298 != 6) {
                     p->v88(6, 0, 1);
                 }

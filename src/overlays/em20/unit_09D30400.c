@@ -1,4 +1,4 @@
-/* unit_09D30400: module em20 (ULES01213), data 0x09D30400-0x09D3C5F0
+/* unit_09D30400: module em20 (ULES01213), data 0x09D30400-0x09D3C580
  * Bounds (hypothesis): the initialised data of the module from this address,
  * one global per label; element types from the code's accesses, raw words elsewhere;
  * records typed from the game_task readers of entry 20 of 0x09BB8B08 (lists, groups) and the em20 curve tables; point and UnkRec14_A item lists followed by one zero word typed as containers.
@@ -6632,17 +6632,4 @@ u32 D_09D3C410_em20[92] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
-};
-
-u32 jtbl_09D3C580_em20[8] = {
-    0x09D1AF9C, 0x09D1B03C, 0x09D1B03C, 0x09D1B060,
-    0x09D1B060, 0x09D1B018, 0x09D1AFC0, 0x09D1AF9C,
-};
-
-u32 jtbl_09D3C5A0_em20[20] = {
-    0x09D1B118, 0x09D1A588, 0x09D1A588, 0x09D1A5FC,
-    0x09D1A5FC, 0x09D1A7EC, 0x09D1A830, 0x09D1A8D0,
-    0x09D1A9B4, 0x09D1B118, 0x09D1AA84, 0x09D1AB8C,
-    0x09D1AC8C, 0x09D1B0EC, 0x09D1B118, 0x09D1A70C,
-    0x09D1ABB0, 0x09D1A640, 0x09D1A6E0, 0x00000000,
 };
