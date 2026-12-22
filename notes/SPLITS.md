@@ -398,7 +398,7 @@ So most of this region comes from another build (hypothesis: the SDK's own
 compiler for its C library), as does the start of the region.
 
 Solved on 2026-12-22: the region 0x088046E0-0x08811C84 is newlib 1.12.0 built with GCC
-4.0.4 (`src/newlib-1.12.0`, `notes/PROVENANCE.md`), whole files in the build, 75 units. The
+4.0.4 (`src/newlib-1.12.0`, `notes/PROVENANCE.md`), whole files in the build, 81 units. The
 units of `src/gcc` and `src/gcc404` these files replace are gone from the table below.
 
 ### Soft-float and 64-bit arithmetic block, 0x08903A94-0x08906744 (2026-12-22)
@@ -439,15 +439,11 @@ bounds are hypotheses until neighbours are split.
 
 | Unit | Range | Content | Status |
 |---|---|---|---|
-| `gcc/unit_0880B420` | 0x0880B420-0x0880B42C | 1 function (global getter), GCC 4.1.0 `-O2` | 100 % |
 | `gcc/unit_0880455C` ... `gcc/unit_08804670` | 0x0880455C-0x08804678 | 12 one-instruction stubs, one unit each (`return 1;`, eleven `return -1;`: 0880455C, 08804580-088045C0, 08804658, 08804670), GCC 4.1.0 `-O2` | 100 % |
-| `gcc/unit_0880CC64`, `gcc/unit_0880CC6C`, `gcc/unit_0880CC84`, `gcc/unit_0880D744` | 0x0880CC64-0x0880D808 | 4 functions of the C library, one unit each, GCC 4.1.0 `-O2` (CC64/CC6C: `__builtin_clz`, `__builtin_ctz` give `clz` and `bitrev` + `clz`; D744: the two exponents as one `int[2]`, see COMPILER.md on host-dependent stack slots) | 100 % |
-| `gcc/unit_08807C28`, `gcc/unit_0880B42C`, `gcc/unit_0880B474` | 0x08807C28-0x0880B494 | 3 small functions, one unit each, from m2c drafts (func_0880B42C returns the address of D_089104C4 and ignores its argument), GCC 4.1.0 `-O2` | 100 % |
 | `gcc/unit_0880C53C` | 0x0880C53C-0x0880C578 | 1 function (interrupts suspended, nesting counter), GCC 4.1.0 `-O2` | 100 % |
 | `gcc/unit_0880C578` | 0x0880C578-0x0880C5A0 | 1 function (counter down, interrupts resumed at 0: tail jump), GCC 4.1.0 `-O2` | 100 % |
-| `gcc/unit_0880D97C` | 0x0880D97C-0x0880D9A8 | 1 function (push on a hash bucket), GCC 4.1.0 `-O2` | 100 % |
-| `gcc404/unit_0880B438` ... `gcc404/unit_0880E154` | 0x0880B438-0x0880E19C | 5 functions of the C library, one unit each (B438, C5A0, C7E0, DA44, E154), GCC 4.0.4 `-O2` | 100 % |
-| `newlib-1.12.0/...` | 0x088046E0-0x08811C84 | 75 units, whole files of newlib 1.12.0 (list in `notes/PROVENANCE.md`), GCC 4.0.4 `-O2` | 100 % |
+| `gcc404/unit_0880C5A0` ... `gcc404/unit_0880C7E0` | 0x0880C5A0-0x0880C874 | 3 functions, one unit each (C5A0, C690, C7E0): the table of the threads' reents, GCC 4.0.4 `-O2` | 100 % |
+| `newlib-1.12.0/...` | 0x088046E0-0x08811C84 | 81 units, whole files of newlib 1.12.0 (list in `notes/PROVENANCE.md`), GCC 4.0.4 `-O2` | 100 % |
 | `gcc404/unit_08905268`, `gcc404/unit_089066B0` | 0x08905268-0x08905294, 0x089066B0-0x089066E0 | 2 callers of the soft-float packers, GCC 4.0.4 `-O2` | 100 % |
 | `unit_08811C84` | 0x08811C84-0x08811E18 | 1 function, speed (manager set-up: EDRAM address and size, 46 slots, four func_08811E18 calls) | 100 % |
 | `unit_08811E18` | 0x08811E18-0x08812144 | 1 function (allocation by type; owns the jump table jtbl_08910894) | 100 % |

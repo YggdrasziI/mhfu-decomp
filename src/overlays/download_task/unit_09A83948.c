@@ -47,7 +47,7 @@ typedef struct Glob {
 } Glob;
 
 extern Glob *D_09AAD6E0_download_task;
-extern s32 func_0880DA7C(void);
+extern s32 rand(void);
 
 void func_09A83948_download_task(Obj *o) {
     switch (o->step) {
@@ -80,36 +80,36 @@ void func_09A83948_download_task(Obj *o) {
                     o->x += o->speed;
                     if (o->x > 480.0f) {
                 if (o->rnd != 0) {
-                    if (func_0880DA7C() & 1) {
+                    if (rand() & 1) {
                         o->flip = 1;
-                        o->x = -o->w - (f32)(func_0880DA7C() % 300);
+                        o->x = -o->w - (f32)(rand() % 300);
                     } else {
                         o->flip = 0;
-                        o->x = (f32)(func_0880DA7C() % 300 + 480);
+                        o->x = (f32)(rand() % 300 + 480);
                     }
                 } else {
-                    o->x = -o->w - (f32)(func_0880DA7C() % 300);
+                    o->x = -o->w - (f32)(rand() % 300);
                 }
                 if (o->h < 272.0f) {
-                    o->y = (f32)(func_0880DA7C() % (0x110 - (s16)o->h));
+                    o->y = (f32)(rand() % (0x110 - (s16)o->h));
                 }
                     }
                 } else {
                     o->x -= o->speed;
                     if (o->x < -o->w) {
                 if (o->rnd != 0) {
-                    if (func_0880DA7C() & 1) {
+                    if (rand() & 1) {
                         o->flip = 1;
-                        o->x = -o->w - (f32)(func_0880DA7C() % 300);
+                        o->x = -o->w - (f32)(rand() % 300);
                     } else {
                         o->flip = 0;
-                        o->x = (f32)(func_0880DA7C() % 300 + 480);
+                        o->x = (f32)(rand() % 300 + 480);
                     }
                 } else {
-                    o->x = (f32)(func_0880DA7C() % 300 + 480);
+                    o->x = (f32)(rand() % 300 + 480);
                 }
                 if (o->h < 272.0f) {
-                    o->y = (f32)(func_0880DA7C() % (0x110 - (s16)o->h));
+                    o->y = (f32)(rand() % (0x110 - (s16)o->h));
                 }
                     }
                 }

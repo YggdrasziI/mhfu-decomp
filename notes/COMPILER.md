@@ -195,7 +195,7 @@ the sources of `src/gcc404`. Evidence:
 - 23 functions of 0x0880B438-0x0880F630 and the two callers of the soft-float packers
   (`func_08905268`, `func_089066B0`), written before for GCC 4.1.0, are identical
   unchanged;
-- 69 unmodified files of newlib 1.12.0 (`src/newlib-1.12.0`, `notes/PROVENANCE.md`) are
+- 72 unmodified files of newlib 1.12.0 (`src/newlib-1.12.0`, `notes/PROVENANCE.md`) are
   identical as whole files, constants included;
 - the descriptions of the SDK say that psp-gcc 1.x derives from GCC 3.3.x and 2.x from
   GCC 4.0.x (retroreversing.com, "Official Sony PSP SDK").
@@ -207,8 +207,7 @@ multiplier (generic.md holds it for 3 cycles after a `mflo`). Of 42 descriptions
 eight give `_multadd`, `_multiply`, `quorem` and `rand` identical and lose nothing; the
 simplest one is kept. `tools/build_gcc404.sh` builds it from pinned versions. It is not the
 compiler of the start-up code, the system-call glue and the graphics library: those
-stay with GCC 3.3.3, and `func_0880D97C` still needs GCC 4.1.0. The other sources of
-`src/gcc` match with 4.0.4 as well as with 4.1.0.
+stay with GCC 3.3.3. The sources left in `src/gcc` match with 4.0.4 as well as with 4.1.0.
 
 The constants of a GCC 4.0.4 object stand in the order of its sections: tables and strings,
 doubles (`.rodata.cst8`), floats (`.rodata.cst4`), each aligned on its own. So

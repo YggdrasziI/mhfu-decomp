@@ -55,7 +55,7 @@ typedef struct Work {
 
 extern Work *D_09AAD6E0_download_task;
 #define G D_09AAD6E0_download_task
-extern s32 func_0880DA7C(void);
+extern s32 rand(void);
 extern double func_089064F8(s32);
 extern double func_08905E9C(double, double);
 
@@ -85,36 +85,36 @@ void func_09A831E8_download_task(Obj *obj) {
                 obj->x += (f32)(obj->speed / 10.0);
                 if (obj->x > 480.0f) {
                     if (obj->both != 0) {
-                        if (func_0880DA7C() & 1) {
+                        if (rand() & 1) {
                             obj->flip = 1;
-                            obj->x = -obj->w - func_0880DA7C() % 300;
+                            obj->x = -obj->w - rand() % 300;
                         } else {
                             obj->flip = 0;
-                            obj->x = func_0880DA7C() % 300 + 480;
+                            obj->x = rand() % 300 + 480;
                         }
                     } else {
-                        obj->x = -obj->w - func_0880DA7C() % 300;
+                        obj->x = -obj->w - rand() % 300;
                     }
                     if (obj->h < 272.0f) {
-                        obj->y = func_0880DA7C() % (272 - (s16)obj->h);
+                        obj->y = rand() % (272 - (s16)obj->h);
                     }
                 }
             } else {
                 obj->x -= (f32)(obj->speed / 10.0);
                 if (obj->x < -obj->w) {
                     if (obj->both != 0) {
-                        if (func_0880DA7C() & 1) {
+                        if (rand() & 1) {
                             obj->flip = 1;
-                            obj->x = -obj->w - func_0880DA7C() % 300;
+                            obj->x = -obj->w - rand() % 300;
                         } else {
                             obj->flip = 0;
-                            obj->x = func_0880DA7C() % 300 + 480;
+                            obj->x = rand() % 300 + 480;
                         }
                     } else {
-                        obj->x = func_0880DA7C() % 300 + 480;
+                        obj->x = rand() % 300 + 480;
                     }
                     if (obj->h < 272.0f) {
-                        obj->y = func_0880DA7C() % (272 - (s16)obj->h);
+                        obj->y = rand() % (272 - (s16)obj->h);
                     }
                 }
             }

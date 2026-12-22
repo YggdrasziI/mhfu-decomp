@@ -1887,6 +1887,7 @@ rename_sections = [".rodata.str1.4=.rodata", ".rodata.cst8=.rodata", ".rodata.cs
 "src/jpeg-6b/jdapistd.c" = ["jpeg_read_raw_data", "jpeg_start_output", "jpeg_finish_output"]
 "src/jpeg-6b/jdmarker.c" = ["save_marker", "jpeg_save_markers", "jpeg_set_marker_processor"]
 "src/jpeg-6b/jdmaster.c" = ["jpeg_new_colormap"]
+"src/newlib-1.12.0/libc/locale/locale.c" = ["_PathLocale", "__mlocale_changed", "__nlocale_changed"]
 "src/newlib-1.12.0/libc/stdio/findfp.c" = ["lock.2213"]
 "src/zlib-1.1.4/infblock.c" = ["inflate_set_dictionary", "inflate_blocks_sync_point"]
 "src/zlib-1.1.4/inflate.c" = ["inflateSetDictionary", "inflateSync", "inflateSyncPoint"]

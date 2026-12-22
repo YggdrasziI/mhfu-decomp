@@ -1,4 +1,4 @@
-/* unit_0893329C: module boot (ULES01213), data 0x0893329C-0x0893365C
+/* unit_0893329C: module boot (ULES01213), data 0x0893329C-0x08933648
  * Bounds (hypothesis): the initialised data of the module from this address,
  * one global per label; element types from the code's accesses, raw words elsewhere;
  * pairs, vectors, boxes and camera entries typed from func_08812A08, func_088883C0, func_0882FC50, func_08886E50.
@@ -121,12 +121,4 @@ u32 D_089335E8[24] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
-};
-
-u32 __lc_ctype[4] = {
-    0x00000043, 0x00000000, 0x00000000, 0x00000001,
-};
-
-u32 D_08933658[1] = {
-    0x089104B4,
 };

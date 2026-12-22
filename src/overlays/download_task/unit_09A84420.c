@@ -39,7 +39,7 @@ typedef struct Work {
 } Work;
 
 extern u64 sceKernelGetSystemTimeWide(void);
-extern s32 func_0880DA7C(void);
+extern s32 rand(void);
 extern void func_09A97748_download_task(s32, s32);
 extern Work *D_09AAD6E0_download_task;
 
@@ -98,7 +98,7 @@ void func_09A84420_download_task(Obj *p) {
                 break;
             case 3:
                 p->unkE = 0;
-                p->unk10 = func_0880DA7C() % 10;
+                p->unk10 = rand() % 10;
                 if (p->unkC != 3) {
                     if (rest < 100000) {
                         func_09A97748_download_task(0x17, 0);

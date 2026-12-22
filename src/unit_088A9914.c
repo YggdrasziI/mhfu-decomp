@@ -34,7 +34,7 @@ typedef struct {
 extern void memset(void *, s32, s32);
 extern int memcpy(void *, void *, s32);
 extern void func_088A84B4(Session *, s32, u8);
-extern s32 func_0880DA7C(void);
+extern s32 rand(void);
 extern void func_088A7DC0(void);
 extern Session D_09A1D5D0;
 extern Store D_09A1D59C[4];
@@ -82,7 +82,7 @@ void func_088A9914(Config *arg0) {
     D_09A1D56C.buf = D_09A12170;
     for (i = 0; i < cnt; i++) {
         D_09A1D5D0.unk8[i] = -1;
-        D_09A1D5D0.unk114[i] = func_0880DA7C() | 0x80;
+        D_09A1D5D0.unk114[i] = rand() | 0x80;
         D_09A1D5D0.unk118[i] = 0;
     }
     D_09A1D5D0.unk20 = arg0->unk0;
