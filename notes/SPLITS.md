@@ -299,6 +299,24 @@ the project flags, `-Os`, `-O1`: 0/7 each, and none of them emits `ins` there.
 So most of this region comes from another build (hypothesis: the SDK's own
 compiler for its C library), as does the start of the region.
 
+### Soft-float and 64-bit arithmetic block, 0x08903A94-0x08906744 (2026-12-22)
+
+Cut into its 30 functions. Roles from code shape and the symbols the binary
+gives: SHA-1 (`func_08903E60` loads the five SHA-1 initial words; `func_08903ED0`
+saves `$ra` at offset 0 of its frame, unlike any GCC frame, hypothesis:
+hand-written), then 64-bit helpers (`__ashldi3`, `__udivdi3`, `__umoddi3`) and the
+double-precision soft float (`__adddf3`, `__muldf3`, `__divdf3`, `__extendsfdf2`,
+`__floatsidf`, `__truncdfsf2` and their static helpers).
+
+- `__ashldi3` written from the assembly: GCC 4.1.0 gives 46 % at `-O2`, 70 % at
+  `-Os`. The original computes the three shifts of both arms before the `blez`,
+  with the zero low word in the delay slot; no flag set tried does that.
+- The `libgcc.a` of `psp-gcc-1.3.1` (GCC 3.3.3) matches none of the block's
+  functions (relocated fields masked, over 60 % of the words for 3 functions
+  outside the block only).
+
+So the block's compiler is not known; it stays in assembly.
+
 Split fixes: 0x0880C690-0x0880C7E0, 0x0880F32C-0x0880F394 and
 0x0880F404-0x0880F5E4 are one function each (a `j` inside the function had been
 taken for a function start).
