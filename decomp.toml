@@ -1857,8 +1857,8 @@ e_flags = "10970001"
 # Linux program built from source by tools/build_gcc404.sh (WSL on Windows);
 # notes/COMPILER.md.
 [compiler.dirs."src/gcc404"]
-linux = "~/lbp-gcc4/psp-gcc-4.0.4a-mhfu/bin/psp-gcc"
-command = ["{python}", "tools/common/linux_run.py", "~/lbp-gcc4/psp-gcc-4.0.4a-mhfu/bin/psp-gcc"]  # try_unit.py
+linux = "~/lbp-gcc4/psp-gcc-4.0.4a-mhfu2/bin/psp-gcc"
+command = ["{python}", "tools/common/linux_run.py", "~/lbp-gcc4/psp-gcc-4.0.4a-mhfu2/bin/psp-gcc"]  # try_unit.py
 flags = "-O2 -G0 -mpreferred-stack-boundary=4"
 e_flags = "10970001"
 
@@ -1867,8 +1867,8 @@ e_flags = "10970001"
 # (`__DYNAMIC_REENT__`), as in the original code. The constants of a file come in the
 # order of its sections (strings, doubles, floats), joined under one name for the linker.
 [compiler.dirs."src/newlib-1.12.0"]
-linux = "~/lbp-gcc4/psp-gcc-4.0.4a-mhfu/bin/psp-gcc"
-command = ["{python}", "tools/common/linux_run.py", "~/lbp-gcc4/psp-gcc-4.0.4a-mhfu/bin/psp-gcc"]  # try_unit.py
+linux = "~/lbp-gcc4/psp-gcc-4.0.4a-mhfu2/bin/psp-gcc"
+command = ["{python}", "tools/common/linux_run.py", "~/lbp-gcc4/psp-gcc-4.0.4a-mhfu2/bin/psp-gcc"]  # try_unit.py
 flags = "-O2 -G0 -mpreferred-stack-boundary=4 -fshort-wchar -fno-builtin -D__DYNAMIC_REENT__ -w -nostdinc -Iinclude/gcc -Isrc/newlib-1.12.0/libc/include -Isrc/newlib-1.12.0/libm/common"
 e_flags = "10970001"
 rename_sections = [".rodata.str1.4=.rodata", ".rodata.cst8=.rodata", ".rodata.cst4=.rodata"]

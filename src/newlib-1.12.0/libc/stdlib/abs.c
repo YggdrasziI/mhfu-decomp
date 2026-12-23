@@ -1,6 +1,3 @@
-/* Changed for this project from newlib 1.12.0 (notes/PROVENANCE.md):
- * the original code is `negu` and `max`: written with one comparison of -i and i. */
-
 /*
 FUNCTION
 <<abs>>---integer absolute value (magnitude)
@@ -42,5 +39,5 @@ No supporting OS subroutines are required.
 int
 _DEFUN (abs, (i), int i)
 {
-  return (-i > i) ? -i : i;
+  return (i < 0) ? -i : i;
 }
