@@ -1,11 +1,13 @@
-/* unit_08906744: 0x08906744-0x0890682C (ULES01213)
+/* unit_08906744: 0x08906744-0x08906934 (ULES01213)
  *
- * Bounds (hypothesis): 2 functions of a Metrowerks object between the VFPU
- * code and the start-up code; func_0890682C (next) is still in assembly.
+ * Bounds (hypothesis): the 3 functions of a Metrowerks object between the VFPU
+ * code and the start-up code. func_0890682C runs its three steps; the 12-byte
+ * constants have the shape of pointers to member functions (notes/COMPILER.md).
  */
 
 typedef short s16;
 typedef int s32;
+typedef unsigned char u8;
 
 typedef struct {
     float a, b, c;
@@ -14,10 +16,16 @@ typedef struct {
 extern char D_089B9218;
 extern float D_089B9220;
 extern float D_089B9224;
+extern T D_089B9228;
+extern char *D_08A631A0;
 extern char D_089BAB98;
 extern char D_089BAEC8;
 extern s32 __ptmf_test(void *);
 extern void func_08897298(s32);
+extern s32 func_08890284(char *, s32, s32);
+extern void func_08890144(char *, s32, s32);
+extern s32 func_088901E0(char *, ...);
+extern void func_088901F8(char *, s32, s32);
 
 char *func_08906744(char *arg0) {
     T t;
@@ -44,4 +52,36 @@ char **func_089067D0(char **arg0, s16 arg1) {
         }
     }
     return arg0;
+}
+
+typedef struct {
+    /* 0x00 */ char *vtable;
+    /* 0x04 */ T state;
+    /* 0x10 */ char pad10[0xC];
+    /* 0x1C */ s32 step;
+} Obj;
+
+void func_0890682C(Obj *p) {
+    T t;
+    switch (p->step) {
+    case 0:
+        if (!(u8)func_08890284(D_08A631A0, 0x3F, 1)) {
+            func_08890144(D_08A631A0, 0x4A, 1);
+            p->step++;
+        } else {
+            p->step += 2;
+        }
+        break;
+    case 1:
+        if (func_088901E0(D_08A631A0)) break;
+        func_088901F8(D_08A631A0, 0x4A, 1);
+        p->step++;
+    default:
+        p->step = 0;
+        t = D_089B9228;
+        if (__ptmf_test(&t)) {
+            p->state = t;
+        }
+        break;
+    }
 }

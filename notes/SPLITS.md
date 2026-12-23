@@ -208,10 +208,8 @@ What rules each one out, or not:
   4.1 Allegrex build; whether Sony's own build differs elsewhere is not known. It is
   the working candidate, not a proof for the whole region: other objects of the
   library may have been built with other flags.
-- `func_0880EDF8` (string length) differs with every build and with five source
-  shapes (`-DSTRLEN=<n>` in the probe): the original computes `s + 1` before the
-  loop, every GCC 4.x build after it. It may come from another object or another
-  option.
+- `func_0880EDF8` is `strlen`, written in assembly in newlib's
+  `libc/machine/mips/strlen.c` (linked since 2026-12-23).
 
 ### Per block (2026-12-21)
 
@@ -261,8 +259,9 @@ Identical (relocated fields masked; `Compiler probe` workflow):
   value is major/minor/patch (hypothesis). That build is not available; 3.3.3 is
   enough for the functions above.
 - Command-list words match when written `*l->cur++ = x;`, not through a copy of `cur`.
-- Not matching yet: `func_08906A48` (the register for the `struct _reent` pointer and
-  the ones after it).
+- Not matching yet: `func_08906A48`, only `$s4`/`$s5` exchanged (argument count, `struct
+  _reent` pointer) when the test of the weak `func_0880C874` is a `__builtin_expect`. GCC
+  gives the set-up block 10 % of the frequency; the original needs 5 % at most.
 - With `-mext`, the rest of the system-call glue matches too (0x08804000-0x088046E0 is
   entirely in C): an inline function maps descriptors 0-2 to the kernel's
   (`include/unk_fd.h`), and the `switch` on the open flags is on an unsigned value.
@@ -452,8 +451,8 @@ bounds are hypotheses until neighbours are split.
 | `gcc/unit_0880455C` ... `gcc/unit_08804670` | 0x0880455C-0x08804678 | 12 one-instruction stubs, one unit each (`return 1;`, eleven `return -1;`: 0880455C, 08804580-088045C0, 08804658, 08804670), GCC 4.1.0 `-O2` | 100 % |
 | `gcc/unit_0880C53C` | 0x0880C53C-0x0880C578 | 1 function (interrupts suspended, nesting counter), GCC 4.1.0 `-O2` | 100 % |
 | `gcc/unit_0880C578` | 0x0880C578-0x0880C5A0 | 1 function (counter down, interrupts resumed at 0: tail jump), GCC 4.1.0 `-O2` | 100 % |
-| `gcc404/unit_0880C5A0` ... `gcc404/unit_0880C7E0` | 0x0880C5A0-0x0880C874 | 3 functions, one unit each (C5A0, C690, C7E0): the table of the threads' reents, GCC 4.0.4 `-O2` | 100 % |
-| `newlib-1.12.0/...` | 0x088046E0-0x08811C84 | 81 units, whole files of newlib 1.12.0 (list in `notes/PROVENANCE.md`), GCC 4.0.4 `-O2` | 100 % |
+| `gcc404/unit_0880C5A0` ... `gcc404/unit_0880C874` | 0x0880C5A0-0x0880CA00 | 4 functions, one unit each (C5A0, C690, C7E0, C874: a reent's first values): the table of the threads' reents, GCC 4.0.4 `-O2` | 100 % |
+| `newlib-1.12.0/...` | 0x088046E0-0x08811C84 | 82 units, whole files of newlib 1.12.0 (list in `notes/PROVENANCE.md`), GCC 4.0.4 `-O2` | 100 % |
 | `gcc-4.0.4/libgcc/...` | 0x08904350-0x08906744 | 22 units of code and the data of `_clz`, `_si_to_df` and `_thenan_df`: libgcc of GCC 4.0.4 (list in `notes/PROVENANCE.md`) | 100 % |
 | `unit_08811C84` | 0x08811C84-0x08811E18 | 1 function, speed (manager set-up: EDRAM address and size, 46 slots, four func_08811E18 calls) | 100 % |
 | `unit_08811E18` | 0x08811E18-0x08812144 | 1 function (allocation by type; owns the jump table jtbl_08910894) | 100 % |
@@ -2971,7 +2970,7 @@ bounds are hypotheses until neighbours are split.
 | `unit_089038C4` | 0x089038C4-0x08903950 | 1 small function | 100 % |
 | `unit_08903950` | 0x08903950-0x089039AC | 1 small function | 100 % |
 | `unit_089039AC` | 0x089039AC-0x08903A94 | 1 small function | 100 % |
-| `unit_08906744` | 0x08906744-0x0890682C | 2 small functions | 100 % |
+| `unit_08906744` | 0x08906744-0x08906934 | 3 small functions | 100 % |
 | `unit_0890BE00` | 0x0890BE00-0x0890BE54 | 2 small functions | 100 % |
 | `unit_0890BE54` | 0x0890BE54-0x0890BEC0 | 1 function (speed: calls a destructor with -1 on each element of an array, from the end) | 100 % |
 | `unit_0890BEC0` | 0x0890BEC0-0x0890BFA4 | 1 function (speed: constructs n elements, destroys them on early exit) | 100 % |

@@ -1872,6 +1872,7 @@ linux = "~/lbp-gcc4/psp-gcc-4.0.4a-mhfu2/bin/psp-gcc"
 command = ["{python}", "tools/common/linux_run.py", "~/lbp-gcc4/psp-gcc-4.0.4a-mhfu2/bin/psp-gcc"]  # try_unit.py
 flags = "-O2 -G0 -mpreferred-stack-boundary=4"
 e_flags = "10970001"
+rename_sections = [".rodata.str1.4=.rodata"]
 
 # newlib 1.12.0, the C library of BOOT.BIN (notes/PROVENANCE.md): upstream sources,
 # unmodified, with the same compiler. wchar_t has 2 bytes and _REENT is a call
@@ -1907,6 +1908,8 @@ rename_sections = [".rodata.cst8=.rodata"]
 # Sony's assembler expands `ulw` and `usw` into byte accesses for the Allegrex, and into the
 # lwl/lwr and swl/swr of the original code for mips32
 "src/newlib-1.12.0/libc/machine/mips/memcpy.c" = "-Wa,-march=mips32"
+# its code is a file-level `asm`: without `-g` (newlib's default) GCC leaves it in a debug section
+"src/newlib-1.12.0/libc/machine/mips/strlen.c" = "-g"
 "src/newlib-1.12.0/libc/stdio/vfprintf.c" = "-fshort-enums -DWANT_PRINTF_LONG_LONG --param large-function-growth=0 --param large-function-insns=1970"
 
 # Functions and data of a source that are not in the image (unused, dropped by the original

@@ -67,13 +67,8 @@ Findings so far:
   `asm` blocks; that is our syntax, not evidence about the game.
 - `switch` cases are compared in reverse source order: `func_08866284` compares
   with 2, 1, then 0, so its source lists `case 0`, `case 1`, `case 2` (matches).
-- `func_0880EDF8` (string length) still misses: same instructions, the loaded byte
-  and the start pointer swap `$v0`/`$v1`. About 30 source forms tried (pointer and
-  index loops, `do`/`while`/`for`, MSL's `len = -1` form, C++ and C99 modes), none
-  matches. It sits among library string functions (a word-at-a-time `strcpy` with
-  the 0x80808080 / 0xFEFEFEFF constants at 0x0880ED70, a case-insensitive compare
-  through a character-class table at 0x0880EE10), so it may come from a prebuilt C
-  library built with another compiler or version (hypothesis, not checked).
+- `func_0880EDF8` (string length) is newlib's `strlen`, written in assembly for MIPS: no C
+  form gives its registers (notes/SPLITS.md).
 
 Overlays (2026-11-29, `notes/OVERLAYS.md`): two functions of `movie_task.ovl`
 compiled with the build's compiler and flags (`mwccpsp_3.0.1_219`, `-O4

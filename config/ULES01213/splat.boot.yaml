@@ -140,7 +140,7 @@ segments:
       - [0xAB54, c, gcc404/unit_0880C5A0]
       - [0xAC44, c, gcc404/unit_0880C690]
       - [0xAD94, c, gcc404/unit_0880C7E0]
-      - [0xAE28, asm, text_0880C874]
+      - [0xAE28, c, gcc404/unit_0880C874]
       - [0xAFB4, c, newlib-1.12.0/libc/stdlib/mprec]
       - [0xBE78, c, newlib-1.12.0/libc/stdlib/unit_0880D8C4]
       - [0xBF5C, c, newlib-1.12.0/libc/stdio/printf]
@@ -157,7 +157,7 @@ segments:
       - [0xD1A4, c, newlib-1.12.0/libc/string/strchr]
       - [0xD2B8, c, newlib-1.12.0/libc/machine/mips/strcmp]
       - [0xD324, c, newlib-1.12.0/libc/string/strcpy]
-      - [0xD3AC, asm, text_0880EDF8]
+      - [0xD3AC, c, newlib-1.12.0/libc/machine/mips/strlen]
       - [0xD3C4, c, newlib-1.12.0/libc/string/strncasecmp]
       - [0xD4E8, c, newlib-1.12.0/libc/string/strncat]
       - [0xD5AC, c, newlib-1.12.0/libc/string/strncmp]
@@ -2725,7 +2725,6 @@ segments:
       - [0x104C64, c, gcc-4.0.4/libgcc/_make_df]
       - [0x104C94, c, gcc-4.0.4/libgcc/_df_to_sf]
       - [0x104CF8, c, unit_08906744]
-      - [0x104DE0, asm, text_0890682C]
       - [0x104EE8, c, gcc3/unit_08906934]
       - [0x104FFC, asm, text_08906A48]
       - [0x10528C, c, gcc3/unit_08906CD8]
@@ -2853,6 +2852,7 @@ segments:
       - { start: 0x10EA5C, type: .rodata, name: newlib-1.12.0/libc/reent/impure, linker_section_order: .data }
       - { start: 0x10EA60, type: .rodata, name: newlib-1.12.0/libc/locale/locale, linker_section_order: .data }
       - [0x10EAA8, data, data_089104F4]
+      - { start: 0x10EAFC, type: .rodata, name: gcc404/unit_0880C874, linker_section_order: .data }
       - { start: 0x10EB04, type: .rodata, name: newlib-1.12.0/libc/stdlib/mprec, linker_section_order: .data }
       - { start: 0x10EC3C, type: .rodata, name: newlib-1.12.0/libc/stdio/vfprintf, linker_section_order: .data }
       - { start: 0x10EE28, type: .rodata, name: newlib-1.12.0/libc/stdlib/wctomb_r, linker_section_order: .data }

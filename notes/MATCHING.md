@@ -573,6 +573,9 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   func_088A6FEC).
 - A constant 12-byte object split by splat (`D_089B9228` + 8 vs `D_089B9230`) must be
   one symbol before a structure copy can match (func_0890682C).
+- A constant of a `switch` in an argument register (`li $a2, 1`, `beq $v0, $a2`): the same
+  value is an argument of the first call after it, still in that register. The prototype
+  of the callee lacks a parameter (func_0890682C: `func_08890284` takes three).
 - A structure copied member by member where small byte arrays are copied two bytes
   per pass (`lb`/`lb`/`sb`/`sb` loop) and the members one by one: a whole-structure
   assignment, or `d->arr = s->arr` on a 4-aligned member, copies a 6-byte array as
