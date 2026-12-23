@@ -1,0 +1,1 @@
+/* In tconfig.h. Written for this project. */

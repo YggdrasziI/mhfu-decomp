@@ -11,15 +11,15 @@ typedef struct {
     unsigned int frac;
 } SfParts;
 
-extern unsigned int func_08905008(SfParts *p);
+extern unsigned int __pack_f(SfParts *p);
 
 /* the four parts of a float handed to the packer */
-unsigned int func_08905268(int cls, unsigned int sign, int exp, unsigned int frac) {
+unsigned int __make_fp(int cls, unsigned int sign, int exp, unsigned int frac) {
     SfParts in;
 
     in.cls = cls;
     in.sign = sign;
     in.exp = exp;
     in.frac = frac;
-    return func_08905008(&in);
+    return __pack_f(&in);
 }

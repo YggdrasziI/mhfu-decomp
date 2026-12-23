@@ -1873,10 +1873,26 @@ flags = "-O2 -G0 -mpreferred-stack-boundary=4 -fshort-wchar -fno-builtin -D__DYN
 e_flags = "10970001"
 rename_sections = [".rodata.str1.4=.rodata", ".rodata.cst8=.rodata", ".rodata.cst4=.rodata"]
 
-# Extra flags of one source of a [compiler.dirs] directory. vfprintf.c: `-fshort-enums` is
+# libgcc of GCC 4.0.4, the 64-bit and soft-float routines (notes/PROVENANCE.md): upstream
+# sources, one object per function, with the flags of GCC's own makefile (`-g` changes the
+# end of __udivdi3).
+[compiler.dirs."src/gcc-4.0.4"]
+linux = "~/lbp-gcc4/psp-gcc-4.0.4a-mhfu2/bin/psp-gcc"
+command = ["{python}", "tools/common/linux_run.py", "~/lbp-gcc4/psp-gcc-4.0.4a-mhfu2/bin/psp-gcc"]  # try_unit.py
+flags = "-O2 -g -G0 -mpreferred-stack-boundary=4 -DIN_LIBGCC2 -D__GCC_FLOAT_NOT_NEEDED -w -nostdinc -Iinclude/gcc -Isrc/gcc-4.0.4/include -Isrc/gcc-4.0.4"
+e_flags = "10970001"
+rename_sections = [".rodata.cst8=.rodata"]
+
+# Extra flags of one source of a [compiler.dirs] directory. libgcc's makefile builds the
+# 64-bit divisions with the two exception flags. vfprintf.c: `-fshort-enums` is
 # newlib's own flag for this file; the original keeps `__sbprintf` out of `_vfprintf_r`, for
 # a reason not known: the two limits stand for it (notes/COMPILER.md).
 [compiler.file_flags]
+# tables only: compile.py cannot drop the empty .text that -g describes
+"src/gcc-4.0.4/libgcc/_clz.c" = "-g0"
+"src/gcc-4.0.4/libgcc/_thenan_df.c" = "-g0"
+"src/gcc-4.0.4/libgcc/_udivdi3.c" = "-fexceptions -fnon-call-exceptions"
+"src/gcc-4.0.4/libgcc/_umoddi3.c" = "-fexceptions -fnon-call-exceptions"
 "src/newlib-1.12.0/libc/stdio/vfprintf.c" = "-fshort-enums -DWANT_PRINTF_LONG_LONG --param large-function-growth=0 --param large-function-insns=1970"
 
 # Functions and data of a source that are not in the image (unused, dropped by the original

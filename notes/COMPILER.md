@@ -202,12 +202,28 @@ the sources of `src/gcc404`. Evidence:
 
 It is a rebuild, not Sony's program: the GNU sources, the pspdev patch, the changes of
 LBP-PSP-Decomp (build 4.0.4c) and those of invizimals-decomp (4.0.4a), each measured on
-other games, and one instruction latency found here: `mthi`/`mtlo` do not wait for the
-multiplier (generic.md holds it for 3 cycles after a `mflo`). Of 42 descriptions tried,
-eight give `_multadd`, `_multiply`, `quorem` and `rand` identical and lose nothing; the
-simplest one is kept. `tools/build_gcc404.sh` builds it from pinned versions. It is not the
-compiler of the start-up code, the system-call glue and the graphics library: those
-stay with GCC 3.3.3. The sources left in `src/gcc` match with 4.0.4 as well as with 4.1.0.
+other games, and what this game shows (`tools/build_gcc404.sh`, which builds it from
+pinned versions):
+
+- `mfhi`, `mflo`, `mthi` and `mtlo` do not wait for the multiplier: generic.md makes each
+  hold it for 3 cycles. The two writes give `_multadd`, `_multiply`, `quorem` and `rand`
+  identical, the two reads `__muldf3`;
+- a multiplication holds the multiplier for its 5 cycles: `__muldf3`, `__udivdi3` and
+  `__umoddi3` are identical with 5; with 6 or 7 `__muldf3` is not, and with no hold none
+  of the three is;
+- the absolute value of an integer is `negu` and `max`: the generic MIPS pattern (`bgez`
+  over a `negu`) hides the `max` of the Allegrex patch. `_fpadd_parts` and newlib's own
+  `abs.c` are identical without it.
+
+None of the other objects of `src/newlib-1.12.0` and `src/gcc404` changes with these. It is
+not the compiler of the start-up code, the system-call glue and the graphics library:
+those stay with GCC 3.3.3. The sources left in `src/gcc` match with 4.0.4 as well as with
+4.1.0.
+
+The libgcc of the game is that of GCC 4.0.4 too (`src/gcc-4.0.4`), with the flags of its
+makefile: `-g`, which leaves the delay slot of the returns of `__udivdi3` empty, and
+`-fexceptions -fnon-call-exceptions` for the 64-bit divisions, which keeps divisions whose
+result is not used.
 
 The constants of a GCC 4.0.4 object stand in the order of its sections: tables and strings,
 doubles (`.rodata.cst8`), floats (`.rodata.cst4`), each aligned on its own. So

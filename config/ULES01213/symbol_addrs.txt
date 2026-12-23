@@ -486,3 +486,16 @@ rand = 0x0880DA7C; // type:func size:0x80
 cleanup_glue = 0x0880E154; // type:func size:0x48
 _reclaim_reent = 0x0880E19C; // type:func size:0x1C8
 _wrapup_reent = 0x0880E364; // type:func size:0xCC
+
+// libgcc of GCC 4.0.4 (src/gcc-4.0.4, notes/PROVENANCE.md): its functions and table, built
+// from the upstream sources, are the original code
+__pack_f = 0x08905008; // type:func
+__unpack_f = 0x08905190; // type:func
+__make_fp = 0x08905268; // type:func
+__pack_d = 0x089052DC; // type:func
+__unpack_d = 0x089055C0; // type:func
+_fpadd_parts = 0x089056EC; // type:func
+__fpcmp_parts_d = 0x089060FC; // type:func
+__make_dp = 0x089066B0; // type:func
+__clz_tab = 0x08932A64; // size:0x100
+__thenan_df = 0x08932B70; // size:0x18

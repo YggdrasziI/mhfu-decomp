@@ -11,15 +11,15 @@ typedef struct {
     unsigned long long frac;
 } DfParts;
 
-extern unsigned long long func_089052DC(DfParts *p);
+extern unsigned long long __pack_d(DfParts *p);
 
 /* the four parts of a double handed to the packer */
-unsigned long long func_089066B0(int cls, unsigned int sign, int exp, unsigned long long frac) {
+unsigned long long __make_dp(int cls, unsigned int sign, int exp, unsigned long long frac) {
     DfParts in;
 
     in.cls = cls;
     in.sign = sign;
     in.exp = exp;
     in.frac = frac;
-    return func_089052DC(&in);
+    return __pack_d(&in);
 }

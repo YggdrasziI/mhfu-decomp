@@ -101,8 +101,8 @@ the original code byte for byte as whole files, with their constants, in link or
 
 | Our file | Source | Changes |
 |---|---|---|
-| `libm/math/ef_sqrt.c`, `libm/math/k_cos.c`, `libm/math/k_rem_pio2.c`, `libm/math/k_sin.c`, `libm/math/kf_cos.c`, `libm/math/kf_rem_pio2.c`, `libm/math/kf_sin.c`, `libm/common/s_copysign.c`, `libm/math/s_fabs.c`, `libm/math/s_floor.c`, `libm/math/s_isinf.c`, `libm/math/s_isnan.c`, `libm/common/s_rint.c`, `libm/math/s_sin.c`, `libm/common/sf_copysign.c`, `libm/math/sf_cos.c`, `libm/math/sf_fabs.c`, `libm/common/sf_finite.c`, `libm/math/sf_floor.c`, `libm/math/sf_isnan.c`, `libm/math/sf_sin.c`, `libc/stdlib/atoi.c`, `libc/reent/closer.c`, `libc/errno/errno.c`, `libc/stdio/fflush.c`, `libc/stdio/findfp.c`, `libc/stdio/fprintf.c`, `libc/reent/fstatr.c`, `libc/stdio/fvwrite.c`, `libc/stdio/fwalk.c`, `libc/reent/lseekr.c`, `libc/stdio/makebuf.c`, `libc/stdlib/malloc.c`, `libc/string/memchr.c`, `libc/string/memcmp.c`, `libc/machine/mips/memset.c`, `libc/stdio/printf.c`, `libc/reent/readr.c`, `libc/reent/sbrkr.c`, `libc/signal/signal.c`, `libc/reent/signalr.c`, `libc/stdio/sprintf.c`, `libc/stdio/stdio.c`, `libc/string/strcat.c`, `libc/string/strchr.c`, `libc/machine/mips/strcmp.c`, `libc/string/strcpy.c`, `libc/string/strncasecmp.c`, `libc/string/strncat.c`, `libc/string/strncmp.c`, `libc/machine/mips/strncpy.c`, `libc/string/strrchr.c`, `libc/string/strstr.c`, `libc/stdlib/strtol.c`, `libc/stdlib/wcrtomb.c`, `libc/stdlib/wcsrtombs.c`, `libc/stdlib/wctomb_r.c`, `libc/reent/writer.c`, `libc/stdio/wsetup.c`, `libm/math/e_rem_pio2.c`, `libm/math/ef_pow.c`, `libm/math/ef_rem_pio2.c`, `libm/common/s_scalbn.c`, `libm/common/sf_scalbn.c`, `libm/math/wf_pow.c`, `libc/stdlib/abort.c`, `libc/stdlib/dtoa.c`, `libc/stdlib/mallocr.c`, `libc/stdio/vfprintf.c`, `libm/common/s_matherr.c`, `libc/locale/locale.c`, `libc/stdlib/rand.c` and the headers they include | release 1.12.0 | none |
-| `libc/stdlib/abs.c`, `atexit.c`, `exit.c` | release 1.12.0 | changed to match the original code, as the head of each file says: `abs` is one comparison, `atexit` and `exit` take the reent of func_0880C5A0, `atexit` suspends the interrupts instead of taking a lock, `exit` does not call `__cleanup` |
+| `libm/math/ef_sqrt.c`, `libm/math/k_cos.c`, `libm/math/k_rem_pio2.c`, `libm/math/k_sin.c`, `libm/math/kf_cos.c`, `libm/math/kf_rem_pio2.c`, `libm/math/kf_sin.c`, `libm/common/s_copysign.c`, `libm/math/s_fabs.c`, `libm/math/s_floor.c`, `libm/math/s_isinf.c`, `libm/math/s_isnan.c`, `libm/common/s_rint.c`, `libm/math/s_sin.c`, `libm/common/sf_copysign.c`, `libm/math/sf_cos.c`, `libm/math/sf_fabs.c`, `libm/common/sf_finite.c`, `libm/math/sf_floor.c`, `libm/math/sf_isnan.c`, `libm/math/sf_sin.c`, `libc/stdlib/atoi.c`, `libc/reent/closer.c`, `libc/errno/errno.c`, `libc/stdio/fflush.c`, `libc/stdio/findfp.c`, `libc/stdio/fprintf.c`, `libc/reent/fstatr.c`, `libc/stdio/fvwrite.c`, `libc/stdio/fwalk.c`, `libc/reent/lseekr.c`, `libc/stdio/makebuf.c`, `libc/stdlib/malloc.c`, `libc/string/memchr.c`, `libc/string/memcmp.c`, `libc/machine/mips/memset.c`, `libc/stdio/printf.c`, `libc/reent/readr.c`, `libc/reent/sbrkr.c`, `libc/signal/signal.c`, `libc/reent/signalr.c`, `libc/stdio/sprintf.c`, `libc/stdio/stdio.c`, `libc/string/strcat.c`, `libc/string/strchr.c`, `libc/machine/mips/strcmp.c`, `libc/string/strcpy.c`, `libc/string/strncasecmp.c`, `libc/string/strncat.c`, `libc/string/strncmp.c`, `libc/machine/mips/strncpy.c`, `libc/string/strrchr.c`, `libc/string/strstr.c`, `libc/stdlib/strtol.c`, `libc/stdlib/wcrtomb.c`, `libc/stdlib/wcsrtombs.c`, `libc/stdlib/wctomb_r.c`, `libc/reent/writer.c`, `libc/stdio/wsetup.c`, `libm/math/e_rem_pio2.c`, `libm/math/ef_pow.c`, `libm/math/ef_rem_pio2.c`, `libm/common/s_scalbn.c`, `libm/common/sf_scalbn.c`, `libm/math/wf_pow.c`, `libc/stdlib/abort.c`, `libc/stdlib/abs.c`, `libc/stdlib/dtoa.c`, `libc/stdlib/mallocr.c`, `libc/stdio/vfprintf.c`, `libm/common/s_matherr.c`, `libc/locale/locale.c`, `libc/stdlib/rand.c` and the headers they include | release 1.12.0 | none |
+| `libc/stdlib/atexit.c`, `exit.c` | release 1.12.0 | changed to match the original code, as the head of each file says: `atexit` and `exit` take the reent of func_0880C5A0, `atexit` suspends the interrupts instead of taking a lock, `exit` does not call `__cleanup` |
 | `libc/stdlib/mprec.c`, `libc/stdlib/unit_0880D8C4.c` | `libc/stdlib/mprec.c` of 1.12.0 | `hi0bits` and `lo0bits` are `clz` and `ctz`; `Balloc` and `Bfree` are in an object of their own, its file name not known |
 | `libc/reent/reent.c` | release 1.12.0 | `_reclaim_reent` also frees the Bigints and the buffers of the open files |
 | `libc/stdlib/callocr.c`, `freer.c`, `malloc_r.c`, `reallocr.c` | written for this project | each defines the macros of newlib's `Makefile.am` and includes `mallocr.c` |
@@ -110,6 +110,29 @@ the original code byte for byte as whole files, with their constants, in link or
 
 Not matched yet, still in assembly: `memcpy`, `memmove` (unlike those of newlib 1.12.0) and
 `__getreent` (reads the thread's block in `$k0`).
+
+## libgcc of GCC 4.0.4 (`src/gcc-4.0.4/`)
+
+The 64-bit and soft-float routines of `BOOT.BIN` (0x08904350-0x08906744) are the libgcc of
+GCC 4.0.4. Evidence (2026-12-23): its unmodified sources, built with that compiler and the
+flags of its makefile (`notes/COMPILER.md`), give the original code byte for byte, one
+object per function, in the order of the makefile's lists, with `__clz_tab`, the constant
+of `__floatsidf` and `__thenan_df` in the same order in `.data`.
+
+- Source: `gcc-4.0.4.tar.bz2` of GNU (SHA-256
+  `f3fde051c96d2fc084f6f4d6114ce4c1a079fcd1247d947d50a3d1641acafc47`). The paths are those
+  of its `gcc/` directory.
+- License: GPL-2.0-or-later (`src/gcc-4.0.4/COPYING`); `libgcc2.c`, `libgcc2.h`, `fp-bit.c`
+  and `fp-bit.h` with the exception that lets a program be linked with them, `longlong.h`
+  without one in its notice. These files stay under it, not under the project's `LICENSE`.
+
+| Our file | Source | Changes |
+|---|---|---|
+| `libgcc2.c`, `libgcc2.h`, `longlong.h`, `config/fp-bit.c`, `config/fp-bit.h`, `COPYING` | release 4.0.4 | none |
+| `libgcc/*.c` | written for this project | one file per object: the macro the makefile gives, then the upstream source |
+| `include/*.h` | written for this project | the few settings of the processor that the sources read |
+
+`__make_fp` and `__make_dp` were already in `src/gcc404`, written from the assembly.
 
 ## Compiler of `src/gcc404`
 
@@ -122,7 +145,7 @@ versions; nothing of these projects is copied into this repository or distribute
 | Allegrex patch | ps2dev / pspdev psptoolchain, fetched by the kit | GPL-2.0-or-later |
 | build kit, build 4.0.4c | `Jstar269/LBP-PSP-Decomp`, `toolchain/gcc4` | GPL-3.0-or-later |
 | diffs to build 4.0.4a | `YggdrasziI/invizimals-decomp`, `tools/gcc` (this project's owner) | GPL-3.0-or-later (`host-qsort`: BSD-3-Clause too) |
-| latency of `mthi`/`mtlo`, largest alignment (4.0.4a-mhfu) | written for this project, in `tools/build_gcc404.sh` | as GCC |
+| use of the multiplier, largest alignment, `abs` (4.0.4a-mhfu2) | written for this project, in `tools/build_gcc404.sh` | as GCC |
 | assembler | decomp.me archive `psp-gcc-1.3.1` | as the other compilers |
 
 ## Project documents
