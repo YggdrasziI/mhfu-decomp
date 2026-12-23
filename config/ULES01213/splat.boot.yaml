@@ -124,7 +124,7 @@ segments:
       - [0x9304, c, newlib-1.12.0/libc/reent/fstatr]
       - [0x9378, c, newlib-1.12.0/libc/stdio/fvwrite]
       - [0x97F8, c, newlib-1.12.0/libc/stdio/fwalk]
-      - [0x991C, asm, text_0880B368]
+      - [0x991C, c, gcc404/unit_0880B368]
       - [0x9940, c, newlib-1.12.0/libc/locale/locale]
       - [0x9A48, c, newlib-1.12.0/libc/reent/lseekr]
       - [0x9AC0, c, newlib-1.12.0/libc/stdio/makebuf]
