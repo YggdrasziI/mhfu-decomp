@@ -3,7 +3,7 @@
  * Bounds (hypothesis): three functions, func_09AC8CF8_game_task,
  * func_09AC8DC8_game_task and func_09AC8DE0_game_task. func_09AC8DC8_game_task
  * is static: func_09AC8DE0_game_task keeps $a0 across the call. It is also
- * called by func_09AD10A0_game_task, still in assembly, which reaches it through
+ * called by func_09AD10A0_game_task (unit_09AD10A0.c), which reaches it through
  * `config/ULES01213/game_task.aliases.ld`; the original unit probably runs up to
  * there.
  */

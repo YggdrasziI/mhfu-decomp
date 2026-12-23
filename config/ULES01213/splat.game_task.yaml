@@ -986,7 +986,7 @@ segments:
       - [0x71AF8, asm, text_09AD0CF8]
       - [0x71D70, c, overlays/game_task/unit_09AD0F70]
       - [0x71DA8, c, overlays/game_task/unit_09AD0FA8]
-      - [0x71EA0, asm, text_09AD10A0]
+      - [0x71EA0, c, overlays/game_task/unit_09AD10A0]
       - [0x729B8, c, overlays/game_task/unit_09AD1BB8]
       - [0x72B08, c, overlays/game_task/unit_09AD1D08]
       - [0x72C60, c, overlays/game_task/unit_09AD1E60]
@@ -3251,7 +3251,7 @@ segments:
       - { start: 0x1ADE18, type: .rodata, name: overlays/game_task/unit_09ACD758, linker_section_order: .data }  # jump table
       - { start: 0x1ADE30, type: .rodata, name: overlays/game_task/unit_09ACE878, linker_section_order: .data }  # jump table
       - { start: 0x1ADE48, type: .rodata, name: overlays/game_task/unit_09ACFE38, linker_section_order: .data }  # jump table
-      - [0x1ADE68, .data, overlays/game_task/unit_09C0D068]
+      - { start: 0x1ADE68, type: .rodata, name: overlays/game_task/unit_09AD10A0, linker_section_order: .data }  # three jump tables
       - { start: 0x1ADEE8, type: .rodata, name: overlays/game_task/unit_09ADAA30, linker_section_order: .data }  # jump table
       - [0x1ADF34, .data, overlays/game_task/unit_09C0D134]
       - { start: 0x1ADF38, type: .rodata, name: overlays/game_task/unit_09ADB770, linker_section_order: .data }  # jump table
