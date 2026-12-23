@@ -67,6 +67,9 @@ CC_FLAGS = project.CONFIG["compiler"]["flags"] + " -Iinclude -Isrc"
 DIR_FLAGS = project.CONFIG["compiler"].get("dir_flags", {})
 # functions removed from the object of a source ([compiler.drop_functions])
 DROP_FUNCTIONS = project.CONFIG["compiler"].get("drop_functions", {})
+# copies removed from the object of a source, their calls bound to the function that
+# another object holds ([compiler.extern_functions])
+EXTERN_FUNCTIONS = project.CONFIG["compiler"].get("extern_functions", {})
 # other compilers for the sources of a directory ([compiler.dirs] of decomp.toml):
 # a psp-gcc release of the shared tools (tools/psp/download_tool.py psp-gcc), or with
 # `linux32` a decomp.me archive of a 32-bit Linux GCC (tools/psp/linux32_cc.py; with
@@ -124,14 +127,14 @@ def dir_flags() -> list[tuple[str, str]]:
     return sorted(out, key=lambda item: len(item[0]))
 
 
-def drop_functions() -> dict[str, list[str]]:
-    """[compiler.drop_functions] as {source: functions}, checked."""
-    ok = isinstance(DROP_FUNCTIONS, dict) and all(
+def drop_functions(table: dict = DROP_FUNCTIONS, key: str = "drop_functions") -> dict[str, list[str]]:
+    """[compiler.drop_functions] or [compiler.extern_functions] as {source: functions}, checked."""
+    ok = isinstance(table, dict) and all(
         isinstance(names, list) and names and all(isinstance(f, str) and f for f in names)
-        for names in DROP_FUNCTIONS.values())
+        for names in table.values())
     if not ok:
-        sys.exit("decomp.toml: [compiler.drop_functions] must be a table of lists of function names")
-    return {Path(source.replace("\\", "/")).as_posix(): names for source, names in DROP_FUNCTIONS.items()}
+        sys.exit(f"decomp.toml: [compiler.{key}] must be a table of lists of function names")
+    return {Path(source.replace("\\", "/")).as_posix(): names for source, names in table.items()}
 
 
 def compiler_dirs() -> list[tuple[str, dict]]:
@@ -159,6 +162,7 @@ def cc_rule(source: str) -> str:
 
 
 dropping = set()  # sources of [compiler.drop_functions] that a compile used
+extern_used = set()  # the same for [compiler.extern_functions]
 
 
 def cc_variables(source: str, module: project.Module) -> dict | None:
@@ -174,6 +178,11 @@ def cc_variables(source: str, module: project.Module) -> dict | None:
     if dropped:
         dropping.add(source)
         variables["cc_wrap"] = "".join(f"--drop-function {ninja_syntax.escape(f)} " for f in dropped)
+    externs = drop_functions(EXTERN_FUNCTIONS, "extern_functions").get(source, [])
+    if externs:
+        extern_used.add(source)
+        variables["cc_wrap"] = variables.get("cc_wrap", "") + "".join(
+            f"--extern-function {ninja_syntax.escape(f)} " for f in externs)
     for section, align in module.section_align.items():
         if section == ".data" and source in data_only_sources(module):
             continue  # a data unit's globals keep the compiler's 4-byte alignment, as linked
@@ -615,6 +624,10 @@ def main() -> None:
     unused = sorted(source for source in set(drop_functions()) - dropping if not (ROOT / source).is_file())
     if unused:
         sys.exit(f"decomp.toml: [compiler.drop_functions]: no source {', '.join(unused)}")
+    unused = sorted(source for source in set(drop_functions(EXTERN_FUNCTIONS, "extern_functions")) - extern_used
+                    if not (ROOT / source).is_file())
+    if unused:
+        sys.exit(f"decomp.toml: [compiler.extern_functions]: no source {', '.join(unused)}")
     n.build("check", "check", posix(config_dir / "build.sha1"), implicit=outputs)
 
     write_objdiff(units)
