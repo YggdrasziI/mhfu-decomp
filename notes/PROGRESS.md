@@ -339,3 +339,4 @@ splat yaml at that commit.
 | 2026-12-23 | `e9fb136` | 1074184 / 1104032 bytes (97.30 %) | 3556 / 3595 | 2802 | `func_08833290`, the detail sheet of a record, after a month at 99.95 %; functions matched 16612 / 16668; whole game 98.36 % |
 | 2026-12-23 | `224fe7a` | 1074184 / 1104032 bytes (97.30 %) | 3556 / 3595 | 2802 | `func_09AD10A0` of game_task (2840 bytes, the target position of an object by mode); functions matched 16613 / 16668; whole game 98.41 % |
 | 2026-12-23 | `244eaaa` | 1074184 / 1104032 bytes (97.30 %) | 3556 / 3595 | 2802 | `func_09B9AE38` of game_task (968 bytes); functions matched 16614 / 16668; whole game 98.43 % |
+| 2026-12-23 | `fb6e980` | 1074524 / 1104032 bytes (97.33 %) | 3557 / 3595 | 2803 | `func_0886AA28`, and `func_09AD0A38`, `func_09AD0B88`, `func_09AD0CF8`, `func_09AD35A8` of game_task: the flag of the id conversion is an enumeration; functions matched 16619 / 16668; whole game 98.46 % |
