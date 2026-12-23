@@ -335,3 +335,4 @@ splat yaml at that commit.
 | 2026-12-23 | `408f4c6` | 1067728 / 1104032 bytes (96.71 %) | 3549 / 3595 | 2796 | three functions of the image library (RLE4, TGA pixels, TIM2), Sony GCC 3.3.3; functions matched 16604 / 16668; whole game 97.95 % |
 | 2026-12-23 | `48a5c83` | 1069288 / 1104032 bytes (96.85 %) | 3552 / 3595 | 2799 | three more functions of the graphics library (opening and closing a list, the 22 states), Sony GCC 3.3.3; functions matched 16607 / 16668; whole game 97.98 % |
 | 2026-12-23 | `5d57c4a` | 1069972 / 1104032 bytes (96.91 %) | 3555 / 3595 | 2801 | `strlen` of newlib, the first values of a reent (GCC 4.0.4) and a state machine of the game object before the start-up code; functions matched 16610 / 16668; whole game 97.99 % |
+| 2026-12-23 | `542ee24` | 1069972 / 1104032 bytes (96.91 %) | 3555 / 3595 | 2801 | `func_09B73808` of game_task (17152 bytes, the draw of the effect objects); functions matched 16611 / 16668; whole game 98.29 % |
