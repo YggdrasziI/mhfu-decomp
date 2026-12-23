@@ -9,13 +9,13 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 </style>
 <rect class="bg" x="0" y="0" width="1000" height="1316" rx="6"/>
 <text class="t b h" x="12" y="26">Monster Hunter Freedom Unite (ULES01213)</text>
-<text class="m" x="988" y="26" text-anchor="end">commit ce38c46</text>
+<text class="m" x="988" y="26" text-anchor="end">commit 7a9432d</text>
 <text class="t b" x="12" y="60">Code</text>
 <rect class="todo" x="150" y="48" width="440" height="14" rx="3"/>
-<rect class="fuzzy" x="150" y="48" width="432.7" height="14" rx="2"/>
-<rect class="perfect" x="150" y="48" width="430.9" height="14" rx="2"/>
-<rect class="linked" x="150" y="48" width="430.8" height="14" rx="2"/>
-<text class="t" x="988" y="60" text-anchor="end"><tspan class="b">97.93 %</tspan> (5,679,632 / 5,799,884 bytes)</text>
+<rect class="fuzzy" x="150" y="48" width="432.8" height="14" rx="2"/>
+<rect class="perfect" x="150" y="48" width="431.0" height="14" rx="2"/>
+<rect class="linked" x="150" y="48" width="430.9" height="14" rx="2"/>
+<text class="t" x="988" y="60" text-anchor="end"><tspan class="b">97.95 %</tspan> (5,680,712 / 5,799,884 bytes)</text>
 <text class="t b" x="12" y="86">Data</text>
 <rect class="todo" x="150" y="74" width="440" height="14" rx="3"/>
 <rect class="fuzzy" x="150" y="74" width="434.8" height="14" rx="2"/>
@@ -31,7 +31,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <rect class="todo" x="387" y="102" width="12" height="12" rx="2"/>
 <text class="m" x="405" y="112">not matched</text>
 <text class="m" x="988" y="112" text-anchor="end">one cell = 2,048 bytes; percentages and counts: perfect / total</text>
-<text class="t b" x="14.0" y="144">BOOT.BIN: 96.57 % (1,066,124 / 1,104,032 bytes)</text>
+<text class="t b" x="14.0" y="144">BOOT.BIN: 96.66 % (1,067,204 / 1,104,032 bytes)</text>
 <g><title>Game (Metrowerks): 967,932 / 991,232 bytes perfect (97.65 %), fuzzy 99.56 %, linked 97.51 %</title>
 <rect class="linked" x="13.0" y="153.0" width="480.0" height="16.1"/>
 <rect class="linked" x="13.0" y="169.1" width="480.0" height="16.1"/>
@@ -76,9 +76,9 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <rect class="edge" x="333.3" y="412.0" width="160.7" height="28.0"/>
 <text class="t b s l" x="338.3" y="428.0">Start-up</text>
 </g>
-<g><title>VFPU code (unidentified): 9,204 / 11,432 bytes perfect (80.51 %), fuzzy 80.51 %, linked 80.51 %</title>
-<rect class="linked" x="13.0" y="441.0" width="105.8" height="26.0"/>
-<rect class="todo" x="118.8" y="441.0" width="52.9" height="26.0"/>
+<g><title>VFPU code (unidentified): 10,284 / 11,432 bytes perfect (89.96 %), fuzzy 89.96 %, linked 89.96 %</title>
+<rect class="linked" x="13.0" y="441.0" width="132.2" height="26.0"/>
+<rect class="todo" x="145.2" y="441.0" width="26.4" height="26.0"/>
 <path class="grid" d="M39.4 441.0v26.0M65.9 441.0v26.0M92.3 441.0v26.0M118.8 441.0v26.0M145.2 441.0v26.0"/>
 <rect class="edge" x="12.0" y="440.0" width="160.7" height="28.0"/>
 <text class="t b s l" x="17.0" y="456.0">VFPU code (unidentified)</text>
