@@ -289,9 +289,12 @@ types in `include/unk_displist.h`).
 - Diagnosis of that hypothesis (2026-12-22): in an experimental copy of `cc1`, not used by
   the build, the `ext` pattern used for a low mask was made to need the same input and
   output register, as `ins` does. With a plain `& 0xFFFFFF`, and `ext r,r,0,24` counted
-  as `ins r,$zero,24,8`, `func_08907CAC`, `func_0890797C` and `func_08907E3C` are then
-  identical: for these three, the missing compiler version is what is left to explain.
-  It does not explain the others so far.
+  as `ins r,$zero,24,8`, `func_08907CAC`, `func_0890797C` and, since 2026-12-23,
+  `func_08907790` are then identical: for these three, the missing compiler version is
+  what is left to explain. `func_089073F4` is one branch and the register numbers away.
+- `func_08907E3C` and `func_089087EC` match with 1.3.1 as it is (2026-12-23), with the
+  bit-field store of `$zero`: the two `clz` before the list pointer is read; the first
+  parameter of the callback a `u16`.
 - `__builtin_allegrex_ins(x, zero, 24, 8)` with `zero` a global register variable on
   `$0` gives the instruction (`gcc3/unit_08907EBC`). In 1.7.1 the same builtin with a
   literal 0 is wrong: it clears bits in a register that does not hold `x`.
@@ -302,9 +305,8 @@ types in `include/unk_displist.h`).
   names the section symbol where the target names the function (as in zlib `infblock`).
 - A loop over the five lists matches with its own pointer (`l = g->lists; ... l++`), not
   with an index; `x1` must be computed before `y1` in `func_08908740`.
-- Not matching yet: `func_08907CAC`, `func_0890797C`,
-  `func_08907E3C`, `func_08907790`, `func_08907A84`, `func_089073F4`,
-  `func_08908640`, `func_089087EC` (bit clearing); `func_08906E44`, `func_089070AC`,
+- Not matching yet: `func_08907CAC`, `func_0890797C`, `func_08907790`, `func_08907A84`,
+  `func_089073F4`, `func_08908640` (bit clearing); `func_08906E44`, `func_089070AC`,
   `func_08908038`, `func_08908598`, `func_089088A0` (registers or order).
 - `-mext` does not help the C library: at `-O2`, the probes `lib_stdio.c`,
   `lib_leaf.c`, `lib_blocks.c` and `lib_sdk.c` give the same matches with and without

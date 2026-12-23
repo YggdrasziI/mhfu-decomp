@@ -156,7 +156,7 @@ extern void func_089086D0(List *l, int a);
 extern void func_089086FC(List *l, int a, int b, int c, int d);
 extern void func_08908740(List *l, int x, int y, int w, int h);
 extern void func_089087C0(List *l, int a);
-extern void func_089087EC(int id, Sig *s, int x);
+extern void func_089087EC(u16 id, Sig *s, void *x);
 extern void func_0890886C(int id, Sig *s, int x);
 extern void func_089088A0(void);
 extern int func_089089AC(void);
