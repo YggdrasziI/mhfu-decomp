@@ -2697,9 +2697,8 @@ segments:
       - [0x101E78, c, unit_089038C4]
       - [0x101F04, c, unit_08903950]
       - [0x101F60, c, unit_089039AC]
-      - [0x102048, asm, text_08903A94]
-      - [0x102218, asm, text_08903C64]
-      - [0x102414, asm, text_08903E60]
+      - [0x102048, c, gcc3/unit_08903A94]
+      - [0x102480, pad, pad_08903ECC]     # 4 bytes before func_08903ED0
       - [0x102484, asm, text_08903ED0]
       - [0x1024FC, asm, text_08903F48]
       - [0x102654, asm, text_089040A0]

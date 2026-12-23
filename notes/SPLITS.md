@@ -9,7 +9,7 @@
 |---|---|---|
 | 0x08804000 - 0x08811C84 | SDK C library (hypothesis), not Metrowerks | below; contents in "Outer regions" |
 | 0x08811C84 - 0x08903A94 | Metrowerks `mwccpsp` (game and engine) | 923 functions linked from C; style markers |
-| 0x08903A94 - 0x08906744 | not Metrowerks: SHA-1, 64-bit helpers and soft float; unknown compiler | "Soft-float and 64-bit arithmetic block" below |
+| 0x08903A94 - 0x08906744 | not Metrowerks: SHA-1 (Sony GCC 3.3.3 at `-O3`, and assembly), 64-bit helpers and soft float (GCC 4.0.4) | "Soft-float and 64-bit arithmetic block" below |
 | 0x08906744 - 0x08906934 | Metrowerks, one game object (hypothesis) | 3 functions, `$ra` saved first, no exclusive marker; they call game code and `__ptmf_test` (C++ runtime); 2 linked from C (2026-11-14) |
 | 0x08906934 - 0x0890BE00 (edge between 0x0890BD68 and 0x0890BE00) | not Metrowerks: start-up code (entry point 0x08906934), GU graphics library | style markers; imports and strings below |
 | 0x0890BE00 - 0x0890DE38 | Metrowerks, C++ runtime (hypothesis) | 7 functions linked from C (2026-11-12); `std::exception` strings |
@@ -413,7 +413,12 @@ double-precision soft float (`__adddf3`, `__muldf3`, `__divdf3`, `__extendsfdf2`
 Solved on 2026-12-23 from 0x08904350 on: libgcc of GCC 4.0.4, unmodified
 (`src/gcc-4.0.4`, `notes/PROVENANCE.md`), one unit per object of its makefile; `__subdf3`
 and `__adddf3` share the unit of `_fpadd_parts`. The six SHA-1 functions before it
-(0x08903A94-0x08904350) are not libgcc and stay in assembly; the `libgcc.a` of
+(0x08903A94-0x08904350) are not libgcc: the three on the context (start, add, result) are
+Sony's GCC 3.3.3 at `-O3` (`src/gcc3/unit_08903A94.c`; the byte swap is the compiler's
+`__builtin_allegrex_wsbw`: the same loop around an `asm` statement loads the word one
+instruction later). `func_08903ED0`, `func_08903F48` and `func_089040A0` stay in assembly,
+hand-written (hypothesis): `$ra` at offset 0 of the frame, the state passed to `func_08903F48`
+in `$s0`-`$s4`; the `libgcc.a` of
 `psp-gcc-1.3.1` (GCC 3.3.3) and GCC 4.1.0 match nothing of the block.
 
 Split fixes: 0x0880C690-0x0880C7E0, 0x0880F32C-0x0880F394 and
