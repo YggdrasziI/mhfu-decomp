@@ -99,7 +99,7 @@ libc strings (`_exit`, `libc:%s: should be called from main thread`).
 |---|---|---|
 | 0x08804000 - 0x088046E0 | C library system glue | `sceIoOpen`/`Read`/`Write`/`Close`/`Lseek`/`Rename` with `sceKernelStdin`/`Stdout`/`Stderr`; `_exit` + `libc:%s: should be called from main thread` (0x088041C8); `UserSbrk` + `sceKernelAllocPartitionMemory` (0x08804290); `sceKernelLibcClock`/`Time`/`Gettimeofday`; sub-interrupt handlers (0x08804678) |
 | 0x088046E0 - 0x08808F34 | floating-point math | float constants; `powf` error name (0x088085A4) |
-| 0x08808F34 - 0x0880C5A0 | number conversion and memory/string helpers | `Infinity` (0x08808F34); 0x0880C084 and 0x0880C464 called 106 and 242 times from the game (0x0880C464 clears memory after allocation: memset shape, not named) |
+| 0x08808F34 - 0x0880C5A0 | number conversion and memory/string helpers | `Infinity` (0x08808F34); `memcpy` (0x0880C084) and `memset` (0x0880C464) of newlib, called 106 and 242 times from the game |
 | 0x0880C5A0 - 0x0880F68C | reentrancy, locks, string functions | `libc:%s: no reent structure found`, `_getmodreent` (0x0880C5A0); `sceKernelCpuSuspendIntr`/`ResumeIntr`; string functions 0x0880ED04-0x0880EE10 |
 | 0x0880F68C - 0x08811C84 | formatted output, locale | `bug in vfprintf: bad base` (0x0880F68C, BSD vfprintf wording); `C-UTF-8`, `C-SJIS`, `C-EUCJP` (0x088117C4) |
 | 0x08903A94 - 0x08906744 | unidentified, VFPU code called from the game | 24 of 30 functions with exclusive markers; few game callers each |
