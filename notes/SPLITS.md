@@ -340,10 +340,11 @@ fields of a TGA file. It is the same compiler at `-O2 -G0` (`$v0`/`$v1` first, n
   the value it changes, so three others need an empty `asm` reading it (`ALIGN_USE`).
 - Variables that only one block uses are declared in that block: the original gives them
   different registers from one block to the next.
-- Written but not matching: `func_08909814` (three instructions), `func_0890ACD0` (two
-  instructions swapped), `func_0890B7CC`,
-  `func_08909960`, `func_0890A0C4`, `func_0890A310`, `func_0890A588`,
-  `func_0890AFDC`, `func_0890B35C`, `func_0890B918`.
+- `func_0890AFDC` (RLE4), `func_0890B7CC` (TGA pixels) and `func_0890B918` (the TIM2
+  loader) match since 2026-12-23.
+- Written but not matching: `func_08909814` (one `move`), `func_0890ACD0` and
+  `func_0890B35C` (two registers exchanged), `func_0890A0C4` (the order of one
+  constant), `func_08909960`, `func_0890A310` and `func_0890A588` (registers).
 - Not written yet: `func_089099F4`.
 
 ### Start of the C library region (2026-12-21)
