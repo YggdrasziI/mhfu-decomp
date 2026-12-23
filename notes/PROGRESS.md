@@ -333,3 +333,4 @@ splat yaml at that commit.
 | 2026-12-23 | `54647f4` | 1066072 / 1104032 bytes (96.56 %) | 3543 / 3595 | 2790 | two more functions of the graphics library, with the Sony GCC 3.3.3 of the build; functions matched 16598 / 16668; whole game 97.93 % |
 | 2026-12-23 | `1390bcd` | 1066300 / 1104032 bytes (96.58 %) | 3546 / 3595 | 2793 | three functions of the graphics library, with a corrected copy of the Sony GCC 3.3.3 (hypothesis, `notes/COMPILER.md`); functions matched 16601 / 16668; whole game 97.93 % |
 | 2026-12-23 | `408f4c6` | 1067728 / 1104032 bytes (96.71 %) | 3549 / 3595 | 2796 | three functions of the image library (RLE4, TGA pixels, TIM2), Sony GCC 3.3.3; functions matched 16604 / 16668; whole game 97.95 % |
+| 2026-12-23 | `48a5c83` | 1069288 / 1104032 bytes (96.85 %) | 3552 / 3595 | 2799 | three more functions of the graphics library (opening and closing a list, the 22 states), Sony GCC 3.3.3; functions matched 16607 / 16668; whole game 97.98 % |
