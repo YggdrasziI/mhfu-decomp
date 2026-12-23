@@ -1927,11 +1927,12 @@ rename_sections = [".rodata.cst8=.rodata"]
 "src/zlib-1.1.4/inftrees.c" = ["inflate_copyright"]
 "src/zlib-1.1.4/zutil.c" = ["zlibVersion", "zError", "z_errmsg"]
 
-# Copy of a static function of another source, needed for what the compiler learns from its
-# body: compile.py removes it from the object and binds its calls to the function of the
-# other source, which has one address in the image.
+# Copies of functions of another source (static in the original: hypothesis), needed for what
+# the compiler learns from their bodies: compile.py removes them from the object and binds
+# their calls to the functions of the other source, which are in the image once.
 [compiler.extern_functions]
 "src/overlays/game_task/unit_09AD10A0.c" = ["func_09AC8DC8_game_task"]
+"src/overlays/game_task/unit_09B9AE38.c" = ["func_09B97AB0_game_task", "func_09B97AD8_game_task"]
 
 # tools/common/report_diff.py: units that hold the code not yet in a source file
 [report]

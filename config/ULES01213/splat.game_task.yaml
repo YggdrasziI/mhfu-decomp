@@ -2787,7 +2787,7 @@ segments:
       - [0x13B430, c, overlays/game_task/unit_09B9A630]
       - [0x13B638, c, overlays/game_task/unit_09B9A838]
       - [0x13B710, c, overlays/game_task/unit_09B9A910]
-      - [0x13BC38, asm, text_09B9AE38]
+      - [0x13BC38, c, overlays/game_task/unit_09B9AE38]
       - [0x13C000, c, overlays/game_task/unit_09B9B200]
       - [0x13C058, c, overlays/game_task/unit_09B9B258]
       - [0x13C0C0, c, overlays/game_task/unit_09B9B2C0]
