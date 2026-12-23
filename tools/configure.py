@@ -69,7 +69,8 @@ DIR_FLAGS = project.CONFIG["compiler"].get("dir_flags", {})
 DROP_FUNCTIONS = project.CONFIG["compiler"].get("drop_functions", {})
 # other compilers for the sources of a directory ([compiler.dirs] of decomp.toml):
 # a psp-gcc release of the shared tools (tools/psp/download_tool.py psp-gcc), or with
-# `linux32` a decomp.me archive of a 32-bit Linux GCC (tools/psp/linux32_cc.py), or with
+# `linux32` a decomp.me archive of a 32-bit Linux GCC (tools/psp/linux32_cc.py; with
+# `linux32_patch`, the copy `linux32_name` that this script makes of it), or with
 # `linux` a Linux program built on this machine (tools/common/linux_run.py: WSL on Windows)
 COMPILER_DIRS = project.CONFIG["compiler"].get("dirs", {})
 FILE_FLAGS = project.CONFIG["compiler"].get("file_flags", {})  # one source: extra flags
@@ -463,6 +464,14 @@ def main() -> None:
                        description=f"DOWNLOAD {s['linux32']}")
                 n.build(posix(exe), f"download_dir{i}")
                 downloads.add(posix(exe))
+            if "linux32_patch" in s:  # a corrected copy, made by a script of the project
+                source, source_exe = folder, exe
+                folder = Path("tools") / "compilers" / s["linux32_name"]
+                exe = folder / "bin" / "psp-gcc"
+                n.rule(f"patch_dir{i}",
+                       f"$python {s['linux32_patch']} {posix(source)} {posix(folder)}",
+                       description=f"PATCH {s['linux32_name']}")
+                n.build(posix(exe), f"patch_dir{i}", implicit=[posix(source_exe), s["linux32_patch"]])
             n.rule(f"cc_dir{i}",
                    f"$python {psp}/compile.py --depfile $out.d ${{cc_wrap}}{e_flags}{posix(tool('objcopy'))} $out "
                    f"$python {psp}/linux32_cc.py {posix(folder)} {s['flags']} ${{file_flags}}-Iinclude -c -o $out $in",

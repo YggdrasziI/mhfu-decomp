@@ -147,6 +147,12 @@ versions; nothing of these projects is copied into this repository or distribute
 | use of the multiplier, largest alignment, `abs` (4.0.4a-mhfu2) | written for this project, in `tools/build_gcc404.sh` | as GCC |
 | assembler | decomp.me archive `psp-gcc-1.3.1` | as the other compilers |
 
+## Compiler of `src/gcc3_ins`
+
+`tools/patch_gcc333.py`, written for this project, changes one instruction pattern in a
+local copy of the decomp.me archive `psp-gcc-1.3.1` (Sony's GCC 3.3.3). The script holds
+only the change; neither the compiler nor its changed copy is in this repository.
+
 ## Project documents
 
 `SPEC.md` and `notes/` follow the structure of the owner's sibling projects, rewritten

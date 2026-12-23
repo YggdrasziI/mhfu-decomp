@@ -286,12 +286,14 @@ types in `include/unk_displist.h`).
   (hypothesis); no such version is in the decomp.me archives. The same source with
   `& 0xFFFFFF` in `func_08907CAC` gives the original's registers and order, only with
   `ext` in place of `move`/`ins`.
-- Diagnosis of that hypothesis (2026-12-22): in an experimental copy of `cc1`, not used by
-  the build, the `ext` pattern used for a low mask was made to need the same input and
-  output register, as `ins` does. With a plain `& 0xFFFFFF`, and `ext r,r,0,24` counted
-  as `ins r,$zero,24,8`, `func_08907CAC`, `func_0890797C` and, since 2026-12-23,
-  `func_08907790` are then identical: for these three, the missing compiler version is
-  what is left to explain. `func_089073F4` is one branch and the register numbers away.
+- Since 2026-12-23 the build has a corrected copy of `cc1` for the functions that need it
+  (`src/gcc3_ins`, `tools/patch_gcc333.py`, `notes/COMPILER.md`): the `ext` pattern of a
+  low mask takes the same input and output register and writes `ins`. With a plain
+  `& 0xFFFFFF`, `func_08907CAC`, `func_0890797C` and `func_08907790` are then identical.
+  So are `func_08907EF8` and `func_08907E3C`, which match with 1.3.1 through a
+  bit-field store or a builtin. `func_08907FE0` is not (registers), so the corrected copy
+  may differ from the real compiler. `func_089073F4` is one branch and the register
+  numbers away.
 - `func_08907E3C` and `func_089087EC` match with 1.3.1 as it is (2026-12-23), with the
   bit-field store of `$zero`: the two `clz` before the list pointer is read; the first
   parameter of the callback a `u16`.
@@ -305,7 +307,7 @@ types in `include/unk_displist.h`).
   names the section symbol where the target names the function (as in zlib `infblock`).
 - A loop over the five lists matches with its own pointer (`l = g->lists; ... l++`), not
   with an index; `x1` must be computed before `y1` in `func_08908740`.
-- Not matching yet: `func_08907CAC`, `func_0890797C`, `func_08907790`, `func_08907A84`,
+- Not matching yet: `func_08907A84`,
   `func_089073F4`, `func_08908640` (bit clearing); `func_08906E44`, `func_089070AC`,
   `func_08908038`, `func_08908598`, `func_089088A0` (registers or order).
 - `-mext` does not help the C library: at `-O2`, the probes `lib_stdio.c`,

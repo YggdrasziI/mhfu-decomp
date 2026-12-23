@@ -184,6 +184,14 @@ graphics library, system-call glue (`notes/SPLITS.md`, "Sony GCC 3.3.3 at `-O3`"
 at `-O2 -G0 -mext -fno-merge-constants` for the image library (`src/gcc3_o2`). It
 is a 32-bit Linux program: `tools/psp/linux32_cc.py` runs it through WSL on Windows.
 
+`src/gcc3_ins` uses a copy of it that the build changes (`tools/patch_gcc333.py`,
+2026-12-23): one instruction pattern of `cc1`, so that `x & 0xFFFFFF` is
+`ins x, $zero, 24, 8`, as in the original, and not `ext y, x, 0, 24`. **This is a
+hypothesis, not a compiler that was found**: a later version of Sony's GCC 3.3.3 would do
+this, and none is available. What supports it: five functions are identical from the plain
+source. What does not: `func_08907FE0` needs another form (`notes/SPLITS.md`). Only the functions that
+need the copy are in that directory. If the real version turns up, it replaces the copy.
+
 The same day, the compiler of most of the C library and of the soft float was found:
 GCC 4.0.4 with public Allegrex patches, at `-O2 -G0 -mpreferred-stack-boundary=4`, for
 the sources of `src/gcc404`. Evidence:
