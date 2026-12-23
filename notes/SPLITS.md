@@ -437,8 +437,7 @@ bounds are hypotheses until neighbours are split.
 | `gcc/unit_0880C578` | 0x0880C578-0x0880C5A0 | 1 function (counter down, interrupts resumed at 0: tail jump), GCC 4.1.0 `-O2` | 100 % |
 | `gcc404/unit_0880C5A0` ... `gcc404/unit_0880C7E0` | 0x0880C5A0-0x0880C874 | 3 functions, one unit each (C5A0, C690, C7E0): the table of the threads' reents, GCC 4.0.4 `-O2` | 100 % |
 | `newlib-1.12.0/...` | 0x088046E0-0x08811C84 | 81 units, whole files of newlib 1.12.0 (list in `notes/PROVENANCE.md`), GCC 4.0.4 `-O2` | 100 % |
-| `gcc-4.0.4/libgcc/...` | 0x08904350-0x08906744 | 20 units of code and the data of `_clz`, `_si_to_df` and `_thenan_df`: libgcc of GCC 4.0.4 (list in `notes/PROVENANCE.md`) | 100 % |
-| `gcc404/unit_08905268`, `gcc404/unit_089066B0` | 0x08905268-0x08905294, 0x089066B0-0x089066E0 | 2 callers of the soft-float packers, GCC 4.0.4 `-O2` | 100 % |
+| `gcc-4.0.4/libgcc/...` | 0x08904350-0x08906744 | 22 units of code and the data of `_clz`, `_si_to_df` and `_thenan_df`: libgcc of GCC 4.0.4 (list in `notes/PROVENANCE.md`) | 100 % |
 | `unit_08811C84` | 0x08811C84-0x08811E18 | 1 function, speed (manager set-up: EDRAM address and size, 46 slots, four func_08811E18 calls) | 100 % |
 | `unit_08811E18` | 0x08811E18-0x08812144 | 1 function (allocation by type; owns the jump table jtbl_08910894) | 100 % |
 | `unit_08812144` | 0x08812144-0x08812264 | 1 function (frees an entry) | 100 % |

@@ -132,8 +132,6 @@ of `__floatsidf` and `__thenan_df` in the same order in `.data`.
 | `libgcc/*.c` | written for this project | one file per object: the macro the makefile gives, then the upstream source |
 | `include/*.h` | written for this project | the few settings of the processor that the sources read |
 
-`__make_fp` and `__make_dp` were already in `src/gcc404`, written from the assembly.
-
 ## Compiler of `src/gcc404`
 
 `tools/build_gcc404.sh` downloads and builds GCC 4.0.4 (`notes/COMPILER.md`) at pinned
