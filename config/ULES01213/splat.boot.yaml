@@ -132,7 +132,7 @@ segments:
       - [0x9CC0, c, newlib-1.12.0/libc/stdlib/malloc_r]
       - [0xA4B4, c, newlib-1.12.0/libc/string/memchr]
       - [0xA5A4, c, newlib-1.12.0/libc/string/memcmp]
-      - [0xA638, asm, text_0880C084]
+      - [0xA638, c, newlib-1.12.0/libc/machine/mips/memcpy]
       - [0xA75C, asm, text_0880C1A8]
       - [0xAA18, c, newlib-1.12.0/libc/machine/mips/memset]
       - [0xAAF0, c, gcc/unit_0880C53C]
