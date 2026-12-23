@@ -7425,3 +7425,12 @@ from the submit block (a constant, the `>> 8`, one of the two `nVtx` loads)
 flips our colouring to the original's, but changes the code: the original's
 block has one value fewer interfering with the cursor. No source form with the
 same instructions and one value fewer is known yet.
+
+### A dead `asm` statement changes a loop (func_09B73808, 2026-12-23)
+
+A VFPU `asm` statement that the compiler removes (after a `continue`, or under a
+condition it knows to be false, such as `mode = 5; if (mode == 2)`) still stops an
+optimisation of the loop around it: 98.21 % without, 100 % with. Dead calls, dead
+plain writes and an empty `asm { }` have no effect. A sign to look for: the
+instructions are right, but constants sit in other registers for one loop only.
+The usual natural source is an inline helper with a constant argument.

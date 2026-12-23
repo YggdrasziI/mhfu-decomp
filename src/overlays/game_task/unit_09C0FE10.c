@@ -1,0 +1,20 @@
+/* unit_09C0FE10: module game_task (ULES01213), data 0x09C0FE10-0x09C0FEB8
+ * Bounds (hypothesis): the initialised data of the module from this address,
+ * one global per label, raw words until their types are known.
+ */
+typedef unsigned int u32;
+typedef unsigned char u8;
+
+u32 jtbl_09C0FE10_game_task[42] = {
+    0x09B78260, 0x09B78434, 0x09B78564, 0x09B78564,
+    0x09B789CC, 0x09B792B8, 0x09B78A50, 0x09B792B8,
+    0x09B78B70, 0x09B78564, 0x09B78C74, 0x09B78260,
+    0x09B7815C, 0x09B78564, 0x09B78C8C, 0x09B78D7C,
+    0x09B78FB4, 0x09B792B8, 0x09B78434, 0x09B79080,
+    0x09B7914C, 0x09B789CC, 0x09B78474, 0x09B78564,
+    0x09B784B8, 0x09B78564, 0x09B78564, 0x09B78564,
+    0x09B78564, 0x09B78780, 0x09B78DCC, 0x09B78F90,
+    0x09B78EA4, 0x09B78FB4, 0x09B78DCC, 0x09B78FB4,
+    0x09B788FC, 0x09B788FC, 0x09B788FC, 0x09B78564,
+    0x09B78564, 0x09B791F0,
+};
