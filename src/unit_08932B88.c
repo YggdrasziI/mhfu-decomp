@@ -1,4 +1,4 @@
-/* unit_08932B88: module boot (ULES01213), data 0x08932B88-0x08932FC0
+/* unit_08932B88: module boot (ULES01213), data 0x08932B88-0x08932FA0
  * Bounds (hypothesis): the initialised data of the module from this address,
  * one global per label; element types from the code's accesses, raw words elsewhere.
  */
@@ -97,13 +97,4 @@ u32 D_08932F60[16] = {
     0x00000002, 0xFFFFFFFE, 0x00000003, 0xFFFFFFFF,
     0xFFFFFFFD, 0x00000001, 0xFFFFFFFC, 0x00000000,
     0x00000003, 0xFFFFFFFF, 0x00000002, 0xFFFFFFFE,
-};
-
-f32 D_08932FA0[3] = {
-    1.0f, 16.0f, 1.0f,
-};
-
-u32 jtbl_08932FAC[5] = {
-    0x0890710C, 0x089071CC, 0x08907220, 0x089071CC,
-    0x08907220,
 };

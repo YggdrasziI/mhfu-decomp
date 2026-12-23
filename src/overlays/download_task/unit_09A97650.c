@@ -11,7 +11,7 @@ extern u8 D_09BA4D00_download_task;
 extern s8 D_09BA4D08_download_task;
 extern char *D_09A44C60;
 
-extern void func_08906E44(s32, char *, s32);
+extern s32 func_08906E44(s32, char *, s32);
 extern void func_08907774(void);
 extern void func_0890782C(s32, s32);
 extern void func_08907B74(s32);

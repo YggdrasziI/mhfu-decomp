@@ -6,7 +6,7 @@ typedef unsigned int u32;
 typedef float f32;
 
 extern void func_08906D08(void);
-extern void func_08906E44(s32, char *, s32);
+extern s32 func_08906E44(s32, char *, s32);
 extern void func_089073F4(s32, s32, s32);
 extern void func_089076B8(f32, f32);
 extern void func_08907774(void);

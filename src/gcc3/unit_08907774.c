@@ -5,7 +5,7 @@
  * (decomp.toml [compiler.dirs."src/gcc3"]).
  */
 
-extern void func_089070AC(int);
+extern int func_089070AC(unsigned short);
 
 void func_08907774(void) {
     func_089070AC(0);

@@ -108,7 +108,7 @@ extern int sceDisplaySetFrameBuf(const void *, int, int, int);
 
 extern int func_08906D08(void);
 extern int func_08906E44(int id, u32 p, u32 size);
-extern int func_089070AC(int a);
+extern int func_089070AC(u16 a);
 extern void func_08907250(int psm, int w, int h, u32 disp, int fbw);
 extern u32 func_0890732C(void);
 extern void func_089073F4(int psm, u32 addr, int fbw);

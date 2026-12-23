@@ -307,9 +307,16 @@ types in `include/unk_displist.h`).
   names the section symbol where the target names the function (as in zlib `infblock`).
 - A loop over the five lists matches with its own pointer (`l = g->lists; ... l++`), not
   with an index; `x1` must be computed before `y1` in `func_08908740`.
-- Not matching yet: `func_08907A84`,
-  `func_089073F4`, `func_08908640` (bit clearing); `func_08906E44`, `func_089070AC`,
-  `func_08908038`, `func_08908598`, `func_089088A0` (registers or order).
+- `func_08906E44`, `func_089070AC` and `func_08908038` match since 2026-12-23. Registers
+  follow the order of the blocks in the source (`-frename-registers`): the cases 2 and 4
+  of `func_089070AC` are written before 1 and 3, and its parameter is a `u16`. When
+  several command words are written in a row, the values are read into locals first.
+  The jump tables (0x08932FAC, 0x08932FD4) and the constant 1.0 at 0x08932FA0 are the
+  `.rodata` of the units; what uses the two floats at 0x08932FA4 is not known.
+  `src/gcc3` takes `-fno-merge-constants` for that, as `src/gcc3_o2` does.
+- Not matching yet: `func_08907A84`, `func_089073F4`, `func_08908640` (bit clearing);
+  `func_08908598` (the two stores come too late), `func_089088A0` (the place of one
+  instruction and its register).
 - `-mext` does not help the C library: at `-O2`, the probes `lib_stdio.c`,
   `lib_leaf.c`, `lib_blocks.c` and `lib_sdk.c` give the same matches with and without
   it; `-O3 -mext` and `-Os -mext` add none.
@@ -345,7 +352,7 @@ fields of a TGA file. It is the same compiler at `-O2 -G0` (`$v0`/`$v1` first, n
 - Written but not matching: `func_08909814` (one `move`), `func_0890ACD0` and
   `func_0890B35C` (two registers exchanged), `func_0890A0C4` (the order of one
   constant), `func_08909960`, `func_0890A310` and `func_0890A588` (registers).
-- Not written yet: `func_089099F4`.
+- `func_089099F4` is written (same structure), far from matching: registers and order.
 
 ### Start of the C library region (2026-12-21)
 
