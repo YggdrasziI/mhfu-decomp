@@ -2848,7 +2848,7 @@ segments:
       - { start: 0x10E730, type: .rodata, name: newlib-1.12.0/libm/math/wf_pow, linker_section_order: .data }
       - [0x10E758, data, data_089101A4]
       - { start: 0x10E9DC, type: .rodata, name: newlib-1.12.0/libc/stdlib/dtoa, linker_section_order: .data }
-      - [0x10EA5C, data, data_089104A8]
+      - { start: 0x10EA5C, type: .rodata, name: newlib-1.12.0/libc/reent/impure, linker_section_order: .data }
       - { start: 0x10EA60, type: .rodata, name: newlib-1.12.0/libc/locale/locale, linker_section_order: .data }
       - [0x10EAA8, data, data_089104F4]
       - { start: 0x10EB04, type: .rodata, name: newlib-1.12.0/libc/stdlib/mprec, linker_section_order: .data }
@@ -3011,6 +3011,7 @@ segments:
       - { start: 0x1317D0, type: .rodata, name: unit_0890CD14, linker_section_order: .data }
       - { start: 0x131810, type: .rodata, name: unit_0890D4C4, linker_section_order: .data }
       - [0x131850, .data, unit_0893329C]
+      - [0x131874, .data, newlib-1.12.0/libc/reent/impure]
       - [0x131BFC, .data, newlib-1.12.0/libc/locale/locale]
       - [0x131C10, .data, newlib-1.12.0/libc/stdlib/malloc_r]
       - [0x132020, pad, pad_08933A6C]     # 4 bytes of padding before the double

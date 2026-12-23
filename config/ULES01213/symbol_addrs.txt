@@ -427,6 +427,7 @@ __gedf2 = 0x089063D0; // type:func
 __fixdfsi = 0x089065E0; // type:func
 _ctype_ = 0x089101A4; // size:0x101
 _impure_ptr = 0x089332C0; // size:0x8
+impure_data = 0x089332C8; // size:0x380
 __lc_ctype = 0x08933648; // size:0xC
 __mb_cur_max = 0x08933654; // size:0x4
 errno = 0x09A5F1A0; // size:0x4
