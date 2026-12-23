@@ -1,12 +1,9 @@
 /* unit_0886AA28: 0x0886AA28-0x0886AB7C (ULES01213)
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
- * NonMatching: compiled for the report only, the code stays in assembly.
  */
 
-/* func_0886AA28 (NonMatching, 99.12 %): only the flag register differs
- * (original $t0, ours $t3; the loop invariants shift by one register).
- * Same id helpers as unit_08813594 / unit_088CC828, with the D_09CE5008
+/* func_0886AA28: same id helpers as unit_08813594 / unit_088CC828, with the D_09CE5008
  * test against a flag read from D_09CE4808. C++.
  */
 
@@ -15,8 +12,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
-
-#pragma opt_rebuildconditionals off
 
 extern "C" {
 extern char *D_09A4F060;
@@ -30,11 +25,15 @@ extern u16 func_088900C4(char *, s32);
 typedef struct Ent { u16 id; u16 n; s32 off; } Ent;
 typedef struct Pt { s32 a; f32 x; f32 y; f32 z; } Pt;
 
-static inline s32 cur_flag(void) {
+/* An enumeration, not an integer: its conversion to s32 in base_id decides the register
+ * of the flag. The third value only makes it 32 bits wide (names and values unknown). */
+typedef enum { FLAG_0, FLAG_1, FLAG_FORCE_32 = 0x7FFFFFFF } Flag;
+
+static inline Flag cur_flag(void) {
     if (D_09CE4808[*(s32 *)(D_09A4F060 + 0x284)] == 0xFFFF) {
-        return 0;
+        return FLAG_0;
     }
-    return 1;
+    return FLAG_1;
 }
 
 static inline u16 map_id(u16 id) {

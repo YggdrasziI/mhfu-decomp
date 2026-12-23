@@ -2543,8 +2543,16 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   ((e = f(a, b)) != 0)` (func_0886AB7C).
 - A 0/1 flag as `bnel x, K` with a hoisted 1 in the slot, every form folding
   to `xori`/`sltu` or giving `beql`: `#pragma opt_rebuildconditionals off`
-  and `if (x == K) return 0; return 1;` in an inline helper (func_0886AA28,
-  still 99.12 %, flag register permuted).
+  and `if (x == K) return 0; return 1;` in an inline helper.
+- A 0/1 flag in the wrong register, everything else right, whatever the integer
+  types: the inline helper returns an enumeration, and its caller keeps the result
+  in an `s32`. The conversion leaves no instruction, but it is one more copy for the
+  register allocator. `typedef enum { FLAG_0, FLAG_1, FLAG_FORCE_32 = 0x7FFFFFFF }`:
+  the large value makes it 32 bits wide (without it the type is 8 bits and adds
+  `andi`). A symptom that leads there: an `s8` flag puts all the other registers
+  right but adds a `seb`. func_09AD0A38, func_09AD0B88, func_09AD0CF8 and
+  func_09AD35A8 of game_task and func_0886AA28 match with the same four plain
+  helpers (`u16` ids, default `opt_rebuildconditionals`).
 - A missing `sltu` before `bnel` on a bit test: a `static inline u8` helper
   returning `(x & 1) != 0` (func_08869904); a C++ `static inline bool`
   tested `!= 0` (func_0886A7D8). A loop constant 1 for `1 << i` kept apart
@@ -3710,7 +3718,7 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   `(u8 *)param + K` (func_0881EE84, 99.46 %). Still NonMatching after it:
   func_08833290 99.95 %, func_088A2498 99.92 %, func_08825148 99.70 %,
   func_0882E86C 99.66 % (last of eight inlined blocks coloured
-  differently), func_0886AA28 99.12 %, func_0882CC9C 97.46 %.
+  differently), func_0882CC9C 97.46 %.
 - Overlays batch (2026-11-29, 33 functions of cont_task, option_task,
   gallery_task and demo_task, 32 matched). The task state machines have the
   shape of func_09A5F380_movie_task: copying that file matched several on the

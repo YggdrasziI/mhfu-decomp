@@ -10,7 +10,7 @@
  * VFPU code in asm blocks. Obj, Hdr, Rec and
  * Item are placeholder types; field names are their offsets. C++ for
  * the virtual call at vtable offset 0x48. `#pragma opt_rebuildconditionals
- * off` for the id remapping helpers (same as unit_0886AA28.cpp); the
+ * off` for the id remapping helpers (unit_0886AA28.cpp has another way); the
  * D_09A4F060 read before the 0xFFFF test is hoisted into the branch slot.
  */
 

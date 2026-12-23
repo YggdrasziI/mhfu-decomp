@@ -1487,7 +1487,7 @@ bounds are hypotheses until neighbours are split.
 | `unit_0886A7D8` | 0x0886A7D8-0x0886A87C | 1 function (C++, `bool` result) | 100 % |
 | `unit_0886A87C` | 0x0886A87C-0x0886A8AC | 1 small function | 100 % |
 | `unit_0886A8AC` | 0x0886A8AC-0x0886AA28 | 1 function (C++, one virtual call) | 100 % |
-| `unit_0886AA28` | 0x0886AA28-0x0886AB7C | 1 function, NonMatching (C++, 99.12 %: the flag register) | not linked |
+| `unit_0886AA28` | 0x0886AA28-0x0886AB7C | 1 function (C++) | 100 % |
 | `unit_0886AB7C` | 0x0886AB7C-0x0886AD0C | 1 function | 100 % |
 | `unit_0886AD0C` | 0x0886AD0C-0x0886AD58 | 1 small function | 100 % |
 | `unit_0886AD58` | 0x0886AD58-0x0886AEEC | 1 function (clamp to 9999, record lookups) | 100 % |
