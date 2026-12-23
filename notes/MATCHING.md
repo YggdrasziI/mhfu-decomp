@@ -7434,3 +7434,12 @@ optimisation of the loop around it: 98.21 % without, 100 % with. Dead calls, dea
 plain writes and an empty `asm { }` have no effect. A sign to look for: the
 instructions are right, but constants sit in other registers for one loop only.
 The usual natural source is an inline helper with a constant argument.
+
+### Two argument loads swapped: the types on both sides (func_08833290, 2026-12-23)
+
+`lhu a1` / `lhu a3` before a call came in the wrong order (99.95 %) until the array
+element and the parameter of the callee had the same type: `u16 a[6][2]` passed
+without a cast to a `u16` parameter. A cast (`(u16) a[0][0]` on an `s16` array) or an
+`s32` parameter in the caller's declaration moves the load. Take the parameter types
+from the definition of the callee before trying statement orders. No effect on
+func_0883A07C, func_088A2498 and func_0882CC9C.

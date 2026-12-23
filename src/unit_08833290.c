@@ -6,7 +6,7 @@
  *
  * .data 0x089387A4-0x089387BC, 0x089387BC-0x089387DC, 0x089387DC-0x089387EA
  * (+2 bytes of padding) and 0x089387EC-0x0893884E (+2 bytes of padding): the
- * constants of the four initialised locals (s16[6][2], s16[16], s16[7],
+ * constants of the four initialised locals (u16[6][2], s16[16], s16[7],
  * s16[7][7]).
  *
  * Optimized for speed (`/ 6` is a multiplication, loops tested at the bottom).
@@ -14,12 +14,8 @@
  * its registers; the y of the two last loops is `yb + row * 0x10`, reduced by
  * the compiler to a stepped value.
  *
- * NonMatching, 99.95 %: before the first func_0882DCB0 call, the reload of
- * arg1 (`lhu a1, 0x62(sp)`) comes after the load of a[0][0] (`lhu a3,
- * 0xf8(sp)`) in ours, before it in the original; the other differing lines
- * are the names of the four initialised locals. Tried (2026-11-28): locals
- * for both values, callee parameter types (384 combinations), local types,
- * pragmas, flags, a declaration-order search under the current flags.
+ * The order of the loads before the first func_0882DCB0 call comes from the types:
+ * `u16 a[6][2]` passed to the u16 parameters of the callee, without a cast.
  */
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -64,7 +60,7 @@ extern char D_08938850[];
 extern s32 func_0882A9DC(char *, u16, u16, s32);
 extern s32 func_0882AF70(char *, u16, u16, u16, u16, s32);
 extern void func_0882BE60(char *, u16, u16, u16, u16, u8, u8, u8, s32);
-extern void func_0882DCB0(char *, u16, s32, s32, s32, s32, s32);
+extern void func_0882DCB0(char *, u16, s32, u16, u16, u8, s32);
 extern char *func_0885151C(char *, u16);
 extern s32 func_08857E6C(char *, char *);
 extern s32 func_08858008(char *, char *);
@@ -82,7 +78,7 @@ static inline s32 bit_of(u32 m) {
 }
 
 void func_08833290(char *arg0, u16 arg1, s32 arg2, char *e, s32 arg4) {
-    s16 a[6][2] = { { 0xE0, 0xBE }, { 8, 8 }, { 0x20, 0xD }, { 8, 0x28 }, { 0xE0, 0x4D }, { 8, 0xC8 } };
+    u16 a[6][2] = { { 0xE0, 0xBE }, { 8, 8 }, { 0x20, 0xD }, { 8, 0x28 }, { 0xE0, 0x4D }, { 8, 0xC8 } };
     s16 b[16] = { 2, 0, 1, 3, 4, 3, 3, 1, 1, 1, 3, 1, 3, 0, 4, 5 };
     s16 c[7] = { 6, 6, 6, 6, 6, 7, 6 };
     s32 lang;
@@ -114,12 +110,12 @@ void func_08833290(char *arg0, u16 arg1, s32 arg2, char *e, s32 arg4) {
         col = 5;
     }
     func_08890DE8(D_08A631A8, 0xE, 0xE);
-    h = (u16) a[0][1];
-    func_0882DCB0(arg0, arg1, arg2, (u16) a[0][0], h, 0xFF, 0x1D5);
+    h = a[0][1];
+    func_0882DCB0(arg0, arg1, arg2, a[0][0], h, 0xFF, 0x1D5);
     x0 = arg1;
     y0 = (u16) arg2;
-    x = x0 + (u16) a[1][0];
-    y = y0 + (u16) a[1][1];
+    x = x0 + a[1][0];
+    y = y0 + a[1][1];
     if (*(s8 *)e != 0) {
         func_0882BE60(arg0, x, y, 0x18, 0x18, 0xFF, 0xFF, 0xFF, 0xEF);
         if (*(s8 *)e & 2) {
@@ -128,8 +124,8 @@ void func_08833290(char *arg0, u16 arg1, s32 arg2, char *e, s32 arg4) {
     } else {
         func_0882BE60(arg0, x, y, 0x18, 0x18, 0x7F, 0x7F, 0x7F, 0xEF);
     }
-    x = x0 + (u16) a[2][0];
-    y = y0 + (u16) a[2][1];
+    x = x0 + a[2][0];
+    y = y0 + a[2][1];
     text = func_0885151C((char *)D_089CC438, D_089AD116);
     func_08890E38(D_08A631A8, col);
     func_08891474(D_08A631A8, x, y, D_08938478, text);
@@ -142,8 +138,8 @@ void func_08833290(char *arg0, u16 arg1, s32 arg2, char *e, s32 arg4) {
         func_08890E38(D_08A631A8, 0);
         func_08891474(D_08A631A8, (u16) (x + 0xE), y, D_08938478, text);
     }
-    xb = x0 + (u16) a[3][0];
-    yb = y0 + (u16) a[3][1];
+    xb = x0 + a[3][0];
+    yb = y0 + a[3][1];
     x = xb;
     y = yb;
     text = func_0885151C((char *)D_089CC438, D_089AD104);
@@ -291,9 +287,9 @@ void func_08833290(char *arg0, u16 arg1, s32 arg2, char *e, s32 arg4) {
     }
 
     if (arg4 != 1) {
-        func_0882DCB0(arg0, arg1, (u16) (y0 + (u16) h), (u16) a[4][0], (u16) a[4][1], 0xFF, 0x1D5);
-        xb2 = x0 + (u16) a[5][0];
-        yb = y0 + (u16) a[5][1];
+        func_0882DCB0(arg0, arg1, (u16) (y0 + (u16) h), a[4][0], a[4][1], 0xFF, 0x1D5);
+        xb2 = x0 + a[5][0];
+        yb = y0 + a[5][1];
         x = xb2;
         y = yb;
         text = func_0885151C((char *)D_089CC438, D_089AD110);
