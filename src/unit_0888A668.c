@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_camera.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -16,13 +17,13 @@ typedef struct {
     s32 unk8;
 } State;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern s32 func_0888D708(char *);
 extern u8 func_0888A73C(char *, State *);
 
 void func_0888A668(char *arg0, State *arg1) {
-    char *p = *(char **)(D_089CBBE4 + 0xA84);
+    UnkObj_A *p = D_089CBBE4->unkA84;
     u8 r;
 
     arg0[0x91] = 0;
@@ -34,7 +35,7 @@ void func_0888A668(char *arg0, State *arg1) {
     }
     if (arg1->unk0 == 0) {
         arg1->unk0++;
-        arg1->unk8 = *(s32 *)(p + 0x554);
+        arg1->unk8 = *(s32 *)((char *)p + 0x554);
         if (D_089CC438->unk6AF0E != 0x4B) {
             *(s32 *)(arg0 + 0x88) = 0x3F75BE0B;
         } else {

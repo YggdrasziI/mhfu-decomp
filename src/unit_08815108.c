@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_camera.h"
 #include "unk_objects.h"
 
 typedef unsigned char u8;
@@ -10,17 +11,17 @@ typedef int s32;
 typedef float f32;
 
 extern u8 func_088DA324(UnkObj_A *, UnkObj_A *);
-extern u8 func_08815260(void *arg0, f32 *p, f32 *q);
+extern u8 func_08815260(Unk089CBBE4 *arg0, f32 *p, f32 *q);
 
-s32 func_08815108(char *arg0, u8 *arg1, s32 arg2) {
+s32 func_08815108(Unk089CBBE4 *arg0, u8 *arg1, s32 arg2) {
     char *e;
     s32 n;
-    char *b;
+    UnkObj_A *b;
     f32 d[3];
     f32 r;
 
     if (arg1[6] & 0x80) {
-        if (func_088DA324((UnkObj_A *)*(char **)(arg0 + 0xA84), (UnkObj_A *)*(char **)(arg0 + 0xA84)) == 0) {
+        if (func_088DA324(arg0->unkA84, (UnkObj_A *)((char *)arg0->unkA84)) == 0) {
             return 2;
         }
     }
@@ -29,10 +30,10 @@ s32 func_08815108(char *arg0, u8 *arg1, s32 arg2) {
         if (((u8 *)e)[0x2C] & (u8)arg2) {
             continue;
         }
-        b = *(char **)(arg0 + 0xA84);
-        d[0] = *(f32 *)(b + 0x200) - *(f32 *)(e + 0x20);
-        d[1] = *(f32 *)(b + 0x204) - *(f32 *)(e + 0x24);
-        d[2] = *(f32 *)(b + 0x208) - *(f32 *)(e + 0x28);
+        b = arg0->unkA84;
+        d[0] = b->unk200 - *(f32 *)(e + 0x20);
+        d[1] = b->unk204 - *(f32 *)(e + 0x24);
+        d[2] = b->unk208 - *(f32 *)(e + 0x28);
         {
         f32 *pr = &r;
         f32 *pa = (f32 *)(e + 0x30);
@@ -54,7 +55,7 @@ s32 func_08815108(char *arg0, u8 *arg1, s32 arg2) {
         if (r > *(f32 *)(e + 0x3C)) {
             continue;
         }
-        if (func_08815260(arg0, (f32 *)e, (f32 *)(b + 0x200)) == 0) {
+        if (func_08815260(arg0, (f32 *)e, (f32 *)((char *)b + 0x200)) == 0) {
             return 0;
         }
     }

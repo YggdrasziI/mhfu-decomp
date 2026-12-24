@@ -4,14 +4,15 @@
  *
  * C++: the code only matches when compiled as C++ (bool return).
  */
+#include "unk_camera.h"
 
 typedef unsigned char u8;
 typedef int s32;
 
 extern "C" {
 
-bool func_08813498(char *arg0) {
-    u8 k = *(u8 *)(arg0 + 0x810);
+bool func_08813498(Unk089CBBE4 *arg0) {
+    u8 k = arg0->unkB0[4].unkE0;
     return k == 1 || k == 2;
 }
 

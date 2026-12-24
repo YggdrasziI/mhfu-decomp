@@ -11,6 +11,7 @@
  * The transform is a VFPU `asm` block (notes/COMPILER.md, "VFPU in asm
  * blocks").
  */
+#include "unk_camera.h"
 
 typedef unsigned char u8;
 typedef int s32;
@@ -20,7 +21,7 @@ typedef struct Vec {
     float x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 
 #define F32(p, o) (*(f32 *)((char *)(p) + (o)))
 #define U8(p, o) (*(u8 *)((char *)(p) + (o)))
@@ -42,7 +43,7 @@ static inline void vec_tfm(Vec *src, char *mtx, Vec *dst) {
 
 void func_0888D0A8(char *arg0, Vec *out, char *rec) {
     Vec v;
-    char *g = PTR(D_089CBBE4, 0xA84);
+    char *g = PTR((char *)D_089CBBE4, 0xA84);
 
     switch (U8(rec, 4)) {
     case 0:

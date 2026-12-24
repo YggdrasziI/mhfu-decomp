@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B36190_game_task.
  */
+#include "unk_camera.h"
 #include "unk_objects.h"
 
 typedef unsigned char u8;
@@ -13,9 +14,9 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 
-extern void func_08812F90(char *arg0, s32 arg1, UnkObj_A *arg2);
+extern void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, UnkObj_A *arg2);
 extern u8 func_08864408(char *, s32, f32);
 extern void func_08865E40(UnkObj_A *);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);

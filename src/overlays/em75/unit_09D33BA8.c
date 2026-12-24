@@ -1,6 +1,7 @@
 /* unit_09D33BA8: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D33BA8_em75.
  */
+#include "unk_camera.h"
 #include "unk_objects.h"
 
 /* State machine on the byte at +0x1D5 (states 0 to 4), same shape as
@@ -12,12 +13,12 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_08865E40(UnkObj_A *);
 extern void func_09AC8CF8(UnkObj_A *, char *);
-extern void func_08812F90(char *arg0, s32 arg1, UnkObj_A *arg2);
+extern void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, UnkObj_A *arg2);
 extern void func_09D26158_em75(UnkObj_A *, s16, s32);
 extern void func_09D3D158_em75(char *, s32);
 

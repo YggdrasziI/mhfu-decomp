@@ -1,6 +1,7 @@
 /* unit_09A65D08: module edit_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A65D08_edit_task.
  */
+#include "unk_camera.h"
 #include "unk_ui.h"
 #include "unk_save.h"
 
@@ -23,7 +24,7 @@ struct C {
 typedef void (C::*PMF)();
 
 extern "C" {
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CBBEC *D_089CBBEC;
 extern char *D_089CBFFC;
 extern char *D_089CC01C;
@@ -125,7 +126,7 @@ extern "C" void func_09A65D08_edit_task(char *arg0) {
     } else {
         func_09A62D60_edit_task(arg0, 0xF0, 0xDC, func_0885151C(D_089CC438, D_089ACAEA), 0xE);
     }
-    func_08815964(D_089CBBE4);
+    func_08815964((char *)D_089CBBE4);
     func_0884C22C(D_089CBFFC);
     func_088607F8(D_08A62C58);
     e = &D_089CC438->unk4A0;

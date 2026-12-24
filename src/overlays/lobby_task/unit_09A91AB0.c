@@ -1,6 +1,7 @@
 /* unit_09A91AB0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A91AB0_lobby_task.
  */
+#include "unk_camera.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -35,10 +36,10 @@ typedef struct Menu {
     Entry ent[16]; /* 0x50 */
 } Menu;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_09B22D70_lobby_task;
 
-extern void func_08813388(char *, s32);
+extern void func_08813388(Unk089CBBE4 *, s32);
 
 void func_09A91AB0_lobby_task(Menu *o) {
     *(u8 *)(D_09B22D70_lobby_task + 8) = 0;

@@ -3,6 +3,7 @@
  * the position into the object matrix and takes mode and colour from a
  * record of func_09C343B0_game_sub; other kinds use a scaled identity times
  * the matrix at D_089CBBE4 + 0xCC0. Names are hypotheses. */
+#include "unk_camera.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -56,7 +57,7 @@ typedef struct Obj2 {
 } Obj2;
 
 extern s32 *D_089CC000;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern Unk09D19760 *D_09D19760_game_sub;
 extern Col D_09CD35F8_game_sub[];
@@ -161,7 +162,7 @@ void func_09C6E020_game_sub(Obj *o, Obj2 *arg1) {
         m.m[0] = 1.5f;
         m.m[5] = 1.5f;
         m.m[10] = 1.5f;
-        mul33(&m, &m, D_089CBBE4 + 0xCC0);
+        mul33(&m, &m, (char *)D_089CBBE4->unkCC0);
         mode = 0x77;
         col.c.b0 = 0xEE;
         col.c.b1 = 0xDC;

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A7A578_lobby_task.
  */
+#include "unk_camera.h"
 #include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -22,7 +23,7 @@ struct V {
 
 extern "C" {
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CBBEC *D_089CBBEC;
 extern V *D_089CC434;
 extern Unk089CC438 *D_089CC438;
@@ -41,8 +42,8 @@ extern char *D_09B22D70_lobby_task;
 extern char *D_09B23820_lobby_task;
 
 extern void *memset(void *, int, unsigned int);
-extern void func_08813388(char *, s32);
-extern u8 func_08813498(char *);
+extern void func_08813388(Unk089CBBE4 *, s32);
+extern u8 func_08813498(Unk089CBBE4 *);
 extern void func_08828884(Unk089CBBEC *);
 extern s32 func_08828938(Unk089CBBEC *, u16);
 extern void func_08834400(Unk089CBBEC *);

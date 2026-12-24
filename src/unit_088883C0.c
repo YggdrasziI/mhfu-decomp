@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_camera.h"
 
 /* func_088883C0: VFPU asm blocks (notes/COMPILER.md, "VFPU in asm blocks").
  * Updates the structure at arg0 + 0xA0 (two vectors and three halfword
@@ -26,7 +27,7 @@ typedef struct {
     s32 x, y, z;
 } __attribute__((aligned(16))) Ang;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_09D1A060;
 extern Vec D_08933AC0;
 extern Vec D_08933AD0;
@@ -156,7 +157,7 @@ void func_088883C0(u8 *arg0) {
     Vec d;
     Vec r0;
     Vec r1;
-    u8 *g;
+    Unk089CBBE4 *g;
     char *s3;
     char *s1;
     char *s0;
@@ -171,12 +172,12 @@ void func_088883C0(u8 *arg0) {
     u32 diff;
     s16 a;
 
-    g = (u8 *)D_089CBBE4;
+    g = D_089CBBE4;
     cam = (char *)arg0 + 0xA0;
-    s1 = (char *)g + 0xB0;
-    s3 = *(char **)(g + 0xA84);
+    s1 = (char *)&g->unkB0;
+    s3 = ((char *)g->unkA84);
     s0 = s1 + 0xA0;
-    if (g[0x141] == 0) {
+    if (((u8 *)g)[0x141] == 0) {
         arg0[0x91] = 0;
         *(s32 *)(arg0 + 0x98) = 0;
         return;
@@ -207,8 +208,8 @@ void func_088883C0(u8 *arg0) {
         break;
     }
     arg0[0x91] = 1;
-    g[0xA8D] = 1;
-    g[0xA88] = 0;
+    ((u8 *)g)[0xA8D] = 1;
+    ((u8 *)g)[0xA88] = 0;
 
     diff = (u16)((*(s32 *)(s3 + 0x1F4) ^ 0x8000) - (*(s16 *)(s0 + 0x82) + *(s16 *)(cam + 0x32)));
     if (diff > 0x100 && diff < 0x7800) {

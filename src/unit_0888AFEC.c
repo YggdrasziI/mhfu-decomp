@@ -4,6 +4,7 @@
  * "VFPU in asm blocks"). Other values of the state byte at +0x9C return an
  * unset result, as in the original.
  */
+#include "unk_camera.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -13,7 +14,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08938234[];
 
@@ -27,12 +28,12 @@ static inline void vec_copy(char *src, char *dst) {
 }
 
 s32 func_0888AFEC(char *arg0) {
-    char *g = D_089CBBE4;
+    Unk089CBBE4 *g = D_089CBBE4;
     char *s1 = arg0 + 0xA0;
     s32 ret;
     u8 st;
 
-    if (*(u8 *)(arg0 + 0x13A) != 0 && (*(u16 *)(g + 0xA72) & 1) &&
+    if (*(u8 *)(arg0 + 0x13A) != 0 && (g->unkA72 & 1) &&
         D_089CC438->unk480 == 0) {
         return 1;
     }
@@ -43,14 +44,14 @@ s32 func_0888AFEC(char *arg0) {
         if (*(u8 *)(s1 + 0x4E) != 0xFF) {
             *(s32 *)(s1 + 0x40) = D_08938234[*(u8 *)(s1 + 0x4E)];
         }
-        vec_copy(g + 0x20, arg0);
-        vec_copy(g + 0x20, s1);
-        vec_copy(g + 0x20, s1 + 0x10);
-        vec_copy(g + 0x30, arg0 + 0x10);
-        vec_copy(g + 0x30, s1 + 0x20);
-        vec_copy(g + 0x30, s1 + 0x30);
-        *(f32 *)(arg0 + 0x80) = *(f32 *)(g + 0xA0);
-        *(f32 *)(arg0 + 0x88) = *(f32 *)(g + 0xA8);
+        vec_copy((char *)g->unk20, arg0);
+        vec_copy((char *)g->unk20, s1);
+        vec_copy((char *)g->unk20, s1 + 0x10);
+        vec_copy((char *)g->unk30, arg0 + 0x10);
+        vec_copy((char *)g->unk30, s1 + 0x20);
+        vec_copy((char *)g->unk30, s1 + 0x30);
+        *(f32 *)(arg0 + 0x80) = g->unkA0;
+        *(f32 *)(arg0 + 0x88) = g->unkA8;
         *(s16 *)(s1 + 0x64) = *(s16 *)(s1 + 0x66) = (s16)(10430.3779f * *(f32 *)(arg0 + 0x80));
         *(s16 *)(s1 + 0x68) = *(s16 *)(s1 + 0x6A) = (s16)(10430.3779f * *(f32 *)(arg0 + 0x88));
         *(s16 *)(s1 + 0x6E) = *(s16 *)(s1 + 0x76) = *(s16 *)(s1 + 0x7E) = *(s16 *)(s1 + 0x86) = 0;

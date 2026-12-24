@@ -1,6 +1,7 @@
 /* unit_09A72DA0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A72DA0_lobby_task.
  */
+#include "unk_camera.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -22,7 +23,7 @@ typedef void (C::*PMF)();
 extern "C" {
 extern char *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_08A62D8C;
 extern char *D_09A4F060;
 extern s32 D_09A4F0C4;
@@ -30,7 +31,7 @@ extern char *D_09CFB898;
 extern char *D_09B22D70_lobby_task;
 extern char *D_09B23A98_lobby_task;
 
-extern void func_08813DAC(char *);
+extern void func_08813DAC(Unk089CBBE4 *);
 extern void func_0884D790(char *, s16, s32);
 extern s32 func_08880884(char *, s32, s32);
 extern void func_08882BB8(char *, s32, s32);

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_camera.h"
 
 typedef int s32;
 
@@ -36,7 +37,7 @@ static inline float sin_vfpu(float x) {
     return r;
 }
 
-void func_088144B4(s32 arg0, float *m, float fov, float aspect, float a, float b) {
+void func_088144B4(Unk089CBBE4 *arg0, float *m, float fov, float aspect, float a, float b) {
     float ab;
     float bb;
     float c;

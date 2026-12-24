@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C6A558_game_sub.
  */
+#include "unk_camera.h"
 #include "unk_nodes.h"
 
 /* func_09C6A558_game_sub (game_sub.ovl, ULES01213)
@@ -68,7 +69,7 @@ typedef struct Obj {
 } Obj;
 
 extern s32 *D_089CC000;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_09A4F0D0;
 extern Unk09D19760 *D_09D19760_game_sub;
 
@@ -251,7 +252,7 @@ void func_09C6A558_game_sub(Obj *o) {
         s.z = 1.0f;
         mtx_scale(&m, s.x, s.y, s.z);
         rot_z(&m, ANG(o->b29 << 8));
-        mul33(&m, &m, D_089CBBE4 + 0xC80);
+        mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         v3_set(&m.m[12], o->pos.x, o->pos.y, o->pos.z);
         func_08862354(&m, o->mdl + 0x10);
         set_col(&col, k);
@@ -268,7 +269,7 @@ void func_09C6A558_game_sub(Obj *o) {
         s.z = 1.0f;
         mtx_scale(&m, s.x, s.y, s.z);
         rot_z(&m, ANG(o->b2A << 8));
-        mul33(&m, &m, D_089CBBE4 + 0xC80);
+        mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         v3_set(&m.m[12], o->pos.x, o->pos.y, o->pos.z);
         func_08862354(&m, o->mdl + 0x10);
         set_col(&col, 0);
@@ -285,7 +286,7 @@ void func_09C6A558_game_sub(Obj *o) {
         s.z = 1.0f;
         mtx_scale(&m, s.x, s.y, s.z);
         rot_z(&m, ANG(o->b2B << 8));
-        mul33(&m, &m, D_089CBBE4 + 0xC80);
+        mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         v3_set(&m.m[12], o->pos.x, o->pos.y, o->pos.z);
         func_08862354(&m, o->mdl + 0x10);
         set_col(&col, 0);

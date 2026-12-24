@@ -1,13 +1,15 @@
 /* unit_09ADD010: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ADD010_lobby_task.
  */
+#include "unk_camera.h"
+
 typedef int s32;
 typedef unsigned char u8;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern s32 D_08A62D8C;
 
-extern void func_08813388(char *, s32);
+extern void func_08813388(Unk089CBBE4 *, s32);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 
 s32 func_09ADD010_lobby_task(char *arg0) {

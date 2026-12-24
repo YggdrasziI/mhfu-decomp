@@ -2,14 +2,15 @@
  *
  * Bounds (hypothesis): one function between unrelated code.
  */
+#include "unk_camera.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-void func_08813574(u8 *o, int a, int b) {
-    o[0xAAA] = 0;
-    if (o[0xA80] == 0) {
-        o[0xA80] = a;
-        *(int *)(o + 0xA7C) = b;
+void func_08813574(Unk089CBBE4 *o, int a, int b) {
+    o->unkAAA = 0;
+    if (*(u8 *)&o->unkA80 == 0) {
+        o->unkA80 = a;
+        o->unkA7C = b;
     }
 }

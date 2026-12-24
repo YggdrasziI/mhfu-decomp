@@ -3,6 +3,7 @@
  * Owns the pointer to member at 0x09B036F0 ({0, -1, func_09A71A10_lobby_task}).
  * Owns the pointer to member at 0x09B03700 ({0, -1, func_09A6DDD0_lobby_task}).
  */
+#include "unk_camera.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -22,7 +23,7 @@ struct C {
 typedef void (C::*PMF)();
 
 extern "C" {
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CBBEC *D_089CBBEC;
 extern char *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
@@ -33,7 +34,7 @@ extern char *D_09B22D70_lobby_task;
 extern u16 D_09B04F42_lobby_task;
 extern u16 D_09B04F44_lobby_task;
 
-extern void func_08813558(char *, s32);
+extern void func_08813558(Unk089CBBE4 *, s32);
 extern u8 func_088307BC(Unk089CBBEC *, char *);
 extern void func_0884D790(char *, s16, s32);
 extern void func_08882B58(char *, s32, s32);

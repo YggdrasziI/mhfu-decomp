@@ -2,12 +2,13 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_camera.h"
 
 typedef int s32;
 typedef float f32;
 
-extern s32 D_089CBBE4;
-extern s32 func_088160E8(s32, char *, f32);
+extern Unk089CBBE4 *D_089CBBE4;
+extern s32 func_088160E8(Unk089CBBE4 *, char *, f32);
 extern s32 func_0884CBD8(s32, s32, char *, char *, s32);
 
 void func_0884CB24(s32 arg0, s32 arg1, char *arg2, s32 arg3) {

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_camera.h"
 
 typedef int s32;
 
@@ -28,13 +29,13 @@ static inline void vec_copy(float *dst, float *src) {
     }
 }
 
-void func_088158D8(char *arg0, float *arg1, float *arg2, float arg3) {
-    vec_set((float *)(arg0 + 0xB60), 0.0f, 1.0f, 0.0f, 0.0f);
-    vec_copy((float *)(arg0 + 0x20), arg1);
-    vec_copy((float *)(arg0 + 0x30), arg2);
-    vec_copy((float *)(arg0 + 0xB40), arg1);
-    vec_copy((float *)(arg0 + 0xB50), arg2);
-    *(float *)(arg0 + 0xA8) = arg3;
-    *(float *)(arg0 + 0xC) = arg3;
+void func_088158D8(Unk089CBBE4 *arg0, float *arg1, float *arg2, float arg3) {
+    vec_set(arg0->unkB60, 0.0f, 1.0f, 0.0f, 0.0f);
+    vec_copy(arg0->unk20, arg1);
+    vec_copy(arg0->unk30, arg2);
+    vec_copy(arg0->unkB40, arg1);
+    vec_copy(arg0->unkB50, arg2);
+    arg0->unkA8 = arg3;
+    arg0->unkC = arg3;
     func_08815964((s32)arg0);
 }

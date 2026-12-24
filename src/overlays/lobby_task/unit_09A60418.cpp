@@ -3,6 +3,7 @@
  * The volatile read of +0x30 is only a matching device: the original reads the
  * field again after the comparison.
  */
+#include "unk_camera.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -19,7 +20,7 @@ struct Obj {
 };
 
 extern "C" {
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C5C;
@@ -61,11 +62,11 @@ extern "C" s32 func_09A60418_lobby_task(char *arg0) {
     if (pad & 8) {
         *(bool *)(arg0 + 0x3F) = !*(bool *)(arg0 + 0x3F);
         if (*(u8 *)(arg0 + 0x3F) == 1) {
-            *(u8 *)(D_089CBBE4 + 0xAA9) = 1;
+            D_089CBBE4->unkAA9 = 1;
             func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
         } else {
             *(s16 *)(arg0 + 6) |= 1;
-            *(u8 *)(D_089CBBE4 + 0xAA9) = 0;
+            D_089CBBE4->unkAA9 = 0;
             func_08883988(D_08A62D8C, 0, 0x11, 0, 0, 0, 0, 0, 0);
         }
     }

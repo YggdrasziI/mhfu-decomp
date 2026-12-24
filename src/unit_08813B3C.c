@@ -2,17 +2,18 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_camera.h"
 #include "unk_objects.h"
 
 typedef unsigned char u8;
 typedef signed char s8;
 typedef int s32;
 
-extern s32 func_08813C8C(char *arg0);
-extern void func_08813DAC(char *arg0);
-extern void func_08813560(char *arg0, s8 arg1, UnkObj_A *arg2, s8 arg3);
+extern s32 func_08813C8C(Unk089CBBE4 *arg0);
+extern void func_08813DAC(Unk089CBBE4 *arg0);
+extern void func_08813560(Unk089CBBE4 *arg0, s8 arg1, UnkObj_A *arg2, s8 arg3);
 
-void func_08813B3C(char *arg0, UnkObj_A *arg1) {
+void func_08813B3C(Unk089CBBE4 *arg0, UnkObj_A *arg1) {
     s8 k;
 
     if ((u8)func_08813C8C(arg0) == 1) {

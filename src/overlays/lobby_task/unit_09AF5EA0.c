@@ -1,6 +1,7 @@
 /* unit_09AF5EA0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AF5EA0_lobby_task.
  */
+#include "unk_camera.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -63,7 +64,7 @@ typedef struct Obj {
 } Obj;
 
 extern u32 *D_089CC000;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern void func_08862354(Mtx *, char *);
 extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, Col *out);
@@ -158,7 +159,7 @@ void func_09AF5EA0_lobby_task(Obj *o) {
     mul33(&m, &m2, &m);
     mtx_set_trans(&m, o->pos.x, o->pos.y, o->pos.z);
     if (o->kind != 0) {
-        mul33(&m, &m, (Mtx *)(D_089CBBE4 + 0xC80));
+        mul33(&m, &m, (Mtx *)D_089CBBE4->unkC80);
     }
     func_08862354(&m, o->mdl + 0x10);
     if (o->keysCol != 0) {

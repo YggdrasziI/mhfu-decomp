@@ -1,6 +1,7 @@
 /* unit_09C829F0: 0x09C829F0-0x09C84A84, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C829F0_game_sub.
  */
+#include "unk_camera.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 
@@ -89,7 +90,7 @@ typedef struct Obj2 {
 } Obj2;
 
 extern u32 *D_089CC000;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern Unk09D19760 *D_09D19760_game_sub;
 extern char *D_09A4F0D0;
@@ -610,7 +611,7 @@ void func_09C829F0_game_sub(Obj *o, Obj2 *a1) {
     case 31:
         break;
     default:
-        mul33(&m, &m, (Mtx *)(D_089CBBE4 + 0xC80));
+        mul33(&m, &m, (Mtx *)D_089CBBE4->unkC80);
         break;
     }
     func_08861D7C(tex, pal, &m, mode, k, col);

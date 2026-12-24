@@ -1,6 +1,7 @@
 /* unit_09BA8AC0: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BA8AC0_game_task.
  */
+#include "unk_camera.h"
 #include "unk_objects.h"
 
 typedef signed char s8;
@@ -15,8 +16,8 @@ typedef float f32;
 #define UH(o, k) (*(u16 *)((o) + (k)))
 #define W(o, k) (*(s32 *)((o) + (k)))
 
-extern char *D_089CBBE4;
-extern void func_08812F90(char *, s32, UnkObj_A *);
+extern Unk089CBBE4 *D_089CBBE4;
+extern void func_08812F90(Unk089CBBE4 *, s32, UnkObj_A *);
 extern u8 func_08864408(f32, char *, s32);
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);

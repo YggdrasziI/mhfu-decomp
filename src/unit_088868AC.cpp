@@ -8,6 +8,7 @@
  * only remaining relocation difference with D_09A5F114. The case constants are
  * converted member pointers checked with __ptmf_test before the store.
  */
+#include "unk_camera.h"
 
 extern "C" {
 
@@ -36,17 +37,17 @@ extern F2 D_089AD1D0;
 extern f32 D_089AD1D8;
 
 extern s32 __ptmf_test(f32 *);
-extern void func_08886B68(char *);
+extern void func_08886B68(Unk089CBBE4_B0 *);
 extern void func_088883B8(void);
-extern void func_08888B84(char *);
-extern void func_08889C90(char *);
-extern void func_0888A164(char *);
-extern void func_0888A1D0(char *);
+extern void func_08888B84(Unk089CBBE4_B0 *);
+extern void func_08889C90(Unk089CBBE4_B0 *);
+extern void func_0888A164(Unk089CBBE4_B0 *);
+extern void func_0888A1D0(Unk089CBBE4_B0 *);
 
-void func_088868AC(char *arg0, u8 arg1) {
-    *(s32 *)(arg0 + 0x98) = 0;
-    *(PMF *)(arg0 + 0x180) = 0;
-    *(u8 *)(arg0 + 0x18C) = arg1;
+void func_088868AC(Unk089CBBE4_B0 *arg0, u8 arg1) {
+    *(s32 *)&arg0->unk98 = 0;
+    *(PMF *)&arg0->unk180[0] = 0;
+    arg0->unk18C = arg1;
     switch (arg1) {
     case 0: {
         F3 t;
@@ -55,7 +56,7 @@ void func_088868AC(char *arg0, u8 arg1) {
         t.b = D_089AD198;
         t.c = D_089AD19C;
         if (__ptmf_test((f32 *)&t) != 0) {
-            *(PMF *)(arg0 + 0x180) = *(PMF *)&t;
+            *(PMF *)&arg0->unk180[0] = *(PMF *)&t;
         }
         break;
     }
@@ -66,7 +67,7 @@ void func_088868AC(char *arg0, u8 arg1) {
         t.b = D_089AD1A0.b;
         t.c = D_089AD1A8.a;
         if (__ptmf_test((f32 *)&t) != 0) {
-            *(PMF *)(arg0 + 0x180) = *(PMF *)&t;
+            *(PMF *)&arg0->unk180[0] = *(PMF *)&t;
         }
         break;
     }
@@ -77,7 +78,7 @@ void func_088868AC(char *arg0, u8 arg1) {
         t.b = D_089AD1B0;
         t.c = D_089AD1B4;
         if (__ptmf_test((f32 *)&t) != 0) {
-            *(PMF *)(arg0 + 0x180) = *(PMF *)&t;
+            *(PMF *)&arg0->unk180[0] = *(PMF *)&t;
         }
         break;
     }
@@ -88,7 +89,7 @@ void func_088868AC(char *arg0, u8 arg1) {
         t.b = D_089AD1B8.b;
         t.c = D_089AD1C0.a;
         if (__ptmf_test((f32 *)&t) != 0) {
-            *(PMF *)(arg0 + 0x180) = *(PMF *)&t;
+            *(PMF *)&arg0->unk180[0] = *(PMF *)&t;
         }
         break;
     }
@@ -99,7 +100,7 @@ void func_088868AC(char *arg0, u8 arg1) {
         t.b = D_089AD1C8;
         t.c = D_089AD1CC;
         if (__ptmf_test((f32 *)&t) != 0) {
-            *(PMF *)(arg0 + 0x180) = *(PMF *)&t;
+            *(PMF *)&arg0->unk180[0] = *(PMF *)&t;
         }
         break;
     }
@@ -110,7 +111,7 @@ void func_088868AC(char *arg0, u8 arg1) {
         t.b = D_089AD1D0.b;
         t.c = D_089AD1D8;
         if (__ptmf_test((f32 *)&t) != 0) {
-            *(PMF *)(arg0 + 0x180) = *(PMF *)&t;
+            *(PMF *)&arg0->unk180[0] = *(PMF *)&t;
         }
         break;
     }

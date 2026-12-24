@@ -4,6 +4,7 @@
  *
  * C++: the code only matches when compiled as C++.
  */
+#include "unk_camera.h"
 #include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_save.h"
@@ -18,7 +19,7 @@ extern char D_089BAAA8;
 extern char D_089BABAC;
 extern char D_089BAC20;
 extern s32 D_089CBBE0;
-extern s32 D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern s32 D_089CBBE8;
 extern s32 D_089CC434;
 extern s32 D_08A62C40;

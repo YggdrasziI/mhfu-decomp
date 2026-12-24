@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_camera.h"
 
 /* func_08888B98: VFPU asm blocks (notes/COMPILER.md, "VFPU in asm blocks").
  * The yaw goes through vec_yaw (atan2 two inline levels deep) and the pitch
@@ -55,7 +56,7 @@ typedef struct {
     Cam cam;
 } Obj;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern char D_08A62DA0[];
 
 extern void func_0888D0A8(Obj *, Vec *, char *);
@@ -288,8 +289,8 @@ static inline s16 vec_yaw(Vec *d) {
 }
 
 void func_08888B98(Obj *arg0) {
-    char *g = D_089CBBE4;
-    char *w = *(char **)(g + 0xA84);
+    Unk089CBBE4 *g = D_089CBBE4;
+    char *w = ((char *)g->unkA84);
     Cam *c;
     char *s2;
     char *s1;
@@ -300,14 +301,14 @@ void func_08888B98(Obj *arg0) {
 
     arg0->b91 = 0;
     c = &arg0->cam;
-    if (*(u8 *)(g + 0xA8D) != 2) {
+    if (g->unkA8D != 2) {
         arg0->u98.w = 0;
         return;
     }
-    s2 = *(char **)(g + 0xA90);
+    s2 = ((char *)g->unkA90);
     if (*(u8 *)(s2 + 2) == 0) {
         arg0->u98.w = 0;
-        *(u8 *)(g + 0xA8D) = 0;
+        g->unkA8D = 0;
         return;
     }
     switch (arg0->u98.b) {
@@ -322,7 +323,7 @@ void func_08888B98(Obj *arg0) {
             c->pos.z = *(f32 *)(s2 + 0x28);
             c->pos.w = 1.0f;
             func_0888D0A8(arg0, &c->tgt, s2);
-            c->f40 = *(f32 *)(g + 0xC);
+            c->f40 = g->unkC;
             break;
         case 3:
             c->pos.x = *(f32 *)(w + 0x200) + *(f32 *)(s2 + 0x20);
@@ -330,14 +331,14 @@ void func_08888B98(Obj *arg0) {
             c->pos.z = *(f32 *)(w + 0x208) + *(f32 *)(s2 + 0x28);
             c->pos.w = 1.0f;
             func_0888D0A8(arg0, &c->tgt, s2);
-            c->f40 = *(f32 *)(g + 0xC);
+            c->f40 = g->unkC;
             break;
         case 2:
             func_0888A330(arg0, w + 0x200, 0);
-            func_0888B600(arg0, &v, D_08A62DA0 + *(u8 *)(g + 0xAA0) * 0x40, *(f32 *)(g + 0xA98));
+            func_0888B600(arg0, &v, D_08A62DA0 + g->unkAA0 * 0x40, g->unkA98);
             func_0888B6AC(arg0, &c->tgt, s2, &v);
             func_0888B7FC(arg0, c, s2);
-            c->f40 = *(f32 *)(g + 0xC);
+            c->f40 = g->unkC;
             break;
         }
         vec_sub(&c->tgt, &c->pos, &arg0->dir);
@@ -378,20 +379,20 @@ void func_08888B98(Obj *arg0) {
             break;
         case 2:
             s1 = s2 + 0x20;
-            if (*(u8 *)(g + 0xA8B) == 0) {
+            if (g->unkA8B == 0) {
                 func_0888A330(arg0, w + 0x200, 1);
             } else {
                 func_0888A330(arg0, w + 0x200, 0);
             }
-            func_0888B600(arg0, &v, D_08A62DA0 + *(u8 *)(g + 0xAA0) * 0x40, *(f32 *)(g + 0xA98));
-            scale = func_0888C318(arg0, s1, *(u8 *)(g + 0xAA0), *(f32 *)(g + 0xA9C));
-            c->f44 = func_0888C344(*(f32 *)(g + 0xA9C), arg0, s1, *(u8 *)(g + 0xAA0));
+            func_0888B600(arg0, &v, D_08A62DA0 + g->unkAA0 * 0x40, g->unkA98);
+            scale = func_0888C318(arg0, s1, g->unkAA0, g->unkA9C);
+            c->f44 = func_0888C344(g->unkA9C, arg0, s1, g->unkAA0);
             func_0888B6AC(arg0, &c->tgt, s2, &v);
             func_0888B7FC(arg0, c, s2);
             break;
         }
         vec_sub(&c->tgt, &c->pos, &arg0->dir);
-        if (*(u8 *)(g + 0xA8B) != 0) {
+        if (g->unkA8B != 0) {
             Vec a;
             Vec b;
             float d;
@@ -471,10 +472,10 @@ void func_08888B98(Obj *arg0) {
         arg0->f88 = c->f40;
         return;
     case 1:
-        vec_copy((Vec *)(g + 0x20), &c->pos2);
-        vec_copy((Vec *)(g + 0x30), &c->tgt2);
-        c->f4C = *(f32 *)(g + 0xA0);
-        c->f48 = *(f32 *)(g + 0xA8);
+        vec_copy((Vec *)g->unk20, &c->pos2);
+        vec_copy((Vec *)g->unk30, &c->tgt2);
+        c->f4C = g->unkA0;
+        c->f48 = g->unkA8;
         arg0->b9C++;
     case 2:
         t = func_0888E3DC(arg0);

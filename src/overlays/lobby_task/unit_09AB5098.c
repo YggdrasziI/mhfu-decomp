@@ -1,6 +1,7 @@
 /* unit_09AB5098: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB5098_lobby_task.
  */
+#include "unk_camera.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
 
@@ -91,11 +92,11 @@ static inline void vec_xform(Vec *src, Mtx *m, Vec *dst) {
     }
 }
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
 
-extern void func_08814674(char *, float *, float *);
+extern void func_08814674(Unk089CBBE4 *, float *, float *);
 extern void func_08890E08(char *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
 extern void func_08832940(Unk089CBBEC *, s32, s32, u32);

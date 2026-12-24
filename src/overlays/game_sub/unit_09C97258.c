@@ -5,6 +5,8 @@
  * 3x3 part by the matrix at D_089CBBE4 + 0xC80 and draws the model.
  * Field names are hypotheses read from the code.
  */
+#include "unk_camera.h"
+
 typedef unsigned char u8;
 typedef int s32;
 typedef float f32;
@@ -26,7 +28,7 @@ typedef struct Obj2 {
     f32 z;
 } Obj2;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 
 extern void func_088629DC(char *, unsigned short, u8, u8, u8);
 extern void func_08862BB8(char *, unsigned short, u8);
@@ -83,7 +85,7 @@ void func_09C97258_game_sub(Obj *o, Obj2 *p) {
     m.m[12] = x;
     m.m[13] = y;
     m.m[14] = z;
-    mul33(&m, &m, D_089CBBE4 + 0xC80);
+    mul33(&m, &m, (char *)D_089CBBE4->unkC80);
     func_08862354(&m, o->mdl + 0x10);
     func_0886171C(o->mdl, 0, o->unk30, (u8)k);
 }

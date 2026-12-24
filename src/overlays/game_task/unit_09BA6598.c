@@ -1,6 +1,7 @@
 /* unit_09BA6598: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BA6598_game_task.
  */
+#include "unk_camera.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -29,10 +30,10 @@ typedef struct Obj {
     u8 b558;                /* 0x558 */
 } Obj;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern void func_09A67778_game_task(Obj *, u16, s32, s32);
 extern void func_088D5C74(Obj *, s32, s32, s32);
-extern void func_08812F90(char *arg0, s32 arg1, Obj *arg2);
+extern void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, Obj *arg2);
 
 s32 func_09BA6598_game_task(Obj *o) {
     switch (o->b1D7) {

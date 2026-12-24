@@ -1,4 +1,5 @@
 /* func_09D208C0_em07 (em07.ovl, ULES01213) */
+#include "unk_camera.h"
 #include "unk_quest.h"
 #include "unk_objects.h"
 
@@ -10,13 +11,13 @@ typedef float f32;
 typedef short s16;
 
 extern Unk08A62C7C *D_08A62C7C;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 
 extern void func_09AC92B0(UnkObj_A *p, s32 a, s32 b);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u8 func_08864408(char *, s32, f32);
 extern void func_0886AB7C(Unk08A62C7C *, UnkObj_A *);
-extern void func_08813B34(char *);
+extern void func_08813B34(Unk089CBBE4 *);
 extern void func_09D1E930_em07(UnkObj_A *p);
 extern void func_09D1EAB8_em07(UnkObj_A *p);
 extern void func_09D1EB90_em07(UnkObj_A *p);

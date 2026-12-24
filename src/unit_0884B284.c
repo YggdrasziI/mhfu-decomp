@@ -8,6 +8,7 @@
  * Speed setting: the float constants are built with lui/ori.
  * The colour temporary is 8 bytes (Col8) so the stack slots match.
  */
+#include "unk_camera.h"
 #pragma optimize_for_size off
 typedef unsigned char u8;
 typedef int s32;
@@ -25,7 +26,7 @@ typedef union {
     u32 w;
 } FBits;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern u32 *D_089CC000;
 extern f32 *D_08A62C40;
 extern void func_0884BB00(s32);
@@ -40,17 +41,17 @@ void func_0884B284(s32 arg0) {
     FBits inv;
     FBits one;
     f32 d;
-    char *g;
+    Unk089CBBE4 *g;
 
     func_0884BB00(arg0);
     if (func_0884C89C(arg0, 1) != 0) {
         g = D_089CBBE4;
-        *D_089CC000++ = (*(u32 *)(g + 0xDA0) >> 8) | 0x42000000;
-        *D_089CC000++ = (*(u32 *)(g + 0xDA4) >> 8) | 0x43000000;
-        *D_089CC000++ = (*(u32 *)(g + 0xDA8) >> 8) | 0x44000000;
-        *D_089CC000++ = (*(u32 *)(g + 0xDAC) >> 8) | 0x45000000;
-        *D_089CC000++ = (*(u32 *)(g + 0xDB0) >> 8) | 0x46000000;
-        *D_089CC000++ = (*(u32 *)(g + 0xDB4) >> 8) | 0x47000000;
+        *D_089CC000++ = (*(u32 *)&g->unkDA0[0] >> 8) | 0x42000000;
+        *D_089CC000++ = (*(u32 *)&g->unkDA0[1] >> 8) | 0x43000000;
+        *D_089CC000++ = (*(u32 *)&g->unkDA0[2] >> 8) | 0x44000000;
+        *D_089CC000++ = (*(u32 *)&g->unkDAC[0] >> 8) | 0x45000000;
+        *D_089CC000++ = (*(u32 *)&g->unkDAC[1] >> 8) | 0x46000000;
+        *D_089CC000++ = (*(u32 *)&g->unkDAC[2] >> 8) | 0x47000000;
         *D_089CC000++ = 0xD6000000;
         *D_089CC000++ = 0xD700FFFF;
         *D_089CC000++ = 0xD4000000;

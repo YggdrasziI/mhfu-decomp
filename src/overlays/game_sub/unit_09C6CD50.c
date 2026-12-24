@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C6CD50_game_sub.
  */
+#include "unk_camera.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 
@@ -60,7 +61,7 @@ typedef struct Obj2 {
 } Obj2;
 
 extern u32 *D_089CC000;
-extern f32 *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern Unk09D19760 *D_09D19760_game_sub;
 extern f32 D_09CE9D20_game_sub[];
@@ -68,7 +69,7 @@ extern u8 D_09CE9E48_game_sub[];
 extern u8 D_09CE9E49_game_sub[];
 extern u8 D_09CE9E4A_game_sub[];
 
-extern void func_088144B4(f32 *arg0, Mtx *arg1, float, float, float, float);
+extern void func_088144B4(Unk089CBBE4 *arg0, Mtx *arg1, float, float, float, float);
 extern void func_08861D7C(char *arg0, char *arg1, Mtx *arg2, s16 arg3, s32 arg4, Col arg5);
 
 static inline void mtx_identity(Mtx *dst) {
@@ -142,7 +143,7 @@ void func_09C6CD50_game_sub(Obj *o, Obj2 *arg1) {
     Part *part;
     s16 mode;
     f32 s;
-    char *cam;
+    Unk089CBBE4 *cam;
     Unk089CC438 *g;
     f32 x, y, z;
 
@@ -152,14 +153,14 @@ void func_09C6CD50_game_sub(Obj *o, Obj2 *arg1) {
     }
     part = &o->parts[arg1->idx];
     if (part->h32 == 0) {
-        s = 1.2f * D_089CBBE4[0];
+        s = 1.2f * D_089CBBE4->unk0;
         mtx_scale(&m, s, s, s);
         col.c.b3 = D_09D19760_game_sub->unk1;
         fb = (1.0f / 2048.0f) * (f32)(u32)part->b30;
         *D_089CC000 = (*(s32 *)&fb >> 8) | 0x4A000000;
         D_089CC000++;
         mode = 0x43;
-        func_088144B4(D_089CBBE4, &proj, 0.87266469f, D_089CBBE4[2], D_089CBBE4[0], D_089CBBE4[1]);
+        func_088144B4(D_089CBBE4, &proj, 0.87266469f, D_089CBBE4->unk8, D_089CBBE4->unk0, D_089CBBE4->unk4);
         *D_089CC000 = 0x3E000000;
         D_089CC000++;
         *D_089CC000 = (*(u32 *)&proj.m[0] >> 8) | 0x3F000000;
@@ -214,40 +215,40 @@ void func_09C6CD50_game_sub(Obj *o, Obj2 *arg1) {
     func_08861D7C(o->mdl, o->unk30, &m, mode, 1, col);
     D_09D19760_game_sub->unk0 = 0;
     if (part->h32 == 0) {
-        cam = (char *)D_089CBBE4;
+        cam = D_089CBBE4;
         *D_089CC000 = 0x3E000000;
         D_089CC000++;
-        *D_089CC000 = (*(u32 *)(cam + 0xC00) >> 8) | 0x3F000000;
+        *D_089CC000 = (*(u32 *)&cam->unkC00[0] >> 8) | 0x3F000000;
         D_089CC000++;
-        *D_089CC000 = (*(u32 *)(cam + 0xC04) >> 8) | 0x3F000000;
+        *D_089CC000 = (*(u32 *)&cam->unkC00[1] >> 8) | 0x3F000000;
         D_089CC000++;
-        *D_089CC000 = (*(u32 *)(cam + 0xC08) >> 8) | 0x3F000000;
+        *D_089CC000 = (*(u32 *)&cam->unkC00[2] >> 8) | 0x3F000000;
         D_089CC000++;
-        *D_089CC000 = (*(u32 *)(cam + 0xC0C) >> 8) | 0x3F000000;
+        *D_089CC000 = (*(u32 *)&cam->unkC00[3] >> 8) | 0x3F000000;
         D_089CC000++;
-        *D_089CC000 = (*(u32 *)(cam + 0xC10) >> 8) | 0x3F000000;
+        *D_089CC000 = (*(u32 *)&cam->unkC00[4] >> 8) | 0x3F000000;
         D_089CC000++;
-        *D_089CC000 = (*(u32 *)(cam + 0xC14) >> 8) | 0x3F000000;
+        *D_089CC000 = (*(u32 *)&cam->unkC00[5] >> 8) | 0x3F000000;
         D_089CC000++;
-        *D_089CC000 = (*(u32 *)(cam + 0xC18) >> 8) | 0x3F000000;
+        *D_089CC000 = (*(u32 *)&cam->unkC00[6] >> 8) | 0x3F000000;
         D_089CC000++;
-        *D_089CC000 = (*(u32 *)(cam + 0xC1C) >> 8) | 0x3F000000;
+        *D_089CC000 = (*(u32 *)&cam->unkC00[7] >> 8) | 0x3F000000;
         D_089CC000++;
-        *D_089CC000 = (*(u32 *)(cam + 0xC20) >> 8) | 0x3F000000;
+        *D_089CC000 = (*(u32 *)&cam->unkC00[8] >> 8) | 0x3F000000;
         D_089CC000++;
-        *D_089CC000 = (*(u32 *)(cam + 0xC24) >> 8) | 0x3F000000;
+        *D_089CC000 = (*(u32 *)&cam->unkC00[9] >> 8) | 0x3F000000;
         D_089CC000++;
-        *D_089CC000 = (*(u32 *)(cam + 0xC28) >> 8) | 0x3F000000;
+        *D_089CC000 = (*(u32 *)&cam->unkC00[10] >> 8) | 0x3F000000;
         D_089CC000++;
-        *D_089CC000 = (*(u32 *)(cam + 0xC2C) >> 8) | 0x3F000000;
+        *D_089CC000 = (*(u32 *)&cam->unkC00[11] >> 8) | 0x3F000000;
         D_089CC000++;
-        *D_089CC000 = (*(u32 *)(cam + 0xC30) >> 8) | 0x3F000000;
+        *D_089CC000 = (*(u32 *)&cam->unkC00[12] >> 8) | 0x3F000000;
         D_089CC000++;
-        *D_089CC000 = (*(u32 *)(cam + 0xC34) >> 8) | 0x3F000000;
+        *D_089CC000 = (*(u32 *)&cam->unkC00[13] >> 8) | 0x3F000000;
         D_089CC000++;
-        *D_089CC000 = (*(u32 *)(cam + 0xC38) >> 8) | 0x3F000000;
+        *D_089CC000 = (*(u32 *)&cam->unkC00[14] >> 8) | 0x3F000000;
         D_089CC000++;
-        *D_089CC000 = (*(u32 *)(cam + 0xC3C) >> 8) | 0x3F000000;
+        *D_089CC000 = (*(u32 *)&cam->unkC00[15] >> 8) | 0x3F000000;
         D_089CC000++;
     }
     *D_089CC000 = 0x4A000000;

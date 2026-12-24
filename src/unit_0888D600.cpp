@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_camera.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
 
@@ -10,13 +11,13 @@ typedef unsigned char u8;
 
 extern "C" {
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CBBEC *D_089CBBEC;
 extern s32 func_08830F74(Unk089CBBEC *);
 extern s32 func_0888D708(char *);
 
 u8 func_0888D600(char *arg0) {
-    UnkObj_A *p = (UnkObj_A *)*(char **)(D_089CBBE4 + 0xA84);
+    UnkObj_A *p = D_089CBBE4->unkA84;
     u8 kind;
 
     if (D_089CBBEC->unk554 != 0) {

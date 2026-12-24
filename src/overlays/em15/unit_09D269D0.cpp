@@ -1,6 +1,7 @@
 /* unit_09D269D0: module em15 (ULES01213)
  * Bounds (hypothesis): one function, func_09D269D0_em15.
  */
+#include "unk_camera.h"
 #pragma exceptions off
 #pragma optimize_for_size off
 typedef int s32;
@@ -59,13 +60,13 @@ struct Obj {
 };
 
 extern "C" {
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 
 void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
 void func_08865E40(Obj *o);
 void func_09AC8CF8(Obj *o, s32 *q);
 u8 func_08864348(float, char *, s32);
-void func_08812F90(char *arg0, s32 arg1, Obj *arg2);
+void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, Obj *arg2);
 void func_09D27C00_em15(Obj *o);
 void func_09D1EBE8_em15(Obj *p);
 

@@ -1,3 +1,4 @@
+#include "unk_camera.h"
 #include "unk_quest.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -74,7 +75,7 @@ struct VObj {
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C7C *D_08A62C7C;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_09A4F060;
 extern u16 D_09CE4808[];
 extern u16 D_09CE5008[];
@@ -96,7 +97,7 @@ extern void func_09AD7668(VObj *p);
 extern void func_09AD8550(VObj *p);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern s32 func_0886A30C(Unk08A62C7C *, s32);
-extern void func_08813B3C(char *, VObj *);
+extern void func_08813B3C(Unk089CBBE4 *, VObj *);
 extern void func_09AD8278(VObj *p);
 extern void func_09AD8248(VObj *p);
 extern void func_09D2C380_em54(VObj *p);

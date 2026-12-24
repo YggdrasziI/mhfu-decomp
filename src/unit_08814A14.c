@@ -6,7 +6,7 @@
  * the block (hypothesis on the purpose; layout from the offsets used).
  * Speed setting: the last loop is unrolled by 8 in the original.
  */
-
+#include "unk_camera.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -32,7 +32,7 @@ typedef struct Blk {
     Sub sub[1];
 } Blk;
 
-void func_08814A14(char *arg0, char *arg1) {
+void func_08814A14(Unk089CBBE4 *arg0, char *arg1) {
     Blk *p;
     s32 n;
     Ent *e;
@@ -41,10 +41,10 @@ void func_08814A14(char *arg0, char *arg1) {
     s32 i;
 
     if (arg1 == 0) {
-        *(char **)(arg0 + 0xAAC) = 0;
+        *(char **)&arg0->unkAAC = 0;
         return;
     }
-    *(char **)(arg0 + 0xAAC) = arg1;
+    *(char **)&arg0->unkAAC = arg1;
     p = (Blk *)(arg1 + 0x30);
     *(Blk **)(arg1 + 0x28) = p;
     for (n = *(u16 *)(arg1 + 2); n > 0; n--) {

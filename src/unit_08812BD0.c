@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_camera.h"
 
 typedef unsigned char u8;
 typedef signed char s8;
@@ -9,10 +10,10 @@ typedef short s16;
 typedef int s32;
 
 extern s8 func_08815024(char *);
-extern void func_088868AC(char *, u8);
+extern void func_088868AC(Unk089CBBE4_B0 *, u8);
 extern void func_08814D84(char *);
 extern s32 func_08815108(char *, u8 *, s32);
-extern void func_08886B2C(char *);
+extern void func_08886B2C(Unk089CBBE4_B0 *);
 extern void func_08814E18(char *);
 extern void func_08815384(char *);
 
@@ -40,7 +41,7 @@ void func_08812BD0(char *p) {
         }
         *(u8 *)(p + 0xA8C) = *(u8 *)(p + 0xA8D);
         for (i = 0, e = p; i < 6; i++, e += 0x1A0) {
-            func_088868AC(e + 0xB0, i);
+            func_088868AC((Unk089CBBE4_B0 *)(e + 0xB0), i);
         }
         *(s16 *)(p + 0xA74) = 0;
         *(s16 *)(p + 0xA72) = 0;
@@ -75,7 +76,7 @@ void func_08812BD0(char *p) {
         break;
     }
     for (i = 0, e = p; i < 6; i++, e += 0x1A0) {
-        func_08886B2C(e + 0xB0);
+        func_08886B2C((Unk089CBBE4_B0 *)(e + 0xB0));
     }
     func_08814E18(p);
     *(u8 *)(p + 0xA81) = 0;

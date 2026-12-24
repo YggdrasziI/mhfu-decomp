@@ -2,13 +2,14 @@
  *
  * Bounds (hypothesis): 2 small functions between code still in assembly.
  */
+#include "unk_camera.h"
 
 typedef unsigned char u8;
 
-u8 func_08813E10(char *arg0) {
-    return *(u8 *)(arg0 + 0x9BE);
+u8 func_08813E10(Unk089CBBE4 *arg0) {
+    return arg0->unkB0[5].unkEE;
 }
 
-u8 func_08813E18(char *arg0) {
-    return *(u8 *)(arg0 + 0xA0A);
+u8 func_08813E18(Unk089CBBE4 *arg0) {
+    return arg0->unkB0[5].unk13A;
 }

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_camera.h"
 #include "unk_game.h"
 
 /* func_08814D84: copies four 16-bit values from the D_08A62C68 block to
@@ -20,17 +21,17 @@ extern u16 D_08A62C78;
 extern u16 D_08A62C7A;
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 
-void func_08814D84(char *arg0) {
-    if ((u8)func_0884FA5C(D_089CC438, 1) == 1 || *(u8 *)(*(char **)(arg0 + 0xA84) + 0x552) != 0) {
-        *(u16 *)(arg0 + 0xA74) = 0;
-        *(u16 *)(arg0 + 0xA72) = 0;
-        *(u16 *)(arg0 + 0xA70) = 0;
-        *(u16 *)(arg0 + 0xA78) = 0;
-        *(u16 *)(arg0 + 0xA76) = 0;
+void func_08814D84(Unk089CBBE4 *arg0) {
+    if ((u8)func_0884FA5C(D_089CC438, 1) == 1 || arg0->unkA84->unk552 != 0) {
+        arg0->unkA74 = 0;
+        arg0->unkA72 = 0;
+        arg0->unkA70 = 0;
+        arg0->unkA78 = 0;
+        arg0->unkA76 = 0;
     } else {
-        *(u16 *)(arg0 + 0xA70) = D_08A62C68;
-        *(u16 *)(arg0 + 0xA72) = D_08A62C6C;
-        *(u16 *)(arg0 + 0xA76) = D_08A62C78;
-        *(u16 *)(arg0 + 0xA78) = D_08A62C7A;
+        arg0->unkA70 = D_08A62C68;
+        arg0->unkA72 = D_08A62C6C;
+        arg0->unkA76 = D_08A62C78;
+        arg0->unkA78 = D_08A62C7A;
     }
 }

@@ -2,29 +2,30 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_camera.h"
 
 typedef int s32;
 typedef unsigned char u8;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 
 extern void func_0888E324(char *, s32);
 
 void func_0888E350(char *arg0, char *arg1) {
-    char *g = D_089CBBE4;
+    Unk089CBBE4 *g = D_089CBBE4;
     s32 v;
     u8 *p;
     u8 key;
     s32 i;
 
-    if (*(u8 *)(g + 0xA8B) == 0) {
+    if (g->unkA8B == 0) {
         return;
     }
     v = 0xF;
     if (arg1 != 0) {
         p = *(u8 **)(arg1 + 0x1C);
         if (p != 0) {
-            key = *(u8 *)(g + 0xA94);
+            key = g->unkA94;
             i = 0x10;
             do {
                 if (p[0] == key) {

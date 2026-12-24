@@ -1,6 +1,7 @@
 /* unit_09A6AFE0: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6AFE0_arcade_task.
  */
+#include "unk_camera.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -15,13 +16,13 @@ typedef struct {
 } __attribute__((aligned(16))) Vec;
 
 extern s32 D_09A4F0C4;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Vec D_09A6E910_arcade_task[];
 extern Vec D_09A6E8F0_arcade_task[];
 extern f32 D_09A6E930_arcade_task;
 
 extern char *func_088DCEBC(s32, s32);
-extern void func_088158D8(char *, f32 *, f32 *, f32);
+extern void func_088158D8(Unk089CBBE4 *, f32 *, f32 *, f32);
 
 static inline void vec_add(Vec *b, Vec *a, Vec *dst) {
     asm {

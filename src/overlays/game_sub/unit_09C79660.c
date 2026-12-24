@@ -14,6 +14,7 @@
  * func_088522CC after setting them; `k = 1` before vec_scale; in the kind 2
  * record case 1 the mode is computed first.
  */
+#include "unk_camera.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -75,7 +76,7 @@ typedef struct Obj2 {
 } Obj2;
 
 extern u32 *D_089CC000;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern char D_09CEBCB8_game_sub[];
 extern char D_09CEC078_game_sub[];
@@ -267,7 +268,7 @@ void func_09C79660_game_sub(Obj *o, Obj2 *a1) {
         break;
     }
     func_08861E9C(&scale, &rot, &a1->pos, order, &m);
-    mul33(&m, &m, D_089CBBE4 + 0xC80);
+    mul33(&m, &m, (char *)D_089CBBE4->unkC80);
     func_08861D7C(o->mdl, o->unk30, &m, mode, k, col);
     GE_PUT(0x4A000000);
     GE_PUT(0x4B000000);

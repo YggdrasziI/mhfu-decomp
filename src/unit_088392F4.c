@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_camera.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 #include "unk_objects.h"
@@ -18,14 +19,14 @@ extern char *D_08A631A8;
 extern s32 D_09B23A98;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09CFBBC8;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern u16 D_09B05300[];
 extern s32 D_09B22D70;
 
 extern s32 func_09C1C108(s32);
 extern void func_08890DE8(char *, s8, u8);
 extern char *func_09ADC408(s32, s32);
-extern void func_08814674(char *, float *, float *);
+extern void func_08814674(Unk089CBBE4 *, float *, float *);
 extern char *func_09A7B790(s32, u16);
 extern s32 func_08890E48(char *, char *);
 extern void func_0889198C(char *, s16, s16, s32, s32, char *, s16, s16);

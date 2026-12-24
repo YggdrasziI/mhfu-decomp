@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AEBC10_game_task.
  */
+#include "unk_camera.h"
 
 /* func_09AEBC10_game_task (game_task.ovl, ULES01213): steps the byte state
  * at 0x1D5 (states 0 to 3) with a flag argument; states 2 and 3 snap the
@@ -64,14 +65,14 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 
 void func_08865E40(Obj *p);
 void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
 void func_09AC8CF8_game_task(Obj *o, IVec *ang);
 void func_09AC8DE0_game_task(Obj *o, IVec *ang);
 void func_09AF18D8_game_task(Obj *o, f32 f);
-void func_08812F90(char *arg0, s32 arg1, Obj *arg2);
+void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, Obj *arg2);
 
 void func_09AEBC10_game_task(Obj *p, s32 flag) {
     Sub *sub;

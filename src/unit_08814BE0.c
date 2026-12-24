@@ -5,6 +5,7 @@
  * p + 0x30 is a local (u8 *q) declared right after p and used for the byte
  * stores at 0x30-0x35; it gives the a2 register and the 0x24/0x28 order.
  */
+#include "unk_camera.h"
 
 typedef unsigned char u8;
 typedef short s16;
@@ -32,8 +33,8 @@ extern f32 D_08933B88;
 extern f32 D_08933B90;
 extern f32 D_08933B98;
 
-void func_08814BE0(char *arg0) {
-    char *p = *(char **)(arg0 + 0xAAC);
+void func_08814BE0(Unk089CBBE4 *arg0) {
+    char *p = ((char *)arg0->unkAAC);
     u8 *q = (u8 *)p + 0x30;
 
     *(s16 *)(p + 0x0) = 0x102;
@@ -87,5 +88,5 @@ void func_08814BE0(char *arg0) {
     *(s32 *)(p + 0x58) = 0;
     *(s16 *)(p + 0x5E) = 0;
     *(s16 *)(p + 0x5C) = 0;
-    *(char **)(arg0 + 0xAAC) = p;
+    *(char **)&arg0->unkAAC = p;
 }

@@ -1,4 +1,5 @@
 /* func_09D214D8_em02 (em02.ovl, ULES01213) */
+#include "unk_camera.h"
 #pragma exceptions off
 #pragma optimize_for_size off
 
@@ -42,12 +43,12 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
 void func_08865E40(Obj *o);
 void func_08865A64(Obj *o, s32 a);
 void func_09AC8CF8(Obj *o, char *q);
-void func_08812F90(char *arg0, s32 arg1, Obj *arg2);
+void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, Obj *arg2);
 
 void func_09D214D8_em02(Obj *o) {
     char *sub = (char *)o + 0x790;

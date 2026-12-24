@@ -1,6 +1,7 @@
 /* unit_09D26710: module em17 (ULES01213)
  * Bounds (hypothesis): one function, func_09D26710_em17.
  */
+#include "unk_camera.h"
 #include "unk_quest.h"
 #pragma exceptions off
 
@@ -57,13 +58,13 @@ struct Obj {
 
 extern "C" {
 extern Unk08A62C7C *D_08A62C7C;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 
 void func_09AC92B0(Obj *o, s32 a, s32 b);
 void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
 void func_0886AB7C(Unk08A62C7C *, Obj *o);
 u8 func_08864348(float, char *, s32);
-void func_08812F90(char *arg0, s32 arg1, Obj *arg2);
+void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, Obj *arg2);
 s32 func_09AC93D8(Obj *o);
 s32 func_09AC9558(Obj *o);
 u8 func_0886A3AC(Unk08A62C7C *, Obj *o);

@@ -13,6 +13,7 @@
  * goes through a local; h36 += (s32)h38 for the load order.
  * Structure and member names are hypotheses read from the code.
  */
+#include "unk_camera.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -137,7 +138,7 @@ static inline bool is_clear(Obj *o) {
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern s16 D_09CEC118_game_sub[];
 extern s16 D_09CEC130_game_sub[];
 extern s16 D_09CEC148_game_sub[];
@@ -280,7 +281,7 @@ void func_09C7A3B0_game_sub(Obj *o) {
             e->h36 += (s32)e->h38;
             e->pos.y += 60.0f / (f32)dur;
             tmp.z = 10.0f * (f32)i;
-            vec_xform((Mtx *)(D_089CBBE4 + 0xC80), &tmp);
+            vec_xform((Mtx *)D_089CBBE4->unkC80, &tmp);
             break;
         case 2:
             kk = D_09CEC0A8_game_sub[k];
@@ -311,7 +312,7 @@ void func_09C7A3B0_game_sub(Obj *o) {
             tmp.x = 0.0f;
             tmp.y = 0.0f;
             tmp.z = 20.0f - 5.0f * (f32)i;
-            vec_xform((Mtx *)(D_089CBBE4 + 0xC80), &tmp);
+            vec_xform((Mtx *)D_089CBBE4->unkC80, &tmp);
             break;
         }
         if (e->child != 0) {

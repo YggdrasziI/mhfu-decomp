@@ -17,6 +17,7 @@
  * temporaries); func_09AB37A8 takes &o->v220 (left in a1 by the copy);
  * the spawn flag is a u8 so that the constant 1 is not propagated from it.
  */
+#include "unk_camera.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -209,7 +210,7 @@ DEFINE_STOP(4)
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_08A631A0;
 extern Game **D_09A4F060;
 extern char *D_09C121B0;
@@ -647,14 +648,14 @@ void func_09C771A8_game_sub(Obj *o) {
                     tmp.y = 0.0f;
                     tmp.z = 0.0f;
                 }
-                vec_xform((Mtx *)(D_089CBBE4 + 0xC80), &tmp, &tmp);
+                vec_xform((Mtx *)D_089CBBE4->unkC80, &tmp, &tmp);
                 e->child->pos.x += tmp.x;
                 e->child->pos.y += tmp.y;
                 e->child->pos.z += tmp.z;
                 break;
             case 1:
                 vec_copy(&o->pos, &e->child->pos);
-                vec_xform((Mtx *)(D_089CBBE4 + 0xC80), &e->v10, &tmp);
+                vec_xform((Mtx *)D_089CBBE4->unkC80, &e->v10, &tmp);
                 e->child->pos.x += tmp.x;
                 e->child->pos.y += tmp.y;
                 e->child->pos.z += tmp.z;
@@ -682,7 +683,7 @@ void func_09C771A8_game_sub(Obj *o) {
                 tmp.x = 0.0f;
                 tmp.y = 0.0f;
                 tmp.z = 10.0f + (15.0f - 5.0f * (f32)i);
-                vec_xform((Mtx *)(D_089CBBE4 + 0xC80), &tmp, &tmp);
+                vec_xform((Mtx *)D_089CBBE4->unkC80, &tmp, &tmp);
                 e->child->pos.x += tmp.x;
                 e->child->pos.y += tmp.y;
                 e->child->pos.z += tmp.z;
@@ -690,7 +691,7 @@ void func_09C771A8_game_sub(Obj *o) {
             case 8:
                 e->v10.y = e->v10.y + e->f2C;
                 { s32 d = e->h38; e->h36 += d; }
-                vec_xform((Mtx *)(D_089CBBE4 + 0xC80), &e->v10, &tmp);
+                vec_xform((Mtx *)D_089CBBE4->unkC80, &e->v10, &tmp);
                 e->child->pos.x = o->pos.x + tmp.x;
                 e->child->pos.y = o->pos.y + tmp.y;
                 e->child->pos.z = o->pos.z + tmp.z;
@@ -700,7 +701,7 @@ void func_09C771A8_game_sub(Obj *o) {
                 tmp.x = 0.0f;
                 tmp.y = 0.0f;
                 tmp.z = (f32)(i * 5 + 25);
-                vec_xform((Mtx *)(D_089CBBE4 + 0xC80), &tmp, &tmp);
+                vec_xform((Mtx *)D_089CBBE4->unkC80, &tmp, &tmp);
                 e->child->pos.x = o->pos.x + tmp.x;
                 e->child->pos.y = o->pos.y + tmp.y;
                 e->child->pos.z = o->pos.z + tmp.z;

@@ -1,7 +1,7 @@
 /* unit_09BB44A0: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BB44A0_game_task.
  */
-
+#include "unk_camera.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -54,12 +54,12 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern void func_09A6F4C0_game_task(Obj *, s32, s16, s16);
 extern void func_088D5C74(Obj *, s32, s32, s32);
 extern u8 func_08864408(f32, char *, s32);
 extern void func_09A677F8_game_task(Obj *, s32, s32, s32);
-extern void func_08812F90(char *, s32, Obj *);
+extern void func_08812F90(Unk089CBBE4 *, s32, Obj *);
 
 static inline s32 in_range(char *anim, f32 from, f32 to) {
     if (func_08864408(from, anim, 0) != 0 && func_08864408(to, anim, 0) == 0) {

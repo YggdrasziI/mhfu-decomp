@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_camera.h"
 
 typedef int s32;
 typedef short s16;
@@ -13,7 +14,7 @@ typedef struct {
     s16 unk36;
 } Sub0xA0;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_09D1A060;
 extern float func_09C3DA00(char *, u8 *);
 
@@ -24,7 +25,7 @@ s32 func_0888D734(char *arg0) {
     float r;
 
     b = (Sub0xA0 *)(arg0 + 0xA0);
-    p = *(u8 **)(D_089CBBE4 + 0xA84);
+    p = ((u8 *)D_089CBBE4->unkA84);
     if (p[0x298] == 2) {
         b->unk35 = 0;
         return 0;

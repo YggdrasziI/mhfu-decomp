@@ -4,6 +4,7 @@
  * Owns its jump tables at 0x09CF9A08 and 0x09CF9A40 (14 words each) and
  * sixteen pointers to virtual members at 0x09CE6EB8-0x09CE6FB4.
  */
+#include "unk_camera.h"
 #include "unk_game.h"
 
 /* func_09C5D9E8_game_sub (game_sub.ovl, ULES01213)
@@ -165,7 +166,7 @@ static inline bool is_clear(Obj *o) {
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_08A631A0;
 extern s32 D_08A62D8C;
 extern s8 D_089AA1C8[];
@@ -387,7 +388,7 @@ void func_09C5D9E8_game_sub(Obj *o) {
                 v.x = 0.0f;
                 v.y = 0.0f;
                 v.z = 20.0f;
-                vec_xform((Mtx *)(D_089CBBE4 + 0xC80), &v);
+                vec_xform((Mtx *)D_089CBBE4->unkC80, &v);
             } else {
                 e->pos.y -= 50.0f / len;
             }

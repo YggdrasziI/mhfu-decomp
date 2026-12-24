@@ -1,6 +1,7 @@
 /* unit_09C867C0: 0x09C867C0-0x09C87634, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C867C0_game_sub.
  */
+#include "unk_camera.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -247,7 +248,7 @@ static inline void finish2(Obj *o) {
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern s16 D_09CEEE10_game_sub[];
 extern s16 D_09CEEE30_game_sub[];
 extern s16 D_09CEEE50_game_sub[];
@@ -435,7 +436,7 @@ void func_09C867C0_game_sub(Obj *o) {
                 tmp2.x = 0.0f;
                 tmp2.y = 0.0f;
                 tmp2.z = (f32)(-5 * i);
-                vec_xform((Mtx *)(D_089CBBE4 + 0xC80), &tmp2);
+                vec_xform((Mtx *)D_089CBBE4->unkC80, &tmp2);
                 tmp.x += tmp2.x;
                 tmp.y += tmp2.y;
                 tmp.z += tmp2.z;
@@ -495,7 +496,7 @@ void func_09C867C0_game_sub(Obj *o) {
                     tmp.x = 0.0f;
                     tmp.y = 0.0f;
                     tmp.z = 30.0f;
-                    vec_xform((Mtx *)(D_089CBBE4 + 0xC80), &tmp);
+                    vec_xform((Mtx *)D_089CBBE4->unkC80, &tmp);
                     e->child->pos.x = e->v20.x + tmp.x;
                     e->child->pos.y = e->v20.y + tmp.y;
                     e->child->pos.z = e->v20.z + tmp.z;

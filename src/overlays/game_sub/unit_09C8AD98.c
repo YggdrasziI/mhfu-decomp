@@ -1,6 +1,7 @@
 /* unit_09C8AD98: 0x09C8AD98-0x09C8C914, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C8AD98_game_sub.
  */
+#include "unk_camera.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 
@@ -91,7 +92,7 @@ typedef struct Obj2 {
 } Obj2;
 
 extern u32 *D_089CC000;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern char *D_09A4F0D0;
 extern Unk09D19760 *D_09D19760_game_sub;
@@ -246,7 +247,7 @@ void func_09C8AD98_game_sub(Obj *o, Obj2 *a1) {
         scale.z = p->s * p->v.z;
         rot.z = ANG(p->ang);
         func_08861E9C(&scale, &rot, &a1->pos, 3, &m);
-        mul33(&m, &m, D_089CBBE4 + 0xC80);
+        mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         if (o->kind == 14) {
             mode = 0x23;
         } else {
@@ -275,7 +276,7 @@ void func_09C8AD98_game_sub(Obj *o, Obj2 *a1) {
         if (o->kind == 3 || (s32)((*(u32 *)((char *)o + 0x2E0) & 1) != 0) == 1) {
             rot_y(&m, 3.1415927f);
         }
-        mul33(&m, &m, D_089CBBE4 + 0xC80);
+        mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         if (p->flag == 0) {
             mode = 0x4A;
             col.c.b3 = (u32)(255.0f * alpha * p->a);
@@ -289,7 +290,7 @@ void func_09C8AD98_game_sub(Obj *o, Obj2 *a1) {
     case 5:
         rot.z = ANG(p->ang);
         func_08861E9C(&p->v, &rot, &a1->pos, 3, &m);
-        mul33(&m, &m, D_089CBBE4 + 0xC80);
+        mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         if (p->flag == 0) {
             mode = 0x4A;
             col.c.b3 = (u32)(255.0f * alpha * p->a);
@@ -307,7 +308,7 @@ void func_09C8AD98_game_sub(Obj *o, Obj2 *a1) {
         scale.y = p->s * p->v.y;
         scale.z = p->s * p->v.z;
         func_08861E9C(&scale, &rot, &a1->pos, 3, &m);
-        mul33(&m, &m, D_089CBBE4 + 0xC80);
+        mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         func_08861C7C(mdl, tex, &m, 0x55, k, (u32)(255.0f * p->a));
         break;
     case 7:
@@ -326,7 +327,7 @@ void func_09C8AD98_game_sub(Obj *o, Obj2 *a1) {
         scale.z = p->s * p->v.z;
         rot.z = ANG(p->ang);
         func_08861E9C(&scale, &rot, &a1->pos, 3, &m);
-        mul33(&m, &m, D_089CBBE4 + 0xC80);
+        mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         if (p->flag == 0) {
             col.c.b3 = (u32)(255.0f * alpha * p->a);
             func_08861D7C(mdl, tex, &m, 0x4A, k, col);
@@ -354,7 +355,7 @@ void func_09C8AD98_game_sub(Obj *o, Obj2 *a1) {
             rot.y = 3.1415927f;
         }
         func_08861E9C(&scale, &rot, &a1->pos, 2, &m);
-        mul33(&m, &m, D_089CBBE4 + 0xC80);
+        mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         func_08861C7C(mdl, tex, &m, 0x24, k, (u32)(255.0f * p->a));
         break;
     case 21:
@@ -363,7 +364,7 @@ void func_09C8AD98_game_sub(Obj *o, Obj2 *a1) {
         scale.z = p->s * p->v.z;
         rot.z = ANG(p->ang);
         func_08861E9C(&scale, &rot, &a1->pos, 3, &m);
-        mul33(&m, &m, D_089CBBE4 + 0xC80);
+        mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         if (o->b2B != 1) {
             keys = D_09CF1538_game_sub;
         } else {
@@ -383,7 +384,7 @@ void func_09C8AD98_game_sub(Obj *o, Obj2 *a1) {
         }
         rot.z = ANG(p->ang);
         func_08861E9C(&scale, &rot, &a1->pos, 3, &m);
-        mul33(&m, &m, D_089CBBE4 + 0xC80);
+        mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         switch (o->b2A) {
         case 1:
         case 0xB:
@@ -484,7 +485,7 @@ void func_09C8AD98_game_sub(Obj *o, Obj2 *a1) {
         }
         rot.z = ANG(p->ang);
         func_08861E9C(&scale, &rot, &a1->pos, 3, &m);
-        mul33(&m, &m, D_089CBBE4 + 0xC80);
+        mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         switch (o->b2A) {
         case 1:
         case 0x2A:
@@ -610,7 +611,7 @@ void func_09C8AD98_game_sub(Obj *o, Obj2 *a1) {
         scale.z = p->s * p->v.z;
         rot.z = ANG(p->ang);
         func_08861E9C(&scale, &rot, &a1->pos, 3, &m);
-        mul33(&m, &m, D_089CBBE4 + 0xC80);
+        mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         func_088522CC(D_089CC438, D_09CF1D38_game_sub[o->b2B], p->key, &col);
         func_08861D7C(mdl, tex, &m, 0x4A, k, col);
         break;
@@ -627,7 +628,7 @@ void func_09C8AD98_game_sub(Obj *o, Obj2 *a1) {
         vec_scale_q(&p->v, p->s, &scale);
         rot.z = ANG(p->ang);
         func_08861E9C(&scale, &rot, &a1->pos, 3, &m);
-        mul33(&m, &m, D_089CBBE4 + 0xC80);
+        mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         func_088522CC(D_089CC438, D_09CF1E68_game_sub, p->key, &col);
         func_08861D7C(mdl, tex, &m, 0x4A, k, col);
         break;

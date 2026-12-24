@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C69968_game_sub.
  */
+#include "unk_camera.h"
 #include "unk_nodes.h"
 
 /* func_09C69968_game_sub (game_sub.ovl, ULES01213)
@@ -76,7 +77,7 @@ typedef struct Obj2 {
     u8 idx;
 } Obj2;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09D19760 *D_09D19760_game_sub;
 
 extern void func_09C34320_game_sub(Unk09D19760 *unused, Col *out);
@@ -131,6 +132,6 @@ void func_09C69968_game_sub(Obj *arg0, Obj2 *arg1) {
         break;
     }
     func_08861E9C(&scale, &rot, &arg1->pos, order, &m);
-    mul33(&m, &m, D_089CBBE4 + 0xC80);
+    mul33(&m, &m, (char *)D_089CBBE4->unkC80);
     func_08861D7C(arg0->mdl, arg0->unk30, &m, mode, k, col);
 }

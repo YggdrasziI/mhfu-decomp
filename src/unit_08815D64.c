@@ -2,19 +2,20 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_camera.h"
 
-void func_08815D64(char *arg0, float *arg1, float *arg2, float arg3) {
+void func_08815D64(Unk089CBBE4 *arg0, float *arg1, float *arg2, float arg3) {
     float *p;
     float *q;
-    p = (float *)(arg0 + 0x20);
+    p = arg0->unk20;
     asm {
         lv.q C000, 0(arg1)
         sv.q C000, 0(p)
     }
-    q = (float *)(arg0 + 0x30);
+    q = arg0->unk30;
     asm {
         lv.q C000, 0(arg2)
         sv.q C000, 0(q)
     }
-    *(float *)(arg0 + 0xA8) = arg3;
+    arg0->unkA8 = arg3;
 }

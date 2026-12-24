@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CBDF08_game_sub.
  */
-
+#include "unk_camera.h"
 #pragma optimize_for_size off
 /* func_09CBDF08_game_sub (game_sub.ovl, ULES01213)
  *
@@ -50,7 +50,7 @@ typedef struct Obj {
 } Obj;
 
 extern u32 *D_089CC000;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 
 extern void func_08862354(Mtx *, char *);
 extern void func_08862800(char *, s32, u8, u8, u8);
@@ -159,7 +159,7 @@ void func_09CBDF08_game_sub(Obj *o) {
         rot_y2(&m, o->h4E, o->h3A);
     }
     if (o->flags & 0x20) {
-        mul33(&m, &m, D_089CBBE4 + 0xCC0);
+        mul33(&m, &m, (char *)D_089CBBE4->unkCC0);
     }
     func_08862354(&m, o->mdl + 0x10);
     if (o->flags & 0x4) {

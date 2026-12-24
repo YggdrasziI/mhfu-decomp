@@ -8,6 +8,7 @@
  * (func_09D27368_em01). C++ for the virtual calls; the functions first written
  * in C compile the same way.
  */
+#include "unk_camera.h"
 #include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -251,14 +252,14 @@ struct Obj_09D26FB8 {
 
 extern "C" {
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern Unk09C18FD0 *D_09C18FD0;
 extern Rec D_09CDEF40[];
 extern char D_09D355A0_em01[];
 
-void func_08812F90(char *arg0, s32 arg1, UnkObj_A *arg2);
+void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, UnkObj_A *arg2);
 u8 func_08864348(char *, s32, f32);
 u8 func_08864408(char *, s32, f32);
 void func_08865A64(UnkObj_A *, s32);

@@ -1,6 +1,7 @@
 /* unit_09D1DD90: module em58 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1DD90_em58.
  */
+#include "unk_camera.h"
 #include "unk_objects.h"
 
 /*
@@ -14,9 +15,9 @@ typedef signed char s8;
 typedef int s32;
 typedef float f32;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 
-extern void func_08813024(char *, s32, UnkObj_A *, s8);
+extern void func_08813024(Unk089CBBE4 *, s32, UnkObj_A *, s8);
 extern u8 func_08864348(char *, s32, f32);
 extern u8 func_08864408(char *, s32, f32);
 extern void func_08865E40(UnkObj_A *);

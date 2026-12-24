@@ -1,6 +1,7 @@
 /* unit_09D20FE8: module em58 (ULES01213)
  * Bounds (hypothesis): one function, func_09D20FE8_em58.
  */
+#include "unk_camera.h"
 #include "unk_objects.h"
 
 /* func_09D20FE8_em58 (em58.ovl, ULES01213) */
@@ -23,9 +24,9 @@ extern s32 func_08866284(UnkObj_A *);
 extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 extern void func_09C58D68(char *, s32, s32, s32, Vec *, f32);
 extern void func_09C6F590(UnkObj_A *, Vec *, s32, f32);
-extern void func_08813024(char *, s32, UnkObj_A *, s8);
+extern void func_08813024(Unk089CBBE4 *, s32, UnkObj_A *, s8);
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 
 static inline s32 func_test(u16 id) {
     if (id == 0xFFFF) {

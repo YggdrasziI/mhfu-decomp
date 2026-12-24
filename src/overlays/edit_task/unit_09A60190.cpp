@@ -1,6 +1,7 @@
 /* unit_09A60190: module edit_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A60190_edit_task.
  */
+#include "unk_camera.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -34,7 +35,7 @@ typedef struct {
 
 extern "C" {
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CBBEC *D_089CBBEC;
 extern char *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
@@ -93,7 +94,7 @@ extern "C" void func_09A60190_edit_task(char *arg0) {
     char *dst = (char *)D_089CC438->unk30;
     s32 i;
 
-    func_08815964(D_089CBBE4);
+    func_08815964((char *)D_089CBBE4);
     switch (STATE(arg0)) {
     case 0:
         func_09A62DF0_edit_task(arg0);

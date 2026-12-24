@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_camera.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -19,18 +20,18 @@ typedef struct {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern s32 D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F06C;
 extern s32 D_09A4F0C4;
 extern s32 D_08A62D84;
 
-extern void func_088140C4(s32, Vec *);
-extern void func_088140E4(s32, Vec *);
+extern void func_088140C4(Unk089CBBE4 *, Vec *);
+extern void func_088140E4(Unk089CBBE4 *, Vec *);
 extern s32 func_088CDCF4(s32);
-extern s32 func_08813F04(s32);
-extern s32 func_08813E90(s32);
-extern s32 func_08813E20(s32);
+extern s32 func_08813F04(Unk089CBBE4 *);
+extern s32 func_08813E90(Unk089CBBE4 *);
+extern s32 func_08813E20(Unk089CBBE4 *);
 extern s32 func_0887FBBC(s32);
 extern char *func_088DCEBC(s32, s32);
 extern s32 func_08865C88(UnkObj_A *, s32);

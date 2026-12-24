@@ -6,6 +6,7 @@
  * same file. Each function's types live in a namespace of its own and its
  * pragmas are scoped with push/pop.
  */
+#include "unk_camera.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 
@@ -1648,7 +1649,7 @@ typedef struct Obj2 {
 } Obj2;
 
 extern u32 *D_089CC000;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09D19760 *D_09D19760_game_sub;
 extern char *D_09A4F0D0;
 
@@ -1947,7 +1948,7 @@ void func_09CA2870_game_sub(Obj *o, Obj2 *a1) {
                 GE_PUT((*(u32 *)&fb >> 8) | 0x4B000000);
                 break;
             default:
-                mul33(&m, &m, (Mtx *)(D_089CBBE4 + 0xC80));
+                mul33(&m, &m, (Mtx *)D_089CBBE4->unkC80);
                 fb2 = 0.25f * (f32)((p->h2 % 15) & 3);
                 fb = 0.25f * (f32)((p->h2 % 15) >> 2);
                 GE_PUT((*(u32 *)&fb2 >> 8) | 0x4A000000);
@@ -1956,7 +1957,7 @@ void func_09CA2870_game_sub(Obj *o, Obj2 *a1) {
                 break;
             }
         } else {
-            mul33(&m, &m, (Mtx *)(D_089CBBE4 + 0xC80));
+            mul33(&m, &m, (Mtx *)D_089CBBE4->unkC80);
             mode = 1;
         }
         break;
@@ -2113,7 +2114,7 @@ typedef struct Obj2 {
 } Obj2;
 
 extern u32 *D_089CC000;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_09A4F0D0;
 extern Unk09D19760 *D_09D19760_game_sub;
 extern u16 *D_09CF5D28_game_sub[];
@@ -2664,10 +2665,10 @@ void func_09CA3938_game_sub(Obj *arg0, Obj2 *arg1) {
     case 0:
         break;
     case 1:
-        mul33(&m, &m, D_089CBBE4 + 0xC80);
+        mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         break;
     case 2:
-        mul33(&m, &m, D_089CBBE4 + 0xCC0);
+        mul33(&m, &m, (char *)D_089CBBE4->unkCC0);
         break;
     }
     *D_089CC000 = 0xE7000001;

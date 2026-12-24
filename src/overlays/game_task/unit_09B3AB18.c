@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B3AB18_game_task, which owns the
  * jump table jtbl_09C0ECA0_game_task (9 entries, .rodata).
  */
+#include "unk_camera.h"
 #include "unk_nodes.h"
 #include "unk_objects.h"
 
@@ -14,7 +15,7 @@ typedef float f32;
 #pragma optimize_for_size off
 
 extern Unk09C18FD0 *D_09C18FD0_game_task;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 
 extern u8 func_09B31D38_game_task(UnkObj_A *p);
 extern void func_09B31A10_game_task(UnkObj_A *p, s32 a1, s32 a2);
@@ -26,7 +27,7 @@ extern void func_09AC8DE0_game_task(UnkObj_A *, char *);
 extern void func_09AD9860_game_task(UnkObj_A *s, f32 a, f32 b, u16 flags);
 extern s32 func_09AD9B50_game_task(UnkObj_A *, u16, u8);
 extern void func_09B653C8_game_task(Unk09C18FD0 *, UnkObj_A *, s32);
-extern void func_08812F90(char *arg0, s32 arg1, UnkObj_A *arg2);
+extern void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, UnkObj_A *arg2);
 extern void func_09AB0020_game_task(UnkObj_A *ent, char *v);
 
 void func_09B3AB18_game_task(UnkObj_A *p) {

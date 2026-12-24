@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CBDA88_game_sub.
  */
+#include "unk_camera.h"
 #include "unk_game.h"
 
 /* func_09CBDA88_game_sub (game_sub.ovl, ULES01213), 0x09CBDA88-0x09CBDDB8.
@@ -35,7 +36,7 @@ typedef struct {
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern char **D_09A4F060;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 
 extern char *func_088DCEBC(s32, s32);
 extern s32 func_09C366C0_game_sub(f32 *a, f32 *b, f32 r, f32 hi, f32 lo);
@@ -83,7 +84,7 @@ static inline f32 dot_row2(Vec *a) {
     Vec *pb;
     pr = &r;
     pa = a;
-    pb = (Vec *)(D_089CBBE4 + 0xC80) + 2;
+    pb = (Vec *)D_089CBBE4->unkC80 + 2;
     asm {
         lv.q C000, 0(pa)
         lv.q C010, 0(pb)
@@ -143,7 +144,7 @@ void func_09CBDA88_game_sub(char *o) {
     } else {
         char *p = *D_09A4F060;
         vec_set(&v, *(f32 *)(p + 0x3A4), *(f32 *)(p + 0x3A8), *(f32 *)(p + 0x3AC), 0.0f);
-        { Vec *base = (Vec *)(D_089CBBE4 + 0xC80); vec_sub(&d, &v, base + 3); }
+        { Vec *base = (Vec *)D_089CBBE4->unkC80; vec_sub(&d, &v, base + 3); }
         len = vec_len(&d);
         if (len < 0.001f) {
             ang = 0;
@@ -164,6 +165,6 @@ void func_09CBDA88_game_sub(char *o) {
             }
         }
     }
-    { f32 s = -40.0f; Vec *base = (Vec *)(D_089CBBE4 + 0xC80); vec_scale((Vec *)(o + 0x40), base + 2, s); }
-    { Vec *base = (Vec *)(D_089CBBE4 + 0xC80); vec_add((Vec *)(o + 0x40), (Vec *)(o + 0x40), base + 3); }
+    { f32 s = -40.0f; Vec *base = (Vec *)D_089CBBE4->unkC80; vec_scale((Vec *)(o + 0x40), base + 2, s); }
+    { Vec *base = (Vec *)D_089CBBE4->unkC80; vec_add((Vec *)(o + 0x40), (Vec *)(o + 0x40), base + 3); }
 }

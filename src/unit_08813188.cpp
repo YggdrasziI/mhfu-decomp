@@ -4,6 +4,7 @@
  *
  * C++: the code only matches when compiled as C++ (notes/COMPILER.md).
  */
+#include "unk_camera.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -14,9 +15,9 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 
-void func_08813188(char *arg0, char *arg1) {
+void func_08813188(Unk089CBBE4 *arg0, char *arg1) {
     if ((*(u16 *)(arg1 + 0x1E6) == D_089CC438->unk28) == 1) {
-        *(s8 *)(arg0 + 0xA81) = 1;
+        arg0->unkA81 = 1;
     }
 }
 

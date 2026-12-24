@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CC9558_game_sub.
  */
+#include "unk_camera.h"
 
 /* func_09CC9558_game_sub (game_sub.ovl, ULES01213)
  *
@@ -59,7 +60,7 @@ typedef struct Obj {
     Vec v50;
 } Obj;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_08A631A0;
 
 extern u16 func_088900C4(char *, s32);
@@ -236,7 +237,7 @@ void func_09CC9558_game_sub(Obj *o) {
     Vec in;
     Vec out;
     u32 a;
-    char *cam;
+    Unk089CBBE4 *cam;
     Ent *e;
     s32 i;
 
@@ -250,8 +251,8 @@ void func_09CC9558_game_sub(Obj *o) {
         in.x = 0.0f;
         in.w = 1.0f;
         in.z = 1.0f;
-        to_world(&in, &out, cam + 0xC80);
-        a = rad_to_u16(atan2_vfpu(-(out.z - *(f32 *)(cam + 0xCB8)), out.x - *(f32 *)(cam + 0xCB0)));
+        to_world(&in, &out, (char *)cam->unkC80);
+        a = rad_to_u16(atan2_vfpu(-(out.z - cam->unkC80[14]), out.x - cam->unkC80[12]));
         a = (u16)(a + 0x4000);
         a = (u16)(a + (u16)((func_088900C4(D_08A631A0, 1) & 0x3FFF) - 0x1FFF));
         p.x = 0.0f;
@@ -260,9 +261,9 @@ void func_09CC9558_game_sub(Obj *o) {
         p.w = 0.0f;
         ang = deg_to_rad(360.0f * a / 65536.0f);
         rot_yp(&ang, &p);
-        c.x = *(f32 *)(D_089CBBE4 + 0xCB0);
-        c.y = *(f32 *)(D_089CBBE4 + 0xCB4);
-        c.z = *(f32 *)(D_089CBBE4 + 0xCB8);
+        c.x = D_089CBBE4->unkC80[12];
+        c.y = D_089CBBE4->unkC80[13];
+        c.z = D_089CBBE4->unkC80[14];
         p.x += c.x;
         p.z += c.z;
         e = o->part->ents;

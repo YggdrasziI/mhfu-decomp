@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_camera.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -9,7 +10,7 @@ typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 
 extern "C" s32 func_09A6F6B0(Unk09A652A0 *);
@@ -36,19 +37,19 @@ static inline bool check(char *obj) {
 }
 
 extern "C" void func_0888FBD4(char *arg0) {
-    char *obj = *(char **)(D_089CBBE4 + 0xA84);
+    UnkObj_A *obj = D_089CBBE4->unkA84;
     Sub *p = (Sub *)(arg0 + 0xA0);
     s32 t;
     s8 r;
 
     arg0[0x133] = 0;
     if ((bool)(D_089CC438->unk6AF14 & 1) == 0) {
-        if ((u8)check(obj) == 1) {
+        if ((u8)check((char *)obj) == 1) {
             p->b93 = 1;
         }
     }
     if (p->b93 == 0) {
-        t = func_09A6F6B0((Unk09A652A0 *)obj);
+        t = func_09A6F6B0((Unk09A652A0 *)(char *)obj);
     } else {
         t = -1;
     }

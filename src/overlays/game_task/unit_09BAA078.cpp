@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09BAA078_game_task.
  * Owns jtbl_09C10928_game_task (7 words).
  */
+#include "unk_camera.h"
 #include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -47,7 +48,7 @@ extern "C" {
 
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_09A6F4C0_game_task(UnkObj_A *obj, s32 arg1, s16 a, s16 b);
 extern void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
@@ -56,7 +57,7 @@ extern s32 func_09A8B550_game_task(UnkObj_A *, s32);
 extern void func_09B62E48_game_task(Unk09C18FD0 *, UnkObj_A *, s32, s32);
 extern u8 func_08864408(float, char *, s32);
 extern u8 func_08864348(float, char *, s32);
-extern u16 func_088147C8(char *);
+extern u16 func_088147C8(Unk089CBBE4 *);
 extern void func_09BAAD38_game_task(Unk09A652A0 *, s32, s32);
 
 static inline s32 is_own(Unk09A652A0 *p) {

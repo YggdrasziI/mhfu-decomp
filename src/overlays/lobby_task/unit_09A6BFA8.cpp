@@ -3,6 +3,7 @@
  * Owns the pointers to member at 0x09B03360 ({0, -1, func_09A6C668_lobby_task})
  * and 0x09B03370 ({0, -1, func_09A6C148_lobby_task}).
  */
+#include "unk_camera.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -21,7 +22,7 @@ typedef void (C::*PMF)();
 extern "C" {
 
 extern char *D_08A62D8C;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_089CBFFC;
 extern char *D_09B22D70_lobby_task;
 extern u8 *D_09CFBC28;
@@ -31,7 +32,7 @@ extern s32 D_09B23690_lobby_task;
 extern Unk089CC438 *D_089CC438;
 
 extern void func_088832B4(char *, s32, s32);
-extern void func_08812A08(char *);
+extern void func_08812A08(Unk089CBBE4 *);
 extern void func_0884B284(char *);
 extern void func_09A79938_lobby_task(char *);
 extern void func_09C2B270(u8 *);

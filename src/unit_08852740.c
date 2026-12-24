@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_camera.h"
 #include "unk_game.h"
 
 /* func_08852740 */
@@ -13,7 +14,7 @@ typedef struct {
     float x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 
 static inline void vec_sub3(Vec *dst, Vec *a, Vec *b) {
     asm {
@@ -74,7 +75,7 @@ void func_08852740(Unk089CC438 *arg0, Vec *arg1, Vec *arg2) {
     Vec n;
     Vec s;
 
-    { Vec *base = (Vec *)(D_089CBBE4 + 0xC80); vec_sub3(&diff, base + 3, arg2); }
+    { Vec *base = (Vec *)D_089CBBE4->unkC80; vec_sub3(&diff, base + 3, arg2); }
     vec_copy(&up, arg1 + 2);
     vec_cross(&n, &diff, &up);
     vec_normalize(&n, &n);

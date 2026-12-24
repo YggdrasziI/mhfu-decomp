@@ -4,6 +4,7 @@
  * Owns the jump tables jtbl_09CF9BD8_game_sub and jtbl_09CF9BF0_game_sub
  * (6 words each) in its .rodata.
  */
+#include "unk_camera.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -82,7 +83,7 @@ typedef struct Obj2 {
 } Obj2;
 
 extern s32 *D_089CC000;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern f32 D_09CE91A0_game_sub[];
 extern f32 D_09CE91A8_game_sub[];
@@ -305,7 +306,7 @@ void func_09C64D10_game_sub(Obj *o, Obj2 *arg1) {
         mode = 2;
         k = 2;
         mtx_scale(&m, o->f3C, o->f3C, o->f3C);
-        mul33(&m, &m, D_089CBBE4 + 0xC80);
+        mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         col.c.b0 = 0xFF;
         col.c.b1 = 0xFF;
         col.c.b2 = 0xFF;
@@ -367,7 +368,7 @@ void func_09C64D10_game_sub(Obj *o, Obj2 *arg1) {
         col.c.b3 = (u32)(a * col.c.b3);
         mtx_scale(&m, scale.x, scale.y, scale.z);
         rot_z(&m, ANG(ang));
-        mul33(&m, &m, D_089CBBE4 + 0xC80);
+        mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         *D_089CC000 = 0xE7000001;
         D_089CC000 += 1;
         break;

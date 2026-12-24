@@ -1,6 +1,7 @@
 /* unit_09D51510: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D51510_em75.
  */
+#include "unk_camera.h"
 #include "unk_objects.h"
 
 /* func_09D51510_em75: moves a thrown object along the path computed by
@@ -28,13 +29,13 @@ extern "C" {
 
 extern s8 D_089AA1C8[];
 extern s8 D_089AB79C[];
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_09C121B0;
 extern char *D_09D1A060;
 extern F2 D_09D625E0_em75;
 extern f32 D_09D625E8_em75;
 extern s32 __ptmf_test(f32 *);
-extern void func_08812F18(char *, s32, Vec *);
+extern void func_08812F18(Unk089CBBE4 *, s32, Vec *);
 extern s32 func_08866284(UnkObj_A *);
 extern s32 func_08897BD8(Vec *, Vec *, Vec *);
 extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);

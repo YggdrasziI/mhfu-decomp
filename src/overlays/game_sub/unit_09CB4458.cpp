@@ -6,6 +6,7 @@
  * one per finishN inline in definition order, and the jump tables
  * jtbl_09CFB468_game_sub (10 words) and jtbl_09CFB490_game_sub (18 words).
  */
+#include "unk_camera.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -284,7 +285,7 @@ static inline u8 alpha(Obj *o) {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern s32 D_08A62D8C;
 extern char *D_08A631A0;
 extern s16 D_09CF7F48_game_sub[];
@@ -872,7 +873,7 @@ void func_09CB4458_game_sub(Obj *o) {
                 break;
             case 16:
                 vec_set(&v, 0.0f, 0.0f, 50.0f, 0.0f);
-                vec_xform((Mtx *)(D_089CBBE4 + 0xC80), &v, &v);
+                vec_xform((Mtx *)D_089CBBE4->unkC80, &v, &v);
                 vec_add(&v, &o->pos, &e->pos);
                 break;
             }

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_camera.h"
 #include "unk_game.h"
 
 typedef unsigned short u16;
@@ -9,9 +10,9 @@ typedef int s32;
 
 extern Unk089CC438 *D_089CC438;
 
-extern void func_08813574(void *o, s32 a, s32 b);
+extern void func_08813574(Unk089CBBE4 *o, s32 a, s32 b);
 
-void func_08813D40(void *arg0) {
+void func_08813D40(Unk089CBBE4 *arg0) {
     s32 n;
 
     switch (D_089CC438->unk6AF0E) {

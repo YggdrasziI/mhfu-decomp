@@ -1,4 +1,5 @@
 /* func_09C79E50_game_sub (game_sub.ovl, ULES01213) */
+#include "unk_camera.h"
 #include "unk_game.h"
 
 typedef signed int s32;
@@ -8,9 +9,9 @@ typedef unsigned char u8;
 
 extern s16 D_09CEC118_game_sub[];
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern s32 D_089CBFFC;
-extern s32 func_08814048(char *, char *);
+extern s32 func_08814048(Unk089CBBE4 *, char *);
 extern s32 func_0884CBD8(s32, s32, char *, char *, s32);
 
 void func_09C79E50_game_sub(char *p) {

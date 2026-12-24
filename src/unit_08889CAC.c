@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_camera.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
 
@@ -21,7 +22,7 @@ typedef struct {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CBBEC *D_089CBBEC;
 extern f32 D_08933C20;
 extern f32 D_08933C24;
@@ -90,18 +91,18 @@ static inline void xform3(char *mtx, char *src, Vec *dst) {
 void func_08889CAC(char *arg0) {
     Vec t;
     Vec pos;
-    char *g;
+    Unk089CBBE4 *g;
     char *s;
-    char *p;
+    UnkObj_A *p;
     char *r;
     f32 *v;
     u16 k;
 
     g = D_089CBBE4;
-    p = *(char **)(g + 0xA84);
+    p = g->unkA84;
     s = arg0 + 0xA0;
     arg0[0x91] = 0;
-    if ((s32)((*(u32 *)(p + 0x614) & 0x1000) != 0) == 0) {
+    if ((s32)((*(u32 *)&p->unk614 & 0x1000) != 0) == 0) {
         *(s32 *)(arg0 + 0x98) = 0;
         return;
     }
@@ -111,11 +112,11 @@ void func_08889CAC(char *arg0) {
         s[0x6A] = 0;
         switch (*(s8 *)(s + 0x68)) {
         case 0:
-            if ((u8)func_09A8B888(p) == 1) {
+            if ((u8)func_09A8B888((char *)p) == 1) {
                 return;
             }
             s[0x69] = 1;
-            if ((u8)func_088D27CC(p) == 1) {
+            if ((u8)func_088D27CC((char *)p) == 1) {
                 s[0x6A] = 1;
                 *(f32 *)(s + 0x50) = 0.34906587f;
                 *(f32 *)(s + 0x54) = 0.959931076f;
@@ -144,7 +145,7 @@ void func_08889CAC(char *arg0) {
     }
     if (*(u8 *)(s + 0x6A) != 0) {
         if ((u8)func_08830F74(D_089CBBEC) == 0) {
-            k = *(u16 *)(g + 0xA70);
+            k = g->unkA70;
             if ((k & 0x20) || (k & 0x80)) {
                 v = (f32 *)(*(s8 *)(s + 0x68) == 0 ? s + 0x5C : s + 0x60);
                 if (k & 0x80) {
@@ -153,7 +154,7 @@ void func_08889CAC(char *arg0) {
                         *v = *(f32 *)(s + 0x50);
                     }
                 }
-                if (*(u16 *)(g + 0xA70) & 0x20) {
+                if (g->unkA70 & 0x20) {
                     *v += 0.0223402139f;
                     if (*v > *(f32 *)(s + 0x54)) {
                         *v = *(f32 *)(s + 0x54);
@@ -164,25 +165,25 @@ void func_08889CAC(char *arg0) {
     }
     switch (*(s8 *)(s + 0x68)) {
     case 0:
-        if ((u8)func_09A8B8F8(p) == 0) {
-            copy_q(p + 0x200, s + 0x40);
-            copy_m((char *)func_08865F68((UnkObj_A *)p, 0xE), s);
+        if ((u8)func_09A8B8F8((char *)p) == 0) {
+            copy_q((char *)p + 0x200, s + 0x40);
+            copy_m((char *)func_08865F68(p, 0xE), s);
             *(f32 *)(s + 0x34) += 20.0f;
         } else {
-            copy_q(p + 0x200, s + 0x40);
-            r = (char *)func_09A8B998(p);
-            mul_m((char *)func_08865F68((UnkObj_A *)p, 0), r, s);
+            copy_q((char *)p + 0x200, s + 0x40);
+            r = (char *)func_09A8B998((char *)p);
+            mul_m((char *)func_08865F68(p, 0), r, s);
             *(f32 *)(s + 0x34) += 20.0f;
         }
         *(f32 *)(arg0 + 0x88) = *(f32 *)(s + 0x5C);
         break;
     case 1:
-        func_0888D958(arg0, s, *(s16 *)(p + 0x680), (s16)(*(s32 *)(p + 0x1F4) + 0x8000), p + 0x200);
+        func_0888D958(arg0, s, *(s16 *)((char *)p + 0x680), (s16)(p->unk1F4 + 0x8000), (char *)p + 0x200);
         *(f32 *)(arg0 + 0x88) = *(f32 *)(s + 0x60);
         break;
     case 2:
     case 3:
-        func_0888D958(arg0, s, *(s16 *)(p + 0x680), (s16)(*(s32 *)(p + 0x1F4) + 0x8000), p + 0x200);
+        func_0888D958(arg0, s, *(s16 *)((char *)p + 0x680), (s16)(p->unk1F4 + 0x8000), (char *)p + 0x200);
         break;
     }
 tail:

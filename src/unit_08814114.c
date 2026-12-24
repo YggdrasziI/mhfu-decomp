@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_camera.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -11,7 +11,7 @@ typedef unsigned char u8;
 
 extern u8 D_08933A94[];
 
-s32 func_08814114(char *arg0, u8 *arg1, char *arg2) {
+s32 func_08814114(Unk089CBBE4 *arg0, u8 *arg1, char *arg2) {
     char *base = *(char **)(arg2 + 0x190);
     u8 best = 0xFF;
     float min = 65000.0f;
@@ -22,7 +22,7 @@ s32 func_08814114(char *arg0, u8 *arg1, char *arg2) {
     for (i = 0; i < 3; i++) {
         float *pd = &d;
         float *e = (float *)(base + D_08933A94[i] * 0x250 + 0x100);
-        float *p = (float *)(arg0 + 0xB40);
+        float *p = arg0->unkB40;
         asm {
             lv.q C000, 0(e)
             lv.q C010, 0(p)

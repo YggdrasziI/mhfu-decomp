@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between other units.
  */
+#include "unk_camera.h"
 
 /* func_088C9988: virtual method (vtable entries at 0x089BAD64, 0x089BF690,
  * 0x089BF74C). For each point of the list that passes func_08816060, sets the
@@ -37,10 +38,10 @@ typedef struct Pts {
     Vec *pts;
 } Pts;
 
-extern char *D_089CBBE4;
-extern s32 func_08816060(char *, char *, f32);
+extern Unk089CBBE4 *D_089CBBE4;
+extern s32 func_08816060(Unk089CBBE4 *, char *, f32);
 extern void func_08862354(char *, char *);
-extern void func_088140C4(char *, Vec *);
+extern void func_088140C4(Unk089CBBE4 *, Vec *);
 extern void func_0886171C(char *, s32, char *, s32);
 
 static inline void dist2(Vec *a, Vec *b, f32 *pr) {

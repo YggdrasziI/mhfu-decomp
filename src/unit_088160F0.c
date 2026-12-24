@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_camera.h"
 
 /* func_088160F0: six plane tests of a transformed point (purpose is a hypothesis). */
 
@@ -11,35 +12,35 @@ typedef float f32;
 
 #define F(p, o) (*(f32 *)((p) + (o)))
 
-s32 func_088160F0(char *arg0, char *arg1, f32 fparg0, f32 fparg1) {
+s32 func_088160F0(Unk089CBBE4 *arg0, char *arg1, f32 fparg0, f32 fparg1) {
     f32 y;
     f32 x;
     f32 z;
     s32 var_v0;
 
-    if (*(u8 *)(arg0 + 0xAAA) == 0) {
+    if (arg0->unkAAA == 0) {
         return 1;
     }
-    y = F(arg0, 0xBB8) + ((F(arg0, 0xBA8) * F(arg1, 8)) + ((F(arg0, 0xB88) * F(arg1, 0)) + (F(arg0, 0xB98) * F(arg1, 4))));
-    if ((y - fparg0) > F(arg0, 0xD90)) {
+    y = arg0->unkB80[14] + ((arg0->unkB80[10] * F(arg1, 8)) + ((arg0->unkB80[2] * F(arg1, 0)) + (arg0->unkB80[6] * F(arg1, 4))));
+    if ((y - fparg0) > arg0->unkD90) {
         return 0;
     }
     if ((y + fparg0) < fparg1) {
         return 0;
     }
-    x = F(arg0, 0xBB0) + ((F(arg0, 0xBA0) * F(arg1, 8)) + ((F(arg0, 0xB80) * F(arg1, 0)) + (F(arg0, 0xB90) * F(arg1, 4))));
-    if ((x * F(arg0, 0xD50)) + (y * F(arg0, 0xD58)) > fparg0) {
+    x = arg0->unkB80[12] + ((arg0->unkB80[8] * F(arg1, 8)) + ((arg0->unkB80[0] * F(arg1, 0)) + (arg0->unkB80[4] * F(arg1, 4))));
+    if ((x * arg0->unkD50[0]) + (y * arg0->unkD50[2]) > fparg0) {
         return 0;
     }
-    if ((x * F(arg0, 0xD60)) + (y * F(arg0, 0xD68)) > fparg0) {
+    if ((x * arg0->unkD60[0]) + (y * arg0->unkD60[2]) > fparg0) {
         return 0;
     }
-    z = F(arg0, 0xBB4) + ((F(arg0, 0xBA4) * F(arg1, 8)) + ((F(arg0, 0xB84) * F(arg1, 0)) + (F(arg0, 0xB94) * F(arg1, 4))));
-    if ((z * F(arg0, 0xD74)) + (y * F(arg0, 0xD78)) > fparg0) {
+    z = arg0->unkB80[13] + ((arg0->unkB80[9] * F(arg1, 8)) + ((arg0->unkB80[1] * F(arg1, 0)) + (arg0->unkB80[5] * F(arg1, 4))));
+    if ((z * arg0->unkD70[1]) + (y * arg0->unkD70[2]) > fparg0) {
         return 0;
     }
     var_v0 = 1;
-    if (!((z * F(arg0, 0xD84)) + (y * F(arg0, 0xD88)) > fparg0)) {
+    if (!((z * arg0->unkD80[1]) + (y * arg0->unkD80[2]) > fparg0)) {
         var_v0 = 0;
     }
     return var_v0 ^ 1;

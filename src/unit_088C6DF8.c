@@ -7,6 +7,7 @@
  * heap at 0xA28C): reads the parts 0-5 of a resource (func_088B89B0) and
  * copies two of them into memory returned by func_088C70D8 (DMA copy).
  */
+#include "unk_camera.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -24,7 +25,7 @@ typedef struct Obj {
     u8 unkA3E8;
 } Obj;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_09D1A060;
 extern void func_08859AE4(void *, void *, s32);
 extern s32 func_08859B44(void *, s32, s32);
@@ -36,7 +37,7 @@ extern s32 func_088C70D8(Obj *, s32);
 extern s32 func_088623DC(char *, s32, char *, s32);
 extern s32 func_08862518(char *, s32, char *, u8);
 extern void func_088CAEC8(char *, char *);
-extern void func_08814A14(char *, char *);
+extern void func_08814A14(Unk089CBBE4 *, char *);
 extern void func_09C386E8(char *, char *);
 extern void sceKernelDcacheWritebackInvalidateAll(void);
 extern s32 sceDmacMemcpy(s32, char *, s32);

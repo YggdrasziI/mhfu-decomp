@@ -1,6 +1,7 @@
 /* unit_09D1C3E8: module em54 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1C3E8_em54.
  */
+#include "unk_camera.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -72,7 +73,7 @@ typedef struct Obj2 {
 } Obj2;
 
 extern s32 *D_089CC000;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern char *D_09A4F0D0;
 extern Unk09D19760 *D_09D19760;
@@ -325,7 +326,7 @@ void func_09D1C3E8_em54(Obj *o, Obj2 *a1) {
             D_089CC000++;
             break;
         case 1:
-            mul33(&m, &m, (Mtx *)(D_089CBBE4 + 0xC80));
+            mul33(&m, &m, (Mtx *)D_089CBBE4->unkC80);
             break;
         }
         col.c.b3 &= p->alpha;

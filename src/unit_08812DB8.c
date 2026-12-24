@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_camera.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -35,10 +35,10 @@ static inline f32 sin_vfpu(f32 x) {
     return r;
 }
 
-static inline f32 vec_dist(Src *a, char *base) {
+static inline f32 vec_dist(Src *a, Unk089CBBE4 *base) {
     f32 r;
     f32 *pr = &r;
-    f32 *b = (f32 *)(base + 0xB40);
+    f32 *b = base->unkB40;
     asm {
         lv.q C000, 0(a)
         lv.q C010, 0(b)
@@ -51,7 +51,7 @@ static inline f32 vec_dist(Src *a, char *base) {
     return r;
 }
 
-void func_08812DB8(char *arg0, Src *arg1) {
+void func_08812DB8(Unk089CBBE4 *arg0, Src *arg1) {
     f32 amp;
     f32 k;
     f32 a;
@@ -81,7 +81,7 @@ void func_08812DB8(char *arg0, Src *arg1) {
         if ((arg1->unk12 >> 1) & 1) {
             amp = -amp;
         }
-        *(f32 *)(arg0 + 0xB44) += amp;
-        *(f32 *)(arg0 + 0xB54) += amp;
+        arg0->unkB40[1] += amp;
+        arg0->unkB50[1] += amp;
     }
 }

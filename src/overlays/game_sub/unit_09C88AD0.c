@@ -1,6 +1,7 @@
 /* unit_09C88AD0: 0x09C88AD0-0x09C88C5C, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C88AD0_game_sub.
  */
+#include "unk_camera.h"
 #include "unk_game.h"
 
 /* func_09C88AD0_game_sub (game_sub.ovl, ULES01213)
@@ -49,7 +50,7 @@ typedef struct Obj2 {
     V3 pos;
 } Obj2;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern char *D_09CEE15C_game_sub;
 extern char *D_09CEE160_game_sub;
@@ -97,6 +98,6 @@ void func_09C88AD0_game_sub(Obj *o, Obj2 *a1) {
     }
     rot.z = ANG(o->h3A);
     func_08861E9C(&scale, &rot, &a1->pos, 3, &m);
-    mul33(&m, &m, D_089CBBE4 + 0xC80);
+    mul33(&m, &m, (char *)D_089CBBE4->unkC80);
     func_08861C7C(o->mdl, o->unk30, &m, mode, k, (u32)(255.0f * a));
 }

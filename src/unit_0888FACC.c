@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_camera.h"
 #include "unk_objects.h"
 
 /* func_0888FACC */
@@ -12,7 +13,7 @@ typedef struct {
     float x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 
 extern void func_08865F24(UnkObj_A *arg0, Vec *arg1, s16 arg2);
 
@@ -42,7 +43,7 @@ static inline float vec_dot(Vec *a, Vec *b) {
 
 s32 func_0888FACC(Vec *arg0, Vec *arg1) {
     Vec d;
-    s32 obj = *(s32 *)(D_089CBBE4 + 0xA84);
+    s32 obj = (s32)D_089CBBE4->unkA84;
 
     func_08865F24((UnkObj_A *)obj, arg1, 0x14);
     if (arg1->y >= arg0->y) {

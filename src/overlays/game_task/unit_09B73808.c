@@ -6,6 +6,7 @@
  * Owns the jump table 0x09C0FD68 (42 words).
  * Names are hypotheses read from the code.
  */
+#include "unk_camera.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -101,7 +102,7 @@ typedef struct Node {
 } Node;
 
 extern s32 *D_089CC000;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern char *D_09A4F0D0;
 extern Unk09D19760 *D_09D19760;
@@ -353,8 +354,8 @@ static inline char *get_b(Unk09D19760 *g, s32 i) {
     return g->unk19A20[i];
 }
 
-#define CAM ((Mtx *)(D_089CBBE4 + 0xC80))
-#define CAM2 ((Mtx *)(D_089CBBE4 + 0xCC0))
+#define CAM ((Mtx *)D_089CBBE4->unkC80)
+#define CAM2 ((Mtx *)D_089CBBE4->unkCC0)
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 #define ANGU(x) ANG((u32)(x))
 #define RGBA(r, g, b, a) (((a) << 24) | (((b) << 16) | ((r) | ((g) << 8))))

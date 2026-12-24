@@ -1,6 +1,7 @@
 /* unit_09BA50F8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BA50F8_game_task.
  */
+#include "unk_camera.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 
@@ -45,7 +46,7 @@ struct Obj {
 };
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern u8 func_08864348(f32, char *, s32);
 extern void func_09A6F4C0_game_task(Obj *, s32, s16, s16);
@@ -54,8 +55,8 @@ extern void func_09B62E48_game_task(Unk09C18FD0 *, Obj *, s32, s32);
 extern void func_09A677F8_game_task(Obj *, s32, s32, s32);
 extern void func_09A67778_game_task(Obj *, u16, s32, s32);
 extern s32 func_09A8B690_game_task(Obj *, u32);
-extern void func_08812F90(char *, s32, Obj *);
-extern u16 func_088147C8(char *);
+extern void func_08812F90(Unk089CBBE4 *, s32, Obj *);
+extern u16 func_088147C8(Unk089CBBE4 *);
 extern s32 func_09AA5EB0_game_task(Obj *);
 
 static inline s32 is_local(Obj *o) {

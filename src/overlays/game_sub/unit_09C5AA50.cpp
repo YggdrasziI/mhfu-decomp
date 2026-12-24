@@ -4,7 +4,7 @@
  * the unit's .data at 0x09CE5608, 12 bytes) or a position update copied to
  * the owner. C, v0..v7 are placeholder names.
  */
-
+#include "unk_camera.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -52,7 +52,7 @@ typedef struct Obj {
     u8 state;
 } Obj;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 
 static inline void vec_xform(Vec *src, Vec *dst, Mtx *m) {
     asm {
@@ -117,7 +117,7 @@ void func_09C5AA50_game_sub(Obj *o)
         v.z = -20.0f;
         v.x = 0.0f;
         v.y = 0.0f;
-        vec_xform(&v, &v, (Mtx *)(D_089CBBE4 + 0xC80));
+        vec_xform(&v, &v, (Mtx *)D_089CBBE4->unkC80);
         o->owner->x = o->x + v.x;
         o->owner->y = o->y + v.y;
         o->owner->z = o->z + v.z;
@@ -128,7 +128,7 @@ void func_09C5AA50_game_sub(Obj *o)
         v.z = 50.0f;
         v.x = 0.0f;
         v.y = 0.0f;
-        vec_xform(&v, &v, (Mtx *)(D_089CBBE4 + 0xC80));
+        vec_xform(&v, &v, (Mtx *)D_089CBBE4->unkC80);
         o->owner->x = o->x + v.x;
         o->owner->y = o->y + v.y;
         o->owner->z = o->z + v.z;

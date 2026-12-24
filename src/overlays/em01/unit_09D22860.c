@@ -1,6 +1,7 @@
 /* unit_09D22860: module em01 (ULES01213)
  * Bounds (hypothesis): one function, func_09D22860_em01.
  */
+#include "unk_camera.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -15,9 +16,9 @@ typedef float f32;
 #define W(o) (*(s32 *)(p + (o)))
 #define F(o) (*(f32 *)(p + (o)))
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 
-extern void func_08812F90(char *arg0, s32 arg1, UnkObj_A *arg2);
+extern void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, UnkObj_A *arg2);
 extern u8 func_08864408(f32, char *, s32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09D1A350_em01(UnkObj_A *, s16, s32);

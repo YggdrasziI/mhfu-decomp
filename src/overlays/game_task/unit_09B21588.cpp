@@ -20,6 +20,7 @@
  * (`#pragma optimize_for_size off` ... `reset`) or built without exception
  * tables (`#pragma exceptions off` ... `reset`).
  */
+#include "unk_camera.h"
 #include "unk_quest.h"
 #include "unk_objects.h"
 #include "unk_nodes.h"
@@ -192,7 +193,7 @@ struct VObj {
 
 extern "C" {
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C7C *D_08A62C7C;
 extern char *D_08A631A0;
@@ -203,7 +204,7 @@ extern f32 D_09BE6C64_game_task[];
 extern char D_09BE6CB0_game_task[];
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 
-extern void func_08812F90(char *arg0, s32 arg1, UnkObj_A *arg2);
+extern void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, UnkObj_A *arg2);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern u8 func_08864348(f32, void *, s32);
 extern u8 func_08864408(f32, void *, s32);

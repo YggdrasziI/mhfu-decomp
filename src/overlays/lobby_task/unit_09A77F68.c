@@ -1,6 +1,7 @@
 /* unit_09A77F68: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A77F68_lobby_task.
  */
+#include "unk_camera.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -12,7 +13,7 @@ typedef unsigned char u8;
 typedef float f32;
 typedef struct { f32 v[3]; } F3;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62D8C;
@@ -24,9 +25,9 @@ extern char *D_09B22D70_lobby_task;
 extern s32 D_09CFBBF0;
 
 extern s32 __ptmf_test(f32 *);
-extern void func_08813560(char *, s32, UnkObj_A *, s8);
-extern void func_08813DAC(char *);
-extern s32 func_08813DD8(char *);
+extern void func_08813560(Unk089CBBE4 *, s32, UnkObj_A *, s8);
+extern void func_08813DAC(Unk089CBBE4 *);
+extern s32 func_08813DD8(Unk089CBBE4 *);
 extern void func_0884D790(char *, s16, s32);
 extern u8 func_08881970(char *);
 extern void func_08882C24(char *, s32, s32, s32);

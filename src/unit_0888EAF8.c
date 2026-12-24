@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_camera.h"
 #pragma optimize_for_size off
 
 /* func_0888EAF8: VFPU asm blocks (notes/COMPILER.md, "VFPU in asm blocks").
@@ -94,7 +94,7 @@ typedef struct {
     Part *unk190;
 } Pl;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_09D1A060;
 extern char *D_08A631A0;
 
@@ -277,7 +277,7 @@ void func_0888EAF8(Obj *arg0, char *arg1) {
     f32 amp;
     f32 cs;
 
-    pl = *(Pl **)(D_089CBBE4 + 0xA84);
+    pl = ((Pl *)D_089CBBE4->unkA84);
     c = &arg0->unkA0;
     if (arg0->unk96 > 0) {
         t = (f32)arg0->unk94 / (f32)arg0->unk96;

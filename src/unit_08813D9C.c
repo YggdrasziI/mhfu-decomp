@@ -2,12 +2,13 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_camera.h"
 #include "unk_objects.h"
 
 typedef int s32;
 
-extern void func_08813560(s32, signed char, UnkObj_A *, signed char);
+extern void func_08813560(Unk089CBBE4 *, signed char, UnkObj_A *, signed char);
 
-void func_08813D9C(s32 arg0, UnkObj_A *arg1) {
+void func_08813D9C(Unk089CBBE4 *arg0, UnkObj_A *arg1) {
     func_08813560(arg0, 0xa, arg1, 0);
 }

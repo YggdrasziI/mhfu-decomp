@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B41AB8_game_task.
  */
+#include "unk_camera.h"
 #include "unk_objects.h"
 
 /* func_09B41AB8_game_task (game_task.ovl, ULES01213) */
@@ -11,9 +12,9 @@ typedef int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern u8 func_08864348(char *, s32, float);
-extern void func_08812F90(char *arg0, s32 arg1, UnkObj_A *arg2);
+extern void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, UnkObj_A *arg2);
 
 void func_09B41AB8_game_task(char *p, s32 frame, s32 id) {
     f32 t = (f32)frame;

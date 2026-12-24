@@ -1,6 +1,7 @@
 /* unit_09CC0648: 0x09CC0648-0x09CC0B50, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09CC0648_game_sub.
  */
+#include "unk_camera.h"
 #include "unk_game.h"
 
 /* func_09CC0648_game_sub (game_sub.ovl, ULES01213)
@@ -52,7 +53,7 @@ typedef struct Obj {
 } Obj;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern s32 D_08A62D8C;
 extern s32 D_09A4F060;
 extern char *D_08A631A0;
@@ -170,9 +171,9 @@ void func_09CC0648_game_sub(Obj *o) {
         return;
     }
     if (o->w28 & 2) {
-        pos.x = *(f32 *)(D_089CBBE4 + 0xCB0);
-        pos.y = *(f32 *)(D_089CBBE4 + 0xCB4);
-        pos.z = *(f32 *)(D_089CBBE4 + 0xCB8);
+        pos.x = D_089CBBE4->unkC80[12];
+        pos.y = D_089CBBE4->unkC80[13];
+        pos.z = D_089CBBE4->unkC80[14];
         d1 = func_09C35790_game_sub(&c1, &o->p50[0], &o->p50[1], &pos);
         d2 = func_09C35790_game_sub(&c2, &o->p50[1], &o->p50[2], &pos);
         vec_sub_r(&d, &c2, &c1);

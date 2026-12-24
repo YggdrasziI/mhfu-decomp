@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CC1998_game_sub.
  */
+#include "unk_camera.h"
 #include "unk_game.h"
 
 /* func_09CC1998_game_sub (game_sub.ovl, ULES01213)
@@ -59,7 +60,7 @@ typedef struct Obj {
     Tbl *tbl;           /* 0x94 */
 } Obj;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F060;
 extern s32 D_09A4F0C4;
@@ -71,7 +72,7 @@ extern f32 func_08897D28(f32);
 extern char *func_088DCEBC(s32, s32);
 
 static inline Mtx *cam_mtx(void) {
-    return (Mtx *)(D_089CBBE4 + 0xC80);
+    return (Mtx *)D_089CBBE4->unkC80;
 }
 
 static inline void vec_copy(Vec *src, Vec *dst) {

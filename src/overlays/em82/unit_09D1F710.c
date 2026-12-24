@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1F710_em82.
  * Same code as func_09D1F578_em20 (src/overlays/em20/unit_09D1F578.c) with other symbols.
  */
+#include "unk_camera.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 typedef unsigned char u8;
@@ -9,13 +10,13 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_08865E40(UnkObj_A *);
 extern void func_09AC8CF8(UnkObj_A *, char *);
 extern u8 func_08864348(char *, s32, f32);
-extern void func_08812F90(char *arg0, s32 arg1, UnkObj_A *arg2);
+extern void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, UnkObj_A *arg2);
 extern void func_09D1D140_em82(UnkObj_A *, s32);
 
 void func_09D1F710_em82(UnkObj_A *p, s32 arg1) {

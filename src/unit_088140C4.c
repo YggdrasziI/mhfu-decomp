@@ -2,17 +2,18 @@
  *
  * Bounds (hypothesis): two copies of a vector field (w cleared), between unrelated code.
  */
+#include "unk_camera.h"
 
-void func_088140C4(char *o, float *v) {
-    v[0] = *(float *)(o + 0xB40);
-    v[1] = *(float *)(o + 0xB44);
-    v[2] = *(float *)(o + 0xB48);
+void func_088140C4(Unk089CBBE4 *o, float *v) {
+    v[0] = o->unkB40[0];
+    v[1] = o->unkB40[1];
+    v[2] = o->unkB40[2];
     v[3] = 0.0f;
 }
 
-void func_088140E4(char *o, float *v) {
-    v[0] = *(float *)(o + 0xB50);
-    v[1] = *(float *)(o + 0xB54);
-    v[2] = *(float *)(o + 0xB58);
+void func_088140E4(Unk089CBBE4 *o, float *v) {
+    v[0] = o->unkB50[0];
+    v[1] = o->unkB50[1];
+    v[2] = o->unkB50[2];
     v[3] = 0.0f;
 }

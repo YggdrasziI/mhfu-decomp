@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CAF468_game_sub.
  */
+#include "unk_camera.h"
 #include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -70,7 +71,7 @@ typedef struct Obj {
 } Obj;
 
 extern s32 *D_089CC000;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern Unk09D19760 *D_09D19760_game_sub;
 
@@ -299,9 +300,9 @@ void func_09CAF468_game_sub(Obj *o) {
         }
     }
     if (o->f90 & 1) {
-        mul33(&m, &m, (Mtx *)(D_089CBBE4 + 0xC80));
+        mul33(&m, &m, (Mtx *)D_089CBBE4->unkC80);
     } else if (o->f90 & 2) {
-        mul33(&m, &m, (Mtx *)(D_089CBBE4 + 0xCC0));
+        mul33(&m, &m, (Mtx *)D_089CBBE4->unkCC0);
     }
     func_08862354(&m, o->mdl + 0x10);
     if (o->f60 & 8) {

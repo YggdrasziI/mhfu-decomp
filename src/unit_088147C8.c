@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_camera.h"
 
 /* func_088147C8: angle (0x10000 units) of a direction from fields at +0xB40..+0xB58. */
 
@@ -118,10 +119,10 @@ static inline float atan2_vfpu(float y, float x) {
     }
     return r;
 }
-u16 func_088147C8(char *arg0) {
+u16 func_088147C8(Unk089CBBE4 *arg0) {
     float r, x, y;
-    x = *(float *)(arg0 + 0xB50) - *(float *)(arg0 + 0xB40);
-    y = -(*(float *)(arg0 + 0xB58) - *(float *)(arg0 + 0xB48));
+    x = arg0->unkB50[0] - arg0->unkB40[0];
+    y = -(arg0->unkB50[2] - arg0->unkB40[2]);
     r = atan2_vfpu(y, x);
     return (s32)(0.5f + 65536.0f * r / 6.2831855f);
 }

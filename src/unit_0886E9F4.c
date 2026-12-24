@@ -7,6 +7,7 @@
  *
  * Optimized for speed: divisions by a constant are multiplications.
  */
+#include "unk_camera.h"
 #include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
@@ -42,7 +43,7 @@ typedef struct {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_09A1DAEC;
 extern char *D_09C121B0;
 extern TimeEntry D_089A77C4[];
@@ -76,7 +77,7 @@ extern void func_0886E0D8(Unk08A62C7C *, u16, s32);
 extern s16 func_0886E008(Unk08A62C7C *, s32);
 extern s32 func_0886F78C(Unk08A62C7C *);
 extern s32 func_08872B40(Unk08A62C7C *);
-extern void func_08813594(char *, s32);
+extern void func_08813594(Unk089CBBE4 *, s32);
 
 static inline s32 get_entry(char *base, s32 i) {
     if (i < 0 || i >= 20) {

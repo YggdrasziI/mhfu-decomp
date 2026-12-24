@@ -1,6 +1,7 @@
 /* unit_09C7D418: 0x09C7D418-0x09C7EE98, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C7D418_game_sub.
  */
+#include "unk_camera.h"
 #include "unk_game.h"
 
 /* func_09C7D418_game_sub (game_sub.ovl, ULES01213)
@@ -202,7 +203,7 @@ DEFINE_STOP(3)
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_08A631A0;
 extern s16 D_09CEC5F0_game_sub[];
 extern s16 D_09CEC618_game_sub[];
@@ -559,7 +560,7 @@ void func_09C7D418_game_sub(Obj *o) {
             tmp.x = 0.0f;
             tmp.y = 0.0f;
             tmp.z = (f32)(i * 5 + 15);
-            vec_xform((Mtx *)(D_089CBBE4 + 0xC80), &tmp, &tmp);
+            vec_xform((Mtx *)D_089CBBE4->unkC80, &tmp, &tmp);
             e->child->pos.x = e->v10.x + tmp.x;
             e->child->pos.y = e->v10.y + tmp.y;
             e->child->pos.z = e->v10.z + tmp.z;
@@ -568,7 +569,7 @@ void func_09C7D418_game_sub(Obj *o) {
             tmp.x = 0.0f;
             tmp.y = 0.0f;
             tmp.z = (f32)(i * 5 + 15);
-            vec_xform((Mtx *)(D_089CBBE4 + 0xC80), &tmp, &tmp);
+            vec_xform((Mtx *)D_089CBBE4->unkC80, &tmp, &tmp);
             e->child->pos.x = e->v10.x + tmp.x;
             e->child->pos.y = e->v10.y + tmp.y;
             e->child->pos.z = e->v10.z + tmp.z;
@@ -628,7 +629,7 @@ void func_09C7D418_game_sub(Obj *o) {
             tmp.x = 0.0f;
             tmp.y = 0.0f;
             tmp.z = (f32)(-(i * 5));
-            vec_xform((Mtx *)(D_089CBBE4 + 0xC80), &tmp, &tmp);
+            vec_xform((Mtx *)D_089CBBE4->unkC80, &tmp, &tmp);
             e->v10.y += 3.0f + 0.001f * (f32)((u16)func_088900C4(D_08A631A0, 1) & 0x3FF);
             e->child->pos.x = e->v10.x + tmp.x;
             e->child->pos.y = e->v10.y + tmp.y;

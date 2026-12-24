@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_camera.h"
 #include "unk_game.h"
 #include "unk_objects.h"
 
@@ -9,7 +10,7 @@ typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern u8 func_088DA324(UnkObj_A *, UnkObj_A *);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
@@ -17,7 +18,7 @@ extern u8 func_09A6ED48(UnkObj_A *);
 
 s32 func_0888E494(char *arg0) {
     char *s0 = arg0 + 0xA0;
-    UnkObj_A *s1 = (UnkObj_A *)*(char **)(D_089CBBE4 + 0xA84);
+    UnkObj_A *s1 = D_089CBBE4->unkA84;
 
     if (func_088DA324(s1, s1) == 1 && *(u8 *)(s0 + 0x8C) != 0) {
         return 1;

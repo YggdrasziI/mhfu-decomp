@@ -4,6 +4,7 @@
  * Owns its jump tables jtbl_09CFB310_game_sub (10 words),
  * jtbl_09CFB338_game_sub (6 words) and jtbl_09CFB350_game_sub (18 words).
  */
+#include "unk_camera.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 
@@ -90,7 +91,7 @@ typedef struct Obj2 {
 } Obj2;
 
 extern s32 *D_089CC000;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern Unk09D19760 *D_09D19760_game_sub;
 extern s16 *D_09CF7FC0_game_sub[];
@@ -446,10 +447,10 @@ void func_09CB2518_game_sub(Obj *arg0, Obj2 *arg1) {
     case 0:
         break;
     case 1:
-        mul33(&m, &m, D_089CBBE4 + 0xC80);
+        mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         break;
     case 2:
-        mul33(&m, &m, D_089CBBE4 + 0xCC0);
+        mul33(&m, &m, (char *)D_089CBBE4->unkCC0);
         break;
     case 3:
         func_08852740(D_089CC438, &m, &arg1->pos);

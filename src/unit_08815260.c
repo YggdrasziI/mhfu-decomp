@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_camera.h"
 
 /* func_08815260 (ULES01213)
  *
@@ -16,7 +17,7 @@ typedef int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-u8 func_08815260(void *arg0, f32 *p, f32 *q) {
+u8 func_08815260(Unk089CBBE4 *arg0, f32 *p, f32 *q) {
     f32 dx, dz, ex, ez;
 
     dx = q[0] - p[0];

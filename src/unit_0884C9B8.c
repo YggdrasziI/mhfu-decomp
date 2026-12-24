@@ -2,13 +2,14 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_camera.h"
 
 typedef int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-extern s32 D_089CBBE4;
-extern s32 func_088160E8(s32, float *, f32);
+extern Unk089CBBE4 *D_089CBBE4;
+extern s32 func_088160E8(Unk089CBBE4 *, float *, f32);
 extern s32 func_0884CBD8(s32, s32, char *, char *, s32);
 
 static inline void vec_set(float *dst, float x, float y, float z, float w) {

@@ -1,6 +1,7 @@
 /* unit_09D22180: module em82 (ULES01213)
  * Bounds (hypothesis): one function, func_09D22180_em82.
  */
+#include "unk_camera.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 typedef unsigned char u8;
@@ -9,13 +10,13 @@ typedef short s16;
 typedef int s32;
 typedef float f32;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_08865E40(UnkObj_A *);
 extern void func_09AC8CF8(UnkObj_A *, char *);
 extern u8 func_08864408(char *, s32, f32);
-extern void func_08812F90(char *arg0, s32 arg1, UnkObj_A *arg2);
+extern void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, UnkObj_A *arg2);
 extern void func_09D1D140_em82(UnkObj_A *);
 extern void func_09D22358_em82(UnkObj_A *, u8);
 extern u8 func_09D22558_em82(UnkObj_A *);

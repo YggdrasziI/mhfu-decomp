@@ -8,6 +8,7 @@
  * Optimized for speed. Matching notes: the colour choice is a switch with
  * `case 5: default:` before `case 6:` (the dead `addiu v0, 5` compare).
  */
+#include "unk_camera.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -68,7 +69,7 @@ typedef struct Obj2 {
 } Obj2;
 
 extern u32 *D_089CC000;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern u8 D_09CE9E48_game_sub[];
 extern u8 D_09CE9E49_game_sub[];
 extern u8 D_09CE9E4A_game_sub[];
@@ -129,7 +130,7 @@ void func_09C6EB10_game_sub(Obj *o, Obj2 *arg1) {
         col.c.b2 = 0xFF;
         break;
     }
-    mul33(&m, &m, D_089CBBE4 + 0xC80);
+    mul33(&m, &m, (char *)D_089CBBE4->unkC80);
     *D_089CC000 = 0xE7000001;
     D_089CC000++;
     func_08861D7C(o->mdl, o->unk30, &m, mode, 1, col);

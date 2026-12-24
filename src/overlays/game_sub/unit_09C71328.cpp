@@ -14,6 +14,7 @@
  * h3C into a block local first; the loop runs in the else arm of the
  * lifetime test (fills the `b` slot of the second pointer-to-member store).
  */
+#include "unk_camera.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -290,7 +291,7 @@ static inline f32 yaw(Vec *out, Mtx *m) {
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_09CFB898_game_sub;
 extern s16 D_09CEAF98_game_sub[];
 extern u16 D_09CEAFF0_game_sub[];
@@ -546,7 +547,7 @@ void func_09C71328_game_sub(Obj *o) {
                     vec_rot_y(&tmp, 6.2831855f * (360.0f * (f32)o->h3A / 65536.0f / 360.0f));
                     if (o->h2E0 & 2) {
                         vec_set(&w, 0.0f, 0.0f, 35.0f, 0.0f);
-                        vec_xform((Mtx *)(D_089CBBE4 + 0xC80), &w);
+                        vec_xform((Mtx *)D_089CBBE4->unkC80, &w);
                         vec_add(&w, &tmp, &tmp);
                     }
                     vec_add(&o->pos, &tmp, &e->child->pos);
@@ -583,7 +584,7 @@ void func_09C71328_game_sub(Obj *o) {
                     if (o->owner != 0 && is_clear(o) == 1 && o->owner->unk1E8 == 8) {
                         tmp.z = 60.0f;
                     }
-                    vec_xform((Mtx *)(D_089CBBE4 + 0xC80), &tmp);
+                    vec_xform((Mtx *)D_089CBBE4->unkC80, &tmp);
                     vec_add(&o->pos, &tmp, &e->child->pos);
                     break;
                 case 0x1A:

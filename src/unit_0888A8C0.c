@@ -8,6 +8,7 @@
  * original has. The jump table of the second switch is jtbl_08931984
  * (0x08931984, 6 words, 0x18 bytes).
  */
+#include "unk_camera.h"
 
 /* func_0888A8C0: VFPU asm blocks (notes/COMPILER.md, "VFPU in asm blocks"). */
 #pragma optimize_for_size off
@@ -51,7 +52,7 @@ typedef struct {
     Vec tgt[3];
 } State;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern s32 D_08A62C68;
 
 extern float func_0888AF68(s32 arg0, s32 arg1, s16 arg2, u8 arg3);
@@ -132,8 +133,8 @@ static inline void vec_scale3(Vec *dst, Vec *src, float s) {
 }
 
 void func_0888A8C0(Cam *arg0, State *arg1) {
-    char *g;
-    char *base;
+    Unk089CBBE4 *g;
+    UnkObj_A *base;
     Cam *cam;
     s32 i;
     u8 state;
@@ -143,9 +144,9 @@ void func_0888A8C0(Cam *arg0, State *arg1) {
     Vec dir;
 
     g = D_089CBBE4;
-    base = *(char **)(g + 0xA84);
+    base = g->unkA84;
     {
-        char *e = g + *(u8 *)(g + 0xA8D) * 0x1A0;
+        char *e = (char *)g + g->unkA8D * 0x1A0;
         cam = (Cam *)(e + 0xB0);
         arg0->f91 = 0;
         vec_copy(&cam->pos, &arg1->pos[0]);
@@ -211,10 +212,10 @@ void func_0888A8C0(Cam *arg0, State *arg1) {
     case 0:
         p = arg1->ptr[i];
         if (*(u8 *)(p + 0x1E8) == 4) {
-            vec_blend_mid((Vec *)(base + 0x200), &arg1->v20, (Vec *)(p + 0x200), 0.5f, 0.5f);
+            vec_blend_mid((Vec *)((char *)base + 0x200), &arg1->v20, (Vec *)(p + 0x200), 0.5f, 0.5f);
             arg1->v20.y += 64.0f;
         } else {
-            vec_blend(&arg1->v10, (Vec *)(base + 0x200), &arg1->v20, 0.5f, 0.5f);
+            vec_blend(&arg1->v10, (Vec *)((char *)base + 0x200), &arg1->v20, 0.5f, 0.5f);
             arg1->v20.y += 150.0f;
         }
         vec_copy(&arg1->pos[i], &arg0->pos);
@@ -222,7 +223,7 @@ void func_0888A8C0(Cam *arg0, State *arg1) {
     case 1:
     case 4:
     case 5:
-        if (*(u8 *)(D_089CBBE4 + 0xAA9) == 1) {
+        if (D_089CBBE4->unkAA9 == 1) {
             switch (arg1->kind[i]) {
             case 1:
             case 5:
@@ -264,7 +265,7 @@ void func_0888A8C0(Cam *arg0, State *arg1) {
             }
         }
     case 3:
-        vec_copy((Vec *)(base + 0x200), &arg1->v20);
+        vec_copy((Vec *)((char *)base + 0x200), &arg1->v20);
         arg1->v20.y += arg1->a[i];
         vec_sub3(&dir, &arg1->pos[i], &arg1->v20);
         vec_normalize4(&dir, &dir);

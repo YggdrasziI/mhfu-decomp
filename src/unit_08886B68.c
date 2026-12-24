@@ -14,7 +14,7 @@
  * scheduled before the constant). `vec_tfm3` takes `src` before `dst` so
  * that the source address gets the first base register.
  */
-
+#include "unk_camera.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -37,7 +37,7 @@ typedef struct Mtx {
     float m[16];
 } __attribute__((aligned(16))) Mtx;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_09D1A060;
 extern char D_08933AE0[];
 
@@ -168,27 +168,27 @@ typedef struct Obj {
 #define U8(p, o) (*(u8 *)((char *)(p) + (o)))
 #define PTR(p, o) (*(char **)((char *)(p) + (o)))
 
-void func_08886B68(char *arg0) {
+void func_08886B68(Unk089CBBE4_B0 *arg0) {
     Mtx m;
     Vec v;
     Vec out;
     IVec iang;
     Vec rot;
-    Obj *q = (Obj *)(arg0 + 0xA0);
-    char *ctx = D_089CBBE4;
-    char *g = PTR(ctx, 0xA84);
+    Obj *q = (Obj *)((char *)arg0 + 0xA0);
+    Unk089CBBE4 *ctx = D_089CBBE4;
+    char *g = PTR((char *)ctx, 0xA84);
     char *t;
     u8 n;
     s32 ix;
 
-    U8(arg0, 0x92) = 0xFF;
-    t = PTR(ctx, 0xA90);
+    arg0->unk92 = 0xFF;
+    t = PTR((char *)ctx, 0xA90);
     if (U8(t, 2) != 0) {
         q->unk6C = (Elem *)D_08933AE0;
     } else {
         q->unk6C = (Elem *)(t + 0x20);
     }
-    n = U8(ctx, 0x14);
+    n = ctx->unk14;
     if (n == 0) {
         q->unk70 = q->unk6C + 5;
     } else {

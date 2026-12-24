@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_camera.h"
 #include "unk_save.h"
 
 typedef int s32;
@@ -14,7 +15,7 @@ extern "C" {
 extern V44 *D_089CC434;
 extern char D_089AD230[];
 extern char *D_089CBBE0;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_089CBFFC;
 extern char *D_08A62C40;
 extern char *D_08A62C64;
@@ -44,7 +45,7 @@ extern void func_088DD838(char *);
 extern void func_08859174(char *);
 extern void func_0884B284(char *);
 extern void func_088907D8(char *);
-extern void func_08812A08(char *);
+extern void func_08812A08(Unk089CBBE4 *);
 extern void func_088ADD3C(char *);
 extern s32 func_08859B44(void *, s32, s32);
 extern char *func_08897290(s32, s32);

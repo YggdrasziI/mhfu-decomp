@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B3F8F0_game_task.
  * C++ for the virtual call at vtable +0x88.
  */
+#include "unk_camera.h"
 
 /* func_09B3F8F0_game_task (game_task.ovl, ULES01213) */
 #pragma exceptions off
@@ -29,13 +30,13 @@ struct Obj {
 #define F(T, o) (*(T *)(b + (o)))
 
 extern "C" {
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 
 void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
 void func_09AC8EE0_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
 void func_09AC8DE0_game_task(Obj *o, s32 *q);
 void func_08865E40(Obj *o);
-void func_08812F90(char *arg0, s32 arg1, Obj *arg2);
+void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, Obj *arg2);
 
 void func_09B3F8F0_game_task(Obj *p) {
     char *b = (char *)p;

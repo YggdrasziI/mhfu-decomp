@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C97F48_game_sub.
  */
+#include "unk_camera.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 /* func_09C97F48_game_sub (game_sub.ovl, ULES01213)
@@ -77,7 +78,7 @@ typedef struct Obj2 {
 } Obj2;
 
 extern u32 *D_089CC000;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern char D_09CF2B58_game_sub[];
 extern char D_09CF2CA0_game_sub[];
@@ -288,7 +289,7 @@ void func_09C97F48_game_sub(Obj *o, Obj2 *a1) {
         break;
     }
     func_08861E9C(&scale, &rot, &a1->pos, order, &m);
-    mul33(&m, &m, D_089CBBE4 + 0xC80);
+    mul33(&m, &m, (char *)D_089CBBE4->unkC80);
     func_08861D7C(o->mdl, o->tex, &m, mode, k, col);
     GE_PUT(0x4A000000);
     GE_PUT(0x4B000000);

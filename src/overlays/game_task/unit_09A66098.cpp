@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A66098_game_task.
  */
+#include "unk_camera.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -64,14 +65,14 @@ extern "C" {
 
 extern Mgr *D_089CC434;
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_09A44C5C;
 extern char *D_09A4F060;
 extern Table *D_09A4F0D0;
 
 extern void func_09A686C0_game_task(char *);
 extern void func_08865BD0(UnkObj_A *);
-extern s32 func_08814048(char *, char *);
+extern s32 func_08814048(Unk089CBBE4 *, char *);
 extern s32 func_09A631A8_game_task(char *);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern s32 func_088C72B0(char *, char *);

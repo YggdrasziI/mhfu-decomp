@@ -5,6 +5,8 @@
 /* Places the sprite above its owner, with a size and an offset that follow the camera distance.
  * Owns one pointer to a virtual member: D_09B0D760 {0, 0x24, 0}. */
 
+#include "unk_camera.h"
+
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -128,17 +130,9 @@ typedef struct Obj {
     Vtx vtx[4];
 } Obj;
 
-typedef struct Cam {
-    char pad0[0xB80];
-    f32 view[4][4];
-    char padBC0[0xC80 - 0xBC0];
-    Mtx rot;
-    Mtx rot2;
-} Cam;
-
 extern "C" {
 
-extern Cam *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern f32 D_09B0D6C8_lobby_task[];
 extern Vtx D_09B0D6E0_lobby_task[];
 extern f32 D_09B0D770_lobby_task;
@@ -149,8 +143,8 @@ static inline s32 is_on(Owner *p) {
 }
 
 static inline f32 depth(Vec *v) {
-    Cam *c = D_089CBBE4;
-    return c->view[3][2] + (v->z * c->view[2][2] + (v->x * c->view[0][2] + v->y * c->view[1][2]));
+    Unk089CBBE4 *c = D_089CBBE4;
+    return c->unkB80[14] + (v->z * c->unkB80[10] + (v->x * c->unkB80[2] + v->y * c->unkB80[6]));
 }
 
 void func_09AF2C78_lobby_task(Obj *o) {
@@ -164,7 +158,7 @@ void func_09AF2C78_lobby_task(Obj *o) {
     f32 r3;
     f32 s;
     f32 size;
-    Cam *c;
+    Unk089CBBE4 *c;
     Vtx *e;
     Vtx *q;
     s32 i;
@@ -185,7 +179,7 @@ void func_09AF2C78_lobby_task(Obj *o) {
         v.y += 70.0f;
     }
     c = D_089CBBE4;
-    vec_xform(&c->rot, &v, &t);
+    vec_xform((Mtx *)c->unkC80, &v, &t);
     vec_add(&p->pos, &t, &v);
     d = -1.0f * depth(&v);
     if (d < D_09B0D770_lobby_task) {
@@ -207,13 +201,13 @@ void func_09AF2C78_lobby_task(Obj *o) {
     size = o->f3C * s;
     vec_scale(&t, &v, o->f3C);
     v.y = t.y;
-    vec_xform(&D_089CBBE4->rot2, &v, &v);
+    vec_xform((Mtx *)D_089CBBE4->unkCC0, &v, &v);
     vec_add(&p->pos, &v, &o->obj->pos);
     e = o->vtx;
     q = D_09B0D6E0_lobby_task;
     for (i = 0; i < 4; i++, q++, e++) {
         vec_set(&w, q->x, q->y, q->z, 0.0f);
-        vec_xform(&D_089CBBE4->rot, &w, &w);
+        vec_xform((Mtx *)D_089CBBE4->unkC80, &w, &w);
         vec_scale(&w, &w, size);
         e->x = o->obj->pos.x + w.x;
         e->y = o->obj->pos.y + w.y;

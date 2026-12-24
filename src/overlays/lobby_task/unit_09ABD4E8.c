@@ -1,6 +1,7 @@
 /* unit_09ABD4E8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ABD4E8_lobby_task.
  */
+#include "unk_camera.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 
@@ -178,11 +179,11 @@ static inline f32 to_rad(u32 a) {
     return r;
 }
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern u8 D_09B08658_lobby_task;
 
-extern void func_088140C4(char *, Vec *);
-extern u16 func_088147C8(char *);
+extern void func_088140C4(Unk089CBBE4 *, Vec *);
+extern u16 func_088147C8(Unk089CBBE4 *);
 
 void func_09ABD4E8_lobby_task(UnkObj_A *self) {
     Vec pos;

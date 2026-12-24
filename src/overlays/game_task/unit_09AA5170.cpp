@@ -1,6 +1,7 @@
 /* unit_09AA5170: overlay game_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09AA5170_game_task.
  */
+#include "unk_camera.h"
 #include "unk_game.h"
 
 typedef unsigned char u8;
@@ -54,7 +55,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern void func_09A67778_game_task(Obj *, u16, s32, s32);
 extern u8 func_09AAD138_game_task(Obj *);
 extern s32 func_09AA5EB0_game_task(Obj *);
@@ -74,7 +75,7 @@ extern u8 func_09AA8858_game_task(Obj *);
 extern void func_09AA8868_game_task(Obj *);
 extern s32 func_09AA8EC8_game_task(Obj *);
 extern u8 func_088D6A54(Obj *, u8);
-extern void func_08813188(char *, Obj *);
+extern void func_08813188(Unk089CBBE4 *, Obj *);
 extern void func_09BA30B0_game_task(Obj *);
 extern void func_09BA3FC0_game_task(Obj *, s32);
 extern void func_09BA6490_game_task(Obj *);

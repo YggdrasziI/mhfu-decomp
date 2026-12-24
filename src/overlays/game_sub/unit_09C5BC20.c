@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09C5BC20_game_sub.
  * Owns its jump tables at 0x09CF9980 (6 words) and 0x09CF9998 (14 words).
  */
+#include "unk_camera.h"
 #include "unk_game.h"
 
 /* func_09C5BC20_game_sub (game_sub.ovl, ULES01213)
@@ -89,7 +90,7 @@ typedef struct Obj2 {
 } Obj2;
 
 extern s32 *D_089CC000;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern char D_09CE6788_game_sub[];
 extern char D_09CE67A0_game_sub[];
@@ -531,10 +532,10 @@ void func_09C5BC20_game_sub(Obj *arg0, Obj2 *arg1) {
     }
     switch (matsel) {
     case 1:
-        mul33(&m, &m, D_089CBBE4 + 0xC80);
+        mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         break;
     case 2:
-        mul33(&m, &m, D_089CBBE4 + 0xCC0);
+        mul33(&m, &m, (char *)D_089CBBE4->unkCC0);
         break;
     }
     if (e->b50 != 0) {

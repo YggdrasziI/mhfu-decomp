@@ -1,6 +1,7 @@
 /* unit_09BA2508: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BA2508_game_task.
  */
+#include "unk_camera.h"
 #include "unk_objects.h"
 
 typedef signed char s8;
@@ -33,7 +34,7 @@ static inline void vec_xform(void *mtx, Vec *src, Vec *dst) {
         sv.q C000, 0(dst)
     }
 }
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_09A6F4C0_game_task(UnkObj_A *, s32, s16, s16);
 extern void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
@@ -43,7 +44,7 @@ extern void func_08865CEC(UnkObj_A *, s16);
 extern void func_09CB1C58(char *, s32, f32);
 extern void func_09C571D0(UnkObj_A *, s32, Vec *, s32);
 extern void func_09C5F6E0(UnkObj_A *, s32, s32, s32);
-extern void func_08812F90(char *, s32, UnkObj_A *);
+extern void func_08812F90(Unk089CBBE4 *, s32, UnkObj_A *);
 extern s32 func_09A8B690_game_task(UnkObj_A *, u32);
 extern void func_09BA2D68_game_task(Unk09A652A0 *, s32);
 extern void func_09BA3100_game_task(Unk09A652A0 *);

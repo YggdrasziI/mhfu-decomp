@@ -1,6 +1,7 @@
 /* unit_09A61150: module edit_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A61150_edit_task.
  */
+#include "unk_camera.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 
@@ -18,9 +19,9 @@ typedef struct Scene {
     Vec at;
 } Scene;
 
-extern char *D_089CBBE4;
-extern void func_08815D64(char *, Vec *, Vec *, f32);
-extern void func_088158D8(char *, Vec *, Vec *, f32);
+extern Unk089CBBE4 *D_089CBBE4;
+extern void func_08815D64(Unk089CBBE4 *, Vec *, Vec *, f32);
+extern void func_088158D8(Unk089CBBE4 *, Vec *, Vec *, f32);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 
 static inline void vec_copy(Vec *src, Vec *dst) {

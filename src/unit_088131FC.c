@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_camera.h"
 #pragma opt_propagation off
 
 typedef unsigned char u8;
@@ -26,8 +26,8 @@ typedef struct {
     s32 unk54;
 } S;
 
-void func_088131FC(char *arg0, char *arg1, u8 arg2) {
-    S *s = (S *)(arg0 + 0x7E0);
+void func_088131FC(Unk089CBBE4 *arg0, char *arg1, u8 arg2) {
+    S *s = (S *)((char *)arg0 + 0x7E0);
     char *src;
     char *dst;
     s32 n;

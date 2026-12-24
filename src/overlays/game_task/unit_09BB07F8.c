@@ -1,6 +1,7 @@
 /* unit_09BB07F8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BB07F8_game_task.
  */
+#include "unk_camera.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 
@@ -106,8 +107,8 @@ static inline void mtx_rot(Mtx *m, IVec *r) {
     mtx_euler(m, a.x, a.y, a.z);
 }
 
-extern char *D_089CBBE4;
-extern u16 func_088147C8(char *);
+extern Unk089CBBE4 *D_089CBBE4;
+extern u16 func_088147C8(Unk089CBBE4 *);
 extern s32 func_09AA5EB0_game_task(UnkObj_A *);
 
 void func_09BB07F8_game_task(char *o, Unk09A652A0 *step, f32 dist) {

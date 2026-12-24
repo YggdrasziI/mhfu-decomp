@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_camera.h"
 #include "unk_ui.h"
 
 /* func_0883FDF4: 0x0883FDF4-0x08840338 (ULES01213)
@@ -21,7 +22,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-extern s32 D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern s32 D_08A62D8C;
 extern u16 D_0893B51C;
 extern u16 D_0893B51E;
@@ -64,8 +65,8 @@ extern u16 D_0893B566;
 extern s16 D_0893B568;
 extern s16 D_0893B56A;
 
-extern s32 func_08814048(s32, s32);
-extern s8 func_08814080(s32, u8 *, u8 *, f32 *);
+extern s32 func_08814048(Unk089CBBE4 *, s32);
+extern s8 func_08814080(Unk089CBBE4 *, u8 *, u8 *, f32 *);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_0882C7B4(Unk089CBBEC *, u16, u16, s16, s16, s32, u8, u8, u8, s32, s32);
 extern void func_0882B624(Unk089CBBEC *, u16, u16, u8, u8, u8, s32, s32);

@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A72D48_game_task.
  */
-
+#include "unk_camera.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -38,10 +38,10 @@ extern "C" {
 
 extern s32 *D_089CC000;
 extern s32 D_089CBFFC;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern s32 D_08A62C58;
 
-extern s32 func_08814114(char *arg0, u8 *arg1, char *arg2);
+extern s32 func_08814114(Unk089CBBE4 *arg0, u8 *arg1, char *arg2);
 extern void func_08860A78(s32, char *);
 extern void func_08860EC0(s32, char *);
 extern void func_0884CDE4(s32, char *);

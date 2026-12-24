@@ -2,14 +2,15 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_camera.h"
 
 typedef int s32;
 typedef unsigned char u8;
 
-void func_08815004(char *arg0, s32 arg1) {
+void func_08815004(Unk089CBBE4 *arg0, s32 arg1) {
     char *p;
 
-    p = arg0 + 0xB0;
+    p = (char *)&arg0->unkB0;
     if (arg1 == 5) {
         arg1 = -1;
     }

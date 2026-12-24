@@ -1,3 +1,4 @@
+#include "unk_camera.h"
 #pragma optimize_for_size off
 
 /* func_088CB474: builds a 4-vertex GE strip whose vertex colours are
@@ -16,7 +17,7 @@ typedef union Color {
     u8 c[4];
 } Color;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern u32 *D_089CC000;
 extern Color func_088CBBAC(char *arg1, u8 *a, u8 *b, float t);
 
@@ -134,7 +135,7 @@ void func_088CB474(char *arg0) {
     u16 b;
     u16 d;
 
-    a = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-*(f32 *)(D_089CBBE4 + 0xCA0), -*(f32 *)(D_089CBBE4 + 0xCA8)) / 6.2831855f);
+    a = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-D_089CBBE4->unkC80[8], -D_089CBBE4->unkC80[10]) / 6.2831855f);
     b = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(*(f32 *)(arg0 + 0x3A4), *(f32 *)(arg0 + 0x3AC)) / 6.2831855f);
     *(s16 *)(arg0 + 0x3EA) = *(s16 *)(arg0 + 0x3F6) = *(s16 *)(arg0 + 0x3B0);
     d = b - a;

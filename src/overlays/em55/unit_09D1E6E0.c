@@ -3,6 +3,7 @@
  * func_09C6F5E8 with the byte arg2 and arg4 scaled by +0x220. Bit 1 of arg3
  * calls func_08813024; bit 0 calls func_09B63C58 then func_09B65740 with a
  * code picked from the key. Offsets are raw. */
+#include "unk_camera.h"
 #include "unk_objects.h"
 #include "unk_nodes.h"
 
@@ -16,13 +17,13 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09C18FD0 *D_09C18FD0;
 
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_08865F24(UnkObj_A *, Vec *, s32);
 extern void func_09C6F5E8(Vec *, s32, f32);
-extern void func_08813024(char *, s32, UnkObj_A *, s8);
+extern void func_08813024(Unk089CBBE4 *, s32, UnkObj_A *, s8);
 extern void func_09B63C58(Unk09C18FD0 *, UnkObj_A *, Vec *, s32);
 extern void func_09B65740(Unk09C18FD0 *, UnkObj_A *, s32);
 

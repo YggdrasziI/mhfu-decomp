@@ -1,6 +1,7 @@
 /* unit_09CCDAC0: overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09CCDAC0_game_sub.
  */
+#include "unk_camera.h"
 #include "unk_game.h"
 
 /* func_09CCDAC0_game_sub: counts a frame, then by the flag word of its
@@ -29,7 +30,7 @@ typedef struct Obj {
 } Obj;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern s32 D_09A4F0C4;
 
 extern char *func_088DCEBC(s32, s32);
@@ -69,7 +70,7 @@ void func_09CCDAC0_game_sub(Obj *o) {
         char *p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
         vec_set(&o->pos, *(f32 *)(p + 0x200), 0.0f, *(f32 *)(p + 0x208), 0.0f);
     } else if (f & 2) {
-        char *m = D_089CBBE4 + 0xC80;
+        char *m = (char *)D_089CBBE4->unkC80;
         Vec v;
         vec_set(&v, 0.0f, 0.0f, 18000.0f, 0.0f);
         vec_xform(&v, m, &v);

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A664F0_game_task.
  */
+#include "unk_camera.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -75,7 +76,7 @@ struct Obj : VB {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A62D8C;
 extern char *D_08A631A0;
@@ -118,7 +119,7 @@ extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_09AA9128_game_task(Obj *);
 extern u8 func_088DACA4(Obj *);
 extern s32 func_09A8BA20_game_task(Obj *);
-extern s32 func_08814048(char *, Obj *);
+extern s32 func_08814048(Unk089CBBE4 *, Obj *);
 extern void func_09C374D8(Obj *, f32);
 extern s32 func_09BB0EE0_game_task(Obj *);
 extern void func_09BB0E08_game_task(Obj *);
@@ -389,7 +390,7 @@ void func_09A664F0_game_task(Obj *o) {
                 func_09A6EB50_game_task(o);
             } else if ((o->b1E8 == 1 || o->b1E8 == 5) && o->b564 == 0 && (s32)((o->f410 & 8) != 0) == 1 &&
                        o->b298 != 2 && o->b298 != 6 &&
-                       (*(u8 *)(D_089CBBE4 + 0x1DF) != 0 || *(u8 *)(D_089CBBE4 + 0xA8D) != 0 ||
+                       (D_089CBBE4->unkB0[0].unk12F != 0 || D_089CBBE4->unkA8D != 0 ||
                         D_089CC438->unk6ADE0 == 1)) {
                 func_09A6EA30_game_task(o);
             }

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_camera.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -14,7 +15,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 typedef struct Pair {
     f32 a[3];
@@ -48,26 +49,26 @@ static inline void vec_rot_y(Vec *v, f32 a) {
 }
 
 u8 func_0888A73C(char *arg0, void *arg1) {
-    char *e;
+    UnkObj_A *e;
     Pair *t;
     f32 ang;
     s32 k;
     Vec v;
 
-    e = *(char **)(D_089CBBE4 + 0xA84);
+    e = D_089CBBE4->unkA84;
     k = D_089340E4[D_089CC438->unk6AF0E];
     t = &D_08933CA0[k];
-    ang = 9.58738e-05f * (f32)(s32)*(u16 *)(e + 0x320);
+    ang = 9.58738e-05f * (f32)(s32)*(u16 *)((char *)e + 0x320);
     *(f32 *)(arg0 + 0x88) = D_08934048[k];
     v.x = t->a[0];
     v.y = t->a[1];
     v.z = t->a[2];
     vec_rot_y(&v, ang);
-    func_08897BD8(arg0, e + 0x200, &v);
+    func_08897BD8(arg0, (char *)e + 0x200, &v);
     v.x = t->b[0];
     v.y = t->b[1];
     v.z = t->b[2];
     vec_rot_y(&v, ang);
-    func_08897BD8(arg0 + 0x10, e + 0x200, &v);
+    func_08897BD8(arg0 + 0x10, (char *)e + 0x200, &v);
     return 1;
 }

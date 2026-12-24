@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_camera.h"
 
 /* func_0888E788: VFPU asm blocks (notes/COMPILER.md, "VFPU in asm blocks"). */
 
@@ -13,7 +14,7 @@ typedef struct {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern s32 func_08897BD8(Vec *arg0, Vec *arg1, Vec *arg2);
 extern char *func_0888E218(char *arg0);
 
@@ -32,29 +33,29 @@ static inline void xform(Vec *v, char *m) {
 }
 
 void func_0888E788(char *arg0, Vec *out, s32 *src) {
-    char *g;
+    UnkObj_A *g;
     char *sub;
     char *m;
 
     sub = arg0 + 0xA0;
-    g = *(char **)(D_089CBBE4 + 0xA84);
+    g = D_089CBBE4->unkA84;
     out->x = 0.000244140625f * (f32)src[1];
     out->y = 0.000244140625f * (f32)src[2];
     out->z = 0.000244140625f * (f32)src[3];
     switch (*(u8 *)(arg0 + 0xE9)) {
     case 2:
     {
-        char *b = *(char **)(g + 0x190);
+        char *b = *(char * *)&g->unk190;
         s32 i = *(u8 *)(sub + 0x4B);
 
         xform(out, b + i * 0x250 + 0xD0);
         break;
     }
     case 0:
-        xform(out, g + 0x10);
+        xform(out, (char *)g + 0x10);
         break;
     case 1:
-        func_08897BD8(out, out, (Vec *)(g + 0x200));
+        func_08897BD8(out, out, (Vec *)((char *)g + 0x200));
         break;
     case 3:
         m = func_0888E218(arg0);

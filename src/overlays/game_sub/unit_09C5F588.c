@@ -1,6 +1,7 @@
 /* unit_09C5F588: overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C5F588_game_sub.
  */
+#include "unk_camera.h"
 
 /* func_09C5F588_game_sub: rebuilds two basis vectors of a frame from the
  * camera-relative direction to a point and the frame's third vector (VFPU
@@ -17,7 +18,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 
 static inline void vec_sub(Vec *a, Vec *b, Vec *dst) {
     asm {
@@ -78,7 +79,7 @@ void func_09C5F588_game_sub(void *obj, Vec *axes, Vec *pos) {
     Vec side;
     Vec fwd;
 
-    { Vec *base = (Vec *)(D_089CBBE4 + 0xC80); vec_sub(base + 2, pos, &d); }
+    { Vec *base = (Vec *)D_089CBBE4->unkC80; vec_sub(base + 2, pos, &d); }
     vec_copy(&up, &axes[2]);
     vec_cross(&side, &d, &up);
     vec_normalize(&side, &side);

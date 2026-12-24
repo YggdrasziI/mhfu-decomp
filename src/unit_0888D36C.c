@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_camera.h"
 
 /* func_0888D36C: VFPU asm blocks (notes/COMPILER.md, "VFPU in asm blocks");
  * same atan2 helper as func_08888B98. */
@@ -34,7 +35,7 @@ typedef struct {
     Sub sub;
 } Obj;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 
 extern u8 func_0888D2B4(Obj *);
 
@@ -156,9 +157,9 @@ static inline void vec_sub(Vec *b, Vec *a, Vec *dst) {
 }
 
 void func_0888D36C(Obj *p) {
-    char *g = D_089CBBE4;
+    Unk089CBBE4 *g = D_089CBBE4;
     Sub *s = &p->sub;
-    char *w;
+    UnkObj_A *w;
     Vec v;
 
     if (s->b8B == 0x3C) {
@@ -187,9 +188,9 @@ void func_0888D36C(Obj *p) {
     if (func_0888D2B4(p) != 1) {
         return;
     }
-    w = *(char **)(g + 0xA84);
+    w = g->unkA84;
     s->b8B = 0x3C;
-    vec_sub((Vec *)(w + 0x200), (Vec *)(w + 0x210), &v);
+    vec_sub((Vec *)((char *)w + 0x200), (Vec *)((char *)w + 0x210), &v);
     if (s->b8D != 0) {
         return;
     }

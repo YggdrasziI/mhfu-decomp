@@ -2,17 +2,18 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_camera.h"
 
-extern void func_088144B4(char *arg0, char *arg1, float, float, float, float);
+extern void func_088144B4(Unk089CBBE4 *arg0, char *arg1, float, float, float, float);
 extern void func_08815E9C(char *arg0);
 
-void func_088145C4(char *arg0, float arg1, float arg2, float arg3, float arg4) {
+void func_088145C4(Unk089CBBE4 *arg0, float arg1, float arg2, float arg3, float arg4) {
     float *q;
     float *p;
 
-    func_088144B4(arg0, arg0 + 0xC00, arg1, arg2, arg3, arg4);
-    q = (float *)(arg0 + 0xD00);
-    p = (float *)(arg0 + 0xC00);
+    func_088144B4(arg0, (char *)arg0->unkC00, arg1, arg2, arg3, arg4);
+    q = arg0->unkD00;
+    p = arg0->unkC00;
     asm {
         lv.q C100, 0x0(p)
         lv.q C110, 0x10(p)
@@ -45,5 +46,5 @@ void func_088145C4(char *arg0, float arg1, float arg2, float arg3, float arg4) {
         sv.q C020, 0x20(q)
         sv.q C030, 0x30(q)
     }
-    func_08815E9C(arg0);
+    func_08815E9C((char *)arg0);
 }

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09AFA238_lobby_task.
  * Step of the effect: timer, then alpha, letters, pieces and position.
  */
+#include "unk_camera.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -64,7 +65,7 @@ typedef struct Obj {
     Vec pos;
 } Obj;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern void func_09AFA2F0_lobby_task(Obj *);
 extern void func_09AFA368_lobby_task(Obj *);
 extern void func_09AFA4E8_lobby_task(Obj *);
@@ -104,7 +105,7 @@ void func_09AFA238_lobby_task(Obj *o) {
         func_09AFA2F0_lobby_task(o);
         func_09AFA368_lobby_task(o);
         func_09AFA4E8_lobby_task(o);
-        vec_scale(&o->pos, mtx_z((Mtx *)(D_089CBBE4 + 0xC80)), -40.0f);
-        vec_add(&o->pos, mtx_t((Mtx *)(D_089CBBE4 + 0xC80)), &o->pos);
+        vec_scale(&o->pos, mtx_z((Mtx *)D_089CBBE4->unkC80), -40.0f);
+        vec_add(&o->pos, mtx_t((Mtx *)D_089CBBE4->unkC80), &o->pos);
     }
 }

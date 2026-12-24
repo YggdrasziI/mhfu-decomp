@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09AFA368_lobby_task.
  * Step of the 12 letters: size bounce, position, then rotation.
  */
+#include "unk_camera.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -60,7 +61,7 @@ typedef struct Obj {
     Vec pos;
 } Obj;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Row D_09B0DC10_lobby_task[12];
 
 static inline void vec_scale(Vec *src, Vec *dst, f32 s) {
@@ -100,8 +101,8 @@ void func_09AFA368_lobby_task(Obj *o) {
             } else {
                 o->ent[i].scale = 1.0f;
             }
-            vec_scale((Vec *)(D_089CBBE4 + 0xCA0), &o->ent[i].pos, D_09B0DC10_lobby_task[i].dist);
-            vec_add(&o->ent[i].pos, (Vec *)(D_089CBBE4 + 0xCB0), &o->ent[i].pos);
+            vec_scale((Vec *)&D_089CBBE4->unkC80[8], &o->ent[i].pos, D_09B0DC10_lobby_task[i].dist);
+            vec_add(&o->ent[i].pos, (Vec *)&D_089CBBE4->unkC80[12], &o->ent[i].pos);
             o->ent[i].pos.x += D_09B0DC10_lobby_task[i].x;
             o->ent[i].pos.y += D_09B0DC10_lobby_task[i].y;
             if (o->time >= 0x28) {

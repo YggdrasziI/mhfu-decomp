@@ -3,6 +3,7 @@
  * Owns 0x09B03420-0x09B0359C (.data): pointers to member, 16 bytes apart, and two vectors
  * at 0x09B034A0 and 0x09B034B0.
  */
+#include "unk_camera.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -48,7 +49,7 @@ typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 
 extern "C" {
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C5C;
@@ -65,7 +66,7 @@ extern u16 D_09B052F4_lobby_task;
 extern char *D_09B22D70_lobby_task;
 extern char *D_09B23690_lobby_task;
 extern s32 sceWlanGetSwitchState(void);
-extern void func_088134E8(char *, f32 *, f32 *, f32 *, s32);
+extern void func_088134E8(Unk089CBBE4 *, f32 *, f32 *, f32 *, s32);
 extern void func_08834548(Unk089CBBEC *);
 extern void func_08868678(char *, char *);
 extern u8 func_088994AC(char *, char *);

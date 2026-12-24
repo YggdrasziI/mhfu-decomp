@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_camera.h"
 
 /* func_08860EC0: appends display-list words for three entries through
  * D_089CC000 (hypothesis: GE light type, position and colour commands). */
@@ -21,7 +22,7 @@ typedef struct Vec {
 
 typedef struct Ent { float f[12]; } Ent;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern u32 *D_089CC000;
 
 extern void func_08860CB0(Color *out, char *arg1, char *arg2, s32 idx);
@@ -53,7 +54,7 @@ void func_08860EC0(char *arg0, char *arg1) {
         func_08860CB0(&tmp, arg0, arg1, i);
         c = tmp;
         *D_089CC000++ = (i + 0x5F) << 24;
-        vec_transform((float *)(D_089CBBE4 + 0xBC0), v + 8, &p);
+        vec_transform(D_089CBBE4->unkBC0, v + 8, &p);
         *D_089CC000++ = (*(u32 *)&p.x >> 8) | ((i * 3 + 0x63) << 24);
         *D_089CC000++ = (*(u32 *)&p.y >> 8) | ((i * 3 + 0x64) << 24);
         *D_089CC000++ = (*(u32 *)&p.z >> 8) | ((i * 3 + 0x65) << 24);

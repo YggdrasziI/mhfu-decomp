@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B3F160_game_task.
  * Owns the jump table jtbl_09C0EED0_game_task (10 words, cases 0 to 9).
  */
+#include "unk_camera.h"
 #include "unk_game.h"
 
 /* func_09B3F160_game_task: steps the byte state at +0x1D5 (states 0 to 9);
@@ -84,13 +85,13 @@ static inline void copy_vec(Vec *src, Vec *dst) {
 
 extern "C" {
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 
 void func_09AD8638_game_task(Obj *o);
 void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
 void func_08865E40(Obj *o);
-void func_08812F90(char *arg0, s32 arg1, Obj *arg2);
+void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, Obj *arg2);
 void func_09AC8DE0_game_task(Obj *o, s32 *q);
 void func_09AD37F8_game_task(Obj *o, s16 n);
 void func_09AD23D0_game_task(Obj *o);

@@ -1,6 +1,7 @@
 /* unit_09D1EA80: module em40 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1EA80_em40.
  */
+#include "unk_camera.h"
 #include "unk_objects.h"
 
 typedef unsigned char u8;
@@ -8,11 +9,11 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u8 func_09AD9A10(UnkObj_A *p, s32 arg1, u8 flags);
 extern u8 func_08864408(f32, char *, s32);
-extern void func_08812F90(char *arg0, s32 arg1, UnkObj_A *arg2);
+extern void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, UnkObj_A *arg2);
 extern void func_09D1C988_em40(UnkObj_A *, u8);
 extern s32 func_09D1CCA0_em40(UnkObj_A *);
 extern void func_09D1CDC8_em40(UnkObj_A *);

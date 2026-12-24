@@ -1,6 +1,7 @@
 /* unit_09B9F188: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B9F188_game_task.
  */
+#include "unk_camera.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -19,7 +20,7 @@ typedef struct Mtx {
 
 extern u32 *D_089CC000;
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09D19760 *D_09D19760;
 
 extern void func_08862354(Mtx *, char *);
@@ -175,7 +176,7 @@ void func_09B9F188_game_task(char *o, char *pos) {
         m.m[12] = px;
         m.m[13] = py;
         m.m[14] = pz;
-        mul33(&m, &m, D_089CBBE4 + 0xC80);
+        mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         func_08862354(&m, a + 0x10);
         func_08862D34(a, 0x60, 2);
         func_08862800(a, 0x60, 0xFF, 0x95, 0);

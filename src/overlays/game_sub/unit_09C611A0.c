@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09C611A0_game_sub.
  * Owns its jump table at 0x09CF9A98 (14 words).
  */
+#include "unk_camera.h"
 #include "unk_game.h"
 
 /* func_09C611A0_game_sub (game_sub.ovl, ULES01213)
@@ -89,7 +90,7 @@ typedef struct Obj2 {
 } Obj2;
 
 extern s32 *D_089CC000;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern char *D_09CE8E40_game_sub;
 extern char *D_09CE8E44_game_sub;
@@ -240,7 +241,7 @@ void func_09C611A0_game_sub(Obj *arg0, Obj2 *arg1) {
     func_08861E9C(&scale, &rot, &arg1->pos, 3, &m);
     switch (arg0->kind) {
     case 0:
-        mul33(&m, &m, D_089CBBE4 + 0xC80);
+        mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         *D_089CC000 = 0xE7000001;
         D_089CC000 += 1;
         k = 2;
@@ -270,7 +271,7 @@ void func_09C611A0_game_sub(Obj *arg0, Obj2 *arg1) {
         mode = 0x26;
         break;
     case 2:
-        mul33(&m, &m, D_089CBBE4 + 0xC80);
+        mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         *D_089CC000 = 0xE7000001;
         D_089CC000 += 1;
         k = 2;
@@ -279,7 +280,7 @@ void func_09C611A0_game_sub(Obj *arg0, Obj2 *arg1) {
     case 3:
     case 12:
     case 13:
-        mul33(&m, &m, D_089CBBE4 + 0xC80);
+        mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         *D_089CC000 = 0xE7000001;
         D_089CC000 += 1;
         k = 2;
@@ -294,7 +295,7 @@ void func_09C611A0_game_sub(Obj *arg0, Obj2 *arg1) {
     case 4:
     case 8:
     case 11:
-        mul33(&m, &m, D_089CBBE4 + 0xC80);
+        mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         *D_089CC000 = 0xE7000001;
         D_089CC000 += 1;
         k = 2;
@@ -318,7 +319,7 @@ void func_09C611A0_game_sub(Obj *arg0, Obj2 *arg1) {
         mode = 0x31;
         break;
     case 6:
-        mul33(&m, &m, D_089CBBE4 + 0xC80);
+        mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         *D_089CC000 = 0xE7000001;
         D_089CC000 += 1;
         k = 2;
@@ -337,7 +338,7 @@ void func_09C611A0_game_sub(Obj *arg0, Obj2 *arg1) {
     case 7:
         break;
     case 10:
-        mul33(&m, &m, D_089CBBE4 + 0xC80);
+        mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         *D_089CC000 = 0xE7000001;
         D_089CC000 += 1;
         k = 2;

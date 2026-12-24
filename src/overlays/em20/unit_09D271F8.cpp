@@ -1,5 +1,6 @@
 /* func_09D271F8_em20: state machine on the byte at +0x1D5 (states 0 to 3),
  * timer at +0x414, effect slot at +0x790+0x39. C++ for the virtual call. */
+#include "unk_camera.h"
 #include "unk_quest.h"
 #pragma exceptions off
 
@@ -50,13 +51,13 @@ struct Obj {
 
 extern "C" {
 extern Unk08A62C7C *D_08A62C7C;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 
 void func_09AC92B0(Obj *o, s32 a, s32 b);
 void func_09ABAEF0(Obj *o);
 void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
 u8 func_08864348(float, char *, s32);
-void func_08812F90(char *arg0, s32 arg1, Obj *arg2);
+void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, Obj *arg2);
 s32 func_09AD82C8(Obj *o);
 void func_09D1C648_em20(Obj *p);
 void func_08865F24(Obj *, Vec *, s16);

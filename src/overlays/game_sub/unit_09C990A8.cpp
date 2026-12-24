@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C990A8_game_sub.
  */
+#include "unk_camera.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -180,7 +181,7 @@ static inline void set_pm3(Obj *o) {
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_08A631A0;
 extern char *D_09CF3278_game_sub[];
 extern s16 D_09CF3348_game_sub[];
@@ -317,7 +318,7 @@ void func_09C990A8_game_sub(Obj *o) {
             v.x = (f32)e->timer * (0.030000001f * (f32)((e->h44 & 0x3FF) - 0x200)) / (f32)dur;
             v.y = 0.0f;
             v.z = 0.0f;
-            vec_xform((Mtx *)(D_089CBBE4 + 0xC80), &v);
+            vec_xform((Mtx *)D_089CBBE4->unkC80, &v);
             v.x += tmp.x;
             v.y += tmp.y;
             v.z += tmp.z;
@@ -335,7 +336,7 @@ void func_09C990A8_game_sub(Obj *o) {
             v.x = (f32)e->timer * (0.010000001f * (f32)((e->h44 & 0x3FF) - 0x200)) / (f32)dur;
             v.y = 0.0f;
             v.z = 0.0f;
-            vec_xform((Mtx *)(D_089CBBE4 + 0xC80), &v);
+            vec_xform((Mtx *)D_089CBBE4->unkC80, &v);
             v.x += tmp.x;
             v.y += tmp.y;
             v.z += tmp.z;
@@ -349,7 +350,7 @@ void func_09C990A8_game_sub(Obj *o) {
             k++;
             func_08852114(D_089CC438, key, &e->v10, (f32)e->timer);
             v.z = 5.0f * (f32)i;
-            vec_xform((Mtx *)(D_089CBBE4 + 0xC80), &v);
+            vec_xform((Mtx *)D_089CBBE4->unkC80, &v);
             break;
         case 6:
             vec_copy(&o->pos, &e->v20);
@@ -360,7 +361,7 @@ void func_09C990A8_game_sub(Obj *o) {
             k += 2;
             func_08852618(D_089CC438, key, &e->f30, (f32)e->timer);
             v.z = 5.0f * (f32)i;
-            vec_xform((Mtx *)(D_089CBBE4 + 0xC80), &v);
+            vec_xform((Mtx *)D_089CBBE4->unkC80, &v);
             break;
         case 5:
             key = D_09CF3278_game_sub[k];
@@ -370,7 +371,7 @@ void func_09C990A8_game_sub(Obj *o) {
             v.y = 0.0f;
             v.z = 0.0f;
             e->v20.y += 1.25f;
-            vec_xform((Mtx *)(D_089CBBE4 + 0xC80), &v);
+            vec_xform((Mtx *)D_089CBBE4->unkC80, &v);
             break;
         case 8:
             vec_copy(&o->pos, &e->v20);

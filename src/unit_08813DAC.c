@@ -2,19 +2,20 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_camera.h"
 
 typedef signed char s8;
 typedef short s16;
 typedef int s32;
 
-void func_08813DAC(char *arg0) {
-    *(s8 *)(arg0 + 0x968) = 0;
-    *(s16 *)(arg0 + 0x964) = 0;
-    *(s8 *)(arg0 + 0x9BE) = 0;
-    *(s8 *)(arg0 + 0x9BF) = 0;
-    *(s32 *)(arg0 + 0x9C0) = 0;
-    *(s8 *)(arg0 + 0xA0B) = 0;
-    *(s8 *)(arg0 + 0xAAA) = 1;
-    *(s8 *)(arg0 + 0xA80) = 0;
-    *(s8 *)(arg0 + 0xA0A) = 0;
+void func_08813DAC(Unk089CBBE4 *arg0) {
+    arg0->unkB0[5].unk98 = 0;
+    arg0->unkB0[5].unk94 = 0;
+    arg0->unkB0[5].unkEE = 0;
+    arg0->unkB0[5].unkEF = 0;
+    arg0->unkB0[5].unkF0 = 0;
+    arg0->unkB0[5].unk13B = 0;
+    arg0->unkAAA = 1;
+    arg0->unkA80 = 0;
+    arg0->unkB0[5].unk13A = 0;
 }

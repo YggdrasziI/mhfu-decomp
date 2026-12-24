@@ -1,6 +1,8 @@
 /* unit_09A6CF20: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6CF20_arcade_task.
  */
+#include "unk_camera.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -28,7 +30,7 @@ struct Obj {
 
 extern "C" {
 extern s32 D_09A4F0C4;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_08A62C58;
 
 extern Obj *func_088DCEBC(s32, s32);
@@ -51,6 +53,6 @@ extern "C" void func_09A6CF20_arcade_task(char *arg0) {
     func_088DB0A0(D_09A4F0C4);
     func_088DB338(D_09A4F0C4);
     func_088DB39C(D_09A4F0C4);
-    func_08815964(D_089CBBE4);
+    func_08815964((char *)D_089CBBE4);
     func_088607F8(D_08A62C58);
 }

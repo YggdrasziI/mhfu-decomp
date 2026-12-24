@@ -1,4 +1,5 @@
 /* func_09D24C10_em02: state machine on the byte at +0x1D5 (cases 0-12, jump table), then a func_09AD7EA8 check that resets the position and calls the virtual method at vtable +0x88. C++ for the virtual call. */
+#include "unk_camera.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 #pragma exceptions off
@@ -108,7 +109,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 extern "C" {
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern void func_09D1F108_em02(Obj *p, s32 a1);
 extern s32 func_09D1F3D0_em02(Obj *p);
 extern void func_09D1F000_em02(Obj *p, s32 idx);
@@ -116,7 +117,7 @@ extern u8 func_08864348(char *, s32, f32);
 extern u8 func_09AD9B50(Obj *, u16, s32);
 extern void func_09ACF980(Obj *, char *, f32, f32);
 extern void func_09AC8CF8(Obj *, char *);
-extern void func_08812F90(char *arg0, s32 arg1, Obj *arg2);
+extern void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, Obj *arg2);
 extern void func_09D1F928_em02(Obj *p, s32 a1, s32 a2);
 extern void func_09D1F998_em02(Obj *p, s32 a1, s32 a2);
 extern void func_09D1FA78_em02(Obj *p);

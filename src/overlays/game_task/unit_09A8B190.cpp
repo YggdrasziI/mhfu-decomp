@@ -1,6 +1,7 @@
 /* unit_09A8B190: 0x09A8B190-0x09A8B2F0, overlay game_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A8B190_game_task.
  */
+#include "unk_camera.h"
 #include "unk_game.h"
 
 /* func_09A8B190_game_task: C++ for the virtual call at vtable +0x6C. */
@@ -44,8 +45,8 @@ struct Obj {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBE4;
-extern u16 func_088147C8(char *);
+extern Unk089CBBE4 *D_089CBBE4;
+extern u16 func_088147C8(Unk089CBBE4 *);
 extern void func_09A8BB90_game_task(Obj *);
 
 s32 func_09A8B190_game_task(Obj *arg0) {

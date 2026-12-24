@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A6D7E0_lobby_task.
  * Owns 0x09B033E0-0x09B0341C (.data): four pointers to member, 16 bytes apart.
  */
+#include "unk_camera.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -42,7 +43,7 @@ struct Mgr {
 
 extern "C" {
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CBBEC *D_089CBBEC;
 extern char *D_089CC01C;
 extern Mgr *D_089CC434;
@@ -57,7 +58,7 @@ extern char *D_09CFB898;
 extern char *D_09CFBBF0;
 extern char *D_09B22D70_lobby_task;
 extern char *D_09B23A98_lobby_task;
-extern void func_08812B1C(char *);
+extern void func_08812B1C(Unk089CBBE4 *);
 extern void func_08816BE4(Unk089CBBEC *);
 extern void func_08834548(Unk089CBBEC *);
 extern void func_0884D790(char *, s16, s32);

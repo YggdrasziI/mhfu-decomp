@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_camera.h"
 
 typedef int s32;
 
@@ -94,32 +95,32 @@ static inline void mtx_inverse(Mtx *src, Mtx *dst) {
     }
 }
 
-void func_08814268(char *arg0, Vec *arg1, Vec *arg2, Vec *arg3) {
+void func_08814268(Unk089CBBE4 *arg0, Vec *arg1, Vec *arg2, Vec *arg3) {
     Vec d;
     Vec a;
     Vec b;
     float s;
 
-    ((Vec *)(arg0 + 0xB40))->x = arg1->x;
-    ((Vec *)(arg0 + 0xB40))->y = arg1->y;
-    ((Vec *)(arg0 + 0xB40))->z = arg1->z;
-    ((Vec *)(arg0 + 0xB40))->w = arg1->w;
-    ((Vec *)(arg0 + 0xB50))->x = arg2->x;
-    ((Vec *)(arg0 + 0xB50))->y = arg2->y;
-    ((Vec *)(arg0 + 0xB50))->z = arg2->z;
-    ((Vec *)(arg0 + 0xB50))->w = arg2->w;
-    ((Vec *)(arg0 + 0xB60))->x = arg3->x;
-    ((Vec *)(arg0 + 0xB60))->y = arg3->y;
-    ((Vec *)(arg0 + 0xB60))->z = arg3->z;
-    ((Vec *)(arg0 + 0xB60))->w = arg3->w;
+    ((Vec *)arg0->unkB40)->x = arg1->x;
+    ((Vec *)arg0->unkB40)->y = arg1->y;
+    ((Vec *)arg0->unkB40)->z = arg1->z;
+    ((Vec *)arg0->unkB40)->w = arg1->w;
+    ((Vec *)arg0->unkB50)->x = arg2->x;
+    ((Vec *)arg0->unkB50)->y = arg2->y;
+    ((Vec *)arg0->unkB50)->z = arg2->z;
+    ((Vec *)arg0->unkB50)->w = arg2->w;
+    ((Vec *)arg0->unkB60)->x = arg3->x;
+    ((Vec *)arg0->unkB60)->y = arg3->y;
+    ((Vec *)arg0->unkB60)->z = arg3->z;
+    ((Vec *)arg0->unkB60)->w = arg3->w;
     vec_sub(&d, arg2, arg1);
-    *(float *)(arg0 + 0xDB8) = vec_dot(&d, &d);
-    *(float *)(arg0 + 0xDB8) = sqrt_vfpu(*(float *)(arg0 + 0xDB8));
-    func_08815700((Mtx *)(arg0 + 0xB80), arg1, arg2, arg3);
+    arg0->unkDB8 = vec_dot(&d, &d);
+    arg0->unkDB8 = sqrt_vfpu(arg0->unkDB8);
+    func_08815700((Mtx *)arg0->unkB80, arg1, arg2, arg3);
     s = *D_08A62C40;
     vec_scale(&a, arg1, s);
     vec_scale(&b, arg2, s);
-    func_08815700((Mtx *)(arg0 + 0xBC0), &a, &b, arg3);
-    mtx_inverse((Mtx *)(arg0 + 0xB80), (Mtx *)(arg0 + 0xC80));
-    mtx_inverse((Mtx *)(arg0 + 0xBC0), (Mtx *)(arg0 + 0xC40));
+    func_08815700((Mtx *)arg0->unkBC0, &a, &b, arg3);
+    mtx_inverse((Mtx *)arg0->unkB80, (Mtx *)arg0->unkC80);
+    mtx_inverse((Mtx *)arg0->unkBC0, (Mtx *)arg0->unkC40);
 }

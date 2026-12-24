@@ -3,6 +3,7 @@
  * Owns 0x09B035A0-0x09B035FC (.data): two vectors, then four pointers to member
  * {0, -1, func_09A6DDD0_lobby_task}, 16 bytes apart.
  */
+#include "unk_camera.h"
 #include "unk_game.h"
 
 /* Scene step (state at +0x1C): event scenes with camera cuts and fades, then sets
@@ -56,7 +57,7 @@ typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 
 extern "C" {
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62D8C;
@@ -66,10 +67,10 @@ extern char *D_09B22D70_lobby_task;
 extern char *D_09B23690_lobby_task;
 extern char *D_09B23698_lobby_task;
 extern char *D_09B23A98_lobby_task;
-extern void func_088134E8(char *, f32 *, f32 *, f32 *, s32);
-extern void func_08813558(char *, s32);
-extern void func_08813DAC(char *);
-extern s32 func_08813DD8(char *);
+extern void func_088134E8(Unk089CBBE4 *, f32 *, f32 *, f32 *, s32);
+extern void func_08813558(Unk089CBBE4 *, s32);
+extern void func_08813DAC(Unk089CBBE4 *);
+extern s32 func_08813DD8(Unk089CBBE4 *);
 extern void func_0884D790(char *, s16, s32);
 extern void func_0884FAC4(char *, s32);
 extern void func_08882B58(char *, s32, s32);

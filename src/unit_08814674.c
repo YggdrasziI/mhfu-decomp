@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_camera.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -31,19 +31,19 @@ static inline void mtx_apply(float *dst, float *m, float *v) {
     }
 }
 
-void func_08814674(char *arg0, float *arg1, float *arg2) {
+void func_08814674(Unk089CBBE4 *arg0, float *arg1, float *arg2) {
     float tmp[4] __attribute__((aligned(16)));
     u8 flag;
     vec4_scale(arg1, arg2, *D_08A62C40);
     arg1[3] = 1.0f;
-    mtx_apply(tmp, (float *)(arg0 + 0xBC0), arg1);
-    mtx_apply(arg1, (float *)(arg0 + 0xC00), tmp);
+    mtx_apply(tmp, arg0->unkBC0, arg1);
+    mtx_apply(arg1, arg0->unkC00, tmp);
     flag = 0;
     if (-1e-5f < arg1[3] && arg1[3] < 1e-5f) flag = 1;
     if (flag == 1) arg1[3] = 1.0f;
-    arg1[0] = *(float *)(arg0 + 0xDAC) + *(float *)(arg0 + 0xDA0) * arg1[0] / arg1[3];
-    arg1[1] = *(float *)(arg0 + 0xDB0) + *(float *)(arg0 + 0xDA4) * arg1[1] / arg1[3];
-    arg1[2] = *(float *)(arg0 + 0xDB4) + *(float *)(arg0 + 0xDA8) * arg1[2] / arg1[3];
-    arg1[0] -= *(float *)(arg0 + 0xB70);
-    arg1[1] -= *(float *)(arg0 + 0xB74);
+    arg1[0] = arg0->unkDAC[0] + arg0->unkDA0[0] * arg1[0] / arg1[3];
+    arg1[1] = arg0->unkDAC[1] + arg0->unkDA0[1] * arg1[1] / arg1[3];
+    arg1[2] = arg0->unkDAC[2] + arg0->unkDA0[2] * arg1[2] / arg1[3];
+    arg1[0] -= arg0->unkB70;
+    arg1[1] -= arg0->unkB74;
 }

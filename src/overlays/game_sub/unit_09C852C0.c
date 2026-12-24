@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C852C0_game_sub.
  */
+#include "unk_camera.h"
 #include "unk_nodes.h"
 #pragma optimize_for_size off
 
@@ -46,7 +47,7 @@ typedef struct Obj2 {
 } Obj2;
 
 extern u32 *D_089CC000;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09D19760 *D_09D19760_game_sub;
 
 extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
@@ -101,7 +102,7 @@ void func_09C852C0_game_sub(Obj *o, Obj2 *a1) {
     scale.y = sc;
     scale.z = sc;
     func_08861E9C(&scale, &rot, &a1->pos, 6, &m);
-    mul33(&m, &m, D_089CBBE4 + 0xC80);
+    mul33(&m, &m, (char *)D_089CBBE4->unkC80);
     switch (o->kind) {
     case 8:
         func_088629DC(mdl, 0x49, 0xFF, 0xFF, 0xFF);

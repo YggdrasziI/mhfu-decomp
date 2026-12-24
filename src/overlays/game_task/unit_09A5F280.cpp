@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A5F280_game_task.
  */
+#include "unk_camera.h"
 #include "unk_quest.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
@@ -29,7 +30,7 @@ typedef void (C::*PMF)();
 
 extern "C" {
 extern char *D_09A4F0D0;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_089CBFFC;
 extern char *D_08A62C5C;
 extern Unk09D19760 *D_09D19760;
@@ -47,7 +48,7 @@ extern s32 D_09BB7180_game_task[];
 
 void *memcpy(void *, const void *, unsigned int);
 extern void func_088DD8A8(char *);
-extern void func_08812A08(char *);
+extern void func_08812A08(Unk089CBBE4 *);
 extern void func_0884B284(char *);
 extern void func_088664F8(char *);
 extern void func_09C2BF00(Unk09D19760 *);

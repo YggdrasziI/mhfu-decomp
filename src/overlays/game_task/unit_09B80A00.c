@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09B80A00_game_task.
  * Same code as func_08852740 (src/unit_08852740.c) with other symbols.
  */
+#include "unk_camera.h"
+
 /* func_09B80A00_game_task */
 #pragma optimize_for_size off
 
@@ -11,7 +13,7 @@ typedef struct {
     float x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 
 static inline void vec_sub3(Vec *dst, Vec *a, Vec *b) {
     asm {
@@ -72,7 +74,7 @@ void func_09B80A00_game_task(s32 arg0, Vec *arg1, Vec *arg2) {
     Vec n;
     Vec s;
 
-    { Vec *base = (Vec *)(D_089CBBE4 + 0xC80); vec_sub3(&diff, base + 3, arg2); }
+    { Vec *base = (Vec *)D_089CBBE4->unkC80; vec_sub3(&diff, base + 3, arg2); }
     vec_copy(&up, arg1 + 2);
     vec_cross(&n, &diff, &up);
     vec_normalize(&n, &n);

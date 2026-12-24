@@ -7,6 +7,7 @@
  * inline helper: written in place, the branch after its `||` test becomes a
  * branch-likely.
  */
+#include "unk_camera.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -206,7 +207,7 @@ typedef struct Obj {
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern s32 D_089CBFFC;
 extern char *D_08A631A0;
 extern s16 D_09CE8F10_game_sub[];
@@ -235,8 +236,8 @@ extern u32 func_088DAEA8(UnkObj_A *);
 extern u8 func_08865CB8(UnkObj_A *, s32, s32);
 extern u8 func_08864408(char *, s32, float);
 extern u16 func_088900C4(char *, s32);
-extern void func_088140C4(char *, Vec *);
-extern void func_088140E4(char *, Vec *);
+extern void func_088140C4(Unk089CBBE4 *, Vec *);
+extern void func_088140E4(Unk089CBBE4 *, Vec *);
 extern s32 func_0884CBD8(s32, s32, Sub *, Vec *, s32);
 extern void func_08852114(Unk089CC438 *, s32, Rec *, f32);
 extern void func_088522CC(Unk089CC438 *, s32, s32, u32 *);
@@ -690,7 +691,7 @@ rec++;                    continue;
                 { f32 m = o->f3C * (f32)((o->h3A & 0xF) + 15); vA0.x = m * (s - 0.5f); }
                 vA0.z = 0.0f;
                 vA0.y = 0.5f * o->f3C * (f32)((((o->h3A & 0x300) >> 8) + 2) * t);
-                vec_xform((Mtx *)(D_089CBBE4 + 0xC80), &vA0, &vA0);
+                vec_xform((Mtx *)D_089CBBE4->unkC80, &vA0, &vA0);
                 moved = 1;
             }
             if (rec->timer == 1) {

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AECC50_game_task.
  */
+#include "unk_camera.h"
 
 /* func_09AECC50_game_task: steps the byte state at +0x1D5 (states 0 to 4).
  * State 2 waits for +0x204 to reach +0x2A0 - +0x2A8; state 3 waits for the
@@ -72,7 +73,7 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 
 void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
 void func_08865E40(Obj *o);
@@ -80,7 +81,7 @@ void func_09AC8CF8_game_task(Obj *o, s32 *q);
 void func_09AC8DE0_game_task(Obj *o, s32 *q);
 void func_09AF18D8_game_task(Obj *o, f32 f);
 void func_09AF1990_game_task(Obj *o, s32 a1);
-void func_08812F90(char *arg0, s32 arg1, Obj *arg2);
+void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, Obj *arg2);
 
 void func_09AECC50_game_task(Obj *o) {
     Sub *s;

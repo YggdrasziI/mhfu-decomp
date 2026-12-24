@@ -3,13 +3,14 @@
  * Bounds (hypothesis): 1 function between unit_08813E10 and unit_08813E70.
  * Its jump table (0x089108C0-0x08910928) is linked from this unit.
  */
+#include "unk_camera.h"
 
 typedef int s32;
 typedef unsigned char u8;
 
-s32 func_08813E20(u8 *arg0) {
-    if (arg0[0x961] != 0) {
-        switch (arg0[0x9BE]) {
+s32 func_08813E20(Unk089CBBE4 *arg0) {
+    if (((u8 *)arg0)[0x961] != 0) {
+        switch (((u8 *)arg0)[0x9BE]) {
         case 0x50:
         case 0x51:
         case 0x52:

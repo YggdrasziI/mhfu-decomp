@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09AFA4E8_lobby_task.
  * Step of the 20 falling pieces.
  */
+#include "unk_camera.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -60,7 +61,7 @@ typedef struct Obj {
     Vec pos;
 } Obj;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_08A631A0;
 extern u16 func_088900C4(char *, s32);
 extern void func_09AFA0B8_lobby_task(Obj *, s32);
@@ -117,8 +118,8 @@ void func_09AFA4E8_lobby_task(Obj *o) {
             o->ent2[i].y -= 6.0f;
             s = 30.0f * sin_vfpu(6.2831855f * (6.0f * (f32)(o->ent2[i].time % 60) / 360.0f));
             o->ent2[i].ang += o->ent2[i].step;
-            vec_scale((Vec *)(D_089CBBE4 + 0xCA0), &o->ent2[i].pos, -230.0f);
-            vec_add(&o->ent2[i].pos, (Vec *)(D_089CBBE4 + 0xCB0), &o->ent2[i].pos);
+            vec_scale((Vec *)&D_089CBBE4->unkC80[8], &o->ent2[i].pos, -230.0f);
+            vec_add(&o->ent2[i].pos, (Vec *)&D_089CBBE4->unkC80[12], &o->ent2[i].pos);
             o->ent2[i].pos.x += o->ent2[i].x - s;
             o->ent2[i].pos.y += o->ent2[i].y;
             if (o->ent2[i].y < -100.0f) {

@@ -4,6 +4,7 @@
  * Owns two pointer-to-member constants {0, 0x24, 0} in its .data:
  * D_09CE9F00_game_sub and D_09CE9F10_game_sub.
  */
+#include "unk_camera.h"
 #include "unk_nodes.h"
 
 /* func_09C6C878_game_sub (game_sub.ovl, ULES01213)
@@ -52,12 +53,6 @@ struct C {
 };
 typedef void (C::*PMF)();
 
-typedef struct Cam {
-    f32 f0;
-    char pad4[0xC80 - 4];
-    Mtx m;
-} Cam;
-
 typedef struct Link {
     char pad0[4];
     u32 flags;
@@ -96,7 +91,7 @@ typedef struct Obj {
 
 extern "C" {
 
-extern Cam *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09D19760 *D_09D19760_game_sub;
 extern u16 D_09CE9D38_game_sub[];
 
@@ -148,7 +143,7 @@ void func_09C6C878_game_sub(Obj *o) {
     Vec diff;
     Vec v2;
     Vec v;
-    Cam *cam;
+    Unk089CBBE4 *cam;
     Mtx *m;
     s8 *p;
     Ent *e;
@@ -209,10 +204,10 @@ void func_09C6C878_game_sub(Obj *o) {
         break;
     }
     cam = D_089CBBE4;
-    m = &cam->m;
-    cp.x = cam->m.r[3].x;
-    cp.y = cam->m.r[3].y;
-    cp.z = cam->m.r[3].z;
+    m = (Mtx *)cam->unkC80;
+    cp.x = cam->unkC80[12];
+    cp.y = cam->unkC80[13];
+    cp.z = cam->unkC80[14];
     vec_sub(&diff, &cp, &o->pos);
     d2 = vec_dot(&diff, &diff);
     if (d2 > 3610000.0f) {
@@ -221,7 +216,7 @@ void func_09C6C878_game_sub(Obj *o) {
             v.x = 0.0f;
             v.y = 0.0f;
             v.z = 400.0f * (f32)i;
-            vec_xform(&D_089CBBE4->m, &v, &v);
+            vec_xform((Mtx *)D_089CBBE4->unkC80, &v, &v);
             if (flag == 0) {
                 e->f28 = (f32)o->h38 / 120.0f;
             } else {
@@ -238,7 +233,7 @@ void func_09C6C878_game_sub(Obj *o) {
     }
     v2.x = 0.0f;
     v2.y = 0.0f;
-    v2.z = -1.1f * cam->f0;
+    v2.z = -1.1f * cam->unk0;
     vec_xform(m, &v2, &v);
     a = flag == 0 ? (u32)(2.125f * (f32)o->h38) : 0xFF;
     p = (s8 *)D_09D19760_game_sub;
@@ -249,9 +244,9 @@ void func_09C6C878_game_sub(Obj *o) {
             Link *l;
             cam = D_089CBBE4;
             l = e->link;
-            l->pos.x = cam->m.r[3].x;
-            l->pos.y = cam->m.r[3].y;
-            l->pos.z = cam->m.r[3].z;
+            l->pos.x = cam->unkC80[12];
+            l->pos.y = cam->unkC80[13];
+            l->pos.z = cam->unkC80[14];
             vec_add(&v, &e->link->pos, &e->link->pos);
             e->link->flags &= ~4;
             ((s8 *)D_09D19760_game_sub)[0] = 1;

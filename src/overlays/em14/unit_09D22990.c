@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D22990_em14.
  * Same shape as func_09D22688_em14 (src/overlays/em14/unit_09D22688.c), other states.
  */
+#include "unk_camera.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 typedef unsigned char u8;
@@ -10,12 +11,12 @@ typedef int s32;
 typedef short s16;
 typedef float f32;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_08865E40(UnkObj_A *);
 extern void func_09AC8CF8(UnkObj_A *, char *);
-extern void func_08812F90(char *arg0, s32 arg1, UnkObj_A *arg2);
+extern void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, UnkObj_A *arg2);
 extern void func_09D1F4A8_em14(UnkObj_A *, s32);
 extern u8 func_09D1F7F0_em14(UnkObj_A *);
 extern void func_09D1FAB0_em14(UnkObj_A *);

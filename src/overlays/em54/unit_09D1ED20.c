@@ -4,6 +4,7 @@
  * scale from func_08852114, colour from func_088522CC, drawn by func_08861D7C.
  * Names are hypotheses read from the code.
  */
+#include "unk_camera.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -62,7 +63,7 @@ typedef struct Obj2 {
 } Obj2;
 
 extern u32 *D_089CC000;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern Unk09D19760 *D_09D19760;
 extern char D_09D37590_em54[];
@@ -177,7 +178,7 @@ void func_09D1ED20_em54(Obj *o, Obj2 *arg1) {
         scale.x *= sub->scale;
         scale.y *= sub->scale;
         func_08861E9C(&scale, &rot, &arg1->pos, 3, &m);
-        mul33(&m, &m, (Mtx *)(D_089CBBE4 + 0xC80));
+        mul33(&m, &m, (Mtx *)D_089CBBE4->unkC80);
         func_088522CC(D_089CC438, keys2, o->timer, &col);
         *D_089CC000 = 0xE7000001;
         D_089CC000 += 1;

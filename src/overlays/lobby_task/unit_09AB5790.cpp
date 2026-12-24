@@ -1,6 +1,7 @@
 /* unit_09AB5790: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB5790_lobby_task.
  */
+#include "unk_camera.h"
 #include "unk_nodes.h"
 #include "unk_objects.h"
 
@@ -71,7 +72,7 @@ extern "C" {
 
 extern u32 *D_089CC000;
 extern s32 D_089CBFFC;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09D19760 *D_09D19760;
 extern Kind D_09B07CD0_lobby_task[];
 extern float D_09B07CE4_lobby_task[][16];
@@ -87,10 +88,10 @@ extern Vec D_09B08600_lobby_task[];
 extern float D_09B08620_lobby_task;
 extern float D_09B08628_lobby_task;
 
-extern void func_088140C4(char *, Vec *);
-extern void func_088140E4(char *, Vec *);
-extern void func_08814104(char *, Vec *);
-extern void func_08814268(char *, Vec *, Vec *, Vec *);
+extern void func_088140C4(Unk089CBBE4 *, Vec *);
+extern void func_088140E4(Unk089CBBE4 *, Vec *);
+extern void func_08814104(Unk089CBBE4 *, Vec *);
+extern void func_08814268(Unk089CBBE4 *, Vec *, Vec *, Vec *);
 extern void func_0884CDE4(s32, Mtx *);
 extern void func_08862354(Mtx *, char *);
 extern void func_0886171C(char *, s32, char *, s32);
@@ -464,7 +465,7 @@ void func_09AB5790_lobby_task(char *arg0) {
         }
         vec_add(&pos, pos, *(Vec *)(arg0 + 0x200));
         vec3_set((float *)(arg0 + 0x40), pos.x, pos.y, pos.z);
-        mtx_mul3(MTX, MTX, (Mtx *)(D_089CBBE4 + 0xC80));
+        mtx_mul3(MTX, MTX, (Mtx *)D_089CBBE4->unkC80);
         mtx_copy(MTX, &bone->unk150);
         bone = mdl->unk110[i + 1];
     }
@@ -627,7 +628,7 @@ void func_09AB5790_lobby_task(char *arg0) {
         vec_scale(&pos, pos, D_09B07D00_lobby_task[KIND][0]);
         vec_add(&pos, pos, *(Vec *)(arg0 + 0x200));
         vec3_set((float *)(arg0 + 0x40), pos.x, pos.y, pos.z);
-        mtx_mul3(MTX, MTX, (Mtx *)(D_089CBBE4 + 0xC80));
+        mtx_mul3(MTX, MTX, (Mtx *)D_089CBBE4->unkC80);
         func_0884CDE4(D_089CBFFC, &ident);
         mtx_copy(MTX, &bone2->unk150);
         func_088CF2C8((Unk088CE05C *)arg0, *(u8 *)(arg0 + 0x612), 0x20);

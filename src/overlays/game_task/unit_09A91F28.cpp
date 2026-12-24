@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A91F28_game_task.
  */
+#include "unk_camera.h"
 
 /* unit_09A91F28: overlay game_task.ovl (ULES01213) */
 
@@ -47,10 +48,10 @@ typedef struct Obj {
 extern "C" {
 
 extern s32 *D_089CC000;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern s32 D_08A62C58;
 
-extern s32 func_08814114(char *arg0, u8 *arg1, char *arg2);
+extern s32 func_08814114(Unk089CBBE4 *arg0, u8 *arg1, char *arg2);
 extern void func_08860B24(s32, char *);
 extern void func_08860EC0(s32, char *);
 extern void func_08860C54(s32);

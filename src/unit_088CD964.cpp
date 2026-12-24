@@ -8,6 +8,7 @@
  *
  * C++: the flag tests are bool conversions.
  */
+#include "unk_camera.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -20,10 +21,10 @@ typedef unsigned int u32;
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_09C121B0;
-extern void func_08813DAC(char *);
-extern void func_08813560(char *, s32, UnkObj_A *, s8);
+extern void func_08813DAC(Unk089CBBE4 *);
+extern void func_08813560(Unk089CBBE4 *, s32, UnkObj_A *, s8);
 extern u8 func_0884FC74(Unk089CC438 *, u8);
 
 static inline char *get_obj(s32 i) {

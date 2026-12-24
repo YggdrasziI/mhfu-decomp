@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09C59438_game_sub.
  * Owns its jump table at 0x09CF98E8 (13 words).
  */
+#include "unk_camera.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 
@@ -62,7 +63,7 @@ typedef struct Obj2 {
 } Obj2;
 
 extern s32 *D_089CC000;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern Unk09D19760 *D_09D19760_game_sub;
 extern char D_09CE5558_game_sub[];
@@ -348,7 +349,7 @@ void func_09C59438_game_sub(Obj *o, Obj2 *arg1) {
         m.m[5] = ay;
         m.m[10] = az;
         rot_z(&m, ANG(o->h3A));
-        mul33(&m, &m, D_089CBBE4 + 0xC80);
+        mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         break;
     case 5:
     case 7:
@@ -392,7 +393,7 @@ void func_09C59438_game_sub(Obj *o, Obj2 *arg1) {
         m.m[5] = ay;
         m.m[10] = az;
         fb = 0.0f;
-        mul33(&m, &m, D_089CBBE4 + 0xC80);
+        mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         r = 0xFF;
         idx = -1;
         g = r;
@@ -408,7 +409,7 @@ void func_09C59438_game_sub(Obj *o, Obj2 *arg1) {
         m.m[5] = ax;
         m.m[10] = ax;
         fb = fa = 0.0f;
-        mul33(&m, &m, D_089CBBE4 + 0xC80);
+        mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         r = 0xFF;
         idx = -1;
         g = r;
@@ -460,7 +461,7 @@ void func_09C59438_game_sub(Obj *o, Obj2 *arg1) {
         m.m[5] = ay;
         m.m[10] = az;
         rot_z(&m, 1.3089969f);
-        mul33(&m, &m, D_089CBBE4 + 0xC80);
+        mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         break;
     }
     az = arg1->z;

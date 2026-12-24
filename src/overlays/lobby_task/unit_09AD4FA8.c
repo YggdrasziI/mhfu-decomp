@@ -1,6 +1,7 @@
 /* unit_09AD4FA8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AD4FA8_lobby_task.
  */
+#include "unk_camera.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -18,7 +19,7 @@ typedef struct Vec {
 
 extern s32 D_08A62D8C;
 extern char *D_08A631A0;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09CFB898;
 extern char *D_09B23948_lobby_task;
@@ -29,7 +30,7 @@ extern s32 func_0888553C(s32, s32, u16, s32, u16);
 extern u16 func_088900C4(char *, s32);
 extern u8 func_08864348(f32, char *, s32);
 extern u8 func_08864408(f32, char *, s32);
-extern u8 func_08813E10(char *);
+extern u8 func_08813E10(Unk089CBBE4 *);
 extern s32 func_09C1C108(s32);
 extern s32 func_09C1B600(s32);
 extern void func_09C6F370(f32, UnkObj_A *, s32, s32);

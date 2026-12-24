@@ -1,6 +1,7 @@
 /* unit_09C8E398: 0x09C8E398-0x09C8FB54, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C8E398_game_sub.
  */
+#include "unk_camera.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -315,7 +316,7 @@ static inline f32 yaw(Vec *out, Mtx *m) {
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_08A631A0;
 extern s16 D_09CF2160_game_sub[];
 extern u16 D_09CF21A8_game_sub[];
@@ -589,7 +590,7 @@ void func_09C8E398_game_sub(Obj *o) {
             tmp.x = 0.0f;
             tmp.y = 0.0f;
             tmp.z = -1000.0f;
-            vec_xform((Mtx *)(D_089CBBE4 + 0xC80), &tmp);
+            vec_xform((Mtx *)D_089CBBE4->unkC80, &tmp);
             break;
         case 8:
         case 0xD:
@@ -624,7 +625,7 @@ void func_09C8E398_game_sub(Obj *o) {
             w.x = 0.0f;
             w.y = 0.0f;
             w.z = (f32)(i * 10);
-            vec_xform((Mtx *)(D_089CBBE4 + 0xC80), &w);
+            vec_xform((Mtx *)D_089CBBE4->unkC80, &w);
             tmp.x += w.x;
             tmp.y += w.y;
             tmp.z += w.z;

@@ -13,6 +13,8 @@
  * projection from D_089CBBE4 + 0xC00 and writes the closing GE words.
  * Field names are hypotheses read from the code.
  */
+#include "unk_camera.h"
+
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -39,14 +41,14 @@ typedef struct Obj {
 } Obj;
 
 extern u32 *D_089CC000;
-extern f32 *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern s32 D_089CBFFC;
 
 extern void func_0884C7C0(s32, u8);
 extern void func_08862354(Mtx *, char *);
 extern void func_088629DC(char *, u16, u8, u8, u8);
 extern void func_08862BB8(char *, u16, u32);
-extern void func_088144B4(f32 *arg0, Mtx *arg1, float, float, float, float);
+extern void func_088144B4(Unk089CBBE4 *arg0, Mtx *arg1, float, float, float, float);
 extern void func_0886171C(char *, s32, char *, s32);
 
 static inline void mtx_copy(Mtx *dst, Mtx *src) {
@@ -67,7 +69,7 @@ void func_09CBD1A8_game_sub(Obj *o) {
     Mtx proj;
     f32 fb;
     f32 x, y, z;
-    char *cam;
+    Unk089CBBE4 *cam;
 
     *D_089CC000 = 0xDBFF0006;
     D_089CC000++;
@@ -76,7 +78,7 @@ void func_09CBD1A8_game_sub(Obj *o) {
     *D_089CC000 = 0xDE000001;
     D_089CC000++;
     func_0884C7C0(D_089CBFFC, 1);
-    mtx_copy(&m, (Mtx *)((char *)D_089CBBE4 + 0xC80));
+    mtx_copy(&m, (Mtx *)D_089CBBE4->unkC80);
     z = o->z;
     y = o->y;
     x = o->x;
@@ -89,7 +91,7 @@ void func_09CBD1A8_game_sub(Obj *o) {
     D_089CC000++;
     func_088629DC(o->mdl, *(u16 *)o->unk34, 0xFF, 0xFF, 0xFF);
     func_08862BB8(o->mdl, *(u16 *)o->unk34, (u32)(255.0f * o->f50));
-    func_088144B4(D_089CBBE4, &proj, 0.87266469f, D_089CBBE4[2], D_089CBBE4[0], D_089CBBE4[1]);
+    func_088144B4(D_089CBBE4, &proj, 0.87266469f, D_089CBBE4->unk8, D_089CBBE4->unk0, D_089CBBE4->unk4);
     *D_089CC000 = 0x3E000000;
     D_089CC000++;
     *D_089CC000 = (*(u32 *)&proj.m[0] >> 8) | 0x3F000000;
@@ -125,40 +127,40 @@ void func_09CBD1A8_game_sub(Obj *o) {
     *D_089CC000 = (*(u32 *)&proj.m[15] >> 8) | 0x3F000000;
     D_089CC000++;
     func_0886171C(o->mdl, 0, o->unk30, *o->unk34);
-    cam = (char *)D_089CBBE4;
+    cam = D_089CBBE4;
     *D_089CC000 = 0x3E000000;
     D_089CC000++;
-    *D_089CC000 = (*(u32 *)(cam + 0xC00) >> 8) | 0x3F000000;
+    *D_089CC000 = (*(u32 *)&cam->unkC00[0] >> 8) | 0x3F000000;
     D_089CC000++;
-    *D_089CC000 = (*(u32 *)(cam + 0xC04) >> 8) | 0x3F000000;
+    *D_089CC000 = (*(u32 *)&cam->unkC00[1] >> 8) | 0x3F000000;
     D_089CC000++;
-    *D_089CC000 = (*(u32 *)(cam + 0xC08) >> 8) | 0x3F000000;
+    *D_089CC000 = (*(u32 *)&cam->unkC00[2] >> 8) | 0x3F000000;
     D_089CC000++;
-    *D_089CC000 = (*(u32 *)(cam + 0xC0C) >> 8) | 0x3F000000;
+    *D_089CC000 = (*(u32 *)&cam->unkC00[3] >> 8) | 0x3F000000;
     D_089CC000++;
-    *D_089CC000 = (*(u32 *)(cam + 0xC10) >> 8) | 0x3F000000;
+    *D_089CC000 = (*(u32 *)&cam->unkC00[4] >> 8) | 0x3F000000;
     D_089CC000++;
-    *D_089CC000 = (*(u32 *)(cam + 0xC14) >> 8) | 0x3F000000;
+    *D_089CC000 = (*(u32 *)&cam->unkC00[5] >> 8) | 0x3F000000;
     D_089CC000++;
-    *D_089CC000 = (*(u32 *)(cam + 0xC18) >> 8) | 0x3F000000;
+    *D_089CC000 = (*(u32 *)&cam->unkC00[6] >> 8) | 0x3F000000;
     D_089CC000++;
-    *D_089CC000 = (*(u32 *)(cam + 0xC1C) >> 8) | 0x3F000000;
+    *D_089CC000 = (*(u32 *)&cam->unkC00[7] >> 8) | 0x3F000000;
     D_089CC000++;
-    *D_089CC000 = (*(u32 *)(cam + 0xC20) >> 8) | 0x3F000000;
+    *D_089CC000 = (*(u32 *)&cam->unkC00[8] >> 8) | 0x3F000000;
     D_089CC000++;
-    *D_089CC000 = (*(u32 *)(cam + 0xC24) >> 8) | 0x3F000000;
+    *D_089CC000 = (*(u32 *)&cam->unkC00[9] >> 8) | 0x3F000000;
     D_089CC000++;
-    *D_089CC000 = (*(u32 *)(cam + 0xC28) >> 8) | 0x3F000000;
+    *D_089CC000 = (*(u32 *)&cam->unkC00[10] >> 8) | 0x3F000000;
     D_089CC000++;
-    *D_089CC000 = (*(u32 *)(cam + 0xC2C) >> 8) | 0x3F000000;
+    *D_089CC000 = (*(u32 *)&cam->unkC00[11] >> 8) | 0x3F000000;
     D_089CC000++;
-    *D_089CC000 = (*(u32 *)(cam + 0xC30) >> 8) | 0x3F000000;
+    *D_089CC000 = (*(u32 *)&cam->unkC00[12] >> 8) | 0x3F000000;
     D_089CC000++;
-    *D_089CC000 = (*(u32 *)(cam + 0xC34) >> 8) | 0x3F000000;
+    *D_089CC000 = (*(u32 *)&cam->unkC00[13] >> 8) | 0x3F000000;
     D_089CC000++;
-    *D_089CC000 = (*(u32 *)(cam + 0xC38) >> 8) | 0x3F000000;
+    *D_089CC000 = (*(u32 *)&cam->unkC00[14] >> 8) | 0x3F000000;
     D_089CC000++;
-    *D_089CC000 = (*(u32 *)(cam + 0xC3C) >> 8) | 0x3F000000;
+    *D_089CC000 = (*(u32 *)&cam->unkC00[15] >> 8) | 0x3F000000;
     D_089CC000++;
     *D_089CC000 = 0x4A000000;
     D_089CC000++;

@@ -1,6 +1,7 @@
 /* unit_09A95790: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A95790_lobby_task.
  */
+#include "unk_camera.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -29,14 +30,14 @@ typedef struct {
     /* 0x3E */ u16 h3E;
 } Talk;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09CFB798;
 
 extern void *memset(void *, int, unsigned int);
 extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, u16);
 extern void func_09A959A8_lobby_task(Talk *, char *, s32);
-extern void func_088131FC(char *, char *, u8);
+extern void func_088131FC(Unk089CBBE4 *, char *, u8);
 extern void func_09ABE3A8_lobby_task(UnkObj_A *);
 extern u8 func_09C19580(s32, u16);
 extern u8 func_0884FB38(Unk089CC438 *, s32);

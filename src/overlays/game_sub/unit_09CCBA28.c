@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CCBA28_game_sub.
  */
+#include "unk_camera.h"
 
 /* func_09CCBA28_game_sub (game_sub.ovl, ULES01213)
  *
@@ -39,7 +40,7 @@ typedef struct Obj {
 } Obj;
 
 extern s32 *D_089CC000;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 
 extern void func_08862354(Mtx *, char *);
 extern void func_08862800(char *, s32, u8, u8, u8);
@@ -105,7 +106,7 @@ void func_09CCBA28_game_sub(Obj *o) {
     m.m[12] = ax;
     m.m[13] = ay;
     m.m[14] = az;
-    mul33(&m, &m, D_089CBBE4 + 0xC80);
+    mul33(&m, &m, (char *)D_089CBBE4->unkC80);
     func_08862354(&m, o->mdl + 0x10);
     alpha = (u32)(255.0f * o->scale);
     func_08862800(o->mdl, o->frame, 0xFF, 0xFF, 0xFF);

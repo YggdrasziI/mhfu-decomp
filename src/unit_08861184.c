@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_camera.h"
 
 /* func_08861184: writes three groups of GE words (light position through
  * the matrix at D_089CBBE4 + 0xBC0, light type, two colours) for entry arg1.
@@ -26,7 +27,7 @@ typedef struct Vec {
 } __attribute__((aligned(16))) Vec;
 
 extern u32 *D_089CC000;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 
 static inline void xform(Vec *out, float *m, float *v) {
     asm {
@@ -53,7 +54,7 @@ void func_08861184(char *arg0, s8 arg1) {
     do {
         k = i * 3;
         e = (float *)(base + k * 16 + 0x10);
-        xform(&v, (float *)(D_089CBBE4 + 0xBC0), e + 8);
+        xform(&v, D_089CBBE4->unkBC0, e + 8);
         *D_089CC000++ = (v.w[0] >> 8) | ((k + 0x63) << 24);
         *D_089CC000++ = (v.w[1] >> 8) | ((k + 0x64) << 24);
         *D_089CC000++ = (v.w[2] >> 8) | ((k + 0x65) << 24);

@@ -1,6 +1,7 @@
 /* unit_09D2A608: module em54 (ULES01213)
  * Bounds (hypothesis): one function, func_09D2A608_em54.
  */
+#include "unk_camera.h"
 #include "unk_objects.h"
 
 /* Close to func_09D28018_em40 (src/overlays/em40/unit_09D28018.c): states 0 to 2
@@ -18,13 +19,13 @@ typedef struct Sub {
     u8 b49; /* 0x49 */
 } Sub;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_08865E40(UnkObj_A *);
 extern void func_09AC8CF8(UnkObj_A *, s32 *);
 extern u8 func_08864408(f32, char *, s32);
-extern void func_08812F90(char *arg0, s32 arg1, UnkObj_A *arg2);
+extern void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, UnkObj_A *arg2);
 extern void func_09D211F8_em54(UnkObj_A *, s32, s32);
 
 void func_09D2A608_em54(UnkObj_A *o) {

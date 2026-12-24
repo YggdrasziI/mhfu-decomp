@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_camera.h"
 
 /* func_0884CBD8: 0x0884CBD8-0x0884CDBC (ULES01213)
  *
@@ -21,7 +22,7 @@ typedef struct Node {
     f32 z;
 } Node;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern s8 D_0893B7BC[];
 
 s32 func_0884CBD8(char *arg0, s32 arg1, Node *arg2, f32 *arg3, s32 arg4) {
@@ -39,8 +40,8 @@ s32 func_0884CBD8(char *arg0, s32 arg1, Node *arg2, f32 *arg3, s32 arg4) {
         return 0;
     }
     arg2->next = 0;
-    t = arg3[0] * *(f32 *)(D_089CBBE4 + 0xB88) + arg3[1] * *(f32 *)(D_089CBBE4 + 0xB98)
-         + arg3[2] * *(f32 *)(D_089CBBE4 + 0xBA8) + *(f32 *)(D_089CBBE4 + 0xBB8);
+    t = arg3[0] * D_089CBBE4->unkB80[2] + arg3[1] * D_089CBBE4->unkB80[6]
+         + arg3[2] * D_089CBBE4->unkB80[10] + D_089CBBE4->unkB80[14];
     d = t;
     d *= -1.0f;
     if (d < 0.0f) {
@@ -54,7 +55,7 @@ s32 func_0884CBD8(char *arg0, s32 arg1, Node *arg2, f32 *arg3, s32 arg4) {
     }
     idx = (u8)arg1;
     arg2->z = d;
-    t = (d - *(f32 *)(D_089CBBE4 + 0)) / (*(f32 *)(D_089CBBE4 + 4) - *(f32 *)(D_089CBBE4 + 0));
+    t = (d - D_089CBBE4->unk0) / (D_089CBBE4->unk4 - D_089CBBE4->unk0);
     np = &D_0893B7BC[idx];
     k = (s32)(*np * t);
     if (k >= *np) {

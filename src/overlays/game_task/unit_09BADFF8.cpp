@@ -1,6 +1,7 @@
 /* unit_09BADFF8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BADFF8_game_task.
  */
+#include "unk_camera.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -53,9 +54,9 @@ struct Obj : VObj {
 
 extern "C" {
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
-extern u16 func_088147C8(char *);
+extern u16 func_088147C8(Unk089CBBE4 *);
 extern s32 func_09AA5EB0_game_task(Obj *);
 
 void func_09BADFF8_game_task(Obj *p, s32 a, s32 b, s32 c, s32 turn) {

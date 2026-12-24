@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CA8318_game_sub.
  */
+#include "unk_camera.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -93,7 +94,7 @@ typedef struct Obj2 {
 } Obj2;
 
 extern u32 *D_089CC000;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern s16 D_09CF6110_game_sub[];
 extern char *D_09CF6118_game_sub[];
@@ -183,7 +184,7 @@ void func_09CA8318_game_sub(Obj *o, Obj2 *arg1) {
             mul33(&m, &m, &sub->m);
             func_08852834(D_089CC438, &m, &arg1->pos);
         } else {
-            mul33(&m, &m, (Mtx *)(D_089CBBE4 + 0xC80));
+            mul33(&m, &m, (Mtx *)D_089CBBE4->unkC80);
         }
         func_088522CC(D_089CC438, keys2, o->h38, &col);
         *D_089CC000 = 0xE7000001;
@@ -235,7 +236,7 @@ void func_09CA8318_game_sub(Obj *o, Obj2 *arg1) {
             D_089CC000 += 1;
         }
         func_08861E9C(&rec->v, &rot, &arg1->pos, 6, &m);
-        mul33(&m, &m, (Mtx *)(D_089CBBE4 + 0xC80));
+        mul33(&m, &m, (Mtx *)D_089CBBE4->unkC80);
         *D_089CC000 = 0xE7000001;
         D_089CC000 += 1;
         func_08861D7C(o->mdl, o->unk30, &m, mode, k, rec->c);
@@ -304,7 +305,7 @@ void func_09CA8318_game_sub(Obj *o, Obj2 *arg1) {
             mul33(&m, &m, &sub->m);
             func_08852834(D_089CC438, &m, &arg1->pos);
         } else {
-            mul33(&m, &m, (Mtx *)(D_089CBBE4 + 0xC80));
+            mul33(&m, &m, (Mtx *)D_089CBBE4->unkC80);
         }
         *D_089CC000 = 0xE7000001;
         D_089CC000 += 1;
@@ -339,7 +340,7 @@ void func_09CA8318_game_sub(Obj *o, Obj2 *arg1) {
             k = 2;
         }
         func_08861E9C(&rec->v, &rot, &arg1->pos, 6, &m);
-        mul33(&m, &m, (Mtx *)(D_089CBBE4 + 0xC80));
+        mul33(&m, &m, (Mtx *)D_089CBBE4->unkC80);
         *D_089CC000 = 0xE7000001;
         D_089CC000 += 1;
         func_08861D7C(o->mdl, o->unk30, &m, mode, k, rec->c);
@@ -353,7 +354,7 @@ void func_09CA8318_game_sub(Obj *o, Obj2 *arg1) {
         mode = 0x4A;
         rot.z = ANG(rec->h6);
         func_08861E9C(&rec->v, &rot, &arg1->pos, 6, &m);
-        mul33(&m, &m, (Mtx *)(D_089CBBE4 + 0xC80));
+        mul33(&m, &m, (Mtx *)D_089CBBE4->unkC80);
         *D_089CC000 = 0xE7000001;
         D_089CC000 += 1;
         func_08861D7C(o->mdl, o->unk30, &m, mode, k, rec->c);

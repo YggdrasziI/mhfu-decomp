@@ -5,6 +5,7 @@
  * compiler does so only for a static function of the same file). C++ because some functions make
  * virtual calls; the functions first matched as C compile to the same code as C++.
  */
+#include "unk_camera.h"
 #include "unk_ui.h"
 #include "unk_nodes.h"
 #pragma exceptions off
@@ -876,8 +877,8 @@ struct Obj_09D29AD8 {
 };
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBE4;
-extern void func_08812F90(void *, s32, UnkObj_A *);
+extern Unk089CBBE4 *D_089CBBE4;
+extern void func_08812F90(Unk089CBBE4 *, s32, UnkObj_A *);
 extern void func_09D36B58_em75(UnkObj_A *, s32, s32);
 extern void func_09AC8CF8(UnkObj_A *, void *);
 
@@ -2849,7 +2850,7 @@ void func_09D2D228_em75(UnkObj_A *o, s32 arg1) {
 #pragma optimize_for_size reset
 
 extern void func_09C6F370(f32, UnkObj_A *, s32, s32);
-extern void func_08813024(void *, s32, UnkObj_A *, s8);
+extern void func_08813024(Unk089CBBE4 *, s32, UnkObj_A *, s8);
 extern void func_09B63C58(Unk09C18FD0 *, UnkObj_A *, void *, s32);
 
 static inline void rotate(Mtx *m, Vec *v, Vec *dst) {

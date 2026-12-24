@@ -1,3 +1,4 @@
+#include "unk_camera.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 /* unit_09B79378: module game_task (ULES01213)
@@ -138,7 +139,7 @@ extern "C" {
 extern char *D_09C121B0_game_task;
 extern char *D_09D1A060;
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_08A62D8C;
 extern char *D_08A631A0;
 extern s8 D_089AA1C8[];
@@ -152,7 +153,7 @@ extern s16 D_09C00EB8_game_task[];
 extern F3 D_09C01110_game_task[];
 extern F3 D_09C01114_game_task[];
 extern F3 D_09C01118_game_task[];
-extern void func_08812F64(char *, s32);
+extern void func_08812F64(Unk089CBBE4 *, s32);
 extern void func_08852114(Unk089CC438 *, char *, Vec *, f32);
 extern f32 func_088575C0(Unk089CC438 *, Vec *, Vec *);
 extern u8 func_08864348(char *, s32, f32);
@@ -525,7 +526,7 @@ static inline s32 is_on(Owner *w) {
 
 #define SAME() (same_id(o->h18, my_id((char *)D_089CC438)) == 1)
 #define FRAME() D_089CC438->unk1C
-#define CAM ((Mtx *)(D_089CBBE4 + 0xC80))
+#define CAM ((Mtx *)D_089CBBE4->unkC80)
 #define GROUND(v) func_09C3FB70(D_09D1A060, v, 0)
 #define KEY(k) \
     key = D_09C00D08_game_task[k]; \

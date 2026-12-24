@@ -1,6 +1,7 @@
 /* unit_09D21DD0: module em14 (ULES01213)
  * Bounds (hypothesis): one function, func_09D21DD0_em14.
  */
+#include "unk_camera.h"
 #include "unk_game.h"
 #include "unk_objects.h"
 
@@ -11,11 +12,11 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u8 func_08864408(char *, s32, f32);
-extern void func_08812F90(char *arg0, s32 arg1, UnkObj_A *arg2);
+extern void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, UnkObj_A *arg2);
 extern u8 func_09AD9A10(UnkObj_A *p, s32 arg1, u8 flags);
 extern void func_09ACD460(UnkObj_A *arg0, void *arg1);
 extern void func_09D1FAF0_em14(UnkObj_A *);

@@ -1,6 +1,7 @@
 /* unit_09A6CFF0: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6CFF0_arcade_task.
  */
+#include "unk_camera.h"
 #include "unk_ui.h"
 
 typedef int s32;
@@ -15,7 +16,7 @@ extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
 extern char *D_08A631A0;
 extern char *D_08A62C58;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern s32 D_09A4F0C4;
 extern u16 D_089B7ED2;
 
@@ -58,6 +59,6 @@ void func_09A6CFF0_arcade_task(char *arg0) {
     func_088DB0A0(D_09A4F0C4);
     func_088DB338(D_09A4F0C4);
     func_088DB39C(D_09A4F0C4);
-    func_08815964(D_089CBBE4);
+    func_08815964((char *)D_089CBBE4);
     func_088607F8(D_08A62C58);
 }

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_camera.h"
 
 /* func_0888B6AC: VFPU asm blocks (notes/COMPILER.md, "VFPU in asm blocks"). */
 
@@ -18,7 +19,7 @@ typedef struct {
     f32 m[16];
 } __attribute__((aligned(16))) Mtx;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 
 extern s32 func_08897BD8(Vec *arg0, Vec *arg1, Vec *arg2);
 
@@ -56,7 +57,7 @@ static inline void vec_tfm_pt(Vec *dst, Vec *src, Mtx *mtx) {
 void func_0888B6AC(s32 arg0, Vec *arg1, char *arg2, Vec *arg3) {
     Vec t;
     Vec v;
-    char *pl = *(char **)(D_089CBBE4 + 0xA84);
+    UnkObj_A *pl = D_089CBBE4->unkA84;
 
     switch (*(u8 *)(arg2 + 4)) {
     case 0:
@@ -67,7 +68,7 @@ void func_0888B6AC(s32 arg0, Vec *arg1, char *arg2, Vec *arg3) {
         t.x = *(f32 *)(arg2 + 0x290);
         t.y = *(f32 *)(arg2 + 0x294);
         t.z = *(f32 *)(arg2 + 0x298);
-        vec_tfm_pt(arg1, &t, (Mtx *)(pl + 0x10));
+        vec_tfm_pt(arg1, &t, (Mtx *)((char *)pl + 0x10));
         break;
     }
     case 2:
@@ -75,7 +76,7 @@ void func_0888B6AC(s32 arg0, Vec *arg1, char *arg2, Vec *arg3) {
         v.x = *(f32 *)(arg2 + 0x29C);
         v.y = *(f32 *)(arg2 + 0x2A0);
         v.z = *(f32 *)(arg2 + 0x2A4);
-        func_08897BD8(arg1, (Vec *)(pl + 0x200), &v);
+        func_08897BD8(arg1, (Vec *)((char *)pl + 0x200), &v);
         break;
     }
     switch (*(u8 *)(arg2 + 3)) {

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09AF9F20_lobby_task.
  * Initialiser of a 2D effect: 12 animated parts, 20 falling parts, position (roles are hypotheses).
  */
+#include "unk_camera.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -112,7 +113,7 @@ static inline void set_handler(char *o) {
 
 extern "C" {
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Row D_09B0DC10_lobby_task[12];
 extern void func_09AFA0B8_lobby_task(Obj *, s32);
 
@@ -144,8 +145,8 @@ void func_09AF9F20_lobby_task(Obj *o) {
     for (i = 0; i < 20; i++) {
         func_09AFA0B8_lobby_task(o, i);
     }
-    vec_scale(&o->pos, mtx_z((Mtx *)(D_089CBBE4 + 0xC80)), -40.0f);
-    vec_add(&o->pos, mtx_t((Mtx *)(D_089CBBE4 + 0xC80)), &o->pos);
+    vec_scale(&o->pos, mtx_z((Mtx *)D_089CBBE4->unkC80), -40.0f);
+    vec_add(&o->pos, mtx_t((Mtx *)D_089CBBE4->unkC80), &o->pos);
     ((C *)o)->v4();
     set_handler((char *)o);
 }

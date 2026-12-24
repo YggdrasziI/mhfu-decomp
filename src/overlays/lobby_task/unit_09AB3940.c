@@ -1,6 +1,7 @@
 /* unit_09AB3940: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB3940_lobby_task.
  */
+#include "unk_camera.h"
 #include "unk_objects.h"
 
 /* State byte at +0x1D5; the word at D_09CFBBF0 + 8 is the step shared by the scene. */
@@ -21,12 +22,12 @@ extern char *D_09CFBBF0;
 extern char *D_09B23938_lobby_task;
 extern char *D_08A62D8C;
 extern char *D_09A4F060;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern u8 func_08864348(f32, char *, s32);
-extern void func_088140E4(char *, Vec *);
-extern void func_08812F18(char *, s32, Vec *);
+extern void func_088140E4(Unk089CBBE4 *, Vec *);
+extern void func_08812F18(Unk089CBBE4 *, s32, Vec *);
 extern void func_088C5FE4(char *, s32, s32, s32);
 extern s32 func_08866284(UnkObj_A *);
 extern s32 func_08883B54(char *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);

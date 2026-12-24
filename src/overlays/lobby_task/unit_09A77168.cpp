@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A77168_lobby_task.
  * Owns the pointer to member at 0x09B03A40 ({0, -1, func_09A6DDD0_lobby_task}).
  */
+#include "unk_camera.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -24,7 +25,7 @@ extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern char *D_09CFBBF0;
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_089CC01C;
 extern char *D_09B23A98_lobby_task;
 extern char *D_09B22D70_lobby_task;
@@ -38,7 +39,7 @@ extern void func_0884D790(char *, s16, s32);
 extern char *func_09ADC438_lobby_task(char *, u8);
 extern void func_08865A9C(UnkObj_A *, s32);
 extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, u16);
-extern void func_08813388(char *, s32);
+extern void func_08813388(Unk089CBBE4 *, s32);
 extern void func_09A6C180_lobby_task(char *);
 
 typedef struct { f32 x, y, z, w; } Vec;

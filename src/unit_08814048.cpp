@@ -4,20 +4,21 @@
  *
  * C++: the code only matches when compiled as C++.
  */
+#include "unk_camera.h"
 
 typedef unsigned char u8;
 typedef int s32;
 
 extern "C" {
 
-s32 func_08814048(char *arg0, char *arg1) {
-    if (*(u8 *)(arg0 + 0x961) != 0) {
+s32 func_08814048(Unk089CBBE4 *arg0, char *arg1) {
+    if (arg0->unkB0[5].unk91 != 0) {
         return 0;
     }
     if ((*(u8 *)(arg1 + 0x564) != 0) == 1) {
         return 1;
     }
-    return *(u8 *)(arg0 + 0x621) != 0;
+    return arg0->unkB0[3].unk91 != 0;
 }
 
 }

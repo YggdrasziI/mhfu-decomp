@@ -9,6 +9,7 @@
  * In the 0x3A case the second func_08865CB8 call reuses a2 = 1 left by the
  * compare. C++ for the bool helpers.
  */
+#include "unk_camera.h"
 #include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -32,11 +33,11 @@ extern u16 D_09CE5220[];
 
 extern u8 func_08865CB8(UnkObj_A *, s32, s32);
 extern u8 func_0884FC74(Unk089CC438 *, u8);
-extern s32 func_08813C8C(char *);
-extern void func_08813DAC(char *);
-extern s32 func_08813DD8(char *);
-extern u8 func_08813E10(char *);
-extern void func_08813560(char *, s32, UnkObj_A *, s8);
+extern s32 func_08813C8C(Unk089CBBE4 *);
+extern void func_08813DAC(Unk089CBBE4 *);
+extern s32 func_08813DD8(Unk089CBBE4 *);
+extern u8 func_08813E10(Unk089CBBE4 *);
+extern void func_08813560(Unk089CBBE4 *, s32, UnkObj_A *, s8);
 
 }
 
@@ -73,7 +74,7 @@ static inline u16 cur_id(char *g) {
     return base_id(id);
 }
 
-extern "C" void func_08813594(char *arg0, s32 arg1) {
+extern "C" void func_08813594(Unk089CBBE4 *arg0, s32 arg1) {
     Unk08A62C7C *g = D_08A62C7C;
     UnkObj_A *p;
     s32 r;
@@ -202,6 +203,6 @@ extern "C" void func_08813594(char *arg0, s32 arg1) {
         func_08813DAC(arg0);
     }
     func_08813560(arg0, r, p, 0);
-    *(u8 *)(arg0 + 0xA0A) = 1;
+    arg0->unkB0[5].unk13A = 1;
     D_089CBBEC->unk528 |= 0x20;
 }

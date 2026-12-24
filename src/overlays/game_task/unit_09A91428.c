@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A91428_game_task.
  */
+#include "unk_camera.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -13,14 +14,14 @@ typedef unsigned int u32;
 typedef float f32;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 
 extern void func_09AA9128_game_task(UnkObj_A *);
 extern void func_08865A9C(UnkObj_A *, s32);
 extern void func_09A6F4C0_game_task(UnkObj_A *, s32, s16, s16);
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_09C6B460(char *, s32);
-extern void func_08813CC8(char *);
+extern void func_08813CC8(Unk089CBBE4 *);
 
 void func_09A91428_game_task(Unk09A652A0 *p) {
     p->unk35E = 10;

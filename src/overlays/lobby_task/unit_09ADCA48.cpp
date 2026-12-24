@@ -1,6 +1,7 @@
 /* unit_09ADCA48: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ADCA48_lobby_task.
  */
+#include "unk_camera.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -25,18 +26,18 @@ struct Win {
 };
 
 extern "C" {
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 
-extern void func_088131FC(char *, char *, u8);
+extern void func_088131FC(Unk089CBBE4 *, char *, u8);
 extern char *func_088DCEBC(s32, s32);
 extern void func_088D897C(char *);
 }
 
-static inline void start(char *g) {
-    Win *w = (Win *)(g + 0x7E0);
+static inline void start(Unk089CBBE4 *g) {
+    Win *w = (Win *)((char *)g + 0x7E0);
 
     if (w->unk54 != 0) {
         w->unk54 = 0;

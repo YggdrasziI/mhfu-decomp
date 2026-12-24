@@ -1,3 +1,4 @@
+#include "unk_camera.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 /* unit_09D1A428: module em82 (ULES01213)
@@ -31,7 +32,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern s32 D_09D30CE0_em82[];
 extern F2 D_09D30D10_em82;
 extern f32 D_09D30D18_em82;
@@ -194,7 +195,7 @@ void func_09D1A428_em82(char *o) {
             func_09C57110(o, &off, 100);
             vec_add(&off, o + 0x10, &pos);
             vec_set(&off, 0.0f, 0.0f, 5.0f * (f32)i, 0.0f);
-            vec_xform((Mtx *)(D_089CBBE4 + 0xC80), &off, &off);
+            vec_xform((Mtx *)D_089CBBE4->unkC80, &off, &off);
             vec_add(&off, &pos, &pos);
             vec_set(&ang, 0.0f, ANG(*(u16 *)(o + 0x66)), ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
             vec_set(&scl, s, s, s, 0.0f);

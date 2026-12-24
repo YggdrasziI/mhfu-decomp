@@ -8,6 +8,7 @@
  *
  * C++: the flag tests are bool conversions, and one virtual call.
  */
+#include "unk_camera.h"
 #include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -35,7 +36,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern char *D_089CC01C;
 extern V38 *D_089CC434;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A62C7C *D_08A62C7C;
 extern char *D_08A62D8C;
@@ -105,7 +106,7 @@ extern Rec D_089B6460;
 extern Rec D_089B64A4;
 
 extern s32 sceKernelPowerTick(s32);
-extern void func_08813DAC(char *);
+extern void func_08813DAC(Unk089CBBE4 *);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern void func_0884FAFC(Unk089CC438 *, s32);
 extern s32 func_0884FB38(Unk089CC438 *, s32);

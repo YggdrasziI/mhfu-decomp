@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_camera.h"
 
 /* func_08815384: VFPU asm blocks (notes/COMPILER.md, "VFPU in asm blocks"). */
 
@@ -19,9 +20,9 @@ typedef struct {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern void func_08815348(char *);
+extern void func_08815348(Unk089CBBE4 *);
 extern void func_08815D84(char *, char *, char *, f32);
-extern void func_08814268(char *, char *, char *, char *);
+extern void func_08814268(Unk089CBBE4 *, char *, char *, char *);
 
 static inline void to_world(float *mtx, Vec *src, Vec *dst) {
     asm {
@@ -227,26 +228,26 @@ static inline float atan2_vfpu(float y, float x) {
 
 #define TO_RAD(a) (6.2831855f * (360.0f * (a) / 65536.0f / 360.0f))
 
-void func_08815384(char *arg0) {
+void func_08815384(Unk089CBBE4 *arg0) {
     Vec v;
     Vec out;
     float *m;
     u16 a;
     float ang;
 
-    if (*(f32 *)(arg0 + 0x10) != *(f32 *)(arg0 + 0xC)) {
+    if (arg0->unk10 != arg0->unkC) {
         func_08815348(arg0);
     }
-    func_08815D84(arg0 + 0xB60, arg0 + 0x20, arg0 + 0x30, *(f32 *)(arg0 + 0xB34));
-    func_08814268(arg0, arg0 + 0xB40, arg0 + 0xB50, arg0 + 0xB60);
+    func_08815D84((char *)arg0->unkB60, (char *)arg0->unk20, (char *)arg0->unk30, arg0->unkB34);
+    func_08814268(arg0, (char *)arg0->unkB40, (char *)arg0->unkB50, (char *)arg0->unkB60);
     v.w = 1.0f;
     v.z = 1.0f;
     v.y = 0.0f;
     v.x = 0.0f;
-    to_world((float *)(arg0 + 0xC80), &v, &out);
-    a = (s32)(0.5f + 65536.0f * atan2_vfpu(-(out.z - *(f32 *)(arg0 + 0xCB8)), out.x - *(f32 *)(arg0 + 0xCB0)) / 6.2831855f);
+    to_world(arg0->unkC80, &v, &out);
+    a = (s32)(0.5f + 65536.0f * atan2_vfpu(-(out.z - arg0->unkC80[14]), out.x - arg0->unkC80[12]) / 6.2831855f);
     ang = TO_RAD((s32)(u16)(a + 0x4000));
-    m = (float *)(arg0 + 0xCC0);
+    m = arg0->unkCC0;
     mtx_identity(m);
     rot_x(m, 0.0f);
     rot_y(m, ang);

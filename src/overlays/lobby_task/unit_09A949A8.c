@@ -1,6 +1,7 @@
 /* unit_09A949A8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A949A8_lobby_task.
  */
+#include "unk_camera.h"
 
 /* Leaves the dialogue: resets the menu object and the local state. */
 
@@ -12,9 +13,9 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern char *D_09B22D70_lobby_task;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 
-extern void func_08813388(char *, s32);
+extern void func_08813388(Unk089CBBE4 *, s32);
 
 void func_09A949A8_lobby_task(char *arg0) {
     *(s8 *)(D_09B22D70_lobby_task + 8) = 0;

@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CC7408_game_sub.
  */
-
+#include "unk_camera.h"
 #pragma optimize_for_size off
 /* func_09CC7408_game_sub (game_sub.ovl, ULES01213)
  *
@@ -56,7 +56,7 @@ typedef struct Obj {
 } Obj;
 
 extern u32 *D_089CC000;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 
 extern void func_08862354(Mtx *, char *);
 extern void func_0886171C(char *, s32, char *, s32);
@@ -300,8 +300,8 @@ void func_09CC7408_game_sub(Obj *o) {
     if (o->part->flags & 4) {
         d.y = 0.0f;
         d.w = 0.0f;
-        d.x = ((volatile Vec3 *)pos)->x - *(f32 *)(D_089CBBE4 + 0xCB0);
-        d.z = ((volatile Vec3 *)pos)->z - *(f32 *)(D_089CBBE4 + 0xCB8);
+        d.x = ((volatile Vec3 *)pos)->x - D_089CBBE4->unkC80[12];
+        d.z = ((volatile Vec3 *)pos)->z - D_089CBBE4->unkC80[14];
         vec_normalize(&d, &d);
         ai = dir_angle(&d);
         ai += 0x4000;

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_camera.h"
 
 /* func_08815964 (ULES01213), piece text_08815964, size 0x400.
  *
@@ -27,8 +28,8 @@ typedef struct Mtx {
     float m[16];
 } __attribute__((aligned(16))) Mtx;
 
-extern void func_08815348(char *);
-extern void func_08814268(char *, Vec *, char *, Vec *);
+extern void func_08815348(Unk089CBBE4 *);
+extern void func_08814268(Unk089CBBE4 *, Vec *, char *, Vec *);
 
 #define TO_RAD(a) (6.2831855f * (360.0f * (a) / 65536.0f / 360.0f))
 
@@ -269,8 +270,8 @@ void func_08815964(Obj *arg0) {
     arg0->unkB40.y += (arg0->unk24 - arg0->unkB40.y) / 9.0f;
     arg0->unkB40.z += (arg0->unk28 - arg0->unkB40.z) / 9.0f;
     arg0->unkC += (arg0->unkA8 - arg0->unkC) / 9.0f;
-    func_08815348((char *)arg0);
-    func_08814268((char *)arg0, &arg0->unkB40, (char *)&arg0->unkB50, &arg0->unkB60);
+    func_08815348((Unk089CBBE4 *)arg0);
+    func_08814268((Unk089CBBE4 *)arg0, &arg0->unkB40, (char *)&arg0->unkB50, &arg0->unkB60);
     v.w = 1.0f;
     v.z = 1.0f;
     v.y = 0.0f;

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CA6BC8_game_sub.
  */
+#include "unk_camera.h"
 #include "unk_game.h"
 
 /* func_09CA6BC8_game_sub (game_sub.ovl, ULES01213)
@@ -83,7 +84,7 @@ typedef struct Obj2 {
 } Obj2;
 
 extern s32 *D_089CC000;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern char *D_09A4F060;
 extern u8 D_09CE2151_game_sub[];
@@ -231,12 +232,12 @@ void func_09CA6BC8_game_sub(Obj *o, Obj2 *t) {
         k = 2;
         func_08852200(D_089CC438, (f32)(u32)o->b29, D_09CF5F58_game_sub, &scale);
         func_088522CC(D_089CC438, D_09CF5F78_game_sub, o->b29, &col);
-        cam_sub(&d, (Mtx *)(D_089CBBE4 + 0xC80), &t->pos);
+        cam_sub(&d, (Mtx *)D_089CBBE4->unkC80, &t->pos);
         vec_normalize(&d);
         vec_scale4(&d, &d, 400.0f);
         vec_add(&d, &d, &t->pos);
         func_08861E9C(&scale, &rot, (V3 *)&d, 0, &m);
-        mul33(&m, &m, D_089CBBE4 + 0xC80);
+        mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         func_08861D7C((char *)o->mdl, o->unk30, &m, 0x5B, k, col);
         *D_089CC000 = 0xDF000032;
         D_089CC000 += 1;

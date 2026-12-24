@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_camera.h"
 
 /* func_0888CC10: VFPU asm blocks (notes/COMPILER.md, "VFPU in asm blocks"). */
 
@@ -59,11 +60,11 @@ typedef struct {
     u8 unk13C;
 } Obj;
 
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_09D1A060;
 extern Entry D_0893843C[];
 
-extern void func_088140C4(char *, Vec *);
+extern void func_088140C4(Unk089CBBE4 *, Vec *);
 extern s32 func_09C3AAA8(char *, Vec *, Vec *, f32, Vec *, u16);
 extern float func_09C3DA00(char *, Vec *);
 
@@ -127,7 +128,7 @@ u8 func_0888CC10(Obj *arg0) {
     Key *k;
     s32 frame;
     Entry *e;
-    char *g;
+    Unk089CBBE4 *g;
     Vec tmp50;
     Vec tmp40;
     Vec tmp30;

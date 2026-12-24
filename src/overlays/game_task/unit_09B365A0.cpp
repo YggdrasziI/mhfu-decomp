@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B365A0_game_task.
  */
+#include "unk_camera.h"
 #include "unk_nodes.h"
 
 /* func_09B365A0_game_task: when func_09B31D00_game_task returns 0, calls
@@ -58,7 +59,7 @@ struct Obj {
 
 
 extern "C" {
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 u8 func_09B31D00_game_task(Obj *o);
 void func_09B31A10_game_task(Obj *o, s32 a1, s32 a2);
@@ -68,7 +69,7 @@ u8 func_08864408(f32, char *, s32);
 u8 func_08864348(f32, char *, s32);
 void func_09B653C8_game_task(Unk09C18FD0 *, Obj *, s32);
 void func_09AC8DE0_game_task(Obj *o, s32 *q);
-void func_08812F90(char *arg0, s32 arg1, Obj *arg2);
+void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, Obj *arg2);
 
 void func_09B365A0_game_task(Obj *o, u8 kind) {
     s32 *q = o->sub790;

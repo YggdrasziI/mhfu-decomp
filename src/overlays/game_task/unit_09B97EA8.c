@@ -1,6 +1,7 @@
 /* unit_09B97EA8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B97EA8_game_task.
  */
+#include "unk_camera.h"
 #include "unk_nodes.h"
 #pragma optimize_for_size off
 
@@ -67,7 +68,7 @@ typedef struct Obj2 {
 } Obj2;
 
 extern u32 *D_089CC000;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09D19760 *D_09D19760;
 extern char *D_09A4F0D0;
 extern u16 *D_09C0A948_game_task[];
@@ -383,7 +384,7 @@ void func_09B97EA8_game_task(Obj *o, Obj2 *a1) {
             fb = (f32)(p->h20 & 0xF) / 16.0f;
             break;
         default:
-            mul33(&m, &m, (Mtx *)(D_089CBBE4 + 0xC80));
+            mul33(&m, &m, (Mtx *)D_089CBBE4->unkC80);
             fb2 = 0.25f * (f32)((p->h20 % 15) & 3);
             fb = 0.25f * (f32)((p->h20 % 15) >> 2);
             break;
@@ -391,7 +392,7 @@ void func_09B97EA8_game_task(Obj *o, Obj2 *a1) {
         GE_PUT((*(u32 *)&fb2 >> 8) | 0x4A000000);
         GE_PUT((*(u32 *)&fb >> 8) | 0x4B000000);
     } else {
-        mul33(&m, &m, (Mtx *)(D_089CBBE4 + 0xC80));
+        mul33(&m, &m, (Mtx *)D_089CBBE4->unkC80);
     }
     GE_PUT(0xE7000001);
     func_08861D7C(tex, pal, &m, mode, k, col);

@@ -6,6 +6,7 @@
  * Placeholder structs whose layout differs between functions carry the address of
  * the first function that uses them.
  */
+#include "unk_camera.h"
 #include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_nodes.h"
@@ -3044,8 +3045,8 @@ void func_09D240B0_em54(UnkObj_A *p) {
 
 /* ---- unit_09D24228 ---- */
 /* func_09D24228_em54: landing state machine on the byte at +0x1D5 (states 0 to 2). */
-extern char *D_089CBBE4;
-extern void func_08812F90(char *arg0, s32 arg1, UnkObj_A *arg2);
+extern Unk089CBBE4 *D_089CBBE4;
+extern void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, UnkObj_A *arg2);
 void func_09D24228_em54(UnkObj_A *p, s32 arg1) {
     char *q = p->unk790;
     f32 d;

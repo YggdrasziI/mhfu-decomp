@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_camera.h"
 
 typedef int s32;
 typedef short s16;
@@ -27,14 +28,14 @@ static inline float dist_vfpu(float *a, float *b) {
     return r;
 }
 
-void func_08813388(char *arg0, s32 arg1) {
-    char *base = arg0 + 0x730;
+void func_08813388(Unk089CBBE4 *arg0, s32 arg1) {
+    char *base = (char *)&arg0->unkB0[4];
     char *p = base + 0xB0;
     s32 n;
     char *q;
 
-    arg0[0x810] = 3;
-    *(s16 *)(arg0 + 0x814) = 15;
+    ((char *)arg0)[0x810] = 3;
+    arg0->unkB0[4].unkE4 = 15;
     if (arg1 != 0) {
         if ((*(s32 *)(p + 0x54) -= 1) != 0) {
             p[0] = 1;

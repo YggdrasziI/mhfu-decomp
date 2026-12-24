@@ -1,6 +1,7 @@
 /* unit_09B8B160: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B8B160_game_task.
  */
+#include "unk_camera.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -76,8 +77,8 @@ typedef struct Obj {
     u8 bE0;
 } Obj;
 
-extern char *D_089CBBE4;
-extern void func_08812F64(char *, s32);
+extern Unk089CBBE4 *D_089CBBE4;
+extern void func_08812F64(Unk089CBBE4 *, s32);
 
 static inline void dist_to(Vec *b, Vec *a, f32 *pr) {
     asm {
@@ -92,10 +93,10 @@ static inline void dist_to(Vec *b, Vec *a, f32 *pr) {
 }
 
 /* Distance from a to the point at +0xCA0 of g. */
-static inline f32 dist_to_view(Vec *a, char *g) {
+static inline f32 dist_to_view(Vec *a, Unk089CBBE4 *g) {
     f32 r;
 
-    dist_to((Vec *)(g + 0xCA0), a, &r);
+    dist_to((Vec *)&g->unkC80[8], a, &r);
     return r;
 }
 

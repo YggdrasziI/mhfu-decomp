@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09AF0058_game_task.
  * Owns the jump table jtbl_09C0D5B8_game_task (7 words + 1 pad word).
  */
+#include "unk_camera.h"
 #include "unk_quest.h"
 
 /* func_09AF0058_game_task: sets the halfwords at +0x35E (only when the byte
@@ -78,7 +79,7 @@ struct Obj {
 extern "C" {
 
 extern Unk08A62C7C *D_08A62C7C;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 
 s32 func_09AC92B0_game_task(Obj *o, u8 a, s16 b);
 void func_09ABAEF0_game_task(Obj *o);
@@ -88,7 +89,7 @@ void func_09AC8DE0_game_task(Obj *o, s32 *q);
 void func_09AC8CF8_game_task(Obj *o, s32 *q);
 void func_0886AB7C(Unk08A62C7C *, Obj *o);
 u8 func_08864348(char *, s32, float);
-void func_08812F90(char *arg0, s32 arg1, Obj *arg2);
+void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, Obj *arg2);
 s32 func_09AC93D8_game_task(Obj *o);
 s32 func_09AC9558_game_task(Obj *o);
 u8 func_0886A3AC(Unk08A62C7C *arg0, Obj *arg1);

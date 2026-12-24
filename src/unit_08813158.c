@@ -2,17 +2,18 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_camera.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
 typedef int s32;
 
-s32 func_08813158(char *arg0) {
-    if (*(s8 *)(arg0 + 0xDC4) >= 0) {
+s32 func_08813158(Unk089CBBE4 *arg0) {
+    if (arg0->unkDC4 >= 0) {
         return 0;
     }
-    if (*(u8 *)(arg0 + 0xA8D) != 0) {
+    if (arg0->unkA8D != 0) {
         return 0;
     }
-    return *(u8 *)(arg0 + 0x1DE) != 0;
+    return arg0->unkB0[0].unk12E != 0;
 }

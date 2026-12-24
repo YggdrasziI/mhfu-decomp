@@ -1,6 +1,7 @@
 /* unit_09A77450: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A77450_lobby_task.
  */
+#include "unk_camera.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -21,7 +22,7 @@ typedef struct { u16 unk0, unk2; } Rec4;
 typedef struct { f32 x, y, z, w; } Vec4;
 
 extern "C" {
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C6C;
@@ -36,10 +37,10 @@ extern s32 D_09B23A98_lobby_task;
 extern char *func_088DCEBC(s32, s32);
 extern void func_0884D790(char *, s16, s32);
 extern void func_08882C24(char *, s32, s32, s32);
-extern void func_08813388(char *, s32);
-extern void func_08813560(char *, s8, UnkObj_A *, s8);
-extern void func_08813DAC(char *);
-extern s32 func_08813DD8(char *);
+extern void func_08813388(Unk089CBBE4 *, s32);
+extern void func_08813560(Unk089CBBE4 *, s8, UnkObj_A *, s8);
+extern void func_08813DAC(Unk089CBBE4 *);
+extern s32 func_08813DD8(Unk089CBBE4 *);
 extern void func_0884FAC4(char *, s32);
 extern void func_08865A9C(UnkObj_A *, s32);
 extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, u16);

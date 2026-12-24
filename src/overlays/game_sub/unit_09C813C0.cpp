@@ -1,6 +1,7 @@
 /* unit_09C813C0: 0x09C813C0-0x09C829F0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C813C0_game_sub.
  */
+#include "unk_camera.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -199,7 +200,7 @@ DEFINE_STOP(1)
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_08A631A0;
 extern u16 D_09CED8D0_game_sub[];
 extern s16 D_09CED888_game_sub[];
@@ -415,7 +416,7 @@ void func_09C813C0_game_sub(Obj *o) {
             tmp.x = 0.0f;
             tmp.y = 0.0f;
             tmp.z = 5.0f * (f32)i;
-            vec_xform((Mtx *)(D_089CBBE4 + 0xC80), &tmp, &tmp);
+            vec_xform((Mtx *)D_089CBBE4->unkC80, &tmp, &tmp);
             e->v20.x = o->pos.x + tmp.x;
             e->v20.y = o->pos.y + tmp.y;
             e->v20.z = o->pos.z + tmp.z;
@@ -434,7 +435,7 @@ void func_09C813C0_game_sub(Obj *o) {
             vec_add(&e->v20, &o->pos, &e->v20);
             break;
         case 4:
-            vec_xform((Mtx *)(D_089CBBE4 + 0xC80), &e->v20, &tmp);
+            vec_xform((Mtx *)D_089CBBE4->unkC80, &e->v20, &tmp);
             e->h3A += e->h36;
             break;
         case 6:
@@ -453,7 +454,7 @@ void func_09C813C0_game_sub(Obj *o) {
             tmp.x = 0.0f;
             tmp.y = 0.0f;
             tmp.z = 20.0f + (f32)(i * 3);
-            vec_xform((Mtx *)(D_089CBBE4 + 0xC80), &tmp, &tmp);
+            vec_xform((Mtx *)D_089CBBE4->unkC80, &tmp, &tmp);
             e->v20.x = o->pos.x + tmp.x;
             e->v20.y = o->pos.y + tmp.y;
             e->v20.z = o->pos.z + tmp.z;
@@ -462,7 +463,7 @@ void func_09C813C0_game_sub(Obj *o) {
             tmp.x = 0.0f;
             tmp.y = 0.0f;
             tmp.z = -1000.0f;
-            vec_xform((Mtx *)(D_089CBBE4 + 0xC80), &tmp, &tmp);
+            vec_xform((Mtx *)D_089CBBE4->unkC80, &tmp, &tmp);
             e->v20.x = o->pos.x + tmp.x;
             e->v20.y = o->pos.y + tmp.y;
             e->v20.z = o->pos.z + tmp.z;
@@ -500,7 +501,7 @@ void func_09C813C0_game_sub(Obj *o) {
             e->v20.x = 0.0f;
             e->v20.y = 0.0f;
             e->v20.z = 5.0f * (f32)i;
-            vec_xform((Mtx *)(D_089CBBE4 + 0xC80), &e->v20, &e->v20);
+            vec_xform((Mtx *)D_089CBBE4->unkC80, &e->v20, &e->v20);
             e->v20.x += o->pos.x + tmp.x;
             e->v20.y += o->pos.y + tmp.x;
             e->v20.z += o->pos.z + tmp.x;
@@ -519,7 +520,7 @@ void func_09C813C0_game_sub(Obj *o) {
             tmp.x = 0.0f;
             tmp.y = 0.0f;
             tmp.z = 5.0f * (f32)i;
-            vec_xform((Mtx *)(D_089CBBE4 + 0xC80), &tmp, &tmp);
+            vec_xform((Mtx *)D_089CBBE4->unkC80, &tmp, &tmp);
             break;
         case 24:
         case 29:
