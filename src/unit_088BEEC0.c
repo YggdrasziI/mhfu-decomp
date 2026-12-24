@@ -55,7 +55,7 @@ s32 func_088BEEC0(char *p) {
     switch (*(s32 *)(p + 0xC)) {
     case 0:
         *(s32 *)(p + 0xC) = 1;
-        memset(*(void **)(p + 0x94C), 0, 0x16A100);
+        memset(*(Unk09A44C60_94C **)(p + 0x94C), 0, sizeof(Unk09A44C60_94C));
         func_088BF858(p, 0);
     case 1:
         if (*(u8 *)(p + 0x970) == 0) {
@@ -65,7 +65,7 @@ s32 func_088BEEC0(char *p) {
                 func_088C30B8(p, 0, 0);
                 *(s32 *)(p + 0xC) = 2;
             } else if (m == 2 && *(s32 *)(p + 0x5E4) == 1) {
-                memset(*(void **)(p + 0x94C), 0, 0x16A100);
+                memset(*(Unk09A44C60_94C **)(p + 0x94C), 0, sizeof(Unk09A44C60_94C));
                 func_088BF858(p, 0);
             } else {
                 func_088BFE54(p, m);

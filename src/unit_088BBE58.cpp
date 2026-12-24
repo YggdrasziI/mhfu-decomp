@@ -134,7 +134,7 @@ s32 func_088BBE58(char *arg0) {
                 func_088C30B8(arg0, 1, 0);
                 *(s32 *)(arg0 + 0xC) = 9;
             } else if (st == 2 && *(s32 *)(arg0 + 0x5E4) == 1) {
-                memset(*(char **)(arg0 + 0x94C), 0, 0x16A100);
+                memset(*(Unk09A44C60_94C **)(arg0 + 0x94C), 0, sizeof(Unk09A44C60_94C));
                 func_088BF858(arg0, 0);
             } else {
                 if (st == (s32)0x80110307) {
@@ -162,13 +162,13 @@ s32 func_088BBE58(char *arg0) {
                 func_088BFEF8(arg0, func_08851680(D_089CC438, 0x1B));
                 *(s32 *)(arg0 + 0xC) = 4;
             } else {
-                func_088C0594(arg0, *(char **)(arg0 + 0x94C) + 0x16A0E0);
-                memcpy(arg0 + 0x988, *(char **)(arg0 + 0x94C) + 0x16A0E0, 8);
-                memcpy(*(char **)(arg0 + 0x94C), (char *)D_089CC438 + 0x6ADD8, 0xE);
-                memcpy(*(char **)(arg0 + 0x94C) + 0x10, (char *)D_089CC438 + 0x6ADE8, 0x14);
-                memcpy(*(char **)(arg0 + 0x94C) + *(s32 *)(arg0 + 0x97C) * 0x6B100 + 0x1000, (char *)&D_089CC438->unk4A0, 0x6A938);
-                (*(char **)(arg0 + 0x94C))[*(s32 *)(arg0 + 0x97C) * 0x6B100 + 0x1012] = 1;
-                *(s32 *)(*(char **)(arg0 + 0x94C) + 0x24) = *(s32 *)(arg0 + 0x97C) + 1;
+                func_088C0594(arg0, (char *)(*(Unk09A44C60_94C **)(arg0 + 0x94C))->unk16A0DC.unk4);
+                memcpy(arg0 + 0x988, (*(Unk09A44C60_94C **)(arg0 + 0x94C))->unk16A0DC.unk4, 8);
+                memcpy((*(Unk09A44C60_94C **)(arg0 + 0x94C))->unk0, (char *)D_089CC438 + 0x6ADD8, 0xE);
+                memcpy(&(*(Unk09A44C60_94C **)(arg0 + 0x94C))->unk10, (char *)D_089CC438 + 0x6ADE8, 0x14);
+                memcpy(&(*(Unk09A44C60_94C **)(arg0 + 0x94C))->unk1000[*(s32 *)(arg0 + 0x97C)].unk0, (char *)&D_089CC438->unk4A0, sizeof(Unk089CC438_4A0));
+                (*(Unk09A44C60_94C **)(arg0 + 0x94C))->unk1000[*(s32 *)(arg0 + 0x97C)].unk0.unk12 = 1;
+                (*(Unk09A44C60_94C **)(arg0 + 0x94C))->unk24 = *(s32 *)(arg0 + 0x97C) + 1;
                 *(u8 *)(arg0 + 0x9A2) = 1;
                 func_088C3054(arg0);
                 *(s32 *)(arg0 + 0xC) = 8;

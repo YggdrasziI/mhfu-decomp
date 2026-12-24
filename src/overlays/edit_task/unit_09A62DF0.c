@@ -85,13 +85,14 @@ void func_09A62DF0_edit_task(char *arg0) {
     Unk089CC438_4A0 *s = &D_089CC438->unk4A0;
     Unk089CC438_696F4 *t;
     char *q;
+    Unk089CC438_4A0 *c;
     s32 i;
     s32 j;
     s32 k;
 
     memset(arg0 + 0x6C, 0, 0x12);
     memset(arg0 + 0x7E, 0, 0x12);
-    memset((Unk089CC438_4A0 *)s, 0, 0x6A938);
+    memset(s, 0, sizeof(Unk089CC438_4A0));
     s->unk1C = D_09A66D80_edit_task;
     dye_set(&s->unk6A79E[0], 0, 0);
     dye_set(&s->unk6A79E[1], 0, 0);
@@ -174,25 +175,25 @@ void func_09A62DF0_edit_task(char *arg0) {
             s->unk1C = *(s32 *)(q + 8);
             s->unk14 = *(u8 *)(q + 2);
         } else {
-            q = *(char **)(D_09A44C60 + 0x958);
-            memcpy(arg0 + 0x6C, q, 0x12);
-            memcpy(arg0 + 0x7E, q, 0x12);
-            s->unk13 = *(u8 *)(q + 0x13);
-            s->unk15 = *(u8 *)(q + 0x15);
-            s->unk16 = *(u8 *)(q + 0x16);
-            s->unk17 = *(u8 *)(q + 0x17);
-            s->unk1C = *(s32 *)(q + 0x1C);
-            s->unk14 = *(u8 *)(q + 0x14);
-            if (func_08857C98((Unk089CC438_4A0 *)q, 0x33D)) {
+            c = *(Unk089CC438_4A0 **)(D_09A44C60 + 0x958);
+            memcpy(arg0 + 0x6C, c, 0x12);
+            memcpy(arg0 + 0x7E, c, 0x12);
+            s->unk13 = c->unk13;
+            s->unk15 = c->unk15;
+            s->unk16 = c->unk16;
+            s->unk17 = c->unk17;
+            s->unk1C = c->unk1C;
+            s->unk14 = c->unk14;
+            if (func_08857C98(c, 0x33D)) {
                 func_0885C5BC(D_08A62C50, 0x33D);
             }
-            if (func_08857C98((Unk089CC438_4A0 *)q, 0x33E)) {
+            if (func_08857C98(c, 0x33E)) {
                 func_0885C5BC(D_08A62C50, 0x33E);
             }
-            func_09A64080_edit_task(arg0, q + 0x2F88, 0x3E8);
-            func_09A64080_edit_task(arg0, q + 0x3F28, 0x18);
-            func_09A64600_edit_task(arg0, q + 0xA8, 0x3E8);
-            D_089CC438->unk4A0.unk69250 += *(s32 *)(q + 0x69250);
+            func_09A64080_edit_task(arg0, (char *)c->unk2F88, 0x3E8);
+            func_09A64080_edit_task(arg0, (char *)c->unk3F28, 0x18);
+            func_09A64600_edit_task(arg0, (char *)c->unkA8, 0x3E8);
+            D_089CC438->unk4A0.unk69250 += c->unk69250;
             D_089CC438->unk4A0.unk69250 /= 100;
             if (D_089CC438->unk4A0.unk69250 > 99999) {
                 D_089CC438->unk4A0.unk69250 = 99999;

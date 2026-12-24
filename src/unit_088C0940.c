@@ -33,35 +33,35 @@ extern void func_08890DE8(char *, s8, u8);
 extern void func_088912BC(char *, s16, s32, char *);
 extern void func_08831F3C(char *, u16, u16, u16, u16, u8, u8, u8);
 
-void func_088C0940(char *arg0, char *arg1) {
+void func_088C0940(char *arg0, Unk09A44C60_94C *arg1) {
     char text[0x100];
     s32 i;
     char *name;
     char *unit;
     u32 t;
     s16 *e;
-    char *p;
+    Unk09A44C60_94C *p;
 
     for (i = 0; i < 3; i++) {
-        p = arg1 + i * 0x6B100;
-        if (*(u8 *)(p + 0x1012) != 0) {
-            if (*(u8 *)(p + 0x1013) == 0) {
+        p = (Unk09A44C60_94C *)((char *)arg1 + i * 0x6B100);
+        if (p->unk1000[0].unk0.unk12 != 0) {
+            if (p->unk1000[0].unk0.unk13 == 0) {
                 name = func_08851680(D_089CC438, 0x10);
             } else {
                 name = func_08851680(D_089CC438, 0x11);
             }
-            t = *(u32 *)(p + 0x4FC8) / 60;
+            t = p->unk1000[0].unk0.unk3FC8 / 60;
             unit = func_08851680(D_089CC438, 0xF);
-            sprintf(text, &D_089B4E3C, i + 1, unit, t / 60, t % 60, name, func_08851680(D_089CC438, 0x12), *(s32 *)(p + 0x6A250));
+            sprintf(text, &D_089B4E3C, i + 1, unit, t / 60, t % 60, name, func_08851680(D_089CC438, 0x12), p->unk1000[0].unk0.unk69250);
         } else {
             sprintf(text, &D_089B4E58, i + 1, func_08851680(D_089CC438, 0x13));
         }
         e = D_089B2DF0[i + 2];
         func_088BA5BC(e[0], e[1], e[2], e[3]);
         func_08891474(D_08A631A8, e[6], e[7], text);
-        if (*(u8 *)(p + 0x1012) != 0) {
+        if (p->unk1000[0].unk0.unk12 != 0) {
             func_08890DE8(D_08A631A8, 0x10, 0xE);
-            func_088912BC(D_08A631A8, (u16) D_089B2DF0[i][0x1A] + 0xE, D_089B2DF0[i][0x1B], p + 0x1000);
+            func_088912BC(D_08A631A8, (u16) D_089B2DF0[i][0x1A] + 0xE, D_089B2DF0[i][0x1B], (char *)&p->unk1000[0].unk0);
             func_08890DE8(D_08A631A8, 0xE, 0xE);
         }
     }

@@ -3,6 +3,8 @@
  */
 
 typedef signed char s8;
+#include "unk_game.h"
+
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
@@ -56,7 +58,7 @@ typedef struct Slot {
 
 typedef struct Store {
     char pad0[0x94C];
-    char *data;     /* 0x94C */
+    Unk09A44C60_94C *data; /* 0x94C */
     char pad950[0x60];
     Slot slot[6];   /* 0x9B0 */
 } Store;
@@ -70,7 +72,7 @@ Quest *func_09A88370_lobby_task(Board *o, u8 i) {
     if (*(u8 *)((char *)D_09A44C60 + i * 0x28 + 0x9B0) == 0) {
         return 0;
     }
-    p = D_09A44C60->data + i * 0x6810 + 0x142300;
+    p = (char *)&D_09A44C60->data->unk142300[i];
     if (*(s32 *)p == 0) {
         return 0;
     }

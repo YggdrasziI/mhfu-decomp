@@ -172,7 +172,7 @@ extern "C" void func_09A638E0_arcade_task(char *arg0) {
                 if (e != 0) {
                     *(u16 *)(arg0 + *(s16 *)(arg0 + 0x1A0) * 2 + 0x178) = *(u16 *)(e + 0x18);
                     *(char **)(arg0 + *(s16 *)(arg0 + 0x1A0) * 4 + 0x1DC) =
-                        *(char **)(D_09A44C60 + 0x94C) + i * 0x6810 + 0x142300;
+                        (char *)&(*(Unk09A44C60_94C **)(D_09A44C60 + 0x94C))->unk142300[i];
                     *(char **)(arg0 + *(s16 *)(arg0 + 0x1A0) * 4 + 0x1A4) = e;
                     *(s16 *)(arg0 + 0x1A0) += 1;
                 }

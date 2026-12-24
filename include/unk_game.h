@@ -229,7 +229,7 @@ typedef struct Unk089CC438_6A360 {
 /* Cleared, saved and loaded whole (0x6A938 bytes, unit_0884F8D4, unit_088BA870, unit_088BC7F0). */
 typedef struct Unk089CC438_4A0 {
     /* 0x0 */ unsigned short unk0[9];
-    char pad12[0x1];
+    /* 0x12 */ unsigned char unk12;
     /* 0x13 */ unsigned char unk13;
     /* 0x14 */ unsigned char unk14;
     /* 0x15 */ unsigned char unk15;
@@ -454,5 +454,41 @@ typedef struct Unk089CC438 {
     char pad6AF2A[0x12];
     /* 0x6AF3C */ int unk6AF3C;
 } Unk089CC438;
+
+/* The file of the saved data, a buffer of 0x16A100 bytes that the object at D_09A44C60 holds at +0x94C: a head of 0x1000
+ * bytes, three slots, six blocks of 0x6810 bytes, and at the end the digest (unit_088C022C, unit_088C0468). */
+typedef struct Unk09A44C60_94C_1000 {
+    /* 0x0 */ Unk089CC438_4A0 unk0;
+    char pad6A938[0x7C8];
+} Unk09A44C60_94C_1000;
+
+typedef struct Unk09A44C60_94C_142300 {
+    /* 0x0 */ int unk0;
+    char pad4[0x67FC];
+    /* 0x6800 */ char unk6800[16];
+} Unk09A44C60_94C_142300;
+
+typedef struct Unk09A44C60_94C_16A0DC {
+    /* 0x0 */ int unk0;
+    /* 0x4 */ int unk4[2];
+    /* 0xC */ unsigned char unkC[20];
+    /* 0x20 */ int unk20;
+} Unk09A44C60_94C_16A0DC;
+
+typedef struct Unk09A44C60_94C {
+    /* 0x0 */ unsigned char unk0[14];
+    char padE[0x2];
+    /* 0x10 */ int unk10;
+    /* 0x14 */ int unk14;
+    /* 0x18 */ int unk18;
+    /* 0x1C */ int unk1C;
+    /* 0x20 */ int unk20;
+    /* 0x24 */ int unk24;
+    char pad28[0xFD8];
+    /* 0x1000 */ Unk09A44C60_94C_1000 unk1000[3];
+    /* 0x142300 */ Unk09A44C60_94C_142300 unk142300[6];
+    char pad169360[0xD7C];
+    /* 0x16A0DC */ Unk09A44C60_94C_16A0DC unk16A0DC;
+} Unk09A44C60_94C;
 
 #endif

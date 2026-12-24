@@ -52,22 +52,6 @@ typedef struct {
     u8 pad78[0x14];
 } Slot;
 
-typedef struct {
-    u8 pad0[0x12];
-    u8 flag;
-    u8 name[5];
-    u8 pad18[4];
-    s32 v1C;
-    u8 v20;
-    u8 v21;
-    u16 v22;
-    u16 v24;
-    S3 pos;
-    Ent ent[5];
-    u8 pad68[0x6A79E - 0x68];
-    u8 extra[5][4];
-} Src;
-
 struct VObj {
     virtual void vfunc_08();
     virtual void vfunc_0C();
@@ -95,8 +79,7 @@ extern void func_088D2C14(VObj *);
 s32 func_088C0E58(char *arg0) {
     VObj *obj;
     s16 n;
-    char *rec;
-    Src *s;
+    Unk089CC438_4A0 *s;
     Slot *d;
     Info *di;
     s32 j;
@@ -114,33 +97,32 @@ s32 func_088C0E58(char *arg0) {
         (*(s32 *)(arg0 + 0x998))++;
     } else {
         k = (s16) (*(s32 *)(arg0 + 0x998) - 2);
-        rec = *(char **)(arg0 + 0x94C) + k * 0x6B100;
-        s = (Src *)(rec + 0x1000);
-        if (*(u8 *)(rec + 0x1012) == 1) {
+        s = &(*(Unk09A44C60_94C **)(arg0 + 0x94C))->unk1000[k].unk0;
+        if (s->unk12 == 1) {
             d = (Slot *)&D_089CC438->unk30[k];
             d->used = 1;
             di = &d->info;
-            di->name[0] = s->name[0];
-            di->name[1] = s->name[1];
-            di->name[2] = s->name[2];
-            di->name[3] = s->name[3];
-            di->name[4] = s->name[4];
-            di->v1C = s->v1C;
-            di->v20 = s->v20;
-            di->v21 = s->v21;
-            di->v22 = s->v22;
-            di->v24 = s->v24;
-            di->pos = s->pos;
+            di->name[0] = s->unk13;
+            di->name[1] = s->unk14;
+            di->name[2] = s->unk15;
+            di->name[3] = s->unk16;
+            di->name[4] = s->unk17;
+            di->v1C = s->unk1C;
+            di->v20 = s->unk20[0].unk0;
+            di->v21 = s->unk20[0].unk1;
+            di->v22 = s->unk20[0].unk2;
+            di->v24 = s->unk20[0].unk4;
+            di->pos = *(S3 *)&s->unk20[0].unk6;
             for (j = 0; j < 5; j++) {
-                di->ent[j].a = s->ent[j].a;
-                di->ent[j].b = s->ent[j].b;
-                di->ent[j].c = s->ent[j].c;
-                di->ent[j].d = s->ent[j].d;
-                di->ent[j].pos = s->ent[j].pos;
-                di->extra[j][0] = s->extra[j][0];
-                di->extra[j][1] = s->extra[j][1];
-                di->extra[j][2] = s->extra[j][2];
-                di->extra[j][3] = s->extra[j][3];
+                di->ent[j].a = (s->unk20 + 1)[j].unk0;
+                di->ent[j].b = (s->unk20 + 1)[j].unk1;
+                di->ent[j].c = (s->unk20 + 1)[j].unk2;
+                di->ent[j].d = (s->unk20 + 1)[j].unk4;
+                di->ent[j].pos = *(S3 *)&(s->unk20 + 1)[j].unk6;
+                di->extra[j][0] = ((u8 *)&s->unk6A79E[j])[0];
+                di->extra[j][1] = ((u8 *)&s->unk6A79E[j])[1];
+                di->extra[j][2] = ((u8 *)&s->unk6A79E[j])[2];
+                di->extra[j][3] = ((u8 *)&s->unk6A79E[j])[3];
             }
             n = k;
             if ((u8) func_088DBBBC(D_09A4F0C4, n) == 1) {

@@ -62,14 +62,14 @@ extern char *func_088515F0(Unk089CC438 *, u16);
 extern char *func_0885161C(Unk089CC438 *, u16);
 extern char *func_08851648(Unk089CC438 *, u16);
 
-void func_088C05FC(char *arg0, char *arg1, s32 arg2) {
+void func_088C05FC(char *arg0, Unk089CC438_4A0 *arg1, s32 arg2) {
     s32 i;
     s32 y;
     const Layout *l;
     const u16 *py;
     const u16 *ps;
 
-    func_08831338(D_089CBBEC, *(u8 *)(arg1 + 0x21), *(s16 *)(arg1 + 0x22), D_089B4E10[arg2].x, D_089B4E10[arg2].y, 0x12, 0x12, 0xFF, 0);
+    func_08831338(D_089CBBEC, arg1->unk20[0].unk1, (s16)arg1->unk20[0].unk2, D_089B4E10[arg2].x, D_089B4E10[arg2].y, 0x12, 0x12, 0xFF, 0);
     {
         s32 ids[5] = {1, 2, 3, 4, 0};
         i = 0;
@@ -77,18 +77,18 @@ void func_088C05FC(char *arg0, char *arg1, s32 arg2) {
         ps = &l->step;
         py = &l->y;
         for (; i < 5; i++) {
-            func_08831338(D_089CBBEC, ids[i], *(s16 *)(arg1 + ids[i] * 12 + 0x2E), l->x, *py + (i + 1) * *ps, 0x12, 0x12, 0xFF, 0);
+            func_08831338(D_089CBBEC, ids[i], *(s16 *)((char *)arg1 + ids[i] * 12 + 0x2E), l->x, *py + (i + 1) * *ps, 0x12, 0x12, 0xFF, 0);
         }
     }
-    func_088920A8(D_08A631A8, D_089B4E16[arg2].tx, D_089B4E16[arg2].ty, func_0885151C(D_089CC438, D_089AC8E0), func_0885C968(D_08A62C54, *(u8 *)(arg1 + 0x21), *(u16 *)(arg1 + 0x22)));
+    func_088920A8(D_08A631A8, D_089B4E16[arg2].tx, D_089B4E16[arg2].ty, func_0885151C(D_089CC438, D_089AC8E0), func_0885C968(D_08A62C54, arg1->unk20[0].unk1, arg1->unk20[0].unk2));
     y = D_089B4E16[arg2].ty + D_089B4E16[arg2].dy;
-    func_088920A8(D_08A631A8, D_089B4E16[arg2].tx, y, func_0885151C(D_089CC438, D_089AC8E2), func_08851598(D_089CC438, *(u16 *)(arg1 + 0x3A)));
+    func_088920A8(D_08A631A8, D_089B4E16[arg2].tx, y, func_0885151C(D_089CC438, D_089AC8E2), func_08851598(D_089CC438, arg1->unk20[2].unk2));
     y += D_089B4E16[arg2].dy;
-    func_088920A8(D_08A631A8, D_089B4E16[arg2].tx, y, func_0885151C(D_089CC438, D_089AC8E2), func_088515C4(D_089CC438, *(u16 *)(arg1 + 0x46)));
+    func_088920A8(D_08A631A8, D_089B4E16[arg2].tx, y, func_0885151C(D_089CC438, D_089AC8E2), func_088515C4(D_089CC438, arg1->unk20[3].unk2));
     y += D_089B4E16[arg2].dy;
-    func_088920A8(D_08A631A8, D_089B4E16[arg2].tx, y, func_0885151C(D_089CC438, D_089AC8E2), func_088515F0(D_089CC438, *(u16 *)(arg1 + 0x52)));
+    func_088920A8(D_08A631A8, D_089B4E16[arg2].tx, y, func_0885151C(D_089CC438, D_089AC8E2), func_088515F0(D_089CC438, arg1->unk20[4].unk2));
     y += D_089B4E16[arg2].dy;
-    func_088920A8(D_08A631A8, D_089B4E16[arg2].tx, y, func_0885151C(D_089CC438, D_089AC8E2), func_0885161C(D_089CC438, *(u16 *)(arg1 + 0x5E)));
+    func_088920A8(D_08A631A8, D_089B4E16[arg2].tx, y, func_0885151C(D_089CC438, D_089AC8E2), func_0885161C(D_089CC438, arg1->unk20[5].unk2));
     y += D_089B4E16[arg2].dy;
-    func_088920A8(D_08A631A8, D_089B4E16[arg2].tx, y, func_0885151C(D_089CC438, D_089AC8E2), func_08851648(D_089CC438, *(u16 *)(arg1 + 0x2E)));
+    func_088920A8(D_08A631A8, D_089B4E16[arg2].tx, y, func_0885151C(D_089CC438, D_089AC8E2), func_08851648(D_089CC438, arg1->unk20[1].unk2));
 }

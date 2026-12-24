@@ -84,7 +84,7 @@ s32 func_088BE550(char *arg0) {
     s32 ret;
     s32 r;
     s32 st;
-    char *p;
+    Unk09A44C60_94C *p;
     s8 i;
     u8 found;
     Slot *sl;
@@ -100,7 +100,7 @@ s32 func_088BE550(char *arg0) {
         *(u8 *)(arg0 + 0x9A2) = 0;
         *(u8 *)(arg0 + 4) = 1;
         *(s32 *)(arg0 + 0xC) = 1;
-        memset(*(char **)(arg0 + 0x94C), 0, 0x16A100);
+        memset(*(Unk09A44C60_94C **)(arg0 + 0x94C), 0, sizeof(Unk09A44C60_94C));
         func_088BF858(arg0, 0);
     case 1:
         if (*(u8 *)(arg0 + 0x970) == 0) {
@@ -109,7 +109,7 @@ s32 func_088BE550(char *arg0) {
                 func_088C30B8(arg0, 0, 0);
                 *(s32 *)(arg0 + 0xC) = 2;
             } else if (st == 2 && *(s32 *)(arg0 + 0x5E4) == 1) {
-                memset(*(char **)(arg0 + 0x94C), 0, 0x16A100);
+                memset(*(Unk09A44C60_94C **)(arg0 + 0x94C), 0, sizeof(Unk09A44C60_94C));
                 func_088BF858(arg0, 0);
                 D_089CC438->unk6ADD8 = *(s32 *)(D_08A631A0 + 0xF7A574);
             } else {
@@ -131,13 +131,13 @@ s32 func_088BE550(char *arg0) {
                 func_088BFEF8(arg0, func_08851680(D_089CC438, 2));
                 *(s32 *)(arg0 + 0xC) = 4;
             } else {
-                memcpy((char *)D_089CC438 + 0x6ADD8, *(char **)(arg0 + 0x94C), 0xE);
-                memcpy((char *)D_089CC438 + 0x6ADE8, *(char **)(arg0 + 0x94C) + 0x10, 0x14);
+                memcpy((char *)D_089CC438 + 0x6ADD8, (*(Unk09A44C60_94C **)(arg0 + 0x94C))->unk0, 0xE);
+                memcpy((char *)D_089CC438 + 0x6ADE8, &(*(Unk09A44C60_94C **)(arg0 + 0x94C))->unk10, 0x14);
                 func_08880760(D_08A62D8C, D_089CC438->unk6ADD9);
                 func_08880864(D_08A62D8C, D_089CC438->unk6ADDB);
                 func_08880874(D_08A62D8C, D_089CC438->unk6ADDA);
-                p = *(char **)(arg0 + 0x94C);
-                if (*(u8 *)(p + 0x1012) != 0 || *(u8 *)(p + 0x6C112) != 0 || *(u8 *)(p + 0xD7212) != 0) {
+                p = *(Unk09A44C60_94C **)(arg0 + 0x94C);
+                if (p->unk1000[0].unk0.unk12 != 0 || p->unk1000[1].unk0.unk12 != 0 || p->unk1000[2].unk0.unk12 != 0) {
                     *(u8 *)(arg0 + 0x9A2) = 1;
                 }
                 *(s32 *)arg0 = 0x5A;
