@@ -56,10 +56,10 @@ extern void func_0882D6F0(char *, u16, u16, u16, u16, s32, s32, s32);
 extern void func_08890E38(char *, s8);
 extern void func_08890DFC(char *, s16, s16);
 extern void func_08890DE8(char *, s8, u8);
-extern void func_088266CC(char *, UnkObj_A *);
+extern void func_088266CC(char *, Unk09A652A0 *);
 extern void func_0889134C(char *, char *, ...);
 extern void func_0882A9DC(char *, u16, u16, s32);
-extern void func_088421C4(char *, UnkObj_A *, u16, u16);
+extern void func_088421C4(char *, Unk09A652A0 *, u16, u16);
 
 static inline char *get_entry(char *base, s32 i) {
     if (i < 0 || i >= 20) {
@@ -68,7 +68,7 @@ static inline char *get_entry(char *base, s32 i) {
     return *(char **)(base + 0x1220 + i * 4);
 }
 
-void func_08841AB4(char *arg0, UnkObj_A *arg1, u16 arg2, u16 arg3) {
+void func_08841AB4(char *arg0, Unk09A652A0 *arg1, u16 arg2, u16 arg3) {
     u8 *col;
     s32 i;
     s32 found;
@@ -81,8 +81,8 @@ void func_08841AB4(char *arg0, UnkObj_A *arg1, u16 arg2, u16 arg3) {
     s16 v;
 
     col = D_0893ABAC[arg1->unk1E6 & 3];
-    if (arg1->unk1E8 == 0xC && (bool)(*(u64 *)((char *)arg1 + 0x11E0) & 0x100000000LL) != 0 &&
-        arg1->unk2E4 < 0x33 && *(u8 *)((char *)arg1 + 0x15CF) == 0) {
+    if (arg1->unk1E8 == 0xC && (bool)(arg1->unk11E0 & 0x100000000LL) != 0 &&
+        arg1->unk2E4 < 0x33 && arg1->unk15CF == 0) {
         if (*(s32 *)(D_08A631A0 + 0xF7A554) & 4) {
             func_08842504(arg0, arg2, arg3, D_0893B594, 0x60, 0x60, 0x60, 0xFF);
         } else {
@@ -113,7 +113,7 @@ void func_08841AB4(char *arg0, UnkObj_A *arg1, u16 arg2, u16 arg3) {
         func_08890DE8(D_08A631A8, 0x10, 0xE);
         func_088266CC(arg0, arg1);
     } else {
-        if (*(u8 *)((char *)arg1 + 0x15CF) == 1) {
+        if (arg1->unk15CF == 1) {
             func_08890E38(D_08A631A8, 10);
         }
         func_0889134C(D_08A631A8, (char *)D_089CC438 + 0x6A210);
@@ -122,7 +122,7 @@ void func_08841AB4(char *arg0, UnkObj_A *arg1, u16 arg2, u16 arg3) {
     found = 0;
     if (arg1->unk566 != 0) {
         found = 1;
-    } else if (arg1->unk1E8 != 0xC || *(s8 *)((char *)arg1 + 0x15CE) == 0) {
+    } else if (arg1->unk1E8 != 0xC || *(s8 *)&arg1->unk15CE == 0) {
         for (i = 0; i < 20; i++) {
             e = (UnkObj_A *)get_entry(D_09C121B0, i);
             if (e == 0) {
@@ -153,7 +153,7 @@ void func_08841AB4(char *arg0, UnkObj_A *arg1, u16 arg2, u16 arg3) {
         func_0882A9DC(arg0, arg2 + D_0893B5A4, arg3 + D_0893B5A6, 0x19);
     }
     if (arg1->unk1E8 == 0xC) {
-        switch (*(s8 *)((char *)arg1 + 0x15CE)) {
+        switch (*(s8 *)&arg1->unk15CE) {
         case 1:
             func_0882A9DC(D_089CBBEC, arg2 + D_0893B5A4, arg3 + D_0893B5A6, 0x1EC);
             break;

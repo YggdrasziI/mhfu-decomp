@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A7BE28_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09A7BE28_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -20,8 +21,8 @@ extern char *D_09C121B0_game_task;
 
 extern void func_09A84CE0_game_task(char *, char *, s32, Vec *);
 extern void func_09A85200_game_task(char *, Vec *, s32, u8);
-extern void func_09A75930_game_task(char *p, s32 a, s32 b, s32 c);
-extern void func_09A77750_game_task(char *p, u8 a);
+extern void func_09A75930_game_task(Unk09A652A0 *p, s32 a, s32 b, s32 c);
+extern void func_09A77750_game_task(Unk09A652A0 *p, u8 a);
 extern u8 func_09A87428_game_task(char *, char *);
 extern u8 func_09A83C78_game_task(char *, char *);
 extern u8 func_09A83E58_game_task(char *, char *);
@@ -101,7 +102,7 @@ void func_09A7BE28_game_task(char *self) {
             *(u8 *)(self + 0x120C) = 1;
         }
         *(s16 *)(self + 0x15FC) = 300;
-        func_09A75930_game_task(self, 0x3F7, 4, 0);
+        func_09A75930_game_task((Unk09A652A0 *)self, 0x3F7, 4, 0);
         tmp = 0;
         func_088D8DA4(self, 0x10, &tmp, 8, 0);
         break;
@@ -113,7 +114,7 @@ void func_09A7BE28_game_task(char *self) {
             func_09A83C78_game_task(self, e) == 1 ||
             func_09A83E58_game_task(self, e) == 1) {
             *(s16 *)(self + 0x13B4) = 0;
-            func_09A77750_game_task(self, 0x11);
+            func_09A77750_game_task((Unk09A652A0 *)self, 0x11);
         } else if (*(s16 *)(self + 0x13B4) == 90) {
             char *r;
             for (i = 0; i < 20; i++) {
@@ -145,7 +146,7 @@ void func_09A7BE28_game_task(char *self) {
             func_09A87428_game_task(self, e) == 1 ||
             func_09A83C78_game_task(self, e) == 1 ||
             func_09A83E58_game_task(self, e) == 1) {
-            func_09A77750_game_task(self, 0x11);
+            func_09A77750_game_task((Unk09A652A0 *)self, 0x11);
         } else {
             func_09A84CE0_game_task(self, e, *(s32 *)(self + 0x121C), &v70);
             d = xz_dist((Vec *)(self + 0x200), &v70);
@@ -154,7 +155,7 @@ void func_09A7BE28_game_task(char *self) {
                 func_09A85200_game_task(self, &v70, (s32)(2048.0f * *(f32 *)(self + 0x11D0)), 0);
                 *(u8 *)(self + 0x120C) = 1;
             } else if (d2 > 250.0f) {
-                func_09A77750_game_task(self, 0x11);
+                func_09A77750_game_task((Unk09A652A0 *)self, 0x11);
             } else {
                 func_09A85200_game_task(self, &v70, (s32)(1536.0f * *(f32 *)(self + 0x11D0)), 1);
             }
@@ -162,7 +163,7 @@ void func_09A7BE28_game_task(char *self) {
         break;
     }
     default:
-        func_09A77750_game_task(self, 0x11);
+        func_09A77750_game_task((Unk09A652A0 *)self, 0x11);
         break;
     }
 }

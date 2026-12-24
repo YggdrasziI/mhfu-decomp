@@ -10,9 +10,9 @@ typedef int s32;
 typedef float f32;
 
 extern u8 D_09C0BC38_game_task[][4];
-extern void func_09BB11B0_game_task(char *, u8, u8);
+extern void func_09BB11B0_game_task(Unk09A652A0 *, u8, u8);
 
-static inline u8 match(UnkObj_A *o, u8 c, u8 k) {
+static inline u8 match(Unk09A652A0 *o, u8 c, u8 k) {
     u8 r = 0;
 
     if (c == 0) {
@@ -27,7 +27,7 @@ static inline u8 match(UnkObj_A *o, u8 c, u8 k) {
     return r;
 }
 
-void func_09BB1088_game_task(UnkObj_A *o) {
+void func_09BB1088_game_task(Unk09A652A0 *o) {
     s32 i;
     u8 *p;
     s16 n;
@@ -43,8 +43,8 @@ void func_09BB1088_game_task(UnkObj_A *o) {
                 n++;
                 if (n >= 4) {
                     o->unk5F1 = i;
-                    func_09BB11B0_game_task((char *)o, o->unk5F1, 0);
-                    *(s32 *)((char *)o + 0x111C) |= 0x4000;
+                    func_09BB11B0_game_task(o, o->unk5F1, 0);
+                    o->unk111C |= 0x4000;
                     break;
                 }
             } else {

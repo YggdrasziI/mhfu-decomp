@@ -51,12 +51,12 @@ struct VObj {
 
 extern "C" {
 
-extern void func_09A8BB90_game_task(UnkObj_A *);
+extern void func_09A8BB90_game_task(Unk09A652A0 *);
 
-void func_09BA30B0_game_task(char *p) {
-    S32(p, 0x111C) |= 0x800;
-    func_09A8BB90_game_task((UnkObj_A *)p);
-    V6C(p, 1, 0x14, 4);
+void func_09BA30B0_game_task(Unk09A652A0 *p) {
+    p->unk111C |= 0x800;
+    func_09A8BB90_game_task(p);
+    V6C((char *)p, 1, 0x14, 4);
 }
 
 }

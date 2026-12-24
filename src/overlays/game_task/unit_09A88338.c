@@ -16,14 +16,14 @@ extern s32 func_0888080C(s32 arg0, u16 arg1, s32 arg2);
 extern s32 func_0888553C(s32, s32, u16, s32, u16);
 extern u16 func_088900C4(char *, s32);
 extern u8 func_08864348(float, char *, s32);
-extern void func_09C558C0(UnkObj_A *, s32, s32);
-extern void func_09A8AAB8_game_task(UnkObj_A *, s32, s32);
-extern void func_09A8AB70_game_task(UnkObj_A *, s32, s32, s32);
-extern void func_09A8AC40_game_task(UnkObj_A *, s32, char *);
-extern void func_09A8ACE0_game_task(UnkObj_A *, s32);
+extern void func_09C558C0(Unk09A652A0 *, s32, s32);
+extern void func_09A8AAB8_game_task(Unk09A652A0 *, s32, s32);
+extern void func_09A8AB70_game_task(Unk09A652A0 *, s32, s32, s32);
+extern void func_09A8AC40_game_task(Unk09A652A0 *, s32, char *);
+extern void func_09A8ACE0_game_task(Unk09A652A0 *, s32);
 
-void func_09A88338_game_task(UnkObj_A *o) {
-    if ((u8)func_08865BAC(o) == 1) {
+void func_09A88338_game_task(Unk09A652A0 *o) {
+    if ((u8)func_08865BAC((UnkObj_A *)o) == 1) {
         o->unk40C = func_0888080C(D_08A62D8C, o->unk29A, 0);
     }
     switch (o->unk324) {
@@ -422,7 +422,7 @@ void func_09A88338_game_task(UnkObj_A *o) {
         func_09A8AB70_game_task(o, 0x32, 0x48, 0);
         break;
     case 0x445:
-        if (*(u8 *)((char *)o + 0x15F4) == 0) {
+        if (o->unk15F4 == 0) {
             func_09A8AAB8_game_task(o, 0xC, 0x28);
         }
         func_09A8AB70_game_task(o, 0xC, 0x48, 0);

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A932C0_game_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -152,8 +153,8 @@ extern void func_08860648(Bone *);
 extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);
 extern void func_0886477C(Part *, Mdl *, char *, s32);
-extern void func_088CF2C8(char *arg0, u8 arg1, u8 arg2);
-extern void func_088D08D4(char *arg0, u8 arg1, s32 arg2, u8 arg3);
+extern void func_088CF2C8(Unk088CE05C *arg0, u8 arg1, u8 arg2);
+extern void func_088D08D4(Unk088CE05C *arg0, u8 arg1, s32 arg2, u8 arg3);
 extern u8 func_088D27F4(char *);
 extern s32 func_088D2830(char *);
 extern s32 func_088D286C(char *);
@@ -956,9 +957,9 @@ void func_09A932C0_game_task(char *arg0) {
         break;
     }
     if (!(u8)func_088567B4(D_089CC438)) {
-        func_088CF2C8(arg0, *(u8 *)(arg0 + 0x612), 0x30);
+        func_088CF2C8((Unk088CE05C *)arg0, *(u8 *)(arg0 + 0x612), 0x30);
     } else {
-        func_088CF2C8(arg0, *(u8 *)(arg0 + 0x612), 0x20);
+        func_088CF2C8((Unk088CE05C *)arg0, *(u8 *)(arg0 + 0x612), 0x20);
     }
     ((VFx *) bones)->vfunc_0C(arg0 + 0x10, &world, 1.0f, 1.0f, 1.0f);
     func_08860648(bones);
@@ -1065,9 +1066,9 @@ void func_09A932C0_game_task(char *arg0) {
             }
         }
         if (!(u8)func_088567B4(D_089CC438)) {
-            func_088D08D4(arg0, *(u8 *)(arg0 + 0x612), i, 0x30);
+            func_088D08D4((Unk088CE05C *)arg0, *(u8 *)(arg0 + 0x612), i, 0x30);
         } else {
-            func_088D08D4(arg0, *(u8 *)(arg0 + 0x612), i, 0x20);
+            func_088D08D4((Unk088CE05C *)arg0, *(u8 *)(arg0 + 0x612), i, 0x20);
         }
         if (KIND == 7 && i > 0 && mode != 2 && HDR5 == 1) {
             break;
@@ -1129,7 +1130,7 @@ void func_09A932C0_game_task(char *arg0) {
                     break;
                 }
             }
-            func_088D08D4(arg0, *(u8 *)(arg0 + 0x612), i, 0x20);
+            func_088D08D4((Unk088CE05C *)arg0, *(u8 *)(arg0 + 0x612), i, 0x20);
             func_0886477C(part, mdl, ctx, i);
             *D_089CC000 = 0x4A000000;
             D_089CC000++;

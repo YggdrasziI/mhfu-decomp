@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A7D008_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09A7D008_game_task: six-step state machine on the byte at +0x120C
  * (jump table jtbl_09C0C620_game_task, 6 words: cases 0-4, case 5 shared
@@ -42,14 +43,14 @@ static inline void rot_yp(Vec *v, f32 a) {
 
 extern u8 func_08864348(float, char *, s32);
 extern s32 func_08865DD4(char *, s16);
-extern void func_09A75930_game_task(char *p, s32 a, s32 b, s32 c);
-extern void func_09A77750_game_task(char *p, u8 a);
+extern void func_09A75930_game_task(Unk09A652A0 *p, s32 a, s32 b, s32 c);
+extern void func_09A77750_game_task(Unk09A652A0 *p, u8 a);
 
 void func_09A7D008_game_task(char *o)
 {
     switch (*(u8 *)(o + 0x120C)) {
     case 0:
-        func_09A75930_game_task(o, 0x451, 0, 0);
+        func_09A75930_game_task((Unk09A652A0 *)o, 0x451, 0, 0);
         *(u8 *)(o + 0x120C) = 1;
         break;
     case 1:
@@ -68,7 +69,7 @@ void func_09A7D008_game_task(char *o)
         break;
     case 2:
         if ((s32)((*(u16 *)(o + 0xBC) & 1) != 0) != 0) break;
-        func_09A75930_game_task(o, 0x452, 0, 0);
+        func_09A75930_game_task((Unk09A652A0 *)o, 0x452, 0, 0);
         *(u8 *)(o + 0x120C) = 3;
         break;
     case 3:
@@ -87,19 +88,19 @@ void func_09A7D008_game_task(char *o)
             *(f32 *)(o + 0x254) = -5.0f;
             *(f32 *)(o + 0x258) = 0.0f;
             *(u8 *)(o + 0x280) = 0;
-            func_09A75930_game_task(o, 0x44D, 4, 0);
+            func_09A75930_game_task((Unk09A652A0 *)o, 0x44D, 4, 0);
             *(u8 *)(o + 0x120C) = 4;
         }
         break;
     case 4:
         if ((s32)((*(u16 *)(o + 0xBC) & 1) != 0) != 0) break;
-        func_09A75930_game_task(o, 0x44F, 4, 0);
+        func_09A75930_game_task((Unk09A652A0 *)o, 0x44F, 4, 0);
         *(u8 *)(o + 0x120C) = 5;
         break;
     case 5:
     default:
         if ((s32)((*(u16 *)(o + 0xBC) & 1) != 0) != 0) break;
-        func_09A77750_game_task(o, 0x11);
+        func_09A77750_game_task((Unk09A652A0 *)o, 0x11);
         break;
     }
 }

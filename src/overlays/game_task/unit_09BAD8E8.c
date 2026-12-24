@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09BAD8E8_game_task.
  */
 
+#include "unk_objects.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef signed char s8;
@@ -10,17 +12,12 @@ typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Obj {
-    char pad000[0x111C];
-    s32 f111C;
-} Obj;
+extern void func_09A8BB90_game_task(Unk09A652A0 *);
+extern void func_09BADFF8_game_task(Unk09A652A0 *, s32, s32, s32, s32);
+extern s32 func_09BAE348_game_task(Unk09A652A0 *, s16);
 
-extern void func_09A8BB90_game_task(Obj *);
-extern void func_09BADFF8_game_task(Obj *, s32, s32, s32, s32);
-extern s32 func_09BAE348_game_task(Obj *, s16);
-
-s32 func_09BAD8E8_game_task(Obj *p, s32 from, s32 kind, s32 probe) {
-    p->f111C &= ~0x800;
+s32 func_09BAD8E8_game_task(Unk09A652A0 *p, s32 from, s32 kind, s32 probe) {
+    p->unk111C &= ~0x800;
     func_09A8BB90_game_task(p);
     switch ((u8)kind) {
     case 1:

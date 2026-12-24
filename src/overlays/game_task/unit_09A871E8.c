@@ -22,14 +22,14 @@ static inline char *get_entry(char *base, s32 i) {
     return *(char **)(base + i * 4 + 0x1220);
 }
 
-void func_09A871E8_game_task(UnkObj_A *self) {
+void func_09A871E8_game_task(Unk09A652A0 *self) {
     u8 mask;
     s16 i;
     UnkObj_A *e;
 
     mask = 1 << self->unk1E6;
     self->unk566 = 0;
-    if ((s32)((*(u32 *)((char *)self + 0x111C) & 0x200) != 0) != 0) {
+    if ((s32)((self->unk111C & 0x200) != 0) != 0) {
         return;
     }
     for (i = 0; i < 20; i++) {

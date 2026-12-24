@@ -26,11 +26,11 @@ extern char *D_09D19760;
 extern u8 func_08865BAC(UnkObj_A *);
 extern char *func_09C31658(char *);
 extern void func_09C56ED8(char *);
-extern s16 func_09BA06E0_game_task(Vec *, void *, s32, s32);
+extern s16 func_09BA06E0_game_task(Vec *, Unk09A652A0 *, s32, s32);
 extern s32 func_09BA07B8_game_task(Vec *, s16, f32);
-extern void func_09BA0758_game_task(char *, void *, s32);
+extern void func_09BA0758_game_task(char *, Unk09A652A0 *, s32);
 
-void func_09B9F998_game_task(void *ent, s32 a, s32 b) {
+void func_09B9F998_game_task(Unk09A652A0 *ent, s32 a, s32 b) {
     Vec v;
     char *o;
     char *p;

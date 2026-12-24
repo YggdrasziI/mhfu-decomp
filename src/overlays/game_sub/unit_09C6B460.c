@@ -212,7 +212,7 @@ static inline void mul33(Mtx *dst, Mtx *a, char *b) {
     }
 }
 
-void func_09C6B460_game_sub(UnkObj_A *owner, s32 kind) {
+void func_09C6B460_game_sub(Unk09A652A0 *owner, s32 kind) {
     Vec off;
     Vec scale;
     Vec ang;
@@ -227,7 +227,7 @@ void func_09C6B460_game_sub(UnkObj_A *owner, s32 kind) {
         return;
     }
     k = kind;
-    if (k != 3 && func_08865BAC(owner) == 0) {
+    if (k != 3 && func_08865BAC((UnkObj_A *)owner) == 0) {
         return;
     }
     o = func_09C2E478_game_sub(D_09D19760_game_sub);
@@ -267,7 +267,7 @@ void func_09C6B460_game_sub(UnkObj_A *owner, s32 kind) {
         }
         break;
     case 4:
-        o->hB0 = *(u16 *)((char *)owner + 0x113A);
+        o->hB0 = owner->unk113A;
         mt = &o->mtx;
         switch (((u8 *)func_09C343B0_game_sub(D_09D19760_game_sub, o->hB0))[2]) {
         case 0:
@@ -304,15 +304,15 @@ void func_09C6B460_game_sub(UnkObj_A *owner, s32 kind) {
             off.z = 4.0f;
             break;
         }
-        m = func_08865F68(owner, 0xE);
+        m = func_08865F68((UnkObj_A *)owner, 0xE);
         func_09C6EDF0_game_sub(o, &o->pos, m, &off);
         mtx_scale(mt, scale.x, scale.y, scale.z);
         rot_xyz(mt, ang.x, ang.y, ang.z);
         mul33(mt, mt, m);
         break;
     case 6:
-        func_08865F24(owner, &o->pos, 0xE);
-        func_08865F24(owner, &off, 0x12);
+        func_08865F24((UnkObj_A *)owner, &o->pos, 0xE);
+        func_08865F24((UnkObj_A *)owner, &off, 0x12);
         o->pos.x += off.x;
         o->pos.y += off.y;
         o->pos.z += off.z;

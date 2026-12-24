@@ -45,7 +45,7 @@ extern char *D_09A4F060;
 extern u16 *D_09CE470C[];
 extern s32 D_09A4F0C4;
 
-extern void func_088444A4(char *, UnkObj_A *);
+extern void func_088444A4(char *, Unk09A652A0 *);
 extern void func_0884469C(char *);
 extern void func_08832B98(char *, s32);
 extern u8 func_08844578(char *, UnkObj_A *);
@@ -100,7 +100,7 @@ extern "C" void func_08842F70(char *arg0, u16 arg1, u16 arg2, f32 scale, s32 arg
     idx = D_089CC438->unk6AF10;
     rate = D_08938A7C[idx];
     p = (UnkObj_A *)*(char **)(arg0 + 0x530);
-    func_088444A4(arg0, p);
+    func_088444A4(arg0, (Unk09A652A0 *)p);
     func_0884469C(arg0);
     sx = 152.0f * *(f32 *)(arg0 + 0x564) * scale;
     sy = 152.0f * *(f32 *)(arg0 + 0x568) * scale;

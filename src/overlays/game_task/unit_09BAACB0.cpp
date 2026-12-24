@@ -42,15 +42,15 @@ struct Obj {
 
 extern "C" {
 
-extern void func_09A8BB90_game_task(UnkObj_A *);
+extern void func_09A8BB90_game_task(Unk09A652A0 *);
 
-void func_09BAACB0_game_task(char *p, s32 arg1) {
-    *(u32 *)(p + 0x111C) &= ~0x800;
-    func_09A8BB90_game_task((UnkObj_A *)p);
+void func_09BAACB0_game_task(Unk09A652A0 *p, s32 arg1) {
+    p->unk111C &= ~0x800;
+    func_09A8BB90_game_task(p);
     if (arg1 == 0) {
-        ((Obj *)p)->vfunc_6C(1, 4, 4);
+        ((Obj *)(char *)p)->vfunc_6C(1, 4, 4);
     } else {
-        ((Obj *)p)->vfunc_6C(1, 0x12, 4);
+        ((Obj *)(char *)p)->vfunc_6C(1, 0x12, 4);
     }
 }
 

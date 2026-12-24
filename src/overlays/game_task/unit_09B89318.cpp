@@ -174,7 +174,7 @@ static inline void set_step(Obj *o) {
     }
 }
 
-void func_09B89318_game_task(Obj *o, UnkObj_A *owner, u8 kind, s16 side) {
+void func_09B89318_game_task(Obj *o, Unk09A652A0 *owner, u8 kind, s16 side) {
     Vec v;
     V3 *p;
     V3 *e;
@@ -196,7 +196,7 @@ void func_09B89318_game_task(Obj *o, UnkObj_A *owner, u8 kind, s16 side) {
         o->pos.x = owner->unk200;
         o->pos.y = owner->unk204;
         o->pos.z = owner->unk208;
-        b = *(s8 *)((char *)owner + 0x1149);
+        b = owner->unk1149;
         if (b >= 0) {
             o->rx = -DEG(0.01f * (45.0f * (f32)b));
         } else {
@@ -259,9 +259,9 @@ void func_09B89318_game_task(Obj *o, UnkObj_A *owner, u8 kind, s16 side) {
     switch (kind) {
     case 0:
     case 1:
-        if ((u8)func_088D6A1C(owner, 0xB8) == 1) {
+        if ((u8)func_088D6A1C((UnkObj_A *)owner, 0xB8) == 1) {
             o->b77 = 0x6E;
-        } else if ((u8)func_088D6A1C(owner, 0xB9) == 1) {
+        } else if ((u8)func_088D6A1C((UnkObj_A *)owner, 0xB9) == 1) {
             o->b77 = 0x78;
         }
         break;

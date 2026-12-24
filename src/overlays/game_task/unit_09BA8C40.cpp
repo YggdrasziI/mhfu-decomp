@@ -46,19 +46,19 @@ struct Obj {
 #define W(o, k) (*(s32 *)((o) + (k)))
 
 extern "C" {
-extern void func_09A8BB90_game_task(UnkObj_A *);
+extern void func_09A8BB90_game_task(Unk09A652A0 *);
 }
 
-extern "C" void func_09BA8C40_game_task(char *p) {
-    W(p, 0x111C) &= ~0x800;
-    func_09A8BB90_game_task((UnkObj_A *)p);
-    if (W(p, 0x1120) == 1) {
-        VCALL(p, 1, 2, 4);
-    } else if (W(p, 0x1120) == 2) {
-        VCALL(p, 1, 0, 4);
-    } else if (W(p, 0x1120) == 3) {
-        VCALL(p, 1, 1, 4);
-    } else if ((W(p, 0x484) & 0x4000) && SH(p, 0x55A) >= 0x4B) {
-        VCALL(p, 0, 0x1C, 4);
+extern "C" void func_09BA8C40_game_task(Unk09A652A0 *p) {
+    p->unk111C &= ~0x800;
+    func_09A8BB90_game_task(p);
+    if (p->unk1120 == 1) {
+        VCALL((char *)p, 1, 2, 4);
+    } else if (p->unk1120 == 2) {
+        VCALL((char *)p, 1, 0, 4);
+    } else if (p->unk1120 == 3) {
+        VCALL((char *)p, 1, 1, 4);
+    } else if ((p->unk484 & 0x4000) && p->unk55A >= 0x4B) {
+        VCALL((char *)p, 0, 0x1C, 4);
     }
 }

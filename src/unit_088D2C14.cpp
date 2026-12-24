@@ -55,7 +55,7 @@ static inline void vec_set(float *dst, float x, float y, float z, float w) {
     }
 }
 
-void func_088D2C14(UnkObj_A *arg0) {
+void func_088D2C14(Unk088CE05C *arg0) {
     s16 i;
     s16 j;
     s32 id;
@@ -96,7 +96,7 @@ void func_088D2C14(UnkObj_A *arg0) {
             if (v == -1) {
                 break;
             }
-            ((Obj *) arg0)->unk6D4[i] = D_089B73DC + (s16) v * 0x12;
+            ((Obj *) (UnkObj_A *)arg0)->unk6D4[i] = D_089B73DC + (s16) v * 0x12;
             arg0->unk6D0++;
             p++;
         }

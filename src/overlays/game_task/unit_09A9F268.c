@@ -14,7 +14,7 @@ extern u8 func_08864408(float, char *, s32);
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 void func_09A6F4C0_game_task(UnkObj_A *obj, s32 arg1, s16 a, s16 b);
 void func_09A677F8_game_task(UnkObj_A *arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_09AA5170_game_task(UnkObj_A *, s32, s32);
+void func_09AA5170_game_task(Unk09A652A0 *, s32, s32);
 
 void func_09A9F268_game_task(UnkObj_A *obj) {
     s32 r;
@@ -37,5 +37,5 @@ void func_09A9F268_game_task(UnkObj_A *obj) {
         }
         break;
     }
-    func_09AA5170_game_task(obj, r, 0);
+    func_09AA5170_game_task((Unk09A652A0 *)obj, r, 0);
 }

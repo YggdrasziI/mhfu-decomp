@@ -13,8 +13,8 @@ typedef float f32;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 
-static inline u8 flag_800(UnkObj_A *o) {
-    return (*(u32 *)((char *)o + 0x111C) & 0x800) != 0;
+static inline u8 flag_800(Unk09A652A0 *o) {
+    return (o->unk111C & 0x800) != 0;
 }
 
 void func_09B681F0_game_task(Unk09C18FD0_502C *p, UnkObj_A *o, s32 arg2, s32 arg3)
@@ -41,7 +41,7 @@ void func_09B681F0_game_task(Unk09C18FD0_502C *p, UnkObj_A *o, s32 arg2, s32 arg
     p->unk40[2] = o->unk208;
     p->unk40[3] = o->unk20C;
     p->unk89 = 0;
-    if ((u8)func_088D6A1C(o, 0xBD) == 1 && flag_800(o) == 1) {
+    if ((u8)func_088D6A1C(o, 0xBD) == 1 && flag_800((Unk09A652A0 *)o) == 1) {
         p->unk89 = 1;
     }
     o->unk33D = 0;

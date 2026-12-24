@@ -2,12 +2,13 @@
  *
  * Bounds (hypothesis): one function, func_09A91970_game_task.
  */
+#include "unk_objects.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-extern void func_09A91A10_game_task(void *p, int v);
+extern void func_09A91A10_game_task(Unk09A652A0 *p, int v);
 
 void func_09A91970_game_task(void *p)
 {
@@ -21,13 +22,13 @@ void func_09A91970_game_task(void *p)
     }
     switch (b[0x299]) {
     case 0:
-        func_09A91A10_game_task(p, 0);
+        func_09A91A10_game_task((Unk09A652A0 *)p, 0);
         break;
     case 1:
-        func_09A91A10_game_task(p, 1);
+        func_09A91A10_game_task((Unk09A652A0 *)p, 1);
         break;
     case 2:
-        func_09A91A10_game_task(p, 2);
+        func_09A91A10_game_task((Unk09A652A0 *)p, 2);
         break;
     }
 }

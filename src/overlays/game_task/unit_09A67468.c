@@ -9,7 +9,7 @@ typedef unsigned char u8;
 
 extern void func_09A9A8E0_game_task(void *p);
 extern void func_09A8ADB8_game_task(void *p);
-extern void func_09A8CCC0_game_task(void *p);
+extern void func_09A8CCC0_game_task(Unk09A652A0 *p);
 extern void func_09A91970_game_task(void *p);
 extern void func_09A90F68_game_task(void *p);
 extern void func_09A98CE8_game_task(UnkObj_A *p);
@@ -26,7 +26,7 @@ void func_09A67468_game_task(char *p) {
         func_09A8ADB8_game_task(p);
         break;
     case 2:
-        func_09A8CCC0_game_task(p);
+        func_09A8CCC0_game_task((Unk09A652A0 *)p);
         break;
     case 3:
         func_09A91970_game_task(p);

@@ -10,7 +10,7 @@
  *
  * Optimized for speed (loop entered without a jump to its test).
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef unsigned short u16;
@@ -26,14 +26,14 @@ extern Entry D_089B07B4[];
 
 extern void memset(char *, s32, s32);
 
-void func_088DAD58(char *arg0, u16 arg1) {
+void func_088DAD58(Unk088CE05C *arg0, u16 arg1) {
     Entry *e;
 
-    *(Entry **)(arg0 + 0x7F4) = &D_089B07A0;
-    memset(arg0 + 0x7F8, 0, 0x30);
+    *(Entry **)&arg0->unk7F4 = &D_089B07A0;
+    memset(arg0->unk7F8, 0, 0x30);
     for (e = (Entry *)(s32)D_089B07B4; e->key != 0xFFFF; e++) {
         if (e->key == arg1) {
-            *(Entry **)(arg0 + 0x7F4) = e;
+            *(Entry **)&arg0->unk7F4 = e;
         }
     }
 }

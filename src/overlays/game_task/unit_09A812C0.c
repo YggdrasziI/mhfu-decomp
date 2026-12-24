@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A812C0_game_task.
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 #pragma optimize_for_size off
 typedef int s32;
@@ -21,7 +22,7 @@ extern char *D_08A62C7C;
 
 extern void func_09A84CE0_game_task(char *, char *, s32, Vec *);
 extern void func_09A85200_game_task(char *, Vec *, s32, u8);
-extern void func_09A75930_game_task(char *p, s32 a, s32 b, s32 c);
+extern void func_09A75930_game_task(Unk09A652A0 *p, s32 a, s32 b, s32 c);
 extern u8 func_09A87428_game_task(char *, char *);
 extern u8 func_09A83C78_game_task(char *, char *);
 extern u8 func_09A83E58_game_task(char *, char *);
@@ -54,7 +55,7 @@ s32 func_09A812C0_game_task(char *self) {
     flag = (s16 *)(self + 0x15FE);
     switch (*(u8 *)(self + 0x120C)) {
     case 0:
-        func_09A75930_game_task(self, 0x40C, 4, 0);
+        func_09A75930_game_task((Unk09A652A0 *)self, 0x40C, 4, 0);
         *(s16 *)(self + 0x15FC) = 20;
         *(s16 *)(self + 0x468) = 1000;
         *(u8 *)(self + 0x120C) = 1;
@@ -71,7 +72,7 @@ s32 func_09A812C0_game_task(char *self) {
     case 2:
         if (--*(s16 *)(self + 0x15FC) <= 0) {
             *(s16 *)(self + 0x15FC) = 150;
-            func_09A75930_game_task(self, 0x3F8, 4, 0);
+            func_09A75930_game_task((Unk09A652A0 *)self, 0x3F8, 4, 0);
             (*(s8 *)(D_08A62C7C + 0x681))++;
             *(u8 *)(self + 0x120C) = 3;
         }
@@ -84,7 +85,7 @@ s32 func_09A812C0_game_task(char *self) {
             *(s16 *)(self + 0x15FC) = 30;
             *(u8 *)(self + 0x120C) = 4;
         } else if (--*(s16 *)(self + 0x15FC) <= 0) {
-            func_09A75930_game_task(self, 0x3F4, 4, 0);
+            func_09A75930_game_task((Unk09A652A0 *)self, 0x3F4, 4, 0);
             *flag = 0;
             *(s16 *)(self + 0x15FC) = 30;
             *(u8 *)(self + 0x120C) = 5;
@@ -95,7 +96,7 @@ s32 func_09A812C0_game_task(char *self) {
         break;
     case 4:
         if (--*(s16 *)(self + 0x15FC) <= 0) {
-            func_09A75930_game_task(self, 0x3F4, 4, 0);
+            func_09A75930_game_task((Unk09A652A0 *)self, 0x3F4, 4, 0);
             *flag = 0;
             *(s16 *)(self + 0x15FC) = 30;
             *(u8 *)(self + 0x120C) = 5;

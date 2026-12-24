@@ -22,7 +22,7 @@ extern u8 func_08864408(f32, char *, s32);
 extern void func_09A6F4C0_game_task(UnkObj_A *obj, s32 arg1, s16 a, s16 b);
 extern void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09B62E48_game_task(Unk09C18FD0 *, UnkObj_A *, s32, s32);
-extern void func_09BB02C0_game_task(UnkObj_A *, s32);
+extern void func_09BB02C0_game_task(Unk09A652A0 *, s32);
 
 /* 1 when the animation frame is between lo and hi. */
 static inline s32 in_frames(UnkObj_A *p, f32 lo, f32 hi) {
@@ -55,7 +55,7 @@ void func_09BAFE50_game_task(UnkObj_A *p) {
             func_08812F90(D_089CBBE4, 2, p);
         }
         if ((s32)(p->unk1E6 == D_089CC438->unk28) == 1 && (u8)in_frames(p, 100.0f, 154.0f)) {
-            func_09BB02C0_game_task(p, 4);
+            func_09BB02C0_game_task((Unk09A652A0 *)p, 4);
         }
         break;
     }

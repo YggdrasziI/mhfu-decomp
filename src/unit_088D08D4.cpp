@@ -77,7 +77,7 @@ static inline float sin_vfpu(float x) {
 /* The angles are 16-bit turns: degrees first, then radians. */
 #define TO_RAD(a) (6.2831855f * (360.0f * (a) / 65536.0f / 360.0f))
 
-void func_088D08D4(char *arg0, u8 arg1, s32 arg2, u8 arg3) {
+void func_088D08D4(Unk088CE05C *arg0, u8 arg1, s32 arg2, u8 arg3) {
     Hdr *hdr;
     char *p;
     Item *item;
@@ -96,11 +96,11 @@ void func_088D08D4(char *arg0, u8 arg1, s32 arg2, u8 arg3) {
     u8 k;
     u32 amp;
 
-    hdr = *(Hdr **)(arg0 + 0x7F4);
+    hdr = ((Hdr *)arg0->unk7F4);
     item = hdr->unkC;
-    state = (State *)(arg0 + hdr->unk2 * 8 + 0x7F8);
-    p = arg0 + 0xF60;
-    for (i = 0; i < (*(Hdr **)(arg0 + 0x7F4))->unk3; i++, item++, state++) {
+    state = (State *)((char *)arg0 + hdr->unk2 * 8 + 0x7F8);
+    p = arg0->unkF60;
+    for (i = 0; i < (((Hdr *)arg0->unk7F4))->unk3; i++, item++, state++) {
         if (item->unk1 != arg2) {
             continue;
         }
@@ -237,7 +237,7 @@ void func_088D08D4(char *arg0, u8 arg1, s32 arg2, u8 arg3) {
             break;
         case 0x1D:
             if (arg3 & 0x20) {
-                if ((u8) func_088CF094(arg0, col, 3) == 1) {
+                if ((u8) func_088CF094((char *)arg0, col, 3) == 1) {
                     func_08862800(p, item->unk1, col[0], col[1], col[2]);
                     func_088629DC(p, item->unk1, col[0], col[1], col[2]);
                 } else {

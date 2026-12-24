@@ -77,8 +77,8 @@ extern s32 D_089AF9B8[];
 
 extern void func_08852618(Unk089CC438 *, s32, float *, float);
 extern u16 func_088900C4(char *, s32);
-extern char *func_088CF1B0(char *, s32, s32);
-extern char *func_088CF1E0(char *, s32, s32);
+extern char *func_088CF1B0(Unk088CE05C *, s32, s32);
+extern char *func_088CF1E0(Unk088CE05C *, s32, s32);
 extern void func_088D1398(char *arg0, char *arg1, float *arg2);
 extern void func_088D153C(char *arg0, char *arg1, float *arg2, float *arg3);
 extern s32 func_088D1CA8(UnkObj_A *);
@@ -344,7 +344,7 @@ static inline void apply_rot_z(Mtx *mtx, float ang) {
 #define TO_RAD(a) (6.2831855f * (360.0f * (a) / 65536.0f / 360.0f))
 #define DEG_TO_RAD(a) (6.2831855f * ((a) / 360.0f))
 
-void func_088CF2C8(char *arg0, u8 arg1, u8 arg2) {
+void func_088CF2C8(Unk088CE05C *arg0, u8 arg1, u8 arg2) {
     Vec pos;
     Mtx mtx;
     Mtx scale;
@@ -371,10 +371,10 @@ void func_088CF2C8(char *arg0, u8 arg1, u8 arg2) {
     u16 w;
     float amp;
 
-    bones = *(Bone **)(arg0 + 0x1090);
-    item = (*(Hdr **)(arg0 + 0x7F4))->unk8;
-    state = (State *)(arg0 + 0x7F8);
-    for (i = 0; i < (*(Hdr **)(arg0 + 0x7F4))->unk2; i++, item++, state++) {
+    bones = *(Bone **)&arg0->unk1090;
+    item = (((Hdr *)arg0->unk7F4))->unk8;
+    state = (State *)((char *)arg0 + 0x7F8);
+    for (i = 0; i < (((Hdr *)arg0->unk7F4))->unk2; i++, item++, state++) {
         val = item->unk4[arg1];
         if (item->unk1 == 0xFF) {
             continue;
@@ -582,7 +582,7 @@ void func_088CF2C8(char *arg0, u8 arg1, u8 arg2) {
                     if (arg1 == 3) {
                         idx = (u8) func_088D1CA8((UnkObj_A *)arg0) - 1;
                         if (func_088CF1B0(arg0, idx, *(u16 *) &item->unk4[1]) != 0) {
-                            func_088D153C(arg0, func_088CF1B0(arg0, idx, *(u16 *) &item->unk4[1]), &rot.x, &rot.z);
+                            func_088D153C((char *)arg0, func_088CF1B0(arg0, idx, *(u16 *) &item->unk4[1]), &rot.x, &rot.z);
                         }
                     }
                     vec_set(&rot, DEG_TO_RAD(rot.x), DEG_TO_RAD(rot.y), DEG_TO_RAD(rot.z), 0.0f);
@@ -594,7 +594,7 @@ void func_088CF2C8(char *arg0, u8 arg1, u8 arg2) {
                     if (arg1 == 3) {
                         idx = (u8) func_088D1CA8((UnkObj_A *)arg0) - 1;
                         if (func_088CF1E0(arg0, idx, *(u16 *) &item->unk4[1]) != 0) {
-                            func_088D1398(arg0, func_088CF1E0(arg0, idx, *(u16 *) &item->unk4[1]), &scl.x);
+                            func_088D1398((char *)arg0, func_088CF1E0(arg0, idx, *(u16 *) &item->unk4[1]), &scl.x);
                         }
                     }
                     mtx_scale(&mtx, scl.x, scl.y, scl.z);

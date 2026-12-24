@@ -1,6 +1,7 @@
 /* unit_09BA42E8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BA42E8_game_task.
  */
+#include "unk_objects.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -17,10 +18,10 @@ typedef float f32;
 #define S32(p, o) (*(s32 *)((p) + (o)))
 #define F32(p, o) (*(f32 *)((p) + (o)))
 
-extern u32 func_09BA4330_game_task(char *);
-extern s32 func_09BA4388_game_task(char *, u32);
+extern u32 func_09BA4330_game_task(Unk09A652A0 *);
+extern s32 func_09BA4388_game_task(Unk09A652A0 *, u32);
 
-s32 func_09BA42E8_game_task(char *p) {
+s32 func_09BA42E8_game_task(Unk09A652A0 *p) {
     u32 m = func_09BA4330_game_task(p);
 
     if (m == 0) {

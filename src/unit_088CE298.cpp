@@ -8,6 +8,7 @@
  * C++: member-wise structure copies, a bool comparison and virtual calls.
  * Optimized for speed: the 32-byte clear is unrolled by 8.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -71,9 +72,9 @@ extern u8 func_0885CE1C(s32, u8);
 extern void func_08860CB0(char *, char *, char *, s32);
 extern void func_08863E70(char *, s32, s32, s32, s32);
 extern void func_08864554(char *);
-extern void func_088CF210(char *, u8);
+extern void func_088CF210(Unk088CE05C *, u8);
 extern void func_088D2894(char *);
-extern void func_088D2C14(char *);
+extern void func_088D2C14(Unk088CE05C *);
 extern void func_088D2E04(char *);
 extern void func_088D3A84(char *);
 extern void func_088D5B54(u8 *);
@@ -81,8 +82,8 @@ extern void func_088D5C74(char *, s32, s32, s32);
 extern void func_088D897C(char *);
 extern void func_088DA2C4(char *);
 extern void func_088DA940(char *, char *);
-extern void func_088DA974(char *, char *, s32);
-extern void func_088DAD58(char *, u16);
+extern void func_088DA974(Unk088CE05C *, char *, s32);
+extern void func_088DAD58(Unk088CE05C *, u16);
 extern void func_09C57BA0(char *, s32);
 
 void func_088CE298(char *arg0) {
@@ -135,19 +136,19 @@ void func_088CE298(char *arg0) {
     func_09C57BA0(arg0, 1);
     func_088D897C(arg0);
     if ((*(u16 *)(arg0 + 0x1E6) == D_089CC438->unk28) == 1) {
-        func_088DA974(arg0, (char *)D_089CC438 + 0x6AC3E, 0xFF);
+        func_088DA974((Unk088CE05C *)arg0, (char *)D_089CC438 + 0x6AC3E, 0xFF);
     } else {
-        func_088DA974(arg0, p->unk15, 0xFF);
+        func_088DA974((Unk088CE05C *)arg0, p->unk15, 0xFF);
     }
     func_088D3A84(arg0);
     *(float *)(arg0 + 0x69C) = 1.0f;
     *(u8 *)(arg0 + 0x5F3) = func_0885CE00(D_08A62C54, *(u8 *)(arg0 + 0x1E8));
     *(u8 *)(arg0 + 0x5F5) = func_0885CDB8(D_08A62C54, arg0 + 0x4E8);
     *(u8 *)(arg0 + 0x5F4) = func_0885CE1C(D_08A62C54, *(u8 *)(arg0 + 0x1E8));
-    func_088D2C14(arg0);
-    func_088DAD58(arg0, *(u16 *)(arg0 + 0x534));
+    func_088D2C14((Unk088CE05C *)arg0);
+    func_088DAD58((Unk088CE05C *)arg0, *(u16 *)(arg0 + 0x534));
     func_088D5B54((u8 *) arg0);
-    func_088CF210(arg0, *(u8 *)(arg0 + 0x612));
+    func_088CF210((Unk088CE05C *)arg0, *(u8 *)(arg0 + 0x612));
 }
 
 static inline void copy_quad(float *src, float *dst) {

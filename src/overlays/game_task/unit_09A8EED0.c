@@ -110,7 +110,7 @@ extern void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
 #define UH(o, k) (*(u16 *)((o) + (k)))
 #define B(o, k) (*(u8 *)((o) + (k)))
 
-void func_09A8EED0_game_task(char *o, s32 flag)
+void func_09A8EED0_game_task(Unk09A652A0 *o, s32 flag)
 {
     Vec in;
     IVec ang;
@@ -118,19 +118,19 @@ void func_09A8EED0_game_task(char *o, s32 flag)
     Vec fv;
     u8 st;
 
-    st = B(o, 0x1D5);
+    st = o->unk1D5;
     switch (st) {
     case 0:
-        B(o, 0x1D5) = st + 1;
+        o->unk1D5 = st + 1;
         func_08865CEC((UnkObj_A *)o, 0);
-        if ((s32)((W(o, 0x410) & 8) != 0) == 1) {
+        if ((s32)((o->unk410 & 8) != 0) == 1) {
             func_088D5C74((UnkObj_A *)o, 0x4BB, 0, 0);
         } else {
             func_088D5C74((UnkObj_A *)o, 0xC9, 0, 0);
         }
         func_09A6F4C0_game_task((UnkObj_A *)o, 0, 0, 1);
         ang.x = 0;
-        ang.y = UH(o, 0x320);
+        ang.y = UH((char *)o, 0x320);
         ang.z = 0;
         ang.w = 0;
         fv.x = a2r(ang.x);
@@ -143,14 +143,14 @@ void func_09A8EED0_game_task(char *o, s32 flag)
         in.y = 0.0f;
         in.z = flag ? 4.0f : -4.0f;
         in.w = 0.0f;
-        vec_xform(&m, &in, (Vec *)(o + 0x240));
+        vec_xform(&m, &in, (Vec *)((char *)o + 0x240));
         break;
     case 1:
     default:
-        if ((u8)func_08864408(16.0f, o + 0x80, 0) == 0) {
-            func_08865E78(o);
+        if ((u8)func_08864408(16.0f, o->unk80, 0) == 0) {
+            func_08865E78((char *)o);
         }
-        if (!(UH(o, 0xBC) & 1)) {
+        if (!(o->unkBC & 1)) {
             func_09A677F8_game_task((UnkObj_A *)o, 0, 6, 0);
         }
         break;

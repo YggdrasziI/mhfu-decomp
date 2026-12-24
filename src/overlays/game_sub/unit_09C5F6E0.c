@@ -21,7 +21,7 @@ extern u8 func_08865BAC(UnkObj_A *);
 extern char *func_09C2DB98_game_sub(char *);
 extern void func_09C56ED8_game_sub(char *);
 
-void func_09C5F6E0_game_sub(char *owner, s16 a, u8 kind, s16 b)
+void func_09C5F6E0_game_sub(Unk09A652A0 *owner, s16 a, u8 kind, s16 b)
 {
     s16 flag;
     char *o;
@@ -30,7 +30,7 @@ void func_09C5F6E0_game_sub(char *owner, s16 a, u8 kind, s16 b)
     flag = 0;
     switch (kind) {
     case 2:
-        if (*(u16 *)(owner + 0x424) & 0x8000) {
+        if (owner->unk424 & 0x8000) {
             return;
         }
         break;
@@ -38,7 +38,7 @@ void func_09C5F6E0_game_sub(char *owner, s16 a, u8 kind, s16 b)
         flag = 1;
         break;
     case 5:
-        if (*(s16 *)(owner + 0x1140) == 100) {
+        if (owner->unk1140 == 100) {
             kind = 6;
         }
         break;
@@ -56,10 +56,10 @@ void func_09C5F6E0_game_sub(char *owner, s16 a, u8 kind, s16 b)
             }
             *(char **)(s + 0x19030) = o;
             (*(s32 *)(s + 0x19034))++;
-            *(char **)(o + 0xC) = owner;
+            *(char **)(o + 0xC) = (char *)owner;
             *(s16 *)(o + 0x38) = a;
-            *(u8 *)(o + 0x40) = *(u16 *)(owner + 0x1E6);
-            *(s16 *)(o + 0x3A) = *(u16 *)(owner + 0x324);
+            *(u8 *)(o + 0x40) = owner->unk1E6;
+            *(s16 *)(o + 0x3A) = owner->unk324;
             *(u8 *)(o + 0x24) = kind;
             if (flag == 1) {
                 *(s32 *)(o + 0x48) |= 4;

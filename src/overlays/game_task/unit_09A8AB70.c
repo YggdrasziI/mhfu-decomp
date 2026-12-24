@@ -15,14 +15,14 @@ extern s32 func_08866284(UnkObj_A *);
 extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, void *, s32, s32, s32, u8);
 extern s32 D_08A62D8C;
 
-void func_09A8AB70_game_task(UnkObj_A *p, s32 a1, s32 a2, s32 arg3) {
+void func_09A8AB70_game_task(Unk09A652A0 *p, s32 a1, s32 a2, s32 arg3) {
     s32 n;
     s32 c;
-    if (func_08865BAC(p) == 1) {
+    if (func_08865BAC((UnkObj_A *)p) == 1) {
         if (func_08864348(p->unk80, 0, (float)a1)) {
             n = p->unk1E6 + 2;
             c = func_08885BB8((char *)D_08A62D8C, p->unk291);
-            func_08883B54(D_08A62D8C, n, a2, c, func_08866284(p), 0, (char *)p + 0x200,
+            func_08883B54(D_08A62D8C, n, a2, c, func_08866284((UnkObj_A *)p), 0, (char *)p + 0x200,
                           p->unk408, p->unk40C, 0, 0);
         }
     }

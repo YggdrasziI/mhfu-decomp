@@ -16,9 +16,9 @@ typedef struct Vec {
 } __attribute__((aligned(16))) Vec;
 
 extern void func_08865F24(UnkObj_A *, Vec *, s32);
-extern s32 func_09BA05D8_game_task(char *, Vec *, s32);
+extern s32 func_09BA05D8_game_task(Unk09A652A0 *, Vec *, s32);
 
-s16 func_09BA06E0_game_task(Vec *out, char *ent, s32 idx, s32 kind) {
+s16 func_09BA06E0_game_task(Vec *out, Unk09A652A0 *ent, s32 idx, s32 kind) {
     switch ((u8)kind) {
     case 0:
     case 1:

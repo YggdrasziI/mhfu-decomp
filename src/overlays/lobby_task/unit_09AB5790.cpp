@@ -1,6 +1,8 @@
 /* unit_09AB5790: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB5790_lobby_task.
  */
+#include "unk_objects.h"
+
 /* Draws a model in a window: GE state, scissor and vertices by the index at
  * +0x10FE, a camera of its own, the bone matrices (tables by the kind at
  * +0x10F0, the mode at +0x10F1 and the pose at +0x10F2), then the groups of
@@ -96,8 +98,8 @@ extern u8 *func_08862768(char *, s32, s32);
 extern void func_088640F8(Mdl *, char *, float, float, float);
 extern void func_088641C0(Mdl *);
 extern void func_0886477C(Part *, Mdl *, char *, s32);
-extern void func_088CF2C8(char *arg0, u8 arg1, u8 arg2);
-extern void func_088D08D4(char *arg0, u8 arg1, s32 arg2, u8 arg3);
+extern void func_088CF2C8(Unk088CE05C *arg0, u8 arg1, u8 arg2);
+extern void func_088D08D4(Unk088CE05C *arg0, u8 arg1, s32 arg2, u8 arg3);
 extern u8 func_088D27F4(char *);
 extern s32 func_088D2830(char *);
 extern s32 func_088D286C(char *);
@@ -466,7 +468,7 @@ void func_09AB5790_lobby_task(char *arg0) {
         bone = mdl->unk110[i + 1];
     }
     if (MODE == 5 || MODE == 6) {
-        func_088CF2C8(arg0, *(u8 *)(arg0 + 0x612), 0x20);
+        func_088CF2C8((Unk088CE05C *)arg0, *(u8 *)(arg0 + 0x612), 0x20);
     }
     func_088640F8(mdl, 0, 1.0f, 1.0f, 1.0f);
     func_088641C0(mdl);
@@ -514,7 +516,7 @@ void func_09AB5790_lobby_task(char *arg0) {
                     }
                     break;
                 }
-                func_088D08D4(arg0, *(u8 *)(arg0 + 0x612), k, 0x20);
+                func_088D08D4((Unk088CE05C *)arg0, *(u8 *)(arg0 + 0x612), k, 0x20);
                 break;
             }
             if (l == 1 && MODE < 5 && *(u8 *)(arg0 + 0x10FC) == 1) {
@@ -627,14 +629,14 @@ void func_09AB5790_lobby_task(char *arg0) {
         mtx_mul3(MTX, MTX, (Mtx *)(D_089CBBE4 + 0xC80));
         func_0884CDE4(D_089CBFFC, &ident);
         mtx_copy(MTX, &bone2->unk150);
-        func_088CF2C8(arg0, *(u8 *)(arg0 + 0x612), 0x20);
+        func_088CF2C8((Unk088CE05C *)arg0, *(u8 *)(arg0 + 0x612), 0x20);
         func_088640F8(mdl, 0, 1.0f, 1.0f, 1.0f);
         func_088641C0(mdl);
         for (k = 0; k < *(u16 *)(part->unk0 + 0x1C); k++) {
             if (k > 0 && (*(Hdr **)(arg0 + 0x7F4))->unk5 != 1) {
                 break;
             }
-            func_088D08D4(arg0, *(u8 *)(arg0 + 0x612), k, 0x20);
+            func_088D08D4((Unk088CE05C *)arg0, *(u8 *)(arg0 + 0x612), k, 0x20);
             func_0886477C(part, mdl, (MODE < 5) ? arg0 + 0x70 : arg0 + 0x10C0, k);
             ge_put(0x4A000000);
             ge_put(0x4B000000);

@@ -67,13 +67,13 @@ extern s32 func_0885187C(Unk089CC438 *, s32, s32);
 extern s32 func_08851F20(Unk089CC438 *, s32);
 extern u8 func_0885CCD0(s32, u16);
 extern void func_08864554(UnkObj_A *);
-extern void func_088CF210(UnkObj_A *, u8);
-extern void func_088D2C14(UnkObj_A *);
+extern void func_088CF210(Unk088CE05C *, u8);
+extern void func_088D2C14(Unk088CE05C *);
 extern void func_088D5B54(UnkObj_A *);
-extern void func_088DA974(UnkObj_A *, char *, s32);
+extern void func_088DA974(Unk088CE05C *, char *, s32);
 extern void func_088DAAA0(UnkObj_A *);
 extern u8 func_088DAB94(UnkObj_A *, s16);
-extern void func_088DAD58(UnkObj_A *, u16);
+extern void func_088DAD58(Unk088CE05C *, u16);
 
 #define ITEM_COPY(dst, src) \
     (dst)->unk0 = (src)->unk0; \
@@ -113,7 +113,7 @@ void func_088DCFCC(UnkObj_A *arg0) {
     arg0->unk41E = 100;
     arg0->unk2E4 = 100;
     arg0->unk62E = 300;
-    func_088D2C14(arg0);
+    func_088D2C14((Unk088CE05C *)arg0);
     for (i = 0; i < 0x20; i++) {
         o->unk2FF[i] = 0;
     }
@@ -128,13 +128,13 @@ void func_088DCFCC(UnkObj_A *arg0) {
     arg0->unk530 = rec->unk12;
     arg0->unk531 = rec->unk13;
     arg0->unk532 = rec->unk14;
-    func_088DA974(arg0, rec->unk15, 0xFF);
+    func_088DA974((Unk088CE05C *)arg0, rec->unk15, 0xFF);
     arg0->unk53A = func_0885187C(D_089CC438, arg0->unk1E6, 2);
     arg0->unk534 = func_08851F20(D_089CC438, arg0->unk1E6);
     arg0->unk1E8 = func_0885CCD0(D_08A62C54, arg0->unk534);
-    func_088DAD58(arg0, arg0->unk534);
+    func_088DAD58((Unk088CE05C *)arg0, arg0->unk534);
     func_088D5B54(arg0);
-    func_088CF210(arg0, arg0->unk612);
+    func_088CF210((Unk088CE05C *)arg0, arg0->unk612);
     arg0->unk610 = 0;
     for (k = 0; k < 0x15; k++) {
         o->unk5F7[k] = 0;

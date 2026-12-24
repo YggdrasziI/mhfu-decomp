@@ -20,7 +20,7 @@ extern void func_088D897C(char *);
 extern void func_088DAAA0(UnkObj_A *);
 extern u8 func_088DAB94(UnkObj_A *, s16);
 extern void func_088D5B54(UnkObj_A *);
-extern void func_088CF210(UnkObj_A *, u8);
+extern void func_088CF210(Unk088CE05C *, u8);
 
 /* Refreshes the player object after an equipment change (hypothesis). */
 void func_09AA15E8_lobby_task(char *arg0) {
@@ -31,5 +31,5 @@ void func_09AA15E8_lobby_task(char *arg0) {
     func_088DAAA0((UnkObj_A *)p);
     *(u8 *)(p + 0x5F2) = func_088DAB94((UnkObj_A *)p, *(s16 *)(p + 0x60C));
     func_088D5B54((UnkObj_A *)p);
-    func_088CF210((UnkObj_A *)p, *(u8 *)(p + 0x612));
+    func_088CF210((Unk088CE05C *)p, *(u8 *)(p + 0x612));
 }

@@ -51,27 +51,27 @@ struct VObj {
 
 extern "C" {
 
-extern void func_09A8BB90_game_task(UnkObj_A *);
-extern s32 func_09BA2D28_game_task(char *);
+extern void func_09A8BB90_game_task(Unk09A652A0 *);
+extern s32 func_09BA2D28_game_task(Unk09A652A0 *);
 
-void func_09BA2C10_game_task(char *p) {
-    S32(p, 0x111C) &= ~0x800;
-    func_09A8BB90_game_task((UnkObj_A *)p);
+void func_09BA2C10_game_task(Unk09A652A0 *p) {
+    p->unk111C &= ~0x800;
+    func_09A8BB90_game_task(p);
     switch ((u8)func_09BA2D28_game_task(p)) {
     case 1:
-        V6C(p, 1, 0, 4);
+        V6C((char *)p, 1, 0, 4);
         break;
     case 2:
-        V6C(p, 1, 1, 4);
+        V6C((char *)p, 1, 1, 4);
         break;
     case 4:
-        V6C(p, 1, 0x13, 4);
+        V6C((char *)p, 1, 0x13, 4);
         break;
     default:
-        if (S32(p, 0x484) & 1) {
-            V6C(p, 1, 4, 4);
-        } else if ((S32(p, 0x484) & 0x4000) && S16(p, 0x55A) >= 0x4B) {
-            V6C(p, 0, 0x1C, 4);
+        if (p->unk484 & 1) {
+            V6C((char *)p, 1, 4, 4);
+        } else if ((p->unk484 & 0x4000) && p->unk55A >= 0x4B) {
+            V6C((char *)p, 0, 0x1C, 4);
         }
         break;
     }

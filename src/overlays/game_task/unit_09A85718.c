@@ -10,18 +10,18 @@ typedef int s32;
 typedef float f32;
 extern void func_09C416E0(UnkObj_A *, s32);
 typedef struct { f32 x, y, z, w; } Vec4;
-void func_09A85718_game_task(char *p) {
+void func_09A85718_game_task(Unk09A652A0 *p) {
     Vec4 v;
-    if (*(u8 *)(p + 0x13CA) == 1) {
-        v = *(Vec4 *)(p + 0x200);
+    if (p->unk13CA == 1) {
+        v = *(Vec4 *)&p->unk200;
         func_09C416E0((UnkObj_A *)p, 0);
-        if (v.x != *(f32 *)(p + 0x200) || v.y != *(f32 *)(p + 0x204) ||
-            v.z != *(f32 *)(p + 0x208)) {
-            if (*(s16 *)(p + 0x13B4) < 0x5A) {
-                *(s16 *)(p + 0x13B4) += 1;
+        if (v.x != p->unk200 || v.y != p->unk204 ||
+            v.z != p->unk208) {
+            if (p->unk13B4 < 0x5A) {
+                p->unk13B4 += 1;
             }
         } else {
-            *(s16 *)(p + 0x13B4) = 0;
+            p->unk13B4 = 0;
         }
     }
 }

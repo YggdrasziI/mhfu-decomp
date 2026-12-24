@@ -22,25 +22,25 @@ typedef float f32;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern void func_09B62E48_game_task(Unk09C18FD0 *, UnkObj_A *, s32, s32);
 
-void func_09BA3100_game_task(char *p) {
-    switch (S8(p, 0x60E)) {
+void func_09BA3100_game_task(Unk09A652A0 *p) {
+    switch (S8((char *)p, 0x60E)) {
     case 0:
     default:
-        U8(p, 0x10F0) = 0x64;
+        p->unk10F0 = 0x64;
         func_09B62E48_game_task(D_09C18FD0_game_task, (UnkObj_A *)p, 3, 0);
         break;
     case 1:
-        U8(p, 0x10F0) = 0x6E;
+        p->unk10F0 = 0x6E;
         func_09B62E48_game_task(D_09C18FD0_game_task, (UnkObj_A *)p, 0x5B, 0);
         break;
     case 2:
-        U8(p, 0x10F0) = 0x78;
+        p->unk10F0 = 0x78;
         func_09B62E48_game_task(D_09C18FD0_game_task, (UnkObj_A *)p, 0x5C, 0);
         break;
     case 3:
-        U8(p, 0x10F0) = 0x82;
+        p->unk10F0 = 0x82;
         func_09B62E48_game_task(D_09C18FD0_game_task, (UnkObj_A *)p, 0x5D, 0);
         break;
     }
-    S32(p, 0x111C) &= ~0x800;
+    p->unk111C &= ~0x800;
 }

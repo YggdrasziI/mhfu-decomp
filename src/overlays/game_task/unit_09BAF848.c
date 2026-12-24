@@ -32,7 +32,7 @@ extern void func_09A6F4C0_game_task(UnkObj_A *obj, s32 arg1, s16 a, s16 b);
 extern void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
 extern void func_09B62E48_game_task(Unk09C18FD0 *, UnkObj_A *, s32, s32);
 extern s32 func_09BB0A10_game_task(UnkObj_A *);
-extern void func_09BB02C0_game_task(UnkObj_A *, s32);
+extern void func_09BB02C0_game_task(Unk09A652A0 *, s32);
 
 /* 1 when the animation frame is between lo and hi. */
 static inline s32 in_frames(UnkObj_A *p, f32 lo, f32 hi) {
@@ -103,22 +103,22 @@ void func_09BAF848_game_task(UnkObj_A *p, s32 idx) {
             switch (p->unk324) {
             case 0x580:
                 if ((u8)in_frames(p, 112.0f, 132.0f)) {
-                    func_09BB02C0_game_task(p, 4);
+                    func_09BB02C0_game_task((Unk09A652A0 *)p, 4);
                 }
                 break;
             case 0x581:
                 if ((u8)in_frames(p, 128.0f, 148.0f)) {
-                    func_09BB02C0_game_task(p, 4);
+                    func_09BB02C0_game_task((Unk09A652A0 *)p, 4);
                 }
                 break;
             case 0x582:
                 if ((u8)in_frames(p, 108.0f, 128.0f)) {
-                    func_09BB02C0_game_task(p, 4);
+                    func_09BB02C0_game_task((Unk09A652A0 *)p, 4);
                 }
                 break;
             case 0x583:
                 if ((u8)in_frames(p, 92.0f, 112.0f)) {
-                    func_09BB02C0_game_task(p, 4);
+                    func_09BB02C0_game_task((Unk09A652A0 *)p, 4);
                 }
                 break;
             }

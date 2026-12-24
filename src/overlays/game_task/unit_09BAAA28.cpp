@@ -42,26 +42,26 @@ struct Obj {
 
 extern "C" {
 
-extern void func_09A8BB90_game_task(UnkObj_A *);
+extern void func_09A8BB90_game_task(Unk09A652A0 *);
 extern s32 func_09A8B690_game_task(UnkObj_A *, u32);
-extern void func_09BAAD38_game_task(UnkObj_A *, s32, s32);
+extern void func_09BAAD38_game_task(Unk09A652A0 *, s32, s32);
 
-void func_09BAAA28_game_task(char *p) {
-    *(u32 *)(p + 0x111C) &= ~0x800;
-    func_09A8BB90_game_task((UnkObj_A *)p);
-    if (*(s32 *)(p + 0x1120) == 3) {
-        func_09BAAD38_game_task((UnkObj_A *)p, 2, 0);
-    } else if (*(s32 *)(p + 0x1120) == 2) {
-        ((Obj *)p)->vfunc_6C(1, 0, 4);
-    } else if (*(s32 *)(p + 0x1120) == 1) {
+void func_09BAAA28_game_task(Unk09A652A0 *p) {
+    p->unk111C &= ~0x800;
+    func_09A8BB90_game_task(p);
+    if (p->unk1120 == 3) {
+        func_09BAAD38_game_task(p, 2, 0);
+    } else if (p->unk1120 == 2) {
+        ((Obj *)(char *)p)->vfunc_6C(1, 0, 4);
+    } else if (p->unk1120 == 1) {
         if ((u8)func_09A8B690_game_task((UnkObj_A *)p, 0x800000) == 0) {
-            func_09BAAD38_game_task((UnkObj_A *)p, 0, 0);
+            func_09BAAD38_game_task(p, 0, 0);
         } else {
-            func_09BAAD38_game_task((UnkObj_A *)p, 1, 0);
+            func_09BAAD38_game_task(p, 1, 0);
         }
         return;
-    } else if ((*(u32 *)(p + 0x484) & 0x4000) && *(s16 *)(p + 0x55A) >= 0x4B) {
-        ((Obj *)p)->vfunc_6C(0, 0x1C, 4);
+    } else if ((p->unk484 & 0x4000) && p->unk55A >= 0x4B) {
+        ((Obj *)(char *)p)->vfunc_6C(0, 0x1C, 4);
     }
 }
 

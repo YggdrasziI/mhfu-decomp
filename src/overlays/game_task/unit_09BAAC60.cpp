@@ -42,10 +42,10 @@ struct Obj {
 
 extern "C" {
 
-extern void func_09A8BB90_game_task(UnkObj_A *);
+extern void func_09A8BB90_game_task(Unk09A652A0 *);
 
-void func_09BAAC60_game_task(UnkObj_A *p) {
-    *(u32 *)((char *)p + 0x111C) &= ~0x800;
+void func_09BAAC60_game_task(Unk09A652A0 *p) {
+    p->unk111C &= ~0x800;
     func_09A8BB90_game_task(p);
     ((Obj *)(char *)p)->vfunc_6C(1, 0x11, 4);
 }

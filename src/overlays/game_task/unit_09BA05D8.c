@@ -1,6 +1,7 @@
 /* unit_09BA05D8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BA05D8_game_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -21,7 +22,7 @@ extern s16 D_09C0BA78_game_task[];
 extern char *D_09D1A060;
 extern s32 func_09C397D8(char *, f32 *, Vec *);
 
-s32 func_09BA05D8_game_task(char *obj, Vec *pos, s32 idx) {
+s32 func_09BA05D8_game_task(Unk09A652A0 *obj, Vec *pos, s32 idx) {
     f32 h;
     s16 *p;
 
@@ -30,7 +31,7 @@ s32 func_09BA05D8_game_task(char *obj, Vec *pos, s32 idx) {
         return 0;
     }
     if (obj != 0) {
-        pos->y = *(f32 *)(obj + 0x2CC);
+        pos->y = obj->unk2CC;
     }
     if (func_09C397D8(D_09D1A060, &h, pos) != 0 && h >= pos->y - 18.0f) {
         pos->y = 5.0f + h;

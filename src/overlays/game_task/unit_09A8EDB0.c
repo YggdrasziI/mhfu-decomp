@@ -14,12 +14,12 @@ extern void func_08865A64(UnkObj_A *, s32);
 extern void func_09A6F4C0_game_task(UnkObj_A *, s32, s16, s16);
 extern void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
 
-void func_09A8EDB0_game_task(char *p)
+void func_09A8EDB0_game_task(Unk09A652A0 *p)
 {
-    switch (*(u8 *)(p + 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) = *(u8 *)(p + 0x1D5) + 1;
-        switch (*(u8 *)(p + 0x1E8)) {
+        p->unk1D5 = p->unk1D5 + 1;
+        switch (p->unk1E8) {
         case 0:
         case 7:
             func_088D5C74((UnkObj_A *)p, 0x586, 2, 0);
@@ -38,7 +38,7 @@ void func_09A8EDB0_game_task(char *p)
         return;
     case 1:
     default:
-        if (!(*(u16 *)(p + 0xBC) & 1)) {
+        if (!(p->unkBC & 1)) {
             func_09A677F8_game_task((UnkObj_A *)p, 0, 2, 0);
         }
         break;

@@ -13,7 +13,7 @@ typedef short s16;
 
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
-extern void func_09AAADD0_game_task(UnkObj_A *);
+extern void func_09AAADD0_game_task(Unk09A652A0 *);
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern u8 func_088D6A54(UnkObj_A *, u8);
 extern u16 func_088900C4(char *, s32);
@@ -33,11 +33,11 @@ void func_09AA3360_game_task(UnkObj_A *p) {
             if (!func_088D6A54(p, 0xE) && p->unk5EF >= 4 &&
                 (func_088900C4(D_08A631A0, 1) & 1)) {
                 p->unk5EF = 7;
-                func_09AAADD0_game_task(p);
+                func_09AAADD0_game_task((Unk09A652A0 *)p);
             }
         } else {
             p->unk5EF = 7;
-            func_09AAADD0_game_task(p);
+            func_09AAADD0_game_task((Unk09A652A0 *)p);
         }
         p->unk414 = 0x3C;
         if ((s32)(p->unk1E6 == D_089CC438->unk28) == 0) {

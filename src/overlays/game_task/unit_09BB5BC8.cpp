@@ -24,7 +24,7 @@ extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_09A8B328_game_task(char *, u16, u16);
 extern void func_09A6F4C0_game_task(UnkObj_A *, s32, s16, s16);
 extern void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
-extern void func_09BB67C8_game_task(char *, s32);
+extern void func_09BB67C8_game_task(Unk09A652A0 *, s32);
 extern void func_09BB6C98_game_task(char *, s32);
 
 static inline bool is_self(UnkObj_A *p) {
@@ -65,9 +65,9 @@ void func_09BB5BC8_game_task(UnkObj_A *p, s32 kind) {
         if (p->unkBE == 0 && is_self(p) == 1) {
             func_09BB6C98_game_task((char *)p, 0);
             if (kind == 1) {
-                func_09BB67C8_game_task((char *)p, 1);
+                func_09BB67C8_game_task((Unk09A652A0 *)p, 1);
             } else {
-                func_09BB67C8_game_task((char *)p, 2);
+                func_09BB67C8_game_task((Unk09A652A0 *)p, 2);
             }
         } else {
             func_09A8B328_game_task((char *)p, 0x57A, 0x57B);
@@ -80,7 +80,7 @@ void func_09BB5BC8_game_task(UnkObj_A *p, s32 kind) {
                 func_09A677F8_game_task(p, 0, 0xA, 0);
             } else {
                 func_09BB6C98_game_task((char *)p, 0);
-                func_09BB67C8_game_task((char *)p, 1);
+                func_09BB67C8_game_task((Unk09A652A0 *)p, 1);
             }
         } else {
             func_09A8B328_game_task((char *)p, 0x57A, 0x57B);

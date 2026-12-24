@@ -319,7 +319,7 @@ extern u16 func_088900C4(char *, s32);
 extern u8 func_088D1BA8(UnkObj_A *);
 extern s32 func_088D1CA8(UnkObj_A *);
 extern void func_088D2B90(UnkObj_A *, Vec *, s16);
-extern s32 func_09BB6A68(UnkObj_A *);
+extern s32 func_09BB6A68(Unk09A652A0 *);
 extern u8 func_09BB6ED8(UnkObj_A *, s32);
 extern s32 func_09C556E0_game_sub(UnkObj_A *, s32, s32, Vec *, s32, s32);
 extern void func_09C557E8_game_sub(UnkObj_A *);
@@ -386,7 +386,7 @@ void func_09CB4458_game_sub(Obj *o) {
             ang_y = (s32)(0.5f + 65536.0f * -func_09CB2178_game_sub(m.r[0].y,
                 func_09CB2150_game_sub(m.r[0].x * m.r[0].x + m.r[0].z * m.r[0].z)) / 6.2831855f);
             prev = o->b2B;
-            o->b2B = func_09BB6A68(owner);
+            o->b2B = func_09BB6A68((Unk09A652A0 *)owner);
             if (o->owner->unk324 != 0x57D && o->owner->unk324 != 0x3F1 && o->owner->unk324 != 0x3F4 &&
                 o->owner->unk324 != 0x3F5 && o->owner->unk324 != 0x58A && o->owner->unk324 != 0x58B &&
                 o->owner->unk324 != 0x58C) {

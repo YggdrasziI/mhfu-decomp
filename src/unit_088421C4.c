@@ -42,7 +42,7 @@ extern u32 func_088DAEA8(UnkObj_A *);
 extern void func_0882A9DC(Obj *, u16, u16, s32);
 extern void func_0882B624(Obj *, u16, u16, u8, u8, u8, s32, s32);
 
-void func_088421C4(Obj *arg0, UnkObj_A *arg1, u16 arg2, u16 arg3) {
+void func_088421C4(Obj *arg0, Unk09A652A0 *arg1, u16 arg2, u16 arg3) {
     u32 mask;
     s32 i;
     s32 n;
@@ -50,7 +50,7 @@ void func_088421C4(Obj *arg0, UnkObj_A *arg1, u16 arg2, u16 arg3) {
     u16 t;
     Color c;
 
-    mask = func_088DAEA8(arg1);
+    mask = func_088DAEA8((UnkObj_A *)arg1);
     if (mask != 0) {
         n = arg0->unk_548[arg1->unk1E6];
         if (n < 0) {

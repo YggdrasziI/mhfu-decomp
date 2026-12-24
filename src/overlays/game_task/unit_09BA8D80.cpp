@@ -45,11 +45,11 @@ struct Obj {
 #define W(o, k) (*(s32 *)((o) + (k)))
 
 extern "C" {
-extern void func_09A8BB90_game_task(UnkObj_A *);
+extern void func_09A8BB90_game_task(Unk09A652A0 *);
 }
 
-extern "C" void func_09BA8D80_game_task(char *p) {
-    W(p, 0x111C) |= 0x800;
-    func_09A8BB90_game_task((UnkObj_A *)p);
-    VCALL(p, 1, 9, 4);
+extern "C" void func_09BA8D80_game_task(Unk09A652A0 *p) {
+    p->unk111C |= 0x800;
+    func_09A8BB90_game_task(p);
+    VCALL((char *)p, 1, 9, 4);
 }

@@ -23,32 +23,32 @@ extern u8 func_08865CB8(UnkObj_A *, s32, s32);
 extern void func_09A8B478_game_task(char *);
 extern void func_09BB6C40_game_task(char *);
 
-static inline u8 in_air(char *p) {
-    return (U32(p, 0x614) & 0x1000) != 0;
+static inline u8 in_air(Unk09A652A0 *p) {
+    return (p->unk614 & 0x1000) != 0;
 }
 
 static inline u16 item(s32 i) {
     return *(u16 *)((char *)(i * 4) + (s32)D_089CC438 + 0x6AEA6);
 }
 
-void func_09BB67C8_game_task(char *p, s32 kind) {
+void func_09BB67C8_game_task(Unk09A652A0 *p, s32 kind) {
     s32 mode;
 
     if (func_09AA5EB0_game_task((UnkObj_A *)p) != 0) {
         if (kind == 0) {
             if (func_08865CB8((UnkObj_A *)p, 1, 6) == 0) {
-                func_09A8B478_game_task(p);
+                func_09A8B478_game_task((char *)p);
                 func_09A67778_game_task((UnkObj_A *)p, 1, 6, 0);
             } else {
-                func_09A8B478_game_task(p);
+                func_09A8B478_game_task((char *)p);
             }
         } else if (kind == 1) {
             func_09A67778_game_task((UnkObj_A *)p, 0, 0x74, 0);
         }
     }
-    if (S16(p, 0x55A) >= 0x4B &&
-        ((U32(p, 0x484) & 0x4000) || ((U32(p, 0x484) & 0x8000) && (U32(p, 0x480) & 0x1000)))) {
-        if (U32(p, 0x480) & 0xF00000) {
+    if (p->unk55A >= 0x4B &&
+        ((p->unk484 & 0x4000) || ((p->unk484 & 0x8000) && (U32((char *)p, 0x480) & 0x1000)))) {
+        if (U32((char *)p, 0x480) & 0xF00000) {
             func_09A67778_game_task((UnkObj_A *)p, 0, 0x1C, 4);
         } else {
             func_09A67778_game_task((UnkObj_A *)p, 1, 8, 4);
@@ -56,17 +56,17 @@ void func_09BB67C8_game_task(char *p, s32 kind) {
         return;
     }
     if (kind != 0) {
-        mode = S32(p, 0x1120);
-        if (mode == 1 && U8(p, 0x564) == 0 && !in_air(p)) {
-            func_09BB6C40_game_task(p);
+        mode = p->unk1120;
+        if (mode == 1 && p->unk564 == 0 && !in_air(p)) {
+            func_09BB6C40_game_task((char *)p);
             func_09A67778_game_task((UnkObj_A *)p, 1, 3, 4);
             return;
         }
-        if (mode == 3 && item(U16(p, 0x686)) != 0x80 && U8(p, 0x5F6) == 0xFF) {
+        if (mode == 3 && item(U16((char *)p, 0x686)) != 0x80 && p->unk5F6 == 0xFF) {
             func_09A67778_game_task((UnkObj_A *)p, 1, 0x11, 4);
             return;
         }
-        if (S32(p, 0x1124) == 2) {
+        if (p->unk1124 == 2) {
             func_09A67778_game_task((UnkObj_A *)p, 1, 1, 5);
         }
     }

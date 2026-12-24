@@ -8,11 +8,11 @@ typedef int s32;
 typedef unsigned char u8;
 typedef short s16;
 
-extern void func_09C9A5F0(u8, UnkObj_A *);
+extern void func_09C9A5F0(u8, Unk09A652A0 *);
 
-void func_09A6D0F0_game_task(char *arg0) {
-    if (*(s16 *)(arg0 + 0x1146) > 0) {
-        func_09C9A5F0(0, (UnkObj_A *)arg0);
+void func_09A6D0F0_game_task(Unk09A652A0 *arg0) {
+    if (arg0->unk1146 > 0) {
+        func_09C9A5F0(0, arg0);
     }
-    *(s16 *)(arg0 + 0x1146) = 0;
+    arg0->unk1146 = 0;
 }

@@ -12,7 +12,7 @@ typedef signed char s8;
 extern char *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 
-extern "C" s32 func_09A6F6B0(UnkObj_A *);
+extern "C" s32 func_09A6F6B0(Unk09A652A0 *);
 
 typedef struct {
     char pad[0x91];
@@ -48,7 +48,7 @@ extern "C" void func_0888FBD4(char *arg0) {
         }
     }
     if (p->b93 == 0) {
-        t = func_09A6F6B0((UnkObj_A *)obj);
+        t = func_09A6F6B0((Unk09A652A0 *)obj);
     } else {
         t = -1;
     }

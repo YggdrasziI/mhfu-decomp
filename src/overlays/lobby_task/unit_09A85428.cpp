@@ -1,6 +1,7 @@
 /* unit_09A85428: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A85428_lobby_task.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -26,7 +27,7 @@ extern void memset(void *, s32, s32);
 extern char *func_08859B44(void *, s32, s32);
 extern void func_08859C40(void *, char *);
 extern char *func_08864544(s32, char *);
-extern char *func_088CE05C(char *);
+extern char *func_088CE05C(Unk088CE05C *);
 extern void func_09A85AE8_lobby_task(char *, s32);
 }
 
@@ -35,7 +36,7 @@ static inline char *make(char *g, char *mem, s32 size, char *vt) {
 
     memset(mem, 0, size);
     if ((p = func_08864544(size, mem)) != 0) {
-        func_088CE05C(p);
+        func_088CE05C((Unk088CE05C *)p);
         *(char **)p = vt;
     }
     if (p == 0) {

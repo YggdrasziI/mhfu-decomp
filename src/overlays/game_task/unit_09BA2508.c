@@ -45,8 +45,8 @@ extern void func_09C571D0(UnkObj_A *, s32, Vec *, s32);
 extern void func_09C5F6E0(UnkObj_A *, s32, s32, s32);
 extern void func_08812F90(char *, s32, UnkObj_A *);
 extern s32 func_09A8B690_game_task(UnkObj_A *, u32);
-extern void func_09BA2D68_game_task(UnkObj_A *, s32);
-extern void func_09BA3100_game_task(char *);
+extern void func_09BA2D68_game_task(Unk09A652A0 *, s32);
+extern void func_09BA3100_game_task(Unk09A652A0 *);
 extern s32 func_09BA31E8_game_task(UnkObj_A *, s32);
 
 static inline s32 in_frames(char *p, f32 lo, f32 hi) {
@@ -73,7 +73,7 @@ void func_09BA2508_game_task(char *p, s32 kind) {
             U8(p, 0x1D5) = 2;
             func_088D5C74((UnkObj_A *)p, 0x594, 2, 0);
             func_08865CEC((UnkObj_A *)p, 0);
-            func_09BA3100_game_task(p);
+            func_09BA3100_game_task((Unk09A652A0 *)p);
             break;
         case 1:
             func_088D5C74((UnkObj_A *)p, 0x595, 0, 0);
@@ -110,7 +110,7 @@ void func_09BA2508_game_task(char *p, s32 kind) {
             } else {
                 func_088D5C74((UnkObj_A *)p, 0x594, 0, 0xA);
             }
-            func_09BA3100_game_task(p);
+            func_09BA3100_game_task((Unk09A652A0 *)p);
         }
         break;
     case 2:
@@ -144,7 +144,7 @@ void func_09BA2508_game_task(char *p, s32 kind) {
                 func_08812F90(D_089CBBE4, 0, (UnkObj_A *)p);
             }
             if ((u8)in_frames(p, 48.0f, 102.0f)) {
-                func_09BA2D68_game_task((UnkObj_A *)p, 4);
+                func_09BA2D68_game_task((Unk09A652A0 *)p, 4);
                 S16(p, 0x672) = 0;
                 U8(p, 0x60E) = 0;
             }
@@ -183,7 +183,7 @@ void func_09BA2508_game_task(char *p, s32 kind) {
                 func_08812F90(D_089CBBE4, 0, (UnkObj_A *)p);
             }
             if ((u8)in_frames(p, 48.0f, 102.0f)) {
-                func_09BA2D68_game_task((UnkObj_A *)p, 4);
+                func_09BA2D68_game_task((Unk09A652A0 *)p, 4);
                 S16(p, 0x672) = 0;
                 U8(p, 0x60E) = 0;
             }
@@ -200,7 +200,7 @@ void func_09BA2508_game_task(char *p, s32 kind) {
         if (!(U16(p, 0xBC) & 1)) {
             func_09A677F8_game_task((UnkObj_A *)p, 0, 6, 0);
         } else if ((u8)in_frames(p, 48.0f, 102.0f)) {
-            func_09BA2D68_game_task((UnkObj_A *)p, 4);
+            func_09BA2D68_game_task((Unk09A652A0 *)p, 4);
             S16(p, 0x672) = 0;
             U8(p, 0x60E) = 0;
         }

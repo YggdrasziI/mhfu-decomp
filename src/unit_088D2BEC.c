@@ -7,6 +7,6 @@
 typedef short s16;
 typedef int s32;
 
-s32 func_088D2BEC(UnkObj_A *arg0, s16 arg1) {
-    return *(s32 *)((char *)arg0 + 0x1090) + (arg1 * 0x250) + 0x90;
+s32 func_088D2BEC(Unk088CE05C *arg0, s16 arg1) {
+    return arg0->unk1090 + (arg1 * 0x250) + 0x90;
 }

@@ -28,44 +28,44 @@ extern void func_09C60E48(UnkObj_A *, s32, u8, Vec *, f32);
 extern void func_09A6A1D0_game_task(UnkObj_A *, s16);
 extern void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
 
-void func_09A8F890_game_task(char *arg0)
+void func_09A8F890_game_task(Unk09A652A0 *arg0)
 {
-    switch (*(u8 *)(arg0 + 0x1D5)) {
+    switch (arg0->unk1D5) {
     case 0:
-        (*(u8 *)(arg0 + 0x1D5))++;
-        *(u8 *)(arg0 + 0x1D7) = 0;
+        (arg0->unk1D5)++;
+        arg0->unk1D7 = 0;
         func_09A6F4C0_game_task((UnkObj_A *)arg0, 0, 0, 1);
-        *(u32 *)(arg0 + 0x410) &= ~8;
-        *(s16 *)(arg0 + 0x446) = 0;
-        func_09A908D8_game_task(arg0);
-        func_09A908F0_game_task(arg0);
+        arg0->unk410 &= ~8;
+        arg0->unk446 = 0;
+        func_09A908D8_game_task((char *)arg0);
+        func_09A908F0_game_task((char *)arg0);
         func_088D5C74((UnkObj_A *)arg0, 0xE1, 4, 0);
-        *(s32 *)(arg0 + 0x3F4) = 0;
+        arg0->unk3F4 = 0;
         break;
     case 1:
-        if ((*(u16 *)(arg0 + 0xBC) & 1) == 0) {
-            (*(u8 *)(arg0 + 0x1D5))++;
-            *(s32 *)(arg0 + 0x414) = 0xF0;
+        if ((arg0->unkBC & 1) == 0) {
+            (arg0->unk1D5)++;
+            arg0->unk414 = 0xF0;
             if (func_088D6A1C((UnkObj_A *)arg0, 4) == 1) {
-                *(s32 *)(arg0 + 0x414) /= 2;
+                arg0->unk414 /= 2;
             } else if (func_088D6A1C((UnkObj_A *)arg0, 6) == 1) {
-                *(s32 *)(arg0 + 0x414) *= 2;
+                arg0->unk414 *= 2;
             }
             func_088D5C74((UnkObj_A *)arg0, 0xD2, 0, 0x9A);
         }
         break;
     case 2:
-        if (*(u8 *)(arg0 + 0x1D7) > 0) {
-            (*(u8 *)(arg0 + 0x1D7))--;
+        if (arg0->unk1D7 > 0) {
+            (arg0->unk1D7)--;
         }
-        if (*(u32 *)(arg0 + 0x484) & 0xF0F300) {
-            if (*(u8 *)(arg0 + 0x1D7) == 0) {
-                *(u8 *)(arg0 + 0x1D7) = 3;
-                (*(s32 *)(arg0 + 0x414))--;
+        if (arg0->unk484 & 0xF0F300) {
+            if (arg0->unk1D7 == 0) {
+                arg0->unk1D7 = 3;
+                (arg0->unk414)--;
             }
         }
-        if (--*(s32 *)(arg0 + 0x414) <= 0) {
-            (*(u8 *)(arg0 + 0x1D5))++;
+        if (--arg0->unk414 <= 0) {
+            (arg0->unk1D5)++;
             func_088D5C74((UnkObj_A *)arg0, 0xCF, 0, 0);
         } else {
             Vec v;
@@ -86,7 +86,7 @@ void func_09A8F890_game_task(char *arg0)
         break;
     case 3:
     default:
-        if ((*(u16 *)(arg0 + 0xBC) & 1) == 0) {
+        if ((arg0->unkBC & 1) == 0) {
             func_09A677F8_game_task((UnkObj_A *)arg0, 0, 4, 0);
         }
         break;

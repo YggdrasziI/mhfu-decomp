@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A8BCF0_game_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -141,29 +142,6 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
     return r;
 }
 
-typedef struct Task {
-    char pad0[0x1D5];
-    u8 unk1D5;
-    char pad1D6[0x1E6 - 0x1D6];
-    u16 unk1E6;
-    char pad1E8[0x1F4 - 0x1E8];
-    s32 unk1F4;
-    char pad1F8[0x200 - 0x1F8];
-    f32 unk200;
-    f32 unk204;
-    f32 unk208;
-    char pad20C[0x414 - 0x20C];
-    s32 unk414;
-    char pad418[0x49E - 0x418];
-    u16 unk49E;
-    char pad4A0[0x565 - 0x4A0];
-    u8 unk565;
-    char pad566[0x10F6 - 0x566];
-    s16 unk10F6;
-    char pad10F8[0x114A - 0x10F8];
-    u8 unk114A;
-} Task;
-
 typedef struct Entry {
     u8 b0;
     char pad[0x1F];
@@ -173,11 +151,11 @@ extern Unk089CC438 *D_089CC438;
 extern char *D_09A4F060;
 extern Entry D_09CE2150[];
 
-extern void func_088D5C74(Task *, s32, s32, s32);
-extern void func_08865CEC(Task *, s16);
-extern void func_09A6F4C0_game_task(Task *, s32, s16, s16);
-extern void func_09A677F8_game_task(Task *, s32, s32, s32);
-extern void func_088DAA54(Task *);
+extern void func_088D5C74(Unk09A652A0 *, s32, s32, s32);
+extern void func_08865CEC(Unk09A652A0 *, s16);
+extern void func_09A6F4C0_game_task(Unk09A652A0 *, s32, s16, s16);
+extern void func_09A677F8_game_task(Unk09A652A0 *, s32, s32, s32);
+extern void func_088DAA54(Unk09A652A0 *);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 
 static inline u8 area_ready(void) {
@@ -188,7 +166,7 @@ static inline u8 area_ready(void) {
     return 0;
 }
 
-void func_09A8BCF0_game_task(Task *t) {
+void func_09A8BCF0_game_task(Unk09A652A0 *t) {
     switch (t->unk1D5) {
     case 0:
         t->unk1D5++;
