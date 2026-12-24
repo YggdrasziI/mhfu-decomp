@@ -25,7 +25,7 @@ extern Glyph *D_09AAB718_download_task; /* free list */
 extern Glyph *D_09AAB720_download_task; /* most recent */
 extern Glyph *D_09AAB710_download_task; /* oldest */
 
-Glyph *func_09A69168_download_task(Glyph *g, u16 code, u8 kind) {
+Glyph *func_09A69168_download_task(Glyph *g, u16 code, s32 kind) {
     D_09AAB718_download_task = g->next;
     g->code = code;
     g->kind = kind;

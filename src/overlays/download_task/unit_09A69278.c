@@ -24,7 +24,7 @@ typedef struct Glyph {
 extern void func_09A689B0_download_task(Glyph *);
 extern void func_09A691D0_download_task(Glyph *);
 
-Glyph *func_09A69278_download_task(Glyph *g, u16 code, u8 kind) {
+Glyph *func_09A69278_download_task(Glyph *g, u16 code, s32 kind) {
     if (g != 0) do {
         if (g->state == 2) {
             g->code = code;

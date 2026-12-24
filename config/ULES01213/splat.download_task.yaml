@@ -130,7 +130,7 @@ segments:
       - [0xA078, c, overlays/download_task/unit_09A69278]
       - [0xA0E8, c, overlays/download_task/unit_09A692E8]
       - [0xA1B0, c, overlays/download_task/unit_09A693B0]
-      - [0xA260, asm, text_09A69460]
+      - [0xA260, c, overlays/download_task/unit_09A69460]
       - [0xA850, c, overlays/download_task/unit_09A69A50]
       - [0xA858, c, overlays/download_task/unit_09A69A58]
       - [0xA898, c, overlays/download_task/unit_09A69A98]

@@ -7451,3 +7451,13 @@ without a cast to a `u16` parameter. A cast (`(u16) a[0][0]` on an `s16` array) 
 `s32` parameter in the caller's declaration moves the load. Take the parameter types
 from the definition of the callee before trying statement orders. No effect on
 func_0883A07C, func_088A2498 and func_0882CC9C.
+
+### A rotation of saved registers around a narrowed value (func_09A69460, 2026-12-24)
+
+Three saved registers rotated, everything else right (99.36 %), with a `u8` local
+that gives an in-place `andi s2, s2, 0xff` on several ways. The original has two
+variables: an `s32` passed whole to the callees (declared with `s32` parameters)
+and a second `s32` that receives `(u8) kind` on each way where the `andi` stands.
+The allocator puts both in one register, but colours them in another order. The
+callees match with an `s32` parameter too, narrowed at each use (`(u8) c`). Found
+by a search over the types, then by adding the narrowing at the places of the `andi`.

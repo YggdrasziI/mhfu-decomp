@@ -21,9 +21,9 @@ typedef struct Glyph {
     struct Glyph *next;  /* 0x14 */
 } Glyph;
 
-Glyph *func_09A69238_download_task(Glyph *g, u16 code, u8 kind) {
+Glyph *func_09A69238_download_task(Glyph *g, u16 code, s32 kind) {
     do {
-        if (g->code == code && g->kind == kind) {
+        if (g->code == code && g->kind == (u8) kind) {
             g->state = 1;
             break;
         }

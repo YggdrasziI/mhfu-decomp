@@ -1933,6 +1933,7 @@ rename_sections = [".rodata.cst8=.rodata"]
 [compiler.extern_functions]
 "src/overlays/game_task/unit_09AD10A0.c" = ["func_09AC8DC8_game_task"]
 "src/overlays/game_task/unit_09B9AE38.c" = ["func_09B97AB0_game_task", "func_09B97AD8_game_task"]
+"src/overlays/download_task/unit_09A69460.c" = ["func_09A69150_download_task"]
 
 # tools/common/report_diff.py: units that hold the code not yet in a source file
 [report]
