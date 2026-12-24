@@ -6,6 +6,8 @@
  * The 2*pi-like constant is 0x40C90F12 as stored in the original.
  */
 
+#include "unk_stage.h"
+
 #pragma optimize_for_size off
 
 typedef unsigned short u16;
@@ -34,7 +36,7 @@ static inline void mtx_identity(f32 *dst) {
     }
 }
 
-void func_088C9834(char *arg0, char *arg1, Anim *arg2, s32 arg3) {
+void func_088C9834(Unk09A4F060_0 *arg0, char *arg1, Anim *arg2, s32 arg3) {
     f32 x;
     f32 r;
     f32 s;
@@ -47,7 +49,7 @@ void func_088C9834(char *arg0, char *arg1, Anim *arg2, s32 arg3) {
     f32 *b;
     f32 *out;
 
-    x = 6.28308964f * ((f32)(*(u16 *)(arg0 + 0x1C0) % arg2->period) / (f32)(u32)arg2->period);
+    x = 6.28308964f * ((f32)(arg0->unk1C0 % arg2->period) / (f32)(u32)arg2->period);
     pr = &r;
     px = &x;
     asm {
@@ -92,6 +94,6 @@ void func_088C9834(char *arg0, char *arg1, Anim *arg2, s32 arg3) {
         m[14] = tz;
     }
     func_08862354(m, arg1 + 0x10);
-    func_0886171C(arg1, 0, arg0 + 0x70, arg3);
-    func_08862354((f32 *)(arg0 + 0x10), arg1 + 0x10);
+    func_0886171C(arg1, 0, arg0->unk70, arg3);
+    func_08862354(arg0->unk10, arg1 + 0x10);
 }

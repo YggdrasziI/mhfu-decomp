@@ -416,8 +416,8 @@ void func_09AB8780_lobby_task(Obj *o) {
                 u8 n;
 
                 part0 = 0x10;
-                mdl = D_09A4F060->unk0 + 0x1D0;
-                tex = D_09A4F060->unk0 + 0x70;
+                mdl = D_09A4F060->unk0->unk1D0;
+                tex = D_09A4F060->unk0->unk70;
                 *D_089CC000++ = 0x17000000;
                 switch (o->id) {
                 case 0x403:
@@ -581,8 +581,8 @@ void func_09AB8780_lobby_task(Obj *o) {
                 vec_set(&rot, 0.36651915f, 0.17453294f, 1.3613569f, 0.0f);
                 vec_set(&pos, 17.0f, 0.9f, 22.0f, 0.0f);
                 *D_089CC000++ = 0x17000000;
-                mdl = D_09A4F060->unk0 + 0x1D0;
-                tex = D_09A4F060->unk0 + 0x70;
+                mdl = D_09A4F060->unk0->unk1D0;
+                tex = D_09A4F060->unk0->unk70;
                 func_08865044((char *)o, &m, 6, &pos, &rot, &scale);
                 func_08862354(&m, mdl + 0x10);
                 func_0886171C(mdl, 0, tex, (u8)part0);
@@ -785,7 +785,7 @@ void func_09AB8780_lobby_task(Obj *o) {
             break;
         }
         if (part > 0) {
-            char *base = D_09A4F060->unk0;
+            char *base = (char *)D_09A4F060->unk0;
 
             mdl = base + 0x1D0;
             *D_089CC000++ = 0x17000000;

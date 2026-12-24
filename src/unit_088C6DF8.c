@@ -25,7 +25,7 @@ extern char *func_08862710(char *);
 extern s32 func_088C70D8(Unk09A4F060 *, s32);
 extern s32 func_088623DC(char *, s32, char *, s32);
 extern s32 func_08862518(char *, s32, char *, u8);
-extern void func_088CAEC8(char *, char *);
+extern void func_088CAEC8(Unk09A4F060_0 *, char *);
 extern void func_08814A14(Unk089CBBE4 *, char *);
 extern void func_09C386E8(char *, char *);
 extern void sceKernelDcacheWritebackInvalidateAll(void);
@@ -53,11 +53,11 @@ void func_088C6DF8(Unk09A4F060 *arg0, char *arg1, u8 arg2) {
     dst = func_088C70D8(arg0, size);
     sceKernelDcacheWritebackInvalidateAll();
     sceDmacMemcpy(dst, func_08862710(r), size);
-    func_088623DC(arg0->unk0 + 0x50, a, r, dst);
+    func_088623DC(arg0->unk0->unk50, a, r, dst);
 
     r = func_088B89B0(arg1, 1);
     if (r != 0) {
-        func_08862518(arg0->unk0 + 0x70, func_08859B44(&arg0->unkA28C, *(s32 *)(r + 8) << 5, 0x10), r, 0);
+        func_08862518(arg0->unk0->unk70, func_08859B44(&arg0->unkA28C, *(s32 *)(r + 8) << 5, 0x10), r, 0);
     }
 
     r = func_088B89B0(arg1, 3);
@@ -74,7 +74,7 @@ void func_088C6DF8(Unk09A4F060 *arg0, char *arg1, u8 arg2) {
         dst = func_088C70D8(arg0, size);
         sceKernelDcacheWritebackInvalidateAll();
         sceDmacMemcpy(dst, func_08862710(r), size);
-        func_088623DC(arg0->unk0 + 0x1D0, b, r, dst);
+        func_088623DC(arg0->unk0->unk1D0, b, r, dst);
     }
 
     if (arg2 == 1) {

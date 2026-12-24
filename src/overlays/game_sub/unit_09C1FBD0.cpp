@@ -22,7 +22,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;
 
-typedef struct V24 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24(); } V24;
 struct C { void m(); };
 typedef void (C::*PMF)();
 
@@ -78,7 +77,7 @@ void func_09C1FBD0_game_sub(char *arg0) {
     case 3:
         func_09C9A010_game_sub(p);
         func_09C57BA0_game_sub(p, 1);
-        ((V24 *)D_09A4F060->unk0)->vfunc_24();
+        D_09A4F060->unk0->vfunc_24();
         func_09C1AEC0_game_sub(D_09CFB898_game_sub);
         func_09ADBB50(D_09B23A98, D_089CC438->unk6AF0E);
         func_0884D790(D_089CC01C, 8, 0);

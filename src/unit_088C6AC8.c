@@ -8,5 +8,5 @@
 typedef int s32;
 
 s32 func_088C6AC8(Unk09A4F060 *arg0) {
-    return *(s32 *)(arg0->unk0 + 0x444);
+    return arg0->unk0->unk444;
 }

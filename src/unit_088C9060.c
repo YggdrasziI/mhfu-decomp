@@ -3,6 +3,8 @@
  * Bounds (hypothesis): 1 function between other units.
  */
 
+#include "unk_stage.h"
+
 /* func_088C9060: VFPU asm blocks (notes/COMPILER.md, "VFPU in asm blocks"). */
 
 typedef unsigned short u16;
@@ -103,14 +105,14 @@ static inline void rot_z(float *m, float ang) {
     }
 }
 
-void func_088C9060(char *arg0, char *arg1, Anim *arg2, s32 arg3) {
+void func_088C9060(Unk09A4F060_0 *arg0, char *arg1, Anim *arg2, s32 arg3) {
     f32 m[16] __attribute__((aligned(16)));
     f32 su;
     f32 sv;
     f32 tx, ty, tz;
 
     if (arg2->u != 0) {
-        su = (f32)(*(u16 *)(arg0 + 0x1C0) % arg2->u) / (f32)(u32)arg2->u;
+        su = (f32)(arg0->unk1C0 % arg2->u) / (f32)(u32)arg2->u;
         if (arg2->flags & 8) {
             su = 1.0f - su;
         }
@@ -118,7 +120,7 @@ void func_088C9060(char *arg0, char *arg1, Anim *arg2, s32 arg3) {
         D_089CC000++;
     }
     if (arg2->v != 0) {
-        sv = (f32)(*(u16 *)(arg0 + 0x1C0) % arg2->v) / (f32)(u32)arg2->v;
+        sv = (f32)(arg0->unk1C0 % arg2->v) / (f32)(u32)arg2->v;
         if (arg2->flags & 8) {
             sv = 1.0f - sv;
         }
@@ -140,8 +142,8 @@ void func_088C9060(char *arg0, char *arg1, Anim *arg2, s32 arg3) {
         rot_z(m, arg2->angle);
     }
     func_08862354(m, arg1 + 0x10);
-    func_0886171C(arg1, 0, arg0 + 0x70, arg3);
-    func_08862354((f32 *)(arg0 + 0x10), arg1 + 0x10);
+    func_0886171C(arg1, 0, arg0->unk70, arg3);
+    func_08862354(arg0->unk10, arg1 + 0x10);
     *D_089CC000 = 0x4A000000;
     D_089CC000++;
     *D_089CC000 = 0x4B000000;

@@ -27,20 +27,6 @@ typedef struct Vec {
 } __attribute__((aligned(16))) Vec;
 
 typedef struct Mat { u8 lo : 5; u8 b5 : 1; u8 b6 : 1; u8 b7 : 1; char pad[3]; } Mat;
-typedef struct Info { char pad[0xC]; Mat *tbl; } Info;
-
-struct Store {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-    virtual Info *vfunc_28();
-};
-
 typedef struct Id {
     u8 a;
     u8 b;
@@ -194,7 +180,7 @@ s32 func_09C3ED98_game_sub(char *arg0, Obj *obj, f32 *pos, Id *out, f32 *outH, f
                 }
                 if ((s32)(cnt > 0) == 1 && n < 5) {
                     f32 h = -(e->f28 * pos[0] + e->f30 * pos[2] + e->f34) / e->f2C;
-                    Mat *tb = ((Store *)D_09A4F060->unk0)->vfunc_28()->tbl;
+                    Mat *tb = (Mat *)D_09A4F060->unk0->vfunc_28()->unkC;
                     if (tb[e->id.a].b7) {
                         obj->flags |= 0x40;
                         *outH2 = h;

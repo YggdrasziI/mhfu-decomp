@@ -34,7 +34,7 @@ extern s32 D_089CBFFC;
 extern s32 func_0884CBD8(s32, s32, char *, char *, s32);
 
 void func_09CBD948_game_sub(char *arg0) {
-    s16 h = *(s16 *)(D_09A4F060->unk0 + 0x3A0);
+    s16 h = D_09A4F060->unk0->unk3A0;
     bool f = h == 1 || h == 2;
     if ((u8)f != 1) {
         PMF pm = &C::v4;

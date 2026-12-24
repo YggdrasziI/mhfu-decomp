@@ -1,3 +1,4 @@
+#include "unk_stage.h"
 #include "unk_camera.h"
 #pragma optimize_for_size off
 
@@ -129,7 +130,8 @@ static inline float atan2_vfpu(float y, float x) {
     return r;
 }
 
-void func_088CB474(char *arg0) {
+void func_088CB474(Unk09A4F060_0 *self) {
+    char *arg0 = (char *)self;
     f32 t;
     u16 a;
     u16 b;

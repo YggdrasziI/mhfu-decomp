@@ -143,7 +143,7 @@ void func_09CBDA88_game_sub(char *o) {
             *(f32 *)(o + 0x50) = 0.125f;
         }
     } else {
-        char *p = D_09A4F060->unk0;
+        char *p = (char *)D_09A4F060->unk0;
         vec_set(&v, *(f32 *)(p + 0x3A4), *(f32 *)(p + 0x3A8), *(f32 *)(p + 0x3AC), 0.0f);
         { Vec *base = (Vec *)D_089CBBE4->unkC80; vec_sub(&d, &v, base + 3); }
         len = vec_len(&d);

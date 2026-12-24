@@ -5,7 +5,7 @@
 
 /* func_09AA6A18_game_task (game_task.ovl, ULES01213)
  *
- * Scans the entries of the record returned by ((VObj *)D_09A4F060->unk0)->v28() for the
+ * Scans the entries of the record returned by D_09A4F060->unk0->vfunc_28() for the
  * first one whose vertical band contains the object and whose horizontal
  * distance is within the entry radius; copies its position, +0x14 and +0x0
  * fields to the out parameters and returns its +0x2 field (0 if none).
@@ -18,36 +18,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
-
-struct Ent {
-    u16 h0;
-    u16 h2;
-    f32 f4;
-    f32 f8;
-    f32 fC;
-    f32 f10;
-    u16 h14;
-    char pad_16[0x2];
-};
-
-struct Rec {
-    char pad_0[0x10];
-    Ent *p10;
-    char pad_14[0x2A];
-    s8 b3E;
-};
-
-struct VObj {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual Rec *v28();
-};
 
 struct Obj {
     char pad_0[0x200];
@@ -74,29 +44,29 @@ static inline f32 sqrt_vfpu(f32 x) {
 }
 
 u16 func_09AA6A18_game_task(Obj *o, f32 *pos, u16 *h, u8 *b) {
-    Ent *e;
+    Unk09A4F060_0_10 *e;
     s32 i;
     s8 n;
     f32 dx, dz;
 
-    e = ((VObj *)D_09A4F060->unk0)->v28()->p10;
+    e = D_09A4F060->unk0->vfunc_28()->unk10;
     if (e == 0) {
         return 0;
     }
-    n = ((VObj *)D_09A4F060->unk0)->v28()->b3E;
+    n = D_09A4F060->unk0->vfunc_28()->unk3E;
     i = 0;
     if (n > 0) {
         do {
-            if (o->f204 >= e->f8 - 50.0f && o->f204 < 50.0f + e->f8) {
-                dx = o->f200 - e->f4;
-                dz = o->f208 - e->fC;
-                if (sqrt_vfpu(dx * dx + dz * dz) <= e->f10) {
-                    pos[0] = e->f4;
-                    pos[1] = e->f8;
-                    pos[2] = e->fC;
-                    *h = e->h14;
-                    *b = e->h0;
-                    return e->h2;
+            if (o->f204 >= e->unk8 - 50.0f && o->f204 < 50.0f + e->unk8) {
+                dx = o->f200 - e->unk4;
+                dz = o->f208 - e->unkC;
+                if (sqrt_vfpu(dx * dx + dz * dz) <= e->unk10) {
+                    pos[0] = e->unk4;
+                    pos[1] = e->unk8;
+                    pos[2] = e->unkC;
+                    *h = e->unk14;
+                    *b = e->unk0;
+                    return e->unk2;
                 }
             }
             i++;

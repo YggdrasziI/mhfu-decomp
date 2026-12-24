@@ -38,23 +38,6 @@ typedef struct Flags {
     char pad1[3];
 } Flags;
 
-typedef struct Tbl {
-    char pad0[0xC];
-    Flags *flags;
-} Tbl;
-
-struct Mgr {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-    virtual Tbl *vfunc_28();
-};
-
 typedef struct Obj {
     char pad0[0x254];
     s32 w254;
@@ -112,7 +95,7 @@ extern "C" u8 func_09C3E040_game_sub(Obj *o, Vec *to, Vec *from, Vec *out) {
     vec_copy(out, from);
     o->w254 = 0;
     found = 0;
-    flags = ((Mgr *)D_09A4F060->unk0)->vfunc_28()->flags;
+    flags = (Flags *)D_09A4F060->unk0->vfunc_28()->unkC;
     for (x = o->x0; x <= o->x1; x++) {
         for (y = o->y0; y <= o->y1; y++) {
             list = func_09C416B8_game_sub(o, x, y);

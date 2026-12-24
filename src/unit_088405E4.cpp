@@ -30,9 +30,6 @@ typedef unsigned short u16;
 
 typedef union { u32 w; u8 b[4]; } Col;
 
-struct Obj { u8 pad[0x3C]; u8 f3C; };
-typedef struct V28 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24(); virtual Obj *vfunc_28(); } V28;
-
 extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;
@@ -90,7 +87,7 @@ void func_088405E4(Unk089CBBEC *arg0) {
     c0.w = 0xFF10C010;
     c1.w = 0xFFF0F000;
     p = arg0->unk530;
-    k = (*((V28 *)D_09A4F060->unk0)).vfunc_28()->f3C;
+    k = D_09A4F060->unk0->vfunc_28()->unk3C;
     switch (k) {
     default:
         arg0->unk11A2 = 0;

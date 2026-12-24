@@ -1,5 +1,7 @@
 /* func_088C88FC (ULES01213): texture scroll by a sine wave (hypothesis). */
 
+#include "unk_stage.h"
+
 #pragma optimize_for_size off
 
 typedef unsigned short u16;
@@ -36,21 +38,21 @@ static inline f32 sin_vfpu(f32 x) {
     return r;
 }
 
-void func_088C88FC(char *arg0, char *arg1, Anim *arg2, s32 arg3) {
+void func_088C88FC(Unk09A4F060_0 *arg0, char *arg1, Anim *arg2, s32 arg3) {
     f32 su;
     f32 sv;
 
     if (arg2->u.period != 0) {
-        su = arg2->u.base + arg2->u.amp * sin_vfpu(6.2831855f * (360.0f * (f32)(arg2->u.step * (*(u16 *)(arg0 + 0x1C0) % arg2->u.period)) / 65536.0f / 360.0f));
+        su = arg2->u.base + arg2->u.amp * sin_vfpu(6.2831855f * (360.0f * (f32)(arg2->u.step * (arg0->unk1C0 % arg2->u.period)) / 65536.0f / 360.0f));
         *D_089CC000 = (*(u32 *)&su >> 8) | 0x4A000000;
         D_089CC000++;
     }
     if (arg2->v.period != 0) {
-        sv = arg2->v.base + arg2->v.amp * sin_vfpu(6.2831855f * (360.0f * (f32)(arg2->v.step * (*(u16 *)(arg0 + 0x1C0) % arg2->v.period)) / 65536.0f / 360.0f));
+        sv = arg2->v.base + arg2->v.amp * sin_vfpu(6.2831855f * (360.0f * (f32)(arg2->v.step * (arg0->unk1C0 % arg2->v.period)) / 65536.0f / 360.0f));
         *D_089CC000 = (*(u32 *)&sv >> 8) | 0x4B000000;
         D_089CC000++;
     }
-    func_0886171C(arg1, 0, arg0 + 0x70, arg3);
+    func_0886171C(arg1, 0, arg0->unk70, arg3);
     *D_089CC000 = 0x4A000000;
     D_089CC000++;
     *D_089CC000 = 0x4B000000;

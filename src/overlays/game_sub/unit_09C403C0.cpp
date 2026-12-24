@@ -5,7 +5,7 @@
 /* func_09C403C0_game_sub (game_sub.ovl, ULES01213): walks the grid cells
  * crossed by the segment p-q, tests the planes listed in each cell against
  * the segment and keeps the hit nearest to p (VFPU code in asm blocks).
- * C++: virtual call 0x28 on (Store *)D_09A4F060->unk0. Names are hypotheses read from the
+ * C++: virtual call 0x28 on D_09A4F060->unk0. Names are hypotheses read from the
  * code. Optimized for speed; the -1 list end is compared as an unsigned
  * constant (kept in a saved register); the cell centre is computed inside
  * the vec_set arguments (evaluated right to left).
@@ -51,16 +51,6 @@ typedef struct Attr {
     u8 b7 : 1;
     u8 pad[3];
 } Attr;
-
-typedef struct AttrTbl {
-    char pad0[0xC];
-    Attr *tbl;
-} AttrTbl;
-
-struct Store {
-    virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24();
-    virtual AttrTbl *vfunc_28();
-};
 
 typedef struct Obj {
     char pad0[0x210];
@@ -247,7 +237,7 @@ s32 func_09C403C0_game_sub(Obj *obj, Actor *act, Vec *p, Vec *q, Vec *out, u16 m
                 if ((s32)list != -1) {
                     for (k = 0; (u32)list[k] != 0xFFFFFFFF; k++) {
                         e = list[k];
-                        at = ((Store *)D_09A4F060->unk0)->vfunc_28()->tbl; at += e->id;
+                        at = (Attr *)D_09A4F060->unk0->vfunc_28()->unkC; at += e->id;
                         skip = at->b5;
                         if (act->kind == 8 || act->kind == 0x22 || act->kind == 0xE || act->kind == 0x1A) {
                             skip |= at->b7;

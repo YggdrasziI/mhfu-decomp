@@ -14,18 +14,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-struct VObj {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-    virtual char *vfunc_28();
-};
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
@@ -59,7 +47,7 @@ void func_09A9B0E0_game_task(char *o, s32 a1)
         }
     case 1:
     case 0x3F:
-        k = (((VObj *)D_09A4F060->unk0))->vfunc_28()[0x3C];
+        k = D_09A4F060->unk0->vfunc_28()->unk3C;
         if (k == 1) {
             if (func_088D6A1C((UnkObj_A *)o, 0x7A) != 1 && func_088D6A1C((UnkObj_A *)o, 0x7B) != 1 && (u8)func_088DAE98(o, 0x100) != 1) {
                 if ((!is_self(o) && !(*(u16 *)(o + 0x424) & 0x80)) || (is_self(o) == 1 && *(u16 *)(o + 0x624) == 0)) {
@@ -106,7 +94,7 @@ void func_09A9B0E0_game_task(char *o, s32 a1)
         if ((D_089CC438->unk1C & 0x1F) == 0) {
             func_09C59158(o, 8, 0x14, 0.1f);
         }
-        k = (((VObj *)D_09A4F060->unk0))->vfunc_28()[0x3C];
+        k = D_09A4F060->unk0->vfunc_28()->unk3C;
         if (k == 1) {
             if (!(func_088D6A1C((UnkObj_A *)o, 0x7A) != 1 && func_088D6A1C((UnkObj_A *)o, 0x7B) != 1 && (u8)func_088DAE98(o, 0x100) != 1 &&
                   ((!is_self(o) && !(*(u16 *)(o + 0x424) & 0x80)) || (is_self(o) == 1 && *(u16 *)(o + 0x624) == 0)))) {
@@ -125,7 +113,7 @@ void func_09A9B0E0_game_task(char *o, s32 a1)
         }
         break;
     case 0x1AF:
-        k = (((VObj *)D_09A4F060->unk0))->vfunc_28()[0x3C];
+        k = D_09A4F060->unk0->vfunc_28()->unk3C;
         if (k == 3) {
             if (!(func_088D6A1C((UnkObj_A *)o, 0x7E) != 1 && func_088D6A1C((UnkObj_A *)o, 0x7F) != 1 && (u8)func_088DAE98(o, 0x80) != 1 &&
                   ((!is_self(o) && !(*(u16 *)(o + 0x424) & 0x100)) || (is_self(o) == 1 && *(u16 *)(o + 0x626) == 0)))) {

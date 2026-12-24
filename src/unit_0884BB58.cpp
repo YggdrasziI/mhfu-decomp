@@ -20,11 +20,6 @@ typedef struct Node {
     struct Node *next;
 } Node;
 
-typedef struct Obj {
-    char pad0[0x3D4];
-    u8 unk3D4;
-} Obj;
-
 extern "C" {
 
 extern u32 *D_089CC000;
@@ -35,7 +30,7 @@ extern s8 D_0893B7BC[];
 extern s32 func_0884C89C(char *, u8);
 extern void func_0884C914(char *);
 extern void func_0884C128(char *);
-extern void func_088CACD4(Obj *);
+extern void func_088CACD4(Unk09A4F060_0 *);
 
 void func_0884BB58(char *arg0) {
     s32 i;
@@ -98,9 +93,9 @@ void func_0884BB58(char *arg0) {
                 n = n->next;
             }
         }
-        if (i == 8 && D_089CC438->unk6AF0E != 0 && (Obj *)D_09A4F060->unk0 != 0
-            && ((Obj *)D_09A4F060->unk0)->unk3D4 == 1) {
-            func_088CACD4((Obj *)D_09A4F060->unk0);
+        if (i == 8 && D_089CC438->unk6AF0E != 0 && D_09A4F060->unk0 != 0
+            && D_09A4F060->unk0->unk3D4 == 1) {
+            func_088CACD4(D_09A4F060->unk0);
         }
         func_0884C914(arg0);
     }

@@ -105,18 +105,6 @@ typedef struct Flags {
     char pad1[3];
 } Flags;
 
-struct Mgr {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-    virtual Flags *vfunc_28();
-};
-
 extern "C" {
 
 extern Unk09A4F060 *D_09A4F060;
@@ -359,7 +347,7 @@ extern "C" void func_09C391C8_game_sub(Obj *obj, Vec *from, Vec *pos, f32 radius
         a += 0x4000;
         ctx->unk278 |= 1 << ((u32)(u16)(a - ctx->unk1F4) >> 11);
         idx = e->unk0;
-        if (((Mgr *)D_09A4F060->unk0)->vfunc_28()[idx].unk0_1) {
+        if (((Flags *)D_09A4F060->unk0->vfunc_28()->unk0)[idx].unk0_1) {
             ctx->unk27E = 1;
         }
     }

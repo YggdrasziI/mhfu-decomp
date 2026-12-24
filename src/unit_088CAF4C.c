@@ -3,7 +3,9 @@
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
 
+#include "unk_stage.h"
+
 typedef int s32;
 
-void func_088CAF4C(s32 arg0) {
+void func_088CAF4C(Unk09A4F060_0 *arg0) {
 }

@@ -8,31 +8,23 @@
  * func_088CAEC8 reads a kind (1 or 2) and the parts that follow it.
  */
 
+#include "unk_stage.h"
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
-
-typedef struct Obj {
-    virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24(); virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34(); virtual void vfunc_38(); virtual void vfunc_3C(); virtual void vfunc_40(); virtual void vfunc_44(); virtual void vfunc_48(); virtual void vfunc_4C(); virtual void vfunc_50(); virtual void vfunc_54(); virtual void vfunc_58(); virtual void vfunc_5C(); virtual void vfunc_60(); virtual void vfunc_64(); virtual void vfunc_68(); virtual void vfunc_6C(); virtual void vfunc_70(); virtual void vfunc_74(); virtual void vfunc_78(); virtual void vfunc_7C(); virtual void vfunc_80(); virtual void vfunc_84(); virtual void vfunc_88(); virtual void vfunc_8C(); virtual void vfunc_90(); virtual void vfunc_94(); virtual void vfunc_98();
-    virtual void vfunc_9C();
-
-    char pad4[0x32C];
-    u8 unk330;
-    char pad331[0xA3];
-    u8 unk3D4;
-} Obj;
 
 extern "C" {
 
 extern s32 *D_089CC000;
 extern s32 D_089CBFFC;
 extern void func_0884C7C0(s32, u8);
-extern void func_088CBD20(Obj *);
-extern u16 *func_088CC128(Obj *, u16 *);
-extern u16 *func_088CC190(Obj *, u16 *);
-extern void * func_088CC24C(Obj *, u16 *);
+extern void func_088CBD20(Unk09A4F060_0 *);
+extern u16 *func_088CC128(Unk09A4F060_0 *, u16 *);
+extern u16 *func_088CC190(Unk09A4F060_0 *, u16 *);
+extern void * func_088CC24C(Unk09A4F060_0 *, u16 *);
 
-void func_088CACD4(Obj *arg0) {
+void func_088CACD4(Unk09A4F060_0 *arg0) {
     if (arg0->unk3D4 == 0) {
         return;
     }
@@ -68,7 +60,7 @@ void func_088CACD4(Obj *arg0) {
     arg0->unk3D4 = 0;
 }
 
-void func_088CAEC8(Obj *arg0, u16 *arg1) {
+void func_088CAEC8(Unk09A4F060_0 *arg0, u16 *arg1) {
     u16 *p;
 
     arg0->unk330 = *arg1;

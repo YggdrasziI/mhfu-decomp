@@ -11,10 +11,10 @@ extern s32 D_089CBFFC;
 extern void func_0884CB24(s32, s32, char *, s32);
 
 void func_088C3324(Unk09A4F060 *arg0) {
-    char *temp_a2;
+    Unk09A4F060_0 *temp_a2;
 
     temp_a2 = arg0->unk0;
-    if ((temp_a2 != 0) && (*(s32 *)(temp_a2 + 0x50) != 0)) {
-        func_0884CB24(D_089CBFFC, 3, temp_a2, 1);
+    if ((temp_a2 != 0) && (*(s32 *)temp_a2->unk50 != 0)) {
+        func_0884CB24(D_089CBFFC, 3, (char *)temp_a2, 1);
     }
 }

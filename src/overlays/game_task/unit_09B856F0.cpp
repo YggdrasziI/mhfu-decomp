@@ -17,26 +17,6 @@ typedef float f32;
 typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 typedef struct Mtx { f32 m[16]; } __attribute__((aligned(16))) Mtx;
 
-typedef struct Res {
-    char pad0[0x14];
-    s16 h14;
-} Res;
-
-struct VObj {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual Res *v28();
-    char pad4[0x6C];
-    char tex[0x160];    /* 0x70 */
-    char mdl[0x10];     /* 0x1D0 */
-};
-
 typedef struct Obj {
     char pad0[0x18];
     u16 id;         /* 0x18 */
@@ -122,7 +102,7 @@ static inline void mtx_scale(Mtx *m, f32 x, f32 y, f32 z) {
 void func_09B856F0_game_task(Obj *o, Part *p) {
     Mtx m;
     Vec s;
-    VObj *q;
+    Unk09A4F060_0 *q;
     char *mdl;
     char *tex;
     s16 n;
@@ -133,10 +113,10 @@ void func_09B856F0_game_task(Obj *o, Part *p) {
     if (!is_local(o)) {
         return;
     }
-    q = (VObj *)D_09A4F060->unk0;
+    q = D_09A4F060->unk0;
     v = 0.0f;
-    mdl = q->mdl;
-    tex = q->tex;
+    mdl = q->unk1D0;
+    tex = q->unk70;
     switch (o->b8A) {
     case 0:
         break;
@@ -178,7 +158,7 @@ void func_09B856F0_game_task(Obj *o, Part *p) {
         s.x = 1.0f - (f32)(5 - o->hC4) / 5.0f;
         break;
     }
-    n = ((VObj *)D_09A4F060->unk0)->v28()->h14;
+    n = D_09A4F060->unk0->vfunc_28()->unk14[0];
     if (o->b8A < 3) {
         char *mdl2 = D_09D19760->unk19040[0];
         char *tex2 = D_09D19760->unk19460[0];

@@ -3,6 +3,8 @@
  * Bounds (hypothesis): 1 function between other units.
  */
 
+#include "unk_stage.h"
+
 #pragma optimize_for_size off
 typedef unsigned char u8;
 typedef short s16;
@@ -26,17 +28,17 @@ static inline float sin_vfpu(float x) {
     return r;
 }
 
-void func_088CBD20(char *arg0) {
+void func_088CBD20(Unk09A4F060_0 *arg0) {
     u8 alpha;
     u32 col;
     u32 addr;
 
-    if (*(s16 *)(arg0 + 0x3A0) == 0) {
+    if (arg0->unk3A0 == 0) {
         return;
     }
     *D_089CC000 = 0x1280011C;
     D_089CC000++;
-    if (*(s16 *)(arg0 + 0x3A0) == 1) {
+    if (arg0->unk3A0 == 1) {
         alpha = 0xFF;
         *D_089CC000 = 0xE0FFFFFF;
         D_089CC000++;
@@ -44,12 +46,12 @@ void func_088CBD20(char *arg0) {
         D_089CC000++;
         *D_089CC000 = 0xDF0001AA;
         D_089CC000++;
-    } else if (*(s16 *)(arg0 + 0x3A0) == 2) {
-        alpha = 0xFF - (u8)(u32)(127.5f * *(s16 *)(arg0 + 0x3A2));
+    } else if (arg0->unk3A0 == 2) {
+        alpha = 0xFF - (u8)(u32)(127.5f * arg0->unk3A2);
         col = alpha << 24;
-        *(u32 *)(arg0 + 0x438) = col;
-        *(u32 *)(arg0 + 0x42C) = col;
-        addr = (u32)(arg0 + 0x42C);
+        arg0->unk414[3].unk0 = col;
+        arg0->unk414[2].unk0 = col;
+        addr = (u32)((char *)arg0 + 0x42C);
         *D_089CC000 = ((addr & 0xFF000000) >> 8) | 0x10000000;
         D_089CC000++;
         *D_089CC000 = (addr & 0xFFFFFF) | 0x01000000;
@@ -63,20 +65,20 @@ void func_088CBD20(char *arg0) {
         *D_089CC000 = 0xDF0001AA;
         D_089CC000++;
     } else {
-        alpha = (u32)(255.0f * (1.0f + sin_vfpu(6.2831855f * (360.0f * (f32)(*(s16 *)(arg0 + 0x3A2) * 0xB6 + 0xC000) / 65536.0f / 360.0f))));
+        alpha = (u32)(255.0f * (1.0f + sin_vfpu(6.2831855f * (360.0f * (f32)(arg0->unk3A2 * 0xB6 + 0xC000) / 65536.0f / 360.0f))));
         *D_089CC000 = 0xDF000032;
         D_089CC000++;
     }
-    if (*(s16 *)(arg0 + 0x3A0) == 1 || *(s16 *)(arg0 + 0x3A0) == 2) {
+    if (arg0->unk3A0 == 1 || arg0->unk3A0 == 2) {
         col = 0xFFFFFFFF;
-        *(u32 *)(arg0 + 0x420) = col;
-        *(u32 *)(arg0 + 0x414) = col;
+        arg0->unk414[1].unk0 = col;
+        arg0->unk414[0].unk0 = col;
     } else {
         col = (alpha << 24) | 0xFFFFFF;
-        *(u32 *)(arg0 + 0x420) = col;
-        *(u32 *)(arg0 + 0x414) = col;
+        arg0->unk414[1].unk0 = col;
+        arg0->unk414[0].unk0 = col;
     }
-    addr = (u32)(arg0 + 0x414);
+    addr = (u32)(arg0->unk414);
     *D_089CC000 = ((addr & 0xFF000000) >> 8) | 0x10000000;
     D_089CC000++;
     *D_089CC000 = (addr & 0xFFFFFF) | 0x01000000;

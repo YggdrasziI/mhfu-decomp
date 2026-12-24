@@ -179,8 +179,8 @@ void func_09B89A78_game_task(Obj *o, Part *part) {
     if (same_id(o->id, (char *)D_089CC438)) {
         switch (o->kind) {
         case 0:
-            mdl = D_09A4F060->unk0 + 0x1D0;
-            pal = D_09A4F060->unk0 + 0x70;
+            mdl = D_09A4F060->unk0->unk1D0;
+            pal = D_09A4F060->unk0->unk70;
             mtx_scale(&m, 2.0f, 2.0f, 1.0f);
             switch (o->id) {
             case 0xC:
@@ -213,8 +213,8 @@ void func_09B89A78_game_task(Obj *o, Part *part) {
             n = 0x85;
             break;
         case 4:
-            mdl = D_09A4F060->unk0 + 0x1D0;
-            pal = D_09A4F060->unk0 + 0x70;
+            mdl = D_09A4F060->unk0->unk1D0;
+            pal = D_09A4F060->unk0->unk70;
             mtx_identity(&m);
             switch (o->id) {
             case 0xB:
@@ -236,8 +236,8 @@ void func_09B89A78_game_task(Obj *o, Part *part) {
             }
             break;
         case 6:
-            mdl = D_09A4F060->unk0 + 0x1D0;
-            pal = D_09A4F060->unk0 + 0x70;
+            mdl = D_09A4F060->unk0->unk1D0;
+            pal = D_09A4F060->unk0->unk70;
             mtx_scale(&m, 1.7f, 1.0f, 1.7f);
             switch (o->id) {
             case 0x5E:

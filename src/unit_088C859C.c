@@ -3,6 +3,8 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 
+#include "unk_stage.h"
+
 /* func_088C859C: VFPU asm blocks (notes/COMPILER.md, "VFPU in asm blocks"). */
 
 
@@ -107,7 +109,7 @@ static inline void rot_z(float *m, float ang) {
 }
 
 
-void func_088C859C(char *self, char *obj, Xf *xf, s32 arg) {
+void func_088C859C(Unk09A4F060_0 *self, char *obj, Xf *xf, s32 arg) {
     float m[16] __attribute__((aligned(16)));
 
     f32 sx, sy, sz;
@@ -134,6 +136,6 @@ void func_088C859C(char *self, char *obj, Xf *xf, s32 arg) {
         rot_z(m, xf->ang);
     }
     func_08862354((char *)m, obj + 0x10);
-    func_0886171C(obj, 0, self + 0x70, arg);
-    func_08862354(self + 0x10, obj + 0x10);
+    func_0886171C(obj, 0, self->unk70, arg);
+    func_08862354((char *)self->unk10, obj + 0x10);
 }

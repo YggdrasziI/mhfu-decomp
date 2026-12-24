@@ -3,6 +3,8 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 
+#include "unk_stage.h"
+
 #pragma optimize_for_size off
 
 typedef unsigned short u16;
@@ -64,12 +66,12 @@ static inline void mtx_identity(Mtx *m) {
     }
 }
 
-void func_088C96F8(char *arg0, char *arg1, u16 *arg2, s32 arg3) {
+void func_088C96F8(Unk09A4F060_0 *arg0, char *arg1, u16 *arg2, s32 arg3) {
     Vec v;
     Mtx m;
     f32 s;
 
-    s = sin_vfpu(6.2830896f * ((f32)(*(u16 *)(arg0 + 0x1C0) % *arg2) / (f32)(u32)*arg2));
+    s = sin_vfpu(6.2830896f * ((f32)(arg0->unk1C0 % *arg2) / (f32)(u32)*arg2));
     vec_scale((Vec *)(arg2 + 0x10), &v, s);
     vec_add(&v, &v, (Vec *)(arg2 + 8));
     {
@@ -82,6 +84,6 @@ void func_088C96F8(char *arg0, char *arg1, u16 *arg2, s32 arg3) {
         m.m[14] = z;
     }
     func_08862354((char *)&m, arg1 + 0x10);
-    func_0886171C(arg1, 0, arg0 + 0x70, arg3);
-    func_08862354(arg0 + 0x10, arg1 + 0x10);
+    func_0886171C(arg1, 0, arg0->unk70, arg3);
+    func_08862354((char *)arg0->unk10, arg1 + 0x10);
 }

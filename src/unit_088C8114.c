@@ -3,6 +3,8 @@
  * Bounds (hypothesis): 1 function between other units.
  */
 
+#include "unk_stage.h"
+
 /* func_088C8114 (ULES01213), piece text_088C8114, size 0x24C.
  *
  * Builds a matrix from the translation at +0x10 of `p` and a rotation about
@@ -114,16 +116,16 @@ static inline void rot_z(Mtx *m, float ang) {
     }
 }
 
-void func_088C8114(char *self, char *a1, Param *p, s32 a3) {
+void func_088C8114(Unk09A4F060_0 *self, char *a1, Param *p, s32 a3) {
     Mtx m;
     u16 v;
     float ang;
     float x, y, z;
 
     if (p->flags & 8) {
-        v = ~*(u16 *)(self + 0x1C0);
+        v = ~self->unk1C0;
     } else {
-        v = *(u16 *)(self + 0x1C0);
+        v = self->unk1C0;
     }
     ang = 6.2831855f * (360.0f * (float)(v % p->period) / (float)p->period / 360.0f);
     z = p->z;
@@ -141,6 +143,6 @@ void func_088C8114(char *self, char *a1, Param *p, s32 a3) {
         rot_z(&m, ang);
     }
     func_08862354((char *)&m, a1 + 0x10);
-    func_0886171C(a1, 0, self + 0x70, a3);
-    func_08862354(self + 0x10, a1 + 0x10);
+    func_0886171C(a1, 0, self->unk70, a3);
+    func_08862354((char *)self->unk10, a1 + 0x10);
 }

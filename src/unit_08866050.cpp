@@ -1,6 +1,6 @@
 /* func_08866050 (ULES01213)
  *
- * C++: virtual calls through the object at (Obj *)D_09A4F060->unk0. The distance is VFPU
+ * C++: virtual calls through the object at D_09A4F060->unk0. The distance is VFPU
  * code in an `asm { }` block; its base registers follow the order of the
  * pointer locals (result pointer first). The table pointer is read into its
  * own local before indexing (keeps the `addu` operand order). Bit 2 of the
@@ -19,39 +19,11 @@ typedef struct Vec4 {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec4;
 
-typedef struct Zone {
-    f32 x, y, z;
-    f32 near_r;
-    f32 far_r;
-    u16 near_i;
-    u16 far_i;
-} Zone;
-
-typedef struct Tbl {
-    char pad[0xC];
-    u8 *ent;
-} Tbl;
-
-struct Obj {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-    virtual Tbl *vfunc_28();
-    virtual void vfunc_2C();
-    virtual void vfunc_30();
-    virtual Zone *vfunc_34();
-};
-
 extern "C" {
 
 extern Unk09A4F060 *D_09A4F060;
-extern char *func_088CC4A8(Obj *);
-extern Zone *func_088CC478(Obj *);
+extern char *func_088CC4A8(Unk09A4F060_0 *);
+extern Unk09A4F060_0_28_28 *func_088CC478(Unk09A4F060_0 *);
 
 static inline f32 dist_vfpu(Vec4 *pa, char *pb) {
     f32 r;
@@ -70,20 +42,20 @@ static inline f32 dist_vfpu(Vec4 *pa, char *pb) {
     return r;
 }
 
-static inline void pick(UnkObj_A *arg0, char *base, Zone *z) {
+static inline void pick(UnkObj_A *arg0, char *base, Unk09A4F060_0_28_28 *z) {
     Vec4 v;
     f32 d;
 
-    v.x = z->x;
-    v.y = z->y;
-    v.z = z->z;
+    v.x = z->unk0;
+    v.y = z->unk4;
+    v.z = z->unk8;
     v.w = 0;
     d = dist_vfpu(&v, (char *)arg0 + 0x200);
-    if (d <= z->far_r) {
-        if (d <= z->near_r) {
-            *(char **)&arg0->unk1DC = base + z->near_i * 32;
+    if (d <= z->unk10) {
+        if (d <= z->unkC) {
+            *(char **)&arg0->unk1DC = base + z->unk14 * 32;
         } else {
-            *(char **)&arg0->unk1DC = base + z->far_i * 32;
+            *(char **)&arg0->unk1DC = base + z->unk16 * 32;
         }
     }
 }
@@ -91,15 +63,15 @@ static inline void pick(UnkObj_A *arg0, char *base, Zone *z) {
 void func_08866050(UnkObj_A *arg0) {
     u8 a;
     char *base;
-    Obj *o;
+    Unk09A4F060_0 *o;
     u8 b;
-    Tbl *t;
-    Zone *z;
+    Unk09A4F060_0_28 *t;
+    Unk09A4F060_0_28_28 *z;
     u8 e;
     u8 *p;
 
     *(char **)&arg0->unk1DC = 0;
-    o = (Obj *)D_09A4F060->unk0;
+    o = D_09A4F060->unk0;
     if (o == 0) {
         return;
     }
@@ -111,7 +83,7 @@ void func_08866050(UnkObj_A *arg0) {
     if (t == 0) {
         return;
     }
-    p = t->ent;
+    p = (u8 *)t->unkC;
     e = p[arg0->unk290 * 4];
     a = e & 3;
     b = (u32)(e << 29) >> 31;

@@ -179,7 +179,7 @@ void func_09C75A78_game_sub(Obj *o, Obj2 *a1) {
     p = &o->parts[a1->idx];
     order = 0;
     k = 1;
-    g = D_09A4F060->unk0;
+    g = (char *)D_09A4F060->unk0;
     GE_PUT(0xE7000001);
     col.c.b0 = col.c.b1 = col.c.b2 = 0xFF;
     col.c.b3 = (u32)(255.0f * p->a);

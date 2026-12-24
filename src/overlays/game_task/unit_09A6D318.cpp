@@ -29,23 +29,6 @@ typedef struct {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-struct Rec {
-    char pad_0[0x3C];
-    u8 b3C;
-};
-
-struct VObj {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual Rec *v28();
-};
-
 struct Obj {
     char pad_0[0x1E1];
     u8 b1E1;
@@ -188,7 +171,7 @@ void func_09A6D318_game_task(Obj *o) {
         }
     }
     if ((s32)(o->h1E6 == G_B28) == 1) {
-        s0 = ((VObj *)D_09A4F060->unk0)->v28()->b3C;
+        s0 = D_09A4F060->unk0->vfunc_28()->unk3C;
         switch (s0) {
         case 1:
         case 2:

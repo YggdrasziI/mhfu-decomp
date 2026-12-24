@@ -3,6 +3,8 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 
+#include "unk_stage.h"
+
 /* func_088C9D9C: vtable method of D_089BACDC (also listed twice in
  * D_089BE690) (ULES01213).
  *
@@ -133,7 +135,7 @@ static inline void rot_z(float *m, float ang) {
     }
 }
 
-void func_088C9D9C(char *arg0, char *arg1, Param *arg2, s32 arg3) {
+void func_088C9D9C(Unk09A4F060_0 *arg0, char *arg1, Param *arg2, s32 arg3) {
     Mtx m;
     u32 t;
     float s1;
@@ -143,7 +145,7 @@ void func_088C9D9C(char *arg0, char *arg1, Param *arg2, s32 arg3) {
     float a;
 
     {
-        u16 q = *(u16 *)(arg0 + 0x1C0) + arg2->phase;
+        u16 q = arg0->unk1C0 + arg2->phase;
         t = q & 0xFFF;
     }
     s1 = sin_vfpu(TO_RAD((s32)(t * 4)));
@@ -169,6 +171,6 @@ void func_088C9D9C(char *arg0, char *arg1, Param *arg2, s32 arg3) {
     }
     rot_y(m.m, arg2->unk8);
     func_08862354(m.m, arg1 + 0x10);
-    func_0886171C(arg1, 0, arg0 + 0x70, arg3);
-    func_08862354((float *)(arg0 + 0x10), arg1 + 0x10);
+    func_0886171C(arg1, 0, arg0->unk70, arg3);
+    func_08862354(arg0->unk10, arg1 + 0x10);
 }

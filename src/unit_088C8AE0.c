@@ -3,6 +3,8 @@
  * Bounds (hypothesis): 1 function between other units.
  */
 
+#include "unk_stage.h"
+
 /* func_088C8AE0: VFPU asm blocks (notes/COMPILER.md, "VFPU in asm blocks"). */
 
 #pragma optimize_for_size off
@@ -107,7 +109,7 @@ static inline void rot_z(float *m, float ang) {
     }
 }
 
-void func_088C8AE0(char *arg0, char *arg1, Anim *arg2, s32 arg3) {
+void func_088C8AE0(Unk09A4F060_0 *arg0, char *arg1, Anim *arg2, s32 arg3) {
     float m[16] __attribute__((aligned(16)));
     f32 su;
     f32 sv;
@@ -116,7 +118,7 @@ void func_088C8AE0(char *arg0, char *arg1, Anim *arg2, s32 arg3) {
     f32 x, y, z;
 
     if (arg2->u != 0) {
-        su = (f32)(*(u16 *)(arg0 + 0x1C0) % arg2->u) / (f32)(u32)arg2->u;
+        su = (f32)(arg0->unk1C0 % arg2->u) / (f32)(u32)arg2->u;
         if (arg2->flags & 8) {
             su = 1.0f - su;
         }
@@ -124,14 +126,14 @@ void func_088C8AE0(char *arg0, char *arg1, Anim *arg2, s32 arg3) {
         D_089CC000++;
     }
     if (arg2->v != 0) {
-        sv = (f32)(*(u16 *)(arg0 + 0x1C0) % arg2->v) / (f32)(u32)arg2->v;
+        sv = (f32)(arg0->unk1C0 % arg2->v) / (f32)(u32)arg2->v;
         if (arg2->flags & 8) {
             sv = 1.0f - sv;
         }
         *D_089CC000 = (*(u32 *)&sv >> 8) | 0x4B000000;
         D_089CC000++;
     }
-    t = (arg2->flags & 8) ? (u16)~*(u16 *)(arg0 + 0x1C0) : *(u16 *)(arg0 + 0x1C0);
+    t = (arg2->flags & 8) ? (u16)~arg0->unk1C0 : arg0->unk1C0;
     ang = 6.2831855f * ((360.0f * (f32)(s32)((t & (0xFFFF >> arg2->shift)) << arg2->shift) / 65536.0f) / 360.0f);
     z = arg2->z;
     y = arg2->y;
@@ -148,10 +150,10 @@ void func_088C8AE0(char *arg0, char *arg1, Anim *arg2, s32 arg3) {
         rot_z(m, ang);
     }
     func_08862354(m, arg1 + 0x10);
-    func_0886171C(arg1, 0, arg0 + 0x70, arg3);
+    func_0886171C(arg1, 0, arg0->unk70, arg3);
     *D_089CC000 = 0x4A000000;
     D_089CC000++;
     *D_089CC000 = 0x4B000000;
     D_089CC000++;
-    func_08862354((float *)(arg0 + 0x10), arg1 + 0x10);
+    func_08862354(arg0->unk10, arg1 + 0x10);
 }

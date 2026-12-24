@@ -3,6 +3,8 @@
  * Bounds (hypothesis): 1 function between other units.
  */
 
+#include "unk_stage.h"
+
 /* func_088C8360: builds a translation matrix from a vector (identity by
  * VFPU `vmidt.q` in an `asm` block, notes/COMPILER.md), applies it, then
  * calls func_0886171C and applies the matrix at 0x10 of the object.
@@ -34,11 +36,11 @@ static inline void mtx_translate(Mtx *dst, float x, float y, float z) {
     dst->m[14] = z;
 }
 
-void func_088C8360(char *arg0, char *arg1, float *arg2, s32 arg3) {
+void func_088C8360(Unk09A4F060_0 *arg0, char *arg1, float *arg2, s32 arg3) {
     Mtx m;
 
     mtx_translate(&m, arg2[0], arg2[1], arg2[2]);
     func_08862354(m.m, arg1 + 0x10);
-    func_0886171C(arg1, 0, arg0 + 0x70, arg3);
-    func_08862354((float *)(arg0 + 0x10), arg1 + 0x10);
+    func_0886171C(arg1, 0, arg0->unk70, arg3);
+    func_08862354(arg0->unk10, arg1 + 0x10);
 }

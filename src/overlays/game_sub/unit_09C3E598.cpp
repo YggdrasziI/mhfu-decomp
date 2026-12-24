@@ -63,23 +63,6 @@ typedef struct Flags {
     char pad1[3];
 } Flags;
 
-typedef struct Tbl {
-    char pad0[0xC];
-    Flags *tbl;
-} Tbl;
-
-struct Mgr {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-    virtual Tbl *vfunc_28();
-};
-
 extern "C" {
 
 extern Unk09A4F060 *D_09A4F060;
@@ -166,7 +149,7 @@ extern "C" s32 func_09C3E598_game_sub(void *arg0, char *obj, Vec *pos, Hdr *out,
                 }
                 if ((s32)(cnt > 0) == 1 && n < 5) {
                     f32 h = -(e->f28 * pos->x + e->f30 * pos->z + e->f34) / e->f2C;
-                    Flags *tb = ((Mgr *)D_09A4F060->unk0)->vfunc_28()->tbl;
+                    Flags *tb = (Flags *)D_09A4F060->unk0->vfunc_28()->unkC;
                     Flags *fl = &tb[e->hdr.a];
                     if (!fl->b5) {
                         if (fl->b7) {

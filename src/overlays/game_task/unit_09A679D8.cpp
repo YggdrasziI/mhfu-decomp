@@ -63,7 +63,7 @@ static inline s32 is_self(char *o)
 void func_09A679D8_game_task(char *o, s32 a1, s16 a2, s32 a3)
 {
     u8 k;
-    VObj *v;
+    Unk09A4F060_0 *v;
 
     if (*(u8 *)(o + 0x29C) != 0) {
         *(u16 *)(o + 0x324) = 0x18;
@@ -75,9 +75,9 @@ void func_09A679D8_game_task(char *o, s32 a1, s16 a2, s32 a3)
         *(u16 *)(o + 0x326) = 0x44D;
         goto end;
     }
-    v = ((VObj *)D_09A4F060->unk0);
+    v = D_09A4F060->unk0;
     if (v != 0 && *(u16 *)(o + 0x29A) == D_089CC438->unk6AF0E) {
-        k = v->vfunc_28()[0x3C];
+        k = v->vfunc_28()->unk3C;
     } else {
         k = 0;
     }

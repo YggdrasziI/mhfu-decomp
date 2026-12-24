@@ -98,12 +98,6 @@ typedef struct Owner {
     s8 b7E3;            /* 0x7E3 */
 } Owner;
 
-typedef struct Game {
-    char pad0[0x3A0];
-    s16 h3A0;           /* 0x3A0 */
-    s16 h3A2;           /* 0x3A2 */
-} Game;
-
 typedef struct Obj {
     char pad0[0xC];
     Owner *owner;       /* 0x0C */
@@ -260,7 +254,7 @@ void func_09C771A8_game_sub(Obj *o) {
     Vec tmp;
     Mtx *m;
     Owner *ow;
-    Game *g;
+    Unk09A4F060_0 *g;
     Owner *pl;
     Ent *e;
     char *kk;
@@ -272,7 +266,7 @@ void func_09C771A8_game_sub(Obj *o) {
     u16 dur;
     u8 spawn;
 
-    g = (Game *)D_09A4F060->unk0;
+    g = D_09A4F060->unk0;
     pl = o->owner;
     n = D_09CEB830_game_sub[o->kind];
     o->flags |= 0x10;
@@ -315,14 +309,14 @@ void func_09C771A8_game_sub(Obj *o) {
                 func_09AB37A8(D_09C121B0, &o->v220);
             }
             o->b29++;
-            if (g->h3A0 == 3) {
-                if (g->h3A2 < 0x33) {
-                    g->h3A0 = 1;
-                    g->h3A2 = 2;
+            if (g->unk3A0 == 3) {
+                if (g->unk3A2 < 0x33) {
+                    g->unk3A0 = 1;
+                    g->unk3A2 = 2;
                 }
-            } else if (g->h3A0 == 0) {
-                g->h3A0 = 1;
-                g->h3A2 = 2;
+            } else if (g->unk3A0 == 0) {
+                g->unk3A0 = 1;
+                g->unk3A2 = 2;
             }
             break;
         case 1:

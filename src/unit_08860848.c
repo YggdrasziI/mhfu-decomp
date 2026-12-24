@@ -12,17 +12,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-typedef struct {
-    f32 a[3]; /* 0x00 */
-    f32 b[3]; /* 0x0C */
-    f32 c[3]; /* 0x18 */
-} Entry; /* size 0x24 */
-
-typedef struct {
-    char pad[0x334];
-    Entry ent[1]; /* 0x334 */
-} Table;
-
 extern Unk09A4F060 *D_09A4F060;
 extern f32 D_089A5B90[];
 extern f32 D_089A5B94[];
@@ -35,22 +24,22 @@ extern f32 D_089A5BE8[];
 extern f32 D_089A5BEC[];
 
 void func_08860848(char *arg0, f32 *out, s16 idx, u16 mode) {
-    Table *p;
+    Unk09A4F060_0 *p;
 
     if (*(u16 *)(arg0 + 0x15C) != 0) {
-        p = ((Table *)D_09A4F060->unk0);
+        p = D_09A4F060->unk0;
         switch (mode) {
         case 0:
-            out[8] = -1.0f * p->ent[idx].a[0];
-            out[9] = -1.0f * p->ent[idx].a[1];
-            out[10] = -1.0f * p->ent[idx].a[2];
-            out[3] = p->ent[idx].c[0];
-            out[4] = p->ent[idx].c[1];
-            out[5] = p->ent[idx].c[2];
+            out[8] = -1.0f * p->unk334[idx][0][0];
+            out[9] = -1.0f * p->unk334[idx][0][1];
+            out[10] = -1.0f * p->unk334[idx][0][2];
+            out[3] = p->unk334[idx][2][0];
+            out[4] = p->unk334[idx][2][1];
+            out[5] = p->unk334[idx][2][2];
         case 1:
-            out[0] = p->ent[idx].b[0];
-            out[1] = p->ent[idx].b[1];
-            out[2] = p->ent[idx].b[2];
+            out[0] = p->unk334[idx][1][0];
+            out[1] = p->unk334[idx][1][1];
+            out[2] = p->unk334[idx][1][2];
             break;
         }
     } else {

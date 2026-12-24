@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between other units.
  */
+#include "unk_stage.h"
 #include "unk_camera.h"
 
 /* func_088C9988: virtual method (vtable entries at 0x089BAD64, 0x089BF690,
@@ -65,7 +66,7 @@ static inline void mtx_identity(Mtx *m) {
     }
 }
 
-void func_088C9988(char *arg0, char *arg1, Pts *arg2) {
+void func_088C9988(Unk09A4F060_0 *arg0, char *arg1, Pts *arg2) {
     f32 d;
     Mtx mtx __attribute__((aligned(16)));
     Vec cam __attribute__((aligned(16)));
@@ -93,11 +94,11 @@ void func_088C9988(char *arg0, char *arg1, Pts *arg2) {
             func_088140C4(D_089CBBE4, &cam);
             dist2(p, &cam, &d);
             if (d <= 2250000.0f + arg2->radius * arg2->radius) {
-                func_0886171C(arg1, 0, arg0 + 0x70, arg2->b3);
+                func_0886171C(arg1, 0, arg0->unk70, arg2->b3);
             } else {
-                func_0886171C(arg1, 0, arg0 + 0x70, arg2->b2);
+                func_0886171C(arg1, 0, arg0->unk70, arg2->b2);
             }
         }
     }
-    func_08862354(arg0 + 0x10, arg1 + 0x10);
+    func_08862354((char *)arg0->unk10, arg1 + 0x10);
 }

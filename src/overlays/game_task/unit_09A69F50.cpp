@@ -12,18 +12,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-struct V {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual char *v28();
-};
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
@@ -42,7 +30,7 @@ void func_09A69F50_game_task(char *o) {
         if (func_09A6A708_game_task(o) == 1) {
             return;
         }
-        k = *(u8 *)(((V *)D_09A4F060->unk0)->v28() + 0x3C);
+        k = D_09A4F060->unk0->vfunc_28()->unk3C;
         n = 0;
         if ((u32)(k - 3) < 2 && *(u16 *)(o + 0x626) == 0 && func_088D6A1C((UnkObj_A *)o, 0x7F) == 0 &&
             (u8)func_088DAE98(o, 0x80) == 0) {

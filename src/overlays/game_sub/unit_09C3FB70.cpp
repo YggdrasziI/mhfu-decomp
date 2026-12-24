@@ -27,20 +27,6 @@ typedef struct Vec {
 } __attribute__((aligned(16))) Vec;
 
 typedef struct Mat { u8 lo : 5; u8 b5 : 1; u8 b6 : 1; u8 b7 : 1; char pad[3]; } Mat;
-typedef struct Info { char pad[0xC]; Mat *tbl; } Info;
-
-struct Store {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-    virtual Info *vfunc_28();
-};
-
 typedef struct Plane {
     u8 id;
     char pad01[3];
@@ -142,7 +128,7 @@ f32 func_09C3FB70_game_sub(void *arg0, Vec *pos, Vec *ref) {
     h[0] = pos->y;
     n = 0;
     if (func_09C3A360_game_sub(arg0, pos) == 1) {
-        t = ((Store *)D_09A4F060->unk0)->vfunc_28()->tbl;
+        t = (Mat *)D_09A4F060->unk0->vfunc_28()->unkC;
         pp = func_09C3B670_game_sub(arg0, pos);
         for (i = 0; (u32)pp[i] != 0xFFFFFFFF; i++) {
             e = pp[i];

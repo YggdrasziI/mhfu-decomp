@@ -366,7 +366,7 @@ void func_09C57D08_game_sub(Obj *arg0, Obj2 *arg1) {
                 y = pos.y - 12.0f;
             }
             {
-                char *r = D_09A4F060->unk0;
+                char *r = (char *)D_09A4F060->unk0;
                 vec_set(&cam, *(f32 *)(r + 0x3A4), *(f32 *)(r + 0x3A8), *(f32 *)(r + 0x3AC), 0.0f);
             }
             d.y = 0.0f;

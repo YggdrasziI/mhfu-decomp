@@ -3,6 +3,8 @@
  * Bounds (hypothesis): 1 function between other units.
  */
 
+#include "unk_stage.h"
+
 /* func_088C9B00 (ULES01213), piece text_088C9B00, size 0x29C.
  *
  * Scrolls the texture U offset from the value at +0x1C2 (GE command 0x4A),
@@ -78,7 +80,7 @@ static inline void rot_y(Mtx *m, f32 ang) {
     }
 }
 
-void func_088C9B00(char *arg0, char *arg1, Anim *arg2, s32 arg3) {
+void func_088C9B00(Unk09A4F060_0 *arg0, char *arg1, Anim *arg2, s32 arg3) {
     Bits a;
     Bits b;
     Mtx m;
@@ -86,12 +88,12 @@ void func_088C9B00(char *arg0, char *arg1, Anim *arg2, s32 arg3) {
     f32 y;
     f32 z;
 
-    a.f = 0.033333335f * (360.0f * (f32)(u32)*(u16 *)(arg0 + 0x1C2) / 65536.0f);
+    a.f = 0.033333335f * (360.0f * (f32)(u32)arg0->unk1C2 / 65536.0f);
     a.f = a.f - func_08897D28(a.f);
     *D_089CC000 = (a.u >> 8) | 0x4A000000;
     D_089CC000++;
     if (arg2->period != 0) {
-        b.f = (f32)(*(u16 *)(arg0 + 0x1C0) % arg2->period) / (f32)(u32)arg2->period;
+        b.f = (f32)(arg0->unk1C0 % arg2->period) / (f32)(u32)arg2->period;
         *D_089CC000 = (b.u >> 8) | 0x4B000000;
         D_089CC000++;
     }
@@ -102,12 +104,12 @@ void func_088C9B00(char *arg0, char *arg1, Anim *arg2, s32 arg3) {
     m.m[12] = x;
     m.m[13] = y;
     m.m[14] = z;
-    rot_y(&m, 6.2831855f * (360.0f * (f32)(u32)*(u16 *)(arg0 + 0x1C2) / 65536.0f / 360.0f));
+    rot_y(&m, 6.2831855f * (360.0f * (f32)(u32)arg0->unk1C2 / 65536.0f / 360.0f));
     func_08862354((char *)&m, arg1 + 0x10);
-    func_0886171C(arg1, 0, arg0 + 0x70, arg3);
+    func_0886171C(arg1, 0, arg0->unk70, arg3);
     *D_089CC000 = 0x4A000000;
     D_089CC000++;
     *D_089CC000 = 0x4B000000;
     D_089CC000++;
-    func_08862354(arg0 + 0x10, arg1 + 0x10);
+    func_08862354((char *)arg0->unk10, arg1 + 0x10);
 }

@@ -32,18 +32,6 @@ typedef struct List {
     virtual Rec *vfunc_B0();
 } List;
 
-typedef struct Info {
-    char pad0[0x10];
-    char *unk10;
-    char pad14[0x2A];
-    s8 count;
-} Info;
-
-typedef struct Store {
-    virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24();
-    virtual Info *vfunc_28();
-} Store;
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
@@ -61,7 +49,8 @@ extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8
 /* The entry loop is built with labels: as a `do { } while` the compiler
  * hoists the `found = 0` of each pass out of the loop; the original clears
  * it in the delay slot of the kind test at every pass. */
-void func_088CA558(List *arg0) {
+void func_088CA558(Unk09A4F060_0 *arg0) {
+    List *self = (List *)arg0;
     s32 j;
     char *p;
     s32 found;
@@ -69,13 +58,13 @@ void func_088CA558(List *arg0) {
     s32 i;
 
     if ((bool) (D_089CC438->unk6AF14 & 1) != 1) {
-        p = ((Store *)D_09A4F060->unk0)->vfunc_28()->unk10;
+        p = (char *)D_09A4F060->unk0->vfunc_28()->unk10;
         j = 0;
-        if (((Store *)D_09A4F060->unk0)->vfunc_28()->count > 0) {
+        if (D_09A4F060->unk0->vfunc_28()->unk3E > 0) {
         loop:
             found = 0;
             if (*(u16 *)(p + 2) == 0x17 && *(u16 *)(p + 0x16) == 0) {
-                p = arg0->vfunc_44();
+                p = self->vfunc_44();
                 if (p == 0) {
                     goto done;
                 }
@@ -99,16 +88,16 @@ void func_088CA558(List *arg0) {
             }
             j++;
             p += 0x18;
-            if (j < ((Store *)D_09A4F060->unk0)->vfunc_28()->count) {
+            if (j < D_09A4F060->unk0->vfunc_28()->unk3E) {
                 goto loop;
             }
         }
     }
 done:
 
-    rec = arg0->vfunc_B0();
+    rec = self->vfunc_B0();
     i = 0;
-    if (arg0->vfunc_AC() > 0) {
+    if (self->vfunc_AC() > 0) {
         do {
             if ((bool) (D_089CC438->unk6AF14 & 1) == 0 && (u8) func_0884FA5C(D_089CC438, 0) == 1) {
                 j = i + 1;
@@ -127,7 +116,7 @@ done:
             }
             i++;
             rec++;
-        } while (i < arg0->vfunc_AC());
+        } while (i < self->vfunc_AC());
     }
 }
 

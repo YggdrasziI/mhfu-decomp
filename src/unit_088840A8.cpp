@@ -6,7 +6,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  *
  * Optimized for speed (saved registers). C++: virtual call 0x28 on
- * (Store *)D_09A4F060->unk0. Owns its jump table (6 words, jtbl_08931954 at 0x08931954).
+ * D_09A4F060->unk0. Owns its jump table (6 words, jtbl_08931954 at 0x08931954).
  */
 
 typedef int s32;
@@ -26,18 +26,6 @@ typedef struct Entry {
     s32 unk30;
     char pad34[0xC];
 } Entry;
-
-typedef struct Table {
-    char pad0[0x38];
-    Entry *ent;
-    char pad3C[4];
-    u8 count;
-} Table;
-
-struct Store {
-    virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24();
-    virtual Table *vfunc_28();
-};
 
 extern "C" {
 
@@ -112,7 +100,7 @@ s32 func_088840A8(char *arg0, u32 arg1, s32 arg2, f32 *arg3, s32 *arg4, f32 *arg
     p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     dist2 = 0.0f;
     result = 0;
-    e = ((Store *)D_09A4F060->unk0)->vfunc_28()->ent;
+    e = (Entry *)D_09A4F060->unk0->vfunc_28()->unk38;
     if (e != 0) {
         best = -1.0f;
         type2 = 0;
@@ -120,7 +108,7 @@ s32 func_088840A8(char *arg0, u32 arg1, s32 arg2, f32 *arg3, s32 *arg4, f32 *arg
         type1 = 0;
         v48 = 0;
         flags = 0;
-        count = ((Store *)D_09A4F060->unk0)->vfunc_28()->count;
+        count = D_09A4F060->unk0->vfunc_28()->unk40;
         if (count != 0) {
         for (i = 0; i < count; i++, e++) {
             vec.w = 0.0f;

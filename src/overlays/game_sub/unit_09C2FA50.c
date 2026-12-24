@@ -51,7 +51,7 @@ char *func_09C2FA50_game_sub(Unk09D19760 *p) {
         n = p->unk1902C;
         p->unk1902C = n + 1;
         *(u32 *)(o + 0x20) = (n << 8 >> 8) | 0x1E000000;
-        r = D_09A4F060->unk0;
+        r = (char *)D_09A4F060->unk0;
         func_09C56EB8_game_sub(o, r + 0x1D0, 0, r + 0x70);
         return o;
     }

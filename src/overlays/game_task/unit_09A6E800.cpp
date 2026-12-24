@@ -16,35 +16,18 @@ typedef struct {
     u8 pad1 : 4;
 } Flags;
 
-typedef struct {
-    char pad[0xC];
-    Flags *flags;
-} Rec;
-
-struct V {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual Rec *v28();
-};
-
 extern "C" {
 
 extern Unk09A4F060 *D_09A4F060;
 
 void func_09A6E800_game_task(char *o) {
-    V *v = (V *)D_09A4F060->unk0;
-    Rec *r;
+    Unk09A4F060_0 *v = D_09A4F060->unk0;
+    Unk09A4F060_0_28 *r;
 
     if (v != 0) {
-        r = v->v28();
+        r = v->vfunc_28();
         if (r != 0) {
-            if (((Flags *)((char *)r->flags + *(u8 *)(o + 0x290) * 4))->f3) {
+            if (((Flags *)((char *)r->unkC + *(u8 *)(o + 0x290) * 4))->f3) {
                 *(u8 *)(o + 0x1E0) = 1;
             } else {
                 *(u8 *)(o + 0x1E0) = 0;

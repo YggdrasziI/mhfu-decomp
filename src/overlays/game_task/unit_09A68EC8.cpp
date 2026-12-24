@@ -26,18 +26,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-struct VObj {
-    virtual void v_0();
-    virtual void v_1();
-    virtual void v_2();
-    virtual void v_3();
-    virtual void v_4();
-    virtual void v_5();
-    virtual void v_6();
-    virtual void v_7();
-    virtual char *v_8();
-};
-
 struct Obj {
     virtual void v_0();
     virtual void v_1();
@@ -183,7 +171,7 @@ extern u16 func_09A99FD0_game_task(Obj *);
 
 static inline u8 mode(void)
 {
-    return (((VObj *)D_09A4F060->unk0))->v_8()[0x3C];
+    return D_09A4F060->unk0->vfunc_28()->unk3C;
 }
 
 void func_09A68EC8_game_task(Obj *o)

@@ -103,8 +103,8 @@ void func_09AA9910_lobby_task(Obj *o) {
         switch (o->h324) {
         case 0x726:
         case 0x727:
-            mdl = D_09A4F060->unk0 + 0x1D0;
-            tex = D_09A4F060->unk0 + 0x70;
+            mdl = D_09A4F060->unk0->unk1D0;
+            tex = D_09A4F060->unk0->unk70;
             id = 0xB;
             vec_set(&rot, 0.0f, -0.5f, 0.0f, 0.0f);
             vec_set(&pos, -8.0f, -1.0f, 0.0f, 0.0f);
@@ -171,8 +171,8 @@ void func_09AA9910_lobby_task(Obj *o) {
     }
     if (id != -1) {
         if (alt == 0) {
-            mdl = D_09A4F060->unk0 + 0x1D0;
-            tex = D_09A4F060->unk0 + 0x70;
+            mdl = D_09A4F060->unk0->unk1D0;
+            tex = D_09A4F060->unk0->unk70;
         } else {
             mdl = D_09D19760->unk19040[0];
             tex = D_09D19760->unk19460[0];

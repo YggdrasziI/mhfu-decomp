@@ -24,8 +24,216 @@ typedef struct Unk09A4F060_4 {
     char pad1E[0x2];
 } Unk09A4F060_4;
 
+/* Description of an area, returned by the virtual function 0x28 of its
+ * object. The same layout is read in the data of 252 areas: the pointers and
+ * the counts of the four lists agree with the addresses of the lists. */
+
+/* 4 bytes for each kind of ground: bit fields of the first one (each user
+ * casts to the fields it reads) */
+typedef struct Unk09A4F060_0_C {
+    unsigned char unk0;
+    unsigned char pad1[3];
+} Unk09A4F060_0_C;
+
+/* sphere on the ground */
+typedef struct Unk09A4F060_0_10 {
+    /* 0x00 */ unsigned short unk0;
+    /* 0x02 */ unsigned short unk2;
+    /* 0x04 */ float unk4;
+    /* 0x08 */ float unk8;
+    /* 0x0C */ float unkC;
+    /* 0x10 */ float unk10;
+    /* 0x14 */ unsigned short unk14;
+    /* 0x16 */ unsigned short unk16;
+} Unk09A4F060_0_10;
+
+/* zone with two radii, each with an index in unk2C */
+typedef struct Unk09A4F060_0_28_28 {
+    /* 0x00 */ float unk0;
+    /* 0x04 */ float unk4;
+    /* 0x08 */ float unk8;
+    /* 0x0C */ float unkC;
+    /* 0x10 */ float unk10;
+    /* 0x14 */ unsigned short unk14;
+    /* 0x16 */ unsigned short unk16;
+} Unk09A4F060_0_28_28;
+
+/* zone, returned by the virtual function 0x2C */
+typedef struct Unk09A4F060_0_30 {
+    /* 0x00 */ unsigned short unk0;
+    /* 0x02 */ short unk2;
+    /* 0x04 */ float unk4;
+    /* 0x08 */ float unk8;
+    /* 0x0C */ float unkC;
+    /* 0x10 */ float unk10;
+    /* 0x14 */ float unk14;
+    /* 0x18 */ float unk18;
+    /* 0x1C */ float unk1C;
+    /* 0x20 */ float unk20;
+    /* 0x24 */ char pad24[0x10];
+} Unk09A4F060_0_30;
+
+/* returned by the virtual function 0xB0 */
+typedef struct Unk09A4F060_0_34 {
+    /* 0x00 */ int unk0;
+    /* 0x04 */ int unk4;
+    /* 0x08 */ int unk8;
+    /* 0x0C */ int unkC;
+    /* 0x10 */ char unk10[0x10];
+} Unk09A4F060_0_34;
+
+/* returned by the virtual function 0xB8 */
+typedef struct Unk09A4F060_0_38 {
+    /* 0x00 */ int unk0;
+    /* 0x04 */ char pad4[0xC];
+    /* 0x10 */ float unk10[4];
+    /* 0x20 */ float unk20[4];
+    /* 0x30 */ int unk30;
+    /* 0x34 */ char pad34[0xC];
+} Unk09A4F060_0_38;
+
+typedef struct Unk09A4F060_0_28 {
+    /* 0x00 */ unsigned char unk0[3][4]; /* three flags: bits 0 and 1 of the first byte */
+    /* 0x0C */ Unk09A4F060_0_C *unkC;
+    /* 0x10 */ Unk09A4F060_0_10 *unk10;
+    /* 0x14 */ short unk14[10]; /* -1: none */
+    /* 0x28 */ Unk09A4F060_0_28_28 *unk28; /* returned by func_088CC478 */
+    /* 0x2C */ char *unk2C; /* elements of 0x20, returned by func_088CC4A8 */
+    /* 0x30 */ Unk09A4F060_0_30 *unk30;
+    /* 0x34 */ Unk09A4F060_0_34 *unk34;
+    /* 0x38 */ Unk09A4F060_0_38 *unk38;
+    /* 0x3C */ unsigned char unk3C;
+    /* 0x3D */ unsigned char unk3D; /* number of elements of unk30 */
+    /* 0x3E */ signed char unk3E; /* number of elements of unk10 */
+    /* 0x3F */ unsigned char unk3F; /* number of elements of unk34 */
+    /* 0x40 */ unsigned char unk40; /* number of elements of unk38 */
+} Unk09A4F060_0_28;
+
+/* one drawing step of func_088C7914 and func_088C7CDC */
+typedef struct Unk09A4F060_0_48_4 {
+    /* 0x0 */ unsigned char unk0; /* kind: selects the virtual function 0x54 to 0x98 */
+    /* 0x1 */ unsigned char unk1;
+    /* 0x2 */ unsigned char unk2;
+    /* 0x3 */ unsigned char unk3;
+    /* 0x4 */ int unk4;
+} Unk09A4F060_0_48_4;
+
+/* the drawing steps of the two models, returned by the virtual function 0x48 */
+typedef struct Unk09A4F060_0_48 {
+    /* 0x0 */ short unk0;
+    /* 0x2 */ short unk2;
+    /* 0x4 */ Unk09A4F060_0_48_4 *unk4;
+    /* 0x8 */ Unk09A4F060_0_48_4 *unk8;
+} Unk09A4F060_0_48;
+
+/* object with the virtual table D_089BAB28 */
+typedef struct Unk09A4F060_0_80 {
+    /* 0x000 */ char *unk0;
+    /* 0x004 */ char pad4[0x10C];
+    /* 0x110 */ int unk110[4];
+    /* 0x120 */ short unk120;
+    /* 0x122 */ short unk122;
+    /* 0x124 */ char pad124[4];
+    /* 0x128 */ signed char unk128[4];
+    /* 0x12C */ char pad12C[4];
+    /* 0x130 */ short unk130[4];
+    /* 0x138 */ short unk138[4];
+} Unk09A4F060_0_80;
+
+/* corner of a rectangle drawn on the screen */
+typedef struct Unk09A4F060_0_3E4 {
+    /* 0x0 */ unsigned int unk0; /* color */
+    /* 0x4 */ short unk4;
+    /* 0x6 */ short unk6;
+    /* 0x8 */ short unk8;
+} Unk09A4F060_0_3E4;
+
+/* The area of the map: constructor func_088C7814, virtual table D_089BACDC,
+ * from which the prototypes are read; each area derives its own class from it
+ * (its data after unk450 is unknown). C units see the table as a pointer. */
+typedef struct Unk09A4F060_0 {
+#ifdef __cplusplus
+    virtual void vfunc_08(int);
+    virtual void vfunc_0C();
+    virtual void vfunc_10();
+    virtual void vfunc_14();
+    virtual void vfunc_18();
+    virtual void vfunc_1C();
+    virtual void vfunc_20();
+    virtual void vfunc_24();
+    virtual Unk09A4F060_0_28 *vfunc_28();
+    virtual Unk09A4F060_0_30 *vfunc_2C(int);
+    virtual signed char vfunc_30(int);
+    virtual Unk09A4F060_0_28_28 *vfunc_34();
+    virtual int vfunc_38();
+    virtual char *vfunc_3C(unsigned char);
+    virtual int vfunc_40();
+    virtual char *vfunc_44();
+    virtual Unk09A4F060_0_48 *vfunc_48();
+    virtual void vfunc_4C();
+    virtual void vfunc_50();
+    virtual void vfunc_54(char *, int, unsigned char);
+    virtual void vfunc_58(char *, int, unsigned char);
+    virtual void vfunc_5C(char *, int, unsigned char);
+    virtual void vfunc_60(char *, int, unsigned char);
+    virtual void vfunc_64(char *, int, unsigned char);
+    virtual void vfunc_68(char *, int, unsigned char);
+    virtual void vfunc_6C(char *, int, unsigned char);
+    virtual void vfunc_70(char *, int, unsigned char);
+    virtual void vfunc_74(char *, int, unsigned char);
+    virtual void vfunc_78(char *, int, unsigned char);
+    virtual void vfunc_7C(char *, int, unsigned char);
+    virtual void vfunc_80(char *, int, unsigned char);
+    virtual void vfunc_84(char *, int, unsigned char);
+    virtual void vfunc_88(char *, int);
+    virtual void vfunc_8C(char *, int, unsigned char);
+    virtual void vfunc_90(char *, int, unsigned char);
+    virtual void vfunc_94(char *, int, unsigned char);
+    virtual void vfunc_98(char *, int);
+    virtual void vfunc_9C();
+    virtual unsigned char vfunc_A0();
+    virtual unsigned char vfunc_A4();
+    virtual int vfunc_A8();
+    virtual int vfunc_AC();
+    virtual Unk09A4F060_0_34 *vfunc_B0();
+    virtual unsigned char vfunc_B4();
+    virtual Unk09A4F060_0_38 *vfunc_B8();
+#else
+    /* 0x000 */ char *vt;
+#endif
+    /* 0x004 */ int unk4;
+    /* 0x008 */ char pad8[8];
+    /* 0x010 */ float unk10[16]; /* matrix */
+    /* 0x050 */ char unk50[0x20]; /* first model, with the object after unk70 */
+    /* 0x070 */ char unk70[0x10]; /* textures */
+    /* 0x080 */ Unk09A4F060_0_80 unk80;
+    /* 0x1C0 */ unsigned short unk1C0;
+    /* 0x1C2 */ unsigned short unk1C2;
+    /* 0x1C4 */ char pad1C4[0xC];
+    /* 0x1D0 */ char unk1D0[0x20]; /* second model, with the object after it */
+    /* 0x1F0 */ Unk09A4F060_0_80 unk1F0;
+    /* 0x330 */ unsigned char unk330;
+    /* 0x331 */ char pad331[3];
+    /* 0x334 */ float unk334[3][3][3];
+    /* 0x3A0 */ short unk3A0;
+    /* 0x3A2 */ short unk3A2;
+    /* 0x3A4 */ float unk3A4[3];
+    /* 0x3B0 */ short unk3B0;
+    /* 0x3B2 */ short unk3B2;
+    /* 0x3B4 */ int unk3B4[8]; /* colors */
+    /* 0x3D4 */ unsigned char unk3D4;
+    /* 0x3D5 */ char pad3D5[3];
+    /* 0x3D8 */ int unk3D8[3]; /* pointer to member function */
+    /* 0x3E4 */ Unk09A4F060_0_3E4 unk3E4[4];
+    /* 0x414 */ Unk09A4F060_0_3E4 unk414[4];
+    /* 0x444 */ int unk444;
+    /* 0x448 */ float unk448;
+    /* 0x44C */ float unk44C;
+    /* 0x450 */ float unk450;
+} Unk09A4F060_0;
+
 typedef struct Unk09A4F060 {
-    /* 0x0 */ char *unk0; /* C++ object of the area, NULL before it is loaded */
+    /* 0x0 */ Unk09A4F060_0 *unk0; /* C++ object of the area, NULL before it is loaded */
     /* 0x4 */ Unk09A4F060_4 unk4[20];
     /* 0x284 */ int unk284; /* index in D_09CE4708 and D_09CE4808 */
     /* 0x288 */ unsigned short unk288; /* area, index in D_09CE4848 */

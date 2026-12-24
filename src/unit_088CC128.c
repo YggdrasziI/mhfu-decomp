@@ -7,15 +7,17 @@
  * 0x44C) and returns the stream position after them.
  */
 
+#include "unk_stage.h"
+
 typedef int s32;
 
 extern void memcpy(void *, void *, s32);
 
-char *func_088CC128(char *arg0, char *arg1) {
+char *func_088CC128(Unk09A4F060_0 *arg0, char *arg1) {
     s32 *p = (s32 *) arg1;
 
-    memcpy(arg0 + 0x450, p++, 4);
-    memcpy(arg0 + 0x448, p++, 4);
-    memcpy(arg0 + 0x44C, p++, 4);
+    memcpy((char *)arg0 + 0x450, p++, 4);
+    memcpy((char *)arg0 + 0x448, p++, 4);
+    memcpy((char *)arg0 + 0x44C, p++, 4);
     return (char *) p;
 }

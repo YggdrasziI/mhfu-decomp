@@ -35,12 +35,6 @@ typedef struct Actor {
     /* 0x504 */ s16 unk504;
 } Actor;
 
-struct VObj {
-    virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14();
-    virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24();
-    virtual char *vfunc_28();
-};
-
 static inline void vec_normalize(Vec *v) {
     asm {
         lv.q C000, 0(v)
@@ -182,7 +176,7 @@ extern Unk09A4F060 *D_09A4F060;
 extern void func_09ABD108_lobby_task(Actor *, s32, s32, s32, s32);
 
 void func_09AC8E48_lobby_task(Actor *self) {
-    f32 *e = (f32 *)PTR(((VObj *)D_09A4F060->unk0)->vfunc_28(), 0x10);
+    f32 *e = (f32 *)PTR(D_09A4F060->unk0->vfunc_28(), 0x10);
     Vec to;
 
     switch (self->unk1D5) {

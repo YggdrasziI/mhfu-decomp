@@ -3,6 +3,8 @@
  * Bounds (hypothesis): 1 function between other units.
  */
 
+#include "unk_stage.h"
+
 /* func_088CAF54
  *
  * C++: virtual call through $t9 (vtable slot 0x1C). Resets the halfword
@@ -15,20 +17,15 @@ typedef int s32;
 typedef float f32;
 typedef struct F3 { f32 v[3]; } F3;
 
-typedef struct Obj {
-    virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual void vfunc_18();
-    virtual void vfunc_1C();
-} Obj;
-
 extern "C" {
 
 extern f32 D_089B5370[2];
 extern f32 D_089B5378;
 extern f32 D_089B537C;
 extern s32 __ptmf_test(f32 *);
-extern void func_088CB364(Obj *);
+extern void func_088CB364(Unk09A4F060_0 *);
 
-void func_088CAF54(Obj *arg0) {
+void func_088CAF54(Unk09A4F060_0 *arg0) {
     char *p = (char *)arg0;
     F3 sp14;
 

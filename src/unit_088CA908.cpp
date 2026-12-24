@@ -5,13 +5,17 @@
  * C++: the code only matches when compiled as C++.
  */
 
+#include "unk_stage.h"
+
 typedef struct P3D8 { char pad[0x3D8]; void (P3D8::*pmf)(); } P3D8;
 
 extern "C" {
 
-void func_088CA908(P3D8 *arg0) {
-    if (arg0->pmf) {
-        (arg0->*arg0->pmf)();
+void func_088CA908(Unk09A4F060_0 *arg0) {
+    P3D8 *self = (P3D8 *)arg0;
+
+    if (self->pmf) {
+        (self->*self->pmf)();
     }
 }
 

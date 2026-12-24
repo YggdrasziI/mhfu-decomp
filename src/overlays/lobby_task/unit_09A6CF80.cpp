@@ -41,17 +41,6 @@ struct Mgr {
     virtual s32 v38();
 };
 
-struct Work {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-};
-
 extern "C" {
 
 extern char *D_089CC01C;
@@ -82,7 +71,7 @@ extern void func_088C6A3C(Unk09A4F060 *);
 extern u16 func_088C6AF8(Unk09A4F060 *);
 extern void func_088C6B84(Unk09A4F060 *);
 extern void func_088C6DF8(Unk09A4F060 *, char *, s32);
-extern void func_088CAB98(char *);
+extern void func_088CAB98(Unk09A4F060_0 *);
 extern void func_088DDBD8(char *, s32, u16, s32);
 extern s32 func_088DDF10(char *, s32);
 extern s32 func_09A78B38_lobby_task(char *);
@@ -169,7 +158,7 @@ extern "C" void func_09A6CF80_lobby_task(char *arg0) {
         func_088C6DF8(D_09A4F060, (*(u16 *)(D_09A4F0D0 + 0) & 2) ? *(char **)(D_09A4F0D0 + 4) : 0, flag);
         func_088CAB98(D_09A4F060->unk0);
         func_088C349C(D_09A4F060);
-        (((Work *)D_09A4F060->unk0))->v24();
+        D_09A4F060->unk0->vfunc_24();
         func_08860A04(D_08A62C58, id);
         STATE(arg0)++;
     }

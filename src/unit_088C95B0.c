@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between other units.
  */
+#include "unk_stage.h"
 #include "unk_game.h"
 
 /* func_088C95B0: VFPU identity matrix (asm block) with a translation. */
@@ -36,7 +37,7 @@ static inline void mtx_identity(float *m) {
     }
 }
 
-void func_088C95B0(char *arg0, char *arg1, Box *arg2, s32 arg3) {
+void func_088C95B0(Unk09A4F060_0 *arg0, char *arg1, Box *arg2, s32 arg3) {
     float m[16];
     Ent *c;
     float x, y, z;
@@ -57,6 +58,6 @@ void func_088C95B0(char *arg0, char *arg1, Box *arg2, s32 arg3) {
     m[13] = y;
     m[14] = z;
     func_08862354((char *)m, arg1 + 0x10);
-    func_0886171C(arg1, 0, arg0 + 0x70, arg3);
-    func_08862354(arg0 + 0x10, arg1 + 0x10);
+    func_0886171C(arg1, 0, arg0->unk70, arg3);
+    func_08862354((char *)arg0->unk10, arg1 + 0x10);
 }

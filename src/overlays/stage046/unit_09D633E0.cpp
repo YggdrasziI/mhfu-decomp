@@ -22,16 +22,6 @@ typedef struct Vec {
     f32 x, y, z, w;
 } Vec;
 
-typedef struct Info {
-    char pad0[0x26];
-    s16 unk26;
-} Info;
-
-typedef struct Mgr {
-    virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24();
-    virtual Info *vfunc_28();
-} Mgr;
-
 typedef struct Obj {
     char pad0[0x1C0];
     u16 unk1C0;
@@ -89,7 +79,7 @@ void func_09D633E0_stage046(Obj *arg0) {
             if (((D_089CC438->unk1C + i * 32) & 0x7F) == 0) {
                 vec_set(a, D_09D64CB0_stage046[i].x, D_09D64CB0_stage046[i].y + 65.0f, D_09D64CB0_stage046[i].z, 0.0f);
                 vec_set(b, 64.0f, 64.0f, 64.0f, 0.0f);
-                func_088C5764(D_09A4F060, 5, ((Mgr *)D_09A4F060->unk0)->vfunc_28()->unk26, a, b);
+                func_088C5764(D_09A4F060, 5, D_09A4F060->unk0->vfunc_28()->unk14[9], a, b);
             }
         }
     } while (++i < n);

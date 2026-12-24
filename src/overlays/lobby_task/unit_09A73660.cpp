@@ -27,25 +27,6 @@ struct C {
 };
 typedef void (C::*PMF)();
 
-struct VObj {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual void v34();
-    virtual void v38();
-    virtual char *v3C(u8);
-    virtual s32 v40();
-    virtual char *v44();
-};
-
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern char *D_089CC01C;
@@ -198,7 +179,7 @@ extern "C" void func_09A73660_lobby_task(char *arg0) {
                 }
             }
             func_08813DAC(D_089CBBE4);
-            ((VObj *)D_09A4F060->unk0)->v24();
+            D_09A4F060->unk0->vfunc_24();
             D_09A4F060->unkA3E9 = 1;
             if (found == 1) {
                 STATE(arg0) = 10;
@@ -246,6 +227,6 @@ extern "C" void func_09A73660_lobby_task(char *arg0) {
         if (STATE(arg0) == 3) {
             func_08834304(D_089CBBEC);
         }
-        *(s32 *)(D_09A4F060->unk0 + 0x4) &= ~2;
+        D_09A4F060->unk0->unk4 &= ~2;
     }
 }

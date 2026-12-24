@@ -7,6 +7,8 @@
  * two distances and the colour at +0x448 of the object.
  */
 
+#include "unk_stage.h"
+
 typedef unsigned char u8;
 typedef int s32;
 typedef unsigned int u32;
@@ -24,7 +26,7 @@ extern f32 *D_08A62C40;
 extern s32 func_0884C89C(s32, u8);
 extern void func_0884C914(s32);
 
-void func_088CAB98(char *arg0) {
+void func_088CAB98(Unk09A4F060_0 *arg0) {
     Fog *fog;
     f32 scale;
     f32 color;
@@ -33,7 +35,7 @@ void func_088CAB98(char *arg0) {
     f32 dist;
     f32 inv;
 
-    fog = (Fog *)(arg0 + 0x448);
+    fog = (Fog *)((char *)arg0 + 0x448);
     if (func_0884C89C(D_089CBFFC, 1) == 0) {
         return;
     }

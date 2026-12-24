@@ -18,20 +18,6 @@ typedef float f32;
 typedef struct Vec { f32 x, z, w; s32 pad; } Vec;
 
 typedef struct Mat { u8 lo : 5; u8 b5 : 1; u8 hi : 2; char pad[3]; } Mat;
-typedef struct Info { char pad[0xC]; Mat *tbl; } Info;
-
-struct Store {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-    virtual Info *vfunc_28();
-};
-
 typedef struct Plane {
     u8 id;
     char pad01[3];
@@ -76,7 +62,7 @@ s32 func_09C397D8_game_sub(char *arg0, f32 *out, f32 *pos) {
                 }
                 if ((s32)(cnt > 0) == 1) {
                     f32 h = -(e->f28 * pos[0] + e->f30 * pos[2] + e->f34) / e->f2C;
-                    Mat *t = ((Store *)D_09A4F060->unk0)->vfunc_28()->tbl;
+                    Mat *t = (Mat *)D_09A4F060->unk0->vfunc_28()->unkC;
                     if (t[e->id].b5) {
                         *out = h;
                         found = 1;

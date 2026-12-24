@@ -30,25 +30,6 @@ struct C {
 };
 typedef void (C::*PMF)();
 
-struct VObj {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual void v34();
-    virtual void v38();
-    virtual char *v3C(u8);
-    virtual s32 v40();
-    virtual char *v44();
-};
-
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern char *D_089CC01C;
@@ -197,12 +178,12 @@ extern "C" void func_09A74DF0_lobby_task(char *arg0) {
         }
         break;
     case 0x97: {
-        VObj *list = (VObj *)D_09A4F060->unk0;
+        Unk09A4F060_0 *list = D_09A4F060->unk0;
         s32 n = D_089CC438->unk4A0.unk69D98.unk1;
         s32 i;
 
-        for (i = 0; i < list->v40() && i < n + 1; i++) {
-            func_09C94810(list->v44() + i * 0x20, list->v3C(i));
+        for (i = 0; i < list->vfunc_40() && i < n + 1; i++) {
+            func_09C94810(list->vfunc_44() + i * 0x20, list->vfunc_3C(i));
         }
         func_09C9A010(pl);
         func_09C57BA0(pl, 1);

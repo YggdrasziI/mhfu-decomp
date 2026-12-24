@@ -6,7 +6,7 @@
 #pragma optimize_for_size off
 /* func_09C38AA8_game_sub (game_sub.ovl, ULES01213)
  *
- * C++: virtual call 0x28 on (Store *)D_09A4F060->unk0, record copies member by member.
+ * C++: virtual call 0x28 on D_09A4F060->unk0, record copies member by member.
  * VFPU code in asm blocks. Structure and member names are hypotheses read
  * from the code. Optimized for speed (loops tested at the bottom behind a
  * guard). Buf is 16-byte aligned (stack layout); Rec ends with one byte and
@@ -90,11 +90,6 @@ typedef struct Ctx2 {
     char pad210[0x68];
     u32 unk278;
 } Ctx2;
-
-struct Store {
-    virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24();
-    virtual u8 *vfunc_28();
-};
 
 extern "C" {
 
@@ -340,7 +335,7 @@ void func_09C38AA8_game_sub(Ctx *arg0, Vec *arg1, Vec *arg2, f32 f, u16 mask2, C
             ang = (u16)((u16)((u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-v.z, v.x) / 6.2831855f) + 0x4000) - arg4->unk1F4);
             rec->flags = 1;
             b = ent[0];
-            if (((Store *)D_09A4F060->unk0)->vfunc_28()[b * 4] & 1) {
+            if (D_09A4F060->unk0->vfunc_28()->unk0[b][0] & 1) {
                 hit = 1;
                 rec->flags |= 2;
             }

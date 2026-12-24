@@ -3,6 +3,8 @@
  * Bounds (hypothesis): 1 function between other units.
  */
 
+#include "unk_stage.h"
+
 /* func_088C83F0: VFPU asm blocks (notes/COMPILER.md, "VFPU in asm blocks"). */
 
 typedef unsigned short u16;
@@ -102,7 +104,7 @@ typedef struct {
 extern void func_08862354(float *, char *);
 extern void func_0886171C(char *, s32, char *, s32);
 
-void func_088C83F0(char *a, char *b, Rot *r, s32 d) {
+void func_088C83F0(Unk09A4F060_0 *a, char *b, Rot *r, s32 d) {
     struct {
         float m[12] __attribute__((aligned(16)));
         struct { f32 x, y, z; } t;
@@ -123,6 +125,6 @@ void func_088C83F0(char *a, char *b, Rot *r, s32 d) {
         rot_z(s.m, r->angle);
     }
     func_08862354(s.m, b + 0x10);
-    func_0886171C(b, 0, a + 0x70, d);
-    func_08862354((float *)(a + 0x10), b + 0x10);
+    func_0886171C(b, 0, a->unk70, d);
+    func_08862354(a->unk10, b + 0x10);
 }

@@ -126,7 +126,7 @@ void func_09CBB178_game_sub(Obj *obj) {
     u8 flag;
     Mtx *cam;
 
-    p = D_09A4F060->unk0;
+    p = (char *)D_09A4F060->unk0;
     vec_set(&v, *(f32 *)(p + 0x3A4), *(f32 *)(p + 0x3A8), *(f32 *)(p + 0x3AC), 0.0f);
     flag = func_09CBB388_game_sub(obj, &v);
     pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);

@@ -3,5 +3,7 @@
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
 
+#include "unk_stage.h"
+
 void func_088CA2D8(void) {
 }

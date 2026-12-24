@@ -1,7 +1,7 @@
 /* unit_09AA7480: 0x09AA7480-0x09AA826C, overlay game_task.ovl (ULES01213)
  *
  * Bounds (hypothesis): one function, func_09AA7480_game_task.
- * C++ for the virtual call (slot 0xA0) on (VA0 *)D_09A4F060->unk0.
+ * C++ for the virtual call (slot 0xA0) on D_09A4F060->unk0.
  */
 #include "unk_stage.h"
 #include "unk_main.h"
@@ -14,8 +14,6 @@ typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
-
-struct VA0 {virtual s32 v08(); virtual s32 v0C(); virtual s32 v10(); virtual s32 v14(); virtual s32 v18(); virtual s32 v1C(); virtual s32 v20(); virtual s32 v24(); virtual s32 v28(); virtual s32 v2C(); virtual s32 v30(); virtual s32 v34(); virtual s32 v38(); virtual s32 v3C(); virtual s32 v40(); virtual s32 v44(); virtual s32 v48(); virtual s32 v4C(); virtual s32 v50(); virtual s32 v54(); virtual s32 v58(); virtual s32 v5C(); virtual s32 v60(); virtual s32 v64(); virtual s32 v68(); virtual s32 v6C(); virtual s32 v70(); virtual s32 v74(); virtual s32 v78(); virtual s32 v7C(); virtual s32 v80(); virtual s32 v84(); virtual s32 v88(); virtual s32 v8C(); virtual s32 v90(); virtual s32 v94(); virtual s32 v98(); virtual s32 v9C(); virtual s32 vA0(); };
 
 struct Obj {
     s32 vt;
@@ -372,7 +370,7 @@ void func_09AA7480_game_task(Obj *p, s32 a1) {
         }
         break;
     case 0x9A:
-        if ((u8)((VA0 *)D_09A4F060->unk0)->vA0() == 1) {
+        if ((u8)D_09A4F060->unk0->vfunc_A0() == 1) {
             if (p->f280 == 1) {
                 func_09A67778_game_task(p, 0, 0x66, 0);
             } else {
