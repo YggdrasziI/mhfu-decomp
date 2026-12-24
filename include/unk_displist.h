@@ -127,7 +127,7 @@ extern void func_08907908(int w, int h, u32 disp, int fbw);
 extern void func_0890797C(u32 addr, int zbw);
 extern void func_089079D0(int s);
 extern void func_08907A28(int s);
-extern int func_08907A84(int prim, u32 vtype, int n, u32 idx, u32 vtx);
+extern void func_08907A84(int prim, u32 vtype, int n, const void *idx, const void *vtx);
 extern void func_08907B54(u32 a);
 extern void func_08907B64(int a);
 extern void func_08907B74(int a);

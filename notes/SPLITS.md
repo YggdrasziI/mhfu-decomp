@@ -291,8 +291,7 @@ types in `include/unk_displist.h`).
   `& 0xFFFFFF`, `func_08907CAC`, `func_0890797C` and `func_08907790` are then identical.
   So are `func_08907EF8` and `func_08907E3C`, which match with 1.3.1 through a
   bit-field store or a builtin. `func_08907FE0` is not (registers), so the corrected copy
-  may differ from the real compiler. `func_089073F4` is one branch and the register
-  numbers away.
+  may differ from the real compiler.
 - `func_08907E3C` and `func_089087EC` match with 1.3.1 as it is (2026-12-23), with the
   bit-field store of `$zero`: the two `clz` before the list pointer is read; the first
   parameter of the callback a `u16`.
@@ -313,9 +312,15 @@ types in `include/unk_displist.h`).
   The jump tables (0x08932FAC, 0x08932FD4) and the constant 1.0 at 0x08932FA0 are the
   `.rodata` of the units; what uses the two floats at 0x08932FA4 is not known.
   `src/gcc3` takes `-fno-merge-constants` for that, as `src/gcc3_o2` does.
-- Not matching yet: `func_08907A84`, `func_089073F4`, `func_08908640` (bit clearing);
-  `func_08908598` (the two stores come too late), `func_089088A0` (the place of one
-  instruction and its register).
+- `func_08907A84`, `func_089073F4` and `func_08908640` match since 2026-12-24, with the
+  corrected copy. The words are written where they are used, inside each `if`: the
+  scheduler of this GCC moves their computation above the branches (`-fsched-interblock`),
+  so instructions found before a branch do not mean locals computed in advance. The
+  index and vertex addresses are pointers: a pointer test is predicted true, which
+  chooses the instruction of the branch's delay slot.
+- Not matching yet: `func_08908598` (the two stores come too late), `func_089088A0` (the
+  place of one instruction and its register), `func_08908244` (all the instructions, five
+  registers exchanged; with its two helpers inlined).
 - `-mext` does not help the C library: at `-O2`, the probes `lib_stdio.c`,
   `lib_leaf.c`, `lib_blocks.c` and `lib_sdk.c` give the same matches with and without
   it; `-O3 -mext` and `-Os -mext` add none.
