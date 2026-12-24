@@ -2,25 +2,26 @@
  *
  * Bounds (hypothesis): one function, func_09A63988_game_task.
  */
+#include "unk_parts.h"
 #include "unk_sound.h"
 
 typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern char *D_09A4F06C;
+extern Unk09A4F06C *D_09A4F06C;
 extern Unk08A62D90 *D_08A62D90;
 
-extern s32 func_088CDC8C(char *arg0);
+extern s32 func_088CDC8C(Unk09A4F06C *arg0);
 extern void func_08886098(Unk08A62D90 *o, u8 v);
 extern void func_09A647C0_game_task(Unk08A62D90 *);
 extern void func_09A648E0_game_task(Unk08A62D90 *, u16);
 
 void func_09A63988_game_task(s32 arg0) {
-    char *p = D_09A4F06C;
+    Unk09A4F06C *p = D_09A4F06C;
     u16 r;
 
-    if (*(s32 *)(p + 0x88) == 0) {
+    if (p->unk88 == 0) {
         func_09A647C0_game_task(D_08A62D90);
         func_08886098(D_08A62D90, 0);
         return;

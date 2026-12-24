@@ -1,6 +1,7 @@
 /* unit_09A6D818: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6D818_arcade_task.
  */
+#include "unk_parts.h"
 #include "unk_sound.h"
 #include "unk_net.h"
 #include "unk_main.h"
@@ -22,7 +23,7 @@ typedef void (C::*PMF)();
 
 extern "C" {
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_09A1FDDC;
+extern Unk09A1FDDC *D_09A1FDDC;
 extern Unk09A0B544 *D_09A0B544;
 extern char *D_09CFBC28;
 extern char *D_089CC01C;
@@ -59,7 +60,7 @@ extern "C" s32 func_09A6D818_arcade_task(char *arg0) {
 
     func_09A6D7A8_arcade_task();
     if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) != 0) {
-        if (*(u8 *)(D_09A1FDDC + 0xD) != 0 || sceWlanGetSwitchState() != 1) {
+        if (D_09A1FDDC->unkD != 0 || sceWlanGetSwitchState() != 1) {
             D_09A0B544->unk1AFC = 1;
         }
         if (D_09A0B544->unk1AFC != 0 || (s32)((D_09A0B544->unk12C4 & 0x8000) != 0) != 0) {

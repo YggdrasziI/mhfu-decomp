@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between two functions still in assembly.
  * Its jump table (0x08932380-0x089323B0) is linked from this unit.
  */
+#include "unk_parts.h"
 #include "unk_files.h"
 #include "unk_player.h"
 #include "unk_sound.h"
@@ -20,20 +21,20 @@ extern Unk09A4F0D0 *D_09A4F0D0;
 extern void func_08886098(Unk08A62D90 *o, u8 v);
 extern void func_0884FAC4(s32, s32);
 extern void func_08882F58(Unk08A62D8C *, s32);
-extern void func_088CDDAC(char *);
+extern void func_088CDDAC(Unk09A4F06C *);
 extern void func_088DCDEC(Unk09A4F0C4 *);
 extern void func_09A64E90(Unk08A62D90 *);
 extern int func_09A64E48(Unk08A62D90 *, s32);
 
-s32 func_088CD804(char *arg0, char *arg1) {
+s32 func_088CD804(Unk09A4F06C *arg0, Unk09A4F06C_4 *arg1) {
     func_08886098(D_08A62D90, 0);
-    *(s32 *)(arg0 + 0x88) = 0;
+    arg0->unk88 = 0;
     D_089CC438->unk422 = 0;
-    func_0884FAC4((s32) (char *)D_089CC438, *(u16 *)*(char **)(arg1 + 0x1C));
+    func_0884FAC4((s32) (char *)D_089CC438, arg1->unk1C->unk0);
     if (D_089CC438->unk480 != 0) {
         return 1;
     }
-    switch (*(u8 *)(*(char **)(arg1 + 0x1C) + 6)) {
+    switch (arg1->unk1C->unk6) {
     case 1:
         func_08882F58(D_08A62D8C, 0);
         func_09A64E90(D_08A62D90);
@@ -46,7 +47,7 @@ s32 func_088CD804(char *arg0, char *arg1) {
         func_09A64E48(D_08A62D90, 1);
         break;
     case 11:
-        if (*(u8 *)(arg0 + 0x99) == 0) {
+        if (arg0->unk99 == 0) {
             func_08882F58(D_08A62D8C, 0);
             if (D_089CC438->unk480 == 0 &&
                 ((D_09A4F0D0->unk0[42].unk0 & 2) ? D_09A4F0D0->unk0[42].unk4 : 0) != 0) {

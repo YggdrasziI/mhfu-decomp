@@ -1,6 +1,7 @@
 /* unit_09A6DA80: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6DA80_arcade_task.
  */
+#include "unk_parts.h"
 #include "unk_sound.h"
 #include "unk_net.h"
 #include "unk_main.h"
@@ -37,21 +38,21 @@ struct Task {
 
 extern "C" {
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_08A62C60;
+extern Unk08A62C60 *D_08A62C60;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk089CC438 *D_089CC438;
 extern Task *D_089CC434;
 extern s32 D_09A0B540;
 extern Unk09A0B544 *D_09A0B544;
-extern char *D_09A1FDDC;
+extern Unk09A1FDDC *D_09A1FDDC;
 extern Unk09A44C60 *D_09A44C60;
 extern char *D_09CFBC28;
 
 extern void func_08850FB8(Unk089CC438 *);
 extern u16 func_0884FB6C(Unk089CC438 *);
 extern void func_08898948(Unk09A0B544 *);
-extern void func_088ADE7C(char *);
-extern s32 func_088ADEAC(char *);
+extern void func_088ADE7C(Unk09A1FDDC *);
+extern s32 func_088ADEAC(Unk09A1FDDC *);
 extern void func_088906DC(Unk08A631A0 *);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_08898748(s32, s32);
@@ -79,7 +80,7 @@ extern "C" void func_09A6DA80_arcade_task(char *arg0) {
     case 0:
         *(s8 *)(arg0 + 0x8D) = 1;
     case 1:
-        if (*(u8 *)(D_08A62C60 + 0x74) != 0) {
+        if (D_08A62C60->unk74 != 0) {
             break;
         }
         if (D_09A44C60->unk970 | D_09A44C60->unk971) {

@@ -9,6 +9,7 @@
  *
  * Matching (100 %).
  */
+#include "unk_parts.h"
 #include "unk_sound.h"
 #include "unk_stage.h"
 #include "unk_game.h"
@@ -38,9 +39,9 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F060 *D_09A4F060;
-extern s32 D_09A4F06C;
+extern Unk09A4F06C *D_09A4F06C;
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
-extern s32 func_088CDEDC(s32, s32, s32);
+extern s32 func_088CDEDC(Unk09A4F06C *, s32, s32);
 extern s32 func_088855C4(Unk08A62D8C *, s32, s32, s32);
 extern void func_08885494(Unk08A62D8C *, s32, s32, s32, s32);
 extern void func_08884748(Unk08A62D8C *, s32, s32, s32, s32, char *, s32, s32, s32);

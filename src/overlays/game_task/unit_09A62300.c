@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A62300_game_task.
  */
+#include "unk_parts.h"
 #include "unk_models.h"
 #include "unk_files.h"
 #include "unk_player.h"
@@ -16,7 +17,7 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern char *D_09A4F06C;
+extern Unk09A4F06C *D_09A4F06C;
 extern char *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
@@ -31,7 +32,7 @@ extern s32 D_089CBBE0;
 extern char *D_089CC434;
 
 extern void func_09A62640_game_task(char *);
-extern void func_088CD230(char *);
+extern void func_088CD230(Unk09A4F06C *);
 extern void func_088807CC(Unk08A62D8C *, u16);
 extern void func_088C349C(Unk09A4F060 *);
 extern void func_088C7064(Unk09A4F060 *);
@@ -126,7 +127,7 @@ void func_09A62300_game_task(char *p)
         func_088DD91C(D_09A4F0D0);
         func_08812264(D_089CBBE0, 0x2B);
         D_089CC438->unk422 = 0;
-        *(s32 *)(D_09A4F06C + 0x88) = 0;
+        D_09A4F06C->unk88 = 0;
         D_089CC438->unk6AF14 &= ~0x200;
         *(s32 *)(p + 0x34) += 1;
         break;

@@ -3,6 +3,7 @@
  * Owns the jump table jtbl_09B0E740 (6 words).
  * Owns the pointer to member at 0x09B036C0 ({0, -1, func_09A71338_lobby_task}).
  */
+#include "unk_parts.h"
 #include "unk_net.h"
 #include "unk_main.h"
 
@@ -23,14 +24,14 @@ typedef void (C::*PMF)();
 extern "C" {
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A0B544 *D_09A0B544;
-extern char *D_09A1FDDC;
+extern Unk09A1FDDC *D_09A1FDDC;
 
 extern void func_088906DC(Unk08A631A0 *);
 extern void func_08898948(Unk09A0B544 *);
 extern void func_08899938(Unk09A0B544 *);
 extern void func_08899B94(Unk09A0B544 *);
-extern void func_088ADE7C(char *);
-extern s32 func_088ADEAC(char *);
+extern void func_088ADE7C(Unk09A1FDDC *);
+extern s32 func_088ADEAC(Unk09A1FDDC *);
 extern void func_09A6C180_lobby_task(char *);
 }
 

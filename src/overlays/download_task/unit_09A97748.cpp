@@ -3,6 +3,7 @@
  *
  * Services the page browser asks of the game: memory, sounds, save data.
  */
+#include "unk_parts.h"
 #include "unk_sound.h"
 #include "unk_main.h"
 #include "unk_save.h"
@@ -47,7 +48,7 @@ extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A62D94 *D_08A62D94;
 extern Unk08A631A0 *D_08A631A0;
 extern s32 D_09A0B540;
-extern char *D_09A1FDDC;
+extern Unk09A1FDDC *D_09A1FDDC;
 extern Unk09A44C60 *D_09A44C60;
 extern s32 D_09BA4CF0_download_task;
 extern s32 D_09BA4CF8_download_task[];
@@ -244,7 +245,7 @@ void func_09A97748_download_task(s32 service, void *arg) {
         *(s32 *)arg = D_09A44C60->unk94C->unk20;
         break;
     case 0x26:
-        if (*(u8 *)(D_09A1FDDC + 0xD) != 0) {
+        if (D_09A1FDDC->unkD != 0) {
             *(s32 *)arg = 0;
         } else {
             *(s32 *)arg = 1;

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_parts.h"
 #include "unk_sound.h"
 #include "unk_main.h"
 #include "unk_quest.h"
@@ -34,13 +35,13 @@ extern Unk089CC438 *D_089CC438;
 extern u16 D_089AC5B2;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A62D8C *D_08A62D8C;
-extern s32 D_09A1DAEC;
+extern Unk09A1DAEC *D_09A1DAEC;
 
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern u8 func_088307BC(Unk089CBBEC *, char *);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
-extern void func_088AB514(s32, s32, Msg *);
+extern void func_088AB514(Unk09A1DAEC *, s32, Msg *);
 
 void func_0886B918(Unk08A62C7C *arg0) {
     Ent *e;

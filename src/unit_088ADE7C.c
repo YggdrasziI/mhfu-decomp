@@ -2,14 +2,15 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_parts.h"
 
 typedef signed char s8;
 typedef int s32;
 
 extern void func_088ACD38(void);
 
-void func_088ADE7C(char *arg0) {
+void func_088ADE7C(Unk09A1FDDC *arg0) {
     func_088ACD38();
-    *(s32 *)(arg0 + 8) = 0;
-    *(s8 *)(arg0 + 0xC) = 1;
+    arg0->unk8 = 0;
+    arg0->unkC = 1;
 }

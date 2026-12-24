@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A6F7E8_lobby_task.
  * Owns the pointer to member at 0x09B03620 ({0, -1, func_09A71338_lobby_task}).
  */
+#include "unk_parts.h"
 #include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_lobby.h"
@@ -47,12 +48,12 @@ extern Unk089CBBEC *D_089CBBEC;
 extern char *D_089CC01C;
 extern V *D_089CC434;
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A62C60;
+extern Unk08A62C60 *D_08A62C60;
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk08A631A0 *D_08A631A0;
 extern s32 D_09A0B540;
 extern Unk09A0B544 *D_09A0B544;
-extern char *D_09A1FDDC;
+extern Unk09A1FDDC *D_09A1FDDC;
 extern Unk09A44C60 *D_09A44C60;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern char *D_09CFBC28;
@@ -69,8 +70,8 @@ extern void func_088906DC(Unk08A631A0 *);
 extern void func_08898748(s32, s32);
 extern s32 func_08898898(s32, s32);
 extern void func_08898948(Unk09A0B544 *);
-extern void func_088ADE7C(char *);
-extern s32 func_088ADEAC(char *);
+extern void func_088ADE7C(Unk09A1FDDC *);
+extern s32 func_088ADEAC(Unk09A1FDDC *);
 extern void func_088B871C(V *);
 extern void func_088DB534(Unk09A4F0C4 *, u8);
 extern void func_088DBA0C(Unk09A4F0C4 *, s32);
@@ -101,7 +102,7 @@ extern "C" void func_09A6F7E8_lobby_task(char *arg0) {
 
     switch (STATE(arg0)) {
     case 0:
-        if (*(u8 *)(D_08A62C60 + 0x74) == 0 && !loading()) {
+        if (D_08A62C60->unk74 == 0 && !loading()) {
             func_0884D754(D_089CC01C, 1, 0, 0);
             STATE(arg0) = STATE(arg0) + 1;
         }

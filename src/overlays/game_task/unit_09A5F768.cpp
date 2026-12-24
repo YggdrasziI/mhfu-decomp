@@ -6,6 +6,7 @@
  * two: the original sets no $a1 before this call (it holds a leftover of an
  * earlier call or of the switch), and every two-argument form adds code.
  */
+#include "unk_parts.h"
 #include "unk_files.h"
 #include "unk_player.h"
 #include "unk_sound.h"
@@ -99,9 +100,9 @@ extern char *D_089CC01C;
 extern Unk089CBBEC *D_089CBBEC;
 extern u16 D_089ACBFA;
 extern u16 D_089ACBF8;
-extern char *D_09A1DAEC;
+extern Unk09A1DAEC *D_09A1DAEC;
 extern Unk09A4F060 *D_09A4F060;
-extern char *D_09A4F06C;
+extern Unk09A4F06C *D_09A4F06C;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk09D19760 *D_09D19760;
@@ -124,12 +125,12 @@ extern s32 func_088DDF10(Unk09A4F0D0 *, s32);
 extern void func_09C34018(Unk09D19760 *, char *, s32);
 extern s32 func_09A62878_game_task(Task *);
 extern void func_08816BE4(Unk089CBBEC *);
-extern void func_088CC828(char *);
+extern void func_088CC828(Unk09A4F06C *);
 extern s32 func_09A636A8_game_task(Task *);
 extern void func_08882A74(Unk08A62D8C *, s32, s32);
 extern s32 func_09A63880_game_task(Task *);
 extern void func_08885E00(Unk08A62D90 *);
-extern void func_088CDBF4(char *, s32);
+extern void func_088CDBF4(Unk09A4F06C *, s32);
 extern void func_09A65018_game_task(Unk08A62D90 *, u16);
 extern void func_09A63988_game_task(Task *);
 extern s32 func_0888607C(Unk08A62D90 *, u16);
@@ -162,6 +163,8 @@ static inline bool busy(char *p) {
 
 void func_09A5F768_game_task(Task *o) {
     char *p;
+    Unk09A1DAEC *share;
+    Unk09A4F06C *scene;
     s32 n;
     s32 i;
     VObj *e;
@@ -182,12 +185,12 @@ void func_09A5F768_game_task(Task *o) {
         break;
     case 1:
         if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) != 0) {
-            p = D_09A1DAEC;
-            if (*(u8 *)(p + 7) != 1) {
+            share = D_09A1DAEC;
+            if (share->unk7 != 1) {
                 return;
             }
             func_088A73A8(0x3C);
-            p[0x175] = 1;
+            share->unk175 = 1;
             o->state++;
         } else {
             o->state++;
@@ -311,9 +314,9 @@ void func_09A5F768_game_task(Task *o) {
         }
         break;
     case 13:
-        p = D_09A4F06C;
-        if (*(s32 *)(p + 0x88) != 0 && D_089CC438->unk480 == 0) {
-            char *q = *(char **)(p + 0x20);
+        scene = D_09A4F06C;
+        if (scene->unk88 != 0 && D_089CC438->unk480 == 0) {
+            char *q = (char *)scene->unk4[0].unk1C;
             s32 k = q ? *(u8 *)(q + 4) : 0;
             if (k == 0x3B) {
                 D_08A62D90->unk28 = 0x197D;
@@ -324,7 +327,7 @@ void func_09A5F768_game_task(Task *o) {
         }
         o->state++;
     case 14:
-        if (*(s32 *)(D_09A4F06C + 0x88) != 0) {
+        if (D_09A4F06C->unk88 != 0) {
             if (D_089CC438->unk480 == 0) {
                 if (func_088DDF10(D_09A4F0D0, 0x2A) != 0) {
                     return;
@@ -337,9 +340,9 @@ void func_09A5F768_game_task(Task *o) {
         break;
     case 15:
         if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) != 0) {
-            p = D_09A1DAEC;
+            share = D_09A1DAEC;
             func_088A73B0();
-            p[0x175] = 0;
+            share->unk175 = 0;
             o->unk48 = 0;
             o->state++;
         } else {
@@ -353,7 +356,7 @@ void func_09A5F768_game_task(Task *o) {
         cnt = 0;
         j = 0;
         if (j < D_09A0B544->unkBBC.unk1) do {
-            if ((s32)((*(u8 *)(D_09A1DAEC + 0x172) & (1 << (u8)j)) != 0) != 0) {
+            if ((s32)((D_09A1DAEC->unk172 & (1 << (u8)j)) != 0) != 0) {
                 cnt++;
             } else if ((e = (VObj *)func_088DCEBC(D_09A4F0C4, j)) != 0) {
                 if (*(u16 *)((char *)e + 0x1E6) == D_089CC438->unk28) {

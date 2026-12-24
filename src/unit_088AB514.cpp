@@ -5,6 +5,7 @@
  *
  * C++: bool test, structures copied member by member.
  */
+#include "unk_parts.h"
 
 typedef int s32;
 typedef signed char s8;
@@ -75,7 +76,7 @@ extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern void func_088AB4DC(u8, s32, s32, s32, Msg *);
 
-void func_088AB514(char *arg0, s32 arg1, void *arg2) {
+void func_088AB514(Unk09A1DAEC *arg0, s32 arg1, void *arg2) {
     Msg msg;
     s32 size;
     u8 idx;
@@ -96,12 +97,12 @@ void func_088AB514(char *arg0, s32 arg1, void *arg2) {
         msg.u.a.unk2 = D_089CC438->unk0[idx].unk64;
         msg.u.a.unk8 = D_089CC438->unk0[idx].unk40;
         msg.u.a.unk9 = D_089CC438->unk0[idx].unk3A;
-        msg.u.a.unk12 = *(Bytes8 *)(arg0 + 0x12);
+        msg.u.a.unk12 = *(Bytes8 *)&arg0->unk12[0];
     case 3:
         size = 8;
         msg.u.a.unk0 = *((u8 *) D_089CC438 + 0x378) + 1;
-        msg.u.a.unk6 = ((s16 *)(arg0 + 0xA))[idx];
-        *(u16 *)(arg0 + 8) = 0;
+        msg.u.a.unk6 = ((s16 *)((char *)arg0 + 0xA))[idx];
+        arg0->unk8 = 0;
         break;
     case 4:
     case 11:

@@ -5,17 +5,13 @@
  * linked from this unit.
  */
 
+#include "unk_parts.h"
+
 typedef int s32;
 typedef unsigned char u8;
 
-typedef struct {
-    char unk0[8];
-    s32 state;
-    u8 unkC;
-} T;
-
-s32 func_088ADEAC(T *arg0) {
-    switch (arg0->state) {
+s32 func_088ADEAC(Unk09A1FDDC *arg0) {
+    switch (arg0->unk8) {
     case 0:
     case 1:
     case 2:

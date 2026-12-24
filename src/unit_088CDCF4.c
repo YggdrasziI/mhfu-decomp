@@ -2,13 +2,14 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_parts.h"
 
 typedef unsigned char u8;
 typedef int s32;
 
-s32 func_088CDCF4(char *arg0) {
-    if (*(u8 *)arg0 != 0) {
-        return (*(u8 *)((*(char **)((char *)((arg0 + (*(u8 *)(arg0 + 1) << 5))) + 0x20)) + 0xA) & 1) != 0;
+s32 func_088CDCF4(Unk09A4F06C *arg0) {
+    if (arg0->unk0 != 0) {
+        return (((Unk09A4F06C *)((char *)arg0 + (arg0->unk1 << 5)))->unk4[0].unk1C->unkA & 1) != 0;
     }
     return 0;
 }

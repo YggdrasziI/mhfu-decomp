@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_parts.h"
 #include "unk_camera.h"
 
 typedef unsigned char u8;
@@ -9,7 +10,7 @@ typedef unsigned short u16;
 typedef int s32;
 
 extern Unk089CBBE4 *D_089CBBE4;
-extern char *D_08A62C60;
+extern Unk08A62C60 *D_08A62C60;
 extern u8 func_0888D600(char *);
 
 void func_0888D004(char *arg0) {
@@ -22,7 +23,7 @@ void func_0888D004(char *arg0) {
             *(u16 *)(p + 0x86) = g->unkA72;
             return;
         }
-        if (*(u8 *)(D_08A62C60 + 0x74) == 0) {
+        if (D_08A62C60->unk74 == 0) {
             *(u16 *)(p + 0x84) = g->unkA70 & 0x100;
             *(u16 *)(p + 0x86) = g->unkA72 & 0x100;
             return;

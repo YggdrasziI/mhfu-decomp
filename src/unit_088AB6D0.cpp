@@ -6,6 +6,7 @@
  * C++: the code only matches when compiled as C++ (bool test, structures
  * copied member by member).
  */
+#include "unk_parts.h"
 #include "unk_main.h"
 
 typedef int s32;
@@ -40,7 +41,7 @@ extern "C" {
 extern Unk08A631A0 *D_08A631A0;
 extern void func_088AB4DC(u8, s32, s32, s32, Msg *);
 
-void func_088AB6D0(s32 arg0, s32 arg1, void *arg2) {
+void func_088AB6D0(Unk09A1DAEC *arg0, s32 arg1, void *arg2) {
     Msg msg;
     s32 size;
 

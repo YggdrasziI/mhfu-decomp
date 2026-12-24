@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_parts.h"
 #include "unk_main.h"
 #include "unk_game.h"
 
@@ -20,14 +21,14 @@ extern int sceRtcGetCurrentClockLocalTime(ScePspDateTime *);
 extern void func_08890080(Unk08A631A0 *, u8);
 extern void func_08852C20(Unk089CC438 *, s32);
 extern void func_088572E8(Unk089CC438 *);
-extern void func_088689F4(char *);
+extern void func_088689F4(Unk08A62C60 *);
 extern void *func_08859B44(void *, s32, s32);
 extern char *func_08897290(s32, void *);
 extern s32 __ptmf_test(f32 *);
 
 extern Unk08A631A0 *D_08A631A0;
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A62C60;
+extern Unk08A62C60 *D_08A62C60;
 extern char *D_08A8B1E8;
 extern char *D_089CC01C;
 extern F2 D_0899D170;

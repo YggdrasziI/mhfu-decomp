@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_parts.h"
 #include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_camera.h"
@@ -24,13 +25,13 @@ typedef struct {
 
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
-extern s32 D_09A4F06C;
+extern Unk09A4F06C *D_09A4F06C;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk08A62D84 *D_08A62D84;
 
 extern void func_088140C4(Unk089CBBE4 *, Vec *);
 extern void func_088140E4(Unk089CBBE4 *, Vec *);
-extern s32 func_088CDCF4(s32);
+extern s32 func_088CDCF4(Unk09A4F06C *);
 extern s32 func_08813F04(Unk089CBBE4 *);
 extern s32 func_08813E90(Unk089CBBE4 *);
 extern s32 func_08813E20(Unk089CBBE4 *);

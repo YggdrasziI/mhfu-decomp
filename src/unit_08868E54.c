@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_parts.h"
 
 /* func_08868E54: copies a result text after a dialog (hypothesis: the
  * on-screen keyboard, from the neighbouring code). */
@@ -16,21 +17,21 @@ extern char *D_089CC01C;
 extern char *D_08A62C64;
 extern void func_0884D790(char *, s16, s32);
 
-void func_08868E54(char *arg0) {
-    char *p;
+void func_08868E54(Unk08A62C60 *arg0) {
+    Unk08A62C60_40 *p;
     u16 *src;
     u16 *dst;
     s32 n;
 
-    p = arg0 + 0x40;
+    p = &arg0->unk40;
     func_0884D790(D_089CC01C, 1, 0);
-    switch (*(s32 *)(p + 0x2C)) {
+    switch (p->unk2C) {
     case 0:
         break;
     case 1:
-        n = *(s32 *)(p + 0x24);
-        src = *(u16 **)(p + 0x20);
-        dst = *(u16 **)(p + 0x28);
+        n = p->unk24;
+        src = (u16 *)p->unk20;
+        dst = (u16 *)p->unk28;
         while (n != 0) {
             *dst = *src;
             if (*src == 0) {
@@ -48,5 +49,5 @@ void func_08868E54(char *arg0) {
         break;
     }
     D_08A62C64[0x17] = 0;
-    arg0[0x74] = 0;
+    arg0->unk74 = 0;
 }

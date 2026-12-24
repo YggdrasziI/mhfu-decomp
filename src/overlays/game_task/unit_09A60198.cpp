@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A60198_game_task.
  */
+#include "unk_parts.h"
 #include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_sound.h"
@@ -95,10 +96,10 @@ extern Unk09A4F060 *D_09A4F060;
 extern Unk08A62C7C *D_08A62C7C;
 extern char D_09CE5438[];
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_09A1DAEC;
+extern Unk09A1DAEC *D_09A1DAEC;
 extern u16 D_089ACFE8;
 extern char *D_09CFBC28;
-extern char *D_09A4F06C;
+extern Unk09A4F06C *D_09A4F06C;
 extern s32 D_09A0B540;
 extern Unk089CBBEC *D_089CBBEC;
 extern char *D_089CBFFC;
@@ -125,10 +126,10 @@ extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_09C2B730(char *, u8, char *, u8);
 extern void func_09C2B9A8(char *, u8);
 extern void func_09C2B278(char *);
-extern void func_088ABE58(char *);
-extern void func_088AC04C(char *);
+extern void func_088ABE58(Unk09A1DAEC *);
+extern void func_088AC04C(Unk09A1DAEC *);
 extern void func_09A62640_game_task(Task *);
-extern void func_088CD230(char *);
+extern void func_088CD230(Unk09A4F06C *);
 extern s32 func_088567B4(Unk089CC438 *);
 extern s32 func_0886B0E0(Unk08A62C7C *);
 extern s32 func_08898694(s32, s32, s32);
@@ -190,15 +191,15 @@ void func_09A60198_game_task(Task *o) {
         }
         o->flags = 0;
         if (is_flag()) {
-            p = D_09A1DAEC;
+            p = (char *)D_09A1DAEC;
             func_088A73B0();
-            p[0x175] = 0;
+            ((Unk09A1DAEC *)p)->unk175 = 0;
         }
         o->b6C = 0;
         o->state++;
     case 1:
         if (is_flag()) {
-            if (*(u8 *)(D_09A1DAEC + 0x170) != 0) {
+            if (D_09A1DAEC->unk170 != 0) {
                 func_09C2B730(D_09CFBC28, 0x82, func_0885151C(D_089CC438, D_089ACFE8), 0x12);
                 func_09C2B9A8(D_09CFBC28, 0);
                 func_09C2B278(D_09CFBC28);
@@ -278,9 +279,9 @@ void func_09A60198_game_task(Task *o) {
             }
             o->state = 0;
             if (is_flag()) {
-                p = D_09A1DAEC;
+                p = (char *)D_09A1DAEC;
                 func_088A73A8(0x3C);
-                p[0x175] = 1;
+                ((Unk09A1DAEC *)p)->unk175 = 1;
             }
         } else if (o->flags & 1) {
             o->h1C = o->src->h00;
@@ -298,9 +299,9 @@ void func_09A60198_game_task(Task *o) {
             }
             o->state = 0;
             if (is_flag()) {
-                p = D_09A1DAEC;
+                p = (char *)D_09A1DAEC;
                 func_088A73A8(0x3C);
-                p[0x175] = 1;
+                ((Unk09A1DAEC *)p)->unk175 = 1;
             }
         }
         break;

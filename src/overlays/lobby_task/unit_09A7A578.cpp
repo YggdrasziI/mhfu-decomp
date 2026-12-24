@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A7A578_lobby_task.
  */
+#include "unk_parts.h"
 #include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_sound.h"
@@ -33,7 +34,7 @@ extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CBBEC *D_089CBBEC;
 extern V *D_089CC434;
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A62C60;
+extern Unk08A62C60 *D_08A62C60;
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A0 *D_08A631A0;
@@ -145,7 +146,7 @@ extern "C" void func_09A7A578_lobby_task(Unk09B22D70 *p) {
     func_09A7C440_lobby_task(p);
     switch (STATE((char *)p)) {
     case 0:
-        if (*(u8 *)(D_08A62C60 + 0x74) != 0) {
+        if (D_08A62C60->unk74 != 0) {
             STATE((char *)p) = 0x15;
         } else if (flag((s32 *)((char *)D_08A631A0 + 0xF7A57C), 1) && all_out() && func_09AB1A08_lobby_task((char *)pl) == 0 && func_09AB1A30_lobby_task((char *)pl) == 0) {
             D_09B22D70_lobby_task->unk0 = 0x28;
@@ -157,7 +158,7 @@ extern "C" void func_09A7A578_lobby_task(Unk09B22D70 *p) {
         }
         break;
     case 0x15:
-        if (*(u8 *)(D_08A62C60 + 0x74) == 0) {
+        if (D_08A62C60->unk74 == 0) {
             STATE((char *)p) = 0;
         }
         break;

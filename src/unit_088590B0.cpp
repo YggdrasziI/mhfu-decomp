@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_parts.h"
 #include "unk_net.h"
 #include "unk_main.h"
 #include "unk_save.h"
@@ -15,17 +16,17 @@ typedef unsigned char u8;
 
 extern "C" {
 
-extern char *D_08A62C60;
+extern Unk08A62C60 *D_08A62C60;
 extern Unk08A631A0 *D_08A631A0;
-extern s32 D_09A1FDDC;
-extern s32 D_09A1DAEC;
+extern Unk09A1FDDC *D_09A1FDDC;
+extern Unk09A1DAEC *D_09A1DAEC;
 extern Unk09A0B544 *D_09A0B544;
 extern Unk09A44C60 *D_09A44C60;
 
 extern void func_088597BC(void);
-extern void func_08868B6C(s32);
-extern void func_088ADF24(s32);
-extern void func_088AB1CC(s32);
+extern void func_08868B6C(Unk08A62C60 *);
+extern void func_088ADF24(Unk09A1FDDC *);
+extern void func_088AB1CC(Unk09A1DAEC *);
 extern void func_08898980(Unk09A0B544 *);
 extern void func_088C0084(Unk09A44C60 *);
 extern void func_088592A8(char *);
@@ -36,7 +37,7 @@ extern void func_08859728(char *);
 
 void func_088590B0(char *arg0) {
     func_088597BC();
-    func_08868B6C((s32)D_08A62C60);
+    func_08868B6C(D_08A62C60);
     if ((bool)(D_08A631A0->unkF7A57C & 1) != 0) {
         func_088ADF24(D_09A1FDDC);
         func_088AB1CC(D_09A1DAEC);

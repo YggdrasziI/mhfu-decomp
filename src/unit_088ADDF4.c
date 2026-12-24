@@ -4,17 +4,13 @@
  * (0x089320F4-0x08932124) are linked from this unit.
  */
 
+#include "unk_parts.h"
+
 typedef int s32;
 typedef unsigned char u8;
 
-typedef struct {
-    char unk0[8];
-    s32 state;
-    u8 unkC;
-} T;
-
-s32 func_088ADDF4(T *arg0) {
-    switch (arg0->state) {
+s32 func_088ADDF4(Unk09A1FDDC *arg0) {
+    switch (arg0->unk8) {
     case 0:
         return 0;
     case 1:
@@ -29,8 +25,8 @@ s32 func_088ADDF4(T *arg0) {
     return 1;
 }
 
-s32 func_088ADE38(T *arg0) {
-    switch (arg0->state) {
+s32 func_088ADE38(Unk09A1FDDC *arg0) {
+    switch (arg0->unk8) {
     case 0:
     case 1:
     case 4:

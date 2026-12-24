@@ -7,28 +7,11 @@
  * Per-frame step of the session object started by func_088AB068 (mode in
  * unk7, started flag in unk170), and its restart.
  */
+#include "unk_parts.h"
 #include "unk_main.h"
 
 typedef unsigned char u8;
 typedef int s32;
-
-typedef struct {
-    char unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
-    u8 unk4;
-    u8 unk5;
-    u8 self;
-    u8 unk7;
-    char unk8[0x168];
-    u8 unk170;
-    u8 unk171;
-    u8 unk172;
-    u8 unk173;
-    u8 unk174;
-    u8 unk175;
-} Lobby;
 
 extern "C" {
 
@@ -42,7 +25,7 @@ void func_088A7368(void);
 void func_088A7370(void);
 s32 func_088A7378(void);
 
-void func_088AB1CC(Lobby *lobby) {
+void func_088AB1CC(Unk09A1DAEC *lobby) {
     if ((bool) (D_08A631A0->unkF7A57C & 1) != 0) {
         if (lobby->unk174 != 0) {
             switch (lobby->unk7) {
@@ -79,15 +62,15 @@ void func_088AB1CC(Lobby *lobby) {
                 break;
             }
             lobby->unk1 = 0;
-            lobby->unk2 = 0;
-            lobby->unk3 = 0;
-            lobby->unk4 = 0;
-            lobby->unk5 = 0;
+            lobby->unk2[0] = 0;
+            lobby->unk2[1] = 0;
+            lobby->unk2[2] = 0;
+            lobby->unk2[3] = 0;
         }
     }
 }
 
-void func_088AB30C(Lobby *lobby) {
+void func_088AB30C(Unk09A1DAEC *lobby) {
     func_088A7368();
     if (lobby->unk175 == 0) {
         func_088A7308();

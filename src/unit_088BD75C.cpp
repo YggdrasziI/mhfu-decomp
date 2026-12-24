@@ -4,6 +4,7 @@
  *
  * C++: virtual calls through D_089CC434.
  */
+#include "unk_parts.h"
 #include "unk_sound.h"
 #include "unk_save.h"
 
@@ -21,7 +22,7 @@ extern Unk08A62D8C *D_08A62D8C;
 extern V38_0 *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern char *D_089CC01C;
-extern char *D_09A1FDDC;
+extern Unk09A1FDDC *D_09A1FDDC;
 
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void memset(void *, s32, s32);
@@ -149,7 +150,7 @@ s32 func_088BD75C(Unk09A44C60 *arg0) {
         if (arg0->unk978 == 0) {
             arg0->unkC = 8;
             arg0->unk0 = 0x1E;
-        } else if (*(u8 *)(D_09A1FDDC + 0xD) != 0) {
+        } else if (D_09A1FDDC->unkD != 0) {
             arg0->unk9AC = 0;
             arg0->unkC = 0;
         } else if (r == 2) {

@@ -1,6 +1,7 @@
 /* unit_09A96768: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A96768_download_task.
  */
+#include "unk_parts.h"
 #include "unk_sound.h"
 #include "unk_main.h"
 #include "unk_save.h"
@@ -58,7 +59,7 @@ extern s32 D_08A62C6C;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A0 *D_08A631A0;
 extern s32 D_09A0B540;
-extern char *D_09A1FDDC;
+extern Unk09A1FDDC *D_09A1FDDC;
 extern Unk09A44C60 *D_09A44C60;
 extern char D_09AA80C0_download_task[];
 extern s32 D_09BA4CF0_download_task;
@@ -80,10 +81,10 @@ extern void func_088906A8(Unk08A631A0 *);
 extern void func_088906DC(Unk08A631A0 *);
 extern s32 func_08898694(s32, s32, s32);
 extern void func_08898748(s32, s32);
-extern void func_088ADDBC(char *);
-extern s32 func_088ADE38(char *);
-extern void func_088ADE7C(char *);
-extern s32 func_088ADEAC(char *);
+extern void func_088ADDBC(Unk09A1FDDC *);
+extern s32 func_088ADE38(Unk09A1FDDC *);
+extern void func_088ADE7C(Unk09A1FDDC *);
+extern s32 func_088ADEAC(Unk09A1FDDC *);
 extern void func_088B96D8(Files *, s32, s32);
 extern void func_088B97A0(Files *);
 extern void func_088BA2E0(s32, s32, s32, s32);
@@ -210,7 +211,7 @@ extern "C" void func_09A96768_download_task(Task *self) {
             self->sub++;
         case 4:
             if (func_088ADE38(D_09A1FDDC) != 0) {
-                if (*(s32 *)(D_09A1FDDC + 8) != 3) {
+                if (D_09A1FDDC->unk8 != 3) {
                     self->step++;
                 } else {
                     self->step = 6;

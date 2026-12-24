@@ -11,6 +11,7 @@
  * typed `G *` local for D_089CC438 and a `u8` bit number used as
  * `bits[b / 32]` and `1 << (b % 32)`.
  */
+#include "unk_parts.h"
 #include "unk_player.h"
 #include "unk_quest.h"
 #include "unk_ui.h"
@@ -46,7 +47,7 @@ extern Unk08A62C7C *D_08A62C7C;
 extern Unk09A4F0C4 *D_09A4F0C4;
 
 extern void func_088AB500(u8 *, u8 *, char *);
-extern void func_088AB6D0(s32, s32, void *);
+extern void func_088AB6D0(Unk09A1DAEC *, s32, void *);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_088D72A4(UnkObj_A *, u16, s16, u8);
 extern void func_0884853C(Unk089CBBEC *, s32, s32);
@@ -99,7 +100,7 @@ void func_088AB980(s32 arg0, s32 arg1, Msg *msg) {
             }
             slots.unk4 = D_089CC438->unk410[0];
             slots.unk8 = D_089CC438->unk410[1];
-            func_088AB6D0(arg0, 2, &slots);
+            func_088AB6D0((Unk09A1DAEC *)arg0, 2, &slots);
         }
         break;
     case 2:
@@ -134,7 +135,7 @@ void func_088AB980(s32 arg0, s32 arg1, Msg *msg) {
                 i++;
                 q++;
             } while (i < 6);
-            func_088AB6D0(arg0, 4, b38);
+            func_088AB6D0((Unk09A1DAEC *)arg0, 4, b38);
         }
         break;
     case 4:
@@ -145,7 +146,7 @@ void func_088AB980(s32 arg0, s32 arg1, Msg *msg) {
                 func_09A6FE20((char *)p, n);
             } else {
                 b30[1] = n;
-                func_088AB6D0(arg0, 5, b30);
+                func_088AB6D0((Unk09A1DAEC *)arg0, 5, b30);
                 *(s16 *) ((char *)p + 0x5EC) = 0;
             }
         } else {
@@ -163,7 +164,7 @@ void func_088AB980(s32 arg0, s32 arg1, Msg *msg) {
                 i++;
                 q++;
             } while (i < 6);
-            func_088AB6D0(arg0, 6, b28);
+            func_088AB6D0((Unk09A1DAEC *)arg0, 6, b28);
         }
         break;
     case 6:
@@ -185,7 +186,7 @@ void func_088AB980(s32 arg0, s32 arg1, Msg *msg) {
                 i++;
                 q++;
             } while (i < 6);
-            func_088AB6D0(arg0, 8, b20);
+            func_088AB6D0((Unk09A1DAEC *)arg0, 8, b20);
         }
         break;
     case 8:

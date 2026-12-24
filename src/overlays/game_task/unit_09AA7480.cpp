@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09AA7480_game_task.
  * C++ for the virtual call (slot 0xA0) on D_09A4F060->unk0.
  */
+#include "unk_parts.h"
 #include "unk_sound.h"
 #include "unk_stage.h"
 #include "unk_main.h"
@@ -50,7 +51,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk08A631A0 *D_08A631A0;
-extern s32 D_09A1DAEC;
+extern Unk09A1DAEC *D_09A1DAEC;
 extern Unk09A4F060 *D_09A4F060;
 
 extern Entry *func_08856884(Unk089CC438 *, s32);
@@ -73,7 +74,7 @@ extern u16 func_09AA6A18_game_task(Obj *, f32 *, u16 *, u8 *);
 extern s32 func_08872E2C(Unk08A62C7C *, s32);
 extern u8 func_09A6FCE0_game_task(Obj *);
 extern u16 func_09AACFC8_game_task(Obj *);
-extern void func_088AB6D0(s32, s32, void *);
+extern void func_088AB6D0(Unk09A1DAEC *, s32, void *);
 extern void func_088D64E0(Obj *, s32);
 extern u8 func_09A6EE30_game_task(Obj *);
 extern u8 func_088DA168(Obj *);

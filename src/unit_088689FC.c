@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function followed by a function still in assembly.
  * Its jump tables (0x089315DC-0x08931628) are linked from this unit.
  */
+#include "unk_parts.h"
 #include "unk_main.h"
 
 typedef int s32;
@@ -10,77 +11,77 @@ typedef unsigned char u8;
 
 extern Unk08A631A0 *D_08A631A0;
 
-void func_088689FC(char *arg0) {
+void func_088689FC(Unk08A62C60 *arg0) {
     switch (D_08A631A0->unkF7A574) {
     default:
     case 0:
-        *(u8 *)(arg0 + 0x75) = 0;
-        *(u8 *)(arg0 + 0x76) = 0;
+        arg0->unk75 = 0;
+        arg0->unk76 = 0;
         break;
     case 1:
-        *(u8 *)(arg0 + 0x75) = 1;
-        *(u8 *)(arg0 + 0x76) = 1;
+        arg0->unk75 = 1;
+        arg0->unk76 = 1;
         break;
     case 2:
-        *(u8 *)(arg0 + 0x75) = 4;
-        *(u8 *)(arg0 + 0x76) = 1;
+        arg0->unk75 = 4;
+        arg0->unk76 = 1;
         break;
     case 3:
-        *(u8 *)(arg0 + 0x75) = 2;
-        *(u8 *)(arg0 + 0x76) = 1;
+        arg0->unk75 = 2;
+        arg0->unk76 = 1;
         break;
     case 4:
-        *(u8 *)(arg0 + 0x75) = 3;
-        *(u8 *)(arg0 + 0x76) = 1;
+        arg0->unk75 = 3;
+        arg0->unk76 = 1;
         break;
     case 5:
-        *(u8 *)(arg0 + 0x75) = 5;
-        *(u8 *)(arg0 + 0x76) = 1;
+        arg0->unk75 = 5;
+        arg0->unk76 = 1;
         break;
     case 6:
-        *(u8 *)(arg0 + 0x75) = 9;
-        *(u8 *)(arg0 + 0x76) = 0;
+        arg0->unk75 = 9;
+        arg0->unk76 = 0;
         break;
     }
-    switch (*(u8 *)(arg0 + 0x75)) {
+    switch (arg0->unk75) {
     case 0:
-        *(u8 *)(arg0 + 0x77) = 1;
+        arg0->unk77 = 1;
         break;
     case 1:
-        *(u8 *)(arg0 + 0x77) = 2;
+        arg0->unk77 = 2;
         break;
     case 2:
-        *(u8 *)(arg0 + 0x77) = 3;
+        arg0->unk77 = 3;
         break;
     case 3:
-        *(u8 *)(arg0 + 0x77) = 4;
+        arg0->unk77 = 4;
         break;
     case 4:
-        *(u8 *)(arg0 + 0x77) = 5;
+        arg0->unk77 = 5;
         break;
     case 5:
-        *(u8 *)(arg0 + 0x77) = 6;
+        arg0->unk77 = 6;
         break;
     case 6:
-        *(u8 *)(arg0 + 0x77) = 7;
+        arg0->unk77 = 7;
         break;
     case 7:
-        *(u8 *)(arg0 + 0x77) = 8;
+        arg0->unk77 = 8;
         break;
     case 8:
-        *(u8 *)(arg0 + 0x77) = 9;
+        arg0->unk77 = 9;
         break;
     case 9:
-        *(u8 *)(arg0 + 0x77) = 0;
+        arg0->unk77 = 0;
         break;
     case 10:
-        *(u8 *)(arg0 + 0x77) = 0;
+        arg0->unk77 = 0;
         break;
     case 11:
-        *(u8 *)(arg0 + 0x77) = 0;
+        arg0->unk77 = 0;
         break;
     default:
-        *(u8 *)(arg0 + 0x77) = 0;
+        arg0->unk77 = 0;
         break;
     }
 }

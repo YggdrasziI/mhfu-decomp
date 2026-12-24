@@ -8,6 +8,7 @@
  *
  * C++: the flag tests are bool conversions.
  */
+#include "unk_parts.h"
 #include "unk_camera.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -36,21 +37,21 @@ static inline char *get_obj(s32 i) {
     return *(char **)(base + 0x1220 + i * 4);
 }
 
-void func_088CD964(char *arg0, u8 *arg1) {
+void func_088CD964(Unk09A4F06C *arg0, Unk09A4F06C_Rec *arg1) {
     s32 i;
     char *p;
 
-    if (arg1[5] == 0) {
+    if (arg1->unk5 == 0) {
         func_08813DAC(D_089CBBE4);
-        func_08813560(D_089CBBE4, arg1[4], 0, 0);
+        func_08813560(D_089CBBE4, arg1->unk4, 0, 0);
         return;
     }
     i = 0;
     do {
         p = get_obj(i);
-        if (p != 0 && (bool) (*(u32 *)(p + 4) & 1) != 0 && arg1[5] == func_0884FC74(D_089CC438, *(u8 *)(p + 0x1E8))) {
+        if (p != 0 && (bool) (*(u32 *)(p + 4) & 1) != 0 && arg1->unk5 == func_0884FC74(D_089CC438, *(u8 *)(p + 0x1E8))) {
             func_08813DAC(D_089CBBE4);
-            func_08813560(D_089CBBE4, arg1[4], (UnkObj_A *)p, 0);
+            func_08813560(D_089CBBE4, arg1->unk4, (UnkObj_A *)p, 0);
             return;
         }
         i++;

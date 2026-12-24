@@ -3,6 +3,7 @@
  * Owns 0x09B03420-0x09B0359C (.data): pointers to member, 16 bytes apart, and two vectors
  * at 0x09B034A0 and 0x09B034B0.
  */
+#include "unk_parts.h"
 #include "unk_models.h"
 #include "unk_files.h"
 #include "unk_player.h"
@@ -61,7 +62,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A62C5C *D_08A62C5C;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A0B544 *D_09A0B544;
-extern char *D_09A1FDDC;
+extern Unk09A1FDDC *D_09A1FDDC;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern char *D_09A5242C;
@@ -153,7 +154,7 @@ extern "C" void func_09A6DDD0_lobby_task(char *arg0) {
     f32 fov;
 
     if (online()) {
-        if (*(u8 *)(D_09A1FDDC + 0xD) != 0) {
+        if (D_09A1FDDC->unkD != 0) {
             D_09A0B544->unk1AFC = 1;
         }
         if ((*(u8 *)(arg0 + 0x3A) = sceWlanGetSwitchState() == 1) == 0 || D_09A0B544->unk1AFC != 0 || net_error((char *)&D_09A0B544->unk12C4)) {

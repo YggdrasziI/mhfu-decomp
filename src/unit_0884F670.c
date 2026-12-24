@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_parts.h"
 #include "unk_main.h"
 #include "unk_game.h"
 
@@ -10,7 +11,7 @@ typedef unsigned char u8;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_09A1FDDC;
+extern Unk09A1FDDC *D_09A1FDDC;
 
 void func_0884F670(char *arg0, s32 arg1) {
     if (arg1 == 0x80020321) {
@@ -29,7 +30,7 @@ void func_0884F670(char *arg0, s32 arg1) {
         } else {
             *(s32 *)(arg0 + 0x2FBE0) = 10;
         }
-    } else if (arg1 >= 0 && *(u8 *)(D_09A1FDDC + 0xD) == 0) {
+    } else if (arg1 >= 0 && D_09A1FDDC->unkD == 0) {
         if (*(u8 *)(arg0 + 0x2FBDC) != 0) {
             *(s32 *)(arg0 + 0x2FBE0) = 3;
         } else if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 0) {

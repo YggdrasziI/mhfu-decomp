@@ -10,6 +10,8 @@
  * func_088ADEF0 registered as event callback.
  */
 
+#include "unk_parts.h"
+
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
@@ -87,10 +89,10 @@ s32 func_088ADBA4(s32 id) {
     return 0;
 }
 
-void func_088ADD3C(char *arg0) {
+void func_088ADD3C(Unk09A1FDDC *arg0) {
     func_088ACD88();
     func_088AD00C();
     func_088AD064(func_088ADEF0, arg0);
-    arg0[0xC] = 0;
-    arg0[0xD] = 0;
+    arg0->unkC = 0;
+    arg0->unkD = 0;
 }

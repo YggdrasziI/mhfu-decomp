@@ -7,6 +7,7 @@
  *
  * C++: the flag tests are bool conversions.
  */
+#include "unk_parts.h"
 #include "unk_camera.h"
 #include "unk_objects.h"
 
@@ -19,31 +20,31 @@ extern "C" {
 
 extern Unk089CBBE4 *D_089CBBE4;
 extern void func_08813560(Unk089CBBE4 *, signed char, UnkObj_A *, signed char);
-extern s32 func_088CD2D4(char *, u8 *);
+extern s32 func_088CD2D4(Unk09A4F06C *, Unk09A4F06C_4 *);
 
-void func_088CDBF4(char *arg0, s32 arg1) {
-    u8 *p;
+void func_088CDBF4(Unk09A4F06C *arg0, s32 arg1) {
+    Unk09A4F06C_4 *p;
     s32 i;
 
-    p = (u8 *)(arg0 + 4);
+    p = arg0->unk4;
     i = 0;
     do {
-        if (*p != 0 && func_088CD2D4(arg0, p) > 0) {
-            *(s32 *)(arg0 + 0x88) = 1;
-            *(u8 *)(arg0 + 1) = i;
+        if (p->unk0 != 0 && func_088CD2D4(arg0, p) > 0) {
+            arg0->unk88 = 1;
+            arg0->unk1 = i;
             func_08813560(D_089CBBE4, 0x6A, 0, 0);
             return;
         }
         i++;
-        p += 0x20;
+        p++;
     } while (i < 4);
-    *(s32 *)(arg0 + 0x88) = 0;
+    arg0->unk88 = 0;
 }
 
-s32 func_088CDC8C(char *arg0) {
+s32 func_088CDC8C(Unk09A4F06C *arg0) {
     u16 v;
 
-    v = *(u16 *)(*(char **)(arg0 + *(u8 *)(arg0 + 1) * 0x20 + 0x20) + 8);
+    v = *(u16 *)(*(char **)((char *)arg0 + arg0->unk1 * 0x20 + 0x20) + 8);
     return v != 0 ? v : 0xFFFF;
 }
 

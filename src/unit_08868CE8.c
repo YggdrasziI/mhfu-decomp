@@ -6,49 +6,16 @@
 /* func_08868CE8: fills a parameter block (hypothesis: on-screen keyboard,
  * from the neighbouring code). */
 
+#include "unk_parts.h"
+
 typedef unsigned char u8;
 typedef int s32;
-
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    void *unk1C;
-    void *unk20;
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    s32 unk30;
-} Sub;
-
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 pad1C[5];
-    s32 unk30;
-    Sub *unk34;
-    s32 pad38[2];
-    Sub sub;
-    u8 pad74;
-    u8 unk75;
-    u8 unk76;
-    u8 unk77;
-} Params;
 
 extern void memset(void *, s32, s32);
 extern char D_08931628[];
 
-void func_08868CE8(Params *p, u8 mode, void *a2, void *a3, s32 a4, s32 a5, s32 a6) {
-    Sub *s;
+void func_08868CE8(Unk08A62C60 *p, u8 mode, void *a2, void *a3, s32 a4, s32 a5, s32 a6) {
+    Unk08A62C60_40 *s;
 
     memset(p, 0, 0x40);
     p->unk0 = 0x40;
@@ -59,7 +26,7 @@ void func_08868CE8(Params *p, u8 mode, void *a2, void *a3, s32 a4, s32 a5, s32 a
     p->unk14 = 0x2B;
     p->unk18 = 0x29;
     p->unk30 = 1;
-    s = &p->sub;
+    s = (Unk08A62C60_40 *)&p->unk40;
     p->unk34 = s;
     s->unk0 = 1;
     s->unk4 = 0;

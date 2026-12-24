@@ -4,6 +4,7 @@
  * Owns the jump table jtbl_09C0C2D0_game_task (16 words, 0x40 bytes) in .rodata.
  * Packet layouts are bit-fields read from the instruction shapes (names unknown).
  */
+#include "unk_parts.h"
 #include "unk_player.h"
 #include "unk_stage.h"
 #include "unk_quest.h"
@@ -247,7 +248,7 @@ struct Vec4 {
 
 extern "C" {
 
-extern u8 *D_09A1DAEC;
+extern Unk09A1DAEC *D_09A1DAEC;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk089CC438 *D_089CC438;
@@ -304,7 +305,7 @@ void func_09A719B0_game_task(Obj *o, char *pkt, s32 idx) {
         } else {
             o->w410 &= ~8;
         }
-        if (D_09A1DAEC[0] == 0) {
+        if (D_09A1DAEC->unk0 == 0) {
             o->f200 = p->x;
             o->f204 = p->y;
             o->f208 = p->z;
@@ -394,7 +395,7 @@ void func_09A719B0_game_task(Obj *o, char *pkt, s32 idx) {
         } else {
             o->w614 &= ~0x80000;
         }
-        D_09A1DAEC[(u8)idx + 2] = 1;
+        D_09A1DAEC->unk2[(u8)idx] = 1;
         break;
     }
     case 2: {
@@ -404,7 +405,7 @@ void func_09A719B0_game_task(Obj *o, char *pkt, s32 idx) {
         Unk08A62C7C *g;
 
         o->w111C |= 2;
-        if (D_09A1DAEC[k + 2] == 0) {
+        if (D_09A1DAEC->unk2[k] == 0) {
             o->h320 = p->h14;
             o->f650 = p->x;
             o->f654 = p->y;
@@ -417,7 +418,7 @@ void func_09A719B0_game_task(Obj *o, char *pkt, s32 idx) {
             o->b294 = p->b18;
             o->h292 = p->h1C;
             o->b67E = p->s16;
-            D_09A1DAEC[k + 2] = 1;
+            D_09A1DAEC->unk2[k] = 1;
             v = p->a18;
             g = D_08A62C7C;
             if (v < g->unk10) {
@@ -643,8 +644,8 @@ void func_09A719B0_game_task(Obj *o, char *pkt, s32 idx) {
     case 11: {
         P11 *p = (P11 *)pkt;
 
-        if (D_09A1DAEC[(u8)idx + 2] == 0) {
-            if (D_09A1DAEC[0] == 0) {
+        if (D_09A1DAEC->unk2[(u8)idx] == 0) {
+            if (D_09A1DAEC->unk0 == 0) {
                 o->h320 = o->w1F4 = p->h14;
                 o->f200 = p->x;
                 o->f204 = p->y;
@@ -655,9 +656,9 @@ void func_09A719B0_game_task(Obj *o, char *pkt, s32 idx) {
                 o->f650 = p->x;
                 o->f654 = p->y;
                 o->f658 = p->z;
-                if (D_09A1DAEC[0] == 1) {
+                if (D_09A1DAEC->unk0 == 1) {
                     func_088D64E0(o, 5);
-                } else if (D_09A1DAEC[0] == 2) {
+                } else if (D_09A1DAEC->unk0 == 2) {
                     func_088D64E0(o, 10);
                 } else {
                     func_088D64E0(o, 0x14);
@@ -679,8 +680,8 @@ void func_09A719B0_game_task(Obj *o, char *pkt, s32 idx) {
         P12 *p = (P12 *)pkt;
         u16 v;
 
-        if (D_09A1DAEC[(u8)idx + 2] == 0) {
-            if (D_09A1DAEC[0] == 0) {
+        if (D_09A1DAEC->unk2[(u8)idx] == 0) {
+            if (D_09A1DAEC->unk0 == 0) {
                 o->h320 = o->w1F4 = p->h14;
                 o->f200 = p->x;
                 o->f204 = p->y;
@@ -691,9 +692,9 @@ void func_09A719B0_game_task(Obj *o, char *pkt, s32 idx) {
                 o->f650 = p->x;
                 o->f654 = p->y;
                 o->f658 = p->z;
-                if (D_09A1DAEC[0] == 1) {
+                if (D_09A1DAEC->unk0 == 1) {
                     func_088D64E0(o, 5);
-                } else if (D_09A1DAEC[0] == 2) {
+                } else if (D_09A1DAEC->unk0 == 2) {
                     func_088D64E0(o, 10);
                 } else {
                     func_088D64E0(o, 0x14);
@@ -726,8 +727,8 @@ void func_09A719B0_game_task(Obj *o, char *pkt, s32 idx) {
     case 13: {
         P13 *p = (P13 *)pkt;
 
-        if (D_09A1DAEC[(u8)idx + 2] == 0) {
-            if (D_09A1DAEC[0] == 0) {
+        if (D_09A1DAEC->unk2[(u8)idx] == 0) {
+            if (D_09A1DAEC->unk0 == 0) {
                 o->h320 = o->w1F4 = p->h14;
                 o->f200 = p->x;
                 o->f204 = p->y;
@@ -738,9 +739,9 @@ void func_09A719B0_game_task(Obj *o, char *pkt, s32 idx) {
                 o->f650 = p->x;
                 o->f654 = p->y;
                 o->f658 = p->z;
-                if (D_09A1DAEC[0] == 1) {
+                if (D_09A1DAEC->unk0 == 1) {
                     func_088D64E0(o, 5);
-                } else if (D_09A1DAEC[0] == 2) {
+                } else if (D_09A1DAEC->unk0 == 2) {
                     func_088D64E0(o, 10);
                 } else {
                     func_088D64E0(o, 0x14);
@@ -760,8 +761,8 @@ void func_09A719B0_game_task(Obj *o, char *pkt, s32 idx) {
     case 14: {
         P14 *p = (P14 *)pkt;
 
-        if (D_09A1DAEC[(u8)idx + 2] == 0) {
-            if (D_09A1DAEC[0] == 0) {
+        if (D_09A1DAEC->unk2[(u8)idx] == 0) {
+            if (D_09A1DAEC->unk0 == 0) {
                 o->h320 = o->w1F4 = p->h14;
                 o->f200 = p->x;
                 o->f204 = p->y;
@@ -772,9 +773,9 @@ void func_09A719B0_game_task(Obj *o, char *pkt, s32 idx) {
                 o->f650 = p->x;
                 o->f654 = p->y;
                 o->f658 = p->z;
-                if (D_09A1DAEC[0] == 1) {
+                if (D_09A1DAEC->unk0 == 1) {
                     func_088D64E0(o, 5);
-                } else if (D_09A1DAEC[0] == 2) {
+                } else if (D_09A1DAEC->unk0 == 2) {
                     func_088D64E0(o, 10);
                 } else {
                     func_088D64E0(o, 0x14);

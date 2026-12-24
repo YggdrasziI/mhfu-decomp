@@ -4,6 +4,7 @@
  *
  * C++: the code only matches when compiled as C++.
  */
+#include "unk_parts.h"
 #include "unk_models.h"
 #include "unk_files.h"
 #include "unk_text.h"
@@ -31,7 +32,7 @@ extern s32 D_089CC434;
 extern s32 D_08A62C40;
 extern s32 D_08A62C50;
 extern s32 D_08A62C54;
-extern s32 D_08A62C60;
+extern Unk08A62C60 *D_08A62C60;
 extern s32 D_08A62C64;
 extern Unk08A62C7C *D_08A62C7C;
 extern s32 D_08A62CB4;
@@ -39,10 +40,10 @@ extern Unk08A631A0 *D_08A631A0;
 extern Unk08A631A8 *D_08A631A8;
 extern s32 D_08A8B1E8;
 extern Unk09A0B544 *D_09A0B544;
-extern s32 D_09A1DAEC;
-extern s32 D_09A1FDDC;
+extern Unk09A1DAEC *D_09A1DAEC;
+extern Unk09A1FDDC *D_09A1FDDC;
 extern Unk09A44C60 *D_09A44C60;
-extern s32 D_09A4F06C;
+extern Unk09A4F06C *D_09A4F06C;
 extern char func_088129B8;
 extern int func_08816B6C(Unk089CBBEC *, s16);
 extern int func_0884B234(s32, s16);

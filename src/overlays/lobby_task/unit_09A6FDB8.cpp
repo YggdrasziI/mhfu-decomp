@@ -4,6 +4,7 @@
  * Owns the pointer to member at 0x09B03650 ({0, -1, func_09A71338_lobby_task}).
  * Owns the pointer to member at 0x09B03660 ({0, -1, func_09A6FB20_lobby_task}).
  */
+#include "unk_parts.h"
 #include "unk_sound.h"
 #include "unk_lobby.h"
 #include "unk_net.h"
@@ -36,7 +37,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A0B544 *D_09A0B544;
 extern char *D_09A0FDC4;
-extern char *D_09A1FDDC;
+extern Unk09A1FDDC *D_09A1FDDC;
 extern char *D_09CFBC28;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u16 D_09B052F0_lobby_task;
@@ -53,10 +54,10 @@ extern void func_08899874(Unk09A0B544 *, s32);
 extern void func_0889990C(Unk09A0B544 *, s8);
 extern void func_08899938(Unk09A0B544 *);
 extern void func_08899B94(Unk09A0B544 *);
-extern void func_088ADD80(char *);
-extern s32 func_088ADDF4(char *);
-extern void func_088ADE7C(char *);
-extern s32 func_088ADEAC(char *);
+extern void func_088ADD80(Unk09A1FDDC *);
+extern s32 func_088ADDF4(Unk09A1FDDC *);
+extern void func_088ADE7C(Unk09A1FDDC *);
+extern s32 func_088ADEAC(Unk09A1FDDC *);
 extern void func_09A6C180_lobby_task(char *);
 extern void func_09A78F30_lobby_task(char *, s8);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
@@ -93,7 +94,7 @@ extern "C" void func_09A6FDB8_lobby_task(char *arg0) {
     s32 half;
     s8 *cur;
 
-    if (*(u8 *)(D_09A1FDDC + 0xD) != 0 || sceWlanGetSwitchState() != 1) {
+    if (D_09A1FDDC->unkD != 0 || sceWlanGetSwitchState() != 1) {
         D_09A0B544->unk1AFC = 1;
     }
     if (!net_flag(D_09A0B544, 2) && STATE(arg0) != 0 && STATE(arg0) != 1 && STATE(arg0) != 2 && STATE(arg0) != 10 && STATE(arg0) != 11 && STATE(arg0) != 12) {

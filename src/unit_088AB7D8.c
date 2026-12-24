@@ -4,6 +4,7 @@
  * in assembly. Its jump table (0x08932098-0x089320D0) is linked from this
  * unit.
  */
+#include "unk_parts.h"
 #include "unk_quest.h"
 
 typedef int s32;
@@ -35,12 +36,12 @@ typedef struct {
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C7C *D_08A62C7C;
-extern char *D_09A4F06C;
+extern Unk09A4F06C *D_09A4F06C;
 extern void func_088702F0(Unk08A62C7C *, s32, char *);
 extern void func_088AB500(u8 *arg0, u8 *arg1, char *arg2);
-extern void func_088AB514(s32, s32, char *);
+extern void func_088AB514(Unk09A1DAEC *, s32, char *);
 
-void func_088AB7D8(s32 arg0, s32 arg1, char *arg2) {
+void func_088AB7D8(Unk09A1DAEC *arg0, s32 arg1, char *arg2) {
     u8 sp1F;
     u8 sp1E;
 
@@ -80,7 +81,7 @@ void func_088AB7D8(s32 arg0, s32 arg1, char *arg2) {
     case 12:
         break;
     case 13:
-        *(u8 *)(D_09A4F06C + 0x98) |= 1 << (u8) arg1;
+        D_09A4F06C->unk98 |= 1 << (u8) arg1;
         break;
     }
 }

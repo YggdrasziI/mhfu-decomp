@@ -6,6 +6,7 @@
  *
  * C++: virtual calls.
  */
+#include "unk_parts.h"
 #include "unk_files.h"
 #include "unk_sound.h"
 #include "unk_camera.h"
@@ -56,17 +57,17 @@ extern void func_0888291C(Unk08A62D8C *, s32);
 extern void func_08886638(Unk08A62D94 *, s32, u16, s32);
 extern void func_0888664C(Unk08A62D94 *, s32);
 extern s32 func_08886664(Unk08A62D94 *, s32);
-extern s32 func_088CD2D4(char *, char *);
+extern s32 func_088CD2D4(Unk09A4F06C *, char *);
 extern s32 func_088DDD9C(Unk09A4F0D0 *, s32, s32, s32);
 extern void func_088DDF50(Unk09A4F0D0 *, s32);
 
-void func_088CDFF8(char *arg0, Act *arg1);
+void func_088CDFF8(Unk09A4F06C *arg0, Act *arg1);
 
-s32 func_088CDD24(char *arg0) {
+s32 func_088CDD24(Unk09A4F06C *arg0) {
     char *e;
     s32 i;
 
-    e = arg0 + 4;
+    e = (char *)&arg0->unk4;
     i = 0;
     do {
         if (*(u8 *)e != 0) {
@@ -80,7 +81,7 @@ s32 func_088CDD24(char *arg0) {
     return 0;
 }
 
-void func_088CDDAC(char *arg0) {
+void func_088CDDAC(Unk09A4F06C *arg0) {
     s32 id;
     s32 i;
 
@@ -97,11 +98,11 @@ void func_088CDDAC(char *arg0) {
     func_08886638(D_08A62D94, 0x12, id, D_089CC434->vfunc_18(id));
     func_088DDD9C(D_09A4F0D0, func_08886664(D_08A62D94, 0x12), 0x2A, -1);
     func_088DDF50(D_09A4F0D0, 0x2A);
-    *(u8 *)(arg0 + 0x9B) = 0;
+    arg0->unk9B = 0;
 }
 
-s32 func_088CDEDC(char *arg0, u32 arg1, s32 arg2) {
-    if (*(s32 *)(arg0 + 0x88) != 0) {
+s32 func_088CDEDC(Unk09A4F06C *arg0, u32 arg1, s32 arg2) {
+    if (arg0->unk88 != 0) {
         if (arg1 >= 0x78) {
             return 1;
         }
@@ -117,7 +118,7 @@ s32 func_088CDEDC(char *arg0, u32 arg1, s32 arg2) {
     return 0;
 }
 
-void func_088CDF5C(char *arg0, Rec *arg1) {
+void func_088CDF5C(Unk09A4F06C *arg0, Rec *arg1) {
     s32 t;
     Act *p;
 
@@ -141,7 +142,7 @@ void func_088CDF5C(char *arg0, Rec *arg1) {
     }
 }
 
-void func_088CDFF8(char *arg0, Act *arg1) {
+void func_088CDFF8(Unk09A4F06C *arg0, Act *arg1) {
     switch (arg1->kind) {
     case 0:
         break;

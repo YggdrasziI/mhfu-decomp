@@ -7,6 +7,7 @@
  * 20 waits for the byte at D_08A62C60 + 0x74 to clear, 30 is the list of nine
  * entries of func_088F383C (+0xE). The second half draws the state.
  */
+#include "unk_parts.h"
 #include "unk_sound.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -22,12 +23,12 @@ typedef unsigned int u32;
 #define DIRTY(a) (*(u8 *)((a) + 0xA72D))
 
 extern Unk08A62D8C *D_08A62D8C;
-extern char *D_08A62C60;
+extern Unk08A62C60 *D_08A62C60;
 extern Unk089CC438 *D_089CC438;
 extern char D_09A5E71C[];
 
 extern s32 func_088530C4(Unk089CC438 *, char *, s32);
-extern void func_08868C04(char *, s32, s32, char *, char *, s32, s32);
+extern void func_08868C04(Unk08A62C60 *, s32, s32, char *, char *, s32, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_088F383C(char *, u16, char *);
 extern void func_088F56B8(char *, char *, s32);
@@ -177,7 +178,7 @@ s32 func_088F1664(char *arg0, u16 arg1, char *arg2) {
         }
         break;
     case 20:
-        if (*(u8 *)(D_08A62C60 + 0x74) == 0) {
+        if (D_08A62C60->unk74 == 0) {
             memcpy(arg2 + 0x34, D_09A5E71C, 0x62);
             func_088530C4(D_089CC438, arg2 + 0x34, 1);
             *(s8 *)(arg0 + 0xD) = 1;
@@ -235,7 +236,7 @@ s32 func_088F1664(char *arg0, u16 arg1, char *arg2) {
         func_088F6450(arg0, arg2, *(s8 *)(arg0 + 0xE));
         break;
     }
-    if (*(u8 *)(D_08A62C60 + 0x74) != 0) {
+    if (D_08A62C60->unk74 != 0) {
         return ret;
     }
     return ret | pad;

@@ -7,6 +7,7 @@
  * A save/load menu state machine (+0xC); the yes/no question block is a
  * static inline helper used five times.
  */
+#include "unk_parts.h"
 #include "unk_sound.h"
 #include "unk_stage.h"
 #include "unk_save.h"
@@ -25,7 +26,7 @@ typedef struct Pair { u16 a; u16 b; } Pair;
 extern V38_0 *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern char *D_089CC01C;
-extern char *D_09A1FDDC;
+extern Unk09A1FDDC *D_09A1FDDC;
 extern Unk09A4F060 *D_09A4F060;
 extern char D_09CE4848[];
 extern s32 D_08A62C6C;
@@ -101,7 +102,7 @@ s32 func_088BA870(Unk09A44C60 *p) {
                 func_088BFEF8(p, func_08851680(D_089CC438, 0x3D));
                 p->unk9AC = 0;
                 p->unkC = 0x10;
-            } else if (*(u8 *)(D_09A1FDDC + 0xD) != 0) {
+            } else if (D_09A1FDDC->unkD != 0) {
                 p->unk9AC = 0;
                 p->unkC = 0;
             }

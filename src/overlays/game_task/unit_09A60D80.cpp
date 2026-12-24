@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A60D80_game_task.
  */
+#include "unk_parts.h"
 #include "unk_sound.h"
 #include "unk_stage.h"
 #include "unk_game.h"
@@ -16,7 +17,7 @@ extern "C" {
 extern Unk08A62D90 *D_08A62D90;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F060 *D_09A4F060;
-extern char *D_09A4F06C;
+extern Unk09A4F06C *D_09A4F06C;
 extern Unk089CC438 *D_089CC438;
 extern V38_0 *D_089CC434;
 extern Ent D_09CE4F10[];
@@ -33,7 +34,7 @@ extern void func_08886074(Unk08A62D90 *, u16);
 extern void func_08882F04(Unk08A62D8C *, s32, s32);
 extern void func_09A65018_game_task(Unk08A62D90 *, u16);
 extern s32 func_0888612C(Unk08A62D90 *);
-extern s32 func_088CDD24(char *);
+extern s32 func_088CDD24(Unk09A4F06C *);
 extern u16 func_09A650D8_game_task(Unk08A62D90 *);
 extern s32 func_08881458(Unk08A62D8C *, s32, s32, s32, s32, s32);
 extern u16 func_08886048(Unk08A62D90 *);
@@ -75,14 +76,14 @@ void func_09A60D80_game_task(s32 arg0) {
     }
     func_09A65018_game_task(D_08A62D90, D_089CC438->unk6AF0E);
     state = func_0888612C(D_08A62D90);
-    if (*(s32 *)(D_09A4F06C + 0x88) == 1 && func_088CDD24(D_09A4F06C)) {
+    if (D_09A4F06C->unk88 == 1 && func_088CDD24(D_09A4F06C)) {
         state = 1;
     }
     switch (state) {
     case 0:
         break;
     case 1:
-        if (*(s32 *)(D_09A4F06C + 0x88) == 0) {
+        if (D_09A4F06C->unk88 == 0) {
             func_08881458(D_08A62D8C, 0x12, func_09A650D8_game_task(D_08A62D90), 0xFFFF, 0xFFFF, 0);
         } else {
             a = func_08886048(D_08A62D90);

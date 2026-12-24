@@ -10,6 +10,7 @@
  * +0x26 of the header, 6 waits for the text entry of its name, 7 picks a
  * second cell to move the record to.
  */
+#include "unk_parts.h"
 #include "unk_text.h"
 #include "unk_sound.h"
 #include "unk_lobby.h"
@@ -99,7 +100,7 @@ typedef struct {
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A8 *D_08A631A8;
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A62C60;
+extern Unk08A62C60 *D_08A62C60;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09B22D70 *D_09B22D70;
 extern u16 D_09B0559E;
@@ -110,7 +111,7 @@ extern void func_08825DA8(Unk089CBBEC *);
 extern void func_08827918(Unk089CBBEC *, s32, s32, char *, s32, s32);
 extern void func_0882DCA0(Unk089CBBEC *, s32, s32, s32, s32, s32);
 extern s32 func_088530C4(Unk089CC438 *, char *, s32);
-extern void func_08868C04(char *, s32, s32, char *, char *, s32, s32);
+extern void func_08868C04(Unk08A62C60 *, s32, s32, char *, char *, s32, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_088BA2E0(s32, s32, s32, s32);
@@ -323,7 +324,7 @@ s32 func_088F012C(Page *arg0, u16 arg1) {
         func_088F4A7C(arg0);
         return 0;
     case 6:
-        if (*(u8 *)(D_08A62C60 + 0x74) == 0) {
+        if (D_08A62C60->unk74 == 0) {
             arg0->state = 1;
             memcpy(arg0->hdr[IDX(arg0)]->name, &D_09A5E6F8, 0x22);
             func_088530C4(D_089CC438, arg0->hdr[IDX(arg0)]->name, 1);

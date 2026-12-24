@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_parts.h"
 
 /* func_0886A77C: sends message 0x15 with an entry index and its byte at +0x787. */
 
@@ -30,8 +31,8 @@ typedef struct {
     Entry ent[1];
 } Owner;
 
-extern s32 D_09A1DAEC;
-extern void func_088AB514(s32, s32, Msg *);
+extern Unk09A1DAEC *D_09A1DAEC;
+extern void func_088AB514(Unk09A1DAEC *, s32, Msg *);
 
 void func_0886A77C(Owner *arg0, s32 arg1) {
     Msg m;

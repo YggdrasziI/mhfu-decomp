@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_parts.h"
 #include "unk_camera.h"
 #include "unk_quest.h"
 #include "unk_objects.h"
@@ -23,9 +24,9 @@ typedef struct {
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
-extern s32 D_09A1DAEC;
+extern Unk09A1DAEC *D_09A1DAEC;
 extern void func_08813D40(Unk089CBBE4 *);
-extern void func_088AB514(s32, s32, Msg *);
+extern void func_088AB514(Unk09A1DAEC *, s32, Msg *);
 }
 
 static inline bool is_own(UnkObj_A *obj) {

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AD7CE8_game_task.
  */
+#include "unk_parts.h"
 #include "unk_game.h"
 
 /* func_09AD7CE8_game_task (game_task.ovl, ULES01213) */
@@ -9,10 +10,10 @@ typedef int s32;
 typedef unsigned char u8;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_09A4F06C;
+extern Unk09A4F06C *D_09A4F06C;
 
-extern s32 func_088CDCF4(char *arg0);
-extern s32 func_088CDCC8(char *arg0);
+extern s32 func_088CDCF4(Unk09A4F06C *arg0);
+extern s32 func_088CDCC8(Unk09A4F06C *arg0);
 
 static inline u8 flag2(char *p) {
     return (*(s32 *)(p + 0x638) & 2) != 0;

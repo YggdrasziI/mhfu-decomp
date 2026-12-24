@@ -6,6 +6,7 @@
  *
  * C++: virtual call.
  */
+#include "unk_parts.h"
 #include "unk_player.h"
 #include "unk_game.h"
 
@@ -20,7 +21,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern s32 D_09C121B0;
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_088AB500(u8 *arg0, u8 *arg1, char *arg2);
-extern void func_088AB7D8(s32, s32, s32);
+extern void func_088AB7D8(Unk09A1DAEC *, s32, s32);
 extern void func_088AB980(s32, s32, s32);
 extern void func_09AB3540(s32, s32, s32);
 
@@ -50,7 +51,7 @@ s32 func_088AB35C(s32 arg0, s32 arg1, s32 arg2) {
             func_09AB3540(D_09C121B0, arg0, arg1);
             break;
         case 10:
-            func_088AB7D8(arg2, arg0, arg1);
+            func_088AB7D8((Unk09A1DAEC *)arg2, arg0, arg1);
             break;
         case 0:
         case 5:

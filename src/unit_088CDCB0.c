@@ -2,9 +2,10 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_parts.h"
 
 typedef unsigned char u8;
 
-u8 func_088CDCB0(char *arg0) {
-    return *(u8 *)((*(char **)((char *)((arg0 + (*(u8 *)(arg0 + 1) << 5))) + 0x20)) + 6);
+u8 func_088CDCB0(Unk09A4F06C *arg0) {
+    return ((Unk09A4F06C *)((char *)arg0 + (arg0->unk1 << 5)))->unk4[0].unk1C->unk6;
 }

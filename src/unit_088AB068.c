@@ -7,6 +7,7 @@
  * func_088AB35C / func_088AB490 / func_088AB4B0 with the object as their
  * argument), then clears the object's state bytes.
  */
+#include "unk_parts.h"
 
 /* Speed mode: 0.05f is built with lui/ori instead of read from the data,
  * and the copy loop steps two pointers. */
@@ -46,31 +47,13 @@ typedef struct {
     Member member[4];
 } Members;
 
-typedef struct {
-    char unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
-    u8 unk4;
-    u8 unk5;
-    u8 self;
-    u8 unk7;
-    char unk8[0x168];
-    u8 unk170;
-    u8 unk171;
-    u8 unk172;
-    u8 unk173;
-    u8 unk174;
-    u8 unk175;
-} Lobby;
-
 extern int memcpy(void *, void *, s32);
 extern void func_088A9914(Config *);
 extern s32 func_088AB35C(s32, s32, s32);
-extern void func_088AB490(u8, u8 *);
-extern void func_088AB4B0(s32, char *);
+extern void func_088AB490(u8, Unk09A1DAEC *);
+extern void func_088AB4B0(s32, Unk09A1DAEC *);
 
-void func_088AB068(Lobby *lobby, Members *m) {
+void func_088AB068(Unk09A1DAEC *lobby, Members *m) {
     Member *p;
     s32 i;
     Config cfg;
@@ -95,7 +78,7 @@ void func_088AB068(Lobby *lobby, Members *m) {
     cfg.unk68 = (void *) func_088AB4B0;
     cfg.unk6C = lobby;
     func_088A9914(&cfg);
-    lobby->self = m->self;
+    lobby->unk6 = m->self;
     lobby->unk7 = 0;
     lobby->unk170 = 0;
     lobby->unk172 = 0;
@@ -104,8 +87,8 @@ void func_088AB068(Lobby *lobby, Members *m) {
     lobby->unk174 = 1;
     lobby->unk175 = 0;
     lobby->unk1 = 0;
-    lobby->unk2 = 0;
-    lobby->unk3 = 0;
-    lobby->unk4 = 0;
-    lobby->unk5 = 0;
+    lobby->unk2[0] = 0;
+    lobby->unk2[1] = 0;
+    lobby->unk2[2] = 0;
+    lobby->unk2[3] = 0;
 }

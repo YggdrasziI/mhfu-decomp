@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_parts.h"
 #include "unk_text.h"
 #include "unk_sound.h"
 #include "unk_main.h"
@@ -37,7 +38,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern Unk08A631A8 *D_08A631A8;
 extern s32 D_08A62C6C;
 extern Unk08A62D8C *D_08A62D8C;
-extern char *D_09A1FDDC;
+extern Unk09A1FDDC *D_09A1FDDC;
 
 extern void memset(void *, s32, s32);
 extern void memcpy(void *, void *, s32);
@@ -242,7 +243,7 @@ s32 func_088BE550(Unk09A44C60 *arg0) {
             func_088BFEF8(arg0, func_08851680(D_089CC438, 0x3D));
             arg0->unk9AC = 0;
             arg0->unkC = 0xB;
-        } else if (arg0->unk9AC != 0 && *(u8 *)(D_09A1FDDC + 0xD) != 0) {
+        } else if (arg0->unk9AC != 0 && D_09A1FDDC->unkD != 0) {
             arg0->unk9AC = 0;
             arg0->unkC = 0;
         } else if (D_08A62C6C & 0x4000) {
