@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B04FB0_game_task.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 /* func_09B04FB0_game_task: steps the state byte at +0x790 (0 -> 1), then
@@ -19,7 +20,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern u8 func_08864348(char *, s32, float);
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
@@ -27,7 +28,7 @@ extern void func_09C6F220(UnkObj_A *, s32, s32);
 extern void func_09C6F5E8(Vec *, s32, f32);
 extern void func_09C8A430(float, UnkObj_A *, s32, s32);
 extern void func_09ACD390_game_task(UnkObj_A *, s32, Vec *, f32);
-extern void func_09B64480_game_task(char *, UnkObj_A *, s32);
+extern void func_09B64480_game_task(Unk09C18FD0 *, UnkObj_A *, s32);
 
 #define KEY(k) func_08864348(p->unk80, 0, k)
 

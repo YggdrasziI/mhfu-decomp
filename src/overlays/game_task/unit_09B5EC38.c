@@ -8,6 +8,7 @@
  * bit 0 of +0xBC is set.
  * Offsets are raw; bounds are a hypothesis.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -18,11 +19,11 @@ typedef float f32;
 
 typedef struct Vec Vec;
 
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern u8 func_08864408(char *, s32, f32);
 extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
-extern void func_09B65D18_game_task(char *, UnkObj_A *, s32);
+extern void func_09B65D18_game_task(Unk09C18FD0 *, UnkObj_A *, s32);
 extern void func_09B5D6B0_game_task(UnkObj_A *);
 
 void func_09B5EC38_game_task(UnkObj_A *p) {

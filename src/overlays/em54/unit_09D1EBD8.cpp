@@ -3,6 +3,8 @@
  * Close to func_09D1D6D8_em54 (src/overlays/em54/unit_09D1D6D8.cpp), plus the
  * release of the pointer at +0x84.
  */
+#include "unk_nodes.h"
+
 typedef int s32;
 typedef unsigned char u8;
 typedef float f32;
@@ -13,11 +15,11 @@ typedef void (C::*PMF)();
 
 extern "C" {
 
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern F2 D_09D376B8_em54;
 extern f32 D_09D376C0_em54;
 extern s32 __ptmf_test(f32 *);
-extern void func_09B66CF8(char *, char *);
+extern void func_09B66CF8(Unk09C18FD0 *, char *);
 
 void func_09D1EBD8_em54(char *arg0) {
     F3 sp14;

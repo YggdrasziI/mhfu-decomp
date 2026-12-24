@@ -6,6 +6,7 @@
  * (+0x5030 last added, +0x5034 count).
  * Names are hypotheses read from the code.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -56,7 +57,7 @@ typedef struct Obj {
     Sub sub;
 } Obj;
 
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern Vec D_09D35080_em54;
 extern void func_08865F24(UnkObj_A *, Vec *, s32);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
@@ -84,8 +85,8 @@ void func_09D1A2E0_em54(Obj *p, UnkObj_A *o, s32 key, s32 kind, s32 idx, s32 ax,
     Vec off;
     Mtx *m;
     Sub *sub;
-    char *g;
-    char *n;
+    Unk09C18FD0 *g;
+    Unk09C18FD0_502C *n;
 
     p->type = 0x1D;
     p->kind = kind;
@@ -121,15 +122,15 @@ void func_09D1A2E0_em54(Obj *p, UnkObj_A *o, s32 key, s32 kind, s32 idx, s32 ax,
     sub->idx = idx;
     sub->key = key;
     g = D_09C18FD0;
-    n = *(char **)(g + 0x502C);
+    n = g->unk502C;
     if (n == 0) {
-        *(char **)(g + 0x502C) = (char *)p;
+        g->unk502C = (Unk09C18FD0_502C *)p;
     } else {
-        p->next = n;
+        p->next = (void *)n;
         p->prev = 0;
-        *(char **)(*(char **)(g + 0x502C) + 8) = (char *)p;
-        *(char **)(g + 0x502C) = (char *)p;
+        g->unk502C->unk8 = (Unk09C18FD0_502C *)p;
+        g->unk502C = (Unk09C18FD0_502C *)p;
     }
-    *(char **)(g + 0x5030) = (char *)p;
-    *(s32 *)(g + 0x5034) += 1;
+    g->unk5030 = (Unk09C18FD0_502C *)p;
+    g->unk5034 += 1;
 }

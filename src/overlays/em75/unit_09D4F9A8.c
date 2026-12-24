@@ -1,13 +1,15 @@
 /* unit_09D4F9A8: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D4F9A8_em75.
  */
+#include "unk_nodes.h"
+
 typedef short s16;
 typedef int s32;
 typedef unsigned char u8;
 
 extern char D_089BF4C4;
-extern char *D_09C18FD0;
-extern void func_09B66CF8(char *, char *);
+extern Unk09C18FD0 *D_09C18FD0;
+extern void func_09B66CF8(Unk09C18FD0 *, char *);
 extern void *func_09B67110(void *, s16);
 extern void func_09B67160(s32);
 

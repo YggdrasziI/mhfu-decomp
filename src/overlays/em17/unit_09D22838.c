@@ -1,6 +1,7 @@
 /* unit_09D22838: module em17 (ULES01213)
  * Bounds (hypothesis): one function, func_09D22838_em17.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 /* func_09D22838_em17: three-state machine on the u8 at +0x1D5. */
@@ -10,11 +11,11 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern u8 func_08864348(f32, char *, s32);
 extern s32 func_09AD95B8(UnkObj_A *, u16, u16, u16, u16);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09B63E40(char *, UnkObj_A *, s32, s32, s32, s32, s32, s32);
+extern void func_09B63E40(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, s32, s32, s32);
 extern void func_09D1E7B8_em17(UnkObj_A *);
 
 void func_09D22838_em17(UnkObj_A *p) {

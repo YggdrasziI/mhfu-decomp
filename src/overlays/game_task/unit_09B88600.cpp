@@ -3,6 +3,8 @@
  * Owns two pointers to virtual members, 12 bytes each, 8-aligned:
  * 0x09C03D60 {0, 0x10, 0} (v2) and 0x09C03D70 {0, 0x24, 0} (v7).
  */
+#include "unk_nodes.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -70,8 +72,8 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_09C18FD0_game_task;
-extern Node *func_09B66C68_game_task(char *);
+extern Unk09C18FD0 *D_09C18FD0_game_task;
+extern Node *func_09B66C68_game_task(Unk09C18FD0 *);
 extern void func_09B671B8_game_task(Obj *);
 extern void func_09B672F8_game_task(Obj *);
 extern void func_09B872E0_game_task(Obj *);

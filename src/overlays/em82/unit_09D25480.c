@@ -1,4 +1,5 @@
 /* func_09D25480_em82 (em82.ovl, ULES01213) */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 
@@ -12,10 +13,10 @@ extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u8 func_08864408(char *, s32, float);
 extern u8 func_08864348(char *, s32, float);
 extern u8 func_09AD9B50(UnkObj_A *, u16, s32);
-extern void func_09B63D30(char *, UnkObj_A *, s32, s32, s32, u16, s32);
+extern void func_09B63D30(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, u16, s32);
 extern void func_09D1D140_em82(UnkObj_A *);
 
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern u16 D_09D329A8_em82;
 extern u16 D_09D329AA_em82;
 

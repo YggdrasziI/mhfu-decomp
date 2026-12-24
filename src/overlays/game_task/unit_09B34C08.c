@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B34C08_game_task.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -10,11 +11,11 @@ typedef unsigned short u16;
 
 #pragma optimize_for_size off
 
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern u8 func_08864348(float, char *, s32);
 extern void func_09C79370(UnkObj_A *, u8, u8, float);
-extern void func_09B653C8_game_task(char *, UnkObj_A *, s32);
+extern void func_09B653C8_game_task(Unk09C18FD0 *, UnkObj_A *, s32);
 extern void func_09B31A10_game_task(UnkObj_A *, s32, s32);
 
 void func_09B34C08_game_task(UnkObj_A *p) {

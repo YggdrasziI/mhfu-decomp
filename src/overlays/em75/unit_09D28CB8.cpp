@@ -5,6 +5,7 @@
  * compiler does so only for a static function of the same file). C++ because some functions make
  * virtual calls; the functions first matched as C compile to the same code as C++.
  */
+#include "unk_nodes.h"
 #pragma exceptions off
 
 typedef signed char s8;
@@ -1041,9 +1042,9 @@ struct Obj_09D29E90 {
     u8 b769; /* 0x769 */
 };
 
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern char *D_08A62D8C;
-extern void func_09B661E8(void *, void *, s32);
+extern void func_09B661E8(Unk09C18FD0 *, void *, s32);
 extern void func_09D23210_em75(void *);
 extern void func_09ACD460(void *, void *);
 extern f32 func_088575C0(Unk089CC438 *, void *, void *);
@@ -2649,8 +2650,8 @@ void func_09D2CD60_em75(Obj_09D2CD60 *p) {
 extern s8 D_089AA1C8[];
 extern void func_08865F24(void *, void *, s16);
 extern void func_09CB14D0(s32, void *, void *, f32, f32, s32, s32, s32, s32, s32, s32, u8);
-extern void func_09B662B0(void *, void *, s32);
-extern void func_09B66A78(void *, void *, s32, s32, s32, s32, s32);
+extern void func_09B662B0(Unk09C18FD0 *, void *, s32);
+extern void func_09B66A78(Unk09C18FD0 *, void *, s32, s32, s32, s32, s32);
 extern void func_09D1A260_em75(void *);
 extern void func_09D25408_em75(void *);
 extern void func_09D36BF0_em75(void *, s32, s32, s32);
@@ -2746,7 +2747,7 @@ extern s16 D_09D588C8_em75[];
 extern Off D_09D588E0_em75[];
 extern Off D_09D588E4_em75[]; /* D_09D588E0_em75 + 4: the z column */
 extern s8 *D_09D589E0_em75[];
-extern void func_09B664A0(f32, void *, void *, void *, s32);
+extern void func_09B664A0(f32, Unk09C18FD0 *, void *, void *, s32);
 
 static inline void vec_set_09D2D228(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -2848,7 +2849,7 @@ void func_09D2D228_em75(UnkObj_A *o, s32 arg1) {
 
 extern void func_09C6F370(f32, void *, s32, s32);
 extern void func_08813024(void *, s32, void *, s8);
-extern void func_09B63C58(void *, void *, void *, s32);
+extern void func_09B63C58(Unk09C18FD0 *, void *, void *, s32);
 
 static inline void rotate(Mtx *m, Vec *v, Vec *dst) {
     asm {

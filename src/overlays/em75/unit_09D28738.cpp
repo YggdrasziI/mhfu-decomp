@@ -1,6 +1,7 @@
 /* unit_09D28738: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D28738_em75.
  */
+#include "unk_nodes.h"
 #pragma exceptions off
 
 typedef int s32;
@@ -59,12 +60,12 @@ struct Obj {
 };
 
 extern "C" {
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 
 extern u8 func_08864348(f32, char *, s32);
 extern void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
 extern u8 func_09AD9A10(Obj *o, s32 arg1, u8 flags);
-extern void func_09B661E8(s32 arg0, Obj *ent, s32 arg2);
+extern void func_09B661E8(Unk09C18FD0 *arg0, Obj *ent, s32 arg2);
 extern void func_09D26158_em75(Obj *p, s16 a1, s32 a2);
 extern s32 func_09D262C0_em75(Obj *p);
 
@@ -81,17 +82,17 @@ void func_09D28738_em75(Obj *p, s32 arg1) {
             func_09AC5228(p, 0x11, 1, 0x3C);
             p->state++;
             if (p->kind == 0x51) {
-                func_09B661E8((s32)D_09C18FD0, p, 0x1F);
+                func_09B661E8(D_09C18FD0, p, 0x1F);
             } else {
-                func_09B661E8((s32)D_09C18FD0, p, 6);
+                func_09B661E8(D_09C18FD0, p, 6);
             }
         } else if (p->id == 0x3F5) {
             func_09AC5228(p, 0x11, 1, 0x56);
             p->state++;
             if (p->kind == 0x51) {
-                func_09B661E8((s32)D_09C18FD0, p, 0x1F);
+                func_09B661E8(D_09C18FD0, p, 0x1F);
             } else {
-                func_09B661E8((s32)D_09C18FD0, p, 6);
+                func_09B661E8(D_09C18FD0, p, 6);
             }
         } else {
             func_09AC5228(p, 0x11, 0, 0);
@@ -117,17 +118,17 @@ void func_09D28738_em75(Obj *p, s32 arg1) {
         if (p->kind == 0x51) {
             if (func_08864348(40.0f, p->ent, 0)) {
                 p->state++;
-                func_09B661E8((s32)D_09C18FD0, p, 0x1F);
+                func_09B661E8(D_09C18FD0, p, 0x1F);
             }
         } else if (p->kind == 0x4B) {
             if (func_08864348(40.0f, p->ent, 0)) {
                 p->state++;
-                func_09B661E8((s32)D_09C18FD0, p, 6);
+                func_09B661E8(D_09C18FD0, p, 6);
             }
         } else {
             if (func_08864348(70.0f, p->ent, 0)) {
                 p->state++;
-                func_09B661E8((s32)D_09C18FD0, p, 6);
+                func_09B661E8(D_09C18FD0, p, 6);
             }
         }
         /* fall through */

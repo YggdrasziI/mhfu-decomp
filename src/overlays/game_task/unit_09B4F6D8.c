@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B4F6D8_game_task.
  */
+#include "unk_nodes.h"
 
 /* func_09B4F6D8_game_task: state machine on the byte at +0x1D5 (four
  * steps), moving the object with func_09B4E2F0_game_task each frame. Names
@@ -27,11 +28,11 @@ typedef struct {
 
 extern u16 D_09BF54E0_game_task[];
 extern Pair D_09BF54E8_game_task[][2];
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 
 extern void func_08865E40(char *);
 extern void func_09B4E4C8_game_task(char *o, u8 k);
-extern void func_09B65D18_game_task(char *, char *, s32);
+extern void func_09B65D18_game_task(Unk09C18FD0 *, char *, s32);
 extern u16 func_09AC8AF0_game_task(char *, Vec *, Vec *);
 extern void func_09AD9860_game_task(char *s, f32 a, f32 b, u16 flags);
 extern s16 func_09B4E2F0_game_task(char *o);

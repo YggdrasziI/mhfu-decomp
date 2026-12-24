@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B15F10_game_task.
  */
+#include "unk_nodes.h"
 
 /* func_09B15F10_game_task: refreshes the state copy at +0x7E4 from +0x324,
  * then dispatches keyed calls per state. Offsets are raw. */
@@ -17,11 +18,11 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern u8 func_08864348(char *, s32, float);
 extern void func_09C6F220(char *, s32, s32);
 extern void func_09ACD390_game_task(char *, s32, Vec *, f32);
-extern void func_09B64778_game_task(char *, char *, s32);
+extern void func_09B64778_game_task(Unk09C18FD0 *, char *, s32);
 
 #define KEY(k) func_08864348(p + 0x80, 0, k)
 

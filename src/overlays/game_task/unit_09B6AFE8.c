@@ -1,6 +1,7 @@
 /* unit_09B6AFE8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B6AFE8_game_task.
  */
+#include "unk_nodes.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -34,8 +35,8 @@ extern s32 D_09BFDD88_game_task[];
 extern Ent D_09BFE048_game_task[];
 extern Ent D_09BFE060_game_task[];
 extern Ent D_09BFE078_game_task[];
-extern s32 func_09B67638_game_task(char *, s32);
-extern void func_09B674C0_game_task(char *, char *, s32, char *);
+extern s32 func_09B67638_game_task(Unk09C18FD0_502C *, s32);
+extern void func_09B674C0_game_task(Unk09C18FD0_502C *, char *, s32, char *);
 extern u8 func_088D6A1C(char *, u8);
 extern u8 func_088D6A54(char *, u8);
 
@@ -75,10 +76,10 @@ void func_09B6AFE8_game_task(char *o) {
     owner = *(char **)(o + 0x10);
     switch (*(u8 *)(o + 0xD)) {
     case 0x12:
-        func_09B67638_game_task(o, 0x400);
+        func_09B67638_game_task((Unk09C18FD0_502C *)o, 0x400);
         break;
     case 8:
-        func_09B67638_game_task(o, 0x1010);
+        func_09B67638_game_task((Unk09C18FD0_502C *)o, 0x1010);
         break;
     case 6:
     case 0xA:
@@ -87,13 +88,13 @@ void func_09B6AFE8_game_task(char *o) {
     case 0xE:
     case 0xF:
     case 0x15:
-        func_09B67638_game_task(o, 0x1000);
+        func_09B67638_game_task((Unk09C18FD0_502C *)o, 0x1000);
         break;
     default:
-        func_09B67638_game_task(o, 0);
+        func_09B67638_game_task((Unk09C18FD0_502C *)o, 0);
         break;
     }
-    func_09B674C0_game_task(o, *(char **)(o + 0x10), D_09BFDEF0_game_task[*(u8 *)(o + 0xD)], D_09BFDEE8_game_task);
+    func_09B674C0_game_task((Unk09C18FD0_502C *)o, *(char **)(o + 0x10), D_09BFDEF0_game_task[*(u8 *)(o + 0xD)], D_09BFDEE8_game_task);
     *(s32 *)(o + 0x34) = D_09BFDD88_game_task[*(u8 *)(o + 0x26)];
     *(s32 *)(o + 0x38) = 0;
     *(u16 *)(o + 0x18) = *(u16 *)(owner + 0x29A);

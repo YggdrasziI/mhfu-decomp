@@ -1,9 +1,11 @@
+#include "unk_nodes.h"
+
 typedef int s32;
 typedef unsigned char u8;
 
-extern char *D_09C18FD0;
-extern void func_09B658B8(char *, char *, s32, s32, s32, s32);
-extern void func_09B63D30(char *, char *, s32, s32, s32, s32, s32);
+extern Unk09C18FD0 *D_09C18FD0;
+extern void func_09B658B8(Unk09C18FD0 *, char *, s32, s32, s32, s32);
+extern void func_09B63D30(Unk09C18FD0 *, char *, s32, s32, s32, s32, s32);
 
 void func_09D1FA08_em02(char *p, s32 a) {
     if (*(u8 *)(p + 0x1E8) == 0x47) {

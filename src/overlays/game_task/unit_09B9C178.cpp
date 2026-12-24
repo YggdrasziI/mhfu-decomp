@@ -1,6 +1,7 @@
 /* unit_09B9C178: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B9C178_game_task.
  */
+#include "unk_nodes.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -35,8 +36,8 @@ extern s32 __ptmf_test(f32 *);
 extern char *func_088DCEBC(s32, s32);
 extern Mtx *func_08865F68(char *, s32);
 extern u8 func_088D6A1C(char *, u8);
-extern void func_09B674C0_game_task(char *, char *, s32, char *);
-extern void func_09B671B8_game_task(char *);
+extern void func_09B674C0_game_task(Unk09C18FD0_502C *, char *, s32, char *);
+extern void func_09B671B8_game_task(Unk09C18FD0_502C *);
 extern void func_09B9C948_game_task(char *);
 
 static inline void mtx_copy(Mtx *dst, Mtx *src) {
@@ -83,7 +84,7 @@ void func_09B9C178_game_task(char *o) {
     e = func_088DCEBC(D_09A4F0C4, *(u8 *)(o + 0x15));
     *(s16 *)(o + 0xC4) = 0;
     mtx_copy((Mtx *)(o + 0xE0), func_08865F68(e, 0xE));
-    func_09B674C0_game_task(o, e, *(u8 *)(o + 0xD), D_09C0B318_game_task);
+    func_09B674C0_game_task((Unk09C18FD0_502C *)o, e, *(u8 *)(o + 0xD), D_09C0B318_game_task);
     *(s16 **)(o + 0x34) = D_09C0B280_game_task[*(u8 *)(o + 0x26)];
     *(s32 *)(o + 0x38) = 0;
     *(u16 *)(o + 0x18) = *(u16 *)(e + 0x29A);
@@ -127,7 +128,7 @@ void func_09B9C178_game_task(char *o) {
             *(u8 *)(o + 0x1C) = 0;
         }
     }
-    func_09B671B8_game_task(o);
+    func_09B671B8_game_task((Unk09C18FD0_502C *)o);
     set_pmf(o);
 }
 

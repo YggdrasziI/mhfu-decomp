@@ -1,6 +1,7 @@
 /* unit_09D2C970: module em54 (ULES01213)
  * Bounds (hypothesis): one function, func_09D2C970_em54.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 
 /* func_09D2C970_em54: per-animation frame events. Copies the animation id at
@@ -38,7 +39,7 @@ struct Obj {
 };
 
 extern "C" {
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern Unk089CC438 *D_089CC438;
 extern char *D_09D1A060;
 extern u8 func_08864348(char *, s32, f32);
@@ -47,10 +48,10 @@ extern u8 func_08865BAC(char *);
 extern u8 func_09C411A8(char *, Vec *);
 extern void func_09ACB940(char *, s32, s32, s32);
 extern void func_09ACD390(char *, s32, Vec *, f32);
-extern void func_09B63C58(char *, char *, Vec *, s32);
-extern void func_09B63E40(char *, char *, s32, s32, s32, s32, s32, s32);
-extern void func_09B64140(char *, char *, Vec *, s32);
-extern void func_09B658B8(char *, char *, s32, s32, s32, s32);
+extern void func_09B63C58(Unk09C18FD0 *, char *, Vec *, s32);
+extern void func_09B63E40(Unk09C18FD0 *, char *, s32, s32, s32, s32, s32, s32);
+extern void func_09B64140(Unk09C18FD0 *, char *, Vec *, s32);
+extern void func_09B658B8(Unk09C18FD0 *, char *, s32, s32, s32, s32);
 extern void func_09C6F068(f32, char *, s32, s32, s32, s32);
 extern void func_09C6F370(char *, s32, s32, f32);
 extern void func_09C79370(f32, char *, u8, u8);

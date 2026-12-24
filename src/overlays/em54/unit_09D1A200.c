@@ -1,3 +1,4 @@
+#include "unk_nodes.h"
 #pragma optimize_for_size off
 /* unit_09D1A200: module em54 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1A200_em54.
@@ -25,10 +26,10 @@ typedef struct Obj {
     Part part[6];
 } Obj;
 
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern char D_089BEB90;
 extern s16 D_09D350A0_em54[];
-extern void func_09B66CF8(char *, char *);
+extern void func_09B66CF8(Unk09C18FD0 *, char *);
 extern void *func_09B67110(void *, s16);
 extern void func_09B67160(s32);
 

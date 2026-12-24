@@ -1,6 +1,7 @@
 /* unit_09BAB600: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BAB600_game_task.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -11,12 +12,12 @@ typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_09A6F4C0_game_task(UnkObj_A *obj, s32 arg1, s16 a, s16 b);
 extern void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
 extern s32 func_09A8B000_game_task(UnkObj_A *);
-extern void func_09B62E48_game_task(char *, UnkObj_A *, s32, s32);
+extern void func_09B62E48_game_task(Unk09C18FD0 *, UnkObj_A *, s32, s32);
 extern u8 func_08864408(float, char *, s32);
 extern u8 func_08864348(float, char *, s32);
 extern void func_08865CEC(UnkObj_A *arg0, s16 arg1);

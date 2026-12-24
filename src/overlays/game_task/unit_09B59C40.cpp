@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B59C40_game_task.
  */
+#include "unk_nodes.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -10,11 +11,11 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-extern "C" char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern "C" void func_09AC5228_game_task(char *, s32, s32, s32);
 extern "C" u8 func_08864348(f32, char *, s32);
 extern "C" void func_09B585A0_game_task(char *);
-extern "C" void func_09B63D30_game_task(char *, char *, s32, s32, s32, s32, s32);
+extern "C" void func_09B63D30_game_task(Unk09C18FD0 *, char *, s32, s32, s32, s32, s32);
 
 /* func_09B59C40_game_task: three-step state machine on the byte at +0x1D5;
  * the s8 argument selects the timer at +0x414 (0x28, 0x32 or 0x3C).

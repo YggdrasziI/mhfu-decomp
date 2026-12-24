@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B41C00_game_task, and its jump
  * table jtbl_09C0EF98_game_task (0x09C0EF98, 90 words, cases 0x3E9-0x442).
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 
 /* func_09B41C00_game_task: refreshes the motion id at +0x7D4 from +0x324,
@@ -98,7 +99,7 @@ static inline void rot_yp(Vec *v, f32 a) {
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 u8 func_08864348(f32, char *, s32);
 u8 func_08865BAC(Obj *);
 void func_08865F24(Obj *, Vec *, s16);
@@ -109,8 +110,8 @@ void func_09B418A8_game_task(Obj *, s32, u8, f32);
 void func_09B41930_game_task(Obj *, s16);
 void func_09B41AB8_game_task(Obj *, s32, s32);
 void func_09B41B48_game_task(Obj *);
-void func_09B653C8_game_task(char *, Obj *, s32);
-void func_09B658B8_game_task(char *, Obj *, s32, s32, s32, s32);
+void func_09B653C8_game_task(Unk09C18FD0 *, Obj *, s32);
+void func_09B658B8_game_task(Unk09C18FD0 *, Obj *, s32, s32, s32, s32);
 void func_09C79370(Obj *, u8, u8, f32);
 void func_09C7F420(Vec *, u16, s32, s32, f32);
 void func_09C8A430(f32, Obj *, s32, s32);

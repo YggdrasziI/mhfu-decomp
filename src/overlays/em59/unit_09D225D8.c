@@ -1,18 +1,20 @@
 /* unit_09D225D8: module em59 (ULES01213)
  * Bounds (hypothesis): one function, func_09D225D8_em59.
  */
+#include "unk_nodes.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 
 extern void func_09AC5228(char *, s32, s32, s32);
 extern u8 func_08864348(f32, char *, s32);
-extern void func_09B658B8(char *, char *, s32, s32, s32, s32);
-extern void func_09B65B58(char *, char *, s32, s32, s32, s32, s32);
+extern void func_09B658B8(Unk09C18FD0 *, char *, s32, s32, s32, s32);
+extern void func_09B65B58(Unk09C18FD0 *, char *, s32, s32, s32, s32, s32);
 extern void func_09D1DFA8_em59(char *);
 
 void func_09D225D8_em59(char *p, u8 arg) {

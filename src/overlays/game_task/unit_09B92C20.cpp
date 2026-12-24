@@ -6,6 +6,7 @@
  * 0x09C104E0 (19) and a pointer to virtual member, 12 bytes, 8-aligned:
  * 0x09C0ABB0 {0, 0x10, 0} (v10). Names are hypotheses read from the code.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -119,7 +120,7 @@ extern Unk089CC438 *D_089CC438;
 extern s8 D_089AA1C8[];
 extern char *D_08A62D8C;
 extern char *D_08A631A0;
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 extern s16 D_09C0A8A8_game_task[];
@@ -138,7 +139,7 @@ extern s32 func_09ACB3E0_game_task(Owner *, s32, s32, s32, s32, Vec *, s32);
 extern f32 func_088575C0(Unk089CC438 *, Vec *, Vec *);
 extern void func_08884C9C(char *, f32);
 extern u16 func_088900C4(char *, s32);
-extern Node *func_09B66C68_game_task(char *);
+extern Node *func_09B66C68_game_task(Unk09C18FD0 *);
 extern void func_09B9A4E8_game_task(Obj *, Part *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {

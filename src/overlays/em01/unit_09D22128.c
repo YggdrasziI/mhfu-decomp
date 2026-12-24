@@ -1,6 +1,8 @@
 /* unit_09D22128: module em01 (ULES01213)
  * Bounds (hypothesis): one function, func_09D22128_em01.
  */
+#include "unk_nodes.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
@@ -38,10 +40,10 @@ typedef struct Obj {
 
 extern void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
 
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern u8 func_08864348(Ent *, s32, f32);
 extern void func_09C7F280(Obj *, s16, s32, s32);
-extern void func_09B63D30(char *, Obj *, s32, s32, s32, s32, s32);
+extern void func_09B63D30(Unk09C18FD0 *, Obj *, s32, s32, s32, s32, s32);
 extern void func_09D2EC88_em01(Obj *, u8);
 extern u8 func_08864408(Ent *, s32, f32);
 extern s32 func_09D2EFC8_em01(Obj *);

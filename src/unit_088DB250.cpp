@@ -13,6 +13,7 @@
  * C++: bool conversions. Optimized for speed (loops over the slots through
  * a stepped pointer).
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -36,10 +37,10 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern s32 D_08A62C5C;
-extern s32 D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 
 extern void func_088666B4(s32, s32);
-extern void func_09B62E00(s32);
+extern void func_09B62E00(Unk09C18FD0 *);
 extern void func_088D2894(char *);
 extern void func_088D2E04(char *);
 extern void func_088D61CC(char *);

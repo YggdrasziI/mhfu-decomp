@@ -1,3 +1,4 @@
+#include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 /* unit_09D1CE78: module em54 (ULES01213)
@@ -15,10 +16,10 @@ typedef struct {
 
 extern s8 D_089AA1C8[];
 extern Unk089CC438 *D_089CC438;
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern s32 func_08866284(char *);
 extern void func_09ACB3E0(char *, s32, s32, s32, s32, Vec *, s32);
-extern void func_09B64140(s32, s32, s32, s32);
+extern void func_09B64140(Unk09C18FD0 *, s32, s32, s32);
 extern void func_09C9BD10(Vec *pos, s32 a, s32 b, f32 f, s32 c);
 
 void func_09D1CE78_em54(char *p, Vec *pos) {
@@ -79,6 +80,6 @@ void func_09D1CE78_em54(char *p, Vec *pos) {
         o = *(char **)(p + 0x10);
         func_09ACB3E0(o, 0x3C, D_089AA1C8[*(u8 *)(o + 0x1E8)], func_08866284(o), 0, (Vec *)(p + 0x40), 3);
         func_09C9BD10(pos, *(u16 *)(p + 0x94), n, f, *(u8 *)(*(char **)(p + 0x10) + 0x1E8));
-        func_09B64140((s32)D_09C18FD0, *(s32 *)(p + 0x10), (s32)pos, (u8)kind);
+        func_09B64140(D_09C18FD0, *(s32 *)(p + 0x10), (s32)pos, (u8)kind);
     }
 }

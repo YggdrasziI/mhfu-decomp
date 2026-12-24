@@ -1,6 +1,8 @@
 /* unit_09B97C48: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B97C48_game_task.
  */
+#include "unk_nodes.h"
+
 /* Releases the object held at +0x44 of each entry (0x60 bytes each, from +0xF0),
  * as many entries as the kind (+0xD) has. */
 #pragma optimize_for_size off
@@ -15,9 +17,9 @@ typedef struct Part {
     char pad1[0x60 - 0x44 - 4];
 } Part;
 
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern s16 D_09C0A8A8_game_task[];
-extern void func_09B66CF8_game_task(char *, char *);
+extern void func_09B66CF8_game_task(Unk09C18FD0 *, char *);
 
 void func_09B97C48_game_task(char *self) {
     Part *p = (Part *)(self + 0xF0);

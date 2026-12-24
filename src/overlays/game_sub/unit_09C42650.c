@@ -1,6 +1,7 @@
 /* unit_09C42650: 0x09C42650-0x09C42CA0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C42650_game_sub.
  */
+#include "unk_nodes.h"
 
 /* func_09C42650_game_sub: tests the collision records of attack a (shapes
  * from a + 0x34) against entry e (its two spheres at e + 0x4A0, or the
@@ -66,7 +67,7 @@ extern void func_09C42CA0_game_sub(char *a, char *e, Vec *p, Vec *q);
 extern void func_09C42F00_game_sub(char *a, char *b, char *e, Vec *out);
 extern void func_09C43458_game_sub(char *a, char *b, char *e, Rec *r1, Rec *r2, Vec *out);
 extern void func_09C2C270_game_sub(s32 a0, char *a, char *b, char *e, Vec *out);
-extern s32 func_09B67628(char *a, s32 b);
+extern s32 func_09B67628(Unk09C18FD0_502C *a, s32 b);
 extern s32 func_09C45090_game_sub(s32 k);
 
 void func_09C42650_game_sub(char *a, char *b, char *e) {
@@ -159,7 +160,7 @@ void func_09C42650_game_sub(char *a, char *b, char *e) {
                     if (*(s8 *)(e + 0x635) == 0) {
                         goto next;
                     }
-                    if (func_09B67628(a, 0x10) == 0) {
+                    if (func_09B67628((Unk09C18FD0_502C *)a, 0x10) == 0) {
                         goto next;
                     }
                 }

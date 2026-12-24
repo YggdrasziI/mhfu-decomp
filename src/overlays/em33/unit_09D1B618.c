@@ -1,15 +1,16 @@
 /* func_09D1B618_em33 (em33.ovl, ULES01213): six-step state at +0x1D5
  * driving func_09AC5228 and func_09B63140; waits on bit 0 of the
  * halfword at +0xBC between steps, then calls func_09D1E330_em33. */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern s32 func_09B63140(char *, UnkObj_A *, s32);
+extern s32 func_09B63140(Unk09C18FD0 *, UnkObj_A *, s32);
 extern void func_09D1E330_em33(UnkObj_A *);
 
 void func_09D1B618_em33(UnkObj_A *p) {

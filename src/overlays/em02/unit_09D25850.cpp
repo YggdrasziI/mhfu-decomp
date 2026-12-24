@@ -1,4 +1,5 @@
 /* func_09D25850_em02: state machine on the byte at +0x1D5 (cases 0-9, jump table), then a func_09AD7EA8 check that resets the position and calls the virtual method at vtable +0x88. C++ for the virtual call. */
+#include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 #pragma exceptions off
@@ -45,7 +46,7 @@ struct Obj {
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern void func_09AC5228(Obj *, s32, s32, s32);
 extern u16 func_09AC8AF0(Obj *, Vec *, Vec *);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
@@ -54,7 +55,7 @@ extern void func_09AC8EE0(Obj *, s32, s32, s32);
 extern void func_09AC8CF8(Obj *, char *);
 extern void func_08865E40(Obj *);
 extern u8 func_08864408(f32, char *, s32);
-extern void func_09B658B8(char *, Obj *, s32, s32, s32, s32);
+extern void func_09B658B8(Unk09C18FD0 *, Obj *, s32, s32, s32, s32);
 extern void func_09D1F108_em02(Obj *, s32);
 extern s32 func_09D1F3D0_em02(Obj *);
 extern void func_09D1FA78_em02(Obj *);

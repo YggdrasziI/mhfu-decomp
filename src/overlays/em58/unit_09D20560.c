@@ -1,6 +1,8 @@
 /* unit_09D20560: module em58 (ULES01213)
  * Bounds (hypothesis): one function, func_09D20560_em58.
  */
+#include "unk_nodes.h"
+
 /* func_09D20560_em58: per-animation frame events. Copies the animation id at
  * +0x324 into +0x798 when it changed (and clears the byte at +0x79A), then
  * dispatches on it: each case makes sound/effect calls at given frames. Ends
@@ -22,12 +24,12 @@ typedef struct Sub {
     u8 step; /* 0xA */
 } Sub;
 
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern u8 func_08864348(f32, char *, s32);
 extern u8 func_08865BAC(char *);
 extern void func_08865F24(char *, Vec *, s16);
-extern void func_09B63C58(char *, char *, Vec *, s32);
-extern void func_09B65808(char *, char *, s32);
+extern void func_09B63C58(Unk09C18FD0 *, char *, Vec *, s32);
+extern void func_09B65808(Unk09C18FD0 *, char *, s32);
 extern void func_09C8A430(f32, char *, s32, s32);
 extern void func_09C8AAF8(Vec *, s32, s32, f32);
 extern void func_09D20558_em58(char *);

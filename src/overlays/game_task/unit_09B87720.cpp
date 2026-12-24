@@ -6,6 +6,7 @@
  * Owns pointers to virtual member {0, 0x28, 0} (v8), 12 bytes each, 8-aligned:
  * 3 at 0x09C03C90-0x09C03CBC (func_09B87720), 7 at 0x09C03CC0-0x09C03D2C (func_09B87B08).
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 typedef int s32;
@@ -84,7 +85,7 @@ struct Obj {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern char *D_09D1A060;
 extern void func_09AB9D50_game_task(Mtx *, Mtx *, f32);
 extern void func_09AB9E00_game_task(Mtx *, Mtx *, f32);
@@ -94,9 +95,9 @@ extern f32 func_09C3DA00(char *, Vec *);
 extern s32 func_09AB9FC8_game_task(char *, u8, Vec *, s32);
 extern s32 func_09AF42F8_game_task(char *);
 extern s32 func_09B52158_game_task(char *);
-extern void func_09B64140_game_task(char *, char *, Vec *, s32);
+extern void func_09B64140_game_task(Unk09C18FD0 *, char *, Vec *, s32);
 extern void func_09C6BBE0(Vec *, s32, s32, s32);
-extern void func_09B642D0_game_task(char *, char *, Vec *, s32, u16, s32);
+extern void func_09B642D0_game_task(Unk09C18FD0 *, char *, Vec *, s32, u16, s32);
 extern void func_09C752D0(Vec *, s32, f32);
 extern void func_09B87180_game_task(Obj *, char *);
 

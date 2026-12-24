@@ -1,6 +1,7 @@
 /* unit_09D1C2C8: module em55 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1C2C8_em55.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #pragma opt_rebuildconditionals off
 typedef unsigned char u8;
@@ -8,14 +9,14 @@ typedef unsigned short u16;
 typedef int s32;
 
 extern char *D_09A4F060;
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern u16 D_09CE4808[];
 extern u16 D_09CE5020, D_09CE5238, D_09CE516A, D_09CE5382, D_09CE516C, D_09CE5384;
 
 extern u8 func_08864348(float, char *, s32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09B658B8(char *, UnkObj_A *, s32, s32, s32, s32);
-extern void func_09B659B8(char *, UnkObj_A *, u16, s32, s32);
+extern void func_09B658B8(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, s32);
+extern void func_09B659B8(Unk09C18FD0 *, UnkObj_A *, u16, s32, s32);
 extern void func_09D1B0F0_em55(UnkObj_A *);
 extern void func_09D20B08_em55(UnkObj_A *);
 

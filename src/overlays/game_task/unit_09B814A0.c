@@ -1,6 +1,7 @@
 /* unit_09B814A0: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B814A0_game_task.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -14,7 +15,7 @@ extern s32 D_08A62D8C;
 extern char *D_08A631A0;
 extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
 extern u16 func_088900C4(char *, s32);
-extern s32 func_09B67BE8_game_task(char *);
+extern s32 func_09B67BE8_game_task(Unk09C18FD0_502C *);
 
 void func_09B814A0_game_task(char *o) {
     if (*(u16 *)(o + 0x18) != D_089CC438->unk6AF0E) {
@@ -27,23 +28,23 @@ void func_09B814A0_game_task(char *o) {
     case 0x22:
     case 0x26:
     case 0x37:
-        func_08883B54(D_08A62D8C, 1, 0x4D, 0, func_09B67BE8_game_task(o), 0, o + 0x40, 0xE, 0, 0, 0);
+        func_08883B54(D_08A62D8C, 1, 0x4D, 0, func_09B67BE8_game_task((Unk09C18FD0_502C *)o), 0, o + 0x40, 0xE, 0, 0, 0);
         break;
     case 2:
     case 0x16:
     case 0x29:
     case 0x38:
-        func_08883B54(D_08A62D8C, 1, 0x4F, 0, func_09B67BE8_game_task(o), 0, o + 0x40, 0xE, 0, 0, 0);
+        func_08883B54(D_08A62D8C, 1, 0x4F, 0, func_09B67BE8_game_task((Unk09C18FD0_502C *)o), 0, o + 0x40, 0xE, 0, 0, 0);
         break;
     case 7:
         if (func_088900C4(D_08A631A0, 1) & 1) {
-            func_08883B54(D_08A62D8C, 1, 0x4E, 0, func_09B67BE8_game_task(o), 0, o + 0x40, 0xE, 0, 0, 0);
+            func_08883B54(D_08A62D8C, 1, 0x4E, 0, func_09B67BE8_game_task((Unk09C18FD0_502C *)o), 0, o + 0x40, 0xE, 0, 0, 0);
         }
         break;
     case 8:
     case 0xe:
     case 0xf:
-        func_08883B54(D_08A62D8C, 1, 0x4E, 0, func_09B67BE8_game_task(o), 0, o + 0x40, 0xE, 0, 0, 0);
+        func_08883B54(D_08A62D8C, 1, 0x4E, 0, func_09B67BE8_game_task((Unk09C18FD0_502C *)o), 0, o + 0x40, 0xE, 0, 0, 0);
         break;
     }
 }

@@ -1,6 +1,7 @@
 /* unit_09D227B8: module em21 (ULES01213)
  * Bounds (hypothesis): one function, func_09D227B8_em21.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 /* func_09D227B8_em21 (em21.ovl, ULES01213) */
@@ -13,11 +14,11 @@ typedef unsigned short u16;
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09D1E460_em21(UnkObj_A *, u8, u8);
 extern u8 func_08864348(char *, s32, float);
-extern void func_09B63E40(char *, UnkObj_A *, s32, s32, s32, s32, s32, s32);
+extern void func_09B63E40(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, s32, s32, s32);
 extern void func_09D28560_em21(UnkObj_A *, float);
 extern void func_09D1E418_em21(UnkObj_A *);
 
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 
 void func_09D227B8_em21(UnkObj_A *p) {
     switch (p->unk1D5) {

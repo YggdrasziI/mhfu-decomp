@@ -1,6 +1,8 @@
 /* unit_09B7E548: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B7E548_game_task.
  */
+#include "unk_nodes.h"
+
 /* Releases the objects at +0x84 and +0x114, stops a sound for some kinds
  * (+0xD) and sets the handler at +0x78 to the virtual method of slot 0x38. */
 typedef int s32;
@@ -13,12 +15,12 @@ typedef void (C::*PMF)();
 
 extern "C" {
 
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern char *D_08A62D8C;
 extern F2 D_09C01888_game_task;
 extern f32 D_09C01890_game_task;
 extern s32 __ptmf_test(f32 *);
-extern void func_09B66CF8_game_task(char *, char *);
+extern void func_09B66CF8_game_task(Unk09C18FD0 *, char *);
 extern void func_08884CD4(char *);
 
 void func_09B7E548_game_task(char *self) {

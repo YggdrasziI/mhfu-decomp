@@ -3,6 +3,7 @@
  * Owns a pointer to virtual member at 0x09D35148 ({0, 0x38, 0} = C::v12),
  * 12 bytes, 8-aligned (split as D_09D35148_em54 + D_09D35150_em54).
  */
+#include "unk_nodes.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -46,10 +47,10 @@ struct Obj {
 
 extern "C" {
 
-extern s32 D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern s32 D_08A62D8C;
 extern s16 D_09D350A0_em54[];
-extern void func_09B66CF8(s32, s32);
+extern void func_09B66CF8(Unk09C18FD0 *, s32);
 extern void func_08884CD4(s32);
 
 static inline void set_pmf(Obj *o) {

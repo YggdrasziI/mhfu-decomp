@@ -8,7 +8,7 @@
  * func_09B6D1B0_game_task) and initialises it with func_09B6D278_game_task.
  * Offsets are raw; bounds are a hypothesis.
  */
-
+#include "unk_nodes.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -16,7 +16,7 @@ typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
 
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 
 extern u8 func_088D27F4(char *);
 extern u8 func_08865BAC(char *);
@@ -28,7 +28,7 @@ extern void func_09CB22F8(float *, s32, s32, char *, float);
 extern char *func_08859B44(void *, s32, s32);
 extern void memset(void *, s32, s32);
 extern char *func_09B67158_game_task(s32, char *);
-extern char *func_09B6D1B0_game_task(char *);
+extern char *func_09B6D1B0_game_task(Unk09C18FD0_502C *);
 extern void func_09B6D278_game_task(char *, char *, s32, s16, u8, float);
 
 static inline char *make(char *mem) {
@@ -37,7 +37,7 @@ static inline char *make(char *mem) {
     memset(mem, 0, 0x140);
     p = func_09B67158_game_task(0x140, mem);
     if (p != 0) {
-        p = func_09B6D1B0_game_task(p);
+        p = func_09B6D1B0_game_task((Unk09C18FD0_502C *)p);
     }
     return p;
 }
@@ -46,7 +46,7 @@ static inline u8 get_kind(char *ent, s32 flags) {
     return (flags & 0x80) == 0 ? *(u8 *)(ent + 0x55C) : flags & 0x7F;
 }
 
-void func_09B63710_game_task(char *unused, char *ent, s32 flags, s32 id, float arg5,
+void func_09B63710_game_task(Unk09C18FD0 *unused, char *ent, s32 flags, s32 id, float arg5,
                              s32 mode) {
     float b[4];
     float a[4];
@@ -130,7 +130,7 @@ void func_09B63710_game_task(char *unused, char *ent, s32 flags, s32 id, float a
             break;
         }
     }
-    mem = func_08859B44(D_09C18FD0_game_task + 0x5000, 0x140, 0x10);
+    mem = func_08859B44(&D_09C18FD0_game_task->unk5000, 0x140, 0x10);
     p = mem != 0 ? make(mem) : 0;
     if (p != 0) {
         if (mode == 0) {

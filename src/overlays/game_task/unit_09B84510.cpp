@@ -1,6 +1,7 @@
 /* unit_09B84510: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B84510_game_task.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -28,11 +29,11 @@ typedef void (C::*PMF)();
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern s32 D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern F2 D_09C030D8_game_task;
 extern f32 D_09C030E0_game_task;
 extern s32 __ptmf_test(f32 *);
-extern void func_09B642D0_game_task(s32, s32, Vec *, s32, u16, u8);
+extern void func_09B642D0_game_task(Unk09C18FD0 *, s32, Vec *, s32, u16, u8);
 extern void func_09C752D0(Vec *, s32, f32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {

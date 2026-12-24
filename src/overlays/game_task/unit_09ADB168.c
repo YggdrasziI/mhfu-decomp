@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09ADB168_game_task.
  */
+#include "unk_nodes.h"
 
 /* func_09ADB168_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -18,9 +19,9 @@ typedef struct Vec {
 
 extern u8 func_08864348(char *, s32, float);
 extern void func_09C6F370(float, char *, s32, s32);
-extern void * func_09B63140_game_task(char *, char *, s32);
+extern void * func_09B63140_game_task(Unk09C18FD0 *, char *, s32);
 extern void func_09ACD390_game_task(char *, s32, Vec *, f32);
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 
 void func_09ADB168_game_task(char *p) {
     char *q = p + 0x790;

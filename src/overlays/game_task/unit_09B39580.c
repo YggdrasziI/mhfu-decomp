@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B39580_game_task.
  */
+#include "unk_nodes.h"
 
 /* func_09B39580_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -54,14 +55,14 @@ static inline void vec_add3(Vec *b, Vec *dst) {
     }
 }
 
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 
 extern u8 func_09B31CC8_game_task(char *);
 extern void func_09B31A10_game_task(char *, s32, s32);
 extern void func_09AC5228_game_task(char *, s32, s32, s32);
 extern u8 func_08864348(float, char *, s32);
 extern void func_09C9BAF0(char *p, s32 b, f32 f);
-extern void func_09B653C8_game_task(char *, char *, s32);
+extern void func_09B653C8_game_task(Unk09C18FD0 *, char *, s32);
 extern u8 func_08865BAC(char *);
 extern Mtx *func_08865F68(char *, s32);
 extern void func_08865F24(char *, Vec *, s16);

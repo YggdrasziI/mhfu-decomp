@@ -1,6 +1,7 @@
 /* unit_09BAEB20: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BAEB20_game_task.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 #include "unk_objects.h"
 
@@ -12,14 +13,14 @@ typedef unsigned int u32;
 typedef float f32;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_08865CEC(UnkObj_A *, s16);
 extern u8 func_08864408(f32, char *, s32);
 extern void func_09A6F4C0_game_task(UnkObj_A *obj, s32 arg1, s16 a, s16 b);
 extern void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
 extern void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
-extern void func_09B62E48_game_task(char *, UnkObj_A *, s32, s32);
+extern void func_09B62E48_game_task(Unk09C18FD0 *, UnkObj_A *, s32, s32);
 extern void func_09A8BB90_game_task(UnkObj_A *);
 extern s32 func_09BB0A10_game_task(UnkObj_A *);
 extern void func_09BB02C0_game_task(UnkObj_A *, s32);

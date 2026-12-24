@@ -8,6 +8,7 @@
  * with parameters (b, dst, a) for its base registers; func_088C5364 is
  * called with (s16, u16) and func_09B64DF8 with a u16 last argument.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -53,11 +54,11 @@ extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C7C;
 extern s32 D_08A62D8C;
 extern s32 D_09A4F060;
-extern s32 D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 
 extern void func_088C5364(s32, char *, s16, u16);
 extern void func_09C752D0_game_sub(Vec *, u8, f32);
-extern void func_09B64DF8(s32, Vec *, s32, s32, u16);
+extern void func_09B64DF8(Unk09C18FD0 *, Vec *, s32, s32, u16);
 extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 
 static inline void vec_copy(Vec *src, Vec *dst) {

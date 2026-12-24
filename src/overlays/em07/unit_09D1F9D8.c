@@ -1,4 +1,5 @@
 /* func_09D1F9D8_em07 (em07.ovl, ULES01213) */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 typedef int s32;
@@ -10,13 +11,13 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 
 extern u8 func_08864348(char *, s32, f32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09B63588(char *, UnkObj_A *, Vec *, s32);
+extern void func_09B63588(Unk09C18FD0 *, UnkObj_A *, Vec *, s32);
 extern void func_09D1EC00_em07(UnkObj_A *);
 extern void func_09D21280_em07(UnkObj_A *);
 

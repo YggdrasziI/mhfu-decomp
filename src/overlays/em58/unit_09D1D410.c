@@ -1,6 +1,7 @@
 /* unit_09D1D410: module em58 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1D410_em58.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 /* func_09D1D410_em58 (em58.ovl, ULES01213): byte state machine at +0x1D5
@@ -13,9 +14,9 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern void func_09AC5228(UnkObj_A *p, s32 idx, s32 a2, s32 a3);
-extern void func_09B65808(char *, UnkObj_A *, s32);
+extern void func_09B65808(Unk09C18FD0 *, UnkObj_A *, s32);
 extern void func_09D1A200_em58(UnkObj_A *p, s32 a1);
 extern u8 func_09D1A530_em58(UnkObj_A *p);
 extern void func_09D1B788_em58(UnkObj_A *p);

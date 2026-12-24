@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B278E0_game_task.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 
 /* func_09B278E0_game_task: refreshes the state copy at +0x796 from +0x324
@@ -21,7 +22,7 @@ typedef struct Vec {
 
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
-extern void *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern u8 func_08864348(char *, s32, float);
 extern u8 func_08864408(char *, s32, float);
 extern u16 func_088900C4(char *, s32);
@@ -29,8 +30,8 @@ extern void func_09C6F5E8(char *, s32, f32);
 extern void func_09C8A430(float, char *, s32, s32);
 extern void func_09ACD390_game_task(char *, s32, Vec *, f32);
 extern void func_09B27860_game_task(void *, s32, u8, f32);
-extern void func_09B63C58_game_task(void *, char *, char *, s32);
-extern void func_09B65300_game_task(void *, char *, s32);
+extern void func_09B63C58_game_task(Unk09C18FD0 *, char *, char *, s32);
+extern void func_09B65300_game_task(Unk09C18FD0 *, char *, s32);
 
 #define KEY(k) func_08864348(p + 0x80, 0, k)
 #define KEY2(k) func_08864408(p + 0x80, 0, k)

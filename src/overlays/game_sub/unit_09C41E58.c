@@ -4,7 +4,7 @@
  * The bounds-checked table read of the first loop is written out: through the
  * inline getter its result gets another saved register.
  */
-
+#include "unk_nodes.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -15,11 +15,11 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern s32 D_09A4F0C4;
 extern char *D_09C121B0;
 extern char *func_088DCEBC(s32, s32);
-extern s32 func_09B67628(char *, s32);
+extern s32 func_09B67628(Unk09C18FD0_502C *, s32);
 extern void func_09C421E8_game_sub(char *);
 extern void func_09C425E0_game_sub(char *, char *, char *);
 
@@ -40,7 +40,7 @@ void func_09C41E58_game_sub(void) {
     char *b;
     s32 j;
 
-    o = *(char **)(D_09C18FD0 + 0x502C);
+    o = ((char *)D_09C18FD0->unk502C);
     while (o != 0) {
         o[0x16] = 0;
         if (*(u8 *)(o + 0x14) == 2) {
@@ -72,10 +72,10 @@ void func_09C41E58_game_sub(void) {
             if (*(u16 *)(e + 0x29A) != *(u16 *)(o + 0x18)) {
                 continue;
             }
-            if (func_09B67628(o, 0x80) != 0) {
+            if (func_09B67628((Unk09C18FD0_502C *)o, 0x80) != 0) {
                 continue;
             }
-            if (*(u8 *)(o + 0xE) != 0xFF && t == e && func_09B67628(o, 4) == 0) {
+            if (*(u8 *)(o + 0xE) != 0xFF && t == e && func_09B67628((Unk09C18FD0_502C *)o, 4) == 0) {
                 continue;
             }
             id = *(u16 *)(o + 0x1A);
@@ -131,10 +131,10 @@ void func_09C41E58_game_sub(void) {
             if (*(u16 *)(e + 0x29A) != *(u16 *)(o + 0x18)) {
                 continue;
             }
-            if (func_09B67628(o, 0x400) != 0) {
+            if (func_09B67628((Unk09C18FD0_502C *)o, 0x400) != 0) {
                 continue;
             }
-            if (*(u8 *)(o + 0xE) != 0xFF && t == e && func_09B67628(o, 4) == 0) {
+            if (*(u8 *)(o + 0xE) != 0xFF && t == e && func_09B67628((Unk09C18FD0_502C *)o, 4) == 0) {
                 continue;
             }
             id = *(u16 *)(o + 0x1A);

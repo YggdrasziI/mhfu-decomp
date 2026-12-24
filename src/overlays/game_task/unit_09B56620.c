@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B56620_game_task.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 /* func_09B56620_game_task (game_task.ovl, ULES01213): copies the motion id
@@ -21,7 +22,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 
 extern u8 func_08864348(char *, s32, f32);
 extern u8 func_08865BAC(UnkObj_A *);
@@ -29,8 +30,8 @@ extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern void func_09C7F420(Vec *, u16, s32, s32, f32);
 extern void func_09B56468_game_task(UnkObj_A *, s32, unsigned char, f32);
 extern void func_09B564E8_game_task(UnkObj_A *, s32, unsigned char, Vec *, f32);
-extern void func_09B65A90_game_task(char *, UnkObj_A *, s32);
-extern void func_09B63C58_game_task(char *, UnkObj_A *, Vec *, s32);
+extern void func_09B65A90_game_task(Unk09C18FD0 *, UnkObj_A *, s32);
+extern void func_09B63C58_game_task(Unk09C18FD0 *, UnkObj_A *, Vec *, s32);
 
 static inline void rot_yp(Vec *v, f32 a) {
     f32 *pa = &a;

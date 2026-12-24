@@ -1,3 +1,4 @@
+#include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 /* unit_09D50CD8: module em75 (ULES01213)
@@ -87,7 +88,7 @@ typedef struct Obj {
 extern "C" {
 
 extern char *D_09C121B0;
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_08A62D8C;
@@ -280,7 +281,7 @@ void func_09D50CD8_em75(Obj *o) {
     if (sub->state == 1) {
         if (sub->frame % 6 == 0 && o->count < 6) {
             if (func_09C3E040(D_09D1A060, &o->from, &o->pos, &hit) == 1) {
-                mem = func_08859B44(D_09C18FD0 + 0x5000, 0x150, 0x10);
+                mem = func_08859B44(&D_09C18FD0->unk5000, 0x150, 0x10);
                 n = (Obj *)(mem != 0 ? make(mem) : 0);
                 if (n != 0) {
                     func_09D4FA60_em75(n, e, 2, sub->side, 0, 0, 0);

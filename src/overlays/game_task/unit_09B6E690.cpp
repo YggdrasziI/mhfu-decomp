@@ -1,6 +1,8 @@
 /* unit_09B6E690: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B6E690_game_task.
  */
+#include "unk_nodes.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -14,11 +16,11 @@ typedef void (C::*PMF)();
 
 extern "C" {
 
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern F2 D_09BFEE88_game_task;
 extern f32 D_09BFEE90_game_task;
 extern s32 __ptmf_test(f32 *);
-extern void func_09B66CF8_game_task(char *, char *);
+extern void func_09B66CF8_game_task(Unk09C18FD0 *, char *);
 extern void func_09B72DB8_game_task(char *);
 
 /* One inline per constant {0, -1, function}. */

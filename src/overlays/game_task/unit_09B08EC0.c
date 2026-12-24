@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B08EC0_game_task.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 /* func_09B08EC0_game_task (game_task.ovl, ULES01213): three-state step on
@@ -13,13 +14,13 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_08865E40(UnkObj_A *);
 extern u8 func_08864348(float, char *, s32);
 extern u8 func_08864408(float, char *, s32);
-extern void func_09B645E8_game_task(char *, UnkObj_A *, s32);
+extern void func_09B645E8_game_task(Unk09C18FD0 *, UnkObj_A *, s32);
 extern void func_09AC8DE0_game_task(UnkObj_A *, char *);
 extern s32 func_09AD9B50_game_task(UnkObj_A *, u16, u8);
 extern void func_09B0DDC8_game_task(UnkObj_A *);

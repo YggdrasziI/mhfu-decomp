@@ -1,6 +1,7 @@
 /* unit_09D4B318: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D4B318_em75.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -14,47 +15,47 @@ typedef struct Vec {
     f32 x, y, z, w;
 } Vec;
 
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 
-void func_09D4B318_em75(char *p, UnkObj_A *o, s32 arg2) {
-    char *g;
-    char *n;
+void func_09D4B318_em75(Unk09C18FD0_502C *p, UnkObj_A *o, s32 arg2) {
+    Unk09C18FD0 *g;
+    Unk09C18FD0_502C *n;
 
-    *(u8 *)(p + 0xC) = 0x2A;
-    *(u8 *)(p + 0xD) = arg2;
+    p->unkC = 0x2A;
+    p->unkD = arg2;
     if (o->unk1E8 == 0x4C) {
-        *(u8 *)(p + 0xD) += 0x21;
+        p->unkD += 0x21;
     } else if (o->unk1E8 == 0x58) {
-        *(u8 *)(p + 0xD) += 0x46;
+        p->unkD += 0x46;
     }
-    *(u8 *)(p + 0x15) = o->unk1E6;
-    *(u8 *)(p + 0xF) = o->unk1E9;
-    *(u16 *)(p + 0xC2) = o->unk324;
-    *(char **)(p + 0x10) = (char *)o;
-    *(u16 *)(p + 0x66) = o->unk1F4;
-    *(s32 *)(p + 0x90) = o->unk1F0;
-    *(s32 *)(p + 0x94) = o->unk1F4;
-    *(s32 *)(p + 0x98) = o->unk1F8;
-    if (*(u8 *)(p + 0xD) == 0x18) {
-        func_08865F24(o, (Vec *)(p + 0x40), 0x2B);
+    p->unk15 = o->unk1E6;
+    p->unkF = o->unk1E9;
+    p->unkC2 = o->unk324;
+    p->unk10 = (char *)o;
+    p->unk66 = o->unk1F4;
+    p->unk90[0] = o->unk1F0;
+    p->unk90[1] = o->unk1F4;
+    p->unk90[2] = o->unk1F8;
+    if (p->unkD == 0x18) {
+        func_08865F24(o, (Vec *)((char *)p + 0x40), 0x2B);
     } else {
-        *(f32 *)(p + 0x40) = o->unk200;
-        *(f32 *)(p + 0x44) = o->unk204;
-        *(f32 *)(p + 0x48) = o->unk208;
+        p->unk40[0] = o->unk200;
+        p->unk40[1] = o->unk204;
+        p->unk40[2] = o->unk208;
     }
     *(u8 *)((char *)o + 0x33D) = 0;
     *(u8 *)((char *)o + 0x3F8) = 0;
     g = D_09C18FD0;
-    n = *(char **)(g + 0x502C);
+    n = g->unk502C;
     if (n == 0) {
-        *(char **)(g + 0x502C) = p;
+        g->unk502C = p;
     } else {
-        *(char **)(p + 4) = n;
-        *(char **)(p + 8) = 0;
-        *(char **)(*(char **)(g + 0x502C) + 8) = p;
-        *(char **)(g + 0x502C) = p;
+        p->unk4 = n;
+        p->unk8 = 0;
+        g->unk502C->unk8 = p;
+        g->unk502C = p;
     }
-    *(char **)(g + 0x5030) = p;
-    *(s32 *)(g + 0x5034) += 1;
+    g->unk5030 = p;
+    g->unk5034 += 1;
 }

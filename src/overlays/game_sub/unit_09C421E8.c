@@ -1,6 +1,7 @@
 /* unit_09C421E8: 0x09C421E8-0x09C425DC, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C421E8_game_sub.
  */
+#include "unk_nodes.h"
 
 /* func_09C421E8_game_sub: tests the collision shapes of entry a0 against
  * those of every entry of the list at D_09C18FD0 + 0x502C sharing its id,
@@ -33,10 +34,10 @@ typedef struct Hit {
 
 extern char *D_09C121B0;
 extern s32 D_09A4F0C4;
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern s32 func_09C45090_game_sub(s32);
 extern char *func_088DCEBC(s32, s32);
-extern s32 func_09B67628(char *, s32);
+extern s32 func_09B67628(Unk09C18FD0_502C *, s32);
 extern s32 func_09C37950_game_sub(char *pos, Rec *d, Hit *out);
 extern s32 func_09C37AC0_game_sub(char *a, char *b, Rec *d, Hit *out);
 extern void func_09C386A0_game_sub(char *p, Rec **prec);
@@ -91,7 +92,7 @@ void func_09C421E8_game_sub(char *a) {
     } else {
         e1 = get_entry1(D_09C121B0, *(u8 *)(a + 0x15));
     }
-    b = *(char **)(D_09C18FD0 + 0x502C);
+    b = ((char *)D_09C18FD0->unk502C);
     if (b != 0) do {
         if (*(u16 *)(a + 0x18) != *(u16 *)(b + 0x18)) {
             goto next;
@@ -107,8 +108,8 @@ void func_09C421E8_game_sub(char *a) {
         if (*(u8 *)(b + 0x3C) != 0) {
             goto next;
         }
-        if (func_09B67628(b, 0x100) != 0 && *(u8 *)(a + 0xF) != 0) {
-            if (func_09B67628(a, 0x200) == 0) {
+        if (func_09B67628((Unk09C18FD0_502C *)b, 0x100) != 0 && *(u8 *)(a + 0xF) != 0) {
+            if (func_09B67628((Unk09C18FD0_502C *)a, 0x200) == 0) {
                 goto next;
             }
         }

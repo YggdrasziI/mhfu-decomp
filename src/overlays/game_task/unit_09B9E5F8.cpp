@@ -3,6 +3,8 @@
  */
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_nodes.h"
+
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -61,19 +63,11 @@ struct Obj {
     char pad98[0x48];
 };
 
-typedef struct Mgr {
-    char pad0[0x5000];
-    char heap[0x2C];
-    Obj *head;      /* 0x502C */
-    Obj *tail;      /* 0x5030 */
-    s32 count;      /* 0x5034 */
-} Mgr;
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
-extern Mgr *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 extern s32 func_09B67BE8_game_task(Obj *);
 
@@ -97,17 +91,17 @@ static inline void vec_rot_y(Vec *v, f32 a) {
     }
 }
 
-static inline void link(Mgr *m, Obj *o) {
-    if (m->head == 0) {
-        m->head = o;
+static inline void link(Unk09C18FD0 *m, Obj *o) {
+    if (m->unk502C == 0) {
+        m->unk502C = (Unk09C18FD0_502C *)o;
     } else {
-        o->next = m->head;
+        o->next = (Obj *)m->unk502C;
         o->prev = 0;
-        m->head->prev = o;
-        m->head = o;
+        m->unk502C->unk8 = (Unk09C18FD0_502C *)o;
+        m->unk502C = (Unk09C18FD0_502C *)o;
     }
-    m->tail = o;
-    m->count++;
+    m->unk5030 = (Unk09C18FD0_502C *)o;
+    m->unk5034++;
 }
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))

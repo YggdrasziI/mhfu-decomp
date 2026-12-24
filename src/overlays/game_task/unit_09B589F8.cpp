@@ -12,6 +12,7 @@
  * 0x88 or func_09AC8DE0_game_task. VObj is a placeholder class; names are
  * hypotheses read from the code.
  */
+#include "unk_nodes.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -97,12 +98,12 @@ struct VObj {
 
 extern "C" {
 
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 
 extern void func_09AC5228_game_task(VObj *, s32, s32, s32);
 extern void func_08865E40(VObj *);
 extern u8 func_08864348(char *, s32, f32);
-extern void func_09B63D30_game_task(char *, VObj *, s32, s32, s32, s32, s32);
+extern void func_09B63D30_game_task(Unk09C18FD0 *, VObj *, s32, s32, s32, s32, s32);
 extern void func_09AC8DE0_game_task(VObj *, s32 *);
 extern u16 func_09AC8AF0_game_task(VObj *, Vec *, Vec *);
 

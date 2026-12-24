@@ -1,6 +1,8 @@
 /* unit_09D23B68: module em17 (ULES01213)
  * Bounds (hypothesis): one function, func_09D23B68_em17.
  */
+#include "unk_nodes.h"
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
@@ -11,14 +13,14 @@ typedef float f32;
 #include "unk_records.h"
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern UnkRec1D0_A D_09BB89B0[];
 
 extern s32 func_09AD95B8(UnkObj_A *, u16, u16, u16, u16);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u8 func_08864348(f32, char *, s32);
 extern u8 func_08864408(f32, char *, s32);
-extern void func_09B63E40(char *, UnkObj_A *, s32, s32, s32, s32, s32, s32);
+extern void func_09B63E40(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, s32, s32, s32);
 extern void func_09C8A430(f32, UnkObj_A *, s32, s32);
 extern void func_09D1E7B8_em17(UnkObj_A *);
 

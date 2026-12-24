@@ -1,6 +1,7 @@
 /* unit_09D1B2C8: module em15 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1B2C8_em15.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 #include "unk_objects.h"
 
@@ -24,15 +25,15 @@ typedef struct Sub {
     s16 id; /* 0x2 */
 } Sub;
 
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern u8 func_08864348(char *, s32, f32);
 extern u8 func_08864408(f32, char *, s32);
 extern u16 func_088900C4(char *, s32);
 extern void func_09ACD390(UnkObj_A *, s32, Vec *, f32);
-extern void func_09B63D30(char *, UnkObj_A *, s32, s32, s32, s32, s32);
-extern void func_09B64840(char *, UnkObj_A *, s32);
+extern void func_09B63D30(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, s32, s32);
+extern void func_09B64840(Unk09C18FD0 *, UnkObj_A *, s32);
 extern void func_09C5B8E0(UnkObj_A *, s32);
 extern void func_09C5BAB8(UnkObj_A *, s32, f32, s32, s32);
 extern void func_09C6F220(UnkObj_A *, s32, s32);

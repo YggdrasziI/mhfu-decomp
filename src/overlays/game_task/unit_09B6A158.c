@@ -1,6 +1,7 @@
 /* unit_09B6A158: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B6A158_game_task.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 #include "unk_objects.h"
 
@@ -15,14 +16,14 @@ typedef float f32;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
 extern s8 D_09BFDF30_game_task[];
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern u8 func_08865BAC(UnkObj_A *);
 extern char *func_08859B44(void *, s32, s32);
 extern void memset(void *, s32, s32);
 extern char *func_09B67158_game_task(s32, char *);
-extern char *func_09B6A038_game_task(char *);
+extern char *func_09B6A038_game_task(Unk09C18FD0_502C *);
 extern char *func_08865F68(UnkObj_A *, s32);
-extern s32 func_09B67BE8_game_task(char *);
+extern s32 func_09B67BE8_game_task(Unk09C18FD0_502C *);
 extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
 
 static inline char *make(char *mem) {
@@ -31,7 +32,7 @@ static inline char *make(char *mem) {
     memset(mem, 0, 0x100);
     p = func_09B67158_game_task(0x100, mem);
     if (p != 0) {
-        p = func_09B6A038_game_task(p);
+        p = func_09B6A038_game_task((Unk09C18FD0_502C *)p);
     }
     return p;
 }
@@ -40,20 +41,20 @@ static inline u8 is_cur(u16 id, char *g) {
     return id == *(u16 *)(g + 0x6AF0E);
 }
 
-static inline void link(char *g, char *p) {
-    char *n;
+static inline void link(Unk09C18FD0 *g, char *p) {
+    Unk09C18FD0_502C *n;
 
-    n = *(char **)(g + 0x502C);
+    n = g->unk502C;
     if (n == 0) {
-        *(char **)(g + 0x502C) = p;
+        g->unk502C = (Unk09C18FD0_502C *)p;
     } else {
-        *(char **)(p + 4) = n;
-        *(char **)(p + 8) = 0;
-        *(char **)(*(char **)(g + 0x502C) + 8) = p;
-        *(char **)(g + 0x502C) = p;
+        ((Unk09C18FD0_502C *)p)->unk4 = n;
+        ((Unk09C18FD0_502C *)p)->unk8 = 0;
+        g->unk502C->unk8 = (Unk09C18FD0_502C *)p;
+        g->unk502C = (Unk09C18FD0_502C *)p;
     }
-    *(char **)(g + 0x5030) = p;
-    *(s32 *)(g + 0x5034) += 1;
+    g->unk5030 = (Unk09C18FD0_502C *)p;
+    g->unk5034 += 1;
 }
 
 void func_09B6A158_game_task(char *self, UnkObj_A *owner, s32 kind, s32 n) {
@@ -64,7 +65,7 @@ void func_09B6A158_game_task(char *self, UnkObj_A *owner, s32 kind, s32 n) {
     if (D_09BFDF30_game_task[kind] != 1 && D_09BFDF30_game_task[kind] != 2 && (u8)func_08865BAC(owner) == 0) {
         return;
     }
-    mem = func_08859B44(D_09C18FD0_game_task + 0x5000, 0x100, 0x10);
+    mem = func_08859B44(&D_09C18FD0_game_task->unk5000, 0x100, 0x10);
     p = mem != 0 ? make(mem) : 0;
     if (p != 0) {
         *(u8 *)(p + 0xC) = 3;
@@ -99,7 +100,7 @@ void func_09B6A158_game_task(char *self, UnkObj_A *owner, s32 kind, s32 n) {
             break;
         }
         if (*(u8 *)(p + 0xD) == 0x16 && is_cur(*(u16 *)(p + 0x18), (char *)D_089CC438) == 1) {
-            func_08883B54(D_08A62D8C, 1, 0x91, 0, func_09B67BE8_game_task(self), 0, self + 0x40, 1, 0, 0, 0);
+            func_08883B54(D_08A62D8C, 1, 0x91, 0, func_09B67BE8_game_task((Unk09C18FD0_502C *)self), 0, self + 0x40, 1, 0, 0, 0);
         }
         *(f32 *)(p + 0xA0) = 0.0f;
         *(f32 *)(p + 0xA4) = 0.0f;

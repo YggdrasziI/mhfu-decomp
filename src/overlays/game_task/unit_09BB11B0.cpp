@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09BB11B0_game_task.
  * Owns the jump table jtbl_09C10B08_game_task (42 words, 0xA8 bytes).
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 typedef int s32;
@@ -78,7 +79,7 @@ extern u8 D_09C0BCF8_game_task[];
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern s32 D_09A4F0C4;
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 
 extern u8 func_088D6A1C(Obj *, u8);
 extern u8 func_088DAE98(Obj *, s32);
@@ -89,7 +90,7 @@ extern void func_09A6FB78_game_task(Obj *);
 extern void func_09A703A8_game_task(Obj *);
 extern u16 func_088900C4(char *, s32);
 extern void func_088D2B90(Obj *, Vec4 *, s16);
-extern void func_09B64140_game_task(char *, Obj *, Vec4 *, s32);
+extern void func_09B64140_game_task(Unk09C18FD0 *, Obj *, Vec4 *, s32);
 extern void func_09C79288(Vec4 *, s32, s32, f32);
 extern void func_09C60CA0(Obj *, s32, s32, s32, s32, f32);
 extern Obj *func_088DCEBC(s32, s32);

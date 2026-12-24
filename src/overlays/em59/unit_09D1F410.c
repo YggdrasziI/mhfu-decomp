@@ -1,6 +1,7 @@
 /* unit_09D1F410: module em59 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1F410_em59.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -9,11 +10,11 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern u8 func_08864348(f32, char *, s32);
 extern u8 func_09AD9A10(UnkObj_A *p, s32 arg1, u8 flags);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09B66058(s32, UnkObj_A *, s32);
+extern void func_09B66058(Unk09C18FD0 *, UnkObj_A *, s32);
 extern void func_09D1DFA8_em59(UnkObj_A *p);
 
 void func_09D1F410_em59(UnkObj_A *p, s32 arg1) {
@@ -31,7 +32,7 @@ void func_09D1F410_em59(UnkObj_A *p, s32 arg1) {
         switch ((u8)arg1) {
         case 0:
             if (p->unk1D6 == 0 && func_08864348(34.0f, p->unk80, 0)) {
-                func_09B66058((s32)D_09C18FD0, p, 6);
+                func_09B66058(D_09C18FD0, p, 6);
                 p->unk1D6 += 1;
             }
             break;

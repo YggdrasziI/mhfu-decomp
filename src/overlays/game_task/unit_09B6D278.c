@@ -3,6 +3,8 @@
  */
 #include "unk_objects.h"
 
+#include "unk_nodes.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
@@ -38,27 +40,20 @@ typedef struct Obj {
     char pad120[0x20];
 } Obj;
 
-typedef struct List {
-    char pad0[0x502C];
-    Obj *head;
-    Obj *last;
-    s32 count;
-} List;
-
-extern List *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern void memset(void *, s32, s32);
 
-static inline void list_add(List *l, Obj *o) {
-    if (l->head == 0) {
-        l->head = o;
+static inline void list_add(Unk09C18FD0 *l, Obj *o) {
+    if (l->unk502C == 0) {
+        l->unk502C = (Unk09C18FD0_502C *)o;
     } else {
-        o->next = l->head;
+        o->next = (Obj *)l->unk502C;
         o->prev = 0;
-        l->head->prev = o;
-        l->head = o;
+        l->unk502C->unk8 = (Unk09C18FD0_502C *)o;
+        l->unk502C = (Unk09C18FD0_502C *)o;
     }
-    l->last = o;
-    l->count++;
+    l->unk5030 = (Unk09C18FD0_502C *)o;
+    l->unk5034++;
 }
 
 void func_09B6D278_game_task(Obj *o, UnkObj_A *owner, s32 kind, s16 life, u8 b, f32 f) {

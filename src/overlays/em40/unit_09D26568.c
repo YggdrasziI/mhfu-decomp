@@ -1,4 +1,5 @@
 /* func_09D26568_em40 (em40.ovl, ULES01213) */
+#include "unk_nodes.h"
 #include "unk_game.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
@@ -24,12 +25,12 @@ extern void func_09AC5520(UnkObj_A *self, s32 id, s32 a2, s32 a3, s32 i);
 extern void func_08865E40(UnkObj_A *);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern void func_09D1CDC8_em40(UnkObj_A *p);
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern u8 func_08864408(char *, s32, float);
 extern u8 func_08864348(char *, s32, float);
 extern void func_09C8A430(float, UnkObj_A *, s32, s32);
 extern void func_09C7F280(UnkObj_A *, s16, s32, s32);
-extern void func_09B63D30(char *, UnkObj_A *, s32, s32, s32, s32, s32);
+extern void func_09B63D30(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, s32, s32);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {

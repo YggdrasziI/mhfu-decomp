@@ -1,15 +1,16 @@
 /* unit_09D2E2E0: module em54 (ULES01213)
  * Bounds (hypothesis): one function, func_09D2E2E0_em54.
  */
+#include "unk_nodes.h"
 
 /* Calls func_09B65678 for the kinds 0x36 and 0x3C (+0x1E8), func_09B65C50 for the others. */
 
 typedef unsigned char u8;
 typedef int s32;
 
-extern s32 D_09C18FD0;
-extern void func_09B65678(s32, char *, s32);
-extern void func_09B65C50(s32, char *, s32);
+extern Unk09C18FD0 *D_09C18FD0;
+extern void func_09B65678(Unk09C18FD0 *, char *, s32);
+extern void func_09B65C50(Unk09C18FD0 *, char *, s32);
 
 void func_09D2E2E0_em54(char *p, s32 arg1) {
     if (*(u8 *)(p + 0x1E8) == 0x36 || *(u8 *)(p + 0x1E8) == 0x3C) {

@@ -6,23 +6,25 @@
  * object. Offsets are raw; bounds are a hypothesis.
  */
 
+#include "unk_nodes.h"
+
 typedef int s32;
 
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 
 extern int func_0890BEC0(char *, char *, char *, s32, s32);
 extern void func_08859AE4(void *, void *, s32);
 extern char *func_09B629A8_game_task(char *);
 extern char **func_09B62978_game_task(char **);
 
-char *func_09B62908_game_task(char *p) {
+Unk09C18FD0 *func_09B62908_game_task(Unk09C18FD0 *p) {
     D_09C18FD0_game_task = p;
-    func_0890BEC0(p + 0x50A0, (char *)func_09B629A8_game_task,
+    func_0890BEC0((char *)p->unk50A0, (char *)func_09B629A8_game_task,
                   (char *)func_09B62978_game_task, 0x40, 0x60);
-    func_08859AE4(p + 0x5000, p, 0x5000);
-    *(s32 *)(p + 0x502C) = 0;
-    *(s32 *)(p + 0x5030) = 0;
-    *(s32 *)(p + 0x5034) = 0;
-    *(char *)(p + 0x5028) = 0;
+    func_08859AE4(&p->unk5000, p, 0x5000);
+    p->unk502C = 0;
+    p->unk5030 = 0;
+    p->unk5034 = 0;
+    p->unk5028 = 0;
     return p;
 }

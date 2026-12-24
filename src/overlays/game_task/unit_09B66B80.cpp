@@ -6,6 +6,8 @@
  * their virtual method at +0x8 and freed from the heap at +0x5000.
  * C++ for the virtual call through $t9. */
 
+#include "unk_nodes.h"
+
 typedef int s32;
 typedef unsigned char u8;
 
@@ -19,13 +21,13 @@ struct Node {
 
 extern "C" {
 
-extern void func_08859C40(char *, Node *);
+extern void func_08859C40(void *, Node *);
 
-#define HEAD (*(Node **)(p + 0x502C))
-#define TAIL (*(Node **)(p + 0x5030))
-#define COUNT (*(s32 *)(p + 0x5034))
+#define HEAD (*(Node **)&p->unk502C)
+#define TAIL (*(Node **)&p->unk5030)
+#define COUNT p->unk5034
 
-void func_09B66B80_game_task(char *p) {
+void func_09B66B80_game_task(Unk09C18FD0 *p) {
     Node *next;
     Node *node;
     Node *a;
@@ -68,7 +70,7 @@ void func_09B66B80_game_task(char *p) {
             if (node != 0) {
                 node->vfunc_08(1);
             }
-            func_08859C40(p + 0x5000, node);
+            func_08859C40(&p->unk5000, node);
         }
     } while (next != 0);
 }

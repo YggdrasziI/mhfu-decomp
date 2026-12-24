@@ -3,6 +3,8 @@
  * Owns the initialised local arrays at 0x09D54AE8 (2 floats, 8 bytes) and
  * 0x09D54AF0 (2x2 halfwords, 8 bytes).
  */
+#include "unk_nodes.h"
+
 /* func_09D2E4A8_em75: steps the byte state at +0x1D5. State 0 picks the side
  * (+0x7AB) from the angle to +0x5D0 and starts the action chosen by kind or
  * opts; states 1 to 10 turn the object with the angles of the halfword table,
@@ -64,7 +66,7 @@ struct Obj {
 };
 
 extern "C" {
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 
 void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
 void func_08865E40(Obj *o);
@@ -73,7 +75,7 @@ u8 func_08864408(f32, char *, s32);
 u16 func_09AC8AF0(Obj *o, char *a, char *b);
 void func_09AC8DE0(Obj *o, s32 *q);
 u8 func_09AD9B50(Obj *o, u16 a1, s32 a2);
-void func_09B661E8(char *a0, Obj *o, s32 a2);
+void func_09B661E8(Unk09C18FD0 *a0, Obj *o, s32 a2);
 void func_09D26158_em75(Obj *p, s16 a1, s32 a2);
 }
 

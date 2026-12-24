@@ -5,6 +5,7 @@
  * D_09CE9FC0_game_sub and D_09CE9FD0_game_sub ({0, 0x24, 0} each) in its
  * .data, created in use order (FB0, FC0, FD0), 12 bytes each.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 
 /* func_09C6DD10_game_sub (game_sub.ovl, ULES01213)
@@ -81,12 +82,12 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern char *D_09D19760_game_sub;
 
 extern Rec *func_09C343B0_game_sub(char *, u16);
 extern void func_09C752D0_game_sub(char *, u8, f32);
-extern void func_09B64070(char *, char *, s32, u16, s32);
+extern void func_09B64070(Unk09C18FD0 *, char *, s32, u16, s32);
 extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
 
 void func_09C6DD10_game_sub(Obj *o) {

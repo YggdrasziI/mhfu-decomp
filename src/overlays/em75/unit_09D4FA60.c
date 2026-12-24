@@ -1,6 +1,7 @@
 /* unit_09D4FA60: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D4FA60_em75.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -13,7 +14,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -22,36 +23,36 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-void func_09D4FA60_em75(char *p, UnkObj_A *o, s32 kind, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
-    char *g;
-    char *n;
+void func_09D4FA60_em75(Unk09C18FD0_502C *p, UnkObj_A *o, s32 kind, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+    Unk09C18FD0 *g;
+    Unk09C18FD0_502C *n;
 
-    *(u8 *)(p + 0xC) = 0x34;
-    *(u8 *)(p + 0xD) = kind;
-    *(u8 *)(p + 0x15) = o->unk1E6;
-    *(u8 *)(p + 0xF) = o->unk1E9;
-    *(char **)(p + 0x10) = (char *)o;
-    *(u16 *)(p + 0x66) = o->unk1F4;
-    *(u8 *)(p + 0x8B) = arg3;
-    *(s32 *)(p + 0x90) = o->unk1F0;
-    *(s32 *)(p + 0x94) = o->unk1F4;
-    *(s32 *)(p + 0x98) = o->unk1F8;
-    *(u16 *)(p + 0xE0) = arg4;
-    *(u16 *)(p + 0xE2) = arg5;
-    *(u16 *)(p + 0xC2) = arg6;
-    vec_copy((Vec *)&o->unk200, (Vec *)(p + 0x40));
+    p->unkC = 0x34;
+    p->unkD = kind;
+    p->unk15 = o->unk1E6;
+    p->unkF = o->unk1E9;
+    p->unk10 = (char *)o;
+    p->unk66 = o->unk1F4;
+    p->unk8B = arg3;
+    p->unk90[0] = o->unk1F0;
+    p->unk90[1] = o->unk1F4;
+    p->unk90[2] = o->unk1F8;
+    *(u16 *)((char *)p + 0xE0) = arg4;
+    *(u16 *)((char *)p + 0xE2) = arg5;
+    p->unkC2 = arg6;
+    vec_copy((Vec *)&o->unk200, (Vec *)((char *)p + 0x40));
     o->unk33D = 0;
     o->unk3F8 = 0;
     g = D_09C18FD0;
-    n = *(char **)(g + 0x502C);
+    n = g->unk502C;
     if (n == 0) {
-        *(char **)(g + 0x502C) = p;
+        g->unk502C = p;
     } else {
-        *(char **)(p + 4) = n;
-        *(char **)(p + 8) = 0;
-        *(char **)(*(char **)(g + 0x502C) + 8) = p;
-        *(char **)(g + 0x502C) = p;
+        p->unk4 = n;
+        p->unk8 = 0;
+        g->unk502C->unk8 = p;
+        g->unk502C = p;
     }
-    *(char **)(g + 0x5030) = p;
-    *(s32 *)(g + 0x5034) += 1;
+    g->unk5030 = p;
+    g->unk5034 += 1;
 }

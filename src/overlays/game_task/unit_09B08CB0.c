@@ -5,18 +5,19 @@
  * the byte at 0x1E8, then calls func_09B0DDC8_game_task once bit 0 of the
  * halfword at 0xBC is clear.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 
 extern u8 func_08864348(char *, s32, float);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09B0DDC8_game_task(UnkObj_A *);
-extern void func_09B645E8_game_task(char *, UnkObj_A *, s32);
+extern void func_09B645E8_game_task(Unk09C18FD0 *, UnkObj_A *, s32);
 
 void func_09B08CB0_game_task(UnkObj_A *o, s32 arg1) {
     switch (o->unk1D5) {

@@ -1,6 +1,8 @@
 /* unit_09B66E30: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B66E30_game_task.
  */
+#include "unk_nodes.h"
+
 /* func_09B66E30_game_task: among the nodes of the list at +0x502C (count
  * +0x5034) with the given ids and no flag at +0x76, finds the nearest one to
  * the point within a squared distance of 100, sets its flag and changes
@@ -76,16 +78,16 @@ static inline void set_handler(Node *n) {
     }
 }
 
-void func_09B66E30_game_task(char *t, u8 a, u8 b, u16 c, Vec4 *v) {
+void func_09B66E30_game_task(Unk09C18FD0 *t, u8 a, u8 b, u16 c, Vec4 *v) {
     Node *n;
     Node *best;
     f32 min;
     f32 d;
 
-    if (*(s32 *)(t + 0x5034) != 0) {
+    if (t->unk5034 != 0) {
         best = 0;
         min = 100000000.0f;
-        for (n = *(Node **)(t + 0x502C); n != 0; n = n->next) {
+        for (n = ((Node *)t->unk502C); n != 0; n = n->next) {
             if (n->x76 == 0 && n->xC == a && n->xD == b && n->x18 == c) {
                 d = dist2(n, v);
                 if (d <= 100.0f && d < min) {

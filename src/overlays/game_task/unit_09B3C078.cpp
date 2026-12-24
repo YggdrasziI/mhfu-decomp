@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B3C078_game_task.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 
 /* func_09B3C078_game_task: sets the byte at +0x5F0 to 5, then steps the byte
@@ -56,10 +57,10 @@ struct Obj {
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
 void func_09C9BAF0(Obj *p, s32 b, f32 f);
-void func_09B658B8_game_task(char *, Obj *, s32, s32, s32, s32);
+void func_09B658B8_game_task(Unk09C18FD0 *, Obj *, s32, s32, s32, s32);
 
 void func_09B3C078_game_task(Obj *obj) {
     obj->b5F0 = 5;

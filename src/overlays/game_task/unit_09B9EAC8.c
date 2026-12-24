@@ -1,6 +1,7 @@
 /* unit_09B9EAC8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B9EAC8_game_task.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -11,35 +12,35 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 
-void func_09B9EAC8_game_task(char *p, UnkObj_A *o, s32 arg2, u16 arg3, f32 arg4) {
-    char *g;
-    char *n;
+void func_09B9EAC8_game_task(Unk09C18FD0_502C *p, UnkObj_A *o, s32 arg2, u16 arg3, f32 arg4) {
+    Unk09C18FD0 *g;
+    Unk09C18FD0_502C *n;
 
-    *(u8 *)(p + 0xC) = 0x33;
-    *(u8 *)(p + 0xD) = arg2;
-    *(u8 *)(p + 0x15) = o->unk1E6;
-    *(u8 *)(p + 0xF) = o->unk1E9;
-    *(char **)(p + 0x10) = (char *)o;
-    *(u16 *)(p + 0x66) = o->unk1F4;
-    *(u16 *)(p + 0x18) = o->unk29A;
-    *(u8 *)(p + 0x75) = 0;
+    p->unkC = 0x33;
+    p->unkD = arg2;
+    p->unk15 = o->unk1E6;
+    p->unkF = o->unk1E9;
+    p->unk10 = (char *)o;
+    p->unk66 = o->unk1F4;
+    p->unk18 = o->unk29A;
+    p->unk75 = 0;
     *(u8 *)((char *)o + 0x33D) = 0;
     *(u8 *)((char *)o + 0x3F8) = 0;
     g = D_09C18FD0_game_task;
-    n = *(char **)(g + 0x502C);
+    n = g->unk502C;
     if (n == 0) {
-        *(char **)(g + 0x502C) = p;
+        g->unk502C = p;
     } else {
-        *(char **)(p + 4) = n;
-        *(char **)(p + 8) = 0;
-        *(char **)(*(char **)(g + 0x502C) + 8) = p;
-        *(char **)(g + 0x502C) = p;
+        p->unk4 = n;
+        p->unk8 = 0;
+        g->unk502C->unk8 = p;
+        g->unk502C = p;
     }
-    *(char **)(g + 0x5030) = p;
-    *(s32 *)(g + 0x5034) += 1;
-    *(u16 *)(p + 0xF4) = arg3;
-    *(f32 *)(p + 0xF0) = arg4;
-    *(u16 *)(p + 0xF6) = 0;
+    g->unk5030 = p;
+    g->unk5034 += 1;
+    *(u16 *)((char *)p + 0xF4) = arg3;
+    *(f32 *)((char *)p + 0xF0) = arg4;
+    *(u16 *)((char *)p + 0xF6) = 0;
 }

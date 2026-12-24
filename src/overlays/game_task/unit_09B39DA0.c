@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B39DA0_game_task.
  */
+#include "unk_nodes.h"
 
 /* func_09B39DA0_game_task (game_task.ovl, ULES01213): five-step state
  * routine on the byte at 0x1D5.
@@ -19,10 +20,10 @@ extern void func_09AC5228_game_task(char *, s32, s32, s32);
 extern u8 func_08864348(f32, char *, s32);
 extern void func_09B328D0_game_task(char *p, u8 mode);
 extern u8 func_09B32B50_game_task(char *self);
-extern void func_09B658B8_game_task(char *, void *, s32, s32, s32, s32);
+extern void func_09B658B8_game_task(Unk09C18FD0 *, void *, s32, s32, s32, s32);
 extern void func_09C9BF10(char *e, s32 b, s32 c, s32 d, f32 f);
 extern void func_08865E40(char *);
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 
 #define B(o) (*(u8 *)(p + (o)))
 #define H(o) (*(u16 *)(p + (o)))

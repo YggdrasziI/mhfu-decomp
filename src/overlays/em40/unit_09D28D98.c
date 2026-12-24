@@ -3,6 +3,7 @@
  * triggers sound/effect calls at given frames. In cases 0x456 and 0x457 the
  * first frame goes through the local t so that its constant is loaded before
  * f (kept in $f20). */
+#include "unk_nodes.h"
 #include "unk_game.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
@@ -22,7 +23,7 @@ typedef struct Sub {
     s16 id; /* 0x2 */
 } Sub;
 
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern u8 func_08864348(f32, char *, s32);
@@ -30,7 +31,7 @@ extern u8 func_08864408(f32, char *, s32);
 extern u16 func_088900C4(char *, s32);
 extern char *func_0886421C(char *, s32);
 extern u8 func_08865BAC(UnkObj_A *);
-extern void func_09B65238(char *, UnkObj_A *, s32);
+extern void func_09B65238(Unk09C18FD0 *, UnkObj_A *, s32);
 extern void func_09ACD390(UnkObj_A *, s32, Vec *, f32);
 extern void func_09C8A430(f32, UnkObj_A *, s32, s32);
 extern void func_09C6F370(f32, UnkObj_A *, s32, s32);

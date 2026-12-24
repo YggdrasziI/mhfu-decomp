@@ -1,6 +1,8 @@
 /* unit_09D1BC60: module em83 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1BC60_em83.
  */
+#include "unk_nodes.h"
+
 /* func_09D1BC60_em83: per-animation frame events. Copies the animation id at
  * +0x324 into +0x794 when it changed and dispatches on it: each case
  * triggers sound/effect calls at given frames. */
@@ -25,7 +27,7 @@ typedef struct Sub {
     s16 id; /* 0x4 */
 } Sub;
 
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_089CBBE4;
@@ -40,7 +42,7 @@ extern char D_09D2F4B8_em83[];
 extern u8 func_08864348(f32, char *, s32);
 extern u8 func_08864408(f32, char *, s32);
 extern u16 func_088900C4(char *, s32);
-extern void func_09B66588(char *, UnkObj_A *, s32);
+extern void func_09B66588(Unk09C18FD0 *, UnkObj_A *, s32);
 extern void func_09ACD390(UnkObj_A *, s32, Vec3 *, f32);
 extern void func_09C8A430(f32, UnkObj_A *, s32, s32);
 extern void func_09C6F370(f32, UnkObj_A *, s32, s32);
@@ -52,7 +54,7 @@ extern u8 func_08865BAC(UnkObj_A *);
 extern void func_08865F24(UnkObj_A *, Vec3 *, s16);
 extern signed char func_088DE060(char *, u8);
 extern void func_08812F90(char *arg0, s32 arg1, UnkObj_A *arg2);
-extern void func_09B63C58(char *, UnkObj_A *, Vec3 *, s32);
+extern void func_09B63C58(Unk09C18FD0 *, UnkObj_A *, Vec3 *, s32);
 extern void func_09C8ABE8(UnkObj_A *, s32, s32, s32, f32, Vec3 *);
 extern s32 func_09CACF28(s32, char *, char *, s32, s32, Vec3 *, Vec3 *, Vec3 *, char *, char *, char *);
 extern s32 func_09CAE3D0(s32, char *, char *, s32, s32, Vec3 *, Vec3 *, Vec3 *, char *, char *);

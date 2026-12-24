@@ -1,4 +1,5 @@
 /* func_09D23290_em02 (em02.ovl, ULES01213) */
+#include "unk_nodes.h"
 #pragma exceptions off
 #pragma optimize_for_size off
 
@@ -36,11 +37,11 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern char *D_09D29F7C_em02[];
 void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
 void func_08865A64(Obj *o, s32 a);
-void func_09B658B8(char *, Obj *, s32, s32, s32, s32);
+void func_09B658B8(Unk09C18FD0 *, Obj *, s32, s32, s32, s32);
 
 void func_09D23290_em02(Obj *o) {
     switch (o->state) {

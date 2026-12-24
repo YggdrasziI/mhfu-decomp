@@ -1,6 +1,7 @@
 /* unit_09B90380: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B90380_game_task.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -36,7 +37,7 @@ typedef struct Sub {    /* at +0xE0 of the object */
     u8 b4D;         /* 0x4D */
 } Sub;
 
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern void func_08865F24(char *, Vec *, s16);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
@@ -47,21 +48,21 @@ static inline void vec_copy(Vec *dst, Vec *src) {
 }
 
 static inline void link(char *p) {
-    char *g;
-    char *n;
+    Unk09C18FD0 *g;
+    Unk09C18FD0_502C *n;
 
     g = D_09C18FD0_game_task;
-    n = *(char **)(g + 0x502C);
+    n = g->unk502C;
     if (n == 0) {
-        *(char **)(g + 0x502C) = p;
+        g->unk502C = (Unk09C18FD0_502C *)p;
     } else {
-        *(char **)(p + 4) = n;
-        *(char **)(p + 8) = 0;
-        *(char **)(*(char **)(g + 0x502C) + 8) = p;
-        *(char **)(g + 0x502C) = p;
+        ((Unk09C18FD0_502C *)p)->unk4 = n;
+        ((Unk09C18FD0_502C *)p)->unk8 = 0;
+        g->unk502C->unk8 = (Unk09C18FD0_502C *)p;
+        g->unk502C = (Unk09C18FD0_502C *)p;
     }
-    *(char **)(g + 0x5030) = p;
-    *(s32 *)(g + 0x5034) += 1;
+    g->unk5030 = (Unk09C18FD0_502C *)p;
+    g->unk5034 += 1;
 }
 
 void func_09B90380_game_task(char *p, UnkObj_A *o, u8 arg2, u8 arg3) {

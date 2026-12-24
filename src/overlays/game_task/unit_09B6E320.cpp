@@ -1,6 +1,8 @@
 /* unit_09B6E320: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B6E320_game_task.
  */
+#include "unk_nodes.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -18,7 +20,7 @@ typedef struct Vec {
 
 extern "C" {
 
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern F2 D_09BFEE28_game_task;
 extern f32 D_09BFEE30_game_task;
 extern F2 D_09BFEE38_game_task;
@@ -27,8 +29,8 @@ extern F2 D_09BFEE48_game_task;
 extern f32 D_09BFEE50_game_task;
 extern s32 __ptmf_test(f32 *);
 extern void func_09B6F780_game_task(char *);
-extern void func_09B671B8_game_task(char *);
-extern char *func_09B66C68_game_task(char *);
+extern void func_09B671B8_game_task(Unk09C18FD0_502C *);
+extern char *func_09B66C68_game_task(Unk09C18FD0 *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -68,7 +70,7 @@ static inline void set_owner(char *n, char *o) {
 
 void func_09B6E320_game_task(char *o) {
     func_09B6F780_game_task(o);
-    func_09B671B8_game_task(o);
+    func_09B671B8_game_task((Unk09C18FD0_502C *)o);
     set_E28(o);
     *(char **)(o + 0x84) = func_09B66C68_game_task(D_09C18FD0_game_task);
     if (*(char **)(o + 0x84) != 0) {

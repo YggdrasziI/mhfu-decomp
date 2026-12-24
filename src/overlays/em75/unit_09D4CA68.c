@@ -5,6 +5,7 @@
  * (+0x5030 last added, +0x5034 count).
  * Names are hypotheses read from the code.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 
@@ -46,7 +47,7 @@ typedef struct Obj {
     Vec vF0;
 } Obj;
 
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
@@ -147,8 +148,8 @@ void func_09D4CA68_em75(Obj *p, UnkObj_A *o, s32 key, s32 kind, u16 ax, u16 ay, 
     Vec off;
     Mtx inv;
     Vec local;
-    char *g;
-    char *n;
+    Unk09C18FD0 *g;
+    Unk09C18FD0_502C *n;
 
     p->type = 0x2C;
     p->kind = kind;
@@ -181,15 +182,15 @@ void func_09D4CA68_em75(Obj *p, UnkObj_A *o, s32 key, s32 kind, u16 ax, u16 ay, 
     o->unk33D = 0;
     o->unk3F8 = 0;
     g = D_09C18FD0;
-    n = *(char **)(g + 0x502C);
+    n = g->unk502C;
     if (n == 0) {
-        *(char **)(g + 0x502C) = (char *)p;
+        g->unk502C = (Unk09C18FD0_502C *)p;
     } else {
-        p->next = n;
+        p->next = (void *)n;
         p->prev = 0;
-        *(char **)(*(char **)(g + 0x502C) + 8) = (char *)p;
-        *(char **)(g + 0x502C) = (char *)p;
+        g->unk502C->unk8 = (Unk09C18FD0_502C *)p;
+        g->unk502C = (Unk09C18FD0_502C *)p;
     }
-    *(char **)(g + 0x5030) = (char *)p;
-    *(s32 *)(g + 0x5034) += 1;
+    g->unk5030 = (Unk09C18FD0_502C *)p;
+    g->unk5034 += 1;
 }

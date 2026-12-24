@@ -1,4 +1,5 @@
 /* func_09D214A0_em40 (em40.ovl, ULES01213) */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -9,9 +10,9 @@ typedef float f32;
 
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u8 func_09AD9A10(UnkObj_A *p, s32 arg1, u8 flags);
-extern void func_09B65238(s32, UnkObj_A *, s32);
+extern void func_09B65238(Unk09C18FD0 *, UnkObj_A *, s32);
 extern void func_09D1CDC8_em40(UnkObj_A *);
-extern s32 D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 
 void func_09D214A0_em40(UnkObj_A *o) {
     u8 st;

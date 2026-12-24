@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09B6B8D8_game_task.
  * Owns the pointer(s) to member at 0x09BFE0C0, 0x09BFE0D0 and 0x09BFE0E0 (virtual, +0x28).
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -100,12 +101,12 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62D8C;
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern s32 func_08883B54(char *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 extern s32 func_09B67BE8_game_task(Obj *);
 extern char *D_09D1A060;
-extern void func_09B64140_game_task(char *, char *, Vec *, s32);
-extern void func_09B66CF8_game_task(char *, Part *);
+extern void func_09B64140_game_task(Unk09C18FD0 *, char *, Vec *, s32);
+extern void func_09B66CF8_game_task(Unk09C18FD0 *, Part *);
 extern void func_09B67BB8_game_task(Obj *);
 extern f32 func_09C3FB70(char *, Vec *, Vec *);
 extern void func_09C6BA08(Obj *, s32, s32);

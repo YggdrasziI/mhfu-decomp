@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09B6B5D0_game_task.
  * Owns the pointer(s) to member at 0x09BFE090 ({0, -1, func_09B6AAF0_game_task}).
  */
+#include "unk_nodes.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -99,8 +100,8 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_09C18FD0_game_task;
-extern Part *func_09B66C68_game_task(char *);
+extern Unk09C18FD0 *D_09C18FD0_game_task;
+extern Part *func_09B66C68_game_task(Unk09C18FD0 *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {

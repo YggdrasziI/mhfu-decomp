@@ -1,6 +1,7 @@
 /* unit_09D1B190: module em33 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1B190_em33.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -10,9 +11,9 @@ typedef unsigned char u8;
 extern void func_09AC5228(UnkObj_A *p, s32 a1, s32 a2, s32 a3);
 extern void func_09AC5520(UnkObj_A *self, s32 id, s32 a2, s32 a3, s32 i);
 extern u8 func_09AD9A10(UnkObj_A *p, s32 arg1, u8 flags);
-extern void *func_09B63140(char *, UnkObj_A *, s32);
+extern void *func_09B63140(Unk09C18FD0 *, UnkObj_A *, s32);
 extern void func_09D1E330_em33(UnkObj_A *p);
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 
 void func_09D1B190_em33(UnkObj_A *p) {
     switch (p->unk1D5) {

@@ -1,6 +1,7 @@
 /* unit_09D22FB8: module em17 (ULES01213)
  * Bounds (hypothesis): one function, func_09D22FB8_em17.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 #include "unk_objects.h"
 
@@ -15,11 +16,11 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern u8 func_08864348(f32, char *, s32);
 extern u8 func_08864408(f32, char *, s32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09B64AA0(char *, UnkObj_A *, s32);
+extern void func_09B64AA0(Unk09C18FD0 *, UnkObj_A *, s32);
 extern void func_09C8A430(f32, UnkObj_A *, s32, s32);
 extern void func_09D1E7B8_em17(UnkObj_A *);
 extern void func_09D2BDA8_em17(UnkObj_A *);

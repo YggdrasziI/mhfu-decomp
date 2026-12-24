@@ -1,6 +1,7 @@
 /* unit_09B99608: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B99608_game_task.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 typedef unsigned char u8;
@@ -17,19 +18,19 @@ typedef struct Mtx { Vec r[4]; } __attribute__((aligned(16))) Mtx;
 extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
 extern char *D_08A62D8C;
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern s8 D_089AA1C8[];
 extern s32 func_08866284(char *);
 extern s32 func_09ACB3E0_game_task(char *, s32, s32, s32, s32, Vec *, s32);
 extern void func_09C9BD10(Vec *, s32, s32, f32, s32);
 extern void func_09AB0668_game_task(char *, Vec *);
 extern void func_08812F18(char *, s32, Vec *);
-extern void func_09B64140_game_task(char *, char *, Vec *, s32);
-extern void func_09B63C58_game_task(char *, char *, Vec *, s32);
+extern void func_09B64140_game_task(Unk09C18FD0 *, char *, Vec *, s32);
+extern void func_09B63C58_game_task(Unk09C18FD0 *, char *, Vec *, s32);
 extern f32 func_088575C0(Unk089CC438 *, Vec *, Vec *);
 extern void func_08884C9C(char *, f32);
 extern u8 func_08865BAC(char *);
-extern s32 func_09B67BE8_game_task(char *);
+extern s32 func_09B67BE8_game_task(Unk09C18FD0_502C *);
 extern s32 func_08883B54(char *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 extern void func_09C752D0(Vec *, s32, f32);
 extern void func_09C7F420(Vec *, u16, s32, s32, f32);
@@ -63,7 +64,7 @@ void func_09B99608_game_task(char *o, s32 mode, Vec *v)
             if ((u8)func_08865BAC(p) == 1) {
                 EFFECT(0x39, POS, 0x11);
             }
-            func_08883B54(D_08A62D8C, 1, 0x4F, 0, func_09B67BE8_game_task(o), 0, POS, 0x11, 0, 0, 0);
+            func_08883B54(D_08A62D8C, 1, 0x4F, 0, func_09B67BE8_game_task((Unk09C18FD0_502C *)o), 0, POS, 0x11, 0, 0, 0);
             func_09C752D0(v, 1, 0.45000002f);
             func_09C7F420(v, ID, 4, 0, 0.45000002f);
             func_09C7F420(v, ID, 9, 0, 3.0f);

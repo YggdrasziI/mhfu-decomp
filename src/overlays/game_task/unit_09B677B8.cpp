@@ -1,6 +1,8 @@
 /* unit_09B677B8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B677B8_game_task.
  */
+#include "unk_nodes.h"
+
 typedef int s32;
 typedef unsigned char u8;
 typedef float f32;
@@ -56,50 +58,50 @@ SET_PMF(set_pmf_770, D_09BFB770_game_task, D_09BFB778_game_task)
 SET_PMF(set_pmf_780, D_09BFB780_game_task, D_09BFB788_game_task)
 SET_PMF(set_pmf_790, D_09BFB790_game_task, D_09BFB798_game_task)
 
-void func_09B677B8_game_task(char *o, u8 kind, u8 b, u8 c, u8 d) {
+void func_09B677B8_game_task(Unk09C18FD0_502C *o, u8 kind, u8 b, u8 c, u8 d) {
     if (kind != 0xFF) {
         switch (kind) {
         case 0:
-            set_pmf_700(o);
+            set_pmf_700((char *)o);
             break;
         case 1:
-            set_pmf_710(o);
+            set_pmf_710((char *)o);
             break;
         case 2:
-            set_pmf_720(o);
+            set_pmf_720((char *)o);
             break;
         case 3:
-            set_pmf_730(o);
+            set_pmf_730((char *)o);
             break;
         case 4:
-            set_pmf_740(o);
+            set_pmf_740((char *)o);
             break;
         case 5:
-            set_pmf_750(o);
+            set_pmf_750((char *)o);
             break;
         case 9:
-            set_pmf_760(o);
+            set_pmf_760((char *)o);
             break;
         case 6:
-            set_pmf_770(o);
+            set_pmf_770((char *)o);
             break;
         case 7:
-            set_pmf_780(o);
+            set_pmf_780((char *)o);
             break;
         case 8:
-            set_pmf_790(o);
+            set_pmf_790((char *)o);
             break;
         }
-        *(u8 *)(o + 0x88) = kind;
+        o->unk88 = kind;
     }
     if (b != 0xFF) {
-        *(u8 *)(o + 0x89) = b;
+        o->unk89 = b;
     }
     if (c != 0xFF) {
-        *(u8 *)(o + 0x8A) = c;
+        o->unk8A = c;
     }
     if (d != 0xFF) {
-        *(u8 *)(o + 0x8B) = d;
+        o->unk8B = d;
     }
 }
 

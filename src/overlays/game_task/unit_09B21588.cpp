@@ -20,6 +20,7 @@
  * (`#pragma optimize_for_size off` ... `reset`) or built without exception
  * tables (`#pragma exceptions off` ... `reset`).
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -198,7 +199,7 @@ extern f32 D_09BE6C50_game_task[];
 extern f32 D_09BE6C60_game_task[];
 extern f32 D_09BE6C64_game_task[];
 extern char D_09BE6CB0_game_task[];
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 
 extern void func_08812F90(char *arg0, s32 arg1, void *arg2);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
@@ -266,10 +267,10 @@ extern void func_09B277C0_game_task(void *);
 extern void func_09B27810_game_task(void *);
 extern void func_09B27860_game_task(void *, s32, u8, f32);
 extern void func_09B28E60_game_task(u8 *, s32, s32);
-extern void func_09B63D30_game_task(char *, void *, s32, s32, s32, s32, s32);
-extern void func_09B65300_game_task(char *, void *, s32);
-extern void func_09B658B8_game_task(char *, void *, s32, s32, s32, s32);
-extern void func_09B65B58_game_task(char *, void *, s32, s32, s32, s32, s32);
+extern void func_09B63D30_game_task(Unk09C18FD0 *, void *, s32, s32, s32, s32, s32);
+extern void func_09B65300_game_task(Unk09C18FD0 *, void *, s32);
+extern void func_09B658B8_game_task(Unk09C18FD0 *, void *, s32, s32, s32, s32);
+extern void func_09B65B58_game_task(Unk09C18FD0 *, void *, s32, s32, s32, s32, s32);
 extern void func_09C97120(void *, s32, s32, f32, f32, s32);
 extern void func_09C9BAF8(void *, s32, f32, u8);
 

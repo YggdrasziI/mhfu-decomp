@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A80A70_game_task.
  */
+#include "unk_nodes.h"
 
 /* func_09A80A70_game_task (game_task.ovl, ULES01213): state machine on the
  * byte at +0x120C (jump table jtbl_09C0C6F8_game_task, 8 words, owned by
@@ -31,7 +32,7 @@ typedef struct Mtx {
 } __attribute__((aligned(16))) Mtx;
 
 extern char *D_09C121B0_game_task;
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern char *D_08A631A0;
 
 extern void func_09A84CE0_game_task(char *, char *, s32, Vec *);
@@ -40,7 +41,7 @@ extern void func_09A75930_game_task(char *p, s32 a, s32 b, s32 c);
 extern u8 func_09A87428_game_task(char *, char *);
 extern u8 func_09A83C78_game_task(char *, char *);
 extern u8 func_09A83E58_game_task(char *, char *);
-extern void func_09B667F0_game_task(char *, char *, s32);
+extern void func_09B667F0_game_task(Unk09C18FD0 *, char *, s32);
 extern s32 func_088900C4(char *, s32);
 extern u8 func_08864348(float, char *, s32);
 

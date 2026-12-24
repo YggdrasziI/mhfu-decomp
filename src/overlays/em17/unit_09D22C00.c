@@ -1,6 +1,8 @@
 /* unit_09D22C00: module em17 (ULES01213)
  * Bounds (hypothesis): one function, func_09D22C00_em17.
  */
+#include "unk_nodes.h"
+
 /* func_09D22C00_em17: four-state machine on the u8 at +0x1D5; arg1 selects an
  * entry (frame, value) of the table at D_09D2DB80_em17. */
 typedef int s32;
@@ -14,7 +16,7 @@ typedef float f32;
 #include "unk_records.h"
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern UnkRec1D0_A D_09BB89B0[];
 extern char D_09D2DB80_em17[];
 extern char D_09D2DB82_em17[];
@@ -22,8 +24,8 @@ extern u8 func_08864348(f32, char *, s32);
 extern u8 func_08864408(f32, char *, s32);
 extern s32 func_09AD95B8(UnkObj_A *, u16, u16, u16, u16);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09B63D30(char *, UnkObj_A *, s32, s32, s32, s32, s32);
-extern void func_09B63E40(char *, UnkObj_A *, s32, s32, s32, s32, s32, s32);
+extern void func_09B63D30(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, s32, s32);
+extern void func_09B63E40(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, s32, s32, s32);
 extern void func_09C8A430(f32, UnkObj_A *, s32, s32);
 extern void func_09D1E7B8_em17(UnkObj_A *);
 extern void func_09D2B860_em17(UnkObj_A *);

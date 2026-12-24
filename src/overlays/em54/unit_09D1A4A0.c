@@ -6,6 +6,7 @@
  * links it at the head of the list at +0x502C.
  * Names are hypotheses read from the code.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -45,19 +46,19 @@ typedef struct Obj {
     s16 hC4;
 } Obj;
 
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern Unk089CC438 *D_089CC438;
 extern char D_089BEB90;
 extern char *func_08859B44(void *, s32, s32);
 extern void memset(void *, s32, s32);
 extern char *func_09B67158(s32, char *);
-extern void func_09B67078(char **);
+extern void func_09B67078(Unk09C18FD0_502C *);
 
 static inline char *make(char *mem) {
     char *p;
     memset(mem, 0, 0x2E0);
     if ((p = func_09B67158(0x2E0, mem)) != 0) {
-        func_09B67078((char **)p);
+        func_09B67078((Unk09C18FD0_502C *)p);
         *(char **)p = &D_089BEB90;
     }
     return p;
@@ -77,11 +78,11 @@ static inline u16 cur_id(char *g) {
 void func_09D1A4A0_em54(char *o, Obj *s, s32 kind, s32 b8B) {
     char *mem;
     Obj *p;
-    char *g;
-    char *n;
+    Unk09C18FD0 *g;
+    Unk09C18FD0_502C *n;
 
     if ((s32)(s->h18 == cur_id((char *)D_089CC438)) != 0) {
-        mem = func_08859B44(D_09C18FD0 + 0x5000, 0x2E0, 0x10);
+        mem = func_08859B44(&D_09C18FD0->unk5000, 0x2E0, 0x10);
         p = (Obj *)(mem != 0 ? make(mem) : 0);
         if (p != 0) {
             p->type = 0x1D;
@@ -103,17 +104,17 @@ void func_09D1A4A0_em54(char *o, Obj *s, s32 kind, s32 b8B) {
             vec_copy(&s->vA0, &p->vA0);
             p->h1A = s->h1A;
             g = D_09C18FD0;
-            n = *(char **)(g + 0x502C);
+            n = g->unk502C;
             if (n == 0) {
-                *(char **)(g + 0x502C) = (char *)p;
+                g->unk502C = (Unk09C18FD0_502C *)p;
             } else {
-                p->next = n;
+                p->next = (void *)n;
                 p->prev = 0;
-                *(char **)(*(char **)(g + 0x502C) + 8) = (char *)p;
-                *(char **)(g + 0x502C) = (char *)p;
+                g->unk502C->unk8 = (Unk09C18FD0_502C *)p;
+                g->unk502C = (Unk09C18FD0_502C *)p;
             }
-            *(char **)(g + 0x5030) = (char *)p;
-            *(s32 *)(g + 0x5034) += 1;
+            g->unk5030 = (Unk09C18FD0_502C *)p;
+            g->unk5034 += 1;
         }
     }
 }

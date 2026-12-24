@@ -3,6 +3,8 @@
  * Takes a drawing part for the object, binds its draw method and resets the
  * counters. Names are hypotheses read from the code.
  */
+#include "unk_nodes.h"
+
 typedef int s32;
 typedef short s16;
 typedef float f32;
@@ -33,11 +35,11 @@ struct Sub {
 
 extern "C" {
 
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern F2 D_09BFF048_game_task;
 extern f32 D_09BFF050_game_task;
 extern s32 __ptmf_test(f32 *);
-extern Part *func_09B66C68_game_task(char *);
+extern Part *func_09B66C68_game_task(Unk09C18FD0 *);
 extern void func_09B72960_game_task(char *);
 
 static inline void bind_draw(Part *p, char *o, F3 *f) {

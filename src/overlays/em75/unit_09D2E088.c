@@ -1,6 +1,7 @@
 /* unit_09D2E088: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D2E088_em75.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 typedef int s32;
@@ -11,11 +12,11 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern u16 D_09D54AE0_em75[3];
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u8 func_08864348(f32, char *, s32);
-extern void func_09B66378(char *, UnkObj_A *, s32, s32, s32, f32, f32, u16, s32);
+extern void func_09B66378(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, f32, f32, u16, s32);
 extern void func_09D1B8C0_em75(UnkObj_A *);
 extern void func_09D26158_em75(UnkObj_A *, s16, s32);
 

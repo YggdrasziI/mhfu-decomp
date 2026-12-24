@@ -1,3 +1,4 @@
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -9,10 +10,10 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern char *func_08865F68(UnkObj_A *, s32);
-extern void func_09B63C58(char *, UnkObj_A *, Vec *, s32);
+extern void func_09B63C58(Unk09C18FD0 *, UnkObj_A *, Vec *, s32);
 extern void func_09AD7A08(UnkObj_A *, char *, s32);
 extern void func_09D1FAB0_em14(UnkObj_A *);
 

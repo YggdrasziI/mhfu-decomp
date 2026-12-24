@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09B734F0_game_task.
  * Allocates an object of type 8 from the parent s and links it at the list head.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -12,19 +13,19 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern Unk089CC438 *D_089CC438;
 extern char D_089BD428;
 extern char *func_08859B44(void *, s32, s32);
 extern void *memset(void *, s32, u32);
 extern char *func_09B67158_game_task(s32, char *);
-extern s32 func_09B67078_game_task(char **);
+extern s32 func_09B67078_game_task(Unk09C18FD0_502C *);
 
 static inline char *make(char *mem) {
     char *p;
     memset(mem, 0, 0x250);
     if ((p = func_09B67158_game_task(0x250, mem)) != 0) {
-        func_09B67078_game_task((char **)p);
+        func_09B67078_game_task((Unk09C18FD0_502C *)p);
         *(char **)p = &D_089BD428;
     }
     return p;
@@ -42,21 +43,21 @@ static inline u16 cur_id(char *g) {
 }
 
 static inline void link(char *p) {
-    char *g;
-    char *n;
+    Unk09C18FD0 *g;
+    Unk09C18FD0_502C *n;
 
     g = D_09C18FD0_game_task;
-    n = *(char **)(g + 0x502C);
+    n = g->unk502C;
     if (n == 0) {
-        *(char **)(g + 0x502C) = p;
+        g->unk502C = (Unk09C18FD0_502C *)p;
     } else {
-        *(char **)(p + 4) = n;
-        *(char **)(p + 8) = 0;
-        *(char **)(*(char **)(g + 0x502C) + 8) = p;
-        *(char **)(g + 0x502C) = p;
+        ((Unk09C18FD0_502C *)p)->unk4 = n;
+        ((Unk09C18FD0_502C *)p)->unk8 = 0;
+        g->unk502C->unk8 = (Unk09C18FD0_502C *)p;
+        g->unk502C = (Unk09C18FD0_502C *)p;
     }
-    *(char **)(g + 0x5030) = p;
-    *(s32 *)(g + 0x5034) += 1;
+    g->unk5030 = (Unk09C18FD0_502C *)p;
+    g->unk5034 += 1;
 }
 
 void func_09B734F0_game_task(char *s, char *o, s32 kind, s32 b8B, f32 *v) {
@@ -64,7 +65,7 @@ void func_09B734F0_game_task(char *s, char *o, s32 kind, s32 b8B, f32 *v) {
     char *p;
 
     if (*(u16 *)(s + 0x18) == cur_id((char *)D_089CC438)) {
-        mem = func_08859B44(D_09C18FD0_game_task + 0x5000, 0x250, 0x10);
+        mem = func_08859B44(&D_09C18FD0_game_task->unk5000, 0x250, 0x10);
         p = mem != 0 ? make(mem) : 0;
         if (p != 0) {
             *(u8 *)(p + 0xC) = 8;

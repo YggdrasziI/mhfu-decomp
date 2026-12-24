@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A812C0_game_task.
  */
-
+#include "unk_nodes.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
@@ -16,7 +16,7 @@ typedef struct Vec {
 } __attribute__((aligned(16))) Vec;
 
 extern char *D_09C121B0_game_task;
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern char *D_08A62C7C;
 
 extern void func_09A84CE0_game_task(char *, char *, s32, Vec *);
@@ -25,7 +25,7 @@ extern void func_09A75930_game_task(char *p, s32 a, s32 b, s32 c);
 extern u8 func_09A87428_game_task(char *, char *);
 extern u8 func_09A83C78_game_task(char *, char *);
 extern u8 func_09A83E58_game_task(char *, char *);
-extern void func_09B667F0_game_task(char *, char *, s32);
+extern void func_09B667F0_game_task(Unk09C18FD0 *, char *, s32);
 
 typedef struct Mgr {
     u8 pad[0x1220];

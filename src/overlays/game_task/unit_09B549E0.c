@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B549E0_game_task.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -23,12 +24,12 @@ typedef struct Entry {
 } Entry;
 
 extern Entry *D_09BF56E0_game_task[];
-extern s32 D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern u8 func_08864408(float, char *, s32);
 extern u8 func_08864348(float, char *, s32);
 extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
-extern void func_09B66990_game_task(s32, UnkObj_A *, s32, u16, f32);
+extern void func_09B66990_game_task(Unk09C18FD0 *, UnkObj_A *, s32, u16, f32);
 extern void func_09B52478_game_task(UnkObj_A *);
 
 static inline void vec_distp(Vec *b, Vec *a, f32 *pr) {

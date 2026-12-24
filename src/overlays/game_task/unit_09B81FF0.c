@@ -1,6 +1,8 @@
 /* unit_09B81FF0: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B81FF0_game_task.
  */
+#include "unk_nodes.h"
+
 typedef signed int s32;
 typedef short s16;
 
@@ -21,13 +23,13 @@ typedef struct Obj {
 } Obj;
 
 extern char D_089BD4B0;
-extern s32 func_09B67078_game_task(char **);
+extern s32 func_09B67078_game_task(Unk09C18FD0_502C *);
 
 Obj *func_09B81FF0_game_task(Obj *o) {
     Part *p;
     s32 i;
 
-    func_09B67078_game_task((char **)o);
+    func_09B67078_game_task((Unk09C18FD0_502C *)o);
     o->vt = &D_089BD4B0;
     p = o->part;
     for (i = 0; i < 3; i++, p++) {

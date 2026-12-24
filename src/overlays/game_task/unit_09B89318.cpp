@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09B89318_game_task.
  */
 #include "unk_objects.h"
+#include "unk_nodes.h"
+
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -94,13 +96,6 @@ typedef struct Obj {
     u8 bE0;
 } Obj;
 
-typedef struct List {
-    char pad0[0x502C];
-    Obj *head;      /* 0x502C */
-    Obj *last;      /* 0x5030 */
-    s32 count;      /* 0x5034 */
-} List;
-
 extern "C" {
 
 extern V3 D_09C04F80_game_task[];
@@ -109,20 +104,20 @@ extern V3 D_09C04FB8_game_task[];
 extern u16 D_09C04FB0_game_task[];
 extern u16 D_09C04FD0_game_task[];
 extern u16 D_09C18FD8_game_task[];
-extern List *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 
-static inline void link_obj(List *l, Obj *o) {
-    if (l->head == 0) {
-        l->head = o;
+static inline void link_obj(Unk09C18FD0 *l, Obj *o) {
+    if (l->unk502C == 0) {
+        l->unk502C = (Unk09C18FD0_502C *)o;
     } else {
-        o->next = l->head;
+        o->next = (Obj *)l->unk502C;
         o->prev = 0;
-        l->head->prev = o;
-        l->head = o;
+        l->unk502C->unk8 = (Unk09C18FD0_502C *)o;
+        l->unk502C = (Unk09C18FD0_502C *)o;
     }
-    l->last = o;
-    l->count++;
+    l->unk5030 = (Unk09C18FD0_502C *)o;
+    l->unk5034++;
 }
 
 static inline void vec_rot_x(Vec *v, f32 a) {

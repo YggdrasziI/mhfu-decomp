@@ -1,3 +1,4 @@
+#include "unk_nodes.h"
 #pragma optimize_for_size off
 /* unit_09D23D98: module em15 (ULES01213)
  * Bounds (hypothesis): one function, func_09D23D98_em15.
@@ -23,7 +24,7 @@ typedef struct Vec {
 
 extern char *D_08A631A0;
 extern char *D_09A4F0D0;
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern char *D_09D19760;
 extern UnkRec1D0_A D_09BB89B0[];
 extern char D_09D305F0_em15[];
@@ -38,7 +39,7 @@ extern s32 func_088DE060(char *, u8);
 extern char *func_08865F68(UnkObj_A *, s32);
 extern u32 func_088900C4(char *, s32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09B63D30(char *, UnkObj_A *, s32, s32, s32, s32, s32);
+extern void func_09B63D30(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, s32, s32);
 extern s32 func_09CAEB30(s32, UnkObj_A *, char *, char *, s32, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
 extern s32 func_09CAE598(s32, UnkObj_A *, char *, char *, s32, s32, s16, Vec *, Vec *, Vec *, char *, char *);
 extern void func_09D1EBE8_em15(UnkObj_A *);

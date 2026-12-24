@@ -1,4 +1,5 @@
 /* func_09D24248_em40 (em40.ovl, ULES01213) */
+#include "unk_nodes.h"
 #include "unk_game.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
@@ -11,7 +12,7 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 
 extern s32 func_09AD95B8(UnkObj_A *, u16, u16, u16, u16);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
@@ -19,7 +20,7 @@ extern u8 func_08864408(f32, char *, s32);
 extern u8 func_08864348(char *, s32, float);
 extern void func_09C8A430(float, UnkObj_A *, s32, s32);
 extern void func_09C7F280(UnkObj_A *, s16, s32, s32);
-extern void func_09B63D30(char *, UnkObj_A *, s32, s32, s32, s32, s32);
+extern void func_09B63D30(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, s32, s32);
 extern void func_09AD9508(UnkObj_A *);
 extern void func_09AC8630(UnkObj_A *, s32, s32);
 extern void func_09D1CDC8_em40(UnkObj_A *);

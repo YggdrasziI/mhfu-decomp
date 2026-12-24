@@ -4,6 +4,7 @@
  * members, 12 bytes each, 8-aligned: 0x09C03058 {0, 0x10, 0} (v10) and
  * 0x09C03068 {0, 0x24, 0} (v24).
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -82,12 +83,12 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern char *D_09C02ED0_game_task[];
 extern char D_09C02F80_game_task[];
 extern s16 D_09C02F88_game_task[];
 extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
-extern Node *func_09B66C68_game_task(char *);
+extern Node *func_09B66C68_game_task(Unk09C18FD0 *);
 extern void func_09B671B8_game_task(Obj *);
 extern void func_09B672F8_game_task(Obj *);
 extern void func_09B674C0_game_task(Obj *, char *, s32, char *);

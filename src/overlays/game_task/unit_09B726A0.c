@@ -3,6 +3,7 @@
  * Plays the sound (arg1 0 and 2) or starts the hit effect (arg1 1) of an
  * object of the current scene. Names are hypotheses read from the code.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -16,7 +17,7 @@ extern s32 D_08A62D8C;
 extern u8 func_088D27F4(char *);
 extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
 extern s32 func_09A6F598_game_task(u8 *, s32);
-extern s32 func_09B67BE8_game_task(char *);
+extern s32 func_09B67BE8_game_task(Unk09C18FD0_502C *);
 extern s32 func_09C556E0(char *, s32, s32, f32 *, s32, s32);
 
 static inline u16 cur_id(char *g) {
@@ -34,7 +35,7 @@ void func_09B726A0_game_task(char *p, s16 arg1) {
             case 0xC:
             case 0xD:
             case 0xE:
-                func_08883B54(D_08A62D8C, 1, 0x4E, 0, func_09B67BE8_game_task(p), 0, p + 0x40, 1, 0, 0, 0);
+                func_08883B54(D_08A62D8C, 1, 0x4E, 0, func_09B67BE8_game_task((Unk09C18FD0_502C *)p), 0, p + 0x40, 1, 0, 0, 0);
                 break;
             }
             break;
@@ -63,7 +64,7 @@ void func_09B726A0_game_task(char *p, s16 arg1) {
             }
             break;
         case 2:
-            func_08883B54(D_08A62D8C, 1, 0x96, 0, func_09B67BE8_game_task(p), 0, p + 0x40, 3, 0, 0, 0);
+            func_08883B54(D_08A62D8C, 1, 0x96, 0, func_09B67BE8_game_task((Unk09C18FD0_502C *)p), 0, p + 0x40, 3, 0, 0, 0);
             break;
         }
     }

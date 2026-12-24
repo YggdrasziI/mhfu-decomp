@@ -2,11 +2,13 @@
  * Bounds (hypothesis): one function, func_09D4C9B0_em75.
  * Same code as func_088DCF3C (src/unit_088DCF3C.c) with other symbols.
  */
-extern char D_089BF43C;
-extern void func_09B67078(char **);
+#include "unk_nodes.h"
 
-char **func_09D4C9B0_em75(char **arg0) {
+extern char D_089BF43C;
+extern void func_09B67078(Unk09C18FD0_502C *);
+
+Unk09C18FD0_502C *func_09D4C9B0_em75(Unk09C18FD0_502C *arg0) {
     func_09B67078(arg0);
-    *arg0 = &D_089BF43C;
+    arg0->unk0 = &D_089BF43C;
     return arg0;
 }

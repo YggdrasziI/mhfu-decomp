@@ -1,6 +1,8 @@
 /* unit_09D22B08: module em83 (ULES01213)
  * Bounds (hypothesis): one function, func_09D22B08_em83.
  */
+#include "unk_nodes.h"
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;
@@ -13,13 +15,13 @@ typedef float f32;
 #define U16(p, o) (*(u16 *)((p) + (o)))
 #define S32(p, o) (*(s32 *)((p) + (o)))
 
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 
 extern u8 func_08864348(char *, s32, f32);
 extern u8 func_08864408(char *, s32, f32);
 extern void func_09AC5228(char *, s32, s32, s32);
 extern u8 func_09AD9B50(char *, u16, s32);
-extern void func_09B63E40(char *, char *, s32, s32, s32, s32, s32, s32);
+extern void func_09B63E40(Unk09C18FD0 *, char *, s32, s32, s32, s32, s32, s32);
 extern void func_09D1E8D0_em83(char *, s32);
 extern void func_09D1E958_em83(char *, u8, u8);
 extern void func_09D28A78_em83(char *, s32);

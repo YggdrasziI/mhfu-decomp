@@ -1,6 +1,8 @@
 /* unit_09D39948: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D39948_em75.
  */
+#include "unk_nodes.h"
+
 /* func_09D39948_em75: per-animation frame events. Dispatches on the animation
  * id of the second argument (+0x2): each case triggers sound/effect calls at
  * given frames. */
@@ -22,7 +24,7 @@ typedef struct Sub {
     s16 id; /* 0x2 */
 } Sub;
 
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern char *D_089CBBE4;
 extern char *D_09A4F0D0;
 extern char *D_09D19760;
@@ -37,9 +39,9 @@ extern signed char func_088DE060(char *, u8);
 extern void func_08813024(char *, s32, char *, s8);
 extern void func_09ACD390(char *, s32, Vec *, f32);
 extern s32 func_09AD7708(char *p, u16 arg1);
-extern void func_09B63C58(char *, char *, Vec *, s32);
-extern void func_09B661E8(char *, char *, s32);
-extern void func_09B66A78(char *, char *, s32, s32, s32, s32, s32);
+extern void func_09B63C58(Unk09C18FD0 *, char *, Vec *, s32);
+extern void func_09B661E8(Unk09C18FD0 *, char *, s32);
+extern void func_09B66A78(Unk09C18FD0 *, char *, s32, s32, s32, s32, s32);
 extern void func_09C6F370(f32, char *, s32, s32);
 extern void func_09C8A430(f32, char *, s32, s32);
 extern void func_09C8ABE8(char *, s32, s32, s32, f32, Vec *);

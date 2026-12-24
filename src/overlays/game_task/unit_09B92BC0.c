@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09B92BC0_game_task.
  * Loads the model of the object for its kind (+0xD) and variant (+0x8B).
  */
+#include "unk_nodes.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
@@ -9,7 +11,7 @@ typedef unsigned short u16;
 
 extern s16 D_09C0A9E8_game_task[];
 extern char D_09C09118_game_task[];
-extern void func_09B674C0_game_task(char *, char *, s32, char *);
+extern void func_09B674C0_game_task(Unk09C18FD0_502C *, char *, s32, char *);
 
 void func_09B92BC0_game_task(char *p, char *e) {
     s16 n;
@@ -24,5 +26,5 @@ void func_09B92BC0_game_task(char *p, char *e) {
         n = *(u8 *)(p + 0x8B);
         break;
     }
-    func_09B674C0_game_task(p, e, n + D_09C0A9E8_game_task[kind], D_09C09118_game_task);
+    func_09B674C0_game_task((Unk09C18FD0_502C *)p, e, n + D_09C0A9E8_game_task[kind], D_09C09118_game_task);
 }

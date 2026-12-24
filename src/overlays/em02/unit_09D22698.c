@@ -6,6 +6,7 @@
  * func_09D22C58_em02 have the same code as func_088653D0 to func_088655F8 of
  * BOOT.BIN (hypothesis: helpers of a shared source included in each module).
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -25,12 +26,12 @@ typedef struct Mtx {
 static void func_09D22C40_em02(f32 *);
 
 
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern f32 D_09D28D00_em02;
 extern void func_09AC5228(char *, s32, s32, s32);
 extern void func_09AC8DE0(UnkObj_A *, char *);
 extern u8 func_08864408(f32, char *, s32);
-extern void func_09B63270(char *, UnkObj_A *, s32);
+extern void func_09B63270(Unk09C18FD0 *, UnkObj_A *, s32);
 extern void func_09D1F108_em02(UnkObj_A *p, s32 a1);
 extern s32 func_09D1F3D0_em02(UnkObj_A *p);
 extern void func_09D1FA78_em02(char *);

@@ -8,6 +8,7 @@
  * (func_09D27368_em01). C++ for the virtual calls; the functions first written
  * in C compile the same way.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 #pragma exceptions off
@@ -253,7 +254,7 @@ extern "C" {
 extern char *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern Rec D_09CDEF40[];
 extern char D_09D355A0_em01[];
 
@@ -279,7 +280,7 @@ void func_09AD8778(void *o, s32 a);
 void func_09AD8880(char *, s32, char *);
 s32 func_09AD95B8(UnkObj_A *, u16, u16, u16, u16);
 u8 func_09AD9B50(char *, u16, s32);
-void func_09B63D30(char *, UnkObj_A *, s32, s32, s32, s32, s32);
+void func_09B63D30(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, s32, s32);
 void func_09C6F220(char *, s32, s32);
 void func_09C7F280(UnkObj_A *, s16, s32, s32);
 void func_09C8A430(f32, UnkObj_A *, s32, s32);

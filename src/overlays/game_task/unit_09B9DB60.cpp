@@ -1,6 +1,7 @@
 /* unit_09B9DB60: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B9DB60_game_task.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -23,7 +24,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern F2 D_09C0B6D8_game_task;
 extern f32 D_09C0B6E0_game_task;
 extern F2 D_09C0B6E8_game_task;
@@ -31,7 +32,7 @@ extern f32 D_09C0B6F0_game_task;
 extern s32 __ptmf_test(f32 *);
 extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 extern s32 func_09A878E8_game_task(char *);
-extern void func_09B642D0_game_task(char *, char *, Vec *, s32, u16, u8);
+extern void func_09B642D0_game_task(Unk09C18FD0 *, char *, Vec *, s32, u16, u8);
 extern void func_09B9DA48_game_task(char *, char *);
 extern void func_09C58C50(s32, s32, u8, Vec *, f32);
 extern void func_09C752D0(Vec *, s32, f32);

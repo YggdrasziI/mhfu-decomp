@@ -4,6 +4,7 @@
  * index (+0x8A), random scale and angle, then the pointers to members.
  * Names are hypotheses read from the code.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -74,7 +75,7 @@ struct Obj {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern s32 D_09D37508_em54[];
 extern char D_09D37540_em54[];
 extern f32 D_09D37548_em54[];
@@ -86,7 +87,7 @@ extern f32 D_09D37690_em54;
 extern s32 __ptmf_test(f32 *);
 extern f32 func_088526B4(Unk089CC438 *);
 extern Mtx *func_08865F68(char *, s32);
-extern Part *func_09B66C68(char *);
+extern Part *func_09B66C68(Unk09C18FD0 *);
 extern void func_09B67638(Obj *, s32);
 extern void func_09B674C0(Obj *, char *, s32, char *);
 extern void func_09B671B8(Obj *);

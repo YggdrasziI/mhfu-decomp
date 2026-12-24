@@ -1,6 +1,7 @@
 /* unit_09B84448: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B84448_game_task.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -20,11 +21,11 @@ typedef struct Slot {
 
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 
 extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
-extern void func_09B66CF8_game_task(char *, char *);
-extern s32 func_09B67BE8_game_task(char *);
+extern void func_09B66CF8_game_task(Unk09C18FD0 *, char *);
+extern s32 func_09B67BE8_game_task(Unk09C18FD0_502C *);
 extern void func_09C752D0(Vec *, s32, f32);
 
 void func_09B84448_game_task(char *o) {
@@ -33,7 +34,7 @@ void func_09B84448_game_task(char *o) {
 
     if (*(u16 *)(o + 0x18) == D_089CC438->unk6AF0E) {
         func_09C752D0((Vec *)(o + 0x40), 0, 0.5f);
-        func_08883B54(D_08A62D8C, 1, 0x4D, 0, func_09B67BE8_game_task(o), 0, (Vec *)(o + 0x40), 1, 0, 0, 0);
+        func_08883B54(D_08A62D8C, 1, 0x4D, 0, func_09B67BE8_game_task((Unk09C18FD0_502C *)o), 0, (Vec *)(o + 0x40), 1, 0, 0, 0);
     }
     for (i = 0; i < 3; i++, s++) {
         if (s->node != 0) {

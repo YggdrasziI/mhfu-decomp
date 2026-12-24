@@ -6,6 +6,7 @@
  * same file. Each function's types live in a namespace of its own and its
  * pragmas are scoped with push/pop.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 
 typedef float f32;
@@ -297,7 +298,7 @@ static inline void set_pm7(Obj *o) {
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
-extern s32 D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern s8 D_089AA1C8[];
 extern char *D_09D19760_game_sub;
 extern char *D_09CF5750_game_sub[];
@@ -318,7 +319,7 @@ extern Mtx *func_08865F68(Owner *, s32);
 extern s32 func_08866284(Owner *);
 extern u16 func_088900C4(char *, s32);
 extern void func_09ACB3E0(Owner *, s32, s32, s32, s32, Vec *, s32);
-extern void func_09B63C58(s32, Owner *, Vec *, s32);
+extern void func_09B63C58(Unk09C18FD0 *, Owner *, Vec *, s32);
 extern void func_09C34320_game_sub(char *unused, Col *out);
 extern void func_09C9BC10_game_sub(Vec *a, Vec *b, s32 c, f32 f, s32 d);
 extern void func_09C9BD10_game_sub(Vec *pos, s32 a, s32 b, f32 f, u8 c);

@@ -1,6 +1,8 @@
 /* unit_09B72498: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B72498_game_task.
  */
+#include "unk_nodes.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -22,8 +24,8 @@ extern char *D_09D1A060;
 extern F2 D_09BFF038_game_task;
 extern f32 D_09BFF040_game_task;
 extern s32 __ptmf_test(f32 *);
-extern void func_09B67B98_game_task(char *);
-extern void func_09B67BB8_game_task(char *);
+extern void func_09B67B98_game_task(Unk09C18FD0_502C *);
+extern void func_09B67BB8_game_task(Unk09C18FD0_502C *);
 extern f32 func_09C3FB70(char *, Vec *, s32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -54,9 +56,9 @@ void func_09B72498_game_task(char *o) {
     vec_copy((Vec *)(o + 0x40), (Vec *)(o + 0x50));
     *(u8 *)(o + 0x1D) = 99;
     if (*(s16 *)(o + 0xC2) < 20) {
-        func_09B67B98_game_task(o);
+        func_09B67B98_game_task((Unk09C18FD0_502C *)o);
     } else {
-        func_09B67BB8_game_task(o);
+        func_09B67BB8_game_task((Unk09C18FD0_502C *)o);
     }
     y = func_09C3FB70(D_09D1A060, (Vec *)(o + 0x40), 0);
     if (*(f32 *)(o + 0x44) <= y) {

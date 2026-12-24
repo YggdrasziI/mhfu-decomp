@@ -2,6 +2,7 @@
  * +0x7C0 is 1, copies the animation id at +0x324 into +0x7C2 when it
  * changed and dispatches on it (jump table jtbl_09D38270_em82): each case
  * triggers sound/effect calls at given frames. State 0 moves to 1. */
+#include "unk_nodes.h"
 #include "unk_game.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
@@ -23,14 +24,14 @@ typedef struct Sub {
     s16 id;   /* 0x32 */
 } Sub;
 
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern u8 func_08864348(f32, char *, s32);
 extern u8 func_08864408(f32, char *, s32);
 extern u16 func_088900C4(char *, s32);
-extern void func_09B66650(char *, UnkObj_A *, s32);
-extern void func_09B63D30(char *, UnkObj_A *, s32, s32, s16, s32, s32);
+extern void func_09B66650(Unk09C18FD0 *, UnkObj_A *, s32);
+extern void func_09B63D30(Unk09C18FD0 *, UnkObj_A *, s32, s32, s16, s32, s32);
 extern u8 func_08865BAC(UnkObj_A *);
 extern u8 func_08865CB8(UnkObj_A *, s32, s32);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);

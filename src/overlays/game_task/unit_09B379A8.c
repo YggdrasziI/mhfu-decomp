@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B379A8_game_task.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 /* func_09B379A8_game_task: when func_09B31CC8_game_task returns 0 calls
@@ -23,7 +24,7 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern char *D_09C121B0_game_task;
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 
 extern u8 func_09B31CC8_game_task(UnkObj_A *);
 extern void func_09B31A10_game_task(UnkObj_A *, s32, s32);
@@ -31,7 +32,7 @@ extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern s32 func_09AB34A0_game_task(char *, char *);
 extern u8 func_08864348(char *, s32, f32);
 extern u8 func_08864408(char *, s32, f32);
-extern void func_09B653C8_game_task(char *, UnkObj_A *, s32);
+extern void func_09B653C8_game_task(Unk09C18FD0 *, UnkObj_A *, s32);
 
 static inline void vec_set(char *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;

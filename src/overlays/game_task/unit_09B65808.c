@@ -2,9 +2,11 @@
  * Bounds (hypothesis): one function, func_09B65808_game_task.
  * Same code as func_09B62FD0_game_task (src/overlays/game_task/unit_09B62FD0.c) with other symbols.
  */
+#include "unk_nodes.h"
+
 typedef int s32;
 
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern char *func_08859B44(void *, s32, s32);
 extern void memset(void *, s32, s32);
 extern char *func_09B67158_game_task(s32, char *);
@@ -21,11 +23,11 @@ static inline char *make(char *mem) {
     return p;
 }
 
-void func_09B65808_game_task(s32 arg0, s32 arg1, s32 arg2) {
+void func_09B65808_game_task(Unk09C18FD0 *arg0, s32 arg1, s32 arg2) {
     char *mem;
     char *p;
 
-    mem = func_08859B44(D_09C18FD0_game_task + 0x5000, 0xE0, 0x10);
+    mem = func_08859B44(&D_09C18FD0_game_task->unk5000, 0xE0, 0x10);
     p = mem != 0 ? make(mem) : 0;
     if (p != 0) {
         func_09D25988(p, arg1, arg2);

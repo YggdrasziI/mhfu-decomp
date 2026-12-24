@@ -6,6 +6,7 @@
  * the join keeps the constant 1 of the compare out of the default arm, which
  * reloads `addiu a2, zero, 1` for its call like the original.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -13,12 +14,12 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern u8 func_09B31D38_game_task(UnkObj_A *p);
 extern void func_09B31A10_game_task(UnkObj_A *p, s32 a1, s32 a2);
 extern void func_09AC5228_game_task(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
 extern u8 func_08864348(float, char *, s32);
-extern void func_09B63E40_game_task(char *, void *, s32, s32, s32, s32, s32, s32);
+extern void func_09B63E40_game_task(Unk09C18FD0 *, void *, s32, s32, s32, s32, s32, s32);
 
 void func_09B39C08_game_task(UnkObj_A *p, s32 arg) {
     if ((u8)func_09B31D38_game_task(p) == 0) {

@@ -1,6 +1,7 @@
 /* unit_09D25B48: module em21 (ULES01213)
  * Bounds (hypothesis): one function, func_09D25B48_em21.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 
 /* func_09D25B48_em21 (em21.ovl, ULES01213) */
@@ -17,7 +18,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern Unk089CC438 *D_089CC438;
 
 extern u16 func_09AC8AF0(char *, char *, char *);
@@ -27,7 +28,7 @@ extern void func_09AC8CF8(char *, char *);
 extern void func_09D28470_em21(char *, f32);
 extern void func_09D28560_em21(char *, f32);
 extern u8 func_08864348(f32, char *, s32);
-extern void func_09B63E40(char *, char *, s32, s32, s32, s32, s32, s32);
+extern void func_09B63E40(Unk09C18FD0 *, char *, s32, s32, s32, s32, s32, s32);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern void func_09D1E418_em21(char *);
 

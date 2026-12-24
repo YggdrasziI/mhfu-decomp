@@ -1,6 +1,7 @@
 /* unit_09D29508: module em54 (ULES01213)
  * Bounds (hypothesis): one function, func_09D29508_em54.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 
 /* Scripted sequence: state machine on the byte at +0x1D5 (states 0 to 8,
@@ -50,7 +51,7 @@ typedef struct Obj {
 } Obj;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 
 extern void func_09AD8638(Obj *);
 extern void func_09AC5228(Obj *, s32, s32, s32);
@@ -61,7 +62,7 @@ extern void func_09D211F8_em54(Obj *, s32, s32);
 extern void func_09AC8EE0(Obj *, s32, s32, s32);
 extern u8 func_08864348(f32, char *, s32);
 extern u8 func_08864408(f32, char *, s32);
-extern void func_09B658B8(char *, Obj *, s32, s32, s32, s32);
+extern void func_09B658B8(Unk09C18FD0 *, Obj *, s32, s32, s32, s32);
 extern void func_09D2E338_em54(Obj *);
 
 void func_09D29508_em54(Obj *o) {

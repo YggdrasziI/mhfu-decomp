@@ -1,6 +1,7 @@
 /* unit_09B7F490: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B7F490_game_task.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 
 /* Impact of a projectile by kind (+0xD) at pos: sounds and effects for the
@@ -23,15 +24,15 @@ extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
 extern char *D_08A631A0;
 extern char *D_09D1A060;
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern f32 D_09C015E8_game_task[];
 extern s8 D_089AA1C8[];
 extern s32 func_08866284(char *);
 extern u16 func_088900C4(char *, s32);
 extern void func_08812F18(char *, s32, Vec *);
 extern s32 func_09ACB3E0_game_task(char *, s32, s32, s32, s32, Vec *, s32);
-extern void func_09B64140_game_task(char *, char *, Vec *, s32);
-extern void func_09B63F60_game_task(char *, char *, Vec *, s32, s32, s32, s32);
+extern void func_09B64140_game_task(Unk09C18FD0 *, char *, Vec *, s32);
+extern void func_09B63F60_game_task(Unk09C18FD0 *, char *, Vec *, s32, s32, s32, s32);
 extern void func_09B73670_game_task(char *, char *, s32, s32, Vec *, u16, u16);
 extern f32 func_09C3FB70(char *, Vec *, Vec *);
 extern void func_09C5B9C8(Vec *, s32, s32, f32);

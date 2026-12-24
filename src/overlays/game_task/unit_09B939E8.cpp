@@ -4,6 +4,7 @@
  * Owns a pointer to virtual member, 12 bytes, 8-aligned: 0x09C0ABC0
  * {0, 0x10, 0} (v10). `prev` is passed uninitialised on the first pass.
  */
+#include "unk_nodes.h"
 #pragma optimize_for_size off
 
 typedef signed int s32;
@@ -58,12 +59,12 @@ struct Obj {
 extern "C" {
 
 extern char *D_08A631A0;
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern u8 D_09C0AAB0_game_task[];
 extern s16 D_09C0A8A8_game_task[];
 extern char *func_08865F68(char *, s32);
 extern u16 func_088900C4(char *, s32);
-extern Node *func_09B66C68_game_task(char *);
+extern Node *func_09B66C68_game_task(Unk09C18FD0 *);
 extern void func_09B9AE38_game_task(Obj *, Part *, Part *, char *, char *, s32);
 
 static inline void set_owner(Node *n, Obj *o, PMF pm) {

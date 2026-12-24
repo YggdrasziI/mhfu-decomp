@@ -1,6 +1,8 @@
 /* unit_09D1E6E0: module em33 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1E6E0_em33.
  */
+#include "unk_nodes.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
@@ -16,12 +18,12 @@ typedef struct Vec {
 
 extern u8 func_08864348(f32, char *, s32);
 extern void func_09C6F370(f32, char *, s32, s32);
-extern s32 func_09B63140(char *, char *, s32);
+extern s32 func_09B63140(Unk09C18FD0 *, char *, s32);
 extern void func_09C5BAB8(char *, s32, f32, s32, s32);
 extern void func_09D1FEE8_em33(char *, s16);
-extern void func_09B63D30(char *, char *, s32, s32, s32, s32, s32);
+extern void func_09B63D30(Unk09C18FD0 *, char *, s32, s32, s32, s32, s32);
 extern void func_09ACD390(char *, s32, Vec *, f32);
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 
 #define KEY(k) func_08864348(k, o + 0x80, 0)
 

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B12700_game_task.
  */
+#include "unk_nodes.h"
 
 /* func_09B12700_game_task: two-step state machine on the byte at +0x1D5.
  * Step 0 sets the vector at +0x240 to (0, 0, 2), clears +0x250 and rotates
@@ -39,13 +40,13 @@ static inline void rot_yp(Vec *v, f32 a) {
     }
 }
 
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 
 extern void func_08865E40(char *);
 extern void func_08865E94(char *);
 extern u8 func_08864348(float, char *, s32);
 extern void func_09AC5228_game_task(char *, s32, s32, s32);
-extern void func_09B64480_game_task(char *, char *, s32);
+extern void func_09B64480_game_task(Unk09C18FD0 *, char *, s32);
 extern void func_09B0FF38_game_task(char *);
 
 void func_09B12700_game_task(char *o)

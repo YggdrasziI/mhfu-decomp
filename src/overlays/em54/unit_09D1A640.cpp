@@ -1,3 +1,4 @@
+#include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 /* unit_09D1A640: module em54 (ULES01213)
@@ -94,7 +95,7 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern Unk089CC438 *D_089CC438;
 extern char *D_09D1A060;
 extern s32 D_09D34D60_em54[];
@@ -104,7 +105,7 @@ extern Vec D_09D35000_em54[];
 extern Vec D_09D35090_em54;
 extern s16 D_09D350A0_em54[];
 extern f32 D_09D350B0_em54[];
-extern Node *func_09B66C68(char *);
+extern Node *func_09B66C68(Unk09C18FD0 *);
 extern f32 func_09C3DA00(char *, Vec *);
 extern f32 func_088526B4(Unk089CC438 *);
 extern void func_09B674C0(Obj *, char *, s32, char *);

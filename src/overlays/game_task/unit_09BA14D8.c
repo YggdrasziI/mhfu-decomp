@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09BA14D8_game_task, and its jump
  * tables jtbl_09C10738, jtbl_09C10758 and jtbl_09C10778 (0x09C10738-0x09C10797).
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 typedef unsigned char u8;
@@ -26,12 +27,12 @@ extern const Row D_09C0BAA0_game_task[];
 extern const Row D_09C0BAA1_game_task[];
 
 extern char *D_089CBBE4;
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_08865CEC(UnkObj_A *, s16);
 extern void func_08812F90(char *arg0, s32 arg1, UnkObj_A *arg2);
 extern u8 func_08864408(char *, s32, f32);
-extern void func_09B62E48_game_task(char *, UnkObj_A *, s32, s32);
+extern void func_09B62E48_game_task(Unk09C18FD0 *, UnkObj_A *, s32, s32);
 extern void func_09A6F4C0_game_task(UnkObj_A *, s32, s16, s16);
 extern void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
 extern s32 func_09BA31E8_game_task(UnkObj_A *, s32);

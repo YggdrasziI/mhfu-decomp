@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09BAA078_game_task.
  * Owns jtbl_09C10928_game_task (7 words).
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -44,7 +45,7 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
@@ -52,7 +53,7 @@ extern void func_09A6F4C0_game_task(UnkObj_A *obj, s32 arg1, s16 a, s16 b);
 extern void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
 extern s32 func_09A8B690_game_task(UnkObj_A *, u32);
 extern s32 func_09A8B550_game_task(UnkObj_A *, s32);
-extern void func_09B62E48_game_task(char *, UnkObj_A *, s32, s32);
+extern void func_09B62E48_game_task(Unk09C18FD0 *, UnkObj_A *, s32, s32);
 extern u8 func_08864408(float, char *, s32);
 extern u8 func_08864348(float, char *, s32);
 extern u16 func_088147C8(char *);

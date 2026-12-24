@@ -1,6 +1,8 @@
 /* unit_09D1ACD8: module em01 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1ACD8_em01.
  */
+#include "unk_nodes.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
@@ -29,9 +31,9 @@ extern void func_09D1A4D0_em01(Obj *p, s32 a1);
 extern void func_09D1A440_em01(Obj *p, s32 a1);
 extern void func_09D2A788_em01(Obj *p, s32 a1, s32 a2, s32 a3, u8 a4);
 extern u8 func_08864348(float, char *, s32);
-extern void func_09B62F08(s32 arg0, char *ent, s32 arg2);
+extern void func_09B62F08(Unk09C18FD0 *arg0, char *ent, s32 arg2);
 
-extern s32 D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 
 static inline s32 is_set(Obj *p, s32 i) {
     return (p->ent[i].flags & 1) ? 1 : 0;

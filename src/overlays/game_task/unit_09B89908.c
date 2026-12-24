@@ -1,6 +1,8 @@
 /* unit_09B89908: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B89908_game_task.
  */
+#include "unk_nodes.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -74,26 +76,19 @@ typedef struct Obj {
     u8 bE0;
 } Obj;
 
-typedef struct List {
-    char pad0[0x502C];
-    Obj *head;      /* 0x502C */
-    Obj *last;      /* 0x5030 */
-    s32 count;      /* 0x5034 */
-} List;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 
-extern List *D_09C18FD0_game_task;
-
-static inline void link_obj(List *l, Obj *o) {
-    if (l->head == 0) {
-        l->head = o;
+static inline void link_obj(Unk09C18FD0 *l, Obj *o) {
+    if (l->unk502C == 0) {
+        l->unk502C = (Unk09C18FD0_502C *)o;
     } else {
-        o->next = l->head;
+        o->next = (Obj *)l->unk502C;
         o->prev = 0;
-        l->head->prev = o;
-        l->head = o;
+        l->unk502C->unk8 = (Unk09C18FD0_502C *)o;
+        l->unk502C = (Unk09C18FD0_502C *)o;
     }
-    l->last = o;
-    l->count++;
+    l->unk5030 = (Unk09C18FD0_502C *)o;
+    l->unk5034++;
 }
 
 void func_09B89908_game_task(Obj *o, char *owner, s32 kind, s32 state, Vec *pos, u16 ang) {

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B18F40_game_task.
  */
+#include "unk_nodes.h"
 
 /* func_09B18F40_game_task: three-step state machine on the byte at +0x1D5.
  * Step 0 sets up the motion and the record at +0x790; step 1 waits for two
@@ -16,7 +17,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 
 extern u8 func_08864348(float, char *, s32);
 extern u8 func_08864408(float, char *, s32);
@@ -25,7 +26,7 @@ extern void func_09AC5228_game_task(char *, s32, s32, s32);
 extern void func_09AC8DE0_game_task(char *, char *);
 extern s32 func_09AD9B50_game_task(char *, u16, u8);
 extern void func_09B16F60_game_task(char *, s32, s32);
-extern void func_09B64778_game_task(char *, char *, s32);
+extern void func_09B64778_game_task(Unk09C18FD0 *, char *, s32);
 
 void func_09B18F40_game_task(char *o)
 {

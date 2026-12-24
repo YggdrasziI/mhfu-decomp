@@ -5,6 +5,8 @@
  * 0x09C03098, 0x09C030A8 and 0x09C030B8.
  */
 #include "unk_game.h"
+#include "unk_nodes.h"
+
 #pragma optimize_for_size off
 
 typedef signed int s32;
@@ -98,7 +100,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
 extern s32 D_09A4F0C4;
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 extern VObj *func_088DCEBC(s32, s32);
 extern void func_09B642D0_game_task(s32, s32, s32, s32, s32, s32);

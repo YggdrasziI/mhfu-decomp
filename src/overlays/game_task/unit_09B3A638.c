@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B3A638_game_task.
  */
+#include "unk_nodes.h"
 
 /* func_09B3A638_game_task: when the byte at +0x1E8 is neither 0x34 nor 0x55,
  * calls func_09B31A10_game_task(obj, 0, 0); otherwise steps the byte state
@@ -34,13 +35,13 @@ typedef struct Obj {
     u8 b635; /* 0x635 */
 } Obj;
 
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern void func_09B31A10_game_task(Obj *o, s32 a1, s32 a2);
 extern void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
 extern u8 func_08864348(f32, char *, s32);
 extern u8 func_08864408(f32, char *, s32);
-extern void func_09B653C8_game_task(char *, Obj *, s32);
-extern void func_09B658B8_game_task(char *, Obj *, s32, s32, s32, s32);
+extern void func_09B653C8_game_task(Unk09C18FD0 *, Obj *, s32);
+extern void func_09B658B8_game_task(Unk09C18FD0 *, Obj *, s32, s32, s32, s32);
 
 void func_09B3A638_game_task(Obj *o, s32 kind) {
     if (o->b1E8 != 0x34 && o->b1E8 != 0x55) {

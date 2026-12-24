@@ -1,3 +1,4 @@
+#include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 /* unit_09D26490: module em83 (ULES01213)
@@ -59,7 +60,7 @@ typedef struct Obj {
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 
 extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern u8 func_08864348(char *, s32, f32);
@@ -68,7 +69,7 @@ extern void func_09AC5228(Obj *, s32, s32, s32);
 extern void func_09AC5520(Obj *, s32, s32, s32, s32);
 extern void func_09AC8CF8(Obj *, s32 *);
 extern void func_09AD8638(Obj *);
-extern void func_09B63E40(char *, Obj *, s32, s32, s32, s32, s32, s32);
+extern void func_09B63E40(Unk09C18FD0 *, Obj *, s32, s32, s32, s32, s32, s32);
 extern void func_09D1E850_em83(Obj *, s32);
 extern void func_09D28618_em83(Obj *, s32);
 extern void func_09D29000_em83(Obj *, s8);

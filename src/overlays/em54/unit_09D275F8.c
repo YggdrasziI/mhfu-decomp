@@ -1,6 +1,7 @@
 /* unit_09D275F8: module em54 (ULES01213)
  * Bounds (hypothesis): one function, func_09D275F8_em54.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -13,9 +14,9 @@ extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u8 func_08864348(f32, char *, s32);
 extern void func_09D211F8_em54(UnkObj_A *, s32, s32);
 extern void func_09CB03F0(UnkObj_A *, u8);
-extern void func_09B65F68(char *, UnkObj_A *, s32, s32, s32);
+extern void func_09B65F68(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32);
 extern void func_09D2E338_em54(UnkObj_A *);
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 
 void func_09D275F8_em54(UnkObj_A *p) {
     switch (p->unk1D5) {

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C73858_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 /* func_09C73858_game_sub (game_sub.ovl, ULES01213)
@@ -47,11 +48,11 @@ typedef struct Obj {
 } Obj;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern char *func_08865F68(Ent *, s32);
 extern u8 func_09C57070_game_sub(u8);
-extern void func_09B62FD0(char *, Obj *, s32);
-extern void func_09B63660(char *, Obj *, s32);
+extern void func_09B62FD0(Unk09C18FD0 *, Obj *, s32);
+extern void func_09B63660(Unk09C18FD0 *, Obj *, s32);
 
 static inline void to_world(char *mtx, Vec *src, Vec *dst) {
     asm {

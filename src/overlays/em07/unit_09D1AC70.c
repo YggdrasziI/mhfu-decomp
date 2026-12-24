@@ -1,3 +1,4 @@
+#include "unk_nodes.h"
 #pragma optimize_for_size off
 /* func_09D1AC70_em07: per-animation frame events. Copies the animation id at
  * +0x324 into the sub-object at +0x790 when it changed, then dispatches on it
@@ -16,11 +17,11 @@ typedef struct Sub {
     u8 cnt;   /* 0x15 */
 } Sub;
 
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern u8 func_08864348(char *, s32, float);
-extern void func_09B633E8(char *, char *, s32);
-extern void func_09B634B0(char *, char *, s32, s32);
-extern void func_09B64F30(char *, char *, s32, u8);
+extern void func_09B633E8(Unk09C18FD0 *, char *, s32);
+extern void func_09B634B0(Unk09C18FD0 *, char *, s32, s32);
+extern void func_09B64F30(Unk09C18FD0 *, char *, s32, u8);
 extern void func_09C69870(char *, s32, s32, f32);
 extern void func_09C6F370(char *, s32, s32, f32);
 extern void func_09C79370(char *, u8, u8, f32);

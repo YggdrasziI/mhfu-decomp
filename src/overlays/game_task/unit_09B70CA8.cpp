@@ -4,6 +4,7 @@
  * member-pointer constants {0, 0x28, 0} at 0x09BFEF78-0x09BFF038 (16 bytes
  * apart). C++ for the pointers to member; class names are placeholders.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 #pragma exceptions off
 #pragma optimize_for_size off
@@ -113,7 +114,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern char *D_09C121B0_game_task;
-extern s32 D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern char *D_09D1A060;
 extern f32 D_089CC014;
 extern f32 D_08979480;
@@ -129,7 +130,7 @@ extern void func_09C752D0(Vec *, s32, f32);
 extern void func_09C75958(Vec *, u8, f32);
 extern void func_09C6BA08(Obj *, s32, s32);
 extern f32 func_09C3FB70(char *, Vec *, s32);
-extern void func_09B64200_game_task(s32, char *, Vec *, s32, u16);
+extern void func_09B64200_game_task(Unk09C18FD0 *, char *, Vec *, s32, u16);
 extern void func_09B674C0_game_task(Obj *, char *, s32, char *);
 extern void func_09B67B98_game_task(Obj *);
 extern void func_09B67BB8_game_task(Obj *);

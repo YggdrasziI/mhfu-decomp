@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B15088_game_task.
  */
+#include "unk_nodes.h"
 
 /* func_09B15088_game_task: refreshes the state copy at +0x796 from +0x324;
  * in state 0x3F2, at key 12.0 issues a call whose id depends on the byte
@@ -13,9 +14,9 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern u8 func_08864348(char *, s32, float);
-extern void func_09B64480_game_task(char *, char *, s32);
+extern void func_09B64480_game_task(Unk09C18FD0 *, char *, s32);
 
 void func_09B15088_game_task(char *p) {
     char *s = p + 0x790;

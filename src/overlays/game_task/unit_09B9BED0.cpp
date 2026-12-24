@@ -1,6 +1,8 @@
 /* unit_09B9BED0: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B9BED0_game_task.
  */
+#include "unk_nodes.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -17,9 +19,9 @@ extern "C" {
 
 extern char D_09C0B028_game_task[];
 extern s32 D_09C0AFF0_game_task[];
-extern s32 func_09B67638_game_task(char *, s32);
-extern void func_09B67620_game_task(char *, s32, char *);
-extern void func_09B671B8_game_task(char *);
+extern s32 func_09B67638_game_task(Unk09C18FD0_502C *, s32);
+extern void func_09B67620_game_task(Unk09C18FD0_502C *, s32, char *);
+extern void func_09B671B8_game_task(Unk09C18FD0_502C *);
 extern F2 D_09C0B030_game_task;
 extern f32 D_09C0B038_game_task;
 extern s32 __ptmf_test(f32 *);
@@ -36,11 +38,11 @@ static inline void set_pmf(char *o) {
 }
 
 void func_09B9BED0_game_task(char *o) {
-    func_09B67638_game_task(o, 0x80);
-    func_09B67620_game_task(o, *(u8 *)(o + 0xD), D_09C0B028_game_task);
+    func_09B67638_game_task((Unk09C18FD0_502C *)o, 0x80);
+    func_09B67620_game_task((Unk09C18FD0_502C *)o, *(u8 *)(o + 0xD), D_09C0B028_game_task);
     *(s32 *)(o + 0x34) = D_09C0AFF0_game_task[*(u8 *)(o + 0x26)];
     *(s32 *)(o + 0x38) = 0;
-    func_09B671B8_game_task(o);
+    func_09B671B8_game_task((Unk09C18FD0_502C *)o);
     set_pmf(o);
 }
 

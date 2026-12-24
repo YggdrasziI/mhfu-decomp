@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B4F918_game_task.
  */
+#include "unk_nodes.h"
 
 /* func_09B4F918_game_task (game_task.ovl, ULES01213): C++ for the virtual
  * call at vtable +0x88. */
@@ -55,7 +56,7 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 
 extern void func_08865E40(char *);
 extern u8 func_08865BAC(char *);
@@ -66,7 +67,7 @@ extern u16 func_09AC8AF0_game_task(char *, Vec *, Vec *);
 extern void func_09AD9860_game_task(char *, f32, f32, u16);
 extern u8 func_09AD9A10_game_task(char *, s32, u8);
 extern void func_09C752D0(Vec *, s32, f32);
-extern void func_09B64070_game_task(char *, Vec *, s32, u16, s32);
+extern void func_09B64070_game_task(Unk09C18FD0 *, Vec *, s32, u16, s32);
 
 static inline f32 sin_vfpu(f32 x) {
     f32 r;

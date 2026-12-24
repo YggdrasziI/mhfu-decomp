@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A87748_game_task.
  */
+#include "unk_nodes.h"
 
 /* func_09A87748_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
@@ -22,7 +23,7 @@ typedef struct Node {
     Vec pos;
 } Node;
 
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -53,7 +54,7 @@ u8 func_09A87748_game_task(char *self) {
     u8 k;
 
     r = 0;
-    n = *(Node **)(D_09C18FD0_game_task + 0x502C);
+    n = ((Node *)D_09C18FD0_game_task->unk502C);
     if (n != 0) {
         do {
             if (n->type == 10) {

@@ -6,6 +6,7 @@
  * Placeholder structs whose layout differs between functions carry the address of
  * the first function that uses them.
  */
+#include "unk_nodes.h"
 #pragma exceptions off
 
 typedef signed char s8;
@@ -1312,8 +1313,8 @@ void func_09D21260_em54(char *p, s32 i) {
 #pragma optimize_for_size reset
 
 /* ---- unit_09D213D0 ---- */
-extern char *D_09C18FD0;
-extern void func_09B65568(char *arg0, void *ent, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+extern Unk09C18FD0 *D_09C18FD0;
+extern void func_09B65568(Unk09C18FD0 *arg0, void *ent, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 void func_09D213D0_em54(void *ent, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     u8 k = D_089CC438->unk6AF10;
 
@@ -4053,7 +4054,7 @@ void func_09D25F40_em54(UnkObj_A *p) {
 /* ---- unit_09D26078 ---- */
 #define FLAG_BC(p) ((s32)((*(u16 *)((p) + 0xBC) & 1) != 0))
 #define STATE(p) (*(u8 *)((p) + 0x1D5))
-extern void func_09B658B8(char *, char *, s32, s32, s32, s32);
+extern void func_09B658B8(Unk09C18FD0 *, char *, s32, s32, s32, s32);
 void func_09D26078_em54(char *p, s32 flag) {
     switch (STATE(p)) {
     case 0:
@@ -4090,7 +4091,7 @@ void func_09D26078_em54(char *p, s32 flag) {
 /* ---- unit_09D261E0 ---- */
 extern void func_09CB03F0(char *owner, u8 kind);
 extern void func_09ACB940(char *, s32, s32, s32);
-extern void func_09B65F68(char *, char *, s32, s32, char *);
+extern void func_09B65F68(Unk09C18FD0 *, char *, s32, s32, char *);
 /* 1 when the animation frame is between lo and hi. */
 static inline s32 in_frames(char *e, f32 lo, f32 hi) {
     if (func_08864408(e, 0, lo) != 0 && func_08864408(e, 0, hi) == 0) {

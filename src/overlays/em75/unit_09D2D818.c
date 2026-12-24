@@ -1,6 +1,7 @@
 /* unit_09D2D818: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D2D818_em75.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 typedef int s32;
@@ -21,14 +22,14 @@ typedef struct Off {
 
 #define ANG(a) (6.2831855f * (360.0f * (f32)(a) / 65536.0f / 360.0f))
 
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern s16 D_09D588C8_em75[];
 extern Off D_09D588E0_em75[];
 extern Off D_09D588E4_em75[]; /* D_09D588E0_em75 + 4: the z column */
 extern s8 *D_09D589E0_em75[];
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
-extern void func_09B664A0(f32, char *, UnkObj_A *, Vec *, s32);
+extern void func_09B664A0(f32, Unk09C18FD0 *, UnkObj_A *, Vec *, s32);
 extern u8 func_08864348(char *, s32, f32);
 extern u8 func_08864408(char *, s32, f32);
 extern void func_09D1C910_em75(f32, UnkObj_A *, s32, s32);

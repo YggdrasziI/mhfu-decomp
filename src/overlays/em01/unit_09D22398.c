@@ -1,6 +1,8 @@
 /* unit_09D22398: module em01 (ULES01213)
  * Bounds (hypothesis): one function, func_09D22398_em01.
  */
+#include "unk_nodes.h"
+
 typedef int s32;
 typedef short s16;
 typedef signed char s8;
@@ -13,12 +15,12 @@ typedef float f32;
 #define W(o) (*(s32 *)(p + (o)))
 #define F(o) (*(f32 *)(p + (o)))
 
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 
 extern u8 func_08864348(f32, char *, s32);
 extern void func_09AC5228(char *, s32, s32, s32);
 extern u8 func_09AD9B50(char *, u16, s32);
-extern void func_09B63D30(char *, char *, s32, s32, s32, s32, s32);
+extern void func_09B63D30(Unk09C18FD0 *, char *, s32, s32, s32, s32, s32);
 extern void func_09C7F280(char *, s16, s32, s32);
 extern void func_09D1A3D0_em01(char *, u8);
 extern void func_09D2A6F0_em01(char *, s32, s32, s32);

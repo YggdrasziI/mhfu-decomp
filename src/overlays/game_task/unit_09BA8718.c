@@ -1,6 +1,8 @@
 /* unit_09BA8718: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BA8718_game_task.
  */
+#include "unk_nodes.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -12,12 +14,12 @@ typedef float f32;
 #define B(o, k) (*(u8 *)((o) + (k)))
 #define UH(o, k) (*(u16 *)((o) + (k)))
 
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern void func_088D5C74(char *, s32, s32, s32);
 extern void func_09A67778_game_task(char *, u16, s32, s32);
 extern void func_09A6F4C0_game_task(char *, s32, s16, s16);
 extern s32 func_09A8B550_game_task(char *, s32);
-extern void func_09B62E48_game_task(char *, char *, s32, s32);
+extern void func_09B62E48_game_task(Unk09C18FD0 *, char *, s32, s32);
 
 void func_09BA8718_game_task(char *p) {
     switch (B(p, 0x1D5)) {

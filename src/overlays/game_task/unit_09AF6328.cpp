@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AF6328_game_task.
  */
+#include "unk_nodes.h"
 
 /* func_09AF6328_game_task: four-step state machine on the byte at +0x1D5.
  * Step 1 sets two velocity vectors at +0x240 and +0x250, the first rotated
@@ -72,12 +73,12 @@ struct Obj {
     virtual void v_88(s32, s32, s32);
 };
 
-extern "C" char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 
 extern "C" void func_08865E94(char *);
 extern "C" void func_09AC5228_game_task(char *, s32, s32, s32);
 extern "C" void func_09AF4288_game_task(char *);
-extern "C" s32 func_09B63140_game_task(char *, char *, s32);
+extern "C" s32 func_09B63140_game_task(Unk09C18FD0 *, char *, s32);
 
 extern "C" void func_09AF6328_game_task(Obj *obj)
 {

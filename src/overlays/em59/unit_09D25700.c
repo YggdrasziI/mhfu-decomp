@@ -1,6 +1,7 @@
 /* unit_09D25700: module em59 (ULES01213)
  * Bounds (hypothesis): one function, func_09D25700_em59.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 /* func_09D25700_em59: per-animation frame events. Copies the animation id at
@@ -22,13 +23,13 @@ typedef struct Sub {
     s16 id; /* 0x2 */
 } Sub;
 
-extern char *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0;
 extern u8 func_08864348(char *, s32, f32);
 extern u8 func_08865BAC(UnkObj_A *);
 extern u8 func_08865CB8(UnkObj_A *, s32, s32);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
-extern void func_09B63C58(char *, UnkObj_A *, Vec *, s32);
-extern void func_09B66058(char *, UnkObj_A *, s32);
+extern void func_09B63C58(Unk09C18FD0 *, UnkObj_A *, Vec *, s32);
+extern void func_09B66058(Unk09C18FD0 *, UnkObj_A *, s32);
 extern void func_09C7F420(Vec *, u16, s32, s32, f32);
 extern void func_09C8A430(UnkObj_A *, s32, s32, f32);
 extern void func_09D25310_em59(UnkObj_A *p, s32 k, u8 type, f32 scale);

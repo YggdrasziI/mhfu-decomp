@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B0E298_game_task.
  */
+#include "unk_nodes.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -14,10 +15,10 @@ typedef struct Vec {
 
 extern u8 func_08864348(char *, s32, float);
 extern void func_09C6F220(char *, s32, s32);
-extern void func_09B645E8_game_task(char *, char *, s32);
+extern void func_09B645E8_game_task(Unk09C18FD0 *, char *, s32);
 extern void func_09ACD390_game_task(char *, s32, Vec *, f32);
 extern void func_09B0E630_game_task(char *);
-extern char *D_09C18FD0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern Vec D_09BDA8D0_game_task;
 
 void func_09B0E298_game_task(char *p)
