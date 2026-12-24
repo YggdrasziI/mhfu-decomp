@@ -58,7 +58,7 @@ from get_platform import get_platform  # noqa: E402
 BINUTILS_TAG = "v0.10"  # decompals/binutils-mips-ps2-decompals
 BINUTILS_PREFIX = project.BINUTILS_PREFIX
 OBJDIFF_VERSION = "v3.8.3"
-WIBO_VERSION = "1.2.0"  # runs the Windows compiler on Linux and macOS
+WIBO_VERSION = "1.3.0"  # runs the Windows compiler on Linux and macOS
 # Metrowerks for PSP ([compiler] of decomp.toml, notes/COMPILER.md)
 COMPILER = project.CONFIG["compiler"]["name"]
 CC_EXE = project.CONFIG["compiler"]["exe"]
