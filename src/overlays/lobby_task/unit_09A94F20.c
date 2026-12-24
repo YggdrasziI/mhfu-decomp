@@ -1,6 +1,7 @@
 /* unit_09A94F20: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A94F20_lobby_task.
  */
+#include "unk_game.h"
 
 /* Draws the first list: title first, 7 rows, the locked ones with a default text. */
 
@@ -13,7 +14,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern char *D_08A631A8;
 extern char *D_09B22D70_lobby_task;
@@ -32,9 +33,9 @@ extern void func_08825DA8(char *);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E38(char *, s8);
 extern char *func_09A7B790_lobby_task(char *, u16);
-extern s16 func_08853004(char *, char *, s16, s16);
+extern s16 func_08853004(Unk089CC438 *, char *, s16, s16);
 extern void func_0882F580(char *, char *, char *, s32, s32, s32);
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_088915B0(char *, s32, s16, s8, char *, ...);
 
 void func_09A94F20_lobby_task(char *arg0, s32 color) {

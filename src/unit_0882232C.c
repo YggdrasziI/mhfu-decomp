@@ -8,7 +8,7 @@
  * `w = c = 3` makes the colour a sign-extended copy of the compare constant
  * register ($a0).
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -17,7 +17,7 @@ typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern u16 D_089AC97E;
 extern u16 D_089AC954[];
@@ -26,7 +26,7 @@ extern s8 D_08978E38[][4];
 extern char D_08938478;
 extern char D_089385EC;
 
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_088915B0(char *, s16, s16, s8, char *, ...);
 extern void func_08821890(char *, s32);
 extern void func_08821A10(char *, s32, s32);

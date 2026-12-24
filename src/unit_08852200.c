@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_08852200: piecewise-linear lookup in a key table ended by -1.0f.
  *
@@ -23,7 +24,7 @@ typedef struct {
     volatile float c;
 } Out;
 
-void func_08852200(s32 arg0, float x, Key *k, Out *out) {
+void func_08852200(Unk089CC438 *arg0, float x, Key *k, Out *out) {
     while (1) {
         float t;
 

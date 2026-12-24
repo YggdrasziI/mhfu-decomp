@@ -32,7 +32,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
-extern u8 func_0884FA5C(char *, s32);
+extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern s32 func_09AA5EB0_game_task(Obj *);
 extern void func_09A67778_game_task(Obj *, u16, s32, s32);
 extern void func_09BA7D08_game_task(Obj *, s32);
@@ -46,7 +46,7 @@ void func_09AA8F10_game_task(Obj *o) {
         (s32)((*(u32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 1) {
         return;
     }
-    if (func_0884FA5C((char *)D_089CC438, 1) == 1) {
+    if (func_0884FA5C(D_089CC438, 1) == 1) {
         return;
     }
     switch (o->b1E8) {

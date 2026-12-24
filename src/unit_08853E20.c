@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  * Speed setting (`#pragma optimize_for_size off`): needed to match.
  */
+#include "unk_game.h"
 
 /* func_08853E20: fills 31 per-slot records (value, two scaled values, two
  * 2-bit ranks against D_08930BDC thresholds, a flag), then a 0..6 grade.
@@ -51,16 +52,16 @@ typedef struct {
 extern const Key D_0899CB60[];
 extern u8 D_0899CBA0[];
 extern Entry D_08930BDC[];
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
-extern u16 func_08850520(char *, u8);
-extern u16 func_0885028C(char *, s32, u8 *);
-extern u16 func_08850338(char *, s32, u8 *);
-extern float func_08850238(char *, u8, u16);
-extern s32 func_08852F1C(char *, u8);
-extern s32 func_088552E0(char *);
+extern u16 func_08850520(Unk089CC438 *, u8);
+extern u16 func_0885028C(Unk089CC438 *, s32, u8 *);
+extern u16 func_08850338(Unk089CC438 *, s32, u8 *);
+extern float func_08850238(Unk089CC438 *, u8, u16);
+extern s32 func_08852F1C(Unk089CC438 *, u8);
+extern s32 func_088552E0(Unk089CC438 *);
 
-void func_08853E20(char *p) {
+void func_08853E20(Unk089CC438 *p) {
     s32 i;
     u16 v;
     u16 w;
@@ -68,13 +69,13 @@ void func_08853E20(char *p) {
     u8 buf;
     Rec *rec;
 
-    *(u16 *)(p + 0x6776A) = *(u8 *)(p + 0x4C1);
-    *(u16 *)(p + 0x6776C) = *(u16 *)(p + 0x4C2);
-    *(u16 *)(p + 0x6776E) = *(u16 *)(p + 0x4CE);
-    *(u16 *)(p + 0x67770) = *(u16 *)(p + 0x4DA);
-    *(u16 *)(p + 0x67772) = *(u16 *)(p + 0x4E6);
-    *(u16 *)(p + 0x67774) = *(u16 *)(p + 0x4F2);
-    *(u16 *)(p + 0x67776) = *(u16 *)(p + 0x4FE);
+    p->unk6776A = p->unk4C1;
+    p->unk6776C = p->unk4C2;
+    p->unk6776E = p->unk4CE;
+    p->unk67770 = p->unk4DA;
+    p->unk67772 = p->unk4E6;
+    p->unk67774 = p->unk4F2;
+    p->unk67776 = p->unk4FE;
     for (i = 0; i < 31; i++) {
         ((Big *)p)->rec[i].val = func_08850520(p, D_0899CB60[i].id);
         v = func_0885028C(p, D_0899CB60[i].id, &buf);
@@ -103,21 +104,21 @@ void func_08853E20(char *p) {
             ((Big *)p)->rec[i].got = 1;
         }
     }
-    *(u8 *)(p + 0x677EF) = *(u8 *)(p + 0x44BC);
+    p->unk677EF = p->unk44BC;
     r = func_088552E0(p);
     if (r >= 0x164) {
-        *(u8 *)(p + 0x677F0) = 6;
+        p->unk677F0 = 6;
     } else if (r >= 0x10F) {
-        *(u8 *)(p + 0x677F0) = 5;
+        p->unk677F0 = 5;
     } else if (r >= 0xC0) {
-        *(u8 *)(p + 0x677F0) = 4;
+        p->unk677F0 = 4;
     } else if (r >= 0xA7) {
-        *(u8 *)(p + 0x677F0) = 3;
+        p->unk677F0 = 3;
     } else if (r >= 0x7A) {
-        *(u8 *)(p + 0x677F0) = 2;
+        p->unk677F0 = 2;
     } else if (r >= 0x46) {
-        *(u8 *)(p + 0x677F0) = 1;
+        p->unk677F0 = 1;
     } else {
-        *(u8 *)(p + 0x677F0) = 0;
+        p->unk677F0 = 0;
     }
 }

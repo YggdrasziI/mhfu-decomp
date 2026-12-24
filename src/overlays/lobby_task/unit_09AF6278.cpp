@@ -1,6 +1,7 @@
 /* unit_09AF6278: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AF6278_lobby_task.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -77,8 +78,8 @@ typedef struct Obj {
 extern "C" {
 
 extern u8 *D_09CFBBF0;
-extern char *D_089CC438;
-extern void func_08852114(char *arg0, f32 t, char *k, Vec *out);
+extern Unk089CC438 *D_089CC438;
+extern void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
 
 static inline void vec_add(Vec *b, Vec *a, Vec *dst) {
     asm {

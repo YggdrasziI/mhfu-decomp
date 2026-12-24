@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A646F8_game_task.
  */
+#include "unk_game.h"
 
 /* func_09A646F8_game_task: looks up the key at D_089CC438 + 0x6AF0E in a
  * table of 6-byte records (key, value, extra) ended by value 0xFFFF; on a hit,
@@ -14,14 +15,14 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C7C;
 extern u16 D_09BB7420_game_task[];
 extern const u16 D_09BB7422_game_task[];
 extern const u16 D_09BB7424_game_task[];
 
 s32 func_09A646F8_game_task(char *arg0) {
-    char *g;
+    Unk089CC438 *g;
     u16 key;
     s32 i;
     u16 *p;
@@ -29,13 +30,13 @@ s32 func_09A646F8_game_task(char *arg0) {
 
     i = 0;
     g = D_089CC438;
-    key = *(u16 *)(g + 0x6AF0E);
+    key = g->unk6AF0E;
     if (D_09BB7422_game_task[0] != 0xFFFF) {
         p = D_09BB7420_game_task;
         do {
             if (key == p[0]) {
                 flag = (s32)D_08A62C7C;
-                if (*(u8 *)(g + 0x480) != 0) {
+                if (g->unk480 != 0) {
                     flag = 0;
                 } else {
                     flag = *(s8 *)(*(char **)((char *)flag + 0x4C) + 0x45);

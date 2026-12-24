@@ -170,13 +170,13 @@ extern "C" void func_09A6EB98_lobby_task(char *arg0) {
     case 6:
         func_09A6C180_lobby_task(arg0);
         if (busy() == 0) {
-            char *g = (char *)D_089CC438;
+            Unk089CC438 *g = D_089CC438;
 
-            *(u16 *)(g + 0x44C2) = 0xFFFF;
-            *(u16 *)(g + 0x44C4) = 0xFFFF;
-            *(u16 *)(g + 0x44C6) = 0xFFFF;
-            *(u16 *)(g + 0x44C8) = 0xFFFF;
-            *(u16 *)(g + 0x44CA) = 0xFFFF;
+            g->unk44C2 = 0xFFFF;
+            g->unk44C4 = 0xFFFF;
+            g->unk44C6 = 0xFFFF;
+            g->unk44C8 = 0xFFFF;
+            g->unk44CA = 0xFFFF;
             func_09AA1438_lobby_task(D_09B23698_lobby_task);
             STATE(arg0)++;
         }

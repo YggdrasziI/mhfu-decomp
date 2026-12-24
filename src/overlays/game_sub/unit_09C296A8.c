@@ -1,6 +1,7 @@
 /* unit_09C296A8: 0x09C296A8-0x09C29B44, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C296A8_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09C296A8_game_sub: clears the 32 (id, num) slots at D_089CC438 + 0x390,
  * picks a kind from the u16 at D_09B23948 + 8 (jump table), a count from
@@ -22,7 +23,7 @@ typedef struct {
     s8 w[3];
 } Entry;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_09B23948;
 extern s32 *D_09CFB798_game_sub;
@@ -50,8 +51,8 @@ void func_09C296A8_game_sub(void)
     s32 acc;
 
     for (i = 0; i < 32; i++) {
-        *(u16 *)(D_089CC438 + i * 4 + 0x390) = 0;
-        *(u16 *)(D_089CC438 + i * 4 + 0x392) = 0;
+        *(u16 *)((char *)D_089CC438 + i * 4 + 0x390) = 0;
+        *(u16 *)((char *)D_089CC438 + i * 4 + 0x392) = 0;
     }
     switch (*(u16 *)(D_09B23948 + 8)) {
     case 0x54:
@@ -125,8 +126,8 @@ void func_09C296A8_game_sub(void)
             for (e = tbl; e->id != 0; e++) {
                 acc += e->w[rank];
                 if (r < acc) {
-                    *(u16 *)(D_089CC438 + k * 4 + 0x390) = e->id;
-                    *(s16 *)(D_089CC438 + k * 4 + 0x392) = e->num;
+                    *(u16 *)((char *)D_089CC438 + k * 4 + 0x390) = e->id;
+                    *(s16 *)((char *)D_089CC438 + k * 4 + 0x392) = e->num;
                     break;
                 }
             }

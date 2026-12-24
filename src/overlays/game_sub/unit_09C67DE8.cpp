@@ -4,6 +4,8 @@
  * Owns two pointer-to-member constants {0, 0x24, 0} in its .data:
  * D_09CE9620_game_sub and D_09CE9630_game_sub.
  */
+#include "unk_game.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
@@ -72,15 +74,15 @@ struct Obj {
 };
 
 extern "C" {
-extern s32 D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s16 D_09CE95B0_game_sub[];
 extern u16 D_09CE95C8_game_sub[];
 extern s16 D_09CE95E0_game_sub[];
 extern s16 D_09CE95F8_game_sub[];
 extern char *D_09CE9580_game_sub[];
 void func_08865F24(char *arg0, Vec *arg1, s16 arg2);
-void func_08852114(s32 arg0, f32 t, char *k, Vec *out);
-void func_08852618(s32 arg0, char *k, f32 *out, f32 t);
+void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
+void func_08852618(Unk089CC438 *arg0, char *k, f32 *out, f32 t);
 
 void func_09C67DE8_game_sub(Obj *obj) {
     s16 step;

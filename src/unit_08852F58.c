@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_08852F58: counts the set bits among the first 62 flags at +0x44AC. */
 
@@ -9,7 +10,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-s32 func_08852F58(char *arg0) {
+s32 func_08852F58(Unk089CC438 *arg0) {
     s32 n;
     u32 i;
     u32 b;

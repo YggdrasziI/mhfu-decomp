@@ -5,7 +5,7 @@
  * The four box globals are `const`: it schedules their loads among the
  * prologue saves. The inner loop keeps its own table index `k` (step 4).
  */
-
+#include "unk_game.h"
 
 typedef int s32;
 typedef short s16;
@@ -13,7 +13,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern const u16 D_0893B3E8;
 extern const u16 D_0893B3EA;
@@ -33,7 +33,7 @@ extern void func_0882DCA8(char *, s32, s32, s32, s32, s32);
 extern void func_08890E38(char *, s8);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_0882F4A4(char *, u16, u16, u16, u16, s32);
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_08891474(char *, s16, s16, char *, ...);
 
 void func_0883B870(char *p) {

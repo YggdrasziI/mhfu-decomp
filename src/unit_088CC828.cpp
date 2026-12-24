@@ -104,9 +104,9 @@ extern Rec D_089B64A4;
 
 extern s32 sceKernelPowerTick(s32);
 extern void func_08813DAC(char *);
-extern u8 func_0884FA5C(char *, s32);
-extern void func_0884FAFC(char *, s32);
-extern s32 func_0884FB38(char *, s32);
+extern u8 func_0884FA5C(Unk089CC438 *, s32);
+extern void func_0884FAFC(Unk089CC438 *, s32);
+extern s32 func_0884FB38(Unk089CC438 *, s32);
 extern void func_0884D790(char *, s16, s32);
 extern s32 func_0886BF28(char *, u8 *);
 extern void func_08882E24(char *, s32, s32, s32);
@@ -189,7 +189,7 @@ void func_088CC828(char *arg0) {
 }
 
 s32 func_088CCDA4(char *arg0, char *arg1, Rec *arg2) {
-    if ((u8) func_0884FB38((char *)D_089CC438, arg2->unk0) == 0) {
+    if ((u8) func_0884FB38(D_089CC438, arg2->unk0) == 0) {
         *(u8 *)arg1 = 1;
         *(Rec **)(arg1 + 0x1C) = arg2;
         return 0;
@@ -199,7 +199,7 @@ s32 func_088CCDA4(char *arg0, char *arg1, Rec *arg2) {
 
 #define FOUND(kind, msg, rec) \
     case kind: \
-        func_0884FAFC((char *)D_089CC438, msg); \
+        func_0884FAFC(D_089CC438, msg); \
         ADD(4, rec); \
         return kind;
 
@@ -338,10 +338,10 @@ static inline u16 cur_id(char *g) {
 s32 func_088CD2D4(char *arg0, char *arg1) {
     u16 id;
 
-    if ((u8) func_0884FA5C((char *)D_089CC438, 0) == 1) {
+    if ((u8) func_0884FA5C(D_089CC438, 0) == 1) {
         return -1;
     }
-    if ((u8) func_0884FB38((char *)D_089CC438, (*(Rec **)(arg1 + 0x1C))->unk0) == 1) {
+    if ((u8) func_0884FB38(D_089CC438, (*(Rec **)(arg1 + 0x1C))->unk0) == 1) {
         *(s32 *)arg1 = 0;
         return -1;
     }

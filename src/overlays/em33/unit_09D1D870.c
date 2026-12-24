@@ -1,4 +1,5 @@
 /* func_09D1D870_em33 (em33.ovl, ULES01213) */
+#include "unk_game.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 
@@ -14,7 +15,7 @@ typedef struct Vec {
 } __attribute__((aligned(16))) Vec;
 
 extern char *D_09C18FD0;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 extern void func_09AD8638(UnkObj_A *);
 extern u16 func_09AC8AF0(UnkObj_A *, char *, char *);
@@ -22,7 +23,7 @@ extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09C5BAB8(UnkObj_A *, s32, f32, s32, s32);
 extern u8 func_08864348(char *, s32, f32);
 extern void func_09B63D30(char *, UnkObj_A *, s32, s32, s32, s32, s32);
-extern u8 func_0884FB38(char *, s32);
+extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern void func_09D1E330_em33(UnkObj_A *);
 
 static inline void vec_copy(Vec *dst, Vec *src) {

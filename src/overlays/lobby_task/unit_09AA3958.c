@@ -1,7 +1,7 @@
 /* unit_09AA3958: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA3958_lobby_task.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -91,7 +91,7 @@ static inline void slot_copy(Slot *d, Slot *s) {
     d->deco = s->deco;
 }
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C54;
 extern s32 D_09B22D70_lobby_task;
 extern u16 D_09B04EB8_lobby_task;

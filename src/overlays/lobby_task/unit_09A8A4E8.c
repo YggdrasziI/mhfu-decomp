@@ -18,7 +18,7 @@ extern char *D_09A0B544;
 extern char *D_09CFBC28;
 extern char *D_09B22D70_lobby_task;
 extern u8 D_08A62C8C[];
-extern u16 func_0884FB6C(char *);
+extern u16 func_0884FB6C(Unk089CC438 *);
 extern s32 func_088900C4(char *, s32);
 extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_08899BE8(char *, char *, char *, s32, u8, char *, s32);
@@ -47,7 +47,7 @@ s32 func_09A8A4E8_lobby_task(char *o) {
     u8 b;
     u8 c;
 
-    pad = func_0884FB6C((char *)D_089CC438);
+    pad = func_0884FB6C(D_089CC438);
     switch (*(s8 *)(o + 0x67)) {
     case 0:
         *(s8 *)(o + 0x67) = *(s8 *)(o + 0x67) + 1;

@@ -1,6 +1,7 @@
 /* unit_09C1C6D0: 0x09C1C6D0-0x09C1C900, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1C6D0_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09C1C6D0_game_sub: adds n to the s16 counter at 0x4 of record idx
  * (0x70 bytes at D_089CC438 + 0x696FC), clamps it to 9999, maps it to a
@@ -10,7 +11,7 @@ typedef signed char s8;
 typedef short s16;
 typedef int s32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s16 D_09CCF878_game_sub;
 extern s16 D_09CCF87A_game_sub;
 extern s16 D_09CCF87C_game_sub;
@@ -32,7 +33,7 @@ s32 func_09C1C6D0_game_sub(char *a0, s32 idx, s32 n)
     if (idx >= func_09C1B600_game_sub(a0)) {
         return 0;
     }
-    p = D_089CC438 + idx * 0x70 + 0x696FC;
+    p = (char *)D_089CC438 + idx * 0x70 + 0x696FC;
     *(s16 *)(p + 4) = *(s16 *)(p + 4) + n;
     if (*(s16 *)(p + 4) > 9999) {
         *(s16 *)(p + 4) = 9999;

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_0885AF28: looks up arg1 in the 24 (id, val) pairs at
  * D_089CC438 + 0x4A0 + 0x3F28. Found: 0xFF if the table byte
@@ -30,7 +31,7 @@ typedef struct {
     Entry ent[24];
 } Work;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u8 D_0899D19B[];
 
 s32 func_0885AF28(s32 arg0, s32 arg1) {
@@ -38,7 +39,7 @@ s32 func_0885AF28(s32 arg0, s32 arg1) {
     s16 n;
     Work *base;
 
-    base = (Work *)(D_089CC438 + 0x4A0);
+    base = (Work *)((char *)D_089CC438 + 0x4A0);
     n = 0;
     i = 0;
     do {

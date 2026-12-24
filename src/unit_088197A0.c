@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 /* func_088197A0: builds an entry list (optionally compacted and sorted)
@@ -19,9 +19,9 @@ typedef struct {
     s16 count;
 } Entry;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
-extern Entry *func_08856884(char *, s32);
+extern Entry *func_08856884(Unk089CC438 *, s32);
 extern void func_0885C5DC(Entry *, u32);
 extern void func_088198E4(char *, Entry *, s32, s32, s32, s32);
 
@@ -35,7 +35,7 @@ void func_088197A0(char *arg0, s32 pos, s32 sel, s32 flags, s32 title) {
     if (!(flags & 2)) {
         src = func_08856884(D_089CC438, 0);
     } else {
-        src = (Entry *)(D_089CC438 + 0x43C8);
+        src = (Entry *)((char *)D_089CC438 + 0x43C8);
     }
     if (flags & 0x20) {
         dst = buf;

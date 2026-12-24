@@ -37,7 +37,7 @@ extern u8 func_08864348(f32, char *, s32);
 extern u8 func_088D6A1C(char *, u8);
 extern void func_09CA8098(char *, s32);
 extern void func_088130C4(char *, s32, char *);
-extern u8 func_0884FA5C(char *, s32);
+extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern s32 func_088D72A4(char *, u16, s16, u8);
 extern void func_09B63710_game_task(char *, char *, s32, s32, s32, f32);
 extern void func_09A8B328_game_task(char *, u16, u16);
@@ -110,7 +110,7 @@ void func_09BA33A0_game_task(char *p, s32 a, s32 b) {
                 if (func_088D6A1C(p, 0xD9) == 0 || b == 1) {
                     U8(p, 0x67C) -= 1;
                 }
-                if ((u8)func_0884FA5C((char *)D_089CC438, 1) == 0) {
+                if ((u8)func_0884FA5C(D_089CC438, 1) == 0) {
                     func_088D72A4(p, ((Row4 *)((char *)D_089CC438 + 0x6AEA6))[U16(p, 0x686)].v, -1, 0);
                 }
                 if (S16(p, 0x646) == 0) {

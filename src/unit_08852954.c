@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /*
  * func_08852954: reads an s16 from the table D_0899CA50 indexed by the two
@@ -20,7 +21,7 @@ extern s16 D_0899CA50[];
 
 extern u16 func_088900C4(char *, s32);
 
-s16 func_08852954(s32 arg0, u8 arg1, u8 arg2) {
+s16 func_08852954(Unk089CC438 *arg0, u8 arg1, u8 arg2) {
     u16 sel;
     s32 flags;
 

@@ -91,7 +91,7 @@ extern u16 D_09CE4808[];
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 
-extern u8 func_0884FB38(char *, s32);
+extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern void func_08865A9C(VObj *, s32);
 extern s32 func_09C400D0(char *a0, char *pos, f32 *out, void *rec);
 extern s32 func_09D27C10_em15(VObj *p, u16 id);
@@ -419,7 +419,7 @@ extern "C" void func_09D1A3B8_em15(VObj *p) {
     if (p->e580[0].b2 > 0 && p->e580[6].b2 >= 2) {
         func_09AD7F48(p, 1);
     }
-    if (D_089CC438->unk6AF12 == 0x27DB && func_0884FB38((char *)D_089CC438, 0x149) == 0) {
+    if (D_089CC438->unk6AF12 == 0x27DB && func_0884FB38(D_089CC438, 0x149) == 0) {
             if (conv_id(p->h29A) == 0x5E && p->h29A == D_089CC438->unk6AF0E) {
                 if (D_089CC438->unk422 == 1 && p->b298 != 6) {
                     p->v88(6, 0, 1);

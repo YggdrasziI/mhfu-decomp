@@ -11,7 +11,7 @@
  * #pragma optimize_for_size off: the loops step pointers, tested at the
  * bottom behind a guard.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -78,14 +78,14 @@ typedef struct {
     /* 0x6A384 */ s32 val[0x60];
 } Save;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 #define SAVE ((Save *)D_089CC438)
 
 extern void memset(void *, s32, s32);
 
 static inline s32 count_used(void) {
-    char *p = D_089CC438 + 0x4A58;
+    char *p = (char *)D_089CC438 + 0x4A58;
     s32 n = 0;
     s32 i;
 

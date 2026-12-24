@@ -2,20 +2,21 @@
  *
  * Bounds (hypothesis): 2 small functions between code still in assembly.
  */
+#include "unk_game.h"
 
 typedef int s32;
 
-extern s32 D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern int memcpy(s32, s32, s32);
-extern s32 func_08856884(s32, s32);
+extern s32 func_08856884(Unk089CC438 *, s32);
 
 void func_088D8900(s32 arg0) {
-    memcpy(D_089CC438 + 0x43C8, func_08856884(D_089CC438, 0), 0x60);
+    memcpy((s32)D_089CC438 + 0x43C8, func_08856884(D_089CC438, 0), 0x60);
 }
 
 void func_088D893C(s32 arg0) {
     s32 temp_s0;
 
-    temp_s0 = D_089CC438;
-    memcpy(func_08856884(temp_s0, 0), temp_s0 + 0x43C8, 0x60);
+    temp_s0 = (s32)D_089CC438;
+    memcpy(func_08856884((Unk089CC438 *)temp_s0, 0), temp_s0 + 0x43C8, 0x60);
 }

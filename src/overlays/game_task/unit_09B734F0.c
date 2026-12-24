@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09B734F0_game_task.
  * Allocates an object of type 8 from the parent s and links it at the list head.
  */
+#include "unk_game.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
@@ -11,7 +13,7 @@ typedef unsigned int u32;
 typedef float f32;
 
 extern char *D_09C18FD0_game_task;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char D_089BD428;
 extern char *func_08859B44(void *, s32, s32);
 extern void *memset(void *, s32, u32);
@@ -61,7 +63,7 @@ void func_09B734F0_game_task(char *s, char *o, s32 kind, s32 b8B, f32 *v) {
     char *mem;
     char *p;
 
-    if (*(u16 *)(s + 0x18) == cur_id(D_089CC438)) {
+    if (*(u16 *)(s + 0x18) == cur_id((char *)D_089CC438)) {
         mem = func_08859B44(D_09C18FD0_game_task + 0x5000, 0x250, 0x10);
         p = mem != 0 ? make(mem) : 0;
         if (p != 0) {

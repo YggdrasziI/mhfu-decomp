@@ -9,6 +9,7 @@
  * Optimized for speed (divisions by 10 as multiplications). The entry is
  * re-indexed as base->ents[idx] at each access.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -31,7 +32,7 @@ typedef struct {
     Ent ents[1];
 } Base;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern char *D_089CBBEC;
 extern u16 D_089B835C[];
@@ -41,7 +42,7 @@ extern char D_089B86E8[];
 extern char D_089B86F0[];
 extern char D_089B86F4[];
 extern char D_089B8670[];
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_08891474(char *, s16, s16, char *, ...);
 extern int sprintf(char *, char *, ...);
 extern void func_0887D02C(s32, s32, char *, s32);

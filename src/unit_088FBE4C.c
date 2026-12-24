@@ -4,6 +4,7 @@
  * Draws a box for entry id with the two s8 fields at +0xF and +0x10 of
  * arg0.
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -13,7 +14,7 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern s32 D_09B22D70;
 extern s32 D_089B81F8[];
@@ -27,7 +28,7 @@ extern s16 D_089B82E4[][8];
 extern void func_08890E40(char *, s8);
 extern void func_08890E38(char *, s8);
 extern void func_0882DCB0(char *, u16, u16, u16, u16, u8, s32);
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_08891474(char *, s16, s16, char *, ...);
 extern void func_0882DAC0(char *, u16, u16, u16, u16, u8, u8, u8);
 extern void func_0882B94C(char *, u16, u16, u8, u8, u8, u8, s32);

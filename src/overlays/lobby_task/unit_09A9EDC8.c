@@ -1,6 +1,7 @@
 /* unit_09A9EDC8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A9EDC8_lobby_task.
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -27,12 +28,12 @@ typedef struct {
     /* 0x3E */ u16 count;
 } Talk;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 extern void func_0884FAC4(char *, s32);
 
 void func_09A9EDC8_lobby_task(Talk *p, s32 a1, s32 a2) {
     if (a2 == 0) {
-        func_0884FAC4(D_089CC438, a1);
+        func_0884FAC4((char *)D_089CC438, a1);
     }
 }

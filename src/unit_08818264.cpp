@@ -76,7 +76,7 @@ extern u16 D_0893B062;
 extern u16 D_0893B064;
 extern u16 D_0893B066;
 
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
 extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
 extern void func_088915B0(char *, s16, s16, s8, char *, ...);
@@ -98,10 +98,10 @@ void func_08818264(char *arg0) {
     u8 m;
     s16 x;
 
-    sprintf(text, &D_0893854C, func_0885151C((char *)D_089CC438, D_089AC7C4));
+    sprintf(text, &D_0893854C, func_0885151C(D_089CC438, D_089AC7C4));
     if (!(*(s32 *)(arg0 + 0x528) & 0x40)) {
         func_0882F580(arg0, &D_0893B040, text, -1, 0xFF, 0);
-        func_088915B0(D_08A631A8, 0xFC, 0x86, 0, &D_08938478, func_0885151C((char *)D_089CC438, D_089AC7C6));
+        func_088915B0(D_08A631A8, 0xFC, 0x86, 0, &D_08938478, func_0885151C(D_089CC438, D_089AC7C6));
         return;
     }
     box.unk0 = D_0893B040.unk0;
@@ -130,7 +130,7 @@ void func_08818264(char *arg0) {
     }
     m = (u8)n;
     if (m == 0) {
-        sprintf(text, &D_0893854C, func_0885151C((char *)D_089CC438, D_089AC7C8));
+        sprintf(text, &D_0893854C, func_0885151C(D_089CC438, D_089AC7C8));
     }
     box.text = (s32)(D_089AC7CC + (n & 0xFF) * 26);
     func_0882F580(arg0, &box, text, -1, 0xFF, 0);
@@ -147,10 +147,10 @@ void func_08818264(char *arg0) {
         func_0881A8E0(arg0, x, box.y + box.h * 3, *(s32 *)(func_088298E4(arg0) + 4));
         func_0881A8F8(arg0, x, box.y + box.h * 4, 1);
         func_08891474(D_08A631A8, x, box.y + box.h * 5, &D_08938478,
-                      func_0885151C((char *)D_089CC438, D_089ACC04[*(s8 *)(func_088298E4(arg0) + 0x1C)]));
+                      func_0885151C(D_089CC438, D_089ACC04[*(s8 *)(func_088298E4(arg0) + 0x1C)]));
         func_08891474(D_08A631A8, (s16)box.x, box.y + box.h * 7, &D_08938478, func_0886BEA4(D_08A62C7C, 4));
         func_08891474(D_08A631A8, (s16)box.x, box.y + box.h * 10, &D_08938478,
-                      func_0885151C((char *)D_089CC438, D_089ACC44[*(u8 *)(func_088298E4(arg0) + 0x1D)]));
+                      func_0885151C(D_089CC438, D_089ACC44[*(u8 *)(func_088298E4(arg0) + 0x1D)]));
         break;
     case 2:
         func_08890DFC(D_08A631A8, box.x + box.col * 6, box.y + box.h * 2);

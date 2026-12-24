@@ -82,7 +82,7 @@ extern s32 func_0883AB8C(char *, char *);
 extern void func_0883ABE0(char *, char *);
 extern void func_0883AE3C(char *, char *);
 extern u8 func_0883D40C(char *);
-extern u8 func_0885057C(char *);
+extern u8 func_0885057C(Unk089CC438 *);
 extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern char *func_0889D7E8(char *, char *);
 extern s32 func_0889E368(char *);
@@ -465,7 +465,7 @@ void func_09AAD250_lobby_task(char *p) {
                 func_09A7B100_lobby_task(m, 0);
                 return;
             }
-            if (func_0885057C((char *)D_089CC438) != 0) {
+            if (func_0885057C(D_089CC438) != 0) {
                 func_09A7B890_lobby_task(m);
             }
             break;

@@ -47,7 +47,7 @@ extern u16 D_089ACF80[];
 
 extern void func_08890E08(char *, s8);
 extern void func_08825DA8(char *);
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_0882FC50(char *, Box *, char *, s32);
 
 void func_09A60308_option_task(s32 arg0) {
@@ -78,5 +78,5 @@ void func_09A60308_option_task(s32 arg0) {
     } else if (mode == 3) {
         idx = 9;
     }
-    func_0882FC50(D_089CBBEC, &box, func_0885151C((char *)D_089CC438, D_089ACF80[idx]), 0xFF);
+    func_0882FC50(D_089CBBEC, &box, func_0885151C(D_089CC438, D_089ACF80[idx]), 0xFF);
 }

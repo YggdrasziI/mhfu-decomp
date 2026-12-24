@@ -51,7 +51,7 @@ extern u16 D_089B7F84;
 
 extern void memcpy(void *, const void *, s32);
 extern void func_0884D790(char *, s16, s32);
-extern void func_08850FB8(char *);
+extern void func_08850FB8(Unk089CC438 *);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_088BA760(char *, s32, s32);
 extern void func_088BA860(char *);
@@ -122,7 +122,7 @@ extern "C" void func_09A638E0_arcade_task(char *arg0) {
         return;
     }
     *(s8 *)(arg0 + 0x8C) = *(s8 *)(arg0 + 0x8D);
-    func_08850FB8((char *)D_089CC438);
+    func_08850FB8(D_089CC438);
     switch (*(s8 *)(arg0 + 0x8C)) {
     case 0:
         if (online() == 0) {

@@ -63,7 +63,7 @@ extern u16 D_09CE5010;
 extern u16 D_09CE5228;
 
 u16 func_0886B8DC(char *);
-u8 func_0884FB38(char *, s32);
+u8 func_0884FB38(Unk089CC438 *, s32);
 void func_09B306D8_game_task(Obj *p);
 void func_09AC7668_game_task(Obj *p);
 void func_09AC8EE0_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
@@ -85,7 +85,7 @@ void func_09B30938_game_task(Obj *p) {
     k = p->b1E8;
     if (k == 0x34 || k == 0x55) {
         if (D_089CC438->unk6AF12 == 0x277F &&
-            func_0884FB38((char *)D_089CC438, 0x147) == 0) {
+            func_0884FB38(D_089CC438, 0x147) == 0) {
             if (D_09CE4808[*(s32 *)(D_09A4F060 + 0x284)] == 0xFFFF) {
                 v = 0;
             } else {

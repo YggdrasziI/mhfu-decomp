@@ -27,7 +27,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 
-extern Pair *func_08856884(char *, s32);
+extern Pair *func_08856884(Unk089CC438 *, s32);
 
 static inline bool is_own(char *obj) {
     return *(u16 *)(obj + 0x1E6) == D_089CC438->unk28;
@@ -41,7 +41,7 @@ s32 func_088D722C(char *arg0) {
     }
     i = 0;
     do {
-        if (func_08856884((char *)D_089CC438, i)->unk0 == 0) {
+        if (func_08856884(D_089CC438, i)->unk0 == 0) {
             return 1;
         }
         i++;

@@ -1,6 +1,7 @@
 /* unit_09C19340: 0x09C19340-0x09C19580, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C19340_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09C19340_game_sub: tests a list of flags with func_09C19580_game_sub
  * in priority order, stores the rank of the first set one at *a0 (14 down
@@ -9,7 +10,7 @@
 typedef int s32;
 typedef unsigned char u8;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 func_09C19580_game_sub(s32 *, unsigned short);
 
 void func_09C19340_game_sub(s32 *a0)
@@ -46,5 +47,5 @@ void func_09C19340_game_sub(s32 *a0)
     } else {
         *a0 = 0;
     }
-    *(short *)(D_089CC438 + 0x4B8) = *a0;
+    *(short *)((char *)D_089CC438 + 0x4B8) = *a0;
 }

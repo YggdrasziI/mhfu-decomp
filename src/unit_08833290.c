@@ -61,9 +61,9 @@ extern void func_0882A9DC(char *, u16, u16, s32);
 extern void func_0882AF70(char *, s32, s32, s32, s32, s32);
 extern void func_0882BE60(char *, u16, u16, u16, u16, s32, s32, s32, s32);
 extern void func_0882DCB0(char *, u16, s32, u16, u16, u8, s32);
-extern char *func_0885151C(char *, u16);
-extern s32 func_08857E6C(char *, char *);
-extern s32 func_08858008(char *, char *);
+extern char *func_0885151C(Unk089CC438 *, u16);
+extern s32 func_08857E6C(Unk089CC438 *, char *);
+extern s32 func_08858008(Unk089CC438 *, char *);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E38(char *, s8);
 extern void func_088912BC(char *, s16, s16, char *);
@@ -126,7 +126,7 @@ void func_08833290(char *arg0, u16 arg1, s32 arg2, char *e, s32 arg4) {
     }
     x = x0 + a[2][0];
     y = y0 + a[2][1];
-    text = func_0885151C((char *)D_089CC438, D_089AD116);
+    text = func_0885151C(D_089CC438, D_089AD116);
     func_08890E38(D_08A631A8, col);
     func_08891474(D_08A631A8, x, y, D_08938478, text);
     if (*(s8 *)e != 0) {
@@ -142,13 +142,13 @@ void func_08833290(char *arg0, u16 arg1, s32 arg2, char *e, s32 arg4) {
     yb = y0 + a[3][1];
     x = xb;
     y = yb;
-    text = func_0885151C((char *)D_089CC438, D_089AD104);
+    text = func_0885151C(D_089CC438, D_089AD104);
     func_08890E38(D_08A631A8, col);
     func_08891474(D_08A631A8, x, y, D_08938478, text);
     cw = c[lang];
     step = cw * 0xE;
     x += (u16) step;
-    func_08891474(D_08A631A8, x, y, D_08938478, func_0885151C((char *)D_089CC438, D_089AD116));
+    func_08891474(D_08A631A8, x, y, D_08938478, func_0885151C(D_089CC438, D_089AD116));
     if (*(s8 *)e != 0 && arg4 != 1) {
         func_08890E38(D_08A631A8, 0);
         func_088912BC(D_08A631A8, (u16) (x + 0xE), y, e + 0x4E);
@@ -156,11 +156,11 @@ void func_08833290(char *arg0, u16 arg1, s32 arg2, char *e, s32 arg4) {
 
     y = yb + 0x10;
     x = xb;
-    text = func_0885151C((char *)D_089CC438, D_089AD106);
+    text = func_0885151C(D_089CC438, D_089AD106);
     func_08890E38(D_08A631A8, col);
     func_08891474(D_08A631A8, x, y, D_08938478, text);
     x += (u16) step;
-    func_08891474(D_08A631A8, x, y, D_08938478, func_0885151C((char *)D_089CC438, D_089AD116));
+    func_08891474(D_08A631A8, x, y, D_08938478, func_0885151C(D_089CC438, D_089AD116));
     if (*(s8 *)e != 0) {
         func_08890E38(D_08A631A8, 0);
         func_08891474(D_08A631A8, (u16) (x + 0xE), y, D_08938548, *(u8 *)(e + 0x16) + 1);
@@ -168,14 +168,14 @@ void func_08833290(char *arg0, u16 arg1, s32 arg2, char *e, s32 arg4) {
 
     y = yb + 0x20;
     x = xb;
-    text = func_0885151C((char *)D_089CC438, D_089AC89A);
+    text = func_0885151C(D_089CC438, D_089AC89A);
     func_08890E38(D_08A631A8, col);
     func_08891474(D_08A631A8, x, y, D_08938478, text);
     x += (u16) step;
-    func_08891474(D_08A631A8, x, y, D_08938478, func_0885151C((char *)D_089CC438, D_089AD116));
+    func_08891474(D_08A631A8, x, y, D_08938478, func_0885151C(D_089CC438, D_089AD116));
     if (*(s8 *)e != 0) {
         if (arg4 != 1) {
-            v = func_08857E6C((char *)D_089CC438, e);
+            v = func_08857E6C(D_089CC438, e);
         } else {
             v = (s16) *(float *)(e + 0x18);
         }
@@ -185,14 +185,14 @@ void func_08833290(char *arg0, u16 arg1, s32 arg2, char *e, s32 arg4) {
 
     y = yb + 0x30;
     x = xb;
-    text = func_0885151C((char *)D_089CC438, D_089AC89C);
+    text = func_0885151C(D_089CC438, D_089AC89C);
     func_08890E38(D_08A631A8, col);
     func_08891474(D_08A631A8, x, y, D_08938478, text);
     x += (u16) step;
-    func_08891474(D_08A631A8, x, y, D_08938478, func_0885151C((char *)D_089CC438, D_089AD116));
+    func_08891474(D_08A631A8, x, y, D_08938478, func_0885151C(D_089CC438, D_089AD116));
     if (*(s8 *)e != 0) {
         if (arg4 != 1) {
-            v = func_08858008((char *)D_089CC438, e);
+            v = func_08858008(D_089CC438, e);
         } else {
             v = (s16) *(float *)(e + 0x1C);
         }
@@ -202,11 +202,11 @@ void func_08833290(char *arg0, u16 arg1, s32 arg2, char *e, s32 arg4) {
 
     y = yb + 0x40;
     xs = (u16) xb;
-    text = func_0885151C((char *)D_089CC438, D_089AD108);
+    text = func_0885151C(D_089CC438, D_089AD108);
     func_08890E38(D_08A631A8, col);
     func_08891474(D_08A631A8, xs, y, D_08938478, text);
     xs = (u16) (xs + (u16) step);
-    func_08891474(D_08A631A8, xs, y, D_08938478, func_0885151C((char *)D_089CC438, D_089AD116));
+    func_08891474(D_08A631A8, xs, y, D_08938478, func_0885151C(D_089CC438, D_089AD116));
     if (*(s8 *)e != 0) {
         xx = xs + 0xE;
         v = *(s16 *)(e + 0x2A);
@@ -228,13 +228,13 @@ void func_08833290(char *arg0, u16 arg1, s32 arg2, char *e, s32 arg4) {
         }
     }
 
-    text = func_0885151C((char *)D_089CC438, D_089AD112);
+    text = func_0885151C(D_089CC438, D_089AD112);
     y = yb + 0x50;
     x = xb;
     func_08890E38(D_08A631A8, col);
     func_08891474(D_08A631A8, x, y, D_08938478, text);
     x += (u16) step;
-    func_08891474(D_08A631A8, x, y, D_08938478, func_0885151C((char *)D_089CC438, D_089AD116));
+    func_08891474(D_08A631A8, x, y, D_08938478, func_0885151C(D_089CC438, D_089AD116));
     if (*(s8 *)e != 0) {
         if ((s32) ((D_089CC438->unk6AF14 & 1) != 0) == 1) {
             text = func_09A7B790(D_09B22D70, D_09B05480[*(s8 *)(e + 2)]);
@@ -247,43 +247,43 @@ void func_08833290(char *arg0, u16 arg1, s32 arg2, char *e, s32 arg4) {
 
     y = yb + 0x60;
     x = xb;
-    text = func_0885151C((char *)D_089CC438, D_089AD10A);
+    text = func_0885151C(D_089CC438, D_089AD10A);
     func_08890E38(D_08A631A8, col);
     func_08891474(D_08A631A8, x, y, D_08938478, text);
     x += (u16) step;
-    func_08891474(D_08A631A8, x, y, D_08938478, func_0885151C((char *)D_089CC438, D_089AD116));
+    func_08891474(D_08A631A8, x, y, D_08938478, func_0885151C(D_089CC438, D_089AD116));
     if (*(s8 *)e != 0) {
         func_08890E38(D_08A631A8, 0);
-        func_08891474(D_08A631A8, (u16) (x + 0xE), y, D_08938478, func_0885151C((char *)D_089CC438, D_089AD168[*(u8 *)(e + 0x4B)]));
+        func_08891474(D_08A631A8, (u16) (x + 0xE), y, D_08938478, func_0885151C(D_089CC438, D_089AD168[*(u8 *)(e + 0x4B)]));
     }
 
     y = yb + 0x70;
     x = xb;
-    text = func_0885151C((char *)D_089CC438, D_089AD10C);
+    text = func_0885151C(D_089CC438, D_089AD10C);
     func_08890E38(D_08A631A8, col);
     func_08891474(D_08A631A8, x, y, D_08938478, text);
     x += (u16) step;
-    func_08891474(D_08A631A8, x, y, D_08938478, func_0885151C((char *)D_089CC438, D_089AD116));
+    func_08891474(D_08A631A8, x, y, D_08938478, func_0885151C(D_089CC438, D_089AD116));
     if (*(s8 *)e != 0) {
         func_08890E38(D_08A631A8, 0);
         if (*(u8 *)(e + 0x2C) == 1) {
-            text = func_0885151C((char *)D_089CC438, D_089AD11A);
+            text = func_0885151C(D_089CC438, D_089AD11A);
         } else {
-            text = func_0885151C((char *)D_089CC438, D_089AD11C);
+            text = func_0885151C(D_089CC438, D_089AD11C);
         }
         func_08891474(D_08A631A8, (u16) (x + 0xE), y, D_08938478, text);
     }
 
     x = xb;
     y = yb + 0x80;
-    text = func_0885151C((char *)D_089CC438, D_089AD10E);
+    text = func_0885151C(D_089CC438, D_089AD10E);
     func_08890E38(D_08A631A8, col);
     func_08891474(D_08A631A8, x, y, D_08938478, text);
     x += (u16) step;
-    func_08891474(D_08A631A8, x, y, D_08938478, func_0885151C((char *)D_089CC438, D_089AD116));
+    func_08891474(D_08A631A8, x, y, D_08938478, func_0885151C(D_089CC438, D_089AD116));
     if (*(s8 *)e != 0) {
         func_08890E38(D_08A631A8, 0);
-        func_08891474(D_08A631A8, (u16) (x + 0xE), y, D_08938478, func_0885151C((char *)D_089CC438, D_089AD188[(u16) b[*(u8 *)(e + 0x4B)]]));
+        func_08891474(D_08A631A8, (u16) (x + 0xE), y, D_08938478, func_0885151C(D_089CC438, D_089AD188[(u16) b[*(u8 *)(e + 0x4B)]]));
     }
 
     if (arg4 != 1) {
@@ -292,7 +292,7 @@ void func_08833290(char *arg0, u16 arg1, s32 arg2, char *e, s32 arg4) {
         yb = y0 + a[5][1];
         x = xb2;
         y = yb;
-        text = func_0885151C((char *)D_089CC438, D_089AD110);
+        text = func_0885151C(D_089CC438, D_089AD110);
         func_08890E38(D_08A631A8, col);
         func_08891474(D_08A631A8, x, y, D_08938478, text);
         {
@@ -300,10 +300,10 @@ void func_08833290(char *arg0, u16 arg1, s32 arg2, char *e, s32 arg4) {
 
             x += (u16) (d[lang][1] + (cw + d[lang][0]) * 0xE);
         }
-        func_08891474(D_08A631A8, x, y, D_08938478, func_0885151C((char *)D_089CC438, D_089AD116));
+        func_08891474(D_08A631A8, x, y, D_08938478, func_0885151C(D_089CC438, D_089AD116));
         if (*(s8 *)e != 0) {
             func_08890E38(D_08A631A8, 0);
-            func_08891474(D_08A631A8, (u16) (x + 0xE), y, D_08938850, *(s32 *)(e + 0x30), func_0885151C((char *)D_089CC438, D_089AD114));
+            func_08891474(D_08A631A8, (u16) (x + 0xE), y, D_08938850, *(s32 *)(e + 0x30), func_0885151C(D_089CC438, D_089AD114));
         }
         if (*(s8 *)e != 0) {
             row = 1;
@@ -314,7 +314,7 @@ void func_08833290(char *arg0, u16 arg1, s32 arg2, char *e, s32 arg4) {
                     if ((*(u32 *)(e + 0x34) + ((u64) *(u32 *)(e + 0x38) << 32)) & ((u64) 1 << bit)) {
                         x = xb2;
                         y = yb + row * 0x10;
-                        func_08891474(D_08A631A8, x, y, D_08938478, func_0885151C((char *)D_089CC438, D_089AD120[bit]));
+                        func_08891474(D_08A631A8, x, y, D_08938478, func_0885151C(D_089CC438, D_089AD120[bit]));
                         row++;
                     }
                 }
@@ -325,7 +325,7 @@ void func_08833290(char *arg0, u16 arg1, s32 arg2, char *e, s32 arg4) {
                 if (v >= 0) {
                     x = xb2;
                     y = yb + row * 0x10;
-                    func_08891474(D_08A631A8, x, y, D_08938478, func_0885151C((char *)D_089CC438, D_089AD120[v]));
+                    func_08891474(D_08A631A8, x, y, D_08938478, func_0885151C(D_089CC438, D_089AD120[v]));
                     row++;
                 }
             }

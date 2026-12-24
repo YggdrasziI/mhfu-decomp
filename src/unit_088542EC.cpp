@@ -3,7 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  * Speed setting (`#pragma optimize_for_size off`): needed to match.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 /* func_088542EC: store a 0x1078-byte record in one of the 96 slots at
  * arg0 + 0x4A58 (C++: the record assignment is copied member by member). */
@@ -64,7 +64,7 @@ typedef struct Obj {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 extern s32 memcmp(void *, void *, s32);
 extern void func_08854BAC(char *, char *);
@@ -85,7 +85,7 @@ s32 func_088542EC(Obj *arg0, Rec *arg1) {
     for (i = 0; i < 0x60; i++) {
         if (*(u16 *)arg0->recs[i].name == 0) {
             arg0->recs[i] = *arg1;
-            ((s32 *)(D_089CC438 + 0x6A384))[i] = 0;
+            ((s32 *)((char *)D_089CC438 + 0x6A384))[i] = 0;
             func_08854BAC((char *)arg0, (char *)arg0 + i * 40 + 0x687D0);
             func_0885128C((char *)arg0, i);
             arg0->ents[i].unk26 = 0;

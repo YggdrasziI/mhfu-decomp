@@ -1,6 +1,8 @@
 /* unit_09B7E638: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B7E638_game_task.
  */
+#include "unk_game.h"
+
 /* End of life of the object by kind (+0xD): sets the next handler at +0x78,
  * with the hit effect or an explosion, or calls the virtual method +0x24. */
 #pragma optimize_for_size off
@@ -28,7 +30,7 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_09D1A060;
 extern F2 D_09C01898_game_task;
@@ -108,7 +110,7 @@ void func_09B7E638_game_task(char *self) {
             f *= 1.2f;
             break;
         }
-        if ((s32)(*(u16 *)(self + 0x18) == is_own(D_089CC438)) == 1) {
+        if ((s32)(*(u16 *)(self + 0x18) == is_own((char *)D_089CC438)) == 1) {
             f32 y = func_09C3FB70(D_09D1A060, (Vec *)(self + 0x40), 0);
             v.x = *(f32 *)(self + 0x40);
             v.y = y;

@@ -9,7 +9,7 @@
  * of func_08891474 and func_088912BC are the ones that schedule the argument
  * loads as in the original.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 #define REC (*(char **)(arg0 + 0x950) + i * 0x15000)
@@ -22,13 +22,13 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern s16 D_089B2DF0[][10];
 extern char D_089B4E3C;
 extern char D_089B4E58;
 
-extern char *func_08851680(char *, u16);
+extern char *func_08851680(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
 extern void func_088BA5BC(s32, s32, s32, s32);
 extern void func_08891474(char *, s32, s16, char *, ...);

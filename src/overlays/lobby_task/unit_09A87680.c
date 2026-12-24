@@ -35,7 +35,7 @@ typedef struct {
 
 extern Unk089CC438 *D_089CC438;
 
-extern s32 func_0884FE80(char *, u16);
+extern s32 func_0884FE80(Unk089CC438 *, u16);
 extern u8 func_09A8E150_lobby_task(Menu *);
 
 s8 func_09A87680_lobby_task(Menu *arg0) {
@@ -75,29 +75,29 @@ s8 func_09A87680_lobby_task(Menu *arg0) {
         }
         return 0;
     }
-    if ((u8)func_0884FE80((char *)D_089CC438, 0x2BC1) == 1) {
+    if ((u8)func_0884FE80(D_089CC438, 0x2BC1) == 1) {
         return 8;
     }
-    if ((u8)func_0884FE80((char *)D_089CC438, 0x2B63) == 1) {
+    if ((u8)func_0884FE80(D_089CC438, 0x2B63) == 1) {
         return 7;
     }
-    if ((u8)func_0884FE80((char *)D_089CC438, 0x2AFD) == 1) {
+    if ((u8)func_0884FE80(D_089CC438, 0x2AFD) == 1) {
         return 6;
     }
-    if (arg0->unk69 == 0 && (u8)func_0884FE80((char *)D_089CC438, 0x290D) == 1 && (u8)func_0884FE80((char *)D_089CC438, 0x2905) == 1) {
+    if (arg0->unk69 == 0 && (u8)func_0884FE80(D_089CC438, 0x290D) == 1 && (u8)func_0884FE80(D_089CC438, 0x2905) == 1) {
         return 6;
     }
-    if ((u8)func_0884FE80((char *)D_089CC438, 0x2905) == 1) {
+    if ((u8)func_0884FE80(D_089CC438, 0x2905) == 1) {
         return 5;
     }
-    if ((u8)func_0884FE80((char *)D_089CC438, 0x28A1) == 1) {
+    if ((u8)func_0884FE80(D_089CC438, 0x28A1) == 1) {
         return 4;
     }
-    if ((u8)func_0884FE80((char *)D_089CC438, 0x283E) == 1) {
+    if ((u8)func_0884FE80(D_089CC438, 0x283E) == 1) {
         return 3;
     }
-    if ((u8)func_0884FE80((char *)D_089CC438, 0x27DB) == 1) {
+    if ((u8)func_0884FE80(D_089CC438, 0x27DB) == 1) {
         return 2;
     }
-    return (u8)func_0884FE80((char *)D_089CC438, 0x2778) == 1;
+    return (u8)func_0884FE80(D_089CC438, 0x2778) == 1;
 }

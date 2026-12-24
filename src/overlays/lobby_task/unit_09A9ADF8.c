@@ -15,12 +15,12 @@ typedef struct {
 } Talk;
 
 extern Unk089CC438 *D_089CC438;
-extern u8 func_0884FB38(char *, s32);
+extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern void func_09A9EDC8_lobby_task(Talk *, s32, s32);
 extern void func_09A9ED58_lobby_task(Talk *, s32, s32);
 
 void func_09A9ADF8_lobby_task(Talk *p, s32 a1, s32 a2) {
-    if (func_0884FB38((char *)D_089CC438, 0x2B) == 0) {
+    if (func_0884FB38(D_089CC438, 0x2B) == 0) {
         func_09A9EDC8_lobby_task(p, 0x2B, a2);
         func_09A9ED58_lobby_task(p, a1, a2);
         p->message = 0;

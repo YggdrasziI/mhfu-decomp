@@ -9,7 +9,7 @@
  *
  * arg7 is not used here; func_0889B1A4 passes it in $t3.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -79,7 +79,7 @@ typedef struct {
     /* 0xA72C */ s8 unkA72C;
 } Box;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 extern s32 memcmp(void *, void *, s32);
 extern void func_08854BAC(char *, char *);
@@ -97,7 +97,7 @@ s32 func_088FC810(Box *arg0, char *arg1, char *arg2, char *arg3, s32 arg4, s32 a
     u16 *flags;
     char *rec;
 
-    if (memcmp(D_089CC438 + 0x679A0, arg2, 8) == 0) {
+    if (memcmp((char *)D_089CC438 + 0x679A0, arg2, 8) == 0) {
         return 0;
     }
     for (i = 0; i < 10; i++) {
@@ -114,10 +114,10 @@ s32 func_088FC810(Box *arg0, char *arg1, char *arg2, char *arg3, s32 arg4, s32 a
                 if ((*flags & 0x3F) == 0x3F) {
                     s = &arg0->slot[i];
                     for (j = 0; j < 0x60; j++) {
-                        if (memcmp(((Record *)(D_089CC438 + j * 0x1078 + 0x4A58))->unk248, arg2, 8) == 0) {
-                            *(Record *)(D_089CC438 + j * 0x1078 + 0x4A58) = s->rec;
-                            func_08854BAC(D_089CC438, D_089CC438 + j * 0x28 + 0x687D0);
-                            func_0885128C(D_089CC438, j);
+                        if (memcmp(((Record *)((char *)D_089CC438 + j * 0x1078 + 0x4A58))->unk248, arg2, 8) == 0) {
+                            *(Record *)((char *)D_089CC438 + j * 0x1078 + 0x4A58) = s->rec;
+                            func_08854BAC((char *)D_089CC438, (char *)D_089CC438 + j * 0x28 + 0x687D0);
+                            func_0885128C((char *)D_089CC438, j);
                             arg0->unkA72C = 0;
                             s->flags = 0;
                             return 1;

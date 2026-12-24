@@ -1,6 +1,7 @@
 /* unit_09B89A78: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B89A78_game_task.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -80,7 +81,7 @@ typedef struct Obj {
     u8 bE0;
 } Obj;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char **D_09A4F060;
 extern char *D_09D19760;
 extern void func_08862354(Mtx *, char *);
@@ -173,7 +174,7 @@ void func_09B89A78_game_task(Obj *o, Part *part) {
     u32 ry;
     u32 rx;
 
-    if (same_id(o->id, D_089CC438)) {
+    if (same_id(o->id, (char *)D_089CC438)) {
         switch (o->kind) {
         case 0:
             mdl = *D_09A4F060 + 0x1D0;

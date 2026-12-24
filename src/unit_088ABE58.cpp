@@ -39,7 +39,7 @@ extern u16 D_089ACF9C;
 extern Lobby *D_09A1DAEC;
 
 s32 sceWlanGetSwitchState(void);
-char *func_0885151C(char *, u16);
+char *func_0885151C(Unk089CC438 *, u16);
 u8 func_088307BC(char *, char *);
 u8 func_08830728(char *, s8, s16, s16);
 char *func_088DCEBC(s32, s32);
@@ -66,7 +66,7 @@ void func_088ABE58(Lobby *l) {
     on = sceWlanGetSwitchState() == 1;
     if (l->unk176 != on) {
         if (sceWlanGetSwitchState() != 1) {
-            func_088307BC(D_089CBBEC, func_0885151C((char *)D_089CC438, D_089ACF9C));
+            func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089ACF9C));
         }
     }
     if (l->unk176 != 0) {

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_088C7CDC (ULES01213): vtable method of D_089BACDC.
  *
@@ -44,7 +45,7 @@ typedef struct Obj {
 extern "C" {
 
 extern s32 *D_089CC000;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern void func_08862354(char *, char *);
 extern void func_0886171C(char *, s32, char *, s32);
 

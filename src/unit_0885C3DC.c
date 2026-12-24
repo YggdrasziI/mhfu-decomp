@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 /* func_0885C3DC: 0 when arg1 is 0 or its D_0899D19B record byte is 0xFF;
@@ -14,13 +14,13 @@ typedef unsigned short u16;
 typedef short s16;
 typedef int s32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u8 D_0899D19B[];
 
-extern s16 func_08850EC4(char *arg0);
+extern s16 func_08850EC4(Unk089CC438 *arg0);
 
 s32 func_0885C3DC(s32 arg0, u16 arg1) {
-    char *p = D_089CC438 + 0x4A0;
+    char *p = (char *)D_089CC438 + 0x4A0;
     s32 sum;
     s32 n;
     s32 i;

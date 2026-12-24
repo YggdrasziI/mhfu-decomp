@@ -97,8 +97,8 @@ extern char D_09CD3848_game_sub[];
 extern F2 D_09CD3870_game_sub;
 extern F2 D_09CD3878_game_sub;
 
-extern f32 func_088526B4(char *);
-extern f32 func_088526F8(char *);
+extern f32 func_088526B4(Unk089CC438 *);
+extern f32 func_088526F8(Unk089CC438 *);
 extern u8 func_08864348(char *, s32, float);
 extern u8 func_08864408(float, char *, s32);
 extern u8 func_08865BAC(Obj *);
@@ -305,11 +305,11 @@ void func_09C45100_game_sub(Obj *o) {
         vec_copy(&pos, &D_089AFC20[U8(o->u7F4, 5)]);
         vec_copy(&dir, &pos);
         vec_normalize(&dir);
-        vec_scale(&dir, -10.0f - 70.0f * func_088526B4((char *)D_089CC438));
+        vec_scale(&dir, -10.0f - 70.0f * func_088526B4(D_089CC438));
         vec_add_to(&pos, &dir);
-        pos.x += 10.0f * func_088526F8((char *)D_089CC438);
-        pos.y += 10.0f * func_088526F8((char *)D_089CC438);
-        pos.z += 10.0f * func_088526F8((char *)D_089CC438);
+        pos.x += 10.0f * func_088526F8(D_089CC438);
+        pos.y += 10.0f * func_088526F8(D_089CC438);
+        pos.z += 10.0f * func_088526F8(D_089CC438);
         m = func_08865F68(o, 0xE);
         to_world(m, &pos, &world);
         vec_set(&scale, 1.0f, 1.0f, 1.0f, 0.0f);

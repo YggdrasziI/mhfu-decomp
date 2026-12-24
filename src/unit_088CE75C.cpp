@@ -11,7 +11,7 @@
  * over the material ids are unrolled by 8. The identity matrix is a VFPU
  * `asm` block (notes/COMPILER.md, "VFPU in asm blocks").
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -50,14 +50,14 @@ typedef struct VFx { virtual void vfunc_08(); virtual void vfunc_0C(char *, char
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 *D_089CC000;
 extern s32 D_08A62C58;
 extern Tbl18 D_089B7B38[];
 extern s32 D_089B7E54[];
 
-extern s32 func_08851C3C(char *, s32, s32);
-extern s32 func_08856D14(char *, u8);
+extern s32 func_08851C3C(Unk089CC438 *, s32, s32);
+extern s32 func_08856D14(Unk089CC438 *, u8);
 extern void func_08860B24(s32, char *);
 extern void func_08860C54(s32);
 extern void func_08860EC0(s32, char *);

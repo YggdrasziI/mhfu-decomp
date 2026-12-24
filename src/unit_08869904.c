@@ -43,7 +43,7 @@ extern void func_0886BE34(char *);
 extern s32 func_088900C4(char *, s32);
 extern void func_0886B7C0(char *);
 extern u16 func_0886B8DC(char *);
-extern u8 func_0884FCB0(char *);
+extern u8 func_0884FCB0(Unk089CC438 *);
 extern void func_0886A0B4(char *, s32);
 extern s32 func_0886A35C(char *, s32);
 extern void func_08872BFC(char *, char *);
@@ -53,7 +53,7 @@ extern void func_0886BE50(char *);
 extern void func_0886A444(char *);
 extern void func_0886D4D8(char *);
 extern void func_08895EA0(char *);
-extern s32 func_08855410(char *);
+extern s32 func_08855410(Unk089CC438 *);
 extern void memcpy(void *, void *, unsigned int);
 extern void func_08872E48(char *, s32);
 extern void func_08873554(char *, char *);
@@ -127,7 +127,7 @@ void func_08869904(char *arg0) {
     arg0[0x5AC] = 0;
     *(s32 *)(arg0 + 0x5B8) = 0;
     *(s32 *)(arg0 + 0x5BC) = 0;
-    arg0[0x85 + D_089CC438->unk28 * 2] = func_0884FCB0((char *)D_089CC438);
+    arg0[0x85 + D_089CC438->unk28 * 2] = func_0884FCB0(D_089CC438);
     ((char *)D_089CC438)[0x24] = 0;
     ((char *)D_089CC438)[0x25] = 0;
     ((char *)D_089CC438)[0x26] = 0;
@@ -191,7 +191,7 @@ void func_08869904(char *arg0) {
     func_0886A444(arg0);
     func_0886D4D8(arg0);
     func_08895EA0(D_089CBBEC);
-    if (func_08855410((char *)D_089CC438) != 0) {
+    if (func_08855410(D_089CC438) != 0) {
         p = (char *)D_089CC438 + 0x4A0;
         memcpy((char *)D_089CC438 + 0x6ADFC, p + 0x3F28, 0x60);
         for (i = 0; i < 24; i++) {

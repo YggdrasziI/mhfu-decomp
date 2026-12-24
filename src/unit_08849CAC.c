@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_08849CAC: draws a box at D_0893B090, then a text line from
  * func_0885151C at an x computed by func_08853004. */
@@ -18,14 +19,14 @@ extern u16 D_0893B090;
 extern u16 D_0893B094;
 extern u16 D_0893B09E;
 extern u16 D_089AC588[];
-extern s32 D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A631A8;
 extern char D_0893B650[];
 
 extern char *func_09A63198(s32, u16);
 extern void func_0882FC50(char *, u16 *, char *, s32);
-extern char *func_0885151C(s32, u16);
-extern s16 func_08853004(s32, char *, s16, s16);
+extern char *func_0885151C(Unk089CC438 *, u16);
+extern s16 func_08853004(Unk089CC438 *, char *, s16, s16);
 extern void func_088920A8(s32, s16, s16, char *, ...);
 
 void func_08849CAC(char *arg0) {

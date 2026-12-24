@@ -4,6 +4,7 @@
  * members, 12 bytes each, 8-aligned: 0x09C03058 {0, 0x10, 0} (v10) and
  * 0x09C03068 {0, 0x24, 0} (v24).
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed int s32;
@@ -79,7 +80,7 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
 extern char *D_09C18FD0_game_task;
 extern char *D_09C02ED0_game_task[];
@@ -156,7 +157,7 @@ void func_09B83418_game_task(Obj *o) {
         func_09B67638_game_task(o, 0x400);
         o->w94 = 0;
         o->b140 = 0;
-        if (o->id == cur_id(D_089CC438)) {
+        if (o->id == cur_id((char *)D_089CC438)) {
             func_09CB22E8(&o->pos, 5, 1.0f);
             func_08883B54(D_08A62D8C, 1, 0x89, 0, func_09B67BE8_game_task(o), 0, &o->pos, 1, 0, 0, 0);
         }

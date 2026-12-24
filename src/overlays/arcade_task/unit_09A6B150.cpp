@@ -72,7 +72,7 @@ extern Unk089CC438 *D_089CC438;
 extern char *func_09A6DF80_arcade_task(char *, u16);
 extern s32 func_088DBBBC(char *, s32);
 extern VObj *func_088DB608(char *, s32);
-extern s32 func_0885187C(char *, s32, s32);
+extern s32 func_0885187C(Unk089CC438 *, s32, s32);
 extern void func_088D2C14(VObj *);
 
 /* Copies record arg1 of the block of func_09A6DF80 into slot arg1 of
@@ -116,7 +116,7 @@ s32 func_09A6B150_arcade_task(char *arg0, s8 arg1) {
         obj = func_088DB608(D_09A4F0C4, n);
         obj->vfunc_24(1, obj->vfunc_20(1), -1);
         *(s32 *)((char *)obj + 4) |= 4;
-        *(s16 *)((char *)obj + 0x53A) = func_0885187C((char *)D_089CC438, n, 2);
+        *(s16 *)((char *)obj + 0x53A) = func_0885187C(D_089CC438, n, 2);
         func_088D2C14(obj);
         return 1;
     }

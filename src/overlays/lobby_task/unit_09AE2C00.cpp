@@ -5,6 +5,7 @@
  * One step of the box sort: picks two slots and swaps their contents
  * (item pairs on the first page, equipment records on the second).
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -85,7 +86,7 @@ typedef struct Rec {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern s32 D_08A62D8C;
 
@@ -140,7 +141,7 @@ u16 func_09AE2C00_lobby_task(Menu *arg0, u16 arg1) {
                     arg1 = 0;
                 } else if (arg1 & 0x4000) {
                     if (arg0->unk40[arg0->unk37] != arg0->unk44) {
-                        Rec *rec = (Rec *)(D_089CC438 + 0x4A0);
+                        Rec *rec = (Rec *)((char *)D_089CC438 + 0x4A0);
                         if (arg0->unk37 == 0) {
                             Pair t;
                             t = rec->item[arg0->unk40[arg0->unk37]];

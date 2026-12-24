@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C48C30_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09C48C30_game_sub: timed events of an object by its action id at
  * +0x324. The switch compiles to a compare chain (no jump table); mwccpsp
@@ -45,11 +46,11 @@ typedef struct F4 {
 } F4;
 
 extern s32 D_08A62D8C;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern F2 D_09CD3880_game_sub;
 extern F2 D_09CD3888_game_sub;
 
-extern s32 func_08851F20(char *, s32);
+extern s32 func_08851F20(Unk089CC438 *, s32);
 extern u8 func_08864348(char *, s32, float);
 extern u8 func_08865CB8(Obj *, s32, s32);
 extern s32 func_08866284(Obj *);

@@ -1,6 +1,7 @@
 /* unit_09AE6458: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE6458_lobby_task.
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -10,7 +11,7 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C54;
 
 extern void func_08819CF8(char *, u8);
@@ -58,7 +59,7 @@ void func_09AE6458_lobby_task(char *self) {
             func_09AE7A40_lobby_task(self, 0);
             break;
         case 2:
-            save = D_089CC438 + 0x4A0;
+            save = (char *)D_089CC438 + 0x4A0;
             func_09AE8338_lobby_task(self, *(u8 *)(self + 0x37) == 0 ? 0 : func_0885E718(D_08A62C54, (u16 *)(save + *(u16 *)(self + 0x42) * 12 + 0xA8)));
             break;
         }

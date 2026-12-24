@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef short s16;
@@ -20,14 +21,14 @@ typedef struct Obj5C2 {
 } Obj5C2;
 
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u16 D_089AC5B6;
 
 extern s32 func_0886E578(char *, u16, u16);
 extern s32 func_0886E6F4(char *, s32);
 extern void func_0886E0D8(char *, u16, s32);
 extern s32 func_0886A35C(char *, s32);
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern u8 func_088307BC(char *, char *);
 
 void func_0886E36C(char *arg0) {

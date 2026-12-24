@@ -46,7 +46,7 @@ extern void func_088AB6D0(s32, s32, void *);
 extern char *func_088DCEBC(s32, s32);
 extern s32 func_088D72A4(char *, u16, s16, u8);
 extern void func_0884853C(char *, s32, s32);
-extern u8 func_0884FA5C(char *, s32);
+extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern u8 func_08865CB8(char *, s32, s32);
 extern s32 func_08872E2C(char *, s32);
 extern void func_08872DF4(char *, s32, s32);
@@ -83,7 +83,7 @@ void func_088AB980(s32 arg0, s32 arg1, Msg *msg) {
     case 0:
         break;
     case 1:
-        gg = (G *) (char *)D_089CC438;
+        gg = (G *)D_089CC438;
         if (*((u8 *) gg + 0x420) == *((u8 *) gg + 0x28)) {
             slots.unk0 = arg1;
             b = msg->unk5;
@@ -170,7 +170,7 @@ void func_088AB980(s32 arg0, s32 arg1, Msg *msg) {
             b20[0] = arg1;
             if ((u8) func_08872E2C(D_08A62C7C, 0) == 1) {
                 b20[1] = 0xFF;
-            } else if ((u8) func_0884FA5C((char *)D_089CC438, 1) == 0) {
+            } else if ((u8) func_0884FA5C(D_089CC438, 1) == 0) {
                 b20[1] = 0;
                 func_08872DF4(D_08A62C7C, 0, 0x7F);
             }

@@ -47,7 +47,7 @@ extern void func_08834400(char *);
 extern u8 func_088344FC(char *);
 extern void func_08834548(char *);
 extern u8 func_0883D4F0(char *, u16);
-extern u16 func_0884FB6C(char *);
+extern u16 func_0884FB6C(Unk089CC438 *);
 extern void func_08870D30(char *);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_088855C4(s32, s32, s32, s32);
@@ -131,7 +131,7 @@ extern "C" void func_09A7A578_lobby_task(char *p) {
     s8 a;
     s8 b;
 
-    pad = func_0884FB6C((char *)D_089CC438);
+    pad = func_0884FB6C(D_089CC438);
     pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     func_09A7C440_lobby_task(p);
     switch (STATE(p)) {

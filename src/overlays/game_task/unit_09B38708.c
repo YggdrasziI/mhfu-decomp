@@ -19,7 +19,7 @@ extern u16 D_09BF4648_game_task[];
 
 extern s32 func_0886A30C(char *, s32);
 extern u8 func_088D6A1C(char *, u8);
-extern u16 *func_08856884(char *, s32);
+extern u16 *func_08856884(Unk089CC438 *, s32);
 extern s32 func_088D72A4(char *, u16, s16, u8);
 extern u8 func_08830728(char *, s8, s16, s16);
 
@@ -43,16 +43,16 @@ void func_09B38708_game_task(char *self, char *obj) {
         }
         n = 0;
         for (i = 0; i < 24; i++) {
-            if (*func_08856884((char *)D_089CC438, i) != 0) {
+            if (*func_08856884(D_089CC438, i) != 0) {
                 for (j = 0; j < 8; j++) {
-                    if (D_09BF4648_game_task[j] == *func_08856884((char *)D_089CC438, i)) {
+                    if (D_09BF4648_game_task[j] == *func_08856884(D_089CC438, i)) {
                         list[n++] = i;
                     }
                 }
             }
         }
         if (n != 0) {
-            id = *(s16 *)func_08856884((char *)D_089CC438, list[*(u16 *)(self + 0x322) % n]);
+            id = *(s16 *)func_08856884(D_089CC438, list[*(u16 *)(self + 0x322) % n]);
             func_088D72A4(obj, id, -1, 0);
             if (*(u16 *)(obj + 0x1E6) == D_089CC438->unk28) {
                 func_08830728(D_089CBBEC, 1, 6, id);

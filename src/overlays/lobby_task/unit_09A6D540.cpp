@@ -29,8 +29,8 @@ extern char *D_09A0B544;
 extern char *D_09A1FDDC;
 extern char *D_09A5242C;
 extern char *D_09B22D70_lobby_task;
-extern void func_08852A60(char *);
-extern void func_08853E20(char *);
+extern void func_08852A60(Unk089CC438 *);
+extern void func_08853E20(Unk089CC438 *);
 extern u16 func_088900C4(char *, s32);
 extern void func_0889942C(char *, char *);
 extern void func_08899954(char *, char *, char *, s32);
@@ -83,7 +83,7 @@ extern "C" void func_09A6D540_lobby_task(char *arg0) {
         }
         STATE(arg0)++;
     case 2:
-        func_08852A60((char *)D_089CC438);
+        func_08852A60(D_089CC438);
         func_08899954(D_09A0B544, (char *)D_089CC438 + 0x4A0, (char *)D_089CC438 + 0x40, 0x7C);
         func_0889942C(D_09A0B544, arg0 + 0x50);
         STATE(arg0)++;
@@ -102,7 +102,7 @@ extern "C" void func_09A6D540_lobby_task(char *arg0) {
         }
         STATE(arg0) = -1;
     default:
-        func_08853E20((char *)D_089CC438);
+        func_08853E20(D_089CC438);
         func_088EFFD8(D_09A5242C);
         *(s32 *)(D_09A5242C + 4) = 0;
         if (online()) {

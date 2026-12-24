@@ -38,10 +38,10 @@ extern void func_09C2B270(u8 *);
 extern void func_08885E00(char *);
 extern void func_09C1AD18(char *);
 extern void func_09A7C898_lobby_task(s32);
-extern void func_08852A50(char *);
-extern void func_08852A60(u8 *);
+extern void func_08852A50(Unk089CC438 *);
+extern void func_08852A60(Unk089CC438 *);
 extern u8 func_09A794C8_lobby_task(char *);
-extern s32 func_0884FB38(char *, s32);
+extern s32 func_0884FB38(Unk089CC438 *, s32);
 
 void func_09A6BFA8_lobby_task(char *arg0) {
     PMF pm;
@@ -56,12 +56,12 @@ void func_09A6BFA8_lobby_task(char *arg0) {
     func_08885E00(D_08A62D90);
     func_09C1AD18(D_09CFB898);
     func_09A7C898_lobby_task(D_09B23690_lobby_task);
-    func_08852A50((char *)D_089CC438);
-    func_08852A60((u8 *)D_089CC438);
+    func_08852A50(D_089CC438);
+    func_08852A60(D_089CC438);
     D_089CC438->unk28 = 0;
     D_089CC438->unk47C = 0;
     if (func_09A794C8_lobby_task(arg0) == 1) {
-        if (func_0884FB38((char *)D_089CC438, 0x63) == 0) {
+        if (func_0884FB38(D_089CC438, 0x63) == 0) {
             *(u8 *)(arg0 + 0x74) = 1;
         } else {
             *(u8 *)(arg0 + 0x74) = 3;

@@ -1,6 +1,7 @@
 /* unit_09C2A9E8: 0x09C2A9E8-0x09C2AB58, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C2A9E8_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09C2A9E8_game_sub: builds a flag halfword at +0xC of a0 from the
  * state block at D_089CC438 + 0x6A238, masked by the halfword at +0xAE;
@@ -26,12 +27,12 @@ typedef struct {
     u16 flags;
 } Out;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09CFB798_game_sub;
 extern s32 func_09C19580_game_sub(s32, u16);
 
 u16 func_09C2A9E8_game_sub(Out *o) {
-    State *s = (State *)(D_089CC438 + 0x6A238);
+    State *s = (State *)((char *)D_089CC438 + 0x6A238);
 
     if (s->hAE == 0x3FF) {
         return 0;

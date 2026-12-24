@@ -1,6 +1,7 @@
 /* unit_09C26678: 0x09C26678-0x09C267D0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C26678_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09C26678_game_sub: clears the 13-entry summary table at
  * D_089CC438 + 0x682E8 (0x40 bytes per entry) and fills one entry for each
@@ -14,12 +15,12 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned long long u64;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 extern void memset(void *, s32, s32);
 extern int memcpy(char *, char *, s32);
-extern s32 func_08857E74(char *, char *, u8);
-extern s32 func_08858010(char *, char *, s32);
+extern s32 func_08857E74(Unk089CC438 *, char *, u8);
+extern s32 func_08858010(Unk089CC438 *, char *, s32);
 
 void func_09C26678_game_sub(char *arg0)
 {
@@ -27,8 +28,8 @@ void func_09C26678_game_sub(char *arg0)
     char *dst;
     u32 i;
 
-    src = D_089CC438 + 0x69BEC;
-    dst = D_089CC438 + 0x682E8;
+    src = (char *)D_089CC438 + 0x69BEC;
+    dst = (char *)D_089CC438 + 0x682E8;
     memset(dst, 0, 0x340);
     for (i = 0; i < 13; i++, src += 0x70) {
         if (*(s8 *)src == 0) {

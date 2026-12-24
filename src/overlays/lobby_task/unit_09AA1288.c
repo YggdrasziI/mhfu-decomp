@@ -82,8 +82,8 @@ extern u16 D_09B04E64_lobby_task;
 extern u16 D_09B04E66_lobby_task;
 
 extern void *memset(void *, int, unsigned int);
-extern void func_0884FBA4(char *, s32);
-extern s32 func_088507F4(char *, s32);
+extern void func_0884FBA4(Unk089CC438 *, s32);
+extern s32 func_088507F4(Unk089CC438 *, s32);
 extern s32 func_0885DD9C(char *, Rec *);
 extern char *func_09A7B790_lobby_task(char *, u16);
 extern void func_09A7BA50_lobby_task(char *, s32);
@@ -119,12 +119,12 @@ u8 func_09AA1288_lobby_task(Menu *arg0) {
             ret = 0;
         }
         func_09AA1940_lobby_task(arg0, &rec);
-        func_0884FBA4((char *)D_089CC438, -arg0->unk10[arg0->unk40].unk0);
+        func_0884FBA4(D_089CC438, -arg0->unk10[arg0->unk40].unk0);
         return ret;
     case 1:
-        func_0884FBA4((char *)D_089CC438, arg0->unk10[arg0->unk40].unk0);
+        func_0884FBA4(D_089CC438, arg0->unk10[arg0->unk40].unk0);
         func_09AEA948_lobby_task(D_09B22D70_lobby_task + 0x2890 + 0x7FF8, arg0->unk40, 0);
-        func_088507F4((char *)D_089CC438, (u16)arg0->unk40);
+        func_088507F4(D_089CC438, (u16)arg0->unk40);
         break;
     }
     return 1;

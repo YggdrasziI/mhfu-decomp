@@ -1,6 +1,7 @@
 /* unit_09AA16F8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA16F8_lobby_task.
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -73,7 +74,7 @@ typedef struct {
     u8 unk9E1A;
 } Menu;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 /* Copies the equipped record of type arg1 to +0x52. */
 extern "C" void func_09AA16F8_lobby_task(Menu *arg0, u8 arg1) {
@@ -81,7 +82,7 @@ extern "C" void func_09AA16F8_lobby_task(Menu *arg0, u8 arg1) {
     switch (arg1) {
     case 5:
     case 6:
-        arg0->unk52 = *(Rec *)(D_089CC438 + 0x4C0);
+        arg0->unk52 = *(Rec *)((char *)D_089CC438 + 0x4C0);
         break;
     case 0:
     case 1:
@@ -90,7 +91,7 @@ extern "C" void func_09AA16F8_lobby_task(Menu *arg0, u8 arg1) {
     case 4: {
         s32 off = arg1 * 0xC;
 
-        arg0->unk52 = *(Rec *)(D_089CC438 + off + 0x4CC);
+        arg0->unk52 = *(Rec *)((char *)D_089CC438 + off + 0x4CC);
         break;
     }
     }

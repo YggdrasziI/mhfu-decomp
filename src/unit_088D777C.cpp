@@ -34,7 +34,7 @@ extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C7C;
 extern u8 D_0899D19B[];
 
-extern s16 func_088568AC(char *, s32);
+extern s16 func_088568AC(Unk089CC438 *, s32);
 extern s16 func_0886C768(char *, s32, s32);
 extern s32 func_0886E578(char *, s32, u16);
 extern s16 func_0886E6F4(char *, s32);
@@ -70,7 +70,7 @@ s32 func_088D777C(char *arg0, s32 arg1, s16 arg2) {
         return 0xFF;
     }
     own = func_088D773C(arg0, arg1);
-    all = func_088568AC((char *)D_089CC438, arg1);
+    all = func_088568AC(D_089CC438, arg1);
     if (own == 0 && all == 0) {
         return 0xFF;
     }

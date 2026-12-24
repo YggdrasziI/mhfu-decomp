@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function, neighbours still in assembly.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef short s16;
@@ -13,9 +14,9 @@ typedef struct {
     s16 b;
 } Pair;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C50;
-extern Pair *func_08856884(char *, s32);
+extern Pair *func_08856884(Unk089CC438 *, s32);
 extern u8 func_0885B3A0(char *, s16, s32, s32);
 
 s32 func_088286E4(s32 arg0, u8 idx, u16 id) {

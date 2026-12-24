@@ -1,6 +1,8 @@
 /* unit_09AD4640: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AD4640_lobby_task.
  */
+#include "unk_game.h"
+
 /* func_09AD4640_lobby_task: per-animation frame events. Dispatches on the animation
  * id at +0x324: each case triggers sound/effect calls at given frames. */
 #pragma optimize_for_size off
@@ -14,10 +16,10 @@ typedef struct {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09CFB898;
 extern char *D_09A4F060;
-extern f32 func_088526F8(char *);
+extern f32 func_088526F8(Unk089CC438 *);
 extern u8 func_08864348(char *, s32, f32);
 extern u8 func_08864408(char *, s32, f32);
 extern u8 func_08865BAC(char *);

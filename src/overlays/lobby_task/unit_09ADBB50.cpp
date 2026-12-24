@@ -1,6 +1,7 @@
 /* unit_09ADBB50: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ADBB50_lobby_task.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -42,7 +43,7 @@ struct Entry {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern Heap *D_08A62C5C;
 extern s32 D_09A4F060;
 extern s32 D_09CFB898;
@@ -152,7 +153,7 @@ extern "C" void func_09ADBB50_lobby_task(char *arg0, u16 arg1) {
                 }
             }
             for (i = 0; i < 3; i++) {
-                if (*(s8 *)(D_089CC438 + i * 0x70 + 0x69BEC) != 0) {
+                if (*(s8 *)((char *)D_089CC438 + i * 0x70 + 0x69BEC) != 0) {
                     Obj *o;
 
                     CREATE(o, 0x510, func_09AB82B0_lobby_task);

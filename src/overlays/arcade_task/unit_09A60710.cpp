@@ -81,8 +81,8 @@ extern char *D_09A5242C;
 extern char *D_09CFBC28;
 
 extern void func_0884D790(char *, s16, s32);
-extern void func_08850FB8(char *);
-extern void func_08853E20(char *);
+extern void func_08850FB8(Unk089CC438 *);
+extern void func_08853E20(Unk089CC438 *);
 extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern u16 func_088900C4(char *, s32);
 extern void func_088906A8(char *);
@@ -146,7 +146,7 @@ extern "C" void func_09A60710_arcade_task(C *self) {
         return;
     }
     self->state = self->stateNext;
-    func_08850FB8((char *)D_089CC438);
+    func_08850FB8(D_089CC438);
     switch (self->state) {
     case 0:
         self->bA4 = 0;
@@ -282,7 +282,7 @@ extern "C" void func_09A60710_arcade_task(C *self) {
     case 9:
         func_08899BB0(D_09A0B544);
         self->stateNext = 0xA;
-        func_08853E20((char *)D_089CC438);
+        func_08853E20(D_089CC438);
         func_088EFFD8(D_09A5242C);
         data[0] = 0;
         data[1] = func_088900C4(D_08A631A0, 1);

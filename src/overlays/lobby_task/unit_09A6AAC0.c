@@ -1,7 +1,7 @@
 /* unit_09A6AAC0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6AAC0_lobby_task.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -42,7 +42,7 @@ typedef struct Style {
 } Style;
 
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern const u16 D_09B030C8_lobby_task;
 extern const u16 D_09B030CA_lobby_task;
@@ -60,7 +60,7 @@ extern s32 D_09B22D70_lobby_task;
 
 extern char *func_09A7B790_lobby_task(s32, u16);
 extern void func_0882FA24(Box *, char *, char *, s16, s16);
-extern s16 func_08853004(char *, char *, s16, s16);
+extern s16 func_08853004(Unk089CC438 *, char *, s16, s16);
 extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
 extern void func_08890E38(char *, s8);
 extern void func_08891474(char *, s32, s16, char *, ...);
@@ -102,12 +102,12 @@ void func_09A6AAC0_lobby_task(char *self) {
     func_08890E38(D_08A631A8, 0);
     y = box.y;
     for (i = 0; i < *(s8 *)(self + 4); i++, y += box.h) {
-        rec = D_089CC438 + *(s8 *)(self + i + 0xC) * 0x70 + 0x696FC;
+        rec = (char *)D_089CC438 + *(s8 *)(self + i + 0xC) * 0x70 + 0x696FC;
         func_08891474(D_08A631A8, box.x, y, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05300_lobby_task[*(u8 *)(rec + 1)]));
         s = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05510_lobby_task[*(s8 *)rec == 3 ? 2 : 1]);
         func_08891474(D_08A631A8, func_08853004(D_089CC438, s, (s16)(box.bx + (box.bw >> 1)), 0xE), y, s);
     }
-    func_09A6BC48_lobby_task(self, D_089CC438 + *(s8 *)(*(s8 *)(self + 8) + (s32)self + 0xC) * 0x70 + 0x696FC);
+    func_09A6BC48_lobby_task(self, (char *)D_089CC438 + *(s8 *)(*(s8 *)(self + 8) + (s32)self + 0xC) * 0x70 + 0x696FC);
     func_09A6BC60_lobby_task(self);
     dl = D_089CBBEC;
     dl[0x534] = 11;

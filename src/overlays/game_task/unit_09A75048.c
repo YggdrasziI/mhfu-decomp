@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A75048_game_task.
  */
+#include "unk_game.h"
 
 /* func_09A75048_game_task: for each group of the model at +0x50, sets byte 3
  * of the 16-byte entries (table at +0x58) of its indices to the byte at
@@ -20,13 +21,13 @@ typedef short s16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u8 D_0899C9B8[];
 
 extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);
-extern void func_0885821C(float *, void *, int);
-extern char *func_08857C38(char *);
+extern void func_0885821C(float *, Unk089CC438 *, int);
+extern char *func_08857C38(Unk089CC438 *);
 extern s16 func_09A730E0_game_task(char *);
 extern s32 func_09A757E8_game_task(char *);
 extern void func_09A758C8_game_task(char *, s16, s16, u8);

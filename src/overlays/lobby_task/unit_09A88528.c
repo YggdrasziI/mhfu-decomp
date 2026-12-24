@@ -56,7 +56,7 @@ extern char *D_09CFBC28;
 extern char *D_09A0B544;
 extern u16 D_09B052D4_lobby_task;
 
-extern s32 func_0884FB6C(char *);
+extern s32 func_0884FB6C(Unk089CC438 *);
 extern void func_09A7BA50_lobby_task(char *, s32);
 extern char *func_09A7B790_lobby_task(char *, u16);
 extern void func_09C2B730(char *, u8, char *, u8);
@@ -70,7 +70,7 @@ s32 func_09A88528_lobby_task(Board *o) {
     Quest *q;
     s16 old;
 
-    pad = func_0884FB6C((char *)D_089CC438);
+    pad = func_0884FB6C(D_089CC438);
     q = func_09A87D08_lobby_task(o, o->questId);
     switch (o->step) {
     case 0:

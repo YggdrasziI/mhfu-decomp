@@ -1,4 +1,5 @@
 /* func_09D28578_em20 (em20.ovl, ULES01213) */
+#include "unk_game.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 
@@ -13,12 +14,12 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 extern u16 func_09AC8AF0(UnkObj_A *, Vec *, Vec *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_08865E40(UnkObj_A *);
-extern u8 func_0884FB38(char *, s32);
+extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern void func_09D1C5D0_em20(UnkObj_A *p);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
@@ -82,7 +83,7 @@ void func_09D28578_em20(UnkObj_A *self) {
         break;
     case 1:
         if (--self->unk414 <= 0) {
-            (self->unk1D5)++;
+            self->unk1D5++;
             self->unk1F0 = 0;
             self->unk1F4 =
                 func_09AC8AF0(self, (Vec *)&self->unk200, (Vec *)&self->unk5D0);
@@ -111,7 +112,7 @@ void func_09D28578_em20(UnkObj_A *self) {
                 self->unk5D8 = 10795.0f;
                 break;
             }
-            (self->unk1D5)++;
+            self->unk1D5++;
             self->unk1F0 = 0;
             self->unk1F4 =
                 func_09AC8AF0(self, (Vec *)&self->unk200, (Vec *)&self->unk5D0);
@@ -123,7 +124,7 @@ void func_09D28578_em20(UnkObj_A *self) {
     case 4: {
         f32 d = dist_xz((Vec *)&self->unk200, (Vec *)&self->unk5D0);
         if (--self->unk414 <= 0 || d <= 200.0f) {
-            (self->unk1D5)++;
+            self->unk1D5++;
             self->unk5D0 = 8530.0f;
             self->unk5D4 = 0.0f;
             self->unk5D8 = 12074.0f;
@@ -147,7 +148,7 @@ void func_09D28578_em20(UnkObj_A *self) {
         *(u8 *)(sub + 0x38) = self->unk414 & 1;
         d = dist_xz((Vec *)&self->unk200, (Vec *)&self->unk5D0);
         if (--self->unk414 <= 0 || d <= 200.0f) {
-            (self->unk1D5)++;
+            self->unk1D5++;
             func_09AC5228(self, 0x33, 0, 0);
             *(u8 *)(sub + 0x38) = 0;
             self->unk414 = 300;
@@ -156,13 +157,13 @@ void func_09D28578_em20(UnkObj_A *self) {
     }
     case 7:
         if (--self->unk414 <= 0) {
-            (self->unk1D5)++;
+            self->unk1D5++;
             func_09AC5228(self, 1, 0, 0);
         }
         break;
     case 8:
         if (func_0884FB38(D_089CC438, 0x145) == 1) {
-            (self->unk1D5)++;
+            self->unk1D5++;
             self->unk4B4 = 0;
             self->unk35E = 0;
             func_09D1C5D0_em20(self);

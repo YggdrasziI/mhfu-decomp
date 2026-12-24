@@ -48,7 +48,7 @@ extern char *D_08A62C50;
 extern char *D_09A0B544;
 extern u8 D_0899D19B[][24];
 
-extern Pair *func_08856884(char *, s32);
+extern Pair *func_08856884(Unk089CC438 *, s32);
 extern void func_088862A8(char *, s32);
 extern void func_08885E3C(char *, s16);
 extern void func_0881C520(char *, u16, u16);
@@ -75,7 +75,7 @@ extern void func_08834548(char *);
 
 u16 func_0881CB2C(char *arg0, u16 pad) {
     char *w = *(char **)(arg0 + 0x530);
-    Pair *tbl = func_08856884((char *)D_089CC438, 0);
+    Pair *tbl = func_08856884(D_089CC438, 0);
     u8 ok;
 
     if (*(u8 *)(arg0 + 0x1207) != 0) {
@@ -346,7 +346,7 @@ u16 func_0881CB2C(char *arg0, u16 pad) {
                 }
                 if (pad & 0x2000) {
                     pad &= ~0x2000;
-                    if (func_08856884((char *)D_089CC438, *(u8 *)(arg0 + 0x586))->b != 1 &&
+                    if (func_08856884(D_089CC438, *(u8 *)(arg0 + 0x586))->b != 1 &&
                         func_0885C580(D_08A62C50, *(u8 *)(arg0 + 0x586))[3] != 0xFF) {
                         *(u8 *)(arg0 + 0x589) = 0;
                         func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);

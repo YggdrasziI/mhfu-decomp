@@ -10,7 +10,7 @@
  * original keeps them on the stack). func_088920A8 takes `s32` coordinates
  * here (an `s16` prototype loads its first argument too early).
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -31,7 +31,7 @@ typedef struct Box {
     s16 ty;
 } Box;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern char *D_08A62C50;
 extern u16 D_089AC608;
@@ -45,8 +45,8 @@ extern char D_0893B0B8;
 extern char D_08938580;
 extern char D_08938478;
 
-extern char *func_0885151C(char *, u16);
-extern char *func_08851528(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
+extern char *func_08851528(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
 extern void func_0882FA24(Box *, char *, s32, s16, s16);
 extern void func_0882F580(char *, Box *, char *, s32, s32, s32);

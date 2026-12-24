@@ -2,20 +2,21 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_08855038 (ULES01213): all nine checks must hold. */
 
 typedef int s32;
 typedef unsigned char u8;
 
-extern u8 func_08854D88(s32);
-extern u8 func_08854BEC(s32, s32);
-extern u8 func_08854EB0(s32);
-extern u8 func_08854EFC(s32);
-extern u8 func_08854F64(s32);
-extern u8 func_08854C5C(s32, s32);
+extern u8 func_08854D88(Unk089CC438 *);
+extern u8 func_08854BEC(Unk089CC438 *, s32);
+extern u8 func_08854EB0(Unk089CC438 *);
+extern u8 func_08854EFC(Unk089CC438 *);
+extern u8 func_08854F64(Unk089CC438 *);
+extern u8 func_08854C5C(Unk089CC438 *, s32);
 
-u8 func_08855038(s32 arg0) {
+u8 func_08855038(Unk089CC438 *arg0) {
     if (!(func_08854D88(arg0) & 0xFF)) {
         return 0;
     }

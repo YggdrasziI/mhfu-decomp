@@ -97,7 +97,7 @@ extern u8 func_09C1B868(s32);
 extern u8 func_09C1B888(s32);
 extern s32 func_09A62E58(s32, u8);
 extern s32 func_09A7BFA8(s32);
-extern u8 func_0885057C(char *);
+extern u8 func_0885057C(Unk089CC438 *);
 extern s32 func_09C294B8(s32);
 extern s32 func_09C294F8(s32, u16);
 extern s32 func_09C29548(s32, u16);
@@ -262,7 +262,7 @@ void func_08835F7C(char *arg0, u32 arg1) {
             }
             break;
         case 3:
-            if ((u8)func_0885057C((char *)D_089CC438) == 0) {
+            if ((u8)func_0885057C(D_089CC438) == 0) {
                 return;
             }
             MSG(D_09B05262);

@@ -2,6 +2,8 @@
  *
  * Bounds (hypothesis): one function, func_09C930C0_game_sub.
  */
+#include "unk_game.h"
+
 /* func_09C930C0_game_sub (game_sub.ovl, ULES01213)
  *
  * C++ (pointer to member). Per-frame state machine of an effect object bound
@@ -193,7 +195,7 @@ static inline void fin7(Obj *o) { PMF pm = &C::v7; if (pm) { o->pm = pm; } }
 static inline void fin8(Obj *o) { PMF pm = &C::v7; if (pm) { o->pm = pm; } }
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 
 extern s32 func_08865C88(Owner *, s32);
@@ -218,7 +220,7 @@ void func_09C930C0_game_sub(Obj *o) {
 
     ow = o->owner;
     id = ow->h324;
-    if (((*(u32 *)(D_089CC438 + 0x6AF14) & 1) != 0) == 1) {
+    if (((D_089CC438->unk6AF14 & 1) != 0) == 1) {
         id -= 1000;
     }
     o->timer++;

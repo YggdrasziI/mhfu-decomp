@@ -58,10 +58,10 @@ extern "C" Item18 D_0899D198[];
 
 extern "C" char *func_088DCEBC(s32, s32);
 extern "C" u8 func_08865CB8(UnkObj_A *, s32, s32);
-extern "C" s32 func_088568AC(char *, s32);
-extern "C" s32 func_08856920(char *, u16);
+extern "C" s32 func_088568AC(Unk089CC438 *, s32);
+extern "C" s32 func_08856920(Unk089CC438 *, u16);
 extern "C" s32 func_088D722C(UnkObj_A *);
-extern "C" char *func_0885151C(char *, u16);
+extern "C" char *func_0885151C(Unk089CC438 *, u16);
 extern "C" u8 func_088307BC(char *, char *);
 extern "C" u8 func_08830728(char *, s8, s16, s16);
 extern "C" void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
@@ -116,7 +116,7 @@ extern "C" s32 func_09AA6120_game_task(UnkObj_A *self) {
         if (D_0899D198[e->unk5CA].rank >= 3) {
             continue;
         }
-        if (func_088568AC((char *)D_089CC438, e->unk5CA) == 0) {
+        if (func_088568AC(D_089CC438, e->unk5CA) == 0) {
             if (func_088D722C(self) & 0xFF) {
                 self->unk5CA = e->unk5CA;
                 self->unk5CC = e->unk5CC;
@@ -124,10 +124,10 @@ extern "C" s32 func_09AA6120_game_task(UnkObj_A *self) {
                 func_09A67778_game_task(self, 0, 0x68, 0);
                 return 1;
             }
-            func_088307BC(D_089CBBEC, func_0885151C((char *)D_089CC438, D_089ACA8C));
+            func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089ACA8C));
             self->unk62C = 0x5A;
         } else {
-            if (func_08856920((char *)D_089CC438, e->unk5CA) >= e->unk5CC) {
+            if (func_08856920(D_089CC438, e->unk5CA) >= e->unk5CC) {
                 self->unk5CA = e->unk5CA;
                 self->unk5CC = e->unk5CC;
                 ((VObj *)self)->vfunc_54(7, e->unk1E6, 0, 0);

@@ -14,6 +14,7 @@
  * func_088522CC after setting them; `k = 1` before vec_scale; in the kind 2
  * record case 1 the mode is computed first.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -75,12 +76,12 @@ typedef struct Obj2 {
 
 extern u32 *D_089CC000;
 extern char *D_089CBBE4;
-extern s32 D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char D_09CEBCB8_game_sub[];
 extern char D_09CEC078_game_sub[];
 extern char D_09CEBD68_game_sub[];
 
-extern void func_088522CC(s32 arg0, char *p, s32 t, Col *out);
+extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, Col *out);
 extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
 extern void func_08861D7C(char *arg0, char *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
 

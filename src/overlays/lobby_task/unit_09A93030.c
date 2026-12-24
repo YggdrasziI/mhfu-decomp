@@ -21,7 +21,7 @@ extern Unk089CC438 *D_089CC438;
 extern char *D_09B22D70_lobby_task;
 
 extern s32 func_0883095C(char *, char *, s32, s32, s32);
-extern u8 func_0884FB38(char *, s32);
+extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern char *func_088DCEBC(s32, s32);
 extern void func_09A7B968_lobby_task(char *);
 extern void func_09A932D0_lobby_task(char *);
@@ -41,7 +41,7 @@ void func_09A93030_lobby_task(char *arg0) {
     switch (*(s8 *)arg0) {
     case 0:
         func_09A95C08_lobby_task(menu, npc);
-        if (func_0884FB38((char *)D_089CC438, 0x61) == 1) {
+        if (func_0884FB38(D_089CC438, 0x61) == 1) {
             func_09A9F840_lobby_task(menu, 0xD, 0);
             *(s8 *)arg0 = 6;
         } else {

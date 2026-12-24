@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_08852618: piecewise linear interpolation over a table of
  * (key, value) float pairs ended by a key of -1.0f; the first argument
@@ -14,7 +15,7 @@ typedef struct {
     float val;
 } Pt;
 
-void func_08852618(s32 arg0, float x, Pt *tbl, float *out) {
+void func_08852618(Unk089CC438 *arg0, float x, Pt *tbl, float *out) {
     float r;
 
     while (1) {

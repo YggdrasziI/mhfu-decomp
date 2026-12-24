@@ -13,10 +13,10 @@ typedef int s32;
 
 extern Unk089CC438 *D_089CC438;
 
-extern u8 func_0884FB38(char *, s32);
+extern u8 func_0884FB38(Unk089CC438 *, s32);
 
 u8 func_09A794C8_lobby_task(char *arg0) {
-    if (D_089CC438->unk6AF18 == -1 && func_0884FB38((char *)D_089CC438, 2) == 0) {
+    if (D_089CC438->unk6AF18 == -1 && func_0884FB38(D_089CC438, 2) == 0) {
         return 1;
     }
     return 0;

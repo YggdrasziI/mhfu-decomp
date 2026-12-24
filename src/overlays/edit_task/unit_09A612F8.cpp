@@ -25,10 +25,10 @@ struct Scene {
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern s16 func_08852954(char *, u8, u8);
+extern s16 func_08852954(Unk089CC438 *, u8, u8);
 
 void func_09A612F8_edit_task(Scene *arg0) {
-    s32 id = func_08852954((char *)D_089CC438, D_089CC438->unk4B3, D_089CC438->unk4B4);
+    s32 id = func_08852954(D_089CC438, D_089CC438->unk4B3, D_089CC438->unk4B4);
     Model *m = arg0->model[D_089CC438->unk4B3];
 
     m->v24(id, m->v20(id), -1);

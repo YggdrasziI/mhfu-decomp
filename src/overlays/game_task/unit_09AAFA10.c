@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AAFA10_game_task.
  */
+#include "unk_game.h"
 
 /* func_09AAFA10_game_task (game_task.ovl, ULES01213)
  *
@@ -29,11 +30,11 @@ extern char D_09BB8208_game_task[];
 extern char D_09BB8238_game_task[];
 extern char D_09BB8260_game_task[];
 extern char D_09BB8288_game_task[];
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 extern u8 func_08864348(char *, s32, float);
 extern void func_08865F24(char *, Vec *, s16);
-extern f32 func_088526B4(char *);
+extern f32 func_088526B4(Unk089CC438 *);
 extern s32 func_09CAEEE8(s32, s32, s32, s32, s32, Vec *, Vec *, char *, char *, char *, char *);
 extern s32 func_09CAEB30(s32, s32, s32, s32, s32, s32, s32, Vec *, Vec *, char *, char *, char *, char *);
 

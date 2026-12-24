@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A74A98_game_task.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
@@ -132,11 +132,11 @@ static inline void vec_copy(Vec *src, Vec *dst) {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09D1A060;
 
 extern void func_088D2894(Obj *);
-extern u8 func_08857C2C(char *);
+extern u8 func_08857C2C(Unk089CC438 *);
 extern s32 func_09C3E598(char *, Obj *, char *, char *, f32 *, char *, s32);
 extern void func_08865BD0(Obj *);
 

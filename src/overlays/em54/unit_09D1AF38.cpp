@@ -1,3 +1,4 @@
+#include "unk_game.h"
 #pragma optimize_for_size off
 /* unit_09D1AF38: module em54 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1AF38_em54.
@@ -102,7 +103,7 @@ typedef struct Obj {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_08A62D8C;
 extern s8 D_089AA1C8[];
@@ -119,12 +120,12 @@ extern f32 D_09D350B0_em54[];
 
 extern void func_09B67B98(Obj *);
 extern f32 func_09C3DA00(char *, Vec *);
-extern f32 func_088575C0(char *, Vec *, Vec *);
+extern f32 func_088575C0(Unk089CC438 *, Vec *, Vec *);
 extern void func_08884C9C(char *, f32);
 extern s32 func_08866284(char *);
 extern void func_09ACB3E0(char *, s32, s32, s32, s32, Vec *, s32);
-extern void func_08852114(char *arg0, f32 t, char *k, Vec *out);
-extern f32 func_088526F8(char *);
+extern void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
+extern f32 func_088526F8(Unk089CC438 *);
 extern u16 func_088900C4(char *, s32);
 extern void func_09D1A4A0_em54(Obj *, Obj *, s32, s32);
 extern void func_09D1C010_em54(Obj *, Part *, s32);
@@ -241,7 +242,7 @@ static inline u16 cur_id(char *g) {
 static inline void spawn_hit(Obj *o) {
     char *owner;
 
-    if (o->h18 == cur_id(D_089CC438) && o->timer % 5 == 0) {
+    if (o->h18 == cur_id((char *)D_089CC438) && o->timer % 5 == 0) {
         func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, &o->vel, &o->pos));
         owner = o->owner;
         func_09ACB3E0(owner, 0x3E, D_089AA1C8[*(u8 *)(owner + 0x1E8)], func_08866284(owner), 0, &o->pos, 0x11);
@@ -278,7 +279,7 @@ void func_09D1AF38_em54(Obj *o) {
         case 0:
         case 1:
         case 2:
-            if (o->h18 == cur_id(D_089CC438)) {
+            if (o->h18 == cur_id((char *)D_089CC438)) {
                 y = func_09C3DA00(D_09D1A060, &o->pos);
                 vec_copy(&o->pos, &tmp);
                 switch (o->kind) {

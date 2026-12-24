@@ -9,6 +9,7 @@
  * func_088C6B84 clears 0x100 bytes unrolled by 8: optimized for speed
  * (`#pragma optimize_for_size off`, notes/COMPILER.md, "Speed and space").
  */
+#include "unk_game.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -27,7 +28,7 @@ typedef struct Flags {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09CFB798;
 extern s32 D_08A62D8C;
 extern u8 func_09C19580(s32, u16);
@@ -48,7 +49,7 @@ u16 func_088C6AF8(char *arg0) {
     u8 *p;
     s32 v;
 
-    p = (u8 *)(D_089CC438 + 0x6A238);
+    p = (u8 *)((char *)D_089CC438 + 0x6A238);
     v = p[1];
     if (p[6] & 1) {
         v = 3;

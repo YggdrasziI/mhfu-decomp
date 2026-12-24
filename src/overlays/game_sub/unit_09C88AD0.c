@@ -1,6 +1,8 @@
 /* unit_09C88AD0: 0x09C88AD0-0x09C88C5C, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C88AD0_game_sub.
  */
+#include "unk_game.h"
+
 /* func_09C88AD0_game_sub (game_sub.ovl, ULES01213)
  *
  * Draws a model: scale and alpha are keyframed from the halfword at +0x38
@@ -48,12 +50,12 @@ typedef struct Obj2 {
 } Obj2;
 
 extern char *D_089CBBE4;
-extern s32 D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09CEE15C_game_sub;
 extern char *D_09CEE160_game_sub;
 
-extern void func_08852114(s32 arg0, f32 t, char *k, Vec *out);
-extern void func_08852618(s32 arg0, f32 t, char *k, f32 *out);
+extern void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
+extern void func_08852618(Unk089CC438 *arg0, f32 t, char *k, f32 *out);
 extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
 extern void func_08861C7C(char *arg0, char *arg1, Mtx *arg2, s32 arg3, u8 arg4, u32 arg5);
 

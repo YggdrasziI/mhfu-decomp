@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -22,7 +22,7 @@ typedef struct Box {
     u8 unk14[0x14];
 } Box;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09A0B544;
 extern char *D_08A631A8;
 extern char *D_0893AF70;
@@ -43,7 +43,7 @@ void func_08829B58(char *arg0, s32 arg1) {
     Box box;
     char *ptrs[4];
     s8 flags[4];
-    char *g;
+    Unk089CC438 *g;
     s32 i;
     s32 n;
     s32 m;
@@ -58,15 +58,15 @@ void func_08829B58(char *arg0, s32 arg1) {
             func_0882FA24(&box, &D_089386D4, 0, 0, 0);
         }
         g = D_089CC438;
-        if ((s32)((*(s32 *)(g + 0x6AF14) & 1) != 0) == 0) {
-            m = *(u8 *)(g + 0x28);
+        if ((s32)((g->unk6AF14 & 1) != 0) == 0) {
+            m = g->unk28;
             i = 0;
             n = 0;
             for (; i < 4; i++) {
                 if (m == i) {
                     continue;
                 }
-                if ((s32)(*(u8 *)(g + (u8)i * 0x8C + 0x30) != 0) != 0) {
+                if ((s32)(*(u8 *)((char *)g + (u8)i * 0x8C + 0x30) != 0) != 0) {
                     ptrs[n] = D_09A0B544 + (u8)i * 0xC8 + 0xBC8;
                 } else {
                     ptrs[n] = 0;

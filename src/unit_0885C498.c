@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_0885C498: for item arg1 (low 16 bits; -1 for item 0), walks the
  * func_08850EC4() slots at D_089CC438 + 0x4A0 + 0x2F88 (u16 id, s16 count)
@@ -28,10 +29,10 @@ typedef struct {
     s16 val;
 } Slot;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u8 D_0899D19B[];
 
-extern s16 func_08850EC4(char *arg0);
+extern s16 func_08850EC4(Unk089CC438 *arg0);
 
 s32 func_0885C498(s32 arg0, s32 arg1) {
     char *p;
@@ -40,7 +41,7 @@ s32 func_0885C498(s32 arg0, s32 arg1) {
     s32 n;
     s32 r;
 
-    p = D_089CC438 + 0x4A0;
+    p = (char *)D_089CC438 + 0x4A0;
     if ((arg1 & 0xFFFF) == 0) {
         return -1;
     }

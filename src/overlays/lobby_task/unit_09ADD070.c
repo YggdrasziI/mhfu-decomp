@@ -63,8 +63,8 @@ extern s32 D_09A4F0C4;
 
 extern void func_0881C098(char *, u8 *, u16, u8);
 extern void func_088292AC(char *, u8);
-extern s16 func_08850EC4(char *);
-extern u16 func_08853ABC(char *, u16, u16, u16);
+extern s16 func_08850EC4(Unk089CC438 *);
+extern u16 func_08853ABC(Unk089CC438 *, u16, u16, u16);
 extern s32 func_0885C498(s32, s32);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_088D893C(char *);
@@ -199,7 +199,7 @@ u16 func_09ADD070_lobby_task(Menu *arg0, u16 pad) {
                 if (arg0->unk3A == 0) {
                     arg0->count = s->pouch[arg0->cursor].n;
                 }
-                r = func_08853ABC((char *)D_089CC438, s->pouch[arg0->cursor].id, arg0->count, 0xFFFF);
+                r = func_08853ABC(D_089CC438, s->pouch[arg0->cursor].id, arg0->count, 0xFFFF);
                 if (r == 0) {
                     s->pouch[arg0->cursor].n -= arg0->count;
                     if (s->pouch[arg0->cursor].n == 0) {
@@ -218,7 +218,7 @@ u16 func_09ADD070_lobby_task(Menu *arg0, u16 pad) {
                 arg0->flags |= 1;
                 arg0->unk39++;
                 arg0->unk40 = 0;
-                i = func_08850EC4((char *)D_089CC438) - 1;
+                i = func_08850EC4(D_089CC438) - 1;
                 for (b = &s->box[i]; i != 0; i--, b--) {
                     if (b->id == arg0->id) {
                         arg0->unk40 = i;

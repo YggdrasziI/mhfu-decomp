@@ -22,7 +22,7 @@ typedef struct {
 
 extern Unk089CC438 *D_089CC438;
 extern Item18 D_0899D198[];
-extern Pair *func_08856884(char *, s32);
+extern Pair *func_08856884(Unk089CC438 *, s32);
 
 void func_09A68028_game_task(char *arg0) {
     u8 i;
@@ -32,9 +32,9 @@ void func_09A68028_game_task(char *arg0) {
         *(s16 *)(arg0 + 0x648) = 0;
         i = 0;
         do {
-            id = func_08856884((char *)D_089CC438, (u8)i)->id;
+            id = func_08856884(D_089CC438, (u8)i)->id;
             if (id != 0) {
-                if ((D_0899D198[id].kind == 1) & (func_08856884((char *)D_089CC438, (u8)i)->qty > 0)) {
+                if ((D_0899D198[id].kind == 1) & (func_08856884(D_089CC438, (u8)i)->qty > 0)) {
                     *(s16 *)(arg0 + 0x648) = (u8)i;
                     return;
                 }

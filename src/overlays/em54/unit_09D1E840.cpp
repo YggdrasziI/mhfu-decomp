@@ -3,6 +3,7 @@
  * Per-frame step of an effect object: a state byte at +0x100 and a timer at
  * +0xC2. Names are hypotheses read from the code.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -57,7 +58,7 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s8 D_089AA1C8[];
 extern s8 D_09D37588_em54[];
 extern s8 D_09D3758A_em54;
@@ -66,8 +67,8 @@ extern f32 D_09D376A0_em54;
 extern F2 D_09D376A8_em54;
 extern f32 D_09D376B0_em54;
 extern s32 __ptmf_test(f32 *);
-extern f32 func_088526B4(char *);
-extern f32 func_088526F8(char *);
+extern f32 func_088526B4(Unk089CC438 *);
+extern f32 func_088526F8(Unk089CC438 *);
 extern s32 func_08866284(char *);
 extern void func_09ACB3E0(char *, s32, s32, s32, s32, Vec *, s32);
 extern void func_09D1E0D8_em54(Obj *, Obj *, Vec *, u8);
@@ -126,7 +127,7 @@ void func_09D1E840_em54(Obj *o) {
             o->timer = 1;
             sub->state = 1;
             if (sub->b3 == 0) {
-                if (o->h18 == cur_id(D_089CC438)) {
+                if (o->h18 == cur_id((char *)D_089CC438)) {
                     owner = o->owner;
                     func_09ACB3E0(owner, 0x24, D_089AA1C8[*(u8 *)(owner + 0x1E8)],
                                   func_08866284(owner), 0, &o->pos, 0xE);

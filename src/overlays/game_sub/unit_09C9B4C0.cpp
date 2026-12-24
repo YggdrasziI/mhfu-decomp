@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C9B4C0_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09C9B4C0_game_sub (game_sub.ovl, ULES01213)
  *
@@ -119,7 +120,7 @@ static inline void finish2(Obj *o) {
 }
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u8 D_09CF3480_game_sub[];
 extern f32 D_09CF34A0_game_sub[];
 extern u8 D_09CF34B8_game_sub[];
@@ -127,8 +128,8 @@ extern char *D_09CF3550_game_sub[];
 extern char *D_09CF3610_game_sub[];
 extern char D_09CF3628_game_sub[];
 
-extern void func_08852114(char *arg0, char *k, Vec *out, f32 t);
-extern void func_08852618(char *arg0, char *k, f32 *out, f32 t);
+extern void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
+extern void func_08852618(Unk089CC438 *arg0, char *k, f32 *out, f32 t);
 extern void func_08865F24(char *, Vec *, s16);
 
 void func_09C9B4C0_game_sub(Obj *o) {

@@ -13,6 +13,7 @@
  *
  * func_088DB4C8 is declared with a result here (its unit returns nothing).
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -21,13 +22,13 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C5C;
 
-extern s32 func_0885187C(char *, s32, s32);
-extern s32 func_08851C3C(char *, s32, s32);
-extern s32 func_08851F20(char *, s32);
-extern s32 func_08851FEC(char *, s32);
+extern s32 func_0885187C(Unk089CC438 *, s32, s32);
+extern s32 func_08851C3C(Unk089CC438 *, s32, s32);
+extern s32 func_08851F20(Unk089CC438 *, s32);
+extern s32 func_08851FEC(Unk089CC438 *, s32);
 extern s32 func_088520A8(char *, s32);
 extern s32 func_08866F6C(s32, u8, u16);
 extern s32 func_08866FB0(s32, u8, s32, u8);
@@ -39,8 +40,8 @@ typedef struct Group {
 } Group;
 
 s32 func_088DBBBC(Group *arg0, s32 arg1) {
-    char *g = D_089CC438;
-    u8 *rec = (u8 *)(g + arg1 * 0x8C + 0x30);
+    Unk089CC438 *g = D_089CC438;
+    u8 *rec = (u8 *)((char *)g + arg1 * 0x8C + 0x30);
     s32 st = arg0->state[arg1];
     u16 a;
     u8 b;
@@ -56,9 +57,9 @@ s32 func_088DBBBC(Group *arg0, s32 arg1) {
     case 3:
     case 4:
     case 5:
-        a = func_0885187C(*(char *volatile *) &D_089CC438, arg1, st);
+        a = func_0885187C((Unk089CC438 *)(*(char *volatile *) &(char *)D_089CC438), arg1, st);
         b = func_08851FEC(D_089CC438, arg1);
-        c = func_088520A8(D_089CC438, arg1);
+        c = func_088520A8((char *)D_089CC438, arg1);
         if ((u8) func_088DB4C8((char *) arg0, arg1, rec[0x10], st, a, b, c, func_08851C3C(g, arg1, st)) == 1) {
             arg0->state[arg1]++;
         }

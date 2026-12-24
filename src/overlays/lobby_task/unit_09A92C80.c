@@ -1,6 +1,7 @@
 /* unit_09A92C80: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A92C80_lobby_task.
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -48,12 +49,12 @@ typedef struct Block {
     Rec rec[3];   /* 0xB0 */
 } Block;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 extern void *memset(void *, int, unsigned int);
 
 void func_09A92C80_lobby_task(Menu *o) {
-    Rec *r = (Rec *)(D_089CC438 + 0x6A2E8);
+    Rec *r = (Rec *)((char *)D_089CC438 + 0x6A2E8);
 
     o->oldId[0] = r[0].id;
     o->oldNum[0] = r[0].num;

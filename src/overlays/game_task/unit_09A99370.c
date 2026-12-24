@@ -38,14 +38,14 @@ extern char *D_08A62D90;
 extern Item18 D_0899D198[];
 
 extern void func_088D5C74(char *, s32, s32, s32);
-extern void func_0884FBA4(char *, s32);
+extern void func_0884FBA4(Unk089CC438 *, s32);
 extern s32 func_0887E9AC(s32, s32, s32);
-extern void func_0884FC0C(char *, s32);
+extern void func_0884FC0C(Unk089CC438 *, s32);
 extern void func_08848620(char *);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_08865CEC(char *, s16);
 extern void func_09A6F4C0_game_task(char *, s32, s16, s16);
-extern u8 func_0884FA5C(char *, s32);
+extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern u8 func_08864348(float, char *, s32);
 extern void func_09C6B460(char *, s32);
 extern u16 func_09A99FD0_game_task(char *);
@@ -90,7 +90,7 @@ void func_09A99370_game_task(char *arg0, s32 arg1) {
                     }
                     sum += p->qty * D_0899D198[id].price;
                 }
-                func_0884FBA4((char *)D_089CC438, sum);
+                func_0884FBA4(D_089CC438, sum);
                 m = (List *)(D_08A62CB4 + 0x10);
                 sum = 0;
                 p = m->e;
@@ -101,7 +101,7 @@ void func_09A99370_game_task(char *arg0, s32 arg1) {
                     }
                     sum += p->qty * D_0899D198[id].price;
                 }
-                func_0884FC0C((char *)D_089CC438, func_0887E9AC((s32)D_08A62CB4, sum, 1));
+                func_0884FC0C(D_089CC438, func_0887E9AC((s32)D_08A62CB4, sum, 1));
                 func_08848620(D_089CBBEC);
             }
         }
@@ -113,7 +113,7 @@ void func_09A99370_game_task(char *arg0, s32 arg1) {
         func_08865CEC(arg0, 0);
         func_09A6F4C0_game_task(arg0, 0, 0, 0);
         if (arg1 == 3) {
-            if (func_0884FA5C((char *)D_089CC438, 1) == 0) {
+            if (func_0884FA5C(D_089CC438, 1) == 0) {
                 *(u8 *)(arg0 + 0x552) = 0x3C;
             }
         }
@@ -159,7 +159,7 @@ void func_09A99370_game_task(char *arg0, s32 arg1) {
         }
         break;
     case 3:
-        if ((s32)((*(s32 *)(arg0 + 0x614) & 0x200) != 0) == 0 || func_0884FA5C((char *)D_089CC438, 1) == 1) {
+        if ((s32)((*(s32 *)(arg0 + 0x614) & 0x200) != 0) == 0 || func_0884FA5C(D_089CC438, 1) == 1) {
             func_09A677F8_game_task(arg0, 0, 6, 0);
         }
         break;

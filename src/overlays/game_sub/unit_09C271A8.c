@@ -1,6 +1,7 @@
 /* unit_09C271A8: 0x09C271A8-0x09C27418, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C271A8_game_sub and its jump table at 0x09CF9500 (36 words).
  */
+#include "unk_game.h"
 
 /* func_09C271A8_game_sub, overlay game_sub.ovl (ULES01213): for each of the
  * thirteen 0x70-byte records at D_089CC438 + 0x69BEC, sets bit j of the
@@ -19,7 +20,7 @@ typedef signed char s8;
 typedef short s16;
 typedef unsigned long long u64;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 void func_09C271A8_game_sub(char *arg0)
 {
@@ -35,7 +36,7 @@ void func_09C271A8_game_sub(char *arg0)
     i = 0;
     off = 0;
     do {
-        r = D_089CC438 + off + 0x69BEC;
+        r = (char *)D_089CC438 + off + 0x69BEC;
         mask = 1;
         for (j = 0; j < 36; j++, mask <<= 1) {
             ok = 1;
@@ -50,7 +51,7 @@ void func_09C271A8_game_sub(char *arg0)
             case 10: case 11: case 12: case 13: case 14:
                 if (j != 14) break;
                 if (*(u8 *)(r + 0x16) + 1 < 7) ok = 0;
-                if (*(u32 *)(D_089CC438 + 0x6ADF8) & 0x4000000) ok = 1;
+                if (D_089CC438->unk6ADF8 & 0x4000000) ok = 1;
                 break;
             case 20:
                 if (*(s16 *)(r + 0x2A) < 6000) ok = 0;

@@ -2,10 +2,11 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_game.h"
 
 typedef unsigned char u8;
 typedef int s32;
 
-s32 func_088567B4(char *arg0) {
-    return *(u8 *)(arg0 + 0x6AF1A) != 0;
+s32 func_088567B4(Unk089CC438 *arg0) {
+    return arg0->unk6AF1A != 0;
 }

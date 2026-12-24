@@ -1,6 +1,8 @@
 /* unit_09C89EE8: 0x09C89EE8-0x09C8A3CC, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C89EE8_game_sub.
  */
+#include "unk_game.h"
+
 /* func_09C89EE8_game_sub (game_sub.ovl, ULES01213)
  *
  * C++ (pointer to member). Per-frame update of an effect object bound to an
@@ -185,14 +187,14 @@ static inline u8 get_mode(Owner *ow) {
 }
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
 extern char *D_09CFB898_game_sub;
 extern Vec *D_09CEEF90_game_sub[];
 extern Vec *D_09CEF108_game_sub;
 extern char D_09CEF188_game_sub[];
 
-extern void func_08852114(char *arg0, char *k, Vec *out, f32 t);
+extern void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
 extern void func_08865F24(Owner *, Vec *, s16);
 extern Mtx *func_08865F68(Owner *, s32);
 extern s32 func_09C1C108_game_sub(char *);
@@ -219,7 +221,7 @@ void func_09C89EE8_game_sub(Obj *o) {
         finish3(o);
         return;
     }
-    if (((*(u32 *)(D_089CC438 + 0x6AF14) & 1) != 0) == 1 && o->kind == 2
+    if (((D_089CC438->unk6AF14 & 1) != 0) == 1 && o->kind == 2
         && func_09C1C108_game_sub(D_09CFB898_game_sub) > 2) {
         finish4(o);
         return;

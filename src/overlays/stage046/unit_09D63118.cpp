@@ -1,6 +1,8 @@
 /* unit_09D63118: module stage046 (ULES01213)
  * Bounds (hypothesis): one function, func_09D63118_stage046.
  */
+#include "unk_game.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -30,7 +32,7 @@ extern "C" {
 
 extern char *D_09A4F060;
 extern char *D_08A631A0;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char D_09D64A60_stage046[];
 extern char D_09D65280_stage046[];
 extern char D_09D65290_stage046[];
@@ -79,7 +81,7 @@ void func_09D63118_stage046(V *o) {
         }
         t += 0x50;
     }
-    p = (u8 *)(D_089CC438 + 0x6A238);
+    p = (u8 *)((char *)D_089CC438 + 0x6A238);
     if (p[6] & 8) {
         func_088C3948(D_09A4F060, 2, D_09D64A80_stage046, 0x10, 0x29, 0, 0);
     }

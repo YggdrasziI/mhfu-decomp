@@ -1,6 +1,7 @@
 /* unit_09C26530: 0x09C26530-0x09C26678, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C26530_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09C26530_game_sub: for each of the thirteen 0x70-byte records at
  * D_089CC438 + 0x69BEC with a non-zero first byte, walks its three slots
@@ -21,7 +22,7 @@ typedef unsigned char u8;
 typedef long long s64;
 typedef unsigned long long u64;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 void func_09C26530_game_sub(char *arg0)
 {
@@ -34,7 +35,7 @@ void func_09C26530_game_sub(char *arg0)
     s32 off;
 
     for (i = 0; i < 13; i++) {
-        r = D_089CC438 + i * 0x70 + 0x69BEC;
+        r = (char *)D_089CC438 + i * 0x70 + 0x69BEC;
         if (*(s8 *)r != 0) {
             j = 0;
             off = (s32)(i * 8) + 0x6A1A8;

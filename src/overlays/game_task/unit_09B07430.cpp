@@ -102,7 +102,7 @@ extern u16 D_09CE4808[];
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 
-extern s32 func_0884FB38(char *, s32);
+extern s32 func_0884FB38(Unk089CC438 *, s32);
 extern s32 func_09AC76C8_game_task(VObj *p, char *other);
 extern s32 func_09AC9640_game_task(VObj *p, u8 flag);
 extern s32 func_09AC9810_game_task(VObj *p);
@@ -297,7 +297,7 @@ extern "C" void func_09B07430_game_task(VObj *p) {
     }
     switch (D_089CC438->unk6AF12) {
     case 0x2AFD:
-        if ((u8)func_0884FB38((char *)D_089CC438, 0x165) == 0) {
+        if ((u8)func_0884FB38(D_089CC438, 0x165) == 0) {
             if ((id = p->h29A, conv_id(p->h29A, id)) == 0xFB && id == D_089CC438->unk6AF0E) {
                 if (D_089CC438->unk422 == 1) {
                     if (p->b298 != 6) {

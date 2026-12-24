@@ -1,4 +1,5 @@
 /* unit_08837CA4: 0x08837CA4-0x08837D54 (ULES01213) */
+#include "unk_game.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -18,7 +19,7 @@ typedef struct State {
     u16 unk4020;
 } State;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C54;
 
 extern char *func_0885CA50(char *, char *);
@@ -31,7 +32,7 @@ s32 func_08837CA4(char *arg0, char *arg1) {
     if ((unsigned int)(*(u8 *)(arg1 + 1) - 5) < 2) {
         return 1;
     }
-    s = (State *)(D_089CC438 + 0x4A0);
+    s = (State *)((char *)D_089CC438 + 0x4A0);
     r = func_0885CA50(D_08A62C54, arg1);
     m = s->unk13 == 0 ? 1 : 2;
     if (!(*(u8 *)(r + 4) & m)) {

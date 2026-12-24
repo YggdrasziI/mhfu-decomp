@@ -1,6 +1,7 @@
 /* unit_09AE0250: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE0250_lobby_task.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -11,7 +12,7 @@ typedef unsigned char u8;
 #define U16(p, o) (*(u16 *)((char *)(p) + (o)))
 #define SOUND(a, n) func_08883988(D_08A62D8C, a, n, 0, 0, 0, 0, 0, 0)
 #define HELP(n) (U16(D_089CBBEC, 0x5FC) = (n))
-#define SET(p) ((Set *)(D_089CC438 + p->set * 0x20 + 0x47D4))
+#define SET(p) ((Set *)((char *)D_089CC438 + p->set * 0x20 + 0x47D4))
 
 typedef struct {
     u8 lo : 4;
@@ -72,7 +73,7 @@ typedef struct {
 } Menu;
 
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern s32 D_08A62D8C;
 extern char *D_09B23690_lobby_task;
@@ -263,7 +264,7 @@ u16 func_09AE0250_lobby_task(Menu *p, u16 pad) {
                 SOUND(0, 0x14);
             } else {
                 id = func_09AEA760_lobby_task(p, p->part, p->v82);
-                p->num = func_088303E8(D_089CBBEC, D_089CC438 + id * 12 + 0x548, 0, 0);
+                p->num = func_088303E8(D_089CBBEC, (char *)D_089CC438 + id * 12 + 0x548, 0, 0);
                 if (p->v55 >= p->num) {
                     p->v55 = p->num - 1;
                 }

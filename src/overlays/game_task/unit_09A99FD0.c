@@ -15,7 +15,7 @@ typedef struct Pair {
 } Pair;
 
 extern Unk089CC438 *D_089CC438;
-extern Pair *func_08856884(char *, s32);
+extern Pair *func_08856884(Unk089CC438 *, s32);
 
 u16 func_09A99FD0_game_task(char *p)
 {
@@ -27,8 +27,8 @@ u16 func_09A99FD0_game_task(char *p)
     }
     ret = 0xFFFF;
     for (i = 0; i < 24; i++) {
-        if (func_08856884((char *)D_089CC438, i)->n != 0) {
-            switch (func_08856884((char *)D_089CC438, i)->id) {
+        if (func_08856884(D_089CC438, i)->n != 0) {
+            switch (func_08856884(D_089CC438, i)->id) {
             case 0x36C:
             case 0x36D:
             case 0x36A:
@@ -60,7 +60,7 @@ u16 func_09A99FD0_game_task(char *p)
             case 0x470:
             case 0x469:
             case 0x462:
-                ret = func_08856884((char *)D_089CC438, i)->id;
+                ret = func_08856884(D_089CC438, i)->id;
                 break;
             }
         }

@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A86C10_game_task.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -15,9 +15,9 @@ typedef unsigned long long u64;
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
-extern s32 func_08856E34(char *);
+extern s32 func_08856E34(Unk089CC438 *);
 extern u8 func_088D6A1C(char *, u8);
 extern u8 func_088DAE98(char *, s32);
 

@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -27,20 +27,20 @@ typedef struct {
     List list;
 } Obj;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C7C;
 extern char *D_089CBBEC;
 
-extern u16 func_0884FFB8(char *, u16);
-extern u16 func_0884FFCC(char *, u16);
-extern u8 func_0884FC74(char *, u8);
-extern void func_0884FFE0(char *, u16, s32);
-extern void func_08850010(char *, u16, u16);
-extern u16 func_0885028C(char *, u8, s32);
-extern u16 func_08850338(char *, u8, s32);
+extern u16 func_0884FFB8(Unk089CC438 *, u16);
+extern u16 func_0884FFCC(Unk089CC438 *, u16);
+extern u8 func_0884FC74(Unk089CC438 *, u8);
+extern void func_0884FFE0(Unk089CC438 *, u16, s32);
+extern void func_08850010(Unk089CC438 *, u16, u16);
+extern u16 func_0885028C(Unk089CC438 *, u8, s32);
+extern u16 func_08850338(Unk089CC438 *, u8, s32);
 extern char *func_0882FD68(char *, u8);
-extern float func_08850238(char *, u8, u16);
-extern void func_088585E8(char *, char *, s32, s32, s32);
+extern float func_08850238(Unk089CC438 *, u8, u16);
+extern void func_088585E8(Unk089CC438 *, char *, s32, s32, s32);
 
 static inline void List_init(List *l) {
     s32 k;

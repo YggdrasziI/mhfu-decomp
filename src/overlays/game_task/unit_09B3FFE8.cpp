@@ -109,7 +109,7 @@ extern u16 D_09CE4808[];
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 
-extern u8 func_0884FB38(char *, s32);
+extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern u8 func_08865CB8(VObj *, s32, s32);
 extern void func_09B320E0_game_task(VObj *p);
 extern s32 func_09AC9810_game_task(VObj *p);
@@ -624,7 +624,7 @@ extern "C" void func_09B3FFE8_game_task(VObj *p) {
 done:
     switch (D_089CC438->unk6AF12) {
     case 0x277F:
-        if ((p->b1E8 == 0x34 || p->b1E8 == 0x55) && func_0884FB38((char *)D_089CC438, 0x147) == 0 &&
+        if ((p->b1E8 == 0x34 || p->b1E8 == 0x55) && func_0884FB38(D_089CC438, 0x147) == 0 &&
             conv_id(p->h29A) == 4) {
             if (p->h29A == D_089CC438->unk6AF0E && D_089CC438->unk422 == 1 && p->b298 != 6) {
                 p->v88(6, 2, 1);
@@ -634,7 +634,7 @@ done:
         break;
     case 0x283E:
         if ((p->b1E8 == 0x33 || p->b1E8 == 0x54 || p->b1E8 == 0x3D) &&
-            func_0884FB38((char *)D_089CC438, 0x14A) == 0 && conv_id(p->h29A) == 0x61) {
+            func_0884FB38(D_089CC438, 0x14A) == 0 && conv_id(p->h29A) == 0x61) {
             if (p->h29A == D_089CC438->unk6AF0E && D_089CC438->unk422 == 1 && p->b298 != 6) {
                 p->v88(6, 3, 1);
             }
@@ -642,7 +642,7 @@ done:
         }
         break;
     case 0x290E:
-        if ((p->b1E8 == 0x35 || p->b1E8 == 0x59) && func_0884FB38((char *)D_089CC438, 0x156) == 0 &&
+        if ((p->b1E8 == 0x35 || p->b1E8 == 0x59) && func_0884FB38(D_089CC438, 0x156) == 0 &&
             conv_id(p->h29A) == 0x5A) {
             if (p->h29A == D_089CC438->unk6AF0E && D_089CC438->unk422 == 1 && p->b298 != 6) {
                 if (p->h4AE == 0) {

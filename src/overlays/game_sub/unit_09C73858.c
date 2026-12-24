@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C73858_game_sub.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 /* func_09C73858_game_sub (game_sub.ovl, ULES01213)
  *
@@ -45,7 +46,7 @@ typedef struct Obj {
     f32 scale;
 } Obj;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09C18FD0;
 extern char *func_08865F68(Ent *, s32);
 extern u8 func_09C57070_game_sub(u8);
@@ -183,7 +184,7 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
 }
 
 static inline u8 flag(void) {
-    return (*(u32 *)(D_089CC438 + 0x6AF14) & 1) != 0;
+    return (D_089CC438->unk6AF14 & 1) != 0;
 }
 
 void func_09C73858_game_sub(Obj *o, Ent *ent, s32 a, u8 kind) {

@@ -1,6 +1,7 @@
 /* unit_09B99A60: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B99A60_game_task.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 typedef unsigned char u8;
 typedef signed char s8;
@@ -58,8 +59,8 @@ typedef struct Obj {
 
 extern char *D_08A631A0;
 extern u16 func_088900C4(char *, s32);
-extern char *D_089CC438;
-extern f32 func_088526B4(char *);
+extern Unk089CC438 *D_089CC438;
+extern f32 func_088526B4(Unk089CC438 *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {

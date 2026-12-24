@@ -29,7 +29,7 @@ extern char *D_09B23690_lobby_task;
 
 extern s32 func_0881C45C(char *, u8 *, u16, u8);
 extern void func_0881C68C(char *, char *, u16, u8);
-extern u16 func_0884FB6C(char *);
+extern u16 func_0884FB6C(Unk089CC438 *);
 extern void func_08859C40(void *, char *);
 extern void func_08868778(char *, char *);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
@@ -51,7 +51,7 @@ static inline void destroy(char *g, char *p) {
 }
 
 extern "C" s32 func_09A60418_lobby_task(char *arg0) {
-    u16 pad = func_0884FB6C((char *)D_089CC438);
+    u16 pad = func_0884FB6C(D_089CC438);
     s16 sel;
     s32 changed;
     char *p;

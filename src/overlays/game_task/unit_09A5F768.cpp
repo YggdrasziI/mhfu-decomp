@@ -102,13 +102,13 @@ extern Rec10 D_09CE10A0[];
 
 extern void memset(void *, s32, s32);
 extern void func_088832B4(char *, s32, s32);
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_088B96D8(char *, s32, char *);
 extern void func_088A73A8(s32);
 extern u8 func_08870AEC(char *, u16, char *);
 extern void func_08869904(char *);
 extern void func_088DDBD8(char *, s32, u16, s32);
-extern s32 func_08856DA0(char *, u8);
+extern s32 func_08856DA0(Unk089CC438 *, u8);
 extern u16 func_0886B8DC(char *);
 extern void func_09CA6B20(void);
 extern s32 func_088DDF10(char *, s32);
@@ -162,7 +162,7 @@ void func_09A5F768_game_task(Task *o) {
         memset(D_08A62C7C + 0x684, 0, 0x88);
         func_088832B4(D_08A62D8C, 1, 0);
         if (D_089CC438->unk480 == 0) {
-            func_088B96D8(D_089CC434, 2, func_0885151C((char *)D_089CC438, D_089ACBFA));
+            func_088B96D8(D_089CC434, 2, func_0885151C(D_089CC438, D_089ACBFA));
             o->unk60 = 0;
         } else {
             func_088B96D8(D_089CC434, 2, (char *)D_089CC438 + 0x428);
@@ -202,7 +202,7 @@ void func_09A5F768_game_task(Task *o) {
         func_088DDBD8(p, 0xE, 0x17CC, 0);
         func_088DDBD8(p, 0xF, 0x17CD, 0);
         if (D_089CC438->unk480 == 0) {
-            if (func_08856DA0((char *)D_089CC438, 0x1E) != 0 || func_0886B8DC(D_08A62C7C) % 100 < 0x1E) {
+            if (func_08856DA0(D_089CC438, 0x1E) != 0 || func_0886B8DC(D_08A62C7C) % 100 < 0x1E) {
                 func_09CA6B20();
             }
         }
@@ -246,7 +246,7 @@ void func_09A5F768_game_task(Task *o) {
         break;
     case 9:
         if (D_089CC438->unk480 == 0) {
-            func_088B96D8(D_089CC434, 2, func_0885151C((char *)D_089CC438, D_089ACBF8));
+            func_088B96D8(D_089CC434, 2, func_0885151C(D_089CC438, D_089ACBF8));
         }
         func_08885E00(D_08A62D90);
         n = D_089CC438->unk6AF0E;

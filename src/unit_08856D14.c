@@ -2,11 +2,12 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef unsigned char u8;
 
-s32 func_08856D14(s32 arg0, u8 arg1) {
+s32 func_08856D14(Unk089CC438 *arg0, u8 arg1) {
     s32 r;
 
     switch (arg1) {

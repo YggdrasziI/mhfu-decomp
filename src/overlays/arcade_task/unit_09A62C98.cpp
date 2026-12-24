@@ -1,7 +1,7 @@
 /* unit_09A62C98: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A62C98_arcade_task.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -21,7 +21,7 @@ typedef void (C::*PMF)();
 
 extern "C" {
 extern char *D_089CC01C;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C6C;
 extern s32 D_08A62D8C;
 extern char *D_08A631A0;
@@ -47,12 +47,12 @@ extern void func_08823A50(char *);
 extern u8 func_08830728(char *, s8, s16, s16);
 extern void func_0884D790(char *, s16, s32);
 extern void func_0884FAC4(char *, s32);
-extern s32 func_0884FB38(char *, s32);
-extern u16 func_08850724(char *, u8, s16, s16);
-extern void func_08850FB8(char *);
-extern s32 func_08856E8C(char *);
-extern s32 func_08856F04(char *);
-extern u8 func_08856F7C(char *);
+extern s32 func_0884FB38(Unk089CC438 *, s32);
+extern u16 func_08850724(Unk089CC438 *, u8, s16, s16);
+extern void func_08850FB8(Unk089CC438 *);
+extern s32 func_08856E8C(Unk089CC438 *);
+extern s32 func_08856F04(Unk089CC438 *);
+extern u8 func_08856F7C(Unk089CC438 *);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern u16 func_088900C4(char *, s32);
 extern void func_09A6B390_arcade_task(char *);
@@ -243,13 +243,13 @@ extern "C" void func_09A62C98_arcade_task(char *arg0) {
                 *(s8 *)(arg0 + 0x8D) = 5;
                 switch (*(s32 *)(arg0 + 0xD8)) {
                 case 0:
-                    func_0884FAC4(D_089CC438, 0x2E);
+                    func_0884FAC4((char *)D_089CC438, 0x2E);
                     break;
                 case 1:
-                    func_0884FAC4(D_089CC438, 0x2F);
+                    func_0884FAC4((char *)D_089CC438, 0x2F);
                     break;
                 case 2:
-                    func_0884FAC4(D_089CC438, 0xD1);
+                    func_0884FAC4((char *)D_089CC438, 0xD1);
                     break;
                 }
                 *(u16 *)(arg0 + 0xDC) = D_089B7F7A;

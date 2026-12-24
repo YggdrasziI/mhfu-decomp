@@ -81,12 +81,12 @@ s16 func_0885D300(s32 arg0, char *arg1, u8 arg2, u8 arg3) {
     s32 i;
     Item *dst;
     Item *src;
-    char *g;
+    Unk089CC438 *g;
 
-    g = (char *)D_089CC438;
-    if ((s32)((*(s32 *)(g + 0x6AF14) & 4) != 0) == 1
-        || (s32)((*(s32 *)(g + 0x6AF14) & 8) != 0) == 1
-        || (s32)(*(u16 *)(arg1 + 0x1E6) == (u8)g[0x28]) == 0
+    g = D_089CC438;
+    if ((s32)((g->unk6AF14 & 4) != 0) == 1
+        || (s32)((g->unk6AF14 & 8) != 0) == 1
+        || (s32)(*(u16 *)(arg1 + 0x1E6) == (u8)((char *)g)[0x28]) == 0
         || arg3 == 1) {
         i = 0;
         dst = buf;
@@ -97,7 +97,7 @@ s16 func_0885D300(s32 arg0, char *arg1, u8 arg2, u8 arg3) {
             dst++;
         }
     } else {
-        src = (Item *)(g + 0x4C0);
+        src = (Item *)((char *)g + 0x4C0);
         COPY(&buf[0], &src[0]);
         COPY(&buf[2], &src[2]);
         COPY(&buf[3], &src[3]);

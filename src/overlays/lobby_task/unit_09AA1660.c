@@ -1,7 +1,7 @@
 /* unit_09AA1660: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA1660_lobby_task.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -23,14 +23,14 @@ typedef struct {
     Slots unk6;
 } Rec;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
-extern s16 func_08850EC4(char *);
+extern s16 func_08850EC4(Unk089CC438 *);
 
 /* Counts the owned records of one type and id, 999 at most. */
 s32 func_09AA1660_lobby_task(char *arg0, u16 arg1, u16 arg2) {
-    char *g = D_089CC438;
-    Rec *p = (Rec *)(g + 0x548);
+    Unk089CC438 *g = D_089CC438;
+    Rec *p = (Rec *)((char *)g + 0x548);
     s32 n = func_08850EC4(g);
     s32 count = 0;
     s32 i;

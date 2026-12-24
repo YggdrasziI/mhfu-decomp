@@ -12,7 +12,7 @@
  *   locals holding s16 values (no seh at the call).
  * - Two jump tables (jtbl_08930B60, jtbl_08930B44) built by the switches.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 #pragma opt_loop_invariants off
 
@@ -48,7 +48,7 @@ typedef struct {
 
 extern char *D_08A631A8;
 extern char D_08938478[];
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09B22D70;
 extern s32 D_09A44C5C;
 extern s32 D_09A4F068;
@@ -62,7 +62,7 @@ extern void func_088920A8(char *, s32, s32, char *, ...);
 extern void func_0882F4A4(char *, u16, u16, u16, u16, s32);
 extern void func_08831F3C(char *, u16, u16, u16, u16, u8, u8, u8);
 extern void func_0882D6F0(char *, u16, u16, u16, u16, s32, s32, s32);
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern char *func_09A7B790(s32, u16);
 extern char *func_09A63188(s32, u16);
 extern char *func_09A63198(s32, u16);

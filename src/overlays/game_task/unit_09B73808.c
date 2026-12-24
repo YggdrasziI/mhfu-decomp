@@ -6,6 +6,7 @@
  * Owns the jump table 0x09C0FD68 (42 words).
  * Names are hypotheses read from the code.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -100,7 +101,7 @@ typedef struct Node {
 
 extern s32 *D_089CC000;
 extern char *D_089CBBE4;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09A4F0D0;
 extern char *D_09D19760;
 extern Key *D_09C00708_game_task[];
@@ -400,7 +401,7 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
     Part *p;
     s8 id;
 
-    if (same_id(D_089CC438, o) == 0) {
+    if (same_id((char *)D_089CC438, o) == 0) {
         return;
     }
     mdl0 = (Mdl *)(D_09D19760 + 0x19040);

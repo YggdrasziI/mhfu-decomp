@@ -49,7 +49,7 @@ extern s32 D_08A62D8C;
 extern s32 D_09A4F0C4;
 
 extern char *func_088DCEBC(s32, s32);
-extern u8 func_0884FA5C(char *, s32);
+extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern void func_08812F64(char *, s32);
 extern u16 func_088900C4(char *, s32);
 extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
@@ -67,7 +67,7 @@ void func_09CBFA80_game_sub(Obj *o) {
     char *pl;
 
     pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-    if ((s32)((*(u32 *)((char *)D_089CC438 + 0x6AF14) & 1) != 0) == 0 && func_0884FA5C((char *)D_089CC438, 0) == 1) {
+    if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 0 && func_0884FA5C(D_089CC438, 0) == 1) {
         return;
     }
     switch (o->state) {

@@ -1,6 +1,7 @@
 /* unit_09A691C8: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A691C8_arcade_task.
  */
+#include "unk_game.h"
 
 /* Text panel of entry arg1; arg2 selects one of two text tables. */
 
@@ -12,7 +13,7 @@ typedef unsigned char u8;
 
 extern char *D_089CBBEC;
 extern char *D_08A631A8;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u16 D_089B7E94[];
 extern u16 D_089B7E9C;
 extern u16 D_089B7F62;
@@ -27,7 +28,7 @@ extern void func_0882E6F0(char *, u16, u16, u16, u8);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08891474(char *, s16, s16, char *, ...);
 extern void func_08827918(char *, s32, s32, char *, s32, s32);
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern char *func_09A6E348_arcade_task(char *, u16);
 extern void func_08890E38(char *, s8);
 extern int sprintf(char *, char *, ...);

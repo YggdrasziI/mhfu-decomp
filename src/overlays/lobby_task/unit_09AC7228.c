@@ -1,6 +1,7 @@
 /* unit_09AC7228: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AC7228_lobby_task.
  */
+#include "unk_game.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 typedef int s32;
@@ -14,7 +15,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_09CFB898;
 extern char *D_09D19760;
@@ -29,8 +30,8 @@ extern const struct { u16 v; char pad[14]; } D_09B08894_lobby_task[];
 extern u8 func_08864348(char *, s32, f32);
 extern u8 func_08864408(char *, s32, f32);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
-extern f32 func_088526B4(char *);
-extern f32 func_088526F8(char *);
+extern f32 func_088526B4(Unk089CC438 *);
+extern f32 func_088526F8(Unk089CC438 *);
 extern u32 func_088900C4(char *, s32);
 extern s32 func_09C1B6F0(char *, s32);
 extern s32 func_09C1B720(char *, s32);
@@ -127,7 +128,7 @@ void func_09AC7228_lobby_task(UnkObj_A *obj) {
             obj->unk1F8 = 0;
             obj->unk1FC = 0;
         }
-        (obj->unk1D5)++;
+        obj->unk1D5++;
     }
     switch (func_09C1B720(D_09CFB898, obj->unk1E6)) {
     case 0:
@@ -137,7 +138,7 @@ void func_09AC7228_lobby_task(UnkObj_A *obj) {
         if (obj->unk324 == 0x450) {
             if (!(obj->unkBC & 1)) {
                 func_09ABD108_lobby_task(obj, 0x451, 4, 0, 0);
-                (obj->unk1D6)++;
+                obj->unk1D6++;
             }
         } else {
             if ((u8)window(obj, 0.0f, 524.0f) == 1) {
@@ -158,7 +159,7 @@ void func_09AC7228_lobby_task(UnkObj_A *obj) {
             if (!(obj->unkBC & 1)) {
                 func_09ABD108_lobby_task(obj, 0x450, 4, 0, 0);
                 obj->unk4EE = 3;
-                (obj->unk1D6)--;
+                obj->unk1D6--;
             }
         }
         break;

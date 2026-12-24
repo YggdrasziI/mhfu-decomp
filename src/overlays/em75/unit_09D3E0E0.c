@@ -20,7 +20,7 @@ extern char D_09D54B98_em75[];
 extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);
 extern s32 func_09AD7708(char *p, unsigned short arg1);
-extern void func_08852618(s32 arg0, f32 t, char *k, f32 *out);
+extern void func_08852618(Unk089CC438 *arg0, f32 t, char *k, f32 *out);
 
 /* GE command 0x4A: texture U offset, as a 24-bit float. */
 static inline void ge_tex_offset_u(f32 u) {
@@ -39,7 +39,7 @@ static inline s32 is_flag20(char *p) {
 }
 
 #define FADE(ofs) \
-    func_08852618((s32)(char *)D_089CC438, (f32)(D_089CC438->unk1C % 96 + (ofs)), D_09D54B98_em75, &a)
+    func_08852618((Unk089CC438 *)((char *)D_089CC438), (f32)(D_089CC438->unk1C % 96 + (ofs)), D_09D54B98_em75, &a)
 #define SEL(y, n) if (is_flag20(p) == 0) e[8] = n; else e[8] = y
 
 void func_09D3E0E0_em75(char *p, s32 kind) {

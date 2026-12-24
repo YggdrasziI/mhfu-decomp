@@ -14,19 +14,19 @@ typedef int s32;
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern u8 func_0884FA5C(s32, s32);
-extern void func_088567C8(s32);
+extern u8 func_0884FA5C(Unk089CC438 *, s32);
+extern void func_088567C8(Unk089CC438 *);
 
 s32 func_0889615C(char *arg0) {
     if ((bool) (D_089CC438->unk6AF14 & 0x100) == 0) {
         return 1;
     }
-    if ((func_0884FA5C((s32) (char *)D_089CC438, 0) & 0xFF) == 1) {
+    if ((func_0884FA5C((Unk089CC438 *)((char *)D_089CC438), 0) & 0xFF) == 1) {
         return 1;
     }
     *(s8 *)(arg0 + 0x10FD) = 0;
     *(s8 *)(arg0 + 0x10FC) = 0;
-    func_088567C8((s32) (char *)D_089CC438);
+    func_088567C8((Unk089CC438 *)((char *)D_089CC438));
     *(s16 *)(arg0 + 0x1104) = 0;
     *(s8 *)(arg0 + 0x1106) = 8;
     *(s8 *)(arg0 + 0x1107) = 0;

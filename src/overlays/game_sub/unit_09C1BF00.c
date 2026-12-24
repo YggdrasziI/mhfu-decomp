@@ -1,6 +1,7 @@
 /* unit_09C1BF00: 0x09C1BF00-0x09C1BF80, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1BF00_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09C1BF00_game_sub: when a1 is below func_09C1B600_game_sub(a0),
  * copies the byte at D_089CC438 + 0x696FC + a1 * 0x70 to a0[2] and sets
@@ -11,7 +12,7 @@
 typedef int s32;
 typedef signed char s8;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 func_09C1B600_game_sub(s8 *);
 
 void func_09C1BF00_game_sub(s8 *a0, s32 a1)

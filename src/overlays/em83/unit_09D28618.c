@@ -1,6 +1,7 @@
 /* unit_09D28618: module em83 (ULES01213)
  * Bounds (hypothesis): one function, func_09D28618_em83.
  */
+#include "unk_game.h"
 #include "unk_objects.h"
 
 /* func_09D28618_em83: every fourth frame, effect 0x21 at the object's position
@@ -21,7 +22,7 @@ typedef struct Mtx {
     f32 m[16];
 } __attribute__((aligned(16))) Mtx;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern Vec D_09D2D180_em83;
 
 extern void func_09C7F568(Vec *pos, u8 kind, u8 a, f32 f, u8 b);
@@ -75,17 +76,17 @@ static inline void vec_add(Vec *a, Vec *b) {
 }
 
 void func_09D28618_em83(UnkObj_A *p, s32 kind) {
-    char *g = D_089CC438;
+    Unk089CC438 *g = D_089CC438;
     Vec pos;
     Vec off;
     Vec r;
     Mtx m;
     Vec ang;
 
-    if (p->unk29A != *(u16 *)(g + 0x6AF0E)) {
+    if (p->unk29A != g->unk6AF0E) {
         return;
     }
-    if (*(u16 *)(g + 0x1C) & 3) {
+    if (g->unk1C & 3) {
         return;
     }
     if (kind == 0 && p->unk204 < p->unk2A0 - 100.0f) {

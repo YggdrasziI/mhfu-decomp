@@ -1,6 +1,7 @@
 /* unit_09B8A748: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B8A748_game_task.
  */
+#include "unk_game.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 
@@ -92,7 +93,7 @@ typedef struct Obj {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s16 D_09C050E0_game_task[];
 extern char D_09C04F78_game_task[];
 extern char *D_09C121B0_game_task;
@@ -112,7 +113,7 @@ static inline u16 cur_id(char *g) {
     return *(u16 *)(g + 0x6AF0E);
 }
 
-#define IS_LOCAL(o) ((o)->id == cur_id(D_089CC438))
+#define IS_LOCAL(o) ((o)->id == cur_id((char *)D_089CC438))
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {

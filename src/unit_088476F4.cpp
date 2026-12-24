@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_088476F4 (ULES01213), C++: bool inline helpers keep the sltu/xor flag tests. */
 
@@ -13,23 +14,23 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s16 D_08A62C6C;
 extern char *D_08A62C7C;
 extern s32 D_08A62D8C;
 extern u8 D_0899D19B[][24];
 
-extern s16 func_0884FB6C(char *p);
+extern s16 func_0884FB6C(Unk089CC438 *p);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern int func_088966C0(char *, u16);
-extern s32 func_088568AC(char *, s32);
-extern s32 func_08856920(char *arg0, s32 arg1);
+extern s32 func_088568AC(Unk089CC438 *, s32);
+extern s32 func_08856920(Unk089CC438 *arg0, s32 arg1);
 extern s32 func_088D722C(char *arg0);
 extern void func_08847B74(char *, char *);
 }
 
 static inline bool is_own(char *obj) {
-    return *(u16 *)(obj + 0x1E6) == *(u8 *)(D_089CC438 + 0x28);
+    return *(u16 *)(obj + 0x1E6) == D_089CC438->unk28;
 }
 
 static inline bool slot_used(char *obj) {
@@ -45,7 +46,7 @@ extern "C" {
 void func_088476F4(char *arg0, char *arg1) {
     s16 pad;
     s16 btn;
-    char *g;
+    Unk089CC438 *g;
     s32 c;
     s32 r;
 
@@ -126,7 +127,7 @@ void func_088476F4(char *arg0, char *arg1) {
         if (*(u8 *)(arg1 + 0x55E) != 0) {
             return;
         }
-        if (func_088568AC(g, *(u16 *)(g + c * 4 + 0x390)) == 0) {
+        if (func_088568AC(g, *(u16 *)((char *)g + c * 4 + 0x390)) == 0) {
             if ((u8)func_088D722C(arg1) == 0) {
                 return;
             }

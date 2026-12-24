@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B3F160_game_task.
  * Owns the jump table jtbl_09C0EED0_game_task (10 words, cases 0 to 9).
  */
+#include "unk_game.h"
 
 /* func_09B3F160_game_task: steps the byte state at +0x1D5 (states 0 to 9);
  * sets the byte at +0x4B4 and the halfword at +0x35E to 5 on entry.
@@ -84,7 +85,7 @@ static inline void copy_vec(Vec *src, Vec *dst) {
 extern "C" {
 
 extern char *D_089CBBE4;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 void func_09AD8638_game_task(Obj *o);
 void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
@@ -94,7 +95,7 @@ void func_09AC8DE0_game_task(Obj *o, s32 *q);
 void func_09AD37F8_game_task(Obj *o, s16 n);
 void func_09AD23D0_game_task(Obj *o);
 u8 func_08864348(f32, char *, s32);
-u8 func_0884FB38(char *, s32);
+u8 func_0884FB38(Unk089CC438 *, s32);
 void func_09B31A10_game_task(Obj *o, s32 a1, s32 a2);
 
 void func_09B3F160_game_task(Obj *o) {

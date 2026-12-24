@@ -13,7 +13,7 @@
  * the D_089CC438 load). The slot index is an s32 holding (s16) (state - 2),
  * copied into an s16 for the calls (the original extends it again).
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -83,13 +83,13 @@ extern "C" {
 
 extern char *D_09A4F0D0;
 extern char *D_09A4F0C4;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 extern void func_088DDBD8(char *, s32, u16, s32);
 extern s32 func_088DDF10(char *, s32);
 extern s32 func_088DBBBC(char *, s32);
 extern VObj *func_088DB608(char *, s32);
-extern s32 func_0885187C(char *, s32, s32);
+extern s32 func_0885187C(Unk089CC438 *, s32, s32);
 extern void func_088D2C14(VObj *);
 
 s32 func_088C0E58(char *arg0) {
@@ -117,7 +117,7 @@ s32 func_088C0E58(char *arg0) {
         rec = *(char **)(arg0 + 0x94C) + k * 0x6B100;
         s = (Src *)(rec + 0x1000);
         if (*(u8 *)(rec + 0x1012) == 1) {
-            d = (Slot *)(D_089CC438 + k * 0x8C + 0x30);
+            d = (Slot *)((char *)D_089CC438 + k * 0x8C + 0x30);
             d->used = 1;
             di = &d->info;
             di->name[0] = s->name[0];
@@ -157,7 +157,7 @@ s32 func_088C0E58(char *arg0) {
                 (*(s32 *)(arg0 + 0x998))++;
             }
         } else {
-            ((Slot *)(D_089CC438 + k * 0x8C + 0x30))->used = 0;
+            ((Slot *)((char *)D_089CC438 + k * 0x8C + 0x30))->used = 0;
             (*(s32 *)(arg0 + 0x998))++;
         }
     }

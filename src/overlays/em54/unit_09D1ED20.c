@@ -4,6 +4,7 @@
  * scale from func_08852114, colour from func_088522CC, drawn by func_08861D7C.
  * Names are hypotheses read from the code.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -61,7 +62,7 @@ typedef struct Obj2 {
 
 extern u32 *D_089CC000;
 extern char *D_089CBBE4;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09D19760;
 extern char D_09D37590_em54[];
 extern char D_09D375C8_em54[];
@@ -70,8 +71,8 @@ extern char D_09D37608_em54[];
 extern char D_09D37620_em54[];
 extern char D_09D37648_em54[];
 
-extern void func_08852114(char *arg0, f32 t, char *k, Vec *out);
-extern void func_088522CC(char *arg0, char *p, s32 t, Col *out);
+extern void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
+extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, Col *out);
 extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
 extern void func_08861D7C(char *arg0, char *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
 extern s16 func_09D1ECB0_em54(Obj *);
@@ -132,7 +133,7 @@ void func_09D1ED20_em54(Obj *o, Obj2 *arg1) {
     mdl = D_09D19760 + 0x19040;
     pal = D_09D19760 + 0x19460;
     k = 1;
-    if (o->h18 != cur_id(D_089CC438)) {
+    if (o->h18 != cur_id((char *)D_089CC438)) {
         return;
     }
     switch (sub->state) {

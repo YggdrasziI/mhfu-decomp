@@ -3,7 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  * Speed setting (`#pragma optimize_for_size off`): needed to match.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 typedef short s16;
 typedef unsigned short u16;
@@ -20,10 +20,10 @@ typedef struct {
     u16 pad;
 } Ent;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 func_0886A30C(char *, s32);
 extern s32 func_0886F78C(char *);
-extern Pair *func_08856884(char *, s32);
+extern Pair *func_08856884(Unk089CC438 *, s32);
 extern u16 func_088D7904(s32, s32, s16);
 extern void func_0886C8AC(char *, s32);
 

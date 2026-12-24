@@ -44,18 +44,18 @@ static inline s32 rank(char *arg0) {
 void func_088727CC(char *arg0, char *arg1) {
     u8 idx;
     s32 k;
-    char *g;
+    Unk089CC438 *g;
     Ent *p;
     s16 t;
     s16 a;
 
     idx = func_0887276C(arg0, *(u8 *)(arg1 + 0x1E8));
-    g = (char *)D_089CC438;
+    g = D_089CC438;
     k = rank(arg0);
     if ((s32)((*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0) {
-        p = (Ent *)(g + k * 32 + idx * 4 + 0x6A54A);
+        p = (Ent *)((char *)g + k * 32 + idx * 4 + 0x6A54A);
     } else {
-        p = (Ent *)(g + 0x388);
+        p = (Ent *)((char *)g + 0x388);
     }
     if (p->a == 0) {
         p->a = D_089A818C[k][idx];

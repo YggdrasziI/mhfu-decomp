@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  * Speed setting (`#pragma optimize_for_size off`): needed to match.
  */
+#include "unk_game.h"
 
 /* func_088506A4: index of the first 12-byte entry whose flag byte is zero,
  * among the func_08850EC4() entries of the block at arg0 + 0x4A0;
@@ -24,10 +25,10 @@ typedef struct {
     Entry ent[1];
 } Block;
 
-extern s16 func_08850EC4(char *arg0);
+extern s16 func_08850EC4(Unk089CC438 *arg0);
 
-u16 func_088506A4(char *arg0) {
-    Block *p = (Block *)(arg0 + 0x4A0);
+u16 func_088506A4(Unk089CC438 *arg0) {
+    Block *p = (Block *)((char *)arg0 + 0x4A0);
     s16 n = func_08850EC4(arg0);
     s16 i;
 

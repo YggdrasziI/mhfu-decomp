@@ -51,7 +51,7 @@ static inline float vec_dot(Vec *a, Vec *b) {
     return r;
 }
 
-float func_088575C0(s32 arg0, Vec *arg1, Vec *arg2) {
+float func_088575C0(Unk089CC438 *arg0, Vec *arg1, Vec *arg2) {
     Vec a;
     Vec b;
     Vec dir;

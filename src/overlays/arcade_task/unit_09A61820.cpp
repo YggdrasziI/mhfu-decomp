@@ -69,7 +69,7 @@ extern void *memcpy(void *, const void *, u32);
 extern void func_08825DA8(char *);
 extern void func_0882C7B4(char *, u16, u16, s16, s16, s32, u8, u8, u8, s32, s32);
 extern void func_0884D790(char *, s16, s32);
-extern void func_08850FB8(char *);
+extern void func_08850FB8(Unk089CC438 *);
 extern u8 func_08870AEC(char *, u16, char *);
 extern void func_08870D30(char *);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
@@ -209,7 +209,7 @@ extern "C" void func_09A61820_arcade_task(char *arg0) {
         return;
     }
     S8(arg0, 0x8C) = S8(arg0, 0x8D);
-    func_08850FB8((char *)D_089CC438);
+    func_08850FB8(D_089CC438);
     switch (S8(arg0, 0x8C)) {
     case 0:
         S8(arg0, 0xA3) = 0;

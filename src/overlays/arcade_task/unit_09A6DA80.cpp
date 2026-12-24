@@ -44,8 +44,8 @@ extern char *D_09A1FDDC;
 extern char *D_09A44C60;
 extern char *D_09CFBC28;
 
-extern void func_08850FB8(char *);
-extern u16 func_0884FB6C(char *);
+extern void func_08850FB8(Unk089CC438 *);
+extern u16 func_0884FB6C(Unk089CC438 *);
 extern void func_08898948(char *);
 extern void func_088ADE7C(char *);
 extern s32 func_088ADEAC(char *);
@@ -70,8 +70,8 @@ extern "C" void func_09A6DA80_arcade_task(char *arg0) {
     u16 pad;
 
     *(s8 *)(arg0 + 0x8C) = *(s8 *)(arg0 + 0x8D);
-    func_08850FB8((char *)D_089CC438);
-    pad = func_0884FB6C((char *)D_089CC438);
+    func_08850FB8(D_089CC438);
+    pad = func_0884FB6C(D_089CC438);
     switch (*(s8 *)(arg0 + 0x8C)) {
     case 0:
         *(s8 *)(arg0 + 0x8D) = 1;

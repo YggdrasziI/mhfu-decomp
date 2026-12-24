@@ -1,6 +1,8 @@
 /* unit_09B84510: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B84510_game_task.
  */
+#include "unk_game.h"
+
 typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
@@ -25,7 +27,7 @@ typedef void (C::*PMF)();
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09C18FD0_game_task;
 extern F2 D_09C030D8_game_task;
 extern f32 D_09C030E0_game_task;
@@ -52,7 +54,7 @@ void func_09B84510_game_task(char *o) {
     case 3:
     case 7:
     default:
-        if (*(u16 *)(o + 0x18) == cur_id(D_089CC438)) {
+        if (*(u16 *)(o + 0x18) == cur_id((char *)D_089CC438)) {
             func_09C752D0((Vec *)(o + 0x40), 0x10, 2.0f);
             func_09B642D0_game_task(D_09C18FD0_game_task, *(s32 *)(o + 0x10), (Vec *)(o + 0x40), 0x29,
                                     *(u16 *)(o + 0x18), *(u8 *)(o + 0x8A));

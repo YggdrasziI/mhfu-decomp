@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_08855F98 (ULES01213): fills the five, five, three and three rows of
  * 16-bit slots at +0x6A240/+0x6A268/+0x6A290/+0x6A2C0 with weighted random
@@ -35,7 +36,7 @@ extern float D_0899CC00;
 extern float D_0899CC04;
 extern u16 func_088900C4(char *, s32);
 
-void func_08855F98(char *arg0) {
+void func_08855F98(Unk089CC438 *arg0) {
     s32 j;
     s32 *c3;
     Ent *e3;
@@ -70,19 +71,19 @@ void func_08855F98(char *arg0) {
     s32 i0;
     s32 i;
 
-    for (ci = 0, cp = arg0; ci < 5; ci++, cp += 8) {
+    for (ci = 0, cp = (char *)arg0; ci < 5; ci++, cp += 8) {
         *(s16 *)(cp + 0x6A240) = 0;
         *(s16 *)(cp + 0x6A242) = 0;
         *(s16 *)(cp + 0x6A244) = 0;
         *(s16 *)(cp + 0x6A246) = 0;
     }
-    for (ci = 0, cp1 = arg0; ci < 5; ci++, cp1 += 8) {
+    for (ci = 0, cp1 = (char *)arg0; ci < 5; ci++, cp1 += 8) {
         *(s16 *)(cp1 + 0x6A268) = 0;
         *(s16 *)(cp1 + 0x6A26A) = 0;
         *(s16 *)(cp1 + 0x6A26C) = 0;
         *(s16 *)(cp1 + 0x6A26E) = 0;
     }
-    for (ci = 0, cp2 = arg0; ci < 3; ci++, cp2 += 16) {
+    for (ci = 0, cp2 = (char *)arg0; ci < 3; ci++, cp2 += 16) {
         *(s16 *)(cp2 + 0x6A290) = 0;
         *(s16 *)(cp2 + 0x6A292) = 0;
         *(s16 *)(cp2 + 0x6A294) = 0;
@@ -92,7 +93,7 @@ void func_08855F98(char *arg0) {
         *(s16 *)(cp2 + 0x6A29C) = 0;
         *(s16 *)(cp2 + 0x6A29E) = 0;
     }
-    for (ci = 0, cp3 = arg0; ci < 3; ci++, cp3 += 12) {
+    for (ci = 0, cp3 = (char *)arg0; ci < 3; ci++, cp3 += 12) {
         *(s16 *)(cp3 + 0x6A2C0) = 0;
         *(s16 *)(cp3 + 0x6A2C2) = 0;
         *(s16 *)(cp3 + 0x6A2C4) = 0;
@@ -100,7 +101,7 @@ void func_08855F98(char *arg0) {
         *(s16 *)(cp3 + 0x6A2C8) = 0;
         *(s16 *)(cp3 + 0x6A2CA) = 0;
     }
-    for (i0 = 0, t = D_0899C51C, p0 = arg0; i0 < 5; i0++, t += 12, p0 += 8) {
+    for (i0 = 0, t = D_0899C51C, p0 = (char *)arg0; i0 < 5; i0++, t += 12, p0 += 8) {
         n = (func_088900C4(D_08A631A0, 1) & 1) + 3;
         j = 0;
         d0 = p0 + 0x6A240;
@@ -115,7 +116,7 @@ void func_08855F98(char *arg0) {
             d0 += 2;
         } while (j < n);
     }
-    for (i1 = 0, t1 = D_0899C60C, p1 = arg0; i1 < 5; i1++, t1 += 11, p1 += 8) {
+    for (i1 = 0, t1 = D_0899C60C, p1 = (char *)arg0; i1 < 5; i1++, t1 += 11, p1 += 8) {
         n = (func_088900C4(D_08A631A0, 1) & 1) + 3;
         j = 0;
         d1 = p1 + 0x6A268;
@@ -130,7 +131,7 @@ void func_08855F98(char *arg0) {
             d1 += 2;
         } while (j < n);
     }
-    for (i2 = 0, m2 = 3, t2 = D_0899C6E8, p2 = arg0; i2 < 3; i2++, m2 += 2, t2 += 7, p2 += 16) {
+    for (i2 = 0, m2 = 3, t2 = D_0899C6E8, p2 = (char *)arg0; i2 < 3; i2++, m2 += 2, t2 += 7, p2 += 16) {
         n = m2 + (func_088900C4(D_08A631A0, 1) & 1);
         j = 0;
         if (n > 0) {
@@ -150,7 +151,7 @@ void func_08855F98(char *arg0) {
     cnt.f[0] = D_0899CBFC;
     cnt.f[1] = D_0899CC00;
     cnt.f[2] = D_0899CC04;
-    for (c3 = cnt.v, i = 0, t3 = D_0899C73C, p3 = arg0; i < 3; i++, c3++, t3 += 3, p3 += 12) {
+    for (c3 = cnt.v, i = 0, t3 = D_0899C73C, p3 = (char *)arg0; i < 3; i++, c3++, t3 += 3, p3 += 12) {
         n = *c3 + (func_088900C4(D_08A631A0, 1) & 1);
         j = 0;
         if (n > 0) {
@@ -166,9 +167,9 @@ void func_08855F98(char *arg0) {
         }
     }
     if (func_088900C4(D_08A631A0, 1) & 1) {
-        *(s16 *)(arg0 + 0x6A2E4) = 0x43;
+        arg0->unk6A2E4 = 0x43;
     } else {
-        *(s16 *)(arg0 + 0x6A2E4) = 0;
+        arg0->unk6A2E4 = 0;
     }
-    arg0[0x6A23F] = ((u8)arg0[0x6A239] + 1) * 3;
+    ((char *)arg0)[0x6A23F] = ((u8)((char *)arg0)[0x6A239] + 1) * 3;
 }

@@ -24,7 +24,7 @@ extern char D_089B13A8[];
 extern char D_089B13C0[];
 extern char D_089B13E8[];
 
-extern u8 func_0884FA5C(char *, s32);
+extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern s32 func_0889695C(char *, char *);
 extern s32 func_08896A50(char *, s32, s32, s8);
 extern s32 func_08896AD4(char *);
@@ -36,7 +36,7 @@ s32 func_088966C0(char *arg0, u16 arg1) {
     if ((bool) (D_089CC438->unk6AF14 & 0x100) == 0) {
         return 0;
     }
-    if (func_0884FA5C((char *)D_089CC438, 0) == 1) {
+    if (func_0884FA5C(D_089CC438, 0) == 1) {
         return 0;
     }
     *(s8 *) (arg0 + 0x1113) = -1;

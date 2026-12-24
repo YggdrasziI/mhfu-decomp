@@ -1,6 +1,7 @@
 /* unit_09B6AAF0: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B6AAF0_game_task.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -47,15 +48,15 @@ typedef struct Obj {
 
 extern u32 *D_089CC000;
 extern char *D_089CBBE4;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09D19760;
 extern char D_09BFDF88_game_task[];
 extern char D_09BFDFB0_game_task[];
 extern char D_09BFDFD0_game_task[];
 extern char D_09BFDFF0_game_task[];
 extern s16 D_09BFE020_game_task[];
-extern void func_08852200(char *arg0, f32 t, char *k, Vec *out);
-extern void func_088522CC(char *arg0, char *p, s32 t, Col *out);
+extern void func_08852200(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
+extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, Col *out);
 extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
 extern void func_08861D7C(char *arg0, char *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
 
@@ -98,7 +99,7 @@ void func_09B6AAF0_game_task(char *o, char *arg1) {
     u16 k;
     s16 id;
 
-    if (is_cur(*(u16 *)(o + 0x18), D_089CC438) == 0) {
+    if (is_cur(*(u16 *)(o + 0x18), (char *)D_089CC438) == 0) {
         return;
     }
     mdl = D_09D19760 + 0x19040;

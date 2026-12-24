@@ -3,6 +3,8 @@
  * Moves the drawing part of the object 25 units behind it, against its
  * direction at +0xA0. Names are hypotheses read from the code.
  */
+#include "unk_game.h"
+
 typedef int s32;
 typedef short s16;
 typedef signed char s8;
@@ -45,7 +47,7 @@ typedef struct Obj {
     Sub sub;
 } Obj;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern void func_09C85948(Vec *, s32, s8, s8);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -87,7 +89,7 @@ void func_09B72960_game_task(Obj *o) {
     switch (o->sub.b1) {
     case 1:
         sub->h24++;
-        if (sub->h24 == 1 && o->h18 == cur_id(D_089CC438)) {
+        if (sub->h24 == 1 && o->h18 == cur_id((char *)D_089CC438)) {
             func_09C85948(&o->pos, 3, 0, 1);
         }
         break;

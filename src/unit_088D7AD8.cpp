@@ -39,7 +39,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Info D_0899D198[];
 
-extern Pair *func_08856884(char *, s32);
+extern Pair *func_08856884(Unk089CC438 *, s32);
 extern s32 func_088D7D6C(char *);
 
 static inline bool is_own(char *obj) {
@@ -96,8 +96,8 @@ u16 func_088D7AD8(char *arg0, u16 arg1, u8 arg2) {
     }
     for (i = 0; i < n; i++) {
         idx = arg1;
-        if (func_08856884((char *)D_089CC438, idx)->unk0 != 0 && func_08856884((char *)D_089CC438, idx)->unk2 > 0) {
-            id = func_08856884((char *)D_089CC438, idx)->unk0;
+        if (func_08856884(D_089CC438, idx)->unk0 != 0 && func_08856884(D_089CC438, idx)->unk2 > 0) {
+            id = func_08856884(D_089CC438, idx)->unk0;
             info = &D_0899D198[id];
             if (flag & info->unk1) {
                 if (flag == 4 && id == 0x80) {

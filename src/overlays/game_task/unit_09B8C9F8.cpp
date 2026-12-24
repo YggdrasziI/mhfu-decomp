@@ -6,6 +6,8 @@
  * compiler does only for static functions, and func_09B8C9F8_game_task calls both).
  * `#pragma optimize_for_size off` is set around the functions that need it.
  */
+#include "unk_game.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -113,7 +115,7 @@ extern F2 D_09C06170_game_task;
 extern f32 D_09C06178_game_task;
 extern F2 D_09C06180_game_task;
 extern f32 D_09C06188_game_task;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern F2 D_09C06190_game_task;
 extern f32 D_09C06198_game_task;
@@ -208,7 +210,7 @@ void func_09B8C9F8_game_task(char *o, char *part) {
     u32 ax;
     f32 x, y, z;
 
-    if (is_current(o, D_089CC438) != 0) {
+    if (is_current(o, (char *)D_089CC438) != 0) {
         g = D_09D19760;
         mdl = g + 0x19040;
         list = g + 0x19460;
@@ -752,7 +754,7 @@ void func_09B8DB10_game_task(V24 *arg0) {
         *(f32 *)(o + 0xB4) = -1.5f;
         *(f32 *)(o + 0xB8) = 0.0f;
         vec_copy((Vec *)(o + 0x40), (Vec *)(o + 0x50));
-        if (same_id(*(u16 *)(o + 0x18), D_089CC438) == 1) {
+        if (same_id(*(u16 *)(o + 0x18), (char *)D_089CC438) == 1) {
             func_08883B54(D_08A62D8C, 1, 0x96, 0, func_09B67BE8_game_task(o), 0, (Vec *)(o + 0x40), 3, 0, 0, 0);
         }
     }

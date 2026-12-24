@@ -96,7 +96,7 @@ extern u16 D_09CE4808[];
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 
-extern s32 func_0884FB38(char *, s32);
+extern s32 func_0884FB38(Unk089CC438 *, s32);
 extern void func_08865A9C(VObj *, s32);
 extern s32 func_09AC9810(VObj *p);
 extern void func_09AD3128(VObj *p);
@@ -496,13 +496,13 @@ extern "C" void func_09D1A318_em20(VObj *p) {
     if ((p->b1E8 == 6 || p->b1E8 == 0x26) && B(p, 0x5B2) >= 2) {
         func_09AD7F48(p, 1);
     }
-    if (D_089CC438->unk6AF12 == 0x277E && (u8)func_0884FB38((char *)D_089CC438, 0x143) == 0) {
+    if (D_089CC438->unk6AF12 == 0x277E && (u8)func_0884FB38(D_089CC438, 0x143) == 0) {
         if ((id = p->h29A, conv_id(p->h29A, id)) == 0x1A && id == D_089CC438->unk6AF0E) {
             if (D_089CC438->unk422 == 1 && p->b298 != 6) {
                 p->v88(6, 0, 1);
             }
         }
-    } else if (D_089CC438->unk6AF12 == 0x27E5 && (u8)func_0884FB38((char *)D_089CC438, 0x145) == 0) {
+    } else if (D_089CC438->unk6AF12 == 0x27E5 && (u8)func_0884FB38(D_089CC438, 0x145) == 0) {
         if ((id2 = p->h29A, conv_id(p->h29A, id2)) == 0x43 && id2 == D_089CC438->unk6AF0E) {
             if (D_089CC438->unk422 == 1 && p->b298 != 6) {
                 p->v88(6, 1, 1);

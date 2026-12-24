@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef short s16;
@@ -13,10 +13,10 @@ typedef struct {
     s16 b;
 } Pair;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 void func_088739A4(char *arg0) {
-    Pair *p = (Pair *)(D_089CC438 + 0x390);
+    Pair *p = (Pair *)((char *)D_089CC438 + 0x390);
     s32 i;
 
     for (i = 0; i < 32; i++) {

@@ -2,13 +2,13 @@
  *
  * Bounds (hypothesis): one function, func_09A627C8_game_task.
  */
-
+#include "unk_game.h"
 
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 void func_0883F270(char *arg0);
-void func_0885658C(char *arg0);
+void func_0885658C(Unk089CC438 *arg0);
 
 void func_09A627C8_game_task(int arg0) {
     func_0883F270(D_089CBBEC);

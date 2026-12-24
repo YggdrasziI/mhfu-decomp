@@ -1,6 +1,8 @@
 /* unit_09AA4570: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA4570_lobby_task.
  */
+#include "unk_game.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -55,7 +57,7 @@ typedef struct {
 } Shop;
 typedef struct { u16 id; s16 n; char pad[24]; } Cost;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C54;
 extern Cost D_08959F08[];
 
@@ -81,7 +83,7 @@ void func_09AA4570_lobby_task(Shop *o) {
     memset(&eq, 0, sizeof(eq));
     memset(o->items, 0, 0x4ED0);
     o->list = o->items;
-    eq = *(Equip *)(D_089CC438 + slot * 12 + 0x548);
+    eq = *(Equip *)((char *)D_089CC438 + slot * 12 + 0x548);
     n = 0;
     max = func_0885EF20(D_08A62C54, &eq);
     if (max != 0) {

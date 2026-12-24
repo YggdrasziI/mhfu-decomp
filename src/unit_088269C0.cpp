@@ -38,7 +38,7 @@ extern u8 func_088DA168(char *);
 extern u8 func_09A6F138(char *);
 extern u8 func_09A6F098(char *, s32);
 extern u8 func_09A6F310(char *, s32);
-extern u8 func_08852A44(char *);
+extern u8 func_08852A44(Unk089CC438 *);
 extern u16 func_09A6F390(char *, s16 *, char *);
 extern u8 func_09A6FC88(char *);
 extern u8 func_08869504(s32);
@@ -126,7 +126,7 @@ u8 func_088269C0(char *arg0, u16 arg1) {
     case 0x2C:
     case 0x2E:
     case 0x2D:
-        return func_08852A44((char *)D_089CC438);
+        return func_08852A44(D_089CC438);
     case 0x90:
     case 0x91:
     case 0x92:

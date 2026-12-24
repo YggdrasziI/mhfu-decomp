@@ -1,6 +1,7 @@
 /* unit_09A98288: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A98288_lobby_task.
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -72,7 +73,7 @@ extern const u16 D_09B063E4_lobby_task;
 extern const u16 D_09B063E6_lobby_task;
 extern const s32 D_09B063E8_lobby_task;
 extern char D_09B063F0_lobby_task[];
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern char *D_089CBBEC;
 extern u8 D_0899D198[][0x18];
@@ -82,13 +83,13 @@ extern void func_08890E08(char *, s8);
 extern void func_08825DA8(char *);
 extern void func_0883DF88(char *, s32, s32, s32, Ent *, s32);
 extern void func_0882FC50(char *, Box *, char *, s32);
-extern char *func_08851534(char *, u16);
+extern char *func_08851534(Unk089CC438 *, u16);
 extern void func_088920A8(char *, s16, s16, char *, ...);
 extern void func_0882E2C0(char *, u16, u16, u16, u16, u16, u8, s32);
 extern u8 func_088303A0(char *, u8);
 extern void func_08890E38(char *, s8);
 extern void func_08890DE8(char *, s8, u8);
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_08891474(char *, s16, s16, char *, ...);
 
 void func_09A98288_lobby_task(Talk *p, char *a1) {
@@ -126,7 +127,7 @@ void func_09A98288_lobby_task(Talk *p, char *a1) {
         total = p->ent[0].r2 + p->ent[0].r4;
         if (total > 0) {
             n = 1;
-            if (total >= ((Rec *)(D_089CC438 + 0x69700))[*(u16 *)(a1 + 0x1E6)].h10) {
+            if (total >= ((Rec *)((char *)D_089CC438 + 0x69700))[*(u16 *)(a1 + 0x1E6)].h10) {
                 color = 0x80808080;
             }
         }

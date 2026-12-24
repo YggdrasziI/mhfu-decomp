@@ -4,17 +4,18 @@
  *
  * C++: the code only matches when compiled as C++ (notes/COMPILER.md).
  */
+#include "unk_game.h"
 
 typedef unsigned int u32;
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C7C;
 extern char D_09B03F40[];
 
 char *func_088298E4(int arg0) {
-    if ((bool)(*(u32 *)(D_089CC438 + 0x6AF14) & 1) == true) {
+    if ((bool)(D_089CC438->unk6AF14 & 1) == true) {
         return D_09B03F40;
     }
     return *(char **)(D_08A62C7C + 0x68);

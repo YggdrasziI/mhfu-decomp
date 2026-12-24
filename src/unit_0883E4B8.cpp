@@ -7,7 +7,7 @@
  * are one `||` guard; the instructions left dead after each `b` (blocks
  * whose first instruction fills a branch-likely slot) come with it.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -68,7 +68,7 @@ extern u16 D_089AC602;
 extern u16 D_089AC84C;
 extern u16 D_089AC84E;
 extern u16 D_089AC9FE;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C50;
 extern char *D_08A631A8;
 extern u16 D_09B04E06;
@@ -82,8 +82,8 @@ extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
 extern void func_0882F9A8(char *, char *, char *, s32, s32, s32);
 extern void func_0882FA24(Box *, char *, char *, s16, s16);
 extern void func_0882FC50(char *, Frame *, char *, s32);
-extern char *func_0885151C(char *, u16);
-extern char *func_08851528(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
+extern char *func_08851528(Unk089CC438 *, u16);
 extern s32 func_0885C3DC(char *, u16);
 extern s32 func_08890E48(char *, char *);
 extern void func_088915B0(char *, s32, s16, s8, char *, ...);

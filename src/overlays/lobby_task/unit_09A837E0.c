@@ -1,6 +1,7 @@
 /* unit_09A837E0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A837E0_lobby_task.
  */
+#include "unk_game.h"
 
 /* Draws the lower window of the selected list entry: icon, name, description or detail page.
  */
@@ -30,7 +31,7 @@ typedef struct {
 extern char *D_089CBBEC;
 extern char *D_08A631A8;
 extern char *D_08A62C54;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u16 D_089AC864;
 extern s32 D_09B22D70_lobby_task;
 extern u16 D_09B04DD8_lobby_task;
@@ -49,8 +50,8 @@ extern void func_088920A8(char *, s16, s16, char *, ...);
 extern void func_08831338(char *, s16, s16, u16, u16, s32, s32, s32, u8);
 extern s32 func_0885C83C(char *, u8, u16);
 extern u8 func_088303A0(char *, s32);
-extern u16 func_088506A4(char *);
-extern char *func_0885151C(char *, u16);
+extern u16 func_088506A4(Unk089CC438 *);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_0882A9DC(char *, u16, u16, s32);
 extern void func_08838458(char *, u16, u16, u16, u16);
 extern void func_08825EE8(char *, char *, char *, s16, s16, s32, s32);

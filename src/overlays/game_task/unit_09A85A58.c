@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A85A58_game_task.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -21,8 +21,8 @@ typedef struct Obj {
     u8 unk15CB;
 } Obj;
 
-extern char *D_089CC438;
-extern u8 func_0884FA5C(char *, s32);
+extern Unk089CC438 *D_089CC438;
+extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern void func_09A86FF0_game_task(Obj *);
 extern void func_09A85BD8_game_task(Obj *);
 extern void func_09A85C98_game_task(Obj *);

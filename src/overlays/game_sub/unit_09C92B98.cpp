@@ -86,8 +86,8 @@ extern char *D_09D19760_game_sub;
 
 extern void func_08862DAC(char *, u16, u8);
 extern void func_08865F24(Owner *, Vec *, s16);
-extern f32 func_088526F8(char *);
-extern f32 func_088526B4(char *);
+extern f32 func_088526F8(Unk089CC438 *);
+extern f32 func_088526B4(Unk089CC438 *);
 extern char *func_09C336F0_game_sub(char *p, u8 count, u8 val, u8 mode);
 extern void func_09C56DF8_game_sub(char *p, Obj *v);
 
@@ -150,9 +150,9 @@ void func_09C92B98_game_sub(Obj *o) {
     vec_copy(&o->pos, &o->v80);
     o->h3A = o->owner->w1F4;
     o->h62 = 0;
-    o->v70.x = func_088526F8((char *)D_089CC438);
-    o->v70.y = 2.0f + 2.0f * func_088526B4((char *)D_089CC438);
-    o->v70.z = 30.0f + 2.0f * func_088526B4((char *)D_089CC438);
+    o->v70.x = func_088526F8(D_089CC438);
+    o->v70.y = 2.0f + 2.0f * func_088526B4(D_089CC438);
+    o->v70.z = 30.0f + 2.0f * func_088526B4(D_089CC438);
     o->f94 = -2.0f;
     if (o->kind != 1) {
         o->f98 = 1.0f;

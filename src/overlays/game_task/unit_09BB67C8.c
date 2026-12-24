@@ -1,6 +1,7 @@
 /* unit_09BB67C8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BB67C8_game_task.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -14,7 +15,7 @@ typedef unsigned short u16;
 #define U32(p, o) (*(u32 *)((p) + (o)))
 #define S32(p, o) (*(s32 *)((p) + (o)))
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern void func_09A67778_game_task(char *, u16, s32, s32);
 extern s32 func_09AA5EB0_game_task(char *);
 extern u8 func_08865CB8(char *, s32, s32);

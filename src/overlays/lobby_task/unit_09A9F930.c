@@ -16,7 +16,7 @@ extern char *D_08A62C50;
 extern s32 D_09A4F0C4;
 
 extern u8 func_08830728(char *, s8, s16, s16);
-extern u16 func_08853ABC(char *, u16, u16, u16);
+extern u16 func_08853ABC(Unk089CC438 *, u16, u16, u16);
 extern u16 func_0885ACA8(char *, u16, s16);
 extern void func_088D893C(s32);
 extern s32 func_088DCEBC(s32, s32);
@@ -37,6 +37,6 @@ void func_09A9F930_lobby_task(char *arg0, u16 arg1, s32 arg2, s32 arg3) {
     }
     if (arg2 > 0) {
         func_09A7B178_lobby_task(arg0, 0x14);
-        func_08853ABC((char *)D_089CC438, arg1, arg2, 0xFFFF);
+        func_08853ABC(D_089CC438, arg1, arg2, 0xFFFF);
     }
 }

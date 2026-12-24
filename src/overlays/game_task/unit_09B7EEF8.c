@@ -39,8 +39,8 @@ extern s32 func_08866284(char *);
 extern s32 func_09ACB3E0_game_task(char *, s32, s32, s32, s32, Vec *, s32);
 
 static inline s32 is_own(char *self) {
-    char *g = (char *)D_089CC438;
-    return *(u16 *)(self + 0x18) == *(u16 *)(g + 0x6AF0E);
+    Unk089CC438 *g = D_089CC438;
+    return *(u16 *)(self + 0x18) == g->unk6AF0E;
 }
 
 static inline void play(char *o, s32 id, s32 a4, Vec *pos, s32 a6) {

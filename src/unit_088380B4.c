@@ -6,6 +6,7 @@
  * .data: the initializers of the two local char[4] arrays (UTF-8 full-width
  * parentheses).
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef signed char s8;
@@ -15,7 +16,7 @@ typedef unsigned short u16;
 
 extern char *D_08A62C50;
 extern char *D_08A631A8;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u16 D_0893B2A0;
 extern u16 D_0893B2A2;
 extern s16 D_0893B2A4;
@@ -34,7 +35,7 @@ extern void func_0882E2C0(char *, u16, u16, u16, u16, u16, u8, s32);
 extern void func_08890E38(char *, s8);
 extern void func_08890DFC(char *, s16, s16);
 extern void func_08892004(char *, char *, ...);
-extern char *func_08851528(char *, u16);
+extern char *func_08851528(Unk089CC438 *, u16);
 
 void func_088380B4(char *arg0, s16 x, s16 y, s16 id, s16 max) {
     char open[4] = "\xEF\xBC\x88";

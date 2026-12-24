@@ -4,6 +4,7 @@
  * Owns its jump tables jtbl_09CFB310_game_sub (10 words),
  * jtbl_09CFB338_game_sub (6 words) and jtbl_09CFB350_game_sub (18 words).
  */
+#include "unk_game.h"
 
 /* func_09CB2518_game_sub (game_sub.ovl, ULES01213)
  *
@@ -89,11 +90,11 @@ typedef struct Obj2 {
 
 extern s32 *D_089CC000;
 extern char *D_089CBBE4;
-extern s32 D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09D19760_game_sub;
 extern s16 *D_09CF7FC0_game_sub[];
 
-extern void func_08852740(s32, Mtx *, V3 *);
+extern void func_08852740(Unk089CC438 *, Mtx *, V3 *);
 extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
 extern void func_08861D7C(char *arg0, char *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
 extern void func_09C34320_game_sub(char *unused, Col *out);

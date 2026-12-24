@@ -13,6 +13,7 @@
  * goes through a local; h36 += (s32)h38 for the load order.
  * Structure and member names are hypotheses read from the code.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -134,7 +135,7 @@ static inline bool is_clear(Obj *o) {
 }
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
 extern s16 D_09CEC118_game_sub[];
 extern s16 D_09CEC130_game_sub[];
@@ -144,8 +145,8 @@ extern s16 D_09CEC178_game_sub[];
 extern s16 *D_09CEC190_game_sub[];
 extern char *D_09CEC0A8_game_sub[];
 
-extern void func_08852114(char *arg0, char *k, Vec *out, f32 t);
-extern void func_08852618(char *arg0, char *k, f32 *out, f32 t);
+extern void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
+extern void func_08852618(Unk089CC438 *arg0, char *k, f32 *out, f32 t);
 extern void func_08865F24(char *arg0, Vec *arg1, s16 arg2);
 extern u8 func_09C7AD80_game_sub(Obj *o, Ent *e);
 extern s32 func_09C7AE40_game_sub(Obj *o);

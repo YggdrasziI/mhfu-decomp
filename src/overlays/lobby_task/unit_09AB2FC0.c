@@ -1,6 +1,7 @@
 /* unit_09AB2FC0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB2FC0_lobby_task.
  */
+#include "unk_game.h"
 #include "unk_objects.h"
 
 typedef unsigned char u8;
@@ -48,7 +49,7 @@ typedef struct Stock {
     Ent28 e[1];   /* 0xB4 */
 } Stock;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 *D_09CFBBF0;
 extern char *D_089CBBEC;
 extern char *D_08A62D90;
@@ -59,13 +60,13 @@ extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_09AAF0B0_lobby_task(UnkObj_A *, s32, s32, s32);
 extern u8 func_08864348(char *, s32, f32);
 extern void func_08885E3C(char *, s16);
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern u8 func_088307BC(char *, char *);
 extern void func_09A78AD8_lobby_task(char *);
 
 /* Checks a stock entry at the key frame: message when it is empty, else opens its menu. */
 void func_09AB2FC0_lobby_task(UnkObj_A *o) {
-    Stock *s = (Stock *)(D_089CC438 + 0x6A238);
+    Stock *s = (Stock *)((char *)D_089CC438 + 0x6A238);
 
     switch (o->unk1D5) {
     case 0:

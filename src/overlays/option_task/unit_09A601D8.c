@@ -17,7 +17,7 @@ extern u16 D_089ACF80[];
 extern u16 D_089ACF98;
 extern char D_09A60C98_option_task[];
 extern void func_0882DCA0(char *, s32, s32, s32, s32, s32);
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_088920A8(char *, s16, s16, char *, ...);
 
 void func_09A601D8_option_task(char *arg0) {
@@ -32,9 +32,9 @@ void func_09A601D8_option_task(char *arg0) {
             k = 11;
         }
         func_088920A8(D_08A631A8, 0x17, 0xD0, D_09A60C98_option_task,
-                      func_0885151C((char *)D_089CC438, D_089ACF80[k]));
+                      func_0885151C(D_089CC438, D_089ACF80[k]));
     } else {
         func_088920A8(D_08A631A8, 0x17, 0xD0, D_09A60C98_option_task,
-                      func_0885151C((char *)D_089CC438, D_089ACF98));
+                      func_0885151C(D_089CC438, D_089ACF98));
     }
 }

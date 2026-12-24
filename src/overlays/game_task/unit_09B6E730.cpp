@@ -1,6 +1,8 @@
 /* unit_09B6E730: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B6E730_game_task.
  */
+#include "unk_game.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -42,7 +44,7 @@ extern "C" {
 extern Row D_09BFE6E0_game_task[];
 extern Rec D_09BFED48_game_task[];
 extern char *D_09C121B0_game_task;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern F2 D_09BFEE98_game_task;
 extern f32 D_09BFEEA0_game_task;
@@ -198,7 +200,7 @@ static inline void hit_step(char *o, char *e) {
     switch (*(u8 *)(e + 0x26)) {
     case 0:
         *(u8 *)(e + 0x26) += 1;
-        if (*(u8 *)(o + 0xE0) == 0 && *(u16 *)(o + 0x18) == cur_id(D_089CC438)) {
+        if (*(u8 *)(o + 0xE0) == 0 && *(u16 *)(o + 0x18) == cur_id((char *)D_089CC438)) {
             func_09C859A8((Vec *)(o + 0x40), (s32 *)(o + 0x90), (Vec *)(o + 0x50), 4, 0);
         }
         break;

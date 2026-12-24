@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -18,7 +18,7 @@ typedef struct {
 
 extern s32 D_09A0B540;
 extern s32 D_08A631A0;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u8 D_0899D198[][24];
 extern s32 func_08898694(s32, s32, s32);
 extern void func_08898748(s32, s32);
@@ -75,7 +75,7 @@ void func_08873A0C(char *arg0) {
     if (count > 8) {
         count = 8;
     }
-    out = (Entry *)(D_089CC438 + 0x390);
+    out = (Entry *)((char *)D_089CC438 + 0x390);
     for (k = 0; k < count; k++) {
         out->id = buf[k];
         out->flag = 1;

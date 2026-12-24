@@ -4,6 +4,7 @@
  * unit_08857C18. Its jump table (0x089313F0-0x0893142C) is linked from this
  * unit.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef unsigned short u16;
@@ -13,8 +14,8 @@ typedef struct {
     u16 unk18;
 } Unk4A0;
 
-s32 func_08857A80(char *arg0, u16 arg1) {
-    Unk4A0 *p = (Unk4A0 *)(arg0 + 0x4A0);
+s32 func_08857A80(Unk089CC438 *arg0, u16 arg1) {
+    Unk4A0 *p = (Unk4A0 *)((char *)arg0 + 0x4A0);
 
     switch (arg1) {
     default:

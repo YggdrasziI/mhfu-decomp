@@ -1,6 +1,7 @@
 /* unit_09AD1E40: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AD1E40_lobby_task.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -36,7 +37,7 @@ typedef struct Slot {
 } Slot;
 
 extern char *D_09CFB898;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 
 void func_09AD1E40_lobby_task(char *self, s32 mode) {
@@ -51,7 +52,7 @@ void func_09AD1E40_lobby_task(char *self, s32 mode) {
         U8(0x4EE) = 0;
         F32(0x200) = 65.0f * U16(0x1E6) + 4900.0f;
         func_09C1B7B0(D_09CFB898, U16(0x1E6), 1);
-        if (((Slot *)(D_089CC438 + 0x696FC))[U16(0x1E6)].state == 3) {
+        if (((Slot *)((char *)D_089CC438 + 0x696FC))[U16(0x1E6)].state == 3) {
             U8(0x4FB) = 1;
             F32(0x204) = 90.0f;
             F32(0x208) = 4940.0f;

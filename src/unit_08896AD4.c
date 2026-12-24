@@ -2,12 +2,13 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef unsigned char u8;
 
-extern char *D_089CC438;
-extern u8 func_0884FB38(char *, s32);
+extern Unk089CC438 *D_089CC438;
+extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern void func_0884FAC4(char *, s32);
 
 s32 func_08896AD4(char *arg0) {
@@ -16,22 +17,22 @@ s32 func_08896AD4(char *arg0) {
         if (func_0884FB38(D_089CC438, 0x66) == 1) {
             break;
         }
-        func_0884FAC4(D_089CC438, 0x66);
+        func_0884FAC4((char *)D_089CC438, 0x66);
         *(u8 *)(arg0 + 0x1113) = 2;
         return 1;
     case 7:
         if (func_0884FB38(D_089CC438, 0x87) == 1) {
             break;
         }
-        func_0884FAC4(D_089CC438, 0x87);
-        func_0884FAC4(D_089CC438, 0x88);
-        func_0884FAC4(D_089CC438, 0x89);
-        func_0884FAC4(D_089CC438, 0x8A);
-        func_0884FAC4(D_089CC438, 0x8B);
-        func_0884FAC4(D_089CC438, 0x8C);
-        func_0884FAC4(D_089CC438, 0x8D);
-        func_0884FAC4(D_089CC438, 0x8E);
-        func_0884FAC4(D_089CC438, 0x8F);
+        func_0884FAC4((char *)D_089CC438, 0x87);
+        func_0884FAC4((char *)D_089CC438, 0x88);
+        func_0884FAC4((char *)D_089CC438, 0x89);
+        func_0884FAC4((char *)D_089CC438, 0x8A);
+        func_0884FAC4((char *)D_089CC438, 0x8B);
+        func_0884FAC4((char *)D_089CC438, 0x8C);
+        func_0884FAC4((char *)D_089CC438, 0x8D);
+        func_0884FAC4((char *)D_089CC438, 0x8E);
+        func_0884FAC4((char *)D_089CC438, 0x8F);
         *(u8 *)(arg0 + 0x1113) = 1;
         return 1;
     }

@@ -1,7 +1,7 @@
 /* unit_09C21D28: 0x09C21D28-0x09C222D0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C21D28_game_sub.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 /* func_09C21D28_game_sub: input state machine on the byte at +0x152 (pad
  * word from func_0884FB6C). State 0 moves a cursor, state 1 confirms, and
@@ -19,14 +19,14 @@ typedef int s32;
 typedef unsigned int u32;
 typedef unsigned long long u64;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern s32 D_08A62D8C;
 extern s32 D_09B22D70;
 extern u8 D_09CD0258_game_sub[][6];
 extern u8 D_09CD0110_game_sub[];
 
-extern u16 func_0884FB6C(char *);
+extern u16 func_0884FB6C(Unk089CC438 *);
 extern u8 func_09C25E70_game_sub(char *, u64);
 extern s32 func_0881C2E4(char *, u8 *, u16, s32);
 extern s32 func_0881C398(char *, u8 *, u16, u8);

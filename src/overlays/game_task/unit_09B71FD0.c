@@ -1,6 +1,8 @@
 /* unit_09B71FD0: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B71FD0_game_task.
  */
+#include "unk_game.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -26,7 +28,7 @@ typedef struct Row {
 
 extern Row D_09BFE6E0_game_task[];
 extern u16 D_09BFED40_game_task[];
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern void func_09C859A8(Vec *, s32 *, Vec *, s32, s32);
 extern void func_09B72898_game_task(char *);
 extern void func_09B72960_game_task(char *);
@@ -43,7 +45,7 @@ void func_09B71FD0_game_task(char *o) {
     case 0:
         if (*(s16 *)(o + 0xC2) > D_09BFED40_game_task[row->b3] || *(u8 *)(o + 0x8A) > 0) {
             *(u8 *)(e + 0x26) += 1;
-            if (*(u8 *)(o + 0xE0) == 0 && *(u16 *)(o + 0x18) == cur_id(D_089CC438)) {
+            if (*(u8 *)(o + 0xE0) == 0 && *(u16 *)(o + 0x18) == cur_id((char *)D_089CC438)) {
                 func_09C859A8((Vec *)(o + 0x40), (s32 *)(o + 0x90), (Vec *)(o + 0x50), 4, 0);
             }
         }

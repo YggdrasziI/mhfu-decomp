@@ -20,7 +20,7 @@
  * D_089B4E12, D_089B4E16+0x2 / +0x4 for D_089B4E18 / D_089B4E1A, and the ids
  * initializer @N for D_089B4E28 (0x14 bytes).
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -38,7 +38,7 @@ typedef struct {
 } Layout;
 
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern char *D_08A62C54;
 extern const Layout D_089B4E10[];
@@ -53,14 +53,14 @@ extern u16 D_089AC8E0;
 extern u16 D_089AC8E2;
 
 extern void func_08831338(char *, s16, s32, u16, u16, s32, s32, s32, u8);
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern char *func_0885C968(char *, u8, u16);
 extern void func_088920A8(char *, s16, s16, char *, ...);
-extern char *func_08851598(char *, u16);
-extern char *func_088515C4(char *, u16);
-extern char *func_088515F0(char *, u16);
-extern char *func_0885161C(char *, u16);
-extern char *func_08851648(char *, u16);
+extern char *func_08851598(Unk089CC438 *, u16);
+extern char *func_088515C4(Unk089CC438 *, u16);
+extern char *func_088515F0(Unk089CC438 *, u16);
+extern char *func_0885161C(Unk089CC438 *, u16);
+extern char *func_08851648(Unk089CC438 *, u16);
 
 void func_088C05FC(char *arg0, char *arg1, s32 arg2) {
     s32 i;

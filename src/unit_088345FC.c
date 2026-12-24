@@ -11,7 +11,7 @@ typedef int s32;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A631A8;
 extern void func_08825DA8(char *);
-extern void func_088392F4(char *, char *);
+extern void func_088392F4(char *, Unk089CC438 *);
 extern void func_08890E08(s32, s8);
 
 void func_088345FC(char *arg0) {
@@ -19,6 +19,6 @@ void func_088345FC(char *arg0) {
     func_08890E08(D_08A631A8, 0);
     func_08825DA8(arg0);
     if (D_089CC438->unk6AF0E == 0xD) {
-        func_088392F4(arg0, (char *)D_089CC438);
+        func_088392F4(arg0, D_089CC438);
     }
 }

@@ -28,7 +28,7 @@ extern void func_088B87B0(char *, u8);
 extern void func_088707D4(char *, u8 *);
 extern char *func_088DCEBC(s32, u8);
 extern s32 func_0886C59C(char *, char *, s32, s16);
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern u8 func_088307BC(char *, char *);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_0886E130(char *, s32, s32);
@@ -116,7 +116,7 @@ void func_088702F0(char *arg0, s32 arg1, u8 *arg2) {
     case 14:
         if (*(s8 *)(arg0 + 0x12D) != 0) {
             *(s8 *)(arg0 + 0x12D) = 0;
-            func_088307BC(D_089CBBEC, func_0885151C((char *)D_089CC438, D_089AC5B2));
+            func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089AC5B2));
             func_08883988(D_08A62D8C, 1, 0x77, 0, 0, 0, 0, 0, 0);
         }
         break;

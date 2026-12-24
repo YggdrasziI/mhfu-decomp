@@ -93,13 +93,13 @@ extern u16 D_089B811C;
 extern u16 D_089ACBFA;
 
 extern void *memset(void *, s32, u32);
-extern void func_08850FB8(char *);
+extern void func_08850FB8(Unk089CC438 *);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_0884D790(char *, s16, s32);
 extern void func_0884D754(char *, s16, s8, s32);
 extern void func_08882B68(s32, s32);
 extern s32 strcpy(char *, char *);
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_088B871C(V38 *);
 extern void func_088B96D8(V38 *, s32, char *);
 extern char *func_088DCEBC(s32, s32);
@@ -179,7 +179,7 @@ extern "C" void func_09A65150_arcade_task(Task *arg0) {
         return;
     }
     o->step = o->next;
-    func_08850FB8((char *)D_089CC438);
+    func_08850FB8(D_089CC438);
     ev = (u32 *)(D_09A0B544 + 0x12C4);
     if (has_event(ev)) {
         *ev &= ~0x400;
@@ -352,7 +352,7 @@ extern "C" void func_09A65150_arcade_task(Task *arg0) {
             D_089CC438->unk47C = 0;
             strcpy((char *)D_089CC438 + 0x428, func_09A6DFE0_arcade_task(o, o->h9E, 0));
             func_088B96D8(D_089CC434, 0, 0);
-            func_088B96D8(D_089CC434, 2, func_0885151C((char *)D_089CC438, D_089ACBFA));
+            func_088B96D8(D_089CC434, 2, func_0885151C(D_089CC438, D_089ACBFA));
             func_0884D754(D_089CC01C, 1, 0, 0);
             o->next = 5;
         }

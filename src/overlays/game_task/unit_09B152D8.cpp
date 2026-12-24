@@ -91,7 +91,7 @@ extern Unk089CC438 *D_089CC438;
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 
-extern s32 func_0884FB38(char *, s32);
+extern s32 func_0884FB38(Unk089CC438 *, s32);
 extern s32 func_09AC76C8_game_task(VObj *p, char *other);
 extern s32 func_09AC9640_game_task(VObj *p, u8 flag);
 extern s32 func_09AC9810_game_task(VObj *p);
@@ -316,7 +316,7 @@ extern "C" void func_09B152D8_game_task(VObj *p) {
         break;
     }
     if (D_089CC438->unk6AF12 == 0x277D && p->b1E8 == 0x1B &&
-        (u8)func_0884FB38((char *)D_089CC438, 0x141) == 0) {
+        (u8)func_0884FB38(D_089CC438, 0x141) == 0) {
         if (conv_id(p->h29A) == 0x75) {
             id = p->h29A;
             if (id == D_089CC438->unk6AF0E && D_089CC438->unk422 == 1 && p->b298 != 6) {
@@ -326,7 +326,7 @@ extern "C" void func_09B152D8_game_task(VObj *p) {
         goto skip;
     }
     if (D_089CC438->unk6AF12 == 0x2778 && p->b1E8 == 0x4D &&
-        (u8)func_0884FB38((char *)D_089CC438, 0x142) == 0) {
+        (u8)func_0884FB38(D_089CC438, 0x142) == 0) {
         if (conv_id(p->h29A) == 0x64) {
             id = p->h29A;
             if (id == D_089CC438->unk6AF0E && D_089CC438->unk422 == 1 && p->b298 != 6) {

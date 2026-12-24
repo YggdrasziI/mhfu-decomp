@@ -28,8 +28,8 @@ extern char *D_089CBBEC;
 extern s32 D_09B22D70;
 extern s32 __ptmf_test(f32 *);
 extern void func_09A7BA50(s32, s32);
-extern u8 func_08855278(char *, s32);
-extern void func_088551F0(char *, s32);
+extern u8 func_08855278(Unk089CC438 *, s32);
+extern void func_088551F0(Unk089CC438 *, s32);
 extern s32 memcmp(void *, void *, s32);
 extern u8 func_08830728(char *, s8, s16, s16);
 extern s32 func_09C1FDF0_game_sub(char *);
@@ -46,21 +46,21 @@ void func_09C1F918_game_sub(char *arg0) {
         *(u8 *)(arg0 + 0x150) = 1;
         *(u8 *)(arg0 + 0x151) = 0;
         func_09A7BA50(D_09B22D70, 9);
-        if (!func_08855278((char *)D_089CC438, 0x2B)) {
+        if (!func_08855278(D_089CC438, 0x2B)) {
             i = 0;
             do {
                 e = (char *)D_089CC438 + i * 0x70 + 0x69BEC;
                 if (*(s8 *)e != 0
                     && *(u32 *)(e + 0x3C) + ((u64)*(u32 *)(e + 0x40) << 32) == 0xFFFFFFFFFULL
                     && memcmp((char *)D_089CC438 + 0x67758, e + 0x4E, 0x12) == 0) {
-                    func_088551F0((char *)D_089CC438, 0x2B);
+                    func_088551F0(D_089CC438, 0x2B);
                     func_08830728(D_089CBBEC, 7, 0x2B, 0);
                     break;
                 }
                 i++;
             } while (i < 13);
         }
-        if (!func_08855278((char *)D_089CC438, 0x2C)) {
+        if (!func_08855278(D_089CC438, 0x2C)) {
             n = 0;
             for (i = 0; i < 13; i++) {
                 e = (char *)D_089CC438 + i * 0x70 + 0x69BEC;
@@ -69,7 +69,7 @@ void func_09C1F918_game_sub(char *arg0) {
                 }
             }
             if (n >= 5) {
-                func_088551F0((char *)D_089CC438, 0x2C);
+                func_088551F0(D_089CC438, 0x2C);
                 func_08830728(D_089CBBEC, 7, 0x2C, 0);
             }
         }

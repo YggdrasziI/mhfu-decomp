@@ -4,12 +4,13 @@
  * assembly.
  * Its jump table (0x08931374-0x0893138C) is linked from this unit.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef unsigned char u8;
 
-u8 func_0884FA5C(u8 *arg0, s32 arg1) {
-    switch (arg0[0x2E]) {
+u8 func_0884FA5C(Unk089CC438 *arg0, s32 arg1) {
+    switch (((u8 *)arg0)[0x2E]) {
     case 4:
     case 6:
     case 7:

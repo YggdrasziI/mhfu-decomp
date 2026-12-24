@@ -91,7 +91,7 @@ extern u16 D_09CE4808[];
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 
-extern u8 func_0884FB38(char *, s32);
+extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern void func_08865A9C(VObj *, s32);
 extern s32 func_09AC9810(VObj *p);
 extern void func_09AD3128(VObj *p);
@@ -403,7 +403,7 @@ extern "C" void func_09D1A3B8_em14(VObj *p) {
     }
     switch (D_089CC438->unk6AF12) {
     case 0x28A6:
-        if ((p->b1E8 == 0xE || p->b1E8 == 0x2B) && func_0884FB38((char *)D_089CC438, 0x14D) == 0) {
+        if ((p->b1E8 == 0xE || p->b1E8 == 0x2B) && func_0884FB38(D_089CC438, 0x14D) == 0) {
             id = p->h29A;
             if (conv_id(id) == 0x8E && id == D_089CC438->unk6AF0E) {
                 if (D_089CC438->unk422 == 1 && p->b298 != 6) {
@@ -414,7 +414,7 @@ extern "C" void func_09D1A3B8_em14(VObj *p) {
         }
         break;
     case 0x2843:
-        if ((p->b1E8 == 0x1A || p->b1E8 == 0x2C) && func_0884FB38((char *)D_089CC438, 0x154) == 0) {
+        if ((p->b1E8 == 0x1A || p->b1E8 == 0x2C) && func_0884FB38(D_089CC438, 0x154) == 0) {
             id = p->h29A;
             if (conv_id(id) == 0x30 && id == D_089CC438->unk6AF0E) {
                 if (D_089CC438->unk422 == 1 && p->b298 != 6) {

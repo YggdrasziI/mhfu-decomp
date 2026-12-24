@@ -1,7 +1,7 @@
 /* unit_09C1DFD0: 0x09C1DFD0-0x09C1E210, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1DFD0_game_sub.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 /* func_09C1DFD0_game_sub (overlay game_sub, ULES01213)
  *
@@ -20,7 +20,7 @@ typedef unsigned char u8;
 typedef int s32;
 typedef unsigned short u16;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern s32 D_09B22D70;
 extern u16 D_09B04F46;
@@ -33,7 +33,7 @@ extern char D_09CD0020_game_sub[];
 extern char D_09CD0030_game_sub[];
 
 extern char *func_09A7B790(s32, u16);
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
 extern u8 func_08830850(char *, char *);
 
@@ -45,15 +45,15 @@ void func_09C1DFD0_game_sub(char *arg0)
     s32 i;
     char (*p)[0x80];
     char *rec;
-    char *g;
+    Unk089CC438 *g;
 
-    rec = D_089CC438 + 0x696F4;
+    rec = (char *)D_089CC438 + 0x696F4;
     n = 0;
     i = 0;
     p = line;
     do {
         g = D_089CC438;
-        if (((u8 *)(g + i))[0x69942] != 0) {
+        if (((u8 *)((char *)g + i))[0x69942] != 0) {
             sprintf(*p, func_09A7B790(D_09B22D70, D_09B04F46), func_09A7B790(D_09B22D70, D_09B05300[*(u8 *)(rec + *(s8 *)(arg0 + 0xDD + i) * 0x70 + 9)]), func_0885151C(g, D_089ACEEC[*(u8 *)(rec + 0x24E + i)]));
             p++;
             n++;

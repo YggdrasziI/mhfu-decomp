@@ -1,6 +1,8 @@
 /* unit_09B8B018: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B8B018_game_task.
  */
+#include "unk_game.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -89,7 +91,7 @@ typedef struct Obj {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern void func_09B8B160_game_task(Obj *);
 extern void func_09C59338(s16, u8, u8, Vec *, f32);
 extern void func_09C6F590(char *, Vec *, s32, f32);
@@ -114,7 +116,7 @@ void func_09B8B018_game_task(Obj *o) {
         o->v7();
         break;
     case 4:
-        if (o->id == cur_id(D_089CC438)) {
+        if (o->id == cur_id((char *)D_089CC438)) {
             func_09B8B160_game_task(o);
             func_09C59338(0, 0xB, 0, &o->pos, 2.0f);
             func_09C59338(0, 0xB, 1, &o->pos, 2.0f);

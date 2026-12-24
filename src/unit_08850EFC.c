@@ -4,14 +4,14 @@
  *
  * Optimized for speed: divisions by a constant are multiplications.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef short s16;
 
-extern s16 func_08850E58(char *);
+extern s16 func_08850E58(Unk089CC438 *);
 
-s16 func_08850EFC(char *arg0, s16 arg1) {
+s16 func_08850EFC(Unk089CC438 *arg0, s16 arg1) {
     s16 max;
     s16 hi;
 

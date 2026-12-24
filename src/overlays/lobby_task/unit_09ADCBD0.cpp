@@ -1,6 +1,8 @@
 /* unit_09ADCBD0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ADCBD0_lobby_task.
  */
+#include "unk_game.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -18,10 +20,10 @@ typedef void (C::*PMF)();
 extern "C" {
 extern char *D_089CBBE4;
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
 
-extern u16 func_0884FB6C(char *);
+extern u16 func_0884FB6C(Unk089CC438 *);
 extern s32 func_0881C2E4(char *, u8 *, u16, u8);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern u16 func_09ADD070_lobby_task(char *, u16);

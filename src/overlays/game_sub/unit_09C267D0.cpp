@@ -4,6 +4,7 @@
  * break; } return;`: the inverted `if (...) return;` drops the dead
  * `addiu s2, s2, 1` the original keeps after the last `b`.
  */
+#include "unk_game.h"
 
 /* func_09C267D0_game_sub (game_sub.ovl, ULES01213).
  * Inserts the record `r` into a five-entry table at D_089CC438 + 0x68740
@@ -49,9 +50,9 @@ typedef struct {
 } ScePspDateTime;
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 memcmp(void *, void *, s32);
-extern unsigned int func_088581C0(char *, s32);
+extern unsigned int func_088581C0(Unk089CC438 *, s32);
 extern int sceRtcGetCurrentClockLocalTime(ScePspDateTime *);
 extern void memcpy(void *, void *, s32);
 }
@@ -63,7 +64,7 @@ extern "C" void func_09C267D0_game_sub(char *p, char *r)
     unsigned int j;
     s32 moved;
     ScePspDateTime t;
-    char *d;
+    Unk089CC438 *d;
 
     s = ((Tbl *)D_089CC438)->s;
     for (i = 0; i < 5; i++) {
@@ -71,7 +72,7 @@ extern "C" void func_09C267D0_game_sub(char *p, char *r)
             d = D_089CC438;
             if (((Tbl *)d)->s[i].unk0 == *(u8 *)(r + 1)) {
                 if ((*(Slot *)((char *)(i * 0x1C) + (s32)d + 0x68740)).unk1 <= func_088581C0(d, *(u16 *)(r + 0x2A))) {
-                    ((Slot *)(d + 0x68740))[i].unk4.w = 0;
+                    ((Slot *)((char *)d + 0x68740))[i].unk4.w = 0;
                     break;
                 }
                 return;
@@ -86,7 +87,7 @@ extern "C" void func_09C267D0_game_sub(char *p, char *r)
         }
     }
     if (moved) {
-        ((Slot *)(D_089CC438 + 0x68740))[i].unk4.w = 0;
+        ((Slot *)((char *)D_089CC438 + 0x68740))[i].unk4.w = 0;
     }
     for (j = 0; j < 5; j++, s++) {
         if (s->unk1 > func_088581C0(D_089CC438, *(u16 *)(r + 0x2A))) {

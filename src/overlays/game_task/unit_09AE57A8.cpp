@@ -110,7 +110,7 @@ extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 
 extern u8 func_08865BAC(void *);
-extern s32 func_0884FB38(char *, s32);
+extern s32 func_0884FB38(Unk089CC438 *, s32);
 extern s32 func_09AC9810_game_task(VObj *p);
 extern void func_09AD3128_game_task(VObj *p);
 extern s32 func_09AE8C80_game_task(VObj *p);
@@ -377,7 +377,7 @@ extern "C" void func_09AE57A8_game_task(VObj *p) {
     case 14:
         break;
     }
-    if (D_089CC438->unk6AF12 == 0x2784 && (u8)func_0884FB38((char *)D_089CC438, 0x144) == 0 &&
+    if (D_089CC438->unk6AF12 == 0x2784 && (u8)func_0884FB38(D_089CC438, 0x144) == 0 &&
         conv_id(p->h29A) == 0x91) {
         id = p->h29A;
         if (id == D_089CC438->unk6AF0E && D_089CC438->unk422 == 1 && p->b298 != 6) {

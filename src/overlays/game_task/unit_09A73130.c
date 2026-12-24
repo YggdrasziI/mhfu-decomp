@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A73130_game_task.
  */
+#include "unk_game.h"
 
 /* func_09A73130_game_task: animation-frame driven effect spawns per state. */
 #pragma optimize_for_size off
@@ -16,10 +17,10 @@ typedef struct {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u8 func_08864348(float, char *, s32);
 extern u8 func_08864408(float, char *, s32);
-extern f32 func_088526B4(char *);
+extern f32 func_088526B4(Unk089CC438 *);
 extern void func_09C6F068(float, char *, s32, s32, s32, Vec *);
 extern void func_09C6F370(float, char *, s32, s32);
 extern void func_09C8A430(float, char *, s32, s32);
@@ -51,7 +52,7 @@ static inline void vec_zero(Vec *dst) {
 
 void func_09A73130_game_task(char *o) {
     Vec v;
-    char *g;
+    Unk089CC438 *g;
     f32 r;
 
     if (*(u8 *)(o + 0x13C9) != 0) {
@@ -107,7 +108,7 @@ void func_09A73130_game_task(char *o) {
             }
             if (func_08864408(146.0f, o + 0x80, 0)) {
                 g = D_089CC438;
-                if (*(u16 *)(g + 0x1C) % 4 != 0) {
+                if (g->unk1C % 4 != 0) {
                     r = 2.0f + func_088526B4(g);
                     vec_set(&v, 0.0f, 20.0f, 0.0f, 0.0f);
                     func_09C6F068(r, o, 2, 0, 6, &v);

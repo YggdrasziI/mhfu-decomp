@@ -1,6 +1,7 @@
 /* unit_09C20888: 0x09C20888-0x09C20940, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C20888_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09C20888_game_sub: calls func_0884FB6C(D_089CC438) (result unused),
  * then dispatches on the byte at +0x153 to one of five handlers and returns
@@ -10,8 +11,8 @@
 typedef int s32;
 typedef unsigned char u8;
 
-extern s32 D_089CC438;
-extern s32 func_0884FB6C(s32);
+extern Unk089CC438 *D_089CC438;
+extern s32 func_0884FB6C(Unk089CC438 *);
 extern s32 func_09C20940_game_sub(char *);
 extern s32 func_09C21B90_game_sub(char *);
 extern s32 func_09C21D28_game_sub(char *);

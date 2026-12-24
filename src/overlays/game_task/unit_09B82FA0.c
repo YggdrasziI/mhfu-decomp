@@ -1,6 +1,7 @@
 /* unit_09B82FA0: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B82FA0_game_task.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed int s32;
@@ -65,7 +66,7 @@ typedef struct Node {
 } Node;
 
 extern u32 *D_089CC000;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09D19760;
 extern char D_09C02F98_game_task[];
 extern char D_09C02FC0_game_task[];
@@ -74,9 +75,9 @@ extern char D_09C03010_game_task[];
 extern char D_09C03030_game_task[];
 extern s16 D_09C03050_game_task[];
 
-extern void func_08852114(char *arg0, f32 t, char *k, Vec *out);
-extern void func_08852200(char *arg0, f32 t, char *k, Vec *out);
-extern void func_088522CC(char *arg0, char *p, s32 t, Col *out);
+extern void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
+extern void func_08852200(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
+extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, Col *out);
 extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
 extern void func_08861D7C(char *arg0, char *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
 extern void func_08862354(Mtx *, char *);
@@ -123,7 +124,7 @@ void func_09B82FA0_game_task(Obj *o, Node *node) {
     u8 flat;
     s16 mode;
 
-    if (same_id(D_089CC438, o->id) && o->b140 != 0) {
+    if (same_id((char *)D_089CC438, o->id) && o->b140 != 0) {
         sub = &o->sub;
         p = &sub->part[node->id];
         if (p->h8 <= 0) {

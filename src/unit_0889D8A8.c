@@ -1,5 +1,5 @@
 /* unit_0889D8A8: 0x0889D8A8-0x0889DF10 (ULES01213) */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -116,12 +116,12 @@ typedef struct {
 } Msg;
 
 extern char *D_08A631A0;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern s32 D_09CFBBC8;
 extern void memcpy(void *, void *, s32);
 extern char *func_088DCEBC(s32, s32);
-extern void func_088511B4(char *, char *);
+extern void func_088511B4(Unk089CC438 *, char *);
 extern void func_09C278F0(s32, void *, char *);
 extern void func_088B099C(Msg *);
 extern s32 func_088B09D0(u8 *, Msg *, s32, s32);
@@ -158,8 +158,8 @@ void func_0889D8A8(char *arg0, u8 *id, s32 type, s32 *p) {
         a = p[0];
         b = p[1];
         size = 0x2FC;
-        memcpy(mp->data.da.hdr, D_089CC438 + 0x679A0, 8);
-        memcpy(mp->data.da.body, &((Row *)(D_089CC438 + 0x67758))[a], a != 5 ? 0x2E0 : 0x218);
+        memcpy(mp->data.da.hdr, (char *)D_089CC438 + 0x679A0, 8);
+        memcpy(mp->data.da.body, &((Row *)((char *)D_089CC438 + 0x67758))[a], a != 5 ? 0x2E0 : 0x218);
         m.data.da.a = a;
         m.data.da.b = b;
         break;
@@ -230,7 +230,7 @@ void func_0889D8A8(char *arg0, u8 *id, s32 type, s32 *p) {
     case 18:
         r = func_088DCEBC(D_09A4F0C4, 0);
         size = 0x94;
-        e = (Elem *)(D_089CC438 + *(s32 *)(r + 0x5D8) * 0x70 + 0x69BEC);
+        e = (Elem *)((char *)D_089CC438 + *(s32 *)(r + 0x5D8) * 0x70 + 0x69BEC);
         d = &m.data.dl.e;
         d->m00 = e->m00;
         d->m01 = e->m01;
@@ -279,9 +279,9 @@ void func_0889D8A8(char *arg0, u8 *id, s32 type, s32 *p) {
         d->m24 = 0;
         d->m25 = 0;
         d->m4A = 0;
-        memcpy(mp->data.dl.x, D_089CC438 + 0x4A0, 0x12);
+        memcpy(mp->data.dl.x, (char *)D_089CC438 + 0x4A0, 0x12);
         if ((m.data.dl.v = p[0]) == 0) {
-            func_088511B4(D_089CC438, D_089CC438 + *(s32 *)(r + 0x5D8) * 0x70 + 0x69BEC);
+            func_088511B4(D_089CC438, (char *)D_089CC438 + *(s32 *)(r + 0x5D8) * 0x70 + 0x69BEC);
             for (i = 0; i < *(s8 *)(arg0 + 0xEE3); i++) {
                 ent = (u8 *)(arg0 + i * 200 + 0x57C);
                 for (j = 0; j < 6; j++) {

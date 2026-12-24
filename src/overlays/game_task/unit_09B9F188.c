@@ -1,6 +1,7 @@
 /* unit_09B9F188: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B9F188_game_task.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -16,7 +17,7 @@ typedef struct Mtx {
 } __attribute__((aligned(16))) Mtx;
 
 extern u32 *D_089CC000;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
 extern char *D_09D19760;
 
@@ -138,7 +139,7 @@ static inline u16 cur_id(char *g) {
 }
 
 static inline u8 is_here(char *o) {
-    return *(u16 *)(o + 0x18) == cur_id(D_089CC438);
+    return *(u16 *)(o + 0x18) == cur_id((char *)D_089CC438);
 }
 
 void func_09B9F188_game_task(char *o, char *pos) {

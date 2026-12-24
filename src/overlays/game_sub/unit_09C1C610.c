@@ -1,6 +1,7 @@
 /* unit_09C1C610: 0x09C1C610-0x09C1C6D0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1C610_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09C1C610_game_sub: when idx is below func_09C1B600_game_sub()'s count,
  * looks up the pair (0x12, 0x14) of the 0x70-byte record idx at
@@ -16,7 +17,7 @@ typedef struct {
     s16 b;
 } Pair09C1C610;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern Pair09C1C610 D_09CCF858_game_sub[8];
 extern s16 D_09CCF85A_game_sub;
 extern s32 func_09C1B600_game_sub(void *);
@@ -30,7 +31,7 @@ u16 func_09C1C610_game_sub(void *p, s32 idx)
     if (idx >= func_09C1B600_game_sub(p)) {
         return 12;
     }
-    r = D_089CC438 + idx * 0x70 + 0x696FC;
+    r = (char *)D_089CC438 + idx * 0x70 + 0x696FC;
     i = 0;
     e = D_09CCF858_game_sub;
     do {

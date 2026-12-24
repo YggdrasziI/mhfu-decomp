@@ -4,7 +4,7 @@
  *
  * Optimized for speed: the 3-row loop steps its table and colour pointers.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -31,7 +31,7 @@ typedef struct {
     u16 h;
 } Rect;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern char *D_089CBBEC;
 extern s32 D_09B22D70;
@@ -54,7 +54,7 @@ extern void func_08892148(char *, s32, s16, s8, char *, ...);
 extern void func_09C240A0(u8, u8, u8, s32, s32, s32);
 extern void func_08833290(char *, u16, s32, s32, s32);
 extern void func_0882FC50(char *, Rect *, char *, s32);
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_088920A8(char *, s16, s16, char *, ...);
 extern void func_08829B58(char *, s32);
 extern void func_0882DCA8(char *, s32, s32, s32, s32, s32);
@@ -80,7 +80,7 @@ void func_08838F58(char *arg0) {
             n = 0;
             j = 0;
             for (; j < 13; j++) {
-                if (*(s8 *)(D_089CC438 + j * 0x70 + 0x69BEC) != 0) {
+                if (*(s8 *)((char *)D_089CC438 + j * 0x70 + 0x69BEC) != 0) {
                     n++;
                 }
             }

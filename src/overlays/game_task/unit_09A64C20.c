@@ -20,7 +20,7 @@ extern s32 D_09C121B0_game_task;
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 extern char *func_088DCEBC(s32, s32);
-extern s32 func_088564F8(char *);
+extern s32 func_088564F8(Unk089CC438 *);
 
 static inline char *get_entry(s32 base, s32 i) {
     if (i < 0 || i >= 20) {
@@ -42,7 +42,7 @@ s32 func_09A64C20_game_task(s32 arg0) {
         return 0;
     }
     id = *(u16 *)(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x29A);
-    if (id == func_088564F8((char *)D_089CC438)) {
+    if (id == func_088564F8(D_089CC438)) {
         return 0;
     }
     if (*(s32 *)(D_08A62C7C + 0x28) & 0x600) {

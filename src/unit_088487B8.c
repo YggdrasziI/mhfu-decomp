@@ -60,7 +60,7 @@ extern s32 func_08890E48(char *, char *);
 extern void func_08827918(char *, s32, s32, char *, s32, s32);
 extern void func_0882E6F0(char *, s32, s32, s32, u8);
 extern void func_0882E2C0(char *, u16, u16, u16, s32, s32, u8, s32);
-extern char *func_08851528(char *, u16);
+extern char *func_08851528(Unk089CC438 *, u16);
 extern void func_08891474(char *, s16, s16, char *, ...);
 extern void func_0887D02C(s32, s32, char *, s32);
 extern s32 func_0887E9AC(s32, s32, s32);
@@ -104,7 +104,7 @@ void func_088487B8(char *arg0) {
             func_0882E2C0(D_089CBBEC, p->id, D_0893B728 + D_0893B730 * i, D_0893B72A + D_0893B732 * j,
                           D_0893B734, D_0893B736, 1, 0xFF);
             func_08891474(D_08A631A8, D_0893B72C + D_0893B730 * i, D_0893B72E + D_0893B732 * j,
-                          func_08851528((char *)D_089CC438, p->id));
+                          func_08851528(D_089CC438, p->id));
             func_08891474(D_08A631A8, D_0893B740 + D_0893B730 * i, D_0893B742 + D_0893B732 * j,
                           func_09A63198(D_09A44C5C, D_089B5412), D_0899D198[p->id].price, p->qty);
         }

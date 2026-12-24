@@ -1,7 +1,7 @@
 /* unit_09AA6870: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA6870_lobby_task.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -67,13 +67,13 @@ typedef struct {
     Item unk548[1];
 } G;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C54;
 extern s32 D_09A0B540;
 
 extern void *memcpy(void *, const void *, u32);
 extern s32 func_0885E718(s32, u16 *);
-extern u16 func_08853ABC(char *, u16, u16, u16);
+extern u16 func_08853ABC(Unk089CC438 *, u16, u16, u16);
 extern s32 func_08898694(s32, s32, s32);
 extern void func_08898748(s32, s32);
 extern s32 func_08898898(s32, s32);
@@ -93,13 +93,13 @@ u8 func_09AA6870_lobby_task(Menu *arg0) {
         if (n != 0) {
             func_08898898(D_09A0B540, 0x19);
             buf = (void *)func_08898694(D_09A0B540, 0x19, 0xFA0);
-            memcpy(buf, D_089CC438 + 0x3428, 0xFA0);
+            memcpy(buf, (char *)D_089CC438 + 0x3428, 0xFA0);
             for (i = 0; i < n; i++, item = (Item *)((u16 *)item + 1)) {
                 if (func_08853ABC(D_089CC438, item->unk6[0], 1, 0xFFFF) != 0) {
                     ret = 0;
                 }
             }
-            memcpy(D_089CC438 + 0x3428, buf, 0xFA0);
+            memcpy((char *)D_089CC438 + 0x3428, buf, 0xFA0);
             func_08898748(D_09A0B540, 0x19);
         }
     }

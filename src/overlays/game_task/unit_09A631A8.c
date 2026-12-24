@@ -14,7 +14,7 @@ extern s32 D_09A4F0C4;
 extern s32 D_09A4F060;
 
 extern char *func_088DCEBC(s32, s32);
-extern u8 func_0884FA5C(char *, s32);
+extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern s32 func_088C72B0(s32, char *);
 
 s32 func_09A631A8_game_task(char *p)
@@ -22,14 +22,14 @@ s32 func_09A631A8_game_task(char *p)
     char *e;
     s32 r;
 
-    if ((s32)((*(u32 *)((char *)D_089CC438 + 0x6AF14) & 1) != 0) == 1) {
+    if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 1) {
         return 0;
     }
     e = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     if (e == 0) {
         return 0;
     }
-    if (*(s16 *)(e + 0x2E4) <= 0 || *(u8 *)(e + 0x298) == 4 || func_0884FA5C((char *)D_089CC438, 1) == 1) {
+    if (*(s16 *)(e + 0x2E4) <= 0 || *(u8 *)(e + 0x298) == 4 || func_0884FA5C(D_089CC438, 1) == 1) {
         if (*(u8 *)(e + 0x2A4) == 1) {
             *(u8 *)(e + 0x2A4) = 0;
         }

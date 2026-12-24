@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_08852834: VFPU asm blocks (notes/COMPILER.md, "VFPU in asm blocks"). */
 
@@ -12,7 +13,7 @@ typedef struct {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern void func_08852740(s32, Vec *, Vec *);
+extern void func_08852740(Unk089CC438 *, Vec *, Vec *);
 
 static inline void vec_len_o(Vec *v, float *pr) {
     asm {
@@ -38,7 +39,7 @@ static inline void vec_normalize(Vec *dst, Vec *src) {
     }
 }
 
-void func_08852834(s32 arg0, Vec *m, Vec *arg2) {
+void func_08852834(Unk089CC438 *arg0, Vec *m, Vec *arg2) {
     float t0, t1, t2;
     Vec s;
     vec_len_o(&m[0], &t0);

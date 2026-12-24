@@ -1,6 +1,7 @@
 /* unit_09A5F670: 0x09A5F670-0x09A5F860, overlay demo_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F670_demo_task.
  */
+#include "unk_game.h"
 
 /* func_09A5F670_demo_task: a state machine on a task object (state at +0x1C)
  * that ends by setting the next step at +0x4, a pointer to member function
@@ -20,7 +21,7 @@ extern f32 D_09A61BB8_demo_task;
 extern char *D_089CBBEC;
 extern char *D_089CC01C;
 extern char *D_089CC434;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern s32 D_09A0B540;
 extern char *D_09A44C60;
@@ -35,7 +36,7 @@ extern void func_088BA760(char *, s32, s32);
 extern s32 func_088BE550(char *);
 extern void func_088BA860(char *);
 extern void func_08898748(s32, s32);
-extern void func_088572E8(char *);
+extern void func_088572E8(Unk089CC438 *);
 
 void func_09A5F670_demo_task(char *arg0) {
     char *p = D_089CBBEC;

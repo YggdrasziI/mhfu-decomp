@@ -1,6 +1,7 @@
 /* unit_09C27B30: 0x09C27B30-0x09C27D68, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C27B30_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09C27B30_game_sub: shifts a five-entry history of 0x1C-byte records
  * (D_089CC438 + 0x686B4) down by one (C++ structure assignments), fills the
@@ -35,7 +36,7 @@ typedef struct {
 } Hist;
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern int sceRtcGetCurrentClockLocalTime(ScePspDateTime *);
 extern void memcpy(void *, void *, s32);
 
@@ -45,11 +46,11 @@ void func_09C27B30_game_sub(s32 a0, u8 *a1, void *a2)
     ScePspDateTime t;
     u8 *n;
 
-    *(Hist *)(D_089CC438 + 0x68724) = *(Hist *)(D_089CC438 + 0x68708);
-    *(Hist *)(D_089CC438 + 0x68708) = *(Hist *)(D_089CC438 + 0x686EC);
-    *(Hist *)(D_089CC438 + 0x686EC) = *(Hist *)(D_089CC438 + 0x686D0);
-    *(Hist *)(D_089CC438 + 0x686D0) = *(Hist *)(D_089CC438 + 0x686B4);
-    h = (Hist *)(D_089CC438 + 0x686B4);
+    *(Hist *)((char *)D_089CC438 + 0x68724) = *(Hist *)((char *)D_089CC438 + 0x68708);
+    *(Hist *)((char *)D_089CC438 + 0x68708) = *(Hist *)((char *)D_089CC438 + 0x686EC);
+    *(Hist *)((char *)D_089CC438 + 0x686EC) = *(Hist *)((char *)D_089CC438 + 0x686D0);
+    *(Hist *)((char *)D_089CC438 + 0x686D0) = *(Hist *)((char *)D_089CC438 + 0x686B4);
+    h = (Hist *)((char *)D_089CC438 + 0x686B4);
     h->unk0 = a1[1];
     h->unk1 = a1[0x16];
     sceRtcGetCurrentClockLocalTime(&t);
@@ -57,7 +58,7 @@ void func_09C27B30_game_sub(s32 a0, u8 *a1, void *a2)
     *((u8 *)h + 5) = t.month;
     *((u8 *)h + 4) = t.day;
     memcpy(h->unk8, a2, 0x12);
-    n = (u8 *)(D_089CC438 + 0x687CE);
+    n = (u8 *)((char *)D_089CC438 + 0x687CE);
     if (*n < 250) {
         (*n)++;
     }

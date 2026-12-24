@@ -1,6 +1,7 @@
 /* unit_09C2A068: 0x09C2A068-0x09C2A248, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C2A068_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09C2A068_game_sub: clears the 32 halfword pairs at D_089CC438 + 0x390,
  * then moves up to 12 (value, byte) entries of the record *a0 at
@@ -28,7 +29,7 @@ typedef struct {
     u8 c[12];
 } Rec;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 void func_09C2A068_game_sub(s32 *a0) {
     s32 j;
@@ -39,7 +40,7 @@ void func_09C2A068_game_sub(s32 *a0) {
         ((G *)D_089CC438)->e[i].a = 0;
         ((G *)D_089CC438)->e[i].b = 0;
     }
-    r = (Rec *)(D_089CC438 + *a0 * 40 + 0x6A2E8);
+    r = (Rec *)((char *)D_089CC438 + *a0 * 40 + 0x6A2E8);
     for (j = 0; j < 12; j++) {
         if (r->v[j] == 0) break;
         ((G *)D_089CC438)->e[j].a = r->v[j];

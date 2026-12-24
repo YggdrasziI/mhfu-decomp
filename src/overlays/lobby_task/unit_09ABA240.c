@@ -41,9 +41,9 @@ extern const u8 D_09B08650_lobby_task[];
 
 extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);
-extern s32 func_08857D88(char *, char *);
-extern s32 func_08858184(char *, char *);
-extern void func_0885821C(float *, void *, int);
+extern s32 func_08857D88(Unk089CC438 *, char *);
+extern s32 func_08858184(Unk089CC438 *, char *);
+extern void func_0885821C(float *, Unk089CC438 *, int);
 extern s32 func_09C1B720(char *, s32);
 
 static inline s16 get_group(char *rec) {
@@ -54,9 +54,9 @@ static inline s16 get_group(char *rec) {
         return 0xD;
     }
     if (*(u8 *)(rec + 0x2C) == 1) {
-        return func_08858184((char *)D_089CC438, rec) + 6;
+        return func_08858184(D_089CC438, rec) + 6;
     }
-    return func_08858184((char *)D_089CC438, rec) + 9;
+    return func_08858184(D_089CC438, rec) + 9;
 }
 
 #define MODEL (a0->unk50)
@@ -188,10 +188,10 @@ void func_09ABA240_lobby_task(UnkObj_A *a0, Hdr *a1) {
             ((u8 *)((char *)a0 + 0x2FF))[id] = 1;
             p = func_08862768(MODEL, id, 0);
             e = (u8 *)(MATS + p[1] * 16);
-            sel = func_08857D88((char *)D_089CC438, rec);
-            func_0885821C((float *)&f0, (char *)D_089CC438, sel);
+            sel = func_08857D88(D_089CC438, rec);
+            func_0885821C((float *)&f0, D_089CC438, sel);
             *(s32 *)(e + 0) = f0;
-            func_0885821C((float *)&f1, (char *)D_089CC438, sel);
+            func_0885821C((float *)&f1, D_089CC438, sel);
             *(s32 *)(e + 4) = f1;
             break;
         }

@@ -1,6 +1,7 @@
 /* unit_09A84D08: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A84D08_lobby_task.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -20,7 +21,7 @@ extern char *D_089CBBEC;
 extern char *D_08A631A8;
 extern char *D_08A62C50;
 extern char *D_08A62C54;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern Item D_0899D198[];
 extern Rec D_089779D4[];
 extern u16 D_089AC87C;
@@ -44,7 +45,7 @@ extern void func_0882E2C0(char *, u16, u16, u16, u16, u16, u8, s32);
 extern u8 func_088303A0(char *, u8);
 extern void func_08831338(char *, s32, s16, u16, u16, s32, s32, s32, u8);
 extern void func_08838640(char *, s32, s16, s16, s32);
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern s32 func_0885AED0(char *, u16);
 extern s32 func_0885C33C(char *, u16);
 extern s32 func_0885C3DC(char *, u16);

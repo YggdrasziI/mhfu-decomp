@@ -1,6 +1,7 @@
 /* unit_09A67BA0: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A67BA0_arcade_task.
  */
+#include "unk_game.h"
 
 /* Menu state (step at +0x8C, next step at +0x8D, cursor at +0x99): moves the
  * cursor over 8 entries, goes back to the previous state (pointer to member at
@@ -20,13 +21,13 @@ typedef void (C::*PMF)();
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62D8C;
 extern s32 D_08A62C6C;
 extern u16 D_089B7E9C;
 extern u16 D_089B80D2[][2];
 
-extern void func_08850FB8(char *);
+extern void func_08850FB8(Unk089CC438 *);
 extern void func_0884FAC4(char *, s32);
 extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_09A691C8_arcade_task(char *, s8, s32);
@@ -54,7 +55,7 @@ extern "C" void func_09A67BA0_arcade_task(char *arg0) {
     case 0:
         NEXT(arg0) = 1;
     case 1:
-        func_0884FAC4(D_089CC438, 6);
+        func_0884FAC4((char *)D_089CC438, 6);
         if (D_08A62C6C & 0x80) {
             CURSOR(arg0)--;
             if (CURSOR(arg0) < 0) {

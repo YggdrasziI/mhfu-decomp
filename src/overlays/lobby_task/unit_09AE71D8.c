@@ -1,7 +1,7 @@
 /* unit_09AE71D8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE71D8_lobby_task.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -28,14 +28,14 @@ typedef struct Equip {
     Deco deco;
 } Equip;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
-extern s16 func_08850EC4(char *);
+extern s16 func_08850EC4(Unk089CC438 *);
 extern char *func_09AE74B0_lobby_task(char *, s32);
 extern u16 func_09AE87A0_lobby_task(char *, char *, Equip *);
 
 void func_09AE71D8_lobby_task(char *self, s32 kind) {
-    char *save = D_089CC438 + 0x4A0;
+    char *save = (char *)D_089CC438 + 0x4A0;
     char *list = func_09AE74B0_lobby_task(self, kind);
     s32 n = func_08850EC4(D_089CC438);
 

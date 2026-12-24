@@ -78,7 +78,7 @@ extern void func_088D5C74(VObj *, s32, s32, s32);
 extern void func_09AA5170_game_task(VObj *, s32, s32);
 extern void func_09A6A380_game_task(VObj *, s32);
 extern void func_09A67778_game_task(VObj *, u16, s32, s32);
-extern u8 func_0884FA5C(char *, s32);
+extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern void func_09A8B478_game_task(VObj *);
 extern s32 func_088D852C(VObj *, u16, f32, f32);
 extern s32 func_09AA5EB0_game_task(VObj *);
@@ -125,7 +125,7 @@ void func_09A9E188_game_task(VObj *o, s32 arg1)
         func_09A67778_game_task(o, 0, 0x22, 0);
         return;
     }
-    if ((W(o, 0x484) & 0x4000) && H(o, 0x55A) >= 0x4B && func_0884FA5C((char *)D_089CC438, 1) == 0) {
+    if ((W(o, 0x484) & 0x4000) && H(o, 0x55A) >= 0x4B && func_0884FA5C(D_089CC438, 1) == 0) {
         H(o, 0x320) = W(o, 0x1F4);
         o->vfunc_6C(0, 0x1C, 4);
         return;

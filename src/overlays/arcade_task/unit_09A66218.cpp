@@ -35,7 +35,7 @@ extern u16 D_089B7F44;
 extern u16 D_089B7F46;
 
 extern void func_0884D790(char *, s16, s32);
-extern void func_08850FB8(char *);
+extern void func_08850FB8(Unk089CC438 *);
 extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_0889A008(char *);
 extern void func_09C2B278(char *);
@@ -90,7 +90,7 @@ extern "C" void func_09A66218_arcade_task(char *arg0) {
         return;
     }
     STEP(arg0) = NEXT(arg0);
-    func_08850FB8((char *)D_089CC438);
+    func_08850FB8(D_089CC438);
     if ((s32)((NET_FLAGS & 0x400) != 0) != 0 && *(u8 *)(D_09A0B544 + 0x12D5) != 5) {
         NET_FLAGS &= ~0x400;
         STEP(arg0) = 6;

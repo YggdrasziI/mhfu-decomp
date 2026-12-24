@@ -83,7 +83,7 @@ extern void *memcpy(void *, const void *, unsigned int);
 extern void *memset(void *, int, unsigned int);
 extern void func_088306DC(char *);
 extern void func_0884B284(char *);
-extern void func_08852A50(char *);
+extern void func_08852A50(Unk089CC438 *);
 extern void func_08860A04(char *, s16);
 extern void func_088664F8(char *);
 extern void func_0886691C(char *, s32 *);
@@ -135,7 +135,7 @@ extern "C" void func_09A5F280_arcade_task(C *self) {
     func_088DAFC8(D_09A4F0C4);
     func_088DB068(D_09A4F0C4);
     func_08860A04(D_08A62C58, 0);
-    func_08852A50((char *)D_089CC438);
+    func_08852A50(D_089CC438);
     func_09C2B270(D_09CFBC28);
     func_088306DC(D_089CBBEC);
     {

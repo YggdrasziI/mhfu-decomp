@@ -51,8 +51,8 @@ extern void func_09CB9A60(Vec *, u16, f32);
 extern void func_09D1A298(Vec *, s32, f32, u16, u16);
 
 static inline s32 is_own(char *self) {
-    char *g = (char *)D_089CC438;
-    return *(u16 *)(self + 0x18) == *(u16 *)(g + 0x6AF0E);
+    Unk089CC438 *g = D_089CC438;
+    return *(u16 *)(self + 0x18) == g->unk6AF0E;
 }
 
 static inline u16 own_id(char *g) {

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_08850910 (ULES01213): Vec3s is a hypothesis from the grouped lh/lh/lh sh/sh/sh copy. */
 typedef int s32;
@@ -27,13 +28,13 @@ typedef struct {
     u16 idx[6];
 } Block;
 
-extern u8 func_08850C34(char *, u16, u8, u8);
-extern void func_08850D04(char *);
+extern u8 func_08850C34(Unk089CC438 *, u16, u8, u8);
+extern void func_08850D04(Unk089CC438 *);
 extern void memset(void *, s32, s32);
 
 
-void func_08850910(char *arg0) {
-    Block *b = (Block *)(arg0 + 0x4A0);
+void func_08850910(Unk089CC438 *arg0) {
+    Block *b = (Block *)((char *)arg0 + 0x4A0);
     Entry *e;
 
     if (func_08850C34(arg0, b->idx[0], 5, 6) == 1) {

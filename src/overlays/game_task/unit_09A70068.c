@@ -18,7 +18,7 @@ extern s32 D_09A4F0C4;
 extern char *D_08A62C7C;
 extern char *D_08A62D90;
 
-extern u8 func_0884FA5C(char *, s32);
+extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern s32 func_088D72A4(char *, u16, s16, u8);
 extern u8 func_08830728(char *, s8, s16, s16);
 extern int func_09A63198_game_task(int, u16);
@@ -32,7 +32,7 @@ extern void func_08885E3C(char *, s16);
 s32 func_09A70068_game_task(char *arg0) {
     char buf[64];
 
-    if (func_0884FA5C((char *)D_089CC438, 1) == 1) {
+    if (func_0884FA5C(D_089CC438, 1) == 1) {
         return 0;
     }
     func_088D72A4(arg0, 0x4EC, -1, 0);

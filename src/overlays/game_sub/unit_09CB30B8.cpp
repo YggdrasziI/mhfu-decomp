@@ -6,7 +6,7 @@
  * C is a placeholder class. VFPU code in asm blocks. Structure and member
  * names are hypotheses read from the code.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -101,7 +101,7 @@ typedef struct Obj {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_09D19760_game_sub;
 extern s16 D_09CF7F20_game_sub[];
@@ -131,8 +131,8 @@ extern s16 D_09CF7A48_game_sub[];
 extern u8 D_09CF7B78_game_sub[];
 extern s16 D_09CF7B80_game_sub[];
 
-extern f32 func_088526B4(char *);
-extern f32 func_088526F8(char *);
+extern f32 func_088526B4(Unk089CC438 *);
+extern f32 func_088526F8(Unk089CC438 *);
 extern void func_08865F24(Owner *, Vec *, s16);
 extern Mtx *func_08865F68(Owner *, s32);
 extern u16 func_088900C4(char *, s32);

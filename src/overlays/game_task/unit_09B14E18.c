@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B14E18_game_task.
  */
+#include "unk_game.h"
 
 /* func_09B14E18_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -22,7 +23,7 @@ typedef struct Vec3 {
     f32 x, y, z;
 } Vec3;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 #include "unk_objects.h"
 #include "unk_records.h"
 
@@ -49,7 +50,7 @@ void func_09B14E18_game_task(UnkObj_A *self) {
     f32 d;
     u8 t;
     u8 c;
-    char *g;
+    Unk089CC438 *g;
 
     if (self->unk1E8 != 0x50) {
         return;
@@ -60,7 +61,7 @@ void func_09B14E18_game_task(UnkObj_A *self) {
         return;
     }
     g = D_089CC438;
-    if (self->unk29A != *(u16 *)(g + 0x6AF0E)) {
+    if (self->unk29A != g->unk6AF0E) {
         return;
     }
     if (*(u8 *)((char *)self + 0x503) != 0) {

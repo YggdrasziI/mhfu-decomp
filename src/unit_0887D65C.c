@@ -16,7 +16,7 @@ extern char *D_08A62CB4;
 extern s32 D_08A62D8C;
 extern s32 D_09A4F0C4;
 
-extern s32 func_0884FB6C(s32);
+extern s32 func_0884FB6C(Unk089CC438 *);
 extern int func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_088854A0(s32, s32, s32);
 extern s32 func_088DCEBC(s32, s32);
@@ -63,7 +63,7 @@ s32 func_0887D65C(char *arg0) {
         break;
     case 8:
         if (*(s16 *)(arg0 + 0xAA) > 0) {
-            if (!((u16) func_0884FB6C((s32) (char *)D_089CC438) & 0x4000)) {
+            if (!((u16) func_0884FB6C((Unk089CC438 *)((char *)D_089CC438)) & 0x4000)) {
                 break;
             }
         }

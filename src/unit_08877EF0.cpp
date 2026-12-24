@@ -8,7 +8,7 @@
  * .data: the initializer of the local offset table (7 halfwords, then 2 bytes
  * of padding before the .data of unit_08879198).
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -21,7 +21,7 @@ typedef unsigned short u16;
 extern "C" {
 
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_08A631A8;
 extern s32 D_09A44C5C;
@@ -62,15 +62,15 @@ extern void func_08832548(char *, s32);
 extern void func_0882DCA0(char *, s32, s32, s32, s32, s32);
 extern char *func_09A63198(s32, u16);
 extern void func_0887941C(char *, s32, char *);
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
 extern s16 func_0887959C(char *, char *, s16);
 extern void func_0887D02C(u16, u16, char *, s32);
-extern float func_08850238(char *, u8, u16);
-extern float func_08850078(char *, u8, s32);
-extern float func_08850158(char *, u8, s32);
-extern u16 func_0885028C(char *, u8, s32);
-extern u16 func_08850338(char *, u8, s32);
+extern float func_08850238(Unk089CC438 *, u8, u16);
+extern float func_08850078(Unk089CC438 *, u8, s32);
+extern float func_08850158(Unk089CC438 *, u8, s32);
+extern u16 func_0885028C(Unk089CC438 *, u8, s32);
+extern u16 func_08850338(Unk089CC438 *, u8, s32);
 extern void func_08891474(char *, s32, s32, char *, ...);
 extern void func_0882A9DC(char *, u16, u16, s32);
 extern void func_088920A8(char *, s32, s32, char *, ...);

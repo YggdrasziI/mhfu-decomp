@@ -103,7 +103,7 @@ extern u16 D_09CE4808[];
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 
-extern s32 func_0884FB38(char *, s32);
+extern s32 func_0884FB38(Unk089CC438 *, s32);
 extern u8 func_08864408(f32, char *, s32);
 extern void func_08865A9C(VObj *, s32);
 extern void func_09ABAEF0(VObj *p);
@@ -548,7 +548,7 @@ extern "C" void func_09D35328_em75(VObj *p) {
     if (p->b1E8 == 0x4B || p->b1E8 == 0x51) {
         switch (D_089CC438->unk6AF12) {
         case 0x2714:
-            if ((u8)func_0884FB38((char *)D_089CC438, 0x15B) == 0) {
+            if ((u8)func_0884FB38(D_089CC438, 0x15B) == 0) {
                 if ((id = p->h29A, conv_id(p->h29A, id)) == 0x6D && id == D_089CC438->unk6AF0E) {
                     if (D_089CC438->unk422 == 1 && p->b298 != 6) {
                         p->v88(6, 0, 0);
@@ -558,7 +558,7 @@ extern "C" void func_09D35328_em75(VObj *p) {
             }
             break;
         case 0x28A1:
-            if ((u8)func_0884FB38((char *)D_089CC438, 0x15C) == 0) {
+            if ((u8)func_0884FB38(D_089CC438, 0x15C) == 0) {
                 if ((id = p->h29A, conv_id(p->h29A, id)) == 0x6A && id == D_089CC438->unk6AF0E) {
                     if (D_089CC438->unk422 == 1 && p->b298 != 6) {
                         p->v88(6, 1, 0);
@@ -568,7 +568,7 @@ extern "C" void func_09D35328_em75(VObj *p) {
             }
             break;
         case 0x2BC1:
-            if ((u8)func_0884FB38((char *)D_089CC438, 0x166) == 0) {
+            if ((u8)func_0884FB38(D_089CC438, 0x166) == 0) {
                 if ((id = p->h29A, conv_id(p->h29A, id)) == 0xFC && id == D_089CC438->unk6AF0E) {
                     if (D_089CC438->unk422 == 1 && p->b298 != 6) {
                         p->v88(6, 7, 0);
@@ -578,14 +578,14 @@ extern "C" void func_09D35328_em75(VObj *p) {
             }
             break;
         }
-    } else if (p->b1E8 == 0x4C && (u8)func_0884FB38((char *)D_089CC438, 0x160) == 0) {
+    } else if (p->b1E8 == 0x4C && (u8)func_0884FB38(D_089CC438, 0x160) == 0) {
         if ((id = p->h29A, conv_id(p->h29A, id)) == 0x58 && id == D_089CC438->unk6AF0E) {
             if ((u8)func_09AD7F00(p) == 1) {
                 p->v88(6, 2, 0);
             }
         }
         goto skip;
-    } else if (p->b1E8 == 0x58 && (u8)func_0884FB38((char *)D_089CC438, 0x163) == 0) {
+    } else if (p->b1E8 == 0x58 && (u8)func_0884FB38(D_089CC438, 0x163) == 0) {
         if ((id = p->h29A, conv_id(p->h29A, id)) == 0x50 && id == D_089CC438->unk6AF0E) {
             if ((u8)func_09AD7F00(p) == 1) {
                 p->v88(6, 6, 0);

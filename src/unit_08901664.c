@@ -10,7 +10,7 @@
  *
  * Optimized for speed: guarded loops tested at the bottom.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -20,13 +20,13 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C54;
 extern u16 *D_089B9100[];
 extern u8 D_089B9140[];
 extern u16 D_089B9150[];
 
-extern s16 func_08850E58(char *);
+extern s16 func_08850E58(Unk089CC438 *);
 extern s32 func_0885C83C(char *, u8, u16);
 
 s32 func_08901664(s32 arg0, s8 arg1, s8 arg2)
@@ -43,7 +43,7 @@ s32 func_08901664(s32 arg0, s8 arg1, s8 arg2)
     n = func_08850E58(D_089CC438) * 100;
     key = D_089B9140[arg1];
     count = 0;
-    p = (u8 *) (D_089CC438 + 0x548);
+    p = (u8 *) ((char *)D_089CC438 + 0x548);
     for (i = 0; i < n; i++) {
         list = D_089B9100[arg1];
         found = 0;

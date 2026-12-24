@@ -22,19 +22,19 @@ extern u8 *D_08A631A0;
 extern u8 *D_089CBBE4;
 extern s32 D_08A62D8C;
 
-extern u8 func_0884FA5C(u8 *, s32);
+extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern void func_08828884(u8 *);
 extern void func_08823A50(u8 *);
 extern void func_0884A72C(u8 *);
 extern void func_0884A958(u8 *);
 extern u8 func_08865CB8(u8 *, s32, s32);
-extern u16 func_0884FB6C(u8 *);
+extern u16 func_0884FB6C(Unk089CC438 *);
 extern u8 func_0882693C(u8 *, s32);
 extern u8 func_0883F988(u8 *, u8 *);
 extern void func_0883F8B4(u8 *);
-extern u8 func_088567B4(u8 *);
-extern void func_088567C8(u8 *);
-extern void func_0885683C(u8 *);
+extern u8 func_088567B4(Unk089CC438 *);
+extern void func_088567C8(Unk089CC438 *);
+extern void func_0885683C(Unk089CC438 *);
 extern s32 func_08895FFC(u8 *, u16);
 extern s32 func_08828938(u8 *, u16);
 extern void func_08848D30(u8 *);
@@ -58,7 +58,7 @@ void func_0883F270(u8 *arg0) {
     if (*(s32 *)(D_09A4F06C + 0x88) != 0) {
         return;
     }
-    if (func_0884FA5C((u8 *)D_089CC438, 1) == 1) {
+    if (func_0884FA5C(D_089CC438, 1) == 1) {
         func_08828884(arg0);
         arg0[0x52D] = 0;
         arg0[0x52E] = 0;
@@ -81,7 +81,7 @@ void func_0883F270(u8 *arg0) {
         return;
     }
 
-    btn = func_0884FB6C((u8 *)D_089CC438);
+    btn = func_0884FB6C(D_089CC438);
     if (*(s32 *)(arg0 + 0x528) & 0x20) {
         btn &= 0xFFFE;
     }
@@ -157,13 +157,13 @@ void func_0883F270(u8 *arg0) {
         if ((v & 0xF0) == 0) {
             if (v & 1) {
                 if ((s32)((*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0 &&
-                    func_0884FA5C((u8 *)D_089CC438, 0) == 0 && func_088567B4((u8 *)D_089CC438) == 0) {
-                    func_088567C8((u8 *)D_089CC438);
+                    func_0884FA5C(D_089CC438, 0) == 0 && func_088567B4(D_089CC438) == 0) {
+                    func_088567C8(D_089CC438);
                     D_089CC438->unk2A |= 0x10;
                     arg0[0x11AB] = 1;
                     return;
                 }
-                if (func_088567B4((u8 *)D_089CC438) == 0) {
+                if (func_088567B4(D_089CC438) == 0) {
                     D_089CC438->unk2A = 0;
                 }
             }
@@ -195,7 +195,7 @@ void func_0883F270(u8 *arg0) {
             func_0882A168(arg0);
         } else {
             if ((v & 0xF) == 0 && (btn & 0x6008)) {
-                func_0885683C((u8 *)D_089CC438);
+                func_0885683C(D_089CC438);
                 D_089CC438->unk2A = 0;
                 arg0[0x11AB] = 0;
                 func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);

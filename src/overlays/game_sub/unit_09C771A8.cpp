@@ -250,8 +250,8 @@ extern void func_09AB37A8(char *, Vec *);
 extern void func_09C75620_game_sub(Owner *, u8, Vec *, f32);
 extern void func_09C78DF8_game_sub(Obj *, Ent *);
 extern void func_09C79090_game_sub(Obj *, Ent *);
-extern void func_08852114(char *arg0, char *k, Vec *out, f32 t);
-extern void func_08852618(char *arg0, char *k, f32 *out, f32 t);
+extern void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
+extern void func_08852618(Unk089CC438 *arg0, char *k, f32 *out, f32 t);
 
 void func_09C771A8_game_sub(Obj *o) {
     Vec tmp;
@@ -593,13 +593,13 @@ void func_09C771A8_game_sub(Obj *o) {
         case 17:
             kk = D_09CEB750_game_sub[k];
             k++;
-            func_08852114((char *)D_089CC438, kk, &e->v00, (f32)e->timer);
+            func_08852114(D_089CC438, kk, &e->v00, (f32)e->timer);
             break;
         }
         if (o->kind != 9 && e->state != 0xFF) {
             kk = D_09CEB750_game_sub[k];
             k++;
-            func_08852618((char *)D_089CC438, kk, &e->f24, (f32)e->timer);
+            func_08852618(D_089CC438, kk, &e->f24, (f32)e->timer);
         }
         if ((o->kind == 0 || o->kind == 11 || o->kind == 16) && (u32)e->state < 3) {
             for (j = 0; D_09CEB7C8_game_sub[j] != -1; j++) {

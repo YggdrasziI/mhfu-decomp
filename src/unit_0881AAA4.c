@@ -13,7 +13,7 @@
  * fourth and s32 fifth (s32, u8 in unit_08838640): each is the only type
  * that orders or masks the arguments as the original.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -36,7 +36,7 @@ typedef struct Box {
     u8 unk18[0x10];
 } Box;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_08A631A8;
 extern char *D_08A62C54;
@@ -61,7 +61,7 @@ extern s32 D_0893B03C;
 extern s32 D_0893ABBC[];
 
 extern u8 func_08826F80(char *, int);
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
 extern void func_0882FA24(Box *, char *, char *, s16, s16);
 extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
@@ -75,7 +75,7 @@ extern void func_0881B384(char *, s16, s16, char *);
 extern void func_08832884(char *, s32, char *);
 extern void func_0889134C(char *, char *, ...);
 extern void func_088912BC(char *, s16, s16, char *);
-extern void func_08852E38(char *, u8 *, u32 *, u32 *);
+extern void func_08852E38(Unk089CC438 *, u8 *, u32 *, u32 *);
 extern u8 func_0885CD18(char *, u8, u16);
 extern s32 func_088DADD8(char *);
 extern void func_0881B7F0(char *, char *, char *, s32, s16, s16);
@@ -99,7 +99,7 @@ void func_0881AAA4(char *arg0, char *arg1, u8 arg2) {
     u16 *p;
     s32 xx;
     s32 d;
-    char *g;
+    Unk089CC438 *g;
     s16 cx;
     s16 cy;
     u32 k;
@@ -152,9 +152,9 @@ void func_0881AAA4(char *arg0, char *arg1, u8 arg2) {
             func_0889134C(D_08A631A8, &D_08938478, func_0885151C(D_089CC438, D_089AD048));
         }
         func_08890DE8(D_08A631A8, 0x10, 0xE);
-        func_088912BC(D_08A631A8, x, box.y, D_089CC438 + 0x4A0);
+        func_088912BC(D_08A631A8, x, box.y, (char *)D_089CC438 + 0x4A0);
         g = D_089CC438;
-        func_08891474(D_08A631A8, x, box.y + box.h * 2, func_0885151C(g, D_089AC8CA), *(s32 *)(g + 0x696F0));
+        func_08891474(D_08A631A8, x, box.y + box.h * 2, func_0885151C(g, D_089AC8CA), g->unk696F0);
         func_08852E38(D_089CC438, &lvl, &a, &b);
         func_08891474(D_08A631A8, x, box.y + box.h * 3, &D_08938548, lvl);
         func_08890DFC(D_08A631A8, x, box.y + box.h * 4);
@@ -165,7 +165,7 @@ void func_0881AAA4(char *arg0, char *arg1, u8 arg2) {
             func_0889134C(D_08A631A8, func_0885151C(D_089CC438, D_089AC8C8), a, d);
         }
         g = D_089CC438;
-        func_08891474(D_08A631A8, x, box.y + box.h * 5, func_0885151C(g, D_089AC8CC), *(s32 *)(g + 0x696E8));
+        func_08891474(D_08A631A8, x, box.y + box.h * 5, func_0885151C(g, D_089AC8CC), g->unk696E8);
         xx = x + 4;
         func_08891474(D_08A631A8, xx, box.y + box.h * 7, &D_08938594, *(s16 *)(arg1 + 0x41E));
         func_08891474(D_08A631A8, xx, box.y + box.h * 8, &D_08938594, *(s16 *)(arg1 + 0x62E) / 3);
@@ -178,7 +178,7 @@ void func_0881AAA4(char *arg0, char *arg1, u8 arg2) {
         func_08891474(D_08A631A8, x, box.y + box.h * 10, &D_08938594, (s16)*(f32 *)(arg1 + 0x3AC));
         func_08891474(D_08A631A8, x, box.y + box.h * 11, &D_08938594, (s16)*(f32 *)(arg1 + 0x3A8));
         func_08890DE8(D_08A631A8, 0xE, 0xE);
-        func_0881B7F0(arg0, D_089CC438 + 0x69942, arg1 + 0x4E8, D_0893B038, top, D_0893B03C);
+        func_0881B7F0(arg0, (char *)D_089CC438 + 0x69942, arg1 + 0x4E8, D_0893B038, top, D_0893B03C);
         break;
     case 1:
         func_0881B408(arg0, arg1, 0);

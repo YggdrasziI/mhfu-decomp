@@ -4,16 +4,17 @@
  *
  * Draws string arg2 of the message table D_089CC438 at (x, y) in font 0x10.
  */
+#include "unk_game.h"
 
 typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 
 extern void func_08890E40(char *, signed char);
-extern char *func_08851680(char *, u16);
+extern char *func_08851680(Unk089CC438 *, u16);
 extern void func_088920A8(char *, s16, s16, char *, ...);
 
 void func_088BA54C(s32 x, s32 y, u16 id) {

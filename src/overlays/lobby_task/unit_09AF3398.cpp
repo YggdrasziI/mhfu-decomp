@@ -1,6 +1,7 @@
 /* unit_09AF3398: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AF3398_lobby_task.
  */
+#include "unk_game.h"
 
 /* Creates a particle at a joint of its owner, shifted by an offset turned with the heading.
  * Owns the offset D_09B0D900 (four floats) and one pointer to a virtual member:
@@ -109,7 +110,7 @@ typedef struct Obj {
 extern "C" {
 
 extern char *D_08A631A0;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09D19760;
 extern char D_09B0D7D0_lobby_task[];
 extern char D_09B0D808_lobby_task[];

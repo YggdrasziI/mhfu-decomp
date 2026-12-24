@@ -6,6 +6,7 @@
  * The two colours are s8 locals: as s32 they are sign-extended for
  * func_08890E38's s8 parameter.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef signed char s8;
@@ -13,7 +14,7 @@ typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern u16 D_089AC98A;
 extern char D_089385F0;
@@ -25,7 +26,7 @@ extern u8 func_08822990(char *, s32);
 extern s16 func_088DA398(s32, u8);
 extern u8 func_088D6A1C(s32, u8);
 extern void func_08890E38(char *, s8);
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_08891474(char *, s16, s16, char *, ...);
 extern int sprintf(char *, char *, ...);
 extern int strcpy(char *, char *);

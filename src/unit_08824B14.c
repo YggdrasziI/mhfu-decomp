@@ -5,7 +5,7 @@
  * .data) and an initialised local array (0x08938650-0x08938654, in .data),
  * opened in a nested block where the original copies it.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -16,7 +16,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 
 extern char *D_08A631A8;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A44C5C;
 extern u16 D_08938654;
 extern u16 D_08938656;
@@ -40,8 +40,8 @@ extern void func_08890E08(char *, s8);
 extern void func_08825DA8(char *);
 extern void func_08825148(char *);
 extern void func_08825ADC(char *, s32, u16, s32);
-extern u16 *func_08856884(char *, s32);
-extern char *func_0885151C(char *, u16);
+extern u16 *func_08856884(Unk089CC438 *, s32);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_0882FC50(char *, char *, char *, s32);
 extern void func_0882DCA0(char *, s32, u16, u16, u16, s32);
 extern void func_08890DE8(char *, s8, u8);

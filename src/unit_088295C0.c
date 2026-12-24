@@ -4,14 +4,15 @@
  *
  * Search the next used slot from the current index.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
-extern u16 *func_08856884(char *, s32);
+extern u16 *func_08856884(Unk089CC438 *, s32);
 
 s32 func_088295C0(char *arg0, char *arg1) {
     u16 n;

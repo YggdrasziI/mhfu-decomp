@@ -14,7 +14,7 @@ typedef unsigned int u32;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
 extern u8 func_08865CB8(char *, s32, s32);
-extern u8 func_0884FA5C(char *, s32);
+extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern u16 func_088D81FC(char *, u16, u8);
 extern u8 func_088DACA4(char *);
@@ -34,7 +34,7 @@ void func_09A6A768_game_task(char *p) {
             *(u32 *)(p + 0x614) &= ~1;
             return;
         }
-        if (func_0884FA5C((char *)D_089CC438, 1) == 1) {
+        if (func_0884FA5C(D_089CC438, 1) == 1) {
             *(u32 *)(p + 0x614) &= ~1;
             return;
         }

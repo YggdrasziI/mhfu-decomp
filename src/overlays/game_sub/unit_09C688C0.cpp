@@ -15,6 +15,7 @@
  * it; the group byte is kept as an `s32`. Field and helper names are
  * hypotheses read from the code.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 typedef signed char s8;
 typedef unsigned char u8;
@@ -76,7 +77,7 @@ typedef struct Obj2 {
 extern "C" {
 extern s32 *D_089CC000;
 extern s32 D_089CBFFC;
-extern s32 D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C58;
 extern char D_09CE9640_game_sub[];
 extern char D_09CE9668_game_sub[];
@@ -85,8 +86,8 @@ extern char D_09CE9820_game_sub[];
 
 void func_08860A78(s32, Model *);
 void func_08860EC0(s32, Model *);
-void func_08852618(s32 arg0, char *k, f32 *out, f32 t);
-void func_08852114(s32 arg0, f32 t, char *k, Vec *out);
+void func_08852618(Unk089CC438 *arg0, char *k, f32 *out, f32 t);
+void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
 void func_08860648(Bone *);
 void func_08862BB8(Part *, u16, u8);
 void func_0884CDE4(s32, Mtx *);

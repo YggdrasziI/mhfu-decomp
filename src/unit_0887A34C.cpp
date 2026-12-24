@@ -127,7 +127,7 @@ void func_0887A34C(char *arg0) {
     func_0887D02C(x2, 0xF, func_09A63198(D_09A44C5C, D_089B53C8), 0x10);
     func_088912BC(D_08A631A8, x2, 0xF, (s32) ((char *)D_089CC438 + 0x4A0));
     func_0887D02C(0xF4, 0xB2, func_09A63198(D_09A44C5C, D_089B53E0), 0x10);
-    func_08891474(D_08A631A8, 0xF4, 0xB2, &D_089A891C, *(s32 *)((char *)D_089CC438 + 0x696EC));
+    func_08891474(D_08A631A8, 0xF4, 0xB2, &D_089A891C, D_089CC438->unk696EC);
 }
 
 }

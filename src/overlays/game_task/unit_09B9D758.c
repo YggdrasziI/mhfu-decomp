@@ -1,6 +1,7 @@
 /* unit_09B9D758: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B9D758_game_task.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -15,7 +16,7 @@ typedef float f32;
 typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 typedef struct Mtx { f32 m[16]; } __attribute__((aligned(16))) Mtx;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09D19760;
 extern s16 D_09C0B6C0_game_task[];
 extern u8 func_08862748(char *, s32);
@@ -139,7 +140,7 @@ void func_09B9D758_game_task(char *o, char *node) {
 
     mdl = D_09D19760 + 0x19040;
     pal = D_09D19760 + 0x19460;
-    if (same_id(*(u16 *)(o + 0x18), D_089CC438)) {
+    if (same_id(*(u16 *)(o + 0x18), (char *)D_089CC438)) {
         mtx_scale(&m, *(f32 *)(o + 0xA0), *(f32 *)(o + 0xA0), *(f32 *)(o + 0xA0));
         v3_set(&m.m[12], *(f32 *)(node + 0x20), *(f32 *)(node + 0x24), *(f32 *)(node + 0x28));
         rot_xyz(&m, 0.0f, ANG(*(s32 *)(o + 0x94)), 0.0f);

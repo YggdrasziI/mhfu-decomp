@@ -1,3 +1,4 @@
+#include "unk_game.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 /* unit_09D50308: module em75 (ULES01213)
@@ -101,7 +102,7 @@ extern "C" {
 
 extern char *D_09C121B0;
 extern char *D_09C18FD0;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern s32 D_09D62308_em75[];
 extern char D_09D62378_em75[];
@@ -109,8 +110,8 @@ extern Vec D_09D624E0_em75[];
 extern f32 D_09D62510_em75[];
 extern Vec D_09D62550_em75[];
 extern Node *func_09B66C68(char *);
-extern f32 func_088526B4(char *);
-extern f32 func_088526F8(char *);
+extern f32 func_088526B4(Unk089CC438 *);
+extern f32 func_088526F8(Unk089CC438 *);
 extern u32 func_088900C4(char *, s32);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern void func_09B67638(Obj *, s32);
@@ -236,7 +237,7 @@ void func_09D50308_em75(Obj *o) {
     o->hC2 = 0;
     switch (o->kind) {
     case 1:
-        if ((s32)(o->h18 == cur_id(D_089CC438)) == 1) {
+        if ((s32)(o->h18 == cur_id((char *)D_089CC438)) == 1) {
             o->u.hit.h2 = 0;
             o->u.hit.b4 = 0;
             o->u.hit.h0 = e->unk324;

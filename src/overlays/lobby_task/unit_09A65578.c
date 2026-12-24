@@ -32,11 +32,11 @@ extern char *D_089CBBEC;
 extern char *D_09B22D70_lobby_task;
 
 extern void func_09A7BA50_lobby_task(char *, s32);
-extern void func_0884FC0C(char *, s32);
-extern u8 func_08855278(char *, s32);
-extern void func_088551F0(char *, s32);
+extern void func_0884FC0C(Unk089CC438 *, s32);
+extern u8 func_08855278(Unk089CC438 *, s32);
+extern void func_088551F0(Unk089CC438 *, s32);
 extern u8 func_08830728(char *, s8, s16, s16);
-extern u8 func_0884FB38(char *, s32);
+extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern void func_0884FAC4(char *, s32);
 extern void func_09A7B178_lobby_task(char *, s32);
 
@@ -48,7 +48,7 @@ void func_09A65578_lobby_task(Shop *o) {
         return;
     }
     func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 8);
-    func_0884FC0C((char *)D_089CC438, -e->price);
+    func_0884FC0C(D_089CC438, -e->price);
     switch (e->id) {
     case 0:
     case 1:
@@ -61,11 +61,11 @@ void func_09A65578_lobby_task(Shop *o) {
     case 3:
         if (st[0] < 2) {
             st[0] = 2;
-            if ((u8)func_08855278((char *)D_089CC438, 0x13) == 0) {
-                func_088551F0((char *)D_089CC438, 0x13);
+            if ((u8)func_08855278(D_089CC438, 0x13) == 0) {
+                func_088551F0(D_089CC438, 0x13);
                 func_08830728(D_089CBBEC, 7, 0x13, 0);
             }
-            if (func_0884FB38((char *)D_089CC438, 0xEC) == 0) {
+            if (func_0884FB38(D_089CC438, 0xEC) == 0) {
                 func_0884FAC4((char *)D_089CC438, 0xEC);
                 func_09A7B178_lobby_task(D_09B22D70_lobby_task, 0x13);
             }
@@ -83,8 +83,8 @@ void func_09A65578_lobby_task(Shop *o) {
         if (st[1] < 2) {
             st[1] = 2;
             D_089CC438->unk6A23F += 3;
-            if ((u8)func_08855278((char *)D_089CC438, 0x12) == 0) {
-                func_088551F0((char *)D_089CC438, 0x12);
+            if ((u8)func_08855278(D_089CC438, 0x12) == 0) {
+                func_088551F0(D_089CC438, 0x12);
                 func_08830728(D_089CBBEC, 7, 0x12, 0);
             }
         }
@@ -113,8 +113,8 @@ void func_09A65578_lobby_task(Shop *o) {
     case 12:
         if (st[2] < 4) {
             st[2] = 4;
-            if ((u8)func_08855278((char *)D_089CC438, 0x10) == 0) {
-                func_088551F0((char *)D_089CC438, 0x10);
+            if ((u8)func_08855278(D_089CC438, 0x10) == 0) {
+                func_088551F0(D_089CC438, 0x10);
                 func_08830728(D_089CBBEC, 7, 0x10, 0);
             }
         }
@@ -142,8 +142,8 @@ void func_09A65578_lobby_task(Shop *o) {
     case 18:
         if (st[3] < 4) {
             st[3] = 4;
-            if ((u8)func_08855278((char *)D_089CC438, 0x11) == 0) {
-                func_088551F0((char *)D_089CC438, 0x11);
+            if ((u8)func_08855278(D_089CC438, 0x11) == 0) {
+                func_088551F0(D_089CC438, 0x11);
                 func_08830728(D_089CBBEC, 7, 0x11, 0);
             }
         }

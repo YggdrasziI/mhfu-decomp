@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A61818_game_task.
  */
+#include "unk_game.h"
 
 /* func_09A61818_game_task (overlay game_task, ULES01213)
  *
@@ -21,7 +22,7 @@ typedef void (C::*PMF)();
 typedef struct V38_0 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24(); virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34(); virtual s32 vfunc_38(); } V38_0;
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CC434;
 extern s32 D_08A62D8C;
 extern char *D_08A62CB4;
@@ -29,7 +30,7 @@ extern char *D_08A631A0;
 extern char *D_09A1FDDC;
 extern char *D_09A0B544;
 extern char *D_09CFBC28;
-extern s32 func_0884FB6C(char *);
+extern s32 func_0884FB6C(Unk089CC438 *);
 extern void func_08882B58(s32, s32, s32);
 extern void func_08885530(s32, s32);
 extern void func_088ADE7C(char *);
@@ -37,9 +38,9 @@ extern s32 func_088ADEAC(char *);
 extern void func_088906DC(char *);
 extern void func_09C2B9A8(char *, u8);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
-extern void func_088553DC(char *);
+extern void func_088553DC(Unk089CC438 *);
 extern void func_0887EA88(char *);
-extern s32 func_08855410(char *);
+extern s32 func_08855410(Unk089CC438 *);
 extern void func_0887EB20(char *);
 extern void func_088741D4(char *);
 extern void func_09C2B278(char *);
@@ -74,14 +75,14 @@ extern "C" void func_09A61818_game_task(char *arg0) {
 
             func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
             p = D_08A62CB4;
-            *(s32 *)(D_089CC438 + 0x70000 - 0x6910) = *(s32 *)(p + 0x104);
-            *(s32 *)(D_089CC438 + 0x70000 - 0x6918) = *(s32 *)(p + 0x108);
+            *(s32 *)((char *)D_089CC438 + 0x70000 - 0x6910) = *(s32 *)(p + 0x104);
+            *(s32 *)((char *)D_089CC438 + 0x70000 - 0x6918) = *(s32 *)(p + 0x108);
             func_088553DC(D_089CC438);
             {
-                char *q = D_089CC438;
+                Unk089CC438 *q = D_089CC438;
 
-                if ((bool)(*(s32 *)(q + 0x70000 - 0x50EC) & 4) != 0) {
-                    *(q + 0x70000 - 0x515C) = 1;
+                if ((bool)(*(s32 *)((char *)q + 0x70000 - 0x50EC) & 4) != 0) {
+                    *((char *)q + 0x70000 - 0x515C) = 1;
                     func_0887EA88(D_08A62CB4);
                 } else if (func_08855410(q) != 0) {
                     func_0887EB20(D_08A62CB4);

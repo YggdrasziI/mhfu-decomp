@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -27,7 +28,7 @@ typedef struct {
 
 extern List *D_08A62C40;
 
-extern s32 func_088567B4(char *);
+extern s32 func_088567B4(Unk089CC438 *);
 extern u32 *func_088597FC(List *);
 extern s32 func_088596C8(List *, s32 *, s32, s32);
 extern void func_0885980C(List *, u32 *);
@@ -67,7 +68,7 @@ static inline void submit(List *list, Packet *pkt, s32 layer) {
     }
 }
 
-void func_0885658C(char *arg0) {
+void func_0885658C(Unk089CC438 *arg0) {
     Packet pkt;
     u32 *p;
 

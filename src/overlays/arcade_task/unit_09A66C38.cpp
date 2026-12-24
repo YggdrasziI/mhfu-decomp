@@ -56,7 +56,7 @@ extern char D_09A6E7F0_arcade_task[];
 extern char D_09A6E808_arcade_task[];
 
 extern void func_0884D790(char *, s16, s32);
-extern void func_08850FB8(char *);
+extern void func_08850FB8(Unk089CC438 *);
 extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_0889A008(char *);
 extern void func_09C2B278(char *);
@@ -81,7 +81,7 @@ extern u8 func_08826F80(char *, s32);
 extern void func_08826FCC(char *, char *, s32);
 extern void func_088277DC(char *, char *);
 extern void func_0882F9A8(char *, char *, char *, s32, s32, s32);
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_08890E08(char *, s8);
 extern void func_088B871C(VObj *);
 extern char *func_088DCEBC(s32, s32);
@@ -128,7 +128,7 @@ extern "C" void func_09A66C38_arcade_task(char *arg0) {
         return;
     }
     STEP(arg0) = NEXT(arg0);
-    func_08850FB8((char *)D_089CC438);
+    func_08850FB8(D_089CC438);
     if ((s32)((NET_FLAGS & 0x400) != 0) != 0) {
         NET_FLAGS &= ~0x400;
         STEP(arg0) = 2;
@@ -284,7 +284,7 @@ extern "C" void func_09A66C38_arcade_task(char *arg0) {
     func_08825DA8(ui);
     switch (UI_PAGE) {
     case 0:
-        sprintf(buf, D_09A6E808_arcade_task, func_0885151C((char *)D_089CC438, D_089AC850));
+        sprintf(buf, D_09A6E808_arcade_task, func_0885151C(D_089CC438, D_089AC850));
         func_0882F9A8(D_089CBBEC, D_09A6E7F0_arcade_task, buf, UI_TAB, 0xFF, 6);
         func_09A6C770_arcade_task(arg0, UI_KIND, UI_MSG);
         break;

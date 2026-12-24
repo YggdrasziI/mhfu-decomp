@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_08819128: draw an entry for a kind and id (a record box for kind 1
  * above 0x18, else a text box picked from the flags at 0x528).
@@ -23,7 +24,7 @@ extern u16 D_0893B194[];
 extern u16 D_0893B1A8[];
 extern u8 D_0899D198[][24];
 extern char *D_08A631A8;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u16 D_089AC864;
 extern s32 D_09B22D70;
 extern u16 *D_0893AF34[];
@@ -34,7 +35,7 @@ extern void func_0882E2C0(char *, u16, u16, u16, u16, u16, u8, s32);
 extern u8 func_088303A0(char *, s32);
 extern void func_08890E38(char *, s8);
 extern void func_08890DE8(char *, s8, u8);
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_088920A8(char *, s16, s16, char *, ...);
 extern char *func_09A7B790(s32, u16);
 extern void func_0882FC50(char *, u16 *, char *, s32);

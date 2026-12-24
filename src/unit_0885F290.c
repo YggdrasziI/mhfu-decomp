@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_0885F290: ORs a 4-bit value into one of three nibble tables chosen
  * by arg1 (0, 1 or 2) inside the block at D_089CC438 + 0x4A0, at nibble
@@ -14,10 +15,10 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 void func_0885F290(s32 arg0, u8 arg1, u16 arg2, u8 arg3) {
-    u8 *p = (u8 *)(D_089CC438 + 0x4A0);
+    u8 *p = (u8 *)((char *)D_089CC438 + 0x4A0);
     u16 n;
 
     switch (arg1) {

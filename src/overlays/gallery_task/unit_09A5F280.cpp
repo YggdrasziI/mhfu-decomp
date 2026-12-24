@@ -36,7 +36,7 @@ extern s32 D_09A0B540;
 extern char *D_08A62D8C;
 extern s32 __ptmf_test(f32 *);
 extern s32 func_08898694(s32, s32, s32);
-extern void func_0884FAFC(char *, s32);
+extern void func_0884FAFC(Unk089CC438 *, s32);
 extern void func_0888571C(char *, s32, s32);
 extern void func_088807CC(char *, u16);
 extern void func_0884D790(char *, s16, s32);
@@ -74,7 +74,7 @@ void func_09A5F280_gallery_task(char *arg0) {
             *(s8 *)(arg0 + 0x20) = D_089CC438->unk482 >> 8;
             *(s8 *)(arg0 + 0x21) = D_089CC438->unk482;
             if (D_089CC438->unk423 != 0) {
-                func_0884FAFC((char *)D_089CC438,
+                func_0884FAFC(D_089CC438,
                     *(s16 *)(D_09A61260_gallery_task + *(u16 *)(D_09A60F86_gallery_task + (arg0 + 0x22)[*(s8 *)(arg0 + 0x21)] * 12) * 4));
             }
             func_0888571C(D_08A62D8C, 1, 1);

@@ -1,6 +1,8 @@
 /* unit_09ADEB30: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ADEB30_lobby_task.
  */
+#include "unk_game.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef signed short s16;
@@ -61,7 +63,7 @@ typedef struct {
     s8 unk5FF;   /* 0x5FF */
 } Window;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern Window *D_089CBBEC;
 extern s32 D_08A62C50;
 extern s32 D_08A62C74;
@@ -71,7 +73,7 @@ extern s32 D_09A4F0C4;
 
 extern void func_08829EF8(Window *, s32);
 extern u8 func_08830728(Window *, s8, s16, s16);
-extern u16 func_08853ABC(char *, u16, u16, u16);
+extern u16 func_08853ABC(Unk089CC438 *, u16, u16, u16);
 extern u8 func_0885B718(s32, char *, s32, s32);
 extern s16 func_0885B82C(s32, u8 *, char *, s16, s16, s32);
 extern s16 func_0885BB00(s32, u16, s16, u16);
@@ -90,9 +92,9 @@ extern u16 func_09AEC4B0_lobby_task(Menu *, u16, u8);
 
 /* Item combining menu: first item, second item, confirmation, result. */
 u16 func_09ADEB30_lobby_task(Menu *m, u16 pad) {
-    char *g = D_089CC438;
-    Box *box = (Box *)(g + 0x4A0);
-    char *pl = func_088DCEBC(D_09A4F0C4, *(u8 *)(g + 0x28));
+    Unk089CC438 *g = D_089CC438;
+    Box *box = (Box *)((char *)g + 0x4A0);
+    char *pl = func_088DCEBC(D_09A4F0C4, g->unk28);
 
     D_089CBBEC->flags &= ~4;
     switch (m->step) {

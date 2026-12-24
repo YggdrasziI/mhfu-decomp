@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_0886A8AC */
 
@@ -77,12 +78,12 @@ typedef struct VF4 {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u16 D_089A7EB0[];
 
 extern char *func_0886DD3C(char *, char *);
 extern u8 func_0886D8A8(char *, s16);
-extern u8 func_0884FC74(char *, u8);
+extern u8 func_0884FC74(Unk089CC438 *, u8);
 extern s16 func_09ACBF40(char *);
 extern s32 func_08872CC0(s32, s8, s8);
 extern u8 func_0886AA28(char *, char *);

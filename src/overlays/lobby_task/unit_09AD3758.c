@@ -1,6 +1,7 @@
 /* unit_09AD3758: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AD3758_lobby_task.
  */
+#include "unk_game.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 
@@ -12,7 +13,7 @@ typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62D8C;
 extern char *D_09A4F060;
 extern char *D_09CFB898;
@@ -189,15 +190,15 @@ void func_09AD3758_lobby_task(UnkObj_A *p) {
             p->unk1D5 = 0x14;
             if (p->unk299 == 0x9D) {
                 for (i = 0; i < 5; i++) {
-                    if (*(s8 *)(D_089CC438 + i * 0x70 + 0x696FC) == 4) {
-                        ((Ent *)(D_089CC438 + 0x696FC))[i].state = *(s8 *)(D_09CFB898 + 2);
+                    if (*(s8 *)((char *)D_089CC438 + i * 0x70 + 0x696FC) == 4) {
+                        ((Ent *)((char *)D_089CC438 + 0x696FC))[i].state = *(s8 *)(D_09CFB898 + 2);
                         break;
                     }
                 }
             } else {
                 for (j = 0; j < 13; j++) {
-                    if (flag_clear((s8 *)(D_089CC438 + j * 0x70 + 0x69BEC)) == 0) {
-                        ((Ent *)(D_089CC438 + 0x69BEC))[j].state &= ~0x10;
+                    if (flag_clear((s8 *)((char *)D_089CC438 + j * 0x70 + 0x69BEC)) == 0) {
+                        ((Ent *)((char *)D_089CC438 + 0x69BEC))[j].state &= ~0x10;
                         break;
                     }
                 }

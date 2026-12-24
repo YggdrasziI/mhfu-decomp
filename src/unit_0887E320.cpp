@@ -9,7 +9,7 @@
  * read before being set, as in the original. Each insertion loop has its own
  * counters (register allocation).
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -24,7 +24,7 @@ typedef struct {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C54;
 extern char *D_08A631A0;
 
@@ -46,7 +46,7 @@ s32 func_0887E320(char *arg0) {
     s32 m;
     s32 m2;
     s32 ret;
-    char *g;
+    Unk089CC438 *g;
     s32 q;
     s32 j;
     s32 j2;
@@ -73,12 +73,12 @@ s32 func_0887E320(char *arg0) {
     rec2.time = *(s32 *) (arg0 + 0x120);
     hard = (bool) (*(s32 *) (D_08A631A0 + 0xF7A57C) & 1);
     g = D_089CC438;
-    q = *(u16 *) (g + 0x6AF12);
+    q = g->unk6AF12;
     if (hard == 0) {
         if (q >= 0x5209 && q < 0x5221) {
             idx = q - 0x5209;
-            a = (Rec *) (g + idx * 4 + 0x679A8);
-            b = (Rec *) (g + idx * 4 + 0x67B94);
+            a = (Rec *) ((char *)g + idx * 4 + 0x679A8);
+            b = (Rec *) ((char *)g + idx * 4 + 0x67B94);
             n = 1;
         } else {
             return 0;
@@ -86,12 +86,12 @@ s32 func_0887E320(char *arg0) {
     } else {
         if (q >= 0x55F1 && q < 0x55F8) {
             idx = q - 0x55F1;
-            a = (Rec *) (g + idx * 20 + 0x67A04);
-            b = (Rec *) (g + idx * 20 + 0x67BF0);
+            a = (Rec *) ((char *)g + idx * 20 + 0x67A04);
+            b = (Rec *) ((char *)g + idx * 20 + 0x67BF0);
         } else {
             idx = q - 0xEE43;
-            a = (Rec *) (g + idx * 20 + 0x67A04);
-            b = (Rec *) (g + idx * 20 + 0x67BF0);
+            a = (Rec *) ((char *)g + idx * 20 + 0x67A04);
+            b = (Rec *) ((char *)g + idx * 20 + 0x67BF0);
         }
         n = 5;
     }

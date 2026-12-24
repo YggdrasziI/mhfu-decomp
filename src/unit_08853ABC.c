@@ -3,7 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  * Speed setting (`#pragma optimize_for_size off`): needed to match.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -19,10 +19,10 @@ typedef struct {
 
 extern u8 D_0899D19B[];
 extern char *D_08A62C50;
-extern s16 func_08850EC4(char *arg0);
+extern s16 func_08850EC4(Unk089CC438 *arg0);
 extern void func_0885ACA0(char *, s32);
 
-u16 func_08853ABC(char *arg0, s32 id, u16 count, u16 slot) {
+u16 func_08853ABC(Unk089CC438 *arg0, s32 id, u16 count, u16 slot) {
     char *base;
     Item *e;
     u32 max;
@@ -31,7 +31,7 @@ u16 func_08853ABC(char *arg0, s32 id, u16 count, u16 slot) {
     u32 diff;
     s16 *c;
 
-    base = arg0 + 0x4A0;
+    base = (char *)arg0 + 0x4A0;
     n = func_08850EC4(arg0);
     max = D_0899D19B[(id & 0xFFFF) * 24];
     if (max != 0xFF) {

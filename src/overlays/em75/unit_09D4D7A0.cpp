@@ -145,9 +145,9 @@ extern char D_09D61C20_em75[];
 extern char D_09D61C68_em75[];
 extern char D_09D61C88_em75[];
 
-extern f32 func_088526B4(char *);
+extern f32 func_088526B4(Unk089CC438 *);
 extern u32 func_088900C4(char *, s32);
-extern void func_08852114(char *arg0, f32 t, char *k, Vec *out);
+extern void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
 extern s32 func_08866284(Owner *);
 extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 extern Owner *func_088DCEBC(s32, s32);
@@ -360,22 +360,22 @@ void func_09D4D7A0_em75(Obj *o) {
                         Vec scl;
                         f32 s;
 
-                        s = 1.4f + 0.2f * func_088526B4((char *)D_089CC438);
+                        s = 1.4f + 0.2f * func_088526B4(D_089CC438);
                         vec_copy(&o->pos, &pos);
                         vec_set(&scl, s, s, s, 0.0f);
-                        vec_set(&spin, 0.0f, 0.0f, D2R(1.0f + func_088526B4((char *)D_089CC438)), 0.0f);
+                        vec_set(&spin, 0.0f, 0.0f, D2R(1.0f + func_088526B4(D_089CC438)), 0.0f);
                         vec_set(&rot, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
                         func_09CADA50(0x102D, get_a(D_09D19760), get_b(D_09D19760), 0x4A, 0x1E, &o->pos, &rot, &scl,
                                       D_09D618A0_em75, &spin, D_09D618D8_em75, D_09D61910_em75);
-                        vec_set(&spin, 0.0f, 0.0f, D2R(1.0f + func_088526B4((char *)D_089CC438)), 0.0f);
+                        vec_set(&spin, 0.0f, 0.0f, D2R(1.0f + func_088526B4(D_089CC438)), 0.0f);
                         vec_set(&rot, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
                         func_09CADA50(0x102D, get_a(D_09D19760), get_b(D_09D19760), 0x4A, 0x1E, &o->pos, &rot, &scl,
                                       D_09D61938_em75, &spin, D_09D61970_em75, D_09D619A8_em75);
-                        vec_set(&spin, 0.0f, 0.0f, D2R(1.0f + func_088526B4((char *)D_089CC438)), 0.0f);
+                        vec_set(&spin, 0.0f, 0.0f, D2R(1.0f + func_088526B4(D_089CC438)), 0.0f);
                         vec_set(&rot, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
                         func_09CADA50(0x102D, get_a(D_09D19760), get_b(D_09D19760), 0x4A, 0x1E, &o->pos, &rot, &scl,
                                       D_09D619D0_em75, &spin, D_09D61A08_em75, D_09D61A40_em75);
-                        vec_set(&spin, 0.0f, 0.0f, D2R(1.0f + func_088526B4((char *)D_089CC438)), 0.0f);
+                        vec_set(&spin, 0.0f, 0.0f, D2R(1.0f + func_088526B4(D_089CC438)), 0.0f);
                         vec_set(&rot, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
                         func_09CADA50(0x102D, get_a(D_09D19760), get_b(D_09D19760), 0x4A, 0x1E, &o->pos, &rot, &scl,
                                       D_09D61A68_em75, &spin, D_09D61AA0_em75, D_09D61AD8_em75);
@@ -409,7 +409,7 @@ void func_09D4D7A0_em75(Obj *o) {
                 s8 k;
 
                 k = func_088DE060(D_09A4F0D0, o->owner->kind);
-                s = 1.4f + 0.2f * func_088526B4((char *)D_089CC438);
+                s = 1.4f + 0.2f * func_088526B4(D_089CC438);
                 vec_copy(&o->pos, &pos);
                 vec_set(&scl, s, s, s, 0.0f);
                 vec_set(&rot, 0.0f, 0.0f, 0.0f, 0.0f);
@@ -442,7 +442,7 @@ void func_09D4D7A0_em75(Obj *o) {
             rot_y(&off, ANG(o->ry));
             vec_add(&off, &o->org, &o->pos);
             move_node(o);
-            func_08852114((char *)D_089CC438, (f32)o->time, D_09D61C88_em75, &o->v140);
+            func_08852114(D_089CC438, (f32)o->time, D_09D61C88_em75, &o->v140);
             ground = func_09C3FB70(D_09D1A060, &o->pos, &o->prev);
             if (o->pos.y < ground) {
                 o->pos.y += o->prev.y;
@@ -467,7 +467,7 @@ void func_09D4D7A0_em75(Obj *o) {
                 vec_add(&off, &o->org, &o->node->pos);
                 o->node->flags &= ~4;
             }
-            func_08852114((char *)D_089CC438, (f32)o->life, D_09D61C88_em75, &o->v140);
+            func_08852114(D_089CC438, (f32)o->life, D_09D61C88_em75, &o->v140);
             break;
         }
         switch (o->state2) {

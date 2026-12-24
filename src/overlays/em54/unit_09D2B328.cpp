@@ -93,7 +93,7 @@ extern void func_09AC9A58(VObj *p);
 extern void func_09AD37F8(VObj *p, s16 n);
 extern void func_09AD7668(VObj *p);
 extern void func_09AD8550(VObj *p);
-extern u8 func_0884FB38(char *, s32);
+extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern s32 func_0886A30C(char *, s32);
 extern void func_08813B3C(char *, VObj *);
 extern void func_09AD8278(VObj *p);
@@ -387,7 +387,7 @@ extern "C" void func_09D2B328_em54(VObj *p) {
     switch (D_089CC438->unk6AF12) {
     case 0x284E:
         if (p->b1E8 == 0x36 || p->b1E8 == 0x3C) {
-            if (func_0884FB38((char *)D_089CC438, 0x148) == 0) {
+            if (func_0884FB38(D_089CC438, 0x148) == 0) {
                 if ((id = p->h29A, conv_id(p->h29A, id)) == 4 && id == D_089CC438->unk6AF0E) {
                     if (D_089CC438->unk422 == 1 && p->b298 != 6) {
                         p->v88(6, 6, 1);
@@ -399,7 +399,7 @@ extern "C" void func_09D2B328_em54(VObj *p) {
         break;
     case 0x284D:
         if (p->b1E8 == 0x36 || p->b1E8 == 0x3C) {
-            if (func_0884FB38((char *)D_089CC438, 0x14E) == 0) {
+            if (func_0884FB38(D_089CC438, 0x14E) == 0) {
                 if ((id = p->h29A, conv_id(p->h29A, id)) == 0x6A && id == D_089CC438->unk6AF0E) {
                     if (D_089CC438->unk422 == 1 && p->b298 != 6) {
                         p->v88(6, 2, 1);
@@ -410,7 +410,7 @@ extern "C" void func_09D2B328_em54(VObj *p) {
         }
         break;
     case 0x28AE:
-        if (func_0884FB38((char *)D_089CC438, 0x152) == 0) {
+        if (func_0884FB38(D_089CC438, 0x152) == 0) {
                 if ((id = p->h29A, conv_id(p->h29A, id)) == 0x7C && id == D_089CC438->unk6AF0E) {
                 if (D_089CC438->unk422 == 1 && p->b298 != 6) {
                     p->v88(6, 7, 1);
@@ -420,7 +420,7 @@ extern "C" void func_09D2B328_em54(VObj *p) {
         }
         break;
     case 0x28AD:
-        if (func_0884FB38((char *)D_089CC438, 0x14F) == 0) {
+        if (func_0884FB38(D_089CC438, 0x14F) == 0) {
                 if ((id = p->h29A, conv_id(p->h29A, id)) == 0xA9 && id == D_089CC438->unk6AF0E) {
                 if (D_089CC438->unk422 == 1 && p->b298 != 6) {
                     p->v88(6, 3, 1);
@@ -430,7 +430,7 @@ extern "C" void func_09D2B328_em54(VObj *p) {
         }
         break;
     case 0x290A:
-        if (func_0884FB38((char *)D_089CC438, 0x150) == 0) {
+        if (func_0884FB38(D_089CC438, 0x150) == 0) {
                 if ((id = p->h29A, conv_id(p->h29A, id)) == 0x41 && id == D_089CC438->unk6AF0E) {
                 if (D_089CC438->unk422 == 1 && p->b298 != 6) {
                     p->v88(6, 5, 1);

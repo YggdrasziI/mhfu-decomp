@@ -1,6 +1,8 @@
 /* unit_09AA5670: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA5670_lobby_task.
  */
+#include "unk_game.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -56,17 +58,17 @@ typedef struct {
 } Shop;
 typedef struct { u8 group; char pad[25]; } Rec;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern char *D_09B22D70_lobby_task;
 extern char *D_09B23690_lobby_task;
 extern Rec D_0894932D[];
 
 extern void memset(void *, s32, s32);
-extern void func_0884FBA4(char *, s32);
-extern void func_088551F0(char *, s32);
-extern u8 func_08855278(char *, s32);
-extern void func_08858E48(char *, Equip *);
+extern void func_0884FBA4(Unk089CC438 *, s32);
+extern void func_088551F0(Unk089CC438 *, s32);
+extern u8 func_08855278(Unk089CC438 *, s32);
+extern void func_08858E48(Unk089CC438 *, Equip *);
 extern u8 func_08830728(char *, s8, s16, s16);
 extern void func_09A7BA50_lobby_task(char *, s32);
 extern void func_09A7D3C0_lobby_task(char *);
@@ -144,10 +146,10 @@ void func_09AA5670_lobby_task(Shop *o) {
             u8 i;
 
             if (e->kind == 5) {
-                bits = (u32 *)(D_089CC438 + 0x6ADAC);
+                bits = (u32 *)((char *)D_089CC438 + 0x6ADAC);
                 p = a;
             } else {
-                bits = (u32 *)(D_089CC438 + 0x6ADC8);
+                bits = (u32 *)((char *)D_089CC438 + 0x6ADC8);
                 p = b;
             }
             i = 0;
@@ -163,7 +165,7 @@ void func_09AA5670_lobby_task(Shop *o) {
                 p++;
             }
             n = 0;
-            bits = (u32 *)(D_089CC438 + 0x6ADAC);
+            bits = (u32 *)((char *)D_089CC438 + 0x6ADAC);
             for (i = 0; i < 9; i++, bits++) {
                 n += popcount(*bits);
             }

@@ -1,7 +1,7 @@
 /* unit_09A6B498: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6B498_lobby_task.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -43,7 +43,7 @@ typedef struct Style {
 
 extern u16 D_089AC588[];
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern char D_09B03130_lobby_task[];
 extern char D_09B03138_lobby_task[];
@@ -75,8 +75,8 @@ extern char *func_09A7B790_lobby_task(s32, u16);
 extern void func_09A6BBC8_lobby_task(char *, s32, u8);
 extern void func_0882FC50(char *, char *, char *, s32);
 extern void func_088920A8(char *, s16, s16, char *, ...);
-extern char *func_0885151C(char *, u16);
-extern s16 func_08853004(char *, char *, s16, s16);
+extern char *func_0885151C(Unk089CC438 *, u16);
+extern s16 func_08853004(Unk089CC438 *, char *, s16, s16);
 extern void func_08890E38(char *, s32);
 extern void func_08891474(char *, s32, s16, char *, ...);
 extern void func_09A6BC48_lobby_task(char *, char *);
@@ -123,14 +123,14 @@ void func_09A6B498_lobby_task(char *self) {
         y = box.y;
         ids = D_09B05D90_lobby_task;
         for (i = 0; i < 2; i++, y += box.h, ids++) {
-            if (i == 0 && find_free2(D_089CC438 + 0x69BEC) == -1) {
+            if (i == 0 && find_free2((char *)D_089CC438 + 0x69BEC) == -1) {
                 col = 9;
             } else {
                 col = 0;
             }
             func_088915B0(D_08A631A8, box.x, y, col, func_09A7B790_lobby_task(D_09B22D70_lobby_task, *ids));
         }
-        if (*(s8 *)(self + 9) == 0 && find_free(D_089CC438) == -1) {
+        if (*(s8 *)(self + 9) == 0 && find_free((char *)D_089CC438) == -1) {
             func_09A6BBC8_lobby_task(self, 0x13, 0);
             return;
         }
@@ -164,9 +164,9 @@ void func_09A6B498_lobby_task(char *self) {
         func_08890E38(D_08A631A8, (*(u8 *)(self + 0xB) & 4) ? 9 : 0);
         y2 = box.y;
         for (j = 0; j < *(s8 *)(self + 4); j++, y2 += box.h) {
-            func_08891474(D_08A631A8, box.x, y2, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05300_lobby_task[*(u8 *)(D_089CC438 + *(s8 *)(self + j + 0xC) * 0x70 + 0x696FD)]));
+            func_08891474(D_08A631A8, box.x, y2, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05300_lobby_task[*(u8 *)((char *)D_089CC438 + *(s8 *)(self + j + 0xC) * 0x70 + 0x696FD)]));
         }
-        func_09A6BC48_lobby_task(self, D_089CC438 + *(s8 *)(*(s8 *)(self + 8) + (s32)self + 0xC) * 0x70 + 0x696FC);
+        func_09A6BC48_lobby_task(self, (char *)D_089CC438 + *(s8 *)(*(s8 *)(self + 8) + (s32)self + 0xC) * 0x70 + 0x696FC);
         func_09A6BC60_lobby_task(self);
         if (*(u8 *)(self + 0xB) & 4) {
             if (*(s8 *)(self + 9) == 0) {

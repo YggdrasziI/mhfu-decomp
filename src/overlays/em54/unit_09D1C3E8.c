@@ -232,7 +232,7 @@ void func_09D1C3E8_em54(Obj *o, Obj2 *a1) {
     Mtx m;
     s32 *dl;
     s32 white;
-    char *g;
+    Unk089CC438 *g;
     char *mdl;
     char *tex;
     u16 k;
@@ -242,8 +242,8 @@ void func_09D1C3E8_em54(Obj *o, Obj2 *a1) {
     Sub *sub = &o->sub;
 
     k = 1;
-    g = (char *)D_089CC438;
-    if (o->h18 != *(u16 *)(g + 0x6AF0E)) {
+    g = D_089CC438;
+    if (o->h18 != g->unk6AF0E) {
         return;
     }
     r = func_088DE060(D_09A4F0D0, o->bC4);

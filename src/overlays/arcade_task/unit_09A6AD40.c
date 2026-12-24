@@ -1,6 +1,8 @@
 /* unit_09A6AD40: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6AD40_arcade_task.
  */
+#include "unk_game.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -12,11 +14,11 @@ extern u16 D_089B7E98;
 extern u16 D_089B7ED0;
 extern u16 D_089B7ED4;
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern s32 D_09A4F0C4;
 extern void func_0882A9DC(char *, u16, u16, s32);
-extern s32 func_08857058(char *, s32, s32);
+extern s32 func_08857058(Unk089CC438 *, s32, s32);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E38(char *, s8);
 extern void func_088920A8(char *, s16, s16, char *, ...);

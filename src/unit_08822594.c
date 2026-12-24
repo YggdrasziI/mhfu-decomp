@@ -1,3 +1,4 @@
+#include "unk_game.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef signed char s8;
@@ -5,7 +6,7 @@ typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern u16 D_089AC988;
 extern char D_08938478;
@@ -13,8 +14,8 @@ extern u16 D_0893ACC4[];
 extern u16 D_0893ACB8[];
 extern u8 D_08930A34[];
 
-extern char *func_0885151C(char *, u16);
-extern char *func_08851528(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
+extern char *func_08851528(Unk089CC438 *, u16);
 extern void func_088915B0(char *, s16, s16, s8, char *, ...);
 
 void func_08822594(s32 arg0, char *arg1, u16 x, u16 y, s32 mask) {

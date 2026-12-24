@@ -1,6 +1,7 @@
 /* unit_09D63448: module stage013 (ULES01213)
  * Bounds (hypothesis): one function, func_09D63448_stage013.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -10,11 +11,11 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09CFB898;
 extern char D_09D63AF0_stage013[];
 
-extern void func_08852618(char *arg0, char *k, f32 *out, f32 t);
+extern void func_08852618(Unk089CC438 *arg0, char *k, f32 *out, f32 t);
 extern void func_08862354(float *, char *);
 extern void func_0886171C(char *, s32, char *, s32);
 extern s32 func_09C1C108(s32);

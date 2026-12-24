@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -14,7 +14,7 @@ typedef unsigned int u32;
 
 extern char *D_08A631A8;
 extern char *D_08A62C54;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s8 D_08938608[];
 extern u16 D_089AC954[];
 extern u16 D_089AC966;
@@ -30,7 +30,7 @@ extern char *func_0885F82C(char *, s32);
 extern s16 func_088DA740(s32, u16, s32);
 extern void func_08821924(char *, s32);
 extern u8 func_08823960(char *, s32, s16);
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
 extern void func_08890DFC(char *, s32, s16);
 extern void func_08892004(char *, char *, ...);

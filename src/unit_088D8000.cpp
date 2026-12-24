@@ -42,7 +42,7 @@ extern Rec D_08960BAC[];
 extern u8 D_089786F8[][0x20];
 extern Info D_0899D1A0[];
 
-extern Pair *func_08856884(char *, s32);
+extern Pair *func_08856884(Unk089CC438 *, s32);
 extern char *func_0885C580(char *, s32);
 extern u8 func_088D6A1C(char *, u8);
 extern void func_088D81E4(char *);
@@ -68,7 +68,7 @@ void func_088D8000(char *arg0) {
     if (*(u8 *)(func_0885C580(D_08A62C50, *(u16 *)(arg0 + 0x686)) + 3) == 0xFF) {
         *(s16 *)(arg0 + 0x646) = 0xFF;
     } else {
-        *(s16 *)(arg0 + 0x646) = func_08856884((char *)D_089CC438, *(u16 *)(arg0 + 0x686))->unk2;
+        *(s16 *)(arg0 + 0x646) = func_08856884(D_089CC438, *(u16 *)(arg0 + 0x686))->unk2;
     }
     *(u8 *)(arg0 + 0x67D) = D_089786F8[D_08960BAC[*(u16 *)(arg0 + 0x4EA)].unk0][*(u8 *)(arg0 + 0x55C)];
     if (func_088D6A1C(arg0, 0xAA) == 1) {

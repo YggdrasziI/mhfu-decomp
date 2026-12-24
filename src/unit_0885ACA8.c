@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_0885ACA8: adds arg2 to the count of item arg1 in the 24 (id, count)
  * slots at D_089CC438 + 0x4A0 + 0x3F28, capped by the table byte
@@ -30,7 +31,7 @@ typedef struct {
     Slot slots[24];
 } Inv;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u8 D_0899D19B[][24];
 
 extern s32 func_0885AED0(char *, u16);
@@ -46,7 +47,7 @@ u16 func_0885ACA8(char *arg0, u16 arg1, s16 arg2) {
     u8 max;
     s16 m;
 
-    inv = (Inv *)(D_089CC438 + 0x4A0);
+    inv = (Inv *)((char *)D_089CC438 + 0x4A0);
     ent = D_0899D19B[arg1];
     if (*ent == 0xFF) {
         arg2 = 0xFF;

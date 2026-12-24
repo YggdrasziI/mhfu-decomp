@@ -2,6 +2,8 @@
  *
  * Bounds (hypothesis): one function, func_09C6CD50_game_sub.
  */
+#include "unk_game.h"
+
 /* func_09C6CD50_game_sub (game_sub.ovl, ULES01213) */
 #pragma optimize_for_size off
 
@@ -58,7 +60,7 @@ typedef struct Obj2 {
 
 extern u32 *D_089CC000;
 extern f32 *D_089CBBE4;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u8 *D_09D19760_game_sub;
 extern f32 D_09CE9D20_game_sub[];
 extern u8 D_09CE9E48_game_sub[];
@@ -140,11 +142,11 @@ void func_09C6CD50_game_sub(Obj *o, Obj2 *arg1) {
     s16 mode;
     f32 s;
     char *cam;
-    char *g;
+    Unk089CC438 *g;
     f32 x, y, z;
 
     g = D_089CC438;
-    if (o->h200 != *(u16 *)(g + 0x6AF0E)) {
+    if (o->h200 != g->unk6AF0E) {
         return;
     }
     part = &o->parts[arg1->idx];

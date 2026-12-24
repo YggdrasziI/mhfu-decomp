@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 /* func_088C2168 */
@@ -13,14 +13,14 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C6C;
 extern s32 D_08A62D8C;
 extern int memset(void *, s32, s32);
-extern void func_08852A50(char *);
+extern void func_08852A50(Unk089CC438 *);
 extern void func_088C12BC(char *, s16);
 extern void func_088C1694(char *, s32);
-extern char *func_08851680(char *, u16);
+extern char *func_08851680(Unk089CC438 *, u16);
 extern void func_088BFEF8(char *, char *);
 extern void func_088C30B8(char *, u8, s32);
 extern void func_088BF858(char *, s32);

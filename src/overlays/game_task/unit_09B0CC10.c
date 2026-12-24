@@ -4,6 +4,7 @@
  * func_09AC5228_game_task; state 1 waits for flag 0x157 (func_0884FB38),
  * then advances, sets bit 0x8000 of 0x638 and calls func_09B0DDC8_game_task.
  */
+#include "unk_game.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -11,8 +12,8 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern char *D_089CC438;
-extern u8 func_0884FB38(char *, s32);
+extern Unk089CC438 *D_089CC438;
+extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09B0DDC8_game_task(UnkObj_A *);
 

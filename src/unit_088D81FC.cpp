@@ -37,7 +37,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Info D_0899D198[];
 
-extern Pair *func_08856884(char *, s32);
+extern Pair *func_08856884(Unk089CC438 *, s32);
 extern u16 func_088D7AD8(char *, u16, u8);
 extern void func_088D8000(char *);
 extern void func_088D81F0(char *);
@@ -67,7 +67,7 @@ u16 func_088D81FC(char *arg0, u16 arg1, u8 arg2) {
             if (i >= 0x18) {
                 i = 0;
             }
-            id = func_08856884((char *)D_089CC438, i)->unk0;
+            id = func_08856884(D_089CC438, i)->unk0;
             if (id != 0 && (D_0899D198[id].unk1 & 1)) {
                 arg1 = i;
                 found = 1;
@@ -84,7 +84,7 @@ u16 func_088D81FC(char *arg0, u16 arg1, u8 arg2) {
             } else {
                 i--;
             }
-            id = func_08856884((char *)D_089CC438, i)->unk0;
+            id = func_08856884(D_089CC438, i)->unk0;
             if (id != 0 && (D_0899D198[id].unk1 & 1)) {
                 arg1 = i;
                 found = 1;
@@ -109,12 +109,12 @@ s32 func_088D839C(char *arg0, s16 arg1) {
     if (arg1 >= 0x18) {
         return 2;
     }
-    id = func_08856884((char *)D_089CC438, arg1)->unk0;
-    func_08856884((char *)D_089CC438, arg1)->unk2 = 0;
-    if (func_08856884((char *)D_089CC438, arg1)->unk0 == 0) {
+    id = func_08856884(D_089CC438, arg1)->unk0;
+    func_08856884(D_089CC438, arg1)->unk2 = 0;
+    if (func_08856884(D_089CC438, arg1)->unk0 == 0) {
         return 0;
     }
-    func_08856884((char *)D_089CC438, arg1)->unk0 = 0;
+    func_08856884(D_089CC438, arg1)->unk0 = 0;
     kind = D_0899D198[id].unk0;
     if (kind == 2) {
         if ((u8) func_088D7AD8(arg0, *(u16 *)(arg0 + 0x686), 1) == 0xFF) {

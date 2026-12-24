@@ -1,6 +1,8 @@
 /* unit_09A6C048: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6C048_arcade_task.
  */
+#include "unk_game.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -67,7 +69,7 @@ typedef struct {
 } Look;
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern Set *func_09A6DF80_arcade_task(s32, s32);
 extern int memcpy(char *, char *, s32);
 
@@ -84,8 +86,8 @@ void func_09A6C048_arcade_task(s32 arg0, s32 arg1, s8 idx) {
     s32 k;
 
     set = &func_09A6DF80_arcade_task(arg0, arg1)[idx];
-    q = (Look *)(D_089CC438 + 0x40);
-    st = (Save *)(D_089CC438 + 0x4A0);
+    q = (Look *)((char *)D_089CC438 + 0x40);
+    st = (Save *)((char *)D_089CC438 + 0x4A0);
     st->weapon = set->weapon;
     st->eq[1] = set->eq[1];
     st->eq[2] = set->eq[2];
@@ -107,7 +109,7 @@ void func_09A6C048_arcade_task(s32 arg0, s32 arg1, s8 idx) {
         st->slot[k].id = p->id;
         st->slot[k].n = p->n;
     }
-    D_089CC438[0x30] = 1;
+    ((char *)D_089CC438)[0x30] = 1;
     q->b0 = st->b13;
     q->w1C = st->w1C;
     q->b2 = st->b15;

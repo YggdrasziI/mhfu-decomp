@@ -10,6 +10,7 @@
  * C++. Optimized for speed. The vectors are cleared with a VFPU `asm` block
  * (notes/COMPILER.md, "VFPU in asm blocks").
  */
+#include "unk_game.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 
@@ -33,12 +34,12 @@ typedef struct Obj {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern Pair *D_089B70AC[];
 extern Pair *D_089B70B4[];
 extern char D_089B73DC[];
 
-extern s32 func_08851C3C(char *, s32, s32);
+extern s32 func_08851C3C(Unk089CC438 *, s32, s32);
 
 static inline void vec_set(float *dst, float x, float y, float z, float w) {
     float *px = &x;
@@ -96,7 +97,7 @@ void func_088D2C14(UnkObj_A *arg0) {
                 break;
             }
             ((Obj *) arg0)->unk6D4[i] = D_089B73DC + (s16) v * 0x12;
-            (arg0->unk6D0)++;
+            arg0->unk6D0++;
             p++;
         }
         if (arg0->unk6D0 != 0) {

@@ -10,6 +10,7 @@
  * C++, as the units that share its item copy. Optimized for speed
  * (unrolled loops).
  */
+#include "unk_game.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 
@@ -59,11 +60,11 @@ typedef struct Obj {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C54;
 
-extern s32 func_0885187C(char *, s32, s32);
-extern s32 func_08851F20(char *, s32);
+extern s32 func_0885187C(Unk089CC438 *, s32, s32);
+extern s32 func_08851F20(Unk089CC438 *, s32);
 extern u8 func_0885CCD0(s32, u16);
 extern void func_08864554(UnkObj_A *);
 extern void func_088CF210(UnkObj_A *, u8);
@@ -116,7 +117,7 @@ void func_088DCFCC(UnkObj_A *arg0) {
     for (i = 0; i < 0x20; i++) {
         o->unk2FF[i] = 0;
     }
-    rec = (Rec *)(D_089CC438 + arg0->unk1E6 * 0x8C + 0x30);
+    rec = (Rec *)((char *)D_089CC438 + arg0->unk1E6 * 0x8C + 0x30);
     *(u8 *)((char *)arg0 + 0x4E0) = rec->unk10;
     arg0->unk4E1 = rec->unk11;
     *(s32 *)((char *)arg0 + 0x4E4) = rec->unk2C;

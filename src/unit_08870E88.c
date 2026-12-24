@@ -16,7 +16,7 @@ extern char *D_08A62C7C;
 extern char *D_09A4F0D0;
 
 extern void func_0886D374(char *, u16);
-extern s32 func_088564F8(char *);
+extern s32 func_088564F8(Unk089CC438 *);
 extern s32 func_088DDFE8(char *, u8);
 extern void func_088DDE20(char *, u8);
 extern void func_088DE0B8(char *, u8, s32, s32);
@@ -56,7 +56,7 @@ void func_08870E88(char *arg0) {
 
     id = D_089CC438->unk6AF0E;
     func_0886D374(D_08A62C7C, id);
-    if (id == func_088564F8((char *)D_089CC438)) {
+    if (id == func_088564F8(D_089CC438)) {
         play(0x12);
     }
     if (in_first(arg0, id)) {

@@ -25,7 +25,7 @@ extern char *D_089A9458[];
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern s32 D_08A62D8C;
-extern u8 func_08851CC8(char *, s32);
+extern u8 func_08851CC8(Unk089CC438 *, s32);
 extern u8 func_08865BAC(void *);
 extern s32 func_08866284(void *);
 extern u16 func_088900C4(char *, s32);
@@ -50,16 +50,16 @@ s32 func_09C55FA0_game_sub(char *arg0, s32 arg1) {
     flags = 0;
     if ((s32)((*(s32 *)(D_08A631A0 + 0xF80000 - 0x5A84) & 1) != 0) == 1 &&
         (s32)(*(u16 *)(arg0 + 0x1E6) == D_089CC438->unk28) == 0) {
-        if (func_08851CC8((char *)D_089CC438, 0) == 1) {
+        if (func_08851CC8(D_089CC438, 0) == 1) {
             flags |= 1;
         }
-        if (func_08851CC8((char *)D_089CC438, 4) == 1) {
+        if (func_08851CC8(D_089CC438, 4) == 1) {
             flags |= 2;
         }
-        if (func_08851CC8((char *)D_089CC438, 3) == 1) {
+        if (func_08851CC8(D_089CC438, 3) == 1) {
             flags |= 4;
         }
-        if (func_08851CC8((char *)D_089CC438, 5) == 1) {
+        if (func_08851CC8(D_089CC438, 5) == 1) {
             flags |= 8;
         }
     }

@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B5FED0_game_task. It owns the
  * jump table at 0x09C0FB60 (6 words).
  */
+#include "unk_game.h"
 #include "unk_objects.h"
 
 /* func_09B5FED0_game_task (game_task.ovl, ULES01213) */
@@ -18,12 +19,12 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern "C" char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 extern "C" u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
 extern "C" void func_09AD8638_game_task(UnkObj_A *);
 extern "C" void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
-extern "C" u8 func_0884FB38(char *, s32);
+extern "C" u8 func_0884FB38(Unk089CC438 *, s32);
 extern "C" void func_09B5D6B0_game_task(UnkObj_A *);
 
 static inline void vec_copy(Vec *dst, Vec *src) {

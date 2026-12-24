@@ -1,7 +1,7 @@
 /* unit_09AA7478: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA7478_lobby_task.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -74,16 +74,16 @@ typedef struct {
     Entry ent2[0x4ED]; /* 0x4F3C */
 } Menu;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C54;
 
 extern void *memset(void *, int, unsigned int);
-extern s16 func_08850EC4(char *);
+extern s16 func_08850EC4(Unk089CC438 *);
 extern s32 func_08850704(char *, s32);
 extern s32 func_0885E748(char *, Equip *);
 extern s32 func_0885E718(char *, Equip *);
 extern char *func_0885C968(char *, u8, u16);
-extern s16 func_08850E58(char *);
+extern s16 func_08850E58(Unk089CC438 *);
 
 static inline void equip_copy(Equip *d, Equip *s) {
     d->unk0 = s->unk0;
@@ -107,7 +107,7 @@ void func_09AA7478_lobby_task(Menu *o) {
     o->text = 0;
     for (i = 0; i < n; e++, i++) {
         equip_copy(&rec, &((Game *)D_089CC438)->equip[i]);
-        if ((u8)func_08850704(D_089CC438, i) == 1) {
+        if ((u8)func_08850704((char *)D_089CC438, i) == 1) {
             e->state = 2;
         } else {
             if (o->mode == 1) {

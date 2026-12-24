@@ -114,7 +114,7 @@ extern s32 D_09D19760;
 extern char *D_09CE470C[][2];
 extern Pos D_09CE10A0[];
 
-extern s32 func_088564F8(char *);
+extern s32 func_088564F8(Unk089CC438 *);
 extern void func_088B96D8(Mgr *, s32, s32);
 extern void func_09A62EF0_game_task(Task *);
 extern void func_08882B58(char *, s32, s32);
@@ -149,7 +149,7 @@ void func_09A61180_game_task(Task *o) {
     switch (o->state) {
     case 0: {
         u16 id = D_089CC438->unk6AF0E;
-        if (id == func_088564F8((char *)D_089CC438)) {
+        if (id == func_088564F8(D_089CC438)) {
             o->flags |= 8;
         } else {
             func_088B96D8(D_089CC434, 1, 0);
@@ -185,7 +185,7 @@ void func_09A61180_game_task(Task *o) {
         func_088DDF50(D_09A4F0D0, 0);
         func_09C2C0F8(D_09D19760);
         if (o->flags & 4) {
-            D_089CC438->unk6AF0E = func_088564F8((char *)D_089CC438);
+            D_089CC438->unk6AF0E = func_088564F8(D_089CC438);
         } else {
             D_089CC438->unk6AF0E =
                 *(u16 *)D_09CE470C[*(s32 *)(D_09A4F060 + 0x284)][0];

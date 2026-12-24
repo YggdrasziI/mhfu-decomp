@@ -107,7 +107,7 @@ void func_09C1AEC0_game_sub(Obj *a0)
     s32 v;
     char *p;
     Ent *e;
-    char *g;
+    Unk089CC438 *g;
     s32 m;
     s32 off;
 
@@ -117,12 +117,12 @@ void func_09C1AEC0_game_sub(Obj *a0)
         off = 0;
         e = a0->ent;
         for (; i < 5; i++, off += 0x70, e++) {
-            g = (char *)D_089CC438;
-            p = g + off + 0x696FC;
+            g = D_089CC438;
+            p = (char *)g + off + 0x696FC;
             if (*p == 0) {
                 continue;
             }
-            if (same_id(g, p) == 1) {
+            if (same_id((char *)g, p) == 1) {
                 e->unk4 = 7;
                 e->unk8 = 0x11;
                 e[1].unk1 = 1;
@@ -192,9 +192,9 @@ void func_09C1AEC0_game_sub(Obj *a0)
         {
             u32 t;
             for (t = 0; t < 3; t++) {
-                g = (char *)D_089CC438;
-                if (*(s8 *)(g + t * 0x70 + 0x69BEC) != 0) {
-                    a0->ent[t + 5].unk8 = *(u8 *)(g + t + 0x6A19D);
+                g = D_089CC438;
+                if (*(s8 *)((char *)g + t * 0x70 + 0x69BEC) != 0) {
+                    a0->ent[t + 5].unk8 = *(u8 *)((char *)g + t + 0x6A19D);
                     a0->ent[t + 5].unk4 = n;
                     n++;
                 }

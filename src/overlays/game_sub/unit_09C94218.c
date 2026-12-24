@@ -1,6 +1,8 @@
 /* unit_09C94218: 0x09C94218-0x09C945A8, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C94218_game_sub.
  */
+#include "unk_game.h"
+
 /* func_09C94218_game_sub (game_sub.ovl, ULES01213)
  *
  * Picks a row of D_09CF2460_game_sub from the kind at +0x324 (minus 1000
@@ -28,7 +30,7 @@ typedef float f32;
 typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 typedef struct Mtx { Vec r[4]; } __attribute__((aligned(16))) Mtx;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern Vec D_09CF2460_game_sub[];
 
 extern u8 func_08864408(float, char *, s32);
@@ -132,7 +134,7 @@ void func_09C94218_game_sub(char *unused, f32 *out, char *obj) {
     Vec *po;
 
     kind = *(s16 *)(obj + 0x324);
-    if ((s32)((*(u32 *)(D_089CC438 + 0x6AF14) & 1) != 0) == 1) {
+    if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 1) {
         kind -= 1000;
     }
     switch (kind) {

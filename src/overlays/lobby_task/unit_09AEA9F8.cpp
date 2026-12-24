@@ -74,7 +74,7 @@ extern void func_0882E6F0(char *, u16, u16, u16, u8);
 extern void func_0882FC50(char *, char *, char *, s32);
 extern s32 func_08830078(char *, Item *, s32, s32, s32, char *, s32);
 extern void func_08838894(char *, Player *, u8 *, s32, s16);
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_08890DE8(char *, s8, u8);
 extern s32 func_08890E48(char *, char *);
 extern void func_088915B0(char *, s16, s16, s8, char *, ...);
@@ -155,7 +155,7 @@ void func_09AEA9F8_lobby_task(char *self, s32 mode, u16 *slots, s32 page, s32 se
     case 0:
         func_09AE9BD8_lobby_task(self, slots, page, sel, count, flags);
         if (self_flag(self, 8) == 0) {
-            func_0882FC50(D_089CBBEC, (char *)D_09B0B230_lobby_task, func_0885151C((char *)D_089CC438, D_089AC8C6), 0xFF);
+            func_0882FC50(D_089CBBEC, (char *)D_09B0B230_lobby_task, func_0885151C(D_089CC438, D_089AC8C6), 0xFF);
             if (slots[0] != 0xFFFF) {
                 func_08838894(D_089CBBEC, p, 0, D_09B0B23C_lobby_task, D_09B0B23E_lobby_task + D_09B0B240_lobby_task);
             }

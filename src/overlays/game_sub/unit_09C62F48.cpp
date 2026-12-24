@@ -237,8 +237,8 @@ extern u16 func_088900C4(char *, s32);
 extern void func_088140C4(char *, Vec *);
 extern void func_088140E4(char *, Vec *);
 extern s32 func_0884CBD8(s32, s32, Sub *, Vec *, s32);
-extern void func_08852114(char *, s32, Rec *, f32);
-extern void func_088522CC(char *, s32, s32, u32 *);
+extern void func_08852114(Unk089CC438 *, s32, Rec *, f32);
+extern void func_088522CC(Unk089CC438 *, s32, s32, u32 *);
 
 void func_09C62F48_game_sub(Obj *o) {
     u16 durA;
@@ -802,12 +802,12 @@ rec++;                    continue;
             break;
         }
         if (cnt > 0) {
-            s32 k = D_09CE82D8_game_sub[snd++]; func_08852114((char *)D_089CC438, k, rec, (f32)rec->timer);
+            s32 k = D_09CE82D8_game_sub[snd++]; func_08852114(D_089CC438, k, rec, (f32)rec->timer);
         }
         { u16 t = rec->h34; t = rec->h32 + t; rec->h32 = t; }
         if (rec->h3A != 0) {
             if (eff != -1) {
-                func_088522CC((char *)D_089CC438, D_09CE8D68_game_sub[eff++], rec->timer, &rec->col);
+                func_088522CC(D_089CC438, D_09CE8D68_game_sub[eff++], rec->timer, &rec->col);
             }
         }
         if (rec->obj != 0) {

@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09D257E8_em83.
  * Same code as func_09D25B48_em21 (src/overlays/em21/unit_09D25B48.c) with other symbols and arguments.
  */
+#include "unk_game.h"
+
 /* func_09D257E8_em83 (em83.ovl, ULES01213) */
 #pragma optimize_for_size off
 
@@ -17,7 +19,7 @@ typedef struct Vec {
 } __attribute__((aligned(16))) Vec;
 
 extern char *D_09C18FD0;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 extern u16 func_09AC8AF0(char *, char *, char *);
 extern void func_08865E40(char *);
@@ -27,7 +29,7 @@ extern void func_09D28618_em83(char *, s32);
 extern void func_09D28A78_em83(char *, s32);
 extern u8 func_08864348(f32, char *, s32);
 extern void func_09B63E40(char *, char *, s32, s32, s32, s32, s32, s32);
-extern u8 func_0884FB38(char *, s32);
+extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern void func_09D1E8D0_em83(char *, s32);
 
 static inline void vec_copy(Vec *dst, Vec *src) {

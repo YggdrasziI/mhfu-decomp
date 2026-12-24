@@ -4,6 +4,7 @@
  *
  * One step of the equipment set list: confirm, move the cursor, leave.
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -62,7 +63,7 @@ typedef struct Set {
     Color color[5];
 } Set;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern s32 D_08A62D8C;
 extern char *D_09B23690_lobby_task;
@@ -110,7 +111,7 @@ u16 func_09AE10C8_lobby_task(Menu *arg0, u16 arg1) {
                 arg0->unk3A++;
                 func_08883988(D_08A62D8C, 1, 0x89, 0, 0, 0, 0, 0, 0);
                 func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
-                func_09AEC1B8_lobby_task(arg0, (Set *)(D_089CC438 + arg0->unk7F * 0x20 + 0x47D4));
+                func_09AEC1B8_lobby_task(arg0, (Set *)((char *)D_089CC438 + arg0->unk7F * 0x20 + 0x47D4));
                 func_09AA1438_lobby_task(D_09B23698_lobby_task);
                 *(u16 *)(D_089CBBEC + 0x5FC) = 0x12;
             } else {

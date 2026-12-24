@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_088BBE58: state machine over the word at +0xC (jump table). C++ for the
  * virtual call through D_089CC434. The input handling of state 1 is a static
@@ -19,7 +20,7 @@ typedef struct Pair { u16 unk0; u16 unk2; } Pair;
 extern "C" {
 
 extern V38 *D_089CC434;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
 extern s32 D_08A62C6C;
 extern char *D_09A4F060;
@@ -36,7 +37,7 @@ extern void func_088BA2E0(s32, s32, s32, s32);
 extern s32 func_08882C90(s32, s32);
 extern void func_088C30B8(char *, u8, s32);
 extern void func_088BF858(void *, s32);
-extern char *func_08851680(char *, u16);
+extern char *func_08851680(Unk089CC438 *, u16);
 extern void func_088BFEF8(char *, char *);
 extern void func_088BFE54(char *, s32);
 extern void func_08885494(s32, s32, s32, s32, s32);
@@ -163,9 +164,9 @@ s32 func_088BBE58(char *arg0) {
             } else {
                 func_088C0594(arg0, *(char **)(arg0 + 0x94C) + 0x16A0E0);
                 memcpy(arg0 + 0x988, *(char **)(arg0 + 0x94C) + 0x16A0E0, 8);
-                memcpy(*(char **)(arg0 + 0x94C), D_089CC438 + 0x6ADD8, 0xE);
-                memcpy(*(char **)(arg0 + 0x94C) + 0x10, D_089CC438 + 0x6ADE8, 0x14);
-                memcpy(*(char **)(arg0 + 0x94C) + *(s32 *)(arg0 + 0x97C) * 0x6B100 + 0x1000, D_089CC438 + 0x4A0, 0x6A938);
+                memcpy(*(char **)(arg0 + 0x94C), (char *)D_089CC438 + 0x6ADD8, 0xE);
+                memcpy(*(char **)(arg0 + 0x94C) + 0x10, (char *)D_089CC438 + 0x6ADE8, 0x14);
+                memcpy(*(char **)(arg0 + 0x94C) + *(s32 *)(arg0 + 0x97C) * 0x6B100 + 0x1000, (char *)D_089CC438 + 0x4A0, 0x6A938);
                 (*(char **)(arg0 + 0x94C))[*(s32 *)(arg0 + 0x97C) * 0x6B100 + 0x1012] = 1;
                 *(s32 *)(*(char **)(arg0 + 0x94C) + 0x24) = *(s32 *)(arg0 + 0x97C) + 1;
                 *(u8 *)(arg0 + 0x9A2) = 1;

@@ -1,6 +1,7 @@
 /* unit_09C1E368: 0x09C1E368-0x09C1E448, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1E368_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09C1E368_game_sub (overlay game_sub, ULES01213)
  *
@@ -23,7 +24,7 @@ typedef struct {
     char pad2[0x64];
 } Rec;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern s32 D_09B22D70;
 extern u16 D_09B04F48;
@@ -39,7 +40,7 @@ void func_09C1E368_game_sub(char *arg0, u8 arg1)
     char buf[0x80];
     Rec *rec;
 
-    rec = (Rec *)(D_089CC438 + 0x696F4);
+    rec = (Rec *)((char *)D_089CC438 + 0x696F4);
     sprintf(buf, func_09A7B790(D_09B22D70, D_09B04F48), func_09A7B790(D_09B22D70, D_09B05300[rec[arg1].a]), func_09A7B790(D_09B22D70, D_09B04E08[rec[arg1].b]));
     func_08830850(D_089CBBEC, buf);
 }

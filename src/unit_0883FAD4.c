@@ -15,7 +15,7 @@ extern char *D_08A631A8;
 
 extern void func_08890E08(char *, s8);
 extern void func_08825DA8(char *);
-extern u8 func_088567B4(char *);
+extern u8 func_088567B4(Unk089CC438 *);
 extern void func_08896484(char *);
 extern void func_0889645C(char *);
 extern void func_08842EE8(char *);
@@ -39,7 +39,7 @@ void func_0883FAD4(char *arg0) {
     *(u8 *)(arg0 + 0x534) = 10;
     func_08890E08(D_08A631A8, 1);
     func_08825DA8(arg0);
-    if (func_088567B4((char *)D_089CC438) == 1) {
+    if (func_088567B4(D_089CC438) == 1) {
         if ((s32)((D_089CC438->unk6AF14 & 0x100) != 0) == 1) {
             if (*(u8 *)(arg0 + 0x52D) != 0) {
                 if (*(u8 *)(arg0 + 0x57C) == 1 && *(u8 *)(arg0 + 0x57D) == 4) {

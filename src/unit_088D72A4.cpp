@@ -36,8 +36,8 @@ extern char *D_08A62C50;
 extern u8 D_0899D198[];
 extern u8 D_0899D19B[];
 
-extern Pair *func_08856884(char *, s32);
-extern s32 func_088568AC(char *, u16);
+extern Pair *func_08856884(Unk089CC438 *, s32);
+extern s32 func_088568AC(Unk089CC438 *, u16);
 extern void func_0885ACA0(char *, u16);
 extern u8 *func_0885C580(char *, u16);
 extern u16 func_088D7AD8(char *, u16, u8);
@@ -68,18 +68,18 @@ s16 func_088D72A4(char *arg0, u16 arg1, s16 arg2, u8 arg3) {
     if (*max == 0xFF) {
         arg2 = 0xFF;
     }
-    if ((s16) func_088568AC((char *)D_089CC438, arg1) == 0) {
+    if ((s16) func_088568AC(D_089CC438, arg1) == 0) {
         ret = 5;
         s32 i = 0;
         do {
-            if (func_08856884((char *)D_089CC438, i)->unk0 == 0) {
+            if (func_08856884(D_089CC438, i)->unk0 == 0) {
                 if (arg2 > 0) {
                     ret = *max;
-                    func_08856884((char *)D_089CC438, i)->unk0 = arg1;
+                    func_08856884(D_089CC438, i)->unk0 = arg1;
                     if (ret < arg2) {
                         arg2 = ret;
                     }
-                    func_08856884((char *)D_089CC438, i)->unk2 = arg2;
+                    func_08856884(D_089CC438, i)->unk2 = arg2;
                     if (arg3 == 0) {
                         func_0885ACA0(D_08A62C50, arg1);
                     }
@@ -113,10 +113,10 @@ s16 func_088D72A4(char *arg0, u16 arg1, s16 arg2, u8 arg3) {
     } else {
         s32 i = 0;
         do {
-            if (arg1 == func_08856884((char *)D_089CC438, i)->unk0) {
+            if (arg1 == func_08856884(D_089CC438, i)->unk0) {
                 ret = *max;
-                if (arg2 > 0 && func_08856884((char *)D_089CC438, i)->unk2 >= ret) {
-                    func_08856884((char *)D_089CC438, i)->unk2 = ret;
+                if (arg2 > 0 && func_08856884(D_089CC438, i)->unk2 >= ret) {
+                    func_08856884(D_089CC438, i)->unk2 = ret;
                     if (arg3 == 0) {
                         func_0885ACA0(D_08A62C50, arg1);
                     }
@@ -126,15 +126,15 @@ s16 func_088D72A4(char *arg0, u16 arg1, s16 arg2, u8 arg3) {
                         ret = 1;
                         break;
                     }
-                    func_08856884((char *)D_089CC438, i)->unk2 += arg2;
-                    if (func_08856884((char *)D_089CC438, i)->unk2 <= 0) {
+                    func_08856884(D_089CC438, i)->unk2 += arg2;
+                    if (func_08856884(D_089CC438, i)->unk2 <= 0) {
                         func_088D839C(arg0, i);
-                        func_08856884((char *)D_089CC438, i)->unk0 = 0;
-                        func_08856884((char *)D_089CC438, i)->unk2 = 0;
+                        func_08856884(D_089CC438, i)->unk0 = 0;
+                        func_08856884(D_089CC438, i)->unk2 = 0;
                         ret = 4;
                     } else {
-                        if (func_08856884((char *)D_089CC438, i)->unk2 > ret) {
-                            func_08856884((char *)D_089CC438, i)->unk2 = ret;
+                        if (func_08856884(D_089CC438, i)->unk2 > ret) {
+                            func_08856884(D_089CC438, i)->unk2 = ret;
                             ret = 2;
                         } else {
                             ret = 1;
@@ -146,7 +146,7 @@ s16 func_088D72A4(char *arg0, u16 arg1, s16 arg2, u8 arg3) {
                 }
                 if (D_0899D198[off] == 2) {
                     if (i == *(u16 *)(arg0 + 0x686)) {
-                        *(s16 *)(arg0 + 0x642) = *(s16 *)(arg0 + 0x646) = func_08856884((char *)D_089CC438, *(u16 *)(arg0 + 0x686))->unk2;
+                        *(s16 *)(arg0 + 0x642) = *(s16 *)(arg0 + 0x646) = func_08856884(D_089CC438, *(u16 *)(arg0 + 0x686))->unk2;
                         if (*(s16 *)(arg0 + 0x646) < *(u8 *)(arg0 + 0x67C)) {
                             *(u8 *)(arg0 + 0x67C) = *(s16 *)(arg0 + 0x646);
                             *(u8 *)(arg0 + 0x644) = *(u8 *)(arg0 + 0x67C);

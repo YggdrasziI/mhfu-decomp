@@ -2,9 +2,11 @@
 #define UNK_GAME_H
 
 /* The object that D_089CC438 points to, one for the whole game. Each field is proven by the
- * matched code that reads it at that offset of the global (2026-12-22: 2112 accesses in 37
- * modules, all of the same size for each field); its name is its offset. The rest of the
- * object, tables included, is only known as raw offsets in the units; its size is not known.
+ * matched code that reads it at that offset, from the global or in a function that always
+ * receives the object, with one size in all the units; some fields are read only once. The
+ * sign of the 32-bit fields is the most frequent one, not proven. The name of a field is its
+ * offset. The rest of the object, tables included, is only known as raw offsets in the
+ * units; its size is not known.
  * Plain C types only: the units define their own u8/s16/f32 typedefs. */
 typedef struct Unk089CC438 {
     char pad0[0x4];
@@ -21,7 +23,8 @@ typedef struct Unk089CC438 {
     /* 0x28 */ unsigned char unk28;
     char pad29[0x1];
     /* 0x2A */ unsigned char unk2A;
-    char pad2B[0x3];
+    char pad2B[0x1];
+    /* 0x2C */ short unk2C;
     /* 0x2E */ unsigned char unk2E;
     char pad2F[0x7A];
     /* 0xA9 */ unsigned char unkA9;
@@ -86,17 +89,47 @@ typedef struct Unk089CC438 {
     /* 0x4BC */ int unk4BC;
     char pad4C0[0x1];
     /* 0x4C1 */ unsigned char unk4C1;
-    char pad4C2[0x3FA6];
+    /* 0x4C2 */ unsigned short unk4C2;
+    char pad4C4[0xA];
+    /* 0x4CE */ unsigned short unk4CE;
+    char pad4D0[0xA];
+    /* 0x4DA */ unsigned short unk4DA;
+    char pad4DC[0xA];
+    /* 0x4E6 */ unsigned short unk4E6;
+    char pad4E8[0xA];
+    /* 0x4F2 */ unsigned short unk4F2;
+    char pad4F4[0xA];
+    /* 0x4FE */ unsigned short unk4FE;
+    char pad500[0x3F68];
     /* 0x4468 */ unsigned int unk4468;
     char pad446C[0x50];
     /* 0x44BC */ unsigned char unk44BC;
     /* 0x44BD */ unsigned char unk44BD;
     /* 0x44BE */ unsigned short unk44BE;
-    char pad44C0[0x632C8];
+    /* 0x44C0 */ unsigned short unk44C0;
+    /* 0x44C2 */ unsigned short unk44C2;
+    /* 0x44C4 */ unsigned short unk44C4;
+    /* 0x44C6 */ unsigned short unk44C6;
+    /* 0x44C8 */ unsigned short unk44C8;
+    /* 0x44CA */ unsigned short unk44CA;
+    char pad44CC[0x6329E];
+    /* 0x6776A */ unsigned short unk6776A;
+    /* 0x6776C */ unsigned short unk6776C;
+    /* 0x6776E */ unsigned short unk6776E;
+    /* 0x67770 */ unsigned short unk67770;
+    /* 0x67772 */ unsigned short unk67772;
+    /* 0x67774 */ unsigned short unk67774;
+    /* 0x67776 */ unsigned short unk67776;
+    char pad67778[0x10];
     /* 0x67788 */ unsigned int unk67788;
-    char pad6778C[0x66];
+    char pad6778C[0x63];
+    /* 0x677EF */ unsigned char unk677EF;
+    /* 0x677F0 */ unsigned char unk677F0;
+    char pad677F1[0x1];
     /* 0x677F2 */ unsigned short unk677F2;
-    char pad677F4[0x8];
+    /* 0x677F4 */ unsigned short unk677F4;
+    /* 0x677F6 */ unsigned short unk677F6;
+    char pad677F8[0x4];
     /* 0x677FC */ int unk677FC;
     char pad67800[0x1ED0];
     /* 0x696D0 */ unsigned short unk696D0;
@@ -119,7 +152,8 @@ typedef struct Unk089CC438 {
     /* 0x698BC */ signed char unk698BC;
     char pad698BD[0x6F];
     /* 0x6992C */ unsigned char unk6992C;
-    char pad6992D[0x8];
+    /* 0x6992D */ unsigned char unk6992D;
+    char pad6992E[0x7];
     /* 0x69935 */ unsigned char unk69935;
     /* 0x69936 */ unsigned char unk69936;
     char pad69937[0x1];
@@ -152,7 +186,8 @@ typedef struct Unk089CC438 {
     char pad6A23B[0x3];
     /* 0x6A23E */ unsigned char unk6A23E;
     /* 0x6A23F */ unsigned char unk6A23F;
-    char pad6A240[0xA6];
+    char pad6A240[0xA4];
+    /* 0x6A2E4 */ short unk6A2E4;
     /* 0x6A2E6 */ unsigned short unk6A2E6;
     char pad6A2E8[0x7A];
     /* 0x6A362 */ unsigned char unk6A362;
@@ -172,7 +207,8 @@ typedef struct Unk089CC438 {
     /* 0x6AC3B */ unsigned char unk6AC3B;
     /* 0x6AC3C */ unsigned char unk6AC3C;
     /* 0x6AC3D */ unsigned char unk6AC3D;
-    char pad6AC3E[0x13A];
+    char pad6AC3E[0x138];
+    /* 0x6AD76 */ unsigned short unk6AD76;
     /* 0x6AD78 */ unsigned int unk6AD78;
     char pad6AD7C[0x2D];
     /* 0x6ADA9 */ unsigned char unk6ADA9;
@@ -213,8 +249,24 @@ typedef struct Unk089CC438 {
     /* 0x6AF14 */ int unk6AF14;
     /* 0x6AF18 */ signed char unk6AF18;
     /* 0x6AF19 */ unsigned char unk6AF19;
-    char pad6AF1A[0x1];
+    /* 0x6AF1A */ unsigned char unk6AF1A;
     /* 0x6AF1B */ unsigned char unk6AF1B;
+    /* 0x6AF1C */ signed char unk6AF1C;
+    /* 0x6AF1D */ signed char unk6AF1D;
+    /* 0x6AF1E */ signed char unk6AF1E;
+    /* 0x6AF1F */ signed char unk6AF1F;
+    /* 0x6AF20 */ signed char unk6AF20;
+    /* 0x6AF21 */ signed char unk6AF21;
+    /* 0x6AF22 */ signed char unk6AF22;
+    /* 0x6AF23 */ signed char unk6AF23;
+    /* 0x6AF24 */ signed char unk6AF24;
+    /* 0x6AF25 */ signed char unk6AF25;
+    /* 0x6AF26 */ signed char unk6AF26;
+    /* 0x6AF27 */ signed char unk6AF27;
+    /* 0x6AF28 */ signed char unk6AF28;
+    /* 0x6AF29 */ signed char unk6AF29;
+    char pad6AF2A[0x12];
+    /* 0x6AF3C */ int unk6AF3C;
 } Unk089CC438;
 
 #endif

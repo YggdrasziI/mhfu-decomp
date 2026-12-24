@@ -1,3 +1,4 @@
+#include "unk_game.h"
 #pragma optimize_for_size off
 /* unit_09D26AF0: module em58 (ULES01213)
  * Bounds (hypothesis): one function, func_09D26AF0_em58.
@@ -33,7 +34,7 @@ typedef void (C::*PMF)();
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char D_09D2A968_em58[];
 extern char D_09D2A9A0_em58[];
@@ -48,7 +49,7 @@ extern char D_09D2AB40_em58[];
 extern char D_09D2AB78_em58[];
 extern char D_09D2ABB0_em58[];
 
-extern f32 func_088526B4(char *);
+extern f32 func_088526B4(Unk089CC438 *);
 extern u32 func_088900C4(char *, s32);
 extern void func_08865F24(char *, Vec *, s16);
 extern s32 func_09CAE948(s32, s32, s32, s32, s32, s32, s32, Vec *, Vec *, char *, Vec *, char *, char *);

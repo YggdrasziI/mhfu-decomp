@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_0881B7F0 (ULES01213), 0x0881B7F0-0x0881B9A0
  *
@@ -19,12 +20,12 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern u16 D_089ACEEC[];
 extern char D_08938478;
 
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern u8 func_0882822C(char *, char *, u8, u8 *);
 extern void func_088915B0(char *, s32, s16, s8, char *, ...);
 extern void func_08891474(char *, s32, s16, char *, ...);

@@ -24,7 +24,7 @@ extern u8 D_089B5440[];
 
 extern char *func_088DCEBC(s32, s32);
 extern u16 func_088900C4(char *, s32);
-extern s16 func_088569F8(char *, u16);
+extern s16 func_088569F8(Unk089CC438 *, u16);
 extern void func_09AC8630_game_task(char *, s32, s32);
 
 void func_09AF9F38_game_task(char *self) {
@@ -43,7 +43,7 @@ void func_09AF9F38_game_task(char *self) {
     while (p->weight != 0xFFFF) {
         sum += (s16)p->weight;
         if (sum >= r) {
-            if (func_088569F8((char *)D_089CC438, p->id) > 0) {
+            if (func_088569F8(D_089CC438, p->id) > 0) {
                 *(u16 *)(self + 0x7D0) = p->id;
                 *(s16 *)(self + 0x470) = 9;
                 func_09AC8630_game_task(self, 0, 9);

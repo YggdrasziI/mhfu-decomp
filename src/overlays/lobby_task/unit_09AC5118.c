@@ -36,7 +36,7 @@ extern char D_09B08790_lobby_task[];
 
 extern u8 func_08864348(f32, char *, s32);
 extern u8 func_08864408(char *, s32, f32);
-extern void func_08852114(char *arg0, f32 t, char *k, Vec *out);
+extern void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
 extern void func_08865F24(char *, Vec *, s16);
 extern s32 func_08866284(char *);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
@@ -540,7 +540,7 @@ void func_09AC5118_lobby_task(char *p) {
                 vec_copy(POS, &pos);
                 pos.y -= 30.0f;
                 vec_zero(&ang);
-                func_08852114((char *)D_089CC438, (f32)TIMER, D_09B08680_lobby_task, &scl);
+                func_08852114(D_089CC438, (f32)TIMER, D_09B08680_lobby_task, &scl);
                 func_09CAE3D0(0x100D, tbl_a(D_09D19760), tbl_b(D_09D19760), n, 0x10, &pos, &ang, &scl,
                               D_09B086D8_lobby_task, D_09B08710_lobby_task);
             }

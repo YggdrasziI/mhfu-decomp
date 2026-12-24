@@ -7,6 +7,7 @@
  * reference): found by search for the register allocation, a matching
  * device, not evidence of the original source.
  */
+#include "unk_game.h"
 
 /* func_09AFEA90_game_task (game_task.ovl, ULES01213)
  *
@@ -124,7 +125,7 @@ struct VObj {
 #define UH(p, o) (*(u16 *)((char *)(p) + (o)))
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09A4F060;
 extern char *D_09C121B0_game_task;
 #include "unk_records.h"
@@ -134,7 +135,7 @@ extern u16 D_09CE4808[];
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 
-extern s32 func_0884FB38(char *, s32);
+extern s32 func_0884FB38(Unk089CC438 *, s32);
 extern void func_09AFE9B8_game_task(VObj *p);
 extern void func_09AFE970_game_task(VObj *p, u8 k);
 extern s32 func_09AC76C8_game_task(VObj *p, Vec *v);
@@ -361,11 +362,11 @@ extern "C" void func_09AFEA90_game_task(VObj *p) {
         func_09AFE970_game_task(p, 3);
         p->b4B5 = 1;
     }
-    switch (UH(D_089CC438, 0x6AF12)) {
+    switch (D_089CC438->unk6AF12) {
     case 0x28A1:
         if ((u8)func_0884FB38(D_089CC438, 0x15C) == 0) {
-            if (conv_id(p->h29A) == 0x6A && p->h29A == UH(D_089CC438, 0x6AF0E)) {
-                if (B(D_089CC438, 0x422) == 1 && p->b298 != 6) {
+            if (conv_id(p->h29A) == 0x6A && p->h29A == D_089CC438->unk6AF0E) {
+                if (D_089CC438->unk422 == 1 && p->b298 != 6) {
                     p->v88(6, 7, 1);
                 }
                 goto skip;
@@ -374,8 +375,8 @@ extern "C" void func_09AFEA90_game_task(VObj *p) {
         break;
     case 0x2714:
         if ((u8)func_0884FB38(D_089CC438, 0x15B) == 0) {
-            if (conv_id(p->h29A) == 0x6D && p->h29A == UH(D_089CC438, 0x6AF0E)) {
-                if (B(D_089CC438, 0x422) == 1 && p->b298 != 6) {
+            if (conv_id(p->h29A) == 0x6D && p->h29A == D_089CC438->unk6AF0E) {
+                if (D_089CC438->unk422 == 1 && p->b298 != 6) {
                     p->v88(6, 8, 1);
                 }
                 goto skip;
@@ -384,8 +385,8 @@ extern "C" void func_09AFEA90_game_task(VObj *p) {
         break;
     case 0xC352:
         if ((u8)func_0884FB38(D_089CC438, 0x164) == 0) {
-            if (conv_id(p->h29A) == 0x4C && p->h29A == UH(D_089CC438, 0x6AF0E)) {
-                if (B(D_089CC438, 0x422) != 0 && p->b298 != 6 && p->b1E8 == 0x19) {
+            if (conv_id(p->h29A) == 0x4C && p->h29A == D_089CC438->unk6AF0E) {
+                if (D_089CC438->unk422 != 0 && p->b298 != 6 && p->b1E8 == 0x19) {
                     switch (p->h4AE) {
                     case 0:
                         p->v88(6, 9, 1);

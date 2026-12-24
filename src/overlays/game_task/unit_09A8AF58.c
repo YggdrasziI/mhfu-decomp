@@ -11,7 +11,7 @@ typedef unsigned short u16;
 
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
-extern u8 func_0884FA5C(char *, s32);
+extern u8 func_0884FA5C(Unk089CC438 *, s32);
 
 s32 func_09A8AF58_game_task(char *p) {
     if ((s32)(*(u16 *)(p + 0x1E6) == D_089CC438->unk28) == 0) {
@@ -19,7 +19,7 @@ s32 func_09A8AF58_game_task(char *p) {
             return 0;
         }
     }
-    if (func_0884FA5C((char *)D_089CC438, 1) == 1) {
+    if (func_0884FA5C(D_089CC438, 1) == 1) {
         return 0;
     }
     if ((s32)((*(u32 *)(p + 0x614) & 1) != 0) != 0) {

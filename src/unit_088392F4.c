@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 #include "unk_objects.h"
 
 typedef signed char s8;
@@ -14,7 +15,7 @@ typedef unsigned int u32;
 extern s32 D_09CFB898;
 extern char *D_08A631A8;
 extern s32 D_09B23A98;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09CFBBC8;
 extern char *D_089CBBE4;
 extern u16 D_09B05300[];
@@ -52,7 +53,7 @@ static inline void vec_set(float *dst, float x, float y, float z, float w) {
     }
 }
 
-void func_088392F4(char *arg0, char *arg1) {
+void func_088392F4(char *arg0, Unk089CC438 *arg1) {
     float mtx[16] __attribute__((aligned(16)));
     float in[4] __attribute__((aligned(16)));
     float out[4] __attribute__((aligned(16)));
@@ -77,12 +78,12 @@ void func_088392F4(char *arg0, char *arg1) {
             goto next;
         }
         if (*(u8 *)((char *)obj + 0x480) == 0x1C) {
-            rec = D_089CC438 + obj->unk1E6 * 0x70 + 0x696FC;
+            rec = (char *)D_089CC438 + obj->unk1E6 * 0x70 + 0x696FC;
         } else if (*(u8 *)((char *)obj + 0x480) == 0x20) {
             if (*(u8 *)(arg0 + 0x1190) != 0) {
                 rec = (char *)D_09CFBBC8 + obj->unk1E6 * 0x70;
             } else {
-                rec = D_089CC438 + obj->unk1E6 * 0x70 + 0x69BEC;
+                rec = (char *)D_089CC438 + obj->unk1E6 * 0x70 + 0x69BEC;
             }
         } else {
             goto next;

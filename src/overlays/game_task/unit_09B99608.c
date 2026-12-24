@@ -1,6 +1,7 @@
 /* unit_09B99608: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B99608_game_task.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 typedef unsigned char u8;
 typedef signed char s8;
@@ -13,7 +14,7 @@ typedef float f32;
 typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 typedef struct Mtx { Vec r[4]; } __attribute__((aligned(16))) Mtx;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
 extern char *D_08A62D8C;
 extern char *D_09C18FD0_game_task;
@@ -25,7 +26,7 @@ extern void func_09AB0668_game_task(char *, Vec *);
 extern void func_08812F18(char *, s32, Vec *);
 extern void func_09B64140_game_task(char *, char *, Vec *, s32);
 extern void func_09B63C58_game_task(char *, char *, Vec *, s32);
-extern f32 func_088575C0(char *, Vec *, Vec *);
+extern f32 func_088575C0(Unk089CC438 *, Vec *, Vec *);
 extern void func_08884C9C(char *, f32);
 extern u8 func_08865BAC(char *);
 extern s32 func_09B67BE8_game_task(char *);
@@ -47,7 +48,7 @@ void func_09B99608_game_task(char *o, s32 mode, Vec *v)
 {
     char *p = OWNER;
 
-    if (same_id(D_089CC438, *(u16 *)(o + 0x18))) {
+    if (same_id((char *)D_089CC438, *(u16 *)(o + 0x18))) {
         switch (*(u8 *)(o + 0xD)) {
         case 2:
             EFFECT(0xF, v, 3);

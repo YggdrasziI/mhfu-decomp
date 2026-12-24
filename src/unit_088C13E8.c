@@ -3,13 +3,14 @@
  * Bounds (hypothesis): 1 small function between code still in assembly. Its
  * caller in the cont_task overlay passes D_09A44C60 in $a0, which it does not read.
  */
+#include "unk_game.h"
 
 typedef int s32;
 
-extern s32 D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern s32 D_09A4F0D0;
-extern void func_08852A50(s32);
+extern void func_08852A50(Unk089CC438 *);
 extern void func_088DB4D4(s32);
 extern void func_088DBB5C(s32);
 extern void func_088DDF50(s32, s32);

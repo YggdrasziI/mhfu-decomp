@@ -60,7 +60,7 @@ extern char *D_089CBBEC;
 extern char *D_09B22D70_lobby_task;
 extern char *D_09B23690_lobby_task;
 
-extern u16 func_0884FB6C(char *);
+extern u16 func_0884FB6C(Unk089CC438 *);
 extern s32 func_0881C2E4(char *, s16 *, u16, u8);
 extern s32 func_0881C45C(char *, s16 *, u16, u8);
 extern void func_09A7BA50_lobby_task(char *, s32);
@@ -74,7 +74,7 @@ extern void func_09AA4E38_lobby_task(Shop *);
 
 s32 func_09AA4960_lobby_task(Shop *o) {
     Entry *e = &o->list[o->idx];
-    u16 pad = func_0884FB6C((char *)D_089CC438);
+    u16 pad = func_0884FB6C(D_089CC438);
     s32 old = o->idx;
 
     func_09A85510_lobby_task(o);

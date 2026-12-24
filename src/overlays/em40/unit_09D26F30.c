@@ -1,6 +1,7 @@
 /* unit_09D26F30: module em40 (ULES01213)
  * Bounds (hypothesis): one function, func_09D26F30_em40.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned char u8;
@@ -12,11 +13,11 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u16 func_09AC8AF0(char *, Vec *, Vec *);
 extern void func_09AC5228(char *, s32, s32, s32);
 extern void func_08865E40(char *);
-extern u8 func_0884FB38(char *, s32);
+extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern void func_09D1CDC8_em40(char *);
 
 #define U8(o) (*(u8 *)(p + (o)))

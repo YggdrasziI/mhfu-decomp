@@ -153,8 +153,8 @@ extern F3 D_09C01110_game_task[];
 extern F3 D_09C01114_game_task[];
 extern F3 D_09C01118_game_task[];
 extern void func_08812F64(char *, s32);
-extern void func_08852114(char *, char *, Vec *, f32);
-extern f32 func_088575C0(char *, Vec *, Vec *);
+extern void func_08852114(Unk089CC438 *, char *, Vec *, f32);
+extern f32 func_088575C0(Unk089CC438 *, Vec *, Vec *);
 extern u8 func_08864348(char *, s32, f32);
 extern void func_08865F24(Owner *, Vec *, s16);
 extern Mtx *func_08865F68(Owner *, s32);
@@ -529,7 +529,7 @@ static inline s32 is_on(Owner *w) {
 #define GROUND(v) func_09C3FB70(D_09D1A060, v, 0)
 #define KEY(k) \
     key = D_09C00D08_game_task[k]; \
-    func_08852114((char *)D_089CC438, key, &p->scale, (f32)p->h12)
+    func_08852114(D_089CC438, key, &p->scale, (f32)p->h12)
 
 static inline void play_splash(Vec *p, s32 c) {
     func_08883B54(D_08A62D8C, 1, 0x76, 0, 0xA0, c, p, 0xE, 0, 0, 0);
@@ -688,12 +688,12 @@ void func_09B79378_game_task(Obj *o) {
                     play(o->owner, 0x42, 0, &o->pos, 8);
                 }
                 if (o->hC2 % 5 == 0) {
-                    func_08884C9C(D_08A62D8C, func_088575C0((char *)D_089CC438, &o->vel, &o->pos));
+                    func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, &o->vel, &o->pos));
                     play(o->owner, 0x3B, 0, &o->pos, 0x11);
                 }
             } else {
                 if (o->hC2 % 5 == 0) {
-                    func_08884C9C(D_08A62D8C, func_088575C0((char *)D_089CC438, &o->vel, &o->pos));
+                    func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, &o->vel, &o->pos));
                     play(o->owner, 0x3A, 0, &o->pos, 0x11);
                 }
             }

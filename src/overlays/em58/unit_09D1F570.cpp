@@ -1,6 +1,8 @@
 /* unit_09D1F570: module em58 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1F570_em58.
  */
+#include "unk_game.h"
+
 /* func_09D1F570_em58: state machine on the byte at +0x1D5 (cases 0-3), then a func_09AD7EA8 check; both exits set the position and call the virtual method at vtable +0x88. C++ for the virtual call. */
 #pragma optimize_for_size off
 #pragma opt_rebuildconditionals off
@@ -43,7 +45,7 @@ struct Obj {
 #define H(o) (*(u16 *)((char *)p + (o)))
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09A4F060;
 extern u16 D_09CE4808[];
 extern u16 D_09CE5192, D_09CE53AA; /* D_09CE5008[0xC5], D_09CE5220[0xC5] */
@@ -51,7 +53,7 @@ extern void func_08865E40(Obj *);
 extern void func_09AC5228(Obj *, s32, s32, s32);
 extern u16 func_09AC8AF0(Obj *, Vec *, Vec *);
 extern void func_09AC8CF8(Obj *, char *);
-extern u8 func_0884FB38(char *, s32);
+extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern u8 func_09AD7EA8(Obj *);
 }
 

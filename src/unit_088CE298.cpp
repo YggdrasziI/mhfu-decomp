@@ -62,8 +62,8 @@ extern char *D_08A62C58;
 extern char *D_09A4F060;
 extern char D_09CE10A0[];
 
-extern s32 func_0885187C(char *, s32, u32);
-extern s32 func_08851F20(char *, s32);
+extern s32 func_0885187C(Unk089CC438 *, s32, u32);
+extern s32 func_08851F20(Unk089CC438 *, s32);
 extern u8 func_0885CCD0(s32, u16);
 extern u8 func_0885CDB8(s32, char *);
 extern u8 func_0885CE00(s32, u8);
@@ -123,8 +123,8 @@ void func_088CE298(char *arg0) {
     *(u8 *)(arg0 + 0x530) = p->unk12;
     *(u8 *)(arg0 + 0x531) = p->unk13;
     *(u8 *)(arg0 + 0x532) = p->unk14;
-    *(u16 *)(arg0 + 0x53A) = func_0885187C((char *)D_089CC438, *(u16 *)(arg0 + 0x1E6), 2);
-    *(u16 *)(arg0 + 0x534) = func_08851F20((char *)D_089CC438, *(u16 *)(arg0 + 0x1E6));
+    *(u16 *)(arg0 + 0x53A) = func_0885187C(D_089CC438, *(u16 *)(arg0 + 0x1E6), 2);
+    *(u16 *)(arg0 + 0x534) = func_08851F20(D_089CC438, *(u16 *)(arg0 + 0x1E6));
     *(u8 *)(arg0 + 0x1E8) = func_0885CCD0(D_08A62C54, *(u16 *)(arg0 + 0x534));
     *(u8 *)(arg0 + 0x55C) = 0;
     *(s16 *)(arg0 + 0x646) = 0x63;

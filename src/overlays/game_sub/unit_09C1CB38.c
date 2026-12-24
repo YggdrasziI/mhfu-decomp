@@ -103,12 +103,12 @@ extern s32 func_09C1BFE8_game_sub(Menu *, s32);
 extern void func_09C1CAF0_game_sub(Menu *);
 extern void func_09A7BA50(s32, s32);
 extern char *func_09A7B790(s32, u16);
-extern void func_0884FBA4(char *, s32);
+extern void func_0884FBA4(Unk089CC438 *, s32);
 extern void func_08890E08(char *, s8);
 extern void func_08825DA8(char *);
 extern void func_08890DE8(char *, s8, u8);
 extern int sprintf(char *, char *, ...);
-extern s16 func_08853004(char *, char *, s16, s16);
+extern s16 func_08853004(Unk089CC438 *, char *, s16, s16);
 extern void func_0882F580(char *, void *, char *, s32, s32, s32);
 extern void func_0882FB38(char *, void *, u16, u16, s32, s32);
 extern void func_088915B0(char *, s32, s32, s32, char *, ...);
@@ -116,7 +116,7 @@ extern void func_0882FC50(char *, void *, char *, s32);
 extern int strcpy(char *, char *);
 extern char *strrchr(char *, s32);
 extern int strcat(char *, char *);
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_088920A8(char *, s16, s16, char *, ...);
 extern void func_0883E400(char *);
 
@@ -224,7 +224,7 @@ s32 func_09C1CB38_game_sub(Menu *p)
             if (p->yes == 0) {
                 func_09A7BA50(D_09B22D70, 0);
                 func_09A7BA50(D_09B22D70, 8);
-                func_0884FBA4((char *)D_089CC438, -total);
+                func_0884FBA4(D_089CC438, -total);
                 p->state = 0;
                 return 1;
             }
@@ -289,7 +289,7 @@ s32 func_09C1CB38_game_sub(Menu *p)
         sel = p->cursor;
     }
     sprintf(txt, func_09A7B790(D_09B22D70, D_09B04F3E));
-    D_09CCFF5C_game_sub = func_08853004((char *)D_089CC438, txt, (s16)(D_09CCFF38_game_sub + (s32)((u32)D_09CCFF3C_game_sub >> 1)), 14);
+    D_09CCFF5C_game_sub = func_08853004(D_089CC438, txt, (s16)(D_09CCFF38_game_sub + (s32)((u32)D_09CCFF3C_game_sub >> 1)), 14);
     D_09CCFF5C_game_sub -= 12;
     func_0882F580(D_089CBBEC, &D_09CCFF38_game_sub, txt, sel, 0xFF, 1);
     if (cnt > 8) {
@@ -350,7 +350,7 @@ s32 func_09C1CB38_game_sub(Menu *p)
         strcat(buf, strrchr(s, '$') + 1);
     }
     func_088915B0(D_08A631A8, st.x, st.y, 0, buf);
-    func_088920A8(D_08A631A8, 0x140, 0xF1, D_09CCFFD8_game_sub, func_0885151C((char *)D_089CC438, D_089AC588[p->yes]));
+    func_088920A8(D_08A631A8, 0x140, 0xF1, D_09CCFFD8_game_sub, func_0885151C(D_089CC438, D_089AC588[p->yes]));
 end:
     func_0883E400(D_089CBBEC);
     return 0;

@@ -2,16 +2,17 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_game.h"
 
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef int s32;
 
-u8 func_08850C9C(char *arg0, s32 arg1) {
+u8 func_08850C9C(Unk089CC438 *arg0, s32 arg1) {
     char *temp_v1;
 
-    temp_v1 = arg0 + 0x4A0;
-    if (*(u16 *)(arg0 + 0x44C0) == arg1) {
+    temp_v1 = (char *)arg0 + 0x4A0;
+    if (arg0->unk44C0 == arg1) {
         return 1;
     }
     if (*(u16 *)(temp_v1 + 0x4022) == arg1) {

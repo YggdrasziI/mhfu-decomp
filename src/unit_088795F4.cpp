@@ -25,7 +25,7 @@ extern s32 func_0886A30C(char *, s32);
 extern char *func_088DCEBC(s32, s32);
 extern s32 memcmp(void *, void *, s32);
 extern s32 func_08873488(char *);
-extern char *func_08857C38(char *);
+extern char *func_08857C38(Unk089CC438 *);
 extern u8 func_088D6A1C(char *, u8);
 extern void func_09C267D0(s32, char *);
 }
@@ -69,7 +69,7 @@ extern "C" void func_088795F4(char *arg0) {
     s32 j;
     s8 n;
     char *tot;
-    char *base;
+    Unk089CC438 *base;
     char *sub;
     char *q;
     s32 i;
@@ -114,11 +114,11 @@ extern "C" void func_088795F4(char *arg0) {
             } else if (!id_in_list(D_089CC438->unk6AF12)) {
                 add = *(u32 *)(D_08A62CB4 + 0x14) / 20;
             }
-            base = (char *)D_089CC438;
-            sub = base + 0x4A0;
+            base = D_089CC438;
+            sub = (char *)base + 0x4A0;
             tot = sub + 0x672B8;
             if (n > 1) {
-                ent = base + 0x4A58;
+                ent = (char *)base + 0x4A58;
                 for (i = 0; i < 0x60; i++, ent += 0x1078, sub += 4) {
                     if (*(u16 *)ent == 0) {
                         continue;
@@ -169,7 +169,7 @@ extern "C" void func_088795F4(char *arg0) {
     if (func_08873488(D_08A62C7C) == 0) {
         return;
     }
-    rec = func_08857C38((char *)D_089CC438);
+    rec = func_08857C38(D_089CC438);
     p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     k = *(u32 *)(D_08A62CB4 + 0x18);
     if (!id_in_list(D_089CC438->unk6AF12)) {

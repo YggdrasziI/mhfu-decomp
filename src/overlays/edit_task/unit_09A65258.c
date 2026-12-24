@@ -1,6 +1,7 @@
 /* unit_09A65258: module edit_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A65258_edit_task.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 typedef unsigned char u8;
 typedef signed char s8;
@@ -9,14 +10,14 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u8 D_09A67B40_edit_task[];
 extern u16 D_09A67B78_edit_task[];
 extern u16 D_09A67C10_edit_task[];
 extern u8 D_09A67C58_edit_task[];
 extern void func_0884FAC4(char *, s32);
-extern s32 func_0884FE80(char *, u16);
-extern s32 func_08850044(char *, u8, s32);
+extern s32 func_0884FE80(Unk089CC438 *, u16);
+extern s32 func_08850044(Unk089CC438 *, u8, s32);
 
 void func_09A65258_edit_task(char *arg0) {
     s32 i;
@@ -37,7 +38,7 @@ void func_09A65258_edit_task(char *arg0) {
         }
     }
     if (ok == 1) {
-        func_0884FAC4(D_089CC438, 0xCF);
+        func_0884FAC4((char *)D_089CC438, 0xCF);
     }
     ok = 1;
     for (j = 0; j < 0x4C; j++) {
@@ -47,7 +48,7 @@ void func_09A65258_edit_task(char *arg0) {
         }
     }
     if (ok == 1) {
-        func_0884FAC4(D_089CC438, 0xD0);
+        func_0884FAC4((char *)D_089CC438, 0xD0);
     }
     ok = 1;
     for (k = 0; k < 0x22; k++) {
@@ -57,7 +58,7 @@ void func_09A65258_edit_task(char *arg0) {
         }
     }
     if (ok == 1) {
-        func_0884FAC4(D_089CC438, 0xD2);
+        func_0884FAC4((char *)D_089CC438, 0xD2);
     }
     ok = 1;
     for (l = 0; l < 7; l++) {
@@ -67,6 +68,6 @@ void func_09A65258_edit_task(char *arg0) {
         }
     }
     if (ok == 1) {
-        func_0884FAC4(D_089CC438, 0xDA);
+        func_0884FAC4((char *)D_089CC438, 0xDA);
     }
 }

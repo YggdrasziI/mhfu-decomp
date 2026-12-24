@@ -1,6 +1,8 @@
 /* unit_09C8E398: 0x09C8E398-0x09C8FB54, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C8E398_game_sub.
  */
+#include "unk_game.h"
+
 /* func_09C8E398_game_sub (game_sub.ovl, ULES01213)
  *
  * Per-frame update of an effect object with a set of particles (stride 0x40
@@ -318,7 +320,7 @@ static inline f32 yaw(Vec *out, Mtx *m) {
 #define ANG(a) (6.2831855f * (360.0f * (f32)(a) / 65536.0f / 360.0f))
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
 extern char *D_08A631A0;
 extern s16 D_09CF2160_game_sub[];
@@ -330,8 +332,8 @@ extern char *D_09CF1E90_game_sub[];
 extern f32 D_09CF10D8_game_sub[];
 extern s16 D_09CF1D48_game_sub[];
 
-extern void func_08852114(char *arg0, char *k, Vec *out, f32 t);
-extern void func_08852618(char *arg0, char *k, f32 *out, f32 t);
+extern void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
+extern void func_08852618(Unk089CC438 *arg0, char *k, f32 *out, f32 t);
 extern Mtx *func_08865F68(Owner *, s32);
 extern void func_08865F24(Owner *, Vec *, s16);
 extern u16 func_088900C4(char *, s32);

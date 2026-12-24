@@ -1,6 +1,7 @@
 /* unit_09A64600: module edit_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A64600_edit_task.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 typedef unsigned char u8;
 typedef signed char s8;
@@ -10,11 +11,11 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern char *D_08A62C54;
-extern char *D_089CC438;
-extern void func_08857C18(char *);
-extern void func_08857C24(char *);
+extern Unk089CC438 *D_089CC438;
+extern void func_08857C18(Unk089CC438 *);
+extern void func_08857C24(Unk089CC438 *);
 extern s32 func_0885DD38(char *, char *);
-extern void func_0884FBA4(char *, s32);
+extern void func_0884FBA4(Unk089CC438 *, s32);
 
 void func_09A64600_edit_task(char *arg0, char *arg1, s32 arg2) {
     s32 i;

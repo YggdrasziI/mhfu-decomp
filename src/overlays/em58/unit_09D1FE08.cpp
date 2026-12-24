@@ -88,7 +88,7 @@ extern void func_0886CE10(char *, s32);
 extern void func_09ACD758(VObj *, s32, s32, s32);
 extern s32 func_09AC7908(VObj *p, s32 *out);
 extern void func_09ACC930(VObj *p);
-extern s32 func_0884FB38(char *, s32);
+extern s32 func_0884FB38(Unk089CC438 *, s32);
 extern s32 func_09AD7F00(VObj *p);
 extern void func_09AD8278(VObj *p);
 extern void func_09AD8248(VObj *p);
@@ -261,7 +261,7 @@ extern "C" void func_09D1FE08_em58(VObj *p) {
     case 18:
         break;
     }
-    if (p->b1E8 == 0x3A && (u8)func_0884FB38((char *)D_089CC438, 0x162) == 0 &&
+    if (p->b1E8 == 0x3A && (u8)func_0884FB38(D_089CC438, 0x162) == 0 &&
         (id = p->h29A, conv_id(p->h29A, id)) == 0x79) {
         if (id == D_089CC438->unk6AF0E) {
             if ((u8)func_09AD7F00(p) == 1) {

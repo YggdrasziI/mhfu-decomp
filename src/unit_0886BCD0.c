@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_0886BCD0 */
 
@@ -18,8 +19,8 @@ typedef struct {
     s8 level;
 } Entry;
 
-extern char *D_089CC438;
-extern s32 func_088568AC(char *, u16);
+extern Unk089CC438 *D_089CC438;
+extern s32 func_088568AC(Unk089CC438 *, u16);
 extern void func_0886BBE4(char *);
 
 void func_0886BCD0(char *arg0) {

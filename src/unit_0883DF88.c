@@ -14,7 +14,7 @@
  * subtraction and sets the saved registers. The row y is copied into an
  * s16 local at the top of each row. Declaration order sets the registers.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -50,7 +50,7 @@ typedef struct Rec {
     u16 n;
 } Rec;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern s32 D_08A62C50;
 extern s32 D_09B23930;
@@ -66,8 +66,8 @@ extern int sprintf(char *, char *, ...);
 extern void func_0882FA24(Box *, Style *, char *, s16, s16);
 extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
 extern void func_0882FB38(char *, Box *, u16, u16, s32, s32);
-extern char *func_0885151C(char *, u16);
-extern char *func_08851528(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
+extern char *func_08851528(Unk089CC438 *, u16);
 extern void func_08890E38(char *, s8);
 extern void func_08890DFC(char *, s16, s16);
 extern void func_0889134C(char *, char *, ...);

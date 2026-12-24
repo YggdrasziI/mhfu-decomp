@@ -57,7 +57,7 @@ extern s32 D_09A4F0C4;
 extern char *func_088DCEBC(s32, s32);
 extern u16 func_0885ACA8(char *, u16, s16);
 extern void func_088D893C(char *);
-extern u16 func_08853ABC(char *, u16, u16, u16);
+extern u16 func_08853ABC(Unk089CC438 *, u16, u16, u16);
 extern void func_09A92C80_lobby_task(Menu *);
 
 void func_09A92D50_lobby_task(Menu *o) {
@@ -72,7 +72,7 @@ void func_09A92D50_lobby_task(Menu *o) {
                 func_088D893C(pl);
             }
             if (o->used[i].box != 0) {
-                func_08853ABC((char *)D_089CC438, o->used[i].id, o->used[i].box, 0xFFFF);
+                func_08853ABC(D_089CC438, o->used[i].id, o->used[i].box, 0xFFFF);
             }
         }
     }

@@ -1,6 +1,8 @@
 /* unit_09D32078: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D32078_em75.
  */
+#include "unk_game.h"
+
 /* State machine on the byte at +0x1D5 (cases 0-6, jump table), skipped when
  * func_09AD7EA8 resets the position. C++ for the virtual call at vtable +0x88. */
 #pragma exceptions off
@@ -45,11 +47,11 @@ struct Obj {
 };
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u8 func_09AD7EA8(Obj *);
 extern void func_09AC8EE0(Obj *, s32, s32, s32);
 extern void func_09AC5228(Obj *, s32, s32, s32);
-extern u8 func_0884FB38(char *, s32);
+extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern void func_09D23210_em75(Obj *);
 extern void func_09D26158_em75(Obj *, s16, s32);
 }

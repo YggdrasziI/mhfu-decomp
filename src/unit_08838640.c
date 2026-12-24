@@ -1,4 +1,5 @@
 /* unit_08838640: 0x08838640-0x08838894 (ULES01213) */
+#include "unk_game.h"
 
 typedef int s32;
 typedef signed char s8;
@@ -30,14 +31,14 @@ typedef struct {
 } Rec;
 
 extern char *D_09B22D70;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u16 D_089AC8CE;
 extern u16 D_089AC8C6;
 extern char D_0893B218[];
 extern char D_0893B318[];
 extern Rec D_0893B32C;
 
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
 extern void func_0882FA24(Box *, char *, char *, s32, s32);
 extern void func_0882F580(char *, Box *, char *, s32, s32, s32);

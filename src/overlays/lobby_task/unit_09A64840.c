@@ -1,6 +1,7 @@
 /* unit_09A64840: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A64840_lobby_task.
  */
+#include "unk_game.h"
 
 /* Fills the list of the menu from the progress counters of the save. */
 
@@ -39,7 +40,7 @@ typedef struct Menu {
     u8 unk160[0x144]; /* 0x160 */
 } Menu;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09CFB798;
 extern char *D_09B22D70_lobby_task;
 extern u16 D_09B02E78_lobby_task[];
@@ -64,7 +65,7 @@ void func_09A64840_lobby_task(Menu *arg0) {
     s32 n;
 
     e = arg0->ent;
-    rec = (u8 *)(D_089CC438 + 0x6A238);
+    rec = (u8 *)((char *)D_089CC438 + 0x6A238);
     memset(arg0->unk160, 0, 0x144);
     if (arg0->kind == 0) {
         for (n = 0; (id = D_09B02E78_lobby_task[n]) != 0xFFFF; n++) {
@@ -368,7 +369,7 @@ void func_09A64840_lobby_task(Menu *arg0) {
                 break;
             case 26:
                 if ((rec[6] & 8) == 0) {
-                    if (func_09C19080(D_09CFB798, 0x3) == 1 || isOpen(D_089CC438) == 1) {
+                    if (func_09C19080(D_09CFB798, 0x3) == 1 || isOpen((char *)D_089CC438) == 1) {
                         func_09A659E8_lobby_task(arg0, e, id);
                     } else {
                         func_09A65A48_lobby_task(arg0, e, id);

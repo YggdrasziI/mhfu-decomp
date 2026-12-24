@@ -1,6 +1,7 @@
 /* unit_09A646F8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A646F8_lobby_task.
  */
+#include "unk_game.h"
 
 /* Item list of the menu: 0 confirm, 1 refused, 3 cancel, 2 moves the cursor. */
 
@@ -37,10 +38,10 @@ typedef struct Menu {
     u8 unk160[0x144]; /* 0x160 */
 } Menu;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09B22D70_lobby_task;
 
-extern s32 func_0884FB6C(char *);
+extern s32 func_0884FB6C(Unk089CC438 *);
 extern void func_09A7BA50_lobby_task(char *, s32);
 extern char *D_089CBBEC;
 extern s16 func_09A66410_lobby_task(Menu *);

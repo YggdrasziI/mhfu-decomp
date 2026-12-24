@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B0CA30_game_task.
  */
+#include "unk_game.h"
 #include "unk_objects.h"
 
 /* func_09B0CA30_game_task (game_task.ovl, ULES01213): sets the bytes at
@@ -15,8 +16,8 @@ typedef int s32;
 typedef unsigned char u8;
 typedef short s16;
 
-extern char *D_089CC438;
-extern u8 func_0884FB38(char *, s32);
+extern Unk089CC438 *D_089CC438;
+extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09B0DDC8_game_task(UnkObj_A *);
 

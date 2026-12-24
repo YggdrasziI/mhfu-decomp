@@ -1,6 +1,7 @@
 /* unit_09C1EB20: 0x09C1EB20-0x09C1EBB0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1EB20_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09C1EB20_game_sub (overlay game_sub, ULES01213)
  *
@@ -18,7 +19,7 @@ typedef struct {
     u8 id;
 } Slot;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 s32 func_09C1EB20_game_sub(s32 a, u8 b)
 {
@@ -27,7 +28,7 @@ s32 func_09C1EB20_game_sub(s32 a, u8 b)
     char *p;
     Slot *e;
 
-    base = D_089CC438 + 0x4A0;
+    base = (char *)D_089CC438 + 0x4A0;
     i = 0;
     p = base;
     do {

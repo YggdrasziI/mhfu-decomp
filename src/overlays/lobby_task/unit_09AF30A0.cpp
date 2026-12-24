@@ -1,6 +1,7 @@
 /* unit_09AF30A0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AF30A0_lobby_task.
  */
+#include "unk_game.h"
 
 /* Creates a falling particle near a position, with a random spin and speed.
  * Owns one pointer to a virtual member: D_09B0D8F0 {0, 0x24, 0}. */
@@ -65,7 +66,7 @@ typedef struct Obj {
 extern "C" {
 
 extern char *D_08A631A0;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09D19760;
 extern char D_09B0D780_lobby_task[];
 extern char D_09B0D7A8_lobby_task[];
@@ -73,7 +74,7 @@ extern char D_09B0D7A8_lobby_task[];
 extern Obj *func_09C30DA0(char *);
 extern void func_09C56ED8(Obj *);
 extern u16 func_088900C4(char *, s32);
-extern f32 func_088526F8(char *);
+extern f32 func_088526F8(Unk089CC438 *);
 extern u8 func_09AF4028_lobby_task(Obj *);
 
 void func_09AF30A0_lobby_task(Vec *pos, u8 kind) {

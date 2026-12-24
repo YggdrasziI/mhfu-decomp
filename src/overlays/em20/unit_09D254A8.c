@@ -15,7 +15,7 @@ extern u16 D_09D32600_em20[];
 
 extern s32 func_0886A30C(char *, s32);
 extern u8 func_088D6A1C(char *, u8);
-extern char *func_08856884(char *, s32);
+extern char *func_08856884(Unk089CC438 *, s32);
 extern char *func_0885C580(char *, s32);
 extern s16 func_088D72A4(char *, u16, s16, u8);
 extern u8 func_08830728(char *, s8, s16, s16);
@@ -38,9 +38,9 @@ void func_09D254A8_em20(char *o, char *p) {
     }
     n = 0;
     for (i = 0; i < 24; i++) {
-        if (*(u16 *)func_08856884((char *)D_089CC438, i) != 0) {
+        if (*(u16 *)func_08856884(D_089CC438, i) != 0) {
             for (j = 0; j < 9; j++) {
-                if (D_09D32600_em20[j] == *(u16 *)func_08856884((char *)D_089CC438, i)) {
+                if (D_09D32600_em20[j] == *(u16 *)func_08856884(D_089CC438, i)) {
                     buf[n++] = i;
                 }
             }
@@ -48,7 +48,7 @@ void func_09D254A8_em20(char *o, char *p) {
     }
     if (n == 0) {
         for (i = 0; i < 24; i++) {
-            if (*(u16 *)func_08856884((char *)D_089CC438, i) != 0) {
+            if (*(u16 *)func_08856884(D_089CC438, i) != 0) {
                 if (*(u8 *)func_0885C580(D_08A62C50, i) == 0 &&
                     *(u8 *)(func_0885C580(D_08A62C50, i) + 2) < 4) {
                     buf[n++] = i;
@@ -59,7 +59,7 @@ void func_09D254A8_em20(char *o, char *p) {
             return;
         }
     }
-    id = *(s16 *)func_08856884((char *)D_089CC438, buf[*(u16 *)(o + 0x322) % n]);
+    id = *(s16 *)func_08856884(D_089CC438, buf[*(u16 *)(o + 0x322) % n]);
     func_088D72A4(p, id, -1, 0);
     if (*(u16 *)(p + 0x1E6) == D_089CC438->unk28) {
         func_08830728(D_089CBBEC, 1, 6, id);

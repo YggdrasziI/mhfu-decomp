@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_08852740 */
 #pragma optimize_for_size off
@@ -67,7 +68,7 @@ static inline float vec_dot(Vec *a, Vec *b) {
     return r;
 }
 
-void func_08852740(s32 arg0, Vec *arg1, Vec *arg2) {
+void func_08852740(Unk089CC438 *arg0, Vec *arg1, Vec *arg2) {
     Vec diff;
     Vec up;
     Vec n;

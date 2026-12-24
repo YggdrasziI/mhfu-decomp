@@ -2,7 +2,8 @@
  *
  * Bounds (hypothesis): one function between unrelated code.
  */
+#include "unk_game.h"
 
-int func_088571C8(char *o, int bit) {
-    return (*(int *)(o + 0x696E4) & (1 << bit)) != 0;
+int func_088571C8(Unk089CC438 *o, int bit) {
+    return (o->unk696E4 & (1 << bit)) != 0;
 }

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 typedef unsigned char u8;
 typedef int s32;
@@ -14,7 +15,7 @@ typedef struct {
 
 /* Colour of a key table at t, interpolated per byte between the keys
  * around it; the table ends with key -1 (last colour kept). */
-void func_088522CC(s32 arg0, Key *p, s32 t, u32 *out) {
+void func_088522CC(Unk089CC438 *arg0, Key *p, s32 t, u32 *out) {
     s32 k, n;
 
     for (;;) {

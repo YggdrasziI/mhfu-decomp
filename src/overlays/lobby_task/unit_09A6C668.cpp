@@ -74,9 +74,9 @@ extern StartPos D_09B040AC_lobby_task[];
 extern char *D_09B22D70_lobby_task;
 extern char *D_09B23690_lobby_task;
 extern char *D_09B23A98_lobby_task;
-extern void func_0884FAFC(char *, s32);
-extern u8 func_0884FB38(char *, s32);
-extern void func_0885100C(char *);
+extern void func_0884FAFC(Unk089CC438 *, s32);
+extern u8 func_0884FB38(Unk089CC438 *, s32);
+extern void func_0885100C(Unk089CC438 *);
 extern void func_088664F8(char *);
 extern void func_0886678C(char *, s32 *);
 extern void func_0886691C(char *, s32 *);
@@ -138,7 +138,7 @@ extern "C" void func_09A6C668_lobby_task(char *arg0) {
     case 0:
         STATE(arg0) = 10;
     case 10:
-        func_0885100C((char *)D_089CC438);
+        func_0885100C(D_089CC438);
         D_089CC438->unk6AF14 |= 1;
         func_088664F8(D_08A62C5C);
         func_09C2BF00(D_09D19760);
@@ -153,13 +153,13 @@ extern "C" void func_09A6C668_lobby_task(char *arg0) {
         start = D_089CC438->unk6AF18;
         if (start == -1) {
             func_09C19340(D_09CFB798);
-            if (func_0884FB38((char *)D_089CC438, 0x32) == 1) {
+            if (func_0884FB38(D_089CC438, 0x32) == 1) {
                 func_09C1E820(D_09CFB898);
-                func_0884FAFC((char *)D_089CC438, 0x32);
+                func_0884FAFC(D_089CC438, 0x32);
             }
-            if (func_0884FB38((char *)D_089CC438, 0xCD) == 1) {
+            if (func_0884FB38(D_089CC438, 0xCD) == 1) {
                 func_09C1E7A0(D_09CFB898);
-                func_0884FAFC((char *)D_089CC438, 0xCD);
+                func_0884FAFC(D_089CC438, 0xCD);
             }
             if (func_09A794C8_lobby_task(arg0) == 1) {
                 Pos *p;

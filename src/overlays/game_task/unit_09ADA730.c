@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09ADA730_game_task.
  */
+#include "unk_game.h"
 #include "unk_objects.h"
 
 /* func_09ADA730_game_task (game_task.ovl, ULES01213) */
@@ -49,7 +50,7 @@ typedef struct {
     char pad_34[0x8];
 } Param;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09C121B0_game_task;
 
 extern char *func_09AB2958_game_task(char *, Param *);
@@ -104,9 +105,9 @@ void func_09ADA730_game_task(UnkObj_A *p) {
     Mtx m;
     Work w;
     char *c;
-    char *g = D_089CC438;
+    Unk089CC438 *g = D_089CC438;
 
-    if (p->unk29A != *(u16 *)(g + 0x6AF0E)) {
+    if (p->unk29A != g->unk6AF0E) {
         return;
     }
     prm.type = 0x38;

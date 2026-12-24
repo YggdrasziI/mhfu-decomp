@@ -114,7 +114,7 @@ extern void func_0888078C(char *, u16);
 extern u8 func_088698EC(char *);
 extern void func_09C94810(char *, char *);
 extern void func_088A73B0(void);
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_09C2B730(char *, u8, char *, u8);
 extern void func_09C2B9A8(char *, u8);
 extern void func_09C2B278(char *);
@@ -122,11 +122,11 @@ extern void func_088ABE58(char *);
 extern void func_088AC04C(char *);
 extern void func_09A62640_game_task(Task *);
 extern void func_088CD230(char *);
-extern s32 func_088567B4(char *);
+extern s32 func_088567B4(Unk089CC438 *);
 extern s32 func_0886B0E0(char *);
 extern s32 func_08898694(s32, s32, s32);
 extern u8 func_0884CDBC(char *, s32, u8);
-extern u8 func_0884FA5C(char *, s32);
+extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern char *func_088DCEBC(s32, s32);
 extern void func_08885870(char *, s32, s32);
 extern void func_08882B68(char *, s32);
@@ -192,7 +192,7 @@ void func_09A60198_game_task(Task *o) {
     case 1:
         if (is_flag()) {
             if (*(u8 *)(D_09A1DAEC + 0x170) != 0) {
-                func_09C2B730(D_09CFBC28, 0x82, func_0885151C((char *)D_089CC438, D_089ACFE8), 0x12);
+                func_09C2B730(D_09CFBC28, 0x82, func_0885151C(D_089CC438, D_089ACFE8), 0x12);
                 func_09C2B9A8(D_09CFBC28, 0);
                 func_09C2B278(D_09CFBC28);
                 {
@@ -211,7 +211,7 @@ void func_09A60198_game_task(Task *o) {
             func_09A62640_game_task(o);
         }
         func_088CD230(D_09A4F06C);
-        if ((u8)func_088567B4((char *)D_089CC438) == 1) {
+        if ((u8)func_088567B4(D_089CC438) == 1) {
             return;
         }
         func_0886B0E0(D_08A62C7C);
@@ -220,7 +220,7 @@ void func_09A60198_game_task(Task *o) {
             func_0884CDBC(D_089CBFFC, *(s32 *)(D_089CBBEC + 0x538), 8);
             D_089CC438->unkC = 0x80;
         }
-        if ((u8)func_0884FA5C((char *)D_089CC438, 2) == 1) {
+        if ((u8)func_0884FA5C(D_089CC438, 2) == 1) {
             o->state = 0;
             {
                 PMF pm = &C::func_09A616A8_game_task;

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A96FC0_download_task.
  * Data: the jump table 0x09AA8800 (27 words).
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -38,12 +39,12 @@ extern s32 D_08A62C6C;
 extern s32 D_08A62D8C;
 extern char *D_08A631A8;
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char D_09BA4D20_download_task[];
 
 extern int sprintf(char *, char *, ...);
 extern void func_08827918(char *, s32, s32, char *, s32, s32);
-extern char *func_08851680(char *, u16);
+extern char *func_08851680(Unk089CC438 *, u16);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_08890E38(char *, s8);
 extern void func_088BA494(s32, s32, u16);

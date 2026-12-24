@@ -83,7 +83,7 @@ extern char *D_09A0B544;
 extern char *D_09A1FDDC;
 
 extern void func_0884D790(char *, s16, s32);
-extern void func_08850FB8(char *);
+extern void func_08850FB8(Unk089CC438 *);
 extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern u16 func_088900C4(char *, s32);
 extern void func_088906DC(char *);
@@ -132,7 +132,7 @@ extern "C" void func_09A61180_arcade_task(C *self) {
         return;
     }
     self->state = self->stateNext;
-    func_08850FB8((char *)D_089CC438);
+    func_08850FB8(D_089CC438);
     switch (self->state) {
     case 0:
         self->bC4 = 0;

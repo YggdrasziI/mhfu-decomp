@@ -6,7 +6,7 @@
  * Optimized for speed: the 8-row loop counts down. Same family as
  * func_08818C94 (a Box, then one coloured line per row).
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -30,7 +30,7 @@ typedef struct {
     s16 count;
 } Entry;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern char *D_08A62C50;
 extern u16 D_089AC870[];
@@ -43,8 +43,8 @@ extern char D_08938478;
 extern char D_0893855C;
 extern char D_0893B0E0;
 
-extern char *func_0885151C(char *, u16);
-extern char *func_08851528(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
+extern char *func_08851528(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
 extern void func_0882FA24(Box *, char *, char *, s16, s16);
 extern void func_0882F580(char *, Box *, char *, s32, s32, s32);

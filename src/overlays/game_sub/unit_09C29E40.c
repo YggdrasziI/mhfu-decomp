@@ -1,6 +1,7 @@
 /* unit_09C29E40: 0x09C29E40-0x09C2A068, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C29E40_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09C29E40_game_sub: clears the 32 halfword pairs at D_089CC438 + 0x390,
  * then draws n = D_09CD3208_game_sub[b6] + (rand & 1) entries (b6: byte 6 of
@@ -22,7 +23,7 @@ typedef struct {
     s8 val;
 } Ent;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_09B23940;
 extern s32 D_09CD3208_game_sub[];
@@ -39,8 +40,8 @@ void func_09C29E40_game_sub(void)
     u16 r;
 
     for (j = 0; j < 32; j++) {
-        *(s16 *)(D_089CC438 + j * 4 + 0x390) = 0;
-        *(s16 *)(D_089CC438 + j * 4 + 0x392) = 0;
+        *(s16 *)((char *)D_089CC438 + j * 4 + 0x390) = 0;
+        *(s16 *)((char *)D_089CC438 + j * 4 + 0x392) = 0;
     }
     n = D_09CD3208_game_sub[D_09B23940[6]];
     n += func_088900C4(D_08A631A0, 1) & 1;
@@ -49,8 +50,8 @@ void func_09C29E40_game_sub(void)
         r = func_088900C4(D_08A631A0, 1) % 100;
         while (e->id != 0) {
             if (r < e->w) {
-                *(s16 *)(D_089CC438 + i * 4 + 0x390) = e->id;
-                *(s16 *)(D_089CC438 + i * 4 + 0x392) = e->val;
+                *(s16 *)((char *)D_089CC438 + i * 4 + 0x390) = e->id;
+                *(s16 *)((char *)D_089CC438 + i * 4 + 0x392) = e->val;
                 break;
             }
             r -= e->w;

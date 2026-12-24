@@ -245,8 +245,8 @@ void func_09AC5B30_game_task(Obj *o);
 }
 
 static inline u16 cur_area(void) {
-    char *p = (char *)D_089CC438;
-    return *(u16 *)(p + 0x6AF0E);
+    Unk089CC438 *p = D_089CC438;
+    return p->unk6AF0E;
 }
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {

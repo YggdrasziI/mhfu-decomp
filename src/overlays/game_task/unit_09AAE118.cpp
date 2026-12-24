@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AAE118_game_task.
  */
+#include "unk_game.h"
 
 /* func_09AAE118_game_task: timed effect spawner. Each time the timer at +0x60
  * crosses a threshold (the step is read at +0x94 of the object at +0xC), an
@@ -54,7 +55,7 @@ typedef struct Obj {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char D_09BB7B80_game_task[];
 extern char D_09BB7BB8_game_task[];
 extern char D_09BB7BF0_game_task[];
@@ -74,8 +75,8 @@ extern F2 D_09BB7E18_game_task;
 extern f32 D_09BB7E20_game_task;
 
 extern s32 __ptmf_test(f32 *);
-extern f32 func_088526B4(char *);
-extern f32 func_088526F8(char *);
+extern f32 func_088526B4(Unk089CC438 *);
+extern f32 func_088526F8(Unk089CC438 *);
 extern void func_08865F24(Sub *, Vec *, s16);
 extern s32 func_09CADE18(s32, s32, s32, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
 

@@ -1,6 +1,7 @@
 /* unit_09C21B90: 0x09C21B90-0x09C21D28, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C21B90_game_sub.
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef int s32;
@@ -8,10 +9,10 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern s32 D_09B22D70;
-extern s32 func_0884FB6C(char *p);
+extern s32 func_0884FB6C(Unk089CC438 *p);
 extern s32 func_0881C2E4(char *, u8 *, u16, u8);
 extern void func_09A7BA50(s32, s32);
 
@@ -26,7 +27,7 @@ s32 func_09C21B90_game_sub(char *p)
     if (func_0881C2E4(D_089CBBEC, (u8 *)(p + 0x155), pad, 6) == 0) {
         if (pad & 0x4000) {
             if (*(u8 *)(p + 0x155) == 5) {
-                q = (u8 *)(D_089CC438 + 0x6A19D) + *(u8 *)(p + 0x154);
+                q = (u8 *)((char *)D_089CC438 + 0x6A19D) + *(u8 *)(p + 0x154);
                 if (*q == 0) {
                     func_09A7BA50(D_09B22D70, 7);
                     return 2;
@@ -35,7 +36,7 @@ s32 func_09C21B90_game_sub(char *p)
                 *(u8 *)((char *)*(u8 *)(p + 0x154) + (s32)p + 0x1E4) = 0;
             } else {
                 s32 n = *(u8 *)(p + 0x155) + 1;
-                q = (u8 *)(D_089CC438 + 0x6A19D) + *(u8 *)(p + 0x154);
+                q = (u8 *)((char *)D_089CC438 + 0x6A19D) + *(u8 *)(p + 0x154);
                 if (*q == n) {
                     func_09A7BA50(D_09B22D70, 7);
                     return 2;

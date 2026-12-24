@@ -2,12 +2,13 @@
  *
  * Bounds (hypothesis): 1 test on a call result, between unrelated code.
  */
+#include "unk_game.h"
 
 typedef unsigned char u8;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u8 func_088D6AC8(int a, int b);
-extern int func_088568AC(char *p, int a);
+extern int func_088568AC(Unk089CC438 *p, int a);
 
 int func_08844654(void *unused, int a) {
     u8 v = func_088D6AC8(a, 0x33);

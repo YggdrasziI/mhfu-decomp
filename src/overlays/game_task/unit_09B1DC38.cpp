@@ -135,7 +135,7 @@ extern "C" u16 D_09CE529E;
 
 extern "C" s32 func_09AC9020_game_task(VObj *a0, s16 a1);
 extern "C" void func_09AC8EE0_game_task(VObj *o, s32 idx, s32 a2, s32 a3);
-extern "C" u8 func_0884FB38(char *, s32);
+extern "C" u8 func_0884FB38(Unk089CC438 *, s32);
 
 static inline s32 is_set(s32 i) {
     if (D_09CE4808[i] == 0xFFFF) {
@@ -181,7 +181,7 @@ extern "C" void func_09B1DC38_game_task(VObj *p, s32 a1) {
     if (p->b1E8 == 0x43 || p->b1E8 == 0x57) {
         switch (D_089CC438->unk6AF12) {
         case 0x2849:
-            if (func_0884FB38((char *)D_089CC438, 0x14C) == 0) {
+            if (func_0884FB38(D_089CC438, 0x14C) == 0) {
                 k = is_set(*(s32 *)(D_09A4F060 + 0x284));
                 if (k == D_09CE5086) {
                     n = 0x3F;

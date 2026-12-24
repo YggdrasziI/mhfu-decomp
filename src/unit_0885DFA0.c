@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_0885DFA0: picks a 0x1A-byte record from one of three tables
  * (D_0893B818 / D_0894932C / D_0894E628, by type 0/1/2), checks its four
@@ -42,12 +43,12 @@ extern Rec D_0893B818[];
 extern Rec D_0894932C[];
 extern Rec D_0894E628[];
 extern char *D_08A62C50;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 extern u8 func_0885C5CC(char *, s32);
 extern s32 func_0885AED0(char *, u16);
 extern s32 func_0885C33C(char *, u16);
-extern s32 func_08857A80(char *, u16);
+extern s32 func_08857A80(Unk089CC438 *, u16);
 
 s32 func_0885DFA0(s32 arg0, u16 type, s16 idx, s32 mode) {
     s32 i;

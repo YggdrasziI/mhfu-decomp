@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AD7868_game_task.
  */
+#include "unk_game.h"
 #include "unk_objects.h"
 
 typedef unsigned char u8;
@@ -34,7 +35,7 @@ typedef struct {
     u8 b33;
 } Row;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C7C;
 extern char *D_08A631A0;
 extern s32 D_08A62D8C;
@@ -51,10 +52,10 @@ void func_09AD7868_game_task(UnkObj_A *arg0, float *arg1) {
     Row *row;
     s32 mode;
     s32 k;
-    char *g;
+    Unk089CC438 *g;
 
     g = D_089CC438;
-    if (arg0->unk29A != *(u16 *)(g + 0x6AF0E)) {
+    if (arg0->unk29A != g->unk6AF0E) {
         return;
     }
     k = arg0->unk1E8;
@@ -65,7 +66,7 @@ void func_09AD7868_game_task(UnkObj_A *arg0, float *arg1) {
         mode = *(s8 *)(*(char **)(D_08A62C7C + 0x4C) + 0x44);
     }
     if (k == 0x33 || k == 0x54 || k == 0x34 || k == 0x55 ||
-        func_088D6A54(func_088DCEBC(D_09A4F0C4, *(u8 *)(g + 0x28)), 0x2E) ||
+        func_088D6A54(func_088DCEBC(D_09A4F0C4, g->unk28), 0x2E) ||
         (func_088900C4(D_08A631A0, 0) & 0x1F) < 0x11) {
         e.type = row->ids[mode + 14];
         e.v18 = arg0->unk29A;

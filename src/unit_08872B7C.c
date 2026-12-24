@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef short s16;
@@ -17,12 +18,12 @@ typedef struct {
     s16 f;
 } Msg;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09A1DAEC;
 extern void func_088AB514(s32, s32, char *);
 
 void func_08872B7C(char *arg0) {
-    u8 *p = (u8 *)(D_089CC438 + 0x418);
+    u8 *p = (u8 *)((char *)D_089CC438 + 0x418);
     s32 v;
     Msg msg;
 

@@ -5,6 +5,7 @@
  * Takes one unused argument and returns the callee's result:
  * func_09A654F0_game_task passes D_089CC438 and tests the result.
  */
+#include "unk_game.h"
 
 typedef int s32;
 
@@ -13,6 +14,6 @@ typedef unsigned char u8;
 extern char *D_09A4F060;
 extern u8 func_088C7764(char *);
 
-u8 func_08857C2C(char *unused) {
+u8 func_08857C2C(Unk089CC438 *unused) {
     return func_088C7764(D_09A4F060);
 }

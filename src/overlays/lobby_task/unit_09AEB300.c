@@ -31,7 +31,7 @@ extern u16 D_09B0B256_lobby_task;
 extern char D_09B0B260_lobby_task[];
 
 extern void func_0882FC50(char *, char *, char *, s32);
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern u8 func_0885CD18(char *, u8, u16);
 extern void func_08891474(char *, s16, s16, char *, ...);
 extern void func_088915B0(char *, s16, s16, s8, char *, ...);
@@ -69,7 +69,7 @@ void func_09AEB300_lobby_task(char *self, u16 *slots) {
         return;
     }
     p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-    sep = func_0885151C((char *)D_089CC438, D_089AC8AA);
+    sep = func_0885151C(D_089CC438, D_089AC8AA);
     val[0] = *(s16 *)(p + 0x41E);
     val[1] = *(s16 *)(p + 0x62E) / 3;
     rate = &D_0893ABBC[func_0885CD18(D_08A62C54, *(u8 *)(p + 0x4E9), *(u16 *)(p + 0x4EA))];
@@ -81,7 +81,7 @@ void func_09AEB300_lobby_task(char *self, u16 *slots) {
     x3 = x2 + 0xE;
     y = D_09B0B256_lobby_task + D_09B0B251_lobby_task * 2;
     for (t = D_089AC896, i = 0, v = val; i < 4; i++, v++, t++, y += D_09B0B251_lobby_task) {
-        func_088915B0(D_08A631A8, x, y, 5, func_0885151C((char *)D_089CC438, *t));
+        func_088915B0(D_08A631A8, x, y, 5, func_0885151C(D_089CC438, *t));
         func_08891474(D_08A631A8, x2, y, sep);
         func_088915B0(D_08A631A8, x3, y, 0, D_09B0B260_lobby_task, *v);
     }
@@ -92,7 +92,7 @@ void func_09AEB300_lobby_task(char *self, u16 *slots) {
     val[4] = *(f32 *)(p + 0x3A8);
     z = D_09B0B256_lobby_task + D_09B0B251_lobby_task * 7;
     for (u = D_089AC8A0, j = 0, w = val; j < 5; j++, w++, u++, z += D_09B0B251_lobby_task) {
-        func_088915B0(D_08A631A8, x, z, 5, func_0885151C((char *)D_089CC438, *u));
+        func_088915B0(D_08A631A8, x, z, 5, func_0885151C(D_089CC438, *u));
         func_08891474(D_08A631A8, x2, z, sep);
         func_088915B0(D_08A631A8, x3, z, 0, D_09B0B260_lobby_task, *w);
     }

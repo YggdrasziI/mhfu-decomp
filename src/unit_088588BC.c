@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef short s16;
@@ -22,7 +23,7 @@ typedef struct {
 
 extern int sceRtcGetCurrentClockLocalTime(ScePspDateTime *);
 
-void func_088588BC(s32 arg0, char *arg1, s16 arg2, u16 arg3) {
+void func_088588BC(Unk089CC438 *arg0, char *arg1, s16 arg2, u16 arg3) {
     ScePspDateTime t;
 
     *(s16 *)(arg1 + 4) = arg2;

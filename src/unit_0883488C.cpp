@@ -12,7 +12,7 @@
  * moves): the real type is not settled. Its fourth parameter is s32 here and
  * s8 in unit_08818C94, for the same reason.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -33,7 +33,7 @@ typedef struct Box {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_08A631A8;
 extern s32 D_09B22D70;
@@ -44,7 +44,7 @@ extern char D_0893B220;
 extern u16 D_09B051A0[];
 extern u16 D_09B051AE[];
 
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
 extern void func_0882FA24(Box *, char *, char *, s16, s16);
 extern void func_0882F580(char *, Box *, char *, s32, s32, s32);

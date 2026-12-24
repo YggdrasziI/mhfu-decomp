@@ -1,6 +1,7 @@
 /* unit_09AC8A48: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AC8A48_lobby_task.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef short s16;
@@ -41,11 +42,11 @@ typedef struct Talk {
 
 extern char *D_089CBBE4;
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern Talk *D_09B22D70_lobby_task;
 extern char *func_09A9F420_lobby_task(Talk *, u16);
 extern s32 func_0883095C(char *, char *, s32, s32, s32);
-extern s32 func_0884FB38(char *, s32);
+extern s32 func_0884FB38(Unk089CC438 *, s32);
 extern s32 func_09A9F320_lobby_task(Talk *, u8);
 extern s32 func_09A9F480_lobby_task(Talk *, u16);
 extern void func_08813388(char *, s32);
@@ -67,7 +68,7 @@ void func_09AC8A48_lobby_task(Actor *self) {
     switch (self->unk1D5) {
     case 0:
         t->unk1C = 2;
-        func_0884FAC4(D_089CC438, 0x1AC);
+        func_0884FAC4((char *)D_089CC438, 0x1AC);
         if (func_0884FB38(D_089CC438, 0x1D) == 0) {
             t->unk2C = func_09A9F320_lobby_task(t, self->unk480);
             t->unk3C = 5;
@@ -95,7 +96,7 @@ void func_09AC8A48_lobby_task(Actor *self) {
         t->unk0 = 0;
         self->unk1D5++;
         if (func_0884FB38(D_089CC438, 0x1D) == 0) {
-            func_0884FAC4(D_089CC438, 0x1D);
+            func_0884FAC4((char *)D_089CC438, 0x1D);
             func_09A7B178_lobby_task(t, 0xE);
         }
         break;

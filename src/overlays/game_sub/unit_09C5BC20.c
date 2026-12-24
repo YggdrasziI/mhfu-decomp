@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09C5BC20_game_sub.
  * Owns its jump tables at 0x09CF9980 (6 words) and 0x09CF9998 (14 words).
  */
+#include "unk_game.h"
 
 /* func_09C5BC20_game_sub (game_sub.ovl, ULES01213)
  *
@@ -89,7 +90,7 @@ typedef struct Obj2 {
 
 extern s32 *D_089CC000;
 extern char *D_089CBBE4;
-extern s32 D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char D_09CE6788_game_sub[];
 extern char D_09CE67A0_game_sub[];
 extern char D_09CE67B8_game_sub[];
@@ -98,7 +99,7 @@ extern char *D_09CE69E8_game_sub[];
 extern char *D_09CE6AD8_game_sub[];
 
 extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
-extern void func_088522CC(s32 arg0, char *p, s32 t, Col *out);
+extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, Col *out);
 extern void func_08861D7C(char *arg0, char *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
 extern void func_08862354(Mtx *, char *);
 extern void func_088629DC(char *, u16, u8, u8, u8);

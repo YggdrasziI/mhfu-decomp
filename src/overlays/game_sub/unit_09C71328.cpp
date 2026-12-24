@@ -14,6 +14,7 @@
  * h3C into a block local first; the loop runs in the else arm of the
  * lifetime test (fills the `b` slot of the second pointer-to-member store).
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -296,7 +297,7 @@ static inline f32 yaw(Vec *out, Mtx *m) {
 }
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
 extern char *D_09CFB898_game_sub;
 extern s16 D_09CEAF98_game_sub[];
@@ -308,8 +309,8 @@ extern u16 D_09CEAB40_game_sub[];
 extern u16 D_09CEADC8_game_sub[];
 extern char *D_09CEAE70_game_sub[];
 
-extern void func_08852114(char *arg0, char *k, Vec *out, f32 t);
-extern void func_08852618(char *arg0, char *k, f32 *out, f32 t);
+extern void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
+extern void func_08852618(Unk089CC438 *arg0, char *k, f32 *out, f32 t);
 extern Mtx *func_08865F68(Owner *, s32);
 extern s32 func_09C1C108_game_sub(char *);
 
@@ -334,7 +335,7 @@ void func_09C71328_game_sub(Obj *o) {
     lim = D_09CEAFF0_game_sub[o->kind];
     k = D_09CEB048_game_sub[o->kind];
     step = D_09CEB0A0_game_sub[o->kind];
-    if ((s32)((*(u32 *)(D_089CC438 + 0x6AF14) & 1) != 0) == 1 && o->kind == 0x23 &&
+    if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 1 && o->kind == 0x23 &&
         func_09C1C108_game_sub(D_09CFB898_game_sub) > 2) {
         o->flags &= ~0x10;
         {

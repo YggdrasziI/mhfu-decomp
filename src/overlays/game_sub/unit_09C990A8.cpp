@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C990A8_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09C990A8_game_sub (game_sub.ovl, ULES01213)
  *
@@ -181,7 +182,7 @@ static inline void set_pm3(Obj *o) {
 }
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
 extern char *D_08A631A0;
 extern char *D_09CF3278_game_sub[];
@@ -192,8 +193,8 @@ extern s16 D_09CF3390_game_sub[];
 extern u16 D_09CF33A8_game_sub[];
 extern u16 *D_09CF33C0_game_sub[];
 
-extern void func_08852114(char *arg0, char *k, Vec *out, f32 t);
-extern void func_08852618(char *arg0, char *k, f32 *out, f32 t);
+extern void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
+extern void func_08852618(Unk089CC438 *arg0, char *k, f32 *out, f32 t);
 extern Mtx *func_08865F68(Owner *, s32);
 extern u16 func_088900C4(char *p, s32 n);
 

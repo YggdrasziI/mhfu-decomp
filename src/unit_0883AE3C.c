@@ -24,7 +24,7 @@ extern u16 D_09B05D06;
 extern char *func_088DCEBC(s32, s32);
 extern char *func_0889D848(s32, char *);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
-extern s32 func_0884FB38(char *, s32);
+extern s32 func_0884FB38(Unk089CC438 *, s32);
 extern char *func_09A7B790(s32, u16);
 extern u8 func_088307BC(char *, char *);
 extern s32 memcmp(void *, void *, s32);
@@ -50,7 +50,7 @@ void func_0883AE3C(char *a, char *b) {
         func_08883988(D_08A62D8C, 0, 0x15, 0, 0, 0, 0, 0, 0);
         return;
     }
-    if (func_0884FB38((char *)D_089CC438, 0x25) == 0) {
+    if (func_0884FB38(D_089CC438, 0x25) == 0) {
         func_088307BC(D_089CBBEC, func_09A7B790(D_09B22D70, D_09B05D0C));
         func_08883988(D_08A62D8C, 0, 0x15, 0, 0, 0, 0, 0, 0);
         *(u8 *)(g + 0x62C) = 0x5A;

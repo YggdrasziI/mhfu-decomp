@@ -58,7 +58,7 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
 
 void func_09B36F10_game_task(UnkObj_A *o, s32 a1) {
     char *p = o->unk790;
-    char *g;
+    Unk089CC438 *g;
     Vec v;
 
     func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
@@ -92,10 +92,10 @@ void func_09B36F10_game_task(UnkObj_A *o, s32 a1) {
             func_09B41820_game_task(o, 0x42, 0x13);
         }
         if (o->unk1E8 == 0x54) {
-            g = (char *)D_089CC438;
-            if (o->unk29A == *(u16 *)(g + 0x6AF0E)) {
+            g = D_089CC438;
+            if (o->unk29A == g->unk6AF0E) {
                 vec_set(&v, o->unk200, o->unk2A0, o->unk208, 1.0f);
-                if (*(u16 *)(g + 0x1C) & 3) {
+                if (g->unk1C & 3) {
                     func_09C6F4B8(&v.x, 0x14, 20.0f);
                 }
             }

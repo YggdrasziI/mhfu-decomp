@@ -9,7 +9,7 @@ typedef unsigned short u16;
 
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C7C;
-extern s32 func_088564F8(char *);
+extern s32 func_088564F8(Unk089CC438 *);
 extern s32 func_0886A30C(char *, s32);
 extern s32 func_0886E578(char *, s32, u16);
 extern s32 func_0886F78C(char *);
@@ -23,7 +23,7 @@ s32 func_08829A48(s32 arg0, s32 arg1) {
         return 0;
     }
     id = D_089CC438->unk6AF0E;
-    r = func_088564F8((char *)D_089CC438);
+    r = func_088564F8(D_089CC438);
     if (r != (u16)id) {
         return 0;
     }

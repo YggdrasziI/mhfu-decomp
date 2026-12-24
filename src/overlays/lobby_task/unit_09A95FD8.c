@@ -29,11 +29,11 @@ extern u8 func_08813498(char *);
 extern u8 func_08830728(char *, s8, s16, s32);
 extern u8 func_08830850(char *, char *);
 extern void func_0884FAC4(char *, s32);
-extern void func_0884FBA4(char *, s32);
-extern void func_088505E0(char *, s32);
-extern void func_08850648(char *, s32);
-extern u16 func_08850724(char *, u8, s16, s16);
-extern char *func_08851598(char *, u16);
+extern void func_0884FBA4(Unk089CC438 *, s32);
+extern void func_088505E0(Unk089CC438 *, s32);
+extern void func_08850648(Unk089CC438 *, s32);
+extern u16 func_08850724(Unk089CC438 *, u8, s16, s16);
+extern char *func_08851598(Unk089CC438 *, u16);
 extern u16 func_0885ACA8(char *, u16, s16);
 extern s32 func_0885AED0(char *, u16);
 extern s16 func_0885B9E0(char *, u16, s16);
@@ -109,14 +109,14 @@ void func_09A95FD8_lobby_task(char *self) {
                             func_09C19340(D_09CFB798);
                             break;
                         case 0x3:
-                            func_0884FBA4((char *)D_089CC438, 0x5DC);
+                            func_0884FBA4(D_089CC438, 0x5DC);
                             func_09A7BA50_lobby_task(self, 0x8);
                             func_09A7B178_lobby_task(self, 0x1);
                             func_0884FAC4((char *)D_089CC438, 0);
                             func_0884FAC4((char *)D_089CC438, 0x180);
                             break;
                         case 0x4:
-                            func_0884FBA4((char *)D_089CC438, 0x5DC);
+                            func_0884FBA4(D_089CC438, 0x5DC);
                             func_09A7BA50_lobby_task(self, 0x8);
                             func_09A7B178_lobby_task(self, 0x1);
                             func_0884FAC4((char *)D_089CC438, 0);
@@ -243,12 +243,12 @@ void func_09A95FD8_lobby_task(char *self) {
                             func_0884FAC4((char *)D_089CC438, 0xC6);
                             break;
                         case 0x5f:
-                            if (func_08850724((char *)D_089CC438, 1, 0x1B3, 0) != 0xFFFF) {
+                            if (func_08850724(D_089CC438, 1, 0x1B3, 0) != 0xFFFF) {
                                 func_0884FAC4((char *)D_089CC438, 0xC7);
                                 func_08830728(D_089CBBEC, 8, 0, 0x1B3);
                             } else {
                                 s1 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B054F8_lobby_task);
-                                s3 = func_08851598((char *)D_089CC438, 0x1B3);
+                                s3 = func_08851598(D_089CC438, 0x1B3);
                                 sprintf(buf, D_09B063C8_lobby_task, s1, s3, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B054FA_lobby_task));
                                 func_08830850(D_089CBBEC, buf);
                             }
@@ -694,8 +694,8 @@ void func_09A95FD8_lobby_task(char *self) {
                         case 0x4d:
                             func_0884FAC4((char *)D_089CC438, 0x1D2);
                             func_09A7B178_lobby_task(self, 0x16);
-                            func_088505E0((char *)D_089CC438, 0x3A);
-                            func_08850648((char *)D_089CC438, 0x3A);
+                            func_088505E0(D_089CC438, 0x3A);
+                            func_08850648(D_089CC438, 0x3A);
                             break;
                         case 0x4e:
                             if (func_09A9F888_lobby_task(self, 0x394, 2) == 1) {

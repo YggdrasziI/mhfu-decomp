@@ -3,7 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  * Speed setting (`#pragma optimize_for_size off`): needed to match.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
@@ -25,10 +25,10 @@ typedef struct {
     Entry ent[1];
 } Pool;
 
-extern s16 func_08850EC4(char *arg0);
+extern s16 func_08850EC4(Unk089CC438 *arg0);
 
-u16 func_08850724(char *arg0, u8 arg1, s16 arg2, s16 arg3) {
-    Pool *p = (Pool *)(arg0 + 0x4A0);
+u16 func_08850724(Unk089CC438 *arg0, u8 arg1, s16 arg2, s16 arg3) {
+    Pool *p = (Pool *)((char *)arg0 + 0x4A0);
     s16 n;
     s16 i;
 

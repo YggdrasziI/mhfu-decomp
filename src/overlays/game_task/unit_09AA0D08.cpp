@@ -59,7 +59,7 @@ extern void func_09A6F4C0_game_task(Obj *, s32, s16, s16);
 extern void func_088D5C74(Obj *, s32, s32, s32);
 extern u8 func_088D6A1C(Obj *, u8);
 extern u8 func_08830728(char *, s8, s16, s32);
-extern u8 func_0884FA5C(char *, s32);
+extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern u16 func_088900C4(char *, s32);
 extern u8 func_088D6A54(Obj *, u8);
 extern s32 func_088D72A4(Obj *, u16, s16, u8);
@@ -155,7 +155,7 @@ void func_09AA0D08_game_task(Obj *o, s32 mode) {
                     p->unk414 -= 1;
                 }
                 if (p->unk414 == 0 && p->unk1D6 == 0 &&
-                    func_0884FA5C((char *)D_089CC438, 1) == 0) {
+                    func_0884FA5C(D_089CC438, 1) == 0) {
                     switch (mode) {
                     case 4:
                     case 5:

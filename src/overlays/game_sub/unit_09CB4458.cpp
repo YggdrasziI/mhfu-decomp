@@ -6,6 +6,7 @@
  * one per finishN inline in definition order, and the jump tables
  * jtbl_09CFB468_game_sub (10 words) and jtbl_09CFB490_game_sub (18 words).
  */
+#include "unk_game.h"
 
 /* func_09CB4458_game_sub (game_sub.ovl, ULES01213)
  *
@@ -286,7 +287,7 @@ static inline u8 alpha(Obj *o) {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
 extern s32 D_08A62D8C;
 extern char *D_08A631A0;
@@ -306,12 +307,12 @@ extern Vec D_09CF6E60_game_sub;
 extern char *D_09CF7D28_game_sub[];
 extern char *D_09CF7DF8_game_sub[];
 
-extern u8 func_0884FA5C(char *, s32);
-extern void func_08852114(char *arg0, f32 t, char *k, Vec *out);
-extern void func_08852200(char *arg0, f32 t, char *k, Vec *out);
-extern void func_088522CC(char *arg0, char *p, s32 t, Col *out);
-extern void func_08852618(char *arg0, f32 t, char *k, f32 *out);
-extern f32 func_088526F8(char *);
+extern u8 func_0884FA5C(Unk089CC438 *, s32);
+extern void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
+extern void func_08852200(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
+extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, Col *out);
+extern void func_08852618(Unk089CC438 *arg0, f32 t, char *k, f32 *out);
+extern f32 func_088526F8(Unk089CC438 *);
 extern u8 func_08865BAC(Owner *);
 extern void func_08865F24(Owner *, Vec *, s16);
 extern Mtx *func_08865F68(Owner *, s32);
@@ -469,7 +470,7 @@ void func_09CB4458_game_sub(Obj *o) {
             finish6(o);
             return;
         }
-        if ((s32)((*(u32 *)(D_089CC438 + 0x6AF14) & 1) != 0) == 0 && (u8)func_0884FA5C(D_089CC438, 0) == 1) {
+        if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 0 && (u8)func_0884FA5C(D_089CC438, 0) == 1) {
             if (func_088855C4(D_08A62D8C, 6, 0x60, alpha(o)) != 0) {
                 func_08885494(D_08A62D8C, 6, 0x60, alpha(o), 0);
             }

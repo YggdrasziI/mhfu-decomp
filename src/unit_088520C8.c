@@ -2,9 +2,10 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_game.h"
 
 typedef short s16;
 
-void func_088520C8(char *arg0) {
-    *(s16 *)(arg0 + 0x2C) = 0;
+void func_088520C8(Unk089CC438 *arg0) {
+    arg0->unk2C = 0;
 }

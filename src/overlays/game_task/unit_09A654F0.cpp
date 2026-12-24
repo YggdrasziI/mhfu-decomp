@@ -252,7 +252,7 @@ extern u8 func_088DAB94(Obj *, s16);
 extern void func_09A703A8_game_task(Obj *);
 extern void func_09A68028_game_task(Obj *);
 extern void func_09A68118_game_task(Obj *);
-extern Pair *func_08856884(char *, s32);
+extern Pair *func_08856884(Unk089CC438 *, s32);
 extern u8 func_088D6A1C(Obj *, u8);
 extern u8 func_088D6A54(Obj *, u8);
 extern u16 func_088D7AD8(Obj *, u16, u8);
@@ -263,7 +263,7 @@ extern void func_09BB0E08_game_task(Obj *);
 extern void func_09A681B8_game_task(Obj *);
 extern void func_09A68230_game_task(Obj *, s32, s32);
 extern void func_09A68600_game_task(Obj *);
-extern u8 func_08857C2C(char *);
+extern u8 func_08857C2C(Unk089CC438 *);
 extern s32 func_09C3E598(s32, Obj *, char *, char *, f32 *, char *, s32);
 extern void func_088D8740(Obj *, char *, u16);
 extern void func_09AA9128_game_task(Obj *, s32);
@@ -276,11 +276,11 @@ static inline bool isA(Obj *p) {
 }
 
 static inline void setA(u16 v) {
-    func_08856884((char *)D_089CC438, 0x18)->a = v;
+    func_08856884(D_089CC438, 0x18)->a = v;
 }
 
 static inline void setB(u16 v) {
-    func_08856884((char *)D_089CC438, 0x18)->b = v;
+    func_08856884(D_089CC438, 0x18)->b = v;
 }
 
 void func_09A654F0_game_task(Obj *p) {
@@ -394,7 +394,7 @@ void func_09A654F0_game_task(Obj *p) {
         }
         UH(p, 0x686) = func_088D7AD8(p, 0, 2);
         if (UH(p, 0x686) != 0xFF) {
-            H(p, 0x646) = func_08856884((char *)D_089CC438, UH(p, 0x686))->b;
+            H(p, 0x646) = func_08856884(D_089CC438, UH(p, 0x686))->b;
         } else {
             H(p, 0x646) = 0;
         }
@@ -432,7 +432,7 @@ void func_09A654F0_game_task(Obj *p) {
                 if (H(p, 0x2E4) <= 0) {
                     H(p, 0x2E4) = 1;
                 }
-                if ((u8)func_08857C2C((char *)D_089CC438) == 1 &&
+                if ((u8)func_08857C2C(D_089CC438) == 1 &&
                     func_09C3E598(D_09D1A060, p, (char *)&p->f0x200, (char *)&p->f0x290, &h, (char *)&p->f0x2A0, 0) == 1 &&
                     F(p, 0x204) - h >= 300.0f) {
                     B(p, 0x299) = 0x76;

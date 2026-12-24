@@ -14,7 +14,7 @@ extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C7C;
 
 extern s32 func_0887E9AC(s32, s32, s32);
-extern void func_088585E8(char *, char *, s32, s32, s32);
+extern void func_088585E8(Unk089CC438 *, char *, s32, s32, s32);
 
 void func_0887A838(char *arg0) {
     *(s16 *)(arg0 + 0xA4) = 0;
@@ -34,7 +34,7 @@ void func_0887A838(char *arg0) {
     *(s32 *)(arg0 + 0x14) = func_0887E9AC((s32)arg0, *(s32 *)(arg0 + 0x120), 0);
     if (*(u32 *)(arg0 + 0x120) > ((u32 *)((char *)D_089CC438 + 0x6397C))[D_089CC438->unk6AF12]) {
         *(s16 *)(arg0 + 0xAC) = 1;
-        func_088585E8((char *)D_089CC438, D_08A62C7C + 0x684, 10, *(s32 *)(arg0 + 0x120), 0);
+        func_088585E8(D_089CC438, D_08A62C7C + 0x684, 10, *(s32 *)(arg0 + 0x120), 0);
     } else {
         *(s16 *)(arg0 + 0xAC) = 0;
     }

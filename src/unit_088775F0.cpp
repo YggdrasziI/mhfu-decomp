@@ -87,7 +87,7 @@ extern void func_0887941C(char *, s32, char *);
 extern char *func_0886BEA4(char *, s32);
 extern void func_088912BC(char *, s16, s16, s32);
 extern void func_0882E2C0(char *, u16, u16, u16, s32, s32, u8, s32);
-extern char *func_08851528(char *, u16);
+extern char *func_08851528(Unk089CC438 *, u16);
 extern void func_0882E6F0(char *, s32, s32, s32, u8);
 
 void func_088775F0(char *arg0) {
@@ -125,7 +125,7 @@ void func_088775F0(char *arg0) {
             for (col = 0; col < 5; col++, p += 2) {
                 if (p[0] != 0) {
                     func_0882E2C0(D_089CBBEC, p[0], D_089A8820 + D_089A8828 * row, D_089A8822 + D_089A882A * col, D_089A882C, D_089A882E, 1, 0xFF);
-                    func_08891474(D_08A631A8, (s16) (D_089A8824 + D_089A8828 * row), D_089A8826 + D_089A882A * col, func_08851528((char *)D_089CC438, p[0]));
+                    func_08891474(D_08A631A8, (s16) (D_089A8824 + D_089A8828 * row), D_089A8826 + D_089A882A * col, func_08851528(D_089CC438, p[0]));
                     func_08891474(D_08A631A8, (s16) (D_089A8838 + D_089A8828 * row), D_089A883A + D_089A882A * col, func_09A63198(D_09A44C5C, D_089B5412), *(s32 *)(&D_0899D198 + p[0] * 0x18 + 0x10), (s16) p[1]);
                 }
             }

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -77,16 +78,16 @@ extern void memcpy(void *, void *, s32);
 extern s32 sceWlanGetEtherAddr(u8 *);
 extern int sceRtcGetCurrentClockLocalTime(ScePspDateTime *);
 extern u16 func_088900C4(char *, s32);
-extern u8 func_0884FB38(char *, s32);
+extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern char *D_08A631A0;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern Tbl16 D_09CD01E0[];
 extern Tbl8 D_09CD01E2[];
 extern Tbl8 D_09CD01E3[];
 extern Tbl8 D_09CD01E4[];
 extern Tbl8 D_09CD01E5[];
 
-void func_08858238(char *arg0, Rec *arg1, s32 arg2) {
+void func_08858238(Unk089CC438 *arg0, Rec *arg1, s32 arg2) {
     u8 mac[8];
     ScePspDateTime t;
 
@@ -137,7 +138,7 @@ void func_08858238(char *arg0, Rec *arg1, s32 arg2) {
     arg1->unk44 = -1;
     arg1->unk45 = -1;
     arg1->unk46 = -1;
-    memcpy(arg1->unk60, arg0 + 0x679A0, 8);
+    memcpy(arg1->unk60, (char *)arg0 + 0x679A0, 8);
     sceWlanGetEtherAddr(mac);
     sceRtcGetCurrentClockLocalTime(&t);
     arg1->unk68 = mac[3];
@@ -146,8 +147,8 @@ void func_08858238(char *arg0, Rec *arg1, s32 arg2) {
     arg1->unk6B = t.year;
     arg1->unk6C = ((t.month & 0xF) << 4) + ((t.day & 0x1E) >> 1);
     arg1->unk6D = ((t.day & 1) << 7) + (t.minute & 0x1F);
-    arg1->unk6E = (t.second & 0x3F) + ((*(u16 *)(arg0 + 0x6AD76) & 0x300) >> 2);
-    arg1->unk6F = *(u16 *)(arg0 + 0x6AD76);
-    (*(u16 *)(arg0 + 0x6AD76))++;
-    memcpy(arg1->unk4E, D_089CC438 + 0x4A0, 0x12);
+    arg1->unk6E = (t.second & 0x3F) + ((arg0->unk6AD76 & 0x300) >> 2);
+    arg1->unk6F = arg0->unk6AD76;
+    arg0->unk6AD76++;
+    memcpy(arg1->unk4E, (char *)D_089CC438 + 0x4A0, 0x12);
 }

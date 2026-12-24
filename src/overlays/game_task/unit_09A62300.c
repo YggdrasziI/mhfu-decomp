@@ -120,7 +120,7 @@ void func_09A62300_game_task(char *p)
         func_08812264(D_089CBBE0, 0x2B);
         D_089CC438->unk422 = 0;
         *(s32 *)(D_09A4F06C + 0x88) = 0;
-        *(u32 *)((char *)D_089CC438 + 0x6AF14) &= ~0x200;
+        D_089CC438->unk6AF14 &= ~0x200;
         *(s32 *)(p + 0x34) += 1;
         break;
     case 3:

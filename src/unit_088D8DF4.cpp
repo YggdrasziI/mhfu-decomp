@@ -30,7 +30,7 @@ extern char *D_08A62C54;
 extern s8 func_0885CF9C(char *, char *, s32);
 extern s8 func_0885D1D4(char *, char *, s32);
 extern s16 func_0885D300(char *, char *, u8, u8);
-extern s32 func_088568AC(char *, s32);
+extern s32 func_088568AC(Unk089CC438 *, s32);
 extern u8 func_088D6A1C(char *, u8);
 extern u8 func_088D6A54(char *, u8);
 extern u8 func_088DAE98(char *, s32);
@@ -57,10 +57,10 @@ void func_088D8ED4(char *arg0) {
     if (is_own(arg0) == 1) {
         v += func_0885D300(D_08A62C54, arg0, 0, 0);
         if ((bool) (D_089CC438->unk6AF14 & 8) == 0) {
-            if (func_088568AC((char *)D_089CC438, 0x26) > 0) {
+            if (func_088568AC(D_089CC438, 0x26) > 0) {
                 v += 6;
             }
-            if (func_088568AC((char *)D_089CC438, 0x27) > 0) {
+            if (func_088568AC(D_089CC438, 0x27) > 0) {
                 v += 9;
             }
         }

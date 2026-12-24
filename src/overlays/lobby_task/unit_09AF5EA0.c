@@ -1,6 +1,7 @@
 /* unit_09AF5EA0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AF5EA0_lobby_task.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -63,9 +64,9 @@ typedef struct Obj {
 
 extern u32 *D_089CC000;
 extern char *D_089CBBE4;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern void func_08862354(Mtx *, char *);
-extern void func_088522CC(char *arg0, char *p, s32 t, Col *out);
+extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, Col *out);
 extern void func_08862BB8(char *, s32, u8);
 extern void func_088629DC(char *, s32, u8, u8, u8);
 extern void func_08862D34(char *, s32, u8);

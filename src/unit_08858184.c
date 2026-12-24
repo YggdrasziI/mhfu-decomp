@@ -2,15 +2,16 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_08858184: classify the value returned by func_08857E6C. */
 
 typedef int s32;
 typedef unsigned int u32;
 
-extern u32 func_08857E6C(s32 arg0, s32 arg1);
+extern u32 func_08857E6C(Unk089CC438 *arg0, s32 arg1);
 
-s32 func_08858184(s32 arg0, s32 arg1) {
+s32 func_08858184(Unk089CC438 *arg0, s32 arg1) {
     u32 v = func_08857E6C(arg0, arg1);
     s32 r;
 

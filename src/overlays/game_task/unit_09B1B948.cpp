@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B1B948_game_task, with its jump
  * table jtbl_09C0E400_game_task in .data.
  */
+#include "unk_game.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 
@@ -17,10 +18,10 @@ typedef struct Vec {
 } __attribute__((aligned(16))) Vec;
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u8 func_08864408(char *, s32, f32);
 extern void func_08865E40(UnkObj_A *);
-extern u8 func_0884FB38(char *, s32);
+extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
 extern void func_09AC8DE0_game_task(UnkObj_A *, char *);

@@ -79,7 +79,7 @@ extern Unk089CC438 *D_089CC438;
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 
-extern u8 func_0884FB38(char *, s32);
+extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern s32 func_09D28EA0_em83(VObj *p, u8 flag);
 extern s32 func_09D296A8_em83(VObj *p);
 extern void func_09AD4FC0(VObj *p, s32 a, s32 b);
@@ -440,7 +440,7 @@ extern "C" void func_09D1A368_em83(VObj *p) {
     }
     switch (D_089CC438->unk6AF12) {
     case 0x27E3:
-        if (func_0884FB38((char *)D_089CC438, 0x14B) == 0) {
+        if (func_0884FB38(D_089CC438, 0x14B) == 0) {
             if (conv_id(p->h29A) == 0x8E) {
                 id = p->h29A;
                 if (id == D_089CC438->unk6AF0E && D_089CC438->unk422 == 1 && p->b298 != 6) {
@@ -451,7 +451,7 @@ extern "C" void func_09D1A368_em83(VObj *p) {
         }
         break;
     case 0xC352:
-        if (func_0884FB38((char *)D_089CC438, 0x164) == 0) {
+        if (func_0884FB38(D_089CC438, 0x164) == 0) {
             if (conv_id(p->h29A) == 0x4C) {
                 id = p->h29A;
                 if (id == D_089CC438->unk6AF0E && D_089CC438->unk422 == 1 && p->b298 != 6) {

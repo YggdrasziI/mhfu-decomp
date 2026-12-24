@@ -4,6 +4,8 @@
  * 0x09B0D980 and 0x09B0D990 ({0, 0x24, 0} (C::v7), 12 bytes each, 8-aligned) and its
  * jump table at 0x09B0FCE8 (6 words).
  */
+#include "unk_game.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -63,9 +65,9 @@ typedef struct Obj {
 
 extern "C" {
 
-extern s32 D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09CFB898;
-extern void func_08852114(s32 arg0, f32 t, char *k, Vec *out);
+extern void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
 extern s32 func_09C1C108(s32);
 extern void func_09AF44E0_lobby_task(Obj *);
 

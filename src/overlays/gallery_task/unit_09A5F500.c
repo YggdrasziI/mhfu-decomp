@@ -73,7 +73,7 @@ extern u16 D_089ACBF2;
 extern s32 __ptmf_test(F3 *);
 extern void func_0884D790(char *, s16, s32);
 extern int func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
-extern u8 func_088574A4(char *, s32);
+extern u8 func_088574A4(Unk089CC438 *, s32);
 extern void func_088BA760(char *, s32, s32);
 extern void func_08898748(s32, s32);
 extern void func_08890E08(char *, s8);
@@ -82,9 +82,9 @@ extern s32 func_088BD75C(char *);
 extern void func_088BA860(char *);
 extern void func_08880760(s32, s32);
 extern void func_09C19228(char *);
-extern s32 func_0884FB38(char *, s32);
-extern void func_0884FAFC(char *, s32);
-extern char *func_0885151C(char *, u16);
+extern s32 func_0884FB38(Unk089CC438 *, s32);
+extern void func_0884FAFC(Unk089CC438 *, s32);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern int strcpy(char *, char *);
 extern void func_09C19440(char *, s32);
 extern void func_09C19838(char *);
@@ -125,7 +125,7 @@ void func_09A5F500_gallery_task(Task *p) {
     s8 rel;
     s8 top;
     Entry *e;
-    char *g;
+    Unk089CC438 *g;
     s8 idx;
     s32 n;
     s32 i;
@@ -168,8 +168,8 @@ void func_09A5F500_gallery_task(Task *p) {
                 }
             }
         } else if (D_08A62C6C & 0x2000) {
-            g = (char *)D_089CC438;
-            if (*(s32 *)(g + 0x48C) != *(s32 *)(g + 0x6ADF0) || *(s32 *)(g + 0x490) != *(s32 *)(g + 0x6ADF4) ||
+            g = D_089CC438;
+            if (g->unk48C != g->unk6ADF0 || g->unk490 != g->unk6ADF4 ||
                 func_088574A4(g, 2) == 0) {
                 func_088BA760(D_09A44C60, 4, 0);
                 p->state = 5;
@@ -274,18 +274,18 @@ void func_09A5F500_gallery_task(Task *p) {
                 D_089CC438->unk47C = 0;
                 D_089CC438->unk422 = 1;
                 h = D_09A61260_gallery_task[hh];
-                if (func_0884FB38((char *)D_089CC438, *h) == 0) {
+                if (func_0884FB38(D_089CC438, *h) == 0) {
                     D_089CC438->unk423 = 1;
                 } else {
                     D_089CC438->unk423 = 0;
                 }
-                func_0884FAFC((char *)D_089CC438, *h);
-                strcpy((char *)D_089CC438 + 0x428, func_0885151C((char *)D_089CC438, D_089ACAF8[ent->b3 & 0xFFF]));
+                func_0884FAFC(D_089CC438, *h);
+                strcpy((char *)D_089CC438 + 0x428, func_0885151C(D_089CC438, D_089ACAF8[ent->b3 & 0xFFF]));
                 *(s16 *)((char *)D_089CC438 + 0x482) = (p->top << 8) + p->cur;
-                g = (char *)D_089CC438;
-                g[0x30] = 1;
-                g[0x40] = g[0x41] = g[0x42] = g[0x43] = g[0x44] = 0;
-                q = g + 0x30;
+                g = D_089CC438;
+                ((char *)g)[0x30] = 1;
+                ((char *)g)[0x40] = ((char *)g)[0x41] = ((char *)g)[0x42] = ((char *)g)[0x43] = ((char *)g)[0x44] = 0;
+                q = (char *)g + 0x30;
                 memset(q + 0x2C, 0, 4);
                 memset(q + 0x30, 0, 0xC);
                 j = 0;
@@ -309,7 +309,7 @@ void func_09A5F500_gallery_task(Task *p) {
     func_08890E38(D_08A631A8, 0);
     func_0882DCA8(D_089CBBEC, 4, 0x38, 0xC0, 0xD0, 0xFF);
     func_0882DCA0(D_089CBBEC, 0xC4, 0xA4, 0x118, 0x50, 0xFF);
-    func_0887D02C(0x1DC, 0xF8, func_0885151C((char *)D_089CC438, D_089ACBF0), 0xE);
+    func_0887D02C(0x1DC, 0xF8, func_0885151C(D_089CC438, D_089ACBF0), 0xE);
     if (p->state != 3) {
         func_08831F3C(D_089CBBEC, 0xA, (p->cur - p->top) * 20 + 0x50, 0xB6, 0x10, 0, 0x80, 0);
     } else {
@@ -321,8 +321,8 @@ void func_09A5F500_gallery_task(Task *p) {
 
         for (i = p->top, n = 0, y = 0x52; n < 8 && i < p->count; i++, y += 0x14, n++) {
             e = &D_09A60F80_gallery_task[p->list[i]];
-            str = func_0885151C((char *)D_089CC438, D_089ACBF2);
-            name = func_0885151C((char *)D_089CC438, D_089ACAF8[e->b0]);
+            str = func_0885151C(D_089CC438, D_089ACBF2);
+            name = func_0885151C(D_089CC438, D_089ACAF8[e->b0]);
             func_08891474(D_08A631A8, 0xA, y, str, i + 1, name);
         }
     }
@@ -334,7 +334,7 @@ void func_09A5F500_gallery_task(Task *p) {
     }
     e = &D_09A60F80_gallery_task[p->list[p->cur]];
     func_08890E40(D_08A631A8, 0x10);
-    func_088920A8(D_08A631A8, 0xCC, 0xAE, func_0885151C((char *)D_089CC438, D_089ACB74[e->b0]));
+    func_088920A8(D_08A631A8, 0xCC, 0xAE, func_0885151C(D_089CC438, D_089ACB74[e->b0]));
     func_08832B98(D_089CBBEC, 1);
     func_09A604C0_gallery_task(p, 0x110, 0x3C, 0x80, 0x60, e->b1, e->b2);
     func_08832B98(D_089CBBEC, 0);

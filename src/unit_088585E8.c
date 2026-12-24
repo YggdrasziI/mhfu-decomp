@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_088585E8: keeps three (u8 kind, word, word) slots at 0x8/0xC/0x18,
  * replaces the lowest-ranked one if the new entry ranks at least as high,
@@ -31,7 +32,7 @@ static inline u8 rank(s32 x) {
     return 3;
 }
 
-void func_088585E8(s32 arg0, Slots *p, s32 arg2, s32 arg3, s32 arg4) {
+void func_088585E8(Unk089CC438 *arg0, Slots *p, s32 arg2, s32 arg3, s32 arg4) {
     u8 newRank;
     u8 slot;
     u8 minRank;

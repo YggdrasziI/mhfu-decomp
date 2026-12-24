@@ -12,7 +12,7 @@
  * masked in place (`xx &= 0xFFFF`), copied into the u16 x before the text
  * call when it must survive that call.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -22,7 +22,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern char *D_08A631A8;
 extern s32 D_09B22D70;
@@ -43,7 +43,7 @@ extern char D_0893B42C[];
 extern void func_0881A9D8(char *, s8);
 extern void func_0882BE60(char *, u16, u16, u16, u16, s32, s32, s32, s32);
 extern void func_0882DCA0(char *, u16, s32, u16, u16, s32);
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890DFC(char *, s16, s16);
 extern void func_08890E38(char *, s8);

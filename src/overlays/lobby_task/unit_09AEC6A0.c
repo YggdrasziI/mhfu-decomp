@@ -74,9 +74,9 @@ extern s32 func_08830078(char *, char *, s16, s16, s32, char *, s32);
 extern void func_08831338(char *, s32, s16, u16, u16, u16, u16, u8, u8);
 extern void func_08832B98(char *, s32);
 extern s32 func_08837CA4(char *, char *);
-extern u8 func_08850C9C(char *, s32);
-extern s16 func_08850E58(char *);
-extern char *func_08851528(char *, u16);
+extern u8 func_08850C9C(Unk089CC438 *, s32);
+extern s16 func_08850E58(Unk089CC438 *);
+extern char *func_08851528(Unk089CC438 *, u16);
 extern u8 func_0885B160(s32, char *, char *, s32);
 extern s32 func_0885C83C(char *, u8, u16);
 extern char *func_0885C968(char *, u8, u16);
@@ -203,7 +203,7 @@ void func_09AEC6A0_lobby_task(char *arg0, s16 idx, s32 flags, s32 layer) {
             func_08832B98(D_089CBBEC, 1);
         }
         for (i = 0; i < 100; i++) {
-            if (!(flags & 0x100) && func_08850C9C((char *)D_089CC438, start + i) == 1) {
+            if (!(flags & 0x100) && func_08850C9C(D_089CC438, start + i) == 1) {
                 FILL(i, 8, 0x3C, 0x6A);
             } else {
                 FILL(i, 0, 0, 0);
@@ -215,14 +215,14 @@ void func_09AEC6A0_lobby_task(char *arg0, s16 idx, s32 flags, s32 layer) {
             if (e->kind != 0) {
                 func_0885C83C(D_08A62C54, e->type, e->id);
                 if (flags & 0x200) {
-                    if (func_08850C9C((char *)D_089CC438, slot) == 1) {
+                    if (func_08850C9C(D_089CC438, slot) == 1) {
                         ICON(j, 1);
                         MARKC(j, 0x8D);
                     } else {
                         ICON(j, 0);
                     }
                 } else if (flags & 0x8000000) {
-                    if (func_08850C9C((char *)D_089CC438, slot) == 1) {
+                    if (func_08850C9C(D_089CC438, slot) == 1) {
                         type = e->type;
                         off = 0;
                         if (type == 5 || type == 6) {
@@ -258,14 +258,14 @@ void func_09AEC6A0_lobby_task(char *arg0, s16 idx, s32 flags, s32 layer) {
                         off = 1;
                     }
                     ICON(j, off);
-                    if (func_08850C9C((char *)D_089CC438, slot) == 1) {
+                    if (func_08850C9C(D_089CC438, slot) == 1) {
                         if (off == 0) {
                             MARK(j, 0xFF, 0xFF, 0, 0x8D);
                         } else {
                             MARK(j, 0x80, 0x80, 0x10, 0x8D);
                         }
                     }
-                } else if (!(flags & 0x100) && func_08850C9C((char *)D_089CC438, slot) == 1) {
+                } else if (!(flags & 0x100) && func_08850C9C(D_089CC438, slot) == 1) {
                     ICON(j, 0);
                     if (G.w <= 16) {
                         MARKC(j, 0x16C);
@@ -293,7 +293,7 @@ void func_09AEC6A0_lobby_task(char *arg0, s16 idx, s32 flags, s32 layer) {
             func_08891474(D_08A631A8, box->tx + D_09B0B368_lobby_task - D_09B0B360_lobby_task - D_09B0B358_lobby_task, box->ty + 2,
                           D_09B0AE20_lobby_task, TXT(D_09B0514A_lobby_task));
             func_08890E38(D_08A631A8, 0);
-            n = func_08850E58((char *)D_089CC438);
+            n = func_08850E58(D_089CC438);
             if (n > 1) {
                 func_08891474(D_08A631A8, box->tx + D_09B0B370_lobby_task, box->ty + 2, D_09B0B378_lobby_task,
                               *(u16 *)(arg0 + 0x42) / 100 + 1, n);
@@ -328,21 +328,21 @@ void func_09AEC6A0_lobby_task(char *arg0, s16 idx, s32 flags, s32 layer) {
             id = it->id;
             if (!hide) {
                 if (id == 0) {
-                    sprintf(buf, D_09B0AE20_lobby_task, func_08851528((char *)D_089CC438, 0));
+                    sprintf(buf, D_09B0AE20_lobby_task, func_08851528(D_089CC438, 0));
                     price = -1;
                 } else {
                     switch (D_0899D19B[id].v) {
                     case 0xFF:
-                        sprintf(buf, D_09B0B380_lobby_task, func_08851528((char *)D_089CC438, id), TXT(D_09B04DD6_lobby_task));
+                        sprintf(buf, D_09B0B380_lobby_task, func_08851528(D_089CC438, id), TXT(D_09B04DD6_lobby_task));
                         break;
                     default: {
                         s32 n = it->n;
 
                         if (n >= 99) {
-                            sprintf(buf, D_09B0B380_lobby_task, func_08851528((char *)D_089CC438, id), TXT(D_09B04DD8_lobby_task));
+                            sprintf(buf, D_09B0B380_lobby_task, func_08851528(D_089CC438, id), TXT(D_09B04DD8_lobby_task));
                             full = 1;
                         } else {
-                            sprintf(buf, D_09B0B388_lobby_task, func_08851528((char *)D_089CC438, id), TXT(D_09B04DD8_lobby_task), n);
+                            sprintf(buf, D_09B0B388_lobby_task, func_08851528(D_089CC438, id), TXT(D_09B04DD8_lobby_task), n);
                         }
                         break;
                     }
@@ -355,7 +355,7 @@ void func_09AEC6A0_lobby_task(char *arg0, s16 idx, s32 flags, s32 layer) {
 
             q = (Equip *)list + idx;
             if (q->kind == 0) {
-                sprintf(buf, D_09B0AE20_lobby_task, func_08851528((char *)D_089CC438, 0));
+                sprintf(buf, D_09B0AE20_lobby_task, func_08851528(D_089CC438, 0));
                 price = -1;
             } else {
                 sprintf(buf, D_09B0AE20_lobby_task, func_0885C968(D_08A62C54, q->type, q->id));

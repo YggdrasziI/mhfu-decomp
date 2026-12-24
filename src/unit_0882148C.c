@@ -1,5 +1,5 @@
 /* unit_0882148C: 0x0882148C-0x08821774 (ULES01213) */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -13,7 +13,7 @@ typedef struct {
     s8 val;
 } Pair;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern char D_08938478[];
 extern char D_089385DC[];
@@ -22,7 +22,7 @@ extern u16 D_089AC9D2;
 extern u16 D_089AC8AA;
 extern u16 D_089ACC70[];
 
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_088915B0(char *, s16, s16, s8, char *, ...);
 extern void func_08821774(s32, s32, Pair *);
 extern s32 func_08821828(s32, Pair *, Pair *);

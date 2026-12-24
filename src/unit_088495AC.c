@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_088495AC (ULES01213)
  *
@@ -13,7 +14,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62D8C;
 
 extern s32 func_0881C2E4(char *, u8 *, u16, u8);
@@ -60,12 +61,12 @@ u16 func_088495AC(char *arg0, u16 arg1) {
             break;
         }
     }
-    *(u8 *)(D_089CC438 + 0x70000 - 0x5221) = *(u8 *)(arg0 + 0x5DF);
-    *(u8 *)(D_089CC438 + 0x70000 - 0x5220) = *(u8 *)(arg0 + 0x5E1);
-    *(u8 *)(D_089CC438 + 0x70000 - 0x521F) = *(u8 *)(arg0 + 0x5DE);
-    *(u8 *)(D_089CC438 + 0x70000 - 0x521E) = *(u8 *)(arg0 + 0x5E0);
-    *(u8 *)(D_089CC438 + 0x70000 - 0x521C) = *(u8 *)(arg0 + 0x5E2);
-    *(u8 *)(D_089CC438 + 0x70000 - 0x521B) = *(u8 *)(arg0 + 0x5E3);
+    *(u8 *)((char *)D_089CC438 + 0x70000 - 0x5221) = *(u8 *)(arg0 + 0x5DF);
+    *(u8 *)((char *)D_089CC438 + 0x70000 - 0x5220) = *(u8 *)(arg0 + 0x5E1);
+    *(u8 *)((char *)D_089CC438 + 0x70000 - 0x521F) = *(u8 *)(arg0 + 0x5DE);
+    *(u8 *)((char *)D_089CC438 + 0x70000 - 0x521E) = *(u8 *)(arg0 + 0x5E0);
+    *(u8 *)((char *)D_089CC438 + 0x70000 - 0x521C) = *(u8 *)(arg0 + 0x5E2);
+    *(u8 *)((char *)D_089CC438 + 0x70000 - 0x521B) = *(u8 *)(arg0 + 0x5E3);
     if (mode) {
         switch (*(u8 *)(arg0 + 0x5E4)) {
         case 0:
@@ -78,8 +79,8 @@ u16 func_088495AC(char *arg0, u16 arg1) {
             mode = 3;
             break;
         }
-        *(s8 *)(D_089CC438 + 0x70000 - 0x5227) = mode;
-        func_08880760(D_08A62D8C, *(s8 *)(D_089CC438 + 0x70000 - 0x5227));
+        *(s8 *)((char *)D_089CC438 + 0x70000 - 0x5227) = mode;
+        func_08880760(D_08A62D8C, *(s8 *)((char *)D_089CC438 + 0x70000 - 0x5227));
     }
     return arg1 & 0x2008;
 }

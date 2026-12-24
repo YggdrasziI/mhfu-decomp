@@ -5,14 +5,14 @@
  * equals the mapped id of an entry of the 0xFFFF-terminated id list picked
  * from the area table; 0 otherwise. Names and structures are hypotheses.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 #include "unk_objects.h"
@@ -62,7 +62,7 @@ u8 func_09ABE788_game_task(UnkObj_A *self, u16 id) {
     if (tbl == 0) {
         return 0;
     }
-    e = tbl[*(u8 *)(D_089CC438 + 0x6AF10)];
+    e = tbl[D_089CC438->unk6AF10];
     if (e == 0) {
         return 0;
     }

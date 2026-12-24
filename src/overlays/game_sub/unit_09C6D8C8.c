@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C6D8C8_game_sub.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 typedef unsigned char u8;
 typedef short s16;
@@ -34,7 +35,7 @@ typedef struct Obj {
     u16 id;
 } Obj;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u8 D_09CE9E60_game_sub[];
 extern u8 D_09CE9E61_game_sub[];
 extern u8 D_09CE9E62_game_sub[];
@@ -98,9 +99,9 @@ void func_09C6D8C8_game_sub(Obj *o) {
     u8 *c;
     u8 r0, g0, b0, r1, g1, b1;
     s32 idx;
-    char *g = D_089CC438;
+    Unk089CC438 *g = D_089CC438;
 
-    if (o->id != *(u16 *)(g + 0x6AF0E)) {
+    if (o->id != g->unk6AF0E) {
         return;
     }
     k = 0x3A;

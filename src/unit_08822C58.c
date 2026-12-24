@@ -5,7 +5,7 @@
  * loop invariants hoisted by the compiler: the source uses x and col
  * directly. The order of the local declarations sets the saved registers.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -21,7 +21,7 @@ typedef struct Rec {
 
 extern s32 D_08A62C54;
 extern char *D_08A631A8;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u16 D_089AC8AA;
 extern u16 D_089AC98C;
 extern u16 D_089AC992;
@@ -38,8 +38,8 @@ extern u8 func_0885EB34(s32 arg0, Rec *arg1);
 extern s32 func_0885E748(s32 arg0, Rec *arg1);
 extern u8 *func_0885E834(s32 arg0, u16 arg1);
 extern s32 func_08822BF4(s32 arg0, u16 arg1);
-extern char *func_0885151C(char *, u16);
-extern char *func_08851528(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
+extern char *func_08851528(Unk089CC438 *, u16);
 extern void func_088915B0(char *, s16, s16, s8, char *, ...);
 extern void func_08891474(char *, s16, s16, char *, ...);
 extern void func_08890DFC(char *, s16, s16);

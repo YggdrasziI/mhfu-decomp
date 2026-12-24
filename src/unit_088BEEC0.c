@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_088BEEC0: state machine at 0xC. */
 
@@ -10,7 +11,7 @@ typedef unsigned short u16;
 typedef short s16;
 typedef int s32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C6C;
 extern s32 D_08A62D8C;
 extern int memset(void *, s32, s32);
@@ -19,7 +20,7 @@ extern void func_088C30B8(char *, u8, s32);
 extern void func_088BFE54(char *, s32);
 extern void func_088BA5BC(s32, s32, s32, s32);
 extern void func_088BA494(s32, s32, u16);
-extern char *func_08851680(char *, u16);
+extern char *func_08851680(Unk089CC438 *, u16);
 extern void func_088BFEF8(char *, char *);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_088BA2E0(s32, s32, s32, s32);

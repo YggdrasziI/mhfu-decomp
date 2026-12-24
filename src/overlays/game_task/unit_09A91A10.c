@@ -63,14 +63,14 @@ extern void func_08865CEC(Task *, s16);
 extern s32 func_09C556E0(Task *, s32, s32, f32 *, s32, s32);
 extern s32 func_0886B064(char *);
 extern void func_08813CC8(char *);
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern u8 func_088307BC(char *, char *);
 extern void func_0886D28C(char *);
 extern void func_0886A2D8(char *);
 extern void func_09A64EA0_game_task(char *);
 extern u8 func_08864348(f32, char *, s32);
 extern u16 func_088900C4(char *, s32);
-extern u8 func_0884FA5C(char *, s32);
+extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern u8 func_08830728(char *, s8, s16, s16);
 
 void func_09A91A10_game_task(Task *t, s32 mode) {
@@ -116,7 +116,7 @@ void func_09A91A10_game_task(Task *t, s32 mode) {
                 t->unk113E = 99;
             }
             func_08813CC8(D_089CBBE4);
-            func_088307BC(D_089CBBEC, func_0885151C((char *)D_089CC438, D_089ACA92));
+            func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089ACA92));
             r = (s8)r;
             if (r < 2) {
                 func_0886D28C(D_08A62C7C);
@@ -126,9 +126,9 @@ void func_09A91A10_game_task(Task *t, s32 mode) {
                 func_09A64EA0_game_task(D_08A62D90);
             } else {
                 if (r == 1) {
-                    func_088307BC(D_089CBBEC, func_0885151C((char *)D_089CC438, D_089ACA94));
+                    func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089ACA94));
                 }
-                func_088307BC(D_089CBBEC, func_0885151C((char *)D_089CC438, D_089ACA96));
+                func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089ACA96));
             }
         }
         break;
@@ -140,7 +140,7 @@ void func_09A91A10_game_task(Task *t, s32 mode) {
         } else if (!(t->unkBC & 1) && t->unk324 == 0xDF) {
             func_088D5C74(t, 0xD2, 4, 0xA4);
         }
-        if (func_0884FA5C((char *)D_089CC438, 2) == 1) {
+        if (func_0884FA5C(D_089CC438, 2) == 1) {
             t->unk1D5++;
         } else {
             if (t->unk3F4 == 300) {

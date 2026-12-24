@@ -23,9 +23,9 @@ extern s32 D_08A62D8C;
 extern s32 D_09A4F0C4;
 
 extern s32 func_088DCEBC(s32, s32);
-extern s32 func_0884FB6C(s32);
-extern void func_0884FBA4(char *, s32);
-extern void func_0884FC0C(char *, s32);
+extern s32 func_0884FB6C(Unk089CC438 *);
+extern void func_0884FBA4(Unk089CC438 *, s32);
+extern void func_0884FC0C(Unk089CC438 *, s32);
 extern void func_088854A0(s32, s32, s32);
 extern int func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 
@@ -40,11 +40,11 @@ s32 func_08877100(char *arg0) {
     if (*(s16 *)(arg0 + 0xA4) >= 2) {
         old = *(s32 *)(arg0 + 0x20);
         n = (*(s32 *)(arg0 + 0x24) - 1) / 10 + 1;
-        if ((u16) func_0884FB6C((s32) (char *)D_089CC438) & 0x80) {
+        if ((u16) func_0884FB6C((Unk089CC438 *)((char *)D_089CC438)) & 0x80) {
             if (--*(s32 *)(arg0 + 0x20) < 0) {
                 *(s32 *)(arg0 + 0x20) = n - 1;
             }
-        } else if ((u16) func_0884FB6C((s32) (char *)D_089CC438) & 0x20) {
+        } else if ((u16) func_0884FB6C((Unk089CC438 *)((char *)D_089CC438)) & 0x20) {
             if (++*(s32 *)(arg0 + 0x20) > n - 1) {
                 *(s32 *)(arg0 + 0x20) = 0;
             }
@@ -94,17 +94,17 @@ s32 func_08877100(char *arg0) {
                 (*(s16 *)(arg0 + 0xAE))++;
             }
             if (D_08A62C6C & 0x4000) {
-                func_0884FBA4((char *)D_089CC438, *(s32 *)(D_08A62CB4 + 0x10));
-                func_0884FC0C((char *)D_089CC438, *(s32 *)(D_08A62CB4 + 0x14));
+                func_0884FBA4(D_089CC438, *(s32 *)(D_08A62CB4 + 0x10));
+                func_0884FC0C(D_089CC438, *(s32 *)(D_08A62CB4 + 0x14));
                 *(s32 *)(D_08A62CB4 + 0x10) = 0;
                 *(s32 *)(D_08A62CB4 + 0x14) = 0;
             } else {
                 if (*(s32 *)(D_08A62CB4 + 0x10) > 0) {
                     (*(s32 *)(D_08A62CB4 + 0x10))--;
-                    func_0884FBA4((char *)D_089CC438, 1);
+                    func_0884FBA4(D_089CC438, 1);
                 }
                 if (*(s32 *)(D_08A62CB4 + 0x14) > 0) {
-                    func_0884FC0C((char *)D_089CC438, 1);
+                    func_0884FC0C(D_089CC438, 1);
                     (*(s32 *)(D_08A62CB4 + 0x14))--;
                 }
             }
@@ -115,7 +115,7 @@ s32 func_08877100(char *arg0) {
         }
         break;
     case 5:
-        if (*(s16 *)(arg0 + 0xAA) <= 0 || ((u16) func_0884FB6C((s32) (char *)D_089CC438) & 0x4000)) {
+        if (*(s16 *)(arg0 + 0xAA) <= 0 || ((u16) func_0884FB6C((Unk089CC438 *)((char *)D_089CC438)) & 0x4000)) {
             func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
             return 1;
         }

@@ -3,6 +3,7 @@
  * Owns the pointer to virtual member {0, 0x24, 0} (C::v7) at 0x09C0BA90, 12
  * bytes, 8-aligned.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -120,15 +121,15 @@ static inline void vec_rot_y(Vec *v, f32 a) {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s16 D_09C0BA58_game_task[];
 extern u16 D_09C0BA60_game_task[];
 extern s16 D_09C0BA68_game_task[];
 extern s16 D_09C0BA70_game_task[];
 extern char *D_09C0BA40_game_task[];
 
-extern void func_08852114(char *arg0, char *k, Vec *out, f32 t);
-extern void func_08852618(char *arg0, char *k, f32 *out, f32 t);
+extern void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
+extern void func_08852618(Unk089CC438 *arg0, char *k, f32 *out, f32 t);
 
 static inline void set_pm(Obj *o) {
     PMF pm = &C::v7;

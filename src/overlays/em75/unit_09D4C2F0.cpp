@@ -1,3 +1,4 @@
+#include "unk_game.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 /* unit_09D4C2F0: module em75 (ULES01213)
@@ -32,7 +33,7 @@ struct V24 {
 extern "C" {
 
 extern char *D_09C121B0;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09A4F0D0;
 extern char *D_09D19760;
 extern s32 D_09D613E8_em75[];
@@ -165,7 +166,7 @@ static inline u16 cur_id(char *g) {
 }
 
 static inline u8 is_current(char *o) {
-    return *(u16 *)(o + 0x18) == cur_id(D_089CC438);
+    return *(u16 *)(o + 0x18) == cur_id((char *)D_089CC438);
 }
 
 void func_09D4C2F0_em75(V24 *arg0) {

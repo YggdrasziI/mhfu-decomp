@@ -1,6 +1,7 @@
 /* unit_09A9EA38: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A9EA38_lobby_task.
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -42,10 +43,10 @@ typedef struct {
     /* 0x26 */ u8 pad26[0x4A];
 } Rec;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09CFBBC8;
 
-extern u8 func_0884FB38(char *, s32);
+extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern void func_0884FAC4(char *, s32);
 extern s32 memcmp(void *, void *, s32);
 extern s32 func_09C27E38(s32, s32);
@@ -53,7 +54,7 @@ extern void func_09A9ED58_lobby_task(Talk *, char *, s32);
 
 void func_09A9EA38_lobby_task(Talk *p, char *a1, s32 a2) {
     s32 idx = *(u16 *)(a1 + 0x1E6);
-    Rec *r = (Rec *)(D_089CC438 + idx * 0x70 + 0x69BEC);
+    Rec *r = (Rec *)((char *)D_089CC438 + idx * 0x70 + 0x69BEC);
 
     if (a2 != 0) {
         if (((r->flags & 2) && !(r->flags & 1)) || ((r->flags & 8) && !(r->flags & 4)) ||
@@ -72,9 +73,9 @@ void func_09A9EA38_lobby_task(Talk *p, char *a1, s32 a2) {
     }
     if (!(r->b0 & 0x40)) {
         if (func_0884FB38(D_089CC438, 0xCE) == 0) {
-            func_0884FAC4(D_089CC438, 0xCE);
+            func_0884FAC4((char *)D_089CC438, 0xCE);
             p->id = 3;
-        } else if (memcmp(D_089CC438 + 0x67758, (char *)r + 0x4E, 0x12) == 0) {
+        } else if (memcmp((char *)D_089CC438 + 0x67758, (char *)r + 0x4E, 0x12) == 0) {
             p->id = 0x16;
         } else {
             p->id = 0xDB;

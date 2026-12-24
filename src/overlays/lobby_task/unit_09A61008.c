@@ -17,7 +17,7 @@ extern s32 D_09A4F0C4;
 extern s32 D_09B22D70_lobby_task;
 extern char *D_09B23690_lobby_task;
 
-extern u16 func_0884FB6C(char *);
+extern u16 func_0884FB6C(Unk089CC438 *);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_0881C2E4(char *, u8 *, u16, u8);
 extern char *func_088DCEBC(s32, s32);
@@ -30,7 +30,7 @@ s32 func_09A61008_lobby_task(char *arg0) {
     char *save;
     char *pl;
 
-    pad = func_0884FB6C((char *)D_089CC438);
+    pad = func_0884FB6C(D_089CC438);
     if (pad & 8) {
         *(u8 *)(arg0 + 0x3F) = !*(u8 *)(arg0 + 0x3F);
         if (*(u8 *)(arg0 + 0x3F) == 1) {

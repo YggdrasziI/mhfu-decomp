@@ -1,6 +1,7 @@
 /* unit_09C27E38: 0x09C27E38-0x09C28954, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C27E38_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09C27E38_game_sub: compares the record at D_089CC438 + 0x67758 with
  * another one (found by func_09C28958_game_sub, or itself), builds a list of
@@ -28,7 +29,7 @@ typedef struct {
     u8 mask;
 } Cand;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_09B22D70;
 extern Cand D_09CD0280_game_sub[];
@@ -54,7 +55,7 @@ extern u16 D_09CD0550_game_sub[];
 
 extern s32 memcmp(void *, void *, s32);
 extern char *func_09C28958_game_sub(s32, char *);
-extern s32 func_088581C0(char *, u16);
+extern s32 func_088581C0(Unk089CC438 *, u16);
 extern u16 func_088900C4(char *, s32);
 extern s32 func_09C289F0_game_sub(s32, s32);
 
@@ -104,16 +105,16 @@ s32 func_09C27E38_game_sub(s32 a0, s32 a1)
     u8 lvl;
     s32 k2;
 
-    rec = D_089CC438 + a1 * 0x70 + 0x69BEC;
+    rec = (char *)D_089CC438 + a1 * 0x70 + 0x69BEC;
     other = 0;
-    if (memcmp(D_089CC438 + 0x679A0, rec + 0x60, 8) == 0) {
-        s0 = D_089CC438 + 0x67758;
+    if (memcmp((char *)D_089CC438 + 0x679A0, rec + 0x60, 8) == 0) {
+        s0 = (char *)D_089CC438 + 0x67758;
         tbl = D_09CD0280_game_sub;
     } else if ((s0 = func_09C28958_game_sub(a0, rec)) != 0) {
         tbl = D_09CD0350_game_sub;
         other = 1;
     } else {
-        s0 = D_089CC438 + 0x67758;
+        s0 = (char *)D_089CC438 + 0x67758;
         tbl = D_09CD0400_game_sub;
     }
     mask = 1 << func_088581C0(D_089CC438, *(u16 *)(rec + 0x2A));
@@ -161,7 +162,7 @@ s32 func_09C27E38_game_sub(s32 a0, s32 a1)
     n = 0;
     sum2 = 0;
     gmax = 0;
-    g = (u16 *)(D_089CC438 + 0x67778);
+    g = (u16 *)((char *)D_089CC438 + 0x67778);
     sum2 += g[0];
     sum2 += g[1];
     sum2 += g[2];
@@ -170,8 +171,8 @@ s32 func_09C27E38_game_sub(s32 a0, s32 a1)
     sum2 += g[5];
     sum2 += g[6];
     for (i4 = 0; i4 < 11; i4++) {
-        if (gmax < *(u16 *)(D_089CC438 + 0x67D80 + i4 * 2)) {
-            gmax = *(u16 *)(D_089CC438 + 0x67D80 + i4 * 2);
+        if (gmax < *(u16 *)((char *)D_089CC438 + 0x67D80 + i4 * 2)) {
+            gmax = *(u16 *)((char *)D_089CC438 + 0x67D80 + i4 * 2);
             gimax = i4;
         }
     }
@@ -187,9 +188,9 @@ s32 func_09C27E38_game_sub(s32 a0, s32 a1)
     gsc = 0;
     gnc = 0;
     for (j6 = 0; j6 < 13; j6++) {
-        if (*(s8 *)(D_089CC438 + 0x682E8 + j6 * 0x40) != 0) {
+        if (*(s8 *)((char *)D_089CC438 + 0x682E8 + j6 * 0x40) != 0) {
             gnc++;
-            gsc += *(u8 *)(D_089CC438 + 0x682EB + j6 * 0x40);
+            gsc += *(u8 *)((char *)D_089CC438 + 0x682EB + j6 * 0x40);
         }
     }
     gsc += gnc;
@@ -362,7 +363,7 @@ s32 func_09C27E38_game_sub(s32 a0, s32 a1)
             c2 = 0;
             b = 1;
             k4 = 0;
-            gw = *(u64 *)(D_089CC438 + 0x678A0);
+            gw = *(u64 *)((char *)D_089CC438 + 0x678A0);
             for (; k4 < 48; k4++, b <<= 1) {
                 if (w & b) {
                     c1++;

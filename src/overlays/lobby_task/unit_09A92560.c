@@ -1,7 +1,7 @@
 /* unit_09A92560: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A92560_lobby_task.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -50,7 +50,7 @@ typedef struct Block {
     Rec rec[3];   /* 0xB0 */
 } Block;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09B22D70_lobby_task;
 extern char *D_089CBBEC;
 extern char *D_08A631A8;
@@ -81,18 +81,18 @@ extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E38(char *, s8);
 extern void func_0882F580(char *, char *, char *, s32, s32, s32);
 extern char *func_09A7B790_lobby_task(s32, u16);
-extern s16 func_08853064(char *, char *, s16, s16);
+extern s16 func_08853064(Unk089CC438 *, char *, s16, s16);
 extern u8 func_09A91D10_lobby_task(Menu *, u8);
 extern u8 func_09A91D68_lobby_task(Menu *, u16);
 extern u8 func_09A91D38_lobby_task(Menu *, u8);
 extern u8 func_09A91E08_lobby_task(Menu *, u16);
-extern char *func_08851528(char *, u16);
+extern char *func_08851528(Unk089CC438 *, u16);
 extern void func_0882FC50(char *, char *, char *, s32);
 extern void func_08892148(char *, s16, s16, s8, char *, ...);
 extern void func_088915B0(char *, s16, s16, s32, char *, ...);
 
 void func_09A92560_lobby_task(Menu *o) {
-    Block *b = (Block *)(D_089CC438 + 0x6A238);
+    Block *b = (Block *)((char *)D_089CC438 + 0x6A238);
     char *ui = D_089CBBEC;
     char *s;
     s32 color;

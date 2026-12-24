@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_088581C0: rank of a 16-bit value against fixed thresholds.
  * An else-if chain into one result local keeps the last compare as a
@@ -10,7 +11,7 @@
 typedef int s32;
 typedef unsigned short u16;
 
-s32 func_088581C0(s32 arg0, u16 arg1) {
+s32 func_088581C0(Unk089CC438 *arg0, u16 arg1) {
     s32 r;
 
     if (arg1 < 1000) r = 0;

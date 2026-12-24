@@ -1,6 +1,7 @@
 /* unit_09C3AAA8: 0x09C3AAA8-0x09C3ACDC, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C3AAA8_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09C3AAA8_game_sub: walks the grid cells of an area and collects
  * entries (structure and names are hypotheses read from the code).
@@ -45,7 +46,7 @@ typedef struct Query {
     f32 f;
 } Query;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 extern s32 func_09C3A550_game_sub(Area *p, Vec *out, s32 arg2, Vec *v);
 extern u8 func_09C41458_game_sub(Area *p, Vec *v, Vec *w, f32 f);
@@ -84,7 +85,7 @@ s32 func_09C3AAA8_game_sub(Area *p, Vec *v, s32 arg2, Vec *hit, f32 f, u16 mask)
     if (func_09C41458_game_sub(p, &tmp, v, f) == 0) {
         return 0;
     }
-    if ((s32)((*(u32 *)(D_089CC438 + 0x6AF14) & 2) != 0) == 1) {
+    if ((s32)((D_089CC438->unk6AF14 & 2) != 0) == 1) {
         mask |= 0x4000;
     }
     p->count = 0;

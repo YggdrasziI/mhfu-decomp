@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_088188B4: draws a Box, then a label from a record. */
 
@@ -12,11 +13,11 @@ typedef unsigned short u16;
 
 typedef struct Box Box;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u16 D_089AC860;
 extern Box D_0893B068;
 
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
 extern void func_0881B408(char *, s32, s32);
 extern char *func_0881ED64(char *, char *, u8, s32);

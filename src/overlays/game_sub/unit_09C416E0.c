@@ -1,6 +1,7 @@
 /* unit_09C416E0: 0x09C416E0-0x09C41B00, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C416E0_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09C416E0_game_sub: places the collision sphere of an object and
  * registers it in the grid (VFPU code in asm blocks). Structure and member
@@ -56,7 +57,7 @@ typedef struct Obj {
     s32 flags;
 } Obj;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09D1A060_game_sub;
 
 extern u8 func_08865BAC(void *);
@@ -186,7 +187,7 @@ void func_09C416E0_game_sub(Obj *o, s32 keep) {
         if (o->unk280 == 2) {
             mask |= 0x200;
         }
-        if ((s32)((*(u32 *)(D_089CC438 + 0x6AF14) & 2) != 0) == 1) {
+        if ((s32)((D_089CC438->unk6AF14 & 2) != 0) == 1) {
             mask |= 0x4000;
         }
         func_09C391C8_game_sub((void *)D_09D1A060_game_sub, &from, &pos, r, mask, o);
@@ -203,7 +204,7 @@ void func_09C416E0_game_sub(Obj *o, s32 keep) {
         } else {
             mask = 0x8004;
         }
-        if ((s32)((*(u32 *)(D_089CC438 + 0x6AF14) & 2) != 0) == 1) {
+        if ((s32)((D_089CC438->unk6AF14 & 2) != 0) == 1) {
             mask |= 0x4000;
         }
         func_09C38AA8_game_sub((void *)D_09D1A060_game_sub, &from, &pos, r, mask, o);

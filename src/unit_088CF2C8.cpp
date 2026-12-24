@@ -18,7 +18,7 @@
  * fully inlined only with the build flag `-inline bottomup`
  * (notes/COMPILER.md, "Inlining depth").
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -66,7 +66,7 @@ typedef union State {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern float D_089AF984[];
 extern u8 D_089AF994[];
@@ -74,7 +74,7 @@ extern float D_089AF998[];
 extern float D_089AF9A8[];
 extern s32 D_089AF9B8[];
 
-extern void func_08852618(char *, s32, float *, float);
+extern void func_08852618(Unk089CC438 *, s32, float *, float);
 extern u16 func_088900C4(char *, s32);
 extern char *func_088CF1B0(char *, s32, s32);
 extern char *func_088CF1E0(char *, s32, s32);

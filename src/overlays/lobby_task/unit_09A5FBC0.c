@@ -1,6 +1,7 @@
 /* unit_09A5FBC0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A5FBC0_lobby_task.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef short s16;
@@ -30,11 +31,11 @@ static inline void equip_copy(Equip *d, Equip *s) {
 }
 
 extern char *D_089CBBE4;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09B23690_lobby_task;
 
 extern void func_08813320(char *, f32, f32);
-extern void func_08850910(char *);
+extern void func_08850910(Unk089CC438 *);
 extern void func_09A7D290_lobby_task(char *);
 
 void func_09A5FBC0_lobby_task(char *arg0) {
@@ -45,7 +46,7 @@ void func_09A5FBC0_lobby_task(char *arg0) {
     *(u8 *)(arg0 + 0xA) = 2;
     *(u8 *)(arg0 + 0x3F) = 0;
     *(u8 *)(arg0 + 0x12) = *(u8 *)(arg0 + 0x9) + 0xA;
-    p = D_089CC438 + 0x4A0;
+    p = (char *)D_089CC438 + 0x4A0;
     n = 0;
     *(u16 *)(arg0 + 0x20) = *(u16 *)(p + 0x4024);
     *(u16 *)(arg0 + 0x22) = *(u16 *)(p + 0x4022);
@@ -74,11 +75,11 @@ void func_09A5FBC0_lobby_task(char *arg0) {
     }
     if (n != 0) {
         func_08850910(D_089CC438);
-        equip_copy((Equip *)(D_089CC438 + 0x78), (Equip *)(p + 0x38));
-        equip_copy((Equip *)(D_089CC438 + 0x6C), (Equip *)(p + 0x2C));
-        equip_copy((Equip *)(D_089CC438 + 0x84), (Equip *)(p + 0x44));
-        equip_copy((Equip *)(D_089CC438 + 0x90), (Equip *)(p + 0x50));
-        equip_copy((Equip *)(D_089CC438 + 0x9C), (Equip *)(p + 0x5C));
+        equip_copy((Equip *)((char *)D_089CC438 + 0x78), (Equip *)(p + 0x38));
+        equip_copy((Equip *)((char *)D_089CC438 + 0x6C), (Equip *)(p + 0x2C));
+        equip_copy((Equip *)((char *)D_089CC438 + 0x84), (Equip *)(p + 0x44));
+        equip_copy((Equip *)((char *)D_089CC438 + 0x90), (Equip *)(p + 0x50));
+        equip_copy((Equip *)((char *)D_089CC438 + 0x9C), (Equip *)(p + 0x5C));
         func_09A7D290_lobby_task(D_09B23690_lobby_task);
         *(u8 *)(arg0 + 0x3E) = 1;
     } else {

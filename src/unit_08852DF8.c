@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function (is any of 24 slots empty) between unrelated code.
  */
+#include "unk_game.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -13,9 +14,9 @@ typedef struct {
     u16 pad2;
 } Slot;
 
-int func_08852DF8(char *o) {
+int func_08852DF8(Unk089CC438 *o) {
     short i = 0;
-    char *base = o + 0x4A0;
+    char *base = (char *)o + 0x4A0;
     int offset = 0;
 
     do {

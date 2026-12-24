@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_08819CF8: a framed label (optional box) at the position of entry
  * `idx` of a table of three halfwords (x, y, flags).
@@ -15,7 +16,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern u16 D_089ACA00;
 extern u16 D_08938560[];
@@ -26,7 +27,7 @@ extern char D_08938478[];
 extern void func_0882DCA8(char *, u16, u16, s32, s32, s32);
 extern void func_0882A9DC(char *, u16, u16, s32);
 extern void func_08890DE8(char *, s8, u8);
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_088915B0(char *, s16, s16, s8, char *, ...);
 
 void func_08819CF8(char *a0, u8 idx)

@@ -74,7 +74,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
-extern u16 *func_08856884(char *, s32);
+extern u16 *func_08856884(Unk089CC438 *, s32);
 extern u8 func_09A6FA00_game_task(char *, u16);
 extern s16 func_088D72A4(char *, u16, s16, u8);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
@@ -116,7 +116,7 @@ void func_09A90900_game_task(Obj *p, s32 a1) {
         }
         if (flag_a(p) == 1) {
             if (p->f641 == 0 && (s32)((p->f614 & 1) != 0) == 0) {
-                p->f694 = *func_08856884((char *)D_089CC438, p->f648);
+                p->f694 = *func_08856884(D_089CC438, p->f648);
                 p->f674 |= 1;
                 if (func_09A6FA00_game_task((char *)p, p->f694) == 1) {
                     func_088D72A4((char *)p, p->f694, -1, 0);

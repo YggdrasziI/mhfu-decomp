@@ -3,7 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  * Speed setting (`#pragma optimize_for_size off`): needed to match.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -69,9 +69,9 @@ typedef struct {
 
 extern void memcpy(void *, void *, s32);
 
-void func_08852A60(u8 *arg0) {
-    Dst *dst = (Dst *)(arg0 + 0x30);
-    Src *src = (Src *)(arg0 + 0x4A0);
+void func_08852A60(Unk089CC438 *arg0) {
+    Dst *dst = (Dst *)((u8 *)arg0 + 0x30);
+    Src *src = (Src *)((u8 *)arg0 + 0x4A0);
     s32 i;
 
     dst->unk0 = 1;
@@ -101,10 +101,10 @@ void func_08852A60(u8 *arg0) {
     dst->unk7E = *(u16 *)((u8 *)src + 0x67352);
     dst->unk7F = *(u16 *)((u8 *)src + 0x67354);
     dst->unk80 = *(u16 *)((u8 *)src + 0x67356);
-    dst->unk79[0] = arg0[0x69942];
-    dst->unk79[1] = arg0[0x69943];
-    dst->unk79[2] = arg0[0x69944];
-    dst->unk79[3] = arg0[0x69945];
-    dst->unk79[4] = arg0[0x69946];
+    dst->unk79[0] = ((u8 *)arg0)[0x69942];
+    dst->unk79[1] = ((u8 *)arg0)[0x69943];
+    dst->unk79[2] = ((u8 *)arg0)[0x69944];
+    dst->unk79[3] = ((u8 *)arg0)[0x69945];
+    dst->unk79[4] = ((u8 *)arg0)[0x69946];
     memcpy(dst->unk81, (u8 *)src + 0x67500, 8);
 }

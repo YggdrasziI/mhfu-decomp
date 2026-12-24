@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef short s16;
@@ -19,12 +20,12 @@ extern Entry D_0896F850[];
 extern Entry D_0896B818[];
 extern Entry D_08973838[];
 
-void func_08850D04(char *arg0) {
-    char *p = arg0 + 0x4A0;
+void func_08850D04(Unk089CC438 *arg0) {
+    char *p = (char *)arg0 + 0x4A0;
     u8 mask = 0;
     u8 m;
 
-    if (*(u8 *)(arg0 + 0x4B3) == 0) {
+    if (arg0->unk4B3 == 0) {
         mask |= 1;
     } else {
         mask |= 2;

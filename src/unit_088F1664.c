@@ -7,7 +7,7 @@
  * 20 waits for the byte at D_08A62C60 + 0x74 to clear, 30 is the list of nine
  * entries of func_088F383C (+0xE). The second half draws the state.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -22,10 +22,10 @@ typedef unsigned int u32;
 
 extern s32 D_08A62D8C;
 extern char *D_08A62C60;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char D_09A5E71C[];
 
-extern s32 func_088530C4(char *, char *, s32);
+extern s32 func_088530C4(Unk089CC438 *, char *, s32);
 extern void func_08868C04(char *, s32, s32, char *, char *, s32, s32);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_088F383C(char *, u16, char *);
@@ -100,7 +100,7 @@ s32 func_088F1664(char *arg0, u16 arg1, char *arg2) {
         } else if (arg1 & 0x2000) {
             ret = 0x2000;
             if (DIRTY(arg0)) {
-                memcpy(D_089CC438 + 0x6A504, D_089CC438 + 0x479C, 0x38);
+                memcpy((char *)D_089CC438 + 0x6A504, (char *)D_089CC438 + 0x479C, 0x38);
             }
             SND(0x14);
         } else if (arg1 & 0x8000) {
@@ -213,7 +213,7 @@ s32 func_088F1664(char *arg0, u16 arg1, char *arg2) {
     pad = arg1 & 8;
     if (pad) {
         if (DIRTY(arg0)) {
-            memcpy(D_089CC438 + 0x6A504, D_089CC438 + 0x479C, 0x38);
+            memcpy((char *)D_089CC438 + 0x6A504, (char *)D_089CC438 + 0x479C, 0x38);
         }
     }
     switch (*(s8 *)(arg0 + 0xD)) {
@@ -223,7 +223,7 @@ s32 func_088F1664(char *arg0, u16 arg1, char *arg2) {
         break;
     case 10:
     case 15:
-        func_088F5C88(arg0, (u32 *)(D_089CC438 + 0x6A504));
+        func_088F5C88(arg0, (u32 *)((char *)D_089CC438 + 0x6A504));
         func_088F56B8(arg0, arg2, *(s8 *)(arg0 + 0x10));
         break;
     case 20:

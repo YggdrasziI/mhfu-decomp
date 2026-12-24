@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AB3B88_game_task.
  */
+#include "unk_game.h"
 
 /* func_09AB3B88_game_task: for each id of the 0xFF-terminated list returned by
  * func_0884FC94, returns 1 when an entry of the 20-slot table at base + 0x1220
@@ -10,9 +11,9 @@
 typedef unsigned char u8;
 typedef int s32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
-extern u8 *func_0884FC94(char *, u8);
+extern u8 *func_0884FC94(Unk089CC438 *, u8);
 extern u8 func_08865BAC(char *);
 
 static inline char *get_entry(char *base, s32 i) {

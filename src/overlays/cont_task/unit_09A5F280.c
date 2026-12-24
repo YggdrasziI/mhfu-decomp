@@ -48,14 +48,14 @@ extern void func_08866D40(char *);
 extern void func_088669F4(char *);
 extern void func_088665A8(char *);
 extern void func_08880760(s32, s32);
-extern void func_08856C34(char *);
-extern s32 func_0884FB38(char *, s32);
-extern void func_0884FC0C(char *, s32);
+extern void func_08856C34(Unk089CC438 *);
+extern s32 func_0884FB38(Unk089CC438 *, s32);
+extern void func_0884FC0C(Unk089CC438 *, s32);
 extern void func_0884FAC4(char *, s32);
-extern void func_088577E0(char *);
-extern u16 func_08850724(char *, u8, s16, s16);
-extern s32 func_08850868(char *, u16);
-extern void func_08850910(char *);
+extern void func_088577E0(Unk089CC438 *);
+extern u16 func_08850724(Unk089CC438 *, u8, s16, s16);
+extern s32 func_08850868(Unk089CC438 *, u16);
+extern void func_08850910(Unk089CC438 *);
 extern void func_088607F8(char *);
 extern void func_09C19440(char *, s32);
 extern void func_09C19838(char *);
@@ -128,24 +128,24 @@ void func_09A5F280_cont_task(char *arg0) {
         func_088669F4(D_08A62C5C);
         func_088665A8(D_08A62C5C);
         func_08880760(D_08A62D8C, D_089CC438->unk6ADD9);
-        func_08856C34((char *)D_089CC438);
+        func_08856C34(D_089CC438);
         g = (char *)D_089CC438;
-        if (func_0884FB38(g, 0xCA) == 0 && (*(u32 *)(g + 0x6ADF8) & 0x1000000)) {
-            func_0884FC0C(g, 0xBB8);
+        if (func_0884FB38((Unk089CC438 *)g, 0xCA) == 0 && (*(u32 *)(g + 0x6ADF8) & 0x1000000)) {
+            func_0884FC0C((Unk089CC438 *)g, 0xBB8);
             func_0884FAC4(g, 0xCA);
         }
-        func_088577E0((char *)D_089CC438);
+        func_088577E0(D_089CC438);
         D_089CC438->unk6AF14 &= ~0x20;
-        if (func_0884FB38((char *)D_089CC438, 2) == 0) {
-        if (func_0884FB38((char *)D_089CC438, 0x63) != 0) {
+        if (func_0884FB38(D_089CC438, 2) == 0) {
+        if (func_0884FB38(D_089CC438, 0x63) != 0) {
             *(u8 *)(arg0 + 0x11) = 1;
             *(s32 *)(arg0 + 0x18) = 10;
         } else {
-            func_08850868((char *)D_089CC438, (s16)func_08850724((char *)D_089CC438, 2, 0xF2, 0));
-            func_08850868((char *)D_089CC438, (s16)func_08850724((char *)D_089CC438, 3, 0xED, 0));
-            func_08850868((char *)D_089CC438, (s16)func_08850724((char *)D_089CC438, 4, 0xEC, 0));
-            func_08850868((char *)D_089CC438, (s16)func_08850724((char *)D_089CC438, 0, 0xEB, 0));
-            func_08850910((char *)D_089CC438);
+            func_08850868(D_089CC438, (s16)func_08850724(D_089CC438, 2, 0xF2, 0));
+            func_08850868(D_089CC438, (s16)func_08850724(D_089CC438, 3, 0xED, 0));
+            func_08850868(D_089CC438, (s16)func_08850724(D_089CC438, 4, 0xEC, 0));
+            func_08850868(D_089CC438, (s16)func_08850724(D_089CC438, 0, 0xEB, 0));
+            func_08850910(D_089CC438);
             *(s32 *)(arg0 + 0x1C) = 0;
             sp14.a = D_09A5FC00_cont_task.a;
             sp14.b = D_09A5FC00_cont_task.b;

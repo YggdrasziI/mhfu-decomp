@@ -91,7 +91,7 @@ extern char *D_09B23690_lobby_task;
 
 extern s32 func_0881C2E4(char *, u8 *, u16, u8);
 extern s32 func_0881C45C(char *, u8 *, u16, u8);
-extern u16 func_0884FB6C(char *);
+extern u16 func_0884FB6C(Unk089CC438 *);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_09A7BA50_lobby_task(s32, s32);
 extern void func_09A7D3C0_lobby_task(char *);
@@ -106,7 +106,7 @@ extern s32 func_09AA6520_lobby_task(char *, u16);
 
 s32 func_09AA2DE0_lobby_task(Forge *o) {
     Ent *e = &o->list[o->unk40];
-    u16 pad = func_0884FB6C((char *)D_089CC438);
+    u16 pad = func_0884FB6C(D_089CC438);
     s16 n = func_09A80160_lobby_task((char *)o);
     s32 old = o->unk40;
     s32 last;

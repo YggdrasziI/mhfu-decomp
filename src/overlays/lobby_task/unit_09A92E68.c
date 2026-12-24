@@ -1,7 +1,7 @@
 /* unit_09A92E68: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A92E68_lobby_task.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -50,12 +50,12 @@ typedef struct Block {
     Rec rec[3];   /* 0xB0 */
 } Block;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 extern u8 func_09A91D10_lobby_task(Menu *, u8);
 
 s32 func_09A92E68_lobby_task(Menu *o) {
-    Block *b = (Block *)(D_089CC438 + 0x6A238);
+    Block *b = (Block *)((char *)D_089CC438 + 0x6A238);
     s32 i;
 
     for (i = 0; i < 3; i++) {

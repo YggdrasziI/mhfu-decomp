@@ -1,12 +1,13 @@
 /* unit_09A5FB60: 0x09A5FB60-0x09A5FD10, overlay option_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A5FB60_option_task.
  */
+#include "unk_game.h"
 
 /* func_09A5FB60_option_task: steps one option value (index a1) by a signed delta */
 typedef int s32;
 typedef signed char s8;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
 extern s8 D_09A60C08_option_task[];
 extern s8 D_09A60C09_option_task[];
@@ -22,7 +23,7 @@ void func_09A5FB60_option_task(void *self, s32 idx, s32 delta)
     if (idx == 7 || idx == 8) {
         return;
     }
-    p = (s8 *)(D_089CC438 + 0x6ADD8); p += idx;
+    p = (s8 *)((char *)D_089CC438 + 0x6ADD8); p += idx;
     if (idx == 0) {
         do {
             *p += (s8)delta;

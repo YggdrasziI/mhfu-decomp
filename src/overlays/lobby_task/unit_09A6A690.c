@@ -61,7 +61,7 @@ extern u16 func_0885ACA8(char *, u16, s16);
 extern s16 func_0885B9E0(char *, u16, s16);
 extern s32 func_088DCEBC(s32, s32);
 extern void func_088D893C(s32);
-extern void func_0884FBA4(char *, s32);
+extern void func_0884FBA4(Unk089CC438 *, s32);
 
 void func_09A6A690_lobby_task(Obj *o, u8 sel)
 {
@@ -91,5 +91,5 @@ void func_09A6A690_lobby_task(Obj *o, u8 sel)
     if (o->h16 > 0) {
         func_0885B9E0(D_08A62C50, o->h14, o->h16);
     }
-    func_0884FBA4((char *)D_089CC438, -o->h1A);
+    func_0884FBA4(D_089CC438, -o->h1A);
 }

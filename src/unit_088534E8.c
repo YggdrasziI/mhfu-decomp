@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* Character class test: a1 is a UTF-16 code unit (masked to 16 bits).
  * Two case groups (the second compared first, in reverse source order);
@@ -13,7 +14,7 @@ typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-u8 func_088534E8(s32 arg0, u16 c) {
+u8 func_088534E8(Unk089CC438 *arg0, u16 c) {
     u8 ret;
 
     ret = 0;

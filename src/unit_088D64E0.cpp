@@ -30,7 +30,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 
-extern u8 func_0884FA5C(char *, s32);
+extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern u8 func_088D6A1C(char *, u8);
 extern void func_09CB1C58(char *, s32, float);
 
@@ -76,7 +76,7 @@ s32 func_088D6594(char *arg0, s16 arg1) {
     if (is_own(arg0) == 0) {
         return 0;
     }
-    if ((u8) func_0884FA5C((char *)D_089CC438, 0) == 1) {
+    if ((u8) func_0884FA5C(D_089CC438, 0) == 1) {
         if (arg1 < 0) {
             return 0;
         }

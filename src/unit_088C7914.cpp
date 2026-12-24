@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_088C7914: virtual method of the class whose vtable is D_089BACDC. */
 
@@ -70,7 +71,7 @@ struct V {
 extern "C" {
 
 extern u32 *D_089CC000;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern void func_08862354(s32, s32);
 extern void func_0886171C(char *, s32, char *, s32);
 

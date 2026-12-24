@@ -37,7 +37,7 @@ extern s32 D_09A4F0C4;
 extern Item18 D_0899D198[];
 
 extern char *func_088DCEBC(s32, s32);
-extern Slot *func_08856884(char *, s32);
+extern Slot *func_08856884(Unk089CC438 *, s32);
 extern s16 func_088D72A4(char *, u16, s16, u8);
 
 s32 func_08874AB0(Obj *arg0) {
@@ -58,7 +58,7 @@ s32 func_08874AB0(Obj *arg0) {
         r->id = 0;
         r->count = 0;
     }
-    p = func_08856884((char *)D_089CC438, 0);
+    p = func_08856884(D_089CC438, 0);
     arg0->unk24 = 0;
     q = arg0->slots;
     for (i = 0; i < 24; i++, p++) {

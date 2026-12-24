@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A78D38_game_task.
  */
+#include "unk_game.h"
 
 /* func_09A78D38_game_task: state machine on the byte at +0x120C (11 states,
  * jump table) driving an object towards the record at +0x1220. Names and
@@ -202,11 +203,11 @@ static inline f32 a2r(s32 a) {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C7C;
 extern char *D_09D1A060;
 
-extern u8 func_0884FA5C(char *, s32);
+extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern void func_09A75930_game_task(Obj *, s32, s32, s32);
 extern void func_09A77750_game_task(Obj *, u8);
 extern s8 func_09A850C0_game_task(Obj *, Q *);

@@ -1,6 +1,7 @@
 /* unit_09A843D8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A843D8_lobby_task.
  */
+#include "unk_game.h"
 
 /* Draws the selected item of a list: either its materials window (flag 0x20 of +0x4C),
  * or the lower window, page 0 (name, price, owned), 1 (description) or 2.
@@ -37,7 +38,7 @@ typedef struct {
 extern char *D_089CBBEC;
 extern char *D_08A631A8;
 extern char *D_08A62C50;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern Item D_0899D198[];
 extern Rec26 D_0894E628[];
 extern Rec D_089779D4[];
@@ -64,8 +65,8 @@ extern void func_0882DCA0(char *, u16, u16, u16, u16, s32);
 extern void func_0882E2C0(char *, u16, u16, u16, u16, u16, u8, s32);
 extern u8 func_088303A0(char *, u8);
 extern void func_088380B4(char *, s16, s16, s16, s16);
-extern char *func_0885151C(char *, u16);
-extern char *func_08851534(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
+extern char *func_08851534(Unk089CC438 *, u16);
 extern s32 func_0885AED0(char *, u16);
 extern s32 func_0885C33C(char *, u16);
 extern s32 func_0885C3DC(char *, u16);

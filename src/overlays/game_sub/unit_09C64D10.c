@@ -4,6 +4,8 @@
  * Owns the jump tables jtbl_09CF9BD8_game_sub and jtbl_09CF9BF0_game_sub
  * (6 words each) in its .rodata.
  */
+#include "unk_game.h"
+
 /* func_09C64D10_game_sub (game_sub.ovl, ULES01213)
  *
  * Draws one part of a model: a per-kind block (switch on the byte at +0x24,
@@ -80,15 +82,15 @@ typedef struct Obj2 {
 
 extern s32 *D_089CC000;
 extern char *D_089CBBE4;
-extern s32 D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern f32 D_09CE91A0_game_sub[];
 extern f32 D_09CE91A8_game_sub[];
 extern char D_09CE91B0_game_sub[];
 extern char D_09CE91D0_game_sub[];
 
 extern Mtx *func_08865F68(char *, s32);
-extern void func_08852200(s32 arg0, f32 x, char *k, V3 *out);
-extern void func_088522CC(s32 arg0, char *p, s32 t, Col *out);
+extern void func_08852200(Unk089CC438 *arg0, f32 x, char *k, V3 *out);
+extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, Col *out);
 extern void func_08861D7C(char *arg0, char *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
 extern void func_08862354(Mtx *, char *);
 extern void func_088629DC(char *, u16, u8, u8, u8);

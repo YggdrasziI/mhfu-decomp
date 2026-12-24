@@ -1,6 +1,7 @@
 /* unit_09A6C148: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6C148_lobby_task.
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -18,9 +19,9 @@ struct C {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
-extern void func_08850FB8(char *);
+extern void func_08850FB8(Unk089CC438 *);
 
 void func_09A6C148_lobby_task(C *arg0) {
     func_08850FB8(D_089CC438);

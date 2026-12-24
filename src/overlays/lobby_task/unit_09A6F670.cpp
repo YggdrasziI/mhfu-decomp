@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A6F670_lobby_task.
  * Owns the pointer to member at 0x09B03610 ({0, -1, func_09A6DDD0_lobby_task}).
  */
+#include "unk_game.h"
 
 /* Stops the network, waits for it, then closes the message box on the circle button. */
 
@@ -19,7 +20,7 @@ typedef void (C::*PMF)();
 
 extern "C" {
 extern char *D_089CC01C;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_09A0B544;
 extern char *D_09A1FDDC;
@@ -27,7 +28,7 @@ extern char *D_09CFBC28;
 extern char *D_09B22D70_lobby_task;
 
 extern void func_0884D754(char *, s16, s8, s32);
-extern u16 func_0884FB6C(char *);
+extern u16 func_0884FB6C(Unk089CC438 *);
 extern void func_088906DC(char *);
 extern void func_08898948(char *);
 extern void func_088ADE7C(char *);

@@ -41,15 +41,15 @@ extern s16 func_0886E9F4(char *, s32, s16);
 extern void func_0886B918(char *);
 extern void func_0886BCD0(char *);
 extern void func_0886A648(char *);
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern u8 func_088307BC(char *, char *);
 extern s32 func_08872B40(char *);
-extern u8 func_0884FCB0(char *);
+extern u8 func_0884FCB0(Unk089CC438 *);
 extern u8 func_08830728(char *, s8, s16, s16);
 extern void func_08873554(char *, char *);
 
 static inline u8 isFlag4(void) {
-    return (*(u32 *)((char *)D_089CC438 + 0x6AF14) & 4) != 0;
+    return (D_089CC438->unk6AF14 & 4) != 0;
 }
 
 static inline u8 isActive(u8 i) {
@@ -117,7 +117,7 @@ s32 func_0886B0E0(char *arg0) {
     case 1:
         switch (*(s8 *)(arg0 + 1)) {
         case 0:
-            func_088307BC(D_089CBBEC, func_0885151C((char *)D_089CC438,
+            func_088307BC(D_089CBBEC, func_0885151C(D_089CC438,
                 D_089AC5A0[(*(s32 *)(arg0 + 0x28) & 0x10) ? 0x1A : 0xC]));
             *(s8 *)(arg0 + 1) += 1;
             *(s32 *)(arg0 + 0x710) = 0x96;
@@ -130,17 +130,17 @@ s32 func_0886B0E0(char *arg0) {
             if (*(s32 *)(arg0 + 0x28) & 0x80000) {
                 if ((*(s32 *)(arg0 + 0x28) & 0x200000) && func_08872B40(arg0) == 0) {
                     *(s32 *)(arg0 + 0x710) = 0x708;
-                    func_088307BC(D_089CBBEC, func_0885151C((char *)D_089CC438, D_089AC5A2));
+                    func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089AC5A2));
                 } else {
                     *(s32 *)(arg0 + 0x710) = 0x258;
-                    func_088307BC(D_089CBBEC, func_0885151C((char *)D_089CC438, D_089AC5A0[0]));
+                    func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089AC5A0[0]));
                     if (*(s32 *)(arg0 + 0x28) & 0x10) {
-                        func_088307BC(D_089CBBEC, func_0885151C((char *)D_089CC438, D_089AC5B4));
+                        func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089AC5B4));
                     }
                 }
             } else {
                 *(s32 *)(arg0 + 0x710) = 0x708;
-                func_088307BC(D_089CBBEC, func_0885151C((char *)D_089CC438, D_089AC5A2));
+                func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089AC5A2));
             }
             break;
         case 2:
@@ -149,7 +149,7 @@ s32 func_0886B0E0(char *arg0) {
             }
             *(s8 *)(arg0 + 0) += 1;
             *(s8 *)(arg0 + 1) = 0;
-            func_088307BC(D_089CBBEC, func_0885151C((char *)D_089CC438, D_089AC5A4));
+            func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089AC5A4));
             if (isFlag4() != 1) {
                 func_08830728(D_089CBBEC, 0, 0xF, 0);
             }
@@ -162,7 +162,7 @@ s32 func_0886B0E0(char *arg0) {
         case 0:
             *(s8 *)(arg0 + 1) += 1;
             *(s8 *)(arg0 + 6) = 4;
-            ((u8 *)(arg0 + 0x84))[D_089CC438->unk28 * 2] = func_0884FCB0((char *)D_089CC438);
+            ((u8 *)(arg0 + 0x84))[D_089CC438->unk28 * 2] = func_0884FCB0(D_089CC438);
             m.type = 0xC;
             m.a = 0;
             m.b = ((u8 *)(arg0 + 0x84))[D_089CC438->unk28 * 2];

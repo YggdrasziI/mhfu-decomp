@@ -75,7 +75,7 @@ extern s32 func_09AA6B88_game_task(Obj *);
 extern s32 func_09AA6C70_game_task(Obj *);
 extern s32 func_09A6F390_game_task(Obj *, s16 *, Vec *);
 extern void func_09AA73A8_game_task(Obj *, s32);
-extern u16 *func_08856884(char *, s32);
+extern u16 *func_08856884(Unk089CC438 *, s32);
 extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern u16 func_0886CF78(char *, Obj *);
 
@@ -242,7 +242,7 @@ void func_09AA6D70_game_task(Obj *o, s32 a1) {
             break;
         case 3:
             if ((u8)a1 == 2) {
-                e = func_08856884((char *)D_089CC438, o->f648);
+                e = func_08856884(D_089CC438, o->f648);
                 switch (*e) {
                 case 0x90:
                 case 0x91:
@@ -254,7 +254,7 @@ void func_09AA6D70_game_task(Obj *o, s32 a1) {
                     d.w = 0.0f;
                     o->f320 = (u16)(s32)(0.5f + 65536.0f * vec_yaw(&d) / 6.2831855f) - 0x4000;
                     none = 0xFFFF;
-                    o->f694 = *func_08856884((char *)D_089CC438, o->f648);
+                    o->f694 = *func_08856884(D_089CC438, o->f648);
                     o->vfunc_6C(0, 0x51, 0);
                     break;
                 case 0x94:
@@ -268,13 +268,13 @@ void func_09AA6D70_game_task(Obj *o, s32 a1) {
             break;
         case 4:
             if ((u8)a1 == 2) {
-                e = func_08856884((char *)D_089CC438, o->f648);
+                e = func_08856884(D_089CC438, o->f648);
                 switch (*e) {
                 case 0x94:
                 case 0x95:
                 case 0x96:
                 case 0x4CA:
-                    o->f694 = *func_08856884((char *)D_089CC438, o->f648);
+                    o->f694 = *func_08856884(D_089CC438, o->f648);
                     o->vfunc_6C(0, 0x52, 0);
                     break;
                 case 0x90:

@@ -13,7 +13,7 @@
  * Optimized for speed: guarded loops tested at the bottom, `/ 6` is a
  * multiplication (the `%` stay divisions).
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -26,7 +26,7 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_08A631A8;
 extern s32 D_09B22D70;
@@ -72,8 +72,8 @@ extern void func_0882BE60(char *, u16, u16, u16, u16, s32, s32, s32, s32);
 extern void func_0882D6F0(char *, u16, u16, u16, u16, s32, s32, s32);
 extern void func_0882DCB0(char *, u16, u16, u16, u16, u8, s32);
 extern void func_0882E6F0(char *, u16, u16, u16, u8);
-extern char *func_0885151C(char *, u16);
-extern s32 func_088581C0(char *, s32);
+extern char *func_0885151C(Unk089CC438 *, u16);
+extern s32 func_088581C0(Unk089CC438 *, s32);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E08(char *, s8);
 extern void func_08890E38(char *, s8);

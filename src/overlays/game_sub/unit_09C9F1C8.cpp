@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C9F1C8_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09C9F1C8_game_sub (game_sub.ovl, ULES01213)
  *
@@ -104,7 +105,7 @@ static inline void vec_copy(Vec *src, Vec *dst) {
 }
 
 extern "C" {
-extern s32 D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s8 D_089AA1C8[];
 extern s16 D_09CF5BA8_game_sub[];
 extern s16 D_09CF5C68_game_sub[];
@@ -115,8 +116,8 @@ extern char *D_09CF5978_game_sub[];
 extern Mtx *func_08865F68(Owner *, s32);
 extern void func_08865F24(Owner *, Vec *, s16);
 extern s32 func_08866284(Owner *);
-extern void func_08852200(s32 arg0, f32 x, char *k, Vec *out);
-extern void func_088522CC(s32 arg0, char *p, s32 t, u32 *out);
+extern void func_08852200(Unk089CC438 *arg0, f32 x, char *k, Vec *out);
+extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, u32 *out);
 extern void func_09ACB3E0(Owner *, s32, s32, s32, s32, Vec *, s32);
 extern s32 func_09CA6828_game_sub(Obj *);
 extern void func_09CA4EC0_game_sub(Obj *, Ent *, Ent *, Mtx *, char *, s32);

@@ -7,7 +7,7 @@
  * of nine entries of func_088F368C, 3 a yes/no question (+0x25), 4 the
  * confirmation. The second half draws the state.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -24,7 +24,7 @@ typedef unsigned int u32;
 
 extern char *D_089CBBEC;
 extern char *D_08A631A8;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
 extern s32 *D_09B22D70;
 extern u16 D_09B05592;
@@ -69,7 +69,7 @@ static inline s32 count_full(char *arg0) {
 }
 
 static inline s32 count_used(void) {
-    char *p = D_089CC438 + 0x4A58;
+    char *p = (char *)D_089CC438 + 0x4A58;
     s32 n = 0;
     s32 i;
 
@@ -96,7 +96,7 @@ s32 func_088F2B0C(char *arg0, u16 arg1) {
         *(s8 *)arg0 = 1;
     case 1:
         if (arg1 & 0x4000) {
-            if (func_088542EC(D_089CC438, SLOT(arg0, CUR(arg0)) + 0x18) != 0) {
+            if (func_088542EC((char *)D_089CC438, SLOT(arg0, CUR(arg0)) + 0x18) != 0) {
                 memset(SLOT(arg0, CUR(arg0)), 0, SLOT_SIZE);
                 if (count_full(arg0) > 0) {
                     while (!SLOT_FULL(arg0, CUR(arg0))) {

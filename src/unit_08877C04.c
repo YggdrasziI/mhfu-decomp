@@ -4,7 +4,7 @@
  *
  * Optimized for speed: divisions by a constant are multiplications.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -22,7 +22,7 @@ extern u16 D_089B53A2;
 extern u16 D_089B53AE;
 extern u16 D_089B53EC;
 extern char *D_089CBBEC;
-extern s32 D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern s32 D_09A44C5C;
 
@@ -32,8 +32,8 @@ extern void func_08827918(s32, s32, s32, char *, s32, s32);
 extern void func_0882A9DC(s32, u16, u16, s32);
 extern void func_0882DCA0(s32, s32, s32, s32, s32, s32);
 extern void func_08832548(s32, s32);
-extern char *func_0885151C(s32, u16);
-extern s32 func_08857294(s32 arg0, s8 arg1);
+extern char *func_0885151C(Unk089CC438 *, u16);
+extern s32 func_08857294(Unk089CC438 *arg0, s8 arg1);
 extern s32 func_08874278(char *, s32);
 extern void func_0887941C(s32, s32, char *);
 extern void func_08890DE8(char *, s8, u8);

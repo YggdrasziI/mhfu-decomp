@@ -1,6 +1,8 @@
 /* unit_09C7D418: 0x09C7D418-0x09C7EE98, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C7D418_game_sub.
  */
+#include "unk_game.h"
+
 /* func_09C7D418_game_sub (game_sub.ovl, ULES01213)
  *
  * Per-frame update of an effect object with a set of particles (stride 0x50
@@ -199,7 +201,7 @@ DEFINE_STOP(2)
 DEFINE_STOP(3)
 
 extern "C" {
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
 extern char *D_08A631A0;
 extern s16 D_09CEC5F0_game_sub[];
@@ -221,8 +223,8 @@ extern void func_09C56FB0_game_sub(Obj *, Vec *);
 extern void func_09C58D68_game_sub(Owner *, s32, u8, u8, Vec *, f32);
 extern void func_09C7EF70_game_sub(Obj *, Vec *);
 extern s32 func_09C7EF30_game_sub(Obj *, s32);
-extern void func_08852114(char *arg0, char *k, Vec *out, f32 t);
-extern void func_08852618(char *arg0, char *k, f32 *out, f32 t);
+extern void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
+extern void func_08852618(Unk089CC438 *arg0, char *k, f32 *out, f32 t);
 
 void func_09C7D418_game_sub(Obj *o) {
     f32 f;

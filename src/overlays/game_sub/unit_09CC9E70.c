@@ -5,7 +5,7 @@
  * shared block (or inline returns) leaves the second test as a plain bnez or
  * an inverted beqzl instead of the original bnezl with the store in its slot.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -36,7 +36,7 @@ typedef struct {
 } Obj;
 
 extern char *D_08A62C7C;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09C18FD0;
 extern char *D_08A631A0;
 extern s32 func_0886A35C(char *, s32);

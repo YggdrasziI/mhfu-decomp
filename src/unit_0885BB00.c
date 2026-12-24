@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 /* func_0885BB00: removes arg2 units of item arg1 from the slot table at
@@ -32,12 +32,12 @@ typedef struct {
     Slot slot[1];
 } Box;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u8 D_0899D19B[][24];
-extern s16 func_08850EC4(char *arg0);
+extern s16 func_08850EC4(Unk089CC438 *arg0);
 
 s16 func_0885BB00(char *arg0, u16 arg1, s16 arg2, u16 arg3) {
-    Box *box = (Box *)(D_089CC438 + 0x4A0);
+    Box *box = (Box *)((char *)D_089CC438 + 0x4A0);
     s16 rem;
     s16 n;
     s16 i;

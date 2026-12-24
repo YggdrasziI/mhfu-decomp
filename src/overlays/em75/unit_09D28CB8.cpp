@@ -1046,7 +1046,7 @@ extern char *D_08A62D8C;
 extern void func_09B661E8(void *, void *, s32);
 extern void func_09D23210_em75(void *);
 extern void func_09ACD460(void *, void *);
-extern f32 func_088575C0(void *, void *, void *);
+extern f32 func_088575C0(Unk089CC438 *, void *, void *);
 extern void func_08884C9C(void *, f32);
 extern u8 func_09AD9A10(void *, s32, u8);
 
@@ -1076,7 +1076,7 @@ void func_09D29E90_em75(Obj_09D29E90 *o) {
             }
         }
         func_09ACD460(o, &v);
-        func_08884C9C(D_08A62D8C, func_088575C0((char *)D_089CC438, &v, &o->pos200));
+        func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, &v, &o->pos200));
         if ((u8)func_09AD9A10(o, 0x40, 0) == 1 && (s32)((o->flagsBC & 1) != 0) == 0) {
             o->state++;
             o->vfunc_88(1, 0x1C, 4);
@@ -1396,7 +1396,7 @@ void func_09D2A740_em75(UnkObj_A *self) {
     q = self->unk790;
     switch (self->unk1D5) {
     case 0:
-        (self->unk1D5)++;
+        self->unk1D5++;
         self->unk280 = 2;
         self->unk410 &= ~2;
         *(s32 *)(q + 0x54) = 0x100;
@@ -1412,7 +1412,7 @@ void func_09D2A740_em75(UnkObj_A *self) {
         func_09D3D158_em75((char *)self, 1);
         d = dist_xz((Vec *)&self->unk200, (Vec *)&self->unk5D0);
         if (--self->unk414 <= 0 || d <= 10.0f * self->unk248) {
-            (self->unk1D5)++;
+            self->unk1D5++;
             func_08865E40((char *)self);
             func_09D26230_em75((char *)self, 0);
         }

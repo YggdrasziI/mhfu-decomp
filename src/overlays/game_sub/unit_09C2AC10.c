@@ -1,6 +1,7 @@
 /* unit_09C2AC10: 0x09C2AC10-0x09C2B008, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C2AC10_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09C2AC10_game_sub: when the halfword at +4 of the record at
  * D_089CC438 + 0x6A360 is clear and flag 0x3F is set, clears flag 0x3F and the
@@ -25,10 +26,10 @@ typedef struct {
     s8 w;
 } Ent;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern Ent *D_09CD2F90_game_sub[][20];
-extern s32 func_0884FB38(char *, s32);
-extern void func_0884FAFC(char *, s32);
+extern s32 func_0884FB38(Unk089CC438 *, s32);
+extern void func_0884FAFC(Unk089CC438 *, s32);
 extern u16 func_09C2ABC8_game_sub(s32);
 
 static inline s32 clamp(s8 x)
@@ -51,7 +52,7 @@ void func_09C2AC10_game_sub(s32 arg0)
     s32 acc;
     s32 k;
 
-    p = D_089CC438 + 0x6A360;
+    p = (char *)D_089CC438 + 0x6A360;
     if (*(u16 *)(p + 4) != 0) {
         return;
     }
@@ -88,7 +89,7 @@ void func_09C2AC10_game_sub(s32 arg0)
 
         lvl = base[(u8)p[1]];
         if ((u8)p[1] == 4) {
-            u8 *c = (u8 *)(D_089CC438 + 0x6ADA9);
+            u8 *c = (u8 *)((char *)D_089CC438 + 0x6ADA9);
             if (*c < 100) {
                 (*c)++;
             }

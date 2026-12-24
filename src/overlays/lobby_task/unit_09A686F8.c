@@ -16,7 +16,7 @@ extern s32 D_08A62C50;
 extern s32 D_09CFB898;
 extern s32 D_09B22D70_lobby_task;
 extern u16 D_09B030B8_lobby_task[];
-extern u16 func_0884FB6C(char *);
+extern u16 func_0884FB6C(Unk089CC438 *);
 extern void func_09C1E210(s32);
 extern s32 func_09C1B600(s32);
 extern s32 func_0885C75C(s32, u16 *, s32, void *);
@@ -26,7 +26,7 @@ extern s32 func_09A7BE60_lobby_task(s32, s32, s32);
 extern void func_09A6A7E8_lobby_task(s8 *);
 
 void func_09A686F8_lobby_task(s8 *p) {
-    u16 pad = func_0884FB6C((char *)D_089CC438);
+    u16 pad = func_0884FB6C(D_089CC438);
     u8 ok;
 
     switch (p[2]) {

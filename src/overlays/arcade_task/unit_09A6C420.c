@@ -1,6 +1,8 @@
 /* unit_09A6C420: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6C420_arcade_task.
  */
+#include "unk_game.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -26,8 +28,8 @@ typedef struct {
     s16 nf;
 } Obj;
 
-extern char *D_089CC438;
-extern int func_088571C8(char *, int);
+extern Unk089CC438 *D_089CC438;
+extern int func_088571C8(Unk089CC438 *, int);
 
 void func_09A6C420_arcade_task(Obj *self) {
     u16 j;

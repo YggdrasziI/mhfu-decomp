@@ -9,6 +9,7 @@
  * gives the original temporary registers. func_08890E38 takes an s32 here
  * (lb into v0, then a move to a1).
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef signed char s8;
@@ -22,7 +23,7 @@ typedef struct {
     u32 m[4];
 } Ent;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern Ent D_0893AD00[];
 extern u8 D_089786F8[][0x20];
@@ -37,7 +38,7 @@ extern char D_089385E4;
 
 extern void func_08890DFC(char *, s16, s16);
 extern void func_08890E38(char *, s32);
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
 extern void func_08892004(char *, char *, ...);
 

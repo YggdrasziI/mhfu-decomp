@@ -6,7 +6,7 @@
  * whose mapped id equals the mapped id argument (or of the -1 terminator).
  * Names and structures are hypotheses read from the code.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
@@ -24,7 +24,7 @@ typedef struct Group {
     Entry *entries;
 } Group;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 #include "unk_records.h"
@@ -72,7 +72,7 @@ void *func_09ABE5C8_game_task(char *self, u16 id) {
     if (tbl == 0) {
         return 0;
     }
-    g = tbl[*(u8 *)(D_089CC438 + 0x6AF10)];
+    g = tbl[D_089CC438->unk6AF10];
     for (;;) {
         if (g->key == -1 || g->key == *(u8 *)(self + 0x5F3)) {
             e = g->entries;

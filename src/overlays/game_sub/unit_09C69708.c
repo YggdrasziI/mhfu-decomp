@@ -2,6 +2,8 @@
  *
  * Bounds (hypothesis): one function, func_09C69708_game_sub.
  */
+#include "unk_game.h"
+
 /* func_09C69708_game_sub (game_sub.ovl, ULES01213): when the object's id
  * (+0x64) equals the halfword at +0x6AF0E of D_089CC438, sets the object's
  * height from func_09C3DA00_game_sub (probe 100 above its position) plus an
@@ -24,7 +26,7 @@ typedef struct {
     u16 id;
 } Obj;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern void *D_09D1A060_game_sub;
 extern f32 func_09C3DA00_game_sub(void *a, Vec *p);
 
@@ -37,9 +39,9 @@ static inline void vec_copy(Vec *dst, Vec *src) {
 
 void func_09C69708_game_sub(Obj *o) {
     Vec pos;
-    char *g = D_089CC438;
+    Unk089CC438 *g = D_089CC438;
 
-    if (o->id == *(u16 *)(g + 0x6AF0E)) {
+    if (o->id == g->unk6AF0E) {
         vec_copy(&pos, &o->pos);
         pos.y += 100.0f;
         o->pos.y = func_09C3DA00_game_sub(D_09D1A060_game_sub, &pos);

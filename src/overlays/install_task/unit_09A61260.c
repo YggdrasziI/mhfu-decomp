@@ -1,6 +1,7 @@
 /* unit_09A61260: module install_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A61260_install_task.
  */
+#include "unk_game.h"
 
 /* Progress display of the data install: frame, bar (remainder of the progress over
  * 100) and one icon per full hundred, then a caption while files are being read. */
@@ -26,7 +27,7 @@ typedef struct {
 
 extern u8 D_09A62320_install_task[][4];
 extern char *D_089CC434;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern char *D_08A631A8;
 
@@ -36,7 +37,7 @@ extern void func_08890E08(char *, s8);
 extern void func_08825DA8(char *);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_088BA494(s32, s32, u16);
-extern char *func_08851680(char *, u16);
+extern char *func_08851680(Unk089CC438 *, u16);
 extern void func_088920A8(char *, s16, s16, char *, ...);
 
 void func_09A61260_install_task(Task *o) {

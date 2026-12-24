@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09B82700_game_task.
  * Owns the jump table 0x09C10308 (8 words).
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed int s32;
@@ -51,7 +52,7 @@ typedef struct Node {
     f32 pos[3];     /* 0x20 */
 } Node;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09D19760;
 extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);
@@ -195,7 +196,7 @@ void func_09B82700_game_task(Obj *o, Node *node) {
     s32 i;
     E16 *e;
 
-    if (same_id(o->id, D_089CC438) && o->b140 != 0) {
+    if (same_id(o->id, (char *)D_089CC438) && o->b140 != 0) {
         mdl = (Mdl *)(D_09D19760 + 0x19040);
         pal = D_09D19760 + 0x19460;
         switch (o->kind) {

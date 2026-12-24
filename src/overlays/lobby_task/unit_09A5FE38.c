@@ -41,8 +41,8 @@ extern void func_088131FC(char *, char *, u8);
 extern void func_08813388(char *, s32);
 extern s32 func_088134C0(char *);
 extern s32 func_0881C2E4(char *, u8 *, u16, u8);
-extern u16 func_0884FB6C(char *);
-extern void func_08850910(char *);
+extern u16 func_0884FB6C(Unk089CC438 *);
+extern void func_08850910(Unk089CC438 *);
 extern char *func_088DCEBC(s32, s32);
 extern void func_09A603A8_lobby_task(char *);
 extern s32 func_09A60418_lobby_task(char *);
@@ -61,7 +61,7 @@ static inline void set_anim(char *g, u8 kind, u8 flag) {
 }
 
 s32 func_09A5FE38_lobby_task(char *arg0) {
-    u16 pad = func_0884FB6C((char *)D_089CC438);
+    u16 pad = func_0884FB6C(D_089CC438);
     char *p;
 
     switch (*(s8 *)(arg0 + 2)) {
@@ -101,7 +101,7 @@ s32 func_09A5FE38_lobby_task(char *arg0) {
                 *(u16 *)(p + 0x4026) = *(u16 *)(arg0 + 0x24);
                 *(u16 *)(p + 0x4028) = *(u16 *)(arg0 + 0x26);
                 *(u16 *)(p + 0x402A) = *(u16 *)(arg0 + 0x28);
-                func_08850910((char *)D_089CC438);
+                func_08850910(D_089CC438);
                 equip_copy((Equip *)((char *)D_089CC438 + 0x78), (Equip *)(p + 0x38));
                 equip_copy((Equip *)((char *)D_089CC438 + 0x6C), (Equip *)(p + 0x2C));
                 equip_copy((Equip *)((char *)D_089CC438 + 0x84), (Equip *)(p + 0x44));

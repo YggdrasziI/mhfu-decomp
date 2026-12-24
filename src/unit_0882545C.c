@@ -53,9 +53,9 @@ extern void func_0882D6F0(char *, u16, u16, u16, u16, s32, s32, s32);
 extern void func_08832B98(char *, s32);
 extern s32 func_088303B8(char *, s32, s32);
 extern void func_0882C11C(char *, u16, u16, s16, s16, s32, u8, u8, u8, s32);
-extern char *func_08851528(char *, u16);
+extern char *func_08851528(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_0887D02C(s32, s32, char *, s32);
 
 void func_0882545C(char *arg0, s16 sel, u8 dark, s8 hint) {
@@ -150,23 +150,23 @@ void func_0882545C(char *arg0, s16 sel, u8 dark, s8 hint) {
         slot = &((Game *)D_089CC438)->slots[sel];
         id = slot->id;
         if (id == 0) {
-            sprintf(buf, func_08851528((char *)D_089CC438, 0));
+            sprintf(buf, func_08851528(D_089CC438, 0));
         } else {
-            s = func_0885151C((char *)D_089CC438, D_089AD054);
+            s = func_0885151C(D_089CC438, D_089AD054);
             sprintf(buf, D_08938668, a, s, b, slot->count * D_0899D1A8[id][0]);
             func_0887D02C(0x1C8, 0xA4, buf, 0xE);
             id2 = slot->id;
             switch (D_0899D19B[id2][0]) {
             case 1:
-                sprintf(buf, func_08851528((char *)D_089CC438, id2));
+                sprintf(buf, func_08851528(D_089CC438, id2));
                 break;
             case 0xFF:
-                s = func_0885151C((char *)D_089CC438, D_089AC85A);
-                sprintf(buf, s, func_08851528((char *)D_089CC438, id2));
+                s = func_0885151C(D_089CC438, D_089AC85A);
+                sprintf(buf, s, func_08851528(D_089CC438, id2));
                 break;
             default:
-                s = func_0885151C((char *)D_089CC438, D_089AC85C);
-                sprintf(buf, s, func_08851528((char *)D_089CC438, id2), slot->count);
+                s = func_0885151C(D_089CC438, D_089AC85C);
+                sprintf(buf, s, func_08851528(D_089CC438, id2), slot->count);
                 break;
             }
         }
@@ -174,10 +174,10 @@ void func_0882545C(char *arg0, s16 sel, u8 dark, s8 hint) {
         func_0887D02C(0x1C8, 0x94, buf, 0xE);
         if (hint >= 0) {
             func_08890E38(D_08A631A8, flag == 0 ? 2 : 0xD);
-            func_0887D02C(0x1C8, 0xB4, func_0885151C((char *)D_089CC438, D_089AC85E), 0xE);
+            func_0887D02C(0x1C8, 0xB4, func_0885151C(D_089CC438, D_089AC85E), 0xE);
         }
     } else {
-        s = func_0885151C((char *)D_089CC438, D_089AD056);
+        s = func_0885151C(D_089CC438, D_089AD056);
         sprintf(buf, D_08938668, a, s, b, func_088790F4(D_08A62CB4));
         func_0887D02C(0x1C8, 0xA4, buf, 0xE);
     }

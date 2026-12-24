@@ -1,6 +1,7 @@
 /* unit_09A93350: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A93350_lobby_task.
  */
+#include "unk_game.h"
 
 /* Choice of a line with the pad: 0 when taken, 3 when left, 2 while it runs. */
 
@@ -12,11 +13,11 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62D8C;
 extern char *D_09B22D70_lobby_task;
 
-extern u16 func_0884FB6C(char *);
+extern u16 func_0884FB6C(Unk089CC438 *);
 extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_09A7BE60_lobby_task(char *, s32, s32);
 

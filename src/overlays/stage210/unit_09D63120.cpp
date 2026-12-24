@@ -30,7 +30,7 @@ extern char *D_08A62D8C;
 extern Ent D_09D64AF0_stage210[];
 
 extern char *func_088DCEBC(s32, s32);
-extern u8 func_0884FA5C(char *, s32);
+extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern s32 func_088855C4(char *, s32, s32, s32);
 extern void func_08885494(char *, s32, s32, s32, s32);
 extern s32 func_088C6BCC(s32, s32, s32, s32, s32, s32, Vec *, s32);
@@ -64,7 +64,7 @@ void func_09D63120_stage210(char *self) {
     e = D_09D64AF0_stage210;
     best.w = 0;
     best.y = 0;
-    if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 0 && func_0884FA5C((char *)D_089CC438, 0) == 1) {
+    if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 0 && func_0884FA5C(D_089CC438, 0) == 1) {
         if (func_088855C4(D_08A62D8C, 6, 0xC0, 10) != 0) {
             func_08885494(D_08A62D8C, 6, 0xC0, 10, 0);
         }

@@ -1,6 +1,7 @@
 /* unit_09A674E0: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A674E0_arcade_task.
  */
+#include "unk_game.h"
 
 /* Menu state (step at +0x8C, next step at +0x8D, sub-step at +0x99) on the list
  * of 4-byte entries (id, count) at D_089CC438 + 0x43C8. Button 0x2000 sets the
@@ -22,7 +23,7 @@ typedef void (C::*PMF)();
 extern "C" {
 
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_08A62D8C;
 extern s32 D_08A62C6C;
@@ -32,8 +33,8 @@ extern u16 D_089B7EB8;
 extern void func_0881C098(char *, u8 *, u16, u8);
 extern void func_0881C520(char *, u16, u16);
 extern void func_088292AC(char *, u8);
-extern void func_08850FB8(char *);
-extern u16 func_08853ABC(char *, s32, u16, u16);
+extern void func_08850FB8(Unk089CC438 *);
+extern u16 func_08853ABC(Unk089CC438 *, s32, u16, u16);
 extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_09A6B790_arcade_task(char *, s32);
 extern void func_09A6BDF8_arcade_task(char *);
@@ -92,8 +93,8 @@ extern "C" void func_09A674E0_arcade_task(char *arg0) {
                 SE(0x14);
                 func_09A6BDF8_arcade_task(arg0);
             } else if (D_08A62C6C & 0x4000) {
-                char *g = D_089CC438;
-                Item *it = (Item *)(g + UI_CUR * 4 + 0x43C8);
+                Unk089CC438 *g = D_089CC438;
+                Item *it = (Item *)((char *)g + UI_CUR * 4 + 0x43C8);
 
                 if (it->id != 0) {
                     u16 n = func_08853ABC(g, it->id, it->num, 0xFFFF);
@@ -137,7 +138,7 @@ extern "C" void func_09A674E0_arcade_task(char *arg0) {
             }
             if (UI_HELP == 1) {
                 UI_KIND = 1;
-                UI_MSG = ((Item *)(D_089CC438 + 0x43C8))[UI_CUR].id + 0x18;
+                UI_MSG = ((Item *)((char *)D_089CC438 + 0x43C8))[UI_CUR].id + 0x18;
             }
             break;
         case 1:

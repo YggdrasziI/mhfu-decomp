@@ -1,6 +1,7 @@
 /* unit_09A9EE50: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A9EE50_lobby_task.
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -31,12 +32,12 @@ typedef struct {
     /* 0x12C8C */ char buf[0x100];
 } Talk;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern u16 D_089AC8AC[];
 
-extern u16 func_0884FB6C(char *);
-extern char *func_0885151C(char *, u16);
+extern u16 func_0884FB6C(Unk089CC438 *);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
 extern s32 func_0883095C(char *, char *, s32, s32, s32);
 extern char *func_09A9F420_lobby_task(Talk *, u16);

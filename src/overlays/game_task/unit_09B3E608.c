@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B3E608_game_task, and its jump
  * table jtbl_09C0EE88_game_task (0x09C0EE88, 7 entries + 1 zero word).
  */
+#include "unk_game.h"
 
 /* func_09B3E608_game_task: sets +0x4B4 and +0x35E to 5, then steps the byte
  * state at +0x1D5 (states 0 to 6). */
@@ -48,13 +49,13 @@ typedef struct Obj {
     Sub sub;                 /* 0x790 */
 } Obj;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 void func_09AD8638_game_task(Obj *o);
 void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
 u8 func_08864408(f32, char *, s32);
 u8 func_08864348(f32, char *, s32);
-u8 func_0884FB38(char *, s32);
+u8 func_0884FB38(Unk089CC438 *, s32);
 void func_09B31A10_game_task(Obj *o, s32 a1, s32 a2);
 
 #define KEY(k) func_08864408(k, o->k080, 0)

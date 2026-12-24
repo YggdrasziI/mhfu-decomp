@@ -178,7 +178,7 @@ extern void func_08865CEC(Task *, s16);
 extern void func_09A6F4C0_game_task(Task *, s32, s16, s16);
 extern void func_09A677F8_game_task(Task *, s32, s32, s32);
 extern void func_088DAA54(Task *);
-extern u8 func_0884FA5C(char *, s32);
+extern u8 func_0884FA5C(Unk089CC438 *, s32);
 
 static inline u8 area_ready(void) {
     char *g = D_09A4F060;
@@ -205,7 +205,7 @@ void func_09A8BCF0_game_task(Task *t) {
     }
     if ((s32)(t->unk1E6 == D_089CC438->unk28) == 1) {
         if (t->unk414 == 0) {
-            if (t->unk49E >= 0x28 || func_0884FA5C((char *)D_089CC438, 1) == 1) {
+            if (t->unk49E >= 0x28 || func_0884FA5C(D_089CC438, 1) == 1) {
                 func_09A677F8_game_task(t, 0, 4, 0);
             } else if (t->unk565 != 0) {
                 func_088DAA54(t);

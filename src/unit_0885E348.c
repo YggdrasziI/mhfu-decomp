@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_0885E348: when func_0885E244(arg0, arg1) holds, increments the 4-bit
  * counter (capped at 4) of the u16 at D_089CC438 + 0x4A0 + 0xAC + arg1 * 12,
@@ -20,12 +21,12 @@ typedef struct {
     char pad[10];
 } E12;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 extern u8 func_0885E244(s32 arg0, s16 arg1);
 
 void func_0885E348(s32 arg0, s16 arg1) {
-    E12 *t = (E12 *)(D_089CC438 + 0x4A0);
+    E12 *t = (E12 *)((char *)D_089CC438 + 0x4A0);
     u16 v;
 
     if (func_0885E244(arg0, arg1) != 0) {

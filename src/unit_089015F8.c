@@ -4,6 +4,7 @@
  * Counts, over the 31 eight-byte entries at +0x678A8 of D_089CC438, the
  * used ones (13-bit count not zero) whose 2-bit kind is 1 or 2.
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -21,14 +22,14 @@ typedef struct {
     u8 pad4[4];
 } Entry;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 s8 func_089015F8(char *arg0) {
     Entry *p;
     s32 i;
     s8 count;
 
-    p = (Entry *)(D_089CC438 + 0x678A8);
+    p = (Entry *)((char *)D_089CC438 + 0x678A8);
     count = 0;
 
     for (i = 0; i < 31; i++) {

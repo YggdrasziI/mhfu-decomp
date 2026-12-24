@@ -16,6 +16,7 @@
  * float slots of the inlines are ordered as in the original; vec_scale takes
  * (src, s, dst) for its base registers.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -80,7 +81,7 @@ typedef struct Obj2 {
 
 extern u32 *D_089CC000;
 extern char *D_089CBBE4;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09D19760_game_sub;
 extern u8 D_09CEABE8_game_sub[];
 extern u8 D_09CEABE9_game_sub[];
@@ -295,7 +296,7 @@ void func_09C6F720_game_sub(Obj *o, Obj2 *a1) {
             col.w = 0xFFFFBFBF;
         } else if (o->kind == 0x1D) {
             col.w = 0xFF7F7FFF;
-        } else if ((s32)((*(u32 *)(D_089CC438 + 0x6AF14) & 1) != 0) == 0) {
+        } else if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 0) {
             col.w = D_09CEABE8_game_sub[o->b40 * 3] |
                     (D_09CEABE9_game_sub[o->b40 * 3] << 8) |
                     (D_09CEABEA_game_sub[o->b40 * 3] << 16) | 0xFF000000;

@@ -1,6 +1,7 @@
 /* unit_09AEA800: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AEA800_lobby_task.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef unsigned short u16;
@@ -19,7 +20,7 @@ typedef struct {
     Set sets[20];
 } Box;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 #define SWAP(x) \
     if (a == (x)) { \
@@ -37,7 +38,7 @@ extern char *D_089CC438;
 
 /* Exchange two box slots in the worn equipment and in the 20 saved sets. */
 void func_09AEA800_lobby_task(char *self, u16 a, u16 b) {
-    Box *box = (Box *)(D_089CC438 + 0x4A0);
+    Box *box = (Box *)((char *)D_089CC438 + 0x4A0);
     Set *set;
     u32 i;
     u32 j;

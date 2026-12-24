@@ -86,7 +86,7 @@ extern u8 D_09BA4D00_download_task;
 extern void *memcpy(void *, const void *, u32);
 extern void *memset(void *, s32, u32);
 extern int strcpy(char *, char *);
-extern char *func_08851680(char *, u16);
+extern char *func_08851680(Unk089CC438 *, u16);
 extern void func_08882B58(char *, s32, s32);
 extern void func_08882D20(char *, s32, s32);
 extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, u8);
@@ -240,7 +240,7 @@ void func_09A97748_download_task(s32 service, void *arg) {
         func_088BFE54(D_09A44C60, ((s32 *)arg)[1]);
         break;
     case 0x10:
-        func_088BFEF8(D_09A44C60, func_08851680((char *)D_089CC438, 2));
+        func_088BFEF8(D_09A44C60, func_08851680(D_089CC438, 2));
         break;
     case 0x11:
         if (D_09A44C60->unk971 != 0) {

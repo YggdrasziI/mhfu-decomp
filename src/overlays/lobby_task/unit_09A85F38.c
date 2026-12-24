@@ -1,6 +1,7 @@
 /* unit_09A85F38: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A85F38_lobby_task.
  */
+#include "unk_game.h"
 
 /* Draws the detail window of one item: icon, name, rarity and price lines, description window. */
 
@@ -22,7 +23,7 @@ typedef struct Kind {      /* 0x10 bytes */
     char pad1[0xF];
 } Kind;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern char *D_08A631A8;
 extern Item D_0899D198[];
@@ -40,9 +41,9 @@ extern u16 D_09B045B4_lobby_task;
 extern u16 D_09B045B6_lobby_task;
 extern s32 D_09B045B8_lobby_task;
 
-extern char *func_08851528(char *, u16);
-extern char *func_08851534(char *, u16);
-extern char *func_0885151C(char *, u16);
+extern char *func_08851528(Unk089CC438 *, u16);
+extern char *func_08851534(Unk089CC438 *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_0882E2C0(char *, u16, s32, u16, u16, u16, u8, s32);
 extern void func_0882F580(char *, char *, char *, s32, s32, s32);
 extern void func_0882FC50(char *, char *, char *, s32);

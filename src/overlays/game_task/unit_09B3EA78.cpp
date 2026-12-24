@@ -3,6 +3,7 @@
  * Bounds (hypothesis): func_09B3EA78_game_task alone. Owns the jump table
  * jtbl_09C0EEA8_game_task (9 words + 1 zero padding word).
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -23,9 +24,9 @@ typedef struct Vec {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
-extern u8 func_0884FB38(char *, s32);
+extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern u8 func_08864348(f32, void *, s32);
 extern void func_08865E40(char *);
 extern void func_09AC5228_game_task(void *, s32, s32, s32);

@@ -1,6 +1,7 @@
 /* unit_09A65470: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A65470_lobby_task.
  */
+#include "unk_game.h"
 
 /* Yes / no choice (+0x6, 0 is yes): 0 yes, 3 no, 2 while choosing. */
 
@@ -11,10 +12,10 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09B22D70_lobby_task;
 
-extern s32 func_0884FB6C(char *);
+extern s32 func_0884FB6C(Unk089CC438 *);
 extern void func_09A7BA50_lobby_task(char *, s32);
 
 s32 func_09A65470_lobby_task(s8 *arg0) {

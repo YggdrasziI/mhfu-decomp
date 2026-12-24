@@ -1,6 +1,7 @@
 /* unit_09A93418: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A93418_lobby_task.
  */
+#include "unk_game.h"
 
 /* Keeps the chosen line and pays the fee of 300. */
 
@@ -12,10 +13,10 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09B22D70_lobby_task;
 
-extern void func_0884FBA4(char *, s32);
+extern void func_0884FBA4(Unk089CC438 *, s32);
 extern void func_09A7BA50_lobby_task(char *, s32);
 
 void func_09A93418_lobby_task(char *arg0) {

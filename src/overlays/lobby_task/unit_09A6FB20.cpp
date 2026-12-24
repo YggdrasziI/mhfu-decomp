@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A6FB20_lobby_task.
  * Owns the pointer to member at 0x09B03630 ({0, -1, func_09A71338_lobby_task}).
  */
+#include "unk_game.h"
 
 /* Leaves the network hall without a message: waits for the loads and the network, then frees the
  * buffers and the other players. */
@@ -21,7 +22,7 @@ typedef void (C::*PMF)();
 extern "C" {
 extern char *D_089CBBEC;
 extern char *D_089CC01C;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C60;
 extern char *D_08A62C7C;
 extern char *D_08A631A0;
@@ -35,9 +36,9 @@ extern char *D_09B23690_lobby_task;
 
 extern void func_08828884(char *);
 extern void func_0884D754(char *, s16, s8, s32);
-extern u16 func_0884FB6C(char *);
-extern void func_08852A60(char *);
-extern void func_088553DC(char *);
+extern u16 func_0884FB6C(Unk089CC438 *);
+extern void func_08852A60(Unk089CC438 *);
+extern void func_088553DC(Unk089CC438 *);
 extern void func_08870D30(char *);
 extern void func_088906DC(char *);
 extern void func_08898748(s32, s32);
@@ -107,7 +108,7 @@ extern "C" void func_09A6FB20_lobby_task(char *arg0) {
         }
         func_09A7B7F0_lobby_task(D_09B22D70_lobby_task, 0xD, 0);
         for (i = 1, off = 0x8C; i < 6; i++, off += 0x8C) {
-            *(u8 *)(D_089CC438 + off + 0x30) = 0;
+            *(u8 *)((char *)D_089CC438 + off + 0x30) = 0;
             func_088DB534(D_09A4F0C4, i);
             func_088DBE70(D_09A4F0C4, i);
             if (func_088DCEBC(D_09A4F0C4, i) != 0) {

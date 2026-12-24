@@ -1,6 +1,8 @@
 /* unit_09A64A40: module edit_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A64A40_edit_task.
  */
+#include "unk_game.h"
+
 typedef unsigned char u8;
 typedef signed char s8;
 typedef short s16;
@@ -8,9 +10,9 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern void memcpy(void *, void *, s32);
-extern s32 func_088530C4(char *, char *, s32);
+extern s32 func_088530C4(Unk089CC438 *, char *, s32);
 extern void func_09A64B30_edit_task(char *, char *, char *);
 
 void func_09A64A40_edit_task(char *arg0, char *arg1, char *arg2) {

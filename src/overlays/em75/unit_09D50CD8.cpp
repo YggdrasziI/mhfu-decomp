@@ -1,3 +1,4 @@
+#include "unk_game.h"
 #pragma optimize_for_size off
 /* unit_09D50CD8: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D50CD8_em75.
@@ -87,7 +88,7 @@ extern "C" {
 
 extern char *D_09C121B0;
 extern char *D_09C18FD0;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_08A62D8C;
 extern char *D_09A4F0D0;
@@ -105,15 +106,15 @@ extern u8 D_09D62528_em75[];
 extern s32 D_09D62530_em75[];
 extern s32 D_09D62534_em75[];
 
-extern f32 func_088526B4(char *);
-extern f32 func_088526F8(char *);
+extern f32 func_088526B4(Unk089CC438 *);
+extern f32 func_088526F8(Unk089CC438 *);
 extern u32 func_088900C4(char *, s32);
 extern s8 func_088DE060(char *, u8);
 extern Mtx *func_08865F68(char *, s32);
 extern void func_08865F24(char *, Vec *, s16);
 extern s32 func_08897BD8(Vec *, Vec *, Vec *);
-extern void func_08852618(char *arg0, f32 t, char *k, f32 *out);
-extern void func_08852114(char *arg0, f32 t, char *k, Vec *out);
+extern void func_08852618(Unk089CC438 *arg0, f32 t, char *k, f32 *out);
+extern void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
 extern u8 func_09C3E040(char *, Vec *, Vec *, Vec *);
 extern s32 func_09CAE3D0(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
 extern char *func_08859B44(void *, s32, s32);
@@ -121,7 +122,7 @@ extern void memset(void *, s32, s32);
 extern char *func_09B67158(s32, char *);
 extern char **func_09D4F970_em75(char **);
 extern void func_09D4FA60_em75(Obj *, char *, s32, s32, s32, s32, s32);
-extern f32 func_088575C0(char *, Vec *, Vec *);
+extern f32 func_088575C0(Unk089CC438 *, Vec *, Vec *);
 extern void func_08884C9C(char *, f32);
 extern s32 func_08866284(char *);
 extern void func_09ACB3E0(char *, s32, s32, s32, s32, Vec *, s32);

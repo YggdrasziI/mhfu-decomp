@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 2 functions (func_0885115C, func_088511B4) between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_0885115C (0x58) is a tail call through the vtable of D_089CC434
  * (`jr $t9`); func_088511B4 (0xD8) follows it. `#pragma exceptions off` gives
@@ -36,11 +37,11 @@ extern char D_089CC440[];
 
 extern u16 func_088900C4(char *, s32);
 
-s32 func_0885115C(char *arg0) {
+s32 func_0885115C(Unk089CC438 *arg0) {
     return D_089CC434->vfunc_34(D_0899CA40[*(s32 *)(D_08A631A0 + 0xF7A574)], D_089CC440, -1, 0, 0, 1);
 }
 
-void func_088511B4(s32 arg0, Obj *arg1) {
+void func_088511B4(Unk089CC438 *arg0, Obj *arg1) {
     arg1->unk22++;
     if (arg1->unk22 >= 10) {
         do {

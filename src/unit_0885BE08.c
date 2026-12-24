@@ -31,7 +31,7 @@ extern u8 func_0885B160(s32, char *, u8 *, s32);
 extern u8 func_088D6A1C(char *, u8);
 extern u8 func_088D6AC8(char *, s32);
 extern u8 func_088D6A54(char *, u8);
-extern s32 func_088568AC(char *, u16);
+extern s32 func_088568AC(Unk089CC438 *, u16);
 extern u16 func_0885BD0C(s32, u16);
 
 s8 func_0885BE08(s32 arg0, u8 *arg1, s32 arg2) {
@@ -72,7 +72,7 @@ s8 func_0885BE08(s32 arg0, u8 *arg1, s32 arg2) {
     }
     if (arg2 == 0) {
         for (i = 0; i < 5; i++) {
-            if (func_088568AC((char *)D_089CC438, D_089A5B60[i]) == 0) {
+            if (func_088568AC(D_089CC438, D_089A5B60[i]) == 0) {
                 break;
             }
         }
@@ -81,7 +81,7 @@ s8 func_0885BE08(s32 arg0, u8 *arg1, s32 arg2) {
     if (arg2 == 1) {
         for (i = 0; i < 5; i++) {
             found = 0;
-            if (func_088568AC((char *)D_089CC438, D_089A5B60[i]) != 0) {
+            if (func_088568AC(D_089CC438, D_089A5B60[i]) != 0) {
                 found = 1;
             }
             if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 1) {

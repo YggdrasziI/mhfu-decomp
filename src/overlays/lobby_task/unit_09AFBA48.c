@@ -1,7 +1,7 @@
 /* unit_09AFBA48: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AFBA48_lobby_task.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -40,8 +40,8 @@ typedef struct Obj {
     f32 mtx[16];
 } Obj;
 
-extern char *D_089CC438;
-extern f32 func_088526B4(char *);
+extern Unk089CC438 *D_089CC438;
+extern f32 func_088526B4(Unk089CC438 *);
 extern f32 func_09AFBC80_lobby_task(void *, f32, f32, f32);
 
 #define SPIN() (6.2831855f * ((0.5f + 0.5f * func_088526B4(D_089CC438)) / 360.0f))

@@ -12,8 +12,8 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern Unk089CC438 *D_089CC438;
-extern void func_0884FAFC(char *, s32);
-extern void func_08855F98(char *);
+extern void func_0884FAFC(Unk089CC438 *, s32);
+extern void func_08855F98(Unk089CC438 *);
 extern void func_09C28DB8_game_sub(char *);
 extern void func_09C2AC10_game_sub(char *);
 
@@ -50,11 +50,11 @@ static inline s32 id_in_list(u16 id)
 
 void func_09C28BE8_game_sub(char *a0)
 {
-    func_0884FAFC((char *)D_089CC438, 0x40);
-    func_0884FAFC((char *)D_089CC438, 0x41);
-    func_0884FAFC((char *)D_089CC438, 0x61);
-    func_0884FAFC((char *)D_089CC438, 0x3D);
-    func_08855F98((char *)D_089CC438);
+    func_0884FAFC(D_089CC438, 0x40);
+    func_0884FAFC(D_089CC438, 0x41);
+    func_0884FAFC(D_089CC438, 0x61);
+    func_0884FAFC(D_089CC438, 0x3D);
+    func_08855F98(D_089CC438);
     func_09C28DB8_game_sub(a0);
     if (!(u8)id_in_list(D_089CC438->unk6AF12)) {
         func_09C2AC10_game_sub(a0);

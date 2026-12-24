@@ -14,7 +14,7 @@ extern s32 D_09B08660_lobby_task[3];
 extern s32 D_09B0866C_lobby_task[3];
 extern s32 D_09B08678_lobby_task;
 extern s32 D_09B0867C_lobby_task;
-extern s32 func_08858184(s32, s32);
+extern s32 func_08858184(Unk089CC438 *, s32);
 extern u8 func_08864348(char *, s32, f32);
 extern u8 func_08865BAC(char *);
 extern s32 func_08866284(char *);
@@ -35,9 +35,9 @@ void func_09ABE560_lobby_task(char *o, s32 a1, f32 frame) {
                 kind = D_09B0867C_lobby_task;
             }
         } else if (*(u8 *)(rec + 0x2C) == 1) {
-            kind = D_09B08660_lobby_task[func_08858184((s32)(char *)D_089CC438, (s32)rec)];
+            kind = D_09B08660_lobby_task[func_08858184((Unk089CC438 *)((char *)D_089CC438), (s32)rec)];
         } else {
-            kind = D_09B0866C_lobby_task[func_08858184((s32)(char *)D_089CC438, (s32)rec)];
+            kind = D_09B0866C_lobby_task[func_08858184((Unk089CC438 *)((char *)D_089CC438), (s32)rec)];
         }
         func_09ABE400_lobby_task(o);
         id = func_09ABE8F0_lobby_task(o, a1);

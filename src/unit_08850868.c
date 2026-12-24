@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between two functions still in assembly.
  * Its jump table (0x0893138C-0x089313A8) is linked from this unit.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -20,8 +21,8 @@ typedef struct {
     u16 unk4020[6];
 } T;
 
-s32 func_08850868(char *arg0, u16 arg1) {
-    T *p = (T *) (arg0 + 0x4A0);
+s32 func_08850868(Unk089CC438 *arg0, u16 arg1) {
+    T *p = (T *) ((char *)arg0 + 0x4A0);
 
     if (p->unkA8[arg1].unk0 == 0) {
         return 0;

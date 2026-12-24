@@ -1,6 +1,7 @@
 /* unit_09C3E2D0: 0x09C3E2D0-0x09C3E594, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C3E2D0_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09C3E2D0_game_sub: segment against the triangles of the grid cells
  * of an area, keeps the last hit point (VFPU code in asm blocks). Names
@@ -41,7 +42,7 @@ typedef struct Obj {
     u8 y1;
 } Obj;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 extern u8 func_09C3A458_game_sub(Obj *o, Vec *pos);
 extern u8 func_09C41458_game_sub(Obj *o, Vec *v, Vec *a, f32 r);
@@ -87,7 +88,7 @@ s32 func_09C3E2D0_game_sub(Obj *o, Vec *a, Vec *b, Vec *out, u16 flags) {
         vec_copy(out, b);
         return 1;
     }
-    if ((s32)((*(u32 *)(D_089CC438 + 0x6AF14) & 2) != 0) == 1) {
+    if ((s32)((D_089CC438->unk6AF14 & 2) != 0) == 1) {
         flags |= 0x4000;
     }
     func_09C41458_game_sub(o, a, b, 0.0f);

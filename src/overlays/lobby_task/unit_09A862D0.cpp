@@ -79,7 +79,7 @@ extern Menu *D_09B22D70_lobby_task;
 extern u16 D_09B052F8_lobby_task;
 
 extern void *memset(void *, int, u32);
-extern u16 func_0884FB6C(char *);
+extern u16 func_0884FB6C(Unk089CC438 *);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_08898694(s32, s32, s32);
 extern s32 func_08898898(s32, s32);
@@ -300,7 +300,7 @@ void func_09A862D0_lobby_task(Obj *o) {
         if (m->unk34 >= 0) {
             m->unk34++;
         }
-        if (func_0884FB6C((char *)D_089CC438) & 0x6000) {
+        if (func_0884FB6C(D_089CC438) & 0x6000) {
             m->unk34 = -1;
         }
         if (D_089CC434->v38() == 0) {
@@ -485,7 +485,7 @@ void func_09A862D0_lobby_task(Obj *o) {
                 o->step = 0xE;
                 func_09A7BA50_lobby_task(m, 3);
             }
-        } else if (func_0884FB6C((char *)D_089CC438) & 0x8000) {
+        } else if (func_0884FB6C(D_089CC438) & 0x8000) {
             o->unk6A++;
             if (o->unk6A >= 3) {
                 o->unk6A = 0;
@@ -576,7 +576,7 @@ void func_09A862D0_lobby_task(Obj *o) {
         break;
     }
     case 0x18:
-        if (func_0884FB6C((char *)D_089CC438) & 0x4000) {
+        if (func_0884FB6C(D_089CC438) & 0x4000) {
             func_09C2B998(D_09CFBC28);
             func_09A7BA50_lobby_task(m, 6);
             o->step = 3;

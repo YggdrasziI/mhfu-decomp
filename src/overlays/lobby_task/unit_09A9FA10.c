@@ -1,6 +1,7 @@
 /* unit_09A9FA10: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A9FA10_lobby_task.
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -10,7 +11,7 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09B22D70_lobby_task;
 extern u16 D_09B054F8_lobby_task;
 extern u16 D_09B054FA_lobby_task;
@@ -19,7 +20,7 @@ extern char D_09B063F8_lobby_task[];
 
 extern int sprintf(char *, char *, ...);
 extern u8 func_08830850(char *, char *);
-extern char *func_08851528(char *, u16);
+extern char *func_08851528(Unk089CC438 *, u16);
 extern char *func_09A7B790_lobby_task(char *, u16);
 
 void func_09A9FA10_lobby_task(char *arg0, u16 arg1) {

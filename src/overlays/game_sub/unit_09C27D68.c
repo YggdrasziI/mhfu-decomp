@@ -1,6 +1,7 @@
 /* unit_09C27D68: 0x09C27D68-0x09C27E38, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C27D68_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09C27D68_game_sub: clears the halfword at +0x10 of each of the
  * thirteen 0x70-byte records at D_089CC438 + 0x69BEC. */
@@ -21,7 +22,7 @@ typedef struct {
     Rec ent[13];
 } Block;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 static inline void clear_entry(Block *b, u32 i)
 {

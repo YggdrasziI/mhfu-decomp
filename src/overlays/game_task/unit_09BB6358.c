@@ -1,6 +1,7 @@
 /* unit_09BB6358: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BB6358_game_task.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -13,7 +14,7 @@ typedef float f32;
 #define U16(p, o) (*(u16 *)((p) + (o)))
 #define F32(p, o) (*(f32 *)((p) + (o)))
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s16 D_0899D1A0[][12];
 extern void func_088D5C74(char *, s32, s32, s32);
 extern void func_09A6F4C0_game_task(char *, s32, s16, s16);

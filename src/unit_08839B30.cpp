@@ -30,7 +30,7 @@ extern void func_088BA760(char *, s32, s32);
 extern void func_088BFBEC(char *);
 extern s32 func_088BFCF0(char *);
 extern void func_088BA860(char *);
-extern char *func_08851680(char *, u16);
+extern char *func_08851680(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
 extern void func_088BFEF8(char *, char *);
 extern void func_08880760(s32, s32);
@@ -129,10 +129,10 @@ s32 func_08839B30(char *arg0, s32 arg1) {
             msg = 0x40;
         }
         if (sel != 0) {
-            char *a = func_08851680((char *)D_089CC438, msg);
-            sprintf(D_089CBBF0, a, func_08851680((char *)D_089CC438, sel));
+            char *a = func_08851680(D_089CC438, msg);
+            sprintf(D_089CBBF0, a, func_08851680(D_089CC438, sel));
         } else {
-            sprintf(D_089CBBF0, func_08851680((char *)D_089CC438, msg), &D_0893B398);
+            sprintf(D_089CBBF0, func_08851680(D_089CC438, msg), &D_0893B398);
         }
         func_088BFEF8(D_09A44C60, D_089CBBF0);
         *(u8 *)(D_08A62C64 + 0x17) = 1;

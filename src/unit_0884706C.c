@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_0884706C: counts the slots among 24 whose entry has a positive
  * count, a non-zero id and a func_0885C580 record whose byte 0x1 is 1. */
@@ -16,9 +17,9 @@ typedef struct {
     /* 0x2 */ s16 count;
 } Pair;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C50;
-extern Pair *func_08856884(char *, s32);
+extern Pair *func_08856884(Unk089CC438 *, s32);
 extern u8 *func_0885C580(char *, s32);
 
 s16 func_0884706C(char *arg0) {

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_088180CC: dispatch on the two state bytes at 0x57E / 0x57F. */
 
@@ -21,7 +22,7 @@ typedef struct Box {
     u8 unk1C[0xC];
 } Box;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern u16 D_089AD118;
 extern char D_0893AFB4;
@@ -31,12 +32,12 @@ extern void func_0882FA24(Box *, char *, char *, s16, s16);
 extern void func_0882F9A8(char *, char *, char *, s32, s32, s32);
 extern void func_0881A30C(char *);
 extern void func_08819E10(char *);
-extern char *func_08857C38(char *);
+extern char *func_08857C38(Unk089CC438 *);
 extern void func_08833290(char *, u16, s32, s32, s32);
 extern void func_08890E38(char *, s8);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_0882DCB0(char *, u16, u16, u16, u16, u8, s32);
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_08891474(char *, s16, s16, char *, ...);
 
 void func_088180CC(char *arg0) {

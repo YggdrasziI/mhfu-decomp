@@ -64,7 +64,7 @@ extern char D_08A5C440[];
 
 extern void *memset(void *, int, unsigned int);
 extern void *memcpy(void *, const void *, unsigned int);
-extern u16 func_0884FB6C(char *);
+extern u16 func_0884FB6C(Unk089CC438 *);
 extern char *func_088DCEBC(s32, s32);
 extern s32 func_088DA1B0(char *);
 extern s32 func_08898898(s32, s32);
@@ -136,7 +136,7 @@ void func_09A8E188_lobby_task(Obj *self) {
     s32 i;
 
     list = (List *)(D_09B22D70_lobby_task + 0x2C);
-    key = func_0884FB6C((char *)D_089CC438);
+    key = func_0884FB6C(D_089CC438);
     player = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     switch (self->step) {
     case 0:

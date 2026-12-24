@@ -1,7 +1,7 @@
 /* unit_09AE9BD8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE9BD8_lobby_task.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -47,7 +47,7 @@ typedef struct {
 } Box;
 
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C54;
 extern char *D_08A631A8;
 extern char *D_09B22D70_lobby_task;
@@ -86,7 +86,7 @@ extern int sprintf(char *, char *, ...);
 extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
 extern void func_0882FB38(char *, Box *, u16, u16, s32, s32);
 extern void func_08831338(char *, s32, s32, s32, s32, s32, s32, s32, u8);
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern char *func_0885C968(char *, u8, u16);
 extern void func_08890E38(char *, s8);
 extern void func_088920A8(char *, s16, s16, char *, ...);
@@ -97,7 +97,7 @@ extern u8 func_09AEC400_lobby_task(char *, u16 *, s32);
 void func_09AE9BD8_lobby_task(char *self, u16 *slots, s32 page, s32 sel, s32 count, s32 flags) {
     Box box;
     char buf[0x40];
-    Chest *chest = (Chest *)(D_089CC438 + 0x4A0);
+    Chest *chest = (Chest *)((char *)D_089CC438 + 0x4A0);
     s32 color;
     char *fmt;
     s32 dim;

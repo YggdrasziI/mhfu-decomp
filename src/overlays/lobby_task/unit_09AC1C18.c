@@ -191,8 +191,8 @@ extern char *D_09B22D70_lobby_task;
 extern char *D_09CFB898;
 extern char *D_09D19760;
 
-extern f32 func_088526B4(char *);
-extern f32 func_088526F8(char *);
+extern f32 func_088526B4(Unk089CC438 *);
+extern f32 func_088526F8(Unk089CC438 *);
 extern u8 func_08864348(char *, s32, f32);
 extern u8 func_08864408(char *, s32, f32);
 extern void func_08865A64(char *, s32);
@@ -569,9 +569,9 @@ void func_09AC1C18_lobby_task(char *p) {
                         vec_copy(&D_09B087C0_lobby_task, &off);
                         vec_rot_y(&off, ANG(S32(p, 0x1F4)));
                         vec_add(&pos, &off);
-                        pos.x += 15.0f * func_088526F8((char *)D_089CC438);
+                        pos.x += 15.0f * func_088526F8(D_089CC438);
                         vec_set(&ang, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
-                        s = 0.8f + 0.4f * func_088526B4((char *)D_089CC438);
+                        s = 0.8f + 0.4f * func_088526B4(D_089CC438);
                         vec_set(&scl, s, s, 1.0f, 0.0f);
                         func_09CAE3D0(0x210D, D_09D19760 + 0x19040, D_09D19760 + 0x19460, 0x23, 0xA, &pos, &ang, &scl,
                                       D_09B087D0_lobby_task, D_09B08818_lobby_task);

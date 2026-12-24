@@ -1,6 +1,7 @@
 /* unit_09AA0268: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA0268_lobby_task.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -62,16 +63,16 @@ typedef struct {
     u16 unk4[4];
 } Rec; /* 0xC */
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C54;
 extern char *D_09B22D70_lobby_task;
 extern u16 D_09B04E6A_lobby_task;
 
 extern void *memset(void *, int, unsigned int);
 extern s32 func_08850704(char *, s32);
-extern u8 func_08850C9C(char *, s32);
-extern s16 func_08850E58(char *);
-extern s16 func_08850EC4(char *);
+extern u8 func_08850C9C(Unk089CC438 *, s32);
+extern s16 func_08850E58(Unk089CC438 *);
+extern s16 func_08850EC4(Unk089CC438 *);
 extern char *func_0885C968(s32, u8, u16);
 extern char *func_0885DD38(s32, Rec *);
 extern char *func_09A7B790_lobby_task(char *, u16);
@@ -81,7 +82,7 @@ void func_09AA0268_lobby_task(Menu *arg0, s32 arg1) {
     s16 n = func_08850EC4(D_089CC438);
     s32 i;
     Entry *e = arg0->unk6C;
-    Rec *rec = (Rec *)(D_089CC438 + 0x548);
+    Rec *rec = (Rec *)((char *)D_089CC438 + 0x548);
 
     arg0->unk8 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04E6A_lobby_task);
     if (arg1 == 0) {
@@ -91,7 +92,7 @@ void func_09AA0268_lobby_task(Menu *arg0, s32 arg1) {
     }
     memset(arg0->unk6C, 0, sizeof(arg0->unk6C));
     for (i = 0; i < n; i++, rec++, e++) {
-        if ((u8)func_08850704(D_089CC438, i) == 1) {
+        if ((u8)func_08850704((char *)D_089CC438, i) == 1) {
             e->state = 2;
             e->kind = 0;
             e->id = 0;

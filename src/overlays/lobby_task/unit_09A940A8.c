@@ -1,6 +1,7 @@
 /* unit_09A940A8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A940A8_lobby_task.
  */
+#include "unk_game.h"
 
 /* Builds the message text: the '#' of the text is replaced by the name of the selected item. */
 
@@ -17,7 +18,7 @@ typedef struct Ent {
     /* 0x4 */ u16 unk4;
 } Ent;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern char *D_09B22D70_lobby_task;
 extern char D_09B23950_lobby_task[];
@@ -29,7 +30,7 @@ extern s32 func_09A9F480_lobby_task(char *, u16);
 extern int strcpy(char *, char *);
 extern int strcat(char *, char *);
 extern char *strrchr(char *, s32);
-extern char *func_08851528(char *, u16);
+extern char *func_08851528(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
 extern s32 func_0883095C(char *, char *, s32, s32, s32);
 

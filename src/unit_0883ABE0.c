@@ -23,7 +23,7 @@ typedef struct { u16 a; s16 b; } E;
 extern E *func_0889D7E8(s32, char *);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_0885AF28(s32, u16);
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern u8 func_088307BC(char *, char *);
 extern u8 func_08830728(char *, s8, s16, s16);
 extern void func_0889D8A8(s32, char *, s32, s32);
@@ -44,7 +44,7 @@ void func_0883ABE0(char *p, char *q) {
     }
     r = func_0885AF28(D_08A62C50, e->a);
     if (r <= 0) {
-        func_088307BC(D_089CBBEC, func_0885151C((char *)D_089CC438, D_089ACA8C));
+        func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089ACA8C));
         func_08883988(D_08A62D8C, 0, 0x15, 0, 0, 0, 0, 0, 0);
         w = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
         *(u8 *)(w + 0x62C) = 0x5A;

@@ -5,7 +5,7 @@
  * Optimized for speed: loops unrolled by 8, divisions by a constant are
  * multiplications.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -31,7 +31,7 @@ typedef struct {
 } Glob;
 
 extern char *D_08A62C7C;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u16 D_089A872C[];
 extern u8 D_089A8708[10][3];
 extern u8 D_089A8709[10][3];
@@ -41,7 +41,7 @@ extern u8 D_089A8729;
 extern u8 D_089A872A;
 extern Item18 D_0899D198[];
 
-extern Slot *func_08856884(char *, s32);
+extern Slot *func_08856884(Unk089CC438 *, s32);
 extern s32 func_0886A35C(char *, s32);
 extern s32 func_0886A30C(char *, s32);
 extern s32 func_0887E320(char *);

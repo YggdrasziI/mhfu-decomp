@@ -11,13 +11,13 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
-extern char *func_08857C38(char *arg0);
+extern char *func_08857C38(Unk089CC438 *arg0);
 
 s32 func_08873488(char *arg0) {
     s32 flags;
     s32 kind;
 
-    if (func_08857C38((char *)D_089CC438) != 0) {
+    if (func_08857C38(D_089CC438) != 0) {
         if ((bool) (*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) == 0) {
             if (!(D_089CC438->unk480 != 0 ||
                   ((flags = *(s32 *)(arg0 + 0x28)) & 0x10) ||

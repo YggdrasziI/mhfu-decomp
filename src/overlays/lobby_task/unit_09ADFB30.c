@@ -1,6 +1,7 @@
 /* unit_09ADFB30: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ADFB30_lobby_task.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -57,7 +58,7 @@ typedef struct {
 } Menu;
 
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern s32 D_08A62D8C;
 extern char *D_08A62C54;
@@ -67,7 +68,7 @@ extern char *D_09B23698_lobby_task;
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern char *func_0885CA50(char *, Equip *);
 extern u8 func_088303E8(char *, Equip *, s32, Equip *);
-extern s32 func_08850868(char *, u16);
+extern s32 func_08850868(Unk089CC438 *, u16);
 extern s32 func_09A7C9A8_lobby_task(char *);
 extern void func_09AA1438_lobby_task(char *);
 extern void func_09AA15E8_lobby_task(char *);
@@ -78,7 +79,7 @@ extern s32 func_09AE9B50_lobby_task(Menu *, s32);
 extern u16 func_09AEC4B0_lobby_task(Menu *, u16, u8);
 
 u16 func_09ADFB30_lobby_task(Menu *p, u16 pad) {
-    char *g = D_089CC438 + 0x4A0;
+    char *g = (char *)D_089CC438 + 0x4A0;
     u8 ok;
     u16 old;
     u16 id;

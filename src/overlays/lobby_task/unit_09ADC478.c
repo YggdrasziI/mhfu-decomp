@@ -23,7 +23,7 @@ extern Entry *D_09B0AD68_lobby_task[];
 extern char *D_09B22D70_lobby_task;
 extern u8 *D_09B23B20_lobby_task;
 
-extern u8 func_0884FB38(char *, s32);
+extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern u16 func_088C722C(s32, s32, u16);
 extern u8 func_09A794C8_lobby_task(char *);
 
@@ -42,7 +42,7 @@ u8 func_09ADC478_lobby_task(char *arg0, s32 arg1, u16 arg2) {
     if (tbl != 0) {
         switch (tbl[arg1].kind) {
         case 5:
-            if (func_0884FB38((char *)D_089CC438, 7) == 1 || func_0884FB38((char *)D_089CC438, 0x5D) == 1) {
+            if (func_0884FB38(D_089CC438, 7) == 1 || func_0884FB38(D_089CC438, 0x5D) == 1) {
                 return 1;
             }
             return 0;
@@ -52,7 +52,7 @@ u8 func_09ADC478_lobby_task(char *arg0, s32 arg1, u16 arg2) {
                 return 0;
             case 0x8B:
                 *D_09B23B20_lobby_task = 0xFF;
-                return func_0884FB38((char *)D_089CC438, 0x30) == 1;
+                return func_0884FB38(D_089CC438, 0x30) == 1;
             case 0xD:
                 return 0;
             }
@@ -115,7 +115,7 @@ u8 func_09ADC478_lobby_task(char *arg0, s32 arg1, u16 arg2) {
             case 5:
                 if (*(u8 *)(D_09CFBBF0 + 5) == 0) {
                     if (D_089CC438->unk6A23E & 8) {
-                        return eq(func_0884FB38((char *)D_089CC438, 0x3F), 0);
+                        return eq(func_0884FB38(D_089CC438, 0x3F), 0);
                     }
                     return 0;
                 }
@@ -130,7 +130,7 @@ u8 func_09ADC478_lobby_task(char *arg0, s32 arg1, u16 arg2) {
         case 0x1D:
             switch (arg2) {
             case 0x8B:
-                if (func_0884FB38((char *)D_089CC438, 0x1D) == 1) {
+                if (func_0884FB38(D_089CC438, 0x1D) == 1) {
                     if (*(u8 *)(D_09B22D70_lobby_task + 0x1C) == 2) {
                         return 1;
                     }
@@ -141,7 +141,7 @@ u8 func_09ADC478_lobby_task(char *arg0, s32 arg1, u16 arg2) {
                 }
                 return 0;
             case 0x42:
-                if (func_0884FB38((char *)D_089CC438, 0x1D) == 1) {
+                if (func_0884FB38(D_089CC438, 0x1D) == 1) {
                     if (*(u8 *)(D_09B22D70_lobby_task + 0x1C) != 1) {
                         return 1;
                     }

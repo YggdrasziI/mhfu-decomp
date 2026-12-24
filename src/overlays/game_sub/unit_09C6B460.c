@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C6B460_game_sub.
  */
+#include "unk_game.h"
 #include "unk_objects.h"
 
 /* func_09C6B460_game_sub (game_sub.ovl, ULES01213): creates an effect object
@@ -61,7 +62,7 @@ typedef struct {
 } List;
 
 extern char *D_09D19760_game_sub;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 extern u8 func_08865BAC(void *);
 extern Obj *func_09C2E478_game_sub(char *);
@@ -219,7 +220,7 @@ void func_09C6B460_game_sub(UnkObj_A *owner, s32 kind) {
     Obj *o;
     char *w;
     char *m;
-    char *g;
+    Unk089CC438 *g;
     u8 k;
 
     if (owner == 0) {
@@ -261,8 +262,8 @@ void func_09C6B460_game_sub(UnkObj_A *owner, s32 kind) {
         o->flags |= 4;
         o->b40 = *(u16 *)(o->owner + 0x1E6);
         g = D_089CC438;
-        if ((s32)(owner->unk1E6 == *(u8 *)(g + 0x28)) == 1) {
-            (*(u8 *)(g + 0x38D))++;
+        if ((s32)(owner->unk1E6 == g->unk28) == 1) {
+            g->unk38D++;
         }
         break;
     case 4:

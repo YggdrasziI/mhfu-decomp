@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09B856F0_game_task.
  * Owns the jump table 0x09C10388 (7 words, then one zero word).
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed int s32;
@@ -53,7 +54,7 @@ typedef struct Part {
 extern "C" {
 
 extern u32 *D_089CC000;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern VObj **D_09A4F060;
 extern char *D_09D19760;
 extern void func_0886171C(char *, s32, char *, s32);
@@ -90,7 +91,7 @@ static inline u16 cur_id(char *g) {
 }
 
 static inline u8 is_local(Obj *o) {
-    return o->id == cur_id(D_089CC438);
+    return o->id == cur_id((char *)D_089CC438);
 }
 
 static inline void ge_cmd(u32 w) {

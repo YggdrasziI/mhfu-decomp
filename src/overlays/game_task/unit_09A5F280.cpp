@@ -55,18 +55,18 @@ extern void func_08866C04(char *, s32, s32);
 extern void func_0886691C(char *, s32 *);
 extern void func_088C31D0(char *);
 extern void func_09B62A80_game_task(char *);
-extern void func_088520C8(char *);
+extern void func_088520C8(Unk089CC438 *);
 extern void func_0884D754(char *, s16, s8, s32);
 extern void func_088AB068(char *, char *);
 extern void func_088DAFC8(char *);
 extern void func_088698B8(char *);
-extern void func_08856550(char *);
+extern void func_08856550(Unk089CC438 *);
 
 void func_09A5F280_game_task(char *arg0) {
     s32 i;
     s32 j;
     Sub *s;
-    char *g;
+    Unk089CC438 *g;
 
     *(s32 *)(arg0 + 0x30) = 0;
     *(u16 *)(arg0 + 0x3C) = 0xFFFF;
@@ -87,7 +87,7 @@ void func_09A5F280_game_task(char *arg0) {
     func_0886691C(D_08A62C5C, D_09BB7180_game_task);
     func_088C31D0(D_09A4F060);
     func_09B62A80_game_task(D_09C18FD0_game_task);
-    func_088520C8((char *)D_089CC438);
+    func_088520C8(D_089CC438);
     if ((s32)((D_089CC438->unk6AF14 & 8) != 0) == 0) {
         func_0884D754(D_089CC01C, 1, 0, 0);
     }
@@ -106,15 +106,15 @@ void func_09A5F280_game_task(char *arg0) {
         *(u8 *)(D_09A1DAEC + 0x176) = 1;
     }
     func_088DAFC8(D_09A4F0C4);
-    g = (char *)D_089CC438;
-    *(s32 *)(g + 0x6AF14) &= ~1;
-    *(s32 *)(g + 0x6AF14) |= 0x200;
+    g = D_089CC438;
+    g->unk6AF14 &= ~1;
+    g->unk6AF14 |= 0x200;
     func_088698B8(D_08A62C7C);
     *(s32 *)(arg0 + 0x54) = 0;
     D_089CC438->unk419 = 0;
     D_089CC438->unk418 = 0;
     *(u8 *)((char *)D_089CC438 + 0x38F) = 0;
-    func_08856550((char *)D_089CC438);
+    func_08856550(D_089CC438);
     PMF pm = &C::func_09A5F768_game_task;
     if (pm) {
         *(PMF *)(arg0 + 0x4) = pm;

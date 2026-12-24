@@ -44,7 +44,7 @@ extern char D_0893AF8C;
 extern u16 D_089B54E0[];
 
 extern void func_0883488C(char *arg0, s32 arg1);
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
 extern void func_0882FA24(Box *, char *, char *, s16, s16);
 extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
@@ -52,7 +52,7 @@ extern void func_0882FB38(char *, Box *, u16, u16, s32, s32);
 extern s32 func_088239FC(char *);
 extern s32 func_0882A864(char *, s32);
 extern u8 func_09A6E5A8(char *);
-extern u8 func_0884FA5C(char *, s32);
+extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern char *func_09A63198(s32, u16);
 extern void func_088915B0(char *, s32, s16, s8, char *, ...);
 
@@ -73,7 +73,7 @@ void func_08818C94(char *arg0, s32 arg1) {
     }
     q = *(u8 *)(arg0 + 0x57D) / 6;
     first = (s16) (q * 6);
-    sprintf(text, &D_0893854C, func_0885151C((char *)D_089CC438, D_089AC850));
+    sprintf(text, &D_0893854C, func_0885151C(D_089CC438, D_089AC850));
     func_0882FA24(&box, &D_0893AF8C, text, 0, 0);
     if ((s8) arg1 != 0) {
         box.color = 0x80808080;
@@ -99,7 +99,7 @@ void func_08818C94(char *arg0, s32 arg1) {
         if ((bool) (D_089CC438->unk6AF14 & 0x100) == 0) {
             marks[4] = 10;
         }
-        if ((u8) func_0884FA5C((char *)D_089CC438, 0) == 1) {
+        if ((u8) func_0884FA5C(D_089CC438, 0) == 1) {
             marks[5] = 10;
             marks[4] = 10;
         }
@@ -107,7 +107,7 @@ void func_08818C94(char *arg0, s32 arg1) {
             marks[5] = 10;
         }
     } else {
-        if ((u8) func_0884FA5C((char *)D_089CC438, 0) == 1) {
+        if ((u8) func_0884FA5C(D_089CC438, 0) == 1) {
             marks[4] = 10;
         }
         marks[5] = 10;

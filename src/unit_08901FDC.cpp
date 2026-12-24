@@ -5,7 +5,7 @@
  * slot `to`, shifting the records in between, together with the 0x28-byte
  * header (+0x687D0) and the word (+0x6A384) of each record.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -63,11 +63,11 @@ typedef struct {
     /* 0x26 */ s8 unk26;
 } Header; /* 0x28 */
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
-#define REC(i) (*(Record *) (D_089CC438 + (i) * 0x1078 + 0x4A58))
-#define HDR(i) (*(Header *) (D_089CC438 + (i) * 0x28 + 0x687D0))
-#define WORD(i) (((s32 *) (D_089CC438 + 0x6A384))[i])
+#define REC(i) (*(Record *) ((char *)D_089CC438 + (i) * 0x1078 + 0x4A58))
+#define HDR(i) (*(Header *) ((char *)D_089CC438 + (i) * 0x28 + 0x687D0))
+#define WORD(i) (((s32 *) ((char *)D_089CC438 + 0x6A384))[i])
 
 void func_08901FDC(void *arg0, u32 from, u32 to) {
     Record rec;
@@ -84,14 +84,14 @@ void func_08901FDC(void *arg0, u32 from, u32 to) {
         for (; from != to; from--) {
             REC(from) = REC(from - 1);
             HDR(from) = HDR(from - 1);
-            WORD(from) = *(s32 *) (D_089CC438 + from * 4 + 0x6A380);
+            WORD(from) = *(s32 *) ((char *)D_089CC438 + from * 4 + 0x6A380);
         }
     } else {
         to--;
         for (; from != to; from++) {
             REC(from) = REC(from + 1);
             HDR(from) = HDR(from + 1);
-            WORD(from) = *(s32 *) (D_089CC438 + from * 4 + 0x6A388);
+            WORD(from) = *(s32 *) ((char *)D_089CC438 + from * 4 + 0x6A388);
         }
     }
     REC(to) = rec;

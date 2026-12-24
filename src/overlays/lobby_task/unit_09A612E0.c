@@ -1,6 +1,7 @@
 /* unit_09A612E0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A612E0_lobby_task.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef short s16;
@@ -8,11 +9,11 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 
 extern char *D_089CC01C;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09B22D70_lobby_task;
 extern char *D_09B23A98_lobby_task;
 
-extern u8 func_0884FB38(char *, s32);
+extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern char *func_09ADC438_lobby_task(char *, u8);
 extern u8 func_08865CB8(char *, s32, s32);
 extern void func_0884D790(char *, s16, s32);
@@ -41,15 +42,15 @@ s32 func_09A612E0_lobby_task(char *arg0) {
             n++;
         }
     }
-    if (flag(D_089CC438, 0x100) == 1) {
+    if (flag((char *)D_089CC438, 0x100) == 1) {
         ((u8 *)(arg0 + 0x40))[n] = 4;
         n++;
     }
-    if (flag(D_089CC438, 0x80) == 1) {
+    if (flag((char *)D_089CC438, 0x80) == 1) {
         ((u8 *)(arg0 + 0x40))[n] = 5;
         n++;
     }
-    if (flag(D_089CC438, 0x2000) == 1) {
+    if (flag((char *)D_089CC438, 0x2000) == 1) {
         ((u8 *)(arg0 + 0x40))[n] = 7;
         n++;
     }

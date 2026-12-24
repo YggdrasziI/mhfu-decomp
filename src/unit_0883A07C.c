@@ -111,7 +111,7 @@ extern int sprintf(char *, char *, ...);
 extern void func_0882FA24(Box *, char *, char *, s16, s16);
 extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
 extern void func_0882FB38(char *, Box *, u16, u16, s32, s32);
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_0882FC50(char *, char *, char *, s32);
 extern void func_08890E38(char *, s8);
 extern void func_08890DFC(char *, s16, s16);
@@ -156,7 +156,7 @@ void func_0883A07C(char *arg0, s32 arg1, char *arg2) {
     }
     func_0882F580(arg0, &box, text, -1, 0xFF, 1);
     func_0882FB38(arg0, &box, arg1, 2, 0, 0);
-    func_0882FC50(arg0, &D_0893B3B0, func_0885151C((char *)D_089CC438, D_089AC8C4[arg1]), 0xFF);
+    func_0882FC50(arg0, &D_0893B3B0, func_0885151C(D_089CC438, D_089AC8C4[arg1]), 0xFF);
     switch (arg1) {
     case 0:
         func_08890E38(D_08A631A8, 0);
@@ -171,7 +171,7 @@ void func_0883A07C(char *arg0, s32 arg1, char *arg2) {
         break;
     case 1:
         func_08831338(arg0, set->main.b, set->main.c, D_0893B3C4[0], D_0893B3C4[1], D_0893B3C8, D_0893B3C8, 0xFF, 0);
-        func_088920A8(D_08A631A8, (s16)D_0893B3C4[0] + D_0893B3CC, (s16)D_0893B3C4[1] + D_0893B3CE, func_0885151C((char *)D_089CC438, D_089AC8E0),
+        func_088920A8(D_08A631A8, (s16)D_0893B3C4[0] + D_0893B3CC, (s16)D_0893B3C4[1] + D_0893B3CE, func_0885151C(D_089CC438, D_089AC8E0),
                       func_0885C968(D_08A62C54, set->main.b, set->main.c));
         for (i = 0; i < 5; i++) {
             k = D_0893AEB8[i];
@@ -179,7 +179,7 @@ void func_0883A07C(char *arg0, s32 arg1, char *arg2) {
             func_08831338(arg0, k, set->sub[k].c, (u16)x, D_0893B3CA * (i + 1) + (s16)D_0893B3C4[1],
                           *(u16 *)&D_0893B3C8, *(u16 *)&D_0893B3C8, 0xFF, 0);
             k = D_0893AEB8[i];
-            func_088920A8(D_08A631A8, (s16)D_0893B3C4[0] + D_0893B3CC, (s16)D_0893B3C4[1] + D_0893B3CE + D_0893B3CA * (i + 1), func_0885151C((char *)D_089CC438, D_089AC8E0),
+            func_088920A8(D_08A631A8, (s16)D_0893B3C4[0] + D_0893B3CC, (s16)D_0893B3C4[1] + D_0893B3CE + D_0893B3CA * (i + 1), func_0885151C(D_089CC438, D_089AC8E0),
                           func_0885C968(D_08A62C54, k, set->sub[k].c));
         }
         cur = (Set *)((char *)D_089CC438 + 0x4A0);

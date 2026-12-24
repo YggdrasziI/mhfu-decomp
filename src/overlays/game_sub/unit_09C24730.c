@@ -1,6 +1,7 @@
 /* unit_09C24730: 0x09C24730-0x09C253E4, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C24730_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09C24730_game_sub: draws two frames and a header (strings of
  * D_09B04DE0 / D_09B05300), then either the six entries of row +0x165 of the
@@ -62,7 +63,7 @@ typedef struct Box {
 extern char *D_08A631A0;
 extern char *D_08A631A8;
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09B22D70;
 extern u16 D_09B04DE0;
 extern u16 D_09B04DD0;
@@ -87,7 +88,7 @@ extern void func_08891474(char *, s32, s16, char *, ...);
 extern void func_0882FA24(Box *, Style *, char *, s16, s16);
 extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
 extern s32 func_09C25E70_game_sub(char *, u64);
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
 extern void func_0882E6F0(char *, u16, u16, u16, u8);
 extern void func_0882FC50(char *, char *, char *, s32);
@@ -221,7 +222,7 @@ void func_09C24730_game_sub(char *a0)
                     if (*(u8 *)(REC(a0) + 0x16) + 1 < 7) {
                         ok = 0;
                     }
-                    if (*(u32 *)(D_089CC438 + 0x6ADF8) & 0x4000000) {
+                    if (D_089CC438->unk6ADF8 & 0x4000000) {
                         ok = 1;
                     }
                 }

@@ -1,6 +1,7 @@
 /* unit_09C27610: 0x09C27610-0x09C278F0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C27610_game_sub.
  */
+#include "unk_game.h"
 
 /* unit_09C27610: overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C27610_game_sub.
@@ -16,7 +17,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned long long u64;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern s32 D_09B22D70;
 extern u16 D_09B05D00;
@@ -26,7 +27,7 @@ extern u16 D_09B05300[];
 extern u16 D_089AD120[];
 
 extern char *func_09A7B790(s32, u16);
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
 extern u8 func_08830850(char *, char *);
 
@@ -53,11 +54,11 @@ void func_09C27610_game_sub(void)
     char *b;
     u8 i;
     u8 j;
-    char *g;
+    Unk089CC438 *g;
     s32 k;
     u64 v;
 
-    rec = D_089CC438 + 0x69BEC;
+    rec = (char *)D_089CC438 + 0x69BEC;
     i = 0;
     do {
         if (((Game *)D_089CC438)->mask[i] != 0) {

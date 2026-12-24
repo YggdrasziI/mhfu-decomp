@@ -1,6 +1,7 @@
 /* unit_09A65450: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A65450_lobby_task.
  */
+#include "unk_game.h"
 
 /* Checks that the player owns at least arg1 of the points at +0x696E8. */
 
@@ -11,8 +12,8 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 u8 func_09A65450_lobby_task(char *arg0, u32 arg1) {
-    return *(u32 *)(D_089CC438 + 0x696E8) >= arg1;
+    return D_089CC438->unk696E8 >= arg1;
 }

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AAEDB8_game_task.
  */
+#include "unk_game.h"
 
 /* func_09AAEDB8_game_task: when bit 1 of +0x48 is set, sets the pointer to
  * member at +0x4C ({0, 0x24, 0} = &C::v7, unit's .data at 0x09BB82D0).
@@ -66,7 +67,7 @@ typedef struct Ent {
 extern "C" {
 
 extern char *D_08A631A0;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09D19760;
 extern Ent D_09BB8168_game_task[];
 extern char D_09BB8038_game_task[];
@@ -76,7 +77,7 @@ extern char D_09BB8088_game_task[];
 extern u8 func_08865BAC(Owner *);
 extern void func_08865F24(Owner *, Vec *, s16);
 extern s32 func_088900C4(char *, s32);
-extern f32 func_088526B4(char *);
+extern f32 func_088526B4(Unk089CC438 *);
 extern s32 func_09CADE18(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
 extern void func_09AAF0A0_game_task(Obj *);
 extern void func_09AAF490_game_task(Obj *);

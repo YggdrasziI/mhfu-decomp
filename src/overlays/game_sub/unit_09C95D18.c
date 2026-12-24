@@ -10,6 +10,7 @@
  * condition; atan2 and the Euler matrix sit in nested inlines (stack slots);
  * the direction vector reads tz, tx and oz into locals in that order.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -92,7 +93,7 @@ typedef struct Obj {
 } Obj;
 
 extern char *D_09D19760_game_sub;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern Rec D_09CD3438_game_sub[];
 extern u16 D_09CF2530_game_sub[];
@@ -400,7 +401,7 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
     return r;
 }
 
-#define FLAG ((s32)((*(u32 *)(D_089CC438 + 0x6AF14) & 1) != 0))
+#define FLAG ((s32)((D_089CC438->unk6AF14 & 1) != 0))
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
 static inline void mtx_rot(Mtx *m, Vec *r) {

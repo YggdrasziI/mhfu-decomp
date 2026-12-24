@@ -1,3 +1,4 @@
+#include "unk_game.h"
 #pragma optimize_for_size off
 /* unit_09D25938: module em15 (ULES01213)
  * Bounds (hypothesis): one function, func_09D25938_em15.
@@ -40,13 +41,13 @@ typedef struct Obj {
     Vec tgt; /* 0x5D0 */
 } Obj;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 extern void func_09AD8638(Obj *);
 extern u16 func_09AC8AF0(Obj *, Vec *, Vec *);
 extern void func_09AC5228(Obj *, s32, s32, s32);
 extern u8 func_08864348(f32, char *, s32);
-extern u8 func_0884FB38(char *, s32);
+extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern void func_09D1E608_em15(Obj *, u8);
 extern u8 func_09D1EB18_em15(Obj *);
 extern void func_09D1EBE8_em15(Obj *);

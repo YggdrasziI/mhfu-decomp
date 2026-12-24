@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_0881B384: draws the name text of an entry at (x, y). */
 
@@ -16,13 +17,13 @@ typedef struct {
 } Item;
 
 extern char *D_08A62C54;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern u16 D_089AC8AC[];
 extern char D_08938478[];
 
 extern u8 func_0885CD18(char *, u8, u16);
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_08891474(char *, s32, s32, char *, ...);
 
 void func_0881B384(s32 arg0, s32 x, s32 y, Item *it)

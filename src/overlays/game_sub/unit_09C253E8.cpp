@@ -1,6 +1,7 @@
 /* unit_09C253E8: 0x09C253E8-0x09C257C8, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C253E8_game_sub.
  */
+#include "unk_game.h"
 
 /* unit_09C253E8: overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C253E8_game_sub.
@@ -53,7 +54,7 @@ extern "C" {
 extern char *D_08A631A0;
 extern char *D_08A631A8;
 extern char *D_089CBBEC;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09B22D70;
 extern u16 D_09B05CFC;
 extern u16 D_09B05CFE;
@@ -75,7 +76,7 @@ extern s32 D_09CD0708_game_sub;
 extern char D_09CD0710_game_sub[];
 extern char D_09CD0718_game_sub[];
 
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern char *func_09A7B790(s32, u16);
 extern int sprintf(char *, char *, ...);
 extern void func_0882FA24(Box *, Style *, char *, s16, s16);
@@ -113,7 +114,7 @@ void func_09C253E8_game_sub(char *arg0)
     func_0882F580(D_089CBBEC, &box, buf, -1, 0xFF, 0);
     func_08890E38(D_08A631A8, 0);
     for (i = 0; i < 3; i = (u8)(i + 1)) {
-        p = slot(D_089CC438, (u8)i);
+        p = slot((char *)D_089CC438, (u8)i);
         if (*(s8 *)p & 2) {
             break;
         }
@@ -139,12 +140,12 @@ void func_09C253E8_game_sub(char *arg0)
     sel = (u8)i;
     for (j = 0; j < 3; j = (u8)(j + 1), y += box.h) {
         func_08890E38(D_08A631A8, 0);
-        if (D_089CC438[(u8)j * 0x70 + 0x69BEC] != 0) {
+        if (((char *)D_089CC438)[(u8)j * 0x70 + 0x69BEC] != 0) {
             if (sel == (u8)j) {
                 func_08890E38(D_08A631A8, 5);
             }
             func_08891474(D_08A631A8, box.x, (s16)y,
-                          func_09A7B790(D_09B22D70, D_09B05300[*(u8 *)(D_089CC438 + (u8)j * 0x70 + 0x69BED)]));
+                          func_09A7B790(D_09B22D70, D_09B05300[*(u8 *)((char *)D_089CC438 + (u8)j * 0x70 + 0x69BED)]));
         } else {
             func_08891474(D_08A631A8, box.x, (s16)y, func_0885151C(D_089CC438, D_089AC876));
         }

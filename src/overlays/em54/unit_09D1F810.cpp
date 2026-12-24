@@ -1112,7 +1112,7 @@ extern u16 D_09CE5100;
 extern u16 D_09CE52A2;
 extern u16 D_09CE5302;
 extern u16 D_09CE5318;
-extern s32 func_0884FB38(char *, s32);
+extern s32 func_0884FB38(Unk089CC438 *, s32);
 static inline s32 cur_flag(char *g) {
     if (D_09CE4808[*(s32 *)(g + 0x284)] == 0xFFFF) {
         return 0;
@@ -1143,7 +1143,7 @@ void func_09D20E40_em54(Obj_09D20E40 *p) {
     if (p->b1E8 == 0x36 || p->b1E8 == 0x3C) {
         switch (D_089CC438->unk6AF12) {
         case 0x284E:
-            if ((u8)func_0884FB38((char *)D_089CC438, 0x148) == 0) {
+            if ((u8)func_0884FB38(D_089CC438, 0x148) == 0) {
                 p->h29A = base_0x71(D_09A4F060);
                 p->pos[0] = 0x45DF5000;
                 p->pos[1] = 0x43480000;
@@ -1155,7 +1155,7 @@ void func_09D20E40_em54(Obj_09D20E40 *p) {
     } else {
         switch (D_089CC438->unk6AF12) {
         case 0x28AE:
-            if ((u8)func_0884FB38((char *)D_089CC438, 0x152) == 0) {
+            if ((u8)func_0884FB38(D_089CC438, 0x152) == 0) {
                 p->h29A = base_0x7C(D_09A4F060);
                 p->pos[0] = 0x46354000;
                 p->pos[1] = 0xC1A00000;
@@ -1164,7 +1164,7 @@ void func_09D20E40_em54(Obj_09D20E40 *p) {
             }
             break;
         case 0x290A:
-            if ((u8)func_0884FB38((char *)D_089CC438, 0x150) == 0) {
+            if ((u8)func_0884FB38(D_089CC438, 0x150) == 0) {
                 p->h29A = base_0x41(D_09A4F060);
                 p->pos[0] = 0x4611C400;
                 p->pos[1] = 0x453B8000;
@@ -1340,7 +1340,7 @@ extern void func_09AC5520(UnkObj_A *self, s32 id, s32 a2, s32 a3, s32 i);
 void func_09D21460_em54(UnkObj_A *self) {
     switch (self->unk1D5) {
     case 0:
-        (self->unk1D5)++;
+        self->unk1D5++;
         self->unk410 &= ~2;
         if (self->unk324 != 0x3E9) {
             func_09AC5520(self, 0x3E9, 10, 0, 0);
@@ -2292,7 +2292,7 @@ void func_09D22910_em54(UnkObj_A *p) {
         break;
     case 1:
         if ((u8)func_09AD9A10((char *)p, 0x40, 0) == 1) {
-            (p->unk1D5)++;
+            p->unk1D5++;
             func_09D211F8_em54((char *)p, 0, 0);
         }
         break;

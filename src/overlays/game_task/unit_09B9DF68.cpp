@@ -1,6 +1,7 @@
 /* unit_09B9DF68: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B9DF68_game_task.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -22,7 +23,7 @@ typedef void (C::*PMF)();
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09D1A060;
 extern char *D_09C18FD0_game_task;
 extern F2 D_09C0B6F8_game_task;
@@ -167,7 +168,7 @@ void func_09B9DF68_game_task(char *o) {
         *(f32 *)(o + 0xA4) += *(f32 *)(o + 0xB4);
         ground = func_09C3DA00(D_09D1A060, (Vec *)(o + 0x40));
         if (--*(s16 *)(o + 0xC2) <= 0 || *(f32 *)(o + 0x44) < ground) {
-            if (*(u16 *)(o + 0x18) == cur_id(D_089CC438)) {
+            if (*(u16 *)(o + 0x18) == cur_id((char *)D_089CC438)) {
                 func_09C752D0((Vec *)(o + 0x40), 0, 1.0f);
                 func_09B642D0_game_task(D_09C18FD0_game_task, *(char **)(o + 0x10), (Vec *)(o + 0x40), 0x37,
                                         *(u16 *)(o + 0x18), *(u8 *)(o + 0xE0));

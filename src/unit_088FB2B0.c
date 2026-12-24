@@ -16,7 +16,7 @@
  * before the y locals, and the locals are reused across loops in the
  * declaration order below (found by a scripted search).
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 #pragma opt_unroll_loops off
 
@@ -30,7 +30,7 @@ typedef unsigned short u16;
 extern char *D_089CBBEC;
 extern char *D_08A631A8;
 extern char *D_08A631A0;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_09B22D70;
 extern s32 D_089B81F8[];
 extern u16 D_09B055C2;
@@ -54,7 +54,7 @@ extern void func_08890E38(char *, s8);
 extern char *func_09A7B790(s32, u16);
 extern void func_08827918(char *, s32, s32, char *, s32, s32);
 extern void func_0882B94C(char *, u16, u16, u8, u8, u8, u8, s32);
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_08891474(char *, s16, s16, char *, ...);
 extern void func_0882B624(char *, u16, u16, u8, u8, u8, s32, s32);
 extern void func_0882BE60(char *, u16, u16, u16, u16, s32, u8, s32, s32);

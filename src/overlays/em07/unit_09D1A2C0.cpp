@@ -85,7 +85,7 @@ extern void func_0886CE10(char *, s32);
 extern void func_09ACD758(VObj *, s32, s32, s32);
 extern s32 func_09AC7908(VObj *p, s32 *out);
 extern void func_09ACC930(VObj *p);
-extern s32 func_0884FB38(char *, s32);
+extern s32 func_0884FB38(Unk089CC438 *, s32);
 extern s32 func_09AD7F00(VObj *p);
 extern s32 func_0886A30C(char *, s32);
 extern void func_08813B3C(char *, VObj *);
@@ -190,14 +190,14 @@ extern "C" void func_09D1A2C0_em07(VObj *p) {
     switch (p->h29A) {
     case 14:
         if (p->b1E8 == 7) {
-            if ((u8)func_0884FB38((char *)D_089CC438, 0x158) == 0) {
+            if ((u8)func_0884FB38(D_089CC438, 0x158) == 0) {
                 if ((u8)func_09AD7F00(p) == 1) {
                     p->v88(6, 0, 0);
                 }
                 goto skip;
             }
         } else {
-            if ((u8)func_0884FB38((char *)D_089CC438, 0x159) == 0) {
+            if ((u8)func_0884FB38(D_089CC438, 0x159) == 0) {
                 if ((u8)func_09AD7F00(p) == 1) {
                     p->v88(6, 0, 0);
                 }

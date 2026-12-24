@@ -4,6 +4,8 @@
  * Owns the pointer-to-member constant D_09CE9CD0_game_sub {0, 0x24, 0} in
  * its .data.
  */
+#include "unk_game.h"
+
 /* func_09C69F98_game_sub (0x09C69F98, 0x408 bytes), overlay game_sub.ovl.
  * Speed setting. Owns one pointer-to-member constant {0, 0x24, 0} = &C::v7
  * in its .data (D_09CE9CD0_game_sub + D_09CE9CD8_game_sub, 16 bytes).
@@ -98,7 +100,7 @@ struct Obj {
 struct Ofs { Vec a; Vec b; };
 
 extern "C" {
-extern s32 D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s16 D_09CE9CA0_game_sub[];
 extern s16 D_09CE9CA8_game_sub[];
 extern s16 D_09CE9CB0_game_sub[];
@@ -107,8 +109,8 @@ extern s16 D_09D1A088_game_sub[];
 extern s16 *D_09D1A090_game_sub[];
 extern char *D_09CE9C90_game_sub[];
 extern Ofs D_09CE9BF0_game_sub[];
-void func_08852114(s32 arg0, char *k, Vec *out, f32 t);
-void func_08852618(s32 arg0, char *k, f32 *out, f32 t);
+void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
+void func_08852618(Unk089CC438 *arg0, char *k, f32 *out, f32 t);
 
 void func_09C69F98_game_sub(Obj *obj) {
     s16 n;

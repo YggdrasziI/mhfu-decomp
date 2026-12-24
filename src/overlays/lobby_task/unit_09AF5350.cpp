@@ -3,6 +3,7 @@
  * Owns three pointers to virtual member at 0x09B0DA40, 0x09B0DA50 and
  * 0x09B0DA60 ({0, 0x24, 0} (C::v7)), 12 bytes each, 8-aligned.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -67,11 +68,11 @@ typedef struct Obj {
 
 extern "C" {
 
-extern s32 D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
 extern char *D_09CFBBF0;
 extern char D_09B0D9A0_lobby_task[];
-extern void func_08852114(s32 arg0, f32 t, char *k, Vec *out);
+extern void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
 extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 extern f32 func_09AF5718_lobby_task(Obj *, f32, f32, f32);
 

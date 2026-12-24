@@ -12,7 +12,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 
-s32 func_08856E34(char *arg0) {
+s32 func_08856E34(Unk089CC438 *arg0) {
     s32 temp_v1;
 
     temp_v1 = D_089CC438->unk6AF14;

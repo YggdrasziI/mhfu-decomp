@@ -1,6 +1,7 @@
 /* unit_09C2ABC8: 0x09C2ABC8-0x09C2AC10, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C2ABC8_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09C2ABC8_game_sub: steps the halfword at D_089CC438 + 0x6A380
  * (x * 176 modulo 0xFF53) and returns the new value. a0 is unused (its
@@ -10,11 +11,11 @@ typedef int s32;
 typedef unsigned int u32;
 typedef unsigned short u16;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 u16 func_09C2ABC8_game_sub(s32 a0)
 {
-    char *p = D_089CC438 + 0x6A360;
+    char *p = (char *)D_089CC438 + 0x6A360;
     *(u16 *)(p + 0x20) = (u32)(*(u16 *)(p + 0x20) * 176) % 0xFF53;
     return *(u16 *)(p + 0x20);
 }

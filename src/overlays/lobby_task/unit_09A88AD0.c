@@ -55,7 +55,7 @@ extern char *D_09B22D70_lobby_task;
 extern char *D_09CFBC28;
 extern char *D_09A0B544;
 
-extern void func_0884FBA4(char *, s32);
+extern void func_0884FBA4(Unk089CC438 *, s32);
 extern void func_09A7BA50_lobby_task(char *, s32);
 extern Quest *func_09A87D08_lobby_task(Board *, u16);
 
@@ -67,7 +67,7 @@ s32 func_09A88AD0_lobby_task(Board *o, u16 id) {
         return 1;
     }
     D_089CC438->unk47C = q->fee;
-    func_0884FBA4((char *)D_089CC438, -q->fee);
+    func_0884FBA4(D_089CC438, -q->fee);
     func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 8);
     return 0;
 }

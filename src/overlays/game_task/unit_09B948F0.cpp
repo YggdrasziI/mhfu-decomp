@@ -148,12 +148,12 @@ extern s16 D_09C0A920_game_task[];
 extern s16 *D_09C0A998_game_task[];
 extern u8 D_09C0AAB0_game_task[];
 
-extern void func_08852114(char *, f32, char *, Vec *);
-extern void func_08852200(char *, f32, char *, Vec *);
-extern void func_088522CC(char *, char *, s32, Vec *);
-extern f32 func_088526B4(char *);
-extern f32 func_088526F8(char *);
-extern f32 func_088575C0(char *, Vec *, Vec *);
+extern void func_08852114(Unk089CC438 *, f32, char *, Vec *);
+extern void func_08852200(Unk089CC438 *, f32, char *, Vec *);
+extern void func_088522CC(Unk089CC438 *, char *, s32, Vec *);
+extern f32 func_088526B4(Unk089CC438 *);
+extern f32 func_088526F8(Unk089CC438 *);
+extern f32 func_088575C0(Unk089CC438 *, Vec *, Vec *);
 extern u8 func_08864408(char *, s32, f32);
 extern u8 func_08865BAC(Owner *);
 extern void func_08865F24(Owner *, Vec *, s16);
@@ -377,7 +377,7 @@ static inline char *get_b2(char *g, s32 i) {
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 #define DEG(x) (6.2831855f * ((x) / 360.0f))
 #define RND() func_088900C4(D_08A631A0, 1)
-#define FRND() func_088526F8((char *)D_089CC438)
+#define FRND() func_088526F8(D_089CC438)
 #define SAME() (same_id(o->h18, my_id((char *)D_089CC438)) == 1)
 #define FRAME() (D_089CC438->unk1C)
 
@@ -492,7 +492,7 @@ void func_09B948F0_game_task(Obj *o) {
     case 2:
         func_09B67BB8_game_task(o);
         if (SAME() && o->hC2 % 5 == 0) {
-            func_08884C9C(D_08A62D8C, func_088575C0((char *)D_089CC438, &o->vel, &o->pos));
+            func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, &o->vel, &o->pos));
             play(owner, 0xE, 0, &o->pos, 0x11);
         }
         break;
@@ -513,7 +513,7 @@ void func_09B948F0_game_task(Obj *o) {
                 func_09C9BE08(&o->pos, o->angX, o->angY, 0x1B, 1.0f, o->owner->b1E8);
             }
             if (SAME() && o->hC2 % 5 == 0 && (u8)func_08865BAC(owner) == 1) {
-                func_08884C9C(D_08A62D8C, func_088575C0((char *)D_089CC438, &o->vel, &o->pos));
+                func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, &o->vel, &o->pos));
                 play(owner, 0x38, 0, &o->pos, 0x11);
             }
         }
@@ -581,7 +581,7 @@ void func_09B948F0_game_task(Obj *o) {
                 func_08865F24(o->owner, &w1, D_09C0AAB0_game_task[o->kind]);
                 vec_add3(&w2, &w1, &st->v80);
                 vec_set(&st->vA0, ANG(o->angX), ANG(o->angY),
-                        (f32)o->hC2 * DEG(55.0f + 5.0f * func_088526B4((char *)D_089CC438)), 0.0f);
+                        (f32)o->hC2 * DEG(55.0f + 5.0f * func_088526B4(D_089CC438)), 0.0f);
             }
             if (o->hC2 > 5 && o->hC2 <= 0x36) {
                 vec_set(&w3, (f32)((u16)RND() % 100) - 50.0f, (f32)((u16)RND() % 100) - 50.0f, 2050.0f, 0.0f);
@@ -665,7 +665,7 @@ void func_09B948F0_game_task(Obj *o) {
     case 0xD:
         func_09B67BB8_game_task(o);
         if (SAME() && o->hC2 % 5 == 0) {
-            func_08884C9C(D_08A62D8C, func_088575C0((char *)D_089CC438, &o->vel, &o->pos));
+            func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, &o->vel, &o->pos));
             play(owner, 0x38, 0, &o->pos, 0x11);
         }
         break;
@@ -938,11 +938,11 @@ void func_09B948F0_game_task(Obj *o) {
             break;
         }
         if (p->b1 != 0) {
-            func_08852200((char *)D_089CC438, f, D_09C0A6E8_game_task[a], &p->scale);
+            func_08852200(D_089CC438, f, D_09C0A6E8_game_task[a], &p->scale);
         } else {
-            func_08852114((char *)D_089CC438, f, D_09C0A6E8_game_task[a], &p->scale);
+            func_08852114(D_089CC438, f, D_09C0A6E8_game_task[a], &p->scale);
         }
-        func_088522CC((char *)D_089CC438, D_09C0A7A8_game_task[b], t, &p->col);
+        func_088522CC(D_089CC438, D_09C0A7A8_game_task[b], t, &p->col);
         switch (o->kind) {
         case 0:
             switch (p->b0) {
@@ -1181,7 +1181,7 @@ void func_09B948F0_game_task(Obj *o) {
                         hit.x = o->old.x + v.x * f;
                         hit.y = st->f8;
                         hit.z = o->old.z + v.z * f;
-                        func_08884C9C(D_08A62D8C, func_088575C0((char *)D_089CC438, &o->vel, &hit));
+                        func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, &o->vel, &hit));
                         play(owner, 0x3B, 0, &hit, 0x11);
                         func_09C9BB28(&hit, 0x23, 1.0f, o->owner->b1E8);
                     }

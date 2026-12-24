@@ -1,6 +1,8 @@
 /* unit_09B67338: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B67338_game_task.
  */
+#include "unk_game.h"
+
 typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
@@ -74,7 +76,7 @@ typedef struct {
     Ent18 **wC8;
 } Hit;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u16 func_088520D0(char *);
 
 void func_09B67338_game_task(Hit *o, char *owner, s32 idx) {
@@ -121,5 +123,5 @@ void func_09B67338_game_task(Hit *o, char *owner, s32 idx) {
         o->b31 >>= 1;
     }
     o->b32 >>= 1;
-    o->h1A = func_088520D0(D_089CC438);
+    o->h1A = func_088520D0((char *)D_089CC438);
 }

@@ -20,7 +20,7 @@ extern s32 D_08A62D8C;
 extern s32 D_09A44C5C;
 
 extern char *func_088DCEBC(s32, s32);
-extern u8 func_0884FA5C(char *, s32);
+extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern char *func_09A63198_game_task(s32, u16);
 extern s32 func_0883095C(char *, char *, s32, s32, s32);
@@ -45,7 +45,7 @@ s32 func_09B61C20_game_task(char *p) {
     } else {
         *(u16 *)(p + 0x472) = 1000;
     }
-    if (func_0884FA5C((char *)D_089CC438, 1)) {
+    if (func_0884FA5C(D_089CC438, 1)) {
         D_089CBBEC[0x5F0] = 0;
         g[0x552] = 0;
         func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);

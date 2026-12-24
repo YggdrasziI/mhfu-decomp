@@ -3,7 +3,7 @@
  * switches): node point, node point plus an offset rotated about Y by the
  * owner angle, or a node matrix translation plus a transformed offset;
  * then passes it to func_09C725B8_game_sub. Names are hypotheses. */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -34,7 +34,7 @@ typedef struct Obj {
     f32 ground;
 } Obj;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 
 extern void func_08865F24(Obj *, Vec *, s32);
@@ -232,7 +232,7 @@ s16 func_09C74448_game_sub(Vec *out, Obj *o, s32 node, s32 mode) {
         }
         break;
     case 0x1C:
-        f = *(u32 *)(s32)(D_089CC438 + 0x6AF14) & 1;
+        f = *(u32 *)(s32)((char *)D_089CC438 + 0x6AF14) & 1;
         if (((u32)(f != 0) != 0 && o->b1E8 == 1) || ((s32)(f != 0) == 0 && o->b1E8 == 10)) {
             m = func_08865F68(o, node);
             off.z = 15.0f;

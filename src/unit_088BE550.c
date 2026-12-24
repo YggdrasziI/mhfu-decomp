@@ -47,7 +47,7 @@ extern void func_088BA5BC(s32, s32, s32, s32);
 extern void func_088BA494(s32, s32, u16);
 extern void func_088BA664(s32, s32);
 extern void func_088BA2E0(s32, s32, s32, s32);
-extern char *func_08851680(char *, u16);
+extern char *func_08851680(Unk089CC438 *, u16);
 extern void func_088BFEF8(char *, char *);
 extern void func_08880760(s32, s32);
 extern void func_08880864(s32, s32);
@@ -128,7 +128,7 @@ s32 func_088BE550(char *arg0) {
     case 2:
         if (*(u8 *)(arg0 + 0x4A88) == 0) {
             if (*(u8 *)(arg0 + 0x4A89) == 0) {
-                func_088BFEF8(arg0, func_08851680((char *)D_089CC438, 2));
+                func_088BFEF8(arg0, func_08851680(D_089CC438, 2));
                 *(s32 *)(arg0 + 0xC) = 4;
             } else {
                 memcpy((char *)D_089CC438 + 0x6ADD8, *(char **)(arg0 + 0x94C), 0xE);
@@ -235,7 +235,7 @@ s32 func_088BE550(char *arg0) {
         break;
     case 10:
         if (*(u8 *)(arg0 + 0x9AC) != 0 && *(u8 *)(arg0 + 0x978) == 0) {
-            func_088BFEF8(arg0, func_08851680((char *)D_089CC438, 0x3D));
+            func_088BFEF8(arg0, func_08851680(D_089CC438, 0x3D));
             *(u8 *)(arg0 + 0x9AC) = 0;
             *(s32 *)(arg0 + 0xC) = 0xB;
         } else if (*(u8 *)(arg0 + 0x9AC) != 0 && *(u8 *)(D_09A1FDDC + 0xD) != 0) {

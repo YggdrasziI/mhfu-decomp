@@ -10,7 +10,7 @@
  * +0x26 of the header, 6 waits for the text entry of its name, 7 picks a
  * second cell to move the record to.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -94,7 +94,7 @@ typedef struct {
 
 extern char *D_089CBBEC;
 extern char *D_08A631A8;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C60;
 extern s32 D_08A62D8C;
 extern s32 *D_09B22D70;
@@ -105,7 +105,7 @@ extern char D_09A5E6F8;
 extern void func_08825DA8(char *);
 extern void func_08827918(char *, s32, s32, char *, s32, s32);
 extern void func_0882DCA0(char *, s32, s32, s32, s32, s32);
-extern s32 func_088530C4(char *, char *, s32);
+extern s32 func_088530C4(Unk089CC438 *, char *, s32);
 extern void func_08868C04(char *, s32, s32, char *, char *, s32, s32);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_08890E08(char *, s8);
@@ -125,7 +125,7 @@ extern void memset(void *, s32, s32);
 #define IDX(p) ((p)->col + (p)->row * 8)
 
 static inline s32 count_used(void) {
-    char *p = D_089CC438 + 0x4A58;
+    char *p = (char *)D_089CC438 + 0x4A58;
     s32 n = 0;
     s32 i;
 

@@ -2,14 +2,15 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
 
-extern u16 *func_08856884(char *, s32);
+extern u16 *func_08856884(Unk089CC438 *, s32);
 
-s32 func_08857558(char *arg0, u16 arg1) {
+s32 func_08857558(Unk089CC438 *arg0, u16 arg1) {
     s32 i;
 
     i = 0;

@@ -32,7 +32,7 @@ extern s32 D_08A62D8C;
 extern int memset(void *, s32, s32);
 extern int memcpy(void *, void *, unsigned int);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
-extern char *func_08851680(char *, u16);
+extern char *func_08851680(Unk089CC438 *, u16);
 extern void func_088BFEF8(char *, char *);
 extern void func_088C1430(char *);
 extern void func_088BA5BC(s32, s32, s32, s32);
@@ -45,8 +45,8 @@ extern void func_088BF858(char *, s32);
 extern void func_088BFE54(char *, s32);
 extern void func_088C0940(char *, char *);
 extern void func_088C0594(char *, char *);
-extern s32 func_0884FB38(char *, s32);
-extern void func_0884FC0C(char *, s32);
+extern s32 func_0884FB38(Unk089CC438 *, s32);
+extern void func_0884FC0C(Unk089CC438 *, s32);
 extern void func_0884FAC4(char *, s32);
 extern void func_088C3054(char *);
 extern void func_08882B58(s32, s32, s32);
@@ -96,7 +96,7 @@ s32 func_088BA870(char *p) {
         st = *(s32 *)(p + 0xC);
         if (st != 0 && st != 0x10 && st != 0x11 && *(u8 *)(p + 0x971) == 0 && *(u8 *)(p + 0x970) == 0) {
             if (*(u8 *)(p + 0x978) == 0) {
-                func_088BFEF8(p, func_08851680((char *)D_089CC438, 0x3D));
+                func_088BFEF8(p, func_08851680(D_089CC438, 0x3D));
                 *(u8 *)(p + 0x9AC) = 0;
                 *(s32 *)(p + 0xC) = 0x10;
             } else if (*(u8 *)(D_09A1FDDC + 0xD) != 0) {
@@ -191,7 +191,7 @@ s32 func_088BA870(char *p) {
     case 0x13:
         if (*(u8 *)(p + 0x4A88) == 0) {
             if (*(u8 *)(p + 0x4A89) == 0) {
-                func_088BFEF8(p, func_08851680((char *)D_089CC438, 2));
+                func_088BFEF8(p, func_08851680(D_089CC438, 2));
                 *(u8 *)(p + 0x995) = 1;
                 *(s32 *)(p + 0xC) = 5;
                 break;
@@ -254,8 +254,8 @@ s32 func_088BA870(char *p) {
             D_089CC438->unk6ADF4 |= *(s32 *)(*(char **)(p + 0x94C) + 0x1C);
             D_089CC438->unk6ADF8 |= *(s32 *)(*(char **)(p + 0x94C) + 0x20);
             q = (char *)D_089CC438;
-            if (func_0884FB38(q, 0xCA) == 0 && (*(s32 *)(q + 0x6ADF8) & 0x1000000)) {
-                func_0884FC0C(q, 0xBB8);
+            if (func_0884FB38((Unk089CC438 *)q, 0xCA) == 0 && (*(s32 *)(q + 0x6ADF8) & 0x1000000)) {
+                func_0884FC0C((Unk089CC438 *)q, 0xBB8);
                 func_0884FAC4(q, 0xCA);
             }
             memcpy(*(char **)(p + 0x94C) + 0x10, (char *)D_089CC438 + 0x6ADE8, 0x14);

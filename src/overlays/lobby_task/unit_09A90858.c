@@ -69,8 +69,8 @@ extern void func_08890E38(char *, s8);
 extern void func_08890E40(char *, s8);
 extern void func_08891474(char *, s32, s32, char *, ...);
 extern void func_0882DCA0(char *, u16, u16, u16, u16, s32);
-extern s16 func_08853004(char *, char *, s16, s16);
-extern char *func_0885151C(char *, u16);
+extern s16 func_08853004(Unk089CC438 *, char *, s16, s16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern int strcat(char *, char *);
 extern void func_09A7BF18_lobby_task(char *, s32, char *);
 extern s8 func_09A884C8_lobby_task(char *, char *);
@@ -102,12 +102,12 @@ void func_09A90858_lobby_task(char *self) {
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     str = TXT(D_09B05228_lobby_task[kind]);
     x = D_09B04ABC_lobby_task;
-    x = func_08853004((char *)D_089CC438, str, (s16)(x + D_09B04AC0_lobby_task / 2), 0xE);
+    x = func_08853004(D_089CC438, str, (s16)(x + D_09B04AC0_lobby_task / 2), 0xE);
     y = D_09B04B5A_lobby_task;
     DRAW(x, y, D_09B03EB8_lobby_task[kind], str);
     str = func_09A8F9C8_lobby_task(self, 0);
     x = D_09B04ABC_lobby_task;
-    x = func_08853004((char *)D_089CC438, str, (s16)(x + D_09B04AC0_lobby_task / 2), 0xE);
+    x = func_08853004(D_089CC438, str, (s16)(x + D_09B04AC0_lobby_task / 2), 0xE);
     y = D_09B04B66_lobby_task;
     DRAW(x, y, 0, str);
     x = D_09B04B1C_lobby_task;
@@ -180,7 +180,7 @@ void func_09A90858_lobby_task(char *self) {
         DRAW(v[7].x, v[7].y, 0, buf);
         x = v[8].x;
         y = v[8].y;
-        DRAW(x, y, 0, func_0885151C((char *)D_089CC438, D_089ACC04[*(s8 *)(rec + 0x1C)]));
+        DRAW(x, y, 0, func_0885151C(D_089CC438, D_089ACC04[*(s8 *)(rec + 0x1C)]));
         func_08890E40(D_08A631A8, 0x10);
         x = v[9].x;
         y = v[9].y;
@@ -190,7 +190,7 @@ void func_09A90858_lobby_task(char *self) {
         if (*(u8 *)(rec + 0x1D) < 0x16) {
             x = v[10].x;
             y = v[10].y;
-            DRAW(x, y, 0, func_0885151C((char *)D_089CC438, D_089ACC44[*(u8 *)(rec + 0x1D)]));
+            DRAW(x, y, 0, func_0885151C(D_089CC438, D_089ACC44[*(u8 *)(rec + 0x1D)]));
         }
         func_08890E40(D_08A631A8, 0xE);
         break;

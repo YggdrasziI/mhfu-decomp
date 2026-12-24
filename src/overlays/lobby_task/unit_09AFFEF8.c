@@ -1,6 +1,7 @@
 /* unit_09AFFEF8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AFFEF8_lobby_task.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -19,13 +20,13 @@ typedef struct Mtx {
     f32 m[16];
 } __attribute__((aligned(16))) Mtx;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char D_09B0E278_lobby_task[];
 
 extern void func_08865F24(char *, Vec *, s16);
 extern Mtx *func_08865F68(char *, s32);
-extern void func_08852114(char *arg0, char *k, Vec *out, f32 t);
+extern void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
 extern u16 func_088900C4(char *, s32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {

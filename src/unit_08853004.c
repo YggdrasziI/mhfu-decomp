@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 2 small functions between code still in assembly.
  */
+#include "unk_game.h"
 
 typedef short s16;
 typedef int s32;
@@ -9,7 +10,7 @@ typedef int s32;
 s32 func_08890F70(s32, s32);
 extern s32 D_08A631A8;
 
-s16 func_08853004(s32 arg0, s32 arg1, s16 arg2, s16 arg3) {
+s16 func_08853004(Unk089CC438 *arg0, s32 arg1, s16 arg2, s16 arg3) {
     s32 temp_lo;
     s32 var_v1;
 
@@ -24,7 +25,7 @@ s16 func_08853004(s32 arg0, s32 arg1, s16 arg2, s16 arg3) {
 s32 func_08890F70(s32, s32);
 extern s32 D_08A631A8;
 
-s16 func_08853064(s32 arg0, s32 arg1, s16 arg2, s16 arg3) {
+s16 func_08853064(Unk089CC438 *arg0, s32 arg1, s16 arg2, s16 arg3) {
     s32 temp_lo;
     s32 var_v1;
 

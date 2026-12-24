@@ -1,3 +1,4 @@
+#include "unk_game.h"
 #pragma optimize_for_size off
 /* unit_09D4F2C0: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D4F2C0_em75.
@@ -22,7 +23,7 @@ typedef struct Vec {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_09D19760;
 extern s8 D_089AA1C8[];
@@ -88,7 +89,7 @@ static inline char *get_b(char *g) {
 }
 
 static inline s32 same_stage(char *o) {
-    return *(u16 *)(o + 0x18) == cur_id(D_089CC438);
+    return *(u16 *)(o + 0x18) == cur_id((char *)D_089CC438);
 }
 
 static inline void set_pm(char *o) {

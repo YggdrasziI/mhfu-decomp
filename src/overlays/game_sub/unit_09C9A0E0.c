@@ -96,7 +96,7 @@ void func_09C9A0E0_game_sub(Obj *arg0, Pos *arg1) {
     if (*(s32 *)(c + 0x2F4) == 0) {
         return;
     }
-    if ((s32)((*(u32 *)((char *)D_089CC438 + 0x6AF14) & 1) != 0) == 1) {
+    if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 1) {
         if ((s32)((*(u8 *)(c + 0x298) & 6) != 0) == 1) {
             return;
         }

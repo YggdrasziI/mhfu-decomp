@@ -1,6 +1,7 @@
 /* unit_09B8B668: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B8B668_game_task.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -15,7 +16,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern Vec D_09C05170_game_task[];
 extern Vec D_09C051A0_game_task[];
 extern Vec D_09C051C0_game_task[];
@@ -37,7 +38,7 @@ static inline void vec_copy(Vec *src, Vec *dst) {
 s32 func_09B8B668_game_task(Vec *p, Vec *dst, u16 *ang) {
     s16 i;
 
-    switch (cur_id(D_089CC438)) {
+    switch (cur_id((char *)D_089CC438)) {
     case 0xB:
         if (p->x > 12000.0f && p->x < 16000.0f && p->z > 20500.0f && p->z < 23000.0f) {
             i = 0;

@@ -1,6 +1,7 @@
 /* unit_09C23898: 0x09C23898-0x09C23B20, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C23898_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09C23898_game_sub: dispatches on the state bytes at 0x151 / 0x153
  * of a0, calling func_09C240A0_game_sub and then func_08833290 with the
@@ -10,7 +11,7 @@ typedef int s32;
 typedef signed char s8;
 typedef unsigned char u8;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern u8 D_09CF9460_game_sub[];
 extern void func_08833290(char *, unsigned short, s32, s32, s32);
@@ -24,7 +25,7 @@ extern void func_09C257C8_game_sub(char *);
 static inline void draw(char *a0)
 {
     func_08833290(D_089CBBEC, 0x10, 2,
-                  (s32)(D_089CC438 + (*(u8 *)(a0 + 0x154) + D_09CF9460_game_sub[*(s8 *)(a0 + 0x158)]) * 0x70 + 0x69BEC), 0);
+                  (s32)((char *)D_089CC438 + (*(u8 *)(a0 + 0x154) + D_09CF9460_game_sub[*(s8 *)(a0 + 0x158)]) * 0x70 + 0x69BEC), 0);
 }
 
 void func_09C23898_game_sub(char *a0)

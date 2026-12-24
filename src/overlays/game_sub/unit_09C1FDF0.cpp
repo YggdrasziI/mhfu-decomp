@@ -77,7 +77,7 @@ extern u8 D_09B05D78;
 extern u8 D_09B05D80;
 extern u8 D_09B05D88;
 extern u8 D_09B05D90;
-extern u16 func_0884FB6C(char *);
+extern u16 func_0884FB6C(Unk089CC438 *);
 extern s32 func_0881C2E4(char *, u8 *, u16, u8);
 extern s32 func_0881C398(char *, u8 *, u16, s32);
 extern void func_09A7BA50(s32, s32);
@@ -97,7 +97,7 @@ s32 func_09C1FDF0_game_sub(char *arg0) {
     s32 k;
 
     ret = 2;
-    btn = func_0884FB6C((char *)D_089CC438);
+    btn = func_0884FB6C(D_089CC438);
     switch (*(u8 *)(arg0 + 0x151)) {
     case 0:
         *(u8 *)(arg0 + 0x151) = 1;
@@ -135,7 +135,7 @@ s32 func_09C1FDF0_game_sub(char *arg0) {
                         break;
                     case 3:
                         *(u8 *)(arg0 + 0x151) = 2;
-                        if (*(u32 *)((char *)D_089CC438 + 0x6ADF8) & 0x2000000) {
+                        if (D_089CC438->unk6ADF8 & 0x2000000) {
                             *(u8 *)(arg0 + 0x161) = 3;
                         } else {
                             *(u8 *)(arg0 + 0x161) = 2;

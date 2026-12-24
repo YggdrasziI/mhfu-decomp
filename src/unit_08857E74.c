@@ -21,12 +21,12 @@ typedef unsigned long long u64;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern s32 D_09A4F0C4;
-extern char *func_08857C38(char *);
+extern char *func_08857C38(Unk089CC438 *);
 extern char *func_088DCEBC(s32, s32);
 extern s32 func_088DADD8(char *);
 extern u8 func_088D6A1C(char *, u8);
 
-s32 func_08857E74(char *arg0, char *arg1, u8 arg2) {
+s32 func_08857E74(Unk089CC438 *arg0, char *arg1, u8 arg2) {
     u32 r;
     u64 v;
     char *p;

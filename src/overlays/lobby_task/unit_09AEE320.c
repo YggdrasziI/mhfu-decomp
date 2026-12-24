@@ -17,11 +17,11 @@ typedef float f32;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern char *func_088DCEBC(s32, s32);
-extern s32 func_08856CA0(char *, u8);
-extern u8 func_08851DBC(char *, s32, s32);
+extern s32 func_08856CA0(Unk089CC438 *, u8);
+extern u8 func_08851DBC(Unk089CC438 *, s32, s32);
 
 static inline u8 is_kind(char *pl, u8 idx, u8 kind) {
-    if (kind == func_08851DBC((char *)D_089CC438, *(u16 *)(pl + 0x1E6), (u8)func_08856CA0((char *)D_089CC438, idx))) {
+    if (kind == func_08851DBC(D_089CC438, *(u16 *)(pl + 0x1E6), (u8)func_08856CA0(D_089CC438, idx))) {
         return 1;
     }
     return 0;
@@ -34,11 +34,11 @@ u8 func_09AEE320_lobby_task(char *arg0, u8 kind, u8 idx) {
 
     if (idx == 5) {
         for (i = 0; i < 5; i++) {
-            if (kind == func_08851DBC((char *)D_089CC438, *(u16 *)(pl + 0x1E6), (u8)func_08856CA0((char *)D_089CC438, i))) {
+            if (kind == func_08851DBC(D_089CC438, *(u16 *)(pl + 0x1E6), (u8)func_08856CA0(D_089CC438, i))) {
                 return 1;
             }
         }
-    } else if (kind == func_08851DBC((char *)D_089CC438, *(u16 *)(pl + 0x1E6), (u8)func_08856CA0((char *)D_089CC438, idx))) {
+    } else if (kind == func_08851DBC(D_089CC438, *(u16 *)(pl + 0x1E6), (u8)func_08856CA0(D_089CC438, idx))) {
         return 1;
     }
     return 0;

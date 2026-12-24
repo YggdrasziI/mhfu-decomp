@@ -57,7 +57,7 @@ extern u16 D_09CE50F6;
 extern u16 D_09CE530E;
 
 extern void func_09D1B770_em40(Obj *p);
-extern s32 func_0884FB38(char *, s32);
+extern s32 func_0884FB38(Unk089CC438 *, s32);
 
 static inline s32 cur_flag(char *g) {
     if (D_09CE4808[*(s32 *)(g + 0x284)] == 0xFFFF) {
@@ -85,7 +85,7 @@ void func_09D1A200_em40(Obj *p) {
     func_09D1B770_em40(p);
     p->v_88(0, 1, 0);
     if (D_089CC438->unk6AF12 == 0x2840) {
-        if ((u8)func_0884FB38((char *)D_089CC438, 0x157) == 0) {
+        if ((u8)func_0884FB38(D_089CC438, 0x157) == 0) {
             UH(p, 0x29A) = base_id(D_09A4F060);
             W(p, 0x200) = 0x461D0C00;
             W(p, 0x204) = 0x44820000;

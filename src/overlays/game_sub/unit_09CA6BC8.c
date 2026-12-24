@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CA6BC8_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09CA6BC8_game_sub (game_sub.ovl, ULES01213)
  *
@@ -83,7 +84,7 @@ typedef struct Obj2 {
 
 extern s32 *D_089CC000;
 extern char *D_089CBBE4;
-extern s32 D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09A4F060;
 extern u8 D_09CE2151_game_sub[];
 extern char D_09CE2154_game_sub[];
@@ -98,8 +99,8 @@ extern void func_08862E00(void *arg0, u16 arg1, u8 arg2);
 extern void func_088629DC(char *, u16, u8, u8, u8);
 extern void func_08862800(char *, u16, u8, u8, u8);
 extern void func_0886171C(char *, s32, char *, s32);
-extern void func_08852200(s32 arg0, f32 x, char *k, Vec *out);
-extern void func_088522CC(s32 arg0, char *p, s32 t, Col *out);
+extern void func_08852200(Unk089CC438 *arg0, f32 x, char *k, Vec *out);
+extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, Col *out);
 extern void func_08861D7C(char *arg0, char *arg1, Mtx *arg2, s32 arg3, s32 arg4, Col arg5);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {

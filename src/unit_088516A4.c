@@ -7,6 +7,7 @@
  * The five tables of 40-byte records (include/unk_tables.h) are declared here
  * a second time at +2: the code addresses that member by its own symbol.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -65,7 +66,7 @@ extern W40 D_0896F84E[];
 extern W40 D_08973834[];
 extern W40 D_08973836[];
 
-s32 func_088516A4(s32 arg0, u8 arg1, u8 arg2, u16 arg3, u8 arg4) {
+s32 func_088516A4(Unk089CC438 *arg0, u8 arg1, u8 arg2, u16 arg3, u8 arg4) {
     s32 ret = -1;
 
     switch (arg2) {
@@ -115,9 +116,9 @@ s32 func_088516A4(s32 arg0, u8 arg1, u8 arg2, u16 arg3, u8 arg4) {
     return ret;
 }
 
-s32 func_0885187C(char *arg0, s32 arg1, u32 arg) {
+s32 func_0885187C(Unk089CC438 *arg0, s32 arg1, u32 arg) {
     s32 ret = -1;
-    Sub30 *p = (Sub30 *)(arg0 + arg1 * 0x8C + 0x30);
+    Sub30 *p = (Sub30 *)((char *)arg0 + arg1 * 0x8C + 0x30);
 
     switch (arg) {
     case 0:
@@ -165,8 +166,8 @@ s32 func_0885187C(char *arg0, s32 arg1, u32 arg) {
     return ret;
 }
 
-s32 func_08851A68(char *arg0, u32 arg) {
-    Sub4A0 *p = (Sub4A0 *)(arg0 + 0x4A0);
+s32 func_08851A68(Unk089CC438 *arg0, u32 arg) {
+    Sub4A0 *p = (Sub4A0 *)((char *)arg0 + 0x4A0);
     s32 ret = -1;
 
     switch (arg) {

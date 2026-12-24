@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_08858840: fills a 0x88-byte record with the current local date and
  * two 16-bit values, then passes it to func_08858904. */
@@ -35,7 +36,7 @@ extern int memset(void *, s32, s32);
 extern int sceRtcGetCurrentClockLocalTime(ScePspDateTime *);
 extern void func_08858904(s32, Rec_08858840 *);
 
-void func_08858840(s32 arg0, s32 arg1, s32 arg2) {
+void func_08858840(Unk089CC438 *arg0, s32 arg1, s32 arg2) {
     Rec_08858840 r;
     ScePspDateTime t;
 
@@ -46,5 +47,5 @@ void func_08858840(s32 arg0, s32 arg1, s32 arg2) {
     r.year = t.year;
     r.month = t.month;
     r.day = t.day;
-    func_08858904(arg0, &r);
+    func_08858904((s32)arg0, &r);
 }

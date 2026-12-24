@@ -1,6 +1,8 @@
 /* unit_09C89A90: 0x09C89A90-0x09C89CE8, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C89A90_game_sub.
  */
+#include "unk_game.h"
+
 /* func_09C89A90_game_sub (game_sub.ovl, ULES01213)
  *
  * Draws a model: a keyframed scale (func_08852114, key chosen by the kind
@@ -50,14 +52,14 @@ typedef struct Obj2 {
 
 extern s32 *D_089CC000;
 extern char *D_089CBBE4;
-extern s32 D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char D_09CEF110_game_sub[];
 extern char D_09CEF210_game_sub[];
 extern char D_09CEF268_game_sub[];
 extern s16 D_09CEF2C0_game_sub[];
 
 extern u8 func_08865BAC(void *);
-extern void func_08852114(s32 arg0, f32 t, char *k, Vec *out);
+extern void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
 extern void func_08862354(Mtx *, char *);
 extern void func_088629DC(char *, u16, u8, u8, u8);
 extern void func_08862BB8(char *, u16, u8);

@@ -65,8 +65,8 @@ extern void func_08812BD0(char *);
 extern void func_08813560(char *, s8, s32, s8);
 extern void func_08813DAC(char *);
 extern void func_08834304(char *);
-extern void func_088571E8(char *);
-extern void func_088571F8(char *, s8 *);
+extern void func_088571E8(Unk089CC438 *);
+extern void func_088571F8(Unk089CC438 *, s8 *);
 extern void func_088607F8(char *);
 extern void func_088C3364(char *);
 extern void func_088C33E8(char *);
@@ -183,9 +183,9 @@ extern "C" void func_09A73660_lobby_task(char *arg0) {
             for (i = 0; i < 5; i++) {
                 if (*(s8 *)((char *)D_089CC438 + i * 0x70 + 0x696FC) == 4) {
                     if (is_selected((char *)D_089CC438, (char *)D_089CC438 + i * 0x70 + 0x696FC) == 1) {
-                        func_088571E8((char *)D_089CC438);
+                        func_088571E8(D_089CC438);
                     }
-                    func_088571F8((char *)D_089CC438, (s8 *)((char *)D_089CC438 + i * 0x70 + 0x696FC));
+                    func_088571F8(D_089CC438, (s8 *)((char *)D_089CC438 + i * 0x70 + 0x696FC));
                     func_09C1BBC8(D_09CFB898, i);
                     found = 1;
                     break;

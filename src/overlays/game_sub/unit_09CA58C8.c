@@ -3,7 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  * Owns the jump table jtbl_09CFB0B8_game_sub (0x09CFB0B8, 0x28 bytes).
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -46,11 +46,11 @@ typedef struct {
 } Dst;
 
 extern char *D_08A631A0;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s16 D_09CF4690_game_sub[];
 
 extern u16 func_088900C4(char *, s32);
-extern f32 func_088526B4(char *);
+extern f32 func_088526B4(Unk089CC438 *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
