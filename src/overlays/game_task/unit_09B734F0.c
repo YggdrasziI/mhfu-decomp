@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09B734F0_game_task.
  * Allocates an object of type 8 from the parent s and links it at the list head.
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 
@@ -60,7 +61,7 @@ static inline void link(char *p) {
     g->unk5034 += 1;
 }
 
-void func_09B734F0_game_task(char *s, char *o, s32 kind, s32 b8B, f32 *v) {
+void func_09B734F0_game_task(char *s, UnkObj_A *o, s32 kind, s32 b8B, f32 *v) {
     char *mem;
     char *p;
 
@@ -71,9 +72,9 @@ void func_09B734F0_game_task(char *s, char *o, s32 kind, s32 b8B, f32 *v) {
             *(u8 *)(p + 0xC) = 8;
             *(u8 *)(p + 0xD) = kind;
             *(u8 *)(p + 0x8B) = b8B;
-            *(u8 *)(p + 0x15) = *(u16 *)(o + 0x1E6);
-            *(u8 *)(p + 0xF) = *(u8 *)(o + 0x1E9);
-            *(char **)(p + 0x10) = o;
+            *(u8 *)(p + 0x15) = o->unk1E6;
+            *(u8 *)(p + 0xF) = o->unk1E9;
+            *(char **)(p + 0x10) = (char *)o;
             *(u16 *)(p + 0x66) = *(u16 *)(s + 0x66);
             vec4_copy((f32 *)(p + 0x40), v);
             *(s16 *)(p + 0xC4) = *(s16 *)(s + 0xC4);

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A80510_game_task.
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 
 /* func_09A80510_game_task (game_task.ovl, ULES01213) */
@@ -16,7 +17,7 @@ extern char *D_08A62C7C;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 
 extern "C" void func_09A75930_game_task(char *p, s32 id, s32 a2, s32 a3);
-extern "C" s32 func_09B66720_game_task(Unk09C18FD0 *, char *, s32);
+extern "C" s32 func_09B66720_game_task(Unk09C18FD0 *, UnkObj_A *, s32);
 extern "C" void func_08873980(char *arg0, char *arg1);
 
 extern "C" bool func_09A80510_game_task(char *p) {
@@ -28,9 +29,9 @@ extern "C" bool func_09A80510_game_task(char *p) {
         *(u8 *)(p + 0x33D) = 0;
         func_09A75930_game_task(p, 0x45A, 2, 0);
         if (*(u8 *)(p + 0x11E8) == 1) {
-            func_09B66720_game_task(D_09C18FD0_game_task, p, 3);
+            func_09B66720_game_task(D_09C18FD0_game_task, (UnkObj_A *)p, 3);
         } else {
-            func_09B66720_game_task(D_09C18FD0_game_task, p, 5);
+            func_09B66720_game_task(D_09C18FD0_game_task, (UnkObj_A *)p, 5);
         }
         *(u8 *)(p + 0x120C) = 1;
         break;

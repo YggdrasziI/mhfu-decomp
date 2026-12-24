@@ -20,13 +20,13 @@ extern char *func_08859B44(void *, s32, s32);
 extern void memset(void *, s32, s32);
 extern char *func_09B67158_game_task(s32, char *);
 extern char *func_09B692C8_game_task(Unk09C18FD0_502C *);
-extern void func_09B69360_game_task(Unk09C18FD0_502C *, char *, s32);
+extern void func_09B69360_game_task(Unk09C18FD0_502C *, UnkObj_A *, s32);
 
-void func_09B62F08_game_task(Unk09C18FD0 *arg0, char *ent, s32 arg2) {
+void func_09B62F08_game_task(Unk09C18FD0 *arg0, UnkObj_A *ent, s32 arg2) {
     char *mem;
     char *p;
 
-    if ((u8)func_08865BAC((UnkObj_A *)ent) == 1) {
+    if ((u8)func_08865BAC((UnkObj_A *)(char *)ent) == 1) {
         mem = func_08859B44(&D_09C18FD0_game_task->unk5000, 0xE0, 0x10);
         if (mem != 0) {
             char *q;

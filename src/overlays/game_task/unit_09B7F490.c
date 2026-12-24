@@ -34,7 +34,7 @@ extern void func_08812F18(char *, s32, Vec *);
 extern s32 func_09ACB3E0_game_task(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 extern void func_09B64140_game_task(Unk09C18FD0 *, char *, Vec *, s32);
 extern void func_09B63F60_game_task(Unk09C18FD0 *, char *, Vec *, s32, s32, s32, s32);
-extern void func_09B73670_game_task(char *, char *, s32, s32, Vec *, u16, u16);
+extern void func_09B73670_game_task(char *, UnkObj_A *, s32, s32, Vec *, u16, u16);
 extern f32 func_09C3FB70(char *, Vec *, Vec *);
 extern void func_09C5B9C8(Vec *, s32, s32, f32);
 extern void func_09C670A8(Vec *, s32, s32, f32, Vec *);
@@ -82,7 +82,7 @@ static inline void vec_copy(Vec *src, Vec *dst) {
 #define PITCHH (*(u16 *)(self + 0x90))
 #define OWN ((s32)(*(u16 *)(self + 0x18) == D_089CC438->unk6AF0E) == 1)
 #define SPAWN(n) func_09B64140_game_task(D_09C18FD0_game_task, OWNER, pos, n)
-#define SHOT(n, d) func_09B73670_game_task(self, OWNER, n, 0, pos, 0xE000, d)
+#define SHOT(n, d) func_09B73670_game_task(self, (UnkObj_A *)OWNER, n, 0, pos, 0xE000, d)
 #define RING(d) func_09B63F60_game_task(D_09C18FD0_game_task, OWNER, pos, 0x27, 0, 0xEAAC, d)
 #define RND() func_088900C4(D_08A631A0, 1)
 
