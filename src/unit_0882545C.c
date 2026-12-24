@@ -12,16 +12,6 @@ typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct {
-    u16 id;
-    s16 count;
-} Slot;
-
-typedef struct {
-    char pad[0x390];
-    Slot slots[32];
-} Game;
-
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern char *D_089CBBEC;
@@ -61,7 +51,7 @@ extern void func_0887D02C(s32, s32, char *, s32);
 void func_0882545C(char *arg0, s16 sel, u8 dark, s8 hint) {
     u8 alpha;
     s32 cols;
-    Slot *slot;
+    Unk089CC438_390 *slot;
     u8 *col;
     s32 c2;
     char buf[0x30];
@@ -126,7 +116,7 @@ void func_0882545C(char *arg0, s16 sel, u8 dark, s8 hint) {
     for (r = 0; r < rows; r++, yy2 += 0x18) {
         xx = x;
         for (c2 = 0; c2 < cols; c2++, xx += 0x1C) {
-            id = *(u16 *)((char *)D_089CC438 + n * 4 + 0x390);
+            id = D_089CC438->unk390[n].unk0;
             if (id != 0) {
                 e = D_0899D198[id];
                 if (e[5] != 0xFF) {
@@ -147,15 +137,15 @@ void func_0882545C(char *arg0, s16 sel, u8 dark, s8 hint) {
     if (cur >= 0) {
         func_0882C11C(arg0, (s16)(x - 2 + (cur % cols) * 0x1C), (s16)(y - 2 + (cur / cols) * 0x18),
                       0x1A, 0x1A, 0xFF, 0xFF, 0xFF, alpha, 0x49);
-        slot = &((Game *)D_089CC438)->slots[sel];
-        id = slot->id;
+        slot = &D_089CC438->unk390[sel];
+        id = slot->unk0;
         if (id == 0) {
             sprintf(buf, func_08851528(D_089CC438, 0));
         } else {
             s = func_0885151C(D_089CC438, D_089AD054);
-            sprintf(buf, D_08938668, a, s, b, slot->count * D_0899D1A8[id][0]);
+            sprintf(buf, D_08938668, a, s, b, slot->unk2 * D_0899D1A8[id][0]);
             func_0887D02C(0x1C8, 0xA4, buf, 0xE);
-            id2 = slot->id;
+            id2 = slot->unk0;
             switch (D_0899D19B[id2][0]) {
             case 1:
                 sprintf(buf, func_08851528(D_089CC438, id2));
@@ -166,7 +156,7 @@ void func_0882545C(char *arg0, s16 sel, u8 dark, s8 hint) {
                 break;
             default:
                 s = func_0885151C(D_089CC438, D_089AC85C);
-                sprintf(buf, s, func_08851528(D_089CC438, id2), slot->count);
+                sprintf(buf, s, func_08851528(D_089CC438, id2), slot->unk2);
                 break;
             }
         }

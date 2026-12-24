@@ -1,6 +1,8 @@
 /* unit_09A69088: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A69088_lobby_task.
  */
+#include "unk_game.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -36,35 +38,13 @@ typedef struct {
     } item[1];
 } Menu;
 
-typedef struct {
-    /* 0x00 */ s8 unk0;
-    /* 0x01 */ u8 unk1[2];
-    /* 0x03 */ u8 unk3;
-    /* 0x04 */ u8 unk4[10];
-    /* 0x0E */ s8 unkE;
-    /* 0x0F */ u8 unkF[0x51];
-    /* 0x60 */ s8 name[16];
-} Ent;
-
-typedef struct {
-    /* 0x00000 */ u8 unk0[0x696F0];
-    /* 0x696F0 */ s32 money;
-    /* 0x696F4 */ u8 unk696F4[8];
-    /* 0x696FC */ Ent ent[5];
-    /* 0x6992C */ u8 mode;
-    /* 0x6992D */ u8 unk6992D[2];
-    /* 0x6992F */ u8 slot;
-    /* 0x69930 */ u8 unk69930[0x2BC];
-    /* 0x69BEC */ Ent guest[13];
-} Game;
-
-extern Game *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern s32 func_08823E18(char *, s32);
 
 void func_09A69088_lobby_task(Menu *p) {
     if ((u8)func_08823E18(D_089CBBEC, 0) == 0) {
-        D_089CC438->mode = 0;
+        D_089CC438->unk6992C = 0;
         p->state = 2;
         p->sub = 0;
     }

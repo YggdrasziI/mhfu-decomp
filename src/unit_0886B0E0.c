@@ -53,7 +53,7 @@ static inline u8 isFlag4(void) {
 }
 
 static inline u8 isActive(u8 i) {
-    return *(u8 *)((char *)D_089CC438 + i * 0x8C + 0x30) != 0;
+    return *(u8 *)&D_089CC438->unk30[i] != 0;
 }
 
 s32 func_0886B0E0(char *arg0) {

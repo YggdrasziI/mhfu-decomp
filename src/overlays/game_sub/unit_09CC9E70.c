@@ -76,7 +76,7 @@ void func_09CC9E70_game_sub(Obj *o) {
     if ((d & 0x30) != 0) {
         goto z2;
     }
-    if (((u8 *)D_089CC438)[0x422] != 0) {
+    if (D_089CC438->unk422 != 0) {
         return;
     }
     {

@@ -27,7 +27,7 @@ extern s32 func_088855D0(s32, s32);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 
 static inline void inline_0883095C(s32 se, s32 alt) {
-    if ((s32)((*(s32 *)((char *)D_089CC438 + 0x70000 - 0x50EC) & 1) != 0) == 0) {
+    if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 0) {
         func_08883988(D_08A62D8C, func_088855D0(D_08A62D8C, 0x4A), se, D_089AA1D2, 0, 0, 0, 0, 0);
     } else {
         func_08883988(D_08A62D8C, 1, alt, 0, 0, 0, 0, 0, 0);

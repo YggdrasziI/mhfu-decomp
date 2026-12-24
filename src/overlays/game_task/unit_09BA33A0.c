@@ -111,7 +111,7 @@ void func_09BA33A0_game_task(char *p, s32 a, s32 b) {
                     U8(p, 0x67C) -= 1;
                 }
                 if ((u8)func_0884FA5C(D_089CC438, 1) == 0) {
-                    func_088D72A4(p, ((Row4 *)((char *)D_089CC438 + 0x6AEA6))[U16(p, 0x686)].v, -1, 0);
+                    func_088D72A4(p, D_089CC438->unk6AEA6[U16(p, 0x686)].unk0, -1, 0);
                 }
                 if (S16(p, 0x646) == 0) {
                     U8(p, 0x67C) = 0;

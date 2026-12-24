@@ -379,7 +379,7 @@ static inline char *get_b2(char *g, s32 i) {
 #define RND() func_088900C4(D_08A631A0, 1)
 #define FRND() func_088526F8(D_089CC438)
 #define SAME() (same_id(o->h18, my_id((char *)D_089CC438)) == 1)
-#define FRAME() (D_089CC438->unk1C)
+#define FRAME() D_089CC438->unk1C
 
 #define ROT(v) \
     vec_rot_x(v, ANG(o->angX)); \

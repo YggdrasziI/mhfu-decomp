@@ -139,8 +139,8 @@ extern "C" s32 func_09A69E80_lobby_task(Obj *o)
             ret = 0;
             for (j = i + 1; j < 5; j++) {
                 if (pos[j] == i) {
-                    Rec *a = (Rec *)((char *)D_089CC438 + (s8)i * 0x70 + 0x696FC);
-                    Rec *b = (Rec *)((char *)D_089CC438 + (s8)j * 0x70 + 0x696FC);
+                    Rec *a = (Rec *)&D_089CC438->unk696FC[(s8)i];
+                    Rec *b = (Rec *)&D_089CC438->unk696FC[(s8)j];
                     tmp = *a;
                     *a = *b;
                     *b = tmp;

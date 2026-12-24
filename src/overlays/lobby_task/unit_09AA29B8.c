@@ -11,23 +11,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct Deco {
-    s16 v[3];
-} Deco;
-
-typedef struct Slot {
-    u8 unk0;
-    u8 type;    /* 0x1 */
-    u16 id;     /* 0x2 */
-    u16 flags;  /* 0x4 */
-    Deco deco;  /* 0x6 */
-} Slot; /* 0xC */
-
-typedef struct Save {
-    u8 pad0[0x548];
-    Slot slot[1]; /* 0x548 */
-} Save;
-
 typedef struct Ent {
     s32 price;  /* 0x00 */
     char *name; /* 0x04 */
@@ -72,8 +55,8 @@ typedef struct Forge {
     s32 flags;     /* 0x4C */
     u8 unk50;
     u8 pad51;
-    Slot unk52;
-    Slot unk5E;
+    Unk089CC438_4C0 unk52;
+    Unk089CC438_4C0 unk5E;
     u8 pad6A[2];
     Ent ent[0x4ED];  /* 0x6C */
     Ent ent2[0x4ED]; /* 0x4F3C */
@@ -83,12 +66,12 @@ typedef struct Forge {
     u8 unk9E1A;
 } Forge;
 
-static inline void slot_copy(Slot *d, Slot *s) {
+static inline void slot_copy(Unk089CC438_4C0 *d, Unk089CC438_4C0 *s) {
     d->unk0 = s->unk0;
-    d->type = s->type;
-    d->id = s->id;
-    d->flags = s->flags;
-    d->deco = s->deco;
+    d->unk1 = s->unk1;
+    d->unk2 = s->unk2;
+    d->unk4 = s->unk4;
+    d->unk6 = s->unk6;
 }
 
 typedef struct Weapon {
@@ -127,7 +110,7 @@ static inline u16 last(u8 t) {
 }
 
 s32 func_09AA29B8_lobby_task(Forge *o) {
-    Slot sl;
+    Unk089CC438_4C0 sl;
     Weapon *it;
     Ent *e;
     s32 i;
@@ -167,8 +150,8 @@ s32 func_09AA29B8_lobby_task(Forge *o) {
             break;
         }
         for (; i <= last(type); i++, it++) {
-            sl.type = it->type;
-            sl.id = it->id;
+            sl.unk1 = it->type;
+            sl.unk2 = it->id;
             rec = func_0885CA50(D_08A62C54, (u8 *)&sl);
             if (it->type == type && (mask & rec[4])) {
                 avail = func_0885DFA0(D_08A62C54, 0, i, 0);
@@ -204,20 +187,20 @@ s32 func_09AA29B8_lobby_task(Forge *o) {
     } else {
         type = 0;
         for (i = 0; i < n; e++, i++) {
-            slot_copy(&sl, &((Save *)D_089CC438)->slot[i]);
+            slot_copy(&sl, &D_089CC438->unk548[i]);
             if ((u8)func_08850704((char *)D_089CC438, i) == 1) {
                 e->state = 2;
             } else {
-                if (sl.type < 5) {
-                    e->name = func_0885C968(D_08A62C54, sl.type, sl.id);
+                if (sl.unk1 < 5) {
+                    e->name = func_0885C968(D_08A62C54, sl.unk1, sl.unk2);
                     e->state = 0;
                 } else {
-                    e->name = func_0885C968(D_08A62C54, sl.type, sl.id);
+                    e->name = func_0885C968(D_08A62C54, sl.unk1, sl.unk2);
                     e->state = 1;
                 }
                 e->price = 0;
-                e->type = sl.type;
-                e->id = sl.id;
+                e->type = sl.unk1;
+                e->id = sl.unk2;
             }
         }
         o->count = n;

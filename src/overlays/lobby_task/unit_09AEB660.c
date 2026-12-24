@@ -12,18 +12,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct {
-    u8 used;
-    u8 kind;
-    u16 id;
-    char pad_04[8];
-} Item;
-
-typedef struct {
-    char pad_000[0x548];
-    Item items[1];
-} Save;
-
 typedef union {
     u32 w;
     u8 b[4];
@@ -111,7 +99,7 @@ void func_09AEB660_lobby_task(char *self, Set *set) {
             color = 9;
             part = (u8)func_09AEE5A8_lobby_task(self, i + 1);
             slot = &set->slot[part];
-            if ((u8)func_09AEE410_lobby_task(self, 2, part, ((Save *)D_089CC438)->items[*slot].id) == 1) {
+            if ((u8)func_09AEE410_lobby_task(self, 2, part, D_089CC438->unk548[*slot].unk2) == 1) {
                 if (set->dye[part].base == 11) {
                     col.w = func_088DCB00();
                 } else {
@@ -121,7 +109,7 @@ void func_09AEB660_lobby_task(char *self, Set *set) {
                                          col.b[0], col.b[1], col.b[2]);
                 color = 0;
             }
-            if ((u8)func_09AEE410_lobby_task(self, 3, part, ((Save *)D_089CC438)->items[*slot].id) == 1) {
+            if ((u8)func_09AEE410_lobby_task(self, 3, part, D_089CC438->unk548[*slot].unk2) == 1) {
                 if (set->dye[part].mode == 1) {
                     col.w = func_088DCB00();
                 } else {

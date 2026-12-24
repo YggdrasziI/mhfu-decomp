@@ -41,7 +41,7 @@ typedef struct Group {
 
 s32 func_088DBBBC(Group *arg0, s32 arg1) {
     Unk089CC438 *g = D_089CC438;
-    u8 *rec = (u8 *)((char *)g + arg1 * 0x8C + 0x30);
+    u8 *rec = (u8 *)&g->unk30[arg1];
     s32 st = arg0->state[arg1];
     u16 a;
     u8 b;

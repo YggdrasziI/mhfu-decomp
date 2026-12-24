@@ -24,20 +24,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct {
-    s16 x;
-    s16 y;
-    s16 z;
-} Vec;
-
-typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u16 unk2;
-    u16 unk4;
-    Vec unk6;
-} Item;
-
 extern Unk089CC438 *D_089CC438;
 extern u8 D_08959FD6[];
 extern u8 D_08959FD8[];
@@ -68,19 +54,19 @@ extern s8 D_08973843[];
 extern s8 D_08973844[];
 extern s8 D_08973845[];
 
-extern s16 func_0885CE38(s32, Item *);
-extern s32 func_0885EAA4(s32, Item *);
+extern s16 func_0885CE38(s32, Unk089CC438_4C0 *);
+extern s32 func_0885EAA4(s32, Unk089CC438_4C0 *);
 extern s16 func_0885DB70(s32, u16, u16, u16);
 extern s16 func_0885DBD0(s32, u16, u16, u16);
 
 #define COPY(d, s) ((d)->unk0 = (s)->unk0, (d)->unk1 = (s)->unk1, (d)->unk2 = (s)->unk2, (d)->unk4 = (s)->unk4, (d)->unk6 = (s)->unk6)
 
 s16 func_0885D300(s32 arg0, char *arg1, u8 arg2, u8 arg3) {
-    Item buf[6];
+    Unk089CC438_4C0 buf[6];
     s16 val;
     s32 i;
-    Item *dst;
-    Item *src;
+    Unk089CC438_4C0 *dst;
+    Unk089CC438_4C0 *src;
     Unk089CC438 *g;
 
     g = D_089CC438;
@@ -90,14 +76,14 @@ s16 func_0885D300(s32 arg0, char *arg1, u8 arg2, u8 arg3) {
         || arg3 == 1) {
         i = 0;
         dst = buf;
-        COPY(&buf[0], (Item *)(arg1 + 0x4E8));
+        COPY(&buf[0], (Unk089CC438_4C0 *)(arg1 + 0x4E8));
         for (; i < 5; i++) {
-            COPY(&dst[1], (Item *)(arg1 + 0x4F4));
+            COPY(&dst[1], (Unk089CC438_4C0 *)(arg1 + 0x4F4));
             arg1 += 12;
             dst++;
         }
     } else {
-        src = (Item *)((char *)g + 0x4C0);
+        src = (Unk089CC438_4C0 *)g->unk4C0;
         COPY(&buf[0], &src[0]);
         COPY(&buf[2], &src[2]);
         COPY(&buf[3], &src[3]);

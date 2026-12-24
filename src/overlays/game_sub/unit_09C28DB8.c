@@ -35,13 +35,6 @@ typedef struct {
     s8 v;
 } Wt;
 
-typedef struct {
-    u16 id;
-    u16 unk2;
-    u16 ids[12];
-    u8 vals[12];
-} Rec;
-
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern u16 func_088900C4(char *, s32);
@@ -63,7 +56,7 @@ void func_09C28DB8_game_sub(s32 arg0) {
     s32 k6;
     s32 k7;
     s32 n;
-    Rec *p;
+    Unk089CC438_6A2E8 *p;
     s32 i;
     s32 j2;
     s32 j3;
@@ -72,11 +65,11 @@ void func_09C28DB8_game_sub(s32 arg0) {
     s32 j1;
     Wt *e;
 
-    p = (Rec *)((char *)D_089CC438 + 0x6A2E8);
+    p = (Unk089CC438_6A2E8 *)D_089CC438->unk6A2E8;
     for (i = 0; i < 3; i++, p++) {
         cnt = 0;
         n = 0;
-        if (p->id == 0 || p->ids[0] != 0) {
+        if (p->unk0 == 0 || p->unk4[0] != 0) {
             continue;
         }
         r = func_088900C4(D_08A631A0, 1) % 100;
@@ -87,48 +80,48 @@ void func_09C28DB8_game_sub(s32 arg0) {
             }
             r -= D_09CD13F8_game_sub[p->unk2].p[j1].w;
         }
-        if (p->id == 0xC2) {
+        if (p->unk0 == 0xC2) {
             for (k1 = 0; k1 < n; k1++) {
                 r = func_088900C4(D_08A631A0, 1) % 100;
                 for (e = D_09CD1350_game_sub; e->id != 0; e++) {
                     if (r < e->w) {
-                        p->ids[cnt] = e->id;
-                        p->vals[cnt] = e->v;
+                        p->unk4[cnt] = e->id;
+                        p->unk1C[cnt] = e->v;
                         cnt++;
                         break;
                     }
                     r -= e->w;
                 }
             }
-        } else if (p->id == 0xC3) {
+        } else if (p->unk0 == 0xC3) {
             for (k2 = 0; k2 < n; k2++) {
                 r = func_088900C4(D_08A631A0, 1) % 100;
                 for (e = D_09CD1388_game_sub; e->id != 0; e++) {
                     if (r < e->w) {
-                        p->ids[cnt] = e->id;
-                        p->vals[cnt] = e->v;
+                        p->unk4[cnt] = e->id;
+                        p->unk1C[cnt] = e->v;
                         cnt++;
                         break;
                     }
                     r -= e->w;
                 }
             }
-        } else if (p->id == 0xC4) {
+        } else if (p->unk0 == 0xC4) {
             for (k3 = 0; k3 < n; k3++) {
                 r = func_088900C4(D_08A631A0, 1) % 100;
                 for (e = D_09CD13C0_game_sub; e->id != 0; e++) {
                     if (r < e->w) {
-                        p->ids[cnt] = e->id;
-                        p->vals[cnt] = e->v;
+                        p->unk4[cnt] = e->id;
+                        p->unk1C[cnt] = e->v;
                         cnt++;
                         break;
                     }
                     r -= e->w;
                 }
             }
-        } else if (p->id == 0x5D) {
+        } else if (p->unk0 == 0x5D) {
             for (k4 = 0; k4 < n; k4++) {
-                p->ids[cnt] = p->id;
+                p->unk4[cnt] = p->unk0;
                 r = func_088900C4(D_08A631A0, 1) % 100;
                 for (j2 = 0; j2 < 3; j2++) {
                     if (r < D_09CD1420_game_sub[j2].w) {
@@ -136,12 +129,12 @@ void func_09C28DB8_game_sub(s32 arg0) {
                     }
                     r -= D_09CD1420_game_sub[j2].w;
                 }
-                p->vals[cnt] = D_09CD1420_game_sub[j2].v;
+                p->unk1C[cnt] = D_09CD1420_game_sub[j2].v;
                 cnt++;
             }
-        } else if (p->id == 0xBE) {
+        } else if (p->unk0 == 0xBE) {
             for (k5 = 0; k5 < n; k5++) {
-                p->ids[cnt] = p->id;
+                p->unk4[cnt] = p->unk0;
                 r = func_088900C4(D_08A631A0, 1) % 100;
                 for (j3 = 0; j3 < 3; j3++) {
                     if (r < D_09CD1428_game_sub[j3].w) {
@@ -149,13 +142,13 @@ void func_09C28DB8_game_sub(s32 arg0) {
                     }
                     r -= D_09CD1428_game_sub[j3].w;
                 }
-                p->vals[cnt] = D_09CD1428_game_sub[j3].v;
+                p->unk1C[cnt] = D_09CD1428_game_sub[j3].v;
                 cnt++;
             }
         } else {
             for (k6 = 0; k6 < n; k6++) {
-                p->ids[cnt] = p->id;
-                p->vals[cnt] = 1;
+                p->unk4[cnt] = p->unk0;
+                p->unk1C[cnt] = 1;
                 cnt++;
             }
         }
@@ -172,8 +165,8 @@ void func_09C28DB8_game_sub(s32 arg0) {
             r = func_088900C4(D_08A631A0, 1) % 100;
             for (e = D_09CD12F8_game_sub; e->id != 0; e++) {
                 if (r < e->w) {
-                    p->ids[cnt] = e->id;
-                    p->vals[cnt] = e->v;
+                    p->unk4[cnt] = e->id;
+                    p->unk1C[cnt] = e->v;
                     cnt++;
                     break;
                 }

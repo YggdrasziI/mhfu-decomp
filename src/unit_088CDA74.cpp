@@ -50,7 +50,7 @@ u8 func_088CDA74(char *arg0) {
             ok = 1;
             i = 0;
             do {
-                if ((bool) *(u8 *)((char *)D_089CC438 + (u8) i * 0x8C + 0x30) != 0) {
+                if ((bool) *(u8 *)&D_089CC438->unk30[(u8) i] != 0) {
                     if ((*(u8 *)(arg0 + 0x98) & (1 << i)) == 0) {
                         ok = 0;
                     }

@@ -153,7 +153,7 @@ extern "C" void func_09ADBB50_lobby_task(char *arg0, u16 arg1) {
                 }
             }
             for (i = 0; i < 3; i++) {
-                if (*(s8 *)((char *)D_089CC438 + i * 0x70 + 0x69BEC) != 0) {
+                if (D_089CC438->unk69BEC[i].unk0 != 0) {
                     Obj *o;
 
                     CREATE(o, 0x510, func_09AB82B0_lobby_task);

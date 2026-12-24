@@ -76,7 +76,7 @@ extern "C" s32 func_09A60418_lobby_task(char *arg0) {
         *(s8 *)(arg0 + 0x2A) += 1;
         break;
     case 1:
-        if (*(s8 *)((char *)D_089CC438 + 0x70000 - 0x5222) == 0 && *(s32 *)(arg0 + 0x38) == 1) {
+        if (D_089CC438->unk6ADDE == 0 && *(s32 *)(arg0 + 0x38) == 1) {
             pad &= 0xC06;
         }
         if (pad & 0x2000) {
@@ -107,7 +107,7 @@ extern "C" s32 func_09A60418_lobby_task(char *arg0) {
         }
         break;
     case 2:
-        if (*(s8 *)((char *)D_089CC438 + 0x70000 - 0x5222) == 0 && *(s32 *)(arg0 + 0x38) == 1) {
+        if (D_089CC438->unk6ADDE == 0 && *(s32 *)(arg0 + 0x38) == 1) {
             pad &= 0xC06;
         }
         switch (*(s8 *)(arg0 + 3)) {

@@ -12,25 +12,6 @@ typedef int s32;
 typedef unsigned int u32;
 
 typedef struct {
-    s16 slot0;
-    s16 slot1;
-    s16 slot2;
-} Slots;
-
-typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u16 unk2;
-    u16 unk4;
-    Slots slots;
-} Equip; /* 0xC */
-
-typedef struct {
-    char pad0[0x548];
-    Equip equip[1];
-} Game;
-
-typedef struct {
     s32 price;  /* 0x00 */
     char *name; /* 0x04 */
     s16 state;  /* 0x08 */
@@ -67,8 +48,8 @@ typedef struct {
     s32 count;   /* 0x48 */
     s32 flags;   /* 0x4C */
     char pad50[2];
-    Equip unk52;
-    Equip unk5E;
+    Unk089CC438_4C0 unk52;
+    Unk089CC438_4C0 unk5E;
     char pad6A[2];
     Entry ent[0x4ED];  /* 0x6C */
     Entry ent2[0x4ED]; /* 0x4F3C */
@@ -80,17 +61,17 @@ extern char *D_08A62C54;
 extern void *memset(void *, int, unsigned int);
 extern s16 func_08850EC4(Unk089CC438 *);
 extern s32 func_08850704(char *, s32);
-extern s32 func_0885E748(char *, Equip *);
-extern s32 func_0885E718(char *, Equip *);
+extern s32 func_0885E748(char *, Unk089CC438_4C0 *);
+extern s32 func_0885E718(char *, Unk089CC438_4C0 *);
 extern char *func_0885C968(char *, u8, u16);
 extern s16 func_08850E58(Unk089CC438 *);
 
-static inline void equip_copy(Equip *d, Equip *s) {
+static inline void equip_copy(Unk089CC438_4C0 *d, Unk089CC438_4C0 *s) {
     d->unk0 = s->unk0;
     d->unk1 = s->unk1;
     d->unk2 = s->unk2;
     d->unk4 = s->unk4;
-    d->slots = s->slots;
+    d->unk6 = s->unk6;
 }
 
 void func_09AA7478_lobby_task(Menu *o) {
@@ -98,7 +79,7 @@ void func_09AA7478_lobby_task(Menu *o) {
     s32 i;
     s16 n;
     s32 r;
-    Equip rec;
+    Unk089CC438_4C0 rec;
 
     e = o->ent;
     n = func_08850EC4(D_089CC438);
@@ -106,7 +87,7 @@ void func_09AA7478_lobby_task(Menu *o) {
     memset(e, 0, sizeof(o->ent));
     o->text = 0;
     for (i = 0; i < n; e++, i++) {
-        equip_copy(&rec, &((Game *)D_089CC438)->equip[i]);
+        equip_copy(&rec, &D_089CC438->unk548[i]);
         if ((u8)func_08850704((char *)D_089CC438, i) == 1) {
             e->state = 2;
         } else {

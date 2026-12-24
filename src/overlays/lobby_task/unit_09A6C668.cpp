@@ -183,11 +183,11 @@ extern "C" void func_09A6C668_lobby_task(char *arg0) {
         } else {
             if (D_089CC438->unk6AF19 == 1) {
                 if (!online()) {
-                    D_089CC438->unkBC = 0;
-                    D_089CC438->unk148 = 0;
-                    D_089CC438->unk1D4 = 0;
-                    D_089CC438->unk260 = 0;
-                    D_089CC438->unk2EC = 0;
+                    D_089CC438->unk30[1].unk0 = 0;
+                    D_089CC438->unk30[2].unk0 = 0;
+                    D_089CC438->unk30[3].unk0 = 0;
+                    D_089CC438->unk30[4].unk0 = 0;
+                    D_089CC438->unk30[5].unk0 = 0;
                     func_09A7C898_lobby_task(D_09B23690_lobby_task);
                 }
             }

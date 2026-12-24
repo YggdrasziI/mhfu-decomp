@@ -20,7 +20,7 @@ s32 func_08895FFC(char *arg0, u16 arg1);
 s32 func_08895FFC(char *arg0, u16 arg1) {
     u16 buttons;
 
-    if ((bool) (*(s32 *) ((char *)D_089CC438 + 0x70000 - 0x50EC) & 0x100) == 0) {
+    if ((bool) (D_089CC438->unk6AF14 & 0x100) == 0) {
         return 0;
     }
     switch (*(u8 *) (arg0 + 0x1117)) {

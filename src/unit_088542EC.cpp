@@ -85,7 +85,7 @@ s32 func_088542EC(Obj *arg0, Rec *arg1) {
     for (i = 0; i < 0x60; i++) {
         if (*(u16 *)arg0->recs[i].name == 0) {
             arg0->recs[i] = *arg1;
-            ((s32 *)((char *)D_089CC438 + 0x6A384))[i] = 0;
+            D_089CC438->unk6A384[i] = 0;
             func_08854BAC((char *)arg0, (char *)arg0 + i * 40 + 0x687D0);
             func_0885128C((char *)arg0, i);
             arg0->ents[i].unk26 = 0;

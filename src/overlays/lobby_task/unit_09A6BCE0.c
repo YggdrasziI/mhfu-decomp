@@ -99,7 +99,7 @@ void func_09A6BCE0_lobby_task(char *arg0, u8 arg1, u8 arg2) {
     func_0882F580(D_089CBBEC, &box, 0, arg1, 0xFF, 0);
     y = box.hE;
     for (i = 0; i < *(s8 *)(arg0 + 4); i++) {
-        it = (Item *)((char *)D_089CC438 + *(s8 *)(arg0 + i + 0xC) * 0x70 + 0x696FC);
+        it = (Item *)&D_089CC438->unk696FC[*(s8 *)(arg0 + i + 0xC)];
         price = func_09A6A5F0_lobby_task(arg0, it->b3, *(u16 *)(arg0 + 0x14), *(u8 *)(arg0 + 0x16));
         func_08890E38(D_08A631A8, D_089CC438->unk696F0 >= price ? 0 : 10);
         func_08891474(D_08A631A8, (s16)box.hC, y,

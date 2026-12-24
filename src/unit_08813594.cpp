@@ -117,7 +117,7 @@ extern "C" void func_08813594(char *arg0, s32 arg1) {
         r = 0x14;
         break;
     case 0x37:
-        id = *(u8 *)((char *)D_089CC438 + 0x6AF10);
+        id = D_089CC438->unk6AF10;
         v = D_09CE4808[id];
         v = (v != 0xFFFF) ? v : id;
         if ((u16)v == 1) {

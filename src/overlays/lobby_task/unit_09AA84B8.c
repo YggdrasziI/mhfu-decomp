@@ -11,25 +11,6 @@ typedef int s32;
 typedef unsigned int u32;
 
 typedef struct {
-    s16 slot0;
-    s16 slot1;
-    s16 slot2;
-} Slots;
-
-typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u16 unk2;
-    u16 unk4;
-    Slots slots;
-} Equip; /* 0xC */
-
-typedef struct {
-    char pad0[0x548];
-    Equip equip[1];
-} Game;
-
-typedef struct {
     s32 price;  /* 0x00 */
     char *name; /* 0x04 */
     s16 state;  /* 0x08 */
@@ -66,8 +47,8 @@ typedef struct {
     s32 count;   /* 0x48 */
     s32 flags;   /* 0x4C */
     char pad50[2];
-    Equip unk52;
-    Equip unk5E;
+    Unk089CC438_4C0 unk52;
+    Unk089CC438_4C0 unk5E;
     char pad6A[2];
     Entry ent[0x4ED];  /* 0x6C */
     Entry ent2[0x4ED]; /* 0x4F3C */
@@ -79,11 +60,11 @@ extern char *D_09B22D70_lobby_task;
 
 extern void func_09A7B178_lobby_task(char *, s32);
 extern u16 func_08853ABC(Unk089CC438 *, s32, u16, u16);
-extern void func_0885E9F8(char *, Equip *, s32);
+extern void func_0885E9F8(char *, Unk089CC438_4C0 *, s32);
 
 void func_09AA84B8_lobby_task(Menu *o) {
     Entry *e = &o->list[o->cur];
-    Equip *q = &((Game *)D_089CC438)->equip[o->equip];
+    Unk089CC438_4C0 *q = &D_089CC438->unk548[o->equip];
 
     func_08853ABC(D_089CC438, e->id, 1, 0xFFFF);
     func_09A7B178_lobby_task(D_09B22D70_lobby_task, 16);

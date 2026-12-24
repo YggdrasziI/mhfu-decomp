@@ -49,7 +49,7 @@ void func_09A69D30_lobby_task(Obj *o)
     s8 c;
 
     for (i = 0; i < 5; i++) {
-        c = *(s8 *)((char *)D_089CC438 + (s8)i * 0x70 + 0x696FC);
+        c = D_089CC438->unk696FC[(s8)i].unk0;
         if (c != 0) {
             o->id[i] = c;
             o->order[i] = i;

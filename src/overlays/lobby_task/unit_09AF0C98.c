@@ -1,6 +1,7 @@
 /* unit_09AF0C98: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AF0C98_lobby_task.
  */
+#include "unk_game.h"
 
 /* Takes a record out of the offer and moves the next ones up. */
 
@@ -108,29 +109,7 @@ typedef struct {
     /* 0x69518 */ Rec offer[5];
 } Save;
 
-typedef struct {
-    s32 a;
-    s32 b;
-} Pair;
-
-typedef struct {
-    /* 0x00000 */ u8 unk0[0x696F0];
-    /* 0x696F0 */ u32 money;
-    /* 0x696F4 */ u8 unk696F4[8];
-    /* 0x696FC */ Rec ent[5];
-    /* 0x6992C */ u8 mode;
-    /* 0x6992D */ u8 unk6992D[2];
-    /* 0x6992F */ u8 slot;
-    /* 0x69930 */ u8 unk69930[0x2BC];
-    /* 0x69BEC */ Rec guest[13];
-    /* 0x6A19C */ u8 unk6A19C;
-    /* 0x6A19D */ u8 unk6A19D[3];
-    /* 0x6A1A0 */ u16 mask;
-    /* 0x6A1A2 */ u8 unk6A1A2[6];
-    /* 0x6A1A8 */ Pair pair[13];
-} Game;
-
-extern Game *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern void memset(void *, s32, s32);
 
 static inline void rec_copy(Rec *d, Rec *s) {

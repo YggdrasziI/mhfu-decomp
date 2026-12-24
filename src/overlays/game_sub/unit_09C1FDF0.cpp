@@ -107,7 +107,7 @@ s32 func_09C1FDF0_game_sub(char *arg0) {
         *(u8 *)(arg0 + 0x306) = 0;
         for (i = 0; i < 3; i++) {
             *(Rec *)(arg0 + i * 0x70) = *(Rec *)((char *)D_089CC438 + i * 0x70 + 0x69BEC);
-            *(u8 *)(arg0 + i + 0x1E4) = *(u8 *)(arg0 + i + 0x1E0) = *(u8 *)((char *)D_089CC438 + i + 0x6A19D);
+            *(u8 *)(arg0 + i + 0x1E4) = *(u8 *)(arg0 + i + 0x1E0) = D_089CC438->unk6A19D[i];
         }
         for (; i < 13; i++) {
             *(u8 *)(arg0 + i + 0x1E4) = 0;

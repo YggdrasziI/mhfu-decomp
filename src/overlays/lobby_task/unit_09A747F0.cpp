@@ -87,7 +87,7 @@ static inline void reset_entries(void) {
     s32 i;
 
     for (i = 0; i < 5; i++) {
-        s8 *e = (s8 *)((char *)D_089CC438 + i * 0x70 + 0x696FC);
+        s8 *e = (s8 *)&D_089CC438->unk696FC[i];
 
         if (*e == 1) {
             *e = 3;

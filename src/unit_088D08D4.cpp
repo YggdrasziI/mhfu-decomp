@@ -13,7 +13,7 @@
  * C++: bool conversions. Optimized for speed. The sine is a VFPU `asm` block
  * (notes/COMPILER.md, "VFPU in asm blocks").
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -46,14 +46,9 @@ typedef union State {
     char pad[8];
 } State;
 
-typedef struct Game {
-    char pad0[0x1C];
-    u16 unk1C;
-} Game;
-
 extern "C" {
 
-extern Game *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u32 *D_089CC000;
 extern float D_089AF984[];
 extern u8 D_089AF9C8[][2];

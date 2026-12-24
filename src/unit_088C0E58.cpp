@@ -117,7 +117,7 @@ s32 func_088C0E58(char *arg0) {
         rec = *(char **)(arg0 + 0x94C) + k * 0x6B100;
         s = (Src *)(rec + 0x1000);
         if (*(u8 *)(rec + 0x1012) == 1) {
-            d = (Slot *)((char *)D_089CC438 + k * 0x8C + 0x30);
+            d = (Slot *)&D_089CC438->unk30[k];
             d->used = 1;
             di = &d->info;
             di->name[0] = s->name[0];

@@ -117,7 +117,7 @@ void func_088DCFCC(UnkObj_A *arg0) {
     for (i = 0; i < 0x20; i++) {
         o->unk2FF[i] = 0;
     }
-    rec = (Rec *)((char *)D_089CC438 + arg0->unk1E6 * 0x8C + 0x30);
+    rec = (Rec *)&D_089CC438->unk30[arg0->unk1E6];
     *(u8 *)((char *)arg0 + 0x4E0) = rec->unk10;
     arg0->unk4E1 = rec->unk11;
     *(s32 *)((char *)arg0 + 0x4E4) = rec->unk2C;

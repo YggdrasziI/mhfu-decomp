@@ -93,8 +93,8 @@ void func_088AB980(s32 arg0, s32 arg1, Msg *msg) {
                 slots.unk1 = b;
                 gg->bits[b / 32] |= (1 << (b % 32));
             }
-            slots.unk4 = D_089CC438->unk410;
-            slots.unk8 = D_089CC438->unk414;
+            slots.unk4 = D_089CC438->unk410[0];
+            slots.unk8 = D_089CC438->unk410[1];
             func_088AB6D0(arg0, 2, &slots);
         }
         break;
@@ -110,8 +110,8 @@ void func_088AB980(s32 arg0, s32 arg1, Msg *msg) {
             p = func_088DCEBC(D_09A4F0C4, msg->unk4);
             *(s16 *) (p + 0x5EC) = 1;
         }
-        D_089CC438->unk410 = msg->unk8;
-        D_089CC438->unk414 = msg->unkC;
+        D_089CC438->unk410[0] = msg->unk8;
+        D_089CC438->unk410[1] = msg->unkC;
         break;
     case 3:
         if (D_089CC438->unk420 == D_089CC438->unk28) {

@@ -105,7 +105,7 @@ s32 func_09A6B150_arcade_task(char *arg0, s8 arg1) {
         di->ent[j].c = s->ent[j].c;
         di->ent[j].d = s->ent[j].d;
         di->ent[j].pos = s->ent[j].pos;
-        u8 *e = (u8 *)((char *)D_089CC438 + j * 4 + 0x6AC3E);
+        u8 *e = (u8 *)&D_089CC438->unk6AC3E[j];
         di->extra[j][0] = e[0];
         di->extra[j][1] = e[1];
         di->extra[j][2] = e[2];

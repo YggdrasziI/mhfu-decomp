@@ -78,9 +78,9 @@ void func_09C1F918_game_sub(char *arg0) {
         if (func_09C1FDF0_game_sub(arg0) != 2) {
             *(u8 *)(arg0 + 0x150) = 2;
             func_09C26678_game_sub(arg0);
-            D_089CC438->unk6A19D = *(u8 *)(arg0 + 0x1E4);
-            D_089CC438->unk6A19E = *(u8 *)(arg0 + 0x1E5);
-            D_089CC438->unk6A19F = *(u8 *)(arg0 + 0x1E6);
+            D_089CC438->unk6A19D[0] = *(u8 *)(arg0 + 0x1E4);
+            D_089CC438->unk6A19D[1] = *(u8 *)(arg0 + 0x1E5);
+            D_089CC438->unk6A19D[2] = *(u8 *)(arg0 + 0x1E6);
         }
         break;
     case 2:

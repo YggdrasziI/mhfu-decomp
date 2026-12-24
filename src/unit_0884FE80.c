@@ -17,7 +17,7 @@ int func_0884FE80(Unk089CC438 *arg0, u16 arg1) {
     int w;
 
     if (id != 0xFFFF) {
-        w = ((volatile int *)((char *)arg0 + 0x4428))[(u16)(id >> 5)];
+        w = arg0->unk4428[(u16)(id >> 5)];
         return (w & (1 << (u16)(id % 32))) != 0;
     }
     return 0;

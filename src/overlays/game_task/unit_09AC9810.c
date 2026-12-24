@@ -48,7 +48,7 @@ s32 func_09AC9810_game_task(UnkObj_A *p) {
                     i = 0;
                     do {
                         e = func_088DCEBC(D_09A4F0C4, i);
-                        if (e != 0 && (s32)(*(u8 *)((char *)D_089CC438 + (u8)i * 0x8C + 0x30) != 0) != 0 &&
+                        if (e != 0 && (s32)(D_089CC438->unk30[(u8)i].unk0 != 0) != 0 &&
                             p->unk29A == *(u16 *)(e + 0x29A)) {
                             break;
                         }

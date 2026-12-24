@@ -118,7 +118,7 @@ s32 func_088516A4(Unk089CC438 *arg0, u8 arg1, u8 arg2, u16 arg3, u8 arg4) {
 
 s32 func_0885187C(Unk089CC438 *arg0, s32 arg1, u32 arg) {
     s32 ret = -1;
-    Sub30 *p = (Sub30 *)((char *)arg0 + arg1 * 0x8C + 0x30);
+    Sub30 *p = (Sub30 *)&arg0->unk30[arg1];
 
     switch (arg) {
     case 0:

@@ -32,7 +32,7 @@ void func_0887A838(char *arg0) {
     *(s32 *)(arg0 + 0xB8) = 0;
     *(s32 *)(arg0 + 0x120) = *(s32 *)(arg0 + 0xB0) + *(s32 *)(arg0 + 0xB4);
     *(s32 *)(arg0 + 0x14) = func_0887E9AC((s32)arg0, *(s32 *)(arg0 + 0x120), 0);
-    if (*(u32 *)(arg0 + 0x120) > ((u32 *)((char *)D_089CC438 + 0x6397C))[D_089CC438->unk6AF12]) {
+    if (*(u32 *)(arg0 + 0x120) > D_089CC438->unk4A58[92].unk404[D_089CC438->unk6AF12]) {
         *(s16 *)(arg0 + 0xAC) = 1;
         func_088585E8(D_089CC438, D_08A62C7C + 0x684, 10, *(s32 *)(arg0 + 0x120), 0);
     } else {

@@ -77,12 +77,12 @@ void func_088D8000(char *arg0) {
     *(u8 *)(arg0 + 0x67C) = 0;
     if (*(u8 *)(arg0 + 0x1E8) == 0xA) {
         if (func_088D6A1C(arg0, 0xD9) == 1) {
-            id = ((Pair *)((char *)D_089CC438 + 0x6AEA6))[*(u16 *)(arg0 + 0x686)].unk0;
+            id = D_089CC438->unk6AEA6[*(u16 *)(arg0 + 0x686)].unk0;
             if (id == 0x80 || id == 0) {
                 func_088D81F0(arg0);
             } else {
                 func_088D81E4(arg0);
-                *(u8 *)(arg0 + 0x55C) = D_0899D1A0[((Pair *)((char *)D_089CC438 + 0x6AEA6))[*(u8 *)(arg0 + 0x5F6)].unk0].unk0;
+                *(u8 *)(arg0 + 0x55C) = D_0899D1A0[D_089CC438->unk6AEA6[*(u8 *)(arg0 + 0x5F6)].unk0].unk0;
             }
         } else {
             func_088D81F0(arg0);

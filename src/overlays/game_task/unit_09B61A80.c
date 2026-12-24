@@ -29,11 +29,6 @@ typedef struct {
     Pair e[24];
 } Self;
 
-typedef struct {
-    u8 pad[0x6AEA6];
-    Pair e[24];
-} Save;
-
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern char *D_08A62C7C;
@@ -56,13 +51,13 @@ void func_09B61A80_game_task(Self *self) {
         self->e[i].qty = 0;
     }
     for (i = 0; i < 24; i++) {
-        id = ((Save *)D_089CC438)->e[i].id;
-        if (id != 0 && ((Save *)D_089CC438)->e[i].qty > 0) {
+        id = D_089CC438->unk6AEA6[i].unk0;
+        if (id != 0 && D_089CC438->unk6AEA6[i].unk2 > 0) {
             it = &D_0899D198[id];
             if (it->flags & 0x10) {
                 self->e[0].id = id;
-                self->e[0].qty = ((Save *)D_089CC438)->e[i].qty;
-                func_0886F79C(D_08A62C7C, obj, ((Save *)D_089CC438)->e[i].qty * it->price);
+                self->e[0].qty = D_089CC438->unk6AEA6[i].unk2;
+                func_0886F79C(D_08A62C7C, obj, D_089CC438->unk6AEA6[i].unk2 * it->price);
                 func_0886F7FC(D_08A62C7C, id);
                 func_088D839C(obj, i);
                 self = (Self *)((char *)self + 4);

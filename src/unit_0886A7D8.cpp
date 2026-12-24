@@ -14,7 +14,7 @@ typedef int s32;
 extern Unk089CC438 *D_089CC438;
 
 static inline bool func_active(Unk089CC438 *g, u8 i) {
-    return *(u8 *)((char *)g + i * 0x8C + 0x30) != 0;
+    return *(u8 *)&g->unk30[i] != 0;
 }
 
 extern "C" bool func_0886A7D8(char *arg0, s32 arg1) {

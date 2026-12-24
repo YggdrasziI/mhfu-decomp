@@ -75,7 +75,7 @@ void func_088DB990(Group *arg0) {
     s32 i;
 
     for (i = 0; i < 6; i++) {
-        if ((bool) *(u8 *)((char *)D_089CC438 + (u8) i * 0x8C + 0x30) != 0) {
+        if ((bool) *(u8 *)&D_089CC438->unk30[(u8) i] != 0) {
             func_088DB608(arg0, i);
         }
     }

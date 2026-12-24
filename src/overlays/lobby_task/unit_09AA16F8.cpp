@@ -11,18 +11,6 @@ typedef int s32;
 typedef unsigned int u32;
 
 typedef struct {
-    s16 v[3];
-} Slots;
-
-typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u16 unk2;
-    u16 unk4;
-    Slots unk6;
-} Rec;
-
-typedef struct {
     s32 unk0;
     char pad4[4];
     s16 unk8;
@@ -68,8 +56,8 @@ typedef struct {
     s32 unk4C;
     s8 unk50;
     char pad51[1];
-    Rec unk52;
-    Rec unk5E;
+    Unk089CC438_4C0 unk52;
+    Unk089CC438_4C0 unk5E;
     char pad6A[0x9E1A - 0x6A];
     u8 unk9E1A;
 } Menu;
@@ -82,7 +70,7 @@ extern "C" void func_09AA16F8_lobby_task(Menu *arg0, u8 arg1) {
     switch (arg1) {
     case 5:
     case 6:
-        arg0->unk52 = *(Rec *)((char *)D_089CC438 + 0x4C0);
+        arg0->unk52 = D_089CC438->unk4C0[0];
         break;
     case 0:
     case 1:
@@ -91,7 +79,7 @@ extern "C" void func_09AA16F8_lobby_task(Menu *arg0, u8 arg1) {
     case 4: {
         s32 off = arg1 * 0xC;
 
-        arg0->unk52 = *(Rec *)((char *)D_089CC438 + off + 0x4CC);
+        arg0->unk52 = *(Unk089CC438_4C0 *)((char *)D_089CC438 + off + 0x4CC);
         break;
     }
     }

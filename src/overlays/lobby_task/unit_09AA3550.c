@@ -11,23 +11,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct Deco {
-    s16 v[3];
-} Deco;
-
-typedef struct Slot {
-    u8 unk0;
-    u8 type;    /* 0x1 */
-    u16 id;     /* 0x2 */
-    u16 flags;  /* 0x4 */
-    Deco deco;  /* 0x6 */
-} Slot; /* 0xC */
-
-typedef struct Save {
-    u8 pad0[0x548];
-    Slot slot[1]; /* 0x548 */
-} Save;
-
 typedef struct Ent {
     s32 price;  /* 0x00 */
     char *name; /* 0x04 */
@@ -72,8 +55,8 @@ typedef struct Forge {
     s32 flags;     /* 0x4C */
     u8 unk50;
     u8 pad51;
-    Slot unk52;
-    Slot unk5E;
+    Unk089CC438_4C0 unk52;
+    Unk089CC438_4C0 unk5E;
     u8 pad6A[2];
     Ent ent[0x4ED];  /* 0x6C */
     Ent ent2[0x4ED]; /* 0x4F3C */
@@ -83,12 +66,12 @@ typedef struct Forge {
     u8 unk9E1A;
 } Forge;
 
-static inline void slot_copy(Slot *d, Slot *s) {
+static inline void slot_copy(Unk089CC438_4C0 *d, Unk089CC438_4C0 *s) {
     d->unk0 = s->unk0;
-    d->type = s->type;
-    d->id = s->id;
-    d->flags = s->flags;
-    d->deco = s->deco;
+    d->unk1 = s->unk1;
+    d->unk2 = s->unk2;
+    d->unk4 = s->unk4;
+    d->unk6 = s->unk6;
 }
 
 extern char *D_089CBBEC;
@@ -104,7 +87,7 @@ extern u8 func_088303E8(char *, char *, s32, char *);
 extern char *func_09A7B790_lobby_task(s32, u16);
 extern void func_09AA16F8_lobby_task(Forge *, u8);
 extern void func_09AA17C8_lobby_task(Forge *, u8, u16, u16);
-extern u8 func_09AE8CF0_lobby_task(char *, char *, Slot *, s32);
+extern u8 func_09AE8CF0_lobby_task(char *, char *, Unk089CC438_4C0 *, s32);
 
 void func_09AA3550_lobby_task(Forge *o) {
     Ent *e = &o->list[o->unk40];
@@ -134,7 +117,7 @@ void func_09AA3550_lobby_task(Forge *o) {
                 break;
             }
         } else {
-            slot_copy(&o->unk5E, &((Save *)D_089CC438)->slot[o->unk40]);
+            slot_copy(&o->unk5E, &D_089CC438->unk548[o->unk40]);
             switch (o->page) {
             case 0:
                 o->unk36 = 0;
@@ -176,7 +159,7 @@ void func_09AA3550_lobby_task(Forge *o) {
                 break;
             }
         } else {
-            slot_copy(&o->unk5E, &((Save *)D_089CC438)->slot[o->unk40]);
+            slot_copy(&o->unk5E, &D_089CC438->unk548[o->unk40]);
             switch (o->page) {
             case 0:
                 o->unk36 = 0;

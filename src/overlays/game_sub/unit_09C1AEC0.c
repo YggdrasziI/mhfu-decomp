@@ -193,8 +193,8 @@ void func_09C1AEC0_game_sub(Obj *a0)
             u32 t;
             for (t = 0; t < 3; t++) {
                 g = D_089CC438;
-                if (*(s8 *)((char *)g + t * 0x70 + 0x69BEC) != 0) {
-                    a0->ent[t + 5].unk8 = *(u8 *)((char *)g + t + 0x6A19D);
+                if (g->unk69BEC[t].unk0 != 0) {
+                    a0->ent[t + 5].unk8 = g->unk6A19D[t];
                     a0->ent[t + 5].unk4 = n;
                     n++;
                 }

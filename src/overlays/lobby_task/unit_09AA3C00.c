@@ -1,7 +1,7 @@
 /* unit_09AA3C00: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA3C00_lobby_task.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -22,11 +22,6 @@ typedef struct Slot {
     u16 flags;  /* 0x4 */
     Deco deco;  /* 0x6 */
 } Slot; /* 0xC */
-
-typedef struct Save {
-    u8 pad0[0x548];
-    Slot slot[1]; /* 0x548 */
-} Save;
 
 typedef struct Ent {
     s32 price;  /* 0x00 */
@@ -93,7 +88,7 @@ typedef struct Recipe {
     u16 next[6];  /* 0x10 */
 } Recipe; /* 0x1C */
 
-extern Save *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C54;
 extern Recipe D_0894F9C4[];
 extern Recipe D_0895778C[];
@@ -148,8 +143,8 @@ void func_09AA3C00_lobby_task(Forge *o) {
 
     memset(e, 0, sizeof(o->ent2));
     o->list = o->ent2;
-    type = D_089CC438->slot[idx].type;
-    id = D_089CC438->slot[idx].id;
+    type = D_089CC438->unk548[idx].unk1;
+    id = D_089CC438->unk548[idx].unk2;
     if (type == 5) {
         rec = &D_0894F9C4[id];
         n = 0;
@@ -215,7 +210,7 @@ void func_09AA3C00_lobby_task(Forge *o) {
     } else {
         j = 0;
         value = func_0885CB98(D_08A62C54, type, id);
-        fl = D_089CC438->slot[idx].flags;
+        fl = D_089CC438->unk548[idx].unk4;
         o->unk9E10[0] = fl;
         o->unk9E10[1] = fl;
         o->unk9E10[2] = fl;

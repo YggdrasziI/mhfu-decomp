@@ -13,6 +13,6 @@ void func_08857148(Unk089CC438 *arg0, s32 arg1, s32 arg2) {
 
     if (arg1 >= 0x5209 && arg1 < 0x5220) {
         n = arg2 + (arg1 - 0x5209) * 5;
-        ((s32 *)((char *)arg0 + 0x696D4))[n / 32] |= 1 << (n % 32);
+        arg0->unk696D4[n / 32] |= 1 << (n % 32);
     }
 }

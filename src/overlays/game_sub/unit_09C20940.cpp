@@ -1,6 +1,7 @@
 /* unit_09C20940: 0x09C20940-0x09C21B90, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C20940_game_sub.
  */
+#include "unk_game.h"
 
 /* func_09C20940_game_sub, overlay game_sub.ovl (ULES01213). */
 
@@ -55,7 +56,7 @@ typedef struct {
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern s32 D_09B22D70;
 extern s32 D_08A62D8C;
@@ -71,7 +72,7 @@ extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern char *func_09A7B790(s32, u16);
 extern int strcpy(char *, char *);
 
-#define REC(i) ((Rec *)(D_089CC438 + (i) * 0x70 + 0x69BEC))
+#define REC(i) (Rec *)&D_089CC438->unk69BEC[i]
 
 /* Index re-extended with seb: the original sign-extends the already signed
  * index of the second record copy once more (hypothesis: an s32 parameter
@@ -91,7 +92,7 @@ s32 func_09C20940_game_sub(char *p)
     s8 x;
     s8 y;
 
-    pad = func_0884FB6C(D_089CC438);
+    pad = func_0884FB6C((char *)D_089CC438);
     switch (*(u8 *)(p + 0x152)) {
     case 0:
         n = 4;
@@ -108,7 +109,7 @@ s32 func_09C20940_game_sub(char *p)
         if (pad & 0x4000) {
             if (*(u8 *)(p + 0x160) == 0) {
                 if (*(u8 *)(p + 0x154) != 3) {
-                    x = (D_089CC438 + *(u8 *)(p + 0x154) * 0x70)[0x69BEC];
+                    x = D_089CC438->unk69BEC[*(u8 *)(p + 0x154)].unk0;
                     if (x != 0) {
                         if (!(x & 2)) {
                             func_08883988(D_08A62D8C, 3, 0x3E, 0, 0, 0, 0, 0, 0);
@@ -119,8 +120,8 @@ s32 func_09C20940_game_sub(char *p)
                                 }
                                 r = REC(*(u8 *)(p + 0x154));
                                 r->f00 |= 2;
-                                strcpy(D_089CC438 + 0x6A210, func_09A7B790(D_09B22D70, D_09B05300[r->f01]));
-                                strcpy(D_089CC438 + 0x6A224, func_09A7B790(D_09B22D70, D_09B05480[r->f02]));
+                                strcpy((char *)D_089CC438 + 0x6A210, func_09A7B790(D_09B22D70, D_09B05300[r->f01]));
+                                strcpy((char *)D_089CC438 + 0x6A224, func_09A7B790(D_09B22D70, D_09B05480[r->f02]));
                             }
                         } else {
                             func_09A7BA50(D_09B22D70, 7);
@@ -129,11 +130,11 @@ s32 func_09C20940_game_sub(char *p)
                         func_09A7BA50(D_09B22D70, 7);
                     }
                 } else {
-                    if (func_08857C38(D_089CC438) != 0) {
+                    if (func_08857C38((char *)D_089CC438) != 0) {
                         func_09A7BA50(D_09B22D70, 0);
-                        *(s8 *)(D_089CC438 + 0x69BEC) &= ~2;
-                        *(s8 *)(D_089CC438 + 0x69C5C) &= ~2;
-                        *(s8 *)(D_089CC438 + 0x69CCC) &= ~2;
+                        D_089CC438->unk69BEC[0].unk0 &= ~2;
+                        D_089CC438->unk69BEC[1].unk0 &= ~2;
+                        D_089CC438->unk69BEC[2].unk0 &= ~2;
                     } else {
                         func_09A7BA50(D_09B22D70, 7);
                     }
@@ -197,8 +198,8 @@ s32 func_09C20940_game_sub(char *p)
         *(s8 *)(p + 0x157) |= 0x10;
         if (pad & 0x4000) {
             if (*(u8 *)(p + 0x166) == 0) {
-                (D_089CC438 + *(s8 *)(p + 0x16E) * 0x70)[0x69BEC] &= ~2;
-                (D_089CC438 + *(s8 *)(p + 0x16F) * 0x70)[0x69BEC] &= ~2;
+                D_089CC438->unk69BEC[*(s8 *)(p + 0x16E)].unk0 &= ~2;
+                D_089CC438->unk69BEC[*(s8 *)(p + 0x16F)].unk0 &= ~2;
                 *(u8 *)(p + 0x152) = 3;
             } else {
                 *(u8 *)(p + 0x152) = 0;
@@ -240,9 +241,9 @@ s32 func_09C20940_game_sub(char *p)
         *(s8 *)(p + 0x16E) = -1;
         *(s8 *)(p + 0x16F) = -1;
         *(u8 *)(p + 0x156) = 0xE;
-        *(u8 *)(D_089CC438 + 0x6A19D) = *(u8 *)(p + 0x1E4);
-        *(u8 *)(D_089CC438 + 0x6A19E) = *(u8 *)(p + 0x1E5);
-        *(u8 *)(D_089CC438 + 0x6A19F) = *(u8 *)(p + 0x1E6);
+        D_089CC438->unk6A19D[0] = *(u8 *)(p + 0x1E4);
+        D_089CC438->unk6A19D[1] = *(u8 *)(p + 0x1E5);
+        D_089CC438->unk6A19D[2] = *(u8 *)(p + 0x1E6);
         func_09A7BA50(D_09B22D70, 0);
         break;
     }

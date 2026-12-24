@@ -10,21 +10,16 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct {
-    u16 used;
-    short value;
-} Pair;
-
 extern Unk089CC438 *D_089CC438;
 
 int func_08879158(char *arg0) {
-    Pair *p = (Pair *)((char *)D_089CC438 + 0x390);
+    Unk089CC438_390 *p = (Unk089CC438_390 *)D_089CC438->unk390;
     int sum = 0;
     int i;
 
     for (i = 0; i < 32; i++, p++) {
-        if (p->used) {
-            sum += p->value;
+        if (p->unk0) {
+            sum += p->unk2;
         }
     }
     return sum;

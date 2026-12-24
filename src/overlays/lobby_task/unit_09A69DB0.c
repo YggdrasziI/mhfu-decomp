@@ -55,7 +55,7 @@ u8 func_09A69DB0_lobby_task(Obj *o)
     }
     for (i = 0; i < 5; i++) {
         if (o->id[i] != -1) {
-            if (o->id[i] != *(s8 *)((char *)D_089CC438 + (s8)i * 0x70 + 0x696FC)) {
+            if (o->id[i] != D_089CC438->unk696FC[(s8)i].unk0) {
                 return 0;
             }
         }

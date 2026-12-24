@@ -86,7 +86,7 @@ void func_09A6A7E8_lobby_task(Obj *o)
     n = s->b23B;
     if (n >= 0) {
         for (i = 0; i < 5; i++) {
-            if (*(s8 *)((char *)D_089CC438 + (s8)i * 0x70 + 0x696FC) != 0) {
+            if (D_089CC438->unk696FC[(s8)i].unk0 != 0) {
                 if (n == i) {
                     v = s->b23A;
                     if ((u8)func_09C1C6D0(D_09CFB898, i, (s16)v) == 1) {
@@ -98,13 +98,13 @@ void func_09A6A7E8_lobby_task(Obj *o)
             }
         }
     }
-    it = (Item *)((char *)D_089CC438 + 0x390);
+    it = (Item *)D_089CC438->unk390;
     for (i = 0; i < 32; i++) {
         it[i].id = 0;
         it[i].n = 0;
     }
     t = D_09CD0070[D_09CD0040[s->b239].b0];
-    it = (Item *)((char *)D_089CC438 + 0x390);
+    it = (Item *)D_089CC438->unk390;
     for (j = 0; j < 4; j++, t++) {
         if (s->b23D[j] != 0) {
             it->id = *t;

@@ -20,7 +20,7 @@ s32 func_09C1CA40_game_sub(void *p, u16 id)
 
     found = 0;
     for (i = 0; i < func_09C1B600_game_sub(p); i++) {
-        v = *(u16 *)((char *)D_089CC438 + i * 0x70 + 0x6970C);
+        v = D_089CC438->unk696FC[i].unk10;
         if (v != 0 && (u16)v == id) {
             found = 1;
         }

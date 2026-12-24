@@ -12,12 +12,6 @@ typedef unsigned short u16;
 typedef signed char s8;
 typedef unsigned char u8;
 
-typedef struct {
-    s16 a;
-    u8 b;
-    u8 c;
-} Ent;
-
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern s16 D_089A818C[][8];
@@ -45,7 +39,7 @@ void func_088727CC(char *arg0, char *arg1) {
     u8 idx;
     s32 k;
     Unk089CC438 *g;
-    Ent *p;
+    Unk089CC438_6A54A *p;
     s16 t;
     s16 a;
 
@@ -53,24 +47,24 @@ void func_088727CC(char *arg0, char *arg1) {
     g = D_089CC438;
     k = rank(arg0);
     if ((s32)((*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0) {
-        p = (Ent *)((char *)g + k * 32 + idx * 4 + 0x6A54A);
+        p = &g->unk6A54A[k][idx];
     } else {
-        p = (Ent *)((char *)g + 0x388);
+        p = (Unk089CC438_6A54A *)((char *)g + 0x388);
     }
-    if (p->a == 0) {
-        p->a = D_089A818C[k][idx];
+    if (p->unk0 == 0) {
+        p->unk0 = D_089A818C[k][idx];
     }
     *(s16 *)(arg1 + 0x41E) = D_089A818C[k][idx];
-    a = p->a;
+    a = p->unk0;
     *(s16 *)(arg1 + 0x2E4) = a;
     t = D_089A81DC[k][idx];
     if (a < t) {
         *(s16 *)(arg1 + 0x2E4) = t;
     }
     if (D_089CC438->unk480 == 0) {
-        *(u16 *)(arg1 + 0x774) = p->b;
+        *(u16 *)(arg1 + 0x774) = p->unk2;
         (*(u8 *)(arg1 + 0x1E8) + arg0)[0x5C2] = *(u16 *)(arg1 + 0x774);
-        (*(u8 *)(arg1 + 0x1E8) + arg0)[0x61C] = p->c;
+        (*(u8 *)(arg1 + 0x1E8) + arg0)[0x61C] = p->unk3;
         *(s16 *)(arg0 + 0x114) = *(s16 *)(arg1 + 0x2E4);
         *(u8 *)(arg0 + 0x74A) = *(u8 *)(arg1 + 0x1E8);
     }

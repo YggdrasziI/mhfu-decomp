@@ -160,12 +160,12 @@ extern "C" void func_09A74330_lobby_task(char *arg0) {
             *(u8 *)(arg0 + 0x73) = 0;
             func_08813DAC(D_089CBBE4);
             for (i = 4; i >= 0; i--) {
-                if (*(s8 *)((char *)D_089CC438 + i * 0x70 + 0x696FC) == 5) {
+                if (D_089CC438->unk696FC[i].unk0 == 5) {
                     func_09C1BBC8(D_09CFB898, i);
                 }
             }
             for (j = 0; j < 13; j++) {
-                if (*(s8 *)((char *)D_089CC438 + j * 0x70 + 0x69BEC) & 0x20) {
+                if (D_089CC438->unk69BEC[j].unk0 & 0x20) {
                     clear_entry(j);
                 }
             }

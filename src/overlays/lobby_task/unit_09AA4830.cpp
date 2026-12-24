@@ -11,29 +11,27 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern "C" {
-typedef struct { s16 a, b, c; } Gems;
-typedef struct { u8 used; u8 kind; u16 id; u16 level; Gems gems; } Equip;
 
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C54;
 
 extern s32 func_08850704(char *, s32);
-extern u8 func_0885EF20(s32, Equip *);
+extern u8 func_0885EF20(s32, Unk089CC438_4C0 *);
 
 u8 func_09AA4830_lobby_task(char *o) {
     s32 i = *(s32 *)(o + 0x40);
-    Equip eq;
+    Unk089CC438_4C0 eq;
     u8 max;
 
-    eq = *(Equip *)((char *)D_089CC438 + i * 12 + 0x548);
+    eq = D_089CC438->unk548[i];
     if ((u8)func_08850704((char *)D_089CC438, i) == 1) {
         return 0xFF;
     }
-    if (eq.kind == 5 || eq.kind == 6) {
+    if (eq.unk1 == 5 || eq.unk1 == 6) {
         return 0xFF;
     }
     max = func_0885EF20(D_08A62C54, &eq);
-    if (eq.level < max) {
+    if (eq.unk4 < max) {
         return 0xFF;
     }
     return 0;

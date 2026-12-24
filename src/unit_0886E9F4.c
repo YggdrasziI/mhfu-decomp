@@ -282,7 +282,7 @@ s16 func_0886E9F4(char *arg0, char *arg1, s16 pc) {
             *(s8 *)(arg0 + 6) = 6;
             pc = -1;
             func_088307BC(D_089CBBEC, func_0885151C((char *)D_089CC438, D_089AC5AC));
-            if ((s32)((*(u32 *)((char *)D_089CC438 + 0x6AF14) & 4) != 0) == 1) {
+            if ((s32)((D_089CC438->unk6AF14 & 4) != 0) == 1) {
                 break;
             }
             func_08830728(D_089CBBEC, 0, 0xF, 0);

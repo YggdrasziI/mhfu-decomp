@@ -33,17 +33,12 @@ extern void func_09AD2538_lobby_task(char *);
 extern void func_09AD2640_lobby_task(char *);
 extern void func_09AD27A0_lobby_task(char *);
 
-typedef struct Slot {
-    s8 state;
-    char unk1[0x6F];
-} Slot;
-
 extern char *D_09CFB898;
 extern Unk089CC438 *D_089CC438;
 extern const s32 D_09B089A0_lobby_task;
 
 void func_09AD20A8_lobby_task(char *self) {
-    if (((Slot *)((char *)D_089CC438 + 0x696FC))[U16(0x1E6)].state == 3) {
+    if (D_089CC438->unk696FC[U16(0x1E6)].unk0 == 3) {
         if (F32(0x488) == 1.0f && func_09C1C110(D_09CFB898, U16(0x1E6)) == 1) {
             F32(0x488) = 2.0f;
             if (U8(0x1D7) == 0) {

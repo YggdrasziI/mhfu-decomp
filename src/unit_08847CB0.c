@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 /* func_08847CB0 (ULES01213)
  *
@@ -22,18 +23,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct {
-    u16 a;
-    s16 b;
-} Ent;
-
-typedef struct {
-    char pad0[0x390];
-    Ent ent[32];
-    u32 bits[8];
-} G;
-
-extern G *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C7C;
 extern char *D_08A631A8;
 extern u16 D_089AC854[];
@@ -48,8 +38,8 @@ extern u8 D_0899D19B[][24];
 extern u8 D_0899D19D[][24];
 extern u8 D_0899D19E[][24];
 
-extern char *func_0885151C(G *, u16);
-extern char *func_08851528(G *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
+extern char *func_08851528(Unk089CC438 *, u16);
 extern void func_0882FC50(char *, char *, char *, s32);
 extern void func_0882D6F0(char *, u16, u16, u16, u16, s32, s32, s32);
 extern void func_08832B98(char *, s32);
@@ -58,8 +48,8 @@ extern void func_0882BE60(char *, u16, u16, u16, u16, s32, u8, u8, s32);
 extern void func_0882C11C(char *, s32, s32, s32, s32, s32, u8, u8, s32, s32);
 extern void func_0882AF70(char *, u16, u16, s32, s32, s32);
 extern void func_0882A9DC(char *, u16, u16, s32);
-extern s16 func_088569F8(G *, u16);
-extern s32 func_088568AC(G *, s32);
+extern s16 func_088569F8(Unk089CC438 *, u16);
+extern s32 func_088568AC(Unk089CC438 *, s32);
 extern void func_088915B0(char *, s16, s16, s8, char *, ...);
 extern int sprintf(char *, char *, ...);
 extern s32 func_08890E48(char *, char *);
@@ -82,12 +72,12 @@ void func_08847CB0(char *arg0) {
     s32 mask;
     s16 i;
     s32 off;
-    G *g = D_089CC438;
+    Unk089CC438 *g = D_089CC438;
     char buf[0x30];
 
     if ((s32)((*(u32 *)(p + 0x614) & 2) != 0) != 0) {
         if (D_08A62C7C[0x12D] == 0) {
-            mask = g->bits[0];
+            mask = g->unk410[0];
         } else {
             mask = -1;
         }
@@ -152,12 +142,12 @@ void func_08847CB0(char *arg0) {
         }
         {
             u8 idx = p[0x55D];
-            u16 id = (mask & (1 << (idx & 0x1F))) ? 0 : D_089CC438->ent[idx].a;
+            u16 id = (mask & (1 << (idx & 0x1F))) ? 0 : D_089CC438->unk390[idx].unk0;
             char *text;
             if (id == 0) {
                 text = func_08851528(D_089CC438, 0);
             } else {
-                s16 lvl = g->ent[idx].b;
+                s16 lvl = g->unk390[idx].unk2;
                 s16 v = func_088569F8(D_089CC438, id);
                 s16 st = -1;
                 if (v < 0) {

@@ -39,7 +39,7 @@ extern "C" void func_08841908(char *p) {
         e = func_088DCEBC(D_09A4F0C4, i);
         if (e == 0) continue;
         if ((bool)(*(s32 *)(e + 4) & 1) == 0) continue;
-        if ((bool)*(u8 *)((char *)D_089CC438 + (u8)i * 0x8C + 0x30) != 0 || *(u8 *)(e + 0x1E8) == 0xC) {
+        if ((bool)*(u8 *)&D_089CC438->unk30[(u8)i] != 0 || *(u8 *)(e + 0x1E8) == 0xC) {
             *lp++ = e;
             n++;
         }

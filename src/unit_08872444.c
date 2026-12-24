@@ -90,7 +90,7 @@ void func_08872444(char *arg0) {
             if ((s32)((u16)func_088900C4(D_08A631A0, 0) & 0x1F) >= c) {
                 break;
             }
-            *(u16 *)((char *)D_089CC438 + i * 4 + 0x390) = func_0887265C(val, (char *)D_089CC438 + i * 4 + 0x392);
+            D_089CC438->unk390[i].unk0 = func_0887265C(val, (char *)D_089CC438 + i * 4 + 0x392);
             chances++;
         }
     }

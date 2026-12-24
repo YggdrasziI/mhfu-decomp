@@ -69,13 +69,13 @@ void func_08853E20(Unk089CC438 *p) {
     u8 buf;
     Rec *rec;
 
-    p->unk6776A = p->unk4C1;
-    p->unk6776C = p->unk4C2;
-    p->unk6776E = p->unk4CE;
-    p->unk67770 = p->unk4DA;
-    p->unk67772 = p->unk4E6;
-    p->unk67774 = p->unk4F2;
-    p->unk67776 = p->unk4FE;
+    p->unk6776A = p->unk4C0[0].unk1;
+    p->unk6776C = p->unk4C0[0].unk2;
+    p->unk6776E = p->unk4C0[1].unk2;
+    p->unk67770 = p->unk4C0[2].unk2;
+    p->unk67772 = p->unk4C0[3].unk2;
+    p->unk67774 = p->unk4C0[4].unk2;
+    p->unk67776 = p->unk4C0[5].unk2;
     for (i = 0; i < 31; i++) {
         ((Big *)p)->rec[i].val = func_08850520(p, D_0899CB60[i].id);
         v = func_0885028C(p, D_0899CB60[i].id, &buf);

@@ -61,7 +61,7 @@ void func_09A85B90_lobby_task(char *arg0) {
     func_08890E38(D_08A631A8, 0);
     shown = 0;
     if (*(s8 *)(arg0 + 0x2B) == 1) {
-        if (*(s8 *)((char *)D_089CC438 + 0x70000 - 0x5222) == 0) {
+        if (D_089CC438->unk6ADDE == 0) {
             if ((u8)func_09A85B68_lobby_task(arg0) == 1) {
                 func_08890E38(D_08A631A8, 0);
             } else {

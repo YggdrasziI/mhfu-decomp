@@ -1,6 +1,7 @@
 /* unit_09A67DD0: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A67DD0_arcade_task.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -101,7 +102,7 @@ typedef struct {
 extern "C" {
 extern char *D_089CC01C;
 extern Queue *D_089CC434;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern Menu *D_089CBBEC;
 extern s32 D_08A62C6C;
 extern u16 D_08A62C74;
@@ -206,13 +207,13 @@ extern "C" void func_09A67DD0_arcade_task(Work *o) {
     u16 one[1];
 
     o->unk8C = o->unk8D;
-    func_08850FB8(D_089CC438);
+    func_08850FB8((char *)D_089CC438);
     switch (o->unk8C) {
     case 0:
         reset(o);
         o->unk8D = 1;
     case 1:
-        if (func_0884FB38(D_089CC438, 4) != 0) {
+        if (func_0884FB38((char *)D_089CC438, 4) != 0) {
             if (D_08A62C6C & 0x10) {
                 if (--o->unk98 < 0) {
                     o->unk98 = 4;
@@ -356,11 +357,11 @@ extern "C" void func_09A67DD0_arcade_task(Work *o) {
         break;
     case 5:
         if (!busy()) {
-            *(u16 *)(D_089CC438 + 0x6AF12) = o->unk9E;
-            ((Save *)D_089CC438)->unk47C = 0;
+            D_089CC438->unk6AF12 = o->unk9E;
+            D_089CC438->unk47C = 0;
             strcpy(((Save *)D_089CC438)->unk428, func_09A6DFE0_arcade_task(o, o->unk9E, 0));
             func_088B96D8(D_089CC434, 0, 0);
-            func_088B96D8(D_089CC434, 2, (s32)func_0885151C(D_089CC438, D_089ACBFA));
+            func_088B96D8(D_089CC434, 2, (s32)func_0885151C((char *)D_089CC438, D_089ACBFA));
             func_0884D754(D_089CC01C, 1, 0, 0);
             o->unk9A = 0;
             o->unk8D = 6;
@@ -369,7 +370,7 @@ extern "C" void func_09A67DD0_arcade_task(Work *o) {
     case 6:
         if (o->unkCC != 0) {
             o->unkA2 = 1;
-            *(s32 *)(D_089CC438 + 0x6AF14) |= 0x100;
+            D_089CC438->unk6AF14 |= 0x100;
             {
                 PMF pm = &C::func_09A6B4B0_arcade_task;
 
@@ -380,7 +381,7 @@ extern "C" void func_09A67DD0_arcade_task(Work *o) {
         }
         break;
     case 8:
-        func_0884FAC4(D_089CC438, 4);
+        func_0884FAC4((char *)D_089CC438, 4);
         if (D_08A62C6C & 0x80) {
             if (--o->unk99 < 0) {
                 o->unk99 = 8;
@@ -408,7 +409,7 @@ extern "C" void func_09A67DD0_arcade_task(Work *o) {
                 Ent *e = &((Save *)D_089CC438)->ent[D_089CBBEC->unk586];
 
                 if (e->unk0 != 0) {
-                    u16 n = func_08853ABC(D_089CC438, e->unk0, e->unk2, 0xFFFF);
+                    u16 n = func_08853ABC((char *)D_089CC438, e->unk0, e->unk2, 0xFFFF);
 
                     if (n == 0) {
                         e->unk2 = 0;
@@ -449,7 +450,7 @@ extern "C" void func_09A67DD0_arcade_task(Work *o) {
             }
             if (D_089CBBEC->unk5DA == 1) {
                 D_089CBBEC->unk5FE = 1;
-                D_089CBBEC->unk5FC = ((Ent *)(D_089CC438 + 0x43C8))[D_089CBBEC->unk586].unk0 + 0x18;
+                D_089CBBEC->unk5FC = D_089CC438->unk43C8[D_089CBBEC->unk586].unk0 + 0x18;
             }
             break;
         case 1:
@@ -510,7 +511,7 @@ extern "C" void func_09A67DD0_arcade_task(Work *o) {
     case 7:
         func_09A6CA08_arcade_task(o);
         func_09A6CEB0_arcade_task(o, func_09A6E348_arcade_task(o, D_089B7F5A));
-        if (func_0884FB38(D_089CC438, 4) != 0) {
+        if (func_0884FB38((char *)D_089CC438, 4) != 0) {
             u16 id;
 
             list[0] = D_089B7F5E;

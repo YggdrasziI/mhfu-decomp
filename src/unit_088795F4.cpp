@@ -125,7 +125,7 @@ extern "C" void func_088795F4(char *arg0) {
                     }
                     for (j = 0; j < n; j++) {
                         q = (char *)&((Pl *)(D_09A0B544 + 0xBE0))[j];
-                        if ((bool)*(u8 *)((char *)D_089CC438 + (u8)j * 0x8C + 0x30) == 0) {
+                        if ((bool)*(u8 *)&D_089CC438->unk30[(u8)j] == 0) {
                             continue;
                         }
                         if (memcmp(ent + 0x248, q + 0x71, 8) != 0) {

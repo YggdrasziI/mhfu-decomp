@@ -8,9 +8,9 @@ typedef unsigned short u16;
 typedef int s32;
 
 u16 func_0884FFB8(Unk089CC438 *arg0, u16 arg1) {
-    return ((u16 *)((char *)arg0 + 0x4580))[arg1 & 0xFFFF];
+    return ((u16 *)arg0->unk4580)[arg1 & 0xFFFF];
 }
 
 u16 func_0884FFCC(Unk089CC438 *arg0, u16 arg1) {
-    return ((u16 *)((char *)arg0 + 0x4634))[arg1 & 0xFFFF];
+    return ((u16 *)arg0->unk4634)[arg1 & 0xFFFF];
 }

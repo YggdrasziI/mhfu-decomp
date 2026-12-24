@@ -34,7 +34,7 @@ void func_09AC6EF8_game_task(char *p) {
             Unk089CC438 *d = D_089CC438;
             if ((s32)(*(u8 *)((char *)(*(u8 *)(p + 0x6DC) * 0x8C) + (s32)d + 0x30) != 0) == 0) {
                 for (i = 0; i < 4; i++) {
-                    if ((s32)(*(u8 *)((char *)d + (u8)i * 0x8C + 0x30) != 0) != 0) {
+                    if ((s32)(d->unk30[(u8)i].unk0 != 0) != 0) {
                         if (d->unk28 == i) {
                             *(u8 *)(p + 0x6DB) = 1;
                             *(u8 *)(p + 0x6DC) = D_089CC438->unk28;
@@ -57,7 +57,7 @@ void func_09AC6EF8_game_task(char *p) {
         }
         for (i = 0; i < 4; i++) {
             e = func_088DCEBC(D_09A4F0C4, i);
-            if (e != 0 && (s32)(*(u8 *)((char *)D_089CC438 + (u8)i * 0x8C + 0x30) != 0) != 0 &&
+            if (e != 0 && (s32)(D_089CC438->unk30[(u8)i].unk0 != 0) != 0 &&
                 i != D_089CC438->unk28 && *(u8 *)(e + 0x2A4) == 0 &&
                 *(u16 *)(p + 0x29A) == *(u16 *)(e + 0x29A) && !is_4_6(e)) {
                 sel = i;
@@ -72,7 +72,7 @@ void func_09AC6EF8_game_task(char *p) {
         if (found == 0) {
             for (i = 0; i < 4; i++) {
                 e = func_088DCEBC(D_09A4F0C4, i);
-                if (e != 0 && (s32)(*(u8 *)((char *)D_089CC438 + (u8)i * 0x8C + 0x30) != 0) != 0 &&
+                if (e != 0 && (s32)(D_089CC438->unk30[(u8)i].unk0 != 0) != 0 &&
                     i != D_089CC438->unk28 && *(u8 *)(e + 0x2A4) == 0 &&
                     !is_4_6(e)) {
                     sel = i;

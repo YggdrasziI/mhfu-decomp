@@ -82,7 +82,7 @@ void func_09CBC4B0_game_sub(Obj *o) {
         if (func_088855C4(D_08A62D8C, 6, 0x80, 0) != 0) {
             func_08885494(D_08A62D8C, 6, 0x80, 0, 0);
         }
-    } else if (!(o->w28 & 4) || !(((u8 *)D_089CC438)[0x419] & 1)) {
+    } else if (!(o->w28 & 4) || !(D_089CC438->unk419 & 1)) {
         if (D_089CC438->unk6AF0E == 0x2E) {
             func_088C6BCC(D_09A4F060, 6, 0x6D, 0, 0x80, 0, (char *)&o->v50, 6);
         } else if (D_089CC438->unk6AF0E != 0x52) {

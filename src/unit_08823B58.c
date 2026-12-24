@@ -19,7 +19,7 @@ void func_08823B58(char *arg0) {
     char *e;
     u8 kind;
 
-    if ((s32)((*(s32 *)((char *)D_089CC438 + 0x70000 - 0x50EC) & 1) != 0) != 0 ||
+    if ((s32)((D_089CC438->unk6AF14 & 1) != 0) != 0 ||
         D_089CC438->unk422 != 1) {
         i = 0;
         p = arg0;

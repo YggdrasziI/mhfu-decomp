@@ -31,31 +31,31 @@ u16 func_09C1B480_game_sub(void)
     switch (g->unk696F4) {
     case 3:
         for (a = 4; a >= 0; a--) {
-            if (*(s8 *)((char *)g + 0x696FC + a * 0x70) == 1)
+            if (g->unk696FC[a].unk0 == 1)
                 return a;
         }
         break;
     case 4:
         for (b = 4; b >= 0; b--) {
-            if (*(s8 *)((char *)g + 0x696FC + b * 0x70) == 4)
+            if (g->unk696FC[b].unk0 == 4)
                 return b;
         }
         break;
     case 5:
         for (c = 0; c < 13; c++) {
-            if ((((*(s8 *)((char *)g + 0x69BEC + c * 0x70) & 0x10) != 0) ^ 1) == 0)
+            if ((((g->unk69BEC[c].unk0 & 0x10) != 0) ^ 1) == 0)
                 return c;
         }
         break;
     case 6:
         for (d = 4; d >= 0; d--) {
-            if (*(s8 *)((char *)g + 0x696FC + d * 0x70) == 5)
+            if (g->unk696FC[d].unk0 == 5)
                 return d;
         }
         break;
     case 7:
         for (e = 0; e < 13; e++) {
-            if ((((*(s8 *)((char *)g + 0x69BEC + e * 0x70) & 0x20) != 0) ^ 1) == 0)
+            if ((((g->unk69BEC[e].unk0 & 0x20) != 0) ^ 1) == 0)
                 return e;
         }
         break;

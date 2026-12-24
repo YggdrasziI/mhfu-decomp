@@ -51,7 +51,7 @@ void func_09C296A8_game_sub(void)
     s32 acc;
 
     for (i = 0; i < 32; i++) {
-        *(u16 *)((char *)D_089CC438 + i * 4 + 0x390) = 0;
+        D_089CC438->unk390[i].unk0 = 0;
         *(u16 *)((char *)D_089CC438 + i * 4 + 0x392) = 0;
     }
     switch (*(u16 *)(D_09B23948 + 8)) {
@@ -126,8 +126,8 @@ void func_09C296A8_game_sub(void)
             for (e = tbl; e->id != 0; e++) {
                 acc += e->w[rank];
                 if (r < acc) {
-                    *(u16 *)((char *)D_089CC438 + k * 4 + 0x390) = e->id;
-                    *(s16 *)((char *)D_089CC438 + k * 4 + 0x392) = e->num;
+                    D_089CC438->unk390[k].unk0 = e->id;
+                    D_089CC438->unk390[k].unk2 = e->num;
                     break;
                 }
             }

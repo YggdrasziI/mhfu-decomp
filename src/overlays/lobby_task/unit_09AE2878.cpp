@@ -5,6 +5,7 @@
  * Changes one component of the free armour colour with the pad, for one
  * part or for all of them.
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -12,14 +13,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
-
-typedef struct Color {
-    u8 lo : 4;
-    u8 hi : 4;
-    u8 r;
-    u8 g;
-    u8 b;
-} Color;
 
 typedef struct Menu {
     char pad0[0x30];
@@ -54,21 +47,13 @@ typedef struct Menu {
     u8 unk68;
     u8 unk69;
     u8 unk6A;
-    Color unk6B[5];
+    Unk089CC438_6AC3E unk6B[5];
     u8 unk7F;
 } Menu;
 
-typedef struct G {
-    char pad0[0x28];
-    u8 unk28;
-    char pad29[0x6AC14];
-    u8 unk6AC3D;
-    Color color[5];
-} G;
-
 extern "C" {
 
-extern G *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
 extern s32 D_09A4F0C4;
 extern s32 D_08A62C68;
@@ -80,29 +65,29 @@ extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_088DA974(char *, char *, s32);
 extern char *func_088DCEBC(s32, s32);
 extern u8 func_09AEE320_lobby_task(Menu *, u8, u8);
-extern s32 func_09AEE610_lobby_task(Menu *, Color *, s32, s32, s32);
+extern s32 func_09AEE610_lobby_task(Menu *, Unk089CC438_6AC3E *, s32, s32, s32);
 
-static inline Color get_color(u8 i) {
-    return D_089CC438->color[i];
+static inline Unk089CC438_6AC3E get_color(u8 i) {
+    return D_089CC438->unk6AC3E[i];
 }
 
-static inline void put_color(u8 i, Color *c) {
-    G *g = D_089CC438;
+static inline void put_color(u8 i, Unk089CC438_6AC3E *c) {
+    Unk089CC438 *g = D_089CC438;
 
-    *(u8 *)&g->color[i] = *(u8 *)c;
-    g->color[i].r = c->r;
-    g->color[i].g = c->g;
-    g->color[i].b = c->b;
+    *(u8 *)&g->unk6AC3E[i] = *(u8 *)c;
+    g->unk6AC3E[i].unk1 = c->unk1;
+    g->unk6AC3E[i].unk2 = c->unk2;
+    g->unk6AC3E[i].unk3 = c->unk3;
 }
 
-static inline void put_color_at(u8 i, Color *c) {
-    G *g = D_089CC438;
+static inline void put_color_at(u8 i, Unk089CC438_6AC3E *c) {
+    Unk089CC438 *g = D_089CC438;
     s32 off = i * 4;
 
-    *(u8 *)&((G *)((char *)off + (s32)g))->color[0] = *(u8 *)c;
-    ((G *)((char *)off + (s32)g))->color[0].r = c->r;
-    ((G *)((char *)off + (s32)g))->color[0].g = c->g;
-    ((G *)((char *)off + (s32)g))->color[0].b = c->b;
+    *(u8 *)&((Unk089CC438 *)((char *)off + (s32)g))->unk6AC3E[0] = *(u8 *)c;
+    ((Unk089CC438 *)((char *)off + (s32)g))->unk6AC3E[0].unk1 = c->unk1;
+    ((Unk089CC438 *)((char *)off + (s32)g))->unk6AC3E[0].unk2 = c->unk2;
+    ((Unk089CC438 *)((char *)off + (s32)g))->unk6AC3E[0].unk3 = c->unk3;
 }
 
 void func_09AE2878_lobby_task(Menu *arg0) {
@@ -117,7 +102,7 @@ void func_09AE2878_lobby_task(Menu *arg0) {
     u8 changed;
     char *pl;
     s32 i;
-    Color c;
+    Unk089CC438_6AC3E c;
 
     db = 0;
     dg = 0;
@@ -170,7 +155,7 @@ void func_09AE2878_lobby_task(Menu *arg0) {
             }
         }
     } else {
-        Color col = get_color(arg0->unk69);
+        Unk089CC438_6AC3E col = get_color(arg0->unk69);
         if ((u8)func_09AEE610_lobby_task(arg0, &col, dr, dg, db) == 1) {
             changed = 1;
         }

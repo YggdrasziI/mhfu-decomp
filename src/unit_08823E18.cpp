@@ -17,11 +17,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct {
-    u16 a;
-    s16 b;
-} Pair;
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
@@ -36,7 +31,7 @@ extern s32 func_0881C45C(char *, u8 *, s32, u8);
 extern u16 func_0884FB6C(Unk089CC438 *);
 extern void func_0884FBA4(Unk089CC438 *, s32);
 extern u16 func_08853ABC(Unk089CC438 *, u16, u16, u16);
-extern Pair *func_08856884(Unk089CC438 *, s32);
+extern Unk089CC438_390 *func_08856884(Unk089CC438 *, s32);
 extern s16 func_088569F8(Unk089CC438 *, u16);
 extern void func_08858F1C(Unk089CC438 *, u16);
 extern void func_0885ACA0(s32, u16);
@@ -61,8 +56,8 @@ extern "C" s32 func_08823E18(char *p, s32 arg1) {
     s32 cnt;
     u8 col;
     u8 row;
-    Pair *q;
-    Pair *e;
+    Unk089CC438_390 *q;
+    Unk089CC438_390 *e;
 
     pad = func_0884FB6C(D_089CC438);
     if (*(u8 *)(p + 0x1218) == 0) {
@@ -223,14 +218,14 @@ extern "C" s32 func_08823E18(char *p, s32 arg1) {
         break;
     case 3:
         if ((u16)pad & 0x4000) {
-            Pair tmp = *(Pair *)ENT(0x390);
+            Unk089CC438_390 tmp = *(Unk089CC438_390 *)ENT(0x390);
             q = func_08856884(D_089CC438, *(u8 *)(p + 0x586));
-            e = (Pair *)((char *)D_089CC438 + *(u8 *)(p + 0x120C) * 4 + 0x390);
-            e->a = q->a;
-            e->b = q->b;
+            e = &D_089CC438->unk390[*(u8 *)(p + 0x120C)];
+            e->unk0 = q->unk0;
+            e->unk2 = q->unk2;
             q = func_08856884(D_089CC438, *(u8 *)(p + 0x586));
             *q = tmp;
-            func_0885ACA0(D_08A62C50, tmp.a);
+            func_0885ACA0(D_08A62C50, tmp.unk0);
             *(u8 *)(p + 0x120A) = 1;
             *(u16 *)(p + 0x5FC) = 0;
             *(u8 *)(p + 0x120E) &= 0xFE;

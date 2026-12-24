@@ -1,6 +1,7 @@
 /* unit_09A92118: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A92118_lobby_task.
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -35,27 +36,9 @@ typedef struct Menu {
     Entry ent[16]; /* 0x50 */
 } Menu;
 
-typedef struct Rec {
-    u16 id;       /* 0x00 */
-    u16 num;      /* 0x02 */
-    u16 ids[12];  /* 0x04 */
-    u8 vals[12];  /* 0x1C */
-} Rec; /* 0x28 */
-
-typedef struct Block {
-    u8 last;      /* 0x00 */
-    char pad1[0xAF];
-    Rec rec[3];   /* 0xB0 */
-} Block;
-
-typedef struct Game {
-    char pad0[0x6A238];
-    Block block;  /* 0x6A238 */
-} Game;
-
 extern char *D_08A62C50;
 extern s32 D_09A4F0C4;
-extern Game *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 extern char *func_088DCEBC(s32, s32);
 extern void func_09A92408_lobby_task(Menu *, s32);
@@ -74,24 +57,24 @@ void func_09A92118_lobby_task(Menu *o) {
     s32 bag;
     u8 i;
 
-    pl = func_088DCEBC(D_09A4F0C4, *(u8 *)((char *)D_089CC438 + 0x28));
+    pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     slot = o->slot;
     id = o->ent[o->cursor].id;
 
     switch (id) {
     case 0x43:
-        D_089CC438->block.rec[slot].num += 2;
-        if (D_089CC438->block.rec[slot].num > 2) {
-            D_089CC438->block.rec[slot].num = 2;
+        D_089CC438->unk6A2E8[slot].unk2 += 2;
+        if (D_089CC438->unk6A2E8[slot].unk2 > 2) {
+            D_089CC438->unk6A2E8[slot].unk2 = 2;
         }
         func_09A92408_lobby_task(o, o->slot);
         n = 1;
         break;
     case 0x44:
         for (i = 0; i < 3; i++) {
-            D_089CC438->block.rec[i].num += 2;
-            if (D_089CC438->block.rec[i].num > 2) {
-                D_089CC438->block.rec[i].num = 2;
+            D_089CC438->unk6A2E8[i].unk2 += 2;
+            if (D_089CC438->unk6A2E8[i].unk2 > 2) {
+                D_089CC438->unk6A2E8[i].unk2 = 2;
             }
         }
         func_09A92408_lobby_task(o, 3);
@@ -99,9 +82,9 @@ void func_09A92118_lobby_task(Menu *o) {
         n = 1;
         break;
     case 0x89:
-        D_089CC438->block.rec[slot].num += 1;
-        if (D_089CC438->block.rec[slot].num > 2) {
-            D_089CC438->block.rec[slot].num = 2;
+        D_089CC438->unk6A2E8[slot].unk2 += 1;
+        if (D_089CC438->unk6A2E8[slot].unk2 > 2) {
+            D_089CC438->unk6A2E8[slot].unk2 = 2;
         }
         func_09A92408_lobby_task(o, o->slot);
         n = 5;

@@ -79,8 +79,8 @@ u16 func_088495AC(char *arg0, u16 arg1) {
             mode = 3;
             break;
         }
-        *(s8 *)((char *)D_089CC438 + 0x70000 - 0x5227) = mode;
-        func_08880760(D_08A62D8C, *(s8 *)((char *)D_089CC438 + 0x70000 - 0x5227));
+        D_089CC438->unk6ADD9 = mode;
+        func_08880760(D_08A62D8C, D_089CC438->unk6ADD9);
     }
     return arg1 & 0x2008;
 }

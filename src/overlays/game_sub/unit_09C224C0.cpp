@@ -236,7 +236,7 @@ extern "C" s32 func_09C224C0_game_sub(char *p)
                     if (*(s8 *)((char *)D_089CC438 + off + 0x69BEC) == 0) {
                         idx = (u8)i;
                         if (idx < 13) {
-                            func_09C23428_game_sub((Ent *)((char *)D_089CC438 + idx * 0x70 + 0x69BEC), (Ent *)(p + 0x280));
+                            func_09C23428_game_sub((Ent *)&D_089CC438->unk69BEC[idx], (Ent *)(p + 0x280));
                             if (idx < 3) {
                                 *(s8 *)((char *)(idx * 0x70) + (s32)(char *)D_089CC438 + 0x69BEC) = 8;
                             } else {

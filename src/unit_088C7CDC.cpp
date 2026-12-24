@@ -60,7 +60,7 @@ void func_088C7CDC(Obj *arg0) {
     for (i = 0; i < arg0->vfunc_48()->count; i++, e++) {
         *D_089CC000 = (e->unk2 << 8) | 0xDBFF0007;
         D_089CC000++;
-        if ((e->flags & 1) && ((u8 *)D_089CC438)[0x422] != 0) {
+        if ((e->flags & 1) && D_089CC438->unk422 != 0) {
             continue;
         }
         if (e->flags & 4) {

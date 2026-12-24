@@ -49,6 +49,6 @@ void func_09AF2388_lobby_task(char *arg0) {
         u8 t[3] = {0, 3, 8};
 
         func_08833290(D_089CBBEC, 0x10, 2,
-                      (s32)((char *)D_089CC438 + (*(s8 *)(arg0 + 6) + t[*(s8 *)(arg0 + 0xB)]) * 0x70 + 0x69BEC), 0);
+                      (s32)&D_089CC438->unk69BEC[*(s8 *)(arg0 + 6) + t[*(s8 *)(arg0 + 0xB)]], 0);
     }
 }

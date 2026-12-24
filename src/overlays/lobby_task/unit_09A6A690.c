@@ -70,7 +70,7 @@ void func_09A6A690_lobby_task(Obj *o, u8 sel)
     s32 n;
 
     s = (Sub *)((char *)D_089CC438 + 0x696F4);
-    r = (s8 *)((char *)D_089CC438 + o->order[(u8)sel] * 0x70 + 0x696FC);
+    r = (s8 *)&D_089CC438->unk696FC[o->order[(u8)sel]];
     s->b238 = 1;
     s->b239 = func_09A6BF60_lobby_task(o, o->h14);
     s->b23A = o->h16;

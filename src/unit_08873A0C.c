@@ -75,7 +75,7 @@ void func_08873A0C(char *arg0) {
     if (count > 8) {
         count = 8;
     }
-    out = (Entry *)((char *)D_089CC438 + 0x390);
+    out = (Entry *)D_089CC438->unk390;
     for (k = 0; k < count; k++) {
         out->id = buf[k];
         out->flag = 1;

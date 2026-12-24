@@ -11,5 +11,5 @@ extern Unk089CC438 *D_089CC438;
 
 void func_0885C0F0(void *arg0, u8 *arg1) {
     u8 n = arg1[6];
-    ((u8 *)((char *)D_089CC438 + 0x446C))[n >> 3] |= (u8)(1 << (n & 7));
+    D_089CC438->unk446C[n >> 3] |= (u8)(1 << (n & 7));
 }

@@ -140,7 +140,7 @@ s32 func_0883BB10(char *arg0, s32 arg1) {
                         *(u8 *)(arg0 + 0x117D) = 2;
                         *(u16 *)(arg0 + 0x5FC) = 0xE;
                         for (k = 0; k < 3; k++) {
-                            *(u8 *)(arg0 + 0x117F + k) = *(u8 *)((char *)D_089CC438 + 0x6A19D + k);
+                            *(u8 *)(arg0 + 0x117F + k) = D_089CC438->unk6A19D[k];
                         }
                         for (; k < 13; k++) {
                             (arg0 + 0x117F)[k] = 0;
@@ -317,16 +317,16 @@ s32 func_0883BB10(char *arg0, s32 arg1) {
             u8 t;
             s32 k;
 
-            a = *(Rec *)((char *)D_089CC438 + *(u8 *)(arg0 + 0x117E) * 0x70 + 0x69BEC);
-            b = *(Rec *)((char *)D_089CC438 + *(u8 *)(arg0 + 0x117B) * 0x70 + 0x69BEC);
+            a = *(Rec *)&D_089CC438->unk69BEC[*(u8 *)(arg0 + 0x117E)];
+            b = *(Rec *)&D_089CC438->unk69BEC[*(u8 *)(arg0 + 0x117B)];
 
-            *(Rec *)((char *)D_089CC438 + *(u8 *)(arg0 + 0x117E) * 0x70 + 0x69BEC) = b;
-            *(Rec *)((char *)D_089CC438 + *(u8 *)(arg0 + 0x117B) * 0x70 + 0x69BEC) = a;
+            *(Rec *)&D_089CC438->unk69BEC[*(u8 *)(arg0 + 0x117E)] = b;
+            *(Rec *)&D_089CC438->unk69BEC[*(u8 *)(arg0 + 0x117B)] = a;
             t = *(u8 *)((char *) (s32) *(u8 *)(arg0 + 0x117E) + (s32) arg0 + 0x117F);
             *(u8 *)((char *) (s32) *(u8 *)(arg0 + 0x117E) + (s32) arg0 + 0x117F) = *(u8 *)((char *) (s32) *(u8 *)(arg0 + 0x117B) + (s32) arg0 + 0x117F);
             *(u8 *)((char *) (s32) *(u8 *)(arg0 + 0x117B) + (s32) arg0 + 0x117F) = t;
             for (k = 0; k < 3; k++) {
-                *(u8 *)((char *)D_089CC438 + 0x6A19D + k) = *(u8 *)(arg0 + 0x117F + k);
+                D_089CC438->unk6A19D[k] = *(u8 *)(arg0 + 0x117F + k);
             }
             *(u8 *)(arg0 + 0x57E) = 1;
             *(u8 *)(arg0 + 0x117B) = 0xFF;
@@ -336,7 +336,7 @@ s32 func_0883BB10(char *arg0, s32 arg1) {
 
             memset((char *)D_089CC438 + e * 0x70 + 0x69BEC, 0, 0x70);
             D_089CC438->unk6A1A0 &= ~(1 << (u8) e);
-            ((long long *)((char *)D_089CC438 + 0x6A1A8))[e] = 0;
+            D_089CC438->unk6A1A8[e] = 0;
             func_09C26678(D_09CFBBC8);
             arg1 = (u16) (arg1 | 0x2000);
         }

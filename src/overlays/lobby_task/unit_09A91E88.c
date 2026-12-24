@@ -1,7 +1,7 @@
 /* unit_09A91E88: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A91E88_lobby_task.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -37,27 +37,9 @@ typedef struct Menu {
     Entry ent[16]; /* 0x50 */
 } Menu;
 
-typedef struct Rec {
-    u16 id;       /* 0x00 */
-    u16 num;      /* 0x02 */
-    u16 ids[12];  /* 0x04 */
-    u8 vals[12];  /* 0x1C */
-} Rec; /* 0x28 */
-
-typedef struct Block {
-    u8 last;      /* 0x00 */
-    char pad1[0xAF];
-    Rec rec[3];   /* 0xB0 */
-} Block;
-
-typedef struct Game {
-    char pad0[0x6A238];
-    Block block;  /* 0x6A238 */
-} Game;
-
 extern char *D_08A62C50;
 extern s32 D_09A4F0C4;
-extern Game *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 extern char *func_088DCEBC(s32, s32);
 extern u16 func_0885ACA8(char *, u16, s16);
@@ -66,17 +48,17 @@ extern s16 func_0885B9E0(char *, u16, s16);
 extern void func_09A92CF8_lobby_task(Menu *, u16, u16, u16);
 
 void func_09A91E88_lobby_task(Menu *o) {
-    char *pl = func_088DCEBC(D_09A4F0C4, *(u8 *)((char *)D_089CC438 + 0x28));
+    char *pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     u16 id = o->ent[o->cursor].id;
     u8 slot = o->slot;
     s32 i;
     u16 bag;
     u16 box;
 
-    D_089CC438->block.rec[slot].id = id;
+    D_089CC438->unk6A2E8[slot].unk0 = id;
     for (i = 0; i < 12; i++) {
-        D_089CC438->block.rec[slot].ids[i] = 0;
-        D_089CC438->block.rec[slot].vals[i] = 0;
+        D_089CC438->unk6A2E8[slot].unk4[i] = 0;
+        D_089CC438->unk6A2E8[slot].unk1C[i] = 0;
     }
     if (o->ent[o->cursor].bag > 0) {
         func_0885ACA8(D_08A62C50, id, -1);

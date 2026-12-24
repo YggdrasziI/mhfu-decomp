@@ -38,12 +38,6 @@ extern u8 func_08830850(char *, char *);
  * is set (then cleared). Clears the halfword at the end.
  * Optimized for speed; the inner test reads the mask word into a u64 local
  * and adds the hoisted integer offset k to the base (operand order). */
-typedef struct Game {
-    u8 unk0[0x6A1A0];
-    u16 flags;
-    u8 unk6A1A2[6];
-    u64 mask[13];
-} Game;
 
 void func_09C27610_game_sub(void)
 {
@@ -61,7 +55,7 @@ void func_09C27610_game_sub(void)
     rec = (char *)D_089CC438 + 0x69BEC;
     i = 0;
     do {
-        if (((Game *)D_089CC438)->mask[i] != 0) {
+        if (D_089CC438->unk6A1A8[i] != 0) {
             mask = 1;
             j = 0;
             k = (u32)i * 8 + 0x6A1A8;
@@ -76,8 +70,8 @@ void func_09C27610_game_sub(void)
                 mask <<= 1;
             } while (j < 36);
         }
-        ((Game *)D_089CC438)->mask[i] = 0;
-        if (((Game *)D_089CC438)->flags & (1 << i)) {
+        D_089CC438->unk6A1A8[i] = 0;
+        if (D_089CC438->unk6A1A0 & (1 << i)) {
             a = func_09A7B790(D_09B22D70, D_09B05D00);
             b = func_09A7B790(D_09B22D70, D_09B05300[(u8)rec[1]]);
             sprintf(buf, a, b, (u8)rec[0x16] + 1);
@@ -92,5 +86,5 @@ void func_09C27610_game_sub(void)
         i++;
         rec += 0x70;
     } while (i < 13);
-    ((Game *)D_089CC438)->flags = 0;
+    D_089CC438->unk6A1A0 = 0;
 }

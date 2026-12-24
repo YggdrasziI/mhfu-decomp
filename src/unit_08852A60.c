@@ -70,7 +70,7 @@ typedef struct {
 extern void memcpy(void *, void *, s32);
 
 void func_08852A60(Unk089CC438 *arg0) {
-    Dst *dst = (Dst *)((u8 *)arg0 + 0x30);
+    Dst *dst = (Dst *)arg0->unk30;
     Src *src = (Src *)((u8 *)arg0 + 0x4A0);
     s32 i;
 

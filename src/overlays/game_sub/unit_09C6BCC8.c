@@ -2,6 +2,8 @@
  *
  * Bounds (hypothesis): one function, func_09C6BCC8_game_sub.
  */
+#include "unk_game.h"
+
 /* func_09C6BCC8_game_sub, overlay game_sub.ovl (ULES01213): if the entity is
  * set, allocates an object (func_09C2E478_game_sub), initialises it, stores
  * the entity and two bytes, copies the entity position (+0x200) offset by
@@ -70,7 +72,7 @@ typedef struct {
 } List;
 
 extern char *D_09D19760_game_sub;
-extern u8 *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_09C121B0;
 extern s16 D_09CE9D30_game_sub[];
 extern Obj *func_09C2E478_game_sub(char *);
@@ -144,14 +146,14 @@ void func_09C6BCC8_game_sub(Ent *ent, u8 a, s32 b) {
             o->flags |= 4;
             if (a == 3) {
                 o->b40 = o->ent->h1E6;
-                h = D_089CC438;
+                h = (u8 *)D_089CC438;
                 if ((s32)(ent->h1E6 == h[0x28]) == 1) {
                     h[0x38D]++;
                 }
                 o->rec.f1F0 = 0x459C4000;
                 vec_set(&o->rec.pos, o->pos.x, o->pos.y, o->pos.z, 0.0f);
                 o->rec.b1F4 = o->ent->h1E6;
-                o->rec.b1F5 = (D_089CC438 + o->ent->h1E6 * 0x8C)[0x3B]++;
+                o->rec.b1F5 = D_089CC438->unk30[o->ent->h1E6].unkB++;
                 o->rec.b1F7 = 0;
                 o->rec.b1F6 = o->b2A;
                 o->rec.h1FC = D_09CE9D30_game_sub[o->b2A];

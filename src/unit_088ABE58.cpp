@@ -74,7 +74,7 @@ void func_088ABE58(Lobby *l) {
     }
     for (i = 0; i < 4; i++) {
         if (clearBit(&D_09A1DAEC->unk171, i)) {
-            *(u8 *) ((char *)D_089CC438 + (u8) i * 0x8C + 0x30) = 0;
+            D_089CC438->unk30[(u8) i].unk0 = 0;
             func_08830728(D_089CBBEC, 3, 3, i);
             p = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, i);
             if (p != 0) {

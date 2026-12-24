@@ -5,7 +5,7 @@
  * One step of the armour colour choice: part list, then palette or free
  * colour, with the previous colours kept at +0x6B for a cancel.
  */
-
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -14,14 +14,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
-
-typedef struct Color {
-    u8 lo : 4;
-    u8 hi : 4;
-    u8 r;
-    u8 g;
-    u8 b;
-} Color;
 
 typedef struct Menu {
     char pad0[0x30];
@@ -56,21 +48,13 @@ typedef struct Menu {
     u8 unk68;
     u8 unk69;
     u8 unk6A;
-    Color unk6B[5];
+    Unk089CC438_6AC3E unk6B[5];
     u8 unk7F;
 } Menu;
 
-typedef struct G {
-    char pad0[0x28];
-    u8 unk28;
-    char pad29[0x6AC14];
-    u8 unk6AC3D;
-    Color color[5];
-} G;
-
 extern "C" {
 
-extern G *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern s32 D_08A62D8C;
 extern s32 D_09A4F0C4;
@@ -86,17 +70,17 @@ extern u8 func_09AEE320_lobby_task(Menu *, u8, u8);
 extern u8 func_09AEE458_lobby_task(Menu *);
 extern u8 func_09AEE5A8_lobby_task(Menu *, u8);
 
-static inline Color get_color(u8 i) {
-    return D_089CC438->color[i];
+static inline Unk089CC438_6AC3E get_color(u8 i) {
+    return D_089CC438->unk6AC3E[i];
 }
 
-static inline void put_color(u8 i, Color *c) {
-    G *g = D_089CC438;
+static inline void put_color(u8 i, Unk089CC438_6AC3E *c) {
+    Unk089CC438 *g = D_089CC438;
 
-    *(u8 *)&g->color[i] = *(u8 *)c;
-    g->color[i].r = c->r;
-    g->color[i].g = c->g;
-    g->color[i].b = c->b;
+    *(u8 *)&g->unk6AC3E[i] = *(u8 *)c;
+    g->unk6AC3E[i].unk1 = c->unk1;
+    g->unk6AC3E[i].unk2 = c->unk2;
+    g->unk6AC3E[i].unk3 = c->unk3;
 }
 
 u16 func_09AE1D58_lobby_task(Menu *arg0, u16 arg1) {
@@ -106,7 +90,7 @@ u16 func_09AE1D58_lobby_task(Menu *arg0, u16 arg1) {
     u8 n;
 
     pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-    Color col = get_color(arg0->unk69);
+    Unk089CC438_6AC3E col = get_color(arg0->unk69);
     *(s32 *)(D_089CBBEC + 0x5E8) &= ~4;
     switch (arg0->unk66) {
     case 0:
@@ -139,15 +123,15 @@ u16 func_09AE1D58_lobby_task(Menu *arg0, u16 arg1) {
             }
             if (ok == 1) {
                 for (i = 0; i < 5; i++) {
-                    Color c0 = D_089CC438->color[i];
+                    Unk089CC438_6AC3E c0 = D_089CC438->unk6AC3E[i];
                     arg0->unk6B[i] = c0;
                 }
                 func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
-                Color t = get_color(arg0->unk69);
+                Unk089CC438_6AC3E t = get_color(arg0->unk69);
                 arg0->unk67 = 1;
                 col = t;
                 if (arg0->unk65 != 0 || (u8)func_09AEE458_lobby_task(arg0) != 0) {
-                    if (arg0->unk65 != 0 && col.hi == 1) {
+                    if (arg0->unk65 != 0 && col.unk0_4 == 1) {
                         arg0->unk67 = 0;
                     }
                 } else {
@@ -162,7 +146,7 @@ u16 func_09AE1D58_lobby_task(Menu *arg0, u16 arg1) {
         }
         break;
     case 2:
-        if (col.hi == 1 || (arg0->unk65 == 0 && (u8)func_09AEE458_lobby_task(arg0) == 0)) {
+        if (col.unk0_4 == 1 || (arg0->unk65 == 0 && (u8)func_09AEE458_lobby_task(arg0) == 0)) {
             if (arg1 & 0xA0) {
                 if (arg0->unk67 == 0) {
                     arg0->unk67 = 4;

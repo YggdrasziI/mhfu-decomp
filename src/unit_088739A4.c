@@ -16,7 +16,7 @@ typedef struct {
 extern Unk089CC438 *D_089CC438;
 
 void func_088739A4(char *arg0) {
-    Pair *p = (Pair *)((char *)D_089CC438 + 0x390);
+    Pair *p = (Pair *)D_089CC438->unk390;
     s32 i;
 
     for (i = 0; i < 32; i++) {

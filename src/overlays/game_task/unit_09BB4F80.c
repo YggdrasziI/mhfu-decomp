@@ -1,6 +1,7 @@
 /* unit_09BB4F80: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BB4F80_game_task.
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -59,7 +60,7 @@ typedef struct Obj {
     s32 w1124;
 } Obj;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
 extern char *D_09C18FD0_game_task;
 extern void func_09A6F4C0_game_task(Obj *, s32, s16, s16);
@@ -75,11 +76,6 @@ extern s32 func_088D72A4(Obj *, u16, s16, u8);
 extern u16 func_088D7AD8(Obj *, u16, u8);
 extern void func_088D8000(Obj *);
 extern u16 func_088147C8(char *);
-
-typedef struct Row {
-    u16 id;
-    s16 num;
-} Row;
 
 void func_09BB4F80_game_task(Obj *p, s32 mode) {
     u8 k;
@@ -106,14 +102,14 @@ void func_09BB4F80_game_task(Obj *p, s32 mode) {
         p->h672 = 0;
         k = p->b5F6;
         if (k != 0xFF) {
-            if ((s32)(p->h1E6 == B(D_089CC438, 0x28)) == 1) {
-                if (func_0884FA5C(D_089CC438, 1) == 0) {
-                    func_088D72A4(p, ((Row *)(D_089CC438 + 0x6AEA6))[p->b5F6].id, -1, 0);
+            if ((s32)(p->h1E6 == B((char *)D_089CC438, 0x28)) == 1) {
+                if (func_0884FA5C((char *)D_089CC438, 1) == 0) {
+                    func_088D72A4(p, D_089CC438->unk6AEA6[p->b5F6].unk0, -1, 0);
                 }
                 if (k == p->h686) {
-                    if (((Row *)(D_089CC438 + 0x6AEA6))[p->h686].num <= 0) {
+                    if (D_089CC438->unk6AEA6[p->h686].unk2 <= 0) {
                         p->h686 = func_088D7AD8(p, 0x18, 2);
-                        p->h646 = ((Row *)(D_089CC438 + 0x6AEA6))[p->h686].num;
+                        p->h646 = D_089CC438->unk6AEA6[p->h686].unk2;
                         func_088D8000(p);
                     }
                 }
@@ -138,7 +134,7 @@ void func_09BB4F80_game_task(Obj *p, s32 mode) {
             if ((p->w484 & 0x4000) && p->h55A >= 0x4B) {
                 if (p->w480 & 0xF00000) {
                     a = p->h49C + 0x4000;
-                    if (SB(D_089CC438, 0x6ADE4) == 1) {
+                    if (SB((char *)D_089CC438, 0x6ADE4) == 1) {
                         a = a - (p->w1F4 - 0x4000 - func_088147C8(D_089CBBE4));
                     }
                     if (a < 0x5C72) {

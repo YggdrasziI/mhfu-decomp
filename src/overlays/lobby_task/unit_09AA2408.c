@@ -101,7 +101,7 @@ void func_09AA2408_lobby_task(Menu *arg0) {
             arg0->unk8 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04EB2_lobby_task);
         }
         func_09AA2558_lobby_task(arg0);
-        type = D_089CC438->unk4C1;
+        type = D_089CC438->unk4C0[0].unk1;
         break;
     case 1:
         if (arg0->unk25 == 0) {

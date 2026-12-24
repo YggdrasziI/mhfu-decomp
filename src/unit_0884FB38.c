@@ -10,6 +10,6 @@
 typedef unsigned short u16;
 
 int func_0884FB38(Unk089CC438 *arg0, int arg1) {
-    u16 w = ((u16 *)((char *)arg0 + 0x508))[arg1 / 16];
+    u16 w = arg0->unk508[arg1 / 16];
     return (w & (1 << (arg1 & 0xF))) != 0;
 }

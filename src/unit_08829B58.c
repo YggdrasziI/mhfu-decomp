@@ -66,7 +66,7 @@ void func_08829B58(char *arg0, s32 arg1) {
                 if (m == i) {
                     continue;
                 }
-                if ((s32)(*(u8 *)((char *)g + (u8)i * 0x8C + 0x30) != 0) != 0) {
+                if ((s32)(g->unk30[(u8)i].unk0 != 0) != 0) {
                     ptrs[n] = D_09A0B544 + (u8)i * 0xC8 + 0xBC8;
                 } else {
                     ptrs[n] = 0;

@@ -3,18 +3,14 @@
  * Bounds (hypothesis): 1 function between two functions still in assembly.
  * Its jump table (0x0893165C-0x089316DC) is linked from this unit.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct {
-    char unk0[0x6A53C];
-    u8 unk6A53C[14];
-} G;
-
-extern G *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 typedef struct {
     char unk0[0x1C];

@@ -33,11 +33,6 @@ extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
 extern void func_09ABE3A8_lobby_task(UnkObj_A *);
 extern void func_09AF3398_lobby_task(UnkObj_A *, u8);
 
-typedef struct Ent {
-    s8 state;
-    char pad[0x6F];
-} Ent;
-
 static inline s32 flag_clear(s8 *flags) {
     return ((*flags & 0x10) != 0) ^ 1;
 }
@@ -190,15 +185,15 @@ void func_09AD3758_lobby_task(UnkObj_A *p) {
             p->unk1D5 = 0x14;
             if (p->unk299 == 0x9D) {
                 for (i = 0; i < 5; i++) {
-                    if (*(s8 *)((char *)D_089CC438 + i * 0x70 + 0x696FC) == 4) {
-                        ((Ent *)((char *)D_089CC438 + 0x696FC))[i].state = *(s8 *)(D_09CFB898 + 2);
+                    if (D_089CC438->unk696FC[i].unk0 == 4) {
+                        D_089CC438->unk696FC[i].unk0 = *(s8 *)(D_09CFB898 + 2);
                         break;
                     }
                 }
             } else {
                 for (j = 0; j < 13; j++) {
-                    if (flag_clear((s8 *)((char *)D_089CC438 + j * 0x70 + 0x69BEC)) == 0) {
-                        ((Ent *)((char *)D_089CC438 + 0x69BEC))[j].state &= ~0x10;
+                    if (flag_clear((s8 *)&D_089CC438->unk69BEC[j]) == 0) {
+                        D_089CC438->unk69BEC[j].unk0 &= ~0x10;
                         break;
                     }
                 }

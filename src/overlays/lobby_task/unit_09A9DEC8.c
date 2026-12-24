@@ -93,7 +93,7 @@ void func_09A9DEC8_lobby_task(Talk *p, char *a1, s32 a2) {
         }
         return;
     }
-    r = (Rec *)((char *)D_089CC438 + *(u16 *)(a1 + 0x1E6) * 0x70 + 0x696FC);
+    r = (Rec *)&D_089CC438->unk696FC[*(u16 *)(a1 + 0x1E6)];
     if ((u8)func_09C1C360(D_09CFB898, *(u16 *)(a1 + 0x1E6), 0) == 0) {
         if (func_0884FB38(D_089CC438, 0x34) == 0) {
             func_0884FAC4((char *)D_089CC438, 0x34);

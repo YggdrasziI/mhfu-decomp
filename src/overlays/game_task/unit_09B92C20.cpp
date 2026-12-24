@@ -6,6 +6,7 @@
  * 0x09C104E0 (19) and a pointer to virtual member, 12 bytes, 8-aligned:
  * 0x09C0ABB0 {0, 0x10, 0} (v10). Names are hypotheses read from the code.
  */
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed int s32;
@@ -32,11 +33,6 @@ struct C {
 typedef void (C::*PMF)();
 
 struct Obj;
-
-typedef struct Game {
-    char pad0[0x6AF0E];
-    u16 h6AF0E;
-} Game;
 
 typedef struct Node {
     char pad0[0x10];
@@ -119,7 +115,7 @@ struct Obj {
 
 extern "C" {
 
-extern Game *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern s8 D_089AA1C8[];
 extern char *D_08A62D8C;
 extern char *D_08A631A0;
@@ -139,7 +135,7 @@ extern s16 D_09C09E68_game_task[];
 extern F3 D_09C0AAC8_game_task[];
 extern s32 func_08866284(Owner *);
 extern s32 func_09ACB3E0_game_task(Owner *, s32, s32, s32, s32, Vec *, s32);
-extern f32 func_088575C0(Game *, Vec *, Vec *);
+extern f32 func_088575C0(Unk089CC438 *, Vec *, Vec *);
 extern void func_08884C9C(char *, f32);
 extern u16 func_088900C4(char *, s32);
 extern Node *func_09B66C68_game_task(char *);
@@ -163,8 +159,8 @@ static inline void sound(Owner *e, s32 id, Vec *pos, s32 flag) {
     func_09ACB3E0_game_task(e, id, D_089AA1C8[e->b1E8], func_08866284(e), 0, pos, flag);
 }
 
-static inline u16 cur_id(Game *g) {
-    return g->h6AF0E;
+static inline u16 cur_id(Unk089CC438 *g) {
+    return g->unk6AF0E;
 }
 
 static inline u8 is_mine(Obj *o) {

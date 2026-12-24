@@ -8,5 +8,5 @@ typedef unsigned char u8;
 extern Unk089CC438 *D_089CC438;
 
 void func_09B84EF8_game_task(void) {
-    (D_089CC438->unk38C)--;
+    D_089CC438->unk38C--;
 }

@@ -103,7 +103,7 @@ void func_088FD170(char *arg0) {
     s32 sum;
     s32 i;
 
-    flags = (u32 *)((char *)D_089CC438 + 0x479C);
+    flags = (u32 *)D_089CC438->unk479C;
     SET(0x0); SET(0x1); SET(0x2); SET(0x3); SET(0x4); SET(0x5); SET(0x6); SET(0x7); SET(0x8);
     SET(0xF5); SET(0xF6); SET(0xF7); SET(0xF8); SET(0xF9); SET(0xFA); SET(0xFB);
     if (func_08854BEC(D_089CC438, 0)) SET(0x9);

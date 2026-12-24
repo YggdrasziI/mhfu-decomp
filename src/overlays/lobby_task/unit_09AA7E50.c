@@ -11,25 +11,6 @@ typedef int s32;
 typedef unsigned int u32;
 
 typedef struct {
-    s16 slot0;
-    s16 slot1;
-    s16 slot2;
-} Slots;
-
-typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u16 unk2;
-    u16 unk4;
-    Slots slots;
-} Equip; /* 0xC */
-
-typedef struct {
-    char pad0[0x548];
-    Equip equip[1];
-} Game;
-
-typedef struct {
     s32 price;  /* 0x00 */
     char *name; /* 0x04 */
     s16 state;  /* 0x08 */
@@ -66,8 +47,8 @@ typedef struct {
     s32 count;   /* 0x48 */
     s32 flags;   /* 0x4C */
     char pad50[2];
-    Equip unk52;
-    Equip unk5E;
+    Unk089CC438_4C0 unk52;
+    Unk089CC438_4C0 unk5E;
     char pad6A[2];
     Entry ent[0x4ED];  /* 0x6C */
     Entry ent2[0x4ED]; /* 0x4F3C */
@@ -76,14 +57,14 @@ typedef struct {
 extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 
-extern u8 func_088303E8(char *, Equip *, s32, Equip *);
+extern u8 func_088303E8(char *, Unk089CC438_4C0 *, s32, Unk089CC438_4C0 *);
 
-static inline void equip_copy(Equip *d, Equip *s) {
+static inline void equip_copy(Unk089CC438_4C0 *d, Unk089CC438_4C0 *s) {
     d->unk0 = s->unk0;
     d->unk1 = s->unk1;
     d->unk2 = s->unk2;
     d->unk4 = s->unk4;
-    d->slots = s->slots;
+    d->unk6 = s->unk6;
 }
 
 void func_09AA7E50_lobby_task(Menu *o) {
@@ -91,7 +72,7 @@ void func_09AA7E50_lobby_task(Menu *o) {
     case 0:
         break;
     case 1:
-        equip_copy(&o->unk5E, &((Game *)D_089CC438)->equip[o->cur]);
+        equip_copy(&o->unk5E, &D_089CC438->unk548[o->cur]);
         switch (o->unk22) {
         case 0:
             o->unk36 = 0;
@@ -104,7 +85,7 @@ void func_09AA7E50_lobby_task(Menu *o) {
         }
         break;
     case 2:
-        equip_copy(&o->unk5E, &((Game *)D_089CC438)->equip[o->cur]);
+        equip_copy(&o->unk5E, &D_089CC438->unk548[o->cur]);
         switch (o->unk22) {
         case 0:
             o->unk36 = 0;

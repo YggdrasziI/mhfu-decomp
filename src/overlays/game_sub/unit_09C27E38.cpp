@@ -188,9 +188,9 @@ s32 func_09C27E38_game_sub(s32 a0, s32 a1)
     gsc = 0;
     gnc = 0;
     for (j6 = 0; j6 < 13; j6++) {
-        if (*(s8 *)((char *)D_089CC438 + 0x682E8 + j6 * 0x40) != 0) {
+        if (D_089CC438->unk682E8[j6].unk0 != 0) {
             gnc++;
-            gsc += *(u8 *)((char *)D_089CC438 + 0x682EB + j6 * 0x40);
+            gsc += D_089CC438->unk682E8[j6].unk3;
         }
     }
     gsc += gnc;

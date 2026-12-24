@@ -11,8 +11,6 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern "C" {
-typedef struct { s16 a, b, c; } Gems;
-typedef struct { u8 used; u8 kind; u16 id; u16 level; Gems gems; } Equip;
 typedef struct { s32 price; s32 unk4; s16 state; u16 kind; u16 id; u16 op; } Entry;
 typedef struct {
     char *owner;           /* 0x00 */
@@ -45,8 +43,8 @@ typedef struct {
     s32 count;             /* 0x48 */
     u32 flags;             /* 0x4C */
     char unk50[2];
-    Equip cur;             /* 0x52 */
-    Equip next;            /* 0x5E */
+    Unk089CC438_4C0 cur;             /* 0x52 */
+    Unk089CC438_4C0 next;            /* 0x5E */
     char unk6A[2];
     Entry list2[0x4ED];    /* 0x6C */
     Entry items[0x4ED];    /* 0x4F3C */
@@ -62,16 +60,16 @@ extern s32 D_08A62C54;
 extern Cost D_08959F08[];
 
 extern int memset(void *, s32, s32);
-extern u8 func_0885EF20(s32, Equip *);
-extern s32 func_0885F068(s32, Equip *);
-extern u32 func_0885F194(s32, Equip *);
+extern u8 func_0885EF20(s32, Unk089CC438_4C0 *);
+extern s32 func_0885F068(s32, Unk089CC438_4C0 *);
+extern u32 func_0885F194(s32, Unk089CC438_4C0 *);
 extern s32 func_0885C968(s32, u8, u16);
 extern s32 func_09AA48F8_lobby_task(Shop *, u16, s32);
 extern u8 func_09A800E0_lobby_task(Shop *, u32);
 
 void func_09AA4570_lobby_task(Shop *o) {
     s32 slot;
-    Equip eq;
+    Unk089CC438_4C0 eq;
     Entry *e;
     s32 n;
     Cost *c;
@@ -83,17 +81,17 @@ void func_09AA4570_lobby_task(Shop *o) {
     memset(&eq, 0, sizeof(eq));
     memset(o->items, 0, 0x4ED0);
     o->list = o->items;
-    eq = *(Equip *)((char *)D_089CC438 + slot * 12 + 0x548);
+    eq = D_089CC438->unk548[slot];
     n = 0;
     max = func_0885EF20(D_08A62C54, &eq);
     if (max != 0) {
-        if ((u8)max > eq.level) {
+        if ((u8)max > eq.unk4) {
             op = func_0885F068(D_08A62C54, &eq);
             e->state = 0;
-            e->unk4 = func_0885C968(D_08A62C54, eq.kind, eq.id);
+            e->unk4 = func_0885C968(D_08A62C54, eq.unk1, eq.unk2);
             e->price = func_0885F194(D_08A62C54, &eq);
-            e->kind = eq.kind;
-            e->id = eq.id;
+            e->kind = eq.unk1;
+            e->id = eq.unk2;
             e->op = op;
             c = &D_08959F08[op];
             if ((u8)func_09AA48F8_lobby_task(o, c->id, c->n) == 0) {

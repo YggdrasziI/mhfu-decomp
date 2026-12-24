@@ -184,7 +184,7 @@ extern "C" void func_09A66C38_arcade_task(char *arg0) {
             case 0:
                 func_0881C098(D_089CBBEC, (u8 *)(D_089CBBEC + 0x586), D_08A62C74, 0x18);
                 UI_KIND = 1;
-                UI_MSG = ((Item *)((char *)D_089CC438 + 0x43C8))[UI_CUR].id + 0x18;
+                UI_MSG = D_089CC438->unk43C8[UI_CUR].unk0 + 0x18;
                 break;
             case 1:
                 if (D_08A62C74 & 0xA0) {

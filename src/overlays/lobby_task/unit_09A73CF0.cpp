@@ -104,7 +104,7 @@ typedef unsigned long long u64;
 static inline void clear_entry(u8 idx) {
     memset((char *)D_089CC438 + idx * 0x70 + 0x69BEC, 0, 0x70);
     D_089CC438->unk6A1A0 &= (u16)~(1 << (u32)idx);
-    ((u64 *)((char *)D_089CC438 + 0x6A1A8))[(s32)idx] = 0;
+    D_089CC438->unk6A1A8[(s32)idx] = 0;
     func_09C26678(D_09CFBBC8);
 }
 
@@ -154,7 +154,7 @@ extern "C" void func_09A73CF0_lobby_task(char *arg0) {
             s32 i;
 
             for (i = 0; i < 13; i++) {
-                if (*(s8 *)((char *)D_089CC438 + i * 0x70 + 0x69BEC) & 0x10) {
+                if (D_089CC438->unk69BEC[i].unk0 & 0x10) {
                     n++;
                 }
             }
@@ -174,7 +174,7 @@ extern "C" void func_09A73CF0_lobby_task(char *arg0) {
             s32 i;
 
             for (i = 0; i < 13; i++) {
-                if ((((*(s8 *)((char *)D_089CC438 + i * 0x70 + 0x69BEC) & 0x10) != 0) ^ 1) == 0) {
+                if ((((D_089CC438->unk69BEC[i].unk0 & 0x10) != 0) ^ 1) == 0) {
                     clear_entry(i);
                     found = 1;
                     break;

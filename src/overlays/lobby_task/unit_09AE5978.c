@@ -77,7 +77,7 @@ extern u8 func_09AEE458_lobby_task(char *);
 extern s32 func_09AEE5A8_lobby_task(char *, u8);
 
 static inline Skin get_skin(u8 idx) {
-    return ((Skin *)((char *)D_089CC438 + 0x6AC3E))[idx];
+    return ((Skin *)D_089CC438->unk6AC3E)[idx];
 }
 
 static inline Skin get_skin2(u8 idx) {

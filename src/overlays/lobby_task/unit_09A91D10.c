@@ -1,6 +1,7 @@
 /* unit_09A91D10: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A91D10_lobby_task.
  */
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -35,26 +36,8 @@ typedef struct Menu {
     Entry ent[16]; /* 0x50 */
 } Menu;
 
-typedef struct Rec {
-    u16 id;       /* 0x00 */
-    u16 num;      /* 0x02 */
-    u16 ids[12];  /* 0x04 */
-    u8 vals[12];  /* 0x1C */
-} Rec; /* 0x28 */
-
-typedef struct Block {
-    u8 last;      /* 0x00 */
-    char pad1[0xAF];
-    Rec rec[3];   /* 0xB0 */
-} Block;
-
-typedef struct Game {
-    char pad0[0x6A238];
-    Block block;  /* 0x6A238 */
-} Game;
-
-extern Game *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 u8 func_09A91D10_lobby_task(Menu *o, u8 slot) {
-    return D_089CC438->block.last >= slot;
+    return D_089CC438->unk6A238 >= slot;
 }

@@ -524,7 +524,7 @@ static inline s32 is_on(Owner *w) {
 }
 
 #define SAME() (same_id(o->h18, my_id((char *)D_089CC438)) == 1)
-#define FRAME() (D_089CC438->unk1C)
+#define FRAME() D_089CC438->unk1C
 #define CAM ((Mtx *)(D_089CBBE4 + 0xC80))
 #define GROUND(v) func_09C3FB70(D_09D1A060, v, 0)
 #define KEY(k) \

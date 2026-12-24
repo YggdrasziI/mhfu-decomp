@@ -94,7 +94,7 @@ extern "C" void func_09A674E0_arcade_task(char *arg0) {
                 func_09A6BDF8_arcade_task(arg0);
             } else if (D_08A62C6C & 0x4000) {
                 Unk089CC438 *g = D_089CC438;
-                Item *it = (Item *)((char *)g + UI_CUR * 4 + 0x43C8);
+                Item *it = (Item *)&g->unk43C8[UI_CUR];
 
                 if (it->id != 0) {
                     u16 n = func_08853ABC(g, it->id, it->num, 0xFFFF);
@@ -138,7 +138,7 @@ extern "C" void func_09A674E0_arcade_task(char *arg0) {
             }
             if (UI_HELP == 1) {
                 UI_KIND = 1;
-                UI_MSG = ((Item *)((char *)D_089CC438 + 0x43C8))[UI_CUR].id + 0x18;
+                UI_MSG = D_089CC438->unk43C8[UI_CUR].unk0 + 0x18;
             }
             break;
         case 1:

@@ -127,7 +127,7 @@ void func_09A98288_lobby_task(Talk *p, char *a1) {
         total = p->ent[0].r2 + p->ent[0].r4;
         if (total > 0) {
             n = 1;
-            if (total >= ((Rec *)((char *)D_089CC438 + 0x69700))[*(u16 *)(a1 + 0x1E6)].h10) {
+            if (total >= D_089CC438->unk696FC[*(u16 *)(a1 + 0x1E6)].unk12.unk0[1]) {
                 color = 0x80808080;
             }
         }

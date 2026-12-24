@@ -33,7 +33,7 @@ u8 func_088D6A54(char *arg0, u8 arg1) {
     if (*(u16 *)(arg0 + 0x1E6) == D_089CC438->unk28) {
         p = (u8 *)((char *)D_089CC438 + 0x69942);
     } else {
-        p = (u8 *)((char *)D_089CC438 + *(u16 *)(arg0 + 0x1E6) * 0x8C + 0xA9);
+        p = (u8 *)D_089CC438->unk30[*(u16 *)(arg0 + 0x1E6)].unk79;
     }
     i = 0;
     do {

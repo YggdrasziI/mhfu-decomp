@@ -13,5 +13,5 @@ s32 func_08856884(Unk089CC438 *arg0, char *arg1) {
     if (var_a1 >= 0x19) {
         var_a1 = 0;
     }
-    return (int) ((char *)arg0 + (var_a1 * 4) + 0x6AEA6);
+    return (int)&arg0->unk6AEA6[var_a1];
 }
