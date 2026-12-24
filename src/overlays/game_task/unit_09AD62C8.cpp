@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AD62C8_game_task.
  */
+#include "unk_player.h"
 #include "unk_game.h"
 
 /* func_09AD62C8_game_task: for an owner whose kind (+0x1E8) is 7, 0x32,
@@ -97,9 +98,9 @@ static inline void vec_xform(Mtx *m, Vec *src, Vec *dst) {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern f32 *D_09BCFA38_game_task[];
-extern Obj *func_088DCEBC(s32, s32);
+extern Obj *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_08865BAC(Obj *);
 extern void func_09A677F8_game_task(Obj *, s32, s32, s32);
 extern void func_09AD6940_game_task(Obj *, Obj *, s16, Vec *);

@@ -1,6 +1,7 @@
 /* unit_09A7D900: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A7D900_lobby_task.
  */
+#include "unk_player.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -63,14 +64,14 @@ typedef struct Player {
 
 extern "C" {
 
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C5C;
 extern u16 D_089B6524[][6];
 extern u16 D_089B650C[][6];
 extern u8 D_09B04118_lobby_task[];
 
-extern Obj *func_088DCEBC(s32, s32);
+extern Obj *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_08851A68(Unk089CC438 *, s32);
 extern s32 func_08851CC8(Unk089CC438 *, s32);
 extern u16 func_08851F20(Unk089CC438 *, s32);
@@ -93,10 +94,10 @@ extern void func_088D66F4(Obj *);
 extern void func_088D897C(Obj *);
 extern void func_088DA2C4(Obj *);
 extern void func_088DAD58(Obj *, u16);
-extern s32 func_088DB4C8(s32, s32, s32, u8, u16, s32, u8, s32);
-extern void func_088DB534(s32, u8);
-extern void func_088DB5C0(s32, s32, u8);
-extern void func_088DB5CC(s32, s32);
+extern s32 func_088DB4C8(Unk09A4F0C4 *, s32, s32, u8, u16, s32, u8, s32);
+extern void func_088DB534(Unk09A4F0C4 *, u8);
+extern void func_088DB5C0(Unk09A4F0C4 *, s32, u8);
+extern void func_088DB5CC(Unk09A4F0C4 *, s32);
 extern void func_09A7D420_lobby_task(Queue *);
 
 static inline u16 loaded_file(char *g, s32 idx) {

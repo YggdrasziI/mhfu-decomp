@@ -4,6 +4,7 @@
  * Member names are hypotheses read from the code. Speed setting: the loop
  * steps self + i * 4 and self + i * 2 in saved registers.
  */
+#include "unk_player.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 typedef int s32;
@@ -15,13 +16,13 @@ typedef unsigned char u8;
 #include "unk_game.h"
 #include "unk_records.h"
 
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk089CC438 *D_089CC438;
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern s32 *D_09BCE2C0_game_task[];
 extern u16 D_09CE4808[];
 
-extern char *func_088DCEBC(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_08865C88(UnkObj_A *, s32);
 extern s32 *func_09AD2B18_game_task(UnkObj_A *self, u8 k, u8 i);
 extern void func_09AD29F8_game_task(UnkObj_A *self, s32 a, s32 b, u8 i);

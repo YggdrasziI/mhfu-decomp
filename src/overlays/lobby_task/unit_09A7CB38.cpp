@@ -1,6 +1,7 @@
 /* unit_09A7CB38: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A7CB38_lobby_task.
  */
+#include "unk_player.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -17,11 +18,11 @@ typedef struct Entry {
 
 extern "C" {
 
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern char *D_089CC438;
-extern char *func_088DCEBC(s32, s32);
-extern void func_088DB534(s32, u8);
-extern void func_088DBA0C(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern void func_088DB534(Unk09A4F0C4 *, u8);
+extern void func_088DBA0C(Unk09A4F0C4 *, s32);
 
 /* Removes entry i, the next ones move down. */
 static inline void remove_entry(Entry *q, s32 i) {

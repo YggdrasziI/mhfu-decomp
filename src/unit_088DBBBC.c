@@ -13,6 +13,7 @@
  *
  * func_088DB4C8 is declared with a result here (its unit returns nothing).
  */
+#include "unk_player.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -32,17 +33,12 @@ extern s32 func_08851FEC(Unk089CC438 *, s32);
 extern s32 func_088520A8(char *, s32);
 extern s32 func_08866F6C(s32, u8, u16);
 extern s32 func_08866FB0(s32, u8, s32, u8);
-extern s32 func_088DB4C8(char *, u8, s32, u8, u16, u8, s32, s32);
+extern s32 func_088DB4C8(Unk09A4F0C4 *, u8, s32, u8, u16, u8, s32, s32);
 
-typedef struct Group {
-    char pad0[0x24];
-    s32 state[6];
-} Group;
-
-s32 func_088DBBBC(Group *arg0, s32 arg1) {
+s32 func_088DBBBC(Unk09A4F0C4 *arg0, s32 arg1) {
     Unk089CC438 *g = D_089CC438;
     u8 *rec = (u8 *)&g->unk30[arg1];
-    s32 st = arg0->state[arg1];
+    s32 st = arg0->unk24[arg1];
     u16 a;
     u8 b;
     s32 c;
@@ -60,18 +56,18 @@ s32 func_088DBBBC(Group *arg0, s32 arg1) {
         a = func_0885187C((Unk089CC438 *)(*(char *volatile *) &(char *)D_089CC438), arg1, st);
         b = func_08851FEC(D_089CC438, arg1);
         c = func_088520A8((char *)D_089CC438, arg1);
-        if ((u8) func_088DB4C8((char *) arg0, arg1, rec[0x10], st, a, b, c, func_08851C3C(g, arg1, st)) == 1) {
-            arg0->state[arg1]++;
+        if ((u8) func_088DB4C8(arg0, arg1, rec[0x10], st, a, b, c, func_08851C3C(g, arg1, st)) == 1) {
+            arg0->unk24[arg1]++;
         }
         break;
     case 6:
         if ((u8) func_08866F6C(D_08A62C5C, arg1, func_08851F20(g, arg1)) == 1) {
-            arg0->state[arg1]++;
+            arg0->unk24[arg1]++;
         }
         break;
     case 7:
         if ((u8) func_08866FB0(D_08A62C5C, arg1, rec[0x10], func_08851FEC(g, arg1)) == 1) {
-            arg0->state[arg1] = 0;
+            arg0->unk24[arg1] = 0;
             return 1;
         }
         break;

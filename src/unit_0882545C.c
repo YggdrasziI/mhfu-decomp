@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function (grid of item slots with a selection
  * cursor and its caption) between code still in assembly.
  */
+#include "unk_player.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -14,7 +15,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern Unk089CC438 *D_089CC438;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
 extern s32 D_09A44C5C;
@@ -31,7 +32,7 @@ extern s32 D_0899D1A8[][6];
 extern u8 D_0893AA5C[][4];
 extern char D_08938668[];
 
-extern char *func_088DCEBC(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern int func_08879158(char *);
 extern int func_088790F4(char *);
 extern void func_0882DCA0(Unk089CBBEC *, s32, s32, s32, s32, s32);

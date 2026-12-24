@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09AE1B70_game_task, with its jump
  * table jtbl_09C0D300_game_task in .data.
  */
+#include "unk_player.h"
 #include "unk_nodes.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
@@ -26,8 +27,8 @@ typedef struct IVec {
 
 extern "C" {
 extern Unk09C18FD0 *D_09C18FD0_game_task;
-extern s32 D_09A4F0C4;
-extern char *func_088DCEBC(s32, s32);
+extern Unk09A4F0C4 *D_09A4F0C4;
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
 extern void func_09AE0AD0_game_task(UnkObj_A *);

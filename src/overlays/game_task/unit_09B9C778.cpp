@@ -1,6 +1,8 @@
 /* unit_09B9C778: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B9C778_game_task.
  */
+#include "unk_player.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -15,9 +17,9 @@ typedef void (C::*PMF)();
 
 extern "C" {
 
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern s32 D_09C0B280_game_task[];
-extern char *func_088DCEBC(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09B9C948_game_task(char *);
 extern F2 D_09C0B360_game_task;
 extern f32 D_09C0B368_game_task;

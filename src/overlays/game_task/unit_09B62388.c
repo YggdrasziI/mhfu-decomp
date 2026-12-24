@@ -6,6 +6,7 @@
  * count, and two formatted footer lines. Offsets are raw; bounds are a
  * hypothesis.
  */
+#include "unk_player.h"
 #include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
@@ -27,7 +28,7 @@ extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern Unk08A62C7C *D_08A62C7C;
 extern s32 D_09A44C5C;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern u16 D_089B5598;
 extern u16 D_089B559A;
 extern u16 D_089B559C;
@@ -71,7 +72,7 @@ extern void func_0882E2C0(Unk089CBBEC *, u16, u16, u16, u16, u16, u8, s32);
 extern char *func_08851528(Unk089CC438 *, u16);
 extern void func_08891474(char *, s16, s16, char *, ...);
 extern int sprintf(char *, char *, ...);
-extern char *func_088DCEBC(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 void func_09B62388_game_task(UnkObj_A *p) {
     char buf[0x40];

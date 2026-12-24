@@ -2,23 +2,18 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_player.h"
 
 typedef int s32;
 
-s32 func_088DB5D8(char *arg0) {
-    s32 var_v0;
-    char *var_a0;
+#pragma optimize_for_size off
+s32 func_088DB5D8(Unk09A4F0C4 *arg0) {
+    s32 i;
 
-    var_a0 = arg0;
-    var_v0 = 0;
-loop_1:
-    if (*(s32 *)(var_a0 + 0xC) == 0) {
-        return var_v0;
+    for (i = 0; i < 6; i++) {
+        if (arg0->unkC[i] == 0) {
+            return i;
+        }
     }
-    var_v0 += 1;
-    var_a0 += 4;
-    if (var_v0 >= 6) {
-        return -1;
-    }
-    goto loop_1;
+    return -1;
 }

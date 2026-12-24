@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CBDA88_game_sub.
  */
+#include "unk_player.h"
 #include "unk_stage.h"
 #include "unk_camera.h"
 #include "unk_game.h"
@@ -35,11 +36,11 @@ typedef struct {
 } __attribute__((aligned(16))) Vec;
 
 extern Unk089CC438 *D_089CC438;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk089CBBE4 *D_089CBBE4;
 
-extern char *func_088DCEBC(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_09C366C0_game_sub(f32 *a, f32 *b, f32 r, f32 hi, f32 lo);
 extern f32 func_08897BF4(f32);
 

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AB9FC8_game_task.
  */
+#include "unk_player.h"
 #include "unk_main.h"
 #include "unk_objects.h"
 
@@ -14,8 +15,8 @@ typedef float f32;
 
 extern Unk08A631A0 *D_08A631A0;
 extern char *D_09C121B0_game_task;
-extern s32 D_09A4F0C4;
-extern char *func_088DCEBC(s32, s32);
+extern Unk09A4F0C4 *D_09A4F0C4;
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 static inline char *get_entry(char *base, s32 i) {
     if (i < 0 || i >= 20) {

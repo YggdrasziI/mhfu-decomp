@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_player.h"
 #include "unk_lobby.h"
 #include "unk_net.h"
 #include "unk_main.h"
@@ -58,7 +59,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A0B544 *D_09A0B544;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09B22D70 *D_09B22D70;
 extern u16 D_09B05C90;
 extern u16 D_09B05C92;
@@ -89,7 +90,7 @@ extern char *func_09A7B790(Unk09B22D70 *, u16);
 extern void func_0882FC50(Unk089CBBEC *, Box *, char *, s32);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_0882F580(Unk089CBBEC *, Layout *, char *, s32, s32, s32);
-extern char *func_088DCEBC(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_0883B498(Unk089CBBEC *, s32);
 extern void func_0883B53C(Unk089CBBEC *, s16, s16, s32, s32);
 extern u8 *func_0889C518(Unk09A0B544 *);

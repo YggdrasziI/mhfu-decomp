@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AC0CC8_game_task.
  */
+#include "unk_player.h"
 #include "unk_nodes.h"
 #include "unk_objects.h"
 
@@ -21,9 +22,9 @@ static inline s32 flag_bit0(char *o) {
     return (u8)((*(s32 *)(o + 4) & 1) != 0) != 0;
 }
 
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09D19760 *D_09D19760;
-extern char *func_088DCEBC(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_08865C88(UnkObj_A *, s32);
 extern s32 func_09C33678(Unk09D19760 *, UnkObj_A *);
 extern u8 *func_09AB7628_game_task(char *self, u8 *p, s32 a2, s32 a3);

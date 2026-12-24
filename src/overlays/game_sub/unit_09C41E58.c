@@ -4,6 +4,7 @@
  * The bounds-checked table read of the first loop is written out: through the
  * inline getter its result gets another saved register.
  */
+#include "unk_player.h"
 #include "unk_nodes.h"
 #pragma optimize_for_size off
 
@@ -16,9 +17,9 @@ typedef unsigned int u32;
 typedef float f32;
 
 extern Unk09C18FD0 *D_09C18FD0;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern char *D_09C121B0;
-extern char *func_088DCEBC(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_09B67628(Unk09C18FD0_502C *, s32);
 extern void func_09C421E8_game_sub(char *);
 extern void func_09C425E0_game_sub(char *, char *, char *);

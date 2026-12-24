@@ -5,6 +5,7 @@
  *
  * C++: flag tests keep their `sltu` (bool).
  */
+#include "unk_player.h"
 #include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -19,9 +20,9 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 
-extern s32 func_088DCEBC(s32, s32);
+extern s32 func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_088D897C(s32);
 extern void func_088277DC(Unk089CBBEC *, s32);
 extern s32 func_0881C884(Unk089CBBEC *arg0);

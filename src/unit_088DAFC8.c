@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_player.h"
 
 typedef int s32;
 typedef float f32;
@@ -13,26 +14,26 @@ extern f32 D_089B6568;
 extern f32 D_089B656C;
 extern s32 __ptmf_test(f32 *);
 
-void func_088DAFC8(char *arg0) {
+void func_088DAFC8(Unk09A4F0C4 *arg0) {
     F3 sp14;
 
-    *(s32 *)(arg0 + 0xC) = 0;
-    *(s32 *)(arg0 + 0x24) = 0;
-    *(s32 *)(arg0 + 0x10) = 0;
-    *(s32 *)(arg0 + 0x28) = 0;
-    *(s32 *)(arg0 + 0x14) = 0;
-    *(s32 *)(arg0 + 0x2C) = 0;
-    *(s32 *)(arg0 + 0x18) = 0;
-    *(s32 *)(arg0 + 0x30) = 0;
-    *(s32 *)(arg0 + 0x1C) = 0;
-    *(s32 *)(arg0 + 0x34) = 0;
-    *(s32 *)(arg0 + 0x20) = 0;
-    *(s32 *)(arg0 + 0x38) = 0;
-    *(s32 *)(arg0 + 0x3C) = 0;
+    arg0->unkC[0] = 0;
+    arg0->unk24[0] = 0;
+    arg0->unkC[1] = 0;
+    arg0->unk24[1] = 0;
+    arg0->unkC[2] = 0;
+    arg0->unk24[2] = 0;
+    arg0->unkC[3] = 0;
+    arg0->unk24[3] = 0;
+    arg0->unkC[4] = 0;
+    arg0->unk24[4] = 0;
+    arg0->unkC[5] = 0;
+    arg0->unk24[5] = 0;
+    arg0->unk3C = 0;
     sp14.a = D_089B6560.b;
     sp14.b = D_089B6568;
     sp14.c = D_089B656C;
     if (__ptmf_test((float *) (&sp14)) != 0) {
-        *(F3 *)(arg0 + 0x0) = sp14;
+        *(F3 *)arg0->unk0 = sp14;
     }
 }

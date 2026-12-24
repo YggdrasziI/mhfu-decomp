@@ -1,4 +1,5 @@
 /* unit_0883D40C: 0x0883D40C-0x0883D4F0 (ULES01213) */
+#include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_net.h"
 #include "unk_ui.h"
@@ -9,11 +10,11 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern Unk089CC438 *D_089CC438;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A0B544 *D_09A0B544;
 extern Unk08A62D8C *D_08A62D8C;
 
-extern char *func_088DCEBC(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_0883B498(Unk089CBBEC *, s32);
 extern void memcpy(void *, void *, s32);
 extern int func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);

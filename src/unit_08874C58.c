@@ -7,6 +7,7 @@
  * The switch table is emitted in the object's own data (the original is
  * jtbl_08931734, 36 words).
  */
+#include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_main.h"
 #include "unk_quest.h"
@@ -30,10 +31,10 @@ extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A62CB4;
 extern Unk08A631A0 *D_08A631A0;
 extern s32 D_09CFBBC8;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk08A62D8C *D_08A62D8C;
 
-extern char *func_088DCEBC(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_08885870(Unk08A62D8C *, s32, s32);
 extern void func_08885530(Unk08A62D8C *, s32);
 extern void func_088807CC(Unk08A62D8C *, u16);

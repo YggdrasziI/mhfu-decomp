@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A77168_lobby_task.
  * Owns the pointer to member at 0x09B03A40 ({0, -1, func_09A6DDD0_lobby_task}).
  */
+#include "unk_player.h"
 #include "unk_lobby.h"
 #include "unk_camera.h"
 #include "unk_ui.h"
@@ -23,7 +24,7 @@ typedef void (C::*PMF)();
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern char *D_09CFBBF0;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CBBE4 *D_089CBBE4;
@@ -31,7 +32,7 @@ extern char *D_089CC01C;
 extern char *D_09B23A98_lobby_task;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 
-extern char *func_088DCEBC(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09C2A828(char *);
 extern void func_08823DB0(Unk089CBBEC *);
 extern s32 func_08823E18(Unk089CBBEC *, s32);

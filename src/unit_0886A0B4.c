@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_player.h"
 #include "unk_quest.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -13,11 +14,11 @@ typedef unsigned short u16;
 typedef int s32;
 
 extern Unk089CC438 *D_089CC438;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern u16 **D_09CD3CF0[];
 extern u16 **D_09CE470C[];
 extern int func_08856D60(char *o, u8 v);
-extern char *func_088DCEBC(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 static inline s32 func_sel(Unk08A62C7C *a0) {
     if (D_089CC438->unk480 != 0) {

@@ -10,6 +10,7 @@
  *
  * C++: virtual call.
  */
+#include "unk_player.h"
 #include "unk_game.h"
 
 typedef unsigned char u8;
@@ -44,11 +45,6 @@ struct Obj {
     virtual void vfunc_6C(s32, s32, s32);
 };
 
-struct Group {
-    char pad0[0xC];
-    Obj *slot[6];
-};
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
@@ -56,9 +52,9 @@ extern Unk089CC438 *D_089CC438;
 extern u8 func_08865CB8(Obj *, s32, s32);
 extern void func_09A677F8(Obj *, s32, s32, s32);
 
-Obj *func_088DCEBC(Group *arg0, s32 arg1);
+Obj *func_088DCEBC(Unk09A4F0C4 *arg0, s32 arg1);
 
-void func_088DCDEC(Group *arg0) {
+void func_088DCDEC(Unk09A4F0C4 *arg0) {
     Obj *obj;
     s32 i;
 
@@ -77,11 +73,11 @@ void func_088DCDEC(Group *arg0) {
     *(s32 *)((char *) obj + 0x614) &= ~1;
 }
 
-Obj *func_088DCEBC(Group *arg0, s32 arg1) {
+Obj *func_088DCEBC(Unk09A4F0C4 *arg0, s32 arg1) {
     if (arg1 < 0 || arg1 >= 6) {
         return 0;
     }
-    return arg0->slot[arg1];
+    return (Obj *)arg0->unkC[arg1];
 }
 
 }

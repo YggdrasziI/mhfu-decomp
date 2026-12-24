@@ -2,6 +2,8 @@
  *
  * Bounds (hypothesis): one function, func_09AD4318_game_task.
  */
+#include "unk_player.h"
+
 /* func_09AD4318_game_task (game_task.ovl, ULES01213)
  *
  * Picks the nearest of four entities in the same area, within an optional
@@ -181,8 +183,8 @@ static inline void vec_set(Vec *v, f32 x, f32 y, f32 z) {
     v->w = 0.0f;
 }
 
-extern s32 D_09A4F0C4;
-extern char *func_088DCEBC(s32, s32);
+extern Unk09A4F0C4 *D_09A4F0C4;
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 u8 func_09AD4318_game_task(char *self, f32 range, f32 height, u16 ang) {
     f32 best;

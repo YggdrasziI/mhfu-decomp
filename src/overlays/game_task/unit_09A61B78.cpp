@@ -6,6 +6,7 @@
  * four: the original sets only $a0 before this call, and every four-argument
  * form adds code.
  */
+#include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_stage.h"
 #include "unk_main.h"
@@ -41,7 +42,7 @@ extern s32 D_09A0B540;
 extern char *D_09A1DAEC;
 extern Unk09A44C60 *D_09A44C60;
 extern Unk09A4F060 *D_09A4F060;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern s32 D_09A4F0D0;
 extern s32 D_09C121B0_game_task;
 extern s32 D_09CFB798;
@@ -66,19 +67,19 @@ extern void func_088DDF50(s32, s32);
 extern void func_09C2BF00(Unk09D19760 *);
 extern void func_09A63090_game_task(char *);
 extern s32 func_08873488(Unk08A62C7C *);
-extern void func_088DC1E0(s32);
-extern void func_088DC8DC(s32);
+extern void func_088DC1E0(Unk09A4F0C4 *);
+extern void func_088DC8DC(Unk09A4F0C4 *);
 extern void func_08866D40(char *);
 extern void func_088669F4(char *);
 extern void func_088665A8(char *);
-extern void func_088DB4D4(s32);
+extern void func_088DB4D4(Unk09A4F0C4 *);
 extern void func_08866CB8(char *);
 extern void func_08866864(char *);
-extern void func_088DB534(s32, u8);
-extern void func_088DBE80(s32);
+extern void func_088DB534(Unk09A4F0C4 *, u8);
+extern void func_088DBE80(Unk09A4F0C4 *);
 extern void func_09AB2FF0_game_task(s32);
 extern void func_088DE458(s32);
-extern void func_088DBB5C(s32);
+extern void func_088DBB5C(Unk09A4F0C4 *);
 extern void func_08867260(char *, s32, s32);
 extern void func_08882F58(Unk08A62D8C *, s32);
 extern void func_088AB1A0(char *);

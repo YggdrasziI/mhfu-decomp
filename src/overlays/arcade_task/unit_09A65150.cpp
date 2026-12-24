@@ -1,6 +1,7 @@
 /* unit_09A65150: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A65150_arcade_task.
  */
+#include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_net.h"
 #include "unk_main.h"
@@ -86,7 +87,7 @@ extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk09A0B544 *D_09A0B544;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern char *D_09CFBC28;
 extern u16 D_089B7E94[];
 extern u16 D_089B7EC0;
@@ -106,7 +107,7 @@ extern s32 strcpy(char *, char *);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_088B871C(V38 *);
 extern void func_088B96D8(V38 *, s32, char *);
-extern char *func_088DCEBC(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_0889A008(Unk09A0B544 *);
 extern void func_0889A024(Unk09A0B544 *);
 extern void func_09C2B278(char *);

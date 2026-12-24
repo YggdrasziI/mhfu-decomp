@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B61A80_game_task.
  */
+#include "unk_player.h"
 #include "unk_quest.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -31,11 +32,11 @@ typedef struct {
 } Self;
 
 extern Unk089CC438 *D_089CC438;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk08A62C7C *D_08A62C7C;
 extern Item18 D_0899D198[];
 
-extern char *func_088DCEBC(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_0886F79C(char *, char *, s32);
 extern void func_0886F7FC(Unk08A62C7C *, u16);
 extern s32 func_088D839C(char *, s16);

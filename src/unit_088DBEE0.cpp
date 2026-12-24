@@ -11,6 +11,7 @@
  *
  * C++: bool conversion.
  */
+#include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_game.h"
 
@@ -21,12 +22,6 @@ typedef int s32;
 struct Pair {
     u16 a;
     u16 b;
-};
-
-struct Group {
-    char pad0[0x24];
-    s32 state[6];
-    s32 slot;
 };
 
 extern "C" {
@@ -41,39 +36,39 @@ extern Pair D_089AA142[][17];
 extern s32 func_08851F20(Unk089CC438 *, s32);
 extern s32 func_08880A70(Unk08A62D8C *, s32, u16 *, u16 *, s32, s32);
 extern u8 func_08881970(Unk08A62D8C *);
-extern s32 func_088DBBBC(Group *, s32);
+extern s32 func_088DBBBC(Unk09A4F0C4 *, s32);
 
-s32 func_088DBF3C(Group *arg0, s32 arg1);
+s32 func_088DBF3C(Unk09A4F0C4 *arg0, s32 arg1);
 
-s32 func_088DBEE0(Group *arg0) {
+s32 func_088DBEE0(Unk09A4F0C4 *arg0) {
     s32 r;
 
-    if (arg0->slot < 4) {
-        if (func_088DBBBC(arg0, arg0->slot) != 0) {
-            arg0->slot++;
+    if (arg0->unk3C < 4) {
+        if (func_088DBBBC(arg0, arg0->unk3C) != 0) {
+            arg0->unk3C++;
         }
         r = 0;
     } else {
-        arg0->slot = 0;
+        arg0->unk3C = 0;
         r = 1;
     }
     return r;
 }
 
-s32 func_088DBF3C(Group *arg0, s32 arg1) {
+s32 func_088DBF3C(Unk09A4F0C4 *arg0, s32 arg1) {
     Unk089CC438 *g = D_089CC438;
     u8 *rec = (u8 *)&g->unk30[arg1];
     u16 a[2];
     u16 b[2];
     s32 id;
 
-    switch (arg0->state[arg1]) {
+    switch (arg0->unk24[arg1]) {
     case 0:
         if (rec[0] == 0) {
             return 1;
         }
         if ((bool) (g->unk6AF14 & 1) != 0) {
-            arg0->state[arg1] = 0;
+            arg0->unk24[arg1] = 0;
             return 1;
         }
         id = func_08851F20(g, arg1);
@@ -104,29 +99,29 @@ s32 func_088DBF3C(Group *arg0, s32 arg1) {
             b[1] = D_089AA142[rec[0x10]][rec[0x11]].a;
         }
         func_08880A70(D_08A62D8C, arg1 + 2, a, b, 0x1257, 2);
-        arg0->state[arg1]++;
+        arg0->unk24[arg1]++;
         break;
     case 1:
         if (func_08881970(D_08A62D8C)) {
             break;
         }
-        arg0->state[arg1] = 0;
+        arg0->unk24[arg1] = 0;
     default:
         return 1;
     }
     return 0;
 }
 
-s32 func_088DC16C(Group *arg0) {
+s32 func_088DC16C(Unk09A4F0C4 *arg0) {
     s32 r;
 
-    if (arg0->slot < 4) {
-        if (func_088DBF3C(arg0, arg0->slot) != 0) {
-            arg0->slot++;
+    if (arg0->unk3C < 4) {
+        if (func_088DBF3C(arg0, arg0->unk3C) != 0) {
+            arg0->unk3C++;
         }
         r = 0;
     } else {
-        arg0->slot = 0;
+        arg0->unk3C = 0;
         r = 1;
     }
     return r;

@@ -13,6 +13,7 @@
  * C++: bool conversions. Optimized for speed (loops over the slots through
  * a stepped pointer).
  */
+#include "unk_player.h"
 #include "unk_main.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
@@ -22,16 +23,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
-
-typedef struct Obj {
-    void *vtable;
-    s32 flags;
-} Obj;
-
-typedef struct Group {
-    char pad0[0xC];
-    Obj *slot[6];
-} Group;
 
 extern "C" {
 
@@ -45,11 +36,11 @@ extern void func_09B62E00(Unk09C18FD0 *);
 extern void func_088D2894(char *);
 extern void func_088D2E04(char *);
 extern void func_088D61CC(char *);
-extern void func_088DBA0C(Group *, s32);
+extern void func_088DBA0C(Unk09A4F0C4 *, s32);
 
-void func_088DB424(Group *arg0);
+void func_088DB424(Unk09A4F0C4 *arg0);
 
-void func_088DB250(Group *arg0) {
+void func_088DB250(Unk09A4F0C4 *arg0) {
     s32 i;
     s32 flags;
 
@@ -61,35 +52,35 @@ void func_088DB250(Group *arg0) {
         func_09B62E00(D_09C18FD0);
     }
     for (i = 0; i < 6; i++) {
-        if (arg0->slot[i] != 0 && (bool) (arg0->slot[i]->flags & 1) == 0) {
+        if (arg0->unkC[i] != 0 && (bool) (arg0->unkC[i]->unk4 & 1) == 0) {
             func_088DBA0C(arg0, i);
         }
     }
 }
 
-void func_088DB338(Group *arg0) {
+void func_088DB338(Unk09A4F0C4 *arg0) {
     s32 i;
 
     for (i = 0; i < 6; i++) {
-        if (arg0->slot[i] != 0 && (bool) (arg0->slot[i]->flags & 1) != 0) {
-            func_088D2894((char *) arg0->slot[i]);
+        if (arg0->unkC[i] != 0 && (bool) (arg0->unkC[i]->unk4 & 1) != 0) {
+            func_088D2894((char *) arg0->unkC[i]);
         }
     }
 }
 
-void func_088DB39C(Group *arg0) {
+void func_088DB39C(Unk09A4F0C4 *arg0) {
     s32 i;
 
     for (i = 0; i < 6; i++) {
-        if (arg0->slot[i] != 0 && (bool) (arg0->slot[i]->flags & 1) != 0
-            && (bool) (arg0->slot[i]->flags & 2) != 0
-            && (bool) (*(s32 *)((char *) arg0->slot[i] + 0x410) & 0x200) != 0) {
-            func_088D2E04((char *) arg0->slot[i]);
+        if (arg0->unkC[i] != 0 && (bool) (arg0->unkC[i]->unk4 & 1) != 0
+            && (bool) (arg0->unkC[i]->unk4 & 2) != 0
+            && (bool) (arg0->unkC[i]->unk410 & 0x200) != 0) {
+            func_088D2E04((char *) arg0->unkC[i]);
         }
     }
 }
 
-void func_088DB424(Group *arg0) {
+void func_088DB424(Unk09A4F0C4 *arg0) {
     s32 idx;
 
     if ((bool) (D_08A631A0->unkF7A57C & 1) == 0) {
@@ -97,8 +88,8 @@ void func_088DB424(Group *arg0) {
     } else {
         idx = D_089CC438->unk28;
     }
-    if (arg0->slot[idx] != 0) {
-        func_088D61CC((char *) arg0->slot[idx]);
+    if (arg0->unkC[idx] != 0) {
+        func_088D61CC((char *) arg0->unkC[idx]);
     }
 }
 

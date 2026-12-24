@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_quest.h"
 #include "unk_ui.h"
@@ -19,7 +20,7 @@ typedef unsigned long long u64;
 extern Unk089CC438 *D_089CC438;
 extern char *D_089CC434;
 extern char *D_09A4F0D0;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern char *D_09C121B0;
 extern u16 D_089AC5B2;
 extern Unk089CBBEC *D_089CBBEC;
@@ -29,7 +30,7 @@ extern void func_0886E978(Unk08A62C7C *, s32);
 extern void func_0886E92C(Unk08A62C7C *, s32);
 extern void func_088B87B0(char *, u8);
 extern void func_088707D4(Unk08A62C7C *, u8 *);
-extern char *func_088DCEBC(s32, u8);
+extern char *func_088DCEBC(Unk09A4F0C4 *, u8);
 extern s32 func_0886C59C(Unk08A62C7C *, char *, s32, s16);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern u8 func_088307BC(Unk089CBBEC *, char *);

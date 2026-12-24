@@ -7,6 +7,7 @@
  * D_089CC438 (bytes +0x40, +0x41, func_08852954) and passes it to the
  * object k of D_09A4F0C4 (virtual functions at vtable offsets 0x20, 0x24).
  */
+#include "unk_player.h"
 #include "unk_save.h"
 
 typedef short s16;
@@ -25,10 +26,10 @@ typedef struct {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 
 extern s16 func_08852954(Unk089CC438 *, u8, u8);
-extern V24 *func_088DCEBC(s32, s16);
+extern V24 *func_088DCEBC(Unk09A4F0C4 *, s16);
 
 static inline s16 lookup(s16 i) {
     return func_08852954(D_089CC438, *(u8 *) ((char *)D_089CC438 + i * 0x8C + 0x40), *(u8 *) ((char *)D_089CC438 + i * 0x8C + 0x41));

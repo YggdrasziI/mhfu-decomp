@@ -18,7 +18,7 @@
  *
  * Optimized for speed, as its neighbour unit_088DC40C (not checked apart).
  */
-
+#include "unk_player.h"
 #pragma optimize_for_size off
 #pragma opt_propagation off
 
@@ -69,7 +69,7 @@ static inline s32 entry_value(Entry *tbl, s32 i) {
     return 0;
 }
 
-void func_088DC1F0(s32 arg0, char *arg1) {
+void func_088DC1F0(Unk09A4F0C4 *arg0, char *arg1) {
     s32 part;
     s32 part2;
     s32 dst;

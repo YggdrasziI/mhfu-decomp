@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CBFA80_game_sub.
  */
+#include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_main.h"
 #include "unk_camera.h"
@@ -49,9 +50,9 @@ extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk08A62D8C *D_08A62D8C;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 
-extern char *func_088DCEBC(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern void func_08812F64(Unk089CBBE4 *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B61268_game_task.
  */
+#include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_game.h"
 #include "unk_objects.h"
@@ -153,10 +154,10 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
 
 
 extern Unk089CC438 *D_089CC438;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk08A62D8C *D_08A62D8C;
 extern s8 D_089AA212;
-extern char *func_088DCEBC(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);

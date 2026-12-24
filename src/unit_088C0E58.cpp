@@ -13,6 +13,7 @@
  * the D_089CC438 load). The slot index is an s32 holding (s16) (state - 2),
  * copied into an s16 for the calls (the original extends it again).
  */
+#include "unk_player.h"
 #include "unk_save.h"
 #pragma optimize_for_size off
 
@@ -66,13 +67,13 @@ struct VObj {
 extern "C" {
 
 extern char *D_09A4F0D0;
-extern char *D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk089CC438 *D_089CC438;
 
 extern void func_088DDBD8(char *, s32, u16, s32);
 extern s32 func_088DDF10(char *, s32);
-extern s32 func_088DBBBC(char *, s32);
-extern VObj *func_088DB608(char *, s32);
+extern s32 func_088DBBBC(Unk09A4F0C4 *, s32);
+extern VObj *func_088DB608(Unk09A4F0C4 *, s32);
 extern s32 func_0885187C(Unk089CC438 *, s32, s32);
 extern void func_088D2C14(VObj *);
 
@@ -93,7 +94,7 @@ s32 func_088C0E58(Unk09A44C60 *arg0) {
         if (func_088DDF10(D_09A4F0D0, 7) != 0) {
             return 0;
         }
-        *(s32 *)(D_09A4F0C4 + 0x40) = (*(u16 *)(D_09A4F0D0 + 0x54) & 2) ? *(s32 *)(D_09A4F0D0 + 0x58) : 0;
+        *(s32 *)&D_09A4F0C4->unk40 = (*(u16 *)(D_09A4F0D0 + 0x54) & 2) ? *(s32 *)(D_09A4F0D0 + 0x58) : 0;
         (arg0->unk998)++;
     } else {
         k = (s16) (arg0->unk998 - 2);

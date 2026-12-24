@@ -12,6 +12,7 @@
  * gives the `slti at` compare; func_0882E2C0 / func_0882E6F0 take s32 for
  * the halfwords loaded last, so the D_089CBBEC load comes after them.
  */
+#include "unk_player.h"
 #include "unk_main.h"
 #include "unk_quest.h"
 #include "unk_ui.h"
@@ -32,7 +33,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
 extern Unk08A62C7C *D_08A62C7C;
 extern char *D_08A62CB4;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern s32 D_09A44C5C;
 extern char D_0899D198;
 extern u16 D_089A8808;
@@ -74,7 +75,7 @@ extern u16 D_089B53E0;
 
 extern void func_08890E08(char *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
-extern char *func_088DCEBC(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_08879488(char *);
 extern void func_08890E38(char *, s8);
 extern void func_08890DE8(char *, s8, u8);

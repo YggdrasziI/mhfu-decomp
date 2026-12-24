@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_player.h"
 #include "unk_game.h"
 
 /* func_0885B3A0: one `void *` local holds the group range pointer of both
@@ -29,9 +30,9 @@ typedef struct {
 extern Range D_089A4E88[];
 extern Entry D_089A47D0[];
 extern Unk089CC438 *D_089CC438;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 
-extern s32 func_088DCEBC(s32, s32);
+extern s32 func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_0885B160(s32, s32, Entry *, s32);
 
 u8 func_0885B3A0(s32 arg0, s16 arg1, s32 arg2, s32 mode) {

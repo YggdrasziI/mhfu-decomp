@@ -1,4 +1,5 @@
 /* func_09D1CD68_em82 (em82.ovl, ULES01213) */
+#include "unk_player.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 
@@ -11,10 +12,10 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 
 extern void func_09AD9508(UnkObj_A *);
-extern char *func_088DCEBC(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_09AB9FC8(UnkObj_A *, u8, Vec *, s32);
 extern void func_09D25AE8_em82(UnkObj_A *);
 extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);

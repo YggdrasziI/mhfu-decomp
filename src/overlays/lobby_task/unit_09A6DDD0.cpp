@@ -3,6 +3,7 @@
  * Owns 0x09B03420-0x09B0359C (.data): pointers to member, 16 bytes apart, and two vectors
  * at 0x09B034A0 and 0x09B034B0.
  */
+#include "unk_player.h"
 #include "unk_lobby.h"
 #include "unk_net.h"
 #include "unk_main.h"
@@ -59,7 +60,7 @@ extern char *D_08A62C5C;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A0B544 *D_09A0B544;
 extern char *D_09A1FDDC;
-extern char *D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern char *D_09A4F0D0;
 extern char *D_09A5242C;
 extern char *D_09CFBC28;
@@ -74,7 +75,7 @@ extern void func_08834548(Unk089CBBEC *);
 extern void func_08868678(char *, char *);
 extern u8 func_088994AC(Unk09A0B544 *, char *);
 extern void func_0889D8A8(Unk09A0B544 *, char *, s32, s32 *);
-extern char *func_088DCEBC(char *, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_088DDF50(char *, s32);
 extern void func_08901814(char *);
 extern void func_09C2B278(char *);

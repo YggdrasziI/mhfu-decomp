@@ -8,6 +8,7 @@
  * selected object's angle at +0x1F4 is turned back by 0x1000 while its
  * magnitude exceeds 0x1000, or set from +0x9A0. Then refreshes the scene.
  */
+#include "unk_player.h"
 #include "unk_camera.h"
 #include "unk_save.h"
 
@@ -17,16 +18,16 @@ typedef int s32;
 typedef unsigned char u8;
 
 extern Unk089CC438 *D_089CC438;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk089CBBE4 *D_089CBBE4;
 
 extern s32 abs(s32);
 extern void func_08815964(s32);
-extern void func_088DB068(s32);
-extern void func_088DB0A0(s32);
-extern void func_088DB338(s32);
-extern void func_088DB39C(s32);
-extern char *func_088DCEBC(s32, s32);
+extern void func_088DB068(Unk09A4F0C4 *);
+extern void func_088DB0A0(Unk09A4F0C4 *);
+extern void func_088DB338(Unk09A4F0C4 *);
+extern void func_088DB39C(Unk09A4F0C4 *);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 void func_088C1178(Unk09A44C60 *arg0, s16 sel) {
     s32 i;

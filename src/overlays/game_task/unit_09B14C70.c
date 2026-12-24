@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B14C70_game_task.
  */
+#include "unk_player.h"
 #include "unk_game.h"
 
 /* func_09B14C70_game_task (game_task.ovl, ULES01213)
@@ -24,13 +25,13 @@ typedef struct Pt {
 } Pt;
 
 extern Unk089CC438 *D_089CC438;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 #include "unk_objects.h"
 #include "unk_records.h"
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
-extern char *func_088DCEBC(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern Pt *func_09AD1D08_game_task(UnkObj_A *, char *);
 
 void func_09B14C70_game_task(UnkObj_A *o) {

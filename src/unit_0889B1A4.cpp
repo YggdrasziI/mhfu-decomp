@@ -13,6 +13,7 @@
  * here (the `seh` before the `jal`); func_08858840's third parameter is s32
  * (the byte argument is read before the global).
  */
+#include "unk_player.h"
 #include "unk_lobby.h"
 #include "unk_net.h"
 #include "unk_main.h"
@@ -37,7 +38,7 @@ typedef struct { F3 a; F2 b; } Rec;
 extern char *D_089CC438;
 extern s32 D_09A5242C;
 extern Unk09A0B544 *D_09A0B544;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern s32 D_09A0FDC4;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk089CBBEC *D_089CBBEC;
@@ -55,7 +56,7 @@ extern s32 func_088FC810(char *, char *, char *, char *, s32, s32, s32, s32);
 extern void func_0889D8A8(Unk09A0B544 *, char *, s32, s32 *);
 extern void func_088FC724(char *, char *, s32);
 extern s32 func_088900C4(Unk08A631A0 *, s32);
-extern char *func_088DCEBC(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09AAEE70(char *, s32, s32, s32);
 extern s32 func_088568AC(char *, u16);
 extern s32 func_088D72A4(UnkObj_A *, u16, s16, u8);

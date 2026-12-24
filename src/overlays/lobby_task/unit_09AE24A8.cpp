@@ -4,6 +4,7 @@
  *
  * Applies the chosen palette colour to one armour part or to all of them.
  */
+#include "unk_player.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -56,10 +57,10 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern s32 D_089B7E54[];
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 
 extern void func_088DA974(Unk088CE05C *, char *, s32);
-extern char *func_088DCEBC(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_09AEE320_lobby_task(Menu *, u8, u8);
 
 static inline void put_at(Unk089CC438_6AC3E *cols, u8 i, Unk089CC438_6AC3E *c) {

@@ -1,6 +1,7 @@
 /* unit_09A6D600: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6D600_arcade_task.
  */
+#include "unk_player.h"
 #include "unk_quest.h"
 
 typedef int s32;
@@ -29,13 +30,13 @@ struct Obj {
 };
 
 extern "C" {
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern s32 D_09A0B540;
 extern Unk08A62C7C *D_08A62C7C;
 
-extern Obj *func_088DCEBC(s32, s32);
-extern void func_088DB534(s32, u8);
-extern void func_088DBA0C(s32, s32);
+extern Obj *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern void func_088DB534(Unk09A4F0C4 *, u8);
+extern void func_088DBA0C(Unk09A4F0C4 *, s32);
 extern s32 func_08898898(s32, s32);
 extern void func_08898748(s32, s32);
 extern void func_08870D30(Unk08A62C7C *);

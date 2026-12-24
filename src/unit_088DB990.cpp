@@ -11,6 +11,7 @@
  *
  * C++: bool conversion and virtual call.
  */
+#include "unk_player.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -55,11 +56,6 @@ struct Heap {
     s32 count;
 };
 
-struct Group {
-    char pad0[0xC];
-    Obj *slot[6];
-};
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
@@ -68,10 +64,10 @@ extern Heap *D_08A62C5C;
 extern void func_08859C40(void *, Obj *);
 extern void func_08868498(Heap *, Obj *);
 extern void func_08868680(Heap *, Obj *);
-extern void func_088DB49C(Group *, Obj *);
-extern Obj *func_088DB608(Group *, s32);
+extern void func_088DB49C(Unk09A4F0C4 *, Obj *);
+extern Obj *func_088DB608(Unk09A4F0C4 *, s32);
 
-void func_088DB990(Group *arg0) {
+void func_088DB990(Unk09A4F0C4 *arg0) {
     s32 i;
 
     for (i = 0; i < 6; i++) {
@@ -110,12 +106,12 @@ static inline void unlink(Heap *g, Obj *obj) {
     COUNT(g)--;
 }
 
-void func_088DBA0C(Group *arg0, s32 arg1) {
-    Obj *obj = arg0->slot[arg1];
+void func_088DBA0C(Unk09A4F0C4 *arg0, s32 arg1) {
+    Obj *obj = (Obj *)arg0->unkC[arg1];
     Heap *g;
 
     func_088DB49C(arg0, obj);
-    arg0->slot[arg1] = 0;
+    arg0->unkC[arg1] = 0;
     func_08868498(D_08A62C5C, obj);
     func_08868680(D_08A62C5C, obj);
     unlink(D_08A62C5C, obj);

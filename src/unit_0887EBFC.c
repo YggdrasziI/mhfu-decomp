@@ -4,6 +4,7 @@
  *
  * Optimized for speed: divisions by a constant are multiplications.
  */
+#include "unk_player.h"
 #include "unk_net.h"
 #include "unk_quest.h"
 #include "unk_game.h"
@@ -19,13 +20,13 @@ typedef unsigned short u16;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C7C *D_08A62C7C;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A0B544 *D_09A0B544;
 
 extern void func_088585E8(Unk089CC438 *, char *, s32, s32, s32);
 extern s32 func_0887EB80(char *);
 extern s32 func_0886A35C(Unk08A62C7C *, s32);
-extern char *func_088DCEBC(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_0884FB38(Unk089CC438 *, u32);
 extern u8 func_08854BEC(Unk089CC438 *, u32);
 extern u8 func_08854C5C(Unk089CC438 *, u32);

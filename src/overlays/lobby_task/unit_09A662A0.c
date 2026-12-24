@@ -1,6 +1,7 @@
 /* unit_09A662A0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A662A0_lobby_task.
  */
+#include "unk_player.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -32,7 +33,7 @@ typedef struct Shop {
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C50;
 extern Unk089CBBEC *D_089CBBEC;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern s32 D_09B23698_lobby_task;
 
@@ -45,7 +46,7 @@ extern void func_0883D66C(Unk089CBBEC *, s32);
 extern u8 func_09A7B100_lobby_task(Unk09B22D70 *, s32);
 extern void func_09A7B178_lobby_task(Unk09B22D70 *, s32);
 extern u16 func_0885ACA8(s32, s32, s16);
-extern s32 func_088DCEBC(s32, s32);
+extern s32 func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_088D893C(s32);
 
 void func_09A662A0_lobby_task(Shop *arg0) {

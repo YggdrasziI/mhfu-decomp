@@ -6,6 +6,7 @@
  * Placeholder structs whose layout differs between functions carry the address of
  * the first function that uses them.
  */
+#include "unk_player.h"
 #include "unk_stage.h"
 #include "unk_main.h"
 #include "unk_camera.h"
@@ -4144,12 +4145,12 @@ void func_09D261E0_em54(char *p, s32 flag) {
 
 /* ---- unit_09D263D8 ---- */
 extern s32 func_08866284(char *);
-extern char *func_088DCEBC(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09ACB3E0(char *, s32, s32, s32, s32, Vec *, s32);
 extern void func_09CB04D0(void *a, char *ent);
 extern void func_09D2E338_em54(char *);
 extern s8 D_089AA1C8[];
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 /* Frame test scaled by the animation speed at +0x4B0. */
 static inline u8 at_frame(char *p, f32 t) {
     f32 k = *(f32 *)(p + 0x4B0);

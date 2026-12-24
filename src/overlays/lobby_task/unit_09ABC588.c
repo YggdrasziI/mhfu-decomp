@@ -1,6 +1,7 @@
 /* unit_09ABC588: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ABC588_lobby_task.
  */
+#include "unk_player.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -197,8 +198,8 @@ static inline void rot_y(char *m, f32 ang) {
 }
 
 extern Unk089CC438 *D_089CC438;
-extern s32 D_09A4F0C4;
-extern char *func_088DCEBC(s32, s32);
+extern Unk09A4F0C4 *D_09A4F0C4;
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_088652DC(UnkObj_A *);
 extern void func_088640F8(char *, char *, f32, f32, f32);
 

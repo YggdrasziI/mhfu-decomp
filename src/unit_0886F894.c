@@ -9,6 +9,7 @@
  * pointers: a device that reproduces the field reloads after the
  * comparison, not a claim about the original source.
  */
+#include "unk_player.h"
 #include "unk_main.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -30,14 +31,14 @@ typedef struct {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A62C7C;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern s8 D_089A7F64[];
 extern s8 D_089A7F68[];
 extern s8 D_089A7F84[];
 extern char D_089A7D1C[];
 extern s32 D_089A822C[];
 
-extern char *func_088DCEBC(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_088D6A54(UnkObj_A *, u8);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern s32 func_088900C4(Unk08A631A0 *, s32);

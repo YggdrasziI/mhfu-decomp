@@ -4,6 +4,7 @@
  *
  * C++: virtual call.
  */
+#include "unk_player.h"
 #include "unk_stage.h"
 #include "unk_quest.h"
 #include "unk_ui.h"
@@ -18,11 +19,11 @@ typedef unsigned short u16;
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk08A62C7C *D_08A62C7C;
 extern u8 D_0899D19D[];
-extern char *func_088DCEBC(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_09A6FA00(char *, u16);
 extern u8 func_09A6E5A8(char *);
 extern u8 func_09A6EE30(char *);

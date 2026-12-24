@@ -1,6 +1,7 @@
 /* unit_09ABB6B8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ABB6B8_lobby_task.
  */
+#include "unk_player.h"
 #include "unk_lobby.h"
 #include "unk_main.h"
 #pragma optimize_for_size off
@@ -262,7 +263,7 @@ struct Global {
 
 extern "C" {
 extern Global *D_089CC438;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk08A631A0 *D_08A631A0;
 extern char D_09B08B90_lobby_task[];
 extern Unk09B22D70 *D_09B22D70_lobby_task;
@@ -271,7 +272,7 @@ extern s32 D_09B23A98_lobby_task;
 extern void func_08863E70(char *, s32, s32, s32, s32);
 extern void func_08865648(Obj *);
 extern void func_08865BD0(Obj *);
-extern char *func_088DCEBC(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09A95938_lobby_task(Unk09B22D70 *, Obj *);
 extern void func_09ABA240_lobby_task(Obj *, s32);
@@ -319,9 +320,9 @@ void func_09ABB6B8_lobby_task(Obj *self) {
     }
     self->unk230 = 0xFF;
     if ((self->unk4E9 & 0x10) != 0 || (self->unk4E9 & 0x20) != 0) {
-        s32 mgr = D_09A4F0C4;
+        Unk09A4F0C4 *mgr = D_09A4F0C4;
 
-        player = func_088DCEBC(mgr, D_089CC438->unk28);
+        player = func_088DCEBC((Unk09A4F0C4 *)mgr, D_089CC438->unk28);
         if (player != 0) {
             dist = vec_dist(&self->unk200, (Vec *)(player + 0x200));
             if ((self->unk4E9 & 0x10) != 0) {

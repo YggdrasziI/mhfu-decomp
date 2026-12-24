@@ -1,6 +1,7 @@
 /* unit_09C421E8: 0x09C421E8-0x09C425DC, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C421E8_game_sub.
  */
+#include "unk_player.h"
 #include "unk_objects.h"
 #include "unk_nodes.h"
 
@@ -34,10 +35,10 @@ typedef struct Hit {
 } Hit;
 
 extern char *D_09C121B0;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09C18FD0 *D_09C18FD0;
 extern s32 func_09C45090_game_sub(s32);
-extern char *func_088DCEBC(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_09B67628(Unk09C18FD0_502C *, s32);
 extern s32 func_09C37950_game_sub(char *pos, Rec *d, Hit *out);
 extern s32 func_09C37AC0_game_sub(char *a, char *b, Rec *d, Hit *out);

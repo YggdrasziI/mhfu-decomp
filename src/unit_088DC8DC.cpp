@@ -14,6 +14,7 @@
  *
  * C++: virtual call. Optimized for speed (float constants as immediates).
  */
+#include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -60,12 +61,6 @@ struct Heap {
     s32 count;
 };
 
-struct Group {
-    char pad0[0xC];
-    Obj *slot[6];
-    s32 state[6];
-};
-
 union Color {
     u8 c[4];
     u32 v;
@@ -83,8 +78,8 @@ extern u8 D_089B657C[];
 extern void func_08859C40(void *, Obj *);
 extern s32 func_08880A70(Unk08A62D8C *, s32, u16 *, u16 *, s32, s32);
 extern u8 func_08881970(Unk08A62D8C *);
-extern void func_088DB49C(Group *, Obj *);
-extern void func_088DC76C(Group *, Obj *);
+extern void func_088DB49C(Unk09A4F0C4 *, Obj *);
+extern void func_088DC76C(Unk09A4F0C4 *, Obj *);
 extern s32 func_09A730E0(Obj *);
 
 static inline void unlink(Heap *g, Obj *obj) {
@@ -116,12 +111,12 @@ static inline void unlink(Heap *g, Obj *obj) {
     COUNT(g)--;
 }
 
-void func_088DC8DC(Group *arg0) {
-    Obj *obj = arg0->slot[1];
+void func_088DC8DC(Unk09A4F0C4 *arg0) {
+    Obj *obj = (Obj *)arg0->unkC[1];
     Heap *g;
 
     func_088DB49C(arg0, obj);
-    arg0->slot[1] = 0;
+    arg0->unkC[1] = 0;
     func_088DC76C(arg0, obj);
     unlink(D_08A62C5C, obj);
     g = D_08A62C5C;
@@ -131,25 +126,25 @@ void func_088DC8DC(Group *arg0) {
     func_08859C40(g->alloc, obj);
 }
 
-s32 func_088DCA10(Group *arg0, s32 arg1) {
+s32 func_088DCA10(Unk09A4F0C4 *arg0, s32 arg1) {
     u16 a[2];
     u16 b[2];
-    s32 id = (s16) func_09A730E0(arg0->slot[1]);
+    s32 id = (s16) func_09A730E0((Obj *)arg0->unkC[1]);
 
-    switch (arg0->state[arg1]) {
+    switch (arg0->unk24[arg1]) {
     case 0:
         a[0] = 0x159A;
         b[0] = 0x1599;
         a[1] = D_089ABFE8[id * 2];
         b[1] = D_089ABFEA[id * 2];
         func_08880A70(D_08A62D8C, arg1 + 2, a, b, 0x159B, 2);
-        arg0->state[arg1]++;
+        arg0->unk24[arg1]++;
         break;
     case 1:
         if (func_08881970(D_08A62D8C)) {
             break;
         }
-        arg0->state[arg1] = 0;
+        arg0->unk24[arg1] = 0;
     default:
         return 1;
     }

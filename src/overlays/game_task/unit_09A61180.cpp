@@ -6,6 +6,7 @@
  * two: the original sets no $a1 before this call (it holds a leftover of an
  * earlier call or of the switch), and every two-argument form adds code.
  */
+#include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_stage.h"
 #include "unk_main.h"
@@ -113,7 +114,7 @@ extern Unk08A62D90 *D_08A62D90;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A4F060 *D_09A4F060;
 extern char *D_09A4F0D0;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09D19760 *D_09D19760;
 extern char *D_09CE470C[][2];
 extern Pos D_09CE10A0[];
@@ -129,7 +130,7 @@ extern void func_088C6A90(Unk09A4F060 *);
 extern void func_088DDF50(char *, s32);
 extern void func_09C2C0F8(Unk09D19760 *);
 extern void func_09A65130_game_task(Unk08A62D90 *, u16);
-extern Mdl *func_088DCEBC(s32, s32);
+extern Mdl *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_088D8740(Mdl *, V4 *, u16);
 extern void func_08890144(Unk08A631A0 *, s32, s32);
 extern s32 func_088901E0(Unk08A631A0 *, ...);
@@ -142,8 +143,8 @@ extern void func_09A60D80_game_task(Task *);
 extern u8 func_08881970(Unk08A62D8C *);
 extern void func_088B97A0(Mgr *);
 extern void func_0884D754(void *, s16, s8, s32);
-extern void func_088DB0B0(s32, s32);
-extern void func_088DB338(s32);
+extern void func_088DB0B0(Unk09A4F0C4 *, s32);
+extern void func_088DB338(Unk09A4F0C4 *);
 extern void func_09A62E70_game_task(Task *, s32);
 extern void func_0888571C(Unk08A62D8C *, s32, s32);
 

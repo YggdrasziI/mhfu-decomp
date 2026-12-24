@@ -4,6 +4,7 @@
  * members, 12 bytes each, 8-aligned, all {0, 0x28, 0} (v28): 0x09C03088,
  * 0x09C03098, 0x09C030A8 and 0x09C030B8.
  */
+#include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_game.h"
 #include "unk_nodes.h"
@@ -100,10 +101,10 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
-extern VObj *func_088DCEBC(s32, s32);
+extern VObj *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09B642D0_game_task(s32, s32, s32, s32, s32, s32);
 extern s32 func_09B67BE8_game_task(Obj *);
 extern u8 func_09B83E80_game_task(Obj *);
@@ -149,8 +150,8 @@ void func_09B83920_game_task(Obj *o) {
     default:
         if (o->b3C != 0) {
             if (o->b76 == 0) {
-                s32 m = D_09A4F0C4;
-                VObj *p = func_088DCEBC(m, D_089CC438->unk28);
+                Unk09A4F0C4 *m = D_09A4F0C4;
+                VObj *p = func_088DCEBC((Unk09A4F0C4 *)m, D_089CC438->unk28);
                 p->v54(9, 0, o, 0);
             }
             set_pm(o, &C::v28);

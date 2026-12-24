@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09AC2880_game_task, with its jump
  * table (jtbl_09C0CFE0_game_task in .data, 0x20 bytes: 7 words + 1 pad).
  */
+#include "unk_player.h"
 
 /* func_09AC2880_game_task (game_task.ovl, ULES01213)
  *
@@ -18,8 +19,8 @@ typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern s32 D_09A4F0C4;
-extern char *func_088DCEBC(s32, s32);
+extern Unk09A4F0C4 *D_09A4F0C4;
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 *func_09AB7628_game_task(char *self, u8 *p, s32 a2, s32 a3);
 extern u8 *func_09AB7758_game_task(char *self, u8 *p);
 

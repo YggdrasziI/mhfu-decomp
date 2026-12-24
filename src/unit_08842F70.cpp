@@ -11,6 +11,7 @@
  * of the entry moves. func_08844FC8 takes s32 for its two u16 fields: with
  * u16 the last call keeps the pointer in a2 instead of a0.
  */
+#include "unk_player.h"
 #include "unk_stage.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
@@ -45,7 +46,7 @@ extern char *D_09C121B0;
 extern Ent D_09CDEF40[];
 extern Unk09A4F060 *D_09A4F060;
 extern u16 *D_09CE470C[];
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 
 extern void func_088444A4(Unk089CBBEC *, Unk09A652A0 *);
 extern void func_0884469C(Unk089CBBEC *);
@@ -59,7 +60,7 @@ extern void func_0884558C(Unk089CBBEC *, s16, s16, s16, s16, s16, s16, s16, s16,
 extern s32 func_088446CC(Unk089CBBEC *, u16);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_08844744(Unk089CBBEC *, UnkObj_A *, f32, f32, f32);
-extern char *func_088DCEBC(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_08844FC8(Unk089CBBEC *, s32, s32, f32, f32, f32);
 
 }

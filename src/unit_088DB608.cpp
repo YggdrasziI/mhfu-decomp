@@ -18,6 +18,7 @@
  *
  * C++: bool conversions and virtual calls.
  */
+#include "unk_player.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -68,11 +69,6 @@ struct Entry {
     s32 unk8;
 };
 
-struct Group {
-    char pad0[0xC];
-    Obj *slot[6];
-};
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
@@ -86,15 +82,15 @@ extern Obj *func_08864544(s32, Obj *);
 extern Obj *func_09AA9218(Obj *);
 extern Obj *func_088DCF3C(Obj *);
 extern Obj *func_09A652A0(Obj *);
-extern s32 func_088DB5D8(Group *);
+extern s32 func_088DB5D8(Unk09A4F0C4 *);
 extern s32 func_08867EC8(Heap *, Obj *, u8);
 extern s32 func_08868234(Heap *, Obj *, u8);
 extern void func_08868498(Heap *, Obj *);
 extern void func_08868680(Heap *, Obj *);
 extern void func_088CEAB8(Obj *);
 extern void func_088D3A84(Obj *);
-extern void func_088DB488(Group *, Obj *, s32);
-extern void func_088DB49C(Group *, Obj *);
+extern void func_088DB488(Unk09A4F0C4 *, Obj *, s32);
+extern void func_088DB49C(Unk09A4F0C4 *, Obj *);
 
 #define CREATE(var, size, ctor) \
     { \
@@ -125,7 +121,7 @@ static inline s32 entry_value(Entry *tbl, s32 i) {
     return 0;
 }
 
-Obj *func_088DB608(Group *arg0, s32 arg1) {
+Obj *func_088DB608(Unk09A4F0C4 *arg0, s32 arg1) {
     Obj *obj;
     s32 flags;
     s32 v;

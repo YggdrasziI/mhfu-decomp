@@ -1,4 +1,5 @@
 /* func_09D21328_em21 (em21.ovl, ULES01213) */
+#include "unk_player.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -78,9 +79,9 @@ struct Tgt {
 #define W(o, k) (*(s32 *)((char *)(o) + (k)))
 
 extern "C" {
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk089CC438 *D_089CC438;
-extern Tgt *func_088DCEBC(s32, s32);
+extern Tgt *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_08865CB8(Tgt *, s32, s32);
 extern void func_09AC5228(VObj *, s32, s32, s32);
 extern s32 func_09D21298_em21(VObj *, Tgt *);

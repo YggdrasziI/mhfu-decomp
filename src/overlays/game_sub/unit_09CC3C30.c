@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CC3C30_game_sub.
  */
+#include "unk_player.h"
 #include "unk_game.h"
 
 /* func_09CC3C30_game_sub (game_sub.ovl, ULES01213)
@@ -16,8 +17,8 @@ typedef int s32;
 typedef float f32;
 
 extern Unk089CC438 *D_089CC438;
-extern s32 D_09A4F0C4;
-extern char *func_088DCEBC(s32, s32);
+extern Unk09A4F0C4 *D_09A4F0C4;
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 void func_09CC3C30_game_sub(char *arg0) {
     char *e;

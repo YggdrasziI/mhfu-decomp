@@ -1,6 +1,7 @@
 /* unit_09A67DD0: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A67DD0_arcade_task.
  */
+#include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_main.h"
 #include "unk_ui.h"
@@ -28,11 +29,6 @@ typedef struct {
     char pad480[0x43C8 - 0x480];
     Ent ent[1];
 } Save;
-
-typedef struct {
-    char pad0[0x24];
-    s32 unk24, unk28, unk2C, unk30, unk34, unk38;
-} Mgr;
 
 class Queue {
 public:
@@ -95,7 +91,7 @@ extern s32 D_08A62C6C;
 extern u16 D_08A62C74;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A0 *D_08A631A0;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern u16 D_089ACBFA;
 extern u16 D_089B7E94[];
 extern u16 D_089B7EA6;
@@ -118,7 +114,7 @@ extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_0884D790(char *, s16, s32);
 extern void func_0884D754(void *, s16, s8, s32);
 extern void func_0884FAC4(char *, s32);
-extern char *func_088DCEBC(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_08882B68(Unk08A62D8C *, s32);
 extern int strcpy(char *, char *);
 extern void func_088B96D8(Queue *, s32, s32);
@@ -171,19 +167,19 @@ static inline void reset(Work *o) {
     o->unk8E = 0;
 }
 
-static inline void clear(Mgr *m) {
-    m->unk24 = 0;
-    m->unk28 = 0;
-    m->unk2C = 0;
-    m->unk30 = 0;
-    m->unk34 = 0;
-    m->unk38 = 0;
+static inline void clear(Unk09A4F0C4 *m) {
+    m->unk24[0] = 0;
+    m->unk24[1] = 0;
+    m->unk24[2] = 0;
+    m->unk24[3] = 0;
+    m->unk24[4] = 0;
+    m->unk24[5] = 0;
 }
 
 static inline void start(Work *o) {
     reset(o);
     o->unk94 = 1;
-    clear((Mgr *)D_09A4F0C4);
+    clear(D_09A4F0C4);
     o->unkC4 = 1;
     o->unkC8 = 0;
     func_09A6C048_arcade_task(o, o->unk9E, 0);

@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, two slot scans then a result message.
  * Speed setting; saved registers set by the declaration order of the locals.
  */
+#include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_lobby.h"
 #include "unk_net.h"
@@ -16,7 +17,7 @@ typedef unsigned short u16;
 typedef int s32;
 
 extern Unk089CC438 *D_089CC438;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A0B544 *D_09A0B544;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09B22D70 *D_09B22D70;
@@ -25,7 +26,7 @@ extern u16 D_09B05D0C;
 extern u16 D_09B05D08;
 extern u16 D_09B05D06;
 
-extern char *func_088DCEBC(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern char *func_0889D848(Unk09A0B544 *, char *);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_0884FB38(Unk089CC438 *, s32);

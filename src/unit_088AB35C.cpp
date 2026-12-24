@@ -6,6 +6,7 @@
  *
  * C++: virtual call.
  */
+#include "unk_player.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -15,9 +16,9 @@ typedef struct V58 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual v
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern s32 D_09C121B0;
-extern V58 *func_088DCEBC(s32, s32);
+extern V58 *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_088AB500(u8 *arg0, u8 *arg1, char *arg2);
 extern void func_088AB7D8(s32, s32, s32);
 extern void func_088AB980(s32, s32, s32);

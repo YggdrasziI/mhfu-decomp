@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09AFA0B8_game_task.
  * Owns the jump table jtbl_09C0D840_game_task (10 words).
  */
+#include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_main.h"
 #include "unk_ui.h"
@@ -27,13 +28,13 @@ extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk08A62D8C *D_08A62D8C;
 extern s8 D_089AA1D2;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern s32 D_09A44C5C;
 extern u8 D_089B5440[][6];
 extern char D_09C12330_game_task[];
 extern char D_09C12430_game_task[];
 
-extern char *func_088DCEBC(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern char *func_09A63198_game_task(s32, u16);

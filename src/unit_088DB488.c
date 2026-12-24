@@ -2,11 +2,12 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_player.h"
 
 typedef signed char s8;
 typedef int s32;
 
-void func_088DB488(s32 arg0, char *arg1, s32 arg2) {
-    ((char **)((char *)arg0 + 0xC))[arg2] = arg1;
-    *(s8 *)(arg1 + 0x1E4) = arg2;
+void func_088DB488(Unk09A4F0C4 *arg0, UnkObj_A *arg1, s32 arg2) {
+    arg0->unkC[arg2] = arg1;
+    arg1->unk1E4 = arg2;
 }

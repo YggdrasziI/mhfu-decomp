@@ -6,15 +6,16 @@
  * set, looks among four entries for one with the same u16 at +0x29A and then
  * calls func_09D1B788_em58.
  */
+#include "unk_player.h"
 #include "unk_objects.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 
-extern UnkObj_A *func_088DCEBC(s32, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09AC5228(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
 extern void func_09D1B788_em58(UnkObj_A *obj);
 

@@ -5,6 +5,7 @@
  * .rodata: the jump tables of the two switches (jtbl_08931018, 36 entries;
  * jtbl_089310A8, 6 entries).
  */
+#include "unk_player.h"
 #include "unk_lobby.h"
 #include "unk_net.h"
 #include "unk_main.h"
@@ -20,7 +21,7 @@ typedef unsigned short u16;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern char *D_08A631A8;
 extern Unk09A0B544 *D_09A0B544;
 extern Unk09B22D70 *D_09B22D70;
@@ -81,7 +82,7 @@ typedef struct {
     char *ent;
 } Rec;
 
-extern Rec *func_088DCEBC(s32, s32);
+extern Rec *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_08838AB4(Unk089CBBEC *, u8, u8);
 extern s32 func_0882A864(Unk089CBBEC *, s32);
 extern void func_08890E08(char *, s8);

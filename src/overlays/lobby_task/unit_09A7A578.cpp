@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A7A578_lobby_task.
  */
+#include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_lobby.h"
 #include "unk_net.h"
@@ -37,7 +38,7 @@ extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A0 *D_08A631A0;
 extern s32 D_09A0B540;
 extern Unk09A0B544 *D_09A0B544;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern char *D_09A5242C;
 extern char *D_09CFBBC8;
 extern char *D_09CFBC28;
@@ -60,7 +61,7 @@ extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_088855C4(Unk08A62D8C *, s32, s32, s32);
 extern void func_08898748(s32, s32);
 extern void func_0889A008(Unk09A0B544 *);
-extern char *func_088DCEBC(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_088F0020(char *);
 extern void func_09C1F860(char *);
 extern void func_09C2B730(char *, u8, char *, u8);

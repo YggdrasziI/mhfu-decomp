@@ -2,14 +2,15 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_player.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
-extern s32 D_09A4F0C4;
-extern char *func_088DCEBC(s32, s32);
+extern Unk09A4F0C4 *D_09A4F0C4;
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_088DA150(char *, short);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 u8 func_088443EC(Unk089CBBEC *arg0, UnkObj_A *arg1) {

@@ -8,6 +8,7 @@
  * 0x658 or the value itself; stores it (0xFF for none) at 0x511. Names and
  * structures are hypotheses.
  */
+#include "unk_player.h"
 
 /* func_09AC2310_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -31,8 +32,8 @@ typedef struct Self {
     f32 f658[4];     /* 0x658 */
 } Self;
 
-extern s32 D_09A4F0C4;
-extern Self *func_088DCEBC(s32, s32);
+extern Unk09A4F0C4 *D_09A4F0C4;
+extern Self *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 s32 func_09AC2310_game_task(Self *self, s32 arg1) {
     u8 buf[4];

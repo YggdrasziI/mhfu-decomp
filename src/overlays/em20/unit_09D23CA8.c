@@ -1,15 +1,16 @@
 /* func_09D23CA8_em20 (em20.ovl, ULES01213) */
+#include "unk_player.h"
 #include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern s32 func_09AD95B8(UnkObj_A *, u16, u16, u16, u16);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09D1C5D0_em20(UnkObj_A *);
-extern char *func_088DCEBC(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09D254A8_em20(UnkObj_A *, char *);
 
 void func_09D23CA8_em20(UnkObj_A *o) {

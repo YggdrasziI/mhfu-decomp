@@ -1,6 +1,7 @@
 /* unit_09A7D598: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A7D598_lobby_task.
  */
+#include "unk_player.h"
 #include "unk_net.h"
 
 typedef signed char s8;
@@ -56,16 +57,16 @@ typedef struct Game {
     Player player[4];
 } Game;
 
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern Game *D_089CC438;
 extern Unk09A0B544 *D_09A0B544;
 
-extern char *func_088DCEBC(s32, s32);
-extern void func_088DB534(s32, u8);
-extern void func_088DBA0C(s32, s32);
-extern s32 func_088DBBBC(s32, s32);
-extern s32 func_088DBF3C(s32, s32);
-extern char *func_088DB608(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern void func_088DB534(Unk09A4F0C4 *, u8);
+extern void func_088DBA0C(Unk09A4F0C4 *, s32);
+extern s32 func_088DBBBC(Unk09A4F0C4 *, s32);
+extern s32 func_088DBF3C(Unk09A4F0C4 *, s32);
+extern char *func_088DB608(Unk09A4F0C4 *, s32);
 extern void func_0889D8A8(Unk09A0B544 *, char *, s32, s32);
 extern void func_09A7D420_lobby_task(Queue *);
 

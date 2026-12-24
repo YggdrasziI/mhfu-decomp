@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A6C668_lobby_task.
  * Owns 0x09B033A0 (12 bytes of .data): pointer to member {0, -1, func_09A6CF80_lobby_task}.
  */
+#include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_stage.h"
 #include "unk_lobby.h"
@@ -62,7 +63,7 @@ extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A0B544 *D_09A0B544;
 extern Unk09A4F060 *D_09A4F060;
-extern char *D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern char *D_09A4F0D0;
 extern char *D_09A5242C;
 extern Pos D_09CE14C0[];
@@ -98,9 +99,9 @@ extern void func_08899954(Unk09A0B544 *, char *, char *, s32);
 extern void func_08899BB0(Unk09A0B544 *);
 extern void func_088B96D8(Mgr *, s32, s32);
 extern void func_088C31D0(Unk09A4F060 *);
-extern void func_088DAFC8(char *);
-extern s32 func_088DBEE0(char *);
-extern s32 func_088DC16C(char *);
+extern void func_088DAFC8(Unk09A4F0C4 *);
+extern s32 func_088DBEE0(Unk09A4F0C4 *);
+extern s32 func_088DC16C(Unk09A4F0C4 *);
 extern void func_088DDBD8(char *, s32, u16, s32);
 extern s32 func_088DDF10(char *, s32);
 extern void func_088EFFD8(char *);
@@ -252,7 +253,7 @@ extern "C" void func_09A6C668_lobby_task(char *arg0) {
         if (func_088DDF10(D_09A4F0D0, 7) != 0) {
             break;
         }
-        *(char **)(D_09A4F0C4 + 0x40) = SLOT(7);
+        *(char **)&D_09A4F0C4->unk40 = SLOT(7);
         STATE(arg0)++;
     case 15:
         if (*(u8 *)(D_08A62C5C + 0x800A4) == 0) {

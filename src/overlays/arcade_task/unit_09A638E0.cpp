@@ -1,6 +1,7 @@
 /* unit_09A638E0: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A638E0_arcade_task.
  */
+#include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_main.h"
 #include "unk_save.h"
@@ -36,7 +37,7 @@ extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A0 *D_08A631A0;
 extern char D_08A5C440[];
 extern Unk09A44C60 *D_09A44C60;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern char *D_09CFBC28;
 extern u16 D_089B7E9A;
 extern u16 D_089B7EFE;
@@ -58,7 +59,7 @@ extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_088BA760(Unk09A44C60 *, s32, s32);
 extern void func_088BA860(Unk09A44C60 *);
 extern s32 func_088BEEC0(Unk09A44C60 *);
-extern char *func_088DCEBC(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09C2B278(char *);
 extern void func_09C2B730(char *, u8, char *, u8);
 extern void func_09C2B998(char *);
@@ -230,7 +231,7 @@ extern "C" void func_09A638E0_arcade_task(char *arg0) {
                 }
             }
         } else if (D_08A62C6C & 0x4000) {
-            char *q;
+            Unk09A4F0C4 *q;
 
             if (online() == 0) {
                 func_09A6E220_arcade_task(arg0, 0x2BB);
@@ -260,13 +261,13 @@ extern "C" void func_09A638E0_arcade_task(char *arg0) {
             func_09A6B390_arcade_task(arg0);
             *(s8 *)(arg0 + 0x8E) = 0;
             *(s8 *)(arg0 + 0x94) = 5;
-            q = (char *)D_09A4F0C4;
-            *(s32 *)(q + 0x24) = 0;
-            *(s32 *)(q + 0x28) = 0;
-            *(s32 *)(q + 0x2C) = 0;
-            *(s32 *)(q + 0x30) = 0;
-            *(s32 *)(q + 0x34) = 0;
-            *(s32 *)(q + 0x38) = 0;
+            q = D_09A4F0C4;
+            q->unk24[0] = 0;
+            q->unk24[1] = 0;
+            q->unk24[2] = 0;
+            q->unk24[3] = 0;
+            q->unk24[4] = 0;
+            q->unk24[5] = 0;
             *(u8 *)(arg0 + 0xC4) = 1;
             *(s32 *)(arg0 + 0xC8) = 0;
         }

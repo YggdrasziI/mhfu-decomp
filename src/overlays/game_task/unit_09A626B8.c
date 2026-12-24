@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A626B8_game_task.
  */
+#include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_stage.h"
 #include "unk_camera.h"
@@ -13,7 +14,7 @@
 typedef int s32;
 
 extern char *D_09A4F06C;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern s32 D_09C121B0_game_task;
 extern Unk08A62D90 *D_08A62D90;
 extern Unk089CBBE4 *D_089CBBE4;
@@ -23,14 +24,14 @@ extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk089CBBEC *D_089CBBEC;
 
-extern void func_088DB068(s32);
-extern void func_088DCD94(s32);
+extern void func_088DB068(Unk09A4F0C4 *);
+extern void func_088DCD94(Unk09A4F0C4 *);
 extern void func_09AB12D8_game_task(s32);
 extern void func_09C37B68(void);
 extern void func_08885F50(Unk08A62D90 *);
 extern void func_09A632B0_game_task(s32);
-extern void func_088DB338(s32);
-extern void func_088DB39C(s32);
+extern void func_088DB338(Unk09A4F0C4 *);
+extern void func_088DB39C(Unk09A4F0C4 *);
 extern void func_08812BD0(Unk089CBBE4 *);
 extern void func_088607F8(char *);
 extern void func_09C2D2E0(Unk09D19760 *);

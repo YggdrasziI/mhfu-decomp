@@ -34,6 +34,7 @@
  * order, const D_0893B3C4 (values kept in saved registers), pointer reads,
  * inline helpers, decomp-permuter.
  */
+#include "unk_player.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -97,7 +98,7 @@ extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern char *D_08A62C54;
 extern Unk089CBBEC *D_089CBBEC;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern u16 D_0893B3BC;
 extern u16 D_0893B3BE;
 extern s32 D_0893B3C0;
@@ -125,7 +126,7 @@ extern void func_0881B7F0(Unk089CBBEC *, char *, Rec *, s16, s16, s16);
 extern void func_08831338(Unk089CBBEC *, s16, s16, s32, u16, s32, s32, s32, u8);
 extern char *func_0885C968(char *, u8, u16);
 extern void func_088920A8(char *, s16, s16, char *, ...);
-extern char *func_088DCEBC(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_088D897C(char *);
 extern void func_08838894(Unk089CBBEC *, char *, char *, s16, s16);
 

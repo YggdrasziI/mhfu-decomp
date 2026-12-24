@@ -4,6 +4,7 @@
  *
  * .rodata: the jump table of the switch (jtbl_089310C0, 6 entries).
  */
+#include "unk_player.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -16,7 +17,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern Unk089CC438 *D_089CC438;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern char *D_08A631A8;
 extern Unk09B22D70 *D_09B22D70;
 extern u16 D_09B04DE0;
@@ -25,7 +26,7 @@ extern u16 D_09B04DF8;
 extern char D_0893B220[];
 extern char D_0893B224[];
 
-extern char *func_088DCEBC(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_08838AB4(Unk089CBBEC *, u8, u8);
 extern void func_08890E08(char *, s8);
 extern void func_08825DA8(Unk089CBBEC *);

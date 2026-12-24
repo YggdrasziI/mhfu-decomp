@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between other units.
  */
+#include "unk_player.h"
 #include "unk_stage.h"
 #include "unk_game.h"
 
@@ -22,8 +23,8 @@ typedef struct Ent {
 } Ent;
 
 extern Unk089CC438 *D_089CC438;
-extern s32 D_09A4F0C4;
-extern Ent *func_088DCEBC(s32, s32);
+extern Unk09A4F0C4 *D_09A4F0C4;
+extern Ent *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_08862354(char *, char *);
 extern void func_0886171C(char *, s32, char *, s32);
 

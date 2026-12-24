@@ -2,6 +2,8 @@
  *
  * Bounds (hypothesis): one function, func_09C41DA0_game_sub.
  */
+#include "unk_player.h"
+
 /*
  * func_09C41DA0_game_sub: calls virtual method slot 0x2C on each of the
  * four objects of func_088DCEBC, then on the twenty object pointers at
@@ -29,8 +31,8 @@ struct Tbl {
     VObj *e[20];
 };
 
-extern "C" VObj *func_088DCEBC(s32, s32);
-extern "C" s32 D_09A4F0C4;
+extern "C" VObj *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern "C" Tbl *D_09C121B0;
 
 static inline VObj *get(Tbl *t, s32 i) {

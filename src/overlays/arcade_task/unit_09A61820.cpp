@@ -1,6 +1,7 @@
 /* unit_09A61820: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A61820_arcade_task.
  */
+#include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_net.h"
 #include "unk_quest.h"
@@ -54,7 +55,7 @@ extern char D_08A5C440[];
 extern s16 D_08939904[];
 extern s32 D_09A0B540;
 extern Unk09A0B544 *D_09A0B544;
-extern char *D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern char *D_09CFBC28;
 extern u16 D_089B7E94[];
 extern u16 D_089B7EDE;
@@ -77,7 +78,7 @@ extern void func_08850FB8(Unk089CC438 *);
 extern u8 func_08870AEC(Unk08A62C7C *, u16, char *);
 extern void func_08870D30(Unk08A62C7C *);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
-extern char *func_088DCEBC(char *, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E08(char *, s8);
 extern void func_08891474(char *, s16, s16, char *, ...);
@@ -168,14 +169,14 @@ static inline u16 error_text(s32 err) {
 }
 
 static inline void clear_work(void) {
-    s32 *w = (s32 *)D_09A4F0C4;
+    Unk09A4F0C4 *w = D_09A4F0C4;
 
-    w[9] = 0;
-    w[10] = 0;
-    w[11] = 0;
-    w[12] = 0;
-    w[13] = 0;
-    w[14] = 0;
+    w->unk24[0] = 0;
+    w->unk24[1] = 0;
+    w->unk24[2] = 0;
+    w->unk24[3] = 0;
+    w->unk24[4] = 0;
+    w->unk24[5] = 0;
 }
 
 static inline void connect(char *arg0, char *pass) {

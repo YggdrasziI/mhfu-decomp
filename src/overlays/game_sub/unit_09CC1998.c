@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CC1998_game_sub.
  */
+#include "unk_player.h"
 #include "unk_stage.h"
 #include "unk_camera.h"
 #include "unk_game.h"
@@ -64,13 +65,13 @@ typedef struct Obj {
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F060 *D_09A4F060;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 
 extern s32 func_088C6AC8(Unk09A4F060 *);
 extern f32 func_09CC2048_game_sub(f32, f32);
 extern f32 func_09CC2020_game_sub(f32);
 extern f32 func_08897D28(f32);
-extern char *func_088DCEBC(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 static inline Mtx *cam_mtx(void) {
     return (Mtx *)D_089CBBE4->unkC80;

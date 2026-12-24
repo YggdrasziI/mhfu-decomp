@@ -7,6 +7,7 @@
  * the value itself; stores it (0xFF for none) at 0x511. Names and structures
  * are hypotheses.
  */
+#include "unk_player.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 typedef int s32;
@@ -14,8 +15,8 @@ typedef float f32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern s32 D_09A4F0C4;
-extern char *func_088DCEBC(s32, s32);
+extern Unk09A4F0C4 *D_09A4F0C4;
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_09ABE788_game_task(UnkObj_A *self, u16 id);
 
 u8 *func_09AC1578_game_task(char *self, u8 *p) {

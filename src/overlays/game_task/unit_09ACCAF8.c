@@ -7,6 +7,7 @@
  * func_09AB9FC8_game_task gets 1 as its fourth argument: the original does
  * not set a3, which still holds the 1 compared with the previous result.
  */
+#include "unk_player.h"
 
 typedef int s32;
 typedef signed char s8;
@@ -22,11 +23,11 @@ typedef struct Vec {
 #include "unk_objects.h"
 #include "unk_records.h"
 
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern f32 D_09BC83C0_game_task[][4];
 
-extern char *func_088DCEBC(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_09ADA6B0_game_task(UnkObj_A *self, char *e);
 extern s32 func_09AB9FC8_game_task(UnkObj_A *self, u8 id, Vec *out, s32 flag);
 extern u16 func_09AC8AF0_game_task(UnkObj_A *self, Vec *a, Vec *b);

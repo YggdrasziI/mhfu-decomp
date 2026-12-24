@@ -1,6 +1,7 @@
 /* unit_09C2C270: 0x09C2C270-0x09C2D2E0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C2C270_game_sub.
  */
+#include "unk_player.h"
 #include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -78,8 +79,8 @@ typedef struct Rec {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern s32 D_09A4F0C4;
-extern char *func_088DCEBC(s32, s32);
+extern Unk09A4F0C4 *D_09A4F0C4;
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09CB22F8_game_sub(s32, s32, s32, s32, float);
 extern void func_09C58B48_game_sub(UnkObj_A *, u8, s32);
 extern void func_09C7B588_game_sub(UnkObj_A *, u8, u8, u8, s32, u8, float);

@@ -1,6 +1,7 @@
 /* unit_09B68D30: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B68D30_game_task.
  */
+#include "unk_player.h"
 #include "unk_main.h"
 #include "unk_objects.h"
 
@@ -16,12 +17,12 @@ typedef void (C::*PMF)();
 
 extern "C" {
 
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk08A631A0 *D_08A631A0;
 extern F2 D_09BFC960_game_task;
 extern f32 D_09BFC968_game_task;
 extern s32 __ptmf_test(f32 *);
-extern char *func_088DCEBC(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s16 func_088DA398(UnkObj_A *, u8);
 extern void func_09B69058_game_task(char *, UnkObj_A *);

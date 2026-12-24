@@ -1,6 +1,7 @@
 /* unit_09AC2CE0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AC2CE0_lobby_task.
  */
+#include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_lobby.h"
 #include "unk_game.h"
@@ -216,13 +217,13 @@ static inline void set_state(char *scene, s32 state) {
 }
 
 extern Unk089CC438 *D_089CC438;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk08A62D8C *D_08A62D8C;
 extern char *D_09CFBBF0;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern char *D_09B23948_lobby_task;
 extern u8 func_08864348(char *, s32, f32);
-extern Npc *func_088DCEBC(s32, s32);
+extern Npc *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09C752D0(Vec *, s32, f32);
 extern void func_09C7B588(Npc *, s32, s32, s32, Vec *, s32, f32);
 extern s32 func_08866284(Npc *);

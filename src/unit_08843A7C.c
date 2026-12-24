@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_player.h"
 #include "unk_stage.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -33,7 +34,7 @@ extern f32 D_08938980[];
 extern Unk09A4F060 *D_09A4F060;
 extern u16 *D_09CE470C[];
 extern char *D_09C121B0;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 
 extern void func_088444A4(Unk089CBBEC *, Unk09A652A0 *);
 extern void func_0884469C(Unk089CBBEC *);
@@ -43,7 +44,7 @@ extern s32 func_088446CC(Unk089CBBEC *, u16);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern u8 func_08844578(Unk089CBBEC *, UnkObj_A *);
 extern void func_08844744(Unk089CBBEC *, UnkObj_A *, f32, f32, f32);
-extern char *func_088DCEBC(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_08844FC8(Unk089CBBEC *, s32, s32, f32, f32, f32);
 
 static inline char *get_entry(char *base, s32 i) {

@@ -1,3 +1,4 @@
+#include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_stage.h"
 #include "unk_game.h"
@@ -31,10 +32,10 @@ typedef struct Entry {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A4F060 *D_09A4F060;
 
-extern char *func_088DCEBC(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern f32 func_09C35790(Vec4 *, Vec4 *, Vec4 *, f32 *);
 extern s32 func_088846F4(Unk08A62D8C *, f32 *, Vec4 *, s32, s32, f32);
 

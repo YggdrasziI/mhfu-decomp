@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09BB11B0_game_task.
  * Owns the jump table jtbl_09C10B08_game_task (42 words, 0xA8 bytes).
  */
+#include "unk_player.h"
 #include "unk_main.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
@@ -79,7 +80,7 @@ extern "C" {
 extern u8 D_09C0BCF8_game_task[];
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 
 extern u8 func_088D6A1C(Obj *, u8);
@@ -94,7 +95,7 @@ extern void func_088D2B90(Obj *, Vec4 *, s16);
 extern void func_09B64140_game_task(Unk09C18FD0 *, Obj *, Vec4 *, s32);
 extern void func_09C79288(Vec4 *, s32, s32, f32);
 extern void func_09C60CA0(Obj *, s32, s32, s32, s32, f32);
-extern Obj *func_088DCEBC(s32, s32);
+extern Obj *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 static inline s32 is_local(Obj *o) {
     return o->h1E6 == D_089CC438->unk28;

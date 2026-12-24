@@ -1,3 +1,4 @@
+#include "unk_player.h"
 #pragma optimize_for_size off
 
 /* unit_09D63B98: module stage210 (ULES01213)
@@ -39,8 +40,8 @@ typedef struct Ent {
     f32 z;        /* 0x208 */
 } Ent;
 
-extern "C" s32 D_09A4F0C4;
-extern "C" Ent *func_088DCEBC(s32, s32);
+extern Unk09A4F0C4 *D_09A4F0C4;
+extern "C" Ent *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern "C" void func_09D64280_stage210(Self *);
 extern "C" s32 func_09D64300_stage210(Self *);
 extern "C" void func_09D645E8_stage210(Self *, f32);

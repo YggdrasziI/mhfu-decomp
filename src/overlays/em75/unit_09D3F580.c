@@ -5,6 +5,8 @@
  * func_09AB9FC8 gets 1 as its fourth argument: the original does not set a3,
  * which still holds the 1 compared with the previous result.
  */
+#include "unk_player.h"
+
 typedef int s32;
 typedef signed char s8;
 typedef short s16;
@@ -19,11 +21,11 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern UnkRec1D0_A D_09BB89B0[];
 extern f32 D_09BC83C0[][4];
 
-extern char *func_088DCEBC(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_09ADA6B0(UnkObj_A *self, char *e);
 extern s32 func_09AB9FC8(UnkObj_A *self, u8 id, Vec *out, s32 flag);
 extern u16 func_09AC8AF0(UnkObj_A *self, Vec *a, Vec *b);

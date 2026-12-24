@@ -1,4 +1,5 @@
 /* func_09D2D428_em82 (em82.ovl, ULES01213) */
+#include "unk_player.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned char u8;
@@ -22,8 +23,8 @@ typedef struct Self {
     f32 f658[4];     /* 0x658 */
 } Self;
 
-extern s32 D_09A4F0C4;
-extern Self *func_088DCEBC(s32, s32);
+extern Unk09A4F0C4 *D_09A4F0C4;
+extern Self *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 s32 func_09D2D428_em82(Self *self, u8 arg1) {
     s32 buf[4];

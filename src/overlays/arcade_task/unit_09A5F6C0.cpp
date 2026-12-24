@@ -1,6 +1,7 @@
 /* unit_09A5F6C0: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F6C0_arcade_task.
  */
+#include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_main.h"
 #include "unk_game.h"
@@ -105,7 +106,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A62D94 *D_08A62D94;
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern char *D_09A4F0D0;
 extern char *D_09CFBC28;
 
@@ -118,8 +119,8 @@ extern void func_088865B0(Unk08A62D94 *, s32);
 extern s32 func_08898694(s32, s32, s32);
 extern void func_088B96D8(Mgr *, s32, s32);
 extern void func_088B97A0(Mgr *);
-extern Obj *func_088DB608(char *, s32);
-extern s32 func_088DBBBC(char *, s32);
+extern Obj *func_088DB608(Unk09A4F0C4 *, s32);
+extern s32 func_088DBBBC(Unk09A4F0C4 *, s32);
 extern void func_088DDBD8(char *, s32, u16, s32);
 extern s32 func_088DDF10(char *, s32);
 extern void func_09A6AFE0_arcade_task(C *, u8);
@@ -153,7 +154,7 @@ extern "C" void func_09A5F6C0_arcade_task(C *self) {
         if (func_088DDF10(D_09A4F0D0, 7) != 0) {
             break;
         }
-        *(s32 *)(D_09A4F0C4 + 0x40) = loaded(D_09A4F0D0);
+        *(s32 *)&D_09A4F0C4->unk40 = loaded(D_09A4F0D0);
         self->state++;
         break;
     case 2:

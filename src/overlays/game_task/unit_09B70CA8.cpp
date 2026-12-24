@@ -4,6 +4,7 @@
  * member-pointer constants {0, 0x28, 0} at 0x09BFEF78-0x09BFF038 (16 bytes
  * apart). C++ for the pointers to member; class names are placeholders.
  */
+#include "unk_player.h"
 #include "unk_objects.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
@@ -113,7 +114,7 @@ struct Obj {
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern char *D_09C121B0_game_task;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern char *D_09D1A060;
@@ -125,7 +126,7 @@ extern char D_09BFE6D8_game_task[];
 extern s32 D_09BFE370_game_task[];
 extern s32 D_09BFED48_game_task[];
 
-extern char *func_088DCEBC(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern Mtx *func_08865F68(UnkObj_A *, s16);
 extern void func_09C752D0(Vec *, s32, f32);
 extern void func_09C75958(Vec *, u8, f32);

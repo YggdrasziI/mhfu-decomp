@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09AB9070_game_task, with its three
  * jump tables (jtbl_09C0CE60/90/A8_game_task in .data).
  */
+#include "unk_player.h"
 
 /* func_09AB9070_game_task (game_task.ovl, ULES01213)
  *
@@ -226,10 +227,10 @@ static inline void ang_to_vec(Vec *dst, IVec *src) {
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern Mgr *D_09C121B0_game_task;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern Area D_09CDEF40[];
 
-extern char *func_088DCEBC(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_09AB9FC8_game_task(Obj *, u8, Vec3 *, s32);
 extern Vec3 *func_09AD1D08_game_task(Obj *, char *);
 extern List *func_09AD1BB8_game_task(Obj *, char *, s32);

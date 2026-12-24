@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between two functions still in assembly.
  * Its jump table (0x08930FA8-0x08930FDC) is linked from this unit.
  */
+#include "unk_player.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -12,7 +13,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern Unk089CC438 *D_089CC438;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern u16 func_0881CB2C(Unk089CBBEC *arg0, s32 arg1);
 extern u16 func_0881DB5C(Unk089CBBEC *arg0, s32 arg1);
 extern u16 func_0881E92C(Unk089CBBEC *arg0, s32 arg1);
@@ -25,7 +26,7 @@ extern s32 func_0883A8A4(Unk089CBBEC *arg0, s32 arg1);
 extern u16 func_0883B190(Unk089CBBEC *arg0, s32 arg1);
 extern s32 func_0883BB10(Unk089CBBEC *arg0, s32 arg1);
 extern s32 func_0883BA38(Unk089CBBEC *, s32);
-extern s32 func_088DCEBC(s32, s32);
+extern s32 func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_088D8900(UnkObj_A *);
 
 u16 func_08835098(Unk089CBBEC *arg0, u8 arg1, s32 arg2) {

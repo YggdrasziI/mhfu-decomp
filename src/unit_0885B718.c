@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_player.h"
 
 /* func_0885B718: returns 1 when the bit selected by byte 6 of arg1 is set
  * in the bit table at 0x446C of D_089CC438; when bit 0 of arg2 is clear,
@@ -12,8 +13,8 @@ typedef unsigned char u8;
 typedef int s32;
 
 extern char *D_089CC438;
-extern s32 D_09A4F0C4;
-extern char *func_088DCEBC(s32, u8);
+extern Unk09A4F0C4 *D_09A4F0C4;
+extern char *func_088DCEBC(Unk09A4F0C4 *, u8);
 extern u8 func_0885B160(s32, char *, u8 *, s32);
 
 u8 func_0885B718(s32 a0, u8 *a1, s32 a2, s32 a3)

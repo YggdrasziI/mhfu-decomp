@@ -4,6 +4,7 @@
  * two initialised vectors (0x09B03A10, 0x09B03A20), pointer to member
  * {0, -1, func_09A77DD0_lobby_task} (0x09B03A30).
  */
+#include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_lobby.h"
 #include "unk_camera.h"
@@ -30,7 +31,7 @@ typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern s32 D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk08A62D8C *D_08A62D8C;
 extern s32 D_08A62C6C;
 extern char *D_09CFBBF0;
@@ -41,7 +42,7 @@ extern Unk09D19760 *D_09D19760;
 extern char *D_09B23A98_lobby_task;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 
-extern char *func_088DCEBC(s32, s32);
+extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_08882C24(Unk08A62D8C *, s32, s32, s32);
 extern void func_08882B58(Unk08A62D8C *, s32, s32);
 extern void func_08882F58(Unk08A62D8C *, s32);
