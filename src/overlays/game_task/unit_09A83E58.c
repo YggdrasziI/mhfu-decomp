@@ -13,9 +13,9 @@ extern u8 func_09A87428_game_task(char *, char *);
 extern u8 func_09D1E6E0(char *);
 extern u8 func_09D26A08(char *);
 
-s32 func_09A83E58_game_task(char *self, char *e)
+u8 func_09A83E58_game_task(char *self, char *e)
 {
-    s32 r = 0;
+    u8 r = 0;
     s32 i;
     u8 k;
     u8 a;

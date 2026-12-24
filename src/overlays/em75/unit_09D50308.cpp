@@ -111,7 +111,7 @@ extern Node *func_09B66C68(char *);
 extern f32 func_088526B4(char *);
 extern f32 func_088526F8(char *);
 extern u32 func_088900C4(char *, s32);
-extern void func_08865F24(char *, Vec *, s32);
+extern void func_08865F24(char *, Vec *, s16);
 extern void func_09B67638(Obj *, s32);
 extern void func_09B674C0(Obj *, char *, s32, char *);
 extern void func_09B671B8(Obj *);

@@ -9,7 +9,7 @@
 typedef int s32;
 typedef unsigned char u8;
 
-extern s32 func_08865BAC(void *);
+extern u8 func_08865BAC(void *);
 
 u8 func_09D288F0_em21(char *ent, u8 flag) {
     if ((s32)((*(s32 *)(ent + 0x410) & 0x20) != 0) == 1) {

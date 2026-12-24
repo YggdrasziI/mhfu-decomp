@@ -28,7 +28,7 @@ extern void func_09D1A350_em01(Obj *p, s16 a1, s32 a2);
 extern void func_09D1A4D0_em01(Obj *p, s32 a1);
 extern void func_09D1A440_em01(Obj *p, s32 a1);
 extern void func_09D2A788_em01(Obj *p, s32 a1, s32 a2, s32 a3, u8 a4);
-extern s32 func_08864348(float, char *, s32);
+extern u8 func_08864348(float, char *, s32);
 extern void func_09B62F08(s32 arg0, char *ent, s32 arg2);
 
 extern s32 D_09C18FD0;
@@ -48,10 +48,10 @@ void func_09D1ACD8_em01(Obj *p) {
         func_09D1A4D0_em01(p, 1);
         break;
     case 1:
-        if (func_08864348(26.0f, (char *)p->ent, 2) != 0) {
+        if (func_08864348(26.0f, (char *)p->ent, 2)) {
             func_09B62F08(D_09C18FD0, (char *)p, 0x29);
         }
-        if (func_08864348(90.0f, (char *)p->ent, 2) != 0) {
+        if (func_08864348(90.0f, (char *)p->ent, 2)) {
             func_09B62F08(D_09C18FD0, (char *)p, 0x29);
         }
         if (!is_set(p, 2)) {

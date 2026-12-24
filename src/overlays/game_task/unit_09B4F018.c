@@ -6,6 +6,7 @@
 #pragma optimize_for_size off
 
 typedef int s32;
+typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
@@ -16,7 +17,7 @@ extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
 extern void func_09B4E4C8_game_task(UnkObj_A *o, u8 k);
 extern void func_08865E40(UnkObj_A *);
 extern void func_09B4E768_game_task(UnkObj_A *);
-extern s32 func_09B4E2F0_game_task(UnkObj_A *o);
+extern s16 func_09B4E2F0_game_task(UnkObj_A *o);
 
 void func_09B4F018_game_task(UnkObj_A *p, s32 dir) {
     char *q;

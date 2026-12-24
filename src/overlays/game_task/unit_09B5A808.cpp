@@ -46,7 +46,7 @@ struct Obj {
 extern "C" {
 
 void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
-s32 func_08864348(f32, char *, s32);
+u8 func_08864348(f32, char *, s32);
 
 void func_09B5A808_game_task(Obj *o) {
     u8 st = o->state;

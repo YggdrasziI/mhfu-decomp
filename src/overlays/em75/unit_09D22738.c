@@ -28,8 +28,8 @@ typedef struct {
 } List;
 
 extern char *D_09D19760;
-extern s32 func_08865BAC(void *);
-extern void func_08865F24(UnkObj_A *, Vec *, s32);
+extern u8 func_08865BAC(void *);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern Obj *func_09C32148(char *, u8);
 extern void func_09C56ED8(Obj *);
 

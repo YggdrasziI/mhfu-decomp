@@ -99,7 +99,7 @@ static inline char *get_entry(char *base, s32 i) {
 
 extern s32 D_09C08700_game_task;
 extern char D_09C08738_game_task[];
-extern s32 func_088D6A54(char *, u8);
+extern u8 func_088D6A54(char *, u8);
 extern char *func_09B66C68_game_task(char *);
 extern void func_09B672F8_game_task(Obj *);
 

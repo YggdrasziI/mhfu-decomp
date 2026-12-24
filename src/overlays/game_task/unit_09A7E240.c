@@ -36,7 +36,7 @@ typedef struct Obj {
     s16 f15FC;
 } Obj;
 
-extern s32 func_08864348(float, char *, s32);
+extern u8 func_08864348(float, char *, s32);
 extern s32 func_08865DD4(Obj *, s16);
 extern void func_09A75930_game_task(Obj *p, s32 id, s32 a2, s32 a3);
 extern void func_09A77750_game_task(Obj *p, u8 a);
@@ -68,7 +68,7 @@ void func_09A7E240_game_task(Obj *p) {
         p->f120C = 1;
         break;
     case 1:
-        if (func_08864348(5.0f, p->f80, 0) != 0) {
+        if (func_08864348(5.0f, p->f80, 0)) {
             p->f15FC = 0x46;
             p->v240.x = 0.0f;
             p->v240.y = 18.0f;

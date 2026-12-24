@@ -27,7 +27,7 @@ typedef unsigned int u32;
 typedef float f32;
 
 extern f32 D_09CF3448_game_sub[];
-extern s32 func_08865BAC(void *);
+extern u8 func_08865BAC(void *);
 
 static inline f32 sin_vfpu(f32 x) {
     f32 r;

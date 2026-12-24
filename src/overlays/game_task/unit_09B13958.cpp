@@ -59,7 +59,7 @@ extern char *D_08A62C7C;
 s32 func_09AC92B0_game_task(Obj *o, u8 a, short b);
 void func_0886AB7C(char *, Obj *o);
 void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
-s32 func_08864408(f32, char *, s32);
+u8 func_08864408(f32, char *, s32);
 
 void func_09B13958_game_task(Obj *o) {
     func_09AC92B0_game_task(o, 0, 0);

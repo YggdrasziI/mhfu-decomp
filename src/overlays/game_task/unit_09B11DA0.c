@@ -15,8 +15,8 @@ typedef struct Point {
 
 extern Point *D_09BDB818_game_task[];
 
-s32 func_09B11DA0_game_task(char *self, char *obj) {
-    s32 ret;
+u8 func_09B11DA0_game_task(char *self, char *obj) {
+    u8 ret;
     Point *tbl;
     f32 t;
     s32 i;

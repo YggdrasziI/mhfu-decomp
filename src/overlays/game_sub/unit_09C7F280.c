@@ -9,7 +9,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern s32 func_08865BAC(void *);
+extern u8 func_08865BAC(void *);
 extern void func_08865F24(void *, void *, s32);
 extern char *func_09C85698_game_sub(s32, s32);
 extern void func_09C85760_game_sub(void *);

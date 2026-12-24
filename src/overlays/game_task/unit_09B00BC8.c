@@ -13,7 +13,7 @@ typedef float f32;
 
 typedef struct Vec Vec;
 
-extern s32 func_08864408(float, char *, s32);
+extern u8 func_08864408(float, char *, s32);
 extern void func_09AC5228_game_task(char *, s32, s32, s32);
 extern u16 func_09AC8AF0_game_task(char *, Vec *, Vec *);
 extern void func_09B049F0_game_task(char *);

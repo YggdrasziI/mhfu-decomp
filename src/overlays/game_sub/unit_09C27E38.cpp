@@ -54,7 +54,7 @@ extern u16 D_09CD0550_game_sub[];
 
 extern s32 memcmp(void *, void *, s32);
 extern char *func_09C28958_game_sub(s32, char *);
-extern s32 func_088581C0(char *, s32);
+extern s32 func_088581C0(char *, u16);
 extern u16 func_088900C4(char *, s32);
 extern s32 func_09C289F0_game_sub(s32, s32);
 

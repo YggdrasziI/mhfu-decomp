@@ -93,9 +93,9 @@ extern void func_09AA1940_lobby_task(Menu *, Rec *);
 extern s32 func_09AEA948_lobby_task(char *, u16, s32);
 
 /* Buys (+0x24 == 0) or sells (+0x24 == 1) the selected entry (hypothesis). */
-s32 func_09AA1288_lobby_task(Menu *arg0) {
+u8 func_09AA1288_lobby_task(Menu *arg0) {
     Rec rec;
-    s32 ret;
+    u8 ret;
 
     memset(&rec, 0, sizeof(rec));
     arg0->unk22 = 0;

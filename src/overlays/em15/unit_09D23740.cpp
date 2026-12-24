@@ -70,7 +70,7 @@ extern char D_09D2F794_em15[];
 
 extern "C" void func_09AD9DD0(VObj *o, char *a1);
 extern "C" u8 func_09AD9DE0(VObj *o, char *a1);
-extern "C" s32 func_08864408(char *, s32, f32);
+extern "C" u8 func_08864408(char *, s32, f32);
 extern "C" void func_08865A9C(VObj *o, s32);
 
 extern "C" void func_09D23740_em15(VObj *o) {
@@ -84,7 +84,7 @@ extern "C" void func_09D23740_em15(VObj *o) {
         func_09AD9DD0(o, D_09D2F794_em15);
         break;
     case 1:
-        if (func_08864408(&o->sub80, 0, 8.0f) == 0) {
+        if (!func_08864408(&o->sub80, 0, 8.0f)) {
             break;
         }
         o->b1D5++;

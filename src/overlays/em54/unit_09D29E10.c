@@ -37,8 +37,8 @@ extern char *D_089CC438;
 extern void func_09AD8638(Obj *);
 extern void func_09AC5228(Obj *, s32, s32, s32);
 extern void func_08865E40(Obj *);
-extern s32 func_08864348(f32, char *, s32);
-extern s32 func_08864408(f32, char *, s32);
+extern u8 func_08864348(f32, char *, s32);
+extern u8 func_08864408(f32, char *, s32);
 extern void func_09CB03F0(Obj *, u8);
 extern u8 func_0884FB38(char *, s32);
 extern void func_09D211F8_em54(Obj *, s32, s32);
@@ -88,7 +88,7 @@ void func_09D29E10_em54(Obj *o) {
         }
         break;
     case 4:
-        if (func_08864348(56.0f, o->sub80, 0) != 0) {
+        if (func_08864348(56.0f, o->sub80, 0)) {
             func_09CB03F0(o, 0);
         }
         if ((s32)((o->hBC & 1) != 0) == 0) {
@@ -99,7 +99,7 @@ void func_09D29E10_em54(Obj *o) {
         }
         break;
     case 5:
-        if (func_08864408(230.0f, o->sub80, 0) != 0) {
+        if (func_08864408(230.0f, o->sub80, 0)) {
             o->state++;
         }
         break;

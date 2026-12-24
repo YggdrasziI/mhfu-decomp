@@ -7,7 +7,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-extern s32 func_08864348(char *, s32, f32);
+extern u8 func_08864348(char *, s32, f32);
 extern u16 func_088900C4(char *, s32);
 extern void func_09ABD108_lobby_task(char *, s32, s32, s32, s32);
 extern char *D_08A631A0;

@@ -6,7 +6,7 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-extern s32 func_08864348(f32, char *, s32);
+extern u8 func_08864348(f32, char *, s32);
 extern void func_09ACB610(char *o, s32 a1, s32 a2, s32 a3);
 
 void func_09D2EA18_em54(char *o, s32 frame, u32 idx, s32 kind) {
@@ -18,7 +18,7 @@ void func_09D2EA18_em54(char *o, s32 frame, u32 idx, s32 kind) {
     if (speed != 1.0f && t == 2.0f) {
         t *= speed;
     }
-    if (func_08864348(t, o + 0x80, 0) != 0) {
+    if (func_08864348(t, o + 0x80, 0)) {
         if (*(u8 *)(sub + 7) == 1) {
             switch (kind) {
             case 0x1A:

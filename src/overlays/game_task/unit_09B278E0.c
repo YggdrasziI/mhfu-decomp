@@ -22,8 +22,8 @@ typedef struct Vec {
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern void *D_09C18FD0_game_task;
-extern s32 func_08864348(char *, s32, float);
-extern s32 func_08864408(char *, s32, float);
+extern u8 func_08864348(char *, s32, float);
+extern u8 func_08864408(char *, s32, float);
 extern u16 func_088900C4(char *, s32);
 extern void func_09C6F5E8(char *, s32, f32);
 extern void func_09C8A430(float, char *, s32, s32);
@@ -93,7 +93,7 @@ void func_09B278E0_game_task(char *p) {
     case 0x3FA:
         break;
     case 0x3FB:
-        if ((u8)KEY(14.0f)) {
+        if (KEY(14.0f) != 0) {
             switch (KIND) {
             case 0x49:
             case 0x42:
@@ -116,7 +116,7 @@ void func_09B278E0_game_task(char *p) {
     case 0x3FC:
         break;
     case 0x3FD:
-        if ((u8)KEY(14.0f)) {
+        if (KEY(14.0f) != 0) {
             switch (KIND) {
             case 0x49:
             case 0x42:
@@ -139,7 +139,7 @@ void func_09B278E0_game_task(char *p) {
     case 0x3FE:
         break;
     case 0x3FF:
-        if ((u8)KEY(14.0f)) {
+        if (KEY(14.0f) != 0) {
             switch (KIND) {
             case 0x49:
             case 0x42:
@@ -162,7 +162,7 @@ void func_09B278E0_game_task(char *p) {
     case 0x400:
         break;
     case 0x401:
-        if ((u8)KEY(14.0f)) {
+        if (KEY(14.0f) != 0) {
             switch (KIND) {
             case 0x49:
             case 0x42:
@@ -190,27 +190,27 @@ void func_09B278E0_game_task(char *p) {
         break;
     case 0x40A:
         if (KIND == 0x42 || KIND == 0x49) {
-            if ((u8)KEY(20.0f) || (u8)KEY(92.0f)) {
+            if (KEY(20.0f) != 0 || KEY(92.0f) != 0) {
                 MOT(0xC, 7, 6.0f);
             }
-            if ((u8)KEY(16.0f)) {
+            if (KEY(16.0f) != 0) {
                 FX(8);
             }
-            if (!(u8)KEY2(120.0f)) {
+            if (KEY2(120.0f) == 0) {
                 *(u8 *)(p + 0x276) = *(u8 *)(p + 0x575) = 2;
             }
             break;
         } else if (KIND == 0x43 || KIND == 0x57) {
-            if ((u8)KEY(18.0f)) {
+            if (KEY(18.0f) != 0) {
                 FX(0x13);
             }
-            if ((u8)KEY(22.0f)) {
+            if (KEY(22.0f) != 0) {
                 FX(0x14);
             }
-            if ((u8)KEY(110.0f)) {
+            if (KEY(110.0f) != 0) {
                 FX(0x1C);
             }
-            if ((u8)KEY(128.0f)) {
+            if (KEY(128.0f) != 0) {
                 FX(0x1D);
             }
         }
@@ -220,7 +220,7 @@ void func_09B278E0_game_task(char *p) {
             if (sc != 1.0f) {
                 f *= sc;
             }
-            if ((u8)KEY(f)) {
+            if (KEY(f) != 0) {
                 MOT(0xC, 7, 6.0f);
             }
         }
@@ -243,7 +243,7 @@ void func_09B278E0_game_task(char *p) {
             if (KEY(72.0f)) {
                 SE(SPD(p), 2, 0x23);
             }
-            if ((u8)KEY(66.0f)) {
+            if (KEY(66.0f) != 0) {
                 FX(0x19);
             }
         }
@@ -253,13 +253,13 @@ void func_09B278E0_game_task(char *p) {
             if (KEY(72.0f)) {
                 SE(SPD(p), 3, 0x24);
             }
-            if ((u8)KEY(66.0f)) {
+            if (KEY(66.0f) != 0) {
                 FX(0x1A);
             }
         }
         break;
     case 0x412:
-        if ((u8)KEY(44.0f)) {
+        if (KEY(44.0f) != 0) {
             if (KIND == 0x43 || KIND == 0x57) {
                 FX(0x11);
             } else {
@@ -276,7 +276,7 @@ void func_09B278E0_game_task(char *p) {
         }
         break;
     case 0x413:
-        if ((u8)KEY(18.0f)) {
+        if (KEY(18.0f) != 0) {
             switch (KIND) {
             case 0x49:
             case 0x42:
@@ -300,7 +300,7 @@ void func_09B278E0_game_task(char *p) {
                 break;
             }
         }
-        if ((u8)KEY(32.0f)) {
+        if (KEY(32.0f) != 0) {
             MOT(0xB, 7, 6.0f);
         }
         break;
@@ -309,7 +309,7 @@ void func_09B278E0_game_task(char *p) {
     case 0x416:
         break;
     case 0x417:
-        if ((u8)KEY(76.0f)) {
+        if (KEY(76.0f) != 0) {
             FX(0x1E);
         }
         if (KEY(84.0f)) {
@@ -320,22 +320,22 @@ void func_09B278E0_game_task(char *p) {
         if (KEY(14.0f)) {
             MOT(0xB, 7, 6.0f);
         }
-        if (!(u8)KEY2(16.0f)) {
+        if (KEY2(16.0f) == 0) {
             *(u8 *)(p + 0x276) = *(u8 *)(p + 0x575) = 2;
-        } else if ((u8)KEY2(66.0f)) {
+        } else if (KEY2(66.0f) != 0) {
             *(u8 *)(p + 0x276) = *(u8 *)(p + 0x575) = 2;
         }
         if (KIND == 0x43 || KIND == 0x57) {
-            if ((u8)KEY(18.0f)) {
+            if (KEY(18.0f) != 0) {
                 FX(0x13);
             }
-            if ((u8)KEY(22.0f)) {
+            if (KEY(22.0f) != 0) {
                 FX(0x14);
             }
         }
         break;
     case 0x419:
-        if ((u8)KEY(76.0f)) {
+        if (KEY(76.0f) != 0) {
             FX(0x1F);
         }
         if (KEY(84.0f)) {
@@ -353,13 +353,13 @@ void func_09B278E0_game_task(char *p) {
     case 0x41C:
         break;
     case 0x421:
-        if ((u8)KEY(34.0f)) {
+        if (KEY(34.0f) != 0) {
             MOT(0xB, 7, 6.0f);
         }
-        if ((u8)KEY(64.0f)) {
+        if (KEY(64.0f) != 0) {
             SE(SPD(p), 0xB, 0x15);
         }
-        if ((u8)KEY2(130.0f)) {
+        if (KEY2(130.0f) != 0) {
             *(u8 *)(p + 0x276) = *(u8 *)(p + 0x575) = 2;
         }
         break;
@@ -368,7 +368,7 @@ void func_09B278E0_game_task(char *p) {
     case 0x425:
         break;
     case 0x427:
-        if ((u8)KEY(28.0f)) {
+        if (KEY(28.0f) != 0) {
             MOT(0xB, 7, 6.0f);
         }
         break;
@@ -378,42 +378,42 @@ void func_09B278E0_game_task(char *p) {
         if (sc != 1.0f) {
             f *= sc;
         }
-        if ((u8)KEY(f)) {
+        if (KEY(f) != 0) {
             SE(SPD(p), 0xB, 0x15);
         }
         break;
     case 0x42C:
-        if ((u8)KEY(158.0f)) {
+        if (KEY(158.0f) != 0) {
             SE(0.9f * SPD(p), 0, 0);
         }
         break;
     case 0x42D:
-        if ((u8)KEY(66.0f)) {
+        if (KEY(66.0f) != 0) {
             MOT(0xC, 7, 6.0f);
         }
         break;
     case 0x42F:
-        if ((u8)KEY(28.0f)) {
+        if (KEY(28.0f) != 0) {
             MOT(0xC, 7, 6.0f);
         }
         break;
     case 0x432:
         if (KIND == 0x30 || KIND == 0x56 || KIND == 0x42 || KIND == 0x49) {
-            if ((u8)KEY(122.0f)) {
+            if (KEY(122.0f) != 0) {
                 MOT(0xC, 7, 6.0f);
             }
         }
         break;
     case 0x43C:
-        if ((u8)KEY(38.0f) == 1 || (u8)KEY(88.0f) == 1) {
+        if (KEY(38.0f) == 1 || KEY(88.0f) == 1) {
             MOT(0xB, 7, 6.0f);
         }
-        if ((u8)KEY(14.0f) || (u8)KEY(54.0f)) {
+        if (KEY(14.0f) != 0 || KEY(54.0f) != 0) {
             FX(0x24);
         }
         break;
     case 0x43D:
-        if ((u8)KEY(30.0f)) {
+        if (KEY(30.0f) != 0) {
             FX(0x25);
         }
         if (KEY(66.0f)) {

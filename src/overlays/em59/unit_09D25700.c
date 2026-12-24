@@ -23,10 +23,10 @@ typedef struct Sub {
 } Sub;
 
 extern char *D_09C18FD0;
-extern s32 func_08864348(char *, s32, f32);
-extern s32 func_08865BAC(UnkObj_A *);
+extern u8 func_08864348(char *, s32, f32);
+extern u8 func_08865BAC(UnkObj_A *);
 extern u8 func_08865CB8(UnkObj_A *, s32, s32);
-extern void func_08865F24(UnkObj_A *, Vec *, s32);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern void func_09B63C58(char *, UnkObj_A *, Vec *, s32);
 extern void func_09B66058(char *, UnkObj_A *, s32);
 extern void func_09C7F420(Vec *, u16, s32, s32, f32);
@@ -153,7 +153,7 @@ void func_09D25700_em59(UnkObj_A *p) {
             func_09D25310_em59(p, 0x10, 0xC, 8.0f);
             func_08865F24(p, &pos, 0x10);
             pos.y = p->unk2CC;
-            if ((u8)func_08865BAC(p)) {
+            if (func_08865BAC(p) != 0) {
                 func_09C7F420(&pos, *(u16 *)((char *)p + 0x1F4), 0xA, 0, 1.0f);
             }
             func_09B63C58(D_09C18FD0, p, (Vec *)&p->unk200, 3);
@@ -164,7 +164,7 @@ void func_09D25700_em59(UnkObj_A *p) {
             func_09D25310_em59(p, 0x10, 7, 8.5f);
             func_08865F24(p, &pos, 0x10);
             pos.y = p->unk2CC;
-            if ((u8)func_08865BAC(p)) {
+            if (func_08865BAC(p) != 0) {
                 func_09C7F420(&pos, *(u16 *)((char *)p + 0x1F4), 0xA, 0, 1.0f);
             }
             func_09B63C58(D_09C18FD0, p, (Vec *)&p->unk200, 3);

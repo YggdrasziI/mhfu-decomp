@@ -44,7 +44,7 @@ extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
 extern void func_0882FC50(char *, Rec *, char *, s32);
 extern void func_0882FB38(char *, Box *, u16, u16, s32, s32);
 extern void func_0881B9A0(char *, s16, s16, s32, u8, s32, u8);
-extern void func_08838894(char *, s32, char *, s16, s16);
+extern void func_08838894(char *, s32, char *, s32, s16);
 
 void func_08838640(char *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     char *p = D_09B22D70 + 0xA888;

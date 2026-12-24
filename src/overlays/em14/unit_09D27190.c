@@ -10,7 +10,7 @@ typedef unsigned short u16;
 typedef int s32;
 
 extern s32 D_08A62D8C;
-extern s32 func_08865BAC(UnkObj_A *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern s32 func_0888080C(s32 arg0, u16 arg1, s32 arg2);
 extern s32 func_09ACB520(UnkObj_A *p, s32 n, s32 a, s32 b);
 extern s32 func_09ACB9C8(UnkObj_A *p, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);

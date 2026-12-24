@@ -10,6 +10,7 @@
  */
 
 typedef unsigned char u8;
+typedef signed char s8;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
@@ -20,7 +21,7 @@ extern char *D_089CC438;
 extern char *D_089CBBE4;
 extern char *D_09C121B0;
 extern void func_08813DAC(char *);
-extern void func_08813560(char *, s32, char *, s32);
+extern void func_08813560(char *, s32, char *, s8);
 extern u8 func_0884FC74(char *, u8);
 
 static inline char *get_obj(s32 i) {

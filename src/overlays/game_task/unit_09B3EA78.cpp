@@ -26,7 +26,7 @@ extern "C" {
 extern char *D_089CC438;
 
 extern u8 func_0884FB38(char *, s32);
-extern s32 func_08864348(f32, void *, s32);
+extern u8 func_08864348(f32, void *, s32);
 extern void func_08865E40(char *);
 extern void func_09AC5228_game_task(void *, s32, s32, s32);
 extern u16 func_09AC8AF0_game_task(void *, Vec *, Vec *);
@@ -111,14 +111,14 @@ extern "C" void func_09B3EA78_game_task(char *p) {
         }
         break;
     case 4:
-        if ((u8)func_08864348(26.0f, p + 0x80, 0)) {
+        if (func_08864348(26.0f, p + 0x80, 0) != 0) {
             U8(p, 0x1D5) += 1;
             func_08865E40(p);
             func_09AC5228_game_task(p, 0x12, 0, 0x32);
         }
         break;
     case 5:
-        if ((u8)func_08864348(70.0f, p + 0x80, 0)) {
+        if (func_08864348(70.0f, p + 0x80, 0) != 0) {
             U8(p, 0x1D5) += 1;
             U8(p, 0x280) = 0;
             S32(p, 0x200) = 0x4626E800;

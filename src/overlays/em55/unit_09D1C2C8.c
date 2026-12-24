@@ -12,7 +12,7 @@ extern char *D_09C18FD0;
 extern u16 D_09CE4808[];
 extern u16 D_09CE5020, D_09CE5238, D_09CE516A, D_09CE5382, D_09CE516C, D_09CE5384;
 
-extern s32 func_08864348(float, char *, s32);
+extern u8 func_08864348(float, char *, s32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09B658B8(char *, UnkObj_A *, s32, s32, s32, s32);
 extern void func_09B659B8(char *, UnkObj_A *, u16, s32, s32);

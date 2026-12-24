@@ -31,8 +31,8 @@ extern s32 D_08A62D8C;
 extern s32 D_09A4F0C4;
 
 extern void func_0881C098(char *, char *, s32, u8);
-extern s32 func_0881C2E4(char *, u8 *, s32, s32);
-extern s32 func_0881C45C(char *, u8 *, s32, s32);
+extern s32 func_0881C2E4(char *, u8 *, s32, u8);
+extern s32 func_0881C45C(char *, u8 *, s32, u8);
 extern u16 func_0884FB6C(char *);
 extern void func_0884FBA4(char *, s32);
 extern u16 func_08853ABC(char *, u16, u16, u16);
@@ -44,9 +44,9 @@ extern s32 func_0885C498(s32, u16);
 extern s32 func_088790F4(s32);
 extern s32 func_08879158(s32);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
-extern u16 func_088D72A4(char *, u16, s16, s32);
+extern u16 func_088D72A4(char *, u16, s16, u8);
 extern void func_088D8900(char *);
-extern char *func_088DCEBC(s32, u8);
+extern char *func_088DCEBC(s32, s32);
 
 }
 

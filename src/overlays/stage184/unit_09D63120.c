@@ -25,7 +25,7 @@ extern s32 D_09D63668_stage184;
 extern s32 D_09D6366C_stage184;
 extern Vec D_09D63670_stage184;
 
-extern char *func_088DCEBC(s32, u8);
+extern char *func_088DCEBC(s32, s32);
 extern s32 func_088855C4(s32, s32, s32, s32);
 extern void func_08885494(s32, s32, s32, s32, s32);
 extern s32 func_0887FBBC(s32);

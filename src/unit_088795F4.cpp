@@ -26,7 +26,7 @@ extern char *func_088DCEBC(s32, s32);
 extern s32 memcmp(void *, void *, s32);
 extern s32 func_08873488(char *);
 extern char *func_08857C38(char *);
-extern s32 func_088D6A1C(char *, u8);
+extern u8 func_088D6A1C(char *, u8);
 extern void func_09C267D0(s32, char *);
 }
 

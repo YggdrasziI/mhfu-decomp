@@ -26,7 +26,7 @@ typedef struct Obj {
 } Obj;
 
 extern void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
-extern s32 func_08864348(Ent *e, s32 a1, f32 t);
+extern u8 func_08864348(Ent *e, s32 a1, f32 t);
 extern void func_09D1F108_em02(Obj *p, s32 a1);
 extern s32 func_09D1F3D0_em02(Obj *p);
 extern void func_09D1F928_em02(Obj *p, s32 a1, s32 a2);
@@ -47,14 +47,14 @@ void func_09D220B8_em02(Obj *p) {
         func_09D1F108_em02(p, 3);
         break;
     case 1:
-        if (func_08864348(p->ent, 0, 70.0f) != 0) {
+        if (func_08864348(p->ent, 0, 70.0f)) {
             p->state++;
             p->b280 = 2;
             func_09D1F3D0_em02(p);
         }
         break;
     case 2:
-        if (func_08864348(p->ent, 0, 94.0f) != 0) {
+        if (func_08864348(p->ent, 0, 94.0f)) {
             func_09D1F928_em02(p, 0, 0);
             func_09D1F998_em02(p, 0x38E4, 0);
         }

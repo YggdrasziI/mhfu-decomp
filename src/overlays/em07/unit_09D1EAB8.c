@@ -9,6 +9,7 @@
  * func_0886CDF8 reports it finished. Offsets are raw. */
 
 typedef signed char s8;
+typedef short s16;
 typedef int s32;
 typedef float f32;
 
@@ -24,7 +25,7 @@ typedef struct Key {
 extern char *D_08A62C7C;
 extern Key D_09D24900_em07[];
 
-extern void func_08865F24(char *, Vec *, s32);
+extern void func_08865F24(char *, Vec *, s16);
 extern void func_0886CE4C(char *, s32, Vec *);
 extern s32 func_0886CDF8(char *, s32);
 extern void func_0886CE10(char *, s32);

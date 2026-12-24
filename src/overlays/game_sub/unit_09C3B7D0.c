@@ -144,7 +144,7 @@ static inline Rec *set_rec(Ctx *obj, Tri *tri) {
     return r;
 }
 
-s32 func_09C3B7D0_game_sub(Ctx *obj, Seg *seg, Tri *tri) {
+u8 func_09C3B7D0_game_sub(Ctx *obj, Seg *seg, Tri *tri) {
     Vec *v;
     s8 flag;
     f32 d0;

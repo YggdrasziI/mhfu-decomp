@@ -22,9 +22,9 @@ extern char *D_089CBBEC;
 extern Spr D_08939904;
 extern void func_08890DE8(char *, s8, u8);
 extern char *func_09A7B790_lobby_task(s32, u16);
-extern void func_088915B0(char *, s16, s16, s32, char *, ...);
+extern void func_088915B0(char *, s16, s16, s8, char *, ...);
 extern u8 func_09A65D40_lobby_task(char *, u16, s8);
-extern void func_0882C7B4(char *, u16, u16, s16, s16, u8, u8, u8, u8, s32, s32);
+extern void func_0882C7B4(char *, u16, u16, s16, s16, s32, u8, u8, u8, s32, s32);
 
 void func_09A68210_lobby_task(char *p) {
     u16 id = ((Ent *)(p + 0x160))[*(s32 *)(p + 0xC)].id;

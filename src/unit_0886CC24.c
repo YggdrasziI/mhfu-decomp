@@ -29,9 +29,9 @@ extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern char *D_08A631A0;
 extern void func_0886D024(void *);
-extern char *func_088DCEBC(s32, u8);
-extern s32 func_088D6A1C(char *, u8);
-extern s32 func_088D6A54(char *, u8);
+extern char *func_088DCEBC(s32, s32);
+extern u8 func_088D6A1C(char *, u8);
+extern u8 func_088D6A54(char *, u8);
 extern u16 func_088900C4(char *, s32);
 extern void func_0886D248(void *, s8);
 
@@ -63,16 +63,16 @@ s32 func_0886CC24(void *arg0, Ent *arg1, float *arg2) {
             e->v1C = arg1->v1C;
             if (e->kind == 2) {
                 p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-                if (func_088D6A1C(p, 0xB0) != 0) {
+                if (func_088D6A1C(p, 0xB0)) {
                     e->count++;
                 }
                 flag = 0;
-                if (func_088D6A54(p, 1) != 0) {
+                if (func_088D6A54(p, 1)) {
                     if ((func_088900C4(D_08A631A0, 0) & 1) == 0) {
                         flag = 1;
                     }
                 }
-                if (func_088D6A54(p, 2) != 0) {
+                if (func_088D6A54(p, 2)) {
                     if ((func_088900C4(D_08A631A0, 0) & 3) == 0) {
                         flag = 1;
                     }

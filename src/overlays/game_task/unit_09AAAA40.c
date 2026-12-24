@@ -30,7 +30,7 @@ extern Rec *func_08869570(char *a, u16 b);
 extern s32 func_08870AC4(char *, s32);
 extern u8 func_088D6AC8(UnkObj_A *, s32);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
-extern s32 func_088D6A54(UnkObj_A *, u8);
+extern u8 func_088D6A54(UnkObj_A *, u8);
 extern u16 func_088900C4(char *, s32);
 
 u16 func_09AAAA40_game_task(UnkObj_A *self) {
@@ -63,7 +63,7 @@ u16 func_09AAAA40_game_task(UnkObj_A *self) {
                             s1 = 12;
                         }
                     }
-                    if (func_088D6A54(self, 0x11) != 0) {
+                    if (func_088D6A54(self, 0x11)) {
                         if (s1 > 0) {
                             s1 -= 2;
                         }

@@ -84,7 +84,7 @@ extern "C" {
 extern Store **D_09A4F060;
 extern Unk089CC438 *D_089CC438;
 extern Area D_09CDEF40_game_sub[];
-extern s32 func_08865BAC(void *);
+extern u8 func_08865BAC(void *);
 extern u8 func_09C3A360_game_sub(char *, f32 *);
 extern Plane **func_09C3B670_game_sub(char *, f32 *);
 extern f32 func_09C3A220_game_sub(Vec *, Vec *, Vec *);

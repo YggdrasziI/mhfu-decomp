@@ -51,7 +51,7 @@ static inline void vec_rot_y(Vec *v, f32 a) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-extern void func_08865F24(char *, Vec *, s32);
+extern void func_08865F24(char *, Vec *, s16);
 
 void func_09B9F548_game_task(char *o, char *owner) {
     Vec v;

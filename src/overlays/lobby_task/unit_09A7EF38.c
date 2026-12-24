@@ -64,7 +64,7 @@ extern u8 func_09A80130_lobby_task(Shop *, s32);
 extern u8 func_0885C5CC(char *, s32);
 extern u8 func_09A800E0_lobby_task(Shop *, u32);
 extern u8 func_09A7F960_lobby_task(Shop *, u16, s8);
-extern s32 func_0885C498(char *, u16);
+extern s32 func_0885C498(char *, s32);
 
 void func_09A7EF38_lobby_task(Shop *o) {
     char *slot;

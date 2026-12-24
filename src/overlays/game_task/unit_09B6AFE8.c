@@ -36,8 +36,8 @@ extern Ent D_09BFE060_game_task[];
 extern Ent D_09BFE078_game_task[];
 extern s32 func_09B67638_game_task(char *, s32);
 extern void func_09B674C0_game_task(char *, char *, s32, char *);
-extern s32 func_088D6A1C(char *, u8);
-extern s32 func_088D6A54(char *, u8);
+extern u8 func_088D6A1C(char *, u8);
+extern u8 func_088D6A54(char *, u8);
 
 static inline void rotate(Vec *v, Vec *dst, Mtx *m) {
     asm {
@@ -123,15 +123,15 @@ void func_09B6AFE8_game_task(char *o) {
     v.z = t[*(u8 *)(o + 0x8B)].a;
     v.w = 0.0f;
     *(u8 *)(o + 0x8A) = 0;
-    if ((u8)func_088D6A1C(owner, 0x2E) == 1) {
+    if (func_088D6A1C(owner, 0x2E) == 1) {
         v.z *= 1.5f;
         *(u8 *)(o + 0x8A) |= 2;
     }
-    if ((u8)func_088D6A1C(owner, 0x43) == 1) {
+    if (func_088D6A1C(owner, 0x43) == 1) {
         *(u8 *)(o + 0x8A) |= 4;
         grow(o);
     }
-    if ((u8)func_088D6A54(owner, 9) == 1) {
+    if (func_088D6A54(owner, 9) == 1) {
         *(u8 *)(o + 0x8A) |= 4;
         grow(o);
     }
@@ -141,7 +141,7 @@ void func_09B6AFE8_game_task(char *o) {
     *(f32 *)(o + 0xA8) = 2.0f * r.z;
     *(f32 *)(o + 0xB0) = 0.0f;
     *(f32 *)(o + 0xB8) = 0.0f;
-    if (func_088D6A54(owner, 0x19) != 0) {
+    if (func_088D6A54(owner, 0x19)) {
         *(u8 *)(o + 0x1E) <<= 1;
     }
     *(u8 *)(o + 0x8B) = 0;

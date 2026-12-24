@@ -13,6 +13,7 @@
  */
 #pragma optimize_for_size off
 typedef int s32;
+typedef short s16;
 typedef float f32;
 
 typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
@@ -53,7 +54,7 @@ static inline void rot_yp(Vec *v, f32 a) {
     }
 }
 
-s32 func_09B4E2F0_game_task(char *o)
+s16 func_09B4E2F0_game_task(char *o)
 {
     Vec *p = (Vec *)(o + 0x240);
     Vec v;

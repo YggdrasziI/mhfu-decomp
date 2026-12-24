@@ -23,7 +23,7 @@ extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_08865A9C(UnkObj_A *, s32);
 extern void func_09B27728_game_task(UnkObj_A *);
-extern s32 func_08864408(float, char *, s32);
+extern u8 func_08864408(float, char *, s32);
 
 void func_09B1FEA8_game_task(UnkObj_A *p, s32 a1) {
     u8 s = p->unk1D5;
@@ -60,10 +60,10 @@ void func_09B1FEA8_game_task(UnkObj_A *p, s32 a1) {
         }
         break;
     case 1:
-        if (p->unkBE == 0 && (u8)func_08864408(8.0f, p->unk80, 0)) {
+        if (p->unkBE == 0 && func_08864408(8.0f, p->unk80, 0) != 0) {
             step = (u32)(409.6f * p->unk4B0);
             d = (u16)(p->unk76A - *(u16 *)((char *)p + 0x1F4));
-            if ((s32)((p->unkBC & 1) != 0) == 0 || func_08864408(88.0f, p->unk80, 0) != 0) {
+            if ((s32)((p->unkBC & 1) != 0) == 0 || func_08864408(88.0f, p->unk80, 0)) {
                 if ((u16)(d + step) < step * 2) {
                     p->unk1D5 += 1;
                     func_08865A9C(p, 0x20000);

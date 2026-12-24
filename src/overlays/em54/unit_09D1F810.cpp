@@ -1550,8 +1550,8 @@ static inline void vec_xform(Mtx_09D21708 *mtx, Vec_09D21708 *src, Vec_09D21708 
 }
 
 extern void func_09AD8778(char *, s32);
-extern s32 func_08864348(char *, s32, f32);
-extern s32 func_08865BAC(char *);
+extern u8 func_08864348(char *, s32, f32);
+extern u8 func_08865BAC(char *);
 extern void func_09C91548(char *, s32);
 extern Mtx_09D21708 * func_08865F68(char *, s32);
 extern void func_09C58D68(char *, s32, s32, s32, char *, f32);
@@ -1578,7 +1578,7 @@ void func_09D21708_em54(Obj_09D21708 *p, s32 arg1) {
             t = 56.0f;
             w = 1.0f;
             if (func_08864348(p->anim, 0, t) || func_08864348(p->anim, 0, 102.0f)) {
-                if ((u8)func_08865BAC((char *)p)) {
+                if (func_08865BAC((char *)p) != 0) {
                     func_09C91548((char *)p, 1);
                     mtx_copy(&m, func_08865F68((char *)p, 0x25));
                     off.y = -45.0f;
@@ -1596,7 +1596,7 @@ void func_09D21708_em54(Obj_09D21708 *p, s32 arg1) {
                 }
             }
         } else {
-            if (func_08864348(p->anim, 0, 46.0f) && (u8)func_08865BAC((char *)p)) {
+            if (func_08864348(p->anim, 0, 46.0f) && func_08865BAC((char *)p) != 0) {
                 func_09C8A430(1.0f, (char *)p, 6, 0);
             }
         }
@@ -2053,7 +2053,7 @@ typedef struct Obj_09D222C0 {
 } Obj_09D222C0;
 
 extern u16 func_09AC8AF0(char *, char *, char *);
-extern s32 func_08864408(char *, s32, f32);
+extern u8 func_08864408(char *, s32, f32);
 static inline s32 is_set_09D222C0(Obj_09D222C0 *p, s32 i) {
     return (p->ent[i].flags & 1) ? 1 : 0;
 }
@@ -2087,7 +2087,7 @@ void func_09D222C0_em54(Obj_09D222C0 *p, s32 arg1) {
         } else {
             p->angle = (u16)(r - 0x200);
         }
-        if (func_08864408((char *)p + 0x80, 0, 60.0f) != 0) {
+        if (func_08864408((char *)p + 0x80, 0, 60.0f)) {
             p->state++;
             if ((s8)arg1 == 1 && (p->kind == 0x40 || p->kind == 0x41)) {
                 func_09AD7A08((char *)p, &p->pos, 0);
@@ -2359,7 +2359,7 @@ void func_09D22AB0_em54(char *p) {
 /* ---- unit_09D22B60 ---- */
 /* 1 when func_08864408 is non-zero for 16.0f and zero for 54.0f. */
 static inline s32 in_window(Obj_09D222C0 *p) {
-    if ((u8)func_08864408((char *)&p->ent[0], 0, 16.0f) && !(u8)func_08864408((char *)&p->ent[0], 0, 54.0f)) {
+    if (func_08864408((char *)&p->ent[0], 0, 16.0f) != 0 && func_08864408((char *)&p->ent[0], 0, 54.0f) == 0) {
         return 1;
     }
     return 0;
@@ -2468,7 +2468,7 @@ void func_09D22E78_em54(Obj_09D222C0 *p, s32 kind) {
             func_09AC5228((char *)p, 0x18, 0, 0);
         } else {
             if (p->id == 0x3FD) {
-                if (func_08864348((char *)p + 0x80, 0, 12.0f) != 0) {
+                if (func_08864348((char *)p + 0x80, 0, 12.0f)) {
                     func_09D2E2E0_em54((char *)p, 8);
                 }
             }
@@ -2659,7 +2659,7 @@ void func_09D235A8_em54(char *p) {
         }
         break;
     case 2:
-        if ((u8)func_08864408(p + 0x80, 0, 48.0f)) {
+        if (func_08864408(p + 0x80, 0, 48.0f) != 0) {
             *(u8 *)(p + 0x1D5) += 1;
             *(u8 *)(p + 0x280) = 1;
         }
@@ -2691,7 +2691,7 @@ static inline void vec_xform_09D236E8(Mtx *mtx, Vec *src, Vec *dst) {
 }
 
 static inline s32 in_range(char *e, f32 lo, f32 hi) {
-    if ((u8)func_08864408(e, 0, lo) && !(u8)func_08864408(e, 0, hi)) {
+    if (func_08864408(e, 0, lo) != 0 && func_08864408(e, 0, hi) == 0) {
         return 1;
     }
     return 0;
@@ -2837,7 +2837,7 @@ void func_09D23AF0_em54(char *p) {
     case 1:
         func_09D20B80_em54(p);
         *(f32 *)(p + 0x76C) -= *(f32 *)(p + 0x248);
-        if (*(u16 *)(p + 0x324) == 0x3F5 && (u8)func_08864348(p + 0x80, 0, 58.0f)) {
+        if (*(u16 *)(p + 0x324) == 0x3F5 && func_08864348(p + 0x80, 0, 58.0f) != 0) {
             func_09D2E2E0_em54(p, 9);
             func_09D2E2E0_em54(p, 0x1A);
         }
@@ -2933,7 +2933,7 @@ void func_09D23EB0_em54(char *p, s32 kind) {
         func_09AC5228(p, 0x11, 0, 0);
         break;
     case 1:
-        if ((u8)func_08864408(p + 0x80, 0, 70.0f)) {
+        if (func_08864408(p + 0x80, 0, 70.0f) != 0) {
             *(u8 *)(p + 0x1D5) += 1;
             *(u8 *)(p + 0x280) = 0;
         }
@@ -2944,7 +2944,7 @@ void func_09D23EB0_em54(char *p, s32 kind) {
                 *(u8 *)(p + 0x1D5) += 1;
                 func_09D211F8_em54(p, 0, 0);
             }
-        } else if ((u8)func_08864408(p + 0x80, 0, 146.0f)) {
+        } else if (func_08864408(p + 0x80, 0, 146.0f) != 0) {
             *(u8 *)(p + 0x1D5) += 1;
             func_09D211F8_em54(p, 0, 0);
         }
@@ -2980,8 +2980,8 @@ void func_09D23FC8_em54(Obj_09D23FC8 *o) {
         o->b280 = 1;
         break;
     case 1:
-        if ((u8)func_08864408(o->sub80, 0, 6.0f) != 0) {
-            if ((u8)func_08864408(o->sub80, 0, 54.0f) == 0) {
+        if (func_08864408(o->sub80, 0, 6.0f) != 0) {
+            if (func_08864408(o->sub80, 0, 54.0f) == 0) {
                 o->w1F4 -= 0x555;
             }
         }
@@ -3022,7 +3022,7 @@ void func_09D240B0_em54(char *p) {
         }
         break;
     case 2:
-        if (func_08864348(p + 0x80, 0, 48.0f) != 0) {
+        if (func_08864348(p + 0x80, 0, 48.0f)) {
             *(u8 *)(p + 0x1D5) += 1;
             *(u8 *)(p + 0x280) = 2;
             func_09D20B80_em54(p);
@@ -3098,7 +3098,7 @@ void func_09D24228_em54(char *p, s32 arg1) {
                 *(u8 *)(p + 0x1D5) = st + 1;
                 func_09D211F8_em54(p, 0, 0);
             }
-        } else if ((u8)func_08864408(p + 0x80, 0, 146.0f) != 0) {
+        } else if (func_08864408(p + 0x80, 0, 146.0f) != 0) {
             *(u8 *)(p + 0x1D5) += 1;
             func_09D211F8_em54(p, 0, 0);
         }
@@ -3261,8 +3261,8 @@ void func_09D248F8_em54(char *p) {
         *(u8 *)(q + 0x49) = 0;
         break;
     case 1:
-        if ((u8)func_08864408(p + 0x80, 0, 6.0f) != 0) {
-            if ((u8)func_08864408(p + 0x80, 0, 54.0f) == 0) {
+        if (func_08864408(p + 0x80, 0, 6.0f) != 0) {
+            if (func_08864408(p + 0x80, 0, 54.0f) == 0) {
                 *(s32 *)(p + 0x1F4) -= 0x555;
             }
         }
@@ -3981,8 +3981,8 @@ void func_09D25D70_em54(Obj_09D23FC8 *o) {
         func_09AC5228((char *)o, 0x37, 0, 0);
         break;
     case 1:
-        if ((u8)func_08864408(o->sub80, 0, 40.0f) != 0) {
-            if ((u8)func_08864408(o->sub80, 0, 60.0f) == 0) {
+        if (func_08864408(o->sub80, 0, 40.0f) != 0) {
+            if (func_08864408(o->sub80, 0, 60.0f) == 0) {
                 o->w1F4 += 0x444;
             }
         }
@@ -4007,8 +4007,8 @@ void func_09D25E58_em54(Obj_09D23FC8 *o) {
         func_09AC5228((char *)o, 0x38, 0, 0);
         break;
     case 1:
-        if ((u8)func_08864408(o->sub80, 0, 40.0f) != 0) {
-            if ((u8)func_08864408(o->sub80, 0, 60.0f) == 0) {
+        if (func_08864408(o->sub80, 0, 40.0f) != 0) {
+            if (func_08864408(o->sub80, 0, 60.0f) == 0) {
                 o->w1F4 -= 0x444;
             }
         }
@@ -4031,11 +4031,11 @@ void func_09D25F40_em54(char *p) {
         break;
     case 1:
         if (*(u8 *)(p + 0x1E8) == 0x36 || *(u8 *)(p + 0x1E8) == 0x3C) {
-            if (func_08864348(p + 0x80, 0, 74.0f) != 0) {
+            if (func_08864348(p + 0x80, 0, 74.0f)) {
                 func_09C9BF10(p, 0xA, 0, 0, 1.0f);
                 func_09D2E2E0_em54(p, 0x1B);
             }
-            if (func_08864348(p + 0x80, 0, 78.0f) != 0) {
+            if (func_08864348(p + 0x80, 0, 78.0f)) {
                 func_09D213D0_em54(p, 0x25, 0, 0, 0, 0);
             }
         }
@@ -4092,7 +4092,7 @@ extern void func_09ACB940(char *, s32, s32, s32);
 extern void func_09B65F68(char *, char *, s32, s32, char *);
 /* 1 when the animation frame is between lo and hi. */
 static inline s32 in_frames(char *e, f32 lo, f32 hi) {
-    if ((u8)func_08864408(e, 0, lo) && !(u8)func_08864408(e, 0, hi)) {
+    if (func_08864408(e, 0, lo) != 0 && func_08864408(e, 0, hi) == 0) {
         return 1;
     }
     return 0;
@@ -4144,7 +4144,7 @@ extern void func_09D2E338_em54(char *);
 extern s8 D_089AA1C8[];
 extern s32 D_09A4F0C4;
 /* Frame test scaled by the animation speed at +0x4B0. */
-static inline s32 at_frame(char *p, f32 t) {
+static inline u8 at_frame(char *p, f32 t) {
     f32 k = *(f32 *)(p + 0x4B0);
     if (1.0f != k) {
         t *= k;

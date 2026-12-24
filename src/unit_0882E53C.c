@@ -20,7 +20,7 @@ extern u8 D_0893AA5D[];
 extern u8 D_0893AA5E[];
 
 extern s32 func_088303B8(char *, s32, s32);
-extern void func_0882BE60(char *, u16, u16, u16, u16, u8, u8, u8, s32);
+extern void func_0882BE60(char *, u16, u16, u16, u16, s32, s32, s32, s32);
 
 void func_0882E53C(char *arg0, s32 arg1, u8 col, u16 x, u16 y, u16 w, u16 h) {
     s32 r;

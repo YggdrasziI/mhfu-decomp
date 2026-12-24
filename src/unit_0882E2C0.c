@@ -39,11 +39,11 @@ extern u8 D_0893AA5E[];
 extern s32 D_08A62C54;
 
 extern void func_08832B98(char *, s32);
-extern s32 func_088303B8(char *, u8, s32);
-extern void func_0882C11C(char *, u16, u16, s32, s32, u8, u8, u8, s32, s32);
+extern s32 func_088303B8(char *, s32, s32);
+extern void func_0882C11C(char *, u16, u16, s16, s16, s32, s32, u8, s32, s32);
 extern u8 func_0885CD18(s32, u8, u16);
 extern s32 func_088D7D6C(char *);
-extern void func_0882BE60(char *, u16, u16, u16, u16, u8, u8, u8, s32);
+extern void func_0882BE60(char *, u16, u16, u16, u16, s32, s32, s32, s32);
 
 void func_0882E2C0(char *p, u16 id, u16 x, u16 y, u16 k, u16 h, u8 mode, s32 layer) {
     Entry *e;

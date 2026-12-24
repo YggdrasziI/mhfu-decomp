@@ -15,7 +15,7 @@ extern char *D_089CC438;
 extern s32 D_08A62D8C;
 extern s8 D_09BFDF30_game_task[];
 extern char *D_09C18FD0_game_task;
-extern s32 func_08865BAC(UnkObj_A *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern char *func_08859B44(void *, s32, s32);
 extern void memset(void *, s32, s32);
 extern char *func_09B67158_game_task(s32, char *);

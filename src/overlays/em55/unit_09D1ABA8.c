@@ -6,6 +6,7 @@
  * Names are hypotheses read from the code. */
 
 typedef int s32;
+typedef short s16;
 typedef float f32;
 
 typedef struct Vec {
@@ -16,7 +17,7 @@ typedef struct Mtx {
     f32 m[16];
 } __attribute__((aligned(16))) Mtx;
 
-extern void func_08865F24(char *, Vec *, s32);
+extern void func_08865F24(char *, Vec *, s16);
 extern char *func_08865F68(char *, s32);
 
 static inline void mtx_copy(Mtx *dst, char *src) {

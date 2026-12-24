@@ -160,7 +160,7 @@ extern char *D_08A62C7C;
 s32 func_09AC92B0_game_task(Obj *o, u8 a, s16 b);
 void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
 void func_0886AB7C(char *, Obj *o);
-s32 func_08864408(char *, s32, f32);
+u8 func_08864408(char *, s32, f32);
 void func_08865E64(Obj *);
 s32 func_09AD4BD0_game_task(Obj *o);
 void func_08865E40(Obj *o);
@@ -192,7 +192,7 @@ void func_09AE2AE8_game_task(Obj *o) {
         func_0886AB7C(D_08A62C7C, o);
         break;
     case 1:
-        if (func_08864408(o->sub80, 0, 10.0f) != 0) {
+        if (func_08864408(o->sub80, 0, 10.0f)) {
             o->state++;
             ang.x = 0;
             ang.y = o->h360 + 0x8000;

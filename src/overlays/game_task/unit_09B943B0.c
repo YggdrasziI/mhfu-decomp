@@ -100,7 +100,7 @@ extern V3 D_09C0AAD0_game_task[]; /* D_09C0AAC8_game_task + 8: the z column */
 
 extern void func_08852200(s32 arg0, f32 x, char *k, Vec *out);
 extern void func_088522CC(s32 arg0, char *p, s32 t, u32 *out);
-extern void func_08865F24(Owner *, Vec *, s32);
+extern void func_08865F24(Owner *, Vec *, s16);
 extern Mtx *func_08865F68(Owner *, s32);
 extern s32 func_08866284(Owner *);
 extern s32 func_09ACB3E0_game_task(Owner *, s32, s32, s32, s32, Vec *, s32);

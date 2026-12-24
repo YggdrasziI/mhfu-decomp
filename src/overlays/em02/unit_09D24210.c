@@ -49,7 +49,7 @@ extern char *D_08A62C7C;
 void func_09AC92B0(Obj *o, s32 a, s32 b);
 void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
 void func_0886AB7C(char *, Obj *o);
-s32 func_08864348(float, char *, s32);
+u8 func_08864348(float, char *, s32);
 void func_09AC8DE0(Obj *o, s32 *q);
 void func_08865E40(Obj *o);
 void func_09D1F578_em02(Obj *o);
@@ -89,7 +89,7 @@ void func_09D24210_em02(Obj *o) {
         }
         break;
     case 2:
-        if (func_08864348(100.0f, o->sub80, 0) != 0) {
+        if (func_08864348(100.0f, o->sub80, 0)) {
             o->state++;
             o->w4B0 = 0;
             o->timer = 0;

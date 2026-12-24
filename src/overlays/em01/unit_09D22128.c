@@ -39,11 +39,11 @@ typedef struct Obj {
 extern void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
 
 extern char *D_09C18FD0;
-extern s32 func_08864348(Ent *, s32, f32);
-extern void func_09C7F280(Obj *, s32, s32, s32);
+extern u8 func_08864348(Ent *, s32, f32);
+extern void func_09C7F280(Obj *, s16, s32, s32);
 extern void func_09B63D30(char *, Obj *, s32, s32, s32, s32, s32);
 extern void func_09D2EC88_em01(Obj *, u8);
-extern s32 func_08864408(Ent *, s32, f32);
+extern u8 func_08864408(Ent *, s32, f32);
 extern s32 func_09D2EFC8_em01(Obj *);
 extern void func_09D2D120_em01(Obj *);
 extern void func_08812F90(char *arg0, s32 arg1, Obj *arg2);
@@ -55,7 +55,7 @@ static inline s32 is_set(Obj *p, s32 i) {
 }
 
 static inline s32 in_window(Obj *p, f32 a, f32 b) {
-    if ((u8)func_08864408(p->ent, 0, a) && !(u8)func_08864408(p->ent, 0, b)) {
+    if (func_08864408(p->ent, 0, a) != 0 && func_08864408(p->ent, 0, b) == 0) {
         return 1;
     }
     return 0;

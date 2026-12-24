@@ -26,7 +26,7 @@ extern u16 D_09B050D8_lobby_task[];
 extern Box D_09B0AF20_lobby_task;
 extern Box D_09B0AF38_lobby_task;
 
-extern void func_0882FA24(Out *, Box *, char *, s32, s32);
+extern void func_0882FA24(Out *, Box *, char *, s16, s16);
 extern void func_0882F580(char *, Out *, char *, s32, s32, s32);
 extern void func_08890E38(char *, s8);
 extern void func_08891474(char *, s16, s16, char *, ...);

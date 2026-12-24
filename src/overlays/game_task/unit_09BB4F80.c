@@ -65,13 +65,13 @@ extern char *D_09C18FD0_game_task;
 extern void func_09A6F4C0_game_task(Obj *, s32, s16, s16);
 extern void func_088D5C74(Obj *, s32, s32, s32);
 extern void func_09A8B328_game_task(Obj *, u16, u16);
-extern s32 func_08864408(f32, char *, s32);
-extern s32 func_08864348(f32, char *, s32);
+extern u8 func_08864408(f32, char *, s32);
+extern u8 func_08864348(f32, char *, s32);
 extern void func_09A67778_game_task(Obj *, u16, s32, s32);
 extern u8 func_09BB6A68_game_task(Obj *);
 extern void func_09B651F8_game_task(char *, Obj *);
 extern u8 func_0884FA5C(char *, s32);
-extern s32 func_088D72A4(Obj *, u16, s16, s32);
+extern s32 func_088D72A4(Obj *, u16, s16, u8);
 extern u16 func_088D7AD8(Obj *, u16, u8);
 extern void func_088D8000(Obj *);
 extern u16 func_088147C8(char *);
@@ -134,7 +134,7 @@ void func_09BB4F80_game_task(Obj *p, s32 mode) {
         }
         if (!(p->hBC & 1)) {
             func_09A67778_game_task(p, 1, 7, 5);
-        } else if ((u8)func_08864408(mode == 0 ? 40.0f : 22.0f, p->anim, 0)) {
+        } else if (func_08864408(mode == 0 ? 40.0f : 22.0f, p->anim, 0) != 0) {
             if ((p->w484 & 0x4000) && p->h55A >= 0x4B) {
                 if (p->w480 & 0xF00000) {
                     a = p->h49C + 0x4000;

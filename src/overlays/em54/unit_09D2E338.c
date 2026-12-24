@@ -16,7 +16,7 @@ typedef struct Mtx {
     f32 m[16];
 } __attribute__((aligned(16))) Mtx;
 
-extern s32 func_08865BAC(char *);
+extern u8 func_08865BAC(char *);
 extern Mtx *func_08865F68(char *, s32);
 extern void func_09C59258(Vec *vec, u8 kind, u16 val);
 extern void func_09C7BE20(Vec *pos, s32 a, f32 f, s32 b);

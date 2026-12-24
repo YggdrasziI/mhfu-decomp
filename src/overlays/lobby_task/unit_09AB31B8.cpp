@@ -64,7 +64,7 @@ extern u16 D_09B05286_lobby_task;
 extern "C" {
 extern void func_088D5C74(char *, s32, s32, s32);
 extern void func_09C60CA0(char *, s32, s32, s32, s32, f32);
-extern s32 func_08864348(char *, s32, f32);
+extern u8 func_08864348(char *, s32, f32);
 extern void func_08890E08(char *, s8);
 extern void func_08825DA8(char *);
 extern void func_08890E38(char *, s8);
@@ -72,7 +72,7 @@ extern void func_08890DE8(char *, s8, u8);
 extern char *func_09A7B790_lobby_task(Menu *, u16);
 extern void func_08891474(char *, s16, s16, char *, ...);
 extern s32 func_08890E48(char *, char *);
-extern void func_08838B08(char *, s16, s16, s16, s16, u32, s32);
+extern void func_08838B08(char *, s16, s16, s16, s16, u32, u8);
 extern void func_0882A9DC(char *, u16, u16, s32);
 }
 

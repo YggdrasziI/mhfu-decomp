@@ -16,8 +16,8 @@ extern char *D_09C18FD0_game_task;
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_08865CEC(UnkObj_A *, s16);
 extern void func_08812F90(char *arg0, s32 arg1, UnkObj_A *arg2);
-extern s32 func_08864348(f32, char *, s32);
-extern s32 func_08864408(f32, char *, s32);
+extern u8 func_08864348(f32, char *, s32);
+extern u8 func_08864408(f32, char *, s32);
 extern void func_09A6F4C0_game_task(UnkObj_A *obj, s32 arg1, s16 a, s16 b);
 extern void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09B62E48_game_task(char *, UnkObj_A *, s32, s32);
@@ -25,7 +25,7 @@ extern void func_09BB02C0_game_task(UnkObj_A *, s32);
 
 /* 1 when the animation frame is between lo and hi. */
 static inline s32 in_frames(UnkObj_A *p, f32 lo, f32 hi) {
-    if ((u8)func_08864408(lo, p->unk80, 0) && !(u8)func_08864408(hi, p->unk80, 0)) {
+    if (func_08864408(lo, p->unk80, 0) != 0 && func_08864408(hi, p->unk80, 0) == 0) {
         return 1;
     }
     return 0;

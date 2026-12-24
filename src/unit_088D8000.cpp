@@ -43,7 +43,7 @@ extern u8 D_089786F8[][0x20];
 extern Info D_0899D1A0[];
 
 extern Pair *func_08856884(char *, s32);
-extern char *func_0885C580(char *, u16);
+extern char *func_0885C580(char *, s32);
 extern u8 func_088D6A1C(char *, u8);
 extern void func_088D81E4(char *);
 extern void func_088D81F0(char *);

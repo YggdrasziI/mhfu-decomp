@@ -15,15 +15,15 @@ extern char *D_09C18FD0;
 extern UnkRec1D0_A D_09BB89B0[];
 
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern s32 func_08864348(f32, char *, s32);
-extern s32 func_08864408(f32, char *, s32);
+extern u8 func_08864348(f32, char *, s32);
+extern u8 func_08864408(f32, char *, s32);
 extern void func_09B63E40(char *, UnkObj_A *, s32, s32, s32, s32, s32, s32);
 extern void func_09C8A430(f32, UnkObj_A *, s32, s32);
 extern void func_09D1E7B8_em17(UnkObj_A *);
 
 static inline s32 window(UnkObj_A *p, f32 a, f32 b) {
     s32 r;
-    if ((u8)func_08864408(a, p->unk80, 0) && !(u8)func_08864408(b, p->unk80, 0)) {
+    if (func_08864408(a, p->unk80, 0) != 0 && func_08864408(b, p->unk80, 0) == 0) {
         r = 1;
     } else {
         r = 0;

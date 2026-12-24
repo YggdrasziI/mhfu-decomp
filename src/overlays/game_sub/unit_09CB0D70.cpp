@@ -97,7 +97,7 @@ extern "C" {
 
 extern Vec D_09CF6AA0_game_sub[4];
 
-extern s32 func_08864408(char *, s32, f32);
+extern u8 func_08864408(char *, s32, f32);
 extern s32 func_09CB1390_game_sub(Obj *);
 extern void func_09CB1218_game_sub(Obj *, Rec *, u8);
 

@@ -10,6 +10,8 @@
 #include "unk_game.h"
 
 typedef signed char s8;
+typedef unsigned short u16;
+typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
 typedef struct { float v[3]; } T;
@@ -26,8 +28,8 @@ extern s32 D_08A631A0;
 extern void func_0884D754(void *, s16, s8, s32);
 extern void func_08890144(s32, s32, s32);
 extern s32 func_088901E0(s32, s32);
-extern void func_088901F8(s32, s32, s32);
-extern s32 func_08890284(s32, s32, s32);
+extern void func_088901F8(s32, u16, s32);
+extern u8 func_08890284(s32, u16, s32);
 
 void func_088B996C(char *arg0, s32 arg1) {
     T t;

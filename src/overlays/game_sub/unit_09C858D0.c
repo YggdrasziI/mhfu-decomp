@@ -9,7 +9,7 @@ typedef short s16;
 typedef int s32;
 typedef float f32;
 
-extern s32 func_08865BAC(void *);
+extern u8 func_08865BAC(void *);
 extern void *func_09C85C68_game_sub(s32);
 
 void func_09C858D0_game_sub(void *arg0, s16 arg1, s32 arg2, f32 arg3) {

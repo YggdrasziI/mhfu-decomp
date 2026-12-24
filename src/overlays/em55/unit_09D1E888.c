@@ -2,6 +2,7 @@
    local vector (index arg1), take field 0x2CC as its y, pass it to
    func_09B63C58 with mode 9, then call func_08813024(D_089CBBE4, 2, arg0, 2). */
 typedef signed char s8;
+typedef unsigned char u8;
 typedef int s32;
 typedef float f32;
 
@@ -12,7 +13,7 @@ typedef struct {
 extern char *D_09C18FD0;
 extern char *D_089CBBE4;
 
-extern s32 func_08865BAC(char *);
+extern u8 func_08865BAC(char *);
 extern void func_08865F24(char *, Vec *, s32);
 extern void func_09B63C58(char *, char *, Vec *, s32);
 extern void func_08813024(char *, s32, char *, s8);

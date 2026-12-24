@@ -91,7 +91,7 @@ extern void func_08852200(s32 arg0, f32 x, char *k, V3 *out);
 extern void func_088522CC(s32 arg0, char *p, s32 t, Col *out);
 extern void func_08861D7C(char *arg0, char *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
 extern void func_08862354(Mtx *, char *);
-extern void func_088629DC(char *, s32, u8, u8, u8);
+extern void func_088629DC(char *, u16, u8, u8, u8);
 extern void func_0886171C(char *, s32, char *, s32);
 
 static inline void mtx_identity(Mtx *dst) {

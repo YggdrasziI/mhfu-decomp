@@ -104,7 +104,7 @@ extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 
 extern s32 func_0884FB38(char *, s32);
-extern s32 func_08864408(f32, char *, s32);
+extern u8 func_08864408(f32, char *, s32);
 extern void func_08865A9C(VObj *, s32);
 extern void func_09ABAEF0(VObj *p);
 extern s32 func_09AC7908(VObj *p, s32 *out);
@@ -142,7 +142,7 @@ static inline s32 flag20(VObj *p) {
 
 /* Frame 0 reached, frame 150 not reached. */
 static inline u8 in_first_150(VObj *p) {
-    if ((u8)func_08864408(0.0f, p->a80, 0) && !(u8)func_08864408(150.0f, p->a80, 0)) {
+    if (func_08864408(0.0f, p->a80, 0) != 0 && func_08864408(150.0f, p->a80, 0) == 0) {
         return 1;
     }
     return 0;

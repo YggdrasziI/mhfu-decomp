@@ -11,7 +11,7 @@ typedef unsigned short u16;
 typedef int s32;
 
 extern s32 D_08A62D8C;
-extern s32 func_08865BAC(UnkObj_A *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern s32 func_0888080C(s32 arg0, u16 arg1, s32 arg2);
 extern s32 func_09ACB520(UnkObj_A *p, s32 n, s32 a, s32 b);
 extern void func_09D2BF20_em40(UnkObj_A *p, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);

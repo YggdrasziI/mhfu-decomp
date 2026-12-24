@@ -48,7 +48,7 @@ extern f32 D_09D61580_em75;
 extern F2 D_09D61588_em75;
 extern f32 D_09D61590_em75;
 extern s8 func_088DE060(char *, s32);
-extern void func_08865F24(char *, Vec *, s32);
+extern void func_08865F24(char *, Vec *, s16);
 extern s32 func_09CAED10(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *, char *);
 extern s32 __ptmf_test(f32 *);
 extern void func_09B67638(V24 *, s32);

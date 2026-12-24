@@ -29,8 +29,8 @@ extern u8 func_09B31CC8_game_task(UnkObj_A *);
 extern void func_09B31A10_game_task(UnkObj_A *, s32, s32);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern s32 func_09AB34A0_game_task(char *, char *);
-extern s32 func_08864348(char *, s32, f32);
-extern s32 func_08864408(char *, s32, f32);
+extern u8 func_08864348(char *, s32, f32);
+extern u8 func_08864408(char *, s32, f32);
 extern void func_09B653C8_game_task(char *, UnkObj_A *, s32);
 
 static inline void vec_set(char *dst, f32 x, f32 y, f32 z, f32 w) {
@@ -98,7 +98,7 @@ void func_09B379A8_game_task(UnkObj_A *o) {
             if (func_08864348(o->unk80, 0, 52.0f)) {
                 func_09B653C8_game_task(D_09C18FD0_game_task, o, 7);
             }
-            if (func_08864408(o->unk80, 0, 40.0f) == 0) {
+            if (!func_08864408(o->unk80, 0, 40.0f)) {
                 *(u8 *)((char *)o + 0x575) = 2;
                 *(u8 *)((char *)o + 0x276) = 2;
             }

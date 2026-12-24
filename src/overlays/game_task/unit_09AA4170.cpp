@@ -76,7 +76,7 @@ extern void func_09A6F4C0_game_task(char *obj, s32 arg1, s16 a, s16 b);
 extern void func_09A8B618_game_task(char *p, s32 a1);
 extern void func_09A6A498_game_task(char *, s32);
 extern void func_09C557E8(char *);
-extern s32 func_08864408(float, char *, s32);
+extern u8 func_08864408(float, char *, s32);
 extern u8 func_088D6A1C(char *, u8);
 extern s32 func_09A8B190_game_task(char *p);
 extern u16 func_088147C8(char *);
@@ -127,7 +127,7 @@ extern "C" void func_09AA4170_game_task(char *p, s32 kind)
         switch (kind) {
         case 0:
         case 1:
-            if (B(p, 0x1E8) == 9 && !(u8)func_08864408(20.0f, p + 0x80, 0)) {
+            if (B(p, 0x1E8) == 9 && func_08864408(20.0f, p + 0x80, 0) == 0) {
                 if (kind == 0) {
                     in.x = 9.0f;
                 } else {
@@ -142,7 +142,7 @@ extern "C" void func_09AA4170_game_task(char *p, s32 kind)
             }
             break;
         case 3:
-            if (!(u8)func_08864408(28.0f, p + 0x80, 0)) {
+            if (func_08864408(28.0f, p + 0x80, 0) == 0) {
                 in.z = -8.0f;
                 in.x = 0.0f;
                 in.y = 0.0f;
@@ -154,7 +154,7 @@ extern "C" void func_09AA4170_game_task(char *p, s32 kind)
             break;
         }
         if (func_088D6A1C(p, 0xBC) == 1) {
-            if (!(u8)func_08864408((u32)kind < 2 ? 20.0f : 28.0f, p + 0x80, 0)) {
+            if (func_08864408((u32)kind < 2 ? 20.0f : 28.0f, p + 0x80, 0) == 0) {
                 in.x = 0.0f;
                 in.y = 0.0f;
                 in.z = 0.0f;
@@ -171,7 +171,7 @@ extern "C" void func_09AA4170_game_task(char *p, s32 kind)
                 F(p, 0x208) += out.z;
             }
         }
-        if ((u8)func_08864408(F(p, 0x9C) - 30.0f, p + 0x80, 0) != 0
+        if (func_08864408(F(p, 0x9C) - 30.0f, p + 0x80, 0) != 0
             && (s32)(UH(p, 0x1E6) == D_089CC438->unk28) == 1) {
             switch (B(p, 0x1E8)) {
             case 3:
@@ -180,7 +180,7 @@ extern "C" void func_09AA4170_game_task(char *p, s32 kind)
                     B(p, 0x1D7) = 0;
                 } else if (m == 1) {
                     B(p, 0x1D7) = 1;
-                } else if ((u8)func_08864408(F(p, 0x9C) - 20.0f, p + 0x80, 0) != 0 && kind != 3
+                } else if (func_08864408(F(p, 0x9C) - 20.0f, p + 0x80, 0) != 0 && kind != 3
                            && H(p, 0x672) < 2 && (W(p, 0x484) & 0x4000) && H(p, 0x55A) >= 0x4B) {
                     B(p, 0x1D7) = 0xFE;
                 }
@@ -198,7 +198,7 @@ extern "C" void func_09AA4170_game_task(char *p, s32 kind)
                 }
                 break;
             }
-            if ((u8)func_08864408(F(p, 0x9C) - 10.0f, p + 0x80, 0) != 0 && B(p, 0x1D7) != 0xFF) {
+            if (func_08864408(F(p, 0x9C) - 10.0f, p + 0x80, 0) != 0 && B(p, 0x1D7) != 0xFF) {
                 if (B(p, 0x1E8) == 3) {
                     if (B(p, 0x1D7) == 0xFE) {
                         if ((u8)func_09A8B190_game_task(p) == 1) {

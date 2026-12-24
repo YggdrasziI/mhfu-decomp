@@ -18,7 +18,7 @@ extern "C" {
 extern char *D_089CC438;
 
 extern s32 func_08856E34(char *);
-extern s32 func_088D6A1C(char *, u8);
+extern u8 func_088D6A1C(char *, u8);
 extern u8 func_088DAE98(char *, s32);
 
 void func_09A86C10_game_task(char *arg0) {

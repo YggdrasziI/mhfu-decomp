@@ -148,7 +148,7 @@ extern s32 D_08A62D8C;
 extern char *D_09D1A060;
 extern s32 func_09A83318_game_task(Obj *, s32, s32, s32);
 extern void func_09A75930_game_task(Obj *, s32, s32, s32);
-extern void func_09A85200_game_task(Obj *, V4 *, s32, s32);
+extern void func_09A85200_game_task(Obj *, V4 *, s32, u8);
 extern s32 func_08866284(Obj *);
 extern void func_08885494(s32, s32, s32, s32, s32);
 extern int func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
@@ -160,7 +160,7 @@ extern void func_09A871E8_game_task(Obj *);
 extern u8 func_09A872D8_game_task(Obj *);
 extern void func_09A85718_game_task(Obj *);
 extern s32 func_09C3E598(char *, Obj *, V4 *, u8 *, f32 *, u8 *, s32 *);
-extern s32 func_08864408(u8 *, s32, f32);
+extern u8 func_08864408(u8 *, s32, f32);
 extern void func_09C60CA0(Obj *, s32, s32, s32, s32, f32);
 extern void func_09A77750_game_task(Obj *, u8);
 }
@@ -576,7 +576,7 @@ extern "C" void func_09A77DF8_game_task(Obj *o) {
         o->state = 9;
         break;
     case 9:
-        if (func_08864408(o->u80, 0, 28.0f) != 0) {
+        if (func_08864408(o->u80, 0, 28.0f)) {
             o->u13CB = 1;
         }
         if ((s32)((o->uBC & 1) != 0) != 0) {

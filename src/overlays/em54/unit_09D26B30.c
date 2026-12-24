@@ -14,7 +14,7 @@ typedef float f32;
 
 extern void func_09AC5228(char *, s32, s32, s32);
 extern void func_09D211F8_em54(char *p, s32 a1, s32 a2);
-extern s32 func_08864348(char *, s32, f32);
+extern u8 func_08864348(char *, s32, f32);
 extern void func_09D269E0_em54(char *p);
 
 static inline f32 sin_v(f32 a) {

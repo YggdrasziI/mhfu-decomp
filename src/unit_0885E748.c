@@ -27,7 +27,7 @@ typedef struct {
 } Rec;
 
 extern s8 func_0885EB34(s32 arg0, Rec *arg1);
-extern u8 *func_0885E834(s32, s32);
+extern u8 *func_0885E834(s32, u16);
 
 s32 func_0885E748(s32 arg0, Rec *arg1) {
     s32 n;

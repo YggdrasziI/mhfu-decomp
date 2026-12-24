@@ -24,11 +24,11 @@ extern Rec D_08939850;
 extern char *D_08A631A8;
 extern int sprintf(char *, char *, ...);
 extern void func_0882A9DC(char *, u16, u16, s32);
-extern void func_0882C11C(char *, u16, u16, s32, s32, u8, u8, u8, u8, s32);
-extern void func_0882C7B4(char *, u16, u16, s16, s16, u8, u8, u8, u8, s32, s32);
+extern void func_0882C11C(char *, u16, u16, s32, s16, s32, s32, u8, u8, s32);
+extern void func_0882C7B4(char *, u16, u16, s16, s16, s32, u8, u8, u8, s32, s32);
 extern void func_08890DE8(char *, s8, u8);
 extern s32 func_08890E48(char *, char *);
-extern void func_088915B0(char *, s32, s32, s32, char *, ...);
+extern void func_088915B0(char *, s16, s32, s8, char *, ...);
 
 void func_08832F20(char *arg0, s32 x, s32 y, u8 idx, u8 cnt, s32 flags) {
     char buf[16];

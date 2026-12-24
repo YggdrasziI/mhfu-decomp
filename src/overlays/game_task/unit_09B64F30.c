@@ -14,7 +14,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern char *D_09C18FD0_game_task;
-extern s32 func_08865BAC(void *);
+extern u8 func_08865BAC(void *);
 extern s32 func_09B8B668_game_task(char *, void *, u16 *);
 extern char *func_08859B44(void *, s32, s32);
 extern void memset(void *, s32, s32);

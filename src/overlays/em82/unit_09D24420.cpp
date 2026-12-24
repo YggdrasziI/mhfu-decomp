@@ -48,8 +48,8 @@ struct Obj {
 extern "C" {
 void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
 void func_08865E40(Obj *o);
-s32 func_08864348(f32, char *, s32);
-s32 func_08864408(f32, char *, s32);
+u8 func_08864348(f32, char *, s32);
+u8 func_08864408(f32, char *, s32);
 void func_09ACB610(Obj *o, s32 a1, s32 a2, s32 a3);
 void func_09AC8DE0(Obj *o, char *a1);
 u8 func_09AD9B50(Obj *o, u16 a1, s32 a2);
@@ -106,10 +106,10 @@ extern "C" void func_09D24420_em82(Obj *obj, s32 a1, s32 a2, s32 a3) {
         }
         break;
     case 1:
-        if (func_08864348(52.0f, obj->f80, 0) != 0) {
+        if (func_08864348(52.0f, obj->f80, 0)) {
             func_09ACB610(obj, 0x5C, 0x23, 0);
         }
-        if (func_08864408(30.0f, obj->f80, 0) != 0) {
+        if (func_08864408(30.0f, obj->f80, 0)) {
             func_09AC8DE0(obj, obj->f1F0);
         }
         if ((bool)(obj->flagsBC & 1) == 0) {
@@ -151,7 +151,7 @@ extern "C" void func_09D24420_em82(Obj *obj, s32 a1, s32 a2, s32 a3) {
     case 4:
     case 6:
     case 8:
-        if (func_08864408(10.0f, obj->f80, 0) != 0) {
+        if (func_08864408(10.0f, obj->f80, 0)) {
             func_09AC8DE0(obj, obj->f1F0);
         }
         if ((bool)(obj->flagsBC & 1) == 0) {

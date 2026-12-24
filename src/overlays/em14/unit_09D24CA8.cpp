@@ -61,7 +61,7 @@ extern void func_09AD8768(VObj *);
 extern void func_09ABAEF0(VObj *);
 extern void func_09AC5228(VObj *, s32, s32, s32);
 extern void func_08865A9C(VObj *, s32);
-extern s32 func_08864408(char *, s32, f32);
+extern u8 func_08864408(char *, s32, f32);
 void func_09D24CA8_em14(VObj *o);
 }
 
@@ -77,7 +77,7 @@ void func_09D24CA8_em14(VObj *o) {
         func_08865A9C(o, 0x20000);
         break;
     case 1:
-        if (func_08864408(o->f80, 0, 52.0f) != 0) {
+        if (func_08864408(o->f80, 0, 52.0f)) {
             o->b1D5++;
             func_09AC5228(o, 0x4C, 0xC, 0);
             func_08865A9C(o, 0x20000);

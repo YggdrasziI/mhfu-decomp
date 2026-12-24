@@ -9,8 +9,8 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 
 extern char *D_089CC438;
-extern s32 func_08854BEC(char *, s32);
-extern s32 func_08854C5C(char *, s32);
+extern u8 func_08854BEC(char *, s32);
+extern u8 func_08854C5C(char *, s32);
 extern void func_0884FAC4(char *, s32);
 
 void func_09A662B0_edit_task(char *arg0) {

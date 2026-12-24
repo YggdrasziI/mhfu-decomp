@@ -13,16 +13,16 @@ typedef int s32;
 extern char *D_09C18FD0_game_task;
 extern char *D_089CC438;
 
-extern s32 func_088D6A54(char *, u8);
+extern u8 func_088D6A54(char *, u8);
 extern void func_09B643B0_game_task(char *, char *, char *, s32, u16);
 extern void func_09AA97D8_game_task(char *);
 extern u8 func_0884FA5C(char *, s32);
-extern s32 func_088D72A4(char *, u16, s16, s32);
+extern s32 func_088D72A4(char *, u16, s16, u8);
 
 void func_09AAB080_game_task(char *p) {
     switch (*(u16 *)(p + 0x694)) {
     case 0x56:
-        if (func_088D6A54(p, 8) != 0) {
+        if (func_088D6A54(p, 8)) {
             func_09B643B0_game_task(D_09C18FD0_game_task, p, p + 0x200, 1, *(u16 *)(p + 0x29A));
         } else {
             func_09B643B0_game_task(D_09C18FD0_game_task, p, p + 0x200, 0, *(u16 *)(p + 0x29A));

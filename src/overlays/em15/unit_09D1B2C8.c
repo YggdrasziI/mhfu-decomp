@@ -27,8 +27,8 @@ typedef struct Sub {
 extern char *D_09C18FD0;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
-extern s32 func_08864348(char *, s32, f32);
-extern s32 func_08864408(f32, char *, s32);
+extern u8 func_08864348(char *, s32, f32);
+extern u8 func_08864408(f32, char *, s32);
 extern u16 func_088900C4(char *, s32);
 extern void func_09ACD390(UnkObj_A *, s32, Vec *, f32);
 extern void func_09B63D30(char *, UnkObj_A *, s32, s32, s32, s32, s32);
@@ -42,7 +42,7 @@ extern void func_09C8A430(UnkObj_A *, s32, s32, f32);
 extern void func_09D27928_em15(UnkObj_A *p, s32 frame, s32 id);
 extern void func_09D279B8_em15(UnkObj_A *p);
 
-static inline s32 frame_scaled(UnkObj_A *p, f32 t) {
+static inline u8 frame_scaled(UnkObj_A *p, f32 t) {
     if (p->unk4B0 != 1.0f) {
         t *= p->unk4B0;
     }
@@ -55,7 +55,7 @@ static inline s32 flag20(UnkObj_A *p) {
 
 static inline s32 window(UnkObj_A *p, f32 a, f32 b) {
     s32 r;
-    if ((u8)func_08864408(a, p->unk80, 0) && !(u8)func_08864408(b, p->unk80, 0)) {
+    if (func_08864408(a, p->unk80, 0) != 0 && func_08864408(b, p->unk80, 0) == 0) {
         r = 1;
     } else {
         r = 0;

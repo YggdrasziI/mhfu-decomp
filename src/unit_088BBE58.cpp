@@ -30,7 +30,7 @@ extern int memcpy(void *, void *, s32);
 extern void func_088C1430(char *);
 extern void func_08882B58(s32, s32, s32);
 extern int func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
-extern void func_088BA5BC(s32, s32, s16, s16);
+extern void func_088BA5BC(s32, s32, s32, s32);
 extern void func_088BA494(s32, s32, u16);
 extern void func_088BA2E0(s32, s32, s32, s32);
 extern s32 func_08882C90(s32, s32);

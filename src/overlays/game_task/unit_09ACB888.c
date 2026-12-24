@@ -6,9 +6,10 @@
 /* func_09ACB888_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
 typedef int s32;
+typedef unsigned char u8;
 typedef float f32;
 
-extern s32 func_08864348(char *, s32, f32);
+extern u8 func_08864348(char *, s32, f32);
 extern s32 func_09ACB940_game_task(char *, s32, s32, s32);
 
 s32 func_09ACB888_game_task(char *self, s32 n, s32 a, s32 b, s32 c) {

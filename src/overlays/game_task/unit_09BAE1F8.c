@@ -22,7 +22,7 @@ typedef struct Obj {
 } Obj;
 
 extern Unk089CC438 *D_089CC438;
-extern s32 func_088D6A1C(Obj *, u8);
+extern u8 func_088D6A1C(Obj *, u8);
 extern void func_09C60CA0(Obj *, s32, s32, s32, s32, f32);
 
 #pragma optimize_for_size off

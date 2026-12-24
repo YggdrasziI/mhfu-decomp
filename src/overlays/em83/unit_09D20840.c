@@ -13,7 +13,7 @@ typedef float f32;
 extern void func_09D1E958_em83(char *, u8, u8);
 extern void func_09AC5228(char *, s32, s32, s32);
 extern void func_08865E40(char *);
-extern s32 func_08864408(char *, s32, f32);
+extern u8 func_08864408(char *, s32, f32);
 extern void func_09ACF980(char *, char *, f32, f32);
 extern void func_09AC8CF8(char *, char *);
 extern u8 func_09AD9A10(char *p, s32 arg1, u8 flags);
@@ -43,7 +43,7 @@ void func_09D20840_em83(char *o, s32 kind) {
         }
         break;
     case 1:
-        if (func_08864408(o + 0x80, 0, 30.0f) != 0) {
+        if (func_08864408(o + 0x80, 0, 30.0f)) {
             func_09ACF980(o, p + 0x20, 0.0f, 0.0f);
             *(s32 *)(p + 0x24) = *(s32 *)(o + 0x1F4);
             *(s32 *)(p + 0x28) = 0;

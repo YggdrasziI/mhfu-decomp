@@ -97,9 +97,9 @@ static inline char *get_entry(char *base, s32 i) {
     return ((char **)(base + 0x1220))[i];
 }
 
-extern s32 func_08864408(char *, s32, f32);
+extern u8 func_08864408(char *, s32, f32);
 
-#define AT(t) (u8)func_08864408(e + 0x80, 0, t)
+#define AT(t) func_08864408(e + 0x80, 0, t)
 
 static inline s32 between(char *e, f32 a, f32 b) {
     if (AT(a) != 0 && AT(b) == 0) {
@@ -120,19 +120,19 @@ void func_09B8FC50_game_task(Obj *o) {
         break;
     case 0x1F:
         if (U16(e, 0x324) == 0x411) {
-            if (AT(214.0f)) {
+            if (AT(214.0f) != 0) {
                 o->b14 = 0;
-            } else if (AT(176.0f)) {
+            } else if (AT(176.0f) != 0) {
                 if (((C *)e)->v54() == 1) {
                     o->b14 = 0;
                 } else {
                     o->b26 = 0x17;
                 }
-            } else if (AT(148.0f)) {
+            } else if (AT(148.0f) != 0) {
                 o->b26 = 2;
-            } else if (AT(98.0f)) {
+            } else if (AT(98.0f) != 0) {
                 o->b26 = 3;
-            } else if (AT(52.0f)) {
+            } else if (AT(52.0f) != 0) {
                 o->b26 = 2;
             } else {
                 o->b26 = 3;

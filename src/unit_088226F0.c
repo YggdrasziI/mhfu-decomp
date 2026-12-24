@@ -26,7 +26,7 @@ extern s16 func_088DA398(s32, u8);
 extern u8 func_088D6A1C(s32, u8);
 extern void func_08890E38(char *, s8);
 extern char *func_0885151C(char *, u16);
-extern void func_08891474(char *, s32, s16, char *, ...);
+extern void func_08891474(char *, s16, s16, char *, ...);
 extern int sprintf(char *, char *, ...);
 extern int strcpy(char *, char *);
 extern void func_08891700(char *, s16, s16, char *, ...);

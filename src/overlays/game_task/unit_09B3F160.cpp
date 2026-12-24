@@ -93,7 +93,7 @@ void func_08812F90(char *arg0, s32 arg1, Obj *arg2);
 void func_09AC8DE0_game_task(Obj *o, s32 *q);
 void func_09AD37F8_game_task(Obj *o, s16 n);
 void func_09AD23D0_game_task(Obj *o);
-s32 func_08864348(f32, char *, s32);
+u8 func_08864348(f32, char *, s32);
 u8 func_0884FB38(char *, s32);
 void func_09B31A10_game_task(Obj *o, s32 a1, s32 a2);
 
@@ -180,20 +180,20 @@ void func_09B3F160_game_task(Obj *o) {
         func_09AD23D0_game_task(o);
         break;
     case 5:
-        if (func_08864348(92.0f, o->k080, 0) != 0) {
+        if (func_08864348(92.0f, o->k080, 0)) {
             o->state++;
             func_09AC5228_game_task(o, 0x58, 0x10, 0);
         }
         break;
     case 6:
-        if (func_08864348(177.0f, o->k080, 0) != 0) {
+        if (func_08864348(177.0f, o->k080, 0)) {
             o->state++;
             func_09AC5228_game_task(o, 0x3B, 0, 0);
             func_08812F90(D_089CBBE4, 5, o);
         }
         break;
     case 7:
-        if (func_08864348(130.0f, o->k080, 0) != 0) {
+        if (func_08864348(130.0f, o->k080, 0)) {
             o->w4B0 = 0;
             o->timer = 0x2E;
             o->state++;

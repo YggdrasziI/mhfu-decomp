@@ -13,7 +13,7 @@ typedef float f32;
 
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_08865E40(UnkObj_A *);
-extern s32 func_08864408(char *, s32, f32);
+extern u8 func_08864408(char *, s32, f32);
 extern void func_09ACF980_game_task(UnkObj_A *self, char *out, f32 dy, f32 dd);
 extern void func_09AC8CF8_game_task(UnkObj_A *o, char *ang);
 extern u8 func_09AD9A10_game_task(UnkObj_A *, s32, u8);

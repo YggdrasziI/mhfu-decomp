@@ -6,6 +6,7 @@
 /* func_09AB37A8_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
 typedef int s32;
+typedef unsigned char u8;
 typedef signed char s8;
 
 typedef struct Obj {
@@ -15,7 +16,7 @@ typedef struct Obj {
     s8 count;
 } Obj;
 
-extern void func_09AB38F0_game_task(Obj *p, s32 x);
+extern u8 func_09AB38F0_game_task(Obj *p, s32 x);
 
 s32 func_09AB37A8_game_task(Obj *p, s32 x) {
     s32 i;

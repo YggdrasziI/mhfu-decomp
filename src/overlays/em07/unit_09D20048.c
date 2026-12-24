@@ -4,7 +4,7 @@ typedef int s32;
 typedef float f32;
 
 extern void func_09AC5228(char *, s32, s32, s32);
-extern s32 func_08864348(char *, s32, f32);
+extern u8 func_08864348(char *, s32, f32);
 extern void func_09D21440_em07(char *);
 extern void func_09D1EC00_em07(char *);
 
@@ -19,7 +19,7 @@ void func_09D20048_em07(char *p) {
         func_09AC5228(p, 0xA, 0, 0);
         break;
     case 1:
-        if (func_08864348(p + 0x80, 0, 210.0f) != 0) {
+        if (func_08864348(p + 0x80, 0, 210.0f)) {
             if (*(u8 *)(p + 0x6DB) != 0) {
                 *(u8 *)q = 2;
             }

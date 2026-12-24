@@ -25,9 +25,9 @@ extern const struct { f32 v; char pad[12]; } D_09B08888_lobby_task[];
 extern const struct { f32 v; char pad[12]; } D_09B0888C_lobby_task[];
 extern const struct { f32 v; char pad[12]; } D_09B08890_lobby_task[];
 extern const struct { u16 v; char pad[14]; } D_09B08894_lobby_task[];
-extern s32 func_08864348(char *, s32, f32);
-extern s32 func_08864408(char *, s32, f32);
-extern void func_08865F24(char *, Vec *, s32);
+extern u8 func_08864348(char *, s32, f32);
+extern u8 func_08864408(char *, s32, f32);
+extern void func_08865F24(char *, Vec *, s16);
 extern f32 func_088526B4(char *);
 extern f32 func_088526F8(char *);
 extern u32 func_088900C4(char *, s32);
@@ -88,7 +88,7 @@ static inline void rot_y(Vec *v, f32 a) {
 
 static inline s32 window(char *p, f32 a, f32 b) {
     s32 r;
-    if ((u8)func_08864408(p + 0x80, 0, a) && !(u8)func_08864408(p + 0x80, 0, b)) {
+    if (func_08864408(p + 0x80, 0, a) != 0 && func_08864408(p + 0x80, 0, b) == 0) {
         r = 1;
     } else {
         r = 0;

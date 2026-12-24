@@ -24,7 +24,7 @@ extern RowF D_0893123C[];
 extern RowB D_08931240[];
 extern RowB D_08931241[];
 
-extern s32 func_08864408(char *, s32, f32);
+extern u8 func_08864408(char *, s32, f32);
 
 typedef struct { u16 v; u16 pad; } Row4;
 extern char *D_09C18FD0_game_task;
@@ -33,12 +33,12 @@ extern char *D_089CBBE4;
 extern void func_088D5C74(char *, s32, s32, s32);
 extern void func_09A6F4C0_game_task(char *, s32, s16, s16);
 extern void func_09A67910_game_task(char *, s32, s32, s32);
-extern s32 func_08864348(f32, char *, s32);
-extern s32 func_088D6A1C(char *, u8);
+extern u8 func_08864348(f32, char *, s32);
+extern u8 func_088D6A1C(char *, u8);
 extern void func_09CA8098(char *, s32);
 extern void func_088130C4(char *, s32, char *);
 extern u8 func_0884FA5C(char *, s32);
-extern s32 func_088D72A4(char *, u16, s16, s32);
+extern s32 func_088D72A4(char *, u16, s16, u8);
 extern void func_09B63710_game_task(char *, char *, s32, s32, s32, f32);
 extern void func_09A8B328_game_task(char *, u16, u16);
 extern void func_09BA4240_game_task(char *);
@@ -89,7 +89,7 @@ void func_09BA33A0_game_task(char *p, s32 a, s32 b) {
     case 1:
     default:
     case 2:
-        if (func_08864348(8.0f, p + 0x80, 1) != 0 && U8(p, 0x1D5) == 1) {
+        if (func_08864348(8.0f, p + 0x80, 1) && U8(p, 0x1D5) == 1) {
             U8(p, 0x1D5) += 1;
             if (is_cur(p) == 1) {
                 func_088130C4(D_089CBBE4, 1, p);
@@ -107,7 +107,7 @@ void func_09BA33A0_game_task(char *p, s32 a, s32 b) {
             S16(p, 0x320) = S32(p, 0x1F4);
             if (U8(p, 0x1D6) <= 0) {
                 U8(p, 0x1D6) += 1;
-                if ((u8)func_088D6A1C(p, 0xD9) == 0 || b == 1) {
+                if (func_088D6A1C(p, 0xD9) == 0 || b == 1) {
                     U8(p, 0x67C) -= 1;
                 }
                 if ((u8)func_0884FA5C((char *)D_089CC438, 1) == 0) {
@@ -121,7 +121,7 @@ void func_09BA33A0_game_task(char *p, s32 a, s32 b) {
                 U8(p, 0x644) = U8(p, 0x67C);
             }
         }
-        if (func_08864348(28.0f, p + 0x80, 0) != 0) {
+        if (func_08864348(28.0f, p + 0x80, 0)) {
             func_09CA8098(p, 2);
         }
         if (!(U16(p, 0xBC) & 1)) {

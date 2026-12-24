@@ -10,7 +10,7 @@ typedef unsigned short u16;
 typedef float f32;
 
 extern void func_088D5C74(char *, s32, s32, s32);
-extern s32 func_08864408(char *, s32, f32);
+extern u8 func_08864408(char *, s32, f32);
 void func_09A677F8_game_task(char *arg0, s32 arg1, s32 arg2, s32 arg3);
 
 void func_09A911F8_game_task(char *obj) {
@@ -25,7 +25,7 @@ void func_09A911F8_game_task(char *obj) {
         break;
     case 1:
         *(u8 *)(obj + 0x276) = 10;
-        if (func_08864408(obj + 0x80, 0, 28.0f) != 0) {
+        if (func_08864408(obj + 0x80, 0, 28.0f)) {
             *(f32 *)(obj + 0x204) -= 4.0f;
         }
         if (*(f32 *)(obj + 0x204) < *(f32 *)(obj + 0x2CC)) {

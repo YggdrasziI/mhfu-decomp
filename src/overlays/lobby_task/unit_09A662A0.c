@@ -43,7 +43,7 @@ extern void func_0883D66C(s32, s32);
 extern u8 func_09A7B100_lobby_task(s32, s32);
 extern void func_09A7B178_lobby_task(s32, s32);
 extern u16 func_0885ACA8(s32, s32, s16);
-extern s32 func_088DCEBC(s32, u8);
+extern s32 func_088DCEBC(s32, s32);
 extern void func_088D893C(s32);
 
 void func_09A662A0_lobby_task(Shop *arg0) {

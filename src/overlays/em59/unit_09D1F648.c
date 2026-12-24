@@ -21,7 +21,7 @@ typedef struct Mtx {
     f32 m[16];
 } __attribute__((aligned(16))) Mtx;
 
-extern s32 func_08864408(f32, char *, s32);
+extern u8 func_08864408(f32, char *, s32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09D1DFA8_em59(UnkObj_A *p);
 extern void func_09D1F810_em59(f32 *dst, f32 *src, f32 ang);

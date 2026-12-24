@@ -9,6 +9,7 @@
  * otherwise calls func_09C8A430(1.0, p, 0xB, 0). Offsets are raw. */
 
 typedef int s32;
+typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
 
@@ -18,7 +19,7 @@ typedef struct Vec {
 
 extern Unk089CC438 *D_089CC438;
 
-extern void func_08865F24(char *, Vec *, s32);
+extern void func_08865F24(char *, Vec *, s16);
 extern void func_09C8A430(float, char *, s32, s32);
 
 void func_09D26EA0_em14(char *p) {

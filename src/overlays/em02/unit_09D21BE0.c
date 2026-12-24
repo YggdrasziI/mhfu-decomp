@@ -29,7 +29,7 @@ typedef struct Obj {
 extern s8 *D_09D29F64_em02[];
 
 extern void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
-extern s32 func_08864348(Ent *e, s32 a1, f32 t);
+extern u8 func_08864348(Ent *e, s32 a1, f32 t);
 extern void func_09D1FA08_em02(Obj *p, s32 a);
 extern void func_09D1FA78_em02(Obj *p);
 
@@ -49,11 +49,11 @@ void func_09D21BE0_em02(Obj *p, s32 arg) {
     case 1:
         kind = (u8)arg;
         if (kind != 0) {
-            if (func_08864348(p->ent, 0, 80.0f) != 0 ||
-                func_08864348(p->ent, 0, 140.0f) != 0 ||
-                func_08864348(p->ent, 0, 200.0f) != 0 ||
-                func_08864348(p->ent, 0, 260.0f) != 0 ||
-                func_08864348(p->ent, 0, 320.0f) != 0) {
+            if (func_08864348(p->ent, 0, 80.0f) ||
+                func_08864348(p->ent, 0, 140.0f) ||
+                func_08864348(p->ent, 0, 200.0f) ||
+                func_08864348(p->ent, 0, 260.0f) ||
+                func_08864348(p->ent, 0, 320.0f)) {
                 func_09D1FA08_em02(p, D_09D29F64_em02[kind][p->step]);
                 p->step++;
             }

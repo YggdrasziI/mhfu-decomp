@@ -16,13 +16,13 @@ typedef struct Key {
 
 extern Key *D_09BF4568_game_task[];
 
-s32 func_09B32938_game_task(char *p) {
+u8 func_09B32938_game_task(char *p) {
     Key *k;
     char *s;
     f32 t;
     f32 v;
     s32 i;
-    s32 r;
+    u8 r;
 
     s = p + 0x790;
     k = D_09BF4568_game_task[*(u8 *)(p + 0x7DB)];

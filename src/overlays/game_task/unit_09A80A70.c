@@ -35,14 +35,14 @@ extern char *D_09C18FD0_game_task;
 extern char *D_08A631A0;
 
 extern void func_09A84CE0_game_task(char *, char *, s32, Vec *);
-extern u8 func_09A85200_game_task(char *, Vec *, s32, s32);
+extern u8 func_09A85200_game_task(char *, Vec *, s32, u8);
 extern void func_09A75930_game_task(char *p, s32 a, s32 b, s32 c);
 extern u8 func_09A87428_game_task(char *, char *);
 extern u8 func_09A83C78_game_task(char *, char *);
 extern u8 func_09A83E58_game_task(char *, char *);
 extern void func_09B667F0_game_task(char *, char *, s32);
 extern s32 func_088900C4(char *, s32);
-extern s32 func_08864348(float, char *, s32);
+extern u8 func_08864348(float, char *, s32);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -309,7 +309,7 @@ s32 func_09A80A70_game_task(char *self, u8 flag) {
         }
         break;
     case 6:
-        if (func_08864348(48.0f, self + 0x80, 0) != 0) {
+        if (func_08864348(48.0f, self + 0x80, 0)) {
             *p = 0;
             *(u8 *)(self + 0x120C) = 7;
         }

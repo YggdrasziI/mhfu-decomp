@@ -110,7 +110,7 @@ extern f32 func_088526F8(char *);
 extern u32 func_088900C4(char *, s32);
 extern s8 func_088DE060(char *, u8);
 extern Mtx *func_08865F68(char *, s32);
-extern void func_08865F24(char *, Vec *, s32);
+extern void func_08865F24(char *, Vec *, s16);
 extern s32 func_08897BD8(Vec *, Vec *, Vec *);
 extern void func_08852618(char *arg0, f32 t, char *k, f32 *out);
 extern void func_08852114(char *arg0, f32 t, char *k, Vec *out);

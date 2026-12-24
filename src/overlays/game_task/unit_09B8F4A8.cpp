@@ -29,7 +29,7 @@ extern f32 D_09C07240_game_task;
 extern F2 D_09C07248_game_task;
 extern f32 D_09C07250_game_task;
 extern s32 __ptmf_test(f32 *);
-extern s32 func_08864408(char *, s32, f32);
+extern u8 func_08864408(char *, s32, f32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {

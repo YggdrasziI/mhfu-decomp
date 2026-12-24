@@ -37,7 +37,7 @@ extern void func_08890DFC(char *, s16, s16);
 extern void func_088921FC(char *, s16, char *);
 extern char *func_0885151C(char *, u16);
 extern void func_088920A8(char *, s16, s16, char *, ...);
-extern void func_088915B0(char *, s16, s16, s32, char *, ...);
+extern void func_088915B0(char *, s16, s16, s8, char *, ...);
 
 void func_08830D3C(char *arg0) {
     char buf[8];

@@ -57,7 +57,7 @@ struct Obj {
 extern "C" {
 
 extern void func_09AC5228_game_task(char *, s32, s32, s32);
-extern s32 func_08864348(char *, s32, f32);
+extern u8 func_08864348(char *, s32, f32);
 
 void func_09B53BB0_game_task(char *self) {
     self[0x575] = 2;
@@ -74,7 +74,7 @@ void func_09B53BB0_game_task(char *self) {
         func_09AC5228_game_task(self, 0x44, 0, 0);
         break;
     case 1:
-        if (func_08864348(self + 0x80, 0, 220.0f) != 0) {
+        if (func_08864348(self + 0x80, 0, 220.0f)) {
             self[0x7E3] = 1;
             self[0x230] = 0;
         }

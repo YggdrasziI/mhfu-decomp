@@ -17,7 +17,7 @@ typedef float f32;
 
 extern Unk089CC438 *D_089CC438;
 
-void func_09CB1ED8_game_sub(void *owner, s32 kind, s32 b2A, f32 f3C, s32 b360);
+void func_09CB1ED8_game_sub(void *owner, u8 kind, s32 b2A, f32 f3C, s32 b360);
 
 void func_09CB23F0_game_sub(s32 a0, s32 a1, s32 a2)
 {

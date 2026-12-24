@@ -10,10 +10,11 @@
  */
 
 typedef int s32;
+typedef unsigned char u8;
 typedef unsigned short u16;
 
-s32 func_088534E8(s32 arg0, u16 c) {
-    s32 ret;
+u8 func_088534E8(s32 arg0, u16 c) {
+    u8 ret;
 
     ret = 0;
     switch (c) {

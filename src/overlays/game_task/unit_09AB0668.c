@@ -27,7 +27,7 @@ typedef struct Obj {
 } Obj;
 
 extern char *D_09D19760;
-extern s32 func_08865BAC(void *);
+extern u8 func_08865BAC(void *);
 extern Obj *func_09C32D08(char *, u8);
 extern void func_09C56ED8(Obj *);
 

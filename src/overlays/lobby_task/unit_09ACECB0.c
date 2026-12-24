@@ -146,7 +146,7 @@ extern s32 D_09A4F0C4;
 extern char *D_09B22D70_lobby_task;
 extern char *D_09CFB898;
 extern char *func_088DCEBC(s32, s32);
-extern s32 func_08864348(char *, s32, f32);
+extern u8 func_08864348(char *, s32, f32);
 extern void func_08865A64(char *, s32);
 extern void func_08865A9C(char *, s32);
 extern s32 func_09C1B698(char *, s32);
@@ -417,7 +417,7 @@ void func_09ACECB0_lobby_task(char *self) {
         }
         break;
     case 0x69:
-        if (func_08864348(self + 0x80, 0, 90.0f) != 0) {
+        if (func_08864348(self + 0x80, 0, 90.0f)) {
             if (*(u16 *)(obj + 0x3C) == 0x1C) {
                 func_09ABD108_lobby_task(self, 0x444, 4, 0, 0);
                 STEP(self) = 0x67;
@@ -580,7 +580,7 @@ void func_09ACECB0_lobby_task(char *self) {
     case 0xD2:
         break;
     case 0xD7:
-        if (func_08864348(self + 0x80, 0, 46.0f) != 0) {
+        if (func_08864348(self + 0x80, 0, 46.0f)) {
             func_09ABEBF0_lobby_task(self, *(s8 *)(self + 0x1D6));
             func_09ABE318_lobby_task(self);
         }

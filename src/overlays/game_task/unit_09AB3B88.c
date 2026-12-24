@@ -13,7 +13,7 @@ typedef int s32;
 extern char *D_089CC438;
 
 extern u8 *func_0884FC94(char *, u8);
-extern s32 func_08865BAC(char *);
+extern u8 func_08865BAC(char *);
 
 static inline char *get_entry(char *base, s32 i) {
     if (i < 0 || i >= 20) {

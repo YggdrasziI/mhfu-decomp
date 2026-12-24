@@ -47,7 +47,7 @@ struct Obj {
 extern "C" {
 void func_09ABAEF0(Obj *o);
 void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
-s32 func_08864408(f32, char *, s32);
+u8 func_08864408(f32, char *, s32);
 
 void func_09D2F848_em75(Obj *o) {
     u8 st;
@@ -64,14 +64,14 @@ void func_09D2F848_em75(Obj *o) {
         break;
     case 1:
         if (o->b1E8 == 0x4C || o->b1E8 == 0x58) {
-            if (func_08864408(94.0f, o->sub80, 0) != 0) {
-                if (func_08864408(208.0f, o->sub80, 0) == 0) {
+            if (func_08864408(94.0f, o->sub80, 0)) {
+                if (!func_08864408(208.0f, o->sub80, 0)) {
                     o->w1F4 -= (u16)(574.0f * o->f4B0);
                 }
             }
         } else {
-            if (func_08864408(52.0f, o->sub80, 0) != 0) {
-                if (func_08864408(122.0f, o->sub80, 0) == 0) {
+            if (func_08864408(52.0f, o->sub80, 0)) {
+                if (!func_08864408(122.0f, o->sub80, 0)) {
                     o->w1F4 -= (u16)(936.0f * o->f4B0);
                 }
             }

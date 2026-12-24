@@ -35,7 +35,7 @@ extern s32 D_09D19760;
 extern char *D_09B23A98_lobby_task;
 extern char *D_09B22D70_lobby_task;
 
-extern char *func_088DCEBC(s32, u8);
+extern char *func_088DCEBC(s32, s32);
 extern void func_08882C24(char *, s32, s32, s32);
 extern void func_08882B58(char *, s32, s32);
 extern void func_08882F58(char *, s32);

@@ -5,6 +5,7 @@
  * id at +0x324: each case triggers sound/effect calls at given frames. */
 #pragma optimize_for_size off
 typedef unsigned char u8;
+typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
@@ -17,10 +18,10 @@ extern char *D_089CC438;
 extern s32 D_09CFB898;
 extern char *D_09A4F060;
 extern f32 func_088526F8(char *);
-extern s32 func_08864348(char *, s32, f32);
-extern s32 func_08864408(char *, s32, f32);
-extern s32 func_08865BAC(char *);
-extern void func_08865F24(char *, Vec *, s32);
+extern u8 func_08864348(char *, s32, f32);
+extern u8 func_08864408(char *, s32, f32);
+extern u8 func_08865BAC(char *);
+extern void func_08865F24(char *, Vec *, s16);
 extern void func_088C5B74(char *, s32, char *, s32, Vec *, s32);
 extern s32 func_09C1C108(s32);
 extern void func_09C670A8(Vec *, s32, s32, f32, Vec *);
@@ -56,17 +57,17 @@ void func_09AD4640_lobby_task(char *p) {
         if (func_09C1C108(D_09CFB898) == 6) {
             break;
         }
-        if ((u8)AT(p, 32.0f) || (u8)AT(p, 92.0f)) {
+        if (AT(p, 32.0f) != 0 || AT(p, 92.0f) != 0) {
             func_08865F24(p, &v, 9);
             v.y = *(f32 *)(p + 0x2CC);
-            if ((u8)func_08865BAC(p)) {
+            if (func_08865BAC(p) != 0) {
                 func_09C6F4B8(&v, 20, 1.5f);
             }
         }
-        if ((u8)AT(p, 146.0f) || (u8)AT(p, 174.0f) || (u8)AT(p, 208.0f)) {
+        if (AT(p, 146.0f) != 0 || AT(p, 174.0f) != 0 || AT(p, 208.0f) != 0) {
             func_08865F24(p, &v, 9);
             v.y = *(f32 *)(p + 0x2CC);
-            if ((u8)func_08865BAC(p)) {
+            if (func_08865BAC(p) != 0) {
                 func_09C6F4B8(&v, 4, 1.0f);
             }
         }

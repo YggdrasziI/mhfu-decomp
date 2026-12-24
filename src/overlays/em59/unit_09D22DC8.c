@@ -11,7 +11,7 @@ typedef float f32;
 
 extern void func_09ABAEF0(char *);
 extern void func_09AC5228(char *, s32, s32, s32);
-extern s32 func_08864408(f32, char *, s32);
+extern u8 func_08864408(f32, char *, s32);
 extern void func_09D1DFA8_em59(char *);
 
 static inline s32 in_frames(char *p, f32 lo, f32 hi) {

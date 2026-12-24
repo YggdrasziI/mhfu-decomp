@@ -39,7 +39,7 @@ typedef struct Obj {
 extern void func_088D5C74(Obj *, s32, s32, s32);
 extern void func_08865CEC(Obj *, s16);
 extern void func_09A6F4C0_game_task(Obj *, s32, s16, s16);
-extern s32 func_08864408(float, char *, s32);
+extern u8 func_08864408(float, char *, s32);
 extern void func_09A677F8_game_task(Obj *, s32, s32, s32);
 extern void func_09C6EF18(Obj *, s32, s32);
 

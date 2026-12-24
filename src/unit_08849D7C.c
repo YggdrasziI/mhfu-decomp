@@ -44,10 +44,10 @@ extern char D_0893B64C[];
 extern char D_0893B780[];
 
 extern char *func_09A63198(s32, u16);
-extern void func_088915B0(char *, s16, s16, s32, char *, ...);
+extern void func_088915B0(char *, s16, s16, s8, char *, ...);
 extern u8 func_0884FA5C(char *, s32);
 extern void func_08890E38(char *, s8);
-extern void func_0881A8F8(char *, s16, s16, u8);
+extern void func_0881A8F8(char *, s16, s32, u8);
 extern char *func_0885151C(char *, u16);
 extern char *func_08851528(char *, s32);
 extern void func_08891474(char *, s16, s16, char *, ...);

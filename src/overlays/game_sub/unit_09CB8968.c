@@ -42,7 +42,7 @@ typedef struct Obj {
     u8 frame;
 } Obj;
 
-extern s32 func_08865BAC(void *);
+extern u8 func_08865BAC(void *);
 extern Mtx *func_08865F68(char *, s32);
 extern u8 func_09BB6ED8(char *, s32);
 extern f32 func_09CB8B40_game_sub(f32);

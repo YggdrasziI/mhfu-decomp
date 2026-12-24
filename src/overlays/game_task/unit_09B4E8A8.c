@@ -18,7 +18,7 @@ void func_09AD9860_game_task(UnkObj_A *s, f32 a, f32 b, u16 flags);
 u8 func_09AD9A10_game_task(UnkObj_A *, s32, u8);
 void func_09B4E4C8_game_task(UnkObj_A *o, u8 k);
 void func_09B4E768_game_task(UnkObj_A *o);
-s32 func_09B4E2F0_game_task(UnkObj_A *o);
+s16 func_09B4E2F0_game_task(UnkObj_A *o);
 void func_08865E40(UnkObj_A *);
 
 void func_09B4E8A8_game_task(UnkObj_A *o, s16 arg1) {

@@ -12,7 +12,7 @@ typedef int s32;
 typedef float f32;
 
 extern char *D_09C18FD0;
-extern s32 func_08864408(f32, char *, s32);
+extern u8 func_08864408(f32, char *, s32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09B66588(char *, UnkObj_A *, s32);
 extern void func_09D1E850_em83(UnkObj_A *, s32);
@@ -20,7 +20,7 @@ extern void func_09D1E958_em83(UnkObj_A *, u8, u8);
 
 static inline s32 window(UnkObj_A *p, f32 a, f32 b) {
     s32 r;
-    if ((u8)func_08864408(a, p->unk80, 0) && !(u8)func_08864408(b, p->unk80, 0)) {
+    if (func_08864408(a, p->unk80, 0) != 0 && func_08864408(b, p->unk80, 0) == 0) {
         r = 1;
     } else {
         r = 0;

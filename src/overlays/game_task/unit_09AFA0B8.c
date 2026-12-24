@@ -30,7 +30,7 @@ extern u8 D_089B5440[][6];
 extern char D_09C12330_game_task[];
 extern char D_09C12430_game_task[];
 
-extern char *func_088DCEBC(s32, u8);
+extern char *func_088DCEBC(s32, s32);
 extern u8 func_0884FA5C(char *, s32);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern char *func_09A63198_game_task(s32, u16);
@@ -42,10 +42,10 @@ extern s32 func_0883095C(char *, char *, s32, s32, s32);
 extern u8 func_09A702C8_game_task(char *);
 extern Ent *func_09AFBF28_game_task(char *);
 extern s32 func_088568AC(char *, u16);
-extern s32 func_088D6A54(char *, u8);
+extern u8 func_088D6A54(char *, u8);
 extern u16 func_088900C4(char *, s32);
 extern s16 func_088569F8(char *, u16);
-extern s32 func_088D72A4(char *, u16, s16, s32);
+extern s32 func_088D72A4(char *, u16, s16, u8);
 extern u8 func_08830728(char *, s8, s16, s32);
 extern s32 func_09AFC028_game_task(char *);
 extern void func_09AC8630_game_task(char *, s32, s32);
@@ -110,7 +110,7 @@ s32 func_09AFA0B8_game_task(char *self) {
                 while (e->id != 0xFFFF) {
                     if (func_088568AC((char *)D_089CC438, e->id) > 0) {
                         *(u16 *)(self + 0x7D2) = e->id;
-                        if (func_088D6A54(obj, 3) != 0) {
+                        if (func_088D6A54(obj, 3)) {
                             *(u16 *)(self + 0x7D0) = e->rare;
                         } else if (func_088900C4(D_08A631A0, 1) % 100 >= 20) {
                             *(u16 *)(self + 0x7D0) = e->alt;

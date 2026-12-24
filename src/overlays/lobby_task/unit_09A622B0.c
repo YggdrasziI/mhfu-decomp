@@ -46,7 +46,7 @@ extern s32 D_09B22D70_lobby_task;
 extern char D_09B02C48_lobby_task[];
 
 extern int sprintf(char *, char *, ...);
-extern void func_0882FA24(Box *, char *, char *, s32, s32);
+extern void func_0882FA24(Box *, char *, char *, s16, s16);
 extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
 extern void func_08890E38(char *, s8);
 extern void func_08891474(char *, s16, s16, char *, ...);

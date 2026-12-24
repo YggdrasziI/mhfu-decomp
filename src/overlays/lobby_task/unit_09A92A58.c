@@ -45,7 +45,7 @@ extern u8 func_09A91E08_lobby_task(Menu *, u16);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_09A92EF8_lobby_task(Menu *);
 extern u8 func_09A91D68_lobby_task(Menu *, u16);
-extern void func_0881C098(char *, s8 *, u16, u8);
+extern void func_0881C098(char *, s8 *, s32, u8);
 
 s32 func_09A92A58_lobby_task(Menu *o) {
     u16 pad = func_0884FB6C(D_089CC438);

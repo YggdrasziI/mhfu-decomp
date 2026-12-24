@@ -32,7 +32,7 @@ extern char D_09B05068_lobby_task[];
 extern char D_09B0AFA8_lobby_task[];
 
 extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
-extern void func_0882FA24(Box *, char *, char *, s32, s32);
+extern void func_0882FA24(Box *, char *, char *, s16, s16);
 extern void func_09AE6698_lobby_task(char *, s32);
 
 void func_09AE65F0_lobby_task(char *self, s32 dim) {

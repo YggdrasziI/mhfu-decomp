@@ -193,13 +193,13 @@ extern char *D_09D19760;
 
 extern f32 func_088526B4(char *);
 extern f32 func_088526F8(char *);
-extern s32 func_08864348(char *, s32, f32);
-extern s32 func_08864408(char *, s32, f32);
+extern u8 func_08864348(char *, s32, f32);
+extern u8 func_08864408(char *, s32, f32);
 extern void func_08865A64(char *, s32);
 extern void func_08865A9C(char *, s32);
-extern void func_08865F24(char *, Vec *, s32);
+extern void func_08865F24(char *, Vec *, s16);
 extern u32 func_088900C4(char *, s32);
-extern char *func_088DCEBC(s32, u8);
+extern char *func_088DCEBC(s32, s32);
 extern u8 func_09A9F6B0_lobby_task(char *, char *);
 extern void func_09ABD108_lobby_task(char *, s32, s32, s32, s32);
 extern void func_09ABD3B8_lobby_task(char *, s32, u16);
@@ -258,7 +258,7 @@ static inline void vec_rot_y(Vec *v, f32 a) {
 }
 
 static inline u8 in_range(char *p, f32 a, f32 b) {
-    if ((u8)func_08864408(p + 0x80, 0, a) && !(u8)func_08864408(p + 0x80, 0, b)) {
+    if (func_08864408(p + 0x80, 0, a) != 0 && func_08864408(p + 0x80, 0, b) == 0) {
         return 1;
     }
     return 0;

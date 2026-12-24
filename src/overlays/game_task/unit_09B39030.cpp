@@ -39,8 +39,8 @@ extern char *D_09C18FD0_game_task;
 u8 func_09B31D00_game_task(Obj *o);
 void func_09B31A10_game_task(Obj *o, s32 a1, s32 a2);
 void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
-s32 func_08864408(f32, char *, s32);
-s32 func_08864348(f32, char *, s32);
+u8 func_08864408(f32, char *, s32);
+u8 func_08864348(f32, char *, s32);
 void func_09B653C8_game_task(char *, Obj *, s32);
 void func_09B63C58_game_task(void *, Obj *, char *, s32);
 void func_09B658B8_game_task(char *, void *, s32, s32, s32, s32);
@@ -63,8 +63,8 @@ void func_09B39030_game_task(Obj *o, s32 flag) {
         }
         {
             bool b;
-            if ((u8)func_08864408(170.0f, o->sub80, 0) &&
-                !(u8)func_08864408(180.0f, o->sub80, 0)) {
+            if (func_08864408(170.0f, o->sub80, 0) != 0 &&
+                func_08864408(180.0f, o->sub80, 0) == 0) {
                 b = 1;
             } else {
                 b = 0;

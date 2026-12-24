@@ -54,7 +54,7 @@ typedef struct Obj {
     s16 hC4;
 } Obj;
 
-extern void func_08865F24(char *, Vec *, s32);
+extern void func_08865F24(char *, Vec *, s16);
 
 void func_09B87180_game_task(Obj *o, char *e) {
     Vec a;

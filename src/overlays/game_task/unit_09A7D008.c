@@ -40,7 +40,7 @@ static inline void rot_yp(Vec *v, f32 a) {
     }
 }
 
-extern s32 func_08864348(float, char *, s32);
+extern u8 func_08864348(float, char *, s32);
 extern s32 func_08865DD4(char *, s16);
 extern void func_09A75930_game_task(char *p, s32 a, s32 b, s32 c);
 extern void func_09A77750_game_task(char *p, u8 a);
@@ -53,7 +53,7 @@ void func_09A7D008_game_task(char *o)
         *(u8 *)(o + 0x120C) = 1;
         break;
     case 1:
-        if (func_08864348(5.0f, o + 0x80, 0) == 0) return;
+        if (!func_08864348(5.0f, o + 0x80, 0)) return;
         *(s16 *)(o + 0x15FC) = 0x32;
         *(f32 *)(o + 0x240) = 0.0f;
         *(f32 *)(o + 0x244) = 18.0f;

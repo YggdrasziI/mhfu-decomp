@@ -25,7 +25,7 @@ extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C7C;
 
 extern void func_08813024(char *, s32, UnkObj_A *, s8);
-extern s32 func_08864348(char *, s32, f32);
+extern u8 func_08864348(char *, s32, f32);
 extern void func_08869564(s32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09D1B788_em58(UnkObj_A *p);
@@ -47,7 +47,7 @@ void func_09D1DB28_em58(UnkObj_A *p, s32 kind) {
         break;
     case 1:
         func_09D212C0_em58(p);
-        if (func_08864348(p->unk80, 0, 170.0f) != 0) {
+        if (func_08864348(p->unk80, 0, 170.0f)) {
             if (kind == 0) {
                 func_08813024(D_089CBBE4, 2, p, 2);
             } else if (kind == 1) {

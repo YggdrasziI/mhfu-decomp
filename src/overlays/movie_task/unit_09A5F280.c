@@ -10,6 +10,7 @@
 #include "unk_game.h"
 
 typedef int s32;
+typedef unsigned short u16;
 typedef unsigned int u32;
 typedef signed char s8;
 typedef unsigned char u8;
@@ -32,8 +33,8 @@ extern s32 __ptmf_test(f32 *);
 extern s32 sceKernelSetEventFlag(s32, u32);
 extern void func_08890144(char *, s32, s32);
 extern s32 func_088901E0(char *, s32);
-extern void func_088901F8(char *, s32, s32);
-extern u8 func_08890284(char *, s32, s32);
+extern void func_088901F8(char *, u16, s32);
+extern u8 func_08890284(char *, u16, s32);
 extern void func_09C1A248(char *, s32);
 extern void func_09C1A2D0(char *);
 extern void func_09C1A308(char *, s32);

@@ -12,12 +12,12 @@ typedef unsigned short u16;
 extern char *D_089CC438;
 extern char *D_09C18FD0_game_task;
 
-extern s32 func_088D6A54(char *, u8);
+extern u8 func_088D6A54(char *, u8);
 extern void func_09B63210_game_task(char *, char *, s32, s32);
 extern void func_09C6BCC8(char *, u8, s32);
 extern void func_09AA97D8_game_task(char *);
 extern u8 func_0884FA5C(char *, s32);
-extern s32 func_088D72A4(char *, u16, s16, s32);
+extern s32 func_088D72A4(char *, u16, s16, u8);
 
 void func_09AA95D0_game_task(char *p) {
     switch (*(u16 *)(p + 0x694)) {
@@ -25,7 +25,7 @@ void func_09AA95D0_game_task(char *p) {
         func_09B63210_game_task(D_09C18FD0_game_task, p, 0x16, 0);
         break;
     case 0x54:
-        if (func_088D6A54(p, 8) != 0) {
+        if (func_088D6A54(p, 8)) {
             func_09B63210_game_task(D_09C18FD0_game_task, p, 0x10, 0);
         } else {
             func_09B63210_game_task(D_09C18FD0_game_task, p, 4, 0);
@@ -35,7 +35,7 @@ void func_09AA95D0_game_task(char *p) {
         func_09B63210_game_task(D_09C18FD0_game_task, p, 0x10, 0);
         break;
     case 0x58:
-        if (func_088D6A54(p, 8) != 0) {
+        if (func_088D6A54(p, 8)) {
             func_09B63210_game_task(D_09C18FD0_game_task, p, 0x18, 0);
         } else {
             func_09B63210_game_task(D_09C18FD0_game_task, p, 0x14, 0);

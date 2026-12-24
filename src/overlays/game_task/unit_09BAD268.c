@@ -33,8 +33,8 @@ typedef struct Obj {
 } Obj;
 
 extern char *D_09C18FD0_game_task;
-extern s32 func_08864348(f32, char *, s32);
-extern s32 func_08864408(f32, char *, s32);
+extern u8 func_08864348(f32, char *, s32);
+extern u8 func_08864408(f32, char *, s32);
 extern void func_08865CEC(Obj *, s16);
 extern void func_088D5C74(Obj *, s32, s32, s32);
 extern void func_09A677F8_game_task(Obj *, s32, s32, s32);
@@ -49,7 +49,7 @@ extern void func_09CB1C58(Obj *, s32, f32);
 
 /* the frame is past `from` and not yet past `to` */
 static inline s32 in_window(Obj *p, f32 from, f32 to) {
-    if ((u8)func_08864408(from, p->ent, 0) && !(u8)func_08864408(to, p->ent, 0)) {
+    if (func_08864408(from, p->ent, 0) != 0 && func_08864408(to, p->ent, 0) == 0) {
         return 1;
     }
     return 0;
@@ -109,22 +109,22 @@ void func_09BAD268_game_task(Obj *p, s32 mode) {
             func_09A677F8_game_task(p, 0, 4, 0);
             return;
         }
-        if ((u8)func_08864348(14.0f, p->ent, 0)) {
+        if (func_08864348(14.0f, p->ent, 0) != 0) {
             func_09C5F6E0(p, 6, 6, 0);
         }
-        if ((u8)func_08864348(34.0f, p->ent, 0)) {
+        if (func_08864348(34.0f, p->ent, 0) != 0) {
             func_09C5F6E0(p, 6, 6, 0);
         }
-        if ((u8)func_08864348(84.0f, p->ent, 0)) {
+        if (func_08864348(84.0f, p->ent, 0) != 0) {
             func_09C5F6E0(p, 8, 6, 0);
         }
-        if ((u8)func_08864348(34.0f, p->ent, 0)) {
+        if (func_08864348(34.0f, p->ent, 0) != 0) {
             if (p->step != 1) {
                 p->step = 1;
                 func_09B62E48_game_task(D_09C18FD0_game_task, p, 0x4D, 0);
             }
         }
-        if ((u8)func_08864348(88.0f, p->ent, 0)) {
+        if (func_08864348(88.0f, p->ent, 0) != 0) {
             if (p->step != 2) {
                 p->step = 2;
                 func_09B62E48_game_task(D_09C18FD0_game_task, p, 0x50, 0);
@@ -136,7 +136,7 @@ void func_09BAD268_game_task(Obj *p, s32 mode) {
                 p->next = func_09BAD8E8_game_task(p, 8, p->next, 1);
             }
         }
-        if ((u8)func_08864408(110.0f, p->ent, 0) && p->next != 0xFF) {
+        if (func_08864408(110.0f, p->ent, 0) != 0 && p->next != 0xFF) {
             func_09BAD8E8_game_task(p, 8, p->next, 0);
             return;
         }

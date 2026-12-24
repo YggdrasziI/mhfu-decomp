@@ -20,7 +20,7 @@ extern char D_09C0BC18_game_task[];
 extern char D_09C0BC28_game_task[];
 extern u8 D_09C0BC38_game_task[][4];
 extern int sprintf(char *, char *, ...);
-extern char *func_09A63198_game_task(s32, u16);
+extern char *func_09A63198_game_task(s32, s32);
 extern u8 func_08830850(char *, char *);
 
 void func_09BB0B50_game_task(char *o, u8 id) {

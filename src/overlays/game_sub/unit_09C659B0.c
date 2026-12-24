@@ -11,7 +11,7 @@ typedef unsigned int u32;
 
 extern s32 D_089CBFFC;
 extern s32 func_0884CBD8(s32, s32, char *, char *, s32);
-extern s32 func_08865BAC(void *);
+extern u8 func_08865BAC(void *);
 
 void func_09C659B0_game_sub(char *a0) {
     char *obj;

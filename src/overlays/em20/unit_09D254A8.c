@@ -14,7 +14,7 @@ extern char *D_089CBBEC;
 extern u16 D_09D32600_em20[];
 
 extern s32 func_0886A30C(char *, s32);
-extern s32 func_088D6A1C(char *, u8);
+extern u8 func_088D6A1C(char *, u8);
 extern char *func_08856884(char *, s32);
 extern char *func_0885C580(char *, s32);
 extern s16 func_088D72A4(char *, u16, s16, u8);

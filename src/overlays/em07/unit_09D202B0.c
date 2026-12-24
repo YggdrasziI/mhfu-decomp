@@ -8,7 +8,7 @@ typedef float f32;
 
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09ABAEF0(UnkObj_A *);
-extern s32 func_08864408(char *, s32, f32);
+extern u8 func_08864408(char *, s32, f32);
 extern void func_09D1EC00_em07(UnkObj_A *self);
 
 static inline s32 is_set(char *p) {
@@ -27,7 +27,7 @@ void func_09D202B0_em07(UnkObj_A *p) {
         func_09ABAEF0(p);
         break;
     case 1:
-        if (func_08864408(p->unk80, 0, 28.0f) != 0) {
+        if (func_08864408(p->unk80, 0, 28.0f)) {
             p->unk1D5 += 1;
             func_09AC5228(p, 0x3C, 0, 0);
         }

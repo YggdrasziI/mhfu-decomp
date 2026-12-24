@@ -31,7 +31,7 @@ void func_09ACD3F0_game_task(char *p, s32 a1);
 void func_09AD8778_game_task(char *p, u8 a1);
 void func_09B049F0_game_task(char *p);
 u8 func_08864408(f32, char *, s32);
-s32 func_08864348(f32, char *, s32);
+u8 func_08864348(f32, char *, s32);
 
 static inline void rot_yp(Vec *v, f32 a) {
     f32 *pa = &a;
@@ -75,7 +75,7 @@ void func_09B020C8_game_task(char *b) {
             *(f32 *)(b + 0x200) = *(f32 *)(b + 0x200) + v.x;
             *(f32 *)(b + 0x208) = *(f32 *)(b + 0x208) + v.z;
         }
-        if (func_08864348(30.0f, b + 0x80, 0) != 0) {
+        if (func_08864348(30.0f, b + 0x80, 0)) {
             *(u8 *)(b + 0x1D5) = *(u8 *)(b + 0x1D5) + 1;
             func_09AC5228_game_task(b, 0x45, 0, 0);
         }

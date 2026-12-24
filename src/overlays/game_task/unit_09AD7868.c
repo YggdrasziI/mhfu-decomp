@@ -41,7 +41,7 @@ extern s32 D_08A62D8C;
 extern s32 D_09A4F0C4;
 extern Row D_09CD8FB0[];
 extern char *func_088DCEBC(s32, s32);
-extern s32 func_088D6A54(char *, u8);
+extern u8 func_088D6A54(char *, u8);
 extern u16 func_088900C4(char *, s32);
 extern s32 func_0886CC24(void *, Ent *, float *);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);

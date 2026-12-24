@@ -61,7 +61,7 @@ extern char D_09B0DFC0_lobby_task[];
 extern char D_09B0E018_lobby_task[];
 
 extern f32 func_088526B4(char *);
-extern void func_08865F24(char *, Vec *, s32);
+extern void func_08865F24(char *, Vec *, s16);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;

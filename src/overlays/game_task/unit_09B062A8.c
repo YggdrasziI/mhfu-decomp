@@ -12,7 +12,7 @@ typedef unsigned short u16;
 
 extern s32 D_08A62D8C;
 
-extern s32 func_08865BAC(void *);
+extern u8 func_08865BAC(void *);
 extern s32 func_0888080C(s32 arg0, u16 arg1, s32 arg2);
 extern s32 func_09ACBBA8_game_task(UnkObj_A *p, s32 x, s32 id, s32 arg3);
 extern s32 func_09B05678_game_task(UnkObj_A *p, s32 x, s32 y, s32 k);

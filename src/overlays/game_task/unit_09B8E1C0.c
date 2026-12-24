@@ -23,7 +23,7 @@ extern f32 D_09C06010_game_task[];
 extern f32 D_09C06020_game_task[];
 extern f32 D_09C06030_game_task[];
 extern u8 D_09C060A0_game_task[];
-extern s32 func_088D6A54(char *, u8);
+extern u8 func_088D6A54(char *, u8);
 extern void func_09B67BF8_game_task(char *, u8, u8);
 
 void func_09B8E1C0_game_task(char *o) {

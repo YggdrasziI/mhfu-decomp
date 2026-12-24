@@ -9,6 +9,7 @@
  * at D_09D19760_game_sub + 0x19030 (count at +0x19034). */
 
 typedef int s32;
+typedef short s16;
 typedef unsigned char u8;
 typedef float f32;
 
@@ -18,10 +19,10 @@ typedef float f32;
 extern char *D_09D19760_game_sub;
 extern f32 D_09CE8FE8_game_sub[];
 extern UnkRec1D0_A D_09BB89B0[];
-extern s32 func_08865BAC(void *);
+extern u8 func_08865BAC(void *);
 extern char *func_09C647B8_game_sub(char *, s32, s32);
 extern void func_09C56ED8_game_sub(char *);
-extern void func_08865F24(char *, char *, s32);
+extern void func_08865F24(char *, char *, s16);
 extern void func_09C60CA0_game_sub(char *, s32, s32, s32, s32, f32);
 
 void func_09C60F18_game_sub(char *p, s32 a, s32 b) {

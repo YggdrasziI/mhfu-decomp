@@ -13,7 +13,7 @@ typedef int s32;
 
 extern Unk089CC438 *D_089CC438;
 
-s32 func_088D6A1C(char *arg0, u8 arg1) {
+u8 func_088D6A1C(char *arg0, u8 arg1) {
     s32 i;
 
     i = 0;
@@ -26,7 +26,7 @@ s32 func_088D6A1C(char *arg0, u8 arg1) {
     return 0;
 }
 
-s32 func_088D6A54(char *arg0, u8 arg1) {
+u8 func_088D6A54(char *arg0, u8 arg1) {
     u8 *p;
     s32 i;
 

@@ -17,7 +17,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern s32 func_08864408(float, char *, s32);
+extern u8 func_08864408(float, char *, s32);
 extern void func_09AC5228_game_task(char *, s32, s32, s32);
 
 static inline void vec_rot_y(Vec *v, f32 ang) {

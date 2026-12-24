@@ -4,7 +4,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-extern s32 func_08864408(char *, s32, f32);
+extern u8 func_08864408(char *, s32, f32);
 
 s32 func_09D1F928_em14(char *p)
 {

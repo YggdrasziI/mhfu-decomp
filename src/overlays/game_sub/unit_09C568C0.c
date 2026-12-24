@@ -6,13 +6,13 @@
 typedef signed int s32;
 typedef unsigned char u8;
 
-extern s32 func_08865BAC(char *);
-extern s32 func_08864348(float, char *, s32);
+extern u8 func_08865BAC(char *);
+extern u8 func_08864348(float, char *, s32);
 extern s32 func_09C56938_game_sub(char *, s32);
 
 s32 func_09C568C0_game_sub(char *arg0, s32 arg1, s32 arg2) {
-    if ((u8)func_08865BAC(arg0) == 1) {
-        if (func_08864348((float)arg1, arg0 + 0x80, 0) != 0) {
+    if (func_08865BAC(arg0) == 1) {
+        if (func_08864348((float)arg1, arg0 + 0x80, 0)) {
             func_09C56938_game_sub(arg0, arg2);
         }
     }

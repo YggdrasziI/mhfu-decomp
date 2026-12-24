@@ -8,7 +8,7 @@ typedef unsigned short u16;
 typedef float f32;
 
 extern char *D_09C18FD0_game_task;
-extern s32 func_088D6A1C(char *, u8);
+extern u8 func_088D6A1C(char *, u8);
 
 static inline u8 flag_800(char *o) {
     return (*(u32 *)(o + 0x111C) & 0x800) != 0;

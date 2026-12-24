@@ -29,8 +29,8 @@ extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern s8 D_089A77BC[];
 extern u16 func_088900C4(char *, s32);
-extern s32 func_088D6A54(char *, u8);
-extern u16 func_088D72A4(char *, u16, s16, s32);
+extern u8 func_088D6A54(char *, u8);
+extern u16 func_088D72A4(char *, u16, s16, u8);
 extern u8 func_08830728(char *, s8, s16, s16);
 
 static inline u8 is_local(char *p) {

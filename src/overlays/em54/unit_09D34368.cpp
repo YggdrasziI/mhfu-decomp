@@ -56,8 +56,8 @@ extern Vec D_09D439D0_em54;
 extern Vec D_09D439E0_em54;
 extern Vec D_09D439F0_em54;
 
-extern s32 func_08864348(f32, char *, s32);
-extern void func_08865F24(char *, Vec *, s32);
+extern u8 func_08864348(f32, char *, s32);
+extern void func_08865F24(char *, Vec *, s16);
 extern s32 func_08897BD8(Vec *, Vec *, Vec *);
 extern u32 func_088900C4(char *, s32);
 extern s32 func_09CAE3D0(s32, s32, s32, s32, s32, Vec *, Vec *, Vec *, char *, char *);

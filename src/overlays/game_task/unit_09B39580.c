@@ -7,6 +7,7 @@
 #pragma optimize_for_size off
 
 typedef int s32;
+typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
@@ -58,12 +59,12 @@ extern char *D_09C18FD0_game_task;
 extern u8 func_09B31CC8_game_task(char *);
 extern void func_09B31A10_game_task(char *, s32, s32);
 extern void func_09AC5228_game_task(char *, s32, s32, s32);
-extern s32 func_08864348(float, char *, s32);
+extern u8 func_08864348(float, char *, s32);
 extern void func_09C9BAF0(char *p, s32 b, f32 f);
 extern void func_09B653C8_game_task(char *, char *, s32);
-extern s32 func_08865BAC(char *);
+extern u8 func_08865BAC(char *);
 extern Mtx *func_08865F68(char *, s32);
-extern void func_08865F24(char *, Vec *, s32);
+extern void func_08865F24(char *, Vec *, s16);
 
 #define B(o) (*(u8 *)(p + (o)))
 #define H(o) (*(u16 *)(p + (o)))

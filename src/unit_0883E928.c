@@ -29,7 +29,7 @@ extern void func_0881C098(char *, char *, u16, u8);
 extern s16 func_08826734(char *, s32);
 extern void func_0881C520(char *, u16, u16);
 extern s32 func_088D839C(char *, s16);
-extern s32 func_088D72A4(char *, u16, s16, s32);
+extern s32 func_088D72A4(char *, u16, s16, u8);
 extern void func_088D8900(char *);
 extern void func_09A7B178(s32, s32);
 extern u16 func_08853ABC(char *, u16, u16, u16);

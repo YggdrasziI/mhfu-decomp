@@ -51,14 +51,14 @@ struct Obj {
 
 extern "C" {
 
-extern s32 func_08864408(f32, char *, s32);
+extern u8 func_08864408(f32, char *, s32);
 extern void func_09A6F4C0_game_task(Obj *, s32, s16, s16);
 extern void func_088D5C74(Obj *, s32, s32, s32);
 extern void func_09A677F8_game_task(Obj *, s32, s32, s32);
 
 static inline s32 in_frames(Obj *o, f32 lo, f32 hi) {
     s32 r;
-    if ((u8)func_08864408(lo, o->anim, 0) != 0 && (u8)func_08864408(hi, o->anim, 0) == 0) {
+    if (func_08864408(lo, o->anim, 0) != 0 && func_08864408(hi, o->anim, 0) == 0) {
         r = 1;
     } else {
         r = 0;
@@ -77,7 +77,7 @@ void func_09BA5FE0_game_task(Obj *o) {
     case 1:
     default:
         if (o->b1D6 != 0) {
-            if ((u8)func_08864408(32.0f, o->anim, 0)) {
+            if (func_08864408(32.0f, o->anim, 0) != 0) {
                 o->vfunc_6C(1, 0x12, 0xC);
             }
         } else if ((u8)in_frames(o, 2.0f, 60.0f) && o->b1D6 == 0 && (s32)((o->w614 & 1) != 0) == 0) {

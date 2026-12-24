@@ -10,7 +10,7 @@ typedef short s16;
 typedef int s32;
 typedef float f32;
 
-extern s32 func_08864348(char *, s32, f32);
+extern u8 func_08864348(char *, s32, f32);
 extern void func_09A75930_game_task(char *p, s32 a, s32 b, s32 c);
 extern void func_09A77750_game_task(char *p, u8 a);
 
@@ -24,7 +24,7 @@ void func_09A7E5A8_game_task(char *p) {
         *(u8 *)(p + 0x120C) = 1;
         break;
     case 1:
-        if (func_08864348(p + 0x80, 0, 5.0f) != 0) {
+        if (func_08864348(p + 0x80, 0, 5.0f)) {
             *(f32 *)(p + 0x244) = -10.0f;
             *(s32 *)(p + 0x254) = 0xBF333333; /* -0.7f */
             *(u8 *)(p + 0x120C) = 2;

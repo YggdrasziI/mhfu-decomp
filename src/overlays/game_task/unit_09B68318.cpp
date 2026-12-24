@@ -74,7 +74,7 @@ extern s16 *D_09BFBEA8_game_task[];
 
 extern char *func_088DCEBC(s32, s32);
 extern Mtx *func_08865F68(char *, s32);
-extern s32 func_088D6A54(char *, u8);
+extern u8 func_088D6A54(char *, u8);
 extern s16 func_088DA398(char *, u8);
 extern s16 func_088DA740(char *, u16, s16);
 extern s32 func_0885F7D4(s32, u8 *);
@@ -190,20 +190,20 @@ void func_09B68318_game_task(Obj *o) {
     }
     case 4:
     case 5:
-        if (func_088D6A54(e, 0x25) != 0) {
+        if (func_088D6A54(e, 0x25)) {
             o->power *= 5;
         }
         func_09B67638_game_task(o, 0x20);
         break;
     case 0x1D:
-        if (func_088D6A54(e, 0x16) != 0) {
+        if (func_088D6A54(e, 0x16)) {
             o->power *= 5;
         }
         func_09B67638_game_task(o, 0x20);
         break;
     case 0x60:
     case 0x61:
-        if (func_088D6A54(e, 0x26) != 0) {
+        if (func_088D6A54(e, 0x26)) {
             o->power *= 5;
         }
         func_09B67638_game_task(o, 0x20);

@@ -14,7 +14,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-extern s32 func_08864408(float, char *, s32);
+extern u8 func_08864408(float, char *, s32);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09ACF510_game_task(UnkObj_A *, s32);
 extern void func_09ACF570_game_task(UnkObj_A *, s32);
@@ -22,10 +22,10 @@ extern void func_09AD4F08_game_task(UnkObj_A *);
 extern void func_09AD8778_game_task(UnkObj_A *, u8);
 extern void func_09B31A10_game_task(UnkObj_A *, s32, s32);
 
-#define KEY(k) (u8)func_08864408(k, p->unk80, 0)
+#define KEY(k) func_08864408(k, p->unk80, 0)
 
 static inline s32 in(UnkObj_A *p, f32 a, f32 b) {
-    if (KEY(a) && !KEY(b)) return 1;
+    if (KEY(a) != 0 && KEY(b) == 0) return 1;
     return 0;
 }
 

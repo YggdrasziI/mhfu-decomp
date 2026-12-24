@@ -10,7 +10,7 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern s32 func_08864408(char *, s32, f32);
+extern u8 func_08864408(char *, s32, f32);
 extern void func_09D2EC88_em01(UnkObj_A *, u8);
 extern s32 func_09D2EFC8_em01(UnkObj_A *);
 extern char *D_089CBBE4;
@@ -32,7 +32,7 @@ void func_09D1D780_em01(UnkObj_A *p) {
         *(u8 *)(q + 0x18) = 0;
         break;
     case 1:
-        if (func_08864408(p->unk80, 0, 30.0f) != 0) {
+        if (func_08864408(p->unk80, 0, 30.0f)) {
             p->unk280 = 2;
             ok = (u8)func_09D2EFC8_em01(p);
         }

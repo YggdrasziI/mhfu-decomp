@@ -41,7 +41,7 @@ extern s32 func_08865DD4(char *, s16);
 extern void func_08865E94(char *);
 extern void func_08812F90(char *arg0, s32 arg1, char *arg2);
 extern void func_09A67778_game_task(char *, u16, s32, s32);
-extern s32 func_08864408(char *, s32, f32);
+extern u8 func_08864408(char *, s32, f32);
 
 #define F(o, k) (*(f32 *)((o) + (k)))
 #define W(o, k) (*(s32 *)((o) + (k)))

@@ -24,7 +24,7 @@ extern void func_09AC5228(char *, s32, s32, s32);
 extern void func_09AC8CF8(char *, char *);
 extern void func_09D28470_em21(char *, f32);
 extern void func_09D28560_em21(char *, f32);
-extern s32 func_08864348(f32, char *, s32);
+extern u8 func_08864348(f32, char *, s32);
 extern void func_09B63E40(char *, char *, s32, s32, s32, s32, s32, s32);
 extern u8 func_0884FB38(char *, s32);
 extern void func_09D1E418_em21(char *);

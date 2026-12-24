@@ -68,7 +68,7 @@ extern u8 func_088307BC(char *, char *);
 extern void func_0886D28C(char *);
 extern void func_0886A2D8(char *);
 extern void func_09A64EA0_game_task(char *);
-extern s32 func_08864348(f32, char *, s32);
+extern u8 func_08864348(f32, char *, s32);
 extern u16 func_088900C4(char *, s32);
 extern u8 func_0884FA5C(char *, s32);
 extern u8 func_08830728(char *, s8, s16, s16);
@@ -134,7 +134,7 @@ void func_09A91A10_game_task(Task *t, s32 mode) {
         break;
     case 1:
     default:
-        if (t->unk324 == 0xD2 && (u8)func_08864348(164.0f, (char *)t + 0x80, 0) &&
+        if (t->unk324 == 0xD2 && func_08864348(164.0f, (char *)t + 0x80, 0) != 0 &&
             !(func_088900C4(D_08A631A0, 1) & 0x3F)) {
             func_088D5C74(t, 0xDF, 0, 0);
         } else if (!(t->unkBC & 1) && t->unk324 == 0xDF) {

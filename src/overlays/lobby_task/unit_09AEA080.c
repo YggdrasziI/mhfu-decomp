@@ -47,8 +47,8 @@ extern u16 D_09B0B21E_lobby_task;
 extern u16 D_09B0B220_lobby_task;
 extern Color D_09B0B228_lobby_task;
 
-extern void func_0882BE60(char *, u16, u16, u16, u16, u8, u8, u8, s32);
-extern void func_0882E6F0(char *, s32, s32, s32, s32);
+extern void func_0882BE60(char *, u16, u16, u16, u16, u8, s32, s32, s32);
+extern void func_0882E6F0(char *, s32, s32, s32, u8);
 extern void func_0882F580(char *, char *, char *, s32, s32, s32);
 extern void func_08831338(char *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern u8 func_08850C9C(char *, s32);

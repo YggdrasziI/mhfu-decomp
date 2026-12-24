@@ -54,8 +54,8 @@ extern char *D_09C18FD0_game_task;
 extern void func_09A6F4C0_game_task(Obj *, s32, s16, s16);
 extern void func_088D5C74(Obj *, s32, s32, s32);
 extern void func_09A8B328_game_task(Obj *, u16, u16);
-extern s32 func_08864408(f32, char *, s32);
-extern s32 func_08864348(f32, char *, s32);
+extern u8 func_08864408(f32, char *, s32);
+extern u8 func_08864348(f32, char *, s32);
 extern void func_09CA8190(Obj *);
 extern void func_09A8B2F0_game_task(Obj *);
 extern s32 func_09A8B690_game_task(Obj *, u32);
@@ -66,7 +66,7 @@ extern void func_09CA7F28(Obj *, s32);
 extern void func_09B65EA0_game_task(char *, Obj *, s32);
 extern void func_09A67E68_game_task(Obj *, s16, s32);
 extern void func_08812F90(char *, s32, Obj *);
-extern s32 func_088D6A1C(Obj *, u8);
+extern u8 func_088D6A1C(Obj *, u8);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -113,7 +113,7 @@ void func_09BB3938_game_task(Obj *p) {
             p->b1D5++;
             func_09A8B328_game_task(p, 0x58B, 0x58C);
             func_088D5C74(p, 0x58A, 0, 0);
-        } else if ((u8)func_08864408(42.0f, p->anim, 0)) {
+        } else if (func_08864408(42.0f, p->anim, 0) != 0) {
             if (p->b1D6 == 0) {
                 p->b1D6++;
                 func_09CA8190(p);
@@ -147,19 +147,19 @@ void func_09BB3938_game_task(Obj *p) {
         if (!(p->hBC & 1)) {
             func_09A677F8_game_task(p, 0, 6, 0);
         } else {
-            if ((u8)func_08864348(2.0f, p->anim, 0)) {
+            if (func_08864348(2.0f, p->anim, 0) != 0) {
                 func_09C85BB0(p, 3);
                 func_09CA7F28(p, 3);
                 func_09B65EA0_game_task(D_09C18FD0_game_task, p, 4);
                 func_09A67E68_game_task(p, -0x14, 0);
                 func_08812F90(D_089CBBE4, 2, p);
-                if ((u8)func_088D6A1C(p, 0xB9) == 1) {
+                if (func_088D6A1C(p, 0xB9) == 1) {
                     p->h672 = 0xA8C;
                 } else {
                     p->h672 = 0xE10;
                 }
             }
-            if (!(u8)func_08864408(120.0f, p->anim, 0)) {
+            if (func_08864408(120.0f, p->anim, 0) == 0) {
                 vec_set(&v, 0.0f, 0.0f, -5.0f, 0.0f);
                 vec_xform(p->mtx, &v, &v);
                 p->f200 += v.x;

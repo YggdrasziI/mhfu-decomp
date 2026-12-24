@@ -71,8 +71,8 @@ void func_09AC5520_game_task(Obj *self, s32 id, s32 a2, s32 a3, s32 i);
 void func_09AC9A58_game_task(Obj *o);
 void func_09ACC3A0_game_task(Obj *o);
 void func_09ACD390_game_task(Obj *o, s32 a1, Vec *v, f32 f);
-s32 func_08864348(char *, s32, f32);
-s32 func_08864408(char *, s32, f32);
+u8 func_08864348(char *, s32, f32);
+u8 func_08864408(char *, s32, f32);
 u8 func_0884FB38(char *, s32);
 
 void func_09B0CD00_game_task(Obj *o) {
@@ -126,7 +126,7 @@ void func_09B0CD00_game_task(Obj *o) {
         }
         break;
     case 5:
-        if ((u8)func_08864408(o->anim, 0, 22.0f) && !(u8)func_08864408(o->anim, 0, 42.0f)) {
+        if (func_08864408(o->anim, 0, 22.0f) != 0 && func_08864408(o->anim, 0, 42.0f) == 0) {
             t = 1;
         } else {
             t = 0;

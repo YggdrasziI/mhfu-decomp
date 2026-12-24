@@ -13,7 +13,7 @@ typedef unsigned char u8;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62D90;
 extern char *D_08A62C50;
-extern u16 func_088D72A4(char *, s32, s32, s32);
+extern u16 func_088D72A4(char *, s32, s32, u8);
 extern void func_088860A0(char *, s32);
 extern s32 func_0885B21C(char *, s32);
 extern u8 func_08830728(char *, s8, s16, s16);

@@ -29,7 +29,7 @@ extern u8 D_09CD0110_game_sub[];
 extern u16 func_0884FB6C(char *);
 extern u8 func_09C25E70_game_sub(char *, u64);
 extern s32 func_0881C2E4(char *, u8 *, u16, s32);
-extern s32 func_0881C398(char *, u8 *, u16, s32);
+extern s32 func_0881C398(char *, u8 *, u16, u8);
 extern void func_09A7BA50(s32, s32);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 

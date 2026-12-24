@@ -10,9 +10,9 @@ typedef unsigned short u16;
 
 extern char *D_09C18FD0_game_task;
 
-extern s32 func_08864348(float, char *, s32);
+extern u8 func_08864348(float, char *, s32);
 extern void func_08865A64(UnkObj_A *, s32);
-extern s32 func_09AD9A10_game_task(UnkObj_A *p, s32 arg1, u8 flags);
+extern u8 func_09AD9A10_game_task(UnkObj_A *p, s32 arg1, u8 flags);
 extern void func_09ADBF50_game_task(UnkObj_A *o, s32 a, s32 b, s32 c);
 extern void func_09ADC010_game_task(UnkObj_A *o);
 extern void * func_09B63140_game_task(char *, UnkObj_A *, s32);
@@ -27,7 +27,7 @@ void func_09ADCD90_game_task(UnkObj_A *o) {
         break;
     case 1:
         if (o->unk1E8 == 0x45 && o->unk1D6 == 0) {
-            if (func_08864348(20.0f, o->unk80, 0) != 0) {
+            if (func_08864348(20.0f, o->unk80, 0)) {
                 func_09B63140_game_task(D_09C18FD0_game_task, o, 0x16);
                 o->unk1D6 += 1;
             }

@@ -136,7 +136,7 @@ extern int strcpy(char *, char *);
 extern void func_088B96D8(Queue *, s32, s32);
 extern void func_088B871C(Queue *);
 extern char *func_0885151C(char *, u16);
-extern void func_0881C098(Menu *, u8 *, u16, u8);
+extern void func_0881C098(Menu *, u8 *, s32, u8);
 extern void func_0881C520(Menu *, u16, u16);
 extern u16 func_08853ABC(char *, u16, u16, u16);
 extern void func_088292AC(Menu *, u8);

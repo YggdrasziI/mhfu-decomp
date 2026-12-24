@@ -75,8 +75,8 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern char *D_09C18FD0_game_task;
-extern s32 func_08864408(char *, s32, f32);
-extern s32 func_08864348(f32, char *, s32);
+extern u8 func_08864408(char *, s32, f32);
+extern u8 func_08864348(f32, char *, s32);
 extern void func_09A6F4C0_game_task(Obj *, s32, s16, s16);
 extern void func_088D5C74(Obj *, s32, s32, s32);
 extern void func_09B62E48_game_task(char *, Obj *, s32, s32);
@@ -91,7 +91,7 @@ static inline s32 is_local(Obj *o) {
 
 static inline s32 in_frames(Obj *o, f32 lo, f32 hi) {
     s32 r;
-    if ((u8)func_08864408(o->anim, 0, lo) != 0 && (u8)func_08864408(o->anim, 0, hi) == 0) {
+    if (func_08864408(o->anim, 0, lo) != 0 && func_08864408(o->anim, 0, hi) == 0) {
         r = 1;
     } else {
         r = 0;
@@ -160,7 +160,7 @@ void func_09BA54F0_game_task(Obj *o, s32 kind) {
         }
         break;
     case 1:
-        if ((u8)func_08864408(o->anim, 0, 30.0f) == 0 && (kind == 2 || kind == 3)) {
+        if (func_08864408(o->anim, 0, 30.0f) == 0 && (kind == 2 || kind == 3)) {
             v.x = 0.0f;
             v.y = 0.0f;
             v.z = 18.0f * cos_vfpu(6.2831855f * (90.0f * (o->f90 / 24.0f) / 360.0f));
@@ -183,7 +183,7 @@ void func_09BA54F0_game_task(Obj *o, s32 kind) {
                     o->vfunc_6C(1, 0xE, 0);
                     break;
                 }
-                if ((u8)func_08864408(o->anim, 0, 88.0f)) {
+                if (func_08864408(o->anim, 0, 88.0f) != 0) {
                     func_09BA6220_game_task(o, 0);
                 }
             }
@@ -191,7 +191,7 @@ void func_09BA54F0_game_task(Obj *o, s32 kind) {
             if ((u8)func_09BA6598_game_task(o) == 1) {
                 break;
             }
-            if ((u8)func_08864408(o->anim, 0, 30.0f) == 1) {
+            if (func_08864408(o->anim, 0, 30.0f) == 1) {
                 o->step++;
                 func_088D5C74(o, 0x57F, 0, 0);
             }
@@ -207,7 +207,7 @@ void func_09BA54F0_game_task(Obj *o, s32 kind) {
             break;
         }
         if (is_local(o) == 1) {
-            if ((u8)func_08864408(o->anim, 0, 46.0f) == 1 && flag_ready(o)) {
+            if (func_08864408(o->anim, 0, 46.0f) == 1 && flag_ready(o)) {
                 func_09A8BB90_game_task(o);
                 o->vfunc_6C(1, 0xD, 0);
                 break;

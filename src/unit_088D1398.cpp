@@ -35,7 +35,7 @@ typedef struct Key3 {
 
 extern "C" {
 
-extern s32 func_08864408(float, char *, s32);
+extern u8 func_08864408(float, char *, s32);
 
 static inline bool is_end(float t) {
     return -1.001f < t && t < -0.999f;
@@ -62,7 +62,7 @@ void func_088D1398(char *arg0, Key4 *arg1, float *arg2) {
             vec_set(arg2, arg1->x, arg1->y, arg1->z);
             return;
         }
-        if (func_08864408(arg1->t, arg0 + 0x80, 0) != 0 && (u8) func_08864408(arg1[1].t, arg0 + 0x80, 0) == 0) {
+        if (func_08864408(arg1->t, arg0 + 0x80, 0) && func_08864408(arg1[1].t, arg0 + 0x80, 0) == 0) {
             arg2[0] = arg1->x + (arg1[1].x - arg1->x) * ((*(float *)(arg0 + 0x90) - arg1->t) / (arg1[1].t - arg1->t));
             arg2[1] = arg1->y + (arg1[1].y - arg1->y) * ((*(float *)(arg0 + 0x90) - arg1->t) / (arg1[1].t - arg1->t));
             arg2[2] = arg1->z + (arg1[1].z - arg1->z) * ((*(float *)(arg0 + 0x90) - arg1->t) / (arg1[1].t - arg1->t));
@@ -78,7 +78,7 @@ void func_088D153C(char *arg0, Key3 *arg1, float *arg2, float *arg3) {
             *arg3 = arg1->b;
             return;
         }
-        if (func_08864408(arg1->t, arg0 + 0x80, 0) != 0 && (u8) func_08864408(arg1[1].t, arg0 + 0x80, 0) == 0) {
+        if (func_08864408(arg1->t, arg0 + 0x80, 0) && func_08864408(arg1[1].t, arg0 + 0x80, 0) == 0) {
             *arg2 = arg1->a + (arg1[1].a - arg1->a) * ((*(float *)(arg0 + 0x90) - arg1->t) / (arg1[1].t - arg1->t));
             *arg3 = arg1->b + (arg1[1].b - arg1->b) * ((*(float *)(arg0 + 0x90) - arg1->t) / (arg1[1].t - arg1->t));
             return;

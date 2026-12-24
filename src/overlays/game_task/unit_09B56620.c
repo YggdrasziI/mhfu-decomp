@@ -11,6 +11,7 @@
 #pragma optimize_for_size off
 
 typedef int s32;
+typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
@@ -21,8 +22,8 @@ typedef struct Vec {
 
 extern char *D_09C18FD0_game_task;
 
-extern s32 func_08864348(char *, s32, f32);
-extern s32 func_08865BAC(char *);
+extern u8 func_08864348(char *, s32, f32);
+extern u8 func_08865BAC(char *);
 extern void func_08865F24(char *, Vec *, s16);
 extern void func_09C7F420(Vec *, u16, s32, s32, f32);
 extern void func_09B56468_game_task(char *, s32, unsigned char, f32);
@@ -50,7 +51,7 @@ static inline void rot_yp(Vec *v, f32 a) {
     }
 }
 
-static inline s32 key_scaled(char *o, f32 f) {
+static inline u8 key_scaled(char *o, f32 f) {
     if (*(f32 *)(o + 0x4B0) != 1.0f && f == 2.0f) {
         f *= *(f32 *)(o + 0x4B0);
     }

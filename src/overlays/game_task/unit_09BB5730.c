@@ -50,7 +50,7 @@ typedef struct Obj {
 extern char *D_09C18FD0_game_task;
 extern void func_09A6F4C0_game_task(Obj *, s32, s16, s16);
 extern void func_088D5C74(Obj *, s32, s32, s32);
-extern s32 func_08864408(f32, char *, s32);
+extern u8 func_08864408(f32, char *, s32);
 extern void func_09A677F8_game_task(Obj *, s32, s32, s32);
 extern void func_09A67778_game_task(Obj *, u16, s32, s32);
 extern void func_09B62E48_game_task(char *, Obj *, s32, s32);
@@ -72,7 +72,7 @@ static inline void vec_xform(Vec *m, Vec *src, Vec *dst) {
 }
 
 static inline s32 in_range(char *anim, f32 from, f32 to) {
-    if ((u8)func_08864408(from, anim, 0) && !(u8)func_08864408(to, anim, 0)) {
+    if (func_08864408(from, anim, 0) != 0 && func_08864408(to, anim, 0) == 0) {
         return 1;
     }
     return 0;
@@ -127,7 +127,7 @@ void func_09BB5730_game_task(Obj *p, s32 mode) {
                     p->b1D6 = 0x13;
                 }
             }
-        } else if ((u8)func_08864408(44.0f, p->anim, 0)) {
+        } else if (func_08864408(44.0f, p->anim, 0) != 0) {
             if (p->b1D6 == 0x12) {
                 if (p->h55A >= 0x4B) {
                     func_09A67778_game_task(p, 1, 0x12, 4);
@@ -140,7 +140,7 @@ void func_09BB5730_game_task(Obj *p, s32 mode) {
             }
             break;
         }
-        if (mode == 1 && !(u8)func_08864408(50.0f, p->anim, 0)) {
+        if (mode == 1 && func_08864408(50.0f, p->anim, 0) == 0) {
             in.x = 0.0f;
             in.y = 0.0f;
             in.z = 3.0f;

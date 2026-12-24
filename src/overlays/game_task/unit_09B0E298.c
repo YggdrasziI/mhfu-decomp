@@ -4,6 +4,7 @@
  */
 
 typedef int s32;
+typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
@@ -11,7 +12,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern s32 func_08864348(char *, s32, float);
+extern u8 func_08864348(char *, s32, float);
 extern void func_09C6F220(char *, s32, s32);
 extern void func_09B645E8_game_task(char *, char *, s32);
 extern void func_09ACD390_game_task(char *, s32, Vec *, f32);

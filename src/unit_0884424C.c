@@ -20,7 +20,7 @@ typedef struct {
     u8 r, g, b, a;
 } B4;
 
-extern void func_0882C11C(char *, s32, s32, s32, s32, u8, u8, u8, u8, s32);
+extern void func_0882C11C(char *, s32, s32, s32, s32, s32, u8, u8, u8, s32);
 
 void func_0884424C(char *arg0, B4 c, f32 x, f32 y, f32 z) {
     f32 w = z + z;

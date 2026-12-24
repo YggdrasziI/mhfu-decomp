@@ -42,7 +42,7 @@ typedef struct Obj {
 
 extern void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
 extern s32 func_09AD1F78(Obj *o, s32 bone, f32 *out);
-extern void func_08865F24(Obj *, Vec *, s32);
+extern void func_08865F24(Obj *, Vec *, s16);
 extern void func_09D1A350_em01(Obj *p, s16 a1, s32 a2);
 
 static inline s32 is_set(Obj *p, s32 i) {

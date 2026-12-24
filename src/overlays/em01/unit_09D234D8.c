@@ -4,16 +4,17 @@
 #include "unk_objects.h"
 #pragma optimize_for_size off
 typedef unsigned char u8;
+typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
 extern char *D_09C18FD0;
-extern s32 func_08864348(char *, s32, f32);
+extern u8 func_08864348(char *, s32, f32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u8 func_09AD9B50(UnkObj_A *, u16, s32);
 extern void func_09B63D30(char *, UnkObj_A *, s32, s32, s32, s32, s32);
-extern void func_09C7F280(UnkObj_A *, s32, s32, s32);
+extern void func_09C7F280(UnkObj_A *, s16, s32, s32);
 extern void func_09D1A3D0_em01(UnkObj_A *, u8);
 extern void func_09D2A6F0_em01(UnkObj_A *, s32, s32, s32);
 extern void func_09D2EB80_em01(UnkObj_A *, s32);
@@ -35,7 +36,7 @@ void func_09D234D8_em01(UnkObj_A *p) {
         func_09D2A6F0_em01(p, 0x78, 0x20, 0x23);
         func_09D2EFC8_em01(p);
         func_09AD9B50(p, *(u16 *)(q + 0x54), 2);
-        if (func_08864348(p->unk80, 0, 60.0f) != 0) {
+        if (func_08864348(p->unk80, 0, 60.0f)) {
             p->unk1D5 += 1;
             p->unk1D5 += 1;
             func_09AC5228(p, 0x2E, 0, 0);
@@ -47,7 +48,7 @@ void func_09D234D8_em01(UnkObj_A *p) {
     case 4:
         func_09D2EFC8_em01(p);
         func_09AD9B50(p, *(u16 *)(q + 0x54), 2);
-        if (func_08864348(p->unk80, 1, 6.0f) != 0) {
+        if (func_08864348(p->unk80, 1, 6.0f)) {
             func_09C7F280(p, 0x24, 1, 0);
             func_09C7F280(p, 0x24, 2, 0);
             func_09B63D30(D_09C18FD0, p, 0x22, 0, 2, 0x1E94, 0);
@@ -60,12 +61,12 @@ void func_09D234D8_em01(UnkObj_A *p) {
     case 5:
         func_09D2EFC8_em01(p);
         func_09AD9B50(p, *(u16 *)(q + 0x54), 2);
-        if (func_08864348(p->unk80, 1, 6.0f) != 0) {
+        if (func_08864348(p->unk80, 1, 6.0f)) {
             func_09C7F280(p, 0x24, 1, 0);
             func_09C7F280(p, 0x24, 2, 0);
             func_09B63D30(D_09C18FD0, p, 0x22, 0, 2, 0x1E94, 0);
         }
-        if (func_08864348(p->unk80, 0, 40.0f) != 0) {
+        if (func_08864348(p->unk80, 0, 40.0f)) {
             p->unk1D5 += 1;
             func_09AC5228(p, 0xF, 2, 0x22);
         }

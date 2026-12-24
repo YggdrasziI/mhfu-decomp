@@ -6,6 +6,7 @@
  * Names are hypotheses read from the code.
  */
 typedef int s32;
+typedef short s16;
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
@@ -31,15 +32,15 @@ extern char D_09D30618_em15[];
 extern char D_09D30640_em15[];
 extern char D_09D306A8_em15[];
 
-extern s32 func_08865BAC(UnkObj_A *);
-extern s32 func_08864348(char *, s32, f32);
+extern u8 func_08865BAC(UnkObj_A *);
+extern u8 func_08864348(char *, s32, f32);
 extern s32 func_088DE060(char *, u8);
 extern char *func_08865F68(UnkObj_A *, s32);
 extern u32 func_088900C4(char *, s32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09B63D30(char *, UnkObj_A *, s32, s32, s32, s32, s32);
 extern s32 func_09CAEB30(s32, UnkObj_A *, char *, char *, s32, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
-extern s32 func_09CAE598(s32, UnkObj_A *, char *, char *, s32, s32, s32, Vec *, Vec *, Vec *, char *, char *);
+extern s32 func_09CAE598(s32, UnkObj_A *, char *, char *, s32, s32, s16, Vec *, Vec *, Vec *, char *, char *);
 extern void func_09D1EBE8_em15(UnkObj_A *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
@@ -81,7 +82,7 @@ void func_09D23D98_em15(UnkObj_A *p, s32 kind) {
     case 1:
         p->unk1D5 += 1;
     case 2:
-        if (kind == 1 && (u8)func_08865BAC(p) == 1 && func_08864348(p->unk80, 0, 10.0f) != 0) {
+        if (kind == 1 && func_08865BAC(p) == 1 && func_08864348(p->unk80, 0, 10.0f)) {
             idx = func_088DE060(D_09A4F0D0, p->unk1E8);
             if (idx >= 0) {
                 s = p->unk220 / D_09BB89B0[p->unk1E8].unk40[0];
@@ -97,7 +98,7 @@ void func_09D23D98_em15(UnkObj_A *p, s32 kind) {
                               0, 7, 0x22, &pos, &ang, &scl, D_09D30640_em15, D_09D306A8_em15);
             }
         }
-        if (func_08864348(p->unk80, 0, 176.0f) != 0) {
+        if (func_08864348(p->unk80, 0, 176.0f)) {
             if (kind == 0) {
                 func_09B63D30(D_09C18FD0, p, 0x22, 6, 0, 0, 0);
                 if ((p->unk322 & 0x30) != 0) {
@@ -115,7 +116,7 @@ void func_09D23D98_em15(UnkObj_A *p, s32 kind) {
                 func_09B63D30(D_09C18FD0, p, 0x22, 6, 0, 0, 0xD556);
             }
         }
-        if (func_08864348(p->unk80, 0, 254.0f) != 0) {
+        if (func_08864348(p->unk80, 0, 254.0f)) {
             p->unk1D5 += 1;
             func_09AC5228(p, 0x73, 0, 0);
         }

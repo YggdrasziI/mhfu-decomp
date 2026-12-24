@@ -41,9 +41,9 @@ extern "C" {
 extern char *D_09C18FD0;
 extern Unk089CC438 *D_089CC438;
 extern char *D_09D1A060;
-extern s32 func_08864348(char *, s32, f32);
-extern s32 func_08864408(char *, s32, f32);
-extern s32 func_08865BAC(char *);
+extern u8 func_08864348(char *, s32, f32);
+extern u8 func_08864408(char *, s32, f32);
+extern u8 func_08865BAC(char *);
 extern u8 func_09C411A8(char *, Vec *);
 extern void func_09ACB940(char *, s32, s32, s32);
 extern void func_09ACD390(char *, s32, Vec *, f32);
@@ -98,7 +98,7 @@ static inline void rot_yp(f32 *pa, Vec *v) {
     }
 }
 
-static inline s32 frame_scaled(char *p, f32 t) {
+static inline u8 frame_scaled(char *p, f32 t) {
     if (*(f32 *)(p + 0x4B0) != 1.0f) {
         t *= *(f32 *)(p + 0x4B0);
     }

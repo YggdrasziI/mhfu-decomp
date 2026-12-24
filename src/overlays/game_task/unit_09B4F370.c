@@ -22,7 +22,7 @@ extern void func_08865E40(char *);
 extern void func_09B4E4C8_game_task(char *o, u8 k);
 extern void func_09B4E5F0_game_task(char *p, s32 a1);
 extern void func_09B4E768_game_task(char *o);
-extern s32 func_09B4E2F0_game_task(char *o);
+extern s16 func_09B4E2F0_game_task(char *o);
 
 static inline void vec_rot_x(Vec *v, f32 ang) {
     f32 *pa = &ang;

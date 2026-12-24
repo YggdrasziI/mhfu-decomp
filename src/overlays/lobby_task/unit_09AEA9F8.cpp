@@ -78,7 +78,7 @@ extern char *func_0885151C(char *, u16);
 extern void func_08890DE8(char *, s8, u8);
 extern s32 func_08890E48(char *, char *);
 extern void func_088915B0(char *, s16, s16, s8, char *, ...);
-extern Player *func_088DCEBC(s32, u8);
+extern Player *func_088DCEBC(s32, s32);
 extern char *func_09A7B790_lobby_task(char *, u16);
 extern void func_09AE93F0_lobby_task(char *, Player *, s32, s32, u32);
 extern void func_09AE9BD8_lobby_task(char *, u16 *, s32, s32, s32, s32);

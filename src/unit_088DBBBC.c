@@ -31,7 +31,7 @@ extern s32 func_08851FEC(char *, s32);
 extern s32 func_088520A8(char *, s32);
 extern s32 func_08866F6C(s32, u8, u16);
 extern s32 func_08866FB0(s32, u8, s32, u8);
-extern s32 func_088DB4C8(char *, u8, u8, u8, u16, u8, s32, s32);
+extern s32 func_088DB4C8(char *, u8, s32, u8, u16, u8, s32, s32);
 
 typedef struct Group {
     char pad0[0x24];

@@ -47,7 +47,7 @@ struct Obj {
 };
 
 extern "C" {
-s32 func_08864348(float, char *, s32);
+u8 func_08864348(float, char *, s32);
 void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
 void func_09ABAEF0_game_task(Obj *o);
 
@@ -61,7 +61,7 @@ void func_09B5A100_game_task(Obj *obj, s32 flag) {
         obj->speed = 10.0f;
         break;
     case 1:
-        if ((u8)func_08864348(66.0f, obj->sub80, 0)) {
+        if (func_08864348(66.0f, obj->sub80, 0) != 0) {
             obj->speed = 40.0f;
         }
         obj->pos -= obj->speed;

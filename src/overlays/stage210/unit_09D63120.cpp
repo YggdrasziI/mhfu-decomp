@@ -29,7 +29,7 @@ extern s32 D_09A4F060;
 extern char *D_08A62D8C;
 extern Ent D_09D64AF0_stage210[];
 
-extern char *func_088DCEBC(s32, u8);
+extern char *func_088DCEBC(s32, s32);
 extern u8 func_0884FA5C(char *, s32);
 extern s32 func_088855C4(char *, s32, s32, s32);
 extern void func_08885494(char *, s32, s32, s32, s32);

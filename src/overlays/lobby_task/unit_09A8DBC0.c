@@ -76,7 +76,7 @@ extern void func_0882B94C(char *, u16, u16, u8, u8, u8, u8, s32);
 extern void func_0882E86C(char *, s32, s32, s32, s32, u32);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_088912F8(char *, s16, s16, s8, char *);
-extern void func_0889198C(char *, s32, s32, s32, s32, char *, s16, s16);
+extern void func_0889198C(char *, s16, s32, s32, s32, char *, s16, s16);
 extern s16 func_08853004(char *, char *, s16, s16);
 extern int sprintf(char *, char *, ...);
 extern char *func_09A7B790_lobby_task(char *, u16);

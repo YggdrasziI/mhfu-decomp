@@ -78,7 +78,7 @@ extern char D_09CD0718_game_sub[];
 extern char *func_0885151C(char *, u16);
 extern char *func_09A7B790(s32, u16);
 extern int sprintf(char *, char *, ...);
-extern void func_0882FA24(Box *, Style *, char *, s32, s32);
+extern void func_0882FA24(Box *, Style *, char *, s16, s16);
 extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
 extern void func_08890E38(char *, s8);
 extern void func_08891474(char *, s32, s32, char *, ...);

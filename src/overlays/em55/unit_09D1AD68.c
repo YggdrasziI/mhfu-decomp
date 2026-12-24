@@ -38,7 +38,7 @@ typedef struct Key {
 extern char *D_08A62C7C;
 extern Key D_09D2A3B8_em55[];
 extern f32 D_09D2A3C0_em55[];
-extern void func_08865F24(UnkObj_A *, Vec *, s32);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern s32 func_0886CC24(void *, Ent *, Vec *);
 
 void func_09D1AD68_em55(UnkObj_A *p) {

@@ -23,9 +23,9 @@ typedef struct Sub {
 } Sub;
 
 extern char *D_09C18FD0;
-extern s32 func_08864348(f32, char *, s32);
-extern s32 func_08865BAC(char *);
-extern void func_08865F24(char *, Vec *, s32);
+extern u8 func_08864348(f32, char *, s32);
+extern u8 func_08865BAC(char *);
+extern void func_08865F24(char *, Vec *, s16);
 extern void func_09B63C58(char *, char *, Vec *, s32);
 extern void func_09B65808(char *, char *, s32);
 extern void func_09C8A430(f32, char *, s32, s32);
@@ -34,7 +34,7 @@ extern void func_09D20558_em58(char *);
 extern void func_09D20C78_em58(char *);
 extern void func_09D26998_em58(char *);
 
-static inline s32 frame_scaled(char *p, f32 t) {
+static inline u8 frame_scaled(char *p, f32 t) {
     if (*(f32 *)(p + 0x4B0) != 1.0f) {
         t *= *(f32 *)(p + 0x4B0);
     }
@@ -116,7 +116,7 @@ void func_09D20560_em58(char *p) {
         if (FRAME(70.0f)) {
             func_09B65808(D_09C18FD0, p, 0x16);
         }
-        if (FRAME(156.0f) && (u8)func_08865BAC(p)) {
+        if (FRAME(156.0f) && func_08865BAC(p) != 0) {
             func_08865F24(p, &pos, 2);
             pos.y -= 300.0f * *(f32 *)(p + 0x224);
             func_09C8AAF8(&pos, 0x20, 0, 4.3f * SCALE);

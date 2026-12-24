@@ -11,7 +11,7 @@ typedef int s32;
 
 extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
-extern s32 func_088568AC(char *, u16);
+extern s32 func_088568AC(char *, s32);
 extern u16 func_08832204(char *);
 
 s32 func_09A6DEC0_game_task(char *arg0) {

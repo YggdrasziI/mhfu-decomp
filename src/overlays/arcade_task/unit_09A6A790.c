@@ -11,7 +11,7 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern char *D_089CBBEC;
-extern void func_0882DCA0(char *, u16, u16, u16, u16, s32);
+extern void func_0882DCA0(char *, s32, s32, s32, s32, s32);
 extern void func_0882E2C0(char *, u16, u16, u16, u16, u16, u8, s32);
 extern char *func_09A6DF80_arcade_task(char *, u16);
 

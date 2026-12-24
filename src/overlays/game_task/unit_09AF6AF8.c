@@ -13,7 +13,7 @@ extern char *D_09C18FD0_game_task;
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09B646B0_game_task(char *arg0, UnkObj_A *arg1, s32 arg2);
 extern void func_09AF4288_game_task(UnkObj_A *arg0);
-extern s32 func_08864348(char *, s32, float);
+extern u8 func_08864348(char *, s32, float);
 
 void func_09AF6AF8_game_task(UnkObj_A *arg0) {
     char *p = arg0->unk790;

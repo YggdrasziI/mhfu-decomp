@@ -5,6 +5,7 @@
  */
 
 typedef int s32;
+typedef unsigned char u8;
 typedef unsigned short u16;
 
 /* Layout (hypothesis): u16 array at 0xF7A580 of the record passed in a0. */
@@ -13,6 +14,6 @@ typedef struct {
     u16 unkF7A580[1];
 } Struct_08890284;
 
-s32 func_08890284(Struct_08890284 *arg0, u16 arg1, s32 arg2) {
+u8 func_08890284(Struct_08890284 *arg0, u16 arg1, s32 arg2) {
     return arg0->unkF7A580[arg2] == arg1;
 }

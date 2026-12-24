@@ -72,7 +72,7 @@ extern void func_09AC9A20_game_task(VObj *p);
 extern void func_09AC9A58_game_task(VObj *p);
 extern void func_09ACC558_game_task(VObj *p);
 extern void func_09ACC930_game_task(VObj *p);
-extern void func_09AD3B10_game_task(VObj *p, s16 a1);
+extern void func_09AD3B10_game_task(VObj *p, s32 a1);
 extern void func_09AD8550_game_task(VObj *p);
 extern void func_09AD8278_game_task(VObj *p);
 extern void func_09AD8248_game_task(VObj *p);

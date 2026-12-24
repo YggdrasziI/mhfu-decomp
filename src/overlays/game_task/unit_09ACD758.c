@@ -177,7 +177,7 @@ extern s32 D_09A4F060;
 
 extern s32 func_088C7774(s32, u16);
 extern void func_088AB4DC(u8, s32, s32, s32, Msg *);
-extern void func_08865F24(Task *, Vec *, s32);
+extern void func_08865F24(Task *, Vec *, s16);
 extern char *func_08865F68(Task *, s32);
 extern void func_09ACE0D8_game_task(Task *, u8 *);
 extern u8 func_09ACD4E8_game_task(Task *);

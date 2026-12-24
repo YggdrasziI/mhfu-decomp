@@ -10,6 +10,7 @@
  * on the list headed at D_09D19760_game_sub + 0x19030 (count at + 0x19034). */
 
 typedef int s32;
+typedef unsigned char u8;
 typedef short s16;
 typedef float f32;
 
@@ -18,12 +19,12 @@ typedef struct {
 } __attribute__((aligned(16))) Vec;
 
 extern char *D_09D19760_game_sub;
-extern s32 func_08865BAC(void *);
+extern u8 func_08865BAC(void *);
 extern char *func_09C2E5B0_game_sub(char *);
 extern void func_09C56ED8_game_sub(char *);
 extern void func_09C72700_game_sub(char *, void *, s32, s32);
 extern s16 func_09C729F0_game_sub(Vec *, void *, s32, s32, s32, s32);
-extern s32 func_09C74D48_game_sub(void *, Vec *, f32, s32, s32);
+extern s32 func_09C74D48_game_sub(void *, Vec *, f32, s16, s32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {

@@ -9,8 +9,8 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern char D_09A9DE20_download_task[];
-extern void func_09A82570_download_task(u16 a, u16 b);
-extern s32 func_09A6D568_download_task(u8 a, u8 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j, char *k, char *l, char *m);
+extern void func_09A82570_download_task(s32 a, s32 b);
+extern s32 func_09A6D568_download_task(u8 a, u8 b, s32 c, s32 d, u16 e, u16 f, s32 g, u8 h, u8 i, u8 j, char *k, char *l, char *m);
 extern char D_09A9DE38_download_task[];
 extern void memset(void *, s32, u32);
 extern int sprintf(char *, char *, ...);

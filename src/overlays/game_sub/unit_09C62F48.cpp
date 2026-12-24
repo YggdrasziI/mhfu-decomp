@@ -228,11 +228,11 @@ extern void func_09C62E58_game_sub(Obj *, Rec *);
 extern void func_09C62A68_game_sub(Obj *, Rec *, s16);
 extern void func_09C62B80_game_sub(Obj *, Rec *, s16);
 extern void func_09C62D18_game_sub(Obj *, Rec *, s16);
-extern s32 func_08865BAC(char *);
+extern u8 func_08865BAC(char *);
 extern u8 func_088DAC58(char *);
 extern u32 func_088DAEA8(char *);
 extern u8 func_08865CB8(char *, s32, s32);
-extern s32 func_08864408(char *, s32, float);
+extern u8 func_08864408(char *, s32, float);
 extern u16 func_088900C4(char *, s32);
 extern void func_088140C4(char *, Vec *);
 extern void func_088140E4(char *, Vec *);
@@ -385,7 +385,7 @@ void func_09C62F48_game_sub(Obj *o) {
     if (o->mode == 6) {
         if (o->b2B != 0xFF) {
             if (D_089CC438->unk6AF0E == 0x2E) {
-                if ((u8)func_08865CB8(o->owner, 8, 10) != 1 || (*(u16 *)(o->owner + 0x324) != 0x731 && (*(u16 *)(o->owner + 0x324) != 0x732 || func_08864408(o->owner + 0x80, 0, 8.0f) != 0))) {
+                if ((u8)func_08865CB8(o->owner, 8, 10) != 1 || (*(u16 *)(o->owner + 0x324) != 0x731 && (*(u16 *)(o->owner + 0x324) != 0x732 || func_08864408(o->owner + 0x80, 0, 8.0f)))) {
                     o->b2B = 0xFF;
                 }
             } else {

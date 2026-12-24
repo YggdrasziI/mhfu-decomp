@@ -22,7 +22,7 @@ typedef struct Vec {
 
 extern void func_09ABD108_lobby_task(char *, s32, s32, s32, s32);
 extern void func_09ABEBF0_lobby_task(char *, s32);
-extern s32 func_08864348(f32, char *, s32);
+extern u8 func_08864348(f32, char *, s32);
 extern u16 func_088900C4(char *, s32);
 extern char *D_08A631A0;
 
@@ -63,7 +63,7 @@ void func_09ACE5D0_lobby_task(char *self) {
         break;
     case 5:
         U8(0x482) = 1;
-        if (func_08864348(46.0f, self + 0x80, 0) != 0) {
+        if (func_08864348(46.0f, self + 0x80, 0)) {
             func_09ABEBF0_lobby_task(self, 1);
         }
         break;

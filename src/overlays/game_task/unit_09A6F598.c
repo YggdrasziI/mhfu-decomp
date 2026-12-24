@@ -10,7 +10,7 @@ typedef signed int s32;
 extern u8 D_089786B4[];
 extern u8 D_08960BA7[];
 
-extern s32 func_088D6A1C(u8 *, u8);
+extern u8 func_088D6A1C(u8 *, u8);
 extern u8 func_088D27F4(u8 *);
 
 s32 func_09A6F598_game_task(u8 *p, s32 idx)

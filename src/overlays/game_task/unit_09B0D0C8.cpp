@@ -71,7 +71,7 @@ void func_09AC5520_game_task(Obj *self, s32 id, s32 a2, s32 a3, s32 i);
 void func_09AC9A58_game_task(Obj *o);
 void func_09ACC3A0_game_task(Obj *o);
 void func_09ACD390_game_task(Obj *o, s32 a1, Vec *v, f32 f);
-s32 func_08864348(char *, s32, f32);
+u8 func_08864348(char *, s32, f32);
 u8 func_0884FB38(char *, s32);
 
 void func_09B0D0C8_game_task(Obj *o) {

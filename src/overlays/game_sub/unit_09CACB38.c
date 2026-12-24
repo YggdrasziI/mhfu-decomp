@@ -9,7 +9,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 
 extern s32 func_09B28E50(char *);
-extern s32 func_08864408(float, char *, s32);
+extern u8 func_08864408(float, char *, s32);
 
 typedef struct Obj {
     char pad0[0xC];

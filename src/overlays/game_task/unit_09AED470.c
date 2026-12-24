@@ -6,15 +6,16 @@
 
 /* func_09AED470_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
+typedef short s16;
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
 extern char *D_09C18FD0_game_task;
 
-extern s32 func_08864348(char *, s32, float);
+extern u8 func_08864348(char *, s32, float);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
-extern void func_09C7F280(UnkObj_A *, s32, s32, s32);
+extern void func_09C7F280(UnkObj_A *, s16, s32, s32);
 extern void func_09B63D30_game_task(char *, UnkObj_A *, s32, s32, s32, s32, s32);
 extern void func_09AF18D8_game_task(UnkObj_A *, float);
 extern void func_09AE93E8_game_task(UnkObj_A *);

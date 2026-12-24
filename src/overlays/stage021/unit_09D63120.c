@@ -32,7 +32,7 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-extern char *func_088DCEBC(s32, u8);
+extern char *func_088DCEBC(s32, s32);
 extern s32 func_088855C4(s32, s32, s32, s32);
 extern void func_08885494(s32, s32, s32, s32, s32);
 extern s32 func_0887FBBC(s32);

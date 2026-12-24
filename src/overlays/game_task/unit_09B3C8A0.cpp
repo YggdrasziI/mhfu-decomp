@@ -62,7 +62,7 @@ extern "C" {
 void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
 void func_09ABAEF0_game_task(Obj *o);
 void func_09C97120(Obj *ent, s32 a, s32 b, f32 x, f32 y, s32 c);
-s32 func_08864408(f32, char *, s32);
+u8 func_08864408(f32, char *, s32);
 void func_09AD09E8_game_task(Obj *o);
 void func_09ACD3F0_game_task(Obj *o, s32 a1);
 

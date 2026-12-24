@@ -4,7 +4,7 @@ typedef unsigned char u8;
 typedef short s16;
 typedef float f32;
 
-extern s32 func_08864408(f32, char *, s32);
+extern u8 func_08864408(f32, char *, s32);
 extern f32 D_09D2A398_em55[][4];
 
 void func_09D1E560_em55(char *p)
@@ -17,7 +17,7 @@ void func_09D1E560_em55(char *p)
     i = 0;
     switch (*(s16 *)(p + 0x798)) {
     case 0x3FE:
-        if (func_08864408(86.0f, p + 0x80, 0) != 0) {
+        if (func_08864408(86.0f, p + 0x80, 0)) {
             i = 1;
         }
         break;
@@ -25,12 +25,12 @@ void func_09D1E560_em55(char *p)
         i = 1;
         break;
     case 0x400:
-        if ((u8)func_08864408(94.0f, p + 0x80, 0) == 0) {
+        if (func_08864408(94.0f, p + 0x80, 0) == 0) {
             i = 1;
         }
         break;
     case 0x41C:
-        if (func_08864408(134.0f, p + 0x80, 0) != 0) {
+        if (func_08864408(134.0f, p + 0x80, 0)) {
             i = 1;
         }
         break;
@@ -38,7 +38,7 @@ void func_09D1E560_em55(char *p)
         i = 1;
         break;
     case 0x41E:
-        if ((u8)func_08864408(94.0f, p + 0x80, 0) == 0) {
+        if (func_08864408(94.0f, p + 0x80, 0) == 0) {
             i = 1;
         }
         break;

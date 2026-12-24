@@ -4,9 +4,10 @@
  */
 /* func_09D20ED8_em55 (em55.ovl, ULES01213) */
 typedef int s32;
+typedef unsigned char u8;
 typedef float f32;
 
-extern s32 func_08864348(char *, s32, f32);
+extern u8 func_08864348(char *, s32, f32);
 extern void func_09D20DA8_em55(char *, s32, s32, s32);
 
 void func_09D20ED8_em55(char *o, s32 n, s32 a2, s32 a3, s32 a4) {

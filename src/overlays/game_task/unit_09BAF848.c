@@ -24,8 +24,8 @@ extern char *D_089CBBE4;
 extern char *D_09C18FD0_game_task;
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_08812F90(char *arg0, s32 arg1, UnkObj_A *arg2);
-extern s32 func_08864348(f32, char *, s32);
-extern s32 func_08864408(f32, char *, s32);
+extern u8 func_08864348(f32, char *, s32);
+extern u8 func_08864408(f32, char *, s32);
 extern void func_09C557E8(UnkObj_A *);
 extern void func_09A6F4C0_game_task(UnkObj_A *obj, s32 arg1, s16 a, s16 b);
 extern void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
@@ -35,7 +35,7 @@ extern void func_09BB02C0_game_task(UnkObj_A *, s32);
 
 /* 1 when the animation frame is between lo and hi. */
 static inline s32 in_frames(UnkObj_A *p, f32 lo, f32 hi) {
-    if ((u8)func_08864408(lo, p->unk80, 0) && !(u8)func_08864408(hi, p->unk80, 0)) {
+    if (func_08864408(lo, p->unk80, 0) != 0 && func_08864408(hi, p->unk80, 0) == 0) {
         return 1;
     }
     return 0;
@@ -94,7 +94,7 @@ void func_09BAF848_game_task(UnkObj_A *p, s32 idx) {
             break;
         }
         t = D_09C0BB60_game_task[r->next];
-        if (t != 0 && (u8)func_08864348(t, p->unk80, 0) && p->unk1D6 == 0) {
+        if (t != 0 && func_08864348(t, p->unk80, 0) != 0 && p->unk1D6 == 0) {
             p->unk1D6 = p->unk1D6 + 1;
             func_08812F90(D_089CBBE4, 0, p);
         }

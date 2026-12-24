@@ -17,8 +17,8 @@ typedef struct {
 } __attribute__((aligned(16))) Vec;
 
 extern char *D_089CC438;
-extern s32 func_08864348(float, char *, s32);
-extern s32 func_08864408(float, char *, s32);
+extern u8 func_08864348(float, char *, s32);
+extern u8 func_08864408(float, char *, s32);
 extern f32 func_088526B4(char *);
 extern void func_09C6F068(float, char *, s32, s32, s32, Vec *);
 extern void func_09C6F370(float, char *, s32, s32);

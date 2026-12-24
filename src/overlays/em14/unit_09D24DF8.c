@@ -17,7 +17,7 @@ extern char *D_089CC438;
 extern void func_09AD8638(UnkObj_A *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u16 func_09AC8AF0(UnkObj_A *, char *, char *);
-extern s32 func_08864408(f32, char *, s32);
+extern u8 func_08864408(f32, char *, s32);
 extern u8 func_0884FB38(char *, s32);
 extern void func_09D26CA0_em14(UnkObj_A *arg0, s32 arg1, s32 arg2);
 extern void func_09D1FAF0_em14(UnkObj_A *);
@@ -95,7 +95,7 @@ void func_09D24DF8_em14(UnkObj_A *o) {
         }
         break;
     case 4:
-        if (func_08864408(100.0f, o->unk80, 0) != 0) {
+        if (func_08864408(100.0f, o->unk80, 0)) {
             *(u8 *)((char *)o + 0x575) = 2;
             *(u8 *)((char *)o + 0x276) = 2;
         }

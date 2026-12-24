@@ -269,7 +269,7 @@ extern s32 D_09B23A98_lobby_task;
 extern void func_08863E70(char *, s32, s32, s32, s32);
 extern void func_08865648(Obj *);
 extern void func_08865BD0(Obj *);
-extern char *func_088DCEBC(s32, u8);
+extern char *func_088DCEBC(s32, s32);
 extern u16 func_088900C4(char *, s32);
 extern void func_09A95938_lobby_task(s32, Obj *);
 extern void func_09ABA240_lobby_task(Obj *, s32);

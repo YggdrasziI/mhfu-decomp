@@ -13,9 +13,9 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-extern s32 func_09C3B7D0_game_sub(void *o, void *s, void *buf);
+extern u8 func_09C3B7D0_game_sub(void *o, void *s, void *buf);
 
-s32 func_09C3B760_game_sub(void *o, char *s, char *buf, char *pos)
+u8 func_09C3B760_game_sub(void *o, char *s, char *buf, char *pos)
 {
     f32 y;
 

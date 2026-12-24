@@ -34,7 +34,7 @@ void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
 void func_08865E40(Obj *o);
 void func_09ABAEF0_game_task(Obj *o);
 void func_09AC8DE0_game_task(Obj *o, char *q);
-s32 func_08864408(f32, char *, s32);
+u8 func_08864408(f32, char *, s32);
 
 void func_09B0A030_game_task(Obj *obj, char *arg) {
     char *b = (char *)obj;
@@ -53,7 +53,7 @@ void func_09B0A030_game_task(Obj *obj, char *arg) {
         func_09ABAEF0_game_task(obj);
         break;
     case 1:
-        if (func_08864408(10.0f, b + 0x80, 0) != 0) {
+        if (func_08864408(10.0f, b + 0x80, 0)) {
             *(u8 *)(b + 0x280) = 2;
             func_09AC8DE0_game_task(obj, arg + 0x30);
             if (*(f32 *)(b + 0x204) <= *(f32 *)(b + 0x2CC)) {
@@ -64,7 +64,7 @@ void func_09B0A030_game_task(Obj *obj, char *arg) {
         }
         break;
     case 2:
-        if (func_08864408(26.0f, b + 0x80, 0) == 0) {
+        if (!func_08864408(26.0f, b + 0x80, 0)) {
             *(s32 *)(b + 0x1F4) = *(s32 *)(b + 0x1F4) - 0x555;
         }
         if ((bool)(*(u16 *)(b + 0xBC) & 1) == 0) {

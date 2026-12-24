@@ -4,10 +4,11 @@
  */
 /* game_sub.ovl 0x09C556E0 */
 typedef unsigned short u16;
+typedef unsigned char u8;
 typedef int s32;
 
 extern s32 D_08A62D8C;
-extern s32 func_08865BAC(void *);
+extern u8 func_08865BAC(void *);
 extern s32 func_08866284(void *);
 extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, unsigned char);
 

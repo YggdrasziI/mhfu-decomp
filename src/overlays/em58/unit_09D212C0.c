@@ -7,6 +7,7 @@
  * Arms a point's state (+0x7DC) once it is above the ground, then sets its pair
  * to 2 and calls func_09C6F4B8 when it comes back down. */
 typedef signed char s8;
+typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
@@ -32,7 +33,7 @@ typedef struct Obj {
 extern Unk089CC438 *D_089CC438;
 extern char *D_09D1A060;
 extern s8 D_09D28E88_em58[4][2];
-extern void func_08865F24(Obj *, Vec *, s32);
+extern void func_08865F24(Obj *, Vec *, s16);
 extern f32 func_09C3DA00(char *, Vec *);
 extern void func_09C6F4B8(Vec *, s32, f32);
 

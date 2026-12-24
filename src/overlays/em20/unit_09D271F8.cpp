@@ -55,11 +55,11 @@ extern char *D_089CBBE4;
 void func_09AC92B0(Obj *o, s32 a, s32 b);
 void func_09ABAEF0(Obj *o);
 void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
-s32 func_08864348(float, char *, s32);
+u8 func_08864348(float, char *, s32);
 void func_08812F90(char *arg0, s32 arg1, Obj *arg2);
 s32 func_09AD82C8(Obj *o);
 void func_09D1C648_em20(Obj *p);
-void func_08865F24(Obj *, Vec *, s32);
+void func_08865F24(Obj *, Vec *, s16);
 void func_0886CE4C(char *, s32, Vec *);
 void func_09ACB610(Obj *o, s32 a1, s32 a2, s32 a3);
 
@@ -94,7 +94,7 @@ void func_09D271F8_em20(Obj *o, s32 mode) {
         break;
     case 1:
         o->h35E = 5;
-        if (func_08864348(212.0f, o->sub80, 0) != 0) {
+        if (func_08864348(212.0f, o->sub80, 0)) {
             func_08812F90(D_089CBBE4, 2, o);
         }
         if ((s32)((o->hBC & 1) != 0) != 0) break;

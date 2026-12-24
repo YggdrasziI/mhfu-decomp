@@ -38,8 +38,8 @@ extern char *D_08A631A0;
 extern char *D_09C121B0_game_task;
 
 extern u16 func_088900C4(char *, s32);
-extern s32 func_09A83C78_game_task(char *, char *);
-extern s32 func_09A83E58_game_task(char *, char *);
+extern u8 func_09A83C78_game_task(char *, char *);
+extern u8 func_09A83E58_game_task(char *, char *);
 extern char *func_09A84AF0_game_task(char *, char *);
 extern void func_09A84CE0_game_task(char *, char *, char *, Vec *);
 

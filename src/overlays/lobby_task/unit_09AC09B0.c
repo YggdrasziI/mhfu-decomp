@@ -29,7 +29,7 @@ typedef struct Npc {
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern u16 func_088900C4(char *, s32);
-extern void func_08865F24(Npc *, Vec *, s32);
+extern void func_08865F24(Npc *, Vec *, s16);
 extern void func_09C610C8(Vec *, s32, f32);
 extern void func_09ABD108_lobby_task(Npc *, s32, s32, s32, s32);
 

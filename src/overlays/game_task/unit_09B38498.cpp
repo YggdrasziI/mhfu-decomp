@@ -52,7 +52,7 @@ extern char *D_09C18FD0_game_task;
 extern s32 D_09A4F0C4;
 void func_09B31A10_game_task(Obj *o, s32 a1, s32 a2);
 void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
-s32 func_08864348(f32, char *, s32);
+u8 func_08864348(f32, char *, s32);
 void func_09B653C8_game_task(char *, Obj *, s32);
 Tgt *func_088DCEBC(s32, s32);
 void func_09B38708_game_task(Obj *o, Tgt *t);

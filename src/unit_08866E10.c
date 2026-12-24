@@ -11,7 +11,7 @@ typedef int s32;
 
 extern u16 D_089B6524[][6];
 extern u16 D_089B650C[][6];
-extern s32 func_088673CC(s32, s32, s32);
+extern s32 func_088673CC(s32, s32, u16);
 extern s32 func_088D6388(s32, s32, s32, s32, s32);
 
 s32 func_08866E10(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,

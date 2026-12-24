@@ -101,7 +101,7 @@ static inline f32 a2r(s32 a) {
 extern void func_08865CEC(char *arg0, s16 arg1);
 extern void func_088D5C74(char *, s32, s32, s32);
 extern void func_09A6F4C0_game_task(char *obj, s32 arg1, s16 a, s16 b);
-extern s32 func_08864408(float, char *, s32);
+extern u8 func_08864408(float, char *, s32);
 extern void func_08865E78(char *);
 extern void func_09A677F8_game_task(char *, s32, s32, s32);
 

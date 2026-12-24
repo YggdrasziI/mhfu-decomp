@@ -3,6 +3,7 @@
  * passed to func_09ACB3E0. Names are hypotheses read from the code. */
 
 typedef int s32;
+typedef short s16;
 typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
@@ -22,7 +23,7 @@ typedef struct Mtx {
 extern const Vec3 D_09D2AF60_em55[];
 extern s8 D_089AA1C8[];
 
-extern void func_08865F24(char *, Vec *, s32);
+extern void func_08865F24(char *, Vec *, s16);
 extern char *func_08865F68(char *, s32);
 extern s32 func_08866284(char *);
 extern void func_09ACB3E0(char *, s32, s32, s32, s32, Vec *, s32);

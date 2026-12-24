@@ -158,7 +158,7 @@ typedef struct Obj {
 
 extern Point (*D_09D1A060)[11];
 
-extern s32 func_08865BAC(void *);
+extern u8 func_08865BAC(void *);
 
 static inline f32 vec_yaw(Vec *v) {
     vec_normalize(v);
@@ -173,7 +173,7 @@ s32 func_09AA9CB0_game_task(Obj *p) {
     f32 zero;
     Vec d;
 
-    if (!(u8)func_08865BAC(p)) {
+    if (func_08865BAC(p) == 0) {
         return 0;
     }
     if (p->f278 & 0xE0000007) {

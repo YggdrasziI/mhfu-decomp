@@ -22,13 +22,13 @@ extern s32 func_088268E0(char *, char *);
 extern void func_09A6F4C0_game_task(UnkObj_A *obj, s32 arg1, s16 a, s16 b);
 extern u8 func_08830728(char *, s8, s16, s16);
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
-extern s32 func_088D6A1C(UnkObj_A *, u8);
+extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern u8 func_0884FA5C(char *, s32);
 extern s32 func_09AAA720_game_task(UnkObj_A *, u16);
 extern void func_0886C218(char *, UnkObj_A *);
 extern s32 func_088966C0(char *, u16);
 extern void func_088862A8(char *, s32);
-extern s32 func_08864408(float, char *, s32);
+extern u8 func_08864408(float, char *, s32);
 extern void func_09A99ED8_game_task(UnkObj_A *);
 extern void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
 
@@ -116,13 +116,13 @@ void func_09AA14C0_game_task(UnkObj_A *p, s32 a1) {
         case 2:
         case 3:
         default:
-            if ((u8)func_08864408(200.0f, p->unk80, 0)) {
+            if (func_08864408(200.0f, p->unk80, 0) != 0) {
                 p->unk1D5 += 1;
                 func_088D5C74(p, 0x19C, -4, 0);
             }
             break;
         case 1:
-            if ((u8)func_08864408(294.0f, p->unk80, 0)) {
+            if (func_08864408(294.0f, p->unk80, 0) != 0) {
                 p->unk1D5 += 1;
                 func_088D5C74(p, 0x1A7, -2, 0);
             }

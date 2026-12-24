@@ -21,7 +21,7 @@ extern Tbl D_089A9454[];
 extern Tbl D_089A9458[];
 extern char *D_08A62D8C;
 extern char *D_08A631A0;
-extern s32 func_08865BAC(void *);
+extern u8 func_08865BAC(void *);
 extern s32 func_08866284(void *);
 extern u16 func_088900C4(char *, s32);
 extern s32 func_08883DE4(char *, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);

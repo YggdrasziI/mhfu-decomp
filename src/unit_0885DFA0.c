@@ -44,7 +44,7 @@ extern Rec D_0894E628[];
 extern char *D_08A62C50;
 extern char *D_089CC438;
 
-extern u8 func_0885C5CC(char *, u16);
+extern u8 func_0885C5CC(char *, s32);
 extern s32 func_0885AED0(char *, u16);
 extern s32 func_0885C33C(char *, u16);
 extern s32 func_08857A80(char *, u16);

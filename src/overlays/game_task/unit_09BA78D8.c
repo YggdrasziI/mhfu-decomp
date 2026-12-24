@@ -25,7 +25,7 @@ extern void func_088D5C74(Obj *, s32, s32, s32);
 extern void func_09A6F4C0_game_task(Obj *, s32, s16, s16);
 extern void func_09A677F8_game_task(Obj *, s32, s32, s32);
 extern void func_09B62E48_game_task(char *, Obj *, s32, s32);
-extern s32 func_08864408(char *, s32, f32);
+extern u8 func_08864408(char *, s32, f32);
 extern void func_09BA7C70_game_task(Obj *);
 
 /* 1 when func_08864408 holds for a and no longer for b. */

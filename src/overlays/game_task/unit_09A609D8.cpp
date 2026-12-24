@@ -5,6 +5,8 @@
 #include "unk_game.h"
 
 typedef int s32;
+typedef short s16;
+typedef signed char s8;
 typedef unsigned int u32;
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -44,7 +46,7 @@ extern void func_09C2C0F8(s32);
 extern void func_09A65130_game_task(char *, u16);
 extern void func_08890144(s32, s32, s32);
 extern s32 func_088901E0(s32, ...);
-extern void func_088901F8(s32, s32, s32);
+extern void func_088901F8(s32, u16, s32);
 extern void func_088C6A3C(s32);
 extern s32 func_09A62C10_game_task(char *);
 extern void func_088CDBF4(s32, s32);
@@ -53,7 +55,7 @@ extern void func_09A63988_game_task(char *);
 extern void func_09A60D80_game_task(char *);
 extern u8 func_08881970(s32);
 extern void func_088B97A0(V38_0 *);
-extern void func_0884D754(s32, s32, s32, s32);
+extern void func_0884D754(s32, s16, s8, s32);
 extern void func_088DB0B0(s32, s32);
 extern void func_088DB338(s32);
 extern void func_09A62E70_game_task(char *, s32);

@@ -39,11 +39,11 @@ extern u16 D_089AD050;
 extern u16 D_089AC584;
 extern u16 D_089AC586;
 
-extern void func_08890E08(char *, s32);
+extern void func_08890E08(char *, s8);
 extern void func_08825DA8(char *);
 extern void func_08890E38(char *, s32);
 extern void func_08832548(char *, s32);
-extern void func_08832228(char *, u16, u16, u16, u16, s32);
+extern void func_08832228(char *, u16, u16, u16, u16, u8);
 extern void func_08890DE8(char *, u8, u8);
 extern void memcpy(void *, void *, s32);
 extern char *strchr(char *, s32);

@@ -21,10 +21,10 @@ extern char *D_08A62C50;
 extern char *D_089CBBEC;
 
 extern s32 func_0886A30C(char *, s32);
-extern s32 func_088D6A1C(char *, u8);
+extern u8 func_088D6A1C(char *, u8);
 extern char *func_08856884(char *, s32);
 extern char *func_0885C580(char *, s32);
-extern s32 func_088D72A4(char *, u16, s16, s32);
+extern s32 func_088D72A4(char *, u16, s16, u8);
 extern u8 func_08830728(char *, s8, s16, s16);
 extern u8 func_09A6EE40(char *, u16);
 

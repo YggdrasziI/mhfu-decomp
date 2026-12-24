@@ -12,7 +12,7 @@ typedef float f32;
 
 extern char *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
-extern void func_0881C68C(char *, char *, s32, u8);
+extern void func_0881C68C(char *, char *, u16, u8);
 
 void func_09A603A8_lobby_task(char *arg0) {
     *(u16 *)(arg0 + 0x18) = 0;

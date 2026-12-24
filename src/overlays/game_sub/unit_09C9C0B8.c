@@ -13,7 +13,7 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern char *D_09D19760_game_sub;
-extern s32 func_08865BAC(void *);
+extern u8 func_08865BAC(void *);
 extern char *func_09C2F810_game_sub(char *);
 extern void func_09C56ED8_game_sub(char *);
 

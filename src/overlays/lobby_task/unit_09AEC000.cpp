@@ -20,9 +20,9 @@ extern char *D_089CC438;
 extern char *D_08A62C54;
 extern u8 *func_0885CA50(char *, u8 *);
 
-s32 func_09AEC000_lobby_task(char *self, Set *out, Set *in) {
+u8 func_09AEC000_lobby_task(char *self, Set *out, Set *in) {
     Stock *st = (Stock *)(D_089CC438 + 0x4A0);
-    s32 ok = 1;
+    u8 ok = 1;
     Set tmp;
     u8 mask;
     s32 i;

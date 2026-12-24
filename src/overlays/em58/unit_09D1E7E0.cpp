@@ -64,7 +64,7 @@ struct VObj {
 #define W(o, k) (*(s32 *)((char *)(o) + (k)))
 
 extern "C" {
-extern s32 func_08864408(f32, char *, s32);
+extern u8 func_08864408(f32, char *, s32);
 extern void func_08865E40(VObj *);
 extern void func_08865E94(VObj *);
 extern void func_09ABAEF0(VObj *);

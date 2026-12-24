@@ -18,8 +18,8 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern s32 func_08864348(char *, s32, float);
-extern s32 func_08865BAC(char *);
+extern u8 func_08864348(char *, s32, float);
+extern u8 func_08865BAC(char *);
 extern void func_08865F24(char *, Vec *, s16);
 extern void func_09C6F370(float, char *, s32, s32);
 extern void func_09C6F5E8(Vec *, s32, f32);
@@ -60,7 +60,7 @@ void func_09B60870_game_task(char *p) {
     case 0x3FA:
     case 0x3FB:
         if (*(u8 *)(p + 0x1E8) == 0x44) {
-            if ((KEY(54.0f) || KEY(168.0f)) && (u8)func_08865BAC(p)) {
+            if ((KEY(54.0f) || KEY(168.0f)) && func_08865BAC(p) != 0) {
                 func_08865F24(p, &v, 10);
                 v.y = *(f32 *)(p + 0x2CC);
                 func_09C6F5E8(&v, 7, 0.8f * *(f32 *)(p + 0x220));
@@ -69,7 +69,7 @@ void func_09B60870_game_task(char *p) {
         break;
     case 0x3FD:
         if (*(u8 *)(p + 0x1E8) == 0x44) {
-            if (KEY(34.0f) && (u8)func_08865BAC(p)) {
+            if (KEY(34.0f) && func_08865BAC(p) != 0) {
                 func_08865F24(p, &v, 6);
                 v.y = *(f32 *)(p + 0x2CC);
                 func_09C6F5E8(&v, 4, 2.4f * *(f32 *)(p + 0x220));
@@ -84,7 +84,7 @@ void func_09B60870_game_task(char *p) {
             if (KEY(62.0f) || KEY(118.0f) || KEY(178.0f)) {
                 func_09C8A430(0.5f * *(f32 *)(p + 0x220), p, 3, 0x2D);
             }
-            if (KEY(234.0f) && (u8)func_08865BAC(p)) {
+            if (KEY(234.0f) && func_08865BAC(p) != 0) {
                 func_08865F24(p, &v, 3);
                 v.y = *(f32 *)(p + 0x2CC);
                 func_09C6F5E8(&v, 7, *(f32 *)(p + 0x220));

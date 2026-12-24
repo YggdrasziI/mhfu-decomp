@@ -15,9 +15,9 @@ typedef struct {
     u8 unk299;
 } Obj09A87428;
 
-s32 func_09A87428_game_task(s32 arg0, Obj09A87428 *p) {
+u8 func_09A87428_game_task(s32 arg0, Obj09A87428 *p) {
     u8 t = p->unk1E8;
-    s32 ret = 0;
+    u8 ret = 0;
 
     if ((t == 0xF || t == 0x2D) && p->unk298 == 3 && p->unk299 == 7) {
         ret = 1;

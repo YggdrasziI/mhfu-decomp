@@ -311,8 +311,8 @@ extern void func_08852200(s32 arg0, char *k, Vec *out, f32 t);
 extern void func_088522CC(s32 arg0, char *k, s32 t, Col *out);
 extern void func_08852618(s32 arg0, char *k, f32 *out, f32 t);
 extern f32 func_088526F8(s32);
-extern s32 func_08865BAC(Owner *);
-extern void func_08865F24(Owner *, Vec *, s32);
+extern u8 func_08865BAC(Owner *);
+extern void func_08865F24(Owner *, Vec *, s16);
 extern Mtx *func_08865F68(Owner *, s32);
 extern s32 func_08866284(Owner *);
 extern u16 func_088900C4(char *, s32);
@@ -456,7 +456,7 @@ void func_09C9F6D8_game_sub(Obj *o) {
                 set_pm1(o);
                 return;
             }
-            if (!(u8)func_08865BAC(o->owner)) {
+            if (func_08865BAC(o->owner) == 0) {
                 return;
             }
             func_08865F24(o->owner, &save, 2);
@@ -504,7 +504,7 @@ void func_09C9F6D8_game_sub(Obj *o) {
                 o->state = 0;
                 o->b2A = 0;
                 func_09CA5660_game_sub(o);
-                if ((u8)func_08865BAC(o->owner) == 1) {
+                if (func_08865BAC(o->owner) == 1) {
                     func_09ACB3E0(pl, 0x3F, D_089AA1C8[pl->b1E8], func_08866284(o->owner),
                                   (u8)((o->w20 & 0xFF000000) >> 24), &save, 3);
                 }
@@ -550,7 +550,7 @@ void func_09C9F6D8_game_sub(Obj *o) {
                 set_pm6(o);
                 return;
             }
-            if (!(u8)func_08865BAC(o->owner)) {
+            if (func_08865BAC(o->owner) == 0) {
                 return;
             }
             func_08865F24(o->owner, &save, 2);

@@ -66,7 +66,7 @@ extern Vec D_09D51A80_em75;
 extern char D_09D51AD0_em75[];
 extern char D_09D51AF8_em75[];
 
-extern s32 func_08865BAC(Owner *);
+extern u8 func_08865BAC(Owner *);
 extern void func_08865F24(Owner *, Vec *, s16);
 extern s32 func_09CAE3D0(s32, s32, s32, s32, s32, Vec *, Vec *, Vec *, char *, char *);
 

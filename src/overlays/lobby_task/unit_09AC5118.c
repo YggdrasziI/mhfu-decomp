@@ -34,10 +34,10 @@ extern char D_09B08730_lobby_task[];
 extern char D_09B08768_lobby_task[];
 extern char D_09B08790_lobby_task[];
 
-extern s32 func_08864348(f32, char *, s32);
-extern s32 func_08864408(char *, s32, f32);
+extern u8 func_08864348(f32, char *, s32);
+extern u8 func_08864408(char *, s32, f32);
 extern void func_08852114(char *arg0, f32 t, char *k, Vec *out);
-extern void func_08865F24(char *, Vec *, s32);
+extern void func_08865F24(char *, Vec *, s16);
 extern s32 func_08866284(char *);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
@@ -321,7 +321,7 @@ static inline void vec_assign(Vec *d, Vec *s) {
 
 static inline u8 window(char *p, f32 a, f32 b) {
     u8 r;
-    if ((u8)AFTER(a) && !(u8)AFTER(b)) {
+    if (AFTER(a) != 0 && AFTER(b) == 0) {
         r = 1;
     } else {
         r = 0;
@@ -570,14 +570,14 @@ void func_09AC5118_lobby_task(char *p) {
             pos.y = -25.0f;
             vec_set(&off, (f32)(RND() % 0x60 - 0x30), 0.0f, (f32)(RND() % 0x60 - 0x30), 0.0f);
             vec_add(&pos, &pos, &off);
-            if (!(u8)AFTER(6.0f)) {
+            if (AFTER(6.0f) == 0) {
                 EFFECT(2, f);
                 EFFECT(4, 1.5f * f);
             }
             if (window(p, 0.0f, 460.0f) == 1 && CLOCK % 4 == 0) {
-                if ((u8)AFTER(360.0f) == 1) {
+                if (AFTER(360.0f) == 1) {
                     f *= 0.3f;
-                } else if ((u8)AFTER(340.0f) == 1) {
+                } else if (AFTER(340.0f) == 1) {
                     f *= 0.65f;
                 }
                 EFFECT(4, 1.5f * f);

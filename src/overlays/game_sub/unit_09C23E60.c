@@ -23,7 +23,7 @@ extern s32 D_09B22D70;
 extern Box D_09CD05E8_game_sub[];
 extern s16 D_09CD05FC_game_sub;
 
-extern void func_0882FA24(Out *, Box *, char *, s32, s32);
+extern void func_0882FA24(Out *, Box *, char *, s16, s16);
 extern void func_0882F580(char *, Out *, char *, s32, s32, s32);
 extern void func_088915B0(char *, s32, s16, s8, char *, ...);
 extern char *func_09A7B790(s32, u16);

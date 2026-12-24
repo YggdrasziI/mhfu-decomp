@@ -82,8 +82,8 @@ typedef struct Obj {
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern s16 D_09CE7098_game_sub[];
-extern s32 func_08865BAC(void *);
-extern s32 func_08864408(char *, s32, float);
+extern u8 func_08865BAC(void *);
+extern u8 func_08864408(char *, s32, float);
 extern void func_09C60B50_game_sub(Obj *o, Vec *v, s16 i);
 extern void func_09C60728_game_sub(Obj *o, Mtx *m, s16 i);
 
@@ -139,10 +139,10 @@ void func_09C60310_game_sub(Obj *o) {
         if (o->timer == -1) {
             if ((*(u16 *)(owner + 0x424) & 0x8000) == 0) {
                 if (*(u16 *)(owner + 0x324) != 0x3FB) continue;
-                if (func_08864408(owner + 0x80, 0, 22.0f) != 0) continue;
+                if (func_08864408(owner + 0x80, 0, 22.0f)) continue;
             }
             if (*(u16 *)(owner + 0x324) == 0x3FA) {
-                if (func_08864408(owner + 0x80, 0, 32.0f) == 0) continue;
+                if (!func_08864408(owner + 0x80, 0, 32.0f)) continue;
             }
             if (*(u16 *)(owner + 0x324) == 0x3C || *(u16 *)(owner + 0x324) == 0x3D) continue;
             if (*(u8 *)(owner + 0x298) == 2 || *(u8 *)(owner + 0x298) == 6) continue;

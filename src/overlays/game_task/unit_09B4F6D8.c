@@ -34,7 +34,7 @@ extern void func_09B4E4C8_game_task(char *o, u8 k);
 extern void func_09B65D18_game_task(char *, char *, s32);
 extern u16 func_09AC8AF0_game_task(char *, Vec *, Vec *);
 extern void func_09AD9860_game_task(char *s, f32 a, f32 b, u16 flags);
-extern s32 func_09B4E2F0_game_task(char *o);
+extern s16 func_09B4E2F0_game_task(char *o);
 extern void func_09B4E768_game_task(char *o);
 
 void func_09B4F6D8_game_task(char *o, u8 k) {

@@ -31,8 +31,8 @@ extern void func_08865CEC(char *, s16);
 extern void func_09A8B618_game_task(char *, s32);
 extern void func_09AA9128_game_task(char *);
 extern void func_09A6A498_game_task(char *, s32);
-extern s32 func_08864408(char *, s32, f32);
-extern s32 func_08864348(char *, s32, f32);
+extern u8 func_08864408(char *, s32, f32);
+extern u8 func_08864348(char *, s32, f32);
 extern u8 func_088D6A1C(char *, u8);
 
 static inline bool is_self(char *p) {

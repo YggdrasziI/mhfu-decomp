@@ -257,8 +257,8 @@ extern Rec D_09CDEF40[];
 extern char D_09D355A0_em01[];
 
 void func_08812F90(char *arg0, s32 arg1, char *arg2);
-s32 func_08864348(char *, s32, f32);
-s32 func_08864408(char *, s32, f32);
+u8 func_08864348(char *, s32, f32);
+u8 func_08864408(char *, s32, f32);
 void func_08865A64(void *, s32);
 void func_08865A9C(void *, s32);
 void func_08865E40(char *);
@@ -280,7 +280,7 @@ s32 func_09AD95B8(char *, u16, u16, u16, u16);
 u8 func_09AD9B50(char *, u16, s32);
 void func_09B63D30(char *, char *, s32, s32, s32, s32, s32);
 void func_09C6F220(char *, s32, s32);
-void func_09C7F280(char *, s32, s32, s32);
+void func_09C7F280(char *, s16, s32, s32);
 void func_09C8A430(f32, char *, s32, s32);
 void func_09C97120(void *ent, s32 a, s32 b, f32 x, f32 y, s32 c);
 void func_09D1A350_em01(char *, s16, s32);
@@ -566,7 +566,7 @@ void func_09D244E8_em01(char *p, s8 side) {
         func_09D2A6F0_em01(p, 0x78, 0x20, 0x23);
         func_09D2EFC8_em01(p);
         func_09D24150_em01(p, side);
-        if (func_08864348(p + 0x80, 0, 60.0f) != 0) {
+        if (func_08864348(p + 0x80, 0, 60.0f)) {
             *(u8 *)(p + 0x1D5) += 1;
             func_09AC5228(p, 0x2E, 0, 0);
             func_09D2EC88_em01(p, 0x10);
@@ -576,12 +576,12 @@ void func_09D244E8_em01(char *p, s8 side) {
         func_09D2A6F0_em01(p, 0x78, 0x20, 0x23);
         func_09D2EFC8_em01(p);
         func_09D24150_em01(p, side);
-        if (func_08864348(p + 0x80, 0, 6.0f) != 0) {
+        if (func_08864348(p + 0x80, 0, 6.0f)) {
             func_09C7F280(p, 0x24, 1, 0);
             func_09C7F280(p, 0x24, 2, 0);
             func_09B63D30(D_09C18FD0, p, 0x22, 0, 1, 0x2D83, 0);
         }
-        if (func_08864348(p + 0x80, 0, 40.0f) != 0) {
+        if (func_08864348(p + 0x80, 0, 40.0f)) {
             *(u8 *)(p + 0x1D5) += 1;
             func_09AC5228(p, 0xF, 2, 0x22);
         }
@@ -663,7 +663,7 @@ void func_09D24710_em01(char *p, s8 side) {
 
 /* Animation time between 50 and 70. */
 static inline s32 in_window(char *p) {
-    if ((u8)func_08864408(p + 0x80, 0, 50.0f) != 0 && (u8)func_08864408(p + 0x80, 0, 70.0f) == 0) {
+    if (func_08864408(p + 0x80, 0, 50.0f) != 0 && func_08864408(p + 0x80, 0, 70.0f) == 0) {
         return 1;
     }
     return 0;
@@ -1045,8 +1045,8 @@ void func_09D25AE0_em01(Obj_09D25AE0 *o) {
         func_09AC5228(o, 0x41, 0, 0);
         break;
     case 1:
-        if (func_08864408(o->sub80, 0, 52.0f) != 0) {
-            if (func_08864408(o->sub80, 0, 122.0f) == 0) {
+        if (func_08864408(o->sub80, 0, 52.0f)) {
+            if (!func_08864408(o->sub80, 0, 122.0f)) {
                 o->w1F4 -= (u16)(936.0f * o->f4B0);
             }
         }
@@ -1841,7 +1841,7 @@ void func_09D27368_em01(char *o) {
                 S32(o, 0x1F8) += S32(p, 0x58);
             }
         }
-        if (func_08864408(o + 0x80, 0, 46.0f) != 0) {
+        if (func_08864408(o + 0x80, 0, 46.0f)) {
             if (50.0f < F32(o, 0x248)) {
                 F32(o, 0x248) -= 0.1f;
             }
@@ -1891,7 +1891,7 @@ void func_09D27368_em01(char *o) {
         S32(p, 0x48) = 0;
         func_09AC8CF8(o, p + 0x40);
         if (dist_xz((Vec *)(o + 0x200), &tgt) <= 600.0f ||
-            (U16(o, 0x324) == 0x415 && (func_08864408(o + 0x80, 0, 52.0f) != 0 || IDLE(o)))) {
+            (U16(o, 0x324) == 0x415 && (func_08864408(o + 0x80, 0, 52.0f) || IDLE(o)))) {
             U8(o, 0x1D5) += 1;
             F32(o, 0x204) = F32(o, 0x2CC);
             S32(o, 0x1F0) = 0;
@@ -1936,10 +1936,10 @@ void func_09D27368_em01(char *o) {
         }
         break;
     case 7:
-        if (func_08864348(o + 0x80, 0, 60.0f) != 0 || func_08864348(o + 0x80, 0, 202.0f) != 0) {
+        if (func_08864348(o + 0x80, 0, 60.0f) || func_08864348(o + 0x80, 0, 202.0f)) {
             func_09C6F220(o, 0x1C, 6);
         }
-        if (func_08864348(o + 0x80, 0, 52.0f) != 0 || func_08864348(o + 0x80, 0, 208.0f) != 0) {
+        if (func_08864348(o + 0x80, 0, 52.0f) || func_08864348(o + 0x80, 0, 208.0f)) {
             func_09C6F220(o, 0x16, 6);
         }
         if (IDLE(o)) {

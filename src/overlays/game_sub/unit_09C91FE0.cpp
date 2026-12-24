@@ -71,7 +71,7 @@ extern "C" {
 
 extern char *D_08A631A0;
 extern u16 func_088900C4(char *arg0, s32 arg1);
-extern s32 func_08865BAC(char *arg0);
+extern u8 func_08865BAC(char *arg0);
 extern void func_09C922D8_game_sub(Obj *o, Rec *r);
 
 static inline void vec_copy(Vec *src, Vec *dst) {

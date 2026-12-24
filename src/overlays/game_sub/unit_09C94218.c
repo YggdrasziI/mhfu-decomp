@@ -20,6 +20,7 @@
 #pragma opt_common_subs off
 #pragma opt_propagation off
 typedef short s16;
+typedef unsigned char u8;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
@@ -30,7 +31,7 @@ typedef struct Mtx { Vec r[4]; } __attribute__((aligned(16))) Mtx;
 extern char *D_089CC438;
 extern Vec D_09CF2460_game_sub[];
 
-extern s32 func_08864408(float, char *, s32);
+extern u8 func_08864408(float, char *, s32);
 
 static inline void mtx_copy(Mtx *dst, Mtx *src) {
     asm {
@@ -136,42 +137,42 @@ void func_09C94218_game_sub(char *unused, f32 *out, char *obj) {
     }
     switch (kind) {
     case 0x327:
-        if (func_08864408(20.0f, obj + 0x80, 0) == 0) {
+        if (!func_08864408(20.0f, obj + 0x80, 0)) {
             row = 0;
-        } else if (func_08864408(30.0f, obj + 0x80, 0) == 0) {
+        } else if (!func_08864408(30.0f, obj + 0x80, 0)) {
             row = 1;
         } else {
             row = 2;
         }
         break;
     case 0x328:
-        if (func_08864408(20.0f, obj + 0x80, 0) == 0) {
+        if (!func_08864408(20.0f, obj + 0x80, 0)) {
             row = 1;
-        } else if (func_08864408(26.0f, obj + 0x80, 0) == 0) {
+        } else if (!func_08864408(26.0f, obj + 0x80, 0)) {
             row = 2;
-        } else if (func_08864408(28.0f, obj + 0x80, 0) == 0) {
+        } else if (!func_08864408(28.0f, obj + 0x80, 0)) {
             row = 1;
         } else {
             row = 0;
         }
         break;
     case 0x329:
-        if (func_08864408(36.0f, obj + 0x80, 0) == 0) {
+        if (!func_08864408(36.0f, obj + 0x80, 0)) {
             row = 1;
-        } else if (func_08864408(40.0f, obj + 0x80, 0) == 0) {
+        } else if (!func_08864408(40.0f, obj + 0x80, 0)) {
             row = 2;
-        } else if (func_08864408(42.0f, obj + 0x80, 0) == 0) {
+        } else if (!func_08864408(42.0f, obj + 0x80, 0)) {
             row = 1;
         } else {
             row = 0;
         }
         break;
     case 0x32A:
-        if (func_08864408(20.0f, obj + 0x80, 0) == 0) {
+        if (!func_08864408(20.0f, obj + 0x80, 0)) {
             row = 1;
-        } else if (func_08864408(22.0f, obj + 0x80, 0) != 0) {
+        } else if (func_08864408(22.0f, obj + 0x80, 0)) {
             row = 2;
-        } else if (func_08864408(24.0f, obj + 0x80, 0) != 0) {
+        } else if (func_08864408(24.0f, obj + 0x80, 0)) {
             row = 1;
         } else {
             row = 0;

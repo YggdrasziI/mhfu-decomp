@@ -179,7 +179,7 @@ extern s16 *D_09CE6E70_game_sub[];
 
 extern void func_08852114(s32 arg0, f32 t, char *k, Vec *out);
 extern void func_08852618(s32 arg0, char *k, f32 *out, f32 t);
-extern s32 func_08864408(char *, s32, f32);
+extern u8 func_08864408(char *, s32, f32);
 extern u16 func_088900C4(char *, s32);
 extern s32 func_08866284(Owner *);
 extern void func_08885494(s32, s32, s32, s32, s32);
@@ -350,7 +350,7 @@ void func_09C5D9E8_game_sub(Obj *o) {
         switch (o->kind) {
         case 0:
             if (e->state == 0) {
-                if (func_08864408(own->sub80, 0, 115.0f) == 0) {
+                if (!func_08864408(own->sub80, 0, 115.0f)) {
                     mode = 1;
                     continue;
                 }
@@ -517,7 +517,7 @@ void func_09C5D9E8_game_sub(Obj *o) {
         case 10:
             if (e->state == 0) {
                 if (own->h324 == 0x452) {
-                    if (func_08864408(own->sub80, 0, 70.0f) == 0) {
+                    if (!func_08864408(own->sub80, 0, 70.0f)) {
                         mode = 1;
                         continue;
                     }
@@ -541,11 +541,11 @@ void func_09C5D9E8_game_sub(Obj *o) {
             break;
         case 11:
             if (e->state == 0) {
-                if (func_08864408(own->sub80, 0, 100.0f) == 0 && e->b54 == 0) {
+                if (!func_08864408(own->sub80, 0, 100.0f) && e->b54 == 0) {
                     mode = 1;
                     continue;
                 }
-                if (func_08864408(own->sub80, 0, 110.0f) == 0 && e->b54 == 0) {
+                if (!func_08864408(own->sub80, 0, 110.0f) && e->b54 == 0) {
                     mode = 2;
                 } else {
                     mode = 0;
@@ -564,11 +564,11 @@ void func_09C5D9E8_game_sub(Obj *o) {
             break;
         case 12:
             if (e->state == 0) {
-                if (func_08864408(own->sub80, 0, 172.0f) == 0) {
+                if (!func_08864408(own->sub80, 0, 172.0f)) {
                     mode = 1;
                     continue;
                 }
-                if (func_08864408(own->sub80, 0, 182.0f) == 0) {
+                if (!func_08864408(own->sub80, 0, 182.0f)) {
                     mode = 2;
                 } else {
                     mode = 0;

@@ -27,7 +27,7 @@ extern void func_08890144(char *, s32, s32);
 extern s32 func_088901E0(char *, ...);
 extern void func_088901F8(char *, s32, s32);
 extern void func_0886A77C(char *, s32);
-extern s32 func_0886A7D8(char *, s32);
+extern u8 func_0886A7D8(char *, s32);
 extern void func_09AB2A90_game_task(char *, char *);
 
 /* func_09AC49D8_game_task: step machine on the byte at +0x1D4. */
@@ -83,7 +83,7 @@ void func_09AC49D8_game_task(char *p)
             (*(u8 *)(p + 0x1D4))++;
             break;
         }
-        if (func_0886A7D8(D_08A62C7C, *(u8 *)(p + 0x1E6)) != 0) {
+        if (func_0886A7D8(D_08A62C7C, *(u8 *)(p + 0x1E6))) {
             (*(u8 *)(p + 0x1D4))++;
         }
         break;

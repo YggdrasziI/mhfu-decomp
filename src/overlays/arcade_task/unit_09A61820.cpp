@@ -67,7 +67,7 @@ extern char D_09A6E648_arcade_task[];
 extern void *memset(void *, s32, u32);
 extern void *memcpy(void *, const void *, u32);
 extern void func_08825DA8(char *);
-extern void func_0882C7B4(char *, u16, u16, s16, s16, u8, u8, u8, u8, s32, s32);
+extern void func_0882C7B4(char *, u16, u16, s16, s16, s32, u8, u8, u8, s32, s32);
 extern void func_0884D790(char *, s16, s32);
 extern void func_08850FB8(char *);
 extern u8 func_08870AEC(char *, u16, char *);

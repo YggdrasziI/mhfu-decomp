@@ -254,9 +254,9 @@ extern void func_09C44E70_game_sub(Rec *);
 extern s32 func_08866284(Obj *);
 extern void func_09ACB3E0(Obj *, s32, s32, s32, s32, s32, s32);
 extern s32 func_08865F8C(Obj *, s32, s32, s32, s32, s32, s32, s32, s32);
-extern s32 func_088D6A54(Atk *, u8);
+extern u8 func_088D6A54(Atk *, u8);
 extern u8 func_088DAE98(Atk *, s32);
-extern s32 func_088D6A1C(Atk *, u8);
+extern u8 func_088D6A1C(Atk *, u8);
 extern void func_09BAE1F8(Atk *, s32);
 extern void func_09A67E68(Atk *, s16, s32);
 extern u16 func_088900C4(s32, s32);
@@ -444,7 +444,7 @@ void func_09C43458_game_sub(Rec *rec, Atk *atk, Obj *obj, Arg3 *a3, Part *part, 
                 if (crit2 != 0 && mul > 0.1f) {
                     mul = 0.1f;
                 }
-                if ((u8)func_088D6A54(atk, 0x2D) == 1 && (atk->f424 & 0x2000)) {
+                if (func_088D6A54(atk, 0x2D) == 1 && (atk->f424 & 0x2000)) {
                     atk->f1114 *= 1.05f;
                     mul *= atk->f1114;
                 }
@@ -469,7 +469,7 @@ void func_09C43458_game_sub(Rec *rec, Atk *atk, Obj *obj, Arg3 *a3, Part *part, 
                     if ((u8)func_088DAE98(atk, 1) == 1 && atk->f5F7 >= 2) {
                         sub = 1;
                     }
-                    if (atk->f5F3 != 1 && (u8)func_088D6A1C(atk, 0x1F) != 0) {
+                    if (atk->f5F3 != 1 && func_088D6A1C(atk, 0x1F) != 0) {
                         sub = 1;
                     }
                     if (sub != 0) {
@@ -492,12 +492,12 @@ void func_09C43458_game_sub(Rec *rec, Atk *atk, Obj *obj, Arg3 *a3, Part *part, 
                     if (crit2 != 0) {
                         se *= 5;
                     }
-                    if (func_088D6A54(atk, 0x17) != 0 &&
+                    if (func_088D6A54(atk, 0x17) &&
                         (atk->f397 == 1 || (sub2 != 0 && atk->f397 == 0))) {
                         se = -1;
                         lock = 1;
                     }
-                    if ((u8)func_088D6A1C(atk, 0x1B) == 1 && mul > thr &&
+                    if (func_088D6A1C(atk, 0x1B) == 1 && mul > thr &&
                         (func_088900C4(D_08A631A0, 1) & 1)) {
                         se = 0;
                     }
@@ -672,7 +672,7 @@ void func_09C43458_game_sub(Rec *rec, Atk *atk, Obj *obj, Arg3 *a3, Part *part, 
     if (hit != 0) {
         return;
     }
-    if (done == 1 && atk != 0 && (u8)func_088D6A54(atk, 0x2B) == 1 && obj->f1E9 == 1 &&
+    if (done == 1 && atk != 0 && func_088D6A54(atk, 0x2B) == 1 && obj->f1E9 == 1 &&
         obj->f1E8 == 0x1D) {
         sum *= 10;
     }
@@ -705,7 +705,7 @@ void func_09C43458_game_sub(Rec *rec, Atk *atk, Obj *obj, Arg3 *a3, Part *part, 
     if (rec->fF == 0) {
         v = (s16)(rec->f30 * (ent->b[9] / 100.0f));
         if (v > 0) {
-            if (atk != 0 && (u8)func_088D6A54(atk, 0x30) == 1) {
+            if (atk != 0 && func_088D6A54(atk, 0x30) == 1) {
                 v = (s16)(v * 1.1f);
             }
             obj->f394 += v;

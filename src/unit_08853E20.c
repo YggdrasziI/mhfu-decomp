@@ -54,8 +54,8 @@ extern Entry D_08930BDC[];
 extern char *D_089CC438;
 
 extern u16 func_08850520(char *, u8);
-extern u16 func_0885028C(char *, u8, u8 *);
-extern u16 func_08850338(char *, u8, u8 *);
+extern u16 func_0885028C(char *, s32, u8 *);
+extern u16 func_08850338(char *, s32, u8 *);
 extern float func_08850238(char *, u8, u16);
 extern s32 func_08852F1C(char *, u8);
 extern s32 func_088552E0(char *);

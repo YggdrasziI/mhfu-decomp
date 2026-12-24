@@ -100,7 +100,7 @@ extern char D_09D54270_em75[];
 extern char D_09D542A8_em75[];
 
 extern f32 func_088526B4(char *);
-extern void func_08865F24(Owner *, Vec *, s32);
+extern void func_08865F24(Owner *, Vec *, s16);
 extern void func_09CADC38(s32, s32, s32, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *, char *);
 extern s32 func_09CADA50(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
 

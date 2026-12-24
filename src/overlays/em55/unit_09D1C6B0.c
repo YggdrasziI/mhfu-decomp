@@ -5,7 +5,7 @@ typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern s32 func_08864348(char *, s32, float);
+extern u8 func_08864348(char *, s32, float);
 extern void func_09AC5228(UnkObj_A *self, s32 idx, s32 a2, s32 a3);
 extern void func_09D1B0F0_em55(UnkObj_A *self);
 extern void func_09D20B08_em55(UnkObj_A *self);

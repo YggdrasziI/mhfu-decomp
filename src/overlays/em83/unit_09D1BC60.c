@@ -37,8 +37,8 @@ extern char D_09D2F418_em83[];
 extern char D_09D2F460_em83[];
 extern char D_09D2F480_em83[];
 extern char D_09D2F4B8_em83[];
-extern s32 func_08864348(f32, char *, s32);
-extern s32 func_08864408(f32, char *, s32);
+extern u8 func_08864348(f32, char *, s32);
+extern u8 func_08864408(f32, char *, s32);
 extern u16 func_088900C4(char *, s32);
 extern void func_09B66588(char *, UnkObj_A *, s32);
 extern void func_09ACD390(UnkObj_A *, s32, Vec3 *, f32);
@@ -48,8 +48,8 @@ extern void func_09D284A8_em83(UnkObj_A *p, s32 frame, s32 id);
 extern void func_09D28538_em83(UnkObj_A *p, u8 a1);
 extern void func_09D28600_em83(UnkObj_A *p);
 
-extern s32 func_08865BAC(UnkObj_A *);
-extern void func_08865F24(UnkObj_A *, Vec3 *, s32);
+extern u8 func_08865BAC(UnkObj_A *);
+extern void func_08865F24(UnkObj_A *, Vec3 *, s16);
 extern signed char func_088DE060(char *, u8);
 extern void func_08812F90(char *arg0, s32 arg1, UnkObj_A *arg2);
 extern void func_09B63C58(char *, UnkObj_A *, Vec3 *, s32);
@@ -81,7 +81,7 @@ static inline void vec_scale(Vec3 *dst, Vec3 *src, f32 s) {
     }
 }
 
-static inline s32 frame_scaled(UnkObj_A *p, f32 t) {
+static inline u8 frame_scaled(UnkObj_A *p, f32 t) {
     if (p->unk4B0 != 1.0f) {
         t *= p->unk4B0;
     }
@@ -94,7 +94,7 @@ static inline s32 flag20(UnkObj_A *p) {
 
 static inline s32 window(UnkObj_A *p, f32 a, f32 b) {
     s32 r;
-    if ((u8)func_08864408(a, p->unk80, 0) && !(u8)func_08864408(b, p->unk80, 0)) {
+    if (func_08864408(a, p->unk80, 0) != 0 && func_08864408(b, p->unk80, 0) == 0) {
         r = 1;
     } else {
         r = 0;
@@ -499,7 +499,7 @@ void func_09D1BC60_em83(UnkObj_A *p) {
         if (func_08864348(122.0f, p->unk80, 0)) {
             func_09C6F370(6.0f, p, 0x2, 0x7);
         }
-        if ((u8)func_08865BAC(p) == 1 && (u8)func_08864348(120.0f, p->unk80, 0) == 1) {
+        if (func_08865BAC(p) == 1 && func_08864348(120.0f, p->unk80, 0) == 1) {
             effect_100C(p);
         }
         break;

@@ -50,7 +50,7 @@ extern Vec D_09CF8E60_game_sub;
 extern Vec D_09CF8E70_game_sub;
 extern Pt D_09CF8E24_game_sub[];
 
-extern s32 func_08865BAC(char *);
+extern u8 func_08865BAC(char *);
 extern void func_09ACB3E0(char *, s32, s32, s32, s32, Vec *, s32);
 extern void func_09B64DF8(s32, Vec *, s32, s32, u16);
 extern void func_08812F18(char *, s32, Vec *);

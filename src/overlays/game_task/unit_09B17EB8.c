@@ -11,7 +11,7 @@ typedef float f32;
 
 extern void func_09AC5228_game_task(char *, s32, s32, s32);
 extern void func_09B16BD0_game_task(char *, u8);
-extern s32 func_08864408(f32, char *, s32);
+extern u8 func_08864408(f32, char *, s32);
 extern s32 func_09B16E90_game_task(char *);
 extern void func_09B16F60_game_task(char *, s32, s32);
 
@@ -27,7 +27,7 @@ void func_09B17EB8_game_task(char *p) {
         func_09B16BD0_game_task(p, 3);
         break;
     case 1:
-        if (func_08864408(22.0f, p + 0x80, 0) != 0) {
+        if (func_08864408(22.0f, p + 0x80, 0)) {
             p[0x280] = 2;
             done = (u8)func_09B16E90_game_task(p);
         }

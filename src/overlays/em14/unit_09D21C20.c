@@ -9,7 +9,7 @@ typedef unsigned int u32;
 typedef float f32;
 
 extern void func_09AC5228(char *, s32, s32, s32);
-extern s32 func_08864408(char *, s32, f32);
+extern u8 func_08864408(char *, s32, f32);
 extern void func_09D1FAB0_em14(char *);
 
 void func_09D21C20_em14(char *p) {
@@ -32,7 +32,7 @@ void func_09D21C20_em14(char *p) {
             p[0x280] = 4;
         } else {
             p[0x280] = 0;
-            if (func_08864408(p + 0x80, 0, 100.0f) == 0) {
+            if (!func_08864408(p + 0x80, 0, 100.0f)) {
                 p[0x575] = 2;
                 p[0x276] = 2;
             }

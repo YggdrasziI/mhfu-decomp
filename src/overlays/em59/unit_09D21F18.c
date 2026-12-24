@@ -10,7 +10,7 @@ extern void func_09AC5228(char *, s32, s32, s32);
 extern void func_09D1DFA8_em59(char *);
 extern s32 func_09D1DD28_em59(char *);
 extern void func_09D1E090_em59(char *, char *);
-extern s32 func_08864348(char *, s32, f32);
+extern u8 func_08864348(char *, s32, f32);
 extern void func_09D25310_em59(char *, s32, u8, f32);
 
 void func_09D21F18_em59(char *p, u8 skip) {
@@ -34,7 +34,7 @@ void func_09D21F18_em59(char *p, u8 skip) {
         }
         break;
     case 2:
-        if (func_08864348(p + 0x80, 0, 36.0f) != 0) {
+        if (func_08864348(p + 0x80, 0, 36.0f)) {
             func_09D25310_em59(p, 0x29, 0x14, 4.0f);
         }
         if ((u8)func_09D1DD28_em59(p) == 1) {

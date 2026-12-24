@@ -4,6 +4,7 @@
  */
 
 typedef unsigned char u8;
+typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
@@ -15,7 +16,7 @@ typedef struct {
 } Key;
 
 extern s32 func_0883029C(char *, Key *, s32);
-extern void func_0882C11C(char *, u16, u16, s32, s32, u8, u8, u8, u8, s32);
+extern void func_0882C11C(char *, u16, u16, s16, s16, s32, u8, u8, u8, s32);
 
 void func_08831418(char *arg0, u8 arg1, u16 arg2, u16 x, u16 y, u8 *col) {
     Key k;

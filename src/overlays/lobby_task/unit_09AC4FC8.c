@@ -12,7 +12,7 @@ typedef float f32;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern char *D_09CFBBF0;
-extern char *func_088DCEBC(s32, u8);
+extern char *func_088DCEBC(s32, s32);
 extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
 
 void func_09AC4FC8_lobby_task(UnkObj_A *obj) {

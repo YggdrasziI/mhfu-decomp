@@ -219,7 +219,7 @@ extern s32 D_08A62D8C;
 extern char *D_09CFBBF0;
 extern char *D_09B22D70_lobby_task;
 extern char *D_09B23948_lobby_task;
-extern s32 func_08864348(char *, s32, f32);
+extern u8 func_08864348(char *, s32, f32);
 extern Npc *func_088DCEBC(s32, s32);
 extern void func_09C752D0(Vec *, s32, f32);
 extern void func_09C7B588(Npc *, s32, s32, s32, Vec *, s32, f32);
@@ -363,7 +363,7 @@ void func_09AC2CE0_lobby_task(Npc *p) {
         }
         break;
     case 10:
-        if (func_08864348(p->anim, 0, 390.0f) != 0) {
+        if (func_08864348(p->anim, 0, 390.0f)) {
             p->target.x = p->pos.x;
             p->target.y = p->pos.y;
             p->target.z = p->pos.z;
@@ -390,7 +390,7 @@ void func_09AC2CE0_lobby_task(Npc *p) {
         }
         break;
     case 13:
-        if (func_08864348(p->anim, 0, 110.0f) != 0) {
+        if (func_08864348(p->anim, 0, 110.0f)) {
             func_09AB5058_lobby_task(pl);
             p->step++;
         }

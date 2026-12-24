@@ -69,10 +69,10 @@ struct VObj {
     virtual u8 vfunc_DC(u8);
 };
 
-extern "C" s32 func_08865BAC(void *);
+extern "C" u8 func_08865BAC(void *);
 
 extern "C" bool func_09B32860_game_task(char *p) {
-    if (!(u8)func_08865BAC(p)) {
+    if (func_08865BAC(p) == 0) {
         return false;
     }
     if (*(u8 *)(p + 0x613) == 1) {

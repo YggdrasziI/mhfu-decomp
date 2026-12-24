@@ -14,7 +14,7 @@ typedef float f32;
 extern char *D_09C18FD0;
 extern u16 D_09D54AE0_em75[3];
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern s32 func_08864348(f32, char *, s32);
+extern u8 func_08864348(f32, char *, s32);
 extern void func_09B66378(char *, UnkObj_A *, s32, s32, s32, f32, f32, u16, s32);
 extern void func_09D1B8C0_em75(UnkObj_A *);
 extern void func_09D26158_em75(UnkObj_A *, s16, s32);
@@ -23,7 +23,7 @@ static inline s32 is_busy(char *o) {
     return (*(u16 *)(o + 0xBC) & 1) ? 1 : 0;
 }
 
-static inline s32 frame_scaled(char *p, f32 t) {
+static inline u8 frame_scaled(char *p, f32 t) {
     if (*(f32 *)(p + 0x4B0) != 1.0f) {
         t *= *(f32 *)(p + 0x4B0);
     }
@@ -43,12 +43,12 @@ void func_09D2E088_em75(UnkObj_A *p, s32 kind, s8 wide) {
         func_09AC5228(p, 0x2D, 0, 0);
         break;
     case 1:
-        if (frame_scaled((char *)p, 2.0f) != 0) {
+        if (frame_scaled((char *)p, 2.0f)) {
             if (p->unk1E8 == 0x4B) {
                 func_09D1B8C0_em75(p);
             }
         }
-        if (func_08864348(68.0f, p->unk80, 0) != 0) {
+        if (func_08864348(68.0f, p->unk80, 0)) {
             if (wide == 0) {
                 scale = 1.0f;
             } else {

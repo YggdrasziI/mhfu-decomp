@@ -52,15 +52,15 @@ extern char *D_089CC438;
 
 void func_09AD8638_game_task(Obj *o);
 void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
-s32 func_08864408(f32, char *, s32);
-s32 func_08864348(f32, char *, s32);
+u8 func_08864408(f32, char *, s32);
+u8 func_08864348(f32, char *, s32);
 u8 func_0884FB38(char *, s32);
 void func_09B31A10_game_task(Obj *o, s32 a1, s32 a2);
 
-#define KEY(k) (u8)func_08864408(k, o->k080, 0)
+#define KEY(k) func_08864408(k, o->k080, 0)
 
 static inline s32 in(Obj *o, f32 a, f32 b) {
-    if (KEY(a) && !KEY(b)) return 1;
+    if (KEY(a) != 0 && KEY(b) == 0) return 1;
     return 0;
 }
 
@@ -97,7 +97,7 @@ void func_09B3E608_game_task(Obj *o) {
             o->w1F4 += (u32)(1638.4000244f * o->f4B0);
         }
         if (s->b5E == 0) {
-            if ((u8)func_08864408(34.0f, o->k080, 0) != 0) {
+            if (func_08864408(34.0f, o->k080, 0) != 0) {
                 s->b5E = 1;
             }
         }

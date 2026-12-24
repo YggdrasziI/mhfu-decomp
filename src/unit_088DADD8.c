@@ -16,12 +16,12 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern s32 func_088D6A54(char *, u8);
+extern u8 func_088D6A54(char *, u8);
 
 s32 func_088DADD8(char *arg0) {
     u32 v = *(u16 *)(arg0 + 0x420);
 
-    if (func_088D6A54(arg0, 0x24) != 0) {
+    if (func_088D6A54(arg0, 0x24)) {
         if (*(u8 *)(arg0 + 0x5F3) == 1) {
             v = (u16) (u32) (1.05f * (float) v);
         }

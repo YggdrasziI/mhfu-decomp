@@ -142,14 +142,14 @@ extern void func_08865A64(Obj *, u32);
 extern void func_08865A9C(Obj *, u32);
 extern s32 func_08865C88(Obj *, s32);
 extern u8 func_08865CB8(Obj *, s32, s32);
-extern void func_08865F24(Obj *, Vec *, s32);
+extern void func_08865F24(Obj *, Vec *, s16);
 extern s32 func_08865F8C(Obj *, s32, s32, s32, s32, Vec *, s32, s32, s32);
 extern s32 func_08866284(Obj *);
 extern s32 func_0888553C(s32, s32, u16, s32, u16);
 extern void func_08885E9C(char *);
 extern u16 func_088900C4(char *, s32);
 extern u8 func_088D6A1C(Obj *, u8);
-extern s32 func_088D6A54(Obj *, u8);
+extern u8 func_088D6A54(Obj *, u8);
 extern u8 func_088DA324(Obj *, Obj *);
 extern u8 func_088DACA4(Obj *);
 extern u8 func_088DAE98(Obj *, s32);
@@ -256,9 +256,9 @@ void func_09A6B030_game_task(Obj *o)
                     }
                 }
                 lvl = 0;
-                if (func_088D6A54(o, 0xA) != 0) {
+                if (func_088D6A54(o, 0xA)) {
                     lvl = 4;
-                } else if (func_088D6A54(o, 0xB) != 0) {
+                } else if (func_088D6A54(o, 0xB)) {
                     lvl = 8;
                 }
                 if (lvl > 0 && ((lvl - 1) & func_088900C4(D_08A631A0, 1)) == 0) {

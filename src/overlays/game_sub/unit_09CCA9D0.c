@@ -58,8 +58,8 @@ extern s32 D_09A4F0C4;
 extern s32 D_08A62D8C;
 
 extern char *func_088DCEBC(s32, s32);
-extern s32 func_08865BAC(UnkObj_A *);
-extern s32 func_08864408(char *, s32, f32);
+extern u8 func_08865BAC(UnkObj_A *);
+extern u8 func_08864408(char *, s32, f32);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 
@@ -107,7 +107,7 @@ void func_09CCA9D0_game_sub(Obj *o) {
         flags = *(u32 *)(D_089CC438 + 0x6AF14);
         if (((s32)((flags & 0x200) != 0) == 1 && e->unk324 == 0x19E) ||
             ((s32)((flags & 1) != 0) == 1 && e->unk324 == 0x586)) {
-            if (func_08864408(e->unk80, 0, 66.0f) == 0) {
+            if (!func_08864408(e->unk80, 0, 66.0f)) {
                 continue;
             }
             v.y = e->unk204;

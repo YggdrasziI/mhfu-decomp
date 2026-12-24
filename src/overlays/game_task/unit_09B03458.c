@@ -25,7 +25,7 @@ typedef struct Vec {
 
 extern s32 D_08A62C7C;
 void func_0886AD0C(s32 arg0, char *arg1);
-extern s32 func_08864408(float, char *, s32);
+extern u8 func_08864408(float, char *, s32);
 extern void func_09AD8638_game_task(char *self);
 extern void func_09AC5228_game_task(char *, s32, s32, s32);
 extern u16 func_09AC8AF0_game_task(char *, Vec *, Vec *);
@@ -110,8 +110,8 @@ void func_09B03458_game_task(char *p) {
         }
         break;
     case 4:
-        if (func_08864408(42.0f, p + 0x80, 0) != 0) {
-            if (func_08864408(170.0f, p + 0x80, 0) == 0) {
+        if (func_08864408(42.0f, p + 0x80, 0)) {
+            if (!func_08864408(170.0f, p + 0x80, 0)) {
                 W(0x1F4) = W(0x1F4) + (u16)(u32)(256.0f * F(0x4B0));
             }
         }

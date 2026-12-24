@@ -23,7 +23,7 @@ extern s32 D_09A4F0C4;
 extern VA0_0 **D_09A4F060;
 extern s32 D_08A62C7C;
 extern u8 D_0899D19D[];
-extern char *func_088DCEBC(s32, u8);
+extern char *func_088DCEBC(s32, s32);
 extern u8 func_09A6FA00(char *, u16);
 extern u8 func_09A6E5A8(char *);
 extern u8 func_09A6EE30(char *);

@@ -46,7 +46,7 @@ extern void func_09D1B0F0_em55(Obj *);
 extern void func_09AD9DD8(Obj *, char *);
 extern u8 func_09AD9DE0(Obj *, char *); /* u8: the caller masks the result (s32 gives 99.51 %) */
 extern void func_08865A9C(Obj *, s32);
-extern s32 func_08864348(f32, char *, s32);
+extern u8 func_08864348(f32, char *, s32);
 extern void func_09B658B8(char *, void *, s32, s32, s32, s32);
 extern char *D_09C18FD0;
 extern char D_09D2A360_em55[];

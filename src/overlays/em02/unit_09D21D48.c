@@ -8,7 +8,7 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
 
-extern s32 func_08864348(char *, s32, f32);
+extern u8 func_08864348(char *, s32, f32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u8 func_09AD9B50(UnkObj_A *, u16, s32);
 extern void func_09D1F928_em02(UnkObj_A *p, s32 a1, s32 a2);
@@ -37,7 +37,7 @@ void func_09D21D48_em02(UnkObj_A *p, u8 arg1) {
         break;
     case 2:
         func_09AD9B50(p, *(u16 *)(q + 0x54), 2);
-        if (func_08864348(p->unk80, 0, 30.0f) != 0) {
+        if (func_08864348(p->unk80, 0, 30.0f)) {
             func_09D1F928_em02(p, 0, 0);
             switch (arg1) {
             case 0:
@@ -53,7 +53,7 @@ void func_09D21D48_em02(UnkObj_A *p, u8 arg1) {
             *(s8 *)(q + 0x1A) -= 1;
         }
         if (*(s8 *)(q + 0x1A) <= 0) {
-            if (func_08864348(p->unk80, 0, 76.0f) != 0) {
+            if (func_08864348(p->unk80, 0, 76.0f)) {
                 p->unk1D5 += 1;
                 func_09AC5228(p, 10, 10, 30);
             }

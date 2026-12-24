@@ -26,7 +26,7 @@ typedef struct {
     s32 w18;
 } Arg;
 
-extern s32 func_08864408(char *, s32, f32);
+extern u8 func_08864408(char *, s32, f32);
 extern void func_08865A64(char *, s32);
 extern void func_08865A9C(char *, s32);
 extern void func_09AC5228_game_task(char *, s32, s32, s32);

@@ -7,12 +7,14 @@
 #include "unk_game.h"
 
 typedef unsigned short u16;
+typedef short s16;
+typedef unsigned char u8;
 typedef int s32;
 
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern s32 func_088D72A4(s32, s32, s32, s32);
+extern s32 func_088D72A4(s32, s32, s16, u8);
 extern void func_088D8900(s32);
 
 void func_08828884(char *arg0) {

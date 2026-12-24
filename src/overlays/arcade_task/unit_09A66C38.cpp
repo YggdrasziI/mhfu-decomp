@@ -71,7 +71,7 @@ extern s32 func_09A6D818_arcade_task(char *);
 extern char *func_09A6E348_arcade_task(char *, u16);
 extern int sprintf(char *, char *, ...);
 extern void func_088188B4(char *);
-extern void func_088197A0(char *, u8, s32, s32, s32);
+extern void func_088197A0(char *, s32, s32, s32, s32);
 extern void func_0881AAA4(char *, char *, u8);
 extern void func_0881C098(char *, u8 *, u16, u8);
 extern s32 func_0881C2E4(char *, u8 *, u16, u8);

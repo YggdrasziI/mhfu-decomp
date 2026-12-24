@@ -8,17 +8,18 @@
 #pragma optimize_for_size off
 
 typedef int s32;
+typedef short s16;
 typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern s32 func_09AD95B8(UnkObj_A *, u16, u16, u16, u16);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern s32 func_08864408(char *, s32, float);
-extern s32 func_08864348(char *, s32, float);
+extern u8 func_08864408(char *, s32, float);
+extern u8 func_08864348(char *, s32, float);
 extern u16 func_088900C4(char *, s32);
 extern void func_09C8A430(float, UnkObj_A *, s32, s32);
-extern void func_09C7F280(UnkObj_A *, s32, s32, s32);
+extern void func_09C7F280(UnkObj_A *, s16, s32, s32);
 extern void func_09B63D30(char *, UnkObj_A *, s32, s32, s32, s32, s32);
 extern void func_09D1CDC8_em40(UnkObj_A *);
 extern void func_09AD9508(UnkObj_A *);

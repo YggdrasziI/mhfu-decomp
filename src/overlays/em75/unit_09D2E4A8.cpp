@@ -68,8 +68,8 @@ extern char *D_09C18FD0;
 
 void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
 void func_08865E40(Obj *o);
-s32 func_08864348(f32, char *, s32);
-s32 func_08864408(f32, char *, s32);
+u8 func_08864348(f32, char *, s32);
+u8 func_08864408(f32, char *, s32);
 u16 func_09AC8AF0(Obj *o, char *a, char *b);
 void func_09AC8DE0(Obj *o, s32 *q);
 u8 func_09AD9B50(Obj *o, u16 a1, s32 a2);
@@ -78,7 +78,7 @@ void func_09D26158_em75(Obj *p, s16 a1, s32 a2);
 }
 
 static inline bool frame_between(Obj *obj, f32 from, f32 to) {
-    if ((u8)func_08864408(from, obj->f80, 0) && !(u8)func_08864408(to, obj->f80, 0)) {
+    if (func_08864408(from, obj->f80, 0) != 0 && func_08864408(to, obj->f80, 0) == 0) {
         return true;
     }
     return false;
@@ -209,7 +209,7 @@ extern "C" void func_09D2E4A8_em75(Obj *obj, s32 kind, s32 far, s32 alt, s32 opt
             func_09B661E8(D_09C18FD0, obj, 0x16);
         }
     case 3:
-        if ((u8)func_08864408(12.0f, obj->f80, 0) == 1) {
+        if (func_08864408(12.0f, obj->f80, 0) == 1) {
             q->bA = 0;
         }
         if ((u8)func_08864348(12.0f, obj->f80, 0) == 1) {
@@ -221,7 +221,7 @@ extern "C" void func_09D2E4A8_em75(Obj *obj, s32 kind, s32 far, s32 alt, s32 opt
                 q->ang[1] -= turn[far][1];
             }
         }
-        if ((u8)func_08864408(12.0f, obj->f80, 0) == 1) {
+        if (func_08864408(12.0f, obj->f80, 0) == 1) {
             func_09AC8DE0(obj, q->ang);
         }
         if ((bool)(obj->flagsBC & 1) == 0) {
@@ -287,7 +287,7 @@ extern "C" void func_09D2E4A8_em75(Obj *obj, s32 kind, s32 far, s32 alt, s32 opt
                 q->ang[1] += (u16)(turn[far][1] * 2);
             }
         }
-        if ((u8)func_08864408(12.0f, obj->f80, 0) == 1) {
+        if (func_08864408(12.0f, obj->f80, 0) == 1) {
             func_09AC8DE0(obj, q->ang);
         }
         if ((bool)(obj->flagsBC & 1) == 0) {
@@ -303,7 +303,7 @@ extern "C" void func_09D2E4A8_em75(Obj *obj, s32 kind, s32 far, s32 alt, s32 opt
         break;
     case 7:
         if (q->count <= 0) {
-            if ((u8)func_08864408(28.0f, obj->f80, 0) == 1) {
+            if (func_08864408(28.0f, obj->f80, 0) == 1) {
                 if (alt == 0) {
                     obj->state = 0x14;
                     if (q->side == 0) {
@@ -343,7 +343,7 @@ extern "C" void func_09D2E4A8_em75(Obj *obj, s32 kind, s32 far, s32 alt, s32 opt
                 q->ang[1] -= (u16)(turn[far][1] * 2);
             }
         }
-        if ((u8)func_08864408(12.0f, obj->f80, 0) == 1) {
+        if (func_08864408(12.0f, obj->f80, 0) == 1) {
             func_09AC8DE0(obj, q->ang);
         }
         if ((bool)(obj->flagsBC & 1) == 0) {
@@ -358,7 +358,7 @@ extern "C" void func_09D2E4A8_em75(Obj *obj, s32 kind, s32 far, s32 alt, s32 opt
         }
         break;
     case 10:
-        if ((u8)func_08864408(28.0f, obj->f80, 0) == 1) {
+        if (func_08864408(28.0f, obj->f80, 0) == 1) {
             if (alt == 0) {
                 obj->state = 0x14;
                 if (q->side == 0) {

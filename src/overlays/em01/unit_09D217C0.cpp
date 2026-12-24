@@ -102,7 +102,7 @@ extern void func_09AC5228(VObj *, s32, s32, s32);
 extern u8 func_09AD9B50(VObj *, u16, s32);
 extern void func_09AD9470(VObj *);
 extern void func_08865E40(VObj *);
-extern s32 func_08864408(char *, s32, f32);
+extern u8 func_08864408(char *, s32, f32);
 extern void func_09ACF6B0(VObj *, s32 *, f32, f32);
 extern void func_09AC8DE0(VObj *, s32 *);
 extern s32 func_09AB9FC8(VObj *, u8, Vec *, s32);

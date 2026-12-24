@@ -58,10 +58,10 @@ extern "C" {
 extern char *D_09C18FD0_game_task;
 
 extern void func_08865E40(char *);
-extern s32 func_08865BAC(char *);
-extern void func_08865F24(char *, Vec *, s32);
+extern u8 func_08865BAC(char *);
+extern void func_08865F24(char *, Vec *, s16);
 extern void func_09B4E4C8_game_task(char *, u8);
-extern s32 func_09B4E2F0_game_task(char *);
+extern s16 func_09B4E2F0_game_task(char *);
 extern u16 func_09AC8AF0_game_task(char *, Vec *, Vec *);
 extern void func_09AD9860_game_task(char *, f32, f32, u16);
 extern u8 func_09AD9A10_game_task(char *, s32, u8);
@@ -118,7 +118,7 @@ void func_09B4F918_game_task(char *self) {
             *(f32 *)(self + 0x248) = 9.6f;
         }
         if (func_09AD9A10_game_task(self, 0x20, 2) == 1) {
-            if ((u8)func_08865BAC(self)) {
+            if (func_08865BAC(self) != 0) {
                 func_08865F24(self, &v, 2);
                 func_09C752D0(&v, 0, 1.0f);
                 func_09B64070_game_task(D_09C18FD0_game_task, &v, 0x22, *(u16 *)(self + 0x29A), 0);

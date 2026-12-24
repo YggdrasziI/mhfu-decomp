@@ -48,7 +48,7 @@ static inline u16 cur_id(char *g) {
     return base_id(id);
 }
 
-extern "C" s32 func_09A6F168_game_task(char *a0, u8 a1) {
+extern "C" u8 func_09A6F168_game_task(char *a0, u8 a1) {
     if (a1 == 1 && D_089CC438->unk38E > 0) {
         return 0;
     }

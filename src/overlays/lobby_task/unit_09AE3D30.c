@@ -43,7 +43,7 @@ extern void func_08819CF8(char *, u8);
 extern char *func_08851528(char *, u16);
 extern char *func_0885151C(char *, u16);
 extern s32 func_0885C33C(char *, u16);
-extern void func_0882FA24(Out *, Box *, char *, s32, s32);
+extern void func_0882FA24(Out *, Box *, char *, s16, s16);
 extern void func_0882F580(char *, Out *, char *, s32, s32, s32);
 extern void func_0882FC50(char *, Frame *, char *, s32);
 extern void func_08890E38(char *, s8);

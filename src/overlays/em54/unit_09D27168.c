@@ -10,7 +10,7 @@ typedef unsigned short u16;
 typedef float f32;
 
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern s32 func_08864348(f32, char *, s32);
+extern u8 func_08864348(f32, char *, s32);
 extern void func_09D211F8_em54(UnkObj_A *, s32, s32);
 extern void func_09D21200_em54(UnkObj_A *, u8);
 extern void func_09C9BF10(f32, UnkObj_A *, s32, s32, s32);

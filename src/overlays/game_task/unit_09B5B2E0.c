@@ -12,14 +12,14 @@ typedef float f32;
 
 extern f32 *D_09BF6858_game_task[];
 
-s32 func_09B5B2E0_game_task(char *self) {
+u8 func_09B5B2E0_game_task(char *self) {
     f32 *tbl;
     char *sub;
     f32 x;
     f32 a;
     f32 *e;
     s32 i;
-    s32 ret;
+    u8 ret;
 
     sub = self + 0x790;
     tbl = D_09BF6858_game_task[*(u8 *)(self + 0x7C3)];

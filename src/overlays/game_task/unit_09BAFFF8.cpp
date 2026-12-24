@@ -39,13 +39,13 @@ struct VObj {
 
 extern "C" {
 extern void func_088D5C74(char *, s32, s32, s32);
-extern s32 func_08864408(f32, char *, s32);
+extern u8 func_08864408(f32, char *, s32);
 extern void func_09A6F4C0_game_task(char *obj, s32 arg1, s16 a, s16 b);
 extern void func_09A677F8_game_task(char *, s32, s32, s32);
 
 /* 1 when the animation frame is between lo and hi. */
 static inline s32 in_frames(char *p, f32 lo, f32 hi) {
-    if ((u8)func_08864408(lo, p + 0x80, 0) && !(u8)func_08864408(hi, p + 0x80, 0)) {
+    if (func_08864408(lo, p + 0x80, 0) != 0 && func_08864408(hi, p + 0x80, 0) == 0) {
         return 1;
     }
     return 0;
@@ -64,7 +64,7 @@ void func_09BAFFF8_game_task(char *p) {
             *(u8 *)(p + 0x1D5) = *(u8 *)(p + 0x1D5) + 1;
             func_088D5C74(p, 0x579, 0, 0x44);
         } else if (*(u8 *)(p + 0x1D6) != 0) {
-            if ((u8)func_08864408(32.0f, p + 0x80, 0)) {
+            if (func_08864408(32.0f, p + 0x80, 0) != 0) {
                 ((VObj *)p)->v_6C(1, 0x25, 0xC);
             }
         } else if ((u8)in_frames(p, 2.0f, 30.0f) && *(u8 *)(p + 0x1D6) == 0 && (s32)((*(u32 *)(p + 0x614) & 1) != 0) == 0) {

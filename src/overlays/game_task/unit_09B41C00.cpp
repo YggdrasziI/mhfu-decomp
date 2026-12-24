@@ -99,9 +99,9 @@ static inline void rot_yp(Vec *v, f32 a) {
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern char *D_09C18FD0_game_task;
-s32 func_08864348(f32, char *, s32);
-s32 func_08865BAC(Obj *);
-void func_08865F24(Obj *, Vec *, s32);
+u8 func_08864348(f32, char *, s32);
+u8 func_08865BAC(Obj *);
+void func_08865F24(Obj *, Vec *, s16);
 u8 func_09B31CC8_game_task(Obj *);
 u8 func_09B31D00_game_task(Obj *);
 u8 func_09B31D38_game_task(Obj *);
@@ -418,7 +418,7 @@ void func_09B41C00_game_task(Obj *o) {
         }
         if (KEY(10.0f)) {
             func_09B418A8_game_task(o, 1, 0x28, 1.0f);
-            if ((u8)func_08865BAC(o)) {
+            if (func_08865BAC(o) != 0) {
                 func_09C7F420(&o->v200, o->w1F4, 0xA, 0, 0.4f * o->f220);
             }
         }

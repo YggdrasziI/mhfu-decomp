@@ -122,7 +122,7 @@ static inline f32 ang_rad(s32 a) { return 9.58738e-5f * (f32)(a & 0xFFFF); }
 extern "C" {
 extern void func_09A75930_game_task(Obj *, s32, s32, s32);
 extern void func_09A77750_game_task(Obj *, u8);
-extern s32 func_08864348(f32, char *, s32);
+extern u8 func_08864348(f32, char *, s32);
 
 void func_09A81FC0_game_task(Obj *o) {
     Vec in;
@@ -173,7 +173,7 @@ void func_09A81FC0_game_task(Obj *o) {
         o->u120C = 1;
         break;
     case 1:
-        if (func_08864348(24.0f, (char *)o + 0x80, 0) != 0) {
+        if (func_08864348(24.0f, (char *)o + 0x80, 0)) {
             o->u280 = 3;
             o->u120C = 2;
         }

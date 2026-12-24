@@ -23,7 +23,7 @@ extern char *D_09B22D70_lobby_task;
 extern s32 D_09CFBBF0;
 
 extern s32 __ptmf_test(f32 *);
-extern void func_08813560(char *, s32, s32, s32);
+extern void func_08813560(char *, s32, s32, s8);
 extern void func_08813DAC(char *);
 extern s32 func_08813DD8(char *);
 extern void func_0884D790(char *, s16, s32);
@@ -37,7 +37,7 @@ extern s32 func_08886064(char *);
 extern u16 func_0888606C(char *);
 extern void func_08886074(char *, s32);
 extern s32 func_0888607C(char *, u16);
-extern char *func_088DCEBC(s32, u8);
+extern char *func_088DCEBC(s32, s32);
 extern void func_09A6C180_lobby_task(char *);
 extern void func_09A77938_lobby_task(char *);
 extern s32 func_09C2AB58(s32);

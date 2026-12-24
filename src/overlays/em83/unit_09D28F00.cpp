@@ -14,7 +14,7 @@ extern "C" {
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 
-extern s32 func_08865BAC(char *p);
+extern u8 func_08865BAC(char *p);
 }
 
 static inline bool is_plain(u16 id) {

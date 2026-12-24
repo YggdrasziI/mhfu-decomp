@@ -29,8 +29,8 @@ typedef struct {
 extern char *D_08A631A8;
 extern char D_08938478[];
 
-extern void func_0882DCA0(char *, u16, u16, u16, u16, s32);
-extern void func_0882DCA8(char *, u16, u16, u16, u16, s32);
+extern void func_0882DCA0(char *, s32, u16, u16, u16, s32);
+extern void func_0882DCA8(char *, s32, u16, u16, u16, s32);
 extern void func_08832228(char *, u16, u16, u16, u16, s32);
 extern void func_08890DE8(char *, u8, u8);
 extern void func_08890E40(char *, s32);

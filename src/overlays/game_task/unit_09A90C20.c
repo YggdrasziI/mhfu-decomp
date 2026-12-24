@@ -4,9 +4,10 @@
  */
 
 typedef short s16;
+typedef unsigned char u8;
 typedef int s32;
 
-extern s32 func_088D6A54(void *, unsigned char);
+extern u8 func_088D6A54(void *, unsigned char);
 
 void func_09A90C20_game_task(char *p)
 {

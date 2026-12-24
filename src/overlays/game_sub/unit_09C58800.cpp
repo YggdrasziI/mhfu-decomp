@@ -71,7 +71,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern char *D_09D1A060_game_sub;
 extern s16 D_09CE54E0_game_sub[];
-extern s32 func_08865BAC(void *);
+extern u8 func_08865BAC(void *);
 extern s32 func_08865F68(char *arg0, s16 arg1);
 extern void func_08865F24(char *arg0, Vec *arg1, s16 arg2);
 extern f32 func_09C3DA00_game_sub(char *, Vec *);

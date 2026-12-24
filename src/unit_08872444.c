@@ -31,8 +31,8 @@ extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern s32 D_09A4F0C4;
 
-extern char *func_088DCEBC(s32, u8);
-extern s32 func_088D6A1C(char *, u8);
+extern char *func_088DCEBC(s32, s32);
+extern u8 func_088D6A1C(char *, u8);
 extern s32 func_088900C4(char *, s32);
 extern u16 func_0887265C(s32, char *);
 

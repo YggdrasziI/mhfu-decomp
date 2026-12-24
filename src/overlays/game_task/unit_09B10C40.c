@@ -20,7 +20,7 @@ typedef struct Obj {
     s32 unk414;
 } Obj;
 
-extern s32 func_08864408(f32, char *, s32);
+extern u8 func_08864408(f32, char *, s32);
 extern void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
 extern void func_09B11CB0_game_task(Obj *, u8);
 extern u8 func_09B11F80_game_task(Obj *);

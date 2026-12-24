@@ -48,7 +48,7 @@ typedef struct Obj {
 extern char *D_09D19760_game_sub;
 extern char *D_08A631A0;
 
-extern s32 func_08865BAC(char *);
+extern u8 func_08865BAC(char *);
 extern Obj *func_09C2E958_game_sub(char *);
 extern void func_09C56ED8_game_sub(Obj *);
 extern u16 func_088900C4(char *, s32);

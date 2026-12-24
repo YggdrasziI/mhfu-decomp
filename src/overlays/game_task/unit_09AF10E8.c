@@ -5,9 +5,10 @@
 
 /* func_09AF10E8_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
+typedef unsigned char u8;
 typedef float f32;
 
-extern s32 func_08864348(char *, s32, f32);
+extern u8 func_08864348(char *, s32, f32);
 extern void func_09ACB610_game_task(char *, s32, s32, s32);
 
 void func_09AF10E8_game_task(char *o, s32 n, s32 a2, s32 a3, s32 a4) {

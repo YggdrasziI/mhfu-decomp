@@ -7,7 +7,7 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-s32 func_088568AC(s32, u16);
+s32 func_088568AC(s32, s32);
 extern s32 D_089CC438;
 
 s32 func_0887019C(s32 arg0, char *arg1) {

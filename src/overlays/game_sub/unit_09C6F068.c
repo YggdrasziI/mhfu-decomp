@@ -36,7 +36,7 @@ typedef struct {
 } List;
 
 extern char *D_09D19760_game_sub;
-extern s32 func_08865BAC(void *);
+extern u8 func_08865BAC(void *);
 extern s16 func_09C729F0_game_sub(Vec *, char *, s32, s32, s32, s32);
 extern s32 func_09C74D48_game_sub(char *, Vec *, f32, s16, s32);
 extern Obj *func_09C2E5B0_game_sub(char *);

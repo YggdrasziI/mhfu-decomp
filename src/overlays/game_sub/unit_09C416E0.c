@@ -59,7 +59,7 @@ typedef struct Obj {
 extern char *D_089CC438;
 extern s32 D_09D1A060_game_sub;
 
-extern s32 func_08865BAC(void *);
+extern u8 func_08865BAC(void *);
 extern void func_09C38988_game_sub(Obj *o, s32 k, Sphere *out);
 extern void func_09C41D28_game_sub(Vec *out, Ang *a);
 extern void func_09C41D10_game_sub(Mtx *m);

@@ -18,8 +18,8 @@ extern char *D_089CC438;
 extern u16 D_089ACA0C[];
 
 extern void func_088D5C74(char *, s32, s32, s32);
-extern s32 func_08864348(f32, char *, s32);
-extern s16 func_08831FF8(char *, char *, u16, s32, u8, u8);
+extern u8 func_08864348(f32, char *, s32);
+extern s16 func_08831FF8(char *, char *, s32, s32, u8, s32);
 extern void func_088D8900(char *);
 extern void func_08885E3C(char *, s16);
 extern char *func_0885151C(char *, u16);
@@ -42,7 +42,7 @@ void func_09AB4E40_lobby_task(char *p) {
         break;
     case 1:
     default:
-        if (func_08864348(90.0f, p + 0x80, 0) != 0) {
+        if (func_08864348(90.0f, p + 0x80, 0)) {
             if (UH(q, 0xAC) != 0) {
                 func_08831FF8(D_089CBBEC, p, UH(q, 0xAC), H(p, 0x64A), 3, 1);
                 func_088D8900(p);

@@ -77,10 +77,10 @@ typedef struct {
     char *ent;
 } Rec;
 
-extern Rec *func_088DCEBC(s32, u8);
+extern Rec *func_088DCEBC(s32, s32);
 extern s32 func_08838AB4(char *, u8, u8);
 extern s32 func_0882A864(char *, s32);
-extern void func_08890E08(char *, s32);
+extern void func_08890E08(char *, s8);
 extern void func_08825DA8(char *);
 extern void func_08890E38(char *, s8);
 extern void func_08890DE8(char *, s8, u8);
@@ -90,7 +90,7 @@ extern char *func_09A7B7D0(s32, u16);
 extern void func_0889134C(char *, char *, ...);
 extern void func_08891474(char *, s16, s16, char *, ...);
 extern s32 func_08890E48(char *, char *);
-extern void func_08838B08(char *, s32, s16, s16, s16, u32, s32);
+extern void func_08838B08(char *, s16, s16, s16, s16, u32, u8);
 extern void func_08838E0C(char *, s32, u16, s32, s32, s32);
 extern u8 func_09C19580(s32, u16);
 extern u8 func_09C1B868(s32);

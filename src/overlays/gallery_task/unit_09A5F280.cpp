@@ -39,7 +39,7 @@ extern s32 func_08898694(s32, s32, s32);
 extern void func_0884FAFC(char *, s32);
 extern void func_0888571C(char *, s32, s32);
 extern void func_088807CC(char *, u16);
-extern void func_0884D790(char *, s32, s32);
+extern void func_0884D790(char *, s16, s32);
 extern s32 func_09A603F8_gallery_task(char *, s8);
 
 void func_09A5F280_gallery_task(char *arg0) {

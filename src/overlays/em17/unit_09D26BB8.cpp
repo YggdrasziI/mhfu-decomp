@@ -79,7 +79,7 @@ extern Unk089CC438 *D_089CC438;
 extern u16 D_09CE4808[];
 
 extern void func_09AC5228(char *, s32, s32, s32);
-extern s32 func_08864408(char *, s32, f32);
+extern u8 func_08864408(char *, s32, f32);
 extern void func_08812F90(char *arg0, s32 arg1, char *arg2);
 extern void func_09D1E2D0_em17(char *, s32);
 extern u8 func_09D1E610_em17(char *);
@@ -123,7 +123,7 @@ void func_09D26BB8_em17(Obj *p) {
             p->f248 = 20.0f;
             break;
         case 1:
-            if (func_08864408(p->c080, 0, 90.0f) != 0) {
+            if (func_08864408(p->c080, 0, 90.0f)) {
                 p->b280 = 2;
                 ok = func_09D1E610_em17((char *)p);
             }

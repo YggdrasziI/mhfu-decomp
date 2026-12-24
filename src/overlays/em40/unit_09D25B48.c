@@ -7,7 +7,7 @@ typedef float f32;
 extern char *D_089CBBE4;
 
 extern void func_09AC5228(char *, s32, s32, s32);
-extern s32 func_08864408(char *, s32, f32);
+extern u8 func_08864408(char *, s32, f32);
 extern void func_08812F90(char *arg0, s32 arg1, char *arg2);
 extern void func_09AD7A08(char *, char *, s32);
 extern void func_09D1C988_em40(char *, u8);
@@ -30,7 +30,7 @@ void func_09D25B48_em40(char *p) {
         func_09AD7A08(p, p + 0x200, 0);
         break;
     case 1:
-        if (func_08864408(p + 0x80, 0, 76.0f) != 0) {
+        if (func_08864408(p + 0x80, 0, 76.0f)) {
             p[0x280] = 2;
             done = func_09D1CCA0_em40(p);
         }

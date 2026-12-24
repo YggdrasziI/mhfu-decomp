@@ -8,7 +8,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-extern s32 func_08864348(char *, s32, f32);
+extern u8 func_08864348(char *, s32, f32);
 extern void func_08865E40(UnkObj_A *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09AC8DE0(UnkObj_A *, char *);
@@ -25,7 +25,7 @@ void func_09D23690_em17(UnkObj_A *p) {
         func_09AC5228(p, 0x77, 0, 0);
         func_08865E40(p);
     case 1:
-        if (func_08864348(p->unk80, 0, 70.0f) != 0) {
+        if (func_08864348(p->unk80, 0, 70.0f)) {
             p->unk1D5 += 1;
             p->unk244 = 73.0f;
             p->unk254 = -3.38f;

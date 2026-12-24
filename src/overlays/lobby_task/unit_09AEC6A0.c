@@ -66,7 +66,7 @@ extern int sprintf(char *, char *, ...);
 extern void func_0882A9DC(char *, u16, u16, s32);
 extern void func_0882C11C(char *, u16, u16, s16, s16, u8, u8, u8, u8, s32);
 extern void func_0882D8DC(char *, u16, u16, u16, u16, u8, u8, u8, u8);
-extern void func_0882DCA0(char *, u16, u16, u16, u16, u8);
+extern void func_0882DCA0(char *, u16, u16, s32, s32, u8);
 extern void func_0882E2C0(char *, u16, u16, u16, u16, u16, u8, u8);
 extern void func_0882E6F0(char *, u16, u16, u16, u8);
 extern void func_0882FC50(char *, Box *, char *, u8);

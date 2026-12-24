@@ -93,14 +93,14 @@ extern void func_08818028(char *, s16, s16, u8, u16, u8);
 extern s32 func_0885B5B8(char *, s16, s16, s32, s32, s32);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E38(char *, s8);
-extern void func_0882FA24(Box *, void *, char *, s32, s32);
+extern void func_0882FA24(Box *, void *, char *, s16, s16);
 extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
 extern s32 func_0885BE08(char *, s32, s32);
 extern u8 func_0885C718(s8);
 extern char *func_08825104(char *, s32);
 extern s32 func_08828F3C(char *, Pair *);
 extern s32 func_088568AC(char *, s32);
-extern void func_088197A0(char *, u8, s32, s32, s32);
+extern void func_088197A0(char *, s32, s32, s32, s32);
 
 void func_088172D8(char *arg0) {
     s16 xoffs[7] = { 8, 0x20, 0x1F, 0x30, 0x20, 0x25, 8 };

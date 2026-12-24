@@ -6,6 +6,7 @@
  */
 
 typedef short s16;
+typedef unsigned short u16;
 typedef int s32;
 typedef unsigned char u8;
 
@@ -22,10 +23,10 @@ extern char D_089BAB98;
 extern char D_089BAEC8;
 extern s32 __ptmf_test(void *);
 extern void func_08897298(s32);
-extern s32 func_08890284(char *, s32, s32);
+extern u8 func_08890284(char *, u16, s32);
 extern void func_08890144(char *, s32, s32);
 extern s32 func_088901E0(char *, ...);
-extern void func_088901F8(char *, s32, s32);
+extern void func_088901F8(char *, u16, s32);
 
 char *func_08906744(char *arg0) {
     T t;
@@ -65,7 +66,7 @@ void func_0890682C(Obj *p) {
     T t;
     switch (p->step) {
     case 0:
-        if (!(u8)func_08890284(D_08A631A0, 0x3F, 1)) {
+        if (func_08890284(D_08A631A0, 0x3F, 1) == 0) {
             func_08890144(D_08A631A0, 0x4A, 1);
             p->step++;
         } else {

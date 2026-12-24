@@ -16,12 +16,12 @@ typedef struct Pt {
 
 extern Pt *D_09BDBA38_game_task[];
 
-s32 func_09B11E90_game_task(char *self, char *arg) {
+u8 func_09B11E90_game_task(char *self, char *arg) {
     Pt *p;
     f32 v;
     f32 x;
     s32 i;
-    s32 ret = 0;
+    u8 ret = 0;
 
     p = D_09BDBA38_game_task[*(u8 *)(arg + 0x43)];
     if (p == 0) {

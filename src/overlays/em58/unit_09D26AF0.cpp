@@ -50,7 +50,7 @@ extern char D_09D2ABB0_em58[];
 
 extern f32 func_088526B4(char *);
 extern u32 func_088900C4(char *, s32);
-extern void func_08865F24(char *, Vec *, s32);
+extern void func_08865F24(char *, Vec *, s16);
 extern s32 func_09CAE948(s32, s32, s32, s32, s32, s32, s32, Vec *, Vec *, char *, Vec *, char *, char *);
 extern s32 func_09CADE18(s32, s32, s32, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
 

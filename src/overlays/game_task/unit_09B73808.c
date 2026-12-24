@@ -126,7 +126,7 @@ extern f32 D_09C015E8_game_task[];
 extern s8 func_088DE060(char *, s32);
 extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);
-extern void func_08861D7C(char *, char *, Mtx *, s16, u16, Col);
+extern void func_08861D7C(char *, char *, Mtx *, s16, s32, Col);
 extern void func_09C34320(char *, Col *);
 extern void func_09B80A00_game_task(Obj *, Mtx *, Vec *);
 extern void func_09B80AF8_game_task(Obj *, Key *, s32, Col *);

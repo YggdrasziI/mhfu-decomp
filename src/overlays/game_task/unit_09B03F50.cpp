@@ -82,7 +82,7 @@ void func_09B05B28_game_task(Obj *p, s8 a1);
 void func_09B05E68_game_task(Obj *p, s8 a1);
 void func_09AC8CF8_game_task(Obj *o, IVec *ang);
 void func_08865E40(Obj *p);
-s32 func_08864348(float, char *, s32);
+u8 func_08864348(float, char *, s32);
 
 static inline bool isHeld(Obj *p) {
     return (bool)(p->hBC & 1) != 0;
@@ -253,7 +253,7 @@ void func_09B03F50_game_task(Obj *p) {
         break;
     case 14:
         p->timer--;
-        if (func_08864348(50.0f, p->sub080, 0) != 0) {
+        if (func_08864348(50.0f, p->sub080, 0)) {
             p->w4B0 = 0;
         }
         if (p->timer <= 0) {

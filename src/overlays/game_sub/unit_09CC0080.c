@@ -58,7 +58,7 @@ extern Unk089CC438 *D_089CC438;
 extern char *D_09C121B0;
 extern s8 D_089AA1C8[];
 
-extern s32 func_08865BAC(char *);
+extern u8 func_08865BAC(char *);
 extern void func_09ACB3E0(char *, s32, s32, s32, u8, Vec *, s32);
 extern void func_09C6F4B8_game_sub(Vec *, s32, f32);
 

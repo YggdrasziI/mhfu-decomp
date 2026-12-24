@@ -17,7 +17,7 @@ typedef struct Sub {
 } Sub;
 
 extern char *D_09C18FD0;
-extern s32 func_08864348(char *, s32, float);
+extern u8 func_08864348(char *, s32, float);
 extern void func_09B633E8(char *, char *, s32);
 extern void func_09B634B0(char *, char *, s32, s32);
 extern void func_09B64F30(char *, char *, s32, u8);
@@ -26,7 +26,7 @@ extern void func_09C6F370(char *, s32, s32, f32);
 extern void func_09C79370(char *, u8, u8, f32);
 extern void func_09D211F0_em07(char *p, s32 frame, s32 id);
 
-static inline s32 frame_scaled(char *p, f32 t) {
+static inline u8 frame_scaled(char *p, f32 t) {
     if (*(f32 *)(p + 0x4B0) != 1.0f && t == 2.0f) {
         t *= *(f32 *)(p + 0x4B0);
     }

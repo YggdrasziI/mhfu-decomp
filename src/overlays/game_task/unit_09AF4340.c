@@ -21,7 +21,7 @@ extern u8 func_088D6A1C(char *, u8);
 extern s32 func_088568AC(char *, s32);
 extern u16 *func_08856884(char *, s32);
 extern u8 *func_0885C580(char *, s32);
-extern s32 func_088D72A4(char *, u16, s16, s32);
+extern s32 func_088D72A4(char *, u16, s16, u8);
 extern u8 func_08830728(char *, s8, s16, s16);
 
 s32 func_09AF4340_game_task(char *ctx, char *self, char *out) {

@@ -19,7 +19,7 @@ typedef struct Vec {
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern char *func_088DCEBC(s32, s32);
-extern s32 func_08865BAC(void *);
+extern u8 func_08865BAC(void *);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     asm {

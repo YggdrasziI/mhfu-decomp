@@ -16,10 +16,10 @@ typedef struct Tbl {
 extern s32 D_09A4F0C4;
 extern Tbl *D_09BC8258_game_task[];
 extern s32 D_09BC7F60_game_task[];
-extern char *func_088DCEBC(s32, u8);
+extern char *func_088DCEBC(s32, s32);
 extern u8 func_088D6A1C(char *, u8);
 extern s32 func_09AC9640_game_task(char *, u8);
-extern s32 func_09AD2CF0_game_task(char *, s32);
+extern u8 func_09AD2CF0_game_task(char *, s32);
 
 void func_09ACCFF8_game_task(char *p, s32 idx, s32 col, s32 kind) {
     char *obj;

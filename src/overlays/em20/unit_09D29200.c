@@ -34,8 +34,8 @@ extern s16 D_09D30400_em20[][4];
 extern s16 D_09D30402_em20[][4];
 extern s16 D_09D30404_em20[][4];
 extern s16 D_09D30406_em20[][4];
-extern s32 func_08864348(f32, char *, s32);
-extern s32 func_08864408(f32, char *, s32);
+extern u8 func_08864348(f32, char *, s32);
+extern u8 func_08864408(f32, char *, s32);
 extern u16 func_088900C4(char *, s32);
 extern char *func_0886421C(char *, s32);
 extern void func_09B64908(char *, UnkObj_A *, s32);
@@ -50,7 +50,7 @@ extern void func_09D2C658_em20(UnkObj_A *p);
 extern void func_09D2C660_em20(UnkObj_A *p);
 extern void func_09D2C668_em20(UnkObj_A *p);
 
-static inline s32 frame_scaled(UnkObj_A *p, f32 t) {
+static inline u8 frame_scaled(UnkObj_A *p, f32 t) {
     if (p->unk4B0 != 1.0f) {
         t *= p->unk4B0;
     }
@@ -63,7 +63,7 @@ static inline s32 flag20(UnkObj_A *p) {
 
 static inline s32 window(UnkObj_A *p, f32 a, f32 b) {
     s32 r;
-    if ((u8)func_08864408(a, p->unk80, 0) && !(u8)func_08864408(b, p->unk80, 0)) {
+    if (func_08864408(a, p->unk80, 0) != 0 && func_08864408(b, p->unk80, 0) == 0) {
         r = 1;
     } else {
         r = 0;

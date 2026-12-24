@@ -40,7 +40,7 @@ typedef struct Key {
 
 extern Key D_09D28E20_em58[];
 extern float D_09D28E28_em58[];
-extern void func_08865F24(UnkObj_A *, Vec *, s32);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern s32 func_0886CC24(void *, Ent *, Vec *);
 
 void func_09D1AF88_em58(UnkObj_A *p) {

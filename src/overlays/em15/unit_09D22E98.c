@@ -11,7 +11,7 @@ typedef float f32;
 
 #define P(o, off, t) (*(t *)((o) + (off)))
 
-extern s32 func_08864408(char *, s32, f32);
+extern u8 func_08864408(char *, s32, f32);
 extern void func_08865A9C(char *, s32);
 extern void func_09AD9DD0(char *, char *);
 extern u8 func_09AD9DE0(char *, char *);
@@ -29,7 +29,7 @@ void func_09D22E98_em15(char *o) {
         func_09AD9DD0(o, D_09D2F740_em15);
         break;
     case 1:
-        if (func_08864408(o + 0x80, 0, 8.0f) == 0) {
+        if (!func_08864408(o + 0x80, 0, 8.0f)) {
             break;
         }
         P(o, 0x1D5, u8)++;

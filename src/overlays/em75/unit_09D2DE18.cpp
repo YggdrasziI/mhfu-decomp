@@ -37,7 +37,7 @@ struct Obj {
 
 extern "C" {
 void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
-s32 func_08864348(f32, char *, s32);
+u8 func_08864348(f32, char *, s32);
 void func_09D26158_em75(Obj *o, s16 a1, s32 a2);
 
 void func_09D2DE18_em75(Obj *o, s32 kind) {
@@ -63,17 +63,17 @@ void func_09D2DE18_em75(Obj *o, s32 kind) {
             }
             break;
         case 1:
-            if (func_08864348(92.0f, o->sub80, 0) != 0) {
+            if (func_08864348(92.0f, o->sub80, 0)) {
                 o->vfunc_88(3, 0x52, 4);
             }
             break;
         case 2:
-            if (func_08864348(92.0f, o->sub80, 0) != 0) {
+            if (func_08864348(92.0f, o->sub80, 0)) {
                 o->vfunc_88(3, 0x35, 4);
             }
             break;
         case 3:
-            if (func_08864348(92.0f, o->sub80, 0) != 0) {
+            if (func_08864348(92.0f, o->sub80, 0)) {
                 o->vfunc_88(3, 0x3A, 4);
             }
             break;

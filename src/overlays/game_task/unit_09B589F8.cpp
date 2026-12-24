@@ -101,7 +101,7 @@ extern char *D_09C18FD0_game_task;
 
 extern void func_09AC5228_game_task(VObj *, s32, s32, s32);
 extern void func_08865E40(VObj *);
-extern s32 func_08864348(char *, s32, f32);
+extern u8 func_08864348(char *, s32, f32);
 extern void func_09B63D30_game_task(char *, VObj *, s32, s32, s32, s32, s32);
 extern void func_09AC8DE0_game_task(VObj *, s32 *);
 extern u16 func_09AC8AF0_game_task(VObj *, Vec *, Vec *);

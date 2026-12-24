@@ -32,7 +32,7 @@ extern const s16 D_08938702;
 extern const s16 D_08938704;
 extern s16 D_08938706;
 
-extern void func_0882C11C(char *, u16, u16, s32, s32, u8, u8, u8, u8, s32);
+extern void func_0882C11C(char *, u16, u16, s32, s32, s32, s32, u8, u8, s32);
 extern void func_0882CC9C(char *, s16 *, u8, u8, u8, s32);
 
 void func_0882A43C(char *arg0, Obj *o) {

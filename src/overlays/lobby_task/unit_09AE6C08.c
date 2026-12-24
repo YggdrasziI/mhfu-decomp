@@ -47,7 +47,7 @@ extern Style D_09B0B028_lobby_task[];
 extern char *D_09B22D70_lobby_task;
 
 extern void func_08819450(char *, u16, s16, s16, s32);
-extern void func_0882DCA0(char *, u16, u16, u16, u16, s32);
+extern void func_0882DCA0(char *, u16, u16, s32, s32, s32);
 extern void func_0882E2C0(char *, u16, u16, u16, u16, u16, u8, s32);
 extern void func_0882FC50(char *, char *, char *, s32);
 extern u8 func_088303A0(char *, u8);

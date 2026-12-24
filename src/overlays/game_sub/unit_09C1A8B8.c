@@ -9,10 +9,10 @@ typedef int s32;
 typedef unsigned char u8;
 
 extern char *D_089CC438;
-extern s32 func_08854C5C(char *, u8);
-extern s32 func_08854BEC(char *, u8);
+extern u8 func_08854C5C(char *, u8);
+extern u8 func_08854BEC(char *, u8);
 
-s32 func_09C1A8B8_game_sub(char *a0, u8 a1, s32 a2)
+u8 func_09C1A8B8_game_sub(char *a0, u8 a1, s32 a2)
 {
     if (a1 == 0) {
         return func_08854C5C(D_089CC438, a2);

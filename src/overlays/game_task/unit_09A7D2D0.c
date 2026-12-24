@@ -18,7 +18,7 @@ typedef struct Vec {
 } __attribute__((aligned(16))) Vec;
 
 extern s32 func_09A85200_game_task(char *p, Vec *pos, s32 r, u8 f);
-extern s32 func_08864348(char *, s32, float);
+extern u8 func_08864348(char *, s32, float);
 extern void func_09A75930_game_task(char *p, s32 a, s32 b, s32 c);
 extern void func_09A77750_game_task(char *p, u8 a);
 
@@ -62,7 +62,7 @@ void func_09A7D2D0_game_task(char *self) {
     case 1:
         func_09A85200_game_task(self, (Vec *)(*(char **)(self + 0x1214) + 0x200),
                                 (s32)(1024.0f * *(f32 *)(self + 0x11D0)), 0);
-        if (func_08864348(self + 0x80, 0, 46.0f) != 0) {
+        if (func_08864348(self + 0x80, 0, 46.0f)) {
             func_09A75930_game_task(self, 0x3F6, 4, 0);
             *(u8 *)(self + 0x120C) = 2;
         }

@@ -11,7 +11,7 @@ typedef float f32;
 
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09AC8EE0_game_task(UnkObj_A *, s32, s32, s32);
-extern s32 func_08864348(f32, char *, s32);
+extern u8 func_08864348(f32, char *, s32);
 extern void func_09B585A0_game_task(UnkObj_A *);
 
 /* func_09B58F88_game_task: two-step state machine on the byte at +0x1D5. */
@@ -27,7 +27,7 @@ void func_09B58F88_game_task(UnkObj_A *o, s8 mode) {
         }
         break;
     case 1:
-        if ((u8)func_08864348(196.0f, o->unk80, 0)) {
+        if (func_08864348(196.0f, o->unk80, 0) != 0) {
             o->unk1D5 += 1;
             o->unk280 = 2;
             o->unk204 += 400.0f;

@@ -36,7 +36,7 @@ extern s32 *D_089CC000;
 extern char *D_089CC438;
 
 extern void func_08852618(char *arg0, char *k, f32 *out, f32 t);
-extern void func_08862BB8(char *, s32, s32);
+extern void func_08862BB8(char *, u16, s32);
 extern void func_0886171C(char *, s32, char *, s32);
 
 void func_09D63290_stage080(Obj *o, char *mdl, Key *k) {

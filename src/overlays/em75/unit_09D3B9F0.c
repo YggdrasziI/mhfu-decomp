@@ -23,8 +23,8 @@ extern char D_09D58AD0_em75[];
 extern char D_09D58B08_em75[];
 extern char D_09D58B30_em75[];
 
-extern s32 func_08865BAC(char *);
-extern void func_08865F24(char *, Vec *, s32);
+extern u8 func_08865BAC(char *);
+extern void func_08865F24(char *, Vec *, s16);
 extern u16 func_088900C4(char *, s32);
 extern s32 func_09CACF28(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
 extern void func_09CAD2C8(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, Vec *, char *, char *);
@@ -87,7 +87,7 @@ void func_09D3B9F0_em75(char *p, s32 arg1) {
     Vec ang;
     Vec scl;
 
-    if ((u8)func_08865BAC(p) && *(u8 *)(p + 0x1E8) == 0x4B) {
+    if (func_08865BAC(p) != 0 && *(u8 *)(p + 0x1E8) == 0x4B) {
         switch (arg1) {
         case 0:
             func_08865F24(p, &pos, 0x25);

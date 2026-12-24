@@ -56,7 +56,7 @@ extern char D_08938478;
 
 extern char *func_0885151C(char *, u16);
 extern int sprintf(char *, char *, ...);
-extern void func_0882FA24(Box *, char *, char *, s32, s32);
+extern void func_0882FA24(Box *, char *, char *, s16, s16);
 extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
 extern void func_0882FB38(char *, Box *, u16, u16, s32, s32);
 extern s32 func_08852F58(char *);
@@ -71,9 +71,9 @@ extern u16 func_0885028C(char *, u8, u8 *);
 extern u16 func_08850338(char *, u8, u8 *);
 extern float func_08850238(char *, u8, u16);
 extern s16 func_0881A7A4(char *, Entry *, s16, s16, s16);
-extern void func_0882AF70(char *, u16, u16, u16, u16, s32);
-extern void func_0882FE34(char *, u16, u16, u8, u8);
-extern void func_088915B0(char *, s16, s16, s32, char *, ...);
+extern void func_0882AF70(char *, u16, u16, s32, s32, s32);
+extern void func_0882FE34(char *, u16, u16, u16, u8);
+extern void func_088915B0(char *, s16, s16, s8, char *, ...);
 
 void func_08819E10(char *arg0) {
     Box box;

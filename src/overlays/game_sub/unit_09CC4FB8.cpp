@@ -42,7 +42,7 @@ extern f32 D_09CF8E28_game_sub[];
 extern f32 D_09CF8E38_game_sub[];
 extern f32 D_09CF8E3C_game_sub[];
 extern f32 D_09CF8E40_game_sub[];
-extern s32 func_08865BAC(void *);
+extern u8 func_08865BAC(void *);
 
 static inline char *get_entry(char *base, s32 i) {
     if (i < 0 || i >= 20) {

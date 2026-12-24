@@ -57,12 +57,12 @@ extern "C" {
 extern char *D_089CBBE4;
 extern void func_09A6F4C0_game_task(Obj *, s32, s16, s16);
 extern void func_088D5C74(Obj *, s32, s32, s32);
-extern s32 func_08864408(f32, char *, s32);
+extern u8 func_08864408(f32, char *, s32);
 extern void func_09A677F8_game_task(Obj *, s32, s32, s32);
 extern void func_08812F90(char *, s32, Obj *);
 
 static inline s32 in_range(char *anim, f32 from, f32 to) {
-    if ((u8)func_08864408(from, anim, 0) && !(u8)func_08864408(to, anim, 0)) {
+    if (func_08864408(from, anim, 0) != 0 && func_08864408(to, anim, 0) == 0) {
         return 1;
     }
     return 0;
@@ -83,7 +83,7 @@ void func_09BB44A0_game_task(Obj *p) {
     case 1:
     default:
         if (p->b1D6 != 0) {
-            if ((u8)func_08864408(42.0f, p->anim, 0)) {
+            if (func_08864408(42.0f, p->anim, 0) != 0) {
                 p->vfunc_6C(1, 0xB, 0xC);
             }
         } else if ((u8)in_range(p->anim, 10.0f, 40.0f)) {

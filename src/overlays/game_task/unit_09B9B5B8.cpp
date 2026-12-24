@@ -19,7 +19,7 @@ extern char *D_09C121B0_game_task;
 extern F2 D_09C0ADA0_game_task;
 extern f32 D_09C0ADA8_game_task;
 extern s32 __ptmf_test(f32 *);
-extern s32 func_08864408(f32, char *, s32);
+extern u8 func_08864408(f32, char *, s32);
 
 static inline char *get_entry(char *base, s32 i) {
     if (i < 0 || i >= 20) {

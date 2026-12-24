@@ -29,7 +29,7 @@ extern s32 D_09A1DAEC;
 
 void func_0884860C(char *arg0, char *arg1);
 void func_088AB6D0(s32, s32, void *);
-s32 func_088D72A4(char *, u16, s16, s32);
+s32 func_088D72A4(char *, u16, s16, u8);
 void func_0884853C(char *, s32, s32);
 
 void func_08847B74(char *arg0, char *arg1) {

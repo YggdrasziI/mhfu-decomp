@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D21580_em01.
  */
 typedef int s32;
+typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
@@ -38,8 +39,8 @@ typedef struct Obj {
 extern void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
 
 extern char *D_09C18FD0;
-extern s32 func_08864348(Ent *, s32, f32);
-extern void func_09C7F280(Obj *, s32, s32, s32);
+extern u8 func_08864348(Ent *, s32, f32);
+extern void func_09C7F280(Obj *, s16, s32, s32);
 extern void func_09B63D30(char *, Obj *, s32, s32, s32, s32, s32);
 extern void func_09D2EC88_em01(Obj *, u8);
 extern u8 func_09AD9B50(Obj *, u16, s32);

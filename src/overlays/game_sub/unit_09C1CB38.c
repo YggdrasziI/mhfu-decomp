@@ -104,7 +104,7 @@ extern void func_09C1CAF0_game_sub(Menu *);
 extern void func_09A7BA50(s32, s32);
 extern char *func_09A7B790(s32, u16);
 extern void func_0884FBA4(char *, s32);
-extern void func_08890E08(char *, s32);
+extern void func_08890E08(char *, s8);
 extern void func_08825DA8(char *);
 extern void func_08890DE8(char *, s8, u8);
 extern int sprintf(char *, char *, ...);

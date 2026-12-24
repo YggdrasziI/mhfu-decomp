@@ -57,8 +57,8 @@ extern u8 func_09AD7EA8(char *);
 extern void func_09AC8EE0(char *, s32, s32, s32);
 extern void func_09AC5228(char *, s32, s32, s32);
 extern u16 func_09AC8AF0(char *, Vec *, Vec *);
-extern s32 func_08864348(char *, s32, f32);
-extern s32 func_08864408(char *, s32, f32);
+extern u8 func_08864348(char *, s32, f32);
+extern u8 func_08864408(char *, s32, f32);
 extern void func_09D1A260_em75(char *);
 extern void func_09D26158_em75(char *, s16, s32);
 }
@@ -137,7 +137,7 @@ extern "C" void func_09D31838_em75(char *p) {
     case 2:
         *(u8 *)(p + 0x575) = 2;
         *(u8 *)(p + 0x276) = 2;
-        if (func_08864408(p + 0x80, 0, 70.0f) != 0) {
+        if (func_08864408(p + 0x80, 0, 70.0f)) {
             *(u8 *)(p + 0x1D5) += 1;
             func_09AC5228(p, 3, 1, 0x18);
             *(s32 *)(p + 0x1F4) = func_09AC8AF0(p, (Vec *)(p + 0x200), (Vec *)(p + 0x5D0));

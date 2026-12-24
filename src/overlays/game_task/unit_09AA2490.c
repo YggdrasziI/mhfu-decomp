@@ -23,13 +23,13 @@ extern void func_088D5C74(char *, s32, s32, s32);
 extern u8 func_0884FA5C(char *, s32);
 extern void func_08885E3C(char *, u16);
 extern u8 func_088D6A1C(char *, u8);
-extern s32 func_088D6A54(char *, u8);
+extern u8 func_088D6A54(char *, u8);
 extern void func_08885E9C(char *);
 extern u8 func_08830728(char *, s8, s16, s16);
 extern void func_09A67778_game_task(char *, u16, s32, s32);
-extern s32 func_088D72A4(char *, u16, s16, s32);
+extern s32 func_088D72A4(char *, u16, s16, u8);
 extern void func_088862A8(char *, s32);
-extern s16 func_08831FF8(char *, char *, u16, s32, u8, u8);
+extern s16 func_08831FF8(char *, char *, s32, s32, u8, s32);
 
 void func_09AA2490_game_task(char *p) {
     s16 t;
@@ -110,7 +110,7 @@ void func_09AA2490_game_task(char *p) {
                 *(u8 *)(p + 0x69A) = 0;
             }
         }
-        if (func_088D6A54(p, 4) != 0) {
+        if (func_088D6A54(p, 4)) {
             switch (*(u8 *)(p + 0x69A)) {
             case 0:
             case 4:

@@ -13,7 +13,7 @@ extern char *D_089CBBE4;
 extern void func_09AC5228(char *, s32, s32, s32);
 extern void func_08865E40(char *);
 extern void func_09AC8CF8(char *, char *);
-extern s32 func_08864408(char *, s32, f32);
+extern u8 func_08864408(char *, s32, f32);
 extern void func_08812F90(char *arg0, s32 arg1, char *arg2);
 extern void func_09D1D140_em82(char *);
 extern void func_09D22358_em82(char *, u8);
@@ -32,14 +32,14 @@ void func_09D22180_em82(char *p) {
         func_09D22358_em82(p, 0xE);
         break;
     case 1:
-        if (func_08864408(p + 0x80, 0, 116.0f) != 0) {
+        if (func_08864408(p + 0x80, 0, 116.0f)) {
             *(u8 *)(p + 0x1D5) += 1;
             *(s32 *)(q + 0x18) = 0;
             *(s32 *)(q + 0x10) = 0;
             *(s32 *)(q + 0x14) = *(s32 *)(p + 0x1F4);
             func_08865E40(p);
             *(s32 *)(p + 0x248) = 0xC1400000;
-        } else if (func_08864408(p + 0x80, 0, 76.0f) != 0) {
+        } else if (func_08864408(p + 0x80, 0, 76.0f)) {
             p[0x280] = 2;
             func_09D22558_em82(p);
         }

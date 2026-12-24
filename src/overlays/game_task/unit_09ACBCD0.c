@@ -22,8 +22,8 @@ extern s32 D_08A62D8C;
 extern s8 D_089AA1C8[];
 extern s8 D_089AB79C[];
 
-extern s32 func_08864348(f32, char *, s32);
-extern s32 func_08865BAC(char *);
+extern u8 func_08864348(f32, char *, s32);
+extern u8 func_08865BAC(char *);
 extern s32 func_08866284(char *);
 extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 
@@ -38,7 +38,7 @@ s32 func_09ACBCD0_game_task(char *obj, s32 kind, s32 arg2, s32 arg3, f32 x, f32 
     if (*(f32 *)(obj + 0x4B0) != 1.0f && k == 2.0f) {
         k *= *(f32 *)(obj + 0x4B0);
     }
-    if (func_08864348(k, obj + 0x80, 0) != 0 && (u8)func_08865BAC(obj) == 1) {
+    if (func_08864348(k, obj + 0x80, 0) && func_08865BAC(obj) == 1) {
         v.x = x;
         v.y = y;
         v.z = z;

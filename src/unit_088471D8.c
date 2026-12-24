@@ -29,7 +29,7 @@ extern s32 D_089CC438;
 
 extern void func_0882A9DC(char *, u16, u16, s32);
 extern void func_0882AF70(char *, u16, u16, u16, u16, s32);
-extern void func_0882BE60(char *, u16, u16, u16, u16, u8, u8, u8, s32);
+extern void func_0882BE60(char *, u16, u16, u16, u16, s32, u8, u8, s32);
 extern Slot *func_08856884(s32, s32);
 
 void func_088471D8(char *arg0, u16 x, u16 y, u16 w, u16 h, u8 idx) {

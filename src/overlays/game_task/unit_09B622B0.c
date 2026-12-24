@@ -1,12 +1,13 @@
 /* func_09B622B0_game_task: scaled key test, then plays a sound and calls
  * func_09ACB3E0_game_task (bounds are a hypothesis). */
 typedef signed char s8;
+typedef unsigned char u8;
 typedef int s32;
 typedef float f32;
 
 extern s32 D_08A62D8C;
 extern s8 D_089AA1C8[];
-extern s32 func_08864348(f32, char *, s32);
+extern u8 func_08864348(f32, char *, s32);
 extern s32 func_08866284(char *);
 extern void func_08885494(s32, s32, s32, s32, s32);
 extern s32 func_09ACB3E0_game_task(char *, s32, s32, s32, s32, char *, s32);

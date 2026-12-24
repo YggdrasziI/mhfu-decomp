@@ -5,7 +5,7 @@ typedef unsigned char u8;
 typedef int s32;
 typedef float f32;
 
-extern s32 func_08865BAC(void *);
+extern u8 func_08865BAC(void *);
 extern void func_09C6F4B8_game_sub(void *, void *, f32);
 
 void func_09C6F590_game_sub(void *obj, void *a, void *b, f32 f) {

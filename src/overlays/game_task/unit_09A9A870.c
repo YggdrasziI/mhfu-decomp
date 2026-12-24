@@ -7,7 +7,7 @@ typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern s32 func_088D6A1C(char *, u8);
+extern u8 func_088D6A1C(char *, u8);
 
 u8 func_09A9A870_game_task(char *p) {
     if ((u8)func_088D6A1C(p, 0x5F) == 1) {

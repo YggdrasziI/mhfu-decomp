@@ -13,8 +13,8 @@ typedef struct S {
     s8 timer;
 } S;
 
-s32 func_088971F0(S *arg0) {
-    s32 ret = 0;
+u8 func_088971F0(S *arg0) {
+    u8 ret = 0;
 
     switch (arg0->state & ~0x80) {
     case 1:

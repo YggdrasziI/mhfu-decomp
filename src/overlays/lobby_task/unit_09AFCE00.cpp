@@ -59,7 +59,7 @@ extern "C" {
 
 extern char *D_08A631A0;
 extern u32 func_088900C4(char *, s32);
-extern void func_08865F24(char *, Vec *, s32);
+extern void func_08865F24(char *, Vec *, s16);
 
 static inline void set_pm(Obj *o) {
     PMF pm = &C::v4;

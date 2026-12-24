@@ -40,8 +40,8 @@ extern void func_08865044(char *, float *, s32, void *, void *, void *);
 extern void func_08862354(float *, char *);
 extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);
-extern void func_08862BB8(char *, s32, u32);
-extern void func_088629DC(char *, s32, u8, u8, u8);
+extern void func_08862BB8(char *, u16, u32);
+extern void func_088629DC(char *, u16, u8, u8, u8);
 extern void func_0886171C(char *, s32, char *, s32);
 
 static inline f32 sin_vfpu(f32 x) {

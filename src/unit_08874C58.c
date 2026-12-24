@@ -28,7 +28,7 @@ extern s32 D_09CFBBC8;
 extern s32 D_09A4F0C4;
 extern s32 D_08A62D8C;
 
-extern char *func_088DCEBC(s32, u8);
+extern char *func_088DCEBC(s32, s32);
 extern void func_08885870(s32, s32, s32);
 extern void func_08885530(s32, s32);
 extern void func_088807CC(s32, u16);
@@ -105,7 +105,7 @@ extern s32 func_088785CC(char *, s32);
 extern s32 func_08874218(char *);
 extern void func_08877BE8(char *);
 extern void func_08877C04(char *);
-extern s32 func_0884FE80(char *, s32);
+extern s32 func_0884FE80(char *, u16);
 extern void func_08878EEC(char *);
 extern void func_08878F08(char *);
 extern s32 func_08874278(char *, s32);
@@ -115,7 +115,7 @@ extern void func_08850648(char *, s32);
 extern void func_0884FAC4(char *, s32);
 extern void func_08882B68(s32, s32);
 extern void func_0887EBFC(char *);
-extern void func_08882D20(s32, s32, u16);
+extern void func_08882D20(s32, s32, s32);
 extern s32 func_08882F64(s32, s32);
 
 static inline s32 busy(void) {

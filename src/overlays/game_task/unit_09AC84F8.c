@@ -12,8 +12,8 @@ typedef unsigned int u32;
 
 extern void func_09AD0998_game_task(UnkObj_A *p);
 
-s32 func_09AC84F8_game_task(UnkObj_A *p) {
-    s32 r;
+u8 func_09AC84F8_game_task(UnkObj_A *p) {
+    u8 r;
     u8 f;
     u8 k;
     u8 m;

@@ -10,8 +10,8 @@ extern s32 D_09A4F0C4;
 extern char *func_088DCEBC(s32, s32);
 extern s32 func_08865C88(char *, s32);
 
-s32 func_09AD2CF0_game_task(s32 a0, s32 a1) {
-    s32 r;
+u8 func_09AD2CF0_game_task(s32 a0, s32 a1) {
+    u8 r;
     char *p;
 
     r = 0;

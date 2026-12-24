@@ -33,7 +33,7 @@ struct VObj {
 
 extern "C" {
 extern void func_09AC5228(VObj *, s32, s32, s32);
-extern s32 func_08864348(float, char *, s32);
+extern u8 func_08864348(float, char *, s32);
 void func_09D22DE0_em20(VObj *o);
 }
 

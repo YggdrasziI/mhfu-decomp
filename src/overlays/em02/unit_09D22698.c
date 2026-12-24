@@ -29,7 +29,7 @@ extern char *D_09C18FD0;
 extern f32 D_09D28D00_em02;
 extern void func_09AC5228(char *, s32, s32, s32);
 extern void func_09AC8DE0(UnkObj_A *, char *);
-extern s32 func_08864408(f32, char *, s32);
+extern u8 func_08864408(f32, char *, s32);
 extern void func_09B63270(char *, UnkObj_A *, s32);
 extern void func_09D1F108_em02(UnkObj_A *p, s32 a1);
 extern s32 func_09D1F3D0_em02(UnkObj_A *p);
@@ -376,7 +376,7 @@ typedef struct Obj {
 } Obj;
 
 extern s8 *D_09D29F78_em02;
-extern s32 func_08864348(Ent *e, s32 a1, f32 t);
+extern u8 func_08864348(Ent *e, s32 a1, f32 t);
 extern void func_09D1FA08_em02(Obj *p, s32 a);
 
 static inline s32 is_set(Obj *p, s32 i) {
@@ -393,9 +393,9 @@ void func_09D22CA8_em02(Obj *p, s32 on) {
         break;
     case 1:
         if ((u8)on) {
-            if (func_08864348(p->ent, 0, 80.0f) != 0 || func_08864348(p->ent, 0, 140.0f) != 0 ||
-                func_08864348(p->ent, 0, 200.0f) != 0 || func_08864348(p->ent, 0, 260.0f) != 0 ||
-                func_08864348(p->ent, 0, 320.0f) != 0) {
+            if (func_08864348(p->ent, 0, 80.0f) || func_08864348(p->ent, 0, 140.0f) ||
+                func_08864348(p->ent, 0, 200.0f) || func_08864348(p->ent, 0, 260.0f) ||
+                func_08864348(p->ent, 0, 320.0f)) {
                 func_09D1FA08_em02(p, ((s8 *)(s32)D_09D29F78_em02)[p->b1D6]);
                 p->b1D6++;
             }
@@ -407,9 +407,9 @@ void func_09D22CA8_em02(Obj *p, s32 on) {
         break;
     case 2:
         if ((u8)on) {
-            if (func_08864348(p->ent, 0, 80.0f) != 0 || func_08864348(p->ent, 0, 140.0f) != 0 ||
-                func_08864348(p->ent, 0, 200.0f) != 0 || func_08864348(p->ent, 0, 260.0f) != 0 ||
-                func_08864348(p->ent, 0, 320.0f) != 0) {
+            if (func_08864348(p->ent, 0, 80.0f) || func_08864348(p->ent, 0, 140.0f) ||
+                func_08864348(p->ent, 0, 200.0f) || func_08864348(p->ent, 0, 260.0f) ||
+                func_08864348(p->ent, 0, 320.0f)) {
                 func_09D1FA08_em02(p, ((s8 *)(s32)D_09D29F78_em02)[p->b1D6]);
                 p->b1D6++;
             }

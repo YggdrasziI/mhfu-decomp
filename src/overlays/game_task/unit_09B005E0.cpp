@@ -34,8 +34,8 @@ extern "C" {
 void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
 u8 func_09AD4318_game_task(Obj *o, f32 range, f32 height, u16 ang);
 void func_09B049F0_game_task(Obj *o);
-s32 func_08864408(f32, char *, s32);
-s32 func_08864348(f32, char *, s32);
+u8 func_08864408(f32, char *, s32);
+u8 func_08864348(f32, char *, s32);
 
 void func_09B005E0_game_task(Obj *obj) {
     char *b = (char *)obj;
@@ -88,7 +88,7 @@ void func_09B005E0_game_task(Obj *obj) {
                 obj->vfunc_88(3, 0, 4);
             } else {
                 *(s32 *)(b + 0x414) = *(s32 *)(b + 0x414) - 1;
-                if (func_08864408(14.0f, b + 0x80, 0) != 0) {
+                if (func_08864408(14.0f, b + 0x80, 0)) {
                     if (d < 0x8000) {
                         if (*(s32 *)(b + 0x414) <= 0) {
                             *(u8 *)(b + 0x1D5) = *(u8 *)(b + 0x1D5) + 1;
@@ -118,9 +118,9 @@ void func_09B005E0_game_task(Obj *obj) {
             *(u8 *)(b + 0x1D5) = 2;
             func_09AC5228_game_task(obj, 0x20, 0, 0);
         } else {
-            if (func_08864348(6.0f, b + 0x80, 0) != 0) {
+            if (func_08864348(6.0f, b + 0x80, 0)) {
                 sub[0xA] = sub[0xA] + 1;
-            } else if (func_08864348(122.0f, b + 0x80, 0) != 0) {
+            } else if (func_08864348(122.0f, b + 0x80, 0)) {
                 sub[0xA] = 0;
             }
             if (sub[0xA] != 0) {

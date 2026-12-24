@@ -27,7 +27,7 @@ typedef struct {
 extern char *D_08A62C7C;
 extern s8 D_09D2A020_em02[][2];
 extern float D_09D2A028_em02[];
-extern void func_08865F24(UnkObj_A *, Vec *, s32);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern s32 func_0886CC24(void *, Ent *, float *);
 
 void func_09D1F578_em02(UnkObj_A *arg0) {

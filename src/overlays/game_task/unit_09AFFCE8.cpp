@@ -39,7 +39,7 @@ extern "C" {
 void func_09AD8778_game_task(Obj *o, u8 a);
 void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
 void func_09ACC3A0_game_task(Obj *o);
-s32 func_08864408(f32, char *, s32);
+u8 func_08864408(f32, char *, s32);
 
 static inline void rot_yp(Vec *v, f32 a) {
     f32 *pa = &a;
@@ -74,7 +74,7 @@ void func_09AFFCE8_game_task(Obj *obj) {
         func_09ACC3A0_game_task(obj);
         break;
     case 1:
-        if (func_08864408(30.0f, b + 0x80, 0) == 0 && *(s8 *)(b + 0xBE) == 0) {
+        if (!func_08864408(30.0f, b + 0x80, 0) && *(s8 *)(b + 0xBE) == 0) {
             v.x = 21.428572f * *(f32 *)(b + 0x220);
             v.y = 0.0f;
             v.z = 0.0f;

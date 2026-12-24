@@ -18,7 +18,7 @@ typedef float f32;
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern s32 func_08864408(char *, s32, f32);
+extern u8 func_08864408(char *, s32, f32);
 
 static inline bool is_self(char *p) {
     return U16(p, 0x1E6) == D_089CC438->unk28;

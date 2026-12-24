@@ -14,7 +14,7 @@ extern char *D_09B22D70_lobby_task;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern void *memset(void *, int, unsigned int);
-extern char *func_088DCEBC(s32, u8);
+extern char *func_088DCEBC(s32, s32);
 
 void func_09A7FF78_lobby_task(char *o) {
     char *p;

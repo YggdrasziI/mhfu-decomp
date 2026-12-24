@@ -18,7 +18,7 @@ typedef struct Mgr {
 
 extern char *D_09C121B0;
 
-extern s32 func_08864408(char *, s32, f32);
+extern u8 func_08864408(char *, s32, f32);
 extern void func_08865E40(UnkObj_A *p);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09AC8CF8(UnkObj_A *, char *);
@@ -33,7 +33,7 @@ static inline char *get_entry(char *base, s32 i) {
 }
 
 static inline s32 in_range(UnkObj_A *p, f32 lo, f32 hi) {
-    if ((u8)func_08864408(p->unk80, 0, lo) && !(u8)func_08864408(p->unk80, 0, hi)) {
+    if (func_08864408(p->unk80, 0, lo) != 0 && func_08864408(p->unk80, 0, hi) == 0) {
         return 1;
     }
     return 0;

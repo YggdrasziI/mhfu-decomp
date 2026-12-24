@@ -10,7 +10,7 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
 
-extern s32 func_08864408(char *, s32, f32);
+extern u8 func_08864408(char *, s32, f32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09D1E330_em33(UnkObj_A *);
 
@@ -26,7 +26,7 @@ void func_09D1B408_em33(UnkObj_A *p) {
             break;
         }
         p->unk1F4 += 0x888;
-        if (func_08864408(p->unk80, 0, 30.0f) != 0) {
+        if (func_08864408(p->unk80, 0, 30.0f)) {
             p->unk1D5 += 1;
             p->unk1F4 += 8;
         }

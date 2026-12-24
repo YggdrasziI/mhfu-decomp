@@ -213,7 +213,7 @@ extern s8 func_09A850C0_game_task(Obj *, Q *);
 extern void func_09A85200_game_task(Obj *, Vec *, s32, u8);
 extern void func_088695F4(char *, f32 *, Q *);
 extern void func_088738D4(char *, Q *);
-extern s32 func_08864408(float, char *, s32);
+extern u8 func_08864408(float, char *, s32);
 extern s32 func_09C3E598(char *, Obj *, char *, char *, f32 *, char *, s32);
 
 void func_09A78D38_game_task(Obj *p) {
@@ -317,7 +317,7 @@ void func_09A78D38_game_task(Obj *p) {
         p->state = 5;
         break;
     case 5:
-        if (func_08864408(28.0f, p->anim, 0) != 0) {
+        if (func_08864408(28.0f, p->anim, 0)) {
             p->b13CB = 1;
         }
         if ((s32)((p->hBC & 1) != 0) != 0) break;

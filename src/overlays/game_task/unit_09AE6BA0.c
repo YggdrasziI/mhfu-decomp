@@ -20,8 +20,8 @@ typedef struct Vec {
 
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
-extern s32 func_08864348(char *, s32, float);
-extern s32 func_08864408(char *, s32, float);
+extern u8 func_08864348(char *, s32, float);
+extern u8 func_08864408(char *, s32, float);
 extern u16 func_088900C4(char *, s32);
 extern void func_09C6F370(float, UnkObj_A *, s32, s32);
 extern void func_09C8A430(float, UnkObj_A *, s32, s32);
@@ -97,7 +97,7 @@ void func_09AE6BA0_game_task(UnkObj_A *p) {
             func_09AF1990_game_task(p, 6);
         }
         if ((s32)((*(s32 *)((char *)p + 0x638) & 0x20) != 0) != 0) {
-            if ((u8)func_08864408(p->unk80, 0, 2.0f) && !(u8)func_08864408(p->unk80, 0, 78.0f)) {
+            if (func_08864408(p->unk80, 0, 2.0f) != 0 && func_08864408(p->unk80, 0, 78.0f) == 0) {
                 b = 1;
             } else {
                 b = 0;
@@ -120,7 +120,7 @@ void func_09AE6BA0_game_task(UnkObj_A *p) {
             func_09AF1990_game_task(p, 8);
         }
         if ((s32)((*(s32 *)((char *)p + 0x638) & 0x20) != 0) != 0) {
-            if ((u8)func_08864408(p->unk80, 0, 2.0f) && !(u8)func_08864408(p->unk80, 0, 78.0f)) {
+            if (func_08864408(p->unk80, 0, 2.0f) != 0 && func_08864408(p->unk80, 0, 78.0f) == 0) {
                 b = 1;
             } else {
                 b = 0;
@@ -218,7 +218,7 @@ void func_09AE6BA0_game_task(UnkObj_A *p) {
             func_09AF1990_game_task(p, 0x10);
         }
         if ((s32)((*(s32 *)((char *)p + 0x638) & 0x20) != 0) != 0) {
-            if ((u8)func_08864408(p->unk80, 0, 6.0f) && !(u8)func_08864408(p->unk80, 0, 38.0f)) {
+            if (func_08864408(p->unk80, 0, 6.0f) != 0 && func_08864408(p->unk80, 0, 38.0f) == 0) {
                 b = 1;
             } else {
                 b = 0;

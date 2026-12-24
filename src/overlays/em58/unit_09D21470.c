@@ -9,10 +9,10 @@ typedef signed char s8;
 typedef signed int s32;
 typedef float f32;
 
-extern s32 func_08864408(f32, char *, s32);
+extern u8 func_08864408(f32, char *, s32);
 
 static inline s32 in_range(char *p, f32 lo, f32 hi) {
-    if ((u8)func_08864408(lo, p + 0x80, 0) && !(u8)func_08864408(hi, p + 0x80, 0)) {
+    if (func_08864408(lo, p + 0x80, 0) != 0 && func_08864408(hi, p + 0x80, 0) == 0) {
         return 1;
     }
     return 0;

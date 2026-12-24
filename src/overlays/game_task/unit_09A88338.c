@@ -11,11 +11,11 @@ typedef int s32;
 
 extern s32 D_08A62D8C;
 extern char *D_08A631A0;
-extern s32 func_08865BAC(UnkObj_A *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern s32 func_0888080C(s32 arg0, u16 arg1, s32 arg2);
 extern s32 func_0888553C(s32, s32, u16, s32, u16);
 extern u16 func_088900C4(char *, s32);
-extern s32 func_08864348(float, char *, s32);
+extern u8 func_08864348(float, char *, s32);
 extern void func_09C558C0(UnkObj_A *, s32, s32);
 extern void func_09A8AAB8_game_task(UnkObj_A *, s32, s32);
 extern void func_09A8AB70_game_task(UnkObj_A *, s32, s32, s32);

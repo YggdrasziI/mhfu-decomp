@@ -263,7 +263,7 @@ extern void func_088D5C74(Task *, s32, s32, s32);
 extern void func_08865F24(Task *, Vec *, s16);
 extern void func_09A6F4C0_game_task(Task *, s32, s16, s16);
 extern void func_08865E64(Task *);
-extern s32 func_08865BAC(Task *);
+extern u8 func_08865BAC(Task *);
 extern void func_08865E94(Task *);
 extern s32 func_08866284(Task *);
 extern s32 func_08865F8C(Task *, s32, s32, s32, s32, Vec *, s32, s32, s32);

@@ -4,13 +4,14 @@
  */
 
 typedef unsigned short u16;
+typedef unsigned char u8;
 typedef int s32;
 
 extern char D_089B1E90;
 extern char D_089B1EBC;
 extern s32 func_0884FE80(s32, s32);
 
-s32 func_08854BEC(s32 arg0, s32 arg1) {
+u8 func_08854BEC(s32 arg0, s32 arg1) {
     char *var_s0;
     u16 var_a1;
 
@@ -32,7 +33,7 @@ block_6:
     return 1;
 }
 
-s32 func_08854C5C(s32 arg0, s32 arg1) {
+u8 func_08854C5C(s32 arg0, s32 arg1) {
     char *var_s0;
     u16 var_a1;
 

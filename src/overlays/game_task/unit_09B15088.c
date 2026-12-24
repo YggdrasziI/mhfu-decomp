@@ -14,7 +14,7 @@ typedef unsigned short u16;
 typedef int s32;
 
 extern char *D_09C18FD0_game_task;
-extern s32 func_08864348(char *, s32, float);
+extern u8 func_08864348(char *, s32, float);
 extern void func_09B64480_game_task(char *, char *, s32);
 
 void func_09B15088_game_task(char *p) {

@@ -34,9 +34,9 @@ extern void func_0882FC50(char *, char *, char *, s32);
 extern char *func_0885151C(char *, u16);
 extern u8 func_0885CD18(char *, u8, u16);
 extern void func_08891474(char *, s16, s16, char *, ...);
-extern void func_088915B0(char *, s16, s16, s32, char *, ...);
+extern void func_088915B0(char *, s16, s16, s8, char *, ...);
 extern s32 func_088DADD8(char *);
-extern char *func_088DCEBC(s32, u8);
+extern char *func_088DCEBC(s32, s32);
 extern char *func_09A7B790_lobby_task(char *, u16);
 
 /* Status window: attack, affinity, defence... then the five resistances. */

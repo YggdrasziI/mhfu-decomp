@@ -13,7 +13,7 @@ extern Unk089CC438 *D_089CC438;
 extern void func_088D5C74(char *, s32, s32, s32);
 extern void func_09A6F4C0_game_task(char *, s32, s16, s16);
 extern u8 func_09AAD280_game_task(char *);
-extern s32 func_08864408(float, char *, s32);
+extern u8 func_08864408(float, char *, s32);
 extern void func_09A67778_game_task(char *, u16, s32, s32);
 
 void func_09AA47E8_game_task(char *p)
@@ -29,7 +29,7 @@ void func_09AA47E8_game_task(char *p)
         break;
     case 1:
     default:
-        if ((u8)func_08864408(78.0f, p + 0x80, 0)) {
+        if (func_08864408(78.0f, p + 0x80, 0) != 0) {
             if ((s32)(*(u16 *)(p + 0x1E6) == D_089CC438->unk28) == 1) {
                 func_09A67778_game_task(p, 0, 0x70, 0xC);
             } else {

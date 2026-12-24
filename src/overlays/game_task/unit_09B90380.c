@@ -37,7 +37,7 @@ typedef struct Sub {    /* at +0xE0 of the object */
 } Sub;
 
 extern char *D_09C18FD0_game_task;
-extern void func_08865F24(char *, Vec *, s32);
+extern void func_08865F24(char *, Vec *, s16);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {

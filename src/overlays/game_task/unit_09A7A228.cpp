@@ -255,9 +255,9 @@ extern void func_09A87030_game_task(Obj *);
 extern void func_09A85BD8_game_task(Obj *);
 extern void func_09A85718_game_task(Obj *);
 extern s32 func_09A85200_game_task(Obj *, Vec *, s32, u8);
-extern s32 func_09A872D8_game_task(Obj *);
+extern u8 func_09A872D8_game_task(Obj *);
 extern s32 func_09C3E598(char *, Obj *, char *, char *, f32 *, char *, s32 *);
-extern s32 func_08864408(char *, s32, f32);
+extern u8 func_08864408(char *, s32, f32);
 extern void func_09C60E48(Obj *, s32, u8, Vec *, f32);
 extern void func_09C60CA0(Obj *, s32, s32, s32, s32, f32);
 
@@ -398,7 +398,7 @@ void func_09A7A228_game_task(Obj *o) {
         o->state = 5;
         break;
     case 5:
-        if (func_08864408(o->sub80, 0, 28.0f) != 0) {
+        if (func_08864408(o->sub80, 0, 28.0f)) {
             o->u13CB = 1;
         }
         if ((s32)((o->uBC & 1) != 0) != 0) {
@@ -435,7 +435,7 @@ void func_09A7A228_game_task(Obj *o) {
         o->state = 9;
         break;
     case 9:
-        if (func_08864408(o->sub80, 0, 60.0f) != 0) {
+        if (func_08864408(o->sub80, 0, 60.0f)) {
             func_09A85200_game_task(o, &o->parent->pos, (s32)(1536.0f * o->f11D0), 1);
         }
         if ((s32)((o->uBC & 1) != 0) != 0) {

@@ -9,6 +9,7 @@
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
+typedef unsigned short u16;
 typedef signed char s8;
 typedef short s16;
 typedef int s32;
@@ -41,7 +42,7 @@ extern void func_0886E23C(char *);
 extern void func_0886BE34(char *);
 extern s32 func_088900C4(char *, s32);
 extern void func_0886B7C0(char *);
-extern s32 func_0886B8DC(char *);
+extern u16 func_0886B8DC(char *);
 extern u8 func_0884FCB0(char *);
 extern void func_0886A0B4(char *, s32);
 extern s32 func_0886A35C(char *, s32);

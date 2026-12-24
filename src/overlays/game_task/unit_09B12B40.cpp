@@ -38,7 +38,7 @@ struct Obj {
 extern "C" {
 void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
 void func_08865E94(Obj *o);
-s32 func_08864408(f32, char *, s32);
+u8 func_08864408(f32, char *, s32);
 u16 func_09AC8AF0_game_task(Obj *o, Vec *a, Vec *b);
 
 static inline void rot_yp(Vec *v, f32 a) {
@@ -87,7 +87,7 @@ void func_09B12B40_game_task(Obj *obj) {
         } else if (y > 1000.0f + g) {
             *(f32 *)(b + 0x204) = y - 20.0f;
         }
-        if (func_08864408(96.0f, b + 0x80, 0) != 0) {
+        if (func_08864408(96.0f, b + 0x80, 0)) {
             *(u8 *)(b + 0x1D5) = *(u8 *)(b + 0x1D5) + 1;
             if ((u16)(func_09AC8AF0_game_task(obj, (Vec *)(b + 0x200), (Vec *)(b + 0x5D0)) - *(s32 *)(b + 0x1F4)) < 0x8000) {
                 *(u8 *)(b + 0x1D6) = 0;

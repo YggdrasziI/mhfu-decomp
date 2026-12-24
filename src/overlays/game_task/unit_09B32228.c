@@ -12,10 +12,10 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-extern s32 func_08864408(char *, s32, float);
+extern u8 func_08864408(char *, s32, float);
 
 static inline s32 win(char *p) {
-    if ((u8)func_08864408(p + 0x80, 0, 36.0f) && !(u8)func_08864408(p + 0x80, 0, 382.0f)) {
+    if (func_08864408(p + 0x80, 0, 36.0f) != 0 && func_08864408(p + 0x80, 0, 382.0f) == 0) {
         return 1;
     }
     return 0;

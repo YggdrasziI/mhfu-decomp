@@ -6,10 +6,10 @@
 typedef unsigned char u8;
 typedef int s32;
 
-s32 func_09A872D8_game_task(u8 *a0)
+u8 func_09A872D8_game_task(u8 *a0)
 {
     u8 *p = *(u8 **)(a0 + 0x1214);
-    s32 ret = 0;
+    u8 ret = 0;
     if (p[0x280] == 2) {
         ret = 1;
     }

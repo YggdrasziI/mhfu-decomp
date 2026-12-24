@@ -16,7 +16,7 @@ typedef float f32;
 extern char *D_089CBBE4;
 
 extern void func_08812F90(char *arg0, s32 arg1, char *arg2);
-extern s32 func_08864408(f32, char *, s32);
+extern u8 func_08864408(f32, char *, s32);
 extern void func_09AC5228(char *, s32, s32, s32);
 extern void func_09D1A350_em01(char *, s16, s32);
 extern void func_09D2D120_em01(void *);
@@ -26,7 +26,7 @@ extern s32 func_09D2EFC8_em01(char *);
 static inline s32 in_frames(char *p, f32 a, f32 b) {
     s32 r;
 
-    if ((u8)func_08864408(a, p + 0x80, 0) && !(u8)func_08864408(b, p + 0x80, 0)) {
+    if (func_08864408(a, p + 0x80, 0) != 0 && func_08864408(b, p + 0x80, 0) == 0) {
         r = 1;
     } else {
         r = 0;
@@ -59,7 +59,7 @@ void func_09D22860_em01(char *p, s8 dir) {
                 W(0x1F4) += 0x38E;
             }
         }
-        if (func_08864408(94.0f, p + 0x80, 0) != 0) {
+        if (func_08864408(94.0f, p + 0x80, 0)) {
             B(0x280) = 2;
             done = (u8)func_09D2EFC8_em01(p);
         }

@@ -28,7 +28,7 @@ typedef struct Mtx {
 extern char *D_09C121B0_game_task;
 extern f32 *D_09BCFA38_game_task[];
 
-extern s32 func_08865BAC(char *);
+extern u8 func_08865BAC(char *);
 extern char *func_0886421C(char *, s32);
 extern s32 func_09AD6E28_game_task(s32, Vec *, Vec *, Vec *, Vec *);
 

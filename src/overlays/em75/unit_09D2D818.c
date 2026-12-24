@@ -27,10 +27,10 @@ extern Off D_09D588E0_em75[];
 extern Off D_09D588E4_em75[]; /* D_09D588E0_em75 + 4: the z column */
 extern s8 *D_09D589E0_em75[];
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_08865F24(UnkObj_A *, Vec *, s32);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern void func_09B664A0(f32, char *, UnkObj_A *, Vec *, s32);
-extern s32 func_08864348(char *, s32, f32);
-extern s32 func_08864408(char *, s32, f32);
+extern u8 func_08864348(char *, s32, f32);
+extern u8 func_08864408(char *, s32, f32);
 extern void func_09D1C910_em75(f32, UnkObj_A *, s32, s32);
 extern void func_09D26158_em75(UnkObj_A *, s16, s32);
 

@@ -45,7 +45,7 @@ extern char *D_089CBBE4;
 extern void func_09AC5228(Obj *, s32, s32, s32);
 extern void func_08865E40(Obj *);
 extern void func_09AC8CF8(Obj *, s32 *);
-extern s32 func_08864408(f32, char *, s32);
+extern u8 func_08864408(f32, char *, s32);
 extern void func_08812F90(char *arg0, s32 arg1, Obj *arg2);
 extern void func_09D211F8_em54(Obj *, s32, s32);
 

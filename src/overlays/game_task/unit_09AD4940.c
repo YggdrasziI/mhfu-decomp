@@ -32,7 +32,7 @@ typedef struct Entry {
 
 extern Entry D_09BCE8E0_game_task[];
 
-extern s32 func_08865BAC(void *);
+extern u8 func_08865BAC(void *);
 extern Mtx *func_08865F68(char *, s32);
 extern u8 func_09ACC350_game_task(char *self, u8 a, u8 b);
 extern void func_09AD7F48_game_task(char *, s32);

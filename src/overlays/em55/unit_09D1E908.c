@@ -22,8 +22,8 @@ typedef struct Sub {
 } Sub;
 
 extern char *D_09C18FD0;
-extern s32 func_08864348(char *, s32, float);
-extern s32 func_08865BAC(UnkObj_A *);
+extern u8 func_08864348(char *, s32, float);
+extern u8 func_08865BAC(UnkObj_A *);
 extern void func_09B65740(char *, UnkObj_A *, s32);
 extern void func_09C8A430(f32, UnkObj_A *, s32, s32);
 extern void func_09C9BAF0(UnkObj_A *p, s32 b, f32 f);
@@ -51,7 +51,7 @@ static inline void rot_yp(float *pa, Vec *v) {
     }
 }
 
-static inline s32 frame_scaled(char *p, f32 t) {
+static inline u8 frame_scaled(char *p, f32 t) {
     if (*(f32 *)(p + 0x4B0) != 1.0f) {
         t *= *(f32 *)(p + 0x4B0);
     }

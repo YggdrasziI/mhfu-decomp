@@ -48,7 +48,7 @@ struct Obj {
 };
 
 extern "C" {
-s32 func_08864348(f32, char *, s32);
+u8 func_08864348(f32, char *, s32);
 void func_09AC5228(Obj *, s32, s32, s32);
 void func_09D1D540_em59(Obj *, s32);
 s32 func_09D1D7D8_em59(Obj *);

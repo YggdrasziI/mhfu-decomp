@@ -33,7 +33,7 @@ extern void func_0881C098(char *, u8 *, u16, u8);
 extern void func_0881C520(char *, u16, u16);
 extern void func_088292AC(char *, u8);
 extern void func_08850FB8(char *);
-extern u16 func_08853ABC(char *, u16, u16, u16);
+extern u16 func_08853ABC(char *, s32, u16, u16);
 extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_09A6B790_arcade_task(char *, s32);
 extern void func_09A6BDF8_arcade_task(char *);

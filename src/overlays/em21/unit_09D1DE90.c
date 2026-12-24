@@ -73,13 +73,13 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-s32 func_09D1DE90_em21(char *p, Vec3 *out) {
+u8 func_09D1DE90_em21(char *p, Vec3 *out) {
     Vec3 *v;
     Vec pt;
     f32 d[4];
     f32 best;
     u32 i;
-    s32 k;
+    u8 k;
     u8 idx;
     Vec3 *e;
 

@@ -12,7 +12,7 @@ extern char *D_089CBBEC;
 extern char *D_08A631A8;
 extern void func_08890E08(char *, s8);
 extern void func_08825DA8(char *);
-extern void func_0882DCA0(char *, u16, u16, u16, u16, s32);
+extern void func_0882DCA0(char *, s32, s32, s32, s32, s32);
 
 void func_09A6CA08_arcade_task(char *arg0) {
     char *g;

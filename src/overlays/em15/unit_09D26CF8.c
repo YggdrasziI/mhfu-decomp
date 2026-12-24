@@ -53,7 +53,7 @@ extern char *D_089CBBE4;
 extern void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
 extern void func_08865E40(Obj *o);
 extern void func_09AC8CF8(Obj *o, s32 *q);
-extern s32 func_08864348(float, char *, s32);
+extern u8 func_08864348(float, char *, s32);
 extern void func_08812F90(char *arg0, s32 arg1, Obj *arg2);
 extern void func_09D27C00_em15(Obj *o);
 extern void func_09D1EBE8_em15(Obj *p);
@@ -90,8 +90,8 @@ void func_09D26CF8_em15(Obj *o) {
             o->f244 += 0.75f;
         }
         if (o->f2CC + 630.0f * o->f224 > o->f204) {
-            if (func_08864348(10.0f, o->sub80, 0) != 0 || func_08864348(86.0f, o->sub80, 0) != 0 ||
-                func_08864348(160.0f, o->sub80, 0) != 0) {
+            if (func_08864348(10.0f, o->sub80, 0) || func_08864348(86.0f, o->sub80, 0) ||
+                func_08864348(160.0f, o->sub80, 0)) {
                 o->state++;
                 func_09AC5228(o, 0xB, 0, 0);
                 v = (o->f2CC - o->f204) / 30.0f;

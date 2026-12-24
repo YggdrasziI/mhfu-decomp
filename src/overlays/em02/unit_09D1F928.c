@@ -1,8 +1,9 @@
 typedef int s32;
+typedef short s16;
 typedef unsigned char u8;
 typedef float f32;
 
-extern void func_09C7F280(char *, s32, s32, s32);
+extern void func_09C7F280(char *, s16, s32, s32);
 extern void func_09C9BF10(char *e, s32 b, s32 c, s32 d, f32 f);
 
 void func_09D1F928_em02(char *a0, s32 a1, s32 a2) {

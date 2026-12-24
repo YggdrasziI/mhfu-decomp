@@ -270,7 +270,7 @@ extern Obj *func_088DCEBC(s32, u8);
 extern u8 func_08865CB8(Obj *, s32, s32);
 extern s32 func_088568AC(char *, u16);
 extern s32 func_088D777C(Obj *, s32, s16);
-extern s32 func_088D72A4(Obj *, u16, s16, s32);
+extern s32 func_088D72A4(Obj *, u16, s16, u8);
 extern u8 func_08830728(char *, s8, s16, s16);
 extern void func_09B66D50_game_task(s32, u8, u8, u16, Vec4 *);
 extern void func_09B66E30_game_task(s32, u8, u8, u16, Vec4 *);

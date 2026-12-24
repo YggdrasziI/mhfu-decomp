@@ -21,7 +21,7 @@ extern void func_08859C40(void *, char *);
 extern void *memset(void *, int, unsigned int);
 extern char *func_09C56EC8_game_sub(s32, char *);
 extern s32 func_09C56E00_game_sub(char *);
-extern s32 func_088DE060(char *, u8);
+extern s32 func_088DE060(char *, s32);
 extern void func_09C56EB8_game_sub(char *, char *, char *, char *);
 
 static inline char *setup(char *obj, char *arg0, s32 arg1, s32 arg2) {

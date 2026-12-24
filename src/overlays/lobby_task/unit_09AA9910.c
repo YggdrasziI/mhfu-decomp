@@ -61,7 +61,7 @@ extern char *D_09B23938_lobby_task;
 extern Vec D_09B23A00_lobby_task;
 extern Vec D_09B07B90_lobby_task;
 
-extern s32 func_08864408(f32, char *, s32);
+extern u8 func_08864408(f32, char *, s32);
 extern void func_08865044(char *, f32 *, s32, Vec *, Vec *, Vec *);
 extern void func_08862354(f32 *, char *);
 extern void func_08862800(char *, u16, u8, u8, u8);

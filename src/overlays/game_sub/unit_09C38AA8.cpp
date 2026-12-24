@@ -106,7 +106,7 @@ extern s32 *func_09C41690_game_sub(Ctx *, s32, s32);
 extern void func_09C3C100_game_sub(Buf *, s32);
 extern u8 func_09C3B6C0_game_sub(Ctx *, s32);
 extern u8 func_09C3B728_game_sub(Ctx *, s32, s32);
-extern s32 func_09C3B760_game_sub(Ctx *, Loc *, Buf *, Vec *);
+extern u8 func_09C3B760_game_sub(Ctx *, Loc *, Buf *, Vec *);
 extern void func_09C3B6F8_game_sub(Ctx *, s32);
 extern s8 func_09C3C1B8_game_sub(Ctx *, Loc *, Vec *, u8 *);
 
@@ -305,7 +305,7 @@ void func_09C38AA8_game_sub(Ctx *arg0, Vec *arg1, Vec *arg2, f32 f, u16 mask2, C
                 if (n != 0 && func_09C3B728_game_sub(arg0, id, n) == 1) {
                     continue;
                 }
-                if (func_09C3B760_game_sub(arg0, &loc, &buf, pos) != 0) {
+                if (func_09C3B760_game_sub(arg0, &loc, &buf, pos)) {
                     arg0->u.s.ent[n] = id;
                     n++;
                 }

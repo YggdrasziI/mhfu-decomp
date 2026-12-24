@@ -56,7 +56,7 @@ extern void func_088D5C74(Obj *, s32, s32, s32);
 extern void func_08812F90(char *arg0, s32 arg1, Obj *arg2);
 extern void func_09A6F4C0_game_task(Obj *, s32, s16, s16);
 extern void func_09A677F8_game_task(Obj *, s32, s32, s32);
-extern s32 func_08864408(char *, s32, f32);
+extern u8 func_08864408(char *, s32, f32);
 
 /* 1 when func_08864408 holds for a and no longer for b. */
 static inline s32 in_range(Obj *o, f32 a, f32 b) {

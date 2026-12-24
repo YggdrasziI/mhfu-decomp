@@ -19,9 +19,9 @@ typedef union {
 
 extern void func_08862354(char *, char *);
 extern void func_088629DC(char *, s32, u8, u8, u8);
-extern void func_08862800(char *, s32, u8, u8, u8);
-extern void func_08862BB8(char *, s32, u8);
-extern void func_08862D34(char *, s32, u8);
+extern void func_08862800(char *, u16, u8, u8, u8);
+extern void func_08862BB8(char *, u16, u8);
+extern void func_08862D34(char *, u16, u8);
 extern void func_0886171C(char *, s32, char *, s32);
 
 void func_09B80E20_game_task(s32 arg0, char *part, char *arg2, char *mtx, s32 color, u16 arg5, s16 arg6) {

@@ -13,7 +13,7 @@ extern char *D_089CBBE4;
 extern void func_09AC5228(char *, s32, s32, s32);
 extern void func_08865E40(char *);
 extern void func_09AC8CF8(char *, char *);
-extern s32 func_08864348(char *, s32, f32);
+extern u8 func_08864348(char *, s32, f32);
 extern void func_08812F90(char *arg0, s32 arg1, char *arg2);
 extern void func_09D1E7B8_em17(char *);
 
@@ -39,8 +39,8 @@ void func_09D21660_em17(char *p) {
         *(s32 *)(q + 0x48) = 0;
         func_09AC8CF8(p, q + 0x40);
         if (*(f32 *)(p + 0x2CC) + 630.0f > *(f32 *)(p + 0x204)) {
-            if (func_08864348(p + 0x80, 0, 10.0f) != 0 || func_08864348(p + 0x80, 0, 86.0f) != 0 ||
-                func_08864348(p + 0x80, 0, 160.0f) != 0) {
+            if (func_08864348(p + 0x80, 0, 10.0f) || func_08864348(p + 0x80, 0, 86.0f) ||
+                func_08864348(p + 0x80, 0, 160.0f)) {
                 *(u8 *)(p + 0x1D5) += 1;
                 func_09AC5228(p, 0xB, 0, 0);
                 v = (*(f32 *)(p + 0x2CC) - *(f32 *)(p + 0x204)) / 30.0f;

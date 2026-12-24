@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D22398_em01.
  */
 typedef int s32;
+typedef short s16;
 typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -14,11 +15,11 @@ typedef float f32;
 
 extern char *D_09C18FD0;
 
-extern s32 func_08864348(f32, char *, s32);
+extern u8 func_08864348(f32, char *, s32);
 extern void func_09AC5228(char *, s32, s32, s32);
 extern u8 func_09AD9B50(char *, u16, s32);
 extern void func_09B63D30(char *, char *, s32, s32, s32, s32, s32);
-extern void func_09C7F280(char *, s32, s32, s32);
+extern void func_09C7F280(char *, s16, s32, s32);
 extern void func_09D1A3D0_em01(char *, u8);
 extern void func_09D2A6F0_em01(char *, s32, s32, s32);
 extern void func_09D2EB80_em01(char *, s32);
@@ -41,7 +42,7 @@ void func_09D22398_em01(char *p) {
         func_09D2A6F0_em01(p, 0x78, 0x20, 0x23);
         func_09D2EFC8_em01(p);
         func_09AD9B50(p, *(u16 *)(q + 0x54), 2);
-        if (func_08864348(60.0f, p + 0x80, 0) != 0) {
+        if (func_08864348(60.0f, p + 0x80, 0)) {
             B(0x1D5)++;
             B(0x1D5)++;
             func_09AC5228(p, 0x2E, 0, 0);
@@ -52,7 +53,7 @@ void func_09D22398_em01(char *p) {
     case 3:
         func_09D2EFC8_em01(p);
         func_09AD9B50(p, *(u16 *)(q + 0x54), 2);
-        if (func_08864348(6.0f, p + 0x80, 0) != 0) {
+        if (func_08864348(6.0f, p + 0x80, 0)) {
             func_09C7F280(p, 0x24, 1, 0);
             func_09C7F280(p, 0x24, 2, 0);
             func_09B63D30(D_09C18FD0, p, 0x22, 0, 2, 0x1E94, 0);
@@ -65,12 +66,12 @@ void func_09D22398_em01(char *p) {
     case 4:
         func_09D2EFC8_em01(p);
         func_09AD9B50(p, *(u16 *)(q + 0x54), 2);
-        if (func_08864348(6.0f, p + 0x80, 1) != 0) {
+        if (func_08864348(6.0f, p + 0x80, 1)) {
             func_09C7F280(p, 0x24, 1, 0);
             func_09C7F280(p, 0x24, 2, 0);
             func_09B63D30(D_09C18FD0, p, 0x22, 0, 2, 0x1E94, 0);
         }
-        if (func_08864348(40.0f, p + 0x80, 0) != 0) {
+        if (func_08864348(40.0f, p + 0x80, 0)) {
             B(0x1D5)++;
             func_09AC5228(p, 0xF, 2, 0x22);
         }

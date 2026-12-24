@@ -57,7 +57,7 @@ extern "C" Item18 D_0899D198[];
 
 extern "C" char *func_088DCEBC(s32, s32);
 extern "C" u8 func_08865CB8(char *, s32, s32);
-extern "C" s32 func_088568AC(char *, u16);
+extern "C" s32 func_088568AC(char *, s32);
 extern "C" s32 func_08856920(char *, u16);
 extern "C" s32 func_088D722C(char *);
 extern "C" char *func_0885151C(char *, u16);

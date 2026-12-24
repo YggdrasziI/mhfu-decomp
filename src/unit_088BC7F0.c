@@ -50,7 +50,7 @@ extern void func_088C30B8(char *, u8, s32);
 extern char *func_08851680(char *, u16);
 extern void func_088BFEF8(char *, char *);
 extern void func_088BFE54(char *, s32);
-extern void func_088BA5BC(s32, s32, s16, s16);
+extern void func_088BA5BC(s32, s32, s32, s32);
 extern void func_088BA494(s32, s32, u16);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_08883A80(s32, s32, s32, s32, s32, s32, s32, s32);

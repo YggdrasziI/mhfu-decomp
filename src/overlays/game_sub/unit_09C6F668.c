@@ -16,7 +16,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-extern s32 func_08865BAC(void *);
+extern u8 func_08865BAC(void *);
 extern void func_088D2B90(char *, f32 *, s16);
 extern void func_09C6F5E8_game_sub(void *, s32, f32);
 extern void func_09C7F420_game_sub(void *, s32, s32, s32, f32);

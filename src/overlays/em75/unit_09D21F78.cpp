@@ -21,7 +21,7 @@ typedef void (C::*PMF)();
 extern "C" {
 
 extern s32 D_089CBFFC;
-extern s32 func_08865BAC(char *);
+extern u8 func_08865BAC(char *);
 extern s32 func_0884CBD8(s32, s32, char *, char *, s32);
 
 void func_09D21F78_em75(char *o) {

@@ -25,7 +25,7 @@ extern Mod D_09C0BAB0_game_task[];
 extern Row2 D_089786B5[];
 extern Row28 D_08960BAF[];
 
-extern s32 func_088D6A1C(char *, u8);
+extern u8 func_088D6A1C(char *, u8);
 
 s32 func_09BA4158_game_task(char *p, s32 idx) {
     s32 i;

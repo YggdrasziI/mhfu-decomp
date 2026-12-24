@@ -4,6 +4,7 @@
  */
 
 typedef signed char s8;
+typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
@@ -19,7 +20,7 @@ typedef struct {
     char pad3F[1];
 } Entry;
 
-s32 func_08864348(Entry *arg0, s32 arg1, float arg2) {
+u8 func_08864348(Entry *arg0, s32 arg1, float arg2) {
     float lo;
     float end;
     float lim;

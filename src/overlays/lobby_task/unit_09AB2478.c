@@ -56,7 +56,7 @@ extern u16 D_089ACA8E;
 extern Menu *D_09B22D70_lobby_task;
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_09AAF0B0_lobby_task(UnkObj_A *, s32, s32, s32);
-extern s32 func_08864348(char *, s32, f32);
+extern u8 func_08864348(char *, s32, f32);
 extern s16 func_08831FF8(char *, UnkObj_A *, s32, s32, u8, s32);
 extern void func_088D8900(UnkObj_A *);
 extern void func_08885E3C(char *, s16);

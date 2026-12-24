@@ -28,13 +28,13 @@ extern Turn D_09D58700_em75;
 
 extern void func_08865A64(UnkObj_A *, s32);
 extern void func_08865A9C(UnkObj_A *, s32);
-extern s32 func_08864408(f32, char *, s32);
+extern u8 func_08864408(f32, char *, s32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09AD9DD0(UnkObj_A *, char *);
 extern void func_09D26158_em75(UnkObj_A *, s16, s32);
 
 static inline u8 in_range(UnkObj_A *p, f32 a, f32 b) {
-    if ((u8)func_08864408(a, p->unk80, 0) && !(u8)func_08864408(b, p->unk80, 0)) {
+    if (func_08864408(a, p->unk80, 0) != 0 && func_08864408(b, p->unk80, 0) == 0) {
         return 1;
     }
     return 0;

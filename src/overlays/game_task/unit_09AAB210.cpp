@@ -70,14 +70,14 @@ extern s32 D_09A4F0C4;
 extern Ent D_09BB77E0_game_task[];
 extern Ent D_09BB7808_game_task[];
 
-extern Obj *func_088DCEBC(s32, u8);
+extern Obj *func_088DCEBC(s32, s32);
 extern u8 func_0884FA5C(char *, s32);
-extern s32 func_088D72A4(Obj *, u16, s16, s32);
-extern s32 func_088D6A1C(Obj *, u8);
+extern s32 func_088D72A4(Obj *, u16, s16, u8);
+extern u8 func_088D6A1C(Obj *, u8);
 extern u8 func_088D6AC8(Obj *, s32);
 extern void func_088D5C74(Obj *, s32, s32, s32);
 extern u8 func_08830728(char *, s8, s16, s16);
-extern s16 func_08831FF8(char *, Obj *, u16, s32, u8, u8);
+extern s16 func_08831FF8(char *, Obj *, u16, s32, u8, s32);
 extern void func_09C60CA0(Obj *, s32, s32, s32, s32, f32);
 extern void func_09A6A638_game_task(Obj *, s16);
 extern void func_09A6CFD8_game_task(Obj *, s16, s16);

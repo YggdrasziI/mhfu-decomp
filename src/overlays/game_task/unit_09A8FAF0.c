@@ -12,7 +12,7 @@ typedef unsigned int u32;
 extern char *D_08A631A0;
 extern void func_088D5C74(char *, s32, s32, s32);
 extern u8 func_088D6A1C(char *, u8);
-extern s32 func_08864408(char *, s32, float);
+extern u8 func_08864408(char *, s32, float);
 extern u16 func_088900C4(char *, s32);
 extern void func_09C60CA0(char *, s32, s32, s32, s32, float);
 extern void func_09A6F4C0_game_task(char *obj, s32 arg1, s16 a, s16 b);
@@ -81,7 +81,7 @@ void func_09A8FAF0_game_task(char *p, s32 arg1) {
             *(s16 *)(p + 0x35E) = 2;
             break;
         }
-        if (*(u16 *)(p + 0x324) == 0xD2 && (u8)func_08864408(p + 0x80, 0, 170.0f) &&
+        if (*(u16 *)(p + 0x324) == 0xD2 && func_08864408(p + 0x80, 0, 170.0f) != 0 &&
             !(func_088900C4(D_08A631A0, 1) & 0x3F)) {
             func_088D5C74(p, 0xDF, 0, 0);
         } else if (!(*(u16 *)(p + 0xBC) & 1) && *(u16 *)(p + 0x324) == 0xDF) {

@@ -22,7 +22,7 @@ typedef struct Obj {
 } Obj;
 
 extern Unk089CC438 *D_089CC438;
-extern s32 func_088D6A1C(Obj *, u8);
+extern u8 func_088D6A1C(Obj *, u8);
 
 static inline s32 is_local(Obj *o) {
     return (s32)(o->h1E6 == D_089CC438->unk28);

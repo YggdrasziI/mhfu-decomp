@@ -15,7 +15,7 @@ typedef float f32;
 extern Unk089CC438 *D_089CC438;
 extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);
-extern s32 func_08864408(char *, s32, f32);
+extern u8 func_08864408(char *, s32, f32);
 
 void func_09B14958_game_task(char *self, s16 arg1)
 {
@@ -87,7 +87,7 @@ void func_09B14958_game_task(char *self, s16 arg1)
             case 0x406:
             case 0x407:
             case 0x408:
-                if (id == 0x3F4 && !(u8)func_08864408(self + 0x80, 0, 72.0f)) {
+                if (id == 0x3F4 && func_08864408(self + 0x80, 0, 72.0f) == 0) {
                     switch (i) {
                 case 6:
                 case 7:

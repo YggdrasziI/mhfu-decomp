@@ -15,13 +15,13 @@ typedef struct Key {
 
 extern Key *D_09D2F4A0_em15[];
 
-s32 func_09D1E900_em15(char *p) {
+u8 func_09D1E900_em15(char *p) {
     Key *k;
     char *s;
     f32 t;
     f32 v;
     s32 i;
-    s32 r;
+    u8 r;
 
     s = p + 0x790;
     k = D_09D2F4A0_em15[*(u8 *)(p + 0x797)];

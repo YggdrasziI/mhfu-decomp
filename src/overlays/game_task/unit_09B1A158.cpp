@@ -63,7 +63,7 @@ extern void func_09ABAEF0_game_task(VObj *);
 extern void func_09AC5228_game_task(VObj *, s32, s32, s32);
 extern void func_08865A64(VObj *, s32);
 extern void func_08865A9C(VObj *, s32);
-extern s32 func_08864408(char *, s32, f32);
+extern u8 func_08864408(char *, s32, f32);
 void func_09B1A158_game_task(VObj *o);
 }
 
@@ -78,7 +78,7 @@ void func_09B1A158_game_task(VObj *o) {
         func_09ABAEF0_game_task(o);
         break;
     case 1:
-        if (func_08864408(o->f80, 0, 40.0f) != 0) {
+        if (func_08864408(o->f80, 0, 40.0f)) {
             o->b1D5++;
             func_09AC5228_game_task(o, 0x2F, 4, 0);
             func_08865A9C(o, 0x20000);

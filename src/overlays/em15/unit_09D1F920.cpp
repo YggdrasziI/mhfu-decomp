@@ -41,7 +41,7 @@ void func_09AD8778(Obj *o, s32 a);
 void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
 void func_09AC7378(Obj *o, s32 i);
 void func_09AC73B0(Obj *o, s32 i);
-s32 func_08864348(float, char *, s32);
+u8 func_08864348(float, char *, s32);
 
 void func_09D1F920_em15(Obj *obj) {
     func_09AD8778(obj, 3);

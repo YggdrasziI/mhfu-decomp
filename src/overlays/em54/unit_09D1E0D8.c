@@ -13,7 +13,7 @@ typedef struct {
 extern char D_089BEC5C;
 extern char *D_09C18FD0;
 extern char *func_08859B44(void *, s32, s32);
-extern s32 func_08865BAC(char *);
+extern u8 func_08865BAC(char *);
 extern void func_09B67078(char **);
 extern char *func_09B67158(s32, char *);
 extern void memset(void *, s32, s32);

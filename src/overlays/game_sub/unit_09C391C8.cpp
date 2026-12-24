@@ -125,7 +125,7 @@ extern Ent **func_09C41690_game_sub(Obj *, s32, s32);
 extern void func_09C3C100_game_sub(Info *, Ent *);
 extern u8 func_09C3B6C0_game_sub(Obj *, Ent *);
 extern u8 func_09C3B728_game_sub(Obj *, Ent *, s32);
-extern s32 func_09C3B760_game_sub(Obj *, Query *, Info *, Vec *);
+extern u8 func_09C3B760_game_sub(Obj *, Query *, Info *, Vec *);
 extern void func_09C3B6F8_game_sub(Obj *, Ent *);
 extern s8 func_09C3C1B8_game_sub(Obj *, Query *, Vec *, u8 *);
 
@@ -325,7 +325,7 @@ extern "C" void func_09C391C8_game_sub(Obj *obj, Vec *from, Vec *pos, f32 radius
                 if ((info.unk2 & mask) == 0) {
                     if ((u8)func_09C3B6C0_game_sub(obj, e) != 1) {
                         if (count == 0 || (u8)func_09C3B728_game_sub(obj, e, count) != 1) {
-                            if (func_09C3B760_game_sub(obj, &q, &info, center) != 0) {
+                            if (func_09C3B760_game_sub(obj, &q, &info, center)) {
                                 obj->unk258[count] = e;
                                 count++;
                             }

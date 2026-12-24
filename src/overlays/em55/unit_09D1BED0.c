@@ -9,7 +9,7 @@ typedef float f32;
 extern char *D_08A631A0;
 extern char *D_09C18FD0;
 
-extern s32 func_08864348(f32, char *, s32);
+extern u8 func_08864348(f32, char *, s32);
 extern u16 func_088900C4(char *, s32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09B658B8(char *, void *, s32, s32, s32, s32);

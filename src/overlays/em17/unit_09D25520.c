@@ -55,10 +55,10 @@ extern void func_09AD8638(Obj *);
 extern u16 func_09AC8AF0(Obj *, Vec *, Vec *);
 extern void func_09AC5228(Obj *, s32, s32, s32);
 extern void func_09AC5520(Obj *, s32, s32, s32, s32);
-extern s32 func_08864348(f32, char *, s32);
-extern s32 func_08864408(f32, char *, s32);
-extern s32 func_08865BAC(Obj *);
-extern void func_08865F24(Obj *, Vec *, s32);
+extern u8 func_08864348(f32, char *, s32);
+extern u8 func_08864408(f32, char *, s32);
+extern u8 func_08865BAC(Obj *);
+extern void func_08865F24(Obj *, Vec *, s16);
 extern void func_09C91548(Obj *, s32);
 extern void func_09C58D68(f32, Obj *, s32, s32, s32, Vec *);
 extern void func_09C6F4B8(f32, Vec *, s32);
@@ -102,7 +102,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 
 static inline s32 window(Obj *o, f32 a, f32 b) {
     s32 r;
-    if ((u8)func_08864408(a, o->sub80, 0) && !(u8)func_08864408(b, o->sub80, 0)) {
+    if (func_08864408(a, o->sub80, 0) != 0 && func_08864408(b, o->sub80, 0) == 0) {
         r = 1;
     } else {
         r = 0;
@@ -155,7 +155,7 @@ void func_09D25520_em17(Obj *o) {
         break;
     case 3:
         if (func_08864348(68.0f, o->sub80, 0) || func_08864348(94.0f, o->sub80, 0) || func_08864348(204.0f, o->sub80, 0)) {
-            if ((u8)func_08865BAC(o)) {
+            if (func_08865BAC(o) != 0) {
                 func_09C91548(o, 1);
                 func_08865F24(o, &v, 0x24);
                 func_09C58D68(1.0f, o, 0, 9, 0, &v);
@@ -169,7 +169,7 @@ void func_09D25520_em17(Obj *o) {
         break;
     case 4:
         if (func_08864348(68.0f, o->sub80, 0) || func_08864348(94.0f, o->sub80, 0) || func_08864348(204.0f, o->sub80, 0)) {
-            if ((u8)func_08865BAC(o)) {
+            if (func_08865BAC(o) != 0) {
                 func_09C91548(o, 1);
                 func_08865F24(o, &v, 0x24);
                 func_09C58D68(1.0f, o, 0, 9, 0, &v);

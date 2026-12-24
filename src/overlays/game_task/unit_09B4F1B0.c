@@ -9,6 +9,7 @@
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
+typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
@@ -24,7 +25,7 @@ extern void func_08865E40(char *);
 extern void func_09B4E4C8_game_task(char *o, u8 k);
 extern void func_09B4E3C8_game_task(char *o, f32 *lim);
 extern void func_09B4E768_game_task(char *o);
-extern s32 func_09B4E2F0_game_task(char *o);
+extern s16 func_09B4E2F0_game_task(char *o);
 
 static inline f32 vfabs(f32 x) {
     f32 r;

@@ -15,15 +15,15 @@ typedef struct Vec {
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
 extern s8 D_089AA1C8[];
-extern s32 func_08864348(char *, s32, f32);
-extern s32 func_08864408(char *, s32, f32);
+extern u8 func_08864348(char *, s32, f32);
+extern u8 func_08864408(char *, s32, f32);
 char *func_0886421C(char *, s32);
 s32 func_08866284(char *);
 void func_09ACB3E0(char *, s32, s32, s32, s32, Vec *, s32);
 extern void func_08884748(s32, s32, s32, s32, s32, Vec *, s32, s32, s32);
 
 static inline s32 edge(char *p, s32 k, s32 t0, s32 t1) {
-    if ((u8)func_08864408(p + 0x80, k, (f32)t0) && !(u8)func_08864408(p + 0x80, k, (f32)t1)) {
+    if (func_08864408(p + 0x80, k, (f32)t0) != 0 && func_08864408(p + 0x80, k, (f32)t1) == 0) {
         return 1;
     }
     return 0;

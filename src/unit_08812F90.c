@@ -4,12 +4,13 @@
  */
 
 typedef signed char s8;
+typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
 typedef float f32;
 
 extern char D_08933A98;
-extern s32 func_08865BAC(void *);
+extern u8 func_08865BAC(void *);
 
 void func_08812F90(char *arg0, s32 arg1, char *arg2) {
     if (func_08865BAC(arg2) & 0xFF) {

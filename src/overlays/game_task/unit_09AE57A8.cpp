@@ -109,7 +109,7 @@ extern Unk089CC438 *D_089CC438;
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 
-extern s32 func_08865BAC(void *);
+extern u8 func_08865BAC(void *);
 extern s32 func_0884FB38(char *, s32);
 extern s32 func_09AC9810_game_task(VObj *p);
 extern void func_09AD3128_game_task(VObj *p);

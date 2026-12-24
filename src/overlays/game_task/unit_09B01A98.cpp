@@ -27,7 +27,7 @@ void func_09AC5228_game_task(char *o, s32 idx, s32 a2, s32 a3);
 void func_09ABAEF0_game_task(char *p);
 void func_09B049F0_game_task(char *p);
 u8 func_08864408(f32, char *, s32);
-s32 func_08864348(f32, char *, s32);
+u8 func_08864348(f32, char *, s32);
 
 static inline void rot_yp(Vec *v, f32 a) {
     f32 *pa = &a;
@@ -73,7 +73,7 @@ void func_09B01A98_game_task(char *b, s32 flag) {
         rot_yp(&v, 6.2831855f * (360.0f * (f32)*(s32 *)(b + 0x1F4) / 65536.0f / 360.0f));
         *(f32 *)(b + 0x200) = *(f32 *)(b + 0x200) + v.x;
         *(f32 *)(b + 0x208) = *(f32 *)(b + 0x208) + v.z;
-        if ((u8)func_08864348(12.0f, b + 0x80, 0) == 0) {
+        if (func_08864348(12.0f, b + 0x80, 0) == 0) {
             *(u8 *)(b + 0x1D5) = 2;
             func_09AC5228_game_task(b, 0x43, 0, 0);
         }
@@ -106,7 +106,7 @@ void func_09B01A98_game_task(char *b, s32 flag) {
         break;
     case 3:
         if (--*(s32 *)(b + 0x414) <= 0) {
-            if (func_08864348(98.0f, b + 0x80, 0) != 0) {
+            if (func_08864348(98.0f, b + 0x80, 0)) {
                 *(u8 *)(b + 0x1D5) = *(u8 *)(b + 0x1D5) + 1;
                 func_09AC5228_game_task(b, 0x42, 0, 0);
             }

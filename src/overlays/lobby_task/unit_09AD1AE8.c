@@ -25,8 +25,8 @@ extern void func_09ABD108_lobby_task(char *, s32, s32, s32, s32);
 extern void func_09ABD158_lobby_task(char *, s32, s32, s32, s32);
 extern void func_09ABE3A8_lobby_task(char *);
 extern char *func_09ADC408_lobby_task(char *, s32);
-extern s32 func_08864348(f32, char *, s32);
-extern void func_08865F24(char *, Vec *, s32);
+extern u8 func_08864348(f32, char *, s32);
+extern void func_08865F24(char *, Vec *, s16);
 extern void func_09C752D0(f32, Vec *, s32);
 extern void func_088C5E9C(char *, s32, char *, s32, s32, s32, s32);
 extern char *D_09B23A98_lobby_task;
@@ -48,7 +48,7 @@ void func_09AD1AE8_lobby_task(char *self) {
         case 1:
         case 4:
         case 7:
-            if (func_08864348(196.0f, self + 0x80, 0) != 0) {
+            if (func_08864348(196.0f, self + 0x80, 0)) {
                 (other->unk1D5)++;
                 F32(0x204) -= 500.0f;
                 U8(0x1D5)++;
@@ -91,14 +91,14 @@ void func_09AD1AE8_lobby_task(char *self) {
             break;
         case 3:
         case 6:
-            if (func_08864348(28.0f, self + 0x80, 0) != 0) {
+            if (func_08864348(28.0f, self + 0x80, 0)) {
                 (other->unk1D5)++;
                 F32(0x204) -= 500.0f;
                 U8(0x1D5)++;
             }
             break;
         case 9:
-            if (func_08864348(72.0f, self + 0x80, 0) != 0) {
+            if (func_08864348(72.0f, self + 0x80, 0)) {
                 (other->unk1D5)++;
                 func_09ABD108_lobby_task(self, 0x442, 4, 12, 0);
                 U8(0x1D5)++;

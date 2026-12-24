@@ -20,7 +20,7 @@ typedef struct Obj {
 
 void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
 void func_09ABAEF0(Obj *o);
-s32 func_08864408(char *, s32, f32);
+u8 func_08864408(char *, s32, f32);
 void func_09D1EC00_em07(Obj *o);
 
 void func_09D206D8_em07(Obj *o) {
@@ -35,7 +35,7 @@ void func_09D206D8_em07(Obj *o) {
         func_09ABAEF0(o);
         break;
     case 1:
-        if (func_08864408(o->a80, 0, 28.0f) != 0) {
+        if (func_08864408(o->a80, 0, 28.0f)) {
             o->state++;
             func_09AC5228(o, 0x3C, 0, 0);
         }

@@ -63,7 +63,7 @@ extern int sprintf(char *, char *, ...);
 extern void func_0882D6F0(char *, u16, u16, u16, u16, u8, u8, u8);
 extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
 extern void func_0882F9A8(char *, u16 *, char *, s32, s32, s32);
-extern void func_0882FA24(Box *, char *, char *, s32, s32);
+extern void func_0882FA24(Box *, char *, char *, s16, s16);
 extern void func_08832684(char *, u16, u16, u16, u16, s32);
 extern char *func_0885151C(char *, u16);
 extern void func_08890E38(char *, s8);

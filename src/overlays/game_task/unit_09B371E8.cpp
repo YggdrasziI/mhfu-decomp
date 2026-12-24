@@ -102,7 +102,7 @@ extern "C" {
 
 void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
 void func_08865E40(Obj *o);
-s32 func_08864408(char *, s32, f32);
+u8 func_08864408(char *, s32, f32);
 void func_09AC8DE0_game_task(Obj *o, s32 *q);
 void func_09B32C08_game_task(Obj *o);
 void func_09ACFE38_game_task(Obj *o);
@@ -139,7 +139,7 @@ void func_09B371E8_game_task(Obj *o) {
             f = 48.0f;
             break;
         }
-        if (func_08864408(o->k080, 0, f) != 0) {
+        if (func_08864408(o->k080, 0, f)) {
             o->state++;
             o->b523 = 1;
             o->b280 = 2;

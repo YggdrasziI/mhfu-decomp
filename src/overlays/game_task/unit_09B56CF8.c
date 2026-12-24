@@ -13,7 +13,7 @@ typedef float f32;
 
 extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);
-extern s32 func_08864408(f32, char *, s32);
+extern u8 func_08864408(f32, char *, s32);
 
 void func_09B56CF8_game_task(char *p, s16 arg1) {
     s32 n;
@@ -33,7 +33,7 @@ void func_09B56CF8_game_task(char *p, s16 arg1) {
             case 2:
             case 3:
                 if (*(u16 *)(p + 0x324) == 0x42C) {
-                    if ((u8)func_08864408(222.0f, p + 0x80, 0)) {
+                    if (func_08864408(222.0f, p + 0x80, 0) != 0) {
                         q[3] = 0;
                     }
                 }

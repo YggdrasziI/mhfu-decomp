@@ -18,7 +18,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern s32 func_08864408(float, char *, s32);
+extern u8 func_08864408(float, char *, s32);
 
 typedef struct {
     char pad0[0x80];
@@ -41,15 +41,15 @@ s16 func_09A92128_game_task(Obj *p, s32 a1) {
     case 2:
         switch (p->x324) {
         case 0x3EA:
-            if (func_08864408(6.0f, p->anim, 0) != 0) ret = 1;
+            if (func_08864408(6.0f, p->anim, 0)) ret = 1;
             if (p->xBE == 1) ret = 2;
             break;
         case 0x3EB:
-            if (func_08864408(48.0f, p->anim, 0) != 0) ret = 2;
+            if (func_08864408(48.0f, p->anim, 0)) ret = 2;
             else ret = 1;
             break;
         case 0x3F1:
-            if (func_08864408(50.0f, p->anim, 0) != 0) ret = 2;
+            if (func_08864408(50.0f, p->anim, 0)) ret = 2;
             else ret = 1;
             break;
         case 0x3F2:
@@ -65,34 +65,34 @@ s16 func_09A92128_game_task(Obj *p, s32 a1) {
     case 8:
         switch (p->x324) {
         case 0x3EA:
-            if (func_08864408(68.0f, p->anim, 0) != 0) ret = 1;
-            else if (func_08864408(14.0f, p->anim, 0) != 0) ret = 0;
+            if (func_08864408(68.0f, p->anim, 0)) ret = 1;
+            else if (func_08864408(14.0f, p->anim, 0)) ret = 0;
             if (p->xBE == 1) ret = 2;
             break;
         case 0x3EB:
-            if (func_08864408(50.0f, p->anim, 0) != 0) ret = 2;
+            if (func_08864408(50.0f, p->anim, 0)) ret = 2;
             else ret = 1;
             break;
         case 0x3ED:
-            if (func_08864408(50.0f, p->anim, 0) != 0) ret = 2;
+            if (func_08864408(50.0f, p->anim, 0)) ret = 2;
             else ret = 1;
             break;
         case 0x3EE:
-            if (func_08864408(16.0f, p->anim, 0) != 0) ret = 1;
-            else if (func_08864408(6.0f, p->anim, 0) != 0) ret = 0;
+            if (func_08864408(16.0f, p->anim, 0)) ret = 1;
+            else if (func_08864408(6.0f, p->anim, 0)) ret = 0;
             else ret = 2;
             if (p->xBE == 1) ret = 2;
             break;
         case 0x57C:
             if (p->xBE == 1) ret = 1;
-            else if (func_08864408(54.0f, p->anim, 0) != 0) ret = 1;
+            else if (func_08864408(54.0f, p->anim, 0)) ret = 1;
             else ret = 0;
             break;
         case 0x588:
             ret = 0;
             break;
         case 0x597:
-            if (func_08864408(10.0f, p->anim, 0) != 0) ret = 1;
+            if (func_08864408(10.0f, p->anim, 0)) ret = 1;
             if (p->xBE == 1) ret = 2;
             break;
         default:
@@ -106,18 +106,18 @@ s16 func_09A92128_game_task(Obj *p, s32 a1) {
         case 0x3EA:
             if (p->xBE == 1) ret = 2;
             else if (p->x1E8 == 3) ret = 1;
-            else if (func_08864408(14.0f, p->anim, 0) != 0) ret = 1;
+            else if (func_08864408(14.0f, p->anim, 0)) ret = 1;
             break;
         case 0x3FA:
             if (p->xBE == 1) ret = 2;
             else ret = 1;
             break;
         case 0x3EB:
-            if (func_08864408(60.0f, p->anim, 0) != 0) ret = 2;
+            if (func_08864408(60.0f, p->anim, 0)) ret = 2;
             else ret = 1;
             break;
         case 0x3F1:
-            if (func_08864408(66.0f, p->anim, 0) != 0) ret = 2;
+            if (func_08864408(66.0f, p->anim, 0)) ret = 2;
             else ret = 1;
             break;
         case 0x3F2:
@@ -138,11 +138,11 @@ s16 func_09A92128_game_task(Obj *p, s32 a1) {
             else ret = 1;
             break;
         case 0x3EB:
-            if (func_08864408(32.0f, p->anim, 0) != 0) ret = 2;
+            if (func_08864408(32.0f, p->anim, 0)) ret = 2;
             else ret = 1;
             break;
         case 0x3F1:
-            if (func_08864408(30.0f, p->anim, 0) != 0) ret = 2;
+            if (func_08864408(30.0f, p->anim, 0)) ret = 2;
             else ret = 1;
             break;
         default:
@@ -153,24 +153,24 @@ s16 func_09A92128_game_task(Obj *p, s32 a1) {
     case 6:
         switch (p->x324) {
         case 0x3EA:
-            if (func_08864408(a1 == 0 ? 8.0f : 10.0f, p->anim, 0) != 0) ret = 1;
+            if (func_08864408(a1 == 0 ? 8.0f : 10.0f, p->anim, 0)) ret = 1;
             if (p->xBE == 1) ret = 2;
             break;
         case 0x3EB:
-            if (func_08864408(a1 == 0 ? 20.0f : 28.0f, p->anim, 0) != 0) ret = 2;
+            if (func_08864408(a1 == 0 ? 20.0f : 28.0f, p->anim, 0)) ret = 2;
             else ret = 1;
             break;
         case 0x3F1:
-            if (func_08864408(a1 == 0 ? 18.0f : 30.0f, p->anim, 0) != 0) ret = 2;
+            if (func_08864408(a1 == 0 ? 18.0f : 30.0f, p->anim, 0)) ret = 2;
             else ret = 1;
             break;
         case 0x3F9:
-            if (func_08864408(44.0f, p->anim, 0) != 0) ret = 2;
+            if (func_08864408(44.0f, p->anim, 0)) ret = 2;
             else ret = 0;
             break;
         case 0x585:
             if (p->xBE == 1) ret = 2;
-            else if (func_08864408(4.0f, p->anim, 0) != 0) ret = 1;
+            else if (func_08864408(4.0f, p->anim, 0)) ret = 1;
             break;
         default:
             if ((s32)((p->x410 & 8) != 0) == 1) ret = 1;
@@ -180,19 +180,19 @@ s16 func_09A92128_game_task(Obj *p, s32 a1) {
     default:
         switch (p->x324) {
         case 0x3EA:
-            if (func_08864408(16.0f, p->anim, 0) != 0) ret = 0;
+            if (func_08864408(16.0f, p->anim, 0)) ret = 0;
             if (p->xBE == 1) ret = 2;
             break;
         case 0x3EB:
-            if (func_08864408(38.0f, p->anim, 0) != 0) ret = 2;
+            if (func_08864408(38.0f, p->anim, 0)) ret = 2;
             else ret = 0;
             break;
         case 0x3F8:
-            if (func_08864408(14.0f, p->anim, 0) != 0) ret = 0;
+            if (func_08864408(14.0f, p->anim, 0)) ret = 0;
             if (p->xBE == 1) ret = 2;
             break;
         case 0x3F9:
-            if (func_08864408(44.0f, p->anim, 0) != 0) ret = 2;
+            if (func_08864408(44.0f, p->anim, 0)) ret = 2;
             else ret = 0;
             break;
         case 0x584:
@@ -203,8 +203,8 @@ s16 func_09A92128_game_task(Obj *p, s32 a1) {
             ret = 0;
             break;
         case 0x597:
-            if (func_08864408(20.0f, p->anim, 0) != 0) ret = 1;
-            else if (func_08864408(6.0f, p->anim, 0) != 0) ret = 0;
+            if (func_08864408(20.0f, p->anim, 0)) ret = 1;
+            else if (func_08864408(6.0f, p->anim, 0)) ret = 0;
             if (p->xBE == 1) ret = 2;
             break;
         default:
@@ -215,26 +215,26 @@ s16 func_09A92128_game_task(Obj *p, s32 a1) {
     case 7:
         switch (p->x324) {
         case 0x3EA:
-            if (func_08864408(56.0f, p->anim, 0) != 0) ret = 1;
-            else if (func_08864408(16.0f, p->anim, 0) != 0) ret = 0;
+            if (func_08864408(56.0f, p->anim, 0)) ret = 1;
+            else if (func_08864408(16.0f, p->anim, 0)) ret = 0;
             if (p->xBE == 1) ret = 2;
             break;
         case 0x3EB:
-            if (func_08864408(52.0f, p->anim, 0) != 0) ret = 2;
+            if (func_08864408(52.0f, p->anim, 0)) ret = 2;
             else ret = 0;
             break;
         case 0x587:
-            if (func_08864408(28.0f, p->anim, 0) != 0) ret = 1;
-            else if (func_08864408(8.0f, p->anim, 0) != 0) ret = 0;
+            if (func_08864408(28.0f, p->anim, 0)) ret = 1;
+            else if (func_08864408(8.0f, p->anim, 0)) ret = 0;
             else ret = 2;
             if (p->xBE == 1) ret = 2;
             break;
         case 0x592:
-            if (func_08864408(4.0f, p->anim, 0) != 0) ret = 0;
+            if (func_08864408(4.0f, p->anim, 0)) ret = 0;
             if (p->xBE == 1) ret = 2;
             break;
         case 0x3ED:
-            if (func_08864408(44.0f, p->anim, 0) != 0) ret = 2;
+            if (func_08864408(44.0f, p->anim, 0)) ret = 2;
             else ret = 0;
             break;
         default:
@@ -245,24 +245,24 @@ s16 func_09A92128_game_task(Obj *p, s32 a1) {
     case 10:
         switch (p->x324) {
         case 0x3EA:
-            if (func_08864408(18.0f, p->anim, 0) != 0) ret = 1;
+            if (func_08864408(18.0f, p->anim, 0)) ret = 1;
             break;
         case 0x3F2:
-            if (func_08864408(12.0f, p->anim, 0) != 0) ret = 1;
+            if (func_08864408(12.0f, p->anim, 0)) ret = 1;
             break;
         case 0x3F4:
-            if (func_08864408(6.0f, p->anim, 0) != 0) ret = 1;
+            if (func_08864408(6.0f, p->anim, 0)) ret = 1;
             break;
         case 0x3F6:
-            if (func_08864408(4.0f, p->anim, 0) != 0) ret = 1;
+            if (func_08864408(4.0f, p->anim, 0)) ret = 1;
             break;
         case 0x3EB:
-            if (func_08864408(64.0f, p->anim, 0) != 0) ret = 2;
+            if (func_08864408(64.0f, p->anim, 0)) ret = 2;
             else ret = 1;
             if (p->xBE == 1) ret = 1;
             break;
         case 0x3ED:
-            if (func_08864408(78.0f, p->anim, 0) != 0) ret = 2;
+            if (func_08864408(78.0f, p->anim, 0)) ret = 2;
             else ret = 1;
             if (p->xBE == 1) ret = 1;
             break;
@@ -274,15 +274,15 @@ s16 func_09A92128_game_task(Obj *p, s32 a1) {
     case 1:
         switch (p->x324) {
         case 0x3EA:
-            if (func_08864408(2.0f, p->anim, 0) != 0) ret = 1;
+            if (func_08864408(2.0f, p->anim, 0)) ret = 1;
             break;
         case 0x3EB:
-            if (func_08864408(110.0f, p->anim, 0) != 0) ret = 2;
+            if (func_08864408(110.0f, p->anim, 0)) ret = 2;
             else ret = 1;
             if (p->xBE == 1) ret = 1;
             break;
         case 0x3F1:
-            if (func_08864408(92.0f, p->anim, 0) != 0) ret = 2;
+            if (func_08864408(92.0f, p->anim, 0)) ret = 2;
             else ret = 1;
             if (p->xBE == 1) ret = 1;
             break;
@@ -294,22 +294,22 @@ s16 func_09A92128_game_task(Obj *p, s32 a1) {
     case 5:
         switch (p->x324) {
         case 0x3EA:
-            if (func_08864408(28.0f, p->anim, 0) != 0) ret = 0;
+            if (func_08864408(28.0f, p->anim, 0)) ret = 0;
             else ret = 2;
             if (p->xBE == 1) ret = 2;
             break;
         case 0x58E:
-            if (func_08864408(26.0f, p->anim, 0) != 0) ret = 1;
+            if (func_08864408(26.0f, p->anim, 0)) ret = 1;
             else ret = 2;
             if (p->xBE == 1) ret = 2;
             break;
         case 0x58F:
-            if (func_08864408(24.0f, p->anim, 0) != 0) ret = 1;
+            if (func_08864408(24.0f, p->anim, 0)) ret = 1;
             else ret = 2;
             if (p->xBE == 1) ret = 2;
             break;
         case 0x3F2:
-            if (func_08864408(22.0f, p->anim, 0) != 0) ret = 0;
+            if (func_08864408(22.0f, p->anim, 0)) ret = 0;
             else ret = 2;
             if (p->xBE == 1) ret = 2;
             break;
@@ -373,8 +373,8 @@ s16 func_09A92128_game_task(Obj *p, s32 a1) {
         if (p->x298 == 6) ret = 2;
         break;
     case 0x19D:
-        if (func_08864408(328.0f, p->anim, 0) != 0) ret = 2;
-        else if (func_08864408(22.0f, p->anim, 0) != 0) ret = 1;
+        if (func_08864408(328.0f, p->anim, 0)) ret = 2;
+        else if (func_08864408(22.0f, p->anim, 0)) ret = 1;
         else ret = 2;
         if (p->xBE == 1) ret = 2;
         break;
