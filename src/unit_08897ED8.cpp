@@ -4,6 +4,7 @@
  *
  * C++: the code only matches when compiled as C++.
  */
+#include "unk_result.h"
 #include "unk_parts.h"
 #include "unk_models.h"
 #include "unk_files.h"
@@ -35,7 +36,7 @@ extern s32 D_08A62C54;
 extern Unk08A62C60 *D_08A62C60;
 extern s32 D_08A62C64;
 extern Unk08A62C7C *D_08A62C7C;
-extern s32 D_08A62CB4;
+extern Unk08A62CB4 *D_08A62CB4;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk08A631A8 *D_08A631A8;
 extern s32 D_08A8B1E8;

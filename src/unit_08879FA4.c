@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_result.h"
 #include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_sound.h"
@@ -27,7 +28,7 @@ typedef struct {
 } Obj;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A62CB4;
+extern Unk08A62CB4 *D_08A62CB4;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F0C4 *D_09A4F0C4;
 
@@ -81,7 +82,7 @@ s32 func_08879FA4(Obj *obj) {
         }
         break;
     case 5:
-        if (*(s32 *)(D_08A62CB4 + 0x14) <= 0) {
+        if (D_08A62CB4->unk10.unk4 <= 0) {
             func_088854A0(D_08A62D8C, obj->handle, 0);
             obj->state++;
             obj->timer = 10;
@@ -90,9 +91,9 @@ s32 func_08879FA4(Obj *obj) {
         }
         n = 1;
         if (func_0884FB6C(D_089CC438) & 0x4000) {
-            n = *(s32 *)(D_08A62CB4 + 0x14);
+            n = D_08A62CB4->unk10.unk4;
         }
-        *(s32 *)(D_08A62CB4 + 0x14) -= n;
+        D_08A62CB4->unk10.unk4 -= n;
         func_0885058C(D_089CC438, n);
         if (obj->count == 0) {
             obj->handle = func_08883988(D_08A62D8C, 0, 8, 0, 0, 0, 0, 0, 0);

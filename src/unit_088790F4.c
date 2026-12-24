@@ -4,6 +4,7 @@
  *
  * arg0 is unused: the callers pass D_08A62CB4 in $a0 (same code).
  */
+#include "unk_result.h"
 #include "unk_game.h"
 
 typedef short s16;
@@ -19,7 +20,7 @@ typedef struct {
 extern Unk089CC438 *D_089CC438;
 extern Item D_0899D198[];
 
-s32 func_088790F4(char *arg0) {
+s32 func_088790F4(Unk08A62CB4 *arg0) {
     Unk089CC438_390 *s = (Unk089CC438_390 *)D_089CC438->unk390;
     s32 i;
     s32 sum = 0;

@@ -6,6 +6,7 @@
 #include "unk_game.h"
 #include "unk_models.h"
 #include "unk_parts.h"
+#include "unk_result.h"
 #include "unk_net.h"
 #include "unk_nodes.h"
 #include "unk_quest.h"
@@ -41,7 +42,7 @@ typedef struct Unk08A631A0 {
     /* 0xF0D760 */ Unk089CC438 unkF0D760; /* D_089CC438 */
     /* 0xF786A0 */ Unk089CBBEC unkF786A0; /* D_089CBBEC */
     /* 0xF798C0 */ Unk08A62C7C unkF798C0; /* D_08A62C7C */
-    /* 0xF7A168 */ char unkF7A168[0x130]; /* D_08A62CB4 */
+    /* 0xF7A168 */ Unk08A62CB4 unkF7A168; /* D_08A62CB4 */
     /* 0xF7A298 */ char unkF7A298[0x1]; /* D_08A62C50 */
     /* 0xF7A299 */ char unkF7A299[0x3]; /* D_08A62C54 */
     /* 0xF7A29C */ Unk09A4F06C unkF7A29C; /* D_09A4F06C */

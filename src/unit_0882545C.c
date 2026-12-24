@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function (grid of item slots with a selection
  * cursor and its caption) between code still in assembly.
  */
+#include "unk_result.h"
 #include "unk_text.h"
 #include "unk_objects.h"
 #include "unk_player.h"
@@ -22,7 +23,7 @@ extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A8 *D_08A631A8;
 extern s32 D_09A44C5C;
 extern u16 D_089B5574;
-extern char *D_08A62CB4;
+extern Unk08A62CB4 *D_08A62CB4;
 extern u16 D_089AD054;
 extern u16 D_089AD056;
 extern u16 D_089AC85A;
@@ -35,8 +36,8 @@ extern u8 D_0893AA5C[][4];
 extern char D_08938668[];
 
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern int func_08879158(char *);
-extern int func_088790F4(char *);
+extern int func_08879158(Unk08A62CB4 *);
+extern int func_088790F4(Unk08A62CB4 *);
 extern void func_0882DCA0(Unk089CBBEC *, s32, s32, s32, s32, s32);
 extern void func_0882BE60(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, s32, s32);
 extern void func_08890E38(Unk08A631A8 *, s8);

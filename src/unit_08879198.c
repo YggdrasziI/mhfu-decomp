@@ -5,6 +5,7 @@
  *
  * Optimized for speed: divisions by a constant are multiplications.
  */
+#include "unk_result.h"
 #include "unk_player.h"
 #include "unk_main.h"
 #include "unk_quest.h"
@@ -32,12 +33,12 @@ extern u16 func_08850520(Unk089CC438 *, u8);
 extern u16 *func_08856884(Unk089CC438 *, s32);
 extern void func_088585E8(Unk089CC438 *, char *, s32, s32, s32);
 extern char *func_0885C580(s32, s32);
-extern void func_08874454(char *);
+extern void func_08874454(Unk08A62CB4 *);
 extern s32 func_08890114(Unk08A631A0 *arg0);
 extern s16 func_088D72A4(UnkObj_A *, u16, s16, u8);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 
-void func_08879198(char *arg0) {
+void func_08879198(Unk08A62CB4 *arg0) {
     UnkObj_A *obj = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     s32 i;
     s32 j;
@@ -87,6 +88,6 @@ void func_08879198(char *arg0) {
         }
     }
     func_08874454(arg0);
-    *(s8 *)(arg0 + 0xC0) = func_0884FCB0(D_089CC438);
-    *(s8 *)(arg0 + 0xC1) = 0;
+    arg0->unkC0 = func_0884FCB0(D_089CC438);
+    arg0->unkC1 = 0;
 }

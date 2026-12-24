@@ -2,13 +2,14 @@
  *
  * Bounds (hypothesis): 2 small functions between code still in assembly.
  */
+#include "unk_result.h"
 #include "unk_ui.h"
 
 typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
 
-extern char *D_08A62CB4;
+extern Unk08A62CB4 *D_08A62CB4;
 
 void func_0884860C(Unk089CBBEC *arg0, char *arg1) {
     arg0->unk59E = 0x1F;
@@ -16,5 +17,5 @@ void func_0884860C(Unk089CBBEC *arg0, char *arg1) {
 }
 
 void func_08848620(Unk089CBBEC *arg0) {
-    *(s32 *)(D_08A62CB4 + 0x20) = 0;
+    D_08A62CB4->unk10.unk10 = 0;
 }

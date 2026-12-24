@@ -8,6 +8,7 @@
  * .data: the initializer of the local offset table (7 halfwords, then 2 bytes
  * of padding before the .data of unit_08879198).
  */
+#include "unk_result.h"
 #include "unk_text.h"
 #include "unk_main.h"
 #include "unk_ui.h"
@@ -64,10 +65,10 @@ extern void func_08825DA8(Unk089CBBEC *);
 extern void func_08832548(Unk089CBBEC *, s32);
 extern void func_0882DCA0(Unk089CBBEC *, s32, s32, s32, s32, s32);
 extern char *func_09A63198(s32, u16);
-extern void func_0887941C(char *, s32, char *);
+extern void func_0887941C(Unk08A62CB4 *, s32, char *);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
-extern s16 func_0887959C(char *, char *, s16);
+extern s16 func_0887959C(Unk08A62CB4 *, char *, s16);
 extern void func_0887D02C(u16, u16, char *, s32);
 extern float func_08850238(Unk089CC438 *, u8, u16);
 extern float func_08850078(Unk089CC438 *, u8, s32);
@@ -81,7 +82,7 @@ extern void func_0882AF70(Unk089CBBEC *, u16, u16, u16, u16, s32);
 extern void func_0882FE34(Unk089CBBEC *, u16, u16, u8, u8);
 extern s16 func_0881A7A4(Unk089CBBEC *, char *, s32, s32, s16);
 
-void func_08877EF0(char *arg0) {
+void func_08877EF0(Unk08A62CB4 *arg0) {
     char text[0x100];
     u8 *e;
     char *r;
@@ -93,7 +94,7 @@ void func_08877EF0(char *arg0) {
     u16 v;
     float f;
 
-    e = (u8 *) arg0 + *(u8 *) (arg0 + 0x1F) * 4 + 0xD0;
+    e = (u8 *) arg0 + arg0->unk10.unkF * 4 + 0xD0;
     r = func_0882FD68(D_089CBBEC, e[0]);
     func_08890E38(D_08A631A8, 0);
     func_08890DE8(D_08A631A8, 0x10, 0x10);
@@ -164,11 +165,11 @@ void func_08877EF0(char *arg0) {
     b = (s32) (10.0f * f) % 10;
     func_08891474(D_08A631A8, D_089A887C[0], D_089A887C[1], func_09A63198(D_09A44C5C, D_089B53B6), a, b);
     func_08890E38(D_08A631A8, 0);
-    if (*(s8 *) (arg0 + 0xC1) == 0 && *(s16 *) (arg0 + 0xA8) <= 0) {
+    if (arg0->unkC1 == 0 && arg0->unkA8 <= 0) {
         func_08891474(D_08A631A8, D_089A8884[0], D_089A8884[1], func_09A63198(D_09A44C5C, D_089B53AE));
         func_0882A9DC(D_089CBBEC, (u16) D_089A8884[0] - 0x12, (u16) D_089A8884[1] - 1, 0x33);
     }
-    func_088920A8(D_08A631A8, D_089A8880, D_089A8882, func_09A63198(D_09A44C5C, D_089B53EC), *(s16 *) (arg0 + 0xAC) / 30);
+    func_088920A8(D_08A631A8, D_089A8880, D_089A8882, func_09A63198(D_09A44C5C, D_089B53EC), arg0->unkAC / 30);
     func_0882AF70(D_089CBBEC, D_089A8888, D_089A888A, 0x50, 0x40, 0xAF);
     func_0882AF70(D_089CBBEC, D_089A8898, D_089A889A, D_089A889C, D_089A889E, 0x9C);
     func_0882FE34(D_089CBBEC, D_089A888C, D_089A888E, r[1], r[2]);

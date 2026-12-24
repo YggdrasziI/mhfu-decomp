@@ -2,12 +2,13 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_result.h"
 
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 
-u8 func_0887959C(s32 arg0, s16 *arg1, s16 arg2)
+u8 func_0887959C(Unk08A62CB4 *arg0, s16 *arg1, s16 arg2)
 {
     s32 ret;
 

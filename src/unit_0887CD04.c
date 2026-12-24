@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_result.h"
 #include "unk_sound.h"
 #include "unk_game.h"
 
@@ -17,29 +18,29 @@ extern Unk08A62D8C *D_08A62D8C;
 extern u16 func_0884FB6C(Unk089CC438 *p);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 
-s32 func_0887CD04(char *arg0) {
-    if (*(s16 *)(arg0 + 0xAA) > 0) {
-        (*(s16 *)(arg0 + 0xAA))--;
+s32 func_0887CD04(Unk08A62CB4 *arg0) {
+    if (arg0->unkAA > 0) {
+        (arg0->unkAA)--;
     }
-    switch (*(s16 *)(arg0 + 0xA4)) {
+    switch (arg0->unkA4) {
     case 0:
-        if (--(*(s16 *)(arg0 + 0xA8)) <= 0) {
-            (*(s16 *)(arg0 + 0xA4))++;
+        if (--(arg0->unkA8) <= 0) {
+            (arg0->unkA4)++;
         }
         break;
     case 1:
-        if (*(s16 *)(arg0 + 0xAA) > 0) {
+        if (arg0->unkAA > 0) {
             if (!(func_0884FB6C(D_089CC438) & 0x4000)) {
                 break;
             }
-            if (*(s16 *)(arg0 + 0xAA) >= 0x32B) {
+            if (arg0->unkAA >= 0x32B) {
                 break;
             }
         }
-        if (*(s8 *)(arg0 + 0xC1) != 0) {
+        if (arg0->unkC1 != 0) {
             break;
         }
-        (*(s16 *)(arg0 + 0xA4))++;
+        (arg0->unkA4)++;
         func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
         return 1;
     }

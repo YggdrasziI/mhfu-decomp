@@ -2,12 +2,13 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_result.h"
 
 typedef short s16;
 
-void func_0887D0B4(char *arg0) {
-    *(s16 *)(arg0 + 0xA4) = 0;
-    *(s16 *)(arg0 + 0xA6) = 0;
-    *(s16 *)(arg0 + 0xAA) = 0xE10;
-    *(s16 *)(arg0 + 0xA8) = 0xA;
+void func_0887D0B4(Unk08A62CB4 *arg0) {
+    arg0->unkA4 = 0;
+    arg0->unkA6 = 0;
+    arg0->unkAA = 0xE10;
+    arg0->unkA8 = 0xA;
 }

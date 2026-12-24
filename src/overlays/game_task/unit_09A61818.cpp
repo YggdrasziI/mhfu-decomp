@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A61818_game_task.
  */
+#include "unk_result.h"
 #include "unk_parts.h"
 #include "unk_sound.h"
 #include "unk_net.h"
@@ -29,7 +30,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern char *D_089CC434;
 extern Unk08A62D8C *D_08A62D8C;
-extern char *D_08A62CB4;
+extern Unk08A62CB4 *D_08A62CB4;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A1FDDC *D_09A1FDDC;
 extern Unk09A0B544 *D_09A0B544;
@@ -43,10 +44,10 @@ extern void func_088906DC(Unk08A631A0 *);
 extern void func_09C2B9A8(char *, u8);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_088553DC(Unk089CC438 *);
-extern void func_0887EA88(char *);
+extern void func_0887EA88(Unk08A62CB4 *);
 extern s32 func_08855410(Unk089CC438 *);
-extern void func_0887EB20(char *);
-extern void func_088741D4(char *);
+extern void func_0887EB20(Unk08A62CB4 *);
+extern void func_088741D4(Unk08A62CB4 *);
 extern void func_09C2B278(char *);
 }
 
@@ -75,12 +76,12 @@ extern "C" void func_09A61818_game_task(char *arg0) {
         break;
     case 3:
         if (pad & 0x4000) {
-            char *p;
+            Unk08A62CB4 *p;
 
             func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
             p = D_08A62CB4;
-            D_089CC438->unk4A0.unk69250 = *(s32 *)(p + 0x104);
-            D_089CC438->unk4A0.unk69248 = *(s32 *)(p + 0x108);
+            D_089CC438->unk4A0.unk69250 = p->unk104;
+            D_089CC438->unk4A0.unk69248 = p->unk108;
             func_088553DC(D_089CC438);
             {
                 Unk089CC438 *q = D_089CC438;

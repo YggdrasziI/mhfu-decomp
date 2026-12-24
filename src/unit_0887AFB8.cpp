@@ -16,6 +16,7 @@
  * for the bar width) and both text widths through `n` (reused later for the
  * bar lengths): fresh locals or direct arguments swap registers.
  */
+#include "unk_result.h"
 #include "unk_text.h"
 #include "unk_net.h"
 #include "unk_main.h"
@@ -56,7 +57,7 @@ extern u16 D_089B543C;
 
 extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
-extern void func_08879488(char *);
+extern void func_08879488(Unk08A62CB4 *);
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_08890DE8(Unk08A631A8 *, s8, u8);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
@@ -67,7 +68,7 @@ extern void func_0887D02C(s32, s32, char *, s32);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 extern int sprintf(char *, char *, ...);
 extern s32 func_0886A30C(Unk08A62C7C *, s32);
-extern void func_0887941C(char *, s32, char *);
+extern void func_0887941C(Unk08A62CB4 *, s32, char *);
 extern char *func_0886BEA4(char *, s32);
 extern void func_088912BC(Unk08A631A8 *, s16, s16, s32);
 extern void func_088920A8(Unk08A631A8 *, s16, s16, char *, ...);
@@ -76,7 +77,7 @@ extern int func_088167F4(char *, char *);
 extern void func_08832684(Unk089CBBEC *, u16, u16, u16, u16, s32);
 extern void func_0882D6F0(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, s32);
 
-void func_0887AFB8(char *arg0) {
+void func_0887AFB8(Unk08A62CB4 *arg0) {
     char text[0x100];
     s16 pos[12] = {0x40, 0x40, 0x19E, 0x40, 0x40, 0x50, 0x19E, 0x50, 0x40, 0x60, 0x160, 0x18};
     Unk089CBBEC *g = D_089CBBEC;
@@ -102,7 +103,7 @@ void func_0887AFB8(char *arg0) {
             src = (char *)&D_09A0B544->unkBBC.unk4[0].unk8;
         }
     }
-    switch (*(s16 *)(arg0 + 0xA4)) {
+    switch (arg0->unkA4) {
     default:
     case 7:
         func_0882A9DC(D_089CBBEC, 0x1C, 0xF0, 0x33);
@@ -112,23 +113,23 @@ void func_0887AFB8(char *arg0) {
     case 6:
         len = D_089CC438->unk4A0.unk45B8[92].unk404[D_089CC438->unk6AF12];
         func_08891474(D_08A631A8, 0xF4, 0xB2, &D_089A891C, len);
-        if (*(s16 *)(arg0 + 0xAC) != 0) {
+        if (arg0->unkAC != 0) {
             func_08890E38(D_08A631A8, 5);
             func_0887941C(arg0, 0xC2, func_09A63198(D_09A44C5C, D_089B540E));
             func_08890E38(D_08A631A8, 0);
         }
     case 4:
         func_0887D02C(0xF4, 0x80, func_09A63198(D_09A44C5C, D_089B53CC), 0x10);
-        func_08891474(D_08A631A8, 0xF4, 0x80, &D_089A891C, *(s32 *)(arg0 + 0x120));
+        func_08891474(D_08A631A8, 0xF4, 0x80, &D_089A891C, arg0->unk120);
         func_0887D02C(0xF4, 0x90, func_09A63198(D_09A44C5C, D_089B543C), 0x10);
-        func_08891474(D_08A631A8, 0xF4, 0x90, &D_089A891C, *(s32 *)(arg0 + 0x14));
+        func_08891474(D_08A631A8, 0xF4, 0x90, &D_089A891C, arg0->unk10.unk4);
     case 3:
         func_08890E38(D_08A631A8, 2);
-        sprintf(text, &D_089A8948, *(s32 *)(arg0 + 0xB0));
+        sprintf(text, &D_089A8948, arg0->unkB0);
         func_088920A8(D_08A631A8, pos[4], pos[5], &D_089A8870, text);
         if ((bool) (D_08A631A0->unkF7A57C & 1) != 0 && src != 0 && *(u16 *)src != 0) {
             func_08890E38(D_08A631A8, 0xE);
-            sprintf(text, &D_089A8948, *(s32 *)(arg0 + 0xB4));
+            sprintf(text, &D_089A8948, arg0->unkB4);
             n = func_08890F70(D_08A631A8, text);
             func_088920A8(D_08A631A8, pos[6] - n * 8, pos[7], &D_089A8870, text);
         }
@@ -148,7 +149,7 @@ void func_0887AFB8(char *arg0) {
         x = pos[8];
         func_08832684(D_089CBBEC, x, y, w, h, 0xFF);
         len = w - 4;
-        v = (float) len * ((float) *(s32 *)(arg0 + 0xB8) / (float) (*(s32 *)(arg0 + 0xB0) + *(s32 *)(arg0 + 0xB4)));
+        v = (float) len * ((float) arg0->unkB8 / (float) (arg0->unkB0 + arg0->unkB4));
         n = v;
         if (v - n >= 0.5f) {
             n++;
@@ -156,7 +157,7 @@ void func_0887AFB8(char *arg0) {
         if (n > 0) {
             func_0882D6F0(D_089CBBEC, x + 2, y + 2, n, h - 4, 0xFF, 0, 0);
         }
-        v = (float) len * ((float) *(s32 *)(arg0 + 0xBC) / (float) (*(s32 *)(arg0 + 0xB0) + *(s32 *)(arg0 + 0xB4)));
+        v = (float) len * ((float) arg0->unkBC / (float) (arg0->unkB0 + arg0->unkB4));
         n = v;
         if (v - n >= 0.5f) {
             n++;
@@ -176,7 +177,7 @@ void func_0887AFB8(char *arg0) {
         break;
     }
     func_08890DFC(D_08A631A8, 0xFC, 0xF2);
-    func_08892004(D_08A631A8, func_09A63198(D_09A44C5C, D_089B53C6), *(s16 *)(arg0 + 0xAA) / 30);
+    func_08892004(D_08A631A8, func_09A63198(D_09A44C5C, D_089B53C6), arg0->unkAA / 30);
     s16 dx2[7] = {0, 0, 0, 0, 0, 0x1C, 0};
     s32 x2 = dx2[D_08A631A0->unkF7A574] + 0xF4;
     func_0887D02C(x2, 0xF, func_09A63198(D_09A44C5C, D_089B53C8), 0x10);

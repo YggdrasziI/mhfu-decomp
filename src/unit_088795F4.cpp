@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_result.h"
 #include "unk_player.h"
 #include "unk_net.h"
 #include "unk_main.h"
@@ -19,7 +20,7 @@ typedef unsigned char u8;
 
 extern "C" {
 extern Unk08A62C7C *D_08A62C7C;
-extern char *D_08A62CB4;
+extern Unk08A62CB4 *D_08A62CB4;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A0B544 *D_09A0B544;
@@ -66,7 +67,7 @@ typedef struct {
     u8 pad[0xC8];
 } Pl;
 
-extern "C" void func_088795F4(char *arg0) {
+extern "C" void func_088795F4(Unk08A62CB4 *arg0) {
     UnkObj_A *p;
     char *rec;
     char *ent;
@@ -90,19 +91,19 @@ extern "C" void func_088795F4(char *arg0) {
     u8 flag;
     u8 *cp;
 
-    *(s16 *)(arg0 + 0xA4) = 0;
-    *(s16 *)(arg0 + 0xA6) = 0;
-    *(s16 *)(arg0 + 0xAA) = 0xE10;
-    *(s16 *)(arg0 + 0xA8) = 10;
+    *(s16 *)((char *)arg0 + 0xA4) = 0;
+    *(s16 *)((char *)arg0 + 0xA6) = 0;
+    *(s16 *)((char *)arg0 + 0xAA) = 0xE10;
+    *(s16 *)((char *)arg0 + 0xA8) = 10;
     if (func_0886A30C(D_08A62C7C, 1) == 1) {
-        *(s32 *)(D_08A62CB4 + 0x14) = *(s32 *)(((char *)D_08A62C7C->unk4C) + 0x3C);
+        *(s32 *)((char *)D_08A62CB4 + 0x14) = *(s32 *)(((char *)D_08A62C7C->unk4C) + 0x3C);
     } else {
-        *(s32 *)(D_08A62CB4 + 0x14) = *(s32 *)(((char *)D_08A62C7C->unk4C) + 0x40);
+        *(s32 *)((char *)D_08A62CB4 + 0x14) = *(s32 *)(((char *)D_08A62C7C->unk4C) + 0x40);
     }
-    *(s32 *)(D_08A62CB4 + 0x18) = *(s32 *)(D_08A62CB4 + 0x14);
+    *(s32 *)((char *)D_08A62CB4 + 0x18) = *(s32 *)((char *)D_08A62CB4 + 0x14);
     p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-    *(s32 *)(D_08A62CB4 + 0x14) -= *(u8 *)((char *)p + 0x113E) * 10;
-    pp = (s32 *)(D_08A62CB4 + 0x14);
+    *(s32 *)((char *)D_08A62CB4 + 0x14) -= *(u8 *)((char *)p + 0x113E) * 10;
+    pp = (s32 *)((char *)D_08A62CB4 + 0x14);
     if (*pp < 0) {
         *pp = 0;
     }
@@ -115,9 +116,9 @@ extern "C" void func_088795F4(char *arg0) {
             if (flags & 0x10) {
                 add = (*(s32 *)(rec + 0x5B0) + *(s32 *)(rec + 0x5B4)) / 400;
             } else if (flags & 0x1000000) {
-                add = *(u32 *)(arg0 + 0x120) / 200;
+                add = *(u32 *)((char *)arg0 + 0x120) / 200;
             } else if (!id_in_list(D_089CC438->unk6AF12)) {
-                add = *(u32 *)(D_08A62CB4 + 0x14) / 20;
+                add = *(u32 *)((char *)D_08A62CB4 + 0x14) / 20;
             }
             base = D_089CC438;
             sub = (char *)&base->unk4A0;
@@ -176,11 +177,11 @@ extern "C" void func_088795F4(char *arg0) {
     }
     rec = func_08857C38(D_089CC438);
     p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-    k = *(u32 *)(D_08A62CB4 + 0x18);
+    k = *(u32 *)((char *)D_08A62CB4 + 0x18);
     if (!id_in_list(D_089CC438->unk6AF12)) {
         a = k / 10;
-        b = *(u32 *)(D_08A62CB4 + 0x18) / 100;
-        c = *(u32 *)(D_08A62CB4 + 0x18) / 10;
+        b = *(u32 *)((char *)D_08A62CB4 + 0x18) / 100;
+        c = *(u32 *)((char *)D_08A62CB4 + 0x18) / 10;
         if (a < 20) {
             a = 20;
         }

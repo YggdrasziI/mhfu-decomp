@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_result.h"
 #include "unk_game.h"
 
 typedef unsigned short u16;
@@ -17,7 +18,7 @@ extern Entry D_089A8624[];
 extern Unk089CC438 *D_089CC438;
 extern s32 func_0884FB38(Unk089CC438 *, s32);
 
-s32 func_08874124(s32 arg0, s32 arg1) {
+s32 func_08874124(Unk08A62CB4 *arg0, s32 arg1) {
     Entry *p = D_089A8624;
     s32 i = 0;
 

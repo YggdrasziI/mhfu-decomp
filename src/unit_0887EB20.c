@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_result.h"
 #include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_game.h"
@@ -15,7 +16,7 @@ extern int memcpy(char *, char *, s32);
 extern void func_088D893C(s32);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 
-void func_0887EB20(char *arg0) {
+void func_0887EB20(Unk08A62CB4 *arg0) {
     UnkObj_A *temp_s0;
 
     temp_s0 = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);

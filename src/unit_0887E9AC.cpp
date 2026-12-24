@@ -7,6 +7,7 @@
  *
  * C++: bool test.
  */
+#include "unk_result.h"
 #include "unk_net.h"
 #include "unk_main.h"
 #include "unk_game.h"
@@ -25,7 +26,7 @@ extern Unk09A0B544 *D_09A0B544;
 extern s32 func_08855410(Unk089CC438 *);
 extern int func_08856D60(char *o, u8 v);
 
-u32 func_0887E9AC(s32 arg0, u32 arg1, s32 arg2) {
+u32 func_0887E9AC(Unk08A62CB4 *arg0, u32 arg1, s32 arg2) {
     if (arg2 == 0) {
         func_08855410(D_089CC438);
         arg1 /= 10;

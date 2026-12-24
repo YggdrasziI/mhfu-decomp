@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_result.h"
 #include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -12,22 +13,6 @@ typedef unsigned short u16;
 typedef short s16;
 typedef int s32;
 typedef unsigned int u32;
-
-typedef struct {
-    u8 id;
-    u8 type;
-    u16 val;
-} Entry;
-
-typedef struct {
-    s32 count;
-    Entry e[10];
-} List;
-
-typedef struct {
-    char pad[0xCC];
-    List list;
-} Obj;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C7C *D_08A62C7C;
@@ -44,30 +29,30 @@ extern char *func_0882FD68(Unk089CBBEC *, u8);
 extern float func_08850238(Unk089CC438 *, u8, u16);
 extern void func_088585E8(Unk089CC438 *, char *, s32, s32, s32);
 
-static inline void List_init(List *l) {
+static inline void List_init(Unk08A62CB4_CC *l) {
     s32 k;
-    Entry *e;
-    l->count = 0;
+    Unk08A62CB4_CC_4 *e;
+    l->unk0 = 0;
     for (k = 0; k < 10; k++) {
-        e = &l->e[k];
-        e->id = e->type = e->val = 0;
+        e = &l->unk4[k];
+        e->unk0 = e->unk1 = e->unk2 = 0;
     }
 }
 
-static inline void List_add(List *l, u8 id, u8 type, u16 val) {
+static inline void List_add(Unk08A62CB4_CC *l, u8 id, u8 type, u16 val) {
     s32 k;
     for (k = 0; k < 10; k++) {
-        if (l->e[k].id == 0) {
-            l->e[k].id = id;
-            l->e[k].val = val;
-            l->e[k].type = type;
-            l->count++;
+        if (l->unk4[k].unk0 == 0) {
+            l->unk4[k].unk0 = id;
+            l->unk4[k].unk2 = val;
+            l->unk4[k].unk1 = type;
+            l->unk0++;
             return;
         }
     }
 }
 
-void func_08874454(Obj *obj) {
+void func_08874454(Unk08A62CB4 *obj) {
     u16 c[90];
     u16 b[90];
     u8 a[90];
@@ -121,7 +106,7 @@ void func_08874454(Obj *obj) {
             }
         }
     }
-    List_init(&obj->list);
+    List_init(&obj->unkCC);
     pc = &c[1];
     pb = &b[1];
     for (i5 = 1, pa = &a[1]; i5 <= 89; i5++, pc++, pb++, pa++) {
@@ -135,15 +120,15 @@ void func_08874454(Obj *obj) {
         }
         if (d1 && d2) {
             if (func_0885028C(D_089CC438, i5, 0) == func_08850338(D_089CC438, i5, 0)) {
-                List_add(&obj->list, i5, 0, *pc);
+                List_add(&obj->unkCC, i5, 0, *pc);
             } else {
-                List_add(&obj->list, i5, 1, *pc);
-                List_add(&obj->list, i5, 2, *pb);
+                List_add(&obj->unkCC, i5, 1, *pc);
+                List_add(&obj->unkCC, i5, 2, *pb);
             }
         } else if (d1) {
-            List_add(&obj->list, i5, 1, *pc);
+            List_add(&obj->unkCC, i5, 1, *pc);
         } else {
-            List_add(&obj->list, i5, 2, *pb);
+            List_add(&obj->unkCC, i5, 2, *pb);
         }
         q = func_0882FD68(D_089CBBEC, i5);
         if (d1) {

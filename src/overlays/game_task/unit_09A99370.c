@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A99370_game_task.
  */
+#include "unk_result.h"
 #include "unk_sound.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
@@ -21,28 +22,16 @@ typedef struct {
     u8 pad2[4];
 } Item18;
 
-typedef struct {
-    u16 id;
-    s16 qty;
-} Entry;
-
-typedef struct {
-    u8 pad[0x10];
-    s32 page;
-    s32 count;
-    Entry e[1];
-} List;
-
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_08A62CB4;
+extern Unk08A62CB4 *D_08A62CB4;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A62D90 *D_08A62D90;
 extern Item18 D_0899D198[];
 
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_0884FBA4(Unk089CC438 *, s32);
-extern s32 func_0887E9AC(s32, s32, s32);
+extern s32 func_0887E9AC(Unk08A62CB4 *, s32, s32);
 extern void func_0884FC0C(Unk089CC438 *, s32);
 extern void func_08848620(Unk089CBBEC *);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
@@ -61,8 +50,8 @@ extern void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
 extern void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
 
 void func_09A99370_game_task(Unk09A652A0 *arg0, s32 arg1) {
-    List *m;
-    Entry *p;
+    Unk08A62CB4_10 *m;
+    Unk08A62CB4_10_18 *p;
     s32 i;
     s32 sum;
     s32 id;
@@ -83,28 +72,28 @@ void func_09A99370_game_task(Unk09A652A0 *arg0, s32 arg1) {
         if (arg1 == 4) {
             arg0->unk614 |= 0x200;
             if ((s32)(arg0->unk1E6 == D_089CC438->unk28) == 1) {
-                m = (List *)(D_08A62CB4 + 0x10);
+                m = &D_08A62CB4->unk10;
                 sum = 0;
-                p = m->e;
-                for (i = 0; i < m->count; i++, p++) {
-                    id = p->id;
+                p = m->unk18;
+                for (i = 0; i < m->unk14; i++, p++) {
+                    id = p->unk0;
                     if (id == 0) {
                         break;
                     }
-                    sum += p->qty * D_0899D198[id].price;
+                    sum += p->unk2 * D_0899D198[id].price;
                 }
                 func_0884FBA4(D_089CC438, sum);
-                m = (List *)(D_08A62CB4 + 0x10);
+                m = &D_08A62CB4->unk10;
                 sum = 0;
-                p = m->e;
-                for (i = 0; i < m->count; i++, p++) {
-                    id = p->id;
+                p = m->unk18;
+                for (i = 0; i < m->unk14; i++, p++) {
+                    id = p->unk0;
                     if (id == 0) {
                         break;
                     }
-                    sum += p->qty * D_0899D198[id].price;
+                    sum += p->unk2 * D_0899D198[id].price;
                 }
-                func_0884FC0C(D_089CC438, func_0887E9AC((s32)D_08A62CB4, sum, 1));
+                func_0884FC0C(D_089CC438, func_0887E9AC(D_08A62CB4, sum, 1));
                 func_08848620(D_089CBBEC);
             }
         }

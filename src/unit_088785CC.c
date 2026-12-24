@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between unit_08877EF0 and unit_08878B60.
  * Its jump table (0x0893182C-0x08931898) is linked from this unit.
  */
+#include "unk_result.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -17,7 +18,7 @@ extern s32 func_088570D8(Unk089CC438 *, s32);
 extern s32 func_0884FE80(Unk089CC438 *, u16);
 extern u16 func_0884FF4C(Unk089CC438 *, u8);
 
-s32 func_088785CC(char *arg0, s32 arg1) {
+s32 func_088785CC(Unk08A62CB4 *arg0, s32 arg1) {
     if (func_088571C8(D_089CC438, arg1) == 0) {
         switch (arg1) {
         case 0:

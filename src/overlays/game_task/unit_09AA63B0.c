@@ -1,3 +1,4 @@
+#include "unk_result.h"
 #include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -266,7 +267,7 @@ typedef struct Buf {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C7C *D_08A62C7C;
-extern char *D_08A62CB4;
+extern Unk08A62CB4 *D_08A62CB4;
 extern Unk089CBBEC *D_089CBBEC;
 extern f32 D_09BB77D0_game_task[];
 
@@ -279,7 +280,7 @@ extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern s32 func_0886C914(Unk08A62C7C *, Obj *);
 extern s32 func_08872F0C(Unk08A62C7C *);
 extern s32 func_088966C0(Unk089CBBEC *, u16);
-extern s32 func_08874AB0(char *);
+extern s32 func_08874AB0(Unk08A62CB4 *);
 
 static inline void mtx_rot(Mtx *m, Vec *r) {
     mtx_identity(m);

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_result.h"
 #include "unk_quest.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -38,14 +39,14 @@ extern u8 func_08856F7C(Unk089CC438 *);
 extern s32 func_08856FF4(Unk089CC438 *);
 extern u16 func_0884FF4C(Unk089CC438 *, u8);
 extern s32 func_0886A30C(Unk08A62C7C *, s32);
-extern u8 func_0887CA4C(char *);
-extern u8 func_0887CAFC(char *);
-extern u8 func_0887CBAC(char *);
-extern u8 func_0887CC28(char *);
+extern u8 func_0887CA4C(Unk08A62CB4 *);
+extern u8 func_0887CAFC(Unk08A62CB4 *);
+extern u8 func_0887CBAC(Unk08A62CB4 *);
+extern u8 func_0887CC28(Unk08A62CB4 *);
 
 #define BIT(n) ((u64)1 << (n))
 
-u64 func_0887BB48(char *arg0) {
+u64 func_0887BB48(Unk08A62CB4 *arg0) {
     u64 mask = 0;
     u8 n;
     u8 i;
