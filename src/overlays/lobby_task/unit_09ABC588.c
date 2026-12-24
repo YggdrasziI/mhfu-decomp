@@ -1,6 +1,7 @@
 /* unit_09ABC588: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ABC588_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -198,35 +199,35 @@ static inline void rot_y(char *m, f32 ang) {
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern char *func_088DCEBC(s32, s32);
-extern void func_088652DC(char *);
+extern void func_088652DC(UnkObj_A *);
 extern void func_088640F8(char *, char *, f32, f32, f32);
 
-void func_09ABC588_lobby_task(char *self) {
+void func_09ABC588_lobby_task(UnkObj_A *self) {
     char *bone;
     f32 limit;
     f32 ang;
     f32 cur;
 
-    if (*(u8 *)(self + 0x33C) != 0) {
+    if (*(u8 *)((char *)self + 0x33C) != 0) {
         return;
     }
     func_088652DC(self);
-    if (*(u8 *)(self + 0x1E8) < 2u) {
-        if (*(u8 *)(self + 0x1E8) == 1) {
-            char *model = *(char **)(self + 0x190);
+    if (self->unk1E8 < 2u) {
+        if (self->unk1E8 == 1) {
+            char *model = *(char * *)((char *)self + 0x190);
 
             limit = 10.0f;
             bone = model + 0x1BC0;
             bone += 0x150;
         } else {
-            char *model = *(char **)(self + 0x190);
+            char *model = *(char * *)((char *)self + 0x190);
 
             limit = 20.0f;
             bone = model + 0x2BF0;
             bone += 0x150;
         }
         ang = to_deg(heading((Vec *)(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x200),
-                                     (Vec *)(self + 0x200)) - *(s32 *)(self + 0x1F4));
+                                     (Vec *)&self->unk200) - self->unk1F4);
         ang = to_rad(ang);
         if (ang > 3.1415927f) {
             ang += -6.2831855f;
@@ -241,11 +242,11 @@ void func_09ABC588_lobby_task(char *self) {
             } else if (ang > limit) {
                 ang = limit;
             }
-            cur = *(f32 *)(self + 0x4D8);
+            cur = *(f32 *)((char *)self + 0x4D8);
             cur += 0.2f * (ang - cur);
             rot_y(bone, 3.1415927f * cur / 180.0f);
-            *(f32 *)(self + 0x4D8) = cur;
+            *(f32 *)((char *)self + 0x4D8) = cur;
         }
     }
-    func_088640F8(self + 0x80, self + 0x10, 1.0f, 1.0f, 1.0f);
+    func_088640F8(self->unk80, (char *)self + 0x10, 1.0f, 1.0f, 1.0f);
 }

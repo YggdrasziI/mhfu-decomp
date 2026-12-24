@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AFFCE8_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AFFCE8_game_task: calls func_09AD8778_game_task(obj, 2), sets the
  * byte at +0x4B6 to 2, then steps the byte state at +0x1D5: state 0 advances
@@ -62,34 +63,34 @@ static inline void rot_yp(Vec *v, f32 a) {
 }
 
 void func_09AFFCE8_game_task(Obj *obj) {
-    char *b = (char *)obj;
+    UnkObj_A *b = (UnkObj_A *)obj;
     Vec v;
 
     func_09AD8778_game_task(obj, 2);
-    *(u8 *)(b + 0x4B6) = 2;
-    switch (*(u8 *)(b + 0x1D5)) {
+    b->unk4B6 = 2;
+    switch (b->unk1D5) {
     case 0:
-        *(u8 *)(b + 0x1D5) = *(u8 *)(b + 0x1D5) + 1;
+        b->unk1D5 = b->unk1D5 + 1;
         func_09AC5228_game_task(obj, 0x3F, 0, 0);
         func_09ACC3A0_game_task(obj);
         break;
     case 1:
-        if (!func_08864408(30.0f, b + 0x80, 0) && *(s8 *)(b + 0xBE) == 0) {
-            v.x = 21.428572f * *(f32 *)(b + 0x220);
+        if (!func_08864408(30.0f, b->unk80, 0) && b->unkBE == 0) {
+            v.x = 21.428572f * b->unk220;
             v.y = 0.0f;
             v.z = 0.0f;
-            rot_yp(&v, 6.2831855f * (360.0f * (f32)*(s32 *)(b + 0x1F4) / 65536.0f / 360.0f));
-            *(f32 *)(b + 0x200) = *(f32 *)(b + 0x200) + v.x;
-            *(f32 *)(b + 0x208) = *(f32 *)(b + 0x208) + v.z;
+            rot_yp(&v, 6.2831855f * (360.0f * (f32)b->unk1F4 / 65536.0f / 360.0f));
+            b->unk200 = b->unk200 + v.x;
+            b->unk208 = b->unk208 + v.z;
         }
-        if ((bool)(*(u16 *)(b + 0xBC) & 1) == 0) {
-            *(u8 *)(b + 0x1D5) = *(u8 *)(b + 0x1D5) + 1;
+        if ((bool)(b->unkBC & 1) == 0) {
+            b->unk1D5 = b->unk1D5 + 1;
             func_09AC5228_game_task(obj, 0x44, 0, 0);
         }
         break;
     case 2:
-        if (--*(s32 *)(b + 0x414) <= 0) {
-            *(u8 *)(b + 0x1D5) = *(u8 *)(b + 0x1D5) + 1;
+        if (--b->unk414 <= 0) {
+            b->unk1D5 = b->unk1D5 + 1;
             obj->vfunc_88(0, 9, 4);
         }
         break;

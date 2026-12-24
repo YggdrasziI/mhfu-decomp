@@ -1,6 +1,8 @@
 /* unit_09B8F270: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B8F270_game_task.
  */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
@@ -36,7 +38,7 @@ extern F2 D_09C07208_game_task;
 extern f32 D_09C07210_game_task;
 extern s32 __ptmf_test(f32 *);
 extern s32 func_09B67638_game_task(V24 *, s32);
-extern void func_09B674C0_game_task(V24 *, char *, s32, char *);
+extern void func_09B674C0_game_task(V24 *, UnkObj_A *, s32, char *);
 extern void func_09B671B8_game_task(V24 *);
 
 static inline char *get_entry(char *base, s32 i) {
@@ -78,36 +80,36 @@ static inline void set_pmf(char *o) {
 
 void func_09B8F270_game_task(V24 *arg0) {
     char *o = (char *)arg0;
-    char *e;
+    UnkObj_A *e;
     s32 a;
     s32 b;
 
-    e = get_entry(D_09C121B0_game_task, *(u8 *)(o + 0x15));
+    e = (UnkObj_A *)get_entry(D_09C121B0_game_task, *(u8 *)(o + 0x15));
     func_09B67638_game_task(arg0, 0x20);
     func_09B674C0_game_task(arg0, e, *(u8 *)(o + 0xD), D_09C07200_game_task);
     *(s32 *)(o + 0x34) = D_09C06DF8_game_task[*(u8 *)(o + 0x26)];
     *(s32 *)(o + 0x38) = 0;
-    *(u16 *)(o + 0x18) = *(u16 *)(e + 0x29A);
+    *(u16 *)(o + 0x18) = e->unk29A;
     switch (*(u8 *)(o + 0xD)) {
     default:
-        vec_copy((Vec *)(e + 0x200), (Vec *)(o + 0x40));
+        vec_copy((Vec *)&e->unk200, (Vec *)(o + 0x40));
         break;
     case 0xB:
-        vec_copy((Vec *)(e + 0x200), (Vec *)(o + 0x40));
-        *(f32 *)(o + 0x44) = *(f32 *)(e + 0x2CC);
+        vec_copy((Vec *)&e->unk200, (Vec *)(o + 0x40));
+        *(f32 *)(o + 0x44) = e->unk2CC;
         break;
     }
     switch (*(u8 *)(o + 0x26)) {
     case 5:
-        *(f32 *)(o + 0xD4) = *(f32 *)(e + 0x220);
+        *(f32 *)(o + 0xD4) = e->unk220;
         break;
     default:
         *(f32 *)(o + 0xD4) = 1.0f;
         break;
     }
     if (*(u8 *)(o + 0x1C) != 0) {
-        a = abs_vfpu(*(s16 *)(e + 0x334) % 100);
-        b = abs_vfpu((f32)(u32)*(u16 *)(e + 0x32C));
+        a = abs_vfpu(e->unk334 % 100);
+        b = abs_vfpu((f32)(u32)e->unk32C);
         *(u8 *)(o + 0x1C) += (u8)(a - b - 1);
         if (*(s8 *)(o + 0x1C) < 0) {
             *(u8 *)(o + 0x1C) = 0;

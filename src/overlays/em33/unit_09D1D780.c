@@ -23,7 +23,7 @@ void func_09D1D780_em33(UnkObj_A *p) {
         if (--p->unk414 <= 0) {
             func_0886AD0C(D_08A62C7C, p);
             p->unk1D4 += 1;
-            *(s32 *)((char *)p + 0x638) &= ~0x8000;
+            p->unk638 &= ~0x8000;
             p->unk230 = 0;
         } else {
             p->unk230 = 255.0f * ((f32)p->unk414 / 60.0f);

@@ -13,6 +13,7 @@
  * C++: bool conversions. The vector code is VFPU `asm` blocks
  * (notes/COMPILER.md, "VFPU in asm blocks").
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -33,7 +34,7 @@ extern Unk089CC438 *D_089CC438;
 extern s32 D_09B23A98;
 extern char *D_09C121B0;
 
-extern u8 func_08865CB8(char *, s32, s32);
+extern u8 func_08865CB8(UnkObj_A *, s32, s32);
 extern char *func_09ADC408(s32, s32);
 
 static inline float vec_dist(Vec &ra, Vec &rb) {
@@ -195,15 +196,15 @@ static inline char *slot_get(char *base, s32 i) {
     return *(char **)(base + 0x1220 + i * 4);
 }
 
-void func_088D6B00(char *arg0) {
+void func_088D6B00(UnkObj_A *arg0) {
     u32 step;
     s32 lean;
     u32 diff;
 
-    if (*(u8 *)(arg0 + 0x2A4) != 0) {
+    if (arg0->unk2A4 != 0) {
         return;
     }
-    if ((bool) (*(s32 *)(arg0 + 0x410) & 8) != 0 && *(u8 *)(arg0 + 0x298) == 0 && *(u8 *)(arg0 + 0x299) == 1) {
+    if ((bool) (arg0->unk410 & 8) != 0 && arg0->unk298 == 0 && arg0->unk299 == 1) {
         step = 0x71C;
     } else if ((u8) func_08865CB8(arg0, 0, 1) != 0 || (u8) func_08865CB8(arg0, 0, 0x24) != 0) {
         step = 0x71C;
@@ -211,39 +212,39 @@ void func_088D6B00(char *arg0) {
         step = 0x5B0;
     } else if ((u8) func_08865CB8(arg0, 0, 0x3F) != 0) {
         step = 0;
-    } else if (*(u8 *)(arg0 + 0x1E8) == 0 && *(u8 *)(arg0 + 0x298) == 1
-               && (u32) (*(u8 *)(arg0 + 0x299) - 0x1A) < 4) {
+    } else if (arg0->unk1E8 == 0 && arg0->unk298 == 1
+               && (u32) (arg0->unk299 - 0x1A) < 4) {
         step = 0x5B0;
     } else {
         step = 0xFA4;
     }
-    if (*(u16 *)(arg0 + 0x324) != 3) {
+    if (arg0->unk324 != 3) {
         lean = 0;
     } else {
         lean = 0x80;
     }
-    diff = (u16) (*(u16 *)(arg0 + 0x320) - (u16) *(s32 *)(arg0 + 0x1F4));
+    diff = (u16) (*(u16 *)((char *)arg0 + 0x320) - (u16) arg0->unk1F4);
     if ((u16) (diff + step) < step * 2) {
-        *(s32 *)(arg0 + 0x1F4) = *(u16 *)(arg0 + 0x320);
-        if (*(u16 *)(arg0 + 0x41A) + 0x300 <= 0x600) {
-            *(u16 *)(arg0 + 0x41A) = 0;
-        } else if (*(u16 *)(arg0 + 0x41A) < 0x8000) {
-            *(u16 *)(arg0 + 0x41A) = *(u16 *)(arg0 + 0x41A) - 0x300;
+        arg0->unk1F4 = *(u16 *)((char *)arg0 + 0x320);
+        if (arg0->unk41A + 0x300 <= 0x600) {
+            arg0->unk41A = 0;
+        } else if (arg0->unk41A < 0x8000) {
+            arg0->unk41A = arg0->unk41A - 0x300;
         } else {
-            *(u16 *)(arg0 + 0x41A) = *(u16 *)(arg0 + 0x41A) + 0x300;
+            arg0->unk41A = arg0->unk41A + 0x300;
         }
     } else if (diff < 0x8000) {
-        *(s32 *)(arg0 + 0x1F4) = (u16) (*(s32 *)(arg0 + 0x1F4) + step);
-        *(u16 *)(arg0 + 0x41A) = *(u16 *)(arg0 + 0x41A) - lean;
+        arg0->unk1F4 = (u16) (arg0->unk1F4 + step);
+        arg0->unk41A = arg0->unk41A - lean;
     } else {
-        *(s32 *)(arg0 + 0x1F4) = (u16) (*(s32 *)(arg0 + 0x1F4) - step);
-        *(u16 *)(arg0 + 0x41A) = *(u16 *)(arg0 + 0x41A) + lean;
+        arg0->unk1F4 = (u16) (arg0->unk1F4 - step);
+        arg0->unk41A = arg0->unk41A + lean;
     }
-    if (*(u16 *)(arg0 + 0x41A) <= 0xF600 && *(u16 *)(arg0 + 0x41A) >= 0xA00) {
-        if (*(u16 *)(arg0 + 0x41A) >= 0x8000) {
-            *(u16 *)(arg0 + 0x41A) = 0xF600;
+    if (arg0->unk41A <= 0xF600 && arg0->unk41A >= 0xA00) {
+        if (arg0->unk41A >= 0x8000) {
+            arg0->unk41A = 0xF600;
         } else {
-            *(u16 *)(arg0 + 0x41A) = 0xA00;
+            arg0->unk41A = 0xA00;
         }
     }
 }

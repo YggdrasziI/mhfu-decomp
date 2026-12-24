@@ -1,6 +1,8 @@
 /* unit_09D30FF0: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D30FF0_em75.
  */
+#include "unk_objects.h"
+
 /* State machine on the byte at +0x1D5 (0 to 2) with a countdown at +0x414.
  * VObj is a placeholder class. */
 typedef int s32;
@@ -47,28 +49,28 @@ struct VObj {
 };
 
 extern "C" {
-extern void func_09AD8778(char *, s32);
-extern void func_09ABAEF0(char *);
-extern void func_09AC5228(char *, s32, s32, s32);
-extern void func_09ACD3F0(char *, s32);
+extern void func_09AD8778(UnkObj_A *, s32);
+extern void func_09ABAEF0(UnkObj_A *);
+extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
+extern void func_09ACD3F0(UnkObj_A *, s32);
 
-void func_09D30FF0_em75(char *p) {
+void func_09D30FF0_em75(UnkObj_A *p) {
     func_09AD8778(p, 4);
-    switch (*(u8 *)(p + 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) += 1;
+        p->unk1D5 += 1;
         func_09ABAEF0(p);
-        *(s32 *)(p + 0x410) &= ~2;
+        p->unk410 &= ~2;
         func_09AC5228(p, 0x58, 0, 0);
         break;
     case 1:
-        if (--*(s32 *)(p + 0x414) <= 0) {
-            *(u8 *)(p + 0x1D5) += 1;
+        if (--p->unk414 <= 0) {
+            p->unk1D5 += 1;
             ((VObj *)p)->vfunc_88(4, 0x1B, 4);
         }
         break;
     case 2:
-        if (*(u8 *)(p + 0x6DB) != 0) {
+        if (p->unk6DB != 0) {
             ((VObj *)p)->vfunc_88(4, 0x1B, 4);
         }
         break;

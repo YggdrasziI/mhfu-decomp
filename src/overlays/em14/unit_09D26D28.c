@@ -1,6 +1,8 @@
 /* unit_09D26D28: module em14 (ULES01213)
  * Bounds (hypothesis): one function, func_09D26D28_em14.
  */
+#include "unk_objects.h"
+
 /* func_09D26D28_em14 */
 typedef int s32;
 typedef signed char s8;
@@ -14,24 +16,24 @@ typedef struct Vec {
 extern s8 D_089AA1C8[];
 extern u8 func_08864348(char *, s32, f32);
 char *func_0886421C(char *, s32);
-s32 func_08866284(char *);
-void func_09ACB3E0(char *, s32, s32, s32, s32, Vec *, s32);
+s32 func_08866284(UnkObj_A *);
+void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 
-void func_09D26D28_em14(char *arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
+void func_09D26D28_em14(UnkObj_A *arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
     Vec v;
     char *m;
     f32 f;
 
     f = arg1;
-    if (*(f32 *)(arg0 + 0x4B0) != 1.0f && f == 2.0f) {
-        f *= *(f32 *)(arg0 + 0x4B0);
+    if (arg0->unk4B0 != 1.0f && f == 2.0f) {
+        f *= arg0->unk4B0;
     }
-    if (func_08864348(arg0 + 0x80, arg4, f)) {
-        m = func_0886421C(arg0 + 0x80, arg3);
+    if (func_08864348(arg0->unk80, arg4, f)) {
+        m = func_0886421C(arg0->unk80, arg3);
         v.x = *(f32 *)(m + 0x100);
         v.y = *(f32 *)(m + 0x104);
         v.z = *(f32 *)(m + 0x108);
-        func_09ACB3E0(arg0, arg2, D_089AA1C8[*(u8 *)(arg0 + 0x1E8)],
+        func_09ACB3E0(arg0, arg2, D_089AA1C8[arg0->unk1E8],
                       func_08866284(arg0), 0, &v, 3);
     }
 }

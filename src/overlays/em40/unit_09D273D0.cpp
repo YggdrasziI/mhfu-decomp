@@ -2,6 +2,7 @@
  * (src/overlays/em20/unit_09D28A30.cpp), the every-135-ticks call going to
  * func_09D2BDB0_em40 and step 0 also clears the byte at +0x4B6. VObj is a placeholder class. Names are hypotheses.
  */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -47,72 +48,72 @@ struct VObj {
 };
 
 extern "C" char *D_08A62C7C;
-extern "C" void func_09AD8708(char *p, int b);
-extern "C" void func_0886AD58(char *arg0, char *arg1);
-extern "C" u8 func_0886A3AC(char *arg0, char *arg1);
-extern "C" void func_09ACC480(char *p);
-extern "C" void func_09AD86F8(char *p);
-extern "C" void func_09AC5228(char *p, s32 a1, s32 a2, s32 a3);
-extern "C" void func_09AC73B0(char *p, s32 a1);
+extern "C" void func_09AD8708(UnkObj_A *p, int b);
+extern "C" void func_0886AD58(char *arg0, UnkObj_A *arg1);
+extern "C" u8 func_0886A3AC(char *arg0, UnkObj_A *arg1);
+extern "C" void func_09ACC480(UnkObj_A *p);
+extern "C" void func_09AD86F8(UnkObj_A *p);
+extern "C" void func_09AC5228(UnkObj_A *p, s32 a1, s32 a2, s32 a3);
+extern "C" void func_09AC73B0(UnkObj_A *p, s32 a1);
 
 typedef struct Vec3 {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec3;
 
-extern "C" void func_09ACD390(char *p, s32 a1, Vec3 *v, f32 f);
-extern "C" void func_09D2BDB0_em40(char *p, s32 a1, s32 a2);
+extern "C" void func_09ACD390(UnkObj_A *p, s32 a1, Vec3 *v, f32 f);
+extern "C" void func_09D2BDB0_em40(UnkObj_A *p, s32 a1, s32 a2);
 
-extern "C" void func_09D273D0_em40(char *p) {
+extern "C" void func_09D273D0_em40(UnkObj_A *p) {
     u8 st;
     Vec3 v;
 
     func_09AD8708(p, 0);
-    st = *(u8 *)(p + 0x1D5);
+    st = p->unk1D5;
     switch (st) {
     case 0:
-        *(u8 *)(p + 0x1D5) = st + 1;
-        *(u8 *)(p + 0x1D6) = 0;
-        *(u32 *)(p + 0x410) &= ~2;
+        p->unk1D5 = st + 1;
+        p->unk1D6 = 0;
+        p->unk410 &= ~2;
         func_09AC5228(p, 0x61, 0, 0);
         func_09AC73B0(p, 1);
-        *(u8 *)(p + 0x4B6) = 0;
+        p->unk4B6 = 0;
         func_09ACC480(p);
         func_09AD86F8(p);
         break;
     case 1:
-        if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
-            *(u8 *)(p + 0x1D5) = st + 1;
+        if ((s32)((p->unkBC & 1) != 0) == 0) {
+            p->unk1D5 = st + 1;
             func_0886AD58(D_08A62C7C, p);
-            *(s32 *)(p + 0x414) = 0x708;
+            p->unk414 = 0x708;
         }
         break;
     case 2:
         if (func_0886A3AC(D_08A62C7C, p)) {
-            if (--*(s32 *)(p + 0x414) <= 0) {
-                *(u8 *)(p + 0x1D5) += 1;
-                *(s32 *)(p + 0x414) = 0x96;
+            if (--p->unk414 <= 0) {
+                p->unk1D5 += 1;
+                p->unk414 = 0x96;
             }
         }
         break;
     case 3:
-        if (*(s32 *)(p + 0x414) > 0) {
-            *(s32 *)(p + 0x414) -= 1;
+        if (p->unk414 > 0) {
+            p->unk414 -= 1;
         }
-        if (*(s32 *)(p + 0x414) <= 0) {
-            if (*(u8 *)(p + 0x6DB) != 0) {
+        if (p->unk414 <= 0) {
+            if (p->unk6DB != 0) {
                 ((VObj *)p)->vfunc_88(5, 3, 4);
             }
         } else {
-            *(u8 *)(p + 0x230) = (u32)(255.0f * ((f32)*(s32 *)(p + 0x414) / 150.0f));
+            p->unk230 = (u32)(255.0f * ((f32)p->unk414 / 150.0f));
         }
         break;
     }
-    if (*(u8 *)(p + 0x1D5) < 3) {
+    if (p->unk1D5 < 3) {
         v.x = 0.0f;
         v.y = 10.0f;
         v.z = 140.0f;
         func_09ACD390(p, 0x22, &v, 1.6f);
-        if (++*(u8 *)(p + 0x1D6) % 0x87 == 0) {
+        if (++p->unk1D6 % 0x87 == 0) {
             func_09D2BDB0_em40(p, 0x57, 0x23);
         }
     }

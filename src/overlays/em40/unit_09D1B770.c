@@ -27,8 +27,8 @@ void func_09D1B770_em40(UnkObj_A *p) {
     p->unk41E = r;
     p->unk4B5 = 1;
     p->unk4B6 = 0;
-    *(u8 *)((char *)p + 0x52D) = 0;
-    *(u8 *)((char *)p + 0x3D0) = 0;
+    p->unk52D = 0;
+    p->unk3D0 = 0;
     *(s16 *)((char *)p + 0x76A) = 0x4000;
     *(s32 *)(q + 0x40) = 0x100;
     *(s32 *)(q + 0x44) = 0x200;

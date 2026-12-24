@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B12B40_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B12B40_game_task: steps the byte state at +0x1D5. State 0 sets +0x280
  * to 2, advances, sets up the velocity at +0x240 rotated by the facing angle;
@@ -62,45 +63,45 @@ static inline void rot_yp(Vec *v, f32 a) {
 }
 
 void func_09B12B40_game_task(Obj *obj) {
-    char *b = (char *)obj;
+    UnkObj_A *b = (UnkObj_A *)obj;
     f32 y, g;
 
-    switch (*(u8 *)(b + 0x1D5)) {
+    switch (b->unk1D5) {
     case 0:
-        *(u8 *)(b + 0x280) = 2;
-        *(u8 *)(b + 0x1D5) = *(u8 *)(b + 0x1D5) + 1;
+        b->unk280 = 2;
+        b->unk1D5 = b->unk1D5 + 1;
         func_09AC5228_game_task(obj, 0x1E, 0, 0);
-        *(f32 *)(b + 0x240) = 0.0f;
-        *(f32 *)(b + 0x244) = 0.0f;
-        *(f32 *)(b + 0x248) = -2.0f;
-        *(f32 *)(b + 0x250) = 0.0f;
-        *(f32 *)(b + 0x254) = 0.0f;
-        *(f32 *)(b + 0x258) = 0.0f;
-        rot_yp((Vec *)(b + 0x240), 6.2831855f * (360.0f * (f32)*(s32 *)(b + 0x1F4) / 65536.0f / 360.0f));
+        b->unk240 = 0.0f;
+        b->unk244 = 0.0f;
+        b->unk248 = -2.0f;
+        b->unk250 = 0.0f;
+        b->unk254 = 0.0f;
+        b->unk258 = 0.0f;
+        rot_yp((Vec *)&b->unk240, 6.2831855f * (360.0f * (f32)b->unk1F4 / 65536.0f / 360.0f));
         break;
     case 1:
         func_08865E94(obj);
-        g = *(f32 *)(b + 0x2CC);
-        y = *(f32 *)(b + 0x204);
+        g = b->unk2CC;
+        y = b->unk204;
         if (y <= g) {
-            *(f32 *)(b + 0x204) = g;
+            b->unk204 = g;
         } else if (y > 1000.0f + g) {
-            *(f32 *)(b + 0x204) = y - 20.0f;
+            b->unk204 = y - 20.0f;
         }
-        if (func_08864408(96.0f, b + 0x80, 0)) {
-            *(u8 *)(b + 0x1D5) = *(u8 *)(b + 0x1D5) + 1;
-            if ((u16)(func_09AC8AF0_game_task(obj, (Vec *)(b + 0x200), (Vec *)(b + 0x5D0)) - *(s32 *)(b + 0x1F4)) < 0x8000) {
-                *(u8 *)(b + 0x1D6) = 0;
+        if (func_08864408(96.0f, b->unk80, 0)) {
+            b->unk1D5 = b->unk1D5 + 1;
+            if ((u16)(func_09AC8AF0_game_task(obj, (Vec *)&b->unk200, (Vec *)&b->unk5D0) - b->unk1F4) < 0x8000) {
+                b->unk1D6 = 0;
                 obj->vfunc_88(3, 8, 4);
             } else {
-                *(u8 *)(b + 0x1D6) = 1;
+                b->unk1D6 = 1;
                 obj->vfunc_88(3, 9, 4);
             }
         }
         break;
     case 2:
-        if (*(u8 *)(b + 0x6DB) != 0) {
-            if (*(u8 *)(b + 0x1D6) == 0) {
+        if (b->unk6DB != 0) {
+            if (b->unk1D6 == 0) {
                 obj->vfunc_88(3, 8, 4);
             } else {
                 obj->vfunc_88(3, 9, 4);

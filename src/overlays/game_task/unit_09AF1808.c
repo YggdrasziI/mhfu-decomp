@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AF1808_game_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -29,14 +30,14 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-void func_09AF1808_game_task(char *obj, f32 f) {
+void func_09AF1808_game_task(UnkObj_A *obj, f32 f) {
     Vec v;
 
-    if (*(u16 *)(obj + 0x29A) == D_089CC438->unk6AF0E) {
+    if (obj->unk29A == D_089CC438->unk6AF0E) {
         if ((D_089CC438->unk1C & 3) == 0) {
-            if (!(*(f32 *)(obj + 0x204) < *(f32 *)(obj + 0x2A0) - *(f32 *)(obj + 0x2A8) - 100.0f)) {
-                vec_set(&v, *(f32 *)(obj + 0x200), *(f32 *)(obj + 0x2A0), *(f32 *)(obj + 0x208), 1.0f);
-                func_09C670A8(&v, 2, 2, f * *(f32 *)(obj + 0x220), 0);
+            if (!(obj->unk204 < obj->unk2A0 - obj->unk2A8 - 100.0f)) {
+                vec_set(&v, obj->unk200, obj->unk2A0, obj->unk208, 1.0f);
+                func_09C670A8(&v, 2, 2, f * obj->unk220, 0);
             }
         }
     }

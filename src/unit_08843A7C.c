@@ -142,7 +142,7 @@ void func_08843A7C(char *arg0, s16 arg1, s16 arg2, f32 scale) {
         if (o == 0) {
             continue;
         }
-        if ((s32)((*(u32 *)((char *)o + 4) & 1) != 0) == 0) {
+        if ((s32)((o->unk4 & 1) != 0) == 0) {
             continue;
         }
         if (j == D_089CC438->unk28) {

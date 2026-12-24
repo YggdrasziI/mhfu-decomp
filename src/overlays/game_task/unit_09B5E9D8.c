@@ -16,12 +16,12 @@ extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09B5D6B0_game_task(UnkObj_A *);
 
 void func_09B5E9D8_game_task(UnkObj_A *p) {
-    *(u8 *)((char *)p + 0x613) = 1;
+    p->unk613 = 1;
     p->unk2BA = 2;
     p->unk4C0 = 2;
     p->unk523 = 1;
-    *(u8 *)((char *)p + 0x575) = 2;
-    *(u8 *)((char *)p + 0x276) = 2;
+    p->unk575 = 2;
+    p->unk276 = 2;
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 = p->unk1D5 + 1;

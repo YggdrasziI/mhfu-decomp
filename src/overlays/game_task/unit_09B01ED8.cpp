@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B01ED8_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B01ED8_game_task: steps the byte state at +0x1D5. State 0 picks a
  * set-up sequence from the flag at +0x322 and records the side in the byte
@@ -24,9 +25,9 @@ typedef struct Vec {
 } __attribute__((aligned(16))) Vec;
 
 extern "C" {
-void func_09AC5228_game_task(char *o, s32 idx, s32 a2, s32 a3);
-void func_09ABAEF0_game_task(char *p);
-void func_09B049F0_game_task(char *p);
+void func_09AC5228_game_task(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
+void func_09ABAEF0_game_task(UnkObj_A *p);
+void func_09B049F0_game_task(UnkObj_A *p);
 u8 func_08864408(f32, char *, s32);
 u8 func_08864348(f32, char *, s32);
 
@@ -50,43 +51,43 @@ static inline void rot_yp(Vec *v, f32 a) {
     }
 }
 
-void func_09AFE970_game_task(char *p, u8 mode);
+void func_09AFE970_game_task(UnkObj_A *p, u8 mode);
 
-void func_09B01ED8_game_task(char *b) {
-    char *s = b + 0x790;
+void func_09B01ED8_game_task(UnkObj_A *b) {
+    char *s = b->unk790;
     Vec v;
 
-    switch (*(u8 *)(b + 0x1D5)) {
+    switch (b->unk1D5) {
     case 0:
-        *(u8 *)(b + 0x1D5) = *(u8 *)(b + 0x1D5) + 1;
-        if (*(u16 *)(b + 0x322) & 1) {
+        b->unk1D5 = b->unk1D5 + 1;
+        if (b->unk322 & 1) {
             func_09AC5228_game_task(b, 0x3D, 0, 0);
             *(u8 *)(s + 0xA) = 0;
         } else {
             func_09AC5228_game_task(b, 0x3E, 0, 0);
             *(u8 *)(s + 0xA) = 1;
         }
-        if (*(u8 *)(b + 0x544) != 1) {
+        if (b->unk544 != 1) {
             func_09AFE970_game_task(b, 4);
         }
         func_09ABAEF0_game_task(b);
         break;
     case 1:
-        if (func_08864408(22.0f, b + 0x80, 0) == 0 && *(s8 *)(b + 0xBE) == 0) {
+        if (func_08864408(22.0f, b->unk80, 0) == 0 && b->unkBE == 0) {
             if (*(u8 *)(s + 0xA) == 0) {
-                v.x = 10.909091f * *(f32 *)(b + 0x220);
+                v.x = 10.909091f * b->unk220;
             } else {
-                v.x = -10.909091f * *(f32 *)(b + 0x220);
+                v.x = -10.909091f * b->unk220;
             }
             v.y = 0.0f;
             v.z = 0.0f;
-            rot_yp(&v, 6.2831855f * (360.0f * (f32)*(s32 *)(b + 0x1F4) / 65536.0f / 360.0f));
-            *(f32 *)(b + 0x200) = *(f32 *)(b + 0x200) + v.x;
-            *(f32 *)(b + 0x208) = *(f32 *)(b + 0x208) + v.z;
+            rot_yp(&v, 6.2831855f * (360.0f * (f32)b->unk1F4 / 65536.0f / 360.0f));
+            b->unk200 = b->unk200 + v.x;
+            b->unk208 = b->unk208 + v.z;
         }
-        if ((bool)(*(u16 *)(b + 0xBC) & 1) == 0) {
-            *(u8 *)(b + 0x1D5) = *(u8 *)(b + 0x1D5) + 1;
-            *(s32 *)(b + 0x414) = *(s16 *)(b + 0x4C4);
+        if ((bool)(b->unkBC & 1) == 0) {
+            b->unk1D5 = b->unk1D5 + 1;
+            b->unk414 = b->unk4C4;
             func_09B049F0_game_task(b);
         }
         break;

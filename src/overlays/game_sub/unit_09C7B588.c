@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C7B588_game_sub.
  */
+#include "unk_objects.h"
 
 /* func_09C7B588_game_sub: allocates an entry (func_09C2E958_game_sub), pushes
  * it at the head of the list at D_09D19760_game_sub + 0x19030, initialises it
@@ -48,11 +49,11 @@ typedef struct Obj {
 extern char *D_09D19760_game_sub;
 extern char *D_08A631A0;
 
-extern u8 func_08865BAC(char *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern Obj *func_09C2E958_game_sub(char *);
 extern void func_09C56ED8_game_sub(Obj *);
 extern u16 func_088900C4(char *, s32);
-extern Mtx *func_08865F68(char *, s32);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 
 static inline void mtx_copy(Mtx *dst, Mtx *src) {
     asm {
@@ -114,7 +115,7 @@ static inline void vec_xform(Vec *src, Mtx *m, Vec *dst) {
     }
 }
 
-void func_09C7B588_game_sub(char *ent, u8 node, u8 kind, u8 mode, Vec *pos, f32 f, u8 b330) {
+void func_09C7B588_game_sub(UnkObj_A *ent, u8 node, u8 kind, u8 mode, Vec *pos, f32 f, u8 b330) {
     Obj *o;
     char *g;
     Vec t;
@@ -135,7 +136,7 @@ void func_09C7B588_game_sub(char *ent, u8 node, u8 kind, u8 mode, Vec *pos, f32 
             *(s32 *)(g + 0x19034) += 1;
             func_09C56ED8_game_sub(o);
             o->b24 = kind;
-            o->ent = ent;
+            o->ent = (char *)ent;
             o->f3C = f;
             o->b40 = 0;
             o->b330 = b330;
@@ -159,11 +160,11 @@ void func_09C7B588_game_sub(char *ent, u8 node, u8 kind, u8 mode, Vec *pos, f32 
                 o->b2B = 0xFF;
                 return;
             }
-            o->s3A = *(u16 *)(ent + 0x360) + 0x8000;
+            o->s3A = ent->unk360 + 0x8000;
             o->b29 &= 0xF0;
-            if (*(u8 *)(ent + 0x1E9) == 1) {
-                o->b40 = *(u8 *)(ent + 0x1E8);
-                switch (*(u16 *)(ent + 0x1E6)) {
+            if (ent->unk1E9 == 1) {
+                o->b40 = ent->unk1E8;
+                switch (ent->unk1E6) {
                 case 9:
                 case 0x17:
                 case 0x13:
@@ -187,7 +188,7 @@ void func_09C7B588_game_sub(char *ent, u8 node, u8 kind, u8 mode, Vec *pos, f32 
                 mtx_inverse(&inv, &m);
                 vec_xform(&o->pos, &inv, &o->pos);
                 return;
-            } else if (*(u8 *)(ent + 0x1E9) == 0) {
+            } else if (ent->unk1E9 == 0) {
                 o->b29 |= 1;
                 o->b2B = 0xA;
                 if ((u32)(o->b24 - 8) < 2) {
@@ -195,7 +196,7 @@ void func_09C7B588_game_sub(char *ent, u8 node, u8 kind, u8 mode, Vec *pos, f32 
                     o->pos.y = 0.0f;
                     o->pos.z = 0.0f;
                 } else {
-                    mtx_copy(&m, (Mtx *)((s32)*(char **)(ent + 0x190) + o->b2B * 0x250 + 0xD0));
+                    mtx_copy(&m, (Mtx *)((s32)*(char * *)((char *)ent + 0x190) + o->b2B * 0x250 + 0xD0));
                     t.x = m.r[3].x;
                     t.y = m.r[3].y;
                     t.z = m.r[3].z;
@@ -206,7 +207,7 @@ void func_09C7B588_game_sub(char *ent, u8 node, u8 kind, u8 mode, Vec *pos, f32 
                     vec_xform(&o->pos, &inv, &o->pos);
                 }
                 return;
-            } else if (*(u8 *)(ent + 0x1E9) == 2) {
+            } else if (ent->unk1E9 == 2) {
                 o->b2B = 2;
                 if ((u32)(o->b24 - 8) < 2) {
                     o->pos.x = 0.0f;

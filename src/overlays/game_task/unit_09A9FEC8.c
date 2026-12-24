@@ -18,12 +18,12 @@ void func_09A9FEC8_game_task(UnkObj_A *p) {
     s32 v;
 
     p->unk2BA = 2;
-    *(u32 *)((char *)p + 0x410) &= ~1;
+    p->unk410 &= ~1;
     switch (p->unk1D5) {
     case 0:
         (p->unk1D5)++;
         func_09A6F4C0_game_task(p, 0, 0, 0);
-        *(s32 *)((char *)p + 0x3F4) = 0;
+        p->unk3F4 = 0;
         v = p->unk1F4 + 0x8000;
         p->unk1F4 = (u16)v;
         *(s16 *)((char *)p + 0x320) = v;

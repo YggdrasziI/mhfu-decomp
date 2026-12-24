@@ -5,6 +5,7 @@
  * func_09ACB3E0_game_task with the D_089AA1C8 byte of the type at +0x1E8.
  * Offsets are raw; bounds are a hypothesis.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef signed char s8;
@@ -18,23 +19,23 @@ typedef struct Vec {
 extern s8 D_089AA1C8[];
 extern u8 func_08864348(float, char *, s32);
 extern char *func_0886421C(char *, s32);
-extern s32 func_08866284(char *);
-extern s32 func_09ACB3E0_game_task(char *, s32, s32, s32, s32, Vec *, s32);
+extern s32 func_08866284(UnkObj_A *);
+extern s32 func_09ACB3E0_game_task(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 
-void func_09B621C8_game_task(char *p, s32 n, s32 a, s32 b) {
+void func_09B621C8_game_task(UnkObj_A *p, s32 n, s32 a, s32 b) {
     Vec v;
     char *q;
     f32 f = (f32)n;
 
-    if (*(f32 *)(p + 0x4B0) != 1.0f && f == 2.0f) {
-        f *= *(f32 *)(p + 0x4B0);
+    if (p->unk4B0 != 1.0f && f == 2.0f) {
+        f *= p->unk4B0;
     }
-    if (func_08864348(f, p + 0x80, 0)) {
-        q = func_0886421C(p + 0x80, b);
+    if (func_08864348(f, p->unk80, 0)) {
+        q = func_0886421C(p->unk80, b);
         v.x = *(f32 *)(q + 0x100);
         v.y = *(f32 *)(q + 0x104);
         v.z = *(f32 *)(q + 0x108);
-        func_09ACB3E0_game_task(p, a, D_089AA1C8[*(u8 *)(p + 0x1E8)],
+        func_09ACB3E0_game_task(p, a, D_089AA1C8[p->unk1E8],
                                 func_08866284(p), b, &v, 6);
     }
 }

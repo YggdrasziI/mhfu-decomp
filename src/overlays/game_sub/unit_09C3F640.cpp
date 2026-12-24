@@ -1,6 +1,7 @@
 /* unit_09C3F640: 0x09C3F640-0x09C3FB6C, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C3F640_game_sub.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 /* func_09C3F640_game_sub: collects the heights of the planes returned by
@@ -86,7 +87,7 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-s32 func_09C3F640_game_sub(void *arg0, char *ent, Vec *pos, f32 *out) {
+s32 func_09C3F640_game_sub(void *arg0, UnkObj_A *ent, Vec *pos, f32 *out) {
     f32 h[5];
     f32 high[5];
     Vec p;
@@ -96,12 +97,12 @@ s32 func_09C3F640_game_sub(void *arg0, char *ent, Vec *pos, f32 *out) {
     s8 n;
     s32 i;
 
-    if ((u8)func_08865BAC(ent) == 0) {
-        *out = *(f32 *)((char *)D_09CDEF40_game_sub + *(u16 *)(ent + 0x29A) * 32 + 0x18);
+    if ((u8)func_08865BAC((char *)ent) == 0) {
+        *out = *(f32 *)((char *)D_09CDEF40_game_sub + ent->unk29A * 32 + 0x18);
         return -1;
     }
     h[0] = pos->y;
-    *(u32 *)(ent + 0x410) &= ~0x40;
+    ent->unk410 &= ~0x40;
     n = 0;
     if (func_09C3A360_game_sub(arg0, pos) == 1) {
     pp = func_09C3B670_game_sub(arg0, pos);
@@ -127,7 +128,7 @@ s32 func_09C3F640_game_sub(void *arg0, char *ent, Vec *pos, f32 *out) {
                 f32 y = -(e->f28 * pos->x + e->f30 * pos->z + e->f34) / e->f2C;
                 Flags *tbl = (*D_09A4F060)->vfunc_28()->tbl;
                 if (tbl[e->id].unk0_7) {
-                    *(u32 *)(ent + 0x410) |= 0x40;
+                    ent->unk410 |= 0x40;
                 }
                 if (!tbl[e->id].unk0_5) {
                     h[n] = y;

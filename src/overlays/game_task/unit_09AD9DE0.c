@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AD9DE0_game_task.
  */
+#include "unk_objects.h"
 
 /* Needed to keep the half-width local computed before the u32-to-float
  * conversion in the second branch. */
@@ -27,41 +28,41 @@ typedef struct {
 } Arg;
 
 extern u8 func_08864408(char *, s32, f32);
-extern void func_08865A64(char *, s32);
-extern void func_08865A9C(char *, s32);
-extern void func_09AC5228_game_task(char *, s32, s32, s32);
+extern void func_08865A64(UnkObj_A *, s32);
+extern void func_08865A9C(UnkObj_A *, s32);
+extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 
-static inline u8 in_range(char *p, f32 lo, f32 hi) {
-    if ((u8)func_08864408(p + 0x80, 0, lo) != 0 && (u8)func_08864408(p + 0x80, 0, hi) == 0) {
+static inline u8 in_range(UnkObj_A *p, f32 lo, f32 hi) {
+    if ((u8)func_08864408(p->unk80, 0, lo) != 0 && (u8)func_08864408(p->unk80, 0, hi) == 0) {
         return 1;
     }
     return 0;
 }
 
-s32 func_09AD9DE0_game_task(char *p, Arg *a) {
+s32 func_09AD9DE0_game_task(UnkObj_A *p, Arg *a) {
     u32 step;
     u32 diff;
     s32 hit;
     f32 half;
 
-    if (*(s8 *)(p + 0xBE) != 0) {
+    if (p->unkBE != 0) {
         return 0;
     }
     if (a->x0 == 0.0f && a->x4 == 0.0f) {
-        step = (u32)(*(f32 *)(p + 0x4B0) * ((f32)(u32)a->hC / (*(f32 *)(p + 0x9C) / 2.0f))
-                     * (f32)(*(u8 *)(p + 0x769) + 100) / 100.0f);
+        step = (u32)(p->unk4B0 * ((f32)(u32)a->hC / (*(f32 *)((char *)p + 0x9C) / 2.0f))
+                     * (f32)(p->unk769 + 100) / 100.0f);
     } else {
         half = (a->x4 - a->x0) / 2.0f;
-        step = (u32)(*(f32 *)(p + 0x4B0) * ((f32)(u32)a->hC / half)
-                     * (f32)(*(u8 *)(p + 0x769) + 100) / 100.0f);
+        step = (u32)(p->unk4B0 * ((f32)(u32)a->hC / half)
+                     * (f32)(p->unk769 + 100) / 100.0f);
     }
-    diff = (u16)(*(u16 *)(p + 0x76A) - *(u16 *)(p + 0x1F4));
+    diff = (u16)(p->unk76A - *(u16 *)((char *)p + 0x1F4));
     if (a->x8 <= 0.0f) {
         hit = 0;
     } else {
-        hit = (u8)func_08864408(p + 0x80, 0, a->x8);
+        hit = (u8)func_08864408(p->unk80, 0, a->x8);
     }
-    if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0 || hit != 0) {
+    if ((s32)((p->unkBC & 1) != 0) == 0 || hit != 0) {
         if ((u16)(diff + step) < step * 2) {
             return 1;
         }
@@ -79,11 +80,11 @@ s32 func_09AD9DE0_game_task(char *p, Arg *a) {
     } else {
         if ((a->x0 == 0.0f && a->x4 == 0.0f) || in_range(p, a->x0, a->x4) == 1) {
             if ((u16)(diff + step) < step * 2) {
-                *(s32 *)(p + 0x1F4) = *(u16 *)(p + 0x76A);
+                p->unk1F4 = p->unk76A;
             } else if (diff < 0x8000) {
-                *(s32 *)(p + 0x1F4) = (u16)(*(s32 *)(p + 0x1F4) + step);
+                p->unk1F4 = (u16)(p->unk1F4 + step);
             } else {
-                *(s32 *)(p + 0x1F4) = (u16)(*(s32 *)(p + 0x1F4) - step);
+                p->unk1F4 = (u16)(p->unk1F4 - step);
             }
         }
     }

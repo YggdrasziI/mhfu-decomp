@@ -101,7 +101,7 @@ void func_09ACCAF8_game_task(UnkObj_A *self) {
             d = (f32 *)((char *)self + 0x658 + i * 4);
             if (*d <= *(f32 *)(*(char * *)((char *)self + 0x644) + 0x1C)) {
                 bit = 1 << i;
-                *(u8 *)((char *)self + 0x6D8) |= (u8)bit;
+                self->unk6D8 |= (u8)bit;
                 k = (s8)func_09ACCFA0_game_task(self, i);
                 if (*d <= row[k]) {
                     *(u8 *)((char *)self + 0x503) |= (u8)bit;
@@ -120,17 +120,17 @@ void func_09ACCAF8_game_task(UnkObj_A *self) {
                     s32 *r = func_09AD2B18_game_task(self, 5, i);
                     func_09AD29F8_game_task(self, r[0], r[1], i);
                     func_09ACCFF8_game_task(self, i, 2, k);
-                } else if (*(f32 *)((char *)self + 0x684) >= *d && *(f32 *)((char *)self + 0x684) >= 0.0f) {
+                } else if (self->unk684 >= *d && self->unk684 >= 0.0f) {
                     s32 *r = func_09AD2B18_game_task(self, 6, i);
                     func_09AD29F8_game_task(self, r[0], r[1], i);
                     func_09ACCFF8_game_task(self, i, 3, k);
                 }
             } else {
-                *(u8 *)((char *)self + 0x6D8) &= (u8)~(1 << i);
+                self->unk6D8 &= (u8)~(1 << i);
                 *(s32 *)((char *)self + 0x688 + i * 4) = 0;
             }
         } else {
-            *(u8 *)((char *)self + 0x6D8) &= (u8)~(1 << i);
+            self->unk6D8 &= (u8)~(1 << i);
             *(s32 *)((char *)self + 0x688 + i * 4) = 0;
         }
     } while (++i < 4);

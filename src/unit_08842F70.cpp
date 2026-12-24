@@ -11,6 +11,7 @@
  * of the entry moves. func_08844FC8 takes s32 for its two u16 fields: with
  * u16 the last call keeps the pointer in a2 instead of a0.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -44,25 +45,25 @@ extern char *D_09A4F060;
 extern u16 *D_09CE470C[];
 extern s32 D_09A4F0C4;
 
-extern void func_088444A4(char *, char *);
+extern void func_088444A4(char *, UnkObj_A *);
 extern void func_0884469C(char *);
 extern void func_08832B98(char *, s32);
-extern u8 func_08844578(char *, char *);
+extern u8 func_08844578(char *, UnkObj_A *);
 extern void func_0882900C(char *, f32 *, f32 *, f32 *, u16);
 extern void func_0884424C(char *, s32, f32, f32, f32);
-extern s32 func_08844654(char *, char *);
+extern s32 func_08844654(char *, UnkObj_A *);
 extern void func_0882C11C(char *, u16, u16, s32, s32, s32, s32, u8, u8, s32);
 extern void func_0884558C(char *, s16, s16, s16, s16, s16, s16, s16, s16, u8);
 extern s32 func_088446CC(char *, u16);
 extern void func_0882A9DC(char *, u16, u16, s32);
-extern void func_08844744(char *, char *, f32, f32, f32);
+extern void func_08844744(char *, UnkObj_A *, f32, f32, f32);
 extern char *func_088DCEBC(s32, s32);
 extern void func_08844FC8(char *, s32, s32, f32, f32, f32);
 
 }
 
-static inline s32 has_flag(char *e) {
-    return (bool)(*(s32 *)(e + 0x638) & 4);
+static inline s32 has_flag(UnkObj_A *e) {
+    return (bool)(e->unk638 & 4);
 }
 
 static inline char *get_ent(char *base, s32 i) {
@@ -77,8 +78,8 @@ extern "C" void func_08842F70(char *arg0, u16 arg1, u16 arg2, f32 scale, s32 arg
     f32 y;
     f32 z;
     s32 i;
-    char *ent;
-    char *p;
+    UnkObj_A *ent;
+    UnkObj_A *p;
     s32 idx;
     f32 sx;
     f32 sy;
@@ -98,7 +99,7 @@ extern "C" void func_08842F70(char *arg0, u16 arg1, u16 arg2, f32 scale, s32 arg
 
     idx = D_089CC438->unk6AF10;
     rate = D_08938A7C[idx];
-    p = *(char **)(arg0 + 0x530);
+    p = (UnkObj_A *)*(char **)(arg0 + 0x530);
     func_088444A4(arg0, p);
     func_0884469C(arg0);
     sx = 152.0f * *(f32 *)(arg0 + 0x564) * scale;
@@ -110,16 +111,16 @@ extern "C" void func_08842F70(char *arg0, u16 arg1, u16 arg2, f32 scale, s32 arg
     arg2 += (u16)off;
     func_08832B98(arg0, 1);
     for (i = 0; i < 20; i++) {
-        ent = get_ent(D_09C121B0, i);
+        ent = (UnkObj_A *)get_ent(D_09C121B0, i);
         if ((u8)func_08844578(arg0, ent) == 0) {
             continue;
         }
         if (has_flag(ent)) {
-            func_0882900C(arg0, &x, &y, &z, *(u16 *)(ent + 0x29A));
+            func_0882900C(arg0, &x, &y, &z, ent->unk29A);
             x *= scale;
             y *= scale;
             if (0.0f == z) {
-                Ent *e = &D_09CDEF40[*(u16 *)(ent + 0x29A)];
+                Ent *e = &D_09CDEF40[ent->unk29A];
                 x = sx * (e->unk0 + 0.5f * e->unk10);
                 z = 32.0f;
                 y = sy * (e->unk4 + 0.5f * e->unk14);
@@ -138,8 +139,8 @@ extern "C" void func_08842F70(char *arg0, u16 arg1, u16 arg2, f32 scale, s32 arg
             func_0882C11C(arg0, bx, by, (s32)(152.0f * scale), (s32)(152.0f * scale), 0xFF, 0xFF, 0xFF, 0xC8, D_0893B608[*(u8 *)(arg0 + 0x578)]);
         }
     } else {
-        x = 150.0f * (*(f32 *)(p + 0x260) * *(f32 *)(arg0 + 0x564));
-        y = 150.0f * (*(f32 *)(p + 0x268) * *(f32 *)(arg0 + 0x568));
+        x = 150.0f * (*(f32 *)((char *)p + 0x260) * *(f32 *)(arg0 + 0x564));
+        y = 150.0f * (*(f32 *)((char *)p + 0x268) * *(f32 *)(arg0 + 0x568));
         x = x + (f32)(u16)off;
         y = y + (f32)(u16)off;
         x0 = x - 20.0f;
@@ -177,33 +178,33 @@ extern "C" void func_08842F70(char *arg0, u16 arg1, u16 arg2, f32 scale, s32 arg
         func_0882A9DC(arg0, (f32)arg1 + (x - 6.0f), (f32)arg2 + (y - 6.0f), 0x94);
     }
     for (i = 0; i < 20; i++) {
-        ent = get_ent(D_09C121B0, i);
+        ent = (UnkObj_A *)get_ent(D_09C121B0, i);
         if ((u8)func_08844578(arg0, ent) == 0) {
             continue;
         }
-        y = *(f32 *)(ent + 0x268) * sy;
+        y = *(f32 *)((char *)ent + 0x268) * sy;
         if (!(y < 0.0f)) {
-            x = *(f32 *)(ent + 0x260) * sx;
+            x = *(f32 *)((char *)ent + 0x260) * sx;
             func_08844744(arg0, ent, (f32)arg1 + x, (f32)arg2 + y, scale);
         }
     }
     for (i = 0; i < 4; i++) {
-        ent = func_088DCEBC(D_09A4F0C4, i);
+        ent = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, i);
         if (ent == 0) {
             continue;
         }
-        if ((bool)(*(s32 *)(ent + 4) & 1) != 0 && i != D_089CC438->unk28) {
+        if ((bool)(ent->unk4 & 1) != 0 && i != D_089CC438->unk28) {
             side = *(u8 *)(arg0 + 0x578);
-            if (side == (u8)func_088446CC(arg0, *(u16 *)(ent + 0x29A))) {
-                x = *(f32 *)(ent + 0x260) * sx;
-                y = *(f32 *)(ent + 0x268) * sy;
-                func_08844FC8(arg0, *(u16 *)(ent + 0x1F4), *(u16 *)(ent + 0x1E6), (f32)arg1 + x, (f32)arg2 + y, scale);
+            if (side == (u8)func_088446CC(arg0, ent->unk29A)) {
+                x = *(f32 *)((char *)ent + 0x260) * sx;
+                y = *(f32 *)((char *)ent + 0x268) * sy;
+                func_08844FC8(arg0, *(u16 *)((char *)ent + 0x1F4), ent->unk1E6, (f32)arg1 + x, (f32)arg2 + y, scale);
             }
         }
     }
-    p = *(char **)(arg0 + 0x530);
-    x = *(f32 *)(p + 0x260) * sx;
-    y = *(f32 *)(p + 0x268) * sy;
-    func_08844FC8(arg0, *(u16 *)(p + 0x1F4), *(u16 *)(p + 0x1E6), (f32)arg1 + x, (f32)arg2 + y, scale);
+    p = (UnkObj_A *)*(char **)(arg0 + 0x530);
+    x = *(f32 *)((char *)p + 0x260) * sx;
+    y = *(f32 *)((char *)p + 0x268) * sy;
+    func_08844FC8(arg0, *(u16 *)((char *)p + 0x1F4), p->unk1E6, (f32)arg1 + x, (f32)arg2 + y, scale);
     func_08832B98(arg0, 0);
 }

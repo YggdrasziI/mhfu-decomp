@@ -26,7 +26,7 @@ void func_09D20380_em02(UnkObj_A *p, s32 a1) {
             p->unk280 = 2;
             func_08865A9C(p, 0x20000);
         }
-        *(u32 *)((char *)p + 0x410) &= ~2;
+        p->unk410 &= ~2;
         func_09AC5228(p, 9, 0, 0);
         func_09D1F108_em02(p, 0);
         *(u8 *)(q + 0x18) = 0;

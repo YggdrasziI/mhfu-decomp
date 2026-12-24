@@ -111,10 +111,10 @@ void func_09D1E7A0_em59(UnkObj_A *p, u8 kind) {
                 p->unk1D5 += 1;
                 func_09ACF510(p, (s32)(0.05f * (f32)p->unk41E));
                 if (kind != 1) {
-                    func_09ACF570(p, *(s32 *)((char *)p + 0x4A4));
+                    func_09ACF570(p, p->unk4A4);
                     func_09AD4F08(p);
                 } else {
-                    func_09ACF548(p, *(s32 *)((char *)p + 0x4A0));
+                    func_09ACF548(p, p->unk4A0);
                     func_09AD4F18(p);
                 }
                 func_09AC7378(p, 0);

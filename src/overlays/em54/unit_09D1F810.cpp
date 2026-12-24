@@ -16,6 +16,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
+#include "unk_objects.h"
 #include "unk_game.h"
 #include "unk_records.h"
 
@@ -34,8 +35,8 @@ typedef struct Ang {
     s32 x, y, z;
 } __attribute__((aligned(16))) Ang;
 
-extern f32 func_09AD84C0(char *self);
-extern void func_09AD9860(char *s, f32 a, f32 b, u16 flags);
+extern f32 func_09AD84C0(UnkObj_A *self);
+extern void func_09AD9860(UnkObj_A *s, f32 a, f32 b, u16 flags);
 extern void func_09AC8690(char *arg0, u16 arg1, u16 arg2, u8 arg3);
 extern void func_09D1FD68_em54(f32 *arg0, u16 *arg1);
 static void func_09D1FD50_em54(f32 *dst);
@@ -127,20 +128,20 @@ static inline void mtx_from_ang(Mtx *m, Ang *ang) {
     func_09D1FB40_em54(m->m, m->m, rad.z);
 }
 
-void func_09D1F810_em54(char *p, u16 id, u8 a2) {
+void func_09D1F810_em54(UnkObj_A *p, u16 id, u8 a2) {
     Vec v;
     Mtx m;
     Ang ang;
     char *s;
     f32 r;
 
-    *(f32 *)(p + 0x4B0) = 1.0f;
-    s = p + 0x790;
+    p->unk4B0 = 1.0f;
+    s = p->unk790;
     switch ((u16)id) {
     case 0:
     case 1:
         r = func_09AD84C0(p);
-        if (*(s16 *)(p + 0x2E4) < (s16)(*(s16 *)(p + 0x41E) * r)) {
+        if (p->unk2E4 < (s16)(p->unk41E * r)) {
             id = 1;
         }
         func_09AD9860(p, 1000.0f, 500.0f, 0);
@@ -156,30 +157,30 @@ void func_09D1F810_em54(char *p, u16 id, u8 a2) {
         func_09AD9860(p, 1000.0f, -200.0f, 0);
         break;
     case 2:
-        if (*(u8 *)(p + 0x4B9) == 1) {
+        if (p->unk4B9 == 1) {
             id = 3;
         }
         break;
     case 26:
-        if (*(u8 *)(p + 0x4B9) == 1) {
+        if (p->unk4B9 == 1) {
             id = 0x1E;
         }
         break;
     case 21:
     case 22:
-        if (*(u8 *)(p + 0x6DB) != 0) {
-            *(s32 *)(p + 0x414) = dist_xz((Vec *)(p + 0x200), (Vec *)(p + 0x5D0));
-            vec_copy((Vec *)(s + 0x10), (Vec *)(p + 0x5D0));
+        if (p->unk6DB != 0) {
+            p->unk414 = dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0);
+            vec_copy((Vec *)(s + 0x10), (Vec *)&p->unk5D0);
         } else {
             ang.x = 0;
-            ang.y = *(s32 *)(p + 0x1F4);
+            ang.y = p->unk1F4;
             ang.z = 0;
-            vec_set1(&v, 0.0f, 0.0f, (f32)*(s32 *)(p + 0x414));
+            vec_set1(&v, 0.0f, 0.0f, (f32)p->unk414);
             mtx_from_ang(&m, &ang);
             rotate(&m, &v, (Vec *)(s + 0x10));
-            *(f32 *)(s + 0x10) += *(f32 *)(p + 0x200);
-            *(f32 *)(s + 0x14) += *(f32 *)(p + 0x204);
-            *(f32 *)(s + 0x18) += *(f32 *)(p + 0x208);
+            *(f32 *)(s + 0x10) += p->unk200;
+            *(f32 *)(s + 0x14) += p->unk204;
+            *(f32 *)(s + 0x18) += p->unk208;
         }
         break;
     case 4:
@@ -190,7 +191,7 @@ void func_09D1F810_em54(char *p, u16 id, u8 a2) {
     case 10:
     case 11:
     case 12:
-        if (*(u8 *)(p + 0x1E8) == 0x40) {
+        if (p->unk1E8 == 0x40) {
             id += 5;
         }
     case 13:
@@ -204,7 +205,7 @@ void func_09D1F810_em54(char *p, u16 id, u8 a2) {
     case 27: case 30:
         break;
     }
-    func_09AC8690(p, 1, id, a2);
+    func_09AC8690((char *)p, 1, id, a2);
 }
 
 /* ---- unit_09D1FB40 ---- */
@@ -565,45 +566,45 @@ void func_09D1FDB8_em54(Obj *o, u16 id, u8 a2) {
 }
 
 /* ---- unit_09D200F0 ---- */
-extern u8 func_09AD8338(char *p);
-void func_09D200F0_em54(char *p, u16 id, u8 a2) {
-    *(f32 *)(p + 0x4B0) = 1.0f;
+extern u8 func_09AD8338(UnkObj_A *p);
+void func_09D200F0_em54(UnkObj_A *p, u16 id, u8 a2) {
+    p->unk4B0 = 1.0f;
     switch ((u16)id) {
     case 0:
-        if (*(u8 *)(p + 0x6DB) != 0) {
+        if (p->unk6DB != 0) {
             if ((s32)((*(u32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0 || (u8)a2 != 0) {
-                if (*(u8 *)(p + 0x1E8) == 0x41 && func_09AD8338(p) == 1 &&
-                    (s32)((*(u32 *)(p + 0x638) & 0x20) != 0) != 0) {
+                if (p->unk1E8 == 0x41 && func_09AD8338(p) == 1 &&
+                    (s32)((p->unk638 & 0x20) != 0) != 0) {
                     id = 0x1E;
                 }
             }
         }
         break;
     case 1:
-        if (*(u8 *)(p + 0x6DB) != 0) {
+        if (p->unk6DB != 0) {
             if ((s32)((*(u32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0 || (u8)a2 != 0) {
-                if (*(u8 *)(p + 0x1E8) == 0x41 && func_09AD8338(p) == 1 &&
-                    (s32)((*(u32 *)(p + 0x638) & 0x20) != 0) != 0) {
+                if (p->unk1E8 == 0x41 && func_09AD8338(p) == 1 &&
+                    (s32)((p->unk638 & 0x20) != 0) != 0) {
                     id = 0x1F;
                 }
             }
         }
         break;
     case 3:
-        if (*(u8 *)(p + 0x6DB) != 0) {
+        if (p->unk6DB != 0) {
             if ((s32)((*(u32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0 || (u8)a2 != 0) {
-                if ((s32)((*(u32 *)(p + 0x638) & 0x20) != 0) != 0) {
+                if ((s32)((p->unk638 & 0x20) != 0) != 0) {
                     id = 0x21;
                 }
             }
         }
         break;
     case 4:
-        if (*(u8 *)(p + 0x6DB) != 0) {
+        if (p->unk6DB != 0) {
             if ((s32)((*(u32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0 || (u8)a2 != 0) {
-                if (*(u8 *)(p + 0x1E8) == 0x40 &&
-                    (s32)((*(u32 *)(p + 0x638) & 0x20) != 0) != 0 &&
-                    (*(u8 *)(p + 0x2B8) & 1) == 0) {
+                if (p->unk1E8 == 0x40 &&
+                    (s32)((p->unk638 & 0x20) != 0) != 0 &&
+                    (p->unk2B8 & 1) == 0) {
                     id = 0x20;
                 }
             }
@@ -614,7 +615,7 @@ void func_09D200F0_em54(char *p, u16 id, u8 a2) {
         func_09AD9860(p, 1000.0f, 520.0f, 0);
         break;
     }
-    func_09AC8690(p, 3, id, a2);
+    func_09AC8690((char *)p, 3, id, a2);
 }
 
 /* ---- unit_09D20370 ---- */
@@ -666,18 +667,18 @@ void func_09D20370_em54(char *p, u16 a1, u8 a2) {
  */
 extern char *D_08A62C7C;
 extern f32 D_09BCC5A8[];
-extern void func_09AD0FA8(char *p);
+extern void func_09AD0FA8(UnkObj_A *p);
 extern void func_09AC73B0(char *, s32);
-extern s32 func_0886A58C(char *arg0, char *arg1);
-extern void func_09ADA340(char *p);
-extern void func_09D1F568_em54(char *p, u16 a1, u8 a2);
-void func_09D20478_em54(char *p, u16 a1, u16 a2, u8 a3) {
-    char *q = p + 0x790;
+extern s32 func_0886A58C(char *arg0, UnkObj_A *arg1);
+extern void func_09ADA340(UnkObj_A *p);
+extern void func_09D1F568_em54(UnkObj_A *p, u16 a1, u8 a2);
+void func_09D20478_em54(UnkObj_A *p, u16 a1, u16 a2, u8 a3) {
+    char *q = p->unk790;
     s32 flag = 0;
 
-    if (*(u8 *)(p + 0x6DB) != 0) {
+    if (p->unk6DB != 0) {
         func_09AD0FA8(p);
-        switch (*(u8 *)(p + 0x280)) {
+        switch (p->unk280) {
         case 1:
             switch ((u16)a1) {
             case 0:
@@ -755,7 +756,7 @@ void func_09D20478_em54(char *p, u16 a1, u16 a2, u8 a3) {
     } else if (a3 == 3 || a3 == 4) {
         return;
     }
-    func_09AC73B0(p, 0);
+    func_09AC73B0((char *)p, 0);
     switch ((u16)a1) {
     case 0:
         switch ((u16)a2) {
@@ -812,7 +813,7 @@ void func_09D20478_em54(char *p, u16 a1, u16 a2, u8 a3) {
         func_09D200F0_em54(p, a2, a3);
         break;
     case 4:
-        func_09D20370_em54(p, a2, a3);
+        func_09D20370_em54((char *)p, a2, a3);
         break;
     case 5:
         if ((u16)a2 == 3) {
@@ -820,20 +821,20 @@ void func_09D20478_em54(char *p, u16 a1, u16 a2, u8 a3) {
                 func_09ADA340(p);
             }
         }
-        *(f32 *)(p + 0x4B0) = 1.0f;
-        func_09AC8690(p, a1, a2, a3);
+        p->unk4B0 = 1.0f;
+        func_09AC8690((char *)p, a1, a2, a3);
         break;
     case 7:
         if ((u16)a2 == 0x10) {
-            *(u8 *)(p + 0x280) = 2;
-            *(f32 *)(p + 0x204) = D_09BCC5A8[*(u16 *)(p + 0x29A)];
+            p->unk280 = 2;
+            p->unk204 = D_09BCC5A8[p->unk29A];
         }
-        *(f32 *)(p + 0x4B0) = 1.0f;
-        func_09AC8690(p, a1, a2, a3);
+        p->unk4B0 = 1.0f;
+        func_09AC8690((char *)p, a1, a2, a3);
         break;
     case 6:
-        *(f32 *)(p + 0x4B0) = 1.0f;
-        func_09AC8690(p, a1, a2, a3);
+        p->unk4B0 = 1.0f;
+        func_09AC8690((char *)p, a1, a2, a3);
         break;
     }
 }
@@ -1249,11 +1250,11 @@ void func_09D211F8_em54(char *p, s32 a1, s32 a2) {
 }
 
 /* ---- unit_09D21200 ---- */
-extern void func_09AC8630(char *, s32, s32);
-void func_09D21200_em54(char *p, u8 a1) {
-    *(u8 *)(p + 0x280) = 2;
-    *(u8 *)(p + 0x4B5) = 1;
-    *(f32 *)(p + 0x4B0) = 1.0f;
+extern void func_09AC8630(UnkObj_A *, s32, s32);
+void func_09D21200_em54(UnkObj_A *p, u8 a1) {
+    p->unk280 = 2;
+    p->unk4B5 = 1;
+    p->unk4B0 = 1.0f;
     switch (a1) {
     case 0:
         func_09AC8630(p, 2, 2);
@@ -1335,25 +1336,25 @@ void func_09D213D0_em54(void *ent, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
  * Same code as func_09AE9478_game_task (src/overlays/game_task/unit_09AE9478.c) with other symbols.
  */
 /* func_09D21460_em54 (em54.ovl, ULES01213) */
-extern void func_09AC5520(char *self, s32 id, s32 a2, s32 a3, s32 i);
-void func_09D21460_em54(char *self) {
-    switch (*(u8 *)(self + 0x1D5)) {
+extern void func_09AC5520(UnkObj_A *self, s32 id, s32 a2, s32 a3, s32 i);
+void func_09D21460_em54(UnkObj_A *self) {
+    switch (self->unk1D5) {
     case 0:
-        (*(u8 *)(self + 0x1D5))++;
-        *(s32 *)(self + 0x410) &= ~2;
-        if (*(u16 *)(self + 0x324) != 0x3E9) {
+        (self->unk1D5)++;
+        self->unk410 &= ~2;
+        if (self->unk324 != 0x3E9) {
             func_09AC5520(self, 0x3E9, 10, 0, 0);
         }
-        if (*(u16 *)(self + 0x326) != 0x4B1) {
+        if (self->unk326 != 0x4B1) {
             func_09AC5520(self, 0x4B1, 10, 0, 1);
         }
-        if (*(u16 *)(self + 0x328) != 0x579) {
+        if (self->unk328 != 0x579) {
             func_09AC5520(self, 0x579, 10, 0, 2);
         }
         break;
     case 1:
-        if (--*(s32 *)(self + 0x414) <= 0) {
-            *(u8 *)(self + 0x4B5) = 1;
+        if (--self->unk414 <= 0) {
+            self->unk4B5 = 1;
         }
         break;
     }
@@ -1693,17 +1694,17 @@ void func_09D21AD0_em54(Obj_09D219F8 *p) {
  * Same code as func_09B171D0_game_task (src/overlays/game_task/unit_09B171D0.c) with other symbols and constants.
  */
 /* func_09D21B50_em54 (em54.ovl, ULES01213) */
-void func_09D21B50_em54(char *o) {
-    switch (*(u8 *)(o + 0x1D5)) {
+void func_09D21B50_em54(UnkObj_A *o) {
+    switch (o->unk1D5) {
     case 0:
-        *(u8 *)(o + 0x1D5) += 1;
-        *(u8 *)(o + 0x280) = 0;
-        func_09AC5228(o, 0x46, 0, 0);
+        o->unk1D5 += 1;
+        o->unk280 = 0;
+        func_09AC5228((char *)o, 0x46, 0, 0);
         break;
     case 1:
-        if ((s32)((*(u16 *)(o + 0xBC) & 1) != 0) == 0) {
-            *(u8 *)(o + 0x1D5) += 1;
-            func_09D211F8_em54(o, 0, 0);
+        if ((s32)((o->unkBC & 1) != 0) == 0) {
+            o->unk1D5 += 1;
+            func_09D211F8_em54((char *)o, 0, 0);
         }
         break;
     }
@@ -1714,17 +1715,17 @@ void func_09D21B50_em54(char *o) {
  * Same code as func_09B171D0_game_task (src/overlays/game_task/unit_09B171D0.c) with other symbols and constants.
  */
 /* func_09D21BC8_em54 (em54.ovl, ULES01213) */
-void func_09D21BC8_em54(char *o) {
-    switch (*(u8 *)(o + 0x1D5)) {
+void func_09D21BC8_em54(UnkObj_A *o) {
+    switch (o->unk1D5) {
     case 0:
-        *(u8 *)(o + 0x1D5) += 1;
-        *(u8 *)(o + 0x280) = 0;
-        func_09AC5228(o, 0x46, 0, 0);
+        o->unk1D5 += 1;
+        o->unk280 = 0;
+        func_09AC5228((char *)o, 0x46, 0, 0);
         break;
     case 1:
-        if ((s32)((*(u16 *)(o + 0xBC) & 1) != 0) == 0) {
-            *(u8 *)(o + 0x1D5) += 1;
-            func_09D211F8_em54(o, 0, 0);
+        if ((s32)((o->unkBC & 1) != 0) == 0) {
+            o->unk1D5 += 1;
+            func_09D211F8_em54((char *)o, 0, 0);
         }
         break;
     }
@@ -2279,20 +2280,20 @@ void func_09D22850_em54(Obj_09D222C0 *p) {
  */
 /* func_09D22910_em54 (em01.ovl, ULES01213) */
 extern u8 func_09AD9A10(char *p, s32 arg1, u8 flags);
-void func_09D22910_em54(char *p) {
-    u8 s = *(u8 *)(p + 0x1D5);
+void func_09D22910_em54(UnkObj_A *p) {
+    u8 s = p->unk1D5;
 
     switch (s) {
     case 0:
-        *(u8 *)(p + 0x1D5) = s + 1;
-        *(u8 *)(p + 0x280) = 0;
-        *(u32 *)(p + 0x410) &= ~2;
-        func_09AC5228(p, 2, 0, 0);
+        p->unk1D5 = s + 1;
+        p->unk280 = 0;
+        p->unk410 &= ~2;
+        func_09AC5228((char *)p, 2, 0, 0);
         break;
     case 1:
-        if ((u8)func_09AD9A10(p, 0x40, 0) == 1) {
-            (*(u8 *)(p + 0x1D5))++;
-            func_09D211F8_em54(p, 0, 0);
+        if ((u8)func_09AD9A10((char *)p, 0x40, 0) == 1) {
+            (p->unk1D5)++;
+            func_09D211F8_em54((char *)p, 0, 0);
         }
         break;
     }
@@ -2331,24 +2332,24 @@ void func_09D229B8_em54(Obj_09D222C0 *p) {
  */
 /* func_09D22AB0_em54 (em01.ovl, ULES01213) */
 extern char D_09D3AA38_em54[];
-extern void func_08865A9C(char *, s32);
-extern void func_09AD9DD0(char *, char *);
-extern u8 func_09AD9DE0(char *, char *);
-void func_09D22AB0_em54(char *p) {
-    u8 s = *(u8 *)(p + 0x1D5);
+extern void func_08865A9C(UnkObj_A *, s32);
+extern void func_09AD9DD0(UnkObj_A *, char *);
+extern u8 func_09AD9DE0(UnkObj_A *, char *);
+void func_09D22AB0_em54(UnkObj_A *p) {
+    u8 s = p->unk1D5;
 
     switch (s) {
     case 0:
-        *(u8 *)(p + 0x1D5) = s + 1;
-        *(u8 *)(p + 0x280) = 0;
-        *(u32 *)(p + 0x410) &= ~2;
+        p->unk1D5 = s + 1;
+        p->unk280 = 0;
+        p->unk410 &= ~2;
         func_09AD9DD0(p, D_09D3AA38_em54);
         break;
     case 1:
         if ((u8)func_09AD9DE0(p, D_09D3AA38_em54) == 1) {
-            *(u8 *)(p + 0x1D5) += 1;
+            p->unk1D5 += 1;
             func_08865A9C(p, 0x20000);
-            func_09D211F8_em54(p, 0, 0);
+            func_09D211F8_em54((char *)p, 0, 0);
         }
         break;
     }
@@ -2548,126 +2549,126 @@ void func_09D23118_em54(Obj_09D222C0 *p) {
 }
 
 /* ---- unit_09D23218 ---- */
-extern void func_09C9BF10(char *, s32, s32, s32, f32);
+extern void func_09C9BF10(UnkObj_A *, s32, s32, s32, f32);
 static inline s32 flag_set(char *p, s32 off) {
     return (*(u16 *)(p + off) & 1) ? 1 : 0;
 }
 
-void func_09D23218_em54(char *p, s8 kind) {
-    switch (*(u8 *)(p + 0x1D5)) {
+void func_09D23218_em54(UnkObj_A *p, s8 kind) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) += 1;
-        *(s32 *)(p + 0x410) &= ~2;
-        func_09AC5228(p, 0x19, 0, 0);
-        *(u8 *)(p + 0x280) = 0;
+        p->unk1D5 += 1;
+        p->unk410 &= ~2;
+        func_09AC5228((char *)p, 0x19, 0, 0);
+        p->unk280 = 0;
         break;
     case 1:
-        if (kind == 1 && func_08864348(p + 0x80, 0, 56.0f)) {
+        if (kind == 1 && func_08864348(p->unk80, 0, 56.0f)) {
             func_09C9BF10(p, 0xA, 0x2666, 0, 1.0f);
-            func_09D213D0_em54(p, 0x25, 2, 1, 0x2AAB, 0);
+            func_09D213D0_em54((char *)p, 0x25, 2, 1, 0x2AAB, 0);
         }
-        if (!flag_set(p, 0xFC)) {
-            *(u8 *)(p + 0x1D5) += 1;
-            *(u8 *)(p + 0x280) = 1;
-            func_09AC5228(p, 0x1B, 0, 0);
+        if (!flag_set((char *)p, 0xFC)) {
+            p->unk1D5 += 1;
+            p->unk280 = 1;
+            func_09AC5228((char *)p, 0x1B, 0, 0);
         }
         break;
     case 2:
-        if (!flag_set(p, 0xFC)) {
-            *(u8 *)(p + 0x1D5) += 1;
-            func_09AC5228(p, 0xB, 0, 0x1C);
+        if (!flag_set((char *)p, 0xFC)) {
+            p->unk1D5 += 1;
+            func_09AC5228((char *)p, 0xB, 0, 0x1C);
         }
         break;
     case 3:
-        if (!flag_set(p, 0xFC)) {
-            *(u8 *)(p + 0x1D5) += 1;
-            func_09D211F8_em54(p, 0, 0);
+        if (!flag_set((char *)p, 0xFC)) {
+            p->unk1D5 += 1;
+            func_09D211F8_em54((char *)p, 0, 0);
         }
         break;
     }
 }
 
 /* ---- unit_09D23390 ---- */
-void func_09D23390_em54(char *p, s32 kind) {
-    switch (*(u8 *)(p + 0x1D5)) {
+void func_09D23390_em54(UnkObj_A *p, s32 kind) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) += 1;
-        *(u8 *)(p + 0x280) = 0;
-        *(s32 *)(p + 0x410) &= ~2;
-        func_09AC5228(p, 0x4D, 0, 0);
+        p->unk1D5 += 1;
+        p->unk280 = 0;
+        p->unk410 &= ~2;
+        func_09AC5228((char *)p, 0x4D, 0, 0);
         break;
     case 1:
-        if (*(u16 *)(p + 0x324) != 0x435 || func_08864408(p + 0x80, 0, 10.0f)) {
+        if (p->unk324 != 0x435 || func_08864408(p->unk80, 0, 10.0f)) {
             switch (kind) {
             case 1:
-                *(s32 *)(p + 0x1F4) += 0x5B;
+                p->unk1F4 += 0x5B;
                 break;
             case 2:
-                *(s32 *)(p + 0x1F4) += 0xE3;
+                p->unk1F4 += 0xE3;
                 break;
             case 3:
-                *(s32 *)(p + 0x1F4) -= 0x5B;
+                p->unk1F4 -= 0x5B;
                 break;
             case 4:
-                *(s32 *)(p + 0x1F4) -= 0xE3;
+                p->unk1F4 -= 0xE3;
                 break;
             }
         }
-        if ((u8)func_09AD9A10(p, 0x40, 0) == 1) {
-            *(u8 *)(p + 0x1D5) += 1;
-            func_09AC5228(p, 0x18, 0, 0);
+        if ((u8)func_09AD9A10((char *)p, 0x40, 0) == 1) {
+            p->unk1D5 += 1;
+            func_09AC5228((char *)p, 0x18, 0, 0);
             break;
         }
-        if (*(u16 *)(p + 0x324) == 0x435 && func_08864348(p + 0x80, 0, 50.0f)) {
-            func_09D2E2E0_em54(p, 8);
+        if (p->unk324 == 0x435 && func_08864348(p->unk80, 0, 50.0f)) {
+            func_09D2E2E0_em54((char *)p, 8);
         }
-        if (!flag_set(p, 0xBC)) {
-            if (*(u16 *)(p + 0x324) == 0x435) {
-                func_09AC5228(p, 0x4E, 0, 0);
-            } else if (*(u16 *)(p + 0x324) == 0x436) {
-                func_09AC5228(p, 0x4F, 0, 0);
+        if (!flag_set((char *)p, 0xBC)) {
+            if (p->unk324 == 0x435) {
+                func_09AC5228((char *)p, 0x4E, 0, 0);
+            } else if (p->unk324 == 0x436) {
+                func_09AC5228((char *)p, 0x4F, 0, 0);
             }
         }
         break;
     case 2:
-        if (!flag_set(p, 0xFC)) {
-            *(u8 *)(p + 0x1D5) += 1;
-            func_09D211F8_em54(p, 0, 0);
+        if (!flag_set((char *)p, 0xFC)) {
+            p->unk1D5 += 1;
+            func_09D211F8_em54((char *)p, 0, 0);
         }
         break;
     }
 }
 
 /* ---- unit_09D235A8 ---- */
-void func_09D235A8_em54(char *p) {
-    switch (*(u8 *)(p + 0x1D5)) {
+void func_09D235A8_em54(UnkObj_A *p) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) += 1;
-        *(s32 *)(p + 0x410) &= ~2;
-        *(u8 *)(p + 0x280) = 0;
-        if (*(u16 *)(p + 0x324) == 0x3E9) {
-            func_09AC5228(p, 0x1E, 0, 0);
+        p->unk1D5 += 1;
+        p->unk410 &= ~2;
+        p->unk280 = 0;
+        if (p->unk324 == 0x3E9) {
+            func_09AC5228((char *)p, 0x1E, 0, 0);
         } else {
-            *(u8 *)(p + 0x1D5) += 1;
-            func_09AC5228(p, 0xA, 0, 0);
+            p->unk1D5 += 1;
+            func_09AC5228((char *)p, 0xA, 0, 0);
         }
         break;
     case 1:
-        if (!flag_set(p, 0xBC)) {
-            *(u8 *)(p + 0x1D5) += 1;
-            func_09AC5228(p, 0xA, 0, 0);
+        if (!flag_set((char *)p, 0xBC)) {
+            p->unk1D5 += 1;
+            func_09AC5228((char *)p, 0xA, 0, 0);
         }
         break;
     case 2:
-        if (func_08864408(p + 0x80, 0, 48.0f) != 0) {
-            *(u8 *)(p + 0x1D5) += 1;
-            *(u8 *)(p + 0x280) = 1;
+        if (func_08864408(p->unk80, 0, 48.0f) != 0) {
+            p->unk1D5 += 1;
+            p->unk280 = 1;
         }
         break;
     case 3:
-        if (!flag_set(p, 0xBC)) {
-            *(u8 *)(p + 0x1D5) += 1;
-            func_09D211F8_em54(p, 0, 0);
+        if (!flag_set((char *)p, 0xBC)) {
+            p->unk1D5 += 1;
+            func_09D211F8_em54((char *)p, 0, 0);
         }
         break;
     }
@@ -2773,30 +2774,30 @@ void func_09D236E8_em54(char *p, s32 kind) {
 }
 
 /* ---- unit_09D23980 ---- */
-extern void func_08865E64(char *);
+extern void func_08865E64(UnkObj_A *);
 extern void func_09AC8CF8(char *, char *);
 extern u8 func_09AD9B50(char *, u16, s32);
-void func_09D23980_em54(char *p, s32 kind) {
-    char *q = p + 0x790;
+void func_09D23980_em54(UnkObj_A *p, s32 kind) {
+    char *q = p->unk790;
     s32 arg;
 
-    switch (*(u8 *)(p + 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) += 1;
-        *(s32 *)(p + 0x410) &= ~2;
-        func_09AC5228(p, 0xB, 0, 0);
-        *(u8 *)(p + 0x280) = 1;
-        *(s32 *)(p + 0x240) = 0;
-        *(s32 *)(p + 0x244) = 0;
-        *(f32 *)(p + 0x248) = 30.0f;
+        p->unk1D5 += 1;
+        p->unk410 &= ~2;
+        func_09AC5228((char *)p, 0xB, 0, 0);
+        p->unk280 = 1;
+        *(s32 *)((char *)p + 0x240) = 0;
+        *(s32 *)((char *)p + 0x244) = 0;
+        p->unk248 = 30.0f;
         func_08865E64(p);
         if (kind == 1) {
-            *(u8 *)(p + 0x769) = 0x32;
+            p->unk769 = 0x32;
         }
         break;
     case 1:
         *(s32 *)(q + 0x20) = 0;
-        *(s32 *)(q + 0x24) = *(s32 *)(p + 0x1F4);
+        *(s32 *)(q + 0x24) = p->unk1F4;
         if (kind == 1) {
             *(s32 *)(q + 0x24) = (*(s32 *)(q + 0x24) + 0x8000) & 0xFFFF;
             arg = 4;
@@ -2804,75 +2805,75 @@ void func_09D23980_em54(char *p, s32 kind) {
             arg = 0;
         }
         *(s32 *)(q + 0x28) = 0;
-        func_09AC8CF8(p, q + 0x20);
-        *(f32 *)(p + 0x76C) -= *(f32 *)(p + 0x248);
-        if (*(u8 *)(p + 0x637) != 0) {
-            func_09AD9B50(p, 0x40, arg);
+        func_09AC8CF8((char *)p, q + 0x20);
+        p->unk76C -= p->unk248;
+        if (p->unk637 != 0) {
+            func_09AD9B50((char *)p, 0x40, arg);
         }
-        if (*(f32 *)(p + 0x76C) <= 0.0f) {
-            *(u8 *)(p + 0x1D5) += 1;
+        if (p->unk76C <= 0.0f) {
+            p->unk1D5 += 1;
         }
         break;
     case 2:
-        if (!flag_set(p, 0xBC)) {
-            *(u8 *)(p + 0x1D5) += 1;
-            func_09D211F8_em54(p, 0, 0);
+        if (!flag_set((char *)p, 0xBC)) {
+            p->unk1D5 += 1;
+            func_09D211F8_em54((char *)p, 0, 0);
         }
         break;
     }
 }
 
 /* ---- unit_09D23AF0 ---- */
-void func_09D23AF0_em54(char *p) {
-    char *q = p + 0x790;
+void func_09D23AF0_em54(UnkObj_A *p) {
+    char *q = p->unk790;
 
-    switch (*(u8 *)(p + 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) += 1;
-        *(s32 *)(p + 0x410) &= ~2;
-        func_09AC5228(p, 0xD, 0, 0);
-        func_09D208F0_em54(p, 1);
-        *(u8 *)(p + 0x280) = 1;
+        p->unk1D5 += 1;
+        p->unk410 &= ~2;
+        func_09AC5228((char *)p, 0xD, 0, 0);
+        func_09D208F0_em54((char *)p, 1);
+        p->unk280 = 1;
         break;
     case 1:
-        func_09D20B80_em54(p);
-        *(f32 *)(p + 0x76C) -= *(f32 *)(p + 0x248);
-        if (*(u16 *)(p + 0x324) == 0x3F5 && func_08864348(p + 0x80, 0, 58.0f) != 0) {
-            func_09D2E2E0_em54(p, 9);
-            func_09D2E2E0_em54(p, 0x1A);
+        func_09D20B80_em54((char *)p);
+        p->unk76C -= p->unk248;
+        if (p->unk324 == 0x3F5 && func_08864348(p->unk80, 0, 58.0f) != 0) {
+            func_09D2E2E0_em54((char *)p, 9);
+            func_09D2E2E0_em54((char *)p, 0x1A);
         }
-        if (!flag_set(p, 0xBC)) {
-            if (*(f32 *)(p + 0x76C) <= 0.0f) {
-                *(u8 *)(p + 0x1D5) += 2;
-                func_09AC5228(p, 0xE, 0, 0);
-                func_09D208F0_em54(p, 2);
+        if (!flag_set((char *)p, 0xBC)) {
+            if (p->unk76C <= 0.0f) {
+                p->unk1D5 += 2;
+                func_09AC5228((char *)p, 0xE, 0, 0);
+                func_09D208F0_em54((char *)p, 2);
             } else {
-                *(u8 *)(p + 0x1D5) += 1;
-                *(f32 *)(p + 0x240) = 0.0f;
-                *(f32 *)(p + 0x244) = 0.0f;
-                *(f32 *)(p + 0x248) = 80.0f;
+                p->unk1D5 += 1;
+                p->unk240 = 0.0f;
+                p->unk244 = 0.0f;
+                p->unk248 = 80.0f;
                 func_08865E64(p);
-                func_09AC5228(p, 0xC, 0, 0);
+                func_09AC5228((char *)p, 0xC, 0, 0);
             }
         }
         break;
     case 2:
         *(s32 *)(q + 0x20) = 0;
-        *(s32 *)(q + 0x24) = *(s32 *)(p + 0x1F4);
+        *(s32 *)(q + 0x24) = p->unk1F4;
         *(s32 *)(q + 0x28) = 0;
-        func_09AC8CF8(p, q + 0x20);
-        *(f32 *)(p + 0x76C) -= *(f32 *)(p + 0x248);
-        if ((u8)func_09AD9A10(p, 0x40, 0) == 1) {
-            *(u8 *)(p + 0x1D5) += 1;
-            func_09AC5228(p, 0xE, 0, 0);
-            func_09D208F0_em54(p, 2);
+        func_09AC8CF8((char *)p, q + 0x20);
+        p->unk76C -= p->unk248;
+        if ((u8)func_09AD9A10((char *)p, 0x40, 0) == 1) {
+            p->unk1D5 += 1;
+            func_09AC5228((char *)p, 0xE, 0, 0);
+            func_09D208F0_em54((char *)p, 2);
         }
         break;
     case 3:
-        func_09D20B80_em54(p);
-        if (!flag_set(p, 0xBC)) {
-            *(u8 *)(p + 0x1D5) += 1;
-            func_09D211F8_em54(p, 0, 0);
+        func_09D20B80_em54((char *)p);
+        if (!flag_set((char *)p, 0xBC)) {
+            p->unk1D5 += 1;
+            func_09D211F8_em54((char *)p, 0, 0);
         }
         break;
     }
@@ -2924,29 +2925,29 @@ void func_09D23D30_em54(char *p) {
 }
 
 /* ---- unit_09D23EB0 ---- */
-void func_09D23EB0_em54(char *p, s32 kind) {
-    switch (*(u8 *)(p + 0x1D5)) {
+void func_09D23EB0_em54(UnkObj_A *p, s32 kind) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) += 1;
-        *(s32 *)(p + 0x410) &= ~2;
-        *(u8 *)(p + 0x280) = 1;
-        func_09AC5228(p, 0x11, 0, 0);
+        p->unk1D5 += 1;
+        p->unk410 &= ~2;
+        p->unk280 = 1;
+        func_09AC5228((char *)p, 0x11, 0, 0);
         break;
     case 1:
-        if (func_08864408(p + 0x80, 0, 70.0f) != 0) {
-            *(u8 *)(p + 0x1D5) += 1;
-            *(u8 *)(p + 0x280) = 0;
+        if (func_08864408(p->unk80, 0, 70.0f) != 0) {
+            p->unk1D5 += 1;
+            p->unk280 = 0;
         }
         break;
     case 2:
         if (kind == 0) {
-            if (!flag_set(p, 0xBC)) {
-                *(u8 *)(p + 0x1D5) += 1;
-                func_09D211F8_em54(p, 0, 0);
+            if (!flag_set((char *)p, 0xBC)) {
+                p->unk1D5 += 1;
+                func_09D211F8_em54((char *)p, 0, 0);
             }
-        } else if (func_08864408(p + 0x80, 0, 146.0f) != 0) {
-            *(u8 *)(p + 0x1D5) += 1;
-            func_09D211F8_em54(p, 0, 0);
+        } else if (func_08864408(p->unk80, 0, 146.0f) != 0) {
+            p->unk1D5 += 1;
+            func_09D211F8_em54((char *)p, 0, 0);
         }
         break;
     }
@@ -2996,42 +2997,42 @@ void func_09D23FC8_em54(Obj_09D23FC8 *o) {
 
 /* ---- unit_09D240B0 ---- */
 /* func_09D240B0_em54: state machine on the byte at +0x1D5 (states 0 to 3). */
-void func_09D240B0_em54(char *p) {
-    char *q = p + 0x790;
-    u8 st = *(u8 *)(p + 0x1D5);
+void func_09D240B0_em54(UnkObj_A *p) {
+    char *q = p->unk790;
+    u8 st = p->unk1D5;
 
     switch (st) {
     case 0:
-        *(u8 *)(p + 0x1D5) = st + 1;
-        *(u8 *)(p + 0x280) = 0;
-        *(s32 *)(p + 0x410) &= ~2;
+        p->unk1D5 = st + 1;
+        p->unk280 = 0;
+        p->unk410 &= ~2;
         *(u8 *)(q + 0x49) = 0;
-        if (*(u16 *)(p + 0x324) == 0x3E9) {
-            func_09AC5228(p, 0x1E, 0, 0);
+        if (p->unk324 == 0x3E9) {
+            func_09AC5228((char *)p, 0x1E, 0, 0);
         } else {
-            *(u8 *)(p + 0x1D5) += 1;
-            func_09AC5228(p, 0xA, 0, 0);
-            func_09D208F0_em54(p, 0);
+            p->unk1D5 += 1;
+            func_09AC5228((char *)p, 0xA, 0, 0);
+            func_09D208F0_em54((char *)p, 0);
         }
         break;
     case 1:
-        if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
-            *(u8 *)(p + 0x1D5) = st + 1;
-            func_09AC5228(p, 0xA, 0, 0);
-            func_09D208F0_em54(p, 0);
+        if ((s32)((p->unkBC & 1) != 0) == 0) {
+            p->unk1D5 = st + 1;
+            func_09AC5228((char *)p, 0xA, 0, 0);
+            func_09D208F0_em54((char *)p, 0);
         }
         break;
     case 2:
-        if (func_08864348(p + 0x80, 0, 48.0f)) {
-            *(u8 *)(p + 0x1D5) += 1;
-            *(u8 *)(p + 0x280) = 2;
-            func_09D20B80_em54(p);
+        if (func_08864348(p->unk80, 0, 48.0f)) {
+            p->unk1D5 += 1;
+            p->unk280 = 2;
+            func_09D20B80_em54((char *)p);
         }
         break;
     case 3:
-        func_09D20B80_em54(p);
-        if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
-            *(u8 *)(p + 0x1D5) += 1;
+        func_09D20B80_em54((char *)p);
+        if ((s32)((p->unkBC & 1) != 0) == 0) {
+            p->unk1D5 += 1;
             func_09D21200_em54(p, 0);
         }
         break;
@@ -3041,29 +3042,29 @@ void func_09D240B0_em54(char *p) {
 /* ---- unit_09D24228 ---- */
 /* func_09D24228_em54: landing state machine on the byte at +0x1D5 (states 0 to 2). */
 extern char *D_089CBBE4;
-extern void func_08812F90(char *arg0, s32 arg1, char *arg2);
-void func_09D24228_em54(char *p, s32 arg1) {
-    char *q = p + 0x790;
+extern void func_08812F90(char *arg0, s32 arg1, UnkObj_A *arg2);
+void func_09D24228_em54(UnkObj_A *p, s32 arg1) {
+    char *q = p->unk790;
     f32 d;
     f32 v;
-    u8 st = *(u8 *)(p + 0x1D5);
+    u8 st = p->unk1D5;
 
     switch (st) {
     case 0:
-        *(u8 *)(p + 0x1D5) = st + 1;
-        *(u8 *)(p + 0x280) = 2;
-        *(s32 *)(p + 0x410) &= ~2;
-        *(s32 *)(p + 0x1F0) = 0;
-        *(s32 *)(p + 0x1F8) = 0;
-        func_09AC5228(p, 0xB, 0, 0);
-        func_08865E40(p);
-        *(s32 *)(p + 0x244) = 0xC1200000;
-        d = *(f32 *)(p + 0x204) - (1000.0f + *(f32 *)(p + 0x2CC));
+        p->unk1D5 = st + 1;
+        p->unk280 = 2;
+        p->unk410 &= ~2;
+        p->unk1F0 = 0;
+        p->unk1F8 = 0;
+        func_09AC5228((char *)p, 0xB, 0, 0);
+        func_08865E40((char *)p);
+        *(s32 *)((char *)p + 0x244) = 0xC1200000;
+        d = p->unk204 - (1000.0f + p->unk2CC);
         if (d > 0.0f) {
             do {
-                v = *(f32 *)(p + 0x244) - 0.75f;
+                v = p->unk244 - 0.75f;
                 d += v;
-                *(f32 *)(p + 0x244) = v;
+                p->unk244 = v;
             } while (!(d <= 0.0f) && !(v < -200.0f));
         }
         *(u8 *)(q + 0x49) = 0;
@@ -3072,40 +3073,40 @@ void func_09D24228_em54(char *p, s32 arg1) {
         break;
     case 1:
         *(s32 *)(q + 0x20) = 0;
-        *(s32 *)(q + 0x24) = *(s32 *)(p + 0x1F4);
+        *(s32 *)(q + 0x24) = p->unk1F4;
         *(s32 *)(q + 0x28) = 0;
-        func_09AC8CF8(p, q + 0x20);
-        if (*(f32 *)(p + 0x244) < -10.0f) {
-            *(f32 *)(p + 0x244) += 0.75f;
+        func_09AC8CF8((char *)p, q + 0x20);
+        if (p->unk244 < -10.0f) {
+            p->unk244 += 0.75f;
         }
-        if (*(f32 *)(p + 0x2CC) >= *(f32 *)(p + 0x204)) {
-            *(f32 *)(p + 0x244) = 0.0f;
-            *(f32 *)(p + 0x204) = *(f32 *)(p + 0x2CC);
+        if (p->unk2CC >= p->unk204) {
+            p->unk244 = 0.0f;
+            p->unk204 = p->unk2CC;
         }
-        if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0 && 0.0f == *(f32 *)(p + 0x244)) {
-            *(u8 *)(p + 0x1D5) += 1;
-            func_09AC5228(p, 0x11, 0, 0);
-            *(s32 *)(p + 0x1F0) = 0;
-            *(s32 *)(p + 0x1F8) = 0;
-            *(u8 *)(p + 0x280) = 0;
+        if ((s32)((p->unkBC & 1) != 0) == 0 && 0.0f == p->unk244) {
+            p->unk1D5 += 1;
+            func_09AC5228((char *)p, 0x11, 0, 0);
+            p->unk1F0 = 0;
+            p->unk1F8 = 0;
+            p->unk280 = 0;
             func_08812F90(D_089CBBE4, 1, p);
-            *(f32 *)(p + 0x204) = *(f32 *)(p + 0x2CC);
+            p->unk204 = p->unk2CC;
         }
         break;
     case 2:
         if (arg1 == 0) {
-            if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
-                *(u8 *)(p + 0x1D5) = st + 1;
-                func_09D211F8_em54(p, 0, 0);
+            if ((s32)((p->unkBC & 1) != 0) == 0) {
+                p->unk1D5 = st + 1;
+                func_09D211F8_em54((char *)p, 0, 0);
             }
-        } else if (func_08864408(p + 0x80, 0, 146.0f) != 0) {
-            *(u8 *)(p + 0x1D5) += 1;
-            func_09D211F8_em54(p, 0, 0);
+        } else if (func_08864408(p->unk80, 0, 146.0f) != 0) {
+            p->unk1D5 += 1;
+            func_09D211F8_em54((char *)p, 0, 0);
         }
         break;
     }
-    if (*(f32 *)(p + 0x204) < *(f32 *)(p + 0x2CC)) {
-        *(f32 *)(p + 0x204) = *(f32 *)(p + 0x2CC);
+    if (p->unk204 < p->unk2CC) {
+        p->unk204 = p->unk2CC;
     }
 }
 
@@ -3116,26 +3117,26 @@ void func_09D24228_em54(char *p, s32 arg1) {
  * Same code as func_09D1ECA8_em01 (src/overlays/em01/unit_09D1ECA8.c) with other symbols and constants.
  */
 /* func_09D244B0_em54 (em01.ovl, ULES01213) */
-void func_09D244B0_em54(char *p) {
-    char *s = p + 0x790;
+void func_09D244B0_em54(UnkObj_A *p) {
+    char *s = p->unk790;
 
-    switch (*(u8 *)(p + 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) += 1;
-        *(s32 *)(p + 0x410) &= ~2;
-        *(u8 *)(p + 0x280) = 2;
-        func_09AC5228(p, 0xB, 0, 0);
+        p->unk1D5 += 1;
+        p->unk410 &= ~2;
+        p->unk280 = 2;
+        func_09AC5228((char *)p, 0xB, 0, 0);
         *(u8 *)(s + 0x49) = 0;
         break;
     case 1:
-        if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
-            *(u8 *)(p + 0x1D5) += 1;
+        if ((s32)((p->unkBC & 1) != 0) == 0) {
+            p->unk1D5 += 1;
             func_09D21200_em54(p, 0);
         }
         break;
     }
-    if (*(f32 *)(p + 0x204) < *(f32 *)(p + 0x2CC)) {
-        *(f32 *)(p + 0x204) = *(f32 *)(p + 0x2CC);
+    if (p->unk204 < p->unk2CC) {
+        p->unk204 = p->unk2CC;
     }
 }
 
@@ -3144,29 +3145,29 @@ void func_09D244B0_em54(char *p) {
  * Same code as func_09D1ED68_em01 (src/overlays/em01/unit_09D1ED68.c) with other symbols and constants.
  */
 /* func_09D24570_em54 (em01.ovl, ULES01213) */
-void func_09D24570_em54(char *p) {
-    char *s = p + 0x790;
+void func_09D24570_em54(UnkObj_A *p) {
+    char *s = p->unk790;
 
-    switch (*(u8 *)(p + 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) += 1;
-        *(s32 *)(p + 0x410) &= ~2;
-        *(u8 *)(p + 0x280) = 2;
-        func_09AC5228(p, 0xC, 0, 0);
+        p->unk1D5 += 1;
+        p->unk410 &= ~2;
+        p->unk280 = 2;
+        func_09AC5228((char *)p, 0xC, 0, 0);
         func_08865E64(p);
-        *(s32 *)(p + 0x244) = 0;
-        *(s32 *)(p + 0x240) = 0;
+        *(s32 *)((char *)p + 0x244) = 0;
+        *(s32 *)((char *)p + 0x240) = 0;
         *(u8 *)(s + 0x49) = 1;
         break;
     case 1:
-        if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
-            *(u8 *)(p + 0x1D5) += 1;
+        if ((s32)((p->unkBC & 1) != 0) == 0) {
+            p->unk1D5 += 1;
             func_09D21200_em54(p, 1);
         }
         break;
     }
-    if (*(f32 *)(p + 0x204) < *(f32 *)(p + 0x2CC)) {
-        *(f32 *)(p + 0x204) = *(f32 *)(p + 0x2CC);
+    if (p->unk204 < p->unk2CC) {
+        p->unk204 = p->unk2CC;
     }
 }
 
@@ -3174,137 +3175,137 @@ void func_09D24570_em54(char *p) {
 
 /* ---- unit_09D24640 ---- */
 /* func_09D24640_em54: turns towards the target until it is near or the timer ends. */
-void func_09D24640_em54(char *o) {
-    char *p = o + 0x790;
+void func_09D24640_em54(UnkObj_A *o) {
+    char *p = o->unk790;
     f32 d;
 
-    switch (*(u8 *)(o + 0x1D5)) {
+    switch (o->unk1D5) {
     case 0:
-        *(u8 *)(o + 0x1D5) += 1;
-        *(u8 *)(o + 0x280) = 2;
-        *(u32 *)(o + 0x410) &= ~2;
+        o->unk1D5 += 1;
+        o->unk280 = 2;
+        o->unk410 &= ~2;
         *(s32 *)(p + 0x34) = 0x100;
-        func_09AC5228(o, 0xB, 0, 0);
+        func_09AC5228((char *)o, 0xB, 0, 0);
         *(u8 *)(p + 0x49) = 0;
         break;
     case 1:
-        func_09AD9B50(o, *(u16 *)(p + 0x34), 1);
-        *(s32 *)(p + 0x24) = *(s32 *)(o + 0x1F4);
+        func_09AD9B50((char *)o, *(u16 *)(p + 0x34), 1);
+        *(s32 *)(p + 0x24) = o->unk1F4;
         *(s32 *)(p + 0x28) = 0;
         *(s32 *)(p + 0x20) = 0;
-        func_09AC8CF8(o, p + 0x20);
-        d = dist_xz((Vec *)(o + 0x200), (Vec *)(o + 0x5D0));
-        if (--*(s32 *)(o + 0x414) <= 0 || d <= 10.0f * *(f32 *)(o + 0x248)) {
-            *(u8 *)(o + 0x1D5) += 1;
-            func_08865E40(o);
+        func_09AC8CF8((char *)o, p + 0x20);
+        d = dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0);
+        if (--o->unk414 <= 0 || d <= 10.0f * o->unk248) {
+            o->unk1D5 += 1;
+            func_08865E40((char *)o);
             func_09D21200_em54(o, 0);
         }
         break;
     }
-    if (*(f32 *)(o + 0x204) < *(f32 *)(o + 0x2CC)) {
-        *(f32 *)(o + 0x204) = *(f32 *)(o + 0x2CC);
+    if (o->unk204 < o->unk2CC) {
+        o->unk204 = o->unk2CC;
     }
 }
 
 /* ---- unit_09D247A0 ---- */
 /* func_09D247A0_em54 (em54.ovl, ULES01213) */
-extern void func_09ACF980(char *, char *, f32, f32);
+extern void func_09ACF980(UnkObj_A *, char *, f32, f32);
 static inline f32 vec_dist_09D247A0(Vec *a, Vec *b) {
     f32 r;
     dist3(b, a, &r);
     return r;
 }
 
-void func_09D247A0_em54(char *p) {
-    char *s = p + 0x790;
+void func_09D247A0_em54(UnkObj_A *p) {
+    char *s = p->unk790;
     f32 d;
 
-    switch (*(u8 *)(p + 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) += 1;
-        *(u8 *)(p + 0x280) = 2;
-        *(s32 *)(p + 0x410) &= ~2;
+        p->unk1D5 += 1;
+        p->unk280 = 2;
+        p->unk410 &= ~2;
         *(s32 *)(s + 0x34) = 0x100;
-        func_09AC5228(p, 0xB, 0, 0);
+        func_09AC5228((char *)p, 0xB, 0, 0);
         *(u8 *)(s + 0x49) = 0;
         break;
     case 1:
-        *(s32 *)(s + 0x24) = func_09AC8AF0(p, (char *)((Vec *)(p + 0x200)), (char *)((Vec *)(p + 0x5D0)));
+        *(s32 *)(s + 0x24) = func_09AC8AF0((char *)p, (char *)((Vec *)&p->unk200), (char *)((Vec *)&p->unk5D0));
         *(s32 *)(s + 0x28) = 0;
         func_09ACF980(p, s + 0x20, 0.0f, 0.0f);
-        func_09AC8CF8(p, s + 0x20);
-        d = vec_dist_09D247A0((Vec *)(p + 0x200), (Vec *)(p + 0x5D0));
-        if (--*(s32 *)(p + 0x414) <= 0 || d <= 10.0f * *(f32 *)(p + 0x248)) {
-            *(u8 *)(p + 0x1D5) += 1;
-            func_08865E40(p);
+        func_09AC8CF8((char *)p, s + 0x20);
+        d = vec_dist_09D247A0((Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        if (--p->unk414 <= 0 || d <= 10.0f * p->unk248) {
+            p->unk1D5 += 1;
+            func_08865E40((char *)p);
             func_09D21200_em54(p, 0);
         }
         break;
     }
-    if (*(f32 *)(p + 0x204) < *(f32 *)(p + 0x2CC)) {
-        *(f32 *)(p + 0x204) = *(f32 *)(p + 0x2CC);
+    if (p->unk204 < p->unk2CC) {
+        p->unk204 = p->unk2CC;
     }
 }
 
 /* ---- unit_09D248F8 ---- */
 /* func_09D248F8_em54: state machine on the byte at +0x1D5 (states 0 and 1). */
-void func_09D248F8_em54(char *p) {
-    char *q = p + 0x790;
-    u8 st = *(u8 *)(p + 0x1D5);
+void func_09D248F8_em54(UnkObj_A *p) {
+    char *q = p->unk790;
+    u8 st = p->unk1D5;
 
     switch (st) {
     case 0:
-        *(u8 *)(p + 0x1D5) = st + 1;
-        *(u8 *)(p + 0x280) = 2;
-        func_09AC5228(p, 0x12, 0, 0);
-        *(s32 *)(p + 0x410) &= ~2;
+        p->unk1D5 = st + 1;
+        p->unk280 = 2;
+        func_09AC5228((char *)p, 0x12, 0, 0);
+        p->unk410 &= ~2;
         *(u8 *)(q + 0x49) = 0;
         break;
     case 1:
-        if (func_08864408(p + 0x80, 0, 6.0f) != 0) {
-            if (func_08864408(p + 0x80, 0, 54.0f) == 0) {
-                *(s32 *)(p + 0x1F4) -= 0x555;
+        if (func_08864408(p->unk80, 0, 6.0f) != 0) {
+            if (func_08864408(p->unk80, 0, 54.0f) == 0) {
+                p->unk1F4 -= 0x555;
             }
         }
-        if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
-            *(u8 *)(p + 0x1D5) += 1;
+        if ((s32)((p->unkBC & 1) != 0) == 0) {
+            p->unk1D5 += 1;
             func_09D21200_em54(p, 2);
         }
         break;
     }
-    if (*(f32 *)(p + 0x204) < *(f32 *)(p + 0x2CC)) {
-        *(f32 *)(p + 0x204) = *(f32 *)(p + 0x2CC);
+    if (p->unk204 < p->unk2CC) {
+        p->unk204 = p->unk2CC;
     }
 }
 
 /* ---- unit_09D24A08 ---- */
 /* func_09D24A08_em54: turns towards the target until it faces it or the timer ends. */
-void func_09D24A08_em54(char *p) {
-    char *s = p + 0x790;
+void func_09D24A08_em54(UnkObj_A *p) {
+    char *s = p->unk790;
     s32 r;
 
-    switch (*(u8 *)(p + 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) += 1;
-        *(s32 *)(p + 0x410) &= ~2;
-        *(u8 *)(p + 0x280) = 2;
-        func_09AC5228(p, 0xB, 0, 0);
+        p->unk1D5 += 1;
+        p->unk410 &= ~2;
+        p->unk280 = 2;
+        func_09AC5228((char *)p, 0xB, 0, 0);
         *(s32 *)(s + 0x34) = 0x180;
-        *(u16 *)(p + 0x76A) = func_09AC8AF0(p, p + 0x200, p + 0x5D0);
-        *(u16 *)(p + 0x76A) = *(u16 *)(p + 0x76A) - *(s32 *)(p + 0x1F4);
+        p->unk76A = func_09AC8AF0((char *)p, (char *)&p->unk200, (char *)&p->unk5D0);
+        p->unk76A = p->unk76A - p->unk1F4;
         *(u8 *)(s + 0x49) = 0;
-        *(s32 *)(p + 0x414) = 0x96;
+        p->unk414 = 0x96;
         break;
     case 1:
-        r = func_09AD9B50(p, *(u16 *)(s + 0x34), 1);
-        if (--*(s32 *)(p + 0x414) <= 0 || r != 0) {
-            *(u8 *)(p + 0x1D5) += 1;
+        r = func_09AD9B50((char *)p, *(u16 *)(s + 0x34), 1);
+        if (--p->unk414 <= 0 || r != 0) {
+            p->unk1D5 += 1;
             func_09D21200_em54(p, 0);
         }
         break;
     }
-    if (*(f32 *)(p + 0x204) < *(f32 *)(p + 0x2CC)) {
-        *(f32 *)(p + 0x204) = *(f32 *)(p + 0x2CC);
+    if (p->unk204 < p->unk2CC) {
+        p->unk204 = p->unk2CC;
     }
 }
 
@@ -3615,91 +3616,91 @@ struct Obj_09D25068 {
 
 extern char D_09CDEF40[];
 extern UnkRec1D0_A D_09BB89B0[];
-extern Vec *func_09AD1D08(char *p, s32 id);
-extern "C" void func_09D25068_em54(char *p) {
+extern Vec *func_09AD1D08(UnkObj_A *p, s32 id);
+extern "C" void func_09D25068_em54(UnkObj_A *p) {
     char *s;
     char *e;
 
-    s = p + 0x790;
-    e = D_09CDEF40 + *(u16 *)(p + 0x29A) * 32;
+    s = p->unk790;
+    e = D_09CDEF40 + p->unk29A * 32;
     Vec *v;
 
-    switch (*(u8 *)(p + 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) += 1;
-        *(u8 *)(p + 0x280) = 2;
-        *(s32 *)(p + 0x410) &= ~2;
+        p->unk1D5 += 1;
+        p->unk280 = 2;
+        p->unk410 &= ~2;
         *(s32 *)(s + 0x34) = 0x100;
-        func_09AC5228(p, 0xC, 0, 0);
-        func_08865E40(p);
-        *(f32 *)(p + 0x248) = 80.0f;
-        *(f32 *)(p + 0x5D4) = *(f32 *)(e + 0x18);
-        v = func_09AD1D08(p, *(s32 *)D_09BB89B0[*(u8 *)(p + 0x1E8)].unk158);
+        func_09AC5228((char *)p, 0xC, 0, 0);
+        func_08865E40((char *)p);
+        p->unk248 = 80.0f;
+        p->unk5D4 = *(f32 *)(e + 0x18);
+        v = func_09AD1D08(p, *(s32 *)D_09BB89B0[p->unk1E8].unk158);
         if (v == 0) {
-            *(f32 *)(p + 0x5D0) = *(f32 *)(e + 0x10) / 2.0f;
-            *(f32 *)(p + 0x5D8) = *(f32 *)(e + 0x14) / 2.0f;
+            p->unk5D0 = *(f32 *)(e + 0x10) / 2.0f;
+            p->unk5D8 = *(f32 *)(e + 0x14) / 2.0f;
         } else {
-            *(f32 *)(p + 0x5D0) = v->x;
-            *(f32 *)(p + 0x5D8) = v->z;
+            p->unk5D0 = v->x;
+            p->unk5D8 = v->z;
         }
-        *(u16 *)(p + 0x76A) = func_09AC8AF0(p, (char *)((Vec *)(p + 0x200)), (char *)((Vec *)(p + 0x5D0)));
-        *(s32 *)(p + 0x1F4) = *(u16 *)(p + 0x76A);
+        p->unk76A = func_09AC8AF0((char *)p, (char *)((Vec *)&p->unk200), (char *)((Vec *)&p->unk5D0));
+        p->unk1F4 = p->unk76A;
         *(u8 *)(s + 0x49) = 1;
-        *(s32 *)(p + 0x414) = 900;
+        p->unk414 = 900;
         break;
     case 1:
-        *(u16 *)(p + 0x76A) = func_09AC8AF0(p, (char *)((Vec *)(p + 0x200)), (char *)((Vec *)(p + 0x5D0)));
-        *(u16 *)(p + 0x76A) = *(u16 *)(p + 0x76A) - *(s32 *)(p + 0x1F4);
-        func_09AD8880(p, 0xE5, D_09D3A758_em54);
-        *(s32 *)(s + 0x20) = *(s32 *)(p + 0x1F0);
-        *(s32 *)(s + 0x24) = *(s32 *)(p + 0x1F4);
+        p->unk76A = func_09AC8AF0((char *)p, (char *)((Vec *)&p->unk200), (char *)((Vec *)&p->unk5D0));
+        p->unk76A = p->unk76A - p->unk1F4;
+        func_09AD8880((char *)p, 0xE5, D_09D3A758_em54);
+        *(s32 *)(s + 0x20) = p->unk1F0;
+        *(s32 *)(s + 0x24) = p->unk1F4;
         *(s32 *)(s + 0x28) = 0;
-        func_09AC8CF8(p, s + 0x20);
-        if (dist_xz((Vec *)(p + 0x200), (Vec *)(p + 0x5D0)) <= 1000.0f ||
-            --*(s32 *)(p + 0x414) <= 0) {
-            *(u8 *)(p + 0x1D5) += 1;
-            *(s32 *)(p + 0x414) = 900;
-            func_09ACFC00(p, (Vec *)(p + 0x5D0));
+        func_09AC8CF8((char *)p, s + 0x20);
+        if (dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0) <= 1000.0f ||
+            --p->unk414 <= 0) {
+            p->unk1D5 += 1;
+            p->unk414 = 900;
+            func_09ACFC00((char *)p, (Vec *)&p->unk5D0);
         }
         break;
     case 2:
-        *(u16 *)(p + 0x76A) = func_09AC8AF0(p, (char *)((Vec *)(p + 0x200)), (char *)((Vec *)(p + 0x5D0)));
-        *(u16 *)(p + 0x76A) = *(u16 *)(p + 0x76A) - *(s32 *)(p + 0x1F4);
-        func_09AD8880(p, 0xE1, D_09D3A758_em54);
-        *(s32 *)(s + 0x20) = *(s32 *)(p + 0x1F0);
-        *(s32 *)(s + 0x24) = *(s32 *)(p + 0x1F4);
+        p->unk76A = func_09AC8AF0((char *)p, (char *)((Vec *)&p->unk200), (char *)((Vec *)&p->unk5D0));
+        p->unk76A = p->unk76A - p->unk1F4;
+        func_09AD8880((char *)p, 0xE1, D_09D3A758_em54);
+        *(s32 *)(s + 0x20) = p->unk1F0;
+        *(s32 *)(s + 0x24) = p->unk1F4;
         *(s32 *)(s + 0x28) = 0;
-        func_09AC8CF8(p, s + 0x20);
-        if ((u8)func_09C40040(*(u16 *)(p + 0x29A), (Vec *)(p + 0x200)) == 0 ||
-            --*(s32 *)(p + 0x414) <= 0) {
-            *(u8 *)(p + 0x1D5) += 1;
+        func_09AC8CF8((char *)p, s + 0x20);
+        if ((u8)func_09C40040(p->unk29A, (Vec *)&p->unk200) == 0 ||
+            --p->unk414 <= 0) {
+            p->unk1D5 += 1;
         }
         break;
     case 3:
-        *(u8 *)(p + 0x1D5) += 1;
-        *(s32 *)(p + 0x414) = 600;
-        func_09ACFE38(p);
-        if (*(u16 *)(p + 0x2E0) == *(u16 *)(p + 0x540) || *(u16 *)(p + 0x540) == 0xFFFF) {
-            func_08844390(D_089CBBEC, p);
+        p->unk1D5 += 1;
+        p->unk414 = 600;
+        func_09ACFE38((char *)p);
+        if (p->unk2E0 == p->unk540 || p->unk540 == 0xFFFF) {
+            func_08844390(D_089CBBEC, (char *)p);
             ((Obj_09D25068 *)p)->v88(2, 9, 1);
         } else {
-            if (*(u8 *)(p + 0x6DB) != 0) {
-                *(u16 *)(p + 0x504) = *(u16 *)(p + 0x2E0) = *(u16 *)(p + 0x540);
-                *(u16 *)(p + 0x506) = 3;
-                func_09AB9070(p, (Vec *)(p + 0x5D0));
+            if (p->unk6DB != 0) {
+                *(u16 *)((char *)p + 0x504) = p->unk2E0 = p->unk540;
+                p->unk506 = 3;
+                func_09AB9070((char *)p, (Vec *)&p->unk5D0);
             }
             ((Obj_09D25068 *)p)->v88(2, 0xA, 1);
-            func_08844390(D_089CBBEC, p);
+            func_08844390(D_089CBBEC, (char *)p);
         }
         break;
     case 4:
-        if (*(u8 *)(p + 0x6DB) != 0) {
-            *(u8 *)(p + 0x1D5) = 3;
+        if (p->unk6DB != 0) {
+            p->unk1D5 = 3;
         }
         break;
     }
-    if (*(f32 *)(p + 0x204) < *(f32 *)(p + 0x2CC)) {
-        *(f32 *)(p + 0x204) = *(f32 *)(p + 0x2CC);
+    if (p->unk204 < p->unk2CC) {
+        p->unk204 = p->unk2CC;
     }
 }
 
@@ -3708,55 +3709,55 @@ extern "C" void func_09D25068_em54(char *p) {
  * (states 0 to 3); C++ for the virtual call at vtable +0x88. */
 /* Placeholder class; only the virtual method at vtable +0x88 is used. */
 extern char D_09D3A7B8_em54[];
-extern "C" void func_09D25430_em54(char *p) {
-    char *s = p + 0x790;
+extern "C" void func_09D25430_em54(UnkObj_A *p) {
+    char *s = p->unk790;
 
-    switch (*(u8 *)(p + 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) += 1;
-        *(s32 *)(p + 0x410) &= ~2;
-        *(u8 *)(p + 0x280) = 2;
-        if (*(u16 *)(p + 0x324) != 0x3F5) {
-            func_09AC5228(p, 0xD, 0, 0);
-            func_09D208F0_em54(p, 1);
+        p->unk1D5 += 1;
+        p->unk410 &= ~2;
+        p->unk280 = 2;
+        if (p->unk324 != 0x3F5) {
+            func_09AC5228((char *)p, 0xD, 0, 0);
+            func_09D208F0_em54((char *)p, 1);
         } else {
-            *(u8 *)(p + 0x1D5) += 1;
+            p->unk1D5 += 1;
         }
         *(u8 *)(s + 0x49) = 1;
         break;
     case 1:
-        func_09D20B80_em54(p);
-        if ((bool)(*(u16 *)(p + 0xBC) & 1) == 0) {
-            *(u8 *)(p + 0x1D5) += 1;
-            *(s32 *)(p + 0x240) = 0;
-            *(s32 *)(p + 0x244) = 0;
+        func_09D20B80_em54((char *)p);
+        if ((bool)(p->unkBC & 1) == 0) {
+            p->unk1D5 += 1;
+            *(s32 *)((char *)p + 0x240) = 0;
+            *(s32 *)((char *)p + 0x244) = 0;
             func_08865E64(p);
-            *(f32 *)(p + 0x248) = 80.0f;
-            func_09AC5228(p, 0xC, 0, 0);
+            p->unk248 = 80.0f;
+            func_09AC5228((char *)p, 0xC, 0, 0);
         }
         break;
     case 2:
-        if (dist_xz((Vec *)(p + 0x200), (Vec *)(p + 0x5D0)) <= 1000.0f ||
-            --*(s32 *)(p + 0x414) <= 0) {
-            *(u8 *)(p + 0x1D5) += 1;
+        if (dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0) <= 1000.0f ||
+            --p->unk414 <= 0) {
+            p->unk1D5 += 1;
             ((Obj_09D25068 *)p)->v88(2, 0xC, 1);
         }
-        *(u16 *)(p + 0x76A) = func_09AC8AF0(p, (char *)((Vec *)(p + 0x200)), (char *)((Vec *)(p + 0x5D0)));
-        *(u16 *)(p + 0x76A) = *(u16 *)(p + 0x76A) - *(s32 *)(p + 0x1F4);
-        func_09AD8880(p, 0x121, D_09D3A7B8_em54);
-        *(s32 *)(s + 0x20) = *(s32 *)(p + 0x1F0);
-        *(s32 *)(s + 0x24) = *(s32 *)(p + 0x1F4);
+        p->unk76A = func_09AC8AF0((char *)p, (char *)((Vec *)&p->unk200), (char *)((Vec *)&p->unk5D0));
+        p->unk76A = p->unk76A - p->unk1F4;
+        func_09AD8880((char *)p, 0x121, D_09D3A7B8_em54);
+        *(s32 *)(s + 0x20) = p->unk1F0;
+        *(s32 *)(s + 0x24) = p->unk1F4;
         *(s32 *)(s + 0x28) = 0;
-        func_09AC8CF8(p, s + 0x20);
+        func_09AC8CF8((char *)p, s + 0x20);
         break;
     case 3:
-        if (*(u8 *)(p + 0x6DB) != 0) {
+        if (p->unk6DB != 0) {
             ((Obj_09D25068 *)p)->v88(2, 0xC, 1);
         }
         break;
     }
-    if (*(f32 *)(p + 0x204) < *(f32 *)(p + 0x2CC)) {
-        *(f32 *)(p + 0x204) = *(f32 *)(p + 0x2CC);
+    if (p->unk204 < p->unk2CC) {
+        p->unk204 = p->unk2CC;
     }
 }
 
@@ -3764,44 +3765,44 @@ extern "C" void func_09D25430_em54(char *p) {
 
 /* ---- unit_09D25688 ---- */
 /* func_09D25688_em54 (em54.ovl, ULES01213): byte state machine at +0x1D5 (states 0 and 1). */
-void func_09D25688_em54(char *p) {
-    char *s = p + 0x790;
+void func_09D25688_em54(UnkObj_A *p) {
+    char *s = p->unk790;
 
-    switch (*(u8 *)(p + 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) += 1;
-        *(u8 *)(p + 0x280) = 2;
-        *(s32 *)(p + 0x410) &= ~2;
-        func_09AC5228(p, 0xE, 0, 0);
+        p->unk1D5 += 1;
+        p->unk280 = 2;
+        p->unk410 &= ~2;
+        func_09AC5228((char *)p, 0xE, 0, 0);
         *(u8 *)(s + 0x49) = 1;
-        func_09D208F0_em54(p, 2);
+        func_09D208F0_em54((char *)p, 2);
         break;
     case 1:
-        func_09D20B80_em54(p);
-        if (*(s32 *)(p + 0x1F0) != 0) {
-            if (*(s32 *)(p + 0x1F0) < 0x8000) {
-                *(s32 *)(p + 0x1F0) -= *(s32 *)(s + 0x30);
+        func_09D20B80_em54((char *)p);
+        if (p->unk1F0 != 0) {
+            if (p->unk1F0 < 0x8000) {
+                p->unk1F0 -= *(s32 *)(s + 0x30);
             } else {
-                *(s32 *)(p + 0x1F0) += *(s32 *)(s + 0x30);
+                p->unk1F0 += *(s32 *)(s + 0x30);
             }
-            *(s32 *)(p + 0x1F0) = *(u16 *)(p + 0x1F0);
+            p->unk1F0 = *(u16 *)((char *)p + 0x1F0);
         }
-        if (*(s32 *)(p + 0x1F8) != 0) {
-            if (*(s32 *)(p + 0x1F8) < 0x8000) {
-                *(s32 *)(p + 0x1F8) -= *(s32 *)(s + 0x38);
+        if (p->unk1F8 != 0) {
+            if (p->unk1F8 < 0x8000) {
+                p->unk1F8 -= *(s32 *)(s + 0x38);
             } else {
-                *(s32 *)(p + 0x1F8) += *(s32 *)(s + 0x38);
+                p->unk1F8 += *(s32 *)(s + 0x38);
             }
-            *(s32 *)(p + 0x1F8) = *(u16 *)(p + 0x1F8);
+            p->unk1F8 = *(u16 *)((char *)p + 0x1F8);
         }
-        if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
-            *(u8 *)(p + 0x1D5) += 1;
+        if ((s32)((p->unkBC & 1) != 0) == 0) {
+            p->unk1D5 += 1;
             func_09D21200_em54(p, 0);
         }
         break;
     }
-    if (*(f32 *)(p + 0x204) < *(f32 *)(p + 0x2CC)) {
-        *(f32 *)(p + 0x204) = *(f32 *)(p + 0x2CC);
+    if (p->unk204 < p->unk2CC) {
+        p->unk204 = p->unk2CC;
     }
 }
 
@@ -3809,56 +3810,56 @@ void func_09D25688_em54(char *p) {
 
 /* ---- unit_09D257E0 ---- */
 /* func_09D257E0_em54 (em54.ovl, ULES01213) */
-void func_09D257E0_em54(char *o) {
-    char *p = o + 0x790;
-    u8 st = *(u8 *)(o + 0x1D5);
+void func_09D257E0_em54(UnkObj_A *o) {
+    char *p = o->unk790;
+    u8 st = o->unk1D5;
 
     switch (st) {
     case 0:
-        *(u8 *)(o + 0x280) = 2;
-        func_09AC5228(o, 0xC, 0, 0);
-        *(u8 *)(o + 0x1D5) += 1;
-        *(u8 *)(o + 0x1D7) = 0;
-        *(u32 *)(o + 0x410) &= ~2;
-        *(s32 *)(o + 0x240) = 0;
-        *(s32 *)(o + 0x244) = 0;
+        o->unk280 = 2;
+        func_09AC5228((char *)o, 0xC, 0, 0);
+        o->unk1D5 += 1;
+        o->unk1D7 = 0;
+        o->unk410 &= ~2;
+        *(s32 *)((char *)o + 0x240) = 0;
+        *(s32 *)((char *)o + 0x244) = 0;
         func_08865E64(o);
-        if (*(f32 *)(o + 0x248) <= 80.0f) {
-            *(f32 *)(o + 0x248) = 80.0f;
+        if (o->unk248 <= 80.0f) {
+            o->unk248 = 80.0f;
         }
         *(u8 *)(p + 0x49) = 1;
         break;
     case 1:
-        if (*(u8 *)(o + 0x1D7) == 0) {
-            if ((s32)((*(u16 *)(o + 0xBC) & 1) != 0) == 0) {
-                *(u8 *)(o + 0x1D7) += 1;
-                func_09AC5228(o, 0xE, 0, 0);
+        if (o->unk1D7 == 0) {
+            if ((s32)((o->unkBC & 1) != 0) == 0) {
+                o->unk1D7 += 1;
+                func_09AC5228((char *)o, 0xE, 0, 0);
             }
         }
-        if (dist_xz((Vec *)(o + 0x200), (Vec *)(o + 0x5D0)) <= 3000.0f ||
-            --*(s32 *)(o + 0x414) <= 0) {
+        if (dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0) <= 3000.0f ||
+            --o->unk414 <= 0) {
             if (--*(u8 *)(p + 0x43) <= 0) {
                 func_09D21200_em54(o, 1);
             } else {
-                *(u16 *)(o + 0x50E) += 1;
-                *(u16 *)(o + 0x50E) &= 3;
-                func_09AB9070(o, (Vec *)(o + 0x5D0));
-                *(s32 *)(o + 0x414) =
-                    (s32)(1.5f * dist_xz((Vec *)(o + 0x200), (Vec *)(o + 0x5D0)) / 50.0f);
+                o->unk50E += 1;
+                o->unk50E &= 3;
+                func_09AB9070((char *)o, (Vec *)&o->unk5D0);
+                o->unk414 =
+                    (s32)(1.5f * dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0) / 50.0f);
                 func_09AC8630(o, 2, 0xD);
             }
         }
-        *(u16 *)(o + 0x76A) = func_09AC8AF0(o, o + 0x200, o + 0x5D0);
-        *(u16 *)(o + 0x76A) = *(u16 *)(o + 0x76A) - *(s32 *)(o + 0x1F4);
-        func_09AD8880(o, 0xE1, D_09D3A758_em54);
-        *(s32 *)(p + 0x20) = *(s32 *)(o + 0x1F0);
-        *(s32 *)(p + 0x24) = *(s32 *)(o + 0x1F4);
+        o->unk76A = func_09AC8AF0((char *)o, (char *)&o->unk200, (char *)&o->unk5D0);
+        o->unk76A = o->unk76A - o->unk1F4;
+        func_09AD8880((char *)o, 0xE1, D_09D3A758_em54);
+        *(s32 *)(p + 0x20) = o->unk1F0;
+        *(s32 *)(p + 0x24) = o->unk1F4;
         *(s32 *)(p + 0x28) = 0;
-        func_09AC8CF8(o, p + 0x20);
+        func_09AC8CF8((char *)o, p + 0x20);
         break;
     }
-    if (*(f32 *)(o + 0x204) < *(f32 *)(o + 0x2CC)) {
-        *(f32 *)(o + 0x204) = *(f32 *)(o + 0x2CC);
+    if (o->unk204 < o->unk2CC) {
+        o->unk204 = o->unk2CC;
     }
 }
 
@@ -3898,70 +3899,70 @@ static inline u16 conv_id(u16 id) {
     return base_id(id);
 }
 
-extern "C" void func_09D25A88_em54(char *p, s32 mode) {
-    char *s = p + 0x790;
+extern "C" void func_09D25A88_em54(UnkObj_A *p, s32 mode) {
+    char *s = p->unk790;
     s32 done = 0;
 
-    switch (*(u8 *)(p + 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) += 1;
-        *(s32 *)(p + 0x410) &= ~2;
-        *(u8 *)(p + 0x280) = 2;
+        p->unk1D5 += 1;
+        p->unk410 &= ~2;
+        p->unk280 = 2;
         *(s32 *)(s + 0x34) = 0x100;
-        func_09AC5228(p, 0xB, 0, 0);
+        func_09AC5228((char *)p, 0xB, 0, 0);
         *(u8 *)(s + 0x49) = 0;
-        func_08865E40(p);
-        *(f32 *)(p + 0x244) = 10.0f;
+        func_08865E40((char *)p);
+        p->unk244 = 10.0f;
         break;
     case 1:
-        func_09AC8CF8(p, p + 0x1F0);
-        if (*(f32 *)(p + 0x204) > 500.0f + *(f32 *)(p + 0x2CC)) {
-            if (*(f32 *)(p + 0x244) < 100.0f) {
-                *(f32 *)(p + 0x244) += 0.75f;
+        func_09AC8CF8((char *)p, (char *)&p->unk1F0);
+        if (p->unk204 > 500.0f + p->unk2CC) {
+            if (p->unk244 < 100.0f) {
+                p->unk244 += 0.75f;
             }
         }
         switch (mode) {
         case 0:
-            if (*(f32 *)(p + 0x204) >= D_09BCC5A8[*(u16 *)(p + 0x29A)]) {
+            if (p->unk204 >= D_09BCC5A8[p->unk29A]) {
                 done = 1;
             }
             break;
         case 1:
-            switch (conv_id(*(u16 *)(p + 0x29A))) {
+            switch (conv_id(p->unk29A)) {
             case 0xB0:
-                if (*(f32 *)(p + 0x204) >= 2200.0f) {
+                if (p->unk204 >= 2200.0f) {
                     done = 1;
                 }
                 break;
             case 0x5E:
             default:
             case 0x61:
-                if (*(f32 *)(p + 0x204) >= 4500.0f) {
+                if (p->unk204 >= 4500.0f) {
                     done = 1;
                 }
                 break;
             }
             break;
         case 2:
-            if (*(f32 *)(p + 0x204) >= *(f32 *)(p + 0x5D4)) {
+            if (p->unk204 >= p->unk5D4) {
                 done = 1;
             }
             break;
         }
         if (done != 0) {
-            *(u8 *)(p + 0x1D5) += 1;
-            func_08865E40(p);
+            p->unk1D5 += 1;
+            func_08865E40((char *)p);
         }
         break;
     case 2:
-        if ((bool)(*(u16 *)(p + 0xBC) & 1) == 0) {
-            *(u8 *)(p + 0x1D5) += 1;
+        if ((bool)(p->unkBC & 1) == 0) {
+            p->unk1D5 += 1;
             func_09D21200_em54(p, 0);
         }
         break;
     }
-    if (*(f32 *)(p + 0x204) < *(f32 *)(p + 0x2CC)) {
-        *(f32 *)(p + 0x204) = *(f32 *)(p + 0x2CC);
+    if (p->unk204 < p->unk2CC) {
+        p->unk204 = p->unk2CC;
     }
 }
 
@@ -4021,27 +4022,27 @@ void func_09D25E58_em54(Obj_09D23FC8 *o) {
 
 /* ---- unit_09D25F40 ---- */
 /* func_09D25F40_em54 (em54.ovl, ULES01213): byte state machine at +0x1D5 (states 0 and 1). */
-void func_09D25F40_em54(char *p) {
-    switch (*(u8 *)(p + 0x1D5)) {
+void func_09D25F40_em54(UnkObj_A *p) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) += 1;
-        *(u8 *)(p + 0x280) = 0;
-        *(s32 *)(p + 0x410) &= ~2;
-        func_09AC5228(p, 0x2E, 0, 0);
+        p->unk1D5 += 1;
+        p->unk280 = 0;
+        p->unk410 &= ~2;
+        func_09AC5228((char *)p, 0x2E, 0, 0);
         break;
     case 1:
-        if (*(u8 *)(p + 0x1E8) == 0x36 || *(u8 *)(p + 0x1E8) == 0x3C) {
-            if (func_08864348(p + 0x80, 0, 74.0f)) {
+        if (p->unk1E8 == 0x36 || p->unk1E8 == 0x3C) {
+            if (func_08864348(p->unk80, 0, 74.0f)) {
                 func_09C9BF10(p, 0xA, 0, 0, 1.0f);
-                func_09D2E2E0_em54(p, 0x1B);
+                func_09D2E2E0_em54((char *)p, 0x1B);
             }
-            if (func_08864348(p + 0x80, 0, 78.0f)) {
-                func_09D213D0_em54(p, 0x25, 0, 0, 0, 0);
+            if (func_08864348(p->unk80, 0, 78.0f)) {
+                func_09D213D0_em54((char *)p, 0x25, 0, 0, 0, 0);
             }
         }
-        if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
-            *(u8 *)(p + 0x1D5) += 1;
-            func_09D211F8_em54(p, 0, 0);
+        if ((s32)((p->unkBC & 1) != 0) == 0) {
+            p->unk1D5 += 1;
+            func_09D211F8_em54((char *)p, 0, 0);
         }
         break;
     }

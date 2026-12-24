@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B60870_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B60870_game_task: refreshes the state copy at +0x7A6 from +0x324,
  * calls func_09B60DA8_game_task with it, then dispatches keyed effect calls
@@ -19,22 +20,22 @@ typedef struct Vec {
 } __attribute__((aligned(16))) Vec;
 
 extern u8 func_08864348(char *, s32, float);
-extern u8 func_08865BAC(char *);
-extern void func_08865F24(char *, Vec *, s16);
-extern void func_09C6F370(float, char *, s32, s32);
+extern u8 func_08865BAC(UnkObj_A *);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
+extern void func_09C6F370(float, UnkObj_A *, s32, s32);
 extern void func_09C6F5E8(Vec *, s32, f32);
-extern void func_09C8A430(float, char *, s32, s32);
-extern void func_09B60DA8_game_task(char *, s16);
+extern void func_09C8A430(float, UnkObj_A *, s32, s32);
+extern void func_09B60DA8_game_task(UnkObj_A *, s16);
 
-#define KEY(k) func_08864348(p + 0x80, 0, k)
+#define KEY(k) func_08864348(p->unk80, 0, k)
 
-void func_09B60870_game_task(char *p) {
-    char *q = p + 0x790;
+void func_09B60870_game_task(UnkObj_A *p) {
+    char *q = p->unk790;
     f32 t;
     Vec v;
 
-    if (*(u16 *)(p + 0x324) != *(s16 *)(p + 0x7A6)) {
-        *(s16 *)(q + 0x16) = *(u16 *)(p + 0x324);
+    if (p->unk324 != *(s16 *)((char *)p + 0x7A6)) {
+        *(s16 *)(q + 0x16) = p->unk324;
     }
     func_09B60DA8_game_task(p, *(s16 *)(q + 0x16));
     switch (*(s16 *)(q + 0x16)) {
@@ -59,49 +60,49 @@ void func_09B60870_game_task(char *p) {
         break;
     case 0x3FA:
     case 0x3FB:
-        if (*(u8 *)(p + 0x1E8) == 0x44) {
+        if (p->unk1E8 == 0x44) {
             if ((KEY(54.0f) || KEY(168.0f)) && func_08865BAC(p) != 0) {
                 func_08865F24(p, &v, 10);
-                v.y = *(f32 *)(p + 0x2CC);
-                func_09C6F5E8(&v, 7, 0.8f * *(f32 *)(p + 0x220));
+                v.y = p->unk2CC;
+                func_09C6F5E8(&v, 7, 0.8f * p->unk220);
             }
         }
         break;
     case 0x3FD:
-        if (*(u8 *)(p + 0x1E8) == 0x44) {
+        if (p->unk1E8 == 0x44) {
             if (KEY(34.0f) && func_08865BAC(p) != 0) {
                 func_08865F24(p, &v, 6);
-                v.y = *(f32 *)(p + 0x2CC);
-                func_09C6F5E8(&v, 4, 2.4f * *(f32 *)(p + 0x220));
+                v.y = p->unk2CC;
+                func_09C6F5E8(&v, 4, 2.4f * p->unk220);
             }
         }
         break;
     case 0x3FE:
-        if (*(u8 *)(p + 0x1E8) == 0x44) {
+        if (p->unk1E8 == 0x44) {
             if (KEY(24.0f) || KEY(94.0f) || KEY(154.0f)) {
-                func_09C8A430(0.5f * *(f32 *)(p + 0x220), p, 2, 0x2E);
+                func_09C8A430(0.5f * p->unk220, p, 2, 0x2E);
             }
             if (KEY(62.0f) || KEY(118.0f) || KEY(178.0f)) {
-                func_09C8A430(0.5f * *(f32 *)(p + 0x220), p, 3, 0x2D);
+                func_09C8A430(0.5f * p->unk220, p, 3, 0x2D);
             }
             if (KEY(234.0f) && func_08865BAC(p) != 0) {
                 func_08865F24(p, &v, 3);
-                v.y = *(f32 *)(p + 0x2CC);
-                func_09C6F5E8(&v, 7, *(f32 *)(p + 0x220));
+                v.y = p->unk2CC;
+                func_09C6F5E8(&v, 7, p->unk220);
             }
         }
         break;
     case 0x3FF:
-        if (*(u8 *)(p + 0x1E8) == 0x44) {
+        if (p->unk1E8 == 0x44) {
             if (KEY(24.0f)) {
-                func_09C8A430(0.25f * *(f32 *)(p + 0x220), p, 0xB, 0);
+                func_09C8A430(0.25f * p->unk220, p, 0xB, 0);
             }
         }
         break;
     case 0x427:
         t = 2.0f;
-        if (*(f32 *)(p + 0x4B0) != 1.0f) {
-            t *= *(f32 *)(p + 0x4B0);
+        if (p->unk4B0 != 1.0f) {
+            t *= p->unk4B0;
         }
         if (KEY(t)) {
             func_09C6F370(0.8f, p, 2, 7);

@@ -31,7 +31,7 @@ void func_09B36CE8_game_task(UnkObj_A *p, s32 mode) {
         func_09B31A10_game_task(p, 0, 0);
         return;
     }
-    *(u8 *)((char *)p + 0x613) = 1;
+    p->unk613 = 1;
     *(u16 *)((char *)p + 0x2BA) = 2;
     switch (p->unk1D5) {
     case 0:

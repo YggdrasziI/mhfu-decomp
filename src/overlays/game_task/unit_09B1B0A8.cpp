@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B1B0A8_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B1B0A8_game_task: returns at once when the byte at +0x1D5 is set;
  * when func_0886A58C(D_08A62C7C, obj) is zero, stores 2 at +0x1D4. Otherwise
@@ -57,8 +58,8 @@ extern f32 D_09BE027C_game_task[];
 extern f32 D_09BE0280_game_task[];
 extern f32 D_09BE0284_game_task[];
 
-extern s32 func_0886A58C(char *arg0, char *arg1);
-extern u16 func_09AC8AF0_game_task(char *, Vec *, Vec *);
+extern s32 func_0886A58C(char *arg0, UnkObj_A *arg1);
+extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
 }
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
@@ -106,42 +107,42 @@ static inline u16 conv_id(u16 id) {
     return base_id(id);
 }
 
-extern "C" void func_09B1B0A8_game_task(char *p) {
+extern "C" void func_09B1B0A8_game_task(UnkObj_A *p) {
     Vec b;
     u16 i;
 
-    switch (*(u8 *)(p + 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
         if (func_0886A58C(D_08A62C7C, p) != 0) {
-            switch (conv_id(*(u16 *)(p + 0x29A))) {
+            switch (conv_id(p->unk29A)) {
             case 0x22:
                 i = 0;
-                vec_set((Vec *)(p + 0x200), D_09BE0210_game_task[0], D_09BE0214_game_task[0], D_09BE0218_game_task[0], 0.0f);
-                vec_set((Vec *)(p + 0x210), D_09BE0210_game_task[i * 6], D_09BE0214_game_task[i * 6], D_09BE0218_game_task[i * 6], 0.0f);
+                vec_set((Vec *)&p->unk200, D_09BE0210_game_task[0], D_09BE0214_game_task[0], D_09BE0218_game_task[0], 0.0f);
+                vec_set((Vec *)((char *)p + 0x210), D_09BE0210_game_task[i * 6], D_09BE0214_game_task[i * 6], D_09BE0218_game_task[i * 6], 0.0f);
                 vec_set(&b, D_09BE021C_game_task[i * 6], D_09BE0220_game_task[i * 6], D_09BE0224_game_task[i * 6], 0.0f);
-                *(s32 *)(p + 0x1F4) = func_09AC8AF0_game_task(p, (Vec *)(p + 0x200), &b);
+                p->unk1F4 = func_09AC8AF0_game_task(p, (Vec *)&p->unk200, &b);
                 break;
             case 0x26:
-                i = *(u16 *)(p + 0x322) % 2;
-                vec_set((Vec *)(p + 0x200), D_09BE0240_game_task[i * 6], D_09BE0244_game_task[i * 6], D_09BE0248_game_task[i * 6], 0.0f);
-                vec_set((Vec *)(p + 0x210), D_09BE0240_game_task[i * 6], D_09BE0244_game_task[i * 6], D_09BE0248_game_task[i * 6], 0.0f);
+                i = p->unk322 % 2;
+                vec_set((Vec *)&p->unk200, D_09BE0240_game_task[i * 6], D_09BE0244_game_task[i * 6], D_09BE0248_game_task[i * 6], 0.0f);
+                vec_set((Vec *)((char *)p + 0x210), D_09BE0240_game_task[i * 6], D_09BE0244_game_task[i * 6], D_09BE0248_game_task[i * 6], 0.0f);
                 vec_set(&b, D_09BE024C_game_task[i * 6], D_09BE0250_game_task[i * 6], D_09BE0254_game_task[i * 6], 0.0f);
-                *(s32 *)(p + 0x1F4) = func_09AC8AF0_game_task(p, (Vec *)(p + 0x200), &b);
+                p->unk1F4 = func_09AC8AF0_game_task(p, (Vec *)&p->unk200, &b);
                 break;
             case 0x27:
-                i = *(u16 *)(p + 0x322) % 4;
-                vec_set((Vec *)(p + 0x200), D_09BE0270_game_task[i * 6], D_09BE0274_game_task[i * 6], D_09BE0278_game_task[i * 6], 0.0f);
-                vec_set((Vec *)(p + 0x210), D_09BE0270_game_task[i * 6], D_09BE0274_game_task[i * 6], D_09BE0278_game_task[i * 6], 0.0f);
+                i = p->unk322 % 4;
+                vec_set((Vec *)&p->unk200, D_09BE0270_game_task[i * 6], D_09BE0274_game_task[i * 6], D_09BE0278_game_task[i * 6], 0.0f);
+                vec_set((Vec *)((char *)p + 0x210), D_09BE0270_game_task[i * 6], D_09BE0274_game_task[i * 6], D_09BE0278_game_task[i * 6], 0.0f);
                 vec_set(&b, D_09BE027C_game_task[i * 6], D_09BE0280_game_task[i * 6], D_09BE0284_game_task[i * 6], 0.0f);
-                *(s32 *)(p + 0x1F4) = func_09AC8AF0_game_task(p, (Vec *)(p + 0x200), &b);
+                p->unk1F4 = func_09AC8AF0_game_task(p, (Vec *)&p->unk200, &b);
                 break;
             case 0x75:
-                *(f32 *)(p + 0x204) += 1300.0f;
-                *(u8 *)(p + 0x280) = 2;
-                *(s32 *)(p + 0x1F4) = 0;
+                p->unk204 += 1300.0f;
+                p->unk280 = 2;
+                p->unk1F4 = 0;
                 break;
             }
-            switch (conv_id(*(u16 *)(p + 0x29A))) {
+            switch (conv_id(p->unk29A)) {
             case 0x22:
                 ((Obj *)p)->vfunc_88(7, 0, 0);
                 break;
@@ -159,7 +160,7 @@ extern "C" void func_09B1B0A8_game_task(char *p) {
                 break;
             }
         } else {
-            *(u8 *)(p + 0x1D4) = 2;
+            p->unk1D4 = 2;
         }
         break;
     }

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AD4FC0_game_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_09AD4FC0_game_task (game_task.ovl, ULES01213) */
@@ -17,33 +18,33 @@ extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern char *func_088DCEBC(s32, s32);
 
-static inline u8 is_active(char *e) {
-    return (*(u32 *)(e + 4) & 1) != 0;
+static inline u8 is_active(UnkObj_A *e) {
+    return (e->unk4 & 1) != 0;
 }
 
-void func_09AD4FC0_game_task(char *self, u16 a, u16 b) {
+void func_09AD4FC0_game_task(UnkObj_A *self, u16 a, u16 b) {
     s8 i;
-    char *e;
+    UnkObj_A *e;
 
-    *(u32 *)(self + 0x638) &= ~0x80;
+    self->unk638 &= ~0x80;
     if (D_089CC438->unk422 != 0 &&
-        *(u16 *)(self + 0x29A) == D_089CC438->unk6AF0E) {
+        self->unk29A == D_089CC438->unk6AF0E) {
         return;
     }
-    if (*(u8 *)(self + 0x4B9) != 1) {
+    if (self->unk4B9 != 1) {
         return;
     }
     for (i = 0; i < 4; i++) {
-        e = func_088DCEBC(D_09A4F0C4, i);
-        if (e != 0 && *(u8 *)(e + 0x1E8) != 12 &&
-            *(u16 *)(self + 0x29A) == *(u16 *)(e + 0x29A) &&
+        e = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, i);
+        if (e != 0 && e->unk1E8 != 12 &&
+            self->unk29A == e->unk29A &&
             is_active(e)) {
             return;
         }
     }
-    if (*(u8 *)(self + 0x298) != a || *(u8 *)(self + 0x299) != b) {
-        *(u32 *)(self + 0x638) |= 0x80;
-        *(f32 *)(self + 0x200) = *(f32 *)(self + 0x210);
-        *(f32 *)(self + 0x208) = *(f32 *)(self + 0x218);
+    if (self->unk298 != a || self->unk299 != b) {
+        self->unk638 |= 0x80;
+        self->unk200 = *(f32 *)((char *)self + 0x210);
+        self->unk208 = self->unk218;
     }
 }

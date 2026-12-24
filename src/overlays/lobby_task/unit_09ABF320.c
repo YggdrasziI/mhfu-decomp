@@ -194,11 +194,11 @@ void func_09ABF320_lobby_task(UnkObj_A *o) {
 
     switch (o->unk1D5) {
     case 0:
-        *(u8 *)((char *)o + 0x482) = 1;
+        o->unk482 = 1;
         if (*(s8 *)((char *)o + 0x4EA) == 1) {
             *(s16 *)((char *)o + 0x504) = 0;
             *(s16 *)((char *)o + 0x320) = 0;
-            *(s16 *)((char *)o + 0x502) = 0;
+            o->unk502 = 0;
         } else {
             *(s16 *)((char *)o + 0x504) = 10;
             p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
@@ -207,7 +207,7 @@ void func_09ABF320_lobby_task(UnkObj_A *o) {
             pos.z = *(f32 *)(p + 0x208);
             pos.w = 0.0f;
             *(s16 *)((char *)o + 0x320) = heading(&pos, (Vec *)&o->unk200) - o->unk1F4;
-            *(s16 *)((char *)o + 0x502) = *(s16 *)((char *)o + 0x320) / 10;
+            o->unk502 = *(s16 *)((char *)o + 0x320) / 10;
         }
         switch (o->unk324) {
         case 0x293:
@@ -224,21 +224,21 @@ void func_09ABF320_lobby_task(UnkObj_A *o) {
         ++o->unk1D5;
         break;
     case 1:
-        *(u8 *)((char *)o + 0x482) = 1;
-        o->unk1F4 += *(s16 *)((char *)o + 0x502);
+        o->unk482 = 1;
+        o->unk1F4 += o->unk502;
         if (--*(s16 *)((char *)o + 0x504) <= 0) {
             ++o->unk1D5;
         }
         break;
     case 2:
-        *(u8 *)((char *)o + 0x482) = 1;
+        o->unk482 = 1;
         if (func_09A9F6B0_lobby_task(pl, o) == 1) {
             o->unk414 = 16;
             ++o->unk1D5;
         }
         break;
     case 3:
-        *(u8 *)((char *)o + 0x482) = 1;
+        o->unk482 = 1;
         if (--o->unk414 <= 0) {
             if (*(s8 *)((char *)o + 0x4EA) == 1) {
                 *(s16 *)((char *)o + 0x504) = 0;
@@ -259,8 +259,8 @@ void func_09ABF320_lobby_task(UnkObj_A *o) {
         }
         break;
     case 4:
-        *(u8 *)((char *)o + 0x482) = 1;
-        o->unk1F4 -= *(s16 *)((char *)o + 0x502);
+        o->unk482 = 1;
+        o->unk1F4 -= o->unk502;
         if (--*(s16 *)((char *)o + 0x504) <= 0) {
             path = *(Point * *)((char *)o + 0x4E0);
             if (path != 0) {

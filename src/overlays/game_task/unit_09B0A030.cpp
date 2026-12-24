@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B0A030_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B0A030_game_task: steps the byte state at +0x1D5 (three cases).
  * State 0 starts action 0x21, turns the angle at +0x1F4 by half a turn and
@@ -37,37 +38,37 @@ void func_09AC8DE0_game_task(Obj *o, char *q);
 u8 func_08864408(f32, char *, s32);
 
 void func_09B0A030_game_task(Obj *obj, char *arg) {
-    char *b = (char *)obj;
+    UnkObj_A *b = (UnkObj_A *)obj;
 
-    switch (*(u8 *)(b + 0x1D5)) {
+    switch (b->unk1D5) {
     case 0:
-        *(u8 *)(b + 0x1D5) = *(u8 *)(b + 0x1D5) + 1;
+        b->unk1D5 = b->unk1D5 + 1;
         func_09AC5228_game_task(obj, 0x21, 0, 0);
         *(s32 *)(arg + 0x30) = 0;
-        *(s32 *)(arg + 0x34) = (u16)(*(s32 *)(b + 0x1F4) + 0x8000);
+        *(s32 *)(arg + 0x34) = (u16)(b->unk1F4 + 0x8000);
         *(s32 *)(arg + 0x38) = 0;
         func_08865E40(obj);
-        *(s32 *)(b + 0x244) = 0x41BACCCD; /* 23.35f */
-        *(s32 *)(b + 0x248) = 0xC1D80000; /* -27.0f */
-        *(s32 *)(b + 0x254) = 0xC0000000; /* -2.0f */
+        *(s32 *)((char *)b + 0x244) = 0x41BACCCD; /* 23.35f */
+        *(s32 *)((char *)b + 0x248) = 0xC1D80000; /* -27.0f */
+        *(s32 *)((char *)b + 0x254) = 0xC0000000; /* -2.0f */
         func_09ABAEF0_game_task(obj);
         break;
     case 1:
-        if (func_08864408(10.0f, b + 0x80, 0)) {
-            *(u8 *)(b + 0x280) = 2;
+        if (func_08864408(10.0f, b->unk80, 0)) {
+            b->unk280 = 2;
             func_09AC8DE0_game_task(obj, arg + 0x30);
-            if (*(f32 *)(b + 0x204) <= *(f32 *)(b + 0x2CC)) {
-                *(u8 *)(b + 0x1D5) = *(u8 *)(b + 0x1D5) + 1;
-                *(u8 *)(b + 0x280) = 0;
+            if (b->unk204 <= b->unk2CC) {
+                b->unk1D5 = b->unk1D5 + 1;
+                b->unk280 = 0;
                 func_09AC5228_game_task(obj, 0x22, 0, 0);
             }
         }
         break;
     case 2:
-        if (!func_08864408(26.0f, b + 0x80, 0)) {
-            *(s32 *)(b + 0x1F4) = *(s32 *)(b + 0x1F4) - 0x555;
+        if (!func_08864408(26.0f, b->unk80, 0)) {
+            b->unk1F4 = b->unk1F4 - 0x555;
         }
-        if ((bool)(*(u16 *)(b + 0xBC) & 1) == 0) {
+        if ((bool)(b->unkBC & 1) == 0) {
             obj->vfunc_88(0, 6, 0);
         }
         break;

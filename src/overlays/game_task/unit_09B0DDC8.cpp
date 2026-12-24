@@ -4,6 +4,7 @@
  * call at vtable +0x88) and func_09B0DE58_game_task (no label in the
  * original split; owns the jump table jtbl_09C0DF98_game_task, 8 words).
  */
+#include "unk_objects.h"
 
 /* func_09B0DDC8_game_task: picks the float at +0x4B0 from the byte at
  * +0x1E8 (0x1E -> 1.1f, 0x23 and 0x10 -> 1.0f, 0xD -> 1.2f, else unchanged),
@@ -71,22 +72,22 @@ extern s32 func_0886A58C(char *arg0, char *arg1);
 extern void func_09ADA340_game_task(char *p);
 extern void func_09AC8690_game_task(char *arg0, s32 arg1, s32 arg2, u8 arg3);
 
-void func_09B0DDC8_game_task(char *p) {
-    switch (*(u8 *)(p + 0x1E8)) {
+void func_09B0DDC8_game_task(UnkObj_A *p) {
+    switch (p->unk1E8) {
     case 0xD:
-        *(s32 *)(p + 0x4B0) = 0x3F99999A;
+        *(s32 *)((char *)p + 0x4B0) = 0x3F99999A;
         break;
     case 0x10:
     case 0x23:
-        *(s32 *)(p + 0x4B0) = 0x3F800000;
+        *(s32 *)((char *)p + 0x4B0) = 0x3F800000;
         break;
     case 0x1E:
-        *(s32 *)(p + 0x4B0) = 0x3F8CCCCD;
+        *(s32 *)((char *)p + 0x4B0) = 0x3F8CCCCD;
         break;
     }
-    *(u8 *)(p + 0x280) = 0;
-    *(u32 *)(p + 0x410) &= ~2;
-    *(u8 *)(p + 0x4B5) = 1;
+    p->unk280 = 0;
+    p->unk410 &= ~2;
+    p->unk4B5 = 1;
     ((VObj *)p)->v88(0, 1, 0);
 }
 

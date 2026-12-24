@@ -19,7 +19,7 @@ void func_09D1F218_em17(UnkObj_A *p) {
     case 0:
         p->unk1D5 += 1;
         p->unk280 = 0;
-        *(u32 *)((char *)p + 0x410) &= ~2;
+        p->unk410 &= ~2;
         func_09AC5228(p, 0x6C, 0, 0);
         p->unk4B6 = 0;
         func_09AD7A08(p, (char *)&p->unk200, 0);

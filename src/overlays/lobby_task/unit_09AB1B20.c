@@ -16,7 +16,7 @@ extern void func_09C1BF90(char *);
 void func_09AB1B20_lobby_task(UnkObj_A *o) {
     switch (o->unk1D5) {
     case 0:
-        *(s32 *)((char *)o + 0x3F4) = 0;
+        o->unk3F4 = 0;
         func_08865ADC(o, 1, 0, 0);
         func_088D5C74(o, 0x648, -4, 0);
         o->unk1D5 += 1;

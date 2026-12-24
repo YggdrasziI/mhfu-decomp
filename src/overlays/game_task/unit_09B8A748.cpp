@@ -1,6 +1,7 @@
 /* unit_09B8A748: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B8A748_game_task.
  */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -183,7 +184,7 @@ static inline void set_step5(Obj *o) {
 void func_09B8A748_game_task(Obj *o) {
     f32 y;
     s16 i;
-    char *e;
+    UnkObj_A *e;
 
     o->timer++;
     vec_copy(&o->pos, &o->old);
@@ -314,12 +315,12 @@ void func_09B8A748_game_task(Obj *o) {
         case 0:
             if (o->timer == 1) {
                 for (i = 0; i < 20; i++) {
-                    e = get_entry(D_09C121B0_game_task, i);
-                    if (e != 0 && (s32)((*(s32 *)(e + 4) & 1) != 0) != 0) {
-                        o->pos.x = *(f32 *)(e + 0x200);
-                        o->pos.y = *(f32 *)(e + 0x2CC);
-                        o->pos.z = *(f32 *)(e + 0x208);
-                        o->ry = *(s32 *)(e + 0x1F4);
+                    e = (UnkObj_A *)get_entry(D_09C121B0_game_task, i);
+                    if (e != 0 && (s32)((e->unk4 & 1) != 0) != 0) {
+                        o->pos.x = e->unk200;
+                        o->pos.y = e->unk2CC;
+                        o->pos.z = e->unk208;
+                        o->ry = e->unk1F4;
                         func_09B8B288_game_task(o, 1);
                         if (IS_LOCAL(o)) {
                             func_09C6F4B8(&o->pos, 7, 3.0f);

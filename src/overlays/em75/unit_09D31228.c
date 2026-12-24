@@ -29,8 +29,8 @@ void func_09D31228_em75(UnkObj_A *p) {
     case 0:
         p->unk1D5 += 1;
         func_09AC5228(p, 1, 0, 0);
-        *(s32 *)((char *)p + 0x638) &= ~0x8000;
-        *(s32 *)((char *)p + 0x4) |= 4;
+        p->unk638 &= ~0x8000;
+        p->unk4 |= 4;
         p->unk280 = 0;
         p->unk200 = 6200.0f;
         p->unk204 = 0.0f;
@@ -42,8 +42,8 @@ void func_09D31228_em75(UnkObj_A *p) {
         if (--p->unk414 <= 0) {
             p->unk1D5 += 1;
             func_09AC5228(p, 0x2F, 0, 0);
-            *(s32 *)((char *)p + 0x638) |= 0x8000;
-            *(s32 *)((char *)p + 0x4) &= ~4;
+            p->unk638 |= 0x8000;
+            p->unk4 &= ~4;
         }
         break;
     case 2:

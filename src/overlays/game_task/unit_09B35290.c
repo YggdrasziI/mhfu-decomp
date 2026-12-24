@@ -19,7 +19,7 @@ void func_09B35290_game_task(UnkObj_A *p) {
     p->unk4B4 = 5;
     *(u16 *)((char *)p + 0x2BA) = 5;
     *(u16 *)((char *)p + 0x35E) = 5;
-    *(u8 *)((char *)p + 0x613) = 1;
+    p->unk613 = 1;
     switch (p->unk1D5) {
     case 0:
         (p->unk1D5)++;

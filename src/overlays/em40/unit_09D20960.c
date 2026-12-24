@@ -67,7 +67,7 @@ void func_09D20960_em40(UnkObj_A *o) {
     switch (st) {
     case 0:
         o->unk1D5 += 1;
-        *(u32 *)((char *)o + 0x410) &= ~2;
+        o->unk410 &= ~2;
         o->unk280 = 2;
         *(s32 *)((char *)o + 0x240) = 0;
         *(s32 *)((char *)o + 0x244) = 0;

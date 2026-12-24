@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B11A48_game_task.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef signed char s8;
@@ -46,30 +47,30 @@ struct VObj {
 
 extern "C" {
 extern char *D_08A62C7C;
-void func_08865E40(char *);
+void func_08865E40(UnkObj_A *);
 void func_08873554(char *, char *);
-void func_09AC5228_game_task(char *, s32, s32, s32);
+void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 
-void func_09B11A48_game_task(char *p) {
-    *(u8 *)(p + 0x575) = 2;
-    *(u8 *)(p + 0x276) = 2;
-    *(u16 *)(p + 0x35E) = 10;
-    *(u16 *)(p + 0x2BA) = 10;
-    *(u8 *)(p + 0x4B4) = 5;
-    switch (*(u8 *)(p + 0x1D5)) {
+void func_09B11A48_game_task(UnkObj_A *p) {
+    p->unk575 = 2;
+    p->unk276 = 2;
+    *(u16 *)((char *)p + 0x35E) = 10;
+    *(u16 *)((char *)p + 0x2BA) = 10;
+    p->unk4B4 = 5;
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x280) = 2;
-        *(u8 *)(p + 0x1D5) = *(u8 *)(p + 0x1D5) + 1;
+        p->unk280 = 2;
+        p->unk1D5 = p->unk1D5 + 1;
         func_08865E40(p);
-        *(u8 *)(p + 0x523) = 1;
-        if (*(u16 *)(p + 0x324) != 0x3E9) {
+        p->unk523 = 1;
+        if (p->unk324 != 0x3E9) {
             func_09AC5228_game_task(p, 1, 0, 0);
         }
         break;
     case 1:
-        if (*(u8 *)(p + 0x6DB) != 0) {
+        if (p->unk6DB != 0) {
             func_08873554(D_08A62C7C, D_08A62C7C + 0x4B8);
-            if ((u16)(*(u16 *)(D_08A62C7C + 0x42A) - *(u16 *)(D_08A62C7C + 0x4DE)) >= *(s8 *)(p + 0x492)) {
+            if ((u16)(*(u16 *)(D_08A62C7C + 0x42A) - *(u16 *)(D_08A62C7C + 0x4DE)) >= *(s8 *)((char *)p + 0x492)) {
                 ((VObj *)p)->vfunc_88(2, 0xF, 4);
             }
         }

@@ -68,7 +68,7 @@ void func_09A9F7E8_game_task(UnkObj_A *p, s32 arg1) {
         func_09A6F4C0_game_task(p, 0, 0, 0);
         func_09A6A498_game_task(p, -0x4B);
         func_09C557E8(p);
-        *(s32 *)((char *)p + 0x3F4) = 0;
+        p->unk3F4 = 0;
         if (arg1 == 0) {
             if (p->unk1E8 == 7) {
                 func_088D5C74(p, 0x3EF, 2, 0);
@@ -103,7 +103,7 @@ void func_09A9F7E8_game_task(UnkObj_A *p, s32 arg1) {
             p->unk208 = p->unk208 + out.z;
         }
         if ((s32)(p->unk1E6 == D_089CC438->unk28) == 1 &&
-            (s32)((*(u32 *)((char *)p + 0x410) & 8) != 0) != 0) {
+            (s32)((p->unk410 & 8) != 0) != 0) {
             switch (p->unk1E8) {
             case 4:
             case 6:

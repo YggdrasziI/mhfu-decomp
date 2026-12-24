@@ -22,7 +22,7 @@ extern void func_09B31A40_game_task(UnkObj_A *);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 
 void func_09B37128_game_task(UnkObj_A *o) {
-    *(u8 *)((char *)o + 0x613) = 1;
+    o->unk613 = 1;
     o->unk2BA = 2;
     if (func_09B31CC8_game_task(o) == 0) {
         func_09B31A10_game_task(o, 0, 0);

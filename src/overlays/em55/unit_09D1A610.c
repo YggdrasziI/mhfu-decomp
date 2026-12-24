@@ -1,4 +1,6 @@
 /* func_09D1A610_em55 (em55.ovl, ULES01213) */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -8,8 +10,8 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern u16 func_09AC8AF0(char *, char *, char *);
-extern void func_09AC8690(char *arg0, s32 arg1, s32 arg2, u8 arg3);
+extern u16 func_09AC8AF0(UnkObj_A *, char *, char *);
+extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -44,20 +46,20 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-static inline void set_dist(char *p, f32 a) {
-    if (*(u16 *)(p + 0x50A) == 0) {
-        *(u8 *)(p + 0x637) = 0;
-        *(f32 *)(p + 0x76C) = a;
+static inline void set_dist(UnkObj_A *p, f32 a) {
+    if (p->unk50A == 0) {
+        p->unk637 = 0;
+        p->unk76C = a;
         return;
     }
-    *(u8 *)(p + 0x637) = 1;
-    *(f32 *)(p + 0x76C) = dist_xz((Vec *)(p + 0x200), (Vec *)(p + 0x5D0));
+    p->unk637 = 1;
+    p->unk76C = dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0);
 }
 
-void func_09D1A610_em55(char *p, s32 a1, u8 a2) {
+void func_09D1A610_em55(UnkObj_A *p, s32 a1, u8 a2) {
     s32 d;
 
-    *(f32 *)(p + 0x4B0) = 1.0f;
+    p->unk4B0 = 1.0f;
     switch ((u16)a1) {
     case 0:
     case 2:
@@ -65,14 +67,14 @@ void func_09D1A610_em55(char *p, s32 a1, u8 a2) {
         break;
     case 1:
         set_dist(p, 500.0f);
-        d = (u16)(func_09AC8AF0(p, p + 0x200, p + 0x5D0) - *(s32 *)(p + 0x1F4));
+        d = (u16)(func_09AC8AF0(p, (char *)&p->unk200, (char *)&p->unk5D0) - p->unk1F4);
         if ((d >= 0 && d <= 0x4000) || (d >= 0xC000 && d < 0x10000)) {
             a1 = 0;
         }
         break;
     case 3:
         set_dist(p, 500.0f);
-        d = (u16)(func_09AC8AF0(p, p + 0x200, p + 0x5D0) - *(s32 *)(p + 0x1F4));
+        d = (u16)(func_09AC8AF0(p, (char *)&p->unk200, (char *)&p->unk5D0) - p->unk1F4);
         if ((d >= 0 && d <= 0x4000) || (d >= 0xC000 && d < 0x10000)) {
             a1 = 2;
         }
@@ -81,7 +83,7 @@ void func_09D1A610_em55(char *p, s32 a1, u8 a2) {
     case 5:
     case 6:
     case 7:
-        func_09AC8AF0(p, p + 0x200, p + 0x5D0);
+        func_09AC8AF0(p, (char *)&p->unk200, (char *)&p->unk5D0);
         break;
     }
     func_09AC8690(p, 1, a1, a2);

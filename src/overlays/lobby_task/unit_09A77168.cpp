@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A77168_lobby_task.
  * Owns the pointer to member at 0x09B03A40 ({0, -1, func_09A6DDD0_lobby_task}).
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -34,8 +35,8 @@ extern s32 func_08823E18(char *, s32);
 extern void func_08824B14(char *, s32);
 extern void func_0884D790(char *, s16, s32);
 extern char *func_09ADC438_lobby_task(char *, u8);
-extern void func_08865A9C(char *, s32);
-extern void func_09ABD3B8_lobby_task(char *, s32, u16);
+extern void func_08865A9C(UnkObj_A *, s32);
+extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, u16);
 extern void func_08813388(char *, s32);
 extern void func_09A6C180_lobby_task(char *);
 
@@ -50,7 +51,7 @@ static inline s32 busy(void) {
 }
 
 void func_09A77168_lobby_task(char *arg0) {
-    char *o;
+    UnkObj_A *o;
 
     func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     switch (*(s32 *)(arg0 + 0x1C)) {
@@ -75,14 +76,14 @@ void func_09A77168_lobby_task(char *arg0) {
         }
         break;
     case 3:
-        o = func_09ADC438_lobby_task(D_09B23A98_lobby_task, 0x1B);
+        o = (UnkObj_A *)func_09ADC438_lobby_task(D_09B23A98_lobby_task, 0x1B);
         if (o != 0) {
-            *(f32 *)(o + 0x200) = 10792.0f;
-            *(f32 *)(o + 0x204) = -8.0f;
-            *(f32 *)(o + 0x208) = 10266.0f;
-            *(Vec *)(o + 0x210) = *(Vec *)(o + 0x200);
-            *(s32 *)(o + 0x1F4) = 0x9556;
-            *(f32 *)(o + 0x2CC) = *(f32 *)(o + 0x204);
+            o->unk200 = 10792.0f;
+            o->unk204 = -8.0f;
+            o->unk208 = 10266.0f;
+            *(Vec *)((char *)o + 0x210) = *(Vec *)((char *)o + 0x200);
+            o->unk1F4 = 0x9556;
+            o->unk2CC = o->unk204;
             func_08865A9C(o, 0x20000);
             func_09ABD3B8_lobby_task(o, 0, 0x75);
         }

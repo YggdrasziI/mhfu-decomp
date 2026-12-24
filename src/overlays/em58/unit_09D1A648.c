@@ -1,6 +1,8 @@
 /* unit_09D1A648: module em58 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1A648_em58.
  */
+#include "unk_objects.h"
+
 /* func_09D1A648_em58 (em58.ovl, ULES01213) */
 typedef int s32;
 typedef unsigned short u16;
@@ -11,8 +13,8 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern u16 func_09AC8AF0(char *, char *, char *);
-extern void func_09AC8690(char *arg0, s32 arg1, s32 arg2, u8 arg3);
+extern u16 func_09AC8AF0(UnkObj_A *, char *, char *);
+extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -47,27 +49,27 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-static inline void update_dist(char *o) {
-    if (*(u16 *)(o + 0x50A) == 0) {
-        *(u8 *)(o + 0x637) = 0;
-        *(f32 *)(o + 0x76C) = 500.0f;
+static inline void update_dist(UnkObj_A *o) {
+    if (o->unk50A == 0) {
+        o->unk637 = 0;
+        o->unk76C = 500.0f;
     } else {
-        *(u8 *)(o + 0x637) = 1;
-        *(f32 *)(o + 0x76C) = dist_xz((Vec *)(o + 0x200), (Vec *)(o + 0x5D0));
+        o->unk637 = 1;
+        o->unk76C = dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0);
     }
 }
 
-void func_09D1A648_em58(char *o, s32 a1, u8 a2) {
+void func_09D1A648_em58(UnkObj_A *o, s32 a1, u8 a2) {
     s32 d;
 
-    *(f32 *)(o + 0x4B0) = 1.0f;
+    o->unk4B0 = 1.0f;
     switch ((u16)a1) {
     case 0:
         update_dist(o);
         break;
     case 1:
         update_dist(o);
-        d = (u16)(func_09AC8AF0(o, o + 0x200, o + 0x5D0) - *(s32 *)(o + 0x1F4));
+        d = (u16)(func_09AC8AF0(o, (char *)&o->unk200, (char *)&o->unk5D0) - o->unk1F4);
         if ((d >= 0 && d <= 0x4000) || (d >= 0xC000 && d < 0x10000)) {
             a1 = 0;
         }

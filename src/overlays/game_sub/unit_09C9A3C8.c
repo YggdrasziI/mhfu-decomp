@@ -59,7 +59,7 @@ void func_09C9A3C8_game_sub(char *o) {
         if (*(s8 *)((char *)p + 0x482) == 1) {
             return;
         }
-        switch (*(u8 *)((char *)p + 0x481)) {
+        switch (p->unk481) {
         case 2:
         case 3:
             k = 5;

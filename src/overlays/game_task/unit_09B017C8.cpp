@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B017C8_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B017C8_game_task: steps the byte state at +0x1D5: state 0 advances
  * and calls func_09AC5228_game_task(obj, 0x3E, 0, 0) then
@@ -23,9 +24,9 @@ typedef struct Vec {
 } __attribute__((aligned(16))) Vec;
 
 extern "C" {
-void func_09AC5228_game_task(char *, s32, s32, s32);
-void func_09ABAEF0_game_task(char *);
-void func_09B049F0_game_task(char *);
+void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
+void func_09ABAEF0_game_task(UnkObj_A *);
+void func_09B049F0_game_task(UnkObj_A *);
 u8 func_08864408(f32, char *, s32);
 
 static inline void rot_yp(Vec *v, f32 a) {
@@ -48,25 +49,25 @@ static inline void rot_yp(Vec *v, f32 a) {
     }
 }
 
-void func_09B017C8_game_task(char *b) {
+void func_09B017C8_game_task(UnkObj_A *b) {
     Vec v;
 
-    switch (*(u8 *)(b + 0x1D5)) {
+    switch (b->unk1D5) {
     case 0:
-        *(u8 *)(b + 0x1D5) = *(u8 *)(b + 0x1D5) + 1;
+        b->unk1D5 = b->unk1D5 + 1;
         func_09AC5228_game_task(b, 0x3E, 0, 0);
         func_09ABAEF0_game_task(b);
         break;
     case 1:
-        if (func_08864408(22.0f, b + 0x80, 0) == 0 && *(s8 *)(b + 0xBE) == 0) {
-            v.x = -10.909091f * *(f32 *)(b + 0x220);
+        if (func_08864408(22.0f, b->unk80, 0) == 0 && b->unkBE == 0) {
+            v.x = -10.909091f * b->unk220;
             v.y = 0.0f;
             v.z = 0.0f;
-            rot_yp(&v, 6.2831855f * (360.0f * (f32)*(s32 *)(b + 0x1F4) / 65536.0f / 360.0f));
-            *(f32 *)(b + 0x200) = *(f32 *)(b + 0x200) + v.x;
-            *(f32 *)(b + 0x208) = *(f32 *)(b + 0x208) + v.z;
+            rot_yp(&v, 6.2831855f * (360.0f * (f32)b->unk1F4 / 65536.0f / 360.0f));
+            b->unk200 = b->unk200 + v.x;
+            b->unk208 = b->unk208 + v.z;
         }
-        if ((bool)(*(u16 *)(b + 0xBC) & 1) == 0) {
+        if ((bool)(b->unkBC & 1) == 0) {
             func_09B049F0_game_task(b);
         }
         break;

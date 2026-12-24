@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B35AE8_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B35AE8_game_task (game_task.ovl, ULES01213): three-step state
  * machine on the byte at 0x1D5. Obj is a placeholder class.
@@ -56,17 +57,17 @@ extern "C" s32 func_09AD9DE0_game_task(Obj *, char *);
 extern "C" void func_09B31A10_game_task(Obj *, s32, s32);
 
 extern "C" void func_09B35AE8_game_task(Obj *o, u8 a1) {
-    char *p = (char *)o;
-    u8 s = *(u8 *)(p + 0x1D5);
+    UnkObj_A *p = (UnkObj_A *)o;
+    u8 s = p->unk1D5;
 
     switch (s) {
     case 0:
-        *(u8 *)(p + 0x1D5) = s + 1;
-        *(u8 *)(p + 0x280) = 0;
-        *(u8 *)(p + 0x5F7) = 0;
+        p->unk1D5 = s + 1;
+        p->unk280 = 0;
+        *(u8 *)((char *)p + 0x5F7) = 0;
         switch (a1) {
         case 1:
-            func_09ACFC00_game_task(o, (f32 *)(p + 0x5D0));
+            func_09ACFC00_game_task(o, (f32 *)&p->unk5D0);
             func_09AD9DD0_game_task(o, D_09BF460C_game_task);
             break;
         case 2:
@@ -80,7 +81,7 @@ extern "C" void func_09B35AE8_game_task(Obj *o, u8 a1) {
     case 1:
         if ((u8)func_09AD9DE0_game_task(o, D_09BF460C_game_task) == 1) {
             if (a1 == 1) {
-                (*(u8 *)(p + 0x1D5))++;
+                (p->unk1D5)++;
                 o->vfunc_88(2, 8, 4);
             } else {
                 func_09B31A10_game_task(o, 0, 0);
@@ -88,8 +89,8 @@ extern "C" void func_09B35AE8_game_task(Obj *o, u8 a1) {
         }
         break;
     case 2:
-        if (*(u8 *)(p + 0x6DB) != 0) {
-            *(u8 *)(p + 0x1D5) = 1;
+        if (p->unk6DB != 0) {
+            p->unk1D5 = 1;
         }
         break;
     }

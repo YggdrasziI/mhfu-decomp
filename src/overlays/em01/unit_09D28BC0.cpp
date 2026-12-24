@@ -1,6 +1,8 @@
 /* unit_09D28BC0: module em01 (ULES01213)
  * Bounds (hypothesis): one function, func_09D28BC0_em01.
  */
+#include "unk_objects.h"
+
 /* func_09D28BC0_em01 (em01.ovl, ULES01213) */
 
 typedef int s32;
@@ -48,19 +50,19 @@ struct Obj {
 extern "C" char *D_08A62C7C;
 extern "C" f32 D_09BCC5A8[];
 
-extern "C" s32 func_0886A58C(char *arg0, char *arg1);
+extern "C" s32 func_0886A58C(char *arg0, UnkObj_A *arg1);
 
 extern "C" void func_09D28BC0_em01(Obj *obj) {
-    char *p = (char *)obj;
+    UnkObj_A *p = (UnkObj_A *)obj;
 
-    switch (*(u8 *)(p + 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
         if (func_0886A58C(D_08A62C7C, p) != 0) {
-            *(f32 *)(p + 0x204) = D_09BCC5A8[*(u16 *)(p + 0x29A)];
-            *(u8 *)(p + 0x280) = 2;
+            p->unk204 = D_09BCC5A8[p->unk29A];
+            p->unk280 = 2;
             obj->v_88(2, 1, 0);
         } else {
-            *(u8 *)(p + 0x1D4) = 2;
+            p->unk1D4 = 2;
         }
         break;
     case 1:

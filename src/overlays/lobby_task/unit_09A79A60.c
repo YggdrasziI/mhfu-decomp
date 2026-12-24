@@ -67,7 +67,7 @@ void func_09A79A60_lobby_task(char *arg0) {
         if (o == 0) {
             break;
         }
-        if ((*(s32 *)((char *)o + 4) & 1) && *(s8 *)((char *)o + 0x482) != 1) {
+        if ((o->unk4 & 1) && *(s8 *)((char *)o + 0x482) != 1) {
             if ((id == 0x8B || id == 0x42) && o->unk1E8 == 4 && *(u8 *)(arg0 + 0x1C) != 0) {
                 continue;
             }
@@ -77,7 +77,7 @@ void func_09A79A60_lobby_task(char *arg0) {
     for (i = 0; i < 4; i++) {
         o = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, i);
 
-        if (o != 0 && (*(s32 *)((char *)o + 4) & 1) && o->unk1E6 != D_089CC438->unk28 &&
+        if (o != 0 && (o->unk4 & 1) && o->unk1E6 != D_089CC438->unk28 &&
             func_09A7A508_lobby_task(arg0, o) != 0) {
             n += func_09A79DF0_lobby_task(arg0, p, o, &list, 300.0f, 0x238E);
         }

@@ -50,7 +50,7 @@ void func_09D22F98_em83(UnkObj_A *o, s32 kind) {
     case 1:
         *(s32 *)(p + 0x24) = o->unk1F4;
         func_09AC8DE0(o, p + 0x20);
-        if (o->unk204 >= *(f32 *)((char *)o + 0x2A0)) {
+        if (o->unk204 >= o->unk2A0) {
             o->unk1D5 += 1;
             func_09AC5228(o, 0x92, 0, 0);
             o->unk254 = -10.0f;
@@ -60,7 +60,7 @@ void func_09D22F98_em83(UnkObj_A *o, s32 kind) {
     case 2:
         *(s32 *)(p + 0x24) = o->unk1F4;
         func_09AC8DE0(o, p + 0x20);
-        if (o->unk204 <= *(f32 *)((char *)o + 0x2A0) && o->unk244 < 0.0f) {
+        if (o->unk204 <= o->unk2A0 && o->unk244 < 0.0f) {
             func_09D28A78_em83(o, 0);
             switch (kind) {
             case 0:

@@ -44,7 +44,7 @@ void func_09BAFC70_game_task(UnkObj_A *p, s32 kind) {
             func_088D5C74(p, 0x587, 2, 0);
             break;
         }
-        *(u32 *)((char *)p + 0x410) |= 8;
+        p->unk410 |= 8;
         break;
     case 1:
         if (!(p->unkBC & 1)) {

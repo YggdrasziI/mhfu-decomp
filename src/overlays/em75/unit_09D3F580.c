@@ -94,7 +94,7 @@ void func_09D3F580_em75(UnkObj_A *self) {
             vec_set(&b, t.x, 0.0f, t.z, 1.0f);
             *(f32 *)((char *)self + 0x668 + i * 4) = vec_dist(&a, &b);
             *(u16 *)((char *)self + 0x698 + i * 2) = func_09AC8AF0(self, &a, &b);
-            if (self->unk1E8 == 0x51 && *(u8 *)((char *)self + 0x3CF) == 2) {
+            if (self->unk1E8 == 0x51 && self->unk3CF == 2) {
                 *(f32 *)((char *)self + 0x658 + i * 4) = *(f32 *)((char *)self + 0x668 + i * 4);
             } else {
                 *(f32 *)((char *)self + 0x658 + i * 4) = vec_dist((Vec *)&self->unk200, &t);
@@ -102,7 +102,7 @@ void func_09D3F580_em75(UnkObj_A *self) {
             d = (f32 *)((char *)self + 0x658 + i * 4);
             if (*d <= *(f32 *)(*(char * *)((char *)self + 0x644) + 0x1C)) {
                 bit = 1 << i;
-                *(u8 *)((char *)self + 0x6D8) |= (u8)bit;
+                self->unk6D8 |= (u8)bit;
                 k = func_09ACCFA0(self, i);
                 k = (s8)k;
                 if (*d <= row[k]) {
@@ -122,17 +122,17 @@ void func_09D3F580_em75(UnkObj_A *self) {
                     s32 *r = func_09AD2B18(self, 5, i);
                     func_09AD29F8(self, r[0], r[1], i);
                     func_09ACCFF8(self, i, 2, k);
-                } else if (*(f32 *)((char *)self + 0x684) >= *d && *(f32 *)((char *)self + 0x684) >= 0.0f) {
+                } else if (self->unk684 >= *d && self->unk684 >= 0.0f) {
                     s32 *r = func_09AD2B18(self, 6, i);
                     func_09AD29F8(self, r[0], r[1], i);
                     func_09ACCFF8(self, i, 3, k);
                 }
             } else {
-                *(u8 *)((char *)self + 0x6D8) &= (u8)~(1 << i);
+                self->unk6D8 &= (u8)~(1 << i);
                 *(s32 *)((char *)self + 0x688 + i * 4) = 0;
             }
         } else {
-            *(u8 *)((char *)self + 0x6D8) &= (u8)~(1 << i);
+            self->unk6D8 &= (u8)~(1 << i);
             *(s32 *)((char *)self + 0x688 + i * 4) = 0;
         }
     } while (++i < 4);

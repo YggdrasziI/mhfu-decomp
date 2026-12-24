@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A871E8_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09A871E8_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -21,39 +22,39 @@ static inline char *get_entry(char *base, s32 i) {
     return *(char **)(base + i * 4 + 0x1220);
 }
 
-void func_09A871E8_game_task(char *self) {
+void func_09A871E8_game_task(UnkObj_A *self) {
     u8 mask;
     s16 i;
-    char *e;
+    UnkObj_A *e;
 
-    mask = 1 << *(u16 *)(self + 0x1E6);
-    *(u8 *)(self + 0x566) = 0;
-    if ((s32)((*(u32 *)(self + 0x111C) & 0x200) != 0) != 0) {
+    mask = 1 << self->unk1E6;
+    self->unk566 = 0;
+    if ((s32)((*(u32 *)((char *)self + 0x111C) & 0x200) != 0) != 0) {
         return;
     }
     for (i = 0; i < 20; i++) {
-        e = get_entry(D_09C121B0_game_task, i);
+        e = (UnkObj_A *)get_entry(D_09C121B0_game_task, i);
         if (e == 0) {
             continue;
         }
-        if (*(u16 *)(e + 0x29A) != *(u16 *)(self + 0x29A)) {
+        if (e->unk29A != self->unk29A) {
             continue;
         }
-        if ((s32)((*(u32 *)(e + 0x638) & 8) != 0) == 0) {
+        if ((s32)((e->unk638 & 8) != 0) == 0) {
             continue;
         }
-        if (*(u8 *)(e + 0x298) == 5) {
+        if (e->unk298 == 5) {
             continue;
         }
-        if ((*(u8 *)(e + 0x503) & mask) == 0) {
+        if ((*(u8 *)((char *)e + 0x503) & mask) == 0) {
             continue;
         }
-        if (*(u8 *)(e + 0x4B9) != 1) {
+        if (e->unk4B9 != 1) {
             continue;
         }
-        if (*(u8 *)(e + 0x1E8) == 15 || *(u8 *)(e + 0x1E8) == 45) {
+        if (e->unk1E8 == 15 || e->unk1E8 == 45) {
             continue;
         }
-        *(u8 *)(self + 0x566) = 1;
+        self->unk566 = 1;
     }
 }

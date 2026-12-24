@@ -1,6 +1,7 @@
 /* unit_09D1E0B8: module em01 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1E0B8_em01.
  */
+#include "unk_objects.h"
 #pragma exceptions off
 #pragma optimize_for_size off
 
@@ -31,11 +32,11 @@ extern "C" {
 
 extern char D_09D355A0_em01[];
 
-void func_09AC5228(char *p, s32 idx, s32 a2, s32 a3);
-void func_08865E40(char *p);
-u16 func_09AC8AF0(char *p, Vec *a, Vec *b);
-void func_09AD8880(char *p, s32 id, char *tbl);
-void func_09AC8CF8(char *p, char *q);
+void func_09AC5228(UnkObj_A *p, s32 idx, s32 a2, s32 a3);
+void func_08865E40(UnkObj_A *p);
+u16 func_09AC8AF0(UnkObj_A *p, Vec *a, Vec *b);
+void func_09AD8880(UnkObj_A *p, s32 id, char *tbl);
+void func_09AC8CF8(UnkObj_A *p, char *q);
 
 }
 
@@ -72,48 +73,48 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-extern "C" void func_09D1E0B8_em01(char *p) {
-    char *s = p + 0x790;
+extern "C" void func_09D1E0B8_em01(UnkObj_A *p) {
+    char *s = p->unk790;
     f32 dist;
 
-    switch (*(u8 *)(p + 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) += 1;
-        *(u8 *)(p + 0x280) = 2;
-        *(s32 *)(p + 0x410) &= ~2;
+        p->unk1D5 += 1;
+        p->unk280 = 2;
+        p->unk410 &= ~2;
         *(s32 *)(s + 0x54) = 0x100;
         func_09AC5228(p, 0xF, 0, 0);
         func_08865E40(p);
-        *(f32 *)(p + 0x248) = 80.0f;
-        *(u16 *)(p + 0x76A) = func_09AC8AF0(p, (Vec *)(p + 0x200), (Vec *)(p + 0x5D0));
-        *(s32 *)(p + 0x1F4) = *(u16 *)(p + 0x76A);
-        *(u16 *)(p + 0x540) = 0xFFFF;
+        p->unk248 = 80.0f;
+        p->unk76A = func_09AC8AF0(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        p->unk1F4 = p->unk76A;
+        p->unk540 = 0xFFFF;
         *(u8 *)(s + 0x18) = 1;
         break;
     case 1:
-        *(u16 *)(p + 0x76A) = func_09AC8AF0(p, (Vec *)(p + 0x200), (Vec *)(p + 0x5D0));
-        *(u16 *)(p + 0x76A) = *(u16 *)(p + 0x76A) - *(s32 *)(p + 0x1F4);
+        p->unk76A = func_09AC8AF0(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        p->unk76A = p->unk76A - p->unk1F4;
         func_09AD8880(p, 0xE5, D_09D355A0_em01);
-        *(s32 *)(s + 0x40) = *(s32 *)(p + 0x1F0);
-        *(s32 *)(s + 0x44) = *(s32 *)(p + 0x1F4);
+        *(s32 *)(s + 0x40) = p->unk1F0;
+        *(s32 *)(s + 0x44) = p->unk1F4;
         *(s32 *)(s + 0x48) = 0;
         func_09AC8CF8(p, s + 0x40);
-        dist = dist_xz((Vec *)(p + 0x200), (Vec *)(p + 0x5D0));
-        *(s32 *)(p + 0x414) -= 1;
-        if (dist <= 1000.0f || *(s32 *)(p + 0x414) < 0) {
-            *(u8 *)(p + 0x1D5) += 1;
-            *(s32 *)(p + 0x414) = 600;
+        dist = dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        p->unk414 -= 1;
+        if (dist <= 1000.0f || p->unk414 < 0) {
+            p->unk1D5 += 1;
+            p->unk414 = 600;
             ((Obj *)p)->v88(2, 1, 1);
         }
         break;
     case 2:
-        if (*(u8 *)(p + 0x6DB) != 0) {
-            *(s32 *)(p + 0x414) = 600;
+        if (p->unk6DB != 0) {
+            p->unk414 = 600;
             ((Obj *)p)->v88(2, 1, 1);
         }
         break;
     }
-    if (*(f32 *)(p + 0x204) < *(f32 *)(p + 0x2CC)) {
-        *(f32 *)(p + 0x204) = *(f32 *)(p + 0x2CC);
+    if (p->unk204 < p->unk2CC) {
+        p->unk204 = p->unk2CC;
     }
 }

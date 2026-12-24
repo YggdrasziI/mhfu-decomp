@@ -58,7 +58,7 @@ void func_09AE0830_game_task(UnkObj_A *p, s32 a1, s32 a2, u8 a3) {
             break;
         case 4:
             p->unk414 = 0x258;
-            e = &D_09BD44E0_game_task[*(s16 *)((char *)p + 0x4AE)];
+            e = &D_09BD44E0_game_task[p->unk4AE];
             p->unk200 = e->a[0];
             p->unk204 = e->a[1];
             p->unk208 = e->a[2];

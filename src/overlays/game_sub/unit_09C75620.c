@@ -2,6 +2,8 @@
  *
  * Bounds (hypothesis): one function, func_09C75620_game_sub.
  */
+#include "unk_objects.h"
+
 /* func_09C75620_game_sub: unless the kind is 6 and the entity fails
  * func_08865BAC, allocates an object (func_09C2E6E8_game_sub), initialises it
  * (func_09C56ED8_game_sub), stores the kind, entity and a float; for kind 6
@@ -70,26 +72,26 @@ static inline void rot_yp(Vec *v, f32 a) {
     }
 }
 
-void func_09C75620_game_sub(char *ent, u8 kind, Vec *pos, f32 f) {
+void func_09C75620_game_sub(UnkObj_A *ent, u8 kind, Vec *pos, f32 f) {
     Obj *o;
     char *g;
     Vec v;
 
-    if (kind != 6 || (ent != 0 && (u8)func_08865BAC(ent) != 0)) {
+    if (kind != 6 || (ent != 0 && (u8)func_08865BAC((char *)ent) != 0)) {
         o = func_09C2E6E8_game_sub(D_09D19760_game_sub);
         if (o != 0) {
             func_09C56ED8_game_sub(o);
             o->kind = kind;
-            o->ent = ent;
+            o->ent = (char *)ent;
             o->f3C = f;
             if (kind == 6) {
                 v.x = 0.0f;
                 v.y = 0.0f;
                 v.z = 128.0f;
-                rot_yp(&v, 6.2831855f * (360.0f * (f32)*(s32 *)(ent + 0x1F4) / 65536.0f / 360.0f));
-                o->pos.x = *(f32 *)(ent + 0x200) + v.x;
-                o->pos.y = *(f32 *)(ent + 0x2CC) + v.y;
-                o->pos.z = *(f32 *)(ent + 0x208) + v.z;
+                rot_yp(&v, 6.2831855f * (360.0f * (f32)ent->unk1F4 / 65536.0f / 360.0f));
+                o->pos.x = ent->unk200 + v.x;
+                o->pos.y = ent->unk2CC + v.y;
+                o->pos.z = ent->unk208 + v.z;
             } else if (pos != 0) {
                 vec_copy(&o->pos, pos);
             }

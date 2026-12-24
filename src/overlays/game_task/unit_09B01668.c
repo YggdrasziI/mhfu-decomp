@@ -15,7 +15,7 @@ extern void func_09B01ED8_game_task(UnkObj_A *);
 extern void func_09B020C8_game_task(UnkObj_A *);
 
 void func_09B01668_game_task(UnkObj_A *p) {
-    *(u32 *)((char *)p + 0x410) |= 1;
+    p->unk410 |= 1;
     switch (p->unk299) {
     case 0:
         func_09B01720_game_task(p);

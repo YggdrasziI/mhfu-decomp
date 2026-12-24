@@ -60,16 +60,16 @@ s32 func_09A6C868_game_task(UnkObj_A *a0) {
     if (helper((char *)a0) == 0) {
         return 0;
     }
-    if ((s32)((*(u32 *)((char *)a0 + 0x410) & 8) != 0) != 0) {
+    if ((s32)((a0->unk410 & 8) != 0) != 0) {
         if ((u32)a0->unk280 < 2) {
             flag = 0;
             if ((u8)func_088D6A1C(a0, 0x2D) == 1 || (u8)func_088D2830((char *)a0) == 1) {
-                if ((s32)((*(u32 *)((char *)a0 + 0x614) & 0x20) != 0) == 1) {
+                if ((s32)((a0->unk614 & 0x20) != 0) == 1) {
                     flag = 1;
                 }
             }
             if (func_08865C88(a0, 0x8000) != 0 || flag == 1) {
-                if ((u8)func_09A6CA50_game_task(a0, *(u16 *)((char *)a0 + 0x1F4), *(u16 *)((char *)a0 + 0x360)) == 1) {
+                if ((u8)func_09A6CA50_game_task(a0, *(u16 *)((char *)a0 + 0x1F4), a0->unk360) == 1) {
                     return 1;
                 }
             }

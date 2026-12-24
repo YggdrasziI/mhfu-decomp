@@ -7461,3 +7461,14 @@ and a second `s32` that receives `(u8) kind` on each way where the `andi` stands
 The allocator puts both in one register, but colours them in another order. The
 callees match with an `s32` parameter too, narrowed at each use (`(u8) c`). Found
 by a search over the types, then by adding the narrowing at the places of the `andi`.
+
+### An offset that must be a member (UnkObj_A, 2026-12-24)
+
+In a function that reads some fields of an object as members (`p->unk204`), a raw access
+`*(s16 *)((char *) p + 0x4C4)` on the same pointer makes mwccpsp compute the address
+apart (`addiu a0, s1, 0x4c4; sh v1, 0(a0)`), where the original has one instruction
+(`sh v1, 0x4c4(s1)`). With `p` a plain `char *` for every access, or with a member for every
+offset, the code is the original's. No other spelling of the raw access works (`(s32) p`,
+`(u8 *) p`, `&((char *) p)[k]`). So an extra `addiu` of this kind means that the offset is
+a member missing from the structure: 56 units showed it at once, and all matched when
+the fields were added.

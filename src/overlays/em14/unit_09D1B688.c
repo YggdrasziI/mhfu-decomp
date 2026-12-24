@@ -105,7 +105,7 @@ static inline u8 frame_scaled(UnkObj_A *p, f32 t) {
 }
 
 static inline s32 flag20(UnkObj_A *p) {
-    return (s32)((*(u32 *)((char *)p + 0x638) & 0x20) != 0);
+    return (s32)((p->unk638 & 0x20) != 0);
 }
 
 static inline s32 window(UnkObj_A *p, f32 a, f32 b) {
@@ -243,7 +243,7 @@ void func_09D1B688_em14(UnkObj_A *p) {
     case 0x3f9:
         if (p->unk280 == 4) {
             if (p->unk29A == D_089CC438->unk6AF0E) {
-                vec_set(&v, p->unk200, *(f32 *)((char *)p + 0x2A0), p->unk208, 1.0f);
+                vec_set(&v, p->unk200, p->unk2A0, p->unk208, 1.0f);
                 if (D_089CC438->unk1C & 3) {
                     func_09C6F4B8(&v.x, 0x14, 20.0f);
                 }

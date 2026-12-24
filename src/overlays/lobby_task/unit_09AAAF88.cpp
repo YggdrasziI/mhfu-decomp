@@ -1,6 +1,7 @@
 /* unit_09AAAF88: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AAAF88_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma exceptions off
 
@@ -35,12 +36,12 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
-extern void func_08865ADC(char *, s32, s32, s32);
-extern void func_08865A64(char *, s32);
-extern void func_088D5C74(char *, s32, s32, s32);
-extern s32 func_088D71F0(char *);
-extern u8 func_09AA97E0_lobby_task(char *);
-extern void func_09AAE270_lobby_task(char *);
+extern void func_08865ADC(UnkObj_A *, s32, s32, s32);
+extern void func_08865A64(UnkObj_A *, s32);
+extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
+extern s32 func_088D71F0(UnkObj_A *);
+extern u8 func_09AA97E0_lobby_task(UnkObj_A *);
+extern void func_09AAE270_lobby_task(UnkObj_A *);
 
 static inline void vec_xform(Mtx *m, Vec *src, Vec *dst) {
     asm {
@@ -54,56 +55,56 @@ static inline void vec_xform(Mtx *m, Vec *src, Vec *dst) {
     }
 }
 
-void func_09AAAF88_lobby_task(char *p) {
+void func_09AAAF88_lobby_task(UnkObj_A *p) {
     Vec v;
     Vec d;
     u8 r;
 
-    switch (*(u8 *)(p + 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) += 1;
+        p->unk1D5 += 1;
         func_08865ADC(p, 0, 0, 0);
         func_08865A64(p, 0x600);
-        *(s32 *)(p + 0x3F4) = 0;
-        *(s16 *)(p + 0x630) = 0x1E;
-        if ((s32)((*(s32 *)(p + 0x10F8) & 1) != 0) == 1) {
-            if (*(u16 *)(p + 0x324) != 0x27) {
+        p->unk3F4 = 0;
+        *(s16 *)((char *)p + 0x630) = 0x1E;
+        if ((s32)((*(s32 *)((char *)p + 0x10F8) & 1) != 0) == 1) {
+            if (p->unk324 != 0x27) {
                 func_088D5C74(p, 0x27, 4, 0);
             }
-            *(f32 *)(p + 0x94) = 2.0f;
-            *(f32 *)(p + 0xD4) = 2.0f;
+            p->unk94 = 2.0f;
+            *(f32 *)((char *)p + 0xD4) = 2.0f;
         } else {
-            if (*(u16 *)(p + 0x324) != 3) {
+            if (p->unk324 != 3) {
                 func_088D5C74(p, 3, 0, 0x3A);
             }
-            *(f32 *)(p + 0x94) = 2.5f;
-            *(f32 *)(p + 0xD4) = 2.5f;
+            p->unk94 = 2.5f;
+            *(f32 *)((char *)p + 0xD4) = 2.5f;
         }
-        *(u16 *)(p + 0x320) = *(s32 *)(p + 0x1F4);
+        *(u16 *)((char *)p + 0x320) = p->unk1F4;
         break;
     case 1:
     default:
-        if (D_089CC438->unk28 == *(u16 *)(p + 0x1E6) && *(u16 *)(p + 0x49E) >= 0x28) {
-            *(u16 *)(p + 0x320) = func_088D71F0(p);
+        if (D_089CC438->unk28 == p->unk1E6 && *(u16 *)((char *)p + 0x49E) >= 0x28) {
+            *(u16 *)((char *)p + 0x320) = func_088D71F0(p);
         }
         v.x = 0.0f;
         v.y = 0.0f;
-        if ((s32)((*(s32 *)(p + 0x10F8) & 1) != 0) != 0) {
+        if ((s32)((*(s32 *)((char *)p + 0x10F8) & 1) != 0) != 0) {
             v.z = 1.0f;
         } else {
             v.z = 5.0f;
         }
-        vec_xform((Mtx *)(p + 0x10), &v, &d);
-        if (D_089CC438->unk28 == *(u16 *)(p + 0x1E6)) {
-            *(f32 *)(p + 0x200) += d.x;
-            *(f32 *)(p + 0x208) += d.z;
+        vec_xform((Mtx *)((char *)p + 0x10), &v, &d);
+        if (D_089CC438->unk28 == p->unk1E6) {
+            p->unk200 += d.x;
+            p->unk208 += d.z;
         }
-        if ((s32)(*(u16 *)(p + 0x1E6) == D_089CC438->unk28) != 0) {
+        if ((s32)(p->unk1E6 == D_089CC438->unk28) != 0) {
             r = func_09AA97E0_lobby_task(p);
-            if (r != 5 && (D_089CC438->unk28 == *(u16 *)(p + 0x1E6) ||
+            if (r != 5 && (D_089CC438->unk28 == p->unk1E6 ||
                            (s32)((*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0)) {
                 if (r != 0) {
-                    if (*(s16 *)(p + 0x630) == 0) {
+                    if (*(s16 *)((char *)p + 0x630) == 0) {
                         ((Obj *)p)->vfunc_6C(0, 1, 0);
                     } else {
                         func_09AAE270_lobby_task(p);

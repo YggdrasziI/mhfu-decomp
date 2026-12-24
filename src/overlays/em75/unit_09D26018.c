@@ -25,7 +25,7 @@ void func_09D26018_em75(UnkObj_A *p) {
     func_09AD3108(p, 6);
     if (p->unk1E8 == 0x4C || p->unk1E8 == 0x58) {
         func_09AC8EE0(p, 0x33, 0, 0);
-        *(u8 *)((char *)p + 0x4BA) = 0xF;
+        p->unk4BA = 0xF;
         p->unk4B9 = 1;
     } else {
         func_09AC8EE0(p, 1, 0, 0);
@@ -49,6 +49,6 @@ void func_09D26018_em75(UnkObj_A *p) {
         *(u8 *)((char *)p + 0x2FF) = 0;
         *(u8 *)(q + 0x9) = 0;
     }
-    *(s32 *)((char *)p + 0x638) &= ~0x4000;
+    p->unk638 &= ~0x4000;
     *(s16 *)((char *)p + 0x800) = func_088900C4(D_08A631A0, 1) % 35 + 15;
 }

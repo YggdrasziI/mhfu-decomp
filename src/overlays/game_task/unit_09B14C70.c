@@ -24,47 +24,48 @@ typedef struct Pt {
 
 extern char *D_089CC438;
 extern s32 D_09A4F0C4;
+#include "unk_objects.h"
 #include "unk_records.h"
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 extern char *func_088DCEBC(s32, s32);
-extern Pt *func_09AD1D08_game_task(char *, char *);
+extern Pt *func_09AD1D08_game_task(UnkObj_A *, char *);
 
-void func_09B14C70_game_task(char *o) {
+void func_09B14C70_game_task(UnkObj_A *o) {
     s8 i;
     s8 found;
-    char *e;
+    UnkObj_A *e;
     Pt *p;
 
-    if (*(u8 *)(o + 0x1E8) != 0x50) {
+    if (o->unk1E8 != 0x50) {
         return;
     }
-    *(u32 *)(o + 0x638) &= ~0x80;
+    o->unk638 &= ~0x80;
     if ((*(u8 *)(D_089CC438 + 0x422) == 0 ||
-         *(u16 *)(o + 0x29A) != *(u16 *)(D_089CC438 + 0x6AF0E)) &&
-        *(u8 *)(o + 0x4B9) == 1) {
+         o->unk29A != *(u16 *)(D_089CC438 + 0x6AF0E)) &&
+        o->unk4B9 == 1) {
         found = 0;
         for (i = 0; i < 4; i++) {
-            e = func_088DCEBC(D_09A4F0C4, (s8)i);
-            if (e != 0 && *(u8 *)(e + 0x1E8) != 0xC &&
-                *(u16 *)(o + 0x29A) == *(u16 *)(e + 0x29A) &&
-                (s32)((*(u32 *)(e + 0x4) & 1) != 0) != 0) {
+            e = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, (s8)i);
+            if (e != 0 && e->unk1E8 != 0xC &&
+                o->unk29A == e->unk29A &&
+                (s32)((e->unk4 & 1) != 0) != 0) {
                 found = 1;
             }
         }
         if (found == 0) {
-            *(u32 *)(o + 0x638) |= 0x80;
-            *(f32 *)(o + 0x200) = *(f32 *)(o + 0x210);
-            *(f32 *)(o + 0x204) = *(f32 *)(o + 0x214);
-            *(f32 *)(o + 0x208) = *(f32 *)(o + 0x218);
+            o->unk638 |= 0x80;
+            o->unk200 = *(f32 *)((char *)o + 0x210);
+            o->unk204 = o->unk214;
+            o->unk208 = o->unk218;
             return;
         }
     }
-    p = func_09AD1D08_game_task(o, *(char **)D_09BB89B0_game_task[*(u8 *)(o + 0x1E8)].unk158);
+    p = func_09AD1D08_game_task(o, *(char **)D_09BB89B0_game_task[o->unk1E8].unk158);
     if (p != 0) {
-        if (*(f32 *)(o + 0x204) > p->y + 500.0f && *(f32 *)(o + 0x204) > *(f32 *)(o + 0x214)) {
-            *(f32 *)(o + 0x204) = *(f32 *)(o + 0x214);
+        if (o->unk204 > p->y + 500.0f && o->unk204 > o->unk214) {
+            o->unk204 = o->unk214;
         }
     }
 }

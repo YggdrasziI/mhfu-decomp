@@ -1,3 +1,4 @@
+#include "unk_objects.h"
 #pragma optimize_for_size off
 /* unit_09D50308: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D50308_em75.
@@ -111,9 +112,9 @@ extern Node *func_09B66C68(char *);
 extern f32 func_088526B4(char *);
 extern f32 func_088526F8(char *);
 extern u32 func_088900C4(char *, s32);
-extern void func_08865F24(char *, Vec *, s16);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern void func_09B67638(Obj *, s32);
-extern void func_09B674C0(Obj *, char *, s32, char *);
+extern void func_09B674C0(Obj *, UnkObj_A *, s32, char *);
 extern void func_09B671B8(Obj *);
 
 static inline char *get_entry(char *base, s32 i) {
@@ -204,13 +205,13 @@ static inline void set_pm(Obj *o, PMF pm) {
 
 void func_09D50308_em75(Obj *o) {
     Vec off;
-    char *e;
+    UnkObj_A *e;
     Sub *sub;
     Node *nd;
     s32 a;
     s32 b;
 
-    e = get_entry(D_09C121B0, o->b15);
+    e = (UnkObj_A *)get_entry(D_09C121B0, o->b15);
     if (e == 0) {
         set_pm(o, &Obj::v8);
         return;
@@ -219,10 +220,10 @@ void func_09D50308_em75(Obj *o) {
     func_09B674C0(o, e, o->kind, D_09D62378_em75);
     o->w34 = D_09D62308_em75[o->b26];
     o->w38 = 0;
-    o->h18 = *(u16 *)(e + 0x29A);
+    o->h18 = e->unk29A;
     if (o->b1C != 0) {
-        a = abs_vfpu(*(s16 *)(e + 0x334) % 100);
-        b = abs_vfpu((f32)(u32)*(u16 *)(e + 0x32C));
+        a = abs_vfpu(e->unk334 % 100);
+        b = abs_vfpu((f32)(u32)e->unk32C);
         o->b1C += (u8)(a - b - 1);
         if (*(s8 *)&o->b1C < 0) {
             o->b1C = 0;
@@ -238,7 +239,7 @@ void func_09D50308_em75(Obj *o) {
         if ((s32)(o->h18 == cur_id(D_089CC438)) == 1) {
             o->u.hit.h2 = 0;
             o->u.hit.b4 = 0;
-            o->u.hit.h0 = *(u16 *)(e + 0x324);
+            o->u.hit.h0 = e->unk324;
             o->u.hit.b5 = o->b8B;
         }
         break;
@@ -252,7 +253,7 @@ void func_09D50308_em75(Obj *o) {
         sub->spin.x = 0.0f;
         sub->spin.y = 0.08726647f * func_088526F8(D_089CC438);
         sub->spin.z = 0.08726647f * func_088526F8(D_089CC438);
-        sub->ang = ANG(*(s32 *)(e + 0x1F4)) + D_09D62510_em75[sub->idx] + 0.17453294f * func_088526F8(D_089CC438);
+        sub->ang = ANG(e->unk1F4) + D_09D62510_em75[sub->idx] + 0.17453294f * func_088526F8(D_089CC438);
         break;
     case 3:
         sub = &o->u.sub;
@@ -264,10 +265,10 @@ void func_09D50308_em75(Obj *o) {
         sub->spin.x = 0.0f;
         sub->spin.y = 0.08726647f * func_088526F8(D_089CC438);
         sub->spin.z = 0.08726647f * func_088526F8(D_089CC438);
-        sub->ang = ANG(*(s32 *)(e + 0x1F4)) + ANG((u32)o->hE2);
+        sub->ang = ANG(e->unk1F4) + ANG((u32)o->hE2);
         func_08865F24(e, &sub->pos, 2);
-        vec_set(&off, 0.0f, 0.0f, 800.0f * *(f32 *)(e + 0x228), 0.0f);
-        vec_rot_y(&off, ANG(*(s32 *)(e + 0x1F4)));
+        vec_set(&off, 0.0f, 0.0f, 800.0f * e->unk228, 0.0f);
+        vec_rot_y(&off, ANG(e->unk1F4));
         vec_add(&off, &sub->pos);
         break;
     }

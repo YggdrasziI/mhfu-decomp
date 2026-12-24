@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AF7880_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AF7880_game_task: per-frame update of the object `o` (meaning is a
  * hypothesis). VObj is a placeholder class; fields are raw offsets. Owns the
@@ -127,31 +128,31 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
 }
 
 void func_09AF7880_game_task(VObj *o) {
-    char *b = (char *)o;
-    char *p = b + 0x790;
+    UnkObj_A *b = (UnkObj_A *)o;
+    char *p = b->unk790;
     s32 r;
     s32 st;
     s32 out;
 
-    if (cur_id(*(u16 *)(b + 0x29A)) == 0x94 || cur_id(*(u16 *)(b + 0x29A)) == 0xC4 ||
-        cur_id(*(u16 *)(b + 0x29A)) == 0xDD) {
-        if (*(s16 *)(b + 0x4AE) != 0) {
-            *(s16 *)(b + 0x35E) = 10;
-            *(s16 *)(b + 0x2BA) = 10;
+    if (cur_id(b->unk29A) == 0x94 || cur_id(b->unk29A) == 0xC4 ||
+        cur_id(b->unk29A) == 0xDD) {
+        if (b->unk4AE != 0) {
+            b->unk35E = 10;
+            b->unk2BA = 10;
         }
     }
     if (*(u16 *)(p + 0x4C) != 0) {
         *(u16 *)(p + 0x4C) = *(u16 *)(p + 0x4C) - 1;
     }
-    if (*(u8 *)(b + 0x4B9) == 1 && (s32)((*(s32 *)(b + 0x638) & 0x20) != 0) == 1) {
-        func_09AD37F8_game_task(o, *(s16 *)(b + 0x570) / 1800);
+    if (b->unk4B9 == 1 && (s32)((b->unk638 & 0x20) != 0) == 1) {
+        func_09AD37F8_game_task(o, b->unk570 / 1800);
     }
     r = (u8)func_09AC76C8_game_task(o, p + 0x20);
-    if (*(u8 *)(p + 0x5B) == 0 && *(u8 *)(b + 0x280) == 0 && *(u8 *)(b + 0x4B9) == 0 &&
+    if (*(u8 *)(p + 0x5B) == 0 && b->unk280 == 0 && b->unk4B9 == 0 &&
         r != 0 && func_09AC9640_game_task(o, 4) == 0) {
-        *(u8 *)(b + 0x4BB) |= 4;
+        b->unk4BB |= 4;
         *(u8 *)(p + 0x5B) = 2;
-        *(u8 *)(b + 0x4B6) = 1;
+        b->unk4B6 = 1;
     }
     if (*(u8 *)(p + 0x5B) == 1) {
         func_09AB3460_game_task(D_09C121B0_game_task, p + 0x20);
@@ -186,7 +187,7 @@ void func_09AF7880_game_task(VObj *o) {
         }
         break;
     case 10:
-        *(u8 *)(b + 0x4B6) = 0;
+        b->unk4B6 = 0;
         func_09ACC558_game_task(o);
         o->vfunc_88(4, 1, 2);
         break;
@@ -196,19 +197,19 @@ void func_09AF7880_game_task(VObj *o) {
         func_09AD3B10_game_task(o, 0);
         break;
     case 14:
-        if (*(u8 *)(b + 0x280) == 2) {
+        if (b->unk280 == 2) {
             o->vfunc_88(4, 1, 2);
             func_09AD3B10_game_task(o, 0);
         } else {
             o->vfunc_88(4, 0, 2);
         }
-        *(u8 *)(b + 0x4B5) = 0;
+        b->unk4B5 = 0;
         break;
     case 17:
-        if (*(u8 *)(b + 0x298) == 4 && *(u8 *)(b + 0x299) == 4) {
+        if (b->unk298 == 4 && b->unk299 == 4) {
             break;
         }
-        if (*(u8 *)(b + 0x298) == 4 && *(u8 *)(b + 0x299) == 1) {
+        if (b->unk298 == 4 && b->unk299 == 1) {
             break;
         }
         func_09AD8550_game_task(o);
@@ -226,12 +227,12 @@ void func_09AF7880_game_task(VObj *o) {
     }
     if ((u8)st != 0) {
         *(u16 *)(p + 0x4E) = 0;
-        *(u8 *)(b + 0x4B6) = 0;
+        b->unk4B6 = 0;
         if (*(u8 *)(p + 0x5B) == 0) {
-            vec_set((Vec *)(p + 0x20), *(f32 *)(b + 0x200), *(f32 *)(b + 0x204),
-                    *(f32 *)(b + 0x208), 1.0f);
+            vec_set((Vec *)(p + 0x20), b->unk200, b->unk204,
+                    b->unk208, 1.0f);
             *(s32 *)(p + 0x30) = 0x453B8000; /* 3000.0f */
-            *(u16 *)(p + 0x38) = *(u16 *)(b + 0x29A);
+            *(u16 *)(p + 0x38) = b->unk29A;
             *(u8 *)(p + 0x36) = 1;
             func_09AB34A0_game_task(D_09C121B0_game_task, p + 0x20);
             *(u8 *)(p + 0x5B) = 1;
@@ -240,8 +241,8 @@ void func_09AF7880_game_task(VObj *o) {
     func_09AD8278_game_task(o);
     func_09AD8248_game_task(o);
     func_09AF7EF0_game_task(o);
-    if (*(u8 *)(b + 0x4B7) != 0) {
+    if (b->unk4B7 != 0) {
         func_09AF7EF0_game_task(o);
-        *(u8 *)(b + 0x4B7) = 0;
+        b->unk4B7 = 0;
     }
 }

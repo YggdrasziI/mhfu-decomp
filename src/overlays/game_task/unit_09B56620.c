@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B56620_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B56620_game_task (game_task.ovl, ULES01213): copies the motion id
  * at +0x324 to +0x796, then fires the effects of that motion at given
@@ -23,13 +24,13 @@ typedef struct Vec {
 extern char *D_09C18FD0_game_task;
 
 extern u8 func_08864348(char *, s32, f32);
-extern u8 func_08865BAC(char *);
-extern void func_08865F24(char *, Vec *, s16);
+extern u8 func_08865BAC(UnkObj_A *);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern void func_09C7F420(Vec *, u16, s32, s32, f32);
-extern void func_09B56468_game_task(char *, s32, unsigned char, f32);
-extern void func_09B564E8_game_task(char *, s32, unsigned char, Vec *, f32);
-extern void func_09B65A90_game_task(char *, char *, s32);
-extern void func_09B63C58_game_task(char *, char *, Vec *, s32);
+extern void func_09B56468_game_task(UnkObj_A *, s32, unsigned char, f32);
+extern void func_09B564E8_game_task(UnkObj_A *, s32, unsigned char, Vec *, f32);
+extern void func_09B65A90_game_task(char *, UnkObj_A *, s32);
+extern void func_09B63C58_game_task(char *, UnkObj_A *, Vec *, s32);
 
 static inline void rot_yp(Vec *v, f32 a) {
     f32 *pa = &a;
@@ -51,24 +52,24 @@ static inline void rot_yp(Vec *v, f32 a) {
     }
 }
 
-static inline u8 key_scaled(char *o, f32 f) {
-    if (*(f32 *)(o + 0x4B0) != 1.0f && f == 2.0f) {
-        f *= *(f32 *)(o + 0x4B0);
+static inline u8 key_scaled(UnkObj_A *o, f32 f) {
+    if (o->unk4B0 != 1.0f && f == 2.0f) {
+        f *= o->unk4B0;
     }
-    return func_08864348(o + 0x80, 0, f);
+    return func_08864348(o->unk80, 0, f);
 }
 
-#define KEY(k) func_08864348(o + 0x80, 0, k)
+#define KEY(k) func_08864348(o->unk80, 0, k)
 
-void func_09B56620_game_task(char *o) {
+void func_09B56620_game_task(UnkObj_A *o) {
     char *s;
     Vec p;
     Vec v;
     f32 sc;
 
-    s = o + 0x790;
-    if (*(u16 *)(o + 0x324) != *(s16 *)(o + 0x796)) {
-        *(s16 *)(s + 6) = *(u16 *)(o + 0x324);
+    s = o->unk790;
+    if (o->unk324 != *(s16 *)((char *)o + 0x796)) {
+        *(s16 *)(s + 6) = o->unk324;
     }
     switch (*(s16 *)(s + 6)) {
     case 0x3EF:
@@ -110,17 +111,17 @@ void func_09B56620_game_task(char *o) {
         if (KEY(4.0f) && func_08865BAC(o)) {
             v.x = 0.0f;
             v.y = 0.0f;
-            v.z = 55.0f * *(f32 *)(o + 0x228);
+            v.z = 55.0f * o->unk228;
             sc = 0.2f;
             func_09B564E8_game_task(o, 1, 0x28, &v, sc);
             func_09B564E8_game_task(o, 1, 0xE, &v, 0.4f);
-            rot_yp(&v, 6.2831855f * (360.0f * (f32)*(s32 *)(o + 0x1F4) / 65536.0f / 360.0f));
+            rot_yp(&v, 6.2831855f * (360.0f * (f32)o->unk1F4 / 65536.0f / 360.0f));
             func_08865F24(o, &p, 1);
-            p.y = *(f32 *)(o + 0x2CC);
+            p.y = o->unk2CC;
             p.x += v.x;
             p.y += v.y;
             p.z += v.z;
-            func_09C7F420(&p, *(u16 *)(o + 0x1F4), 0xA, 0, sc * *(f32 *)(o + 0x220));
+            func_09C7F420(&p, *(u16 *)((char *)o + 0x1F4), 0xA, 0, sc * o->unk220);
             func_09B63C58_game_task(D_09C18FD0_game_task, o, &p, 0xD);
         }
         break;
@@ -146,7 +147,7 @@ void func_09B56620_game_task(char *o) {
         if (KEY(16.0f) || KEY(46.0f) || KEY(76.0f) || KEY(106.0f) || KEY(132.0f) || KEY(152.0f)) {
             v.x = 0.0f;
             v.y = 0.0f;
-            v.z = 55.0f * *(f32 *)(o + 0x228);
+            v.z = 55.0f * o->unk228;
             func_09B564E8_game_task(o, 1, 4, &v, 2.0f);
         }
         if (KEY(218.0f)) {

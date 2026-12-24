@@ -53,7 +53,7 @@ void func_09B19170_game_task(UnkObj_A *p) {
             *(s32 *)(s + 0x24) = p->unk1F4;
             *(s32 *)(s + 0x28) = 0;
             flag = 1;
-            if (*(u32 *)((char *)p + 0x278) & 0xF000000F) {
+            if (p->unk278 & 0xF000000F) {
                 *(f32 *)(s + 0x8) = p->unk248;
                 p->unk248 = 0.0f;
             }

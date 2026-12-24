@@ -1,6 +1,7 @@
 /* unit_09D3C058: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D3C058_em75.
  */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
@@ -26,8 +27,8 @@ extern char D_09D58C48_em75[];
 extern char D_09D58C90_em75[];
 extern char D_09D58CB0_em75[];
 
-extern u8 func_08865BAC(char *);
-extern void func_08865F24(char *, Vec *, s16);
+extern u8 func_08865BAC(UnkObj_A *);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern u32 func_088900C4(char *, s32);
 extern s32 func_09CADE18(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
 
@@ -48,7 +49,7 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
 static inline char *tex_a(char *g) { return g + 0x19040; }
 static inline char *tex_b(char *g) { return g + 0x19460; }
 
-void func_09D3C058_em75(char *p) {
+void func_09D3C058_em75(UnkObj_A *p) {
     Vec pos;
     Vec ang;
     Vec rot;
@@ -57,21 +58,21 @@ void func_09D3C058_em75(char *p) {
     if (func_08865BAC(p) != 0) {
         func_08865F24(p, &pos, 0x22);
         vec_set(&scl, 1.5f, 1.5f, 1.5f, 0.0f);
-        if (*(u8 *)(p + 0x1E8) == 0x4C) {
-            vec_set(&ang, 0.0f, ANG(*(s32 *)(p + 0x1F4)), (f32)func_088900C4(D_08A631A0, 1), 0.0f);
+        if (p->unk1E8 == 0x4C) {
+            vec_set(&ang, 0.0f, ANG(p->unk1F4), (f32)func_088900C4(D_08A631A0, 1), 0.0f);
             vec_set(&rot, 0.0f, 0.0f, ANG(0.1f * (f32)((u16)func_088900C4(D_08A631A0, 1) % 10)), 0.0f);
             func_09CADE18(0x114D, tex_a(D_09D19760), tex_b(D_09D19760), 0x4A, 0x14, &pos, &ang, &scl,
                           D_09D58B50_em75, &rot, D_09D58B88_em75, D_09D58BD0_em75);
-            vec_set(&ang, 0.0f, ANG(*(s32 *)(p + 0x1F4)), (f32)func_088900C4(D_08A631A0, 1), 0.0f);
+            vec_set(&ang, 0.0f, ANG(p->unk1F4), (f32)func_088900C4(D_08A631A0, 1), 0.0f);
             vec_set(&rot, 0.0f, 0.0f, ANG(0.1f * (f32)((u16)func_088900C4(D_08A631A0, 1) % 10)), 0.0f);
             func_09CADE18(0x114D, tex_a(D_09D19760), tex_b(D_09D19760), 0x4A, 0x14, &pos, &ang, &scl,
                           D_09D58C10_em75, &rot, D_09D58C48_em75, D_09D58C90_em75);
         } else {
-            vec_set(&ang, 0.0f, ANG(*(s32 *)(p + 0x1F4)), (f32)func_088900C4(D_08A631A0, 1), 0.0f);
+            vec_set(&ang, 0.0f, ANG(p->unk1F4), (f32)func_088900C4(D_08A631A0, 1), 0.0f);
             vec_set(&rot, 0.0f, 0.0f, ANG(0.1f * (f32)((u16)func_088900C4(D_08A631A0, 1) % 10)), 0.0f);
             func_09CADE18(0x214D, tex_a(D_09D19760), tex_b(D_09D19760), 0x4A, 0x14, &pos, &ang, &scl,
                           D_09D58B50_em75, &rot, D_09D58B88_em75, D_09D58BF0_em75);
-            vec_set(&ang, 0.0f, ANG(*(s32 *)(p + 0x1F4)), (f32)func_088900C4(D_08A631A0, 1), 0.0f);
+            vec_set(&ang, 0.0f, ANG(p->unk1F4), (f32)func_088900C4(D_08A631A0, 1), 0.0f);
             vec_set(&rot, 0.0f, 0.0f, ANG(0.1f * (f32)((u16)func_088900C4(D_08A631A0, 1) % 10)), 0.0f);
             func_09CADE18(0x214D, tex_a(D_09D19760), tex_b(D_09D19760), 0x4A, 0x14, &pos, &ang, &scl,
                           D_09D58C10_em75, &rot, D_09D58C48_em75, D_09D58CB0_em75);

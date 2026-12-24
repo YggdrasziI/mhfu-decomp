@@ -19,7 +19,7 @@ void func_09D1FAB8_em21(UnkObj_A *p) {
     switch (s) {
     case 0:
         p->unk1D5 = s + 1;
-        *(u32 *)((char *)p + 0x410) &= ~2;
+        p->unk410 &= ~2;
         func_09AC5228(p, 0x64, 0, 0);
         func_09D1E460_em21(p, 4, 0);
         func_09AD0A38(p);

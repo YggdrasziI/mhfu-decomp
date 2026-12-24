@@ -1,7 +1,7 @@
 /* func_09C729F0_game_sub (game_sub.ovl, ULES01213): builds a position for an
  * entity by kind (two jump tables), then checks it with func_09C725B8_game_sub.
  * Names are hypotheses. */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -21,12 +21,12 @@ typedef struct Mtx {
 
 extern char *D_09D1A060_game_sub;
 
-extern void func_08865F24(char *, Vec *, s32);
-extern Mtx *func_08865F68(char *, s32);
+extern void func_08865F24(UnkObj_A *, Vec *, s32);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern f32 func_09C3DA00_game_sub(char *, Vec *);
-extern s16 func_09C725B8_game_sub(char *, Vec *, s32, s32);
+extern s16 func_09C725B8_game_sub(UnkObj_A *, Vec *, s32, s32);
 extern void func_09C7F420_game_sub(Vec *, s32, s32, s32, f32);
-extern void func_09C6F068_game_sub(char *, s32, s32, f32, s32, s32);
+extern void func_09C6F068_game_sub(UnkObj_A *, s32, s32, f32, s32, s32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -93,7 +93,7 @@ static inline void rot_yp(Vec *v, f32 a) {
 #define ANGLE(e) (6.2831855f * (360.0f * (f32)*(s32 *)((e) + 0x1F4) / 65536.0f / 360.0f))
 #define F(e, o) (*(f32 *)((e) + (o)))
 
-s16 func_09C729F0_game_sub(Vec *pos, char *ent, s32 idx, s32 kind, Vec *ofs, s32 arg5) {
+s16 func_09C729F0_game_sub(Vec *pos, UnkObj_A *ent, s32 idx, s32 kind, Vec *ofs, s32 arg5) {
     Vec tmp;
     Mtx *m;
     f32 h;
@@ -118,17 +118,17 @@ s16 func_09C729F0_game_sub(Vec *pos, char *ent, s32 idx, s32 kind, Vec *ofs, s32
     case 5:
         func_08865F24(ent, pos, idx);
         vec_set(&tmp, 0.0f, -19.0f, -13.0f, 0.0f);
-        rot_yp(&tmp, ANGLE(ent));
+        rot_yp(&tmp, ANGLE((char *)ent));
         vec_add(pos, &tmp, pos);
         break;
     case 8:
     case 39:
-        pos->x = F(ent, 0x200);
-        pos->y = F(ent, 0x2CC);
-        pos->z = F(ent, 0x208);
-        if (*(u16 *)(ent + 0x324) == 0x13) {
+        pos->x = F((char *)ent, 0x200);
+        pos->y = F((char *)ent, 0x2CC);
+        pos->z = F((char *)ent, 0x208);
+        if (ent->unk324 == 0x13) {
             vec_set(&tmp, 0.0f, 0.0f, 50.0f, 0.0f);
-            rot_yp(&tmp, ANGLE(ent));
+            rot_yp(&tmp, ANGLE((char *)ent));
             vec_add(pos, &tmp, pos);
         }
         break;
@@ -137,9 +137,9 @@ s16 func_09C729F0_game_sub(Vec *pos, char *ent, s32 idx, s32 kind, Vec *ofs, s32
         break;
     case 11:
         func_08865F24(ent, pos, idx);
-        pos->y = F(ent, 0x2CC);
+        pos->y = F((char *)ent, 0x2CC);
         vec_set(&tmp, 0.0f, 0.0f, 20.0f, 0.0f);
-        rot_yp(&tmp, ANGLE(ent));
+        rot_yp(&tmp, ANGLE((char *)ent));
         vec_add(pos, &tmp, pos);
         break;
     case 12:
@@ -156,7 +156,7 @@ s16 func_09C729F0_game_sub(Vec *pos, char *ent, s32 idx, s32 kind, Vec *ofs, s32
         break;
     case 13:
         func_08865F24(ent, pos, idx);
-        pos->y = F(ent, 0x2CC);
+        pos->y = F((char *)ent, 0x2CC);
         break;
     case 14:
     case 15:
@@ -167,27 +167,27 @@ s16 func_09C729F0_game_sub(Vec *pos, char *ent, s32 idx, s32 kind, Vec *ofs, s32
         pos->y = func_09C3DA00_game_sub(D_09D1A060_game_sub, pos);
         break;
     case 16:
-        if (*(u8 *)(ent + 0x1E9) == 1) {
+        if (ent->unk1E9 == 1) {
             func_08865F24(ent, pos, idx);
         } else {
-            vec_set(pos, F(ent, 0x200), F(ent, 0x2CC), F(ent, 0x208), 0.0f);
+            vec_set(pos, F((char *)ent, 0x200), F((char *)ent, 0x2CC), F((char *)ent, 0x208), 0.0f);
         }
         vec_set(&tmp, 0.0f, 0.0f, -50.0f, 0.0f);
-        rot_yp(&tmp, ANGLE(ent));
+        rot_yp(&tmp, ANGLE((char *)ent));
         vec_add(pos, &tmp, pos);
         break;
     case 17:
         func_08865F24(ent, pos, idx);
-        pos->y = F(ent, 0x2CC);
+        pos->y = F((char *)ent, 0x2CC);
         vec_set(&tmp, 0.0f, 0.0f, -25.0f, 0.0f);
-        rot_yp(&tmp, ANGLE(ent));
+        rot_yp(&tmp, ANGLE((char *)ent));
         vec_add(pos, &tmp, pos);
         break;
     case 21:
         if (ofs != 0) {
             vec_copy(ofs, &tmp);
         } else {
-            switch (*(u8 *)(ent + 0x1E8)) {
+            switch (ent->unk1E8) {
             case 0:
             case 7:
                 vec_set(&tmp, 10.0f, -2.0f, 190.0f, 0.0f);
@@ -234,13 +234,13 @@ s16 func_09C729F0_game_sub(Vec *pos, char *ent, s32 idx, s32 kind, Vec *ofs, s32
         vec_set(&tmp, -5.0f, 0.0f, 50.0f, 0.0f);
         vec_xform(m, &tmp, &tmp);
         pos->x = m->t.x + tmp.x;
-        pos->y = F(ent, 0x2CC);
+        pos->y = F((char *)ent, 0x2CC);
         pos->z = m->t.z + tmp.z;
         break;
     case 25:
         vec_set(&tmp, 0.0f, 0.0f, 125.0f, 0.0f);
-        rot_yp(&tmp, ANGLE(ent));
-        vec_add((Vec *)(ent + 0x200), &tmp, pos);
+        rot_yp(&tmp, ANGLE((char *)ent));
+        vec_add((Vec *)&ent->unk200, &tmp, pos);
         break;
     case 26:
         m = func_08865F68(ent, idx);
@@ -263,15 +263,15 @@ s16 func_09C729F0_game_sub(Vec *pos, char *ent, s32 idx, s32 kind, Vec *ofs, s32
         break;
     case 36:
         func_08865F24(ent, pos, idx);
-        pos->y = 90.0f + F(ent, 0x2CC);
+        pos->y = 90.0f + F((char *)ent, 0x2CC);
         break;
     case 37:
     case 38:
         vec_set(&tmp, 0.0f, 0.0f, 130.0f, 0.0f);
-        rot_yp(&tmp, ANGLE(ent));
-        pos->x = F(ent, 0x200) + tmp.x;
-        pos->y = F(ent, 0x2CC);
-        pos->z = F(ent, 0x208) + tmp.z;
+        rot_yp(&tmp, ANGLE((char *)ent));
+        pos->x = F((char *)ent, 0x200) + tmp.x;
+        pos->y = F((char *)ent, 0x2CC);
+        pos->z = F((char *)ent, 0x208) + tmp.z;
         break;
     case 1:
     case 2:
@@ -289,7 +289,7 @@ s16 func_09C729F0_game_sub(Vec *pos, char *ent, s32 idx, s32 kind, Vec *ofs, s32
             tmp.x = pos->x;
             tmp.y = 20.0f + pos->y;
             tmp.z = pos->z;
-            func_09C7F420_game_sub(&tmp, *(u16 *)(ent + 0x1F4), 10, 0, 0.4f);
+            func_09C7F420_game_sub(&tmp, *(u16 *)((char *)ent + 0x1F4), 10, 0, 0.4f);
             func_09C6F068_game_sub(ent, 0xE, 0xE, 1.0f, 0, 0);
         }
     }

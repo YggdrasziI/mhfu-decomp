@@ -1,3 +1,4 @@
+#include "unk_objects.h"
 #pragma optimize_for_size off
 /* unit_09D4C2F0: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D4C2F0_em75.
@@ -48,11 +49,11 @@ extern f32 D_09D61580_em75;
 extern F2 D_09D61588_em75;
 extern f32 D_09D61590_em75;
 extern s8 func_088DE060(char *, s32);
-extern void func_08865F24(char *, Vec *, s16);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern s32 func_09CAED10(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *, char *);
 extern s32 __ptmf_test(f32 *);
 extern void func_09B67638(V24 *, s32);
-extern void func_09B674C0(V24 *, char *, s32, char *);
+extern void func_09B674C0(V24 *, UnkObj_A *, s32, char *);
 extern void func_09B671B8(V24 *);
 
 static inline char *get_entry(char *base, s32 i) {
@@ -169,7 +170,7 @@ static inline u8 is_current(char *o) {
 
 void func_09D4C2F0_em75(V24 *arg0) {
     char *o = (char *)arg0;
-    char *e;
+    UnkObj_A *e;
     s32 a;
     s32 b;
     u8 idx;
@@ -179,7 +180,7 @@ void func_09D4C2F0_em75(V24 *arg0) {
     Vec rot;
     Vec scl;
 
-    e = get_entry(D_09C121B0, *(u8 *)(o + 0x15));
+    e = (UnkObj_A *)get_entry(D_09C121B0, *(u8 *)(o + 0x15));
     if (e == 0) {
         set_pmf_none(o);
         return;
@@ -188,14 +189,14 @@ void func_09D4C2F0_em75(V24 *arg0) {
     func_09B674C0(arg0, e, *(u8 *)(o + 0xD), D_09D61438_em75);
     *(s32 *)(o + 0x34) = D_09D613E8_em75[*(u8 *)(o + 0x26)];
     *(s32 *)(o + 0x38) = 0;
-    *(u16 *)(o + 0x18) = *(u16 *)(e + 0x29A);
+    *(u16 *)(o + 0x18) = e->unk29A;
     if (*(u8 *)(o + 0x1C) != 0) {
         if (*(u8 *)(o + 0xD) == 3) {
-            a = abs_vfpu(*(s16 *)(e + 0x336) % 100);
-            b = abs_vfpu((f32)(u32)*(u16 *)(e + 0x32E));
+            a = abs_vfpu(*(s16 *)((char *)e + 0x336) % 100);
+            b = abs_vfpu((f32)(u32)*(u16 *)((char *)e + 0x32E));
         } else {
-            a = abs_vfpu(*(s16 *)(e + 0x334) % 100);
-            b = abs_vfpu((f32)(u32)*(u16 *)(e + 0x32C));
+            a = abs_vfpu(e->unk334 % 100);
+            b = abs_vfpu((f32)(u32)e->unk32C);
         }
         *(u8 *)(o + 0x1C) += (u8)(a - b - 1);
         if (*(s8 *)(o + 0x1C) < 0) {
@@ -207,12 +208,12 @@ void func_09D4C2F0_em75(V24 *arg0) {
     case 1:
         func_08865F24(e, &pos, 0x21);
         vec_copy(&D_09D61440_em75, &off);
-        vec_rot_y(&off, ANG(*(s32 *)(e + 0x1F4)));
+        vec_rot_y(&off, ANG(e->unk1F4));
         vec_add3(&off, &pos, &pos);
-        vec_set(&rot, 0.0f, ANG(*(s32 *)(e + 0x1F4)), 0.0f, 0.0f);
+        vec_set(&rot, 0.0f, ANG(e->unk1F4), 0.0f, 0.0f);
         if (is_current(o) == 1) {
             vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
-            k = func_088DE060(D_09A4F0D0, *(u8 *)(e + 0x1E8));
+            k = func_088DE060(D_09A4F0D0, e->unk1E8);
             idx = k;
             *(s32 *)(o + 0xE0) = func_09CAED10(0x1C, D_09D19760 + idx * 32 + 0x194A0, D_09D19760 + idx * 16 + 0x19A20,
                                                4, 0x55, &pos, &rot, &scl, D_09D61450_em75, D_09D61478_em75,

@@ -1,6 +1,7 @@
 /* unit_09AAE308: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AAE308_lobby_task.
  */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -148,23 +149,23 @@ static inline u16 vec_heading(Vec *v) {
     return (s32)(0.5f + 65536.0f * atan2_vfpu(v->x, v->z) / 6.2831855f);
 }
 
-extern void func_08865A64(char *, s32);
-extern void func_09AAEEA8_lobby_task(char *, s32, s32);
-extern void func_09AAFB68_lobby_task(char *);
+extern void func_08865A64(UnkObj_A *, s32);
+extern void func_09AAEEA8_lobby_task(UnkObj_A *, s32, s32);
+extern void func_09AAFB68_lobby_task(UnkObj_A *);
 
-void func_09AAE308_lobby_task(char *p) {
+void func_09AAE308_lobby_task(UnkObj_A *p) {
     f32 dist;
     Vec v;
 
     func_09AAFB68_lobby_task(p);
-    if (*(u8 *)(p + 0x280) == 1) {
+    if (p->unk280 == 1) {
         return;
     }
-    *(f32 *)(p + 0x654) = *(f32 *)(p + 0x204);
-    dist = vec_dist((Vec *)(p + 0x200), (Vec *)(p + 0x650));
-    v.x = *(f32 *)(p + 0x650) - *(f32 *)(p + 0x200);
-    v.z = *(f32 *)(p + 0x658) - *(f32 *)(p + 0x208);
-    switch (*(u8 *)(p + 0x299)) {
+    p->unk654 = p->unk204;
+    dist = vec_dist((Vec *)&p->unk200, (Vec *)&p->unk650);
+    v.x = p->unk650 - p->unk200;
+    v.z = p->unk658 - p->unk208;
+    switch (p->unk299) {
     case 5:
     case 6:
     case 7:
@@ -175,31 +176,31 @@ void func_09AAE308_lobby_task(char *p) {
     default:
         if (dist > 150.0f) {
             func_09AAEEA8_lobby_task(p, 0, 2);
-            *(u16 *)(p + 0x320) = vec_heading(&v);
+            *(u16 *)((char *)p + 0x320) = vec_heading(&v);
         } else if (dist > 20.0f) {
             func_09AAEEA8_lobby_task(p, 0, 1);
-            *(u16 *)(p + 0x320) = vec_heading(&v);
+            *(u16 *)((char *)p + 0x320) = vec_heading(&v);
         }
         break;
     case 2:
-        if (*(s16 *)(p + 0x670) == 0x13 && dist < 150.0f) {
+        if (p->unk670 == 0x13 && dist < 150.0f) {
             func_09AAEEA8_lobby_task(p, 0, 1);
         } else if (dist < 1.0f) {
-            *(s16 *)(p + 0x670) = 0;
+            p->unk670 = 0;
             func_09AAEEA8_lobby_task(p, 0, 4);
         } else {
-            *(u16 *)(p + 0x320) = vec_heading(&v);
+            *(u16 *)((char *)p + 0x320) = vec_heading(&v);
         }
         break;
     case 1:
         if (dist < 1.0f) {
-            *(s16 *)(p + 0x670) = 0;
+            p->unk670 = 0;
             func_09AAEEA8_lobby_task(p, 0, 0);
         } else if (dist > 150.0f) {
-            *(u16 *)(p + 0x320) = vec_heading(&v);
+            *(u16 *)((char *)p + 0x320) = vec_heading(&v);
             func_09AAEEA8_lobby_task(p, 0, 2);
         } else {
-            *(u16 *)(p + 0x320) = vec_heading(&v);
+            *(u16 *)((char *)p + 0x320) = vec_heading(&v);
         }
         break;
     }

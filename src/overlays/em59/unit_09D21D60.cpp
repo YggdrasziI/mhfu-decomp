@@ -1,6 +1,7 @@
 /* unit_09D21D60: module em59 (ULES01213)
  * Bounds (hypothesis): one function, func_09D21D60_em59.
  */
+#include "unk_objects.h"
 #pragma exceptions off
 #pragma optimize_for_size off
 
@@ -28,42 +29,42 @@ struct Obj {
 
 extern "C" {
 
-void func_09AC5228(char *p, s32 idx, s32 a2, s32 a3);
-void func_08865E40(char *p);
-u16 func_09AC8AF0(char *p, Vec *a, Vec *b);
-void func_09AC8CF8(char *p, char *q);
-void func_09D1DFE8_em59(char *p, u8 a);
+void func_09AC5228(UnkObj_A *p, s32 idx, s32 a2, s32 a3);
+void func_08865E40(UnkObj_A *p);
+u16 func_09AC8AF0(UnkObj_A *p, Vec *a, Vec *b);
+void func_09AC8CF8(UnkObj_A *p, char *q);
+void func_09D1DFE8_em59(UnkObj_A *p, u8 a);
 
-void func_09D21D60_em59(char *p) {
-    char *q = p + 0x790;
+void func_09D21D60_em59(UnkObj_A *p) {
+    char *q = p->unk790;
     Vec v; /* passed without being written, as in the original */
 
-    if (*(u8 *)(p + 0x299) == 0x1A) {
-        *(u16 *)(p + 0x35E) = 5;
+    if (p->unk299 == 0x1A) {
+        *(u16 *)((char *)p + 0x35E) = 5;
     }
-    switch (*(u8 *)(p + 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) += 1;
-        *(s32 *)(p + 0x410) &= ~2;
-        *(u8 *)(p + 0x280) = 2;
+        p->unk1D5 += 1;
+        p->unk410 &= ~2;
+        p->unk280 = 2;
         func_09AC5228(p, 0x12, 0, 0);
         *(u8 *)(q + 0x10) = 0;
         *(s32 *)(q + 0x30) = 0;
         *(s32 *)(q + 0x38) = 0;
         func_08865E40(p);
-        *(f32 *)(p + 0x244) = 20.0f;
-        if (*(u8 *)(p + 0x299) == 0x1A) {
-            *(u8 *)(p + 0x769) = 100;
+        p->unk244 = 20.0f;
+        if (p->unk299 == 0x1A) {
+            p->unk769 = 100;
         }
         break;
     case 1:
-        *(s32 *)(q + 0x34) = func_09AC8AF0(p, (Vec *)(p + 0x200), &v);
+        *(s32 *)(q + 0x34) = func_09AC8AF0(p, (Vec *)&p->unk200, &v);
         func_09AC8CF8(p, q + 0x30);
-        if (--*(s32 *)(p + 0x414) <= 0 ||
-            *(f32 *)(p + 0x204) > 1000.0f + *(f32 *)(p + 0x5D4)) {
-            *(u8 *)(p + 0x1D5) += 1;
+        if (--p->unk414 <= 0 ||
+            p->unk204 > 1000.0f + p->unk5D4) {
+            p->unk1D5 += 1;
             func_08865E40(p);
-            if (*(u8 *)(p + 0x299) == 0x1A) {
+            if (p->unk299 == 0x1A) {
                 ((Obj *)p)->v88(2, 0x1B, 1);
             } else {
                 func_09D1DFE8_em59(p, 0);
@@ -71,13 +72,13 @@ void func_09D21D60_em59(char *p) {
         }
         break;
     case 2:
-        if (*(u8 *)(p + 0x6DB) != 0) {
+        if (p->unk6DB != 0) {
             ((Obj *)p)->v88(2, 0x1B, 1);
         }
         break;
     }
-    if (*(f32 *)(p + 0x204) < *(f32 *)(p + 0x2CC)) {
-        *(f32 *)(p + 0x204) = *(f32 *)(p + 0x2CC);
+    if (p->unk204 < p->unk2CC) {
+        p->unk204 = p->unk2CC;
     }
 }
 

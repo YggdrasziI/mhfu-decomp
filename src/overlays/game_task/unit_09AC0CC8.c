@@ -49,7 +49,7 @@ u8 *func_09AC0CC8_game_task(char *self, u8 *p) {
         for (; i < 4; i++) {
             o = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, i);
             if (o != 0 && o->unk1E8 != 0xC
-                && (u8)((*(s32 *)((char *)o + 4) & 1) != 0) != 0
+                && (u8)((o->unk4 & 1) != 0) != 0
                 && *(u16 *)(self + 0x29A) == o->unk29A) {
                 cnt++;
                 if (cnt > 1) {

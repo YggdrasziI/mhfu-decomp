@@ -21,7 +21,7 @@ void func_09D20838_em02(UnkObj_A *p, s32 arg1) {
     switch (s) {
     case 0:
         p->unk1D5 = s + 1;
-        *(u32 *)((char *)p + 0x410) &= ~2;
+        p->unk410 &= ~2;
         p->unk280 = 2;
         *(s32 *)(q + 0x54) = 0x100;
         func_09AC5228(p, 10, 0, 0);

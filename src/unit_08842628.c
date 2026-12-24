@@ -54,8 +54,8 @@ void func_08842628(char *arg0) {
         e = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, i);
         if (e == 0) continue;
         if (e->unk1E6 == D_089CC438->unk28) continue;
-        if ((s32)((*(u32 *)((char *)e + 4) & 1) != 0) == 0) continue;
-        if ((s32)((*(u32 *)((char *)e + 4) & 2) != 0) == 0) continue;
+        if ((s32)((e->unk4 & 1) != 0) == 0) continue;
+        if ((s32)((e->unk4 & 2) != 0) == 0) continue;
         if ((u8)func_08865BAC((char *)e) == 0) continue;
         if (e->unk1E8 == 0xC) continue;
         mtx_identity(mtx);

@@ -254,7 +254,7 @@ void func_09AC4938_lobby_task(UnkObj_A *obj) {
     switch (obj->unk1D5) {
     case 0:
         *(u8 *)(D_09CFBBF0 + 4) = 1;
-        *(u8 *)((char *)obj + 0x4EE) = 0;
+        obj->unk4EE = 0;
         func_09ABD108_lobby_task(obj, 0x3E9, 4, 0, 0);
         obj->unk200 = 7730.0f;
         obj->unk204 = 110.0f;

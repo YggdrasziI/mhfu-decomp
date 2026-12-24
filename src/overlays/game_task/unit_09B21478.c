@@ -25,17 +25,17 @@ void func_09B21478_game_task(UnkObj_A *p) {
     u16 t;
     u16 diff;
 
-    *(u8 *)((char *)p + 0x613) = 1;
+    p->unk613 = 1;
     p->unk2BA = 2;
     p->unk4C0 = 2;
     p->unk523 = 1;
-    *(u8 *)((char *)p + 0x575) = 2;
-    *(u8 *)((char *)p + 0x276) = 2;
+    p->unk575 = 2;
+    p->unk276 = 2;
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 = p->unk1D5 + 1;
         p->unk280 = 0;
-        *(u32 *)((char *)p + 0x410) &= ~2;
+        p->unk410 &= ~2;
         p->unk76A = func_09AC8AF0_game_task(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
         func_09AC5228_game_task(p, 0x23, 0, 0);
         break;

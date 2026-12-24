@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B3CD90_game_task. C++ for the
  * virtual call (vtable offset 0x88); Obj is a placeholder type.
  */
+#include "unk_objects.h"
 
 /* func_09B3CD90_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
@@ -50,26 +51,26 @@ extern "C" void func_09AC5228_game_task(Obj *, s32, s32, s32);
 extern "C" void func_08865A64(Obj *, s32);
 
 extern "C" void func_09B3CD90_game_task(Obj *o) {
-    char *p = (char *)o;
+    UnkObj_A *p = (UnkObj_A *)o;
 
     func_09AD8768_game_task(o);
-    switch (*(u8 *)(p + 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) += 1;
-        *(u8 *)(p + 0x280) = 0;
-        *(u8 *)(p + 0x5F7) = 0;
+        p->unk1D5 += 1;
+        p->unk280 = 0;
+        *(u8 *)((char *)p + 0x5F7) = 0;
         func_09ABAEF0_game_task(o);
         func_09AC5228_game_task(o, 0x41, 0, 0);
         func_08865A64(o, 0x20000);
         break;
     case 1:
-        if (--*(s32 *)(p + 0x414) <= 0) {
-            *(u8 *)(p + 0x1D5) += 1;
+        if (--p->unk414 <= 0) {
+            p->unk1D5 += 1;
             o->v88(0, 0x1B, 4);
         }
         break;
     case 2:
-        if (*(u8 *)(p + 0x6DB) != 0) {
+        if (p->unk6DB != 0) {
             o->v88(0, 0x1B, 4);
         }
         break;

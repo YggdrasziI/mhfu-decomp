@@ -66,7 +66,7 @@ void func_09B36F10_game_task(UnkObj_A *o, s32 a1) {
         func_09B31A10_game_task(o, 0, 0);
         return;
     }
-    *(u8 *)((char *)o + 0x613) = 1;
+    o->unk613 = 1;
     o->unk2BA = 2;
     switch (o->unk1D5) {
     case 0:
@@ -94,7 +94,7 @@ void func_09B36F10_game_task(UnkObj_A *o, s32 a1) {
         if (o->unk1E8 == 0x54) {
             g = (char *)D_089CC438;
             if (o->unk29A == *(u16 *)(g + 0x6AF0E)) {
-                vec_set(&v, o->unk200, *(f32 *)((char *)o + 0x2A0), o->unk208, 1.0f);
+                vec_set(&v, o->unk200, o->unk2A0, o->unk208, 1.0f);
                 if (*(u16 *)(g + 0x1C) & 3) {
                     func_09C6F4B8(&v.x, 0x14, 20.0f);
                 }

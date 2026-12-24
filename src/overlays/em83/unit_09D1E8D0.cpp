@@ -1,6 +1,8 @@
 /* unit_09D1E8D0: module em83 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1E8D0_em83.
  */
+#include "unk_objects.h"
+
 /* em83 overlay: 0x09D1E8D0-0x09D1E958. */
 
 #pragma exceptions off
@@ -48,16 +50,16 @@ public:
     virtual void vfunc_88(s32 a, s32 b, s32 c);
 };
 
-extern "C" void func_09D1E8D0_em83(char *obj, s32 arg1) {
-    *(f32 *)(obj + 0x4B0) = 1.0f;
-    *(u8 *)(obj + 0x280) = 4;
-    *(u32 *)(obj + 0x410) &= ~2;
-    *(u8 *)(obj + 0x4B5) = 1;
+extern "C" void func_09D1E8D0_em83(UnkObj_A *obj, s32 arg1) {
+    obj->unk4B0 = 1.0f;
+    obj->unk280 = 4;
+    obj->unk410 &= ~2;
+    obj->unk4B5 = 1;
     if (arg1 == 0) {
-        *(f32 *)(obj + 0x2A8) = 500.0f;
+        obj->unk2A8 = 500.0f;
         ((Obj *)obj)->vfunc_88(2, 0, 0);
     } else {
-        *(f32 *)(obj + 0x2A8) = 1000.0f;
+        obj->unk2A8 = 1000.0f;
         ((Obj *)obj)->vfunc_88(2, 0x1F, 0);
     }
 }

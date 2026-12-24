@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B0B1E8_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B0B1E8_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -74,8 +75,8 @@ extern "C" u16 D_09CE5220[];
 extern "C" Key D_09BDA768_game_task[];
 extern "C" KeyEnt D_09BDA76C_game_task[];
 
-extern "C" s32 func_0886A58C(char *arg0, char *arg1);
-extern "C" u16 func_09AC8AF0_game_task(char *, Vec *, Vec *);
+extern "C" s32 func_0886A58C(char *arg0, UnkObj_A *arg1);
+extern "C" u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -129,11 +130,11 @@ static inline u16 conv_id(u16 id) {
     return base_id(id);
 }
 
-static inline s32 find_ent(char *p) {
+static inline s32 find_ent(UnkObj_A *p) {
     s32 i;
 
     for (i = 0; D_09BDA768_game_task[i].id != -1; i++) {
-        if (D_09BDA768_game_task[i].id == conv_id(*(u16 *)(p + 0x29A))) {
+        if (D_09BDA768_game_task[i].id == conv_id(p->unk29A)) {
             break;
         }
     }
@@ -141,48 +142,48 @@ static inline s32 find_ent(char *p) {
 }
 
 extern "C" void func_09B0B1E8_game_task(Obj *obj, int arg1) {
-    char *p = (char *)obj;
+    UnkObj_A *p = (UnkObj_A *)obj;
     Ent *e;
     s32 i;
     s32 r;
     char *d;
 
-    switch (*(u8 *)(p + 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
         if (func_0886A58C(D_08A62C7C, p) != 0) {
             i = find_ent(p);
             e = D_09BDA76C_game_task[i].ent;
             if (e != 0 && i != -1) {
-                if (*(u16 *)(p + 0x29A) == 0x32) {
+                if (p->unk29A == 0x32) {
                     e->count = 1;
                 }
-                r = *(u16 *)(p + 0x322) % e->count;
+                r = p->unk322 % e->count;
                 if (e->type == 0) {
                     d = e->data + r * 24;
                     if (d != 0) {
                         Vec b;
-                        vec_set((Vec *)(p + 0x200), ((f32 *)d)[0], ((f32 *)d)[1], ((f32 *)d)[2], 1.0f);
-                        vec_copy((Vec *)(p + 0x200), (Vec *)(p + 0x210));
+                        vec_set((Vec *)&p->unk200, ((f32 *)d)[0], ((f32 *)d)[1], ((f32 *)d)[2], 1.0f);
+                        vec_copy((Vec *)&p->unk200, (Vec *)((char *)p + 0x210));
                         vec_set(&b, ((f32 *)d)[3], ((f32 *)d)[4], ((f32 *)d)[5], 1.0f);
-                        *(s32 *)(p + 0x1F4) = func_09AC8AF0_game_task(p, (Vec *)(p + 0x200), &b);
+                        p->unk1F4 = func_09AC8AF0_game_task(p, (Vec *)&p->unk200, &b);
                     }
                 } else if (e->type == 1) {
                     d = e->data + r * 16;
                     if (d != 0) {
-                        vec_set((Vec *)(p + 0x200), ((f32 *)d)[0], ((f32 *)d)[1], ((f32 *)d)[2], 1.0f);
-                        vec_copy((Vec *)(p + 0x200), (Vec *)(p + 0x210));
-                        *(s32 *)(p + 0x1F4) = *(u16 *)(d + 0xC);
+                        vec_set((Vec *)&p->unk200, ((f32 *)d)[0], ((f32 *)d)[1], ((f32 *)d)[2], 1.0f);
+                        vec_copy((Vec *)&p->unk200, (Vec *)((char *)p + 0x210));
+                        p->unk1F4 = *(u16 *)(d + 0xC);
                     }
                 }
                 obj->v_88(7, e->arg, 0);
-            } else if (*(s32 *)(p + 0x5C4) == 0) {
+            } else if (*(s32 *)((char *)p + 0x5C4) == 0) {
                 obj->v_88(0, 12, 0);
             } else {
-                *(u8 *)(p + 0x4B4) = 5;
+                p->unk4B4 = 5;
                 obj->v_88(0, 10, 0);
             }
         } else {
-            *(u8 *)(p + 0x1D4) = 2;
+            p->unk1D4 = 2;
         }
         break;
     }

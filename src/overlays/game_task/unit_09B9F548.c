@@ -1,6 +1,7 @@
 /* unit_09B9F548: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B9F548_game_task.
  */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -51,13 +52,13 @@ static inline void vec_rot_y(Vec *v, f32 a) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-extern void func_08865F24(char *, Vec *, s16);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 
-void func_09B9F548_game_task(char *o, char *owner) {
+void func_09B9F548_game_task(char *o, UnkObj_A *owner) {
     Vec v;
 
     if (*(u8 *)(o + 0xD) == 0) {
-        if (*(u8 *)(owner + 0x1E8) == 0x4F) {
+        if (owner->unk1E8 == 0x4F) {
             func_08865F24(owner, &v, 0xB);
             *(f32 *)(o + 0x40) = v.x;
             *(f32 *)(o + 0x44) = v.y;
@@ -69,9 +70,9 @@ void func_09B9F548_game_task(char *o, char *owner) {
             *(f32 *)(o + 0x48) = v.z;
         }
     }
-    *(s32 *)(o + 0x90) = *(s32 *)(owner + 0x1F0);
-    *(s32 *)(o + 0x94) = *(s32 *)(owner + 0x1F4);
-    *(s32 *)(o + 0x98) = *(s32 *)(owner + 0x1F8);
+    *(s32 *)(o + 0x90) = owner->unk1F0;
+    *(s32 *)(o + 0x94) = owner->unk1F4;
+    *(s32 *)(o + 0x98) = owner->unk1F8;
     vec_set((Vec *)(o + 0xE0), 0.0f, 0.0f, 1.0f, 1.0f);
     vec_rot_y((Vec *)(o + 0xE0), ANG(*(s32 *)(o + 0x94) + *(u16 *)(o + 0xF4)));
     *(f32 *)(o + 0xE0) *= *(f32 *)(o + 0xF0);

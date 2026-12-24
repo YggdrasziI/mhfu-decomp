@@ -19,6 +19,7 @@ typedef struct {
     Ent *list;
 } Key;
 
+#include "unk_objects.h"
 #include "unk_game.h"
 #include "unk_records.h"
 
@@ -58,7 +59,7 @@ static inline u16 cur_id(u16 id) {
     return base_id(id);
 }
 
-s32 func_09ABE400_game_task(char *self) {
+s32 func_09ABE400_game_task(UnkObj_A *self) {
     Key **tbl;
     Key *k;
     Ent *e;
@@ -66,13 +67,13 @@ s32 func_09ABE400_game_task(char *self) {
     u16 a;
     u16 b;
 
-    tbl = (Key **)D_09BB89B0_game_task[*(u8 *)(self + 0x1E8)].unk15C;
+    tbl = (Key **)D_09BB89B0_game_task[self->unk1E8].unk15C;
     if (tbl == 0) {
         return 0;
     }
     k = tbl[D_089CC438->unk6AF10];
     while (1) {
-        if (k->key == -1 || k->key == *(u8 *)(self + 0x5F3)) {
+        if (k->key == -1 || k->key == self->unk5F3) {
         e = k->list;
         i = 0;
         do {
@@ -80,7 +81,7 @@ s32 func_09ABE400_game_task(char *self) {
                 goto found;
             }
             a = cur_id(e->id);
-            b = cur_id(*(u16 *)(self + 0x29A));
+            b = cur_id(self->unk29A);
             if (a == b) {
             found:
                 return e->val;

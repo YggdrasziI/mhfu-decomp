@@ -16,8 +16,8 @@ extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09D1EC28_em15(UnkObj_A *);
 
 void func_09D22C98_em15(UnkObj_A *p) {
-    *(u8 *)((char *)p + 0x529) = 5;
-    p->unk204 = *(f32 *)((char *)p + 0x2A0);
+    p->unk529 = 5;
+    p->unk204 = p->unk2A0;
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;

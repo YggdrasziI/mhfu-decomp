@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09D272E0_em21.
  * Same shape as func_09D2A588_em54 (src/overlays/em54/unit_09D2A588.cpp).
  */
+#include "unk_objects.h"
+
 /* func_09D272E0_em21 (em21.ovl, ULES01213) */
 
 typedef int s32;
@@ -46,18 +48,18 @@ struct Obj {
 
 extern "C" char *D_08A62C7C;
 
-extern "C" s32 func_0886A58C(char *arg0, char *arg1);
+extern "C" s32 func_0886A58C(char *arg0, UnkObj_A *arg1);
 
 extern "C" void func_09D272E0_em21(Obj *obj) {
-    char *p = (char *)obj;
+    UnkObj_A *p = (UnkObj_A *)obj;
 
-    switch (*(u8 *)(p + 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
         if (func_0886A58C(D_08A62C7C, p) != 0) {
-            *(u8 *)(p + 0x280) = 4;
+            p->unk280 = 4;
             obj->v_88(2, 0, 0);
         } else {
-            *(u8 *)(p + 0x1D4) = 2;
+            p->unk1D4 = 2;
         }
         break;
     case 1:

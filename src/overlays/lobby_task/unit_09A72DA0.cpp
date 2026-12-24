@@ -1,6 +1,7 @@
 /* unit_09A72DA0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A72DA0_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* Scene state machine step (state at +0x1C): puts the player back in the hall, then sets the next step at +0x2C. */
@@ -46,7 +47,7 @@ extern s32 func_09C1BFA0(char *);
 extern void func_09C1C0F0(char *, s32);
 extern void func_09C1C1C0(char *);
 extern void func_09A6C180_lobby_task(char *);
-extern void func_09AAF0B0_lobby_task(char *, s32, s32, s32);
+extern void func_09AAF0B0_lobby_task(UnkObj_A *, s32, s32, s32);
 extern void func_09ADBB50_lobby_task(char *, u16);
 extern void func_09ADC250_lobby_task(char *);
 extern void func_09ADC908_lobby_task(char *);
@@ -81,18 +82,18 @@ extern "C" void func_09A72DA0_lobby_task(char *arg0) {
         break;
     case 2:
         if (busy() == 0) {
-            char *o;
+            UnkObj_A *o;
 
             func_08882F04(D_08A62D8C, 0, 0);
             func_08882BB8(D_08A62D8C, 0, 8);
-            o = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+            o = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
             func_09AAF0B0_lobby_task(o, 0, 0, 0);
-            *(f32 *)(o + 0x200) = 5035.0f;
-            *(f32 *)(o + 0x204) = 0.0f;
-            *(f32 *)(o + 0x208) = 5150.0f;
-            *(f32 *)(o + 0x20C) = 0.0f;
-            *(s32 *)(o + 0x554) = 0;
-            *(s32 *)(o + 0x1F4) = *(u16 *)(o + 0x320) = 0;
+            o->unk200 = 5035.0f;
+            o->unk204 = 0.0f;
+            o->unk208 = 5150.0f;
+            o->unk20C = 0.0f;
+            *(s32 *)((char *)o + 0x554) = 0;
+            o->unk1F4 = *(u16 *)((char *)o + 0x320) = 0;
             func_09C1C0F0(D_09CFB898, 0);
             func_09ADC250_lobby_task(D_09B23A98_lobby_task);
             func_09C1AEC0(D_09CFB898);

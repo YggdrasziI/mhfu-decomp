@@ -1,6 +1,7 @@
 /* unit_09B27728: overlay game_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09B27728_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B27728_game_task: sets the float at 0x4B0 to 1.0, updates the flag
  * word at 0x410 and a few state bytes, then tail-calls the virtual method
@@ -47,11 +48,11 @@ struct VObj {
     virtual void vfunc_88(s32, s32, s32);
 };
 
-extern "C" void func_09B27728_game_task(char *self) {
-    *(float *)(self + 0x4B0) = 1.0f;
-    *(u8 *)(self + 0x280) = 0;
-    *(s32 *)(self + 0x410) &= ~2;
-    *(u8 *)(self + 0x4B5) = 1;
-    *(s32 *)(self + 0x410) |= 1;
+extern "C" void func_09B27728_game_task(UnkObj_A *self) {
+    self->unk4B0 = 1.0f;
+    self->unk280 = 0;
+    self->unk410 &= ~2;
+    self->unk4B5 = 1;
+    self->unk410 |= 1;
     ((VObj *)self)->vfunc_88(0, 1, 0);
 }

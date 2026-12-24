@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AD9CD8_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AD9CD8_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
@@ -19,20 +20,20 @@ typedef struct {
     s32 idx_front;
 } TurnArgs;
 
-extern u16 func_09AC8AF0_game_task(char *, Vec *, Vec *);
-extern void func_08865A64(char *, s32);
-extern void func_09AC5228_game_task(char *, s32, s32, s32);
+extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
+extern void func_08865A64(UnkObj_A *, s32);
+extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 
-void func_09AD9CD8_game_task(char *p, TurnArgs *q, s32 flip) {
+void func_09AD9CD8_game_task(UnkObj_A *p, TurnArgs *q, s32 flip) {
     u32 diff;
     u16 r;
 
     if (flip == 0) {
-        *(u16 *)(p + 0x76A) = func_09AC8AF0_game_task(p, (Vec *)(p + 0x200), (Vec *)(p + 0x5D0));
+        p->unk76A = func_09AC8AF0_game_task(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
     } else {
-        *(u16 *)(p + 0x76A) = func_09AC8AF0_game_task(p, (Vec *)(p + 0x200), (Vec *)(p + 0x5D0)) - 0x8000;
+        p->unk76A = func_09AC8AF0_game_task(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0) - 0x8000;
     }
-    diff = (u16)(*(u16 *)(p + 0x76A) - *(s32 *)(p + 0x1F4));
+    diff = (u16)(p->unk76A - p->unk1F4);
     r = q->range;
     if (r != 0 && (diff <= r || diff >= 0x10000 - (u32)r)) {
         func_08865A64(p, 0x20000);

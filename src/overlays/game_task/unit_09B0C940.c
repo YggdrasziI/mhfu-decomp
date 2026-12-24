@@ -19,19 +19,19 @@ void func_09B0C940_game_task(UnkObj_A *o) {
     switch (o->unk1D5) {
     case 0:
         o->unk1D5 += 1;
-        *(u32 *)((char *)o + 0x410) &= ~2;
+        o->unk410 &= ~2;
         o->unk280 = 0;
         func_09AC5228_game_task(o, 1, 0, 0);
-        *(u32 *)((char *)o + 0x638) &= ~0x8000;
-        *(u32 *)((char *)o + 0x4) |= 4;
+        o->unk638 &= ~0x8000;
+        o->unk4 |= 4;
         o->unk230 = 0;
         o->unk4B5 = 0;
         break;
     case 1:
         if (func_0884FB38(D_089CC438, 0x154) == 1) {
             o->unk1D5 += 1;
-            *(u32 *)((char *)o + 0x638) |= 0x8000;
-            *(u32 *)((char *)o + 0x4) &= ~4;
+            o->unk638 |= 0x8000;
+            o->unk4 &= ~4;
             o->unk230 = 0xFF;
             func_09B0DDC8_game_task(o);
         }

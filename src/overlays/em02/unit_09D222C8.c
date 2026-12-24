@@ -27,7 +27,7 @@ void func_09D222C8_em02(UnkObj_A *p) {
     case 0:
         p->unk1D5 = s + 1;
         p->unk280 = 2;
-        *(u32 *)((char *)p + 0x410) &= ~2;
+        p->unk410 &= ~2;
         func_09AC5228(p, 0x1F, 0, 0);
         p->unk414 = 0x5A;
         *(s32 *)(q + 0x54) = 0x100;

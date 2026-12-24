@@ -17,7 +17,7 @@ void func_09D20200_em14(UnkObj_A *self) {
     case 0:
         self->unk1D5 = s + 1;
         self->unk280 = 0;
-        *(u32 *)((char *)self + 0x410) &= ~2;
+        self->unk410 &= ~2;
         func_09AC5228(self, 0x1A, 0, 0);
         break;
     case 1:

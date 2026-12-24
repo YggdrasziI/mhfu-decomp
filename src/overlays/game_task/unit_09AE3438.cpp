@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AE3438_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AE3438_game_task (game_task.ovl, ULES01213) */
 
@@ -47,17 +48,17 @@ struct Obj {
 
 extern "C" char *D_08A62C7C;
 
-extern "C" s32 func_0886A58C(char *arg0, char *arg1);
+extern "C" s32 func_0886A58C(char *arg0, UnkObj_A *arg1);
 
 extern "C" void func_09AE3438_game_task(Obj *obj) {
-    char *p = (char *)obj;
+    UnkObj_A *p = (UnkObj_A *)obj;
 
-    switch (*(u8 *)(p + 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
         if (func_0886A58C(D_08A62C7C, p) != 0) {
             obj->v_88(0, 1, 0);
         } else {
-            *(u8 *)(p + 0x1D4) = 2;
+            p->unk1D4 = 2;
         }
         break;
     case 1:

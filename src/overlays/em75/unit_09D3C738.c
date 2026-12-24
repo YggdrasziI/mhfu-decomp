@@ -25,7 +25,7 @@ s32 func_09D3C738_em75(UnkObj_A *p) {
     if (!(ST(0xC) || ST(0xD) || ST(0xE) || ST(0x11) || ST(0x12) || ST(0x13) || ST(0x18) || ST(0x1A) ||
           p->unk280 == 2 || p->unk579 != 0)) {
         if (p->unk1E8 == 0x51) {
-            if (*(u8 *)((char *)p + 0x59A) > 3 && (s32)((*(u32 *)((char *)p + 0x638) & 0x20) != 0) != 0) {
+            if (p->unk59A > 3 && (s32)((p->unk638 & 0x20) != 0) != 0) {
                 return 1;
             }
         } else {

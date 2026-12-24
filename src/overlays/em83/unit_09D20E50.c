@@ -71,7 +71,7 @@ void func_09D20E50_em83(UnkObj_A *o) {
         func_09AC5228(o, 0x67, 0, 0);
         o->unk1D5 += 1;
         o->unk1D7 = 0;
-        *(u32 *)((char *)o + 0x410) &= ~2;
+        o->unk410 &= ~2;
         *(s32 *)((char *)o + 0x240) = 0;
         *(s32 *)((char *)o + 0x244) = 0;
         func_08865E64(o);

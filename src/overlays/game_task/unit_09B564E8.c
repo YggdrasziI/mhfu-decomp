@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B564E8_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B564E8_game_task: if func_08865BAC accepts the entity, rotates the
  * given offset about Y by the entity angle at +0x1F4, adds it to the point
@@ -18,8 +19,8 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern u8 func_08865BAC(char *);
-extern void func_08865F24(char *, Vec *, s32);
+extern u8 func_08865BAC(UnkObj_A *);
+extern void func_08865F24(UnkObj_A *, Vec *, s32);
 extern void func_09C6F5E8(Vec *, s32, f32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -49,18 +50,18 @@ static inline void rot_yp(Vec *v, f32 a) {
     }
 }
 
-void func_09B564E8_game_task(char *p, s32 a1, u8 a2, f32 scale, Vec *off) {
+void func_09B564E8_game_task(UnkObj_A *p, s32 a1, u8 a2, f32 scale, Vec *off) {
     Vec w;
     Vec v;
 
     if (func_08865BAC(p)) {
         vec_copy(off, &v);
-        rot_yp(&v, 6.2831855f * (360.0f * (f32)*(s32 *)(p + 0x1F4) / 65536.0f / 360.0f));
+        rot_yp(&v, 6.2831855f * (360.0f * (f32)p->unk1F4 / 65536.0f / 360.0f));
         func_08865F24(p, &w, a1);
-        w.y = *(f32 *)(p + 0x2CC);
+        w.y = p->unk2CC;
         w.x = w.x + v.x;
         w.y = w.y + v.y;
         w.z = w.z + v.z;
-        func_09C6F5E8(&w, a2, scale * *(f32 *)(p + 0x220));
+        func_09C6F5E8(&w, a2, scale * p->unk220);
     }
 }

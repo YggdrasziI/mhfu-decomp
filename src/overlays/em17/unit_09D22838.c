@@ -26,7 +26,7 @@ void func_09D22838_em17(UnkObj_A *p) {
     case 1:
         if (func_09AD95B8(p, 0xE38, 2, 6, 5) != 0) {
             p->unk1D5 += 1;
-            *(u32 *)((char *)p + 0x410) &= ~2;
+            p->unk410 &= ~2;
             func_09AC5228(p, 0x69, 0, 0);
         }
         break;
@@ -39,7 +39,7 @@ void func_09D22838_em17(UnkObj_A *p) {
             }
         }
         if ((s32)((p->unkBC & 1) != 0) == 0) {
-            *(u32 *)((char *)p + 0x410) &= ~2;
+            p->unk410 &= ~2;
             p->unk1D5 += 1;
             func_09D1E7B8_em17(p);
         }

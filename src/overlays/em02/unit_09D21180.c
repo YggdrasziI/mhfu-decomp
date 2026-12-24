@@ -63,7 +63,7 @@ void func_09D21180_em02(UnkObj_A *o, s32 flag) {
     switch (o->unk1D5) {
     case 0:
         o->unk1D5 += 1;
-        *(u32 *)((char *)o + 0x410) &= ~2;
+        o->unk410 &= ~2;
         o->unk280 = 2;
         *(s32 *)(p + 0x54) = 0x100;
         func_09AC5228(o, 10, 0, 0);
@@ -77,7 +77,7 @@ void func_09D21180_em02(UnkObj_A *o, s32 flag) {
         func_09ACF980(o, p + 0x40, 0.0f, 0.0f);
         func_09AC8CF8(o, p + 0x40);
         d = dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0);
-        if (*(u32 *)((char *)o + 0x278) & 0xF000000F) {
+        if (o->unk278 & 0xF000000F) {
             o->unk204 += 20.0f;
         }
         k = flag == 0 ? 100.0f : 10.0f;

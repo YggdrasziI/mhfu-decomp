@@ -3,7 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  * Speed setting (`#pragma optimize_for_size off`): needed to match.
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -20,22 +20,22 @@ typedef struct {
 
 extern char *func_088697D4(char *, u16, s32, s8);
 
-char *func_0886DD3C(char *arg0, char *arg1) {
+char *func_0886DD3C(char *arg0, UnkObj_A *arg1) {
     s32 i;
     char *a;
     char *p;
     Entry *e;
 
     for (i = 0; i <= *(s8 *)(arg0 + 0x20); i++) {
-        a = func_088697D4(arg0, *(u16 *)(arg1 + 0x29A), 0, i);
-        p = func_088697D4(arg0, *(u16 *)(arg1 + 0x29A), 1, i);
+        a = func_088697D4(arg0, arg1->unk29A, 0, i);
+        p = func_088697D4(arg0, arg1->unk29A, 1, i);
         if (a != 0) {
             while (1) {
                 if (*(s16 *)p < 0) {
                     break;
                 }
-                if (*(u16 *)(arg1 + 0x1E6) == *(s8 *)(p + 0x34)) {
-                    if (*(s16 *)(arg1 + 0x4AC) == *(s16 *)(p + 0x2C)) {
+                if (arg1->unk1E6 == *(s8 *)(p + 0x34)) {
+                    if (arg1->unk4AC == *(s16 *)(p + 0x2C)) {
                         return p;
                     }
                 }
@@ -48,7 +48,7 @@ char *func_0886DD3C(char *arg0, char *arg1) {
         if (e->unkC != 0) {
             p = (char *)(e->unkC + *(s32 *)(arg0 + 0x50));
             while (*(s16 *)p != -1) {
-                if (*(s16 *)(arg1 + 0x4AC) == *(s16 *)(p + 0x2C)) {
+                if (arg1->unk4AC == *(s16 *)(p + 0x2C)) {
                     return p;
                 }
                 p += 0x3C;

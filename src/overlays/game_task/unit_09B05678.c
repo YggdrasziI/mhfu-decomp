@@ -6,6 +6,7 @@
  * and arg2 advanced by 0x20 when the float at +0x220 is 0.5.
  * Offsets are raw; bounds are a hypothesis.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef short s16;
@@ -19,26 +20,26 @@ typedef struct Vec {
 
 extern s8 D_089AA1C8[];
 extern u8 func_08864348(float, char *, s32);
-extern void func_08865F24(char *, Vec *, s16);
-extern s32 func_08866284(char *);
-extern s32 func_09ACB3E0_game_task(char *, s32, s32, s32, s32, Vec *, s32);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
+extern s32 func_08866284(UnkObj_A *);
+extern s32 func_09ACB3E0_game_task(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 
-s32 func_09B05678_game_task(char *p, s32 n, s32 a, s32 b) {
+s32 func_09B05678_game_task(UnkObj_A *p, s32 n, s32 a, s32 b) {
     Vec v;
     s32 r = 0;
     f32 f = (f32)n;
 
-    if (*(f32 *)(p + 0x4B0) != 1.0f && f == 2.0f) {
-        f *= *(f32 *)(p + 0x4B0);
+    if (p->unk4B0 != 1.0f && f == 2.0f) {
+        f *= p->unk4B0;
     }
-    if (func_08864348(f, p + 0x80, 0)) {
+    if (func_08864348(f, p->unk80, 0)) {
         func_08865F24(p, &v, b);
-        if (*(f32 *)(p + 0x220) == 0.5f) {
-            r = func_09ACB3E0_game_task(p, a + 0x20, D_089AA1C8[*(u8 *)(p + 0x1E8)],
-                                        func_08866284(p), b, &v, *(s32 *)(p + 0x408));
+        if (p->unk220 == 0.5f) {
+            r = func_09ACB3E0_game_task(p, a + 0x20, D_089AA1C8[p->unk1E8],
+                                        func_08866284(p), b, &v, *(s32 *)((char *)p + 0x408));
         } else {
-            r = func_09ACB3E0_game_task(p, a, D_089AA1C8[*(u8 *)(p + 0x1E8)],
-                                        func_08866284(p), b, &v, *(s32 *)(p + 0x408));
+            r = func_09ACB3E0_game_task(p, a, D_089AA1C8[p->unk1E8],
+                                        func_08866284(p), b, &v, *(s32 *)((char *)p + 0x408));
         }
     }
     return r;

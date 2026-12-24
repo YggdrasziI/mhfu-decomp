@@ -13,7 +13,7 @@ extern s32 D_089CC000;
 char *func_0884B19C(UnkObj_A *arg0) {
     D_089CBFFC = (char *)arg0;
     *(s32 *)((char *)arg0 + 0x1BC) = 0;
-    *(s32 *)((char *)arg0 + 0x1C0) = 0;
+    arg0->unk1C0 = 0;
     *(char * *)((char *)arg0 + 0x1C4) = (char *)arg0;
     *(char * *)((char *)arg0 + 0x1C8) = (char *)((char *)arg0 + 4);
     *(char * *)((char *)arg0 + 0x1CC) = (char *)((char *)arg0 + 8);

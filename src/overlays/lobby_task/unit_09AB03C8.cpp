@@ -1,6 +1,7 @@
 /* unit_09AB03C8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB03C8_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma exceptions off
 
@@ -44,29 +45,29 @@ public:
 };
 
 extern Unk089CC438 *D_089CC438;
-extern void func_088D5C74(char *, s32, s32, s32);
-extern void func_08865ADC(char *, s32, s32, s32);
-extern void func_088DAA54(char *);
+extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
+extern void func_08865ADC(UnkObj_A *, s32, s32, s32);
+extern void func_088DAA54(UnkObj_A *);
 
-void func_09AB03C8_lobby_task(char *o) {
-    switch (*(u8 *)(o + 0x1D5)) {
+void func_09AB03C8_lobby_task(UnkObj_A *o) {
+    switch (o->unk1D5) {
     case 0:
-        *(u8 *)(o + 0x1D5) += 1;
+        o->unk1D5 += 1;
         func_088D5C74(o, 0x271, 4, 0);
-        *(s32 *)(o + 0x3F4) = 0;
+        o->unk3F4 = 0;
         func_08865ADC(o, 0, 0, 0);
-        *(s32 *)(o + 0x414) = 60;
+        o->unk414 = 60;
         return;
     case 1:
         break;
     }
-    if (*(s32 *)(o + 0x414) > 0) {
-        *(s32 *)(o + 0x414) = *(s32 *)(o + 0x414) - 1;
+    if (o->unk414 > 0) {
+        o->unk414 = o->unk414 - 1;
     }
-    if ((s32)(*(u16 *)(o + 0x1E6) == D_089CC438->unk28) == 1 && *(s32 *)(o + 0x414) == 0) {
-        if (*(u16 *)(o + 0x49E) >= 40) {
+    if ((s32)(o->unk1E6 == D_089CC438->unk28) == 1 && o->unk414 == 0) {
+        if (*(u16 *)((char *)o + 0x49E) >= 40) {
             ((Obj *)o)->v6C(6, 17, 0);
-        } else if (*(u8 *)(o + 0x565) != 0) {
+        } else if (o->unk565 != 0) {
             func_088DAA54(o);
         }
     }

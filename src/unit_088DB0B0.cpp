@@ -9,6 +9,7 @@
  *
  * C++: virtual call.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 typedef unsigned char u8;
@@ -24,15 +25,15 @@ extern char *func_088DCEBC(s32, s32);
 
 void func_088DB0B0(s32 arg0, s32 arg1) {
     s32 i;
-    char *obj;
+    UnkObj_A *obj;
 
     i = 0;
     do {
-        obj = func_088DCEBC(arg0, i);
+        obj = (UnkObj_A *)func_088DCEBC(arg0, i);
         if (obj != 0) {
-            if (arg1 == 0 || (arg1 == 1 && *(u8 *)(obj + 0x2A4) != 0)) {
-                *(u16 *)(obj + 0x1E6) = i;
-                *(u16 *)(obj + 0x29A) = D_089CC438->unk6AF0E;
+            if (arg1 == 0 || (arg1 == 1 && obj->unk2A4 != 0)) {
+                obj->unk1E6 = i;
+                obj->unk29A = D_089CC438->unk6AF0E;
                 ((V40 *) obj)->vfunc_40();
             }
         }

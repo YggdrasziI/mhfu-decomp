@@ -52,7 +52,7 @@ void func_09D1C778_em55(UnkObj_A *p, s32 a1) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
-        *(u32 *)((char *)p + 0x410) &= ~2;
+        p->unk410 &= ~2;
         p->unk280 = 1;
         func_09AC5228(p, 0x10, 0, 0);
         break;

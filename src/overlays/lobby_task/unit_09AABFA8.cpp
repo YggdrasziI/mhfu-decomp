@@ -1,6 +1,7 @@
 /* unit_09AABFA8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AABFA8_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -31,11 +32,11 @@ extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_09A0B544;
 extern char *D_09B22D70_lobby_task;
-extern void func_08865ADC(char *, s32, s32, s32);
-extern void func_088D5C74(char *, s32, s32, s32);
+extern void func_08865ADC(UnkObj_A *, s32, s32, s32);
+extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern u8 *func_0889C518(char *);
 extern void func_0889D6EC(char *);
-extern void func_09AAEEA8_lobby_task(char *, s32, s32);
+extern void func_09AAEEA8_lobby_task(UnkObj_A *, s32, s32);
 
 static inline s32 id_compare(u8 *a, u8 *b) {
     s32 i;
@@ -68,17 +69,17 @@ static inline void member_clear(char *o) {
     member_find(o, func_0889C518(o))[0xAC] = 0;
 }
 
-void func_09AABFA8_lobby_task(char *p, s32 mode) {
-    switch (*(u8 *)(p + 0x1D5)) {
+void func_09AABFA8_lobby_task(UnkObj_A *p, s32 mode) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) += 1;
-        *(s32 *)(p + 0x3F4) = 0;
+        p->unk1D5 += 1;
+        p->unk3F4 = 0;
         func_08865ADC(p, 1, 0, 0);
-        *(u32 *)(p + 0x410) &= ~8;
+        p->unk410 &= ~8;
         if (mode == 0x10) {
-            *(u8 *)(p + 0x1D5) = 2;
-            *(s32 *)(p + 0x414) = 0x3C;
-            if (*(u16 *)(p + 0x324) != 0x261) {
+            p->unk1D5 = 2;
+            p->unk414 = 0x3C;
+            if (p->unk324 != 0x261) {
                 func_088D5C74(p, 0x261, 6, 0);
             }
         } else {
@@ -86,33 +87,33 @@ void func_09AABFA8_lobby_task(char *p, s32 mode) {
         }
         break;
     case 1:
-        if ((*(u16 *)(p + 0xBC) & 1) == 0) {
-            *(s32 *)(p + 0x414) = 0x3C;
-            *(u8 *)(p + 0x1D5) += 1;
+        if ((p->unkBC & 1) == 0) {
+            p->unk414 = 0x3C;
+            p->unk1D5 += 1;
             func_088D5C74(p, 0x261, 4, 0);
-            *(u8 *)(p + 0x299) = 0x10;
+            p->unk299 = 0x10;
         }
         break;
     case 2:
     default:
-        if ((s32)(*(u16 *)(p + 0x1E6) == D_089CC438->unk28) == 1 && *(s32 *)D_09B22D70_lobby_task == 0) {
-            if (*(s32 *)(p + 0x484) & 0x8000) {
+        if ((s32)(p->unk1E6 == D_089CC438->unk28) == 1 && *(s32 *)D_09B22D70_lobby_task == 0) {
+            if (*(s32 *)((char *)p + 0x484) & 0x8000) {
                 ((Obj *)p)->vfunc_6C(0, 0x11, 0);
                 if ((s32)((*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) != 0) {
                     member_clear(D_09A0B544);
                     func_0889D6EC(D_09A0B544);
                 }
-            } else if (*(s32 *)(p + 0x484) & 0x4000) {
+            } else if (*(s32 *)((char *)p + 0x484) & 0x4000) {
                 func_09AAEEA8_lobby_task(p, 0, 0x13);
-            } else if (*(s32 *)(p + 0x484) & 0x2000) {
+            } else if (*(s32 *)((char *)p + 0x484) & 0x2000) {
                 func_09AAEEA8_lobby_task(p, 0, 0x12);
-            } else if (*(s32 *)(p + 0x484) & 0x10) {
+            } else if (*(s32 *)((char *)p + 0x484) & 0x10) {
                 func_09AAEEA8_lobby_task(p, 0, 0x14);
-            } else if (*(s32 *)(p + 0x484) & 0x40) {
+            } else if (*(s32 *)((char *)p + 0x484) & 0x40) {
                 func_09AAEEA8_lobby_task(p, 0, 0x18);
-            } else if (*(s32 *)(p + 0x484) & 0x80) {
+            } else if (*(s32 *)((char *)p + 0x484) & 0x80) {
                 func_09AAEEA8_lobby_task(p, 0, 0x1A);
-            } else if (*(s32 *)(p + 0x484) & 0x20) {
+            } else if (*(s32 *)((char *)p + 0x484) & 0x20) {
                 func_09AAEEA8_lobby_task(p, 0, 0x16);
             }
         }

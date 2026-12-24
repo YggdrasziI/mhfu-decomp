@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AFE698_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AFE698_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
@@ -12,60 +13,60 @@ typedef float f32;
 extern f32 D_09BD9068_game_task[];
 extern f32 D_09BD9098_game_task[];
 
-extern void func_09AC8EE0_game_task(char *o, s32 idx, s32 a2, s32 a3);
-extern s32 func_09AC9020_game_task(char *a0, s16 a1);
-extern void func_09AC7668_game_task(char *p);
-extern void func_09ACF500_game_task(char *p);
+extern void func_09AC8EE0_game_task(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
+extern s32 func_09AC9020_game_task(UnkObj_A *a0, s16 a1);
+extern void func_09AC7668_game_task(UnkObj_A *p);
+extern void func_09ACF500_game_task(UnkObj_A *p);
 
-void func_09AFE698_game_task(char *p) {
-    char *q = p + 0x790;
+void func_09AFE698_game_task(UnkObj_A *p) {
+    char *q = p->unk790;
     s16 v;
 
     func_09AC8EE0_game_task(p, 1, 0, 0);
-    *(u8 *)(p + 0x280) = 0;
-    if (*(u8 *)(p + 0x1E8) == 12) {
-        if (*(s16 *)(p + 0x4AE) == 0 || *(s16 *)(p + 0x4AE) == 5) {
+    p->unk280 = 0;
+    if (p->unk1E8 == 12) {
+        if (p->unk4AE == 0 || p->unk4AE == 5) {
             v = func_09AC9020_game_task(p, 1);
-            *(s16 *)(p + 0x2E4) = v;
-            *(s16 *)(p + 0x41E) = v;
+            p->unk2E4 = v;
+            p->unk41E = v;
         } else {
             v = func_09AC9020_game_task(p, 0);
-            *(s16 *)(p + 0x2E4) = v;
-            *(s16 *)(p + 0x41E) = v;
+            p->unk2E4 = v;
+            p->unk41E = v;
         }
-        *(f32 *)(p + 0x220) = D_09BD9068_game_task[*(s16 *)(p + 0x4AE)];
-        *(f32 *)(p + 0x224) = D_09BD9068_game_task[*(s16 *)(p + 0x4AE)];
-        *(f32 *)(p + 0x228) = D_09BD9068_game_task[*(s16 *)(p + 0x4AE)];
-        *(f32 *)(p + 0x270) = *(f32 *)(p + 0x220);
-    } else if (*(u8 *)(p + 0x1E8) == 0x46) {
-        if (*(s16 *)(p + 0x4AE) == 2) {
+        p->unk220 = D_09BD9068_game_task[p->unk4AE];
+        p->unk224 = D_09BD9068_game_task[p->unk4AE];
+        p->unk228 = D_09BD9068_game_task[p->unk4AE];
+        p->unk270 = p->unk220;
+    } else if (p->unk1E8 == 0x46) {
+        if (p->unk4AE == 2) {
             v = func_09AC9020_game_task(p, 0);
-            *(s16 *)(p + 0x2E4) = v;
-            *(s16 *)(p + 0x41E) = v;
+            p->unk2E4 = v;
+            p->unk41E = v;
         } else {
             v = func_09AC9020_game_task(p, 1);
-            *(s16 *)(p + 0x2E4) = v;
-            *(s16 *)(p + 0x41E) = v;
+            p->unk2E4 = v;
+            p->unk41E = v;
         }
-        *(f32 *)(p + 0x220) = D_09BD9098_game_task[*(s16 *)(p + 0x4AE)];
-        *(f32 *)(p + 0x224) = D_09BD9098_game_task[*(s16 *)(p + 0x4AE)];
-        *(f32 *)(p + 0x228) = D_09BD9098_game_task[*(s16 *)(p + 0x4AE)];
+        p->unk220 = D_09BD9098_game_task[p->unk4AE];
+        p->unk224 = D_09BD9098_game_task[p->unk4AE];
+        p->unk228 = D_09BD9098_game_task[p->unk4AE];
     } else {
         v = func_09AC9020_game_task(p, 0);
-        *(s16 *)(p + 0x2E4) = v;
-        *(s16 *)(p + 0x41E) = v;
-        *(f32 *)(p + 0x220) = 1.0f;
-        *(f32 *)(p + 0x224) = 1.0f;
-        *(f32 *)(p + 0x228) = 1.0f;
+        p->unk2E4 = v;
+        p->unk41E = v;
+        p->unk220 = 1.0f;
+        p->unk224 = 1.0f;
+        p->unk228 = 1.0f;
     }
-    *(f32 *)(p + 0x270) = *(f32 *)(p + 0x220);
+    p->unk270 = p->unk220;
     func_09AC7668_game_task(p);
-    *(s32 *)(p + 0x414) = 0;
-    *(u8 *)(p + 0x4B5) = 0;
-    *(u8 *)(p + 0x4B6) = 1;
-    *(f32 *)(q + 0x10) = *(f32 *)(p + 0x200);
-    *(f32 *)(q + 0x14) = *(f32 *)(p + 0x204);
-    *(f32 *)(q + 0x18) = *(f32 *)(p + 0x208);
+    p->unk414 = 0;
+    p->unk4B5 = 0;
+    p->unk4B6 = 1;
+    *(f32 *)(q + 0x10) = p->unk200;
+    *(f32 *)(q + 0x14) = p->unk204;
+    *(f32 *)(q + 0x18) = p->unk208;
     func_09ACF500_game_task(p);
     *(u8 *)(q + 0x50) = 0;
     *(u8 *)(q + 0x51) = 0;

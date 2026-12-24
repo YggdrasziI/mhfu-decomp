@@ -1,7 +1,7 @@
 /* unit_09AB1190: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB1190_lobby_task.
  */
-
+#include "unk_objects.h"
 #pragma exceptions off
 
 typedef int s32;
@@ -43,32 +43,32 @@ public:
     virtual void v6C(s32, u8, s32);
 };
 
-void func_09AB1190_lobby_task(char *o, char *m) {
+void func_09AB1190_lobby_task(UnkObj_A *o, char *m) {
     s32 kind;
     u16 angle = *(u16 *)(m + 0x14);
 
-    *(s32 *)(o + 0x1F4) = angle;
-    *(u16 *)(o + 0x320) = angle;
-    *(f32 *)(o + 0x650) = *(f32 *)(m + 0xC);
-    *(f32 *)(o + 0x658) = *(f32 *)(m + 0x10);
-    *(f32 *)(o + 0x200) = *(f32 *)(o + 0x650);
-    *(f32 *)(o + 0x204) = *(f32 *)(o + 0x654);
-    *(f32 *)(o + 0x208) = *(f32 *)(o + 0x658);
-    *(f32 *)(o + 0x20C) = *(f32 *)(o + 0x65C);
-    *(f32 *)(o + 0x210) = *(f32 *)(o + 0x200);
-    *(f32 *)(o + 0x214) = *(f32 *)(o + 0x204);
-    *(f32 *)(o + 0x218) = *(f32 *)(o + 0x208);
-    *(f32 *)(o + 0x21C) = *(f32 *)(o + 0x20C);
+    o->unk1F4 = angle;
+    *(u16 *)((char *)o + 0x320) = angle;
+    o->unk650 = *(f32 *)(m + 0xC);
+    o->unk658 = *(f32 *)(m + 0x10);
+    o->unk200 = o->unk650;
+    o->unk204 = o->unk654;
+    o->unk208 = o->unk658;
+    o->unk20C = *(f32 *)((char *)o + 0x65C);
+    *(f32 *)((char *)o + 0x210) = o->unk200;
+    o->unk214 = o->unk204;
+    o->unk218 = o->unk208;
+    o->unk21C = o->unk20C;
     if (*(u8 *)(m + 0x19) != 0) {
-        *(s32 *)(o + 0x10F8) |= 1;
+        *(s32 *)((char *)o + 0x10F8) |= 1;
     } else {
-        *(s32 *)(o + 0x10F8) &= ~1;
+        *(s32 *)((char *)o + 0x10F8) &= ~1;
     }
     kind = *(u8 *)(m + 0x18);
-    if (*(u8 *)(o + 0x299) != kind || *(u8 *)(o + 0x298) != *(u8 *)(m + 0x17)) {
+    if (o->unk299 != kind || o->unk298 != *(u8 *)(m + 0x17)) {
         ((Obj *)o)->v6C(*(u8 *)(m + 0x17), kind, 0);
     }
-    *(s32 *)(o + 0x10F0) = 10;
+    *(s32 *)((char *)o + 0x10F0) = 10;
 }
 
 }

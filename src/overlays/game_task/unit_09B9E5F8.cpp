@@ -1,6 +1,7 @@
 /* unit_09B9E5F8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B9E5F8_game_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -111,21 +112,21 @@ static inline void link(Mgr *m, Obj *o) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void func_09B9E5F8_game_task(Obj *o, char *owner, Vec *pos, s32 kind, u16 id) {
+void func_09B9E5F8_game_task(Obj *o, UnkObj_A *owner, Vec *pos, s32 kind, u16 id) {
     Vec v;
 
     o->bC = 0x32;
     o->kind = kind;
     o->bF = 0;
-    o->owner = owner;
-    o->b15 = *(u16 *)(owner + 0x1E6);
+    o->owner = (char *)owner;
+    o->b15 = owner->unk1E6;
     o->pos.x = pos->x;
     o->pos.y = pos->y;
     o->pos.z = pos->z;
     o->pos.w = pos->w;
     o->id = id;
     o->b75 = 1;
-    o->w94 = *(s32 *)(owner + 0x1F4);
+    o->w94 = owner->unk1F4;
     switch (o->kind) {
     case 0:
     case 6:
@@ -145,7 +146,7 @@ void func_09B9E5F8_game_task(Obj *o, char *owner, Vec *pos, s32 kind, u16 id) {
         v.x = 0.0f;
         v.y = 0.0f;
         v.z = 80.0f;
-        vec_rot_y(&v, ANG(*(s32 *)(owner + 0x1F4)));
+        vec_rot_y(&v, ANG(owner->unk1F4));
         o->pos.x += v.x;
         o->pos.y += v.y;
         o->pos.z += v.z;
@@ -164,10 +165,10 @@ void func_09B9E5F8_game_task(Obj *o, char *owner, Vec *pos, s32 kind, u16 id) {
         case 1:
         case 5:
         case 6:
-            o->v44(owner);
+            o->v44((char *)owner);
             break;
         case 4:
-            o->v4C(owner);
+            o->v4C((char *)owner);
             break;
         }
     }

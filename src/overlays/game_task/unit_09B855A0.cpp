@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09B855A0_game_task.
  * C++ for the virtual call.
  */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -93,7 +94,7 @@ static inline void link(Mgr *m, Obj *o) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void func_09B855A0_game_task(Obj *o, char *owner, s32 kind) {
+void func_09B855A0_game_task(Obj *o, UnkObj_A *owner, s32 kind) {
     Vec v;
 
     o->bC = 0xC;
@@ -102,15 +103,15 @@ void func_09B855A0_game_task(Obj *o, char *owner, s32 kind) {
     v.y = 0.0f;
     v.z = 80.0f;
     v.w = 0.0f;
-    vec_rot_y(&v, ANG(*(s32 *)(owner + 0x1F4)));
-    o->pos.x = *(f32 *)(owner + 0x200) + v.x;
-    o->pos.y = *(f32 *)(owner + 0x204) + v.y;
-    o->pos.z = *(f32 *)(owner + 0x208) + v.z;
-    o->owner = owner;
-    o->b15 = *(u16 *)(owner + 0x1E6);
-    o->id = *(u16 *)(owner + 0x29A);
+    vec_rot_y(&v, ANG(owner->unk1F4));
+    o->pos.x = owner->unk200 + v.x;
+    o->pos.y = owner->unk204 + v.y;
+    o->pos.z = owner->unk208 + v.z;
+    o->owner = (char *)owner;
+    o->b15 = owner->unk1E6;
+    o->id = owner->unk29A;
     o->b75 = 1;
-    o->vfunc_44(owner);
+    o->vfunc_44((char *)owner);
     link(D_09C18FD0_game_task, o);
 }
 

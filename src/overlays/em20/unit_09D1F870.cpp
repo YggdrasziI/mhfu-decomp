@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09D1F870_em20.
  * Same code as func_09D1D1D8_em01 (src/overlays/em01/unit_09D1D1D8.cpp) with other symbols and constants.
  */
+#include "unk_objects.h"
+
 /* func_09D1F870_em20 (em01.ovl, ULES01213): byte state machine at +0x1D5
  * (states 0 to 2); C++ for the virtual call at vtable +0x88. */
 #pragma exceptions off
@@ -28,35 +30,35 @@ struct Obj {
 
 extern "C" {
 
-void func_09AC5228(char *p, s32 idx, s32 a2, s32 a3);
-u8 func_09AD9B50(char *p, u16 a1, s32 a2);
-void func_09D22238_em20(char *p, s32 idx);
-void func_09D1C5D8_em20(char *p, u8 a1);
+void func_09AC5228(UnkObj_A *p, s32 idx, s32 a2, s32 a3);
+u8 func_09AD9B50(UnkObj_A *p, u16 a1, s32 a2);
+void func_09D22238_em20(UnkObj_A *p, s32 idx);
+void func_09D1C5D8_em20(UnkObj_A *p, u8 a1);
 
 }
 
-extern "C" void func_09D1F870_em20(char *p) {
+extern "C" void func_09D1F870_em20(UnkObj_A *p) {
     char *s;
 
-    s = p + 0x790;
+    s = p->unk790;
 
-    switch (*(u8 *)(p + 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) += 1;
-        *(s32 *)(p + 0x410) &= ~2;
-        *(u8 *)(p + 0x280) = 2;
+        p->unk1D5 += 1;
+        p->unk410 &= ~2;
+        p->unk280 = 2;
         *(s32 *)(s + 0x24) = 0x100;
         func_09AC5228(p, 0xF, 0, 0);
         *(u8 *)(s + 0x48) = 0;
         break;
     case 1:
         func_09D22238_em20(p, 1);
-        if (--*(s32 *)(p + 0x414) <= 0) {
-            *(u8 *)(p + 0x1D5) += 1;
+        if (--p->unk414 <= 0) {
+            p->unk1D5 += 1;
             ((Obj *)p)->v88(2, 1, 1);
         }
         func_09AD9B50(p, *(u16 *)(s + 0x24), 1);
-        if (*(s32 *)(p + 0x414) == 300) {
+        if (p->unk414 == 300) {
             func_09D1C5D8_em20(p, 0);
         }
         break;
@@ -65,7 +67,7 @@ extern "C" void func_09D1F870_em20(char *p) {
         func_09AD9B50(p, *(u16 *)(s + 0x24), 1);
         break;
     }
-    if (*(f32 *)(p + 0x204) < *(f32 *)(p + 0x2CC)) {
-        *(f32 *)(p + 0x204) = *(f32 *)(p + 0x2CC);
+    if (p->unk204 < p->unk2CC) {
+        p->unk204 = p->unk2CC;
     }
 }

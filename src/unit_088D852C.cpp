@@ -14,7 +14,7 @@
  * constant as `lui` / `ori`). The matrix and vector operations are VFPU
  * `asm` blocks (notes/COMPILER.md, "VFPU in asm blocks").
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -48,7 +48,7 @@ extern char *D_09D1A060;
 extern Ofs D_089B64D0[];
 extern Ofs D_089B64D4[];
 
-extern s32 func_09C3F640(char *, char *, Vec *, float *);
+extern s32 func_09C3F640(char *, UnkObj_A *, Vec *, float *);
 
 #define ANG_TO_RAD(a) (9.58738e-05f * ((a) & 0xFFFF))
 
@@ -138,7 +138,7 @@ static inline void vec_set4(Vec *dst, float x, float y, float z, float w) {
     dst->w = w;
 }
 
-s32 func_088D852C(char *arg0, u16 arg1, float arg2, float arg3) {
+s32 func_088D852C(UnkObj_A *arg0, u16 arg1, float arg2, float arg3) {
     Vec v;
     Vec out;
     IVec ang;
@@ -153,15 +153,15 @@ s32 func_088D852C(char *arg0, u16 arg1, float arg2, float arg3) {
     v.z = arg2;
     v.w = 0.0f;
     ang.x = 0;
-    ang.y = *(s32 *)(arg0 + 0x1F4);
+    ang.y = arg0->unk1F4;
     ang.z = 0;
     ang.w = 0;
     vec_set4(&rot, ANG_TO_RAD(ang.x), ANG_TO_RAD(ang.y), ANG_TO_RAD(ang.z), 0.0f);
     mtx_identity(&m);
     mtx_euler(&m, rot.x, rot.y, rot.z);
     vec_tfm3(&out, &m, &v);
-    vec3_add(&v.x, (float *)(arg0 + 0x200), &out);
-    lim = *(float *)(arg0 + 0x204) + arg3;
+    vec3_add(&v.x, (float *)&arg0->unk200, &out);
+    lim = arg0->unk204 + arg3;
     r = func_09C3F640(D_09D1A060, arg0, &v, &res);
     if (r != 1) {
         return 0;

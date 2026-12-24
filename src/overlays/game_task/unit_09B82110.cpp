@@ -3,6 +3,7 @@
  * Owns the jump tables 0x09C102E8 (first switch) and 0x09C102C8 (second), 8
  * words each.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -87,7 +88,7 @@ extern s32 D_08A62D8C;
 extern Mgr *D_09C18FD0_game_task;
 extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 extern void func_08859C40(void *, Obj *);
-extern u8 func_088D6A1C(char *, u8);
+extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern s32 func_09AD7188_game_task(s32 arg0, Vec *pos, char **out, s16 *node, Vec *hit);
 extern s32 func_09B67BE8_game_task(Obj *);
 extern void func_09C752D0(Vec *, s32, f32);
@@ -179,22 +180,22 @@ static inline void destroy(Mgr *m, Obj *o) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void func_09B82110_game_task(Obj *o, char *owner, Vec *pos, s32 kind, s32 id) {
+void func_09B82110_game_task(Obj *o, UnkObj_A *owner, Vec *pos, s32 kind, s32 id) {
     Vec v;
     Sub *sub;
 
     o->bC = 0xA;
     o->kind = kind;
     o->bF = 0;
-    o->owner = owner;
-    o->b15 = *(u16 *)(owner + 0x1E6);
+    o->owner = (char *)owner;
+    o->b15 = owner->unk1E6;
     o->pos.x = pos->x;
     o->pos.y = pos->y;
     o->pos.z = pos->z;
     o->pos.w = pos->w;
     o->id = id;
     o->b75 = 1;
-    o->w94 = *(s32 *)(owner + 0x1F4);
+    o->w94 = owner->unk1F4;
     switch (o->kind) {
     case 0:
     case 2:
@@ -216,7 +217,7 @@ void func_09B82110_game_task(Obj *o, char *owner, Vec *pos, s32 kind, s32 id) {
         v.x = 0.0f;
         v.y = 0.0f;
         v.z = 80.0f;
-        vec_rot_y(&v, ANG(*(s32 *)(owner + 0x1F4)));
+        vec_rot_y(&v, ANG(owner->unk1F4));
         o->pos.x += v.x;
         o->pos.y += v.y;
         o->pos.z += v.z;
@@ -254,10 +255,10 @@ void func_09B82110_game_task(Obj *o, char *owner, Vec *pos, s32 kind, s32 id) {
         case 1:
         case 6:
         case 7:
-            o->v44(owner);
+            o->v44((char *)owner);
             break;
         case 4:
-            o->v4C(owner);
+            o->v4C((char *)owner);
             break;
         case 2:
         case 3:

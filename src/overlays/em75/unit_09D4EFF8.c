@@ -1,6 +1,8 @@
 /* unit_09D4EFF8: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D4EFF8_em75.
  */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
@@ -23,17 +25,17 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-void func_09D4EFF8_em75(char *p, char *o, Vec *pos, s32 flag, f32 scale) {
+void func_09D4EFF8_em75(char *p, UnkObj_A *o, Vec *pos, s32 flag, f32 scale) {
     char *g;
     char *n;
     f32 h;
     f32 y;
 
     *(u8 *)(p + 0xC) = 0x2D;
-    *(u8 *)(p + 0x15) = *(u16 *)(o + 0x1E6);
-    *(u8 *)(p + 0xF) = *(u8 *)(o + 0x1E9);
-    *(char **)(p + 0x10) = o;
-    *(u16 *)(p + 0x66) = *(s32 *)(o + 0x1F4);
+    *(u8 *)(p + 0x15) = o->unk1E6;
+    *(u8 *)(p + 0xF) = o->unk1E9;
+    *(char **)(p + 0x10) = (char *)o;
+    *(u16 *)(p + 0x66) = o->unk1F4;
     *(f32 *)(p + 0xE0) = scale;
     vec_copy(pos, (Vec *)(p + 0x40));
     h = func_09C3DA00(D_09D1A060, (Vec *)(p + 0x40));
@@ -47,8 +49,8 @@ void func_09D4EFF8_em75(char *p, char *o, Vec *pos, s32 flag, f32 scale) {
     } else {
         *(f32 *)(p + 0x44) = h;
     }
-    *(u8 *)(o + 0x33D) = 0;
-    *(u8 *)(o + 0x3F8) = 0;
+    o->unk33D = 0;
+    o->unk3F8 = 0;
     g = D_09C18FD0;
     n = *(char **)(g + 0x502C);
     if (n == 0) {

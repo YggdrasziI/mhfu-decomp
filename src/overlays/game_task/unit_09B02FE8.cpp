@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B02FE8_game_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_09B02FE8_game_task: sets the halfword at +0x2BA to 5, calls
@@ -39,24 +40,24 @@ void func_09B04AD0_game_task(f32 a);
 void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
 
 void func_09B02FE8_game_task(Obj *obj) {
-    char *b = (char *)obj;
+    UnkObj_A *b = (UnkObj_A *)obj;
     char *p;
     u8 k;
 
-    *(u16 *)(b + 0x2BA) = 5;
+    *(u16 *)((char *)b + 0x2BA) = 5;
     if ((D_089CC438->unk1C & 3) == 0) {
         func_09B04AD0_game_task(0.6f);
     }
-    switch (*(u8 *)(b + 0x1D5)) {
+    switch (b->unk1D5) {
     case 0:
-        *(u8 *)(b + 0x1D5) = *(u8 *)(b + 0x1D5) + 1;
-        if (*(u16 *)(b + 0x324) != 0x428) {
+        b->unk1D5 = b->unk1D5 + 1;
+        if (b->unk324 != 0x428) {
             func_09AC5228_game_task(obj, 0x40, 0, 0);
         }
-        *(u8 *)(b + 0x523) = 1;
+        b->unk523 = 1;
         break;
     case 1:
-        p = *(char **)(b + 0x5C8);
+        p = *(char * *)((char *)b + 0x5C8);
         if (p != 0) {
             k = *(u8 *)(p + 0x1E8);
             if (k == 1 || k == 0x2A || k == 0x25 || k == 0xB || k == 0x29 || k == 0x31) {

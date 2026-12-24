@@ -219,10 +219,10 @@ void func_09C37F30_game_sub(UnkObj_A *a, UnkObj_A *b) {
             sum.y = 0.0f;
         }
     }
-    if (*(u8 *)((char *)b + 0x2C8) < *(u8 *)((char *)a + 0x2C8)) {
+    if (b->unk2C8 < a->unk2C8) {
         vec_sub_s((Vec *)&b->unk200, &sum, (Vec *)&b->unk200);
         b->unk410 |= 0x80;
-    } else if (*(u8 *)((char *)b + 0x2C8) == *(u8 *)((char *)a + 0x2C8)) {
+    } else if (b->unk2C8 == a->unk2C8) {
         vec_scale_s(&sum, &tmp, 0.5f);
         vec_add((Vec *)&a->unk200, (Vec *)&a->unk200, &tmp);
         vec_scale_s(&sum, &tmp, -0.5f);

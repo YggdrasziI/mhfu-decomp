@@ -9,6 +9,7 @@
  * In the 0x3A case the second func_08865CB8 call reuses a2 = 1 left by the
  * compare. C++ for the bool helpers.
  */
+#include "unk_objects.h"
 
 typedef unsigned char u8;
 typedef signed char s8;
@@ -26,13 +27,13 @@ extern u16 D_09CE4808[];
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 
-extern u8 func_08865CB8(char *, s32, s32);
+extern u8 func_08865CB8(UnkObj_A *, s32, s32);
 extern u8 func_0884FC74(char *, u8);
 extern s32 func_08813C8C(char *);
 extern void func_08813DAC(char *);
 extern s32 func_08813DD8(char *);
 extern u8 func_08813E10(char *);
-extern void func_08813560(char *, s32, char *, s8);
+extern void func_08813560(char *, s32, UnkObj_A *, s8);
 
 }
 
@@ -71,28 +72,28 @@ static inline u16 cur_id(char *g) {
 
 extern "C" void func_08813594(char *arg0, s32 arg1) {
     char *g = D_08A62C7C;
-    char *p;
+    UnkObj_A *p;
     s32 r;
     u8 k;
     u8 id;
     s32 v;
 
-    p = *(char **)(g + 0x24);
+    p = (UnkObj_A *)*(char **)(g + 0x24);
     if (p == 0) {
-        p = *(char **)(g + 0x720);
+        p = (UnkObj_A *)*(char **)(g + 0x720);
         if (p == 0) {
             return;
         }
-        k = *(u8 *)(p + 0x1E8);
+        k = p->unk1E8;
         if (k != 7 && k != 0x32 && k != 0x37) {
             return;
         }
     }
-    k = *(u8 *)(p + 0x1E8);
+    k = p->unk1E8;
     if (k != 2 && k != 0x24 && k != 0x47 && (*(s32 *)(g + 0x28) & 5) == 0) {
         return;
     }
-    if (*(u16 *)(p + 0x29A) != *(u16 *)(D_089CC438 + 0x6AF0E)) {
+    if (p->unk29A != *(u16 *)(D_089CC438 + 0x6AF0E)) {
         return;
     }
     switch (k) {
@@ -101,7 +102,7 @@ extern "C" void func_08813594(char *arg0, s32 arg1) {
         if (cur_id(D_089CC438) != 0xC) {
             return;
         }
-        if (*(s16 *)(p + 0x2E4) > 0) {
+        if (p->unk2E4 > 0) {
             return;
         }
         r = 0x13;
@@ -109,7 +110,7 @@ extern "C" void func_08813594(char *arg0, s32 arg1) {
     case 2:
     case 0x24:
     case 0x47:
-        if (*(s16 *)(p + 0x2E4) > 0) {
+        if (p->unk2E4 > 0) {
             return;
         }
         r = 0x14;
@@ -123,7 +124,7 @@ extern "C" void func_08813594(char *arg0, s32 arg1) {
                 return;
             }
         }
-        if (*(s16 *)(p + 0x2E4) > 0) {
+        if (p->unk2E4 > 0) {
             return;
         }
         r = 0x15;
@@ -131,29 +132,29 @@ extern "C" void func_08813594(char *arg0, s32 arg1) {
     case 0x36:
     case 0x3C:
     case 0x3B:
-        if (*(s16 *)(p + 0x2E4) > 0) {
+        if (p->unk2E4 > 0) {
             return;
         }
         r = 6;
         break;
     case 0x40:
     case 0x41:
-        if (*(s16 *)(p + 0x2E4) > 0) {
+        if (p->unk2E4 > 0) {
             return;
         }
         r = 6;
         break;
     case 0x4C:
-        if (*(s16 *)(p + 0x2E4) > 0) {
+        if (p->unk2E4 > 0) {
             return;
         }
         r = 0x16;
         break;
     case 0x58:
-        if (*(s16 *)(p + 0x2E4) > 0) {
+        if (p->unk2E4 > 0) {
             return;
         }
-        if (*(u8 *)(p + 0x298) == 5 && *(u8 *)(p + 0x299) == 3) {
+        if (p->unk298 == 5 && p->unk299 == 3) {
             return;
         }
         r = 0x17;
@@ -168,14 +169,14 @@ extern "C" void func_08813594(char *arg0, s32 arg1) {
     case 0x43:
     case 0x57:
         if (func_08865CB8(p, 5, 2) == 1 ||
-            (r = D_089383E0[func_0884FC74(D_089CC438, *(u8 *)(p + 0x1E8))]) == 0xFF) {
+            (r = D_089383E0[func_0884FC74(D_089CC438, p->unk1E8)]) == 0xFF) {
             return;
         }
         break;
     case 0x15:
     case 0x2E:
     case 0x53:
-        if (*(u8 *)(p + 0x298) == 5 && *(u8 *)(p + 0x299) == 2) {
+        if (p->unk298 == 5 && p->unk299 == 2) {
             return;
         }
     default:

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AD0CF8_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AD0CF8_game_task (game_task.ovl, ULES01213)
  *
@@ -39,8 +40,8 @@ extern Rec D_09BB8B58_game_task[];
 extern Idx D_09BB8B02_game_task[];
 extern Row D_09BCCA88_game_task[];
 
-extern s32 func_09AC9640_game_task(char *self, u8 flag);
-extern void func_09AD0F70_game_task(char *self, u8 a1, u8 a2);
+extern s32 func_09AC9640_game_task(UnkObj_A *self, u8 flag);
+extern void func_09AD0F70_game_task(UnkObj_A *self, u8 a1, u8 a2);
 
 /* An enumeration, not an integer: its conversion to s32 in base_id decides the register
  * of the flag. The third value only makes it 32 bits wide (names and values unknown). */
@@ -78,44 +79,44 @@ static inline u16 conv_id(u16 id) {
     return base_id(g, id);
 }
 
-void func_09AD0CF8_game_task(char *self) {
+void func_09AD0CF8_game_task(UnkObj_A *self) {
     s16 *list;
     Row *r;
 
-    list = D_09BB8B58_game_task[*(u8 *)(self + 0x1E8)].list;
-    if (*(u8 *)(self + 0x53D) >= 0x80) {
+    list = D_09BB8B58_game_task[self->unk1E8].list;
+    if (self->unk53D >= 0x80) {
         return;
     }
     if (func_09AC9640_game_task(self, 0x80) != 0) {
         return;
     }
-    if (list != 0 && *(u8 *)(self + 0x4B9) == 1) {
+    if (list != 0 && self->unk4B9 == 1) {
         for (; *list != -1; list++) {
-            if (*(u16 *)(self + 0x29A) == conv_id(*list)) {
+            if (self->unk29A == conv_id(*list)) {
                 return;
             }
         }
     }
-    r = &D_09BCCA88_game_task[D_09BB8B02_game_task[*(u8 *)(self + 0x1E8)].v];
-    if (*(u8 *)(self + 0x546) != 0) {
-        *(u8 *)(self + 0x53D) = 0x80;
+    r = &D_09BCCA88_game_task[D_09BB8B02_game_task[self->unk1E8].v];
+    if (self->unk546 != 0) {
+        self->unk53D = 0x80;
         func_09AD0F70_game_task(self, r->v[0], 0x80);
-    } else if (*(u8 *)(self + 0x53D) < 0x70) {
-        if (*(u8 *)(self + 0x547) != 0) {
-            *(u8 *)(self + 0x547) = 0;
-            *(u8 *)(self + 0x53D) = 0x70;
+    } else if (self->unk53D < 0x70) {
+        if (self->unk547 != 0) {
+            self->unk547 = 0;
+            self->unk53D = 0x70;
             func_09AD0F70_game_task(self, r->v[4], 0x70);
-        } else if (*(u8 *)(self + 0x53D) < 0x60) {
-            if (*(u8 *)(self + 0x548) != 0) {
-                *(u8 *)(self + 0x53D) = 0x60;
+        } else if (self->unk53D < 0x60) {
+            if (self->unk548 != 0) {
+                self->unk53D = 0x60;
                 func_09AD0F70_game_task(self, r->v[1], 0x60);
-            } else if (*(u8 *)(self + 0x53D) < 0x50) {
-                if (*(u8 *)(self + 0x549) != 0) {
-                    *(u8 *)(self + 0x53D) = 0x50;
+            } else if (self->unk53D < 0x50) {
+                if (self->unk549 != 0) {
+                    self->unk53D = 0x50;
                     func_09AD0F70_game_task(self, r->v[2], 0x50);
-                } else if (*(u8 *)(self + 0x53D) < 0x40) {
-                    if (*(u8 *)(self + 0x54A) != 0 && *(u8 *)(self + 0x4B9) == 0) {
-                        *(u8 *)(self + 0x53D) = 0x40;
+                } else if (self->unk53D < 0x40) {
+                    if (self->unk54A != 0 && self->unk4B9 == 0) {
+                        self->unk53D = 0x40;
                         func_09AD0F70_game_task(self, r->v[3], 0x40);
                     }
                 }

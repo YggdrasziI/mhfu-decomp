@@ -3,6 +3,8 @@
  * Bounds (hypothesis): one function, func_09C8A668_game_sub.
  * VFPU helpers as in unit_09C690A8.c / unit_09C571D0.c.
  */
+#include "unk_objects.h"
+
 /* func_09C8A668_game_sub: for modes 2/3, gets a position from the entity
  * (func_08865F24), sets its height from +0x2CC and, for side 2/3, adds an
  * offset (0, 0, +-50) rotated about Y by the angle at +0x1F4; if
@@ -41,10 +43,10 @@ typedef struct {
 
 extern char *D_09D19760_game_sub;
 extern u8 func_08865BAC(void *);
-extern void func_08865F24(char *, Vec *, s16);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern Obj *func_09C2EE50_game_sub(char *);
 extern void func_09C56ED8_game_sub(Obj *);
-extern s32 func_09C8FBF0_game_sub(char *, Vec *, u8);
+extern s32 func_09C8FBF0_game_sub(UnkObj_A *, Vec *, u8);
 extern s32 func_09C91320_game_sub(Vec *, s16, f32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -76,22 +78,22 @@ static inline void rot_yp(Vec *v, f32 a) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void func_09C8A668_game_sub(char *ent, u8 a, u8 b, f32 f) {
+void func_09C8A668_game_sub(UnkObj_A *ent, u8 a, u8 b, f32 f) {
     Vec pos;
     Vec v;
     Obj *o;
     char *g;
 
-    if (ent != 0 && (u8)func_08865BAC(ent) != 0) {
+    if (ent != 0 && (u8)func_08865BAC((char *)ent) != 0) {
         switch (a) {
         case 2:
             func_08865F24(ent, &pos, 8);
-            pos.y = *(f32 *)(ent + 0x2CC);
+            pos.y = ent->unk2CC;
             if (b == 2) {
                 v.z = 50.0f;
                 v.x = 0.0f;
                 v.y = 0.0f;
-                rot_yp(&v, ANG(*(s32 *)(ent + 0x1F4)));
+                rot_yp(&v, ANG(ent->unk1F4));
                 pos.x += v.x;
                 pos.y += v.y;
                 pos.z += v.z;
@@ -99,7 +101,7 @@ void func_09C8A668_game_sub(char *ent, u8 a, u8 b, f32 f) {
                 v.z = -50.0f;
                 v.x = 0.0f;
                 v.y = 0.0f;
-                rot_yp(&v, ANG(*(s32 *)(ent + 0x1F4)));
+                rot_yp(&v, ANG(ent->unk1F4));
                 pos.x += v.x;
                 pos.y += v.y;
                 pos.z += v.z;
@@ -107,12 +109,12 @@ void func_09C8A668_game_sub(char *ent, u8 a, u8 b, f32 f) {
             break;
         case 3:
             func_08865F24(ent, &pos, 5);
-            pos.y = *(f32 *)(ent + 0x2CC);
+            pos.y = ent->unk2CC;
             if (b == 2) {
                 v.z = 50.0f;
                 v.x = 0.0f;
                 v.y = 0.0f;
-                rot_yp(&v, ANG(*(s32 *)(ent + 0x1F4)));
+                rot_yp(&v, ANG(ent->unk1F4));
                 pos.x += v.x;
                 pos.y += v.y;
                 pos.z += v.z;
@@ -120,7 +122,7 @@ void func_09C8A668_game_sub(char *ent, u8 a, u8 b, f32 f) {
                 v.z = -50.0f;
                 v.x = 0.0f;
                 v.y = 0.0f;
-                rot_yp(&v, ANG(*(s32 *)(ent + 0x1F4)));
+                rot_yp(&v, ANG(ent->unk1F4));
                 pos.x += v.x;
                 pos.y += v.y;
                 pos.z += v.z;
@@ -135,7 +137,7 @@ void func_09C8A668_game_sub(char *ent, u8 a, u8 b, f32 f) {
                 o->f3C = f;
                 o->b2A = 1;
                 o->b2B = b;
-                o->ent = ent;
+                o->ent = (char *)ent;
                 vec_copy(&pos, &o->pos);
                 g = D_09D19760_game_sub;
                 o->prev = 0;

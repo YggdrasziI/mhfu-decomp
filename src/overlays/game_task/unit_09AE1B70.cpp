@@ -3,7 +3,7 @@
  * Bounds (hypothesis): one function, func_09AE1B70_game_task, with its jump
  * table jtbl_09C0D300_game_task in .data.
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -27,10 +27,10 @@ extern "C" {
 extern char *D_09C18FD0_game_task;
 extern s32 D_09A4F0C4;
 extern char *func_088DCEBC(s32, s32);
-extern void func_09AC5228_game_task(char *, s32, s32, s32);
-extern u16 func_09AC8AF0_game_task(char *, Vec *, Vec *);
-extern void func_09AE0AD0_game_task(char *);
-extern void * func_09B63140_game_task(char *, char *, s32);
+extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
+extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
+extern void func_09AE0AD0_game_task(UnkObj_A *);
+extern void * func_09B63140_game_task(char *, UnkObj_A *, s32);
 }
 
 static inline void mtx_identity(Mtx *dst) {
@@ -124,7 +124,7 @@ static inline void ang_to_vec(Vec *dst, IVec *src) {
     dst->w = 0.0f;
 }
 
-extern "C" void func_09AE1B70_game_task(char *s, s32 mode) {
+extern "C" void func_09AE1B70_game_task(UnkObj_A *s, s32 mode) {
     f32 d;
     Vec in;
     Vec out;
@@ -137,10 +137,10 @@ extern "C" void func_09AE1B70_game_task(char *s, s32 mode) {
     s32 step;
     char *p;
 
-    switch (*(u8 *)(s + 0x1D5)) {
+    switch (s->unk1D5) {
     case 0:
-        *(u8 *)(s + 0x1D5) += 1;
-        *(u8 *)(s + 0x280) = 0;
+        s->unk1D5 += 1;
+        s->unk280 = 0;
         func_09AC5228_game_task(s, 0xF, 0xA, 0);
         switch (mode) {
         case 0:
@@ -163,7 +163,7 @@ extern "C" void func_09AE1B70_game_task(char *s, s32 mode) {
             break;
         }
         ia.x = 0;
-        ia.y = func_09AC8AF0_game_task(s, (Vec *)(s + 0x200), (Vec *)(s + 0x5D0));
+        ia.y = func_09AC8AF0_game_task(s, (Vec *)&s->unk200, (Vec *)&s->unk5D0);
         ia.z = 0;
         ia.w = 0;
         ang_to_vec(&fa, &ia);
@@ -173,21 +173,21 @@ extern "C" void func_09AE1B70_game_task(char *s, s32 mode) {
         in.x = 0.0f;
         in.y = 0.0f;
         vec_xform(&in, &m, &out);
-        *(f32 *)(s + 0x5D0) += out.x;
-        *(f32 *)(s + 0x5D8) += out.z;
-        *(s32 *)(s + 0x464) = func_09AC8AF0_game_task(s, (Vec *)(s + 0x200), (Vec *)(s + 0x5D0));
+        s->unk5D0 += out.x;
+        s->unk5D8 += out.z;
+        *(s32 *)((char *)s + 0x464) = func_09AC8AF0_game_task(s, (Vec *)&s->unk200, (Vec *)&s->unk5D0);
         break;
     case 1:
-        dist3((Vec *)(s + 0x5D0), (Vec *)(s + 0x200), &d);
+        dist3((Vec *)&s->unk5D0, (Vec *)&s->unk200, &d);
         if (d < 100.0f ||
-            --*(s32 *)(s + 0x414) <= 0) {
-            *(u8 *)(s + 0x1D5) += 1;
+            --s->unk414 <= 0) {
+            s->unk1D5 += 1;
             func_09AC5228_game_task(s, 0x10, 0xA, 0);
             break;
         }
-        v = *(u16 *)(s + 0x464);
-        *(s32 *)(s + 0x464) = v;
-        diff = (u16)(v - *(s32 *)(s + 0x1F4));
+        v = *(u16 *)((char *)s + 0x464);
+        *(s32 *)((char *)s + 0x464) = v;
+        diff = (u16)(v - s->unk1F4);
         step = 0x200;
         if (diff >= 0x8000) {
             a = (u16)-diff;
@@ -198,24 +198,24 @@ extern "C" void func_09AE1B70_game_task(char *s, s32 mode) {
             step = a;
         }
         if (diff >= 0x8000) {
-            *(s32 *)(s + 0x1F4) -= step;
+            s->unk1F4 -= step;
         } else {
-            *(s32 *)(s + 0x1F4) += step;
+            s->unk1F4 += step;
         }
-        if (*(s32 *)(s + 0x414) <= 15) {
+        if (s->unk414 <= 15) {
             break;
         }
-        if (*(u8 *)(s + 0x542) == 0xFF) {
-            *(s32 *)(s + 0x414) = 0xF;
+        if (s->unk542 == 0xFF) {
+            s->unk414 = 0xF;
             break;
         }
-        p = func_088DCEBC(D_09A4F0C4, *(u8 *)(s + 0x542));
-        if (p == 0 || *(u16 *)(s + 0x29A) != *(u16 *)(p + 0x29A)) {
-            *(s32 *)(s + 0x414) = 0xF;
+        p = func_088DCEBC(D_09A4F0C4, s->unk542);
+        if (p == 0 || s->unk29A != *(u16 *)(p + 0x29A)) {
+            s->unk414 = 0xF;
         }
         break;
     case 2:
-        if (!((bool)(*(u16 *)(s + 0xBC) & 1) != 0)) {
+        if (!((bool)(s->unkBC & 1) != 0)) {
             func_09AE0AD0_game_task(s);
         }
         break;

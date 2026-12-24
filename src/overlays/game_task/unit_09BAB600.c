@@ -45,7 +45,7 @@ void func_09BAB600_game_task(UnkObj_A *p, s32 arg1) {
             (p->unk1D5)++;
             p->unk1D7 = 0xFF;
             p->unk414 = 0;
-            *(u32 *)((char *)p + 0x614) |= 0x800;
+            p->unk614 |= 0x800;
             func_088D5C74(p, 0x57A, 4, 0xA);
             func_08865CEC(p, 0);
             func_09B62E48_game_task(D_09C18FD0_game_task, p, 0x3A, 0);
@@ -56,8 +56,8 @@ void func_09BAB600_game_task(UnkObj_A *p, s32 arg1) {
             switch (p->unk1D6) {
             case 0:
                 p->unk1D6 = p->unk1D6 + 1;
-                *(u32 *)((char *)p + 0x614) |= 0x800;
-                *(u32 *)((char *)p + 0x410) |= 8;
+                p->unk614 |= 0x800;
+                p->unk410 |= 8;
                 func_09A6F4C0_game_task(p, 0, 1, 0);
                 func_088D5C74(p, 0x58C, 2, 0);
                 func_08865CEC(p, 0);

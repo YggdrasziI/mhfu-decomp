@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09B72E88_game_task.
  * Sets up the object at p (type 7) from o and links it at the list head.
  */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
@@ -18,29 +20,29 @@ static inline void vec4_copy(f32 *dst, f32 *src) {
     }
 }
 
-void func_09B72E88_game_task(char *p, char *o, f32 *v, u8 arg3) {
+void func_09B72E88_game_task(char *p, UnkObj_A *o, f32 *v, u8 arg3) {
     char *g;
     char *n;
 
     *(u8 *)(p + 0xC) = 7;
     *(u8 *)(p + 0xD) = arg3;
-    *(u8 *)(p + 0x15) = *(u16 *)(o + 0x1E6);
-    *(u8 *)(p + 0xF) = *(u8 *)(o + 0x1E9);
-    *(u16 *)(p + 0xC2) = *(u16 *)(o + 0x324);
-    *(char **)(p + 0x10) = o;
-    *(u16 *)(p + 0x66) = *(s32 *)(o + 0x1F4);
+    *(u8 *)(p + 0x15) = o->unk1E6;
+    *(u8 *)(p + 0xF) = o->unk1E9;
+    *(u16 *)(p + 0xC2) = o->unk324;
+    *(char **)(p + 0x10) = (char *)o;
+    *(u16 *)(p + 0x66) = o->unk1F4;
     vec4_copy((f32 *)(p + 0x40), v);
-    *(s32 *)(p + 0x90) = *(s32 *)(o + 0x1F0);
-    *(s32 *)(p + 0x94) = *(s32 *)(o + 0x1F4);
-    *(s32 *)(p + 0x98) = *(s32 *)(o + 0x1F8);
+    *(s32 *)(p + 0x90) = o->unk1F0;
+    *(s32 *)(p + 0x94) = o->unk1F4;
+    *(s32 *)(p + 0x98) = o->unk1F8;
     switch (*(u8 *)(p + 0xD)) {
     case 5:
     case 6:
-        *(f32 *)(p + 0xD4) = *(f32 *)(o + 0x220);
+        *(f32 *)(p + 0xD4) = o->unk220;
         break;
     }
-    *(u8 *)(o + 0x33D) = 0;
-    *(u8 *)(o + 0x3F8) = 0;
+    o->unk33D = 0;
+    o->unk3F8 = 0;
     g = D_09C18FD0_game_task;
     n = *(char **)(g + 0x502C);
     if (n == 0) {

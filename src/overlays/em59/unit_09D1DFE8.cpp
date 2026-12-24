@@ -1,6 +1,8 @@
 /* unit_09D1DFE8: module em59 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1DFE8_em59.
  */
+#include "unk_objects.h"
+
 /* func_09D1DFE8_em59: same reset as func_09D1DFA8_em59 with state 2, then the
  * virtual method at vtable +0x88 with (2, 2 / 15 / 3, 0) for kind 0 / 1 / 2.
  * C++ for the virtual call. */
@@ -25,11 +27,11 @@ struct Obj {
 };
 
 extern "C" {
-void func_09D1DFE8_em59(char *p, u8 kind) {
-    *(s32 *)(p + 0x410) &= ~2;
-    *(u8 *)(p + 0x4B5) = 1;
-    *(f32 *)(p + 0x4B0) = 1.0f;
-    *(u8 *)(p + 0x280) = 2;
+void func_09D1DFE8_em59(UnkObj_A *p, u8 kind) {
+    p->unk410 &= ~2;
+    p->unk4B5 = 1;
+    p->unk4B0 = 1.0f;
+    p->unk280 = 2;
     switch (kind) {
     case 0:
         ((Obj *)p)->vfunc_88(2, 2, 0);

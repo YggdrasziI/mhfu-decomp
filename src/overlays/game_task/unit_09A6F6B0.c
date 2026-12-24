@@ -13,9 +13,9 @@ extern u8 func_088DAC58(UnkObj_A *);
 
 s32 func_09A6F6B0_game_task(UnkObj_A *o) {
     s32 ret;
-    if ((s32)((*(u32 *)((char *)o + 0x410) & 8) != 0) == 1) {
+    if ((s32)((o->unk410 & 8) != 0) == 1) {
         if (o->unk1E8 == 1 || o->unk1E8 == 5) {
-            if ((s32)((*(u32 *)((char *)o + 0x614) & 0x8000) != 0) == 1) {
+            if ((s32)((o->unk614 & 0x8000) != 0) == 1) {
                 if ((u8)func_08865CB8(o, 0, 0) != 0) return 1;
                 if ((u8)func_08865CB8(o, 1, 0) != 0) return 1;
                 if ((u8)func_08865CB8(o, 1, 4) != 0) return 1;

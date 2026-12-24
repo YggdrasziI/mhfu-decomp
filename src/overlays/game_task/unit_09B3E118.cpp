@@ -1,6 +1,7 @@
 /* unit_09B3E118: overlay game_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09B3E118_game_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_09B3E118_game_task: four-step sequence on p[0x1D5] with a countdown
@@ -53,52 +54,52 @@ struct VObj {
 
 extern "C" char *D_08A62C7C;
 extern "C" Unk089CC438 *D_089CC438;
-extern "C" void func_09B327F0_game_task(char *p, u8 a1);
-extern "C" void func_09AD8708_game_task(char *p, int b);
-extern "C" void func_0886AD58(char *arg0, char *arg1);
-extern "C" u8 func_0886A3AC(char *arg0, char *arg1);
-extern "C" void func_09ACC480_game_task(char *p);
-extern "C" void func_09AD86F8_game_task(char *p);
-extern "C" void func_09AC5228_game_task(char *o, s32 idx, s32 a2, s32 a3);
+extern "C" void func_09B327F0_game_task(UnkObj_A *p, u8 a1);
+extern "C" void func_09AD8708_game_task(UnkObj_A *p, int b);
+extern "C" void func_0886AD58(char *arg0, UnkObj_A *arg1);
+extern "C" u8 func_0886A3AC(char *arg0, UnkObj_A *arg1);
+extern "C" void func_09ACC480_game_task(UnkObj_A *p);
+extern "C" void func_09AD86F8_game_task(UnkObj_A *p);
+extern "C" void func_09AC5228_game_task(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
 extern "C" u8 func_08864408(char *, s32, f32);
-extern "C" void func_09B41820_game_task(char *, s32, s32);
+extern "C" void func_09B41820_game_task(UnkObj_A *, s32, s32);
 
-extern "C" void func_09B3E118_game_task(char *p) {
+extern "C" void func_09B3E118_game_task(UnkObj_A *p) {
     u8 st;
 
     func_09B327F0_game_task(p, 0);
     func_09AD8708_game_task(p, 0);
-    st = *(u8 *)(p + 0x1D5);
+    st = p->unk1D5;
     switch (st) {
     case 0:
-        *(u8 *)(p + 0x1D5) = st + 1;
-        *(u8 *)(p + 0x280) = 0;
-        if ((*(u8 *)(p + 0x1E8) == 0x33 || *(u8 *)(p + 0x1E8) == 0x54) &&
-            *(u16 *)(p + 0x324) != 0x3FE && *(u16 *)(p + 0x324) != 0x431 &&
-            *(u16 *)(p + 0x324) != 0x432 && *(u16 *)(p + 0x324) != 0x433) {
+        p->unk1D5 = st + 1;
+        p->unk280 = 0;
+        if ((p->unk1E8 == 0x33 || p->unk1E8 == 0x54) &&
+            p->unk324 != 0x3FE && p->unk324 != 0x431 &&
+            p->unk324 != 0x432 && p->unk324 != 0x433) {
             func_09AC5228_game_task(p, 0x16, 0, 0);
-            *(u8 *)(p + 0x613) = 1;
-            *(s16 *)(p + 0x2BA) = 5;
+            p->unk613 = 1;
+            p->unk2BA = 5;
         } else {
-            *(u8 *)(p + 0x1D5) += 1;
+            p->unk1D5 += 1;
             func_09AC5228_game_task(p, 0x4B, 0, 0);
             func_0886AD58(D_08A62C7C, p);
-            *(s32 *)(p + 0x414) = 0x708;
+            p->unk414 = 0x708;
         }
-        *(u8 *)(p + 0x5F7) = 0;
+        *(u8 *)((char *)p + 0x5F7) = 0;
         func_09ACC480_game_task(p);
         func_09AD86F8_game_task(p);
         break;
     case 1:
-        if (*(s8 *)(p + 0xBE) != 0) {
-            *(u8 *)(p + 0x613) = 1;
-            *(s16 *)(p + 0x2BA) = 5;
+        if (p->unkBE != 0) {
+            p->unk613 = 1;
+            p->unk2BA = 5;
         }
-        if (func_08864408(p + 0x80, 0, 14.0f)) {
-            *(u8 *)(p + 0x1D5) += 1;
+        if (func_08864408(p->unk80, 0, 14.0f)) {
+            p->unk1D5 += 1;
             func_09AC5228_game_task(p, 0x4B, 0, 0);
             func_0886AD58(D_08A62C7C, p);
-            *(s32 *)(p + 0x414) = 0x708;
+            p->unk414 = 0x708;
         }
         break;
     case 2:
@@ -108,28 +109,28 @@ extern "C" void func_09B3E118_game_task(char *p) {
         if (D_089CC438->unk1C % 0x87 == 0x44) {
             func_09B41820_game_task(p, 0x52, 0x13);
         }
-        if (*(u8 *)(p + 0x1E8) == 0x34 || *(u8 *)(p + 0x1E8) == 0x55) {
+        if (p->unk1E8 == 0x34 || p->unk1E8 == 0x55) {
             func_09B327F0_game_task(p, 1);
         } else {
             func_09B327F0_game_task(p, 0);
         }
         if (func_0886A3AC(D_08A62C7C, p)) {
-            if (--*(s32 *)(p + 0x414) <= 0) {
-                *(u8 *)(p + 0x1D5) += 1;
-                *(s32 *)(p + 0x414) = 0x96;
+            if (--p->unk414 <= 0) {
+                p->unk1D5 += 1;
+                p->unk414 = 0x96;
             }
         }
         break;
     case 3:
-        if (*(s32 *)(p + 0x414) > 0) {
-            *(s32 *)(p + 0x414) -= 1;
+        if (p->unk414 > 0) {
+            p->unk414 -= 1;
         }
-        if (*(s32 *)(p + 0x414) <= 0) {
-            if (*(u8 *)(p + 0x6DB) != 0) {
+        if (p->unk414 <= 0) {
+            if (p->unk6DB != 0) {
                 ((VObj *)p)->vfunc_88(5, 4, 4);
             }
         } else {
-            *(u8 *)(p + 0x230) = (u32)(255.0f * ((f32)*(s32 *)(p + 0x414) / 150.0f));
+            p->unk230 = (u32)(255.0f * ((f32)p->unk414 / 150.0f));
         }
         break;
     }

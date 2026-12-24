@@ -23,7 +23,7 @@ void func_09D26378_em82(UnkObj_A *self) {
     case 0:
         self->unk1D5 += 1;
         self->unk280 = 2;
-        *(u32 *)((char *)self + 0x410) &= ~2;
+        self->unk410 &= ~2;
         func_09AC5228(self, 0x4D, 0, 0);
         if (self->unk244 > -50.0f) {
             self->unk244 = -50.0f;

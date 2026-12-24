@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AD0A38_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AD0A38_game_task (game_task.ovl, ULES01213)
  *
@@ -69,14 +70,14 @@ static inline u16 conv_id(u16 id) {
     return base_id(g, id);
 }
 
-void func_09AD0A38_game_task(char *self) {
+void func_09AD0A38_game_task(UnkObj_A *self) {
     Ent *e;
 
-    for (e = D_09BB8B6C_game_task[*(u8 *)(self + 0x1E8)].tbl; e->id != -1; e++) {
-        if (*(u16 *)(self + 0x29A) == conv_id(e->id)) {
-            *(s16 *)(self + 0x54E) = e->val;
+    for (e = D_09BB8B6C_game_task[self->unk1E8].tbl; e->id != -1; e++) {
+        if (self->unk29A == conv_id(e->id)) {
+            *(s16 *)((char *)self + 0x54E) = e->val;
             return;
         }
     }
-    *(s16 *)(self + 0x54E) = e->val;
+    *(s16 *)((char *)self + 0x54E) = e->val;
 }

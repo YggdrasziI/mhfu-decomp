@@ -10,7 +10,7 @@
  * C++. Optimized for speed. The vectors are cleared with a VFPU `asm` block
  * (notes/COMPILER.md, "VFPU in asm blocks").
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -54,7 +54,7 @@ static inline void vec_set(float *dst, float x, float y, float z, float w) {
     }
 }
 
-void func_088D2C14(char *arg0) {
+void func_088D2C14(UnkObj_A *arg0) {
     s16 i;
     s16 j;
     s32 id;
@@ -62,26 +62,26 @@ void func_088D2C14(char *arg0) {
     Pair *tbl;
     s32 v;
 
-    *(s32 *)(arg0 + 0x410) &= ~0x200;
-    *(s32 *)(arg0 + 0x6D0) = 0;
+    arg0->unk410 &= ~0x200;
+    arg0->unk6D0 = 0;
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 2; j++) {
-            vec_set((float *)(arg0 + i * 0x40 + j * 0x10 + 0x700), 0.0f, 0.0f, 0.0f, 0.0f);
+            vec_set((float *)((char *)arg0 + i * 0x40 + j * 0x10 + 0x700), 0.0f, 0.0f, 0.0f, 0.0f);
         }
-        *(u8 *)(arg0 + i * 0x40 + 0x6F0) = 0;
-        *(u8 *)(arg0 + i * 0x40 + 0x6F1) = 0;
-        *(u8 *)(arg0 + i * 0x40 + 0x6F2) = 0;
-        *(u8 *)(arg0 + i * 0x40 + 0x6F3) = 0;
+        *(u8 *)((char *)arg0 + i * 0x40 + 0x6F0) = 0;
+        *(u8 *)((char *)arg0 + i * 0x40 + 0x6F1) = 0;
+        *(u8 *)((char *)arg0 + i * 0x40 + 0x6F2) = 0;
+        *(u8 *)((char *)arg0 + i * 0x40 + 0x6F3) = 0;
     }
-    if (*(u32 *)(arg0 + 0xB34) <= 4) {
+    if (*(u32 *)((char *)arg0 + 0xB34) <= 4) {
         return;
     }
-    id = *(u16 *)(arg0 + 0x53A);
+    id = arg0->unk53A;
     p = 0;
-    if ((u8) func_08851C3C(D_089CC438, *(u16 *)(arg0 + 0x1E6), 2) == 1) {
-        tbl = D_089B70B4[*(u8 *)(arg0 + 0x4E0)];
+    if ((u8) func_08851C3C(D_089CC438, arg0->unk1E6, 2) == 1) {
+        tbl = D_089B70B4[*(u8 *)((char *)arg0 + 0x4E0)];
     } else {
-        tbl = D_089B70AC[*(u8 *)(arg0 + 0x4E0)];
+        tbl = D_089B70AC[*(u8 *)((char *)arg0 + 0x4E0)];
     }
     for (; tbl->key != -1; tbl++) {
         if (tbl->key == (u16) id) {
@@ -96,11 +96,11 @@ void func_088D2C14(char *arg0) {
                 break;
             }
             ((Obj *) arg0)->unk6D4[i] = D_089B73DC + (s16) v * 0x12;
-            (*(s32 *)(arg0 + 0x6D0))++;
+            (arg0->unk6D0)++;
             p++;
         }
-        if (*(s32 *)(arg0 + 0x6D0) != 0) {
-            *(s32 *)(arg0 + 0x410) |= 0x200;
+        if (arg0->unk6D0 != 0) {
+            arg0->unk410 |= 0x200;
         }
     }
 }

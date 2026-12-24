@@ -1,6 +1,7 @@
 /* unit_09B89318: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B89318_game_task.
  */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -109,7 +110,7 @@ extern u16 D_09C04FB0_game_task[];
 extern u16 D_09C04FD0_game_task[];
 extern u16 D_09C18FD8_game_task[];
 extern List *D_09C18FD0_game_task;
-extern u8 func_088D6A1C(char *, u8);
+extern u8 func_088D6A1C(UnkObj_A *, u8);
 
 static inline void link_obj(List *l, Obj *o) {
     if (l->head == 0) {
@@ -178,7 +179,7 @@ static inline void set_step(Obj *o) {
     }
 }
 
-void func_09B89318_game_task(Obj *o, char *owner, u8 kind, s16 side) {
+void func_09B89318_game_task(Obj *o, UnkObj_A *owner, u8 kind, s16 side) {
     Vec v;
     V3 *p;
     V3 *e;
@@ -187,26 +188,26 @@ void func_09B89318_game_task(Obj *o, char *owner, u8 kind, s16 side) {
 
     o->bC = 0x16;
     o->kind = kind;
-    o->b15 = *(u16 *)(owner + 0x1E6);
-    o->bF = *(u8 *)(owner + 0x1E9);
-    o->owner = owner;
-    o->id = *(u16 *)(owner + 0x29A);
-    o->b8A = *(u16 *)(owner + 0x322);
-    o->hD0 = (*(u16 *)(owner + 0x322) & 0xFF00) >> 8;
+    o->b15 = owner->unk1E6;
+    o->bF = owner->unk1E9;
+    o->owner = (char *)owner;
+    o->id = owner->unk29A;
+    o->b8A = owner->unk322;
+    o->hD0 = (owner->unk322 & 0xFF00) >> 8;
     o->state = 0;
     o->timer = 0;
     switch (kind) {
     case 0:
-        o->pos.x = *(f32 *)(owner + 0x200);
-        o->pos.y = *(f32 *)(owner + 0x204);
-        o->pos.z = *(f32 *)(owner + 0x208);
-        b = *(s8 *)(owner + 0x1149);
+        o->pos.x = owner->unk200;
+        o->pos.y = owner->unk204;
+        o->pos.z = owner->unk208;
+        b = *(s8 *)((char *)owner + 0x1149);
         if (b >= 0) {
             o->rx = -DEG(0.01f * (45.0f * (f32)b));
         } else {
             o->rx = -DEG(0.01f * (35.0f * (f32)b));
         }
-        o->ry = *(s32 *)(owner + 0x1F4);
+        o->ry = owner->unk1F4;
         if (side == 0) {
             v.x = 36.2f;
         } else {

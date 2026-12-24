@@ -27,7 +27,7 @@ extern s32 func_09BB04E0_game_task(UnkObj_A *, s32);
 static inline u8 pressed(UnkObj_A *p) {
     u32 w = *(u32 *)((char *)p + 0x484);
 
-    if ((s32)((*(u32 *)((char *)p + 0x410) & 8) != 0) == 1 && (w & 0x200)) {
+    if ((s32)((p->unk410 & 8) != 0) == 1 && (w & 0x200)) {
         return 1;
     }
     return 0;

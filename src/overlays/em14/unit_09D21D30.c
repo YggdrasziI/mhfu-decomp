@@ -18,7 +18,7 @@ void func_09D21D30_em14(UnkObj_A *p) {
     case 0:
         p->unk1D5 = s + 1;
         p->unk280 = 4;
-        *(u32 *)((char *)p + 0x410) &= ~2;
+        p->unk410 &= ~2;
         func_09AD9DD0(p, D_09D2AFD8_em14);
         break;
     case 1:

@@ -1,6 +1,8 @@
 /* unit_09B8F8E8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B8F8E8_game_task.
  */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -25,27 +27,27 @@ static inline void link(char *p) {
     *(s32 *)(g + 0x5034) += 1;
 }
 
-void func_09B8F8E8_game_task(char *p, char *o, s32 arg2) {
+void func_09B8F8E8_game_task(char *p, UnkObj_A *o, s32 arg2) {
     *(u8 *)(p + 0xC) = 0x1B;
     *(u8 *)(p + 0xD) = arg2;
-    *(u8 *)(p + 0x15) = *(u16 *)(o + 0x1E6);
-    *(u8 *)(p + 0xF) = *(u8 *)(o + 0x1E9);
-    *(u16 *)(p + 0xC2) = *(u16 *)(o + 0x324);
-    *(char **)(p + 0x10) = o;
+    *(u8 *)(p + 0x15) = o->unk1E6;
+    *(u8 *)(p + 0xF) = o->unk1E9;
+    *(u16 *)(p + 0xC2) = o->unk324;
+    *(char **)(p + 0x10) = (char *)o;
     switch (arg2) {
     case 9:
     case 0x12:
     case 0x14:
     case 0x1E:
-        *(u16 *)(p + 0x66) = *(s32 *)(o + 0x1F4) + 0x8000;
+        *(u16 *)(p + 0x66) = o->unk1F4 + 0x8000;
         break;
     default:
-        *(u16 *)(p + 0x66) = *(s32 *)(o + 0x1F4);
+        *(u16 *)(p + 0x66) = o->unk1F4;
         break;
     }
-    *(s32 *)(p + 0x90) = *(s32 *)(o + 0x1F0);
-    *(s32 *)(p + 0x94) = *(s32 *)(o + 0x1F4);
-    *(s32 *)(p + 0x98) = *(s32 *)(o + 0x1F8);
-    *(u8 *)(o + 0x33D) = 0;
+    *(s32 *)(p + 0x90) = o->unk1F0;
+    *(s32 *)(p + 0x94) = o->unk1F4;
+    *(s32 *)(p + 0x98) = o->unk1F8;
+    o->unk33D = 0;
     link(p);
 }

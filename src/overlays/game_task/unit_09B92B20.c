@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09B92B20_game_task.
  * Sets up the object at p (type 0x21) from o and links it at the list head.
  */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
@@ -9,17 +11,17 @@ typedef unsigned short u16;
 
 extern char *D_09C18FD0_game_task;
 
-void func_09B92B20_game_task(char *p, char *o, s32 arg2, s32 arg3) {
+void func_09B92B20_game_task(char *p, UnkObj_A *o, s32 arg2, s32 arg3) {
     char *g;
     char *n;
 
     *(u8 *)(p + 0xC) = 0x21;
     *(u8 *)(p + 0xD) = arg2;
     *(u8 *)(p + 0x8B) = arg3;
-    *(char **)(p + 0x10) = o;
-    *(u8 *)(p + 0xF) = *(u8 *)(o + 0x1E9);
-    *(u8 *)(p + 0x15) = *(u16 *)(o + 0x1E6);
-    *(u16 *)(p + 0x66) = *(s32 *)(o + 0x1F4);
+    *(char **)(p + 0x10) = (char *)o;
+    *(u8 *)(p + 0xF) = o->unk1E9;
+    *(u8 *)(p + 0x15) = o->unk1E6;
+    *(u16 *)(p + 0x66) = o->unk1F4;
     g = D_09C18FD0_game_task;
     n = *(char **)(g + 0x502C);
     if (n == 0) {

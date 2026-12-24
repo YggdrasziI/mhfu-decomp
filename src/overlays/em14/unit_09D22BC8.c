@@ -26,7 +26,7 @@ void func_09D22BC8_em14(UnkObj_A *p, u8 idx) {
         break;
     case 2:
         p->unk1D5 += 1;
-        *(u32 *)((char *)p + 0x410) &= ~2;
+        p->unk410 &= ~2;
         if (p->unk324 != 0x450) {
             func_09AC5228(p, 0x68, 0, 0);
             p->unk280 = 4;
@@ -43,8 +43,8 @@ void func_09D22BC8_em14(UnkObj_A *p, u8 idx) {
         } else {
             p->unk280 = 0;
             if (!func_08864408(p->unk80, 0, 100.0f)) {
-                *(u8 *)((char *)p + 0x575) = 2;
-                *(u8 *)((char *)p + 0x276) = 2;
+                p->unk575 = 2;
+                p->unk276 = 2;
             }
         }
         if ((s32)((p->unkBC & 1) != 0) == 0) {

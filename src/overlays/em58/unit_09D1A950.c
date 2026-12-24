@@ -9,28 +9,29 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
+#include "unk_objects.h"
 #include "unk_records.h"
 
 extern UnkRec1D0_A D_09BB89B0[];
-extern void func_09AD0B88(char *p);
-extern u8 func_09AD8338(char *p);
-extern void func_09ACC640(char *p);
-extern void func_09ACF688(char *p);
-extern void func_09AD0918(char *p);
-extern void func_09AC8690(char *arg0, s32 arg1, s32 arg2, u8 arg3);
+extern void func_09AD0B88(UnkObj_A *p);
+extern u8 func_09AD8338(UnkObj_A *p);
+extern void func_09ACC640(UnkObj_A *p);
+extern void func_09ACF688(UnkObj_A *p);
+extern void func_09AD0918(UnkObj_A *p);
+extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
 
-void func_09D1A950_em58(char *p, s32 a1, u8 a2) {
+void func_09D1A950_em58(UnkObj_A *p, s32 a1, u8 a2) {
     char *q;
     char *r;
 
-    *(f32 *)(p + 0x4B0) = 1.0f;
-    q = p + 0x790;
+    p->unk4B0 = 1.0f;
+    q = p->unk790;
     switch ((u16)a1) {
     case 0:
-        *(u8 *)(p + 0x2B8) = 0;
+        p->unk2B8 = 0;
         *(u8 *)(q + 0) = 3;
         func_09AD0B88(p);
-        *(s32 *)(p + 0x414) = 600;
+        p->unk414 = 600;
         /* fallthrough */
     case 1:
         *(u8 *)(q + 0x44) = 0;
@@ -52,21 +53,21 @@ void func_09D1A950_em58(char *p, s32 a1, u8 a2) {
         *(u8 *)(q + 0x3E) = 0;
         break;
     case 14:
-        *(u8 *)(p + 0x2B8) = 0;
+        p->unk2B8 = 0;
         *(u8 *)(q + 0x44) = 0;
         *(u8 *)(q + 0x3E) = 0;
         *(u8 *)(q + 0) = 3;
         func_09AD0B88(p);
-        *(s32 *)(p + 0x414) = 600;
-        r = (char *)&D_09BB89B0[*(u8 *)(p + 0x1E8)].unk110[15];
+        p->unk414 = 600;
+        r = (char *)&D_09BB89B0[p->unk1E8].unk110[15];
         if (func_09AD8338(p) == 1) {
-            if (*(u8 *)(p + 0x527) < 6) {
-                *(u8 *)(p + 0x527) += 1;
-                *(s16 *)(p + 0x44A) += *(s16 *)(r + 8);
+            if (p->unk527 < 6) {
+                p->unk527 += 1;
+                *(s16 *)((char *)p + 0x44A) += *(s16 *)(r + 8);
             }
-        } else if (*(u8 *)(p + 0x527) < 4) {
-            *(u8 *)(p + 0x527) += 1;
-            *(s16 *)(p + 0x44A) += *(s16 *)(r + 8);
+        } else if (p->unk527 < 4) {
+            p->unk527 += 1;
+            *(s16 *)((char *)p + 0x44A) += *(s16 *)(r + 8);
         }
         /* fallthrough */
     case 15:

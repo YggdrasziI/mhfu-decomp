@@ -1,6 +1,7 @@
 /* unit_09D3B9F0: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D3B9F0_em75.
  */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
@@ -23,8 +24,8 @@ extern char D_09D58AD0_em75[];
 extern char D_09D58B08_em75[];
 extern char D_09D58B30_em75[];
 
-extern u8 func_08865BAC(char *);
-extern void func_08865F24(char *, Vec *, s16);
+extern u8 func_08865BAC(UnkObj_A *);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern u16 func_088900C4(char *, s32);
 extern s32 func_09CACF28(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
 extern void func_09CAD2C8(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, Vec *, char *, char *);
@@ -80,14 +81,14 @@ static inline char *tex_b(char *g) {
     return g + 0x19460;
 }
 
-void func_09D3B9F0_em75(char *p, s32 arg1) {
+void func_09D3B9F0_em75(UnkObj_A *p, s32 arg1) {
     Vec pos;
     Vec off;
     Vec rot;
     Vec ang;
     Vec scl;
 
-    if (func_08865BAC(p) != 0 && *(u8 *)(p + 0x1E8) == 0x4B) {
+    if (func_08865BAC(p) != 0 && p->unk1E8 == 0x4B) {
         switch (arg1) {
         case 0:
             func_08865F24(p, &pos, 0x25);
@@ -96,7 +97,7 @@ void func_09D3B9F0_em75(char *p, s32 arg1) {
             vec_set(&rot, 0.0f, -15.0f, 0.0f, 0.0f);
             vec_set(&off, (f32)(func_088900C4(D_08A631A0, 1) % 80 - 40), 0.0f,
                     50.0f + (f32)(func_088900C4(D_08A631A0, 1) % 60) - 30.0f, 0.0f);
-            vec_rot_y(&off, ANG((u32)*(u16 *)(p + 0x1F4)));
+            vec_rot_y(&off, ANG((u32)*(u16 *)((char *)p + 0x1F4)));
             vec_add(&off, &pos, &pos);
             func_09CAD2C8(0x200E, tex_a(D_09D19760), tex_b(D_09D19760),
                           (s16)((func_088900C4(D_08A631A0, 1) & 1) ? 0x5E : 0x24), 0x1E, &pos, &ang, &scl, &rot,
@@ -109,7 +110,7 @@ void func_09D3B9F0_em75(char *p, s32 arg1) {
         case 1:
             func_08865F24(p, &pos, 0x26);
             vec_set(&off, 0.0f, 0.0f, 60.0f, 0.0f);
-            vec_rot_y(&off, ANG((u32)*(u16 *)(p + 0x1F4)));
+            vec_rot_y(&off, ANG((u32)*(u16 *)((char *)p + 0x1F4)));
             vec_add(&off, &pos, &pos);
             vec_set(&ang, 0.0f, (func_088900C4(D_08A631A0, 1) & 1) ? 0.0f : 3.1415927f, 0.0f, 0.0f);
             vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);

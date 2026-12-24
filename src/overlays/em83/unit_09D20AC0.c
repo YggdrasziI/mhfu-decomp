@@ -45,8 +45,8 @@ void func_09D20AC0_em83(UnkObj_A *o) {
             o->unk244 = 50.0f;
             o->unk254 = 0.0f;
         }
-        if (o->unk204 > *(f32 *)((char *)o + 0x2A0)) {
-            o->unk204 = *(f32 *)((char *)o + 0x2A0);
+        if (o->unk204 > o->unk2A0) {
+            o->unk204 = o->unk2A0;
             o->unk1D5 += 1;
             func_09AC5228(o, 0x86, 0, 0);
             func_09D28A78_em83(o, 0);

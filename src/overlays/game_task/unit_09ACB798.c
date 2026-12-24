@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09ACB798_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09ACB798_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -19,23 +20,23 @@ extern s8 D_089AA1C8[];
 extern s8 D_089AB79C[];
 
 extern u8 func_08864348(float, char *, s32);
-extern void func_08865F24(char *, Vec *, s16);
-extern s32 func_08866284(char *);
-s32 func_09ACB3E0_game_task(char *, s32, s32, s32, s32, char *, s32);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
+extern s32 func_08866284(UnkObj_A *);
+s32 func_09ACB3E0_game_task(UnkObj_A *, s32, s32, s32, s32, char *, s32);
 
-s32 func_09ACB798_game_task(char *o, s32 n, s32 a2, s32 a3, u8 key) {
+s32 func_09ACB798_game_task(UnkObj_A *o, s32 n, s32 a2, s32 a3, u8 key) {
     Vec v;
     s32 ret = 0;
     f32 f = n;
 
-    if (*(f32 *)(o + 0x4B0) != 1.0f && f == 2.0f) {
-        f *= *(f32 *)(o + 0x4B0);
+    if (o->unk4B0 != 1.0f && f == 2.0f) {
+        f *= o->unk4B0;
     }
-    if (func_08864348(f, o + 0x80, key)) {
+    if (func_08864348(f, o->unk80, key)) {
         func_08865F24(o, &v, a3);
-        ret = func_09ACB3E0_game_task(o, a2, D_089AA1C8[*(u8 *)(o + 0x1E8)],
+        ret = func_09ACB3E0_game_task(o, a2, D_089AA1C8[o->unk1E8],
                                       func_08866284(o), 0, (char *)&v,
-                                      D_089AB79C[*(u8 *)(o + 0x1E8)]);
+                                      D_089AB79C[o->unk1E8]);
     }
     return ret;
 }

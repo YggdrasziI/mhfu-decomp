@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AA6120_game_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_09AA6120_game_task (game_task.ovl, ULES01213) */
@@ -56,14 +57,14 @@ extern "C" u16 D_089ACA8C;
 extern "C" Item18 D_0899D198[];
 
 extern "C" char *func_088DCEBC(s32, s32);
-extern "C" u8 func_08865CB8(char *, s32, s32);
+extern "C" u8 func_08865CB8(UnkObj_A *, s32, s32);
 extern "C" s32 func_088568AC(char *, s32);
 extern "C" s32 func_08856920(char *, u16);
-extern "C" s32 func_088D722C(char *);
+extern "C" s32 func_088D722C(UnkObj_A *);
 extern "C" char *func_0885151C(char *, u16);
 extern "C" u8 func_088307BC(char *, char *);
 extern "C" u8 func_08830728(char *, s8, s16, s16);
-extern "C" void func_09A67778_game_task(char *, u16, s32, s32);
+extern "C" void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     asm {
@@ -77,65 +78,65 @@ static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     }
 }
 
-extern "C" s32 func_09AA6120_game_task(char *self) {
+extern "C" s32 func_09AA6120_game_task(UnkObj_A *self) {
     s32 i;
-    char *e;
+    UnkObj_A *e;
     f32 d;
     f32 lim;
 
     if ((s32)((*(u32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0) {
         return 0;
     }
-    if (*(u8 *)(self + 0x62C) != 0) {
+    if (self->unk62C != 0) {
         return 0;
     }
     i = 0;
     lim = 300.0f;
     for (; i < 4; i++) {
-        if (i == *(u16 *)(self + 0x1E6)) {
+        if (i == self->unk1E6) {
             continue;
         }
-        e = func_088DCEBC(D_09A4F0C4, i);
+        e = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, i);
         if (e == 0) {
             continue;
         }
-        if (*(u16 *)(e + 0x29A) != *(u16 *)(self + 0x29A)) {
+        if (e->unk29A != self->unk29A) {
             continue;
         }
         if (func_08865CB8(e, 0, 0x67) == 0) {
             continue;
         }
-        if (*(u8 *)(e + 0x5C9) != *(u16 *)(self + 0x1E6)) {
+        if (*(u8 *)((char *)e + 0x5C9) != self->unk1E6) {
             continue;
         }
-        dist3((Vec *)(e + 0x200), (Vec *)(self + 0x200), &d);
+        dist3((Vec *)&e->unk200, (Vec *)&self->unk200, &d);
         if (d > lim) {
             continue;
         }
-        if (D_0899D198[*(u16 *)(e + 0x5CA)].rank >= 3) {
+        if (D_0899D198[e->unk5CA].rank >= 3) {
             continue;
         }
-        if (func_088568AC((char *)D_089CC438, *(u16 *)(e + 0x5CA)) == 0) {
+        if (func_088568AC((char *)D_089CC438, e->unk5CA) == 0) {
             if (func_088D722C(self) & 0xFF) {
-                *(u16 *)(self + 0x5CA) = *(u16 *)(e + 0x5CA);
-                *(s16 *)(self + 0x5CC) = *(s16 *)(e + 0x5CC);
-                ((VObj *)self)->vfunc_54(7, *(u16 *)(e + 0x1E6), 0, 0);
+                self->unk5CA = e->unk5CA;
+                self->unk5CC = e->unk5CC;
+                ((VObj *)self)->vfunc_54(7, e->unk1E6, 0, 0);
                 func_09A67778_game_task(self, 0, 0x68, 0);
                 return 1;
             }
             func_088307BC(D_089CBBEC, func_0885151C((char *)D_089CC438, D_089ACA8C));
-            *(u8 *)(self + 0x62C) = 0x5A;
+            self->unk62C = 0x5A;
         } else {
-            if (func_08856920((char *)D_089CC438, *(u16 *)(e + 0x5CA)) >= *(s16 *)(e + 0x5CC)) {
-                *(u16 *)(self + 0x5CA) = *(u16 *)(e + 0x5CA);
-                *(s16 *)(self + 0x5CC) = *(s16 *)(e + 0x5CC);
-                ((VObj *)self)->vfunc_54(7, *(u16 *)(e + 0x1E6), 0, 0);
-                *(u8 *)(self + 0x5EE) = D_089CC438->unk420;
+            if (func_08856920((char *)D_089CC438, e->unk5CA) >= e->unk5CC) {
+                self->unk5CA = e->unk5CA;
+                self->unk5CC = e->unk5CC;
+                ((VObj *)self)->vfunc_54(7, e->unk1E6, 0, 0);
+                self->unk5EE = D_089CC438->unk420;
                 func_09A67778_game_task(self, 0, 0x68, 0);
                 return 1;
             }
-            func_08830728(D_089CBBEC, 1, 0xF, *(s16 *)(e + 0x5CA));
-            *(u8 *)(self + 0x62C) = 0x5A;
+            func_08830728(D_089CBBEC, 1, 0xF, *(s16 *)((char *)e + 0x5CA));
+            self->unk62C = 0x5A;
         }
     }
     return 0;

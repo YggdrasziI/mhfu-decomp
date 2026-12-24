@@ -30,7 +30,7 @@ void func_09A8FE98_game_task(UnkObj_A *obj) {
         }
         func_09A6F4C0_game_task(obj, 0, 0, 0);
         func_08865A64(obj, 0x8000);
-        *(u32 *)((char *)obj + 0x410) |= 8;
+        obj->unk410 |= 8;
         break;
     case 1:
     default:

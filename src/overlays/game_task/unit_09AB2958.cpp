@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AB2958_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AB2958_game_task (game_task.ovl, ULES01213): C++ for the virtual
  * call at vtable +0x10. */
@@ -32,32 +33,32 @@ s32 func_09ACBF40_game_task(Obj *);
 
 Obj *func_09AB2958_game_task(char *arg0, char *arg1) {
     Obj *o;
-    char *self;
+    UnkObj_A *self;
     char *base;
 
     o = func_09AB15D8_game_task(arg0, *(u8 *)arg1);
     if (o == 0) {
         return o;
     }
-    self = (char *)o;
+    self = (UnkObj_A *)o;
     base = D_08A62C5C;
     if (*(char **)(base + 0x80034) == 0) {
-        *(char **)(base + 0x80034) = self;
+        *(char **)(base + 0x80034) = (char *)self;
     } else {
-        *(char **)(*(char **)(base + 0x80070) + 0x1C4) = self;
-        *(char **)(self + 0x1C8) = *(char **)(base + 0x80070);
+        *(char **)(*(char **)(base + 0x80070) + 0x1C4) = (char *)self;
+        *(char * *)((char *)self + 0x1C8) = *(char **)(base + 0x80070);
     }
-    *(s32 *)(self + 0x1C0) = 3;
-    *(char **)(base + 0x80070) = self;
+    self->unk1C0 = 3;
+    *(char **)(base + 0x80070) = (char *)self;
     *(s32 *)(base + 0x800A0) += 1;
-    *(u8 *)(self + 0x1E8) = *(s16 *)arg1;
+    self->unk1E8 = *(s16 *)arg1;
     func_09AB2C08_game_task(arg0, o);
     o->vfunc_10();
-    *(s16 *)(self + 0x1E6) = func_09AB14E8_game_task(arg0, o);
-    *(u8 *)(arg1 + 0x34) = *(u16 *)(self + 0x1E6);
+    *(s16 *)((char *)self + 0x1E6) = func_09AB14E8_game_task(arg0, o);
+    *(u8 *)(arg1 + 0x34) = self->unk1E6;
     func_09AB2CC8_game_task(arg0, o, arg1);
-    *(u8 *)(self + 0x5F6) = func_088855D0(D_08A62D8C, *(u8 *)(self + 0x1E8));
-    *(s16 *)(self + 0x5F4) = func_09ACBF40_game_task(o);
+    *(u8 *)((char *)self + 0x5F6) = func_088855D0(D_08A62D8C, self->unk1E8);
+    self->unk5F4 = func_09ACBF40_game_task(o);
     return o;
 }
 

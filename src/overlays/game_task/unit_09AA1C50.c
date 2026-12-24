@@ -29,20 +29,20 @@ void func_09AA1C50_game_task(UnkObj_A *p) {
     switch (p->unk1D5) {
     case 0:
         (p->unk1D5)++;
-        *(s32 *)((char *)p + 0x3F4) = 0;
+        p->unk3F4 = 0;
         func_09A6F4C0_game_task(p, 0, 0, 0);
         func_08865A64(p, 0x80000);
-        *(u32 *)((char *)p + 0x410) &= ~8;
+        p->unk410 &= ~8;
         *(u8 *)((char *)p + 0x5F0) = 0;
         *(u16 *)((char *)p + 0x692) = 0;
-        *(u16 *)((char *)p + 0x690) = 1;
+        p->unk690 = 1;
         func_088D5C74(p, 0x325, -2, 0);
         return;
     case 1:
         break;
     }
     if (func_08864348(104.0f, p->unk80, 0)) {
-        if (*(u16 *)((char *)p + 0x694) == 0x8B) {
+        if (p->unk694 == 0x8B) {
             func_09C92370(p, 1);
         } else {
             func_09C92370(p, 0);

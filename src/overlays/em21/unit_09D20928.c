@@ -26,7 +26,7 @@ void func_09D20928_em21(UnkObj_A *o) {
     switch (st) {
     case 0:
         o->unk1D5 = st + 1;
-        *(u32 *)((char *)o + 0x410) &= ~2;
+        o->unk410 &= ~2;
         func_09D1E460_em21(o, 4, 0);
         func_09AC5228(o, 0x73, 0, 0);
         o->unk414 = 0x84;

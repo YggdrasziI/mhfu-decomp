@@ -28,7 +28,7 @@ void func_09AEACA8_game_task(UnkObj_A *p, u8 a1) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
-        *(u32 *)((char *)p + 0x410) &= ~2;
+        p->unk410 &= ~2;
         p->unk280 = 4;
         func_09AD9DD0_game_task(p, D_09BD5BF4_game_task);
         if (*(s32 *)(D_09A4F06C + 0x88) == 0) {

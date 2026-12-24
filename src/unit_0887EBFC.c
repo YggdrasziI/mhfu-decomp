@@ -4,7 +4,7 @@
  *
  * Optimized for speed: divisions by a constant are multiplications.
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -33,7 +33,7 @@ extern int sprintf(char *, char *, ...);
 extern void func_08858904(char *, char *);
 
 void func_0887EBFC(char *arg0) {
-    char *r;
+    UnkObj_A *r;
     s32 v;
     u32 c;
     char *g;
@@ -90,9 +90,9 @@ void func_0887EBFC(char *arg0) {
         if (sum != 0 && sum % 100 == 0) {
             func_088585E8(D_089CC438, D_08A62C7C + 0x684, 0x16, sum / 100, 0);
         }
-        r = func_088DCEBC(D_09A4F0C4, *(u8 *) (D_089CC438 + 0x28));
-        if ((*(u16 *) (r + 0x4F6) | (*(u16 *) (r + 0x526) | (*(u16 *) (r + 0x51A) |
-             (*(u16 *) (r + 0x502) | *(u16 *) (r + 0x50E))))) == 0) {
+        r = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, *(u8 *) (D_089CC438 + 0x28));
+        if ((*(u16 *)((char *)r + 0x4F6) | (*(u16 *)((char *)r + 0x526) | (*(u16 *)((char *)r + 0x51A) |
+             (*(u16 *)((char *)r + 0x502) | r->unk50E)))) == 0) {
             func_088585E8(D_089CC438, D_08A62C7C + 0x684, 4, 0, 0);
         }
         for (s1 = 0x1D6, s0 = 0; s1 < 0x1DF; s1++, s0++) {
@@ -143,19 +143,19 @@ void func_0887EBFC(char *arg0) {
         }
         k = 0;
         for (i = 0; i < 4; i++) {
-            r = func_088DCEBC(D_09A4F0C4, i);
+            r = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, i);
             if (r == 0) {
                 continue;
             }
-            if (*(u16 *) (r + 0x1E6) == *(u8 *) (D_089CC438 + 0x28)) {
+            if (r->unk1E6 == *(u8 *) (D_089CC438 + 0x28)) {
                 continue;
             }
-            if (*(u8 *) (r + 0x1E8) == 0xC) {
+            if (r->unk1E8 == 0xC) {
                 continue;
             }
-            memcpy(D_08A62C7C + k * 18 + 0x6A8, D_09A0B544 + (u8) *(u16 *) (r + 0x1E6) * 200 + 0xBC8, 0x12);
+            memcpy(D_08A62C7C + k * 18 + 0x6A8, D_09A0B544 + (u8) r->unk1E6 * 200 + 0xBC8, 0x12);
             k++;
-            c = *(u8 *) (r + 0x113E);
+            c = *(u8 *)((char *)r + 0x113E);
             if (c != 0) {
                 switch (c) {
                 case 1:

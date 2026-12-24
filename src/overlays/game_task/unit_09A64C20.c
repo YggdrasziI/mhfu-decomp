@@ -63,7 +63,7 @@ s32 func_09A64C20_game_task(s32 arg0) {
         if ((D_09BB89B0_game_task[(u8)t].unk5C[0] & 1) == 1 && e->unk298 != 5 &&
             e->unk4B9 == 1 && e->unk29A == D_089CC438->unk6AF0E && t != 29) {
             if (t == 59) {
-                if ((s32)((*(s32 *)((char *)e + 0x638) & 0x20) != 0) != 0) {
+                if ((s32)((e->unk638 & 0x20) != 0) != 0) {
                     return 2;
                 }
             } else {
@@ -76,7 +76,7 @@ s32 func_09A64C20_game_task(s32 arg0) {
     }
     for (j = 0; j < 4; j++) {
         e = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, j);
-        if (e != 0 && *(u8 *)((char *)e + 0x566) != 0 && e->unk29A == D_089CC438->unk6AF0E) {
+        if (e != 0 && e->unk566 != 0 && e->unk29A == D_089CC438->unk6AF0E) {
             return 1;
         }
     }

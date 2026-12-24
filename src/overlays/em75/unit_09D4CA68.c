@@ -5,6 +5,7 @@
  * (+0x5030 last added, +0x5034 count).
  * Names are hypotheses read from the code.
  */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -46,7 +47,7 @@ typedef struct Obj {
 } Obj;
 
 extern char *D_09C18FD0;
-extern void func_08865F24(char *, Vec *, s16);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -142,7 +143,7 @@ static inline void vec_xform(Mtx *m, Vec *src, Vec *dst) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void func_09D4CA68_em75(Obj *p, char *o, s32 key, s32 kind, u16 ax, u16 ay, s32 idx, f32 scale, f32 speed) {
+void func_09D4CA68_em75(Obj *p, UnkObj_A *o, s32 key, s32 kind, u16 ax, u16 ay, s32 idx, f32 scale, f32 speed) {
     Vec off;
     Mtx inv;
     Vec local;
@@ -151,34 +152,34 @@ void func_09D4CA68_em75(Obj *p, char *o, s32 key, s32 kind, u16 ax, u16 ay, s32 
 
     p->type = 0x2C;
     p->kind = kind;
-    p->b15 = *(u16 *)(o + 0x1E6);
-    p->bF = *(u8 *)(o + 0x1E9);
-    p->owner = o;
-    p->h66 = *(s32 *)(o + 0x1F4);
+    p->b15 = o->unk1E6;
+    p->bF = o->unk1E9;
+    p->owner = (char *)o;
+    p->h66 = o->unk1F4;
     p->angX = ax;
-    p->angY = *(s32 *)(o + 0x1F4) + ay;
+    p->angY = o->unk1F4 + ay;
     p->angZ = 0;
     p->bE0 = idx;
     p->fE8 = speed;
     vec_set(&off, 40.0f, 0.0f, 0.0f, 0.0f);
-    vec_rot_y(&off, ANG(*(s32 *)(o + 0x1F4)));
+    vec_rot_y(&off, ANG(o->unk1F4));
     func_08865F24(o, &p->vF0, key);
     switch (p->kind) {
     case 1:
         break;
     case 3:
-        mtx_inverse(&inv, (Mtx *)(o + 0x10));
+        mtx_inverse(&inv, (Mtx *)((char *)o + 0x10));
         vec_xform(&inv, &p->vF0, &local);
         local.x = -54.5156f;
         local.y = 559.978f;
         local.z = 443.577f;
-        vec_xform((Mtx *)(o + 0x10), &local, &p->vF0);
+        vec_xform((Mtx *)((char *)o + 0x10), &local, &p->vF0);
         break;
     }
     vec_add(&off, &p->vF0);
     vec_set(&p->vA0, scale, scale, scale, 0.0f);
-    *(u8 *)(o + 0x33D) = 0;
-    *(u8 *)(o + 0x3F8) = 0;
+    o->unk33D = 0;
+    o->unk3F8 = 0;
     g = D_09C18FD0;
     n = *(char **)(g + 0x502C);
     if (n == 0) {

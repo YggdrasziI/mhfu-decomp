@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AD0B88_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AD0B88_game_task (game_task.ovl, ULES01213)
  *
@@ -33,7 +34,7 @@ extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 extern Rec D_09BB8B70_game_task[];
 
-extern void func_09AD0B48_game_task(char *p);
+extern void func_09AD0B48_game_task(UnkObj_A *p);
 
 /* An enumeration, not an integer: its conversion to s32 in base_id decides the register
  * of the flag. The third value only makes it 32 bits wide (names and values unknown). */
@@ -71,26 +72,26 @@ static inline u16 conv_id(u16 id) {
     return base_id(g, id);
 }
 
-void func_09AD0B88_game_task(char *self) {
+void func_09AD0B88_game_task(UnkObj_A *self) {
     Ent *e;
     s8 skip;
     s16 id;
 
     skip = 0;
-    for (e = D_09BB8B70_game_task[*(u8 *)(self + 0x1E8)].tbl; e->id != -1; e++) {
+    for (e = D_09BB8B70_game_task[self->unk1E8].tbl; e->id != -1; e++) {
         id = e->id;
         if (e->id > 1000) {
             skip = 1;
             id -= 1000;
         }
-        if (*(u16 *)(self + 0x29A) == conv_id(id)) {
-            *(s16 *)(self + 0x550) = e->val;
+        if (self->unk29A == conv_id(id)) {
+            *(s16 *)((char *)self + 0x550) = e->val;
             if (skip == 0) {
                 func_09AD0B48_game_task(self);
             }
             return;
         }
     }
-    *(s16 *)(self + 0x550) = e->val;
+    *(s16 *)((char *)self + 0x550) = e->val;
     func_09AD0B48_game_task(self);
 }

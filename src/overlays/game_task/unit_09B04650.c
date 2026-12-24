@@ -20,7 +20,7 @@ void func_09B04650_game_task(UnkObj_A *p) {
     switch (st) {
     case 0:
         p->unk1D5 = st + 1;
-        *(u32 *)((char *)p + 0x410) &= ~2;
+        p->unk410 &= ~2;
         func_09AC5228_game_task(p, 0xD, 0, 0);
         p->unk414 = 100;
         break;

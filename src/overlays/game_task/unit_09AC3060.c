@@ -11,17 +11,18 @@ typedef float f32;
 typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 typedef struct Vec3 { f32 x, y, z; } Vec3;
 
+#include "unk_objects.h"
 #include "unk_records.h"
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
-extern u16 func_09AC8AF0_game_task(char *self, Vec *a, Vec *b);
-u8 *func_09AC3060_game_task(char *self, u8 *cmd) {
+extern u16 func_09AC8AF0_game_task(UnkObj_A *self, Vec *a, Vec *b);
+u8 *func_09AC3060_game_task(UnkObj_A *self, u8 *cmd) {
     Vec v;
     Vec3 *t;
-    t = (Vec3 *)D_09BB89B0_game_task[*(u8 *)(self + 0x1E8)].unk160;
+    t = (Vec3 *)D_09BB89B0_game_task[self->unk1E8].unk160;
     v.x = t[*cmd].x;
     v.y = t[*cmd].y;
     v.z = t[*cmd].z;
-    *(s32 *)(self + 0x1F4) = func_09AC8AF0_game_task(self, (Vec *)(self + 0x200), &v);
+    self->unk1F4 = func_09AC8AF0_game_task(self, (Vec *)&self->unk200, &v);
     return cmd + 1;
 }

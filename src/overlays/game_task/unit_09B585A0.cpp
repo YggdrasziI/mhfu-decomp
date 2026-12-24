@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B585A0_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B585A0_game_task: sets a few fields of the object, then tail-calls
  * its virtual function at vtable slot +0x88 with (2, 0, 0). VObj is a
@@ -51,11 +52,11 @@ struct VObj {
 };
 
 extern "C" void func_09B585A0_game_task(VObj *o) {
-    char *p = (char *)o;
-    *(f32 *)(p + 0x4B0) = 1.0f;
-    *(u8 *)(p + 0x280) = 2;
-    *(u32 *)(p + 0x410) &= ~2;
-    *(u8 *)(p + 0x4B5) = 1;
-    *(u8 *)(p + 0x4B6) = 0;
+    UnkObj_A *p = (UnkObj_A *)o;
+    p->unk4B0 = 1.0f;
+    p->unk280 = 2;
+    p->unk410 &= ~2;
+    p->unk4B5 = 1;
+    p->unk4B6 = 0;
     o->vfunc_88(2, 0, 0);
 }

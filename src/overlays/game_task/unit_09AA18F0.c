@@ -34,11 +34,11 @@ void func_09AA18F0_game_task(UnkObj_A *arg0) {
     case 0:
         arg0->unk1D5 += 1;
         arg0->unk1D6 = 0;
-        *(s32 *)((char *)arg0 + 0x3F4) = 0;
+        arg0->unk3F4 = 0;
         func_09A6F4C0_game_task(arg0, 0, 0, 0);
-        *(u32 *)((char *)arg0 + 0x410) &= ~8;
-        *(s16 *)((char *)arg0 + 0x698) = 0;
-        *(u8 *)((char *)arg0 + 0x69A) = 0;
+        arg0->unk410 &= ~8;
+        arg0->unk698 = 0;
+        arg0->unk69A = 0;
         func_088D5C74(arg0, 0x320, -4, 0);
         func_088131B8(D_089CBBE4, arg0);
         return;

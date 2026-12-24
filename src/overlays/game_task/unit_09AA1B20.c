@@ -28,10 +28,10 @@ void func_09AA1B20_game_task(UnkObj_A *p, s32 arg1) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 = p->unk1D5 + 1;
-        *(s32 *)((char *)p + 0x3F4) = 0;
+        p->unk3F4 = 0;
         func_09A6F4C0_game_task(p, 0, 0, 0);
         func_08865A64(p, 0x80000);
-        *(u32 *)((char *)p + 0x410) &= ~8;
+        p->unk410 &= ~8;
         p->unk414 = 0;
         p->unk1D7 = 0;
         if (arg1 == 0) {

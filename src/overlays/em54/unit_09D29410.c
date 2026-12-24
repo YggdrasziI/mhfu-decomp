@@ -34,7 +34,7 @@ void func_09D29410_em54(UnkObj_A *p) {
     switch (st) {
     case 0:
         p->unk1D5 = st + 1;
-        *(u32 *)((char *)p + 0x410) &= ~2;
+        p->unk410 &= ~2;
         func_09AC5228(p, 0x61, 0, 0);
         func_09AC73B0(p, 1);
         func_09ACC480(p);

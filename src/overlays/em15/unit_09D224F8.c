@@ -22,7 +22,7 @@ void func_09D224F8_em15(UnkObj_A *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
-        *(u32 *)((char *)p + 0x410) &= ~2;
+        p->unk410 &= ~2;
         p->unk280 = 2;
         func_09AC5228(p, 0xF, 0, 0);
         *(s32 *)(q + 0x34) = 0x100;

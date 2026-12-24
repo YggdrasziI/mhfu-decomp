@@ -14,7 +14,7 @@ void func_09D1ACF0_em40(UnkObj_A *self) {
     func_09D1B770_em40(self);
     if (D_089CC438->unk6AF10 == 9) {
         *(s16 *)((char *)self + 0x29A) = 0x5A;
-        if (*(s16 *)((char *)self + 0x4AE) == 0) {
+        if (self->unk4AE == 0) {
             self->unk1F4 = 0x8A76;
             *(s32 *)((char *)self + 0x200) = 0x463AB39A;
             *(s32 *)((char *)self + 0x204) = 0x447C8000;

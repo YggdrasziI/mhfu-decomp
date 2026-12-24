@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B58560_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B58560_game_task (game_task.ovl, ULES01213) */
 #pragma exceptions off
@@ -48,11 +49,11 @@ struct VObj {
 };
 
 extern "C" void func_09B58560_game_task(VObj *self) {
-    char *p = (char *)self;
-    *(f32 *)(p + 0x4B0) = 1.0f;
-    *(u8 *)(p + 0x280) = 0;
-    *(u32 *)(p + 0x410) &= ~2;
-    *(u8 *)(p + 0x4B5) = 1;
-    *(u8 *)(p + 0x4B6) = 0;
+    UnkObj_A *p = (UnkObj_A *)self;
+    p->unk4B0 = 1.0f;
+    p->unk280 = 0;
+    p->unk410 &= ~2;
+    p->unk4B5 = 1;
+    p->unk4B6 = 0;
     self->vfunc_88(0, 1, 0);
 }

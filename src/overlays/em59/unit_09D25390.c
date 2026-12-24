@@ -1,6 +1,8 @@
 /* unit_09D25390: module em59 (ULES01213)
  * Bounds (hypothesis): one function, func_09D25390_em59.
  */
+#include "unk_objects.h"
+
 /* func_09D25390_em59: if func_08865BAC accepts the entity, takes the point
  * returned by func_08865F24 (key arg1), adds the given offset rotated about Y
  * by the entity angle at +0x1F4 and scaled by +0x220..+0x228 (height from
@@ -16,8 +18,8 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern u8 func_08865BAC(char *);
-extern void func_08865F24(char *, Vec *, s32);
+extern u8 func_08865BAC(UnkObj_A *);
+extern void func_08865F24(UnkObj_A *, Vec *, s32);
 extern void func_09C6F5E8(Vec *, s32, f32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -47,17 +49,17 @@ static inline void rot_yp(Vec *v, f32 a) {
     }
 }
 
-void func_09D25390_em59(char *p, s32 k, u8 type, f32 scale, Vec *off) {
+void func_09D25390_em59(UnkObj_A *p, s32 k, u8 type, f32 scale, Vec *off) {
     Vec w;
     Vec v;
 
     if (func_08865BAC(p)) {
         func_08865F24(p, &w, k);
         vec_copy(off, &v);
-        rot_yp(&v, 6.2831855f * (360.0f * (f32)*(s32 *)(p + 0x1F4) / 65536.0f / 360.0f));
-        w.x = w.x + v.x * *(f32 *)(p + 0x220);
-        w.y = *(f32 *)(p + 0x2CC) + v.y * *(f32 *)(p + 0x224);
-        w.z = w.z + v.z * *(f32 *)(p + 0x228);
-        func_09C6F5E8(&w, type, scale * *(f32 *)(p + 0x220));
+        rot_yp(&v, 6.2831855f * (360.0f * (f32)p->unk1F4 / 65536.0f / 360.0f));
+        w.x = w.x + v.x * p->unk220;
+        w.y = p->unk2CC + v.y * p->unk224;
+        w.z = w.z + v.z * p->unk228;
+        func_09C6F5E8(&w, type, scale * p->unk220);
     }
 }

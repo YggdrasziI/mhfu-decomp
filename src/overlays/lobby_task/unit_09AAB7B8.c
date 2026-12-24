@@ -21,7 +21,7 @@ extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_09AAF0B0_lobby_task(UnkObj_A *, s32, s32, s32);
 
 void func_09AAB7B8_lobby_task(UnkObj_A *p) {
-    *(u32 *)((char *)p + 0x614) |= 8;
+    p->unk614 |= 8;
     if (p->unk1E6 == D_089CC438->unk28) {
         func_088268E0(D_089CBBEC, (u16 *)((char *)p + 0x64A));
     }

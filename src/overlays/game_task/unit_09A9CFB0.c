@@ -130,7 +130,7 @@ void func_09A9CFB0_game_task(UnkObj_A *o, s32 arg) {
     switch (o->unk1D5) {
     case 0:
         o->unk1D5 = o->unk1D5 + 1;
-        *(s32 *)((char *)o + 0x3F4) = 0;
+        o->unk3F4 = 0;
         *(s16 *)((char *)o + 0x320) = o->unk1F4;
         func_088D5C74(o, 0x11, 0, 0);
         o->unk414 = 30;

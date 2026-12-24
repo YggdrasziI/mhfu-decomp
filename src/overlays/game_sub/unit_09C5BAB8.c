@@ -1,6 +1,7 @@
 /* unit_09C5BAB8: overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C5BAB8_game_sub.
  */
+#include "unk_objects.h"
 
 /* func_09C5BAB8_game_sub: when owner is set and func_08865BAC(owner) is
  * true, allocates an object with func_09C2DA20_game_sub (owner byte at
@@ -39,20 +40,20 @@ extern u8 func_08865BAC(void *);
 extern Obj *func_09C2DA20_game_sub(char *, u8);
 extern void func_09C56ED8_game_sub(char *);
 
-void func_09C5BAB8_game_sub(char *owner, u8 kind, f32 f, s32 n, s16 h) {
+void func_09C5BAB8_game_sub(UnkObj_A *owner, u8 kind, f32 f, s32 n, s16 h) {
     Obj *o;
     char *w;
     f32 d;
 
-    if (owner != 0 && (func_08865BAC(owner) & 0xFF)) {
-        o = func_09C2DA20_game_sub(D_09D19760_game_sub, *(u8 *)(owner + 0x1E8));
+    if (owner != 0 && (func_08865BAC((char *)owner) & 0xFF)) {
+        o = func_09C2DA20_game_sub(D_09D19760_game_sub, owner->unk1E8);
         if (o != 0) {
             func_09C56ED8_game_sub((char *)o);
             o->kind = kind;
-            o->owner = owner;
-            o->b2B = *(u8 *)(owner + 0x1E8);
+            o->owner = (char *)owner;
+            o->b2B = owner->unk1E8;
             o->f3C = f;
-            d = *(f32 *)(owner + 0x4B0);
+            d = owner->unk4B0;
             if (d < 0.001f) {
                 n = 100;
             } else {

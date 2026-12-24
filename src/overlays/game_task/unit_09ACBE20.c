@@ -2,6 +2,8 @@
  *
  * Bounds (hypothesis): one function, func_09ACBE20_game_task.
  */
+#include "unk_objects.h"
+
 /* func_09ACBE20_game_task: scales the frame by the speed at 0x4B0 when the
  * frame is 2 and the speed is not 1, and when func_08864348 accepts it and the
  * entity passes func_08865BAC, plays an effect through func_08883DE4. */
@@ -17,27 +19,27 @@ typedef struct {
 extern s32 D_08A62D8C;
 extern s8 D_089AA1C8[];
 extern u8 func_08864348(float, char *, s32);
-extern void func_08865F24(char *, Vec *, s16);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern u8 func_08865BAC(void *);
 extern s32 func_08866284(void *);
 extern s32 func_08883DE4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, char *arg6, s32 arg7, s32 arg8, s32 arg9, u8 arg10);
 
-s32 func_09ACBE20_game_task(char *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+s32 func_09ACBE20_game_task(UnkObj_A *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     Vec v;
     s32 r = 0;
     float f = arg1;
-    float s = *(float *)(arg0 + 0x4B0);
+    float s = arg0->unk4B0;
 
     if (s != 1.0f && f == 2.0f) {
         f *= s;
     }
-    if (func_08864348(f, arg0 + 0x80, 0)) {
+    if (func_08864348(f, arg0->unk80, 0)) {
         func_08865F24(arg0, &v, arg3);
-        if (func_08865BAC(arg0) == 1) {
-            r = func_08883DE4(D_08A62D8C, *(u8 *)(arg0 + 0x5F6), arg2,
-                              D_089AA1C8[*(u8 *)(arg0 + 0x1E8)], func_08866284(arg0),
-                              arg3, (char *)&v, arg4, *(s32 *)(arg0 + 0x40C),
-                              *(s16 *)(arg0 + 0x5F4), 0);
+        if (func_08865BAC((char *)arg0) == 1) {
+            r = func_08883DE4(D_08A62D8C, *(u8 *)((char *)arg0 + 0x5F6), arg2,
+                              D_089AA1C8[arg0->unk1E8], func_08866284((char *)arg0),
+                              arg3, (char *)&v, arg4, arg0->unk40C,
+                              arg0->unk5F4, 0);
         }
     }
     return r;

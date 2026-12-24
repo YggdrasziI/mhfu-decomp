@@ -1,6 +1,7 @@
 /* unit_09AA0728: 0x09AA0728-0x09AA0800, overlay game_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09AA0728_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AA0728_game_task: C++ for the virtual call at vtable +0x6C.
  * opt_propagation off keeps the seh of the 12/8 value at the join. */
@@ -49,24 +50,24 @@ extern void func_088D5C74(Obj *, s32, s32, s32);
 extern void func_09A6F4C0_game_task(Obj *, s32, s16, s16);
 
 void func_09AA0728_game_task(Obj *o) {
-    char *p = (char *)o;
+    UnkObj_A *p = (UnkObj_A *)o;
     s16 v;
 
-    *(s32 *)(p + 0x414) += 1;
-    *(u32 *)(p + 0x614) |= 4;
-    switch (*(u8 *)(p + 0x1D5)) {
+    p->unk414 += 1;
+    p->unk614 |= 4;
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) += 1;
-        v = (*(u16 *)(p + 0x324) == 0x25) ? 12 : 8;
+        p->unk1D5 += 1;
+        v = (p->unk324 == 0x25) ? 12 : 8;
         func_09A6F4C0_game_task(o, 0x8001, 0, 0);
         func_088D5C74(o, 8, v, 0);
-        *(s32 *)(p + 0x414) = 0;
+        p->unk414 = 0;
         return;
     case 1:
     default:
         break;
     }
-    if (*(s32 *)(p + 0x414) >= 12) {
+    if (p->unk414 >= 12) {
         o->vfunc_6C(0, 0x1D, 0);
     }
 }

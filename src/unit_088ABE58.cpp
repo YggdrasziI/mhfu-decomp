@@ -11,6 +11,7 @@
  * in unk171 of the session object, clears the bit and the record's active
  * flag and removes or resets the member's object.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 typedef unsigned char u8;
@@ -44,8 +45,8 @@ u8 func_08830728(char *, s8, s16, s16);
 char *func_088DCEBC(s32, s32);
 void func_088DB534(s32, s32);
 void func_088DBE70(s32, s32);
-void func_08865D84(char *);
-u8 func_08865CB8(char *, s32, s32);
+void func_08865D84(UnkObj_A *);
+u8 func_08865CB8(UnkObj_A *, s32, s32);
 s32 func_08872ED4(char *, s32);
 void func_088AB6D0(Lobby *, s32, void *);
 
@@ -57,7 +58,7 @@ inline bool clearBit(u8 *f, u8 n) {
 
 void func_088ABE58(Lobby *l) {
     s32 i;
-    char *p;
+    UnkObj_A *p;
     s32 r;
     u8 msg[8];
     u8 on;
@@ -75,11 +76,11 @@ void func_088ABE58(Lobby *l) {
         if (clearBit(&D_09A1DAEC->unk171, i)) {
             *(u8 *) ((char *)D_089CC438 + (u8) i * 0x8C + 0x30) = 0;
             func_08830728(D_089CBBEC, 3, 3, i);
-            p = func_088DCEBC(D_09A4F0C4, i);
+            p = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, i);
             if (p != 0) {
-                if (*(u16 *) (p + 0x29A) != D_089CC438->unk6AF0E) {
-                    func_088DB534(D_09A4F0C4, *(u8 *) (p + 0x1E6));
-                    func_088DBE70(D_09A4F0C4, *(u16 *) (p + 0x1E6));
+                if (p->unk29A != D_089CC438->unk6AF0E) {
+                    func_088DB534(D_09A4F0C4, *(u8 *)((char *)p + 0x1E6));
+                    func_088DBE70(D_09A4F0C4, p->unk1E6);
                     func_08865D84(p);
                 } else if ((u8) func_08865CB8(p, 4, 5) == 0) {
                     ((V6C *) p)->vfunc_6C(4, 5, 2);

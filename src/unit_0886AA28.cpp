@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 
 /* func_0886AA28: same id helpers as unit_08813594 / unit_088CC828, with the D_09CE5008
  * test against a flag read from D_09CE4808. C++.
@@ -61,7 +62,7 @@ static inline u16 conv_id(u16 id) {
     return base_id(id);
 }
 
-extern "C" u8 func_0886AA28(char *arg0, char *arg1) {
+extern "C" u8 func_0886AA28(char *arg0, UnkObj_A *arg1) {
     s32 base = *(s32 *)(arg0 + 0x50);
     Ent *e = (Ent *)(*(char **)(*(char **)(arg0 + 0x4C) + 0x20) + base);
     Pt *p;
@@ -70,16 +71,16 @@ extern "C" u8 func_0886AA28(char *arg0, char *arg1) {
         if (e->id == 0xFFFF) {
             return 0;
         }
-        if (*(u16 *)(arg1 + 0x29A) == conv_id(e->id)) {
+        if (arg1->unk29A == conv_id(e->id)) {
             break;
         }
         e++;
     }
     p = (Pt *)(e->off + base);
     p += (u16)func_088900C4(D_08A631A0, 0) % e->n;
-    *(s32 *)(arg1 + 0x1F4) = p->a;
-    *(f32 *)(arg1 + 0x200) = p->x;
-    *(f32 *)(arg1 + 0x204) = p->y;
-    *(f32 *)(arg1 + 0x208) = p->z;
+    arg1->unk1F4 = p->a;
+    arg1->unk200 = p->x;
+    arg1->unk204 = p->y;
+    arg1->unk208 = p->z;
     return 1;
 }

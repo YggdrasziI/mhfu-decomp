@@ -67,7 +67,7 @@ void func_09D20390_em82(UnkObj_A *o) {
     case 0:
         o->unk1D5 += 1;
         o->unk280 = 2;
-        *(u32 *)((char *)o + 0x410) &= ~2;
+        o->unk410 &= ~2;
         *(s32 *)(p + 0x24) = 0x100;
         func_09AC5228(o, 0xF, 0, 0);
         *(u8 *)(p + 0x48) = 0;

@@ -15,7 +15,7 @@ void func_09D21AB0_em14(UnkObj_A *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
-        *(u32 *)((char *)p + 0x410) &= ~2;
+        p->unk410 &= ~2;
         if (p->unk324 != 0x44F) {
             func_09AC5228(p, 0x67, 0, 0);
         }
@@ -24,8 +24,8 @@ void func_09D21AB0_em14(UnkObj_A *p) {
         break;
     case 1:
         if (func_08864408(p->unk80, 0, 100.0f)) {
-            *(u8 *)((char *)p + 0x575) = 2;
-            *(u8 *)((char *)p + 0x276) = 2;
+            p->unk575 = 2;
+            p->unk276 = 2;
         }
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 += 1;

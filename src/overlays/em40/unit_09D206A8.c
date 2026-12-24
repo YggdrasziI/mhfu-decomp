@@ -23,7 +23,7 @@ void func_09D206A8_em40(UnkObj_A *o) {
     switch (o->unk1D5) {
     case 0:
         o->unk1D5 += 1;
-        *(u32 *)((char *)o + 0x410) &= ~2;
+        o->unk410 &= ~2;
         o->unk280 = 2;
         func_09AC5228(o, 0xF, 0, 0);
         *(u8 *)(p + 0x18) = 0;
