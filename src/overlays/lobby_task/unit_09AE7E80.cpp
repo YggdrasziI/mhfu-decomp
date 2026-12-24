@@ -24,10 +24,10 @@ typedef struct {
 extern char *D_089CC438;
 extern ItemByte D_0899D19B[];
 
-extern u8 func_09AE7F08_lobby_task(char *, Stack *);
+extern "C" u8 func_09AE7F08_lobby_task(char *, Stack *);
 
 /* 1 when the pouch has room for two more of the item. */
-s32 func_09AE7E80_lobby_task(char *self) {
+extern "C" bool func_09AE7E80_lobby_task(char *self) {
     char *g = D_089CC438 + 0x4A0;
     char *e;
 

@@ -3,7 +3,7 @@
  * Bounds are a hypothesis.
  */
 
-int func_09AA8858_game_task(char *p)
+extern "C" bool func_09AA8858_game_task(char *p)
 {
     return *(short *)(p + 0x1144) >= 1;
 }

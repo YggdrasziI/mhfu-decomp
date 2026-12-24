@@ -282,6 +282,19 @@ C++ `bool`. Every other unit matches as C as well as C++, so the units stay `.c`
 unless C++ is needed. Function names are not mangled because the binary has no
 symbols at all, so they are kept as `func_<addr>` with `extern "C"`.
 
+Functions that return a `bool` (2026-12-24). The caller of an 8-bit result (`bool` in C++,
+`u8` in C) masks it in a comparison, `f() == 1`, `f() == 0`, `f() != 0` (`andi v, v0, 0xff`),
+but not in a plain test, `if (f())`, `if (!f())`. In the function, C++ `bool` never masks a
+result that is a comparison or 0 / 1; C `u8` does in some shapes. So:
+
+- a yes/no function is declared `u8` in the C units, and tested as the code shows, without
+  casts: `if (f())` when there is no `andi`, `f() == 1` / `!= 0` / `== 0` when there is one;
+- its definition stays in C with `u8` when that gives the same code (often with the returned
+  local as `u8` too); else it is a C++ unit that returns `bool`: `func_08822990`,
+  `func_08864408`, `func_09AA8858_game_task`, `func_09AD9A10_game_task`,
+  `func_09B44998_game_task`, `func_09AE7E80_lobby_task`. These six match with `bool` and not
+  with `u8`. That all the others were `bool` too is a hypothesis.
+
 Other C++ shapes, not proven: functions that store a table address in their first
 argument and then, when a 16-bit flag is positive, pass it to another function
 (`func_0884B010` to `func_08897298`, `func_08860710` to `func_08860760`,

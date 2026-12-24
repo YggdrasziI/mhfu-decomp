@@ -13,7 +13,7 @@ typedef struct {
     char pad14[0x2C];
 } Ent; /* size 0x40 */
 
-s32 func_08864408(Ent *p, s32 idx, f32 x)
+extern "C" bool func_08864408(Ent *p, s32 idx, f32 x)
 {
     if (*(s8 *)((char *)p + 0x3E) != 0) {
         return 0;

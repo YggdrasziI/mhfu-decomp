@@ -10,9 +10,9 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-extern u8 func_09AD8338_game_task(char *);
+extern "C" u8 func_09AD8338_game_task(char *);
 
-s32 func_09B44998_game_task(char *p) {
+extern "C" bool func_09B44998_game_task(char *p) {
     u8 k = *(u8 *)(p + 0x1E8);
     if (k == 0x34 || k == 0x55) {
         if ((s32)((*(u32 *)(p + 0x638) & 0x20) != 0) != 0) {

@@ -8,8 +8,8 @@ typedef int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-extern void func_09AD9B50_game_task(char *arg0, s32 arg1, u8 arg2);
-extern void func_09ACD460_game_task(char *arg0, void *arg1);
+extern "C" void func_09AD9B50_game_task(char *arg0, s32 arg1, u8 arg2);
+extern "C" void func_09ACD460_game_task(char *arg0, void *arg1);
 
 static inline void apply(char *p, f32 *pv, u8 flags) {
     if ((flags & 4) != 4) {
@@ -21,7 +21,7 @@ static inline void apply(char *p, f32 *pv, u8 flags) {
     }
 }
 
-s32 func_09AD9A10_game_task(char *p, s32 arg1, u8 flags) {
+extern "C" bool func_09AD9A10_game_task(char *p, s32 arg1, u8 flags) {
     f32 buf[4];
 
     if (*(u8 *)(p + 0x637) != 0) {
