@@ -55,8 +55,8 @@ void func_09AB07E8_lobby_task(UnkObj_A *o, char *id, s32 force) {
             r.y = o->unk208;
             break;
         case 15:
-            r.x = *(f32 *)((char *)o + 0x650);
-            r.y = *(f32 *)((char *)o + 0x658);
+            r.x = o->unk650;
+            r.y = o->unk658;
             r.bA = *(u8 *)(D_09B22D70_lobby_task + 0x20);
             break;
         case 16:
@@ -77,7 +77,7 @@ void func_09AB07E8_lobby_task(UnkObj_A *o, char *id, s32 force) {
         case 17:
             r.x = o->unk200;
             r.y = o->unk208;
-            r.bA = **(u16 * *)((char *)o + 0x554);
+            r.bA = **(u16 **)&o->pad553[1];
             break;
         }
     } else {

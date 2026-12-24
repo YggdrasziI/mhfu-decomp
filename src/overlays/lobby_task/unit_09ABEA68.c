@@ -31,9 +31,9 @@ void func_09ABEA68_lobby_task(UnkObj_A *o) {
     Point *pt;
     s32 time;
 
-    *(u8 *)((char *)o + 0x482) = 0;
+    o->unk482 = 0;
     if (o->unk1E8 == 0) {
-        switch (*(u8 *)((char *)o + 0x481)) {
+        switch (o->unk481) {
         case 0:
             func_09ABF8B8_lobby_task(o);
             break;
@@ -46,7 +46,7 @@ void func_09ABEA68_lobby_task(UnkObj_A *o) {
             break;
         }
     } else {
-        switch (*(u8 *)((char *)o + 0x481)) {
+        switch (o->unk481) {
         case 4:
             func_09ABFFF0_lobby_task(o);
             break;
@@ -74,11 +74,11 @@ void func_09ABEA68_lobby_task(UnkObj_A *o) {
             break;
         }
     }
-    path = *(Point * *)((char *)o + 0x4E0);
+    path = *(Point **)&o->pad4D4[12];
     if (path != 0 && o->unk299 != 0x65 && o->unk299 != 0x64) {
-        pt = &path[*(s16 *)((char *)o + 0x4D6)];
+        pt = &path[*(s16 *)&o->pad4D4[2]];
         time = pt->time;
-        if (time != 0 && ++*(s32 *)((char *)o + 0x4DC) >= time) {
+        if (time != 0 && ++*(s32 *)&o->pad4D4[8] >= time) {
             func_09ABEBF0_lobby_task(o, 1);
         }
     }

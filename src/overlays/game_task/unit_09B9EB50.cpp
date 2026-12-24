@@ -3,6 +3,7 @@
  * Owns two pointers to virtual members, 12 bytes each, 8-aligned: 0x09C0B888
  * {0, 0x10, 0} (C::v2) and 0x09C0B898 {0, 0x24, 0} (C::v7).
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -87,7 +88,7 @@ extern char D_09C0B880_game_task[];
 extern Part *func_09B66C68_game_task(Unk09C18FD0 *);
 extern void func_09B672F8_game_task(Obj *);
 extern s32 func_09B67638_game_task(Obj *, s32);
-extern void func_09B674C0_game_task(Obj *, char *, s32, char *);
+extern void func_09B674C0_game_task(Obj *, UnkObj_A *, s32, char *);
 extern void func_09B671B8_game_task(Obj *);
 extern u16 func_088900C4(char *, s32);
 extern f32 func_088526B4(Unk089CC438 *);
@@ -126,7 +127,7 @@ void func_09B9EB50_game_task(Obj *o) {
         return;
     }
     func_09B67638_game_task(o, 0);
-    func_09B674C0_game_task(o, o->owner, o->kind + 1, D_09C0B880_game_task);
+    func_09B674C0_game_task(o, (UnkObj_A *)o->owner, o->kind + 1, D_09C0B880_game_task);
     o->w34 = D_09C0B848_game_task[o->b26];
     o->w38 = 0;
     o->h120 = func_088900C4(D_08A631A0, 1);

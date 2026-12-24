@@ -1,6 +1,7 @@
 /* unit_09A90900: 0x09A90900-0x09A90C20, overlay game_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A90900_game_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_09A90900_game_task: C++ for the virtual call at vtable +0x6C. */
@@ -76,13 +77,13 @@ extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
 extern u16 *func_08856884(Unk089CC438 *, s32);
 extern u8 func_09A6FA00_game_task(char *, u16);
-extern s16 func_088D72A4(char *, u16, s16, u8);
+extern s16 func_088D72A4(UnkObj_A *, u16, s16, u8);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_09A908F0_game_task(char *);
-extern void func_09A67778_game_task(char *, u16, s32, s32);
+extern void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
 extern void func_09A8B478_game_task(char *);
-extern u8 func_08865CB8(char *, s32, s32);
-extern s32 func_08865C88(char *, s32);
+extern u8 func_08865CB8(UnkObj_A *, s32, s32);
+extern s32 func_08865C88(UnkObj_A *, s32);
 
 static inline u8 flag_a(Obj *p) {
     u32 f = p->f484;
@@ -119,7 +120,7 @@ void func_09A90900_game_task(Obj *p, s32 a1) {
                 p->f694 = *func_08856884(D_089CC438, p->f648);
                 p->f674 |= 1;
                 if (func_09A6FA00_game_task((char *)p, p->f694) == 1) {
-                    func_088D72A4((char *)p, p->f694, -1, 0);
+                    func_088D72A4((UnkObj_A *)p, p->f694, -1, 0);
                     p->f1146 = 0;
                 } else {
                     func_08883988(D_08A62D8C, 0, 0x15, 0, 0, 0, 0, 0, 0);
@@ -129,23 +130,23 @@ void func_09A90900_game_task(Obj *p, s32 a1) {
         if (p->f1146 <= 0) {
             func_09A908F0_game_task((char *)p);
             p->f424 &= ~0x40;
-            func_09A67778_game_task((char *)p, 2, 0x1C, 0);
+            func_09A67778_game_task((UnkObj_A *)p, 2, 0x1C, 0);
             return;
         }
         if (p->f49E >= 0x28) {
             func_09A8B478_game_task((char *)p);
             if (flag_b(p) == 1 && p->f630 == 0) {
-                if ((u8)func_08865CB8((char *)p, 2, 0x20) == 0) {
-                    func_09A67778_game_task((char *)p, 2, 0x20, 0);
+                if ((u8)func_08865CB8((UnkObj_A *)p, 2, 0x20) == 0) {
+                    func_09A67778_game_task((UnkObj_A *)p, 2, 0x20, 0);
                 }
             } else {
-                if ((u8)func_08865CB8((char *)p, 2, 0x1F) == 0 && p->f630 == 0) {
-                    func_09A67778_game_task((char *)p, 2, 0x1F, 0);
+                if ((u8)func_08865CB8((UnkObj_A *)p, 2, 0x1F) == 0 && p->f630 == 0) {
+                    func_09A67778_game_task((UnkObj_A *)p, 2, 0x1F, 0);
                 }
             }
-        } else if (func_08865C88((char *)p, 0x2001200) != 0) {
+        } else if (func_08865C88((UnkObj_A *)p, 0x2001200) != 0) {
             if ((s16)a1 != 1 || p->f414 == 0) {
-                func_09A67778_game_task((char *)p, 2, 0x1E, 0);
+                func_09A67778_game_task((UnkObj_A *)p, 2, 0x1E, 0);
             }
         }
         if (p->f484 & 0x4000) {

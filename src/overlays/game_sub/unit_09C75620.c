@@ -41,7 +41,7 @@ typedef struct {
 } List;
 
 extern char *D_09D19760_game_sub;
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern Obj *func_09C2E6E8_game_sub(char *);
 extern void func_09C56ED8_game_sub(Obj *);
 
@@ -77,7 +77,7 @@ void func_09C75620_game_sub(UnkObj_A *ent, u8 kind, Vec *pos, f32 f) {
     char *g;
     Vec v;
 
-    if (kind != 6 || (ent != 0 && (u8)func_08865BAC((char *)ent) != 0)) {
+    if (kind != 6 || (ent != 0 && (u8)func_08865BAC(ent) != 0)) {
         o = func_09C2E6E8_game_sub(D_09D19760_game_sub);
         if (o != 0) {
             func_09C56ED8_game_sub(o);

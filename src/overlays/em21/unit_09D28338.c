@@ -2,14 +2,16 @@
  * Bounds (hypothesis): one function, func_09D28338_em21.
  * Same code as func_09AF16D0_game_task (src/overlays/game_task/unit_09AF16D0.c) with other symbols.
  */
+#include "unk_objects.h"
+
 /* func_09D28338_em21 (em21.ovl, ULES01213) */
 #pragma optimize_for_size off
 typedef int s32;
 
-extern void func_09D28020_em21(void *arg0, s32 arg1);
-extern void func_09D27E88_em21(void *arg0, s32 arg1);
+extern void func_09D28020_em21(UnkObj_A *arg0, s32 arg1);
+extern void func_09D27E88_em21(UnkObj_A *arg0, s32 arg1);
 
-void func_09D28338_em21(void *arg0) {
+void func_09D28338_em21(UnkObj_A *arg0) {
     s32 i;
 
     for (i = 0; i < 4; i++) {

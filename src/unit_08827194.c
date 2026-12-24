@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 
 typedef unsigned char u8;
 typedef signed char s8;
@@ -22,7 +23,7 @@ extern char *D_08A62C54;
 extern s32 func_0882747C(char *, char *, Rec *, s32);
 extern s8 func_0885CF9C(char *, char *, u8);
 extern s8 func_0885D1D4(char *, char *, u8);
-extern u8 func_088D6AC8(char *, s32);
+extern u8 func_088D6AC8(UnkObj_A *, s32);
 
 s32 func_08827194(char *arg0, char *arg1, Rec *r, s32 arg3) {
     Rec *e;
@@ -44,7 +45,7 @@ s32 func_08827194(char *arg0, char *arg1, Rec *r, s32 arg3) {
     r->unk2 = 0x80;
     r->sum = r->v[0] + r->v[1] + r->v[2] + r->v[3] + r->v[4] + r->v[5];
     r->unk0 = 0;
-    if (func_088D6AC8(arg1, r->unk3) != 0) {
+    if (func_088D6AC8((UnkObj_A *)arg1, r->unk3) != 0) {
         r->unk2 |= 1;
         r->unk0 += 0x8000;
         r->res[0] = r->res[1] = r->res[2] = r->res[3] = r->res[4] = r->res[5] = r->res[6] = 3;

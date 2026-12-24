@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B00030_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B00030_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -19,9 +20,9 @@ typedef float f32;
 
 extern s32 D_08A62C7C;
 extern char *D_09C121B0_game_task;
-void func_0886AD0C(s32 arg0, char *arg1);
+void func_0886AD0C(s32 arg0, UnkObj_A *arg1);
 extern void func_09AB3460_game_task(char *s, char *id);
-extern void func_09AC5228_game_task(char *, s32, s32, s32);
+extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 
 void func_09B00030_game_task(char *p) {
     char *s = p + 0x790;
@@ -35,7 +36,7 @@ void func_09B00030_game_task(char *p) {
         W(0x414) = 100;
         B(0x523) = 1;
         if (UH(0x324) != 0x3F5) {
-            func_09AC5228_game_task(p, 13, 0, 0);
+            func_09AC5228_game_task((UnkObj_A *)p, 13, 0, 0);
         }
         break;
     case 1:
@@ -48,7 +49,7 @@ void func_09B00030_game_task(char *p) {
                 func_09AB3460_game_task(D_09C121B0_game_task, s + 0x30);
                 *(u8 *)(s + 0x50) = 0;
             }
-            func_0886AD0C(D_08A62C7C, p);
+            func_0886AD0C(D_08A62C7C, (UnkObj_A *)p);
             B(0x1D4) = B(0x1D4) + 1;
             W(0x638) = W(0x638) & 0xFFFF7FFF;
         } else {

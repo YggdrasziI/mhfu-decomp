@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09B662B0_game_task.
  * Same code as func_09B633E8_game_task (src/overlays/game_task/unit_09B633E8.c) with other symbols.
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 
 /* func_09B662B0_game_task: if func_08865BAC accepts the entity, allocates a
@@ -14,14 +15,14 @@ typedef int s32;
 typedef unsigned char u8;
 
 extern Unk09C18FD0 *D_09C18FD0_game_task;
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern s32 func_08859B44(void *, s32, s32);
 extern void memset(void *, s32, s32);
 extern char *func_09B67158_game_task(s32, s32);
 extern char *func_09D4C1A0(char *);
-extern void func_09D4C240(char *, void *, s32);
+extern void func_09D4C240(char *, UnkObj_A *, s32);
 
-void func_09B662B0_game_task(Unk09C18FD0 *arg0, void *ent, s32 arg2)
+void func_09B662B0_game_task(Unk09C18FD0 *arg0, UnkObj_A *ent, s32 arg2)
 {
     s32 mem;
     char *o;

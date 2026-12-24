@@ -2,17 +2,18 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_objects.h"
 
 typedef unsigned char u8;
 typedef int s32;
 
-u8 func_088D6AC8(s32 arg0, s32 arg1) {
+u8 func_088D6AC8(UnkObj_A *arg0, s32 arg1) {
     s32 var_a2;
     char *temp_v1;
 
     var_a2 = 0;
 loop_1:
-    temp_v1 = (char *) (arg0 + var_a2);
+    temp_v1 = (char *) ((s32)arg0 + var_a2);
     if (*(u8 *)(temp_v1 + 0x634) == (arg1 & 0xFF)) {
         return *(u8 *)(temp_v1 + 0x676);
     }

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AE1490_game_task.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned short u16;
@@ -12,9 +13,9 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern void func_09AC5228_game_task(char *, s32, s32, s32);
-extern void func_09AE0AD0_game_task(char *);
-extern u16 func_09AC8AF0_game_task(char *, Vec *, Vec *);
+extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
+extern void func_09AE0AD0_game_task(UnkObj_A *);
+extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
 
 static inline f32 vec_dist(Vec *a, Vec *b) {
     f32 r;
@@ -42,17 +43,17 @@ void func_09AE1490_game_task(char *p) {
     case 0:
         *(u8 *)(p + 0x1D5) += 1;
         *(u8 *)(p + 0x280) = 0;
-        func_09AC5228_game_task(p, 2, 6, 0);
+        func_09AC5228_game_task((UnkObj_A *)p, 2, 6, 0);
         break;
     case 1:
         a = (Vec *)(p + 0x200);
         b = (Vec *)(p + 0x5D0);
         if (vec_dist(a, b) < 200.0f ||
             --*(s32 *)(p + 0x414) <= 0) {
-            func_09AE0AD0_game_task(p);
+            func_09AE0AD0_game_task((UnkObj_A *)p);
             break;
         }
-        *(s32 *)(p + 0x464) = func_09AC8AF0_game_task(p, a, b);
+        *(s32 *)(p + 0x464) = func_09AC8AF0_game_task((UnkObj_A *)p, a, b);
         *(s32 *)(p + 0x464) = *(u16 *)(p + 0x464);
         diff = (u16)(*(s32 *)(p + 0x464) - *(s32 *)(p + 0x1F4));
         step = 0x200;

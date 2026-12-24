@@ -93,7 +93,7 @@ void func_09D1DAE0_em17(UnkObj_A *p, s32 a1, u8 a2) {
         }
         break;
     case 9:
-        func_09AD37F8(p, *(s16 *)((char *)p + 0x570));
+        func_09AD37F8(p, p->unk570);
         break;
     case 12:
         p->unk523 = 1;

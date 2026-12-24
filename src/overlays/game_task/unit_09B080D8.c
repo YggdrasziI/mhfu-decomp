@@ -42,8 +42,8 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-static inline u8 flag_bc(char *o) {
-    return (*(u16 *)(o + 0xBC) & 1) != 0;
+static inline u8 flag_bc(UnkObj_A *o) {
+    return (o->unkBC & 1) != 0;
 }
 
 void func_09B080D8_game_task(UnkObj_A *o, char *s) {
@@ -64,7 +64,7 @@ void func_09B080D8_game_task(UnkObj_A *o, char *s) {
             func_09AB34A0_game_task(D_09C121B0_game_task, s + 0x40);
             *(u8 *)(s + 0x6E) = 1;
         }
-        if (!flag_bc((char *)o)) {
+        if (!flag_bc(o)) {
             if (*(u8 *)(s + 0x6E) != 0) {
                 func_09AB3460_game_task(D_09C121B0_game_task, s + 0x40);
                 *(u8 *)(s + 0x6E) = 0;

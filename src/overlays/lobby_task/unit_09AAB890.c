@@ -59,7 +59,7 @@ void func_09AAB890_lobby_task(UnkObj_A *p) {
             func_088D64E0(p, 0x14);
             *(s32 *)D_09B22D70_lobby_task = 0xF;
             func_08865ADC(p, 0, 0, 0);
-            *(s32 *)((char *)p + 0x3F4) = 0;
+            p->unk3F4 = 0;
             func_088D5C74(p, 0x1AA, 6, 0);
             p->unk1D5 += 1;
             func_088BA860(D_09A44C60);
@@ -77,7 +77,7 @@ void func_09AAB890_lobby_task(UnkObj_A *p) {
             *(u16 *)((char *)p + 0x320) = *(u16 *)((char *)p + 0x1110);
             func_088D64E0(p, 0x14);
             func_08865ADC(p, 0, 0, 0);
-            *(s32 *)((char *)p + 0x3F4) = 0;
+            p->unk3F4 = 0;
             func_088D5C74(p, 0x1AA, 6, 0);
         }
         break;

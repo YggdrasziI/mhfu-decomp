@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C98900_game_sub.
  */
+#include "unk_objects.h"
 
 /* func_09C98900_game_sub: 0x09C98900-0x09C990A8, overlay game_sub.ovl (ULES01213)
  * Places an object relative to a node of its owner by mode, then sets up a
@@ -95,7 +96,7 @@ extern char *D_09D19760_game_sub;
 extern s16 D_09CF3348_game_sub[];
 extern s16 D_09CF2AC8_game_sub[];
 extern u16 func_088900C4(char *p, s32 n);
-extern Mtx *func_08865F68(char *, s32);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern char *func_09C336F0_game_sub(char *p, u8 count, u8 val, u8 mode);
 extern void func_09C56DF8_game_sub(char *p, Obj *v);
 
@@ -115,7 +116,7 @@ void func_09C98900_game_sub(Obj *o) {
     case 0:
         o->h3A = func_088900C4(D_08A631A0, 1);
     case 1:
-        m = func_08865F68(o->p0C, 10);
+        m = func_08865F68((UnkObj_A *)o->p0C, 10);
         off.y = 50.0f;
         off.z = 25.0f;
         off.x = 0.0f;
@@ -128,7 +129,7 @@ void func_09C98900_game_sub(Obj *o) {
         if (o->p0C == 0) {
             break;
         }
-        m = func_08865F68(o->p0C, 11);
+        m = func_08865F68((UnkObj_A *)o->p0C, 11);
         off.x = -26.4f;
         off.y = 2.8f;
         off.z = 7.7f;
@@ -142,7 +143,7 @@ void func_09C98900_game_sub(Obj *o) {
     case 7:
         break;
     case 5:
-        m = func_08865F68(o->p0C, 0x14);
+        m = func_08865F68((UnkObj_A *)o->p0C, 0x14);
         off.y = 40.0f;
         off.x = 0.0f;
         off.z = 0.0f;
@@ -154,7 +155,7 @@ void func_09C98900_game_sub(Obj *o) {
         o->b2A = (u16)func_088900C4(D_08A631A0, 1) & 3;
         break;
     case 6:
-        m = func_08865F68(o->p0C, 0x12);
+        m = func_08865F68((UnkObj_A *)o->p0C, 0x12);
         off.x = -8.0f;
         off.z = 70.0f;
         off.y = 0.0f;
@@ -164,7 +165,7 @@ void func_09C98900_game_sub(Obj *o) {
         o->v10.z = m->r[3].z + off.z;
         break;
     case 8:
-        m = func_08865F68(o->p0C, 0x14);
+        m = func_08865F68((UnkObj_A *)o->p0C, 0x14);
         off.y = 40.0f;
         off.x = 0.0f;
         off.z = 0.0f;

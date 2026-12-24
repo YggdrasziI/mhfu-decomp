@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_0881DB5C: 0x0881DB5C-0x0881E8F8 (ULES01213)
@@ -52,7 +53,7 @@ extern void func_08829EEC(char *, s32);
 extern s16 func_0885B82C(char *, char *, char *, s32, s32, s32);
 extern void func_08826688(char *);
 extern void func_0885C0F0(char *, s32);
-extern s16 func_08831FF8(char *, char *, s32, s32, u8, u8);
+extern s16 func_08831FF8(char *, UnkObj_A *, s32, s32, u8, u8);
 extern void func_088860A0(char *, u16);
 extern void func_08885E3C(char *, s16);
 extern u8 func_08830728(char *, s8, s16, s16);
@@ -297,7 +298,7 @@ u16 func_0881DB5C(char *arg0, s32 pad)
         *(s16 *)(arg0 + 0x5FC) = *(s16 *)(arg0 + 0x5B6) + 0x18;
         *(u8 *)(arg0 + 0x5B8) += 1;
     case 4:
-        r = func_08831FF8(arg0, work, *(u16 *)(arg0 + 0x5B6), -1, 0, *(u8 *)(arg0 + 0x5E5));
+        r = func_08831FF8(arg0, (UnkObj_A *)work, *(u16 *)(arg0 + 0x5B6), -1, 0, *(u8 *)(arg0 + 0x5E5));
         switch (r) {
         case 0:
         case 1:

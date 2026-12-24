@@ -7,6 +7,7 @@
  * The switch table is emitted in the object's own data (the original is
  * jtbl_08931734, 36 words).
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -56,7 +57,7 @@ extern void func_0884FE10(char *, u16);
 extern void func_08857148(Unk089CC438 *, u16, s32);
 extern void func_0886F894(char *);
 extern void func_08823DB0(char *);
-extern void func_088D8900(char *);
+extern void func_088D8900(UnkObj_A *);
 extern void func_088765C0(char *);
 extern void func_08872980(char *);
 extern s32 func_08823E18(char *, s32);
@@ -273,7 +274,7 @@ s32 func_08874C58(char *arg0) {
                           *(u16 *)(*(char **)(D_08A62C7C + 0x68) + 0x18));
         } else {
             *(s32 *)(arg0 + 0xA0) = 0xC;
-            func_088D8900(s2);
+            func_088D8900((UnkObj_A *)s2);
             func_088765C0(arg0);
             func_088588BC(D_089CC438, D_08A62C7C + 0x684, 1,
                           *(u16 *)(*(char **)(D_08A62C7C + 0x68) + 0x18));
@@ -284,7 +285,7 @@ s32 func_08874C58(char *arg0) {
         if (func_08823E18(D_089CBBEC, 1) == 0) {
             *(s32 *)(arg0 + 0xA0) += 1;
             func_0884D790(D_089CC01C, 0x10, 1);
-            func_088D8900(s2);
+            func_088D8900((UnkObj_A *)s2);
         }
         func_08824B14(D_089CBBEC, 0);
         break;
@@ -308,7 +309,7 @@ s32 func_08874C58(char *arg0) {
         if (func_08823E18(D_089CBBEC, 1) == 0) {
             *(s32 *)(arg0 + 0xA0) += 1;
             func_0884D790(D_089CC01C, 0x10, 1);
-            func_088D8900(s2);
+            func_088D8900((UnkObj_A *)s2);
         }
         func_08824B14(D_089CBBEC, 0);
         break;
@@ -381,7 +382,7 @@ s32 func_08874C58(char *arg0) {
         break;
     case 14:
         if ((u8)func_08877100(arg0) == 1) {
-            func_088D8900(s2);
+            func_088D8900((UnkObj_A *)s2);
             *(s32 *)(arg0 + 0xA0) += 1;
             func_0884D790(D_089CC01C, 0x10, 1);
         }

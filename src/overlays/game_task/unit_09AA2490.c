@@ -128,7 +128,7 @@ void func_09AA2490_game_task(UnkObj_A *p) {
             }
         }
         if ((s32)(p->unk1E6 == D_089CC438->unk28) == 1) {
-            if ((*(u32 *)((char *)p + 0x484) & 0x4000) || p->unk698 >= 0x14A) {
+            if ((*(u32 *)&p->pad483[1] & 0x4000) || p->unk698 >= 0x14A) {
                 func_08885E9C(D_08A62D90);
                 switch (p->unk69A) {
                 case 0:

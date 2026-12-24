@@ -20,13 +20,13 @@ void func_09B36A20_game_task(UnkObj_A *p) {
         func_09B31A10_game_task(p, 0, 0);
         return;
     }
-    *(u8 *)((char *)p + 0x613) = 1;
+    p->unk613 = 1;
     p->unk2BA = 2;
     switch (p->unk1D5) {
     case 0:
         (p->unk1D5)++;
         p->unk280 = 0;
-        *(u8 *)((char *)p + 0x5F7) = 0;
+        p->pad5F6[1] = 0;
         func_09AC5228_game_task(p, 4, 0, 0);
         p->unk414 = 0x1E;
         break;

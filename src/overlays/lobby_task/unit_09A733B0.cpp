@@ -1,6 +1,7 @@
 /* unit_09A733B0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A733B0_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* Scene state machine step (state at +0x1C): starts the scene, waits for its
@@ -55,7 +56,7 @@ extern void func_08882F58(char *, s32);
 extern s32 func_08882F64(char *, s32);
 extern void func_08885530(char *, s32);
 extern void func_08812BD0(char *);
-extern void func_08813560(char *, s8, s32, s8);
+extern void func_08813560(char *, s8, UnkObj_A *, s8);
 extern void func_088607F8(char *);
 extern void func_088C32E8(char *);
 extern void func_088C3324(char *);

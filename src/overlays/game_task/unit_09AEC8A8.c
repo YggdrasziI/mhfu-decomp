@@ -2,14 +2,15 @@
  *
  * Bounds (hypothesis): one function, func_09AEC8A8_game_task.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern void func_09AC5228_game_task(char *, s32, s32, s32);
-extern void func_09AE93E8_game_task(char *);
+extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
+extern void func_09AE93E8_game_task(UnkObj_A *);
 
 static inline s32 is_busy(char *o)
 {
@@ -23,12 +24,12 @@ void func_09AEC8A8_game_task(char *o)
         (*(u8 *)(o + 0x1D5))++;
         *(u32 *)(o + 0x410) &= ~2;
         *(u8 *)(o + 0x280) = 4;
-        func_09AC5228_game_task(o, 0x83, 0, 0);
+        func_09AC5228_game_task((UnkObj_A *)o, 0x83, 0, 0);
         break;
     case 1:
         if (!is_busy(o)) {
             (*(u8 *)(o + 0x1D5))++;
-            func_09AE93E8_game_task(o);
+            func_09AE93E8_game_task((UnkObj_A *)o);
         }
         break;
     }

@@ -6,6 +6,7 @@
  * Owns pointers to virtual member {0, 0x28, 0} (v8), 12 bytes each, 8-aligned:
  * 3 at 0x09C03C90-0x09C03CBC (func_09B87720), 7 at 0x09C03CC0-0x09C03D2C (func_09B87B08).
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -92,7 +93,7 @@ extern void func_09AB9E00_game_task(Mtx *, Mtx *, f32);
 extern void func_09AB9EB0_game_task(Mtx *, Mtx *, f32);
 extern void func_09AB9F78_game_task(Vec *, IVec *);
 extern f32 func_09C3DA00(char *, Vec *);
-extern s32 func_09AB9FC8_game_task(char *, u8, Vec *, s32);
+extern s32 func_09AB9FC8_game_task(UnkObj_A *, u8, Vec *, s32);
 extern s32 func_09AF42F8_game_task(char *);
 extern s32 func_09B52158_game_task(char *);
 extern void func_09B64140_game_task(Unk09C18FD0 *, char *, Vec *, s32);
@@ -345,7 +346,7 @@ void func_09B87B08_game_task(Obj *o) {
         }
         break;
     case 4:
-        func_09AB9FC8_game_task(e, *(u8 *)(e + 0x542), &target, 0);
+        func_09AB9FC8_game_task((UnkObj_A *)e, *(u8 *)(e + 0x542), &target, 0);
         if (vec_dist(&o->pos, &target) <= 150.0f) {
             if (o->id == cur_id((char *)D_089CC438)) {
                 if (o->kind == 8) {

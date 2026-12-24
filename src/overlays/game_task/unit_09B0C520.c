@@ -2,11 +2,12 @@
  *
  * Bounds (hypothesis): one function, func_09B0C520_game_task.
  */
+#include "unk_objects.h"
 
 typedef unsigned char u8;
 typedef short s16;
 
-extern void func_08865E40(char *);
+extern void func_08865E40(UnkObj_A *);
 
 void func_09B0C520_game_task(char *p, u8 mode) {
     char *s;
@@ -36,5 +37,5 @@ void func_09B0C520_game_task(char *p, u8 mode) {
         *(s16 *)(s + 0x6C) = 0x16;
         break;
     }
-    func_08865E40(p);
+    func_08865E40((UnkObj_A *)p);
 }

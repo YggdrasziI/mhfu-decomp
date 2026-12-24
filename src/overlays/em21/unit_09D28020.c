@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09D28020_em21.
  * Same code as func_09AF13B8_game_task (src/overlays/game_task/unit_09AF13B8.c) with other symbols.
  */
+#include "unk_objects.h"
+
 /* func_09D28020_em21 (em21.ovl, ULES01213) */
 typedef int s32;
 typedef short s16;
@@ -67,8 +69,8 @@ static inline void step(State *p, s32 i, u8 *st, Step **tbls) {
     }
 }
 
-void func_09D28020_em21(char *self, s32 i) {
-    State *p = (State *)(self + 0x790);
+void func_09D28020_em21(UnkObj_A *self, s32 i) {
+    State *p = (State *)((char *)self + 0x790);
     /*     u8 *st = (u8 *)((char *)(i * 2) + (s32)p + 0x56);p->st[i][0], written so that the index comes first in the addu */
     u8 *st = (u8 *)((char *)(i * 2) + (s32)p + 0x56);
     switch (*st) {

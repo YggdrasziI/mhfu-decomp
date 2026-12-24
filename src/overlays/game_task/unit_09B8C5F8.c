@@ -74,7 +74,7 @@ void func_09B8C5F8_game_task(char *o, UnkObj_A *owner, u16 ang, u8 kind, u8 idx,
         *(u8 *)(p + 0x8B) = idx;
         hit = p + 0xE0;
         *(u16 *)(p + 0xD0) = owner->unk322 * (idx * 2 + 1);
-        *(u8 *)(hit + 0xD) = *(s8 *)((char *)owner + 0x60E) & 3;
+        *(u8 *)(hit + 0xD) = owner->pad60E[0] & 3;
         *(u8 *)(hit + 0xF) = D_09C0BD40_game_task[kind].h0;
         func_09B8C7B0_game_task(o, hit, owner);
         func_09B8C7D8_game_task(o, hit, owner);

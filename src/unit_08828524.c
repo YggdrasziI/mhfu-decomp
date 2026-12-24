@@ -4,13 +4,14 @@
  * unit_08828658. Its jump table (0x08930ABC-0x08930AF8) is linked from this
  * unit.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef signed char s8;
 typedef unsigned char u8;
 
 extern s8 D_08978E38[][4];
-extern u8 func_088D6A1C(s32, u8);
+extern u8 func_088D6A1C(UnkObj_A *, u8);
 
 u8 func_08828524(s32 arg0, s32 arg1, u8 *arg2, u8 arg3) {
     s32 n;
@@ -21,11 +22,11 @@ u8 func_08828524(s32 arg0, s32 arg1, u8 *arg2, u8 arg3) {
     if (arg2[0xB] == 4) {
         n++;
     } else if (arg2[0xB] == 2) {
-        if ((u8) func_088D6A1C(arg1, 0xAA) == 0) {
+        if ((u8) func_088D6A1C((UnkObj_A *)arg1, 0xAA) == 0) {
             n--;
         }
     } else {
-        if ((u8) func_088D6A1C(arg1, 0xAA) == 1) {
+        if ((u8) func_088D6A1C((UnkObj_A *)arg1, 0xAA) == 1) {
             n++;
         }
     }

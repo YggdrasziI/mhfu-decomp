@@ -42,22 +42,22 @@ extern "C" void func_09D20F18_em15(UnkObj_A *p) {
         p->unk410 &= ~2;
         p->unk280 = 2;
         *(s32 *)(s + 0x34) = 0x100;
-        func_09AC5228(p, 0xF, 0, 0);
+        func_09AC5228((UnkObj_A *)p, 0xF, 0, 0);
         break;
     case 1:
-        func_09D1E500_em15(p, 1);
+        func_09D1E500_em15((UnkObj_A *)p, 1);
         if (--p->unk414 <= 0) {
             p->unk1D5 += 1;
             ((Obj *)p)->v88(2, 1, 1);
         }
-        func_09AD9B50(p, *(u16 *)(s + 0x34), 1);
+        func_09AD9B50((UnkObj_A *)p, *(u16 *)(s + 0x34), 1);
         if (p->unk414 == 300) {
-            func_09D1EC70_em15(p);
+            func_09D1EC70_em15((UnkObj_A *)p);
         }
         break;
     case 2:
-        func_09D1E500_em15(p, 1);
-        func_09AD9B50(p, *(u16 *)(s + 0x34), 1);
+        func_09D1E500_em15((UnkObj_A *)p, 1);
+        func_09AD9B50((UnkObj_A *)p, *(u16 *)(s + 0x34), 1);
         break;
     }
     if (p->unk204 < p->unk2CC) {

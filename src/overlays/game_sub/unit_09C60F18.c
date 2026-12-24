@@ -2,6 +2,8 @@
  *
  * Bounds (hypothesis): one function, func_09C60F18_game_sub.
  */
+#include "unk_objects.h"
+
 /* func_09C60F18_game_sub: if the entity passes func_08865BAC, creates an
  * object with func_09C647B8_game_sub, initialises it, sets its byte +0x2A to
  * 2, registers it with func_08865F24, sets its scale (+0x3C) from the kind
@@ -19,22 +21,22 @@ typedef float f32;
 extern char *D_09D19760_game_sub;
 extern f32 D_09CE8FE8_game_sub[];
 extern UnkRec1D0_A D_09BB89B0[];
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern char *func_09C647B8_game_sub(char *, s32, s32);
 extern void func_09C56ED8_game_sub(char *);
-extern void func_08865F24(char *, char *, s16);
+extern void func_08865F24(UnkObj_A *, char *, s16);
 extern void func_09C60CA0_game_sub(char *, s32, s32, s32, s32, f32);
 
 void func_09C60F18_game_sub(char *p, s32 a, s32 b) {
     char *o;
     char *g;
 
-    if (p != 0 && (u8)func_08865BAC(p) != 0) {
+    if (p != 0 && (u8)func_08865BAC((UnkObj_A *)p) != 0) {
         o = func_09C647B8_game_sub(p, a, b);
         if (o != 0) {
             func_09C56ED8_game_sub(o);
             *(u8 *)(o + 0x2A) = 2;
-            func_08865F24(p, o + 0x10, *(u8 *)(o + 0x2A));
+            func_08865F24((UnkObj_A *)p, o + 0x10, *(u8 *)(o + 0x2A));
             switch (*(u8 *)(o + 0x24)) {
             case 0:
                 if (*(u8 *)(p + 0x1E9) == 0) {

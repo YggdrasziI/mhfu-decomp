@@ -32,13 +32,13 @@ void func_09B532A0_game_task(UnkObj_A *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
-        *(s32 *)((char *)p + 0x464) = func_09AC8AF0_game_task(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        *(s32 *)&p->pad462[2] = func_09AC8AF0_game_task(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
         func_09AC5228_game_task(p, 0xC, 0, 0);
         func_08865A64(p, 0x20000);
         break;
     case 1:
-        *(s32 *)((char *)p + 0x464) = *(u16 *)((char *)p + 0x464);
-        diff = (u16)(*(s32 *)((char *)p + 0x464) - p->unk1F4);
+        *(s32 *)&p->pad462[2] = *(u16 *)&p->pad462[2];
+        diff = (u16)(*(s32 *)&p->pad462[2] - p->unk1F4);
         step = 0x800;
         if (diff >= 0x8000) {
             abs = (u16)-diff;

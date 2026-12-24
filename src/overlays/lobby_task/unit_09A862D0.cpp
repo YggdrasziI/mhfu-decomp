@@ -1,6 +1,7 @@
 /* unit_09A862D0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A862D0_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_save.h"
 
 /* State machine of a menu window: step at +0x66, kind of menu at +0x69, cursor at +0x62. */
@@ -117,7 +118,7 @@ extern u8 func_09A8E150_lobby_task(Obj *);
 extern void func_09A95C08_lobby_task(Menu *, char *);
 extern s8 func_09A9F4B0_lobby_task(Menu *, s8);
 extern void func_09A9F840_lobby_task(Menu *, s32, s32);
-extern void func_09ABD3B8_lobby_task(char *, s32, u16);
+extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, u16);
 extern u8 func_09C19580(s32, u16);
 extern u8 func_09C1AC10(s32);
 extern void func_09C2B730(char *, u8, char *, u8);
@@ -354,7 +355,7 @@ void func_09A862D0_lobby_task(Obj *o) {
                             o->step++;
                         } else {
                             if (o->kind == 5) {
-                                func_09ABD3B8_lobby_task(work, 0, 0x74);
+                                func_09ABD3B8_lobby_task((UnkObj_A *)work, 0, 0x74);
                             }
                             func_09A9F840_lobby_task(m, 8, 0);
                             o->step = 0xB;
@@ -397,7 +398,7 @@ void func_09A862D0_lobby_task(Obj *o) {
         case 0:
             func_09C2B998(D_09CFBC28);
             if (o->kind == 5) {
-                func_09ABD3B8_lobby_task(work, 0, 0x74);
+                func_09ABD3B8_lobby_task((UnkObj_A *)work, 0, 0x74);
             }
             if (o->unk0 == 0) {
                 func_09A9F840_lobby_task(m, 8, 0);

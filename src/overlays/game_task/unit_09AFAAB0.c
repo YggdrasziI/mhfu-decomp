@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AFAAB0_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AFAAB0_game_task (game_task.ovl, ULES01213): unless the flag is
  * set (one-case switch on the flag), clears the byte at 0x7A0+0x26 and, by the state at 0x46C (0, 1, 2),
@@ -13,38 +14,38 @@ typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern void func_09AC8630_game_task(char *, s32, s32);
-extern void func_09AC5228_game_task(char *, s32, s32, s32);
+extern void func_09AC8630_game_task(UnkObj_A *, s32, s32);
+extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 
-void func_09AFAAB0_game_task(char *self, u8 flag, u16 a2, u16 a3) {
+void func_09AFAAB0_game_task(UnkObj_A *self, u8 flag, u16 a2, u16 a3) {
     char *sub;
 
-    sub = self + 0x7A0;
+    sub = (char *)self + 0x7A0;
     switch (flag) {
     case 0:
         sub[0x26] = 0;
-        switch (*(u16 *)(self + 0x46C)) {
+        switch (*(u16 *)&self->pad462[10]) {
         case 0:
             func_09AC8630_game_task(self, 0, 0);
-            if (*(u16 *)(self + 0x324) != 0x3E9) {
+            if (self->unk324 != 0x3E9) {
                 func_09AC5228_game_task(self, 1, a2, a3);
             }
             break;
         case 1:
             func_09AC8630_game_task(self, 0, 10);
-            if (*(u16 *)(self + 0x324) != 0x3F5) {
+            if (self->unk324 != 0x3F5) {
                 func_09AC5228_game_task(self, 13, a2, a3);
             }
             break;
         case 2:
             func_09AC8630_game_task(self, 0, 6);
-            if (*(u16 *)(self + 0x324) != 0x3ED) {
+            if (self->unk324 != 0x3ED) {
                 func_09AC5228_game_task(self, 5, a2, a3);
             }
             break;
         }
         break;
     }
-    *(s32 *)(self + 0x410) |= 1;
-    self[0x790] = 1;
+    self->unk410 |= 1;
+    ((char *)self)[0x790] = 1;
 }

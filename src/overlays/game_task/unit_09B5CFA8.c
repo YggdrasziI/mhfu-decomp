@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B5CFA8_game_task.
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned short u16;
@@ -13,8 +13,8 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern void func_09AD10A0_game_task(char *p, char *q);
-extern void func_09AC8690_game_task(char *arg0, s32 arg1, s32 arg2, u8 arg3);
+extern void func_09AD10A0_game_task(UnkObj_A *p, char *q);
+extern void func_09AC8690_game_task(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -52,13 +52,13 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 void func_09B5CFA8_game_task(char *self, s32 a1, u8 a2) {
     switch ((u16)a1) {
     case 1:
-        func_09AD10A0_game_task(self, self + 0x5D0);
+        func_09AD10A0_game_task((UnkObj_A *)self, self + 0x5D0);
         break;
     case 2:
-        func_09AD10A0_game_task(self, self + 0x5D0);
+        func_09AD10A0_game_task((UnkObj_A *)self, self + 0x5D0);
         *(u8 *)(self + 0x637) = 1;
         *(f32 *)(self + 0x76C) = dist_xz((Vec *)(self + 0x200), (Vec *)(self + 0x5D0));
         break;
     }
-    func_09AC8690_game_task(self, 2, a1, a2);
+    func_09AC8690_game_task((UnkObj_A *)self, 2, a1, a2);
 }

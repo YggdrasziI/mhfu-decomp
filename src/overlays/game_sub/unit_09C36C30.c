@@ -1,6 +1,7 @@
 /* unit_09C36C30: 0x09C36C30-0x09C374D4, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C36C30_game_sub.
  */
+#include "unk_objects.h"
 
 /* func_09C36C30_game_sub (game_sub.ovl, ULES01213): pushes a point out of
  * the collision shapes of the entries of D_09C121B0 (VFPU code in asm
@@ -45,9 +46,9 @@ typedef struct Hit {
 
 extern char *D_09C121B0;
 extern UnkRec1D0_A D_09BB89B0[];
-extern u8 func_08865BAC(void *);
-extern void func_09C38658_game_sub(char *e, Rec **prec);
-extern void func_09C37798_game_sub(char *e, Rec *rec, Hit *hit);
+extern u8 func_08865BAC(UnkObj_A *);
+extern void func_09C38658_game_sub(UnkObj_A *e, Rec **prec);
+extern void func_09C37798_game_sub(UnkObj_A *e, Rec *rec, Hit *hit);
 extern s32 func_09C346C8_game_sub(Vec *a, Vec *b, Vec *out, f32 *outd, f32 r1, f32 r2);
 extern void func_09C344D8_game_sub(Vec *src, void *dst);
 extern u8 func_09C35D88_game_sub(void *seg, Vec *b, Vec *out, f32 *outd, f32 r);
@@ -129,7 +130,7 @@ void func_09C36C30_game_sub(void *arg0, Vec *pos) {
         if ((s32)((*(s32 *)(e + 4) & 4) != 0) != 0) {
             continue;
         }
-        if ((u8)func_08865BAC(e) == 0) {
+        if ((u8)func_08865BAC((UnkObj_A *)e) == 0) {
             continue;
         }
         vec_copy(&cur, pos);
@@ -140,10 +141,10 @@ void func_09C36C30_game_sub(void *arg0, Vec *pos) {
                 continue;
             }
             if (rec->id == 0x7D) {
-                func_09C38658_game_sub(e, &rec);
+                func_09C38658_game_sub((UnkObj_A *)e, &rec);
                 continue;
             }
-            func_09C37798_game_sub(e, rec, &hit);
+            func_09C37798_game_sub((UnkObj_A *)e, rec, &hit);
             if (hit.type == 1) {
                 if (func_09C346C8_game_sub(&hit.a, &cur, &out, &outd, hit.b.x, me.r)) {
                     push_axis(&push.x, &out.x);

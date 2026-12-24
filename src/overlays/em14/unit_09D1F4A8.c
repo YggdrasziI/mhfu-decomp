@@ -1,9 +1,11 @@
 /* func_09D1F4A8_em14 (em14.ovl, ULES01213) */
+#include "unk_objects.h"
+
 typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
 
-extern void func_08865E40(char *p);
+extern void func_08865E40(UnkObj_A *p);
 
 void func_09D1F4A8_em14(char *p, s32 a1) {
     char *s;
@@ -55,5 +57,5 @@ void func_09D1F4A8_em14(char *p, s32 a1) {
         *(s16 *)(s + 0x64) = 0;
         break;
     }
-    func_08865E40(p);
+    func_08865E40((UnkObj_A *)p);
 }

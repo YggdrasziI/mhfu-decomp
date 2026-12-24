@@ -24,10 +24,10 @@ s32 func_09AD95B8_game_task(UnkObj_A *p, u16 a, u16 b, u16 c, u16 d) {
     switch (p->unk768) {
     case 0:
         p->unk768 += 1;
-        *(u8 *)((char *)p + 0x5F7) = 1;
-        p->unk76A = *(s32 *)((char *)p + 0x464);
-        diff = *(s32 *)((char *)p + 0x464) - p->unk1F4;
-        if ((u16)(*(s32 *)((char *)p + 0x464) + 0x200) <= 0x400) {
+        p->pad5F6[1] = 1;
+        p->unk76A = *(s32 *)&p->pad462[2];
+        diff = *(s32 *)&p->pad462[2] - p->unk1F4;
+        if ((u16)(*(s32 *)&p->pad462[2] + 0x200) <= 0x400) {
             return 1;
         }
         if (diff <= a || diff >= 0x10000 - a) {
@@ -40,7 +40,7 @@ s32 func_09AD95B8_game_task(UnkObj_A *p, u16 a, u16 b, u16 c, u16 d) {
         }
         break;
     case 1:
-        df = (u16)(p->unk76A - *(u16 *)((char *)p + 0x1F4));
+        df = (u16)(p->unk76A - *(u16 *)&p->unk1F4);
         if ((s32)((p->unkBC & 1) != 0) == 0 || func_08864408(p->unk80, 0, 110.0f)) {
             if ((u32)a >= df || df >= 0x10000 - (u32)a) {
                 func_08865A64(p, 0x20000);
@@ -58,7 +58,7 @@ s32 func_09AD95B8_game_task(UnkObj_A *p, u16 a, u16 b, u16 c, u16 d) {
             if (v < 0x400) {
                 func_08865A9C(p, 0x20000);
                 p->unk1F4 = p->unk76A;
-                *(u8 *)((char *)p + 0x5F7) = 0;
+                p->pad5F6[1] = 0;
                 return 1;
             }
             if (df < 0x8000) {

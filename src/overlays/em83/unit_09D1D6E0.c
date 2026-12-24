@@ -90,7 +90,7 @@ void func_09D1D6E0_em83(UnkObj_A *p, s32 a1, s32 a2, u8 a3) {
         case 0xF:
             p->unk506 = 2;
             p->unk508 = 1;
-            *(u16 *)((char *)p + 0x504) = 1;
+            *(u16 *)&p->pad504[0] = 1;
             func_09AB9070(p, (char *)&p->unk5D0);
             func_09AD7F48(p, 2);
             break;

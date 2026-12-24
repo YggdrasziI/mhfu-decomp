@@ -21,9 +21,9 @@ u8 func_09AC84F8_game_task(UnkObj_A *p) {
     u32 g;
 
     r = 0;
-    if (*(u16 *)((char *)p + 0x3CA) != 8 && *(u16 *)((char *)p + 0x3CA) != 12) {
-        f = *(u8 *)((char *)p + 0x522) & ~4;
-        k = *(u8 *)((char *)p + 0x521);
+    if (p->unk3CA != 8 && p->unk3CA != 12) {
+        f = p->unk522 & ~4;
+        k = p->unk521;
         if (k == 4) {
             f &= ~8;
         }

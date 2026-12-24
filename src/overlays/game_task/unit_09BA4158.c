@@ -1,6 +1,7 @@
 /* unit_09BA4158: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BA4158_game_task.
  */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -25,14 +26,14 @@ extern Mod D_09C0BAB0_game_task[];
 extern Row2 D_089786B5[];
 extern Row28 D_08960BAF[];
 
-extern u8 func_088D6A1C(char *, u8);
+extern u8 func_088D6A1C(UnkObj_A *, u8);
 
 s32 func_09BA4158_game_task(char *p, s32 idx) {
     s32 i;
     s16 n = D_089786B5[(u8)idx].v - D_08960BAF[U16(p, 0x4EA)].v;
 
     for (i = 0; D_09C0BAB0_game_task[i].u.id != 0; i++) {
-        if ((u8)func_088D6A1C(p, D_09C0BAB0_game_task[i].u.b) == 1) {
+        if ((u8)func_088D6A1C((UnkObj_A *)p, D_09C0BAB0_game_task[i].u.b) == 1) {
             n += D_09C0BAB0_game_task[i].v;
         }
     }

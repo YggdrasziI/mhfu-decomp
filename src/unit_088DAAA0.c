@@ -10,7 +10,7 @@
  * byte 4 of the record). func_088DAC58 tells whether the state pair at
  * +0x298 / +0x299 is one of three.
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -25,34 +25,34 @@ extern u8 D_08959FD4[];
 extern u8 D_08959FD5[];
 extern s16 *D_0897923C[];
 
-extern u8 func_088D6A1C(char *, u8);
+extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern u8 func_0885CCE8(char *, char *);
 
-void func_088DAAA0(char *arg0) {
-    *(s16 *)(arg0 + 0x60C) = D_08959FD5[*(u16 *)(arg0 + 0x4EA) * 0x18] * 50 + 0x96;
+void func_088DAAA0(UnkObj_A *arg0) {
+    arg0->unk60C = D_08959FD5[*(u16 *)&arg0->pad4EA[0] * 0x18] * 50 + 0x96;
     if ((u8) func_088D6A1C(arg0, 0x1D) == 1 || (u8) func_088D6A1C(arg0, 0xD1) == 1) {
-        *(s16 *)(arg0 + 0x60C) += 0x32;
-        if (*(s16 *)(arg0 + 0x60C) > 0x1C2) {
-            *(s16 *)(arg0 + 0x60C) = 0x1C2;
+        arg0->unk60C += 0x32;
+        if (arg0->unk60C > 0x1C2) {
+            arg0->unk60C = 0x1C2;
         }
     } else if ((u8) func_088D6A1C(arg0, 0x1E) == 1) {
-        *(s16 *)(arg0 + 0x60C) -= 0x32;
-        if (*(s16 *)(arg0 + 0x60C) < 0x96) {
-            *(s16 *)(arg0 + 0x60C) = 0x96;
+        arg0->unk60C -= 0x32;
+        if (arg0->unk60C < 0x96) {
+            arg0->unk60C = 0x96;
         }
     }
 }
 
-u8 func_088DAB94(char *arg0, s16 arg1) {
+u8 func_088DAB94(UnkObj_A *arg0, s16 arg1) {
     s16 *tbl;
     s16 *p;
     u8 i;
 
-    if (*(u8 *)(arg0 + 0x4E9) != 5) {
+    if (arg0->unk4E9 != 5) {
         return 0;
     }
-    tbl = D_0897923C[(u8) func_0885CCE8(D_08A62C54, arg0 + 0x4E8)];
-    p = tbl + D_08959FD4[*(u16 *)(arg0 + 0x4EA) * 0x18] * 7;
+    tbl = D_0897923C[(u8) func_0885CCE8(D_08A62C54, (char *)arg0 + 0x4E8)];
+    p = tbl + D_08959FD4[*(u16 *)&arg0->pad4EA[0] * 0x18] * 7;
     for (i = 0; i < 7; i++, p++) {
         if (*p >= arg1) {
             break;
@@ -61,9 +61,9 @@ u8 func_088DAB94(char *arg0, s16 arg1) {
     return i;
 }
 
-u8 func_088DAC58(char *arg0) {
-    if (*(u8 *)(arg0 + 0x298) == 0
-        && (*(u8 *)(arg0 + 0x299) == 0x11 || *(u8 *)(arg0 + 0x299) == 0x1B || *(u8 *)(arg0 + 0x299) == 0x3A)) {
+u8 func_088DAC58(UnkObj_A *arg0) {
+    if (arg0->unk298 == 0
+        && (arg0->unk299 == 0x11 || arg0->unk299 == 0x1B || arg0->unk299 == 0x3A)) {
         return 1;
     }
     return 0;

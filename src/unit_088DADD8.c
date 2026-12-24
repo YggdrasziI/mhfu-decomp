@@ -8,7 +8,7 @@
  *
  * Optimized for speed (float constant as an immediate).
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -16,12 +16,12 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern u8 func_088D6A54(char *, u8);
+extern u8 func_088D6A54(UnkObj_A *, u8);
 
 s32 func_088DADD8(char *arg0) {
     u32 v = *(u16 *)(arg0 + 0x420);
 
-    if (func_088D6A54(arg0, 0x24)) {
+    if (func_088D6A54((UnkObj_A *)arg0, 0x24)) {
         if (*(u8 *)(arg0 + 0x5F3) == 1) {
             v = (u16) (u32) (1.05f * (float) v);
         }

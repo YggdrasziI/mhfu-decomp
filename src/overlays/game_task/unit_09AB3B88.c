@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AB3B88_game_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_09AB3B88_game_task: for each id of the 0xFF-terminated list returned by
@@ -14,7 +15,7 @@ typedef int s32;
 extern Unk089CC438 *D_089CC438;
 
 extern u8 *func_0884FC94(Unk089CC438 *, u8);
-extern u8 func_08865BAC(char *);
+extern u8 func_08865BAC(UnkObj_A *);
 
 static inline char *get_entry(char *base, s32 i) {
     if (i < 0 || i >= 20) {
@@ -38,7 +39,7 @@ s32 func_09AB3B88_game_task(char *base, u8 kind, u8 check, u8 alive) {
             if (alive == 1 && *(u8 *)(e + 0x298) == 5) {
                 continue;
             }
-            if (check == 1 && (u8)func_08865BAC(e) != 1) {
+            if (check == 1 && (u8)func_08865BAC((UnkObj_A *)e) != 1) {
                 continue;
             }
             if (*(u8 *)(e + 0x1E8) == *p) {

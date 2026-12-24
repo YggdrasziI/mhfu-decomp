@@ -1,6 +1,7 @@
 /* unit_09B65030: overlay game_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09B65030_game_task.
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 
 /* func_09B65030_game_task: if func_08865BAC(arg1) holds, for each of two
@@ -15,13 +16,13 @@ typedef short s16;
 typedef unsigned char u8;
 
 extern Unk09C18FD0 *D_09C18FD0_game_task;
-extern u8 func_08865BAC(s32);
+extern u8 func_08865BAC(UnkObj_A *);
 extern char *func_08859B44(void *, s32, s32);
 extern void memset(void *, s32, s32);
 extern char *func_09B67158_game_task(s32, char *);
-extern u8 func_09B8BB40_game_task(s32, void *, s16);
+extern u8 func_09B8BB40_game_task(UnkObj_A *, void *, s16);
 extern char *func_09B89268_game_task(Unk09C18FD0_502C *);
-extern void func_09B899C8_game_task(char *, s32, void *, s32, u8);
+extern void func_09B899C8_game_task(char *, UnkObj_A *, void *, s32, u8);
 
 static inline char *make(char *mem) {
     char *p;
@@ -33,7 +34,7 @@ static inline char *make(char *mem) {
     return p;
 }
 
-void func_09B65030_game_task(Unk09C18FD0 *arg0, s32 arg1) {
+void func_09B65030_game_task(Unk09C18FD0 *arg0, UnkObj_A *arg1) {
     char buf[16];
     char *mem;
     char *obj;

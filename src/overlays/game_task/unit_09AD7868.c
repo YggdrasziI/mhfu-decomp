@@ -42,7 +42,7 @@ extern s32 D_08A62D8C;
 extern s32 D_09A4F0C4;
 extern Row D_09CD8FB0[];
 extern char *func_088DCEBC(s32, s32);
-extern u8 func_088D6A54(char *, u8);
+extern u8 func_088D6A54(UnkObj_A *, u8);
 extern u16 func_088900C4(char *, s32);
 extern s32 func_0886CC24(void *, Ent *, float *);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
@@ -66,7 +66,7 @@ void func_09AD7868_game_task(UnkObj_A *arg0, float *arg1) {
         mode = *(s8 *)(*(char **)(D_08A62C7C + 0x4C) + 0x44);
     }
     if (k == 0x33 || k == 0x54 || k == 0x34 || k == 0x55 ||
-        func_088D6A54(func_088DCEBC(D_09A4F0C4, g->unk28), 0x2E) ||
+        func_088D6A54((UnkObj_A *)func_088DCEBC(D_09A4F0C4, g->unk28), 0x2E) ||
         (func_088900C4(D_08A631A0, 0) & 0x1F) < 0x11) {
         e.type = row->ids[mode + 14];
         e.v18 = arg0->unk29A;

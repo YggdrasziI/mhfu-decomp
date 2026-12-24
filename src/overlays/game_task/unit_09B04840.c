@@ -1,3 +1,4 @@
+#include "unk_objects.h"
 #pragma optimize_for_size off
 /* unit_09B04840: overlay game_task.ovl (ULES01213)
  *
@@ -19,10 +20,10 @@ typedef struct Vec {
 
 extern char *D_08A62C7C;
 
-extern s32 func_0886A58C(char *arg0, char *arg1);
-extern void func_09AC8630_game_task(char *, s32, s32);
-extern void func_09AD9860_game_task(char *s, f32 a, f32 b, u16 flags);
-extern void func_09ADA340_game_task(char *p);
+extern s32 func_0886A58C(char *arg0, UnkObj_A *arg1);
+extern void func_09AC8630_game_task(UnkObj_A *, s32, s32);
+extern void func_09AD9860_game_task(UnkObj_A *s, f32 a, f32 b, u16 flags);
+extern void func_09ADA340_game_task(UnkObj_A *p);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -78,7 +79,7 @@ void func_09B04840_game_task(char *p, s32 a, s32 b) {
             break;
         case 5:
         case 8:
-            func_09AD9860_game_task(p, 1000.0f, 200.0f, 2);
+            func_09AD9860_game_task((UnkObj_A *)p, 1000.0f, 200.0f, 2);
             if (*(f32 *)(p + 0x76C) > 5000.0f) {
                 *(f32 *)(p + 0x76C) = 5000.0f;
             }
@@ -90,10 +91,10 @@ void func_09B04840_game_task(char *p, s32 a, s32 b) {
         }
         break;
     case 5:
-        if ((u16)b == 3 && func_0886A58C(D_08A62C7C, p) != 0) {
-            func_09ADA340_game_task(p);
+        if ((u16)b == 3 && func_0886A58C(D_08A62C7C, (UnkObj_A *)p) != 0) {
+            func_09ADA340_game_task((UnkObj_A *)p);
         }
         break;
     }
-    func_09AC8630_game_task(p, a, b);
+    func_09AC8630_game_task((UnkObj_A *)p, a, b);
 }

@@ -74,7 +74,7 @@ void func_09D3C8D8_em75(UnkObj_A *p, u16 a1, u8 a2) {
         func_09ACC930(p);
         break;
     case 0x18:
-        *(u8 *)((char *)p + 0x5F2) = 0;
+        p->unk5F2 = 0;
         break;
     case 0x1E:
         p->unk280 = 4;

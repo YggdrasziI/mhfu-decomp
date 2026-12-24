@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09D36B58_em75.
  * Same code as func_09D2A658_em01 (src/overlays/em01/unit_09D2A658.c) with other symbols.
  */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef signed char s8;
 typedef unsigned char u8;
@@ -13,17 +15,17 @@ typedef struct Vec {
 
 extern s8 D_089AA1C8[];
 char *func_0886421C(char *, s32);
-s32 func_08866284(char *);
-void func_09ACB3E0(char *, s32, s32, s32, s32, Vec *, s32);
+s32 func_08866284(UnkObj_A *);
+void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 
-void func_09D36B58_em75(char *arg0, s32 arg1, s32 arg2) {
+void func_09D36B58_em75(UnkObj_A *arg0, s32 arg1, s32 arg2) {
     Vec v;
     char *m;
 
-    m = func_0886421C(arg0 + 0x80, arg2);
+    m = func_0886421C(arg0->unk80, arg2);
     v.x = *(f32 *)(m + 0x100);
     v.y = *(f32 *)(m + 0x104);
     v.z = *(f32 *)(m + 0x108);
-    func_09ACB3E0(arg0, arg1, D_089AA1C8[*(u8 *)(arg0 + 0x1E8)],
+    func_09ACB3E0(arg0, arg1, D_089AA1C8[arg0->unk1E8],
                             func_08866284(arg0), arg2, &v, 3);
 }

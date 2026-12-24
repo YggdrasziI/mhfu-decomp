@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AA8868_game_task.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef short s16;
@@ -42,8 +43,8 @@ struct Obj {
 
 extern "C" {
 extern s8 func_09AA89C8_game_task(char *);
-extern s32 func_09AA8CB0_game_task(char *, s32 *, f32, f32, f32);
-extern void func_09A67778_game_task(char *, u16, s32, s32);
+extern s32 func_09AA8CB0_game_task(UnkObj_A *, s32 *, f32, f32, f32);
+extern void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
 }
 
 #define W(o, k) (*(s32 *)((o) + (k)))
@@ -65,14 +66,14 @@ extern "C" void func_09AA8868_game_task(char *o)
     if ((s32)((W(o, 0x410) & 4) != 0) != 0) {
         return;
     }
-    if (func_09AA8CB0_game_task(o, &tmp, 55.0f, 60.0f, 120.0f) != 0) {
+    if (func_09AA8CB0_game_task((UnkObj_A *)o, &tmp, 55.0f, 60.0f, 120.0f) != 0) {
         UH(o, 0x320) = W(o, 0x1F4);
-        func_09A67778_game_task(o, 0, 0x1E, 0xC);
-    } else if (func_09AA8CB0_game_task(o, &tmp, 55.0f, 180.0f, 30.0f) != 0) {
+        func_09A67778_game_task((UnkObj_A *)o, 0, 0x1E, 0xC);
+    } else if (func_09AA8CB0_game_task((UnkObj_A *)o, &tmp, 55.0f, 180.0f, 30.0f) != 0) {
         UH(o, 0x320) = W(o, 0x1F4);
-        func_09A67778_game_task(o, 0, 0x1B, 0xC);
-    } else if (func_09AA8CB0_game_task(o, &tmp, 55.0f, 210.0f, 90.0f) != 0) {
+        func_09A67778_game_task((UnkObj_A *)o, 0, 0x1B, 0xC);
+    } else if (func_09AA8CB0_game_task((UnkObj_A *)o, &tmp, 55.0f, 210.0f, 90.0f) != 0) {
         UH(o, 0x320) = W(o, 0x1F4);
-        func_09A67778_game_task(o, 0, 0x15, 0xC);
+        func_09A67778_game_task((UnkObj_A *)o, 0, 0x15, 0xC);
     }
 }

@@ -17,13 +17,13 @@ void func_09AB3110_lobby_task(UnkObj_A *o) {
         o->unk200 = 11814.0f;
         o->unk204 = 1.0f;
         o->unk208 = 11034.0f;
-        *(f32 *)((char *)o + 0x20C) = 0.0f;
+        o->unk20C = 0.0f;
         o->unk1F4 = 0xAAB;
         *(u16 *)((char *)o + 0x320) = 0xAAB;
-        *(f32 *)((char *)o + 0x210) = o->unk200;
-        *(f32 *)((char *)o + 0x214) = o->unk204;
-        *(f32 *)((char *)o + 0x218) = o->unk208;
-        *(f32 *)((char *)o + 0x21C) = *(f32 *)((char *)o + 0x20C);
+        *(f32 *)&o->pad210[0] = o->unk200;
+        o->unk214 = o->unk204;
+        o->unk218 = o->unk208;
+        o->unk21C = o->unk20C;
         func_088D5C74(o, 0x730, 0, 0);
         o->unk1D5 += 1;
         break;

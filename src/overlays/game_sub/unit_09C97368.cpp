@@ -9,6 +9,8 @@
  * the local initialised PMF (compiled as @N; only its name differs).
  * C is a placeholder class; structure and member names are hypotheses.
  */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef unsigned char u8;
 
@@ -42,7 +44,7 @@ typedef struct Obj {
 extern "C" {
 
 extern s32 D_089CBFFC;
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern s32 func_0884CBD8(s32, s32, char *, char *, s32);
 
 void func_09C97368_game_sub(Obj *o) {
@@ -51,7 +53,7 @@ void func_09C97368_game_sub(Obj *o) {
     PMF pm = &C::v6;
 
     if ((u8)(o->pm == pm) == 1) {
-        if ((u8)func_08865BAC(o->p0C) == 1) {
+        if ((u8)func_08865BAC((UnkObj_A *)o->p0C) == 1) {
             for (i = 0; i < 5; i++) {
                 e = o->ent[i];
                 if (e != 0 && (s32)((e->flags & 4) != 0) == 0) {

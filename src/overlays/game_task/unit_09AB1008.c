@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AB1008_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AB1008_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -9,7 +10,7 @@ typedef int s32;
 typedef unsigned char u8;
 
 extern s32 D_089CBFFC;
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern s32 func_0884CBD8(s32, s32, char *, char *, s32);
 
 void func_09AB1008_game_task(char *self) {
@@ -18,7 +19,7 @@ void func_09AB1008_game_task(char *self) {
     if ((s32)((*(s32 *)(owner + 4) & 4) != 0) != 0) {
         return;
     }
-    if ((u8)func_08865BAC(owner) == 1) {
+    if ((u8)func_08865BAC((UnkObj_A *)owner) == 1) {
         char *p = *(char **)(self + 0x44);
         func_0884CBD8(D_089CBFFC, 7, p, p + 0x10, 0);
     }

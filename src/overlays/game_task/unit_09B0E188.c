@@ -1,12 +1,13 @@
 /* func_09B0E188_game_task (game_task.ovl, ULES01213) */
+#include "unk_objects.h"
 
 typedef signed int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-extern void func_09AC8690_game_task(char *arg0, s32 arg1, s32 arg2, u8 arg3);
-extern void func_09AD9860_game_task(char *s, f32 a, f32 b, u16 flags);
+extern void func_09AC8690_game_task(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
+extern void func_09AD9860_game_task(UnkObj_A *s, f32 a, f32 b, u16 flags);
 
 void func_09B0E188_game_task(char *arg0, s32 arg1, u8 arg2) {
     arg0[0x280] = 0;
@@ -17,8 +18,8 @@ void func_09B0E188_game_task(char *arg0, s32 arg1, u8 arg2) {
         }
         break;
     case 1:
-        func_09AD9860_game_task(arg0, 1000.0f, 300.0f, 2);
+        func_09AD9860_game_task((UnkObj_A *)arg0, 1000.0f, 300.0f, 2);
         break;
     }
-    func_09AC8690_game_task(arg0, 1, arg1, arg2);
+    func_09AC8690_game_task((UnkObj_A *)arg0, 1, arg1, arg2);
 }

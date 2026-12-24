@@ -14,7 +14,7 @@ void func_09ABEEE0_lobby_task(UnkObj_A *o) {
     case 0:
         *(s8 *)((char *)o + 0x4EA) = 1;
         ++o->unk1D5;
-        func_09ABD0A0_lobby_task(o, 0x294, 0x14, 0);
+        func_09ABD0A0_lobby_task((UnkObj_A *)o, 0x294, 0x14, 0);
         break;
     case 1:
         break;

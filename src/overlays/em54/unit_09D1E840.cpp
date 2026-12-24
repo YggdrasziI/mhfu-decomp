@@ -3,6 +3,7 @@
  * Per-frame step of an effect object: a state byte at +0x100 and a timer at
  * +0xC2. Names are hypotheses read from the code.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -69,8 +70,8 @@ extern f32 D_09D376B0_em54;
 extern s32 __ptmf_test(f32 *);
 extern f32 func_088526B4(Unk089CC438 *);
 extern f32 func_088526F8(Unk089CC438 *);
-extern s32 func_08866284(char *);
-extern void func_09ACB3E0(char *, s32, s32, s32, s32, Vec *, s32);
+extern s32 func_08866284(UnkObj_A *);
+extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 extern void func_09D1E0D8_em54(Obj *, Obj *, Vec *, u8);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -129,8 +130,8 @@ void func_09D1E840_em54(Obj *o) {
             if (sub->b3 == 0) {
                 if (o->h18 == cur_id((char *)D_089CC438)) {
                     owner = o->owner;
-                    func_09ACB3E0(owner, 0x24, D_089AA1C8[*(u8 *)(owner + 0x1E8)],
-                                  func_08866284(owner), 0, &o->pos, 0xE);
+                    func_09ACB3E0((UnkObj_A *)owner, 0x24, D_089AA1C8[*(u8 *)(owner + 0x1E8)],
+                                  func_08866284((UnkObj_A *)owner), 0, &o->pos, 0xE);
                 }
                 sub->b3++;
             }

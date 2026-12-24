@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 
 /* func_08865044: VFPU asm blocks (notes/COMPILER.md, "VFPU in asm blocks"). */
 
@@ -13,7 +14,7 @@ typedef struct {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern s32 func_08865F68(char *arg0, s32 arg1);
+extern s32 func_08865F68(UnkObj_A *arg0, s32 arg1);
 
 static inline void xform3(float *mtx, float *src, Vec *dst) {
     asm {
@@ -134,7 +135,7 @@ void func_08865044(char *arg0, float *dst, s32 arg2, float *vec, float *rot, flo
     f32 sx, sy, sz;
     f32 rx, ry, rz;
 
-    m = (float *)func_08865F68(arg0, (u8)arg2);
+    m = (float *)func_08865F68((UnkObj_A *)arg0, (u8)arg2);
     p.x = m[12];
     p.y = m[13];
     p.z = m[14];

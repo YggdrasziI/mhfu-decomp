@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B5D3D8_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B5D3D8_game_task (game_task.ovl, ULES01213)
  *
@@ -110,7 +111,7 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-void func_09B5D3D8_game_task(char *o) {
+void func_09B5D3D8_game_task(UnkObj_A *o) {
     Vec a = {0.0f, 4.0f, -9.0f, 0.0f};
     Vec b = {0.0f, -0.75f, 0.28f, 0.0f};
     Mtx m;
@@ -119,14 +120,14 @@ void func_09B5D3D8_game_task(char *o) {
 
     ang.z = 0;
     ang.x = 0;
-    ang.y = *(u16 *)(o + 0x360) + 0x8000;
+    ang.y = o->unk360 + 0x8000;
     fv.x = a2r(ang.x);
     fv.y = a2r(ang.y);
     fv.z = a2r(ang.z);
     fv.w = 0.0f;
     mtx_identity(&m);
     mtx_euler(&m, fv.x, fv.y, fv.z);
-    vec_xform(&a, &m, (Vec *)(o + 0x240));
-    vec_copy(&b, (Vec *)(o + 0x250));
-    *(u8 *)(o + 0x280) = 2;
+    vec_xform(&a, &m, (Vec *)((char *)o + 0x240));
+    vec_copy(&b, (Vec *)((char *)o + 0x250));
+    o->unk280 = 2;
 }

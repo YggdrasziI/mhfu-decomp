@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B02D98_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B02D98_game_task: stores 5 at +0x2BA, then a two-step state on the
  * byte at +0x1D5 (names and structures are hypotheses). State 0 advances,
@@ -49,7 +50,7 @@ struct Obj {
 };
 
 extern "C" {
-extern void func_09AC5228_game_task(char *, s32, s32, s32);
+extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 }
 
 #define UH(o, k) (*(u16 *)((o) + (k)))
@@ -68,7 +69,7 @@ extern "C" void func_09B02D98_game_task(char *o)
     case 0:
         B(o, 0x1D5)++;
         if (UH(o, 0x324) != 0x425) {
-            func_09AC5228_game_task(o, 0x3D, 0, 0);
+            func_09AC5228_game_task((UnkObj_A *)o, 0x3D, 0, 0);
         }
         B(o, 0x523) = 1;
         break;

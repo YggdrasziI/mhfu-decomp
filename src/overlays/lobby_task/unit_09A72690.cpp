@@ -1,6 +1,7 @@
 /* unit_09A72690: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A72690_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* Scene step: prepares the result scene and picks the next step (+0x2C) from func_09C1D620. */
@@ -25,7 +26,7 @@ extern char *D_08A62D8C;
 extern s32 D_09A4F0C4;
 extern char *D_09CFB898;
 
-extern void func_08813560(char *, s8, s32, s8);
+extern void func_08813560(char *, s8, UnkObj_A *, s8);
 extern void func_08813DAC(char *);
 extern void func_0884D7C8(char *, s16, s32);
 extern void func_08885494(char *, s32, s32, s32, s32);

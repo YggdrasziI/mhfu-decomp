@@ -22,7 +22,7 @@ void func_09D1DC90_em55(UnkObj_A *p) {
         break;
     case 1:
         if (--p->unk414 <= 0) {
-            func_09D1B0F0_em55(p);
+            func_09D1B0F0_em55((UnkObj_A *)p);
         }
         break;
     }

@@ -21,7 +21,7 @@ void func_09B35210_game_task(UnkObj_A *p) {
     case 0:
         (p->unk1D5)++;
         p->unk280 = 0;
-        *(u8 *)((char *)p + 0x5F7) = 0;
+        p->pad5F6[1] = 0;
         func_09AC5228_game_task(p, 0x59, 0, 0);
         break;
     case 1:

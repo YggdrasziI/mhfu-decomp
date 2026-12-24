@@ -21,9 +21,9 @@ void func_09B03110_game_task(UnkObj_A *self) {
         func_09AD8638_game_task(self);
         self->unk4B0 = 1.0f;
         func_09AC5228_game_task(self, 1, 0, 0);
-        *(s32 *)((char *)self + 0x200) = 0x468AF900; /* 17788.5f */
-        *(s32 *)((char *)self + 0x204) = 0;
-        *(s32 *)((char *)self + 0x208) = 0x4688789A; /* 17468.3f */
+        *(s32 *)&self->unk200 = 0x468AF900; /* 17788.5f */
+        *(s32 *)&self->unk204 = 0;
+        *(s32 *)&self->unk208 = 0x4688789A; /* 17468.3f */
         self->unk1F4 = 0x63FF;
         break;
     case 1:

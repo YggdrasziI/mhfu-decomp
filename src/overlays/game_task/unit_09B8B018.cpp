@@ -1,6 +1,7 @@
 /* unit_09B8B018: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B8B018_game_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -94,7 +95,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern void func_09B8B160_game_task(Obj *);
 extern void func_09C59338(s16, u8, u8, Vec *, f32);
-extern void func_09C6F590(char *, Vec *, s32, f32);
+extern void func_09C6F590(UnkObj_A *, Vec *, s32, f32);
 
 static inline u16 cur_id(char *g) {
     return *(u16 *)(g + 0x6AF0E);
@@ -120,7 +121,7 @@ void func_09B8B018_game_task(Obj *o) {
             func_09B8B160_game_task(o);
             func_09C59338(0, 0xB, 0, &o->pos, 2.0f);
             func_09C59338(0, 0xB, 1, &o->pos, 2.0f);
-            func_09C6F590(o->owner, &o->pos, 0x22, 16.0f);
+            func_09C6F590((UnkObj_A *)o->owner, &o->pos, 0x22, 16.0f);
         }
         o->b1D = 0;
         o->v8();

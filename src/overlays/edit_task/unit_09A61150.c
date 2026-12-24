@@ -1,7 +1,7 @@
 /* unit_09A61150: module edit_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A61150_edit_task.
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -21,7 +21,7 @@ typedef struct Scene {
 extern char *D_089CBBE4;
 extern void func_08815D64(char *, Vec *, Vec *, f32);
 extern void func_088158D8(char *, Vec *, Vec *, f32);
-extern void func_08865F24(char *, Vec *, s16);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -40,7 +40,7 @@ void func_09A61150_edit_task(Scene *s, char *obj, s16 mode, s16 kind) {
         s->eye.z += 300.0f;
         break;
     case 1:
-        func_08865F24(obj, &s->at, 20);
+        func_08865F24((UnkObj_A *)obj, &s->at, 20);
         s->at.x -= 30.0f;
         vec_copy(&s->at, &s->eye);
         s->eye.y += 15.0f;

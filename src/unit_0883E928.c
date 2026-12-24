@@ -7,6 +7,7 @@
  * func_08823AE4 takes (p, p[0x58D]): its second argument stays in a1
  * from the compare (the callee masks a1 with 0xFF).
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -29,8 +30,8 @@ extern void func_0881C098(char *, char *, u16, u8);
 extern s16 func_08826734(char *, s32);
 extern void func_0881C520(char *, u16, u16);
 extern s32 func_088D839C(char *, s16);
-extern s32 func_088D72A4(char *, u16, s16, u8);
-extern void func_088D8900(char *);
+extern s32 func_088D72A4(UnkObj_A *, u16, s16, u8);
+extern void func_088D8900(UnkObj_A *);
 extern void func_09A7B178(s32, s32);
 extern u16 func_08853ABC(Unk089CC438 *, u16, u16, u16);
 
@@ -154,9 +155,9 @@ s32 func_0883E928(u8 *p, u16 pad) {
         if (pad & 0x4000) {
             if (p[0x537] == 0) {
                 func_088D839C(*(char **)(p + 0x530), p[0x586]);
-                func_088D72A4(*(char **)(p + 0x530), *(u16 *)(p + 0x590), *(s8 *)(p + 0x593), 0);
+                func_088D72A4((UnkObj_A *)*(char **)(p + 0x530), *(u16 *)(p + 0x590), *(s8 *)(p + 0x593), 0);
                 if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 1) {
-                    func_088D8900(*(char **)(p + 0x530));
+                    func_088D8900((UnkObj_A *)*(char **)(p + 0x530));
                 }
                 p[0x52F] = 6;
                 func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);

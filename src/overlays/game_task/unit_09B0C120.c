@@ -2,17 +2,18 @@
  *
  * Bounds (hypothesis): one function, func_09B0C120_game_task.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-extern void func_09AC5228_game_task(char *, s32, s32, s32);
+extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern u8 func_08864408(float, char *, s32);
 extern void func_09B0C520_game_task(char *, u8);
 extern u8 func_09B0C5B0_game_task(char *);
-extern void func_09B0DDC8_game_task(char *);
+extern void func_09B0DDC8_game_task(UnkObj_A *);
 
 static inline s32 is_busy(char *o)
 {
@@ -27,7 +28,7 @@ void func_09B0C120_game_task(char *o, s32 arg1)
     case 0:
         (*(u8 *)(o + 0x1D5))++;
         *(s32 *)(o + 0x410) &= ~2;
-        func_09AC5228_game_task(o, 3, 0, 0);
+        func_09AC5228_game_task((UnkObj_A *)o, 3, 0, 0);
         func_09B0C520_game_task(o, 2);
         break;
     case 1:
@@ -39,12 +40,12 @@ void func_09B0C120_game_task(char *o, s32 arg1)
             (*(u8 *)(o + 0x1D5))++;
             *(u8 *)(o + 0x280) = 0;
             *(f32 *)(o + 0x204) = *(f32 *)(o + 0x2CC);
-            func_09AC5228_game_task(o, 5, 0, 0);
+            func_09AC5228_game_task((UnkObj_A *)o, 5, 0, 0);
         }
         break;
     case 2:
         if (is_busy(o)) break;
-        func_09B0DDC8_game_task(o);
+        func_09B0DDC8_game_task((UnkObj_A *)o);
         break;
     }
 }

@@ -23,8 +23,8 @@ extern void func_09AC8DE0_game_task(UnkObj_A *, s32 *);
 extern s32 func_09AD9B50_game_task(UnkObj_A *, u16, u8);
 extern void func_09B0DDC8_game_task(UnkObj_A *);
 
-static inline u8 is_flag(char *o) {
-    return (*(u16 *)(o + 0xBC) & 1) != 0;
+static inline u8 is_flag(UnkObj_A *o) {
+    return (o->unkBC & 1) != 0;
 }
 
 void func_09B09158_game_task(UnkObj_A *o, s32 *q) {
@@ -67,9 +67,9 @@ void func_09B09158_game_task(UnkObj_A *o, s32 *q) {
             q[0xD] = o->unk1F4;
             q[0xE] = 0;
             done = 1;
-            if (*(u32 *)((char *)o + 0x278) & 0xF000000F) {
+            if (o->unk278 & 0xF000000F) {
                 *(f32 *)&q[2] = o->unk248;
-                *(s32 *)((char *)o + 0x248) = 0;
+                *(s32 *)&o->unk248 = 0;
             }
             func_09AC8DE0_game_task(o, q + 0xC);
             if (*(f32 *)&q[2] != 0.0f) {
@@ -78,7 +78,7 @@ void func_09B09158_game_task(UnkObj_A *o, s32 *q) {
             }
             if (o->unk248 < 10.0f) {
                 o->unk248 = 10.0f;
-                *(s32 *)((char *)o + 0x258) = 0;
+                *(s32 *)&o->unk258 = 0;
             }
         }
         if (o->unk637 != 0 && o->unk280 == 2) {
@@ -92,7 +92,7 @@ void func_09B09158_game_task(UnkObj_A *o, s32 *q) {
         }
         break;
     case 2:
-        if (!is_flag((char *)o)) {
+        if (!is_flag(o)) {
             func_09B0DDC8_game_task(o);
         }
         break;

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CB0A00_game_sub.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_09CB0A00_game_sub (game_sub.ovl, ULES01213)
@@ -84,8 +85,8 @@ extern "C" {
 extern char *D_09D19760_game_sub;
 extern Unk089CC438 *D_089CC438;
 
-extern void func_08865F24(char *, Vec *, s16);
-extern char *func_08865F68(char *, s32);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
+extern char *func_08865F68(UnkObj_A *, s32);
 extern f32 func_088526B4(Unk089CC438 *);
 extern f32 func_088526F8(Unk089CC438 *);
 extern char *func_09C336F0_game_sub(char *p, u8 count, u8 val, u8 mode);
@@ -117,8 +118,8 @@ void func_09CB0A00_game_sub(Obj *o) {
     o->h3A = *(s32 *)(o->owner + 0x1F4);
     o->b60 = 0;
     e = o->ent;
-    func_08865F24(o->owner, &v, 1);
-    o->w134 = func_08865F68(o->owner, 1);
+    func_08865F24((UnkObj_A *)o->owner, &v, 1);
+    o->w134 = func_08865F68((UnkObj_A *)o->owner, 1);
     switch (o->kind) {
     case 0:
         o->f64 = 1.0f;

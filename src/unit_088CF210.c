@@ -5,7 +5,7 @@
  *
  * Optimized for speed: the loop test is duplicated before the loop.
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -20,7 +20,7 @@ typedef struct Hdr {
 extern void func_088CF2C8(char *, u8, u8);
 extern void func_088D08D4(char *, u8, s32, u8);
 
-void func_088CF210(char *arg0, u8 arg1) {
+void func_088CF210(UnkObj_A *arg0, u8 arg1) {
     u8 flag;
     Hdr **p;
     s32 i;
@@ -34,9 +34,9 @@ void func_088CF210(char *arg0, u8 arg1) {
         flag |= 2;
         break;
     }
-    func_088CF2C8(arg0, arg1, flag);
-    p = (Hdr **)(arg0 + 0xF60);
+    func_088CF2C8((char *)arg0, arg1, flag);
+    p = (Hdr **)((char *)arg0 + 0xF60);
     for (i = 0; i < (*p)->unk1C; i++) {
-        func_088D08D4(arg0, arg1, i, flag);
+        func_088D08D4((char *)arg0, arg1, i, flag);
     }
 }

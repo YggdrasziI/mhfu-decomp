@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AA83D8_game_task.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -21,15 +22,15 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-extern s32 func_08865C88(char *, s32);
-extern void func_09A67778_game_task(char *, u16, s32, s32);
+extern s32 func_08865C88(UnkObj_A *, s32);
+extern void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
 extern void func_09BAACB0_game_task(char *, s32);
 extern void func_09BA6530_game_task(char *, s32);
 extern void func_09BB0778_game_task(char *, s32);
 extern void func_09BADF78_game_task(char *);
 extern void func_09BB6A20_game_task(char *);
 extern void func_09BA4050_game_task(char *);
-extern s32 func_09AA5EB0_game_task(char *);
+extern s32 func_09AA5EB0_game_task(UnkObj_A *);
 extern void func_09A8B478_game_task(char *);
 
 #define W(p, o) (*(s32 *)((p) + (o)))
@@ -51,7 +52,7 @@ void func_09AA83D8_game_task(char *p, s32 arg1) {
             done = 0;
             break;
         case 2:
-            if (func_08865C88(p, 0x2001600) != 0) {
+            if (func_08865C88((UnkObj_A *)p, 0x2001600) != 0) {
                 return;
             }
             break;
@@ -76,12 +77,12 @@ void func_09AA83D8_game_task(char *p, s32 arg1) {
     if (arg1 == 0) {
         switch (B(p, 0x1E8)) {
         case 0:
-            func_09A67778_game_task(p, 2, 3, 0);
+            func_09A67778_game_task((UnkObj_A *)p, 2, 3, 0);
             break;
         case 3:
         case 4:
         case 9:
-            func_09A67778_game_task(p, 2, 0x17, 0);
+            func_09A67778_game_task((UnkObj_A *)p, 2, 0x17, 0);
             break;
         case 6:
             if (TST(p, 0x410, 0x10) == 0) {
@@ -115,7 +116,7 @@ void func_09AA83D8_game_task(char *p, s32 arg1) {
         case 3:
         case 4:
         case 9:
-            func_09A67778_game_task(p, 2, 3, 0);
+            func_09A67778_game_task((UnkObj_A *)p, 2, 3, 0);
             break;
         case 2:
             func_09BA6530_game_task(p, 0);
@@ -135,7 +136,7 @@ void func_09AA83D8_game_task(char *p, s32 arg1) {
             break;
         }
     }
-    if ((u8)done == 0 && func_09AA5EB0_game_task(p)) {
+    if ((u8)done == 0 && func_09AA5EB0_game_task((UnkObj_A *)p)) {
         func_09A8B478_game_task(p);
     }
 }

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_objects.h"
 
 typedef unsigned short u16;
 typedef int s32;
@@ -9,6 +10,6 @@ typedef int s32;
 u16 func_088147C8(s32);
 extern s32 D_089CBBE4;
 
-s32 func_088D71F0(char *arg0) {
-    return (*(u16 *)(arg0 + 0x49C) + (func_088147C8(D_089CBBE4) & 0xFFFF)) & 0xFFFF;
+s32 func_088D71F0(UnkObj_A *arg0) {
+    return (*(u16 *)&arg0->pad49C[0] + (func_088147C8(D_089CBBE4) & 0xFFFF)) & 0xFFFF;
 }

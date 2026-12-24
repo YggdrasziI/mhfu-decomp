@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_088476F4 (ULES01213), C++: bool inline helpers keep the sltu/xor flag tests. */
@@ -25,7 +26,7 @@ extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern int func_088966C0(char *, u16);
 extern s32 func_088568AC(Unk089CC438 *, s32);
 extern s32 func_08856920(Unk089CC438 *arg0, s32 arg1);
-extern s32 func_088D722C(char *arg0);
+extern s32 func_088D722C(UnkObj_A *arg0);
 extern void func_08847B74(char *, char *);
 }
 
@@ -128,7 +129,7 @@ void func_088476F4(char *arg0, char *arg1) {
             return;
         }
         if (func_088568AC(g, g->unk390[c].unk0) == 0) {
-            if ((u8)func_088D722C(arg1) == 0) {
+            if ((u8)func_088D722C((UnkObj_A *)arg1) == 0) {
                 return;
             }
             func_08883988(D_08A62D8C, 0, 0x19, 0, 0, 0, 0, 0, 0);

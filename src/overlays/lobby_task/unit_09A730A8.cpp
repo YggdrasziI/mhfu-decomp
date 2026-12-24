@@ -1,6 +1,7 @@
 /* unit_09A730A8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A730A8_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* Scene state machine step (state at +0x1C, timer at +0x28), then the per-frame updates; sets the next step at +0x2C. */
@@ -30,7 +31,7 @@ extern char *D_09B22D70_lobby_task;
 extern char *D_09B23A98_lobby_task;
 
 extern void func_08812BD0(char *);
-extern void func_08813560(char *, s8, s32, s8);
+extern void func_08813560(char *, s8, UnkObj_A *, s8);
 extern void func_08813DAC(char *);
 extern void func_0884D790(char *, s16, s32);
 extern void func_0884FAC4(char *, s32);

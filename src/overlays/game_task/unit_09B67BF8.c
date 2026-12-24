@@ -1,6 +1,7 @@
 /* unit_09B67BF8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B67BF8_game_task.
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 
 typedef int s32;
@@ -12,8 +13,8 @@ typedef float f32;
 typedef struct { s32 flags; char pad04[0x18]; } Rec1C;
 
 extern Rec1C D_08960BB4[];
-extern u8 func_088D6A1C(char *, u8);
-extern u8 func_088D6A54(char *, u8);
+extern u8 func_088D6A1C(UnkObj_A *, u8);
+extern u8 func_088D6A54(UnkObj_A *, u8);
 extern void func_09B67F60_game_task(Unk09C18FD0_502C *, char *, u16 *, u8 *);
 
 void func_09B67BF8_game_task(Unk09C18FD0_502C *o, u8 kind, u8 on) {
@@ -84,10 +85,10 @@ void func_09B67BF8_game_task(Unk09C18FD0_502C *o, u8 kind, u8 on) {
             } else if (flags & 0x80) {
                 scale *= 1.5f;
             }
-            if (func_088D6A1C(o->unk10, 0x43) == 1) {
+            if (func_088D6A1C((UnkObj_A *)o->unk10, 0x43) == 1) {
                 scale *= 1.125f;
             }
-            if (func_088D6A54(o->unk10, 9) == 1) {
+            if (func_088D6A54((UnkObj_A *)o->unk10, 9) == 1) {
                 scale *= 1.125f;
             }
             v = (f32)(u32)o->unk2A * scale;

@@ -15,8 +15,8 @@ extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern s32 func_09AD9B50_game_task(UnkObj_A *, u16, u8);
 extern void func_09B0FF10_game_task(UnkObj_A *);
 
-static inline u8 test_bit(char *p) {
-    return (*(u16 *)(p + 0xBC) & 1) != 0;
+static inline u8 test_bit(UnkObj_A *p) {
+    return (p->unkBC & 1) != 0;
 }
 
 void func_09B10598_game_task(UnkObj_A *arg0) {
@@ -36,7 +36,7 @@ void func_09B10598_game_task(UnkObj_A *arg0) {
         break;
     case 2:
         func_09AD9B50_game_task(arg0, 0x71C, 0);
-        if (!test_bit((char *)arg0)) {
+        if (!test_bit(arg0)) {
             func_08865A9C(arg0, 0x20000);
             arg0->unk1D5 += 1;
             func_09B0FF10_game_task(arg0);

@@ -1,6 +1,7 @@
 /* unit_09B6AFE8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B6AFE8_game_task.
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 #pragma optimize_for_size off
 
@@ -36,9 +37,9 @@ extern Ent D_09BFE048_game_task[];
 extern Ent D_09BFE060_game_task[];
 extern Ent D_09BFE078_game_task[];
 extern s32 func_09B67638_game_task(Unk09C18FD0_502C *, s32);
-extern void func_09B674C0_game_task(Unk09C18FD0_502C *, char *, s32, char *);
-extern u8 func_088D6A1C(char *, u8);
-extern u8 func_088D6A54(char *, u8);
+extern void func_09B674C0_game_task(Unk09C18FD0_502C *, UnkObj_A *, s32, char *);
+extern u8 func_088D6A1C(UnkObj_A *, u8);
+extern u8 func_088D6A54(UnkObj_A *, u8);
 
 static inline void rotate(Vec *v, Vec *dst, Mtx *m) {
     asm {
@@ -94,7 +95,7 @@ void func_09B6AFE8_game_task(char *o) {
         func_09B67638_game_task((Unk09C18FD0_502C *)o, 0);
         break;
     }
-    func_09B674C0_game_task((Unk09C18FD0_502C *)o, *(char **)(o + 0x10), D_09BFDEF0_game_task[*(u8 *)(o + 0xD)], D_09BFDEE8_game_task);
+    func_09B674C0_game_task((Unk09C18FD0_502C *)o, (UnkObj_A *)*(char **)(o + 0x10), D_09BFDEF0_game_task[*(u8 *)(o + 0xD)], D_09BFDEE8_game_task);
     *(s32 *)(o + 0x34) = D_09BFDD88_game_task[*(u8 *)(o + 0x26)];
     *(s32 *)(o + 0x38) = 0;
     *(u16 *)(o + 0x18) = *(u16 *)(owner + 0x29A);
@@ -124,15 +125,15 @@ void func_09B6AFE8_game_task(char *o) {
     v.z = t[*(u8 *)(o + 0x8B)].a;
     v.w = 0.0f;
     *(u8 *)(o + 0x8A) = 0;
-    if (func_088D6A1C(owner, 0x2E) == 1) {
+    if (func_088D6A1C((UnkObj_A *)owner, 0x2E) == 1) {
         v.z *= 1.5f;
         *(u8 *)(o + 0x8A) |= 2;
     }
-    if (func_088D6A1C(owner, 0x43) == 1) {
+    if (func_088D6A1C((UnkObj_A *)owner, 0x43) == 1) {
         *(u8 *)(o + 0x8A) |= 4;
         grow(o);
     }
-    if (func_088D6A54(owner, 9) == 1) {
+    if (func_088D6A54((UnkObj_A *)owner, 9) == 1) {
         *(u8 *)(o + 0x8A) |= 4;
         grow(o);
     }
@@ -142,7 +143,7 @@ void func_09B6AFE8_game_task(char *o) {
     *(f32 *)(o + 0xA8) = 2.0f * r.z;
     *(f32 *)(o + 0xB0) = 0.0f;
     *(f32 *)(o + 0xB8) = 0.0f;
-    if (func_088D6A54(owner, 0x19)) {
+    if (func_088D6A54((UnkObj_A *)owner, 0x19)) {
         *(u8 *)(o + 0x1E) <<= 1;
     }
     *(u8 *)(o + 0x8B) = 0;

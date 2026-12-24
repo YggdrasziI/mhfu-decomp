@@ -74,10 +74,10 @@ void func_09D28630_em82(UnkObj_A *self) {
         self->unk5D8 = 6924.0f;
         self->unk1F0 = 0;
         self->unk1F4 =
-            func_09AC8AF0(self, (Vec *)&self->unk200, (Vec *)&self->unk5D0);
+            func_09AC8AF0((UnkObj_A *)self, (Vec *)&self->unk200, (Vec *)&self->unk5D0);
         self->unk1F8 = 0;
-        func_09AC5228(self, 1, 0, 0);
-        func_08865E40(self);
+        func_09AC5228((UnkObj_A *)self, 1, 0, 0);
+        func_08865E40((UnkObj_A *)self);
         self->unk414 = 150;
         break;
     case 1:
@@ -85,9 +85,9 @@ void func_09D28630_em82(UnkObj_A *self) {
             self->unk1D5++;
             self->unk1F0 = 0;
             self->unk1F4 =
-                func_09AC8AF0(self, (Vec *)&self->unk200, (Vec *)&self->unk5D0);
+                func_09AC8AF0((UnkObj_A *)self, (Vec *)&self->unk200, (Vec *)&self->unk5D0);
             self->unk1F8 = 0;
-            func_09AC5228(self, 3, 0, 0);
+            func_09AC5228((UnkObj_A *)self, 3, 0, 0);
             self->unk414 = 180;
         }
         break;
@@ -100,7 +100,7 @@ void func_09D28630_em82(UnkObj_A *self) {
                 self->unk5D0 = 8847.0f;
                 self->unk5D4 = 0.0f;
                 self->unk5D8 = 12034.0f;
-                func_09AC5228(self, 0x68, 0, 0);
+                func_09AC5228((UnkObj_A *)self, 0x68, 0, 0);
                 break;
             case 3:
                 self->unk200 = 12337.0f;
@@ -114,7 +114,7 @@ void func_09D28630_em82(UnkObj_A *self) {
             self->unk1D5++;
             self->unk1F0 = 0;
             self->unk1F4 =
-                func_09AC8AF0(self, (Vec *)&self->unk200, (Vec *)&self->unk5D0);
+                func_09AC8AF0((UnkObj_A *)self, (Vec *)&self->unk200, (Vec *)&self->unk5D0);
             self->unk1F8 = 0;
             self->unk414 = 300;
         }
@@ -127,7 +127,7 @@ void func_09D28630_em82(UnkObj_A *self) {
             self->unk5D0 = 8530.0f;
             self->unk5D4 = 0.0f;
             self->unk5D8 = 12074.0f;
-            func_09AC5228(self, 0x65, 0, 0);
+            func_09AC5228((UnkObj_A *)self, 0x65, 0, 0);
         }
         break;
     }
@@ -136,9 +136,9 @@ void func_09D28630_em82(UnkObj_A *self) {
             self->unk1D5 = s + 1;
             self->unk1F0 = 0;
             self->unk1F4 =
-                func_09AC8AF0(self, (Vec *)&self->unk200, (Vec *)&self->unk5D0);
+                func_09AC8AF0((UnkObj_A *)self, (Vec *)&self->unk200, (Vec *)&self->unk5D0);
             self->unk1F8 = 0;
-            func_09AC5228(self, 3, 0, 0);
+            func_09AC5228((UnkObj_A *)self, 3, 0, 0);
             self->unk414 = 150;
         }
         break;
@@ -146,7 +146,7 @@ void func_09D28630_em82(UnkObj_A *self) {
         f32 d = dist_xz((Vec *)&self->unk200, (Vec *)&self->unk5D0);
         if (--self->unk414 <= 0 || d <= 200.0f) {
             self->unk1D5++;
-            func_09AC5228(self, 0x33, 0, 0);
+            func_09AC5228((UnkObj_A *)self, 0x33, 0, 0);
             self->unk414 = 300;
         }
         break;
@@ -154,7 +154,7 @@ void func_09D28630_em82(UnkObj_A *self) {
     case 7:
         if (--self->unk414 <= 0) {
             self->unk1D5++;
-            func_09AC5228(self, 1, 0, 0);
+            func_09AC5228((UnkObj_A *)self, 1, 0, 0);
         }
         break;
     case 8:
@@ -162,7 +162,7 @@ void func_09D28630_em82(UnkObj_A *self) {
             self->unk1D5++;
             self->unk4B4 = 0;
             self->unk35E = 0;
-            func_09D1D140_em82(self);
+            func_09D1D140_em82((UnkObj_A *)self);
         }
         break;
     }

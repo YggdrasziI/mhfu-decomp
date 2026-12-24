@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09ABCB40_game_task.
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef signed char s8;
@@ -17,8 +17,8 @@ typedef struct Vec {
 extern u8 *func_09AB7628_game_task(char *, u8 *, s32, s32);
 extern u8 *func_09AB7758_game_task(char *, u8 *);
 extern u8 *func_09AB8938_game_task(char *, u8 *, s32);
-extern void func_09AB9070_game_task(char *, Vec *);
-extern u16 func_09AC8AF0_game_task(char *, Vec *, Vec *);
+extern void func_09AB9070_game_task(UnkObj_A *, Vec *);
+extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
 
 u8 *func_09ABCB40_game_task(char *self, u8 *p) {
     s8 a;
@@ -28,11 +28,11 @@ u8 *func_09ABCB40_game_task(char *self, u8 *p) {
 
     switch (*p++) {
     case 0:
-        func_09AB9070_game_task(self, (Vec *)(self + 0x5D0));
+        func_09AB9070_game_task((UnkObj_A *)self, (Vec *)(self + 0x5D0));
         a = *p++;
         lim = (u16)(s32)(0.5f + 65536.0f * (f32)a / 360.0f);
         hit = 0;
-        d = func_09AC8AF0_game_task(self, (Vec *)(self + 0x200), (Vec *)(self + 0x5D0)) -
+        d = func_09AC8AF0_game_task((UnkObj_A *)self, (Vec *)(self + 0x200), (Vec *)(self + 0x5D0)) -
             *(s32 *)(self + 0x1F4);
         if (d > 0x8000) {
             d = 0x10000 - d;

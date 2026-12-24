@@ -1,6 +1,8 @@
 /* unit_09D1CD28: module em58 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1CD28_em58.
  */
+#include "unk_objects.h"
+
 /* func_09D1CD28_em58: byte state machine at +0x1D5 (states 0 to 2). State 0
  * stores the distance between the vectors at +0x200 and +0x5D0 in +0x76C;
  * state 1 sets the vertical speed at +0x244 from a sine of the timer at
@@ -15,10 +17,10 @@ typedef float f32;
 
 typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 
-extern void func_08865E40(char *);
-extern void func_09AC5228(char *, s32, s32, s32);
-extern void func_09AC8CF8(char *, char *);
-extern void func_09D1B788_em58(char *);
+extern void func_08865E40(UnkObj_A *);
+extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
+extern void func_09AC8CF8(UnkObj_A *, char *);
+extern void func_09D1B788_em58(UnkObj_A *);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr)
 {
@@ -69,15 +71,15 @@ void func_09D1CD28_em58(char *o)
         (*(u8 *)(o + 0x1D5))++;
         *(u32 *)(o + 0x410) &= ~2;
         *(u8 *)(o + 0x280) = 2;
-        func_08865E40(o);
+        func_08865E40((UnkObj_A *)o);
         *(f32 *)(o + 0x76C) = vec_dist((Vec *)(o + 0x200), (Vec *)(o + 0x5D0));
         *(s32 *)(o + 0x414) = 0;
-        func_09AC5228(o, 0x16, 0, 0);
+        func_09AC5228((UnkObj_A *)o, 0x16, 0, 0);
         break;
     case 1:
         *(f32 *)(o + 0x244) = -10.0f + sin_rad(6.2831855f * (360.0f * (f32)(*(s32 *)(o + 0x414) << 10) / 65536.0f / 360.0f));
         (*(s32 *)(o + 0x414))++;
-        func_09AC8CF8(o, sub + 0x10);
+        func_09AC8CF8((UnkObj_A *)o, sub + 0x10);
         if (*(f32 *)(o + 0x2CC) >= *(f32 *)(o + 0x204)) {
             (*(u8 *)(o + 0x1D5))++;
             *(f32 *)(o + 0x204) = *(f32 *)(o + 0x2CC);
@@ -86,7 +88,7 @@ void func_09D1CD28_em58(char *o)
     case 2:
         if (!is_busy(o)) {
             (*(u8 *)(o + 0x1D5))++;
-            func_09D1B788_em58(o);
+            func_09D1B788_em58((UnkObj_A *)o);
         }
         break;
     }

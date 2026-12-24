@@ -55,13 +55,13 @@ void func_09D1C2C8_em55(UnkObj_A *p, s32 mode) {
         } else {
             p->unk414 = 0x96;
         }
-        func_09AC5228(p, 0x2B, 0, 0);
+        func_09AC5228((UnkObj_A *)p, 0x2B, 0, 0);
         break;
     case 1:
         if (--p->unk414 < 0) {
             p->unk1D5 += 1;
             p->unk414 = 1;
-            func_09AC5228(p, 0x2C, 0, 0);
+            func_09AC5228((UnkObj_A *)p, 0x2C, 0, 0);
         }
         break;
     case 2:
@@ -69,34 +69,34 @@ void func_09D1C2C8_em55(UnkObj_A *p, s32 mode) {
             switch (mode) {
             case 0:
                 if (p->unk29A != CONV(0xC, D_09CE5020, D_09CE5238)) {
-                    func_09B658B8(D_09C18FD0, p, 5, 0, 0xE800, 0x8000);
-                    func_09B659B8(D_09C18FD0, p, CONV(0xC, D_09CE5020, D_09CE5238), 0x6000, 0);
+                    func_09B658B8(D_09C18FD0, (UnkObj_A *)p, 5, 0, 0xE800, 0x8000);
+                    func_09B659B8(D_09C18FD0, (UnkObj_A *)p, CONV(0xC, D_09CE5020, D_09CE5238), 0x6000, 0);
                 } else {
-                    func_09B658B8(D_09C18FD0, p, 3, 0, 0xF800, 0x8000);
+                    func_09B658B8(D_09C18FD0, (UnkObj_A *)p, 3, 0, 0xF800, 0x8000);
                 }
-                func_09D20B08_em55(p);
+                func_09D20B08_em55((UnkObj_A *)p);
                 break;
             case 1:
-                func_09B658B8(D_09C18FD0, p, 5, 0, 0xE800, 0x8000);
-                func_09B659B8(D_09C18FD0, p, CONV(0xB1, D_09CE516A, D_09CE5382), 0x6000, 0);
+                func_09B658B8(D_09C18FD0, (UnkObj_A *)p, 5, 0, 0xE800, 0x8000);
+                func_09B659B8(D_09C18FD0, (UnkObj_A *)p, CONV(0xB1, D_09CE516A, D_09CE5382), 0x6000, 0);
                 break;
             case 2:
-                func_09B658B8(D_09C18FD0, p, 5, 0, 0xE800, 0x8000);
-                func_09B659B8(D_09C18FD0, p, CONV(0xB2, D_09CE516C, D_09CE5384), 0x6000, 0);
+                func_09B658B8(D_09C18FD0, (UnkObj_A *)p, 5, 0, 0xE800, 0x8000);
+                func_09B659B8(D_09C18FD0, (UnkObj_A *)p, CONV(0xB2, D_09CE516C, D_09CE5384), 0x6000, 0);
                 break;
             }
         }
         if (!is_busy((char *)p)) {
             if (--p->unk414 <= 0) {
                 p->unk1D5 += 1;
-                func_09AC5228(p, 0x2D, 0, 0);
+                func_09AC5228((UnkObj_A *)p, 0x2D, 0, 0);
             }
         }
         break;
     case 3:
         if (!is_busy((char *)p)) {
             p->unk1D5 += 1;
-            func_09D1B0F0_em55(p);
+            func_09D1B0F0_em55((UnkObj_A *)p);
         }
         break;
     }

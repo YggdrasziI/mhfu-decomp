@@ -10,6 +10,7 @@
  * C++: bool conversion, an inline test of the object id against the global
  * one.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -44,7 +45,7 @@ extern Info D_0899D1A0[];
 
 extern Pair *func_08856884(Unk089CC438 *, s32);
 extern char *func_0885C580(char *, s32);
-extern u8 func_088D6A1C(char *, u8);
+extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern void func_088D81E4(char *);
 extern void func_088D81F0(char *);
 
@@ -71,12 +72,12 @@ void func_088D8000(char *arg0) {
         *(s16 *)(arg0 + 0x646) = func_08856884(D_089CC438, *(u16 *)(arg0 + 0x686))->unk2;
     }
     *(u8 *)(arg0 + 0x67D) = D_089786F8[D_08960BAC[*(u16 *)(arg0 + 0x4EA)].unk0][*(u8 *)(arg0 + 0x55C)];
-    if (func_088D6A1C(arg0, 0xAA) == 1) {
+    if (func_088D6A1C((UnkObj_A *)arg0, 0xAA) == 1) {
         *(u8 *)(arg0 + 0x67D) += 1;
     }
     *(u8 *)(arg0 + 0x67C) = 0;
     if (*(u8 *)(arg0 + 0x1E8) == 0xA) {
-        if (func_088D6A1C(arg0, 0xD9) == 1) {
+        if (func_088D6A1C((UnkObj_A *)arg0, 0xD9) == 1) {
             id = D_089CC438->unk6AEA6[*(u16 *)(arg0 + 0x686)].unk0;
             if (id == 0x80 || id == 0) {
                 func_088D81F0(arg0);

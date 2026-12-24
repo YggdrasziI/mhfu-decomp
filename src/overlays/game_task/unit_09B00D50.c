@@ -31,8 +31,8 @@ void func_09B00D50_game_task(UnkObj_A *p) {
         if (p->unk324 != 0x3F5) {
             func_09AC5228_game_task(p, 13, 0, 0);
         }
-        if (*(u8 *)((char *)p + 0x544) == 1) {
-            *(u16 *)((char *)p + 0x27C) |= 0x80;
+        if (p->unk544 == 1) {
+            *(u16 *)&p->pad27C[0] |= 0x80;
         }
         break;
     case 1:

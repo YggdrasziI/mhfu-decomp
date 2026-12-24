@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C5F120_game_sub.
  */
+#include "unk_objects.h"
 
 /* func_09C5F120_game_sub: transforms a local offset by the rotation of a
  * node matrix of the owner (VFPU code in an asm block) and adds the node
@@ -19,7 +20,7 @@ typedef struct Mtx {
     Vec r[4];
 } __attribute__((aligned(16))) Mtx;
 
-extern Mtx *func_08865F68(void *, s32);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 
 static inline void vec_xform(Vec *src, Mtx *m, Vec *dst) {
     asm {
@@ -37,7 +38,7 @@ void func_09C5F120_game_sub(char *o, Vec *out, Vec *ofs, s32 node) {
     Vec v;
     Mtx *m;
 
-    m = func_08865F68(*(void **)(o + 0xC), node);
+    m = func_08865F68((UnkObj_A *)*(void **)(o + 0xC), node);
     vec_xform(ofs, m, &v);
     out->x = m->r[3].x + v.x;
     out->y = m->r[3].y + v.y;

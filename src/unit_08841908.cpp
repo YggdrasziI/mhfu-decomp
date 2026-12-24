@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 /* func_08841908: C++ for the (bool) casts that keep the sltu flag tests. Speed setting. */
@@ -16,7 +17,7 @@ extern "C" s32 D_09A4F0C4;
 extern "C" s32 D_0893ABAC[];
 
 extern "C" char *func_088DCEBC(s32, s32);
-extern "C" void func_08841AB4(char *, char *, u16, u16);
+extern "C" void func_08841AB4(char *, UnkObj_A *, u16, u16);
 extern "C" void func_08832B98(char *, s32);
 extern "C" void func_08845270(char *, s32, s16, s32, s32);
 
@@ -47,7 +48,7 @@ extern "C" void func_08841908(char *p) {
     lp = list;
     y = 0x38;
     for (i = n; i > 0; i--) {
-        func_08841AB4(p, *lp, 8, y);
+        func_08841AB4(p, (UnkObj_A *)(*lp), 8, y);
         lp++;
         y += 0x14;
     }

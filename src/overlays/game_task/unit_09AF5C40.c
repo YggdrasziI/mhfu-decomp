@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AF5C40_game_task.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned short u16;
@@ -12,10 +13,10 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern void func_09AC5228_game_task(char *, s32, s32, s32);
-extern void func_09AF4288_game_task(char *);
-extern void func_09AF4090_game_task(char *);
-extern u16 func_09AC8AF0_game_task(char *, Vec *, Vec *);
+extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
+extern void func_09AF4288_game_task(UnkObj_A *);
+extern void func_09AF4090_game_task(UnkObj_A *);
+extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
 
 static inline void vec_distp(Vec *b, Vec *a, f32 *pr) {
     asm {
@@ -43,18 +44,18 @@ void func_09AF5C40_game_task(char *p) {
     case 0:
         *(u8 *)(p + 0x1D5) += 1;
         *(s32 *)(p + 0x414) = 100;
-        func_09AC5228_game_task(p, 0x10, 0, 0);
-        *(s32 *)(p + 0x464) = func_09AC8AF0_game_task(p, (Vec *)(p + 0x200), (Vec *)(p + 0x5D0));
+        func_09AC5228_game_task((UnkObj_A *)p, 0x10, 0, 0);
+        *(s32 *)(p + 0x464) = func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)(p + 0x200), (Vec *)(p + 0x5D0));
         break;
     case 1:
         if (vec_dist((Vec *)(p + 0x200), (Vec *)(p + 0x5D0)) < 100.0f ||
             (*(u8 *)(p + 0x3F8) != 0 && *(u8 *)(*(char **)(p + 0x2EC) + 0xC) == 2 &&
              *(u8 *)(*(char **)(p + 0x2E8) + 0x1E9) == 0) ||
             --*(s32 *)(p + 0x414) <= 0) {
-            func_09AF4288_game_task(p);
+            func_09AF4288_game_task((UnkObj_A *)p);
             break;
         }
-        *(s32 *)(p + 0x464) = func_09AC8AF0_game_task(p, (Vec *)(p + 0x200), (Vec *)(p + 0x5D0));
+        *(s32 *)(p + 0x464) = func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)(p + 0x200), (Vec *)(p + 0x5D0));
         *(s32 *)(p + 0x464) = *(u16 *)(p + 0x464);
         diff = (u16)(*(s32 *)(p + 0x464) - *(s32 *)(p + 0x1F4));
         step = 0x800;
@@ -71,7 +72,7 @@ void func_09AF5C40_game_task(char *p) {
         } else {
             *(s32 *)(p + 0x1F4) += step;
         }
-        func_09AF4090_game_task(p);
+        func_09AF4090_game_task((UnkObj_A *)p);
         break;
     }
 }

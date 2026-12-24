@@ -2,6 +2,8 @@
  *
  * Bounds (hypothesis): one function, func_09AC8AF0_game_task.
  */
+#include "unk_objects.h"
+
 /* func_09AC8AF0_game_task (game_task.ovl, ULES01213)
  *
  * Heading (16-bit angle) of the direction from one point to another
@@ -146,7 +148,7 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
     return r;
 }
 
-u16 func_09AC8AF0_game_task(void *self, Vec *p, Vec *q) {
+u16 func_09AC8AF0_game_task(UnkObj_A *self, Vec *p, Vec *q) {
     Vec v;
     f32 qz = q->z;
     f32 pz = p->z;

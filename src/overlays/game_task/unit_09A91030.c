@@ -48,7 +48,7 @@ void func_09A91030_game_task(UnkObj_A *p) {
 
     p->unk2BA = 10;
     p->unk35E = 10;
-    *(u8 *)((char *)p + 0x276) = 10;
+    p->unk276 = 10;
     switch (p->unk1D5) {
     case 0:
         (p->unk1D5)++;
@@ -68,7 +68,7 @@ void func_09A91030_game_task(UnkObj_A *p) {
             if (c != 0) {
                 *(s32 *)((char *)c + 0x7B4) = p->unk1E6;
                 *(s16 *)((char *)c + 0x4AE) = 0xFF;
-                *(char * *)((char *)p + 0x560) = (char *)c;
+                *(char **)&p->pad559[7] = (char *)c;
                 r = c->unk1E8;
             }
         }
@@ -84,12 +84,12 @@ void func_09A91030_game_task(UnkObj_A *p) {
         break;
     case 1:
     default:
-        c = (UnkObj_A *)*(char * *)((char *)p + 0x560);
+        c = (UnkObj_A *)*(char **)&p->pad559[7];
         if (c == 0) {
             func_09A677F8_game_task(p, 0, 4, 0);
             break;
         }
-        func_08865F24(c, (char *)&p->unk200, 0x1D);
+        func_08865F24((UnkObj_A *)c, (char *)&p->unk200, 0x1D);
         if (c->unk324 == 0x3EB) {
             func_09A67778_game_task(p, 4, 1, 2);
         }

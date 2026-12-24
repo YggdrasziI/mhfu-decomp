@@ -1,3 +1,4 @@
+#include "unk_objects.h"
 #pragma optimize_for_size off
 /* unit_09D1EE50: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1EE50_em75.
@@ -70,7 +71,7 @@ extern char D_09D53208_em75[];
 extern char D_09D53220_em75[];
 extern char D_09D53258_em75[];
 
-extern void func_08865F24(char *, Vec *, s16);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern u16 func_088900C4(char *, s32);
 extern s32 func_09CACF28(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
 extern s32 func_09CADA50(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
@@ -159,18 +160,18 @@ void func_09D1EE50_em75(Obj *o) {
     vec_copy(&o->pos, (Vec *)(o->owner + 0x200));
     switch (o->kind) {
     case 0:
-        func_08865F24(o->owner, &pos, 2);
+        func_08865F24((UnkObj_A *)o->owner, &pos, 2);
         pos.y = 5.0f + *(f32 *)(o->owner + 0x2CC);
         func_09CACF28(0x100C, o->w2C, o->w30, 6, 0x5A, &pos, &o->ang, &scl,
                       D_09D53208_em75, D_09D53220_em75, D_09D53258_em75);
     case 1:
-        func_08865F24(o->owner, &o->v70, 2);
+        func_08865F24((UnkObj_A *)o->owner, &o->v70, 2);
         vec_set(&ang, 0.0f, o->ang.y, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&rot, 0.0f, 0.0f, ANG(0.1f * (f32)(func_088900C4(D_08A631A0, 1) % 46)), 0.0f);
         func_09CADA50(0x112D, o->wB0[D_09D52C30_em75[o->kind]], o->wBC[D_09D52C30_em75[o->kind]],
                       D_09D52C38_em75[o->kind], 0xF, &o->v70, &ang, &scl,
                       D_09D52CE0_em75, &rot, D_09D52CB0_em75[o->kind], D_09D52CC0_em75);
-        func_08865F24(o->owner, &o->v90, 2);
+        func_08865F24((UnkObj_A *)o->owner, &o->v90, 2);
         vec_set(&pos, 37.0f, 750.0f, 340.0f, 0.0f);
         vec_rot_y(&pos, o->ang.y);
         vec_add(&pos, &o->v90, &pos);

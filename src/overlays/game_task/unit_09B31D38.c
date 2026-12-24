@@ -2,13 +2,14 @@
  *
  * Bounds (hypothesis): one function, func_09B31D38_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B31D38_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
 typedef unsigned char u8;
 
-u8 func_09B31D38_game_task(char *p) {
-    u8 k = *(u8 *)(p + 0x1E8);
+u8 func_09B31D38_game_task(UnkObj_A *p) {
+    u8 k = p->unk1E8;
 
     if (k == 0x35 || k == 0x59) {
         return 1;

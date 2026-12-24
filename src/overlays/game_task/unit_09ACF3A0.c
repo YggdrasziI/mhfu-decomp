@@ -46,8 +46,8 @@ void func_09ACF3A0_game_task(UnkObj_A *self) {
                     self->unk1F8 = *(u16 *)(p + 0x704);
                     self->unk298 = *(u8 *)(p + 0x71E);
                     self->unk299 = *(u8 *)(p + 0x71F);
-                    *(s16 *)((char *)self + 0x50A) = *(u8 *)(p + 0x6ED);
-                    *(u16 *)((char *)self + 0x50C) = *(u16 *)(p + 0x6F0);
+                    self->unk50A = *(u8 *)(p + 0x6ED);
+                    *(u16 *)&self->pad50C[0] = *(u16 *)(p + 0x6F0);
                     self->unk50E = *(u16 *)(p + 0x6EE);
                     self->unk29A = func_088C77D8(D_09A4F060, *(u8 *)(q + 0x726) & 0xF);
                     self->unk414 = *(s16 *)(p + 0x720);

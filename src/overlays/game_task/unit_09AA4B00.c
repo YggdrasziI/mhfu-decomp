@@ -26,7 +26,7 @@ void func_09AA4B00_game_task(UnkObj_A *p, s32 arg1) {
         }
         if (arg1 == 0) {
             if (func_0884FA5C(D_089CC438, 1) == 0) {
-                *(u8 *)((char *)p + 0x552) = 0x3C;
+                p->unk552 = 0x3C;
             }
         }
         p->unk414 = 0x3C;
@@ -36,7 +36,7 @@ void func_09AA4B00_game_task(UnkObj_A *p, s32 arg1) {
         break;
     case 1:
     default:
-        if (*(u8 *)((char *)p + 0x552) == 0) {
+        if (p->unk552 == 0) {
             func_09A677F8_game_task(p, 0, 2, 0);
         }
         break;

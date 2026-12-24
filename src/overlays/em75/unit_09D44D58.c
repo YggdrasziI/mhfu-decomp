@@ -27,7 +27,7 @@ extern void func_09D36BF0_em75(UnkObj_A *p, s32 frame, s32 arg2, s32 arg3);
 void func_09D44D58_em75(UnkObj_A *p) {
     char *s = p->unk790;
 
-    if (p->unk324 != *(s16 *)((char *)p + 0x792)) {
+    if (p->unk324 != *(s16 *)&p->unk790[2]) {
         *(s16 *)(s + 0x2) = p->unk324;
     }
     if ((u8)func_08865BAC(p) == 1) {

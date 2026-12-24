@@ -1,6 +1,8 @@
 /* unit_09D1A260: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1A260_em75.
  */
+#include "unk_objects.h"
+
 /* func_09D1A260_em75: allocates an object (func_09C2FCB0), initialises it
  * (func_09C56ED8), stores the entity and pushes it at the head of the list at
  * D_09D19760 + 0x19030 (count at +0x19034).
@@ -25,14 +27,14 @@ extern char *D_09D19760;
 extern Obj *func_09C2FCB0(char *);
 extern void func_09C56ED8(Obj *);
 
-void func_09D1A260_em75(char *ent) {
+void func_09D1A260_em75(UnkObj_A *ent) {
     Obj *o;
     char *g;
 
     o = func_09C2FCB0(D_09D19760);
     if (o != 0) {
         func_09C56ED8(o);
-        o->ent = ent;
+        o->ent = (char *)ent;
         g = D_09D19760;
         o->prev = 0;
         o->next = 0;

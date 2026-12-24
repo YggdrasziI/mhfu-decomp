@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09D1E3F8_em17.
  * Same code as func_09B32938_game_task (src/overlays/game_task/unit_09B32938.c) with other symbols and constants.
  */
+#include "unk_objects.h"
+
 /* func_09D1E3F8_em17 (em17.ovl, ULES01213) */
 typedef int s32;
 typedef short s16;
@@ -15,7 +17,7 @@ typedef struct Key {
 
 extern Key *D_09D2D9A8_em17[];
 
-s32 func_09D1E3F8_em17(char *p) {
+s32 func_09D1E3F8_em17(UnkObj_A *p) {
     Key *k;
     char *s;
     f32 t;
@@ -23,8 +25,8 @@ s32 func_09D1E3F8_em17(char *p) {
     s32 i;
     s32 r;
 
-    s = p + 0x790;
-    k = D_09D2D9A8_em17[*(u8 *)(p + 0x7F7)];
+    s = p->unk790;
+    k = D_09D2D9A8_em17[*(u8 *)((char *)p + 0x7F7)];
     r = 0;
     if (k == 0) {
         return r;
@@ -46,18 +48,18 @@ s32 func_09D1E3F8_em17(char *p) {
             }
             if (0.0f == v) {
                 r = 2;
-                if (!(*(f32 *)(p + 0x244) > -50.0f)) {
+                if (!(p->unk244 > -50.0f)) {
                     goto end;
                 }
-                *(f32 *)(p + 0x244) -= 1.0f;
+                p->unk244 -= 1.0f;
                 goto end;
             } else if (v < 0.0f) {
                 *(s16 *)(s + 0x68) = 0;
-                *(f32 *)(p + 0x244) = 0.0f;
+                p->unk244 = 0.0f;
                 r = 2;
                 goto end;
             } else {
-                *(f32 *)(p + 0x244) = (k[i].v - k[i - 1].v) / ((v - k[i - 1].t) / *(f32 *)(p + 0x94));
+                p->unk244 = (k[i].v - k[i - 1].v) / ((v - k[i - 1].t) / p->unk94);
                 i = 0;
             }
         } while (i != 0);

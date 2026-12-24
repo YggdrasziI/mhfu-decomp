@@ -4,6 +4,7 @@
  * Owns two pointer-to-member constants {0, 0x24, 0} in its .data:
  * D_09CE9620_game_sub and D_09CE9630_game_sub.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -80,7 +81,7 @@ extern u16 D_09CE95C8_game_sub[];
 extern s16 D_09CE95E0_game_sub[];
 extern s16 D_09CE95F8_game_sub[];
 extern char *D_09CE9580_game_sub[];
-void func_08865F24(char *arg0, Vec *arg1, s16 arg2);
+void func_08865F24(UnkObj_A *arg0, Vec *arg1, s16 arg2);
 void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
 void func_08852618(Unk089CC438 *arg0, char *k, f32 *out, f32 t);
 
@@ -158,7 +159,7 @@ void func_09C67DE8_game_sub(Obj *obj) {
         if (e->h42 == 1) {
             if (obj->kind == 6) {
                 if ((u8)(((obj->flags & 2) != 0) ^ 1) == 1) {
-                    func_08865F24(obj->owner, &tmp, 2);
+                    func_08865F24((UnkObj_A *)obj->owner, &tmp, 2);
                     e->off.x = tmp.x;
                     e->off.z = tmp.z;
                 } else {

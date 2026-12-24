@@ -99,7 +99,7 @@ void func_09D1BFD0_em40(UnkObj_A *s, u16 a1, u8 a2) {
         *(u8 *)(w + 0x1A) = 1;
         if (s->unk6DB != 0) {
             if ((s32)((*(u32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0 || (u8)a2 != 0) {
-                if (s->unk50A == 1 && *(u16 *)((char *)s + 0x50C) == 0) {
+                if (s->unk50A == 1 && *(u16 *)&s->pad50C[0] == 0) {
                     if (s->unk542 == 0xFF) {
                         func_09AD9508(s);
                         break;
@@ -141,7 +141,7 @@ void func_09D1BFD0_em40(UnkObj_A *s, u16 a1, u8 a2) {
         *(u8 *)(w + 0x1A) = 1;
         if (s->unk6DB != 0) {
             if ((s32)((*(u32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0 || (u8)a2 != 0) {
-                if (s->unk50A == 1 && *(u16 *)((char *)s + 0x50C) == 0) {
+                if (s->unk50A == 1 && *(u16 *)&s->pad50C[0] == 0) {
                     if (s->unk542 == 0xFF) {
                         func_09AD9508(s);
                         break;

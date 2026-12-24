@@ -2,15 +2,16 @@
  *
  * Bounds (hypothesis): one function, func_09AC7668_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AC7668_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
 typedef unsigned short u16;
 typedef float f32;
 
-void func_09AC7668_game_task(char *p) {
-    f32 s = (f32)*(u16 *)(p + 0x274) / 100.0f;
-    *(f32 *)(p + 0x220) = *(f32 *)(p + 0x270) * s;
-    *(f32 *)(p + 0x224) = *(f32 *)(p + 0x270) * s;
-    *(f32 *)(p + 0x228) = *(f32 *)(p + 0x270) * s;
+void func_09AC7668_game_task(UnkObj_A *p) {
+    f32 s = (f32)p->unk274 / 100.0f;
+    p->unk220 = p->unk270 * s;
+    p->unk224 = p->unk270 * s;
+    p->unk228 = p->unk270 * s;
 }

@@ -4,6 +4,8 @@
  * Owns two pointer-to-member constants {0, 0x24, 0} in its .data:
  * D_09CE9AF8_game_sub and D_09CE9B08_game_sub.
  */
+#include "unk_objects.h"
+
 /* func_09C693F8_game_sub, overlay game_sub.ovl (ULES01213)
  * C++: stores a pointer to a VIRTUAL member (constant {0, 0x24, 0}, eighth
  * virtual function) at +0x4C, twice (two 12-byte constants in the unit's
@@ -80,11 +82,11 @@ static inline void vec_copy(Vec *dst, Vec *src) {
 
 extern "C" {
 extern char *D_08A62C7C;
-Ent *func_0886DD3C(char *, char *);
+Ent *func_0886DD3C(char *, UnkObj_A *);
 void func_0886CE10(char *, s32);
 void func_0886CE4C(char *, s32, char *);
 s32 func_0886CDF8(char *, s32);
-char *func_08865F68(char *, s16);
+char *func_08865F68(UnkObj_A *, s16);
 void func_09C69708_game_sub(Obj *);
 s32 func_09C68FE8_game_sub(Obj *);
 void func_09C690A8_game_sub(Obj *, char *);
@@ -96,7 +98,7 @@ void func_09C693F8_game_sub(Obj *p) {
 
     char *o = p->owner;
     p->flags |= 0x10;
-    e = func_0886DD3C(D_08A62C7C, o);
+    e = func_0886DD3C(D_08A62C7C, (UnkObj_A *)o);
     if (e != 0 && p->b67 > e->b4 && e->h2E == 2) {
         p->flags &= ~0x10;
         { PMF pm = &C::v7; if (pm) { p->pm = pm; } }
@@ -122,7 +124,7 @@ void func_09C693F8_game_sub(Obj *p) {
         }
         if (p->h38 > p->h60) {
             if (p->b68 == 0) {
-                m = func_08865F68(p->owner, p->h62);
+                m = func_08865F68((UnkObj_A *)p->owner, p->h62);
                 p->pos.x = *(f32 *)(m + 0x30);
                 p->pos.y = *(f32 *)(m + 0x34);
                 p->pos.z = *(f32 *)(m + 0x38);

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AA95D0_game_task.
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 
@@ -14,15 +15,15 @@ typedef unsigned short u16;
 extern Unk089CC438 *D_089CC438;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 
-extern u8 func_088D6A54(char *, u8);
-extern void func_09B63210_game_task(Unk09C18FD0 *, char *, s32, s32);
-extern void func_09C6BCC8(char *, u8, s32);
+extern u8 func_088D6A54(UnkObj_A *, u8);
+extern void func_09B63210_game_task(Unk09C18FD0 *, UnkObj_A *, s32, s32);
+extern void func_09C6BCC8(UnkObj_A *, u8, s32);
 extern void func_09AA97D8_game_task(char *);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
-extern s32 func_088D72A4(char *, u16, s16, u8);
+extern s32 func_088D72A4(UnkObj_A *, u16, s16, u8);
 
-void func_09AA95D0_game_task(char *p) {
-    switch (*(u16 *)(p + 0x694)) {
+void func_09AA95D0_game_task(UnkObj_A *p) {
+    switch (p->unk694) {
     case 0x50:
         func_09B63210_game_task(D_09C18FD0_game_task, p, 0x16, 0);
         break;
@@ -61,8 +62,8 @@ void func_09AA95D0_game_task(char *p) {
     default:
         return;
     }
-    func_09AA97D8_game_task(p);
+    func_09AA97D8_game_task((char *)p);
     if (func_0884FA5C(D_089CC438, 1) == 0) {
-        func_088D72A4(p, *(u16 *)(p + 0x694), -1, 0);
+        func_088D72A4(p, p->unk694, -1, 0);
     }
 }

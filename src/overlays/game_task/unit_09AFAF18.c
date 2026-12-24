@@ -1,3 +1,4 @@
+#include "unk_objects.h"
 #pragma optimize_for_size off
 /* unit_09AFAF18: overlay game_task.ovl (ULES01213)
  *
@@ -32,11 +33,11 @@ static inline void vec_xform(Mtx *m, Vec *src, Vec *dst) {
 }
 
 extern u8 func_08864348(float, char *, s32);
-extern void func_08865E64(char *);
+extern void func_08865E64(UnkObj_A *);
 extern s32 func_08865DD4(char *, s16);
-extern void func_08865E94(char *);
-extern void func_09AC5228_game_task(char *, s32, s32, s32);
-extern void func_09AC8630_game_task(char *, s32, s32);
+extern void func_08865E94(UnkObj_A *);
+extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
+extern void func_09AC8630_game_task(UnkObj_A *, s32, s32);
 
 #define F(o, T) (*(T *)(p + (o)))
 
@@ -48,7 +49,7 @@ void func_09AFAF18_game_task(char *p) {
     switch (F(0x1D5, u8)) {
     case 0:
         F(0x1D5, u8)++;
-        func_09AC5228_game_task(p, 3, 0, 0);
+        func_09AC5228_game_task((UnkObj_A *)p, 3, 0, 0);
         F(0x280, u8) = 2;
         q[0x26] = 0;
         break;
@@ -63,23 +64,23 @@ void func_09AFAF18_game_task(char *p) {
             F(0x240, f32) = out.x;
             F(0x244, f32) = 6.0f;
             F(0x248, f32) = out.z;
-            func_08865E64(p);
+            func_08865E64((UnkObj_A *)p);
             func_08865DD4(p, 0xC);
         }
         break;
     case 2:
-        func_08865E94(p);
+        func_08865E94((UnkObj_A *)p);
         if (F(0x244, f32) <= 0.0f && F(0x204, f32) <= F(0x2CC, f32)) {
             F(0x1D5, u8)++;
             F(0x280, u8) = 0;
             F(0x204, f32) = F(0x2CC, f32);
-            func_09AC5228_game_task(p, 4, 0, 0);
+            func_09AC5228_game_task((UnkObj_A *)p, 4, 0, 0);
         }
         break;
     case 3:
         if ((s32)((F(0xBC, u16) & 1) != 0) == 0) {
-            func_09AC5228_game_task(p, 1, 6, 0);
-            func_09AC8630_game_task(p, 0, 0);
+            func_09AC5228_game_task((UnkObj_A *)p, 1, 6, 0);
+            func_09AC8630_game_task((UnkObj_A *)p, 0, 0);
         }
         break;
     }

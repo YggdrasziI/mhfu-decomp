@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B63588_game_task.
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 
 /* func_09B63588_game_task: if func_08865BAC accepts arg1, allocates 0xF0
@@ -14,12 +15,12 @@ typedef int s32;
 typedef unsigned char u8;
 
 extern Unk09C18FD0 *D_09C18FD0_game_task;
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern void *func_08859B44(void *, s32, s32);
 extern void *memset(void *, s32, s32);
 extern void *func_09B67158_game_task(s32, void *);
 extern void *func_09D24218(void *);
-extern void func_09D243E0(void *, void *, s32, s32);
+extern void func_09D243E0(void *, UnkObj_A *, s32, s32);
 
 static inline void *func_09B63588_new(void) {
     void *p;
@@ -37,7 +38,7 @@ static inline void *func_09B63588_new(void) {
     return 0;
 }
 
-void func_09B63588_game_task(Unk09C18FD0 *arg0, void *arg1, s32 arg2, s32 arg3) {
+void func_09B63588_game_task(Unk09C18FD0 *arg0, UnkObj_A *arg1, s32 arg2, s32 arg3) {
     void *q;
 
     if ((u8)func_08865BAC(arg1) == 1) {

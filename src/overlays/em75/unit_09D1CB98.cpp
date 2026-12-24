@@ -1,3 +1,4 @@
+#include "unk_objects.h"
 #pragma optimize_for_size off
 /* unit_09D1CB98: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1CB98_em75.
@@ -99,10 +100,10 @@ extern s32 D_09D52540_em75[];
 extern f32 D_09D52550_em75[];
 extern f32 D_09D52560_em75[];
 
-extern void func_08865F24(char *, Vec *, s16);
-extern Mtx *func_08865F68(char *, s32);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern u16 func_088900C4(char *, s32);
-extern s32 func_09CAE598(s32, char *, char *, char *, s32, s32, s16, Vec *, Vec *, Vec *, char *, char *);
+extern s32 func_09CAE598(s32, UnkObj_A *, char *, char *, s32, s32, s16, Vec *, Vec *, Vec *, char *, char *);
 extern s32 func_09CAE3D0(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
 extern s32 func_09CAD878(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *, char *);
 
@@ -174,15 +175,15 @@ void func_09D1CB98_em75(Obj *o) {
     Vec scl;
     Mtx *m;
 
-    func_08865F24(o->owner, &o->pos, D_09D52498_em75[o->kind]);
-    m = func_08865F68(o->owner, (s16)D_09D52498_em75[o->kind]);
+    func_08865F24((UnkObj_A *)o->owner, &o->pos, D_09D52498_em75[o->kind]);
+    m = func_08865F68((UnkObj_A *)o->owner, (s16)D_09D52498_em75[o->kind]);
     vec_xform(m, &o->off, &off);
     vec_add(&off, &o->pos, &o->pos);
     vec_set(&ang, 0.0f, 0.0f, 0.0f, 0.0f);
     vec_set(&scl, o->scale, o->scale, o->scale, 0.0f);
     if (o->frame == 0) {
         vec_add(&o->off2, &D_09D524C0_em75[o->kind], &off);
-        func_09CAE598(0x110D, o->owner, get_a(D_09D19760, 0), get_b(D_09D19760, 0), 0x5C, 8,
+        func_09CAE598(0x110D, (UnkObj_A *)o->owner, get_a(D_09D19760, 0), get_b(D_09D19760, 0), 0x5C, 8,
                       D_09D524A8_em75[o->kind], &off, &ang, &scl, D_09D520D8_em75, D_09D52100_em75);
     }
     if (o->frame == 2) {
@@ -191,7 +192,7 @@ void func_09D1CB98_em75(Obj *o) {
                       D_09D52120_em75, D_09D52158_em75);
         vec_set(&scl, o->scale, o->scale, o->scale, 0.0f);
         vec_scale(&scl, D_09D52550_em75[o->kind]);
-        func_08865F24(o->owner, &pos, D_09D52540_em75[o->kind]);
+        func_08865F24((UnkObj_A *)o->owner, &pos, D_09D52540_em75[o->kind]);
         pos.y = 10.0f + *(f32 *)(o->owner + 0x2CC);
         func_09CAE3D0(0xC, get_a(D_09D19760, 0), get_b(D_09D19760, 0), 0x2A, 8, &pos, &ang, &scl,
                       D_09D52290_em75, D_09D522B8_em75);

@@ -2,19 +2,20 @@
  * null, in state 2/4 (bytes 0x1E9/0x1E8) or func_08865BAC accepts it,
  * allocates an object with func_09C2DCD0_game_sub and stores the owner
  * and the two byte arguments in it; returns it, or 0. */
+#include "unk_objects.h"
 
 typedef unsigned char u8;
 typedef int s32;
 
 extern char *D_09D19760_game_sub;
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern char *func_09C2DCD0_game_sub(char *p);
 
 char *func_09C647B8_game_sub(char *owner, u8 a, u8 b) {
     char *o;
 
     if (owner != 0 && (*(u8 *)(owner + 0x1E9) != 2 || *(u8 *)(owner + 0x1E8) != 4)) {
-        if ((u8)func_08865BAC(owner) == 0) {
+        if ((u8)func_08865BAC((UnkObj_A *)owner) == 0) {
             return 0;
         }
     }

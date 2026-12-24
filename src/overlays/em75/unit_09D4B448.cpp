@@ -3,6 +3,8 @@
  * Owns two pointers to virtual members at 0x09D61258 ({0, 0x28, 0} = C::v8)
  * and 0x09D61268 ({0, 0x24, 0} = C::v7), 12 bytes each, 8-aligned.
  */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
@@ -40,7 +42,7 @@ extern char *D_09C121B0;
 extern char D_09D61250_em75[];
 extern s32 D_09D60768_em75[];
 extern void func_09B67638(V24 *, s32);
-extern void func_09B674C0(V24 *, char *, s32, char *);
+extern void func_09B674C0(V24 *, UnkObj_A *, s32, char *);
 extern void func_09B671B8(V24 *);
 
 static inline char *get_entry(char *base, s32 i) {
@@ -88,7 +90,7 @@ void func_09D4B448_em75(V24 *arg0) {
         return;
     }
     func_09B67638(arg0, 0x20);
-    func_09B674C0(arg0, e, *(u8 *)(o + 0xD), D_09D61250_em75);
+    func_09B674C0(arg0, (UnkObj_A *)e, *(u8 *)(o + 0xD), D_09D61250_em75);
     *(s32 *)(o + 0x34) = D_09D60768_em75[*(u8 *)(o + 0x26)];
     *(s32 *)(o + 0x38) = 0;
     *(u16 *)(o + 0x18) = *(u16 *)(e + 0x29A);

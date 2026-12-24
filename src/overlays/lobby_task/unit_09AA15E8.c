@@ -1,6 +1,7 @@
 /* unit_09AA15E8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA15E8_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -16,10 +17,10 @@ extern s32 D_09A4F0C4;
 extern char *func_088DCEBC(s32, s32);
 extern void func_088D66F4(char *);
 extern void func_088D897C(char *);
-extern void func_088DAAA0(char *);
-extern u8 func_088DAB94(char *, s16);
-extern void func_088D5B54(char *);
-extern void func_088CF210(char *, u8);
+extern void func_088DAAA0(UnkObj_A *);
+extern u8 func_088DAB94(UnkObj_A *, s16);
+extern void func_088D5B54(UnkObj_A *);
+extern void func_088CF210(UnkObj_A *, u8);
 
 /* Refreshes the player object after an equipment change (hypothesis). */
 void func_09AA15E8_lobby_task(char *arg0) {
@@ -27,8 +28,8 @@ void func_09AA15E8_lobby_task(char *arg0) {
 
     func_088D66F4(p);
     func_088D897C(p);
-    func_088DAAA0(p);
-    *(u8 *)(p + 0x5F2) = func_088DAB94(p, *(s16 *)(p + 0x60C));
-    func_088D5B54(p);
-    func_088CF210(p, *(u8 *)(p + 0x612));
+    func_088DAAA0((UnkObj_A *)p);
+    *(u8 *)(p + 0x5F2) = func_088DAB94((UnkObj_A *)p, *(s16 *)(p + 0x60C));
+    func_088D5B54((UnkObj_A *)p);
+    func_088CF210((UnkObj_A *)p, *(u8 *)(p + 0x612));
 }

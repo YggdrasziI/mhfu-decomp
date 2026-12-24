@@ -18,7 +18,7 @@ void func_09AA04C8_game_task(UnkObj_A *p) {
     case 0:
         (p->unk1D5)++;
         p->unk1D6 = 0;
-        *(s32 *)((char *)p + 0x3F4) = 0;
+        p->unk3F4 = 0;
         func_09A6F4C0_game_task(p, 1, 0, 0);
         func_088D5C74(p, 9, 0, 0);
         return;

@@ -1,4 +1,5 @@
 /* func_09D2BF20_em40 */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -18,43 +19,43 @@ extern s8 D_089AA1C8[];
 extern u8 func_08864348(char *, s32, f32);
 extern u8 func_08864408(char *, s32, f32);
 char *func_0886421C(char *, s32);
-s32 func_08866284(char *);
-void func_09ACB3E0(char *, s32, s32, s32, s32, Vec *, s32);
+s32 func_08866284(UnkObj_A *);
+void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 extern void func_08884748(s32, s32, s32, s32, s32, Vec *, s32, s32, s32);
 
-static inline s32 edge(char *p, s32 k, s32 t0, s32 t1) {
-    if (func_08864408(p + 0x80, k, (f32)t0) != 0 && func_08864408(p + 0x80, k, (f32)t1) == 0) {
+static inline s32 edge(UnkObj_A *p, s32 k, s32 t0, s32 t1) {
+    if (func_08864408(p->unk80, k, (f32)t0) != 0 && func_08864408(p->unk80, k, (f32)t1) == 0) {
         return 1;
     }
     return 0;
 }
 
-void func_09D2BF20_em40(char *p, s32 t0, s32 t1, s32 arg3, s32 arg4,
+void func_09D2BF20_em40(UnkObj_A *p, s32 t0, s32 t1, s32 arg3, s32 arg4,
                         s32 arg5, s32 arg6) {
     Vec v;
     char *m;
     f32 t;
 
     t = (f32)t0;
-    if (*(f32 *)(p + 0x4B0) != 1.0f && t == 2.0f) {
-        t *= *(f32 *)(p + 0x4B0);
+    if (p->unk4B0 != 1.0f && t == 2.0f) {
+        t *= p->unk4B0;
     }
-    if (func_08864348(p + 0x80, 0, t)) {
-        m = func_0886421C(p + 0x80, arg4);
+    if (func_08864348(p->unk80, 0, t)) {
+        m = func_0886421C(p->unk80, arg4);
         v.x = *(f32 *)(m + 0x100);
         v.y = *(f32 *)(m + 0x104);
         v.z = *(f32 *)(m + 0x108);
-        func_09ACB3E0(p, arg3, D_089AA1C8[*(u8 *)(p + 0x1E8)],
+        func_09ACB3E0(p, arg3, D_089AA1C8[p->unk1E8],
                       func_08866284(p), 0, &v, arg5);
     }
     if (edge(p, arg6, t0, t1)) {
         if (D_089CC438->unk1C % 4 == 0) {
-            m = func_0886421C(p + 0x80, arg4);
+            m = func_0886421C(p->unk80, arg4);
             v.x = *(f32 *)(m + 0x100);
             v.y = *(f32 *)(m + 0x104);
             v.z = *(f32 *)(m + 0x108);
-            func_08884748(D_08A62D8C, *(u8 *)(p + 0x5F6),
-                          D_089AA1C8[*(u8 *)(p + 0x1E8)], func_08866284(p),
+            func_08884748(D_08A62D8C, *(u8 *)&p->pad5F6[0],
+                          D_089AA1C8[p->unk1E8], func_08866284(p),
                           arg4, &v, arg5, 0, 0);
         }
     }

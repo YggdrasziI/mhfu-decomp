@@ -1,6 +1,7 @@
 /* unit_09D3DB68: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D3DB68_em75.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 typedef unsigned char u8;
@@ -16,7 +17,7 @@ typedef struct Vec {
 } __attribute__((aligned(16))) Vec;
 
 extern Unk089CC438 *D_089CC438;
-extern void func_09C60E48(char *, s32, u8, Vec *, f32);
+extern void func_09C60E48(UnkObj_A *, s32, u8, Vec *, f32);
 
 void func_09D3DB68_em75(char *p) {
     Vec v;
@@ -34,6 +35,6 @@ void func_09D3DB68_em75(char *p) {
             v.z = 100.0f;
             kind = 0x20;
         }
-        func_09C60E48(p, 3, kind, &v, 2.0f);
+        func_09C60E48((UnkObj_A *)p, 3, kind, &v, 2.0f);
     }
 }

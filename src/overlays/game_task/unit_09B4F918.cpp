@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B4F918_game_task.
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 
 /* func_09B4F918_game_task (game_task.ovl, ULES01213): C++ for the virtual
@@ -58,14 +59,14 @@ extern "C" {
 
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 
-extern void func_08865E40(char *);
-extern u8 func_08865BAC(char *);
-extern void func_08865F24(char *, Vec *, s16);
-extern void func_09B4E4C8_game_task(char *, u8);
-extern s16 func_09B4E2F0_game_task(char *);
-extern u16 func_09AC8AF0_game_task(char *, Vec *, Vec *);
-extern void func_09AD9860_game_task(char *, f32, f32, u16);
-extern u8 func_09AD9A10_game_task(char *, s32, u8);
+extern void func_08865E40(UnkObj_A *);
+extern u8 func_08865BAC(UnkObj_A *);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
+extern void func_09B4E4C8_game_task(UnkObj_A *, u8);
+extern s16 func_09B4E2F0_game_task(UnkObj_A *);
+extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
+extern void func_09AD9860_game_task(UnkObj_A *, f32, f32, u16);
+extern u8 func_09AD9A10_game_task(UnkObj_A *, s32, u8);
 extern void func_09C752D0(Vec *, s32, f32);
 extern void func_09B64070_game_task(Unk09C18FD0 *, Vec *, s32, u16, s32);
 
@@ -95,18 +96,18 @@ void func_09B4F918_game_task(char *self) {
     case 0:
         self[0x280] = 2;
         (*(u8 *)(self + 0x1D5))++;
-        func_08865E40(self);
+        func_08865E40((UnkObj_A *)self);
         *(s32 *)(self + 0x414) = 20;
         *(f32 *)(s + 0x14) = 1.0f;
         *(s16 *)(s + 0x40) = 0;
         break;
     case 1:
-        func_09B4E4C8_game_task(self, 1);
+        func_09B4E4C8_game_task((UnkObj_A *)self, 1);
         if (--*(s32 *)(self + 0x414) <= 0) {
             (*(u8 *)(self + 0x1D5))++;
             *(f32 *)(self + 0x258) = 0.4f;
-            *(s32 *)(self + 0x1F4) = func_09AC8AF0_game_task(self, (Vec *)(self + 0x200), (Vec *)(self + 0x5D0));
-            func_09AD9860_game_task(self, 500.0f, -50.0f, 0);
+            *(s32 *)(self + 0x1F4) = func_09AC8AF0_game_task((UnkObj_A *)self, (Vec *)(self + 0x200), (Vec *)(self + 0x5D0));
+            func_09AD9860_game_task((UnkObj_A *)self, 500.0f, -50.0f, 0);
             if (*(f32 *)(self + 0x76C) > 1600.0f) {
                 *(f32 *)(self + 0x76C) = 1600.0f;
             }
@@ -114,13 +115,13 @@ void func_09B4F918_game_task(char *self) {
         }
         break;
     case 2:
-        func_09B4E4C8_game_task(self, 1);
+        func_09B4E4C8_game_task((UnkObj_A *)self, 1);
         if (*(f32 *)(self + 0x248) > 9.6f) {
             *(f32 *)(self + 0x248) = 9.6f;
         }
-        if (func_09AD9A10_game_task(self, 0x20, 2) == 1) {
-            if (func_08865BAC(self) != 0) {
-                func_08865F24(self, &v, 2);
+        if (func_09AD9A10_game_task((UnkObj_A *)self, 0x20, 2) == 1) {
+            if (func_08865BAC((UnkObj_A *)self) != 0) {
+                func_08865F24((UnkObj_A *)self, &v, 2);
                 func_09C752D0(&v, 0, 1.0f);
                 func_09B64070_game_task(D_09C18FD0_game_task, &v, 0x22, *(u16 *)(self + 0x29A), 0);
             }
@@ -133,7 +134,7 @@ void func_09B4F918_game_task(char *self) {
     sc = *(f32 *)(s + 0x1C) * (1.0f + 0.4f * sc);
     *(f32 *)(self + 0x220) = *(f32 *)(self + 0x224) = *(f32 *)(self + 0x228) = sc;
     *(s16 *)(s + 0x40) += 0x777;
-    func_09B4E2F0_game_task(self);
+    func_09B4E2F0_game_task((UnkObj_A *)self);
 }
 
 }

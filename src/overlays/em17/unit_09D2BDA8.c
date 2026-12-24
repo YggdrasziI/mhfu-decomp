@@ -3,6 +3,7 @@
  * Same shape as func_09D2B860_em17 (unit_09D2B860.c), allocating with
  * func_09C33148 (pool D_09D19760, kind = byte at entity + 0x1E8).
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -20,19 +21,19 @@ typedef struct {
 } List;
 
 extern char *D_09D19760;
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern Obj *func_09C33148(char *, u8);
 extern void func_09C56ED8(Obj *);
 
-void func_09D2BDA8_em17(char *ent) {
+void func_09D2BDA8_em17(UnkObj_A *ent) {
     Obj *o;
     char *g;
 
     if ((u8)func_08865BAC(ent) != 0) {
-        o = func_09C33148(D_09D19760, *(u8 *)(ent + 0x1E8));
+        o = func_09C33148(D_09D19760, ent->unk1E8);
         if (o != 0) {
             func_09C56ED8(o);
-            o->ent = ent;
+            o->ent = (char *)ent;
             g = D_09D19760;
             o->prev = 0;
             o->next = 0;

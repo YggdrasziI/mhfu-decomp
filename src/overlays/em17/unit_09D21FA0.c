@@ -65,21 +65,21 @@ void func_09D21FA0_em17(UnkObj_A *p) {
         p->unk280 = 2;
         p->unk410 &= ~2;
         *(s32 *)(q + 0x54) = 0x100;
-        func_09AC5228(p, 0xF, 0, 0);
+        func_09AC5228((UnkObj_A *)p, 0xF, 0, 0);
         q[0x18] = 0;
         break;
     case 1:
-        func_09AD9B50(p, *(u16 *)(q + 0x54), 1);
+        func_09AD9B50((UnkObj_A *)p, *(u16 *)(q + 0x54), 1);
         *(s32 *)(q + 0x44) = p->unk1F4;
         *(s32 *)(q + 0x48) = 0;
-        func_09ACF980(p, q + 0x40, 0.0f, 0.0f);
-        func_09AC8CF8(p, q + 0x40);
-        func_09D1E1C8_em17(p, 1);
+        func_09ACF980((UnkObj_A *)p, q + 0x40, 0.0f, 0.0f);
+        func_09AC8CF8((UnkObj_A *)p, q + 0x40);
+        func_09D1E1C8_em17((UnkObj_A *)p, 1);
         d = dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0);
         if (--p->unk414 <= 0 || d <= 10.0f * p->unk248) {
             p->unk1D5 += 1;
-            func_08865E40(p);
-            func_09D1E7F8_em17(p);
+            func_08865E40((UnkObj_A *)p);
+            func_09D1E7F8_em17((UnkObj_A *)p);
         }
         break;
     }

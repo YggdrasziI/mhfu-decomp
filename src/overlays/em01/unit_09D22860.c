@@ -1,6 +1,8 @@
 /* unit_09D22860: module em01 (ULES01213)
  * Bounds (hypothesis): one function, func_09D22860_em01.
  */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef short s16;
 typedef signed char s8;
@@ -15,13 +17,13 @@ typedef float f32;
 
 extern char *D_089CBBE4;
 
-extern void func_08812F90(char *arg0, s32 arg1, char *arg2);
+extern void func_08812F90(char *arg0, s32 arg1, UnkObj_A *arg2);
 extern u8 func_08864408(f32, char *, s32);
-extern void func_09AC5228(char *, s32, s32, s32);
-extern void func_09D1A350_em01(char *, s16, s32);
+extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
+extern void func_09D1A350_em01(UnkObj_A *, s16, s32);
 extern void func_09D2D120_em01(void *);
-extern void func_09D2EC88_em01(char *, u8);
-extern s32 func_09D2EFC8_em01(char *);
+extern void func_09D2EC88_em01(UnkObj_A *, u8);
+extern s32 func_09D2EFC8_em01(UnkObj_A *);
 
 static inline s32 in_frames(char *p, f32 a, f32 b) {
     s32 r;
@@ -43,8 +45,8 @@ void func_09D22860_em01(char *p, s8 dir) {
         B(0x1D5) = st + 1;
         B(0x280) = 0;
         W(0x410) &= ~2;
-        func_09AC5228(p, 0x5C, 0, 0);
-        func_09D2EC88_em01(p, 0xA);
+        func_09AC5228((UnkObj_A *)p, 0x5C, 0, 0);
+        func_09D2EC88_em01((UnkObj_A *)p, 0xA);
         break;
     case 1:
         if (dir == 1) {
@@ -61,29 +63,29 @@ void func_09D22860_em01(char *p, s8 dir) {
         }
         if (func_08864408(94.0f, p + 0x80, 0)) {
             B(0x280) = 2;
-            done = (u8)func_09D2EFC8_em01(p);
+            done = (u8)func_09D2EFC8_em01((UnkObj_A *)p);
         }
         if (done != 0 && F(0x204) <= 372.0f + F(0x2CC)) {
             B(0x1D5)++;
-            func_09AC5228(p, 0x5D, 0, 0);
-            func_09D2EC88_em01(p, 0xB);
+            func_09AC5228((UnkObj_A *)p, 0x5D, 0, 0);
+            func_09D2EC88_em01((UnkObj_A *)p, 0xB);
         }
         break;
     case 2:
-        func_09D2EFC8_em01(p);
+        func_09D2EFC8_em01((UnkObj_A *)p);
         if (F(0x204) <= F(0x2CC)) {
             B(0x1D5)++;
-            func_09AC5228(p, 0x5E, 0, 0);
+            func_09AC5228((UnkObj_A *)p, 0x5E, 0, 0);
             B(0x280) = 0;
             F(0x204) = F(0x2CC);
             func_09D2D120_em01(p);
-            func_08812F90(D_089CBBE4, 2, p);
+            func_08812F90(D_089CBBE4, 2, (UnkObj_A *)p);
         }
         break;
     case 3:
         if ((s32)((H(0xBC) & 1) != 0) == 0) {
             B(0x1D5) = st + 1;
-            func_09D1A350_em01(p, 0, 0);
+            func_09D1A350_em01((UnkObj_A *)p, 0, 0);
         }
         break;
     }

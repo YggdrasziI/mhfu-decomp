@@ -31,11 +31,11 @@ void func_09AAEEA8_lobby_task(UnkObj_A *p, s32 a1, s32 a2) {
     p->unk1D7 = 0;
     p->unk322 = func_088900C4(D_08A631A0, 1);
     if (p->unk298 == 2) {
-        *(s32 *)((char *)p + 0x614) &= ~0x800;
+        p->unk614 &= ~0x800;
     }
     func_08865CEC(p, 0);
-    *(s32 *)((char *)p + 0x288) &= 0x100100;
-    *(s32 *)((char *)p + 0x28C) = 0;
+    p->unk288 &= 0x100100;
+    p->unk28C = 0;
     p->unk94 = 2.0f;
     *(f32 *)((char *)p + 0xD4) = 2.0f;
     if (p->unk1E6 != D_089CC438->unk28) {

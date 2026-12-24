@@ -28,7 +28,7 @@ void func_09AFAC70_game_task(UnkObj_A *self) {
     s32 t;
 
     if (func_09AF9DB0_game_task(self) == 1 && *(u8 *)(ent + 0x552) != 0) {
-        *(u8 *)((char *)self + 0x790) = 0;
+        self->unk790[0] = 0;
         func_09AC8630_game_task(self, 0, 3);
         return;
     }

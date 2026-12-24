@@ -4,7 +4,7 @@
  * VFPU helpers as in src/overlays/game_sub/unit_09C41B00.c. Speed setting
  * (the angle constants are built with lui/ori).
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -23,7 +23,7 @@ typedef struct Mtx {
 
 extern Vec D_09CE70B0_game_sub[];
 
-extern char *func_08865F68(char *, s32);
+extern char *func_08865F68(UnkObj_A *, s32);
 
 static inline void mtx_copy(Mtx *dst, char *src) {
     asm {
@@ -157,10 +157,10 @@ void func_09C60728_game_sub(char *arg0, Mtx *arg1, s16 arg2) {
     if (idx != -1) {
         if (*(u8 *)(arg0 + 0x24) == 1 || (*(u8 *)(arg0 + 0x24) == 3 && arg2 == 0)) {
             vec_copy((Vec *)((char *)&D_09CE70B0_game_sub[(s16)idx * 4] + 0x10), &scale);
-            mtx_copy(arg1, func_08865F68(obj, 0xE));
+            mtx_copy(arg1, func_08865F68((UnkObj_A *)obj, 0xE));
         } else {
             vec_copy((Vec *)((char *)&D_09CE70B0_game_sub[(s16)idx * 4] + 0x30), &scale);
-            mtx_copy(arg1, func_08865F68(obj, 0x12));
+            mtx_copy(arg1, func_08865F68((UnkObj_A *)obj, 0x12));
             mtx_identity(&mz);
             rot_z(&mz, 3.1415927f);
             mtx_mul3(arg1, &mz, arg1);
@@ -177,7 +177,7 @@ void func_09C60728_game_sub(char *arg0, Mtx *arg1, s16 arg2) {
     } else {
         switch (*(u8 *)(arg0 + 0x24)) {
         case 4:
-            mtx_copy(arg1, func_08865F68(obj, 0x12));
+            mtx_copy(arg1, func_08865F68((UnkObj_A *)obj, 0x12));
             mtx_identity(&my);
             rot_y(&my, 3.1415927f);
             mtx_mul3(arg1, &my, arg1);
@@ -187,16 +187,16 @@ void func_09C60728_game_sub(char *arg0, Mtx *arg1, s16 arg2) {
             break;
         case 5:
         case 6:
-            mtx_copy(arg1, func_08865F68(obj, 0xE));
+            mtx_copy(arg1, func_08865F68((UnkObj_A *)obj, 0xE));
             arg1->m[8] *= 2.1f;
             arg1->m[9] *= 2.1f;
             arg1->m[10] *= 2.1f;
             break;
         default:
             if ((s32)((*(u32 *)(obj + 0x614) & 0x800) != 0) == 1) {
-                mtx_copy(arg1, func_08865F68(obj, 0xE));
+                mtx_copy(arg1, func_08865F68((UnkObj_A *)obj, 0xE));
             } else {
-                mtx_copy(arg1, func_08865F68(obj, 0x12));
+                mtx_copy(arg1, func_08865F68((UnkObj_A *)obj, 0x12));
             }
             break;
         }

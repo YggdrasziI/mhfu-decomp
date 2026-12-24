@@ -1,6 +1,8 @@
 /* unit_09D2E7F8: module em01 (ULES01213)
  * Bounds (hypothesis): one function, func_09D2E7F8_em01.
  */
+#include "unk_objects.h"
+
 /* func_09D2E7F8_em01: turns the angle at +0x1F0 towards a target
  * (mode 0: point of func_09AB9FC8, mode 1: 0xD000, mode 2: 0), with a
  * per-step limit at +0x7E0. Names are hypotheses read from the code. */
@@ -17,7 +19,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern s32 func_09AB9FC8(char *, u8, Vec *, s32);
+extern s32 func_09AB9FC8(UnkObj_A *, u8, Vec *, s32);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     asm {
@@ -168,7 +170,7 @@ static inline void hsub(Vec *d, f32 ax, f32 az, f32 bx, f32 bz) {
     d->w = 0.0f;
 }
 
-void func_09D2E7F8_em01(char *p, s32 mode, f32 off) {
+void func_09D2E7F8_em01(UnkObj_A *p, s32 mode, f32 off) {
     u8 id;
     char *q;
     s32 d;
@@ -178,49 +180,49 @@ void func_09D2E7F8_em01(char *p, s32 mode, f32 off) {
     Vec pos;
     Vec v;
 
-    id = *(u8 *)(p + 0x542);
-    q = p + 0x790;
+    id = p->unk542;
+    q = p->unk790;
     if (id == 0xFF) {
         return;
     }
     switch (mode) {
     case 0:
         func_09AB9FC8(p, id, &pos, 0);
-        dist = dist_vfpu((Vec *)(p + 0x200), &pos);
-        hsub(&v, dist, *(f32 *)(p + 0x204), 0.0f, pos.y + off);
+        dist = dist_vfpu((Vec *)((char *)p + 0x200), &pos);
+        hsub(&v, dist, p->unk204, 0.0f, pos.y + off);
         vec_normalize(&v);
-        d = (u16)(0x10000 - (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-v.z, v.x) / 6.2831855f) - *(s32 *)(p + 0x1F0));
+        d = (u16)(0x10000 - (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-v.z, v.x) / 6.2831855f) - p->unk1F0);
         break;
     case 1:
-        d = (u16)(0xD000 - *(s32 *)(p + 0x1F0));
+        d = (u16)(0xD000 - p->unk1F0);
         break;
     case 2:
-        d = (u16)-*(s32 *)(p + 0x1F0);
+        d = (u16)-p->unk1F0;
         break;
     }
     if (d == 0) {
         return;
     }
     if (d < 0x8000) {
-        cur = *(s32 *)(p + 0x1F0);
+        cur = p->unk1F0;
         if (cur < 0x3000 || cur >= 0xD000) {
             lim = *(s32 *)(q + 0x50);
             if (d <= lim) {
-                *(s32 *)(p + 0x1F0) += d;
+                p->unk1F0 += d;
             } else {
-                *(s32 *)(p + 0x1F0) += lim;
+                p->unk1F0 += lim;
             }
         }
     } else {
-        cur = *(s32 *)(p + 0x1F0);
+        cur = p->unk1F0;
         if (cur > 0xD000 || cur <= 0x3000) {
             lim = *(s32 *)(q + 0x50);
             if (d >= 0x10000 - lim) {
-                *(s32 *)(p + 0x1F0) -= 0x10000 - d;
+                p->unk1F0 -= 0x10000 - d;
             } else {
-                *(s32 *)(p + 0x1F0) -= lim;
+                p->unk1F0 -= lim;
             }
         }
     }
-    *(s32 *)(p + 0x1F0) = *(u16 *)(p + 0x1F0);
+    p->unk1F0 = *(u16 *)&p->unk1F0;
 }

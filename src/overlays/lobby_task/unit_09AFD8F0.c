@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09AFD8F0_lobby_task.
  * Names are hypotheses read from the code.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 typedef signed char s8;
@@ -62,7 +63,7 @@ extern char D_09B0DFC0_lobby_task[];
 extern char D_09B0E018_lobby_task[];
 
 extern f32 func_088526B4(Unk089CC438 *);
-extern void func_08865F24(char *, Vec *, s16);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -127,7 +128,7 @@ void func_09AFD8F0_lobby_task(Obj *o) {
         s = 0.045f + 0.06f * FRND();
         vec_set(&scl, s, s, s, 0.0f);
         k = D_09B0DED8_lobby_task[(o->b48 + o->h46) % 12];
-        func_08865F24(o->owner, &pos, 2);
+        func_08865F24((UnkObj_A *)o->owner, &pos, 2);
         pos.y += 20.0f;
         vec_set(&off, 35.0f + 45.0f * FRND(), 0.0f, 0.0f, 0.0f);
         vec_rot_z(&off, 0.5235988f * (f32)k + 0.5235988f * FRND());

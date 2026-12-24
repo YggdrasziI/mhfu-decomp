@@ -67,8 +67,8 @@ s32 func_09AC93D8_game_task(UnkObj_A *arg0) {
     e.v18 = arg0->unk29A;
     e.v1C = row->h30;
     e.v1A = row->b32;
-    *(u8 *)((char *)arg0 + 0x502) = row->b33;
-    k = *(u8 *)((char *)arg0 + 0x502);
+    *(u8 *)&arg0->unk502 = row->b33;
+    k = *(u8 *)&arg0->unk502;
     if (k) {
         func_08865F24(arg0, &pos, k);
         pos.y = arg0->unk2CC;

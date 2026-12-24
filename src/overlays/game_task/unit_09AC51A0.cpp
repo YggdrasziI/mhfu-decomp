@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AC51A0_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AC51A0_game_task (game_task.ovl, ULES01213) */
 
@@ -40,12 +41,12 @@ struct VObj {
     virtual void vfunc_84();
 };
 
-extern "C" void func_088652DC(char *);
+extern "C" void func_088652DC(UnkObj_A *);
 extern "C" void func_088640F8(char *, char *, float, float, float);
 extern "C" void func_09AC5618_game_task(char *);
 
 extern "C" void func_09AC51A0_game_task(char *self) {
-    func_088652DC(self);
+    func_088652DC((UnkObj_A *)self);
     ((VObj *)self)->vfunc_84();
     func_088640F8(self + 0x80, self + 0x10, 1.0f, 1.0f, 1.0f);
     func_09AC5618_game_task(self);

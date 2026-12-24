@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 
 /* func_08842BE4 (ULES01213)
  *
@@ -22,7 +23,7 @@ extern u16 D_0893B5F2;
 extern u16 D_0893B5F4;
 extern u16 D_0893B5F6;
 
-extern u8 func_088DAB94(char *, s16);
+extern u8 func_088DAB94(UnkObj_A *, s16);
 extern void func_0882B624(char *, u16, u16, s32, s32, s32, s32, s32);
 
 void func_08842BE4(char *arg0, u8 arg1) {
@@ -47,7 +48,7 @@ void func_08842BE4(char *arg0, u8 arg1) {
         y = D_0893B5F2;
         break;
     case 2:
-        if (func_088DAB94(p, *(s16 *)(p + 0x10F2)) == 0) {
+        if (func_088DAB94((UnkObj_A *)p, *(s16 *)(p + 0x10F2)) == 0) {
             g = (u8)(b = 0);
         }
         x = D_0893B5F4;

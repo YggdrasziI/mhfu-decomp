@@ -3,6 +3,7 @@
  * func_09C6F5E8 with the byte arg2 and arg4 scaled by +0x220. Bit 1 of arg3
  * calls func_08813024; bit 0 calls func_09B63C58 then func_09B65740 with a
  * code picked from the key. Offsets are raw. */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 
 typedef unsigned char u8;
@@ -18,20 +19,20 @@ typedef struct Vec {
 extern char *D_089CBBE4;
 extern Unk09C18FD0 *D_09C18FD0;
 
-extern u8 func_08865BAC(char *);
-extern void func_08865F24(char *, Vec *, s32);
+extern u8 func_08865BAC(UnkObj_A *);
+extern void func_08865F24(UnkObj_A *, Vec *, s32);
 extern void func_09C6F5E8(Vec *, s32, f32);
-extern void func_08813024(char *, s32, char *, s8);
-extern void func_09B63C58(Unk09C18FD0 *, char *, Vec *, s32);
-extern void func_09B65740(Unk09C18FD0 *, char *, s32);
+extern void func_08813024(char *, s32, UnkObj_A *, s8);
+extern void func_09B63C58(Unk09C18FD0 *, UnkObj_A *, Vec *, s32);
+extern void func_09B65740(Unk09C18FD0 *, UnkObj_A *, s32);
 
-void func_09D1E6E0_em55(char *p, s32 k, u8 type, f32 scale, s32 flags) {
+void func_09D1E6E0_em55(UnkObj_A *p, s32 k, u8 type, f32 scale, s32 flags) {
     Vec v;
 
     if (func_08865BAC(p)) {
         func_08865F24(p, &v, k);
-        v.y = *(f32 *)(p + 0x2CC);
-        func_09C6F5E8(&v, type, scale * *(f32 *)(p + 0x220));
+        v.y = p->unk2CC;
+        func_09C6F5E8(&v, type, scale * p->unk220);
         if (flags & 2) {
             func_08813024(D_089CBBE4, 2, p, 2);
         }

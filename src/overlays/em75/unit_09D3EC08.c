@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D3EC08_em75.
  * Owns the jump table at 0x09D62E60 (9 words, then one word of padding).
  */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef signed char s8;
@@ -10,7 +11,7 @@ typedef unsigned short u16;
 
 extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);
-extern s32 func_09AD7708(char *p, unsigned short arg1);
+extern s32 func_09AD7708(UnkObj_A *p, unsigned short arg1);
 
 static inline s32 is_flag20(char *p) {
     return (*(s32 *)(p + 0x638) & 0x20) ? 1 : 0;
@@ -44,7 +45,7 @@ void func_09D3EC08_em75(char *p, s32 kind) {
                 if (is_flag20(p) == 0 && *(s8 *)(sub + 9) == 0) e[3] = 0;
                 break;
             case 1:
-                if ((u8)func_09AD7708(p, 3) == 1 || (is_flag20(p) == 0 && *(s8 *)(sub + 9) == 0)) {
+                if ((u8)func_09AD7708((UnkObj_A *)p, 3) == 1 || (is_flag20(p) == 0 && *(s8 *)(sub + 9) == 0)) {
                     e[3] = 0;
                 }
                 break;
@@ -82,10 +83,10 @@ void func_09D3EC08_em75(char *p, s32 kind) {
                 if (!(*(u8 *)(p + 0x2B8) & 1)) e[3] = 0;
                 break;
             case 3:
-                if ((u8)func_09AD7708(p, 3) == 1) e[3] = 0;
+                if ((u8)func_09AD7708((UnkObj_A *)p, 3) == 1) e[3] = 0;
                 break;
             case 4:
-                if ((u8)func_09AD7708(p, 3) == 0) e[3] = 0;
+                if ((u8)func_09AD7708((UnkObj_A *)p, 3) == 0) e[3] = 0;
                 break;
             }
             break;

@@ -1,6 +1,7 @@
 /* unit_09C3ED98: 0x09C3ED98-0x09C3F640, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C3ED98_game_sub.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 /* func_09C3ED98_game_sub: collects up to five planes under a point (heights
@@ -84,7 +85,7 @@ extern "C" {
 extern Store **D_09A4F060;
 extern Unk089CC438 *D_089CC438;
 extern Area D_09CDEF40_game_sub[];
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern u8 func_09C3A360_game_sub(char *, f32 *);
 extern Plane **func_09C3B670_game_sub(char *, f32 *);
 extern f32 func_09C3A220_game_sub(Vec *, Vec *, Vec *);
@@ -154,7 +155,7 @@ s32 func_09C3ED98_game_sub(char *arg0, Obj *obj, f32 *pos, Id *out, f32 *outH, f
     sep = 0;
     obj->flags &= ~0x20;
     obj->flags &= ~0x40;
-    if ((u8)func_08865BAC(obj) == 0) {
+    if ((u8)func_08865BAC((UnkObj_A *)obj) == 0) {
         Area *ar = &D_09CDEF40_game_sub[obj->u29A];
         if (obj->u1E9 == 1 && (obj->u1E8 == 0x15 || obj->u1E8 == 0x2E)) {
             *outH = ar->f1C;

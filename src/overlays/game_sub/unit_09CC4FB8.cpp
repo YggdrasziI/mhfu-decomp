@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CC4FB8_game_sub.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* unit_09CC4FB8: func_09CC4FB8_game_sub, overlay game_sub.ovl (ULES01213)
@@ -42,7 +43,7 @@ extern f32 D_09CF8E28_game_sub[];
 extern f32 D_09CF8E38_game_sub[];
 extern f32 D_09CF8E3C_game_sub[];
 extern f32 D_09CF8E40_game_sub[];
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 
 static inline char *get_entry(char *base, s32 i) {
     if (i < 0 || i >= 20) {
@@ -73,7 +74,7 @@ void func_09CC4FB8_game_sub(C *self) {
     if (D_089CC438->unk419 & 2) {
         for (i = 0; i < 20; i++) {
             e = get_entry(D_09C121B0, i);
-            if (e != 0 && (u8)func_08865BAC(e) != 0) {
+            if (e != 0 && (u8)func_08865BAC((UnkObj_A *)e) != 0) {
                 k = *(u8 *)(e + 0x1E8);
                 if (k == 2 || k == 0x24 || k == 0x47) {
                     break;

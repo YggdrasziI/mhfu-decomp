@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09D25E40_em58.
  * Same code as func_09D2BDA8_em17 (src/overlays/em17/unit_09D2BDA8.c) with other symbols.
  */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef unsigned char u8;
 
@@ -18,19 +20,19 @@ typedef struct {
 } List;
 
 extern char *D_09D19760;
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern Obj *func_09C32B90(char *, u8);
 extern void func_09C56ED8(Obj *);
 
-void func_09D25E40_em58(char *ent) {
+void func_09D25E40_em58(UnkObj_A *ent) {
     Obj *o;
     char *g;
 
     if ((u8)func_08865BAC(ent) != 0) {
-        o = func_09C32B90(D_09D19760, *(u8 *)(ent + 0x1E8));
+        o = func_09C32B90(D_09D19760, ent->unk1E8);
         if (o != 0) {
             func_09C56ED8(o);
-            o->ent = ent;
+            o->ent = (char *)ent;
             g = D_09D19760;
             o->prev = 0;
             o->next = 0;

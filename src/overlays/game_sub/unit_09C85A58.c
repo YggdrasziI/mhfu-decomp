@@ -1,6 +1,8 @@
 /* unit_09C85A58: 0x09C85A58-0x09C85AEC, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C85A58_game_sub.
  */
+#include "unk_objects.h"
+
 /* func_09C85A58_game_sub (game_sub.ovl, ULES01213) */
 #pragma optimize_for_size off
 
@@ -10,7 +12,7 @@ typedef short s16;
 typedef int s32;
 typedef float f32;
 
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern char *func_09C85C68_game_sub(s32);
 
 void func_09C85A58_game_sub(char *arg0, s16 arg1, s32 arg2, u8 arg3, f32 arg4) {
@@ -19,7 +21,7 @@ void func_09C85A58_game_sub(char *arg0, s16 arg1, s32 arg2, u8 arg3, f32 arg4) {
     if (arg0 == 0) {
         return;
     }
-    if ((u8)func_08865BAC(arg0) == 0) {
+    if ((u8)func_08865BAC((UnkObj_A *)arg0) == 0) {
         return;
     }
     p = func_09C85C68_game_sub(arg2);

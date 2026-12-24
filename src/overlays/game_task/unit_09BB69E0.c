@@ -1,6 +1,7 @@
 /* unit_09BB69E0: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BB69E0_game_task.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -8,9 +9,9 @@ typedef unsigned short u16;
 
 #define U32(p, o) (*(u32 *)((p) + (o)))
 
-extern void func_09A67778_game_task(char *, u16, s32, s32);
+extern void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
 
 void func_09BB69E0_game_task(char *p) {
-    func_09A67778_game_task(p, 1, 0x14, 5);
+    func_09A67778_game_task((UnkObj_A *)p, 1, 0x14, 5);
     U32(p, 0x111C) |= 8;
 }

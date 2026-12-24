@@ -1,6 +1,7 @@
 /* unit_09AD4640: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AD4640_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_09AD4640_lobby_task: per-animation frame events. Dispatches on the animation
@@ -22,13 +23,13 @@ extern char *D_09A4F060;
 extern f32 func_088526F8(Unk089CC438 *);
 extern u8 func_08864348(char *, s32, f32);
 extern u8 func_08864408(char *, s32, f32);
-extern u8 func_08865BAC(char *);
-extern void func_08865F24(char *, Vec *, s16);
+extern u8 func_08865BAC(UnkObj_A *);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern void func_088C5B74(char *, s32, char *, s32, Vec *, s32);
 extern s32 func_09C1C108(s32);
 extern void func_09C670A8(Vec *, s32, s32, f32, Vec *);
 extern void func_09C6F068(f32, char *, s32, s32, s32, Vec *);
-extern void func_09C6F370(f32, char *, s32, s32);
+extern void func_09C6F370(f32, UnkObj_A *, s32, s32);
 extern void func_09C6F4B8(Vec *, s32, f32);
 extern void func_09C75620(char *, s32, Vec *, f32);
 extern void func_09C8ABE8(f32, char *, s32, s32, s32, Vec *);
@@ -60,16 +61,16 @@ void func_09AD4640_lobby_task(char *p) {
             break;
         }
         if (AT(p, 32.0f) != 0 || AT(p, 92.0f) != 0) {
-            func_08865F24(p, &v, 9);
+            func_08865F24((UnkObj_A *)p, &v, 9);
             v.y = *(f32 *)(p + 0x2CC);
-            if (func_08865BAC(p) != 0) {
+            if (func_08865BAC((UnkObj_A *)p) != 0) {
                 func_09C6F4B8(&v, 20, 1.5f);
             }
         }
         if (AT(p, 146.0f) != 0 || AT(p, 174.0f) != 0 || AT(p, 208.0f) != 0) {
-            func_08865F24(p, &v, 9);
+            func_08865F24((UnkObj_A *)p, &v, 9);
             v.y = *(f32 *)(p + 0x2CC);
-            if (func_08865BAC(p) != 0) {
+            if (func_08865BAC((UnkObj_A *)p) != 0) {
                 func_09C6F4B8(&v, 4, 1.0f);
             }
         }
@@ -139,7 +140,7 @@ void func_09AD4640_lobby_task(char *p) {
         break;
     case 0x44C:
         if (AT(p, 930.0f)) {
-            func_09C6F370(0.5f, p, 10, 7);
+            func_09C6F370(0.5f, (UnkObj_A *)p, 10, 7);
         }
         break;
     case 0x44D:
@@ -148,7 +149,7 @@ void func_09AD4640_lobby_task(char *p) {
             func_09C6F068(0.5f, p, 13, 0, 0, &v);
         }
         if (AT(p, 424.0f)) {
-            func_09C6F370(0.5f, p, 3, 7);
+            func_09C6F370(0.5f, (UnkObj_A *)p, 3, 7);
         }
         break;
     case 0x44E:
@@ -173,7 +174,7 @@ void func_09AD4640_lobby_task(char *p) {
         break;
     case 0x451:
         if (AT(p, 618.0f)) {
-            func_09C6F370(0.5f, p, 3, 7);
+            func_09C6F370(0.5f, (UnkObj_A *)p, 3, 7);
         }
         break;
     }

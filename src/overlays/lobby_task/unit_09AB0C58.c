@@ -1,6 +1,7 @@
 /* unit_09AB0C58: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB0C58_lobby_task.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef short s16;
@@ -17,7 +18,7 @@ extern char *D_09A0B544;
 extern Id8 func_0889E1E0(s32);
 extern void func_0889D8A8(char *, char *, s32, s32 *);
 
-void func_09AB0C58_lobby_task(s32 unused, s32 value) {
+void func_09AB0C58_lobby_task(UnkObj_A *unused, s32 value) {
     u8 p[2];
     s8 id[8];
 

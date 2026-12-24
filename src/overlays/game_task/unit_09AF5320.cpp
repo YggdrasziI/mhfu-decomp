@@ -48,29 +48,29 @@ extern "C" void func_09AF5320_game_task(UnkObj_A *o) {
     switch (o->unk1D5) {
     case 0:
         (o->unk1D5)++;
-        func_09AC5228_game_task(o, 0x21, 0, 0);
+        func_09AC5228_game_task((UnkObj_A *)o, 0x21, 0, 0);
         break;
     case 1:
         if (func_08864348(46.0f, o->unk80, 0)) {
             (o->unk1D5)++;
-            func_09AC5228_game_task(o, 0xE, 0, 0);
+            func_09AC5228_game_task((UnkObj_A *)o, 0xE, 0, 0);
             o->unk414 = 300;
         }
         break;
     case 2:
-        func_09AF4090_game_task(o);
+        func_09AF4090_game_task((UnkObj_A *)o);
         vec_copy(&a, (Vec *)&o->unk200);
         vec_copy(&b, (Vec *)&o->unk5D0);
         a.y = 0.0f;
         b.y = 0.0f;
         if (vec_dist(&a, &b) <= 200.0f || --o->unk414 <= 0) {
             (o->unk1D5)++;
-            func_09AC5228_game_task(o, 0x22, 0, 0);
+            func_09AC5228_game_task((UnkObj_A *)o, 0x22, 0, 0);
         }
         break;
     case 3:
         if ((bool)(o->unkBC & 1) == 0) {
-            func_09AF4288_game_task(o);
+            func_09AF4288_game_task((UnkObj_A *)o);
         }
         break;
     }

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A9DFE0_game_task.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef short s16;
@@ -30,10 +31,10 @@ static inline void vec_tfm3(Mtx *mtx, Vec *src, Vec *dst) {
 }
 
 extern char *D_09D1A060;
-extern void func_088D5C74(char *, s32, s32, s32);
-extern s32 func_09C3F640(char *, char *, Vec *, float *);
-extern void func_09A6F4C0_game_task(char *, s32, s16, s16);
-extern void func_09A677F8_game_task(char *, s32, s32, s32);
+extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
+extern s32 func_09C3F640(char *, UnkObj_A *, Vec *, float *);
+extern void func_09A6F4C0_game_task(UnkObj_A *, s32, s16, s16);
+extern void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
 
 void func_09A9DFE0_game_task(char *o)
 {
@@ -47,7 +48,7 @@ void func_09A9DFE0_game_task(char *o)
     case 0:
         (*(u8 *)(o + 0x1D5))++;
         *(s32 *)(o + 0x3F4) = 0;
-        func_088D5C74(o, 0x12, 0, 0x58);
+        func_088D5C74((UnkObj_A *)o, 0x12, 0, 0x58);
         *(s16 *)(o + 0x320) = *(s32 *)(o + 0x1F4);
         in.x = 0.0f;
         in.y = 0.0f;
@@ -58,7 +59,7 @@ void func_09A9DFE0_game_task(char *o)
         pos.y = *(f32 *)(o + 0x204) + out.y;
         pos.z = *(f32 *)(o + 0x208) + out.z;
         pos.w = 0.0f;
-        if (func_09C3F640(D_09D1A060, o, &pos, &res) == 1) {
+        if (func_09C3F640(D_09D1A060, (UnkObj_A *)o, &pos, &res) == 1) {
             *(f32 *)(o + 0x204) = res;
         }
         in.z = 55.0f;
@@ -66,12 +67,12 @@ void func_09A9DFE0_game_task(char *o)
         *(f32 *)(o + 0x200) += out.x;
         *(f32 *)(o + 0x204) += out.y;
         *(f32 *)(o + 0x208) += out.z;
-        func_09A6F4C0_game_task(o, 0, 0, 0);
+        func_09A6F4C0_game_task((UnkObj_A *)o, 0, 0, 0);
         break;
     case 1:
     default:
         if (*(u16 *)(o + 0xBC) & 1) break;
-        func_09A677F8_game_task(o, 0, 6, 0);
+        func_09A677F8_game_task((UnkObj_A *)o, 0, 6, 0);
         break;
     }
 }

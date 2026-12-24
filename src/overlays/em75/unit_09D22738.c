@@ -28,7 +28,7 @@ typedef struct {
 } List;
 
 extern char *D_09D19760;
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern Obj *func_09C32148(char *, u8);
 extern void func_09C56ED8(Obj *);
@@ -37,7 +37,7 @@ void func_09D22738_em75(UnkObj_A *ent) {
     Obj *o;
     char *g;
 
-    if ((u8)func_08865BAC((char *)ent) != 0) {
+    if ((u8)func_08865BAC(ent) != 0) {
         o = func_09C32148(D_09D19760, ent->unk1E8);
         if (o != 0) {
             func_09C56ED8(o);

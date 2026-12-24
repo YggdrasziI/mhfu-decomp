@@ -1,6 +1,7 @@
 /* unit_09B9DF68: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B9DF68_game_task.
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -40,7 +41,7 @@ extern void func_09AB9E00_game_task(Mtx *, Mtx *, f32);
 extern void func_09AB9EB0_game_task(Mtx *, Mtx *, f32);
 extern void func_09AB9F78_game_task(Vec *, IVec *);
 extern void func_09B642D0_game_task(Unk09C18FD0 *, char *, Vec *, s32, u16, u8);
-extern void func_09B9DA48_game_task(char *, char *);
+extern void func_09B9DA48_game_task(char *, UnkObj_A *);
 extern void func_09B9E338_game_task(Mtx *);
 extern f32 func_09C3DA00(char *, Vec *);
 extern void func_09C752D0(Vec *, s32, f32);
@@ -128,7 +129,7 @@ void func_09B9DF68_game_task(char *o) {
             set_pmf1(o);
             return;
         }
-        func_09B9DA48_game_task(o, owner);
+        func_09B9DA48_game_task(o, (UnkObj_A *)owner);
         break;
     case 1:
         switch (func_09A878E8_game_task(owner)) {
@@ -150,7 +151,7 @@ void func_09B9DF68_game_task(char *o) {
         case 1:
             break;
         }
-        func_09B9DA48_game_task(o, owner);
+        func_09B9DA48_game_task(o, (UnkObj_A *)owner);
         break;
     case 2:
         rot.x = 0;

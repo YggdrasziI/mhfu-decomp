@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C9C0B8_game_sub.
  */
+#include "unk_objects.h"
 
 /* func_09C9C0B8_game_sub: creates an entry for owner a with kind b and value f
  * (kinds 0xC and 0x1D always, others only when func_08865BAC(a) is set),
@@ -13,7 +14,7 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern char *D_09D19760_game_sub;
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern char *func_09C2F810_game_sub(char *);
 extern void func_09C56ED8_game_sub(char *);
 
@@ -21,7 +22,7 @@ char *func_09C9C0B8_game_sub(char *a, s32 b, f32 f) {
     char *e;
     char *g;
 
-    if ((u8)b != 0xC && (u8)b != 0x1D && (u8)func_08865BAC(a) == 0) {
+    if ((u8)b != 0xC && (u8)b != 0x1D && (u8)func_08865BAC((UnkObj_A *)a) == 0) {
         return 0;
     }
     e = func_09C2F810_game_sub(D_09D19760_game_sub);

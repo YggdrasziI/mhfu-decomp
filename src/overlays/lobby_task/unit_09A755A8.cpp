@@ -1,6 +1,7 @@
 /* unit_09A755A8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A755A8_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* Scene state machine step (state at +0x1C): talk to an npc under its own
@@ -76,9 +77,9 @@ extern void func_09C94810(char *, char *);
 extern void func_09C9A010(char *);
 extern void func_09A6C180_lobby_task(char *);
 extern void func_09A78508_lobby_task(char *);
-extern void func_09AAF0B0_lobby_task(char *, s32, s32, s32);
+extern void func_09AAF0B0_lobby_task(UnkObj_A *, s32, s32, s32);
 extern void func_09AB5018_lobby_task(char *);
-extern void func_09ABD3B8_lobby_task(char *, s32, u16);
+extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, u16);
 extern void func_09ADBB50_lobby_task(char *, u16);
 extern void func_09ADC250_lobby_task(char *);
 extern void func_09ADC3C8_lobby_task(char *);
@@ -139,7 +140,7 @@ extern "C" void func_09A755A8_lobby_task(char *arg0) {
             }
             return;
         }
-        func_09ABD3B8_lobby_task(r, 0, 0x80);
+        func_09ABD3B8_lobby_task((UnkObj_A *)r, 0, 0x80);
         *(s32 *)(D_09CFBBF0 + 0x8) = 0;
         func_09AB5018_lobby_task(pl);
         *(s32 *)(pl + 0x2F4) = 0;
@@ -226,7 +227,7 @@ extern "C" void func_09A755A8_lobby_task(char *arg0) {
             s32 n;
 
             func_08813388(D_089CBBE4, 1);
-            func_09AAF0B0_lobby_task(pl, 0, 0, 0);
+            func_09AAF0B0_lobby_task((UnkObj_A *)pl, 0, 0, 0);
             *(s32 *)(pl + 0x410) |= 1;
             func_09ADC3C8_lobby_task(D_09B23A98_lobby_task);
             func_0884FAC4((char *)D_089CC438, 0x41);

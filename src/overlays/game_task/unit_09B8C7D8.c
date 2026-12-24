@@ -1,6 +1,8 @@
 /* unit_09B8C7D8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B8C7D8_game_task.
  */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -9,10 +11,10 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-extern u8 func_088D6A1C(char *, u8);
-extern u8 func_088D6A54(char *, u8);
+extern u8 func_088D6A1C(UnkObj_A *, u8);
+extern u8 func_088D6A54(UnkObj_A *, u8);
 
-void func_09B8C7D8_game_task(char *o, char *hit, char *owner) {
+void func_09B8C7D8_game_task(char *o, char *hit, UnkObj_A *owner) {
     *(u16 *)(hit + 0x12) = 0;
     if (func_088D6A1C(owner, 0x43) == 1) {
         *(u16 *)(hit + 0x12) |= 1;

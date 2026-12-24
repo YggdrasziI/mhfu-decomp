@@ -9,6 +9,7 @@
  * C++: bool conversion, an inline test of the object id against the global
  * one.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -29,11 +30,11 @@ extern Unk089CC438 *D_089CC438;
 
 extern Pair *func_08856884(Unk089CC438 *, s32);
 
-static inline bool is_own(char *obj) {
-    return *(u16 *)(obj + 0x1E6) == D_089CC438->unk28;
+static inline bool is_own(UnkObj_A *obj) {
+    return obj->unk1E6 == D_089CC438->unk28;
 }
 
-s32 func_088D722C(char *arg0) {
+s32 func_088D722C(UnkObj_A *arg0) {
     s32 i;
 
     if (is_own(arg0) == 0) {

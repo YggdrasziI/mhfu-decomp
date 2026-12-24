@@ -67,7 +67,7 @@ extern Mgr **D_09A4F060;
 extern Unk089CC438 *D_089CC438;
 extern Area D_09CDEF40_game_sub[];
 
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern u8 func_09C3A360_game_sub(void *, Vec *);
 extern Plane **func_09C3B670_game_sub(void *, Vec *);
 extern f32 func_09C3A220_game_sub(Vec *, Vec *, Vec *);
@@ -97,7 +97,7 @@ s32 func_09C3F640_game_sub(void *arg0, UnkObj_A *ent, Vec *pos, f32 *out) {
     s8 n;
     s32 i;
 
-    if ((u8)func_08865BAC((char *)ent) == 0) {
+    if ((u8)func_08865BAC(ent) == 0) {
         *out = *(f32 *)((char *)D_09CDEF40_game_sub + ent->unk29A * 32 + 0x18);
         return -1;
     }

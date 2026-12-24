@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CA9170_game_sub.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_09CA9170_game_sub (game_sub.ovl, ULES01213)
@@ -144,7 +145,7 @@ extern f32 D_09CF6768_game_sub[];
 
 extern f32 func_088526B4(Unk089CC438 *);
 extern f32 func_088526F8(Unk089CC438 *);
-extern char *func_08865F68(char *, s32);
+extern char *func_08865F68(UnkObj_A *, s32);
 extern u16 func_088900C4(char *, s32);
 extern Child *func_09C336F0_game_sub(char *p, u8 count, u8 val, u8 mode);
 extern void func_09C56DF8_game_sub(Child *p, Obj *v);
@@ -297,7 +298,7 @@ void func_09CA9170_game_sub(Obj *o) {
     o->h38 = 0;
     s = &o->sub;
     r = o->sub.rec;
-    mtx_copy(func_08865F68(o->owner, 0xE), s->m);
+    mtx_copy(func_08865F68((UnkObj_A *)o->owner, 0xE), s->m);
     switch (o->kind) {
     case 0:
         s->n = 3;
@@ -533,7 +534,7 @@ void func_09CA9170_game_sub(Obj *o) {
             if (r->child != 0) {
                 r->child->b20 = j;
                 func_09C56DF8_game_sub(r->child, o);
-                mtx_copy(func_08865F68(o->owner, 0x1F), s->m);
+                mtx_copy(func_08865F68((UnkObj_A *)o->owner, 0x1F), s->m);
                 vec_xform(s->m, &vC0, &vC0);
                 o->pos.x = s->m[3].x;
                 o->pos.y = s->m[3].y;

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09AF40F8_game_task.
  * Owns the jump table jtbl_09C0D6F8_game_task (7 words + 1 padding word).
  */
+#include "unk_objects.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -10,12 +11,12 @@ typedef int s32;
 
 extern char *D_08A62C7C;
 
-extern void func_09AC8690_game_task(char *arg0, s32 arg1, s32 arg2, u8 arg3);
-extern void func_09ACC930_game_task(char *p);
-extern void func_09ACC8A0_game_task(char *p);
-extern void func_09AB9070_game_task(char *self, char *p);
-extern s32 func_0886A58C(char *arg0, char *arg1);
-extern void func_09ADA340_game_task(char *p);
+extern void func_09AC8690_game_task(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
+extern void func_09ACC930_game_task(UnkObj_A *p);
+extern void func_09ACC8A0_game_task(UnkObj_A *p);
+extern void func_09AB9070_game_task(UnkObj_A *self, char *p);
+extern s32 func_0886A58C(char *arg0, UnkObj_A *arg1);
+extern void func_09ADA340_game_task(UnkObj_A *p);
 
 void func_09AF40F8_game_task(char *arg0, s32 arg1, s32 arg2, u8 arg3) {
     char *p;
@@ -31,7 +32,7 @@ void func_09AF40F8_game_task(char *arg0, s32 arg1, s32 arg2, u8 arg3) {
         case 0xF:
             break;
         case 0x10:
-            func_09ACC930_game_task(arg0);
+            func_09ACC930_game_task((UnkObj_A *)arg0);
             break;
         }
         break;
@@ -43,7 +44,7 @@ void func_09AF40F8_game_task(char *arg0, s32 arg1, s32 arg2, u8 arg3) {
             *(s16 *)(p + 0x4E) = 1;
         case 5:
         case 6:
-            func_09AB9070_game_task(arg0, arg0 + 0x5D0);
+            func_09AB9070_game_task((UnkObj_A *)arg0, arg0 + 0x5D0);
             break;
         case 2:
             *(s32 *)(arg0 + 0x414) = 600;
@@ -62,7 +63,7 @@ void func_09AF40F8_game_task(char *arg0, s32 arg1, s32 arg2, u8 arg3) {
             break;
         case 4:
             arg0[0x280] = 0;
-            func_09ACC8A0_game_task(arg0);
+            func_09ACC8A0_game_task((UnkObj_A *)arg0);
             break;
         default:
             arg0[0x280] = 0;
@@ -70,10 +71,10 @@ void func_09AF40F8_game_task(char *arg0, s32 arg1, s32 arg2, u8 arg3) {
         }
         break;
     case 5:
-        if ((u16)arg2 == 2 && func_0886A58C(D_08A62C7C, arg0) != 0) {
-            func_09ADA340_game_task(arg0);
+        if ((u16)arg2 == 2 && func_0886A58C(D_08A62C7C, (UnkObj_A *)arg0) != 0) {
+            func_09ADA340_game_task((UnkObj_A *)arg0);
         }
         break;
     }
-    func_09AC8690_game_task(arg0, arg1, arg2, arg3);
+    func_09AC8690_game_task((UnkObj_A *)arg0, arg1, arg2, arg3);
 }

@@ -11,6 +11,7 @@
  * C++: bool conversions, an inline test of the object id against the
  * global one. Optimized for speed (float constants as immediates).
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -36,24 +37,24 @@ extern s8 D_08960BA9[];
 extern u8 D_08960BAD[];
 extern u8 D_08960BAE[];
 
-extern u8 func_088D6A1C(char *, u8);
-extern u8 func_088D6A54(char *, u8);
+extern u8 func_088D6A1C(UnkObj_A *, u8);
+extern u8 func_088D6A54(UnkObj_A *, u8);
 extern u8 func_088DAE98(char *, s32);
 
-s16 func_088DA740(char *arg0, u16 arg1, s16 arg2);
+s16 func_088DA740(UnkObj_A *arg0, u16 arg1, s16 arg2);
 
-static inline bool is_own(char *obj) {
-    return *(u16 *)(obj + 0x1E6) == D_089CC438->unk28;
+static inline bool is_own(UnkObj_A *obj) {
+    return obj->unk1E6 == D_089CC438->unk28;
 }
 
-u8 func_088DA324(char *arg0, char *arg1) {
-    if (*(u8 *)(arg1 + 0x298) == 0 && (*(u8 *)(arg1 + 0x299) == 0x27 || *(u8 *)(arg1 + 0x299) == 0x28 || *(u8 *)(arg1 + 0x299) == 0x29 || *(u8 *)(arg1 + 0x299) == 0x2A || *(u8 *)(arg1 + 0x299) == 0x2B || (u32) (*(u8 *)(arg1 + 0x299) - 0x77) < 2)) {
+u8 func_088DA324(UnkObj_A *arg0, UnkObj_A *arg1) {
+    if (arg1->unk298 == 0 && (arg1->unk299 == 0x27 || arg1->unk299 == 0x28 || arg1->unk299 == 0x29 || arg1->unk299 == 0x2A || arg1->unk299 == 0x2B || (u32) (arg1->unk299 - 0x77) < 2)) {
         return 1;
     }
     return 0;
 }
 
-s16 func_088DA398(char *arg0, u8 arg1) {
+s16 func_088DA398(UnkObj_A *arg0, u8 arg1) {
     u8 kind;
     u8 type;
     u8 elem;
@@ -64,22 +65,22 @@ s16 func_088DA398(char *arg0, u8 arg1) {
     s16 v;
     s16 val;
 
-    kind = *(u8 *)(arg0 + 0x4E9);
+    kind = arg0->unk4E9;
     val = 0;
     flag = 0;
     if (kind == 5) {
-        type = D_08959FDA[*(u16 *)(arg0 + 0x4EA) * 0x18];
-        elem = D_08959FDC[*(u16 *)(arg0 + 0x4EA) * 0x18];
-        power = D_08959FDB[*(u16 *)(arg0 + 0x4EA) * 0x18];
-        elem_val = D_08959FDD[*(u16 *)(arg0 + 0x4EA) * 0x18];
-        base = D_08959FD9[*(u16 *)(arg0 + 0x4EA) * 0x18];
+        type = D_08959FDA[*(u16 *)&arg0->pad4EA[0] * 0x18];
+        elem = D_08959FDC[*(u16 *)&arg0->pad4EA[0] * 0x18];
+        power = D_08959FDB[*(u16 *)&arg0->pad4EA[0] * 0x18];
+        elem_val = D_08959FDD[*(u16 *)&arg0->pad4EA[0] * 0x18];
+        base = D_08959FD9[*(u16 *)&arg0->pad4EA[0] * 0x18];
     } else {
 
-        type = D_08960BAD[*(u16 *)(arg0 + 0x4EA) * 0x1C];
+        type = D_08960BAD[*(u16 *)&arg0->pad4EA[0] * 0x1C];
         elem = 0;
-        power = D_08960BAE[*(u16 *)(arg0 + 0x4EA) * 0x1C];
+        power = D_08960BAE[*(u16 *)&arg0->pad4EA[0] * 0x1C];
         elem_val = 0;
-        base = D_08960BA9[*(u16 *)(arg0 + 0x4EA) * 0x1C];
+        base = D_08960BA9[*(u16 *)&arg0->pad4EA[0] * 0x1C];
 
     }
     switch (arg1) {
@@ -147,8 +148,8 @@ s16 func_088DA398(char *arg0, u8 arg1) {
             v -= 15;
         }
         if (v > 0) {
-            if (*(u8 *)(arg0 + 0x4E9) == 5) {
-                switch (*(u8 *)(arg0 + 0x5F2)) {
+            if (arg0->unk4E9 == 5) {
+                switch (arg0->unk5F2) {
                 case 0:
                 case 1:
                 case 2:
@@ -174,7 +175,7 @@ s16 func_088DA398(char *arg0, u8 arg1) {
     return val;
 }
 
-s16 func_088DA740(char *arg0, u16 arg1, s16 arg2) {
+s16 func_088DA740(UnkObj_A *arg0, u16 arg1, s16 arg2) {
     if (arg2 > 0) {
         if (arg1 & 7) {
             if ((u8) func_088D6A1C(arg0, 0x43) == 1) {
@@ -188,15 +189,15 @@ s16 func_088DA740(char *arg0, u16 arg1, s16 arg2) {
             if ((u8) func_088D6A1C(arg0, 0x44) == 1) {
                 arg2 = 1.2f * arg2;
             }
-            if ((u8) func_088DAE98(arg0, 0x2000) == 1) {
+            if ((u8) func_088DAE98((char *)arg0, 0x2000) == 1) {
                 if (is_own(arg0) == 1) {
-                    if (*(u8 *)(arg0 + 0x606) == 1) {
+                    if (*(u8 *)((char *)arg0 + 0x606) == 1) {
                         arg2 = 1.15f * arg2;
                     } else {
                         arg2 = 1.2f * arg2;
                     }
                 } else {
-                    if ((bool) (*(s32 *)(arg0 + 0x614) & 0x80000) == 0) {
+                    if ((bool) (arg0->unk614 & 0x80000) == 0) {
                         arg2 = 1.15f * arg2;
                     } else {
                         arg2 = 1.2f * arg2;

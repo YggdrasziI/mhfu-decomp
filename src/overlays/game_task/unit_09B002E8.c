@@ -1,3 +1,4 @@
+#include "unk_objects.h"
 #pragma optimize_for_size off
 /* unit_09B002E8: 0x09B002E8-0x09B005E0, overlay game_task.ovl (ULES01213)
  *
@@ -145,8 +146,8 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
     return r;
 }
 
-extern void func_09AC5228_game_task(char *, s32, s32, s32);
-extern void func_09B049F0_game_task(char *);
+extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
+extern void func_09B049F0_game_task(UnkObj_A *);
 
 static inline f32 vec_yaw(Vec *v) {
     vec_normalize(v);
@@ -164,7 +165,7 @@ void func_09B002E8_game_task(char *p) {
         p[0x1D5] = ((u8 *)p)[0x1D5] + 1;
         *(s32 *)(p + 0x414) = (*(u16 *)(p + 0x322) & 3) * 30 + 210;
         if (*(u16 *)(p + 0x324) != 0x3F3) {
-            func_09AC5228_game_task(p, 0xB, 0, 0);
+            func_09AC5228_game_task((UnkObj_A *)p, 0xB, 0, 0);
         }
         sz = *(f32 *)(p + 0x5D8);
         sx = *(f32 *)(p + 0x5D0);
@@ -182,7 +183,7 @@ void func_09B002E8_game_task(char *p) {
     case 1:
         if (p[0xBE] == 0) {
             if (--*(s32 *)(p + 0x414) <= 0) {
-                func_09B049F0_game_task(p);
+                func_09B049F0_game_task((UnkObj_A *)p);
             } else {
                 *(s32 *)(p + 0x1F4) += ((u8 *)p)[0x1D7] ? 0x40 : -0x40;
                 *(s32 *)(p + 0x1F4) = *(u16 *)(p + 0x1F4);

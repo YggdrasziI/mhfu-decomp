@@ -1,6 +1,7 @@
 /* unit_09AD1E40: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AD1E40_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -22,8 +23,8 @@ typedef struct Vec {
 #define S32(o) (*(s32 *)(self + (o)))
 #define F32(o) (*(f32 *)(self + (o)))
 
-extern void func_09ABD108_lobby_task(char *, s32, s32, s32, s32);
-extern void func_09ABE3A8_lobby_task(char *);
+extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
+extern void func_09ABE3A8_lobby_task(UnkObj_A *);
 extern u16 func_088900C4(char *, s32);
 extern void func_09C1B7B0(char *, s32, s32);
 extern u8 func_09C1C040(char *);
@@ -41,7 +42,7 @@ void func_09AD1E40_lobby_task(char *self, s32 mode) {
     switch (U8(0x1D5)) {
     case 0:
         if (mode == 0) {
-            func_09ABE3A8_lobby_task(self);
+            func_09ABE3A8_lobby_task((UnkObj_A *)self);
         }
         F32(0x488) = 1.0f;
         U8(0x4EE) = 0;
@@ -57,7 +58,7 @@ void func_09AD1E40_lobby_task(char *self, s32 mode) {
             F32(0x208) = 5025.0f;
         }
         S32(0x1F4) = 0;
-        func_09ABD108_lobby_task(self, 0x3E9, 1, 0, 0);
+        func_09ABD108_lobby_task((UnkObj_A *)self, 0x3E9, 1, 0, 0);
         U8(0x1D5)++;
         break;
     case 1:
@@ -69,9 +70,9 @@ void func_09AD1E40_lobby_task(char *self, s32 mode) {
                 id = 0x443;
             }
             if (mode != 2) {
-                func_09ABD108_lobby_task(self, id, 4, 0, 0);
+                func_09ABD108_lobby_task((UnkObj_A *)self, id, 4, 0, 0);
             } else {
-                func_09ABD108_lobby_task(self, id, 0, 0x80, 0);
+                func_09ABD108_lobby_task((UnkObj_A *)self, id, 0, 0x80, 0);
             }
             U8(0x1D5)++;
         }

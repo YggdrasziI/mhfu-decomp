@@ -27,7 +27,7 @@ void func_09D1D1D0_em59(UnkObj_A *s, s32 a1, u8 a2) {
     case 5:
         if (s->unk6DB != 0) {
             if ((s32)((*(u32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0 || a2 != 0) {
-                if (s->unk50A == 1 && *(u16 *)((char *)s + 0x50C) == 0 && s->unk542 != 0xFF) {
+                if (s->unk50A == 1 && *(u16 *)&s->pad50C[0] == 0 && s->unk542 != 0xFF) {
                     func_09AB9FC8(s, s->unk542, &v, 0);
                     if (v.y <= 50.0f + s->unk204) {
                         a1 = 1;

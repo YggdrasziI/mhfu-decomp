@@ -1,6 +1,7 @@
 /* unit_09BB6A68: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BB6A68_game_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -19,7 +20,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern u8 D_08960BA7[][28];
-extern u8 func_088D6A1C(char *, u8);
+extern u8 func_088D6A1C(UnkObj_A *, u8);
 
 static inline bool is_self(char *p) {
     return U16(p, 0x1E6) == D_089CC438->unk28;
@@ -32,12 +33,12 @@ static inline u8 limit(char *p) {
         return 3;
     }
     if (t == 2) {
-        if (func_088D6A1C(p, 0xAA) == 1) {
+        if (func_088D6A1C((UnkObj_A *)p, 0xAA) == 1) {
             return 2;
         }
         return 1;
     }
-    if (func_088D6A1C(p, 0xAA) == 1) {
+    if (func_088D6A1C((UnkObj_A *)p, 0xAA) == 1) {
         return 3;
     }
     return 2;
@@ -48,9 +49,9 @@ u8 func_09BB6A68_game_task(char *p) {
     u8 n;
     u8 max;
 
-    if (func_088D6A1C(p, 0xD7) == 1) {
+    if (func_088D6A1C((UnkObj_A *)p, 0xD7) == 1) {
         v = 1.25f * v;
-    } else if (func_088D6A1C(p, 0xD8) == 1) {
+    } else if (func_088D6A1C((UnkObj_A *)p, 0xD8) == 1) {
         v = 0.8333333f * v;
     }
     n = v / 30;

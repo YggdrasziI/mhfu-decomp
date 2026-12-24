@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  * Its jump table (0x08930B10-0x08930B2C) is linked from this unit.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -20,8 +21,8 @@ extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s16 func_08826734(char *, s32);
 extern void func_0881C520(char *, u16, u16);
 extern s32 func_088D839C(char *, s16);
-extern s32 func_088D72A4(char *, u16, s16, u8);
-extern void func_088D8900(char *);
+extern s32 func_088D72A4(UnkObj_A *, u16, s16, u8);
+extern void func_088D8900(UnkObj_A *);
 extern u16 func_0881C1C8(char *, char *, u16);
 
 s32 func_08828938(char *arg0, u16 arg1) {
@@ -118,9 +119,9 @@ s32 func_08828938(char *arg0, u16 arg1) {
         if (arg1 & 0x4000) {
             if (*(u8 *)(arg0 + 0x537) == 0) {
                 func_088D839C(*(char **)(arg0 + 0x530), *(u8 *)(arg0 + 0x586));
-                func_088D72A4(*(char **)(arg0 + 0x530), *(u16 *)(arg0 + 0x590), *(s8 *)(arg0 + 0x593), 0);
+                func_088D72A4((UnkObj_A *)*(char **)(arg0 + 0x530), *(u16 *)(arg0 + 0x590), *(s8 *)(arg0 + 0x593), 0);
                 if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 1) {
-                    func_088D8900(*(char **)(arg0 + 0x530));
+                    func_088D8900((UnkObj_A *)*(char **)(arg0 + 0x530));
                 }
                 *(u8 *)(arg0 + 0x52F) = 6;
                 func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);

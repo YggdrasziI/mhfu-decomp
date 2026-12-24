@@ -24,19 +24,19 @@ void func_09B12628_game_task(UnkObj_A *p) {
     case 0:
         p->unk280 = 0;
         p->unk1D5 += 1;
-        func_09AC5228_game_task(p, 9, 0, 0);
+        func_09AC5228_game_task((UnkObj_A *)p, 9, 0, 0);
         break;
     case 1:
         p->unk1D5 += 1;
-        func_09B64480_game_task(D_09C18FD0_game_task, p, 0xB);
+        func_09B64480_game_task(D_09C18FD0_game_task, (UnkObj_A *)p, 0xB);
     case 2:
         if (p->unk637 != 0) {
-            if (func_09AD9A10_game_task(p, 0x40, 1) == 1) {
+            if (func_09AD9A10_game_task((UnkObj_A *)p, 0x40, 1) == 1) {
                 p->unk414 = 1;
             }
         }
         if (--p->unk414 <= 0) {
-            func_09B0FF10_game_task(p);
+            func_09B0FF10_game_task((UnkObj_A *)p);
         }
         break;
     }

@@ -1,6 +1,7 @@
 /* unit_09B7F360: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B7F360_game_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* Sets the listener distance, plays a sound at +0x40 and updates the step at
@@ -23,7 +24,7 @@ extern char *D_08A631A0;
 extern s8 D_089AA1C8[];
 extern f32 func_088575C0(Unk089CC438 *, Vec *, Vec *);
 extern void func_08884C9C(char *, f32);
-extern s32 func_08866284(char *);
+extern s32 func_08866284(UnkObj_A *);
 extern void func_0888491C(char *, s32, s32, s32, s32, Vec *, s32, s32, s32);
 extern u16 func_088900C4(char *, s32);
 
@@ -32,7 +33,7 @@ void func_09B7F360_game_task(char *self, char *st) {
 
     func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, (Vec *)(self + 0xA0), (Vec *)(self + 0x40)));
     k = *(u8 *)(*(char **)(self + 0x10) + 0x1E8);
-    func_0888491C(D_08A62D8C, k, D_089AA1C8[k], func_08866284(*(char **)(self + 0x10)),
+    func_0888491C(D_08A62D8C, k, D_089AA1C8[k], func_08866284((UnkObj_A *)*(char **)(self + 0x10)),
                   *(u8 *)(self + 0x8B), (Vec *)(self + 0x40), 0x20, 0, 0);
     switch (*(s8 *)(st + 0x10)) {
     case 0:

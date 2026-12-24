@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A90208_game_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -32,12 +33,12 @@ static inline void vec_xform(Mtx *m, Vec *src, Vec *dst) {
 
 extern Unk089CC438 *D_089CC438;
 
-extern void func_088D5C74(char *, s32, s32, s32);
-extern void func_08865CEC(char *arg0, s16 arg1);
-extern void func_09A6F4C0_game_task(char *obj, s32 arg1, s16 a, s16 b);
-extern void func_08865A64(char *, s32);
+extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
+extern void func_08865CEC(UnkObj_A *arg0, s16 arg1);
+extern void func_09A6F4C0_game_task(UnkObj_A *obj, s32 arg1, s16 a, s16 b);
+extern void func_08865A64(UnkObj_A *, s32);
 extern void func_09A90900_game_task(char *, s32);
-extern void func_09C9A5F0(u8, char *);
+extern void func_09C9A5F0(u8, UnkObj_A *);
 
 #define F(o, k) (*(f32 *)((o) + (k)))
 #define W(o, k) (*(s32 *)((o) + (k)))
@@ -57,10 +58,10 @@ void func_09A90208_game_task(char *o)
         B(o, 0x1D5) = st + 1;
         W(o, 0x414) = 0x14;
         H(o, 0x630) = 0x1E;
-        func_088D5C74(o, 0x34, 4, 0);
-        func_08865CEC(o, 0);
-        func_09A6F4C0_game_task(o, 0, 0, 0);
-        func_08865A64(o, 0x1000);
+        func_088D5C74((UnkObj_A *)o, 0x34, 4, 0);
+        func_08865CEC((UnkObj_A *)o, 0);
+        func_09A6F4C0_game_task((UnkObj_A *)o, 0, 0, 0);
+        func_08865A64((UnkObj_A *)o, 0x1000);
         break;
     default:
     case 1:
@@ -78,6 +79,6 @@ void func_09A90208_game_task(char *o)
         break;
     }
     if (D_089CC438->unk1C % 10 == 0) {
-        func_09C9A5F0(1, o);
+        func_09C9A5F0(1, (UnkObj_A *)o);
     }
 }

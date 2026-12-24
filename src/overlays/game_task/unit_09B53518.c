@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B53518_game_task.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned short u16;
@@ -12,9 +13,9 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern void func_09AC5228_game_task(char *, s32, s32, s32);
-extern void func_09B52478_game_task(char *);
-extern u16 func_09AC8AF0_game_task(char *, Vec *, Vec *);
+extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
+extern void func_09B52478_game_task(UnkObj_A *);
+extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
 
 /* func_09B53518_game_task: two-step state machine on the byte at +0x1D5.
  * Step 0 sets a random-ish timer at +0x414 and starts animation 4 or 12;
@@ -32,10 +33,10 @@ void func_09B53518_game_task(char *p, u8 mode) {
         switch (mode) {
         case 0:
         default:
-            func_09AC5228_game_task(p, 0xC, 0, 0);
+            func_09AC5228_game_task((UnkObj_A *)p, 0xC, 0, 0);
             break;
         case 1:
-            func_09AC5228_game_task(p, 4, 0, 0);
+            func_09AC5228_game_task((UnkObj_A *)p, 4, 0, 0);
             break;
         }
         break;
@@ -44,10 +45,10 @@ void func_09B53518_game_task(char *p, u8 mode) {
             *(s32 *)(p + 0x414) -= 1;
         }
         if ((s32)(*(u8 *)(p + 0x6DB) != 0) == 1 && *(s32 *)(p + 0x414) <= 0) {
-            func_09B52478_game_task(p);
+            func_09B52478_game_task((UnkObj_A *)p);
             break;
         }
-        *(s32 *)(p + 0x464) = func_09AC8AF0_game_task(p, (Vec *)(p + 0x200), (Vec *)(t + 0x10));
+        *(s32 *)(p + 0x464) = func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)(p + 0x200), (Vec *)(t + 0x10));
         *(s32 *)(p + 0x464) = *(u16 *)(p + 0x464);
         diff = (u16)(*(s32 *)(p + 0x464) - *(s32 *)(p + 0x1F4));
         step = 0x100;

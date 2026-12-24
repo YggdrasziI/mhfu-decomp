@@ -28,8 +28,8 @@ void func_09B9D6B0_game_task(Unk09C18FD0_502C *p, UnkObj_A *o, s32 kind) {
     p->unk18 = o->unk29A;
     func_09B9DA48_game_task((char *)p, o);
     p->unk75 = 0;
-    *(u8 *)((char *)o + 0x33D) = 0;
-    *(u8 *)((char *)o + 0x3F8) = 0;
+    o->unk33D = 0;
+    o->unk3F8 = 0;
     g = D_09C18FD0_game_task;
     n = g->unk502C;
     if (n == 0) {

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B32860_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B32860_game_task: returns 1 when func_08865BAC accepts the object,
  * its byte at +0x613 is 1 and its virtual method at vtable offset 0xDC, called
@@ -69,10 +70,10 @@ struct VObj {
     virtual u8 vfunc_DC(u8);
 };
 
-extern "C" u8 func_08865BAC(void *);
+extern "C" u8 func_08865BAC(UnkObj_A *);
 
 extern "C" bool func_09B32860_game_task(char *p) {
-    if (func_08865BAC(p) == 0) {
+    if (func_08865BAC((UnkObj_A *)p) == 0) {
         return false;
     }
     if (*(u8 *)(p + 0x613) == 1) {

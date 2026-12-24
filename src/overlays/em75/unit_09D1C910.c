@@ -1,3 +1,4 @@
+#include "unk_objects.h"
 #pragma optimize_for_size off
 /* unit_09D1C910: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1C910_em75.
@@ -37,7 +38,7 @@ typedef struct {
 } List;
 
 extern char *D_09D19760;
-extern u8 func_08865BAC(char *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern Obj *func_09C30090(char *, u8);
 extern void func_09C56ED8(Obj *);
 
@@ -59,7 +60,7 @@ void func_09D1C910_em75(char *owner, f32 scale, Vec *a, Vec *b) {
     Obj *o;
     char *g;
 
-    if ((u8)func_08865BAC(owner) != 0) {
+    if ((u8)func_08865BAC((UnkObj_A *)owner) != 0) {
         o = func_09C30090(D_09D19760, *(u8 *)(owner + 0x1E8));
         if (o != 0) {
             func_09C56ED8(o);

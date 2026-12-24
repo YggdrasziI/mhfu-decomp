@@ -54,8 +54,8 @@ void func_09AB1190_lobby_task(UnkObj_A *o, char *m) {
     o->unk200 = o->unk650;
     o->unk204 = o->unk654;
     o->unk208 = o->unk658;
-    o->unk20C = *(f32 *)((char *)o + 0x65C);
-    *(f32 *)((char *)o + 0x210) = o->unk200;
+    o->unk20C = o->unk65C;
+    *(f32 *)&o->pad210[0] = o->unk200;
     o->unk214 = o->unk204;
     o->unk218 = o->unk208;
     o->unk21C = o->unk20C;

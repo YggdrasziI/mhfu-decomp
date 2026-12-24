@@ -1,6 +1,7 @@
 /* unit_09D26BB8: module em17 (ULES01213)
  * Bounds (hypothesis): one function, func_09D26BB8_em17.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 typedef unsigned char u8;
@@ -78,12 +79,12 @@ extern char *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern u16 D_09CE4808[];
 
-extern void func_09AC5228(char *, s32, s32, s32);
+extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u8 func_08864408(char *, s32, f32);
-extern void func_08812F90(char *arg0, s32 arg1, char *arg2);
-extern void func_09D1E2D0_em17(char *, s32);
-extern u8 func_09D1E610_em17(char *);
-extern void func_09D1E7B8_em17(char *);
+extern void func_08812F90(char *arg0, s32 arg1, UnkObj_A *arg2);
+extern void func_09D1E2D0_em17(UnkObj_A *, s32);
+extern u8 func_09D1E610_em17(UnkObj_A *);
+extern void func_09D1E7B8_em17(UnkObj_A *);
 
 void func_09D26BB8_em17(Obj *p) {
     char *q = (char *)p + 0x790;
@@ -117,22 +118,22 @@ void func_09D26BB8_em17(Obj *p) {
             p->b1D5 += 1;
             p->b280 = 0;
             p->w410 &= ~2;
-            func_09AC5228((char *)p, 0x12, 0, 0);
-            func_09D1E2D0_em17((char *)p, 3);
+            func_09AC5228((UnkObj_A *)p, 0x12, 0, 0);
+            func_09D1E2D0_em17((UnkObj_A *)p, 3);
             q[0x18] = 0;
             p->f248 = 20.0f;
             break;
         case 1:
             if (func_08864408(p->c080, 0, 90.0f)) {
                 p->b280 = 2;
-                ok = func_09D1E610_em17((char *)p);
+                ok = func_09D1E610_em17((UnkObj_A *)p);
             }
             if (ok != 0 && p->f204 <= p->f2CC) {
-                func_09AC5228((char *)p, 0x13, 0, 0);
+                func_09AC5228((UnkObj_A *)p, 0x13, 0, 0);
                 p->b1D5 += 1;
                 p->b280 = 0;
                 p->f204 = p->f2CC;
-                func_08812F90(D_089CBBE4, 2, (char *)p);
+                func_08812F90(D_089CBBE4, 2, (UnkObj_A *)p);
             }
             break;
         case 2:
@@ -140,7 +141,7 @@ void func_09D26BB8_em17(Obj *p) {
                 *(s16 *)(q + 6) = 0x96;
                 p->b1D5 += 1;
                 p->b4C0 = 0;
-                func_09D1E7B8_em17((char *)p);
+                func_09D1E7B8_em17((UnkObj_A *)p);
             }
             break;
         }

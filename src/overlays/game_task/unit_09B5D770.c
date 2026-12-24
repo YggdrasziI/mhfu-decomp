@@ -22,7 +22,7 @@ void func_09B5D770_game_task(UnkObj_A *self) {
         func_08865CEC(self, 0);
         break;
     case 1:
-        if (*(s32 *)((char *)self + 0x3F4) >= 0xF0) {
+        if (self->unk3F4 >= 0xF0) {
             func_09B5D6B0_game_task(self);
         }
         break;

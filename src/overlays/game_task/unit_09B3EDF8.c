@@ -26,11 +26,11 @@ void func_09B3EDF8_game_task(UnkObj_A *self, s32 arg1) {
     self->unk35E = 5;
     switch (self->unk1D5) {
     case 0:
-        func_09AD8638_game_task(self);
+        func_09AD8638_game_task((UnkObj_A *)self);
         self->unk1D5 += 1;
         self->unk280 = 0;
         *(u8 *)((char *)self + 0x613) = 1;
-        func_09AC5228_game_task(self, 4, 0, 0);
+        func_09AC5228_game_task((UnkObj_A *)self, 4, 0, 0);
         switch ((u8)arg1) {
         default:
             self->unk200 = 11000.0f;
@@ -65,35 +65,35 @@ void func_09B3EDF8_game_task(UnkObj_A *self, s32 arg1) {
         *(u8 *)((char *)self + 0x613) = 1;
         if (--self->unk414 <= 0) {
             self->unk1D5 += 1;
-            func_09AC5228_game_task(self, 0x16, 0, 0);
+            func_09AC5228_game_task((UnkObj_A *)self, 0x16, 0, 0);
         }
         break;
     case 2:
         if ((s32)((self->unkBC & 1) != 0) == 0) {
             self->unk1D5 += 1;
-            func_09AC5228_game_task(self, 0x33, 0, 0);
+            func_09AC5228_game_task((UnkObj_A *)self, 0x33, 0, 0);
         }
         break;
     case 3:
         if ((s32)((self->unkBC & 1) != 0) == 0) {
             self->unk1D5 += 1;
             self->unk1D7 = 0;
-            func_09AC5228_game_task(self, 0x34, 0, 0);
+            func_09AC5228_game_task((UnkObj_A *)self, 0x34, 0, 0);
         }
         break;
     case 4:
         if ((s32)((self->unkBC & 1) != 0) == 0) {
             if (self->unk1D7 == 0) {
                 self->unk1D7 = 1;
-                func_09AC5228_game_task(self, 0x33, 0, 0);
+                func_09AC5228_game_task((UnkObj_A *)self, 0x33, 0, 0);
             } else {
                 self->unk1D7 = 0;
-                func_09AC5228_game_task(self, 0x34, 0, 0);
+                func_09AC5228_game_task((UnkObj_A *)self, 0x34, 0, 0);
             }
         }
         if (func_0884FB38(D_089CC438, 0x14A) == 1) {
             self->unk1D5 += 1;
-            func_09B31A10_game_task(self, 0, 0);
+            func_09B31A10_game_task((UnkObj_A *)self, 0, 0);
         }
         break;
     }

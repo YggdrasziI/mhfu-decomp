@@ -27,7 +27,7 @@ void func_09AABBC0_lobby_task(UnkObj_A *p) {
     switch (p->unk1D5) {
     case 0:
         func_08865ADC(p, 0, 0, 0);
-        *(s32 *)((char *)p + 0x3F4) = 0;
+        p->unk3F4 = 0;
         *(u16 *)((char *)p + 0x320) = p->unk1F4 = (u16)(p->unk1F4 + 0x8000);
         func_088D5C74(p, 0x1AD, 0, 0);
         p->unk1D5 += 1;

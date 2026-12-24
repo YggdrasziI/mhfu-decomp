@@ -1,6 +1,7 @@
 /* unit_09AF3398: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AF3398_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* Creates a particle at a joint of its owner, shifted by an offset turned with the heading.
@@ -118,7 +119,7 @@ extern char D_09B0D808_lobby_task[];
 extern Obj *func_09C30DA0(char *);
 extern void func_09C56ED8(Obj *);
 extern u16 func_088900C4(char *, s32);
-extern void func_08865F24(char *, Vec *, s16);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern u8 func_09AF4028_lobby_task(Obj *);
 
 static inline void set_pm(Obj *o, PMF pm) {
@@ -127,7 +128,7 @@ static inline void set_pm(Obj *o, PMF pm) {
     }
 }
 
-void func_09AF3398_lobby_task(char *owner, u8 kind) {
+void func_09AF3398_lobby_task(UnkObj_A *owner, u8 kind) {
     Obj *o;
     char *p;
 
@@ -137,7 +138,7 @@ void func_09AF3398_lobby_task(char *owner, u8 kind) {
     }
     func_09C56ED8(o);
     o->kind = kind;
-    o->owner = owner;
+    o->owner = (char *)owner;
     o->h60 = 0x25;
     o->h62 = 0x1E;
     Mtx m;
@@ -147,7 +148,7 @@ void func_09AF3398_lobby_task(char *owner, u8 kind) {
     }
     mtx_rot_y(&m, 6.2831855f * (360.0f * (f32)*(s32 *)(o->owner + 0x1F4) / 65536.0f / 360.0f));
     vec_xform(&m, &v, &v);
-    func_08865F24(o->owner, &o->v70, 10);
+    func_08865F24((UnkObj_A *)o->owner, &o->v70, 10);
     vec_add(&o->v70, &v, &o->v70);
     o->v10 = o->v70;
     o->vA0.x = 0.0f;

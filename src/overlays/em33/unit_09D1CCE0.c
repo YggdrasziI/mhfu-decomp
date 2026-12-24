@@ -1,12 +1,14 @@
 /* unit_09D1CCE0: module em33 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1CCE0_em33.
  */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef unsigned char u8;
 
-extern void func_09D1C180_em33(char *o);
-extern void func_09D1C1F0_em33(char *o);
-extern void func_09D1C298_em33(char *o);
+extern void func_09D1C180_em33(UnkObj_A *o);
+extern void func_09D1C1F0_em33(UnkObj_A *o);
+extern void func_09D1C298_em33(UnkObj_A *o);
 extern void func_09D1C340_em33(char *o, s32 flag);
 extern void func_09D1C440_em33(char *o, s32 flag);
 extern void func_09D1C570_em33(char *o, s32 flag);
@@ -21,9 +23,9 @@ void func_09D1CCE0_em33(char *o)
     *(u8 *)(o + 0x460) = *(u8 *)(o + 0x298);
     *(u8 *)(o + 0x461) = *(u8 *)(o + 0x299);
     switch (*(u8 *)(o + 0x299)) {
-    case 0: func_09D1C180_em33(o); break;
-    case 1: func_09D1C1F0_em33(o); break;
-    case 2: func_09D1C298_em33(o); break;
+    case 0: func_09D1C180_em33((UnkObj_A *)o); break;
+    case 1: func_09D1C1F0_em33((UnkObj_A *)o); break;
+    case 2: func_09D1C298_em33((UnkObj_A *)o); break;
     case 3: func_09D1C340_em33(o, 0); break;
     case 4: func_09D1C440_em33(o, 0); break;
     case 5: func_09D1C570_em33(o, 0); break;

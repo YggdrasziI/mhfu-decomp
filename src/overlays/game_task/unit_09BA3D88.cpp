@@ -1,6 +1,7 @@
 /* unit_09BA3D88: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BA3D88_game_task.
  */
+#include "unk_objects.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -50,9 +51,9 @@ struct VObj {
 
 extern "C" {
 
-extern void func_09A67778_game_task(char *, u16, s32, s32);
+extern void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
 extern void func_09A8B478_game_task(char *);
-extern s32 func_09AA5EB0_game_task(char *);
+extern s32 func_09AA5EB0_game_task(UnkObj_A *);
 extern s32 func_09A6F598_game_task(char *, s32);
 extern s32 func_09BA42E8_game_task(char *);
 
@@ -62,7 +63,7 @@ static inline s32 flag(char *p, s32 k) {
 
 void func_09BA3D88_game_task(char *p) {
     if ((S32(p, 0x484) & 0x4000) && S16(p, 0x55A) >= 0x4B) {
-        if (func_09AA5EB0_game_task(p) > 0) {
+        if (func_09AA5EB0_game_task((UnkObj_A *)p) > 0) {
             func_09A8B478_game_task(p);
         }
         V6C(p, 0, 0x1C, 4);
@@ -98,7 +99,7 @@ void func_09BA3D88_game_task(char *p) {
     }
     if ((U8(p, 0x67C) == 0 || (U8(p, 0x67C) < U8(p, 0x67D) && U8(p, 0x67C) < S16(p, 0x646))) &&
         S32(p, 0x1120) == 2 && S16(p, 0x646) > 0) {
-        func_09A67778_game_task(p, 1, 1, 5);
+        func_09A67778_game_task((UnkObj_A *)p, 1, 1, 5);
     } else if (S32(p, 0x1120) == 3 && U8(p, 0x564) == 0 && flag(p, 0x1000) == 0) {
         V6C(p, 1, 3, 4);
     }

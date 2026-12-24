@@ -1,14 +1,16 @@
 /* unit_09D27968: module em83 (ULES01213)
  * Bounds (hypothesis): one function, func_09D27968_em83.
  */
+#include "unk_objects.h"
+
 /* em83 0x09D27968: runs the handler of the current action (byte +0x299). */
 
 typedef unsigned char u8;
 typedef int s32;
 
-extern void func_09D1E9C0_em83(char *self);
-extern void func_09D1EAA0_em83(char *self);
-extern void func_09D1EBA0_em83(char *self);
+extern void func_09D1E9C0_em83(UnkObj_A *self);
+extern void func_09D1EAA0_em83(UnkObj_A *self);
+extern void func_09D1EBA0_em83(UnkObj_A *self);
 extern void func_09D1EC78_em83(char *self);
 extern void func_09D1ED18_em83(char *self, s32 alt);
 extern void func_09D1EEA8_em83(char *self);
@@ -21,19 +23,19 @@ extern void func_09D1F570_em83(char *self);
 extern void func_09D1F650_em83(char *self);
 extern void func_09D1F7C0_em83(char *self);
 extern void func_09D1F920_em83(char *self);
-extern void func_09D1FA00_em83(char *self);
-extern void func_09D1FAA0_em83(char *self);
+extern void func_09D1FA00_em83(UnkObj_A *self);
+extern void func_09D1FAA0_em83(UnkObj_A *self);
 
 void func_09D27968_em83(char *self) {
     switch (*(u8 *)(self + 0x299)) {
     case 0:
-        func_09D1E9C0_em83(self);
+        func_09D1E9C0_em83((UnkObj_A *)self);
         break;
     case 1:
-        func_09D1EAA0_em83(self);
+        func_09D1EAA0_em83((UnkObj_A *)self);
         break;
     case 2:
-        func_09D1EBA0_em83(self);
+        func_09D1EBA0_em83((UnkObj_A *)self);
         break;
     case 3:
         func_09D1EC78_em83(self);
@@ -93,10 +95,10 @@ void func_09D27968_em83(char *self) {
         func_09D1EEA8_em83(self);
         break;
     case 0x2B:
-        func_09D1FA00_em83(self);
+        func_09D1FA00_em83((UnkObj_A *)self);
         break;
     case 0x2C:
-        func_09D1FAA0_em83(self);
+        func_09D1FAA0_em83((UnkObj_A *)self);
         break;
     }
 }

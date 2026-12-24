@@ -3,6 +3,8 @@
  * Owns a pointer to virtual member at 0x09D53958 ({0, 0x20, 0} = C::v6),
  * 12 bytes, 8-aligned (split as D_09D53958_em75 + D_09D53960_em75).
  */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef unsigned char u8;
 
@@ -21,7 +23,7 @@ typedef void (C::*PMF)();
 extern "C" {
 
 extern s32 D_089CBFFC;
-extern u8 func_08865BAC(char *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern s32 func_0884CBD8(s32, s32, char *, char *, s32);
 
 void func_09D21F78_em75(char *o) {
@@ -29,7 +31,7 @@ void func_09D21F78_em75(char *o) {
     bool r = *(PMF *)(o + 0x4C) == pm;
 
     if (r == true) {
-        if ((u8)func_08865BAC(*(char **)(o + 0xC)) == 1 && *(u8 *)(o + 0x420) != 0) {
+        if ((u8)func_08865BAC((UnkObj_A *)*(char **)(o + 0xC)) == 1 && *(u8 *)(o + 0x420) != 0) {
             char *p = *(char **)(o + 0x44);
 
             func_0884CBD8(D_089CBFFC, 7, p, p + 0x10, 1);

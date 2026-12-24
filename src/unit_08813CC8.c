@@ -2,12 +2,13 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_objects.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
 typedef int s32;
 
-extern void func_08813560(void *, s8, s32, s8);
+extern void func_08813560(void *, s8, UnkObj_A *, s8);
 
 void func_08813CC8(char *arg0) {
     if (*(u8 *)(arg0 + 0xA8D) != 2) {

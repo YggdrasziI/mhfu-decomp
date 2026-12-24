@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CB1ED8_game_sub.
  */
+#include "unk_objects.h"
 
 /* func_09CB1ED8_game_sub: when owner is set and (kind is 7 or
  * func_08865BAC(owner) is true), allocates an object with
@@ -51,8 +52,8 @@ typedef struct Obj {
 } Obj;
 
 extern char *D_09D19760_game_sub;
-extern u8 func_08865BAC(void *);
-extern Mtx *func_08865F68(char *, s32);
+extern u8 func_08865BAC(UnkObj_A *);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern s32 func_08897BD8(Vec *, Vec *, Vec *);
 extern Obj *func_09C308E0_game_sub(char *);
 extern void func_09C56ED8_game_sub(char *);
@@ -98,7 +99,7 @@ void func_09CB1ED8_game_sub(char *owner, u8 kind, u8 b2A, f32 f3C, u8 b360) {
     flag = 0;
     if (kind == 7) {
         flag = 1;
-    } else if ((func_08865BAC(owner) & 0xFF) == 0) {
+    } else if ((func_08865BAC((UnkObj_A *)owner) & 0xFF) == 0) {
         return;
     }
     o = func_09C308E0_game_sub(D_09D19760_game_sub);
@@ -115,7 +116,7 @@ void func_09CB1ED8_game_sub(char *owner, u8 kind, u8 b2A, f32 f3C, u8 b360) {
         o->flags |= 4;
     }
     if (o->kind == 3) {
-        m = func_08865F68(owner, 0x12);
+        m = func_08865F68((UnkObj_A *)owner, 0x12);
         o->h3A = (s16)(s32)(0.5f + 65536.0f * func_09CB2178_game_sub(m->r[0].x, m->r[0].z) / 6.2831855f);
         o->h362 = (s16)(s32)(0.5f + 65536.0f * -func_09CB2178_game_sub(m->r[0].y,
             func_09CB2150_game_sub(m->r[0].x * m->r[0].x + m->r[0].z * m->r[0].z)) / 6.2831855f);

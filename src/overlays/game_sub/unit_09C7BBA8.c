@@ -2,6 +2,8 @@
  *
  * Bounds (hypothesis): one function, func_09C7BBA8_game_sub.
  */
+#include "unk_objects.h"
+
 /* func_09C7BBA8_game_sub: if the entity passes func_08865BAC, allocates an
  * object (func_09C2E958_game_sub), pushes it at the head of the list at
  * D_09D19760_game_sub + 0x19030 (count at +0x19034), initialises it
@@ -40,7 +42,7 @@ typedef struct {
 
 extern char *D_09D19760_game_sub;
 extern char *D_08A631A0;
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern Obj *func_09C2E958_game_sub(char *);
 extern void func_09C56ED8_game_sub(Obj *);
 extern unsigned short func_088900C4(char *, s32);
@@ -49,7 +51,7 @@ void func_09C7BBA8_game_sub(char *ent, f32 *pos, u8 a, u8 kind, f32 f, s16 id, u
     Obj *o;
     char *g;
 
-    if ((u8)func_08865BAC(ent) == 1) {
+    if ((u8)func_08865BAC((UnkObj_A *)ent) == 1) {
         o = func_09C2E958_game_sub(D_09D19760_game_sub);
         if (o != 0) {
             g = D_09D19760_game_sub;

@@ -23,7 +23,7 @@ typedef struct Sub {
 } Sub;
 
 void func_09D2DC40_em75(UnkObj_A *o, s32 arg1) {
-    Sub *s = (Sub *)((char *)o + 0x790);
+    Sub *s = (Sub *)(o->unk790);
 
     switch (o->unk1D5) {
     case 0:

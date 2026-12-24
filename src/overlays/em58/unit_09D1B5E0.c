@@ -50,7 +50,7 @@ void func_09D1B5E0_em58(UnkObj_A *p) {
         *(u8 *)(q + 0x48) = 1;
     } else {
         p->unk4B9 = 1;
-        *(u8 *)((char *)p + 0x4BA) = 0xF;
+        p->unk4BA = 0xF;
         p->unk4B6 = 0;
         *(u8 *)(q + 0x48) = 0;
         *(u8 *)(q + 0x47) = 0x63;

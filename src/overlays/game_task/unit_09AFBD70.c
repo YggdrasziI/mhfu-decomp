@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AFBD70_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AFBD70_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
@@ -14,8 +15,8 @@ typedef struct Vec3 {
 
 extern u8 func_08864348(char *, s32, f32);
 extern char *func_0886421C(char *, s32);
-extern s32 func_08866284(char *);
-extern s32 func_08865F8C(char *, s32, s32, s32, s32, Vec3 *, s32, s32, s32);
+extern s32 func_08866284(UnkObj_A *);
+extern s32 func_08865F8C(UnkObj_A *, s32, s32, s32, s32, Vec3 *, s32, s32, s32);
 
 void func_09AFBD70_game_task(char *o, s32 n, s32 id, s32 node) {
     f32 v[4]; /* 16 bytes: a 12-byte local lands 4 bytes too high */
@@ -29,6 +30,6 @@ void func_09AFBD70_game_task(char *o, s32 n, s32 id, s32 node) {
         v[0] = src->x;
         v[1] = src->y;
         v[2] = src->z;
-        func_08865F8C(o, id, 0, func_08866284(o), node, (Vec3 *)v, 0xF, 0, 0);
+        func_08865F8C((UnkObj_A *)o, id, 0, func_08866284((UnkObj_A *)o), node, (Vec3 *)v, 0xF, 0, 0);
     }
 }

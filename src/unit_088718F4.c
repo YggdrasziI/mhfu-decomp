@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -17,9 +18,9 @@ extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0D0;
 
 extern s32 func_0887184C(char *, s32);
-extern char *func_0886DD3C(char *, char *);
+extern char *func_0886DD3C(char *, UnkObj_A *);
 extern void func_09AF4050(char *);
-extern void func_0886AB7C(char *, char *);
+extern void func_0886AB7C(char *, UnkObj_A *);
 extern void func_08871B34(char *, char *);
 extern void func_09AB2E68(char *, s32);
 extern void func_0886D2E4(char *, u16);
@@ -48,13 +49,13 @@ void func_088718F4(char *arg0) {
         if (func_0887184C(arg0, *(u8 *)(obj + 0x1E8)) == 0) {
             continue;
         }
-        p = func_0886DD3C(arg0, obj);
+        p = func_0886DD3C(arg0, (UnkObj_A *)obj);
         if (p != 0 && *(s16 *)(p + 0x2E) != 1) {
             if (*(u8 *)(obj + 0x1E8) == 0x17) {
                 func_09AF4050(obj);
             }
             if (*(u8 *)(obj + 0x1D4) >= 2 || *(u8 *)(obj + 0x298) == 5) {
-                func_0886AB7C(arg0, obj);
+                func_0886AB7C(arg0, (UnkObj_A *)obj);
                 if (*(s16 *)(p + 0x2E) & 4) {
                     *(s16 *)(p + 0x2E) = 2;
                     *(s16 *)(p + 0x32) = -1;

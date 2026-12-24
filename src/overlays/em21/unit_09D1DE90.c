@@ -1,6 +1,8 @@
 /* unit_09D1DE90: module em21 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1DE90_em21.
  */
+#include "unk_objects.h"
+
 /* func_09D1DE90_em21 (em21.ovl, ULES01213): picks the nearest of four
  * points (from func_09AD1D08) to the position at +0x200, writes the next
  * point (index + 1, modulo 4) to out and returns the index. Names are
@@ -24,7 +26,7 @@ typedef struct Vec3 {
 
 extern UnkRec1D0_A D_09BB89B0[];
 
-Vec3 *func_09AD1D08(char *p, s32 id);
+Vec3 *func_09AD1D08(UnkObj_A *p, s32 id);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -73,7 +75,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-u8 func_09D1DE90_em21(char *p, Vec3 *out) {
+u8 func_09D1DE90_em21(UnkObj_A *p, Vec3 *out) {
     Vec3 *v;
     Vec pt;
     f32 d[4];
@@ -83,7 +85,7 @@ u8 func_09D1DE90_em21(char *p, Vec3 *out) {
     u8 idx;
     Vec3 *e;
 
-    v = func_09AD1D08(p, *(s32 *)((char *)D_09BB89B0[*(u8 *)(p + 0x1E8)].unk158 + 8));
+    v = func_09AD1D08(p, *(s32 *)((char *)D_09BB89B0[p->unk1E8].unk158 + 8));
     if (v == 0) {
         k = 0;
         out->x = 1000.0f;
@@ -92,7 +94,7 @@ u8 func_09D1DE90_em21(char *p, Vec3 *out) {
     } else {
         for (i = 0; i < 4; i++) {
             vec_set(&pt, v[i].x, v[i].y, v[i].z, 0.0f);
-            d[i] = dist_xz((Vec *)(p + 0x200), &pt);
+            d[i] = dist_xz((Vec *)((char *)p + 0x200), &pt);
         }
         best = d[0];
         k = 0;

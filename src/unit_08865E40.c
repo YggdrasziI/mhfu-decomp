@@ -2,23 +2,24 @@
  *
  * Bounds (hypothesis): 2 small functions between code still in assembly.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 
-void func_08865E40(char *arg0) {
-    *(s32 *)(arg0 + 0x240) = 0;
-    *(s32 *)(arg0 + 0x244) = 0;
-    *(s32 *)(arg0 + 0x248) = 0;
-    *(s32 *)(arg0 + 0x24C) = 0;
-    *(s32 *)(arg0 + 0x250) = 0;
-    *(s32 *)(arg0 + 0x254) = 0;
-    *(s32 *)(arg0 + 0x258) = 0;
-    *(s32 *)(arg0 + 0x25C) = 0;
+void func_08865E40(UnkObj_A *arg0) {
+    *(s32 *)&arg0->unk240 = 0;
+    *(s32 *)&arg0->unk244 = 0;
+    *(s32 *)&arg0->unk248 = 0;
+    *(s32 *)&arg0->pad24C[0] = 0;
+    *(s32 *)&arg0->unk250 = 0;
+    *(s32 *)&arg0->unk254 = 0;
+    *(s32 *)&arg0->unk258 = 0;
+    arg0->unk25C = 0;
 }
 
-void func_08865E64(char *arg0) {
-    *(s32 *)(arg0 + 0x250) = 0;
-    *(s32 *)(arg0 + 0x254) = 0;
-    *(s32 *)(arg0 + 0x258) = 0;
-    *(s32 *)(arg0 + 0x25C) = 0;
+void func_08865E64(UnkObj_A *arg0) {
+    *(s32 *)&arg0->unk250 = 0;
+    *(s32 *)&arg0->unk254 = 0;
+    *(s32 *)&arg0->unk258 = 0;
+    arg0->unk25C = 0;
 }

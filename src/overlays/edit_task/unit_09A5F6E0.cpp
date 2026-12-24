@@ -1,6 +1,7 @@
 /* unit_09A5F6E0: module edit_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F6E0_edit_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* Loading step (state at +0x1C): creates the two models (+0x60, +0x64) as their
@@ -64,7 +65,7 @@ extern void func_0884B284(char *);
 extern char *func_08859B44(void *, s32, s32);
 extern void func_08859C40(void *, char *);
 extern void func_08860A04(char *, s16);
-extern char *func_08864440(char *);
+extern char *func_08864440(UnkObj_A *);
 extern char *func_08864544(s32, char *);
 extern void func_088664F8(char *);
 extern void func_08866C04(char *, s32, s32);
@@ -95,7 +96,7 @@ static inline char *make(char *g, char *mem, s32 size, char *vt) {
 
     memset(mem, 0, size);
     if ((p = func_08864544(size, mem)) != 0) {
-        func_08864440(p);
+        func_08864440((UnkObj_A *)p);
         *(char **)p = vt;
     }
     if (p == 0) {

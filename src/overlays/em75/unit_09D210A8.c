@@ -3,6 +3,8 @@
  * Same as func_09AADFC8_game_task with another allocator and the float
  * argument stored at +0x60.
  */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef unsigned char u8;
 typedef float f32;
@@ -22,7 +24,7 @@ typedef struct {
 } List;
 
 extern char *D_09D19760;
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern Obj *func_09C304F8(char *);
 extern void func_09C56ED8(Obj *);
 
@@ -30,7 +32,7 @@ void func_09D210A8_em75(char *ent, f32 scale) {
     Obj *o;
     char *g;
 
-    if ((u8)func_08865BAC(ent) != 0) {
+    if ((u8)func_08865BAC((UnkObj_A *)ent) != 0) {
         o = func_09C304F8(D_09D19760);
         if (o != 0) {
             func_09C56ED8(o);

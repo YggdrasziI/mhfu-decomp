@@ -1,6 +1,7 @@
 /* unit_09ACE9D8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ACE9D8_lobby_task.
  */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -185,7 +186,7 @@ static inline void waypoint(char *self, Vec *out) {
 #define S32(o) (*(s32 *)(self + (o)))
 #define F32(o) (*(f32 *)(self + (o)))
 
-extern void func_09ABEBF0_lobby_task(char *, s32);
+extern void func_09ABEBF0_lobby_task(UnkObj_A *, s32);
 
 void func_09ACE9D8_lobby_task(char *self) {
     Vec target;
@@ -203,7 +204,7 @@ void func_09ACE9D8_lobby_task(char *self) {
         U8(0x482) = 1;
         S32(0x1F4) += S16(0x502);
         if (--S16(0x504) <= 0) {
-            func_09ABEBF0_lobby_task(self, 1);
+            func_09ABEBF0_lobby_task((UnkObj_A *)self, 1);
         }
         break;
     }

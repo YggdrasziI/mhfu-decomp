@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 
 /* func_0888FACC */
 typedef int s32;
@@ -13,7 +14,7 @@ typedef struct {
 
 extern char *D_089CBBE4;
 
-extern void func_08865F24(s32 arg0, Vec *arg1, s16 arg2);
+extern void func_08865F24(UnkObj_A *arg0, Vec *arg1, s16 arg2);
 
 static inline void vec_sub3(Vec *dst, Vec *a, Vec *b) {
     asm {
@@ -43,7 +44,7 @@ s32 func_0888FACC(Vec *arg0, Vec *arg1) {
     Vec d;
     s32 obj = *(s32 *)(D_089CBBE4 + 0xA84);
 
-    func_08865F24(obj, arg1, 0x14);
+    func_08865F24((UnkObj_A *)obj, arg1, 0x14);
     if (arg1->y >= arg0->y) {
         return 0;
     }
@@ -51,7 +52,7 @@ s32 func_0888FACC(Vec *arg0, Vec *arg1) {
     if (vec_dot(arg0 + 3, &d) > 0.0f) {
         return 1;
     }
-    func_08865F24(obj, arg1, 2);
+    func_08865F24((UnkObj_A *)obj, arg1, 2);
     vec_sub3(&d, arg1, arg0);
     if (vec_dot(arg0 + 3, &d) > 0.0f) {
         return 1;

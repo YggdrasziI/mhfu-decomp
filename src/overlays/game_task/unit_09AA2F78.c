@@ -40,7 +40,7 @@ void func_09AA2F78_game_task(UnkObj_A *p, s32 a1) {
         } else {
             func_088D5C74(p, 0x1A0, 4, 0);
         }
-        *(s32 *)((char *)p + 0x3F4) = 0;
+        p->unk3F4 = 0;
         return;
     case 1:
         break;
@@ -70,21 +70,21 @@ void func_09AA2F78_game_task(UnkObj_A *p, s32 a1) {
         }
         if ((u8)flag && (u8)func_088D6A1C(p, 0xAD) == 1) {
             v = 0x40666666;
-            *(s32 *)((char *)p + 0x94) = v;
+            *(s32 *)&p->unk94 = v;
             *(s32 *)((char *)p + 0xD4) = v;
         } else {
             v = 0x40000000;
-            *(s32 *)((char *)p + 0x94) = v;
+            *(s32 *)&p->unk94 = v;
             *(s32 *)((char *)p + 0xD4) = v;
         }
     } else {
         if ((u8)func_088D6A1C(p, 0xAD) == 1) {
             v = 0x4059999A;
-            *(s32 *)((char *)p + 0x94) = v;
+            *(s32 *)&p->unk94 = v;
             *(s32 *)((char *)p + 0xD4) = v;
         } else {
             v = 0x40000000;
-            *(s32 *)((char *)p + 0x94) = v;
+            *(s32 *)&p->unk94 = v;
             *(s32 *)((char *)p + 0xD4) = v;
         }
     }

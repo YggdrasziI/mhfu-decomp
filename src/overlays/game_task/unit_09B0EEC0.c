@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B0EEC0_game_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_09B0EEC0_game_task: refreshes the state copy at +0x796 from +0x324
@@ -16,7 +17,7 @@ typedef int s32;
 extern Unk089CC438 *D_089CC438;
 extern u8 func_08864348(char *, s32, float);
 extern u8 func_08864408(char *, s32, float);
-extern void func_09C6F220(char *, s32, s32);
+extern void func_09C6F220(UnkObj_A *, s32, s32);
 extern void func_09C8A430(float, char *, s32, s32);
 
 void func_09B0EEC0_game_task(char *p) {
@@ -38,7 +39,7 @@ void func_09B0EEC0_game_task(char *p) {
         break;
     case 0x3EB:
         if (func_08864348(p + 0x80, 0, 16.0f)) {
-            func_09C6F220(p, 0x10, 7);
+            func_09C6F220((UnkObj_A *)p, 0x10, 7);
         }
         if (func_08864348(p + 0x80, 0, 46.0f)) {
             func_09C8A430(1.0f, p, 0x1C, 0);

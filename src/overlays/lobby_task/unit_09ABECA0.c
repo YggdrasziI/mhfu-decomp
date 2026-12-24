@@ -1,20 +1,22 @@
 /* unit_09ABECA0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ABECA0_lobby_task.
  */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef unsigned char u8;
 
-extern void func_09ABEDA0_lobby_task(char *, s32);
-extern void func_09ABEE98_lobby_task(char *);
-extern void func_09ABEEE0_lobby_task(char *);
-extern void func_09ABEF30_lobby_task(char *, s32);
-extern void func_09ABF280_lobby_task(char *, s32);
-extern void func_09ABF320_lobby_task(char *);
-extern void func_09ABF7E8_lobby_task(char *);
-extern void func_09ABF850_lobby_task(char *);
+extern void func_09ABEDA0_lobby_task(UnkObj_A *, s32);
+extern void func_09ABEE98_lobby_task(UnkObj_A *);
+extern void func_09ABEEE0_lobby_task(UnkObj_A *);
+extern void func_09ABEF30_lobby_task(UnkObj_A *, s32);
+extern void func_09ABF280_lobby_task(UnkObj_A *, s32);
+extern void func_09ABF320_lobby_task(UnkObj_A *);
+extern void func_09ABF7E8_lobby_task(UnkObj_A *);
+extern void func_09ABF850_lobby_task(UnkObj_A *);
 
-void func_09ABECA0_lobby_task(char *o) {
-    switch (*(u8 *)(o + 0x299)) {
+void func_09ABECA0_lobby_task(UnkObj_A *o) {
+    switch (o->unk299) {
     case 0x66:
     case 0x69:
     case 0x6A:

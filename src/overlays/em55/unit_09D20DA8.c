@@ -1,6 +1,7 @@
 /* func_09D20DA8_em55: point of func_08865F24 (key 14) plus the table offset
  * D_09D2AF60_em55[idx] transformed by the matrix of func_08865F68 (key 14),
  * passed to func_09ACB3E0. Names are hypotheses read from the code. */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef short s16;
@@ -23,10 +24,10 @@ typedef struct Mtx {
 extern const Vec3 D_09D2AF60_em55[];
 extern s8 D_089AA1C8[];
 
-extern void func_08865F24(char *, Vec *, s16);
-extern char *func_08865F68(char *, s32);
-extern s32 func_08866284(char *);
-extern void func_09ACB3E0(char *, s32, s32, s32, s32, Vec *, s32);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
+extern char *func_08865F68(UnkObj_A *, s32);
+extern s32 func_08866284(UnkObj_A *);
+extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 
 static inline void mtx_copy(Mtx *dst, char *src) {
     asm {
@@ -63,11 +64,11 @@ void func_09D20DA8_em55(char *p, s32 arg1, s32 idx, s32 arg3) {
     off.x = t->x;
     off.y = t->y;
     off.z = t->z;
-    func_08865F24(p, &pos, 14);
-    mtx_copy(&m, func_08865F68(p, 14));
+    func_08865F24((UnkObj_A *)p, &pos, 14);
+    mtx_copy(&m, func_08865F68((UnkObj_A *)p, 14));
     vec_xform(&m, &off, &r);
     pos.x = pos.x + r.x;
     pos.y = pos.y + r.y;
     pos.z = pos.z + r.z;
-    func_09ACB3E0(p, arg1, D_089AA1C8[*(u8 *)(p + 0x1E8)], func_08866284(p), 0, &pos, arg3);
+    func_09ACB3E0((UnkObj_A *)p, arg1, D_089AA1C8[*(u8 *)(p + 0x1E8)], func_08866284((UnkObj_A *)p), 0, &pos, arg3);
 }

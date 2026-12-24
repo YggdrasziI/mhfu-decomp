@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -27,7 +28,7 @@ extern void func_08821A10(char *, s32, s32);
 extern void func_08823174(char *, s32, s32, s16 *, s16 *, s16 *);
 extern s32 func_0885F7D4(char *, s32);
 extern char *func_0885F82C(char *, s32);
-extern s16 func_088DA740(s32, u16, s32);
+extern s16 func_088DA740(UnkObj_A *, u16, s32);
 extern void func_08821924(char *, s32);
 extern u8 func_08823960(char *, s32, s16);
 extern char *func_0885151C(Unk089CC438 *, u16);
@@ -80,8 +81,8 @@ void func_088232A0(char *arg0, s32 arg1, s16 arg2, u16 arg3, s32 arg4) {
         e = func_0885F82C(D_08A62C54, idx);
         a9E = D_08938608[lowbit(*(u16 *)(e + 2))];
         k2 = D_08938608[lowbit(*(u16 *)(e + 6))];
-        a9C = func_088DA740(s3, *(u16 *)(e + 2), *(s16 *)(e + 4));
-        a3C = func_088DA740(s3, *(u16 *)(e + 6), *(s16 *)(e + 8));
+        a9C = func_088DA740((UnkObj_A *)s3, *(u16 *)(e + 2), *(s16 *)(e + 4));
+        a3C = func_088DA740((UnkObj_A *)s3, *(u16 *)(e + 6), *(s16 *)(e + 8));
     } else {
         k2 = -1;
     }
@@ -103,8 +104,8 @@ void func_088232A0(char *arg0, s32 arg1, s16 arg2, u16 arg3, s32 arg4) {
             e = func_0885F82C(D_08A62C54, idx);
             b98 = D_08938608[lowbit(*(u16 *)(e + 2))];
             b38 = D_08938608[lowbit(*(u16 *)(e + 6))];
-            b96 = func_088DA740(s3, *(u16 *)(e + 2), *(s16 *)(e + 4));
-            b34 = func_088DA740(s3, *(u16 *)(e + 6), *(s16 *)(e + 8));
+            b96 = func_088DA740((UnkObj_A *)s3, *(u16 *)(e + 2), *(s16 *)(e + 4));
+            b34 = func_088DA740((UnkObj_A *)s3, *(u16 *)(e + 6), *(s16 *)(e + 8));
         } else {
             b38 = -1;
         }

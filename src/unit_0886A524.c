@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 
 /* func_0886A524: is the current entry of the slot matching a1->0x1E8 the last one */
 typedef signed char s8;
@@ -22,8 +23,8 @@ typedef struct {
 
 #pragma optimize_for_size off
 
-s32 func_0886A524(Owner *a0, u8 *a1) {
-    u8 id = a1[0x1E8];
+s32 func_0886A524(Owner *a0, UnkObj_A *a1) {
+    u8 id = ((u8 *)a1)[0x1E8];
     s32 i;
     Owner *p = a0;
 

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09B65808_game_task.
  * Same code as func_09B62FD0_game_task (src/overlays/game_task/unit_09B62FD0.c) with other symbols.
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 
 typedef int s32;
@@ -11,7 +12,7 @@ extern char *func_08859B44(void *, s32, s32);
 extern void memset(void *, s32, s32);
 extern char *func_09B67158_game_task(s32, char *);
 extern char *func_09D258F0(char *);
-extern void func_09D25988(char *, s32, s32);
+extern void func_09D25988(char *, UnkObj_A *, s32);
 
 static inline char *make(char *mem) {
     char *p;
@@ -23,7 +24,7 @@ static inline char *make(char *mem) {
     return p;
 }
 
-void func_09B65808_game_task(Unk09C18FD0 *arg0, s32 arg1, s32 arg2) {
+void func_09B65808_game_task(Unk09C18FD0 *arg0, UnkObj_A *arg1, s32 arg2) {
     char *mem;
     char *p;
 

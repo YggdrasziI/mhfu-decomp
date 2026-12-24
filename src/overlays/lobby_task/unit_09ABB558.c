@@ -1,6 +1,8 @@
 /* unit_09ABB558: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ABB558_lobby_task.
  */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
@@ -9,13 +11,13 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-extern void func_08864554(char *);
-extern void func_08865ADC(char *, s32, s32, s32);
+extern void func_08864554(UnkObj_A *);
+extern void func_08865ADC(UnkObj_A *, s32, s32, s32);
 extern void func_09ABE318_lobby_task(char *);
 
 void func_09ABB558_lobby_task(char *self) {
-    func_08864554(self);
-    func_08865ADC(self, 0, 0, 0);
+    func_08864554((UnkObj_A *)self);
+    func_08865ADC((UnkObj_A *)self, 0, 0, 0);
     *(u8 *)(self + 0x482) = 0;
     *(u8 *)(self + 0x483) = 0;
     *(u8 *)(self + 0x48F) = 0;

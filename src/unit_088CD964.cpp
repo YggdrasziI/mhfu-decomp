@@ -8,6 +8,7 @@
  *
  * C++: the flag tests are bool conversions.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 typedef unsigned char u8;
@@ -22,7 +23,7 @@ extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
 extern char *D_09C121B0;
 extern void func_08813DAC(char *);
-extern void func_08813560(char *, s32, char *, s8);
+extern void func_08813560(char *, s32, UnkObj_A *, s8);
 extern u8 func_0884FC74(Unk089CC438 *, u8);
 
 static inline char *get_obj(s32 i) {
@@ -48,7 +49,7 @@ void func_088CD964(char *arg0, u8 *arg1) {
         p = get_obj(i);
         if (p != 0 && (bool) (*(u32 *)(p + 4) & 1) != 0 && arg1[5] == func_0884FC74(D_089CC438, *(u8 *)(p + 0x1E8))) {
             func_08813DAC(D_089CBBE4);
-            func_08813560(D_089CBBE4, arg1[4], p, 0);
+            func_08813560(D_089CBBE4, arg1[4], (UnkObj_A *)p, 0);
             return;
         }
         i++;

@@ -1,6 +1,8 @@
 /* unit_09D1AE70: module em58 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1AE70_em58.
  */
+#include "unk_objects.h"
+
 /* func_09D1AE70_em58: when the s8 at +0x7D7 is not positive, sets the effect
  * slot at +0x7D6 to -1; otherwise picks an effect id from the quest mode (6
  * when flag 0x400000 of D_08A62C7C+0x28 is set, else the s8 at +0x44 of its
@@ -34,13 +36,13 @@ extern char *D_08A62C7C;
 extern void func_09D1ADA0_em58(char *, Vec *);
 extern s32 func_0886CC24(void *, Ent *, Vec *);
 
-void func_09D1AE70_em58(char *p) {
+void func_09D1AE70_em58(UnkObj_A *p) {
     Vec pos;
     Ent e;
     s8 mode;
-    char *s = p + 0x790;
+    char *s = p->unk790;
 
-    if (*(s8 *)(p + 0x7D7) <= 0) {
+    if (*(s8 *)((char *)p + 0x7D7) <= 0) {
         *(s8 *)(s + 0x46) = -1;
         return;
     }
@@ -73,9 +75,9 @@ void func_09D1AE70_em58(char *p) {
     }
     e.kind = 2;
     e.count = *(s8 *)(s + 0x47);
-    e.v18 = *(u16 *)(p + 0x29A);
+    e.v18 = p->unk29A;
     e.v1A = 1;
     e.v1C = 0;
-    func_09D1ADA0_em58(p, &pos);
+    func_09D1ADA0_em58((char *)p, &pos);
     *(s8 *)(s + 0x46) = func_0886CC24(D_08A62C7C, &e, &pos);
 }

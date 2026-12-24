@@ -1,6 +1,7 @@
 /* unit_09D2E560: module em54 (ULES01213)
  * Bounds (hypothesis): one function, func_09D2E560_em54.
  */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef signed char s8;
@@ -8,7 +9,7 @@ typedef unsigned char u8;
 
 extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);
-extern s32 func_09AD7708(char *p, unsigned short arg1);
+extern s32 func_09AD7708(UnkObj_A *p, unsigned short arg1);
 
 void func_09D2E560_em54(char *p, s32 kind) {
     s32 n;
@@ -34,12 +35,12 @@ void func_09D2E560_em54(char *p, s32 kind) {
         case 2:
             switch (i) {
             case 2:
-                if ((u8)func_09AD7708(p, 0) == 1) {
+                if ((u8)func_09AD7708((UnkObj_A *)p, 0) == 1) {
                     e[3] = 0;
                 }
                 break;
             case 3:
-                if ((u8)func_09AD7708(p, 0) != 1) {
+                if ((u8)func_09AD7708((UnkObj_A *)p, 0) != 1) {
                     e[3] = 0;
                 }
                 break;
@@ -48,22 +49,22 @@ void func_09D2E560_em54(char *p, s32 kind) {
         case 3:
             switch (i) {
             case 4:
-                if ((u8)func_09AD7708(p, 1) == 1) {
+                if ((u8)func_09AD7708((UnkObj_A *)p, 1) == 1) {
                     e[3] = 0;
                 }
                 break;
             case 5:
-                if ((u8)func_09AD7708(p, 1) != 1) {
+                if ((u8)func_09AD7708((UnkObj_A *)p, 1) != 1) {
                     e[3] = 0;
                 }
                 break;
             case 6:
-                if ((u8)func_09AD7708(p, 1) == 1) {
+                if ((u8)func_09AD7708((UnkObj_A *)p, 1) == 1) {
                     e[3] = 0;
                 }
                 break;
             case 7:
-                if ((u8)func_09AD7708(p, 1) != 1) {
+                if ((u8)func_09AD7708((UnkObj_A *)p, 1) != 1) {
                     e[3] = 0;
                 }
                 break;

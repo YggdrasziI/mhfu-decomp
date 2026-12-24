@@ -2,6 +2,8 @@
  *
  * Bounds (hypothesis): one function, func_09CB14D0_game_sub.
  */
+#include "unk_objects.h"
+
 /* func_09CB14D0_game_sub: allocates an object (func_09C307D8_game_sub),
  * initialises it (func_09C56ED8_game_sub), stores its parameters, pushes it
  * at the head of the list at D_09D19760_game_sub + 0x19030 (count at
@@ -46,8 +48,8 @@ typedef struct {
 extern char *D_09D19760_game_sub;
 extern Obj *func_09C307D8_game_sub(char *);
 extern void func_09C56ED8_game_sub(Obj *);
-extern s32 func_08866284(char *);
-extern void func_09ACB3E0(char *, s32, s32, s32, s32, Vec *, s32);
+extern s32 func_08866284(UnkObj_A *);
+extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -137,7 +139,7 @@ void func_09CB14D0_game_sub(s32 a, char *owner, Vec *pos, f32 x, f32 y, s32 c,
             vec_set(&v, 0.0f, 0.0f, 0.0f, 0.0f);
             vec_rot_y(&v, o->f68);
             vec_add(&o->v70, &v, &o->pos);
-            func_09ACB3E0(own, o->w88, o->w8C, func_08866284(own), 1, &o->pos, o->w90);
+            func_09ACB3E0((UnkObj_A *)own, o->w88, o->w8C, func_08866284((UnkObj_A *)own), 1, &o->pos, o->w90);
             break;
         }
     }

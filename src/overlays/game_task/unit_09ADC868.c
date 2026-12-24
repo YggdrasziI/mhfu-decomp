@@ -34,7 +34,7 @@ void func_09ADC868_game_task(UnkObj_A *p) {
         p->unk280 = 0;
         p->unk410 &= ~2;
         v = func_09AC8AF0_game_task(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
-        *(s32 *)((char *)p + 0x464) = v;
+        *(s32 *)&p->pad462[2] = v;
         a = (u16)(v - p->unk1F4);
         c = p->unk1E8;
         if ((c == 0x45 && a <= 0x4000) || a >= 0xC000 || (c != 0x45 && a <= 0x3000) || a >= 0xD000) {
@@ -73,9 +73,9 @@ void func_09ADC868_game_task(UnkObj_A *p) {
                 break;
             }
             cur = p->unk1F4;
-            diff = (u16)(*(s32 *)((char *)p + 0x464) - (u16)cur);
+            diff = (u16)(*(s32 *)&p->pad462[2] - (u16)cur);
             if ((u16)(diff + d) < d * 2) {
-                p->unk1F4 = *(s32 *)((char *)p + 0x464);
+                p->unk1F4 = *(s32 *)&p->pad462[2];
             } else if (diff < 0x8000) {
                 p->unk1F4 = (u16)(cur + d);
             } else {

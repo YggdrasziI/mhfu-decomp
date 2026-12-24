@@ -1,7 +1,7 @@
 /* unit_09ABD4E8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ABD4E8_lobby_task.
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -184,7 +184,7 @@ extern u8 D_09B08658_lobby_task;
 extern void func_088140C4(char *, Vec *);
 extern u16 func_088147C8(char *);
 
-void func_09ABD4E8_lobby_task(char *self) {
+void func_09ABD4E8_lobby_task(UnkObj_A *self) {
     Vec pos;
     IVec rot;
     Vec pos2;
@@ -193,47 +193,47 @@ void func_09ABD4E8_lobby_task(char *self) {
     f32 dist;
     s32 ang;
 
-    if (*(u8 *)(self + 0x4E9) & 4) {
+    if (self->unk4E9 & 4) {
         func_088140C4(D_089CBBE4, &pos);
         rot.x = 0;
         rot.y = func_088147C8(D_089CBBE4);
         rot.z = 0;
         rot.w = 0;
-        v.x = *(f32 *)(self + 0x200) - pos.x;
+        v.x = self->unk200 - pos.x;
         v.y = 0.0f;
-        v.z = *(f32 *)(self + 0x208) - pos.z;
+        v.z = self->unk208 - pos.z;
         v.w = 0.0f;
         vec_normalize(&v);
         ang = vec_yaw(&v);
-        if (180.0f * to_rad((ang - rot.y) & 0xFFFF) / 3.1415927f >= 0.0f && (*(s32 *)(self + 4) & 2)) {
-                if (vec_dist((Vec *)(self + 0x200), &pos) >= 2264.9875f) {
-                    *(u8 *)(self + 0x4E9) |= 2;
+        if (180.0f * to_rad((ang - rot.y) & 0xFFFF) / 3.1415927f >= 0.0f && (self->unk4 & 2)) {
+                if (vec_dist((Vec *)((char *)self + 0x200), &pos) >= 2264.9875f) {
+                    self->unk4E9 |= 2;
                 } else {
-                    *(u8 *)(self + 0x4E9) &= ~2;
+                    self->unk4E9 &= ~2;
                 }
         } else {
-            *(u8 *)(self + 0x4E9) |= 2;
+            self->unk4E9 |= 2;
         }
     }
-    if ((*(u8 *)(self + 0x4E9) & 0x10) || (*(u8 *)(self + 0x4E9) & 0x20)) {
+    if ((self->unk4E9 & 0x10) || (self->unk4E9 & 0x20)) {
         func_088140C4(D_089CBBE4, &pos2);
-        dist = vec_dist((Vec *)(self + 0x200), &pos2);
-        if (*(u8 *)(self + 0x4E9) & 0x10) {
+        dist = vec_dist((Vec *)((char *)self + 0x200), &pos2);
+        if (self->unk4E9 & 0x10) {
             range = 2000.0f;
-        } else if (*(u8 *)(self + 0x4E9) & 0x20) {
+        } else if (self->unk4E9 & 0x20) {
             range = 3000.0f;
         }
         if (dist < range) {
-            if (*(u8 *)(self + 0x230) <= 255 - D_09B08658_lobby_task) {
-                *(u8 *)(self + 0x230) += D_09B08658_lobby_task;
+            if (self->unk230 <= 255 - D_09B08658_lobby_task) {
+                self->unk230 += D_09B08658_lobby_task;
             } else {
-                *(u8 *)(self + 0x230) = 255;
+                self->unk230 = 255;
             }
         } else {
-            if (*(u8 *)(self + 0x230) >= D_09B08658_lobby_task) {
-                *(u8 *)(self + 0x230) -= D_09B08658_lobby_task;
+            if (self->unk230 >= D_09B08658_lobby_task) {
+                self->unk230 -= D_09B08658_lobby_task;
             } else {
-                *(u8 *)(self + 0x230) = 0;
+                self->unk230 = 0;
             }
         }
     }

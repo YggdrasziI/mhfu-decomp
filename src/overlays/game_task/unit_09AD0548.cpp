@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AD0548_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AD0548_game_task (game_task.ovl, ULES01213) */
 typedef unsigned char u8;
@@ -29,17 +30,17 @@ struct VObj {
     virtual void vfunc_50();
 };
 
-extern "C" void func_09AD0A38_game_task(char *p);
-extern "C" void func_09AD0B88_game_task(char *p);
+extern "C" void func_09AD0A38_game_task(UnkObj_A *p);
+extern "C" void func_09AD0B88_game_task(UnkObj_A *p);
 
-extern "C" void func_09AD0548_game_task(char *self) {
-    VObj *obj = (VObj *)self;
+extern "C" void func_09AD0548_game_task(UnkObj_A *self) {
+    VObj *obj = (VObj *)(char *)self;
 
-    *(s8 *)(self + 0x534) = -1;
-    *(s8 *)(self + 0x535) = -1;
+    *(s8 *)&self->unk534 = -1;
+    *(s8 *)((char *)self + 0x535) = -1;
     func_09AD0A38_game_task(self);
     func_09AD0B88_game_task(self);
-    switch (*(u8 *)(self + 0x1E8)) {
+    switch (self->unk1E8) {
     case 1:
     case 0x2A:
     case 0x25:

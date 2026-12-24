@@ -27,7 +27,7 @@ typedef unsigned int u32;
 typedef float f32;
 
 extern f32 D_09CF3448_game_sub[];
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 
 static inline f32 sin_vfpu(f32 x) {
     f32 r;
@@ -51,7 +51,7 @@ void func_09C9A3C8_game_sub(char *o) {
     *(u32 *)(o + 0x48) &= ~0x10;
     owner = *(char **)(o + 0xC);
     p = (UnkObj_A *)*(char **)(owner + 0x2F4);
-    if (p == 0 || (s32)((*(u32 *)(owner + 4) & 2) != 0) == 0 || (u8)func_08865BAC(owner) == 0) return;
+    if (p == 0 || (s32)((*(u32 *)(owner + 4) & 2) != 0) == 0 || (u8)func_08865BAC((UnkObj_A *)owner) == 0) return;
     (*(s16 *)(o + 0x38))++;
     if (p->unk1E9 != 2) {
         k = 0;

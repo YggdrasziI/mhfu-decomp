@@ -4,6 +4,7 @@
  * Needs opt_rebuildconditionals off (keeps the sltu of the flag) and the
  * rank choice as a static inline helper (sets the register colouring).
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma opt_rebuildconditionals off
 typedef int s32;
@@ -35,7 +36,7 @@ static inline s32 rank(char *arg0) {
     return 4;
 }
 
-void func_088727CC(char *arg0, char *arg1) {
+void func_088727CC(char *arg0, UnkObj_A *arg1) {
     u8 idx;
     s32 k;
     Unk089CC438 *g;
@@ -43,7 +44,7 @@ void func_088727CC(char *arg0, char *arg1) {
     s16 t;
     s16 a;
 
-    idx = func_0887276C(arg0, *(u8 *)(arg1 + 0x1E8));
+    idx = func_0887276C(arg0, arg1->unk1E8);
     g = D_089CC438;
     k = rank(arg0);
     if ((s32)((*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0) {
@@ -54,18 +55,18 @@ void func_088727CC(char *arg0, char *arg1) {
     if (p->unk0 == 0) {
         p->unk0 = D_089A818C[k][idx];
     }
-    *(s16 *)(arg1 + 0x41E) = D_089A818C[k][idx];
+    arg1->unk41E = D_089A818C[k][idx];
     a = p->unk0;
-    *(s16 *)(arg1 + 0x2E4) = a;
+    arg1->unk2E4 = a;
     t = D_089A81DC[k][idx];
     if (a < t) {
-        *(s16 *)(arg1 + 0x2E4) = t;
+        arg1->unk2E4 = t;
     }
     if (D_089CC438->unk480 == 0) {
-        *(u16 *)(arg1 + 0x774) = p->unk2;
-        (*(u8 *)(arg1 + 0x1E8) + arg0)[0x5C2] = *(u16 *)(arg1 + 0x774);
-        (*(u8 *)(arg1 + 0x1E8) + arg0)[0x61C] = p->unk3;
-        *(s16 *)(arg0 + 0x114) = *(s16 *)(arg1 + 0x2E4);
-        *(u8 *)(arg0 + 0x74A) = *(u8 *)(arg1 + 0x1E8);
+        arg1->unk774 = p->unk2;
+        (arg1->unk1E8 + arg0)[0x5C2] = *(u16 *)&arg1->unk774;
+        (arg1->unk1E8 + arg0)[0x61C] = p->unk3;
+        *(s16 *)(arg0 + 0x114) = arg1->unk2E4;
+        *(u8 *)(arg0 + 0x74A) = arg1->unk1E8;
     }
 }

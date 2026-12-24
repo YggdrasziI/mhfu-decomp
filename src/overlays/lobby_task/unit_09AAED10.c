@@ -32,22 +32,22 @@ void func_09AAED10_lobby_task(UnkObj_A *p, s32 a1, s32 a2, u16 a3) {
     p->unk322 = func_088900C4(D_08A631A0, 1);
     p->unk410 &= ~4;
     if ((a3 & 1) == 0) {
-        *(u8 *)((char *)p + 0x1A8) = 0;
-        *(u16 *)((char *)p + 0x1B8) = 0;
-        *(u16 *)((char *)p + 0x1B0) = 0;
-        *(u8 *)((char *)p + 0x1A9) = 0;
-        *(u16 *)((char *)p + 0x1BA) = 0;
-        *(u16 *)((char *)p + 0x1B2) = 0;
-        *(u8 *)((char *)p + 0x1AA) = 0;
-        *(u16 *)((char *)p + 0x1BC) = 0;
-        *(u16 *)((char *)p + 0x1B4) = 0;
-        *(u8 *)((char *)p + 0x1AB) = 0;
-        *(u16 *)((char *)p + 0x1BE) = 0;
-        *(u16 *)((char *)p + 0x1B6) = 0;
+        p->unk1A8 = 0;
+        p->unk1B8 = 0;
+        p->unk1B0 = 0;
+        p->unk1A9 = 0;
+        p->unk1BA = 0;
+        p->unk1B2 = 0;
+        p->unk1AA = 0;
+        *(u16 *)&p->pad1BC[0] = 0;
+        p->unk1B4 = 0;
+        p->unk1AB = 0;
+        p->unk1BE = 0;
+        p->unk1B6 = 0;
     }
     func_08865CEC(p, 0);
-    *(s32 *)((char *)p + 0x288) &= 0x80100;
-    *(s32 *)((char *)p + 0x28C) = 0;
+    p->unk288 &= 0x80100;
+    p->unk28C = 0;
     p->unk94 = 2.0f;
     *(f32 *)((char *)p + 0xD4) = 2.0f;
     if (p->unk1E6 != D_089CC438->unk28) {

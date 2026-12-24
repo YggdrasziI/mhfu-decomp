@@ -1,6 +1,7 @@
 /* unit_09D2C970: module em54 (ULES01213)
  * Bounds (hypothesis): one function, func_09D2C970_em54.
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 
@@ -44,16 +45,16 @@ extern Unk089CC438 *D_089CC438;
 extern char *D_09D1A060;
 extern u8 func_08864348(char *, s32, f32);
 extern u8 func_08864408(char *, s32, f32);
-extern u8 func_08865BAC(char *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern u8 func_09C411A8(char *, Vec *);
 extern void func_09ACB940(char *, s32, s32, s32);
 extern void func_09ACD390(char *, s32, Vec *, f32);
-extern void func_09B63C58(Unk09C18FD0 *, char *, Vec *, s32);
-extern void func_09B63E40(Unk09C18FD0 *, char *, s32, s32, s32, s32, s32, s32);
+extern void func_09B63C58(Unk09C18FD0 *, UnkObj_A *, Vec *, s32);
+extern void func_09B63E40(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, s32, s32, s32);
 extern void func_09B64140(Unk09C18FD0 *, char *, Vec *, s32);
-extern void func_09B658B8(Unk09C18FD0 *, char *, s32, s32, s32, s32);
+extern void func_09B658B8(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, s32);
 extern void func_09C6F068(f32, char *, s32, s32, s32, s32);
-extern void func_09C6F370(char *, s32, s32, f32);
+extern void func_09C6F370(char *, UnkObj_A *, s32, f32);
 extern void func_09C79370(f32, char *, u8, u8);
 extern void func_09C8A430(f32, char *, s32, s32);
 extern void func_09C8ABE8(char *, s32, s32, s32, f32, Vec *);
@@ -165,7 +166,7 @@ void func_09D2C970_em54(char *p) {
             func_09D2C668_em54(12.0f * SCALE(p), p, 1, 12, 0);
         }
         if (func_08864348(p + 0x80, 0, 70.0f)) {
-            func_09B63C58(D_09C18FD0, p, (Vec *)(p + 0x200), 2);
+            func_09B63C58(D_09C18FD0, (UnkObj_A *)p, (Vec *)(p + 0x200), 2);
         }
         break;
     case 0x3fa:
@@ -227,7 +228,7 @@ void func_09D2C970_em54(char *p) {
             }
             if (((Obj *)p)->vfunc_58() == 1 && func_08864348(p + 0x80, 0, 186.0f)) {
                 func_09C9BAF0(SCALE(p), p, 0x10);
-                func_09B63C58(D_09C18FD0, p, (Vec *)(p + 0x200), 4);
+                func_09B63C58(D_09C18FD0, (UnkObj_A *)p, (Vec *)(p + 0x200), 4);
             }
         } else {
             if (func_08864348(p + 0x80, 0, 62.0f)) {
@@ -236,7 +237,7 @@ void func_09D2C970_em54(char *p) {
             }
             if (((Obj *)p)->vfunc_5C() == 1 && func_08864348(p + 0x80, 0, 186.0f)) {
                 func_09C9BAF0(SCALE(p), p, 0x10);
-                func_09B63C58(D_09C18FD0, p, (Vec *)(p + 0x200), 4);
+                func_09B63C58(D_09C18FD0, (UnkObj_A *)p, (Vec *)(p + 0x200), 4);
             }
         }
         break;
@@ -338,14 +339,14 @@ void func_09D2C970_em54(char *p) {
         if (KIND(p) == 0x36 || KIND(p) == 0x3C) {
             if (func_08864348(p + 0x80, 0, 24.0f)) {
                 if (D_089CC438->unk6AF10 == 0xB || D_089CC438->unk6AF10 == 0x15) {
-                    func_09B63E40(D_09C18FD0, p, 0x25, 0x12, 1, 0x2000, 0, (s32)(131.0f * *(f32 *)(p + 0x4B0)));
+                    func_09B63E40(D_09C18FD0, (UnkObj_A *)p, 0x25, 0x12, 1, 0x2000, 0, (s32)(131.0f * *(f32 *)(p + 0x4B0)));
                 } else {
-                    func_09B63E40(D_09C18FD0, p, 0x25, 0x12, 0, 0x2000, 0, (s32)(131.0f * *(f32 *)(p + 0x4B0)));
+                    func_09B63E40(D_09C18FD0, (UnkObj_A *)p, 0x25, 0x12, 0, 0x2000, 0, (s32)(131.0f * *(f32 *)(p + 0x4B0)));
                 }
             }
         } else {
             if (func_08864348(p + 0x80, 0, 24.0f)) {
-                func_09B658B8(D_09C18FD0, p, 0xF, 0, 0x2000, 0);
+                func_09B658B8(D_09C18FD0, (UnkObj_A *)p, 0xF, 0, 0x2000, 0);
             }
         }
         break;
@@ -354,7 +355,7 @@ void func_09D2C970_em54(char *p) {
             func_09D2C668_em54(10.0f * SCALE(p), p, 1, 7, 0);
         }
         if (func_08864348(p + 0x80, 0, 52.0f)) {
-            if (func_08865BAC(p) && NEAR(p)) {
+            if (func_08865BAC((UnkObj_A *)p) && NEAR(p)) {
                 f32 ang;
                 v.x = 0.0f;
                 v.y = 0.0f;
@@ -535,7 +536,7 @@ void func_09D2C970_em54(char *p) {
         break;
     case 0x435:
         if (func_08864348(p + 0x80, 0, 90.0f)) {
-            func_09C6F370(p, 13, 0, 4.0f);
+            func_09C6F370(p, (UnkObj_A *)13, 0, 4.0f);
         }
         break;
     case 0x436:

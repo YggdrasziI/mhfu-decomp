@@ -24,7 +24,7 @@ void func_09D1AEC8_em01(UnkObj_A *p) {
         p->unk76A = func_09AC8AF0(p, (char *)&p->unk200, (char *)&p->unk5D0);
         break;
     case 1:
-        if ((u16)((u16)(p->unk76A - *(u16 *)((char *)p + 0x1F4)) + 0x200) < 0x400U) {
+        if ((u16)((u16)(p->unk76A - *(u16 *)&p->unk1F4) + 0x200) < 0x400U) {
             p->unk1F4 = p->unk76A;
         }
         if (func_08864408(p->unk80, 0, 60.0f)) {

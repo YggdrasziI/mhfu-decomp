@@ -63,11 +63,11 @@ void func_09D1A950_em58(UnkObj_A *p, s32 a1, u8 a2) {
         if (func_09AD8338(p) == 1) {
             if (p->unk527 < 6) {
                 p->unk527 += 1;
-                *(s16 *)((char *)p + 0x44A) += *(s16 *)(r + 8);
+                *(s16 *)&p->pad44A[0] += *(s16 *)(r + 8);
             }
         } else if (p->unk527 < 4) {
             p->unk527 += 1;
-            *(s16 *)((char *)p + 0x44A) += *(s16 *)(r + 8);
+            *(s16 *)&p->pad44A[0] += *(s16 *)(r + 8);
         }
         /* fallthrough */
     case 15:

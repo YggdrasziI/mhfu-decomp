@@ -2,6 +2,8 @@
  *
  * Bounds (hypothesis): one function, func_09C68728_game_sub.
  */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
@@ -42,7 +44,7 @@ typedef struct {
 extern char *D_09D19760_game_sub;
 extern char *D_08A62C7C;
 extern Obj *func_09C2E100_game_sub(char *);
-extern char *func_0886DD3C(char *, char *);
+extern char *func_0886DD3C(char *, UnkObj_A *);
 extern void func_09C56ED8_game_sub(Obj *);
 extern u8 func_09AC5770(char *);
 
@@ -68,7 +70,7 @@ void func_09C68728_game_sub(char *ent, s16 a, Vec *pos, s16 ang, u8 b, s16 c, u8
     if (ent != 0) {
         o = func_09C2E100_game_sub(D_09D19760_game_sub);
         if (o != 0) {
-            e = func_0886DD3C(D_08A62C7C, ent);
+            e = func_0886DD3C(D_08A62C7C, (UnkObj_A *)ent);
             if (e != 0) {
                 o->b67 = *(s8 *)(e + 4);
             }

@@ -37,7 +37,7 @@ void func_09B118E0_game_task(UnkObj_A *o, s8 flag) {
         }
         o->unk414 = ((o->unk322 & 3) + 1) * 30;
         if (o->unk324 != 0x3E9) {
-            func_09AC5228_game_task(o, 1, 0, 0);
+            func_09AC5228_game_task((UnkObj_A *)o, 1, 0, 0);
         }
         break;
     case 1:
@@ -56,7 +56,7 @@ void func_09B118E0_game_task(UnkObj_A *o, s8 flag) {
         }
         if (--o->unk414 <= 0) {
             o->unk1D5 += 1;
-            func_09B0FF38_game_task(o);
+            func_09B0FF38_game_task((UnkObj_A *)o);
         }
         break;
     }

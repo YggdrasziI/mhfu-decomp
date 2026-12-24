@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AC68B0_game_task.
  */
+#include "unk_objects.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -19,7 +20,7 @@ extern void func_09AD2960_game_task(char *);
 extern void func_09AD2DC0_game_task(char *);
 extern void func_09AC5200_game_task(char *);
 extern void func_09C416E0(char *, s32);
-extern void func_09C3ED98(char *, char *, char *, char *, char *, char *);
+extern void func_09C3ED98(char *, UnkObj_A *, char *, char *, char *, char *);
 extern void func_09ACD4B0_game_task(char *);
 
 /* func_09AC68B0_game_task (game_task.ovl, ULES01213)
@@ -55,7 +56,7 @@ void func_09AC68B0_game_task(char *o) {
     *(f32 *)(o + 0x154) = 2.0f * *(f32 *)(o + 0x4B0);
     func_09AC5200_game_task(o);
     func_09C416E0(o, 0);
-    func_09C3ED98(D_09D1A060, o, o + 0x200, o + 0x290, o + 0x2CC, o + 0x2A0);
+    func_09C3ED98(D_09D1A060, (UnkObj_A *)o, o + 0x200, o + 0x290, o + 0x2CC, o + 0x2A0);
     if (*(u8 *)(o + 0x280) != 2 && *(u8 *)(o + 0x280) != 4) {
         *(f32 *)(o + 0x204) = *(f32 *)(o + 0x2CC);
     }

@@ -6,6 +6,7 @@
  * passes the object and the seven other arguments to
  * func_09B733E0_game_task. Bounds are a hypothesis.
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 
 typedef unsigned char u8;
@@ -14,12 +15,12 @@ typedef int s32;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern char D_089BD428;
 
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern char *func_08859B44(void *, s32, s32);
 extern void memset(void *, s32, s32);
 extern char *func_09B67158_game_task(s32, char *);
 extern s32 func_09B67078_game_task(Unk09C18FD0_502C *);
-extern void func_09B733E0_game_task(char *, s32, s32, s32, s32, s32, s32, s32);
+extern void func_09B733E0_game_task(char *, UnkObj_A *, s32, s32, s32, s32, s32, s32);
 
 static inline char *make(char *mem) {
     char *p;
@@ -31,12 +32,12 @@ static inline char *make(char *mem) {
     return p;
 }
 
-void func_09B63E40_game_task(Unk09C18FD0 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5,
+void func_09B63E40_game_task(Unk09C18FD0 *a0, UnkObj_A *a1, s32 a2, s32 a3, s32 a4, s32 a5,
                              s32 a6, s32 a7) {
     char *mem;
     char *p;
 
-    if ((u8)func_08865BAC((void *)a1) == 1) {
+    if ((u8)func_08865BAC(a1) == 1) {
         mem = func_08859B44(&D_09C18FD0_game_task->unk5000, 0x250, 0x10);
         p = mem != 0 ? make(mem) : 0;
         if (p != 0) {

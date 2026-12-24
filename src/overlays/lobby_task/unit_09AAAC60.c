@@ -1,6 +1,7 @@
 /* unit_09AAAC60: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AAAC60_lobby_task.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -10,23 +11,23 @@ typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-extern void func_088D5C74(char *, s32, s32, s32);
-extern void func_09AAE270_lobby_task(char *);
-extern void func_09AAEEA8_lobby_task(char *, s32, s32);
-extern void func_09AAF0B0_lobby_task(char *, s32, s32, s32);
+extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
+extern void func_09AAE270_lobby_task(UnkObj_A *);
+extern void func_09AAEEA8_lobby_task(UnkObj_A *, s32, s32);
+extern void func_09AAF0B0_lobby_task(UnkObj_A *, s32, s32, s32);
 
-void func_09AAAC60_lobby_task(char *p) {
+void func_09AAAC60_lobby_task(UnkObj_A *p) {
     u16 n;
 
-    if ((s32)((*(s32 *)(p + 0x10F8) & 1) != 0) == 1) {
+    if ((s32)((*(s32 *)((char *)p + 0x10F8) & 1) != 0) == 1) {
         func_09AAEEA8_lobby_task(p, 0, 0xC);
         func_09AAE270_lobby_task(p);
         return;
     }
-    if (*(s32 *)(p + 0x3F4) >= 0xF0 && *(u8 *)(p + 0x4E0) == 1 && *(u16 *)(p + 0x324) != 0x3F) {
+    if (p->unk3F4 >= 0xF0 && *(u8 *)&p->pad4D4[12] == 1 && p->unk324 != 0x3F) {
         func_088D5C74(p, 0x3F, 2, 0);
     } else {
-        n = *(u16 *)(p + 0x324);
+        n = p->unk324;
         if (n != 1 && n != 0x3F) {
             if (n == 0xCF || n == 0x26E) {
                 func_09AAF0B0_lobby_task(p, 0, 0xC, 0);

@@ -2,14 +2,15 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_objects.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
 
-extern u8 func_088D6A1C(char *, u8);
-extern u8 func_088D6A54(char *, u8);
+extern u8 func_088D6A1C(UnkObj_A *, u8);
+extern u8 func_088D6A54(UnkObj_A *, u8);
 extern u8 func_088DAE98(char *, s32);
 
 u8 func_08823960(char *arg0, char *arg1, s16 arg2) {
@@ -18,12 +19,12 @@ u8 func_08823960(char *arg0, char *arg1, s16 arg2) {
             if ((u8)func_088DAE98(arg1, 0x2000) == 1) {
                 return 1;
             }
-            return func_088D6A1C(arg1, 0x44);
+            return func_088D6A1C((UnkObj_A *)arg1, 0x44);
         }
-        if ((u8)func_088D6A1C(arg1, 0x43) == 1) {
+        if ((u8)func_088D6A1C((UnkObj_A *)arg1, 0x43) == 1) {
             return 1;
         }
-        return func_088D6A54(arg1, 9);
+        return func_088D6A54((UnkObj_A *)arg1, 9);
     }
     return 0;
 }

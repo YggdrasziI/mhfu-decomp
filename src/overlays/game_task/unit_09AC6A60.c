@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AC6A60_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AC6A60_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
@@ -58,13 +59,13 @@ extern Pair D_09BC7F20_game_task[];
 extern Pair D_09BC7F50_game_task[];
 
 extern void func_09ABAAC0_game_task(char *p);
-extern void func_09AC7668_game_task(char *p);
-extern void func_09AC9608_game_task(char *p);
+extern void func_09AC7668_game_task(UnkObj_A *p);
+extern void func_09AC9608_game_task(UnkObj_A *p);
 extern void func_09ACC020_game_task(char *p);
 extern f32 func_09AC9180_game_task(char *p);
 extern f32 func_09AC9218_game_task(char *p);
-extern void func_09AD0A38_game_task(char *p);
-extern void func_09AD0B88_game_task(char *p);
+extern void func_09AD0A38_game_task(UnkObj_A *p);
+extern void func_09AD0B88_game_task(UnkObj_A *p);
 
 void func_09AC6A60_game_task(char *p) {
     s32 i;
@@ -105,7 +106,7 @@ void func_09AC6A60_game_task(char *p) {
     *(s32 *)(p + 0x22C) = 0;
     k = *(u8 *)(p + 0x1E8);
     if (k != 0x12 && k != 0xA && k != 0x4A) {
-        func_09AC7668_game_task(p);
+        func_09AC7668_game_task((UnkObj_A *)p);
     }
     if (D_089CC438->unk6AF12 == 0) {
         *(s32 *)(p + 0x1F0) = 0;
@@ -115,7 +116,7 @@ void func_09AC6A60_game_task(char *p) {
     *(u8 *)(p + 0x230) = 0xFF;
     *(u8 *)(p + 0x3D0) = 0;
     *(s32 *)(p + 0x3F4) = 0;
-    func_09AC9608_game_task(p);
+    func_09AC9608_game_task((UnkObj_A *)p);
     *(u8 *)(p + 0x2C8) = ((Nib *)D_09BB89B0_game_task[*(u8 *)(p + 0x1E8)].unk5C)->hi;
     *(s32 *)(p + 0x5FC) = 0;
     *(s32 *)(p + 0x600) = 0;
@@ -233,8 +234,8 @@ void func_09AC6A60_game_task(char *p) {
     *(s8 *)(p + 0x630) = -1;
     *(s16 *)(p + 0x632) = 0;
     *(u8 *)(p + 0x631) = 1;
-    func_09AD0A38_game_task(p);
-    func_09AD0B88_game_task(p);
+    func_09AD0A38_game_task((UnkObj_A *)p);
+    func_09AD0B88_game_task((UnkObj_A *)p);
     *(s16 *)(p + 0x77C) = 0;
     *(s16 *)(p + 0x77E) = 0;
     *(s16 *)(p + 0x780) = 0;

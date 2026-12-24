@@ -11,6 +11,7 @@
  * bytes of padding). Same layout as func_0887A34C, with case 6 listed
  * beside `default`; the `(bool) (x & 1) == 1` test needs C++.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -71,7 +72,7 @@ extern void func_0887941C(char *, s32, char *);
 extern char *func_0886BEA4(char *, s32);
 extern void func_088912BC(char *, s16, s16, s32);
 extern u8 func_0887CA08(char *);
-extern u8 func_088D6A54(char *, u8);
+extern u8 func_088D6A54(UnkObj_A *, u8);
 
 void func_08876AA8(char *arg0) {
     char text[0x100];
@@ -114,7 +115,7 @@ void func_08876AA8(char *arg0) {
         func_08891474(D_08A631A8, 0xF4, D_089A87E4, func_09A63198(D_09A44C5C, D_089B541E), val);
     case 2:
         if (func_0886A30C(D_08A62C7C, 1) == 1) {
-            if (!func_088D6A54(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28), 0x31)) {
+            if (!func_088D6A54((UnkObj_A *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28), 0x31)) {
                 val = *(s32 *)(D_08A62C7C + 0x14);
             } else {
                 val = *(s32 *)(D_08A62C7C + 0x14) * 2;

@@ -1,6 +1,7 @@
 /* unit_09B87180: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B87180_game_task.
  */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
@@ -54,20 +55,20 @@ typedef struct Obj {
     s16 hC4;
 } Obj;
 
-extern void func_08865F24(char *, Vec *, s16);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 
 void func_09B87180_game_task(Obj *o, char *e) {
     Vec a;
     Vec b;
 
     if (o->kind == 4 || o->kind == 6) {
-        func_08865F24(e, &a, 6);
+        func_08865F24((UnkObj_A *)e, &a, 6);
         o->pos.x = a.x;
         o->pos.y = a.y;
         o->pos.z = a.z;
     } else if (o->kind != 8) {
-        func_08865F24(e, &a, 6);
-        func_08865F24(e, &b, 9);
+        func_08865F24((UnkObj_A *)e, &a, 6);
+        func_08865F24((UnkObj_A *)e, &b, 9);
         o->pos.x = (a.x + b.x) / 2.0f;
         if (o->kind == 1) {
             o->pos.y = 20.0f * o->scale + (a.y + b.y) / 2.0f;
@@ -76,7 +77,7 @@ void func_09B87180_game_task(Obj *o, char *e) {
         }
         o->pos.z = (a.z + b.z) / 2.0f;
     } else {
-        func_08865F24(e, &a, 6);
+        func_08865F24((UnkObj_A *)e, &a, 6);
         o->pos.x = a.x;
         o->pos.y = a.y;
         o->pos.z = a.z;

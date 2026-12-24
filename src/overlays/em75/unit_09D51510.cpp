@@ -1,6 +1,8 @@
 /* unit_09D51510: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D51510_em75.
  */
+#include "unk_objects.h"
+
 /* func_09D51510_em75: moves a thrown object along the path computed by
  * func_09D518D8_em75. State 0 (+0x89) looks two ticks ahead and fires the impact
  * effects when the ground is reached, state 1 stops it on the ground, state 2
@@ -33,9 +35,9 @@ extern F2 D_09D625E0_em75;
 extern f32 D_09D625E8_em75;
 extern s32 __ptmf_test(f32 *);
 extern void func_08812F18(char *, s32, Vec *);
-extern s32 func_08866284(char *);
+extern s32 func_08866284(UnkObj_A *);
 extern s32 func_08897BD8(Vec *, Vec *, Vec *);
-extern void func_09ACB3E0(char *, s32, s32, s32, s32, Vec *, s32);
+extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 extern f32 func_09C3FB70(char *, Vec *, s32);
 extern void func_09C9BB28(Vec *, s32, f32, s32);
 extern void func_09D518D8_em75(char *p, Vec *out, char *m, s32 t);
@@ -76,7 +78,7 @@ void func_09D51510_em75(char *p) {
                 func_08812F18(D_089CBBE4, 2, &pos);
                 func_09C9BB28(&pos, 0x29, 1.3f, *(u8 *)(*(char **)(p + 0x10) + 0x1E8));
                 u8 kind = *(u8 *)(p + 0xC);
-                func_09ACB3E0(owner, 0x3B, D_089AA1C8[*(u8 *)(owner + 0x1E8)], func_08866284(owner),
+                func_09ACB3E0((UnkObj_A *)owner, 0x3B, D_089AA1C8[*(u8 *)(owner + 0x1E8)], func_08866284((UnkObj_A *)owner),
                               kind, &pos, D_089AB79C[*(u8 *)(owner + 0x1E8)]);
                 *(u8 *)(p + 0x89) += 1;
             }

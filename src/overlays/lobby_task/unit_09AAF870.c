@@ -1,7 +1,7 @@
 /* unit_09AAF870: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AAF870_lobby_task.
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -19,10 +19,10 @@ typedef struct Vec {
 extern char *D_08A631A0;
 extern char *D_09A0B544;
 extern char *D_09B22D70_lobby_task;
-extern void func_088D64E0(char *, s32);
+extern void func_088D64E0(UnkObj_A *, s32);
 extern u8 *func_0889C518(char *);
 extern void func_0889D6EC(char *);
-extern void func_09AAEE70_lobby_task(char *, s32, s32, s32);
+extern void func_09AAEE70_lobby_task(UnkObj_A *, s32, s32, s32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -80,8 +80,8 @@ static inline s32 seat_free(char *o, s8 n) {
 static inline void move_to(char *p, Vec *v, s32 a2) {
     vec_copy(v, (Vec *)(p + 0x650));
     *(u16 *)(p + 0x320) = a2;
-    func_088D64E0(p, 0x14);
-    func_09AAEE70_lobby_task(p, 0, 0xF, 0);
+    func_088D64E0((UnkObj_A *)p, 0x14);
+    func_09AAEE70_lobby_task((UnkObj_A *)p, 0, 0xF, 0);
 }
 
 void func_09AAF870_lobby_task(char *p, Vec *v, s32 a2, s32 n) {

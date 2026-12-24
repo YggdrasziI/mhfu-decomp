@@ -2,17 +2,18 @@
  *
  * Bounds (hypothesis): one function, func_09ACF688_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09ACF688_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
 typedef short s16;
 
-void func_09ACF688_game_task(char *p) {
-    *(s32 *)(p + 0x49C) = *(s32 *)(p + 0x4A8);
-    *(char *)(p + 0x54A) = 0;
-    *(s16 *)(p + 0x446) = 0;
-    *(s16 *)(p + 0x448) = 0;
-    *(s16 *)(p + 0x44C) = 0;
-    *(s16 *)(p + 0x44E) = 0;
-    *(char *)(p + 0x3CF) = 0;
+void func_09ACF688_game_task(UnkObj_A *p) {
+    *(s32 *)&p->pad49C[0] = *(s32 *)&p->pad4A8[0];
+    p->unk54A = 0;
+    p->unk446 = 0;
+    p->unk448 = 0;
+    p->unk44C = 0;
+    p->unk44E = 0;
+    p->unk3CF = 0;
 }

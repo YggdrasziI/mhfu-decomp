@@ -1,6 +1,7 @@
 /* unit_09D1E090: module em59 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1E090_em59.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_09D1E090_em59: for the local player only, picks one of the 24 item slots
@@ -21,10 +22,10 @@ extern char *D_08A62C50;
 extern char *D_089CBBEC;
 
 extern s32 func_0886A30C(char *, s32);
-extern u8 func_088D6A1C(char *, u8);
+extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern char *func_08856884(Unk089CC438 *, s32);
 extern char *func_0885C580(char *, s32);
-extern s32 func_088D72A4(char *, u16, s16, u8);
+extern s32 func_088D72A4(UnkObj_A *, u16, s16, u8);
 extern u8 func_08830728(char *, s8, s16, s16);
 extern u8 func_09A6EE40(char *, u16);
 
@@ -43,7 +44,7 @@ void func_09D1E090_em59(char *o, char *p) {
     if (func_0886A30C(D_08A62C7C, 1) != 0) {
         return;
     }
-    if ((u8)func_088D6A1C(p, 0x5C) == 1 || (u8)func_088D6A1C(p, 0xD6) == 1) {
+    if ((u8)func_088D6A1C((UnkObj_A *)p, 0x5C) == 1 || (u8)func_088D6A1C((UnkObj_A *)p, 0xD6) == 1) {
         return;
     }
     n = 0;
@@ -69,7 +70,7 @@ void func_09D1E090_em59(char *o, char *p) {
     } else {
         return;
     }
-    func_088D72A4(p, id, delta, 0);
+    func_088D72A4((UnkObj_A *)p, id, delta, 0);
     if (*(u16 *)(p + 0x1E6) == D_089CC438->unk28) {
         func_08830728(D_089CBBEC, 1, 6, id);
     }

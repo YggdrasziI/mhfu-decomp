@@ -23,19 +23,19 @@ void func_09D221D0_em17(UnkObj_A *p) {
         p->unk1D5 += 1;
         p->unk410 &= ~2;
         p->unk280 = 2;
-        func_09AC5228(p, 0xF, 0, 0);
+        func_09AC5228((UnkObj_A *)p, 0xF, 0, 0);
         *(s32 *)(q + 0x54) = 0x100;
-        *(u16 *)(q + 0x14) = func_09AC8AF0(p, (char *)&p->unk200, (char *)&p->unk5D0);
+        *(u16 *)(q + 0x14) = func_09AC8AF0((UnkObj_A *)p, (char *)&p->unk200, (char *)&p->unk5D0);
         *(u16 *)(q + 0x14) = *(u16 *)(q + 0x14) - p->unk1F4;
         *(u8 *)(q + 0x18) = 0;
         p->unk414 = 0x96;
         break;
     case 1:
-        func_09D1E1C8_em17(p, 1);
-        func_09AD9B50(p, *(u16 *)(q + 0x54), 1);
+        func_09D1E1C8_em17((UnkObj_A *)p, 1);
+        func_09AD9B50((UnkObj_A *)p, *(u16 *)(q + 0x54), 1);
         if (--p->unk414 <= 0) {
             p->unk1D5 += 1;
-            func_09D1E7F8_em17(p);
+            func_09D1E7F8_em17((UnkObj_A *)p);
         }
         break;
     }

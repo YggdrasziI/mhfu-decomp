@@ -13,6 +13,7 @@
  * global one. The distance is a VFPU `asm` block (notes/COMPILER.md, "VFPU
  * in asm blocks").
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -31,7 +32,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
-extern u8 func_088D6A1C(char *, u8);
+extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern void func_09CB1C58(char *, s32, float);
 
 static inline bool is_own(char *obj) {
@@ -55,20 +56,20 @@ static inline float vec_dist(Vec &ra, Vec &rb) {
     return r;
 }
 
-void func_088D64E0(char *arg0, s32 arg1) {
+void func_088D64E0(UnkObj_A *arg0, s32 arg1) {
     float n;
 
-    if (vec_dist(*(Vec *)(arg0 + 0x200), *(Vec *)(arg0 + 0x650)) >= 800.0f) {
-        *(s16 *)(arg0 + 0x670) = 0;
-        *(float *)(arg0 + 0x200) = *(float *)(arg0 + 0x650);
-        *(float *)(arg0 + 0x204) = *(float *)(arg0 + 0x654);
-        *(float *)(arg0 + 0x208) = *(float *)(arg0 + 0x658);
+    if (vec_dist(*(Vec *)&arg0->unk200, *(Vec *)&arg0->unk650) >= 800.0f) {
+        arg0->unk670 = 0;
+        arg0->unk200 = arg0->unk650;
+        arg0->unk204 = arg0->unk654;
+        arg0->unk208 = arg0->unk658;
     } else {
         n = arg1;
-        *(s16 *)(arg0 + 0x670) = arg1;
-        *(float *)(arg0 + 0x660) = (*(float *)(arg0 + 0x650) - *(float *)(arg0 + 0x200)) / n;
-        *(float *)(arg0 + 0x664) = (*(float *)(arg0 + 0x654) - *(float *)(arg0 + 0x204)) / n;
-        *(float *)(arg0 + 0x668) = (*(float *)(arg0 + 0x658) - *(float *)(arg0 + 0x208)) / n;
+        arg0->unk670 = arg1;
+        arg0->unk660 = (arg0->unk650 - arg0->unk200) / n;
+        arg0->unk664 = (arg0->unk654 - arg0->unk204) / n;
+        arg0->unk668 = (arg0->unk658 - arg0->unk208) / n;
     }
 }
 
@@ -84,7 +85,7 @@ s32 func_088D6594(char *arg0, s16 arg1) {
     if (*(u8 *)(arg0 + 0x298) == 3) {
         return 0;
     }
-    if ((u8) func_088D6A1C(arg0, 0xC8) == 1 || (u8) func_088D6A1C(arg0, 0xD3) == 1) {
+    if ((u8) func_088D6A1C((UnkObj_A *)arg0, 0xC8) == 1 || (u8) func_088D6A1C((UnkObj_A *)arg0, 0xD3) == 1) {
         if (*(s16 *)(arg0 + 0x2E4) >= 0x40 && *(s16 *)(arg0 + 0x2E4) + arg1 <= 0) {
             *(s16 *)(arg0 + 0x2E4) = 1;
             *(s16 *)(arg0 + 0x41C) = 1;

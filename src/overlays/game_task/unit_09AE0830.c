@@ -73,11 +73,11 @@ void func_09AE0830_game_task(UnkObj_A *p, s32 a1, s32 a2, u8 a3) {
         switch ((u16)a2) {
         case 0:
             p->unk414 = 0x5A;
-            *(s32 *)((char *)p + 0x4B0) = 0x3F4CCCCD; /* 0.8f */
+            *(s32 *)&p->unk4B0 = 0x3F4CCCCD; /* 0.8f */
             break;
         case 1:
             p->unk414 = 0x5A;
-            *(s32 *)((char *)p + 0x4B0) = 0x3F4CCCCD; /* 0.8f */
+            *(s32 *)&p->unk4B0 = 0x3F4CCCCD; /* 0.8f */
             break;
         case 2:
             p->unk414 = 0x5A;
@@ -89,11 +89,11 @@ void func_09AE0830_game_task(UnkObj_A *p, s32 a1, s32 a2, u8 a3) {
             break;
         case 4:
             p->unk414 = 0x1E;
-            *(s32 *)((char *)p + 0x4B0) = 0x3F4CCCCD; /* 0.8f */
+            *(s32 *)&p->unk4B0 = 0x3F4CCCCD; /* 0.8f */
             break;
         case 5:
             p->unk414 = 0x2D;
-            *(s32 *)((char *)p + 0x4B0) = 0x3F4CCCCD; /* 0.8f */
+            *(s32 *)&p->unk4B0 = 0x3F4CCCCD; /* 0.8f */
             break;
         }
         break;

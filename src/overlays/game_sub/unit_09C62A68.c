@@ -6,6 +6,7 @@
  * when n == 0. Names and structures are hypotheses read from the code.
  * The VFPU copy helper takes the source first (sets the a0/v1 registers).
  */
+#include "unk_objects.h"
 
 typedef unsigned char u8;
 typedef short s16;
@@ -41,7 +42,7 @@ typedef struct Dst {
 extern char *D_08A631A0;
 
 extern u16 func_088900C4(char *, s32);
-extern Mtx *func_08865F68(char *, s32);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern void func_09C648C8_game_sub(Src *, Vec *);
 
 static inline void vec_xform(Vec *src, Mtx *m, Vec *dst) {
@@ -71,7 +72,7 @@ void func_09C62A68_game_sub(Src *a, Dst *b, s16 n) {
     b->pos.y += a->pos.y;
     b->pos.z += a->pos.z;
     if (a->uC != 0) {
-        m = func_08865F68(a->uC, a->u2A);
+        m = func_08865F68((UnkObj_A *)a->uC, a->u2A);
         vec_xform(&b->pos, m, &b->pos);
         b->pos.x += m->r[3].x;
         b->pos.y += m->r[3].y;

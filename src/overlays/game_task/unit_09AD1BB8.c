@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AD1BB8_game_task.
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
@@ -49,7 +49,7 @@ static inline u16 cur_id(u16 id) {
     return base_id(id);
 }
 
-Ent *func_09AD1BB8_game_task(void *self, Ent *e, u16 id) {
+Ent *func_09AD1BB8_game_task(UnkObj_A *self, Ent *e, u16 id) {
     s16 i;
     u16 a;
     u16 b;

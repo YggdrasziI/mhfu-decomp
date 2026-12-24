@@ -32,13 +32,13 @@ void func_09A8C0B8_game_task(UnkObj_A *p) {
     }
     if ((s32)(p->unk1E6 == D_089CC438->unk28) == 1) {
         if (func_08864408(90.0f, p->unk80, 0) != 0) {
-            if (*(u16 *)((char *)p + 0x49E) >= 40) {
+            if (*(u16 *)&p->pad49C[2] >= 40) {
                 goto call;
             }
             if (func_0884FA5C(D_089CC438, 1) == 1) {
             call:
                 func_09A67778_game_task(p, 6, 4, 0);
-            } else if (*(u8 *)((char *)p + 0x565)) {
+            } else if (p->unk565) {
                 func_088DAA54(p);
             }
         }

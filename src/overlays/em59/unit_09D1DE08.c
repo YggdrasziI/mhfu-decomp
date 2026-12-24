@@ -41,7 +41,7 @@ void func_09D1DE08_em59(UnkObj_A *p) {
     }
     p->unk4B5 = 1;
     p->unk4B6 = 0;
-    *(s16 *)((char *)p + 0x76A) = 0x4000;
+    p->unk76A = 0x4000;
     *(s32 *)(q + 0x40) = 0x100;
     *(s32 *)(q + 0x44) = 0x200;
     *(s32 *)(q + 0x48) = 0x100;
@@ -54,12 +54,12 @@ void func_09D1DE08_em59(UnkObj_A *p) {
     *(s16 *)(q + 0x5E) = 900;
     *(u8 *)(q + 0x13) = 2;
     if ((u8)func_09AD7708(p, 1) == 0) {
-        *(u8 *)((char *)p + 0x300) = 1;
+        p->unk300 = 1;
         p->unk638 &= ~0x4000;
     } else {
-        *(u8 *)((char *)p + 0x300) = 0;
+        p->unk300 = 0;
         p->unk638 |= 0x4000;
         p->unk2B8 |= 1;
-        *(u8 *)((char *)p + 0x579) = 1;
+        p->unk579 = 1;
     }
 }

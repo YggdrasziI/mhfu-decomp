@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 23 small functions between code still in assembly.
  */
+#include "unk_objects.h"
 
 typedef signed char s8;
 typedef int s32;
@@ -40,7 +41,7 @@ extern int func_09AF8348(s32, s32, s32);
 extern int func_09AF9140(s32);
 extern int func_09AFA768(s32, s32, s32, s32, s32, s32);
 extern int func_09AFBD08(s32, s32);
-extern int func_09AFC448(s32, s32);
+extern int func_09AFC448(s32, UnkObj_A *);
 extern int func_09AFCAA0(s32, s32, s32, s32, s32, s32, s32);
 extern int func_09AFDE00(s32, s32, s32, s32);
 extern int func_09AFED20(s32, s32, s32, s32, s32, s32);
@@ -667,7 +668,7 @@ void func_088C5CAC(char *arg0, s32 arg1) {
     func_09AFBD08(var_s0, arg1);
 }
 
-void func_088C5DA4(char *arg0, s32 arg1) {
+void func_088C5DA4(char *arg0, UnkObj_A *arg1) {
     s32 temp_v1;
     s32 var_s0;
     s32 tmp;

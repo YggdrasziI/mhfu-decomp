@@ -2,10 +2,11 @@
  *
  * Bounds (hypothesis): one function, func_09ACF500_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09ACF500_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
 
-void func_09ACF500_game_task(char *p) {
-    *(unsigned char *)(p + 0x6DB) = 1;
+void func_09ACF500_game_task(UnkObj_A *p) {
+    p->unk6DB = 1;
 }

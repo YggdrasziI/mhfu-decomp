@@ -5,6 +5,7 @@
  * byte +4, returns 2 when byte +2 is >= 6, else at least 1. Offsets are raw;
  * bounds are a hypothesis.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -17,7 +18,7 @@ extern s32 D_09A4F0C4;
 extern u8 D_0899D198[][0x18];
 extern char *func_088DCEBC(s32, s32);
 
-u8 func_09B61870_game_task(s32 arg0) {
+u8 func_09B61870_game_task(UnkObj_A *arg0) {
     s32 i;
     u8 r;
     char *p;

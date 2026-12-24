@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AEBA10_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AEBA10_game_task (game_task.ovl, ULES01213)
  *
@@ -17,12 +18,12 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-extern void func_09AC5228_game_task(char *, s32, s32, s32);
-extern void func_08865E40(char *);
-extern void func_09AE93E8_game_task(char *);
-extern void func_09ACF980_game_task(char *, u32 *, f32, f32);
-extern void func_09AC8CF8_game_task(char *, u32 *);
-extern void func_09AF1808_game_task(char *, f32);
+extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
+extern void func_08865E40(UnkObj_A *);
+extern void func_09AE93E8_game_task(UnkObj_A *);
+extern void func_09ACF980_game_task(UnkObj_A *, u32 *, f32, f32);
+extern void func_09AC8CF8_game_task(UnkObj_A *, u32 *);
+extern void func_09AF1808_game_task(UnkObj_A *, f32);
 
 void func_09AEBA10_game_task(char *o) {
     char *p = o + 0x790;
@@ -32,23 +33,23 @@ void func_09AEBA10_game_task(char *o) {
         *(u8 *)(o + 0x1D5) += 1;
         *(u32 *)(o + 0x410) &= ~2;
         o[0x280] = 4;
-        func_09AC5228_game_task(o, 0x72, 0, 0);
+        func_09AC5228_game_task((UnkObj_A *)o, 0x72, 0, 0);
         *(s32 *)(o + 0x414) = 0x84;
-        func_08865E40(o);
+        func_08865E40((UnkObj_A *)o);
         *(f32 *)(o + 0x248) = 40.0f;
         break;
     case 1:
         if (--*(s32 *)(o + 0x414) <= 0) {
             *(u8 *)(o + 0x1D5) += 1;
-            func_09AE93E8_game_task(o);
+            func_09AE93E8_game_task((UnkObj_A *)o);
         }
         *(s32 *)(o + 0x1F4) += 0x1F0;
         *(s32 *)(o + 0x1F4) = *(u16 *)(o + 0x1F4);
-        func_09ACF980_game_task(o, (u32 *)(p + 0x20), 0.0f, 0.0f);
+        func_09ACF980_game_task((UnkObj_A *)o, (u32 *)(p + 0x20), 0.0f, 0.0f);
         *(s32 *)(p + 0x24) = *(s32 *)(o + 0x1F4);
         *(s32 *)(p + 0x28) = 0;
-        func_09AC8CF8_game_task(o, (u32 *)(p + 0x20));
-        func_09AF1808_game_task(o, 8.0f);
+        func_09AC8CF8_game_task((UnkObj_A *)o, (u32 *)(p + 0x20));
+        func_09AF1808_game_task((UnkObj_A *)o, 8.0f);
         break;
     }
 }

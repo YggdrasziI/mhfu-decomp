@@ -13,7 +13,7 @@
  * here (the `seh` before the `jal`); func_08858840's third parameter is s32
  * (the byte argument is read before the global).
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -54,8 +54,8 @@ extern s32 func_088900C4(char *, s32);
 extern char *func_088DCEBC(s32, s32);
 extern void func_09AAEE70(char *, s32, s32, s32);
 extern s32 func_088568AC(char *, u16);
-extern s32 func_088D72A4(char *, u16, s16, u8);
-extern void func_088D8900(char *);
+extern s32 func_088D72A4(UnkObj_A *, u16, s16, u8);
+extern void func_088D8900(UnkObj_A *);
 extern u8 func_08830728(char *, s8, s16, s16);
 extern void func_09AB0928(char *, char *);
 extern void func_09AB0B10(char *, char *);
@@ -266,8 +266,8 @@ extern "C" void func_0889B1A4(Rec *arg0) {
             *(s16 *) (q + 0x5CC) == *(s16 *) (m + 0xE) &&
             func_088568AC(D_089CC438, *(u16 *) (m + 0xC)) >= *(s16 *) (m + 0xE) &&
             *(u8 *) (q + 0x5C8) == 0) {
-            func_088D72A4(q, *(u16 *) (q + 0x5CA), -*(s16 *) (q + 0x5CC), 0);
-            func_088D8900(q);
+            func_088D72A4((UnkObj_A *)q, *(u16 *) (q + 0x5CA), -*(s16 *) (q + 0x5CC), 0);
+            func_088D8900((UnkObj_A *)q);
             v7 = 0;
             func_0889D8A8(p, buf, 8, &v7);
             *(u8 *) (q + 0x5C8) = 0xFF;
@@ -285,8 +285,8 @@ extern "C" void func_0889B1A4(Rec *arg0) {
         q = func_088DCEBC(D_09A4F0C4, 0);
         if (*(s32 *) (m + 0x10) == 0) {
             *(u8 *) (q + 0x5C8) = 1;
-            func_088D72A4(q, *(u16 *) (m + 0xC), *(s16 *) (m + 0xE), 0);
-            func_088D8900(q);
+            func_088D72A4((UnkObj_A *)q, *(u16 *) (m + 0xC), *(s16 *) (m + 0xE), 0);
+            func_088D8900((UnkObj_A *)q);
             func_08830728(D_089CBBEC, 1, 0xD, *(s16 *) (m + 0xC));
         } else {
             *(u8 *) (q + 0x5C8) = 2;

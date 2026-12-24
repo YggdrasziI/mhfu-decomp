@@ -1,3 +1,4 @@
+#include "unk_objects.h"
 #pragma optimize_for_size off
 /* unit_09D4FB08: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D4FB08_em75.
@@ -54,7 +55,7 @@ extern char *D_09C121B0;
 extern char *D_09D19760;
 
 extern s32 func_088DE060(char *, u8);
-extern Mtx *func_08865F68(char *, s32);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern void func_08862354(Mtx *, char *);
 extern void func_088629DC(char *, u16, u8, u8, u8);
 extern void func_08862BB8(char *, u16, u8);
@@ -222,7 +223,7 @@ void func_09D4FB08_em75(Obj *o, Obj2 *arg1) {
         mtx_scale(&m, sub->scl[0], sub->scl[1], sub->scl[2]);
         set_rot_x(&r, -0.08726647f);
         mtx_rot_z(&r, 0.08726647f * (f32)o->timer);
-        mul33(&r, &r, func_08865F68(e, 0x1F));
+        mul33(&r, &r, func_08865F68((UnkObj_A *)e, 0x1F));
         mul33(&m, &m, &r);
         v3_set(&m.m[12], o->pos2[0], o->pos2[1], o->pos2[2]);
         func_08862354(&m, mdl + 0x10);

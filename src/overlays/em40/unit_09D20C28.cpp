@@ -3,6 +3,8 @@
  * Same code as func_09D1F218_em01 (src/overlays/em01/unit_09D1F218.cpp) with other offsets
  * and the store to +0x414 before the call in state 1.
  */
+#include "unk_objects.h"
+
 /* func_09D20C28_em40 (em40.ovl, ULES01213): byte state machine at +0x1D5
  * (states 0 to 2); C++ for the virtual call at vtable +0x88. */
 #pragma exceptions off
@@ -28,10 +30,10 @@ struct Obj {
 
 extern "C" {
 
-void func_09AC5228(char *p, s32 idx, s32 a2, s32 a3);
-void func_08865E40(char *p);
-void func_09D1C988_em40(char *p, u8 a);
-s32 func_09D1CCA0_em40(char *p);
+void func_09AC5228(UnkObj_A *p, s32 idx, s32 a2, s32 a3);
+void func_08865E40(UnkObj_A *p);
+void func_09D1C988_em40(UnkObj_A *p, u8 a);
+s32 func_09D1CCA0_em40(UnkObj_A *p);
 
 void func_09D20C28_em40(char *p) {
     char *q = p + 0x790;
@@ -42,8 +44,8 @@ void func_09D20C28_em40(char *p) {
         *(u8 *)(p + 0x1D5) += 1;
         p[0x280] = 2;
         *(s32 *)(p + 0x410) &= ~2;
-        func_09AC5228(p, 0x5A, 0, 0);
-        func_09D1C988_em40(p, 9);
+        func_09AC5228((UnkObj_A *)p, 0x5A, 0, 0);
+        func_09D1C988_em40((UnkObj_A *)p, 9);
         q[0x18] = 0;
         break;
     case 1:
@@ -65,18 +67,18 @@ void func_09D20C28_em40(char *p) {
             }
             *(s32 *)(p + 0x1F8) = *(u16 *)(p + 0x1F8);
         }
-        if ((u8)func_09D1CCA0_em40(p)) {
+        if ((u8)func_09D1CCA0_em40((UnkObj_A *)p)) {
             *(u8 *)(p + 0x1D5) += 1;
-            func_08865E40(p);
+            func_08865E40((UnkObj_A *)p);
             *(s32 *)(p + 0x414) = 300;
-            func_09AC5228(p, 0xF, 0, 0);
+            func_09AC5228((UnkObj_A *)p, 0xF, 0, 0);
             ((Obj *)p)->v88(2, 1, 1);
         }
         break;
     case 2:
         if (--*(s32 *)(p + 0x414) <= 0) {
             *(s32 *)(p + 0x414) = 300;
-            func_09AC5228(p, 0xF, 0, 0);
+            func_09AC5228((UnkObj_A *)p, 0xF, 0, 0);
             if (*(u8 *)(p + 0x6DB) != 0) {
                 ((Obj *)p)->v88(2, 1, 1);
             }

@@ -17,13 +17,13 @@ void func_09D1F1E0_em15(UnkObj_A *o) {
         o->unk1D5 += 1;
         o->unk280 = 0;
         o->unk410 &= ~2;
-        func_09AC5228(o, 1, 0, 0);
+        func_09AC5228((UnkObj_A *)o, 1, 0, 0);
         o->unk414 = 30;
         break;
     case 1:
         if (--o->unk414 <= 0) {
             o->unk1D5 += 1;
-            func_09D1EBE8_em15(o);
+            func_09D1EBE8_em15((UnkObj_A *)o);
         }
         break;
     }

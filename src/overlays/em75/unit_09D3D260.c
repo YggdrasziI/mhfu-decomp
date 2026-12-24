@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09D3D260_em75.
  * Owns the jump table jtbl_09D62D48_em75 (8 words).
  */
+#include "unk_objects.h"
+
 typedef unsigned char u8;
 typedef signed char s8;
 typedef short s16;
@@ -10,7 +12,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-extern void func_08865E40(char *);
+extern void func_08865E40(UnkObj_A *);
 
 void func_09D3D260_em75(char *p, s32 mode) {
     char *s;
@@ -49,5 +51,5 @@ void func_09D3D260_em75(char *p, s32 mode) {
         *(s16 *)(s + 0x68) = 0;
         break;
     }
-    func_08865E40(p);
+    func_08865E40((UnkObj_A *)p);
 }

@@ -1,6 +1,7 @@
 /* unit_09D26F30: module em40 (ULES01213)
  * Bounds (hypothesis): one function, func_09D26F30_em40.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 typedef int s32;
@@ -14,11 +15,11 @@ typedef struct Vec {
 } __attribute__((aligned(16))) Vec;
 
 extern Unk089CC438 *D_089CC438;
-extern u16 func_09AC8AF0(char *, Vec *, Vec *);
-extern void func_09AC5228(char *, s32, s32, s32);
-extern void func_08865E40(char *);
+extern u16 func_09AC8AF0(UnkObj_A *, Vec *, Vec *);
+extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
+extern void func_08865E40(UnkObj_A *);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
-extern void func_09D1CDC8_em40(char *);
+extern void func_09D1CDC8_em40(UnkObj_A *);
 
 #define U8(o) (*(u8 *)(p + (o)))
 #define U16(o) (*(u16 *)(p + (o)))
@@ -77,19 +78,19 @@ void func_09D26F30_em40(char *p) {
         F32(0x5D4) = 0.0f;
         F32(0x5D8) = 13160.0f;
         S32(0x1F0) = 0;
-        S32(0x1F4) = func_09AC8AF0(p, POS, TGT);
+        S32(0x1F4) = func_09AC8AF0((UnkObj_A *)p, POS, TGT);
         S32(0x1F8) = 0;
-        func_09AC5228(p, 1, 0, 0);
-        func_08865E40(p);
+        func_09AC5228((UnkObj_A *)p, 1, 0, 0);
+        func_08865E40((UnkObj_A *)p);
         S32(0x414) = 150;
         break;
     case 1:
         if (--S32(0x414) <= 0) {
             U8(0x1D5)++;
             S32(0x1F0) = 0;
-            S32(0x1F4) = func_09AC8AF0(p, POS, TGT);
+            S32(0x1F4) = func_09AC8AF0((UnkObj_A *)p, POS, TGT);
             S32(0x1F8) = 0;
-            func_09AC5228(p, 3, 0, 0);
+            func_09AC5228((UnkObj_A *)p, 3, 0, 0);
             S32(0x414) = 180;
         }
         break;
@@ -102,7 +103,7 @@ void func_09D26F30_em40(char *p) {
                 F32(0x5D0) = 9650.0f;
                 F32(0x5D4) = 0.0f;
                 F32(0x5D8) = 6990.0f;
-                func_09AC5228(p, 0x68, 0, 0);
+                func_09AC5228((UnkObj_A *)p, 0x68, 0, 0);
                 break;
             case 3:
                 F32(0x200) = 10130.0f;
@@ -115,7 +116,7 @@ void func_09D26F30_em40(char *p) {
             }
             U8(0x1D5)++;
             S32(0x1F0) = 0;
-            S32(0x1F4) = func_09AC8AF0(p, POS, TGT);
+            S32(0x1F4) = func_09AC8AF0((UnkObj_A *)p, POS, TGT);
             S32(0x1F8) = 0;
             S32(0x414) = 300;
         }
@@ -127,16 +128,16 @@ void func_09D26F30_em40(char *p) {
             F32(0x5D0) = 9870.0f;
             F32(0x5D4) = 0.0f;
             F32(0x5D8) = 6760.0f;
-            func_09AC5228(p, 0x65, 0, 0);
+            func_09AC5228((UnkObj_A *)p, 0x65, 0, 0);
         }
         break;
     case 5:
         if ((s32)((U16(0xBC) & 1) != 0) == 0) {
             U8(0x1D5)++;
             S32(0x1F0) = 0;
-            S32(0x1F4) = func_09AC8AF0(p, POS, TGT);
+            S32(0x1F4) = func_09AC8AF0((UnkObj_A *)p, POS, TGT);
             S32(0x1F8) = 0;
-            func_09AC5228(p, 3, 0, 0);
+            func_09AC5228((UnkObj_A *)p, 3, 0, 0);
             S32(0x414) = 150;
         }
         break;
@@ -144,14 +145,14 @@ void func_09D26F30_em40(char *p) {
         d = flat_dist(p);
         if (--S32(0x414) <= 0 || d <= 200.0f) {
             U8(0x1D5)++;
-            func_09AC5228(p, 0x33, 0, 0);
+            func_09AC5228((UnkObj_A *)p, 0x33, 0, 0);
             S32(0x414) = 360;
         }
         break;
     case 7:
         if (--S32(0x414) <= 0) {
             U8(0x1D5)++;
-            func_09AC5228(p, 1, 0, 0);
+            func_09AC5228((UnkObj_A *)p, 1, 0, 0);
         }
         break;
     case 8:
@@ -159,7 +160,7 @@ void func_09D26F30_em40(char *p) {
             U8(0x1D5)++;
             U8(0x4B4) = 0;
             U16(0x35E) = 0;
-            func_09D1CDC8_em40(p);
+            func_09D1CDC8_em40((UnkObj_A *)p);
         }
         break;
     }

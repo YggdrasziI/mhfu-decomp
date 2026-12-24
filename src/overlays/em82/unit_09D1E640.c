@@ -38,14 +38,14 @@ void func_09D1E640_em82(UnkObj_A *p) {
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 = st + 1;
             func_09AC5228(p, 0x3B, 0, 0);
-            *(s32 *)((char *)p + 0x494) = *(s32 *)((char *)p + 0x4A4);
+            *(s32 *)&p->pad494[0] = p->unk4A4;
             func_09ACF510(p, (s32)(0.05f * (f32)p->unk41E));
         }
         break;
     case 2:
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 = st + 1;
-            *(u8 *)((char *)p + 0x3CF) = 0;
+            p->unk3CF = 0;
             func_09AC7378(p, 0);
             func_09AC73B0(p, 0);
             func_09D1D140_em82(p);

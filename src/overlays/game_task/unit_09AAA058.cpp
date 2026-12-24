@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AAA058_game_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 typedef int s32;
@@ -15,11 +16,11 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 
-extern void func_09AAA240_game_task(char *, s16);
+extern void func_09AAA240_game_task(UnkObj_A *, s16);
 
-static inline s32 is_self(char *o)
+static inline s32 is_self(UnkObj_A *o)
 {
-    if (*(u16 *)(o + 0x1E6) == D_089CC438->unk28) {
+    if (o->unk1E6 == D_089CC438->unk28) {
         return 1;
     }
     return 0;
@@ -33,18 +34,18 @@ static inline s8 flip(s8 d, s8 g)
     return d;
 }
 
-void func_09AAA058_game_task(char *p, u16 id)
+void func_09AAA058_game_task(UnkObj_A *p, u16 id)
 {
     s8 d;
     u32 x;
 
-    if (is_self(p) && *(u16 *)(p + 0x324) == id) {
-        if (*(u8 *)(p + 0x564) != 0 || (bool)(*(u32 *)(p + 0x614) & 0x1000) != 0) {
-            *(u8 *)(p + 0x564) = 10;
+    if (is_self(p) && p->unk324 == id) {
+        if (p->unk564 != 0 || (bool)(p->unk614 & 0x1000) != 0) {
+            p->unk564 = 10;
         }
-        if (*(u8 *)(p + 0x564) != 0 || (bool)(*(u32 *)(p + 0x614) & 0x1000) != 0) {
-            x = *(u32 *)(p + 0x480);
-            if ((x & 0xF00000) && *(u16 *)(p + 0x49E) >= 0x28) {
+        if (p->unk564 != 0 || (bool)(p->unk614 & 0x1000) != 0) {
+            x = *(u32 *)&p->unk480;
+            if ((x & 0xF00000) && *(u16 *)&p->pad49C[2] >= 0x28) {
                 if (x & 0x500000) {
                     d = flip(4, D_089CC438->unk6ADDF);
                     if (x & 0x100000) {
@@ -52,22 +53,22 @@ void func_09AAA058_game_task(char *p, u16 id)
                     } else {
                         func_09AAA240_game_task(p, (s16)(-d << 6));
                     }
-                    *(u8 *)(p + 0x564) = 5;
+                    p->unk564 = 5;
                 }
-                if (*(u32 *)(p + 0x480) & 0x800000) {
-                    *(u8 *)(p + 0x564) = 10;
+                if (*(u32 *)&p->unk480 & 0x800000) {
+                    p->unk564 = 10;
                     if (D_089CC438->unk6ADDF == 2) {
-                        *(u16 *)(p + 0x320) -= 0xC0;
+                        *(u16 *)((char *)p + 0x320) -= 0xC0;
                     } else {
-                        *(u16 *)(p + 0x320) += 0xC0;
+                        *(u16 *)((char *)p + 0x320) += 0xC0;
                     }
                 }
-                if (*(u32 *)(p + 0x480) & 0x200000) {
-                    *(u8 *)(p + 0x564) = 10;
+                if (*(u32 *)&p->unk480 & 0x200000) {
+                    p->unk564 = 10;
                     if (D_089CC438->unk6ADDF == 2) {
-                        *(u16 *)(p + 0x320) += 0xC0;
+                        *(u16 *)((char *)p + 0x320) += 0xC0;
                     } else {
-                        *(u16 *)(p + 0x320) -= 0xC0;
+                        *(u16 *)((char *)p + 0x320) -= 0xC0;
                     }
                 }
             }

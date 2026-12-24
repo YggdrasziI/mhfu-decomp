@@ -1,6 +1,7 @@
 /* unit_09AFFEF8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AFFEF8_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -24,8 +25,8 @@ extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char D_09B0E278_lobby_task[];
 
-extern void func_08865F24(char *, Vec *, s16);
-extern Mtx *func_08865F68(char *, s32);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
 extern u16 func_088900C4(char *, s32);
 
@@ -89,8 +90,8 @@ void func_09AFFEF8_lobby_task(char *o) {
         Vec a;
         Vec b;
 
-        func_08865F24(*(char **)(o + 0x50), &a, 14);
-        func_08865F24(*(char **)(o + 0x50), &b, 18);
+        func_08865F24((UnkObj_A *)*(char **)(o + 0x50), &a, 14);
+        func_08865F24((UnkObj_A *)*(char **)(o + 0x50), &b, 18);
         vec_add(&b, &a, (Vec *)(o + 0x40));
         vec_scale((Vec *)(o + 0x40), 0.5f);
         if (*(s16 *)(o + 0x60) < *(u8 *)(o + 0x57)) {
@@ -101,8 +102,8 @@ void func_09AFFEF8_lobby_task(char *o) {
     } else {
         Vec v = { -8.0f, 0.0f, 0.0f, 0.0f };
 
-        vec_xform(&v, func_08865F68(*(char **)(o + 0x50), 18));
-        func_08865F24(*(char **)(o + 0x50), (Vec *)(o + 0x40), 18);
+        vec_xform(&v, func_08865F68((UnkObj_A *)*(char **)(o + 0x50), 18));
+        func_08865F24((UnkObj_A *)*(char **)(o + 0x50), (Vec *)(o + 0x40), 18);
         vec_add(&v, (Vec *)(o + 0x40), (Vec *)(o + 0x40));
     }
     if (*(u8 *)(o + 0x5A) != 0) {

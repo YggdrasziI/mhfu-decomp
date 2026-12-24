@@ -31,8 +31,8 @@ extern u8 func_08864348(f32, char *, s32);
 extern void func_09AD9B50_game_task(UnkObj_A *, u16, u8);
 extern void func_09B653C8_game_task(Unk09C18FD0 *, UnkObj_A *, s32);
 
-static inline u8 key_busy(char *o) {
-    return (*(u16 *)(o + 0xBC) & 1) != 0;
+static inline u8 key_busy(UnkObj_A *o) {
+    return (o->unkBC & 1) != 0;
 }
 
 void func_09B37FF8_game_task(UnkObj_A *o) {
@@ -59,13 +59,13 @@ void func_09B37FF8_game_task(UnkObj_A *o) {
         if (func_08864348(86.0f, o->unk80, 0)) {
             func_09B653C8_game_task(D_09C18FD0_game_task, o, 1);
         }
-        if (!key_busy((char *)o)) {
+        if (!key_busy(o)) {
             o->unk1D5 = o->unk1D5 + 1;
             func_09AC5228_game_task(o, 0x29, 0, 0);
         }
         break;
     case 2:
-        if (!key_busy((char *)o)) {
+        if (!key_busy(o)) {
             o->unk1D5 = o->unk1D5 + 1;
             func_09B31A10_game_task(o, 0, 0);
         }

@@ -5,6 +5,7 @@
  * `lim`, keeping its sign, and clears the matching component at 0x250
  * when it clamps (names are hypotheses).
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef float f32;
@@ -22,17 +23,17 @@ static inline f32 vfabs(f32 x) {
 }
 
 /* func_09B4E3C8_game_task (game_task.ovl, ULES01213) */
-void func_09B4E3C8_game_task(char *o, f32 *lim) {
-    if (vfabs(*(f32 *)(o + 0x240)) > lim[0]) {
-        *(f32 *)(o + 0x240) = (*(f32 *)(o + 0x240) > 0.0f) ? lim[0] : -lim[0];
-        *(s32 *)(o + 0x250) = 0;
+void func_09B4E3C8_game_task(UnkObj_A *o, f32 *lim) {
+    if (vfabs(o->unk240) > lim[0]) {
+        o->unk240 = (o->unk240 > 0.0f) ? lim[0] : -lim[0];
+        *(s32 *)&o->unk250 = 0;
     }
-    if (vfabs(*(f32 *)(o + 0x244)) > lim[1]) {
-        *(f32 *)(o + 0x244) = (*(f32 *)(o + 0x244) > 0.0f) ? lim[1] : -lim[1];
-        *(s32 *)(o + 0x254) = 0;
+    if (vfabs(o->unk244) > lim[1]) {
+        o->unk244 = (o->unk244 > 0.0f) ? lim[1] : -lim[1];
+        *(s32 *)&o->unk254 = 0;
     }
-    if (vfabs(*(f32 *)(o + 0x248)) > lim[2]) {
-        *(f32 *)(o + 0x248) = (*(f32 *)(o + 0x248) > 0.0f) ? lim[2] : -lim[2];
-        *(s32 *)(o + 0x258) = 0;
+    if (vfabs(o->unk248) > lim[2]) {
+        o->unk248 = (o->unk248 > 0.0f) ? lim[2] : -lim[2];
+        *(s32 *)&o->unk258 = 0;
     }
 }

@@ -4,6 +4,8 @@
  * Owns the pointer-to-member constant D_09CE9CE0_game_sub {0, 0x20, 0} in
  * its .data.
  */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef unsigned char u8;
 
@@ -29,14 +31,14 @@ typedef struct Obj {
 
 extern "C" {
 extern s32 D_089CBFFC;
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern s32 func_0884CBD8(s32, s32, char *, char *, s32);
 
 void func_09C6B060_game_sub(Obj *o) {
     PMF p = &C::v_6;
 
     if ((u8)(o->pm == p) == 1) {
-        if (o->e44 != 0 && (u8)func_08865BAC(o->owner) == 1) {
+        if (o->e44 != 0 && (u8)func_08865BAC((UnkObj_A *)o->owner) == 1) {
             func_0884CBD8(D_089CBFFC, 7, o->e44, o->e44 + 0x10, 0);
         }
     }

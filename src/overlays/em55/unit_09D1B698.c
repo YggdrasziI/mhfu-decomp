@@ -2,16 +2,18 @@
  * Bounds (hypothesis): one function, func_09D1B698_em55.
  * Same code as func_09B0F830_game_task (src/overlays/game_task/unit_09B0F830.c) with other symbols and constants.
  */
+#include "unk_objects.h"
+
 typedef unsigned char u8;
 
 extern void func_09D1B168_em55(void *);
-extern void func_09D1B170_em55(void *);
-extern void func_09D1B258_em55(void *);
+extern void func_09D1B170_em55(UnkObj_A *);
+extern void func_09D1B258_em55(UnkObj_A *);
 extern void func_09D1B328_em55(void *);
 extern void func_09D1B3C0_em55(void *);
 extern void func_09D1B458_em55(void *);
-extern void func_09D1B4F0_em55(void *);
-extern void func_09D1B5F0_em55(void *);
+extern void func_09D1B4F0_em55(UnkObj_A *);
+extern void func_09D1B5F0_em55(UnkObj_A *);
 
 void func_09D1B698_em55(void *arg0) {
     switch (*(u8 *)((char *)arg0 + 0x299)) {
@@ -19,10 +21,10 @@ void func_09D1B698_em55(void *arg0) {
         func_09D1B168_em55(arg0);
         break;
     case 1:
-        func_09D1B170_em55(arg0);
+        func_09D1B170_em55((UnkObj_A *)arg0);
         break;
     case 2:
-        func_09D1B258_em55(arg0);
+        func_09D1B258_em55((UnkObj_A *)arg0);
         break;
     case 3:
         func_09D1B328_em55(arg0);
@@ -34,10 +36,10 @@ void func_09D1B698_em55(void *arg0) {
         func_09D1B458_em55(arg0);
         break;
     case 6:
-        func_09D1B4F0_em55(arg0);
+        func_09D1B4F0_em55((UnkObj_A *)arg0);
         break;
     case 7:
-        func_09D1B5F0_em55(arg0);
+        func_09D1B5F0_em55((UnkObj_A *)arg0);
         break;
     }
 }

@@ -8,6 +8,7 @@
  * `w = c = 3` makes the colour a sign-extended copy of the compare constant
  * register ($a0).
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -30,7 +31,7 @@ extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_088915B0(char *, s16, s16, s8, char *, ...);
 extern void func_08821890(char *, s32);
 extern void func_08821A10(char *, s32, s32);
-extern u8 func_088D6A1C(s32, u8);
+extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern int sprintf(char *, char *, ...);
 extern int strcpy(char *, char *);
 extern void func_08892148(char *, s16, s16, s32, char *, ...);
@@ -54,10 +55,10 @@ void func_0882232C(char *arg0, u8 *arg1, s32 arg2, s32 arg3, u16 arg4, u16 y) {
     if (arg1[0xB] == 4) {
         n++;
     } else if (arg1[0xB] == 2) {
-        if (func_088D6A1C(arg2, 0xAA) == 0) {
+        if (func_088D6A1C((UnkObj_A *)arg2, 0xAA) == 0) {
             n--;
         }
-    } else if (func_088D6A1C(arg2, 0xAA) == 1) {
+    } else if (func_088D6A1C((UnkObj_A *)arg2, 0xAA) == 1) {
         n++;
     }
     y += 0x10;

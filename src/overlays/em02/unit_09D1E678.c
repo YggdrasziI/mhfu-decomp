@@ -1,16 +1,17 @@
 /* func_09D1E678_em02 (em02.ovl, ULES01213) */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-extern void func_09AD0FA8(char *p);
-extern void func_09AC8690(char *arg0, s32 arg1, s32 arg2, u8 arg3);
-extern void func_09AD8638(char *);
-extern void func_09ADA700(char *);
-extern void func_09AD0918(char *p);
-extern void func_09ACC728(char *p);
+extern void func_09AD0FA8(UnkObj_A *p);
+extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
+extern void func_09AD8638(UnkObj_A *);
+extern void func_09ADA700(UnkObj_A *);
+extern void func_09AD0918(UnkObj_A *p);
+extern void func_09ACC728(UnkObj_A *p);
 extern void func_09D1E850_em02(char *arg0, s32 arg1, u8 arg2);
 extern void func_09D1E940_em02(char *arg0, s32 arg1, u8 arg2);
 extern void func_09D1E9E0_em02(char *arg0, s32 arg1, u8 arg2);
@@ -18,7 +19,7 @@ extern void func_09D1ED68_em02(char *arg0, s32 arg1, u8 arg2);
 
 void func_09D1E678_em02(char *p, s32 a1, s32 a2, u8 a3) {
     if (*(u8 *)(p + 0x6DB) != 0) {
-        func_09AD0FA8(p);
+        func_09AD0FA8((UnkObj_A *)p);
     } else if (a3 == 3 || a3 == 4) {
         return;
     }
@@ -40,27 +41,27 @@ void func_09D1E678_em02(char *p, s32 a1, s32 a2, u8 a3) {
         case 1:
         case 3:
         case 4:
-            func_09AD8638(p);
+            func_09AD8638((UnkObj_A *)p);
             break;
         case 0x99:
-            func_09ADA700(p);
+            func_09ADA700((UnkObj_A *)p);
             break;
         }
     case 5:
         *(f32 *)(p + 0x4B0) = 1.0f;
-        func_09AC8690(p, a1, a2, a3);
+        func_09AC8690((UnkObj_A *)p, a1, a2, a3);
         break;
     case 4:
         switch ((u16)a2) {
         case 4:
-            func_09AD0918(p);
+            func_09AD0918((UnkObj_A *)p);
             break;
         case 5:
-            func_09ACC728(p);
+            func_09ACC728((UnkObj_A *)p);
             break;
         }
         *(f32 *)(p + 0x4B0) = 1.0f;
-        func_09AC8690(p, a1, a2, a3);
+        func_09AC8690((UnkObj_A *)p, a1, a2, a3);
         break;
     }
 }

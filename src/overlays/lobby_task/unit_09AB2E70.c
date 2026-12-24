@@ -34,7 +34,7 @@ void func_09AB2E70_lobby_task(UnkObj_A *o) {
     switch (o->unk1D5) {
     case 0:
         o->unk1D5 += 1;
-        *(s32 *)((char *)o + 0x3F4) = 0;
+        o->unk3F4 = 0;
         func_08865ADC(o, 0, 0, 0);
         func_08865A64(o, 0x80000);
         o->unk410 &= ~8;
@@ -43,7 +43,7 @@ void func_09AB2E70_lobby_task(UnkObj_A *o) {
     case 1:
     default:
         if (func_08864348(o->unk80, 0, 120.0f)) {
-            if (*(u16 *)((char *)o + 0x690) == 0) {
+            if (o->unk690 == 0) {
                 func_08885E3C(D_08A62D90, 0x18F9);
                 D_089CC438->unk4A0.unk69D98.unk7 -= 1;
                 func_08830728(D_089CBBEC, 0, 3, 0);

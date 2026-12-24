@@ -2,15 +2,16 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned char u8;
 
 extern s32 D_08A62D8C;
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, unsigned char);
 
-s32 func_08865F8C(char *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg_sp0) {
+s32 func_08865F8C(UnkObj_A *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg_sp0) {
     s32 var_s6;
 
     var_s6 = 0;

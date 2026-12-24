@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AB9FC8_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AB9FC8_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -22,10 +23,10 @@ static inline char *get_entry(char *base, s32 i) {
     return ((char **)(base + 0x1220))[i];
 }
 
-s32 func_09AB9FC8_game_task(char *self, u8 id, f32 *out, s32 flag) {
+s32 func_09AB9FC8_game_task(UnkObj_A *self, u8 id, f32 *out, s32 flag) {
     char *e;
 
-    if ((signed char)flag == 0 && *(u16 *)(self + 0x50A) == 13) {
+    if ((signed char)flag == 0 && self->unk50A == 13) {
         if (id == 0xFF) {
             return 0;
         }

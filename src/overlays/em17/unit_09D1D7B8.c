@@ -2,8 +2,10 @@
  * Bounds (hypothesis): one function, func_09D1D7B8_em17.
  * Same code as func_08813558 (src/unit_08813558.c) with other symbols.
  */
-extern void func_09D1D6F8_em17(char *);
+#include "unk_objects.h"
+
+extern void func_09D1D6F8_em17(UnkObj_A *);
 
 void func_09D1D7B8_em17(char *p) {
-    func_09D1D6F8_em17(p);
+    func_09D1D6F8_em17((UnkObj_A *)p);
 }

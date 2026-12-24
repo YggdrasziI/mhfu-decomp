@@ -1,6 +1,7 @@
 /* unit_09D2E338: module em54 (ULES01213)
  * Bounds (hypothesis): one function, func_09D2E338_em54.
  */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
@@ -16,8 +17,8 @@ typedef struct Mtx {
     f32 m[16];
 } __attribute__((aligned(16))) Mtx;
 
-extern u8 func_08865BAC(char *);
-extern Mtx *func_08865F68(char *, s32);
+extern u8 func_08865BAC(UnkObj_A *);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern void func_09C59258(Vec *vec, u8 kind, u16 val);
 extern void func_09C7BE20(Vec *pos, s32 a, f32 f, s32 b);
 
@@ -33,7 +34,7 @@ static inline void vec_xform(Mtx *mtx, Vec *src, Vec *dst) {
     }
 }
 
-void func_09D2E338_em54(char *p) {
+void func_09D2E338_em54(UnkObj_A *p) {
     Vec pos;
     Vec off;
     Mtx *m;
@@ -50,7 +51,7 @@ void func_09D2E338_em54(char *p) {
         pos.x += off.x;
         pos.y += off.y;
         pos.z += off.z;
-        func_09C59258(&pos, 0, *(u16 *)(p + 0x1F4));
+        func_09C59258(&pos, 0, *(u16 *)&p->unk1F4);
         func_09C7BE20(&pos, 6, 1.0f, 1);
     }
 }

@@ -21,7 +21,7 @@ typedef struct Motion {
 } Motion;
 
 void func_09B4E090_game_task(UnkObj_A *self) {
-    Motion *m = (Motion *)((char *)self + 0x790);
+    Motion *m = (Motion *)(self->unk790);
     u16 flags = self->unk322;
     f32 v = (f32)(-15 - ((flags >> 8) & 3) * 3);
 

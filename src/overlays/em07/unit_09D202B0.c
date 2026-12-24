@@ -11,8 +11,8 @@ extern void func_09ABAEF0(UnkObj_A *);
 extern u8 func_08864408(char *, s32, f32);
 extern void func_09D1EC00_em07(UnkObj_A *self);
 
-static inline s32 is_set(char *p) {
-    return (*(u16 *)(p + 0xBC) & 1) ? 1 : 0;
+static inline s32 is_set(UnkObj_A *p) {
+    return (p->unkBC & 1) ? 1 : 0;
 }
 
 void func_09D202B0_em07(UnkObj_A *p) {
@@ -33,13 +33,13 @@ void func_09D202B0_em07(UnkObj_A *p) {
         }
         break;
     case 2:
-        if (!is_set((char *)p)) {
+        if (!is_set(p)) {
             p->unk1D5 = st + 1;
             func_09AC5228(p, 0x3D, 0, 0);
         }
         break;
     case 3:
-        if (!is_set((char *)p)) {
+        if (!is_set(p)) {
             p->unk1D5 = st + 1;
             func_09D1EC00_em07(p);
         }

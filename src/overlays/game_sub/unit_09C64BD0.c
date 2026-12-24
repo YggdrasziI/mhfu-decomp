@@ -3,6 +3,8 @@
  * Bounds (hypothesis): one function, func_09C64BD0_game_sub.
  * Owns the jump table jtbl_09CF9BC0_game_sub (6 words) in its .rodata.
  */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef unsigned char u8;
 typedef float f32;
@@ -17,17 +19,17 @@ typedef struct Obj {
 } Obj;
 
 extern char *D_09D19760_game_sub;
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern Obj *func_09C2DE08_game_sub(char *, s32);
 extern void func_09C56ED8_game_sub(char *);
-extern void func_09C75620_game_sub(char *, u8, s32, float);
+extern void func_09C75620_game_sub(UnkObj_A *, u8, s32, float);
 
 void func_09C64BD0_game_sub(char *owner, u8 kind) {
     Obj *o;
     char *w;
     s32 id;
 
-    if (owner != 0 && (func_08865BAC(owner) & 0xFF)) {
+    if (owner != 0 && (func_08865BAC((UnkObj_A *)owner) & 0xFF)) {
         switch (kind) {
         case 0:
         case 1:
@@ -43,7 +45,7 @@ void func_09C64BD0_game_sub(char *owner, u8 kind) {
         o = func_09C2DE08_game_sub(D_09D19760_game_sub, id);
         if (o != 0) {
             if (kind == 4) {
-                func_09C75620_game_sub(owner, 0xC, 0, 1.0f);
+                func_09C75620_game_sub((UnkObj_A *)owner, 0xC, 0, 1.0f);
             }
             func_09C56ED8_game_sub((char *)o);
             o->owner = owner;

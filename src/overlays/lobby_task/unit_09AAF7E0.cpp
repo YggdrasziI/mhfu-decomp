@@ -1,7 +1,7 @@
 /* unit_09AAF7E0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AAF7E0_lobby_task.
  */
-
+#include "unk_objects.h"
 #pragma exceptions off
 
 typedef int s32;
@@ -30,13 +30,13 @@ struct Obj {
 extern "C" {
 
 extern s32 *D_09B22D70_lobby_task;
-extern void func_08865A64(char *, s32);
-extern void func_088D5C74(char *, s32, s32, s32);
+extern void func_08865A64(UnkObj_A *, s32);
+extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 
-void func_09AAF7E0_lobby_task(char *p, Vec *v, s32 a2) {
-    *(Vec *)(p + 0x1100) = *v;
-    *(u16 *)(p + 0x1110) = a2;
-    ((Obj *)p)->vfunc_6C(0, 9, 0);
+void func_09AAF7E0_lobby_task(UnkObj_A *p, Vec *v, s32 a2) {
+    *(Vec *)((char *)p + 0x1100) = *v;
+    *(u16 *)((char *)p + 0x1110) = a2;
+    ((Obj *)(char *)p)->vfunc_6C(0, 9, 0);
     func_08865A64(p, 0x20000);
     func_088D5C74(p, 1, 6, 0);
     *D_09B22D70_lobby_task = 0xF;

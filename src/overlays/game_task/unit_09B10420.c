@@ -17,7 +17,7 @@ void func_09B10420_game_task(UnkObj_A *p) {
     s32 n;
 
     if (p->unk1E8 == 0x18) {
-        *(s32 *)((char *)p + 0x4B0) = 0x3F99999A;
+        *(s32 *)&p->unk4B0 = 0x3F99999A;
     }
     switch (p->unk1D5) {
     case 0:

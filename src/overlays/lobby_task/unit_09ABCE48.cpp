@@ -1,6 +1,7 @@
 /* unit_09ABCE48: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ABCE48_lobby_task.
  */
+#include "unk_objects.h"
 #pragma exceptions off
 
 typedef int s32;
@@ -24,7 +25,7 @@ extern "C" {
 extern s32 D_09CFB898;
 extern s32 func_09C1B698(s32, s32);
 extern u32 func_09C1B720(s32, s32);
-extern void func_09ABD108_lobby_task(char *, s32, s32, s32, s32);
+extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
 extern void func_08863E70(char *, s32, s32, s32, s32);
 
 static inline void play(Obj *self, s32 i) {
@@ -92,7 +93,7 @@ void func_09ABCE48_lobby_task(Obj *self, s32 start) {
             break;
         }
     }
-    func_09ABD108_lobby_task((char *)self, id, 0, frame, 0);
+    func_09ABD108_lobby_task((UnkObj_A *)self, id, 0, frame, 0);
     if (start != 0) {
         play(self, 0);
     }

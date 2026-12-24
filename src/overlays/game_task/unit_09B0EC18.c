@@ -20,7 +20,7 @@ void func_09B0EC18_game_task(UnkObj_A *o) {
     e = func_088DCEBC(D_09A4F0C4, *(s32 *)((char *)o + 0x7B4));
     if (e != 0 && *(u8 *)(e + 0x298) != 4) {
         o->unk1D4 += 1;
-        *(s32 *)((char *)o + 0x638) &= ~0x8000;
+        o->unk638 &= ~0x8000;
         return;
     }
     switch (o->unk1D5) {

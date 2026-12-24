@@ -12,6 +12,7 @@
  * C++: bool conversions, an inline test of the object id against the
  * global one.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -31,8 +32,8 @@ extern s8 func_0885CF9C(char *, char *, s32);
 extern s8 func_0885D1D4(char *, char *, s32);
 extern s16 func_0885D300(char *, char *, u8, u8);
 extern s32 func_088568AC(Unk089CC438 *, s32);
-extern u8 func_088D6A1C(char *, u8);
-extern u8 func_088D6A54(char *, u8);
+extern u8 func_088D6A1C(UnkObj_A *, u8);
+extern u8 func_088D6A54(UnkObj_A *, u8);
 extern u8 func_088DAE98(char *, s32);
 
 static inline bool is_own(char *obj) {
@@ -69,17 +70,17 @@ void func_088D8ED4(char *arg0) {
         if (*(u8 *)(arg0 + 0x1E8) == 7 && *(s16 *)(arg0 + 0x610) != 0) {
             v += 10;
         }
-        if ((u8) func_088D6A1C(arg0, 0x4E) == 1 || (u8) func_088D6A1C(arg0, 0xD1) == 1) {
+        if ((u8) func_088D6A1C((UnkObj_A *)arg0, 0x4E) == 1 || (u8) func_088D6A1C((UnkObj_A *)arg0, 0xD1) == 1) {
             v += 0x14;
-        } else if ((u8) func_088D6A1C(arg0, 0x4C) == 1) {
+        } else if ((u8) func_088D6A1C((UnkObj_A *)arg0, 0x4C) == 1) {
             v += 10;
-        } else if ((u8) func_088D6A1C(arg0, 0x4D) == 1) {
+        } else if ((u8) func_088D6A1C((UnkObj_A *)arg0, 0x4D) == 1) {
             v += 15;
-        } else if ((u8) func_088D6A1C(arg0, 0x4F) == 1) {
+        } else if ((u8) func_088D6A1C((UnkObj_A *)arg0, 0x4F) == 1) {
             v -= 5;
-        } else if ((u8) func_088D6A1C(arg0, 0x50) == 1) {
+        } else if ((u8) func_088D6A1C((UnkObj_A *)arg0, 0x50) == 1) {
             v -= 10;
-        } else if ((u8) func_088D6A1C(arg0, 0x51) == 1) {
+        } else if ((u8) func_088D6A1C((UnkObj_A *)arg0, 0x51) == 1) {
             v -= 15;
         }
         if ((u8) func_088DAE98(arg0, 2) == 1) {
@@ -96,13 +97,13 @@ void func_088D8ED4(char *arg0) {
                 break;
             }
         }
-        if (*(s16 *)(arg0 + 0x2E4) <= 10 && (u8) func_088D6A54(arg0, 0x15) == 1) {
+        if (*(s16 *)(arg0 + 0x2E4) <= 10 && (u8) func_088D6A54((UnkObj_A *)arg0, 0x15) == 1) {
             v = 1.35f * v;
-        } else if ((u8) func_088D6A1C(arg0, 0xA4) == 1 || (u8) func_088D6A1C(arg0, 0xD3) == 1) {
+        } else if ((u8) func_088D6A1C((UnkObj_A *)arg0, 0xA4) == 1 || (u8) func_088D6A1C((UnkObj_A *)arg0, 0xD3) == 1) {
             if ((float) *(s16 *)(arg0 + 0x2E4) / (float) *(s16 *)(arg0 + 0x41E) <= 0.4f) {
                 v = 1.3f * v;
             }
-        } else if ((u8) func_088D6A1C(arg0, 0xA5) == 1) {
+        } else if ((u8) func_088D6A1C((UnkObj_A *)arg0, 0xA5) == 1) {
             if ((float) *(s16 *)(arg0 + 0x2E4) / (float) *(s16 *)(arg0 + 0x41E) <= 0.4f) {
                 v = 0.7f * v;
             }

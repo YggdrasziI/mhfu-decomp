@@ -30,7 +30,7 @@ extern s16 func_09B4E2F0_game_task(UnkObj_A *);
 #pragma optimize_for_size off
 
 void func_09B4EAB8_game_task(UnkObj_A *p) {
-    Sub *s = (Sub *)((char *)p + 0x790);
+    Sub *s = (Sub *)(p->unk790);
 
     *(u8 *)((char *)p + 0x7CA) = 1;
     switch (p->unk1D5) {

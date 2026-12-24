@@ -54,8 +54,8 @@ void func_09AE83C8_game_task(UnkObj_A *self) {
             func_09AC92B0_game_task(self, 0, 0);
             self->unk523 = 1;
             self->unk4B4 = 5;
-            *(u16 *)((char *)self + 0x35E) = 5;
-            *(u16 *)((char *)self + 0x2BA) = 5;
+            self->unk35E = 5;
+            self->unk2BA = 5;
             break;
         }
     }

@@ -1,6 +1,7 @@
 /* unit_09ABE1C8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ABE1C8_lobby_task.
  */
+#include "unk_objects.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -10,7 +11,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-extern void func_09ABDD20_lobby_task(char *, s32, char *);
+extern void func_09ABDD20_lobby_task(UnkObj_A *, s32, char *);
 extern void func_09ABDDB8_lobby_task(char *, s32, char *);
 
 void func_09ABE1C8_lobby_task(char *self, s32 id, char *pos) {
@@ -21,7 +22,7 @@ void func_09ABE1C8_lobby_task(char *self, s32 id, char *pos) {
     case 8:
     case 10:
     case 11:
-        func_09ABDD20_lobby_task(self, id, pos);
+        func_09ABDD20_lobby_task((UnkObj_A *)self, id, pos);
         break;
     case 14:
     case 19:

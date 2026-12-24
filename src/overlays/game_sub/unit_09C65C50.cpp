@@ -5,6 +5,8 @@
  * {0, 0x24, 0}, D_09CE9290_game_sub {0, 0x20, 0}, D_09CE92A0_game_sub
  * {0, 0x24, 0}.
  */
+#include "unk_objects.h"
+
 /* func_09C65C50_game_sub, overlay game_sub.ovl (ULES01213): state set-up of
  * an object by its mode byte (+0x24): spawns child entries, copies a model
  * node matrix, places children around the owner with a VFPU Y rotation.
@@ -141,7 +143,7 @@ extern Vec D_09CE9250_game_sub[];
 char *func_09C336F0_game_sub(char *p, u8 count, u8 val, u8 mode);
 void func_09C56DF8_game_sub(char *p, Obj *v);
 s32 func_09C66BD0_game_sub(Obj *o);
-Mtx *func_08865F68(void *, s32);
+Mtx *func_08865F68(UnkObj_A *, s32);
 
 void func_09C65C50_game_sub(Obj *o) {
     Sub *s;
@@ -181,7 +183,7 @@ void func_09C65C50_game_sub(Obj *o) {
     case 3:
         o->b2B = func_09C66BD0_game_sub(o);
         o->h60 = 0;
-        mtx_copy(func_08865F68(owner, 11), &s->mtx);
+        mtx_copy(func_08865F68((UnkObj_A *)owner, 11), &s->mtx);
         vec_xform(&D_09CE91F0_game_sub[o->b2B], &s->mtx, &v);
         vec_add(&s->mtx.r[3], &v, &o->pos);
         break;

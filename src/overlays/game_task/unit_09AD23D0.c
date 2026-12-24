@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09AD23D0_game_task.
  * Ent is a placeholder type; field names are their offsets.
  */
+#include "unk_objects.h"
 
 /* func_09AD23D0_game_task (game_task.ovl, ULES01213) */
 typedef unsigned char u8;
@@ -26,19 +27,19 @@ extern f32 func_09AC9180_game_task(char *p);
 extern f32 func_09AC9218_game_task(char *p);
 extern s32 func_09AC3368_game_task(char *self, u8 arg1);
 
-void func_09AD23D0_game_task(char *p) {
-    Ent *e = (Ent *)D_09BB89B0_game_task[*(u8 *)(p + 0x1E8)].unk1A8[1];
+void func_09AD23D0_game_task(UnkObj_A *p) {
+    Ent *e = (Ent *)D_09BB89B0_game_task[p->unk1E8].unk1A8[1];
 
     if (e != 0) {
-        *(s32 *)(p + 0x638) &= ~0x400;
-        *(s32 *)(p + 0x638) |= 0x20;
-        *(s16 *)(p + 0x56C) = e->h2;
-        *(f32 *)(p + 0x380) = e->f8 * func_09AC9180_game_task(p);
-        *(f32 *)(p + 0x384) = e->fC * func_09AC9218_game_task(p);
-        if (func_09AC3368_game_task(p, 0) != 0) {
-            *(u8 *)(p + 0x4B5) = 1;
-            *(u8 *)(p + 0x4BB) |= 8;
-            *(u8 *)(p + 0x4BB) &= ~2;
+        p->unk638 &= ~0x400;
+        p->unk638 |= 0x20;
+        p->unk56C = e->h2;
+        p->unk380 = e->f8 * func_09AC9180_game_task((char *)p);
+        p->unk384 = e->fC * func_09AC9218_game_task((char *)p);
+        if (func_09AC3368_game_task((char *)p, 0) != 0) {
+            p->unk4B5 = 1;
+            p->unk4BB |= 8;
+            p->unk4BB &= ~2;
         }
     }
 }

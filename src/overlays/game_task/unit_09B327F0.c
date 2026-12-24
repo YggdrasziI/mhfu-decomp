@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B327F0_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B327F0_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -18,7 +19,7 @@ extern void func_09ACD390_game_task(char *, s32, Vec *, f32);
 
 /* func_09B327F0_game_task: picks an offset vector and an id from arg1 and
  * forwards them to func_09ACD390_game_task with the factor 1.6. */
-void func_09B327F0_game_task(char *p, u8 a1) {
+void func_09B327F0_game_task(UnkObj_A *p, u8 a1) {
     Vec v;
     s16 id;
 
@@ -33,5 +34,5 @@ void func_09B327F0_game_task(char *p, u8 a1) {
         v.x = 0.0f;
         v.z = 100.0f;
     }
-    func_09ACD390_game_task(p, (u8)id, &v, 1.6f);
+    func_09ACD390_game_task((char *)p, (u8)id, &v, 1.6f);
 }

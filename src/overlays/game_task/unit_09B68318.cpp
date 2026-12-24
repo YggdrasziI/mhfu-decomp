@@ -111,7 +111,7 @@ static inline f32 abs_vfpu(f32 x) {
 }
 
 static inline void add_flag(Obj *o, UnkObj_A *e, u8 k, u16 bit) {
-    s16 v = func_088DA398(e, k);
+    s16 v = func_088DA398((UnkObj_A *)e, k);
 
     if (v > 0) {
         o->flags |= bit;
@@ -139,7 +139,7 @@ void func_09B68318_game_task(Obj *o) {
 
     ok = 0;
     e = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, o->f15);
-    func_09B674C0_game_task(o, e, o->kind, D_09BFC948_game_task);
+    func_09B674C0_game_task(o, (UnkObj_A *)e, o->kind, D_09BFC948_game_task);
     if (o->f8B & 1) {
         switch (o->f26) {
         case 9:
@@ -154,7 +154,7 @@ void func_09B68318_game_task(Obj *o) {
     o->f38 = 0;
     o->f18 = e->unk29A;
     if (*o->rec == 0x7E) {
-        func_09B69058_game_task(o, e);
+        func_09B69058_game_task(o, (UnkObj_A *)e);
     }
     switch (o->kind) {
     case 0xB:
@@ -177,9 +177,9 @@ void func_09B68318_game_task(Obj *o) {
         v.y = 21.0f;
         v.z = 187.0f;
         v.w = 0.0f;
-        m = func_08865F68(e, 0xE);
+        m = func_08865F68((UnkObj_A *)e, 0xE);
         vec_xform(m, &v, &r);
-        m = func_08865F68(e, 0xE);
+        m = func_08865F68((UnkObj_A *)e, 0xE);
         o->pos.x = m->r[3].x;
         o->pos.y = m->r[3].y;
         o->pos.z = m->r[3].z;
@@ -191,20 +191,20 @@ void func_09B68318_game_task(Obj *o) {
     }
     case 4:
     case 5:
-        if (func_088D6A54(e, 0x25)) {
+        if (func_088D6A54((UnkObj_A *)e, 0x25)) {
             o->power *= 5;
         }
         func_09B67638_game_task(o, 0x20);
         break;
     case 0x1D:
-        if (func_088D6A54(e, 0x16)) {
+        if (func_088D6A54((UnkObj_A *)e, 0x16)) {
             o->power *= 5;
         }
         func_09B67638_game_task(o, 0x20);
         break;
     case 0x60:
     case 0x61:
-        if (func_088D6A54(e, 0x26)) {
+        if (func_088D6A54((UnkObj_A *)e, 0x26)) {
             o->power *= 5;
         }
         func_09B67638_game_task(o, 0x20);
@@ -233,7 +233,7 @@ void func_09B68318_game_task(Obj *o) {
     }
     o->f2B &= 0x3F;
     if (o->f89 == 0) {
-        s16 k = func_088DA398(e, 8);
+        s16 k = func_088DA398((UnkObj_A *)e, 8);
 
         if (k != 0 && (e->unk5F2 > 0 || e->unk1E8 == 1 || e->unk1E8 == 5)) {
             if (k < 0) {
@@ -272,7 +272,7 @@ void func_09B68318_game_task(Obj *o) {
                 fl = p[3];
                 val = p[4];
             }
-            val = func_088DA740(e, fl, val);
+            val = func_088DA740((UnkObj_A *)e, fl, val);
             if (fl & 0x1F0) {
                 o->flags = fl;
                 o->elem = val;

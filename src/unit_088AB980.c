@@ -11,6 +11,7 @@
  * typed `G *` local for D_089CC438 and a `u8` bit number used as
  * `bits[b / 32]` and `1 << (b % 32)`.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 typedef unsigned char u8;
@@ -44,10 +45,10 @@ extern s32 D_09A4F0C4;
 extern void func_088AB500(u8 *, u8 *, char *);
 extern void func_088AB6D0(s32, s32, void *);
 extern char *func_088DCEBC(s32, s32);
-extern s32 func_088D72A4(char *, u16, s16, u8);
+extern s32 func_088D72A4(UnkObj_A *, u16, s16, u8);
 extern void func_0884853C(char *, s32, s32);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
-extern u8 func_08865CB8(char *, s32, s32);
+extern u8 func_08865CB8(UnkObj_A *, s32, s32);
 extern s32 func_08872E2C(char *, s32);
 extern void func_08872DF4(char *, s32, s32);
 extern u8 func_08872E84(char *, s32);
@@ -104,7 +105,7 @@ void func_088AB980(s32 arg0, s32 arg1, Msg *msg) {
             p = func_088DCEBC(D_09A4F0C4, msg->unk4);
             *(s32 *) (p + 0x614) &= ~0x10000;
             arg0 = ((u16 *) ((char *)D_089CC438 + 0x390))[(u8) n * 2];
-            func_088D72A4(p, arg0, ((s16 *) ((char *)D_089CC438 + 0x392))[(u8) n * 2], 0);
+            func_088D72A4((UnkObj_A *)p, arg0, ((s16 *) ((char *)D_089CC438 + 0x392))[(u8) n * 2], 0);
             func_0884853C(D_089CBBEC, arg0, n);
         } else {
             p = func_088DCEBC(D_09A4F0C4, msg->unk4);
@@ -137,7 +138,7 @@ void func_088AB980(s32 arg0, s32 arg1, Msg *msg) {
         n = msg->unk5;
         if (n != 0xFF && D_089CC438->unk28 == msg->unk4) {
             p = func_088DCEBC(D_09A4F0C4, msg->unk4);
-            if ((u8) func_08865CB8(p, 0, 0x7F) == 1) {
+            if ((u8) func_08865CB8((UnkObj_A *)p, 0, 0x7F) == 1) {
                 func_09A6FE20(p, n);
             } else {
                 b30[1] = n;

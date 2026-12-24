@@ -1,6 +1,8 @@
 /* unit_09D1B1A8: module em58 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1B1A8_em58.
  */
+#include "unk_objects.h"
+
 /* func_09D1B1A8_em58: sets the angles at +0x7A0 (pitch) and +0x7A4 (yaw) from
  * the point at +0x5D0 to the one at +0x200, and clears the third at +0x7A8.
  * Names are hypotheses read from the code. */
@@ -164,18 +166,18 @@ static inline void hsub(Vec *d, f32 ax, f32 az, f32 bx, f32 bz) {
     d->w = 0.0f;
 }
 
-void func_09D1B1A8_em58(char *p) {
+void func_09D1B1A8_em58(UnkObj_A *p) {
     char *q;
     f32 dist;
     Vec v;
     Vec w;
 
-    q = p + 0x790;
-    dist = dist_vfpu((Vec *)(p + 0x200), (Vec *)(p + 0x5D0));
-    hsub(&v, dist, *(f32 *)(p + 0x204), 0.0f, *(f32 *)(p + 0x5D4));
+    q = p->unk790;
+    dist = dist_vfpu((Vec *)((char *)p + 0x200), (Vec *)((char *)p + 0x5D0));
+    hsub(&v, dist, p->unk204, 0.0f, p->unk5D4);
     vec_normalize(&v);
     *(s32 *)(q + 0x10) = 0x10000 - (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-v.z, v.x) / 6.2831855f);
-    hsub(&w, *(f32 *)(p + 0x200), *(f32 *)(p + 0x208), *(f32 *)(p + 0x5D0), *(f32 *)(p + 0x5D8));
+    hsub(&w, p->unk200, p->unk208, p->unk5D0, p->unk5D8);
     vec_normalize(&w);
     *(s32 *)(q + 0x14) = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-w.z, w.x) / 6.2831855f) - 0x4000;
     *(s32 *)(q + 0x18) = 0;

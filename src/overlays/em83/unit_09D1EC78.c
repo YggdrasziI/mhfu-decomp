@@ -1,6 +1,8 @@
 /* unit_09D1EC78: module em83 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1EC78_em83.
  */
+#include "unk_objects.h"
+
 /*
  * em83 overlay, 0x09D1EC78: two-step state machine. Step 0 clears flag 2 of
  * the word at +0x410, starts a 60-frame timer and calls func_08865A64; step 1
@@ -20,8 +22,8 @@ typedef struct Em {
     u8 unk_6DB; /* 0x6DB */
 } Em;
 
-extern void func_08865A64(void *self, u32 mask);
-extern void func_09D1E850_em83(void *self, s32 arg1);
+extern void func_08865A64(UnkObj_A *self, u32 mask);
+extern void func_09D1E850_em83(UnkObj_A *self, s32 arg1);
 
 void func_09D1EC78_em83(Em *self) {
     switch (self->state) {
@@ -29,7 +31,7 @@ void func_09D1EC78_em83(Em *self) {
         self->state++;
         self->flags &= ~2;
         self->timer = 60;
-        func_08865A64(self, 0x20000);
+        func_08865A64((UnkObj_A *)self, 0x20000);
         break;
     case 1:
         if (self->timer > 0) {
@@ -37,7 +39,7 @@ void func_09D1EC78_em83(Em *self) {
         }
         if (self->timer <= 0 && self->unk_6DB != 0) {
             self->state++;
-            func_09D1E850_em83(self, 0);
+            func_09D1E850_em83((UnkObj_A *)self, 0);
         }
         break;
     }

@@ -41,13 +41,13 @@ static inline u16 func_id(u16 id) {
     return func_remap(id);
 }
 
-static inline u16 get_id(char *p) {
-    u16 id = *(u16 *)(p + 0x29A);
+static inline u16 get_id(UnkObj_A *p) {
+    u16 id = p->unk29A;
     return id == 0xFFFF ? id : func_id(id);
 }
 
 void func_09D1C778_em55(UnkObj_A *p, s32 a1) {
-    u8 *s = (u8 *)((char *)p + 0x790);
+    u8 *s = (u8 *)(p->unk790);
 
     switch (p->unk1D5) {
     case 0:
@@ -63,7 +63,7 @@ void func_09D1C778_em55(UnkObj_A *p, s32 a1) {
                 func_09D20400_em55(p, 0);
             } else {
                 if (p->unk6DB != 0) {
-                    if (get_id((char *)p) == 0x1C && *s < 8) {
+                    if (get_id(p) == 0x1C && *s < 8) {
                         *s = 8;
                     }
                 }

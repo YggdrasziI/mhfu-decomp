@@ -1,6 +1,7 @@
 /* unit_09B35DC8: overlay game_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09B35DC8_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B35DC8_game_task: two-step state routine. Step 0 advances the step,
  * clears the byte at 0x280 and starts animation 0xA; step 1 advances the
@@ -13,8 +14,8 @@ typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern void func_09AC5228_game_task(char *, s32, s32, s32);
-extern void func_09B31A10_game_task(char *, s32, s32);
+extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
+extern void func_09B31A10_game_task(UnkObj_A *, s32, s32);
 
 #define B(o) (*(u8 *)(p + (o)))
 #define H(o) (*(u16 *)(p + (o)))
@@ -24,12 +25,12 @@ void func_09B35DC8_game_task(char *p) {
     case 0:
         B(0x1D5)++;
         B(0x280) = 0;
-        func_09AC5228_game_task(p, 0xA, 0, 0);
+        func_09AC5228_game_task((UnkObj_A *)p, 0xA, 0, 0);
         break;
     case 1:
         if ((s32)((H(0xBC) & 1) != 0) == 0) {
             B(0x1D5)++;
-            func_09B31A10_game_task(p, 0, 0);
+            func_09B31A10_game_task((UnkObj_A *)p, 0, 0);
         }
         break;
     }

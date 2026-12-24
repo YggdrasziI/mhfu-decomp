@@ -27,7 +27,7 @@ void func_09AFB718_game_task(UnkObj_A *self) {
     switch (self->unk1D5) {
     case 0:
         self->unk1D5 = self->unk1D5 + 1;
-        func_09AC5228_game_task(self, 5, 4, 0);
+        func_09AC5228_game_task((UnkObj_A *)self, 5, 4, 0);
         self->unk414 = func_088900C4(D_08A631A0, 1) & 0xBF;
         break;
     case 1:
@@ -35,10 +35,10 @@ void func_09AFB718_game_task(UnkObj_A *self) {
             if (func_088900C4(D_08A631A0, 1) & 1) {
                 self->unk1D5 = 2;
                 self->unk414 = func_088900C4(D_08A631A0, 1) & 0xBF;
-                func_09AC5228_game_task(self, 1, 4, 0);
+                func_09AC5228_game_task((UnkObj_A *)self, 1, 4, 0);
             } else {
                 self->unk1D5 = 3;
-                func_09AC5228_game_task(self, 6, 4, 0);
+                func_09AC5228_game_task((UnkObj_A *)self, 6, 4, 0);
             }
         }
         break;
@@ -53,9 +53,9 @@ void func_09AFB718_game_task(UnkObj_A *self) {
         }
         break;
     }
-    if (func_09AF9DB0_game_task(self) == 1) {
+    if (func_09AF9DB0_game_task((UnkObj_A *)self) == 1) {
         if (*(u8 *)(sub + 0x552) != 0) {
-            func_09AC8630_game_task(self, 0, 3);
+            func_09AC8630_game_task((UnkObj_A *)self, 0, 3);
         }
     }
 }

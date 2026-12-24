@@ -1,12 +1,14 @@
 /* unit_09D277E8: module em17 (ULES01213)
  * Bounds (hypothesis): one function, func_09D277E8_em17.
  */
+#include "unk_objects.h"
+
 /* func_09D277E8_em17 (em17.ovl, ULES01213): dispatches on the
  * state byte at 0x299 to one of six handlers. */
 
 void func_09D25520_em17(char *self);
-void func_09D25C80_em17(char *self);
-void func_09D25E40_em17(char *self);
+void func_09D25C80_em17(UnkObj_A *self);
+void func_09D25E40_em17(UnkObj_A *self);
 
 void func_09D277E8_em17(char *self) {
     switch (*(unsigned char *)(self + 0x299)) {
@@ -23,10 +25,10 @@ void func_09D277E8_em17(char *self) {
         func_09D25520_em17(self);
         break;
     case 4:
-        func_09D25C80_em17(self);
+        func_09D25C80_em17((UnkObj_A *)self);
         break;
     case 5:
-        func_09D25E40_em17(self);
+        func_09D25E40_em17((UnkObj_A *)self);
         break;
     }
 }

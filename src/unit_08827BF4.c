@@ -4,7 +4,7 @@
  * unit_08828524. Its jump table (0x08930A94-0x08930ABC) is linked from this
  * unit.
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -23,7 +23,7 @@ extern char *func_0885CA50(char *, char *);
 extern s32 func_0885F7D4(char *, char *);
 extern u16 *func_0885F82C(char *, s32);
 extern u32 func_088D7DE8(char *);
-extern u8 func_088D6A1C(char *, u8);
+extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern u8 func_08828524(char *, char *, char *, u8);
 
 s32 func_08827BF4(char *arg0, char *arg1, u8 arg2) {
@@ -81,7 +81,7 @@ s32 func_08827BF4(char *arg0, char *arg1, u8 arg2) {
                 }
                 break;
             }
-            if (kind == 0x15 && func_088D6A1C(arg1, 0xD9) == 1) {
+            if (kind == 0x15 && func_088D6A1C((UnkObj_A *)arg1, 0xD9) == 1) {
                 return 0;
             }
         } else {
@@ -174,41 +174,41 @@ s32 func_08827BF4(char *arg0, char *arg1, u8 arg2) {
         }
     }
     if ((u32)(kind - 2) < 4) {
-        if (func_088D6A1C(arg1, 0xD0) == 1) {
+        if (func_088D6A1C((UnkObj_A *)arg1, 0xD0) == 1) {
             return 0;
         }
     }
     if (flags & 1) {
         if (kind == 0xC || kind == 0x23) {
-            if (func_088D6A1C(arg1, 0xD1) == 1) {
+            if (func_088D6A1C((UnkObj_A *)arg1, 0xD1) == 1) {
                 return 0;
             }
         }
     }
     if (f2 != 0) {
         if ((u32)(kind - 0x16) < 3) {
-            if (func_088D6A1C(arg1, 0xD2) == 1) {
+            if (func_088D6A1C((UnkObj_A *)arg1, 0xD2) == 1) {
                 return 0;
             }
         }
     }
     if (kind == 0x3F || kind == 0x57) {
-        if (func_088D6A1C(arg1, 0xD3) == 1) {
+        if (func_088D6A1C((UnkObj_A *)arg1, 0xD3) == 1) {
             return 0;
         }
     }
     if (kind == 0x46 || kind == 0x2B) {
-        if (func_088D6A1C(arg1, 0xD4) == 1) {
+        if (func_088D6A1C((UnkObj_A *)arg1, 0xD4) == 1) {
             return 0;
         }
     }
     if (kind == 0x32 || kind == 0x07) {
-        if (func_088D6A1C(arg1, 0xD5) == 1) {
+        if (func_088D6A1C((UnkObj_A *)arg1, 0xD5) == 1) {
             return 0;
         }
     }
     if (kind == 0x27 || kind == 0x4B || kind == 0x05) {
-        if (func_088D6A1C(arg1, 0xD6) == 1) {
+        if (func_088D6A1C((UnkObj_A *)arg1, 0xD6) == 1) {
             return 0;
         }
     }

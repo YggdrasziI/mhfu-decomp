@@ -77,7 +77,7 @@ static inline s32 window(UnkObj_A *p, f32 a, f32 b) {
 }
 
 void func_09D28D98_em40(UnkObj_A *p) {
-    Sub *s = (Sub *)((char *)p + 0x790);
+    Sub *s = (Sub *)(p->unk790);
     Vec v;
     f32 f;
     f32 t;

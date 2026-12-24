@@ -20,7 +20,7 @@
  * `ident` is set and never read; `one` holds 1.0f for the whole function and
  * is a separate local from `scale` (the original keeps both in registers).
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -87,7 +87,7 @@ extern void func_088D08D4(char *arg0, u8 arg1, s32 arg2, u8 arg3);
 extern u8 func_088D27F4(char *);
 extern s32 func_088D2830(char *);
 extern s32 func_088D286C(char *);
-extern void func_088D5B54(u8 *);
+extern void func_088D5B54(UnkObj_A *);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -445,7 +445,7 @@ void func_088D3F68(char *arg0) {
         vec3_copy((Vec *) &m3->m[12], &ofs.x);
         break;
     }
-    func_088D5B54((u8 *) arg0);
+    func_088D5B54((UnkObj_A *)arg0);
     func_088CF2C8(arg0, *(u8 *)(arg0 + 0x612), 0x20);
     ((VFx *) bones)->vfunc_0C(arg0 + 0x10, &world, 1.0f, 1.0f, 1.0f);
     func_08860648(bones);

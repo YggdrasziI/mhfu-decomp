@@ -24,7 +24,7 @@ extern char *D_09A0B544;
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E38(char *, s8);
 extern char *func_088DCEBC(s32, s32);
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern void func_08814674(char *, float *, float *);
 extern s32 func_088167F4(s32, char *);
 extern void func_088912BC(char *, s16, s16, char *);
@@ -56,7 +56,7 @@ void func_08842628(char *arg0) {
         if (e->unk1E6 == D_089CC438->unk28) continue;
         if ((s32)((e->unk4 & 1) != 0) == 0) continue;
         if ((s32)((e->unk4 & 2) != 0) == 0) continue;
-        if ((u8)func_08865BAC((char *)e) == 0) continue;
+        if ((u8)func_08865BAC((UnkObj_A *)e) == 0) continue;
         if (e->unk1E8 == 0xC) continue;
         mtx_identity(mtx);
         in[0] = e->unk200;

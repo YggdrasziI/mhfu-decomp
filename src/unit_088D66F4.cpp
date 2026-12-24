@@ -8,6 +8,7 @@
  * assignments: the nested `S3` member loads x, y, z into descending
  * registers before its three stores.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -27,7 +28,7 @@ extern u8 func_0885CDB8(char *, Unk089CC438_4C0 *);
 extern u8 func_0885CE00(char *, u8);
 extern u8 func_0885CE1C(char *, u8);
 extern u16 func_0885DF38(char *, Unk089CC438_4C0 *);
-extern void func_088DA974(char *, char *, s32);
+extern void func_088DA974(UnkObj_A *, char *, s32);
 
 void func_088D66F4(char *arg0) {
     Unk089CC438_4A0 *rec = &D_089CC438->unk4A0;
@@ -38,7 +39,7 @@ void func_088D66F4(char *arg0) {
     *(u8 *)(arg0 + 0x532) = rec->unk17;
     *(s32 *)(arg0 + 0x4E4) = rec->unk1C;
     *(u8 *)(arg0 + 0x4E1) = rec->unk14;
-    func_088DA974(arg0, (char *) rec + 0x6A79E, 0xFF);
+    func_088DA974((UnkObj_A *)arg0, (char *) rec + 0x6A79E, 0xFF);
     *(u16 *)(arg0 + 0x534) = func_0885DF38(D_08A62C54, &rec->unk20[0]);
     *(Unk089CC438_4C0 *)(arg0 + 0x4E8) = rec->unk20[0];
     *(u8 *)(arg0 + 0x1E8) = D_08978488[*(u16 *)(arg0 + 0x534)];

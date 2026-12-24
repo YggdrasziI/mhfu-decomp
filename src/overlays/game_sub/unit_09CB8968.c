@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CB8968_game_sub.
  */
+#include "unk_objects.h"
 
 /* func_09CB8968_game_sub: places an attached object on bone 14 of its owner:
  * advances a frame counter, transforms the unit X axis by the bone matrix,
@@ -42,8 +43,8 @@ typedef struct Obj {
     u8 frame;
 } Obj;
 
-extern u8 func_08865BAC(void *);
-extern Mtx *func_08865F68(char *, s32);
+extern u8 func_08865BAC(UnkObj_A *);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern u8 func_09BB6ED8(char *, s32);
 extern f32 func_09CB8B40_game_sub(f32);
 extern f32 func_09CB8B68_game_sub(f32, f32);
@@ -76,7 +77,7 @@ void func_09CB8968_game_sub(Obj *o) {
     owner = o->owner;
     o->flags &= ~0x10;
     if ((u8)(((o->flags & 2) != 0) ^ 1)) {
-        if ((u8)func_08865BAC(o->owner) != 0 && func_09BB6ED8(owner, 0) != 0) {
+        if ((u8)func_08865BAC((UnkObj_A *)o->owner) != 0 && func_09BB6ED8(owner, 0) != 0) {
             if (++o->timer >= 24) {
                 o->frame++;
                 o->timer = 0;
@@ -87,7 +88,7 @@ void func_09CB8968_game_sub(Obj *o) {
             v.x = 1.0f;
             v.y = 0.0f;
             v.z = 0.0f;
-            m = func_08865F68(owner, 14);
+            m = func_08865F68((UnkObj_A *)owner, 14);
             vec_xform(&v, m);
             o->pos.x = m->r[3].x;
             o->pos.y = m->r[3].y;

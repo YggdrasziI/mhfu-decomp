@@ -212,13 +212,13 @@ void func_09ABF320_lobby_task(UnkObj_A *o) {
         switch (o->unk324) {
         case 0x293:
         case 0x294:
-            func_09ABD0A0_lobby_task(o, 0x295, 8, 0);
+            func_09ABD0A0_lobby_task((UnkObj_A *)o, 0x295, 8, 0);
             break;
         case 0x35A:
-            func_09ABD0A0_lobby_task(o, 0x35B, 8, 0);
+            func_09ABD0A0_lobby_task((UnkObj_A *)o, 0x35B, 8, 0);
             break;
         default:
-            func_09ABD0A0_lobby_task(o, 0x292, 8, 0);
+            func_09ABD0A0_lobby_task((UnkObj_A *)o, 0x292, 8, 0);
             break;
         }
         ++o->unk1D5;
@@ -232,7 +232,7 @@ void func_09ABF320_lobby_task(UnkObj_A *o) {
         break;
     case 2:
         o->unk482 = 1;
-        if (func_09A9F6B0_lobby_task(pl, o) == 1) {
+        if (func_09A9F6B0_lobby_task(pl, (UnkObj_A *)o) == 1) {
             o->unk414 = 16;
             ++o->unk1D5;
         }
@@ -249,10 +249,10 @@ void func_09ABF320_lobby_task(UnkObj_A *o) {
             case 0x295:
                 break;
             case 0x35B:
-                func_09ABD0A0_lobby_task(o, 0x35C, 10, 0);
+                func_09ABD0A0_lobby_task((UnkObj_A *)o, 0x35C, 10, 0);
                 break;
             default:
-                func_09ABD0A0_lobby_task(o, 1, 10, 0);
+                func_09ABD0A0_lobby_task((UnkObj_A *)o, 1, 10, 0);
                 break;
             }
             ++o->unk1D5;
@@ -265,9 +265,9 @@ void func_09ABF320_lobby_task(UnkObj_A *o) {
             path = *(Point * *)((char *)o + 0x4E0);
             if (path != 0) {
                 pt = &path[*(s16 *)((char *)o + 0x4D6)];
-                func_09ABD3B8_lobby_task(o, 0, pt->next);
+                func_09ABD3B8_lobby_task((UnkObj_A *)o, 0, pt->next);
             } else {
-                func_09ABD3B8_lobby_task(o, 0, 0x66);
+                func_09ABD3B8_lobby_task((UnkObj_A *)o, 0, 0x66);
             }
         }
         break;

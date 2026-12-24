@@ -1,6 +1,7 @@
 /* unit_09C421E8: 0x09C421E8-0x09C425DC, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C421E8_game_sub.
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 
 /* func_09C421E8_game_sub: tests the collision shapes of entry a0 against
@@ -41,7 +42,7 @@ extern s32 func_09B67628(Unk09C18FD0_502C *, s32);
 extern s32 func_09C37950_game_sub(char *pos, Rec *d, Hit *out);
 extern s32 func_09C37AC0_game_sub(char *a, char *b, Rec *d, Hit *out);
 extern void func_09C386A0_game_sub(char *p, Rec **prec);
-extern void func_09C37798_game_sub(char *e, Rec *rec, Hit *hit);
+extern void func_09C37798_game_sub(UnkObj_A *e, Rec *rec, Hit *hit);
 extern void func_09C344D8_game_sub(Vec *src, void *dst);
 extern s32 func_09C34778_game_sub(void *a, void *b, Vec *out);
 extern s32 func_09C36138_game_sub(void *cap, Vec *p, Vec *out, f32 r);
@@ -131,7 +132,7 @@ void func_09C421E8_game_sub(char *a) {
                 func_09C386A0_game_sub(a, &rec1);
                 continue;
             default:
-                func_09C37798_game_sub(e1, rec1, &hit1);
+                func_09C37798_game_sub((UnkObj_A *)e1, rec1, &hit1);
                 break;
             }
             if (hit1.type == 0) {
@@ -150,7 +151,7 @@ void func_09C421E8_game_sub(char *a) {
                     func_09C386A0_game_sub(b, &rec2);
                     continue;
                 default:
-                    func_09C37798_game_sub(e2, rec2, &hit2);
+                    func_09C37798_game_sub((UnkObj_A *)e2, rec2, &hit2);
                     break;
                 }
                 if (hit2.type == 0) {

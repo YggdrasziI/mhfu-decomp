@@ -23,13 +23,13 @@ s32 func_08844EA0(char *arg0, UnkObj_A *arg1) {
     if (*(u8 *)(arg0 + 0x5E7) >= 4) {
         return 0;
     }
-    if (*(u8 *)((char *)arg1 + 0x613) != 0) {
+    if (arg1->unk613 != 0) {
         return 1;
     }
     switch (k) {
     case 0xF:
     case 0x2D:
-        return *(s8 *)((char *)arg1 + 0x529) != 0;
+        return *(s8 *)&arg1->unk529 != 0;
     case 0x16:
         return func_09D1E6E0(arg1);
     case 0x1A:

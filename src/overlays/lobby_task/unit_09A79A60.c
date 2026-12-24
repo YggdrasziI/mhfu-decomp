@@ -71,15 +71,15 @@ void func_09A79A60_lobby_task(char *arg0) {
             if ((id == 0x8B || id == 0x42) && o->unk1E8 == 4 && *(u8 *)(arg0 + 0x1C) != 0) {
                 continue;
             }
-            n += func_09A79DF0_lobby_task(arg0, p, o, &list, range, 0x2AAB);
+            n += func_09A79DF0_lobby_task(arg0, p, (UnkObj_A *)o, &list, range, 0x2AAB);
         }
     } while (++i < 0x14);
     for (i = 0; i < 4; i++) {
         o = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, i);
 
         if (o != 0 && (o->unk4 & 1) && o->unk1E6 != D_089CC438->unk28 &&
-            func_09A7A508_lobby_task(arg0, o) != 0) {
-            n += func_09A79DF0_lobby_task(arg0, p, o, &list, 300.0f, 0x238E);
+            func_09A7A508_lobby_task(arg0, (UnkObj_A *)o) != 0) {
+            n += func_09A79DF0_lobby_task(arg0, p, (UnkObj_A *)o, &list, 300.0f, 0x238E);
         }
     }
     if (list == 0) {

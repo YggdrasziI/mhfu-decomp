@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C9A010_game_sub.
  */
+#include "unk_objects.h"
 
 /* func_09C9A010_game_sub: when owner is set and func_08865BAC(owner) is
  * true, allocates an object with func_09C2F5A0_game_sub, initialises it
@@ -23,7 +24,7 @@ typedef struct Obj {
 } Obj;
 
 extern char *D_09D19760_game_sub;
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern Obj *func_09C2F5A0_game_sub(char *);
 extern void func_09C56ED8_game_sub(char *);
 
@@ -31,7 +32,7 @@ void func_09C9A010_game_sub(char *owner) {
     Obj *o;
     char *w;
 
-    if (owner != 0 && (func_08865BAC(owner) & 0xFF)) {
+    if (owner != 0 && (func_08865BAC((UnkObj_A *)owner) & 0xFF)) {
         o = func_09C2F5A0_game_sub(D_09D19760_game_sub);
         if (o != 0) {
             func_09C56ED8_game_sub((char *)o);

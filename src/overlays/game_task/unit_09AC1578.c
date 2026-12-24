@@ -7,7 +7,7 @@
  * the value itself; stores it (0xFF for none) at 0x511. Names and structures
  * are hypotheses.
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef float f32;
@@ -16,7 +16,7 @@ typedef unsigned char u8;
 
 extern s32 D_09A4F0C4;
 extern char *func_088DCEBC(s32, s32);
-extern u8 func_09ABE788_game_task(char *self, u16 id);
+extern u8 func_09ABE788_game_task(UnkObj_A *self, u16 id);
 
 u8 *func_09AC1578_game_task(char *self, u8 *p) {
     u8 buf[4];
@@ -33,7 +33,7 @@ u8 *func_09AC1578_game_task(char *self, u8 *p) {
             if (*(s32 *)(self + 0x554 + i * 4) >= 50000) {
                 if (*(u8 *)(self + 0x503) & (1 << i)) {
                     e = func_088DCEBC(D_09A4F0C4, i);
-                    if (e != 0 && func_09ABE788_game_task(self, *(u16 *)(e + 0x29A)) != 0) {
+                    if (e != 0 && func_09ABE788_game_task((UnkObj_A *)self, *(u16 *)(e + 0x29A)) != 0) {
                         buf[n] = i;
                         n++;
                     }
@@ -56,7 +56,7 @@ u8 *func_09AC1578_game_task(char *self, u8 *p) {
             if (*(s32 *)(self + 0x554 + i * 4) >= 30000) {
                 if (*(u8 *)(self + 0x503) & (1 << i)) {
                     e = func_088DCEBC(D_09A4F0C4, i);
-                    if (e != 0 && func_09ABE788_game_task(self, *(u16 *)(e + 0x29A)) != 0) {
+                    if (e != 0 && func_09ABE788_game_task((UnkObj_A *)self, *(u16 *)(e + 0x29A)) != 0) {
                         buf[n] = i;
                         n++;
                     }
@@ -79,7 +79,7 @@ u8 *func_09AC1578_game_task(char *self, u8 *p) {
             for (; i < 4; i++) {
                 if (*(u8 *)(self + 0x503) & (1 << i)) {
                     e = func_088DCEBC(D_09A4F0C4, i);
-                    if (e != 0 && func_09ABE788_game_task(self, *(u16 *)(e + 0x29A)) != 0) {
+                    if (e != 0 && func_09ABE788_game_task((UnkObj_A *)self, *(u16 *)(e + 0x29A)) != 0) {
                         buf[n] = i;
                         n++;
                     }

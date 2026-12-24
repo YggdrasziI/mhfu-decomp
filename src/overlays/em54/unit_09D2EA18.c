@@ -1,13 +1,15 @@
 /* unit_09D2EA18: module em54 (ULES01213)
  * Bounds (hypothesis): one function, func_09D2EA18_em54.
  */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
 extern u8 func_08864348(f32, char *, s32);
-extern void func_09ACB610(char *o, s32 a1, s32 a2, s32 a3);
+extern void func_09ACB610(UnkObj_A *o, s32 a1, s32 a2, s32 a3);
 
 void func_09D2EA18_em54(char *o, s32 frame, u32 idx, s32 kind) {
     char *sub = o + 0x790;
@@ -31,6 +33,6 @@ void func_09D2EA18_em54(char *o, s32 frame, u32 idx, s32 kind) {
                 break;
             }
         }
-        func_09ACB610(o, idx + base, kind, 0);
+        func_09ACB610((UnkObj_A *)o, idx + base, kind, 0);
     }
 }

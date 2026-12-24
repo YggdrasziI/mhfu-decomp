@@ -82,12 +82,12 @@ void func_09B14E18_game_task(UnkObj_A *self) {
     if (func_09AC9640_game_task(self, 0x80) != 0) {
         return;
     }
-    if (*(u8 *)((char *)self + 0x52D) != 0) {
+    if (self->unk52D != 0) {
         return;
     }
     if (self->unk523 != 0) {
         return;
     }
-    *(u32 *)((char *)self + 0x638) |= 0x10;
-    *(u8 *)((char *)self + 0x4BB) |= 0x80;
+    self->unk638 |= 0x10;
+    self->unk4BB |= 0x80;
 }

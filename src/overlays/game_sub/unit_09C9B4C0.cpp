@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C9B4C0_game_sub.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_09C9B4C0_game_sub (game_sub.ovl, ULES01213)
@@ -130,7 +131,7 @@ extern char D_09CF3628_game_sub[];
 
 extern void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
 extern void func_08852618(Unk089CC438 *arg0, char *k, f32 *out, f32 t);
-extern void func_08865F24(char *, Vec *, s16);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 
 void func_09C9B4C0_game_sub(Obj *o) {
     f32 a;
@@ -190,7 +191,7 @@ void func_09C9B4C0_game_sub(Obj *o) {
         case 1:
             if (e->h6 > 0) {
                 if (e->h6 == 1) {
-                    func_08865F24(o->owner, &v, 2);
+                    func_08865F24((UnkObj_A *)o->owner, &v, 2);
                     e->pos.x += v.x;
                     e->pos.y += v.y - 50.0f;
                     e->pos.z += v.z;

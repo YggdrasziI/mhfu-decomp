@@ -1,6 +1,7 @@
 /* unit_09B69058: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B69058_game_task.
  */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -8,7 +9,7 @@ typedef float f32;
 typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 typedef struct Mtx { Vec r[4]; } __attribute__((aligned(16))) Mtx;
 
-extern Mtx *func_08865F68(char *, s32);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 
 static inline void mtx_copy(Mtx *dst, Mtx *src) {
     asm {
@@ -112,7 +113,7 @@ static inline void vec_xform(Mtx *mtx, Vec *src, Vec *dst) {
     }
 }
 
-void func_09B69058_game_task(char *o, char *e) {
+void func_09B69058_game_task(char *o, UnkObj_A *e) {
     Mtx m;
     Mtx rot;
     Vec v;

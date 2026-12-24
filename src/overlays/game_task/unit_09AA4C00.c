@@ -28,7 +28,7 @@ void func_09AA4C00_game_task(UnkObj_A *p) {
     case 1:
     default:
         (*(u16 *)((char *)p + 0x5EC))--;
-        if (*(s16 *)((char *)p + 0x5EC) > 0 && (s32)((*(u8 *)((char *)p + 0x5EE) * 140 + D_089CC438)[0x30] != 0) != 0) {
+        if (*(s16 *)((char *)p + 0x5EC) > 0 && (s32)((p->unk5EE * 140 + D_089CC438)[0x30] != 0) != 0) {
             break;
         }
         func_09A677F8_game_task(p, 0, 2, 0);

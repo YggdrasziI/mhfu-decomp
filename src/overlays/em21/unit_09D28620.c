@@ -33,8 +33,8 @@ void func_09D28620_em21(UnkObj_A *obj, f32 f) {
 
     if (obj->unk29A == D_089CC438->unk6AF0E) {
         if ((D_089CC438->unk1C & 7) == 0) {
-            if (!(obj->unk204 < *(f32 *)((char *)obj + 0x2A0) - 100.0f)) {
-                vec_set(&v, obj->unk200, *(f32 *)((char *)obj + 0x2A0) + *(f32 *)((char *)obj + 0x2A8) + 10.0f, obj->unk208, 1.0f);
+            if (!(obj->unk204 < obj->unk2A0 - 100.0f)) {
+                vec_set(&v, obj->unk200, obj->unk2A0 + obj->unk2A8 + 10.0f, obj->unk208, 1.0f);
                 func_09C670A8(&v, 4, 0, f, 0);
             }
         }

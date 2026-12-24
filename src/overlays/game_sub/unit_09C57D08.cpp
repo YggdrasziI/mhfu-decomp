@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C57D08_game_sub.
  */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 /* unit_09C57D08: 0x09C57D08-0x09C584F8, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C57D08_game_sub.
@@ -87,8 +88,8 @@ extern void func_08862354(Mtx *, char *);
 extern void func_08862BB8(char *, u16, u8);
 extern void func_088629DC(char *, s32, u8, u8, u8);
 extern void func_0886171C(char *, s32, char *, s32);
-extern char *func_08865F68(char *arg0, s32 arg1);
-extern u8 func_088DAC58(char *);
+extern char *func_08865F68(UnkObj_A *arg0, s32 arg1);
+extern u8 func_088DAC58(UnkObj_A *);
 extern f32 func_09C3DA00_game_sub(void *a, Vec *p);
 
 static inline void mtx_identity(Mtx *dst) {
@@ -340,18 +341,18 @@ void func_09C57D08_game_sub(Obj *arg0, Obj2 *arg1) {
         scale.m[10] = 1.0f;
         for (i = 0; i < 2; i++) {
             if (i == 0) {
-                p = func_08865F68((char *)arg0->actor, 5);
+                p = func_08865F68((UnkObj_A *)arg0->actor, 5);
                 pos.x = *(f32 *)(p + 0x30);
                 pos.y = *(f32 *)(p + 0x34);
                 pos.z = *(f32 *)(p + 0x38);
             } else {
-                p = func_08865F68((char *)arg0->actor, 8);
+                p = func_08865F68((UnkObj_A *)arg0->actor, 8);
                 pos.x = *(f32 *)(p + 0x30);
                 pos.y = *(f32 *)(p + 0x34);
                 pos.z = *(f32 *)(p + 0x38);
             }
             if (*((u8 *)arg0->actor + 0x1E9) == 0) {
-                if ((u8)func_088DAC58((char *)arg0->actor) == 1) {
+                if ((u8)func_088DAC58((UnkObj_A *)arg0->actor) == 1) {
                     pos.y = pos.y - 13.0f;
                     y = func_09C3DA00_game_sub(D_09D1A060_game_sub, &pos);
                     if (y >= pos.y) {

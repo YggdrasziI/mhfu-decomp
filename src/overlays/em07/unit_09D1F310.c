@@ -42,7 +42,7 @@ void func_09D1F310_em07(UnkObj_A *p) {
         {
             s32 flag;
             flag = (s32)((p->unkBC & 1) != 0);
-            d = (u16)(p->unk76A - *(u16 *)((char *)p + 0x1F4));
+            d = (u16)(p->unk76A - *(u16 *)&p->unk1F4);
             if (flag == 0) {
                 if ((u16)(d + 0x22) < 0x44U) {
                     p->unk1D5 = st + 1;

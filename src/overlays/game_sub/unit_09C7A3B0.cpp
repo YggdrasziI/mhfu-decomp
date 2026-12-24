@@ -13,6 +13,7 @@
  * goes through a local; h36 += (s32)h38 for the load order.
  * Structure and member names are hypotheses read from the code.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -147,7 +148,7 @@ extern char *D_09CEC0A8_game_sub[];
 
 extern void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
 extern void func_08852618(Unk089CC438 *arg0, char *k, f32 *out, f32 t);
-extern void func_08865F24(char *arg0, Vec *arg1, s16 arg2);
+extern void func_08865F24(UnkObj_A *arg0, Vec *arg1, s16 arg2);
 extern u8 func_09C7AD80_game_sub(Obj *o, Ent *e);
 extern s32 func_09C7AE40_game_sub(Obj *o);
 extern void func_09C7B358_game_sub(Obj *o);
@@ -203,7 +204,7 @@ void func_09C7A3B0_game_sub(Obj *o) {
             }
             return;
         }
-        func_08865F24(owner, &o->pos, r);
+        func_08865F24((UnkObj_A *)owner, &o->pos, r);
         lim += (s16)(o->b2B * 10);
         break;
     default:

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 
 /* unit_08865D84: 0x08865D84-0x08865DBC (ULES01213)
  *
@@ -16,9 +17,9 @@ struct C { void m(); };
 typedef void (C::*PMF)();
 extern "C" {
 
-void func_08865D84(char *arg0) {
-    *(s32 *)(arg0 + 4) &= ~1;
-    *(PMF *)(arg0 + 0x3FC) = 0;
+void func_08865D84(UnkObj_A *arg0) {
+    arg0->unk4 &= ~1;
+    *(PMF *)&arg0->pad3F9[3] = 0;
 }
 
 }

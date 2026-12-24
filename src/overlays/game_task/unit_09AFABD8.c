@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AFABD8_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AFABD8_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
@@ -9,14 +10,14 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern u8 func_08865CB8(char *, s32, s32);
+extern u8 func_08865CB8(UnkObj_A *, s32, s32);
 
 void func_09AFABD8_game_task(char *p) {
     u32 step;
     s32 cur;
     u16 d;
 
-    if (func_08865CB8(p, 0, 3) != 0) {
+    if (func_08865CB8((UnkObj_A *)p, 0, 3) != 0) {
         step = 0x71C;
     } else {
         step = 0xFA4;

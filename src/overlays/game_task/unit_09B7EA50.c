@@ -1,6 +1,8 @@
 /* unit_09B7EA50: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B7EA50_game_task.
  */
+#include "unk_objects.h"
+
 /* Places the object on a bone of its owner (offset by kind) and takes its
  * pitch (+0x90) or yaw (+0x94) from the third row of the bone matrix. */
 #pragma optimize_for_size off
@@ -24,7 +26,7 @@ typedef struct Mtx {
 extern f32 D_09C01110_game_task[][3];
 extern f32 D_09C01114_game_task[][3];
 extern f32 D_09C01118_game_task[][3];
-extern Mtx *func_08865F68(char *, s16);
+extern Mtx *func_08865F68(UnkObj_A *, s16);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -185,7 +187,7 @@ void func_09B7EA50_game_task(char *self) {
     Mtx m;
     Vec v;
 
-    mtx_copy(&m, (char *)func_08865F68(*(char **)(self + 0x10), *(s16 *)(self + 0x118)));
+    mtx_copy(&m, (char *)func_08865F68((UnkObj_A *)*(char **)(self + 0x10), *(s16 *)(self + 0x118)));
     v.x = D_09C01110_game_task[*(u8 *)(self + 0xD)][0];
     v.y = D_09C01114_game_task[*(u8 *)(self + 0xD)][0];
     v.z = D_09C01118_game_task[*(u8 *)(self + 0xD)][0];

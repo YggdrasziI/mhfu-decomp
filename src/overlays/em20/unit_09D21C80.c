@@ -1,16 +1,17 @@
 /* unit_09D21C80: module em20 (ULES01213)
  * Bounds (hypothesis): one function, func_09D21C80_em20.
  */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-extern void func_09AC5228(char *, s32, s32, s32);
-extern void func_08865E40(char *);
-extern void func_09D22140_em20(char *, u8);
-extern u8 func_09D22340_em20(char *);
-extern void func_09D1C5D8_em20(char *, u8);
+extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
+extern void func_08865E40(UnkObj_A *);
+extern void func_09D22140_em20(UnkObj_A *, u8);
+extern u8 func_09D22340_em20(UnkObj_A *);
+extern void func_09D1C5D8_em20(UnkObj_A *, u8);
 
 void func_09D21C80_em20(char *p) {
     char *q = p + 0x790;
@@ -21,8 +22,8 @@ void func_09D21C80_em20(char *p) {
         *(u8 *)(p + 0x1D5) += 1;
         p[0x280] = 2;
         *(s32 *)(p + 0x410) &= ~2;
-        func_09AC5228(p, 0x5A, 0, 0);
-        func_09D22140_em20(p, 9);
+        func_09AC5228((UnkObj_A *)p, 0x5A, 0, 0);
+        func_09D22140_em20((UnkObj_A *)p, 9);
         q[0x48] = 0;
         break;
     case 1:
@@ -44,14 +45,14 @@ void func_09D21C80_em20(char *p) {
             }
             *(s32 *)(p + 0x1F8) = *(u16 *)(p + 0x1F8);
         }
-        if (func_09D22340_em20(p) != 0) {
+        if (func_09D22340_em20((UnkObj_A *)p) != 0) {
             *(u8 *)(p + 0x1D5) += 1;
-            func_08865E40(p);
-            func_09D1C5D8_em20(p, 0);
+            func_08865E40((UnkObj_A *)p);
+            func_09D1C5D8_em20((UnkObj_A *)p, 0);
         }
         break;
     case 2:
-        func_09D22340_em20(p);
+        func_09D22340_em20((UnkObj_A *)p);
         break;
     }
 }

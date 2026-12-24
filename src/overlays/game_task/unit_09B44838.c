@@ -21,7 +21,7 @@ s32 func_09B44838_game_task(UnkObj_A *self) {
             }
             return 0;
         }
-        if ((kind == 0x35 || kind == 0x59) && (s32)((*(s32 *)((char *)self + 0x638) & 0x20) != 0) != 0 && self->unk280 == 0) {
+        if ((kind == 0x35 || kind == 0x59) && (s32)((self->unk638 & 0x20) != 0) != 0 && self->unk280 == 0) {
             return 1;
         }
         break;

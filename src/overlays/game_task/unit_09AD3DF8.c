@@ -48,7 +48,7 @@ void func_09AD3DF8_game_task(UnkObj_A *self, Arg *arg) {
     s32 k;
     Vec *e;
 
-    if (*(u16 *)((char *)self + 0x35E) > 0 || *(s8 *)((char *)self + 0x4C0) > 0 ||
+    if (*(u16 *)&self->unk35E > 0 || *(s8 *)&self->unk4C0 > 0 ||
         self->unk6DB == 0) {
         return;
     }
@@ -65,7 +65,7 @@ void func_09AD3DF8_game_task(UnkObj_A *self, Arg *arg) {
         self->unk280 == 4) {
         return;
     }
-    if (*(u8 *)((char *)self + 0x522) & 0x10) {
+    if (self->unk522 & 0x10) {
         return;
     }
     if (*(s8 *)(D_09C121B0_game_task + 0x20A) == 0) {
@@ -79,7 +79,7 @@ void func_09AD3DF8_game_task(UnkObj_A *self, Arg *arg) {
                 u16 v = func_09AC8AF0_game_task(self, arg->pos, e);
                 if ((u16)((v + arg->range - arg->base) & 0xFFFF) <=
                     arg->range * 2) {
-                    *(u32 *)((char *)self + 0x638) |= 0x1000;
+                    self->unk638 |= 0x1000;
                 }
             }
         }

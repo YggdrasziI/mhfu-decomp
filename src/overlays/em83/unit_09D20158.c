@@ -34,7 +34,7 @@ extern void func_09D1E850_em83(UnkObj_A *, s32);
 extern void func_09D1E958_em83(UnkObj_A *, u8, u8);
 
 void func_09D20158_em83(UnkObj_A *p, s32 kind) {
-    Work *w = (Work *)((char *)p + 0x790);
+    Work *w = (Work *)(p->unk790);
 
     switch (p->unk1D5) {
     case 0:

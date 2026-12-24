@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B53670_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B53670_game_task: two-step state machine on the byte at +0x1D5.
  * Step 0 sets a 150-frame timer at +0x414 and calls
@@ -30,10 +31,10 @@ typedef struct Vec {
 
 extern s32 D_09A4F0C4;
 extern char *func_088DCEBC(s32, s32);
-extern void func_09AC5228_game_task(char *, s32, s32, s32);
-extern void func_09B52478_game_task(char *);
-extern void func_09B52190_game_task(char *);
-extern u16 func_09AC8AF0_game_task(char *, Vec *, Vec *);
+extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
+extern void func_09B52478_game_task(UnkObj_A *);
+extern void func_09B52190_game_task(UnkObj_A *);
+extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
 
 static inline void clear(char *q, u32 n) {
     if (q != 0) {
@@ -94,7 +95,7 @@ void func_09B53670_game_task(char *p, s8 kind) {
     case 0:
         *(u8 *)(p + 0x1D5) += 1;
         *(s32 *)(p + 0x414) = 0x96;
-        func_09AC5228_game_task(p, 0xD, 0, 0);
+        func_09AC5228_game_task((UnkObj_A *)p, 0xD, 0, 0);
         if (kind & 1) {
             *(u8 *)(p + 0x769) = 0x32;
         }
@@ -117,10 +118,10 @@ void func_09B53670_game_task(char *p, s8 kind) {
         lim = 300.0f;
         if (vec_dist((Vec *)(p + 0x200), &pos) < lim ||
             --*(s32 *)(p + 0x414) <= 0) {
-            func_09B52478_game_task(p);
+            func_09B52478_game_task((UnkObj_A *)p);
             break;
         }
-        *(s32 *)(p + 0x464) = func_09AC8AF0_game_task(p, (Vec *)(p + 0x200), &pos);
+        *(s32 *)(p + 0x464) = func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)(p + 0x200), &pos);
         *(s32 *)(p + 0x464) = *(u16 *)(p + 0x464);
         diff = (u16)(*(s32 *)(p + 0x464) - *(s32 *)(p + 0x1F4));
         step = 0x800;
@@ -137,7 +138,7 @@ void func_09B53670_game_task(char *p, s8 kind) {
         } else {
             *(s32 *)(p + 0x1F4) += step;
         }
-        func_09B52190_game_task(p);
+        func_09B52190_game_task((UnkObj_A *)p);
         break;
     }
 }

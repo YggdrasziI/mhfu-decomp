@@ -2,6 +2,8 @@
  *
  * Bounds (hypothesis): one function, func_09C69BF8_game_sub.
  */
+#include "unk_objects.h"
+
 /* func_09C69BF8_game_sub (game_sub.ovl, ULES01213)
  *
  * C++ (pointer to member). Clears 0x29/0x38; n = D_09CE9CA0_game_sub[kind].
@@ -80,7 +82,7 @@ extern char D_09CE9BF0_game_sub[];
 extern F2 D_09CE9CC0_game_sub;
 extern f32 D_09CE9CC8_game_sub;
 
-extern Mtx *func_08865F68(char *, s32);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern u16 func_088900C4(char *, s32);
 extern char *func_09C336F0_game_sub(char *p, u8 count, u8 val, u8 mode);
 extern void func_09C56DF8_game_sub(char *p, Obj *v);
@@ -236,7 +238,7 @@ void func_09C69BF8_game_sub(Obj *o) {
     n = D_09CE9CA0_game_sub[kind];
     switch (kind) {
     case 0:
-        m = func_08865F68(owner, *(s16 *)(D_09CE9BF0_game_sub + o->b2B * 32));
+        m = func_08865F68((UnkObj_A *)owner, *(s16 *)(D_09CE9BF0_game_sub + o->b2B * 32));
         src.w = 1.0f;
         src.z = 1.0f;
         src.y = 0.0f;

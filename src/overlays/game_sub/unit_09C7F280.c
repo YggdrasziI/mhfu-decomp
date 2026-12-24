@@ -1,6 +1,8 @@
 /* unit_09C7F280: 0x09C7F280-0x09C7F3A0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C7F280_game_sub.
  */
+#include "unk_objects.h"
+
 /* func_09C7F280_game_sub */
 typedef signed char s8;
 typedef unsigned char u8;
@@ -9,8 +11,8 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern u8 func_08865BAC(void *);
-extern void func_08865F24(void *, void *, s32);
+extern u8 func_08865BAC(UnkObj_A *);
+extern void func_08865F24(UnkObj_A *, void *, s32);
 extern char *func_09C85698_game_sub(s32, s32);
 extern void func_09C85760_game_sub(void *);
 
@@ -20,7 +22,7 @@ void func_09C7F280_game_sub(char *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg0 == 0) {
         return;
     }
-    if ((u8)func_08865BAC(arg0) == 0) {
+    if ((u8)func_08865BAC((UnkObj_A *)arg0) == 0) {
         return;
     }
     p = func_09C85698_game_sub(arg2, arg1);
@@ -28,7 +30,7 @@ void func_09C7F280_game_sub(char *arg0, s32 arg1, s32 arg2, s32 arg3) {
         return;
     }
     *(u8 *)(p + 0x29) = arg3;
-    func_08865F24(arg0, p + 0x10, arg1);
+    func_08865F24((UnkObj_A *)arg0, p + 0x10, arg1);
     *(char **)(p + 0xC) = arg0;
     switch ((u8)arg2) {
     case 1:

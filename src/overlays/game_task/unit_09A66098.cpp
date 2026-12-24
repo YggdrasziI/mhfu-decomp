@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A66098_game_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_09A66098_game_task: per-frame update of an entity (p). Resets the
@@ -69,7 +70,7 @@ extern char *D_09A4F060;
 extern Table *D_09A4F0D0;
 
 extern void func_09A686C0_game_task(char *);
-extern void func_08865BD0(char *);
+extern void func_08865BD0(UnkObj_A *);
 extern s32 func_08814048(char *, char *);
 extern s32 func_09A631A8_game_task(char *);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
@@ -127,7 +128,7 @@ void func_09A66098_game_task(char *p) {
         if (*(s16 *)(p + 0x6A0) > 0) {
             (*(s16 *)(p + 0x6A0))--;
         }
-        func_08865BD0(p);
+        func_08865BD0((UnkObj_A *)p);
         return;
     }
     if ((s32)((*(s32 *)(p + 4) & 4) != 0) != 0) {

@@ -21,7 +21,7 @@ extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
 void func_09AC70A8_lobby_task(UnkObj_A *obj) {
     switch (obj->unk1D5) {
     case 0:
-        *(u8 *)((char *)obj + 0x4EF) = obj->unk299;
+        obj->unk4EF = obj->unk299;
         obj->unk200 = 10619.0f;
         obj->unk204 = -23.0f;
         obj->unk208 = 10156.0f;
@@ -34,7 +34,7 @@ void func_09AC70A8_lobby_task(UnkObj_A *obj) {
         if (obj->unk324 == 0x418) {
             obj->unk1D5 = 2;
         } else {
-            *(u8 *)((char *)obj + 0x4EE) = 3;
+            obj->unk4EE = 3;
             func_09ABD108_lobby_task(obj, 0x419, 0, 0x56, 0);
             obj->unk1D5 = 1;
         }
@@ -46,7 +46,7 @@ void func_09AC70A8_lobby_task(UnkObj_A *obj) {
     case 2:
         if (!(obj->unkBC & 1)) {
             func_09ABD108_lobby_task(obj, 0x419, 6, 0, 0);
-            *(s32 *)((char *)obj + 0x4E0) = 0;
+            *(s32 *)&obj->pad4D4[12] = 0;
             (obj->unk1D5)++;
         }
         break;

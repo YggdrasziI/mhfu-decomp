@@ -1,4 +1,5 @@
 /* func_09D21280_em07 (em07.ovl, ULES01213) */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned char u8;
@@ -13,7 +14,7 @@ extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 
 extern void func_09C58D68(char *, s32, s32, s32, Vec *, f32);
-extern void func_09C6F590(char *, Vec *, s32, f32);
+extern void func_09C6F590(UnkObj_A *, Vec *, s32, f32);
 
 static inline s32 func_test(u16 id) {
     if (id == 0xFFFF) {
@@ -38,12 +39,12 @@ static inline u16 func_id(u16 id) {
     return func_remap(id);
 }
 
-static inline u16 get_id(char *p) {
-    u16 id = *(u16 *)(p + 0x29A);
+static inline u16 get_id(UnkObj_A *p) {
+    u16 id = p->unk29A;
     return id == 0xFFFF ? id : func_id(id);
 }
 
-void func_09D21280_em07(char *p) {
+void func_09D21280_em07(UnkObj_A *p) {
     Vec v;
 
     switch (get_id(p)) {
@@ -68,7 +69,7 @@ void func_09D21280_em07(char *p) {
         v.z = 12400.0f;
         break;
     }
-    func_09C58D68(p, 0, 9, 0, &v, 1.0f);
-    func_09C58D68(p, 0, 9, 1, &v, 1.0f);
-    func_09C6F590(p, (Vec *)(p + 0x200), 0x22, 10.0f);
+    func_09C58D68((char *)p, 0, 9, 0, &v, 1.0f);
+    func_09C58D68((char *)p, 0, 9, 1, &v, 1.0f);
+    func_09C6F590(p, (Vec *)((char *)p + 0x200), 0x22, 10.0f);
 }

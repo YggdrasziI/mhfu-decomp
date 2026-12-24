@@ -2,13 +2,15 @@
  *
  * Bounds (hypothesis): one function, func_09AACAE0_game_task.
  */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef unsigned char u8;
 typedef short s16;
 typedef float f32;
 
-extern u8 func_088D6A1C(char *, u8);
-extern void func_088D5C74(char *, s32, s32, s32);
+extern u8 func_088D6A1C(UnkObj_A *, u8);
+extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern u8 func_09A70210_game_task(char *);
 extern void func_09A6A638_game_task(char *, s16);
 extern void func_09AACC58_game_task(char *);
@@ -18,7 +20,7 @@ extern void func_09C60CA0(char *, s32, s32, s32, s32, f32);
  * the given argument. Names are hypotheses. */
 void func_09AACAE0_game_task(char *p, u8 arg)
 {
-    if ((u8)func_088D6A1C(p, 0x4A) == 1) {
+    if ((u8)func_088D6A1C((UnkObj_A *)p, 0x4A) == 1) {
         if ((u8)func_09A70210_game_task(p) == 0) {
             func_09A6A638_game_task(p, 0x4B);
         }
@@ -26,5 +28,5 @@ void func_09AACAE0_game_task(char *p, u8 arg)
         func_09AACC58_game_task(p);
     }
     func_09C60CA0(p, 0, arg, 10, 0, 4.0f);
-    func_088D5C74(p, 0x192, 4, 0);
+    func_088D5C74((UnkObj_A *)p, 0x192, 4, 0);
 }

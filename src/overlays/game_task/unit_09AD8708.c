@@ -2,20 +2,21 @@
  *
  * Bounds (hypothesis): one function, func_09AD8708_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AD8708_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
 
-extern void func_09AD8778_game_task(char *p, unsigned char a);
+extern void func_09AD8778_game_task(UnkObj_A *p, unsigned char a);
 
-void func_09AD8708_game_task(char *p, int b) {
-    *(short *)(p + 0x35E) = 5;
-    *(short *)(p + 0x2BA) = 5;
+void func_09AD8708_game_task(UnkObj_A *p, int b) {
+    p->unk35E = 5;
+    p->unk2BA = 5;
     func_09AD8778_game_task(p, 2);
-    *(unsigned char *)(p + 0x4B6) = 2;
+    p->unk4B6 = 2;
     if (b == 0) {
-        *(unsigned char *)(p + 0x5F0) = 5;
+        p->pad5F0[0] = 5;
     } else {
-        *(unsigned char *)(p + 0x5F2) = 5;
+        p->unk5F2 = 5;
     }
 }

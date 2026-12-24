@@ -38,16 +38,16 @@ void func_09AD2910_lobby_task(UnkObj_A *p) {
     if (p->unk1D5 == 0) {
         s32 base;
         s32 i;
-        *(f32 *)((char *)p + 0x488) = 1.0f;
-        *(u8 *)((char *)p + 0x4EE) = 0;
+        p->unk488 = 1.0f;
+        p->unk4EE = 0;
         p->unk200 = 4900.0f + 65.0f * p->unk1E6;
         func_09C1B7B0(D_09CFB898, p->unk1E6, 1);
         if (*(s8 *)(&((Unk089CC438_696FC *)D_089CC438->unk4A0.unk69254.unk8)[p->unk1E6].unk0) == 3) {
-            *(u8 *)((char *)p + 0x4FB) = 1;
+            p->pad4FB[0] = 1;
             p->unk204 = 90.0f;
             p->unk208 = 4940.0f;
         } else {
-            *(u8 *)((char *)p + 0x4FB) = 0;
+            p->pad4FB[0] = 0;
             p->unk204 = 0.0f;
             p->unk208 = 5025.0f;
         }

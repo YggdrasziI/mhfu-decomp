@@ -1,6 +1,7 @@
 /* unit_09AB53C8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB53C8_lobby_task.
  */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -37,8 +38,8 @@ static inline char *model(char *o) {
 extern "C" {
 
 extern void func_088D2E18(char *, char *, Mtx *, Mtx *);
-extern void func_088DAD58(char *, u16);
-extern void func_088CF210(char *, u8);
+extern void func_088DAD58(UnkObj_A *, u16);
+extern void func_088CF210(UnkObj_A *, u8);
 extern void func_09AB8088_lobby_task(char *);
 extern void func_09AB8230_lobby_task(char *);
 
@@ -84,9 +85,9 @@ void func_09AB53C8_lobby_task(char *o, u8 kind, u8 slot, u16 id, u8 a4, u8 a5, u
         *(u16 *)(o + 0x4EA) = id;
         *(u16 *)(o + 0x4EC) = a7;
         *(u8 *)(o + 0x10F0) = slot + 6;
-        func_088DAD58(o, *(u16 *)(o + 0x10F4));
+        func_088DAD58((UnkObj_A *)o, *(u16 *)(o + 0x10F4));
         func_09AB8230_lobby_task(o);
-        func_088CF210(o, *(u8 *)(o + 0x612));
+        func_088CF210((UnkObj_A *)o, *(u8 *)(o + 0x612));
         break;
     }
 }

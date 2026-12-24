@@ -45,7 +45,7 @@ void func_09B00E60_game_task(UnkObj_A *p) {
         ok = 0;
     done:
         if (ok) {
-            a = (u32)((f32)*(s16 *)((char *)p + 0x76A) / 159.0f);
+            a = (u32)((f32)*(s16 *)&p->unk76A / 159.0f);
             p->unk1F4 += (u16)a;
         }
         break;

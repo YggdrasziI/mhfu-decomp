@@ -55,7 +55,7 @@ extern "C" void func_09D2A588_em54(Obj *obj) {
 
     switch (p->unk1D5) {
     case 0:
-        if (func_0886A58C(D_08A62C7C, p) != 0) {
+        if (func_0886A58C(D_08A62C7C, (UnkObj_A *)p) != 0) {
             obj->v_88(0, 1, 0);
         } else {
             p->unk1D4 = 2;

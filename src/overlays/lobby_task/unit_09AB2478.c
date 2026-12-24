@@ -49,7 +49,7 @@ void func_09AB2478_lobby_task(UnkObj_A *o) {
     default:
         if (func_08864348(o->unk80, 0, 120.0f)) {
             if (s->unk30[i][0] != 0) {
-                func_08831FF8(D_089CBBEC, o, s->unk30[i][0], *(s16 *)((char *)o + 0x64A), 3, 1);
+                func_08831FF8(D_089CBBEC, o, s->unk30[i][0], o->unk64A, 3, 1);
                 func_088D8900(o);
                 s->unk30[i][0] = s->unk30[i][1];
                 s->unk30[i][1] = s->unk30[i][2];

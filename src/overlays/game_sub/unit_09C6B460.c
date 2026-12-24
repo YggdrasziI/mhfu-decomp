@@ -64,7 +64,7 @@ typedef struct {
 extern char *D_09D19760_game_sub;
 extern Unk089CC438 *D_089CC438;
 
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern Obj *func_09C2E478_game_sub(char *);
 extern void func_09C56ED8_game_sub(Obj *);
 extern char *func_09C343B0_game_sub(char *, u16);
@@ -227,7 +227,7 @@ void func_09C6B460_game_sub(UnkObj_A *owner, s32 kind) {
         return;
     }
     k = kind;
-    if (k != 3 && func_08865BAC((char *)owner) == 0) {
+    if (k != 3 && func_08865BAC(owner) == 0) {
         return;
     }
     o = func_09C2E478_game_sub(D_09D19760_game_sub);

@@ -36,10 +36,10 @@ s32 func_09B05678_game_task(UnkObj_A *p, s32 n, s32 a, s32 b) {
         func_08865F24(p, &v, b);
         if (p->unk220 == 0.5f) {
             r = func_09ACB3E0_game_task(p, a + 0x20, D_089AA1C8[p->unk1E8],
-                                        func_08866284(p), b, &v, *(s32 *)((char *)p + 0x408));
+                                        func_08866284(p), b, &v, p->unk408);
         } else {
             r = func_09ACB3E0_game_task(p, a, D_089AA1C8[p->unk1E8],
-                                        func_08866284(p), b, &v, *(s32 *)((char *)p + 0x408));
+                                        func_08866284(p), b, &v, p->unk408);
         }
     }
     return r;

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_08847B74 (ULES01213) */
@@ -19,7 +20,7 @@ extern s32 D_09A1DAEC;
 
 void func_0884860C(char *arg0, char *arg1);
 void func_088AB6D0(s32, s32, void *);
-s32 func_088D72A4(char *, u16, s16, u8);
+s32 func_088D72A4(UnkObj_A *, u16, s16, u8);
 void func_0884853C(char *, s32, s32);
 
 void func_08847B74(char *arg0, char *arg1) {
@@ -38,7 +39,7 @@ void func_08847B74(char *arg0, char *arg1) {
     } else {
         *(s16 *)(arg1 + 0x5EC) = 0;
         *(u32 *)(arg1 + 0x614) &= ~0x10000;
-        func_088D72A4(arg1, g->unk390[*(u8 *)(arg1 + 0x55D)].unk0,
+        func_088D72A4((UnkObj_A *)arg1, g->unk390[*(u8 *)(arg1 + 0x55D)].unk0,
                       g->unk390[*(u8 *)(arg1 + 0x55D)].unk2, 0);
         idx = *(u8 *)(arg1 + 0x55D);
         g->unk410[(u32)(u8)idx >> 5] |= 1 << (idx % 32);

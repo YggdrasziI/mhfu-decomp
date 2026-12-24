@@ -6,6 +6,7 @@
  * `#pragma opt_rebuildconditionals off` (without it the step and the
  * difference swap a1/a2). The `old - -step` form gives `addu old, step`.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 #pragma opt_rebuildconditionals off
@@ -20,7 +21,7 @@ typedef float f32;
 
 extern Unk089CC438 *D_089CC438;
 
-extern f32 func_09AD84C0_game_task(char *self);
+extern f32 func_09AD84C0_game_task(UnkObj_A *self);
 extern s32 func_09B32788_game_task(char *self);
 
 static inline f32 vfabs(f32 x) {
@@ -72,7 +73,7 @@ void func_09B322F8_game_task(char *o) {
             col[2] = 0x5A;
         } else if (k == 0x33 || k == 0x54) {
             hp = *(s16 *)(o + 0x2E4);
-            if (hp > (s16)(*(s16 *)(o + 0x41E) * func_09AD84C0_game_task(o))) {
+            if (hp > (s16)(*(s16 *)(o + 0x41E) * func_09AD84C0_game_task((UnkObj_A *)o))) {
                 col[0] = 0x73;
                 col[1] = 0xEB;
                 col[2] = 0xFF;

@@ -13,13 +13,13 @@ extern s32 func_09C3E598(void *arg0, UnkObj_A *obj, void *pos, void *out, f32 *o
                          s32 *outN);
 
 void func_09A857D0_game_task(UnkObj_A *obj) {
-    func_09C3E598(D_09D1A060, obj, (char *)&obj->unk200, (char *)obj + 0x290, (f32 *)&obj->unk2CC,
+    func_09C3E598(D_09D1A060, obj, (char *)&obj->unk200, obj->pad290, (f32 *)&obj->unk2CC,
                   (s32 *)((char *)obj + 0x2A0), 0);
     if (*(u8 *)((char *)obj + 0x13CB) == 1) {
         f32 h = obj->unk2CC;
         if (obj->unk204 < h) {
             obj->unk204 = h;
-            *(s32 *)((char *)obj + 0x244) = 0;
+            *(s32 *)&obj->unk244 = 0;
         }
     }
 }

@@ -26,8 +26,8 @@ void func_09D2FA78_em75(UnkObj_A *p, s32 arg) {
         p->unk1D5 += 1;
         p->unk280 = 0;
         p->unk410 &= ~2;
-        func_09ABAEF0(p);
-        func_09AC5228(p, 0x45, 0, 0);
+        func_09ABAEF0((UnkObj_A *)p);
+        func_09AC5228((UnkObj_A *)p, 0x45, 0, 0);
         break;
     case 1:
         if (!is_busy((char *)p)) {
@@ -37,9 +37,9 @@ void func_09D2FA78_em75(UnkObj_A *p, s32 arg) {
             } else {
                 p->unk414 = 120;
             }
-            func_09AC5228(p, 0x46, 0, 0);
+            func_09AC5228((UnkObj_A *)p, 0x46, 0, 0);
             if (arg == 1) {
-                func_09AD7A08(p, (char *)&p->unk200, 0);
+                func_09AD7A08((UnkObj_A *)p, (char *)&p->unk200, 0);
                 p->unk414 = 180;
             }
         }
@@ -47,13 +47,13 @@ void func_09D2FA78_em75(UnkObj_A *p, s32 arg) {
     case 2:
         if (--p->unk414 <= 0) {
             p->unk1D5 += 1;
-            func_09AC5228(p, 0x47, 0, 0);
+            func_09AC5228((UnkObj_A *)p, 0x47, 0, 0);
         }
         break;
     case 3:
         if (!is_busy((char *)p)) {
             p->unk1D5 += 1;
-            func_09D26158_em75(p, 0, 0);
+            func_09D26158_em75((UnkObj_A *)p, 0, 0);
             p->unk460 = p->unk298;
             p->unk461 = p->unk299;
         }

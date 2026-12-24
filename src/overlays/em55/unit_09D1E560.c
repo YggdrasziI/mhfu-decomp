@@ -1,4 +1,6 @@
 /* unit_09D1E560: module em55 (ULES01213) */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef unsigned char u8;
 typedef short s16;
@@ -7,17 +9,17 @@ typedef float f32;
 extern u8 func_08864408(f32, char *, s32);
 extern f32 D_09D2A398_em55[][4];
 
-void func_09D1E560_em55(char *p)
+void func_09D1E560_em55(UnkObj_A *p)
 {
     f32 *v;
     s32 i;
     f32 *t;
 
-    v = (f32 *)(p + 0x790);
+    v = (f32 *)((char *)p + 0x790);
     i = 0;
-    switch (*(s16 *)(p + 0x798)) {
+    switch (*(s16 *)&p->unk790[8]) {
     case 0x3FE:
-        if (func_08864408(86.0f, p + 0x80, 0)) {
+        if (func_08864408(86.0f, p->unk80, 0)) {
             i = 1;
         }
         break;
@@ -25,12 +27,12 @@ void func_09D1E560_em55(char *p)
         i = 1;
         break;
     case 0x400:
-        if (func_08864408(94.0f, p + 0x80, 0) == 0) {
+        if (func_08864408(94.0f, p->unk80, 0) == 0) {
             i = 1;
         }
         break;
     case 0x41C:
-        if (func_08864408(134.0f, p + 0x80, 0)) {
+        if (func_08864408(134.0f, p->unk80, 0)) {
             i = 1;
         }
         break;
@@ -38,7 +40,7 @@ void func_09D1E560_em55(char *p)
         i = 1;
         break;
     case 0x41E:
-        if (func_08864408(94.0f, p + 0x80, 0) == 0) {
+        if (func_08864408(94.0f, p->unk80, 0) == 0) {
             i = 1;
         }
         break;

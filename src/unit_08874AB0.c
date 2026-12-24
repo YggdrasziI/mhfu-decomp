@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -38,7 +39,7 @@ extern Item18 D_0899D198[];
 
 extern char *func_088DCEBC(s32, s32);
 extern Slot *func_08856884(Unk089CC438 *, s32);
-extern s16 func_088D72A4(char *, u16, s16, u8);
+extern s16 func_088D72A4(UnkObj_A *, u16, s16, u8);
 
 s32 func_08874AB0(Obj *arg0) {
     Slot *r;
@@ -65,7 +66,7 @@ s32 func_08874AB0(Obj *arg0) {
         if (p->id != 0 && (D_0899D198[p->id].unk4 & 2)) {
             q->id = p->id;
             q->count = p->count;
-            func_088D72A4(obj, p->id, -p->count, 0);
+            func_088D72A4((UnkObj_A *)obj, p->id, -p->count, 0);
             arg0->unk1E = 1;
             q++;
             arg0->unk24++;

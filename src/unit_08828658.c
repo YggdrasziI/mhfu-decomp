@@ -4,14 +4,15 @@
  * still in assembly.
  * Its jump table (0x08930AF8-0x08930B10) is linked from this unit.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned char u8;
 
-extern u8 func_088D6AC8(int a, int b);
+extern u8 func_088D6AC8(UnkObj_A *a, int b);
 
 s32 func_08828658(s32 arg0, s32 arg1) {
-    u8 v = func_088D6AC8(arg1, 9);
+    u8 v = func_088D6AC8((UnkObj_A *)arg1, 9);
 
     if (v != 0) {
         switch (v) {

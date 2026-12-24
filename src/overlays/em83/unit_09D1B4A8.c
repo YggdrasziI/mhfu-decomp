@@ -1,6 +1,7 @@
 /* unit_09D1B4A8: module em83 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1B4A8_em83.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 typedef int s32;
@@ -14,7 +15,7 @@ extern Unk089CC438 *D_089CC438;
 extern s32 *D_089CC000;
 extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);
-extern f32 func_09AD84C0(char *self);
+extern f32 func_09AD84C0(UnkObj_A *self);
 
 void func_09D1B4A8_em83(char *a0, s16 a1) {
     char *w;
@@ -55,7 +56,7 @@ void func_09D1B4A8_em83(char *a0, s16 a1) {
             }
             break;
         case 4:
-            if (*(s16 *)(a0 + 0x2E4) <= (s16)(*(s16 *)(a0 + 0x41E) * func_09AD84C0(a0))) {
+            if (*(s16 *)(a0 + 0x2E4) <= (s16)(*(s16 *)(a0 + 0x41E) * func_09AD84C0((UnkObj_A *)a0))) {
                 if (*(s8 *)(w + 0x7A) > 0) {
                     (*(s8 *)(w + 0x7A))--;
                 }

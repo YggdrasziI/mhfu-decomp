@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B39DA0_game_task.
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 
 /* func_09B39DA0_game_task (game_task.ovl, ULES01213): five-step state
@@ -14,15 +15,15 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-extern u8 func_09B31D38_game_task(char *p);
-extern void func_09B31A10_game_task(char *, s32, s32);
-extern void func_09AC5228_game_task(char *, s32, s32, s32);
+extern u8 func_09B31D38_game_task(UnkObj_A *p);
+extern void func_09B31A10_game_task(UnkObj_A *, s32, s32);
+extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern u8 func_08864348(f32, char *, s32);
 extern void func_09B328D0_game_task(char *p, u8 mode);
-extern u8 func_09B32B50_game_task(char *self);
-extern void func_09B658B8_game_task(Unk09C18FD0 *, void *, s32, s32, s32, s32);
+extern u8 func_09B32B50_game_task(UnkObj_A *self);
+extern void func_09B658B8_game_task(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, s32);
 extern void func_09C9BF10(char *e, s32 b, s32 c, s32 d, f32 f);
-extern void func_08865E40(char *);
+extern void func_08865E40(UnkObj_A *);
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 
 #define B(o) (*(u8 *)(p + (o)))
@@ -33,8 +34,8 @@ void func_09B39DA0_game_task(char *p, u8 mode) {
     u8 r;
     f32 lim;
 
-    if (func_09B31D38_game_task(p) == 0) {
-        func_09B31A10_game_task(p, 0, 0);
+    if (func_09B31D38_game_task((UnkObj_A *)p) == 0) {
+        func_09B31A10_game_task((UnkObj_A *)p, 0, 0);
         return;
     }
     if (mode == 1) {
@@ -44,7 +45,7 @@ void func_09B39DA0_game_task(char *p, u8 mode) {
     case 0:
         B(0x1D5)++;
         B(0x280) = 0;
-        func_09AC5228_game_task(p, 0x52, 0, 0);
+        func_09AC5228_game_task((UnkObj_A *)p, 0x52, 0, 0);
         if (mode == 1) {
             B(0x5F0) = 0x32;
         }
@@ -58,19 +59,19 @@ void func_09B39DA0_game_task(char *p, u8 mode) {
         }
         break;
     case 2:
-        func_09B32B50_game_task(p);
+        func_09B32B50_game_task((UnkObj_A *)p);
         if (func_08864348(30.0f, p + 0x80, 0)) {
             B(0x1D5)++;
-            func_09AC5228_game_task(p, 0x53, 6, 0);
+            func_09AC5228_game_task((UnkObj_A *)p, 0x53, 6, 0);
             func_09B328D0_game_task(p, 2);
         }
         break;
     case 3:
         if (func_08864348(22.0f, p + 0x80, 0)) {
-            func_09B658B8_game_task(D_09C18FD0_game_task, p, 2, 1, 0x3555, 0);
+            func_09B658B8_game_task(D_09C18FD0_game_task, (UnkObj_A *)p, 2, 1, 0x3555, 0);
             func_09C9BF10(p, 0x25, 0x3555, 0, 1.0f);
         }
-        r = func_09B32B50_game_task(p);
+        r = func_09B32B50_game_task((UnkObj_A *)p);
         lim = 345.0f + F(0x2CC);
         if (r == 0) {
             if (F(0x204) <= lim) {
@@ -81,15 +82,15 @@ void func_09B39DA0_game_task(char *p, u8 mode) {
                 B(0x1D5)++;
                 F(0x204) = F(0x2CC);
                 B(0x280) = 0;
-                func_09AC5228_game_task(p, 0x54, 0, 0);
-                func_08865E40(p);
+                func_09AC5228_game_task((UnkObj_A *)p, 0x54, 0, 0);
+                func_08865E40((UnkObj_A *)p);
             }
         }
         break;
     case 4:
         if ((s32)((H(0xBC) & 1) != 0) == 0) {
             B(0x1D5)++;
-            func_09B31A10_game_task(p, 0, 0);
+            func_09B31A10_game_task((UnkObj_A *)p, 0, 0);
         }
         break;
     }

@@ -8,7 +8,7 @@
  * Built for speed: 0.8f is then made by `lui`/`ori` instead of read
  * from the data.
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -24,29 +24,29 @@ typedef struct {
 extern Pair D_09BF5508_game_task[];
 
 /* func_09B4E4C8_game_task (game_task.ovl, ULES01213) */
-void func_09B4E4C8_game_task(char *o, u8 k) {
+void func_09B4E4C8_game_task(UnkObj_A *o, u8 k) {
     Pair *t;
     f32 base;
     f32 y;
 
-    if (k == 0 && *(s16 *)(o + 0x4AE) == 1) {
+    if (k == 0 && o->unk4AE == 1) {
         k = 2;
     }
     t = &D_09BF5508_game_task[k];
-    base = *(f32 *)(o + 0x5D4);
-    y = *(f32 *)(o + 0x204);
+    base = o->unk5D4;
+    y = o->unk204;
     if (y < 20.0f + base) {
-        *(f32 *)(o + 0x254) = t->a;
+        o->unk254 = t->a;
     } else if (y > 60.0f + base) {
-        *(f32 *)(o + 0x254) = -t->a;
+        o->unk254 = -t->a;
     } else {
-        *(s32 *)(o + 0x254) = 0;
-        *(f32 *)(o + 0x244) *= 0.8f;
+        *(s32 *)&o->unk254 = 0;
+        o->unk244 *= 0.8f;
     }
-    if (*(f32 *)(o + 0x244) > t->b) {
-        *(f32 *)(o + 0x244) = t->b;
+    if (o->unk244 > t->b) {
+        o->unk244 = t->b;
     }
-    if (*(f32 *)(o + 0x244) < -t->b) {
-        *(f32 *)(o + 0x244) = -t->b;
+    if (o->unk244 < -t->b) {
+        o->unk244 = -t->b;
     }
 }

@@ -4,6 +4,7 @@
  *
  * C++: virtual call.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -43,7 +44,7 @@ extern u16 func_09A6F390(char *, s16 *, char *);
 extern u8 func_09A6FC88(char *);
 extern u8 func_08869504(s32);
 extern u8 func_09A6FDC8(char *);
-extern s32 func_08865C88(char *, s32);
+extern s32 func_08865C88(UnkObj_A *, s32);
 
 u8 func_088269C0(char *arg0, u16 arg1) {
     char *p;
@@ -159,7 +160,7 @@ u8 func_088269C0(char *arg0, u16 arg1) {
         return func_09A6FDC8(p);
     default:
         if (D_0899D19D[arg1 * 24] == 4) {
-            if (func_08865C88(p, 0x80000) == 0) {
+            if (func_08865C88((UnkObj_A *)p, 0x80000) == 0) {
                 q = *(char **)(p + 0x554);
                 if (q == 0) {
                     return 0;

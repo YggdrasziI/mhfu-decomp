@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B04AD0_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B04AD0_game_task (game_task.ovl, ULES01213)
  *
@@ -30,7 +31,7 @@ typedef struct Mtx {
 extern char *D_08A631A0;
 
 extern u16 func_088900C4(char *, s32);
-extern char *func_08865F68(char *, s32);
+extern char *func_08865F68(UnkObj_A *, s32);
 extern void func_09C58EA0(u16, u16, u8, Vec *, f32);
 
 static inline void mtx_copy(Mtx *dst, char *src) {
@@ -191,7 +192,7 @@ void func_09B04AD0_game_task(char *o, f32 scale) {
     v.x = -55.0f * *(f32 *)(o + 0x220);
     v.y = *(f32 *)(o + 0x224) * (scale * (f32)((func_088900C4(D_08A631A0, 1) & 0x3F) - 0x20));
     v.z = *(f32 *)(o + 0x228) * (scale * (f32)((func_088900C4(D_08A631A0, 1) & 0x7F) - 0x20));
-    mtx_copy(&m, func_08865F68(o, 2));
+    mtx_copy(&m, func_08865F68((UnkObj_A *)o, 2));
     vec_xform(&m, &v, &v);
     pos.x = m.m[12] + v.x;
     pos.y = m.m[13] + v.y;

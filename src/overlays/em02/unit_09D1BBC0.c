@@ -54,7 +54,7 @@ static inline s32 window(UnkObj_A *p, f32 a, f32 b) {
 #define NEAR(p) (*(f32 *)((p) + 0x204) <= 1000.0f + *(f32 *)((p) + 0x2CC))
 
 void func_09D1BBC0_em02(UnkObj_A *p) {
-    Sub *s = (Sub *)((char *)p + 0x790);
+    Sub *s = (Sub *)(p->unk790);
 
     if (p->unk324 != s->id) {
         s->id = p->unk324;

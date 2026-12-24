@@ -42,7 +42,7 @@ void func_09D20C18_em83(UnkObj_A *o) {
         func_09AC8DE0(o, p + 0x20);
         if (o->unk244 < -50.0f) {
             o->unk244 = -50.0f;
-            *(s32 *)((char *)o + 0x254) = 0;
+            *(s32 *)&o->unk254 = 0;
         }
         if (o->unk204 < o->unk2CC) {
             o->unk204 = o->unk2CC;

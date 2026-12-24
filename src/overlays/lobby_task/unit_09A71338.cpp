@@ -3,6 +3,7 @@
  * Owns the pointer to member at 0x09B036D0 ({0, -1, func_09A6CF80_lobby_task}).
  * Owns the pointer to member at 0x09B036E0 ({0, -1, func_09A78518_lobby_task}).
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* Leaves the current area: fades, waits for the pending loads, removes the other players, then
@@ -57,7 +58,7 @@ extern char *D_09B23690_lobby_task;
 extern char *D_09B23A98_lobby_task;
 
 extern void func_0884D790(char *, s16, s32);
-extern void func_08865ADC(char *, s32, s32, s32);
+extern void func_08865ADC(UnkObj_A *, s32, s32, s32);
 extern void func_08868678(s32, char *);
 extern void func_088807CC(char *, u16);
 extern void func_08882B58(char *, s32, s32);
@@ -76,7 +77,7 @@ extern void func_09A7B390_lobby_task(char *);
 extern char *func_09A7B7D0_lobby_task(char *, s32);
 extern void func_09A7C898_lobby_task(char *);
 extern void func_09A7D3C0_lobby_task(char *);
-extern void func_09AAEEA8_lobby_task(char *, s32, s32);
+extern void func_09AAEEA8_lobby_task(UnkObj_A *, s32, s32);
 extern void func_09ADC250_lobby_task(char *);
 extern void func_09C2C0F8(char *);
 }
@@ -102,8 +103,8 @@ extern "C" void func_09A71338_lobby_task(char *arg0) {
         func_088807CC(D_08A62D8C, D_089CC438->unk6AF0E);
         func_08882B58(D_08A62D8C, 0, 4);
         *(s32 *)(o + 0x10F8) &= ~1;
-        func_08865ADC(o, 0, 0, 0);
-        func_09AAEEA8_lobby_task(o, 0, 0);
+        func_08865ADC((UnkObj_A *)o, 0, 0, 0);
+        func_09AAEEA8_lobby_task((UnkObj_A *)o, 0, 0);
         *(u8 *)(D_09B22D70_lobby_task + 0x8) = 1;
         func_08868678(D_08A62C5C, o);
         func_088DDF50(D_09A4F0D0, 1);

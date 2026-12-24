@@ -1,6 +1,8 @@
 /* unit_09D217C8: module em58 (ULES01213)
  * Bounds (hypothesis): one function, func_09D217C8_em58.
  */
+#include "unk_objects.h"
+
 /*
  * em58 overlay, func_09D217C8_em58: while the countdown at 0x7E8 runs, adds
  * the step at 0x7E4 to the float at 0x204. The two fields belong to a
@@ -17,11 +19,11 @@ typedef struct {
     s16 unk58;
 } Work790;
 
-void func_09D217C8_em58(u8 *self) {
-    Work790 *work = (Work790 *)(self + 0x790);
+void func_09D217C8_em58(UnkObj_A *self) {
+    Work790 *work = (Work790 *)((u8 *)self + 0x790);
 
     if (work->unk58 > 0) {
         work->unk58--;
-        *(f32 *)(self + 0x204) += work->unk54;
+        self->unk204 += work->unk54;
     }
 }

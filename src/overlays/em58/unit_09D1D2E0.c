@@ -1,6 +1,8 @@
 /* unit_09D1D2E0: module em58 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1D2E0_em58.
  */
+#include "unk_objects.h"
+
 /* func_09D1D2E0_em58: adds to the angle at +0x1F4 the step, in degrees, of the
  * segment of key table idx that holds the current motion frame. Returns 2 when
  * the end of the table is reached, 0 otherwise.
@@ -23,7 +25,7 @@ typedef struct Motion {
 
 extern Key *D_09D27540_em58[];
 
-s32 func_09D1D2E0_em58(char *self, s32 idx) {
+s32 func_09D1D2E0_em58(UnkObj_A *self, s32 idx) {
     Motion *m;
     s32 ret;
     s32 i;
@@ -31,7 +33,7 @@ s32 func_09D1D2E0_em58(char *self, s32 idx) {
     s32 frame;
     Key *keys;
 
-    m = (Motion *)(self + 0x790);
+    m = (Motion *)((char *)self + 0x790);
     ret = 0;
     step = 0;
     keys = D_09D27540_em58[idx];
@@ -50,11 +52,11 @@ s32 func_09D1D2E0_em58(char *self, s32 idx) {
                 break;
             } else {
                 step = (s32)((f32)(keys[i].angle - keys[i - 1].angle) /
-                             ((f32)(keys[i].frame - keys[i - 1].frame) / *(f32 *)(self + 0x94)));
+                             ((f32)(keys[i].frame - keys[i - 1].frame) / self->unk94));
                 i = 0;
             }
         } while (i != 0);
     }
-    *(s32 *)(self + 0x1F4) += (u16)(s32)(0.5f + 65536.0f * (f32)step / 360.0f);
+    self->unk1F4 += (u16)(s32)(0.5f + 65536.0f * (f32)step / 360.0f);
     return ret;
 }

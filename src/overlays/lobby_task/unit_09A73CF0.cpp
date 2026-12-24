@@ -1,6 +1,7 @@
 /* unit_09A73CF0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A73CF0_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* Scene state machine step (state at +0x1C): removes the marked entry of a
@@ -64,7 +65,7 @@ extern void func_0888571C(char *, s32, s32);
 extern void func_08885870(char *, s32, s32);
 extern void *memset(void *, int, unsigned int);
 extern void func_08812BD0(char *);
-extern void func_08813560(char *, s8, s32, s8);
+extern void func_08813560(char *, s8, UnkObj_A *, s8);
 extern void func_08813DAC(char *);
 extern void func_08834304(char *);
 extern void func_088607F8(char *);

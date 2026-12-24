@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09D1B0C0_em58.
  * Same code as func_09D1AE80_em55 (src/overlays/em55/unit_09D1AE80.c) with other symbols and constants.
  */
+#include "unk_objects.h"
+
 /* func_09D1B0C0_em58: if the effect slot at +0x7D9 is set (not -1), fills
  * a stack vector with func_08865F24 (key from D_09D28E20_em58), replaces
  * its y with +0x2CC, moves the slot to it with func_0886CE4C, and frees the
@@ -25,22 +27,22 @@ typedef struct Key {
 
 extern Key D_09D28E20_em58[];
 
-extern void func_08865F24(char *, Vec *, s16);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern void func_0886CE4C(char *, s32, Vec *);
 extern s32 func_0886CDF8(char *, s32);
 extern void func_0886CE10(char *, s32);
 
-void func_09D1B0C0_em58(char *p) {
+void func_09D1B0C0_em58(UnkObj_A *p) {
     Vec v;
     s32 i;
-    char *sub = p + 0x790;
+    char *sub = p->unk790;
     Key *k;
 
     for (i = 0, k = D_09D28E20_em58; i < 1; i++, k++) {
         s8 *slot = (s8 *)(sub + i + 0x49);
         if (*slot != -1) {
             func_08865F24(p, &v, k->key);
-            v.y = *(f32 *)(p + 0x2CC);
+            v.y = p->unk2CC;
             func_0886CE4C(D_08A62C7C, *slot, &v);
             if (func_0886CDF8(D_08A62C7C, *slot) <= 0) {
                 func_0886CE10(D_08A62C7C, *slot);

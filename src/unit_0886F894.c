@@ -9,6 +9,7 @@
  * pointers: a device that reproduces the field reloads after the
  * comparison, not a claim about the original source.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -36,8 +37,8 @@ extern char D_089A7D1C[];
 extern s32 D_089A822C[];
 
 extern char *func_088DCEBC(s32, s32);
-extern u8 func_088D6A54(char *, u8);
-extern u8 func_088D6A1C(char *, u8);
+extern u8 func_088D6A54(UnkObj_A *, u8);
+extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern s32 func_088900C4(char *, s32);
 extern s16 func_088701D8(char *);
 extern s32 func_0886F78C(char *);
@@ -103,9 +104,9 @@ void func_0886F894(char *arg0) {
                         break;
                     }
                     n = e->n;
-                    if (func_088D6A54(obj, 0x13)) {
+                    if (func_088D6A54((UnkObj_A *)obj, 0x13)) {
                         n++;
-                    } else if (func_088D6A54(obj, 0x14)) {
+                    } else if (func_088D6A54((UnkObj_A *)obj, 0x14)) {
                         if ((u16)func_088900C4(D_08A631A0, 1) & 1) {
                             n++;
                         }
@@ -113,13 +114,13 @@ void func_0886F894(char *arg0) {
                     for (k = 0; k < n; k++) {
                         arg0[k + 0x7C1] = ' ';
                     }
-                    if (func_088D6A1C(obj, 0x90)) {
+                    if (func_088D6A1C((UnkObj_A *)obj, 0x90)) {
                         v = 0x1A;
-                    } else if (func_088D6A1C(obj, 0x92)) {
+                    } else if (func_088D6A1C((UnkObj_A *)obj, 0x92)) {
                         v = 0x10;
-                    } else if (func_088D6A1C(obj, 0x91)) {
+                    } else if (func_088D6A1C((UnkObj_A *)obj, 0x91)) {
                         v = 0x1D;
-                    } else if (func_088D6A1C(obj, 0x93)) {
+                    } else if (func_088D6A1C((UnkObj_A *)obj, 0x93)) {
                         v = 8;
                     } else {
                         v = 0x16;

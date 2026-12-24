@@ -1,6 +1,7 @@
 /* unit_09A79DF0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A79DF0_lobby_task.
  */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -170,25 +171,25 @@ static inline s32 heading(Vec *p, Vec *q) {
     return ((u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-v.z, v.x) / 6.2831855f) + 0x4000) & 0xFFFF;
 }
 
-extern void func_09A7A0C8_lobby_task(char *, char *, char *, u32, u32);
+extern void func_09A7A0C8_lobby_task(char *, char *, UnkObj_A *, u32, u32);
 extern void func_09A7A458_lobby_task(char *, char **, char *);
 
-u8 func_09A79DF0_lobby_task(char *arg0, char *arg1, char *arg2, char **arg3, f32 range, u32 arg5) {
+u8 func_09A79DF0_lobby_task(char *arg0, char *arg1, UnkObj_A *arg2, char **arg3, f32 range, u32 arg5) {
     u8 ret = 0;
     s32 diff;
     f32 dist;
 
-    *(s32 *)(arg2 + 0x2F4) = 0;
-    *(s8 *)(arg2 + 0x2FE) = 0;
-    diff = (u16)(heading((Vec *)(arg2 + 0x200), (Vec *)(arg1 + 0x200)) - *(s32 *)(arg1 + 0x1F4));
-    dist = vec_dist((Vec *)(arg1 + 0x200), (Vec *)(arg2 + 0x200));
+    *(s32 *)&arg2->pad2F0[4] = 0;
+    arg2->unk2FE = 0;
+    diff = (u16)(heading((Vec *)((char *)arg2 + 0x200), (Vec *)(arg1 + 0x200)) - *(s32 *)(arg1 + 0x1F4));
+    dist = vec_dist((Vec *)(arg1 + 0x200), (Vec *)((char *)arg2 + 0x200));
     if ((diff < (u16)arg5 || diff > 0xFFFF - (u16)arg5) && dist < range) {
-        *(f32 *)(arg2 + 0x2F8) = dist;
+        arg2->unk2F8 = dist;
         func_09A7A0C8_lobby_task(arg0, arg1, arg2, diff, arg5);
-        func_09A7A458_lobby_task(arg0, arg3, arg2);
+        func_09A7A458_lobby_task(arg0, arg3, (char *)arg2);
         ret = 1;
     } else {
-        *(s16 *)(arg2 + 0x2FC) = -1;
+        arg2->unk2FC = -1;
     }
     return ret;
 }

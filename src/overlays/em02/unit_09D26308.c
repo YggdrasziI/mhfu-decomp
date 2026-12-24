@@ -1,6 +1,7 @@
 /* func_09D26308_em02: when the byte at +0x1E8 is 0x47 and bit 0x20 of +0x638
  * is set, calls func_09C9BAF0(p, 0x28, 1.0f) every 30 counts of the u16 at
  * D_089CC438 + 0x1C while the s16 at +0x792 is one of a fixed set of ids. */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 typedef short s16;
@@ -11,14 +12,14 @@ typedef float f32;
 extern Unk089CC438 *D_089CC438;
 extern void func_09C9BAF0(char *p, s32 b, f32 f);
 
-static inline unsigned char flag_on(char *p) {
-    return (*(s32 *)(p + 0x638) & 0x20) != 0;
+static inline unsigned char flag_on(UnkObj_A *p) {
+    return (p->unk638 & 0x20) != 0;
 }
 
-void func_09D26308_em02(char *p) {
-    char *s = p + 0x790;
+void func_09D26308_em02(UnkObj_A *p) {
+    char *s = p->unk790;
 
-    if (*(unsigned char *)(p + 0x1E8) != 0x47) {
+    if (p->unk1E8 != 0x47) {
         return;
     }
     if (!flag_on(p)) {
@@ -45,7 +46,7 @@ void func_09D26308_em02(char *p) {
     case 0x40D:
     case 0x40E:
         if (D_089CC438->unk1C % 30 == 0) {
-            func_09C9BAF0(p, 0x28, 1.0f);
+            func_09C9BAF0((char *)p, 0x28, 1.0f);
         }
         break;
     }

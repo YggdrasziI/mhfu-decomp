@@ -1,6 +1,8 @@
 /* unit_09D33BA8: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D33BA8_em75.
  */
+#include "unk_objects.h"
+
 /* State machine on the byte at +0x1D5 (states 0 to 4), same shape as
  * func_09D28C60_em01 (src/overlays/em01/unit_09D28C60.c). */
 #pragma optimize_for_size off
@@ -12,11 +14,11 @@ typedef float f32;
 
 extern char *D_089CBBE4;
 
-extern void func_09AC5228(char *, s32, s32, s32);
-extern void func_08865E40(char *);
-extern void func_09AC8CF8(char *, char *);
-extern void func_08812F90(char *arg0, s32 arg1, char *arg2);
-extern void func_09D26158_em75(char *, s16, s32);
+extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
+extern void func_08865E40(UnkObj_A *);
+extern void func_09AC8CF8(UnkObj_A *, char *);
+extern void func_08812F90(char *arg0, s32 arg1, UnkObj_A *arg2);
+extern void func_09D26158_em75(UnkObj_A *, s16, s32);
 extern void func_09D3D158_em75(char *, s32);
 
 void func_09D33BA8_em75(char *p) {
@@ -31,8 +33,8 @@ void func_09D33BA8_em75(char *p) {
         *(s32 *)(p + 0x410) &= ~2;
         *(s32 *)(p + 0x1F0) = 0;
         *(s32 *)(p + 0x1F8) = 0;
-        func_09AC5228(p, 0xF, 0, 0);
-        func_08865E40(p);
+        func_09AC5228((UnkObj_A *)p, 0xF, 0, 0);
+        func_08865E40((UnkObj_A *)p);
         *(s32 *)(p + 0x244) = 0xC1200000;
         d = *(f32 *)(p + 0x204) - (1000.0f + *(f32 *)(p + 0x2CC));
         if (d > 0.0f) {
@@ -48,14 +50,14 @@ void func_09D33BA8_em75(char *p) {
         break;
     case 1:
         *(s32 *)(q + 0x44) = *(s32 *)(p + 0x1F4);
-        func_09AC8CF8(p, q + 0x40);
+        func_09AC8CF8((UnkObj_A *)p, q + 0x40);
         if (*(f32 *)(p + 0x244) < -10.0f) {
             *(f32 *)(p + 0x244) += 0.75f;
         }
         if (2800.0f + *(f32 *)(p + 0x2CC) > *(f32 *)(p + 0x204)) {
             if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
                 *(u8 *)(p + 0x1D5) += 1;
-                func_09AC5228(p, 0xB, 0, 0);
+                func_09AC5228((UnkObj_A *)p, 0xB, 0, 0);
             }
         }
         break;
@@ -63,27 +65,27 @@ void func_09D33BA8_em75(char *p) {
         func_09D3D158_em75(p, 0);
         if (*(f32 *)(p + 0x2CC) >= *(f32 *)(p + 0x204)) {
             *(u8 *)(p + 0x1D5) += 1;
-            func_09AC5228(p, 0x13, 0, 0);
+            func_09AC5228((UnkObj_A *)p, 0x13, 0, 0);
             *(f32 *)(p + 0x204) = *(f32 *)(p + 0x2CC);
             *(s32 *)(p + 0x1F0) = 0;
             *(s32 *)(p + 0x1F8) = 0;
             p[0x280] = 0;
-            func_08812F90(D_089CBBE4, 1, p);
+            func_08812F90(D_089CBBE4, 1, (UnkObj_A *)p);
         }
         break;
     case 3:
         if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
             if ((*(u8 *)(p + 0x1E8) == 0x4B || *(u8 *)(p + 0x1E8) == 0x51) && *(u8 *)(p + 0x4B9) == 0) {
                 *(u8 *)(p + 0x1D5) += 1;
-                func_09AC5228(p, 0x20, 0, 0);
+                func_09AC5228((UnkObj_A *)p, 0x20, 0, 0);
             } else {
-                func_09D26158_em75(p, 0, 0);
+                func_09D26158_em75((UnkObj_A *)p, 0, 0);
             }
         }
         break;
     case 4:
         if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
-            func_09D26158_em75(p, 0, 0);
+            func_09D26158_em75((UnkObj_A *)p, 0, 0);
         }
         break;
     }

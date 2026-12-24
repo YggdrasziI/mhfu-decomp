@@ -8,6 +8,7 @@
  * func_09B6D1B0_game_task) and initialises it with func_09B6D278_game_task.
  * Offsets are raw; bounds are a hypothesis.
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 #pragma optimize_for_size off
 
@@ -19,7 +20,7 @@ typedef unsigned short u16;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 
 extern u8 func_088D27F4(char *);
-extern u8 func_08865BAC(char *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern void func_09C858D0(char *, u16, s32, float);
 extern void func_09C85A58(char *, s16, s32, s32, float);
 extern void func_09B6D350_game_task(float *, char *, float *, s16);
@@ -29,7 +30,7 @@ extern char *func_08859B44(void *, s32, s32);
 extern void memset(void *, s32, s32);
 extern char *func_09B67158_game_task(s32, char *);
 extern char *func_09B6D1B0_game_task(Unk09C18FD0_502C *);
-extern void func_09B6D278_game_task(char *, char *, s32, s16, u8, float);
+extern void func_09B6D278_game_task(char *, UnkObj_A *, s32, s16, u8, float);
 
 static inline char *make(char *mem) {
     char *p;
@@ -61,7 +62,7 @@ void func_09B63710_game_task(Unk09C18FD0 *unused, char *ent, s32 flags, s32 id, 
     } else {
         scale = 1.0f;
     }
-    if ((u8)func_08865BAC(ent) == 1) {
+    if ((u8)func_08865BAC((UnkObj_A *)ent) == 1) {
         switch (kind) {
         default:
             func_09C858D0(ent, id, 0, scale);
@@ -134,9 +135,9 @@ void func_09B63710_game_task(Unk09C18FD0 *unused, char *ent, s32 flags, s32 id, 
     p = mem != 0 ? make(mem) : 0;
     if (p != 0) {
         if (mode == 0) {
-            func_09B6D278_game_task(p, ent, flags, id, 0, arg5);
+            func_09B6D278_game_task(p, (UnkObj_A *)ent, flags, id, 0, arg5);
         } else {
-            func_09B6D278_game_task(p, ent, flags, id, 1, arg5);
+            func_09B6D278_game_task(p, (UnkObj_A *)ent, flags, id, 1, arg5);
         }
     }
 }

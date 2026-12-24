@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_objects.h"
 
 typedef signed char s8;
 typedef short s16;
@@ -11,12 +12,12 @@ extern char D_089BAB28;
 extern char D_089BADAC;
 extern int memset(char *, s32, s32);
 extern char func_0886159C;
-extern void * func_08864440(char *);
+extern void * func_08864440(UnkObj_A *);
 extern char func_088CE1AC;
 extern int func_0890BEC0(char *, char *, char *, s32, s32);
 
 char *func_088CE05C(char *arg0) {
-    func_08864440(arg0);
+    func_08864440((UnkObj_A *)arg0);
     *(char **)arg0 = &D_089BADAC;
     func_0890BEC0(arg0 + 0x8D0, &func_088CE1AC, &func_0886159C, 0x140, 5);
     *(char **)(arg0 + 0xF80) = &D_089BAB28;

@@ -4,6 +4,8 @@
  * Owns the pointer-to-member constant D_09CE9D10_game_sub {0, 0x24, 0} in
  * its .data.
  */
+#include "unk_objects.h"
+
 /* func_09C6B268_game_sub (game_sub.ovl, ULES01213)
  *
  * C++ (pointer to member). Increments the halfword at 0x38; while it stays
@@ -52,7 +54,7 @@ typedef struct Obj {
 
 extern "C" {
 
-extern void func_08865F24(char *arg0, Vec *arg1, s16 arg2);
+extern void func_08865F24(UnkObj_A *arg0, Vec *arg1, s16 arg2);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -70,7 +72,7 @@ void func_09C6B268_game_sub(Obj *o) {
         }
     } else {
         o->flags |= 0x10;
-        func_08865F24(o->owner, &o->pos, 10);
+        func_08865F24((UnkObj_A *)o->owner, &o->pos, 10);
         vec_copy(&o->pos, (Vec *)(o->p44 + 0x10));
     }
 }

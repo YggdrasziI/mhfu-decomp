@@ -2,13 +2,14 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 
 /* func_08865E94: VFPU asm block (notes/COMPILER.md, "VFPU in asm blocks"). */
 
-void func_08865E94(char *arg0) {
-    char *a = arg0 + 0x200;
-    char *b = arg0 + 0x240;
-    char *c = arg0 + 0x250;
+void func_08865E94(UnkObj_A *arg0) {
+    char *a = (char *)arg0 + 0x200;
+    char *b = (char *)arg0 + 0x240;
+    char *c = (char *)arg0 + 0x250;
     asm {
         lv.q C000, 0(a)
         lv.q C010, 0(b)

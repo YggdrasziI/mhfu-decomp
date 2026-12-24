@@ -1,6 +1,8 @@
 /* unit_09AB3DF0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB3DF0_lobby_task.
  */
+#include "unk_objects.h"
+
 /* State byte at +0x1D5; the word at D_09CFBBF0 + 8 is the step shared by the scene. */
 
 #pragma optimize_for_size off
@@ -48,7 +50,7 @@ extern "C" {
 extern char *D_09CFBBF0;
 extern char *D_09A4F060;
 
-extern void func_088D5C74(char *, s32, s32, s32);
+extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_088C60FC(char *, s32, char *, s32, s32, s32);
 
 #define W(o, k) (*(s32 *)((o) + (k)))
@@ -69,12 +71,12 @@ void func_09AB3DF0_lobby_task(char *p) {
         F(p, 0x218) = F(p, 0x208);
         F(p, 0x21C) = F(p, 0x20C);
         func_088C60FC(D_09A4F060, 4, p, 0, 0, 0);
-        func_088D5C74(p, 1, 0, 0);
+        func_088D5C74((UnkObj_A *)p, 1, 0, 0);
         B(p, 0x1D5)++;
         break;
     case 1:
         if (W(D_09CFBBF0, 8) == 1) {
-            func_088D5C74(p, 0x586, 0, 0);
+            func_088D5C74((UnkObj_A *)p, 0x586, 0, 0);
             UH(p, 0x680) = 0;
             F(p, 0x2C4) = 0.0f;
             B(p, 0x1D5)++;

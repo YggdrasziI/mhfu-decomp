@@ -1,11 +1,13 @@
 /* unit_09D3F338: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D3F338_em75.
  */
+#include "unk_objects.h"
+
 typedef unsigned char u8;
 
 extern void func_09D40130_em75(char *);
 extern void func_09D42C48_em75(char *);
-extern void func_09D44D58_em75(char *);
+extern void func_09D44D58_em75(UnkObj_A *);
 extern void func_09D478C8_em75(char *);
 
 void func_09D3F338_em75(char *p) {
@@ -14,7 +16,7 @@ void func_09D3F338_em75(char *p) {
     } else if (*(u8 *)(p + 0x1E8) == 0x4C) {
         func_09D42C48_em75(p);
     } else if (*(u8 *)(p + 0x1E8) == 0x51) {
-        func_09D44D58_em75(p);
+        func_09D44D58_em75((UnkObj_A *)p);
     } else if (*(u8 *)(p + 0x1E8) == 0x58) {
         func_09D478C8_em75(p);
     }

@@ -22,8 +22,8 @@ void func_09D21148_em59(UnkObj_A *p) {
         p->unk280 = 2;
         func_09AC5228(p, 0xC, 0, 0);
         func_08865E64(p);
-        *(s32 *)((char *)p + 0x244) = 0;
-        *(s32 *)((char *)p + 0x240) = 0;
+        *(s32 *)&p->unk244 = 0;
+        *(s32 *)&p->unk240 = 0;
         *(u8 *)(s + 0x10) = 1;
         break;
     case 1:

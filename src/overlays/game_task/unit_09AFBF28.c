@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AFBF28_game_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 typedef unsigned char u8;
@@ -15,7 +16,7 @@ extern char D_09BD8628_game_task[];
 extern char D_09BD88B8_game_task[];
 extern char D_09BD8B48_game_task[];
 
-char *func_09AFBF28_game_task(int arg0) {
+char *func_09AFBF28_game_task(UnkObj_A *arg0) {
     char *r;
 
     r = 0;

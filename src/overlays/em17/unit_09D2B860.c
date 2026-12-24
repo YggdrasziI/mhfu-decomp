@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09D2B860_em17.
  * Same code as func_09AADFC8_game_task (src/overlays/game_task/unit_09AADFC8.c) with other symbols.
  */
+#include "unk_objects.h"
+
 /* func_09D2B860_em17: if the entity passes func_08865BAC, allocates an
  * object (func_09C31D28), initialises it (func_09C56ED8), stores the entity
  * and pushes it at the head of the list at D_09D19760 + 0x19030 (count at
@@ -24,11 +26,11 @@ typedef struct {
 } List;
 
 extern char *D_09D19760;
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern Obj *func_09C31D28(char *);
 extern void func_09C56ED8(Obj *);
 
-void func_09D2B860_em17(char *ent) {
+void func_09D2B860_em17(UnkObj_A *ent) {
     Obj *o;
     char *g;
 
@@ -36,7 +38,7 @@ void func_09D2B860_em17(char *ent) {
         o = func_09C31D28(D_09D19760);
         if (o != 0) {
             func_09C56ED8(o);
-            o->ent = ent;
+            o->ent = (char *)ent;
             g = D_09D19760;
             o->prev = 0;
             o->next = 0;

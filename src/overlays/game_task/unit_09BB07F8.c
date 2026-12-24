@@ -1,7 +1,7 @@
 /* unit_09BB07F8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BB07F8_game_task.
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -108,26 +108,26 @@ static inline void mtx_rot(Mtx *m, IVec *r) {
 
 extern char *D_089CBBE4;
 extern u16 func_088147C8(char *);
-extern s32 func_09AA5EB0_game_task(char *);
+extern s32 func_09AA5EB0_game_task(UnkObj_A *);
 
-void func_09BB07F8_game_task(char *o, s32 step, f32 dist) {
+void func_09BB07F8_game_task(char *o, UnkObj_A *step, f32 dist) {
     IVec r;
     Vec in;
     Vec out;
     s32 t;
     u16 d;
 
-    if (func_09AA5EB0_game_task(o) <= 0) {
+    if (func_09AA5EB0_game_task((UnkObj_A *)o) <= 0) {
         return;
     }
     t = (u16)(*(u16 *)(o + 0x49C) + func_088147C8(D_089CBBE4));
     d = t - *(s32 *)(o + 0x1F4);
-    if (d + (s16)step < (s16)step * 2) {
+    if (d + (s16)(s32)step < (s16)(s32)step * 2) {
         *(s32 *)(o + 0x1F4) = t;
     } else if (d < 0x8000) {
-        *(s32 *)(o + 0x1F4) += (s16)step;
+        *(s32 *)(o + 0x1F4) += (s16)(s32)step;
     } else {
-        *(s32 *)(o + 0x1F4) -= (s16)step;
+        *(s32 *)(o + 0x1F4) -= (s16)(s32)step;
     }
     *(s16 *)(o + 0x320) = *(s32 *)(o + 0x1F4);
     r.x = 0;

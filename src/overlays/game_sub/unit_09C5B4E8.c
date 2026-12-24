@@ -4,7 +4,7 @@
  * VFPU helpers as in src/overlays/game_sub/unit_09C41B00.c. Speed setting
  * (the angle constants are built with lui/ori).
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -22,7 +22,7 @@ typedef struct Mtx {
 
 extern Vec D_09CE5620_game_sub[];
 
-extern char *func_08865F68(char *, s32);
+extern char *func_08865F68(UnkObj_A *, s32);
 
 static inline void mtx_copy(Mtx *dst, char *src) {
     asm {
@@ -129,18 +129,18 @@ void func_09C5B4E8_game_sub(char *arg0, Mtx *arg1, char *arg2, u8 arg3) {
     switch (arg3) {
     case 0:
         if (*(s16 *)(arg2 + 0x20) == 0) {
-            mtx_copy(arg1, func_08865F68(*(char **)(arg0 + 0xC), 0xE));
+            mtx_copy(arg1, func_08865F68((UnkObj_A *)*(char **)(arg0 + 0xC), 0xE));
         } else {
-            mtx_copy(arg1, func_08865F68(*(char **)(arg0 + 0xC), 0x12));
+            mtx_copy(arg1, func_08865F68((UnkObj_A *)*(char **)(arg0 + 0xC), 0x12));
         }
         break;
     case 1:
         if (*(s16 *)(arg2 + 0x20) == 0) {
             vec_copy(&scale, (Vec *)((char *)&D_09CE5620_game_sub[*(s16 *)(arg0 + 0xC0) * 4] + 0x10));
-            mtx_copy(arg1, func_08865F68(*(char **)(arg0 + 0xC), 0xE));
+            mtx_copy(arg1, func_08865F68((UnkObj_A *)*(char **)(arg0 + 0xC), 0xE));
         } else {
             vec_copy(&scale, (Vec *)((char *)&D_09CE5620_game_sub[*(s16 *)(arg0 + 0xC0) * 4] + 0x30));
-            mtx_copy(arg1, func_08865F68(*(char **)(arg0 + 0xC), 0x12));
+            mtx_copy(arg1, func_08865F68((UnkObj_A *)*(char **)(arg0 + 0xC), 0x12));
             mtx_identity(&mz);
             rot_z(&mz, 3.1415927f);
             mtx_mul3(arg1, &mz, arg1);

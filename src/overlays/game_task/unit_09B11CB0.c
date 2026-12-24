@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09B11CB0_game_task.
  * Owns the jump table jtbl_09C0E0E0_game_task (7 words, .rodata).
  */
+#include "unk_objects.h"
 
 typedef unsigned char u8;
 typedef short s16;
@@ -15,17 +16,17 @@ typedef struct Sub790 {
     s16 h44;    /* 0x7D4 */
 } Sub790;
 
-extern void func_08865E40(void *p);
+extern void func_08865E40(UnkObj_A *p);
 
-void func_09B11CB0_game_task(char *p, u8 kind)
+void func_09B11CB0_game_task(UnkObj_A *p, u8 kind)
 {
     Sub790 *s;
 
-    p[0x7D0] = 0;
-    p[0x7D1] = 0;
-    p[0x7D2] = 0;
-    p[0x7D3] = kind;
-    s = (Sub790 *)(p + 0x790);
+    ((char *)p)[0x7D0] = 0;
+    ((char *)p)[0x7D1] = 0;
+    ((char *)p)[0x7D2] = 0;
+    ((char *)p)[0x7D3] = kind;
+    s = (Sub790 *)((char *)p + 0x790);
     switch (s->b43) {
     case 0:
         s->b41 = 1;

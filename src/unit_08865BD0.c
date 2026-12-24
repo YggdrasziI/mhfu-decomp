@@ -21,7 +21,7 @@ extern Unk09CDEF40 D_09CDEF40[];
 void func_08865BD0(UnkObj_A *arg0) {
     Unk09CDEF40 *e = &D_09CDEF40[arg0->unk29A];
 
-    *(float *)((char *)arg0 + 0x260) = arg0->unk200 + e->x;
-    *(float *)((char *)arg0 + 0x264) = arg0->unk204 + (e->h0 + e->h1) / 2.0f;
-    *(float *)((char *)arg0 + 0x268) = arg0->unk208 + e->y;
+    arg0->unk260 = arg0->unk200 + e->x;
+    arg0->unk264 = arg0->unk204 + (e->h0 + e->h1) / 2.0f;
+    arg0->unk268 = arg0->unk208 + e->y;
 }

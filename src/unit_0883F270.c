@@ -8,6 +8,7 @@
  * slots of the original. func_088476F4 takes the object pointer read from
  * arg0 + 0x530 as its second argument (it reads $a1).
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -27,7 +28,7 @@ extern void func_08828884(u8 *);
 extern void func_08823A50(u8 *);
 extern void func_0884A72C(u8 *);
 extern void func_0884A958(u8 *);
-extern u8 func_08865CB8(u8 *, s32, s32);
+extern u8 func_08865CB8(UnkObj_A *, s32, s32);
 extern u16 func_0884FB6C(Unk089CC438 *);
 extern u8 func_0882693C(u8 *, s32);
 extern u8 func_0883F988(u8 *, u8 *);
@@ -73,9 +74,9 @@ void func_0883F270(u8 *arg0) {
     }
     if (*(s32 *)(arg0 + 0x528) & 0x400) {
         func_08823A50(arg0);
-        if (func_08865CB8(*(u8 **)(arg0 + 0x530), 0, 0x73) == 0 &&
-            func_08865CB8(*(u8 **)(arg0 + 0x530), 0, 0x4E) == 0 &&
-            func_08865CB8(*(u8 **)(arg0 + 0x530), 5, 0xC) == 0) {
+        if (func_08865CB8((UnkObj_A *)*(u8 **)(arg0 + 0x530), 0, 0x73) == 0 &&
+            func_08865CB8((UnkObj_A *)*(u8 **)(arg0 + 0x530), 0, 0x4E) == 0 &&
+            func_08865CB8((UnkObj_A *)*(u8 **)(arg0 + 0x530), 5, 0xC) == 0) {
             *(s32 *)(arg0 + 0x528) &= ~0x400;
         }
         return;

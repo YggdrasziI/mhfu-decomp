@@ -39,8 +39,8 @@ extern void func_08832B98(char *, s32);
 extern void func_0884558C(char *, s16, s16, s32, s32, s16, s16, s16, s16, u8);
 extern s32 func_088446CC(char *, u16);
 extern void func_0882A9DC(char *, u16, u16, s32);
-extern u8 func_08844578(char *, char *);
-extern void func_08844744(char *, char *, f32, f32, f32);
+extern u8 func_08844578(char *, UnkObj_A *);
+extern void func_08844744(char *, UnkObj_A *, f32, f32, f32);
 extern char *func_088DCEBC(s32, s32);
 extern void func_08844FC8(char *, s32, s32, f32, f32, f32);
 
@@ -77,7 +77,7 @@ void func_08843A7C(char *arg0, s16 arg1, s16 arg2, f32 scale) {
     idx = D_089CC438->unk6AF10;
     base = 0.5f * (1.0f - D_08938A7C[idx]);
     obj = (UnkObj_A *)*(char **)(arg0 + 0x530);
-    func_088444A4(arg0, obj);
+    func_088444A4(arg0, (UnkObj_A *)obj);
     func_0884469C(arg0);
     ax = 150.0f * (base + *(f32 *)((char *)obj + 0x260) * *(f32 *)(arg0 + 0x564));
     ay = 150.0f * (base + *(f32 *)((char *)obj + 0x268) * *(f32 *)(arg0 + 0x568));
@@ -124,7 +124,7 @@ void func_08843A7C(char *arg0, s16 arg1, s16 arg2, f32 scale) {
     }
     for (i = 0; i < 20; i++) {
         q = get_entry(D_09C121B0, i);
-        if (func_08844578(arg0, q) != 0) {
+        if (func_08844578(arg0, (UnkObj_A *)q) != 0) {
             fx = 150.0f * (base + *(f32 *)(q + 0x260) * *(f32 *)(arg0 + 0x564)) - ix;
             if (fx < 0.0f || fx > (30.4f * scale)) {
                 continue;
@@ -133,7 +133,7 @@ void func_08843A7C(char *arg0, s16 arg1, s16 arg2, f32 scale) {
             if (fy < 0.0f || fy > (30.4f * scale)) {
                 continue;
             }
-            func_08844744(arg0, q, 152.0f * (5.0f * fx) / 150.0f + bx,
+            func_08844744(arg0, (UnkObj_A *)q, 152.0f * (5.0f * fx) / 150.0f + bx,
                           152.0f * (5.0f * fy) / 150.0f + by, 1.2f * scale);
         }
     }

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B53BB0_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B53BB0_game_task (game_task.ovl, ULES01213): C++ for the virtual
  * call at vtable +0x88. */
@@ -56,7 +57,7 @@ struct Obj {
 
 extern "C" {
 
-extern void func_09AC5228_game_task(char *, s32, s32, s32);
+extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern u8 func_08864348(char *, s32, f32);
 
 void func_09B53BB0_game_task(char *self) {
@@ -71,7 +72,7 @@ void func_09B53BB0_game_task(char *self) {
     switch (*(u8 *)(self + 0x1D5)) {
     case 0:
         (*(u8 *)(self + 0x1D5))++;
-        func_09AC5228_game_task(self, 0x44, 0, 0);
+        func_09AC5228_game_task((UnkObj_A *)self, 0x44, 0, 0);
         break;
     case 1:
         if (func_08864348(self + 0x80, 0, 220.0f)) {

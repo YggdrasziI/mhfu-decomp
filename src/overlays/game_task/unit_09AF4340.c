@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AF4340_game_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_09AF4340_game_task (game_task.ovl, ULES01213) */
@@ -17,14 +18,14 @@ extern char *D_08A62C7C;
 extern char *D_08A62C50;
 
 extern s32 func_0886A30C(char *, s32);
-extern u8 func_088D6A1C(char *, u8);
+extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern s32 func_088568AC(Unk089CC438 *, s32);
 extern u16 *func_08856884(Unk089CC438 *, s32);
 extern u8 *func_0885C580(char *, s32);
-extern s32 func_088D72A4(char *, u16, s16, u8);
+extern s32 func_088D72A4(UnkObj_A *, u16, s16, u8);
 extern u8 func_08830728(char *, s8, s16, s16);
 
-s32 func_09AF4340_game_task(char *ctx, char *self, char *out) {
+s32 func_09AF4340_game_task(UnkObj_A *ctx, char *self, char *out) {
     s32 list[24];
     s32 i;
     s32 n;
@@ -36,7 +37,7 @@ s32 func_09AF4340_game_task(char *ctx, char *self, char *out) {
     if (func_0886A30C(D_08A62C7C, 1) != 0) {
         return 0;
     }
-    if (func_088D6A1C(self, 0x5C) == 1 || func_088D6A1C(self, 0xD6) == 1) {
+    if (func_088D6A1C((UnkObj_A *)self, 0x5C) == 1 || func_088D6A1C((UnkObj_A *)self, 0xD6) == 1) {
         return 0;
     }
     if (func_088568AC(D_089CC438, 0xA9) > 0) {
@@ -61,11 +62,11 @@ s32 func_09AF4340_game_task(char *ctx, char *self, char *out) {
         if (n == 0) {
             return 0;
         }
-        *(u16 *)(out + 0x56) = *func_08856884(D_089CC438, list[*(u16 *)(ctx + 0x322) % n]);
+        *(u16 *)(out + 0x56) = *func_08856884(D_089CC438, list[ctx->unk322 % n]);
         *(s16 *)(out + 0x58) = -1;
     }
     *(char **)(out + 4) = self;
-    func_088D72A4(self, *(u16 *)(out + 0x56), *(s16 *)(out + 0x58), 0);
+    func_088D72A4((UnkObj_A *)self, *(u16 *)(out + 0x56), *(s16 *)(out + 0x58), 0);
     func_08830728(D_089CBBEC, 1, 6, *(s16 *)(out + 0x56));
     return 1;
 }

@@ -38,7 +38,7 @@ void func_09AD3128_game_task(UnkObj_A *self) {
         if ((u32)(self->unk298 - 5) <= 2) {
             return;
         }
-        h = *(u16 *)((char *)self + 0x292);
+        h = self->unk292;
         if (h == 0 || (h & 0x8000)) {
             if (func_09AC9640_game_task(self, 0x80) == 0 && self->unk52D == 0
                 && self->unk523 == 0) {

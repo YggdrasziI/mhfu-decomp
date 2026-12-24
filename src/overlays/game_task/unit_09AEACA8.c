@@ -22,8 +22,8 @@ void func_09AEACA8_game_task(UnkObj_A *p, u8 a1) {
     if (a1 == 1) {
         p->unk523 = 1;
         p->unk4B4 = 5;
-        *(u16 *)((char *)p + 0x35E) = 5;
-        *(u16 *)((char *)p + 0x2BA) = 5;
+        p->unk35E = 5;
+        p->unk2BA = 5;
     }
     switch (p->unk1D5) {
     case 0:

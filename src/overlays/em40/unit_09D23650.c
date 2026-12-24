@@ -21,8 +21,8 @@ extern void func_09C7F280(UnkObj_A *, s16, s32, s32);
 extern void func_09B63D30(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, u16, s32);
 extern void func_09D1CDC8_em40(UnkObj_A *);
 
-static inline s32 is_state_28(char *p) {
-    return (s32)(*(u8 *)(p + 0x1E8) == 0x28);
+static inline s32 is_state_28(UnkObj_A *p) {
+    return (s32)(p->unk1E8 == 0x28);
 }
 
 static inline u16 deg_to_angle(f32 deg) {
@@ -54,7 +54,7 @@ void func_09D23650_em40(UnkObj_A *self) {
         if (func_08864348(self->unk80, 0, 78.0f)) {
             func_09C7F280(self, 0x24, 1, 0);
             func_09C7F280(self, 0x24, 2, 0);
-            if (is_state_28((char *)self) == 1) {
+            if (is_state_28(self) == 1) {
                 func_09B63D30(D_09C18FD0, self, 0x22, 0, 0,
                               deg_to_angle((self->unk322 & 1) * 2 - 10), deg_to_angle(0.0f));
             } else {
@@ -64,7 +64,7 @@ void func_09D23650_em40(UnkObj_A *self) {
         if (func_08864348(self->unk80, 0, 120.0f)) {
             func_09C7F280(self, 0x24, 1, 0);
             func_09C7F280(self, 0x24, 2, 0);
-            if (is_state_28((char *)self) == 1) {
+            if (is_state_28(self) == 1) {
                 func_09B63D30(D_09C18FD0, self, 0x22, 0, 0,
                               deg_to_angle((self->unk322 & 1) * 2 - 11), deg_to_angle(-1.0f));
             } else {
@@ -74,7 +74,7 @@ void func_09D23650_em40(UnkObj_A *self) {
         if (func_08864348(self->unk80, 0, 164.0f)) {
             func_09C7F280(self, 0x24, 1, 0);
             func_09C7F280(self, 0x24, 2, 0);
-            if (is_state_28((char *)self) == 1) {
+            if (is_state_28(self) == 1) {
                 func_09B63D30(D_09C18FD0, self, 0x22, 0, 0,
                               deg_to_angle((self->unk322 & 1) * 2 - 12), deg_to_angle(2.0f));
             } else {

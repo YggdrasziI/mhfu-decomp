@@ -1,6 +1,7 @@
 /* unit_09D26888: module em15 (ULES01213)
  * Bounds (hypothesis): one function, func_09D26888_em15.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -61,8 +62,8 @@ extern Unk089CC438 *D_089CC438;
 extern u16 D_09CE4808[];
 extern f32 D_09BCC5A8[];
 
-extern s32 func_0886A58C(char *arg0, char *arg1);
-extern void func_09AC8EE0(char *o, s32 idx, s32 a2, s32 a3);
+extern s32 func_0886A58C(char *arg0, UnkObj_A *arg1);
+extern void func_09AC8EE0(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
 
 void func_09D26888_em15(Obj *p) {
     s32 idx;
@@ -70,7 +71,7 @@ void func_09D26888_em15(Obj *p) {
 
     switch (B(p, 0x1D5)) {
     case 0:
-        if (func_0886A58C(D_08A62C7C, (char *)p) != 0) {
+        if (func_0886A58C(D_08A62C7C, (UnkObj_A *)p) != 0) {
             idx = D_089CC438->unk6AF10;
             k = D_09CE4808[idx];
             k = (k != 0xFFFF) ? k : idx;
@@ -80,7 +81,7 @@ void func_09D26888_em15(Obj *p) {
                 W(p, 0x208) = 0x45977000;
                 W(p, 0x1F4) = 0x2000;
                 p->b280 = 2;
-                func_09AC8EE0((char *)p, 0xF, 0, 0);
+                func_09AC8EE0((UnkObj_A *)p, 0xF, 0, 0);
                 p->b280 = 2;
                 p->v_88(7, 0, 0);
             } else {

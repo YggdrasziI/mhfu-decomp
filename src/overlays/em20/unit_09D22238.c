@@ -1,6 +1,8 @@
 /* unit_09D22238: module em20 (ULES01213)
  * Bounds (hypothesis): one function, func_09D22238_em20.
  */
+#include "unk_objects.h"
+
 /* func_09D22238_em20 (em20.ovl, ULES01213) */
 typedef int s32;
 typedef signed char s8;
@@ -12,26 +14,26 @@ typedef struct Key {
 } Key;
 
 extern Key *D_09D32070_em20[];
-extern void func_09AC8CF8(char *o, char *ang);
+extern void func_09AC8CF8(UnkObj_A *o, char *ang);
 
-void func_09D22238_em20(char *p, s32 idx) {
+void func_09D22238_em20(UnkObj_A *p, s32 idx) {
     Key *k;
     char *s;
     f32 t;
     f32 v;
     s32 i;
 
-    s = p + 0x790;
+    s = p->unk790;
     k = D_09D32070_em20[idx];
     if (k == 0) {
         return;
     }
-    if (*(s8 *)(p + 0xBE) != 0) {
+    if (p->unkBE != 0) {
         return;
     }
-    t = *(f32 *)(p + 0x90);
+    t = *(f32 *)((char *)p + 0x90);
     if (0.0f == t || 1.0f == t) {
-        *(f32 *)(p + 0x244) = k[0].v;
+        p->unk244 = k[0].v;
     } else {
         i = 1;
         do {
@@ -43,12 +45,12 @@ void func_09D22238_em20(char *p, s32 idx) {
             if (0.0f == v) {
                 break;
             }
-            *(f32 *)(p + 0x244) = (k[i].v - k[i - 1].v) / ((v - k[i - 1].t) / *(f32 *)(p + 0x94));
+            p->unk244 = (k[i].v - k[i - 1].v) / ((v - k[i - 1].t) / p->unk94);
             i = 0;
         } while (i != 0);
     }
     *(s32 *)(s + 0x10) = 0;
-    *(s32 *)(s + 0x14) = *(s32 *)(p + 0x1F4);
+    *(s32 *)(s + 0x14) = p->unk1F4;
     *(s32 *)(s + 0x18) = 0;
     func_09AC8CF8(p, s + 0x10);
 }

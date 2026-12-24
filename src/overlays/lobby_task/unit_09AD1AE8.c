@@ -21,12 +21,12 @@ typedef struct Vec {
 #define S32(o) (*(s32 *)(self + (o)))
 #define F32(o) (*(f32 *)(self + (o)))
 
-extern void func_09ABD108_lobby_task(char *, s32, s32, s32, s32);
-extern void func_09ABD158_lobby_task(char *, s32, s32, s32, s32);
-extern void func_09ABE3A8_lobby_task(char *);
+extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
+extern void func_09ABD158_lobby_task(UnkObj_A *, s32, s32, s32, s32);
+extern void func_09ABE3A8_lobby_task(UnkObj_A *);
 extern char *func_09ADC408_lobby_task(char *, s32);
 extern u8 func_08864348(f32, char *, s32);
-extern void func_08865F24(char *, Vec *, s16);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern void func_09C752D0(f32, Vec *, s32);
 extern void func_088C5E9C(char *, s32, char *, s32, s32, s32, s32);
 extern char *D_09B23A98_lobby_task;
@@ -41,8 +41,8 @@ void func_09AD1AE8_lobby_task(char *self) {
         other = (UnkObj_A *)func_09ADC408_lobby_task(D_09B23A98_lobby_task, 1);
         switch (U8(0x1D5)) {
         case 0:
-            func_09ABE3A8_lobby_task(self);
-            func_09ABD108_lobby_task(self, 0x41A, 1, 0, 0);
+            func_09ABE3A8_lobby_task((UnkObj_A *)self);
+            func_09ABD108_lobby_task((UnkObj_A *)self, 0x41A, 1, 0, 0);
             U8(0x1D5)++;
             break;
         case 1:
@@ -57,7 +57,7 @@ void func_09AD1AE8_lobby_task(char *self) {
         case 3:
         case 6:
             F32(0x204) += 500.0f;
-            func_09ABD158_lobby_task(self, 0x41A, 0, 0xC2, 0);
+            func_09ABD158_lobby_task((UnkObj_A *)self, 0x41A, 0, 0xC2, 0);
             U8(0x1D5)++;
             break;
         case 2:
@@ -69,14 +69,14 @@ void func_09AD1AE8_lobby_task(char *self) {
         other = (UnkObj_A *)func_09ADC408_lobby_task(D_09B23A98_lobby_task, 0);
         switch (U8(0x1D5)) {
         case 0:
-            func_09ABE3A8_lobby_task(self);
+            func_09ABE3A8_lobby_task((UnkObj_A *)self);
             F32(0x204) -= 500.0f;
             U8(0x1D5)++;
             break;
         case 2:
         case 5:
         case 8:
-            func_08865F24(self, &pos, 2);
+            func_08865F24((UnkObj_A *)self, &pos, 2);
             func_09C752D0(D_09B08998_lobby_task, &pos, 13);
             func_088C5E9C(D_09A4F060, 2, self, 3, 8, 0, 0);
             if (U8(0x1D5) == 2 || U8(0x1D5) == 5) {
@@ -86,7 +86,7 @@ void func_09AD1AE8_lobby_task(char *self) {
                 func_088C5E9C(D_09A4F060, 1, self, 0x3C, 8, 0, 0);
             }
             F32(0x204) += 500.0f;
-            func_09ABD158_lobby_task(self, 0x40B, 0, 10, 0);
+            func_09ABD158_lobby_task((UnkObj_A *)self, 0x40B, 0, 10, 0);
             U8(0x1D5)++;
             break;
         case 3:
@@ -100,7 +100,7 @@ void func_09AD1AE8_lobby_task(char *self) {
         case 9:
             if (func_08864348(72.0f, self + 0x80, 0)) {
                 (other->unk1D5)++;
-                func_09ABD108_lobby_task(self, 0x442, 4, 12, 0);
+                func_09ABD108_lobby_task((UnkObj_A *)self, 0x442, 4, 12, 0);
                 U8(0x1D5)++;
             }
             break;

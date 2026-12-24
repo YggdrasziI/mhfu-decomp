@@ -1,6 +1,8 @@
 /* unit_09D341A8: module em54 (ULES01213)
  * Bounds (hypothesis): one function, func_09D341A8_em54.
  */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
@@ -21,7 +23,7 @@ typedef struct {
 } List;
 
 extern char *D_09D19760;
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern Obj *func_09C313B0(char *, u8);
 extern void func_09C56ED8(Obj *);
 
@@ -41,7 +43,7 @@ void func_09D341A8_em54(char *ent, s16 arg1, s16 arg2) {
     if (ent == 0 || *(u8 *)(ent + 0x1E9) != 1 || is_kind(ent) == 0) {
         return;
     }
-    if ((u8)func_08865BAC(ent) != 0) {
+    if ((u8)func_08865BAC((UnkObj_A *)ent) != 0) {
         o = func_09C313B0(D_09D19760, *(u8 *)(ent + 0x1E8));
         if (o != 0) {
             func_09C56ED8(o);

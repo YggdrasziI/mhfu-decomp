@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AD4940_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AD4940_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -32,10 +33,10 @@ typedef struct Entry {
 
 extern Entry D_09BCE8E0_game_task[];
 
-extern u8 func_08865BAC(void *);
-extern Mtx *func_08865F68(char *, s32);
+extern u8 func_08865BAC(UnkObj_A *);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern u8 func_09ACC350_game_task(char *self, u8 a, u8 b);
-extern void func_09AD7F48_game_task(char *, s32);
+extern void func_09AD7F48_game_task(UnkObj_A *, s32);
 extern void func_09C58D68(char *, s32, s32, s32, Vec *, f32);
 
 static inline void mtx_copy(Mtx *dst, Mtx *src) {
@@ -73,7 +74,7 @@ void func_09AD4940_game_task(char *self, u8 mask) {
     u8 *slot;
 
     bit = 1;
-    if ((u8)func_08865BAC(self) == 0) {
+    if ((u8)func_08865BAC((UnkObj_A *)self) == 0) {
         return;
     }
     for (i = 0; i < 8; i++) {
@@ -89,8 +90,8 @@ void func_09AD4940_game_task(char *self, u8 mask) {
                 if (e->f2 != *slot) {
                     continue;
                 }
-                if (e->f4 != -1 && (u8)func_08865BAC(self) == 1) {
-                    mtx_copy(&m, func_08865F68(self, e->f4));
+                if (e->f4 != -1 && (u8)func_08865BAC((UnkObj_A *)self) == 1) {
+                    mtx_copy(&m, func_08865F68((UnkObj_A *)self, e->f4));
                     vec_xform(&m, &e->pos, &out);
                     out.x += m.r[3].x;
                     out.y += m.r[3].y;
@@ -98,7 +99,7 @@ void func_09AD4940_game_task(char *self, u8 mask) {
                     func_09C58D68(self, 0, 10, 0, &out, 1.0f);
                 }
                 if (e->f6 != 0xFFFF) {
-                    func_09AD7F48_game_task(self, e->f6);
+                    func_09AD7F48_game_task((UnkObj_A *)self, e->f6);
                 }
                 if (e->f3 == 1) {
                     self[0x481] = 1;

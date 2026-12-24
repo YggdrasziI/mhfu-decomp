@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B3F668_game_task, and its jump
  * table jtbl_09C0EEF8_game_task (11 words).
  */
+#include "unk_objects.h"
 
 /* func_09B3F668_game_task: dispatches on the byte at +0x299 (0 to 10) to the
  * per-state handlers of the object. */
@@ -10,23 +11,23 @@
 typedef int s32;
 typedef unsigned char u8;
 
-void func_09B3E118_game_task(char *o);
-void func_09B3E440_game_task(char *o);
+void func_09B3E118_game_task(UnkObj_A *o);
+void func_09B3E440_game_task(UnkObj_A *o);
 void func_09B3E608_game_task(char *o);
 void func_09B3E918_game_task(char *o);
 void func_09B3EA78_game_task(char *o);
-void func_09B3EDF8_game_task(char *o, s32 a1);
-void func_09B3F090_game_task(char *o);
+void func_09B3EDF8_game_task(UnkObj_A *o, s32 a1);
+void func_09B3F090_game_task(UnkObj_A *o);
 void func_09B3F160_game_task(char *o);
 void func_09B3F578_game_task(char *o);
 
 void func_09B3F668_game_task(char *o) {
     switch (*(u8 *)(o + 0x299)) {
     case 0:
-        func_09B3E118_game_task(o);
+        func_09B3E118_game_task((UnkObj_A *)o);
         break;
     case 1:
-        func_09B3E440_game_task(o);
+        func_09B3E440_game_task((UnkObj_A *)o);
         break;
     case 2:
         func_09B3E608_game_task(o);
@@ -38,16 +39,16 @@ void func_09B3F668_game_task(char *o) {
         func_09B3EA78_game_task(o);
         break;
     case 5:
-        func_09B3EDF8_game_task(o, 0);
+        func_09B3EDF8_game_task((UnkObj_A *)o, 0);
         break;
     case 6:
-        func_09B3EDF8_game_task(o, 1);
+        func_09B3EDF8_game_task((UnkObj_A *)o, 1);
         break;
     case 7:
-        func_09B3EDF8_game_task(o, 2);
+        func_09B3EDF8_game_task((UnkObj_A *)o, 2);
         break;
     case 8:
-        func_09B3F090_game_task(o);
+        func_09B3F090_game_task((UnkObj_A *)o);
         break;
     case 9:
         func_09B3F160_game_task(o);

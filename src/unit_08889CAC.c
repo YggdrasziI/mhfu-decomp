@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 
 /* func_08889CAC: VFPU asm blocks (notes/COMPILER.md, "VFPU in asm blocks"). */
 
@@ -31,7 +32,7 @@ extern s32 func_088D27CC(char *);
 extern s32 func_08830F74(char *);
 extern s32 func_09A8B8F8(char *);
 extern s32 func_09A8B998(char *);
-extern s32 func_08865F68(char *arg0, s32 arg1);
+extern s32 func_08865F68(UnkObj_A *arg0, s32 arg1);
 extern void func_0888D958(char *, char *, s32, s32, char *);
 extern s32 func_08897BD8(char *, f32 *, Vec *);
 
@@ -164,12 +165,12 @@ void func_08889CAC(char *arg0) {
     case 0:
         if ((u8)func_09A8B8F8(p) == 0) {
             copy_q(p + 0x200, s + 0x40);
-            copy_m((char *)func_08865F68(p, 0xE), s);
+            copy_m((char *)func_08865F68((UnkObj_A *)p, 0xE), s);
             *(f32 *)(s + 0x34) += 20.0f;
         } else {
             copy_q(p + 0x200, s + 0x40);
             r = (char *)func_09A8B998(p);
-            mul_m((char *)func_08865F68(p, 0), r, s);
+            mul_m((char *)func_08865F68((UnkObj_A *)p, 0), r, s);
             *(f32 *)(s + 0x34) += 20.0f;
         }
         *(f32 *)(arg0 + 0x88) = *(f32 *)(s + 0x5C);

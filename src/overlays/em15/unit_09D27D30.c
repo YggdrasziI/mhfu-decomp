@@ -22,7 +22,7 @@ extern s32 func_09ACBBA8(UnkObj_A *p, s32 n, s32 a, s32 b);
 void func_09D27D30_em15(UnkObj_A *p) {
     char *s = p->unk790;
 
-    if (p->unk324 != *(s16 *)((char *)p + 0x792)) {
+    if (p->unk324 != *(s16 *)&p->unk790[2]) {
         *(s16 *)(s + 0x2) = p->unk324;
     }
     if ((u8)func_08865BAC(p) == 1) {

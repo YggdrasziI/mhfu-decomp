@@ -1,6 +1,7 @@
 /* unit_09BA4050: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BA4050_game_task.
  */
+#include "unk_objects.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -50,11 +51,11 @@ struct VObj {
 
 extern "C" {
 
-extern s32 func_08865C88(char *, s32);
+extern s32 func_08865C88(UnkObj_A *, s32);
 extern void func_09BA3FC0_game_task(char *, s32);
 
 void func_09BA4050_game_task(char *p) {
-    s32 f = (func_08865C88(p, 0x2001600) & 0x2000600) != 0;
+    s32 f = (func_08865C88((UnkObj_A *)p, 0x2001600) & 0x2000600) != 0;
 
     if ((U8(p, 0x67C) == 0 || (U8(p, 0x67C) < U8(p, 0x67D) && U8(p, 0x67C) < S16(p, 0x646))) &&
         S16(p, 0x646) > 0) {

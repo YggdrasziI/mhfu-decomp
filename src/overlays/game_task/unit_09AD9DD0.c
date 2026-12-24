@@ -2,12 +2,13 @@
  *
  * Bounds (hypothesis): one function, func_09AD9DD0_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AD9DD0_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
 
-extern void func_09AD9CD8_game_task(s32 a0, s32 a1, s32 a2);
+extern void func_09AD9CD8_game_task(UnkObj_A *a0, s32 a1, s32 a2);
 
-void func_09AD9DD0_game_task(s32 a0, s32 a1) {
+void func_09AD9DD0_game_task(UnkObj_A *a0, s32 a1) {
     func_09AD9CD8_game_task(a0, a1, 0);
 }

@@ -1,6 +1,7 @@
 /* unit_09ABE260: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ABE260_lobby_task.
  */
+#include "unk_objects.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -15,13 +16,13 @@ extern s32 D_08A62D8C;
 extern u8 func_08864348(char *, s32, f32);
 extern void func_08885494(s32, s32, s32, s32, s32);
 extern void func_09ABE400_lobby_task(char *);
-extern s32 func_08866284(char *);
+extern s32 func_08866284(UnkObj_A *);
 extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
 
-void func_09ABE260_lobby_task(char *self, s32 bank, s32 id, f32 frame) {
+void func_09ABE260_lobby_task(char *self, UnkObj_A *bank, s32 id, f32 frame) {
     if (func_08864348(self + 0x80, 0, frame)) {
         func_09ABE400_lobby_task(self);
-        func_08885494(D_08A62D8C, bank, func_08866284(self), 0x20, 0);
-        func_08883B54(D_08A62D8C, bank, id, 0, func_08866284(self), 0x20, self + 0x200, 2, *(s32 *)(self + 0x40C), 0, 0);
+        func_08885494(D_08A62D8C, (s32)bank, func_08866284((UnkObj_A *)self), 0x20, 0);
+        func_08883B54(D_08A62D8C, (s32)bank, id, 0, func_08866284((UnkObj_A *)self), 0x20, self + 0x200, 2, *(s32 *)(self + 0x40C), 0, 0);
     }
 }

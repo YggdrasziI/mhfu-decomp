@@ -1,6 +1,7 @@
 /* unit_09B99608: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B99608_game_task.
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -20,16 +21,16 @@ extern char *D_089CBBE4;
 extern char *D_08A62D8C;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern s8 D_089AA1C8[];
-extern s32 func_08866284(char *);
-extern s32 func_09ACB3E0_game_task(char *, s32, s32, s32, s32, Vec *, s32);
+extern s32 func_08866284(UnkObj_A *);
+extern s32 func_09ACB3E0_game_task(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 extern void func_09C9BD10(Vec *, s32, s32, f32, s32);
 extern void func_09AB0668_game_task(char *, Vec *);
 extern void func_08812F18(char *, s32, Vec *);
 extern void func_09B64140_game_task(Unk09C18FD0 *, char *, Vec *, s32);
-extern void func_09B63C58_game_task(Unk09C18FD0 *, char *, Vec *, s32);
+extern void func_09B63C58_game_task(Unk09C18FD0 *, UnkObj_A *, Vec *, s32);
 extern f32 func_088575C0(Unk089CC438 *, Vec *, Vec *);
 extern void func_08884C9C(char *, f32);
-extern u8 func_08865BAC(char *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern s32 func_09B67BE8_game_task(Unk09C18FD0_502C *);
 extern s32 func_08883B54(char *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 extern void func_09C752D0(Vec *, s32, f32);
@@ -40,7 +41,7 @@ static inline u8 same_id(char *g, u16 id) {
     return id == *(u16 *)(g + 0x6AF0E);
 }
 
-#define EFFECT(n, v, k) func_09ACB3E0_game_task(p, n, D_089AA1C8[*(u8 *)(p + 0x1E8)], func_08866284(p), 0, v, k)
+#define EFFECT(n, v, k) func_09ACB3E0_game_task((UnkObj_A *)p, n, D_089AA1C8[*(u8 *)(p + 0x1E8)], func_08866284((UnkObj_A *)p), 0, v, k)
 #define OWNER (*(char **)(o + 0x10))
 #define ID (*(u16 *)(o + 0x94))
 #define POS ((Vec *)(o + 0x40))
@@ -61,7 +62,7 @@ void func_09B99608_game_task(char *o, s32 mode, Vec *v)
         case 3:
             func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, (Vec *)(o + 0xA0), POS));
         case 8:
-            if ((u8)func_08865BAC(p) == 1) {
+            if ((u8)func_08865BAC((UnkObj_A *)p) == 1) {
                 EFFECT(0x39, POS, 0x11);
             }
             func_08883B54(D_08A62D8C, 1, 0x4F, 0, func_09B67BE8_game_task((Unk09C18FD0_502C *)o), 0, POS, 0x11, 0, 0, 0);
@@ -83,7 +84,7 @@ void func_09B99608_game_task(char *o, s32 mode, Vec *v)
             default:
                 EFFECT(0x3B, POS, 3);
                 func_09C9BD10(v, ID, 0x20, 1.0f, *(u8 *)(OWNER + 0x1E8));
-                func_09B63C58_game_task(D_09C18FD0_game_task, OWNER, v, 7);
+                func_09B63C58_game_task(D_09C18FD0_game_task, (UnkObj_A *)OWNER, v, 7);
                 switch ((s16)mode) {
                 case 0:
                     func_09C9BD10(v, ID, 0x21, 1.0f, *(u8 *)(OWNER + 0x1E8));
@@ -95,7 +96,7 @@ void func_09B99608_game_task(char *o, s32 mode, Vec *v)
             case 1:
                 EFFECT(0x3E, POS, 3);
                 func_09C8AAF8(v, 0x1D, 0, 1.2f);
-                func_09B63C58_game_task(D_09C18FD0_game_task, OWNER, v, 0xE);
+                func_09B63C58_game_task(D_09C18FD0_game_task, (UnkObj_A *)OWNER, v, 0xE);
                 break;
             }
             break;

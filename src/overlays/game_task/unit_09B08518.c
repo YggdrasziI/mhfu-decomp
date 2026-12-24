@@ -14,7 +14,7 @@ typedef float f32;
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 
 void func_09B08518_game_task(UnkObj_A *o, s32 arg1) {
-    *(s32 *)((char *)o + 0x4B0) = 0x3F99999A;
+    *(s32 *)&o->unk4B0 = 0x3F99999A;
     o->unk4B4 = 5;
     o->unk2BA = 5;
     switch (o->unk1D5) {

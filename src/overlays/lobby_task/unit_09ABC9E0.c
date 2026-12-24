@@ -1,6 +1,8 @@
 /* unit_09ABC9E0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ABC9E0_lobby_task.
  */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
@@ -24,7 +26,7 @@ typedef struct Place {
 extern char *D_09A4F060;
 extern Place *D_09B0AD68_lobby_task[];
 extern u16 func_088C722C(char *, s32, u16);
-extern void func_09ABCB48_lobby_task(char *);
+extern void func_09ABCB48_lobby_task(UnkObj_A *);
 extern void func_09ABC580_lobby_task(char *);
 
 void func_09ABC9E0_lobby_task(char *self) {
@@ -47,7 +49,7 @@ void func_09ABC9E0_lobby_task(char *self) {
         *(f32 *)(self + 0x22C) = 0.0f;
         *(s32 *)(self + 0x4E4) = e->x10;
         *(f32 **)(self + 0x4E0) = e->pos;
-        func_09ABCB48_lobby_task(self);
+        func_09ABCB48_lobby_task((UnkObj_A *)self);
         if (*(f32 **)(self + 0x4E0) != 0) {
             *(f32 *)(self + 0x200) = (*(f32 **)(self + 0x4E0))[0];
             *(f32 *)(self + 0x204) = (*(f32 **)(self + 0x4E0))[1];

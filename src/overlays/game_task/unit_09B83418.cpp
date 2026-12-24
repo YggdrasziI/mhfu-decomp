@@ -4,6 +4,7 @@
  * members, 12 bytes each, 8-aligned: 0x09C03058 {0, 0x10, 0} (v10) and
  * 0x09C03068 {0, 0x24, 0} (v24).
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -91,7 +92,7 @@ extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8)
 extern Node *func_09B66C68_game_task(Unk09C18FD0 *);
 extern void func_09B671B8_game_task(Obj *);
 extern void func_09B672F8_game_task(Obj *);
-extern void func_09B674C0_game_task(Obj *, char *, s32, char *);
+extern void func_09B674C0_game_task(Obj *, UnkObj_A *, s32, char *);
 extern s32 func_09B67638_game_task(Obj *, s32);
 extern s32 func_09B67BE8_game_task(Obj *);
 extern void func_09B837B0_game_task(Obj *);
@@ -139,7 +140,7 @@ void func_09B83418_game_task(Obj *o) {
     o->w68 = 0;
     o->w70 = 0;
     if (D_09C02F88_game_task[o->kind] != -1) {
-        func_09B674C0_game_task(o, o->owner, D_09C02F88_game_task[o->kind], D_09C02F80_game_task);
+        func_09B674C0_game_task(o, (UnkObj_A *)o->owner, D_09C02F88_game_task[o->kind], D_09C02F80_game_task);
     }
     switch (o->kind) {
     case 0:

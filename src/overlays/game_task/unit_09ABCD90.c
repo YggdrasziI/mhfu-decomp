@@ -1,9 +1,11 @@
 /* func_09ABCD90_game_task (game_task.ovl, ULES01213) */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern u8 func_09ABE788_game_task(char *self, u16 id);
+extern u8 func_09ABE788_game_task(UnkObj_A *self, u16 id);
 extern u8 *func_09AB7628_game_task(char *self, u8 *p, s32 a2, s32 a3);
 extern u8 *func_09AB7758_game_task(char *self, u8 *p);
 extern u8 *func_09AB8938_game_task(char *self, u8 *p, s32 a2);
@@ -18,7 +20,7 @@ u8 *func_09ABCD90_game_task(char *self, u8 *p) {
         if (*(u16 *)(self + 0x29A) == id || id == 0xFFFF) {
             goto clear;
         }
-        switch (func_09ABE788_game_task(self, id) == 1) {
+        switch (func_09ABE788_game_task((UnkObj_A *)self, id) == 1) {
         case 1:
             break;
         case 2:

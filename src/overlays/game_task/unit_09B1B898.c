@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B1B898_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B1B898_game_task (game_task.ovl, ULES01213) */
 
@@ -12,7 +13,7 @@ extern void func_09B1A450_game_task(void *self);
 extern void func_09B1A760_game_task(void *self);
 extern void func_09B1AA78_game_task(void *self);
 extern void func_09B1AD90_game_task(void *self);
-extern void func_09B1B0A8_game_task(void *self);
+extern void func_09B1B0A8_game_task(UnkObj_A *self);
 
 void func_09B1B898_game_task(u8 *self)
 {
@@ -32,7 +33,7 @@ void func_09B1B898_game_task(u8 *self)
         func_09B1AD90_game_task(self);
         break;
     case 4:
-        func_09B1B0A8_game_task(self);
+        func_09B1B0A8_game_task((UnkObj_A *)self);
         break;
     }
 }

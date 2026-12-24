@@ -1,8 +1,10 @@
 /* func_09AE9028_game_task: unit bounds are a hypothesis. */
+#include "unk_objects.h"
+
 typedef unsigned char u8;
 typedef signed short s16;
 
-extern void func_08865E40(char *);
+extern void func_08865E40(UnkObj_A *);
 
 void func_09AE9028_game_task(char *p, u8 mode) {
     char *q;
@@ -33,5 +35,5 @@ void func_09AE9028_game_task(char *p, u8 mode) {
         *(s16 *)(q + 0x4C) = 0x26;
         break;
     }
-    func_08865E40(p);
+    func_08865E40((UnkObj_A *)p);
 }

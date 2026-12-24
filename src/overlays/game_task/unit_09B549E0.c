@@ -86,13 +86,13 @@ void func_09B549E0_game_task(UnkObj_A *o, s16 kind) {
             *(u16 *)(s + 0x50) = 0x6AAB;
             break;
         }
-        *(s32 *)((char *)o + 0x464) = func_09AC8AF0_game_task(o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
+        *(s32 *)&o->pad462[2] = func_09AC8AF0_game_task(o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
         break;
     case 1:
         if (!func_08864408(50.0f, o->unk80, 0)) {
             step = (u32)((f32)(u32)*(u16 *)(s + 0x50) / 25.0f * o->unk4B0);
-            *(s32 *)((char *)o + 0x464) = *(u16 *)((char *)o + 0x464);
-            diff = (u16)(*(s32 *)((char *)o + 0x464) - o->unk1F4);
+            *(s32 *)&o->pad462[2] = *(u16 *)&o->pad462[2];
+            diff = (u16)(*(s32 *)&o->pad462[2] - o->unk1F4);
             if (diff >= 0x8000) {
                 abs = (u16)-diff;
             } else {
@@ -129,7 +129,7 @@ void func_09B549E0_game_task(UnkObj_A *o, s16 kind) {
         break;
     case 2:
         if (func_08864348(60.0f, o->unk80, 0)) {
-            if ((s32)((*(u32 *)((char *)o + 0x638) & 0x20) != 0) == 0) {
+            if ((s32)((o->unk638 & 0x20) != 0) == 0) {
                 *(u8 *)(s + 0x52) = 0;
             }
         }

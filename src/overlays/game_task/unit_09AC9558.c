@@ -1,4 +1,6 @@
 /* func_09AC9558_game_task (game_task.ovl); unit bounds are a hypothesis. */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef signed char s8;
 typedef unsigned char u8;
@@ -13,12 +15,12 @@ typedef struct E { char pad[0x16]; u16 n; char pad2[8]; } E;
 extern E *D_09A4F060;
 extern char *D_08A62C7C;
 
-extern void func_09AC9608_game_task(char *p);
-extern void func_08865F24(char *, Vec *, short);
+extern void func_09AC9608_game_task(UnkObj_A *p);
+extern void func_08865F24(UnkObj_A *, Vec *, short);
 void func_0886CE4C(char *, s32, char *);
 
-s32 func_09AC9558_game_task(char *p) {
-    s8 idx = *(s8 *)(p + 0x510);
+s32 func_09AC9558_game_task(UnkObj_A *p) {
+    s8 idx = p->unk510;
     Vec v;
 
     if (idx != -1) {
@@ -26,14 +28,14 @@ s32 func_09AC9558_game_task(char *p) {
             func_09AC9608_game_task(p);
             return -1;
         }
-        if (*(u8 *)(p + 0x502) != 0) {
-            func_08865F24(p, &v, *(u8 *)(p + 0x502));
-            v.y = *(f32 *)(p + 0x2CC);
-            func_0886CE4C(D_08A62C7C, *(s8 *)(p + 0x510), (char *)&v);
+        if (*(u8 *)&p->unk502 != 0) {
+            func_08865F24(p, &v, *(u8 *)&p->unk502);
+            v.y = p->unk2CC;
+            func_0886CE4C(D_08A62C7C, p->unk510, (char *)&v);
         } else {
-            func_0886CE4C(D_08A62C7C, *(s8 *)(p + 0x510), p + 0x200);
+            func_0886CE4C(D_08A62C7C, p->unk510, (char *)p + 0x200);
         }
-        return D_09A4F060[*(s8 *)(p + 0x510)].n;
+        return D_09A4F060[p->unk510].n;
     }
     return -1;
 }

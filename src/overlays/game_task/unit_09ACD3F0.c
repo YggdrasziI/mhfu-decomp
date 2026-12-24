@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09ACD3F0_game_task.
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned short u16;
@@ -15,9 +15,9 @@ extern Unk089CC438 *D_089CC438;
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern void func_09C60CA0(char *, s32, s32, s32, s32, float);
 
-void func_09ACD3F0_game_task(char *p, s32 a1) {
+void func_09ACD3F0_game_task(UnkObj_A *p, s32 a1) {
     if ((D_089CC438->unk1C & 0x1F) == 0) {
-        func_09C60CA0(p, 5, 0, (u8)a1, 0,
-                      *(float *)(p + 0x220) * D_09BB89B0_game_task[*(u8 *)(p + 0x1E8)].unk40[3]);
+        func_09C60CA0((char *)p, 5, 0, (u8)a1, 0,
+                      p->unk220 * D_09BB89B0_game_task[p->unk1E8].unk40[3]);
     }
 }

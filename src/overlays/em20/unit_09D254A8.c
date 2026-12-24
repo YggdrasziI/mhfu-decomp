@@ -1,3 +1,4 @@
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 typedef int s32;
@@ -14,13 +15,13 @@ extern char *D_089CBBEC;
 extern u16 D_09D32600_em20[];
 
 extern s32 func_0886A30C(char *, s32);
-extern u8 func_088D6A1C(char *, u8);
+extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern char *func_08856884(Unk089CC438 *, s32);
 extern char *func_0885C580(char *, s32);
-extern s16 func_088D72A4(char *, u16, s16, u8);
+extern s16 func_088D72A4(UnkObj_A *, u16, s16, u8);
 extern u8 func_08830728(char *, s8, s16, s16);
 
-void func_09D254A8_em20(char *o, char *p) {
+void func_09D254A8_em20(UnkObj_A *o, char *p) {
     s32 buf[24];
     s32 i;
     s32 n;
@@ -33,7 +34,7 @@ void func_09D254A8_em20(char *o, char *p) {
     if (func_0886A30C(D_08A62C7C, 1) != 0) {
         return;
     }
-    if ((u8)func_088D6A1C(p, 0x5C) == 1 || (u8)func_088D6A1C(p, 0xD6) == 1) {
+    if ((u8)func_088D6A1C((UnkObj_A *)p, 0x5C) == 1 || (u8)func_088D6A1C((UnkObj_A *)p, 0xD6) == 1) {
         return;
     }
     n = 0;
@@ -59,8 +60,8 @@ void func_09D254A8_em20(char *o, char *p) {
             return;
         }
     }
-    id = *(s16 *)func_08856884(D_089CC438, buf[*(u16 *)(o + 0x322) % n]);
-    func_088D72A4(p, id, -1, 0);
+    id = *(s16 *)func_08856884(D_089CC438, buf[o->unk322 % n]);
+    func_088D72A4((UnkObj_A *)p, id, -1, 0);
     if (*(u16 *)(p + 0x1E6) == D_089CC438->unk28) {
         func_08830728(D_089CBBEC, 1, 6, id);
     }

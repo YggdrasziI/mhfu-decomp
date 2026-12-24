@@ -36,7 +36,7 @@ typedef struct Obj {
 } Obj;
 
 extern char *D_09D19760_game_sub;
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern Obj *func_09C2DA20_game_sub(char *, u8);
 extern void func_09C56ED8_game_sub(char *);
 
@@ -45,7 +45,7 @@ void func_09C5BAB8_game_sub(UnkObj_A *owner, u8 kind, f32 f, s32 n, s16 h) {
     char *w;
     f32 d;
 
-    if (owner != 0 && (func_08865BAC((char *)owner) & 0xFF)) {
+    if (owner != 0 && (func_08865BAC(owner) & 0xFF)) {
         o = func_09C2DA20_game_sub(D_09D19760_game_sub, owner->unk1E8);
         if (o != 0) {
             func_09C56ED8_game_sub((char *)o);

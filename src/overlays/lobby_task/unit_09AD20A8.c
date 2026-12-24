@@ -1,6 +1,7 @@
 /* unit_09AD20A8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AD20A8_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -29,9 +30,9 @@ extern void func_09C75620(f32, char *, s32, Vec *);
 extern void func_09AD2280_lobby_task(char *);
 extern void func_09AD2308_lobby_task(char *);
 extern void func_09AD23F8_lobby_task(char *);
-extern void func_09AD2538_lobby_task(char *);
-extern void func_09AD2640_lobby_task(char *);
-extern void func_09AD27A0_lobby_task(char *);
+extern void func_09AD2538_lobby_task(UnkObj_A *);
+extern void func_09AD2640_lobby_task(UnkObj_A *);
+extern void func_09AD27A0_lobby_task(UnkObj_A *);
 
 extern char *D_09CFB898;
 extern Unk089CC438 *D_089CC438;
@@ -65,13 +66,13 @@ void func_09AD20A8_lobby_task(char *self) {
             func_09AD2308_lobby_task(self);
             break;
         case 3:
-            func_09AD2538_lobby_task(self);
+            func_09AD2538_lobby_task((UnkObj_A *)self);
             break;
         case 4:
-            func_09AD2640_lobby_task(self);
+            func_09AD2640_lobby_task((UnkObj_A *)self);
             break;
         }
     } else {
-        func_09AD27A0_lobby_task(self);
+        func_09AD27A0_lobby_task((UnkObj_A *)self);
     }
 }

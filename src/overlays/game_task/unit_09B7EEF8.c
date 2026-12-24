@@ -1,6 +1,7 @@
 /* unit_09B7EEF8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B7EEF8_game_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* Next shot of a burst: places the object around its owner (random ring for
@@ -35,8 +36,8 @@ extern f32 func_09C3FB70(char *, Vec *, Vec *);
 extern void func_09C5B9C8(Vec *, s32, s32, f32);
 
 extern s8 D_089AA1C8[];
-extern s32 func_08866284(char *);
-extern s32 func_09ACB3E0_game_task(char *, s32, s32, s32, s32, Vec *, s32);
+extern s32 func_08866284(UnkObj_A *);
+extern s32 func_09ACB3E0_game_task(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 
 static inline s32 is_own(char *self) {
     Unk089CC438 *g = D_089CC438;
@@ -44,7 +45,7 @@ static inline s32 is_own(char *self) {
 }
 
 static inline void play(char *o, s32 id, s32 a4, Vec *pos, s32 a6) {
-    func_09ACB3E0_game_task(o, id, D_089AA1C8[*(u8 *)(o + 0x1E8)], func_08866284(o), a4, pos, a6);
+    func_09ACB3E0_game_task((UnkObj_A *)o, id, D_089AA1C8[*(u8 *)(o + 0x1E8)], func_08866284((UnkObj_A *)o), a4, pos, a6);
 }
 
 static inline void vec_copy(Vec *src, Vec *dst) {

@@ -31,13 +31,13 @@ void func_09B9C0B0_game_task(Unk09C18FD0_502C *p, UnkObj_A *o, s32 kind) {
     p->unk90[0] = o->unk1F0;
     p->unk90[1] = o->unk1F4;
     p->unk90[2] = o->unk1F8;
-    p->unk90[3] = *(s32 *)((char *)o + 0x1FC);
+    p->unk90[3] = o->unk1FC;
     p->unk40[0] = o->unk200;
     p->unk40[1] = o->unk204;
     p->unk40[2] = o->unk208;
-    p->unk40[3] = *(f32 *)((char *)o + 0x20C);
-    *(u8 *)((char *)o + 0x33D) = 0;
-    *(u8 *)((char *)o + 0x3F8) = 0;
+    p->unk40[3] = o->unk20C;
+    o->unk33D = 0;
+    o->unk3F8 = 0;
     g = D_09C18FD0_game_task;
     n = g->unk502C;
     if (n == 0) {

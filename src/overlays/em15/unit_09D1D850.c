@@ -73,7 +73,7 @@ void func_09D1D850_em15(UnkObj_A *p, s32 a1, u8 a2) {
         func_09ACC480(p);
         break;
     case 0x21:
-        *(u8 *)((char *)p + 0x5F2) = 0;
+        p->unk5F2 = 0;
         break;
     case 0x22:
         func_09ACC930(p);

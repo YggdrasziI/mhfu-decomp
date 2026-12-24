@@ -4,6 +4,7 @@
  * (VFPU code in asm blocks). Names and structures are hypotheses read from
  * the code.
  */
+#include "unk_objects.h"
 
 typedef unsigned char u8;
 typedef int s32;
@@ -25,7 +26,7 @@ typedef struct Obj {
     u8 node;
 } Obj;
 
-extern Mtx *func_08865F68(void *, s32);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 
 static inline void vec_xform(Vec *src, Mtx *m, Vec *dst) {
     asm {
@@ -52,7 +53,7 @@ void func_09C62EB8_game_sub(Obj *o) {
     Vec v;
     Mtx *m;
 
-    m = func_08865F68(o->owner, o->node);
+    m = func_08865F68((UnkObj_A *)o->owner, o->node);
     v.x = 45.0f;
     v.y = 10.0f;
     v.z = 32.0f;

@@ -1,6 +1,7 @@
 /* unit_09B6E730: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B6E730_game_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -79,7 +80,7 @@ extern void func_09B72178_game_task(char *, Rec *, f32);
 extern void func_09C859A8(Vec *, s32 *, Vec *, s32, s32);
 extern void func_09C6BA08(char *, s32, s32);
 extern char *func_088DCEBC(s32, s32);
-extern Mtx *func_08865F68(char *, s32);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -268,7 +269,7 @@ void func_09B6E730_game_task(char *o) {
             return;
         }
         *(s16 *)(o + 0xC4) = **(s16 **)(o + 0x70);
-        m = func_08865F68(*(char **)(o + 0x68), *(s16 *)(o + 0xC4));
+        m = func_08865F68((UnkObj_A *)*(char **)(o + 0x68), *(s16 *)(o + 0xC4));
         t.x = m->r[3].x;
         t.y = m->r[3].y;
         t.z = m->r[3].z;

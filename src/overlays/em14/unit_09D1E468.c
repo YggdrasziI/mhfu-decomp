@@ -112,8 +112,8 @@ void func_09D1E468_em14(UnkObj_A *p, s32 a1, s32 a2, u8 a3) {
     case 7:
         if ((u16)a2 == 0x10) {
             p->unk4B6 = 2;
-            *(u8 *)((char *)p + 0x575) = 2;
-            *(u8 *)((char *)p + 0x276) = 2;
+            p->unk575 = 2;
+            p->unk276 = 2;
             p->unk280 = 4;
             switch (quest_id()) {
             case 9:
@@ -166,7 +166,7 @@ void func_09D1E468_em14(UnkObj_A *p, s32 a1, s32 a2, u8 a3) {
                 break;
             }
             if (func_08865BAC(p)) {
-                p->unk204 = func_09C3DA00(D_09D1A060, (char *)&p->unk200) - *(f32 *)((char *)p + 0x2A8);
+                p->unk204 = func_09C3DA00(D_09D1A060, (char *)&p->unk200) - p->unk2A8;
             }
         }
         p->unk4B0 = 1.0f;

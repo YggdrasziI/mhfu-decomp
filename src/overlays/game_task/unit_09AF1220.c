@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AF1220_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AF1220_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
@@ -20,8 +21,8 @@ extern u16 D_09BD6048_game_task[];
 #define CNT(b, i) (((s8 *)((b) + 0x76))[i])
 #define ST(b, i) (((u8 (*)[2])((b) + 0x57))[i][0])
 
-void func_09AF1220_game_task(char *self, s32 i) {
-    char *b = self + 0x790;
+void func_09AF1220_game_task(UnkObj_A *self, s32 i) {
+    char *b = self->unk790;
     u8 *st = &ST(b, i);
 
     switch (*st) {

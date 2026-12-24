@@ -1,6 +1,7 @@
 /* unit_09BB0568: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BB0568_game_task.
  */
+#include "unk_objects.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -9,20 +10,20 @@ typedef int s32;
 typedef float f32;
 
 extern s32 func_09A8AF58_game_task(char *);
-extern s32 func_09A8B000_game_task(char *);
-extern void func_09A8BB90_game_task(char *);
-extern void func_09A67778_game_task(char *, u16, s32, s32);
+extern s32 func_09A8B000_game_task(UnkObj_A *);
+extern void func_09A8BB90_game_task(UnkObj_A *);
+extern void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
 
-void func_09BB0568_game_task(char *o, s32 mode) {
+void func_09BB0568_game_task(UnkObj_A *o, s32 mode) {
     s32 k;
 
-    if ((u8)func_09A8AF58_game_task(o) == 0) {
+    if ((u8)func_09A8AF58_game_task((char *)o) == 0) {
         return;
     }
     func_09A8B000_game_task(o);
-    *(s32 *)(o + 0x111C) &= ~0x800;
+    *(s32 *)((char *)o + 0x111C) &= ~0x800;
     func_09A8BB90_game_task(o);
-    k = *(s32 *)(o + 0x1120);
+    k = *(s32 *)((char *)o + 0x1120);
     if (k == 0) {
     } else if (k == 1) {
         switch (mode) {

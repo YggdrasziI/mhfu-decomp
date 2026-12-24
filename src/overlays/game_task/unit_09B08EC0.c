@@ -76,7 +76,7 @@ void func_09B08EC0_game_task(UnkObj_A *o, char *w) {
             }
             if (o->unk248 < 10.0f) {
                 o->unk248 = 10.0f;
-                *(s32 *)((char *)o + 0x258) = 0;
+                *(s32 *)&o->unk258 = 0;
             }
         }
         if (o->unk637 != 0 && o->unk280 == 2) {

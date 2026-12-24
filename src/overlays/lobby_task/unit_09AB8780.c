@@ -5,6 +5,7 @@
  * Owns the jump table at 0x09B0F4C0 (9 words). Names are hypotheses read from
  * the code.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -72,8 +73,8 @@ extern void func_088629DC(char *, u16, u8, u8, u8);
 extern void func_0886171C(char *, s32, char *, s32);
 extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);
-extern void func_08865F24(char *, Vec *, s16);
-extern Mtx *func_08865F68(char *, s32);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern s32 func_08897BD8(Vec *, Vec *, Vec *);
 extern void func_088C5B74(char *, s32, Obj *, s16, Vec *, Mtx *);
 extern s32 func_09C1F5D8(void);
@@ -480,8 +481,8 @@ void func_09AB8780_lobby_task(Obj *o) {
                         rz = 0.0f;
                         k = 1.0f;
                         rx = 0;
-                        func_08865F24((char *)o, &a, 6);
-                        func_08865F24((char *)o, &b, 9);
+                        func_08865F24((UnkObj_A *)o, &a, 6);
+                        func_08865F24((UnkObj_A *)o, &b, 9);
                         vec_add3(&a, &b, &b);
                         vec_scale(&a, &b, 0.5f);
                         b = a;
@@ -630,7 +631,7 @@ void func_09AB8780_lobby_task(Obj *o) {
             pos.x = 0.0f;
             pos.y = 0.0f;
             pos.z = 10.0f;
-            mtx_copy(&m2, (char *)func_08865F68((char *)o, 6));
+            mtx_copy(&m2, (char *)func_08865F68((UnkObj_A *)o, 6));
             vec_xform(&m2, &pos, &pos);
             pos.x = pos.x + m2.m[12];
             pos.y = pos.y + m2.m[13];
@@ -690,7 +691,7 @@ void func_09AB8780_lobby_task(Obj *o) {
                 if (func_08864408(71.0f, o->anim, 0)) {
                     if (o->h4F6 == 0) {
                         vec_set(&pos, -8.0f, 21.0f, -16.0f, 0.0f);
-                        j = func_08865F68((char *)o, (u8)bone);
+                        j = func_08865F68((UnkObj_A *)o, (u8)bone);
                         at.x = j->m[12];
                         at.y = j->m[13];
                         at.z = j->m[14];
@@ -715,7 +716,7 @@ void func_09AB8780_lobby_task(Obj *o) {
                 if (func_08864408(75.0f, o->anim, 0)) {
                     if (o->h4F6 == 0) {
                         vec_set(&pos, -7.0f, 13.0f, -12.0f, 0.0f);
-                        j = func_08865F68((char *)o, (u8)bone);
+                        j = func_08865F68((UnkObj_A *)o, (u8)bone);
                         at.x = j->m[12];
                         at.y = j->m[13];
                         at.z = j->m[14];
@@ -740,7 +741,7 @@ void func_09AB8780_lobby_task(Obj *o) {
                 if (func_08864408(76.0f, o->anim, 0)) {
                     if (o->h4F6 == 0) {
                         vec_set(&pos, -17.0f, 21.0f, 2.0f, 0.0f);
-                        j = func_08865F68((char *)o, (u8)bone);
+                        j = func_08865F68((UnkObj_A *)o, (u8)bone);
                         at.x = j->m[12];
                         at.y = j->m[13];
                         at.z = j->m[14];

@@ -2,12 +2,14 @@
  * Bounds (hypothesis): one function, func_09D1AC30_em33.
  * Same code as func_09B1F9B0_game_task (src/overlays/game_task/unit_09B1F9B0.c) with other symbols and constants.
  */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern void func_09AC5228(char *, s32, s32, s32);
-extern void func_09D1E330_em33(char *);
+extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
+extern void func_09D1E330_em33(UnkObj_A *);
 
 /* func_09D1AC30_em33 (em33.ovl, ULES01213): two-state step on
  * the byte at 0x1D5: set-up with func_09AC5228 (0x45), then a
@@ -19,13 +21,13 @@ void func_09D1AC30_em33(char *o)
     switch (*(u8 *)(o + 0x1D5)) {
     case 0:
         *(u8 *)(o + 0x1D5) += 1;
-        func_09AC5228(o, 0x45, 0, 0);
+        func_09AC5228((UnkObj_A *)o, 0x45, 0, 0);
         break;
     case 1:
         if ((s32)((*(u16 *)(o + 0xBC) & 1) != 0) == 0) {
             *(u8 *)(o + 0x523) = 0;
             *(u8 *)(o + 0x1D5) += 1;
-            func_09D1E330_em33(o);
+            func_09D1E330_em33((UnkObj_A *)o);
         }
         break;
     }

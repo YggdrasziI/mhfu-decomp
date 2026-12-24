@@ -66,7 +66,7 @@ static inline s32 window(UnkObj_A *p, f32 a, f32 b) {
 }
 
 void func_09D29BD8_em82(UnkObj_A *p) {
-    Sub *s = (Sub *)((char *)p + 0x790);
+    Sub *s = (Sub *)(p->unk790);
 
     switch (s->state) {
     case 0:
@@ -333,7 +333,7 @@ void func_09D29BD8_em82(UnkObj_A *p) {
             Vec v;
             if (func_08864348(100.0f, p->unk80, 0)) {
                 func_08865F24(p, &v, 0x22);
-                func_09D1A298_em82(&v, 7, 1.0f, 0x2000, *(u16 *)((char *)p + 0x1F4));
+                func_09D1A298_em82(&v, 7, 1.0f, 0x2000, *(u16 *)&p->unk1F4);
                 func_09B66650(D_09C18FD0, p, 0x26);
             } else if (window(p, 84.0f, 150.0f) && D_089CC438->unk1C % 2 == 0) {
                 func_08865F24(p, &v, 0x22);

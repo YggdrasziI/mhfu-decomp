@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B4E2F0_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B4E2F0_game_task: adds the vector at +0x250 to the one at +0x240,
  * rotates a copy about Y by the angle at +0x1F4 (VFPU), adds it to the
@@ -54,17 +55,17 @@ static inline void rot_yp(Vec *v, f32 a) {
     }
 }
 
-s16 func_09B4E2F0_game_task(char *o)
+s16 func_09B4E2F0_game_task(UnkObj_A *o)
 {
-    Vec *p = (Vec *)(o + 0x240);
+    Vec *p = (Vec *)((char *)o + 0x240);
     Vec v;
 
-    vec_add(p, p, (Vec *)(o + 0x250));
+    vec_add(p, p, (Vec *)((char *)o + 0x250));
     vec_copy(&v, p);
-    rot_yp(&v, 6.2831855f * (360.0f * (f32)*(s32 *)(o + 0x1F4) / 65536.0f / 360.0f));
-    vec_add((Vec *)(o + 0x200), (Vec *)(o + 0x200), &v);
-    if (*(f32 *)(o + 0x204) < *(f32 *)(o + 0x2CC)) {
-        *(f32 *)(o + 0x204) = *(f32 *)(o + 0x2CC);
+    rot_yp(&v, 6.2831855f * (360.0f * (f32)o->unk1F4 / 65536.0f / 360.0f));
+    vec_add((Vec *)((char *)o + 0x200), (Vec *)((char *)o + 0x200), &v);
+    if (o->unk204 < o->unk2CC) {
+        o->unk204 = o->unk2CC;
         return -1;
     }
     return 0;

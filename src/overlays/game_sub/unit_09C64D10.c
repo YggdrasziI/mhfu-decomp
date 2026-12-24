@@ -4,6 +4,7 @@
  * Owns the jump tables jtbl_09CF9BD8_game_sub and jtbl_09CF9BF0_game_sub
  * (6 words each) in its .rodata.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_09C64D10_game_sub (game_sub.ovl, ULES01213)
@@ -88,7 +89,7 @@ extern f32 D_09CE91A8_game_sub[];
 extern char D_09CE91B0_game_sub[];
 extern char D_09CE91D0_game_sub[];
 
-extern Mtx *func_08865F68(char *, s32);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern void func_08852200(Unk089CC438 *arg0, f32 x, char *k, V3 *out);
 extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, Col *out);
 extern void func_08861D7C(char *arg0, char *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
@@ -273,7 +274,7 @@ void func_09C64D10_game_sub(Obj *o, Obj2 *arg1) {
         switch (o->b29) {
         case 1:
             n = 10;
-            src = func_08865F68(owner, 2);
+            src = func_08865F68((UnkObj_A *)owner, 2);
             mtx33_copy(&m, src);
             rot_xyz(&m, ANG(o->h3A), ANG(o->b2A << 8), ANG(o->b2B << 8));
             break;
@@ -283,13 +284,13 @@ void func_09C64D10_game_sub(Obj *o, Obj2 *arg1) {
             *D_089CC000 = (*(u32 *)&fb >> 8) | 0x4B000000;
             D_089CC000 += 1;
             m2 = 8;
-            src = func_08865F68(owner, 2);
+            src = func_08865F68((UnkObj_A *)owner, 2);
             mtx_copy(&m, src);
             func_08862354(&m, o->mdl + 0x10);
             func_088629DC(o->mdl, (u16)m2, col.c.b0, col.c.b1, col.c.b2);
             func_0886171C(o->mdl, 0, o->unk30, (u8)m2);
             mtx_identity(&m);
-            src = func_08865F68(owner, 0x17);
+            src = func_08865F68((UnkObj_A *)owner, 0x17);
             mtx33_copy(&m, src);
             break;
         default:
@@ -382,7 +383,7 @@ void func_09C64D10_game_sub(Obj *o, Obj2 *arg1) {
         col.c.b3 = *(u8 *)(owner + 0x230);
         break;
     case 4:
-        src = func_08865F68(owner, 0xB);
+        src = func_08865F68((UnkObj_A *)owner, 0xB);
         mtx_copy(&m, src);
         mode = o->b2B - 1;
         col.c.b0 = col.c.b1 = col.c.b2 = 0xFF;

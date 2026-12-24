@@ -1,6 +1,7 @@
 /* unit_09B6D350: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B6D350_game_task.
  */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -15,7 +16,7 @@ typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 
 typedef struct Mtx { f32 m[16]; } Mtx;
 
-extern Mtx *func_08865F68(char *, s32);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 
 /* The compiler's assembler has no syntax for these prefixes and constant. */
 #define VPFXS_ABS .word 0xDC000FE4
@@ -186,7 +187,7 @@ void func_09B6D350_game_task(f32 *dst, char *ent, s32 *ang, s32 idx) {
     f32 pitch;
     f32 yaw;
 
-    m = func_08865F68(ent, idx);
+    m = func_08865F68((UnkObj_A *)ent, idx);
     dst[0] = m->m[12];
     dst[1] = m->m[13];
     dst[2] = m->m[14];

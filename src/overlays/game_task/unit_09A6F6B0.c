@@ -24,7 +24,7 @@ s32 func_09A6F6B0_game_task(UnkObj_A *o) {
                 ret = (u8)func_08865CB8(o, 1, 2) != 0; return ret;
             }
         } else if (o->unk1E8 == 10) {
-            if ((*(u32 *)((char *)o + 0x480) & 0x200) && (s32)((*(u32 *)((char *)o + 0x111C) & 8) != 0) == 0 && o->unk298 != 6) {
+            if ((*(u32 *)&o->unk480 & 0x200) && (s32)((*(u32 *)((char *)o + 0x111C) & 8) != 0) == 0 && o->unk298 != 6) {
                 if ((u8)func_08865CB8(o, 1, 1) != 0) return 1;
                 if ((u8)func_08865CB8(o, 1, 9) != 0) return 1;
                 if ((u8)func_08865CB8(o, 1, 0xB) != 0) return 1;

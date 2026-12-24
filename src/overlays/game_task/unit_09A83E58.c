@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A83E58_game_task.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -10,7 +11,7 @@ typedef unsigned char u8;
 typedef signed char s8;
 
 extern u8 func_09A87428_game_task(char *, char *);
-extern u8 func_09D1E6E0(char *);
+extern u8 func_09D1E6E0(UnkObj_A *);
 extern u8 func_09D26A08(char *);
 
 u8 func_09A83E58_game_task(char *self, char *e)
@@ -45,7 +46,7 @@ u8 func_09A83E58_game_task(char *self, char *e)
         }
     }
     if (*(u8 *)(e + 0x1E8) == 0x16) {
-        if (func_09D1E6E0(e) == 1) {
+        if (func_09D1E6E0((UnkObj_A *)e) == 1) {
             goto set;
         }
     }

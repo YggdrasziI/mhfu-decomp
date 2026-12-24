@@ -1,14 +1,16 @@
 /* unit_09D1E608: module em15 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1E608_em15.
  */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern void func_08865E40(char *);
+extern void func_08865E40(UnkObj_A *);
 
-void func_09D1E608_em15(char *p, u8 a1) {
-    char *q = p + 0x790;
+void func_09D1E608_em15(UnkObj_A *p, u8 a1) {
+    char *q = p->unk790;
 
     *(u8 *)(q + 4) = 0;
     *(u8 *)(q + 5) = 0;

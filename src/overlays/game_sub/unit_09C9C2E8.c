@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C9C2E8_game_sub.
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 #pragma opt_loop_invariants off
 
@@ -60,7 +60,7 @@ extern s16 D_09CF5BA8_game_sub[];
 extern char *D_09D19760_game_sub;
 extern char *D_08A631A0;
 
-extern char *func_08865F68(char *, s32);
+extern char *func_08865F68(UnkObj_A *, s32);
 extern void func_09CA4EC0_game_sub(Obj *, Elem *, Elem *, char *, char *, s32);
 extern u16 func_088900C4(char *, s32);
 extern Sub *func_09C336F0_game_sub(char *p, u8 count, u8 val, u8 mode);
@@ -79,7 +79,7 @@ void func_09C9C2E8_game_sub(Obj *o)
     e = o->e;
     switch (o->b24) {
     case 0:
-        m = func_08865F68(o->p0C, 0x25);
+        m = func_08865F68((UnkObj_A *)o->p0C, 0x25);
         base = e;
         break;
     }

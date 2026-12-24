@@ -1,6 +1,8 @@
 /* unit_09C7CE40: 0x09C7CE40-0x09C7D414, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C7CE40_game_sub.
  */
+#include "unk_objects.h"
+
 /* func_09C7CE40_game_sub (game_sub.ovl, ULES01213)
  *
  * C++ (pointer to member). Stores &C::v6 ({0, 0x20, 0}) at +0x4C if
@@ -90,7 +92,7 @@ extern s16 D_09CEC5F0_game_sub[];
 extern u16 func_088900C4(char *, s32);
 extern char *func_09C336F0_game_sub(char *p, u8 count, u8 val, u8 mode);
 extern void func_09C56DF8_game_sub(char *p, Obj *v);
-extern void func_08865F24(char *p, Vec *v, s16 k);
+extern void func_08865F24(UnkObj_A *p, Vec *v, s16 k);
 extern void func_09C7EF70_game_sub(Obj *o, Vec *v);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -138,7 +140,7 @@ void func_09C7CE40_game_sub(Obj *o) {
         break;
     case 8:
         if (is_clear(o) == 1 && o->b2B != 0xFF) {
-            func_08865F24(o->p0C, &v, o->b2B);
+            func_08865F24((UnkObj_A *)o->p0C, &v, o->b2B);
             func_09C7EF70_game_sub(o, &v);
         }
         break;

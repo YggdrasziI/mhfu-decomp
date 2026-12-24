@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CB04D0_game_sub.
  */
+#include "unk_objects.h"
 
 /* func_09CB04D0_game_sub: if a is non-null and the entity b passes
  * func_08865BAC, allocates an object (func_09C30660_game_sub, with the
@@ -30,7 +31,7 @@ typedef struct {
 } List;
 
 extern char *D_09D19760_game_sub;
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern Obj *func_09C30660_game_sub(char *, u8);
 extern void func_09C56ED8_game_sub(Obj *);
 
@@ -38,7 +39,7 @@ void func_09CB04D0_game_sub(void *a, char *ent) {
     Obj *o;
     char *g;
 
-    if (a != 0 && (u8)func_08865BAC(ent) != 0) {
+    if (a != 0 && (u8)func_08865BAC((UnkObj_A *)ent) != 0) {
         o = func_09C30660_game_sub(D_09D19760_game_sub, *(u8 *)(ent + 0x1E8));
         if (o != 0) {
             func_09C56ED8_game_sub(o);

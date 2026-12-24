@@ -19,7 +19,7 @@ extern char *D_09C121B0;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern char *func_088DCEBC(s32, s32);
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern void func_09C37F30_game_sub(UnkObj_A *a, UnkObj_A *b);
 extern void func_09C38438_game_sub(UnkObj_A *a, UnkObj_A *b);
 
@@ -53,7 +53,7 @@ void func_09C37B68_game_sub(void) {
                 e = (UnkObj_A *)get_entry(D_09C121B0, i);
                 if (e != 0 && (s32)((e->unk4 & 2) != 0) != 0 && *(u16 *)((char *)e + 0x2BA) == 0 &&
                     (s32)(p->unk29A == e->unk29A) != 0) {
-                    func_09C37F30_game_sub(p, e);
+                    func_09C37F30_game_sub((UnkObj_A *)p, (UnkObj_A *)e);
                 }
             }
         }
@@ -66,7 +66,7 @@ void func_09C37B68_game_sub(void) {
                 e = (UnkObj_A *)get_entry(D_09C121B0, i);
                 if (e != 0 && (s32)((e->unk4 & 2) != 0) != 0 && *(u16 *)((char *)e + 0x2BA) == 0 &&
                     (s32)(p->unk29A == e->unk29A) != 0) {
-                    func_09C37F30_game_sub(p, e);
+                    func_09C37F30_game_sub((UnkObj_A *)p, (UnkObj_A *)e);
                 }
             }
         }
@@ -74,7 +74,7 @@ void func_09C37B68_game_sub(void) {
     for (i = 0; i < 19; i++) {
         e = (UnkObj_A *)get_entry(D_09C121B0, i);
         if (e != 0 && (s32)((e->unk4 & 2) != 0) != 0 && (s32)(e->unk6DB != 0) != 0 &&
-            *(u16 *)((char *)e + 0x2BA) == 0 && (u8)func_08865BAC((char *)e) != 0) {
+            *(u16 *)((char *)e + 0x2BA) == 0 && (u8)func_08865BAC((UnkObj_A *)e) != 0) {
             for (j = i + 1; j < 20; j++) {
                 f = (UnkObj_A *)get_entry(D_09C121B0, j);
                 if (f != 0 && (s32)((f->unk4 & 2) != 0) != 0 && (s32)(f->unk6DB != 0) != 0 &&
@@ -84,7 +84,7 @@ void func_09C37B68_game_sub(void) {
                     }
                     if (e->unk1E8 == 0x1D || f->unk1E8 == 0x1D ||
                         (e->unk2BC == 0 && f->unk2BC == 0)) {
-                        func_09C38438_game_sub(e, f);
+                        func_09C38438_game_sub((UnkObj_A *)e, (UnkObj_A *)f);
                     }
                 }
             }

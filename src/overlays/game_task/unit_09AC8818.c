@@ -30,6 +30,6 @@ void func_09AC8818_game_task(UnkObj_A *self, u8 a, u8 b) {
         }
     }
     func_08865CEC(self, 0);
-    *(s32 *)((char *)self + 0x288) &= 0x100100;
-    *(s32 *)((char *)self + 0x28C) = 0;
+    self->unk288 &= 0x100100;
+    self->unk28C = 0;
 }

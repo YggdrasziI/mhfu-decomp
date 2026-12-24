@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09ACFC00_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09ACFC00_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
@@ -23,15 +24,15 @@ extern f32 D_09BCC5A8_game_task[];
 
 extern s32 func_088290A4(char *, f32 *, f32 *, u16);
 
-void func_09ACFC00_game_task(char *self, f32 *out) {
+void func_09ACFC00_game_task(UnkObj_A *self, f32 *out) {
     Area *e;
     f32 x1, y1, x2, y2;
     f32 dx, dy;
     f32 a, t, r, x, z, b;
 
-    e = &D_09CDEF40[*(u16 *)(self + 0x29A)];
-    func_088290A4(D_089CBBEC, &x1, &y1, *(u16 *)(self + 0x29A));
-    func_088290A4(D_089CBBEC, &x2, &y2, *(u16 *)(self + 0x2E0));
+    e = &D_09CDEF40[self->unk29A];
+    func_088290A4(D_089CBBEC, &x1, &y1, self->unk29A);
+    func_088290A4(D_089CBBEC, &x2, &y2, self->unk2E0);
     dx = x2 - x1;
     dy = y2 - y1;
     x1 -= e->x;
@@ -83,5 +84,5 @@ void func_09ACFC00_game_task(char *self, f32 *out) {
             }
         }
     }
-    out[1] = D_09BCC5A8_game_task[*(u16 *)(self + 0x29A)];
+    out[1] = D_09BCC5A8_game_task[self->unk29A];
 }

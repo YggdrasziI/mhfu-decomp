@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AF9DB0_game_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_09AF9DB0_game_task (game_task.ovl, ULES01213) */
@@ -19,7 +20,7 @@ typedef struct Vec {
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern char *func_088DCEBC(s32, s32);
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     asm {
@@ -33,14 +34,14 @@ static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     }
 }
 
-u8 func_09AF9DB0_game_task(char *self) {
+u8 func_09AF9DB0_game_task(UnkObj_A *self) {
     char *p;
     f32 d;
 
     p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     if (p != 0) {
-        if ((u8)func_08865BAC(self) == 1 && *(u16 *)(self + 0x29A) == *(u16 *)(p + 0x29A)) {
-            dist3((Vec *)(self + 0x200), (Vec *)(p + 0x200), &d);
+        if ((u8)func_08865BAC(self) == 1 && self->unk29A == *(u16 *)(p + 0x29A)) {
+            dist3((Vec *)((char *)self + 0x200), (Vec *)(p + 0x200), &d);
             if (d <= 500.0f) {
                 return 1;
             }

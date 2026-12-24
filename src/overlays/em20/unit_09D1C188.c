@@ -83,7 +83,7 @@ void func_09D1C188_em20(UnkObj_A *s, u16 a1, u8 a2) {
         break;
     case 41: case 42: case 43: case 44: case 45:
     case 54: case 55: case 56:
-        if (*(u16 *)((char *)s + 0x274) < 0x33) {
+        if (s->unk274 < 0x33) {
             a1 += 5;
         }
         func_09AD9508(s);
@@ -95,10 +95,10 @@ void func_09D1C188_em20(UnkObj_A *s, u16 a1, u8 a2) {
         func_09AD9508(s);
         p = func_088DCEBC(D_09A4F0C4, s->unk542);
         if (p == 0) {
-            *(s32 *)((char *)s + 0x76C) = 0x451C4000;
+            *(s32 *)&s->unk76C = 0x451C4000;
             break;
         }
-        *(char * *)((char *)s + 0x2F4) = p;
+        *(char **)&s->pad2F0[4] = p;
         func_09AB9FC8(s, s->unk542, &v, 0);
         vec_set((Vec *)&s->unk5D0, v.x, v.y, v.z, 1.0f);
         d = dist_xz((Vec *)&s->unk200, (Vec *)&s->unk5D0);
@@ -116,7 +116,7 @@ void func_09D1C188_em20(UnkObj_A *s, u16 a1, u8 a2) {
         }
         break;
     case 60:
-        if (*(u16 *)((char *)s + 0x274) < 0x33) {
+        if (s->unk274 < 0x33) {
             a1 += 1;
         }
     case 18: case 61:

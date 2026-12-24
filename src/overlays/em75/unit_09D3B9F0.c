@@ -97,7 +97,7 @@ void func_09D3B9F0_em75(UnkObj_A *p, s32 arg1) {
             vec_set(&rot, 0.0f, -15.0f, 0.0f, 0.0f);
             vec_set(&off, (f32)(func_088900C4(D_08A631A0, 1) % 80 - 40), 0.0f,
                     50.0f + (f32)(func_088900C4(D_08A631A0, 1) % 60) - 30.0f, 0.0f);
-            vec_rot_y(&off, ANG((u32)*(u16 *)((char *)p + 0x1F4)));
+            vec_rot_y(&off, ANG((u32)*(u16 *)&p->unk1F4));
             vec_add(&off, &pos, &pos);
             func_09CAD2C8(0x200E, tex_a(D_09D19760), tex_b(D_09D19760),
                           (s16)((func_088900C4(D_08A631A0, 1) & 1) ? 0x5E : 0x24), 0x1E, &pos, &ang, &scl, &rot,
@@ -110,7 +110,7 @@ void func_09D3B9F0_em75(UnkObj_A *p, s32 arg1) {
         case 1:
             func_08865F24(p, &pos, 0x26);
             vec_set(&off, 0.0f, 0.0f, 60.0f, 0.0f);
-            vec_rot_y(&off, ANG((u32)*(u16 *)((char *)p + 0x1F4)));
+            vec_rot_y(&off, ANG((u32)*(u16 *)&p->unk1F4));
             vec_add(&off, &pos, &pos);
             vec_set(&ang, 0.0f, (func_088900C4(D_08A631A0, 1) & 1) ? 0.0f : 3.1415927f, 0.0f, 0.0f);
             vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);

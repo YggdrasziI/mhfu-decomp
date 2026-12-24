@@ -1,6 +1,7 @@
 /* unit_09BB6358: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BB6358_game_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -16,10 +17,10 @@ typedef float f32;
 
 extern Unk089CC438 *D_089CC438;
 extern s16 D_0899D1A0[][12];
-extern void func_088D5C74(char *, s32, s32, s32);
-extern void func_09A6F4C0_game_task(char *, s32, s16, s16);
-extern void func_09A677F8_game_task(char *, s32, s32, s32);
-extern u8 func_088D6A1C(char *, u8);
+extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
+extern void func_09A6F4C0_game_task(UnkObj_A *, s32, s16, s16);
+extern void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
+extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern void func_088D81F0(char *);
 extern void func_088D81E4(char *);
 
@@ -31,20 +32,20 @@ void func_09BB6358_game_task(char *p) {
     switch (U8(p, 0x1D5)) {
     case 0:
         U8(p, 0x1D5) += 1;
-        func_088D5C74(p, 0x57C, 4, 0);
-        func_09A6F4C0_game_task(p, 0, 0, 0);
+        func_088D5C74((UnkObj_A *)p, 0x57C, 4, 0);
+        func_09A6F4C0_game_task((UnkObj_A *)p, 0, 0, 0);
         F32(p, 0x69C) = 1.0f;
-        if (func_088D6A1C(p, 0x2F) == 1) {
+        if (func_088D6A1C((UnkObj_A *)p, 0x2F) == 1) {
             F32(p, 0x69C) = 1.1764705f;
-        } else if (func_088D6A1C(p, 0x30) == 1) {
+        } else if (func_088D6A1C((UnkObj_A *)p, 0x30) == 1) {
             F32(p, 0x69C) = 1.3333334f;
-        } else if (func_088D6A1C(p, 0x31) == 1) {
+        } else if (func_088D6A1C((UnkObj_A *)p, 0x31) == 1) {
             F32(p, 0x69C) = 1.5384616f;
-        } else if (func_088D6A1C(p, 0x32) == 1) {
+        } else if (func_088D6A1C((UnkObj_A *)p, 0x32) == 1) {
             F32(p, 0x69C) = 0.90909088f;
-        } else if (func_088D6A1C(p, 0x33) == 1) {
+        } else if (func_088D6A1C((UnkObj_A *)p, 0x33) == 1) {
             F32(p, 0x69C) = 0.8333333f;
-        } else if (func_088D6A1C(p, 0x34) == 1) {
+        } else if (func_088D6A1C((UnkObj_A *)p, 0x34) == 1) {
             F32(p, 0x69C) = 0.7692308f;
         }
         if (item(U16(p, 0x686)) == 0x80 || item(U16(p, 0x686)) == 0) {
@@ -60,7 +61,7 @@ void func_09BB6358_game_task(char *p) {
     case 1:
     default:
         if (!(U16(p, 0xBC) & 1)) {
-            func_09A677F8_game_task(p, 0, 4, 0);
+            func_09A677F8_game_task((UnkObj_A *)p, 0, 4, 0);
         }
         break;
     }

@@ -12,8 +12,8 @@ typedef unsigned short u16;
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09AF4288_game_task(UnkObj_A *);
 
-static inline u8 flag_set(char *o) {
-    return (*(u16 *)(o + 0xBC) & 1) != 0;
+static inline u8 flag_set(UnkObj_A *o) {
+    return (o->unkBC & 1) != 0;
 }
 
 void func_09AF49B8_game_task(UnkObj_A *o) {
@@ -23,7 +23,7 @@ void func_09AF49B8_game_task(UnkObj_A *o) {
         func_09AC5228_game_task(o, 0x25, 0, 0);
         break;
     case 1:
-        if (!flag_set((char *)o)) {
+        if (!flag_set(o)) {
             func_09AF4288_game_task(o);
         }
         break;

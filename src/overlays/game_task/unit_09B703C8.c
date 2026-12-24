@@ -1,6 +1,7 @@
 /* unit_09B703C8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B703C8_game_task.
  */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -11,7 +12,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-extern u8 func_088D6A54(char *, u8);
+extern u8 func_088D6A54(UnkObj_A *, u8);
 
 static inline void amp(char *o, f32 k) {
     u16 v;
@@ -40,7 +41,7 @@ void func_09B703C8_game_task(char *o) {
         return;
     }
     scale = *(f32 *)(sub + 0x28) * *(f32 *)(sub + 0x2C);
-    if ((u8)func_088D6A54(*(char **)(o + 0x10), 0x24) == 1) {
+    if ((u8)func_088D6A54((UnkObj_A *)*(char **)(o + 0x10), 0x24) == 1) {
         scale *= 1.05f;
     }
     switch (*(u8 *)(o + 0xD)) {

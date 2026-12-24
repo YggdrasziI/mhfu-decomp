@@ -25,13 +25,13 @@ void func_09D22EC8_em21(UnkObj_A *p) {
         break;
     case 1:
         if (func_08864348(p->unk80, 0, 114.0f)) {
-            if (*(u16 *)((char *)p + 0x274) < 0x6E) {
+            if (p->unk274 < 0x6E) {
                 func_09B63E40(D_09C18FD0, p, 0x22, 1, 2, 0x149F, 0,
                               (s32)(38.0f * p->unk4B0));
-            } else if (*(u16 *)((char *)p + 0x274) < 0x78) {
+            } else if (p->unk274 < 0x78) {
                 func_09B63E40(D_09C18FD0, p, 0x22, 1, 2, 0x160B, 0,
                               (s32)(38.0f * p->unk4B0));
-            } else if (*(u16 *)((char *)p + 0x274) < 0x82) {
+            } else if (p->unk274 < 0x82) {
                 func_09B63E40(D_09C18FD0, p, 0x22, 1, 2, 0x1777, 0,
                               (s32)(38.0f * p->unk4B0));
             } else {

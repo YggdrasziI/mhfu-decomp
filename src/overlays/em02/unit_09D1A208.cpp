@@ -62,16 +62,16 @@ void func_09D1A208_em02(UnkObj_A *p) {
     } else {
         func_088727CC(D_08A62C7C, p);
         if ((u8)func_09AD7708(p, 2) == 1) {
-            *(u8 *)((char *)p + 0x5AA) = 1;
+            p->unk5AA = 1;
         }
         if ((u8)func_09AD7708(p, 1) == 1) {
-            *(u8 *)((char *)p + 0x5AA) = 2;
+            p->unk5AA = 2;
         }
         if ((u8)func_09AD7708(p, 0) == 1) {
-            *(u8 *)((char *)p + 0x5AA) = 3;
+            p->unk5AA = 3;
         }
         if ((u8)func_09AD7708(p, 3) == 1) {
-            *(u8 *)((char *)p + 0x5BA) = 5;
+            p->unk5BA = 5;
         }
         if ((u8)func_09AD7708(p, 4) == 1) {
             p->unk582 = 1;

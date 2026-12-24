@@ -3,6 +3,8 @@
  * Close to func_09D205C8_em33 (src/overlays/em33/unit_09D205C8.c): other
  * allocator (func_09C31A38) and a halfword stored at +0x60 of the object.
  */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
@@ -22,7 +24,7 @@ typedef struct {
 } List;
 
 extern char *D_09D19760;
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern Obj *func_09C31A38(char *, u8);
 extern void func_09C56ED8(Obj *);
 
@@ -30,7 +32,7 @@ void func_09D1FEE8_em33(char *ent, s16 arg1) {
     Obj *o;
     char *g;
 
-    if ((u8)func_08865BAC(ent) != 0) {
+    if ((u8)func_08865BAC((UnkObj_A *)ent) != 0) {
         o = func_09C31A38(D_09D19760, *(u8 *)(ent + 0x1E8));
         if (o != 0) {
             func_09C56ED8(o);

@@ -63,12 +63,12 @@ void func_09D28370_em75(UnkObj_A *p) {
             break;
         }
         if (p->unk324 == 0x3EA) {
-            step = p->unk4B0 * (f32)(p->unk769 + 100) / 100.0f * ((f32)(u32)t->hE / (*(f32 *)((char *)p + 0x9C) / 2.0f));
+            step = p->unk4B0 * (f32)(p->unk769 + 100) / 100.0f * ((f32)(u32)t->hE / (p->unk9C / 2.0f));
         } else {
             step = (f32)(u32)t->hC / ((t->end - t->start) / 2.0f) * (p->unk4B0 * (f32)(p->unk769 + 100) / 100.0f);
         }
         flag = (s32)((p->unkBC & 1) != 0);
-        d = (u16)(p->unk76A - *(u16 *)((char *)p + 0x1F4));
+        d = (u16)(p->unk76A - *(u16 *)&p->unk1F4);
         if (flag == 0) {
             if ((u16)(d + step) < step * 2) {
                 func_08865A9C(p, 0x20000);

@@ -26,7 +26,7 @@ void func_09D1B788_em20(UnkObj_A *p, s32 a1, u8 a2) {
         }
         break;
     case 0x8:
-        *(u8 *)((char *)p + 0x5F2) = 0;
+        p->unk5F2 = 0;
         break;
     case 0xB:
         if (p->unk1E8 == 0x14 || p->unk1E8 == 0x27) {

@@ -21,8 +21,8 @@ void func_09B0E840_game_task(UnkObj_A *p) {
     p->unk2E4 = 50;
     p->unk41E = 50;
     p->unk4B5 = 1;
-    *(s16 *)((char *)p + 0x79C) = 0;
-    *(s16 *)((char *)p + 0x79E) = 0;
+    *(s16 *)&p->unk790[12] = 0;
+    *(s16 *)&p->unk790[14] = 0;
     *(f32 *)((char *)p + 0x7A0) = p->unk200;
     *(s32 *)((char *)p + 0x7A4) = 0;
     *(f32 *)((char *)p + 0x7A8) = p->unk204;

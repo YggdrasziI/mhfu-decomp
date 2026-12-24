@@ -19,7 +19,7 @@ void func_09B35A10_game_task(UnkObj_A *p, u8 a1) {
     case 0:
         p->unk1D5 = s + 1;
         p->unk280 = 0;
-        *(u8 *)((char *)p + 0x5F7) = 0;
+        p->pad5F6[1] = 0;
         if (a1 != 1) {
             if (p->unk1E8 == 0x3D) {
                 p->unk769 = 0x19;

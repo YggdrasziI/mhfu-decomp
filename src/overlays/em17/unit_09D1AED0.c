@@ -88,7 +88,7 @@ static inline s32 window(UnkObj_A *p, f32 a, f32 b) {
 #define NEAR(p) (*(f32 *)((p) + 0x204) <= *(f32 *)((p) + 0x2CC) + 1000.0f)
 
 void func_09D1AED0_em17(UnkObj_A *p) {
-    Sub *s = (Sub *)((char *)p + 0x790);
+    Sub *s = (Sub *)(p->unk790);
     Vec w;
     Vec v;
 
@@ -407,7 +407,7 @@ void func_09D1AED0_em17(UnkObj_A *p) {
             if (func_08865BAC(p) == 1) {
                 func_08865F24(p, &w, 2);
                 w.y = p->unk2CC;
-                func_09CB9A60(&w, *(u16 *)((char *)p + 0x1F4), 1.0f);
+                func_09CB9A60(&w, *(u16 *)&p->unk1F4, 1.0f);
             }
         }
         if (func_08864348(p->unk80, 0, 14.0f)) {
@@ -484,7 +484,7 @@ void func_09D1AED0_em17(UnkObj_A *p) {
                 if (func_08865BAC(p) == 1) {
                     func_08865F24(p, &w, 2);
                     w.y = p->unk2CC;
-                    func_09CB9A60(&w, *(u16 *)((char *)p + 0x1F4), 1.0f);
+                    func_09CB9A60(&w, *(u16 *)&p->unk1F4, 1.0f);
                 }
             }
             if (func_08864348(p->unk80, 0, 206.0f)) {

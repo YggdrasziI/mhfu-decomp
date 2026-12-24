@@ -19,7 +19,7 @@ void func_09AA5170_game_task(UnkObj_A *, s32, s32);
 void func_09A9F268_game_task(UnkObj_A *obj) {
     s32 r;
 
-    *(s32 *)((char *)obj + 0x614) |= 4;
+    obj->unk614 |= 4;
     r = 0;
     switch (obj->unk1D5) {
     case 0:

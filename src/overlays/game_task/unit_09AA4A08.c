@@ -25,7 +25,7 @@ void func_09AA4A08_game_task(UnkObj_A *p, s32 a1) {
         if ((s32)(p->unk1E6 == D_089CC438->unk28) == 1) {
             func_09AAB210_game_task(p);
         }
-        *(s32 *)((char *)p + 0x3F4) = 0;
+        p->unk3F4 = 0;
         break;
     default:
     case 1:

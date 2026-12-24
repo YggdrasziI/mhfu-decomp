@@ -1,4 +1,5 @@
 /* func_09D21440_em07 (em07.ovl, ULES01213) */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef signed char s8;
@@ -14,10 +15,10 @@ extern s8 D_089AA1C8[];
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 
-extern s32 func_08866284(char *);
-extern void func_09ACB3E0(char *, s32, s32, s32, s32, Vec *, s32);
+extern s32 func_08866284(UnkObj_A *);
+extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 extern void func_09C58D68(char *, s32, s32, s32, Vec *, f32);
-extern void func_09C6F590(char *, Vec *, s32, f32);
+extern void func_09C6F590(UnkObj_A *, Vec *, s32, f32);
 
 static inline s32 func_test(u16 id) {
     if (id == 0xFFFF) {
@@ -67,9 +68,9 @@ void func_09D21440_em07(char *p) {
         v.z = 12400.0f;
         break;
     }
-    func_09ACB3E0(p, 0x45, D_089AA1C8[*(u8 *)(p + 0x1E8)], func_08866284(p), 0, &v, 0xA);
-    func_09ACB3E0(p, 0x44, D_089AA1C8[*(u8 *)(p + 0x1E8)], func_08866284(p), 0, &v, 0xA);
+    func_09ACB3E0((UnkObj_A *)p, 0x45, D_089AA1C8[*(u8 *)(p + 0x1E8)], func_08866284((UnkObj_A *)p), 0, &v, 0xA);
+    func_09ACB3E0((UnkObj_A *)p, 0x44, D_089AA1C8[*(u8 *)(p + 0x1E8)], func_08866284((UnkObj_A *)p), 0, &v, 0xA);
     func_09C58D68(p, 0, 9, 0, &v, 2.0f);
     func_09C58D68(p, 0, 9, 1, &v, 2.0f);
-    func_09C6F590(p, (Vec *)(p + 0x200), 0x22, 20.0f);
+    func_09C6F590((UnkObj_A *)p, (Vec *)(p + 0x200), 0x22, 20.0f);
 }

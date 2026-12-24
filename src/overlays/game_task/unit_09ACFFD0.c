@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09ACFFD0_game_task.
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 #pragma opt_rebuildconditionals off
 typedef int s32;
@@ -31,8 +31,8 @@ extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 extern Area D_09CDEF40[];
 
-extern s16 *func_09ABE400_game_task(char *self);
-extern u16 func_09AC8AF0_game_task(char *self, Vec *a, Vec *b);
+extern s16 *func_09ABE400_game_task(UnkObj_A *self);
+extern u16 func_09AC8AF0_game_task(UnkObj_A *self, Vec *a, Vec *b);
 
 static inline s32 cur_flag(char *g) {
     if (D_09CE4808[*(s32 *)(g + 0x284)] == 0xFFFF) {
@@ -88,7 +88,7 @@ void func_09ACFFD0_game_task(char *self) {
     if (*(u16 *)(self + 0x540) == 0xFFFF) {
         *(u16 *)(self + 0x540) = *(u16 *)(self + 0x2E0);
     }
-    list = func_09ABE400_game_task(self);
+    list = func_09ABE400_game_task((UnkObj_A *)self);
     found = 0;
     if (list != 0) {
         for (i = 0; i < 8; i++) {
@@ -112,7 +112,7 @@ void func_09ACFFD0_game_task(char *self) {
     ar = &D_09CDEF40[*(u16 *)(self + 0x2E0)];
     to.x = ar->x + ar->w / 2.0f;
     to.z = ar->y + ar->h / 2.0f;
-    list = func_09ABE400_game_task(self);
+    list = func_09ABE400_game_task((UnkObj_A *)self);
     i = 0;
     cnt = 0;
     for (; i < 8; i++) {
@@ -130,10 +130,10 @@ void func_09ACFFD0_game_task(char *self) {
         *(u16 *)(self + 0x2E0) = conv_id(ids[0]);
     } else {
         best = -1;
-        base = func_09AC8AF0_game_task(self, &from, &to);
+        base = func_09AC8AF0_game_task((UnkObj_A *)self, &from, &to);
         for (i = 0; i < n; i++) {
             if (*(u16 *)(self + 0x53E) == 0xFFFF || *(u16 *)(self + 0x53E) != conv_id(list[i])) {
-                ang[i] = func_09AC8AF0_game_task(self, &from, &pos[i]);
+                ang[i] = func_09AC8AF0_game_task((UnkObj_A *)self, &from, &pos[i]);
                 diff[i] = ang[i] - base;
                 if (diff[i] > 0x8000) {
                     diff[i] = 0x10000 - diff[i];

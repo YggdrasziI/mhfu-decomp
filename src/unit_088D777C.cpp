@@ -14,6 +14,7 @@
  * C++: bool conversion, an inline test of the object id against the global
  * one. The id is an `int` masked where it is used, as in unit_088D773C.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -38,7 +39,7 @@ extern s16 func_088568AC(Unk089CC438 *, s32);
 extern s16 func_0886C768(char *, s32, s32);
 extern s32 func_0886E578(char *, s32, u16);
 extern s16 func_0886E6F4(char *, s32);
-extern s16 func_088D72A4(char *, s32, s16, u8);
+extern s16 func_088D72A4(UnkObj_A *, s32, s16, u8);
 extern s16 func_088D773C(char *, s32);
 
 #define OWN(o) ((Pair *)((o) + 0x568))
@@ -133,7 +134,7 @@ u16 func_088D7904(char *arg0, s32 arg1, s16 arg2) {
                     arg2 = best;
                 }
                 *(s16 *) &((Pair *)(arg0 + 0x544))[j] = (s8) arg2;
-                func_088D72A4(arg0, arg1, -arg2, 0);
+                func_088D72A4((UnkObj_A *)arg0, arg1, -arg2, 0);
                 return arg2;
             }
             j++;
@@ -148,7 +149,7 @@ u16 func_088D7904(char *arg0, s32 arg1, s16 arg2) {
                     arg2 = best;
                 }
                 ((Pair *)(arg0 + 0x542))[i].unk2 += (s8) arg2;
-                func_088D72A4(arg0, arg1, -arg2, 0);
+                func_088D72A4((UnkObj_A *)arg0, arg1, -arg2, 0);
                 return arg2;
             }
             i++;

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B5B1F0_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B5B1F0_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
@@ -11,7 +12,7 @@ typedef float f32;
 
 extern f32 *D_09BF6738_game_task[];
 
-u8 func_09B5B1F0_game_task(char *self) {
+u8 func_09B5B1F0_game_task(UnkObj_A *self) {
     f32 *tbl;
     char *sub;
     f32 t;
@@ -19,15 +20,15 @@ u8 func_09B5B1F0_game_task(char *self) {
     s32 i;
     u8 ret;
 
-    sub = self + 0x790;
-    tbl = D_09BF6738_game_task[*(u8 *)(self + 0x7C3)];
+    sub = self->unk790;
+    tbl = D_09BF6738_game_task[*(u8 *)((char *)self + 0x7C3)];
     ret = 0;
     if (tbl == 0) {
         return ret;
     } else {
         t = *(s16 *)(sub + 0x34);
         if (t == 0.0f || t == 1.0f) {
-            *(f32 *)(self + 0x244) = tbl[1];
+            self->unk244 = tbl[1];
         } else {
             i = 1;
             do {
@@ -38,8 +39,8 @@ u8 func_09B5B1F0_game_task(char *self) {
                     ret = 2;
                     break;
                 } else {
-                    *(f32 *)(self + 0x244) =
-                        (e[1] - e[-1]) / ((e[0] - e[-2]) / *(f32 *)(self + 0x94));
+                    self->unk244 =
+                        (e[1] - e[-1]) / ((e[0] - e[-2]) / self->unk94);
                     i = 0;
                 }
             } while (i != 0);

@@ -1,6 +1,8 @@
 /* unit_09C91548: 0x09C91548-0x09C91624, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C91548_game_sub.
  */
+#include "unk_objects.h"
+
 /* unit_09C91548: overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C91548_game_sub.
  */
@@ -27,7 +29,7 @@ typedef struct Obj {
 } Obj;
 
 extern char *D_09D19760_game_sub;
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern Obj *func_09C2EF88_game_sub(char *);
 extern void func_09C56ED8_game_sub(char *);
 
@@ -35,7 +37,7 @@ void func_09C91548_game_sub(char *owner, u8 kind) {
     Obj *o;
     char *w;
 
-    if (owner != 0 && (func_08865BAC(owner) & 0xFF)) {
+    if (owner != 0 && (func_08865BAC((UnkObj_A *)owner) & 0xFF)) {
         o = func_09C2EF88_game_sub(D_09D19760_game_sub);
         if (o != 0) {
             func_09C56ED8_game_sub((char *)o);

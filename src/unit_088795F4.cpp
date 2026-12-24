@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -26,7 +27,7 @@ extern char *func_088DCEBC(s32, s32);
 extern s32 memcmp(void *, void *, s32);
 extern s32 func_08873488(char *);
 extern char *func_08857C38(Unk089CC438 *);
-extern u8 func_088D6A1C(char *, u8);
+extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern void func_09C267D0(s32, char *);
 }
 
@@ -185,9 +186,9 @@ extern "C" void func_088795F4(char *arg0) {
         if (c < 20) {
             c = 20;
         }
-        if (func_088D6A1C(p, 0xBE)) {
+        if (func_088D6A1C((UnkObj_A *)p, 0xBE)) {
             a = a * 15 / 10;
-        } else if (func_088D6A1C(p, 0xBF)) {
+        } else if (func_088D6A1C((UnkObj_A *)p, 0xBF)) {
             a = a * 15 / 10;
             c = c * 15 / 10;
         }

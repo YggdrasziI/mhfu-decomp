@@ -61,7 +61,7 @@ void func_09B34648_game_task(UnkObj_A *p, u8 mode) {
             } else {
                 func_09ACF510_game_task(p, (s32)(0.01f * (f32)p->unk41E));
             }
-            func_09ACF570_game_task(p, *(s32 *)((char *)p + 0x4A4));
+            func_09ACF570_game_task(p, p->unk4A4);
             func_09AD4F08_game_task(p);
             func_09B31A10_game_task(p, 0, 0);
         }

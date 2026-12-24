@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CA8318_game_sub.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_09CA8318_game_sub (game_sub.ovl, ULES01213)
@@ -108,7 +109,7 @@ extern void func_08862354(Mtx *, char *);
 extern void func_088629DC(char *, u16, u8, u8, u8);
 extern void func_08862800(char *, u16, u8, u8, u8);
 extern void func_0886171C(char *, s32, char *, s32);
-extern u8 func_08865BAC(char *);
+extern u8 func_08865BAC(UnkObj_A *);
 
 static inline void vec_scale(Vec *dst, Vec *src, f32 s) {
     f32 *ps = &s;
@@ -310,7 +311,7 @@ void func_09CA8318_game_sub(Obj *o, Obj2 *arg1) {
         func_08861D7C(o->mdl, o->unk30, &m, mode, k, rec->c);
         break;
     case 5:
-        if ((u8)func_08865BAC(o->owner) == 0) {
+        if ((u8)func_08865BAC((UnkObj_A *)o->owner) == 0) {
             return;
         }
         switch (arg1->idx) {

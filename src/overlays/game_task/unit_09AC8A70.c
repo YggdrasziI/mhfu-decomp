@@ -2,13 +2,14 @@
  *
  * Bounds (hypothesis): one function, func_09AC8A70_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AC8A70_game_task (game_task.ovl, ULES01213): forwards its
  * arguments to func_09AC8630_game_task (tail call). */
 typedef int s32;
 
-extern void func_09AC8630_game_task(char *, s32, s32);
+extern void func_09AC8630_game_task(UnkObj_A *, s32, s32);
 
 void func_09AC8A70_game_task(char *p, s32 a, s32 b) {
-    func_09AC8630_game_task(p, a, b);
+    func_09AC8630_game_task((UnkObj_A *)p, a, b);
 }

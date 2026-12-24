@@ -7,6 +7,7 @@
  * C is a placeholder class (vptr at +0); v0..v6 are placeholder names and
  * are never referenced as symbols. Offsets are raw; bounds are a hypothesis.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef short s16;
@@ -28,8 +29,8 @@ extern "C" {
 extern char *D_08A631A0;
 extern s8 D_089AA1C8[];
 unsigned short func_088900C4(char *, s32);
-s32 func_08866284(char *);
-s32 func_09ACB3E0_game_task(char *, s32, s32, s32, s32, char *, s32);
+s32 func_08866284(UnkObj_A *);
+s32 func_09ACB3E0_game_task(UnkObj_A *, s32, s32, s32, s32, char *, s32);
 
 void func_09AAD4A8_game_task(C *arg0) {
     char *p = (char *)arg0;
@@ -40,8 +41,8 @@ void func_09AAD4A8_game_task(C *arg0) {
     *(s16 *)(p + 0x3A) = 0;
     arg0->v6();
     o = *(char **)(p + 0xC);
-    func_09ACB3E0_game_task(o, 0x36, D_089AA1C8[*(u8 *)(o + 0x1E8)],
-                            func_08866284(o), 0, p + 0x10, 1);
+    func_09ACB3E0_game_task((UnkObj_A *)o, 0x36, D_089AA1C8[*(u8 *)(o + 0x1E8)],
+                            func_08866284((UnkObj_A *)o), 0, p + 0x10, 1);
     PMF pm = &C::v6;
     if (pm) {
         *(PMF *)(p + 0x4C) = pm;

@@ -2,10 +2,11 @@
  *
  * Bounds (hypothesis): one function, func_09B11D98_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B11D98_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
 
-s32 func_09B11D98_game_task(s32 arg0) {
+s32 func_09B11D98_game_task(UnkObj_A *arg0) {
     return 0;
 }

@@ -62,7 +62,7 @@ void func_09B1FEA8_game_task(UnkObj_A *p, s32 a1) {
     case 1:
         if (p->unkBE == 0 && func_08864408(8.0f, p->unk80, 0) != 0) {
             step = (u32)(409.6f * p->unk4B0);
-            d = (u16)(p->unk76A - *(u16 *)((char *)p + 0x1F4));
+            d = (u16)(p->unk76A - *(u16 *)&p->unk1F4);
             if ((s32)((p->unkBC & 1) != 0) == 0 || func_08864408(88.0f, p->unk80, 0)) {
                 if ((u16)(d + step) < step * 2) {
                     p->unk1D5 += 1;

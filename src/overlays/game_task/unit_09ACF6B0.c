@@ -2,6 +2,8 @@
  *
  * Bounds (hypothesis): one function, func_09ACF6B0_game_task.
  */
+#include "unk_objects.h"
+
 /* func_09ACF6B0_game_task (game_task.ovl, ULES01213)
  *
  * 16-bit heading towards a target point, from its horizontal distance and
@@ -186,9 +188,9 @@ static inline void vec_copy(Vec *dst, Vec *src) {
     }
 }
 
-extern s32 func_09AB9FC8_game_task(char *self, u8 id, Vec *out, s32 flag);
+extern s32 func_09AB9FC8_game_task(UnkObj_A *self, u8 id, Vec *out, s32 flag);
 
-void func_09ACF6B0_game_task(char *self, s32 *out, f32 dy, f32 dx) {
+void func_09ACF6B0_game_task(UnkObj_A *self, s32 *out, f32 dy, f32 dx) {
     Vec t;
     Vec a;
     Vec b;
@@ -198,11 +200,11 @@ void func_09ACF6B0_game_task(char *self, s32 *out, f32 dy, f32 dx) {
     f32 x1;
     f32 y1;
 
-    if (*(u8 *)(self + 0x542) == 0xFF) {
+    if (self->unk542 == 0xFF) {
         return;
     }
-    func_09AB9FC8_game_task(self, *(u8 *)(self + 0x542), &t, 0);
-    vec_copy(&a, (Vec *)(self + 0x200));
+    func_09AB9FC8_game_task(self, self->unk542, &t, 0);
+    vec_copy(&a, (Vec *)((char *)self + 0x200));
     vec_copy(&b, &t);
     a.y = 0.0f;
     b.y = 0.0f;
@@ -210,7 +212,7 @@ void func_09ACF6B0_game_task(char *self, s32 *out, f32 dy, f32 dx) {
     x1 = vec_dist(&a, &b);
     x1 = vfabs(x1 + dx);
     y0 = t.y + dy;
-    y1 = *(f32 *)(self + 0x204);
+    y1 = self->unk204;
     v.x = x1 - x0;
     v.y = 0.0f;
     v.z = y1 - y0;

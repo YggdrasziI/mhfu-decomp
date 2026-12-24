@@ -52,15 +52,15 @@ static inline void rot_yp(float *pa, Vec *v) {
     }
 }
 
-static inline u8 frame_scaled(char *p, f32 t) {
-    if (*(f32 *)(p + 0x4B0) != 1.0f) {
-        t *= *(f32 *)(p + 0x4B0);
+static inline u8 frame_scaled(UnkObj_A *p, f32 t) {
+    if (p->unk4B0 != 1.0f) {
+        t *= p->unk4B0;
     }
-    return func_08864348(p + 0x80, 0, t);
+    return func_08864348(p->unk80, 0, t);
 }
 
 void func_09D1E908_em55(UnkObj_A *p) {
-    Sub *s = (Sub *)((char *)p + 0x790);
+    Sub *s = (Sub *)(p->unk790);
     f32 f;
 
     if (p->unk324 != s->id) {
@@ -230,7 +230,7 @@ void func_09D1E908_em55(UnkObj_A *p) {
         }
         break;
     case 0x3f6:
-        if (frame_scaled((char *)p, 2.0f)) {
+        if (frame_scaled(p, 2.0f)) {
             func_09C9BAF0(p, 0x1a, 1.0f);
         }
         break;
@@ -401,7 +401,7 @@ void func_09D1E908_em55(UnkObj_A *p) {
         }
         break;
     case 0x414:
-        if (frame_scaled((char *)p, 2.0f)) {
+        if (frame_scaled(p, 2.0f)) {
             func_09C9BAF0(p, 0x1a, 1.0f);
         }
         break;

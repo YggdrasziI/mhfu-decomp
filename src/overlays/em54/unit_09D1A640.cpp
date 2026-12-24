@@ -1,3 +1,4 @@
+#include "unk_objects.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -108,7 +109,7 @@ extern f32 D_09D350B0_em54[];
 extern Node *func_09B66C68(Unk09C18FD0 *);
 extern f32 func_09C3DA00(char *, Vec *);
 extern f32 func_088526B4(Unk089CC438 *);
-extern void func_09B674C0(Obj *, char *, s32, char *);
+extern void func_09B674C0(Obj *, UnkObj_A *, s32, char *);
 extern void func_09B671B8(Obj *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -279,7 +280,7 @@ void func_09D1A640_em54(Obj *p) {
             vec_rot_y(&e->vel, ANG(p->angY));
         }
     }
-    func_09B674C0(p, o, D_09D34E88_em54[p->kind] + acc, D_09D34E80_em54);
+    func_09B674C0(p, (UnkObj_A *)o, D_09D34E88_em54[p->kind] + acc, D_09D34E80_em54);
     p->w34 = D_09D34D60_em54[p->b26];
     p->w38 = 0;
     switch (p->kind) {

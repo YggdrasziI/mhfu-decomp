@@ -1,6 +1,7 @@
 /* unit_09B6F780: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B6F780_game_task.
  */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -97,11 +98,11 @@ extern s32 D_09BFE370_game_task[];
 extern char D_09BFE6D8_game_task[];
 extern Ent D_09BFE6E0_game_task[];
 extern s32 D_09BFEB88_game_task[];
-extern char *func_08865F68(char *, s32);
+extern char *func_08865F68(UnkObj_A *, s32);
 extern u16 func_088900C4(char *, s32);
-extern s16 func_088DA398(char *, u8);
+extern s16 func_088DA398(UnkObj_A *, u8);
 extern s32 func_09B67638_game_task(Obj *, s32);
-extern void func_09B674C0_game_task(Obj *, char *, s32, char *);
+extern void func_09B674C0_game_task(Obj *, UnkObj_A *, s32, char *);
 extern void func_09B6D350_game_task(Vec *, char *, s32 *, s16);
 extern void func_09B70070_game_task(Obj *);
 extern void func_09B70118_game_task(Obj *);
@@ -296,12 +297,12 @@ void func_09B6F780_game_task(Obj *o) {
     owner = o->owner;
     o->hC2 = 0;
     func_09B67638_game_task(o, D_09BFEB88_game_task[o->kind]);
-    func_09B674C0_game_task(o, o->owner, o->kind + 1, D_09BFE6D8_game_task);
+    func_09B674C0_game_task(o, (UnkObj_A *)o->owner, o->kind + 1, D_09BFE6D8_game_task);
     sub->b38 = 0;
     if (o->kind != 0x20) {
         func_09B70070_game_task(o);
         func_09B70118_game_task(o);
-        s = func_088DA398(owner, 8);
+        s = func_088DA398((UnkObj_A *)owner, 8);
         if (s < 0) {
             if (o->hD0 % 100 < -s) {
                 sub->b38 = 2;
@@ -376,7 +377,7 @@ void func_09B6F780_game_task(Obj *o) {
         o->vB0.y = -(e->f10 + amp2 * func_09B72608_game_task(o, o->hD0 >> 1, 0xF));
         break;
     case 2:
-        func_08865F68(owner, o->hC4);
+        func_08865F68((UnkObj_A *)owner, o->hC4);
         o->vA0.x = base + amp * func_09B72608_game_task(o, o->hD0 >> 2, 0xE);
         if ((o->hD0 >> 3) & 1) {
             o->vA0.x = -o->vA0.x;

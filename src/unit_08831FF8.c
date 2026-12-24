@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -13,12 +14,12 @@ typedef unsigned char u8;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62D90;
 extern char *D_08A62C50;
-extern u16 func_088D72A4(char *, s32, s32, u8);
+extern u16 func_088D72A4(UnkObj_A *, s32, s32, u8);
 extern void func_088860A0(char *, s32);
 extern s32 func_0885B21C(char *, s32);
 extern u8 func_08830728(char *, s8, s16, s16);
 
-s16 func_08831FF8(char *arg0, char *arg1, s32 arg2, s32 arg3, u8 arg4, s32 arg5) {
+s16 func_08831FF8(char *arg0, UnkObj_A *arg1, s32 arg2, s32 arg3, u8 arg4, s32 arg5) {
     u16 r;
 
     if (*(u8 *)(arg0 + 0x52F) != 0) {
@@ -33,7 +34,7 @@ s16 func_08831FF8(char *arg0, char *arg1, s32 arg2, s32 arg3, u8 arg4, s32 arg5)
     case 0:
     case 1:
         if (arg4 & 2) {
-            if (*(u16 *)(arg1 + 0x1E6) == D_089CC438->unk28) {
+            if (arg1->unk1E6 == D_089CC438->unk28) {
                 func_088860A0(D_08A62D90, arg2);
             }
         }
@@ -59,7 +60,7 @@ s16 func_08831FF8(char *arg0, char *arg1, s32 arg2, s32 arg3, u8 arg4, s32 arg5)
         *(s16 *)(arg0 + 0x58E) = arg2;
         *(u8 *)(arg0 + 0x593) = arg5;
         if (arg4 & 2) {
-            if (*(u16 *)(arg1 + 0x1E6) == D_089CC438->unk28) {
+            if (arg1->unk1E6 == D_089CC438->unk28) {
                 func_088860A0(D_08A62D90, arg2);
             }
         }

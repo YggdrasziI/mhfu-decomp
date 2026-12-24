@@ -4,6 +4,7 @@
  * two initialised vectors (0x09B03A10, 0x09B03A20), pointer to member
  * {0, -1, func_09A77DD0_lobby_task} (0x09B03A30).
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -56,7 +57,7 @@ extern void func_09ADC3C8_lobby_task(char *);
 extern void func_09ADC250_lobby_task(char *);
 extern void func_09ADBB50_lobby_task(char *, u16);
 extern char *func_09ADC438_lobby_task(char *, u8);
-extern void func_09ABD3B8_lobby_task(char *, s32, u16);
+extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, u16);
 extern void func_09AB5078_lobby_task(char *);
 extern void func_09A78508_lobby_task(char *);
 extern void func_09A6C180_lobby_task(char *);
@@ -107,7 +108,7 @@ void func_09A76AB8_lobby_task(char *arg0) {
             }
             return;
         }
-        func_09ABD3B8_lobby_task(q, 0, 0x81);
+        func_09ABD3B8_lobby_task((UnkObj_A *)q, 0, 0x81);
         *(f32 *)(o + 0x200) = 15175.0f;
         *(f32 *)(o + 0x204) = -17.0f;
         *(f32 *)(o + 0x208) = 2214.0f;

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B278E0_game_task.
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 
@@ -30,13 +31,13 @@ extern void func_09C6F5E8(char *, s32, f32);
 extern void func_09C8A430(float, char *, s32, s32);
 extern void func_09ACD390_game_task(char *, s32, Vec *, f32);
 extern void func_09B27860_game_task(void *, s32, u8, f32);
-extern void func_09B63C58_game_task(Unk09C18FD0 *, char *, char *, s32);
-extern void func_09B65300_game_task(Unk09C18FD0 *, char *, s32);
+extern void func_09B63C58_game_task(Unk09C18FD0 *, UnkObj_A *, char *, s32);
+extern void func_09B65300_game_task(Unk09C18FD0 *, UnkObj_A *, s32);
 
 #define KEY(k) func_08864348(p + 0x80, 0, k)
 #define KEY2(k) func_08864408(p + 0x80, 0, k)
 #define SPD(p) (*(f32 *)((p) + 0x220))
-#define FX(n) func_09B65300_game_task(D_09C18FD0_game_task, p, n)
+#define FX(n) func_09B65300_game_task(D_09C18FD0_game_task, (UnkObj_A *)p, n)
 #define SE(f, a, b) func_09C8A430(f, p, a, b)
 #define MOT(a, b, f) func_09B27860_game_task(p, a, b, f)
 #define KIND (*(u8 *)(p + 0x1E8))
@@ -73,8 +74,8 @@ void func_09B278E0_game_task(char *p) {
     case 0x3F3:
         if (KEY(8.0f)) {
             MOT(1, 0x28, 2.0f * SPD(p));
-            func_09B63C58_game_task(D_09C18FD0_game_task, p, p + 0x200, 5);
-            func_09B63C58_game_task(D_09C18FD0_game_task, p, p + 0x200, 6);
+            func_09B63C58_game_task(D_09C18FD0_game_task, (UnkObj_A *)p, p + 0x200, 5);
+            func_09B63C58_game_task(D_09C18FD0_game_task, (UnkObj_A *)p, p + 0x200, 6);
         }
         if (KIND == 0x43 || KIND == 0x57) {
             if (KEY(190.0f)) {
@@ -421,7 +422,7 @@ void func_09B278E0_game_task(char *p) {
             MOT(1, 0x28, 2.0f * SPD(p));
         }
         if (KEY(80.0f)) {
-            func_09B63C58_game_task(D_09C18FD0_game_task, p, p + 0x200, 5);
+            func_09B63C58_game_task(D_09C18FD0_game_task, (UnkObj_A *)p, p + 0x200, 5);
         }
         break;
     }

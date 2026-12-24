@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 
@@ -15,7 +15,7 @@ typedef unsigned short u16;
 
 extern s16 D_0893B1BC[][4];
 
-extern u8 func_088D6AC8(char *, s32);
+extern u8 func_088D6AC8(UnkObj_A *, s32);
 extern u8 func_088DAE98(char *, s32);
 
 static inline float cos_vfpu(float x) {
@@ -44,7 +44,7 @@ u32 func_08840F30(char *arg0, s16 arg1) {
     col = 0xFFF0F000;
     d = 0;
     if (*(u16 *)(p + 0x626) == 0) {
-        k = func_088D6AC8(p, 0x31);
+        k = func_088D6AC8((UnkObj_A *)p, 0x31);
         if (k != 0x7F) {
             if ((u8)func_088DAE98(p, 0x80) == 0) {
                 switch (k) {

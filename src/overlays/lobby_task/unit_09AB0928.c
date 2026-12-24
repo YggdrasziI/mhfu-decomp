@@ -25,8 +25,8 @@ void func_09AB0928_lobby_task(UnkObj_A *o, char *m) {
     } else {
         *(u16 *)((char *)o + 0x320) = angle;
     }
-    *(f32 *)((char *)o + 0x650) = *(f32 *)(m + 0xC);
-    *(f32 *)((char *)o + 0x658) = *(f32 *)(m + 0x10);
+    o->unk650 = *(f32 *)(m + 0xC);
+    o->unk658 = *(f32 *)(m + 0x10);
     if (*(u8 *)(m + 0x19) != 0) {
         *(s32 *)((char *)o + 0x10F8) |= 1;
     } else {

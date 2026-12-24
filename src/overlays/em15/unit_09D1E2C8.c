@@ -80,10 +80,10 @@ void func_09D1E2C8_em15(UnkObj_A *p, s32 a1, u8 a2) {
     case 15:
     case 16:
         if (p->unk542 == 0xFF) {
-            *(s32 *)((char *)p + 0x76C) = 0x451C4000; /* 2500.0f */
+            *(s32 *)&p->unk76C = 0x451C4000; /* 2500.0f */
             break;
         }
-        *(char * *)((char *)p + 0x2F4) = func_088DCEBC(D_09A4F0C4, p->unk542);
+        *(char **)&p->pad2F0[4] = func_088DCEBC(D_09A4F0C4, p->unk542);
         func_09AB9FC8(p, p->unk542, &v, 0);
         vec_set((Vec *)&p->unk5D0, v.x, v.y, v.z, 1.0f);
         d = dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0);

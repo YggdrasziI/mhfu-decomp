@@ -4,6 +4,7 @@
  * Owns a pointer to virtual member, 12 bytes, 8-aligned: 0x09C0ABC0
  * {0, 0x10, 0} (v10). `prev` is passed uninitialised on the first pass.
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 #pragma optimize_for_size off
 
@@ -62,7 +63,7 @@ extern char *D_08A631A0;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern u8 D_09C0AAB0_game_task[];
 extern s16 D_09C0A8A8_game_task[];
-extern char *func_08865F68(char *, s32);
+extern char *func_08865F68(UnkObj_A *, s32);
 extern u16 func_088900C4(char *, s32);
 extern Node *func_09B66C68_game_task(Unk09C18FD0 *);
 extern void func_09B9AE38_game_task(Obj *, Part *, Part *, char *, char *, s32);
@@ -79,7 +80,7 @@ void func_09B939E8_game_task(Obj *o) {
     Part *p = (Part *)base;
     Part *prev;
     s16 n = D_09C0A8A8_game_task[o->kind];
-    char *m = func_08865F68(o->e, D_09C0AAB0_game_task[o->kind]);
+    char *m = func_08865F68((UnkObj_A *)o->e, D_09C0AAB0_game_task[o->kind]);
     s16 i;
 
     *(s16 *)(base + 0xA02) = 1;

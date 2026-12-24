@@ -5,6 +5,8 @@
  * columns 2, 3 and 4 carry their own splat names (D_089A9450, D_089A9454,
  * D_089A9458) and are declared as separate arrays of the same row type.
  */
+#include "unk_objects.h"
+
 /* game_sub.ovl 0x09C56938 */
 typedef signed char s8;
 typedef unsigned char u8;
@@ -21,13 +23,13 @@ extern Tbl D_089A9454[];
 extern Tbl D_089A9458[];
 extern char *D_08A62D8C;
 extern char *D_08A631A0;
-extern u8 func_08865BAC(void *);
-extern s32 func_08866284(void *);
+extern u8 func_08865BAC(UnkObj_A *);
+extern s32 func_08866284(UnkObj_A *);
 extern u16 func_088900C4(char *, s32);
 extern s32 func_08883DE4(char *, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
 
 static inline s32 play(char *p, s32 v) {
-    return func_08883DE4(D_08A62D8C, 1, v, 0, func_08866284(p), 0, p + 0x200,
+    return func_08883DE4(D_08A62D8C, 1, v, 0, func_08866284((UnkObj_A *)p), 0, p + 0x200,
                          *(s32 *)(p + 0x408), *(s32 *)(p + 0x40C), 0, 0);
 }
 
@@ -47,7 +49,7 @@ s32 func_09C56938_game_sub(char *p, s32 mode) {
     c = (*(s8 **)((char *)D_089A9450 + *(u8 *)(p + 0x4E0) * 20))[*(u16 *)(p + 0x53C)];
     d = (*(s8 **)((char *)D_089A9454 + *(u8 *)(p + 0x4E0) * 20))[*(u16 *)(p + 0x53E)];
     r = 0;
-    if ((func_08865BAC(p) & 0xFF) == 1) {
+    if ((func_08865BAC((UnkObj_A *)p) & 0xFF) == 1) {
         switch (mode) {
         case 0:
             if (a != c && c != 0) {

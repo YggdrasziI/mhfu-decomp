@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C9A5F0_game_sub.
  */
+#include "unk_objects.h"
 
 /* func_09C9A5F0_game_sub: if arg1 is non-null and func_08865BAC(arg1) is
  * non-zero, creates an object with func_09C2F6D8_game_sub, initialises it
@@ -13,7 +14,7 @@ typedef int s32;
 typedef unsigned char u8;
 
 extern char *D_09D19760_game_sub;
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern char *func_09C2F6D8_game_sub(char *);
 extern void func_09C56ED8_game_sub(char *);
 
@@ -21,7 +22,7 @@ void func_09C9A5F0_game_sub(u8 arg0, char *arg1) {
     char *o;
     char *g;
 
-    if (arg1 != 0 && (u8)func_08865BAC(arg1) != 0) {
+    if (arg1 != 0 && (u8)func_08865BAC((UnkObj_A *)arg1) != 0) {
         o = func_09C2F6D8_game_sub(D_09D19760_game_sub);
         if (o != 0) {
             func_09C56ED8_game_sub(o);

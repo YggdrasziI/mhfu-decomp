@@ -66,7 +66,7 @@ void func_09D4F100_em75(V24 *arg0) {
         return;
     } else {
         func_09B67638(arg0, 0x200);
-        func_09B674C0(arg0, e, 1, D_09D61E20_em75);
+        func_09B674C0(arg0, (UnkObj_A *)e, 1, D_09D61E20_em75);
         *(s32 *)(o + 0x34) = D_09D61DE8_em75[*(u8 *)(o + 0x26)];
         *(s32 *)(o + 0x38) = 0;
         *(u16 *)(o + 0x18) = e->unk29A;

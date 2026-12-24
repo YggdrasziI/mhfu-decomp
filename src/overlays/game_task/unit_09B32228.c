@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B32228_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B32228_game_task: 1 or 2 from the byte at +0x790+0x5E when the
  * bytes at +0x298/+0x299 are 6/2; otherwise 1 when the state at +0x324 is
@@ -14,20 +15,20 @@ typedef int s32;
 
 extern u8 func_08864408(char *, s32, float);
 
-static inline s32 win(char *p) {
-    if (func_08864408(p + 0x80, 0, 36.0f) != 0 && func_08864408(p + 0x80, 0, 382.0f) == 0) {
+static inline s32 win(UnkObj_A *p) {
+    if (func_08864408(p->unk80, 0, 36.0f) != 0 && func_08864408(p->unk80, 0, 382.0f) == 0) {
         return 1;
     }
     return 0;
 }
 
-s32 func_09B32228_game_task(char *p) {
-    char *s = p + 0x790;
+s32 func_09B32228_game_task(UnkObj_A *p) {
+    char *s = p->unk790;
 
-    if (*(u8 *)(p + 0x298) == 6 && *(u8 *)(p + 0x299) == 2) {
+    if (p->unk298 == 6 && p->unk299 == 2) {
         return (*(u8 *)(s + 0x5E) != 0) ? 1 : 2;
     }
-    switch (*(u16 *)(p + 0x324)) {
+    switch (p->unk324) {
     case 0x421:
         if ((u8)win(p)) {
             return 1;

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_0886A8AC */
@@ -81,19 +82,19 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern u16 D_089A7EB0[];
 
-extern char *func_0886DD3C(char *, char *);
+extern char *func_0886DD3C(char *, UnkObj_A *);
 extern u8 func_0886D8A8(char *, s16);
 extern u8 func_0884FC74(Unk089CC438 *, u8);
 extern s16 func_09ACBF40(char *);
 extern s32 func_08872CC0(s32, s8, s8);
-extern u8 func_0886AA28(char *, char *);
-extern void func_09AC7668(char *);
+extern u8 func_0886AA28(char *, UnkObj_A *);
+extern void func_09AC7668(UnkObj_A *);
 
 s32 func_0886A8AC(char *arg0, char *arg1) {
     char *p;
     u16 lim;
 
-    p = func_0886DD3C(arg0, arg1);
+    p = func_0886DD3C(arg0, (UnkObj_A *)arg1);
     if (p != 0) {
     if (*(s16 *)(p + 0x2E) & 1) {
         return 0;
@@ -113,7 +114,7 @@ s32 func_0886A8AC(char *arg0, char *arg1) {
     *(s16 *)(p + 0x32) = *(s16 *)(arg1 + 0x2E4);
     switch (*(s8 *)(p + 0xB)) {
     case 1:
-        if (func_0886AA28(arg0, arg1) == 1) {
+        if (func_0886AA28(arg0, (UnkObj_A *)arg1) == 1) {
             break;
         }
     case 0:
@@ -126,7 +127,7 @@ s32 func_0886A8AC(char *arg0, char *arg1) {
     }
     *(u16 *)(arg1 + 0x29A) = *(u16 *)(p + 0x8);
     ((VF4 *)arg1)->vfunc_F4();
-    func_09AC7668(arg1);
+    func_09AC7668((UnkObj_A *)arg1);
     return *(s8 *)(p + 0x4);
     }
     return 0;

@@ -1,7 +1,7 @@
 /* unit_09C38AA8: 0x09C38AA8-0x09C391C8, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C38AA8_game_sub.
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 /* func_09C38AA8_game_sub (game_sub.ovl, ULES01213)
  *
@@ -100,7 +100,7 @@ extern "C" {
 extern Store **D_09A4F060;
 
 extern u8 func_09C3A458_game_sub(Ctx *, Vec *);
-extern u8 func_088DA324(char *, char *);
+extern u8 func_088DA324(UnkObj_A *, UnkObj_A *);
 extern void func_09C3B4C0_game_sub(Ctx *, Vec *);
 extern s32 *func_09C41690_game_sub(Ctx *, s32, s32);
 extern void func_09C3C100_game_sub(Buf *, s32);
@@ -289,7 +289,7 @@ void func_09C38AA8_game_sub(Ctx *arg0, Vec *arg1, Vec *arg2, f32 f, u16 mask2, C
     pos = &arg4->pos;
     n = 0;
     loc.dist = vec_dist(&loc.p0, &loc.p1);
-    mask = func_088DA324((char *)arg4, (char *)arg4) == 1 ? 0x7FFF : 0xFFFF;
+    mask = func_088DA324((UnkObj_A *)arg4, (UnkObj_A *)arg4) == 1 ? 0x7FFF : 0xFFFF;
     func_09C3B4C0_game_sub(arg0, arg2);
     for (i = arg0->u.s.x0; i <= arg0->u.s.x1; i++) {
         for (j = arg0->u.s.y0; j <= arg0->u.s.y1; j++) {

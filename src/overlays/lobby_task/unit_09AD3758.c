@@ -22,7 +22,7 @@ extern void func_08882D20(char *, s32, s32);
 extern void func_08882B58(char *, s32, s32);
 extern u8 func_08864348(f32, char *, s32);
 extern void func_088C5A8C(char *);
-extern void func_088C5DA4(char *, s32);
+extern void func_088C5DA4(char *, UnkObj_A *);
 extern void func_09C1C048(char *);
 extern void func_09A7BA50_lobby_task(char *, s32);
 extern s32 func_09A9F0C0_lobby_task(char *, s32);
@@ -54,7 +54,7 @@ void func_09AD3758_lobby_task(UnkObj_A *p) {
         if (p->unk1D6 == 0) {
             p->unk1D6 = 7;
             p->unk204 += 500.0f;
-            func_088C5DA4(D_09A4F060, (s32)p);
+            func_088C5DA4(D_09A4F060, p);
             p->unk1D7 = 0;
             p->unk1D5 += 1;
         }
@@ -156,9 +156,9 @@ void func_09AD3758_lobby_task(UnkObj_A *p) {
         p->unk1D6 -= 1;
         if (p->unk1D6 == 0) {
             p->unk4B0 = p->unk200;
-            *(f32 *)((char *)p + 0x4B4) = p->unk204;
-            *(f32 *)((char *)p + 0x4B8) = p->unk208;
-            *(f32 *)((char *)p + 0x4BC) = p->unk20C;
+            *(f32 *)&p->unk4B4 = p->unk204;
+            *(f32 *)&p->pad4B8[0] = p->unk208;
+            *(f32 *)&p->pad4BC[0] = p->unk20C;
             *(s32 *)(D_09B22D70_lobby_task + 0x2C) = func_09A9F320_lobby_task(D_09B22D70_lobby_task, p->unk480);
             *(u8 *)(D_09B22D70_lobby_task + 0x3B) = p->unk480;
             *(u16 *)(D_09B22D70_lobby_task + 0x3E) = func_09A9F850_lobby_task(D_09B22D70_lobby_task);
@@ -169,9 +169,9 @@ void func_09AD3758_lobby_task(UnkObj_A *p) {
         break;
     case 13:
         p->unk200 = p->unk4B0;
-        p->unk204 = *(f32 *)((char *)p + 0x4B4);
-        p->unk208 = *(f32 *)((char *)p + 0x4B8);
-        p->unk20C = *(f32 *)((char *)p + 0x4BC);
+        p->unk204 = *(f32 *)&p->unk4B4;
+        p->unk208 = *(f32 *)&p->pad4B8[0];
+        p->unk20C = *(f32 *)&p->pad4BC[0];
         switch (func_09A9F0C0_lobby_task(D_09B22D70_lobby_task, 0)) {
         case 0:
             func_09ABD108_lobby_task(p, 0x417, 0x18, 0x34, 0);

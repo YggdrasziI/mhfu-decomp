@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CC5220_game_sub.
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 
@@ -51,8 +52,8 @@ extern Vec D_09CF8E60_game_sub;
 extern Vec D_09CF8E70_game_sub;
 extern Pt D_09CF8E24_game_sub[];
 
-extern u8 func_08865BAC(char *);
-extern void func_09ACB3E0(char *, s32, s32, s32, s32, Vec *, s32);
+extern u8 func_08865BAC(UnkObj_A *);
+extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 extern void func_09B64DF8(Unk09C18FD0 *, Vec *, s32, s32, u16);
 extern void func_08812F18(char *, s32, Vec *);
 
@@ -76,7 +77,7 @@ void func_09CC5220_game_sub(Obj *o) {
     case 0:
         for (i = 0; i < 20; i++) {
             e = get_entry(D_09C121B0, i);
-            if (e != 0 && (u8)func_08865BAC(e) != 0) {
+            if (e != 0 && (u8)func_08865BAC((UnkObj_A *)e) != 0) {
                 k = *(u8 *)(e + 0x1E8);
                 if (k == 2 || k == 0x24 || k == 0x47) {
                     break;
@@ -95,8 +96,8 @@ void func_09CC5220_game_sub(Obj *o) {
             if (!(*(f32 *)(e + 0x208) > 19700.0f)) return;
             if (!(*(f32 *)(e + 0x208) < 20200.0f)) return;
         }
-        func_09ACB3E0(e, 0x36, D_089AA1C8[*(u8 *)(e + 0x1E8)], 0x80, o->b18, &D_09CF8E60_game_sub, 10);
-        func_09ACB3E0(e, 0x37, D_089AA1C8[*(u8 *)(e + 0x1E8)], 0x80, o->b18, &D_09CF8E70_game_sub, 10);
+        func_09ACB3E0((UnkObj_A *)e, 0x36, D_089AA1C8[*(u8 *)(e + 0x1E8)], 0x80, o->b18, &D_09CF8E60_game_sub, 10);
+        func_09ACB3E0((UnkObj_A *)e, 0x37, D_089AA1C8[*(u8 *)(e + 0x1E8)], 0x80, o->b18, &D_09CF8E70_game_sub, 10);
         o->state++;
         o->vel = -100.0f;
         v.x = o->pos.x;
@@ -127,7 +128,7 @@ void func_09CC5220_game_sub(Obj *o) {
         }
         for (i = 0; i < 20; i++) {
             e = get_entry(D_09C121B0, i);
-            if (e != 0 && (u8)func_08865BAC(e) != 0) {
+            if (e != 0 && (u8)func_08865BAC((UnkObj_A *)e) != 0) {
                 k = *(u8 *)(e + 0x1E8);
                 if (k == 2 || k == 0x24 || k == 0x47) {
                     break;
@@ -144,11 +145,11 @@ void func_09CC5220_game_sub(Obj *o) {
         o->timer = 0;
         for (i = 0; i < 20; i++) {
             e = get_entry(D_09C121B0, i);
-            if (e != 0 && (u8)func_08865BAC(e) != 0) {
+            if (e != 0 && (u8)func_08865BAC((UnkObj_A *)e) != 0) {
                 k = *(u8 *)(e + 0x1E8);
                 if (k == 2 || k == 0x24 || k == 0x47) {
-                    func_09ACB3E0(e, 0x38, D_089AA1C8[k], 0x80, o->b18, &D_09CF8E60_game_sub, 10);
-                    func_09ACB3E0(e, 0x39, D_089AA1C8[*(u8 *)(e + 0x1E8)], 0x80, o->b18, &D_09CF8E70_game_sub, 10);
+                    func_09ACB3E0((UnkObj_A *)e, 0x38, D_089AA1C8[k], 0x80, o->b18, &D_09CF8E60_game_sub, 10);
+                    func_09ACB3E0((UnkObj_A *)e, 0x39, D_089AA1C8[*(u8 *)(e + 0x1E8)], 0x80, o->b18, &D_09CF8E70_game_sub, 10);
                     return;
                 }
             }

@@ -1,6 +1,7 @@
 /* unit_09AB3F30: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB3F30_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* State byte at +0x1D5: aims (angle at +0x320, height at +0x2C4) and draws the prompt. */
@@ -30,7 +31,7 @@ extern char D_09B07CA8_lobby_task[];
 
 extern void func_088C60FC(char *, s32, char *, s32, s32, s32);
 extern void func_08813388(char *, s32);
-extern void func_08813560(char *, s8, s32, s8);
+extern void func_08813560(char *, s8, UnkObj_A *, s8);
 extern char *func_09C33980(char *, s32);
 extern void func_08890E08(char *, s8);
 extern void func_08825DA8(char *);
@@ -40,10 +41,10 @@ extern void func_08891474(char *, s16, s16, char *, ...);
 extern s32 func_08890E48(char *, char *);
 extern void func_08838B08(char *, s16, s16, s16, s16, u32, u8);
 extern void func_0882A9DC(char *, u16, u16, s32);
-extern void func_09AAEE70_lobby_task(char *, s32, s32, s32);
+extern void func_09AAEE70_lobby_task(UnkObj_A *, s32, s32, s32);
 extern char *func_09A7B790_lobby_task(char *, u16);
 extern s32 func_09A93AF8_lobby_task(char *);
-extern void func_09AB5098_lobby_task(char *);
+extern void func_09AB5098_lobby_task(UnkObj_A *);
 
 #define W(o, k) (*(s32 *)((o) + (k)))
 #define F(o, k) (*(f32 *)((o) + (k)))
@@ -137,7 +138,7 @@ void func_09AB3F30_lobby_task(char *p) {
                 }
             }
         }
-        func_09AB5098_lobby_task(p);
+        func_09AB5098_lobby_task((UnkObj_A *)p);
         H(p, 0x680) = (s32)(0.5f + 65536.0f * (10.0f * (F(p, 0x2C4) / 100.0f)) / 360.0f);
         g = D_089CBBEC;
         B(g, 0x534) = 9;
@@ -173,7 +174,7 @@ void func_09AB3F30_lobby_task(char *p) {
             B(p, 0x564) = 0;
             W(p, 0x614) &= ~0x1000;
             W(D_09CFBBF0, 8) = 2;
-            func_09AAEE70_lobby_task(p, 8, 0x10, 0);
+            func_09AAEE70_lobby_task((UnkObj_A *)p, 8, 0x10, 0);
         }
         break;
     }

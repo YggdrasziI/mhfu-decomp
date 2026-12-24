@@ -1,16 +1,18 @@
+#include "unk_objects.h"
+
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-extern void func_09AD9860(char *s, f32 a, f32 b, u16 flags);
-extern void func_09AC8690(char *arg0, s32 arg1, s32 arg2, u8 arg3);
+extern void func_09AD9860(UnkObj_A *s, f32 a, f32 b, u16 flags);
+extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
 
 void func_09D1E940_em02(char *p, s32 a1, u8 a2) {
     *(f32 *)(p + 0x4B0) = 1.0f;
     switch ((u16)a1) {
     case 0:
-        func_09AD9860(p, 1000.0f, 500.0f, 0);
+        func_09AD9860((UnkObj_A *)p, 1000.0f, 500.0f, 0);
         break;
     case 1:
         break;
@@ -19,5 +21,5 @@ void func_09D1E940_em02(char *p, s32 a1, u8 a2) {
     default:
         return;
     }
-    func_09AC8690(p, 1, a1, a2);
+    func_09AC8690((UnkObj_A *)p, 1, a1, a2);
 }

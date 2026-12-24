@@ -20,16 +20,16 @@ void func_09ABF280_lobby_task(UnkObj_A *o, s32 kind) {
         ++o->unk1D5;
         switch ((s8)kind) {
         case 0:
-            func_09ABD0A0_lobby_task(o, 0x291, 8, 0);
+            func_09ABD0A0_lobby_task((UnkObj_A *)o, 0x291, 8, 0);
             break;
         case 1:
-            func_09ABD0A0_lobby_task(o, 0x290, 8, 0);
+            func_09ABD0A0_lobby_task((UnkObj_A *)o, 0x290, 8, 0);
             break;
         }
         break;
     case 1:
         if (*(s32 *)pl == 6) {
-            func_09ABD3B8_lobby_task(o, 0, 0x65);
+            func_09ABD3B8_lobby_task((UnkObj_A *)o, 0, 0x65);
         }
         break;
     }

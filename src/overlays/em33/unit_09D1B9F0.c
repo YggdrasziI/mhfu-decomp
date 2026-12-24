@@ -94,7 +94,7 @@ void func_09D1B9F0_em33(UnkObj_A *o) {
             func_09AC8DE0(o, p);
         }
         if (func_08864408(o->unk80, 0, 36.0f)) {
-            *(s32 *)((char *)o + 0x4B0) = 0;
+            *(s32 *)&o->unk4B0 = 0;
         }
         func_09C3F640(D_09D1A060, o, (Vec *)&o->unk200, (f32 *)&o->unk2CC);
         if (flag && o->unk204 <= o->unk2CC) {

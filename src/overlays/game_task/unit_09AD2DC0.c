@@ -4,7 +4,7 @@
  * Member names are hypotheses read from the code. Speed setting: the loop
  * steps self + i * 4 and self + i * 2 in saved registers.
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef signed char s8;
@@ -22,9 +22,9 @@ extern s32 *D_09BCE2C0_game_task[];
 extern u16 D_09CE4808[];
 
 extern char *func_088DCEBC(s32, s32);
-extern s32 func_08865C88(char *, s32);
-extern s32 *func_09AD2B18_game_task(char *self, u8 k, u8 i);
-extern void func_09AD29F8_game_task(char *self, s32 a, s32 b, u8 i);
+extern s32 func_08865C88(UnkObj_A *, s32);
+extern s32 *func_09AD2B18_game_task(UnkObj_A *self, u8 k, u8 i);
+extern void func_09AD29F8_game_task(UnkObj_A *self, s32 a, s32 b, u8 i);
 
 void func_09AD2DC0_game_task(char *self) {
     s32 *tbl;
@@ -94,13 +94,13 @@ void func_09AD2DC0_game_task(char *self) {
             m = (m != 0xFFFF) ? m : idx;
             if (m != 0xC || (*(u8 *)(self + 0x1E8) != 0x36 && *(u8 *)(self + 0x1E8) != 0x3C &&
                              *(u8 *)(self + 0x1E8) != 0x40 && *(u8 *)(self + 0x1E8) != 0x41)) {
-                r = func_09AD2B18_game_task(self, 2, i);
-                func_09AD29F8_game_task(self, r[0], r[1], i);
+                r = func_09AD2B18_game_task((UnkObj_A *)self, 2, i);
+                func_09AD29F8_game_task((UnkObj_A *)self, r[0], r[1], i);
             }
         }
-        if (func_08865C88(e, 0x10000) != 0 && *(u16 *)(self + 0x29A) == *(u16 *)(e + 0x29A)) {
-            r = func_09AD2B18_game_task(self, 8, i);
-            func_09AD29F8_game_task(self, r[0], r[1], i);
+        if (func_08865C88((UnkObj_A *)e, 0x10000) != 0 && *(u16 *)(self + 0x29A) == *(u16 *)(e + 0x29A)) {
+            r = func_09AD2B18_game_task((UnkObj_A *)self, 8, i);
+            func_09AD29F8_game_task((UnkObj_A *)self, r[0], r[1], i);
             if (r[0] != 0) {
                 *(u8 *)(self + 0x503) |= (u8)bit;
                 *(s16 *)(self + 0x514 + i * 2) =

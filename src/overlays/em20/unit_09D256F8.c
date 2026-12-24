@@ -1,19 +1,20 @@
 /* func_09D256F8_em20 (em20.ovl, ULES01213) */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned char u8;
 
-extern void func_09D258F0_em20(char *);
-extern void func_09D25988_em20(char *);
-extern void func_09D25A20_em20(char *);
-extern void func_09D25AB8_em20(char *);
+extern void func_09D258F0_em20(UnkObj_A *);
+extern void func_09D25988_em20(UnkObj_A *);
+extern void func_09D25A20_em20(UnkObj_A *);
+extern void func_09D25AB8_em20(UnkObj_A *);
 extern void func_09D25B50_em20(char *);
 extern void func_09D25B58_em20(char *);
 extern void func_09D25C80_em20(char *);
-extern void func_09D25DA8_em20(char *);
+extern void func_09D25DA8_em20(UnkObj_A *);
 extern void func_09D25E98_em20(char *);
 extern void func_09D26010_em20(char *);
-extern void func_09D26198_em20(char *);
+extern void func_09D26198_em20(UnkObj_A *);
 extern void func_09D26230_em20(char *);
 extern void func_09D26338_em20(char *);
 extern void func_09D26468_em20(char *);
@@ -23,7 +24,7 @@ extern void func_09D26790_em20(char *);
 extern void func_09D26878_em20(char *);
 extern void func_09D269B8_em20(char *);
 extern void func_09D26AB0_em20(char *);
-extern void func_09D26BA8_em20(char *);
+extern void func_09D26BA8_em20(UnkObj_A *);
 extern void func_09D26CF0_em20(char *);
 extern void func_09D26E80_em20(char *);
 extern void func_09D26FA8_em20(char *);
@@ -33,16 +34,16 @@ extern void func_09D271F8_em20(char *, s32);
 void func_09D256F8_em20(char *arg0) {
     switch (*(u8 *)(arg0 + 0x299)) {
     case 0:
-        func_09D258F0_em20(arg0);
+        func_09D258F0_em20((UnkObj_A *)arg0);
         break;
     case 1:
-        func_09D25988_em20(arg0);
+        func_09D25988_em20((UnkObj_A *)arg0);
         break;
     case 2:
-        func_09D25A20_em20(arg0);
+        func_09D25A20_em20((UnkObj_A *)arg0);
         break;
     case 3:
-        func_09D25AB8_em20(arg0);
+        func_09D25AB8_em20((UnkObj_A *)arg0);
         break;
     case 4:
         func_09D25B50_em20(arg0);
@@ -54,7 +55,7 @@ void func_09D256F8_em20(char *arg0) {
         func_09D25C80_em20(arg0);
         break;
     case 7:
-        func_09D25DA8_em20(arg0);
+        func_09D25DA8_em20((UnkObj_A *)arg0);
         break;
     case 8:
         func_09D25E98_em20(arg0);
@@ -63,7 +64,7 @@ void func_09D256F8_em20(char *arg0) {
         func_09D26010_em20(arg0);
         break;
     case 10:
-        func_09D26198_em20(arg0);
+        func_09D26198_em20((UnkObj_A *)arg0);
         break;
     case 11:
         func_09D26230_em20(arg0);
@@ -93,7 +94,7 @@ void func_09D256F8_em20(char *arg0) {
         func_09D26AB0_em20(arg0);
         break;
     case 20:
-        func_09D26BA8_em20(arg0);
+        func_09D26BA8_em20((UnkObj_A *)arg0);
         break;
     case 21:
         func_09D26CF0_em20(arg0);

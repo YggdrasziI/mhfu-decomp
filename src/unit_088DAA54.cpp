@@ -4,6 +4,7 @@
  *
  * C++: the code only matches when compiled as C++.
  */
+#include "unk_objects.h"
 
 typedef unsigned char u8;
 typedef int s32;
@@ -13,12 +14,12 @@ extern "C" {
 
 extern char D_089B64FC;
 
-void func_088DAA54(char *arg0) {
+void func_088DAA54(UnkObj_A *arg0) {
     u8 temp_v1;
 
-    temp_v1 = *(u8 *)(arg0 + 0x565);
+    temp_v1 = arg0->unk565;
     if (temp_v1 != 0) {
-        ((V6C_0 *) (arg0))->vfunc_6C(6, *(&D_089B64FC + temp_v1), 0);
+        ((V6C_0 *) ((char *)arg0))->vfunc_6C(6, *(&D_089B64FC + temp_v1), 0);
     }
 }
 

@@ -1,6 +1,8 @@
 /* unit_09B846B8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B846B8_game_task.
  */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef short s16;
 typedef float f32;
@@ -21,7 +23,7 @@ typedef struct Link {
     s16 node;
 } Link;
 
-extern Mtx *func_08865F68(char *, s16);
+extern Mtx *func_08865F68(UnkObj_A *, s16);
 
 static inline void vec_xform(Vec *src, Mtx *m, Vec *dst) {
     asm {
@@ -40,7 +42,7 @@ void func_09B846B8_game_task(char *o) {
     Vec v;
     Mtx *m;
 
-    m = func_08865F68(l->owner, l->node);
+    m = func_08865F68((UnkObj_A *)l->owner, l->node);
     vec_xform(&l->ofs, m, &v);
     *(f32 *)(o + 0x40) = m->r[3].x + v.x;
     *(f32 *)(o + 0x44) = 50.0f + (m->r[3].y + v.y);

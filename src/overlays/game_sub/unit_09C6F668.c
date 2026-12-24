@@ -1,6 +1,7 @@
 /* unit_09C6F668: 0x09C6F668-0x09C6F720, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C6F668_game_sub.
  */
+#include "unk_objects.h"
 
 /* func_09C6F668_game_sub: if func_08865BAC accepts the entity, fills a stack
  * buffer with func_088D2B90 (count 3), stores the float at entity + 0x2CC in
@@ -16,7 +17,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern void func_088D2B90(char *, f32 *, s16);
 extern void func_09C6F5E8_game_sub(void *, s32, f32);
 extern void func_09C7F420_game_sub(void *, s32, s32, s32, f32);
@@ -25,7 +26,7 @@ void func_09C6F668_game_sub(char *ent, s32 kind, f32 f)
 {
     f32 buf[4];
 
-    if ((u8)func_08865BAC(ent) != 0) {
+    if ((u8)func_08865BAC((UnkObj_A *)ent) != 0) {
         func_088D2B90(ent, buf, 3);
         buf[1] = *(f32 *)(ent + 0x2CC);
         func_09C6F5E8_game_sub(buf, kind, f);

@@ -50,7 +50,7 @@ void func_09AE84D8_game_task(UnkObj_A *p, s32 a1, u8 a2) {
         func_09ACC7B8_game_task(p);
         break;
     case 0x16:
-        *(u8 *)((char *)p + 0x5F2) = 0;
+        p->unk5F2 = 0;
         break;
     case 0x17:
         func_09ACC930_game_task(p);

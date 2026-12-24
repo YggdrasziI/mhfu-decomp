@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CAF468_game_sub.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_09CAF468_game_sub (game_sub.ovl, ULES01213)
@@ -72,7 +73,7 @@ extern char *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern char *D_09D19760_game_sub;
 
-extern Mtx *func_08865F68(char *, s16);
+extern Mtx *func_08865F68(UnkObj_A *, s16);
 extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, Col *out);
 extern void func_09C34320_game_sub(char *unused, Col *out);
 extern void func_08852618(Unk089CC438 *arg0, char *k, f32 *out, f32 t);
@@ -285,7 +286,7 @@ void func_09CAF468_game_sub(Obj *o) {
     mk_rot_z(&tmp, o->rot[2]);
     mul33(&r, &tmp, &r);
     if ((o->f60 & 0x1000) && (o->f90 & 0x200)) {
-        mul33(&r, &r, func_08865F68(o->owner, o->h96));
+        mul33(&r, &r, func_08865F68((UnkObj_A *)o->owner, o->h96));
     }
     mul33(&m, &r, &m);
     v3_set(&m.m[12], o->pos[0], o->pos[1], o->pos[2]);

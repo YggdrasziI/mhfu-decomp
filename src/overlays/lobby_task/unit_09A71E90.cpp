@@ -1,6 +1,7 @@
 /* unit_09A71E90: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A71E90_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* Scene state machine step (state at +0x1C, timer at +0x28), ends by setting the next step at +0x2C. */
@@ -29,10 +30,10 @@ extern s32 D_09A4F0C4;
 extern char *D_09CFB898;
 extern char *D_09B23A98_lobby_task;
 
-extern void func_08813560(char *, s8, s32, s8);
+extern void func_08813560(char *, s8, UnkObj_A *, s8);
 extern void func_08813DAC(char *);
 extern void func_0884D7C8(char *, s16, s32);
-extern s32 func_08866284(char *);
+extern s32 func_08866284(UnkObj_A *);
 extern s32 func_08880884(char *, s32, s32);
 extern void func_08882B58(char *, s32, s32);
 extern void func_08882D9C(char *, u32, s32, s32, s32);
@@ -111,9 +112,9 @@ extern "C" void func_09A71E90_lobby_task(char *arg0) {
                 if (p != 0) {
                     s32 k;
 
-                    func_08883988(D_08A62D8C, 7, n + 0x74, 0, func_08866284(p), 1, 0, 0, 0);
+                    func_08883988(D_08A62D8C, 7, n + 0x74, 0, func_08866284((UnkObj_A *)p), 1, 0, 0, 0);
                     k = (func_088900C4(D_08A631A0, 1) & 1) * 3 + 0x32;
-                    func_08883B54(D_08A62D8C, 7, k, 0, func_08866284(p), 0, p + 0x200, 2, 0, 0, 0);
+                    func_08883B54(D_08A62D8C, 7, k, 0, func_08866284((UnkObj_A *)p), 0, p + 0x200, 2, 0, 0, 0);
                     func_09C1C168(D_09CFB898, n);
                 }
             }

@@ -1,6 +1,7 @@
 /* unit_09D1E0D8: module em54 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1E0D8_em54.
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 
 typedef int s32;
@@ -15,7 +16,7 @@ typedef struct {
 extern char D_089BEC5C;
 extern Unk09C18FD0 *D_09C18FD0;
 extern char *func_08859B44(void *, s32, s32);
-extern u8 func_08865BAC(char *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern void func_09B67078(Unk09C18FD0_502C *);
 extern char *func_09B67158(s32, char *);
 extern void memset(void *, s32, s32);
@@ -60,7 +61,7 @@ void func_09D1E0D8_em54(char *self, char *src, Vec *pos, u8 step) {
     char *mem;
     char *p;
 
-    if ((u8)func_08865BAC(*(char **)(src + 0x10)) == 0) {
+    if ((u8)func_08865BAC((UnkObj_A *)*(char **)(src + 0x10)) == 0) {
         return;
     }
     if (*(u8 *)(src + 0xD) >= 5) {

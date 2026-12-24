@@ -1,6 +1,8 @@
 /* unit_09D1DAB0: module em59 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1DAB0_em59.
  */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -9,7 +11,7 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern s32 func_09AD4260(char *);
-extern u8 func_08865CB8(char *, s32, s32);
+extern u8 func_08865CB8(UnkObj_A *, s32, s32);
 extern s32 func_09D1D900_em59(char *p);
 extern s32 func_09D1DC50_em59(char *p);
 extern s32 func_09D1DC88_em59(char *p);
@@ -20,14 +22,14 @@ s32 func_09D1DAB0_em59(char *p) {
     if ((u8)func_09AD4260(p) == 1) {
         return 0;
     }
-    if (func_08865CB8(p, 2, 0x19) || func_08865CB8(p, 2, 0x1A) || func_08865CB8(p, 2, 0x1B) ||
-        func_08865CB8(p, 2, 0x1C) || func_08865CB8(p, 2, 0x1D)) {
+    if (func_08865CB8((UnkObj_A *)p, 2, 0x19) || func_08865CB8((UnkObj_A *)p, 2, 0x1A) || func_08865CB8((UnkObj_A *)p, 2, 0x1B) ||
+        func_08865CB8((UnkObj_A *)p, 2, 0x1C) || func_08865CB8((UnkObj_A *)p, 2, 0x1D)) {
         return 2;
     }
     if ((u8)func_09D1D900_em59(p) == 0) {
         return 0;
     }
-    if ((u8)func_09D1DC88_em59(p) == 1 || func_08865CB8(p, 1, 4) || *(u8 *)(p + 0x3CF) == 2 || *(u8 *)(p + 0x3CF) == 4) {
+    if ((u8)func_09D1DC88_em59(p) == 1 || func_08865CB8((UnkObj_A *)p, 1, 4) || *(u8 *)(p + 0x3CF) == 2 || *(u8 *)(p + 0x3CF) == 4) {
         return 0;
     }
     r = (u8)func_09D1DC50_em59(p);

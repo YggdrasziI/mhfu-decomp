@@ -49,14 +49,14 @@ s32 func_09AD9DE0_game_task(UnkObj_A *p, Arg *a) {
         return 0;
     }
     if (a->x0 == 0.0f && a->x4 == 0.0f) {
-        step = (u32)(p->unk4B0 * ((f32)(u32)a->hC / (*(f32 *)((char *)p + 0x9C) / 2.0f))
+        step = (u32)(p->unk4B0 * ((f32)(u32)a->hC / (p->unk9C / 2.0f))
                      * (f32)(p->unk769 + 100) / 100.0f);
     } else {
         half = (a->x4 - a->x0) / 2.0f;
         step = (u32)(p->unk4B0 * ((f32)(u32)a->hC / half)
                      * (f32)(p->unk769 + 100) / 100.0f);
     }
-    diff = (u16)(p->unk76A - *(u16 *)((char *)p + 0x1F4));
+    diff = (u16)(p->unk76A - *(u16 *)&p->unk1F4);
     if (a->x8 <= 0.0f) {
         hit = 0;
     } else {

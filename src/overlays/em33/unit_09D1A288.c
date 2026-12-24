@@ -59,8 +59,8 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-static inline u8 is_clear(char *p) {
-    return (*(u8 *)(p + 0x6DB) != 0) ^ 1;
+static inline u8 is_clear(UnkObj_A *p) {
+    return (p->unk6DB != 0) ^ 1;
 }
 
 void func_09D1A288_em33(UnkObj_A *p, s32 a1, s32 a2, u8 a3) {
@@ -68,7 +68,7 @@ void func_09D1A288_em33(UnkObj_A *p, s32 a1, s32 a2, u8 a3) {
     f32 b;
     f32 d;
 
-    if ((u8)((is_clear((char *)p) != 0) ^ 1) == 1) {
+    if ((u8)((is_clear(p) != 0) ^ 1) == 1) {
         func_09AD0FA8(p);
     } else if (a3 == 3 || a3 == 4) {
         return;
@@ -119,7 +119,7 @@ void func_09D1A288_em33(UnkObj_A *p, s32 a1, s32 a2, u8 a3) {
         case 0x14:
         case 0x10:
         case 0x13:
-            *(s32 *)((char *)p + 0x4B0) = 0x3F933333;
+            *(s32 *)&p->unk4B0 = 0x3F933333;
         case 0xF:
         case 0x12:
             func_09AD9860(p, 900.0f, 500.0f, 2);

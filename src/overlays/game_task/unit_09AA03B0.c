@@ -32,7 +32,7 @@ void func_09AA03B0_game_task(UnkObj_A *p) {
         func_09B64CF8_game_task(D_09C18FD0_game_task, p, 1);
         break;
     case 1:
-        if (func_08864348(p->unk80, 0, *(float *)((char *)p + 0x9C)) != 0) {
+        if (func_08864348(p->unk80, 0, p->unk9C) != 0) {
             (p->unk1D5)++;
             func_088D5C74(p, 0xD4, 2, 0);
         }

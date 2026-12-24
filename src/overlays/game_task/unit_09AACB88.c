@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AACB88_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AACB88_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
@@ -10,10 +11,10 @@ typedef float f32;
 
 extern void func_09AACC58_game_task(char *);
 extern void func_09C60CA0(char *, s32, s32, s32, s32, f32);
-extern void func_088D5C74(char *, s32, s32, s32);
+extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 
 void func_09AACB88_game_task(char *obj, s32 arg1) {
     func_09AACC58_game_task(obj);
     func_09C60CA0(obj, 0, (u8)arg1, 10, 0, 4.0f);
-    func_088D5C74(obj, 0x197, 4, 0);
+    func_088D5C74((UnkObj_A *)obj, 0x197, 4, 0);
 }

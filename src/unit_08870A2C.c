@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef signed char s8;
@@ -21,12 +22,12 @@ extern s32 D_09A1DAEC;
 
 extern void func_088AB514(s32, s32, void *);
 
-void func_08870A2C(s32 arg0, char *arg1, char *arg2) {
+void func_08870A2C(s32 arg0, char *arg1, UnkObj_A *arg2) {
     Msg m;
 
     m.type = 7;
     m.zero = 0;
     m.val = *(s16 *)(arg1 + 0x2C);
-    m.flags = *(u16 *)(arg2 + 0x29A) | (u16)(*(s8 *)(arg1 + 4) << 8);
+    m.flags = arg2->unk29A | (u16)(*(s8 *)(arg1 + 4) << 8);
     func_088AB514(D_09A1DAEC, 6, &m);
 }

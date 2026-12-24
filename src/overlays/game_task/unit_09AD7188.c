@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AD7188_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AD7188_game_task (game_task.ovl, ULES01213)
  *
@@ -28,7 +29,7 @@ typedef struct Mtx {
 extern char *D_09C121B0_game_task;
 extern f32 *D_09BCFA38_game_task[];
 
-extern u8 func_08865BAC(char *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern char *func_0886421C(char *, s32);
 extern s32 func_09AD6E28_game_task(s32, Vec *, Vec *, Vec *, Vec *);
 
@@ -106,7 +107,7 @@ static inline void vec_xform(Vec *src, Mtx *m, Vec *dst) {
     }
 }
 
-s32 func_09AD7188_game_task(s32 arg0, Vec *pos, char **out, s16 *node, Vec *hit) {
+s32 func_09AD7188_game_task(UnkObj_A *arg0, Vec *pos, char **out, s16 *node, Vec *hit) {
     Vec hi;
     Vec lo;
     Vec t;
@@ -127,7 +128,7 @@ s32 func_09AD7188_game_task(s32 arg0, Vec *pos, char **out, s16 *node, Vec *hit)
             continue;
         }
         k = *(u8 *)(e + 0x1E8);
-        if ((k == 7 || k == 0x32 || k == 0x37 || k == 0x3A || k == 0x48) && (u8)func_08865BAC(e) != 0) {
+        if ((k == 7 || k == 0x32 || k == 0x37 || k == 0x3A || k == 0x48) && (u8)func_08865BAC((UnkObj_A *)e) != 0) {
             hi.y = pos->y + 200.0f;
             lo.y = pos->y - 200.0f;
             hi.x = lo.x = pos->x;
@@ -151,7 +152,7 @@ s32 func_09AD7188_game_task(s32 arg0, Vec *pos, char **out, s16 *node, Vec *hit)
                 vec_copy(&pts[0], &tri[0]);
                 vec_copy(&pts[1], &tri[1]);
                 vec_copy(&pts[2], &tri[2]);
-                if (func_09AD6E28_game_task(arg0, tri, &hi, &lo, hit) != 0) {
+                if (func_09AD6E28_game_task((s32)arg0, tri, &hi, &lo, hit) != 0) {
                     hit->x -= m.r[3].x;
                     hit->y -= m.r[3].y;
                     hit->z -= m.r[3].z;
@@ -163,7 +164,7 @@ s32 func_09AD7188_game_task(s32 arg0, Vec *pos, char **out, s16 *node, Vec *hit)
                 vec_copy(&pts[1], &tri[0]);
                 vec_copy(&pts[2], &tri[1]);
                 vec_copy(&pts[3], &tri[2]);
-                if (func_09AD6E28_game_task(arg0, tri, &hi, &lo, hit) != 0) {
+                if (func_09AD6E28_game_task((s32)arg0, tri, &hi, &lo, hit) != 0) {
                     hit->x -= m.r[3].x;
                     hit->y -= m.r[3].y;
                     hit->z -= m.r[3].z;

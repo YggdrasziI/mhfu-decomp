@@ -6,7 +6,7 @@
  * The VFPU distance and abs write to main-function locals (dist, x, r) so that
  * the stack slots match; Vec is 16-byte aligned (slot at sp+0x20).
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -25,10 +25,10 @@ typedef struct Vec {
 #define W(o) (*(s32 *)(p + (o)))
 #define F(o) (*(f32 *)(p + (o)))
 
-extern void func_09AC5228_game_task(char *, s32, s32, s32);
-extern u16 func_09AC8AF0_game_task(char *, Vec *, Vec *);
-extern void func_09ACD460_game_task(char *arg0, void *arg1);
-extern void func_09B27728_game_task(char *);
+extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
+extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
+extern void func_09ACD460_game_task(UnkObj_A *arg0, void *arg1);
+extern void func_09B27728_game_task(UnkObj_A *);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     asm {
@@ -65,7 +65,7 @@ static inline void step(char *p, char *q) {
         break;
     }
     if (B(0x1D5) > 4) {
-        func_09B27728_game_task(p);
+        func_09B27728_game_task((UnkObj_A *)p);
     }
 }
 
@@ -87,9 +87,9 @@ void func_09B20CF0_game_task(char *p, s32 mode) {
     case 0:
         B(0x1D5) = st + 1;
         if (mode == 0 || mode == 2 || mode == 4) {
-            func_09AC5228_game_task(p, 0x14, 0, 0);
+            func_09AC5228_game_task((UnkObj_A *)p, 0x14, 0, 0);
         } else {
-            func_09AC5228_game_task(p, 0x16, 0, 0);
+            func_09AC5228_game_task((UnkObj_A *)p, 0x16, 0, 0);
         }
         switch (mode) {
         case 0:
@@ -137,9 +137,9 @@ lim = mode >= 2 ? 0x800 : 0x600;
                 }
             }
             if (mode == 0 || mode == 2) {
-                ang = func_09AC8AF0_game_task(p, (Vec *)(p + 0x200), (Vec *)(p + 0x5D0)) + 0x4000;
+                ang = func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)(p + 0x200), (Vec *)(p + 0x5D0)) + 0x4000;
             } else {
-                ang = func_09AC8AF0_game_task(p, (Vec *)(p + 0x200), (Vec *)(p + 0x5D0)) + 0xC000;
+                ang = func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)(p + 0x200), (Vec *)(p + 0x5D0)) + 0xC000;
             }
             d = ang - W(0x1F4);
             if (d <= 0x8000) {
@@ -165,7 +165,7 @@ lim = mode >= 2 ? 0x800 : 0x600;
             }
             step(p, q);
         } else {
-            func_09ACD460_game_task(p, &v);
+            func_09ACD460_game_task((UnkObj_A *)p, &v);
             if (mode != 0) {
                 v.x = v.x * -1.0f;
             }

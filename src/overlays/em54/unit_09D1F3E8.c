@@ -1,11 +1,13 @@
 /* unit_09D1F3E8: module em54 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1F3E8_em54.
  */
+#include "unk_objects.h"
+
 /* func_09D1F3E8_em54 (em54.ovl, ULES01213) */
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
-extern s32 func_09AD7708(char *p, unsigned short arg1);
+extern s32 func_09AD7708(UnkObj_A *p, unsigned short arg1);
 
 s32 func_09D1F3E8_em54(char *p) {
     char *sub = p + 0x790;
@@ -13,10 +15,10 @@ s32 func_09D1F3E8_em54(char *p) {
         (*(u8 *)(p + 0x298) == 4 && *(u8 *)(p + 0x299) == 0xC)) {
         return 0;
     }
-    if ((u8)func_09AD7708(p, 2) == 1) {
+    if ((u8)func_09AD7708((UnkObj_A *)p, 2) == 1) {
         return 0;
     }
-    if ((u8)func_09AD7708(p, 0) == 1) {
+    if ((u8)func_09AD7708((UnkObj_A *)p, 0) == 1) {
         return 0;
     }
     return *(u8 *)(sub + 0x42) != 0;

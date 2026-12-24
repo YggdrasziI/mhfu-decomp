@@ -53,7 +53,7 @@ s32 func_09AC76C8_game_task(UnkObj_A *self, char *other) {
     if (*(s8 *)(D_09C121B0_game_task + 0x80) == 0) {
         return 0;
     }
-    if (*(s8 *)((char *)self + 0x4B4) != 0) {
+    if (*(s8 *)&self->unk4B4 != 0) {
         return 0;
     }
     for (i = 0; i < 32; i++) {

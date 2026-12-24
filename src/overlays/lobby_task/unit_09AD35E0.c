@@ -18,7 +18,7 @@ extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
 void func_09AD35E0_lobby_task(UnkObj_A *p) {
     switch (p->unk1D5) {
     case 0:
-        *(u8 *)((char *)p + 0x4EE) = 0;
+        p->unk4EE = 0;
         func_09ABD108_lobby_task(p, 0x3F7, -4, 0x18, 0);
         p->unk1D7 = 0xF;
         p->unk1D6 = 0xA;

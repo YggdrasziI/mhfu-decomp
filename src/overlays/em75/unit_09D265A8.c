@@ -1,6 +1,8 @@
 /* unit_09D265A8: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D265A8_em75.
  */
+#include "unk_objects.h"
+
 typedef unsigned char u8;
 typedef short s16;
 typedef signed int s32;
@@ -16,8 +18,8 @@ typedef struct Em {
     u8 unk_6DB; /* 0x6DB */
 } Em;
 
-extern void func_08865A64(char *, s32);
-extern void func_09D26158_em75(char *, s16, s32);
+extern void func_08865A64(UnkObj_A *, s32);
+extern void func_09D26158_em75(UnkObj_A *, s16, s32);
 
 void func_09D265A8_em75(Em *self) {
     switch (self->state) {
@@ -25,7 +27,7 @@ void func_09D265A8_em75(Em *self) {
         self->state++;
         self->flags &= ~2;
         self->timer = 60;
-        func_08865A64((char *)self, 0x20000);
+        func_08865A64((UnkObj_A *)self, 0x20000);
         break;
     case 1:
         if (self->timer > 0) {
@@ -33,7 +35,7 @@ void func_09D265A8_em75(Em *self) {
         }
         if (self->timer <= 0 && self->unk_6DB != 0) {
             self->state++;
-            func_09D26158_em75((char *)self, 0, 0);
+            func_09D26158_em75((UnkObj_A *)self, 0, 0);
         }
         break;
     }

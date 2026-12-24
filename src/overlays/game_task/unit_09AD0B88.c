@@ -85,13 +85,13 @@ void func_09AD0B88_game_task(UnkObj_A *self) {
             id -= 1000;
         }
         if (self->unk29A == conv_id(id)) {
-            *(s16 *)((char *)self + 0x550) = e->val;
+            *(s16 *)&self->pad54B[5] = e->val;
             if (skip == 0) {
                 func_09AD0B48_game_task(self);
             }
             return;
         }
     }
-    *(s16 *)((char *)self + 0x550) = e->val;
+    *(s16 *)&self->pad54B[5] = e->val;
     func_09AD0B48_game_task(self);
 }

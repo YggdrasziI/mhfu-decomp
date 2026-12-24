@@ -69,7 +69,7 @@ void func_09B56620_game_task(UnkObj_A *o) {
     f32 sc;
 
     s = o->unk790;
-    if (o->unk324 != *(s16 *)((char *)o + 0x796)) {
+    if (o->unk324 != *(s16 *)&o->unk790[6]) {
         *(s16 *)(s + 6) = o->unk324;
     }
     switch (*(s16 *)(s + 6)) {
@@ -122,7 +122,7 @@ void func_09B56620_game_task(UnkObj_A *o) {
             p.x += v.x;
             p.y += v.y;
             p.z += v.z;
-            func_09C7F420(&p, *(u16 *)((char *)o + 0x1F4), 0xA, 0, sc * o->unk220);
+            func_09C7F420(&p, *(u16 *)&o->unk1F4, 0xA, 0, sc * o->unk220);
             func_09B63C58_game_task(D_09C18FD0_game_task, o, &p, 0xD);
         }
         break;

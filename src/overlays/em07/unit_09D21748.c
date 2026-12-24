@@ -1,6 +1,7 @@
 /* unit_09D21748: module em07 (ULES01213)
  * Bounds (hypothesis): one function, func_09D21748_em07.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* em07: func_09D21748_em07 */
@@ -17,7 +18,7 @@ typedef struct {
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F060;
 extern u16 func_088C77D8(s32, s32);
-extern void func_09ABAEF0(char *);
+extern void func_09ABAEF0(UnkObj_A *);
 
 void func_09D21748_em07(char *self, char *p) {
     Sub790 *s = (Sub790 *)(self + 0x790);
@@ -31,6 +32,6 @@ void func_09D21748_em07(char *self, char *p) {
     D_089CC438->unk38F = s->b;
     if (*(u16 *)(self + 0x29A) != func_088C77D8(D_09A4F060, *(u8 *)(p + 0x3C) & 0xF)) {
         s->a = 0;
-        func_09ABAEF0(self);
+        func_09ABAEF0((UnkObj_A *)self);
     }
 }

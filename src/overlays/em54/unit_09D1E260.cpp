@@ -4,6 +4,7 @@
  * index (+0x8A), random scale and angle, then the pointers to members.
  * Names are hypotheses read from the code.
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -86,10 +87,10 @@ extern F2 D_09D37688_em54;
 extern f32 D_09D37690_em54;
 extern s32 __ptmf_test(f32 *);
 extern f32 func_088526B4(Unk089CC438 *);
-extern Mtx *func_08865F68(char *, s32);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern Part *func_09B66C68(Unk09C18FD0 *);
 extern void func_09B67638(Obj *, s32);
-extern void func_09B674C0(Obj *, char *, s32, char *);
+extern void func_09B674C0(Obj *, UnkObj_A *, s32, char *);
 extern void func_09B671B8(Obj *);
 extern void func_09B672F8(Obj *);
 extern f32 func_09D1F148_em54(Obj *, u16, u16);
@@ -190,7 +191,7 @@ void func_09D1E260_em54(Obj *o) {
     owner = o->owner;
     sub = &o->sub;
     func_09B67638(o, 0x200);
-    func_09B674C0(o, owner, 1, D_09D37540_em54);
+    func_09B674C0(o, (UnkObj_A *)owner, 1, D_09D37540_em54);
     o->w34 = D_09D37508_em54[o->b26];
     o->w38 = 0;
     switch (o->kind) {
@@ -233,9 +234,9 @@ void func_09D1E260_em54(Obj *o) {
         if (o->b8A <= 0) {
             if (o->kind != 4 && o->kind != 5) {
                 o->b1C += 7;
-                mtx_copy(&m, func_08865F68(owner, 1));
+                mtx_copy(&m, func_08865F68((UnkObj_A *)owner, 1));
             } else {
-                mtx_copy(&m, func_08865F68(owner, 0x11));
+                mtx_copy(&m, func_08865F68((UnkObj_A *)owner, 0x11));
                 v.x = 0.0f;
                 v.y = 0.0f;
                 v.z = 0.0f;

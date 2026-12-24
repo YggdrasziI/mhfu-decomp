@@ -1,6 +1,8 @@
 /* unit_09D20FE8: module em58 (ULES01213)
  * Bounds (hypothesis): one function, func_09D20FE8_em58.
  */
+#include "unk_objects.h"
+
 /* func_09D20FE8_em58 (em58.ovl, ULES01213) */
 #pragma optimize_for_size off
 typedef int s32;
@@ -17,11 +19,11 @@ extern s8 D_089AA1C8[];
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 
-extern s32 func_08866284(char *);
-extern void func_09ACB3E0(char *, s32, s32, s32, s32, Vec *, s32);
+extern s32 func_08866284(UnkObj_A *);
+extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 extern void func_09C58D68(char *, s32, s32, s32, Vec *, f32);
-extern void func_09C6F590(char *, Vec *, s32, f32);
-extern void func_08813024(char *, s32, char *, s8);
+extern void func_09C6F590(UnkObj_A *, Vec *, s32, f32);
+extern void func_08813024(char *, s32, UnkObj_A *, s8);
 
 extern char *D_089CBBE4;
 
@@ -48,12 +50,12 @@ static inline u16 func_id(u16 id) {
     return func_remap(id);
 }
 
-static inline u16 get_id(char *p) {
-    u16 id = *(u16 *)(p + 0x29A);
+static inline u16 get_id(UnkObj_A *p) {
+    u16 id = p->unk29A;
     return id == 0xFFFF ? id : func_id(id);
 }
 
-void func_09D20FE8_em58(char *p) {
+void func_09D20FE8_em58(UnkObj_A *p) {
     Vec v;
 
     switch (get_id(p)) {
@@ -68,10 +70,10 @@ void func_09D20FE8_em58(char *p) {
         v.z = 12400.0f;
         break;
     }
-    func_09ACB3E0(p, 0x45, D_089AA1C8[*(u8 *)(p + 0x1E8)], func_08866284(p), 0, &v, 0xA);
-    func_09ACB3E0(p, 0x44, D_089AA1C8[*(u8 *)(p + 0x1E8)], func_08866284(p), 0, &v, 0xA);
-    func_09C58D68(p, 0, 9, 0, &v, 3.0f);
-    func_09C58D68(p, 0, 9, 1, &v, 3.0f);
+    func_09ACB3E0(p, 0x45, D_089AA1C8[p->unk1E8], func_08866284(p), 0, &v, 0xA);
+    func_09ACB3E0(p, 0x44, D_089AA1C8[p->unk1E8], func_08866284(p), 0, &v, 0xA);
+    func_09C58D68((char *)p, 0, 9, 0, &v, 3.0f);
+    func_09C58D68((char *)p, 0, 9, 1, &v, 3.0f);
     func_09C6F590(p, &v, 0x22, 30.0f);
     func_08813024(D_089CBBE4, 2, p, 2);
 }

@@ -1,6 +1,7 @@
 /* unit_09B7F490: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B7F490_game_task.
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 
@@ -27,10 +28,10 @@ extern char *D_09D1A060;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern f32 D_09C015E8_game_task[];
 extern s8 D_089AA1C8[];
-extern s32 func_08866284(char *);
+extern s32 func_08866284(UnkObj_A *);
 extern u16 func_088900C4(char *, s32);
 extern void func_08812F18(char *, s32, Vec *);
-extern s32 func_09ACB3E0_game_task(char *, s32, s32, s32, s32, Vec *, s32);
+extern s32 func_09ACB3E0_game_task(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 extern void func_09B64140_game_task(Unk09C18FD0 *, char *, Vec *, s32);
 extern void func_09B63F60_game_task(Unk09C18FD0 *, char *, Vec *, s32, s32, s32, s32);
 extern void func_09B73670_game_task(char *, char *, s32, s32, Vec *, u16, u16);
@@ -61,7 +62,7 @@ static inline u16 own_id(char *g) {
 }
 
 static inline void play(char *o, s32 id, s32 a4, Vec *pos, s32 a6) {
-    func_09ACB3E0_game_task(o, id, D_089AA1C8[*(u8 *)(o + 0x1E8)], func_08866284(o), a4, pos, a6);
+    func_09ACB3E0_game_task((UnkObj_A *)o, id, D_089AA1C8[*(u8 *)(o + 0x1E8)], func_08866284((UnkObj_A *)o), a4, pos, a6);
 }
 
 static inline void vec_copy(Vec *src, Vec *dst) {

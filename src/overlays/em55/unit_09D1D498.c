@@ -18,7 +18,7 @@ extern void func_09D1AF20_em55(UnkObj_A *self);
 extern void func_09D1B0F0_em55(UnkObj_A *self);
 
 void func_09D1D498_em55(UnkObj_A *self) {
-    *(u16 *)((char *)self + 0x2BA) = 5;
+    self->unk2BA = 5;
     func_09AC92B0(self, 0, 0);
     switch (self->unk1D5) {
     case 0:
@@ -41,7 +41,7 @@ void func_09D1D498_em55(UnkObj_A *self) {
         break;
     case 0x63:
         (self->unk1D5)++;
-        *(u16 *)((char *)self + 0x2E4) = 0x3415;
+        self->unk2E4 = 0x3415;
         func_09D1AF20_em55(self);
         func_09D1B0F0_em55(self);
         break;

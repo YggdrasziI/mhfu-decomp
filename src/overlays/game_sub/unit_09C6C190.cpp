@@ -6,6 +6,8 @@
  * func_09C6C440_game_sub and func_09C6C618_game_sub; their mangled member
  * names are resolved by config/ULES01213/game_sub.aliases.ld.
  */
+#include "unk_objects.h"
+
 /* func_09C6C190_game_sub, overlay game_sub.ovl (ULES01213)
  *
  * Registers the object with func_08865F24, sets its height and scale,
@@ -60,13 +62,13 @@ struct Obj {
 
 extern "C" {
 extern char *D_09D19760_game_sub;
-void func_08865F24(char *, Vec *, s16);
+void func_08865F24(UnkObj_A *, Vec *, s16);
 char *func_09C336F0_game_sub(char *p, u8 count, u8 val, u8 mode);
 void func_09C56DF8_game_sub(char *p, Obj *v);
 void func_09C6C388_game_sub(Obj *o);
 
 void func_09C6C190_game_sub(Obj *o) {
-    func_08865F24(o->owner, &o->pos, 0x12);
+    func_08865F24((UnkObj_A *)o->owner, &o->pos, 0x12);
     o->pos.y = *(f32 *)(o->owner + 0x2CC);
     o->h3A = *(s32 *)(o->owner + 0x1F4);
     *(s32 *)&o->f3C = 0x3FE00000;

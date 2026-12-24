@@ -4,6 +4,7 @@
  * +0x46E/+0x472/+0x7F8 of the object, stores the second argument at +0x470
  * and 1 at +0x7FA. Offsets are raw; bounds are a hypothesis.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -14,12 +15,12 @@ extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern char *func_088DCEBC(s32, s32);
 
-void func_09B61A18_game_task(char *p, s32 a) {
+void func_09B61A18_game_task(UnkObj_A *p, s32 a) {
     char *e = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     e[0x552] = 10;
-    *(s16 *)(p + 0x46E) = 0;
-    *(s16 *)(p + 0x470) = a;
-    *(s16 *)(p + 0x472) = 0;
-    *(u8 *)(p + 0x7FA) = 1;
-    *(s16 *)(p + 0x7F8) = 0;
+    *(s16 *)&p->pad462[12] = 0;
+    *(s16 *)&p->pad462[14] = a;
+    p->unk472 = 0;
+    *(u8 *)((char *)p + 0x7FA) = 1;
+    *(s16 *)((char *)p + 0x7F8) = 0;
 }

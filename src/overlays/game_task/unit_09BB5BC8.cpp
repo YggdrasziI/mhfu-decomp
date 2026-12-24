@@ -1,6 +1,7 @@
 /* unit_09BB5BC8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BB5BC8_game_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -19,10 +20,10 @@ typedef unsigned short u16;
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern void func_088D5C74(char *, s32, s32, s32);
+extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_09A8B328_game_task(char *, u16, u16);
-extern void func_09A6F4C0_game_task(char *, s32, s16, s16);
-extern void func_09A677F8_game_task(char *, s32, s32, s32);
+extern void func_09A6F4C0_game_task(UnkObj_A *, s32, s16, s16);
+extern void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09BB67C8_game_task(char *, s32);
 extern void func_09BB6C98_game_task(char *, s32);
 
@@ -49,12 +50,12 @@ void func_09BB5BC8_game_task(char *p, s32 kind) {
         U8(p, 0x1D6) = 0;
         S32(p, 0x414) = 0x14;
         if (kind == 0) {
-            func_088D5C74(p, 0x579, 4, 0);
+            func_088D5C74((UnkObj_A *)p, 0x579, 4, 0);
         } else {
-            func_088D5C74(p, 0x579, 0, 0);
+            func_088D5C74((UnkObj_A *)p, 0x579, 0, 0);
         }
         func_09A8B328_game_task(p, 0x57A, 0x57B);
-        func_09A6F4C0_game_task(p, 0, 0, 0);
+        func_09A6F4C0_game_task((UnkObj_A *)p, 0, 0, 0);
         break;
     case 1:
         S32(p, 0x414) -= 1;
@@ -76,7 +77,7 @@ void func_09BB5BC8_game_task(char *p, s32 kind) {
     default:
         if (is_self(p) == 1) {
             if (guard(p) == 0 && !in_air(p)) {
-                func_09A677F8_game_task(p, 0, 0xA, 0);
+                func_09A677F8_game_task((UnkObj_A *)p, 0, 0xA, 0);
             } else {
                 func_09BB6C98_game_task(p, 0);
                 func_09BB67C8_game_task(p, 1);

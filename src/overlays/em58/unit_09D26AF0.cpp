@@ -1,3 +1,4 @@
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 /* unit_09D26AF0: module em58 (ULES01213)
@@ -51,7 +52,7 @@ extern char D_09D2ABB0_em58[];
 
 extern f32 func_088526B4(Unk089CC438 *);
 extern u32 func_088900C4(char *, s32);
-extern void func_08865F24(char *, Vec *, s16);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern s32 func_09CAE948(s32, s32, s32, s32, s32, s32, s32, Vec *, Vec *, char *, Vec *, char *, char *);
 extern s32 func_09CADE18(s32, s32, s32, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
 
@@ -94,7 +95,7 @@ void func_09D26AF0_em58(char *o) {
         }
     }
     if (*(s16 *)(o + 0x38) == 3) {
-        func_08865F24(*(char **)(o + 0xC), &pos, 2);
+        func_08865F24((UnkObj_A *)*(char **)(o + 0xC), &pos, 2);
         vec_set(&ang, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&rot, 0.0f, 0.0f, 1.5f + 1.5f * func_088526B4(D_089CC438), 0.0f);
         vec_set(&scl, 1.0f, 1.0f + 0.1f * func_088526B4(D_089CC438), 1.0f, 0.0f);
@@ -103,7 +104,7 @@ void func_09D26AF0_em58(char *o) {
         (*(s16 *)(o + 0x3A))++;
     }
     if (*(s16 *)(o + 0x38) == 3) {
-        func_08865F24(*(char **)(o + 0xC), &pos, 2);
+        func_08865F24((UnkObj_A *)*(char **)(o + 0xC), &pos, 2);
         vec_set(&ang, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&rot, 0.0f, 0.0f, 1.5f + 1.5f * func_088526B4(D_089CC438), 0.0f);
         vec_set(&scl, 1.0f, 1.0f + 0.1f * func_088526B4(D_089CC438), 1.0f, 0.0f);
@@ -112,7 +113,7 @@ void func_09D26AF0_em58(char *o) {
         (*(s16 *)(o + 0x3A))++;
     }
     if (*(s16 *)(o + 0x38) == 3) {
-        func_08865F24(*(char **)(o + 0xC), &pos, 2);
+        func_08865F24((UnkObj_A *)*(char **)(o + 0xC), &pos, 2);
         vec_set(&ang, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&rot, 0.0f, 0.0f, 1.5f + 1.5f * func_088526B4(D_089CC438), 0.0f);
         vec_set(&scl, 1.0f, 1.0f + 0.1f * func_088526B4(D_089CC438), 1.0f, 0.0f);
@@ -121,7 +122,7 @@ void func_09D26AF0_em58(char *o) {
         (*(s16 *)(o + 0x3A))++;
     }
     if (*(s16 *)(o + 0x38) == 3) {
-        func_08865F24(*(char **)(o + 0xC), &pos, 2);
+        func_08865F24((UnkObj_A *)*(char **)(o + 0xC), &pos, 2);
         vec_set(&ang, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&rot, 0.0f, 0.0f, 1.5f + 1.5f * func_088526B4(D_089CC438), 0.0f);
         vec_set(&scl, 1.0f, 1.0f + 0.1f * func_088526B4(D_089CC438), 1.0f, 0.0f);

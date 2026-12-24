@@ -56,7 +56,7 @@ extern "C" void func_09AF7650_game_task(Obj *obj) {
 
     switch (p->unk1D5) {
     case 0:
-        if (func_0886A58C(D_08A62C7C, p) != 0) {
+        if (func_0886A58C(D_08A62C7C, (UnkObj_A *)p) != 0) {
             if (p->unk4AE == 12) {
                 obj->v_88(0, 1, 0);
             } else {

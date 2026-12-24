@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_objects.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -23,8 +24,8 @@ typedef struct {
 } Rec;
 
 extern void func_088D897C(char *);
-extern void func_088DAAA0(char *);
-extern u8 func_088DAB94(char *, s16);
+extern void func_088DAAA0(UnkObj_A *);
+extern u8 func_088DAB94(UnkObj_A *, s16);
 
 void func_08821924(char *arg0, char *arg1) {
     s32 i;
@@ -54,8 +55,8 @@ void func_08821924(char *arg0, char *arg1) {
         dst->d = src->d;
         dst->v = src->v;
         func_088D897C(arg1);
-        func_088DAAA0(arg1);
-        *(u8 *)(arg1 + 0x5F2) = func_088DAB94(arg1, *(s16 *)(arg1 + 0x60C));
+        func_088DAAA0((UnkObj_A *)arg1);
+        *(u8 *)(arg1 + 0x5F2) = func_088DAB94((UnkObj_A *)arg1, *(s16 *)(arg1 + 0x60C));
         *(u8 *)(arg0 + 0x1206) = 0;
     }
 }

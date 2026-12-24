@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -19,8 +20,8 @@ extern u8 func_0885CCD0(s32, u16);
 extern u8 func_0885CE00(s32, u8);
 extern u8 func_0885CE1C(s32, u8);
 extern u8 func_0885CDB8(s32, char *);
-extern void func_088DAAA0(char *);
-extern u8 func_088DAB94(char *, s16);
+extern void func_088DAAA0(UnkObj_A *);
+extern u8 func_088DAB94(UnkObj_A *, s16);
 
 void func_08821BD4(char *arg0, char *arg1) {
     *(u8 *)(arg0 + 0x4E8) = *(u8 *)(arg1 + 0);
@@ -33,6 +34,6 @@ void func_08821BD4(char *arg0, char *arg1) {
     *(u8 *)(arg0 + 0x5F3) = func_0885CE00(D_08A62C54, *(u8 *)(arg0 + 0x1E8));
     *(u8 *)(arg0 + 0x5F4) = func_0885CE1C(D_08A62C54, *(u8 *)(arg0 + 0x1E8));
     *(u8 *)(arg0 + 0x5F5) = func_0885CDB8(D_08A62C54, arg0 + 0x4E8);
-    func_088DAAA0(arg0);
-    *(u8 *)(arg0 + 0x5F2) = func_088DAB94(arg0, *(s16 *)(arg0 + 0x60C));
+    func_088DAAA0((UnkObj_A *)arg0);
+    *(u8 *)(arg0 + 0x5F2) = func_088DAB94((UnkObj_A *)arg0, *(s16 *)(arg0 + 0x60C));
 }

@@ -26,7 +26,7 @@ void func_09ABC460_lobby_task(UnkObj_A *self) {
     self->unk2BA = 10;
     func_09ABD270_lobby_task(self);
     func_09ABD2E0_lobby_task(self);
-    *(f32 *)((char *)self + 0x210) = self->unk200;
+    *(f32 *)&self->pad210[0] = self->unk200;
     self->unk214 = self->unk204;
     self->unk218 = self->unk208;
     self->unk21C = self->unk20C;
@@ -35,14 +35,14 @@ void func_09ABC460_lobby_task(UnkObj_A *self) {
     if ((self->unk4E9 & 2) == 0) {
         self->unk94 = 2.0f * self->unk488;
         *(f32 *)((char *)self + 0xD4) = 2.0f * self->unk488;
-        *(f32 *)((char *)self + 0x114) = 2.0f * self->unk488;
-        *(f32 *)((char *)self + 0x154) = 2.0f * self->unk488;
+        self->unk114 = 2.0f * self->unk488;
+        self->unk154 = 2.0f * self->unk488;
     }
     func_09ABDBC8_lobby_task(self);
     func_09ABD4E8_lobby_task(self);
     func_09ABD190_lobby_task(self);
     if ((self->unk4E9 & 1) == 0) {
-        func_09C3ED98(D_09D1A060, self, (char *)&self->unk200, (char *)self + 0x290, (char *)&self->unk2CC, (char *)&self->unk2A0);
+        func_09C3ED98(D_09D1A060, self, (char *)&self->unk200, self->pad290, (char *)&self->unk2CC, (char *)&self->unk2A0);
         if (self->unk280 != 2) {
             self->unk204 = self->unk2CC;
         }

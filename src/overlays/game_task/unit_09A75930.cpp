@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A75930_game_task.
  */
+#include "unk_objects.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -21,8 +22,8 @@ struct VObj {
     virtual s32 vfunc_20(u16);
 };
 
-extern "C" void func_08865A64(char *, s32);
-extern "C" void func_08865A9C(char *, s32);
+extern "C" void func_08865A64(UnkObj_A *, s32);
+extern "C" void func_08865A9C(UnkObj_A *, s32);
 extern "C" void func_08863E70(char *, s32, s32, s32, s32);
 
 extern "C" void func_09A75930_game_task(char *p, s32 id, s32 a2, s32 a3) {
@@ -37,9 +38,9 @@ extern "C" void func_09A75930_game_task(char *p, s32 id, s32 a2, s32 a3) {
         *(f32 *)(p + 0xD4) = 2.0f;
     }
     if (id == 0x3F9) {
-        func_08865A64(p, 0x20000);
+        func_08865A64((UnkObj_A *)p, 0x20000);
     } else {
-        func_08865A9C(p, 0x20000);
+        func_08865A9C((UnkObj_A *)p, 0x20000);
     }
     *(s16 *)(p + 0x324) = id;
     *(s16 *)(p + 0x334) = a2 / 2;

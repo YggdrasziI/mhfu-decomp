@@ -15,28 +15,28 @@ void func_09D1CDF8_em55(UnkObj_A *o) {
         o->unk1D5 += 1;
         o->unk410 &= ~2;
         o->unk280 = 0;
-        func_09AC5228(o, 0x34, 0, 0);
-        func_09ABAEF0(o);
+        func_09AC5228((UnkObj_A *)o, 0x34, 0, 0);
+        func_09ABAEF0((UnkObj_A *)o);
         break;
     case 1:
         if ((s32)((o->unkBC & 1) != 0) == 0) {
             o->unk1D5 += 1;
             o->unk414 = 900;
             o->unk280 = 1;
-            func_09AC5228(o, 0x35, 0, 0);
+            func_09AC5228((UnkObj_A *)o, 0x35, 0, 0);
         }
         break;
     case 2:
         if (--o->unk414 <= 0) {
             o->unk1D5 += 1;
             o->unk280 = 1;
-            func_09AC5228(o, 0x36, 0, 0);
+            func_09AC5228((UnkObj_A *)o, 0x36, 0, 0);
         }
         break;
     case 3:
         if ((s32)((o->unkBC & 1) != 0) == 0) {
             o->unk1D5 += 1;
-            func_09D1B0F0_em55(o);
+            func_09D1B0F0_em55((UnkObj_A *)o);
         }
         break;
     }

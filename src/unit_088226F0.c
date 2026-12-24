@@ -6,6 +6,7 @@
  * The two colours are s8 locals: as s32 they are sign-extended for
  * func_08890E38's s8 parameter.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -23,8 +24,8 @@ extern void func_08821890(char *, s32);
 extern void func_08821A10(char *, s32, s32);
 extern void func_08821924(char *, s32);
 extern u8 func_08822990(char *, s32);
-extern s16 func_088DA398(s32, u8);
-extern u8 func_088D6A1C(s32, u8);
+extern s16 func_088DA398(UnkObj_A *, u8);
+extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern void func_08890E38(char *, s8);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_08891474(char *, s16, s16, char *, ...);
@@ -49,10 +50,10 @@ void func_088226F0(char *arg0, s32 arg1, u8 *arg2, u16 x, u16 y, s32 arg5) {
     func_08821A10(arg0, arg1, (s32) arg2);
     own = 0;
     if (func_08822990(arg0, arg1) == 1) {
-        own = func_088DA398(arg1, 8);
-        if (func_088D6A1C(arg1, 0x20) == 1 || func_088D6A1C(arg1, 0x21) == 1 ||
-            func_088D6A1C(arg1, 0x22) == 1 || func_088D6A1C(arg1, 0x23) == 1 ||
-            func_088D6A1C(arg1, 0x24) == 1 || func_088D6A1C(arg1, 0x25) == 1) {
+        own = func_088DA398((UnkObj_A *)arg1, 8);
+        if (func_088D6A1C((UnkObj_A *)arg1, 0x20) == 1 || func_088D6A1C((UnkObj_A *)arg1, 0x21) == 1 ||
+            func_088D6A1C((UnkObj_A *)arg1, 0x22) == 1 || func_088D6A1C((UnkObj_A *)arg1, 0x23) == 1 ||
+            func_088D6A1C((UnkObj_A *)arg1, 0x24) == 1 || func_088D6A1C((UnkObj_A *)arg1, 0x25) == 1) {
             mark = 3;
             colour = mark;
         }
@@ -62,7 +63,7 @@ void func_088226F0(char *arg0, s32 arg1, u8 *arg2, u16 x, u16 y, s32 arg5) {
         func_08821A10(arg0, arg1, arg5);
         other = 0;
         if (func_08822990(arg0, arg1) == 1) {
-            other = func_088DA398(arg1, 8);
+            other = func_088DA398((UnkObj_A *)arg1, 8);
         }
         func_08821924(arg0, arg1);
         if (other < own) {

@@ -82,12 +82,12 @@ void func_09ABA240_lobby_task(UnkObj_A *a0, Hdr *a1) {
     s32 f1;
 
     if (a1 != 0) {
-        *(Hdr * *)((char *)a0 + 0x4E4) = a1;
+        *(Hdr **)&a0->pad4E2[2] = a1;
         for (i = 0; i < 0x20; i++) {
             ((Obj *)a0)->vis[i] = 0;
         }
     }
-    hdr = *(Hdr * *)((char *)a0 + 0x4E4);
+    hdr = *(Hdr **)&a0->pad4E2[2];
     cnt = 0;
     ent = hdr->ent;
     for (i = 0; i < *(u16 *)(MODEL + 0x1C); i++) {
@@ -125,7 +125,7 @@ void func_09ABA240_lobby_task(UnkObj_A *a0, Hdr *a1) {
     }
     if (a0->unk480 == 0x20) {
         rec = (char *)&D_089CC438->unk4A0.unk6974C[a0->unk1E6];
-        if ((u32)(*(s32 *)(*(char * *)((char *)a0 + 0x4E0) + 0xC) - 0xAB) < 2) {
+        if ((u32)(*(s32 *)(*(char **)&a0->pad4D4[12] + 0xC) - 0xAB) < 2) {
             n = (u8)func_08862748(MODEL, 1);
             p = func_08862768(MODEL, 1, 0);
             for (i = 0; i < n; i++) {

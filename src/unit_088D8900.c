@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 2 small functions between code still in assembly.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -10,7 +11,7 @@ extern Unk089CC438 *D_089CC438;
 extern int memcpy(s32, s32, s32);
 extern s32 func_08856884(Unk089CC438 *, s32);
 
-void func_088D8900(s32 arg0) {
+void func_088D8900(UnkObj_A *arg0) {
     memcpy((s32)D_089CC438 + 0x43C8, func_08856884(D_089CC438, 0), 0x60);
 }
 

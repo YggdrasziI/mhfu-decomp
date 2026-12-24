@@ -142,7 +142,7 @@ void func_09B0F8E8_game_task(UnkObj_A *a0, s32 a1, s32 a2, u8 a3) {
             } else {
                 a0->unk637 = 1;
                 a0->unk76C = 600.0f + dist_xz((Vec *)&a0->unk200, (Vec *)&a0->unk5D0);
-                if (a0->unk50A == 1 && *(u16 *)((char *)a0 + 0x50C) == 0) {
+                if (a0->unk50A == 1 && *(u16 *)&a0->pad50C[0] == 0) {
                     if ((a0->unk76C -= 50.0f) <= 0.0f) {
                         a0->unk4B5 = 1;
                         return;
@@ -178,14 +178,14 @@ void func_09B0F8E8_game_task(UnkObj_A *a0, s32 a1, s32 a2, u8 a3) {
                 a0->unk5D4 += 20.0f;
             }
             if (m == 10) {
-                char *t = *(char * *)((char *)a0 + 0x5C4);
+                char *t = ((char *)a0->unk5C4);
                 if (t != 0) {
                     vec_copy_from((Vec *)(t + 0x200), (Vec *)&a0->unk5D0);
                 }
                 func_09AD9860_game_task(a0, a0->unk76C, 100.0f, 10);
             } else {
                 func_09AD9860_game_task(a0, a0->unk76C, 5.0f, 10);
-                if (a0->unk50A == 1 && *(u16 *)((char *)a0 + 0x50C) == 0
+                if (a0->unk50A == 1 && *(u16 *)&a0->pad50C[0] == 0
                     && a0->unk76C <= 0.0f) {
                     a0->unk4B5 = 1;
                     return;
@@ -215,15 +215,15 @@ void func_09B0F8E8_game_task(UnkObj_A *a0, s32 a1, s32 a2, u8 a3) {
             vec_copy((Vec *)&a0->unk5D0, (Vec *)(p + 0x20));
             a0->unk5D4 += 20.0f;
             a0->unk76C = dist3((Vec *)&a0->unk200, (Vec *)&a0->unk5D0);
-            *(s32 *)((char *)a0 + 0x240) = 0;
-            *(s32 *)((char *)a0 + 0x244) = 0;
+            *(s32 *)&a0->unk240 = 0;
+            *(s32 *)&a0->unk244 = 0;
             a0->unk248 = 10.0f;
             break;
         case 14:
-            *(u32 *)((char *)a0 + 0x638) &= ~0x8000;
+            a0->unk638 &= ~0x8000;
             break;
         case 15:
-            *(u32 *)((char *)a0 + 0x638) |= 0x8000;
+            a0->unk638 |= 0x8000;
             break;
         }
         break;

@@ -2,11 +2,12 @@
  * Dispatches on the u8 at +0x299: 0 calls func_09B5FC80_game_task, 1 calls
  * func_09B5FED0_game_task. Offsets are raw; bounds are a hypothesis.
  */
+#include "unk_objects.h"
 
 typedef unsigned char u8;
 
 extern void func_09B5FC80_game_task(char *);
-extern void func_09B5FED0_game_task(char *);
+extern void func_09B5FED0_game_task(UnkObj_A *);
 
 void func_09B601E0_game_task(char *p) {
     switch (*(u8 *)(p + 0x299)) {
@@ -14,7 +15,7 @@ void func_09B601E0_game_task(char *p) {
         func_09B5FC80_game_task(p);
         break;
     case 1:
-        func_09B5FED0_game_task(p);
+        func_09B5FED0_game_task((UnkObj_A *)p);
         break;
     }
 }

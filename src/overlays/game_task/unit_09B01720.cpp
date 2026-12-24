@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B01720_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B01720_game_task: two-step state on the byte at +0x1D5 (names and
  * structures are hypotheses). State 0 advances and calls func_09ABAEF0;
@@ -48,33 +49,33 @@ struct Obj {
 };
 
 extern "C" {
-extern void func_09AC5228_game_task(char *, s32, s32, s32);
-extern void func_09ABAEF0_game_task(char *);
+extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
+extern void func_09ABAEF0_game_task(UnkObj_A *);
 }
 
 #define UH(o, k) (*(u16 *)((o) + (k)))
 #define H(o, k) (*(short *)((o) + (k)))
 #define B(o, k) (*(u8 *)((o) + (k)))
 
-static inline int is_set(char *o)
+static inline int is_set(UnkObj_A *o)
 {
-    return (UH(o, 0xBC) & 1) != 0;
+    return (o->unkBC & 1) != 0;
 }
 
-extern "C" void func_09B01720_game_task(char *o)
+extern "C" void func_09B01720_game_task(UnkObj_A *o)
 {
-    switch (B(o, 0x1D5)) {
+    switch (o->unk1D5) {
     case 0:
-        B(o, 0x1D5)++;
-        if (UH(o, 0x324) != 0x424) {
+        o->unk1D5++;
+        if (o->unk324 != 0x424) {
             func_09AC5228_game_task(o, 0x3C, 0, 0);
         }
         func_09ABAEF0_game_task(o);
         break;
     case 1:
         if (!is_set(o)) {
-            ((Obj *)o)->v_32(0, 1, 0);
-            H(o, 0x2E4) = 0x40;
+            ((Obj *)(char *)o)->v_32(0, 1, 0);
+            o->unk2E4 = 0x40;
         }
         break;
     }

@@ -1,6 +1,7 @@
 /* unit_09B64F30: overlay game_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09B64F30_game_task.
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 
 /* func_09B64F30_game_task: if func_08865BAC accepts the entity and
@@ -15,7 +16,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern Unk09C18FD0 *D_09C18FD0_game_task;
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern s32 func_09B8B668_game_task(char *, void *, u16 *);
 extern char *func_08859B44(void *, s32, s32);
 extern void memset(void *, s32, s32);
@@ -39,7 +40,7 @@ void func_09B64F30_game_task(Unk09C18FD0 *arg0, char *ent, s32 a2, s32 a3) {
     char *mem;
     char *p;
 
-    if ((u8)func_08865BAC(ent) == 1) {
+    if ((u8)func_08865BAC((UnkObj_A *)ent) == 1) {
         if ((u8)func_09B8B668_game_task(ent + 0x200, buf, &h) == 1) {
             mem = func_08859B44(&D_09C18FD0_game_task->unk5000, 0xF0, 0x10);
             p = mem != 0 ? make(mem) : 0;

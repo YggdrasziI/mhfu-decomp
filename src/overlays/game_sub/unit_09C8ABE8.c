@@ -2,6 +2,8 @@
  *
  * Bounds (hypothesis): one function, func_09C8ABE8_game_sub.
  */
+#include "unk_objects.h"
+
 /* func_09C8ABE8_game_sub: unless the kind is 0x1E with no entity, requires
  * the entity to pass func_08865BAC; builds a vector (func_09C8FD00_game_sub),
  * rejects it if func_09C91320_game_sub says so, then allocates an object
@@ -44,7 +46,7 @@ typedef struct {
 } List;
 
 extern char *D_09D19760_game_sub;
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern Obj *func_09C2EE50_game_sub(char *);
 extern void func_09C56ED8_game_sub(Obj *);
 extern s16 func_09C8FD00_game_sub(Vec *, char *, s32, s32, Vec *);
@@ -63,11 +65,11 @@ void func_09C8ABE8_game_sub(char *ent, s32 a, s32 kind, s32 b, f32 scale, Vec *p
     char *g;
 
     if ((u8)kind != 0x1E) {
-        if (ent == 0 || (u8)func_08865BAC(ent) == 0) {
+        if (ent == 0 || (u8)func_08865BAC((UnkObj_A *)ent) == 0) {
             return;
         }
     } else {
-        if (ent != 0 && (u8)func_08865BAC(ent) == 0) {
+        if (ent != 0 && (u8)func_08865BAC((UnkObj_A *)ent) == 0) {
             return;
         }
     }

@@ -61,7 +61,7 @@ s32 func_09AD24A0_game_task(UnkObj_A *self) {
         if (self->unk280 != 0 && self->unk280 != 1) {
             continue;
         }
-        if (*(u8 *)((char *)self + 0x53D) >= 0x80) {
+        if (self->unk53D >= 0x80) {
             continue;
         }
         vec_copy((Vec *)e, &a);

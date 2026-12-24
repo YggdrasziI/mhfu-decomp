@@ -10,6 +10,7 @@
  * for the flag at 0x6DB. VObj is a placeholder class; names are hypotheses
  * read from the code.
  */
+#include "unk_objects.h"
 
 typedef unsigned char u8;
 typedef short s16;
@@ -102,8 +103,8 @@ struct VObj {
 
 extern "C" {
 
-extern void func_09AC5228_game_task(void *, s32, s32, s32);
-extern u16 func_09AC8AF0_game_task(void *, Vec *, Vec *);
+extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
+extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
 extern void func_09AB9F78_game_task(Vec *, IVec *);
 extern void func_09B5E9C0_game_task(Mtx *);
 extern void func_09AB9EB0_game_task(Mtx *, Mtx *, f32);
@@ -143,11 +144,11 @@ void func_09B5E790_game_task(VObj *o) {
     case 0:
         o->b280 = 0;
         o->b1D5++;
-        func_09AC5228_game_task(o, 0x18, 0, 0);
+        func_09AC5228_game_task((UnkObj_A *)o, 0x18, 0, 0);
         break;
     case 1:
         if (o->b637 != 0) {
-            d = (u16)(func_09AC8AF0_game_task(o, &o->v200, &o->v5D0) -
+            d = (u16)(func_09AC8AF0_game_task((UnkObj_A *)o, &o->v200, &o->v5D0) -
                       o->w1F4);
             if (d < 0x8001) {
                 if (d < 0x40) {

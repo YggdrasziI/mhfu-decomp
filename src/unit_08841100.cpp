@@ -14,7 +14,7 @@
  * reads of D_08A631A0 + 0xF7A554 keep their `lui at` form only with block
  * locals for the phase.
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -43,7 +43,7 @@ extern void func_08842BE4(char *, u8);
 extern void func_088429EC(char *, s32);
 extern s32 func_09A6F9A8(char *);
 extern void func_088415D0(char *);
-extern u8 func_088DAB94(char *, s16);
+extern u8 func_088DAB94(UnkObj_A *, s16);
 extern void func_0882B94C(char *, u16, u16, u8, u8, u8, u8, s32);
 
 static inline float sin_vfpu(float x) {
@@ -120,7 +120,7 @@ void func_08841100(char *arg0) {
         func_088415D0(arg0);
         break;
     }
-    k = (u8) func_088DAB94(p, *(s16 *)(p + 0x10F2));
+    k = (u8) func_088DAB94((UnkObj_A *)p, *(s16 *)(p + 0x10F2));
     func_0882A9DC(arg0, 0x3C, 0x20, D_08938858[k]);
     if (D_08938860[k][0] != 0) {
         u32 phase;

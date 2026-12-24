@@ -3,6 +3,8 @@
  * Owns 0x09B0DA10 (16 bytes: 0, 65.0f, 0, 0) and the pointer to a virtual
  * member at 0x09B0DA20 ({0, 0x24, 0} (C::v7)), 12 bytes.
  */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -65,7 +67,7 @@ extern "C" {
 
 extern char *D_089CBBE4;
 extern char *D_09D19760;
-extern void func_08865F24(char *, Vec *, s32);
+extern void func_08865F24(UnkObj_A *, Vec *, s32);
 extern Obj *func_09C30ED8(char *);
 extern void func_09C56ED8(Obj *);
 extern u8 func_09AF5210_lobby_task(Obj *);
@@ -152,7 +154,7 @@ void func_09AF4958_lobby_task(char *src, s32 joint, u8 kind) {
         {
             Vec pos;
             Vec ofs = {0.0f, 65.0f, 0.0f, 0.0f};
-            func_08865F24(src, &pos, joint);
+            func_08865F24((UnkObj_A *)src, &pos, joint);
             vec_xform(&ofs, &ofs, (Mtx *)(D_089CBBE4 + 0xC80));
             vec_add(&pos, &ofs, &pos);
             vec_copy(&pos, &o->base);

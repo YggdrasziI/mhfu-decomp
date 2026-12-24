@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A73130_game_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_09A73130_game_task: animation-frame driven effect spawns per state. */
@@ -22,7 +23,7 @@ extern u8 func_08864348(float, char *, s32);
 extern u8 func_08864408(float, char *, s32);
 extern f32 func_088526B4(Unk089CC438 *);
 extern void func_09C6F068(float, char *, s32, s32, s32, Vec *);
-extern void func_09C6F370(float, char *, s32, s32);
+extern void func_09C6F370(float, UnkObj_A *, s32, s32);
 extern void func_09C8A430(float, char *, s32, s32);
 extern void func_09C8ABE8(float, char *, s32, s32, s32, Vec *);
 extern void func_09B9F998_game_task(char *, s32, s32);
@@ -117,7 +118,7 @@ void func_09A73130_game_task(char *o) {
             break;
         case 0x400:
             if (KEY(2.0f)) {
-                func_09C6F370(0.5f, o, 3, 7);
+                func_09C6F370(0.5f, (UnkObj_A *)o, 3, 7);
             }
             break;
         case 0x408:
@@ -171,17 +172,17 @@ void func_09A73130_game_task(char *o) {
             break;
         case 0x428:
             if (KEY(4.0f)) {
-                func_09C6F370(0.5f, o, 3, 7);
+                func_09C6F370(0.5f, (UnkObj_A *)o, 3, 7);
             }
             break;
         case 0x42A:
             if (KEY(88.0f)) {
-                func_09C6F370(0.5f, o, 3, 7);
+                func_09C6F370(0.5f, (UnkObj_A *)o, 3, 7);
             }
             break;
         case 0x42B:
             if (KEY(154.0f)) {
-                func_09C6F370(0.5f, o, 3, 7);
+                func_09C6F370(0.5f, (UnkObj_A *)o, 3, 7);
             }
             break;
         case 0x44C:
@@ -230,7 +231,7 @@ void func_09A73130_game_task(char *o) {
             break;
         case 0x45C:
             if (KEY(22.0f)) {
-                func_09C6F370(0.8f, o, 3, 7);
+                func_09C6F370(0.8f, (UnkObj_A *)o, 3, 7);
             }
             break;
         case 0x462:

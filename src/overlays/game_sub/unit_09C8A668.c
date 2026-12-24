@@ -42,7 +42,7 @@ typedef struct {
 } List;
 
 extern char *D_09D19760_game_sub;
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern Obj *func_09C2EE50_game_sub(char *);
 extern void func_09C56ED8_game_sub(Obj *);
@@ -84,7 +84,7 @@ void func_09C8A668_game_sub(UnkObj_A *ent, u8 a, u8 b, f32 f) {
     Obj *o;
     char *g;
 
-    if (ent != 0 && (u8)func_08865BAC((char *)ent) != 0) {
+    if (ent != 0 && (u8)func_08865BAC(ent) != 0) {
         switch (a) {
         case 2:
             func_08865F24(ent, &pos, 8);

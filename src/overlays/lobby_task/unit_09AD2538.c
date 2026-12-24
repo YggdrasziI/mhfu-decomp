@@ -23,12 +23,12 @@ void func_09AD2538_lobby_task(UnkObj_A *p) {
     switch (p->unk1D5) {
     case 0:
         func_08883B54(D_08A62D8C, 3, 0x24, 0, 0xA, p->unk1E6, (char *)&p->unk200, 2, 0, 0, 0);
-        *(u8 *)((char *)p + 0x4EE) = 0;
+        p->unk4EE = 0;
         p->unk200 = 5246.0f;
         p->unk204 = 90.0f;
         p->unk208 = 4893.0f;
         p->unk1F4 = 0xC001;
-        *(u8 *)((char *)p + 0x4FB) = 2;
+        p->pad4FB[0] = 2;
         func_09ABD108_lobby_task(p, 0x441, 1, 0, 0);
         func_09C1B7B0(D_09CFB898, p->unk1E6, 0);
         p->unk1D5 += 1;

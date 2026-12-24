@@ -60,9 +60,9 @@ void func_09B206F8_game_task(UnkObj_A *p, s32 b) {
     case 0:
         p->unk1D5 += 1;
         if (b == 0 || b == 2 || b == 4) {
-            func_09AC5228_game_task(p, 0x14, 0, 0);
+            func_09AC5228_game_task((UnkObj_A *)p, 0x14, 0, 0);
         } else {
-            func_09AC5228_game_task(p, 0x16, 0, 0);
+            func_09AC5228_game_task((UnkObj_A *)p, 0x16, 0, 0);
         }
         switch (b) {
         case 2:
@@ -85,9 +85,9 @@ void func_09B206F8_game_task(UnkObj_A *p, s32 b) {
                 step = 0x40;
             }
             if (b == 0 || b == 2) {
-                ang = func_09AC8AF0_game_task(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0) + 0x4000;
+                ang = func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0) + 0x4000;
             } else {
-                ang = func_09AC8AF0_game_task(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0) + 0xC000;
+                ang = func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0) + 0xC000;
             }
             cur = p->unk1F4;
             d = ang - cur;
@@ -109,17 +109,17 @@ void func_09B206F8_game_task(UnkObj_A *p, s32 b) {
             p->unk50A == 1 && *(u16 *)((char *)p + 0x50C) == 0) {
             if (vec_dist((Vec *)&p->unk200, (Vec *)&p->unk5D0) < 200.0f ||
                 --p->unk414 <= 0) {
-                func_09B27728_game_task(p);
+                func_09B27728_game_task((UnkObj_A *)p);
             }
         } else {
-            func_09ACD460_game_task(p, &buf);
+            func_09ACD460_game_task((UnkObj_A *)p, &buf);
             if (b != 0) {
                 buf.x *= -1.0f;
             }
             p->unk76C -= vfabs(buf.x);
             if (p->unk76C <= 0.0f) {
                 p->unk1D5 += 1;
-                func_09B27728_game_task(p);
+                func_09B27728_game_task((UnkObj_A *)p);
             }
         }
         break;

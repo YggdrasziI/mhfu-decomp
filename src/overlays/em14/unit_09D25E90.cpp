@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D25E90_em14.
  * Close relative of func_09D27D68_em20 (src/overlays/em20/unit_09D27D68.cpp).
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma opt_rebuildconditionals off
 
@@ -66,7 +67,7 @@ extern u16 D_09CE50AC;
 extern u16 D_09CE52C4;
 extern f32 D_09BCC5A8[];
 
-extern s32 func_0886A58C(char *arg0, char *arg1);
+extern s32 func_0886A58C(char *arg0, UnkObj_A *arg1);
 
 static inline s32 cur_flag(char *g) {
     if (D_09CE4808[*(s32 *)(g + 0x284)] == 0xFFFF) {
@@ -111,7 +112,7 @@ void func_09D25E90_em14(Obj *p) {
 
     switch (B(p, 0x1D5)) {
     case 0:
-        if (func_0886A58C(D_08A62C7C, (char *)p) != 0) {
+        if (func_0886A58C(D_08A62C7C, (UnkObj_A *)p) != 0) {
             idx = D_089CC438->unk6AF10;
             k = D_09CE4808[idx];
             k = (k != 0xFFFF) ? k : idx;

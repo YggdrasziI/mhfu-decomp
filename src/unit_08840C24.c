@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -13,7 +13,7 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-extern u8 func_088D6AC8(char *, s32);
+extern u8 func_088D6AC8(UnkObj_A *, s32);
 extern u8 func_088DAE98(char *, s32);
 extern s32 func_08840BC0(char *);
 extern s16 D_0893B1BC[][4];
@@ -42,7 +42,7 @@ u32 func_08840C24(char *arg0, s32 arg1) {
     f32 c;
 
     if (*(u16 *)(p + 0x624) == 0) {
-        k = func_088D6AC8(p, 0x30);
+        k = func_088D6AC8((UnkObj_A *)p, 0x30);
         if (k != 0x7B) {
             if ((u8)func_088DAE98(p, 0x100) == 0) {
                 switch (k) {

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AA9810_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AA9810_game_task (game_task.ovl, ULES01213)
  *
@@ -113,14 +114,14 @@ static inline void mtx_rot(Mtx *m, IVec *r) {
     mtx_euler(m, a.x, a.y, a.z);
 }
 
-void func_09AA9810_game_task(char *o, s32 back) {
+void func_09AA9810_game_task(UnkObj_A *o, s32 back) {
     Vec in;
     Vec out;
     IVec r;
     Mtx m;
 
     r.x = 0;
-    r.y = *(s32 *)(o + 0x1F4);
+    r.y = o->unk1F4;
     r.z = 0;
     r.w = 0;
     mtx_rot(&m, &r);
@@ -132,6 +133,6 @@ void func_09AA9810_game_task(char *o, s32 back) {
     }
     in.w = 0.0f;
     vec_xform(&m, &in, &out);
-    *(f32 *)(o + 0x200) += out.x;
-    *(f32 *)(o + 0x208) += out.z;
+    o->unk200 += out.x;
+    o->unk208 += out.z;
 }

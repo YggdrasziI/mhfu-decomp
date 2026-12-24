@@ -45,7 +45,7 @@ void func_09BAA8A8_game_task(UnkObj_A *p) {
         if ((u8)func_08864408(32.0f, p->unk80, 0) != 0) {
             func_09A67778_game_task(p, 1, 0x10, 0xC);
         }
-    } else if ((u8)in_frames(p, 14.0f, 50.0f) && p->unk1D6 == 0 && (s32)((*(u32 *)((char *)p + 0x614) & 1) != 0) == 0) {
+    } else if ((u8)in_frames(p, 14.0f, 50.0f) && p->unk1D6 == 0 && (s32)((p->unk614 & 1) != 0) == 0) {
         if (*(s32 *)((char *)p + 0x1120) == 1 || *(s32 *)((char *)p + 0x1120) == 2 || *(s32 *)((char *)p + 0x1120) == 3) {
             p->unk1D6 = 1;
         }

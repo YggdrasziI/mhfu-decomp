@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C9AAB0_game_sub.
  */
+#include "unk_objects.h"
 
 /* func_09C9AAB0_game_sub (game_sub.ovl, ULES01213)
  *
@@ -99,7 +100,7 @@ extern u8 D_09CF3488_game_sub[];
 extern u16 D_09CF3490_game_sub[];
 
 extern void *memset(void *, s32, u32);
-extern void func_08865F24(char *, Vec *, s16);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 extern u16 func_088900C4(char *, s32);
 extern char *func_09C336F0_game_sub(char *p, u8 count, u8 val, u8 mode);
@@ -193,7 +194,7 @@ void func_09C9AAB0_game_sub(Obj *o) {
     o->b29 = 0;
     o->b2A = 0;
     o->b2B = 0;
-    func_08865F24(o->p0C, &pos, 2);
+    func_08865F24((UnkObj_A *)o->p0C, &pos, 2);
     func_088900C4(D_08A631A0, 1);
     switch (o->kind) {
     case 0:

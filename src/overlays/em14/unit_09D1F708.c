@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09D1F708_em14.
  * Same code as func_09B32A68_game_task (src/overlays/game_task/unit_09B32A68.c) with other symbols and constants.
  */
+#include "unk_objects.h"
+
 /* func_09D1F708_em14 (em14.ovl, ULES01213) */
 typedef int s32;
 typedef short s16;
@@ -15,9 +17,9 @@ typedef struct {
 
 extern Pair *D_09D2AF68_em14[];
 
-u8 func_09D1F708_em14(char *self) {
-    char *s = self + 0x790;
-    Pair *tbl = D_09D2AF68_em14[*(u8 *)(self + 0x7F3)];
+u8 func_09D1F708_em14(UnkObj_A *self) {
+    char *s = self->unk790;
+    Pair *tbl = D_09D2AF68_em14[*(u8 *)((char *)self + 0x7F3)];
     u8 r = 0;
     f32 v;
     s32 i;
@@ -37,7 +39,7 @@ u8 func_09D1F708_em14(char *self) {
                     r = 4;
                     break;
                 }
-                *(f32 *)(self + 0x248) = (e->b - e[-1].b) / ((e->a - e[-1].a) / *(f32 *)(self + 0x94));
+                self->unk248 = (e->b - e[-1].b) / ((e->a - e[-1].a) / self->unk94);
                 i = 0;
             }
         } while (i != 0);

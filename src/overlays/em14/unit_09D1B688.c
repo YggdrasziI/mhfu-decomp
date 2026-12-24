@@ -120,7 +120,7 @@ static inline s32 window(UnkObj_A *p, f32 a, f32 b) {
 }
 
 void func_09D1B688_em14(UnkObj_A *p) {
-    Sub *s = (Sub *)((char *)p + 0x790);
+    Sub *s = (Sub *)(p->unk790);
     Vec v;
     Vec off;
     Mtx m;
@@ -536,7 +536,7 @@ void func_09D1B688_em14(UnkObj_A *p) {
             if (func_08865BAC(p)) {
                 func_08865F24(p, &v, 0x22);
                 v.y = p->unk2CC;
-                func_09CB9A60(&v, *(u16 *)((char *)p + 0x1F4), 1.0f);
+                func_09CB9A60(&v, *(u16 *)&p->unk1F4, 1.0f);
             }
         }
         if (flag20(p) && (window(p, 12.0f, 36.0f) || window(p, 66.0f, 130.0f) || window(p, 168.0f, 204.0f)) && (D_089CC438->unk1C & 3) == 0) {
@@ -550,7 +550,7 @@ void func_09D1B688_em14(UnkObj_A *p) {
             if (func_08865BAC(p)) {
                 func_08865F24(p, &v, 0x2);
                 v.y = p->unk2CC;
-                func_09CB9A60(&v, *(u16 *)((char *)p + 0x1F4), 1.0f);
+                func_09CB9A60(&v, *(u16 *)&p->unk1F4, 1.0f);
             }
         }
         break;

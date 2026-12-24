@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AB4B68_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AB4B68_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -15,9 +16,9 @@ extern u8 *func_09AB7130_game_task(char *self);
 extern u8 *func_09AB7390_game_task(char *self);
 extern void func_09AB73D0_game_task(char *self, u8 *p);
 extern u8 *func_09ABAA90_game_task(char *self);
-extern void func_09ABAEF0_game_task(char *self);
+extern void func_09ABAEF0_game_task(UnkObj_A *self);
 extern void func_09AC4418_game_task(char *self);
-extern void func_09AC89F0_game_task(char *self, s32 a, s32 b, s32 c);
+extern void func_09AC89F0_game_task(UnkObj_A *self, s32 a, s32 b, s32 c);
 extern void func_09AC8A78_game_task(char *self);
 extern u8 *func_09AB6688_game_task(char *self, u8 *p);
 extern u8 *func_09AB7410_game_task(char *self, u8 *p);
@@ -128,8 +129,8 @@ extern u8 *func_09AC2CE8_game_task(char *self, u8 *p);
 extern u8 *func_09AC2D40_game_task(char *self, u8 *p);
 extern u8 *func_09AC2EA8_game_task(char *self, u8 *p);
 extern u8 *func_09AC2FC0_game_task(char *self, u8 *p);
-extern u8 *func_09AC2FE8_game_task(char *self, u8 *p);
-extern u8 *func_09AC3060_game_task(char *self, u8 *p);
+extern u8 *func_09AC2FE8_game_task(UnkObj_A *self, u8 *p);
+extern u8 *func_09AC3060_game_task(UnkObj_A *self, u8 *p);
 extern u8 *func_09AC30F8_game_task(char *self, u8 *p);
 extern u8 *func_09AC3110_game_task(char *self, u8 *p);
 extern u8 *func_09AC3118_game_task(char *self, u8 *p);
@@ -173,7 +174,7 @@ void func_09AB4B68_game_task(char *self) {
             break;
         }
         if (p == 0) {
-            func_09ABAEF0_game_task(self);
+            func_09ABAEF0_game_task((UnkObj_A *)self);
             return;
         }
         switch (*p) {
@@ -203,7 +204,7 @@ void func_09AB4B68_game_task(char *self) {
             *(u8 *)(self + 0x4B8) = p[3];
             p += 4;
             if (*(u8 *)(self + 0x6DB) != 0) {
-                func_09AC89F0_game_task(self, a1, a2, 1);
+                func_09AC89F0_game_task((UnkObj_A *)self, a1, a2, 1);
             }
             func_09AB73D0_game_task(self, p);
             cont = 0;
@@ -752,12 +753,12 @@ void func_09AB4B68_game_task(char *self) {
         case 0x90:
             func_09AB6678_game_task(self, p);
             func_09AB6678_game_task(self, p + 1);
-            p = func_09AC2FE8_game_task(self, p + 1);
+            p = func_09AC2FE8_game_task((UnkObj_A *)self, p + 1);
             break;
         case 0x91:
             func_09AB6678_game_task(self, p);
             func_09AB6678_game_task(self, p + 1);
-            p = func_09AC3060_game_task(self, p + 1);
+            p = func_09AC3060_game_task((UnkObj_A *)self, p + 1);
             break;
         case 0x99:
             func_09AB6678_game_task(self, p);
@@ -831,7 +832,7 @@ void func_09AB4B68_game_task(char *self) {
             p = func_09AC4178_game_task(self, p + 1);
             break;
         default:
-            func_09ABAEF0_game_task(self);
+            func_09ABAEF0_game_task((UnkObj_A *)self);
             cont = 0;
             break;
         }

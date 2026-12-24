@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AB0198_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AB0198_game_task: on the first step (counter at +0x38 == 0) spawns
  * five effects (func_09CAE3D0, func_09CAF0B8) around the position at +0x10;
@@ -60,7 +61,7 @@ extern f32 D_09BB86A0_game_task;
 
 extern s32 __ptmf_test(f32 *);
 extern u16 func_088900C4(char *, s32);
-extern void func_09C6F370(float, char *, s32, s32);
+extern void func_09C6F370(float, UnkObj_A *, s32, s32);
 extern s32 func_09CAE3D0(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
 extern void func_09CAF0B8(s32, char *, char *, s16, s32, Vec *, Vec *, Vec *, char *, char *, char *, char *);
 
@@ -114,7 +115,7 @@ void func_09AB0198_game_task(Obj *o) {
                       D_09BB8610_game_task, D_09BB8668_game_task);
     }
     if (o->h38 == 6) {
-        func_09C6F370(6.0f, o->owner, 3, 7);
+        func_09C6F370(6.0f, (UnkObj_A *)o->owner, 3, 7);
         set_next(o);
     }
     o->h38++;

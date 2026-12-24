@@ -86,7 +86,7 @@ void func_09AA3638_game_task(UnkObj_A *p, s32 mode) {
                         flag = 0;
                     }
                     if (flag == 1) {
-                        func_08830728(D_089CBBEC, 1, 0xE, *(s16 *)((char *)p + 0x694));
+                        func_08830728(D_089CBBEC, 1, 0xE, *(s16 *)&p->unk694);
                         func_088D72A4(p, p->unk694, -1, 0);
                     }
                 }

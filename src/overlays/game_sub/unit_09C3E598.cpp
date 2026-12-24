@@ -1,6 +1,7 @@
 /* unit_09C3E598: 0x09C3E598-0x09C3ED98, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C3E598_game_sub.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_09C3E598_game_sub: collects the heights of up to five planes under
@@ -84,7 +85,7 @@ extern Mgr **D_09A4F060;
 extern Unk089CC438 *D_089CC438;
 extern Area D_09CDEF40_game_sub[];
 
-extern u8 func_08865BAC(char *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern u8 func_09C3A360_game_sub(void *, Vec *);
 extern Plane **func_09C3B670_game_sub(void *, Vec *);
 extern f32 func_09C3A220_game_sub(Vec *, Vec *, Vec *);
@@ -127,7 +128,7 @@ extern "C" s32 func_09C3E598_game_sub(void *arg0, char *obj, Vec *pos, Hdr *out,
     if (outN != 0) {
         *outN = 0;
     }
-    if ((u8)func_08865BAC(obj) == 0) {
+    if ((u8)func_08865BAC((UnkObj_A *)obj) == 0) {
         *outH = ((Area *)(s32)D_09CDEF40_game_sub)[*(u16 *)(obj + 0x29A)].f18;
         *outW = 0;
         out->a = 0;

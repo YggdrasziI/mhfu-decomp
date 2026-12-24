@@ -1,6 +1,7 @@
 /* unit_09B8BB40: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B8BB40_game_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -59,14 +60,14 @@ static inline u16 conv_id(u16 id) {
     return base_id(id);
 }
 
-static inline u8 is_far(char *o) {
-    if (*(f32 *)(o + 0x208) <= 9000.0f) {
+static inline u8 is_far(UnkObj_A *o) {
+    if (o->unk208 <= 9000.0f) {
         return 0;
     }
     return 1;
 }
 
-u8 func_09B8BB40_game_task(char *o, Vec *out, s16 idx) {
+u8 func_09B8BB40_game_task(UnkObj_A *o, Vec *out, s16 idx) {
     s16 cur[2];
     s16 used[2];
     s16 sel;
@@ -96,7 +97,7 @@ u8 func_09B8BB40_game_task(char *o, Vec *out, s16 idx) {
     if (sel == 1) {
         list = tbl[idx];
     }
-    cur[idx] = (*(u16 *)(o + 0x322) >> idx) % (list->n - idx);
+    cur[idx] = (o->unk322 >> idx) % (list->n - idx);
     if (sel == 0) {
         for (i = 0; i < idx; i++) {
             used[i] = 0;

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AD9860_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AD9860_game_task (game_task.ovl, ULES01213) */
 
@@ -17,7 +18,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern f32 func_09AD9820_game_task(char *s, f32 v);
+extern f32 func_09AD9820_game_task(UnkObj_A *s, f32 v);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -69,42 +70,42 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-void func_09AD9860_game_task(char *s, f32 a, f32 b, u16 flags) {
+void func_09AD9860_game_task(UnkObj_A *s, f32 a, f32 b, u16 flags) {
     f32 d;
 
     a = func_09AD9820_game_task(s, a);
     b = func_09AD9820_game_task(s, b);
-    if (*(u16 *)(s + 0x50A) == 0) {
-        *(u8 *)(s + 0x637) = 0;
-        *(f32 *)(s + 0x76C) = a;
+    if (s->unk50A == 0) {
+        s->unk637 = 0;
+        s->unk76C = a;
         return;
     }
-    *(u8 *)(s + 0x637) = 1;
+    s->unk637 = 1;
     if ((flags & 8) == 8) {
-        *(f32 *)(s + 0x76C) = vec_dist3((Vec *)(s + 0x200), (Vec *)(s + 0x5D0));
+        s->unk76C = vec_dist3((Vec *)((char *)s + 0x200), (Vec *)((char *)s + 0x5D0));
     } else {
-        *(f32 *)(s + 0x76C) = dist_xz((Vec *)(s + 0x200), (Vec *)(s + 0x5D0));
+        s->unk76C = dist_xz((Vec *)((char *)s + 0x200), (Vec *)((char *)s + 0x5D0));
     }
     if ((flags & 4) != 4) {
-        if (*(u16 *)(s + 0x50A) == 1 && *(u16 *)(s + 0x50C) == 0) {
-            if (*(u8 *)(s + 0x542) == 0xFF) {
-                *(u8 *)(s + 0x637) = 0;
-                *(f32 *)(s + 0x76C) = a;
+        if (s->unk50A == 1 && *(u16 *)&s->pad50C[0] == 0) {
+            if (s->unk542 == 0xFF) {
+                s->unk637 = 0;
+                s->unk76C = a;
                 return;
             }
-            d = *(f32 *)(s + 0x76C) - b;
-            *(f32 *)(s + 0x76C) = d;
+            d = s->unk76C - b;
+            s->unk76C = d;
             if (d <= 0.0f) {
-                *(f32 *)(s + 0x76C) = 0.0f;
+                s->unk76C = 0.0f;
             }
         }
     }
     if ((flags & 2) != 2) {
-        if (*(u16 *)(s + 0x50A) == 7) {
-            d = *(f32 *)(s + 0x76C) - b;
-            *(f32 *)(s + 0x76C) = d;
+        if (s->unk50A == 7) {
+            d = s->unk76C - b;
+            s->unk76C = d;
             if (d <= 0.0f) {
-                *(f32 *)(s + 0x76C) = 0.0f;
+                s->unk76C = 0.0f;
             }
         }
     }

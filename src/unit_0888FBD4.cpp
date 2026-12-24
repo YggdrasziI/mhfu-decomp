@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -11,7 +12,7 @@ typedef signed char s8;
 extern char *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 
-extern "C" s32 func_09A6F6B0(char *);
+extern "C" s32 func_09A6F6B0(UnkObj_A *);
 
 typedef struct {
     char pad[0x91];
@@ -47,7 +48,7 @@ extern "C" void func_0888FBD4(char *arg0) {
         }
     }
     if (p->b93 == 0) {
-        t = func_09A6F6B0(obj);
+        t = func_09A6F6B0((UnkObj_A *)obj);
     } else {
         t = -1;
     }

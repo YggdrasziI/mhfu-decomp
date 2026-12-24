@@ -36,8 +36,8 @@ extern void func_09D3CD48_em75(UnkObj_A *p, u16 a1, u8 a2);
 extern void func_09D3D080_em75(UnkObj_A *p, u16 a1, u8 a2);
 
 void func_09D3D608_em75(UnkObj_A *p, s32 a1, u16 a2, u8 a3) {
-    *(u8 *)((char *)p + 0x799) = 0;
-    *(u8 *)((char *)p + 0x79A) = 0;
+    p->unk790[9] = 0;
+    p->unk790[10] = 0;
     if (p->unk1E8 == 0x58) {
         p->unk410 |= 1;
     }
@@ -126,7 +126,7 @@ void func_09D3D608_em75(UnkObj_A *p, s32 a1, u16 a2, u8 a3) {
             func_09ACC728(p);
             break;
         case 0xc:
-            *(u8 *)((char *)p + 0x5F0) = 0x32;
+            p->pad5F0[0] = 0x32;
             func_09AD0918(p);
             break;
         case 0xe:

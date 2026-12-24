@@ -1,6 +1,7 @@
 /* unit_09C89A90: 0x09C89A90-0x09C89CE8, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C89A90_game_sub.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_09C89A90_game_sub (game_sub.ovl, ULES01213)
@@ -58,7 +59,7 @@ extern char D_09CEF210_game_sub[];
 extern char D_09CEF268_game_sub[];
 extern s16 D_09CEF2C0_game_sub[];
 
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
 extern void func_08862354(Mtx *, char *);
 extern void func_088629DC(char *, u16, u8, u8, u8);
@@ -105,7 +106,7 @@ void func_09C89A90_game_sub(Obj *o, Obj2 *a1) {
     s16 mode;
     s16 t;
 
-    if ((u8)func_08865BAC(o->unkC) != 0) {
+    if ((u8)func_08865BAC((UnkObj_A *)o->unkC) != 0) {
         switch (o->kind) {
         case 0:
             if (o->h38 > 0xF) {

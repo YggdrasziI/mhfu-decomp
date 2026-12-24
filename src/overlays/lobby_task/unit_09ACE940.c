@@ -1,6 +1,7 @@
 /* unit_09ACE940: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ACE940_lobby_task.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef short s16;
@@ -20,13 +21,13 @@ typedef struct Vec {
 #define S32(o) (*(s32 *)(self + (o)))
 #define F32(o) (*(f32 *)(self + (o)))
 
-extern void func_09ABD108_lobby_task(char *, s32, s32, s32, s32);
-extern void func_09ABEBF0_lobby_task(char *, s32);
+extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
+extern void func_09ABEBF0_lobby_task(UnkObj_A *, s32);
 
 void func_09ACE940_lobby_task(char *self) {
     switch (U8(0x1D5)) {
     case 0:
-        func_09ABD108_lobby_task(self, 0x436, 4, 0, 0);
+        func_09ABD108_lobby_task((UnkObj_A *)self, 0x436, 4, 0, 0);
         U8(0x1D5)++;
         break;
     case 1:
@@ -36,7 +37,7 @@ void func_09ACE940_lobby_task(char *self) {
         break;
     case 2:
         if (!(U16(0xBC) & 1)) {
-            func_09ABEBF0_lobby_task(self, 1);
+            func_09ABEBF0_lobby_task((UnkObj_A *)self, 1);
         }
         break;
     }

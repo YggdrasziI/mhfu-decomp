@@ -1,6 +1,7 @@
 /* unit_09D2D268: module em01 (ULES01213)
  * Bounds (hypothesis): one function, func_09D2D268_em01.
  */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -13,7 +14,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern void func_09AC5228(char *, s32, s32, s32);
+extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     asm {
@@ -41,7 +42,7 @@ s32 func_09D2D268_em01(char *p) {
         return 1;
     }
     if (dist <= 2.4199998f + 22.0f * *(f32 *)(p + 0x248)) {
-        func_09AC5228(p, 0x2D, 10, 0);
+        func_09AC5228((UnkObj_A *)p, 0x2D, 10, 0);
         return 1;
     }
     return 0;

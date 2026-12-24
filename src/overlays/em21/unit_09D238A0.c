@@ -13,8 +13,8 @@ extern void func_09ABAEF0(UnkObj_A *self);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09D1E3D8_em21(UnkObj_A *self);
 
-static inline u8 is_flag(char *self) {
-    return (*(u16 *)(self + 0xBC) & 1) != 0;
+static inline u8 is_flag(UnkObj_A *self) {
+    return (self->unkBC & 1) != 0;
 }
 
 void func_09D238A0_em21(UnkObj_A *self) {
@@ -26,7 +26,7 @@ void func_09D238A0_em21(UnkObj_A *self) {
         func_09AC5228(self, 0x40, 0, 0);
         break;
     case 1:
-        if (!is_flag((char *)self)) {
+        if (!is_flag(self)) {
             self->unk1D5 += 1;
             func_09D1E3D8_em21(self);
         }

@@ -1,30 +1,32 @@
 /* unit_09D1F8B0: module em07 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1F8B0_em07.
  */
+#include "unk_objects.h"
+
 typedef unsigned char u8;
 
-void func_09D1F230_em07(void *arg0);
-void func_09D1F310_em07(void *arg0);
-void func_09D1F580_em07(void *arg0);
-void func_09D1F640_em07(void *arg0);
-void func_09D1F778_em07(void *arg0);
+void func_09D1F230_em07(UnkObj_A *arg0);
+void func_09D1F310_em07(UnkObj_A *arg0);
+void func_09D1F580_em07(UnkObj_A *arg0);
+void func_09D1F640_em07(UnkObj_A *arg0);
+void func_09D1F778_em07(UnkObj_A *arg0);
 
 void func_09D1F8B0_em07(void *arg0) {
     switch (*(u8 *)((char *)arg0 + 0x299)) {
     case 0:
-        func_09D1F230_em07(arg0);
+        func_09D1F230_em07((UnkObj_A *)arg0);
         break;
     case 2:
-        func_09D1F310_em07(arg0);
+        func_09D1F310_em07((UnkObj_A *)arg0);
         break;
     case 0x10:
-        func_09D1F580_em07(arg0);
+        func_09D1F580_em07((UnkObj_A *)arg0);
         break;
     case 0x12:
-        func_09D1F640_em07(arg0);
+        func_09D1F640_em07((UnkObj_A *)arg0);
         break;
     case 0x13:
-        func_09D1F778_em07(arg0);
+        func_09D1F778_em07((UnkObj_A *)arg0);
         break;
     }
 }

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AC9020_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AC9020_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
@@ -16,10 +17,10 @@ extern char **D_09BC7E80_game_task[];
 extern char *D_08A62C7C;
 
 #pragma opt_propagation off
-s32 func_09AC9020_game_task(char *e, s16 i) {
-    s32 row = *(u8 *)(e + 0x1E8) * 0x1D0;
+s32 func_09AC9020_game_task(UnkObj_A *e, s16 i) {
+    s32 row = e->unk1E8 * 0x1D0;
     s16 *p = (s16 *)((char *)D_09BB89B0_game_task + row + 0x100);
     s16 h = p[i];
     char **t = D_09BC7E80_game_task[(&D_09BB89B0_game_task[0].unk14C[3])[row]];
-    return h * *(float *)(t[*(s8 *)(D_08A62C7C + 0x116)] + *(s8 *)(e + 0x4BC) * 0x10);
+    return h * *(float *)(t[*(s8 *)(D_08A62C7C + 0x116)] + e->pad4BC[0] * 0x10);
 }

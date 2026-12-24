@@ -2,11 +2,13 @@
  * Bounds (hypothesis): one function, func_09D28600_em83.
  * Same code as func_09AF17F0_game_task (src/overlays/game_task/unit_09AF17F0.c) with other symbols.
  */
+#include "unk_objects.h"
+
 /* func_09D28600_em83 (em83.ovl, ULES01213) */
 typedef int s32;
 
 extern void func_09C8A430(float, char *, s32, s32);
 
-void func_09D28600_em83(char *p) {
-    func_09C8A430(1.0f, p, 0xB, 0);
+void func_09D28600_em83(UnkObj_A *p) {
+    func_09C8A430(1.0f, (char *)p, 0xB, 0);
 }

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B4F370_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B4F370_game_task: three-step state machine on the byte at +0x1D5.
  * Step 0 sets up timers and angles, rotates the vector at +0x240 about X;
@@ -18,11 +19,11 @@ typedef float f32;
 
 typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 
-extern void func_08865E40(char *);
-extern void func_09B4E4C8_game_task(char *o, u8 k);
+extern void func_08865E40(UnkObj_A *);
+extern void func_09B4E4C8_game_task(UnkObj_A *o, u8 k);
 extern void func_09B4E5F0_game_task(char *p, s32 a1);
-extern void func_09B4E768_game_task(char *o);
-extern s16 func_09B4E2F0_game_task(char *o);
+extern void func_09B4E768_game_task(UnkObj_A *o);
+extern s16 func_09B4E2F0_game_task(UnkObj_A *o);
 
 static inline void vec_rot_x(Vec *v, f32 ang) {
     f32 *pa = &ang;
@@ -69,14 +70,14 @@ void func_09B4F370_game_task(char *o)
         *(s16 *)(s + 0x3E) = *(s32 *)(o + 0x414);
         *(s32 *)(o + 0x1F0) += (*(u16 *)(o + 0x322) & 0xF00) + 0x600;
         *(s32 *)(o + 0x1F4) += ((*(u16 *)(o + 0x322) >> 4) & 0xF00) - 0x780;
-        func_08865E40(o);
+        func_08865E40((UnkObj_A *)o);
         *(f32 *)(o + 0x248) = 50.0f + 7.0f * (f32)((*(u16 *)(o + 0x322) >> 2) & 3);
         vec_rot_x((Vec *)(o + 0x240), 6.2831855f * (360.0f * (f32)*(s32 *)(o + 0x1F0) / 65536.0f / 360.0f));
         *(s16 *)(o + 0x2BA) = 5;
         func_09B4E5F0_game_task(o, 2);
         break;
     case 1:
-        func_09B4E4C8_game_task(o, 0);
+        func_09B4E4C8_game_task((UnkObj_A *)o, 0);
         *(s16 *)(o + 0x2BA) = 5;
         *(u8 *)(s + 0x3A) = 1;
         f = *(f32 *)(s + 0x1C) * (f32)(*(s16 *)(s + 0x3E) - *(s32 *)(o + 0x414)) / (f32)*(s16 *)(s + 0x3E);
@@ -98,11 +99,11 @@ void func_09B4F370_game_task(char *o)
         if (*(f32 *)(o + 0x248) - *(f32 *)(o + 0x258) <= 0.0f) {
             *(u8 *)(o + 0x1D5) += 1;
             *(u8 *)(o + 0x523) = 0;
-            func_08865E40(o);
-            func_09B4E768_game_task(o);
+            func_08865E40((UnkObj_A *)o);
+            func_09B4E768_game_task((UnkObj_A *)o);
             return;
         }
         break;
     }
-    func_09B4E2F0_game_task(o);
+    func_09B4E2F0_game_task((UnkObj_A *)o);
 }

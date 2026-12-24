@@ -1,6 +1,7 @@
 /* unit_09D28F00: module em83 (ULES01213)
  * Bounds (hypothesis): one function, func_09D28F00_em83.
  */
+#include "unk_objects.h"
 #pragma exceptions off
 
 typedef unsigned char u8;
@@ -14,7 +15,7 @@ extern "C" {
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 
-extern u8 func_08865BAC(char *p);
+extern u8 func_08865BAC(UnkObj_A *p);
 }
 
 static inline bool is_plain(u16 id) {
@@ -55,7 +56,7 @@ extern "C" s32 func_09D28F00_em83(char *p, u8 flag) {
     if (conv_id(UH(p, 0x29A)) != 0x4C) {
         return 0;
     }
-    if ((u8)func_08865BAC(p) == 1) {
+    if ((u8)func_08865BAC((UnkObj_A *)p) == 1) {
         return B(p, 0x290) == 4;
     }
     return 0;

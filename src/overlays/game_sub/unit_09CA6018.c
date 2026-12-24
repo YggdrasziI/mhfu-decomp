@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CA6018_game_sub.
  */
+#include "unk_objects.h"
 
 /* func_09CA6018_game_sub: transforms a fixed offset by the 3x3 part of
  * matrix 14 of the object at 0xC, adds the matrix translation and stores the
@@ -17,7 +18,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *func_08865F68(char *, s32);
+extern char *func_08865F68(UnkObj_A *, s32);
 
 static inline void vec_xform(char *m, Vec *src, Vec *dst) {
     asm {
@@ -44,7 +45,7 @@ void func_09CA6018_game_sub(char *arg0) {
     Vec v;
     char *m;
 
-    m = func_08865F68(*(char **)(arg0 + 0xC), 0xE);
+    m = func_08865F68((UnkObj_A *)*(char **)(arg0 + 0xC), 0xE);
     v.x = 0.0f;
     v.y = -50.0f;
     v.z = -200.0f;

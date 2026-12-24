@@ -1,6 +1,7 @@
 /* unit_09B64CF8: overlay game_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09B64CF8_game_task.
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 
 /* func_09B64CF8_game_task: creates one object (arg2 != 0) or two objects
@@ -17,7 +18,7 @@ extern char *func_08859B44(void *, s32, s32);
 extern void memset(void *, s32, s32);
 extern char *func_09B67158_game_task(s32, char *);
 extern char *func_09B89268_game_task(Unk09C18FD0_502C *);
-extern void func_09B89318_game_task(char *, s32, s32, s16);
+extern void func_09B89318_game_task(char *, UnkObj_A *, s32, s16);
 
 static inline char *make(char *mem) {
     char *p;
@@ -39,7 +40,7 @@ static inline s16 count(u8 a) {
     return 1;
 }
 
-void func_09B64CF8_game_task(Unk09C18FD0 *arg0, s32 arg1, s32 arg2) {
+void func_09B64CF8_game_task(Unk09C18FD0 *arg0, UnkObj_A *arg1, s32 arg2) {
     s16 n;
     s16 i;
     char *mem;

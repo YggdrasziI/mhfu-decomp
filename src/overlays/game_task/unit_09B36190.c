@@ -63,7 +63,7 @@ void func_09B36190_game_task(UnkObj_A *o, s32 mode) {
     case 0:
         o->unk1D5 += 1;
         o->unk280 = 0;
-        *(u8 *)((char *)o + 0x5F7) = 0;
+        o->pad5F6[1] = 0;
         func_09AC5228_game_task(o, 0x11, 0, 0);
         func_08865E40(o);
         break;
@@ -90,7 +90,7 @@ void func_09B36190_game_task(UnkObj_A *o, s32 mode) {
             o->unk280 = 2;
             o->unk1D5 += 1;
             if ((u8)mode == 2) {
-                *(s32 *)((char *)o + 0x254) = 0xC0CCCCCD;
+                *(s32 *)&o->unk254 = 0xC0CCCCCD;
                 o->unk244 = (o->unk5D4 - o->unk204) / 60.0f
                     - 60.0f * (0.5f * o->unk254);
                 o->unk248 = dist_xz((Vec *)&o->unk5D0, (Vec *)&o->unk200) / 60.0f;
@@ -103,21 +103,21 @@ void func_09B36190_game_task(UnkObj_A *o, s32 mode) {
                 default:
                 case 0x59:
                     if ((u8)mode != 1) {
-                        *(s32 *)((char *)o + 0x244) = 0x42D20000;
-                        *(s32 *)((char *)o + 0x248) = 0x41F00000;
-                        *(s32 *)((char *)o + 0x254) = 0xC0CCCCCD;
+                        *(s32 *)&o->unk244 = 0x42D20000;
+                        *(s32 *)&o->unk248 = 0x41F00000;
+                        *(s32 *)&o->unk254 = 0xC0CCCCCD;
                     } else {
-                        *(s32 *)((char *)o + 0x244) = 0x43160000;
-                        *(s32 *)((char *)o + 0x248) = 0x42340000;
-                        *(s32 *)((char *)o + 0x254) = 0xC0A00000;
+                        *(s32 *)&o->unk244 = 0x43160000;
+                        *(s32 *)&o->unk248 = 0x42340000;
+                        *(s32 *)&o->unk254 = 0xC0A00000;
                     }
                     break;
                 case 0x34:
                 case 0x55:
                 case 0x3E:
-                    *(s32 *)((char *)o + 0x244) = 0x42A00000;
-                    *(s32 *)((char *)o + 0x248) = 0x42340000;
-                    *(s32 *)((char *)o + 0x254) = 0xC0800000;
+                    *(s32 *)&o->unk244 = 0x42A00000;
+                    *(s32 *)&o->unk248 = 0x42340000;
+                    *(s32 *)&o->unk254 = 0xC0800000;
                     break;
                 }
             }

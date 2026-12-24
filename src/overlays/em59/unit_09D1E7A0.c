@@ -68,15 +68,15 @@ void func_09D1E7A0_em59(UnkObj_A *p, u8 kind) {
     Vec pos;
     Vec off;
 
-    func_09AD8778(p, 3);
+    func_09AD8778((UnkObj_A *)p, 3);
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
         p->unk280 = 0;
         p->unk410 &= ~2;
-        func_09AC5228(p, 0x31, 0, 0);
-        func_09AC7378(p, 1);
-        func_09AC73B0(p, 1);
+        func_09AC5228((UnkObj_A *)p, 0x31, 0, 0);
+        func_09AC7378((UnkObj_A *)p, 1);
+        func_09AC73B0((UnkObj_A *)p, 1);
         switch (kind) {
         case 0:
         default:
@@ -90,38 +90,38 @@ void func_09D1E7A0_em59(UnkObj_A *p, u8 kind) {
     case 1:
         if (func_08864348(p->unk80, 0, 36.0f)) {
             if (kind != 1) {
-                func_09D25310_em59(p, 0x29, 0x14, 4.0f);
+                func_09D25310_em59((UnkObj_A *)p, 0x29, 0x14, 4.0f);
             } else {
-                if (func_08865BAC(p)) {
+                if (func_08865BAC((UnkObj_A *)p)) {
                     off.x = 0.0f;
                     off.y = 0.0f;
                     off.z = 200.0f * p->unk228;
-                    func_08865F24(p, &pos, 0x29);
+                    func_08865F24((UnkObj_A *)p, &pos, 0x29);
                     rot_y(&off, ANG(p->unk1F4));
                     pos.x += off.x;
                     pos.y = 5.0f + p->unk2CC;
                     pos.z += off.z;
                     func_09C670A8(&pos, 0, 0, 2.0f, 0);
-                    func_08883B54(D_08A62D8C, 1, 0x2E, 0, func_08866284(p), 0, &pos, 3, 0, 0, 0);
+                    func_08883B54(D_08A62D8C, 1, 0x2E, 0, func_08866284((UnkObj_A *)p), 0, &pos, 3, 0, 0, 0);
                 }
             }
         }
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             if (--p->unk414 <= 0) {
                 p->unk1D5 += 1;
-                func_09ACF510(p, (s32)(0.05f * (f32)p->unk41E));
+                func_09ACF510((UnkObj_A *)p, (s32)(0.05f * (f32)p->unk41E));
                 if (kind != 1) {
-                    func_09ACF570(p, p->unk4A4);
-                    func_09AD4F08(p);
+                    func_09ACF570((UnkObj_A *)p, p->unk4A4);
+                    func_09AD4F08((UnkObj_A *)p);
                 } else {
-                    func_09ACF548(p, p->unk4A0);
-                    func_09AD4F18(p);
+                    func_09ACF548((UnkObj_A *)p, p->unk4A0);
+                    func_09AD4F18((UnkObj_A *)p);
                 }
-                func_09AC7378(p, 0);
-                func_09AC73B0(p, 0);
-                func_09D1DFA8_em59(p);
+                func_09AC7378((UnkObj_A *)p, 0);
+                func_09AC73B0((UnkObj_A *)p, 0);
+                func_09D1DFA8_em59((UnkObj_A *)p);
             } else {
-                func_09AC5228(p, 0x31, 0, 0);
+                func_09AC5228((UnkObj_A *)p, 0x31, 0, 0);
             }
         }
         break;

@@ -6,7 +6,7 @@
  * The byte array at 0xBE is indexed with a signed multiply (s32)i * 64:
  * with the unsigned counter the compiler steps it as a pointer.
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -22,8 +22,8 @@ typedef struct Obj {
 
 extern "C" {
 
-extern s32 func_08865C88(char *, s32);
-extern void func_088652DC(char *);
+extern s32 func_08865C88(UnkObj_A *, s32);
+extern void func_088652DC(UnkObj_A *);
 extern void func_08863B70(char *, void *, char *);
 extern void func_0885F9A0(s32, s32, s32, s32);
 extern s32 func_088637C4(char *);
@@ -41,8 +41,8 @@ void func_08865648(char *arg0) {
     float v[4];
     u32 i;
 
-    if (func_08865C88(arg0, 0x20000) == 0) {
-        func_088652DC(arg0);
+    if (func_08865C88((UnkObj_A *)arg0, 0x20000) == 0) {
+        func_088652DC((UnkObj_A *)arg0);
         func_08863B70(arg0 + 0x80, v, arg0 + 0x10);
         vadd_t(v, (float *)(arg0 + 0x200));
     }

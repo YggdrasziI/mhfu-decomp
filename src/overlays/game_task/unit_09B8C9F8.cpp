@@ -6,6 +6,7 @@
  * compiler does only for static functions, and func_09B8C9F8_game_task calls both).
  * `#pragma optimize_for_size off` is set around the functions that need it.
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 
@@ -82,11 +83,11 @@ extern F2 D_09C060F0_game_task;
 extern f32 D_09C060F8_game_task;
 extern s32 __ptmf_test(f32 *);
 extern char *func_088DCEBC(s32, s32);
-extern Mtx *func_08865F68(char *, s32);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern char *func_09B66C68_game_task(Unk09C18FD0 *);
 extern void func_09B671B8_game_task(Unk09C18FD0_502C *);
 extern void func_09B672F8_game_task(char *);
-extern void func_09B674C0_game_task(Unk09C18FD0_502C *, char *, s32, char *);
+extern void func_09B674C0_game_task(Unk09C18FD0_502C *, UnkObj_A *, s32, char *);
 extern s32 func_09B67638_game_task(Unk09C18FD0_502C *, s32);
 extern void func_09B8E1C0_game_task(char *);
 extern void func_09B8E628_game_task(char *);
@@ -534,7 +535,7 @@ void func_09B8CFE8_game_task(char *o) {
     row = &D_09C0BD40_game_task[*(u8 *)(o + 0xD)];
     hit = o + 0xE0;
     e = func_088DCEBC(D_09A4F0C4, *(u8 *)(o + 0x15));
-    func_09B674C0_game_task((Unk09C18FD0_502C *)o, e, *(u8 *)(o + 0xD) + 1, D_09C05EB8_game_task);
+    func_09B674C0_game_task((Unk09C18FD0_502C *)o, (UnkObj_A *)e, *(u8 *)(o + 0xD) + 1, D_09C05EB8_game_task);
     func_09B8E1C0_game_task(o);
     switch (*(u16 *)(o + 0x28)) {
     case 2:
@@ -568,7 +569,7 @@ void func_09B8CFE8_game_task(char *o) {
     v.x = 1.0f;
     v.y = 0.0f;
     v.z = 0.0f;
-    m = func_08865F68(e, 0xE);
+    m = func_08865F68((UnkObj_A *)e, 0xE);
     vec_xform(m, &v, &v);
     *(f32 *)(o + 0x40) = m->t.a;
     *(f32 *)(o + 0x44) = m->t.b;
@@ -735,7 +736,7 @@ void func_09B8DB10_game_task(V24 *arg0) {
         *(u8 *)(o + 0xF) = *(u8 *)(*(char **)(o + 0x68) + 0x1E9);
         *(char **)(o + 0x10) = *(char **)(o + 0x68);
         func_09B67638_game_task((Unk09C18FD0_502C *)o, 0x1200);
-        func_09B674C0_game_task((Unk09C18FD0_502C *)o, *(char **)(o + 0x68), 0x10, D_09C05EB8_game_task);
+        func_09B674C0_game_task((Unk09C18FD0_502C *)o, (UnkObj_A *)*(char **)(o + 0x68), 0x10, D_09C05EB8_game_task);
         *(s32 *)(o + 0x34) = D_09C05D18_game_task[*(u8 *)(o + 0x26)];
         *(s32 *)(o + 0x38) = 0;
         vec_copy((Vec *)(old + 0x200), &t);

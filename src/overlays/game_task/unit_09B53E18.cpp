@@ -9,6 +9,7 @@
  * within 300, calls virtual slot 0x88; step 2 waits for the flag at 0x6DB.
  * VObj is a placeholder class; names are hypotheses read from the code.
  */
+#include "unk_objects.h"
 
 typedef unsigned char u8;
 typedef short s16;
@@ -101,7 +102,7 @@ struct VObj {
 
 extern "C" {
 
-extern u16 func_09AC8AF0_game_task(void *, Vec *, Vec *);
+extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
 extern void func_09AB9F78_game_task(Vec *, IVec *);
 extern void func_09B54070_game_task(Mtx *);
 extern void func_09AB9EB0_game_task(Mtx *, Mtx *, f32);
@@ -166,7 +167,7 @@ void func_09B53E18_game_task(VObj *o) {
         break;
     case 1:
         if (o->b637 != 0) {
-            d = (u16)(func_09AC8AF0_game_task(o, &o->v200, &o->v5D0) -
+            d = (u16)(func_09AC8AF0_game_task((UnkObj_A *)o, &o->v200, &o->v5D0) -
                       o->w1F4);
             if (d < 0x8001) {
                 if (d > 0x400) {

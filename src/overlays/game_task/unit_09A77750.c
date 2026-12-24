@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A77750_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09A77750_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -20,9 +21,9 @@ typedef struct Vec {
 
 extern s32 D_08A62D8C;
 
-extern s32 func_08866284(char *);
+extern s32 func_08866284(UnkObj_A *);
 extern void func_08885494(s32, s32, s32, s32, s32);
-extern void func_08865A9C(char *, s32);
+extern void func_08865A9C(UnkObj_A *, s32);
 extern void func_088D8DA4(char *, u8, u8 *, s8, s8);
 extern void func_09A75930_game_task(char *p, s32 id, s32 a2, s32 a3);
 
@@ -93,7 +94,7 @@ void func_09A77750_game_task(char *s, u8 mode) {
 
     t = *(u8 *)(s + 0x299);
     if (t == 3 || t == 4 || t == 5 || t == 6 || t == 7 || t == 9) {
-        func_08885494(D_08A62D8C, 1, func_08866284(s), 0, 0);
+        func_08885494(D_08A62D8C, 1, func_08866284((UnkObj_A *)s), 0, 0);
     }
     *(u8 *)(s + 0x299) = mode;
     if (*(u8 *)(s + 0x299) == 0x11) {
@@ -108,7 +109,7 @@ void func_09A77750_game_task(char *s, u8 mode) {
     *(s16 *)(s + 0x15FE) = 0;
     *(s16 *)(s + 0x35E) = 0;
     *(s16 *)(s + 0x2BA) = 0;
-    func_08865A9C(s, 0x20000);
+    func_08865A9C((UnkObj_A *)s, 0x20000);
     *(u8 *)(s + 0x15F4) = 0;
     if ((s32)((*(u32 *)(s + 0x111C) & 0x400) != 0) != 1 || mode != 0x16) {
         *(u8 *)(s + 0x13C9) = 1;
@@ -119,7 +120,7 @@ void func_09A77750_game_task(char *s, u8 mode) {
         *(u8 *)(s + 0x13CB) = 1;
     }
     *(u8 *)(s + 0x15CE) = 0;
-    func_08865A9C(s, 0x10000);
+    func_08865A9C((UnkObj_A *)s, 0x10000);
     b = 0;
     func_088D8DA4(s, 0, &b, 0, 0);
     for (i = 0; i < 20; i++) {

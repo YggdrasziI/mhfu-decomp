@@ -44,8 +44,8 @@ void func_09D4B318_em75(Unk09C18FD0_502C *p, UnkObj_A *o, s32 arg2) {
         p->unk40[1] = o->unk204;
         p->unk40[2] = o->unk208;
     }
-    *(u8 *)((char *)o + 0x33D) = 0;
-    *(u8 *)((char *)o + 0x3F8) = 0;
+    o->unk33D = 0;
+    o->unk3F8 = 0;
     g = D_09C18FD0;
     n = g->unk502C;
     if (n == 0) {

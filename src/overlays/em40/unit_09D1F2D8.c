@@ -58,7 +58,7 @@ void func_09D1F2D8_em40(UnkObj_A *p) {
             v = (p->unk2CC - p->unk204) / 30.0f;
             p->unk244 = v;
             if (v >= 0.0f) {
-                *(s32 *)((char *)p + 0x244) = 0xC1200000;
+                *(s32 *)&p->unk244 = 0xC1200000;
             }
         }
         break;

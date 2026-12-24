@@ -1,6 +1,7 @@
 /* unit_09C416E0: 0x09C416E0-0x09C41B00, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C416E0_game_sub.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_09C416E0_game_sub: places the collision sphere of an object and
@@ -60,7 +61,7 @@ typedef struct Obj {
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09D1A060_game_sub;
 
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern void func_09C38988_game_sub(Obj *o, s32 k, Sphere *out);
 extern void func_09C41D28_game_sub(Vec *out, Ang *a);
 extern void func_09C41D10_game_sub(Mtx *m);
@@ -140,7 +141,7 @@ void func_09C416E0_game_sub(Obj *o, s32 keep) {
     if ((s32)((o->flags & 1) != 0) == 0) {
         return;
     }
-    if ((u8)func_08865BAC(o) == 0) {
+    if ((u8)func_08865BAC((UnkObj_A *)o) == 0) {
         return;
     }
     func_09C38988_game_sub(o, 0, &s);

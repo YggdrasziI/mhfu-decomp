@@ -54,8 +54,8 @@ void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 void func_09B11A48_game_task(UnkObj_A *p) {
     p->unk575 = 2;
     p->unk276 = 2;
-    *(u16 *)((char *)p + 0x35E) = 10;
-    *(u16 *)((char *)p + 0x2BA) = 10;
+    p->unk35E = 10;
+    p->unk2BA = 10;
     p->unk4B4 = 5;
     switch (p->unk1D5) {
     case 0:

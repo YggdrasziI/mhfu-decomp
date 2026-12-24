@@ -22,7 +22,7 @@ void func_09AF5B20_game_task(UnkObj_A *p) {
         p->unk1D5 += 1;
         p->unk414 = (p->unk322 & 0x7F) + 0x78;
         func_09AC5228_game_task(p, 0xB, 0, 0);
-        *(s32 *)((char *)p + 0x464) = (p->unk322 & 0xF) << 12;
+        *(s32 *)&p->pad462[2] = (p->unk322 & 0xF) << 12;
         break;
     case 1:
         if (p->unk414 > 0) {
@@ -32,8 +32,8 @@ void func_09AF5B20_game_task(UnkObj_A *p) {
             func_09AF4288_game_task(p);
             break;
         }
-        *(s32 *)((char *)p + 0x464) = *(u16 *)((char *)p + 0x464);
-        diff = (u16)(*(s32 *)((char *)p + 0x464) - p->unk1F4);
+        *(s32 *)&p->pad462[2] = *(u16 *)&p->pad462[2];
+        diff = (u16)(*(s32 *)&p->pad462[2] - p->unk1F4);
         step = 0x100;
         if (diff >= 0x8000) {
             abs = (u16)-diff;

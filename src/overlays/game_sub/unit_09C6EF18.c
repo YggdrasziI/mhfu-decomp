@@ -1,6 +1,7 @@
 /* unit_09C6EF18: 0x09C6EF18-0x09C6F064, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C6EF18_game_sub.
  */
+#include "unk_objects.h"
 
 /* func_09C6EF18_game_sub: if func_08865BAC accepts the entity, builds a
  * 16-byte vector with func_09C729F0_game_sub and tests it with
@@ -19,11 +20,11 @@ typedef struct {
 } __attribute__((aligned(16))) Vec;
 
 extern char *D_09D19760_game_sub;
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern char *func_09C2E5B0_game_sub(char *);
 extern void func_09C56ED8_game_sub(char *);
 extern void func_09C72700_game_sub(char *, void *, s32, s32);
-extern s16 func_09C729F0_game_sub(Vec *, void *, s32, s32, s32, s32);
+extern s16 func_09C729F0_game_sub(Vec *, UnkObj_A *, s32, s32, s32, s32);
 extern s32 func_09C74D48_game_sub(void *, Vec *, f32, s16, s32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -40,10 +41,10 @@ void func_09C6EF18_game_sub(void *ent, s32 a, s32 b) {
     f32 one;
     s16 r;
 
-    if ((unsigned char)func_08865BAC(ent) == 0) {
+    if ((unsigned char)func_08865BAC((UnkObj_A *)ent) == 0) {
         return;
     }
-    r = func_09C729F0_game_sub(&v, ent, a, b, 0, 0);
+    r = func_09C729F0_game_sub(&v, (UnkObj_A *)ent, a, b, 0, 0);
     one = 1.0f;
     if ((unsigned char)func_09C74D48_game_sub(ent, &v, one, r, b) == 1) {
         return;

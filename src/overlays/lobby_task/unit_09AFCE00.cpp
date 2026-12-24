@@ -3,6 +3,7 @@
  * Owns a pointer to virtual member at 0x09B0E050 ({0, 0x18, 0} = C::v4),
  * 12 bytes, 8-aligned. Names are hypotheses read from the code.
  */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 typedef signed char s8;
 typedef unsigned char u8;
@@ -59,7 +60,7 @@ extern "C" {
 
 extern char *D_08A631A0;
 extern u32 func_088900C4(char *, s32);
-extern void func_08865F24(char *, Vec *, s16);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 
 static inline void set_pm(Obj *o) {
     PMF pm = &C::v4;
@@ -73,17 +74,17 @@ void func_09AFCE00_lobby_task(Obj *o) {
     o->frame = 0;
     switch (o->kind) {
     case 0:
-        func_08865F24(o->owner, &o->pos, 2);
+        func_08865F24((UnkObj_A *)o->owner, &o->pos, 2);
         break;
     case 1:
         o->h40 = 2;
         o->h42 = o->h40 * 6;
-        func_08865F24(o->owner, &o->pos, 2);
+        func_08865F24((UnkObj_A *)o->owner, &o->pos, 2);
         break;
     case 2:
         o->h40 = 1;
         o->h42 = o->h40 * 3;
-        func_08865F24(o->owner, &o->pos, 2);
+        func_08865F24((UnkObj_A *)o->owner, &o->pos, 2);
         break;
     case 10:
         o->ang.x = ANG(RND());

@@ -20,6 +20,7 @@
  * Owns jtbl_089309D4, jtbl_089309F0 and the initialised local D_089385B8
  * once it matches.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_0881EE84: draws one item description panel by its kind. */
@@ -132,7 +133,7 @@ extern void func_0881B5C4(char *, s32, s16, s16);
 extern void func_08821890(char *, s32);
 extern void func_08821A10(char *, s32, u8 *);
 extern u32 func_088D7DE8(s32);
-extern u8 func_088D6A1C(s32, u8);
+extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern void func_08821924(char *, s32);
 extern void func_08890DFC(char *, s16, s16);
 extern void func_08821D48(char *, s16, s16, u8 *, u32, u32, s32, u8);
@@ -641,7 +642,7 @@ void func_0881EE84(void *a0v, u8 *item, u16 px, u16 py, s32 flags, u8 *item2, s3
         add = ~mask & func_088D7DE8(arg6);
         all = mask | add;
         flag = 0;
-        if (func_088D6A1C(arg6, 0xAA) == 1) {
+        if (func_088D6A1C((UnkObj_A *)arg6, 0xAA) == 1) {
             flag = 1;
         }
         func_08821924(arg0, arg6);

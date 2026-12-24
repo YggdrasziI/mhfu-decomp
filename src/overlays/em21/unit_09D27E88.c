@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09D27E88_em21.
  * Same code as func_09AF1220_game_task (src/overlays/game_task/unit_09AF1220.c) with other symbols.
  */
+#include "unk_objects.h"
+
 /* func_09D27E88_em21 (em21.ovl, ULES01213) */
 typedef int s32;
 typedef unsigned char u8;
@@ -19,8 +21,8 @@ extern u16 D_09D2B888_em21[];
 #define CNT(b, i) (((s8 *)((b) + 0x76))[i])
 #define ST(b, i) (((u8 (*)[2])((b) + 0x57))[i][0])
 
-void func_09D27E88_em21(char *self, s32 i) {
-    char *b = self + 0x790;
+void func_09D27E88_em21(UnkObj_A *self, s32 i) {
+    char *b = self->unk790;
     u8 *st = &ST(b, i);
 
     switch (*st) {

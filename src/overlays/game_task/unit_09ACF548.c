@@ -2,14 +2,15 @@
  *
  * Bounds (hypothesis): one function, func_09ACF548_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09ACF548_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
 typedef int s32;
 
-void func_09ACF548_game_task(char *self, s32 n) {
-    *(s32 *)(self + 0x498) += n;
-    if (*(s32 *)(self + 0x4A0) < *(s32 *)(self + 0x498)) {
-        *(s32 *)(self + 0x498) = *(s32 *)(self + 0x4A0);
+void func_09ACF548_game_task(UnkObj_A *self, s32 n) {
+    self->unk498 += n;
+    if (self->unk4A0 < self->unk498) {
+        self->unk498 = self->unk4A0;
     }
 }

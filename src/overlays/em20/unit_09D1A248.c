@@ -32,7 +32,7 @@ void func_09D1A248_em20(UnkObj_A *p) {
     p->unk4B6 = 0;
     p->unk52D = 0;
     p->unk3D0 = 0;
-    *(s16 *)((char *)p + 0x76A) = 0x4000;
+    p->unk76A = 0x4000;
     *(s32 *)(q + 0x20) = 0x100;
     *(s32 *)(q + 0x24) = 0x200;
     *(s32 *)(q + 0x28) = 0x100;

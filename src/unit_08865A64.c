@@ -2,14 +2,15 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 
 /* func_08865A64: set flag bits in one of two words (bit 31 selects the word). */
 typedef unsigned int u32;
 
-void func_08865A64(char *arg0, u32 arg1) {
+void func_08865A64(UnkObj_A *arg0, u32 arg1) {
     if (!(arg1 & 0x80000000)) {
-        *(u32 *)(arg0 + 0x288) |= arg1;
+        arg0->unk288 |= arg1;
     } else {
-        *(u32 *)(arg0 + 0x28C) |= arg1 & 0x7FFFFFFF;
+        arg0->unk28C |= arg1 & 0x7FFFFFFF;
     }
 }

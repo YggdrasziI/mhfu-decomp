@@ -1,6 +1,8 @@
 /* unit_09D2E5D8: module em01 (ULES01213)
  * Bounds (hypothesis): one function, func_09D2E5D8_em01.
  */
+#include "unk_objects.h"
+
 /* func_09D2E5D8_em01 (em01.ovl, ULES01213): picks the farthest of four
  * points (from func_09AD1D08) from the target point of func_09AB9FC8 and
  * stores it at +0x5D0. Names are hypotheses read from the code. */
@@ -40,8 +42,8 @@ extern "C" {
 
 extern UnkRec1D0_A D_09BB89B0[];
 
-Vec3 *func_09AD1D08(char *p, s32 id);
-s32 func_09AB9FC8(char *p, u8 id, Vec *out, s32 flag);
+Vec3 *func_09AD1D08(UnkObj_A *p, s32 id);
+s32 func_09AB9FC8(UnkObj_A *p, u8 id, Vec *out, s32 flag);
 
 }
 
@@ -92,7 +94,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-extern "C" void func_09D2E5D8_em01(char *p) {
+extern "C" void func_09D2E5D8_em01(UnkObj_A *p) {
     char *tbl;
     Vec3 *v;
     Vec target;
@@ -104,18 +106,18 @@ extern "C" void func_09D2E5D8_em01(char *p) {
     u8 idx;
     Vec3 *e;
 
-    tbl = (char *)D_09BB89B0[*(u8 *)(p + 0x1E8)].unk158;
-    if (*(u8 *)(p + 0x542) == 0xFF) {
-        ((Obj *)p)->v88(2, 6, 1);
+    tbl = (char *)D_09BB89B0[p->unk1E8].unk158;
+    if (p->unk542 == 0xFF) {
+        ((Obj *)(char *)p)->v88(2, 6, 1);
         return;
     }
     v = func_09AD1D08(p, *(s32 *)(tbl + 8));
     if (v == 0) {
-        *(f32 *)(p + 0x5D0) = 1000.0f;
-        *(f32 *)(p + 0x5D4) = 0.0f;
-        *(f32 *)(p + 0x5D8) = 1000.0f;
+        p->unk5D0 = 1000.0f;
+        p->unk5D4 = 0.0f;
+        p->unk5D8 = 1000.0f;
     } else {
-        func_09AB9FC8(p, *(u8 *)(p + 0x542), &target, 0);
+        func_09AB9FC8(p, p->unk542, &target, 0);
         for (i = 0; i < 4; i++) {
             vec_set(&pt, v[i].x, v[i].y, v[i].z, 0.0f);
             d[i] = dist_xz(&target, &pt);
@@ -135,13 +137,13 @@ extern "C" void func_09D2E5D8_em01(char *p) {
         }
         idx = k;
         e = &v[idx];
-        *(u16 *)(p + 0x508) = *(u16 *)(p + 0x506) = 2;
-        *(u16 *)(p + 0x504) = idx;
-        *(u16 *)(p + 0x50A) = *(u16 *)(p + 0x506);
-        *(u16 *)(p + 0x50C) = *(u16 *)(p + 0x508);
-        *(u16 *)(p + 0x50E) = *(u16 *)(p + 0x504);
-        *(f32 *)(p + 0x5D0) = e->x;
-        *(f32 *)(p + 0x5D4) = e->y;
-        *(f32 *)(p + 0x5D8) = e->z;
+        p->unk508 = p->unk506 = 2;
+        *(u16 *)&p->pad504[0] = idx;
+        p->unk50A = p->unk506;
+        *(u16 *)&p->pad50C[0] = p->unk508;
+        p->unk50E = *(u16 *)&p->pad504[0];
+        p->unk5D0 = e->x;
+        p->unk5D4 = e->y;
+        p->unk5D8 = e->z;
     }
 }

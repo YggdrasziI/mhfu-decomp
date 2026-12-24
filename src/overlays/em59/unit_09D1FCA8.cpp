@@ -40,7 +40,7 @@ void func_09D1FCA8_em59(UnkObj_A *p) {
     f32 v;
 
     if (p->unk299 == 0x1D) {
-        *(u16 *)((char *)p + 0x35E) = 5;
+        p->unk35E = 5;
     }
     switch (p->unk1D5) {
     case 0:
@@ -51,7 +51,7 @@ void func_09D1FCA8_em59(UnkObj_A *p) {
         p->unk1F8 = 0;
         func_09AC5228(p, 0x12, 0, 0);
         func_08865E40(p);
-        *(s32 *)((char *)p + 0x244) = 0xC1200000;
+        *(s32 *)&p->unk244 = 0xC1200000;
         *(u8 *)(q + 0x10) = 0;
         *(s32 *)(q + 0x30) = 0;
         *(s32 *)(q + 0x38) = 0;

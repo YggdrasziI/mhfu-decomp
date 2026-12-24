@@ -124,9 +124,9 @@ void func_09BAA078_game_task(UnkObj_A *p, s32 arg1) {
                 } else if (*(s32 *)((char *)p + 0x1120) == 1 || *(s32 *)((char *)p + 0x1120) == 3) {
                     p->unk1D6 = 6;
                 }
-                if ((*(u32 *)((char *)p + 0x484) & 0x4000) && *(s16 *)((char *)p + 0x55A) >= 0x4B) {
-                    if (*(u32 *)((char *)p + 0x480) & 0xF00000) {
-                        a = *(u16 *)((char *)p + 0x49C) + 0x4000;
+                if ((*(u32 *)&p->pad483[1] & 0x4000) && *(s16 *)&p->pad559[1] >= 0x4B) {
+                    if (*(u32 *)&p->unk480 & 0xF00000) {
+                        a = *(u16 *)&p->pad49C[0] + 0x4000;
                         if (D_089CC438->unk6ADE4 == 1) {
                             a = a - (p->unk1F4 - 0x4000 - func_088147C8(D_089CBBE4));
                         }

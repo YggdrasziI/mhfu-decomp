@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09B65EA0_game_task.
  * Same code as func_09B62F08_game_task (src/overlays/game_task/unit_09B62F08.c) with other symbols and constants.
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 
 /* func_09B65EA0_game_task: if the entity passes func_08865BAC, allocates a
@@ -14,18 +15,18 @@ typedef int s32;
 typedef unsigned char u8;
 
 extern Unk09C18FD0 *D_09C18FD0_game_task;
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern char *func_08859B44(void *, s32, s32);
 extern void memset(void *, s32, s32);
 extern char *func_09B67158_game_task(s32, char *);
 extern char *func_09B9C018_game_task(Unk09C18FD0_502C *);
-extern void func_09B9C0B0_game_task(Unk09C18FD0_502C *, char *, s32);
+extern void func_09B9C0B0_game_task(Unk09C18FD0_502C *, UnkObj_A *, s32);
 
 void func_09B65EA0_game_task(Unk09C18FD0 *arg0, char *ent, s32 arg2) {
     char *mem;
     char *p;
 
-    if ((u8)func_08865BAC(ent) == 1) {
+    if ((u8)func_08865BAC((UnkObj_A *)ent) == 1) {
         mem = func_08859B44(&D_09C18FD0_game_task->unk5000, 0x120, 0x10);
         if (mem != 0) {
             char *q;
@@ -39,7 +40,7 @@ void func_09B65EA0_game_task(Unk09C18FD0 *arg0, char *ent, s32 arg2) {
             p = 0;
         }
         if (p != 0) {
-            func_09B9C0B0_game_task((Unk09C18FD0_502C *)p, ent, arg2);
+            func_09B9C0B0_game_task((Unk09C18FD0_502C *)p, (UnkObj_A *)ent, arg2);
         }
     }
 }

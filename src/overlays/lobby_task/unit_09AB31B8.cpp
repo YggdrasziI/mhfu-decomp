@@ -92,7 +92,7 @@ extern "C" void func_09AB31B8_lobby_task(UnkObj_A *o) {
         o->unk94 = 2.0f;
         *(f32 *)((char *)o + 0xD4) = 2.0f;
         func_088D5C74(o, 0x731, 6, 0);
-        *(u16 *)((char *)o + 0x672) = 0;
+        *(u16 *)(o->pad672) = 0;
         o->unk1D5 += 1;
         break;
     case 1:
@@ -109,15 +109,15 @@ extern "C" void func_09AB31B8_lobby_task(UnkObj_A *o) {
         o->unk1D6 += 1;
         if (o->unk324 == 0x731) {
             if (o->unk1D6 >= D_09B07C90_lobby_task[D_09B23938_lobby_task->unk3]) {
-                *(u16 *)((char *)o + 0x672) = 60;
+                *(u16 *)(o->pad672) = 60;
             } else {
-                *(s16 *)((char *)o + 0x672) = 60.0f * o->unk1D6 / D_09B07C90_lobby_task[D_09B23938_lobby_task->unk3];
+                *(s16 *)(o->pad672) = 60.0f * o->unk1D6 / D_09B07C90_lobby_task[D_09B23938_lobby_task->unk3];
             }
         } else if (o->unk1D7 < 6) {
-            *(u16 *)((char *)o + 0x672) = 60;
+            *(u16 *)(o->pad672) = 60;
             o->unk1D7 += 1;
         } else {
-            *(u16 *)((char *)o + 0x672) = 0;
+            *(u16 *)(o->pad672) = 0;
         }
         if ((o->unkBC & 1) == 0) {
             o->unk1D6 = 0;
@@ -131,7 +131,7 @@ extern "C" void func_09AB31B8_lobby_task(UnkObj_A *o) {
                 func_09C60CA0(o, 6, 0, 2, 0, 4.0f);
             }
         }
-        if (*(s32 *)((char *)o + 0x484) & 0x4000) {
+        if (*(s32 *)&o->pad483[1] & 0x4000) {
             if (o->unk324 == 0x732) {
                 if (o->unk1D6 < 2) {
                     sel = 2;

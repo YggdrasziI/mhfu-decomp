@@ -1,6 +1,7 @@
 /* unit_09A77450: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A77450_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -36,12 +37,12 @@ extern char *func_088DCEBC(s32, s32);
 extern void func_0884D790(char *, s16, s32);
 extern void func_08882C24(char *, s32, s32, s32);
 extern void func_08813388(char *, s32);
-extern void func_08813560(char *, s8, s32, s8);
+extern void func_08813560(char *, s8, UnkObj_A *, s8);
 extern void func_08813DAC(char *);
 extern s32 func_08813DD8(char *);
 extern void func_0884FAC4(char *, s32);
-extern void func_08865A9C(char *, s32);
-extern void func_09ABD3B8_lobby_task(char *, s32, u16);
+extern void func_08865A9C(UnkObj_A *, s32);
+extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, u16);
 extern char *func_09ADC438_lobby_task(s32, u8);
 extern void func_09A6C180_lobby_task(char *);
 }
@@ -100,8 +101,8 @@ extern "C" void func_09A77450_lobby_task(char *arg0) {
             set_state_a(arg0);
             return;
         }
-        func_08865A9C(npc, 0x20000);
-        func_09ABD3B8_lobby_task(npc, 0, 0x82);
+        func_08865A9C((UnkObj_A *)npc, 0x20000);
+        func_09ABD3B8_lobby_task((UnkObj_A *)npc, 0, 0x82);
         ((Vec4 *)(pl + 0x200))->x = 10821.0f;
         ((Vec4 *)(pl + 0x200))->y = -2.0f;
         ((Vec4 *)(pl + 0x200))->z = 10151.0f;

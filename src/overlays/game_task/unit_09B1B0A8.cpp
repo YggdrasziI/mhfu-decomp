@@ -118,21 +118,21 @@ extern "C" void func_09B1B0A8_game_task(UnkObj_A *p) {
             case 0x22:
                 i = 0;
                 vec_set((Vec *)&p->unk200, D_09BE0210_game_task[0], D_09BE0214_game_task[0], D_09BE0218_game_task[0], 0.0f);
-                vec_set((Vec *)((char *)p + 0x210), D_09BE0210_game_task[i * 6], D_09BE0214_game_task[i * 6], D_09BE0218_game_task[i * 6], 0.0f);
+                vec_set((Vec *)(p->pad210), D_09BE0210_game_task[i * 6], D_09BE0214_game_task[i * 6], D_09BE0218_game_task[i * 6], 0.0f);
                 vec_set(&b, D_09BE021C_game_task[i * 6], D_09BE0220_game_task[i * 6], D_09BE0224_game_task[i * 6], 0.0f);
                 p->unk1F4 = func_09AC8AF0_game_task(p, (Vec *)&p->unk200, &b);
                 break;
             case 0x26:
                 i = p->unk322 % 2;
                 vec_set((Vec *)&p->unk200, D_09BE0240_game_task[i * 6], D_09BE0244_game_task[i * 6], D_09BE0248_game_task[i * 6], 0.0f);
-                vec_set((Vec *)((char *)p + 0x210), D_09BE0240_game_task[i * 6], D_09BE0244_game_task[i * 6], D_09BE0248_game_task[i * 6], 0.0f);
+                vec_set((Vec *)(p->pad210), D_09BE0240_game_task[i * 6], D_09BE0244_game_task[i * 6], D_09BE0248_game_task[i * 6], 0.0f);
                 vec_set(&b, D_09BE024C_game_task[i * 6], D_09BE0250_game_task[i * 6], D_09BE0254_game_task[i * 6], 0.0f);
                 p->unk1F4 = func_09AC8AF0_game_task(p, (Vec *)&p->unk200, &b);
                 break;
             case 0x27:
                 i = p->unk322 % 4;
                 vec_set((Vec *)&p->unk200, D_09BE0270_game_task[i * 6], D_09BE0274_game_task[i * 6], D_09BE0278_game_task[i * 6], 0.0f);
-                vec_set((Vec *)((char *)p + 0x210), D_09BE0270_game_task[i * 6], D_09BE0274_game_task[i * 6], D_09BE0278_game_task[i * 6], 0.0f);
+                vec_set((Vec *)(p->pad210), D_09BE0270_game_task[i * 6], D_09BE0274_game_task[i * 6], D_09BE0278_game_task[i * 6], 0.0f);
                 vec_set(&b, D_09BE027C_game_task[i * 6], D_09BE0280_game_task[i * 6], D_09BE0284_game_task[i * 6], 0.0f);
                 p->unk1F4 = func_09AC8AF0_game_task(p, (Vec *)&p->unk200, &b);
                 break;

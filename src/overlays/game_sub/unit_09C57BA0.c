@@ -1,6 +1,7 @@
 /* unit_09C57BA0: 0x09C57BA0-0x09C57D08, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C57BA0_game_sub.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_09C57BA0_game_sub: allocates an entry with func_09C2D5C0_game_sub,
@@ -20,7 +21,7 @@ extern Unk089CC438 *D_089CC438;
 
 extern char *func_09C2D5C0_game_sub(char *arg0, s32 arg1, s32 arg2);
 extern void func_09C56ED8_game_sub(char *e);
-extern void func_08865F24(s32 arg0, char *arg1, s16 arg2);
+extern void func_08865F24(UnkObj_A *arg0, char *arg1, s16 arg2);
 
 void func_09C57BA0_game_sub(char *p, s32 kind)
 {
@@ -50,7 +51,7 @@ void func_09C57BA0_game_sub(char *p, s32 kind)
                 }
             } else {
                 *(u8 *)(e + 0x40) = *(u16 *)(p + 0x1E6);
-                func_08865F24((s32)p, e + 0x10, 0xA);
+                func_08865F24((UnkObj_A *)p, e + 0x10, 0xA);
                 *(f32 *)(e + 0x14) = *(f32 *)(p + 0x2CC);
                 if (*(u8 *)(p + 0x1E8) == 0xC) {
                     *(s32 *)(e + 0x48) |= 4;

@@ -9,6 +9,7 @@
  * Optimized for speed: the float constants that are not a 16-bit pattern are
  * built with `lui` / `ori` instead of being read from the data.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -23,9 +24,9 @@ extern u8 func_08864348(float, char *, s32);
 extern u8 func_08864408(float, char *, s32);
 extern u16 func_088900C4(char *, s32);
 extern void func_088D2674(char *, float, s32, s32);
-extern void func_09C6EF18(char *, s32, s32);
+extern void func_09C6EF18(UnkObj_A *, s32, s32);
 extern void func_09C6F068(float, char *, s32, s32, s32, s32);
-extern void func_09C91548(char *, s32);
+extern void func_09C91548(UnkObj_A *, s32);
 
 void func_088D1E40(char *arg0) {
     u16 kind;
@@ -72,7 +73,7 @@ void func_088D1E40(char *arg0) {
         break;
     case 0x1C:
         if (func_08864348(22.0f, arg0 + 0x80, 0) != 0) {
-            func_09C6EF18(arg0, 0xA, 0xB);
+            func_09C6EF18((UnkObj_A *)arg0, 0xA, 0xB);
         }
         func_088D2674(arg0, 4.0f, 0xA, 0);
         break;
@@ -85,7 +86,7 @@ void func_088D1E40(char *arg0) {
         break;
     case 0x20:
         if (*(s32 *)(arg0 + 0x3F4) % 3 == 0) {
-            func_09C6EF18(arg0, 2, 5);
+            func_09C6EF18((UnkObj_A *)arg0, 2, 5);
         }
         break;
     case 0x25:
@@ -129,7 +130,7 @@ void func_088D1E40(char *arg0) {
             func_088D2674(arg0, t, 8, 3);
         }
         if (func_08864348(t, arg0 + 0x80, 0) && ((u16) func_088900C4(D_08A631A0, 1) & 3) == 0) {
-            func_09C91548(arg0, 0);
+            func_09C91548((UnkObj_A *)arg0, 0);
         }
         break;
     case 0x32:

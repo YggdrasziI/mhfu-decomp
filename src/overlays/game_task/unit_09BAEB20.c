@@ -27,7 +27,7 @@ extern void func_09BB02C0_game_task(UnkObj_A *, s32);
 extern s32 func_09BB04E0_game_task(UnkObj_A *, s32);
 
 static inline u8 pressed(UnkObj_A *p) {
-    u32 w = *(u32 *)((char *)p + 0x484);
+    u32 w = *(u32 *)&p->pad483[1];
 
     if ((s32)((p->unk410 & 8) != 0) == 1 && (w & 0x200)) {
         return 1;
@@ -48,7 +48,7 @@ void func_09BAEB20_game_task(UnkObj_A *p, s32 kind) {
     case 0:
         p->unk410 |= 8;
         func_09A6F4C0_game_task(p, 0, 1, 0);
-        *(u16 *)((char *)p + 0x468) = 0x32;
+        *(u16 *)&p->pad462[6] = 0x32;
         p->unk1D6 = 0;
         p->unk1D7 = 0;
         switch (kind) {

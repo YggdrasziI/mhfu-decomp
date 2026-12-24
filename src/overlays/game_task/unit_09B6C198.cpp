@@ -4,6 +4,7 @@
  * their calls.
  * Owns the pointers to member at 0x09BFE100, 0x09BFE110 and 0x09BFE120.
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 
@@ -116,7 +117,7 @@ extern s32 D_09BFDD88_game_task[];
 extern char D_09BFDEE8_game_task[];
 extern u16 func_088900C4(char *, s32);
 extern s32 func_09B67638_game_task(Obj *, s32);
-extern void func_09B674C0_game_task(Obj *, char *, s32, char *);
+extern void func_09B674C0_game_task(Obj *, UnkObj_A *, s32, char *);
 extern s32 func_09B68068_game_task(Obj *, u16);
 extern void func_09B66CF8_game_task(Unk09C18FD0 *, Part *);
 extern void func_09B6C8E8_game_task(Obj *);
@@ -507,7 +508,7 @@ void func_09B6CA18_game_task(Obj *o) {
         o->bF = *(u8 *)(o->target + 0x1E9);
         o->owner = o->target;
         func_09B67638_game_task(o, 0x1000);
-        func_09B674C0_game_task(o, o->target, 0xC, D_09BFDEE8_game_task);
+        func_09B674C0_game_task(o, (UnkObj_A *)o->target, 0xC, D_09BFDEE8_game_task);
         o->w34 = D_09BFDD88_game_task[o->b26];
         o->w38 = 0;
         vec_copy((Vec *)(old + 0x200), &p);

@@ -1,6 +1,7 @@
 /* unit_09B00428: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B00428_lobby_task.
  */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -31,7 +32,7 @@ extern f32 D_09B0E2F0_lobby_task[2];
 extern f32 D_09B0E2F8_lobby_task;
 
 extern u16 func_088900C4(char *, s32);
-extern u8 func_08865CB8(char *, s32, s32);
+extern u8 func_08865CB8(UnkObj_A *, s32, s32);
 extern void func_09AF6B10_lobby_task(s32, s16, char *, Vec *, V3 *, Col *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -84,7 +85,7 @@ void func_09B00428_lobby_task(char *o) {
         *(u8 *)(o + 0x55) += 1;
         return;
     }
-    if (func_08865CB8(*(char **)(o + 0x50), 8, 0x10)) {
+    if (func_08865CB8((UnkObj_A *)*(char **)(o + 0x50), 8, 0x10)) {
         *(s32 *)(o + 4) &= ~1;
         return;
     }

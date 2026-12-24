@@ -17,23 +17,23 @@ extern void func_09C92370(UnkObj_A *, s32);
 
 /* Plays the animation 0x70D, spawns an object at frame 104, then starts the next action. */
 void func_09AB2AC0_lobby_task(UnkObj_A *o) {
-    *(u16 *)((char *)o + 0x2BA) = 2;
+    o->unk2BA = 2;
     switch (o->unk1D5) {
     case 0:
         o->unk1D5 += 1;
-        *(s32 *)((char *)o + 0x3F4) = 0;
+        o->unk3F4 = 0;
         func_08865ADC(o, 0, 0, 0);
         func_08865A64(o, 0x80000);
         o->unk410 &= ~8;
-        *(u8 *)((char *)o + 0x5F0) = 0;
-        *(u16 *)((char *)o + 0x692) = 0;
-        *(u16 *)((char *)o + 0x690) = 1;
+        o->pad5F0[0] = 0;
+        *(u16 *)&o->pad692[0] = 0;
+        o->unk690 = 1;
         func_088D5C74(o, 0x70D, -2, 0);
         break;
     case 1:
     default:
         if (func_08864348(o->unk80, 0, 104.0f)) {
-            if (*(u16 *)((char *)o + 0x694) == 0x8B) {
+            if (o->unk694 == 0x8B) {
                 func_09C92370(o, 1);
             } else {
                 func_09C92370(o, 0);

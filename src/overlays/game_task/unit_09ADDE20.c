@@ -22,9 +22,9 @@ extern void func_09ADDE20_game_task(UnkObj_A *p) {
         v = (u32)((float)(u32)p->unk230 - 4.25f);
         p->unk230 = v;
         if ((float)(u32)v <= 0.0f) {
-            func_0886AD0C((s32)D_08A62C7C, (char *)p);
+            func_0886AD0C((s32)D_08A62C7C, p);
             p->unk1D4 += 1;
-            *(u32 *)((char *)p + 0x638) &= ~0x8000;
+            p->unk638 &= ~0x8000;
         }
         break;
     }

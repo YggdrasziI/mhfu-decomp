@@ -1,3 +1,4 @@
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 /* unit_09D4F2C0: module em75 (ULES01213)
@@ -50,7 +51,7 @@ extern F2 D_09D621F8_em75;
 extern f32 D_09D62200_em75;
 extern s32 __ptmf_test(f32 *);
 extern u32 func_088900C4(char *, s32);
-extern void func_09ACB3E0(char *, s32, s32, s32, s32, Vec *, s32);
+extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 extern s32 func_09CACF28(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
 extern s32 func_09CADE18(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
 extern s32 func_09CAE3D0(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
@@ -134,7 +135,7 @@ void func_09D4F2C0_em75(char *o) {
         vec_set(&rot, 0.0f, 6.2831855f * (0.1f * (f32)((u16)func_088900C4(D_08A631A0, 1) % 12) / 360.0f), 0.0f, 0.0f);
         func_09CADE18(0x104D, get_a(D_09D19760), get_b(D_09D19760), 0x4A, 0x2B, (Vec *)(o + 0x40), &ang, &scl,
                       D_09D62140_em75, &rot, D_09D62178_em75, D_09D621B0_em75);
-        func_09ACB3E0(e, 0x1D, D_089AA1C8[*(u8 *)(e + 0x1E8)], 0xA0, 0x2D, (Vec *)(o + 0x40), 3);
+        func_09ACB3E0((UnkObj_A *)e, 0x1D, D_089AA1C8[*(u8 *)(e + 0x1E8)], 0xA0, 0x2D, (Vec *)(o + 0x40), 3);
     }
     if (*(s16 *)(o + 0xC2) == 15) {
         func_09CACF28(0x104C, *(char **)(o + 0xE4), *(char **)(o + 0xE8), 8, 0x14, (Vec *)(o + 0x40), &ang, &scl,

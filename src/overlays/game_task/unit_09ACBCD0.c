@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09ACBCD0_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09ACBCD0_game_task: when the key test on obj + 0x80 passes and
  * func_08865BAC accepts obj, plays an effect through func_08883B54 with the
@@ -23,11 +24,11 @@ extern s8 D_089AA1C8[];
 extern s8 D_089AB79C[];
 
 extern u8 func_08864348(f32, char *, s32);
-extern u8 func_08865BAC(char *);
-extern s32 func_08866284(char *);
+extern u8 func_08865BAC(UnkObj_A *);
+extern s32 func_08866284(UnkObj_A *);
 extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 
-s32 func_09ACBCD0_game_task(char *obj, s32 kind, s32 arg2, s32 arg3, f32 x, f32 y, f32 z, f32 w)
+s32 func_09ACBCD0_game_task(UnkObj_A *obj, s32 kind, s32 arg2, s32 arg3, f32 x, f32 y, f32 z, f32 w)
 {
     f32 k;
     s32 ret;
@@ -35,18 +36,18 @@ s32 func_09ACBCD0_game_task(char *obj, s32 kind, s32 arg2, s32 arg3, f32 x, f32 
 
     k = kind;
     ret = 0;
-    if (*(f32 *)(obj + 0x4B0) != 1.0f && k == 2.0f) {
-        k *= *(f32 *)(obj + 0x4B0);
+    if (obj->unk4B0 != 1.0f && k == 2.0f) {
+        k *= obj->unk4B0;
     }
-    if (func_08864348(k, obj + 0x80, 0) && func_08865BAC(obj) == 1) {
+    if (func_08864348(k, obj->unk80, 0) && func_08865BAC(obj) == 1) {
         v.x = x;
         v.y = y;
         v.z = z;
         v.w = w;
-        ret = func_08883B54(D_08A62D8C, *(u8 *)(obj + 0x5F6), arg2,
-                            D_089AA1C8[*(u8 *)(obj + 0x1E8)], func_08866284(obj), arg3, &v,
-                            D_089AB79C[*(u8 *)(obj + 0x1E8)], *(s32 *)(obj + 0x40C),
-                            *(s16 *)(obj + 0x5F4), 0);
+        ret = func_08883B54(D_08A62D8C, *(u8 *)&obj->pad5F6[0], arg2,
+                            D_089AA1C8[obj->unk1E8], func_08866284(obj), arg3, &v,
+                            D_089AB79C[obj->unk1E8], obj->unk40C,
+                            obj->unk5F4, 0);
     }
     return ret;
 }

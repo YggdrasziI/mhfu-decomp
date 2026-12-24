@@ -63,7 +63,7 @@ void func_09A9F7E8_game_task(UnkObj_A *p, s32 arg1) {
     case 0:
         p->unk1D5 = p->unk1D5 + 1;
         p->unk1D6 = 0;
-        *(s16 *)((char *)p + 0x468) = 0;
+        *(s16 *)&p->pad462[6] = 0;
         func_09A8B618_game_task(p, 6);
         func_09A6F4C0_game_task(p, 0, 0, 0);
         func_09A6A498_game_task(p, -0x4B);

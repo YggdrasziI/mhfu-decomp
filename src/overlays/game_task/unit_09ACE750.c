@@ -59,8 +59,8 @@ void func_09ACE750_game_task(UnkObj_A *p, u8 b) {
             o->slot[i].rot[1] = p->unk1F4;
             o->slot[i].rot[2] = p->unk1F8;
             if (p->unk6DB != 0) {
-                o->slot[i].b36 = *(u8 *)((char *)p + 0x6DF);
-                o->slot[i].b37 = *(u8 *)((char *)p + 0x6E0);
+                o->slot[i].b36 = p->unk6DF;
+                o->slot[i].b37 = p->unk6E0;
             } else {
                 o->slot[i].b36 = p->unk298;
                 o->slot[i].b37 = p->unk299;
@@ -70,10 +70,10 @@ void func_09ACE750_game_task(UnkObj_A *p, u8 b) {
                     o->slot[i].active = 0;
                 }
             }
-            o->slot[i].h3A = *(u16 *)((char *)p + 0x6E6);
-            o->slot[i].b5 = *(u8 *)((char *)p + 0x6E1);
-            o->slot[i].h8 = *(u16 *)((char *)p + 0x6E2);
-            o->slot[i].h6 = *(u16 *)((char *)p + 0x6E4);
+            o->slot[i].h3A = p->unk6E6;
+            o->slot[i].b5 = p->unk6E1;
+            o->slot[i].h8 = p->unk6E2;
+            o->slot[i].h6 = p->unk6E4;
             o->slot[i].lo = func_088C7774(D_09A4F060, p->unk29A);
             o->slot[i].h38 = p->unk414;
             return;

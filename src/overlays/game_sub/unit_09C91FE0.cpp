@@ -1,6 +1,8 @@
 /* unit_09C91FE0: 0x09C91FE0-0x09C92268, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C91FE0_game_sub.
  */
+#include "unk_objects.h"
+
 /* func_09C91FE0_game_sub (game_sub.ovl, ULES01213)
  *
  * C++ (pointer to member). Sets flag 0x10 of 0x48, then walks three
@@ -71,7 +73,7 @@ extern "C" {
 
 extern char *D_08A631A0;
 extern u16 func_088900C4(char *arg0, s32 arg1);
-extern u8 func_08865BAC(char *arg0);
+extern u8 func_08865BAC(UnkObj_A *arg0);
 extern void func_09C922D8_game_sub(Obj *o, Rec *r);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -128,7 +130,7 @@ void func_09C91FE0_game_sub(Obj *o) {
             r++;
         }
     }
-    if (none != 0 || (u8)func_08865BAC(p0C) == 0) {
+    if (none != 0 || (u8)func_08865BAC((UnkObj_A *)p0C) == 0) {
         o->flags &= ~0x10;
         PMF pm = &C::v7;
         if (pm) {

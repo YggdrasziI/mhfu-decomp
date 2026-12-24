@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A8EED0_game_task.
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
@@ -98,12 +98,12 @@ static inline f32 a2r(s32 a) {
 
 
 
-extern void func_08865CEC(char *arg0, s16 arg1);
-extern void func_088D5C74(char *, s32, s32, s32);
-extern void func_09A6F4C0_game_task(char *obj, s32 arg1, s16 a, s16 b);
+extern void func_08865CEC(UnkObj_A *arg0, s16 arg1);
+extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
+extern void func_09A6F4C0_game_task(UnkObj_A *obj, s32 arg1, s16 a, s16 b);
 extern u8 func_08864408(float, char *, s32);
 extern void func_08865E78(char *);
-extern void func_09A677F8_game_task(char *, s32, s32, s32);
+extern void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
 
 #define F(o, k) (*(f32 *)((o) + (k)))
 #define W(o, k) (*(s32 *)((o) + (k)))
@@ -122,13 +122,13 @@ void func_09A8EED0_game_task(char *o, s32 flag)
     switch (st) {
     case 0:
         B(o, 0x1D5) = st + 1;
-        func_08865CEC(o, 0);
+        func_08865CEC((UnkObj_A *)o, 0);
         if ((s32)((W(o, 0x410) & 8) != 0) == 1) {
-            func_088D5C74(o, 0x4BB, 0, 0);
+            func_088D5C74((UnkObj_A *)o, 0x4BB, 0, 0);
         } else {
-            func_088D5C74(o, 0xC9, 0, 0);
+            func_088D5C74((UnkObj_A *)o, 0xC9, 0, 0);
         }
-        func_09A6F4C0_game_task(o, 0, 0, 1);
+        func_09A6F4C0_game_task((UnkObj_A *)o, 0, 0, 1);
         ang.x = 0;
         ang.y = UH(o, 0x320);
         ang.z = 0;
@@ -151,7 +151,7 @@ void func_09A8EED0_game_task(char *o, s32 flag)
             func_08865E78(o);
         }
         if (!(UH(o, 0xBC) & 1)) {
-            func_09A677F8_game_task(o, 0, 6, 0);
+            func_09A677F8_game_task((UnkObj_A *)o, 0, 6, 0);
         }
         break;
     }

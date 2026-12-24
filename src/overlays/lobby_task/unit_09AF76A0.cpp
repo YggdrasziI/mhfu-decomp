@@ -1,6 +1,7 @@
 /* unit_09AF76A0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AF76A0_lobby_task.
  */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -74,7 +75,7 @@ typedef struct Obj {
 
 extern "C" {
 
-extern u8 func_08865CB8(char *, s32, s32);
+extern u8 func_08865CB8(UnkObj_A *, s32, s32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -91,9 +92,9 @@ static inline void set_pm(Obj *o) {
 }
 
 void func_09AF76A0_lobby_task(Obj *o) {
-    if (o->timer > 16 || (!func_08865CB8(o->ent, 8, 0x10) && !func_08865CB8(o->ent, 8, 0x11) &&
-                          !func_08865CB8(o->ent, 8, 0x12) && !func_08865CB8(o->ent, 8, 0x13) &&
-                          !func_08865CB8(o->ent, 8, 0x14))) {
+    if (o->timer > 16 || (!func_08865CB8((UnkObj_A *)o->ent, 8, 0x10) && !func_08865CB8((UnkObj_A *)o->ent, 8, 0x11) &&
+                          !func_08865CB8((UnkObj_A *)o->ent, 8, 0x12) && !func_08865CB8((UnkObj_A *)o->ent, 8, 0x13) &&
+                          !func_08865CB8((UnkObj_A *)o->ent, 8, 0x14))) {
         set_pm(o);
         o->flags &= ~0x10;
     } else {

@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09D340F8_em75.
  * Dispatches on the state byte at 0x299 (jump table, 43 words).
  */
+#include "unk_objects.h"
+
 typedef unsigned char u8;
 typedef signed char s8;
 typedef int s32;
@@ -9,7 +11,7 @@ typedef int s32;
 void func_09D280A0_em75(char *);
 void func_09D28170_em75(char *);
 void func_09D28288_em75(char *, s32);
-void func_09D28370_em75(char *);
+void func_09D28370_em75(UnkObj_A *);
 void func_09D28738_em75(char *, s32);
 void func_09D28A38_em75(char *);
 void func_09D28BC0_em75(char *, s32);
@@ -34,7 +36,7 @@ void func_09D340F8_em75(char *obj) {
         func_09D28288_em75(obj, 0);
         break;
     case 3:
-        func_09D28370_em75(obj);
+        func_09D28370_em75((UnkObj_A *)obj);
         break;
     case 4:
         func_09D28738_em75(obj, 0);

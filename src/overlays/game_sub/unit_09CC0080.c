@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CC0080_game_sub.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_09CC0080_game_sub (game_sub.ovl, ULES01213)
@@ -58,8 +59,8 @@ extern Unk089CC438 *D_089CC438;
 extern char *D_09C121B0;
 extern s8 D_089AA1C8[];
 
-extern u8 func_08865BAC(char *);
-extern void func_09ACB3E0(char *, s32, s32, s32, u8, Vec *, s32);
+extern u8 func_08865BAC(UnkObj_A *);
+extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, u8, Vec *, s32);
 extern void func_09C6F4B8_game_sub(Vec *, s32, f32);
 
 static inline char *get_entry(char *base, s32 i) {
@@ -89,12 +90,12 @@ void func_09CC0080_game_sub(Obj *o) {
                 if (e == 0) {
                     continue;
                 }
-                if ((u8)func_08865BAC(e) == 1) {
+                if ((u8)func_08865BAC((UnkObj_A *)e) == 1) {
                     u8 k = *(u8 *)(e + 0x1E8);
                     if (k == 7 || k == 50) {
                         if (o->info->b04 == 1) {
-                            func_09ACB3E0(e, 0x1A, D_089AA1C8[k], 0x80, o->b18, o->info->p40, 5);
-                            func_09ACB3E0(e, 0x1B, D_089AA1C8[*(u8 *)(e + 0x1E8)], 0x80, o->b18, o->info->p40 + 1, 5);
+                            func_09ACB3E0((UnkObj_A *)e, 0x1A, D_089AA1C8[k], 0x80, o->b18, o->info->p40, 5);
+                            func_09ACB3E0((UnkObj_A *)e, 0x1B, D_089AA1C8[*(u8 *)(e + 0x1E8)], 0x80, o->b18, o->info->p40 + 1, 5);
                             break;
                         }
                     }

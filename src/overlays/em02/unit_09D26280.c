@@ -1,6 +1,7 @@
 /* func_09D26280_em02: unless the byte at +0x1E8 is 0x47, calls
  * func_09C8A430(p, 0x1A, func_088900C4(D_08A631A0, 1) & 1, 1.0f) when bit 0x20
  * of +0x638 is set and (u16 at D_089CC438 + 0x1C) & 3 is 0. */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 typedef unsigned char u8;
@@ -14,14 +15,14 @@ extern char *D_08A631A0;
 extern u16 func_088900C4(char *, s32);
 extern void func_09C8A430(char *, s32, s32, f32);
 
-static inline s32 flag20(char *p) {
-    return (s32)((*(u32 *)(p + 0x638) & 0x20) != 0);
+static inline s32 flag20(UnkObj_A *p) {
+    return (s32)((p->unk638 & 0x20) != 0);
 }
 
-void func_09D26280_em02(char *p) {
-    if (*(u8 *)(p + 0x1E8) != 0x47) {
+void func_09D26280_em02(UnkObj_A *p) {
+    if (p->unk1E8 != 0x47) {
         if (flag20(p) && (D_089CC438->unk1C & 3) == 0) {
-            func_09C8A430(p, 0x1a, func_088900C4(D_08A631A0, 1) & 0x1, 1.0f);
+            func_09C8A430((char *)p, 0x1a, func_088900C4(D_08A631A0, 1) & 0x1, 1.0f);
         }
     }
 }

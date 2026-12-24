@@ -2,13 +2,14 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 
 typedef unsigned char u8;
 typedef int s32;
 #pragma optimize_for_size off
 typedef float f32;
 
-extern u8 func_088DA324(char *, char *);
+extern u8 func_088DA324(UnkObj_A *, UnkObj_A *);
 extern u8 func_08815260(void *arg0, f32 *p, f32 *q);
 
 s32 func_08815108(char *arg0, u8 *arg1, s32 arg2) {
@@ -19,7 +20,7 @@ s32 func_08815108(char *arg0, u8 *arg1, s32 arg2) {
     f32 r;
 
     if (arg1[6] & 0x80) {
-        if (func_088DA324(*(char **)(arg0 + 0xA84), *(char **)(arg0 + 0xA84)) == 0) {
+        if (func_088DA324((UnkObj_A *)*(char **)(arg0 + 0xA84), (UnkObj_A *)*(char **)(arg0 + 0xA84)) == 0) {
             return 2;
         }
     }

@@ -58,8 +58,8 @@ static inline u16 func_id(u16 id) {
     return func_remap(id);
 }
 
-static inline u16 get_id(char *p) {
-    u16 id = *(u16 *)(p + 0x29A);
+static inline u16 get_id(UnkObj_A *p) {
+    u16 id = p->unk29A;
     return id == 0xFFFF ? id : func_id(id);
 }
 
@@ -83,17 +83,17 @@ void func_09D1F9D8_em07(UnkObj_A *p) {
         t = 160.0f;
         w = 1.0f;
         if (func_08864348(p->unk80, 0, t)) {
-            if (get_id((char *)p) == 0xB) {
+            if (get_id(p) == 0xB) {
                 vec_set(&v, 13300.0f, 1700.0f, 20100.0f, 1.0f);
                 func_09B63588(D_09C18FD0, p, &v, 0x44);
                 func_09D21280_em07(p);
             }
-            if (get_id((char *)p) == 0xC) {
+            if (get_id(p) == 0xC) {
                 vec_set(&v, 7300.0f, 1700.0f, 11700.0f, w);
                 func_09B63588(D_09C18FD0, p, &v, 0x45);
                 func_09D21280_em07(p);
             }
-            if (get_id((char *)p) == 0x1E) {
+            if (get_id(p) == 0x1E) {
                 vec_set(&v, 14600.0f, 1700.0f, 23700.0f, w);
                 func_09B63588(D_09C18FD0, p, &v, 0x46);
                 func_09D21280_em07(p);

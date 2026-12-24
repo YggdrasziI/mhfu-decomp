@@ -4,6 +4,7 @@
  * (kind 1) or values read from a table (kind 3), then the pointers to members.
  * Names are hypotheses read from the code.
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 #pragma optimize_for_size off
 
@@ -100,7 +101,7 @@ extern s32 __ptmf_test(f32 *);
 extern u32 func_088900C4(char *, s32);
 extern Part *func_09B66C68(Unk09C18FD0 *);
 extern void func_09B67638(Obj *, s32);
-extern void func_09B674C0(Obj *, char *, s32, char *);
+extern void func_09B674C0(Obj *, UnkObj_A *, s32, char *);
 extern void func_09B671B8(Obj *);
 
 static inline char *get_entry(char *base, s32 i) {
@@ -198,7 +199,7 @@ void func_09D4D060_em75(Obj *o) {
         return;
     }
     func_09B67638(o, 0x200);
-    func_09B674C0(o, owner, o->kind, D_09D61780_em75);
+    func_09B674C0(o, (UnkObj_A *)owner, o->kind, D_09D61780_em75);
     o->w34 = D_09D616F8_em75[o->b26];
     o->w38 = 0;
     o->h18 = *(u16 *)(owner + 0x29A);

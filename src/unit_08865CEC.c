@@ -2,24 +2,25 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 
-void func_08865CEC(char *arg0, s16 arg1) {
-    s16 t = *(s16 *)(arg0 + 0x334);
-    s16 a = *(s16 *)(arg0 + 0x32C);
+void func_08865CEC(UnkObj_A *arg0, s16 arg1) {
+    s16 t = arg0->unk334;
+    s16 a = *(s16 *)&arg0->unk32C;
 
-    *(s32 *)(arg0 + 0x3F4) = 0;
+    arg0->unk3F4 = 0;
     if (t < 0) {
         t = -t;
     }
-    *(s32 *)(arg0 + 0x3F4) += a - t;
+    arg0->unk3F4 += a - t;
     if (arg1 != 0) {
         if (t != 0) {
             t--;
         }
-        *(u8 *)(arg0 + 0x426) += (u8)(t - a);
+        arg0->unk426 += (u8)(t - a);
     }
 }

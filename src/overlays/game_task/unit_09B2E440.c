@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B2E440_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B2E440_game_task: dispatches func_09ACB520_game_task calls keyed
  * on the state copy at s + 0x6 (s = p + 0x790, passed by the caller), some
@@ -12,11 +13,11 @@ typedef int s32;
 
 extern s32 D_08A62D8C;
 extern s32 func_0888553C(s32, s32, u16, s32, u16);
-extern s32 func_09ACB520_game_task(char *p, s32 n, s32 a, s32 b);
+extern s32 func_09ACB520_game_task(UnkObj_A *p, s32 n, s32 a, s32 b);
 
 #define PICK(a, b, c, d) func_0888553C(D_08A62D8C, a, b, c, d)
 
-void func_09B2E440_game_task(char *p, char *s) {
+void func_09B2E440_game_task(UnkObj_A *p, char *s) {
     switch (*(s16 *)(s + 6)) {
     case 0x3E9:
         func_09ACB520_game_task(p, 0xE, PICK(0xA, 2, 0xB, 3), 0xE);

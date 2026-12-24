@@ -57,7 +57,7 @@ void func_09B14C70_game_task(UnkObj_A *o) {
         }
         if (found == 0) {
             o->unk638 |= 0x80;
-            o->unk200 = *(f32 *)((char *)o + 0x210);
+            o->unk200 = *(f32 *)&o->pad210[0];
             o->unk204 = o->unk214;
             o->unk208 = o->unk218;
             return;

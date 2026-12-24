@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -12,8 +13,8 @@ extern char *D_08A62C54;
 extern char *func_0885CA50(char *, char *);
 extern void func_08821890(char *, s32);
 extern void func_08821A10(char *, s32, char *);
-extern u8 func_088D6AC8(s32, s32);
-extern u8 func_088D6A1C(s32, u8);
+extern u8 func_088D6AC8(UnkObj_A *, s32);
+extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern void func_08821924(char *, s32);
 
 u16 func_08820B74(char *arg0, char *arg1, u8 *arg2, u8 *arg3) {
@@ -25,7 +26,7 @@ u16 func_08820B74(char *arg0, char *arg1, u8 *arg2, u8 *arg3) {
     func_08821890(arg0, s1);
     func_08821A10(arg0, s1, arg1);
     *arg2 = *(u8 *)(e + 0x13) + 3;
-    v = func_088D6AC8(s1, 0x14);
+    v = func_088D6AC8((UnkObj_A *)s1, 0x14);
     if (v != 0) {
         switch (v) {
         case 0x2F: *arg2 += 1; break;
@@ -40,7 +41,7 @@ u16 func_08820B74(char *arg0, char *arg1, u8 *arg2, u8 *arg3) {
         }
         r |= 1;
     }
-    if (func_088D6A1C(s1, 0xD9) == 1) {
+    if (func_088D6A1C((UnkObj_A *)s1, 0xD9) == 1) {
         *arg3 = 1;
         r |= 4;
     } else {
@@ -48,13 +49,13 @@ u16 func_08820B74(char *arg0, char *arg1, u8 *arg2, u8 *arg3) {
         if (*(u16 *)(arg1 + 4) & 0x10) {
             *arg3 += 1;
         }
-        if (func_088D6A1C(s1, 0x36) == 1) {
+        if (func_088D6A1C((UnkObj_A *)s1, 0x36) == 1) {
             *arg3 += 4;
             if (*arg3 > 6) {
                 *arg3 = 6;
             }
             r |= 2;
-        } else if (func_088D6A1C(s1, 0x35) == 1) {
+        } else if (func_088D6A1C((UnkObj_A *)s1, 0x35) == 1) {
             *arg3 += 2;
             if (*arg3 > 6) {
                 *arg3 = 6;

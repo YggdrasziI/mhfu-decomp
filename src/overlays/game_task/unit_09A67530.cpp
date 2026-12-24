@@ -62,7 +62,7 @@ void func_09A67530_game_task(UnkObj_A *p, u16 a1, u8 a2, s32 a3) {
     p->unk1D6 = 0;
     p->unk1D7 = 0;
     if (flags & 0x20) {
-        lo = *(u8 *)((char *)p + 0x322);
+        lo = *(u8 *)&p->unk322;
         p->unk322 = func_088900C4(D_08A631A0, 1) & 0xFF00;
         p->unk322 = p->unk322 | lo;
     } else {
@@ -80,8 +80,8 @@ void func_09A67530_game_task(UnkObj_A *p, u16 a1, u8 a2, s32 a3) {
         p->unk614 &= ~0x800;
     }
     func_08865CEC(p, 0);
-    *(s32 *)((char *)p + 0x288) &= 0x80100;
-    *(s32 *)((char *)p + 0x28C) = 0;
+    p->unk288 &= 0x80100;
+    p->unk28C = 0;
     p->unk94 = 2.0f;
     *(f32 *)((char *)p + 0xD4) = 2.0f;
     if ((s32)(p->unk1E6 == D_089CC438->unk28) == 1) {

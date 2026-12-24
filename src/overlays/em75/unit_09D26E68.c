@@ -41,7 +41,7 @@ void func_09D26E68_em75(UnkObj_A *p) {
             p->unk1D5 = st + 1;
             func_09AC5228(p, 0x3B, 0, 0);
             func_09ACF510(p, (s32)(0.05f * (f32)p->unk41E));
-            func_09ACF570(p, *(s32 *)((char *)p + 0x4A4));
+            func_09ACF570(p, p->unk4A4);
             func_09AD4F08(p);
         }
         break;

@@ -21,8 +21,8 @@ extern void func_09D1EC28_em15(UnkObj_A *);
 void func_09D24928_em15(UnkObj_A *p) {
     Vec4 pos;
 
-    *(u8 *)((char *)p + 0x529) = 5;
-    p->unk204 = *(f32 *)((char *)p + 0x2A0);
+    p->unk529 = 5;
+    p->unk204 = p->unk2A0;
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
@@ -32,7 +32,7 @@ void func_09D24928_em15(UnkObj_A *p) {
         break;
     case 1:
         if ((s32)((p->unkFC & 1) != 0) == 0) {
-            pos = *(Vec4 *)((char *)p + 0x200);
+            pos = *(Vec4 *)&p->unk200;
             pos.v[1] = p->unk2CC;
             func_09AD7A08(p, &pos, 0);
             p->unk1D5 += 1;

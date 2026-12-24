@@ -1,3 +1,4 @@
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 /* unit_09D263D8: module em58 (ULES01213)
@@ -73,7 +74,7 @@ extern char D_09D2A8F8_em58[];
 
 extern u16 func_088900C4(char *, s32);
 extern f32 func_088526B4(Unk089CC438 *);
-extern void func_08865F24(char *, Vec *, s16);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
 extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, u32 *out);
 extern s32 func_09CAE948(s32, char *, char *, char *, s32, s32, s32, Vec *, Vec *, char *, Vec *, char *, char *);
@@ -178,7 +179,7 @@ void func_09D263D8_em58(Obj *o) {
         }
         break;
     }
-    func_08865F24(o->owner, &o->pos, 2);
+    func_08865F24((UnkObj_A *)o->owner, &o->pos, 2);
     vec_copy(&D_09D2A8A0_em58, &off);
     vec_rot_y(&off, ANG(*(s32 *)(o->owner + 0x1F4)));
     vec_add3(&off, &o->pos, (Vec *)(o->node + 0x10));

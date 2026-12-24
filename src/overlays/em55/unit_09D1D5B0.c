@@ -2,11 +2,13 @@
  * Bounds (hypothesis): one function, func_09D1D5B0_em55.
  * Same code as func_09AE3530_game_task (src/overlays/game_task/unit_09AE3530.c) with other symbols.
  */
+#include "unk_objects.h"
+
 /* func_09D1D5B0_em55 (em55.ovl, ULES01213) */
 typedef unsigned char u8;
 
 extern void func_09D1D330_em55(char *p);
-extern void func_09D1D498_em55(char *p);
+extern void func_09D1D498_em55(UnkObj_A *p);
 
 void func_09D1D5B0_em55(char *p) {
     switch (*(u8 *)(p + 0x299)) {
@@ -14,7 +16,7 @@ void func_09D1D5B0_em55(char *p) {
         func_09D1D330_em55(p);
         break;
     case 1:
-        func_09D1D498_em55(p);
+        func_09D1D498_em55((UnkObj_A *)p);
         break;
     }
 }

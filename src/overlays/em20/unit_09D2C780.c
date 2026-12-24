@@ -1,4 +1,5 @@
 /* func_09D2C780_em20 (em20.ovl, ULES01213) */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -10,7 +11,7 @@ typedef struct Mtx {
     f32 m[16];
 } __attribute__((aligned(16))) Mtx;
 
-extern f32 func_09AD84C0(char *self);
+extern f32 func_09AD84C0(UnkObj_A *self);
 extern char *func_0886421C(char *, s32);
 
 static inline void mtx_identity(f32 *dst) {
@@ -123,7 +124,7 @@ void func_09D2C780_em20(char *p) {
 
     w = p + 0x790;
     if (*(u8 *)(p + 0x4B9) != 1 ||
-        *(s16 *)(p + 0x2E4) < (s16)(*(s16 *)(p + 0x41E) * func_09AD84C0(p))) {
+        *(s16 *)(p + 0x2E4) < (s16)(*(s16 *)(p + 0x41E) * func_09AD84C0((UnkObj_A *)p))) {
         if (*(u8 *)(w + 0x34) > 0) {
             (*(u8 *)(w + 0x34))--;
         }

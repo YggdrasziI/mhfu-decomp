@@ -1,6 +1,7 @@
 /* unit_09B70118: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B70118_game_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -12,8 +13,8 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern Unk089CC438 *D_089CC438;
-extern u8 func_088D6A1C(char *, u8);
-extern u8 func_088D6A54(char *, u8);
+extern u8 func_088D6A1C(UnkObj_A *, u8);
+extern u8 func_088D6A54(UnkObj_A *, u8);
 extern u8 func_088DAE98(char *, s32);
 
 static inline u8 is_local(char *owner) {
@@ -25,34 +26,34 @@ void func_09B70118_game_task(char *o) {
     char *sub = o + 0xF0;
 
     *(u16 *)(o + 0x126) = 0;
-    if (func_088D6A1C(owner, 0x37) == 1 || func_088D6A1C(owner, 0xD2) == 1) {
+    if (func_088D6A1C((UnkObj_A *)owner, 0x37) == 1 || func_088D6A1C((UnkObj_A *)owner, 0xD2) == 1) {
         *(u16 *)(sub + 0x36) |= 1;
     }
-    if (func_088D6A1C(owner, 0x38) == 1 || func_088D6A1C(owner, 0xD2) == 1) {
+    if (func_088D6A1C((UnkObj_A *)owner, 0x38) == 1 || func_088D6A1C((UnkObj_A *)owner, 0xD2) == 1) {
         *(u16 *)(sub + 0x36) |= 2;
     }
-    if (func_088D6A1C(owner, 0x39) == 1 || func_088D6A1C(owner, 0xD2) == 1) {
+    if (func_088D6A1C((UnkObj_A *)owner, 0x39) == 1 || func_088D6A1C((UnkObj_A *)owner, 0xD2) == 1) {
         *(u16 *)(sub + 0x36) |= 4;
     }
-    if (func_088D6A1C(owner, 0x43) == 1) {
+    if (func_088D6A1C((UnkObj_A *)owner, 0x43) == 1) {
         *(u16 *)(sub + 0x36) |= 8;
     }
-    if (func_088D6A1C(owner, 0xAC) == 1) {
+    if (func_088D6A1C((UnkObj_A *)owner, 0xAC) == 1) {
         *(u16 *)(sub + 0x36) |= 0x10;
-    } else if (func_088D6A1C(owner, 0xAB) == 1) {
-        if (func_088D6A54(owner, 0x24) == 0) {
+    } else if (func_088D6A1C((UnkObj_A *)owner, 0xAB) == 1) {
+        if (func_088D6A54((UnkObj_A *)owner, 0x24) == 0) {
             *(u16 *)(sub + 0x36) |= 0x20;
         }
-    } else if (func_088D6A54(owner, 0x24) == 1) {
+    } else if (func_088D6A54((UnkObj_A *)owner, 0x24) == 1) {
         *(u16 *)(sub + 0x36) |= 0x10;
     }
-    if (func_088D6A54(owner, 0x12)) {
+    if (func_088D6A54((UnkObj_A *)owner, 0x12)) {
         *(u16 *)(sub + 0x36) |= 0x40;
     }
-    if (func_088D6A54(owner, 9)) {
+    if (func_088D6A54((UnkObj_A *)owner, 9)) {
         *(u16 *)(sub + 0x36) |= 0x80;
     }
-    if (func_088D6A1C(owner, 0x44) == 1) {
+    if (func_088D6A1C((UnkObj_A *)owner, 0x44) == 1) {
         *(u16 *)(sub + 0x36) |= 0x100;
     }
     if ((u8)func_088DAE98(owner, 0x2000) == 1) {

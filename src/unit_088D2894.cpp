@@ -10,7 +10,7 @@
  * Optimized for speed. The rotations are VFPU `asm` blocks
  * (notes/COMPILER.md, "VFPU in asm blocks").
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -29,7 +29,7 @@ typedef struct Bone {
 extern "C" {
 
 extern void func_088640F8(char *, char *, float, float, float);
-extern void func_088652DC(char *);
+extern void func_088652DC(UnkObj_A *);
 extern char *func_088D2BEC(char *, s16);
 
 void func_088D28DC(char *arg0);
@@ -88,7 +88,7 @@ static inline void rot_z(float *m, float ang) {
 }
 
 void func_088D2894(char *arg0) {
-    func_088652DC(arg0);
+    func_088652DC((UnkObj_A *)arg0);
     func_088D28DC(arg0);
     func_088640F8(arg0 + 0x80, arg0 + 0x10, 1.0f, 1.0f, 1.0f);
 }

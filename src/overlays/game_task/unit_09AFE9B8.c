@@ -27,7 +27,7 @@ void func_09AFE9B8_game_task(UnkObj_A *self) {
     s16 i;
     UnkObj_A *p;
 
-    if (self->unk1E8 == 0x46 && *(s16 *)((char *)self + 0x4AE) != 2) {
+    if (self->unk1E8 == 0x46 && self->unk4AE != 2) {
         for (i = 0; i < 20; i++) {
             p = (UnkObj_A *)slot_get(D_09C121B0_game_task, i);
             if (self == p || p == 0) {

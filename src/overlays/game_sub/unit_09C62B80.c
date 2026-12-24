@@ -1,3 +1,5 @@
+#include "unk_objects.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
@@ -20,7 +22,7 @@ typedef struct Rec {
 
 extern char *D_08A631A0;
 extern u16 func_088900C4(char *, s32);
-extern Mtx *func_08865F68(void *, s32);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 
 static inline void vec_xform(Vec *src, Mtx *m, Vec *dst) {
     asm {
@@ -50,7 +52,7 @@ void func_09C62B80_game_sub(char *o, Rec *recs, s16 idx) {
         recs[idx].pos.y = *(f32 *)(o + 0x14) + (f32)((func_088900C4(D_08A631A0, 1) & 0x1F) - 16);
         recs[idx].pos.z = *(f32 *)(o + 0x18) + (f32)((func_088900C4(D_08A631A0, 1) & 0x1F) - 16);
         if (*(u8 *)(o + 0x24) != 11) {
-            m = func_08865F68(*(void **)(o + 0xC), *(u8 *)(o + 0x2A));
+            m = func_08865F68((UnkObj_A *)*(void **)(o + 0xC), *(u8 *)(o + 0x2A));
             vec_xform(&recs[idx].pos, m, &recs[idx].pos);
             recs[idx].pos.x += m->r[3].x;
             recs[idx].pos.y += m->r[3].y;

@@ -3,6 +3,7 @@
  * Owns its pointer-to-member constant (12 bytes, its .data) at 0x09CE6390
  * (split by splat as D_09CE6390_game_sub + D_09CE6398_game_sub).
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_09C5B1C0_game_sub: clears flag 0x10; when flag 2 is set, sets the
@@ -87,7 +88,7 @@ typedef struct Obj {
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern s16 D_09CE6360_game_sub[];
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern u8 func_08864408(float, char *, s32);
 extern void func_09C5B808_game_sub(Obj *o, Vec *v, Elem *e);
 extern void func_09C5B4E8_game_sub(Obj *o, Mtx *m, Elem *e, u8 k);
@@ -110,7 +111,7 @@ void func_09C5B1C0_game_sub(Obj *o) {
         }
         return;
     }
-    if ((s32)((*(s32 *)(owner + 4) & 4) != 0) == 1 || (u8)func_08865BAC(owner) == 0) return;
+    if ((s32)((*(s32 *)(owner + 4) & 4) != 0) == 1 || (u8)func_08865BAC((UnkObj_A *)owner) == 0) return;
     if (D_089CC438->unk422 == 1) return;
     if (*(u8 *)(owner + 0x298) == 2 || *(u8 *)(owner + 0x298) == 6) return;
     if ((*(u16 *)(owner + 0x424) & 0x8000) == 0) {

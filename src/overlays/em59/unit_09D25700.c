@@ -41,11 +41,11 @@ extern void func_09D255D8_em59(UnkObj_A *p, s16 id);
 #define FRAME(t) func_08864348(p->unk80, 0, t)
 
 void func_09D25700_em59(UnkObj_A *p) {
-    Sub *sub = (Sub *)((char *)p + 0x790);
+    Sub *sub = (Sub *)(p->unk790);
     Vec pos;
     Vec ofs;
 
-    if (p->unk324 != *(s16 *)((char *)p + 0x792)) {
+    if (p->unk324 != *(s16 *)&p->unk790[2]) {
         sub->id = p->unk324;
     }
     if (func_08865CB8(p, 2, 0x19) || func_08865CB8(p, 2, 0x1A) || func_08865CB8(p, 2, 0x1B) ||
@@ -155,7 +155,7 @@ void func_09D25700_em59(UnkObj_A *p) {
             func_08865F24(p, &pos, 0x10);
             pos.y = p->unk2CC;
             if (func_08865BAC(p) != 0) {
-                func_09C7F420(&pos, *(u16 *)((char *)p + 0x1F4), 0xA, 0, 1.0f);
+                func_09C7F420(&pos, *(u16 *)&p->unk1F4, 0xA, 0, 1.0f);
             }
             func_09B63C58(D_09C18FD0, p, (Vec *)&p->unk200, 3);
         }
@@ -166,7 +166,7 @@ void func_09D25700_em59(UnkObj_A *p) {
             func_08865F24(p, &pos, 0x10);
             pos.y = p->unk2CC;
             if (func_08865BAC(p) != 0) {
-                func_09C7F420(&pos, *(u16 *)((char *)p + 0x1F4), 0xA, 0, 1.0f);
+                func_09C7F420(&pos, *(u16 *)&p->unk1F4, 0xA, 0, 1.0f);
             }
             func_09B63C58(D_09C18FD0, p, (Vec *)&p->unk200, 3);
         }

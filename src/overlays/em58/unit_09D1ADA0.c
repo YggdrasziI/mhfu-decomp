@@ -1,6 +1,8 @@
 /* unit_09D1ADA0: module em58 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1ADA0_em58.
  */
+#include "unk_objects.h"
+
 /* func_09D1ADA0_em58: point of func_08865F24 (key 2) plus the offset
  * (0, 400, 0) transformed by the matrix of func_08865F68 (key 2).
  * Names are hypotheses read from the code. */
@@ -17,8 +19,8 @@ typedef struct Mtx {
     f32 m[16];
 } __attribute__((aligned(16))) Mtx;
 
-extern void func_08865F24(char *, Vec *, s16);
-extern char *func_08865F68(char *, s32);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
+extern char *func_08865F68(UnkObj_A *, s32);
 
 static inline void mtx_copy(Mtx *dst, char *src) {
     asm {
@@ -54,8 +56,8 @@ void func_09D1ADA0_em58(char *p, Vec *out) {
     off.y = 400.0f;
     off.x = 0.0f;
     off.z = 0.0f;
-    func_08865F24(p, &pos, 2);
-    mtx_copy(&m, func_08865F68(p, 2));
+    func_08865F24((UnkObj_A *)p, &pos, 2);
+    mtx_copy(&m, func_08865F68((UnkObj_A *)p, 2));
     vec_xform(&m, &off, &r);
     out->x = pos.x + r.x;
     out->y = pos.y + r.y;

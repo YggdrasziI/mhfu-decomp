@@ -24,7 +24,7 @@ void func_09A8F7F0_game_task(UnkObj_A *p) {
         func_09A6F4C0_game_task(p, 0, 0, 0);
         p->unk410 &= ~8;
         func_088D5C74(p, 0x197, 4, 0);
-        *(s32 *)((char *)p + 0x3F4) = 0;
+        p->unk3F4 = 0;
         break;
     case 1:
     default:

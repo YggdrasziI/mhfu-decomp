@@ -118,9 +118,9 @@ void func_088DCFCC(UnkObj_A *arg0) {
         o->unk2FF[i] = 0;
     }
     rec = (Rec *)&D_089CC438->unk30[arg0->unk1E6];
-    *(u8 *)((char *)arg0 + 0x4E0) = rec->unk10;
+    arg0->pad4D4[12] = rec->unk10;
     arg0->unk4E1 = rec->unk11;
-    *(s32 *)((char *)arg0 + 0x4E4) = rec->unk2C;
+    *(s32 *)&arg0->pad4E2[2] = rec->unk2C;
     ITEM_COPY(&o->item[0], &rec->item[0]);
     for (j = 0; j < 5; j++) {
         ITEM_COPY(&o->item[j + 1], &rec->item[j + 1]);

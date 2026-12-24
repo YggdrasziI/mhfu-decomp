@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C683D8_game_sub.
  */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 /* func_09C683D8_game_sub (game_sub.ovl, ULES01213)
  *
@@ -52,10 +53,10 @@ typedef struct {
 extern char *D_09D19760_game_sub;
 extern char *D_08A62C7C;
 extern Obj *func_09C2E100_game_sub(char *);
-extern char *func_0886DD3C(char *, char *);
+extern char *func_0886DD3C(char *, UnkObj_A *);
 extern void func_09C56ED8_game_sub(Obj *);
 extern u8 func_09AC5770(char *);
-extern char *func_08865F68(char *, s32);
+extern char *func_08865F68(UnkObj_A *, s32);
 
 static inline void to_world(char *mtx, Vec *src, Vec *dst) {
     asm {
@@ -198,7 +199,7 @@ void func_09C683D8_game_sub(char *ent, u8 a, s16 b, u8 c) {
     if (ent != 0) {
         o = func_09C2E100_game_sub(D_09D19760_game_sub);
         if (o != 0) {
-            s = func_0886DD3C(D_08A62C7C, ent);
+            s = func_0886DD3C(D_08A62C7C, (UnkObj_A *)ent);
             if (s != 0) {
                 o->b67 = *(s8 *)(s + 4);
             }
@@ -210,11 +211,11 @@ void func_09C683D8_game_sub(char *ent, u8 a, s16 b, u8 c) {
             o->h60 = b;
             o->h62 = func_09AC5770(ent);
             o->b69 = c;
-            m = func_08865F68(ent, o->h62);
+            m = func_08865F68((UnkObj_A *)ent, o->h62);
             o->x = *(f32 *)(m + 0x30);
             o->y = *(f32 *)(m + 0x34);
             o->z = *(f32 *)(m + 0x38);
-            m = func_08865F68(ent, o->h62);
+            m = func_08865F68((UnkObj_A *)ent, o->h62);
             vec_set(&v, 0.0f, 0.0f, 1.0f, 1.0f);
             to_world(m, &v, &out);
             o->ang = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-(out.z - *(f32 *)(m + 0x38)), out.x - *(f32 *)(m + 0x30)) / 6.2831855f) + 0x4000;

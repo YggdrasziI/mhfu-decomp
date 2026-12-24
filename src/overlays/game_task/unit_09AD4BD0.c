@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AD4BD0_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AD4BD0_game_task (game_task.ovl, ULES01213): adds the velocity at
  * 0x250 to the vector at 0x240, then that vector to the position at 0x200,
@@ -18,17 +19,17 @@ typedef struct Vec {
 extern char *D_09D1A060;
 extern f32 func_09C3DA00(void *, Vec *);
 
-s32 func_09AD4BD0_game_task(char *o) {
+s32 func_09AD4BD0_game_task(UnkObj_A *o) {
     f32 h;
-    *(f32 *)(o + 0x240) += *(f32 *)(o + 0x250);
-    *(f32 *)(o + 0x244) += *(f32 *)(o + 0x254);
-    *(f32 *)(o + 0x248) += *(f32 *)(o + 0x258);
-    *(f32 *)(o + 0x200) += *(f32 *)(o + 0x240);
-    *(f32 *)(o + 0x204) += *(f32 *)(o + 0x244);
-    *(f32 *)(o + 0x208) += *(f32 *)(o + 0x248);
-    h = func_09C3DA00(D_09D1A060, (Vec *)(o + 0x200));
-    if (*(f32 *)(o + 0x204) <= h) {
-        *(f32 *)(o + 0x204) = h;
+    o->unk240 += o->unk250;
+    o->unk244 += o->unk254;
+    o->unk248 += o->unk258;
+    o->unk200 += o->unk240;
+    o->unk204 += o->unk244;
+    o->unk208 += o->unk248;
+    h = func_09C3DA00(D_09D1A060, (Vec *)((char *)o + 0x200));
+    if (o->unk204 <= h) {
+        o->unk204 = h;
         return 1;
     }
     return 0;

@@ -33,7 +33,7 @@ void func_09AABAC0_lobby_task(UnkObj_A *p) {
     case 0:
         p->unk1D5 += 1;
         func_08865ADC(p, 0, 0, 0);
-        *(s32 *)((char *)p + 0x3F4) = 0;
+        p->unk3F4 = 0;
         func_088D5C74(p, 0x1AB, 0, 0);
         p->unk414 = 0x3C;
         break;

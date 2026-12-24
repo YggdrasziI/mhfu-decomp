@@ -1,3 +1,4 @@
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 /* unit_09D1AF38: module em54 (ULES01213)
@@ -122,8 +123,8 @@ extern void func_09B67B98(Obj *);
 extern f32 func_09C3DA00(char *, Vec *);
 extern f32 func_088575C0(Unk089CC438 *, Vec *, Vec *);
 extern void func_08884C9C(char *, f32);
-extern s32 func_08866284(char *);
-extern void func_09ACB3E0(char *, s32, s32, s32, s32, Vec *, s32);
+extern s32 func_08866284(UnkObj_A *);
+extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 extern void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
 extern f32 func_088526F8(Unk089CC438 *);
 extern u16 func_088900C4(char *, s32);
@@ -245,7 +246,7 @@ static inline void spawn_hit(Obj *o) {
     if (o->h18 == cur_id((char *)D_089CC438) && o->timer % 5 == 0) {
         func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, &o->vel, &o->pos));
         owner = o->owner;
-        func_09ACB3E0(owner, 0x3E, D_089AA1C8[*(u8 *)(owner + 0x1E8)], func_08866284(owner), 0, &o->pos, 0x11);
+        func_09ACB3E0((UnkObj_A *)owner, 0x3E, D_089AA1C8[*(u8 *)(owner + 0x1E8)], func_08866284((UnkObj_A *)owner), 0, &o->pos, 0x11);
     }
 }
 

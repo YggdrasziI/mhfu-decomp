@@ -1,6 +1,7 @@
 /* unit_09C5F6E0: func_09C5F6E0_game_sub, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function.
  */
+#include "unk_objects.h"
 
 /* func_09C5F6E0_game_sub: picks a flag from the kind byte (kind 5 becomes 6
  * when the owner halfword at 0x1140 is 100; kind 2 returns when bit 0x8000
@@ -16,7 +17,7 @@ typedef unsigned short u16;
 typedef short s16;
 
 extern char *D_09D19760_game_sub;
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern char *func_09C2DB98_game_sub(char *);
 extern void func_09C56ED8_game_sub(char *);
 
@@ -42,7 +43,7 @@ void func_09C5F6E0_game_sub(char *owner, s16 a, u8 kind, s16 b)
         }
         break;
     }
-    if (flag != 0 || (func_08865BAC(owner) & 0xFF)) {
+    if (flag != 0 || (func_08865BAC((UnkObj_A *)owner) & 0xFF)) {
         o = func_09C2DB98_game_sub(D_09D19760_game_sub);
         if (o != 0) {
             func_09C56ED8_game_sub(o);

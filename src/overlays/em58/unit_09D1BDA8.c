@@ -29,7 +29,7 @@ extern void func_09D1B748_em58(UnkObj_A *);
 extern void func_09D1B788_em58(UnkObj_A *);
 
 void func_09D1BDA8_em58(UnkObj_A *o, s32 mode) {
-    Work *w = (Work *)((char *)o + 0x790);
+    Work *w = (Work *)(o->unk790);
     u16 d;
 
     switch (o->unk1D5) {

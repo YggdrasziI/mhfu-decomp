@@ -23,7 +23,7 @@ void func_09B084A8_game_task(UnkObj_A *o, s32 arg1) {
         }
         break;
     case 1:
-        if (*(s16 *)((char *)o + 0x4C4) == 0) {
+        if (o->unk4C4 == 0) {
             func_09B0DDC8_game_task(o);
         }
         break;

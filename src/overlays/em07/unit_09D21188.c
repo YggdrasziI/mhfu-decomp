@@ -2,12 +2,14 @@
  * Bounds (hypothesis): one function, func_09D21188_em07.
  * Same code as func_088AE16C (src/unit_088AE16C.c) with other symbols and constants.
  */
+#include "unk_objects.h"
+
 typedef unsigned char u8;
 typedef int s32;
 
 extern void func_09D20A68_em07(void *);
-extern void func_09D20E30_em07(void *);
-extern void func_09D21128_em07(void *);
+extern void func_09D20E30_em07(UnkObj_A *);
+extern void func_09D21128_em07(UnkObj_A *);
 
 void func_09D21188_em07(char *arg0) {
     u8 temp_a1;
@@ -18,10 +20,10 @@ void func_09D21188_em07(char *arg0) {
         func_09D20A68_em07(arg0);
         return;
     case 1:
-        func_09D20E30_em07(arg0);
+        func_09D20E30_em07((UnkObj_A *)arg0);
         return;
     case 153:
-        func_09D21128_em07(arg0);
+        func_09D21128_em07((UnkObj_A *)arg0);
         return;
     }
 }

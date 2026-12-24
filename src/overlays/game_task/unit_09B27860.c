@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B27860_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B27860_game_task: if func_08865BAC accepts the entity, fills a
  * stack vector with func_08865F24 (key arg1), replaces its y with +0x2CC and
@@ -16,15 +17,15 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern u8 func_08865BAC(char *);
-extern void func_08865F24(char *, Vec *, s32);
+extern u8 func_08865BAC(UnkObj_A *);
+extern void func_08865F24(UnkObj_A *, Vec *, s32);
 extern void func_09C6F5E8(Vec *, s32, f32);
 
 void func_09B27860_game_task(char *p, s32 k, u8 type, f32 scale) {
     Vec v;
 
-    if (func_08865BAC(p)) {
-        func_08865F24(p, &v, k);
+    if (func_08865BAC((UnkObj_A *)p)) {
+        func_08865F24((UnkObj_A *)p, &v, k);
         v.y = *(f32 *)(p + 0x2CC);
         func_09C6F5E8(&v, type, scale * *(f32 *)(p + 0x220));
     }

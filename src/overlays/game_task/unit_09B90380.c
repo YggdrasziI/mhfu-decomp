@@ -38,7 +38,7 @@ typedef struct Sub {    /* at +0xE0 of the object */
 } Sub;
 
 extern Unk09C18FD0 *D_09C18FD0_game_task;
-extern void func_08865F24(char *, Vec *, s16);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -78,7 +78,7 @@ void func_09B90380_game_task(char *p, UnkObj_A *o, u8 arg2, u8 arg3) {
     *(u16 *)(p + 0x18) = o->unk29A;
     *(s32 *)(p + 0x94) = 0;
     *(s32 *)(p + 0x98) = 0xF000;
-    func_08865F24(*(char **)(p + 0x10), &v, 0x12);
+    func_08865F24((UnkObj_A *)*(char **)(p + 0x10), &v, 0x12);
     *(f32 *)(p + 0x40) = v.x;
     *(f32 *)(p + 0x44) = v.y;
     *(f32 *)(p + 0x48) = v.z;

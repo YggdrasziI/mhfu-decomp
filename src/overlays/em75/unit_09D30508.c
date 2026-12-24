@@ -15,8 +15,8 @@ extern void func_09ABAEF0(UnkObj_A *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09D26158_em75(UnkObj_A *, s16, s32);
 
-static inline s32 is_busy(char *o) {
-    return (*(u16 *)(o + 0xBC) & 1) ? 1 : 0;
+static inline s32 is_busy(UnkObj_A *o) {
+    return (o->unkBC & 1) ? 1 : 0;
 }
 
 void func_09D30508_em75(UnkObj_A *p) {
@@ -27,7 +27,7 @@ void func_09D30508_em75(UnkObj_A *p) {
         func_09AC5228(p, 0x53, 0, 0);
         break;
     case 1:
-        if (!is_busy((char *)p)) {
+        if (!is_busy(p)) {
             func_09D26158_em75(p, 0, 0);
         }
         break;

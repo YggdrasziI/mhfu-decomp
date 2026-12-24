@@ -15,11 +15,11 @@ extern void func_09AB4F70_lobby_task(UnkObj_A *);
 
 /* Plays the animation 0x70E and runs func_09AB4F70_lobby_task each frame. */
 void func_09AB2BD0_lobby_task(UnkObj_A *o) {
-    *(u16 *)((char *)o + 0x2BA) = 2;
+    o->unk2BA = 2;
     switch (o->unk1D5) {
     case 0:
         o->unk1D5 += 1;
-        *(s32 *)((char *)o + 0x3F4) = 0;
+        o->unk3F4 = 0;
         func_08865ADC(o, 0, 0, 0);
         func_08865A64(o, 0x80000);
         o->unk410 &= ~8;
@@ -29,7 +29,7 @@ void func_09AB2BD0_lobby_task(UnkObj_A *o) {
         break;
     case 1:
     default:
-        if (*(s8 *)((char *)o + 0x5F0) != 0) {
+        if (o->pad5F0[0] != 0) {
             if (o->unk1D7 == 0) {
                 o->unk1D7 = 1;
             }

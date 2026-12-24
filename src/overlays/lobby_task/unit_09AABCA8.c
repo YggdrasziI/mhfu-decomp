@@ -19,7 +19,7 @@ void func_09AABCA8_lobby_task(UnkObj_A *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
-        *(s32 *)((char *)p + 0x3F4) = 0;
+        p->unk3F4 = 0;
         if (p->unk324 == 0xD8) {
             p->unk1D5 = 2;
             func_088D5C74(p, 0x15, 4, 0);
@@ -41,7 +41,7 @@ void func_09AABCA8_lobby_task(UnkObj_A *p) {
         break;
     case 3:
     default:
-        if (*(s32 *)((char *)p + 0x3F4) >= 0xF0) {
+        if (p->unk3F4 >= 0xF0) {
             func_09AAEEA8_lobby_task(p, 0, 0xD);
         }
         break;

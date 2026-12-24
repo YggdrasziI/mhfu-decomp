@@ -162,7 +162,7 @@ void func_08841AB4(char *arg0, UnkObj_A *arg1, u16 arg2, u16 arg3) {
             break;
         }
     }
-    m = *(u16 *)((char *)arg1 + 0x424);
+    m = arg1->unk424;
     if (m & 0x1FFF) {
         idx = arg1->unk1E6;
         t = (s16 *)((char *)(idx * 2) + (s32)arg0 + 0x53C);

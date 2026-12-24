@@ -21,7 +21,7 @@ void func_09AAFF20_lobby_task(UnkObj_A *o) {
     case 0:
         o->unk1D5 += 1;
         func_088D5C74(o, 0x270, 6, 0);
-        *(s32 *)((char *)o + 0x3F4) = 0;
+        o->unk3F4 = 0;
         func_08865ADC(o, 0, 0, 0);
         break;
     case 1:

@@ -26,7 +26,7 @@ void func_09AFBE50_game_task(UnkObj_A *p, s32 n, s32 a) {
         f *= p->unk4B0;
     }
     if (func_08864348(f, p->unk80, 0)) {
-        func_08885494(D_08A62D8C, *(u8 *)((char *)p + 0x5F6), func_08866284(p), 0x10, 0);
+        func_08885494(D_08A62D8C, *(u8 *)&p->pad5F6[0], func_08866284(p), 0x10, 0);
         func_09ACB3E0_game_task(p, a, D_089AA1C8[p->unk1E8],
                                 func_08866284(p), 0x10, (char *)&p->unk200, 0xF);
     }

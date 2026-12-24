@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09C58800_game_sub.
  * Owns its pointer-to-member constants (12 bytes each, its .data) at 0x09CE5548.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_09C58800_game_sub, overlay game_sub.ovl (ULES01213)
@@ -71,9 +72,9 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern char *D_09D1A060_game_sub;
 extern s16 D_09CE54E0_game_sub[];
-extern u8 func_08865BAC(void *);
-extern s32 func_08865F68(char *arg0, s16 arg1);
-extern void func_08865F24(char *arg0, Vec *arg1, s16 arg2);
+extern u8 func_08865BAC(UnkObj_A *);
+extern s32 func_08865F68(UnkObj_A *arg0, s16 arg1);
+extern void func_08865F24(UnkObj_A *arg0, Vec *arg1, s16 arg2);
 extern f32 func_09C3DA00_game_sub(char *, Vec *);
 
 void func_09C58800_game_sub(Obj *o) {
@@ -97,7 +98,7 @@ void func_09C58800_game_sub(Obj *o) {
     }
     owner = o->owner;
     if ((s32)((*(s32 *)(owner + 4) & 4) != 0) == 1) return;
-    if ((u8)func_08865BAC(owner) == 0) return;
+    if ((u8)func_08865BAC((UnkObj_A *)owner) == 0) return;
     switch (*(u8 *)(o->owner + 0x276)) {
     case 0:
         if (*(u8 *)(o->owner + 0x1E9) != 0 ||
@@ -105,13 +106,13 @@ void func_09C58800_game_sub(Obj *o) {
             (s32)(*(u8 *)(o->owner + 0x564) != 0) != 1) {
             switch (o->mode) {
             case 1:
-                o->pos.x = *(f32 *)(func_08865F68(o->owner, 10) + 0x30);
+                o->pos.x = *(f32 *)(func_08865F68((UnkObj_A *)o->owner, 10) + 0x30);
                 o->pos.y = *(f32 *)(o->owner + 0x2CC);
-                o->pos.z = *(f32 *)(func_08865F68(o->owner, 10) + 0x38);
+                o->pos.z = *(f32 *)(func_08865F68((UnkObj_A *)o->owner, 10) + 0x38);
                 break;
             case 2:
                 for (j = 0; j < o->count; j++) {
-                    r = func_08865F68(o->owner, D_09CE54E0_game_sub[j]);
+                    r = func_08865F68((UnkObj_A *)o->owner, D_09CE54E0_game_sub[j]);
                     *(V3 *)&o->elems[j].pos = *(V3 *)(r + 0x30);
                     h = func_09C3DA00_game_sub(D_09D1A060_game_sub, &o->elems[j].pos);
                     if (!(o->elems[j].pos.y < h + 8.0f)) {
@@ -121,7 +122,7 @@ void func_09C58800_game_sub(Obj *o) {
                 }
                 return;
             default:
-                func_08865F24(o->owner, &o->pos, 2);
+                func_08865F24((UnkObj_A *)o->owner, &o->pos, 2);
                 o->pos.y = *(f32 *)(o->owner + 0x2CC);
                 break;
             }

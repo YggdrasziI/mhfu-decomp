@@ -2,22 +2,23 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_objects.h"
 
 typedef short s16;
 typedef int s32;
 
-void func_088D5C34(char *arg0, s32 arg1, s32 arg2, s16 arg3) {
+void func_088D5C34(UnkObj_A *arg0, s32 arg1, s32 arg2, s16 arg3) {
     s32 var_t0;
 
     var_t0 = arg2 >> 1;
     if (arg2 < 0) {
         var_t0 = (s32) (arg2 + 1) >> 1;
     }
-    *(s16 *)(arg0 + 0x324) = arg1;
-    *(s16 *)(arg0 + 0x334) = (s16) var_t0;
-    *(s16 *)(arg0 + 0x32C) = arg3;
-    *(s16 *)(arg0 + 0x326) = (s16) (arg1 + 0x64);
-    *(s16 *)(arg0 + 0x336) = (s16) var_t0;
-    *(s16 *)(arg0 + 0x32E) = arg3;
-    *(s32 *)(arg0 + 0x614) = (s32) (*(s32 *)(arg0 + 0x614) & ~0x180);
+    arg0->unk324 = arg1;
+    arg0->unk334 = (s16) var_t0;
+    arg0->unk32C = arg3;
+    arg0->unk326 = (s16) (arg1 + 0x64);
+    *(s16 *)&arg0->pad336[0] = (s16) var_t0;
+    *(s16 *)&arg0->pad32E[0] = arg3;
+    arg0->unk614 = (s32) (arg0->unk614 & ~0x180);
 }

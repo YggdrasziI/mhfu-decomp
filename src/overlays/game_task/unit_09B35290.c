@@ -17,13 +17,13 @@ extern void func_09AC8EE0_game_task(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
 
 void func_09B35290_game_task(UnkObj_A *p) {
     p->unk4B4 = 5;
-    *(u16 *)((char *)p + 0x2BA) = 5;
-    *(u16 *)((char *)p + 0x35E) = 5;
+    p->unk2BA = 5;
+    p->unk35E = 5;
     p->unk613 = 1;
     switch (p->unk1D5) {
     case 0:
         (p->unk1D5)++;
-        *(u8 *)((char *)p + 0x5F7) = 0;
+        p->pad5F6[1] = 0;
         p->unk280 = 0;
         func_09AC8EE0_game_task(p, 4, 0, 0);
         break;

@@ -1,6 +1,7 @@
 /* unit_09B659B8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B659B8_game_task.
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 
 /* func_09B659B8_game_task: allocates a
@@ -18,7 +19,7 @@ extern char *func_08859B44(void *, s32, s32);
 extern void memset(void *, s32, s32);
 extern char *func_09B67158_game_task(s32, char *);
 extern s32 func_09B67078_game_task(Unk09C18FD0_502C *);
-extern void func_09B92860_game_task(char *, void *, u16, s32, s32);
+extern void func_09B92860_game_task(char *, UnkObj_A *, u16, s32, s32);
 
 static inline char *make(char *mem) {
     char *p;
@@ -31,7 +32,7 @@ static inline char *make(char *mem) {
     return p;
 }
 
-void func_09B659B8_game_task(Unk09C18FD0 *self, void *ent, u16 a2, s32 a3, s32 a4) {
+void func_09B659B8_game_task(Unk09C18FD0 *self, UnkObj_A *ent, u16 a2, s32 a3, s32 a4) {
     char *mem;
     char *p;
 

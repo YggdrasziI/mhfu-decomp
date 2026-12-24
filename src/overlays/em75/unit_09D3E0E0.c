@@ -4,6 +4,7 @@
  * 0x09D62DF0 (8 words), 0x09D62E10 (9 words, then one word of padding) and
  * 0x09D62E38 (10 words).
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 typedef int s32;
@@ -19,7 +20,7 @@ extern char D_09D54B98_em75[];
 
 extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);
-extern s32 func_09AD7708(char *p, unsigned short arg1);
+extern s32 func_09AD7708(UnkObj_A *p, unsigned short arg1);
 extern void func_08852618(Unk089CC438 *arg0, f32 t, char *k, f32 *out);
 
 /* GE command 0x4A: texture U offset, as a 24-bit float. */
@@ -87,13 +88,13 @@ void func_09D3E0E0_em75(char *p, s32 kind) {
                 if (*(u8 *)(p + 0x582) >= 2) e[3] = 0;
                 break;
             case 3:
-                if ((u8)func_09AD7708(p, 1) == 1) e[3] = 0;
+                if ((u8)func_09AD7708((UnkObj_A *)p, 1) == 1) e[3] = 0;
                 break;
             case 4:
                 if (*(u8 *)(p + 0x582) < 2) e[3] = 0;
                 break;
             case 5:
-                if ((u8)func_09AD7708(p, 1) == 0) e[3] = 0;
+                if ((u8)func_09AD7708((UnkObj_A *)p, 1) == 0) e[3] = 0;
                 break;
             case 7:
                 if (*(u8 *)(p + 0x592) >= 2) e[3] = 0;
@@ -160,14 +161,14 @@ void func_09D3E0E0_em75(char *p, s32 kind) {
                 SEL(6, 4);
                 break;
             case 1:
-                if ((u8)func_09AD7708(p, 2) == 1) {
+                if ((u8)func_09AD7708((UnkObj_A *)p, 2) == 1) {
                     e[3] = 0;
                 } else {
                     SEL(6, 4);
                 }
                 break;
             case 2:
-                if ((u8)func_09AD7708(p, 2) == 0) {
+                if ((u8)func_09AD7708((UnkObj_A *)p, 2) == 0) {
                     e[3] = 0;
                 } else {
                     SEL(6, 4);

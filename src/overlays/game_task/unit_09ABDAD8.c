@@ -4,7 +4,7 @@
  * NonMatching (91.10 %): register allocation only; the original keeps the
  * id in s1 and spills self, ours keeps self in s8 and spills the id.
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 #pragma opt_rebuildconditionals off
 typedef int s32;
@@ -32,10 +32,10 @@ extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 extern Area D_09CDEF40[];
 
-extern s16 *func_09ABE400_game_task(char *self);
+extern s16 *func_09ABE400_game_task(UnkObj_A *self);
 extern s16 *func_09ABE5C8_game_task(char *self, u16 id);
-extern u8 func_09ABE788_game_task(char *self, u16 id);
-extern u16 func_09AC8AF0_game_task(char *self, Vec *a, Vec *b);
+extern u8 func_09ABE788_game_task(UnkObj_A *self, u16 id);
+extern u16 func_09AC8AF0_game_task(UnkObj_A *self, Vec *a, Vec *b);
 
 static inline s32 cur_flag(char *g) {
     if (D_09CE4808[*(s32 *)(g + 0x284)] == 0xFFFF) {
@@ -95,7 +95,7 @@ u8 *func_09ABDAD8_game_task(char *self, u8 *cmd) {
     prev = *(u16 *)(self + 0x53E);
     cur = *(u16 *)(self + 0x29A);
     *(u16 *)(self + 0x506) = 3;
-    list = func_09ABE400_game_task(self);
+    list = func_09ABE400_game_task((UnkObj_A *)self);
     if (list == 0) {
         *(u16 *)(self + 0x540) = conv_id(id);
         goto end;
@@ -131,11 +131,11 @@ u8 *func_09ABDAD8_game_task(char *self, u8 *cmd) {
         if (n == 1) {
             id = conv_id(ids[0]);
         } else {
-            base = func_09AC8AF0_game_task(self, &from, &to);
+            base = func_09AC8AF0_game_task((UnkObj_A *)self, &from, &to);
             best = 0xFF;
             for (i = 0; i < n; i++) {
                 if (prev == 0xFFFF || prev != conv_id(list[i])) {
-                    ang[i] = func_09AC8AF0_game_task(self, &from, &pos[i]);
+                    ang[i] = func_09AC8AF0_game_task((UnkObj_A *)self, &from, &pos[i]);
                     diff[i] = ang[i] - base;
                     if (diff[i] > 0x8000) {
                         diff[i] = 0x10000 - diff[i];
@@ -153,7 +153,7 @@ u8 *func_09ABDAD8_game_task(char *self, u8 *cmd) {
                 id = list[best];
             }
         }
-        if (func_09ABE788_game_task(self, conv_id(id)) == 1) {
+        if (func_09ABE788_game_task((UnkObj_A *)self, conv_id(id)) == 1) {
             *(u16 *)(self + 0x540) = conv_id(id);
             goto end;
         }

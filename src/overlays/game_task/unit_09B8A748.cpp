@@ -106,7 +106,7 @@ extern void func_09B8B288_game_task(Obj *, s16);
 extern f32 func_09C3FB70(char *, Vec *, s32);
 extern void func_09C59338(s16, u8, u8, Vec *, f32);
 extern void func_09C6F4B8(Vec *, s32, f32);
-extern void func_09C6F590(char *, Vec *, s32, f32);
+extern void func_09C6F590(UnkObj_A *, Vec *, s32, f32);
 extern void func_09C85AF0(Vec *, s32, u16, u16);
 
 static inline u16 cur_id(char *g) {
@@ -286,7 +286,7 @@ void func_09B8A748_game_task(Obj *o) {
                     func_09B8B288_game_task(o, 2);
                     func_09C59338(0, 0xB, 0, &o->pos, 2.0f);
                     func_09C59338(0, 0xB, 1, &o->pos, 2.0f);
-                    func_09C6F590(o->owner, &o->pos, 0x22, 16.0f);
+                    func_09C6F590((UnkObj_A *)o->owner, &o->pos, 0x22, 16.0f);
                 }
                 o->b1D = 0;
                 o->b14 = 0;

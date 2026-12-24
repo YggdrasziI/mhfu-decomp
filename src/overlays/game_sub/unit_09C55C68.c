@@ -4,6 +4,7 @@
  * The table row is computed again in the loop through the inline row(): with
  * propagation off the compiler steps the first address and keeps a copy.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma opt_propagation off
 
@@ -17,8 +18,8 @@ extern s32 D_08A62D8C;
 extern char *D_08A631A0;
 extern char *D_09D1A060_game_sub;
 extern u8 func_08864348(float, char *, s32);
-extern u8 func_08865BAC(void *);
-extern s32 func_08866284(void *);
+extern u8 func_08865BAC(UnkObj_A *);
+extern s32 func_08866284(UnkObj_A *);
 extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
 extern u16 func_088900C4(char *, s32);
 
@@ -38,7 +39,7 @@ s32 func_09C55C68_game_sub(char *arg0, s32 arg1, s32 arg2) {
 
     r = 0;
     v = 0;
-    if (func_08865BAC(arg0) == 1) {
+    if (func_08865BAC((UnkObj_A *)arg0) == 1) {
         if (func_08864348((float)arg1, arg0 + 0x80, 0)) {
             k = *(u16 *)(arg0 + 0x1E6);
             if (k == D_089CC438->unk28) {
@@ -56,13 +57,13 @@ s32 func_09C55C68_game_sub(char *arg0, s32 arg1, s32 arg2) {
                     } while (i < 10);
                 }
                 x = (func_088900C4(D_08A631A0, 1) & 1) + arg2 * 2;
-                t = func_08866284(arg0);
+                t = func_08866284((UnkObj_A *)arg0);
                 r = func_08883B54(D_08A62D8C, 6, x, v, t, 0, arg0 + 0x200,
                                   *(s32 *)(arg0 + 0x408), *(s32 *)(arg0 + 0x40C), 0, 0);
                 *(u8 *)(arg0 + 0x294) = v;
             } else {
                 x = (func_088900C4(D_08A631A0, 1) & 1) + arg2 * 2;
-                t = func_08866284(arg0);
+                t = func_08866284((UnkObj_A *)arg0);
                 r = func_08883B54(D_08A62D8C, 6, x, *(u8 *)(arg0 + 0x294), t, 0,
                                   arg0 + 0x200, *(s32 *)(arg0 + 0x408), *(s32 *)(arg0 + 0x40C), 0, 0);
             }

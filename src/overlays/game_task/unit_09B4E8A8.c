@@ -58,7 +58,7 @@ void func_09B4E8A8_game_task(UnkObj_A *o, s16 arg1) {
         }
         if (func_09AD9A10_game_task(o, 0x20, 2) == 1) {
             o->unk258 = 0.0625f * -o->unk248;
-            *(s32 *)((char *)o + 0x254) = 0;
+            *(s32 *)&o->unk254 = 0;
             o->unk1D5 += 1;
         }
         break;

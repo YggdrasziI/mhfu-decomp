@@ -2,48 +2,50 @@
  * Bounds (hypothesis): one function, func_09D34528_em75.
  * Dispatches on the state byte at 0x299 (jump table, 108 words).
  */
+#include "unk_objects.h"
+
 typedef unsigned char u8;
 typedef signed char s8;
 typedef int s32;
 
-void func_09D2C470_em75(char *);
-void func_09D2C550_em75(char *);
-void func_09D2C688_em75(char *);
-void func_09D2C958_em75(char *);
-void func_09D2CA90_em75(char *, s8);
+void func_09D2C470_em75(UnkObj_A *);
+void func_09D2C550_em75(UnkObj_A *);
+void func_09D2C688_em75(UnkObj_A *);
+void func_09D2C958_em75(UnkObj_A *);
+void func_09D2CA90_em75(UnkObj_A *, s8);
 void func_09D2CC10_em75(char *);
 void func_09D2CCD8_em75(char *);
 void func_09D2CD60_em75(char *);
-void func_09D2CDE8_em75(char *, s32);
-void func_09D2D0F8_em75(char *);
-void func_09D2D228_em75(char *, s32);
-void func_09D2D5C0_em75(char *);
-void func_09D2D818_em75(char *, s32);
-void func_09D2DC40_em75(char *, s32);
+void func_09D2CDE8_em75(UnkObj_A *, s32);
+void func_09D2D0F8_em75(UnkObj_A *);
+void func_09D2D228_em75(UnkObj_A *, s32);
+void func_09D2D5C0_em75(UnkObj_A *);
+void func_09D2D818_em75(UnkObj_A *, s32);
+void func_09D2DC40_em75(UnkObj_A *, s32);
 void func_09D2DE18_em75(char *, s32);
-void func_09D2E088_em75(char *, s32, s8);
-void func_09D2E228_em75(char *, s32, s32, s32);
+void func_09D2E088_em75(UnkObj_A *, s32, s8);
+void func_09D2E228_em75(UnkObj_A *, s32, s32, s32);
 void func_09D2E4A8_em75(char *, s32, s32, s32, s32);
 
 void func_09D34528_em75(char *obj) {
     switch (*(u8 *)(obj + 0x299)) {
     case 0:
-        func_09D2C470_em75(obj);
+        func_09D2C470_em75((UnkObj_A *)obj);
         break;
     case 1:
-        func_09D2C550_em75(obj);
+        func_09D2C550_em75((UnkObj_A *)obj);
         break;
     case 2:
-        func_09D2C688_em75(obj);
+        func_09D2C688_em75((UnkObj_A *)obj);
         break;
     case 3:
-        func_09D2C958_em75(obj);
+        func_09D2C958_em75((UnkObj_A *)obj);
         break;
     case 4:
-        func_09D2CA90_em75(obj, 0);
+        func_09D2CA90_em75((UnkObj_A *)obj, 0);
         break;
     case 5:
-        func_09D2CA90_em75(obj, 1);
+        func_09D2CA90_em75((UnkObj_A *)obj, 1);
         break;
     case 6:
         func_09D2CC10_em75(obj);
@@ -55,55 +57,55 @@ void func_09D34528_em75(char *obj) {
         func_09D2CD60_em75(obj);
         break;
     case 9:
-        func_09D2CDE8_em75(obj, 0);
+        func_09D2CDE8_em75((UnkObj_A *)obj, 0);
         break;
     case 10:
-        func_09D2D0F8_em75(obj);
+        func_09D2D0F8_em75((UnkObj_A *)obj);
         break;
     case 11:
-        func_09D2CA90_em75(obj, 16);
+        func_09D2CA90_em75((UnkObj_A *)obj, 16);
         break;
     case 12:
-        func_09D2D228_em75(obj, 0);
+        func_09D2D228_em75((UnkObj_A *)obj, 0);
         break;
     case 13:
-        func_09D2D228_em75(obj, 1);
+        func_09D2D228_em75((UnkObj_A *)obj, 1);
         break;
     case 14:
-        func_09D2D228_em75(obj, 2);
+        func_09D2D228_em75((UnkObj_A *)obj, 2);
         break;
     case 15:
-        func_09D2D228_em75(obj, 3);
+        func_09D2D228_em75((UnkObj_A *)obj, 3);
         break;
     case 16:
-        func_09D2D228_em75(obj, 4);
+        func_09D2D228_em75((UnkObj_A *)obj, 4);
         break;
     case 17:
-        func_09D2D5C0_em75(obj);
+        func_09D2D5C0_em75((UnkObj_A *)obj);
         break;
     case 18:
-        func_09D2CDE8_em75(obj, 1);
+        func_09D2CDE8_em75((UnkObj_A *)obj, 1);
         break;
     case 19:
-        func_09D2D818_em75(obj, 0);
+        func_09D2D818_em75((UnkObj_A *)obj, 0);
         break;
     case 20:
-        func_09D2D818_em75(obj, 1);
+        func_09D2D818_em75((UnkObj_A *)obj, 1);
         break;
     case 21:
-        func_09D2D818_em75(obj, 2);
+        func_09D2D818_em75((UnkObj_A *)obj, 2);
         break;
     case 22:
-        func_09D2D818_em75(obj, 3);
+        func_09D2D818_em75((UnkObj_A *)obj, 3);
         break;
     case 23:
-        func_09D2D818_em75(obj, 4);
+        func_09D2D818_em75((UnkObj_A *)obj, 4);
         break;
     case 25:
-        func_09D2DC40_em75(obj, 0);
+        func_09D2DC40_em75((UnkObj_A *)obj, 0);
         break;
     case 26:
-        func_09D2DC40_em75(obj, 1);
+        func_09D2DC40_em75((UnkObj_A *)obj, 1);
         break;
     case 27:
         func_09D2DE18_em75(obj, 0);
@@ -124,85 +126,85 @@ void func_09D34528_em75(char *obj) {
         func_09D2CD60_em75(obj);
         break;
     case 33:
-        func_09D2CDE8_em75(obj, 2);
+        func_09D2CDE8_em75((UnkObj_A *)obj, 2);
         break;
     case 34:
-        func_09D2E088_em75(obj, 0, 0);
+        func_09D2E088_em75((UnkObj_A *)obj, 0, 0);
         break;
     case 35:
-        func_09D2E088_em75(obj, 1, 0);
+        func_09D2E088_em75((UnkObj_A *)obj, 1, 0);
         break;
     case 36:
-        func_09D2E088_em75(obj, 2, 0);
+        func_09D2E088_em75((UnkObj_A *)obj, 2, 0);
         break;
     case 37:
-        func_09D2E088_em75(obj, 0, 1);
+        func_09D2E088_em75((UnkObj_A *)obj, 0, 1);
         break;
     case 38:
-        func_09D2E088_em75(obj, 1, 1);
+        func_09D2E088_em75((UnkObj_A *)obj, 1, 1);
         break;
     case 39:
-        func_09D2E088_em75(obj, 2, 1);
+        func_09D2E088_em75((UnkObj_A *)obj, 2, 1);
         break;
     case 40:
-        func_09D2E228_em75(obj, 0, 0, 0);
+        func_09D2E228_em75((UnkObj_A *)obj, 0, 0, 0);
         break;
     case 41:
-        func_09D2E228_em75(obj, 1, 0, 0);
+        func_09D2E228_em75((UnkObj_A *)obj, 1, 0, 0);
         break;
     case 42:
-        func_09D2E228_em75(obj, 2, 0, 0);
+        func_09D2E228_em75((UnkObj_A *)obj, 2, 0, 0);
         break;
     case 43:
-        func_09D2E228_em75(obj, 3, 0, 0);
+        func_09D2E228_em75((UnkObj_A *)obj, 3, 0, 0);
         break;
     case 44:
-        func_09D2E228_em75(obj, 4, 0, 0);
+        func_09D2E228_em75((UnkObj_A *)obj, 4, 0, 0);
         break;
     case 45:
-        func_09D2E228_em75(obj, 0, 1, 0);
+        func_09D2E228_em75((UnkObj_A *)obj, 0, 1, 0);
         break;
     case 46:
-        func_09D2E228_em75(obj, 1, 1, 0);
+        func_09D2E228_em75((UnkObj_A *)obj, 1, 1, 0);
         break;
     case 47:
-        func_09D2E228_em75(obj, 2, 1, 0);
+        func_09D2E228_em75((UnkObj_A *)obj, 2, 1, 0);
         break;
     case 48:
-        func_09D2E228_em75(obj, 3, 1, 0);
+        func_09D2E228_em75((UnkObj_A *)obj, 3, 1, 0);
         break;
     case 49:
-        func_09D2E228_em75(obj, 4, 1, 0);
+        func_09D2E228_em75((UnkObj_A *)obj, 4, 1, 0);
         break;
     case 50:
-        func_09D2E228_em75(obj, 0, 0, 1);
+        func_09D2E228_em75((UnkObj_A *)obj, 0, 0, 1);
         break;
     case 51:
-        func_09D2E228_em75(obj, 1, 0, 1);
+        func_09D2E228_em75((UnkObj_A *)obj, 1, 0, 1);
         break;
     case 52:
-        func_09D2E228_em75(obj, 2, 0, 1);
+        func_09D2E228_em75((UnkObj_A *)obj, 2, 0, 1);
         break;
     case 53:
-        func_09D2E228_em75(obj, 3, 0, 1);
+        func_09D2E228_em75((UnkObj_A *)obj, 3, 0, 1);
         break;
     case 54:
-        func_09D2E228_em75(obj, 4, 0, 1);
+        func_09D2E228_em75((UnkObj_A *)obj, 4, 0, 1);
         break;
     case 55:
-        func_09D2E228_em75(obj, 0, 1, 1);
+        func_09D2E228_em75((UnkObj_A *)obj, 0, 1, 1);
         break;
     case 56:
-        func_09D2E228_em75(obj, 1, 1, 1);
+        func_09D2E228_em75((UnkObj_A *)obj, 1, 1, 1);
         break;
     case 57:
-        func_09D2E228_em75(obj, 2, 1, 1);
+        func_09D2E228_em75((UnkObj_A *)obj, 2, 1, 1);
         break;
     case 58:
-        func_09D2E228_em75(obj, 3, 1, 1);
+        func_09D2E228_em75((UnkObj_A *)obj, 3, 1, 1);
         break;
     case 59:
-        func_09D2E228_em75(obj, 4, 1, 1);
+        func_09D2E228_em75((UnkObj_A *)obj, 4, 1, 1);
         break;
     case 60:
         func_09D2E4A8_em75(obj, 0, 0, 0, 0);

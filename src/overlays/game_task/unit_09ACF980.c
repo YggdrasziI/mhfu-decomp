@@ -2,6 +2,8 @@
  *
  * Bounds (hypothesis): one function, func_09ACF980_game_task.
  */
+#include "unk_objects.h"
+
 /* func_09ACF980_game_task (game_task.ovl, ULES01213)
  *
  * 16-bit pitch-like angle from the horizontal distance between the
@@ -179,7 +181,7 @@ static inline f32 abs_vfpu(f32 x) {
     return r;
 }
 
-void func_09ACF980_game_task(char *self, u32 *out, f32 dy, f32 dd) {
+void func_09ACF980_game_task(UnkObj_A *self, u32 *out, f32 dy, f32 dd) {
     Vec a;
     Vec b;
     Vec v;
@@ -189,15 +191,15 @@ void func_09ACF980_game_task(char *self, u32 *out, f32 dy, f32 dd) {
     f32 y1;
     f32 zero;
 
-    vec_copy(&a, (Vec *)(self + 0x200));
-    vec_copy(&b, (Vec *)(self + 0x5D0));
+    vec_copy(&a, (Vec *)((char *)self + 0x200));
+    vec_copy(&b, (Vec *)((char *)self + 0x5D0));
     a.y = 0.0f;
     b.y = 0.0f;
     zero = 0.0f;
     dist3(&b, &a, &d);
     h = abs_vfpu(d + dd);
-    y1 = *(f32 *)(self + 0x5D4) + dy;
-    y0 = *(f32 *)(self + 0x204);
+    y1 = self->unk5D4 + dy;
+    y0 = self->unk204;
     v.x = h - zero;
     v.y = 0.0f;
     v.z = y0 - y1;

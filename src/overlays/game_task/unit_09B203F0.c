@@ -47,15 +47,15 @@ void func_09B203F0_game_task(UnkObj_A *p, s32 mode, s32 flag) {
         (p->unk1D5)++;
         switch (mode) {
         case 0:
-            func_09AC5228_game_task(p, 0x2D, 0, 0);
+            func_09AC5228_game_task((UnkObj_A *)p, 0x2D, 0, 0);
             break;
         case 1:
-            func_09AC5228_game_task(p, 0x2E, 0, 0);
-            func_09B65300_game_task(D_09C18FD0_game_task, p, 9);
+            func_09AC5228_game_task((UnkObj_A *)p, 0x2E, 0, 0);
+            func_09B65300_game_task(D_09C18FD0_game_task, (UnkObj_A *)p, 9);
             break;
         case 2:
-            func_09AC5228_game_task(p, 0x25, 0, 0);
-            func_09B65300_game_task(D_09C18FD0_game_task, p, 0x1B);
+            func_09AC5228_game_task((UnkObj_A *)p, 0x25, 0, 0);
+            func_09B65300_game_task(D_09C18FD0_game_task, (UnkObj_A *)p, 0x1B);
             break;
         }
         if (flag == 1) {
@@ -79,7 +79,7 @@ void func_09B203F0_game_task(UnkObj_A *p, s32 mode, s32 flag) {
             } else {
                 flag = 0x40;
             }
-            d = (u16)(func_09AC8AF0_game_task(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0) - p->unk1F4);
+            d = (u16)(func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0) - p->unk1F4);
             if (mode != 0) {
                 d += 0x8000;
             }
@@ -105,17 +105,17 @@ void func_09B203F0_game_task(UnkObj_A *p, s32 mode, s32 flag) {
             vec_dist(a, b, pr);
             if (r < 200.0f ||
                 --p->unk414 <= 0) {
-                func_09B27728_game_task(p);
+                func_09B27728_game_task((UnkObj_A *)p);
             }
         } else {
-            func_09ACD460_game_task(p, &v);
+            func_09ACD460_game_task((UnkObj_A *)p, &v);
             if (mode == 1) {
                 v.z *= -1.0f;
             }
             p->unk76C -= v.z;
             if (p->unk76C <= 0.0f) {
                 (p->unk1D5)++;
-                func_09B27728_game_task(p);
+                func_09B27728_game_task((UnkObj_A *)p);
             }
         }
         break;

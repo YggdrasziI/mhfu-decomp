@@ -1,6 +1,8 @@
 /* unit_09BA8C40: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BA8C40_game_task.
  */
+#include "unk_objects.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -44,12 +46,12 @@ struct Obj {
 #define W(o, k) (*(s32 *)((o) + (k)))
 
 extern "C" {
-extern void func_09A8BB90_game_task(char *);
+extern void func_09A8BB90_game_task(UnkObj_A *);
 }
 
 extern "C" void func_09BA8C40_game_task(char *p) {
     W(p, 0x111C) &= ~0x800;
-    func_09A8BB90_game_task(p);
+    func_09A8BB90_game_task((UnkObj_A *)p);
     if (W(p, 0x1120) == 1) {
         VCALL(p, 1, 2, 4);
     } else if (W(p, 0x1120) == 2) {

@@ -1,4 +1,5 @@
 /* em21 0x09D1A200: monster state init. */
+#include "unk_objects.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -7,20 +8,20 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern void func_09AD3108(char *p, s32 bit);
-extern void func_09AC8EE0(char *o, s32 idx, s32 a2, s32 a3);
-extern s32 func_09AC9020(char *o, s16 a1);
+extern void func_09AD3108(UnkObj_A *p, s32 bit);
+extern void func_09AC8EE0(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
+extern s32 func_09AC9020(UnkObj_A *o, s16 a1);
 
 void func_09D1A200_em21(char *p) {
     char *q = p + 0x790;
     s16 r;
 
-    func_09AC8EE0(p, 1, 0, 0);
-    func_09AD3108(p, 3);
-    func_09AD3108(p, 4);
+    func_09AC8EE0((UnkObj_A *)p, 1, 0, 0);
+    func_09AD3108((UnkObj_A *)p, 3);
+    func_09AD3108((UnkObj_A *)p, 4);
     *(s16 *)(q + 0x10) = 0;
     *(u8 *)(q + 0x7A) = 0;
-    r = func_09AC9020(p, 0);
+    r = func_09AC9020((UnkObj_A *)p, 0);
     *(s16 *)(p + 0x2E4) = r;
     *(s16 *)(p + 0x41E) = r;
     *(u8 *)(p + 0x4B5) = 1;

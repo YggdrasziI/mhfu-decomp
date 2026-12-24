@@ -28,7 +28,7 @@ void func_09A8F500_game_task(UnkObj_A *o, u8 n) {
         o->unk414 = 0;
         break;
     case 1:
-        if (func_08864348(o->unk80, 0, *(float *)((char *)o + 0x9C)) != 0) {
+        if (func_08864348(o->unk80, 0, o->unk9C) != 0) {
             o->unk1D6 += 1;
             if (o->unk1D6 >= o->unk1D7) {
                 o->unk1D5 += 1;

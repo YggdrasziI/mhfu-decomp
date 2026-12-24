@@ -38,10 +38,10 @@ void func_09D28470_em21(UnkObj_A *p, f32 f) {
     if (g->unk1C & 3) {
         return;
     }
-    if (p->unk204 < *(f32 *)((char *)p + 0x2A0) - 100.0f) {
+    if (p->unk204 < p->unk2A0 - 100.0f) {
         return;
     }
-    vec_set(&v, p->unk200, 10.0f + (*(f32 *)((char *)p + 0x2A0) + *(f32 *)((char *)p + 0x2A8)),
+    vec_set(&v, p->unk200, 10.0f + (p->unk2A0 + p->unk2A8),
             p->unk208, 1.0f);
     func_09C670A8(&v, 2, 0, f, 0);
     func_09D27D70_em21(p, 0x1B, 6);

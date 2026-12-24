@@ -4,22 +4,23 @@
  * byte at +0x7EB to 0x1E.
  * Offsets are raw; bounds are a hypothesis.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef signed char s8;
 typedef unsigned char u8;
 
 extern s8 D_089AA1C8[];
-extern s32 func_08866284(char *);
-s32 func_09ACB3E0_game_task(char *, s32, s32, s32, s32, char *, s32);
+extern s32 func_08866284(UnkObj_A *);
+s32 func_09ACB3E0_game_task(UnkObj_A *, s32, s32, s32, s32, char *, s32);
 
 void func_09B44AE8_game_task(char *arg0) {
     char *p = arg0 + 0x790;
 
     if (*(u8 *)(arg0 + 0x7EB) == 0) {
-        func_09ACB3E0_game_task(arg0, 0x1B,
+        func_09ACB3E0_game_task((UnkObj_A *)arg0, 0x1B,
                                 D_089AA1C8[*(u8 *)(arg0 + 0x1E8)],
-                                func_08866284(arg0), 0, arg0 + 0x200, 3);
+                                func_08866284((UnkObj_A *)arg0), 0, arg0 + 0x200, 3);
         p[0x5B] = 0x1E;
     }
 }

@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09AD2960_game_task.
  * Member names are hypotheses read from the code.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef short s16;
@@ -11,8 +12,8 @@ typedef unsigned char u8;
 extern s32 D_09A4F0C4;
 
 extern char *func_088DCEBC(s32, s32);
-extern s32 *func_09AD2B18_game_task(char *self, u8 k, u8 i);
-extern void func_09AD29F8_game_task(char *self, s32 a, s32 b, u8 i);
+extern s32 *func_09AD2B18_game_task(UnkObj_A *self, u8 k, u8 i);
+extern void func_09AD29F8_game_task(UnkObj_A *self, s32 a, s32 b, u8 i);
 
 void func_09AD2960_game_task(char *self) {
     s32 i;
@@ -25,8 +26,8 @@ void func_09AD2960_game_task(char *self) {
         }
         if (*(s16 *)(p + 0x48A) != *(s16 *)(p + 0x482)) {
             *(s16 *)(p + 0x48A) = *(s16 *)(p + 0x482);
-            r = func_09AD2B18_game_task(self, 1, i);
-            func_09AD29F8_game_task(self, r[0], r[1], i);
+            r = func_09AD2B18_game_task((UnkObj_A *)self, 1, i);
+            func_09AD29F8_game_task((UnkObj_A *)self, r[0], r[1], i);
         }
     }
 }

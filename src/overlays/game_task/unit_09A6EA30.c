@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A6EA30_game_task.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef short s16;
@@ -19,7 +20,7 @@ typedef struct {
 extern char *D_089CBBE4;
 extern char *D_089CBBEC;
 extern char *D_08A631A8;
-extern Mtx *func_08865F68(char *, s32);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern void func_08814674(char *, float *, float *);
 extern void func_08890E08(char *, signed char);
 extern void func_08825DA8(char *);
@@ -47,9 +48,9 @@ void func_09A6EA30_game_task(char *arg0) {
     v.z = -1000.0f;
     v.x = 0.0f;
     v.y = 0.0f;
-    m = func_08865F68(arg0, 0xE);
+    m = func_08865F68((UnkObj_A *)arg0, 0xE);
     vec_xform(m, &v, &t);
-    m = func_08865F68(arg0, 0xE);
+    m = func_08865F68((UnkObj_A *)arg0, 0xE);
     v.x = m->r[3].x;
     v.y = m->r[3].y;
     v.z = m->r[3].z;

@@ -20,7 +20,7 @@ void func_09B04748_game_task(UnkObj_A *o) {
     case 0:
         o->unk1D5 += 1;
         o->unk410 &= ~2;
-        func_09AC5228_game_task(o, 0xB, 0, 0);
+        func_09AC5228_game_task((UnkObj_A *)o, 0xB, 0, 0);
         o->unk414 = 100;
         break;
     case 1:
@@ -30,7 +30,7 @@ void func_09B04748_game_task(UnkObj_A *o) {
         }
         if (--o->unk414 <= 0) {
             o->unk1D5 += 1;
-            func_09B049F0_game_task(o);
+            func_09B049F0_game_task((UnkObj_A *)o);
             o->unk4B4 = 0;
             o->unk230 = 0xFF;
         }

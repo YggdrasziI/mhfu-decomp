@@ -106,9 +106,9 @@ void func_09AE8788_game_task(UnkObj_A *p, s32 next, u8 arg2) {
     case 11:
         q[7] = 4;
         if (p->unk6DB != 0) {
-        *(s16 *)((char *)p + 0x504) = func_09AE8A90_game_task(p, &tgt);
-        *(s16 *)((char *)p + 0x506) = 2;
-        *(s16 *)((char *)p + 0x508) = 2;
+        *(s16 *)&p->pad504[0] = func_09AE8A90_game_task(p, &tgt);
+        p->unk506 = 2;
+        p->unk508 = 2;
         func_09AB9070_game_task(p, (Vec *)&p->unk5D0);
         ang = (u16)(func_09AC8AF0_game_task(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0) - p->unk1F4);
         if ((ang >= 0 && ang <= 0x2000) || (ang >= 0xE000 && ang < 0x10000)) {

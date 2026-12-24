@@ -2,14 +2,16 @@
  * Bounds (hypothesis): one function, func_09D1A8C8_em55.
  * Same code as func_09D1E6F8_em07 (src/overlays/em07/unit_09D1E6F8.c) with other symbols and constants.
  */
+#include "unk_objects.h"
+
 /* func_09D1A8C8_em55: sets the float at +0x4B0 to 1.0f and tail-calls
  * func_09AC8690 with mode 2. */
 typedef int s32;
 typedef unsigned char u8;
 
-extern void func_09AC8690(char *arg0, s32 arg1, s32 arg2, u8 arg3);
+extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
 
 void func_09D1A8C8_em55(char *arg0, s32 arg1, u8 arg2) {
     *(float *)(arg0 + 0x4B0) = 1.0f;
-    func_09AC8690(arg0, 3, arg1, arg2);
+    func_09AC8690((UnkObj_A *)arg0, 3, arg1, arg2);
 }

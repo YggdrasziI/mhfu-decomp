@@ -17,11 +17,11 @@ void func_09AF4A20_game_task(UnkObj_A *arg0) {
     case 0:
         arg0->unk1D5 += 1;
         arg0->unk414 = (arg0->unk322 & 0x3F) + 0x3C;
-        func_09AC5228_game_task(arg0, 0x26, 0, 0);
+        func_09AC5228_game_task((UnkObj_A *)arg0, 0x26, 0, 0);
         break;
     case 1:
         if (--arg0->unk414 <= 0) {
-            func_09AF4288_game_task(arg0);
+            func_09AF4288_game_task((UnkObj_A *)arg0);
         }
         break;
     }

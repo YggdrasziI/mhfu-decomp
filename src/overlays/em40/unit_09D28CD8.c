@@ -2,28 +2,30 @@
  * Bounds (hypothesis): one function, func_09D28CD8_em40.
  * Same code as func_09ADDD98_game_task (src/overlays/game_task/unit_09ADDD98.c) with other symbols and constants.
  */
+#include "unk_objects.h"
+
 /* func_09D28CD8_em40 (em40.ovl, ULES01213) */
 #pragma optimize_for_size off
 typedef unsigned char u8;
 
-extern void func_09D26568_em40(char *p);
+extern void func_09D26568_em40(UnkObj_A *p);
 extern void func_09D26F30_em40(char *p);
-extern void func_09D273D0_em40(char *p);
-extern void func_09D27608_em40(char *p);
+extern void func_09D273D0_em40(UnkObj_A *p);
+extern void func_09D27608_em40(UnkObj_A *p);
 
 void func_09D28CD8_em40(char *p) {
     switch (*(u8 *)(p + 0x299)) {
     case 0:
-        func_09D26568_em40(p);
+        func_09D26568_em40((UnkObj_A *)p);
         break;
     case 1:
         func_09D26F30_em40(p);
         break;
     case 4:
-        func_09D273D0_em40(p);
+        func_09D273D0_em40((UnkObj_A *)p);
         break;
     case 5:
-        func_09D27608_em40(p);
+        func_09D27608_em40((UnkObj_A *)p);
         break;
     }
 }

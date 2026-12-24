@@ -1,6 +1,7 @@
 /* unit_09AA9FE0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA9FE0_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -85,7 +86,7 @@ extern char D_09B07C50_lobby_task[];
 
 extern u8 func_08864348(f32, char *, s32);
 extern u8 func_08864408(f32, char *, s32);
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern u16 func_088900C4(char *, s32);
 extern void func_088C6234(char *, s32, s32, f32, f32 *);
 extern void func_088D1E40(char *);
@@ -112,7 +113,7 @@ void func_09AA9FE0_lobby_task(Obj *o) {
 
     switch (o->h684) {
     case 0x587:
-        if (func_08864348(50.0f, o->c80, 0) && func_08865BAC(o) == 1) {
+        if (func_08864348(50.0f, o->c80, 0) && func_08865BAC((UnkObj_A *)o) == 1) {
             vec_set(&pos, 0.0f, 0.0f, 120.0f, 0.0f);
             vec_xform(&o->mtx, &pos, &tmp);
             vec_add(&tmp, &o->pos, &pos);

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -18,7 +19,7 @@ extern char *func_0885151C(Unk089CC438 *, u16);
 extern u8 func_088307BC(char *, char *);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 
-void func_0886BA50(char *arg0, char *arg1) {
+void func_0886BA50(char *arg0, UnkObj_A *arg1) {
     s32 flag;
 
     if (*(s8 *)(arg0 + 0x12D) == 0) {
@@ -43,7 +44,7 @@ void func_0886BA50(char *arg0, char *arg1) {
             func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089AC5B2));
             func_08883988(D_08A62D8C, 1, 0x77, 0, 0, 0, 0, 0, 0);
         }
-    } else if (*(s8 *)(arg0 + 0x12E) == *(u8 *)(arg1 + 0x1E8)) {
+    } else if (*(s8 *)(arg0 + 0x12E) == arg1->unk1E8) {
         if (--*(s8 *)(arg0 + 0x12F) <= 0) {
             *(s8 *)(arg0 + 0x12D) = 0;
             func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089AC5B2));

@@ -2,6 +2,8 @@
  *
  * Bounds (hypothesis): one function, func_09AB0020_game_task.
  */
+#include "unk_objects.h"
+
 /* func_09AB0020_game_task: if the entity passes func_08865BAC, allocates an
  * object with func_09C31FD0 (type byte at +0x1E8 of the entity), initialises
  * it (func_09C56ED8), stores the entity and a copy of the vector, and pushes
@@ -30,7 +32,7 @@ typedef struct {
 } List;
 
 extern char *D_09D19760;
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern Obj *func_09C31FD0(char *, u8);
 extern void func_09C56ED8(Obj *);
 
@@ -41,15 +43,15 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-void func_09AB0020_game_task(char *ent, Vec *v) {
+void func_09AB0020_game_task(UnkObj_A *ent, Vec *v) {
     Obj *o;
     char *g;
 
     if ((u8)func_08865BAC(ent) != 0) {
-        o = func_09C31FD0(D_09D19760, *(u8 *)(ent + 0x1E8));
+        o = func_09C31FD0(D_09D19760, ent->unk1E8);
         if (o != 0) {
             func_09C56ED8(o);
-            o->ent = ent;
+            o->ent = (char *)ent;
             vec_copy(v, &o->pos);
             g = D_09D19760;
             o->prev = 0;

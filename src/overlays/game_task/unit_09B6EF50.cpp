@@ -1,6 +1,7 @@
 /* unit_09B6EF50: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B6EF50_game_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -44,7 +45,7 @@ extern s32 func_09B68068_game_task(char *, u16);
 extern f32 func_09B6F610_game_task(f32, f32);
 extern f32 func_09B6F5E8_game_task(f32);
 extern s32 func_09B67638_game_task(V24 *, s32);
-extern void func_09B674C0_game_task(V24 *, char *, s32, char *);
+extern void func_09B674C0_game_task(V24 *, UnkObj_A *, s32, char *);
 extern void func_09B726A0_game_task(char *, s16);
 extern void func_09C859A8(Vec *, s32 *, Vec *, s32, s32);
 
@@ -187,7 +188,7 @@ void func_09B6EF50_game_task(V24 *arg0) {
         *(u8 *)(o + 0xF) = *(u8 *)(*(char **)(o + 0x68) + 0x1E9);
         *(char **)(o + 0x10) = *(char **)(o + 0x68);
         func_09B67638_game_task(arg0, 0x1200);
-        func_09B674C0_game_task(arg0, *(char **)(o + 0x68), 0x22, D_09BFE6D8_game_task);
+        func_09B674C0_game_task(arg0, (UnkObj_A *)*(char **)(o + 0x68), 0x22, D_09BFE6D8_game_task);
         *(s32 *)(o + 0x34) = D_09BFE370_game_task[*(u8 *)(o + 0x26)];
         *(s32 *)(o + 0x38) = 0;
         vec_copy((Vec *)(o + 0x40), (Vec *)(e + 0x10));

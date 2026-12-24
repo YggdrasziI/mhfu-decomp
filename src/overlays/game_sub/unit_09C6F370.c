@@ -2,6 +2,8 @@
  *
  * Bounds (hypothesis): one function, func_09C6F370_game_sub.
  */
+#include "unk_objects.h"
+
 /* func_09C6F370_game_sub: if the entity passes func_08865BAC, computes a
  * vector (func_09C74448_game_sub) and tests it (func_09C74D48_game_sub); when
  * that test is not 1, allocates an object (func_09C2E5B0_game_sub), initialises
@@ -35,7 +37,7 @@ typedef struct {
 } List;
 
 extern char *D_09D19760_game_sub;
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern Obj *func_09C2E5B0_game_sub(char *);
 extern void func_09C56ED8_game_sub(Obj *);
 extern s16 func_09C74448_game_sub(Vec *, char *, s32, s32);
@@ -54,7 +56,7 @@ void func_09C6F370_game_sub(char *ent, s32 a, s32 b, f32 scale) {
     Obj *o;
     char *g;
 
-    if ((u8)func_08865BAC(ent) != 0) {
+    if ((u8)func_08865BAC((UnkObj_A *)ent) != 0) {
         if ((u8)func_09C74D48_game_sub(ent, &v, func_09C74448_game_sub(&v, ent, a, b), scale, b) != 1) {
             o = func_09C2E5B0_game_sub(D_09D19760_game_sub);
             if (o != 0) {

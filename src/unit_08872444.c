@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* Optimized for speed: the inner loop is guarded and tested at the bottom.
@@ -32,7 +33,7 @@ extern char *D_08A631A0;
 extern s32 D_09A4F0C4;
 
 extern char *func_088DCEBC(s32, s32);
-extern u8 func_088D6A1C(char *, u8);
+extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern s32 func_088900C4(char *, s32);
 extern u16 func_0887265C(s32, char *);
 
@@ -77,9 +78,9 @@ void func_08872444(char *arg0) {
             chances = D_089A7F64;
         } else {
             obj = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-            if (func_088D6A1C(obj, 0xCE)) {
+            if (func_088D6A1C((UnkObj_A *)obj, 0xCE)) {
                 chances = D_089A7F7C;
-            } else if (func_088D6A1C(obj, 0xCD)) {
+            } else if (func_088D6A1C((UnkObj_A *)obj, 0xCD)) {
                 chances = D_089A7F78;
             } else {
                 chances = D_089A7F74;

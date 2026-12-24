@@ -3,6 +3,8 @@
  * Same shape as func_09D1B8C0_em75 (src/overlays/em75/unit_09D1B8C0.c), with
  * the object allocated by func_09C30208 and a byte argument stored at +0x24.
  */
+#include "unk_objects.h"
+
 /* func_09D1D4D8_em75: if the entity passes func_08865BAC, allocates an
  * object (func_09C30208, with the entity byte at +0x1E8), initialises it
  * (func_09C56ED8), stores the entity and the byte argument and pushes it at
@@ -27,7 +29,7 @@ typedef struct {
 } List;
 
 extern char *D_09D19760;
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern Obj *func_09C30208(char *, u8);
 extern void func_09C56ED8(Obj *);
 
@@ -35,7 +37,7 @@ void func_09D1D4D8_em75(u8 *ent, u8 arg1) {
     Obj *o;
     char *g;
 
-    if ((u8)func_08865BAC(ent) != 0) {
+    if ((u8)func_08865BAC((UnkObj_A *)ent) != 0) {
         o = func_09C30208(D_09D19760, ent[0x1E8]);
         if (o != 0) {
             func_09C56ED8(o);

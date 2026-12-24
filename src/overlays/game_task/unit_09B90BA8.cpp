@@ -1,6 +1,7 @@
 /* unit_09B90BA8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B90BA8_game_task.
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 
 typedef int s32;
@@ -84,7 +85,7 @@ extern s32 D_09C080F0_game_task[];
 extern void func_09B66CF8_game_task(Unk09C18FD0 *, char *);
 extern void func_09B671B8_game_task(Obj *);
 extern s32 func_09B67638_game_task(Obj *, s32);
-extern void func_09B674C0_game_task(Obj *, char *, s32, char *);
+extern void func_09B674C0_game_task(Obj *, UnkObj_A *, s32, char *);
 
 static inline void set_pm(Obj *o, PMF pm) {
     if (pm) {
@@ -101,7 +102,7 @@ static inline char *get_entry(char *base, s32 i) {
 
 extern s32 D_09C08700_game_task;
 extern char D_09C08738_game_task[];
-extern u8 func_088D6A54(char *, u8);
+extern u8 func_088D6A54(UnkObj_A *, u8);
 extern char *func_09B66C68_game_task(Unk09C18FD0 *);
 extern void func_09B672F8_game_task(Obj *);
 
@@ -129,7 +130,7 @@ void func_09B90BA8_game_task(Obj *o) {
         U8(s, 0x49) = 0;
     }
     o->b14 = 0;
-    func_09B674C0_game_task(o, o->w10, 1, D_09C08738_game_task);
+    func_09B674C0_game_task(o, (UnkObj_A *)o->w10, 1, D_09C08738_game_task);
     o->w34 = D_09C08700_game_task;
     o->w38 = 0;
     o->w84 = func_09B66C68_game_task(D_09C18FD0_game_task);
@@ -139,7 +140,7 @@ void func_09B90BA8_game_task(Obj *o) {
         func_09B672F8_game_task(o);
         return;
     }
-    if (func_088D6A54(o->w10, 0x19)) {
+    if (func_088D6A54((UnkObj_A *)o->w10, 0x19)) {
         o->b1E <<= 1;
     }
     func_09B671B8_game_task(o);

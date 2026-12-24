@@ -103,7 +103,7 @@ extern "C" s32 func_09AA6120_game_task(UnkObj_A *self) {
         if (e->unk29A != self->unk29A) {
             continue;
         }
-        if (func_08865CB8(e, 0, 0x67) == 0) {
+        if (func_08865CB8((UnkObj_A *)e, 0, 0x67) == 0) {
             continue;
         }
         if (*(u8 *)((char *)e + 0x5C9) != self->unk1E6) {

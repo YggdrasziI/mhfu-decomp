@@ -16,7 +16,7 @@ s32 func_09A8BA20_game_task(UnkObj_A *p) {
     u8 c;
     u8 d;
 
-    if ((s32)((*(s32 *)((char *)p + 4) & 4) != 0) == 1) {
+    if ((s32)((p->unk4 & 4) != 0) == 1) {
         return 0;
     }
     if ((s32)(p->unk1E6 == D_089CC438->unk28) == 0) {

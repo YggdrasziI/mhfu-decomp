@@ -1,6 +1,7 @@
 /* unit_09B92348: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B92348_game_task.
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 #pragma optimize_for_size off
 
@@ -103,7 +104,7 @@ extern s32 D_09C080F0_game_task[];
 extern void func_09B66CF8_game_task(Unk09C18FD0 *, char *);
 extern void func_09B671B8_game_task(Obj *);
 extern s32 func_09B67638_game_task(Obj *, s32);
-extern void func_09B674C0_game_task(Obj *, char *, s32, char *);
+extern void func_09B674C0_game_task(Obj *, UnkObj_A *, s32, char *);
 
 static inline void set_pm(Obj *o, PMF pm) {
     if (pm) {
@@ -285,7 +286,7 @@ void func_09B92348_game_task(Obj *o) {
         ((C *)o)->v28();
         return;
     }
-    func_09B674C0_game_task(o, o->w10, 1, D_09C08738_game_task);
+    func_09B674C0_game_task(o, (UnkObj_A *)o->w10, 1, D_09C08738_game_task);
     o->b1C = 0;
     s->b39 = 1;
     s->f3C = vec_dist(&o->pos, (Vec *)(o->w10 + 0x200));

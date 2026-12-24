@@ -208,19 +208,19 @@ void func_09ABC588_lobby_task(UnkObj_A *self) {
     f32 ang;
     f32 cur;
 
-    if (*(u8 *)((char *)self + 0x33C) != 0) {
+    if (*(u8 *)&self->pad336[6] != 0) {
         return;
     }
     func_088652DC(self);
     if (self->unk1E8 < 2u) {
         if (self->unk1E8 == 1) {
-            char *model = *(char * *)((char *)self + 0x190);
+            char *model = ((char *)self->unk190);
 
             limit = 10.0f;
             bone = model + 0x1BC0;
             bone += 0x150;
         } else {
-            char *model = *(char * *)((char *)self + 0x190);
+            char *model = ((char *)self->unk190);
 
             limit = 20.0f;
             bone = model + 0x2BF0;
@@ -242,10 +242,10 @@ void func_09ABC588_lobby_task(UnkObj_A *self) {
             } else if (ang > limit) {
                 ang = limit;
             }
-            cur = *(f32 *)((char *)self + 0x4D8);
+            cur = *(f32 *)&self->pad4D4[4];
             cur += 0.2f * (ang - cur);
             rot_y(bone, 3.1415927f * cur / 180.0f);
-            *(f32 *)((char *)self + 0x4D8) = cur;
+            *(f32 *)&self->pad4D4[4] = cur;
         }
     }
     func_088640F8(self->unk80, (char *)self + 0x10, 1.0f, 1.0f, 1.0f);

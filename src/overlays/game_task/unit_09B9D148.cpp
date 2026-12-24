@@ -1,6 +1,8 @@
 /* unit_09B9D148: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B9D148_game_task.
  */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -40,7 +42,7 @@ extern u16 func_088900C4(char *, s32);
 extern void func_09A87C78_game_task(char *, u16 *, s16 *);
 extern s8 func_09A882D0_game_task(char *);
 extern s32 func_09B67638_game_task(V24 *, s32);
-extern void func_09B674C0_game_task(V24 *, char *, s32, char *);
+extern void func_09B674C0_game_task(V24 *, UnkObj_A *, s32, char *);
 extern void func_09B671B8_game_task(V24 *);
 
 static inline f32 abs_vfpu(f32 x) {
@@ -78,7 +80,7 @@ void func_09B9D148_game_task(V24 *arg0) {
     func_09B67638_game_task(arg0, 0x820);
     *(u8 *)(o + 0x3C) = 0;
     *(u16 *)(o + 0x18) = *(u16 *)(e + 0x29A);
-    func_09B674C0_game_task(arg0, e, *(u8 *)(o + 0xD) + 1, D_09C0B688_game_task);
+    func_09B674C0_game_task(arg0, (UnkObj_A *)e, *(u8 *)(o + 0xD) + 1, D_09C0B688_game_task);
     *(s32 *)(o + 0x34) = D_09C0B5D8_game_task[*(u8 *)(o + 0x26)];
     *(s32 *)(o + 0x38) = 0;
     id = 0;

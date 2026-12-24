@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 typedef unsigned char u8;
@@ -25,12 +26,12 @@ extern void func_08813D40(s32);
 extern void func_088AB514(s32, s32, Msg *);
 }
 
-static inline bool is_own(char *obj) {
-    return *(u16 *)(obj + 0x1E6) == D_089CC438->unk28;
+static inline bool is_own(UnkObj_A *obj) {
+    return obj->unk1E6 == D_089CC438->unk28;
 }
 
 extern "C" {
-void func_08872AAC(char *arg0, char *arg1) {
+void func_08872AAC(char *arg0, UnkObj_A *arg1) {
     Msg msg;
 
     D_089CC438->unk418 = 1;

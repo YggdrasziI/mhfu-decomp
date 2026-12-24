@@ -165,9 +165,9 @@ void func_09AB2758_lobby_task(UnkObj_A *o) {
     s32 i = s->unk5 - 1;
     Vec v;
 
-    v.x = *(f32 *)((char *)o + 0x650) - o->unk200;
+    v.x = o->unk650 - o->unk200;
     v.y = 0.0f;
-    v.z = *(f32 *)((char *)o + 0x658) - o->unk208;
+    v.z = o->unk658 - o->unk208;
     v.w = 0.0f;
     vec_normalize(&v);
     *(u16 *)((char *)o + 0x320) = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-v.z, v.x) / 6.2831855f) + 0x4000;

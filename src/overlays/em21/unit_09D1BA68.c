@@ -44,7 +44,7 @@ static inline u8 frame_scaled(UnkObj_A *p, f32 t) {
 }
 
 static inline s32 flag20(UnkObj_A *p) {
-    return (s32)((*(u32 *)((char *)p + 0x638) & 0x20) != 0);
+    return (s32)((p->unk638 & 0x20) != 0);
 }
 
 static inline s32 window(UnkObj_A *p, f32 a, f32 b) {
@@ -66,7 +66,7 @@ static inline void effect22(UnkObj_A *p) {
 }
 
 void func_09D1BA68_em21(UnkObj_A *p) {
-    Sub *s = (Sub *)((char *)p + 0x790);
+    Sub *s = (Sub *)(p->unk790);
 
     if (p->unk324 != s->id) {
         s->id = p->unk324;

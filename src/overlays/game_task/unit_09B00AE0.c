@@ -17,7 +17,7 @@ extern void func_09B049F0_game_task(UnkObj_A *);
 #define KEY(k) func_08864348(p->unk80, 0, k)
 
 void func_09B00AE0_game_task(UnkObj_A *p) {
-    u8 *w = (u8 *)((char *)p + 0x790);
+    u8 *w = (u8 *)(p->unk790);
 
     switch (p->unk1D5) {
     case 0:

@@ -1,6 +1,8 @@
 /* unit_09C85760: 0x09C85760-0x09C85818, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C85760_game_sub.
  */
+#include "unk_objects.h"
+
 /* unit_09C85760: overlay game_sub.ovl (ULES01213)
  *
  * Bounds (hypothesis): one function, func_09C85760_game_sub.
@@ -24,7 +26,7 @@ typedef struct Mtx {
     Vec r[4];
 } __attribute__((aligned(16))) Mtx;
 
-extern Mtx *func_08865F68(void *, s32);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 
 static inline void vec_xform(Vec *src, Mtx *m, Vec *dst) {
     asm {
@@ -56,12 +58,12 @@ void func_09C85760_game_sub(char *o) {
     a = *(void **)(o + 0xC);
     k = *(u8 *)((char *)a + 0x1E8);
     if (k == 0x35 || k == 0x59) {
-        m = func_08865F68(a, 1);
+        m = func_08865F68((UnkObj_A *)a, 1);
         v.y = 180.0f;
         v.x = 0.0f;
         v.z = 330.0f;
     } else {
-        m = func_08865F68(a, 0x25);
+        m = func_08865F68((UnkObj_A *)a, 0x25);
         v.y = -60.0f;
         v.x = 0.0f;
         v.z = 140.0f;

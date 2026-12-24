@@ -65,7 +65,7 @@ u8 func_09A6DF60_game_task(char *self) {
         default:
             continue;
         }
-        func_08865F24(e, &v, 2);
+        func_08865F24((UnkObj_A *)e, &v, 2);
         dist3(&v, (Vec *)(self + 0x200), &d);
         if (d <= 750.0f * e->unk220) {
             return 1;

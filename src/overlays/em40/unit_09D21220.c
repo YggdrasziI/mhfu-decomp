@@ -16,8 +16,8 @@ void func_09D21220_em40(UnkObj_A *o) {
     switch (o->unk1D5) {
     case 0:
         o->unk1D5 += 1;
-        *(u8 *)((char *)o + 0x768) = 0;
-        *(s32 *)((char *)o + 0x464) = o->unk322;
+        o->unk768 = 0;
+        *(s32 *)&o->pad462[2] = o->unk322;
     case 1:
         if (func_09AD95B8(o, 0xE38, 3, 6, 5) != 0) {
             o->unk1D5 += 1;

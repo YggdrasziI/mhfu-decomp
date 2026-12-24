@@ -2,6 +2,8 @@
  *
  * Bounds (hypothesis): one function, func_09C6F068_game_sub.
  */
+#include "unk_objects.h"
+
 /* func_09C6F068_game_sub: if the entity passes func_08865BAC, builds a vector
  * (func_09C729F0_game_sub), tests it (func_09C74D48_game_sub), and if the test
  * fails allocates an object (func_09C2E5B0_game_sub), initialises it, copies
@@ -36,8 +38,8 @@ typedef struct {
 } List;
 
 extern char *D_09D19760_game_sub;
-extern u8 func_08865BAC(void *);
-extern s16 func_09C729F0_game_sub(Vec *, char *, s32, s32, s32, s32);
+extern u8 func_08865BAC(UnkObj_A *);
+extern s16 func_09C729F0_game_sub(Vec *, UnkObj_A *, s32, s32, s32, s32);
 extern s32 func_09C74D48_game_sub(char *, Vec *, f32, s16, s32);
 extern Obj *func_09C2E5B0_game_sub(char *);
 extern void func_09C56ED8_game_sub(Obj *);
@@ -56,8 +58,8 @@ void func_09C6F068_game_sub(char *ent, s32 a, s32 b, f32 f, s32 c, s32 d) {
     Obj *o;
     char *g;
 
-    if ((u8)func_08865BAC(ent) != 0) {
-        r = func_09C729F0_game_sub(&v, ent, a, b, d, c);
+    if ((u8)func_08865BAC((UnkObj_A *)ent) != 0) {
+        r = func_09C729F0_game_sub(&v, (UnkObj_A *)ent, a, b, d, c);
         if (*(u8 *)(ent + 0x1E9) == 1 && ((u8)b == 4 || (u8)b == 16)) {
             if ((u8)func_09C74D48_game_sub(ent, &v, f, r, b) == 1) {
                 return;

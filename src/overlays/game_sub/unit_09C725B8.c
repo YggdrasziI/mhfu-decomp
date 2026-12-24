@@ -1,6 +1,7 @@
 /* unit_09C725B8: 0x09C725B8-0x09C72700, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C725B8_game_sub.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_09C725B8_game_sub: returns the halfword of D_09CEB0F8_game_sub
@@ -36,7 +37,7 @@ static inline void vec_copy(Vec *dst, Vec *src) {
     }
 }
 
-s16 func_09C725B8_game_sub(s32 obj, Vec *pos, s32 idx, s32 flags) {
+s16 func_09C725B8_game_sub(UnkObj_A *obj, Vec *pos, s32 idx, s32 flags) {
     f32 h;
     Vec save;
     s16 *p;
@@ -47,7 +48,7 @@ s16 func_09C725B8_game_sub(s32 obj, Vec *pos, s32 idx, s32 flags) {
         return 0;
     }
     if (obj != 0) {
-        pos->y = *(f32 *)(obj + 0x2CC);
+        pos->y = obj->unk2CC;
     }
     if (func_09C397D8_game_sub(D_09D1A060_game_sub, &h, pos) != 0 && h >= pos->y - 18.0f) {
         pos->y = 5.0f + h;

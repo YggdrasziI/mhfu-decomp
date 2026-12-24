@@ -1,13 +1,15 @@
 /* unit_09D1A600: module em58 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1A600_em58.
  */
+#include "unk_objects.h"
+
 /* em58 overlay, 0x09D1A600-0x09D1A644. */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-extern void func_09AC8690(char *arg0, s32 arg1, s32 arg2, u8 arg3);
+extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
 
 void func_09D1A600_em58(char *p, s32 a1, u8 a2) {
     char *q = p + 0x790;
@@ -21,5 +23,5 @@ void func_09D1A600_em58(char *p, s32 a1, u8 a2) {
         q[0x44] = 2;
         break;
     }
-    func_09AC8690(p, 0, a1, a2);
+    func_09AC8690((UnkObj_A *)p, 0, a1, a2);
 }

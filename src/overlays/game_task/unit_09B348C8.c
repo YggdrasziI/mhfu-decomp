@@ -20,8 +20,8 @@ void func_09B348C8_game_task(UnkObj_A *obj) {
         break;
     case 1:
         if ((u8) ((obj->unkBC & 1) != 0) == 0) {
-            *(u8 *)((char *)obj + 0x3D0) = 0;
-            *(u16 *)((char *)obj + 0x3D2) = 0;
+            obj->unk3D0 = 0;
+            obj->unk3D2 = 0;
             func_09B31A10_game_task(obj, 0, 0);
         }
         break;

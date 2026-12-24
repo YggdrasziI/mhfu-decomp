@@ -1,6 +1,7 @@
 /* unit_09C8A430: 0x09C8A430-0x09C8A56C, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C8A430_game_sub.
  */
+#include "unk_objects.h"
 
 /* func_09C8A430_game_sub: if the owner passes func_08865BAC and the
  * func_09C8FD00/func_09C91320 test fails, allocates a node with
@@ -33,7 +34,7 @@ typedef struct Node {
 } Node;
 
 extern char *D_09D19760_game_sub;
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern Node *func_09C2EE50_game_sub(char *);
 extern void func_09C56ED8_game_sub(Node *);
 extern s16 func_09C8FD00_game_sub(Vec *, void *, s32, s32, s32);
@@ -52,7 +53,7 @@ void func_09C8A430_game_sub(void *owner, s32 a, s32 b, f32 f) {
     char *p;
 
     if (owner == 0) return;
-    if ((u8)func_08865BAC(owner) == 0) return;
+    if ((u8)func_08865BAC((UnkObj_A *)owner) == 0) return;
     if ((u8)func_09C91320_game_sub(&v, func_09C8FD00_game_sub(&v, owner, a, b, 0), f) != 0) return;
     n = func_09C2EE50_game_sub(D_09D19760_game_sub);
     if (n == 0) return;

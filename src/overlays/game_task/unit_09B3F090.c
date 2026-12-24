@@ -23,16 +23,16 @@ void func_09B3F090_game_task(UnkObj_A *self) {
     case 0:
         func_09AD8638_game_task(self);
         self->unk1D5 += 1;
-        *(u8 *)((char *)self + 0x5F7) = 0;
+        self->pad5F6[1] = 0;
         self->unk280 = 0;
         func_09AC5228_game_task(self, 1, 0, 0);
-        *(s32 *)((char *)self + 0x638) &= ~0x8000;
+        self->unk638 &= ~0x8000;
         self->unk4B5 = 0;
         break;
     case 1:
         if (func_0884FB38(D_089CC438, 0x14A) == 1) {
             self->unk1D5 += 1;
-            *(s32 *)((char *)self + 0x638) |= 0x8000;
+            self->unk638 |= 0x8000;
             func_09B31A10_game_task(self, 0, 0);
         }
         break;

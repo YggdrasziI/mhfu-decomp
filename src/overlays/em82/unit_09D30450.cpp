@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09D30450_em82.
  * Close to func_09D2F050_em40 (src/overlays/em40/unit_09D2F050.cpp) without the virtual call.
  */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
@@ -34,7 +36,7 @@ extern F2 D_09D37C00_em82;
 extern f32 D_09D37C08_em82;
 extern s32 __ptmf_test(f32 *);
 extern void func_09B67638(V24 *, s32);
-extern void func_09B674C0(V24 *, char *, s32, char *);
+extern void func_09B674C0(V24 *, UnkObj_A *, s32, char *);
 extern void func_09B671B8(V24 *);
 
 static inline char *get_entry(char *base, s32 i) {
@@ -75,7 +77,7 @@ void func_09D30450_em82(V24 *arg0) {
 
     e = get_entry(D_09C121B0, *(u8 *)(o + 0x15));
     func_09B67638(arg0, 0x20);
-    func_09B674C0(arg0, e, *(u8 *)(o + 0xD), D_09D37BF8_em82);
+    func_09B674C0(arg0, (UnkObj_A *)e, *(u8 *)(o + 0xD), D_09D37BF8_em82);
     *(s32 *)(o + 0x34) = D_09D37798_em82[*(u8 *)(o + 0x26)];
     *(s32 *)(o + 0x38) = 0;
     *(u16 *)(o + 0x18) = *(u16 *)(e + 0x29A);

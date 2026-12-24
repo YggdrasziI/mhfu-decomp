@@ -4,6 +4,7 @@
  * member-pointer constants {0, 0x28, 0} at 0x09BFEF78-0x09BFF038 (16 bytes
  * apart). C++ for the pointers to member; class names are placeholders.
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 #pragma exceptions off
@@ -125,13 +126,13 @@ extern s32 D_09BFE370_game_task[];
 extern s32 D_09BFED48_game_task[];
 
 extern char *func_088DCEBC(s32, s32);
-extern Mtx *func_08865F68(char *, s16);
+extern Mtx *func_08865F68(UnkObj_A *, s16);
 extern void func_09C752D0(Vec *, s32, f32);
 extern void func_09C75958(Vec *, u8, f32);
 extern void func_09C6BA08(Obj *, s32, s32);
 extern f32 func_09C3FB70(char *, Vec *, s32);
 extern void func_09B64200_game_task(Unk09C18FD0 *, char *, Vec *, s32, u16);
-extern void func_09B674C0_game_task(Obj *, char *, s32, char *);
+extern void func_09B674C0_game_task(Obj *, UnkObj_A *, s32, char *);
 extern void func_09B67B98_game_task(Obj *);
 extern void func_09B67BB8_game_task(Obj *);
 extern void func_09B703C8_game_task(Obj *);
@@ -440,7 +441,7 @@ extern "C" void func_09B70CA8_game_task(Obj *o) {
                     return;
                 }
             }
-            m = func_08865F68(o->w68, o->hC4);
+            m = func_08865F68((UnkObj_A *)o->w68, o->hC4);
             tr.x = m->r[3].x;
             tr.y = m->r[3].y;
             tr.z = m->r[3].z;
@@ -490,7 +491,7 @@ extern "C" void func_09B70CA8_game_task(Obj *o) {
                     return;
                 }
             }
-            m = func_08865F68(o->w68, o->hC4);
+            m = func_08865F68((UnkObj_A *)o->w68, o->hC4);
             tr.x = m->r[3].x;
             tr.y = m->r[3].y;
             tr.z = m->r[3].z;
@@ -503,7 +504,7 @@ extern "C" void func_09B70CA8_game_task(Obj *o) {
         case 8:
             if (s->b3 != 0) {
                 if (--s->b3 == 0 && s->b1 != 0xFF) {
-                    func_09B674C0_game_task(o, o->w10, o->b0D + 1, D_09BFE6D8_game_task);
+                    func_09B674C0_game_task(o, (UnkObj_A *)o->w10, o->b0D + 1, D_09BFE6D8_game_task);
                     func_09B703C8_game_task(o);
                     o->w34 = D_09BFE370_game_task[0];
                     o->w38 = 0;
@@ -543,7 +544,7 @@ extern "C" void func_09B70CA8_game_task(Obj *o) {
                     p.z = 0.5f * (o->w70->a[2] + o->w70->b[2]);
                     break;
                 }
-                m = func_08865F68(o->w68, o->w70->h0);
+                m = func_08865F68((UnkObj_A *)o->w68, o->w70->h0);
                 vec_xform(&p, m, &p);
                 tr6.x = m->r[3].x;
                 tr6.y = m->r[3].y;
@@ -578,7 +579,7 @@ extern "C" void func_09B70CA8_game_task(Obj *o) {
             case 1:
                 if (s->b3 != 0) {
                     if (--s->b3 == 0 && s->b1 != 0xFF) {
-                        func_09B674C0_game_task(o, o->w10, o->b0D + 1, D_09BFE6D8_game_task);
+                        func_09B674C0_game_task(o, (UnkObj_A *)o->w10, o->b0D + 1, D_09BFE6D8_game_task);
                         func_09B703C8_game_task(o);
                         o->w34 = D_09BFE370_game_task[0];
                         o->w38 = 0;
@@ -636,7 +637,7 @@ extern "C" void func_09B70CA8_game_task(Obj *o) {
         if (o->hC2 > 2 && (o->hC2 & 3) == 0) {
             s->b3++;
             if (s->b3 <= d->b23) {
-                func_09B674C0_game_task(o, o->w10, o->b0D + 1, D_09BFE6D8_game_task);
+                func_09B674C0_game_task(o, (UnkObj_A *)o->w10, o->b0D + 1, D_09BFE6D8_game_task);
                 func_09B703C8_game_task(o);
                 o->w34 = D_09BFE370_game_task[s->b3];
                 o->w38 = 0;

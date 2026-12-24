@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09D3D158_em75.
  * Same code as func_09D2EB80_em01 (src/overlays/em01/unit_09D2EB80.c) with other symbols.
  */
+#include "unk_objects.h"
+
 /* func_09D3D158_em75 (em01.ovl, ULES01213) */
 typedef int s32;
 typedef signed char s8;
@@ -13,7 +15,7 @@ typedef struct Key {
 } Key;
 
 extern Key *D_09D582D0_em75[];
-extern void func_09AC8CF8(char *o, char *ang);
+extern void func_09AC8CF8(UnkObj_A *o, char *ang);
 
 void func_09D3D158_em75(char *p, s32 idx) {
     Key *k;
@@ -51,5 +53,5 @@ void func_09D3D158_em75(char *p, s32 idx) {
     *(s32 *)(s + 0x40) = 0;
     *(s32 *)(s + 0x44) = *(s32 *)(p + 0x1F4);
     *(s32 *)(s + 0x48) = 0;
-    func_09AC8CF8(p, s + 0x40);
+    func_09AC8CF8((UnkObj_A *)p, s + 0x40);
 }

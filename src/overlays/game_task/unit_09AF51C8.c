@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AF51C8_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AF51C8_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
@@ -12,10 +13,10 @@ typedef float f32;
 
 typedef struct Vec Vec;
 
-extern void func_09AC5228_game_task(char *, s32, s32, s32);
-extern u16 func_09AC8AF0_game_task(char *, Vec *, Vec *);
-extern void func_09AF4288_game_task(char *);
-extern void func_09AF4090_game_task(char *);
+extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
+extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
+extern void func_09AF4288_game_task(UnkObj_A *);
+extern void func_09AF4090_game_task(UnkObj_A *);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     asm {
@@ -41,15 +42,15 @@ void func_09AF51C8_game_task(char *p) {
         *(u8 *)(p + 0x1D5) += 1;
         *(s32 *)(p + 0x414) = 300;
         *(u16 *)(s + 0x44) = 0x8A;
-        func_09AC5228_game_task(p, 0xC, 0, 0);
+        func_09AC5228_game_task((UnkObj_A *)p, 0xC, 0, 0);
         break;
     case 1:
         dist3((Vec *)(p + 0x5D0), (Vec *)(p + 0x200), &d);
         if (d < 100.0f || --*(s32 *)(p + 0x414) <= 0) {
-            func_09AF4288_game_task(p);
+            func_09AF4288_game_task((UnkObj_A *)p);
             break;
         }
-        *(s32 *)(p + 0x464) = func_09AC8AF0_game_task(p, (Vec *)(p + 0x200), (Vec *)(p + 0x5D0));
+        *(s32 *)(p + 0x464) = func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)(p + 0x200), (Vec *)(p + 0x5D0));
         *(s32 *)(p + 0x464) = *(u16 *)(p + 0x464);
         diff = (u16)(*(s32 *)(p + 0x464) - *(s32 *)(p + 0x1F4));
         step = 0x800;
@@ -66,7 +67,7 @@ void func_09AF51C8_game_task(char *p) {
         } else {
             *(s32 *)(p + 0x1F4) += step;
         }
-        func_09AF4090_game_task(p);
+        func_09AF4090_game_task((UnkObj_A *)p);
         break;
     }
 }

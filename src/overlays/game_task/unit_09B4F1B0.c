@@ -5,7 +5,7 @@
  * vector from a table, clamps and damps the vector at 0x240 until it
  * settles (names are hypotheses). Built for speed (constants as lui/ori).
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -21,11 +21,11 @@ typedef struct Vec4 {
 extern Vec4 D_09BF5520_game_task[];
 extern f32 D_09BF54D0_game_task[];
 
-extern void func_08865E40(char *);
-extern void func_09B4E4C8_game_task(char *o, u8 k);
-extern void func_09B4E3C8_game_task(char *o, f32 *lim);
-extern void func_09B4E768_game_task(char *o);
-extern s16 func_09B4E2F0_game_task(char *o);
+extern void func_08865E40(UnkObj_A *);
+extern void func_09B4E4C8_game_task(UnkObj_A *o, u8 k);
+extern void func_09B4E3C8_game_task(UnkObj_A *o, f32 *lim);
+extern void func_09B4E768_game_task(UnkObj_A *o);
+extern s16 func_09B4E2F0_game_task(UnkObj_A *o);
 
 static inline f32 vfabs(f32 x) {
     f32 r;
@@ -55,7 +55,7 @@ void func_09B4F1B0_game_task(char *o) {
     case 0:
         o[0x280] = 2;
         (*(u8 *)(o + 0x1D5))++;
-        func_08865E40(o);
+        func_08865E40((UnkObj_A *)o);
         o[0x1D6] = *(u16 *)(o + 0x322) & 3;
         *(s32 *)(o + 0x414) = 5;
         break;
@@ -69,8 +69,8 @@ void func_09B4F1B0_game_task(char *o) {
         }
         break;
     case 2:
-        func_09B4E4C8_game_task(o, 0);
-        func_09B4E3C8_game_task(o, D_09BF54D0_game_task);
+        func_09B4E4C8_game_task((UnkObj_A *)o, 0);
+        func_09B4E3C8_game_task((UnkObj_A *)o, D_09BF54D0_game_task);
         t = *(s32 *)(o + 0x414) - 1;
         *(s32 *)(o + 0x414) = t;
         if (t > 0) {
@@ -86,10 +86,10 @@ void func_09B4F1B0_game_task(char *o) {
             (*(u8 *)(o + 0x1D5))++;
             *(f32 *)(o + 0x248) = 0.0f;
             *(f32 *)(o + 0x240) = 0.0f;
-            func_09B4E768_game_task(o);
+            func_09B4E768_game_task((UnkObj_A *)o);
             return;
         }
         break;
     }
-    func_09B4E2F0_game_task(o);
+    func_09B4E2F0_game_task((UnkObj_A *)o);
 }

@@ -1,3 +1,4 @@
+#include "unk_objects.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -111,8 +112,8 @@ extern f32 func_088526B4(Unk089CC438 *);
 extern f32 func_088526F8(Unk089CC438 *);
 extern u32 func_088900C4(char *, s32);
 extern s8 func_088DE060(char *, u8);
-extern Mtx *func_08865F68(char *, s32);
-extern void func_08865F24(char *, Vec *, s16);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern s32 func_08897BD8(Vec *, Vec *, Vec *);
 extern void func_08852618(Unk089CC438 *arg0, f32 t, char *k, f32 *out);
 extern void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
@@ -122,11 +123,11 @@ extern char *func_08859B44(void *, s32, s32);
 extern void memset(void *, s32, s32);
 extern char *func_09B67158(s32, char *);
 extern char **func_09D4F970_em75(char **);
-extern void func_09D4FA60_em75(Obj *, char *, s32, s32, s32, s32, s32);
+extern void func_09D4FA60_em75(Obj *, UnkObj_A *, s32, s32, s32, s32, s32);
 extern f32 func_088575C0(Unk089CC438 *, Vec *, Vec *);
 extern void func_08884C9C(char *, f32);
-extern s32 func_08866284(char *);
-extern void func_09ACB3E0(char *, s32, s32, s32, s32, Vec *, s32);
+extern s32 func_08866284(UnkObj_A *);
+extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 
 static inline char *get_entry(char *base, s32 i) {
     if (i < 0 || i >= 20) {
@@ -237,9 +238,9 @@ void func_09D50CD8_em75(Obj *o) {
     o->node->flags &= ~4;
     vec_copy(&D_09D62380_em75, &dir);
     vec_rot_x(&dir, -0.08726647f);
-    m = func_08865F68(e, 0x1F);
+    m = func_08865F68((UnkObj_A *)e, 0x1F);
     mtx_apply(m, &dir);
-    func_08865F24(e, &o->from, 0x1F);
+    func_08865F24((UnkObj_A *)e, &o->from, 0x1F);
     func_08897BD8(&o->from, &o->from, &dir);
     if ((f32)o->timer < 10.0f) {
         len = 9000.0f * ((f32)o->timer / 10.0f);
@@ -248,7 +249,7 @@ void func_09D50CD8_em75(Obj *o) {
     }
     vec_set(&far, 0.0f, 0.0f, len, 0.0f);
     vec_rot_x(&far, -0.08726647f);
-    m = func_08865F68(e, 0x1F);
+    m = func_08865F68((UnkObj_A *)e, 0x1F);
     mtx_apply(m, &far);
     func_08897BD8(&o->pos, &o->from, &far);
     func_08852618(D_089CC438, o->timer, D_09D623D8_em75, &sub->alpha);
@@ -284,13 +285,13 @@ void func_09D50CD8_em75(Obj *o) {
                 mem = func_08859B44(&D_09C18FD0->unk5000, 0x150, 0x10);
                 n = (Obj *)(mem != 0 ? make(mem) : 0);
                 if (n != 0) {
-                    func_09D4FA60_em75(n, e, 2, sub->side, 0, 0, 0);
+                    func_09D4FA60_em75(n, (UnkObj_A *)e, 2, sub->side, 0, 0, 0);
                     *(u8 *)&n->sub = o->count;
                     vec_copy(&hit, (Vec *)((char *)n + 0x110));
                     func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, &far, &o->pos));
                     type = o->type;
-                    snd = func_08866284(e);
-                    func_09ACB3E0(e, D_09D62528_em75[o->count], D_089AA1C8[*(u8 *)(e + 0x1E8)], snd, type, &hit, 0x11);
+                    snd = func_08866284((UnkObj_A *)e);
+                    func_09ACB3E0((UnkObj_A *)e, D_09D62528_em75[o->count], D_089AA1C8[*(u8 *)(e + 0x1E8)], snd, type, &hit, 0x11);
                 }
             }
             o->count++;

@@ -2,21 +2,23 @@
  * Bounds (hypothesis): one function, func_09D22358_em82.
  * Same code as func_09D22140_em20 (src/overlays/em20/unit_09D22140.c) with other symbols.
  */
+#include "unk_objects.h"
+
 /* func_09D22358_em82 (em20.ovl, ULES01213) */
 typedef unsigned char u8;
 typedef short s16;
 
-extern void func_08865E40(char *);
+extern void func_08865E40(UnkObj_A *);
 
-void func_09D22358_em82(char *p, u8 mode) {
+void func_09D22358_em82(UnkObj_A *p, u8 mode) {
     char *q;
 
-    p[0x7E8] = 0;
-    p[0x7E9] = 0;
-    p[0x7EA] = 0;
-    p[0x7EB] = mode;
-    q = p + 0x790;
-    switch ((u8)p[0x7EB]) {
+    ((char *)p)[0x7E8] = 0;
+    ((char *)p)[0x7E9] = 0;
+    ((char *)p)[0x7EA] = 0;
+    ((char *)p)[0x7EB] = mode;
+    q = p->unk790;
+    switch ((u8)((char *)p)[0x7EB]) {
     case 2:
         q[0x59] = 1;
         *(s16 *)(q + 0x5C) = 0x26;

@@ -34,12 +34,12 @@ void func_09B39250_game_task(UnkObj_A *p) {
     case 1:
         if (func_08864348(40.0f, p->unk80, 0)) {
             func_09B653C8_game_task(D_09C18FD0_game_task, p, 0x20);
-            *(u8 *)((char *)p + 0x481) = 1;
+            p->unk481 = 1;
         }
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             (p->unk1D5)++;
             func_09AC5228_game_task(p, 0x52, 0, 0);
-            *(u8 *)((char *)p + 0x481) = 0;
+            p->unk481 = 0;
         }
         break;
     case 2:

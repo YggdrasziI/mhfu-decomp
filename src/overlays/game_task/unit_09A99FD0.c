@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A99FD0_game_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 typedef short s16;
@@ -17,12 +18,12 @@ typedef struct Pair {
 extern Unk089CC438 *D_089CC438;
 extern Pair *func_08856884(Unk089CC438 *, s32);
 
-u16 func_09A99FD0_game_task(char *p)
+u16 func_09A99FD0_game_task(UnkObj_A *p)
 {
     u16 ret;
     s16 i;
 
-    if ((s32)(*(u16 *)(p + 0x1E6) == D_089CC438->unk28) == 0) {
+    if ((s32)(p->unk1E6 == D_089CC438->unk28) == 0) {
         return 0xFFFF;
     }
     ret = 0xFFFF;

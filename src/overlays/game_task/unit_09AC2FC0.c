@@ -2,11 +2,12 @@
  *
  * Bounds (hypothesis): one function, func_09AC2FC0_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AC2FC0_game_task (game_task.ovl, ULES01213) */
-extern void func_09ABAEF0_game_task(char *self);
+extern void func_09ABAEF0_game_task(UnkObj_A *self);
 
 char *func_09AC2FC0_game_task(char *self, char *arg) {
-    func_09ABAEF0_game_task(self);
+    func_09ABAEF0_game_task((UnkObj_A *)self);
     return arg;
 }

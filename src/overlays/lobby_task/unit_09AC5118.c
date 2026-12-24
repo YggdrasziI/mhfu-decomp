@@ -1,6 +1,7 @@
 /* unit_09AC5118: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AC5118_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_09AC5118_lobby_task: scripted walk of a character, by step (+0x1D5).
@@ -37,12 +38,12 @@ extern char D_09B08790_lobby_task[];
 extern u8 func_08864348(f32, char *, s32);
 extern u8 func_08864408(char *, s32, f32);
 extern void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
-extern void func_08865F24(char *, Vec *, s16);
-extern s32 func_08866284(char *);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
+extern s32 func_08866284(UnkObj_A *);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 extern u32 func_088900C4(char *, s32);
-extern void func_09ABD108_lobby_task(char *, s32, s32, s32, s32);
+extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
 extern void func_09ABD368_lobby_task(char *, s32);
 extern void func_09C670A8(Vec *, s32, s32, f32, Vec *);
 extern void func_09C67348(Vec *, u8, u8, Vec *);
@@ -342,7 +343,7 @@ void func_09AC5118_lobby_task(char *p) {
     case 0:
         U8(0x4EF) = U8(0x299);
         U8(0x4EE) = 0;
-        func_09ABD108_lobby_task(p, 0x401, 4, 0, 0);
+        func_09ABD108_lobby_task((UnkObj_A *)p, 0x401, 4, 0, 0);
         F32(0x200) = 10792.0f;
         F32(0x204) = -8.0f;
         F32(0x208) = 10266.0f;
@@ -354,7 +355,7 @@ void func_09AC5118_lobby_task(char *p) {
     case 1:
         if (!PLAYING) {
             set_mode(D_09CFBBF0, 2);
-            func_09ABD108_lobby_task(p, 0x43D, 4, 0, 0);
+            func_09ABD108_lobby_task((UnkObj_A *)p, 0x43D, 4, 0, 0);
             S16(0x502) = 0x71C;
             S16(0x504) = 10;
             STEP++;
@@ -371,7 +372,7 @@ void func_09AC5118_lobby_task(char *p) {
         break;
     case 3:
         set_goal(GOAL, 10655.0f, 24.0f, 10431.0f);
-        func_09ABD108_lobby_task(p, 0x3F3, 0, 0, 0);
+        func_09ABD108_lobby_task((UnkObj_A *)p, 0x3F3, 0, 0, 0);
         STEP++;
     case 4:
         turn(p);
@@ -394,7 +395,7 @@ void func_09AC5118_lobby_task(char *p) {
         set_goal((Vec *)(p + 0x4A0), 10578.0f, 3.0f, 10394.0f);
         S16(0x502) = -0x514;
         S16(0x504) = 7;
-        func_09ABD108_lobby_task(p, 0x402, 4, 0, 0);
+        func_09ABD108_lobby_task((UnkObj_A *)p, 0x402, 4, 0, 0);
         STEP++;
     case 6:
         if (--S16(0x504) <= 0) {
@@ -430,7 +431,7 @@ void func_09AC5118_lobby_task(char *p) {
         break;
     case 8:
         set_goal(GOAL, 10314.0f, 3.0f, 10851.0f);
-        func_09ABD108_lobby_task(p, 0x403, 0, 0, 0);
+        func_09ABD108_lobby_task((UnkObj_A *)p, 0x403, 0, 0, 0);
         U8(0x1D7) = 0;
         STEP++;
     case 9:
@@ -460,7 +461,7 @@ void func_09AC5118_lobby_task(char *p) {
                 TIMER = 0;
                 switch (KIND) {
                 case 1:
-                    func_09ABD108_lobby_task(p, 0x404, 4, 0, 0);
+                    func_09ABD108_lobby_task((UnkObj_A *)p, 0x404, 4, 0, 0);
                     STEP = 0x14;
                     break;
                 case 2:
@@ -470,8 +471,8 @@ void func_09AC5118_lobby_task(char *p) {
                     EFFECT(2, 6.0f);
                     EFFECT(4, 7.0f);
                     func_09C899B8(p, 10, 2);
-                    func_08883988(D_08A62D8C, 7, 0x74, 0, func_08866284(p), 1, 0, 0, 0);
-                    func_08883B54(D_08A62D8C, 7, 0x28, 0, func_08866284(p), 0, POS, 2, 0, 0, 0);
+                    func_08883988(D_08A62D8C, 7, 0x74, 0, func_08866284((UnkObj_A *)p), 1, 0, 0, 0);
+                    func_08883B54(D_08A62D8C, 7, 0x28, 0, func_08866284((UnkObj_A *)p), 0, POS, 2, 0, 0, 0);
                     S16(0x500) = 0;
                     break;
                 }
@@ -559,7 +560,7 @@ void func_09AC5118_lobby_task(char *p) {
                 EFFECT(4, 2.25f);
             }
             if ((u8)AT(544.0f) == 1) {
-                func_08865F24(p, &pos, 6);
+                func_08865F24((UnkObj_A *)p, &pos, 6);
                 pos.y = -25.0f;
                 vec_set(&scl, 0.4f, 1.0f, 0.4f, 0.0f);
                 func_09C67348(&pos, 2, 0, &scl);

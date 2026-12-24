@@ -1,18 +1,19 @@
 /* func_09D2C040_em20 (em20.ovl, ULES01213) */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-extern void func_09B63E40(Unk09C18FD0 *, char *, s32, s32, s32, s32, s32, s32);
-extern void func_09B63D30(Unk09C18FD0 *, char *, s32, s32, s32, s32, s32);
+extern void func_09B63E40(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, s32, s32, s32);
+extern void func_09B63D30(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, s32, s32);
 
 extern Unk09C18FD0 *D_09C18FD0;
 
-void func_09D2C040_em20(char *p, u16 type, s32 a2, s32 a3, s32 a4) {
+void func_09D2C040_em20(UnkObj_A *p, u16 type, s32 a2, s32 a3, s32 a4) {
     s32 kind;
-    u8 state = *(u8 *)(p + 0x1E8);
+    u8 state = p->unk1E8;
 
     if (state == 6 || state == 0x26) {
         switch (type) {

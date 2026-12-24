@@ -2,13 +2,14 @@
  *
  * Bounds (hypothesis): one function, func_09B3FF60_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B3FF60_game_task: dispatches on the byte at +0x299 (0, 1, 2, 0x10)
  * to one of four state handlers, passing the object through. */
 
 typedef unsigned char u8;
 
-extern void func_09B3F750_game_task(char *o);
+extern void func_09B3F750_game_task(UnkObj_A *o);
 extern void func_09B3F8F0_game_task(char *o);
 extern void func_09B3FAE8_game_task(char *o);
 extern void func_09B3FD20_game_task(char *o);
@@ -16,7 +17,7 @@ extern void func_09B3FD20_game_task(char *o);
 void func_09B3FF60_game_task(char *o) {
     switch (*(u8 *)(o + 0x299)) {
     case 0:
-        func_09B3F750_game_task(o);
+        func_09B3F750_game_task((UnkObj_A *)o);
         break;
     case 1:
         func_09B3F8F0_game_task(o);

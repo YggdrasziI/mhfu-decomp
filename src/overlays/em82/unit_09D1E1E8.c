@@ -21,7 +21,7 @@ void func_09D1E1E8_em82(UnkObj_A *p) {
     switch (st) {
     case 0:
         p->unk1D5 = st + 1;
-        *(u8 *)((char *)p + 0x3CF) = 0;
+        p->unk3CF = 0;
         func_09AC7378(p, 0);
         func_09AC73B0(p, 0);
         break;

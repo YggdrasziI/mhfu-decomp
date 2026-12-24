@@ -1,6 +1,7 @@
 /* unit_09B6B528: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B6B528_game_task.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -99,19 +100,19 @@ extern "C" {
 extern s32 D_09BFDD88_game_task[];
 extern s8 D_09BFDEF0_game_task[];
 extern char D_09BFDEE8_game_task[];
-extern u8 func_088D6A1C(char *, u8);
+extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern s32 func_09B67638_game_task(Obj *, s32);
-extern void func_09B674C0_game_task(Obj *, char *, s32, char *);
+extern void func_09B674C0_game_task(Obj *, UnkObj_A *, s32, char *);
 
 void func_09B6B528_game_task(Obj *o) {
     char *owner = o->owner;
 
     func_09B67638_game_task(o, 0);
-    func_09B674C0_game_task(o, o->owner, D_09BFDEF0_game_task[o->kind], D_09BFDEE8_game_task);
+    func_09B674C0_game_task(o, (UnkObj_A *)o->owner, D_09BFDEF0_game_task[o->kind], D_09BFDEE8_game_task);
     o->w34 = D_09BFDD88_game_task[o->b26];
     o->w38 = 0;
     o->b14 = 0;
-    if (func_088D6A1C(owner, 0x45) == 1) {
+    if (func_088D6A1C((UnkObj_A *)owner, 0x45) == 1) {
         o->b8A = 1;
     } else {
         o->b8A = 0;

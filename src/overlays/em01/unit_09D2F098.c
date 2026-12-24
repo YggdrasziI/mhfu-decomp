@@ -109,7 +109,7 @@ void func_09D2F098_em01(UnkObj_A *p, s32 a1, s32 a2, u8 a3) {
             func_09ACC728(p);
             break;
         case 0xC:
-            *(u8 *)((char *)p + 0x5F0) = 0x32;
+            p->pad5F0[0] = 0x32;
             func_09AD0918(p);
             break;
         case 0xE:

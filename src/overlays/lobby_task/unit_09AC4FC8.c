@@ -19,14 +19,14 @@ void func_09AC4FC8_lobby_task(UnkObj_A *obj) {
     func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     if (*(s32 *)(D_09CFBBF0 + 8) == 2) {
         obj->unk230 = 0;
-        *(s32 *)((char *)obj + 4) |= 4;
+        obj->unk4 |= 4;
         *(s32 *)(D_09CFBBF0 + 8) = 3;
         obj->unk1D5 = 2;
     }
     switch (obj->unk1D5) {
     case 0:
-        *(u8 *)((char *)obj + 0x4EF) = obj->unk299;
-        *(u8 *)((char *)obj + 0x4EE) = 0;
+        obj->unk4EF = obj->unk299;
+        obj->unk4EE = 0;
         func_09ABD108_lobby_task(obj, 0x444, 4, 0, 0);
         obj->unk200 = 15310.0f;
         obj->unk204 = -18.0f;
@@ -44,7 +44,7 @@ void func_09AC4FC8_lobby_task(UnkObj_A *obj) {
         break;
     case 2:
         obj->unk230 = 0;
-        *(s32 *)((char *)obj + 4) |= 4;
+        obj->unk4 |= 4;
         *(u8 *)(D_09CFBBF0 + 4) = 0;
         break;
     }

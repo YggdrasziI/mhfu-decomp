@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09ACD460_game_task.
  */
+#include "unk_objects.h"
 
 typedef struct Mtx {
     float m[16];
@@ -19,15 +20,15 @@ static inline void mtx_identity(Mtx *dst) {
     }
 }
 
-void func_09ACD460_game_task(char *arg0, void *arg1) {
+void func_09ACD460_game_task(UnkObj_A *arg0, void *arg1) {
     Mtx m;
-    float z = *(float *)(arg0 + 0x228);
-    float y = *(float *)(arg0 + 0x224);
-    float x = *(float *)(arg0 + 0x220);
+    float z = arg0->unk228;
+    float y = arg0->unk224;
+    float x = arg0->unk220;
 
     mtx_identity(&m);
     m.m[0] = x;
     m.m[5] = y;
     m.m[10] = z;
-    func_08863B70(arg0 + 0x80, arg1, &m);
+    func_08863B70(arg0->unk80, arg1, &m);
 }

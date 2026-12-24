@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B38708_game_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_09B38708_game_task (game_task.ovl, ULES01213) */
@@ -18,9 +19,9 @@ extern char *D_08A62C7C;
 extern u16 D_09BF4648_game_task[];
 
 extern s32 func_0886A30C(char *, s32);
-extern u8 func_088D6A1C(char *, u8);
+extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern u16 *func_08856884(Unk089CC438 *, s32);
-extern s32 func_088D72A4(char *, u16, s16, u8);
+extern s32 func_088D72A4(UnkObj_A *, u16, s16, u8);
 extern u8 func_08830728(char *, s8, s16, s16);
 
 #define IS_LOCAL(o) ((s32)(*(u16 *)((o) + 0x1E6) == D_089CC438->unk28))
@@ -38,7 +39,7 @@ void func_09B38708_game_task(char *self, char *obj) {
         if (func_0886A30C(D_08A62C7C, 1) != 0) {
             return;
         }
-        if (func_088D6A1C(obj, 0x5C) == 1 || func_088D6A1C(obj, 0xD6) == 1) {
+        if (func_088D6A1C((UnkObj_A *)obj, 0x5C) == 1 || func_088D6A1C((UnkObj_A *)obj, 0xD6) == 1) {
             return;
         }
         n = 0;
@@ -53,7 +54,7 @@ void func_09B38708_game_task(char *self, char *obj) {
         }
         if (n != 0) {
             id = *(s16 *)func_08856884(D_089CC438, list[*(u16 *)(self + 0x322) % n]);
-            func_088D72A4(obj, id, -1, 0);
+            func_088D72A4((UnkObj_A *)obj, id, -1, 0);
             if (*(u16 *)(obj + 0x1E6) == D_089CC438->unk28) {
                 func_08830728(D_089CBBEC, 1, 6, id);
             }

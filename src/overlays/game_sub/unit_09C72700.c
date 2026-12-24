@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C72700_game_sub.
  */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 /* func_09C72700_game_sub (game_sub.ovl, ULES01213)
  *
@@ -34,7 +35,7 @@ typedef struct Obj {
     u8 b40;
 } Obj;
 
-extern char *func_08865F68(char *, s32);
+extern char *func_08865F68(UnkObj_A *, s32);
 
 static inline void to_world(char *mtx, Vec *src, Vec *dst) {
     asm {
@@ -193,7 +194,7 @@ void func_09C72700_game_sub(Obj *o, char *ent, s32 c, s32 kind) {
         o->b29 = c;
         break;
     case 0x16:
-        m = func_08865F68(ent, c);
+        m = func_08865F68((UnkObj_A *)ent, c);
         vec_set(&v, 0.0f, 0.0f, 1.0f, 1.0f);
         to_world(m, &v, &out);
         o->ang = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-(out.z - *(f32 *)(m + 0x38)), out.x - *(f32 *)(m + 0x30)) / 6.2831855f) + 0x4000;

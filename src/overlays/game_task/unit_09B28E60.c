@@ -4,6 +4,7 @@
  * type byte at +0x1E8, func_08866284 of the object and that entry.
  * Offsets are raw; bounds are a hypothesis.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef signed char s8;
@@ -16,8 +17,8 @@ typedef struct Vec {
 
 extern s8 D_089AA1C8[];
 extern char *func_0886421C(char *, s32);
-extern s32 func_08866284(char *);
-extern s32 func_09ACB3E0_game_task(char *, s32, s32, s32, s32, Vec *, s32);
+extern s32 func_08866284(UnkObj_A *);
+extern s32 func_09ACB3E0_game_task(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 
 void func_09B28E60_game_task(char *p, s32 a, s32 i) {
     Vec v;
@@ -26,6 +27,6 @@ void func_09B28E60_game_task(char *p, s32 a, s32 i) {
     v.x = *(f32 *)(e + 0x100);
     v.y = *(f32 *)(e + 0x104);
     v.z = *(f32 *)(e + 0x108);
-    func_09ACB3E0_game_task(p, a, D_089AA1C8[*(u8 *)(p + 0x1E8)],
-                            func_08866284(p), 0, &v, 6);
+    func_09ACB3E0_game_task((UnkObj_A *)p, a, D_089AA1C8[*(u8 *)(p + 0x1E8)],
+                            func_08866284((UnkObj_A *)p), 0, &v, 6);
 }

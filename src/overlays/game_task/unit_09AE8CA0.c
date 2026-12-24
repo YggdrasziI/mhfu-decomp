@@ -124,7 +124,7 @@ void func_09AE8CA0_game_task(UnkObj_A *o, u8 dir) {
     } else {
         o->unk50E -= 1;
     }
-    h = func_09AD1BB8_game_task(o, *(char **)(rec + 8), *(s16 *)((char *)o + 0x29A));
+    h = func_09AD1BB8_game_task(o, *(char **)(rec + 8), *(s16 *)&o->unk29A);
     if (h != 0) {
         if (o->unk50E >= h->h2) {
             do {

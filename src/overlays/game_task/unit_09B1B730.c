@@ -32,9 +32,9 @@ void func_09B1B730_game_task(UnkObj_A *o) {
         if (func_08864408(10.0f, o->unk80, 0)) {
             o->unk1D5 += 1;
             o->unk280 = 2;
-            *(s32 *)((char *)o + 0x240) = 0;
-            *(s32 *)((char *)o + 0x244) = 0x43480000;
-            *(s32 *)((char *)o + 0x248) = 0x42A00000;
+            *(s32 *)&o->unk240 = 0;
+            *(s32 *)&o->unk244 = 0x43480000;
+            *(s32 *)&o->unk248 = 0x42A00000;
         }
         break;
     case 2:

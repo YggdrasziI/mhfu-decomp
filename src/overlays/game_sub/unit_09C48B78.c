@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C48B78_game_sub.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_09C48B78_game_sub (game_sub.ovl) */
@@ -14,13 +15,13 @@ typedef unsigned short u16;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
 
-extern u8 func_08865BAC(void *);
+extern u8 func_08865BAC(UnkObj_A *);
 extern s32 func_0888080C(s32 arg0, u16 arg1, s32 arg2);
 extern void func_09C48C30_game_sub(char *);
 extern void func_09C4D750_game_sub(char *);
 
 void func_09C48B78_game_sub(char *arg0) {
-    if ((func_08865BAC(arg0) & 0xFF) == 1) {
+    if ((func_08865BAC((UnkObj_A *)arg0) & 0xFF) == 1) {
         *(s32 *)(arg0 + 0x40C) = func_0888080C(D_08A62D8C, *(u16 *)(arg0 + 0x29A), 0);
     }
     if ((s32)((D_089CC438->unk6AF14 & 1) != 0) != 0 || *(u16 *)(arg0 + 0x324) <= 1000) {

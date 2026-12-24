@@ -21,7 +21,7 @@ u8 func_08844578(char *arg0, UnkObj_A *arg1) {
     if (arg1 == 0) {
         return 0;
     }
-    if ((s32)((*(u32 *)((char *)arg1 + 4) & 1) != 0) == 0) {
+    if ((s32)((arg1->unk4 & 1) != 0) == 0) {
         return 0;
     }
     m = *(u8 *)(arg0 + 0x578);
@@ -30,13 +30,13 @@ u8 func_08844578(char *arg0, UnkObj_A *arg1) {
     }
     m = D_0893914C[arg1->unk1E8];
     if (m == 0xFF || (m & 0xC0) == 0x80) {
-        if (*(u8 *)((char *)arg1 + 0x3D0) != 0) {
+        if (arg1->unk3D0 != 0) {
             return 1;
         }
         return 0;
     }
     r = *(u8 *)(arg0 + 0x5E7);
-    if (*(u8 *)((char *)arg1 + 0x3D0) != 0) {
+    if (arg1->unk3D0 != 0) {
         r |= 1;
     }
     if (r == 2) {
