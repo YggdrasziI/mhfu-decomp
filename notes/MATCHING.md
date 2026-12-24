@@ -7479,3 +7479,9 @@ For a table that is a member, `o->tab[i]` and `((int *) o->tab)[i]` do not give 
 the operands of the address computation are in another order. `func_08857C98`,
 `func_08857CF0`, `func_08857D2C`, `func_0884FEEC` and `func_0885E244` need the cast; most units
 need the plain form. When only that `addu` differs, try the other form.
+
+### A cast of a structure parameter is not free (2026-12-24)
+
+With a parameter `Obj *o`, `(char *) o + 0x18` can change the register allocation of the whole function, where
+`&o->part` or `char *o` with `o + 0x18` do not (`func_088C05FC`, `func_088BF858`, `func_088BFA68`). When a
+function stops matching after its parameter got a type, write the addresses as members too before giving up.

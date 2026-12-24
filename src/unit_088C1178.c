@@ -8,7 +8,7 @@
  * selected object's angle at +0x1F4 is turned back by 0x1000 while its
  * magnitude exceeds 0x1000, or set from +0x9A0. Then refreshes the scene.
  */
-#include "unk_game.h"
+#include "unk_save.h"
 
 typedef short s16;
 typedef unsigned short u16;
@@ -27,7 +27,7 @@ extern void func_088DB338(s32);
 extern void func_088DB39C(s32);
 extern char *func_088DCEBC(s32, s32);
 
-void func_088C1178(char *arg0, s16 sel) {
+void func_088C1178(Unk09A44C60 *arg0, s16 sel) {
     s32 i;
     s32 off;
     char *o;
@@ -41,7 +41,7 @@ void func_088C1178(char *arg0, s16 sel) {
             o = func_088DCEBC(D_09A4F0C4, i);
             if (i == sel) {
                 *(s32 *) (o + 4) &= ~4;
-                v = *(u16 *) (arg0 + 0x9A0);
+                v = arg0->unk9A0;
                 if (v == 0) {
                     a = *(s16 *) (o + 0x1F4);
                     if (abs(a) > 0x1000) {
@@ -51,7 +51,7 @@ void func_088C1178(char *arg0, s16 sel) {
                             *(s32 *) (o + 0x1F4) -= 0x1000;
                         }
                     } else {
-                        *(s32 *) (o + 0x1F4) = *(u16 *) (arg0 + 0x9A0);
+                        *(s32 *) (o + 0x1F4) = arg0->unk9A0;
                     }
                 } else {
                     *(s32 *) (o + 0x1F4) = (u16) v;

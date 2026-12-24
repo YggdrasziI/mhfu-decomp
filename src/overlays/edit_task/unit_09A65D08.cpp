@@ -1,7 +1,7 @@
 /* unit_09A65D08: module edit_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A65D08_edit_task.
  */
-#include "unk_game.h"
+#include "unk_save.h"
 
 typedef int s32;
 typedef short s16;
@@ -30,7 +30,7 @@ extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C58;
 extern char *D_08A62D8C;
 extern char *D_08A631A8;
-extern char *D_09A44C60;
+extern Unk09A44C60 *D_09A44C60;
 extern u16 D_089ACAE4;
 extern u16 D_089ACAEA;
 extern s32 func_088855C4(char *, s32, s32, s32);
@@ -49,7 +49,7 @@ extern s32 func_08883A80(char *, s32, s32, s32, s32, s32, s32, s32);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E08(char *, s8);
 extern void func_08890E38(char *, s8);
-extern void func_088BA860(char *);
+extern void func_088BA860(Unk09A44C60 *);
 extern void func_09A61DD8_edit_task(char *, s32);
 extern void func_09A62D60_edit_task(char *, s16, s16, char *, s16);
 extern void func_09A66B08_edit_task(char *, u8, u8, s32, u8);

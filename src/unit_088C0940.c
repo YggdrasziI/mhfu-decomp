@@ -8,7 +8,7 @@
  * of func_08891474 and func_088912BC are the ones that schedule the argument
  * loads as in the original.
  */
-#include "unk_game.h"
+#include "unk_save.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -33,7 +33,7 @@ extern void func_08890DE8(char *, s8, u8);
 extern void func_088912BC(char *, s16, s32, char *);
 extern void func_08831F3C(char *, u16, u16, u16, u16, u8, u8, u8);
 
-void func_088C0940(char *arg0, Unk09A44C60_94C *arg1) {
+void func_088C0940(Unk09A44C60 *arg0, Unk09A44C60_94C *arg1) {
     char text[0x100];
     s32 i;
     char *name;
@@ -65,6 +65,6 @@ void func_088C0940(char *arg0, Unk09A44C60_94C *arg1) {
             func_08890DE8(D_08A631A8, 0xE, 0xE);
         }
     }
-    e = D_089B2DF0[*(s32 *)(arg0 + 8) + 2];
+    e = D_089B2DF0[arg0->unk8 + 2];
     func_08831F3C(D_089CBBEC, (u16) e[0] + 4, (u16) e[1] + 3, (u16) e[2] - 8, (u16) e[3] - 6, 0, 0x80, 0);
 }

@@ -2,7 +2,7 @@
  * Bounds (hypothesis): one function, func_09A96FC0_download_task.
  * Data: the jump table 0x09AA8800 (27 words).
  */
-#include "unk_game.h"
+#include "unk_save.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -18,23 +18,7 @@ typedef struct Menu {
     u8 any;               /* 0x64 */
 } Menu;
 
-typedef struct Name {
-    char text[0x28];
-} Name;
-
-typedef struct Info {
-    char pad0[0x20];
-    s32 bits;             /* 0x20 */
-} Info;
-
-typedef struct Store {
-    char pad0[0x94C];
-    Info *info;           /* 0x94C */
-    char pad950[0x9B0 - 0x950];
-    Name names[6];        /* 0x9B0 */
-} Store;
-
-extern Store *D_09A44C60;
+extern Unk09A44C60 *D_09A44C60;
 extern s32 D_08A62C6C;
 extern s32 D_08A62D8C;
 extern char *D_08A631A8;
@@ -51,8 +35,8 @@ extern void func_088BA494(s32, s32, u16);
 extern void func_088BA5BC(s32, s32, s32, s32);
 extern void func_088BA664(s32, s32);
 
-static inline char *store_name(Store *store, unsigned int i) {
-    return store->names[i].text;
+static inline char *store_name(Unk09A44C60 *store, unsigned int i) {
+    return store->unk9B0[i].unk0;
 }
 
 /* Windows shown after a download: names, number of items of each kind, end.
@@ -115,7 +99,7 @@ s32 func_09A96FC0_download_task(Menu *self) {
                 if (i2 == 9 || i2 == 10) {
                     continue;
                 }
-                if ((1 << i2) & D_09A44C60->info->bits) {
+                if ((1 << i2) & D_09A44C60->unk94C->unk20) {
                     self->any = 1;
                     switch (i2) {
                     case 0:

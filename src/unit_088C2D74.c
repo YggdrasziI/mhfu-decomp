@@ -12,17 +12,17 @@
  * Speed mode: the loop steps four byte pointers (one per byte of the word),
  * which only the speed setting keeps in registers (notes/MATCHING.md).
  */
-
+#include "unk_save.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef int s32;
 typedef unsigned int u32;
 
-extern void func_088C2F48(char *, u32);
-extern u32 func_088C2F88(char *);
+extern void func_088C2F48(Unk09A44C60 *, u32);
+extern u32 func_088C2F88(Unk09A44C60 *);
 
-void func_088C2D74(char *ctx, u8 *buf, u32 len, u8 *sbox, s32 enc) {
+void func_088C2D74(Unk09A44C60 *ctx, u8 *buf, u32 len, u8 *sbox, s32 enc) {
     u8 *last;
     u32 n;
     u8 *p1;

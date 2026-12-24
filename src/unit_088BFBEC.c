@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_save.h"
 
 typedef signed char s8;
 typedef int s32;
@@ -12,30 +13,30 @@ extern int memset(void *, s32, s32);
 extern int strcpy(void *, void *);
 extern int sceUtilitySavedataInitStart(void *);
 
-void func_088BFBEC(char *arg0) {
-    memset(arg0 + 0x18, 0, 0x600);
-    memset(arg0 + 0xAEC, 0, 0x24);
-    memset(arg0 + 0xB10, 0, 0x12C0);
-    memset(arg0 + 0x4990, 0, 0x48);
-    *(s32 *)(arg0 + 0x18) = 0x600;
-    *(s32 *)(arg0 + 0x1C) = 1;
-    *(s32 *)(arg0 + 0x20) = 1;
-    *(s32 *)(arg0 + 0x24) = 0x32;
-    *(s32 *)(arg0 + 0x28) = 0x34;
-    *(s32 *)(arg0 + 0x2C) = 0x33;
-    *(s32 *)(arg0 + 0x30) = 0x29;
-    *(s32 *)(arg0 + 0x48) = 0xC;
-    strcpy(arg0 + 0x54, &D_089B4DD4);
-    strcpy(arg0 + 0x64, &D_089B4DC4);
-    *(s32 *)(arg0 + 0x604) = 0;
-    *(s32 *)(arg0 + 0x608) = 0;
-    *(char **)(arg0 + 0x610) = (char *) (arg0 + 0xAEC);
-    *(s32 *)(arg0 + 0xAEC) = 0;
-    *(s32 *)(arg0 + 0xAF0) = 0xC8;
-    *(s32 *)(arg0 + 0xAF4) = 3;
-    *(s32 *)(arg0 + 0xB04) = 0;
-    *(char **)(arg0 + 0xB08) = (char *) (arg0 + 0xB10);
-    *(char **)(arg0 + 0xB0C) = (char *) (arg0 + 0x4990);
-    sceUtilitySavedataInitStart(arg0 + 0x18);
-    *(s8 *)(arg0 + 0x970) = 1;
+void func_088BFBEC(Unk09A44C60 *arg0) {
+    memset(&arg0->unk18, 0, 0x600);
+    memset(&arg0->unkAEC, 0, 0x24);
+    memset(&arg0->unkB10, 0, 0x12C0);
+    memset(&arg0->unk4990, 0, 0x48);
+    arg0->unk18.base.size = 0x600;
+    arg0->unk18.base.language = 1;
+    arg0->unk18.base.buttonSwap = 1;
+    arg0->unk18.base.graphicsThread = 0x32;
+    arg0->unk18.base.accessThread = 0x34;
+    arg0->unk18.base.fontThread = 0x33;
+    arg0->unk18.base.soundThread = 0x29;
+    arg0->unk18.mode = 0xC;
+    strcpy(arg0->unk18.gameName, &D_089B4DD4);
+    strcpy(arg0->unk18.saveName, &D_089B4DC4);
+    arg0->unk18.secureVersion = 0;
+    arg0->unk18.multiStatus = 0;
+    arg0->unk18.fileList = &arg0->unkAEC;
+    arg0->unkAEC.maxSecureEntries = 0;
+    arg0->unkAEC.maxNormalEntries = 0xC8;
+    arg0->unkAEC.maxSystemEntries = 3;
+    arg0->unkAEC.secureEntries = 0;
+    arg0->unkAEC.normalEntries = arg0->unkB10;
+    arg0->unkAEC.systemEntries = arg0->unk4990;
+    sceUtilitySavedataInitStart(&arg0->unk18);
+    arg0->unk970 = 1;
 }

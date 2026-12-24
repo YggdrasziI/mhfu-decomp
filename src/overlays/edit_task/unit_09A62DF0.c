@@ -1,7 +1,7 @@
 /* unit_09A62DF0: module edit_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A62DF0_edit_task.
  */
-#include "unk_game.h"
+#include "unk_save.h"
 
 /* Resets the save block (D_089CC438 + 0x4A0) for a new character, then copies
  * the name and looks of the imported or existing save when there is one. */
@@ -53,7 +53,7 @@ typedef struct {
 } Save;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_09A44C60;
+extern Unk09A44C60 *D_09A44C60;
 extern char *D_08A62C50;
 extern char *D_08A631A0;
 extern s32 D_09A66D80_edit_task;
@@ -165,7 +165,7 @@ void func_09A62DF0_edit_task(char *arg0) {
     func_088900A0(D_08A631A0);
     if (*(u8 *)(arg0 + 0x90) != 0) {
         if (*(u8 *)(arg0 + 0x39) != 0) {
-            q = *(char **)(D_09A44C60 + 0x954);
+            q = D_09A44C60->unk954;
             memcpy(arg0 + 0x6C, q + 0x54, 0x12);
             memcpy(arg0 + 0x7E, q + 0x54, 0x12);
             s->unk13 = *(u8 *)(q + 1);
@@ -175,7 +175,7 @@ void func_09A62DF0_edit_task(char *arg0) {
             s->unk1C = *(s32 *)(q + 8);
             s->unk14 = *(u8 *)(q + 2);
         } else {
-            c = *(Unk089CC438_4A0 **)(D_09A44C60 + 0x958);
+            c = D_09A44C60->unk958;
             memcpy(arg0 + 0x6C, c, 0x12);
             memcpy(arg0 + 0x7E, c, 0x12);
             s->unk13 = c->unk13;

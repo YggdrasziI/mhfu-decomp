@@ -6,7 +6,7 @@
  * four: the original sets only $a0 before this call, and every four-argument
  * form adds code.
  */
-#include "unk_game.h"
+#include "unk_save.h"
 
 /* func_09A61B78_game_task: C++ for the virtual call at vtable +0x38. */
 
@@ -33,7 +33,7 @@ extern char *D_08A62C7C;
 extern s32 D_08A62D8C;
 extern s32 D_09A0B540;
 extern char *D_09A1DAEC;
-extern char *D_09A44C60;
+extern Unk09A44C60 *D_09A44C60;
 extern s32 D_09A4F060;
 extern s32 D_09A4F0C4;
 extern s32 D_09A4F0D0;
@@ -88,10 +88,10 @@ extern void func_08850648(Unk089CC438 *, s32);
 extern void func_09C1AE30(s32);
 extern void func_0884FAFC(Unk089CC438 *, s32);
 extern void func_0884D754(void *, s16, s8, s32);
-extern void func_088BA760(char *, s32, s32);
-extern s32 func_088BA870(char *);
-extern void func_088BA860(char *);
-extern s32 func_088BBE58(char *);
+extern void func_088BA760(Unk09A44C60 *, s32, s32);
+extern s32 func_088BA870(Unk09A44C60 *);
+extern void func_088BA860(Unk09A44C60 *);
+extern s32 func_088BBE58(Unk09A44C60 *);
 
 static inline void enter(void) {
     char *g = D_089CBBEC;
@@ -204,7 +204,7 @@ void func_09A61B78_game_task(char *arg0) {
         func_0884FAFC(D_089CC438, 0x1AC);
         func_0884D754(D_089CC01C, 1, 0, 0);
         func_088BA760(D_09A44C60, 1, 0);
-        if (*(s32 *)(D_09A44C60 + 0x97C) == -1) {
+        if (D_09A44C60->unk97C == -1) {
             *(s32 *)(arg0 + 0x34) = 2;
         } else {
             *(s32 *)(arg0 + 0x34) = 3;

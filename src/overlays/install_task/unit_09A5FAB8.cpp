@@ -1,6 +1,7 @@
 /* unit_09A5FAB8: module install_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A5FAB8_install_task.
  */
+#include "unk_save.h"
 
 /* The data install (state at +0x20): checks the free space through the savedata
  * utility, then copies the files in two alternating 0x370000 byte buffers, each one
@@ -144,7 +145,7 @@ extern s32 D_08A62C6C;
 extern s32 D_08A62D8C;
 extern char *D_08A631A0;
 extern s32 D_09A0B540;
-extern char *D_09A44C60;
+extern Unk09A44C60 *D_09A44C60;
 
 extern void *memset(void *, s32, u32);
 extern int strcpy(char *, char *);
@@ -163,8 +164,8 @@ extern void func_088B97A0(Files *);
 extern void func_088BA2E0(s32, s32, s32, s32);
 extern void func_088BA494(s32, s32, u16);
 extern void func_088BA5BC(s32, s32, s32, s32);
-extern void func_088BF858(char *, s32);
-extern void func_088BFE54(char *, s32);
+extern void func_088BF858(Unk09A44C60 *, s32);
+extern void func_088BFE54(Unk09A44C60 *, s32);
 extern int sceUtilitySavedataInitStart(void *);
 extern u64 sceKernelGetSystemTimeWide(void);
 extern char *func_09A60F70_install_task(void *, SaveParam *);
@@ -181,11 +182,11 @@ static inline bool exists(u16 i) {
 }
 
 static inline void start(SaveParam *p) {
-    char *m = D_09A44C60;
+    Unk09A44C60 *m = D_09A44C60;
 
-    func_09A60F70_install_task(m + 0x18, p);
-    sceUtilitySavedataInitStart(m + 0x18);
-    *(u8 *)(m + 0x970) = 1;
+    func_09A60F70_install_task(&m->unk18, p);
+    sceUtilitySavedataInitStart(&m->unk18);
+    m->unk970 = 1;
 }
 
 static inline void restart(char *m, Task *o) {
@@ -256,7 +257,7 @@ extern "C" s32 func_09A5FAB8_install_task(Task *o) {
         break;
     }
     case 2: {
-        char *m = D_09A44C60;
+        char *m = (char *)D_09A44C60;
 
         if (*(u8 *)(m + 0x970) == 0) {
             s32 r = *(s32 *)(m + 0x34);
@@ -357,13 +358,13 @@ extern "C" s32 func_09A5FAB8_install_task(Task *o) {
         break;
     }
     case 7:
-        if (*(u8 *)(D_09A44C60 + 0x970) == 0) {
+        if (D_09A44C60->unk970 == 0) {
             func_0884D790(D_089CC01C, 4, 0);
             ret = 1;
         }
         break;
     case 8:
-        func_088BFE54(D_09A44C60, *(s32 *)(D_09A44C60 + 0x34));
+        func_088BFE54(D_09A44C60, D_09A44C60->unk18.base.result);
         func_088B97A0(D_089CC434);
         func_08898748(D_09A0B540, 0x19);
         *((u8 *)D_089CC434 + 0x2FBCC) = 1;
@@ -371,7 +372,7 @@ extern "C" s32 func_09A5FAB8_install_task(Task *o) {
         func_08882B58(D_08A62D8C, 0, 10);
         o->state = 9;
     case 9:
-        if (*(u8 *)(D_09A44C60 + 0x971) == 0) {
+        if (D_09A44C60->unk971 == 0) {
             ret = 1;
         }
         break;
@@ -461,7 +462,7 @@ extern "C" s32 func_09A5FAB8_install_task(Task *o) {
         }
         break;
     case 14: {
-        char *m = D_09A44C60;
+        char *m = (char *)D_09A44C60;
 
         if (*(u8 *)(m + 0x970) == 0) {
             s32 r = *(s32 *)(m + 0x34);
@@ -515,7 +516,7 @@ extern "C" s32 func_09A5FAB8_install_task(Task *o) {
     }
     case 17:
         if (D_089CC434->busy() == 0) {
-            char *m = D_09A44C60;
+            char *m = (char *)D_09A44C60;
 
             if (*(u8 *)(m + 0x970) == 0) {
                 s32 r = *(s32 *)(m + 0x34);
@@ -575,7 +576,7 @@ extern "C" s32 func_09A5FAB8_install_task(Task *o) {
     case 19:
         if (o->file == o->count) {
             if (D_089CC434->busy() == 0) {
-                char *m = D_09A44C60;
+                char *m = (char *)D_09A44C60;
 
                 if (*(u8 *)(m + 0x970) == 0) {
                     s32 r = *(s32 *)(m + 0x34);
@@ -635,7 +636,7 @@ extern "C" s32 func_09A5FAB8_install_task(Task *o) {
         }
         break;
     case 11:
-        if (D_089CC434->busy() == 0 && *(u8 *)(D_09A44C60 + 0x970) == 0) {
+        if (D_089CC434->busy() == 0 && D_09A44C60->unk970 == 0) {
             o->state = 8;
         }
         break;

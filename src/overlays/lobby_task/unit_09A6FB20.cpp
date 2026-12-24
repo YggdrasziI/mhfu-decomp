@@ -2,7 +2,7 @@
  * Bounds (hypothesis): one function, func_09A6FB20_lobby_task.
  * Owns the pointer to member at 0x09B03630 ({0, -1, func_09A71338_lobby_task}).
  */
-#include "unk_game.h"
+#include "unk_save.h"
 
 /* Leaves the network hall without a message: waits for the loads and the network, then frees the
  * buffers and the other players. */
@@ -29,7 +29,7 @@ extern char *D_08A631A0;
 extern s32 D_09A0B540;
 extern char *D_09A0B544;
 extern char *D_09A1FDDC;
-extern char *D_09A44C60;
+extern Unk09A44C60 *D_09A44C60;
 extern s32 D_09A4F0C4;
 extern char *D_09B22D70_lobby_task;
 extern char *D_09B23690_lobby_task;
@@ -58,9 +58,9 @@ extern void func_09AE8C40_lobby_task(char *);
 #define STATE(p) (*(s32 *)((p) + 0x1C))
 
 static inline s32 loading(void) {
-    char *p = D_09A44C60;
+    Unk09A44C60 *p = D_09A44C60;
 
-    return (*(u8 *)(p + 0x970) | *(u8 *)(p + 0x971)) != 0;
+    return (p->unk970 | p->unk971) != 0;
 }
 
 extern "C" void func_09A6FB20_lobby_task(char *arg0) {

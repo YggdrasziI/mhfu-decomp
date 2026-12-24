@@ -8,6 +8,7 @@
  * (E2 84 A2) and "~11" the registered sign and a space (C2 AE 20).
  * func_088C0084 drives the save data and message dialogs by their status.
  */
+#include "unk_save.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -27,21 +28,21 @@ extern s32 sceUtilitySavedataGetStatus(void);
 extern s32 sceUtilitySavedataUpdate(s32);
 extern s32 sceUtilitySavedataShutdownStart(void);
 
-void func_088BFEF8(char *arg0, char *arg1) {
+void func_088BFEF8(Unk09A44C60 *arg0, char *arg1) {
     s8 *p;
 
-    memset(arg0 + 0x688, 0, 0x2C4);
-    *(s32 *) (arg0 + 0x688) = 0x2C4;
-    *(s32 *) (arg0 + 0x68C) = func_088903BC(D_08A631A0);
-    *(s32 *) (arg0 + 0x690) = 1;
-    *(s32 *) (arg0 + 0x694) = 0x32;
-    *(s32 *) (arg0 + 0x698) = 0x34;
-    *(s32 *) (arg0 + 0x69C) = 0x33;
-    *(s32 *) (arg0 + 0x6A0) = 0x29;
-    *(s32 *) (arg0 + 0x6BC) = 1;
-    *(s32 *) (arg0 + 0x8C4) = 0;
-    strncpy(arg0 + 0x6C4, arg1, 0x200);
-    p = (s8 *) (arg0 + 0x6C4);
+    memset(&arg0->unk688, 0, 0x2C4);
+    arg0->unk688.base.size = 0x2C4;
+    arg0->unk688.base.language = func_088903BC(D_08A631A0);
+    arg0->unk688.base.buttonSwap = 1;
+    arg0->unk688.base.graphicsThread = 0x32;
+    arg0->unk688.base.accessThread = 0x34;
+    arg0->unk688.base.fontThread = 0x33;
+    arg0->unk688.base.soundThread = 0x29;
+    arg0->unk688.mode = 1;
+    arg0->unk688.options = 0;
+    strncpy(arg0->unk688.message, arg1, 0x200);
+    p = (s8 *) arg0->unk688.message;
     while (p[0] != 0 && p[1] != 0 && p[2] != 0) {
         if (p[0] == '~' && p[1] == '1' && p[2] == '2') {
             p[2] = '1';
@@ -58,13 +59,13 @@ void func_088BFEF8(char *arg0, char *arg1) {
         }
         p++;
     }
-    sceUtilityMsgDialogInitStart(arg0 + 0x688);
-    *(u8 *) (arg0 + 0x971) = 1;
+    sceUtilityMsgDialogInitStart(&arg0->unk688);
+    arg0->unk971 = 1;
     *(u8 *) (D_08A62C64 + 0x17) = 1;
 }
 
-void func_088C0084(char *arg0) {
-    if (*(u8 *) (arg0 + 0x970) != 0) {
+void func_088C0084(Unk09A44C60 *arg0) {
+    if (arg0->unk970 != 0) {
         switch (sceUtilitySavedataGetStatus()) {
         case 1:
             break;
@@ -74,7 +75,7 @@ void func_088C0084(char *arg0) {
             sceUtilitySavedataUpdate(2);
             break;
         case 0:
-            *(u8 *) (arg0 + 0x970) = 0;
+            arg0->unk970 = 0;
             *(u8 *) (D_08A62C64 + 0x17) = 0;
             break;
         case 3:
@@ -82,7 +83,7 @@ void func_088C0084(char *arg0) {
             break;
         }
     }
-    if (*(u8 *) (arg0 + 0x971) != 0) {
+    if (arg0->unk971 != 0) {
         switch (sceUtilityMsgDialogGetStatus()) {
         case 1:
             break;
@@ -92,7 +93,7 @@ void func_088C0084(char *arg0) {
             sceUtilityMsgDialogUpdate(2);
             break;
         case 0:
-            *(u8 *) (arg0 + 0x971) = 0;
+            arg0->unk971 = 0;
             *(u8 *) (D_08A62C64 + 0x17) = 0;
             break;
         case 3:

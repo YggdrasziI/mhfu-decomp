@@ -6,7 +6,7 @@
  * C++: virtual calls. Optimized for speed: divisions by a constant are
  * multiplications.
  */
-
+#include "unk_save.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -21,12 +21,12 @@ extern u16 **D_089A7CE8[];
 extern char D_08A5C440;
 extern V38_0 *D_089CC434;
 extern s32 D_09A0B540;
-extern s32 D_09A44C60;
+extern Unk09A44C60 *D_09A44C60;
 
 extern s32 func_08898694(s32, s32, s32);
 extern void func_08898748(s32, s32);
 extern s32 func_08898898(s32, s32);
-extern s32 func_088C2BE0(s32, char *, s32);
+extern s32 func_088C2BE0(Unk09A44C60 *, char *, s32);
 
 u8 func_08870AEC(char *arg0, u16 arg1, char *arg2) {
     u8 ret = 0;

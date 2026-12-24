@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_save.h"
 
 typedef short s16;
 typedef int s32;
@@ -14,7 +15,7 @@ extern s32 D_089CBBE4;
 extern void func_088158D8(s32, char *, char *, f32);
 extern void func_08815D64(s32, char *, char *, f32);
 
-void func_088C12BC(s32 arg0, s16 arg1) {
+void func_088C12BC(Unk09A44C60 *arg0, s16 arg1) {
     s32 temp_v1;
     s32 temp_v1_2;
 

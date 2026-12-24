@@ -6,23 +6,19 @@
  * Seeds the 16-bit keystream state i at +0xAA0 (D_089B4EE8[i] for a zero
  * seed).
  */
+#include "unk_save.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
 /* The decoder state: four 16-bit keystream states at +0xAA0. */
-typedef struct {
-    u8 pad0[0xAA0];
-    u16 keys[4];
-} Dec;
-
 extern s32 D_089B4EE8[];
 
-void func_088C2B54(Dec *arg0, s32 i, u16 seed) {
+void func_088C2B54(Unk09A44C60 *arg0, s32 i, u16 seed) {
     if (seed != 0) {
-        arg0->keys[i] = seed;
+        arg0->unkAA0[i] = seed;
     } else {
-        arg0->keys[i] = D_089B4EE8[i];
+        arg0->unkAA0[i] = D_089B4EE8[i];
     }
 }

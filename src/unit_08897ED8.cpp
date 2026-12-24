@@ -4,6 +4,7 @@
  *
  * C++: the code only matches when compiled as C++.
  */
+#include "unk_save.h"
 
 typedef short s16;
 typedef int s32;
@@ -31,7 +32,7 @@ extern s32 D_08A8B1E8;
 extern s32 D_09A0B544;
 extern s32 D_09A1DAEC;
 extern s32 D_09A1FDDC;
-extern s32 D_09A44C60;
+extern Unk09A44C60 *D_09A44C60;
 extern s32 D_09A4F06C;
 extern char func_088129B8;
 extern int func_08816B6C(s32, s16);

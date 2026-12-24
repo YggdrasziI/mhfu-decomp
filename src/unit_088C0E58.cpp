@@ -13,7 +13,7 @@
  * the D_089CC438 load). The slot index is an s32 holding (s16) (state - 2),
  * copied into an s16 for the calls (the original extends it again).
  */
-#include "unk_game.h"
+#include "unk_save.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -76,7 +76,7 @@ extern VObj *func_088DB608(char *, s32);
 extern s32 func_0885187C(Unk089CC438 *, s32, s32);
 extern void func_088D2C14(VObj *);
 
-s32 func_088C0E58(char *arg0) {
+s32 func_088C0E58(Unk09A44C60 *arg0) {
     VObj *obj;
     s16 n;
     Unk089CC438_4A0 *s;
@@ -86,18 +86,18 @@ s32 func_088C0E58(char *arg0) {
     s32 k;
     s32 id;
 
-    if (*(s32 *)(arg0 + 0x998) == 0) {
+    if (arg0->unk998 == 0) {
         func_088DDBD8(D_09A4F0D0, 7, 0x151C, 0);
-        (*(s32 *)(arg0 + 0x998))++;
-    } else if (*(s32 *)(arg0 + 0x998) == 1) {
+        (arg0->unk998)++;
+    } else if (arg0->unk998 == 1) {
         if (func_088DDF10(D_09A4F0D0, 7) != 0) {
             return 0;
         }
         *(s32 *)(D_09A4F0C4 + 0x40) = (*(u16 *)(D_09A4F0D0 + 0x54) & 2) ? *(s32 *)(D_09A4F0D0 + 0x58) : 0;
-        (*(s32 *)(arg0 + 0x998))++;
+        (arg0->unk998)++;
     } else {
-        k = (s16) (*(s32 *)(arg0 + 0x998) - 2);
-        s = &(*(Unk09A44C60_94C **)(arg0 + 0x94C))->unk1000[k].unk0;
+        k = (s16) (arg0->unk998 - 2);
+        s = &arg0->unk94C->unk1000[k].unk0;
         if (s->unk12 == 1) {
             d = (Slot *)&D_089CC438->unk30[k];
             d->used = 1;
@@ -136,14 +136,14 @@ s32 func_088C0E58(char *arg0) {
                 *(s32 *)((char *) obj + 4) |= 4;
                 *(s16 *)((char *) obj + 0x53A) = func_0885187C(D_089CC438, n, 2);
                 func_088D2C14(obj);
-                (*(s32 *)(arg0 + 0x998))++;
+                (arg0->unk998)++;
             }
         } else {
             ((Slot *)((char *)D_089CC438 + k * 0x8C + 0x30))->used = 0;
-            (*(s32 *)(arg0 + 0x998))++;
+            (arg0->unk998)++;
         }
     }
-    return *(s32 *)(arg0 + 0x998) == 5;
+    return arg0->unk998 == 5;
 }
 
 }

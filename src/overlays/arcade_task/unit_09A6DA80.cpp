@@ -1,7 +1,7 @@
 /* unit_09A6DA80: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6DA80_arcade_task.
  */
-#include "unk_game.h"
+#include "unk_save.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -41,7 +41,7 @@ extern Task *D_089CC434;
 extern s32 D_09A0B540;
 extern char *D_09A0B544;
 extern char *D_09A1FDDC;
-extern char *D_09A44C60;
+extern Unk09A44C60 *D_09A44C60;
 extern char *D_09CFBC28;
 
 extern void func_08850FB8(Unk089CC438 *);
@@ -79,7 +79,7 @@ extern "C" void func_09A6DA80_arcade_task(char *arg0) {
         if (*(u8 *)(D_08A62C60 + 0x74) != 0) {
             break;
         }
-        if (*(u8 *)(D_09A44C60 + 0x970) | *(u8 *)(D_09A44C60 + 0x971)) {
+        if (D_09A44C60->unk970 | D_09A44C60->unk971) {
             break;
         }
         func_08898948(D_09A0B544);

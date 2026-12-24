@@ -1,6 +1,8 @@
 /* unit_09A97650: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A97650_download_task.
  */
+#include "unk_save.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -9,13 +11,13 @@ typedef float f32;
 
 extern u8 D_09BA4D00_download_task;
 extern s8 D_09BA4D08_download_task;
-extern char *D_09A44C60;
+extern Unk09A44C60 *D_09A44C60;
 
 extern s32 func_08906E44(s32, char *, s32);
 extern void func_08907774(void);
 extern s32 func_0890782C(s32, s32);
 extern void func_08907B74(s32);
-extern void func_088C0084(char *);
+extern void func_088C0084(Unk09A44C60 *);
 extern s32 sceUtilityOskUpdate(s32);
 extern void func_09A657C0_download_task(void);
 extern void func_09A78F18_download_task(s32, f32, f32, f32, f32);

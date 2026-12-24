@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_save.h"
 
 /* func_0884DBB8: 0x0884DBB8-0x0884DE34 (ULES01213)
  *
@@ -16,7 +17,7 @@ typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern char *D_09A44C60;
+extern Unk09A44C60 *D_09A44C60;
 extern char *D_089CC438;
 extern char *D_08A62C64;
 extern char D_089CC020[];
@@ -24,7 +25,7 @@ extern char D_0899A170[];
 
 extern char *func_08851680(char *, u16);
 extern int sprintf(char *, char *, ...);
-extern void func_088BFEF8(char *, char *);
+extern void func_088BFEF8(Unk09A44C60 *, char *);
 extern void func_088B8A58(char *);
 
 void func_0884DBB8(char *arg0) {
@@ -35,7 +36,7 @@ void func_0884DBB8(char *arg0) {
 
     switch (*(s32 *)(arg0 + 0x2FBE4)) {
     case 0:
-        p = D_09A44C60;
+        p = (char *)D_09A44C60;
         if (*(u8 *)(p + 0x970) == 0 && *(u8 *)(p + 0x971) == 0 &&
             *(s32 *)(arg0 + 0x2FBE0) != 0) {
             *(u8 *)(D_089CC438 + 0x6ADDE) = 0;
@@ -71,7 +72,7 @@ void func_0884DBB8(char *arg0) {
         }
         break;
     case 1:
-        if (*(u8 *)(D_09A44C60 + 0x971) == 0) {
+        if (D_09A44C60->unk971 == 0) {
             *(s32 *)(arg0 + 0x2FBE4) = 0;
             *(s32 *)(arg0 + 0x2FBE0) = 0;
             *(u8 *)(D_08A62C64 + 0x17) = 0;

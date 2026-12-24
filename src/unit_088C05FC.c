@@ -20,7 +20,7 @@
  * D_089B4E12, D_089B4E16+0x2 / +0x4 for D_089B4E18 / D_089B4E1A, and the ids
  * initializer @N for D_089B4E28 (0x14 bytes).
  */
-#include "unk_game.h"
+#include "unk_save.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -62,7 +62,7 @@ extern char *func_088515F0(Unk089CC438 *, u16);
 extern char *func_0885161C(Unk089CC438 *, u16);
 extern char *func_08851648(Unk089CC438 *, u16);
 
-void func_088C05FC(char *arg0, Unk089CC438_4A0 *arg1, s32 arg2) {
+void func_088C05FC(Unk09A44C60 *arg0, Unk089CC438_4A0 *arg1, s32 arg2) {
     s32 i;
     s32 y;
     const Layout *l;

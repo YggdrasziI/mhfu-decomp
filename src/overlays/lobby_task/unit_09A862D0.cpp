@@ -1,7 +1,7 @@
 /* unit_09A862D0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A862D0_lobby_task.
  */
-#include "unk_game.h"
+#include "unk_save.h"
 
 /* State machine of a menu window: step at +0x66, kind of menu at +0x69, cursor at +0x62. */
 
@@ -71,7 +71,7 @@ extern char *D_08A631A0;
 extern s32 D_08A62D8C;
 extern s32 D_09A0B540;
 extern char *D_09A0B544;
-extern char *D_09A44C60;
+extern Unk09A44C60 *D_09A44C60;
 extern s32 D_09A4F0C4;
 extern s32 D_09CFB798;
 extern char *D_09CFBC28;
@@ -84,8 +84,8 @@ extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_08898694(s32, s32, s32);
 extern s32 func_08898898(s32, s32);
 extern void func_0889A008(char *);
-extern void func_088BA760(char *, s32, s32);
-extern s32 func_088BEEC0(char *);
+extern void func_088BA760(Unk09A44C60 *, s32, s32);
+extern s32 func_088BEEC0(Unk09A44C60 *);
 extern s32 func_088DA1B0(char *);
 extern char *func_088DCEBC(s32, s32);
 extern void func_09A7B178_lobby_task(Menu *, s32);
@@ -283,7 +283,7 @@ void func_09A862D0_lobby_task(Obj *o) {
         case 0:
             if (o->unk6B >= 0xC) {
                 o->step = 0x16;
-                *(s32 *)(D_09A44C60 + 0xC) = 0;
+                D_09A44C60->unkC = 0;
             } else {
                 func_09A8A390_lobby_task(o);
                 func_09A9F840_lobby_task(m, 1, 0);

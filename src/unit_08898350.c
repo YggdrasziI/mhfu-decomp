@@ -6,6 +6,8 @@
  * assembly for now.
  */
 
+#include "unk_save.h"
+
 extern char *D_089CBBE0;
 extern char *D_089CBBE8;
 extern char *D_08A62C50;
@@ -17,10 +19,10 @@ extern char *D_08A631A8;
 extern char *D_09A0B544;
 extern char *D_09A1DAEC;
 extern char *D_09A1FDDC;
-extern char *D_09A44C60;
+extern Unk09A44C60 *D_09A44C60;
 extern char *D_09A4F06C;
 
-char *func_08898350(char *p) {
+Unk09A44C60 *func_08898350(Unk09A44C60 *p) {
     D_09A44C60 = p;
     return p;
 }

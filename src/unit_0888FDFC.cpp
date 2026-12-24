@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_save.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -21,7 +22,7 @@ extern char *D_08A631A8;
 extern char *D_09A0B540;
 extern char *D_09A4F0D0;
 extern char *D_09A1FDDC;
-extern char *D_09A44C60;
+extern Unk09A44C60 *D_09A44C60;
 extern char *D_08A8B1E8;
 
 extern s32 sceKernelGetThreadId(void);
@@ -48,7 +49,7 @@ extern void func_088ADD3C(char *);
 extern s32 func_08859B44(void *, s32, s32);
 extern char *func_08897290(s32, s32);
 extern char *func_0885A994(char *);
-extern void func_088BA2A0(char *);
+extern void func_088BA2A0(Unk09A44C60 *);
 extern void func_088DD868(char *);
 
 void func_0888FDFC(char *arg0) {

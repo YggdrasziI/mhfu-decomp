@@ -1,7 +1,7 @@
 /* unit_09A5F280: module install_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F280_install_task.
  */
-#include "unk_game.h"
+#include "unk_save.h"
 
 /* State machine of the install task (step at +0x1C): pages of explanation, yes / no
  * choice, the install itself (func_09A5FAB8_install_task), then the end pages. */
@@ -54,7 +54,7 @@ extern Files *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C6C;
 extern s32 D_08A62D8C;
-extern char *D_09A44C60;
+extern Unk09A44C60 *D_09A44C60;
 
 extern void func_0884D790(char *, s16, s32);
 extern s32 func_088812B4(s32, s32, s32, s32, s32);
@@ -66,9 +66,9 @@ extern void func_08882F58(s32, s32);
 extern void func_088BA5BC(s32, s32, s32, s32);
 extern void func_088BA494(s32, s32, u16);
 extern void func_088BA2E0(s32, s32, s32, s32);
-extern void func_088BA760(char *, s32, s32);
-extern s32 func_088BD75C(char *);
-extern void func_088BA860(char *);
+extern void func_088BA760(Unk09A44C60 *, s32, s32);
+extern s32 func_088BD75C(Unk09A44C60 *);
+extern void func_088BA860(Unk09A44C60 *);
 extern s32 func_09A5FAB8_install_task(Task *);
 extern void func_09A611E8_install_task(Task *);
 }

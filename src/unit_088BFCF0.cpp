@@ -9,6 +9,7 @@
  * and checks each block against the 64-bit size of the matching 0x50-byte
  * entry at +0xB08 (count at +0xAFC); 1 when they all agree.
  */
+#include "unk_save.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -17,27 +18,20 @@ typedef unsigned short u16;
 
 typedef struct V20 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual void vfunc_18(); virtual s32 vfunc_1C(u16); } V20;
 
-/* A 0x50-byte save data entry, its size at +8. */
-typedef struct {
-    char pad0[8];
-    s64 size;
-    char pad10[0x40];
-} Ent;
-
 extern "C" {
 
 extern V20 *D_089CC434;
 
 extern int func_0884F3FC(void *, u16);
 
-s32 func_088BFCF0(char *arg0) {
+s32 func_088BFCF0(Unk09A44C60 *arg0) {
     u32 n;
     s32 sum;
     s32 i;
     s32 off;
     s32 sz;
 
-    if (*(s32 *) (arg0 + 0xB00) != 3) {
+    if (arg0->unkAEC.resultNumSystemEntries != 3) {
         return 0;
     }
     n = 0;
@@ -45,13 +39,13 @@ s32 func_088BFCF0(char *arg0) {
     i = 0;
     off = 0;
     do {
-        if (*(u32 *) (arg0 + 0xAFC) < n) {
+        if (arg0->unkAEC.resultNumNormalEntries < n) {
             return 0;
         }
         if (func_0884F3FC(D_089CC434, i)) {
             sz = D_089CC434->vfunc_1C(i);
             if (sum + sz > 0x370000) {
-                if (*(s64 *) (*(char **) (arg0 + 0xB08) + off + 8) != sum) {
+                if (((SceUtilitySavedataFileListEntry *) ((char *) arg0->unkAEC.normalEntries + off))->st_size != sum) {
                     return 0;
                 }
                 sum = 0;
@@ -63,12 +57,12 @@ s32 func_088BFCF0(char *arg0) {
         i++;
     } while (i < 0x1A01);
     if (sum > 0) {
-        if ((*(Ent **) (arg0 + 0xB08))[n].size != sum) {
+        if (arg0->unkAEC.normalEntries[n].st_size != sum) {
             return 0;
         }
         n++;
     }
-    if (*(u32 *) (arg0 + 0xAFC) < n) {
+    if (arg0->unkAEC.resultNumNormalEntries < n) {
         return 0;
     }
     return 1;

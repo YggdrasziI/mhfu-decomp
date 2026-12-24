@@ -1,6 +1,7 @@
 /* unit_09A5FA80: module edit_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A5FA80_edit_task.
  */
+#include "unk_save.h"
 
 /* Message pages of the save / load dialog (state at +0x1C, current message at
  * +0x34, yes/no cursor at +0x38), then the dialog itself. */
@@ -22,7 +23,7 @@ extern "C" {
 
 extern s32 D_08A62C6C;
 extern s32 D_08A62D8C;
-extern char *D_09A44C60;
+extern Unk09A44C60 *D_09A44C60;
 extern s32 D_09BD2100_edit_task;
 extern s32 D_09BD2108_edit_task;
 extern s32 D_09BD2110_edit_task;
@@ -34,10 +35,10 @@ extern void func_088BA2E0(s32, s32, s32, s32);
 extern void func_088BA494(s32, s32, u16);
 extern void func_088BA54C(s32, s32, u16);
 extern void func_088BA5BC(s32, s32, s32, s32);
-extern void func_088BA760(char *, s32, char *);
-extern void func_088BA860(char *);
-extern s32 func_088C1828(char *);
-extern s32 func_088C2168(char *);
+extern void func_088BA760(Unk09A44C60 *, s32, char *);
+extern void func_088BA860(Unk09A44C60 *);
+extern s32 func_088C1828(Unk09A44C60 *);
+extern s32 func_088C2168(Unk09A44C60 *);
 extern void func_09A61DD8_edit_task(char *, s32);
 
 }

@@ -2,14 +2,15 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_save.h"
 
 typedef int s32;
 
 extern int memset(char *, s32, s32);
-extern void func_088C0198(char *);
+extern void func_088C0198(Unk09A44C60 *);
 
-void func_088BA2A0(char *arg0) {
-    *(s32 *)(arg0 + 0x97C) = -1;
-    memset(arg0 + 0x980, 0, 8);
+void func_088BA2A0(Unk09A44C60 *arg0) {
+    arg0->unk97C = -1;
+    memset((char *)arg0->unk980, 0, 8);
     func_088C0198(arg0);
 }

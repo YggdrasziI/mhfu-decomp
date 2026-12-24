@@ -7,7 +7,7 @@
  * D_089CC438 (bytes +0x40, +0x41, func_08852954) and passes it to the
  * object k of D_09A4F0C4 (virtual functions at vtable offsets 0x20, 0x24).
  */
-#include "unk_game.h"
+#include "unk_save.h"
 
 typedef short s16;
 typedef int s32;
@@ -34,7 +34,7 @@ static inline s16 lookup(s16 i) {
     return func_08852954(D_089CC438, *(u8 *) ((char *)D_089CC438 + i * 0x8C + 0x40), *(u8 *) ((char *)D_089CC438 + i * 0x8C + 0x41));
 }
 
-void func_088C1344(char *arg0, s32 k) {
+void func_088C1344(Unk09A44C60 *arg0, s32 k) {
     V24 *o; s32 kk; s16 v;
     kk = k;
     v = lookup(kk);

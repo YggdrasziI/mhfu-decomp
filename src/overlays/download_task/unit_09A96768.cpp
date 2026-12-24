@@ -1,6 +1,7 @@
 /* unit_09A96768: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A96768_download_task.
  */
+#include "unk_save.h"
 
 /* Main steps of the download menu: fade in, question, connection, page browser
  * loop, fade out. The jump table of the steps is 0x09AA87D8 (10 words). */
@@ -56,7 +57,7 @@ extern char *D_08A62D8C;
 extern char *D_08A631A0;
 extern s32 D_09A0B540;
 extern char *D_09A1FDDC;
-extern char *D_09A44C60;
+extern Unk09A44C60 *D_09A44C60;
 extern char D_09AA80C0_download_task[];
 extern s32 D_09BA4CF0_download_task;
 extern s32 D_09BA4CF8_download_task;
@@ -86,9 +87,9 @@ extern void func_088B97A0(Files *);
 extern void func_088BA2E0(s32, s32, s32, s32);
 extern void func_088BA494(s32, s32, u16);
 extern void func_088BA5BC(s32, s32, s32, s32);
-extern void func_088BA760(char *, s32, s32);
-extern void func_088BA860(char *);
-extern s32 func_088BEEC0(char *);
+extern void func_088BA760(Unk09A44C60 *, s32, s32);
+extern void func_088BA860(Unk09A44C60 *);
+extern s32 func_088BEEC0(Unk09A44C60 *);
 extern s32 func_0890732C(void);
 extern s32 func_089076FC(void);
 extern void func_08908B58(s32 (*)(s32), s32 (*)(s32));
@@ -218,7 +219,7 @@ extern "C" void func_09A96768_download_task(Task *self) {
         func_09A98288_download_task(self);
         break;
     case 5: {
-        char *store;
+        Unk09A44C60 *store;
 
         D_09BA4CF0_download_task = func_08898694(D_09A0B540, 0xC, 0x6800);
         self->buffer = func_08898694(D_09A0B540, 0xC, 0x50000);
@@ -226,8 +227,8 @@ extern "C" void func_09A96768_download_task(Task *self) {
         D_09BA4CFC_download_task = func_08898694(D_09A0B540, 0xC, 0x24000);
         func_088BA760(D_09A44C60, 0, 0);
         store = D_09A44C60;
-        D_089CC434->vfunc_20(0xC, *(s32 *)(store + 0x10), -1);
-        D_089CC434->vfunc_20(0xD, *(s32 *)(store + 0x14), -1);
+        D_089CC434->vfunc_20(0xC, (s32)store->unk10, -1);
+        D_089CC434->vfunc_20(0xD, (s32)store->unk14, -1);
         func_09A6AFF8_download_task(D_09AA80C0_download_task, 1);
         *(u8 *)(D_08A62C40 + 0x801A0) = 1;
         func_09A687D0_download_task();

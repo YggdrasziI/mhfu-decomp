@@ -6,16 +6,16 @@
  * Compares the two words at +0x980 with those at +0x16A0E0 of the image.
  */
 
-#include "unk_game.h"
+#include "unk_save.h"
 
 typedef int s32;
 
-s32 func_088C0554(char *arg0) {
+s32 func_088C0554(Unk09A44C60 *arg0) {
     s32 r;
 
     r = 0;
-    if (*(s32 *) (arg0 + 0x980) == (*(Unk09A44C60_94C **)(arg0 + 0x94C))->unk16A0DC.unk4[0] &&
-        *(s32 *) (arg0 + 0x984) == (*(Unk09A44C60_94C **)(arg0 + 0x94C))->unk16A0DC.unk4[1]) {
+    if (arg0->unk980[0] == arg0->unk94C->unk16A0DC.unk4[0] &&
+        arg0->unk980[1] == arg0->unk94C->unk16A0DC.unk4[1]) {
         r = 1;
     }
     return r;

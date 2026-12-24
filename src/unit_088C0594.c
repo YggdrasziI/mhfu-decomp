@@ -2,26 +2,16 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_save.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef int s32;
 
-/* layout of ScePspDateTime in pspsdk (psptypes.h) */
-typedef struct {
-    u16 year;
-    u16 month;
-    u16 day;
-    u16 hour;
-    u16 minute;
-    u16 second;
-    u32 microsecond;
-} ScePspDateTime;
-
 extern int sceRtcGetCurrentClockLocalTime(ScePspDateTime *);
 
-void func_088C0594(s32 arg0, char *arg1) {
+void func_088C0594(Unk09A44C60 *arg0, char *arg1) {
     ScePspDateTime t;
 
     sceRtcGetCurrentClockLocalTime(&t);

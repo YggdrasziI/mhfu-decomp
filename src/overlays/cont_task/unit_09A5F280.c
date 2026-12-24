@@ -1,7 +1,7 @@
 /* unit_09A5F280: 0x09A5F280-0x09A5F8B0, overlay cont_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F280_cont_task.
  */
-#include "unk_game.h"
+#include "unk_save.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -22,7 +22,7 @@ extern char *D_08A62C58;
 extern char *D_08A62C5C;
 extern s32 D_08A62D8C;
 extern char *D_09A4F0C4;
-extern char *D_09A44C60;
+extern Unk09A44C60 *D_09A44C60;
 extern char *D_09C1B720;
 extern s32 D_09A5FA80_cont_task[];
 extern F2 D_09A5FC00_cont_task;
@@ -39,10 +39,10 @@ extern void func_088664F8(char *);
 extern void func_08866C04(char *, s32, s32);
 extern void func_0886691C(char *, s32 *);
 extern void func_088DAFC8(char *);
-extern void func_088BA760(char *, s32, s32);
-extern s32 func_088BC7F0(char *);
-extern void func_088BA860(char *);
-extern void func_088C13E8(char *);
+extern void func_088BA760(Unk09A44C60 *, s32, s32);
+extern s32 func_088BC7F0(Unk09A44C60 *);
+extern void func_088BA860(Unk09A44C60 *);
+extern void func_088C13E8(Unk09A44C60 *);
 extern void func_09C19228(char *);
 extern void func_08866D40(char *);
 extern void func_088669F4(char *);

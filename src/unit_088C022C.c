@@ -10,7 +10,7 @@
  * blocks at +0x142300 (their names into +0x9B0, 0x28 bytes each, by
  * func_088C03CC).
  */
-#include "unk_game.h"
+#include "unk_save.h"
 
 typedef unsigned char u8;
 typedef int s32;
@@ -26,13 +26,13 @@ extern s32 memcmp(void *, void *, s32);
 extern void strcpy(char *, char *);
 extern char *func_08898694(s32, s32, s32);
 extern void func_08898748(s32, s32);
-extern s32 func_088C2BE0(char *, char *, char *);
-extern void func_088C2D74(char *, char *, s32, u8 *, s32);
+extern s32 func_088C2BE0(Unk09A44C60 *, char *, char *);
+extern void func_088C2D74(Unk09A44C60 *, char *, s32, u8 *, s32);
 extern s32 func_089040A0(char *, s32, u8 *);
 
-void func_088C03CC(char *arg0, char *blk, s32 i);
+void func_088C03CC(Unk09A44C60 *arg0, char *blk, s32 i);
 
-s32 func_088C022C(char *arg0, Unk09A44C60_94C *buf, s32 nocopy) {
+s32 func_088C022C(Unk09A44C60 *arg0, Unk09A44C60_94C *buf, s32 nocopy) {
     char *tmp;
     s32 i;
     char *e;
@@ -48,9 +48,9 @@ s32 func_088C022C(char *arg0, Unk09A44C60_94C *buf, s32 nocopy) {
     memcpy(&buf->unk16A0DC, &hdr, sizeof(Unk09A44C60_94C_16A0DC));
     if (memcmp(digest, hdr.unkC, 0x14) == 0) {
         tmp = func_08898694(D_09A0B540, 0x17, 0x6800);
-        memset(arg0 + 0x9B0, 0, 0xF0);
+        memset(&arg0->unk9B0, 0, 0xF0);
         for (i = 0, p = 0; i < 6; i++, p += 0x6810) {
-            e = (*(char **) (arg0 + 0x94C) + 0x142300) + (s32) p;
+            e = (((char *)arg0->unk94C) + 0x142300) + (s32) p;
             if (*(s32 *) e != 0) {
                 n = func_088C2BE0(arg0, tmp, e);
                 if (n != 0) {
@@ -67,7 +67,7 @@ s32 func_088C022C(char *arg0, Unk09A44C60_94C *buf, s32 nocopy) {
     return 0;
 }
 
-void func_088C03CC(char *arg0, char *blk, s32 i) {
+void func_088C03CC(Unk09A44C60 *arg0, char *blk, s32 i) {
     char *e;
     char **t;
 
@@ -75,5 +75,5 @@ void func_088C03CC(char *arg0, char *blk, s32 i) {
     t = (char **) (blk + (s32) e);
     t = &t[*(s32 *) (D_08A631A0 + 0xF7A574)];
     e = *t;
-    strcpy(arg0 + i * 0x28 + 0x9B0, *(char **) (e + (s32) blk) + (s32) blk);
+    strcpy((char *)arg0 + i * 0x28 + 0x9B0, *(char **) (e + (s32) blk) + (s32) blk);
 }

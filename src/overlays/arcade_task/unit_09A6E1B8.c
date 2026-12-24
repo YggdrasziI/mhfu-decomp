@@ -1,6 +1,8 @@
 /* unit_09A6E1B8: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6E1B8_arcade_task.
  */
+#include "unk_save.h"
+
 typedef signed char s8;
 #include "unk_game.h"
 
@@ -10,13 +12,13 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern char *D_09A44C60;
+extern Unk09A44C60 *D_09A44C60;
 
 s32 *func_09A6E1B8_arcade_task(char *self, u8 idx) {
     char *p;
     s32 off;
 
-    p = (char *)&(*(Unk09A44C60_94C **)(D_09A44C60 + 0x94C))->unk142300[idx];
+    p = (char *)&D_09A44C60->unk94C->unk142300[idx];
     off = *(s32 *)p;
     if (off == 0) {
         return 0;

@@ -17,6 +17,15 @@ owner's own project (CC0-1.0); its README lists the provenance of each tool.
 
 `LICENSE` (CC0-1.0) is the same as the sibling projects'.
 
+## pspsdk structures (`include/psp_utility.h`)
+
+The parameters of the savedata and message dialogs of the system, with their field names, follow
+[pspsdk](https://github.com/pspdev/pspsdk) (`src/utility/psputility.h`, `psputility_savedata.h`,
+`psputility_msgdialog.h` and `psptypes.h`; BSD license, read on 2026-12-24). Declarations only, written with plain types;
+enumerations became `int`, `st_size` is signed as the game compares it, and 0x80 bytes were added at the end of the message
+parameters, which the game gives as 0x2C4 bytes. Evidence: the game passes them to `sceUtilitySavedataInitStart` and
+`sceUtilityMsgDialogInitStart` with the sizes 0x600 and 0x2C4, and clears each of the smaller ones with its exact size.
+
 ## IJG JPEG library, release 6b (`src/jpeg-6b/`)
 
 The game links the Independent JPEG Group's library. Evidence (2026-11-20): the

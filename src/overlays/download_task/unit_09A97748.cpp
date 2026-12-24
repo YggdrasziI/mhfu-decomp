@@ -3,7 +3,7 @@
  *
  * Services the page browser asks of the game: memory, sounds, save data.
  */
-#include "unk_game.h"
+#include "unk_save.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -38,23 +38,6 @@ struct QuestArg {
     char *info;
 };
 
-struct Info {
-    char unk0[0x28];
-};
-
-/* Save data manager. */
-struct Store {
-    char pad0[0x34];
-    s32 result;           /* 0x34 */
-    char pad38[0x94C - 0x38];
-    Unk09A44C60_94C *save; /* 0x94C */
-    char pad950[0x970 - 0x950];
-    u8 busy;              /* 0x970 */
-    u8 unk971;            /* 0x971 */
-    char pad972[0x9B0 - 0x972];
-    Info info[1];         /* 0x9B0 */
-};
-
 extern "C" {
 extern Mgr *D_089CC434;
 extern Unk089CC438 *D_089CC438;
@@ -63,7 +46,7 @@ extern s32 **D_08A62D94;
 extern char *D_08A631A0;
 extern s32 D_09A0B540;
 extern char *D_09A1FDDC;
-extern Store *D_09A44C60;
+extern Unk09A44C60 *D_09A44C60;
 extern s32 D_09BA4CF0_download_task;
 extern s32 D_09BA4CF8_download_task[];
 extern u8 D_09BA4D00_download_task;
@@ -77,26 +60,26 @@ extern void func_08882D20(char *, s32, s32);
 extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_08898694(s32, s32, s32);
 extern void func_088987D4(s32, s32);
-extern void func_088BF858(Store *, s32);
-extern void func_088BFE54(Store *, s32);
-extern void func_088BFEF8(Store *, char *);
-extern s32 func_088C022C(Store *, Unk09A44C60_94C *, s32);
-extern void func_088C0468(Store *);
+extern void func_088BF858(Unk09A44C60 *, s32);
+extern void func_088BFE54(Unk09A44C60 *, s32);
+extern void func_088BFEF8(Unk09A44C60 *, char *);
+extern s32 func_088C022C(Unk09A44C60 *, Unk09A44C60_94C *, s32);
+extern void func_088C0468(Unk09A44C60 *);
 
 /* Copies the two option blocks of the game to the save data. */
-static inline void save_options(Store *st) {
-    memcpy(st->save, (char *)D_089CC438 + 0x6ADD8, 0xE);
-    memcpy(&st->save->unk10, (char *)D_089CC438 + 0x6ADE8, 0x14);
+static inline void save_options(Unk09A44C60 *st) {
+    memcpy(st->unk94C, (char *)D_089CC438 + 0x6ADD8, 0xE);
+    memcpy(&st->unk94C->unk10, (char *)D_089CC438 + 0x6ADE8, 0x14);
 }
 
-static inline void save_quest(Store *st, s32 index, char *data, char *name) {
-    memcpy(&st->save->unk142300[index], data, 0x6800);
-    memset(st->save->unk142300[index].unk6800, 0, 0x10);
-    strcpy(st->save->unk142300[index].unk6800, name);
+static inline void save_quest(Unk09A44C60 *st, s32 index, char *data, char *name) {
+    memcpy(&st->unk94C->unk142300[index], data, 0x6800);
+    memset(st->unk94C->unk142300[index].unk6800, 0, 0x10);
+    strcpy(st->unk94C->unk142300[index].unk6800, name);
 }
 
 static inline void save_flags(s32 flags) {
-    D_09A44C60->save->unk20 |= flags;
+    D_09A44C60->unk94C->unk20 |= flags;
     D_089CC438->unk6ADF8 |= flags;
 }
 
@@ -187,7 +170,7 @@ void func_09A97748_download_task(s32 service, void *arg) {
         ((s32 *)arg)[1] = D_09BA4CF8_download_task[*(s32 *)arg];
         break;
     case 9:
-        memset(D_09A44C60->save, 0, sizeof(Unk09A44C60_94C));
+        memset(D_09A44C60->unk94C, 0, sizeof(Unk09A44C60_94C));
         func_088BF858(D_09A44C60, 0);
         break;
     case 0xA:
@@ -206,16 +189,16 @@ void func_09A97748_download_task(s32 service, void *arg) {
         D_09BA4D00_download_task = 1;
         break;
     case 0xD:
-        if (D_09A44C60->busy != 0) {
+        if (D_09A44C60->unk970 != 0) {
             *(s32 *)arg = 1;
         } else {
             D_09BA4D00_download_task = 0;
             ((s32 *)arg)[0] = 0;
-            ((s32 *)arg)[1] = D_09A44C60->result;
+            ((s32 *)arg)[1] = D_09A44C60->unk18.base.result;
         }
         break;
     case 0xE:
-        if (func_088C022C(D_09A44C60, D_09A44C60->save, 1) != 0) {
+        if (func_088C022C(D_09A44C60, D_09A44C60->unk94C, 1) != 0) {
             *(s32 *)arg = 1;
         } else {
             *(s32 *)arg = 0;
@@ -235,8 +218,8 @@ void func_09A97748_download_task(s32 service, void *arg) {
         }
         break;
     case 0x12:
-        ((QuestArg *)arg)->info = D_09A44C60->info[((QuestArg *)arg)->index].unk0;
-        ((QuestArg *)arg)->name = D_09A44C60->save->unk142300[((QuestArg *)arg)->index].unk6800;
+        ((QuestArg *)arg)->info = D_09A44C60->unk9B0[((QuestArg *)arg)->index].unk0;
+        ((QuestArg *)arg)->name = D_09A44C60->unk94C->unk142300[((QuestArg *)arg)->index].unk6800;
         break;
     case 0x14:
         func_08882D20(D_08A62D8C, 0, 0x19FB);
@@ -256,7 +239,7 @@ void func_09A97748_download_task(s32 service, void *arg) {
         func_088BF858(D_09A44C60, 1);
         break;
     case 0x21:
-        *(s32 *)arg = D_09A44C60->save->unk20;
+        *(s32 *)arg = D_09A44C60->unk94C->unk20;
         break;
     case 0x26:
         if (*(u8 *)(D_09A1FDDC + 0xD) != 0) {

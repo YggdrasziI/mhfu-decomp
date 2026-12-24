@@ -1,7 +1,7 @@
 /* unit_09A63568: module edit_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A63568_edit_task.
  */
-#include "unk_game.h"
+#include "unk_save.h"
 
 /* Converts an imported save (pointers at +0x954 and +0x95C of D_09A44C60)
  * into the save block at D_089CC438 + 0x4A0. */
@@ -64,7 +64,7 @@ typedef struct {
 } Save;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_09A44C60;
+extern Unk09A44C60 *D_09A44C60;
 extern char *D_08A62C50;
 extern char *D_08A631A0;
 extern char D_0894932C[];
@@ -137,7 +137,7 @@ void func_09A63568_edit_task(char *self) {
     u16 id;
 
     f = (u32 *)((char *)D_089CC438 + 0x6ADE8);
-    g = *(u32 **)(D_09A44C60 + 0x95C);
+    g = D_09A44C60->unk95C;
     f[0] |= g[0];
     f[1] |= g[1];
     for (i = 0; i < sizeof(D_09A67E18_edit_task); i++) {
@@ -154,7 +154,7 @@ void func_09A63568_edit_task(char *self) {
     f[4] |= g[4] & 0x1BFF;
 
     s = (Save *)&D_089CC438->unk4A0;
-    q = *(char **)(D_09A44C60 + 0x954);
+    q = D_09A44C60->unk954;
     s->v18 = *(u16 *)(q + 0x66);
     s->v6924C = *(s32 *)(q + 0x68);
     s->v69250 = *(s32 *)(q + 0x6C);

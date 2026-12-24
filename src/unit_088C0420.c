@@ -5,17 +5,18 @@
  *
  * Checks the sum of the 0x1C3FC words at +0x950 against the word after them.
  */
+#include "unk_save.h"
 
 typedef int s32;
 typedef unsigned int u32;
 
-s32 func_088C0420(char *arg0) {
+s32 func_088C0420(Unk09A44C60 *arg0) {
     u32 *p;
     u32 sum;
     u32 *q;
     u32 i;
 
-    p = *(u32 **) (arg0 + 0x950);
+    p = (u32 *)arg0->unk950;
     sum = 0;
     i = 0;
     q = p;
