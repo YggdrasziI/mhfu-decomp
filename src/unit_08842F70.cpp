@@ -11,6 +11,7 @@
  * of the entry moves. func_08844FC8 takes s32 for its two u16 fields: with
  * u16 the last call keeps the pointer in a2 instead of a0.
  */
+#include "unk_stage.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -42,7 +43,7 @@ extern s32 D_0893B5FC[];
 extern s32 D_0893B608[];
 extern char *D_09C121B0;
 extern Ent D_09CDEF40[];
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern u16 *D_09CE470C[];
 extern s32 D_09A4F0C4;
 
@@ -173,7 +174,7 @@ extern "C" void func_08842F70(Unk089CBBEC *arg0, u16 arg1, u16 arg2, f32 scale, 
         }
     }
     side = arg0->unk578;
-    if (side == (u8)func_088446CC(arg0, *D_09CE470C[*(s32 *)(D_09A4F060 + 0x284) * 2])) {
+    if (side == (u8)func_088446CC(arg0, *D_09CE470C[D_09A4F060->unk284 * 2])) {
         x = sx * D_0893897C[idx * 2];
         y = sy * D_08938980[idx * 2];
         func_0882A9DC(arg0, (f32)arg1 + (x - 6.0f), (f32)arg2 + (y - 6.0f), 0x94);

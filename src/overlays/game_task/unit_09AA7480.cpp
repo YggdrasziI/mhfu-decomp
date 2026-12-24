@@ -1,8 +1,9 @@
 /* unit_09AA7480: 0x09AA7480-0x09AA826C, overlay game_task.ovl (ULES01213)
  *
  * Bounds (hypothesis): one function, func_09AA7480_game_task.
- * C++ for the virtual call (slot 0xA0) on *D_09A4F060.
+ * C++ for the virtual call (slot 0xA0) on (VA0 *)D_09A4F060->unk0.
  */
+#include "unk_stage.h"
 #include "unk_main.h"
 #include "unk_quest.h"
 #include "unk_game.h"
@@ -51,7 +52,7 @@ extern s32 D_08A62D8C;
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk08A631A0 *D_08A631A0;
 extern s32 D_09A1DAEC;
-extern VA0 **D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 
 extern Entry *func_08856884(Unk089CC438 *, s32);
 extern void func_09AA8270_game_task(Obj *, s32);
@@ -371,7 +372,7 @@ void func_09AA7480_game_task(Obj *p, s32 a1) {
         }
         break;
     case 0x9A:
-        if ((u8)(*D_09A4F060)->vA0() == 1) {
+        if ((u8)((VA0 *)D_09A4F060->unk0)->vA0() == 1) {
             if (p->f280 == 1) {
                 func_09A67778_game_task(p, 0, 0x66, 0);
             } else {

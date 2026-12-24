@@ -1,6 +1,7 @@
 /* unit_09AFF238: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AFF238_lobby_task.
  */
+#include "unk_stage.h"
 #include "unk_main.h"
 #pragma optimize_for_size off
 
@@ -26,10 +27,10 @@ struct C {
 typedef void (C::*PMF)();
 
 extern "C" {
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern Unk08A631A0 *D_08A631A0;
 extern u32 func_088900C4(Unk08A631A0 *, s32);
-extern void func_088C60FC(char *, s32, char *, s32, s32, s32);
+extern void func_088C60FC(Unk09A4F060 *, s32, char *, s32, s32, s32);
 }
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {

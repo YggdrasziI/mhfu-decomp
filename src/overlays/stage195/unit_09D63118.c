@@ -1,9 +1,11 @@
 /* unit_09D63118: module stage195 (ULES01213)
  * Bounds (hypothesis): one function, func_09D63118_stage195.
  */
+#include "unk_stage.h"
+
 typedef int s32;
 
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern char D_09D63790_stage195[];
 extern char D_09D637A0_stage195[];
 extern char D_09D637B0_stage195[];
@@ -24,7 +26,7 @@ extern char D_09D63890_stage195[];
 extern char D_09D638A0_stage195[];
 extern char D_09D638B0_stage195[];
 
-extern void func_088C3C54(char *, s32, s32, char *, s32, s32, s32, s32, unsigned short, s32, char *);
+extern void func_088C3C54(Unk09A4F060 *, s32, s32, char *, s32, s32, s32, s32, unsigned short, s32, char *);
 extern void func_088CACCC(s32);
 
 void func_09D63118_stage195(s32 arg0)

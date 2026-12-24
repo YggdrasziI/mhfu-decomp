@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A6C668_lobby_task.
  * Owns 0x09B033A0 (12 bytes of .data): pointer to member {0, -1, func_09A6CF80_lobby_task}.
  */
+#include "unk_stage.h"
 #include "unk_lobby.h"
 #include "unk_net.h"
 #include "unk_main.h"
@@ -59,7 +60,7 @@ extern Unk08A62C7C *D_08A62C7C;
 extern char *D_08A62D8C;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A0B544 *D_09A0B544;
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern char *D_09A4F0C4;
 extern char *D_09A4F0D0;
 extern char *D_09A5242C;
@@ -95,7 +96,7 @@ extern void func_0889942C(Unk09A0B544 *, char *);
 extern void func_08899954(Unk09A0B544 *, char *, char *, s32);
 extern void func_08899BB0(Unk09A0B544 *);
 extern void func_088B96D8(Mgr *, s32, s32);
-extern void func_088C31D0(char *);
+extern void func_088C31D0(Unk09A4F060 *);
 extern void func_088DAFC8(char *);
 extern s32 func_088DBEE0(char *);
 extern s32 func_088DC16C(char *);
@@ -207,12 +208,12 @@ extern "C" void func_09A6C668_lobby_task(char *arg0) {
         MAP_ID((char *)D_089CC438) = *(u16 *)(arg0 + 0x3C);
         {
             s32 area = D_089CC438->unk6AF10;
-            char *w = D_09A4F060;
+            Unk09A4F060 *w = D_09A4F060;
 
-            *(s32 *)(w + 0x284) = area;
-            *(u16 *)(w + 0x288) = *(u16 *)D_09CE470C[area][0];
+            w->unk284 = area;
+            w->unk288 = *(u16 *)D_09CE470C[area][0];
         }
-        *(u16 *)(D_09A4F060 + 0x288) = MAP_ID((char *)D_089CC438);
+        D_09A4F060->unk288 = MAP_ID((char *)D_089CC438);
         {
             char *p = D_089CC01C;
 

@@ -1,6 +1,7 @@
 /* unit_09C3E598: 0x09C3E598-0x09C3ED98, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C3E598_game_sub.
  */
+#include "unk_stage.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -81,7 +82,7 @@ struct Mgr {
 
 extern "C" {
 
-extern Mgr **D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern Unk089CC438 *D_089CC438;
 extern Area D_09CDEF40_game_sub[];
 
@@ -165,7 +166,7 @@ extern "C" s32 func_09C3E598_game_sub(void *arg0, char *obj, Vec *pos, Hdr *out,
                 }
                 if ((s32)(cnt > 0) == 1 && n < 5) {
                     f32 h = -(e->f28 * pos->x + e->f30 * pos->z + e->f34) / e->f2C;
-                    Flags *tb = (*D_09A4F060)->vfunc_28()->tbl;
+                    Flags *tb = ((Mgr *)D_09A4F060->unk0)->vfunc_28()->tbl;
                     Flags *fl = &tb[e->hdr.a];
                     if (!fl->b5) {
                         if (fl->b7) {

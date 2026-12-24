@@ -2,12 +2,13 @@
  *
  * Bounds (hypothesis): one function, func_09A6F2E0_game_task.
  */
+#include "unk_stage.h"
 
 typedef int s32;
 typedef unsigned char u8;
 
-extern s32 D_09A4F060;
-extern u8 func_088C6ADC(s32);
+extern Unk09A4F060 *D_09A4F060;
+extern u8 func_088C6ADC(Unk09A4F060 *);
 
 u8 func_09A6F2E0_game_task(char *self) {
     return func_088C6ADC(D_09A4F060) != 0;

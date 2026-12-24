@@ -12,6 +12,8 @@
  * one counter per loop; the vabs.s block is written in place (a nested
  * inline helper is not inlined). Names are hypotheses read from the code.
  */
+#include "unk_stage.h"
+
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -47,7 +49,7 @@ typedef struct Plane {
 
 extern "C" {
 
-extern Store **D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern u8 func_09C3A360_game_sub(void *, Vec *);
 extern Plane **func_09C3B670_game_sub(void *, Vec *);
 extern f32 func_09C3A220_game_sub(Vec *, Vec *, Vec *);
@@ -140,7 +142,7 @@ f32 func_09C3FB70_game_sub(void *arg0, Vec *pos, Vec *ref) {
     h[0] = pos->y;
     n = 0;
     if (func_09C3A360_game_sub(arg0, pos) == 1) {
-        t = (*D_09A4F060)->vfunc_28()->tbl;
+        t = ((Store *)D_09A4F060->unk0)->vfunc_28()->tbl;
         pp = func_09C3B670_game_sub(arg0, pos);
         for (i = 0; (u32)pp[i] != 0xFFFFFFFF; i++) {
             e = pp[i];

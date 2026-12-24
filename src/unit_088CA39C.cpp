@@ -6,6 +6,7 @@
  * C++: virtual calls (record table at vtable offset 0xB0, count at 0xAC,
  * as unit_088CA944). Registers each 0x20-byte record.
  */
+#include "unk_stage.h"
 #include "unk_game.h"
 
 typedef unsigned char u8;
@@ -29,12 +30,12 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
-extern s32 D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern s32 D_09A4F06C;
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern s32 func_088CDEDC(s32, s32, s32);
 extern void func_08885494(s32, s32, s32, s32, s32);
-extern s32 func_088C6BCC(s32, s32, s32, s32, s32, s32, char *, s32);
+extern s32 func_088C6BCC(Unk09A4F060 *, s32, s32, s32, s32, s32, char *, s32);
 extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
 
 void func_088CA39C(List *arg0) {

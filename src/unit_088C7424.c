@@ -13,6 +13,8 @@
  * 16-byte aligned.
  */
 
+#include "unk_stage.h"
+
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -42,16 +44,10 @@ typedef struct Area {
     char pad24[0x10];
 } Area;
 
-typedef struct Owner {
-    void *src;
-    char pad4[0x280];
-    s32 unk284;
-} Owner;
-
 extern u16 *D_09CE470C[];
-extern Area *func_088C7280(Owner *);
-extern s8 func_088C7298(Owner *);
-extern f32 func_088C75D4(Owner *, Vec *, Vec *, Vec *, f32);
+extern Area *func_088C7280(Unk09A4F060 *);
+extern s8 func_088C7298(Unk09A4F060 *);
+extern f32 func_088C75D4(Unk09A4F060 *, Vec *, Vec *, Vec *, f32);
 
 static inline void sqrt_p(f32 *px, f32 *pr) {
     asm {
@@ -61,7 +57,7 @@ static inline void sqrt_p(f32 *px, f32 *pr) {
     }
 }
 
-u16 func_088C7424(Owner *arg0, u16 arg1, Vec *arg2) {
+u16 func_088C7424(Unk09A4F060 *arg0, u16 arg1, Vec *arg2) {
     f32 sx;
     f32 sr;
     Vec v3 __attribute__((aligned(16)));

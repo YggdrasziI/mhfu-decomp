@@ -17,6 +17,7 @@
  * temporaries); func_09AB37A8 takes &o->v220 (left in a1 by the copy);
  * the spawn flag is a u8 so that the constant 1 is not propagated from it.
  */
+#include "unk_stage.h"
 #include "unk_main.h"
 #include "unk_camera.h"
 #include "unk_game.h"
@@ -213,7 +214,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk08A631A0 *D_08A631A0;
-extern Game **D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern char *D_09C121B0;
 extern char *D_09CFB898_game_sub;
 extern s8 D_089AA1C8[];
@@ -271,7 +272,7 @@ void func_09C771A8_game_sub(Obj *o) {
     u16 dur;
     u8 spawn;
 
-    g = *D_09A4F060;
+    g = (Game *)D_09A4F060->unk0;
     pl = o->owner;
     n = D_09CEB830_game_sub[o->kind];
     o->flags |= 0x10;

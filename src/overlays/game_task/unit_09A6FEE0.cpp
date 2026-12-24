@@ -5,12 +5,14 @@
 
 /* func_09A6FEE0_game_task (game_task.ovl, ULES01213)
  *
- * Scans the entries of the record returned by (*D_09A4F060)->v28() for the
+ * Scans the entries of the record returned by ((VObj *)D_09A4F060->unk0)->v28() for the
  * first one whose vertical band contains the object, whose horizontal
  * distance is within the entry radius and whose key matches; copies its
  * position and fields out and returns its h2 field (0 if none). Ent, Rec,
  * VObj and Obj are placeholder types; field names are their offsets.
  */
+#include "unk_stage.h"
+
 typedef int s32;
 typedef signed char s8;
 typedef unsigned char u8;
@@ -55,7 +57,7 @@ struct Obj {
 };
 
 extern "C" {
-extern VObj **D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 u16 func_09A6FEE0_game_task(Obj *o, f32 *pos, u16 *a2, u8 *a3, u8 key);
 }
 
@@ -77,11 +79,11 @@ u16 func_09A6FEE0_game_task(Obj *o, f32 *pos, u16 *a2, u8 *a3, u8 key) {
     s8 n;
     f32 dx, dz, d;
 
-    e = (*D_09A4F060)->v28()->p10;
+    e = ((VObj *)D_09A4F060->unk0)->v28()->p10;
     if (e == 0) {
         return 0;
     }
-    n = (*D_09A4F060)->v28()->b3E;
+    n = ((VObj *)D_09A4F060->unk0)->v28()->b3E;
     i = 0;
     if (n > 0) {
         do {

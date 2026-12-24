@@ -8,6 +8,8 @@
  * C++ for the virtual call through D_09A4F060. Names are hypotheses read
  * from the code.
  */
+#include "unk_stage.h"
+
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -65,7 +67,7 @@ typedef struct Obj {
 
 extern "C" {
 
-extern Mgr **D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 
 extern u8 func_09C41460_game_sub(Obj *o, Vec *a, Vec *b, f32 r);
 extern PackedTri **func_09C416B8_game_sub(Obj *o, s32 x, s32 y);
@@ -110,7 +112,7 @@ extern "C" u8 func_09C3E040_game_sub(Obj *o, Vec *to, Vec *from, Vec *out) {
     vec_copy(out, from);
     o->w254 = 0;
     found = 0;
-    flags = (*D_09A4F060)->vfunc_28()->flags;
+    flags = ((Mgr *)D_09A4F060->unk0)->vfunc_28()->flags;
     for (x = o->x0; x <= o->x1; x++) {
         for (y = o->y0; y <= o->y1; y++) {
             list = func_09C416B8_game_sub(o, x, y);

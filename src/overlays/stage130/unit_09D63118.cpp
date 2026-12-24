@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09D63118_stage130.
  * C++ for the virtual call through $t9.
  */
+#include "unk_stage.h"
+
 typedef short s16;
 typedef int s32;
 typedef float f32;
@@ -18,7 +20,7 @@ typedef struct Mgr {
 
 extern "C" {
 
-extern Mgr **D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern char D_09D63660_stage130[];
 extern char D_09D636B0_stage130[];
 extern char D_09D63720_stage130[];
@@ -26,10 +28,10 @@ extern char D_09D63730_stage130[];
 extern char D_09D63CF0_stage130[];
 extern char D_09D63D00_stage130[];
 
-extern void func_088C354C(Mgr **, char *);
-extern void func_088C493C(Mgr **, s32, char *, s32, s32, s32, s32, s32);
-extern void func_088C5174(Mgr **, char *);
-extern void func_088C5764(Mgr **, s32, s32, char *, float *);
+extern void func_088C354C(Unk09A4F060 *, char *);
+extern void func_088C493C(Unk09A4F060 *, s32, char *, s32, s32, s32, s32, s32);
+extern void func_088C5174(Unk09A4F060 *, char *);
+extern void func_088C5764(Unk09A4F060 *, s32, s32, char *, float *);
 extern void func_088CACCC(s32);
 
 static inline void vec_set(float *dst, float x, float y, float z, float w) {
@@ -60,7 +62,7 @@ void func_09D63118_stage130(s32 arg0) {
     z = 0.0f;
     do {
         vec_set(v, z, z, z, z);
-        func_088C5764(D_09A4F060, 2, (*D_09A4F060)->vfunc_28()->unk26, D_09D63730_stage130 + i * 16, v);
+        func_088C5764(D_09A4F060, 2, ((Mgr *)D_09A4F060->unk0)->vfunc_28()->unk26, D_09D63730_stage130 + i * 16, v);
     } while (++i < 10);
     func_088CACCC(arg0);
 }

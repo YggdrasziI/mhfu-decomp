@@ -8,6 +8,7 @@
  *
  * C++: the flag tests are bool conversions, and one virtual call.
  */
+#include "unk_stage.h"
 #include "unk_main.h"
 #include "unk_camera.h"
 #include "unk_quest.h"
@@ -43,7 +44,7 @@ extern Unk08A62C7C *D_08A62C7C;
 extern char *D_08A62D8C;
 extern char *D_08A62D90;
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern char *D_09A4F06C;
 extern char *D_09A4F0D0;
 extern u16 D_09CE4808[];
@@ -425,7 +426,7 @@ s32 func_088CD3FC(char *arg0, char *arg1) {
         id = *(u16 *)(D_08A62D90 + 0x28);
         vol = 0x7F;
         if (id == 0x197D) {
-            vol = ((Pair *) D_09CE4848)[*(u16 *)(D_09A4F060 + 0x288)].unk2;
+            vol = ((Pair *) D_09CE4848)[D_09A4F060->unk288].unk2;
         }
         func_08882E24(D_08A62D8C, 0, id, vol);
         func_08813DAC(D_089CBBE4);

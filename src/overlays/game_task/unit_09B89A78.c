@@ -1,6 +1,7 @@
 /* unit_09B89A78: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B89A78_game_task.
  */
+#include "unk_stage.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -83,7 +84,7 @@ typedef struct Obj {
 } Obj;
 
 extern Unk089CC438 *D_089CC438;
-extern char **D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern Unk09D19760 *D_09D19760;
 extern void func_08862354(Mtx *, char *);
 extern void func_0886171C(char *, s32, char *, s32);
@@ -178,8 +179,8 @@ void func_09B89A78_game_task(Obj *o, Part *part) {
     if (same_id(o->id, (char *)D_089CC438)) {
         switch (o->kind) {
         case 0:
-            mdl = *D_09A4F060 + 0x1D0;
-            pal = *D_09A4F060 + 0x70;
+            mdl = D_09A4F060->unk0 + 0x1D0;
+            pal = D_09A4F060->unk0 + 0x70;
             mtx_scale(&m, 2.0f, 2.0f, 1.0f);
             switch (o->id) {
             case 0xC:
@@ -212,8 +213,8 @@ void func_09B89A78_game_task(Obj *o, Part *part) {
             n = 0x85;
             break;
         case 4:
-            mdl = *D_09A4F060 + 0x1D0;
-            pal = *D_09A4F060 + 0x70;
+            mdl = D_09A4F060->unk0 + 0x1D0;
+            pal = D_09A4F060->unk0 + 0x70;
             mtx_identity(&m);
             switch (o->id) {
             case 0xB:
@@ -235,8 +236,8 @@ void func_09B89A78_game_task(Obj *o, Part *part) {
             }
             break;
         case 6:
-            mdl = *D_09A4F060 + 0x1D0;
-            pal = *D_09A4F060 + 0x70;
+            mdl = D_09A4F060->unk0 + 0x1D0;
+            pal = D_09A4F060->unk0 + 0x70;
             mtx_scale(&m, 1.7f, 1.0f, 1.7f);
             switch (o->id) {
             case 0x5E:

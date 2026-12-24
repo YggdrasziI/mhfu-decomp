@@ -1,6 +1,7 @@
 /* unit_09A747F0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A747F0_lobby_task.
  */
+#include "unk_stage.h"
 #include "unk_lobby.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
@@ -49,7 +50,7 @@ extern char *D_08A62D90;
 extern Unk09D19760 *D_09D19760;
 extern char *D_09CFB898;
 extern s32 D_09A4F0C4;
-extern VObj **D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern char *D_09B23A98_lobby_task;
 extern char *func_088DCEBC(s32, s32);
@@ -61,8 +62,8 @@ extern s32 func_08882F64(char *, s32);
 extern u16 func_08886048(char *);
 extern s32 func_08886064(char *);
 extern void func_08886074(char *, u16);
-extern void func_088C6B84(char *);
-extern void func_088C6D2C(char *);
+extern void func_088C6B84(Unk09A4F060 *);
+extern void func_088C6D2C(Unk09A4F060 *);
 extern void func_09C1AEC0(char *);
 extern void func_09C1C0F0(char *, s32);
 extern void func_09C2C0F8(Unk09D19760 *);
@@ -125,8 +126,8 @@ extern "C" void func_09A747F0_lobby_task(char *arg0) {
             if (*(u8 *)D_09CFB898 == 1) {
                 func_09C9A010(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
             }
-            func_088C6B84((char *)D_09A4F060);
-            func_088C6D2C((char *)D_09A4F060);
+            func_088C6B84(D_09A4F060);
+            func_088C6D2C(D_09A4F060);
             STATE(arg0) = 0;
             {
                 PMF pm = &C::func_09A6DDD0_lobby_task;

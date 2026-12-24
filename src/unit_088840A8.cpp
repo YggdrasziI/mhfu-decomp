@@ -1,3 +1,4 @@
+#include "unk_stage.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 /* unit_088840A8: 0x088840A8-0x088846F4 (ULES01213)
@@ -5,7 +6,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  *
  * Optimized for speed (saved registers). C++: virtual call 0x28 on
- * *D_09A4F060. Owns its jump table (6 words, jtbl_08931954 at 0x08931954).
+ * (Store *)D_09A4F060->unk0. Owns its jump table (6 words, jtbl_08931954 at 0x08931954).
  */
 
 typedef int s32;
@@ -42,7 +43,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
-extern Store **D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 
 extern char *func_088DCEBC(s32, s32);
 extern f32 func_09C35790(Vec4 *, Vec4 *, Vec4 *, f32 *);
@@ -111,7 +112,7 @@ s32 func_088840A8(char *arg0, u32 arg1, s32 arg2, f32 *arg3, s32 *arg4, f32 *arg
     p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     dist2 = 0.0f;
     result = 0;
-    e = (*D_09A4F060)->vfunc_28()->ent;
+    e = ((Store *)D_09A4F060->unk0)->vfunc_28()->ent;
     if (e != 0) {
         best = -1.0f;
         type2 = 0;
@@ -119,7 +120,7 @@ s32 func_088840A8(char *arg0, u32 arg1, s32 arg2, f32 *arg3, s32 *arg4, f32 *arg
         type1 = 0;
         v48 = 0;
         flags = 0;
-        count = (*D_09A4F060)->vfunc_28()->count;
+        count = ((Store *)D_09A4F060->unk0)->vfunc_28()->count;
         if (count != 0) {
         for (i = 0; i < count; i++, e++) {
             vec.w = 0.0f;

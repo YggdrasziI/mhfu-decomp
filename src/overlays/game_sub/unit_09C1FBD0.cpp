@@ -1,6 +1,7 @@
 /* unit_09C1FBD0: 0x09C1FBD0-0x09C1FDF0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1FBD0_game_sub.
  */
+#include "unk_stage.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_nodes.h"
@@ -31,7 +32,7 @@ extern Unk089CC438 *D_089CC438;
 extern char *D_089CC01C;
 extern Unk089CBBEC *D_089CBBEC;
 extern s32 D_09A4F0C4;
-extern V24 **D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern s32 D_09B23A98;
 extern Unk09B22D70 *D_09B22D70;
 extern Unk09D19760 *D_09D19760_game_sub;
@@ -41,7 +42,7 @@ extern void func_0884D790(char *, s16, s32);
 extern s32 func_09C27418_game_sub(char *);
 extern void func_09ADC3C8(s32);
 extern void func_09C2C0F8_game_sub(Unk09D19760 *);
-extern void func_088C349C(V24 **);
+extern void func_088C349C(Unk09A4F060 *);
 extern void func_09ADC250(s32);
 extern void func_09C9A010_game_sub(char *);
 extern void func_09C57BA0_game_sub(char *, s32);
@@ -77,7 +78,7 @@ void func_09C1FBD0_game_sub(char *arg0) {
     case 3:
         func_09C9A010_game_sub(p);
         func_09C57BA0_game_sub(p, 1);
-        (*D_09A4F060)->vfunc_24();
+        ((V24 *)D_09A4F060->unk0)->vfunc_24();
         func_09C1AEC0_game_sub(D_09CFB898_game_sub);
         func_09ADBB50(D_09B23A98, D_089CC438->unk6AF0E);
         func_0884D790(D_089CC01C, 8, 0);

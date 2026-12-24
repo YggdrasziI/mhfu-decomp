@@ -11,6 +11,8 @@
  * key in a table; finds the 0x34-byte area record that contains a point.
  */
 
+#include "unk_stage.h"
+
 #pragma exceptions off
 
 typedef signed char s8;
@@ -26,12 +28,6 @@ typedef struct Node : V0C_0 {
     struct Node *prev;
     struct Node *next;
 } Node;
-
-typedef struct Obj {
-    char pad0[0xA28C];
-    char heap[0x54];
-    Node *head;
-} Obj;
 
 typedef struct Vec {
     f32 x;
@@ -60,12 +56,6 @@ typedef struct Source {
     virtual s8 vfunc_30(s32);
 } Source;
 
-typedef struct Owner {
-    Source *src;
-    char pad4[0x280];
-    s32 unk284;
-} Owner;
-
 typedef struct Table {
     s32 count;
     u16 *keys;
@@ -77,12 +67,12 @@ extern Table D_09CE4708[];
 extern void func_08859C40(void *, Node *);
 extern s32 func_09C36758(Vec *, Vec *, Vec *, f32, f32);
 
-void func_088C7184(Obj *arg0, Node *arg1) {
+void func_088C7184(Unk09A4F060 *arg0, Node *arg1) {
     Node *next;
 
     next = arg1->next;
-    if (arg0->head == arg1) {
-        arg0->head = next;
+    if ((Node *)arg0->unkA2E0 == arg1) {
+        arg0->unkA2E0 = (char *)next;
         if (next != 0) {
             next->prev = 0;
         }
@@ -95,11 +85,11 @@ void func_088C7184(Obj *arg0, Node *arg1) {
     if (arg1 != 0) {
         arg1->vfunc_08(1);
     }
-    func_08859C40(arg0->heap, arg1);
+    func_08859C40(&arg0->unkA28C, arg1);
 }
 
 #pragma optimize_for_size off
-u16 func_088C722C(s32 arg0, s32 arg1, u16 arg2) {
+u16 func_088C722C(Unk09A4F060 *arg0, s32 arg1, u16 arg2) {
     s32 i;
 
     for (i = 0; i < D_09CE4708[arg1].count; i++) {
@@ -111,16 +101,16 @@ u16 func_088C722C(s32 arg0, s32 arg1, u16 arg2) {
 }
 
 #pragma optimize_for_size reset
-Area *func_088C7280(Owner *arg0) {
-    return arg0->src->vfunc_2C(arg0->unk284);
+Area *func_088C7280(Unk09A4F060 *arg0) {
+    return ((Source *)arg0->unk0)->vfunc_2C(arg0->unk284);
 }
 
-s8 func_088C7298(Owner *arg0) {
-    return arg0->src->vfunc_30(arg0->unk284);
+s8 func_088C7298(Unk09A4F060 *arg0) {
+    return ((Source *)arg0->unk0)->vfunc_30(arg0->unk284);
 }
 
 #pragma optimize_for_size off
-Area *func_088C72B0(Owner *arg0, Vec *arg1) {
+Area *func_088C72B0(Unk09A4F060 *arg0, Vec *arg1) {
     Area *a;
     s8 i;
     Vec v1;

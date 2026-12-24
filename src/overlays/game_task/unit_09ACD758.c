@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09ACD758_game_task.
  * Owns its jump table jtbl_09C0D018 (6 words, 0x09C0D018-0x09C0D030).
  */
+#include "unk_stage.h"
 #include "unk_main.h"
 #include "unk_objects.h"
 
@@ -122,9 +123,9 @@ typedef union Msg {
 } Msg;
 
 extern Unk08A631A0 *D_08A631A0;
-extern s32 D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 
-extern s32 func_088C7774(s32, u16);
+extern s32 func_088C7774(Unk09A4F060 *, u16);
 extern void func_088AB4DC(u8, s32, s32, s32, Msg *);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern char *func_08865F68(UnkObj_A *, s32);

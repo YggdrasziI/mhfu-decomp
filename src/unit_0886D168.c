@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_stage.h"
 #include "unk_quest.h"
 
 /* func_0886D168 */
@@ -12,7 +13,7 @@ typedef int s32;
 
 extern char *D_09C121B0;
 extern char D_08A62C9C;
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern void func_09AD7C88(char *, s8);
 extern void func_0886CE10(Unk08A62C7C *, s32);
 
@@ -36,7 +37,7 @@ void func_0886D168(Unk08A62C7C *arg0) {
     }
     for (j = arg0->unk21 - 1; j >= 0; j--) {
         s8 k = *(&D_08A62C9C + j);
-        if ((*(u8 *)(D_09A4F060 + k * 32 + 0x1E) & 1) == 0) {
+        if ((D_09A4F060->unk4[k].unk1A & 1) == 0) {
             func_0886CE10(arg0, k);
         }
     }

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A66098_game_task.
  */
+#include "unk_stage.h"
 #include "unk_camera.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -67,7 +68,7 @@ extern Mgr *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_09A44C5C;
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern Table *D_09A4F0D0;
 
 extern void func_09A686C0_game_task(char *);
@@ -75,10 +76,10 @@ extern void func_08865BD0(UnkObj_A *);
 extern s32 func_08814048(Unk089CBBE4 *, char *);
 extern s32 func_09A631A8_game_task(char *);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
-extern s32 func_088C72B0(char *, char *);
+extern s32 func_088C72B0(Unk09A4F060 *, char *);
 extern void func_09A635D8_game_task(char *);
 extern s32 func_088DE7C8(Table *);
-extern u16 func_088C7424(char *, u16, char *);
+extern u16 func_088C7424(Unk09A4F060 *, u16, char *);
 extern s32 func_088564F8(Unk089CC438 *);
 extern void func_088B87B0(Mgr *, u8);
 extern void func_088DDA44(Table *);

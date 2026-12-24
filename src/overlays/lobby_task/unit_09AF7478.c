@@ -1,6 +1,7 @@
 /* unit_09AF7478: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AF7478_lobby_task.
  */
+#include "unk_stage.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -62,8 +63,8 @@ typedef struct Obj {
 extern char *D_08A62D8C;
 extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_08897BD8(Vec *, Vec *, Vec *);
-extern char *D_09A4F060;
-extern void func_088C60FC(char *, s32, char *, s32, Vec *, Vec *);
+extern Unk09A4F060 *D_09A4F060;
+extern void func_088C60FC(Unk09A4F060 *, s32, char *, s32, Vec *, Vec *);
 extern void func_09C75800(Vec *, s32, f32);
 
 static inline void mtx_euler(Mtx *m, float x, float y, float z) {

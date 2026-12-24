@@ -5,7 +5,7 @@
 
 /* unit_09CBD948: func_09CBD948_game_sub, overlay game_sub.ovl (ULES01213)
  *
- * When the halfword at +0x3A0 of *D_09A4F060 is neither 1 nor 2, compares
+ * When the halfword at +0x3A0 of D_09A4F060->unk0 is neither 1 nor 2, compares
  * the pointer to member at +0x1C with a constant pointer to a VIRTUAL
  * member: the compiler emits {0, 0x18, 0} in the unit's .data, 12 bytes at
  * 0x09CF8618, with no relocation (fifth virtual function). When equal,
@@ -14,6 +14,8 @@
  * 1-or-2 test is one bool expression (beq/beql with the 1 in the slot);
  * the bool result of the PMF compare is tested against true.
  */
+
+#include "unk_stage.h"
 
 typedef int s32;
 typedef short s16;
@@ -27,12 +29,12 @@ struct C {
 };
 typedef void (C::*PMF)();
 extern "C" {
-extern char **D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern s32 D_089CBFFC;
 extern s32 func_0884CBD8(s32, s32, char *, char *, s32);
 
 void func_09CBD948_game_sub(char *arg0) {
-    s16 h = *(s16 *)(*D_09A4F060 + 0x3A0);
+    s16 h = *(s16 *)(D_09A4F060->unk0 + 0x3A0);
     bool f = h == 1 || h == 2;
     if ((u8)f != 1) {
         PMF pm = &C::v4;

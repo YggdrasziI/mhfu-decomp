@@ -5,12 +5,14 @@
 
 /* func_09AACFC8_game_task (game_task.ovl, ULES01213)
  *
- * Scans the entries of the record returned by (*D_09A4F060)->v28() and returns
+ * Scans the entries of the record returned by ((VObj *)D_09A4F060->unk0)->v28() and returns
  * the halfword at +0x16 of the first entry whose vertical band contains the
  * object and whose horizontal distance is within the entry radius, 0xFFFF
  * otherwise. Ent, Rec, VObj and Obj are placeholder types; field names are
  * their offsets.
  */
+#include "unk_stage.h"
+
 typedef int s32;
 typedef signed char s8;
 typedef unsigned short u16;
@@ -53,7 +55,7 @@ struct Obj {
 };
 
 extern "C" {
-extern VObj **D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 u16 func_09AACFC8_game_task(Obj *o);
 }
 
@@ -75,11 +77,11 @@ u16 func_09AACFC8_game_task(Obj *o) {
     s8 n;
     f32 dx, dz, d;
 
-    e = (*D_09A4F060)->v28()->p10;
+    e = ((VObj *)D_09A4F060->unk0)->v28()->p10;
     if (e == 0) {
         return 0xFFFF;
     }
-    n = (*D_09A4F060)->v28()->b3E;
+    n = ((VObj *)D_09A4F060->unk0)->v28()->b3E;
     i = 0;
     if (n > 0) {
         do {

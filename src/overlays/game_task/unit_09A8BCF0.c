@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A8BCF0_game_task.
  */
+#include "unk_stage.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -148,7 +149,7 @@ typedef struct Entry {
 } Entry;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern Entry D_09CE2150[];
 
 extern void func_088D5C74(Unk09A652A0 *, s32, s32, s32);
@@ -159,8 +160,8 @@ extern void func_088DAA54(Unk09A652A0 *);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 
 static inline u8 area_ready(void) {
-    char *g = D_09A4F060;
-    if (*(u8 *)(g + 0xA2C8) == 1 && (s32)(D_09CE2150[*(u16 *)(g + 0x288)].b0 == 1) == 1) {
+    Unk09A4F060 *g = D_09A4F060;
+    if (g->unkA2C8 == 1 && (s32)(D_09CE2150[g->unk288].b0 == 1) == 1) {
         return 1;
     }
     return 0;
@@ -189,7 +190,7 @@ void func_09A8BCF0_game_task(Unk09A652A0 *t) {
                 func_088DAA54(t);
             } else if (area_ready() == 1 && t->unk114A == 0) {
                 Vec v;
-                Vec *p = (Vec *)(*(char * volatile *)&D_09A4F060 + 0x22D8 + 0x7FF8);
+                Vec *p = (Vec *)((*(Unk09A4F060 * volatile *)&D_09A4F060)->unkA2D0);
                 f32 a;
                 u16 d;
                 v.x = p->x - t->unk200;

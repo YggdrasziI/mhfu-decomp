@@ -1,13 +1,14 @@
 /* unit_09C3F640: 0x09C3F640-0x09C3FB6C, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C3F640_game_sub.
  */
+#include "unk_stage.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 /* func_09C3F640_game_sub: collects the heights of the planes returned by
  * func_09C3B670_game_sub that contain the x/z position (at most five, the
  * first slot preset to the position's height; flag bits of each plane read
- * through the virtual call 0x28 on *D_09A4F060), then stores the lowest one
+ * through the virtual call 0x28 on (Mgr *)D_09A4F060->unk0), then stores the lowest one
  * above the position, else the highest one, into *out. Names are hypotheses
  * read from the code. VFPU code in asm blocks. Optimized for speed; the two
  * selection loops each have their own counter (register order).
@@ -63,7 +64,7 @@ struct Mgr {
 
 extern "C" {
 
-extern Mgr **D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern Unk089CC438 *D_089CC438;
 extern Area D_09CDEF40_game_sub[];
 
@@ -126,7 +127,7 @@ s32 func_09C3F640_game_sub(void *arg0, UnkObj_A *ent, Vec *pos, f32 *out) {
             }
             if ((s32)(cnt > 0) == 1 && n < 5) {
                 f32 y = -(e->f28 * pos->x + e->f30 * pos->z + e->f34) / e->f2C;
-                Flags *tbl = (*D_09A4F060)->vfunc_28()->tbl;
+                Flags *tbl = ((Mgr *)D_09A4F060->unk0)->vfunc_28()->tbl;
                 if (tbl[e->id].unk0_7) {
                     ent->unk410 |= 0x40;
                 }

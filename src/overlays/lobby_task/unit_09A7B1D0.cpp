@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A7B1D0_lobby_task.
  */
+#include "unk_stage.h"
 #include "unk_lobby.h"
 #include "unk_main.h"
 
@@ -27,10 +28,10 @@ extern void func_08898748(s32, s32);
 extern s32 func_08898694(s32, s32, s32);
 
 extern Unk08A631A0 *D_08A631A0;
-extern s32 D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern u16 D_09B03EC0_lobby_task[][6];
 
-extern u16 func_088C722C(s32, s32, u16);
+extern u16 func_088C722C(Unk09A4F060 *, s32, u16);
 
 s32 func_09A7B1D0_lobby_task(Unk09B22D70 *p, u16 arg1) {
     s32 r;

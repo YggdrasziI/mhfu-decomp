@@ -1,6 +1,7 @@
 /* unit_09ADC478: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ADC478_lobby_task.
  */
+#include "unk_stage.h"
 #include "unk_lobby.h"
 #include "unk_game.h"
 
@@ -18,14 +19,14 @@ typedef struct Entry {
 
 extern Unk089CC438 *D_089CC438;
 extern char *D_09A0FDC4;
-extern s32 D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern char *D_09CFBBF0;
 extern Entry *D_09B0AD68_lobby_task[];
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u8 *D_09B23B20_lobby_task;
 
 extern u8 func_0884FB38(Unk089CC438 *, s32);
-extern u16 func_088C722C(s32, s32, u16);
+extern u16 func_088C722C(Unk09A4F060 *, s32, u16);
 extern u8 func_09A794C8_lobby_task(char *);
 
 static inline s32 is_step(u8 n) {

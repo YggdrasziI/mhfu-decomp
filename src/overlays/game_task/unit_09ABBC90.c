@@ -3,6 +3,7 @@
  * The id is passed to conv_id twice, as a u32 copy and as the u16 itself: with
  * one variable the two saved registers (s2/s5) are swapped.
  */
+#include "unk_stage.h"
 #include "unk_game.h"
 #pragma opt_rebuildconditionals off
 #pragma opt_strength_reduction off
@@ -73,7 +74,7 @@ typedef struct Obj {
 
 #include "unk_records.h"
 
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern char *D_09D1A060;
 extern Unk089CC438 *D_089CC438;
 extern u16 D_09CE4808[];
@@ -171,8 +172,8 @@ static inline u16 map_x(u32 id, u16 d, s32 e) {
     return (v != 0xFFFF) ? v : id;
 }
 
-static inline u16 base_x(char *g, u32 id, u16 d, s32 e) {
-    s32 f = cur_flag(g);
+static inline u16 base_x(Unk09A4F060 *g, u32 id, u16 d, s32 e) {
+    s32 f = cur_flag((char *)g);
     if (f == D_09CE5008[d]) {
         return id;
     }
@@ -180,7 +181,7 @@ static inline u16 base_x(char *g, u32 id, u16 d, s32 e) {
 }
 
 static inline u16 conv_id(s32 v, u16 id) {
-    char *g = D_09A4F060;
+    Unk09A4F060 *g = D_09A4F060;
 
     if (id == 0xFFFF) {
         return id;
@@ -189,7 +190,7 @@ static inline u16 conv_id(s32 v, u16 id) {
 }
 
 static inline s32 cur_flag2(void) {
-    if (D_09CE4808[*(s32 *)(D_09A4F060 + 0x284)] == 0xFFFF) {
+    if (D_09CE4808[D_09A4F060->unk284] == 0xFFFF) {
         return 0;
     }
     return 1;

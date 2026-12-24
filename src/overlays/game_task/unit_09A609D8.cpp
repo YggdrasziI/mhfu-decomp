@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A609D8_game_task.
  */
+#include "unk_stage.h"
 #include "unk_main.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
@@ -30,7 +31,7 @@ extern s32 D_089CC01C;
 extern s32 D_08A62D8C;
 extern char *D_08A62D90;
 extern Unk08A631A0 *D_08A631A0;
-extern s32 D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern s32 D_09A4F06C;
 extern s32 D_09A4F0C4;
 extern s32 D_09A4F0D0;
@@ -42,17 +43,17 @@ extern void func_08885870(s32, s32, s32);
 extern void func_09A62EF0_game_task(char *);
 extern void func_08885530(s32, s32);
 extern void func_088807CC(s32, u16);
-extern void func_088C6A90(s32);
+extern void func_088C6A90(Unk09A4F060 *);
 extern void func_088DDF50(s32, s32);
 extern void func_09C2C0F8(Unk09D19760 *);
 extern void func_09A65130_game_task(char *, u16);
 extern void func_08890144(Unk08A631A0 *, s32, s32);
 extern s32 func_088901E0(Unk08A631A0 *, ...);
 extern void func_088901F8(Unk08A631A0 *, u16, s32);
-extern void func_088C6A3C(s32);
+extern void func_088C6A3C(Unk09A4F060 *);
 extern s32 func_09A62C10_game_task(char *);
 extern void func_088CDBF4(s32, s32);
-extern s32 func_088C6AD4(s32);
+extern s32 func_088C6AD4(Unk09A4F060 *);
 extern void func_09A63988_game_task(char *);
 extern void func_09A60D80_game_task(char *);
 extern u8 func_08881970(s32);
@@ -100,7 +101,7 @@ void func_09A609D8_game_task(char *arg0, s32 arg1, s32 arg2, s32 arg3) {
         func_09C2C0F8(D_09D19760);
         func_09A65130_game_task(D_08A62D90, *(u16 *)(arg0 + 0x1C));
         D_089CC438->unk6AF0E = *(u16 *)(arg0 + 0x1C);
-        *(u16 *)(D_09A4F060 + 0x288) = *(u16 *)(arg0 + 0x1C);
+        D_09A4F060->unk288 = *(u16 *)(arg0 + 0x1C);
         *(char **)(arg0 + 0x50) = arg0 + 0x20;
         *(s32 *)(arg0 + 0x4C) = 0;
         (*(s32 *)(arg0 + 0x34))++;

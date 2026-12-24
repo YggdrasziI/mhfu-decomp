@@ -1,6 +1,7 @@
 /* unit_09D1F570: module em58 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1F570_em58.
  */
+#include "unk_stage.h"
 #include "unk_game.h"
 
 /* func_09D1F570_em58: state machine on the byte at +0x1D5 (cases 0-3), then a func_09AD7EA8 check; both exits set the position and call the virtual method at vtable +0x88. C++ for the virtual call. */
@@ -46,7 +47,7 @@ struct Obj {
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern u16 D_09CE4808[];
 extern u16 D_09CE5192, D_09CE53AA; /* D_09CE5008[0xC5], D_09CE5220[0xC5] */
 extern void func_08865E40(Obj *);
@@ -90,8 +91,8 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-static inline s32 cur_flag(char *g) {
-    if (D_09CE4808[*(s32 *)(g + 0x284)] == 0xFFFF) {
+static inline s32 cur_flag(Unk09A4F060 *g) {
+    if (D_09CE4808[g->unk284] == 0xFFFF) {
         return 0;
     }
     return 1;

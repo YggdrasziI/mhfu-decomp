@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AD7750_game_task.
  */
-
+#include "unk_stage.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -11,7 +11,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 
 extern void func_09AD7C88_game_task(char *);
 extern void func_09C6F4B8(f32 *, s32, f32);
@@ -24,7 +24,7 @@ extern void func_09C6F4B8(f32 *, s32, f32);
  * effect above the entry position with a size growing with the timer.
  */
 void func_09AD7750_game_task(char *o) {
-    char *e;
+    Unk09A4F060_4 *e;
     f32 *pos;
     f32 v[4];
     f32 s;
@@ -32,10 +32,10 @@ void func_09AD7750_game_task(char *o) {
     if (*(s8 *)(o + 0x630) == -1) {
         return;
     }
-    e = D_09A4F060 + *(s8 *)(o + 0x630) * 32;
-    pos = (f32 *)(e + 4);
-    if (*(s8 *)(o + 0x631) > *(u16 *)(e + 0x16)) {
-        *(s8 *)(o + 0x631) = *(u16 *)(e + 0x16);
+    e = &D_09A4F060->unk4[*(s8 *)(o + 0x630)];
+    pos = &e->unk0;
+    if (*(s8 *)(o + 0x631) > e->unk12) {
+        *(s8 *)(o + 0x631) = e->unk12;
         if (*(s8 *)(o + 0x631) <= 0) {
             func_09AD7C88_game_task(o);
             return;

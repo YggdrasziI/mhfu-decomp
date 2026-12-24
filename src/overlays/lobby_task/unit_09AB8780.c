@@ -5,6 +5,7 @@
  * Owns the jump table at 0x09B0F4C0 (9 words). Names are hypotheses read from
  * the code.
  */
+#include "unk_stage.h"
 #include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -60,7 +61,7 @@ typedef struct Obj {
 
 extern u32 *D_089CC000;
 extern Unk089CC438 *D_089CC438;
-extern char **D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern Unk09D19760 *D_09D19760;
 extern char *D_09B23948_lobby_task;
 extern F2 D_09B08630_lobby_task;
@@ -77,7 +78,7 @@ extern u8 *func_08862768(char *, s32, s32);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern s32 func_08897BD8(Vec *, Vec *, Vec *);
-extern void func_088C5B74(char *, s32, Obj *, s16, Vec *, Mtx *);
+extern void func_088C5B74(Unk09A4F060 *, s32, Obj *, s16, Vec *, Mtx *);
 extern s32 func_09C1F5D8(void);
 extern void func_09C58C50(u16, u16, u8, Vec *, f32);
 extern void func_09C610C8(Pair *, s32, f32);
@@ -415,8 +416,8 @@ void func_09AB8780_lobby_task(Obj *o) {
                 u8 n;
 
                 part0 = 0x10;
-                mdl = *D_09A4F060 + 0x1D0;
-                tex = *D_09A4F060 + 0x70;
+                mdl = D_09A4F060->unk0 + 0x1D0;
+                tex = D_09A4F060->unk0 + 0x70;
                 *D_089CC000++ = 0x17000000;
                 switch (o->id) {
                 case 0x403:
@@ -580,8 +581,8 @@ void func_09AB8780_lobby_task(Obj *o) {
                 vec_set(&rot, 0.36651915f, 0.17453294f, 1.3613569f, 0.0f);
                 vec_set(&pos, 17.0f, 0.9f, 22.0f, 0.0f);
                 *D_089CC000++ = 0x17000000;
-                mdl = *D_09A4F060 + 0x1D0;
-                tex = *D_09A4F060 + 0x70;
+                mdl = D_09A4F060->unk0 + 0x1D0;
+                tex = D_09A4F060->unk0 + 0x70;
                 func_08865044((char *)o, &m, 6, &pos, &rot, &scale);
                 func_08862354(&m, mdl + 0x10);
                 func_0886171C(mdl, 0, tex, (u8)part0);
@@ -697,7 +698,7 @@ void func_09AB8780_lobby_task(Obj *o) {
                         at.y = j->m[13];
                         at.z = j->m[14];
                         func_08897BD8(&at, &at, &pos);
-                        func_088C5B74((char *)D_09A4F060, 1, o, part, &at, j);
+                        func_088C5B74(D_09A4F060, 1, o, part, &at, j);
                         o->h4F6 = 1;
                     } else {
                         part = -1;
@@ -722,7 +723,7 @@ void func_09AB8780_lobby_task(Obj *o) {
                         at.y = j->m[13];
                         at.z = j->m[14];
                         func_08897BD8(&at, &at, &pos);
-                        func_088C5B74((char *)D_09A4F060, 2, o, part, &at, j);
+                        func_088C5B74(D_09A4F060, 2, o, part, &at, j);
                         o->h4F6 = 1;
                     } else {
                         part = -1;
@@ -747,7 +748,7 @@ void func_09AB8780_lobby_task(Obj *o) {
                         at.y = j->m[13];
                         at.z = j->m[14];
                         func_08897BD8(&at, &at, &pos);
-                        func_088C5B74((char *)D_09A4F060, 3, o, part, &at, j);
+                        func_088C5B74(D_09A4F060, 3, o, part, &at, j);
                         o->h4F6 = 1;
                     } else {
                         part = -1;
@@ -784,7 +785,7 @@ void func_09AB8780_lobby_task(Obj *o) {
             break;
         }
         if (part > 0) {
-            char *base = *D_09A4F060;
+            char *base = D_09A4F060->unk0;
 
             mdl = base + 0x1D0;
             *D_089CC000++ = 0x17000000;

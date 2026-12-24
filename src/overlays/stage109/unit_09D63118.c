@@ -1,17 +1,19 @@
 /* unit_09D63118: module stage109 (ULES01213)
  * Bounds (hypothesis): one function, func_09D63118_stage109.
  */
+#include "unk_stage.h"
+
 typedef int s32;
 
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern char D_09D63530_stage109[];
 extern char D_09D63538_stage109[];
 extern char D_09D63A70_stage109[];
 extern char D_09D63A80_stage109[];
 extern char D_09D63A90_stage109[];
 
-extern void func_088C3C54(char *, s32, s32, char *, s32, s32, s32, s32, unsigned short, char *, s32);
-extern void func_088C435C(char *, char *);
+extern void func_088C3C54(Unk09A4F060 *, s32, s32, char *, s32, s32, s32, s32, unsigned short, char *, s32);
+extern void func_088C435C(Unk09A4F060 *, char *);
 extern void func_088CACCC(s32);
 
 void func_09D63118_stage109(s32 arg0) {

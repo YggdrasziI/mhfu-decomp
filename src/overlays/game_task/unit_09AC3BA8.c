@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AC3BA8_game_task.
  */
+#include "unk_stage.h"
 
 /* func_09AC3BA8_game_task (game_task.ovl, ULES01213)
  *
@@ -16,14 +17,14 @@ typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern u16 D_09CE4808[];
 extern u8 *func_09AB7628_game_task(char *self, u8 *p, s32 a2, s32 a3);
 extern u8 *func_09AB7758_game_task(char *self, u8 *p);
 extern u8 *func_09AB8938_game_task(char *self, u8 *p, s32 a2);
 
-static inline s32 cur_flag(char *g) {
-    if (D_09CE4808[*(s32 *)(g + 0x284)] == 0xFFFF) {
+static inline s32 cur_flag(Unk09A4F060 *g) {
+    if (D_09CE4808[g->unk284] == 0xFFFF) {
         return 0;
     }
     return 1;

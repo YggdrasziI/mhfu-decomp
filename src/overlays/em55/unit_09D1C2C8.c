@@ -1,6 +1,7 @@
 /* unit_09D1C2C8: module em55 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1C2C8_em55.
  */
+#include "unk_stage.h"
 #include "unk_nodes.h"
 #include "unk_objects.h"
 #pragma opt_rebuildconditionals off
@@ -8,7 +9,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern Unk09C18FD0 *D_09C18FD0;
 extern u16 D_09CE4808[];
 extern u16 D_09CE5020, D_09CE5238, D_09CE516A, D_09CE5382, D_09CE516C, D_09CE5384;
@@ -20,8 +21,8 @@ extern void func_09B659B8(Unk09C18FD0 *, UnkObj_A *, u16, s32, s32);
 extern void func_09D1B0F0_em55(UnkObj_A *);
 extern void func_09D20B08_em55(UnkObj_A *);
 
-static inline s32 cur_flag(char *g) {
-    if (D_09CE4808[*(s32 *)(g + 0x284)] == 0xFFFF) {
+static inline s32 cur_flag(Unk09A4F060 *g) {
+    if (D_09CE4808[g->unk284] == 0xFFFF) {
         return 0;
     }
     return 1;

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A60198_game_task.
  */
+#include "unk_stage.h"
 #include "unk_main.h"
 #include "unk_quest.h"
 #include "unk_ui.h"
@@ -87,7 +88,7 @@ extern char *D_089CC01C;
 extern char *D_08A62D90;
 extern char *D_08A62D8C;
 extern Unk089CC438 *D_089CC438;
-extern V **D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern Unk08A62C7C *D_08A62C7C;
 extern char D_09CE5438[];
 extern Unk08A631A0 *D_08A631A0;
@@ -171,18 +172,18 @@ void func_09A60198_game_task(Task *o) {
         }
         func_0888078C(D_08A62D8C, D_089CC438->unk6AF0E);
         i = 0;
-        if (i < (*D_09A4F060)->v40()) {
+        if (i < ((V *)D_09A4F060->unk0)->v40()) {
             off = 0;
             do {
                 if ((u8)func_088698EC(D_08A62C7C) == 1) {
-                    func_09C94810((*D_09A4F060)->v44() + off, D_09CE5438);
+                    func_09C94810(((V *)D_09A4F060->unk0)->v44() + off, D_09CE5438);
                 } else {
-                    V *v = *D_09A4F060;
+                    V *v = (V *)D_09A4F060->unk0;
                     func_09C94810(v->v44() + off, v->v3C(*(u8 *)(((char *)D_08A62C7C->unk4C) + 0x44)));
                 }
                 off += 0x20;
                 i++;
-            } while (i < (*D_09A4F060)->v40());
+            } while (i < ((V *)D_09A4F060->unk0)->v40());
         }
         o->flags = 0;
         if (is_flag()) {

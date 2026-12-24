@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A74148_game_task.
  */
+#include "unk_stage.h"
 #include "unk_game.h"
 
 /* func_09A74148_game_task: initialises an object from its owner entity
@@ -246,7 +247,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern char *D_09A4F0C4;
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern Rec10 D_09CE10A0[];
 extern s16 D_09BB7538_game_task[];
 extern s16 D_09BB753A_game_task[];
@@ -347,7 +348,7 @@ void func_09A74148_game_task(Obj *o) {
     o->u2E4 = o->u41E;
     o->u1142 = o->u41E;
     func_09A87F28_game_task(o);
-    func_088DA940(o, &D_09CE10A0[*(u16 *)(D_09A4F060 + 0x288)]);
+    func_088DA940(o, &D_09CE10A0[D_09A4F060->unk288]);
     o->u29A = o->parent->u29A;
     o->u320 = o->u1F4;
     p = o->parent;

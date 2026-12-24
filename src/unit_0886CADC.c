@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  * Speed setting (`#pragma optimize_for_size off`): needed to match.
  */
+#include "unk_stage.h"
 #include "unk_quest.h"
 #pragma optimize_for_size off
 typedef unsigned char u8;
@@ -20,7 +21,7 @@ typedef struct {
     s16 timer;
 } Ent;
 
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern s8 D_08A62C9C[];
 extern void func_0886CE10(Unk08A62C7C *, s32);
 extern void func_09C6F4B8(f32 *, s32, f32);
@@ -31,7 +32,7 @@ void func_0886CADC(Unk08A62C7C *arg0) {
     f32 v[4];
 
     for (i = 0; i < arg0->unk21; i++) {
-        e = (Ent *)(D_09A4F060 + D_08A62C9C[i] * 32 + 4);
+        e = (Ent *)&D_09A4F060->unk4[D_08A62C9C[i]];
         if (*(u16 *)((char *)e + 0x10) == 0xFFFF) {
             continue;
         }

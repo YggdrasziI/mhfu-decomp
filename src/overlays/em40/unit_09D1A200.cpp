@@ -1,6 +1,7 @@
 /* unit_09D1A200: module em40 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1A200_em40.
  */
+#include "unk_stage.h"
 #include "unk_game.h"
 #pragma opt_rebuildconditionals off
 
@@ -51,7 +52,7 @@ struct Obj {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern u16 D_09CE4808[];
 extern u16 D_09CE50F6;
 extern u16 D_09CE530E;
@@ -59,8 +60,8 @@ extern u16 D_09CE530E;
 extern void func_09D1B770_em40(Obj *p);
 extern s32 func_0884FB38(Unk089CC438 *, s32);
 
-static inline s32 cur_flag(char *g) {
-    if (D_09CE4808[*(s32 *)(g + 0x284)] == 0xFFFF) {
+static inline s32 cur_flag(Unk09A4F060 *g) {
+    if (D_09CE4808[g->unk284] == 0xFFFF) {
         return 0;
     }
     return 1;
@@ -73,7 +74,7 @@ static inline u16 map_id(void) {
     return (v != 0xFFFF) ? v : 0x77;
 }
 
-static inline u16 base_id(char *g) {
+static inline u16 base_id(Unk09A4F060 *g) {
     s32 f = cur_flag(g);
     if (f == D_09CE50F6) {
         return 0x77;

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09B856F0_game_task.
  * Owns the jump table 0x09C10388 (7 words, then one zero word).
  */
+#include "unk_stage.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -56,7 +57,7 @@ extern "C" {
 
 extern u32 *D_089CC000;
 extern Unk089CC438 *D_089CC438;
-extern VObj **D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern Unk09D19760 *D_09D19760;
 extern void func_0886171C(char *, s32, char *, s32);
 extern void func_08862354(Mtx *, char *);
@@ -132,7 +133,7 @@ void func_09B856F0_game_task(Obj *o, Part *p) {
     if (!is_local(o)) {
         return;
     }
-    q = *D_09A4F060;
+    q = (VObj *)D_09A4F060->unk0;
     v = 0.0f;
     mdl = q->mdl;
     tex = q->tex;
@@ -177,7 +178,7 @@ void func_09B856F0_game_task(Obj *o, Part *p) {
         s.x = 1.0f - (f32)(5 - o->hC4) / 5.0f;
         break;
     }
-    n = (*D_09A4F060)->v28()->h14;
+    n = ((VObj *)D_09A4F060->unk0)->v28()->h14;
     if (o->b8A < 3) {
         char *mdl2 = D_09D19760->unk19040[0];
         char *tex2 = D_09D19760->unk19460[0];

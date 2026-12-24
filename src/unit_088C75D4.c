@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between other units.
  */
-
+#include "unk_stage.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef float f32;
@@ -48,7 +48,7 @@ static inline void vec_scale(Vec *dst, Vec *src, f32 s) {
     }
 }
 
-f32 func_088C75D4(void *self, f32 *arg1, Vec *a, Vec *b, f32 scale) {
+f32 func_088C75D4(Unk09A4F060 *self, f32 *arg1, Vec *a, Vec *b, f32 scale) {
     f32 d[4];
     Vec out;
     Vec dir;

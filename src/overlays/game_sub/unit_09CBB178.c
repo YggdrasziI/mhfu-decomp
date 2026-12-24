@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CBB178_game_sub.
  */
+#include "unk_stage.h"
 #include "unk_camera.h"
 #include "unk_game.h"
 
@@ -47,7 +48,7 @@ typedef struct Obj {
     Vec pos;        /* 0x40 */
 } Obj;
 
-extern char **D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern s32 D_09A4F0C4;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
@@ -125,7 +126,7 @@ void func_09CBB178_game_sub(Obj *obj) {
     u8 flag;
     Mtx *cam;
 
-    p = *D_09A4F060;
+    p = D_09A4F060->unk0;
     vec_set(&v, *(f32 *)(p + 0x3A4), *(f32 *)(p + 0x3A8), *(f32 *)(p + 0x3AC), 0.0f);
     flag = func_09CBB388_game_sub(obj, &v);
     pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);

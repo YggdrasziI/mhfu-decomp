@@ -1,6 +1,7 @@
 /* unit_09ABC9E0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ABC9E0_lobby_task.
  */
+#include "unk_stage.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -23,9 +24,9 @@ typedef struct Place {
     f32 *pos;
 } Place;
 
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern Place *D_09B0AD68_lobby_task[];
-extern u16 func_088C722C(char *, s32, u16);
+extern u16 func_088C722C(Unk09A4F060 *, s32, u16);
 extern void func_09ABCB48_lobby_task(UnkObj_A *);
 extern void func_09ABC580_lobby_task(char *);
 

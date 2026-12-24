@@ -5,11 +5,13 @@
 /* func_09C403C0_game_sub (game_sub.ovl, ULES01213): walks the grid cells
  * crossed by the segment p-q, tests the planes listed in each cell against
  * the segment and keeps the hit nearest to p (VFPU code in asm blocks).
- * C++: virtual call 0x28 on *D_09A4F060. Names are hypotheses read from the
+ * C++: virtual call 0x28 on (Store *)D_09A4F060->unk0. Names are hypotheses read from the
  * code. Optimized for speed; the -1 list end is compared as an unsigned
  * constant (kept in a saved register); the cell centre is computed inside
  * the vec_set arguments (evaluated right to left).
  */
+#include "unk_stage.h"
+
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -75,7 +77,7 @@ typedef struct Actor {
 
 extern "C" {
 
-extern Store **D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 
 extern u8 func_09C3A360_game_sub(void *, Vec *);
 extern u8 func_09C3A458_game_sub(void *, Vec *);
@@ -245,7 +247,7 @@ s32 func_09C403C0_game_sub(Obj *obj, Actor *act, Vec *p, Vec *q, Vec *out, u16 m
                 if ((s32)list != -1) {
                     for (k = 0; (u32)list[k] != 0xFFFFFFFF; k++) {
                         e = list[k];
-                        at = (*D_09A4F060)->vfunc_28()->tbl; at += e->id;
+                        at = ((Store *)D_09A4F060->unk0)->vfunc_28()->tbl; at += e->id;
                         skip = at->b5;
                         if (act->kind == 8 || act->kind == 0x22 || act->kind == 0xE || act->kind == 0x1A) {
                             skip |= at->b7;

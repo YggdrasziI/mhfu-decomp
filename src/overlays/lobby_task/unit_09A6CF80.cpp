@@ -3,6 +3,7 @@
  * Owns 0x09B033B0 and 0x09B033C0 (.data, 12 bytes each): pointers to member
  * {0, -1, func_09A6D540_lobby_task}; jump table 0x09B0E6F8 (12 words).
  */
+#include "unk_stage.h"
 #include "unk_lobby.h"
 #include "unk_net.h"
 #include "unk_main.h"
@@ -62,7 +63,7 @@ extern char *D_08A62D90;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A0B544 *D_09A0B544;
 extern char *D_09A1FDDC;
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern char *D_09A4F0D0;
 extern char *D_09B0FF88_lobby_task;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
@@ -76,11 +77,11 @@ extern void func_08890144(Unk08A631A0 *, s32, s32);
 extern s32 func_088901E0(Unk08A631A0 *, ...);
 extern void func_088901F8(Unk08A631A0 *, u16, s32);
 extern void func_088B96D8(Mgr *, s32, s32);
-extern void func_088C349C(char *);
-extern void func_088C6A3C(char *);
-extern u16 func_088C6AF8(char *);
-extern void func_088C6B84(char *);
-extern void func_088C6DF8(char *, char *, s32);
+extern void func_088C349C(Unk09A4F060 *);
+extern void func_088C6A3C(Unk09A4F060 *);
+extern u16 func_088C6AF8(Unk09A4F060 *);
+extern void func_088C6B84(Unk09A4F060 *);
+extern void func_088C6DF8(Unk09A4F060 *, char *, s32);
 extern void func_088CAB98(char *);
 extern void func_088DDBD8(char *, s32, u16, s32);
 extern s32 func_088DDF10(char *, s32);
@@ -166,9 +167,9 @@ extern "C" void func_09A6CF80_lobby_task(char *arg0) {
             flag = 0;
         }
         func_088C6DF8(D_09A4F060, (*(u16 *)(D_09A4F0D0 + 0) & 2) ? *(char **)(D_09A4F0D0 + 4) : 0, flag);
-        func_088CAB98(*(char **)D_09A4F060);
+        func_088CAB98(D_09A4F060->unk0);
         func_088C349C(D_09A4F060);
-        (*(Work **)D_09A4F060)->v24();
+        (((Work *)D_09A4F060->unk0))->v24();
         func_08860A04(D_08A62C58, id);
         STATE(arg0)++;
     }

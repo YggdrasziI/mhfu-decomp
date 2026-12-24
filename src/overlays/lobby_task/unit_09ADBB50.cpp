@@ -1,6 +1,7 @@
 /* unit_09ADBB50: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ADBB50_lobby_task.
  */
+#include "unk_stage.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -45,7 +46,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Heap *D_08A62C5C;
-extern s32 D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern s32 D_09CFB898;
 extern Entry *D_09B0AD68_lobby_task[];
 extern u8 D_09B0AD80_lobby_task[];
@@ -54,7 +55,7 @@ extern int memset(void *, s32, s32);
 extern Obj *func_08859B44(void *, s32, s32);
 extern void func_08859C40(void *, Obj *);
 extern Obj *func_08864544(s32, Obj *);
-extern u16 func_088C722C(s32, s32, u16);
+extern u16 func_088C722C(Unk09A4F060 *, s32, u16);
 extern s32 func_09C1B318(s32);
 extern u8 func_09C1B3A0(s32);
 extern u8 func_09C1B3E8(s32, s32);

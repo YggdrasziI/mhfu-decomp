@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_stage.h"
 
 /* func_08860848: copies three vectors for an entry, from the live table or
  * from the default tables. */
@@ -22,7 +23,7 @@ typedef struct {
     Entry ent[1]; /* 0x334 */
 } Table;
 
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern f32 D_089A5B90[];
 extern f32 D_089A5B94[];
 extern f32 D_089A5B98[];
@@ -37,7 +38,7 @@ void func_08860848(char *arg0, f32 *out, s16 idx, u16 mode) {
     Table *p;
 
     if (*(u16 *)(arg0 + 0x15C) != 0) {
-        p = *(Table **)D_09A4F060;
+        p = ((Table *)D_09A4F060->unk0);
         switch (mode) {
         case 0:
             out[8] = -1.0f * p->ent[idx].a[0];

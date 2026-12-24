@@ -3,6 +3,8 @@
  * Bounds (hypothesis): one function, func_09AC03F0_game_task.
  */
 
+#include "unk_stage.h"
+
 typedef int s32;
 typedef unsigned char u8;
 
@@ -30,11 +32,11 @@ struct V28 {
     virtual Tbl *vfunc_28();
 };
 
-extern "C" V28 **D_09A4F060;
+extern "C" Unk09A4F060 *D_09A4F060;
 
 /* func_09AC03F0_game_task (game_task.ovl, ULES01213) */
 extern "C" s32 func_09AC03F0_game_task(char *arg0) {
-    V28 *o = *D_09A4F060;
+    V28 *o = (V28 *)D_09A4F060->unk0;
     Tbl *t;
 
     if (o == 0) {

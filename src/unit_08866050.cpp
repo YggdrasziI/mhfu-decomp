@@ -1,11 +1,12 @@
 /* func_08866050 (ULES01213)
  *
- * C++: virtual calls through the object at *D_09A4F060. The distance is VFPU
+ * C++: virtual calls through the object at (Obj *)D_09A4F060->unk0. The distance is VFPU
  * code in an `asm { }` block; its base registers follow the order of the
  * pointer locals (result pointer first). The table pointer is read into its
  * own local before indexing (keeps the `addu` operand order). Bit 2 of the
  * entry is extracted as `(u32)(e << 29) >> 31` (sll/srl pair).
  */
+#include "unk_stage.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -48,7 +49,7 @@ struct Obj {
 
 extern "C" {
 
-extern Obj **D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern char *func_088CC4A8(Obj *);
 extern Zone *func_088CC478(Obj *);
 
@@ -98,7 +99,7 @@ void func_08866050(UnkObj_A *arg0) {
     u8 *p;
 
     *(char **)&arg0->unk1DC = 0;
-    o = *D_09A4F060;
+    o = (Obj *)D_09A4F060->unk0;
     if (o == 0) {
         return;
     }

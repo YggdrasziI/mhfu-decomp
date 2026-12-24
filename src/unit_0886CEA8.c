@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_stage.h"
 #include "unk_quest.h"
 #include "unk_objects.h"
 
@@ -9,7 +10,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-extern s32 D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 
 char *func_0886CEA8(Unk08A62C7C *arg0, UnkObj_A *arg1) {
     f32 temp_f0;
@@ -21,7 +22,7 @@ char *func_0886CEA8(Unk08A62C7C *arg0, UnkObj_A *arg1) {
     char *var_v0;
 
     var_a3 = 0;
-    var_v0 = (char *) (D_09A4F060 + 4);
+    var_v0 = (char *)&D_09A4F060->unk4;
 loop_1:
     if ((*(u16 *)(var_v0 + 0x10) != 0xFFFF) && (*(u16 *)(var_v0 + 0x18) == arg1->unk29A)) {
         temp_f2 = *(f32 *)(var_v0 + 4);

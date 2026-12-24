@@ -9,6 +9,7 @@
  *
  * Matching (100 %).
  */
+#include "unk_stage.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -43,22 +44,18 @@ typedef struct Store {
     virtual Info *vfunc_28();
 } Store;
 
-typedef struct Mgr {
-    Store *store;
-} Mgr;
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
-extern Mgr *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern s32 D_09A4F06C;
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern s32 func_088CDEDC(s32, s32, s32);
 extern s32 func_088855C4(s32, s32, s32, s32);
 extern void func_08885494(s32, s32, s32, s32, s32);
 extern void func_08884748(s32, s32, s32, s32, s32, char *, s32, s32, s32);
-extern s32 func_088C6BCC(Mgr *, s32, s32, s32, s32, s32, char *, s32);
+extern s32 func_088C6BCC(Unk09A4F060 *, s32, s32, s32, s32, s32, char *, s32);
 extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
 
 /* The entry loop is built with labels: as a `do { } while` the compiler
@@ -72,9 +69,9 @@ void func_088CA558(List *arg0) {
     s32 i;
 
     if ((bool) (D_089CC438->unk6AF14 & 1) != 1) {
-        p = D_09A4F060->store->vfunc_28()->unk10;
+        p = ((Store *)D_09A4F060->unk0)->vfunc_28()->unk10;
         j = 0;
-        if (D_09A4F060->store->vfunc_28()->count > 0) {
+        if (((Store *)D_09A4F060->unk0)->vfunc_28()->count > 0) {
         loop:
             found = 0;
             if (*(u16 *)(p + 2) == 0x17 && *(u16 *)(p + 0x16) == 0) {
@@ -102,7 +99,7 @@ void func_088CA558(List *arg0) {
             }
             j++;
             p += 0x18;
-            if (j < D_09A4F060->store->vfunc_28()->count) {
+            if (j < ((Store *)D_09A4F060->unk0)->vfunc_28()->count) {
                 goto loop;
             }
         }

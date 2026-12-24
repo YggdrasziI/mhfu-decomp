@@ -1,6 +1,7 @@
 /* unit_09CBE670: 0x09CBE670-0x09CBE7B0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09CBE670_game_sub.
  */
+#include "unk_stage.h"
 
 /* func_09CBE670_game_sub: advances the counters at +0x4E/+0x50/+0x52
  * (modulo +0x3A/+0x36/+0x38 or plain increments, by the flags at +0x28),
@@ -29,8 +30,8 @@ typedef struct {
     u16 c52;       /* 0x52 */
 } Obj;
 
-extern char *D_09A4F060;
-extern s32 func_088C6AC8(char *);
+extern Unk09A4F060 *D_09A4F060;
+extern s32 func_088C6AC8(Unk09A4F060 *);
 
 void func_09CBE670_game_sub(Obj *o)
 {

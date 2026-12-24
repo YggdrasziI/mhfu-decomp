@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09C391C8_game_sub.
  */
 
+#include "unk_stage.h"
+
 #pragma optimize_for_size off
 /* func_09C391C8_game_sub: gathers the entries of the grid cells around a
  * position, keeps those that pass the tests, then sets direction bits.
@@ -117,7 +119,7 @@ struct Mgr {
 
 extern "C" {
 
-extern Mgr **D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 
 extern u8 func_09C3A458_game_sub(Obj *, Vec *);
 extern void func_09C3B4C0_game_sub(Obj *, Vec *);
@@ -357,7 +359,7 @@ extern "C" void func_09C391C8_game_sub(Obj *obj, Vec *from, Vec *pos, f32 radius
         a += 0x4000;
         ctx->unk278 |= 1 << ((u32)(u16)(a - ctx->unk1F4) >> 11);
         idx = e->unk0;
-        if ((*D_09A4F060)->vfunc_28()[idx].unk0_1) {
+        if (((Mgr *)D_09A4F060->unk0)->vfunc_28()[idx].unk0_1) {
             ctx->unk27E = 1;
         }
     }

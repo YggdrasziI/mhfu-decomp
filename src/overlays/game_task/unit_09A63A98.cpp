@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A63A98_game_task.
  */
+#include "unk_stage.h"
 #include "unk_quest.h"
 #include "unk_game.h"
 
@@ -53,11 +54,11 @@ extern Unk08A62C7C *D_08A62C7C;
 extern char *D_08A62D8C;
 extern char *D_08A62D90;
 extern s32 D_08A62D94;
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern char *D_09A4F06C;
 extern Pair D_09CE4848[];
 
-extern s32 func_088C6AD4(char *);
+extern s32 func_088C6AD4(Unk09A4F060 *);
 extern s32 func_0886A30C(Unk08A62C7C *, s32);
 extern void func_08882B58(char *, s32, s32);
 extern s32 func_08882C90(char *, s32);
@@ -156,7 +157,7 @@ void func_09A63A98_game_task(Task *o) {
     case 2:
         flags = o->flags;
         if (!(flags & 4)) {
-            o->hC = D_09CE4848[*(u16 *)(D_09A4F060 + 0x288)].a;
+            o->hC = D_09CE4848[D_09A4F060->unk288].a;
             func_08881458(D_08A62D8C, 0x12, o->hC, 0xFFFF, 0xFFFF, 2);
             o->flags |= 4;
         } else if (!(flags & 8)) {
@@ -323,7 +324,7 @@ void func_09A63A98_game_task(Task *o) {
     case 20:
         if (func_0888670C(D_08A62D94, 0x12) == 0x197D) {
             func_08882E24(D_08A62D8C, 0, *(u16 *)(D_08A62D90 + 0x28),
-                          ((u16 *)D_09CE4848)[*(u16 *)(D_09A4F060 + 0x288) * 2 + 1]);
+                          ((u16 *)D_09CE4848)[D_09A4F060->unk288 * 2 + 1]);
             o->state = 0;
         } else {
             func_08882F58(D_08A62D8C, 0);

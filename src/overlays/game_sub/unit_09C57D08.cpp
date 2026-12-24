@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C57D08_game_sub.
  */
+#include "unk_stage.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 /* unit_09C57D08: 0x09C57D08-0x09C584F8, overlay game_sub.ovl (ULES01213)
@@ -80,7 +81,7 @@ typedef struct Obj2 {
 extern "C" {
 
 extern s32 *D_089CC000;
-extern char **D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern char *D_09D1A060_game_sub;
 extern f32 D_09CE54F0_game_sub[];
 
@@ -365,7 +366,7 @@ void func_09C57D08_game_sub(Obj *arg0, Obj2 *arg1) {
                 y = pos.y - 12.0f;
             }
             {
-                char *r = *D_09A4F060;
+                char *r = D_09A4F060->unk0;
                 vec_set(&cam, *(f32 *)(r + 0x3A4), *(f32 *)(r + 0x3A8), *(f32 *)(r + 0x3AC), 0.0f);
             }
             d.y = 0.0f;

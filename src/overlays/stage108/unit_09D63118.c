@@ -2,10 +2,12 @@
  * Bounds (hypothesis): one function, func_09D63118_stage108.
  * Same code as func_09D63118_stage099 (src/overlays/stage099/unit_09D63118.c) with other symbols.
  */
+#include "unk_stage.h"
+
 typedef int s32;
 typedef unsigned short u16;
 
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern u16 D_09D636A0_stage108;
 extern u16 D_09D636A2_stage108;
 extern u16 D_09D636A4_stage108;
@@ -15,7 +17,7 @@ extern char D_09D63C00_stage108[];
 extern char D_09D63C10_stage108[];
 extern char D_09D63C20_stage108[];
 
-extern void func_088C493C(char *, s32, char *, s32, s32, s32, s32, s32);
+extern void func_088C493C(Unk09A4F060 *, s32, char *, s32, s32, s32, s32, s32);
 extern void func_088CACCC(s32);
 
 void func_09D63118_stage108(s32 arg0) {

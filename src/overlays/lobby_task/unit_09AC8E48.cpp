@@ -1,6 +1,8 @@
 /* unit_09AC8E48: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AC8E48_lobby_task.
  */
+#include "unk_stage.h"
+
 #pragma exceptions off
 #pragma optimize_for_size off
 
@@ -176,11 +178,11 @@ static inline s32 heading(Vec *p, Vec *q) {
 
 extern "C" {
 
-extern VObj **D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern void func_09ABD108_lobby_task(Actor *, s32, s32, s32, s32);
 
 void func_09AC8E48_lobby_task(Actor *self) {
-    f32 *e = (f32 *)PTR((*D_09A4F060)->vfunc_28(), 0x10);
+    f32 *e = (f32 *)PTR(((VObj *)D_09A4F060->unk0)->vfunc_28(), 0x10);
     Vec to;
 
     switch (self->unk1D5) {

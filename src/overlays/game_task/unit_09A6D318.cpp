@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A6D318_game_task.
  */
+#include "unk_stage.h"
 #include "unk_game.h"
 
 /* unit_09A6D318: overlay game_task.ovl (ULES01213)
@@ -81,7 +82,7 @@ struct Obj {
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
-extern VObj **D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 
 extern u8 func_08865CB8(Obj *, s32, s32);
 extern void func_09C60E48(Obj *, s32, u8, Vec *, f32);
@@ -187,7 +188,7 @@ void func_09A6D318_game_task(Obj *o) {
         }
     }
     if ((s32)(o->h1E6 == G_B28) == 1) {
-        s0 = (*D_09A4F060)->v28()->b3C;
+        s0 = ((VObj *)D_09A4F060->unk0)->v28()->b3C;
         switch (s0) {
         case 1:
         case 2:

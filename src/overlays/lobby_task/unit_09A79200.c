@@ -1,6 +1,7 @@
 /* unit_09A79200: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A79200_lobby_task.
  */
+#include "unk_stage.h"
 
 /* Copies the id pair of the current quest to +0xC and +0x10, depending on the mode
  * byte +0x74.
@@ -17,12 +18,12 @@ typedef struct Pair {
 } Pair;
 
 extern char *D_09A0FDC4;
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern u16 D_09CE4848[];
 
 extern u8 func_09A794C8_lobby_task(char *);
 
-#define CUR (*(u16 *)(D_09A4F060 + 0x288))
+#define CUR (D_09A4F060->unk288)
 
 void func_09A79200_lobby_task(char *arg0) {
     if (func_09A794C8_lobby_task(D_09A0FDC4) == 1) {

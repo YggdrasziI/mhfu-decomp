@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CA7180_game_sub.
  */
+#include "unk_stage.h"
 #include "unk_game.h"
 
 /* func_09CA7180_game_sub (game_sub.ovl, ULES01213)
@@ -45,7 +46,7 @@ typedef struct Obj {
     u32 w48;
 } Obj;
 
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern Entry D_09CE2150_game_sub[];
@@ -81,8 +82,8 @@ static inline f32 vsinf(f32 a) {
 }
 
 static inline u8 is_active(void) {
-    char *g = D_09A4F060;
-    if (*(u8 *)(g + 0xA2C8) == 1 && (s32)(D_09CE2150_game_sub[*(u16 *)(g + 0x288)].b0 == 1) == 1) {
+    Unk09A4F060 *g = D_09A4F060;
+    if (g->unkA2C8 == 1 && (s32)(D_09CE2150_game_sub[g->unk288].b0 == 1) == 1) {
         return 1;
     }
     return 0;
@@ -106,11 +107,11 @@ void func_09CA7180_game_sub(Obj *o) {
         o->b40 = 0;
     }
     ang = 6.2831855f * ((f32)o->h3A * 360.0f / 65536.0f / 360.0f);
-    vec_load(&base, &D_09CE2150_game_sub[*(u16 *)(D_09A4F060 + 0x288)].pos);
+    vec_load(&base, &D_09CE2150_game_sub[D_09A4F060->unk288].pos);
     out.x = base.x + 1400.0f * vsinf(3.0f * ang);
     out.y = base.y + 1400.0f * vsinf(4.0f * ang);
     out.z = base.z + 1400.0f * vsinf(5.0f * ang);
-    vec_copy(&out, (Vec *)(D_09A4F060 + 0x22D8 + 0x7FF8));
+    vec_copy(&out, (Vec *)(D_09A4F060->unkA2D0));
     o->f3C = 0.7f * base.w;
     if (o->b29 == 0) {
         if (*(u16 *)(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x10F6) != 0) {

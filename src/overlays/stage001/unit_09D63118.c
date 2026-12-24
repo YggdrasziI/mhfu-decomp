@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09D63118_stage001.
  * VFPU vector set in an asm block, as in stage058.
  */
+#include "unk_stage.h"
+
 typedef int s32;
 typedef unsigned short u16;
 typedef float f32;
@@ -10,10 +12,10 @@ typedef struct {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_09A4F060;
-extern void func_088C435C(char *, char *);
-extern void func_088C4200(char *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, char *arg5, s32 arg6, s32 arg7, s32 arg_sp0, s32 arg_sp4, u16 arg_sp8);
-extern void func_088C493C(char *arg0, s32 arg1, char *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
+extern Unk09A4F060 *D_09A4F060;
+extern void func_088C435C(Unk09A4F060 *, char *);
+extern void func_088C4200(Unk09A4F060 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, char *arg5, s32 arg6, s32 arg7, s32 arg_sp0, s32 arg_sp4, u16 arg_sp8);
+extern void func_088C493C(Unk09A4F060 *arg0, s32 arg1, char *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 extern void func_088CACCC(s32);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_stage.h"
 #include "unk_main.h"
 #include "unk_quest.h"
 #include "unk_objects.h"
@@ -17,7 +18,7 @@ typedef int s32;
 typedef float f32;
 
 extern "C" {
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern Unk08A631A0 *D_08A631A0;
 extern u16 D_09CE4808[];
 extern u16 D_09CE5008[];
@@ -33,7 +34,7 @@ typedef struct Pt { s32 a; f32 x; f32 y; f32 z; } Pt;
 typedef enum { FLAG_0, FLAG_1, FLAG_FORCE_32 = 0x7FFFFFFF } Flag;
 
 static inline Flag cur_flag(void) {
-    if (D_09CE4808[*(s32 *)(D_09A4F060 + 0x284)] == 0xFFFF) {
+    if (D_09CE4808[D_09A4F060->unk284] == 0xFFFF) {
         return FLAG_0;
     }
     return FLAG_1;

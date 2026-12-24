@@ -1,6 +1,7 @@
 /* unit_09A68538: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A68538_lobby_task.
  */
+#include "unk_stage.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -13,7 +14,7 @@ typedef struct V24 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual v
 
 extern "C" {
 extern char *D_089CC01C;
-extern V24 **D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09CFB898;
 extern s32 D_09B23A98_lobby_task;
@@ -22,7 +23,7 @@ extern u8 func_09A69DB0_lobby_task(s8 *);
 extern void func_09A684C8_lobby_task(s8 *);
 extern void func_0884D790(char *, s16, s32);
 extern void func_09ADC3C8_lobby_task(s32);
-extern void func_088C349C(V24 **);
+extern void func_088C349C(Unk09A4F060 *);
 extern void func_09ADC250_lobby_task(s32);
 extern s32 func_09A69E80_lobby_task(s8 *);
 extern void func_09C1AEC0(s32);
@@ -61,7 +62,7 @@ extern "C" void func_09A68538_lobby_task(s8 *p) {
         p[1]++;
         break;
     case 3:
-        (*D_09A4F060)->vfunc_24();
+        ((V24 *)D_09A4F060->unk0)->vfunc_24();
         func_09C1AEC0(D_09CFB898);
         func_09ADBB50_lobby_task(D_09B23A98_lobby_task, D_089CC438->unk6AF0E);
         p[1]++;

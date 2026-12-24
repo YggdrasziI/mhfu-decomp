@@ -1,6 +1,7 @@
 /* unit_09D63120: module stage021 (ULES01213)
  * Bounds (hypothesis): one function, func_09D63120_stage021.
  */
+#include "unk_stage.h"
 #include "unk_game.h"
 
 typedef unsigned char u8;
@@ -13,7 +14,7 @@ typedef struct {
 
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
-extern s32 D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern s32 D_08A62D8C;
 extern s32 D_08A62D84;
 extern s32 D_09D63644_stage021;
@@ -36,7 +37,7 @@ extern char *func_088DCEBC(s32, s32);
 extern s32 func_088855C4(s32, s32, s32, s32);
 extern void func_08885494(s32, s32, s32, s32, s32);
 extern s32 func_0887FBBC(s32);
-extern s32 func_088C6BCC(s32, s32, s32, s32, s32, s32, Vec *, s32);
+extern s32 func_088C6BCC(Unk09A4F060 *, s32, s32, s32, s32, s32, Vec *, s32);
 extern void func_088CA558(void *);
 
 void func_09D63120_stage021(void *arg0) {

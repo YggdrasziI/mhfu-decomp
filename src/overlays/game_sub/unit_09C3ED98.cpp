@@ -1,6 +1,7 @@
 /* unit_09C3ED98: 0x09C3ED98-0x09C3F640, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C3ED98_game_sub.
  */
+#include "unk_stage.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -82,7 +83,7 @@ typedef struct Obj {
 
 extern "C" {
 
-extern Store **D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern Unk089CC438 *D_089CC438;
 extern Area D_09CDEF40_game_sub[];
 extern u8 func_08865BAC(UnkObj_A *);
@@ -193,7 +194,7 @@ s32 func_09C3ED98_game_sub(char *arg0, Obj *obj, f32 *pos, Id *out, f32 *outH, f
                 }
                 if ((s32)(cnt > 0) == 1 && n < 5) {
                     f32 h = -(e->f28 * pos[0] + e->f30 * pos[2] + e->f34) / e->f2C;
-                    Mat *tb = (*D_09A4F060)->vfunc_28()->tbl;
+                    Mat *tb = ((Store *)D_09A4F060->unk0)->vfunc_28()->tbl;
                     if (tb[e->id.a].b7) {
                         obj->flags |= 0x40;
                         *outH2 = h;

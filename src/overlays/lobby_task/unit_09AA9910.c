@@ -1,6 +1,7 @@
 /* unit_09AA9910: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA9910_lobby_task.
  */
+#include "unk_stage.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -56,7 +57,7 @@ typedef struct Obj {
 
 extern u32 *D_089CC000;
 extern Unk089CC438 *D_089CC438;
-extern char **D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern Unk09D19760 *D_09D19760;
 extern char *D_09B23938_lobby_task;
 extern Vec D_09B23A00_lobby_task;
@@ -102,8 +103,8 @@ void func_09AA9910_lobby_task(Obj *o) {
         switch (o->h324) {
         case 0x726:
         case 0x727:
-            mdl = *D_09A4F060 + 0x1D0;
-            tex = *D_09A4F060 + 0x70;
+            mdl = D_09A4F060->unk0 + 0x1D0;
+            tex = D_09A4F060->unk0 + 0x70;
             id = 0xB;
             vec_set(&rot, 0.0f, -0.5f, 0.0f, 0.0f);
             vec_set(&pos, -8.0f, -1.0f, 0.0f, 0.0f);
@@ -170,8 +171,8 @@ void func_09AA9910_lobby_task(Obj *o) {
     }
     if (id != -1) {
         if (alt == 0) {
-            mdl = *D_09A4F060 + 0x1D0;
-            tex = *D_09A4F060 + 0x70;
+            mdl = D_09A4F060->unk0 + 0x1D0;
+            tex = D_09A4F060->unk0 + 0x70;
         } else {
             mdl = D_09D19760->unk19040[0];
             tex = D_09D19760->unk19460[0];

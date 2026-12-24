@@ -1,6 +1,7 @@
 /* unit_09D63120: module stage210 (ULES01213)
  * Bounds (hypothesis): one function, func_09D63120_stage210.
  */
+#include "unk_stage.h"
 #include "unk_game.h"
 #pragma exceptions off
 #pragma optimize_for_size off
@@ -25,7 +26,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
-extern s32 D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern char *D_08A62D8C;
 extern Ent D_09D64AF0_stage210[];
 
@@ -33,7 +34,7 @@ extern char *func_088DCEBC(s32, s32);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern s32 func_088855C4(char *, s32, s32, s32);
 extern void func_08885494(char *, s32, s32, s32, s32);
-extern s32 func_088C6BCC(s32, s32, s32, s32, s32, s32, Vec *, s32);
+extern s32 func_088C6BCC(Unk09A4F060 *, s32, s32, s32, s32, s32, Vec *, s32);
 extern void func_088CA558(char *);
 
 static inline f32 fsqrt(f32 x) {

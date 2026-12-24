@@ -1,6 +1,7 @@
 /* unit_09C2FA50: 0x09C2FA50-0x09C2FB78, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C2FA50_game_sub.
  */
+#include "unk_stage.h"
 #include "unk_nodes.h"
 
 /* func_09C2FA50_game_sub: allocates a 0x90-byte object from the pool at
@@ -14,7 +15,7 @@ typedef unsigned int u32;
 
 extern Unk09D19760 *D_09D19760_game_sub;
 extern char D_089BE020[];
-extern char **D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern char *func_08859B44(void *, s32, s32);
 extern void func_08859C40(void *, char *);
 extern void memset(void *, s32, s32);
@@ -50,7 +51,7 @@ char *func_09C2FA50_game_sub(Unk09D19760 *p) {
         n = p->unk1902C;
         p->unk1902C = n + 1;
         *(u32 *)(o + 0x20) = (n << 8 >> 8) | 0x1E000000;
-        r = *D_09A4F060;
+        r = D_09A4F060->unk0;
         func_09C56EB8_game_sub(o, r + 0x1D0, 0, r + 0x70);
         return o;
     }

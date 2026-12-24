@@ -1,6 +1,7 @@
 /* unit_09AB3F30: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB3F30_lobby_task.
  */
+#include "unk_stage.h"
 #include "unk_lobby.h"
 #include "unk_camera.h"
 #include "unk_ui.h"
@@ -23,7 +24,7 @@ typedef float f32;
 extern char *D_09CFBBF0;
 extern char *D_09B23940_lobby_task;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
@@ -33,7 +34,7 @@ extern u16 D_09B04DE0_lobby_task[];
 extern u16 D_09B05288_lobby_task[];
 extern char D_09B07CA8_lobby_task[];
 
-extern void func_088C60FC(char *, s32, char *, s32, s32, s32);
+extern void func_088C60FC(Unk09A4F060 *, s32, char *, s32, s32, s32);
 extern void func_08813388(Unk089CBBE4 *, s32);
 extern void func_08813560(Unk089CBBE4 *, s8, UnkObj_A *, s8);
 extern char *func_09C33980(Unk09D19760 *, s32);

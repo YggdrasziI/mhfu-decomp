@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09ACE750_game_task.
  */
+#include "unk_stage.h"
 #include "unk_objects.h"
 
 /* func_09ACE750_game_task (game_task.ovl, ULES01213) */
@@ -38,8 +39,8 @@ typedef struct Owner {
     Slot slot[2];
 } Owner;
 
-extern s32 D_09A4F060;
-extern s32 func_088C7774(s32, u16);
+extern Unk09A4F060 *D_09A4F060;
+extern s32 func_088C7774(Unk09A4F060 *, u16);
 
 void func_09ACE750_game_task(UnkObj_A *p, u8 b) {
     s32 i;

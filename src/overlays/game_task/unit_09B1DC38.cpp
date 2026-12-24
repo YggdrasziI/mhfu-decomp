@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B1DC38_game_task.
  */
+#include "unk_stage.h"
 #include "unk_game.h"
 
 /* func_09B1DC38_game_task (game_task.ovl, ULES01213): resets a few fields,
@@ -128,7 +129,7 @@ struct VObj {
 };
 
 extern "C" Unk089CC438 *D_089CC438;
-extern "C" char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern "C" u16 D_09CE4808[];
 extern "C" u16 D_09CE5086;
 extern "C" u16 D_09CE529E;
@@ -182,7 +183,7 @@ extern "C" void func_09B1DC38_game_task(VObj *p, s32 a1) {
         switch (D_089CC438->unk6AF12) {
         case 0x2849:
             if (func_0884FB38(D_089CC438, 0x14C) == 0) {
-                k = is_set(*(s32 *)(D_09A4F060 + 0x284));
+                k = is_set(D_09A4F060->unk284);
                 if (k == D_09CE5086) {
                     n = 0x3F;
                 } else {

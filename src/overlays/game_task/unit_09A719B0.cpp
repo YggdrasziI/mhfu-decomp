@@ -4,6 +4,7 @@
  * Owns the jump table jtbl_09C0C2D0_game_task (16 words, 0x40 bytes) in .rodata.
  * Packet layouts are bit-fields read from the instruction shapes (names unknown).
  */
+#include "unk_stage.h"
 #include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_nodes.h"
@@ -246,7 +247,7 @@ struct Vec4 {
 extern "C" {
 
 extern u8 *D_09A1DAEC;
-extern s32 D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern s32 D_09A4F0C4;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
@@ -256,7 +257,7 @@ extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern u8 D_09C0BCF8_game_task[];
 
 extern void func_088AB500(u8 *, u8 *, char *);
-extern u16 func_088C77D8(s32, u8);
+extern u16 func_088C77D8(Unk09A4F060 *, u8);
 extern void func_088D64E0(Obj *, s32);
 extern void func_09A8BB90_game_task(Obj *);
 extern void func_09A91E80_game_task(Obj *);

@@ -1,6 +1,8 @@
 /* unit_09D63118: module stage042 (ULES01213)
  * Bounds (hypothesis): one function, func_09D63118_stage042.
  */
+#include "unk_stage.h"
+
 /* func_09D63118_stage042: registers the stage's resources through
  * D_09A4F060, then calls func_088CACCC.
  */
@@ -8,7 +10,7 @@
 typedef int s32;
 typedef unsigned short u16;
 
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern char D_09D63810_stage042[];
 extern char D_09D63860_stage042[];
 extern char D_09D638B0_stage042[];
@@ -32,9 +34,9 @@ extern char D_09D639D0_stage042[];
 extern char D_09D639E0_stage042[];
 extern char D_09D639F0_stage042[];
 
-extern void func_088C354C(char *, char *);
-extern void func_088C3640(char *, s32, char *);
-extern void func_088C3C54(char *, s32, s32, char *, s32, s32, s32, s32, u16, s32, char *);
+extern void func_088C354C(Unk09A4F060 *, char *);
+extern void func_088C3640(Unk09A4F060 *, s32, char *);
+extern void func_088C3C54(Unk09A4F060 *, s32, s32, char *, s32, s32, s32, s32, u16, s32, char *);
 extern void func_088CACCC(s32);
 
 void func_09D63118_stage042(s32 arg0) {

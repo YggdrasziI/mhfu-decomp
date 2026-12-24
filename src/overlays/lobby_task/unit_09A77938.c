@@ -1,13 +1,13 @@
 /* unit_09A77938: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A77938_lobby_task.
  */
-
+#include "unk_stage.h"
 #pragma optimize_for_size off
 
 typedef int s32;
 typedef float f32;
 
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern s32 D_09B03A70_lobby_task[];
 extern s32 D_09B03A90_lobby_task[];
 extern s32 D_09B03AB0_lobby_task[];
@@ -17,8 +17,8 @@ extern s32 D_09B03B70_lobby_task[];
 extern s32 D_09B03BB0_lobby_task[];
 extern s32 D_09B03BF0_lobby_task[];
 
-extern void func_088C6234(char *, s32, s32, f32, s32 *);
-extern void func_088C635C(char *, s32 *);
+extern void func_088C6234(Unk09A4F060 *, s32, s32, f32, s32 *);
+extern void func_088C635C(Unk09A4F060 *, s32 *);
 
 void func_09A77938_lobby_task(char *arg0) {
     s32 i;

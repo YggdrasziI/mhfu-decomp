@@ -1,6 +1,7 @@
 /* unit_09A6C180: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6C180_lobby_task.
  */
+#include "unk_stage.h"
 #include "unk_lobby.h"
 #include "unk_camera.h"
 #include "unk_ui.h"
@@ -20,7 +21,7 @@ extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_08A62C58;
 extern Unk09D19760 *D_09D19760;
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern Unk089CBBEC *D_089CBBEC;
 extern char *D_09A5242C;
 extern char *D_08A631A8;
@@ -39,10 +40,10 @@ extern void func_08812BD0(Unk089CBBE4 *);
 extern void func_088607F8(char *);
 extern void func_09C2D2E0(Unk09D19760 *);
 extern void func_09C2D418(Unk09D19760 *);
-extern void func_088C33E8(char *);
-extern void func_088C3364(char *);
-extern void func_088C32E8(char *);
-extern void func_088C3324(char *);
+extern void func_088C33E8(Unk09A4F060 *);
+extern void func_088C3364(Unk09A4F060 *);
+extern void func_088C32E8(Unk09A4F060 *);
+extern void func_088C3324(Unk09A4F060 *);
 extern s32 func_08834D04(Unk089CBBEC *);
 extern s32 func_088F0088(char *, s32, s32);
 extern void func_08890E08(char *, s8);

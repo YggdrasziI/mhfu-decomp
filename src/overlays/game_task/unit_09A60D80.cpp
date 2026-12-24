@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A60D80_game_task.
  */
+#include "unk_stage.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 typedef int s32;
@@ -13,7 +14,7 @@ extern "C" {
 
 extern char *D_08A62D90;
 extern char *D_08A62D8C;
-extern s32 D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern char *D_09A4F06C;
 extern Unk089CC438 *D_089CC438;
 extern V38_0 *D_089CC434;
@@ -22,7 +23,7 @@ extern Ent D_09CE4F10[];
 extern void func_08886134(char *);
 extern s32 func_0888606C(char *);
 extern s32 func_0888607C(char *, s32);
-extern s32 func_088C6AD4(s32);
+extern s32 func_088C6AD4(Unk09A4F060 *);
 extern s32 func_08882CFC(char *, s32);
 extern u16 func_08886124(char *);
 extern s32 func_08882C9C(char *, s32);

@@ -1,11 +1,13 @@
 /* unit_09D63118: module stage066 (ULES01213)
  * Bounds (hypothesis): one function, func_09D63118_stage066.
  */
+#include "unk_stage.h"
+
 typedef unsigned char u8;
 typedef int s32;
 
 extern char *D_09A0FDC4;
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern char D_09D635D0_stage066[];
 extern char D_09D63620_stage066[];
 extern char D_09D63650_stage066[];
@@ -17,11 +19,11 @@ extern char D_09D63740_stage066[];
 extern char D_09D63C80[];
 
 extern u8 func_09A794C8(char *);
-extern void func_088C354C(char *arg0, char *arg1);
+extern void func_088C354C(Unk09A4F060 *arg0, char *arg1);
 extern void func_09CB6628(s32 arg0, char *arg1, char *arg2, char *arg3);
 extern void func_09CB66F8(void);
-extern void func_088C4E8C(char *arg0, char *arg1);
-extern void func_088C493C(char *arg0, s32 arg1, char *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
+extern void func_088C4E8C(Unk09A4F060 *arg0, char *arg1);
+extern void func_088C493C(Unk09A4F060 *arg0, s32 arg1, char *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 extern void func_088CACCC(s32);
 
 void func_09D63118_stage066(s32 arg0) {

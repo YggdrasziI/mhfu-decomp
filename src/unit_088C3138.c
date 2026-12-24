@@ -3,17 +3,19 @@
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
 
+#include "unk_stage.h"
+
 typedef unsigned short u16;
 typedef int s32;
 
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 
-char *func_088C3138(char *arg0) {
+Unk09A4F060 *func_088C3138(Unk09A4F060 *arg0) {
     D_09A4F060 = arg0;
-    *(s32 *)(arg0 + 0xA2BC) = 0;
-    *(s32 *)(arg0 + 0xA2C0) = 0;
-    *(s32 *)(arg0 + 0xA2B4) = 0;
-    *(s32 *)(arg0 + 0xA2B8) = 0;
-    *(u16 *)(arg0 + 0x28A) = 0xFFFF;
+    arg0->unkA2BC = 0;
+    arg0->unkA2C0 = 0;
+    arg0->unkA2B4 = 0;
+    arg0->unkA2B8 = 0;
+    arg0->unk28A = 0xFFFF;
     return arg0;
 }

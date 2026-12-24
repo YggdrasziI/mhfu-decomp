@@ -3,6 +3,8 @@
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
 
+#include "unk_stage.h"
+
 typedef signed char s8;
 typedef int s32;
 
@@ -12,17 +14,17 @@ extern char D_089BE430;
 extern int memset(void *, s32, s32);
 extern s32 func_08859B44(void *, s32, s32);
 extern void func_08859C40(void *, s32);
-extern void func_088C7130(s32, s32);
+extern void func_088C7130(Unk09A4F060 *, s32);
 extern int func_09CC4190(s32, s32, s32, s32, s32, s32, s32);
 
-void func_088C493C(char *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+void func_088C493C(Unk09A4F060 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     s32 temp_v1;
     s32 temp_v1_2;
     s32 var_s0;
     s32 tmp;
     s32 var_v0;
 
-    tmp = func_08859B44(arg0 + 0x2294 + 0x7FF8, 0x70, 0x10);
+    tmp = func_08859B44((char *)&arg0->unkA28C, 0x70, 0x10);
     if (tmp != 0) {
         memset((char *) tmp, 0, 0x70);
         if (tmp != 0) {
@@ -36,20 +38,20 @@ void func_088C493C(char *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
             *(s8 *)(tmp + 0x18) = 0x13;
         }
         if (tmp == 0) {
-            func_08859C40(arg0 + 0x2294 + 0x7FF8, tmp);
+            func_08859C40((char *)&arg0->unkA28C, tmp);
         }
             var_s0 = tmp;
     } else {
         var_s0 = 0;
     }
-    func_088C7130((int) (arg0), var_s0);
+    func_088C7130(arg0, var_s0);
     if (arg7 == 0) {
-        temp_v1 = *(s32 *)arg0;
+        temp_v1 = (s32)arg0->unk0;
         *(s32 *)(var_s0 + 0x2C) = (s32) (temp_v1 + 0x50);
         var_v0 = temp_v1 + 0x70;
         *(s32 *)(var_s0 + 0x30) = var_v0;
     } else if (arg7 == 1) {
-        temp_v1_2 = *(s32 *)arg0;
+        temp_v1_2 = (s32)arg0->unk0;
         *(s32 *)(var_s0 + 0x2C) = (s32) (temp_v1_2 + 0x1D0);
         var_v0 = temp_v1_2 + 0x70;
         *(s32 *)(var_s0 + 0x30) = var_v0;

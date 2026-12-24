@@ -10,6 +10,7 @@
  * (s32 in its definition) for the argument set-up order.
  * Structure and member names are hypotheses read from the code.
  */
+#include "unk_stage.h"
 #include "unk_main.h"
 #include "unk_nodes.h"
 #pragma optimize_for_size off
@@ -65,13 +66,13 @@ typedef struct Obj {
 extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern Unk09D19760 *D_09D19760_game_sub;
 extern s16 D_09CEB830_game_sub[];
 extern s16 D_09CEB820_game_sub[];
 
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern void func_088C4200(char *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, char *arg5, s32 arg6, s32 arg7, s32 arg_sp0, s32 arg_sp4, u16 arg_sp8);
+extern void func_088C4200(Unk09A4F060 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, char *arg5, s32 arg6, s32 arg7, s32 arg_sp0, s32 arg_sp4, u16 arg_sp8);
 extern char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 extern void func_09C56DF8_game_sub(char *p, Obj *v);
 extern void func_09C78DF8_game_sub(Obj *o, Ent *e);

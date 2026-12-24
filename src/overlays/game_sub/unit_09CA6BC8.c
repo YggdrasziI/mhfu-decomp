@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CA6BC8_game_sub.
  */
+#include "unk_stage.h"
 #include "unk_camera.h"
 #include "unk_game.h"
 
@@ -86,7 +87,7 @@ typedef struct Obj2 {
 extern s32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern u8 D_09CE2151_game_sub[];
 extern char D_09CE2154_game_sub[];
 extern char D_09CF5F58_game_sub[];
@@ -221,8 +222,8 @@ void func_09CA6BC8_game_sub(Obj *o, Obj2 *t) {
         }
     }
     h = k;
-    func_08862E00(o->mdl, h, D_09CE2151_game_sub[*(u16 *)(D_09A4F060 + 0x288) * 32]);
-    c = *(U4 *)(D_09CE2154_game_sub + *(u16 *)(D_09A4F060 + 0x288) * 32);
+    func_08862E00(o->mdl, h, D_09CE2151_game_sub[D_09A4F060->unk288 * 32]);
+    c = *(U4 *)(D_09CE2154_game_sub + D_09A4F060->unk288 * 32);
     func_088629DC((char *)o->mdl, h, c.c.b0, c.c.b1, c.c.b2);
     func_08862800((char *)o->mdl, h, c.c.b0, c.c.b1, c.c.b2);
     func_0886171C((char *)o->mdl, 0, o->unk30, k & 0xFF);

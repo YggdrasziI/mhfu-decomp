@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A68EC8_game_task.
  */
+#include "unk_stage.h"
 #include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -156,7 +157,7 @@ extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
 extern char *D_08A62D90;
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 
 extern void func_088D6488(Obj *);
 extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
@@ -182,7 +183,7 @@ extern u16 func_09A99FD0_game_task(Obj *);
 
 static inline u8 mode(void)
 {
-    return (*(VObj **)D_09A4F060)->v_8()[0x3C];
+    return (((VObj *)D_09A4F060->unk0))->v_8()[0x3C];
 }
 
 void func_09A68EC8_game_task(Obj *o)

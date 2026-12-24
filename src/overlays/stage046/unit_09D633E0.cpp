@@ -1,6 +1,7 @@
 /* unit_09D633E0: module stage046 (ULES01213)
  * Bounds (hypothesis): one function, func_09D633E0_stage046.
  */
+#include "unk_stage.h"
 #include "unk_game.h"
 
 /* func_09D633E0_stage046: every 15 frames spawns an effect at
@@ -41,13 +42,13 @@ typedef struct Obj {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern Mgr **D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern s32 D_09CFBBF0;
 extern Vec D_09D64CA0_stage046;
 extern Vec D_09D64CB0_stage046[];
 extern void func_09C610C8(Vec *, s32, f32);
 extern s32 func_09C2AB58(s32);
-extern void func_088C5764(Mgr **, s32, s32, float *, float *);
+extern void func_088C5764(Unk09A4F060 *, s32, s32, float *, float *);
 extern void func_088CB004(Obj *);
 
 static inline void vec_set(float *dst, float x, float y, float z, float w) {
@@ -88,7 +89,7 @@ void func_09D633E0_stage046(Obj *arg0) {
             if (((D_089CC438->unk1C + i * 32) & 0x7F) == 0) {
                 vec_set(a, D_09D64CB0_stage046[i].x, D_09D64CB0_stage046[i].y + 65.0f, D_09D64CB0_stage046[i].z, 0.0f);
                 vec_set(b, 64.0f, 64.0f, 64.0f, 0.0f);
-                func_088C5764(D_09A4F060, 5, (*D_09A4F060)->vfunc_28()->unk26, a, b);
+                func_088C5764(D_09A4F060, 5, ((Mgr *)D_09A4F060->unk0)->vfunc_28()->unk26, a, b);
             }
         }
     } while (++i < n);

@@ -5,8 +5,10 @@
 
 /* func_09A6E878_game_task: copies the low two bits of byte +1 of the entry
  * (index byte +0x290) of the table at +0xC of the record returned by the
- * virtual v28 of *D_09A4F060 into byte +0x1E1. Placeholder types.
+ * virtual v28 of (VObj *)D_09A4F060->unk0 into byte +0x1E1. Placeholder types.
  */
+#include "unk_stage.h"
+
 typedef int s32;
 typedef unsigned char u8;
 
@@ -35,12 +37,12 @@ struct Obj {
 };
 
 extern "C" {
-extern VObj **D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 void func_09A6E878_game_task(Obj *o);
 }
 
 extern "C" void func_09A6E878_game_task(Obj *o) {
-    VObj *v = *D_09A4F060;
+    VObj *v = (VObj *)D_09A4F060->unk0;
     if (v != 0) {
         Rec *r = v->v28();
         if (r != 0) {

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_stage.h"
 #include "unk_main.h"
 #include "unk_ui.h"
 
@@ -35,7 +36,7 @@ typedef struct V28 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual v
 extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern u16 D_0893B57C;
 extern u16 D_0893B57E;
 extern u16 D_0893B580;
@@ -89,7 +90,7 @@ void func_088405E4(Unk089CBBEC *arg0) {
     c0.w = 0xFF10C010;
     c1.w = 0xFFF0F000;
     p = arg0->unk530;
-    k = (**(V28 **)D_09A4F060).vfunc_28()->f3C;
+    k = (*((V28 *)D_09A4F060->unk0)).vfunc_28()->f3C;
     switch (k) {
     default:
         arg0->unk11A2 = 0;

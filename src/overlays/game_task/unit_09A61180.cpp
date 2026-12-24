@@ -6,6 +6,7 @@
  * two: the original sets no $a1 before this call (it holds a leftover of an
  * earlier call or of the switch), and every two-argument form adds code.
  */
+#include "unk_stage.h"
 #include "unk_main.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
@@ -109,7 +110,7 @@ extern char *D_089CC01C;
 extern char *D_08A62D8C;
 extern char *D_08A62D90;
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern char *D_09A4F0D0;
 extern s32 D_09A4F0C4;
 extern Unk09D19760 *D_09D19760;
@@ -123,7 +124,7 @@ extern void func_08882B58(char *, s32, s32);
 extern void func_08885870(char *, s32, s32);
 extern void func_08885530(char *, s32);
 extern void func_088807CC(char *, u16);
-extern void func_088C6A90(char *);
+extern void func_088C6A90(Unk09A4F060 *);
 extern void func_088DDF50(char *, s32);
 extern void func_09C2C0F8(Unk09D19760 *);
 extern void func_09A65130_game_task(char *, u16);
@@ -132,9 +133,9 @@ extern void func_088D8740(Mdl *, V4 *, u16);
 extern void func_08890144(Unk08A631A0 *, s32, s32);
 extern s32 func_088901E0(Unk08A631A0 *, ...);
 extern void func_088901F8(Unk08A631A0 *, u16, s32);
-extern void func_088C6A3C(char *);
+extern void func_088C6A3C(Unk09A4F060 *);
 extern s32 func_09A62C10_game_task(Task *);
-extern s32 func_088C6AD4(char *);
+extern s32 func_088C6AD4(Unk09A4F060 *);
 extern void func_09A647C0_game_task(char *);
 extern void func_09A60D80_game_task(Task *);
 extern u8 func_08881970(char *);
@@ -190,10 +191,10 @@ void func_09A61180_game_task(Task *o) {
             D_089CC438->unk6AF0E = func_088564F8(D_089CC438);
         } else {
             D_089CC438->unk6AF0E =
-                *(u16 *)D_09CE470C[*(s32 *)(D_09A4F060 + 0x284)][0];
+                *(u16 *)D_09CE470C[D_09A4F060->unk284][0];
         }
-        *(u16 *)(D_09A4F060 + 0x288) = D_089CC438->unk6AF0E;
-        o->w50 = &D_09CE10A0[*(u16 *)(D_09A4F060 + 0x288)];
+        D_09A4F060->unk288 = D_089CC438->unk6AF0E;
+        o->w50 = &D_09CE10A0[D_09A4F060->unk288];
         o->w4C = 0;
         o->h1C = D_089CC438->unk6AF0E;
         {

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A69F50_game_task.
  */
+#include "unk_stage.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -26,7 +27,7 @@ struct V {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern V **D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern u8 func_088DAE98(char *, s32);
@@ -41,7 +42,7 @@ void func_09A69F50_game_task(char *o) {
         if (func_09A6A708_game_task(o) == 1) {
             return;
         }
-        k = *(u8 *)((*D_09A4F060)->v28() + 0x3C);
+        k = *(u8 *)(((V *)D_09A4F060->unk0)->v28() + 0x3C);
         n = 0;
         if ((u32)(k - 3) < 2 && *(u16 *)(o + 0x626) == 0 && func_088D6A1C((UnkObj_A *)o, 0x7F) == 0 &&
             (u8)func_088DAE98(o, 0x80) == 0) {

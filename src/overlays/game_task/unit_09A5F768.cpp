@@ -6,6 +6,7 @@
  * two: the original sets no $a1 before this call (it holds a leftover of an
  * earlier call or of the switch), and every two-argument form adds code.
  */
+#include "unk_stage.h"
 #include "unk_net.h"
 #include "unk_main.h"
 #include "unk_quest.h"
@@ -96,7 +97,7 @@ extern Unk089CBBEC *D_089CBBEC;
 extern u16 D_089ACBFA;
 extern u16 D_089ACBF8;
 extern char *D_09A1DAEC;
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern char *D_09A4F06C;
 extern char *D_09A4F0C4;
 extern char *D_09A4F0D0;
@@ -138,7 +139,7 @@ extern u8 func_08881970(char *);
 extern void func_08890144(Unk08A631A0 *, s32, s32);
 extern s32 func_088901E0(Unk08A631A0 *, ...);
 extern void func_088901F8(Unk08A631A0 *, u16, s32);
-extern void func_088C6A3C(char *);
+extern void func_088C6A3C(Unk09A4F060 *);
 extern s32 func_09A62C10_game_task(Task *);
 extern void func_08871BC4(Unk08A62C7C *);
 extern VObj *func_088DCEBC(char *, s32);
@@ -194,10 +195,10 @@ void func_09A5F768_game_task(Task *o) {
         if ((u8)func_08870AEC(D_08A62C7C, n, 0) == 1) {
             func_08869904(D_08A62C7C);
             i = D_089CC438->unk6AF10;
-            p = D_09A4F060;
-            *(s32 *)(p + 0x284) = i;
-            *(u16 *)(p + 0x288) = *(u16 *)D_09CE470C[i * 2];
-            *(u16 *)(D_09A4F060 + 0x288) = D_089CC438->unk6AF0E;
+            p = (char *)D_09A4F060;
+            ((Unk09A4F060 *)p)->unk284 = i;
+            ((Unk09A4F060 *)p)->unk288 = *(u16 *)D_09CE470C[i * 2];
+            D_09A4F060->unk288 = D_089CC438->unk6AF0E;
             o->state++;
         }
         break;
@@ -293,7 +294,7 @@ void func_09A5F768_game_task(Task *o) {
             Rec10 *r;
             func_08871BC4(D_08A62C7C);
             o->unk1C = D_089CC438->unk6AF0E;
-            r = &D_09CE10A0[*(u16 *)(D_09A4F060 + 0x288)];
+            r = &D_09CE10A0[D_09A4F060->unk288];
             o->unk20 = r->x;
             o->unk24 = r->y;
             o->unk28 = r->z;

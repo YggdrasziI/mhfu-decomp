@@ -1,6 +1,7 @@
 /* unit_09A78518: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A78518_lobby_task.
  */
+#include "unk_stage.h"
 #include "unk_lobby.h"
 #include "unk_net.h"
 #include "unk_main.h"
@@ -20,7 +21,7 @@ extern s32 D_08A62D8C;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A0B544 *D_09A0B544;
 extern char *D_09A1FDDC;
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern char *D_09A4F0C4;
 extern s32 D_09A4F0D0;
 extern char *D_09A5242C;
@@ -44,10 +45,10 @@ extern void func_08899938(Unk09A0B544 *);
 extern void func_08899B94(Unk09A0B544 *);
 extern void func_088ADE7C(char *);
 extern s32 func_088ADEAC(char *);
-extern void func_088C3290(char *);
-extern void func_088C349C(char *);
-extern void func_088C6A90(char *);
-extern void func_088C7064(char *);
+extern void func_088C3290(Unk09A4F060 *);
+extern void func_088C349C(Unk09A4F060 *);
+extern void func_088C6A90(Unk09A4F060 *);
+extern void func_088C7064(Unk09A4F060 *);
 extern void func_088DB4D4(char *);
 extern void func_088DBB5C(char *);
 extern void func_088DDF50(s32, s32);

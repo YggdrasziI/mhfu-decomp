@@ -1,6 +1,7 @@
 /* unit_09CC1870: 0x09CC1870-0x09CC1998, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09CC1870_game_sub.
  */
+#include "unk_stage.h"
 
 /* func_09CC1870_game_sub: points +0x94 at the D_09CF8B80_game_sub record
  * selected by the halfword at +0x34->+0x2, resets the per-entry fields
@@ -58,8 +59,8 @@ typedef struct Obj {
 extern "C" {
 
 extern Rec D_09CF8B80_game_sub[];
-extern char *D_09A4F060;
-extern s32 func_088C6AC8(char *);
+extern Unk09A4F060 *D_09A4F060;
+extern s32 func_088C6AC8(Unk09A4F060 *);
 
 static inline void vec_zero(Vec *dst) {
     asm {

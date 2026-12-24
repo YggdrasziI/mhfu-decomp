@@ -7,6 +7,8 @@
  * lies in one whose material entry has flag bit 4 set. C++ for the virtual
  * call through D_09A4F060. Names are hypotheses read from the code.
  */
+#include "unk_stage.h"
+
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -42,7 +44,7 @@ typedef struct Plane {
 
 extern "C" {
 
-extern Store **D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern char *D_09D1A060_game_sub;
 extern u8 func_09C3A360_game_sub(void *, Vec *);
 extern Plane **func_09C3B670_game_sub(void *, Vec *);
@@ -93,7 +95,7 @@ s32 func_09C411A8_game_sub(void *arg0, Vec *pos) {
                     }
                 }
                 if ((s32)(cnt > 0) == 1) {
-                    Mat *t = (*D_09A4F060)->vfunc_28()->tbl;
+                    Mat *t = ((Store *)D_09A4F060->unk0)->vfunc_28()->tbl;
                     if (t[e->id].b4) {
                         found = 1;
                     }

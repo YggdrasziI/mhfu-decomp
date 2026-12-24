@@ -7,6 +7,7 @@
  * A save/load menu state machine (+0xC); the yes/no question block is a
  * static inline helper used five times.
  */
+#include "unk_stage.h"
 #include "unk_save.h"
 
 typedef unsigned char u8;
@@ -24,7 +25,7 @@ extern V38_0 *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern char *D_089CC01C;
 extern char *D_09A1FDDC;
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern char D_09CE4848[];
 extern s32 D_08A62C6C;
 extern s32 D_08A62D8C;
@@ -80,7 +81,7 @@ static inline s32 read_choice(Unk09A44C60 *p) {
 }
 
 static inline void show_pair(void) {
-    func_08882C24(D_08A62D8C, 0, 0x10, ((Pair *) D_09CE4848)[*(u16 *)(D_09A4F060 + 0x288)].b);
+    func_08882C24(D_08A62D8C, 0, 0x10, ((Pair *) D_09CE4848)[D_09A4F060->unk288].b);
 }
 
 s32 func_088BA870(Unk09A44C60 *p) {

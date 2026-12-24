@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_stage.h"
 #include "unk_camera.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -29,7 +30,7 @@ extern "C" {
 extern u32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
-extern Obj **D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern s8 D_0893B7BC[];
 extern s32 func_0884C89C(char *, u8);
 extern void func_0884C914(char *);
@@ -97,9 +98,9 @@ void func_0884BB58(char *arg0) {
                 n = n->next;
             }
         }
-        if (i == 8 && D_089CC438->unk6AF0E != 0 && *D_09A4F060 != 0
-            && (*D_09A4F060)->unk3D4 == 1) {
-            func_088CACD4(*D_09A4F060);
+        if (i == 8 && D_089CC438->unk6AF0E != 0 && (Obj *)D_09A4F060->unk0 != 0
+            && ((Obj *)D_09A4F060->unk0)->unk3D4 == 1) {
+            func_088CACD4((Obj *)D_09A4F060->unk0);
         }
         func_0884C914(arg0);
     }

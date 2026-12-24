@@ -1,6 +1,7 @@
 /* unit_09C75A78: 0x09C75A78-0x09C766DC, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C75A78_game_sub.
  */
+#include "unk_stage.h"
 #include "unk_camera.h"
 
 /* func_09C75A78_game_sub (game_sub.ovl, ULES01213)
@@ -86,7 +87,7 @@ typedef struct Obj2 {
 
 extern u32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
-extern char **D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern s16 D_09CEB730_game_sub[];
 extern u8 D_09CEB738_game_sub[];
 
@@ -178,7 +179,7 @@ void func_09C75A78_game_sub(Obj *o, Obj2 *a1) {
     p = &o->parts[a1->idx];
     order = 0;
     k = 1;
-    g = *D_09A4F060;
+    g = D_09A4F060->unk0;
     GE_PUT(0xE7000001);
     col.c.b0 = col.c.b1 = col.c.b2 = 0xFF;
     col.c.b3 = (u32)(255.0f * p->a);

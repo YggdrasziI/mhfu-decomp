@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09D633B0_stage210.
  * VFPU vector zeroed in an asm block.
  */
+#include "unk_stage.h"
+
 typedef int s32;
 typedef float f32;
 
@@ -9,15 +11,15 @@ typedef struct {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern char D_09D64DF0_stage210[];
 extern char D_09D64E0C_stage210[];
 extern char D_09D64E30_stage210[];
 
-extern void func_088C3DE8(char *, char *, s32);
-extern void func_088C671C(char *, char *, s32);
-extern void func_088C493C(char *, s32, char *, s32, s32, s32, s32, s32);
-extern void func_088C6634(char *);
+extern void func_088C3DE8(Unk09A4F060 *, char *, s32);
+extern void func_088C671C(Unk09A4F060 *, char *, s32);
+extern void func_088C493C(Unk09A4F060 *, s32, char *, s32, s32, s32, s32, s32);
+extern void func_088C6634(Unk09A4F060 *);
 extern void func_088CACCC(s32);
 
 static inline void vec_zero(Vec *dst) {

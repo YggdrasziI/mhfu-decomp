@@ -2,12 +2,14 @@
  * Bounds (hypothesis): one function, func_09D63118_stage160.
  * Same code as func_09D63118_stage003 (src/overlays/stage003/unit_09D63118.c) with other symbols.
  */
+#include "unk_stage.h"
+
 typedef int s32;
 
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern char D_09D63618_stage160[];
 
-extern void func_088C435C(char *arg0, s32 arg1);
+extern void func_088C435C(Unk09A4F060 *arg0, s32 arg1);
 extern void func_088CACCC(s32);
 
 void func_09D63118_stage160(s32 arg0) {

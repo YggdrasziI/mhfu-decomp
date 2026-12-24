@@ -7,15 +7,11 @@
  * unit_088C6ADC (base at 0xA2BC, used size at 0xA2C0) and returns its address.
  */
 
+#include "unk_stage.h"
+
 typedef int s32;
 
-typedef struct Obj {
-    char pad0[0xA2BC];
-    char *unkA2BC;
-    s32 unkA2C0;
-} Obj;
-
-char *func_088C70D8(Obj *arg0, s32 size) {
+char *func_088C70D8(Unk09A4F060 *arg0, s32 size) {
     s32 r;
     char *base;
 
@@ -23,7 +19,7 @@ char *func_088C70D8(Obj *arg0, s32 size) {
     if (r != 0) {
         size += 16 - r;
     }
-    base = arg0->unkA2BC + arg0->unkA2C0;
+    base = (char *)arg0->unkA2BC + arg0->unkA2C0;
     arg0->unkA2C0 += size;
     return base;
 }

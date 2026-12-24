@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A626B8_game_task.
  */
+#include "unk_stage.h"
 #include "unk_camera.h"
 #include "unk_ui.h"
 #include "unk_nodes.h"
@@ -18,7 +19,7 @@ extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_08A62C58;
 extern Unk09D19760 *D_09D19760;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern Unk089CBBEC *D_089CBBEC;
 
 extern void func_088DB068(s32);
@@ -33,10 +34,10 @@ extern void func_08812BD0(Unk089CBBE4 *);
 extern void func_088607F8(char *);
 extern void func_09C2D2E0(Unk09D19760 *);
 extern void func_09B62C90_game_task(Unk09C18FD0 *);
-extern void func_088C33E8(char *);
+extern void func_088C33E8(Unk09A4F060 *);
 extern void func_09AB3898_game_task(s32);
 extern void func_09AB3840_game_task(s32);
-extern void func_088C32E8(char *);
+extern void func_088C32E8(Unk09A4F060 *);
 extern void func_0883F270(Unk089CBBEC *);
 
 void func_09A626B8_game_task(s32 arg0) {

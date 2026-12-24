@@ -7,6 +7,7 @@
  * function at vtable offset 8 with 1, as a deleting destructor), frees it
  * with func_08859C40 from the heap at +0xA28C and empties the list.
  */
+#include "unk_stage.h"
 
 typedef int s32;
 
@@ -21,22 +22,22 @@ extern "C" {
 
 extern void func_08859C40(char *, Obj *);
 
-void func_088C349C(char *arg0) {
+void func_088C349C(Unk09A4F060 *arg0) {
     Obj *o;
     Obj *next;
 
-    o = *(Obj **) (arg0 + 0xA2E0);
+    o = ((Obj *)arg0->unkA2E0);
     if (o != 0) {
         do {
             next = o->next;
             if (o != 0) {
                 o->vfunc_08(1);
             }
-            func_08859C40(arg0 + 0xA28C, o);
+            func_08859C40((char *)&arg0->unkA28C, o);
             o = next;
         } while (next != 0);
     }
-    *(Obj **) (arg0 + 0xA2E0) = 0;
+    *(Obj **)&arg0->unkA2E0 = 0;
 }
 
 }

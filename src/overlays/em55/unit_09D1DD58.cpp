@@ -3,6 +3,7 @@
  * Owns jump tables jtbl_09D2C0F8_em55, jtbl_09D2C118_em55 (8 words each)
  * and jtbl_09D2C138_em55 (19 words + 1 pad word). C++ for the virtual call.
  */
+#include "unk_stage.h"
 #include "unk_camera.h"
 #include "unk_quest.h"
 #include "unk_game.h"
@@ -82,7 +83,7 @@ extern "C" {
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern u16 D_09CE4808[];
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
@@ -113,14 +114,14 @@ static inline u16 map_id(u16 id) {
     return (v != 0xFFFF) ? v : id;
 }
 
-static inline s32 cur_flag(char *g) {
-    if (D_09CE4808[*(s32 *)(g + 0x284)] == 0xFFFF) {
+static inline s32 cur_flag(Unk09A4F060 *g) {
+    if (D_09CE4808[g->unk284] == 0xFFFF) {
         return 0;
     }
     return 1;
 }
 
-static inline u16 base_id(char *g, u16 id) {
+static inline u16 base_id(Unk09A4F060 *g, u16 id) {
     s32 f = cur_flag(g);
     if (f == D_09CE5008[id]) {
         return id;
@@ -129,7 +130,7 @@ static inline u16 base_id(char *g, u16 id) {
 }
 
 static inline u16 conv_id(u16 id) {
-    char *g = D_09A4F060;
+    Unk09A4F060 *g = D_09A4F060;
 
     if (id == 0xFFFF) {
         return id;

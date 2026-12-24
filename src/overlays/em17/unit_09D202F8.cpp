@@ -1,7 +1,7 @@
 /* unit_09D202F8: module em17 (ULES01213)
  * Bounds (hypothesis): one function, func_09D202F8_em17.
  */
-
+#include "unk_stage.h"
 #pragma exceptions off
 
 typedef unsigned char u8;
@@ -80,7 +80,7 @@ struct Obj {
 #include "unk_records.h"
 
 extern "C" {
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern UnkRec1D0_A D_09BB89B0[];
 extern Vec D_09CE10A0[];
 extern u16 D_09CE5008[];
@@ -210,7 +210,7 @@ extern "C" void func_09D202F8_em17(Obj *obj) {
             obj->id29A = obj->id2E0;
             pts = func_09AD1BB8(obj, *(char **)(tbl + 4), (s16)obj->id29A)->pts;
             if (pts == 0) {
-                Vec *v = &D_09CE10A0[*(u16 *)(D_09A4F060 + 0x288)];
+                Vec *v = &D_09CE10A0[D_09A4F060->unk288];
                 obj->pos.x = v->x;
                 obj->pos.y = v->y;
                 obj->pos.z = v->z;

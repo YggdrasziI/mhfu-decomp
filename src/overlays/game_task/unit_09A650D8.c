@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A650D8_game_task.
  */
+#include "unk_stage.h"
 
 /* func_09A650D8_game_task: returns the halfword at +0xC of p, or the first
  * member of the D_09CE4848 pair selected by the halfword at +0x288 of
@@ -15,7 +16,7 @@ typedef struct {
     u16 b;
 } Pair;
 
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern Pair D_09CE4848[];
 
 u16 func_09A650D8_game_task(char *p) {
@@ -25,7 +26,7 @@ u16 func_09A650D8_game_task(char *p) {
     s32 i;
 
     key = *(u16 *)(p + 0xC);
-    g = (u16 *)(D_09A4F060 + 0x288);
+    g = &D_09A4F060->unk288;
     r = key;
     for (i = 0; i < 2; i++) {
         if (key == *(u16 *)(p + 0x1C)) {

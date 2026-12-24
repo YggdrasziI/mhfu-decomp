@@ -8,6 +8,7 @@
  * C++: member-wise structure copies, a bool comparison and virtual calls.
  * Optimized for speed: the 32-byte clear is unrolled by 8.
  */
+#include "unk_stage.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -60,7 +61,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C54;
 extern char *D_08A62C58;
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern char D_09CE10A0[];
 
 extern s32 func_0885187C(Unk089CC438 *, s32, u32);
@@ -107,7 +108,7 @@ void func_088CE298(char *arg0) {
     *(s16 *)(arg0 + 0x2E4) = 0x64;
     *(s16 *)(arg0 + 0x62E) = 0x12C;
     *(u16 *)(arg0 + 0x29A) = D_089CC438->unk6AF0E;
-    func_088DA940(arg0, D_09CE10A0 + *(u16 *)(D_09A4F060 + 0x288) * 0x10);
+    func_088DA940(arg0, D_09CE10A0 + D_09A4F060->unk288 * 0x10);
     *(u16 *)(arg0 + 0x320) = *(s32 *)(arg0 + 0x1F4);
     for (i = 0; i < 0x20; i++) {
         (arg0 + i)[0x2FF] = 0;

@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09ABD718_game_task.
  */
-
+#include "unk_stage.h"
 #pragma optimize_for_size off
 #pragma opt_rebuildconditionals off
 typedef int s32;
@@ -10,7 +10,7 @@ typedef signed char s8;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern u16 D_09CE4808[];
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
@@ -43,11 +43,11 @@ static inline u16 func_id(char *g, u16 id) {
     return map_id(id);
 }
 
-static inline u16 base_id(char *g, u16 id) {
+static inline u16 base_id(Unk09A4F060 *g, u16 id) {
     if (id == 0xFFFF) {
         return id;
     }
-    return func_id(g, id);
+    return func_id((char *)g, id);
 }
 
 s32 func_09ABD718_game_task(char *self, s32 a1) {

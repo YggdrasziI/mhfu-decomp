@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A6D7E0_lobby_task.
  * Owns 0x09B033E0-0x09B0341C (.data): four pointers to member, 16 bytes apart.
  */
+#include "unk_stage.h"
 #include "unk_lobby.h"
 #include "unk_camera.h"
 #include "unk_ui.h"
@@ -51,7 +52,7 @@ extern Mgr *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62D8C;
 extern char *D_08A62D90;
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern char *D_09A4F0C4;
 extern char *D_09A4F0D0;
 extern char *D_09CFB798;
@@ -120,7 +121,7 @@ extern "C" void func_09A6D7E0_lobby_task(char *arg0) {
 
     switch (STATE(arg0)) {
     case 0:
-        *(u16 *)(D_09A4F060 + 0x288) = MAP_ID((char *)D_089CC438);
+        D_09A4F060->unk288 = MAP_ID((char *)D_089CC438);
         func_0888078C(D_08A62D8C, MAP_ID((char *)D_089CC438));
         if (MAP_ID((char *)D_089CC438) == 0xD) {
             func_09C1AEC0(D_09CFB898);

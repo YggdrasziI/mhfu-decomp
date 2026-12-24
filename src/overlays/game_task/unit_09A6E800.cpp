@@ -5,6 +5,8 @@
 
 /* func_09A6E800_game_task, overlay game_task.ovl (ULES01213). */
 
+#include "unk_stage.h"
+
 typedef int s32;
 typedef unsigned char u8;
 
@@ -33,10 +35,10 @@ struct V {
 
 extern "C" {
 
-extern V **D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 
 void func_09A6E800_game_task(char *o) {
-    V *v = *D_09A4F060;
+    V *v = (V *)D_09A4F060->unk0;
     Rec *r;
 
     if (v != 0) {

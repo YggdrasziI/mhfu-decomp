@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_stage.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -12,15 +13,15 @@ extern u8 func_08812144(s32, u8, s32, s32);
 extern s32 func_08812610(s32, s32);
 extern void func_08859AE4(void *, void *, s32);
 
-void func_088C31D0(char *arg0) {
-    func_08859AE4(arg0 + 0x2294 + 0x7FF8, arg0 + 0x28C, 0xA000);
-    *(s32 *)(arg0 + 0xA2B8) = 0;
+void func_088C31D0(Unk09A4F060 *arg0) {
+    func_08859AE4((char *)&arg0->unkA28C, arg0->unk28C, 0xA000);
+    arg0->unkA2B8 = 0;
     func_08812144(D_089CBBE0, 6, 0x4E200, -1);
-    *(s32 *)(arg0 + 0xA2BC) = func_08812610(D_089CBBE0, 6);
-    *(s32 *)(arg0 + 0xA2C0) = 0;
-    *(u16 *)(arg0 + 0x28A) = 0xFFFF;
-    *(u8 *)(arg0 + 0xA2C8) = 0;
-    *(s32 *)(arg0 + 0xA2E0) = 0;
-    *(u8 *)(arg0 + 0xA3E8) = 0;
-    *(u8 *)(arg0 + 0xA3E9) = 1;
+    arg0->unkA2BC = func_08812610(D_089CBBE0, 6);
+    arg0->unkA2C0 = 0;
+    arg0->unk28A = 0xFFFF;
+    arg0->unkA2C8 = 0;
+    *(s32 *)&arg0->unkA2E0 = 0;
+    arg0->unkA3E8 = 0;
+    arg0->unkA3E9 = 1;
 }

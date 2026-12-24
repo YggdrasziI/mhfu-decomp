@@ -7,6 +7,7 @@
  * through +0x14, virtual function at vtable offset 0x1C) and passes those
  * whose bit 0 at +4 is clear to func_088C7184.
  */
+#include "unk_stage.h"
 
 typedef int s32;
 
@@ -24,13 +25,13 @@ typedef struct Obj {
 
 extern "C" {
 
-extern void func_088C7184(char *, Obj *);
+extern void func_088C7184(Unk09A4F060 *, Obj *);
 
-void func_088C33E8(char *arg0) {
+void func_088C33E8(Unk09A4F060 *arg0) {
     Obj *o;
     Obj *next;
 
-    o = *(Obj **) (arg0 + 0xA2E0);
+    o = ((Obj *)arg0->unkA2E0);
     if (o != 0) {
         do {
             o->vfunc_1C();

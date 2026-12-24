@@ -9,6 +9,7 @@
  * func_088C6B84 clears 0x100 bytes unrolled by 8: optimized for speed
  * (`#pragma optimize_for_size off`, notes/COMPILER.md, "Speed and space").
  */
+#include "unk_stage.h"
 #include "unk_game.h"
 
 typedef unsigned char u8;
@@ -19,12 +20,6 @@ typedef struct VA8_0 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual
 
 
 #pragma exceptions off
-
-/* 0x100 byte flags at 0xA2E8, cleared by func_088C6B84 and tested by func_088C6BCC */
-typedef struct Flags {
-    char pad0[0xA2E8];
-    u8 flags[0x100];
-} Flags;
 
 extern "C" {
 
@@ -37,15 +32,15 @@ extern void func_08885494(s32, s32, s32, s32, s32);
 extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_08884748(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
-s32 func_088C6ADC(VA8_0 **arg0) {
-    return (*arg0)->vfunc_A8();
+s32 func_088C6ADC(Unk09A4F060 *arg0) {
+    return ((VA8_0 *)arg0->unk0)->vfunc_A8();
 }
 
 s32 func_088C6AF0(void) {
     return 0;
 }
 
-u16 func_088C6AF8(char *arg0) {
+u16 func_088C6AF8(Unk09A4F060 *arg0) {
     Unk089CC438_6A238 *p;
     s32 v;
 
@@ -64,28 +59,28 @@ u16 func_088C6AF8(char *arg0) {
 }
 
 #pragma optimize_for_size off
-void func_088C6B84(Flags *arg0) {
+void func_088C6B84(Unk09A4F060 *arg0) {
     s32 i;
 
     for (i = 0; i < 0x100; i++) {
-        arg0->flags[i] = 0;
+        arg0->unkA2E8[i] = 0;
     }
 }
 
 #pragma optimize_for_size reset
-s32 func_088C6BCC(Flags *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+s32 func_088C6BCC(Unk09A4F060 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     s32 ret;
 
     ret = 0;
     if (func_08883FF0(D_08A62D8C, arg6, arg7) == 0) {
-        if (arg0->flags[arg5] != 0) {
-            arg0->flags[arg5] = 0;
+        if (arg0->unkA2E8[arg5] != 0) {
+            arg0->unkA2E8[arg5] = 0;
             func_08885494(D_08A62D8C, arg1, arg4, arg5, 0);
         }
     } else {
-        if (arg0->flags[arg5] == 0) {
+        if (arg0->unkA2E8[arg5] == 0) {
             ret = func_08883B54(D_08A62D8C, arg1, arg2, arg3, arg4, arg5, arg6, arg7, 0, 0, 0);
-            arg0->flags[arg5] = 1;
+            arg0->unkA2E8[arg5] = 1;
         } else {
             func_08884748(D_08A62D8C, arg1, arg3, arg4, arg5, arg6, arg7, 0, 0);
         }

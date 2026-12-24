@@ -1,6 +1,7 @@
 /* unit_09AB3DF0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB3DF0_lobby_task.
  */
+#include "unk_stage.h"
 #include "unk_objects.h"
 
 /* State byte at +0x1D5; the word at D_09CFBBF0 + 8 is the step shared by the scene. */
@@ -48,10 +49,10 @@ struct Obj {
 extern "C" {
 
 extern char *D_09CFBBF0;
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
-extern void func_088C60FC(char *, s32, char *, s32, s32, s32);
+extern void func_088C60FC(Unk09A4F060 *, s32, char *, s32, s32, s32);
 
 #define W(o, k) (*(s32 *)((o) + (k)))
 #define F(o, k) (*(f32 *)((o) + (k)))

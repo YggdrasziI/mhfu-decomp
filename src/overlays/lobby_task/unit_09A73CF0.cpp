@@ -1,6 +1,7 @@
 /* unit_09A73CF0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A73CF0_lobby_task.
  */
+#include "unk_stage.h"
 #include "unk_lobby.h"
 #include "unk_camera.h"
 #include "unk_ui.h"
@@ -56,7 +57,7 @@ extern char *D_08A62C58;
 extern Unk09D19760 *D_09D19760;
 extern char *D_09CFB898;
 extern s32 D_09CFBBC8;
-extern VObj **D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern char *D_09B23A98_lobby_task;
 extern void func_0884D790(char *, s16, s32);
@@ -73,9 +74,9 @@ extern void func_08813560(Unk089CBBE4 *, s8, UnkObj_A *, s8);
 extern void func_08813DAC(Unk089CBBE4 *);
 extern void func_08834304(Unk089CBBEC *);
 extern void func_088607F8(char *);
-extern void func_088C3364(char *);
-extern void func_088C33E8(char *);
-extern void func_088C349C(char *);
+extern void func_088C3364(Unk09A4F060 *);
+extern void func_088C33E8(Unk09A4F060 *);
+extern void func_088C349C(Unk09A4F060 *);
 extern void func_09C1AEC0(char *);
 extern void func_09C1C030(char *);
 extern u8 func_09C1C058(char *);
@@ -137,8 +138,8 @@ extern "C" void func_09A73CF0_lobby_task(char *arg0) {
             func_08882F58(D_08A62D8C, 0);
             func_08882EA0(D_08A62D8C, 0, 0x19F1, 4, 0x7F);
             func_08813560(D_089CBBE4, 0x56, 0, 0);
-            func_088C349C((char *)D_09A4F060);
-            *(u8 *)((char *)D_09A4F060 + 0xA3E9) = 0;
+            func_088C349C(D_09A4F060);
+            D_09A4F060->unkA3E9 = 0;
             func_09C2C0F8(D_09D19760);
             func_08885530(D_08A62D8C, 0);
             func_0888571C(D_08A62D8C, 1, 0);
@@ -186,8 +187,8 @@ extern "C" void func_09A73CF0_lobby_task(char *arg0) {
                 }
             }
             func_08813DAC(D_089CBBE4);
-            (*D_09A4F060)->v24();
-            *(u8 *)((char *)D_09A4F060 + 0xA3E9) = 1;
+            ((VObj *)D_09A4F060->unk0)->v24();
+            D_09A4F060->unkA3E9 = 1;
             if (found == 1) {
                 STATE(arg0) = 10;
                 func_09C26678(D_09CFBBC8);
@@ -230,11 +231,11 @@ extern "C" void func_09A73CF0_lobby_task(char *arg0) {
         func_088607F8(D_08A62C58);
         func_09C2D2E0(D_09D19760);
         func_09C2D418(D_09D19760);
-        func_088C33E8((char *)D_09A4F060);
-        func_088C3364((char *)D_09A4F060);
+        func_088C33E8(D_09A4F060);
+        func_088C3364(D_09A4F060);
         if (STATE(arg0) == 3) {
             func_08834304(D_089CBBEC);
         }
-        *(s32 *)(*(char **)D_09A4F060 + 0x4) &= ~2;
+        *(s32 *)(D_09A4F060->unk0 + 0x4) &= ~2;
     }
 }

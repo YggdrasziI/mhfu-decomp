@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_stage.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 #include "unk_objects.h"
@@ -29,7 +30,7 @@ extern Unk089CC438 *D_089CC438;
 extern f32 D_08938A7C[];
 extern f32 D_0893897C[];
 extern f32 D_08938980[];
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern u16 *D_09CE470C[];
 extern char *D_09C121B0;
 extern s32 D_09A4F0C4;
@@ -112,7 +113,7 @@ void func_08843A7C(Unk089CBBEC *arg0, s16 arg1, s16 arg2, f32 scale) {
     bx = arg1 - dx;
     by = arg2 - (s16)(5.0f * scale * (oy - iy));
     func_08832B98(arg0, 1);
-    if (arg0->unk578 == (u8)func_088446CC(arg0, *D_09CE470C[*(s32 *)(D_09A4F060 + 0x284) * 2])) {
+    if (arg0->unk578 == (u8)func_088446CC(arg0, *D_09CE470C[D_09A4F060->unk284 * 2])) {
         fx = 150.0f * (base + arg0->unk564 * D_0893897C[idx * 2]) - ix;
         if (fx >= 0.0f && fx <= (30.4f * scale)) {
             fy = 150.0f * (base + arg0->unk568 * D_08938980[idx * 2]) - iy;

@@ -6,6 +6,7 @@
  * four: the original sets only $a0 before this call, and every four-argument
  * form adds code.
  */
+#include "unk_stage.h"
 #include "unk_main.h"
 #include "unk_quest.h"
 #include "unk_ui.h"
@@ -38,7 +39,7 @@ extern s32 D_08A62D8C;
 extern s32 D_09A0B540;
 extern char *D_09A1DAEC;
 extern Unk09A44C60 *D_09A44C60;
-extern s32 D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern s32 D_09A4F0C4;
 extern s32 D_09A4F0D0;
 extern s32 D_09C121B0_game_task;
@@ -56,10 +57,10 @@ extern void func_09C1F6B8(s32);
 extern void func_09C28BE8(s32);
 extern void func_08855428(Unk089CC438 *);
 extern void func_08898748(s32, s32);
-extern void func_088C349C(s32);
-extern void func_088C7064(s32);
-extern void func_088C6A90(s32);
-extern void func_088C3290(s32);
+extern void func_088C349C(Unk09A4F060 *);
+extern void func_088C7064(Unk09A4F060 *);
+extern void func_088C6A90(Unk09A4F060 *);
+extern void func_088C3290(Unk09A4F060 *);
 extern void func_088DDF50(s32, s32);
 extern void func_09C2BF00(Unk09D19760 *);
 extern void func_09A63090_game_task(char *);

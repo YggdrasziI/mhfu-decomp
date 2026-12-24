@@ -2,11 +2,12 @@
  *
  * Bounds (hypothesis): one function, func_09A6E638_game_task.
  */
+#include "unk_stage.h"
 #include "unk_objects.h"
 
 /* func_09A6E638_game_task (game_task.ovl, ULES01213)
  *
- * Scans the entries of the record returned by (*D_09A4F060)->v28() and stores
+ * Scans the entries of the record returned by ((VObj *)D_09A4F060->unk0)->v28() and stores
  * at +0x554 the first entry whose vertical band contains the object and whose
  * horizontal distance is within the entry radius. Ent, Rec, VObj and Obj are
  * placeholder types; field names are their offsets.
@@ -46,7 +47,7 @@ struct VObj {
 };
 
 extern "C" {
-extern VObj **D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern s32 func_08865C88(UnkObj_A *, s32);
 void func_09A6E638_game_task(UnkObj_A *o);
 }
@@ -69,12 +70,12 @@ void func_09A6E638_game_task(UnkObj_A *o) {
     f32 dx, dz, d;
 
     *(Ent **)((char *)o + 0x554) = 0;
-    e = (*D_09A4F060)->v28()->p10;
+    e = ((VObj *)D_09A4F060->unk0)->v28()->p10;
     if (e == 0) {
         return;
     }
     i = 0;
-    if ((*D_09A4F060)->v28()->b3E > 0) {
+    if (((VObj *)D_09A4F060->unk0)->v28()->b3E > 0) {
         do {
             if (o->unk204 >= e->f8 - 50.0f && o->unk204 < 50.0f + e->f8) {
                 dx = o->unk200 - e->f4;
@@ -90,6 +91,6 @@ void func_09A6E638_game_task(UnkObj_A *o) {
             }
             e++;
             i++;
-        } while (i < (*D_09A4F060)->v28()->b3E);
+        } while (i < ((VObj *)D_09A4F060->unk0)->v28()->b3E);
     }
 }

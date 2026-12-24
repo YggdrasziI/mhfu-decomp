@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A62C10_game_task.
  */
+#include "unk_stage.h"
 #include "unk_quest.h"
 #include "unk_game.h"
 
@@ -56,14 +57,14 @@ extern "C" {
 extern Mgr *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern Table *D_09A4F0D0;
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern Unk08A62C7C *D_08A62C7C;
 extern char *D_08A62D8C;
 
 extern void func_088DDCF4(Table *, s32, s32);
 extern void func_088DDBD8(Table *, s32, u16, s32);
 extern s32 func_088DDF10(Table *, s32);
-extern void func_088C6DF8(char *, s32, u8);
+extern void func_088C6DF8(Unk09A4F060 *, s32, u8);
 extern void func_08870E88(Unk08A62C7C *);
 extern s32 func_0887142C(Unk08A62C7C *);
 extern u8 func_08881970(char *);

@@ -6,6 +6,7 @@
  * Placeholder structs whose layout differs between functions carry the address of
  * the first function that uses them.
  */
+#include "unk_stage.h"
 #include "unk_main.h"
 #include "unk_camera.h"
 #include "unk_quest.h"
@@ -1109,7 +1110,7 @@ struct Obj_09D20E40 {
 
 #define UH(o, off) (*(u16 *)((char *)(o) + (off)))
 extern Unk089CC438 *D_089CC438;
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern u16 D_09CE4808[];
 extern u16 D_09CE508A;
 extern u16 D_09CE50EA;
@@ -1149,7 +1150,7 @@ void func_09D20E40_em54(Obj_09D20E40 *p) {
         switch (D_089CC438->unk6AF12) {
         case 0x284E:
             if ((u8)func_0884FB38(D_089CC438, 0x148) == 0) {
-                p->h29A = base_0x71(D_09A4F060);
+                p->h29A = base_0x71((char *)D_09A4F060);
                 p->pos[0] = 0x45DF5000;
                 p->pos[1] = 0x43480000;
                 p->pos[2] = 0x462C6800;
@@ -1161,7 +1162,7 @@ void func_09D20E40_em54(Obj_09D20E40 *p) {
         switch (D_089CC438->unk6AF12) {
         case 0x28AE:
             if ((u8)func_0884FB38(D_089CC438, 0x152) == 0) {
-                p->h29A = base_0x7C(D_09A4F060);
+                p->h29A = base_0x7C((char *)D_09A4F060);
                 p->pos[0] = 0x46354000;
                 p->pos[1] = 0xC1A00000;
                 p->pos[2] = 0x464B2000;
@@ -1170,7 +1171,7 @@ void func_09D20E40_em54(Obj_09D20E40 *p) {
             break;
         case 0x290A:
             if ((u8)func_0884FB38(D_089CC438, 0x150) == 0) {
-                p->h29A = base_0x41(D_09A4F060);
+                p->h29A = base_0x41((char *)D_09A4F060);
                 p->pos[0] = 0x4611C400;
                 p->pos[1] = 0x453B8000;
                 p->pos[2] = 0x461BD400;

@@ -6,6 +6,7 @@
  * base_id: found by search, a matching device, not evidence of the
  * original source.
  */
+#include "unk_stage.h"
 #include "unk_game.h"
 #pragma opt_dead_assignments off
 #pragma opt_rebuildconditionals off
@@ -132,7 +133,7 @@ struct VObj {
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern char *D_09D1A060;
 extern s8 D_089AA1C8[];
 extern u16 D_09CE4808[];
@@ -185,14 +186,14 @@ static inline u16 map_id(s32 id, const u16 & d, s32 e) {
     return (v != 0xFFFF) ? v : id;
 }
 
-static inline s32 cur_flag(char *g) {
-    if (D_09CE4808[*(s32 *)(g + 0x284)] == 0xFFFF) {
+static inline s32 cur_flag(Unk09A4F060 *g) {
+    if (D_09CE4808[g->unk284] == 0xFFFF) {
         return 0;
     }
     return 1;
 }
 
-static inline u16 base_id(char *g, u32 id, const u16 & d, const s32 & e) {
+static inline u16 base_id(Unk09A4F060 *g, u32 id, const u16 & d, const s32 & e) {
     s32 f = cur_flag(g);
     if (f == D_09CE5008[d]) {
         return d;
@@ -201,7 +202,7 @@ static inline u16 base_id(char *g, u32 id, const u16 & d, const s32 & e) {
 }
 
 static inline u16 conv_id(u16 id, s32 e) {
-    char *g = D_09A4F060;
+    Unk09A4F060 *g = D_09A4F060;
 
     if (e == 0xFFFF) {
         return id;

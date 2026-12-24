@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A64F58_game_task.
  */
+#include "unk_stage.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -33,7 +34,7 @@ typedef struct {
 } T;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern E09CE4C78 D_09CE4C78[];
 extern E09CE4848 D_09CE4848[];
 
@@ -45,8 +46,8 @@ void func_09A64F58_game_task(T *p) {
     k = D_089CC438->unk6AF0E;
     p->f20 = p->fC;
     t = (E09CE4848 *)(s32)D_09CE4848;
-    p->fC = t[*(u16 *)(D_09A4F060 + 0x288)].a;
-    p->f10 = ((E09CE4848 *)((s32)t + *(u16 *)(D_09A4F060 + 0x288) * 4))->b;
+    p->fC = t[D_09A4F060->unk288].a;
+    p->f10 = ((E09CE4848 *)((s32)t + D_09A4F060->unk288 * 4))->b;
     if (p->f19 != 0 && e->k0 != 0xFFFF) {
         do {
             if (e->k0 == k && e->k1 == p->f19) {

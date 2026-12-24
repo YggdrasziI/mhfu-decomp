@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09C397D8_game_sub.
  */
 
+#include "unk_stage.h"
+
 #pragma optimize_for_size off
 /* func_09C397D8_game_sub: walks the -1 terminated list of plane records
  * returned by func_09C3B670_game_sub for a point and keeps the height of the
@@ -38,7 +40,7 @@ typedef struct Plane {
 
 extern "C" {
 
-extern Store **D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern u8 func_09C3A360_game_sub(char *, f32 *);
 extern Plane **func_09C3B670_game_sub(char *, f32 *);
 extern f32 func_09C3A220_game_sub(Vec *, Vec *, Vec *);
@@ -74,7 +76,7 @@ s32 func_09C397D8_game_sub(char *arg0, f32 *out, f32 *pos) {
                 }
                 if ((s32)(cnt > 0) == 1) {
                     f32 h = -(e->f28 * pos[0] + e->f30 * pos[2] + e->f34) / e->f2C;
-                    Mat *t = (*D_09A4F060)->vfunc_28()->tbl;
+                    Mat *t = ((Store *)D_09A4F060->unk0)->vfunc_28()->tbl;
                     if (t[e->id].b5) {
                         *out = h;
                         found = 1;

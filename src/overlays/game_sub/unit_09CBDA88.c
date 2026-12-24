@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CBDA88_game_sub.
  */
+#include "unk_stage.h"
 #include "unk_camera.h"
 #include "unk_game.h"
 
@@ -35,7 +36,7 @@ typedef struct {
 
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
-extern char **D_09A4F060;
+extern Unk09A4F060 *D_09A4F060;
 extern Unk089CBBE4 *D_089CBBE4;
 
 extern char *func_088DCEBC(s32, s32);
@@ -142,7 +143,7 @@ void func_09CBDA88_game_sub(char *o) {
             *(f32 *)(o + 0x50) = 0.125f;
         }
     } else {
-        char *p = *D_09A4F060;
+        char *p = D_09A4F060->unk0;
         vec_set(&v, *(f32 *)(p + 0x3A4), *(f32 *)(p + 0x3A8), *(f32 *)(p + 0x3AC), 0.0f);
         { Vec *base = (Vec *)D_089CBBE4->unkC80; vec_sub(&d, &v, base + 3); }
         len = vec_len(&d);
