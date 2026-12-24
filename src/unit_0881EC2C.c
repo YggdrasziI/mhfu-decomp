@@ -2,27 +2,28 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 
 typedef int s32;
 typedef unsigned char u8;
 
-extern s32 func_0881C2E4(char *, u8 *, s32, u8);
-extern char *func_0881ED64(char *, char *, u8, s32);
-extern u8 func_088303E8(char *, char *, s32, char *);
-extern s32 func_0881C45C(char *, u8 *, s32, u8);
+extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, s32, u8);
+extern char *func_0881ED64(Unk089CBBEC *, char *, u8, s32);
+extern u8 func_088303E8(Unk089CBBEC *, char *, s32, char *);
+extern s32 func_0881C45C(Unk089CBBEC *, u8 *, s32, u8);
 
-s32 func_0881EC2C(char *arg0, s32 arg1)
+s32 func_0881EC2C(Unk089CBBEC *arg0, s32 arg1)
 {
-    s32 s2 = *(s32 *)(arg0 + 0x530);
+    s32 s2 = (s32)arg0->unk530;
     char buf[12];
 
-    func_0881C2E4(arg0, (u8 *)(arg0 + 0x57F), arg1, 6);
-    if (func_0881ED64(arg0, buf, *(u8 *)(arg0 + 0x57F), s2) != 0) {
-        *(u8 *)(arg0 + 0x583) = func_088303E8(arg0, buf, 0x100, 0);
-        if (*(u8 *)(arg0 + 0x582) >= *(u8 *)(arg0 + 0x583)) {
-            *(u8 *)(arg0 + 0x582) = *(u8 *)(arg0 + 0x583) - 1;
+    func_0881C2E4(arg0, &arg0->unk57F, arg1, 6);
+    if (func_0881ED64(arg0, buf, arg0->unk57F, s2) != 0) {
+        arg0->unk583 = func_088303E8(arg0, buf, 0x100, 0);
+        if (arg0->unk582 >= arg0->unk583) {
+            arg0->unk582 = arg0->unk583 - 1;
         }
-        func_0881C45C(arg0, (u8 *)(arg0 + 0x582), arg1, *(u8 *)(arg0 + 0x583));
+        func_0881C45C(arg0, &arg0->unk582, arg1, arg0->unk583);
     }
     return arg1;
 }

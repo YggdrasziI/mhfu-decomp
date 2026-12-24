@@ -1,6 +1,7 @@
 /* unit_09AEC6A0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AEC6A0_lobby_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* Draws one page (10 x 10 slots) of the item or equipment box, the cursor and the name of
@@ -22,7 +23,7 @@ typedef struct { s16 x, y, w, h, dx, dy, tx, ty, px, py, unk14, rim; } Grid;
 typedef struct { s32 v; u8 unk4[0x14]; } Price;
 typedef struct { u8 v; u8 unk1[0x17]; } Max;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern char *D_08A62C54;
@@ -63,17 +64,17 @@ extern char D_09B0B388_lobby_task[];
 extern char D_09B0B390_lobby_task[];
 
 extern int sprintf(char *, char *, ...);
-extern void func_0882A9DC(char *, u16, u16, s32);
-extern void func_0882C11C(char *, u16, u16, s16, s16, u8, u8, u8, u8, s32);
-extern void func_0882D8DC(char *, u16, u16, u16, u16, u8, u8, u8, u8);
-extern void func_0882DCA0(char *, u16, u16, s32, s32, u8);
-extern void func_0882E2C0(char *, u16, u16, u16, u16, u16, u8, u8);
-extern void func_0882E6F0(char *, u16, u16, u16, u8);
-extern void func_0882FC50(char *, Box *, char *, u8);
-extern s32 func_08830078(char *, char *, s16, s16, s32, char *, s32);
-extern void func_08831338(char *, s32, s16, u16, u16, u16, u16, u8, u8);
-extern void func_08832B98(char *, s32);
-extern s32 func_08837CA4(char *, char *);
+extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
+extern void func_0882C11C(Unk089CBBEC *, u16, u16, s16, s16, u8, u8, u8, u8, s32);
+extern void func_0882D8DC(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8, u8);
+extern void func_0882DCA0(Unk089CBBEC *, u16, u16, s32, s32, u8);
+extern void func_0882E2C0(Unk089CBBEC *, u16, u16, u16, u16, u16, u8, u8);
+extern void func_0882E6F0(Unk089CBBEC *, u16, u16, u16, u8);
+extern void func_0882FC50(Unk089CBBEC *, Box *, char *, u8);
+extern s32 func_08830078(Unk089CBBEC *, char *, s16, s16, s32, char *, s32);
+extern void func_08831338(Unk089CBBEC *, s32, s16, u16, u16, u16, u16, u8, u8);
+extern void func_08832B98(Unk089CBBEC *, s32);
+extern s32 func_08837CA4(Unk089CBBEC *, char *);
 extern u8 func_08850C9C(Unk089CC438 *, s32);
 extern s16 func_08850E58(Unk089CC438 *);
 extern char *func_08851528(Unk089CC438 *, u16);

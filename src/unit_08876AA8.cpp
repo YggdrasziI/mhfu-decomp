@@ -11,6 +11,7 @@
  * bytes of padding). Same layout as func_0887A34C, with case 6 listed
  * beside `default`; the `(bool) (x & 1) == 1` test needs C++.
  */
+#include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -23,7 +24,7 @@ typedef unsigned short u16;
 
 extern "C" {
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_08A631A8;
@@ -55,12 +56,12 @@ extern u16 D_089B53D6;
 extern u16 D_089B53E0;
 
 extern void func_08890E08(char *, s8);
-extern void func_08825DA8(char *);
+extern void func_08825DA8(Unk089CBBEC *);
 extern char *func_088DCEBC(s32, s32);
 extern void func_08879488(char *);
 extern void func_08890E38(char *, s8);
 extern void func_08890DE8(char *, s8, u8);
-extern void func_0882A9DC(char *, u16, u16, s32);
+extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_08890DFC(char *, s16, s16);
 extern void func_08892004(char *, char *, ...);
 extern char *func_09A63198(s32, u16);
@@ -76,12 +77,12 @@ extern u8 func_088D6A54(UnkObj_A *, u8);
 
 void func_08876AA8(char *arg0) {
     char text[0x100];
-    char *g = D_089CBBEC;
+    Unk089CBBEC *g = D_089CBBEC;
     s32 sel;
     s32 val;
     s16 x;
 
-    g[0x534] = 9;
+    ((char *)g)[0x534] = 9;
     func_08890E08(D_08A631A8, 0);
     func_08825DA8(g);
     func_08879488(arg0);

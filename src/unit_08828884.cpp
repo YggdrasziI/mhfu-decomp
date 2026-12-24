@@ -4,6 +4,7 @@
  *
  * C++: the code only matches when compiled as C++.
  */
+#include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -18,26 +19,26 @@ extern Unk089CC438 *D_089CC438;
 extern s32 func_088D72A4(UnkObj_A *, s32, s16, u8);
 extern void func_088D8900(UnkObj_A *);
 
-void func_08828884(char *arg0) {
+void func_08828884(Unk089CBBEC *arg0) {
     s32 var_s2;
     u16 temp_a1;
     char *var_s1;
 
-    if (*(s32 *)(arg0 + 0x528) & 8) {
+    if (arg0->unk528 & 8) {
         var_s2 = 0;
-        var_s1 = arg0;
+        var_s1 = (char *)arg0;
         do {
             temp_a1 = *(u16 *)(var_s1 + 0x5AC);
             if (temp_a1 != 0xFFFF) {
-                func_088D72A4((UnkObj_A *)*(s32 *)(arg0 + 0x530), (s32) temp_a1, 1, 0);
+                func_088D72A4(arg0->unk530, (s32) temp_a1, 1, 0);
             }
             var_s2 += 1;
             var_s1 += 2;
         } while (var_s2 < 2);
         if ((bool) (D_089CC438->unk6AF14 & 1) == 1) {
-            func_088D8900((UnkObj_A *)*(s32 *)(arg0 + 0x530));
+            func_088D8900((UnkObj_A *)(s32)arg0->unk530);
         }
-        *(s32 *)(arg0 + 0x528) = (s32) (*(s32 *)(arg0 + 0x528) & ~8);
+        arg0->unk528 = (s32) (arg0->unk528 & ~8);
     }
 }
 

@@ -6,6 +6,7 @@
  * Optimized for speed: the 8-row loop counts down. Same family as
  * func_08818C94 (a Box, then one coloured line per row).
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -47,23 +48,23 @@ extern char *func_0885151C(Unk089CC438 *, u16);
 extern char *func_08851528(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
 extern void func_0882FA24(Box *, char *, char *, s16, s16);
-extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
-extern void func_0882FB38(char *, Box *, u16, u16, s32, s32);
-extern s32 func_08828EEC(char *);
-extern s32 func_08828F14(char *, u16);
-extern s32 func_08828F3C(char *, Entry *);
+extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
+extern void func_0882FB38(Unk089CBBEC *, Box *, u16, u16, s32, s32);
+extern s32 func_08828EEC(Unk089CBBEC *);
+extern s32 func_08828F14(Unk089CBBEC *, u16);
+extern s32 func_08828F3C(Unk089CBBEC *, Entry *);
 extern u8 func_0885B3A0(char *, s16, s32, s32);
 extern s32 func_0885B5B8(char *, s32, s16, s32, s32, s32);
 extern void func_08890E38(char *, s8);
 extern void func_08890DFC(char *, s16, s16);
 extern void func_0889134C(char *, char *, ...);
-extern void func_08819CF8(char *, u8);
+extern void func_08819CF8(Unk089CBBEC *, u8);
 
 /* y is read before the row pointer is set, and the pointer is set in the
  * for header after the counter: this gives the parameters the saved
  * registers of y, flags & 0xC, colour and alt.
  */
-void func_088198E4(char *arg0, Entry *list, s32 pos, s32 sel, s32 flags, s32 title) {
+void func_088198E4(Unk089CBBEC *arg0, Entry *list, s32 pos, s32 sel, s32 flags, s32 title) {
     Box box;
     char text[0x20];
     s32 first;
@@ -99,7 +100,7 @@ void func_088198E4(char *arg0, Entry *list, s32 pos, s32 sel, s32 flags, s32 tit
                 if (flags & 8) {
                     if ((u8) func_08828F14(arg0, first) == 1) {
                         colour = 5;
-                    } else if (func_0885B5B8(D_08A62C50, *(s16 *)(arg0 + 0x5AC), (s16) e->id, 0, 0, 0) == 0) {
+                    } else if (func_0885B5B8(D_08A62C50, *(s16 *)&arg0->unk5AC, (s16) e->id, 0, 0, 0) == 0) {
                         colour = 10;
                         alt = 13;
                     }

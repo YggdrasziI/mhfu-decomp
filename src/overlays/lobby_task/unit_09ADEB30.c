@@ -1,6 +1,7 @@
 /* unit_09ADEB30: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ADEB30_lobby_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -43,25 +44,16 @@ typedef struct {
     u8 error;    /* 0x9F */
 } Menu;
 
-typedef struct {
-    char pad0[0x5E8];
-    u32 flags;   /* 0x5E8 */
-    char pad5EC[0x5FC - 0x5EC];
-    u16 help;    /* 0x5FC */
-    u8 pad5FE;
-    s8 unk5FF;   /* 0x5FF */
-} Window;
-
 extern Unk089CC438 *D_089CC438;
-extern Window *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern s32 D_08A62C50;
 extern s32 D_08A62C74;
 extern s32 D_08A62D8C;
 extern char *D_08A62D90;
 extern s32 D_09A4F0C4;
 
-extern void func_08829EF8(Window *, s32);
-extern u8 func_08830728(Window *, s8, s16, s16);
+extern void func_08829EF8(Unk089CBBEC *, s32);
+extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 extern u16 func_08853ABC(Unk089CC438 *, u16, u16, u16);
 extern u8 func_0885B718(s32, char *, s32, s32);
 extern s16 func_0885B82C(s32, u8 *, char *, s16, s16, s32);
@@ -85,19 +77,19 @@ u16 func_09ADEB30_lobby_task(Menu *m, u16 pad) {
     Unk089CC438_4A0 *box = &g->unk4A0;
     char *pl = func_088DCEBC(D_09A4F0C4, g->unk28);
 
-    D_089CBBEC->flags &= ~4;
+    D_089CBBEC->unk5E8 &= ~4;
     switch (m->step) {
     case 0:
-        D_089CBBEC->help = 1;
+        D_089CBBEC->unk5FC = 1;
         m->unk94 = 0;
         m->idA = m->idB = 0xFFFF;
         m->step = 1;
         break;
     case 1:
-        D_089CBBEC->help = 1;
+        D_089CBBEC->unk5FC = 1;
         pad = func_09AEC4B0_lobby_task(m, pad, 0);
         if (m->sort != 0) {
-            D_089CBBEC->help = 0x1B;
+            D_089CBBEC->unk5FC = 0x1B;
             m->unk94 = 1;
             break;
         }
@@ -117,10 +109,10 @@ u16 func_09ADEB30_lobby_task(Menu *m, u16 pad) {
         }
         break;
     case 2:
-        D_089CBBEC->help = 1;
+        D_089CBBEC->unk5FC = 1;
         pad = func_09AEC4B0_lobby_task(m, pad, 0);
         if (m->sort != 0) {
-            D_089CBBEC->help = 0x1B;
+            D_089CBBEC->unk5FC = 0x1B;
             m->unk94 = 1;
             break;
         }
@@ -140,12 +132,12 @@ u16 func_09ADEB30_lobby_task(Menu *m, u16 pad) {
                 m->idB = box->unk2F88[m->cur].unk0;
                 m->no = 0;
                 if (m->unknown == 1) {
-                    D_089CBBEC->help = 9;
+                    D_089CBBEC->unk5FC = 9;
                 } else {
-                    D_089CBBEC->help = m->result + 0x18;
+                    D_089CBBEC->unk5FC = m->result + 0x18;
                 }
                 if (func_0885C498(D_08A62C50, *(u16 *)(m->recipe + 2)) <= 0) {
-                    D_089CBBEC->help = 2;
+                    D_089CBBEC->unk5FC = 2;
                     m->error = 2;
                 } else {
                     m->error = 0;
@@ -163,20 +155,20 @@ u16 func_09ADEB30_lobby_task(Menu *m, u16 pad) {
         m->error = 0;
         if (func_0885BD0C(D_08A62C50, m->idA) == 0xFFFF) {
             m->slotA = func_0885BD0C(D_08A62C50, m->idA);
-            D_089CBBEC->help = 0xB;
+            D_089CBBEC->unk5FC = 0xB;
             m->error = 1;
         }
         if (func_0885BD0C(D_08A62C50, m->idB) == 0xFFFF) {
             m->slotB = func_0885BD0C(D_08A62C50, m->idB);
-            D_089CBBEC->help = 0xB;
+            D_089CBBEC->unk5FC = 0xB;
             m->error = 1;
         }
         if (func_0885C498(D_08A62C50, *(u16 *)(m->recipe + 2)) <= 0) {
-            D_089CBBEC->help = 2;
+            D_089CBBEC->unk5FC = 2;
             m->error = 2;
         }
         if (pad & 0x2000) {
-            D_089CBBEC->help = 1;
+            D_089CBBEC->unk5FC = 1;
             pad = 0;
             func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);
             if (m->error != 0) {
@@ -189,7 +181,7 @@ u16 func_09ADEB30_lobby_task(Menu *m, u16 pad) {
                 m->step = 2;
             }
         } else if ((pad & 0x4000) && m->no == 1) {
-            D_089CBBEC->help = 1;
+            D_089CBBEC->unk5FC = 1;
             pad = 0;
             func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);
             m->unk94 = 0;
@@ -236,14 +228,14 @@ u16 func_09ADEB30_lobby_task(Menu *m, u16 pad) {
         if (func_0885BD0C(D_08A62C50, m->idA) == 0xFFFF) {
             m->slotA = 0xFFFF;
             m->error = 1;
-            D_089CBBEC->help = 0xA;
+            D_089CBBEC->unk5FC = 0xA;
         }
         if (func_0885BD0C(D_08A62C50, m->idB) == 0xFFFF) {
             m->slotB = 0xFFFF;
             m->error = 1;
-            D_089CBBEC->help = 0xA;
+            D_089CBBEC->unk5FC = 0xA;
         }
-        D_089CBBEC->help = m->made + 0x18;
+        D_089CBBEC->unk5FC = m->made + 0x18;
         m->step = 5;
         /* fallthrough */
     case 5:
@@ -268,10 +260,10 @@ u16 func_09ADEB30_lobby_task(Menu *m, u16 pad) {
         } else if ((pad & 0xF3F0) || ((D_08A62C74 & 0x4000) && m->unk60 == 1)) {
             if (func_0885B718(D_08A62C50, m->recipe, 0, 1) == 1) {
                 m->unknown = 0;
-                D_089CBBEC->help = m->result + 0x18;
+                D_089CBBEC->unk5FC = m->result + 0x18;
             } else {
                 m->unknown = 1;
-                D_089CBBEC->help = 9;
+                D_089CBBEC->unk5FC = 9;
             }
             m->step = 3;
             func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);

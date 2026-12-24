@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -11,14 +12,14 @@ extern Unk089CC438 *D_089CC438;
 extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern void func_0884FAC4(char *, s32);
 
-s32 func_08896AD4(char *arg0) {
-    switch (*(signed char *)(arg0 + 0x1111)) {
+s32 func_08896AD4(Unk089CBBEC *arg0) {
+    switch (*(signed char *)&arg0->unk1111) {
     case 1:
         if (func_0884FB38(D_089CC438, 0x66) == 1) {
             break;
         }
         func_0884FAC4((char *)D_089CC438, 0x66);
-        *(u8 *)(arg0 + 0x1113) = 2;
+        arg0->unk1113 = 2;
         return 1;
     case 7:
         if (func_0884FB38(D_089CC438, 0x87) == 1) {
@@ -33,7 +34,7 @@ s32 func_08896AD4(char *arg0) {
         func_0884FAC4((char *)D_089CC438, 0x8D);
         func_0884FAC4((char *)D_089CC438, 0x8E);
         func_0884FAC4((char *)D_089CC438, 0x8F);
-        *(u8 *)(arg0 + 0x1113) = 1;
+        arg0->unk1113 = 1;
         return 1;
     }
     return 0;

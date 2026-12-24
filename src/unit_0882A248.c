@@ -2,16 +2,17 @@
  *
  * Bounds (hypothesis): 1 free-slot search, between unrelated code.
  */
+#include "unk_ui.h"
 
 typedef signed char s8;
 
-char *func_0882A248(char *p) {
+char *func_0882A248(Unk089CBBEC *p) {
     int i = 0;
-    char *q = p;
+    char *q = (char *)p;
 
     do {
         if (*(s8 *)(q + 0x112C) == 0) {
-            return p + i * 0xC + 0x112A;
+            return (char *)p + i * 0xC + 0x112A;
         }
         i++;
         q += 0xC;

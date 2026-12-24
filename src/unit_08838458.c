@@ -5,6 +5,7 @@
  * The local key is 12 bytes on the stack (fields at 1 and 2 written here);
  * the two extra words are padding needed for the frame layout (hypothesis).
  */
+#include "unk_ui.h"
 
 typedef int s32;
 typedef signed char s8;
@@ -33,7 +34,7 @@ extern char *func_09A7B790(s32, u16);
 extern s32 func_08890E48(char *, char *);
 extern void func_08891474(char *, s16, s16, char *, ...);
 
-void func_08838458(char *arg0, u16 kind, u16 id, s32 x, u16 y) {
+void func_08838458(Unk089CBBEC *arg0, u16 kind, u16 id, s32 x, u16 y) {
     Key key;
     s32 lang = *(s32 *)(D_08A631A0 + 0xF7A574);
     u8 flags;

@@ -10,6 +10,7 @@
  *
  * C++: bool conversions.
  */
+#include "unk_ui.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -22,9 +23,9 @@ extern s32 D_08A62C6C;
 extern s32 D_08A62C70;
 extern u16 D_08A62C78;
 extern u16 D_08A62C7A;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 
-extern s32 func_08830F74(char *);
+extern s32 func_08830F74(Unk089CBBEC *);
 
 #define W(o) (*(s32 *)(arg0 + (o)))
 
@@ -65,7 +66,7 @@ void func_088D61CC(char *arg0) {
     } else if (W(0x480) & 0x100) {
         W(0x61C)++;
     }
-    if (*(s32 *)(D_089CBBEC + 0x528) & 0x20) {
+    if (D_089CBBEC->unk528 & 0x20) {
         W(0x484) &= ~1;
     }
 }

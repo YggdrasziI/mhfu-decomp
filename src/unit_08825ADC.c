@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 typedef unsigned char u8;
@@ -23,18 +24,18 @@ extern u16 D_089AC864;
 extern s32 D_09B22D70;
 extern u16 *D_0893AF34[];
 
-extern void func_0882DCA0(char *, s32, u16, u16, u16, s32);
-extern void func_08819450(char *, u16, s16, s32, s32);
-extern void func_0882E2C0(char *, u16, u16, u16, u16, u16, u8, s32);
-extern u8 func_088303A0(char *, s32);
+extern void func_0882DCA0(Unk089CBBEC *, s32, u16, u16, u16, s32);
+extern void func_08819450(Unk089CBBEC *, u16, s16, s32, s32);
+extern void func_0882E2C0(Unk089CBBEC *, u16, u16, u16, u16, u16, u8, s32);
+extern u8 func_088303A0(Unk089CBBEC *, s32);
 extern void func_08890E38(char *, s8);
 extern void func_08890DE8(char *, s8, u8);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_088920A8(char *, s16, s16, char *, ...);
 extern char *func_09A7B790(s32, u16);
-extern void func_0882FC50(char *, u16 *, char *, s32);
+extern void func_0882FC50(Unk089CBBEC *, u16 *, char *, s32);
 
-void func_08825ADC(char *arg0, s32 kind, u16 id, s32 arg3) {
+void func_08825ADC(Unk089CBBEC *arg0, s32 kind, u16 id, s32 arg3) {
     u8 *rec;
     char *s;
     u8 k;

@@ -1,6 +1,7 @@
 /* unit_09A95108: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A95108_lobby_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* Draws the price list: title first, 5 rows, grey when the player cannot pay. */
@@ -15,7 +16,7 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
 extern char *D_08A631A0;
 extern char *D_09B22D70_lobby_task;
@@ -35,22 +36,22 @@ extern char D_09B04DB0_lobby_task[];
 
 extern s32 func_09A94A28_lobby_task(char *, s8);
 extern void func_08890E08(char *, s8);
-extern void func_08825DA8(char *);
+extern void func_08825DA8(Unk089CBBEC *);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E38(char *, s8);
 extern char *func_09A7B790_lobby_task(char *, u16);
 extern s16 func_08853004(Unk089CC438 *, char *, s16, s16);
-extern void func_0882F580(char *, char *, char *, s32, s32, s32);
+extern void func_0882F580(Unk089CBBEC *, char *, char *, s32, s32, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_088915B0(char *, s32, s16, s8, char *, ...);
 
 void func_09A95108_lobby_task(char *arg0, s32 color) {
-    char *font = D_089CBBEC;
+    Unk089CBBEC *font = D_089CBBEC;
     char *none;
     s32 i;
     s8 col;
 
-    *(u8 *)(font + 0x534) = 9;
+    font->unk534 = 9;
     func_08890E08(D_08A631A8, 0);
     func_08825DA8(font);
     func_08890DE8(D_08A631A8, 0xE, 0xE);

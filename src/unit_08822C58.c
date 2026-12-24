@@ -5,6 +5,7 @@
  * loop invariants hoisted by the compiler: the source uses x and col
  * directly. The order of the local declarations sets the saved registers.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -37,7 +38,7 @@ extern char D_089385F8[];
 extern u8 func_0885EB34(s32 arg0, Rec *arg1);
 extern s32 func_0885E748(s32 arg0, Rec *arg1);
 extern u8 *func_0885E834(s32 arg0, u16 arg1);
-extern s32 func_08822BF4(s32 arg0, u16 arg1);
+extern s32 func_08822BF4(Unk089CBBEC *arg0, u16 arg1);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern char *func_08851528(Unk089CC438 *, u16);
 extern void func_088915B0(char *, s16, s16, s8, char *, ...);
@@ -47,7 +48,7 @@ extern void func_0889134C(char *, char *, ...);
 extern int sprintf(char *, char *, ...);
 extern int strcpy(char *, char *);
 
-void func_08822C58(s32 arg0, Rec *arg1, u16 x, u16 y, u8 arg4, s32 flags) {
+void func_08822C58(Unk089CBBEC *arg0, Rec *arg1, u16 x, u16 y, u8 arg4, s32 flags) {
     u8 *recs[2];
     u8 colors[2];
     char *names[2];

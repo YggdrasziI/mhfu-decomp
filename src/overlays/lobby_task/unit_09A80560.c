@@ -1,6 +1,7 @@
 /* unit_09A80560: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A80560_lobby_task.
  */
+#include "unk_ui.h"
 
 /* Draws the shop window on the display list `arg1`: the page of the current step, then the
  * category tabs and their cursor.
@@ -12,17 +13,17 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
 extern char *D_09B22D70_lobby_task;
 
 extern void func_08890E08(char *, s8);
-extern void func_08825DA8(char *);
+extern void func_08825DA8(Unk089CBBEC *);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E38(char *, s8);
-extern void func_0883E400(char *);
-extern void func_08825EE8(char *, char *, char *, s16, s16, s32, s32);
-extern void func_0882B624(char *, u16, u16, u8, u8, u8, s32, s32);
+extern void func_0883E400(Unk089CBBEC *);
+extern void func_08825EE8(Unk089CBBEC *, char *, char *, s16, s16, s32, s32);
+extern void func_0882B624(Unk089CBBEC *, u16, u16, u8, u8, u8, s32, s32);
 extern void func_09A80A48_lobby_task(char *);
 extern void func_09A81120_lobby_task(char *);
 extern void func_09A817B8_lobby_task(char *);
@@ -34,27 +35,27 @@ extern void func_09AEC6A0_lobby_task(char *, s16, s32, s32);
 void func_09A80560_lobby_task(char *arg0, s32 arg1) {
     s32 flags;
     s32 layer;
-    char *g;
+    Unk089CBBEC *g;
 
     g = D_089CBBEC;
     switch (arg1) {
     case 0:
-        *(u8 *)(g + 0x534) = 9;
+        g->unk534 = 9;
         break;
     case 1:
-        *(u8 *)(g + 0x534) = 0xA;
+        g->unk534 = 0xA;
         break;
     case 2:
-        *(u8 *)(g + 0x534) = 0xB;
+        g->unk534 = 0xB;
         break;
     case 3:
-        *(u8 *)(g + 0x534) = 0xC;
+        g->unk534 = 0xC;
         break;
     case 4:
-        *(u8 *)(g + 0x534) = 0xD;
+        g->unk534 = 0xD;
         break;
     case 5:
-        *(u8 *)(g + 0x534) = 0xE;
+        g->unk534 = 0xE;
         break;
     }
     func_08890E08(D_08A631A8, arg1);

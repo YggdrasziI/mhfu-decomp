@@ -2,11 +2,12 @@
  *
  * Bounds (hypothesis): 1 count of used slots, divided, between unrelated code.
  */
+#include "unk_ui.h"
 
 typedef unsigned char u8;
 
-u8 func_08826F80(char *p, int n) {
-    char *e = p + 0x684;
+u8 func_08826F80(Unk089CBBEC *p, int n) {
+    char *e = (char *)p + 0x684;
     int i = 0;
 
     do {

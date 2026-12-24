@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_save.h"
 
 /* func_088BC7F0 (ULES01213), piece text_088BC7F0 (0xF6C bytes).
@@ -35,7 +36,7 @@ extern Names2 D_089B4B10;
 
 extern Unk089CC438 *D_089CC438;
 extern char *D_089CC434;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A62C64;
 extern s32 D_08A62C6C;
 extern s32 D_08A62D8C;
@@ -64,7 +65,7 @@ extern void func_088C0940(Unk09A44C60 *, Unk09A44C60_94C *);
 extern void func_088BA54C(s32, s32, u16);
 extern void func_08890E38(char *, s8);
 extern void func_088C05FC(Unk09A44C60 *, Unk089CC438_4A0 *, s32);
-extern void func_08832C60(char *, s32);
+extern void func_08832C60(Unk089CBBEC *, s32);
 extern void func_088C1178(Unk09A44C60 *, s16);
 extern void func_088C1344(Unk09A44C60 *, s32);
 extern void func_088BA2E0(s32, s32, s32, s32);

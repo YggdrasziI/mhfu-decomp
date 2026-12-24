@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* unit_08830D3C: 0x08830D3C-0x08830F74 (ULES01213)
@@ -30,7 +31,7 @@ extern char D_08938478;
 extern u16 D_089AC868[];
 extern u16 D_089AC86C;
 
-extern void func_0882FC50(char *, char *, s32, s32);
+extern void func_0882FC50(Unk089CBBEC *, char *, s32, s32);
 extern void func_08890E40(char *, s32);
 extern void func_08890E38(char *, s8);
 extern s16 func_08892708(char *, s16, char *, char *, char **);
@@ -40,7 +41,7 @@ extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_088920A8(char *, s16, s16, char *, ...);
 extern void func_088915B0(char *, s16, s16, s8, char *, ...);
 
-void func_08830D3C(char *arg0) {
+void func_08830D3C(Unk089CBBEC *arg0) {
     char buf[8];
     char *next;
     char *next2;
@@ -53,17 +54,17 @@ void func_08830D3C(char *arg0) {
     char *p;
     s32 idx;
 
-    if (*(s8 *)(arg0 + 0x5F0) & 0x10) {
+    if (arg0->unk5F0 & 0x10) {
         return;
     }
     func_0882FC50(arg0, &D_08938770, 0, 0xFF);
-    if (*(s8 *)(arg0 + 0x5F0) & 0x20) {
+    if (arg0->unk5F0 & 0x20) {
         return;
     }
     func_08890E40(D_08A631A8, 0x10);
     func_08890E38(D_08A631A8, 0);
-    n = *(s16 *)(arg0 + 0x5F2);
-    p = *(char **)(arg0 + 0x5EC);
+    n = arg0->unk5F2;
+    p = *(char **)((char *)arg0 + 0x5EC);
     y = 0x60;
     if (n > 0) do {
         i = 0;
@@ -96,8 +97,8 @@ void func_08830D3C(char *arg0) {
             p = next;
         }
     } while (n > 0);
-    if (*(s8 *)(arg0 + 0x5F0) & 2) {
-        if (*(s8 *)(arg0 + 0x5F0) & 4) {
+    if (arg0->unk5F0 & 2) {
+        if (arg0->unk5F0 & 4) {
             idx = 0;
         } else {
             idx = 1;
@@ -105,7 +106,7 @@ void func_08830D3C(char *arg0) {
         func_088920A8(D_08A631A8, 0x10, y, &D_08938478,
                       func_0885151C(D_089CC438, D_089AC868[idx]));
     }
-    if (*(s8 *)(arg0 + 0x5F0) & 8) {
+    if (arg0->unk5F0 & 8) {
         func_088915B0(D_08A631A8, 0x72, y, 2, &D_08938478, func_0885151C(D_089CC438, D_089AC86C));
     }
 }

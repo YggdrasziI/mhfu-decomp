@@ -1,4 +1,5 @@
 /* unit_08820FB4: 0x08820FB4-0x08821080 (ULES01213) */
+#include "unk_ui.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -13,11 +14,11 @@ typedef union {
 extern char *D_08A62C54;
 
 extern s32 func_0885C83C(char *, u8, u16);
-extern u32 func_08830354(char *, u8, s32, s32);
-extern s32 func_0883029C(char *, u8 *, s32);
-extern void func_0882B624(char *, u16, u16, u8, u8, u8, s32, s32);
+extern u32 func_08830354(Unk089CBBEC *, u8, s32, s32);
+extern s32 func_0883029C(Unk089CBBEC *, u8 *, s32);
+extern void func_0882B624(Unk089CBBEC *, u16, u16, u8, u8, u8, s32, s32);
 
-void func_08820FB4(char *p, u8 *item, s32 x, s32 y, s32 flags) {
+void func_08820FB4(Unk089CBBEC *p, u8 *item, s32 x, s32 y, s32 flags) {
     Rgb c;
     u8 r;
 

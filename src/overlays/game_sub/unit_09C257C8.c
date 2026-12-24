@@ -1,6 +1,7 @@
 /* unit_09C257C8: 0x09C257C8-0x09C25DA0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C257C8_game_sub and its initialised locals at 0x09CD0798 (0x30 bytes) and 0x09CD07C8 (0x10 bytes).
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* unit_09C257C8: 0x09C257C8-0x09C25DA0, overlay game_sub.ovl (ULES01213)
@@ -17,7 +18,7 @@ typedef unsigned int u32;
 
 extern char *D_08A631A0;
 extern char *D_08A631A8;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09B22D70;
 extern u16 D_09B05DE0[];
@@ -32,17 +33,17 @@ extern char D_09CD0726_game_sub[];
 extern char D_09CD05E0_game_sub[];
 
 extern void func_08890E08(char *, s8);
-extern void func_08825DA8(char *);
-extern void func_0882DCA0(char *, u16, u16, u16, u16, s32);
+extern void func_08825DA8(Unk089CBBEC *);
+extern void func_0882DCA0(Unk089CBBEC *, u16, u16, u16, u16, s32);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E40(char *, s32);
 extern void func_08890E38(char *, s8);
 extern char *func_09A7B790(s32, u16);
-extern void func_08827918(char *, s32, s32, char *, s32, s32);
+extern void func_08827918(Unk089CBBEC *, s32, s32, char *, s32, s32);
 extern int sprintf(char *, char *, ...);
 extern void func_088912BC(char *, s16, s16, char *);
 extern void func_088920A8(char *, s16, s16, char *, ...);
-extern void func_08833290(char *, u16, s32, char *, s32);
+extern void func_08833290(Unk089CBBEC *, u16, s32, char *, s32);
 extern void func_088BA704(s32, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 
@@ -50,7 +51,7 @@ void func_09C257C8_game_sub(char *arg0) {
     char out[0x200];
     char buf[0x200];
     s32 k;
-    char *g;
+    Unk089CBBEC *g;
     s16 n;
     s16 i;
     s16 x;
@@ -82,7 +83,7 @@ void func_09C257C8_game_sub(char *arg0) {
     w = *(s16 *)(D_09CD0724_game_sub + off);
     h = *(s16 *)(D_09CD0726_game_sub + off);
     g = D_089CBBEC;
-    g[0x534] = 10;
+    ((char *)g)[0x534] = 10;
     func_08890E08(D_08A631A8, 1);
     func_08825DA8(g);
     func_0882DCA0(D_089CBBEC, x, y, w, h, 0xFF);

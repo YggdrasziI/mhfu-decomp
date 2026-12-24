@@ -1,6 +1,7 @@
 /* unit_09A93030: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A93030_lobby_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* Talk scene with a fee of 300 and a choice of three lines, then its drawing.
@@ -16,11 +17,11 @@ typedef unsigned int u32;
 typedef float f32;
 
 extern s32 D_09A4F0C4;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern char *D_09B22D70_lobby_task;
 
-extern s32 func_0883095C(char *, char *, s32, s32, s32);
+extern s32 func_0883095C(Unk089CBBEC *, char *, s32, s32, s32);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern char *func_088DCEBC(s32, s32);
 extern void func_09A7B968_lobby_task(char *);

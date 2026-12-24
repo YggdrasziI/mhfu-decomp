@@ -1,6 +1,7 @@
 /* unit_09A72BD8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A72BD8_lobby_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* Scene state machine step (state at +0x1C, timer at +0x28), ends by setting the next step at +0x2C. */
@@ -16,7 +17,7 @@ typedef void (C::*PMF)();
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A62D8C;
 extern s32 D_09A4F0C4;
 extern char *D_09CFB898;
@@ -53,7 +54,7 @@ extern "C" void func_09A72BD8_lobby_task(char *arg0) {
         }
         break;
     case 2:
-        if (*(s8 *)(D_089CBBEC + 0x10F8) == 0) {
+        if (D_089CBBEC->unk10F8 == 0) {
             *(s32 *)(arg0 + 0x28) = 0x1E;
             STATE(arg0) += 1;
         }

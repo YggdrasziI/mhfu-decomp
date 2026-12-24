@@ -1,6 +1,7 @@
 /* unit_09AAD250: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AAD250_lobby_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 #pragma exceptions off
@@ -57,7 +58,7 @@ struct Obj {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A0;
 extern char *D_08A62D8C;
 extern char *D_09A0B544;
@@ -77,11 +78,11 @@ extern char *D_09CFBBC8;
 extern s32 *D_09CFBBF0;
 extern char *D_09CFBC28;
 
-extern s32 func_0883095C(char *, char *, s32, s32, s32);
-extern s32 func_0883AB8C(char *, char *);
-extern void func_0883ABE0(char *, char *);
-extern void func_0883AE3C(char *, char *);
-extern u8 func_0883D40C(char *);
+extern s32 func_0883095C(Unk089CBBEC *, char *, s32, s32, s32);
+extern s32 func_0883AB8C(Unk089CBBEC *, char *);
+extern void func_0883ABE0(Unk089CBBEC *, char *);
+extern void func_0883AE3C(Unk089CBBEC *, char *);
+extern u8 func_0883D40C(Unk089CBBEC *);
 extern u8 func_0885057C(Unk089CC438 *);
 extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern char *func_0889D7E8(char *, char *);

@@ -1,6 +1,7 @@
 /* unit_09AF0178: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AF0178_lobby_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* Line of the list: 0 confirm, 1 locked line, 3 cancel, 2 moves the cursor. */
@@ -48,13 +49,13 @@ typedef struct {
 
 extern Unk089CC438 *D_089CC438;
 extern char *D_09B22D70_lobby_task;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern s32 func_0884FB6C(Unk089CC438 *);
 extern void func_09A7BA50_lobby_task(char *, s32);
 extern s32 func_09A7BE60_lobby_task(char *, s32, s32);
-extern s32 func_0881C2E4(char *, u8 *, u16, u8);
-extern s32 func_0881C398(char *, u8 *, u16, u8);
+extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, u16, u8);
+extern s32 func_0881C398(Unk089CBBEC *, u8 *, u16, u8);
 
 s32 func_09AF0178_lobby_task(Menu *m) {
     u16 pad = func_0884FB6C(D_089CC438);

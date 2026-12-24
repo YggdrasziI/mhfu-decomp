@@ -9,6 +9,7 @@
  * - The colour expression is written at each of its two uses.
  * submitC is the helper matched in func_08825148 (unit_08825148.c).
  */
+#include "unk_ui.h"
 
 typedef unsigned char u8;
 typedef short s16;
@@ -42,7 +43,7 @@ typedef struct {
 extern Sprite D_089391A8[];
 extern List *D_08A62C40;
 
-extern void func_088314A0(char *, s32, s32);
+extern void func_088314A0(Unk089CBBEC *, s32, s32);
 extern s32 func_088596C8(List *, s32 *, s32, s32);
 
 static inline void submitC(List *list, PacketC *pkt, s32 layer) {
@@ -80,7 +81,7 @@ static inline void submitC(List *list, PacketC *pkt, s32 layer) {
     }
 }
 
-void func_0882B94C(char *arg0, u16 arg1, u16 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6, s32 arg7) {
+void func_0882B94C(Unk089CBBEC *arg0, u16 arg1, u16 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6, s32 arg7) {
     PacketC pkt;
     Sprite *spr;
 
@@ -103,5 +104,5 @@ void func_0882B94C(char *arg0, u16 arg1, u16 arg2, u8 arg3, u8 arg4, u8 arg5, u8
     pkt.w[5] = (arg3 & 0xFF) | ((arg4 & 0xFF) << 8) | ((arg5 & 0xFF) << 16) | ((arg6 & 0xFF) << 24);
     pkt.w[6] = (((arg2 & 0xFFFF) + spr->h) << 16) | (((arg1 & 0xFFFF) + spr->w) & 0xFFFF);
     pkt.w[7] = 0;
-    submitC(D_08A62C40, &pkt, *(u8 *)(arg0 + 0x534));
+    submitC(D_08A62C40, &pkt, arg0->unk534);
 }

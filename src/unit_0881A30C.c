@@ -10,6 +10,7 @@
  * original keeps them on the stack). func_088920A8 takes `s32` coordinates
  * here (an `s16` prototype loads its first argument too early).
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -49,14 +50,14 @@ extern char *func_0885151C(Unk089CC438 *, u16);
 extern char *func_08851528(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
 extern void func_0882FA24(Box *, char *, s32, s16, s16);
-extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
-extern void func_0882FB38(char *, Box *, u16, u16, s32, s32);
+extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
+extern void func_0882FB38(Unk089CBBEC *, Box *, u16, u16, s32, s32);
 extern void func_088915B0(char *, s16, s16, s8, char *, ...);
 extern void func_088920A8(char *, s32, s32, char *, s32);
 extern u8 func_0885B718(char *, char *, s32, s32);
-extern char *func_08825104(char *, char *);
+extern char *func_08825104(Unk089CBBEC *, char *);
 
-void func_0881A30C(char *arg0) {
+void func_0881A30C(Unk089CBBEC *arg0) {
     Box b2;
     Box b1;
     char text[0x20];
@@ -80,12 +81,12 @@ void func_0881A30C(char *arg0) {
 
     sprintf(text, &D_0893854C, func_0885151C(D_089CC438, D_089AC608));
     func_0882FA24(&b1, &D_0893B0A4, 1, 0, 0);
-    if (*(char **)(arg0 + 0x5A8) == 0) {
+    if (((char *)arg0->unk5A8) == 0) {
         return;
     }
-    func_0882F580(arg0, &b1, text, *(s8 *)(arg0 + 0x5C3), 0xFF, 0);
-    func_0882FB38(arg0, &b1, *(u8 *)(arg0 + 0x5C4), *(u8 *)(arg0 + 0x5C5), 0, 0);
-    for (y = b1.y, p = (u16 *)(arg0 + 0x5C8), i = 0; i < 8; i++, y += b1.h, p++) {
+    func_0882F580(arg0, &b1, text, arg0->unk5C3, 0xFF, 0);
+    func_0882FB38(arg0, &b1, arg0->unk5C4, arg0->unk5C5, 0, 0);
+    for (y = b1.y, p = arg0->unk5C8, i = 0; i < 8; i++, y += b1.h, p++) {
         v = *p;
         if (v == 0) {
             break;
@@ -102,27 +103,27 @@ void func_0881A30C(char *arg0) {
     func_0882FA24(&b2, &D_0893B0B8, 1, 0, 0);
     func_0882F580(arg0, &b2, &D_08938580, -1, 0xFF, 0);
     func_088920A8(D_08A631A8, b2.tx, b2.ty,
-                  func_0885151C(D_089CC438, D_089AC630[(*(u8 *)(*(char **)(arg0 + 0x5A8) + 7) & 1) ? 2 : 0]),
-                  *(u8 *)(arg0 + 0x5BB) + 1);
-    if (func_0885B718(D_08A62C50, *(char **)(arg0 + 0x5A8), 1, 0) == 1) {
+                  func_0885151C(D_089CC438, D_089AC630[(*(u8 *)(((char *)arg0->unk5A8) + 7) & 1) ? 2 : 0]),
+                  arg0->unk5BB + 1);
+    if (func_0885B718(D_08A62C50, ((char *)arg0->unk5A8), 1, 0) == 1) {
         c0 = c1 = c3 = (s8)(c2 = 0);
-        rec = *(char **)(arg0 + 0x5A8);
+        rec = ((char *)arg0->unk5A8);
         c4 = D_0893AF2C[*(s8 *)(rec + 4)];
         t0 = func_08851528(D_089CC438, *(u16 *)(rec + 2));
-        t1 = func_08851528(D_089CC438, *(u16 *)(arg0 + 0x5AC));
-        t2 = func_08851528(D_089CC438, *(u16 *)(arg0 + 0x5AE));
-        ss[1] = func_0885151C(D_089CC438, D_089AC620[*(s8 *)(*(char **)(arg0 + 0x5A8) + 4)]);
-        ss[0] = func_08825104(arg0, *(char **)(arg0 + 0x5A8));
+        t1 = func_08851528(D_089CC438, arg0->unk5AC);
+        t2 = func_08851528(D_089CC438, arg0->unk5AE);
+        ss[1] = func_0885151C(D_089CC438, D_089AC620[*(s8 *)(((char *)arg0->unk5A8) + 4)]);
+        ss[0] = func_08825104(arg0, ((char *)arg0->unk5A8));
     } else {
         c0 = c1 = c3 = c4 = c2 = 10;
         t0 = t1 = t2 = ss[1] = ss[0] = func_0885151C(D_089CC438, D_089AC83A);
-        if (!(*(u8 *)(*(char **)(arg0 + 0x5A8) + 7) & 4)) {
+        if (!(*(u8 *)(((char *)arg0->unk5A8) + 7) & 4)) {
             c1 = 0;
-            t1 = func_08851528(D_089CC438, *(u16 *)(arg0 + 0x5AC));
+            t1 = func_08851528(D_089CC438, arg0->unk5AC);
         }
-        if (!(*(u8 *)(*(char **)(arg0 + 0x5A8) + 7) & 8)) {
+        if (!(*(u8 *)(((char *)arg0->unk5A8) + 7) & 8)) {
             c3 = 0;
-            t2 = func_08851528(D_089CC438, *(u16 *)(arg0 + 0x5AE));
+            t2 = func_08851528(D_089CC438, arg0->unk5AE);
         }
     }
     func_088915B0(D_08A631A8, b2.x, b2.y + b2.h, c0, &D_08938478, t0);

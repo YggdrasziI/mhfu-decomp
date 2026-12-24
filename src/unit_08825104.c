@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 section-0 entry lookup through a table, between unrelated code.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 typedef unsigned char u8;
@@ -11,7 +12,7 @@ extern Unk089CC438 *D_089CC438;
 extern char *func_0885151C(Unk089CC438 *a, u16 e);
 extern u16 D_089AD020[];
 
-char *func_08825104(int unused, u8 *p) {
+char *func_08825104(Unk089CBBEC *unused, u8 *p) {
     if (p == 0) {
         return 0;
     }

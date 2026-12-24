@@ -1,6 +1,7 @@
 /* unit_09ADF650: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ADF650_lobby_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -30,20 +31,13 @@ typedef struct {
     u8 unk80;    /* 0x80 */
 } Menu;
 
-typedef struct {
-    char pad0[0x5E8];
-    u32 flags;   /* 0x5E8 */
-    char pad5EC[0x5FC - 0x5EC];
-    u16 help;    /* 0x5FC */
-} Window;
-
 extern Unk089CC438 *D_089CC438;
-extern Window *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern s32 D_08A62D8C;
 extern s32 D_09A4F0C4;
 extern u8 D_09B0ADD0_lobby_task[][6];
 
-extern s32 func_0881C2E4(Window *, u8 *, u16, u8);
+extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, u16, u8);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern char *func_088DCEBC(s32, s32);
 extern void func_088D897C(char *);
@@ -68,7 +62,7 @@ u16 func_09ADF650_lobby_task(Menu *m, u16 pad) {
 
     switch (m->step) {
     case 0:
-        D_089CBBEC->flags &= ~4;
+        D_089CBBEC->unk5E8 &= ~4;
         func_0881C2E4(D_089CBBEC, &m->cursor, pad, n);
         if (ret & 0x4000) {
             tbl = D_09B0ADD0_lobby_task[kind];
@@ -90,7 +84,7 @@ u16 func_09ADF650_lobby_task(Menu *m, u16 pad) {
             m->unk63 = 0;
             m->unk80 = 0;
             m->unk7F = 0;
-            D_089CBBEC->flags |= 4;
+            D_089CBBEC->unk5E8 |= 4;
             m->flags &= ~8;
             switch (tbl[m->cursor]) {
             case 0:
@@ -100,33 +94,33 @@ u16 func_09ADF650_lobby_task(Menu *m, u16 pad) {
                 break;
             case 1:
                 m->flags |= 4;
-                D_089CBBEC->help = 0x2A;
+                D_089CBBEC->unk5FC = 0x2A;
                 m->unk7F = 0x13;
                 if (func_09AEC338_lobby_task(m, &m->unk7F, 1) == 0) {
                     m->unk7F = 0;
-                    D_089CBBEC->help = 0x21;
+                    D_089CBBEC->unk5FC = 0x21;
                 }
                 func_09AE8F50_lobby_task(m, m->unk7F);
                 break;
             case 2:
                 m->flags |= 4;
-                D_089CBBEC->help = 0x1C;
+                D_089CBBEC->unk5FC = 0x1C;
                 func_09AE8F50_lobby_task(m, m->unk7F);
                 break;
             case 3:
                 m->flags |= 4;
-                D_089CBBEC->help = 0x27;
+                D_089CBBEC->unk5FC = 0x27;
                 func_09AE8F50_lobby_task(m, m->unk7F);
                 break;
             case 4:
                 m->unk65 = 0;
                 m->unk66 = 0;
-                D_089CBBEC->flags &= ~4;
+                D_089CBBEC->unk5E8 &= ~4;
                 break;
             case 5:
                 m->unk65 = 0;
                 m->unk66 = 0;
-                D_089CBBEC->flags &= ~4;
+                D_089CBBEC->unk5E8 &= ~4;
                 break;
             }
             ret = 0;
@@ -155,7 +149,7 @@ u16 func_09ADF650_lobby_task(Menu *m, u16 pad) {
             break;
         }
         if (ret & 0x2000) {
-            D_089CBBEC->flags &= ~4;
+            D_089CBBEC->unk5E8 &= ~4;
             ret &= 0xDFFF;
             m->step = 0;
             func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);

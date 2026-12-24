@@ -5,6 +5,7 @@
  * The value read at 0x538 is an s32 local declared before p and cast to
  * u32 at its two uses: as u32 its saved register swaps with p's.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 typedef unsigned char u8;
@@ -69,14 +70,14 @@ static inline void submitC(List *list, PacketC *pkt, s32 layer) {
     }
 }
 
-void func_08825148(char *arg0) {
+void func_08825148(Unk089CBBEC *arg0) {
     PacketC pktc;
     s32 t;
     s32 *p;
     u32 hi;
 
     if (D_089CC438->unkD != 0) {
-        t = *(s32 *)(arg0 + 0x538);
+        t = arg0->unk538;
         p = func_088597FC(D_08A62C40);
         p[0] = 0x22000000;
         p[1] = 0x21000001;
@@ -95,7 +96,7 @@ void func_08825148(char *arg0) {
         p[13] = 0xCB000000;
         p[14] = 0x10000000;
         p[15] = 0x08000000;
-        func_088596C8(D_08A62C40, p, 0x10, *(u8 *)(arg0 + 0x534));
+        func_088596C8(D_08A62C40, p, 0x10, arg0->unk534);
         func_0885980C(D_08A62C40, p + 0x10);
         pktc.nVtx = 8;
         pktc.nCmd = 9;
@@ -114,6 +115,6 @@ void func_08825148(char *arg0) {
         pktc.w[5] = 0x80FFFFFF;
         pktc.w[6] = 0x11001E0;
         pktc.w[7] = 0;
-        submitC(D_08A62C40, &pktc, *(u8 *)(arg0 + 0x534));
+        submitC(D_08A62C40, &pktc, arg0->unk534);
     }
 }

@@ -7,6 +7,7 @@
  * - The colour is assigned inside the first vertex store (`w[0] = col =
  *   ...`); as its own statement it is scheduled before the commands.
  */
+#include "unk_ui.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -69,7 +70,7 @@ static inline void submit(List *list, Packet *pkt, s32 layer) {
     }
 }
 
-void func_0882D8DC(char *arg0, u16 x, u16 y, u16 w, u16 h, u8 r, u8 g, u8 b, u8 a) {
+void func_0882D8DC(Unk089CBBEC *arg0, u16 x, u16 y, u16 w, u16 h, u8 r, u8 g, u8 b, u8 a) {
     Packet pkt;
     u32 col;
 
@@ -87,5 +88,5 @@ void func_0882D8DC(char *arg0, u16 x, u16 y, u16 w, u16 h, u8 r, u8 g, u8 b, u8 
     pkt.w[3] = col;
     pkt.w[4] = ((y + h) << 16) | ((x + w) & 0xFFFF);
     pkt.w[5] = 0;
-    submit(D_08A62C40, &pkt, *(u8 *)(arg0 + 0x534));
+    submit(D_08A62C40, &pkt, arg0->unk534);
 }

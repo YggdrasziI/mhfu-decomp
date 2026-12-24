@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -60,17 +61,17 @@ extern char *D_08A631A8;
 extern Unk089CC438 *D_089CC438;
 extern u16 D_089AD0BA;
 
-extern void func_0882F580(char *, Layout08896EB8 *, char *, s32, s32, s32);
+extern void func_0882F580(Unk089CBBEC *, Layout08896EB8 *, char *, s32, s32, s32);
 extern s32 func_08890E48(char *, char *);
 extern void func_088915B0(char *, s16, s16, s8, char *, ...);
-extern void func_0882D6F0(char *, u16, u16, u16, u16, s32, s32, s32);
-extern void func_08832F20(char *, s16, s16, s32, s32, s32);
-extern void func_0882A9DC(char *, u16, u16, s32);
+extern void func_0882D6F0(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, s32);
+extern void func_08832F20(Unk089CBBEC *, s16, s16, s32, s32, s32);
+extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_08890DFC(char *, s16, s16);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_08892004(char *, char *, ...);
 
-void func_08896EB8(char *arg0, Layout08896EB8 *lay, char *str, s32 arg3,
+void func_08896EB8(Unk089CBBEC *arg0, Layout08896EB8 *lay, char *str, s32 arg3,
                    s32 arg4, s32 arg5) {
     Layout08896EB8 local;
 

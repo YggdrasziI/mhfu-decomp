@@ -1,5 +1,5 @@
 /* unit_08821CA8: 0x08821CA8-0x08821D48 (ULES01213) */
-
+#include "unk_ui.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -7,9 +7,9 @@ typedef unsigned short u16;
 typedef int s32;
 
 extern s32 D_0893AEB8[];
-extern u8 func_08826EF4(char *, char *, u8 *);
+extern u8 func_08826EF4(Unk089CBBEC *, char *, u8 *);
 
-void func_08821CA8(char *arg0, char *arg1) {
+void func_08821CA8(Unk089CBBEC *arg0, char *arg1) {
     s32 i;
     char *e;
     u16 *p;

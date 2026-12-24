@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
@@ -39,7 +40,7 @@ static inline void mtx_identity(float *m) {
     }
 }
 
-void func_08842628(char *arg0) {
+void func_08842628(Unk089CBBEC *arg0) {
     float mtx[16] __attribute__((aligned(16)));
     float in[4] __attribute__((aligned(16)));
     float out[4] __attribute__((aligned(16)));

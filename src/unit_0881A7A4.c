@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 
 /* func_0881A7A4: draws two sprites selected by a value against a range. */
 
@@ -17,9 +18,9 @@ typedef struct Range {
     s16 hi;
 } Range;
 
-extern void func_0882A9DC(char *, u16, u16, s32);
+extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 
-s16 func_0881A7A4(char *a, Range *r, s32 x, s32 y, s16 v)
+s16 func_0881A7A4(Unk089CBBEC *a, Range *r, s32 x, s32 y, s16 v)
 {
     u8 b;
 

@@ -1,6 +1,7 @@
 /* unit_09C24730: 0x09C24730-0x09C253E4, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C24730_game_sub.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* func_09C24730_game_sub: draws two frames and a header (strings of
@@ -62,7 +63,7 @@ typedef struct Box {
 
 extern char *D_08A631A0;
 extern char *D_08A631A8;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09B22D70;
 extern u16 D_09B04DE0;
@@ -80,18 +81,18 @@ extern char D_09CD06B8_game_sub[];
 extern char D_09CD06C0_game_sub[];
 extern char D_09CD06C8_game_sub[];
 
-extern void func_0882DCA0(char *, s32, s32, u16, u16, s32);
-extern void func_0882BE60(char *, u16, u16, u16, u16, s32, s32, s32, s32);
+extern void func_0882DCA0(Unk089CBBEC *, s32, s32, u16, u16, s32);
+extern void func_0882BE60(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, s32, s32);
 extern char *func_09A7B790(s32, u16);
 extern void func_08890E38(char *, s8);
 extern void func_08891474(char *, s32, s16, char *, ...);
 extern void func_0882FA24(Box *, Style *, char *, s16, s16);
-extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
+extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
 extern s32 func_09C25E70_game_sub(char *, u64);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
-extern void func_0882E6F0(char *, u16, u16, u16, u8);
-extern void func_0882FC50(char *, char *, char *, s32);
+extern void func_0882E6F0(Unk089CBBEC *, u16, u16, u16, u8);
+extern void func_0882FC50(Unk089CBBEC *, char *, char *, s32);
 
 static inline s32 get_entry(u32 i)
 {

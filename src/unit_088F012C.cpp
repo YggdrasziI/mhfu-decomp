@@ -10,6 +10,7 @@
  * +0x26 of the header, 6 waits for the text entry of its name, 7 picks a
  * second cell to move the record to.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -92,7 +93,7 @@ typedef struct {
     /* 0xABB0 */ Record cur;
 } Page;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C60;
@@ -102,9 +103,9 @@ extern u16 D_09B0559E;
 extern u16 D_09B055A0;
 extern char D_09A5E6F8;
 
-extern void func_08825DA8(char *);
-extern void func_08827918(char *, s32, s32, char *, s32, s32);
-extern void func_0882DCA0(char *, s32, s32, s32, s32, s32);
+extern void func_08825DA8(Unk089CBBEC *);
+extern void func_08827918(Unk089CBBEC *, s32, s32, char *, s32, s32);
+extern void func_0882DCA0(Unk089CBBEC *, s32, s32, s32, s32, s32);
 extern s32 func_088530C4(Unk089CC438 *, char *, s32);
 extern void func_08868C04(char *, s32, s32, char *, char *, s32, s32);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
@@ -140,7 +141,7 @@ static inline s32 count_used(void) {
 s32 func_088F012C(Page *arg0, u16 arg1) {
     s32 ret;
     s32 moved;
-    char *temp;
+    Unk089CBBEC *temp;
     s8 *q;
 
     ret = 0;
@@ -278,7 +279,7 @@ s32 func_088F012C(Page *arg0, u16 arg1) {
         }
         func_088F4A7C(arg0);
         temp = D_089CBBEC;
-        *(s8 *)(temp + 0x534) = 0xE;
+        temp->unk534 = 0xE;
         func_08890E08(D_08A631A8, 5);
         func_08825DA8(temp);
         func_0882DCA0(D_089CBBEC, 0x78, 0x4C, 0xF0, 0x80, 0xFF);
@@ -292,7 +293,7 @@ s32 func_088F012C(Page *arg0, u16 arg1) {
         }
         func_088F4A7C(arg0);
         temp = D_089CBBEC;
-        *(s8 *)(temp + 0x534) = 0xE;
+        temp->unk534 = 0xE;
         func_08890E08(D_08A631A8, 5);
         func_08825DA8(temp);
         func_0882DCA0(D_089CBBEC, 0x78, 0x4C, 0xF0, 0x80, 0xFF);

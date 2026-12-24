@@ -1,6 +1,7 @@
 /* unit_09AF21F8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AF21F8_lobby_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* Draws the message window; a '$' in the text is replaced by the price. */
@@ -26,7 +27,7 @@ typedef struct Menu {
     Ent ent[5];
 } Menu;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern u16 D_089AC588[];
@@ -41,7 +42,7 @@ extern int strcpy(char *, char *);
 extern char *strrchr(char *, s32);
 extern int sprintf(char *, char *, ...);
 extern int strcat(char *, char *);
-extern void func_0882FC50(char *, u16 *, char *, s32);
+extern void func_0882FC50(Unk089CBBEC *, u16 *, char *, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern s16 func_08853064(Unk089CC438 *, char *, s16, s16);
 extern void func_088920A8(char *, s16, s16, char *, ...);

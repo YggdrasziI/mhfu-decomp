@@ -1,6 +1,7 @@
 /* unit_09A60710: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A60710_arcade_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* Network search: hall list, cursor at D_089CC438 + 0x6AF0B, connection. */
@@ -70,7 +71,7 @@ extern u16 D_089B7F04;
 extern u16 D_089B7F0A;
 extern u16 D_089B7F2C;
 extern u16 D_089B7F5A;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62D8C;
@@ -257,9 +258,9 @@ extern "C" void func_09A60710_arcade_task(C *self) {
                 func_09A6D818_arcade_task(self);
             } else {
                 if (D_089CC438->unk6ADE3 == 0) {
-                    *(s8 *)(D_089CBBEC + 0x536) = self->bA4;
+                    D_089CBBEC->unk536 = self->bA4;
                 } else {
-                    *(s8 *)(D_089CBBEC + 0x536) = D_089CC438->unk6AF0B;
+                    D_089CBBEC->unk536 = D_089CC438->unk6AF0B;
                 }
                 self->stateNext = 7;
             }

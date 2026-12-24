@@ -4,6 +4,7 @@
  *
  * Optimized for speed: the 3-row loop steps its table and colour pointers.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -33,7 +34,7 @@ typedef struct {
 
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern s32 D_09B22D70;
 extern char D_0893B354;
 extern char D_0893B220;
@@ -46,24 +47,24 @@ extern u16 D_09B05D10[];
 extern u16 D_09B05560;
 extern u16 D_089AC588[];
 
-extern void func_0883488C(char *, s32);
+extern void func_0883488C(Unk089CBBEC *, s32);
 extern void func_0882FA24(Box *, char *, char *, s16, s16);
-extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
+extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
 extern char *func_09A7B790(s32, u16);
 extern void func_08892148(char *, s32, s16, s8, char *, ...);
 extern void func_09C240A0(u8, u8, u8, s32, s32, s32);
-extern void func_08833290(char *, u16, s32, s32, s32);
-extern void func_0882FC50(char *, Rect *, char *, s32);
+extern void func_08833290(Unk089CBBEC *, u16, s32, s32, s32);
+extern void func_0882FC50(Unk089CBBEC *, Rect *, char *, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_088920A8(char *, s16, s16, char *, ...);
-extern void func_08829B58(char *, s32);
-extern void func_0882DCA8(char *, s32, s32, s32, s32, s32);
+extern void func_08829B58(Unk089CBBEC *, s32);
+extern void func_0882DCA8(Unk089CBBEC *, s32, s32, s32, s32, s32);
 extern void func_08890DE8(char *, s8, u8);
 
-void func_08838F58(char *arg0) {
+void func_08838F58(Unk089CBBEC *arg0) {
     Box box;
     s8 col[3];
-    char *q;
+    UnkObj_A *q;
     s32 i;
     s16 y;
     s32 n;
@@ -71,12 +72,12 @@ void func_08838F58(char *arg0) {
     u8 k;
     u16 id;
 
-    if (*(u8 *)(arg0 + 0x57E) == 0) {
+    if (arg0->unk57E == 0) {
         func_0883488C(arg0, 1);
-        q = *(char **)(arg0 + 0x530);
+        q = arg0->unk530;
         func_0882FA24(&box, &D_0893B354, 0, 0, 0);
-        func_0882F580(arg0, &box, 0, *(u8 *)(arg0 + 0x57F), 0xFF, 1);
-        if ((s32)((*(s32 *)(q + 0x614) & 4) != 0) == 1) {
+        func_0882F580(arg0, &box, 0, arg0->unk57F, 0xFF, 1);
+        if ((s32)((q->unk614 & 4) != 0) == 1) {
             n = 0;
             j = 0;
             for (; j < 13; j++) {
@@ -102,26 +103,26 @@ void func_08838F58(char *arg0) {
         return;
     }
     k = 3;
-    if (*(u8 *)(arg0 + 0x57E) > 2) {
+    if (arg0->unk57E > 2) {
         k++;
     }
-    func_09C240A0(*(u8 *)(arg0 + 0x117D), *(u8 *)(arg0 + 0x117A), k, *(s8 *)(arg0 + 0x117B), *(s8 *)(arg0 + 0x117C), 0);
-    func_08833290(arg0, 0x10, 2, *(s32 *)(arg0 + 0x118C), 0);
-    id = *(u16 *)(arg0 + 0x5FC);
+    func_09C240A0(arg0->unk117D, arg0->unk117A, k, *(s8 *)&arg0->unk117B, *(s8 *)&arg0->unk117C, 0);
+    func_08833290(arg0, 0x10, 2, (s32)arg0->unk118C, 0);
+    id = arg0->unk5FC;
     if (id != 0) {
-        if (*(u8 *)(arg0 + 0x57E) == 1 || *(u8 *)(arg0 + 0x57E) == 2 || *(u8 *)(arg0 + 0x57E) == 4 || *(u8 *)(arg0 + 0x57E) == 10) {
+        if (arg0->unk57E == 1 || arg0->unk57E == 2 || arg0->unk57E == 4 || arg0->unk57E == 10) {
             func_0882FC50(D_089CBBEC, &D_0893B368, func_09A7B790(D_09B22D70, D_09B05D10[id]), 0xFF);
         }
-        if (*(u8 *)(arg0 + 0x57E) == 3) {
-            func_0882FC50(D_089CBBEC, &D_0893B368, func_09A7B790(D_09B22D70, D_09B05D10[*(u16 *)(arg0 + 0x5FC)]), 0xFF);
+        if (arg0->unk57E == 3) {
+            func_0882FC50(D_089CBBEC, &D_0893B368, func_09A7B790(D_09B22D70, D_09B05D10[arg0->unk5FC]), 0xFF);
             func_088920A8(D_08A631A8, (s16)(u16)(D_0893B368.x + D_0893B36C - 0x94), (s16)(u16)(D_0893B36A + D_0893B36E - 0x16), &D_0893B220,
-                          func_0885151C(D_089CC438, D_089AC588[*(u8 *)(arg0 + 0x537)]));
+                          func_0885151C(D_089CC438, D_089AC588[arg0->unk537]));
         }
     }
-    if (*(u8 *)(arg0 + 0x57E) == 10) {
-        *(u8 *)(arg0 + 0x589) = 1;
+    if (arg0->unk57E == 10) {
+        arg0->unk589 = 1;
         func_08829B58(arg0, 1);
-    } else if (*(u8 *)(arg0 + 0x57E) < 10) {
+    } else if (arg0->unk57E < 10) {
         func_0882DCA8(D_089CBBEC, 0x138, 0x88, 0xA0, 0x20, 0xFF);
         func_08890DE8(D_08A631A8, 0xE, 0xE);
         func_08892148(D_08A631A8, 0x142, 0x92, 0, &D_0893B220, func_09A7B790(D_09B22D70, D_09B05560));

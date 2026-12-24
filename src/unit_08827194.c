@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_objects.h"
 
 typedef unsigned char u8;
@@ -20,12 +21,12 @@ typedef struct Rec {
 } Rec;
 
 extern char *D_08A62C54;
-extern s32 func_0882747C(char *, char *, Rec *, s32);
+extern s32 func_0882747C(Unk089CBBEC *, char *, Rec *, s32);
 extern s8 func_0885CF9C(char *, char *, u8);
 extern s8 func_0885D1D4(char *, char *, u8);
 extern u8 func_088D6AC8(UnkObj_A *, s32);
 
-s32 func_08827194(char *arg0, char *arg1, Rec *r, s32 arg3) {
+s32 func_08827194(Unk089CBBEC *arg0, char *arg1, Rec *r, s32 arg3) {
     Rec *e;
     s32 n;
     u32 i;
@@ -59,7 +60,7 @@ s32 func_08827194(char *arg0, char *arg1, Rec *r, s32 arg3) {
     }
     r->unk0 += r->unk3;
     if (arg3 != 0) {
-        e = (Rec *)(arg0 + 0xA50);
+        e = (Rec *)((char *)arg0 + 0xA50);
         n = 0x36;
         do {
             if (e->unk2 == 0) {

@@ -1,6 +1,7 @@
 /* unit_09AEA9F8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AEA9F8_lobby_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -48,7 +49,7 @@ typedef struct {
 
 extern "C" {
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern s32 D_09A4F0C4;
@@ -68,12 +69,12 @@ extern s32 D_09B0B240_lobby_task;
 
 extern void *memset(void *, int, unsigned int);
 extern int sprintf(char *, char *, ...);
-extern void func_08826FCC(char *, Player *, char *);
-extern void func_088277DC(char *, Player *);
-extern void func_0882E6F0(char *, u16, u16, u16, u8);
-extern void func_0882FC50(char *, char *, char *, s32);
-extern s32 func_08830078(char *, Item *, s32, s32, s32, char *, s32);
-extern void func_08838894(char *, Player *, u8 *, s32, s16);
+extern void func_08826FCC(Unk089CBBEC *, Player *, char *);
+extern void func_088277DC(Unk089CBBEC *, Player *);
+extern void func_0882E6F0(Unk089CBBEC *, u16, u16, u16, u8);
+extern void func_0882FC50(Unk089CBBEC *, char *, char *, s32);
+extern s32 func_08830078(Unk089CBBEC *, Item *, s32, s32, s32, char *, s32);
+extern void func_08838894(Unk089CBBEC *, Player *, u8 *, s32, s16);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_08890DE8(char *, s8, u8);
 extern s32 func_08890E48(char *, char *);

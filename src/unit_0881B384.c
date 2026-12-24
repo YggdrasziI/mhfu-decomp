@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* func_0881B384: draws the name text of an entry at (x, y). */
@@ -26,7 +27,7 @@ extern u8 func_0885CD18(char *, u8, u16);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_08891474(char *, s32, s32, char *, ...);
 
-void func_0881B384(s32 arg0, s32 x, s32 y, Item *it)
+void func_0881B384(Unk089CBBEC *arg0, s32 x, s32 y, Item *it)
 {
     func_08891474(D_08A631A8, x, y, D_08938478,
                   func_0885151C(D_089CC438,

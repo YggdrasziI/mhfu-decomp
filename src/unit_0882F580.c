@@ -12,6 +12,7 @@
  *   locals holding s16 values (no seh at the call).
  * - Two jump tables (jtbl_08930B60, jtbl_08930B44) built by the switches.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 #pragma opt_loop_invariants off
@@ -53,15 +54,15 @@ extern s32 D_09B22D70;
 extern s32 D_09A44C5C;
 extern s32 D_09A4F068;
 
-extern void func_0882DCA0(char *, s32, u16, u16, u16, s32);
-extern void func_0882DCA8(char *, s32, u16, u16, u16, s32);
+extern void func_0882DCA0(Unk089CBBEC *, s32, u16, u16, u16, s32);
+extern void func_0882DCA8(Unk089CBBEC *, s32, u16, u16, u16, s32);
 extern void func_08890DE8(char *, u8, u8);
 extern void func_08890E38(char *, s32);
-extern void func_0882D8DC(char *, u16, u16, u16, u16, u8, u8, u8, u8);
+extern void func_0882D8DC(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8, u8);
 extern void func_088920A8(char *, s32, s32, char *, ...);
-extern void func_0882F4A4(char *, u16, u16, u16, u16, s32);
-extern void func_08831F3C(char *, u16, u16, u16, u16, u8, u8, u8);
-extern void func_0882D6F0(char *, u16, u16, u16, u16, s32, s32, s32);
+extern void func_0882F4A4(Unk089CBBEC *, u16, u16, u16, u16, s32);
+extern void func_08831F3C(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8);
+extern void func_0882D6F0(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern char *func_09A7B790(s32, u16);
 extern char *func_09A63188(s32, u16);
@@ -70,7 +71,7 @@ extern char *func_09A7B7C0(s32, u16);
 extern char *func_09A6E348(s32, u16);
 extern s32 func_08890E48(char *, char *);
 
-void func_0882F580(char *dl, Window *w, char *title, s32 sel, s32 frame, s32 src) {
+void func_0882F580(Unk089CBBEC *dl, Window *w, char *title, s32 sel, s32 frame, s32 src) {
     s32 kind;
     s32 n;
     s32 x;

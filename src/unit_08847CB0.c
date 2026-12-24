@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* func_08847CB0 (ULES01213)
@@ -40,20 +41,20 @@ extern u8 D_0899D19E[][24];
 
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern char *func_08851528(Unk089CC438 *, u16);
-extern void func_0882FC50(char *, char *, char *, s32);
-extern void func_0882D6F0(char *, u16, u16, u16, u16, s32, s32, s32);
-extern void func_08832B98(char *, s32);
-extern s32 func_088303B8(char *, u8, s32);
-extern void func_0882BE60(char *, u16, u16, u16, u16, s32, u8, u8, s32);
-extern void func_0882C11C(char *, s32, s32, s32, s32, s32, u8, u8, s32, s32);
-extern void func_0882AF70(char *, u16, u16, s32, s32, s32);
-extern void func_0882A9DC(char *, u16, u16, s32);
+extern void func_0882FC50(Unk089CBBEC *, char *, char *, s32);
+extern void func_0882D6F0(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, s32);
+extern void func_08832B98(Unk089CBBEC *, s32);
+extern s32 func_088303B8(Unk089CBBEC *, u8, s32);
+extern void func_0882BE60(Unk089CBBEC *, u16, u16, u16, u16, s32, u8, u8, s32);
+extern void func_0882C11C(Unk089CBBEC *, s32, s32, s32, s32, s32, u8, u8, s32, s32);
+extern void func_0882AF70(Unk089CBBEC *, u16, u16, s32, s32, s32);
+extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern s16 func_088569F8(Unk089CC438 *, u16);
 extern s32 func_088568AC(Unk089CC438 *, s32);
 extern void func_088915B0(char *, s16, s16, s8, char *, ...);
 extern int sprintf(char *, char *, ...);
 extern s32 func_08890E48(char *, char *);
-extern void func_08825ADC(char *, s32, u16, s32);
+extern void func_08825ADC(Unk089CBBEC *, s32, u16, s32);
 
 static inline float sqrt_vfpu(float x) {
     float r;
@@ -67,8 +68,8 @@ static inline float sqrt_vfpu(float x) {
     return r;
 }
 
-void func_08847CB0(char *arg0) {
-    char *p = *(char **)(arg0 + 0x530);
+void func_08847CB0(Unk089CBBEC *arg0) {
+    char *p = ((char *)arg0->unk530);
     s32 mask;
     s16 i;
     s32 off;
@@ -101,11 +102,11 @@ void func_08847CB0(char *arg0) {
             }
         }
         {
-            u32 a = *(u8 *)(arg0 + 0x5A1);
+            u32 a = arg0->unk5A1;
             if ((s32)a > 0) {
-                f32 t = (f32)a / (f32)(u32)*(u8 *)(arg0 + 0x5A2);
+                f32 t = (f32)a / (f32)(u32)arg0->unk5A2;
                 f32 u = 1.0f - t;
-                u8 n = *(u8 *)(arg0 + 0x5A3);
+                u8 n = arg0->unk5A3;
                 s16 x = (s16)(s32)(232.0f * u + t * (f32)((n & 7) * 28 + 0xE8));
                 s16 y = (s16)(s32)(150.0f * u + t * (f32)((n >> 3) * 24 + 0x38));
                 f32 v = 57.0f * sqrt_vfpu((f32)a);
@@ -117,7 +118,7 @@ void func_08847CB0(char *arg0) {
                 if (v > 255.0f) {
                     v = 255.0f;
                 }
-                k = *(u16 *)(arg0 + 0x5A4);
+                k = arg0->unk5A4;
                 c5 = D_0899D19D[k][0];
                 col = &D_0893AA5C[D_0899D19E[k][0] * 4];
                 alpha = (u8)(u32)v;
@@ -130,8 +131,8 @@ void func_08847CB0(char *arg0) {
             func_0882AF70(arg0, (n & 7) * 28 + 0xE6, (n >> 3) * 24 + 0x36, 0x1A, 0x1A, 0x49);
         }
         func_0882A9DC(arg0, 0xEB, 0x99, 0x1C);
-        if (*(s16 *)(arg0 + 0x59E) > 0) {
-            f32 h = (f32)(*(s16 *)(arg0 + 0x59E) & 0x1F);
+        if (arg0->unk59E > 0) {
+            f32 h = (f32)(arg0->unk59E & 0x1F);
             s32 c = (u8)(u32)(45.0f * sqrt_vfpu(h));
             f32 s = 32.0f * (1.0f + 0.17960416f * sqrt_vfpu(31.0f - h));
             u8 n = p[0x55D];

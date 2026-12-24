@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09AFA0B8_game_task.
  * Owns the jump table jtbl_09C0D840_game_task (10 words).
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* func_09AFA0B8_game_task (game_task.ovl, ULES01213) */
@@ -20,7 +21,7 @@ typedef struct Ent {
 } Ent;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A0;
 extern s32 D_08A62D8C;
 extern s8 D_089AA1D2;
@@ -38,7 +39,7 @@ extern int strcpy(char *, char *);
 extern char *strchr(char *, s32);
 extern int strcat(char *, char *);
 extern char *func_08851528(Unk089CC438 *, u16);
-extern s32 func_0883095C(char *, char *, s32, s32, s32);
+extern s32 func_0883095C(Unk089CBBEC *, char *, s32, s32, s32);
 extern u8 func_09A702C8_game_task(char *);
 extern Ent *func_09AFBF28_game_task(char *);
 extern s32 func_088568AC(Unk089CC438 *, u16);
@@ -46,7 +47,7 @@ extern u8 func_088D6A54(char *, u8);
 extern u16 func_088900C4(char *, s32);
 extern s16 func_088569F8(Unk089CC438 *, u16);
 extern s32 func_088D72A4(char *, u16, s16, u8);
-extern u8 func_08830728(char *, s8, s16, s32);
+extern u8 func_08830728(Unk089CBBEC *, s8, s16, s32);
 extern s32 func_09AFC028_game_task(char *);
 extern void func_09AC8630_game_task(char *, s32, s32);
 extern s32 func_08866284(char *);
@@ -78,7 +79,7 @@ s32 func_09AFA0B8_game_task(char *self) {
         *(u16 *)(self + 0x472) = 1000;
     }
     if (func_0884FA5C(D_089CC438, 1)) {
-        D_089CBBEC[0x5F0] = 0;
+        ((char *)D_089CBBEC)[0x5F0] = 0;
         obj[0x552] = 0;
         func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);
         sub[0x26] = 0;

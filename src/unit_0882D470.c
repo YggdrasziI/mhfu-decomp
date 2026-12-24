@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_ui.h"
 #pragma opt_propagation off
 #pragma optimize_for_size off
 
@@ -18,7 +18,7 @@ extern float D_08938740[2];
 extern float D_08938748[2];
 extern float D_08938750[2];
 
-extern void func_0882CF58(char *arg0, s16 *pts, u8 r, u8 g, u8 b, u8 a, s32 idx);
+extern void func_0882CF58(Unk089CBBEC *arg0, s16 *pts, u8 r, u8 g, u8 b, u8 a, s32 idx);
 
 static inline float cos_vfpu(float x) {
     float r;
@@ -48,7 +48,7 @@ static inline float sin_vfpu(float x) {
     return r;
 }
 
-void func_0882D470(char *arg0, u16 cx, u16 cy, s32 ox, s32 oy, u32 w, u32 h, s16 rot, u8 a, s32 idx) {
+void func_0882D470(Unk089CBBEC *arg0, u16 cx, u16 cy, s32 ox, s32 oy, u32 w, u32 h, s16 rot, u8 a, s32 idx) {
     s16 pts[8];
     float ang;
     float s;

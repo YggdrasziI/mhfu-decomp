@@ -1,3 +1,4 @@
+#include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 /* unit_09AA63B0: overlay game_task.ovl (ULES01213)
@@ -265,7 +266,7 @@ typedef struct Buf {
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C7C;
 extern char *D_08A62CB4;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern f32 D_09BB77D0_game_task[];
 
 extern u16 func_09AA6A18_game_task(Obj *, Vec *, u8 *, u8 *);
@@ -276,7 +277,7 @@ extern void func_088D64E0(Obj *, s32);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern s32 func_0886C914(char *, Obj *);
 extern s32 func_08872F0C(char *);
-extern s32 func_088966C0(char *, u16);
+extern s32 func_088966C0(Unk089CBBEC *, u16);
 extern s32 func_08874AB0(char *);
 
 static inline void mtx_rot(Mtx *m, Vec *r) {

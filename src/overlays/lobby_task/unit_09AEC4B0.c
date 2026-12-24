@@ -1,6 +1,8 @@
 /* unit_09AEC4B0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AEC4B0_lobby_task.
  */
+#include "unk_ui.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -9,7 +11,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A62D8C;
 extern char *D_09B22D70_lobby_task;
 extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, u8);
@@ -24,7 +26,7 @@ u16 func_09AEC4B0_lobby_task(char *self, u16 keys, u8 idx) {
             func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);
             *(u8 *)(self + 0x5F) = 0;
         } else if ((keys & 0x4000) == 0) {
-            *(s16 *)(D_089CBBEC + 0x5FC) = 0x1B;
+            D_089CBBEC->unk5FC = 0x1B;
             if (keys & 0x300) {
                 func_08883988(D_08A62D8C, 0, 0x15, 0, 0, 0, 0, 0, 0);
             }
@@ -45,7 +47,7 @@ u16 func_09AEC4B0_lobby_task(char *self, u16 keys, u8 idx) {
         *(u8 *)(self + 0x5F) = 1;
         *(u8 *)(self + 0x47) = 0;
         *(u8 *)(self + 0x5D) = 0;
-        *(s16 *)(D_089CBBEC + 0x5FC) = 0x1B;
+        D_089CBBEC->unk5FC = 0x1B;
         func_08883988(D_08A62D8C, 0, 0xF, 0, 0, 0, 0, 0, 0);
         func_09AE74B0_lobby_task(D_09B22D70_lobby_task + 0x2890 + 0x7FF8, idx);
         return 0;

@@ -2,16 +2,17 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 
 typedef signed short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef int s32;
 
-extern void func_0882C7B4(char *, u16, u16, s16, s16, s32, u8, u8, u8, s32, s32);
+extern void func_0882C7B4(Unk089CBBEC *, u16, u16, s16, s16, s32, u8, u8, u8, s32, s32);
 extern s32 D_0893B1FC[];
 
-void func_0884AE14(char *a0, s16 a1)
+void func_0884AE14(Unk089CBBEC *a0, s16 a1)
 {
     s16 i;
     s16 x;
@@ -31,7 +32,7 @@ void func_0884AE14(char *a0, s16 a1)
         y = d * 3 - 23;
         off = (i & 1) ? -4 : 0;
         if (off < y) y = off;
-        c = D_0893B1FC[*(u8 *)(a0 + 0x11AD)];
+        c = D_0893B1FC[a0->unk11AD];
         func_0882C7B4(a0, x, y, 20, 23, 0xFF, 0xFF, 0xFF, 0xE6, c, 0);
         func_0882C7B4(a0, 0x1CC - x, 0xF9 - y, 20, 23, 0xFF, 0xFF, 0xFF, 0xE6, c, 4);
         x += 20;

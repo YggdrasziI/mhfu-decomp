@@ -1,6 +1,7 @@
 /* unit_09C20940: 0x09C20940-0x09C21B90, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C20940_game_sub.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* func_09C20940_game_sub, overlay game_sub.ovl (ULES01213). */
@@ -57,15 +58,15 @@ typedef struct {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern s32 D_09B22D70;
 extern s32 D_08A62D8C;
 extern u8 D_09CF9430_game_sub[];
 extern u16 D_09B05300[];
 extern u16 D_09B05480[];
 extern s32 func_0884FB6C(char *p);
-extern s32 func_0881C2E4(char *, u8 *, u16, u8);
-extern s32 func_0881C398(char *, u8 *, u16, u8);
+extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, u16, u8);
+extern s32 func_0881C398(Unk089CBBEC *, u8 *, u16, u8);
 extern void func_09A7BA50(s32, s32);
 extern char *func_08857C38(char *);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);

@@ -1,6 +1,7 @@
 /* unit_09A65D08: module edit_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A65D08_edit_task.
  */
+#include "unk_ui.h"
 #include "unk_save.h"
 
 typedef int s32;
@@ -23,7 +24,7 @@ typedef void (C::*PMF)();
 
 extern "C" {
 extern char *D_089CBBE4;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_089CBFFC;
 extern char *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
@@ -37,8 +38,8 @@ extern s32 func_088855C4(char *, s32, s32, s32);
 extern void func_09A61150_edit_task(char *, char *, s16, s16);
 extern void func_09A612F8_edit_task(char *);
 extern void func_08815964(char *);
-extern void func_08825DA8(char *);
-extern void func_0882DCA0(char *, s32, s32, s32, s32, s32);
+extern void func_08825DA8(Unk089CBBEC *);
+extern void func_0882DCA0(Unk089CBBEC *, s32, s32, s32, s32, s32);
 extern void func_0884C22C(char *);
 extern void func_0884C9B8(char *, s32, char *, s32);
 extern void func_0884D790(char *, s16, s32);
@@ -73,11 +74,11 @@ static inline void set_state(char *p) {
 }
 
 extern "C" void func_09A65D08_edit_task(char *arg0) {
-    char *pad = D_089CBBEC;
+    Unk089CBBEC *pad = D_089CBBEC;
     Unk089CC438_4A0 *e;
     s32 i;
 
-    *(u8 *)(pad + 0x534) = 9;
+    pad->unk534 = 9;
     func_08890E08(D_08A631A8, 0);
     func_08825DA8(pad);
     switch (*(s32 *)(arg0 + 0x1C)) {

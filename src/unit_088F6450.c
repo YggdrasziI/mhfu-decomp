@@ -8,7 +8,7 @@
  *
  * Optimized for speed: the loops step pointers and are tested at the bottom.
  */
-
+#include "unk_ui.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -18,19 +18,19 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
 extern s32 D_089B81DC[];
 extern s32 D_089B81F8[];
 extern char D_089B8588[];
 
-extern void func_08825DA8(char *);
-extern void func_0882A9DC(char *, u16, u16, s32);
-extern void func_0882AF70(char *, s32, s32, s32, s32, s32);
-extern void func_0882B94C(char *, u16, u16, u8, u8, u8, u8, s32);
-extern void func_0882DCB0(char *, u16, u16, u16, u16, u8, s32);
-extern void func_0882E6F0(char *, u16, u16, u16, u8);
-extern void func_08832B98(char *, s32);
+extern void func_08825DA8(Unk089CBBEC *);
+extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
+extern void func_0882AF70(Unk089CBBEC *, s32, s32, s32, s32, s32);
+extern void func_0882B94C(Unk089CBBEC *, u16, u16, u8, u8, u8, u8, s32);
+extern void func_0882DCB0(Unk089CBBEC *, u16, u16, u16, u16, u8, s32);
+extern void func_0882E6F0(Unk089CBBEC *, u16, u16, u16, u8);
+extern void func_08832B98(Unk089CBBEC *, s32);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E08(char *, s8);
 extern void func_08891474(char *, s16, s16, char *, ...);
@@ -47,12 +47,12 @@ extern s32 func_088FD168(char *, char *);
 
 void func_088F6450(char *arg0, char *arg1, u32 arg2) {
     s32 kind;
-    char *temp;
+    Unk089CBBEC *temp;
     s32 i;
 
     kind = func_088FD168(arg0, arg1);
     temp = D_089CBBEC;
-    *(s8 *)(temp + 0x534) = 0xD;
+    temp->unk534 = 0xD;
     func_08890E08(D_08A631A8, 4);
     func_08825DA8(temp);
     func_08832B98(D_089CBBEC, 1);

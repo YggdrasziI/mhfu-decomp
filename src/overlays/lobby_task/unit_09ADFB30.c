@@ -1,6 +1,7 @@
 /* unit_09ADFB30: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ADFB30_lobby_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -13,7 +14,7 @@ typedef unsigned char u8;
 #define U8(p, o) (*(u8 *)((char *)(p) + (o)))
 #define U16(p, o) (*(u16 *)((char *)(p) + (o)))
 #define SOUND(a, n) func_08883988(D_08A62D8C, a, n, 0, 0, 0, 0, 0, 0)
-#define HELP(n) (U16(D_089CBBEC, 0x5FC) = (n))
+#define HELP(n) (D_089CBBEC->unk5FC = (n))
 
 typedef struct {
     u8 pad0[0x30];
@@ -53,7 +54,7 @@ typedef struct {
 
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern s32 D_08A62D8C;
 extern char *D_08A62C54;
 extern char *D_09B23690_lobby_task;
@@ -61,7 +62,7 @@ extern char *D_09B23698_lobby_task;
 
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern char *func_0885CA50(char *, Unk089CC438_4C0 *);
-extern u8 func_088303E8(char *, Unk089CC438_4C0 *, s32, Unk089CC438_4C0 *);
+extern u8 func_088303E8(Unk089CBBEC *, Unk089CC438_4C0 *, s32, Unk089CC438_4C0 *);
 extern s32 func_08850868(Unk089CC438 *, u16);
 extern s32 func_09A7C9A8_lobby_task(char *);
 extern void func_09AA1438_lobby_task(char *);

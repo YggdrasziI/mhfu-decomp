@@ -5,6 +5,7 @@
  * One step of the equipment set registration: writes the current items and
  * the colours of the five armour parts to the selected set.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -53,10 +54,10 @@ typedef struct Menu {
 } Menu;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern s32 D_08A62D8C;
 
-extern s32 func_0881C45C(char *, u8 *, u16, u8);
+extern s32 func_0881C45C(Unk089CBBEC *, u8 *, u16, u8);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_09AE6F28_lobby_task(Menu *, u16, u8);
 extern s32 func_09AE7020_lobby_task(Menu *, u16);
@@ -72,9 +73,9 @@ u16 func_09AE1440_lobby_task(Menu *arg0, u16 arg1) {
         if (arg1 & 0x4000) {
             arg0->unk3A++;
             if ((s32)((D_089CC438->unk4A0.unk6A79D & 1) != 0) == 1 || (s32)((D_089CC438->unk4A0.unk6A79D & 4) != 0) == 1) {
-                *(u16 *)(D_089CBBEC + 0x5FC) = 0x2F;
+                D_089CBBEC->unk5FC = 0x2F;
             } else {
-                *(u16 *)(D_089CBBEC + 0x5FC) = 0x28;
+                D_089CBBEC->unk5FC = 0x28;
             }
             arg0->unk47 = 1;
             arg0->unk54 = 0;
@@ -90,7 +91,7 @@ u16 func_09AE1440_lobby_task(Menu *arg0, u16 arg1) {
         if (arg1 & 0x4000) {
             if (arg0->unk47 == 0) {
                 arg0->unk3A = 0;
-                *(u16 *)(D_089CBBEC + 0x5FC) = 0x27;
+                D_089CBBEC->unk5FC = 0x27;
                 func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
                 rec->unk4334[arg0->unk7F].unk0 = rec->unk4020[0];
                 rec->unk4334[arg0->unk7F].unk2[0] = rec->unk4020[1];
@@ -116,7 +117,7 @@ u16 func_09AE1440_lobby_task(Menu *arg0, u16 arg1) {
                 func_09AE8F50_lobby_task(arg0, arg0->unk7F);
             } else {
                 arg0->unk3A = 0;
-                *(u16 *)(D_089CBBEC + 0x5FC) = 0x27;
+                D_089CBBEC->unk5FC = 0x27;
                 func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);
             }
         } else if (arg1 & 0x2000) {
@@ -125,7 +126,7 @@ u16 func_09AE1440_lobby_task(Menu *arg0, u16 arg1) {
                 func_08883988(D_08A62D8C, 0, 0x17, 0, 0, 0, 0, 0, 0);
             } else {
                 arg0->unk3A = 0;
-                *(u16 *)(D_089CBBEC + 0x5FC) = 0x27;
+                D_089CBBEC->unk5FC = 0x27;
                 func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);
             }
         }

@@ -16,6 +16,7 @@
  * before the y locals, and the locals are reused across loops in the
  * declaration order below (found by a scripted search).
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 #pragma opt_unroll_loops off
@@ -27,7 +28,7 @@ typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
 extern char *D_08A631A0;
 extern Unk089CC438 *D_089CC438;
@@ -47,21 +48,21 @@ extern char D_089B86D8[];
 extern char D_089B86E0[];
 
 extern void func_08890E08(char *, s8);
-extern void func_08825DA8(char *);
-extern void func_0882DCB0(char *, u16, u16, u16, u16, u8, s32);
+extern void func_08825DA8(Unk089CBBEC *);
+extern void func_0882DCB0(Unk089CBBEC *, u16, u16, u16, u16, u8, s32);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E38(char *, s8);
 extern char *func_09A7B790(s32, u16);
-extern void func_08827918(char *, s32, s32, char *, s32, s32);
-extern void func_0882B94C(char *, u16, u16, u8, u8, u8, u8, s32);
+extern void func_08827918(Unk089CBBEC *, s32, s32, char *, s32, s32);
+extern void func_0882B94C(Unk089CBBEC *, u16, u16, u8, u8, u8, u8, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_08891474(char *, s16, s16, char *, ...);
-extern void func_0882B624(char *, u16, u16, u8, u8, u8, s32, s32);
-extern void func_0882BE60(char *, u16, u16, u16, u16, s32, u8, s32, s32);
-extern void func_0882DAC0(char *, u16, u16, u16, u16, u8, u8, u8);
+extern void func_0882B624(Unk089CBBEC *, u16, u16, u8, u8, u8, s32, s32);
+extern void func_0882BE60(Unk089CBBEC *, u16, u16, u16, u16, s32, u8, s32, s32);
+extern void func_0882DAC0(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8);
 extern void func_0887D02C(s32, s32, char *, s32);
 extern int sprintf(char *, char *, ...);
-extern void func_0882A9DC(char *, u16, u16, s32);
+extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 
 static inline float sin_vfpu(float x) {
     float r;
@@ -97,7 +98,7 @@ void func_088FB2B0(char *arg0, char *arg1, s32 arg2) {
     s32 line;
     s32 *col;
     float ang;
-    char *g;
+    Unk089CBBEC *g;
     float s;
     s32 rows;
     s32 y2;
@@ -115,7 +116,7 @@ void func_088FB2B0(char *arg0, char *arg1, s32 arg2) {
     s32 sel;
 
     g = D_089CBBEC;
-    g[0x534] = 0xD;
+    ((char *)g)[0x534] = 0xD;
     func_08890E08(D_08A631A8, 4);
     func_08825DA8(g);
     col = &D_089B81F8[arg2];

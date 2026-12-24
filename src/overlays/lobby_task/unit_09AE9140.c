@@ -1,7 +1,7 @@
 /* unit_09AE9140: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE9140_lobby_task.
  */
-
+#include "unk_ui.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -13,15 +13,15 @@ typedef unsigned int u32;
 typedef float f32;
 
 extern char *D_08A631A0;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern const volatile u16 D_09B0B128_lobby_task;
 extern const volatile u16 D_09B0B12A_lobby_task;
 extern s16 D_09B0B12C_lobby_task;
 extern const s16 D_09B0B130_lobby_task;
 extern const s16 D_09B0B132_lobby_task;
 
-extern void func_0882DCA0(char *, s32, s32, s32, s32, s32);
-extern void func_0882B624(char *, u16, u16, u8, u8, u8, s32, s32);
+extern void func_0882DCA0(Unk089CBBEC *, s32, s32, s32, s32, s32);
+extern void func_0882B624(Unk089CBBEC *, u16, u16, u8, u8, u8, s32, s32);
 
 static inline float sin_vfpu(float x) {
     float r;

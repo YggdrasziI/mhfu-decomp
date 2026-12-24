@@ -1,6 +1,7 @@
 /* unit_09A662A0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A662A0_lobby_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* Buys the selected entry: pays its price, then gives the item. */
@@ -29,7 +30,7 @@ typedef struct Shop {
 
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C50;
-extern s32 D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern s32 D_09A4F0C4;
 extern s32 D_09B22D70_lobby_task;
 extern s32 D_09B23698_lobby_task;
@@ -39,7 +40,7 @@ extern void func_0884FC0C(Unk089CC438 *, s32);
 extern s32 func_09A80100_lobby_task(s32, s32);
 extern u8 func_09A80130_lobby_task(s32, s32);
 extern void func_0885C5BC(s32, s32);
-extern void func_0883D66C(s32, s32);
+extern void func_0883D66C(Unk089CBBEC *, s32);
 extern u8 func_09A7B100_lobby_task(s32, s32);
 extern void func_09A7B178_lobby_task(s32, s32);
 extern u16 func_0885ACA8(s32, s32, s16);

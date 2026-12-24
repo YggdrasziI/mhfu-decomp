@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_ui.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -29,7 +30,7 @@ typedef struct {
 
 extern void func_088D897C(Owner *);
 
-void func_08821ADC(char *arg0, Owner *arg1, Ent *arg2) {
+void func_08821ADC(Unk089CBBEC *arg0, Owner *arg1, Ent *arg2) {
     Ent *e = &arg1->ent[arg2->b1];
 
     e->b0 = arg2->b0;
@@ -38,5 +39,5 @@ void func_08821ADC(char *arg0, Owner *arg1, Ent *arg2) {
     e->h4 = arg2->h4;
     e->t = arg2->t;
     func_088D897C(arg1);
-    arg0[0x1206] = 1;
+    ((char *)arg0)[0x1206] = 1;
 }

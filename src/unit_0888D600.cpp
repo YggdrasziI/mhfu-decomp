@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -10,15 +11,15 @@ typedef unsigned char u8;
 extern "C" {
 
 extern char *D_089CBBE4;
-extern char *D_089CBBEC;
-extern s32 func_08830F74(char *);
+extern Unk089CBBEC *D_089CBBEC;
+extern s32 func_08830F74(Unk089CBBEC *);
 extern s32 func_0888D708(char *);
 
 u8 func_0888D600(char *arg0) {
     UnkObj_A *p = (UnkObj_A *)*(char **)(D_089CBBE4 + 0xA84);
     u8 kind;
 
-    if (*(u8 *)(D_089CBBEC + 0x554) != 0) {
+    if (D_089CBBEC->unk554 != 0) {
         return 0;
     }
     if ((u8) func_08830F74(D_089CBBEC) == 1) {

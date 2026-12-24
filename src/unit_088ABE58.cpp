@@ -11,6 +11,7 @@
  * in unk171 of the session object, clears the bit and the record's active
  * flag and removes or resets the member's object.
  */
+#include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -32,7 +33,7 @@ typedef struct {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A62C7C;
 extern s32 D_09A4F0C4;
 extern u16 D_089ACF9C;
@@ -40,8 +41,8 @@ extern Lobby *D_09A1DAEC;
 
 s32 sceWlanGetSwitchState(void);
 char *func_0885151C(Unk089CC438 *, u16);
-u8 func_088307BC(char *, char *);
-u8 func_08830728(char *, s8, s16, s16);
+u8 func_088307BC(Unk089CBBEC *, char *);
+u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 char *func_088DCEBC(s32, s32);
 void func_088DB534(s32, s32);
 void func_088DBE70(s32, s32);

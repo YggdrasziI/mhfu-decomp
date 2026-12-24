@@ -9,7 +9,7 @@
  * (seven offsets and 2 bytes of padding, then seven rows of five offsets and
  * 2 bytes of padding).
  */
-
+#include "unk_ui.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -19,7 +19,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A0;
 extern char *D_08A631A8;
 extern s32 D_09B22D70;
@@ -53,14 +53,14 @@ extern u16 D_09B055D6;
 extern u16 D_09B055D8;
 extern u16 D_09B055F8[];
 
-extern void func_08825DA8(char *);
-extern void func_0882A9DC(char *, u16, u16, s32);
-extern void func_0882D6F0(char *, u16, u16, u16, u16, s32, s32, s32);
-extern void func_0882DCA0(char *, s32, s32, s32, s32, s32);
-extern void func_0882DCA8(char *, s32, s32, s32, s32, s32);
-extern void func_0882E6F0(char *, u16, u16, u16, u8);
-extern void func_0882F4A4(char *, u16, u16, u16, u16, s32);
-extern void func_0882F580(char *, u16 *, char *, s32, s32, s32);
+extern void func_08825DA8(Unk089CBBEC *);
+extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
+extern void func_0882D6F0(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, s32);
+extern void func_0882DCA0(Unk089CBBEC *, s32, s32, s32, s32, s32);
+extern void func_0882DCA8(Unk089CBBEC *, s32, s32, s32, s32, s32);
+extern void func_0882E6F0(Unk089CBBEC *, u16, u16, u16, u8);
+extern void func_0882F4A4(Unk089CBBEC *, u16, u16, u16, u16, s32);
+extern void func_0882F580(Unk089CBBEC *, u16 *, char *, s32, s32, s32);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E08(char *, s8);
 extern void func_08890E38(char *, s32);
@@ -82,7 +82,7 @@ typedef struct {
 
 void func_088F4A7C(char *arg0) {
     s8 colors[5];
-    char *temp;
+    Unk089CBBEC *temp;
     s32 idx;
     char *name;
     char *item;
@@ -112,7 +112,7 @@ void func_088F4A7C(char *arg0) {
         }
     }
     temp = D_089CBBEC;
-    *(s8 *)(temp + 0x534) = 0xD;
+    temp->unk534 = 0xD;
     func_08890E08(D_08A631A8, 4);
     func_08825DA8(temp);
     func_0882F580(D_089CBBEC, &D_089B841C, func_09A7B790(D_09B22D70, D_09B0558A), *(s8 *)(arg0 + 0x11), 0xFF, 3);

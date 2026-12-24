@@ -5,6 +5,7 @@
  * One step of the armour colour choice: part list, then palette or free
  * colour, with the previous colours kept at +0x6B for a cancel.
  */
+#include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -56,12 +57,12 @@ typedef struct Menu {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern s32 D_08A62D8C;
 extern s32 D_09A4F0C4;
 
-extern s32 func_0881C2E4(char *, u8 *, u16, u8);
-extern s32 func_0881C45C(char *, u8 *, u16, u8);
+extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, u16, u8);
+extern s32 func_0881C45C(Unk089CBBEC *, u8 *, u16, u8);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_088DA974(Unk088CE05C *, char *, s32);
 extern char *func_088DCEBC(s32, s32);
@@ -92,7 +93,7 @@ u16 func_09AE1D58_lobby_task(Menu *arg0, u16 arg1) {
 
     pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     Unk089CC438_6AC3E col = get_color(arg0->unk69);
-    *(s32 *)(D_089CBBEC + 0x5E8) &= ~4;
+    D_089CBBEC->unk5E8 &= ~4;
     switch (arg0->unk66) {
     case 0:
         arg0->unk6A = 0;

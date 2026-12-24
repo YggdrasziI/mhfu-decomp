@@ -13,6 +13,7 @@
  * Optimized for speed: guarded loops tested at the bottom, `/ 6` is a
  * multiplication (the `%` stay divisions).
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -25,7 +26,7 @@ typedef unsigned int u32;
 typedef long long s64;
 typedef unsigned long long u64;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_08A631A8;
@@ -64,14 +65,14 @@ extern char D_089B8668[];
 extern char D_089B8670[];
 extern char D_089B8674[];
 
-extern void func_08825DA8(char *);
-extern void func_08827918(char *, s32, s32, char *, s32, s32);
-extern void func_0882A9DC(char *, u16, u16, s32);
-extern void func_0882AF70(char *, s32, s32, s32, s32, s32);
-extern void func_0882BE60(char *, u16, u16, u16, u16, s32, s32, s32, s32);
-extern void func_0882D6F0(char *, u16, u16, u16, u16, s32, s32, s32);
-extern void func_0882DCB0(char *, u16, u16, u16, u16, u8, s32);
-extern void func_0882E6F0(char *, u16, u16, u16, u8);
+extern void func_08825DA8(Unk089CBBEC *);
+extern void func_08827918(Unk089CBBEC *, s32, s32, char *, s32, s32);
+extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
+extern void func_0882AF70(Unk089CBBEC *, s32, s32, s32, s32, s32);
+extern void func_0882BE60(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, s32, s32);
+extern void func_0882D6F0(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, s32);
+extern void func_0882DCB0(Unk089CBBEC *, u16, u16, u16, u16, u8, s32);
+extern void func_0882E6F0(Unk089CBBEC *, u16, u16, u16, u8);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern s32 func_088581C0(Unk089CC438 *, s32);
 extern void func_08890DE8(char *, s8, u8);
@@ -94,7 +95,7 @@ void func_088F9058(char *arg0, char *arg1, s32 arg2) {
     s16 c[7] = { 0x60, 0x60, 0x60, 0x60, 0x60, 0x6C, 0x60 };
     s8 off;
     s32 lang;
-    char *temp;
+    Unk089CBBEC *temp;
     s32 *frame;
     u16 i;
     char *list;
@@ -115,7 +116,7 @@ void func_088F9058(char *arg0, char *arg1, s32 arg2) {
 
     lang = *(s32 *)(D_08A631A0 + 0xF7A574);
     temp = D_089CBBEC;
-    *(s8 *)(temp + 0x534) = 0xD;
+    temp->unk534 = 0xD;
     func_08890E08(D_08A631A8, 4);
     func_08825DA8(temp);
     func_08890DE8(D_08A631A8, 0xE, 0xE);

@@ -1,6 +1,7 @@
 /* unit_09A81120: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A81120_lobby_task.
  */
+#include "unk_ui.h"
 
 /* Draws one page (8 rows) of the goods list: name, price and icon of each row. */
 
@@ -21,7 +22,7 @@ typedef struct Row {
     u16 idx;
 } Row;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
 extern char D_09B04160_lobby_task[];
 extern char D_09B04168_lobby_task[];
@@ -34,8 +35,8 @@ extern char D_09B041C0_lobby_task[];
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E38(char *, s8);
 extern void func_08891474(char *, s16, s16, char *, ...);
-extern void func_0882F580(char *, char *, char *, s32, s32, s32);
-extern void func_08837D54(char *, s16, s16, s16, s16);
+extern void func_0882F580(Unk089CBBEC *, char *, char *, s32, s32, s32);
+extern void func_08837D54(Unk089CBBEC *, s16, s16, s16, s16);
 extern void func_09A81388_lobby_task(char *, s16, s16, Row *);
 
 #define ROW_Y(i) (D_09B04176_lobby_task + D_09B04178_lobby_task * (i))

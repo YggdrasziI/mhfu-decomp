@@ -8,7 +8,7 @@
  * #pragma optimize_for_size off: the loops step their coordinates and the
  * table offset instead of multiplying (notes/COMPILER.md, "Speed and space").
  */
-
+#include "unk_ui.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -19,7 +19,7 @@ typedef int s32;
 typedef long long s64;
 typedef unsigned long long u64;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
 extern s32 D_09B22D70;
 extern u16 D_09B0557E;
@@ -31,11 +31,11 @@ extern u8 D_089B8345[];
 extern u8 D_089B8346[];
 extern char D_089B8588[];
 
-extern void func_08825DA8(char *);
-extern void func_08827918(char *, s32, s32, char *, s32, s32);
-extern void func_0882A9DC(char *, u16, u16, s32);
-extern void func_0882B94C(char *, u16, u16, u8, u8, u8, u8, s32);
-extern void func_0882DCB0(char *, u16, u16, u16, u16, u8, s32);
+extern void func_08825DA8(Unk089CBBEC *);
+extern void func_08827918(Unk089CBBEC *, s32, s32, char *, s32, s32);
+extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
+extern void func_0882B94C(Unk089CBBEC *, u16, u16, u8, u8, u8, u8, s32);
+extern void func_0882DCB0(Unk089CBBEC *, u16, u16, u16, u16, u8, s32);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E08(char *, s8);
 extern void func_08890E38(char *, s8);
@@ -44,7 +44,7 @@ extern void func_088FBE4C(char *, s32, s32, s32, s32);
 extern char *func_09A7B790(s32, u16);
 
 void func_088FA6D8(char *arg0, char *arg1, s32 arg2) {
-    char *temp;
+    Unk089CBBEC *temp;
     s32 *frame;
     u8 r;
     u8 g;
@@ -56,7 +56,7 @@ void func_088FA6D8(char *arg0, char *arg1, s32 arg2) {
     s32 index;
 
     temp = D_089CBBEC;
-    *(s8 *)(temp + 0x534) = 0xD;
+    temp->unk534 = 0xD;
     func_08890E08(D_08A631A8, 4);
     func_08825DA8(temp);
     frame = &D_089B81F8[arg2];

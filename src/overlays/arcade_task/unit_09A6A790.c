@@ -1,6 +1,7 @@
 /* unit_09A6A790: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6A790_arcade_task.
  */
+#include "unk_ui.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -10,9 +11,9 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern char *D_089CBBEC;
-extern void func_0882DCA0(char *, s32, s32, s32, s32, s32);
-extern void func_0882E2C0(char *, u16, u16, u16, u16, u16, u8, s32);
+extern Unk089CBBEC *D_089CBBEC;
+extern void func_0882DCA0(Unk089CBBEC *, s32, s32, s32, s32, s32);
+extern void func_0882E2C0(Unk089CBBEC *, u16, u16, u16, u16, u16, u8, s32);
 extern char *func_09A6DF80_arcade_task(char *, u16);
 
 typedef struct {

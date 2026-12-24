@@ -8,6 +8,7 @@
  * - The order of the packet stores was found by search; it sets both the
  *   register allocation (count 4 in a1, colour in t1) and the scheduling.
  */
+#include "unk_ui.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -74,7 +75,7 @@ static inline u16 rgb(u8 r, u8 g, u8 b) {
     return ((u32)((u8)r * 32) >> 8) | (((u32)((u8)g * 32) >> 8) << 5) | (((u32)((u8)b * 32) >> 8) << 10) | 0x8000;
 }
 
-void func_0882DAC0(char *arg0, u16 x0, u16 y0, u16 x1, u16 y1, u8 r, u8 g, u8 b) {
+void func_0882DAC0(Unk089CBBEC *arg0, u16 x0, u16 y0, u16 x1, u16 y1, u8 r, u8 g, u8 b) {
     Packet pkt;
     s32 col;
 
@@ -91,5 +92,5 @@ void func_0882DAC0(char *arg0, u16 x0, u16 y0, u16 x1, u16 y1, u8 r, u8 g, u8 b)
     pkt.w[3] = y1;
     pkt.w[11] = 0x08000000;
     pkt.w[2] = (x1 << 16) | col;
-    submit(D_08A62C40, &pkt, *(u8 *)(arg0 + 0x534));
+    submit(D_08A62C40, &pkt, arg0->unk534);
 }

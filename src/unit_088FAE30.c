@@ -9,6 +9,7 @@
  * #pragma optimize_for_size off: the loop steps its pointers instead of
  * indexing (notes/COMPILER.md, "Speed and space").
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -31,7 +32,7 @@ typedef struct {
     /* 0x43C */ Record counts[0x17];
 } Save;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern s32 D_09B22D70;
@@ -51,11 +52,11 @@ extern char D_089B86D8[];
 extern char D_089B86E0[];
 
 extern int sprintf(char *, char *, ...);
-extern void func_08825DA8(char *);
-extern void func_08827918(char *, s32, s32, char *, s32, s32);
-extern void func_0882A9DC(char *, u16, u16, s32);
-extern void func_0882DAC0(char *, u16, u16, u16, u16, u8, u8, u8);
-extern void func_0882DCB0(char *, u16, u16, u16, u16, u8, s32);
+extern void func_08825DA8(Unk089CBBEC *);
+extern void func_08827918(Unk089CBBEC *, s32, s32, char *, s32, s32);
+extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
+extern void func_0882DAC0(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8);
+extern void func_0882DCB0(Unk089CBBEC *, u16, u16, u16, u16, u8, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_0887D02C(s32, s32, char *, s32);
 extern void func_08890DE8(char *, s8, u8);
@@ -65,7 +66,7 @@ extern void func_08891474(char *, s16, s16, char *, ...);
 extern char *func_09A7B790(s32, u16);
 
 void func_088FAE30(char *arg0, Save *arg1, s32 arg2) {
-    char *temp;
+    Unk089CBBEC *temp;
     s32 shown;
     s32 first;
     s32 y;
@@ -74,7 +75,7 @@ void func_088FAE30(char *arg0, Save *arg1, s32 arg2) {
     Record *count;
 
     temp = D_089CBBEC;
-    *(s8 *)(temp + 0x534) = 0xD;
+    temp->unk534 = 0xD;
     func_08890E08(D_08A631A8, 4);
     func_08825DA8(temp);
     func_0882DCB0(D_089CBBEC, 0x10, 0x28, 0x1C0, 0xD8, 0xFF, D_089B81F8[arg2]);

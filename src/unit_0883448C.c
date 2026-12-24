@@ -2,28 +2,29 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_ui.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
 
-void func_0883448C(char *arg0) {
+void func_0883448C(Unk089CBBEC *arg0) {
     s32 temp_a2;
     s32 temp_a3;
 
-    *(s8 *)(arg0 + 0x111B) = 0;
-    *(s8 *)(arg0 + 0x111A) = 0;
-    *(s8 *)(arg0 + 0x1119) = 0;
-    *(s8 *)(arg0 + 0x1118) = 0;
-    *(s32 *)(arg0 + 0x5E8) = (s32) (*(s32 *)(arg0 + 0x5E8) | 4);
-    temp_a3 = *(s32 *)(arg0 + 0x528) & ~0x800;
+    arg0->unk111B = 0;
+    arg0->unk111A = 0;
+    arg0->unk1119 = 0;
+    arg0->unk1118 = 0;
+    arg0->unk5E8 = (s32) (arg0->unk5E8 | 4);
+    temp_a3 = arg0->unk528 & ~0x800;
     temp_a2 = temp_a3 & ~0x200;
-    *(s32 *)(arg0 + 0x528) = temp_a3;
-    *(s32 *)(arg0 + 0x528) = temp_a2;
-    *(s32 *)(arg0 + 0x528) = (s32) (temp_a2 & ~0x100);
-    *(s8 *)(arg0 + 0x5FE) = 4;
-    *(s16 *)(arg0 + 0x5FC) = (s16) *(u8 *)(arg0 + 0x111C);
-    *(s8 *)(arg0 + 0x5FF) = -1;
-    *(s32 *)(arg0 + 0x5E8) = (s32) (*(s32 *)(arg0 + 0x5E8) & ~0x40);
+    arg0->unk528 = temp_a3;
+    arg0->unk528 = temp_a2;
+    arg0->unk528 = (s32) (temp_a2 & ~0x100);
+    arg0->unk5FE = 4;
+    arg0->unk5FC = (s16) arg0->unk111C;
+    arg0->unk5FF = -1;
+    arg0->unk5E8 = (s32) (arg0->unk5E8 & ~0x40);
 }

@@ -1,7 +1,7 @@
 /* unit_09A6B6B8: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6B6B8_arcade_task.
  */
-
+#include "unk_ui.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -13,8 +13,8 @@ typedef unsigned int u32;
 typedef float f32;
 
 extern char *D_08A631A0;
-extern char *D_089CBBEC;
-extern void func_0882B94C(char *, u16, u16, u8, u8, u8, u8, s32);
+extern Unk089CBBEC *D_089CBBEC;
+extern void func_0882B94C(Unk089CBBEC *, u16, u16, u8, u8, u8, u8, s32);
 
 static inline float sin_vfpu(float x) {
     float r;

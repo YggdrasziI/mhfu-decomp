@@ -4,6 +4,7 @@
  * unit_08828524. Its jump table (0x08930A94-0x08930ABC) is linked from this
  * unit.
  */
+#include "unk_ui.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 
@@ -24,9 +25,9 @@ extern s32 func_0885F7D4(char *, char *);
 extern u16 *func_0885F82C(char *, s32);
 extern u32 func_088D7DE8(char *);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
-extern u8 func_08828524(char *, char *, char *, u8);
+extern u8 func_08828524(Unk089CBBEC *, char *, char *, u8);
 
-s32 func_08827BF4(char *arg0, char *arg1, u8 arg2) {
+s32 func_08827BF4(Unk089CBBEC *arg0, char *arg1, u8 arg2) {
     u8 kind;
     u8 a;
     u8 b;

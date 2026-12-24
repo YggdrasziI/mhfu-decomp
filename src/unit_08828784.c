@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -19,7 +20,7 @@ extern Pair *func_08856884(Unk089CC438 *, s32);
 extern char *func_0885B5B8(char *, s32, s32, s32, s32, s32);
 extern u8 func_0885B718(char *, char *, s32, s32);
 
-s32 func_08828784(char *arg0, u8 arg1, u8 arg2) {
+s32 func_08828784(Unk089CBBEC *arg0, u8 arg1, u8 arg2) {
     s32 id;
     char *r;
 
@@ -34,14 +35,14 @@ s32 func_08828784(char *arg0, u8 arg1, u8 arg2) {
     }
     id = func_08856884(D_089CC438, arg2)->unk0;
     r = func_0885B5B8(D_08A62C50, id, func_08856884(D_089CC438, arg1)->unk0, 0, 0, 0);
-    *(char **)(arg0 + 0x5A8) = r;
+    *(char **)&arg0->unk5A8 = r;
     if (r == 0) {
         return 0;
     }
     if (func_0885B718(D_08A62C50, r, 0, 0)) {
-        *(s16 *)(arg0 + 0x5B4) = (*(Pair **)(arg0 + 0x5A8))->unk2;
+        arg0->unk5B4 = (((Pair *)arg0->unk5A8))->unk2;
     } else {
-        *(s16 *)(arg0 + 0x5B4) = -1;
+        arg0->unk5B4 = -1;
     }
     return 1;
 }

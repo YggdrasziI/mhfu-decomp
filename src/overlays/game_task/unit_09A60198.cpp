@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A60198_game_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* func_09A60198_game_task, overlay game_task.ovl (ULES01213)
@@ -93,7 +94,7 @@ extern u16 D_089ACFE8;
 extern char *D_09CFBC28;
 extern char *D_09A4F06C;
 extern s32 D_09A0B540;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_089CBFFC;
 extern s32 D_09A4F0C4;
 extern u32 D_08A62C6C;
@@ -216,8 +217,8 @@ void func_09A60198_game_task(Task *o) {
         }
         func_0886B0E0(D_08A62C7C);
         if (D_089CC438->unkC == 0x81) {
-            *(s32 *)(D_089CBBEC + 0x538) = func_08898694(D_09A0B540, 9, 0x44000);
-            func_0884CDBC(D_089CBFFC, *(s32 *)(D_089CBBEC + 0x538), 8);
+            D_089CBBEC->unk538 = func_08898694(D_09A0B540, 9, 0x44000);
+            func_0884CDBC(D_089CBFFC, D_089CBBEC->unk538, 8);
             D_089CC438->unkC = 0x80;
         }
         if ((u8)func_0884FA5C(D_089CC438, 2) == 1) {

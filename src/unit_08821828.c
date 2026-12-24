@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_ui.h"
 
 typedef unsigned char u8;
 typedef signed char s8;
@@ -12,7 +13,7 @@ typedef struct {
     s8 val;
 } Pair;
 
-s32 func_08821828(s32 arg0, Pair *key, Pair *tbl) {
+s32 func_08821828(Unk089CBBEC *arg0, Pair *key, Pair *tbl) {
     s32 i;
     s32 r;
 

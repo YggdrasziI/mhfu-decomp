@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* func_08831274: draws a list of message ids, one per line. */
@@ -19,7 +20,7 @@ extern void func_08890E38(char *, s8);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_088920A8(char *, s32, s16, char *, ...);
 
-void func_08831274(s32 arg0, s32 x, s16 y, u16 *ids, s16 step, s8 *colors) {
+void func_08831274(Unk089CBBEC *arg0, s32 x, s16 y, u16 *ids, s16 step, s8 *colors) {
     if (*ids != 0xFFFF) do {
         if (colors != 0) {
             func_08890E38(D_08A631A8, *colors);

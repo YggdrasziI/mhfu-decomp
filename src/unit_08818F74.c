@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 
 /* func_08818F74: draws two text items then a box. */
 
@@ -21,9 +22,9 @@ extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E38(char *, s8);
 extern char *func_09A63198(s32, u16);
 extern void func_088920A8(char *, s16, s16, char *, ...);
-extern void func_0882DCA8(char *, u16, s32, u16, s32, s32);
+extern void func_0882DCA8(Unk089CBBEC *, u16, s32, u16, s32, s32);
 
-void func_08818F74(char *p)
+void func_08818F74(Unk089CBBEC *p)
 {
     s16 x;
     s16 y;
@@ -31,7 +32,7 @@ void func_08818F74(char *p)
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     func_08890E38(D_08A631A8, 0);
     func_088920A8(D_08A631A8, 0x170, 0xB1,
-                  func_09A63198(D_09A44C5C, D_089B5558[*(u8 *)(p + 0x576) & 1]));
+                  func_09A63198(D_09A44C5C, D_089B5558[p->unk576 & 1]));
     x = 0x168;
     y = 0x70;
     if ((s32)((*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 1) {

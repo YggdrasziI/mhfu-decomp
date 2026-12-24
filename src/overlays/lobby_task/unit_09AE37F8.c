@@ -1,19 +1,21 @@
 /* unit_09AE37F8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE37F8_lobby_task.
  */
+#include "unk_ui.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
 extern u16 D_09B0AE18_lobby_task[][2];
 extern u16 D_09B0AE1A_lobby_task[][2];
 
 extern void func_08890E08(char *, s8);
-extern void func_08825DA8(char *);
-extern void func_0882A9DC(char *, u16, u16, s32);
+extern void func_08825DA8(Unk089CBBEC *);
+extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_09AE6698_lobby_task(char *, s32);
 extern void func_09AE65F0_lobby_task(char *, s32);
 extern void func_09AE6C08_lobby_task(char *, u8, u16, s32);
@@ -29,19 +31,19 @@ static inline u8 flag2(char *o) {
 }
 
 void func_09AE37F8_lobby_task(char *o) {
-    char *g = D_089CBBEC;
+    Unk089CBBEC *g = D_089CBBEC;
     s32 i;
 
-    *(u8 *)(g + 0x534) = 10;
+    g->unk534 = 10;
     func_08890E08(D_08A631A8, 1);
     func_08825DA8(g);
     if (*(u8 *)(o + 0x60) == 0) {
         func_09AE6698_lobby_task(o, 1);
         return;
     }
-    if (*(s32 *)(D_089CBBEC + 0x5E8) & 4) {
+    if (D_089CBBEC->unk5E8 & 4) {
         if (*(u8 *)(o + 0x5D) != 1) {
-            func_09AE6C08_lobby_task(o, *(u8 *)(D_089CBBEC + 0x5FE), *(u16 *)(D_089CBBEC + 0x5FC), -1);
+            func_09AE6C08_lobby_task(o, D_089CBBEC->unk5FE, D_089CBBEC->unk5FC, -1);
             if ((*(u8 *)(o + 0x5E) & 0x1F) < 0x14) {
                 i = 0;
                 if (flag2(o) == 1) {

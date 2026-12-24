@@ -1,6 +1,7 @@
 /* unit_09A618E8: module install_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A618E8_install_task.
  */
+#include "unk_ui.h"
 
 /* Draws cell n of a four-column sheet (0x3A x 0x3E pixels) at (x, y): a
  * 12-command texture packet from func_08859848 (image at arg0 + 0x1990) then an
@@ -44,7 +45,7 @@ typedef struct {
 } PktS;
 
 extern List *D_08A62C40;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 
 extern u8 func_08859848(List *, char *, s32, s32, s32, Tex *);
 extern s32 func_0885981C(List *, u32);
@@ -122,7 +123,7 @@ void func_09A618E8_install_task(char *arg0, s32 x, s32 y, s32 n) {
     pt.w[6] = (tex.unkC & 0xFFFFFF) | 0xB0000000;
     pt.w[7] = ((tex.unkC & 0xFF000000) >> 8) | 0xB1000000;
     pt.w[8] = 0xC4000020;
-    submitT(D_08A62C40, &pt, *(u8 *)(D_089CBBEC + 0x534));
+    submitT(D_08A62C40, &pt, D_089CBBEC->unk534);
 
     u = (n % 4) * 0x3A;
     v = (n / 4) * 0x3E;
@@ -134,5 +135,5 @@ void func_09A618E8_install_task(char *arg0, s32 x, s32 y, s32 n) {
     ps.w[6] = ((y + 0x3E) << 16) | (u16)(x + 0x3A);
     ps.w[3] = 0;
     ps.w[7] = 0;
-    submitS(D_08A62C40, &ps, *(u8 *)(D_089CBBEC + 0x534));
+    submitS(D_08A62C40, &ps, D_089CBBEC->unk534);
 }

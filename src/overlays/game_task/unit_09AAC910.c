@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AAC910_game_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* func_09AAC910_game_task (game_task.ovl, ULES01213) */
@@ -13,12 +14,12 @@ typedef int s32;
 typedef signed char s8;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 
 extern void func_09AACC58_game_task(char *);
 extern void func_09A6A638_game_task(char *, s16);
 extern s16 func_09AACCF8_game_task(char *, s16);
-extern u8 func_08830728(char *, s8, s16, s16);
+extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 extern void func_09AAC7A0_game_task(char *);
 
 void func_09AAC910_game_task(char *p)

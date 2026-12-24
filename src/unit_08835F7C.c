@@ -5,6 +5,7 @@
  * .rodata: the jump tables of the two switches (jtbl_08931018, 36 entries;
  * jtbl_089310A8, 6 entries).
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -78,10 +79,10 @@ typedef struct {
 } Rec;
 
 extern Rec *func_088DCEBC(s32, s32);
-extern s32 func_08838AB4(char *, u8, u8);
-extern s32 func_0882A864(char *, s32);
+extern s32 func_08838AB4(Unk089CBBEC *, u8, u8);
+extern s32 func_0882A864(Unk089CBBEC *, s32);
 extern void func_08890E08(char *, s8);
-extern void func_08825DA8(char *);
+extern void func_08825DA8(Unk089CBBEC *);
 extern void func_08890E38(char *, s8);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890DFC(char *, s16, s16);
@@ -90,8 +91,8 @@ extern char *func_09A7B7D0(s32, u16);
 extern void func_0889134C(char *, char *, ...);
 extern void func_08891474(char *, s16, s16, char *, ...);
 extern s32 func_08890E48(char *, char *);
-extern void func_08838B08(char *, s16, s16, s16, s16, u32, u8);
-extern void func_08838E0C(char *, s32, u16, s32, s32, s32);
+extern void func_08838B08(Unk089CBBEC *, s16, s16, s16, s16, u32, u8);
+extern void func_08838E0C(Unk089CBBEC *, s32, u16, s32, s32, s32);
 extern u8 func_09C19580(s32, u16);
 extern u8 func_09C1B868(s32);
 extern u8 func_09C1B888(s32);
@@ -115,7 +116,7 @@ extern s32 func_09C29688(s32);
     func_0889134C(D_08A631A8, D_0893B224, TXT(D_09B04DE0), TXT(id)); \
     s = TXT(id)
 
-void func_08835F7C(char *arg0, u32 arg1) {
+void func_08835F7C(Unk089CBBEC *arg0, u32 arg1) {
     s16 n;
     Rec *p;
     char *q;
@@ -130,27 +131,27 @@ void func_08835F7C(char *arg0, u32 arg1) {
     if ((p->b != 0x10 && (u8)func_08838AB4(arg0, p->a, p->b) == 1) ||
         p->a != 0 || (u8)func_0882A864(arg0, 0) == 0 ||
         (p->a == 0 && (p->b == 13 || p->b == 14))) {
-        arg0[0x535] = 0x28;
+        ((char *)arg0)[0x535] = 0x28;
         return;
     }
     switch (arg1) {
     case 0:
-        arg0[0x534] = 9;
+        ((char *)arg0)[0x534] = 9;
         break;
     case 1:
-        arg0[0x534] = 10;
+        ((char *)arg0)[0x534] = 10;
         break;
     case 2:
-        arg0[0x534] = 11;
+        ((char *)arg0)[0x534] = 11;
         break;
     case 3:
-        arg0[0x534] = 12;
+        ((char *)arg0)[0x534] = 12;
         break;
     case 4:
-        arg0[0x534] = 13;
+        ((char *)arg0)[0x534] = 13;
         break;
     case 5:
-        arg0[0x534] = 14;
+        ((char *)arg0)[0x534] = 14;
         break;
     }
     func_08890E08(D_08A631A8, (s8)arg1);
@@ -160,8 +161,8 @@ void func_08835F7C(char *arg0, u32 arg1) {
     w = 0x78;
     s = 0;
     if (p->ent != 0) {
-        if (--*(s8 *)(arg0 + 0x535) <= 0) {
-            arg0[0x535] = 0x28;
+        if (--arg0->unk535 <= 0) {
+            ((char *)arg0)[0x535] = 0x28;
         }
         func_08890DFC(D_08A631A8, 0x24, 0x12);
         q = p->ent;
@@ -229,12 +230,12 @@ void func_08835F7C(char *arg0, u32 arg1) {
                 }
             }
             func_08838B08(arg0, 0, 0x10, w, 0x10, 0x801D3905, 0);
-            func_08838E0C(arg0, 0x10, 0x10, 0x35, *(s8 *)(arg0 + 0x535), 0x14);
+            func_08838E0C(arg0, 0x10, 0x10, 0x35, arg0->unk535, 0x14);
             if (r->id == 0x55) {
                 n++;
                 t = n * 16 + 0x10;
                 func_08838B08(arg0, 0, t, w, 0x10, 0x801D3905, 0);
-                func_08838E0C(arg0, 0x10, t, 0x32, *(s8 *)(arg0 + 0x535), 0x14);
+                func_08838E0C(arg0, 0x10, t, 0x32, arg0->unk535, 0x14);
             }
             if ((u8)func_09A62E58(D_09B0FF88, r->c) == 1) {
                 n++;
@@ -242,7 +243,7 @@ void func_08835F7C(char *arg0, u32 arg1) {
                 func_0889134C(D_08A631A8, D_0893B224, TXT(D_09B04DE0), TXT(D_09B05278));
                 t = n * 16 + 0x10;
                 func_08838B08(arg0, 0, t, w, 0x10, 0x801D3905, 0);
-                func_08838E0C(arg0, 0x10, t, 0x34, *(s8 *)(arg0 + 0x535), 0x14);
+                func_08838E0C(arg0, 0x10, t, 0x34, arg0->unk535, 0x14);
             }
             return;
         case 2:
@@ -347,7 +348,7 @@ void func_08835F7C(char *arg0, u32 arg1) {
             func_08891474(D_08A631A8, 0x24, 0x12, D_0893B224, TXT(D_09B04DE0), TXT(D_09B05266));
             w2 = (func_08890E48(D_08A631A8, TXT(D_09B05266)) + 6) * 7 + 0x24;
             func_08838B08(arg0, 0, 0x10, w2, 0x10, 0x801D3905, 0);
-            func_08838E0C(arg0, 0x10, 0x10, 0x35, *(s8 *)(arg0 + 0x535), 0x14);
+            func_08838E0C(arg0, 0x10, 0x10, 0x35, arg0->unk535, 0x14);
             func_08891474(D_08A631A8, 8, 0x22, D_0893B22C, TXT(D_09B05268),
                           TXT(D_09B04E08[D_089CC438->unk4A0.unk69D98.unk7]), TXT(D_09B0526A));
             func_08838B08(arg0, 0, 0x20, w2, 0x10, 0x801D3905, 0);
@@ -384,8 +385,8 @@ void func_08835F7C(char *arg0, u32 arg1) {
             w = (func_08890E48(D_08A631A8, s) + 4) * 7 + 0x24;
         }
         func_08838B08(arg0, 0, 0x10, w, 0x10, 0x801D3905, 0);
-        func_08838E0C(arg0, 0x10, 0x10, 0x35, *(s8 *)(arg0 + 0x535), 0x14);
+        func_08838E0C(arg0, 0x10, 0x10, 0x35, arg0->unk535, 0x14);
     } else {
-        arg0[0x535] = 0x28;
+        ((char *)arg0)[0x535] = 0x28;
     }
 }

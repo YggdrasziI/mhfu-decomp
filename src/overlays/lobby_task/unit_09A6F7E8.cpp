@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A6F7E8_lobby_task.
  * Owns the pointer to member at 0x09B03620 ({0, -1, func_09A71338_lobby_task}).
  */
+#include "unk_ui.h"
 #include "unk_save.h"
 
 /* Leaves the network hall: waits for the loads and the network, then frees the buffers and the
@@ -36,7 +37,7 @@ struct C {
 typedef void (C::*PMF)();
 
 extern "C" {
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_089CC01C;
 extern V *D_089CC434;
 extern Unk089CC438 *D_089CC438;
@@ -52,7 +53,7 @@ extern char *D_09CFBC28;
 extern char *D_09B22D70_lobby_task;
 extern char *D_09B23690_lobby_task;
 
-extern void func_08828884(char *);
+extern void func_08828884(Unk089CBBEC *);
 extern void func_0884D754(char *, s16, s8, s32);
 extern u16 func_0884FB6C(Unk089CC438 *);
 extern void func_08852A60(Unk089CC438 *);

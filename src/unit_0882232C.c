@@ -8,6 +8,7 @@
  * `w = c = 3` makes the colour a sign-extended copy of the compare constant
  * register ($a0).
  */
+#include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -30,14 +31,14 @@ extern char D_089385EC;
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_088915B0(char *, s16, s16, s8, char *, ...);
 extern void func_08821890(char *, s32);
-extern void func_08821A10(char *, s32, s32);
+extern void func_08821A10(Unk089CBBEC *, s32, s32);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern int sprintf(char *, char *, ...);
 extern int strcpy(char *, char *);
 extern void func_08892148(char *, s16, s16, s32, char *, ...);
-extern void func_08821924(char *, s32);
+extern void func_08821924(Unk089CBBEC *, s32);
 
-void func_0882232C(char *arg0, u8 *arg1, s32 arg2, s32 arg3, u16 arg4, u16 y) {
+void func_0882232C(Unk089CBBEC *arg0, u8 *arg1, s32 arg2, s32 arg3, u16 arg4, u16 y) {
     char text[8];
     char name[8];
     s32 n;
@@ -50,7 +51,7 @@ void func_0882232C(char *arg0, u8 *arg1, s32 arg2, s32 arg3, u16 arg4, u16 y) {
 
     func_088915B0(D_08A631A8, x, y, 5, &D_08938478, func_0885151C(D_089CC438, D_089AC97E));
     n = 3;
-    func_08821890(arg0, arg2);
+    func_08821890((char *)arg0, arg2);
     func_08821A10(arg0, arg2, arg3);
     if (arg1[0xB] == 4) {
         n++;

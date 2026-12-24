@@ -6,6 +6,7 @@
  * Placeholder structs whose layout differs between functions carry the address of
  * the first function that uses them.
  */
+#include "unk_ui.h"
 #include "unk_nodes.h"
 #pragma exceptions off
 
@@ -3374,13 +3375,13 @@ struct Obj_09D24B10 {
     Sub_09D24B10 sub;                 /* 0x790 */
 };
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char D_09D3A758_em54[];
 extern void func_09AD8880(char *p, s32 id, char *tbl);
 extern void func_09ACFC00(char *p, Vec *out);
 extern s32 func_09C40040(u16 idx, Vec *pos);
 extern void func_09ACFE38(char *p);
-extern void func_08844390(char *a, char *p);
+extern void func_08844390(Unk089CBBEC *a, char *p);
 void func_09D24B10_em54(Obj_09D24B10 *o) {
     Sub_09D24B10 *s;
 

@@ -4,7 +4,7 @@
  * Returns 1 when one of the five slots of the five selected records has
  * byte value 1 (arg0 is unused).
  */
-
+#include "unk_ui.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -28,7 +28,7 @@ typedef struct Arg {
 extern s32 D_0893AEB8[];
 extern char *D_08978474[];
 
-s32 func_0882774C(char *arg0, Arg *arg1) {
+s32 func_0882774C(Unk089CBBEC *arg0, Arg *arg1) {
     s32 i;
     s32 j;
     u8 *p;

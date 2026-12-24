@@ -1,6 +1,8 @@
 /* unit_09D1E8E0: module em01 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1E8E0_em01.
  */
+#include "unk_ui.h"
+
 /* func_09D1E8E0_em01 (em01.ovl, ULES01213): byte state machine at +0x1D5
  * (states 0 to 4); C++ for the virtual call at vtable +0x88. */
 #pragma exceptions off
@@ -37,7 +39,7 @@ extern "C" {
 extern char D_09CDEF40[];
 extern UnkRec1D0_A D_09BB89B0[];
 extern char D_09D355A0_em01[];
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 
 void func_09AC5228(UnkObj_A *p, s32 idx, s32 a2, s32 a3);
 void func_08865E40(UnkObj_A *p);
@@ -48,7 +50,7 @@ void func_09AC8CF8(UnkObj_A *p, char *q);
 void func_09ACFC00(UnkObj_A *p, Vec *out);
 s32 func_09C40040(u16 idx, Vec *pos);
 void func_09ACFE38(UnkObj_A *p);
-void func_08844390(char *a, UnkObj_A *p);
+void func_08844390(Unk089CBBEC *a, UnkObj_A *p);
 void func_09AB9070(UnkObj_A *p, Vec *v);
 
 }

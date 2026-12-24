@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_objects.h"
 
 /* func_08844578 */
@@ -12,9 +13,9 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern u8 D_0893914C[];
-extern s32 func_088446CC(s32, u16);
+extern s32 func_088446CC(Unk089CBBEC *, u16);
 
-u8 func_08844578(char *arg0, UnkObj_A *arg1) {
+u8 func_08844578(Unk089CBBEC *arg0, UnkObj_A *arg1) {
     u8 m;
     u8 r;
 
@@ -24,8 +25,8 @@ u8 func_08844578(char *arg0, UnkObj_A *arg1) {
     if ((s32)((arg1->unk4 & 1) != 0) == 0) {
         return 0;
     }
-    m = *(u8 *)(arg0 + 0x578);
-    if (m != (u8)func_088446CC((s32)arg0, arg1->unk29A)) {
+    m = arg0->unk578;
+    if (m != (u8)func_088446CC(arg0, arg1->unk29A)) {
         return 0;
     }
     m = D_0893914C[arg1->unk1E8];
@@ -35,7 +36,7 @@ u8 func_08844578(char *arg0, UnkObj_A *arg1) {
         }
         return 0;
     }
-    r = *(u8 *)(arg0 + 0x5E7);
+    r = arg0->unk5E7;
     if (arg1->unk3D0 != 0) {
         r |= 1;
     }

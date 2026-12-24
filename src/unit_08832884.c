@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -16,7 +17,7 @@ extern u16 D_089AD048[];
 extern int sprintf(char *, char *, ...);
 extern char *func_0885151C(Unk089CC438 *, u16);
 
-void func_08832884(s32 arg0, s32 arg1, char *arg2) {
+void func_08832884(Unk089CBBEC *arg0, s32 arg1, char *arg2) {
     char buf[8];
     u16 idx;
     u32 flags;

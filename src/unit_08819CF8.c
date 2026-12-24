@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* func_08819CF8: a framed label (optional box) at the position of entry
@@ -24,13 +25,13 @@ extern u16 D_08938562[];
 extern const u16 D_08938564[];
 extern char D_08938478[];
 
-extern void func_0882DCA8(char *, u16, u16, s32, s32, s32);
-extern void func_0882A9DC(char *, u16, u16, s32);
+extern void func_0882DCA8(Unk089CBBEC *, u16, u16, s32, s32, s32);
+extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_08890DE8(char *, s8, u8);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_088915B0(char *, s16, s16, s8, char *, ...);
 
-void func_08819CF8(char *a0, u8 idx)
+void func_08819CF8(Unk089CBBEC *a0, u8 idx)
 {
     if (D_08938564[idx * 3] & 1) {
         func_0882DCA8(a0, D_08938560[idx * 3] - 12, D_08938562[idx * 3] - 8, 0x50, 0x20, 0xFF);

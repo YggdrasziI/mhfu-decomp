@@ -1,6 +1,7 @@
 /* unit_09C1E210: 0x09C1E210-0x09C1E2C0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1E210_game_sub.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* func_09C1E210_game_sub: when func_09C1B600_game_sub counts at least 5
@@ -13,11 +14,11 @@ typedef int s32;
 typedef unsigned char u8;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern s32 func_09C1B600_game_sub(char *a0);
 extern u8 func_08855278(Unk089CC438 *, s32);
 extern void func_088551F0(Unk089CC438 *, s32);
-extern u8 func_08830728(char *, s8, s16, s16);
+extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 
 void func_09C1E210_game_sub(char *a0)
 {

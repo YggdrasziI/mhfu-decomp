@@ -1,6 +1,7 @@
 /* unit_09AA2DE0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA2DE0_lobby_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -83,14 +84,14 @@ typedef struct Forge {
     u8 unk9E1A;
 } Forge;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
 extern s32 D_09B22D70_lobby_task;
 extern char *D_09B23690_lobby_task;
 
-extern s32 func_0881C2E4(char *, u8 *, u16, u8);
-extern s32 func_0881C45C(char *, u8 *, u16, u8);
+extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, u16, u8);
+extern s32 func_0881C45C(Unk089CBBEC *, u8 *, u16, u8);
 extern u16 func_0884FB6C(Unk089CC438 *);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_09A7BA50_lobby_task(s32, s32);

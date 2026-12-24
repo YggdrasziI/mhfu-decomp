@@ -12,6 +12,7 @@
  *   label group.
  * - k > 0x14 (not k >= 0x15) for the slti at test.
  */
+#include "unk_ui.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -38,14 +39,14 @@ extern u8 D_0893AA5D[];
 extern u8 D_0893AA5E[];
 extern s32 D_08A62C54;
 
-extern void func_08832B98(char *, s32);
-extern s32 func_088303B8(char *, s32, s32);
-extern void func_0882C11C(char *, u16, u16, s16, s16, s32, s32, u8, s32, s32);
+extern void func_08832B98(Unk089CBBEC *, s32);
+extern s32 func_088303B8(Unk089CBBEC *, s32, s32);
+extern void func_0882C11C(Unk089CBBEC *, u16, u16, s16, s16, s32, s32, u8, s32, s32);
 extern u8 func_0885CD18(s32, u8, u16);
 extern s32 func_088D7D6C(char *);
-extern void func_0882BE60(char *, u16, u16, u16, u16, s32, s32, s32, s32);
+extern void func_0882BE60(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, s32, s32);
 
-void func_0882E2C0(char *p, u16 id, u16 x, u16 y, u16 k, u16 h, u8 mode, s32 layer) {
+void func_0882E2C0(Unk089CBBEC *p, u16 id, u16 x, u16 y, u16 k, u16 h, u8 mode, s32 layer) {
     Entry *e;
     s32 v;
     u8 r;
@@ -66,8 +67,8 @@ void func_0882E2C0(char *p, u16 id, u16 x, u16 y, u16 k, u16 h, u8 mode, s32 lay
         if (e->flags & 1) {
             func_0882C11C(p, x, y, (s16)k, (s16)h, 0xFF, 0xFF, 0xFF, layer, k < 0x15 ? 0xEE : 0x84);
         } else if (k > 0x14) {
-            char *q = *(char **)(p + 0x530);
-            r = func_0885CD18(D_08A62C54, *(u8 *)(q + 0x4E9), *(u16 *)(q + 0x4EA));
+            UnkObj_A *q = p->unk530;
+            r = func_0885CD18(D_08A62C54, q->unk4E9, q->unk4EA);
             flag = 0;
             switch (r) {
             case 1:
@@ -87,7 +88,7 @@ void func_0882E2C0(char *p, u16 id, u16 x, u16 y, u16 k, u16 h, u8 mode, s32 lay
             if (e->mask & b) {
                 flag = 1;
             } else if (e->mask & a) {
-                m = func_088D7D6C(*(char **)(p + 0x530));
+                m = func_088D7D6C(((char *)p->unk530));
                 if (!((1 << e->bit) & m)) {
                     flag = 1;
                 }

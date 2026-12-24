@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09ACFC00_game_task.
  */
+#include "unk_ui.h"
 #include "unk_objects.h"
 
 /* func_09ACFC00_game_task (game_task.ovl, ULES01213) */
@@ -18,11 +19,11 @@ typedef struct {
     char pad18[0x8];
 } Area;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern Area D_09CDEF40[];
 extern f32 D_09BCC5A8_game_task[];
 
-extern s32 func_088290A4(char *, f32 *, f32 *, u16);
+extern s32 func_088290A4(Unk089CBBEC *, f32 *, f32 *, u16);
 
 void func_09ACFC00_game_task(UnkObj_A *self, f32 *out) {
     Area *e;

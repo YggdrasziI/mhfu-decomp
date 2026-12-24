@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A6D7E0_lobby_task.
  * Owns 0x09B033E0-0x09B0341C (.data): four pointers to member, 16 bytes apart.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* Scene step (state at +0x1C): sets the players, the camera and the music of the
@@ -42,7 +43,7 @@ struct Mgr {
 extern "C" {
 
 extern char *D_089CBBE4;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_089CC01C;
 extern Mgr *D_089CC434;
 extern Unk089CC438 *D_089CC438;
@@ -57,8 +58,8 @@ extern char *D_09CFBBF0;
 extern char *D_09B22D70_lobby_task;
 extern char *D_09B23A98_lobby_task;
 extern void func_08812B1C(char *);
-extern void func_08816BE4(char *);
-extern void func_08834548(char *);
+extern void func_08816BE4(Unk089CBBEC *);
+extern void func_08834548(Unk089CBBEC *);
 extern void func_0884D790(char *, s16, s32);
 extern void func_0888078C(char *, u16);
 extern s32 func_088812B4(char *, s32, s32, s32, s32);

@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_ui.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -17,7 +17,7 @@ extern s32 func_08890F70(char *, char *);
 extern void func_088920A8(char *, s16, s16, char *, ...);
 extern s32 func_08816930(s32, s32);
 
-void func_08827918(char *arg0, s32 x, s32 y, char *str, s32 scale, s32 step) {
+void func_08827918(Unk089CBBEC *arg0, s32 x, s32 y, char *str, s32 scale, s32 step) {
     char buf[0x80];
     char *nl;
     s32 max;

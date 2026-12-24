@@ -1,3 +1,4 @@
+#include "unk_ui.h"
 #pragma optimize_for_size off
 
 /* unit_09A902E8: module lobby_task (ULES01213)
@@ -47,13 +48,13 @@ extern u16 D_09B04E1E_lobby_task;
 extern u16 D_09B05150_lobby_task[];
 extern u16 D_09B05152_lobby_task;
 extern u16 D_09B05228_lobby_task[];
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
 extern char *D_09B22D70_lobby_task;
 
-extern u32 func_0882E7B4(char *);
-extern void func_0882BE60(char *, u16, u16, u16, u16, s32, s32, s32, s32);
-extern void func_0882B94C(char *, u16, u16, u8, u8, u8, u8, s32);
+extern u32 func_0882E7B4(Unk089CBBEC *);
+extern void func_0882BE60(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, s32, s32);
+extern void func_0882B94C(Unk089CBBEC *, u16, u16, u8, u8, u8, u8, s32);
 extern int sprintf(char *, char *, ...);
 extern void func_08890DE8(char *, s8, u8);
 extern char *func_09A7B790_lobby_task(char *, u16);

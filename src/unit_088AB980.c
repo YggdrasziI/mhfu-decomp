@@ -11,6 +11,7 @@
  * typed `G *` local for D_089CC438 and a `u8` bit number used as
  * `bits[b / 32]` and `1 << (b % 32)`.
  */
+#include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -38,7 +39,7 @@ typedef struct {
 } Slots;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A62C7C;
 extern s32 D_09A4F0C4;
 
@@ -46,7 +47,7 @@ extern void func_088AB500(u8 *, u8 *, char *);
 extern void func_088AB6D0(s32, s32, void *);
 extern char *func_088DCEBC(s32, s32);
 extern s32 func_088D72A4(UnkObj_A *, u16, s16, u8);
-extern void func_0884853C(char *, s32, s32);
+extern void func_0884853C(Unk089CBBEC *, s32, s32);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern u8 func_08865CB8(UnkObj_A *, s32, s32);
 extern s32 func_08872E2C(char *, s32);

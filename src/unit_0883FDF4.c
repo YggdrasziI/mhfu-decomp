@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 
 /* func_0883FDF4: 0x0883FDF4-0x08840338 (ULES01213)
  *
@@ -65,11 +66,11 @@ extern s16 D_0893B56A;
 
 extern s32 func_08814048(s32, s32);
 extern s8 func_08814080(s32, u8 *, u8 *, f32 *);
-extern void func_0882A9DC(char *, u16, u16, s32);
-extern void func_0882C7B4(char *, u16, u16, s16, s16, s32, u8, u8, u8, s32, s32);
-extern void func_0882B624(char *, u16, u16, u8, u8, u8, s32, s32);
-extern void func_0882C11C(char *, s32, u16, s16, s16, s32, s32, u8, u8, s32);
-extern void func_0882AF70(char *, s32, u16, u16, u16, s32);
+extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
+extern void func_0882C7B4(Unk089CBBEC *, u16, u16, s16, s16, s32, u8, u8, u8, s32, s32);
+extern void func_0882B624(Unk089CBBEC *, u16, u16, u8, u8, u8, s32, s32);
+extern void func_0882C11C(Unk089CBBEC *, s32, u16, s16, s16, s32, s32, u8, u8, s32);
+extern void func_0882AF70(Unk089CBBEC *, s32, u16, u16, u16, s32);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 
 static inline float sin_vfpu(float x) {
@@ -86,7 +87,7 @@ static inline float sin_vfpu(float x) {
     return r;
 }
 
-void func_0883FDF4(char *arg0) {
+void func_0883FDF4(Unk089CBBEC *arg0) {
     u8 b3f;
     u8 b3e;
     f32 f38;
@@ -96,11 +97,11 @@ void func_0883FDF4(char *arg0) {
     u8 a;
     s16 k;
 
-    if ((u8)func_08814048(D_089CBBE4, *(s32 *)(arg0 + 0x530)) == 0) {
-        *(s8 *)(arg0 + 0x57B) = -1;
+    if ((u8)func_08814048(D_089CBBE4, *(s32 *)&arg0->unk530) == 0) {
+        arg0->unk57B = -1;
         return;
     }
-    *(s8 *)(arg0 + 0x57B) = func_08814080(D_089CBBE4, &b3f, &b3e, &f38);
+    arg0->unk57B = func_08814080(D_089CBBE4, &b3f, &b3e, &f38);
     if (b3e) {
         func_0882A9DC(arg0, D_0893B51C, D_0893B51E, 7);
         func_0882C7B4(arg0, D_0893B520, D_0893B51E, 12, 12, 255, 255, 255, 255, 7, 1);
@@ -115,16 +116,16 @@ void func_0883FDF4(char *arg0) {
         }
     }
     if (b3f) {
-        st = *(s8 *)(arg0 + 0x579);
+        st = arg0->unk579;
         if (st < 4) {
             if (st == 0) {
                 a = (u8)((s8)(s32)(94.0f * sin_vfpu(9.58738e-5f *
-                        (f32)(u16)((*(u8 *)(arg0 + 0x57A) & 0x1F) << 11))) + 0xA0);
+                        (f32)(u16)((arg0->unk57A & 0x1F) << 11))) + 0xA0);
                 func_0882C11C(arg0, D_0893B54C, D_0893B54E, D_0893B550, D_0893B552, 255, 255, 255, a, 0x2D);
                 func_0882C11C(arg0, D_0893B554, D_0893B556, D_0893B558, D_0893B55A, 255, 255, 255, a, 0x2D);
                 func_0882C11C(arg0, D_0893B55C, D_0893B55E, D_0893B560, D_0893B562, 255, 255, 255, a, 0x2D);
                 func_0882C11C(arg0, D_0893B564, D_0893B566, D_0893B568, D_0893B56A, 255, 255, 255, a, 0x2D);
-                *(u8 *)(arg0 + 0x57A) += 1;
+                arg0->unk57A += 1;
             } else {
                 {
                     s32 j;
@@ -146,9 +147,9 @@ void func_0883FDF4(char *arg0) {
                         j++;
                     } while (j < 4);
                 }
-                *(u8 *)(arg0 + 0x57A) = 0;
+                arg0->unk57A = 0;
             }
-            if (*(s32 *)(arg0 + 0x528) & 1) {
+            if (arg0->unk528 & 1) {
                 func_08883988(D_08A62D8C, 0, 0x20, 0, 0, 0, 0, 0, 0);
             }
         }

@@ -2,19 +2,20 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_ui.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
 typedef int s32;
 
-extern s32 D_089CBBEC;
-extern void func_08859C40(s32, s32);
+extern Unk089CBBEC *D_089CBBEC;
+extern void func_08859C40(void *, char *);
 
-void func_0885A8F0(char *arg0) {
-    *(s8 *)arg0 = 0;
-    *(s8 *)(arg0 + 3) = 0;
-    *(s8 *)(arg0 + 2) = 0;
-    if (*(u8 *)(arg0 + 1) == 6) {
-        func_08859C40(D_089CBBEC + 0x500, *(s32 *)(arg0 + 0x20));
+void func_0885A8F0(Unk089CBBEC_E28 *arg0) {
+    arg0->unk0 = 0;
+    arg0->unk3 = 0;
+    arg0->unk2 = 0;
+    if (arg0->unk1 == 6) {
+        func_08859C40(&D_089CBBEC->unk500, arg0->unk20);
     }
 }

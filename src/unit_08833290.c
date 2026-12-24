@@ -17,6 +17,7 @@
  * The order of the loads before the first func_0882DCB0 call comes from the types:
  * `u16 a[6][2]` passed to the u16 parameters of the callee, without a cast.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -57,10 +58,10 @@ extern char D_08938478[];
 extern char D_08938548[];
 extern char D_08938850[];
 
-extern void func_0882A9DC(char *, u16, u16, s32);
-extern void func_0882AF70(char *, s32, s32, s32, s32, s32);
-extern void func_0882BE60(char *, u16, u16, u16, u16, s32, s32, s32, s32);
-extern void func_0882DCB0(char *, u16, s32, u16, u16, u8, s32);
+extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
+extern void func_0882AF70(Unk089CBBEC *, s32, s32, s32, s32, s32);
+extern void func_0882BE60(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, s32, s32);
+extern void func_0882DCB0(Unk089CBBEC *, u16, s32, u16, u16, u8, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern s32 func_08857E6C(Unk089CC438 *, char *);
 extern s32 func_08858008(Unk089CC438 *, char *);
@@ -77,7 +78,7 @@ static inline s32 bit_of(u32 m) {
     return D_09CD0258[(u8) (m / 6)][(u8) (m % 6)];
 }
 
-void func_08833290(char *arg0, u16 arg1, s32 arg2, char *e, s32 arg4) {
+void func_08833290(Unk089CBBEC *arg0, u16 arg1, s32 arg2, char *e, s32 arg4) {
     u16 a[6][2] = { { 0xE0, 0xBE }, { 8, 8 }, { 0x20, 0xD }, { 8, 0x28 }, { 0xE0, 0x4D }, { 8, 0xC8 } };
     s16 b[16] = { 2, 0, 1, 3, 4, 3, 3, 1, 1, 1, 3, 1, 3, 0, 4, 5 };
     s16 c[7] = { 6, 6, 6, 6, 6, 7, 6 };

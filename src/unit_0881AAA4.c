@@ -13,6 +13,7 @@
  * fourth and s32 fifth (s32, u8 in unit_08838640): each is the only type
  * that orders or masks the arguments as the original.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -60,31 +61,31 @@ extern u16 D_0893B03A;
 extern s32 D_0893B03C;
 extern s32 D_0893ABBC[];
 
-extern u8 func_08826F80(char *, int);
+extern u8 func_08826F80(Unk089CBBEC *, int);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
 extern void func_0882FA24(Box *, char *, char *, s16, s16);
-extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
-extern void func_0882FB38(char *, Box *, u16, u16, s32, s32);
-extern void func_0882FC50(char *, char *, char *, s32);
+extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
+extern void func_0882FB38(Unk089CBBEC *, Box *, u16, u16, s32, s32);
+extern void func_0882FC50(Unk089CBBEC *, char *, char *, s32);
 extern void func_08890E38(char *, s8);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08891474(char *, s16, s16, char *, ...);
 extern void func_08890DFC(char *, s16, s16);
-extern void func_0881B384(char *, s16, s16, char *);
-extern void func_08832884(char *, s32, char *);
+extern void func_0881B384(Unk089CBBEC *, s16, s16, char *);
+extern void func_08832884(Unk089CBBEC *, s32, char *);
 extern void func_0889134C(char *, char *, ...);
 extern void func_088912BC(char *, s16, s16, char *);
 extern void func_08852E38(Unk089CC438 *, u8 *, u32 *, u32 *);
 extern u8 func_0885CD18(char *, u8, u16);
 extern s32 func_088DADD8(char *);
-extern void func_0881B7F0(char *, char *, char *, s32, s16, s16);
-extern void func_0881B408(char *, char *, s32);
-extern void func_0881B5C4(char *, char *, s32, s16);
-extern s32 func_0882774C(char *, char *);
-extern void func_0881B9A0(char *, s16, s16, u8, s32, s32, u8);
+extern void func_0881B7F0(Unk089CBBEC *, char *, char *, s32, s16, s16);
+extern void func_0881B408(Unk089CBBEC *, char *, s32);
+extern void func_0881B5C4(Unk089CBBEC *, char *, s32, s16);
+extern s32 func_0882774C(Unk089CBBEC *, char *);
+extern void func_0881B9A0(Unk089CBBEC *, s16, s16, u8, s32, s32, u8);
 
-void func_0881AAA4(char *arg0, char *arg1, u8 arg2) {
+void func_0881AAA4(Unk089CBBEC *arg0, char *arg1, u8 arg2) {
     u8 lvl;
     Box box;
     u32 a; /* filled by func_08852E38 */
@@ -146,7 +147,7 @@ void func_0881AAA4(char *arg0, char *arg1, u8 arg2) {
         func_0881B384(arg0, x, box.y + box.h, arg1 + 0x4E8);
         func_08890DFC(D_08A631A8, x, box.y + box.h * 6);
         if ((s32)((*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 1) {
-            func_08832884(arg0, *(s8 *)(arg0 + 0x536), text);
+            func_08832884(arg0, arg0->unk536, text);
             func_0889134C(D_08A631A8, &D_08938478, text);
         } else {
             func_0889134C(D_08A631A8, &D_08938478, func_0885151C(D_089CC438, D_089AD048));

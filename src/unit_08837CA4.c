@@ -1,4 +1,5 @@
 /* unit_08837CA4: 0x08837CA4-0x08837D54 (ULES01213) */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -24,7 +25,7 @@ extern char *D_08A62C54;
 
 extern char *func_0885CA50(char *, char *);
 
-s32 func_08837CA4(char *arg0, char *arg1) {
+s32 func_08837CA4(Unk089CBBEC *arg0, char *arg1) {
     State *s;
     char *r;
     u8 m;

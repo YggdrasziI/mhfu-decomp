@@ -1,6 +1,7 @@
 /* unit_09A66C38: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A66C38_arcade_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* Menu state (step at +0x8C, next step at +0x8D); the next
@@ -45,7 +46,7 @@ extern s32 D_08A62C6C;
 extern char *D_09A0B544;
 extern char *D_09CFBC28;
 extern u16 D_089B7EE8;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern VObj *D_089CC434;
 extern char *D_08A631A8;
 extern s32 D_08A62C74;
@@ -70,17 +71,17 @@ extern void func_09A6D600_arcade_task(char *);
 extern s32 func_09A6D818_arcade_task(char *);
 extern char *func_09A6E348_arcade_task(char *, u16);
 extern int sprintf(char *, char *, ...);
-extern void func_088188B4(char *);
-extern void func_088197A0(char *, s32, s32, s32, s32);
-extern void func_0881AAA4(char *, char *, u8);
-extern void func_0881C098(char *, u8 *, u16, u8);
-extern s32 func_0881C2E4(char *, u8 *, u16, u8);
-extern s32 func_0881EC2C(char *, u16);
-extern void func_08825DA8(char *);
-extern u8 func_08826F80(char *, s32);
-extern void func_08826FCC(char *, char *, s32);
-extern void func_088277DC(char *, char *);
-extern void func_0882F9A8(char *, char *, char *, s32, s32, s32);
+extern void func_088188B4(Unk089CBBEC *);
+extern void func_088197A0(Unk089CBBEC *, s32, s32, s32, s32);
+extern void func_0881AAA4(Unk089CBBEC *, char *, u8);
+extern void func_0881C098(Unk089CBBEC *, u8 *, u16, u8);
+extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, u16, u8);
+extern s32 func_0881EC2C(Unk089CBBEC *, u16);
+extern void func_08825DA8(Unk089CBBEC *);
+extern u8 func_08826F80(Unk089CBBEC *, s32);
+extern void func_08826FCC(Unk089CBBEC *, char *, s32);
+extern void func_088277DC(Unk089CBBEC *, char *);
+extern void func_0882F9A8(Unk089CBBEC *, char *, char *, s32, s32, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_08890E08(char *, s8);
 extern void func_088B871C(VObj *);
@@ -102,13 +103,13 @@ typedef struct { u16 id; u16 num; } Item;
 #define SE(n) func_08883988(D_08A62D8C, 0, n, 0, 0, 0, 0, 0, 0)
 #define SE3(n) func_08883988(D_08A62D8C, 3, n, 0, 0, 0, 0, 0, 0)
 #define SLOT(p) (*(s8 *)((p) + 0x9A))
-#define UI_PAGE (*(u8 *)(D_089CBBEC + 0x57C))
-#define UI_TAB (*(u8 *)(D_089CBBEC + 0x57D))
-#define UI_57F (*(u8 *)(D_089CBBEC + 0x57F))
-#define UI_582 (*(u8 *)(D_089CBBEC + 0x582))
-#define UI_CUR (*(u8 *)(D_089CBBEC + 0x586))
-#define UI_MSG (*(s16 *)(D_089CBBEC + 0x5FC))
-#define UI_KIND (*(u8 *)(D_089CBBEC + 0x5FE))
+#define UI_PAGE (D_089CBBEC->unk57C)
+#define UI_TAB (D_089CBBEC->unk57D)
+#define UI_57F (D_089CBBEC->unk57F)
+#define UI_582 (D_089CBBEC->unk582)
+#define UI_CUR (D_089CBBEC->unk586)
+#define UI_MSG (*(s16 *)&D_089CBBEC->unk5FC)
+#define UI_KIND (D_089CBBEC->unk5FE)
 
 static inline bool busy(void) {
     s32 s = *(s32 *)(D_089CC01C + 0x1C);
@@ -121,7 +122,7 @@ static inline bool busy(void) {
 
 extern "C" void func_09A66C38_arcade_task(char *arg0) {
     char buf[0x20];
-    char *ui;
+    Unk089CBBEC *ui;
     char *ent;
 
     if (func_09A6D818_arcade_task(arg0) != 0) {
@@ -139,7 +140,7 @@ extern "C" void func_09A66C38_arcade_task(char *arg0) {
     case 1:
         switch (UI_PAGE) {
         case 0:
-            if (func_0881C2E4(D_089CBBEC, (u8 *)(D_089CBBEC + 0x57D), D_08A62C6C, 3) != 0) {
+            if (func_0881C2E4(D_089CBBEC, &D_089CBBEC->unk57D, D_08A62C6C, 3) != 0) {
                 if (UI_TAB == 0) {
                     UI_MSG = 0;
                 } else if (UI_TAB == 1) {
@@ -151,8 +152,8 @@ extern "C" void func_09A66C38_arcade_task(char *arg0) {
                 u8 saved = D_089CC438->unk28;
 
                 D_089CC438->unk28 = *(u16 *)(func_088DCEBC(D_09A4F0C4, SLOT(arg0)) + 0x1E6);
-                *(char **)(D_089CBBEC + 0x530) = func_088DCEBC(D_09A4F0C4, SLOT(arg0));
-                func_088277DC(D_089CBBEC, *(char **)(D_089CBBEC + 0x530));
+                D_089CBBEC->unk530 = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, SLOT(arg0));
+                func_088277DC(D_089CBBEC, ((char *)D_089CBBEC->unk530));
                 switch (UI_TAB) {
                 case 0:
                     UI_CUR = 0;
@@ -182,7 +183,7 @@ extern "C" void func_09A66C38_arcade_task(char *arg0) {
         case 1:
             switch (UI_TAB) {
             case 0:
-                func_0881C098(D_089CBBEC, (u8 *)(D_089CBBEC + 0x586), D_08A62C74, 0x18);
+                func_0881C098(D_089CBBEC, &D_089CBBEC->unk586, D_08A62C74, 0x18);
                 UI_KIND = 1;
                 UI_MSG = D_089CC438->unk4A0.unk3F28[UI_CUR].unk0 + 0x18;
                 break;
@@ -279,7 +280,7 @@ extern "C" void func_09A66C38_arcade_task(char *arg0) {
     func_09A6B790_arcade_task(arg0, 1);
     func_09A6CEB0_arcade_task(arg0, func_09A6E348_arcade_task(arg0, D_089B811C));
     ui = D_089CBBEC;
-    *(u8 *)(ui + 0x534) = 0xB;
+    ui->unk534 = 0xB;
     func_08890E08(D_08A631A8, 2);
     func_08825DA8(ui);
     switch (UI_PAGE) {

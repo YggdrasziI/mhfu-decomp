@@ -7,6 +7,7 @@
  * and the switch jump table (jtbl_08931188, 0x18 bytes) belong to this unit.
  * func_0884706C is defined `(void)` but is called with arg0 in a0.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -45,29 +46,29 @@ extern s8 D_089CBFF8;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 
-extern void func_08832B98(char *, s32);
-extern void func_0882DCA0(char *, s32, u16, u16, u16, s32);
-extern s16 func_0884706C(char *);
-extern u8 func_0882693C(char *, s32);
+extern void func_08832B98(Unk089CBBEC *, s32);
+extern void func_0882DCA0(Unk089CBBEC *, s32, u16, u16, u16, s32);
+extern s16 func_0884706C(Unk089CBBEC *);
+extern u8 func_0882693C(Unk089CBBEC *, s32);
 extern u16 func_088D81FC(char *, u16, u8);
-extern void func_0882C3D0(char *, u16, u16, u16, u16, u8, u8, u8, s32, s32);
+extern void func_0882C3D0(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8, s32, s32);
 extern Slot *func_08856884(Unk089CC438 *, s32);
-extern void func_0882E0D0(char *, u16, u16, u16, u16, u16, s8);
-extern void func_0882A9DC(char *, u16, u16, s32);
-extern void func_0882C7B4(char *, u16, u16, s16, s16, s32, u8, u8, u8, s32, s32);
-extern void func_0884711C(char *, u16, u16, u16, u16);
+extern void func_0882E0D0(Unk089CBBEC *, u16, u16, u16, u16, u16, s8);
+extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
+extern void func_0882C7B4(Unk089CBBEC *, u16, u16, s16, s16, s32, u8, u8, u8, s32, s32);
+extern void func_0884711C(Unk089CBBEC *, u16, u16, u16, u16);
 extern u16 func_088D7AD8(char *, u16, u8);
 extern void func_08890DE8(char *, s8, u8);
-extern s32 func_088474DC(char *, u8, s16);
-extern void func_088471D8(char *, u16, u16, u16, u16, u8);
+extern s32 func_088474DC(Unk089CBBEC *, u8, s16);
+extern void func_088471D8(Unk089CBBEC *, u16, u16, u16, u16, u8);
 
-void func_08845EA8(char *arg0) {
+void func_08845EA8(Unk089CBBEC *arg0) {
     char *p;
     s32 cond;
     u8 flag;
     s16 y;
 
-    p = *(char **)(arg0 + 0x530);
+    p = ((char *)arg0->unk530);
     cond = *(u8 *)(p + 0x5F3) != 1;
     func_08832B98(arg0, 1);
     flag = cond;
@@ -76,7 +77,7 @@ void func_08845EA8(char *arg0) {
     } else {
         func_0882DCA0(arg0, D_0893B684, D_0893B686, D_0893B688, D_0893B68A, 0xFF);
     }
-    if (*(s8 *)(arg0 + 0x598) != 0) {
+    if (arg0->unk598 != 0) {
         s32 n;
         u16 t[9] = {0x144, 0x14E, 0x16A, 0x186, 0x1A2, 0x1BC, 0xC, 0xC, 0};
         Box *box;
@@ -89,7 +90,7 @@ void func_08845EA8(char *arg0) {
 
         n = func_0884706C(arg0);
         f = e = d = c = b = a = 0xFF;
-        if (*(s8 *)(arg0 + 0x599) < 0) {
+        if (arg0->unk599 < 0) {
             if (func_0882693C(arg0, *(u16 *)(p + 0x648)) == 0) {
                 n++;
             } else {
@@ -251,7 +252,7 @@ void func_08845EA8(char *arg0) {
         u16 id;
 
         s = func_08856884(D_089CC438, 0);
-        if (*(s8 *)(arg0 + 0x59A) != 0) {
+        if (arg0->unk59A != 0) {
             if (D_089CBFF8 == 0) {
                 s32 half;
                 D_089CBFF0[0] = D_0893B6C6;
@@ -261,7 +262,7 @@ void func_08845EA8(char *arg0) {
                 D_089CBFF4[1] = D_0893B6CE + half;
                 D_089CBFF8 = 1;
             }
-            if (*(s8 *)(arg0 + 0x59B) < 0) {
+            if (arg0->unk59B < 0) {
                 r0 = func_088D7AD8(p, *(u8 *)(p + 0x686), 1);
                 r3 = r2 = r1 = 0xFF;
                 if (r0 != 0xFF) {
@@ -351,6 +352,6 @@ void func_08845EA8(char *arg0) {
             func_088471D8(arg0, D_0893B6C4, D_0893B6CC, D_0893B6C8, D_0893B6CA, r2);
             func_088471D8(arg0, D_0893B6C4, D_0893B6CE, D_0893B6C8, D_0893B6CA, r0);
         }
-        *(s32 *)(arg0 + 0x528) |= 2;
+        arg0->unk528 |= 2;
     }
 }

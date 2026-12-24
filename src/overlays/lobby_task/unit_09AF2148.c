@@ -1,6 +1,7 @@
 /* unit_09AF2148: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AF2148_lobby_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* Draws the detail window of the selected entry. */
@@ -26,12 +27,12 @@ typedef struct Menu {
     Ent ent[5];
 } Menu;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 
 extern u8 func_0884FB38(Unk089CC438 *, s32);
-extern void func_08833290(char *, u16, u16, char *, s32);
-extern void func_0883D6D0(char *, u16, u16, char *);
+extern void func_08833290(Unk089CBBEC *, u16, u16, char *, s32);
+extern void func_0883D6D0(Unk089CBBEC *, u16, u16, char *);
 
 void func_09AF2148_lobby_task(Menu *arg0) {
     u16 p[2] = {0xF8, 0x18};

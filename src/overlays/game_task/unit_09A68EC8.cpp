@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A68EC8_game_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* func_09A68EC8_game_task: per-frame update of an object: counts down its
@@ -149,7 +150,7 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
 extern char *D_08A62D90;
@@ -157,7 +158,7 @@ extern char *D_08A631A0;
 extern char *D_09A4F060;
 
 extern void func_088D6488(Obj *);
-extern u8 func_08830728(char *, s8, s16, s16);
+extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern s32 func_08865C88(Obj *, s32);
 extern u8 func_08865CB8(Obj *, s32, s32);
@@ -437,7 +438,7 @@ void func_09A68EC8_game_task(Obj *o)
                     o->h41E = v;
                     if (v < o->h2E4) {
                         o->h2E4 = v;
-                        *(s16 *)(D_089CBBEC + 0x560) = v;
+                        D_089CBBEC->unk560 = v;
                     }
                     if (o->h41E < o->h41C) o->h41C = o->h41E;
                 } else if ((s32)(o->h1E6 == D_089CC438->unk28) == 1 &&

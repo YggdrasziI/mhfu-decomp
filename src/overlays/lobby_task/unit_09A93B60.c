@@ -1,6 +1,7 @@
 /* unit_09A93B60: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A93B60_lobby_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* Talk scene that takes one item of a list of seven, then its drawing.
@@ -17,12 +18,12 @@ typedef float f32;
 
 extern s32 D_09A4F0C4;
 extern s32 D_08A62C50;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern u16 D_09B04D08_lobby_task[];
 extern char *D_09B22D70_lobby_task;
 
-extern s32 func_0883095C(char *, char *, s32, s32, s32);
+extern s32 func_0883095C(Unk089CBBEC *, char *, s32, s32, s32);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern s32 func_0885C75C(s32, u16 *, s32, void *);
 extern char *func_088DCEBC(s32, s32);

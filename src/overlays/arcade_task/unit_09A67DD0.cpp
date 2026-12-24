@@ -1,6 +1,7 @@
 /* unit_09A67DD0: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A67DD0_arcade_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -25,22 +26,6 @@ typedef struct {
     char pad480[0x43C8 - 0x480];
     Ent ent[1];
 } Save;
-
-typedef struct {
-    char pad0[0x528];
-    s32 unk528;
-    char pad52C[0x537 - 0x52C];
-    u8 unk537;
-    char pad538[0x580 - 0x538];
-    u8 unk580;
-    char pad581[5];
-    u8 unk586;
-    char pad587[0x5DA - 0x587];
-    u8 unk5DA;
-    char pad5DB[0x5FC - 0x5DB];
-    u16 unk5FC;
-    u8 unk5FE;
-} Menu;
 
 typedef struct {
     char pad0[0x24];
@@ -103,7 +88,7 @@ extern "C" {
 extern char *D_089CC01C;
 extern Queue *D_089CC434;
 extern Unk089CC438 *D_089CC438;
-extern Menu *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern s32 D_08A62C6C;
 extern u16 D_08A62C74;
 extern s32 D_08A62D8C;
@@ -137,10 +122,10 @@ extern int strcpy(char *, char *);
 extern void func_088B96D8(Queue *, s32, s32);
 extern void func_088B871C(Queue *);
 extern char *func_0885151C(char *, u16);
-extern void func_0881C098(Menu *, u8 *, s32, u8);
-extern void func_0881C520(Menu *, u16, u16);
+extern void func_0881C098(Unk089CBBEC *, u8 *, s32, u8);
+extern void func_0881C520(Unk089CBBEC *, u16, u16);
 extern u16 func_08853ABC(char *, u16, u16, u16);
-extern void func_088292AC(Menu *, u8);
+extern void func_088292AC(Unk089CBBEC *, u8);
 extern void func_09A691C8_arcade_task(Work *, s8, s32);
 extern void func_09A69A78_arcade_task(Work *, s8);
 extern s32 func_09A6B100_arcade_task(Work *);

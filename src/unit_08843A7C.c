@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #include "unk_objects.h"
 
@@ -33,16 +34,16 @@ extern u16 *D_09CE470C[];
 extern char *D_09C121B0;
 extern s32 D_09A4F0C4;
 
-extern void func_088444A4(char *, Unk09A652A0 *);
-extern void func_0884469C(char *);
-extern void func_08832B98(char *, s32);
-extern void func_0884558C(char *, s16, s16, s32, s32, s16, s16, s16, s16, u8);
-extern s32 func_088446CC(char *, u16);
-extern void func_0882A9DC(char *, u16, u16, s32);
-extern u8 func_08844578(char *, UnkObj_A *);
-extern void func_08844744(char *, UnkObj_A *, f32, f32, f32);
+extern void func_088444A4(Unk089CBBEC *, Unk09A652A0 *);
+extern void func_0884469C(Unk089CBBEC *);
+extern void func_08832B98(Unk089CBBEC *, s32);
+extern void func_0884558C(Unk089CBBEC *, s16, s16, s32, s32, s16, s16, s16, s16, u8);
+extern s32 func_088446CC(Unk089CBBEC *, u16);
+extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
+extern u8 func_08844578(Unk089CBBEC *, UnkObj_A *);
+extern void func_08844744(Unk089CBBEC *, UnkObj_A *, f32, f32, f32);
 extern char *func_088DCEBC(s32, s32);
-extern void func_08844FC8(char *, s32, s32, f32, f32, f32);
+extern void func_08844FC8(Unk089CBBEC *, s32, s32, f32, f32, f32);
 
 static inline char *get_entry(char *base, s32 i) {
     if (i < 0 || i >= 20) {
@@ -51,7 +52,7 @@ static inline char *get_entry(char *base, s32 i) {
     return *(char **)(base + 0x1220 + i * 4);
 }
 
-void func_08843A7C(char *arg0, s16 arg1, s16 arg2, f32 scale) {
+void func_08843A7C(Unk089CBBEC *arg0, s16 arg1, s16 arg2, f32 scale) {
     s32 idx;
     UnkObj_A *obj;
     s32 i;
@@ -76,11 +77,11 @@ void func_08843A7C(char *arg0, s16 arg1, s16 arg2, f32 scale) {
 
     idx = D_089CC438->unk6AF10;
     base = 0.5f * (1.0f - D_08938A7C[idx]);
-    obj = (UnkObj_A *)*(char **)(arg0 + 0x530);
+    obj = arg0->unk530;
     func_088444A4(arg0, (Unk09A652A0 *)obj);
     func_0884469C(arg0);
-    ax = 150.0f * (base + *(f32 *)((char *)obj + 0x260) * *(f32 *)(arg0 + 0x564));
-    ay = 150.0f * (base + *(f32 *)((char *)obj + 0x268) * *(f32 *)(arg0 + 0x568));
+    ax = 150.0f * (base + *(f32 *)((char *)obj + 0x260) * arg0->unk564);
+    ay = 150.0f * (base + *(f32 *)((char *)obj + 0x268) * arg0->unk568);
     func_08832B98(arg0, 0);
     lim = 15.2f * scale;
     if (ax < lim) {
@@ -101,7 +102,7 @@ void func_08843A7C(char *arg0, s16 arg1, s16 arg2, f32 scale) {
     iy = oy;
     ix2 = ix + (30.4f * scale);
     iy2 = iy + (30.4f * scale);
-    if (*(u8 *)(arg0 + 0x578)) {
+    if (arg0->unk578) {
         ix &= ~1;
         dx = 5.0f * scale * (ox - ix);
     } else {
@@ -111,10 +112,10 @@ void func_08843A7C(char *arg0, s16 arg1, s16 arg2, f32 scale) {
     bx = arg1 - dx;
     by = arg2 - (s16)(5.0f * scale * (oy - iy));
     func_08832B98(arg0, 1);
-    if (*(u8 *)(arg0 + 0x578) == (u8)func_088446CC(arg0, *D_09CE470C[*(s32 *)(D_09A4F060 + 0x284) * 2])) {
-        fx = 150.0f * (base + *(f32 *)(arg0 + 0x564) * D_0893897C[idx * 2]) - ix;
+    if (arg0->unk578 == (u8)func_088446CC(arg0, *D_09CE470C[*(s32 *)(D_09A4F060 + 0x284) * 2])) {
+        fx = 150.0f * (base + arg0->unk564 * D_0893897C[idx * 2]) - ix;
         if (fx >= 0.0f && fx <= (30.4f * scale)) {
-            fy = 150.0f * (base + *(f32 *)(arg0 + 0x568) * D_08938980[idx * 2]) - iy;
+            fy = 150.0f * (base + arg0->unk568 * D_08938980[idx * 2]) - iy;
             if (fy >= 0.0f && fy <= (30.4f * scale)) {
                 fx = 152.0f * (5.0f * fx) / 150.0f + bx;
                 fy = 152.0f * (5.0f * fy) / 150.0f + by;
@@ -125,11 +126,11 @@ void func_08843A7C(char *arg0, s16 arg1, s16 arg2, f32 scale) {
     for (i = 0; i < 20; i++) {
         q = get_entry(D_09C121B0, i);
         if (func_08844578(arg0, (UnkObj_A *)q) != 0) {
-            fx = 150.0f * (base + *(f32 *)(q + 0x260) * *(f32 *)(arg0 + 0x564)) - ix;
+            fx = 150.0f * (base + *(f32 *)(q + 0x260) * arg0->unk564) - ix;
             if (fx < 0.0f || fx > (30.4f * scale)) {
                 continue;
             }
-            fy = 150.0f * (base + *(f32 *)(q + 0x268) * *(f32 *)(arg0 + 0x568)) - iy;
+            fy = 150.0f * (base + *(f32 *)(q + 0x268) * arg0->unk568) - iy;
             if (fy < 0.0f || fy > (30.4f * scale)) {
                 continue;
             }
@@ -148,14 +149,14 @@ void func_08843A7C(char *arg0, s16 arg1, s16 arg2, f32 scale) {
         if (j == D_089CC438->unk28) {
             continue;
         }
-        if (*(u8 *)(arg0 + 0x578) != (u8)func_088446CC(arg0, o->unk29A)) {
+        if (arg0->unk578 != (u8)func_088446CC(arg0, o->unk29A)) {
             continue;
         }
-        fx = 150.0f * (base + *(f32 *)((char *)o + 0x260) * *(f32 *)(arg0 + 0x564)) - ix;
+        fx = 150.0f * (base + *(f32 *)((char *)o + 0x260) * arg0->unk564) - ix;
         if (fx < 0.0f || fx > (30.4f * scale)) {
             continue;
         }
-        fy = 150.0f * (base + *(f32 *)((char *)o + 0x268) * *(f32 *)(arg0 + 0x568)) - iy;
+        fy = 150.0f * (base + *(f32 *)((char *)o + 0x268) * arg0->unk568) - iy;
         if (fy < 0.0f || fy > (30.4f * scale)) {
             continue;
         }
@@ -163,7 +164,7 @@ void func_08843A7C(char *arg0, s16 arg1, s16 arg2, f32 scale) {
                       152.0f * (5.0f * fx) / 150.0f + bx,
                       152.0f * (5.0f * fy) / 150.0f + by, 1.0f);
     }
-    obj = (UnkObj_A *)*(char **)(arg0 + 0x530);
+    obj = arg0->unk530;
     func_08844FC8(arg0, *(u16 *)((char *)obj + 0x1F4), obj->unk1E6,
                   (f32)arg1 + 152.0f * (5.0f * (ax - ox)) / 150.0f,
                   (f32)arg2 + 152.0f * (5.0f * (ay - oy)) / 150.0f, 1.2f);

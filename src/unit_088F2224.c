@@ -7,6 +7,7 @@
  * (+0x11), a button toggles an entry, another one opens a yes/no question
  * (+0x25), then four steps (+0xD = 4..7) run one after the other.
  */
+#include "unk_ui.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -18,15 +19,15 @@ typedef unsigned int u32;
 extern s32 D_08A62D8C;
 extern char *D_08A631A0;
 extern char *D_09A0B544;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
 extern s32 D_09B22D70;
 extern u16 D_09B055A6;
 extern u16 D_09B055A8;
 
-extern void func_08825DA8(char *);
-extern void func_08827918(char *, s32, s32, char *, s32, s32);
-extern void func_0882DCA0(char *, s32, s32, s32, s32, s32);
+extern void func_08825DA8(Unk089CBBEC *);
+extern void func_08827918(Unk089CBBEC *, s32, s32, char *, s32, s32);
+extern void func_0882DCA0(Unk089CBBEC *, s32, s32, s32, s32, s32);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E08(char *, s8);
@@ -43,7 +44,7 @@ extern char *func_09A7B790(s32, u16);
 s32 func_088F2224(char *arg0, u16 arg1) {
     s32 ret;
     s32 local[2];
-    char *temp;
+    Unk089CBBEC *temp;
     s32 i;
     char *p;
     u16 *q;
@@ -125,7 +126,7 @@ s32 func_088F2224(char *arg0, u16 arg1) {
             *(s8 *)(arg0 + 0xD) = 4;
             func_088F61B4(arg0, arg0 + 0x2C, *(s8 *)(arg0 + 0x11));
             temp = D_089CBBEC;
-            *(s8 *)(temp + 0x534) = 0xE;
+            temp->unk534 = 0xE;
             func_08890E08(D_08A631A8, 5);
             func_08825DA8(temp);
             func_08890DE8(D_08A631A8, 0xE, 0xE);
@@ -189,7 +190,7 @@ s32 func_088F2224(char *arg0, u16 arg1) {
     }
     func_088F61B4(arg0, arg0 + 0x2C, *(s8 *)(arg0 + 0x11));
     temp = D_089CBBEC;
-    *(s8 *)(temp + 0x534) = 0xE;
+    temp->unk534 = 0xE;
     func_08890E08(D_08A631A8, 5);
     func_08825DA8(temp);
     switch (*(s8 *)(arg0 + 0xD)) {

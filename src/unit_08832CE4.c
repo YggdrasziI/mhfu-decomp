@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -14,12 +15,12 @@ extern s16 D_08939904[];
 extern char D_089386E8[];
 extern char *D_08A631A8;
 
-extern void func_0882C7B4(char *, u16, u16, s16, s16, s32, u8, u8, u8, s32, s32);
+extern void func_0882C7B4(Unk089CBBEC *, u16, u16, s16, s16, s32, u8, u8, u8, s32, s32);
 extern int sprintf(char *, char *, ...);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_088915B0(char *, s16, s16, s8, char *, ...);
 
-void func_08832CE4(char *arg0, s16 arg1, s16 arg2, u32 arg3, u32 arg4, s32 arg5) {
+void func_08832CE4(Unk089CBBEC *arg0, s16 arg1, s16 arg2, u32 arg3, u32 arg4, s32 arg5) {
     char buf[16];
     s16 *tbl = D_08939904;
 

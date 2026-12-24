@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -80,18 +81,18 @@ extern const u16 D_0893B26C;
 extern const u16 D_0893B26E;
 
 extern void func_08890E08(char *, s8);
-extern void func_08825DA8(char *);
+extern void func_08825DA8(Unk089CBBEC *);
 extern char *func_09A7B790(s32, u16);
-extern void func_0882FC50(char *, Box *, char *, s32);
-extern void func_0882A9DC(char *, u16, u16, s32);
-extern void func_0882F580(char *, Layout *, char *, s32, s32, s32);
+extern void func_0882FC50(Unk089CBBEC *, Box *, char *, s32);
+extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
+extern void func_0882F580(Unk089CBBEC *, Layout *, char *, s32, s32, s32);
 extern char *func_088DCEBC(s32, s32);
-extern s32 func_0883B498(char *, s32);
-extern void func_0883B53C(char *, s16, s16, s32, s32);
+extern s32 func_0883B498(Unk089CBBEC *, s32);
+extern void func_0883B53C(Unk089CBBEC *, s16, s16, s32, s32);
 extern u8 *func_0889C518(char *);
 extern s32 memcmp(void *, void *, s32);
 
-void func_088378A8(char *arg0, u32 arg1) {
+void func_088378A8(Unk089CBBEC *arg0, u32 arg1) {
     char *p;
     s32 n;
     s32 i;
@@ -102,22 +103,22 @@ void func_088378A8(char *arg0, u32 arg1) {
     }
     switch (arg1) {
     case 0:
-        *(u8 *)(arg0 + 0x534) = 9;
+        arg0->unk534 = 9;
         break;
     case 1:
-        *(u8 *)(arg0 + 0x534) = 10;
+        arg0->unk534 = 10;
         break;
     case 2:
-        *(u8 *)(arg0 + 0x534) = 11;
+        arg0->unk534 = 11;
         break;
     case 3:
-        *(u8 *)(arg0 + 0x534) = 12;
+        arg0->unk534 = 12;
         break;
     case 4:
-        *(u8 *)(arg0 + 0x534) = 13;
+        arg0->unk534 = 13;
         break;
     case 5:
-        *(u8 *)(arg0 + 0x534) = 14;
+        arg0->unk534 = 14;
         break;
     }
     func_08890E08(D_08A631A8, arg1);
@@ -125,7 +126,7 @@ void func_088378A8(char *arg0, u32 arg1) {
     {
         Box box = { 0x170, 0, 0x68, 0x20, 0xE, 0xE, 0, 1, 0x190, 0xA, 0x10 };
         Layout lay;
-        if (*(s32 *)(arg0 + 0x528) & 0x2000) {
+        if (arg0->unk528 & 0x2000) {
             func_0882FC50(arg0, &box, func_09A7B790(D_09B22D70, D_09B05C90), 0xFF);
             func_0882A9DC(arg0, box.hC - 0x18, box.hE - 2, 0x36);
             return;

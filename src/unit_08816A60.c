@@ -3,26 +3,28 @@
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
 
+#include "unk_ui.h"
+
 typedef signed char s8;
 typedef short s16;
 typedef int s32;
 
-extern char *D_089CBBEC;
-extern int memset(char *, s32, s32);
+extern Unk089CBBEC *D_089CBBEC;
+extern int memset(void *, s32, s32);
 extern char func_08816B24;
 extern char func_08816B64;
-extern int func_0890BEC0(char *, char *, char *, s32, s32);
+extern int func_0890BEC0(void *, char *, char *, s32, s32);
 
-char *func_08816A60(char *arg0) {
+Unk089CBBEC *func_08816A60(Unk089CBBEC *arg0) {
     D_089CBBEC = arg0;
-    func_0890BEC0(arg0 + 0xE28, &func_08816B64, &func_08816B24, 0x24, 0x14);
+    func_0890BEC0(arg0->unkE28, &func_08816B64, &func_08816B24, 0x24, 0x14);
     memset(arg0, 0, 0x1220);
-    *(s32 *)(arg0 + 0x5A8) = 0;
-    memset(arg0 + 0xE28, 0, 0x2D0);
-    *(s32 *)(arg0 + 0x1198) = 0;
-    *(s16 *)(arg0 + 0x119E) = 0;
-    *(s16 *)(arg0 + 0x119C) = 0;
-    *(s32 *)(arg0 + 0x528) = 0;
-    *(s8 *)(arg0 + 0x608) = 0;
+    arg0->unk5A8 = 0;
+    memset(arg0->unkE28, 0, 0x2D0);
+    arg0->unk1198 = 0;
+    arg0->unk119E = 0;
+    arg0->unk119C = 0;
+    arg0->unk528 = 0;
+    arg0->unk608 = 0;
     return arg0;
 }

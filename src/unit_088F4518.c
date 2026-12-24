@@ -6,6 +6,7 @@
  * bottom half moved down by arg3. Each band is two vertices and nine
  * display-list commands, copied to the display list of D_08A62C40.
  */
+#include "unk_ui.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -39,10 +40,10 @@ typedef struct {
 } List;
 
 extern Sprite D_08939F58;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern List *D_08A62C40;
 
-extern void func_088314A0(char *, s32, s32);
+extern void func_088314A0(Unk089CBBEC *, s32, s32);
 extern s32 func_088596C8(List *, s32 *, s32, s32);
 
 static inline void submit(List *list, Packet *pkt, s32 layer) {
@@ -105,7 +106,7 @@ void func_088F4518(char *arg0, s32 arg1, s32 arg2, s32 arg3) {
     pkt.w[3] = ((spr[1] + half) << 16) | (spr[0] + spr[2]);
     pkt.w[4] = ((arg1 + spr[2]) << 16) | 0xFFFF;
     pkt.w[5] = (arg2 + half) & 0xFFFF;
-    submit(D_08A62C40, &pkt, *(u8 *)(D_089CBBEC + 0x534));
+    submit(D_08A62C40, &pkt, D_089CBBEC->unk534);
 
     pkt.w[0] = spr[0] | ((spr[1] + half) << 16);
     pkt.w[1] = (arg1 << 16) | 0xFFFF;
@@ -113,7 +114,7 @@ void func_088F4518(char *arg0, s32 arg1, s32 arg2, s32 arg3) {
     pkt.w[3] = ((spr[1] + (half + arg3)) << 16) | (spr[0] + spr[2]);
     pkt.w[4] = ((arg1 + spr[2]) << 16) | 0xFFFF;
     pkt.w[5] = (arg2 + (half + arg3)) & 0xFFFF;
-    submit(D_08A62C40, &pkt, *(u8 *)(D_089CBBEC + 0x534));
+    submit(D_08A62C40, &pkt, D_089CBBEC->unk534);
 
     pkt.w[0] = spr[0] | ((spr[1] + half) << 16);
     pkt.w[1] = (arg1 << 16) | 0xFFFF;
@@ -121,5 +122,5 @@ void func_088F4518(char *arg0, s32 arg1, s32 arg2, s32 arg3) {
     pkt.w[3] = ((spr[1] + spr[3]) << 16) | (spr[0] + spr[2]);
     pkt.w[4] = ((arg1 + spr[2]) << 16) | 0xFFFF;
     pkt.w[5] = (arg2 + (spr[3] + arg3)) & 0xFFFF;
-    submit(D_08A62C40, &pkt, *(u8 *)(D_089CBBEC + 0x534));
+    submit(D_08A62C40, &pkt, D_089CBBEC->unk534);
 }

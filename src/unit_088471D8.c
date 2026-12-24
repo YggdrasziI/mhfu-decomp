@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -28,12 +29,12 @@ extern char D_0893AA5C[];
 extern u8 D_0899D19E[];
 extern Unk089CC438 *D_089CC438;
 
-extern void func_0882A9DC(char *, u16, u16, s32);
-extern void func_0882AF70(char *, u16, u16, u16, u16, s32);
-extern void func_0882BE60(char *, u16, u16, u16, u16, s32, u8, u8, s32);
+extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
+extern void func_0882AF70(Unk089CBBEC *, u16, u16, u16, u16, s32);
+extern void func_0882BE60(Unk089CBBEC *, u16, u16, u16, u16, s32, u8, u8, s32);
 extern Slot *func_08856884(Unk089CC438 *, s32);
 
-void func_088471D8(char *arg0, u16 x, u16 y, u16 w, u16 h, u8 idx) {
+void func_088471D8(Unk089CBBEC *arg0, u16 x, u16 y, u16 w, u16 h, u8 idx) {
     Rect *l = &D_08939370;
     Rect *r = &D_08939388;
     u32 color;
@@ -45,13 +46,13 @@ void func_088471D8(char *arg0, u16 x, u16 y, u16 w, u16 h, u8 idx) {
     }
     func_0882AF70(arg0, x + l->unk4, y, w - l->unk4 - r->unk4, h, 0x27);
     func_0882AF70(arg0, x + w - r->unk4, y, r->unk4, h, 0x28);
-    if (*(u8 *)(*(char **)(arg0 + 0x530) + 0x1E8) != 10) {
+    if (arg0->unk530->unk1E8 != 10) {
         func_0882BE60(arg0, x, y, l->unk4, h, ((u8 *) &color)[0], ((u8 *) &color)[1], ((u8 *) &color)[2], 0x26);
     } else {
         func_0882AF70(arg0, x, y, l->unk4, h, 0x25);
         if (idx != 0xFF && func_08856884(D_089CC438, idx)->unk0 != 0x80) {
             func_0882BE60(arg0, x + 1, y, 0x10, h, ((u8 *) &color)[0], ((u8 *) &color)[1], ((u8 *) &color)[2], 0x19C);
-            if (idx == *(u8 *)(*(char **)(arg0 + 0x530) + 0x5F6)) {
+            if (idx == arg0->unk530->unk5F6) {
                 func_0882A9DC(arg0, x + 3, y, 0x17F);
                 func_0882A9DC(arg0, x + 0xC, y, 0x180);
             }

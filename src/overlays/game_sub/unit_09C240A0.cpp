@@ -1,6 +1,7 @@
 /* unit_09C240A0: 0x09C240A0-0x09C24618, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C240A0_game_sub.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* unit_09C240A0: 0x09C240A0-0x09C24618, overlay game_sub.ovl (ULES01213)
@@ -46,7 +47,7 @@ typedef struct {
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern s32 D_09B22D70;
 extern const Box D_09CD0610_game_sub;
 extern char D_09CD0628_game_sub[];
@@ -64,10 +65,10 @@ extern char *func_09A7B790(s32, u16);
 extern int sprintf(char *, char *, ...);
 extern void func_0882FA24(Out *, Box *, char *, s16, s16);
 extern s32 func_08853004(Unk089CC438 *, char *, s16, s16);
-extern void func_0882F580(char *, Out *, char *, s32, s32, s32);
-extern void func_0882E604(char *, u16, u16, u16, u8, u8, u8, u8);
-extern void func_0882E6F0(char *, u16, u16, u16, u8);
-extern void func_0882F4A4(char *, u16, u16, u16, u16, s32);
+extern void func_0882F580(Unk089CBBEC *, Out *, char *, s32, s32, s32);
+extern void func_0882E604(Unk089CBBEC *, u16, u16, u16, u8, u8, u8, u8);
+extern void func_0882E6F0(Unk089CBBEC *, u16, u16, u16, u8);
+extern void func_0882F4A4(Unk089CBBEC *, u16, u16, u16, u16, s32);
 extern void func_08890E38(char *, s8);
 extern void func_08891474(char *, s32, s16, char *, ...);
 extern char *func_0885151C(Unk089CC438 *, u16);

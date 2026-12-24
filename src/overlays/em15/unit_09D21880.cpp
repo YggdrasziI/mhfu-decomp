@@ -1,6 +1,8 @@
 /* unit_09D21880: module em15 (ULES01213)
  * Bounds (hypothesis): one function, func_09D21880_em15.
  */
+#include "unk_ui.h"
+
 /* func_09D21880_em15 (em15.ovl, ULES01213): byte state machine at +0x1D5
  * (states 0 to 4), then the height at +0x204 is kept above +0x2CC. */
 #pragma exceptions off
@@ -76,7 +78,7 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
 void func_08865E40(Obj *o);
 void func_09ACFFD0(Obj *o);
@@ -85,7 +87,7 @@ u8 func_09AD9B50(Obj *o, u16 a1, s32 a2);
 void func_09AC8CF8(Obj *o, s32 *q);
 s32 func_09C40040(u16 idx, Vec *pos);
 void func_09ACFE38(Obj *o);
-void func_08844390(char *a, Obj *o);
+void func_08844390(Unk089CBBEC *a, Obj *o);
 void func_09AB9070(Obj *o, Vec *v);
 
 void func_09D21880_em15(Obj *o) {

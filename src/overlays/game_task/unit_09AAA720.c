@@ -4,6 +4,7 @@
  * `#pragma opt_propagation off`: without it the early `return ret` is
  * folded to the constant -1 and two saved registers swap (98.97 %).
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* func_09AAA720_game_task (game_task.ovl, ULES01213) */
@@ -14,7 +15,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A62C7C;
 extern char *D_08A62C50;
 extern char *D_08A62D90;
@@ -24,11 +25,11 @@ extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern u16 func_09AAAA40_game_task(char *);
 extern u16 func_0886CFA0(char *, char *);
 extern void func_08858F1C(Unk089CC438 *, u16);
-extern u8 func_08830728(char *, s8, s16, s16);
+extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 extern void func_08885E3C(char *, s16);
 extern char *func_0885151C(Unk089CC438 *, u16);
-extern u8 func_088307BC(char *, char *);
-extern s16 func_08831FF8(char *, char *, u16, s32, u8, s32);
+extern u8 func_088307BC(Unk089CBBEC *, char *);
+extern s16 func_08831FF8(Unk089CBBEC *, char *, u16, s32, u8, s32);
 extern s32 func_0885B21C(char *, u16);
 extern u16 *func_08856884(Unk089CC438 *, s32);
 extern u8 *func_0885C580(char *, s32);

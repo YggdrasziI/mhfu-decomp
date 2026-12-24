@@ -1,4 +1,5 @@
 /* unit_0882148C: 0x0882148C-0x08821774 (ULES01213) */
+#include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -24,14 +25,14 @@ extern u16 D_089ACC70[];
 
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_088915B0(char *, s16, s16, s8, char *, ...);
-extern void func_08821774(s32, s32, Pair *);
-extern s32 func_08821828(s32, Pair *, Pair *);
+extern void func_08821774(Unk089CBBEC *, s32, Pair *);
+extern s32 func_08821828(Unk089CBBEC *, Pair *, Pair *);
 extern void func_08890E38(char *, s32);
 extern void func_08890DFC(char *, s32, s16);
 extern void func_0889134C(char *, char *, ...);
 extern void func_08891474(char *, s16, s16, char *, ...);
 
-void func_0882148C(s32 arg0, s32 arg1, s16 x, s16 y, s32 arg4, u8 flags) {
+void func_0882148C(Unk089CBBEC *arg0, s32 arg1, s16 x, s16 y, s32 arg4, u8 flags) {
     Pair cur[10];
     s8 col[9];
     Pair other[10];

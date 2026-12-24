@@ -4,6 +4,7 @@
  * Fills a box (local one when none is given), centres a text in it, draws
  * it, then prints the string of D_089AD0B8 under it.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -34,13 +35,13 @@ extern char D_089B167C[];
 
 extern void func_0882FA24(Box *, char *, s32, s16, s16);
 extern s32 func_08890E48(char *, char *);
-extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
-extern void func_0882FB38(char *, Box *, u16, u16, s32, s32);
-extern void func_0882A9DC(char *, u16, u16, s32);
+extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
+extern void func_0882FB38(Unk089CBBEC *, Box *, u16, u16, s32, s32);
+extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_088915B0(char *, s16, s16, s8, char *, ...);
 
-void func_08896D24(char *arg0, Box *box, char *text, s8 color, u8 arg4, u8 arg5, s32 arg6) {
+void func_08896D24(Unk089CBBEC *arg0, Box *box, char *text, s8 color, u8 arg4, u8 arg5, s32 arg6) {
     Box local;
     s32 w;
 

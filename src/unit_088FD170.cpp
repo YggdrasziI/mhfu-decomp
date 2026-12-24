@@ -22,6 +22,7 @@
  * unrolled by 8. One variable (sum) holds every sum and count, as in the
  * original register allocation.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -56,14 +57,14 @@ typedef struct {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A62C50;
 extern u32 D_089B86F8[];
 extern u32 D_089B839C[];
 extern const Entry D_089B8770[];
 
 extern s32 memcmp(void *, void *, s32);
-extern u8 func_08830728(char *, s8, s16, s16);
+extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 extern s32 func_0884FB38(Unk089CC438 *, s32);
 extern u16 func_0884FF4C(Unk089CC438 *, u8);
 extern s32 func_08850044(Unk089CC438 *, s32, s32);

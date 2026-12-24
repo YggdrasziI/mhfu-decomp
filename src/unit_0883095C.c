@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* func_0883095C (ULES01213), 0x0883095C-0x08830D3C.
@@ -34,7 +35,7 @@ static inline void inline_0883095C(s32 se, s32 alt) {
     }
 }
 
-s32 func_0883095C(char *arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4) {
+s32 func_0883095C(Unk089CBBEC *arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4) {
     u32 rem;
     u32 n;
     s32 i;
@@ -43,25 +44,25 @@ s32 func_0883095C(char *arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4) {
     char buf[8];
     s32 tmp;
 
-    if (*(u8 *)(arg0 + 0x604) != 0) {
+    if (arg0->unk604 != 0) {
         return -1;
     }
     if (arg3 == 3) {
-        *(s8 *)(arg0 + 0x5F0) = 0x10;
+        arg0->unk5F0 = 0x10;
         return 0;
     }
     if (arg3 == 4) {
-        *(s8 *)(arg0 + 0x5F0) = 0x20;
+        arg0->unk5F0 = 0x20;
         return 0;
     }
-    if (*(u32 *)(arg0 + 0x5F4) > arg2 || *(s32 *)(arg0 + 0x5EC) != arg1) {
-        *(s16 *)(arg0 + 0x5F2) = 0;
-        *(s8 *)(arg0 + 0x5F8) = 0;
+    if (arg0->unk5F4 > arg2 || *(s32 *)((char *)arg0 + 0x5EC) != arg1) {
+        arg0->unk5F2 = 0;
+        arg0->unk5F8 = 0;
     }
-    *(u32 *)(arg0 + 0x5F4) = arg2;
-    *(s8 *)(arg0 + 0x5F0) = 1;
+    arg0->unk5F4 = arg2;
+    arg0->unk5F0 = 1;
     rem = arg2;
-    *(s32 *)(arg0 + 0x5EC) = arg1;
+    *(s32 *)((char *)arg0 + 0x5EC) = arg1;
     n = 0;
     i = 0;
     while (1) {
@@ -88,29 +89,29 @@ s32 func_0883095C(char *arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4) {
             }
         }
         if (rem < w) {
-            if (*(s16 *)(arg0 + 0x5F2) < n) {
+            if (arg0->unk5F2 < n) {
                 inline_0883095C(0x1D, 0x84);
             }
-            *(s16 *)(arg0 + 0x5F2) = n;
+            arg0->unk5F2 = n;
             return 1;
         }
         rem -= w;
     }
-    if (*(s16 *)(arg0 + 0x5F2) < n) {
+    if (arg0->unk5F2 < n) {
         inline_0883095C(0x1D, 0x84);
     }
-    *(s16 *)(arg0 + 0x5F2) = n;
+    arg0->unk5F2 = n;
     switch (arg3) {
     case 1:
-        *(s8 *)(arg0 + 0x5F0) |= 2;
+        arg0->unk5F0 |= 2;
         if (arg4 == 0) {
-            *(s8 *)(arg0 + 0x5F0) |= 4;
+            arg0->unk5F0 |= 4;
         }
         break;
     case 2:
-        *(s8 *)(arg0 + 0x5F0) |= 8;
-        if (*(s8 *)(arg0 + 0x5F8) == 0) {
-            (*(s8 *)(arg0 + 0x5F8))++;
+        arg0->unk5F0 |= 8;
+        if (arg0->unk5F8 == 0) {
+            (arg0->unk5F8)++;
             inline_0883095C(0x1F, 0x86);
         }
         break;

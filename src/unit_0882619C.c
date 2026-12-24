@@ -5,7 +5,7 @@
  * Copy propagation is off: the sub-record address (+0x5BC) is kept in a
  * saved register across the call instead of being folded into the load.
  */
-
+#include "unk_ui.h"
 #pragma opt_propagation off
 
 typedef unsigned char u8;
@@ -20,39 +20,39 @@ typedef struct {
 
 extern s32 D_08A62C50;
 extern s32 D_08A62C68;
-extern void func_088264F4(char *, u16);
+extern void func_088264F4(Unk089CBBEC *, u16);
 extern u8 func_0885B718(s32, char *, s32, s32);
 
-void func_0882619C(char *arg0, u16 arg1) {
-    if (*(char **)(arg0 + 0x5A8) != 0) {
+void func_0882619C(Unk089CBBEC *arg0, u16 arg1) {
+    if (((char *)arg0->unk5A8) != 0) {
         Sub5BC *sub;
         u8 old;
 
-        sub = (Sub5BC *)(arg0 + 0x5BC);
-        old = *(u8 *)(arg0 + 0x5C4);
+        sub = (Sub5BC *)((char *)arg0 + 0x5BC);
+        old = arg0->unk5C4;
 
         func_088264F4(arg0, arg1);
         if (old != sub->b8) {
-            *(u16 *)(arg0 + 0x1208) = arg1 & 0xA0;
+            arg0->unk1208 = arg1 & 0xA0;
         }
-        *(s32 *)(arg0 + 0x5E8) |= 4;
-        *(s32 *)(arg0 + 0x528) |= 0x800;
-        *(u8 *)(arg0 + 0x5FE) = 1;
-        if (*(u16 *)(arg0 + 0x1208) != 0) {
-            if ((D_08A62C68 & *(u16 *)(arg0 + 0x1208)) != 0) {
-                *(s16 *)(arg0 + 0x5FC) = 0x18;
+        arg0->unk5E8 |= 4;
+        arg0->unk528 |= 0x800;
+        arg0->unk5FE = 1;
+        if (arg0->unk1208 != 0) {
+            if ((D_08A62C68 & arg0->unk1208) != 0) {
+                arg0->unk5FC = 0x18;
             } else {
-                *(u16 *)(arg0 + 0x1208) = 0;
+                arg0->unk1208 = 0;
             }
         }
-        if (*(u16 *)(arg0 + 0x1208) == 0) {
-            if (func_0885B718(D_08A62C50, *(char **)(arg0 + 0x5A8), 1, 0) == 1) {
-                *(s16 *)(arg0 + 0x5FC) = *(s16 *)(*(char **)(arg0 + 0x5A8) + 2) + 0x18;
+        if (arg0->unk1208 == 0) {
+            if (func_0885B718(D_08A62C50, ((char *)arg0->unk5A8), 1, 0) == 1) {
+                arg0->unk5FC = *(s16 *)(((char *)arg0->unk5A8) + 2) + 0x18;
             } else {
-                *(s16 *)(arg0 + 0x5FC) = 9;
+                arg0->unk5FC = 9;
             }
         }
     } else {
-        *(s32 *)(arg0 + 0x5E8) &= ~4;
+        arg0->unk5E8 &= ~4;
     }
 }

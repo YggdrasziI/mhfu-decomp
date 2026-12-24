@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 
@@ -32,21 +33,21 @@ static inline float cos_vfpu(float x) {
     return r;
 }
 
-u32 func_08840F30(char *arg0, s16 arg1) {
-    char *p;
+u32 func_08840F30(Unk089CBBEC *arg0, s16 arg1) {
+    UnkObj_A *p;
     u32 col;
     s16 d;
     u8 k;
     u8 a;
     u8 b;
 
-    p = *(char **)(arg0 + 0x530);
+    p = arg0->unk530;
     col = 0xFFF0F000;
     d = 0;
-    if (*(u16 *)(p + 0x626) == 0) {
-        k = func_088D6AC8((UnkObj_A *)p, 0x31);
+    if (*(u16 *)((char *)p + 0x626) == 0) {
+        k = func_088D6AC8(p, 0x31);
         if (k != 0x7F) {
-            if ((u8)func_088DAE98(p, 0x80) == 0) {
+            if ((u8)func_088DAE98((char *)p, 0x80) == 0) {
                 switch (k) {
                 case 0x7E: a = 0; break;
                 case 0x80: a = 2; break;
@@ -64,13 +65,13 @@ u32 func_08840F30(char *arg0, s16 arg1) {
     if (d != 0) {
         float ang;
         float c;
-        ang = (s16)(*(s16 *)(arg0 + 0x11A2) += d);
+        ang = (s16)(arg0->unk11A2 += d);
         ang = 9.58738019e-05f * (float)ang;
         c = cos_vfpu(ang);
         col = ((s8)(58.0f * c) + 0xB6) << 16 | 0xFF000000 | ((s8)(102.0f * c) + 0x8A) << 8 |
               ((s8)(-21.0f * c) + 0x15);
     } else {
-        *(s16 *)(arg0 + 0x11A2) = 0;
+        arg0->unk11A2 = 0;
     }
     return col;
 }

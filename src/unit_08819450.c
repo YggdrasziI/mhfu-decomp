@@ -6,6 +6,7 @@
  * The two early "mode = 0" exits are one || guard; the 4-slot loop is a
  * do/while entered without a guard.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 typedef int s32;
@@ -58,7 +59,7 @@ extern void func_088920A8(char *, s16, s16, char *, ...);
 extern void func_0889134C(char *, char *, ...);
 extern void func_088915B0(char *, s16, s16, s8, char *, ...);
 
-void func_08819450(s32 arg0, u16 id, s16 x, s16 y, u8 mode) {
+void func_08819450(Unk089CBBEC *arg0, u16 id, s16 x, s16 y, u8 mode) {
     Item *item;
     Rec *rec;
     Slot *slot;

@@ -1,6 +1,7 @@
 /* unit_09AEB660: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AEB660_lobby_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -31,7 +32,7 @@ typedef struct {
     Dye dye[5];
 } Set;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern u32 D_089B7E54[];
@@ -52,7 +53,7 @@ extern u16 D_09B0B284_lobby_task;
 extern u16 D_09B0B286_lobby_task;
 extern u16 D_09B0B288_lobby_task;
 
-extern void func_0882FC50(char *, char *, char *, s32);
+extern void func_0882FC50(Unk089CBBEC *, char *, char *, s32);
 extern void func_08890E38(char *, s8);
 extern void func_08891474(char *, s16, s16, char *, ...);
 extern u32 func_088DCB00(void);

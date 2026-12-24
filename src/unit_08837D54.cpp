@@ -11,7 +11,7 @@
  * the pointer is set through an integer cast; a plain `&D_08939850[0]` is
  * folded into each read (notes/MATCHING.md).
  */
-
+#include "unk_ui.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -40,20 +40,20 @@ extern char D_0893B220;
 typedef struct Rec12 { s16 x; s16 y; s16 w; s16 h; s16 unk8; s16 unkA; } Rec12;
 extern Rec12 D_08939850[];
 
-extern s32 func_08838004(char *);
+extern s32 func_08838004(Unk089CBBEC *);
 extern char *func_09A7B790(s32, u16);
 extern int sprintf(char *, char *, ...);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E38(char *, s8);
 extern void func_08890DFC(char *, s16, s16);
 extern void func_0889134C(char *, char *, ...);
-extern void func_0882C7B4(char *, u16, u16, s16, s16, u8, u8, u8, u8, s32, s32);
+extern void func_0882C7B4(Unk089CBBEC *, u16, u16, s16, s16, u8, u8, u8, u8, s32, s32);
 
-static inline void draw_rect(char *a0, u16 x, u16 y, Rec12 *rec, u8 *c, s32 flag) {
+static inline void draw_rect(Unk089CBBEC *a0, u16 x, u16 y, Rec12 *rec, u8 *c, s32 flag) {
     func_0882C7B4(a0, x, y, rec->w, rec->h, c[2], c[1], c[0], c[3], 0x8E, flag);
 }
 
-void func_08837D54(char *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
+void func_08837D54(Unk089CBBEC *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
     char text[0x80];
     s32 color;
     s32 n;

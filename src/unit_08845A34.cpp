@@ -4,6 +4,7 @@
  *
  * C++: `(bool) (x & 1) == 0` keeps the `sltu` before the flag tests.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -27,10 +28,10 @@ extern s16 D_0893B64A;
 extern char D_0893B64C[];
 extern char D_0893B650[];
 
-extern void func_08845C68(char *);
-extern void func_08845EA8(char *);
-extern void func_08832B98(char *, s32);
-extern u8 func_0882693C(char *, s32);
+extern void func_08845C68(Unk089CBBEC *);
+extern void func_08845EA8(Unk089CBBEC *);
+extern void func_08832B98(Unk089CBBEC *, s32);
+extern u8 func_0882693C(Unk089CBBEC *, s32);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E38(char *, s8);
 extern Pair *func_08856884(Unk089CC438 *, s32);
@@ -38,21 +39,21 @@ extern void func_08891474(char *, s32, s32, char *, ...);
 extern char *func_08851528(Unk089CC438 *, u16);
 extern s32 func_08890E48(char *, char *);
 
-void func_08845A34(char *arg0) {
+void func_08845A34(Unk089CBBEC *arg0) {
     char *s1;
     Pair *p;
     u16 key;
     s16 n;
     u16 x;
 
-    if (*(u32 *)(arg0 + 0x1194) & 8) {
+    if (arg0->unk1194 & 8) {
         return;
     }
-    s1 = *(char **)(arg0 + 0x530);
+    s1 = ((char *)arg0->unk530);
     if ((bool)(*(u32 *)(s1 + 4) & 1) == 0) {
         return;
     }
-    if (*(u8 *)(arg0 + 0x5DB) != 0) {
+    if (arg0->unk5DB != 0) {
         return;
     }
     if ((bool)(*(u32 *)(s1 + 0x614) & 1) == 0) {
@@ -77,11 +78,11 @@ void func_08845A34(char *arg0) {
         func_08890E38(D_08A631A8, 0);
         func_08891474(D_08A631A8, (s16)x, D_0893B646, D_0893B650, func_08851528(D_089CC438, key));
     }
-    if (*(s8 *)(arg0 + 0x598) > 0) {
-        (*(s8 *)(arg0 + 0x598))--;
+    if (arg0->unk598 > 0) {
+        (arg0->unk598)--;
     }
-    if (*(s8 *)(arg0 + 0x59A) > 0) {
-        (*(s8 *)(arg0 + 0x59A))--;
+    if (arg0->unk59A > 0) {
+        (arg0->unk59A)--;
     }
 }
 

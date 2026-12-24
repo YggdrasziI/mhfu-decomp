@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_ui.h"
 #pragma optimize_for_size off
 #pragma opt_unroll_loops off
 
@@ -79,7 +79,7 @@ extern List *D_08A62C40;
 extern s32 D_09A0B540;
 extern char *D_08A631A0;
 extern char *D_08A631A8;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern s16 *D_089B2AD4[];
 extern s16 D_089B2AF0[];
 extern f32 D_089B2B00[];
@@ -90,9 +90,9 @@ extern u8 func_08859848(List *, s32, s32, s32, s32, Tex *);
 extern s32 func_0885981C(List *, u32);
 extern s32 func_088596C8(List *, s32 *, s32, s32);
 extern void func_08890E08(char *, s8);
-extern void func_08825DA8(char *);
-extern void func_08832B98(char *, s32);
-extern void func_08842F70(char *, u16, u16, f32, s32);
+extern void func_08825DA8(Unk089CBBEC *);
+extern void func_08832B98(Unk089CBBEC *, s32);
+extern void func_08842F70(Unk089CBBEC *, u16, u16, f32, s32);
 extern s32 func_08890E48(char *, char *);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_0889198C(char *, s16, s16, s32, s32, char *, s16, s16);
@@ -273,10 +273,10 @@ void func_088B8A58(char *arg0) {
 
     if ((s32)((*(s32 *)(arg0 + 0x29308) & 1) != 0) != 0) {
         pos = *(Pt *)&D_089B2B30;
-        s = D_089CBBEC;
+        s = (char *)D_089CBBEC;
         *(u8 *)(s + 0x534) = 9;
         func_08890E08(D_08A631A8, 0);
-        func_08825DA8(s);
+        func_08825DA8((Unk089CBBEC *)s);
         func_08832B98(D_089CBBEC, 1);
         func_08842F70(D_089CBBEC, pos.x, pos.y, 1.5f, 1);
     }

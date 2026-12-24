@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function filling free slots, between code still in
  * assembly.
  */
+#include "unk_ui.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -25,11 +26,11 @@ extern s32 D_08A62D8C;
 extern char *D_08A631A0;
 extern void func_088862A8(char *, s32);
 extern void func_08885E3C(char *arg0, s16 arg1);
-extern Slot *func_0882A248(char *p);
+extern Slot *func_0882A248(Unk089CBBEC *p);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern u16 func_088900C4(char *, s32);
 
-void func_08829F04(char *arg0, s32 arg1, s16 arg2, s16 arg3) {
+void func_08829F04(Unk089CBBEC *arg0, s32 arg1, s16 arg2, s16 arg3) {
     Slot *e;
     s32 i;
     s32 k;

@@ -5,6 +5,7 @@
  * Nine-piece frame drawn from the sprites idx..idx+8 of
  * D_089391A8; opaque (a == 0xFF) or tinted with alpha a.
  */
+#include "unk_ui.h"
 
 typedef int s32;
 typedef short s16;
@@ -22,12 +23,12 @@ typedef struct {
 
 extern Sprite D_089391A8[];
 
-extern void func_0882A9DC(char *, u16, u16, s32);
-extern void func_0882AC18(char *, u16, u16, u16, u16, s32);
-extern void func_0882B94C(char *, u16, u16, u8, u8, u8, u8, s32);
-extern void func_0882AD70(char *, u16, u16, u16, u16, u8, u8, u8, u8, s32);
+extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
+extern void func_0882AC18(Unk089CBBEC *, u16, u16, u16, u16, s32);
+extern void func_0882B94C(Unk089CBBEC *, u16, u16, u8, u8, u8, u8, s32);
+extern void func_0882AD70(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8, u8, s32);
 
-void func_0882DCB0(char *p, u16 x, u16 y, u16 w, u16 h, u8 a, s32 idx) {
+void func_0882DCB0(Unk089CBBEC *p, u16 x, u16 y, u16 w, u16 h, u8 a, s32 idx) {
     Sprite *s = &D_089391A8[idx];
     s32 x1;
     s32 xw;

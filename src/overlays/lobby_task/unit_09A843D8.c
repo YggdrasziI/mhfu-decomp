@@ -1,6 +1,7 @@
 /* unit_09A843D8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A843D8_lobby_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* Draws the selected item of a list: either its materials window (flag 0x20 of +0x4C),
@@ -35,7 +36,7 @@ typedef struct {
     s32 flags;
 } Obj;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
 extern char *D_08A62C50;
 extern Unk089CC438 *D_089CC438;
@@ -59,12 +60,12 @@ extern char D_09B043B8_lobby_task[];
 extern char D_09B043D0_lobby_task[];
 extern char D_09B043E8_lobby_task[];
 
-extern void func_0882A9DC(char *, u16, u16, s32);
-extern void func_0882D8DC(char *, u16, u16, u16, u16, u8, u8, u8, u8);
-extern void func_0882DCA0(char *, u16, u16, u16, u16, s32);
-extern void func_0882E2C0(char *, u16, u16, u16, u16, u16, u8, s32);
-extern u8 func_088303A0(char *, u8);
-extern void func_088380B4(char *, s16, s16, s16, s16);
+extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
+extern void func_0882D8DC(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8, u8);
+extern void func_0882DCA0(Unk089CBBEC *, u16, u16, u16, u16, s32);
+extern void func_0882E2C0(Unk089CBBEC *, u16, u16, u16, u16, u16, u8, s32);
+extern u8 func_088303A0(Unk089CBBEC *, u8);
+extern void func_088380B4(Unk089CBBEC *, s16, s16, s16, s16);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern char *func_08851534(Unk089CC438 *, u16);
 extern s32 func_0885AED0(char *, u16);

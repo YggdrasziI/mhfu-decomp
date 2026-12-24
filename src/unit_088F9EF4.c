@@ -17,7 +17,7 @@
  * the row offsets, the colour pointer and the first text column are left to
  * the compiler (strength reduction and hoisting).
  */
-
+#include "unk_ui.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -29,7 +29,7 @@ typedef unsigned int u32;
 typedef long long s64;
 typedef unsigned long long u64;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A0;
 extern char *D_08A631A8;
 extern s32 D_09B22D70;
@@ -47,13 +47,13 @@ extern u32 D_089B8688[];
 extern char D_089B86C4[];
 
 extern int sprintf(char *, char *, ...);
-extern void func_08825DA8(char *);
-extern void func_08827918(char *, s32, s32, char *, s32, s32);
-extern void func_0882A9DC(char *, u16, u16, s32);
-extern void func_0882B624(char *, u16, u16, s32, s32, s32, s32, s32);
-extern void func_0882C11C(char *, u16, u16, s16, s16, s32, s32, u8, u8, s32);
-extern void func_0882DCB0(char *, u16, u16, u16, u16, u8, s32);
-extern void func_0882E2C0(char *, u16, u16, u16, u16, u16, u8, s32);
+extern void func_08825DA8(Unk089CBBEC *);
+extern void func_08827918(Unk089CBBEC *, s32, s32, char *, s32, s32);
+extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
+extern void func_0882B624(Unk089CBBEC *, u16, u16, s32, s32, s32, s32, s32);
+extern void func_0882C11C(Unk089CBBEC *, u16, u16, s16, s16, s32, s32, u8, u8, s32);
+extern void func_0882DCB0(Unk089CBBEC *, u16, u16, u16, u16, u8, s32);
+extern void func_0882E2C0(Unk089CBBEC *, u16, u16, u16, u16, u16, u8, s32);
 extern void func_0887D02C(s32, s32, char *, s32);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E08(char *, s8);
@@ -68,7 +68,7 @@ void func_088F9EF4(char *arg0, char *arg1, s32 arg2) {
     s32 band;
     u16 *name;
     s32 lang;
-    char *temp;
+    Unk089CBBEC *temp;
     s32 *frame;
     s32 cell;
     s32 part;
@@ -86,7 +86,7 @@ void func_088F9EF4(char *arg0, char *arg1, s32 arg2) {
     s32 col;
 
     temp = D_089CBBEC;
-    *(s8 *)(temp + 0x534) = 0xD;
+    temp->unk534 = 0xD;
     func_08890E08(D_08A631A8, 4);
     func_08825DA8(temp);
     frame = &D_089B81F8[arg2];

@@ -2,10 +2,11 @@
  *
  * Bounds (hypothesis): one function between unrelated code.
  */
+#include "unk_ui.h"
 
-int func_0881CB0C(char *o) {
-    o[0x57F] = 0;
-    o[0x582] = 0;
-    *(int *)(o + 0x5E8) &= ~4;
+int func_0881CB0C(Unk089CBBEC *o) {
+    ((char *)o)[0x57F] = 0;
+    ((char *)o)[0x582] = 0;
+    o->unk5E8 &= ~4;
     return 0;
 }

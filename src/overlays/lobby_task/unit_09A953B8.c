@@ -1,6 +1,7 @@
 /* unit_09A953B8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A953B8_lobby_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* Draws the money window. */
@@ -13,7 +14,7 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
 extern char *D_08A631A0;
 extern char D_09B04DB8_lobby_task[];
@@ -21,16 +22,16 @@ extern char D_09B04DC0_lobby_task[];
 extern char D_09B04DC8_lobby_task[];
 
 extern void func_08890E08(char *, s8);
-extern void func_08825DA8(char *);
+extern void func_08825DA8(Unk089CBBEC *);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E38(char *, s8);
-extern void func_0882DCA8(char *, s32, s32, s32, s32, s32);
+extern void func_0882DCA8(Unk089CBBEC *, s32, s32, s32, s32, s32);
 extern void func_08891474(char *, s16, s16, char *, ...);
 
 void func_09A953B8_lobby_task(char *arg0) {
-    char *font = D_089CBBEC;
+    Unk089CBBEC *font = D_089CBBEC;
 
-    *(u8 *)(font + 0x534) = 9;
+    font->unk534 = 9;
     func_08890E08(D_08A631A8, 0);
     func_08825DA8(font);
     func_08890DE8(D_08A631A8, 0xE, 0xE);

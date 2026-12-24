@@ -1,3 +1,4 @@
+#include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 typedef int s32;
@@ -18,7 +19,7 @@ extern char *func_0885151C(Unk089CC438 *, u16);
 extern char *func_08851528(Unk089CC438 *, u16);
 extern void func_088915B0(char *, s16, s16, s8, char *, ...);
 
-void func_08822594(s32 arg0, char *arg1, u16 x, u16 y, s32 mask) {
+void func_08822594(Unk089CBBEC *arg0, char *arg1, u16 x, u16 y, s32 mask) {
     s32 i;
     s8 c;
 

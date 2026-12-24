@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B38708_game_task.
  */
+#include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -14,7 +15,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A62C7C;
 extern u16 D_09BF4648_game_task[];
 
@@ -22,7 +23,7 @@ extern s32 func_0886A30C(char *, s32);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern u16 *func_08856884(Unk089CC438 *, s32);
 extern s32 func_088D72A4(UnkObj_A *, u16, s16, u8);
-extern u8 func_08830728(char *, s8, s16, s16);
+extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 
 #define IS_LOCAL(o) ((s32)(*(u16 *)((o) + 0x1E6) == D_089CC438->unk28))
 

@@ -14,6 +14,7 @@
  * subtraction and sets the saved registers. The row y is copied into an
  * s16 local at the top of each row. Declaration order sets the registers.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -64,8 +65,8 @@ extern u8 D_0899D198[][24];
 
 extern int sprintf(char *, char *, ...);
 extern void func_0882FA24(Box *, Style *, char *, s16, s16);
-extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
-extern void func_0882FB38(char *, Box *, u16, u16, s32, s32);
+extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
+extern void func_0882FB38(Unk089CBBEC *, Box *, u16, u16, s32, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern char *func_08851528(Unk089CC438 *, u16);
 extern void func_08890E38(char *, s8);
@@ -75,7 +76,7 @@ extern void func_08892004(char *, char *, ...);
 extern s32 func_0885C498(s32, u16);
 extern s32 func_09A92F88(s32, u16);
 
-void func_0883DF88(char *arg0, s32 arg1, s32 arg2, s32 arg3, Rec *arg4, s32 arg5) {
+void func_0883DF88(Unk089CBBEC *arg0, s32 arg1, s32 arg2, s32 arg3, Rec *arg4, s32 arg5) {
     Style style = { 0x11E, 0x28, { 0xE, 0xE, 5, 3 }, 0x18, 8, 0, 0x8000C040 };
     char c0[4] = "\xEF\xBC\x88";
     char c1[4] = "\xEF\xBC\x89";

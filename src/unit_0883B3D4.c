@@ -3,7 +3,7 @@
  * Finds the n-th entry (stride 0xC8 at +0x57C of D_09A0B544) whose 6-byte key
  * matches the key returned by func_0889C518.
  */
-
+#include "unk_ui.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -14,7 +14,7 @@ extern char *D_09A0B544;
 extern char *func_0889C518(char *);
 extern s32 memcmp(void *, void *, s32);
 
-char *func_0883B3D4(s32 arg0, s32 n) {
+char *func_0883B3D4(Unk089CBBEC *arg0, s32 n) {
     s32 found;
     s32 i;
     char *e;

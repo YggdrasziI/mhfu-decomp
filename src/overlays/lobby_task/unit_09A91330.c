@@ -1,3 +1,4 @@
+#include "unk_ui.h"
 #pragma optimize_for_size off
 
 /* unit_09A91330: module lobby_task (ULES01213)
@@ -20,7 +21,7 @@ typedef struct {
 } Layout;
 
 extern Layout D_09B04AB0_lobby_task[];
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A0;
 extern char *D_08A631A8;
 extern char *D_09A0B544;
@@ -28,7 +29,7 @@ extern char *D_09B22D70_lobby_task;
 extern u16 D_09B04DDE_lobby_task;
 
 extern void func_08890DE8(char *, s8, u8);
-extern void func_08831338(char *, s32, s32, s32, s32, s32, s32, s32, u8);
+extern void func_08831338(Unk089CBBEC *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern char *func_09A7B790_lobby_task(char *, u16);
 extern void func_0889198C(char *, s16, s16, s32, s32, char *, s16, s16);
 extern void func_088912F8(char *, s16, s16, s8, char *);

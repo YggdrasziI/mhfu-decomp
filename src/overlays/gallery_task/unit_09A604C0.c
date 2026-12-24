@@ -1,6 +1,7 @@
 /* unit_09A604C0: 0x09A604C0-0x09A60DE8, overlay gallery_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A604C0_gallery_task.
  */
+#include "unk_ui.h"
 
 /* func_09A604C0_gallery_task (overlay gallery_task, ULES01213), size 0x928.
  *
@@ -61,7 +62,7 @@ typedef struct {
 extern List *D_08A62C40;
 extern s32 D_09A0B540;
 extern char *D_08A631A0;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 
 extern s32 func_08898898(s32, s32);
 extern u8 func_08859848(List *, s32, s32, s32, s32, Tex *);
@@ -153,7 +154,7 @@ void func_09A604C0_gallery_task(char *arg0, s32 x, s32 y, s32 w, s32 h, s32 mode
     pt.w[6] = (tex.unkC & 0xFFFFFF) | 0xB0000000;
     pt.w[7] = ((tex.unkC & 0xFF000000) >> 8) | 0xB1000000;
     pt.w[8] = 0xC4000020;
-    submitT(D_08A62C40, &pt, *(u8 *)(D_089CBBEC + 0x534));
+    submitT(D_08A62C40, &pt, D_089CBBEC->unk534);
 
     ps.w[6] = ((y + h) << 16) | (u16)(x + w);
     ps.w[3] = 0;
@@ -165,7 +166,7 @@ void func_09A604C0_gallery_task(char *arg0, s32 x, s32 y, s32 w, s32 h, s32 mode
     ps.w[1] = -1;
     ps.w[5] = -1;
     ps.w[2] = (y << 16) | (u16)x;
-    submitS(D_08A62C40, &ps, *(u8 *)(D_089CBBEC + 0x534));
+    submitS(D_08A62C40, &ps, D_089CBBEC->unk534);
 
     if (func_09A603F8_gallery_task(arg0, ((s8 *)(arg0 + 0x22))[*(s8 *)(arg0 + 0x21)]) != 0 &&
         func_09A60438_gallery_task(arg0, ((s8 *)(arg0 + 0x22))[*(s8 *)(arg0 + 0x21)]) != 0) {
@@ -192,7 +193,7 @@ void func_09A604C0_gallery_task(char *arg0, s32 x, s32 y, s32 w, s32 h, s32 mode
         pt.w[6] = (tex.unkC & 0xFFFFFF) | 0xB0000000;
         pt.w[7] = ((tex.unkC & 0xFF000000) >> 8) | 0xB1000000;
         pt.w[8] = 0xC4000020;
-        submitT(D_08A62C40, &pt, *(u8 *)(D_089CBBEC + 0x534));
+        submitT(D_08A62C40, &pt, D_089CBBEC->unk534);
 
         ps.w[0] = 0x900000;
         ps.w[1] = -1;
@@ -202,6 +203,6 @@ void func_09A604C0_gallery_task(char *arg0, s32 x, s32 y, s32 w, s32 h, s32 mode
         ps.w[6] = ((y2 + h2) << 16) | (u16)(x2 + w2);
         ps.w[3] = 0;
         ps.w[7] = 0;
-        submitS(D_08A62C40, &ps, *(u8 *)(D_089CBBEC + 0x534));
+        submitS(D_08A62C40, &ps, D_089CBBEC->unk534);
     }
 }

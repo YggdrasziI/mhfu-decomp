@@ -1,6 +1,7 @@
 /* unit_09A5F280: 0x09A5F280-0x09A5F420, overlay demo_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F280_demo_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -21,14 +22,14 @@ extern F2 D_09A61B80_demo_task;
 extern f32 D_09A61B88_demo_task;
 extern V38_0 *D_089CC434;
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A0;
 extern s32 D_09A0B540;
 extern u16 D_09C1AE80[];
 extern s32 __ptmf_test(f32 *);
 extern s32 func_08898694(s32, s32, s32);
 extern s32 func_08898898(s32, s32);
-extern s32 func_0883104C(char *);
+extern s32 func_0883104C(Unk089CBBEC *);
 
 void func_09A5F280_demo_task(char *arg0) {
     F3 sp14;

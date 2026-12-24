@@ -6,6 +6,7 @@
  * two: the original sets no $a1 before this call (it holds a leftover of an
  * earlier call or of the switch), and every two-argument form adds code.
  */
+#include "unk_ui.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 
@@ -88,7 +89,7 @@ extern char *D_08A631A0;
 extern Unk089CC438 *D_089CC438;
 extern char *D_089CC434;
 extern char *D_089CC01C;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern u16 D_089ACBFA;
 extern u16 D_089ACBF8;
 extern char *D_09A1DAEC;
@@ -115,7 +116,7 @@ extern void func_09CA6B20(void);
 extern s32 func_088DDF10(char *, s32);
 extern void func_09C34018(Unk09D19760 *, char *, s32);
 extern s32 func_09A62878_game_task(Task *);
-extern void func_08816BE4(char *);
+extern void func_08816BE4(Unk089CBBEC *);
 extern void func_088CC828(char *);
 extern s32 func_09A636A8_game_task(Task *);
 extern void func_08882A74(char *, s32, s32);

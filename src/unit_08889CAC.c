@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_objects.h"
 
 /* func_08889CAC: VFPU asm blocks (notes/COMPILER.md, "VFPU in asm blocks"). */
@@ -21,7 +22,7 @@ typedef struct {
 } __attribute__((aligned(16))) Vec;
 
 extern char *D_089CBBE4;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern f32 D_08933C20;
 extern f32 D_08933C24;
 extern f32 D_08933C28;
@@ -29,7 +30,7 @@ extern f32 D_08933C28;
 extern u8 func_0888D888(void);
 extern s32 func_09A8B888(char *);
 extern s32 func_088D27CC(char *);
-extern s32 func_08830F74(char *);
+extern s32 func_08830F74(Unk089CBBEC *);
 extern s32 func_09A8B8F8(char *);
 extern s32 func_09A8B998(char *);
 extern s32 func_08865F68(UnkObj_A *arg0, s32 arg1);

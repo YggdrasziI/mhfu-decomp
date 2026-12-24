@@ -2,15 +2,16 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 
 /* func_0881B5C4: calls func_0881B5F8 with a zeroed 6-byte buffer. */
 
 typedef int s32;
 typedef unsigned char u8;
 
-extern void func_0881B5F8(char *, char *, s32, s32, u8 *);
+extern void func_0881B5F8(Unk089CBBEC *, char *, s32, s32, u8 *);
 
-void func_0881B5C4(char *arg0, char *arg1, s32 arg2, s32 arg3)
+void func_0881B5C4(Unk089CBBEC *arg0, char *arg1, s32 arg2, s32 arg3)
 {
     u8 buf[6];
 

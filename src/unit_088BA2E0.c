@@ -10,6 +10,7 @@
  * Speed setting: with the default size setting the frame x and the text
  * widths take each other's saved registers.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -18,7 +19,7 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern u16 D_089AC584;
@@ -27,7 +28,7 @@ extern u16 D_089AC586;
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern s32 func_08890F70(char *, char *);
 extern void func_08892148(char *, s16, s16, s8, char *, ...);
-extern void func_08831F3C(char *, u16, u16, u16, u16, unsigned char, unsigned char, unsigned char);
+extern void func_08831F3C(Unk089CBBEC *, u16, u16, u16, u16, unsigned char, unsigned char, unsigned char);
 
 void func_088BA2E0(s32 x, s32 y, s32 sel, s32 show) {
     s32 s0;

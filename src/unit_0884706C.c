@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* func_0884706C: counts the slots among 24 whose entry has a positive
@@ -22,7 +23,7 @@ extern char *D_08A62C50;
 extern Pair *func_08856884(Unk089CC438 *, s32);
 extern u8 *func_0885C580(char *, s32);
 
-s16 func_0884706C(char *arg0) {
+s16 func_0884706C(Unk089CBBEC *arg0) {
     s16 i;
     s16 n;
 

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* func_08869904 (0x08869904-0x0886A054): clears and sets up many fields of arg0 (role unknown). */
@@ -26,7 +27,7 @@ typedef struct {
 
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A62CB4;
 extern char *D_08A62C7C;
 extern char *D_09C121B0;
@@ -52,7 +53,7 @@ extern void func_0886E27C(char *);
 extern void func_0886BE50(char *);
 extern void func_0886A444(char *);
 extern void func_0886D4D8(char *);
-extern void func_08895EA0(char *);
+extern void func_08895EA0(Unk089CBBEC *);
 extern s32 func_08855410(Unk089CC438 *);
 extern void memcpy(void *, void *, unsigned int);
 extern void func_08872E48(char *, s32);

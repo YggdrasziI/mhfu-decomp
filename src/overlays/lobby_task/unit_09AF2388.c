@@ -1,6 +1,7 @@
 /* unit_09AF2388: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AF2388_lobby_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* Draws the equipment screen: frame, help text of the state, record of the selected entry. */
@@ -11,14 +12,14 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern char *D_09CFBBC8;
 
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E38(char *, s8);
-extern void func_08833290(char *, u16, s32, s32, s32);
+extern void func_08833290(Unk089CBBEC *, u16, s32, s32, s32);
 extern void func_09C240A0(u8, u8, s32, s32, s32, s32);
 extern void func_09C25DA0(s32, s32, s32);
 extern void func_09C23B20(char *, s8, s8, u8);

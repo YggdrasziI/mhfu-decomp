@@ -1,6 +1,7 @@
 /* unit_09A5F500: 0x09A5F500-0x09A601B8, overlay gallery_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F500_gallery_task.
  */
+#include "unk_ui.h"
 #include "unk_save.h"
 
 /* func_09A5F500_gallery_task (0x09A5F500, size 0xCB4), overlay gallery_task.ovl (ULES01213)
@@ -57,7 +58,7 @@ extern F2 D_09A61498_gallery_task;
 extern f32 D_09A614A0_gallery_task;
 extern char *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern s32 D_08A62C74;
 extern s32 D_08A62C6C;
 extern s32 D_08A62D8C;
@@ -77,7 +78,7 @@ extern u8 func_088574A4(Unk089CC438 *, s32);
 extern void func_088BA760(Unk09A44C60 *, s32, s32);
 extern void func_08898748(s32, s32);
 extern void func_08890E08(char *, s8);
-extern void func_08825DA8(char *);
+extern void func_08825DA8(Unk089CBBEC *);
 extern s32 func_088BD75C(Unk09A44C60 *);
 extern void func_088BA860(Unk09A44C60 *);
 extern void func_08880760(s32, s32);
@@ -91,15 +92,15 @@ extern void func_09C19838(char *);
 extern void func_09C19B10(char *, s32);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E38(char *, s8);
-extern void func_0882DCA8(char *, s32, s32, s32, s32, s32);
-extern void func_0882DCA0(char *, s32, s32, s32, s32, s32);
+extern void func_0882DCA8(Unk089CBBEC *, s32, s32, s32, s32, s32);
+extern void func_0882DCA0(Unk089CBBEC *, s32, s32, s32, s32, s32);
 extern void func_0887D02C(s32, s32, char *, s32);
-extern void func_08831F3C(char *, u16, u16, u16, u16, u8, u8, u8);
+extern void func_08831F3C(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8);
 extern void func_08891474(char *, s16, s16, char *, ...);
-extern void func_0882B624(char *, u16, u16, u8, u8, u8, s32, s32);
+extern void func_0882B624(Unk089CBBEC *, u16, u16, u8, u8, u8, s32, s32);
 extern void func_08890E40(char *, s32);
 extern void func_088920A8(char *, s16, s16, char *, ...);
-extern void func_08832B98(char *, s32);
+extern void func_08832B98(Unk089CBBEC *, s32);
 extern int memset(void *, s32, s32);
 extern s32 func_09A603F8_gallery_task(Task *, s32);
 extern void func_09A60478_gallery_task(Task *, s8);
@@ -113,9 +114,9 @@ static inline u8 busy(void) {
 }
 
 static inline void set_mode(s8 m, s32 a) {
-    char *s = D_089CBBEC;
+    Unk089CBBEC *s = D_089CBBEC;
 
-    s[0x534] = m;
+    ((char *)s)[0x534] = m;
     func_08890E08(D_08A631A8, a);
     func_08825DA8(s);
 }

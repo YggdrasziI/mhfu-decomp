@@ -1,6 +1,7 @@
 /* unit_09A646F8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A646F8_lobby_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* Item list of the menu: 0 confirm, 1 refused, 3 cancel, 2 moves the cursor. */
@@ -43,10 +44,10 @@ extern char *D_09B22D70_lobby_task;
 
 extern s32 func_0884FB6C(Unk089CC438 *);
 extern void func_09A7BA50_lobby_task(char *, s32);
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern s16 func_09A66410_lobby_task(Menu *);
-extern s32 func_0881C2E4(char *, u8 *, u16, u8);
-extern s32 func_0881C45C(char *, u8 *, u16, u8);
+extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, u16, u8);
+extern s32 func_0881C45C(Unk089CBBEC *, u8 *, u16, u8);
 
 s32 func_09A646F8_lobby_task(Menu *arg0) {
     Ent *e = &arg0->ent[arg0->cur];

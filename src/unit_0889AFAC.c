@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between neighbouring units.
  */
-
+#include "unk_ui.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -24,7 +24,7 @@ typedef struct {
     Entry entries[4];
 } Sys;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern s32 func_088B0EFC(void *);
 extern void func_0883D184(char *, void *, s32);
 extern void func_0889CC34(char *, void *);
@@ -58,7 +58,7 @@ void func_0889AFAC(char *arg0) {
     s = *(char **)&cp1C.p0.c;
     func_088B0EFC(key);
     if (find(s, key) != 0) {
-        func_0883D184(D_089CBBEC, &find(s, key)->id[8], 3);
+        func_0883D184((char *)D_089CBBEC, &find(s, key)->id[8], 3);
     }
     func_0889CC34(s, key);
 }

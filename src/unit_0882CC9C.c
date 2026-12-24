@@ -11,6 +11,7 @@
  * w[2] store is right once spr->w is read into a local just before it.
  * submit is the helper of func_0882B624 with the address words at w[15]/w[16].
  */
+#include "unk_ui.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -51,7 +52,7 @@ typedef struct {
 extern Sprite D_089391A8[];
 extern List *D_08A62C40;
 
-extern void func_088314A0(char *, s32, s32);
+extern void func_088314A0(Unk089CBBEC *, s32, s32);
 extern s32 func_088596C8(List *, s32 *, s32, s32);
 
 static inline void submit(List *list, Packet *pkt, s32 layer) {
@@ -89,7 +90,7 @@ static inline void submit(List *list, Packet *pkt, s32 layer) {
     }
 }
 
-void func_0882CC9C(char *arg0, Point *pt, u8 r, u8 g, u8 b, s32 idx) {
+void func_0882CC9C(Unk089CBBEC *arg0, Point *pt, u8 r, u8 g, u8 b, s32 idx) {
     Packet pkt;
     Sprite *spr;
     u32 col;
@@ -119,5 +120,5 @@ void func_0882CC9C(char *arg0, Point *pt, u8 r, u8 g, u8 b, s32 idx) {
     pkt.w[8] = pt[2].z;
     pkt.w[10] = (pt[3].x << 16) | col;
     pkt.w[11] = pt[3].z;
-    submit(D_08A62C40, &pkt, *(u8 *)(arg0 + 0x534));
+    submit(D_08A62C40, &pkt, arg0->unk534);
 }

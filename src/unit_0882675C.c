@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 typedef unsigned char u8;
@@ -21,47 +22,47 @@ extern s32 D_08A62D8C;
 extern Pair *func_08856884(Unk089CC438 *, s32);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 
-void func_0882675C(char *arg0, u16 arg1) {
+void func_0882675C(Unk089CBBEC *arg0, u16 arg1) {
     Pair *tbl;
     u8 max;
     u8 cur;
     s16 r;
 
     tbl = func_08856884(D_089CC438, 0);
-    max = tbl[*(u8 *)(arg0 + 0x586)].unk2;
-    *(u8 *)(arg0 + 0x58B) = 0;
-    cur = *(u8 *)(arg0 + 0x58A);
+    max = tbl[arg0->unk586].unk2;
+    arg0->unk58B = 0;
+    cur = arg0->unk58A;
     r = cur;
     if (arg1 & 0x80) {
         if (cur < 2) {
             r = -1;
         }
-        *(u8 *)(arg0 + 0x58A) = 1;
+        arg0->unk58A = 1;
     } else if (arg1 & 0x20) {
         if (cur >= max) {
             r = -1;
         }
-        *(u8 *)(arg0 + 0x58A) = max;
+        arg0->unk58A = max;
     } else if (arg1 & 0x10) {
         if (cur >= max) {
-            *(u8 *)(arg0 + 0x58A) = max;
+            arg0->unk58A = max;
             r = -1;
         } else {
-            *(u8 *)(arg0 + 0x58A) = cur + 1;
+            arg0->unk58A = cur + 1;
         }
     } else if (arg1 & 0x40) {
         if (cur > 1) {
-            *(u8 *)(arg0 + 0x58A) = cur - 1;
+            arg0->unk58A = cur - 1;
         } else {
             r = -1;
         }
     }
     if (r < 0) {
         func_08883988(D_08A62D8C, 0, 0x15, 0, 0, 0, 0, 0, 0);
-    } else if (r != *(u8 *)(arg0 + 0x58A)) {
+    } else if (r != arg0->unk58A) {
         func_08883988(D_08A62D8C, 0, 0x17, 0, 0, 0, 0, 0, 0);
     }
-    if (*(u8 *)(arg0 + 0x58A) >= max) {
-        *(u8 *)(arg0 + 0x58B) = 1;
+    if (arg0->unk58A >= max) {
+        arg0->unk58B = 1;
     }
 }

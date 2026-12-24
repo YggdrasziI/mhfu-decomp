@@ -5,6 +5,7 @@
  * One step of the box sort: picks two slots and swaps their contents
  * (item pairs on the first page, equipment records on the second).
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -62,23 +63,23 @@ typedef struct Menu {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern s32 D_08A62D8C;
 
-extern s32 func_0881C2E4(char *, u8 *, u16, u8);
+extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, u16, u8);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern u16 func_09AE8438_lobby_task(Menu *, u16);
 extern void func_09AEA800_lobby_task(Menu *, u16, u16);
 extern u16 func_09AEC4B0_lobby_task(Menu *, u16, u8);
 
 u16 func_09AE2C00_lobby_task(Menu *arg0, u16 arg1) {
-    *(u16 *)(D_089CBBEC + 0x5FC) = arg0->unk37 + 0x14;
+    D_089CBBEC->unk5FC = arg0->unk37 + 0x14;
     switch (arg0->unk39) {
     case 0:
         func_0881C2E4(D_089CBBEC, &arg0->unk37, arg1, 2);
         if (arg1 & 0x4000) {
             if (arg0->unk34 != 0 && arg0->unk37 == 1) {
-                *(s32 *)(D_089CBBEC + 0x5E8) &= ~4;
+                D_089CBBEC->unk5E8 &= ~4;
                 func_08883988(D_08A62D8C, 0, 0x15, 0, 0, 0, 0, 0, 0);
             } else {
                 arg0->unk5D = 0;
@@ -88,7 +89,7 @@ u16 func_09AE2C00_lobby_task(Menu *arg0, u16 arg1) {
                 func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
             }
         } else {
-            *(s32 *)(D_089CBBEC + 0x5E8) &= ~4;
+            D_089CBBEC->unk5E8 &= ~4;
         }
         break;
     case 1:
@@ -100,7 +101,7 @@ u16 func_09AE2C00_lobby_task(Menu *arg0, u16 arg1) {
             case 0:
                 arg1 = func_09AE8438_lobby_task(arg0, arg1);
                 if (arg1 & 0x2000) {
-                    *(s32 *)(D_089CBBEC + 0x5E8) &= ~4;
+                    D_089CBBEC->unk5E8 &= ~4;
                     arg1 = 0;
                     arg0->unk39 = 0;
                 } else if (arg1 & 0x4000) {

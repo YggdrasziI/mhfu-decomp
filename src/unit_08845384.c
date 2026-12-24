@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_ui.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -11,7 +11,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-extern void func_0882C7B4(char *, u16, u16, s16, s16, s32, u8, u8, u8, s32, s32);
+extern void func_0882C7B4(Unk089CBBEC *, u16, u16, s16, s16, s32, u8, u8, u8, s32, s32);
 
 static inline float sqrt_vfpu(float x) {
     float r;
@@ -25,7 +25,7 @@ static inline float sqrt_vfpu(float x) {
     return r;
 }
 
-void func_08845384(char *arg0, s32 x, s32 y, s32 c, float scale, float t) {
+void func_08845384(Unk089CBBEC *arg0, s32 x, s32 y, s32 c, float scale, float t) {
     u8 a;
     s16 s;
     s32 x0;

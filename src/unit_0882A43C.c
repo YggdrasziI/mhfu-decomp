@@ -5,6 +5,7 @@
  * The globals read in states 0 and 1 are declared const: it lets their loads
  * move above the byte stores, as in the original.
  */
+#include "unk_ui.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -32,10 +33,10 @@ extern const s16 D_08938702;
 extern const s16 D_08938704;
 extern s16 D_08938706;
 
-extern void func_0882C11C(char *, u16, u16, s32, s32, s32, s32, u8, u8, s32);
-extern void func_0882CC9C(char *, s16 *, u8, u8, u8, s32);
+extern void func_0882C11C(Unk089CBBEC *, u16, u16, s32, s32, s32, s32, u8, u8, s32);
+extern void func_0882CC9C(Unk089CBBEC *, s16 *, u8, u8, u8, s32);
 
-void func_0882A43C(char *arg0, Obj *o) {
+void func_0882A43C(Unk089CBBEC *arg0, Obj *o) {
     s16 pts[8];
     s32 w;
 

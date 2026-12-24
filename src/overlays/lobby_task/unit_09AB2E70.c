@@ -1,6 +1,7 @@
 /* unit_09AB2E70: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB2E70_lobby_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #include "unk_objects.h"
 
@@ -18,7 +19,7 @@ typedef struct Menu {
 } Menu;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A62D90;
 extern Menu *D_09B22D70_lobby_task;
 extern void func_08865ADC(UnkObj_A *, s32, s32, s32);
@@ -27,7 +28,7 @@ extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_09AAF0B0_lobby_task(UnkObj_A *, s32, s32, s32);
 extern u8 func_08864348(char *, s32, f32);
 extern void func_08885E3C(char *, s16);
-extern u8 func_08830728(char *, s8, s16, s16);
+extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 
 /* Plays the animation 0x711; message at frame 120, then goes back to idle. */
 void func_09AB2E70_lobby_task(UnkObj_A *o) {

@@ -1,6 +1,7 @@
 /* unit_09AB13C0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB13C0_lobby_task.
  */
+#include "unk_ui.h"
 #include "unk_save.h"
 
 typedef signed char s8;
@@ -8,7 +9,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
 extern char *D_08A62D8C;
 extern char *D_08A631A0;
@@ -17,7 +18,7 @@ extern u8 D_09B23A18_lobby_task;
 extern Unk09A44C60 *D_09A44C60;
 extern s32 D_08A62C6C;
 extern void func_08890E08(char *, s8);
-extern void func_08825DA8(char *);
+extern void func_08825DA8(Unk089CBBEC *);
 extern void func_088BA760(Unk09A44C60 *, s32, s32);
 extern s32 func_088BA870(Unk09A44C60 *);
 extern s32 func_088BBE58(Unk09A44C60 *);
@@ -26,11 +27,11 @@ extern void func_088BA5BC(s32, s32, s32, s32);
 extern void func_088BA494(s32, s32, u16);
 extern void func_088BA2E0(s32, s32, s32, s32);
 extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, u8);
-extern void func_08831F3C(char *, u16, u16, u16, u16, u8, u8, u8);
+extern void func_08831F3C(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8);
 
 /* Save dialog: steps +0x1114 (open, wait, confirm, retry); returns 1 (no), 2 (yes) or 0. */
 s32 func_09AB13C0_lobby_task(char *o) {
-    char *g;
+    Unk089CBBEC *g;
     s32 r;
 
     if (*(s32 *)(o + 0x1118) == *(s32 *)(D_08A631A0 + 0xF7A554)) {
@@ -49,7 +50,7 @@ s32 func_09AB13C0_lobby_task(char *o) {
         break;
     case 1:
         g = D_089CBBEC;
-        *(u8 *)(g + 0x534) = 9;
+        g->unk534 = 9;
         func_08890E08(D_08A631A8, 0);
         func_08825DA8(g);
         r = func_088BA870(D_09A44C60);
@@ -64,7 +65,7 @@ s32 func_09AB13C0_lobby_task(char *o) {
         break;
     case 2:
         g = D_089CBBEC;
-        *(u8 *)(g + 0x534) = 9;
+        g->unk534 = 9;
         func_08890E08(D_08A631A8, 0);
         func_08825DA8(g);
         r = func_088BBE58(D_09A44C60);

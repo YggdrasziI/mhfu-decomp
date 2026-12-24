@@ -8,6 +8,7 @@
  * The cast in `(s32) (a + 1) - b` sets the operand order of the `subu`.
  * `idx` is an `s32`, which gives the `andi` when it is passed as a `u8`.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -49,20 +50,20 @@ extern char D_0893B004;
 extern char D_0893B0E0;
 
 extern void func_0882FA24(Box *, char *, char *, s16, s16);
-extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
-extern s32 func_08829928(char *);
-extern s32 func_08829A48(char *, s32);
+extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
+extern s32 func_08829928(Unk089CBBEC *);
+extern s32 func_08829A48(Unk089CBBEC *, s32);
 extern u16 *func_08856884(Unk089CC438 *, s32);
 extern void func_08890DE8(char *, s8, u8);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_088920A8(char *, s16, s16, char *, ...);
-extern void func_0882F9A8(char *, char *, char *, s32, s32, s32);
-extern void func_08829B58(char *, s32);
-extern void func_08832E34(char *, s16, s16, s32, s32, s32);
-extern void func_088197A0(char *, u8, s32, s32, s32);
-extern void func_0882F4A4(char *, u16, u16, u16, u16, s32);
+extern void func_0882F9A8(Unk089CBBEC *, char *, char *, s32, s32, s32);
+extern void func_08829B58(Unk089CBBEC *, s32);
+extern void func_08832E34(Unk089CBBEC *, s16, s16, s32, s32, s32);
+extern void func_088197A0(Unk089CBBEC *, u8, s32, s32, s32);
+extern void func_0882F4A4(Unk089CBBEC *, u16, u16, u16, u16, s32);
 
-void func_08816F24(char *arg0) {
+void func_08816F24(Unk089CBBEC *arg0) {
     Box box;
     Box box2;
     s32 color;
@@ -70,31 +71,31 @@ void func_08816F24(char *arg0) {
     s32 kind;
     s32 idx;
 
-    idx = *(u8 *)(arg0 + 0x586);
+    idx = arg0->unk586;
     flags = 0;
     func_0882FA24(&box, &D_0893AFDC, 0, 0, 0);
-    if ((bool) (*(s32 *)(*(char **)(arg0 + 0x530) + 0x614) & 4) == 1) {
+    if ((bool) (arg0->unk530->unk614 & 4) == 1) {
         kind = 0;
         if ((u8) func_08829928(arg0) != 1) {
             kind = 1;
         }
-        if ((u8) func_08829A48(arg0, *func_08856884(D_089CC438, *(u8 *)(arg0 + 0x586))) != 1) {
+        if ((u8) func_08829A48(arg0, *func_08856884(D_089CC438, arg0->unk586)) != 1) {
             kind += 2;
         }
     } else {
         kind = 4;
     }
     box.icon = D_089AC5D8[kind];
-    switch (*(u8 *)(arg0 + 0x585)) {
+    switch (arg0->unk585) {
     case 0:
-        if (*(s32 *)(arg0 + 0x528) & 0x10) {
+        if (arg0->unk528 & 0x10) {
             flags = 0x20;
             color = 0;
             func_08890DE8(D_08A631A8, 0xE, 0xE);
             func_088920A8(D_08A631A8, D_0893B164 + 0x62, D_0893B166 + D_0893B168 * 2, &D_08938478,
-                          func_0885151C(D_089CC438, D_089AC588[*(u8 *)(arg0 + 0x537)]));
+                          func_0885151C(D_089CC438, D_089AC588[arg0->unk537]));
         } else {
-            if (*(s32 *)(arg0 + 0x528) & 0x20) {
+            if (arg0->unk528 & 0x20) {
                 flags = 0x10;
             } else {
                 flags = 0x50;
@@ -103,36 +104,36 @@ void func_08816F24(char *arg0) {
         }
         break;
     case 1:
-        func_0882F580(arg0, &box, 0, *(u8 *)(arg0 + 0x588), 0xFF, 0);
+        func_0882F580(arg0, &box, 0, arg0->unk588, 0xFF, 0);
         color = 0x80808080;
         break;
     case 2:
     case 3:
         color = 0xCC808080;
-        switch (*(u8 *)(arg0 + 0x588)) {
+        switch (arg0->unk588) {
         case 0:
             box.color = 0x80808080;
-            func_0882F580(arg0, &box, 0, *(u8 *)(arg0 + 0x588), 0xFF, 0);
-            func_0882F9A8(arg0, &D_0893AFF0, 0, *(u8 *)(arg0 + 0x537), 0xFF, 0);
+            func_0882F580(arg0, &box, 0, arg0->unk588, 0xFF, 0);
+            func_0882F9A8(arg0, &D_0893AFF0, 0, arg0->unk537, 0xFF, 0);
             break;
         case 1:
             func_08829B58(arg0, 0);
             break;
         case 2:
-            switch (*(u8 *)(arg0 + 0x589)) {
+            switch (arg0->unk589) {
             case 1:
-                func_0882F9A8(arg0, &D_0893B004, 0, *(u8 *)(arg0 + 0x537), 0xFF, 0);
+                func_0882F9A8(arg0, &D_0893B004, 0, arg0->unk537, 0xFF, 0);
                 break;
             case 0:
-                func_08832E34(arg0, 0xF0, 0x68, *(u8 *)(arg0 + 0x58A),
-                              (s32) (*(u8 *)(arg0 + 0x58A) + 1) - *(u8 *)(arg0 + 0x58B), 0);
+                func_08832E34(arg0, 0xF0, 0x68, arg0->unk58A,
+                              (s32) (arg0->unk58A + 1) - arg0->unk58B, 0);
                 break;
             }
             break;
         case 3:
             box.color = 0x80808080;
-            func_0882F580(arg0, &box, 0, *(u8 *)(arg0 + 0x588), 0xFF, 0);
-            idx = *(u8 *)(arg0 + 0x595);
+            func_0882F580(arg0, &box, 0, arg0->unk588, 0xFF, 0);
+            idx = arg0->unk595;
             color = 0x8000C040;
             flags = 0x90;
             break;
@@ -141,10 +142,10 @@ void func_08816F24(char *arg0) {
     }
     func_088197A0(arg0, idx, color, flags, 0);
     if (flags & 0x80) {
-        idx = (u8) (*(u8 *)(arg0 + 0x586) >> 3);
-        if (idx == (u32) *(u8 *)(arg0 + 0x595) >> 3) {
+        idx = (u8) (arg0->unk586 >> 3);
+        if (idx == (u32) arg0->unk595 >> 3) {
             func_0882FA24(&box2, &D_0893B0E0, (char *) 1, 0, 0);
-            func_0882F4A4(arg0, box2.w1C, box2.w1E + box2.h * (*(u8 *)(arg0 + 0x586) - idx * 8), box2.w20,
+            func_0882F4A4(arg0, box2.w1C, box2.w1E + box2.h * (arg0->unk586 - idx * 8), box2.w20,
                           box2.w22, 0x400000);
         }
     }

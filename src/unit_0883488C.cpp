@@ -12,6 +12,7 @@
  * moves): the real type is not settled. Its fourth parameter is s32 here and
  * s8 in unit_08818C94, for the same reason.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -47,13 +48,13 @@ extern u16 D_09B051AE[];
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
 extern void func_0882FA24(Box *, char *, char *, s16, s16);
-extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
-extern void func_0882FB38(char *, Box *, u16, u16, s32, s32);
-extern s32 func_08838AB4(s32, u8, u8);
+extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
+extern void func_0882FB38(Unk089CBBEC *, Box *, u16, u16, s32, s32);
+extern s32 func_08838AB4(Unk089CBBEC *, u8, u8);
 extern char *func_09A7B790(s32, u16);
 extern void func_088915B0(char *, s32, s16, s32, char *, ...);
 
-void func_0883488C(char *arg0, s32 arg1) {
+void func_0883488C(Unk089CBBEC *arg0, s32 arg1) {
     Box box;
     s8 marks[8];
     char text[0x20];
@@ -64,7 +65,7 @@ void func_0883488C(char *arg0, s32 arg1) {
     s8 *m;
     s32 n;
 
-    n = *(u8 *)(arg0 + 0x111C);
+    n = arg0->unk111C;
     q = (u8) (n / 7);
     r = (u8) (n % 7);
     sprintf(text, &D_0893B218, func_0885151C(D_089CC438, D_089AC850));
@@ -88,7 +89,7 @@ void func_0883488C(char *arg0, s32 arg1) {
             marks[4] = 10;
             marks[6] = 10;
         }
-        if ((bool) (*(s32 *)(*(char **)(arg0 + 0x530) + 0x614) & 8) == 1) {
+        if ((bool) (arg0->unk530->unk614 & 8) == 1) {
             marks[1] = 10;
         }
     } else {
@@ -97,11 +98,11 @@ void func_0883488C(char *arg0, s32 arg1) {
             marks[4] = 10;
             marks[5] = 10;
         } else {
-            char *p = *(char **)(arg0 + 0x530);
-            if ((u8) func_08838AB4((s32) arg0, p[0x298], p[0x299]) == 1) {
+            char *p = ((char *)arg0->unk530);
+            if ((u8) func_08838AB4(arg0, p[0x298], p[0x299]) == 1) {
                 marks[5] = 10;
             }
-            if ((bool) (*(s32 *)(*(char **)(arg0 + 0x530) + 0x614) & 8) == 1) {
+            if ((bool) (arg0->unk530->unk614 & 8) == 1) {
                 marks[5] = 10;
             }
         }

@@ -9,7 +9,7 @@
  * the one of func_0882AF70. The sum x + w in its own local, set before the
  * colour, gives the `or` operand order of the second vertex word.
  */
-
+#include "unk_ui.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -37,7 +37,7 @@ typedef struct {
 
 extern Ent D_089391A8[];
 extern s32 D_08A62C40;
-extern void func_088314A0(char *, s32, s32);
+extern void func_088314A0(Unk089CBBEC *, s32, s32);
 extern int func_088596C8(char *, u32 *, s32, s32);
 
 static inline s32 push(char *l, Cmd *c, s32 id) {
@@ -72,7 +72,7 @@ static inline s32 push(char *l, Cmd *c, s32 id) {
 }
 
 
-void func_0882BE60(char *arg0, u16 x, u16 y, u16 w, u16 h, s32 r, s32 g, s32 b, s32 idx) {
+void func_0882BE60(Unk089CBBEC *arg0, u16 x, u16 y, u16 w, u16 h, s32 r, s32 g, s32 b, s32 idx) {
     Cmd c;
     Ent *e;
     u32 col;
@@ -97,5 +97,5 @@ void func_0882BE60(char *arg0, u16 x, u16 y, u16 w, u16 h, s32 r, s32 g, s32 b, 
     c.w[7] = 0xC9000100;
     c.w[0] = (e->v << 16) | e->u;
     c.w[3] = ((e->v + e->dv) << 16) | (e->u + e->du);
-    push((char *)D_08A62C40, &c, *(u8 *)(arg0 + 0x534));
+    push((char *)D_08A62C40, &c, arg0->unk534);
 }

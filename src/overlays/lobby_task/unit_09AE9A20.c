@@ -1,6 +1,7 @@
 /* unit_09AE9A20: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE9A20_lobby_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -24,7 +25,7 @@ typedef struct {
     s32 w10;
 } Style;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern u16 D_089AC8CE;
 extern u16 D_089AC8C6;
@@ -42,8 +43,8 @@ extern char D_09B0B198_lobby_task[];
 
 extern int sprintf(char *, char *, ...);
 extern char *func_0885151C(Unk089CC438 *, u16);
-extern void func_0882F9A8(char *, Style *, char *, s32, s32, s32);
-extern void func_0882FC50(char *, char *, char *, s32);
+extern void func_0882F9A8(Unk089CBBEC *, Style *, char *, s32, s32, s32);
+extern void func_0882FC50(Unk089CBBEC *, char *, char *, s32);
 
 /* Empty skill window, with or without its title. */
 void func_09AE9A20_lobby_task(char *self, s32 x, s32 y, s32 untitled) {

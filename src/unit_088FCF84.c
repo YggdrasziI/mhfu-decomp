@@ -4,6 +4,7 @@
  * Draws a box with a title and the lines of the three records at +0x2C of
  * arg0 (stride 0x1C) whose kind is 2 and whose group is arg1.
  */
+#include "unk_ui.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -12,18 +13,18 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
 extern s32 D_09B22D70;
 extern u16 D_09B05568;
 
 extern void func_08890E08(char *, s8);
-extern void func_08825DA8(char *);
+extern void func_08825DA8(Unk089CBBEC *);
 extern s32 func_088FCF40(char *, s32);
-extern void func_0882DCA0(char *, s32, u16, s32, u16, s32);
+extern void func_0882DCA0(Unk089CBBEC *, s32, u16, s32, u16, s32);
 extern void func_08890DE8(char *, s8, u8);
 extern char *func_09A7B790(s32, u16);
-extern void func_08827918(char *, s32, s32, char *, s32, s32);
+extern void func_08827918(Unk089CBBEC *, s32, s32, char *, s32, s32);
 extern void func_088912BC(char *, s16, s16, char *);
 extern void func_088BA664(s32, s32);
 
@@ -34,7 +35,7 @@ void func_088FCF84(char *arg0, s32 arg1) {
     u8 extra;
     s32 h;
     s32 i;
-    char *gfx;
+    Unk089CBBEC *gfx;
 
     extra = 1;
     switch (arg1) {
@@ -54,7 +55,7 @@ void func_088FCF84(char *arg0, s32 arg1) {
         break;
     }
     gfx = D_089CBBEC;
-    gfx[0x534] = 0xE;
+    ((char *)gfx)[0x534] = 0xE;
     func_08890E08(D_08A631A8, 5);
     func_08825DA8(gfx);
     h = (extra + (func_088FCF40(arg0, arg1) + 4)) << 4;

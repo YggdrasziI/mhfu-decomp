@@ -1,6 +1,7 @@
 /* unit_09A61820: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A61820_arcade_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -41,7 +42,7 @@ extern "C" {
 extern V *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern char *D_089CC01C;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern s32 D_08A62C6C;
 extern char *D_08A62C7C;
 extern s32 D_08A62D8C;
@@ -66,8 +67,8 @@ extern char D_09A6E648_arcade_task[];
 
 extern void *memset(void *, s32, u32);
 extern void *memcpy(void *, const void *, u32);
-extern void func_08825DA8(char *);
-extern void func_0882C7B4(char *, u16, u16, s16, s16, s32, u8, u8, u8, s32, s32);
+extern void func_08825DA8(Unk089CBBEC *);
+extern void func_0882C7B4(Unk089CBBEC *, u16, u16, s16, s16, s32, u8, u8, u8, s32, s32);
 extern void func_0884D790(char *, s16, s32);
 extern void func_08850FB8(Unk089CC438 *);
 extern u8 func_08870AEC(char *, u16, char *);
@@ -547,12 +548,12 @@ extern "C" void func_09A61820_arcade_task(char *arg0) {
     }
     func_09C2B278(D_09CFBC28);
     if (S8(arg0, 0x8C) == 8) {
-        char *w = D_089CBBEC;
+        Unk089CBBEC *w = D_089CBBEC;
         s16 *uv;
         s32 i;
         s32 x;
 
-        S8(w, 0x534) = 0xE;
+        S8((char *)w, 0x534) = 0xE;
         func_08890E08(D_08A631A8, 5);
         func_08825DA8(w);
         func_08890DE8(D_08A631A8, 0x10, 0x10);

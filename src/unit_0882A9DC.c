@@ -5,6 +5,7 @@
  * colour and nine display-list commands copied to the list of D_08A62C40
  * (same packet as func_0884558C).
  */
+#include "unk_ui.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -40,7 +41,7 @@ typedef struct {
 extern Sprite D_089391A8[];
 extern List *D_08A62C40;
 
-extern void func_088314A0(char *, s32, s32);
+extern void func_088314A0(Unk089CBBEC *, s32, s32);
 extern s32 func_088596C8(List *, s32 *, s32, s32);
 
 static inline void submit(List *list, Packet *pkt, s32 layer) {
@@ -78,7 +79,7 @@ static inline void submit(List *list, Packet *pkt, s32 layer) {
     }
 }
 
-void func_0882A9DC(char *arg0, u16 x, u16 y, s32 idx) {
+void func_0882A9DC(Unk089CBBEC *arg0, u16 x, u16 y, s32 idx) {
     Packet pkt;
     Sprite *spr;
 
@@ -99,5 +100,5 @@ void func_0882A9DC(char *arg0, u16 x, u16 y, s32 idx) {
     pkt.w[3] = ((spr->v + spr->h) << 16) | (spr->u + spr->w);
     pkt.w[4] = ((x + spr->w) << 16) | 0xFFFF;
     pkt.w[5] = (y + spr->h) & 0xFFFF;
-    submit(D_08A62C40, &pkt, *(u8 *)(arg0 + 0x534));
+    submit(D_08A62C40, &pkt, arg0->unk534);
 }

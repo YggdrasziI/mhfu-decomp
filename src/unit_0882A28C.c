@@ -6,6 +6,7 @@
  * func_0882C11C. The two volatile reads in case 2 only fix the load order
  * (D_089386F0, then e->w, then D_089386F2), nothing else showed it.
  */
+#include "unk_ui.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -31,9 +32,9 @@ extern s16 D_089386F4;
 extern s16 D_089386F6;
 extern s16 D_089386F8;
 
-extern void func_0882C11C(char *, u16, u16, s16, s32, s32, s32, u8, u8, s32);
+extern void func_0882C11C(Unk089CBBEC *, u16, u16, s16, s32, s32, s32, u8, u8, s32);
 
-void func_0882A28C(char *arg0, Fade *e) {
+void func_0882A28C(Unk089CBBEC *arg0, Fade *e) {
     switch (e->state) {
     case 0:
         e->w = 6;

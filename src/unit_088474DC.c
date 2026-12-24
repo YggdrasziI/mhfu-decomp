@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* func_088474DC (ULES01213), 0x088474DC-0x088476F4. */
@@ -28,9 +29,9 @@ extern int sprintf(char *, char *, ...);
 extern s32 func_08890E48(char *, char *);
 extern void func_08891474(char *, s16, s32, char *, ...);
 
-s32 func_088474DC(char *arg0, u8 arg1, s32 arg2) {
+s32 func_088474DC(Unk089CBBEC *arg0, u8 arg1, s32 arg2) {
     char buf[0x20];
-    char *obj;
+    UnkObj_A *obj;
     u8 *ent;
     u8 cnt;
     u8 key;
@@ -39,7 +40,7 @@ s32 func_088474DC(char *arg0, u8 arg1, s32 arg2) {
     s32 v;
     s32 w;
 
-    obj = *(char **)(arg0 + 0x530);
+    obj = arg0->unk530;
     key = arg1;
     ofs = 0;
     if (key == 0xFF) {
@@ -54,14 +55,14 @@ s32 func_088474DC(char *arg0, u8 arg1, s32 arg2) {
     if (cnt == 0) {
         return 0;
     }
-    if (*(u8 *)(obj + 0x1E8) != 10) {
-        if (ent[8] != *(u8 *)(obj + 0x689)) {
+    if (obj->unk1E8 != 10) {
+        if (ent[8] != *(u8 *)((char *)obj + 0x689)) {
             v = 5;
         } else {
             v = 0;
         }
     } else {
-        if (key == *(u8 *)(obj + 0x5F6)) {
+        if (key == obj->unk5F6) {
             v = 5;
         } else {
             v = 0;

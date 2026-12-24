@@ -5,6 +5,7 @@
  * Position from func_0882900C, scaled by a table, or the
  * centre of a D_09CDEF40 entry when its third output is zero.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -27,9 +28,9 @@ extern f32 D_0893887C[];
 extern f32 D_08938880[];
 extern Ent D_09CDEF40[];
 
-extern void func_0882900C(char *, f32 *, f32 *, f32 *, u16);
+extern void func_0882900C(Unk089CBBEC *, f32 *, f32 *, f32 *, u16);
 
-s32 func_088290A4(char *arg0, f32 *x, f32 *y, u16 idx) {
+s32 func_088290A4(Unk089CBBEC *arg0, f32 *x, f32 *y, u16 idx) {
     f32 z;
     s32 k;
     Ent *e;

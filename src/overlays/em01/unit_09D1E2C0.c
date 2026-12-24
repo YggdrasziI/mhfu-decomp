@@ -1,6 +1,7 @@
 /* unit_09D1E2C0: module em01 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1E2C0_em01.
  */
+#include "unk_ui.h"
 #include "unk_objects.h"
 
 /* func_09D1E2C0_em01 (em01.ovl, ULES01213): byte state machine at +0x1D5
@@ -14,7 +15,7 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern char D_09D355A0_em01[];
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 
 void func_09AC5228(UnkObj_A *p, s32 idx, s32 a2, s32 a3);
 void func_08865E40(UnkObj_A *p);
@@ -26,7 +27,7 @@ void func_09AD8880(UnkObj_A *p, s32 id, char *tbl);
 void func_09AC8CF8(UnkObj_A *p, char *q);
 s32 func_09C40040(u16 idx, char *pos);
 void func_09ACFE38(UnkObj_A *p);
-void func_08844390(char *a, UnkObj_A *p);
+void func_08844390(Unk089CBBEC *a, UnkObj_A *p);
 void func_09D1A3D0_em01(UnkObj_A *p, u8 a1);
 
 void func_09D1E2C0_em01(UnkObj_A *p) {

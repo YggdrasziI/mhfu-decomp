@@ -6,6 +6,7 @@
  * for the prologue stores, and the first `lui` is scheduled before `sw s0`.
  * Declaring the other globals `const` as well breaks the match.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -23,26 +24,26 @@ extern u16 D_0893B680, D_0893B682;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 
-extern void func_0882DCA0(char *, s32, u16, u16, u16, s32);
-extern void func_0884711C(char *, u16, u16, u16, u16);
-extern void func_0882A9DC(char *, u16, u16, s32);
-extern void func_0882C7B4(char *, u16, u16, s16, s16, s32, u8, u8, u8, s32, s32);
-extern void func_08832B98(char *, s32);
-extern u8 func_0882693C(char *, s32);
+extern void func_0882DCA0(Unk089CBBEC *, s32, u16, u16, u16, s32);
+extern void func_0884711C(Unk089CBBEC *, u16, u16, u16, u16);
+extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
+extern void func_0882C7B4(Unk089CBBEC *, u16, u16, s16, s16, s32, u8, u8, u8, s32, s32);
+extern void func_08832B98(Unk089CBBEC *, s32);
+extern u8 func_0882693C(Unk089CBBEC *, s32);
 extern u16 *func_08856884(Unk089CC438 *, s32);
-extern void func_0882E0D0(char *, u16, u16, u16, u16, u16, s8);
+extern void func_0882E0D0(Unk089CBBEC *, u16, u16, u16, u16, u16, s8);
 extern void func_08890DE8(char *, s8, u8);
-extern s32 func_088474DC(char *, u8, s32);
-extern void func_088471D8(char *, u16, u16, u16, u16, u8);
+extern s32 func_088474DC(Unk089CBBEC *, u8, s32);
+extern void func_088471D8(Unk089CBBEC *, u16, u16, u16, u16, u8);
 
-void func_08845C68(char *arg0) {
+void func_08845C68(Unk089CBBEC *arg0) {
     char *p;
     s32 flag;
     s16 off;
     u16 y;
     s8 c;
 
-    p = *(char **)(arg0 + 0x530);
+    p = ((char *)arg0->unk530);
     flag = *(u8 *)(p + 0x5F3) != 1;
     func_0882DCA0(arg0, D_0893B654, D_0893B656, D_0893B658, D_0893B65A, 0xFF);
     func_0884711C(arg0, D_0893B660, D_0893B662, D_0893B664, D_0893B666);

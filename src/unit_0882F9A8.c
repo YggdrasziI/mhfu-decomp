@@ -4,6 +4,7 @@
  * Builds a box from the template arg1 (func_0882FA24, no offsets) in a
  * stack buffer, then draws it with func_0882F580 and the other arguments.
  */
+#include "unk_ui.h"
 
 typedef int s32;
 
@@ -12,9 +13,9 @@ typedef struct {
 } Box;
 
 extern void func_0882FA24(Box *, char *, char *, short, short);
-extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
+extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
 
-void func_0882F9A8(char *arg0, char *arg1, char *arg2, s32 arg3, s32 arg4, s32 arg5)
+void func_0882F9A8(Unk089CBBEC *arg0, char *arg1, char *arg2, s32 arg3, s32 arg4, s32 arg5)
 {
     Box box;
 

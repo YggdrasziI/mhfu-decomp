@@ -6,6 +6,7 @@
  * two: the original sets no $a1 before this call (it holds a leftover of an
  * earlier call or of the switch), and every two-argument form adds code.
  */
+#include "unk_ui.h"
 
 /* func_09A62878_game_task: step machine on the word at +0x44, each step
  * falls through to the next; returns 1 when all steps are done.
@@ -25,7 +26,7 @@ extern char *D_09A4F0D0;
 extern char *D_09A4F0C4;
 extern char *D_08A62C7C;
 extern char *D_08A631A0;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A62D8C;
 
 extern void func_088DDBD8(char *, s32, u16, s32);
@@ -40,7 +41,7 @@ extern s32 func_088DCEBC(char *, s32);
 extern void func_088DC774(char *);
 extern s32 func_088DCA10(char *, s32);
 extern u8 func_09A62F50_game_task(char *);
-extern s32 func_0883F0CC(char *);
+extern s32 func_0883F0CC(Unk089CBBEC *);
 extern u16 func_08871444(char *);
 extern void func_08890144(char *, s32, s32);
 extern s32 func_088901E0(char *, ...);

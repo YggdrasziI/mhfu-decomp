@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 
 typedef int s32;
 typedef short s16;
@@ -16,9 +17,9 @@ typedef struct {
 
 extern Size_08939DE4 D_08939DE4;
 extern Size_08939DE4 D_08939DF0;
-extern void func_0882BE60(s32, u16, u16, u16, u16, s32, s32, s32, s32);
+extern void func_0882BE60(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, s32, s32);
 
-void func_08832684(s32 arg0, u16 arg1, u16 arg2, u16 arg3, u16 arg4, s32 arg5) {
+void func_08832684(Unk089CBBEC *arg0, u16 arg1, u16 arg2, u16 arg3, u16 arg4, s32 arg5) {
     Size_08939DE4 *a = (Size_08939DE4 *)(s32)&D_08939DE4;
     Size_08939DE4 *b = (Size_08939DE4 *)(s32)&D_08939DF0;
 

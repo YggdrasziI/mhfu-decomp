@@ -6,6 +6,7 @@
  * C++: the code only matches when compiled as C++ (structure copied member
  * by member).
  */
+#include "unk_ui.h"
 
 typedef int s32;
 typedef short s16;
@@ -37,7 +38,7 @@ typedef struct {
 
 extern "C" {
 
-Rec *func_0881ED64(s32 arg0, Rec *arg1, u8 arg2, char *arg3) {
+Rec *func_0881ED64(Unk089CBBEC *arg0, Rec *arg1, u8 arg2, char *arg3) {
     Ent *e;
 
     arg1->unk0 = arg1->unk4 = 0;

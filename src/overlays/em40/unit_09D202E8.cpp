@@ -3,6 +3,8 @@
  * Same code as func_09D20C80_em20 (src/overlays/em20/unit_09D20C80.cpp) with another
  * sub-object layout at 0x790 and the D_09BB89B0[].unk158 entry read before the switch.
  */
+#include "unk_ui.h"
+
 /* func_09D202E8_em40 (em40.ovl, ULES01213) */
 #pragma exceptions off
 
@@ -89,7 +91,7 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern Ent D_09CDEF40[];
 extern UnkRec1D0_A D_09BB89B0[];
 extern char D_09D38D40_em40[];
@@ -103,7 +105,7 @@ void func_09ACFC00(Obj *o, Vec *out);
 s32 func_09C40040(u16 idx, Vec *pos);
 void func_09ACFE38(Obj *o);
 void func_09AB9070(Obj *o, Vec *v);
-void func_08844390(char *a, Obj *o);
+void func_08844390(Unk089CBBEC *a, Obj *o);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {

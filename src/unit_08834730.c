@@ -4,28 +4,29 @@
  * still in assembly. Its jump table (0x08930F40-0x08930F74) is linked from
  * this unit.
  */
+#include "unk_ui.h"
 
 typedef int s32;
 typedef unsigned char u8;
 
-extern void func_08816F24(char *);
-extern void func_088172D8(char *);
-extern void func_088180CC(char *);
-extern void func_08818264(char *);
-extern void func_088188A8(char *);
-extern void func_088188B4(char *);
-extern void func_08838E30(char *);
-extern void func_08838F58(char *);
-extern void func_08839824(char *);
-extern void func_08839F64(char *);
-extern void func_0883AB4C(char *);
-extern void func_0883B870(char *);
-extern void func_0883D290(char *);
-extern void func_0883488C(void *p, int a);
-extern void func_0881908C(char *);
+extern void func_08816F24(Unk089CBBEC *);
+extern void func_088172D8(Unk089CBBEC *);
+extern void func_088180CC(Unk089CBBEC *);
+extern void func_08818264(Unk089CBBEC *);
+extern void func_088188A8(Unk089CBBEC *);
+extern void func_088188B4(Unk089CBBEC *);
+extern void func_08838E30(Unk089CBBEC *);
+extern void func_08838F58(Unk089CBBEC *);
+extern void func_08839824(Unk089CBBEC *);
+extern void func_08839F64(Unk089CBBEC *);
+extern void func_0883AB4C(Unk089CBBEC *);
+extern void func_0883B870(Unk089CBBEC *);
+extern void func_0883D290(Unk089CBBEC *);
+extern void func_0883488C(Unk089CBBEC *p, int a);
+extern void func_0881908C(Unk089CBBEC *);
 
-void func_08834730(char *arg0) {
-    u8 *p = (u8 *)(arg0 + 0x1118);
+void func_08834730(Unk089CBBEC *arg0) {
+    u8 *p = (u8 *)((char *)arg0 + 0x1118);
 
     switch (p[0]) {
     case 0:
@@ -75,7 +76,7 @@ void func_08834730(char *arg0) {
         }
         break;
     }
-    if (*(s32 *)(arg0 + 0x5E8) & 4) {
+    if (arg0->unk5E8 & 4) {
         func_0881908C(arg0);
     }
 }

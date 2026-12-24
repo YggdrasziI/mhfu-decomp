@@ -7,6 +7,7 @@
  * - The colour expression is written at each of its two uses and the
  *   parameters are s32 masked at each use; locals change the registers.
  */
+#include "unk_ui.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -69,7 +70,7 @@ static inline void submit(List *list, Packet *pkt, s32 layer) {
     }
 }
 
-void func_0882D6F0(char *arg0, u16 x, u16 y, u16 w, u16 h, s32 r, s32 g, s32 b) {
+void func_0882D6F0(Unk089CBBEC *arg0, u16 x, u16 y, u16 w, u16 h, s32 r, s32 g, s32 b) {
     Packet pkt;
 
     pkt.nVtx = 4;
@@ -84,5 +85,5 @@ void func_0882D6F0(char *arg0, u16 x, u16 y, u16 w, u16 h, s32 r, s32 g, s32 b) 
     pkt.w[1] = y & 0xFFFF;
     pkt.w[2] = (((x & 0xFFFF) + (w & 0xFFFF)) << 16) | (((u32)((r & 0xFF) * 32) >> 8) | (((u32)((g & 0xFF) * 32) >> 8) << 5) | (((u32)((b & 0xFF) * 32) >> 8) << 10) | 0x8000);
     pkt.w[3] = ((y & 0xFFFF) + (h & 0xFFFF)) & 0xFFFF;
-    submit(D_08A62C40, &pkt, *(u8 *)(arg0 + 0x534));
+    submit(D_08A62C40, &pkt, arg0->unk534);
 }

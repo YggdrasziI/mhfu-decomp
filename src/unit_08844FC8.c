@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -26,8 +27,8 @@ extern u8 D_0893ABAC[];
 extern u8 D_0893ABAD[];
 extern u8 D_0893ABAE[];
 
-extern void func_0882CC9C(char *, s16 *, u8, u8, u8, s32);
-extern void func_08845270(char *, s32, s32, s16, s32);
+extern void func_0882CC9C(Unk089CBBEC *, s16 *, u8, u8, u8, s32);
+extern void func_08845270(Unk089CBBEC *, s32, s32, s16, s32);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -88,7 +89,7 @@ static inline void vec_tfm3(Vec *dst, Mtx *mtx, Vec *src) {
     }
 }
 
-void func_08844FC8(char *arg0, u16 a, f32 x, f32 y, f32 z, s32 idx) {
+void func_08844FC8(Unk089CBBEC *arg0, u16 a, f32 x, f32 y, f32 z, s32 idx) {
     s16 pts[8];
     Mtx m;
     Vec v;

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 
 /* func_0881C098: paged cursor update over pages of 8 entries. */
 
@@ -12,9 +13,9 @@ typedef unsigned short u16;
 extern s32 D_08A62D8C;
 
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
-extern s32 func_0881C2E4(char *, u8 *, s32, u8);
+extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, s32, u8);
 
-void func_0881C098(char *arg0, u8 *arg1, s32 arg2, u8 arg3) {
+void func_0881C098(Unk089CBBEC *arg0, u8 *arg1, s32 arg2, u8 arg3) {
     u8 i;
 
     for (i = 0; ; i += 8) {

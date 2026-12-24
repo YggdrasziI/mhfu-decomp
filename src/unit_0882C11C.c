@@ -11,6 +11,7 @@
  *   before the colour.
  * submitC is the helper matched in func_08825148 (unit_08825148.c).
  */
+#include "unk_ui.h"
 
 typedef unsigned char u8;
 typedef short s16;
@@ -44,7 +45,7 @@ typedef struct {
 extern Sprite D_089391A8[];
 extern List *D_08A62C40;
 
-extern void func_088314A0(char *, s32, s32);
+extern void func_088314A0(Unk089CBBEC *, s32, s32);
 extern s32 func_088596C8(List *, s32 *, s32, s32);
 
 static inline void submitC(List *list, PacketC *pkt, s32 layer) {
@@ -82,7 +83,7 @@ static inline void submitC(List *list, PacketC *pkt, s32 layer) {
     }
 }
 
-void func_0882C11C(char *arg0, s32 x, s32 y, s16 w, s16 h, s32 r, s32 g, u8 b, u8 a, s32 idx) {
+void func_0882C11C(Unk089CBBEC *arg0, s32 x, s32 y, s16 w, s16 h, s32 r, s32 g, u8 b, u8 a, s32 idx) {
     PacketC pkt;
     Sprite *spr;
     u32 col;
@@ -107,5 +108,5 @@ void func_0882C11C(char *arg0, s32 x, s32 y, s16 w, s16 h, s32 r, s32 g, u8 b, u
     pkt.w[5] = (a << 24) | col;
     pkt.w[6] = (((y & 0xFFFF) + h) << 16) | (((x & 0xFFFF) + w) & 0xFFFF);
     pkt.w[7] = 0;
-    submitC(D_08A62C40, &pkt, *(u8 *)(arg0 + 0x534));
+    submitC(D_08A62C40, &pkt, arg0->unk534);
 }

@@ -14,6 +14,7 @@
  * reads of D_08A631A0 + 0xF7A554 keep their `lui at` form only with block
  * locals for the phase.
  */
+#include "unk_ui.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 
@@ -33,18 +34,18 @@ extern u8 D_08938861[][4];
 extern u8 D_08938862[][4];
 extern u8 D_08938863[][4];
 
-extern void func_08842D3C(char *);
-extern void func_088428EC(char *);
-extern void func_0882A9DC(char *, u16, u16, s32);
-extern void func_0882C7B4(char *, u16, u16, s16, s16, s32, u8, u8, u8, s32, s32);
-extern void func_0882AC18(char *, u16, u16, u16, u16, s32);
-extern void func_0882D6F0(char *, u16, u16, u16, u16, s32, s32, s32);
-extern void func_08842BE4(char *, u8);
-extern void func_088429EC(char *, s32);
+extern void func_08842D3C(Unk089CBBEC *);
+extern void func_088428EC(Unk089CBBEC *);
+extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
+extern void func_0882C7B4(Unk089CBBEC *, u16, u16, s16, s16, s32, u8, u8, u8, s32, s32);
+extern void func_0882AC18(Unk089CBBEC *, u16, u16, u16, u16, s32);
+extern void func_0882D6F0(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, s32);
+extern void func_08842BE4(Unk089CBBEC *, u8);
+extern void func_088429EC(Unk089CBBEC *, s32);
 extern s32 func_09A6F9A8(char *);
-extern void func_088415D0(char *);
+extern void func_088415D0(Unk089CBBEC *);
 extern u8 func_088DAB94(UnkObj_A *, s16);
-extern void func_0882B94C(char *, u16, u16, u8, u8, u8, u8, s32);
+extern void func_0882B94C(Unk089CBBEC *, u16, u16, u8, u8, u8, u8, s32);
 
 static inline float sin_vfpu(float x) {
     float r;
@@ -60,19 +61,19 @@ static inline float sin_vfpu(float x) {
     return r;
 }
 
-void func_08841100(char *arg0) {
-    char *p;
+void func_08841100(Unk089CBBEC *arg0) {
+    UnkObj_A *p;
     s16 v;
     s16 w;
     s32 alpha;
     s32 k;
-    char *q;
+    UnkObj_A *q;
 
-    if (*(s32 *)(arg0 + 0x1194) & 0x10) {
+    if (arg0->unk1194 & 0x10) {
         return;
     }
-    p = *(char **)(arg0 + 0x530);
-    switch (*(u8 *)(p + 0x1E8)) {
+    p = arg0->unk530;
+    switch (p->unk1E8) {
     case 10:
         func_08842D3C(arg0);
         return;
@@ -81,7 +82,7 @@ void func_08841100(char *arg0) {
         func_088428EC(arg0);
         return;
     case 7:
-        v = *(s16 *)(p + 0x1140);
+        v = *(s16 *)((char *)p + 0x1140);
         func_0882A9DC(arg0, 0x3E, 0x2C, 0x1A2);
         func_0882C7B4(arg0, 0xA2, 0x2C, 4, 6, 0xFF, 0xFF, 0xFF, 0xFF, 0x1A2, 1);
         func_0882AC18(arg0, 0x42, 0x2C, 0x60, 6, 0x1A3);
@@ -90,7 +91,7 @@ void func_08841100(char *arg0) {
             if (w > 0x60) {
                 w = 0x60;
             }
-            if (*(s16 *)(p + 0x610) != 0) {
+            if (p->unk610 != 0) {
                 u32 phase;
                 float ang;
 
@@ -106,12 +107,12 @@ void func_08841100(char *arg0) {
         break;
     case 9:
         func_08842BE4(arg0, 2);
-        q = *(char **)(arg0 + 0x530);
-        if ((bool) (*(s32 *)(q + 0x410) & 8) == 1) {
-            if (*(u8 *)(q + 0x67C) <= 0) {
+        q = arg0->unk530;
+        if ((bool) (q->unk410 & 8) == 1) {
+            if (*(u8 *)((char *)q + 0x67C) <= 0) {
                 func_088429EC(arg0, 0);
             }
-            if ((u8) func_09A6F9A8(p) == 1) {
+            if ((u8) func_09A6F9A8((char *)p) == 1) {
                 func_088429EC(arg0, 1);
             }
         }
@@ -120,7 +121,7 @@ void func_08841100(char *arg0) {
         func_088415D0(arg0);
         break;
     }
-    k = (u8) func_088DAB94((UnkObj_A *)p, *(s16 *)(p + 0x10F2));
+    k = (u8) func_088DAB94(p, *(s16 *)((char *)p + 0x10F2));
     func_0882A9DC(arg0, 0x3C, 0x20, D_08938858[k]);
     if (D_08938860[k][0] != 0) {
         u32 phase;

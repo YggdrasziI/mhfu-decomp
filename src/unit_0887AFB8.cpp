@@ -16,6 +16,7 @@
  * for the bar width) and both text widths through `n` (reused later for the
  * bar lengths): fresh locals or direct arguments swap registers.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -28,7 +29,7 @@ typedef unsigned short u16;
 extern "C" {
 
 extern char *D_089CBBE8;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_08A631A8;
@@ -50,11 +51,11 @@ extern u16 D_089B5418;
 extern u16 D_089B543C;
 
 extern void func_08890E08(char *, s8);
-extern void func_08825DA8(char *);
+extern void func_08825DA8(Unk089CBBEC *);
 extern void func_08879488(char *);
 extern void func_08890E38(char *, s8);
 extern void func_08890DE8(char *, s8, u8);
-extern void func_0882A9DC(char *, u16, u16, s32);
+extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_08890DFC(char *, s16, s16);
 extern void func_08892004(char *, char *, ...);
 extern char *func_09A63198(s32, u16);
@@ -68,13 +69,13 @@ extern void func_088912BC(char *, s16, s16, s32);
 extern void func_088920A8(char *, s16, s16, char *, ...);
 extern s32 func_08890F70(char *, char *);
 extern int func_088167F4(char *, char *);
-extern void func_08832684(char *, u16, u16, u16, u16, s32);
-extern void func_0882D6F0(char *, u16, u16, u16, u16, s32, s32, s32);
+extern void func_08832684(Unk089CBBEC *, u16, u16, u16, u16, s32);
+extern void func_0882D6F0(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, s32);
 
 void func_0887AFB8(char *arg0) {
     char text[0x100];
     s16 pos[12] = {0x40, 0x40, 0x19E, 0x40, 0x40, 0x50, 0x19E, 0x50, 0x40, 0x60, 0x160, 0x18};
-    char *g = D_089CBBEC;
+    Unk089CBBEC *g = D_089CBBEC;
     char *src;
     s16 x;
     s16 y;
@@ -84,7 +85,7 @@ void func_0887AFB8(char *arg0) {
     float v;
     s16 n;
 
-    g[0x534] = 9;
+    ((char *)g)[0x534] = 9;
     func_08890E08(D_08A631A8, 0);
     func_08825DA8(g);
     func_08879488(arg0);

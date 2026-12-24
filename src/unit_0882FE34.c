@@ -8,6 +8,7 @@
  * - Statement order of the packet fills sets the saved registers of the
  *   parameters (found by a hill-climb over statement moves).
  */
+#include "unk_ui.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -34,8 +35,8 @@ typedef struct {
 extern List *D_08A62C40;
 
 extern s32 func_088596C8(List *, s32 *, s32, s32);
-extern void func_08832B98(char *, s32);
-extern void func_088314A0(char *, s32, s32);
+extern void func_08832B98(Unk089CBBEC *, s32);
+extern void func_088314A0(Unk089CBBEC *, s32, s32);
 
 static inline void submit(List *list, Packet *pkt, s32 layer) {
     s32 i;
@@ -72,7 +73,7 @@ static inline void submit(List *list, Packet *pkt, s32 layer) {
     }
 }
 
-void func_0882FE34(char *arg0, u16 u, u16 v, u16 x, u16 y) {
+void func_0882FE34(Unk089CBBEC *arg0, u16 u, u16 v, u16 x, u16 y) {
     Packet pkt;
 
     func_08832B98(arg0, 1);
@@ -92,6 +93,6 @@ void func_0882FE34(char *arg0, u16 u, u16 v, u16 x, u16 y) {
     pkt.w[3] = ((y + 0x24) << 16) | (x + 0x24);
     pkt.w[5] = (u16)(v + 0x33);
     pkt.w[4] = ((u + 0x33) << 16) | 0xFFFF;
-    submit(D_08A62C40, &pkt, *(u8 *)(arg0 + 0x534));
+    submit(D_08A62C40, &pkt, arg0->unk534);
     func_08832B98(arg0, 0);
 }

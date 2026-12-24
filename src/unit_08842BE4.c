@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_objects.h"
 
 /* func_08842BE4 (ULES01213)
@@ -24,10 +25,10 @@ extern u16 D_0893B5F4;
 extern u16 D_0893B5F6;
 
 extern u8 func_088DAB94(UnkObj_A *, s16);
-extern void func_0882B624(char *, u16, u16, s32, s32, s32, s32, s32);
+extern void func_0882B624(Unk089CBBEC *, u16, u16, s32, s32, s32, s32, s32);
 
-void func_08842BE4(char *arg0, u8 arg1) {
-    char *p = *(char **)(arg0 + 0x530);
+void func_08842BE4(Unk089CBBEC *arg0, u8 arg1) {
+    UnkObj_A *p = arg0->unk530;
     s32 r;
     u16 x;
     u16 y;
@@ -44,19 +45,19 @@ void func_08842BE4(char *arg0, u8 arg1) {
         y = D_0893B5EE;
         break;
     case 1:
-        x = D_0893B5F0 + (12 - *(u8 *)(p + 0x67D)) * 4;
+        x = D_0893B5F0 + (12 - *(u8 *)((char *)p + 0x67D)) * 4;
         y = D_0893B5F2;
         break;
     case 2:
-        if (func_088DAB94((UnkObj_A *)p, *(s16 *)(p + 0x10F2)) == 0) {
+        if (func_088DAB94(p, *(s16 *)((char *)p + 0x10F2)) == 0) {
             g = (u8)(b = 0);
         }
         x = D_0893B5F4;
         y = D_0893B5F6;
         break;
     }
-    n = *(u8 *)(p + 0x67D);
-    sel = n - *(u8 *)(p + 0x67C);
+    n = *(u8 *)((char *)p + 0x67D);
+    sel = n - *(u8 *)((char *)p + 0x67C);
     mode = 0x1D;
     if (n > 0) {
         do {

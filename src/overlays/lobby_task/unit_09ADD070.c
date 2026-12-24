@@ -1,6 +1,7 @@
 /* unit_09ADD070: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ADD070_lobby_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -43,15 +44,15 @@ typedef struct Menu {
     u8 unkA0;
 } Menu;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern ItemData D_0899D198[];
 extern s32 D_08A62C50;
 extern s32 D_08A62D8C;
 extern s32 D_09A4F0C4;
 
-extern void func_0881C098(char *, u8 *, u16, u8);
-extern void func_088292AC(char *, u8);
+extern void func_0881C098(Unk089CBBEC *, u8 *, u16, u8);
+extern void func_088292AC(Unk089CBBEC *, u8);
 extern s16 func_08850EC4(Unk089CC438 *);
 extern u16 func_08853ABC(Unk089CC438 *, u16, u16, u16);
 extern s32 func_0885C498(s32, s32);
@@ -64,7 +65,7 @@ extern u8 func_09AE7F08_lobby_task(Menu *, Unk089CC438_390 *);
 extern void func_09AE7F70_lobby_task(Menu *, u16, u8);
 
 #define SOUND(a, b) func_08883988(D_08A62D8C, a, b, 0, 0, 0, 0, 0, 0)
-#define HELP (*(u16 *)(D_089CBBEC + 0x5FC))
+#define HELP (D_089CBBEC->unk5FC)
 
 u16 func_09ADD070_lobby_task(Menu *arg0, u16 pad) {
     Unk089CC438_390 *e;
@@ -125,7 +126,7 @@ u16 func_09ADD070_lobby_task(Menu *arg0, u16 pad) {
                     ItemData *d = &D_0899D198[e->unk0];
 
                     if (e->unk0 != 0 && d->unk16 != 0) {
-                        s8 *f = (s8 *)(D_089CBBEC + 0x5FF);
+                        s8 *f = &D_089CBBEC->unk5FF;
 
                         if (*f == 0) {
                             if (pad & 0x8000) {

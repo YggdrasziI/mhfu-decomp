@@ -10,6 +10,7 @@
  *   s32 callee parameter: a u8 parameter masks into another register.
  * - The call result goes to an s32 local first (callee returns s32).
  */
+#include "unk_ui.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -19,10 +20,10 @@ extern u8 D_0893AA5C[];
 extern u8 D_0893AA5D[];
 extern u8 D_0893AA5E[];
 
-extern s32 func_088303B8(char *, s32, s32);
-extern void func_0882BE60(char *, u16, u16, u16, u16, s32, s32, s32, s32);
+extern s32 func_088303B8(Unk089CBBEC *, s32, s32);
+extern void func_0882BE60(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, s32, s32);
 
-void func_0882E53C(char *arg0, s32 arg1, u8 col, u16 x, u16 y, u16 w, u16 h) {
+void func_0882E53C(Unk089CBBEC *arg0, s32 arg1, u8 col, u16 x, u16 y, u16 w, u16 h) {
     s32 r;
 
     arg1 = (u8)arg1;

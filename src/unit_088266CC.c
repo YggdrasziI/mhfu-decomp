@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -14,7 +15,7 @@ extern Unk089CC438 *D_089CC438;
 extern char *D_09A0B544;
 extern void func_088911A0(char *, char *);
 
-void func_088266CC(char *arg0, Unk09A652A0 *arg1) {
+void func_088266CC(Unk089CBBEC *arg0, Unk09A652A0 *arg1) {
     char *p;
 
     if ((s32)((*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 1) {

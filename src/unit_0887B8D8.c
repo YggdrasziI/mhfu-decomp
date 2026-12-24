@@ -4,6 +4,7 @@
  *
  * Optimized for speed: divisions by a constant are multiplications.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -21,15 +22,15 @@ extern u16 D_089B53EC;
 extern u16 D_089B53F0;
 extern u16 D_089B53F4;
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
 extern s32 D_09A44C5C;
 
 extern int sprintf(char *, char *, ...);
-extern void func_08825DA8(char *);
-extern void func_0882A9DC(s32, u16, u16, s32);
-extern void func_0882DCA0(s32, s32, s32, s32, s32, s32);
-extern void func_08832548(s32, s32);
+extern void func_08825DA8(Unk089CBBEC *);
+extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
+extern void func_0882DCA0(Unk089CBBEC *, s32, s32, s32, s32, s32);
+extern void func_08832548(Unk089CBBEC *, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_0887941C(s32, s32, char *);
 extern void func_08890DE8(char *, s8, u8);
@@ -41,16 +42,16 @@ extern char *func_09A63198(s32, u16);
 
 void func_0887B8D8(char *arg0) {
     char text[0x100];
-    char *g = D_089CBBEC;
+    Unk089CBBEC *g = D_089CBBEC;
     s32 n;
     u64 mask;
     s32 i;
 
-    g[0x534] = 9;
+    ((char *)g)[0x534] = 9;
     func_08890E08((s32) D_08A631A8, 0);
     func_08825DA8(g);
-    func_08832548((s32) D_089CBBEC, 0);
-    func_0882DCA0((s32) D_089CBBEC, 0x18, 0x30, 0x1B0, 0xB0, 0xFF);
+    func_08832548(D_089CBBEC, 0);
+    func_0882DCA0(D_089CBBEC, 0x18, 0x30, 0x1B0, 0xB0, 0xFF);
     func_08890E38(D_08A631A8, 0);
     func_08890DE8(D_08A631A8, 0x10, 0x10);
     func_0887941C((s32) arg0, 0x40, func_09A63198(D_09A44C5C, D_089B53F0));
@@ -66,7 +67,7 @@ void func_0887B8D8(char *arg0) {
         sprintf(text, func_09A63198(D_09A44C5C, D_089B53AE));
         func_08890DFC(D_08A631A8, 0x190, 0xC0);
         func_08892004(D_08A631A8, &D_089A8870, text);
-        func_0882A9DC((s32) D_089CBBEC, 0x17E, 0xBF, 0x33);
+        func_0882A9DC(D_089CBBEC, 0x17E, 0xBF, 0x33);
     }
     func_08890DFC(D_08A631A8, 0x40, 0xC0);
     func_08892004(D_08A631A8, func_09A63198(D_09A44C5C, D_089B53EC), *(s16 *)(arg0 + 0xAA) / 30);

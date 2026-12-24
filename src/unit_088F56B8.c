@@ -10,7 +10,7 @@
  *
  * Optimized for speed: the division by 24 is a multiplication.
  */
-
+#include "unk_ui.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -26,7 +26,7 @@ typedef struct {
     /* 0x6 */ s16 h;
 } Rect;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A0;
 extern char *D_08A631A8;
 extern s32 D_09B22D70;
@@ -42,10 +42,10 @@ extern u16 D_089B84D4;
 extern u16 D_089B84D6;
 extern s16 D_089B84F8;
 
-extern void func_08825DA8(char *);
-extern void func_0882A9DC(char *, u16, u16, s32);
-extern void func_0882D8DC(char *, u16, u16, u16, u16, u8, u8, u8, u8);
-extern void func_0882F580(char *, u16 *, char *, s32, s32, s32);
+extern void func_08825DA8(Unk089CBBEC *);
+extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
+extern void func_0882D8DC(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8, u8);
+extern void func_0882F580(Unk089CBBEC *, u16 *, char *, s32, s32, s32);
 extern void func_08890E08(char *, s8);
 extern void func_08890E38(char *, s8);
 extern void func_088912BC(char *, s16, s16, u16 *);
@@ -59,7 +59,7 @@ void func_088F56B8(char *arg0, char *arg1, s32 arg2) {
         { 0xBB, 0x2F, 0x69, 0x10 },
         { 0x28, 0x59, 0xE0, 0x30 },
     };
-    char *temp;
+    Unk089CBBEC *temp;
     s32 i;
     Rect *p;
     s32 x;
@@ -67,7 +67,7 @@ void func_088F56B8(char *arg0, char *arg1, s32 arg2) {
     s32 j;
 
     temp = D_089CBBEC;
-    *(s8 *)(temp + 0x534) = 0xB;
+    temp->unk534 = 0xB;
     func_08890E08(D_08A631A8, 2);
     func_08825DA8(temp);
     {

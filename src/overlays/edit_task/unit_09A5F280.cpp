@@ -1,6 +1,7 @@
 /* unit_09A5F280: module edit_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F280_edit_task.
  */
+#include "unk_ui.h"
 
 /* Three-line menu (state at +0x1C, cursor at +0x30): fade wait, choice, then
  * the next step at +0x4 (pointer to member function) or the exit. */
@@ -21,7 +22,7 @@ typedef void (C::*PMF)();
 extern "C" {
 
 extern char *D_089CC01C;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A0;
 extern s32 D_08A62C6C;
 extern s32 D_08A62D8C;
@@ -30,7 +31,7 @@ extern void func_0884D790(char *, s16, s32);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_088BA5BC(s32, s32, s32, s32);
 extern void func_088BA4F0(s32, s32, u16);
-extern void func_08831F3C(char *, u16, u16, u16, u16, u8, u8, u8);
+extern void func_08831F3C(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8);
 extern void func_09A61DD8_edit_task(char *, s32);
 
 }

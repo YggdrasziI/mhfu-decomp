@@ -4,6 +4,7 @@
  *
  * C++: the code only matches when compiled as C++.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -17,23 +18,23 @@ extern Unk089CC438 *D_089CC438;
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern void func_088567C8(Unk089CC438 *);
 
-s32 func_0889615C(char *arg0) {
+s32 func_0889615C(Unk089CBBEC *arg0) {
     if ((bool) (D_089CC438->unk6AF14 & 0x100) == 0) {
         return 1;
     }
     if ((func_0884FA5C((Unk089CC438 *)((char *)D_089CC438), 0) & 0xFF) == 1) {
         return 1;
     }
-    *(s8 *)(arg0 + 0x10FD) = 0;
-    *(s8 *)(arg0 + 0x10FC) = 0;
+    arg0->unk10FD = 0;
+    arg0->unk10FC = 0;
     func_088567C8((Unk089CC438 *)((char *)D_089CC438));
-    *(s16 *)(arg0 + 0x1104) = 0;
-    *(s8 *)(arg0 + 0x1106) = 8;
-    *(s8 *)(arg0 + 0x1107) = 0;
-    *(s8 *)(arg0 + 0x1108) = 0;
-    *(u8 *)(arg0 + 0x1109) = (u8) ((s32) (*(u8 *)(arg0 + 0x1114) + 7) >> 3);
-    *(s8 *)(arg0 + 0x110A) = (s8) (*(u8 *)(arg0 + 0x1114) - ((*(u8 *)(arg0 + 0x1109) - 1) * 8));
-    *(s32 *)(arg0 + 0x5E8) = (s32) (*(s32 *)(arg0 + 0x5E8) & ~4);
+    arg0->unk1104 = 0;
+    arg0->unk1106 = 8;
+    arg0->unk1107 = 0;
+    arg0->unk1108 = 0;
+    arg0->unk1109 = (u8) ((s32) (arg0->unk1114 + 7) >> 3);
+    arg0->unk110A = (s8) (arg0->unk1114 - ((arg0->unk1109 - 1) * 8));
+    arg0->unk5E8 = (s32) (arg0->unk5E8 & ~4);
     return 0;
 }
 

@@ -1,6 +1,7 @@
 /* unit_09ADCA48: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ADCA48_lobby_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -25,7 +26,7 @@ struct Win {
 
 extern "C" {
 extern char *D_089CBBE4;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 
@@ -62,10 +63,10 @@ extern "C" s32 func_09ADCA48_lobby_task(char *arg0) {
     *(u8 *)(arg0 + 0x5D) = 0;
     *(u8 *)(arg0 + 0x5E) = 0xFF;
     *(u8 *)(arg0 + 0x63) = 0;
-    *(s32 *)(D_089CBBEC + 0x5E8) &= ~4;
-    *(u8 *)(D_089CBBEC + 0x5FE) = 5;
-    *(u16 *)(D_089CBBEC + 0x5FC) = 0;
-    *(s8 *)(D_089CBBEC + 0x5FF) = -1;
+    D_089CBBEC->unk5E8 &= ~4;
+    D_089CBBEC->unk5FE = 5;
+    D_089CBBEC->unk5FC = 0;
+    D_089CBBEC->unk5FF = -1;
     if (*(u8 *)(arg0 + 0x34) == 0) {
         start(D_089CBBE4);
     }

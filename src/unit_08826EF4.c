@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 flag test on a looked-up record, between unrelated code.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 typedef unsigned char u8;
@@ -10,7 +11,7 @@ extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C54;
 extern char *func_0885CA50(char *, char *);
 
-u8 func_08826EF4(char *arg0, char *arg1, char *arg2) {
+u8 func_08826EF4(Unk089CBBEC *arg0, char *arg1, char *arg2) {
     Unk089CC438_4A0 *s = &D_089CC438->unk4A0;
     char *e = func_0885CA50(D_08A62C54, arg2);
     u8 f;

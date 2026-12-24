@@ -3,7 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  * Needs the speed setting (float constant 0.2f built with lui/ori).
  */
-
+#include "unk_ui.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -32,15 +32,15 @@ extern char D_089385D8[];
 
 extern char *func_0885CA50(char *, char *);
 extern void func_08821890(char *, s32);
-extern void func_08821A10(char *, s32, char *);
-extern s32 func_088213E4(char *, s32, s32);
-extern void func_08821924(char *, s32);
+extern void func_08821A10(Unk089CBBEC *, s32, char *);
+extern s32 func_088213E4(Unk089CBBEC *, s32, s32);
+extern void func_08821924(Unk089CBBEC *, s32);
 extern void func_088915B0(char *, s16, s16, s32, char *, ...);
-extern void func_0882D6F0(char *, u16, u16, u16, u16, s32, u8, u8);
-extern void func_0882B624(char *, u16, u16, u8, u8, u8, s32, s32);
-extern void func_0882BE60(char *, u16, u16, u16, u16, u8, u8, u8, s32);
+extern void func_0882D6F0(Unk089CBBEC *, u16, u16, u16, u16, s32, u8, u8);
+extern void func_0882B624(Unk089CBBEC *, u16, u16, u8, u8, u8, s32, s32);
+extern void func_0882BE60(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8, s32);
 
-void func_08821080(char *arg0, s32 arg1, char *arg2, s16 arg3, s16 arg4) {
+void func_08821080(Unk089CBBEC *arg0, s32 arg1, char *arg2, s16 arg3, s16 arg4) {
     char *e;
     s32 n;
     s32 r;
@@ -64,7 +64,7 @@ void func_08821080(char *arg0, s32 arg1, char *arg2, s16 arg3, s16 arg4) {
     if (*(u8 *)(arg2 + 1) == 5) {
         e = func_0885CA50(D_08A62C54, arg2);
         n = *(u8 *)(e + 9);
-        func_08821890(arg0, arg1);
+        func_08821890((char *)arg0, arg1);
         func_08821A10(arg0, arg1, arg2);
         r = func_088213E4(arg0, arg1, n);
         func_08821924(arg0, arg1);

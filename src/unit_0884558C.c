@@ -9,6 +9,7 @@
  * - The u coordinates are halved with an explicit (s16) cast: the original
  *   extends them again (seh) before the sra.
  */
+#include "unk_ui.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -51,7 +52,7 @@ typedef struct {
 extern Sprite D_08939874;
 extern List *D_08A62C40;
 
-extern void func_088314A0(char *, s32, s32);
+extern void func_088314A0(Unk089CBBEC *, s32, s32);
 extern s32 func_088596C8(List *, s32 *, s32, s32);
 
 static inline void submit(List *list, Packet *pkt, s32 layer) {
@@ -124,7 +125,7 @@ static inline void submitC(List *list, PacketC *pkt, s32 layer) {
     }
 }
 
-void func_0884558C(char *arg0, s16 x, s16 y, s16 w, s16 h, s16 u0, s16 v0, s16 u1, s16 v1, u8 alpha) {
+void func_0884558C(Unk089CBBEC *arg0, s16 x, s16 y, s16 w, s16 h, s16 u0, s16 v0, s16 u1, s16 v1, u8 alpha) {
     PacketC pktc;
     Packet pkt;
     s16 x2;
@@ -135,7 +136,7 @@ void func_0884558C(char *arg0, s16 x, s16 y, s16 w, s16 h, s16 u0, s16 v0, s16 u
     spr = (Sprite *)(s32)&D_08939874;
     func_088314A0(arg0, spr->u, spr->v);
     x2 = x + w;
-    mode = *(u8 *)(arg0 + 0x578);
+    mode = arg0->unk578;
     y2 = y + h;
     if (mode != 0) {
         u0 = (s16)u0 >> 1;
@@ -163,7 +164,7 @@ void func_0884558C(char *arg0, s16 x, s16 y, s16 w, s16 h, s16 u0, s16 v0, s16 u
         pktc.w[5] = (alpha << 24) | 0xFFFFFF;
         pktc.w[6] = (y2 << 16) | (x2 & 0xFFFF);
         pktc.w[7] = 0;
-        submitC(D_08A62C40, &pktc, *(u8 *)(arg0 + 0x534));
+        submitC(D_08A62C40, &pktc, arg0->unk534);
     } else {
         pkt.nVtx = 6;
         pkt.nCmd = 9;
@@ -180,6 +181,6 @@ void func_0884558C(char *arg0, s16 x, s16 y, s16 w, s16 h, s16 u0, s16 v0, s16 u
         pkt.w[3] = (v1 << 16) | u1;
         pkt.w[4] = (x2 << 16) | 0xFFFF;
         pkt.w[5] = y2 & 0xFFFF;
-        submit(D_08A62C40, &pkt, *(u8 *)(arg0 + 0x534));
+        submit(D_08A62C40, &pkt, arg0->unk534);
     }
 }

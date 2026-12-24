@@ -1,6 +1,7 @@
 /* unit_09A60308: 0x09A60308-0x09A60448, overlay option_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A60308_option_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* func_09A60308_option_task: copies a 0x14-byte box description from the
@@ -40,19 +41,19 @@ extern u16 D_09A60CAC_option_task;
 extern u16 D_09A60CAE_option_task;
 extern u32 D_09A60CB0_option_task;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern u16 D_089ACF80[];
 
 extern void func_08890E08(char *, s8);
-extern void func_08825DA8(char *);
+extern void func_08825DA8(Unk089CBBEC *);
 extern char *func_0885151C(Unk089CC438 *, u16);
-extern void func_0882FC50(char *, Box *, char *, s32);
+extern void func_0882FC50(Unk089CBBEC *, Box *, char *, s32);
 
 void func_09A60308_option_task(s32 arg0) {
     Box box;
-    char *st;
+    Unk089CBBEC *st;
     s32 idx;
     s8 mode;
 
@@ -68,7 +69,7 @@ void func_09A60308_option_task(s32 arg0) {
     box.wE = D_09A60CAE_option_task;
     box.l10 = D_09A60CB0_option_task;
     st = D_089CBBEC;
-    st[0x534] = 10;
+    ((char *)st)[0x534] = 10;
     func_08890E08(D_08A631A8, 1);
     func_08825DA8(st);
     box.wE = 0x6A;

@@ -12,6 +12,7 @@
  * - pkt2 is declared before pkt1 (stack slots).
  * submitC is the helper matched in func_08825148 (unit_08825148.c).
  */
+#include "unk_ui.h"
 
 typedef unsigned char u8;
 typedef short s16;
@@ -46,7 +47,7 @@ extern Sprite D_089391A8[];
 extern char *D_08A631A0;
 extern List *D_08A62C40;
 
-extern void func_088314A0(char *, s32, s32);
+extern void func_088314A0(Unk089CBBEC *, s32, s32);
 extern s32 func_088596C8(List *, s32 *, s32, s32);
 
 static inline void submitC(List *list, PacketC *pkt, s32 layer) {
@@ -84,7 +85,7 @@ static inline void submitC(List *list, PacketC *pkt, s32 layer) {
     }
 }
 
-void func_0882B1CC(char *arg0, u16 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, u8 arg6, s32 arg7) {
+void func_0882B1CC(Unk089CBBEC *arg0, u16 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, u8 arg6, s32 arg7) {
     PacketC pkt2;
     PacketC pkt1;
     Sprite *spr;
@@ -126,7 +127,7 @@ void func_0882B1CC(char *arg0, u16 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
         pkt1.w[5] = (arg3 & 0xFF) | ((arg4 & 0xFF) << 8) | ((arg5 & 0xFF) << 16) | ((arg6 & 0xFF) << 24);
         pkt1.w[6] = (((arg2 & 0xFFFF) + spr->h) << 16) | (((arg1 & 0xFFFF) + 0x74) & 0xFFFF);
         pkt1.w[7] = 0;
-        submitC(D_08A62C40, &pkt1, *(u8 *)(arg0 + 0x534));
+        submitC(D_08A62C40, &pkt1, arg0->unk534);
     }
-    submitC(D_08A62C40, &pkt2, *(u8 *)(arg0 + 0x534));
+    submitC(D_08A62C40, &pkt2, arg0->unk534);
 }

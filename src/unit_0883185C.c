@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 
 /* unit_0883185C: 0x0883185C-0x08831CB0 (ULES01213)
  *
@@ -70,7 +71,7 @@ extern u8 func_088125A4(s32, u8, Surface *);
 extern int func_088596C8(s32, u32 *, s32, s32);
 extern void func_0885980C(s32, u32 *);
 
-void func_0883185C(char *arg0, Sprite *arg1) {
+void func_0883185C(Unk089CBBEC *arg0, Sprite *arg1) {
     Tex tex;
     Surface surf;
     s32 n;
@@ -166,6 +167,6 @@ void func_0883185C(char *arg0, Sprite *arg1) {
     }
     p[n++] = 0x10000000;
     p[n++] = 0x08000000;
-    func_088596C8(D_08A62C40, p, n, *(u8 *)(arg0 + 0x534));
+    func_088596C8(D_08A62C40, p, n, arg0->unk534);
     func_0885980C(D_08A62C40, p + n);
 }

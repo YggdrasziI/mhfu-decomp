@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* func_0881A9D8: builds a string of star characters (UTF-8 U+2605). */
@@ -16,12 +17,12 @@ extern u16 D_089AC57A;
 extern char D_08938478;
 extern char *D_08A631A8;
 
-extern char *func_088298E4(s32);
+extern char *func_088298E4(Unk089CBBEC *);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern int strcat(char *, char *);
 extern void func_0889134C(char *, char *, ...);
 
-void func_0881A9D8(s32 arg0, s32 n) {
+void func_0881A9D8(Unk089CBBEC *arg0, s32 n) {
     char buf[64];
     char *p;
     unsigned int v;

@@ -1,6 +1,7 @@
 /* unit_09C222D0: 0x09C222D0-0x09C224C0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C222D0_game_sub.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* func_09C222D0_game_sub: input handler of a two-state sub-menu (state byte
@@ -12,7 +13,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern s32 D_09A0FDC4;
 extern s32 D_09B22D70;
 extern s32 D_09CFB898_game_sub;
@@ -33,7 +34,7 @@ s32 func_09C222D0_game_sub(char *p)
     switch (*(u8 *)(p + 0x152)) {
     case 0:
         if (*(u8 *)(p + 0x160) == 1) {
-            D_089CBBEC[0x1190] = 0;
+            ((char *)D_089CBBEC)[0x1190] = 0;
             **(s8 **)(p + 0x1F4) |= 0x10;
             *(u8 *)(p + 0x151) = 5;
             func_09A78A40(D_09A0FDC4);
@@ -47,7 +48,7 @@ s32 func_09C222D0_game_sub(char *p)
         *(s8 *)(p + 0x157) |= 0x10;
         if (b & 0x4000) {
             if (*(u8 *)(p + 0x166) == 0) {
-                D_089CBBEC[0x1190] = 0;
+                ((char *)D_089CBBEC)[0x1190] = 0;
                 **(s8 **)(p + 0x1F4) |= 0x20;
                 func_09A78A50(D_09A0FDC4);
                 func_09C1B8C0_game_sub(D_09CFB898_game_sub, *(s8 **)(p + 0x1F4), 0);

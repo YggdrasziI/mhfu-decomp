@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_ui.h"
 #pragma optimize_for_size off
 
 
@@ -27,7 +27,7 @@ static inline float sin_vfpu(float x) {
     return r;
 }
 
-u32 func_08838004(char *arg0) {
+u32 func_08838004(Unk089CBBEC *arg0) {
     u32 phase;
     float ang;
 

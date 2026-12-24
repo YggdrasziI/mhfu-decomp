@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -30,16 +31,16 @@ extern char D_089386C0;
 extern char D_089386D4;
 
 extern void func_0882FA24(Box *, char *, char *, s16, s16);
-extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
-extern int func_0882A8B8(char *, s32);
-extern char *func_0883B3D4(char *, s32);
+extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
+extern int func_0882A8B8(Unk089CBBEC *, s32);
+extern char *func_0883B3D4(Unk089CBBEC *, s32);
 extern void func_08890E38(char *, s8);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08891474(char *, s16, s16, char *, ...);
 extern void func_088912BC(char *, s32, s16, char *);
-extern void func_08832E34(char *, s16, s16, s32, s32, s32);
+extern void func_08832E34(Unk089CBBEC *, s16, s16, s32, s32, s32);
 
-void func_08829B58(char *arg0, s32 arg1) {
+void func_08829B58(Unk089CBBEC *arg0, s32 arg1) {
     Box box;
     char *ptrs[4];
     s8 flags[4];
@@ -50,7 +51,7 @@ void func_08829B58(char *arg0, s32 arg1) {
     s32 sel;
     s16 y;
 
-    switch (*(u8 *)(arg0 + 0x589)) {
+    switch (arg0->unk589) {
     case 1:
         if (arg1 == 0) {
             func_0882FA24(&box, &D_089386C0, 0, 0, 0);
@@ -97,7 +98,7 @@ void func_08829B58(char *arg0, s32 arg1) {
             ptrs[n] = 0;
             m = 4;
         }
-        sel = *(s8 *)(arg0 + 0x587);
+        sel = arg0->unk587;
         if (m < sel) {
             sel--;
         }
@@ -115,7 +116,7 @@ void func_08829B58(char *arg0, s32 arg1) {
         }
         break;
     case 0:
-        func_08832E34(arg0, 0xF0, 0x68, *(u8 *)(arg0 + 0x58A), (s32)(*(u8 *)(arg0 + 0x58A) + 1) - (s32)*(u8 *)(arg0 + 0x58B), 0);
+        func_08832E34(arg0, 0xF0, 0x68, arg0->unk58A, (s32)(arg0->unk58A + 1) - (s32)arg0->unk58B, 0);
         break;
     }
 }

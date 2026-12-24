@@ -6,6 +6,7 @@
  * four: the original sets only $a0 before this call, and every four-argument
  * form adds code.
  */
+#include "unk_ui.h"
 #include "unk_nodes.h"
 #include "unk_save.h"
 
@@ -24,7 +25,7 @@ extern "C" {
 
 extern V38 *D_089CC434;
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_089CBBE0;
 extern char *D_089CC01C;
 extern char *D_08A631A0;
@@ -46,8 +47,8 @@ extern s32 D_09CFBBF0;
 extern Unk09D19760 *D_09D19760;
 
 extern void func_08890E08(char *, s8);
-extern void func_08825DA8(char *);
-extern void func_08832548(s32, s32);
+extern void func_08825DA8(Unk089CBBEC *);
+extern void func_08832548(Unk089CBBEC *, s32);
 extern void func_09C1ADE0(s32);
 extern void func_09C1F6B8(s32);
 extern void func_09C28BE8(s32);
@@ -95,9 +96,9 @@ extern void func_088BA860(Unk09A44C60 *);
 extern s32 func_088BBE58(Unk09A44C60 *);
 
 static inline void enter(void) {
-    char *g = D_089CBBEC;
+    Unk089CBBEC *g = D_089CBBEC;
 
-    g[0x534] = 9;
+    ((char *)g)[0x534] = 9;
     func_08890E08(D_08A631A8, 0);
     func_08825DA8(g);
 }
@@ -108,7 +109,7 @@ void func_09A61B78_game_task(char *arg0) {
     s32 r;
 
     enter();
-    func_08832548((s32)D_089CBBEC, 9);
+    func_08832548(D_089CBBEC, 9);
     switch (*(s32 *)(arg0 + 0x34)) {
     case 0:
         if (D_089CC434->vfunc_38() == 0) {
@@ -122,7 +123,7 @@ void func_09A61B78_game_task(char *arg0) {
             func_09C28BE8(D_09CFBBF0);
             func_08855428(D_089CC438);
         }
-        if (*(s32 *)(D_089CBBEC + 0x538) != 0) {
+        if (D_089CBBEC->unk538 != 0) {
             func_08898748(D_09A0B540, 9);
         }
         func_088C349C(D_09A4F060);

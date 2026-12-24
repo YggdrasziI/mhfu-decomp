@@ -4,6 +4,7 @@
  *
  * C++: the code only matches when compiled as C++.
  */
+#include "unk_ui.h"
 #include "unk_save.h"
 
 typedef short s16;
@@ -35,7 +36,7 @@ extern s32 D_09A1FDDC;
 extern Unk09A44C60 *D_09A44C60;
 extern s32 D_09A4F06C;
 extern char func_088129B8;
-extern int func_08816B6C(s32, s16);
+extern int func_08816B6C(Unk089CBBEC *, s16);
 extern int func_0884B234(s32, s16);
 extern int func_0884FA0C(s32, s16);
 extern void func_08859C40(char *, char **);
@@ -93,7 +94,7 @@ char *func_08897ED8(char *arg0, s16 arg1) {
         if ((temp_v0_6 != 0) && (temp_v0_6 != 0)) {
             D_08A62C7C = 0;
         }
-        func_08816B6C((int) (arg0 + 0xF786A0), -1);
+        func_08816B6C((Unk089CBBEC *)(arg0 + 0xF786A0), -1);
         func_0884FA0C((int) (arg0 + 0xF0D760), -1);
         func_088607A8((int) (arg0 + 0xF0D600), -1);
         if ((arg0 + 0xF0C830) != 0) {

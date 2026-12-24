@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function (grid of item slots with a selection
  * cursor and its caption) between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -14,7 +15,7 @@ typedef unsigned short u16;
 
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
 extern s32 D_09A44C5C;
 extern u16 D_089B5574;
@@ -33,22 +34,22 @@ extern char D_08938668[];
 extern char *func_088DCEBC(s32, s32);
 extern int func_08879158(char *);
 extern int func_088790F4(char *);
-extern void func_0882DCA0(char *, s32, s32, s32, s32, s32);
-extern void func_0882BE60(char *, u16, u16, u16, u16, s32, s32, s32, s32);
+extern void func_0882DCA0(Unk089CBBEC *, s32, s32, s32, s32, s32);
+extern void func_0882BE60(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, s32, s32);
 extern void func_08890E38(char *, s8);
 extern void func_08890DE8(char *, s8, u8);
 extern char *func_09A63198(s32, u16);
 extern void func_088920A8(char *, s16, s16, char *, ...);
-extern void func_0882D6F0(char *, u16, u16, u16, u16, s32, s32, s32);
-extern void func_08832B98(char *, s32);
-extern s32 func_088303B8(char *, s32, s32);
-extern void func_0882C11C(char *, u16, u16, s16, s16, s32, u8, u8, u8, s32);
+extern void func_0882D6F0(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, s32);
+extern void func_08832B98(Unk089CBBEC *, s32);
+extern s32 func_088303B8(Unk089CBBEC *, s32, s32);
+extern void func_0882C11C(Unk089CBBEC *, u16, u16, s16, s16, s32, u8, u8, u8, s32);
 extern char *func_08851528(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_0887D02C(s32, s32, char *, s32);
 
-void func_0882545C(char *arg0, s16 sel, u8 dark, s8 hint) {
+void func_0882545C(Unk089CBBEC *arg0, s16 sel, u8 dark, s8 hint) {
     u8 alpha;
     s32 cols;
     Unk089CC438_390 *slot;
@@ -74,7 +75,7 @@ void func_0882545C(char *arg0, s16 sel, u8 dark, s8 hint) {
     s32 cur;
 
     func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-    if (*(u8 *)(arg0 + 0x1218) == 0) {
+    if (arg0->unk1218 == 0) {
         x = 0xE8;
         y = 0x2C;
         cols = 8;
@@ -91,7 +92,7 @@ void func_0882545C(char *arg0, s16 sel, u8 dark, s8 hint) {
     }
     flag = dark;
     alpha = flag == 0 ? 0xFF : 0x60;
-    if (*(u8 *)(arg0 + 0x1218) == 0) {
+    if (arg0->unk1218 == 0) {
         func_0882DCA0(arg0, 0xD8, 0x1C, 0x100, 0xB0, 0xFF);
     } else {
         func_0882DCA0(arg0, 0xD8, 0x38, 0x100, 0x94, 0xFF);

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -23,11 +24,11 @@ extern u8 D_0899D19B[][24];
 
 extern s16 func_0884FB6C(Unk089CC438 *p);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
-extern int func_088966C0(char *, u16);
+extern int func_088966C0(Unk089CBBEC *, u16);
 extern s32 func_088568AC(Unk089CC438 *, s32);
 extern s32 func_08856920(Unk089CC438 *arg0, s32 arg1);
 extern s32 func_088D722C(UnkObj_A *arg0);
-extern void func_08847B74(char *, char *);
+extern void func_08847B74(Unk089CBBEC *, char *);
 }
 
 static inline bool is_own(char *obj) {
@@ -44,7 +45,7 @@ static inline bool locked(char *obj) {
 
 extern "C" {
 
-void func_088476F4(char *arg0, char *arg1) {
+void func_088476F4(Unk089CBBEC *arg0, char *arg1) {
     s16 pad;
     s16 btn;
     Unk089CC438 *g;

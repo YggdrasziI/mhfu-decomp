@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* func_0885A23C */
@@ -57,7 +58,7 @@ extern u8 D_0899D14F;
 extern u16 D_0899D150;
 extern u16 D_0899D152;
 extern u32 D_0899D154;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern char D_0899D114[];
@@ -76,7 +77,7 @@ extern u16 D_089ACA8A;
 extern u16 D_089AD058[];
 extern char *D_09A0B544;
 
-extern void func_0882FC50(char *, Box *, s32, s32);
+extern void func_0882FC50(Unk089CBBEC *, Box *, s32, s32);
 extern void func_08890E38(char *, s8);
 extern void func_08890DE8(char *, s8, u8);
 extern char *func_0885151C(Unk089CC438 *, u16);
@@ -179,7 +180,7 @@ void func_0885A23C(Banner *p) {
         break;
     case 1:
         t = --p->timer;
-        if (t <= 0 || (t < 0x1F && *(s8 *)(D_089CBBEC + 0x10F8) > 0)) {
+        if (t <= 0 || (t < 0x1F && D_089CBBEC->unk10F8 > 0)) {
             p->speed *= -1.0f;
             D_089CC438->unk381 = 0xFF;
             p->state++;

@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_ui.h"
 #pragma optimize_for_size off
 
 
@@ -38,7 +38,7 @@ static inline float sin_vfpu(float x) {
     return r;
 }
 
-u32 func_08844A78(char *arg0, Obj *arg1) {
+u32 func_08844A78(Unk089CBBEC *arg0, Obj *arg1) {
     if (*((u8 *)arg1 + 0x298) == 5 || (u8)arg1->vfunc_44() == 1) {
         u32 phase;
         float ang;
@@ -50,7 +50,7 @@ u32 func_08844A78(char *arg0, Obj *arg1) {
         a = (u8)((s8)(48.0f * sin_vfpu(ang)) + 0x80);
         return a | ((a << 16) | 0xD0000000 | (a << 8));
     }
-    if ((u8)func_09AD8358(arg1) == 1 && func_088D6AC8(*(s32 *)(arg0 + 0x530), 0x5A) != 0) {
+    if ((u8)func_09AD8358(arg1) == 1 && func_088D6AC8((s32)arg0->unk530, 0x5A) != 0) {
         u32 phase;
         float ang;
 
@@ -59,7 +59,7 @@ u32 func_08844A78(char *arg0, Obj *arg1) {
         ang = 9.58737992e-05f * (float)ang;
         return ((s8)(48.0f * sin_vfpu(ang)) + 0x70) | 0xFFF0F000;
     }
-    if (*(u8 *)(arg0 + 0x5E7) < 2) {
+    if (arg0->unk5E7 < 2) {
         u32 phase;
         float ang;
         float s;

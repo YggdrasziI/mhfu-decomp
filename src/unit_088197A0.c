@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -23,9 +24,9 @@ extern Unk089CC438 *D_089CC438;
 
 extern Entry *func_08856884(Unk089CC438 *, s32);
 extern void func_0885C5DC(Entry *, u32);
-extern void func_088198E4(char *, Entry *, s32, s32, s32, s32);
+extern void func_088198E4(Unk089CBBEC *, Entry *, s32, s32, s32, s32);
 
-void func_088197A0(char *arg0, s32 pos, s32 sel, s32 flags, s32 title) {
+void func_088197A0(Unk089CBBEC *arg0, s32 pos, s32 sel, s32 flags, s32 title) {
     Entry buf[24];
     Entry *src;
     Entry *dst;

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function, between unrelated code.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -16,7 +17,7 @@ extern s32 D_09A0B544;
 extern s32 D_08A62D8C;
 extern s32 D_08A62C50;
 extern u16 D_089ACA8C;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 
 extern char *func_088DCEBC(s32, s32);
 typedef struct { u16 a; s16 b; } E;
@@ -24,12 +25,12 @@ extern E *func_0889D7E8(s32, char *);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_0885AF28(s32, u16);
 extern char *func_0885151C(Unk089CC438 *, u16);
-extern u8 func_088307BC(char *, char *);
-extern u8 func_08830728(char *, s8, s16, s16);
+extern u8 func_088307BC(Unk089CBBEC *, char *);
+extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 extern void func_0889D8A8(s32, char *, s32, s32);
 extern void func_09AAEE70(char *, s32, s32, s32);
 
-void func_0883ABE0(char *p, char *q) {
+void func_0883ABE0(Unk089CBBEC *p, char *q) {
     E *e;
     char *w;
     s16 r;
@@ -59,11 +60,11 @@ void func_0883ABE0(char *p, char *q) {
         return;
     }
     func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
-    *(u8 *)(p + 0x580) = 0x96;
+    p->unk580 = 0x96;
     w = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     *(u16 *)(w + 0x5CA) = e->a;
     *(s16 *)(w + 0x5CC) = e->b;
     func_0889D8A8(D_09A0B544, q, 7, 0);
     func_09AAEE70(w, 0, 6, 0);
-    *(u8 *)(p + 0x57E) = 1;
+    p->unk57E = 1;
 }

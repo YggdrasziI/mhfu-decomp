@@ -1,6 +1,7 @@
 /* unit_09AE93F0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE93F0_lobby_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -28,7 +29,7 @@ typedef struct {
     u16 h26;
 } Box;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern u16 D_089AC8CE;
@@ -47,14 +48,14 @@ extern char D_09B0B178_lobby_task[];
 extern int sprintf(char *, char *, ...);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_0882FA24(Box *, char *, char *, s32, s32);
-extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
-extern void func_0882FB38(char *, Box *, u16, u16, s32, s32);
-extern void func_0882FC50(char *, char *, char *, s32);
+extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
+extern void func_0882FB38(Unk089CBBEC *, Box *, u16, u16, s32, s32);
+extern void func_0882FC50(Unk089CBBEC *, char *, char *, s32);
 extern s32 func_08890E48(char *, char *);
 extern void func_088915B0(char *, s16, s16, s8, char *, ...);
-extern void func_0882A9DC(char *, u16, u16, s32);
-extern void func_0881B9A0(char *, s16, s16, u8, u8, s32, u8);
-extern void func_08838894(char *, char *, char *, s32, s32);
+extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
+extern void func_0881B9A0(Unk089CBBEC *, s16, s16, u8, u8, s32, u8);
+extern void func_08838894(Unk089CBBEC *, char *, char *, s32, s32);
 extern void func_09AE9A20_lobby_task(char *, s32, s32, s32);
 
 /* Skill window of an equipment: title, page number, arrows, skills and points. */

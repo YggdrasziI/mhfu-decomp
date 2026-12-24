@@ -1,6 +1,7 @@
 /* unit_09A81388: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A81388_lobby_task.
  */
+#include "unk_ui.h"
 
 /* Draws the icon of a row of the goods list at (x, y), or the "owned" mark. */
 
@@ -24,14 +25,14 @@ typedef struct Item {
     u8 unk2[0x1A];
 } Item;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A0;
 extern s32 D_08A62C54;
 extern Item D_08959F08[];
 
-extern void func_0882B624(char *, u16, u16, u8, u8, u8, s32, s32);
-extern void func_0882E2C0(char *, u16, u16, u16, u16, u16, u8, s32);
-extern void func_08831338(char *, s32, s32, s32, s32, s32, s32, s32, u8);
+extern void func_0882B624(Unk089CBBEC *, u16, u16, u8, u8, u8, s32, s32);
+extern void func_0882E2C0(Unk089CBBEC *, u16, u16, u16, u16, u16, u8, s32);
+extern void func_08831338(Unk089CBBEC *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_0885F354(s32, u8, u16, u8);
 
 #define OWNED(kind) \

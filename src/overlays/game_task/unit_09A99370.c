@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A99370_game_task.
  */
+#include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -32,7 +33,7 @@ typedef struct {
 } List;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A62CB4;
 extern s32 D_08A62D8C;
 extern char *D_08A62D90;
@@ -42,7 +43,7 @@ extern void func_088D5C74(char *, s32, s32, s32);
 extern void func_0884FBA4(Unk089CC438 *, s32);
 extern s32 func_0887E9AC(s32, s32, s32);
 extern void func_0884FC0C(Unk089CC438 *, s32);
-extern void func_08848620(char *);
+extern void func_08848620(Unk089CBBEC *);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_08865CEC(char *, s16);
 extern void func_09A6F4C0_game_task(char *, s32, s16, s16);
@@ -50,7 +51,7 @@ extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern u8 func_08864348(float, char *, s32);
 extern void func_09C6B460(char *, s32);
 extern u16 func_09A99FD0_game_task(char *);
-extern u8 func_08830728(char *, s8, s16, s16);
+extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 extern s32 func_088D72A4(char *, u16, s16, u8);
 extern void func_09A99ED8_game_task(Unk09A652A0 *);
 extern void func_088862A8(char *, s32);

@@ -11,6 +11,7 @@
  * - Store order w[1], w[2], w[4], w[5] sets the registers.
  * submit is the helper matched in func_088F4210 (unit_088F4210.c).
  */
+#include "unk_ui.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -46,7 +47,7 @@ typedef struct {
 extern Sprite D_089391A8[];
 extern List *D_08A62C40;
 
-extern void func_088314A0(char *, s32, s32);
+extern void func_088314A0(Unk089CBBEC *, s32, s32);
 extern s32 func_088596C8(List *, s32 *, s32, s32);
 
 static inline void submit(List *list, Packet *pkt, s32 layer) {
@@ -85,7 +86,7 @@ static inline void submit(List *list, Packet *pkt, s32 layer) {
 }
 
 
-void func_0882C3D0(char *arg0, u16 x, u16 y, u16 w, u16 h, u8 r, u8 g, u8 b, s32 mode, s32 idx) {
+void func_0882C3D0(Unk089CBBEC *arg0, u16 x, u16 y, u16 w, u16 h, u8 r, u8 g, u8 b, s32 mode, s32 idx) {
     Packet pkt;
     Sprite *spr;
 
@@ -122,5 +123,5 @@ void func_0882C3D0(char *arg0, u16 x, u16 y, u16 w, u16 h, u8 r, u8 g, u8 b, s32
     pkt.w[2] = y;
     pkt.w[4] = ((x + w) << 16) | (((u32)(r * 32) >> 8) | (((u32)(g * 32) >> 8) << 5) | (((u32)(b * 32) >> 8) << 10) | 0x8000);
     pkt.w[5] = (y + h) & 0xFFFF;
-    submit(D_08A62C40, &pkt, *(u8 *)(arg0 + 0x534));
+    submit(D_08A62C40, &pkt, arg0->unk534);
 }

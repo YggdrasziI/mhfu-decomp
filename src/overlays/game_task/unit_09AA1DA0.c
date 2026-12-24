@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AA1DA0_game_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* func_09AA1DA0_game_task (game_task.ovl, ULES01213) */
@@ -53,19 +54,19 @@ typedef struct Obj {
 #define B(o, k) (*(u8 *)((char *)(o) + (k)))
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A62D90;
 extern char *D_09C121B0_game_task;
 
-extern s32 func_088268E0(char *, u16 *);
+extern s32 func_088268E0(Unk089CBBEC *, u16 *);
 extern void func_09A6F4C0_game_task(Obj *obj, s32 arg1, s16 a, s16 b);
 extern void func_08865A64(Obj *, s32);
 extern void func_088D5C74(Obj *, s32, s32, s32);
 extern u8 func_08864348(float, char *, s32);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern s32 func_088D72A4(Obj *, u16, s16, u8);
-extern u8 func_08830728(char *, s8, s16, s32);
-extern s16 func_08831FF8(char *, Obj *, u16, s32, u8, s32);
+extern u8 func_08830728(Unk089CBBEC *, s8, s16, s32);
+extern s16 func_08831FF8(Unk089CBBEC *, Obj *, u16, s32, u8, s32);
 extern void func_08885E3C(char *, s16);
 extern void func_088862A8(char *, s32);
 extern void func_09A677F8_game_task(Obj *, s32, s32, s32);

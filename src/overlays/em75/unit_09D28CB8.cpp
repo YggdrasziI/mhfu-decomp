@@ -5,6 +5,7 @@
  * compiler does so only for a static function of the same file). C++ because some functions make
  * virtual calls; the functions first matched as C compile to the same code as C++.
  */
+#include "unk_ui.h"
 #include "unk_nodes.h"
 #pragma exceptions off
 
@@ -1531,12 +1532,12 @@ struct Obj_09D2AB60 {
 };
 
 extern char D_09D58608_em75[];
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern void func_09AD8880(UnkObj_A *, s32, void *);
 extern void func_09ACFC00(UnkObj_A *, void *);
 extern s32 func_09C40040(u16, void *);
 extern void func_09ACFE38(UnkObj_A *);
-extern void func_08844390(void *, UnkObj_A *);
+extern void func_08844390(Unk089CBBEC *, UnkObj_A *);
 extern void func_09AB9070(UnkObj_A *, void *);
 
 void func_09D2AB60_em75(UnkObj_A *p) {

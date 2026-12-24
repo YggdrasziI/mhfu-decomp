@@ -5,6 +5,7 @@
  * The four box globals are `const`: it schedules their loads among the
  * prologue saves. The inner loop keeps its own table index `k` (step 4).
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -29,14 +30,14 @@ extern u16 D_0893B3FC;
 extern u16 D_0893B3FE;
 extern u16 D_089AD030[];
 
-extern void func_0882DCA8(char *, s32, s32, s32, s32, s32);
+extern void func_0882DCA8(Unk089CBBEC *, s32, s32, s32, s32, s32);
 extern void func_08890E38(char *, s8);
 extern void func_08890DE8(char *, s8, u8);
-extern void func_0882F4A4(char *, u16, u16, u16, u16, s32);
+extern void func_0882F4A4(Unk089CBBEC *, u16, u16, u16, u16, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_08891474(char *, s16, s16, char *, ...);
 
-void func_0883B870(char *p) {
+void func_0883B870(Unk089CBBEC *p) {
     s32 i;
     s32 j;
     s32 k;
@@ -49,11 +50,11 @@ void func_0883B870(char *p) {
     func_0882DCA8(p, D_0893B3E8, D_0893B3EA, D_0893B3EC, D_0893B3EE, 0xFF);
     func_08890E38(D_08A631A8, 0);
     func_08890DE8(D_08A631A8, 0xE, 0xE);
-    sel = *(u8 *)(p + 0x57F);
+    sel = p->unk57F;
     row = sel / 4;
     col = sel % 4;
     color = 0x8000C040;
-    if (*(u8 *)(p + 0x580) > 0) {
+    if (p->unk580 > 0) {
         color = 0x80808080;
     }
     func_0882F4A4(p, D_0893B3F8 + D_0893B3F4 * col, D_0893B3FA + D_0893B3F6 * row,

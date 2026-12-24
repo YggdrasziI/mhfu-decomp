@@ -1,6 +1,7 @@
 /* unit_09A9A208: overlay game_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A9A208_game_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -43,7 +44,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C7C;
 extern char *D_08A62CB4;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern void func_09A67778_game_task(Obj *, u16, s32, s32);
 extern u16 func_09A99FD0_game_task(Obj *);
 extern void func_09A8B478_game_task(Obj *);
@@ -53,7 +54,7 @@ extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern u16 func_09AA6A18_game_task(Obj *, char *, u8 *, u8 *);
 extern s32 func_0886C914(char *, Obj *);
 extern s32 func_08872F0C(char *);
-extern s32 func_088966C0(char *, u16);
+extern s32 func_088966C0(Unk089CBBEC *, u16);
 extern s32 func_08874AB0(char *);
 extern s16 func_088D72A4(Obj *, u16, s16, u8);
 extern s32 func_09AA6B88_game_task(Obj *);

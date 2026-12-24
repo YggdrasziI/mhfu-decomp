@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
@@ -26,7 +27,7 @@ extern s32 D_09A4F0C4;
 extern u8 *D_09A0B544;
 extern char *D_089CBBE4;
 extern char *D_089CBBE8;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern u16 D_0893AE68[];
 extern s32 D_09B22D70;
 extern s32 D_09B23820;
@@ -42,20 +43,20 @@ extern Sz D_0893982C;
 extern Rgb D_0893AF74[];
 
 extern void func_08890E08(char *, s8);
-extern void func_08825DA8(char *);
+extern void func_08825DA8(Unk089CBBEC *);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E38(char *, s8);
 extern char *func_088DCEBC(s32, s32);
-extern s32 func_0883B498(char *, s32);
+extern s32 func_0883B498(Unk089CBBEC *, s32);
 extern void func_08814674(char *, float *, float *);
 extern s32 func_088167F4(char *, char *);
-extern void func_0882A9DC(char *, u16, u16, s32);
+extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_088912BC(char *, s16, s16, char *);
 extern s32 func_09A7BFA8(s32);
-extern char *func_088298E4(char *);
+extern char *func_088298E4(Unk089CBBEC *);
 extern s8 func_09A884C8(s32, char *);
 extern u8 func_0889E1BC(u8 *, s32);
-extern void func_0882B624(char *, s32, s32, u8, u8, u8, s32, s32);
+extern void func_0882B624(Unk089CBBEC *, s32, s32, u8, u8, u8, s32, s32);
 
 static inline void mtx_identity(float *m) {
     asm {
@@ -72,7 +73,7 @@ static inline void put_icon(Sz *p, Rgb *c, float *out, s32 h, s32 k) {
                   c->c[0], c->c[1], c->c[2], k, 0);
 }
 
-void func_08835470(char *arg0, s32 arg1) {
+void func_08835470(Unk089CBBEC *arg0, s32 arg1) {
     float mtx[16];
     float in[4];
     float out[4];
@@ -89,22 +90,22 @@ void func_08835470(char *arg0, s32 arg1) {
 
     switch (arg1) {
     case 0:
-        arg0[0x534] = 9;
+        ((char *)arg0)[0x534] = 9;
         break;
     case 1:
-        arg0[0x534] = 10;
+        ((char *)arg0)[0x534] = 10;
         break;
     case 2:
-        arg0[0x534] = 11;
+        ((char *)arg0)[0x534] = 11;
         break;
     case 3:
-        arg0[0x534] = 12;
+        ((char *)arg0)[0x534] = 12;
         break;
     case 4:
-        arg0[0x534] = 13;
+        ((char *)arg0)[0x534] = 13;
         break;
     case 5:
-        arg0[0x534] = 14;
+        ((char *)arg0)[0x534] = 14;
         break;
     }
     func_08890E08(D_08A631A8, (s8)arg1);

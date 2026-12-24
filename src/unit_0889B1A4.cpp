@@ -13,6 +13,7 @@
  * here (the `seh` before the `jal`); func_08858840's third parameter is s32
  * (the byte argument is read before the global).
  */
+#include "unk_ui.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 
@@ -36,7 +37,7 @@ extern char *D_09A0B544;
 extern s32 D_09A4F0C4;
 extern s32 D_09A0FDC4;
 extern char *D_08A631A0;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern s32 D_09CFBBC8;
 extern s32 D_09B22D70;
 extern u16 D_09B05D0A;
@@ -56,7 +57,7 @@ extern void func_09AAEE70(char *, s32, s32, s32);
 extern s32 func_088568AC(char *, u16);
 extern s32 func_088D72A4(UnkObj_A *, u16, s16, u8);
 extern void func_088D8900(UnkObj_A *);
-extern u8 func_08830728(char *, s8, s16, s16);
+extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 extern void func_09AB0928(char *, char *);
 extern void func_09AB0B10(char *, char *);
 extern void func_09AB0E60(char *, char *, char *);
@@ -70,7 +71,7 @@ extern int func_09C26678(s32);
 extern void func_08858840(char *, s32, s32);
 extern char *func_09A7B790(s32, u16);
 extern int sprintf(char *, char *, ...);
-extern u8 func_08830850(char *, char *);
+extern u8 func_08830850(Unk089CBBEC *, char *);
 extern void func_09C27B30(s32, char *, char *);
 extern void func_0889D608(char *);
 extern void func_0889D6EC(char *);

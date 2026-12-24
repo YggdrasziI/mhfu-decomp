@@ -1,6 +1,7 @@
 /* unit_09C27610: 0x09C27610-0x09C278F0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C27610_game_sub.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* unit_09C27610: overlay game_sub.ovl (ULES01213)
@@ -18,7 +19,7 @@ typedef unsigned short u16;
 typedef unsigned long long u64;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern s32 D_09B22D70;
 extern u16 D_09B05D00;
 extern u16 D_09B05D02;
@@ -29,7 +30,7 @@ extern u16 D_089AD120[];
 extern char *func_09A7B790(s32, u16);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
-extern u8 func_08830850(char *, char *);
+extern u8 func_08830850(Unk089CBBEC *, char *);
 
 /* func_09C27610_game_sub: for each of 13 records (stride 0x70 from
  * D_089CC438 + 0x69BEC), prints one line per bit set in a 64-bit mask at

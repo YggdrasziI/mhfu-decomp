@@ -4,11 +4,12 @@
  * still in assembly.
  * Its jump table (0x089310F0-0x08931124) is linked from this unit.
  */
+#include "unk_ui.h"
 
 typedef int s32;
 typedef unsigned char u8;
 
-s32 func_08838AB4(s32 arg0, u8 arg1, u8 arg2) {
+s32 func_08838AB4(Unk089CBBEC *arg0, u8 arg1, u8 arg2) {
     if (arg1 != 0) {
         return 0;
     }

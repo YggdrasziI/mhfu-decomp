@@ -1,6 +1,7 @@
 /* unit_09AB31B8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB31B8_lobby_task.
  */
+#include "unk_ui.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 typedef signed char s8;
@@ -52,7 +53,7 @@ public:
     virtual void vfunc_6C(s32, s32, s32);
 };
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern Menu *D_09B22D70_lobby_task;
 extern Sel *D_09B23938_lobby_task;
 extern f32 D_09B07C98_lobby_task[];
@@ -67,14 +68,14 @@ extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_09C60CA0(UnkObj_A *, s32, s32, s32, s32, f32);
 extern u8 func_08864348(char *, s32, f32);
 extern void func_08890E08(char *, s8);
-extern void func_08825DA8(char *);
+extern void func_08825DA8(Unk089CBBEC *);
 extern void func_08890E38(char *, s8);
 extern void func_08890DE8(char *, s8, u8);
 extern char *func_09A7B790_lobby_task(Menu *, u16);
 extern void func_08891474(char *, s16, s16, char *, ...);
 extern s32 func_08890E48(char *, char *);
-extern void func_08838B08(char *, s16, s16, s16, s16, u32, u8);
-extern void func_0882A9DC(char *, u16, u16, s32);
+extern void func_08838B08(Unk089CBBEC *, s16, s16, s16, s16, u32, u8);
+extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 }
 
 /* Timed button action: charges a gauge from the counter +0x1D6, then picks one of four results. */
@@ -82,7 +83,7 @@ extern "C" void func_09AB31B8_lobby_task(UnkObj_A *o) {
     s32 sel;
     s32 sum;
     s32 i;
-    char *g;
+    Unk089CBBEC *g;
     char *a;
     char *t;
     s16 w;
@@ -169,7 +170,7 @@ extern "C" void func_09AB31B8_lobby_task(UnkObj_A *o) {
             }
         } else {
             g = D_089CBBEC;
-            *(u8 *)(g + 0x534) = 9;
+            g->unk534 = 9;
             func_08890E08(D_08A631A8, 0);
             func_08825DA8(g);
             func_08890E38(D_08A631A8, 0);

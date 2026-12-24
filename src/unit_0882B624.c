@@ -10,6 +10,7 @@
  * - Declaration order u0, v0, u1, v1 sets the t1/t2 registers.
  * submit is the helper matched in func_088F4210 (unit_088F4210.c).
  */
+#include "unk_ui.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -45,7 +46,7 @@ typedef struct {
 extern Sprite D_089391A8[];
 extern List *D_08A62C40;
 
-extern void func_088314A0(char *, s32, s32);
+extern void func_088314A0(Unk089CBBEC *, s32, s32);
 extern s32 func_088596C8(List *, s32 *, s32, s32);
 
 static inline void submit(List *list, Packet *pkt, s32 layer) {
@@ -83,7 +84,7 @@ static inline void submit(List *list, Packet *pkt, s32 layer) {
     }
 }
 
-void func_0882B624(char *arg0, u16 x, u16 y, u8 r, u8 g, u8 b, s32 idx, s32 flip) {
+void func_0882B624(Unk089CBBEC *arg0, u16 x, u16 y, u8 r, u8 g, u8 b, s32 idx, s32 flip) {
     Packet pkt;
     Sprite *spr;
     u16 col;
@@ -128,5 +129,5 @@ void func_0882B624(char *arg0, u16 x, u16 y, u8 r, u8 g, u8 b, s32 idx, s32 flip
     pkt.w[13] = 0x10000000;
     pkt.w[14] = 0x08000000;
     pkt.w[7] = 0xC9000100;
-    submit(D_08A62C40, &pkt, *(u8 *)(arg0 + 0x534));
+    submit(D_08A62C40, &pkt, arg0->unk534);
 }

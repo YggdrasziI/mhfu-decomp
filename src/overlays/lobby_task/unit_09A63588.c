@@ -1,6 +1,7 @@
 /* unit_09A63588: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A63588_lobby_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -31,7 +32,7 @@ typedef struct {
 } Dst;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A0;
 extern char *D_08A631A8;
 extern u16 D_089AC578;
@@ -44,9 +45,9 @@ extern u16 D_09B05238_lobby_task[];
 extern u16 D_09B05278_lobby_task;
 extern s8 D_09B0FF90_lobby_task;
 
-extern void func_08825DA8(char *);
-extern void func_0882A9DC(char *, u16, u16, s32);
-extern void func_0882F580(char *, Dst *, char *, s32, s32, s32);
+extern void func_08825DA8(Unk089CBBEC *);
+extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
+extern void func_0882F580(Unk089CBBEC *, Dst *, char *, s32, s32, s32);
 extern void func_0882FA24(Dst *, Src *, s32, s16, s16);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_08890E08(char *, s8);
@@ -60,7 +61,7 @@ void func_09A63588_lobby_task(char *arg0) {
     s16 wid[7] = { 0x18, 0x18, 0x1C, 0x1E, 0x18, 0x1E, 0x18 };
     Dst box;
     s32 lang = *(s32 *)(D_08A631A0 + 0xF7A574);
-    char *font;
+    Unk089CBBEC *font;
     char *title;
     s32 id;
     s16 y;
@@ -76,7 +77,7 @@ void func_09A63588_lobby_task(char *arg0) {
         D_09B0FF90_lobby_task = 1;
     }
     font = D_089CBBEC;
-    *(u8 *)(font + 0x534) = 0xA;
+    font->unk534 = 0xA;
     func_08890E08(D_08A631A8, 1);
     func_08825DA8(font);
     func_0882FA24(&box, &D_09B02DE0_lobby_task, 1, 0, 0);

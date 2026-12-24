@@ -5,6 +5,7 @@
  * of arg3 / 99: two vertices and nine display-list commands, copied to the
  * display list of D_08A62C40.
  */
+#include "unk_ui.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -44,10 +45,10 @@ extern s16 D_089B8414;
 extern s16 D_089B8416;
 extern u16 D_089B8418;
 extern u16 D_089B841A;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern List *D_08A62C40;
 
-extern void func_088314A0(char *, s32, s32);
+extern void func_088314A0(Unk089CBBEC *, s32, s32);
 extern s32 func_088596C8(List *, s32 *, s32, s32);
 
 static inline float sqrt_vfpu(float x) {
@@ -144,5 +145,5 @@ void func_088F4210(char *arg0, s32 arg1, s32 arg2, s32 arg3) {
     pkt.w[3] = ((spr.y + h) << 16) | (spr.x + (s16) w);
     pkt.w[4] = ((arg1 + (s16) w - hx) << 16) | 0xFFFF;
     pkt.w[5] = (arg2 + h - hy) & 0xFFFF;
-    submit(D_08A62C40, &pkt, *(u8 *)(D_089CBBEC + 0x534));
+    submit(D_08A62C40, &pkt, D_089CBBEC->unk534);
 }

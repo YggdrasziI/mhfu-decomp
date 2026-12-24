@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 
 /* func_0881C68C: move a grid cursor (left/right 0xA0, up/down 0x50) with wrap. */
 
@@ -25,7 +26,7 @@ extern s32 D_08A62D8C;
 
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 
-void func_0881C68C(s32 arg0, Grid *g, u16 pad, u8 flag)
+void func_0881C68C(Unk089CBBEC *arg0, Grid *g, u16 pad, u8 flag)
 {
     s16 x = g->x;
     s16 y = g->y;

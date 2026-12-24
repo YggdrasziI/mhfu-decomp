@@ -1,6 +1,7 @@
 /* unit_09C235F0: 0x09C235F0-0x09C23898, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C235F0_game_sub.
  */
+#include "unk_ui.h"
 
 /* func_09C235F0_game_sub: when the word at D_08A631A0 + 0xF7A574 is 3..5,
  * patches D_09CD0598/D_09CD05A0, draws a box, then six rows of strings from D_09B05CE8, greyed (9) when
@@ -39,7 +40,7 @@ typedef struct Style {
 
 extern char *D_08A631A0;
 extern char *D_08A631A8;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern s32 D_09B22D70;
 extern u16 D_09B05CF4;
 extern u16 D_09B05CE8[];
@@ -56,12 +57,12 @@ extern s32 D_09CD05A8_game_sub;
 extern char D_09CD05B0_game_sub;
 
 extern void func_08890E08(char *, s8);
-extern void func_08825DA8(char *);
+extern void func_08825DA8(Unk089CBBEC *);
 extern u8 func_09C27528_game_sub(char *);
 extern char *func_09A7B790(s32, u16);
 extern int sprintf(char *, char *, ...);
 extern void func_0882FA24(Box *, Style *, char *, s16, s16);
-extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
+extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
 extern void func_088915B0(char *, s32, s16, s8, char *, ...);
 extern void func_09C23898_game_sub(char *);
 extern void func_09C23B20_game_sub(char *, s8, s8, u8);
@@ -73,7 +74,7 @@ void func_09C235F0_game_sub(char *arg0)
     Style st;
     char buf[0x20];
     Box box;
-    char *p;
+    Unk089CBBEC *p;
     u16 *tp;
     u16 y;
     s32 i;
@@ -86,7 +87,7 @@ void func_09C235F0_game_sub(char *arg0)
         D_09CD05A0_game_sub = 0x11;
     }
     p = D_089CBBEC;
-    p[0x534] = 10;
+    ((char *)p)[0x534] = 10;
     func_08890E08(D_08A631A8, 1);
     func_08825DA8(p);
     if (!(*(s8 *)(arg0 + 0x157) & 1)) {

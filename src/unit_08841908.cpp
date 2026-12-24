@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -17,11 +18,11 @@ extern "C" s32 D_09A4F0C4;
 extern "C" s32 D_0893ABAC[];
 
 extern "C" char *func_088DCEBC(s32, s32);
-extern "C" void func_08841AB4(char *, Unk09A652A0 *, u16, u16);
-extern "C" void func_08832B98(char *, s32);
-extern "C" void func_08845270(char *, s32, s16, s32, s32);
+extern "C" void func_08841AB4(Unk089CBBEC *, Unk09A652A0 *, u16, u16);
+extern "C" void func_08832B98(Unk089CBBEC *, s32);
+extern "C" void func_08845270(Unk089CBBEC *, s32, s16, s32, s32);
 
-extern "C" void func_08841908(char *p) {
+extern "C" void func_08841908(Unk089CBBEC *p) {
     char *list[4];
     char **lp;
     s32 n;
@@ -31,8 +32,8 @@ extern "C" void func_08841908(char *p) {
     u16 idx;
     s32 v;
 
-    if (*(s32 *)(p + 0x1194) & 0x20) return;
-    list[0] = *(char **)(p + 0x530);
+    if (p->unk1194 & 0x20) return;
+    list[0] = ((char *)p->unk530);
     lp = &list[1];
     n = 1;
     for (i = 0; i < 4; i++) {
@@ -57,7 +58,7 @@ extern "C" void func_08841908(char *p) {
     y = 0x40;
     for (; n > 0; n--) {
         idx = *(u16 *)(*lp + 0x1E6);
-        v = *(s16 *)(p + 0x56C + idx * 2);
+        v = *(s16 *)((char *)p + 0x56C + idx * 2);
         if (v >= 0) {
             func_08845270(p, 0xE, y, v, D_0893ABAC[idx & 3]);
         }

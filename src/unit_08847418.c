@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 
 /* func_08847418: draws a frame from three pieces (0x29, 0x2A, 0x2B). */
 
@@ -18,10 +19,10 @@ typedef struct {
 extern s16 D_08939398;
 extern Unk3AC D_089393AC;
 
-extern void func_0882A9DC(char *, u16, u16, s32);
-extern void func_0882AF70(char *, u16, u16, u16, u16, s32);
+extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
+extern void func_0882AF70(Unk089CBBEC *, u16, u16, u16, u16, s32);
 
-void func_08847418(char *arg0, u16 x, u16 y, u16 w, u16 h) {
+void func_08847418(Unk089CBBEC *arg0, u16 x, u16 y, u16 w, u16 h) {
     Unk3AC *s = (Unk3AC *)(s32)&D_089393AC;
 
     func_0882A9DC(arg0, x, y, 0x29);

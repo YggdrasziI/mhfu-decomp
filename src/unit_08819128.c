@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* func_08819128: draw an entry for a kind and id (a record box for kind 1
@@ -29,18 +30,18 @@ extern u16 D_089AC864;
 extern s32 D_09B22D70;
 extern u16 *D_0893AF34[];
 
-extern void func_0882DCA0(char *, u16, u16, s32, s32, s32);
-extern void func_08819450(char *, u16, s16, s16, s32);
-extern void func_0882E2C0(char *, u16, u16, u16, u16, u16, u8, s32);
-extern u8 func_088303A0(char *, s32);
+extern void func_0882DCA0(Unk089CBBEC *, u16, u16, s32, s32, s32);
+extern void func_08819450(Unk089CBBEC *, u16, s16, s16, s32);
+extern void func_0882E2C0(Unk089CBBEC *, u16, u16, u16, u16, u16, u8, s32);
+extern u8 func_088303A0(Unk089CBBEC *, s32);
 extern void func_08890E38(char *, s8);
 extern void func_08890DE8(char *, s8, u8);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_088920A8(char *, s16, s16, char *, ...);
 extern char *func_09A7B790(s32, u16);
-extern void func_0882FC50(char *, u16 *, char *, s32);
+extern void func_0882FC50(Unk089CBBEC *, u16 *, char *, s32);
 
-void func_08819128(char *arg0, u8 kind, u16 id, s32 arg3) {
+void func_08819128(Unk089CBBEC *arg0, u8 kind, u16 id, s32 arg3) {
     u8 *rec;
     char *s;
     u16 *box;
@@ -53,7 +54,7 @@ void func_08819128(char *arg0, u8 kind, u16 id, s32 arg3) {
 
     if (kind < 8 && id != 0xFFFF) {
         if (kind == 1 && id > 0x18) {
-            flags = *(s32 *)(arg0 + 0x528);
+            flags = arg0->unk528;
             px = 0x48;
             py = 0x28;
             if (flags & 0x200) {
@@ -75,7 +76,7 @@ void func_08819128(char *arg0, u8 kind, u16 id, s32 arg3) {
             func_088920A8(D_08A631A8, bx + 8, by + 0x2A, s, rec[2] + 1);
             func_08890E38(D_08A631A8, 0);
         } else {
-            flags = *(s32 *)(arg0 + 0x528);
+            flags = arg0->unk528;
             if (flags & 0x200) {
                 if (flags & 0x10) {
                     box = D_0893B158;
@@ -84,11 +85,11 @@ void func_08819128(char *arg0, u8 kind, u16 id, s32 arg3) {
                 }
             } else if (flags & 0x100) {
                 box = D_0893B158;
-            } else if (kind == 3 && *(u16 *)(arg0 + 0x5FC) == 8) {
+            } else if (kind == 3 && arg0->unk5FC == 8) {
                 box = D_0893B1A8;
             } else if (kind == 3 && id < 9) {
                 box = D_0893B194;
-            } else if (kind == 3 && *(u16 *)(arg0 + 0x5FC) >= 9) {
+            } else if (kind == 3 && arg0->unk5FC >= 9) {
                 box = D_0893B180;
             } else {
                 box = D_0893B16C;

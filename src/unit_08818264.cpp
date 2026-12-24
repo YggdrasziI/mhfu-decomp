@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* func_08818264 (ULES01213)
@@ -78,20 +79,20 @@ extern u16 D_0893B066;
 
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
-extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
+extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
 extern void func_088915B0(char *, s16, s16, s8, char *, ...);
-extern void func_0882FB38(char *, Box *, u16, u16, s32, s32);
+extern void func_0882FB38(Unk089CBBEC *, Box *, u16, u16, s32, s32);
 extern char *func_0886BEA4(char *, s32);
-extern void func_0882D6F0(char *, u16, u16, u16, u16, s32, s32, s32);
-extern void func_08849D7C(char *);
-extern char *func_088298E4(char *);
-extern void func_0881A8E0(char *, s32, s16, s32);
-extern void func_0881A8F8(char *, s16, s16, u8);
+extern void func_0882D6F0(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, s32);
+extern void func_08849D7C(Unk089CBBEC *);
+extern char *func_088298E4(Unk089CBBEC *);
+extern void func_0881A8E0(Unk089CBBEC *, s32, s16, s32);
+extern void func_0881A8F8(Unk089CBBEC *, s16, s16, u8);
 extern void func_08891474(char *, s16, s16, char *, ...);
 extern void func_08890DFC(char *, s16, s16);
-extern void func_0881A9D8(char *, s32);
+extern void func_0881A9D8(Unk089CBBEC *, s32);
 
-void func_08818264(char *arg0) {
+void func_08818264(Unk089CBBEC *arg0) {
     char text[0x40];
     Box box;
     s32 n;
@@ -99,7 +100,7 @@ void func_08818264(char *arg0) {
     s16 x;
 
     sprintf(text, &D_0893854C, func_0885151C(D_089CC438, D_089AC7C4));
-    if (!(*(s32 *)(arg0 + 0x528) & 0x40)) {
+    if (!(arg0->unk528 & 0x40)) {
         func_0882F580(arg0, &D_0893B040, text, -1, 0xFF, 0);
         func_088915B0(D_08A631A8, 0xFC, 0x86, 0, &D_08938478, func_0885151C(D_089CC438, D_089AC7C6));
         return;
@@ -124,7 +125,7 @@ void func_08818264(char *arg0) {
     box.unk22 = D_0893B062;
     box.unk24 = D_0893B064;
     box.unk26 = D_0893B066;
-    n = *(u8 *)(arg0 + 0x57F);
+    n = arg0->unk57F;
     if ((bool)(D_089CC438->unk6AF14 & 1) == 1) {
         n = (u8)(n + 1);
     }
@@ -134,7 +135,7 @@ void func_08818264(char *arg0) {
     }
     box.text = (s32)(D_089AC7CC + (n & 0xFF) * 26);
     func_0882F580(arg0, &box, text, -1, 0xFF, 0);
-    func_0882FB38(arg0, &box, *(u8 *)(arg0 + 0x57F), *(u8 *)(arg0 + 0x581), 0, 0);
+    func_0882FB38(arg0, &box, arg0->unk57F, arg0->unk581, 0, 0);
     func_088915B0(D_08A631A8, (s16)box.x, box.y + box.h - 2, 0, &D_08938478, func_0886BEA4(D_08A62C7C, 0));
     func_0882D6F0(arg0, box.x, box.y + box.h * 2 - 3, box.w - 0x18, 1, 0x80, 0x80, 0x80);
     switch (m) {

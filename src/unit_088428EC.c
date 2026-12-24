@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 
 /* func_088428EC (ULES01213)
  *
@@ -17,30 +18,30 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern u16 func_088D7AD8(char *, u16, u8);
-extern void func_088429EC(char *, s32);
-extern void func_08842BE4(char *, u8);
+extern void func_088429EC(Unk089CBBEC *, s32);
+extern void func_08842BE4(Unk089CBBEC *, u8);
 
-void func_088428EC(char *arg0) {
-    char *p = *(char **)(arg0 + 0x530);
+void func_088428EC(Unk089CBBEC *arg0) {
+    UnkObj_A *p = arg0->unk530;
 
-    if (*(s16 *)(p + 0x646) == 0) {
-        if ((s32)((*(u32 *)(p + 0x410) & 8) != 0) == 1) {
-            if (func_088D7AD8(p, *(u8 *)(p + 0x686), 1) != 0xFF) {
+    if (p->unk646 == 0) {
+        if ((s32)((*(u32 *)&p->unk410 & 8) != 0) == 1) {
+            if (func_088D7AD8((char *)p, *(u8 *)((char *)p + 0x686), 1) != 0xFF) {
                 func_088429EC(arg0, 2);
             }
         }
         return;
     }
-    func_08842BE4(arg0, *(s8 *)(arg0 + 0x57B) == 0);
-    switch (*(u16 *)(p + 0x324)) {
+    func_08842BE4(arg0, arg0->unk57B == 0);
+    switch (p->unk324) {
     case 0x57C:
     case 0x58E:
     case 0x58F:
         func_088429EC(arg0, 1);
         return;
     default:
-        if (*(u8 *)(p + 0x67C) > 0) return;
-        if ((s32)((*(u32 *)(p + 0x410) & 8) != 0) != 1) return;
+        if (*(u8 *)((char *)p + 0x67C) > 0) return;
+        if ((s32)((*(u32 *)&p->unk410 & 8) != 0) != 1) return;
         func_088429EC(arg0, 0);
         return;
     }

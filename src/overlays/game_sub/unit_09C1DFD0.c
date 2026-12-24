@@ -1,6 +1,7 @@
 /* unit_09C1DFD0: 0x09C1DFD0-0x09C1E210, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1DFD0_game_sub.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 /* func_09C1DFD0_game_sub (overlay game_sub, ULES01213)
@@ -21,7 +22,7 @@ typedef int s32;
 typedef unsigned short u16;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern s32 D_09B22D70;
 extern u16 D_09B04F46;
 extern u16 D_09B05300[];
@@ -35,7 +36,7 @@ extern char D_09CD0030_game_sub[];
 extern char *func_09A7B790(s32, u16);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
-extern u8 func_08830850(char *, char *);
+extern u8 func_08830850(Unk089CBBEC *, char *);
 
 void func_09C1DFD0_game_sub(char *arg0)
 {

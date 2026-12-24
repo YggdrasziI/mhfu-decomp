@@ -3,7 +3,7 @@
  * Searches the 6-byte keys of the D_09A0B544 table (count at 0xEE3,
  * 200-byte records at 0x57C) for the key of entry a1 of D_09A0FDC4.
  */
-
+#include "unk_ui.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -14,7 +14,7 @@ extern s32 memcmp(void *, void *, s32);
 extern char *D_09A0B544;
 extern char *D_09A0FDC4;
 
-s32 func_0883B498(s32 a0, s32 idx) {
+s32 func_0883B498(Unk089CBBEC *a0, s32 idx) {
     s32 i;
     char *key;
 

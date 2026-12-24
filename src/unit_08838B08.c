@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between other units.
  */
+#include "unk_ui.h"
 
 /* func_08838B08: a horizontal alpha-gradient quad (four vertices, colour
  * c, left alpha `left`, right alpha `right`) at (x, y, w, h). Flag bit 7
@@ -33,8 +34,8 @@ typedef struct Col {
 extern char *D_08A631A0;
 extern s32 D_08A62C40;
 
-extern void func_0882C11C(char *, u16, u16, s16, s16, s32, s32, u8, u8, s32);
-extern void func_0882C7B4(char *, u16, u16, s16, s16, s32, u8, u8, u8, s32, s32);
+extern void func_0882C11C(Unk089CBBEC *, u16, u16, s16, s16, s32, s32, u8, u8, s32);
+extern void func_0882C7B4(Unk089CBBEC *, u16, u16, s16, s16, s32, u8, u8, u8, s32, s32);
 extern u32 *func_088597FC(s32);
 extern int func_088596C8(s32, u32 *, s32, s32);
 extern void func_0885980C(s32, u32 *);
@@ -53,7 +54,7 @@ static inline float sin_vfpu(float x) {
     return r;
 }
 
-void func_08838B08(char *arg0, s16 x, s16 y, s16 w, s16 h, Col c, u8 flag) {
+void func_08838B08(Unk089CBBEC *arg0, s16 x, s16 y, s16 w, s16 h, Col c, u8 flag) {
     u32 *p;
     u32 phase;
     float ang;
@@ -127,6 +128,6 @@ void func_08838B08(char *arg0, s16 x, s16 y, s16 w, s16 h, Col c, u8 flag) {
     p[17] = 0x04040004;
     p[18] = 0x10000000;
     p[19] = 0x08000000;
-    func_088596C8(D_08A62C40, p + 12, 8, *(u8 *)(arg0 + 0x534));
+    func_088596C8(D_08A62C40, p + 12, 8, arg0->unk534);
     func_0885980C(D_08A62C40, p + 20);
 }

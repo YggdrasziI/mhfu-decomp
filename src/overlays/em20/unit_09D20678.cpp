@@ -1,6 +1,8 @@
 /* unit_09D20678: module em20 (ULES01213)
  * Bounds (hypothesis): one function, func_09D20678_em20.
  */
+#include "unk_ui.h"
+
 /* func_09D20678_em20 (em20.ovl, ULES01213) */
 #pragma exceptions off
 
@@ -85,7 +87,7 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern Ent D_09CDEF40[];
 extern char D_09D32618_em20[];
 void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
@@ -98,7 +100,7 @@ void func_09ACFC00(Obj *o, Vec *out);
 s32 func_09C40040(u16 idx, Vec *pos);
 void func_09ACFE38(Obj *o);
 void func_09AB9070(Obj *o, Vec *v);
-void func_08844390(char *a, Obj *o);
+void func_08844390(Unk089CBBEC *a, Obj *o);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {

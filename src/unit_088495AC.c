@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* func_088495AC (ULES01213)
@@ -17,26 +18,26 @@ typedef unsigned short u16;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62D8C;
 
-extern s32 func_0881C2E4(char *, u8 *, u16, u8);
+extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, u16, u8);
 extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_08880760(char *, s32);
 
-u16 func_088495AC(char *arg0, u16 arg1) {
+u16 func_088495AC(Unk089CBBEC *arg0, u16 arg1) {
     s8 mode = 0;
 
-    func_0881C2E4(arg0, (u8 *)(arg0 + 0x57F), arg1, 9);
-    *(u16 *)(arg0 + 0x5FC) = *(u8 *)(arg0 + 0x57F);
+    func_0881C2E4(arg0, &arg0->unk57F, arg1, 9);
+    arg0->unk5FC = arg0->unk57F;
     if (arg1 & 0xA0) {
-        switch (*(u8 *)(arg0 + 0x57F)) {
+        switch (arg0->unk57F) {
         case 1:
-            if (*(u8 *)(arg0 + 0x5DC) != 0) {
+            if (arg0->unk5DC != 0) {
                 func_08883988(D_08A62D8C, 0, 0x15, 0, 0, 0, 0, 0, 0);
                 break;
             }
         case 0:
         case 6:
         case 7:
-            *(u8 *)((char *)*(u8 *)(arg0 + 0x57F) + (s32)arg0 + 0x5DC) ^= 1;
+            *(u8 *)((char *)arg0->unk57F + (s32)arg0 + 0x5DC) ^= 1;
             func_08883988(D_08A62D8C, 0, 0x17, 0, 0, 0, 0, 0, 0);
             break;
         case 8:
@@ -46,29 +47,29 @@ u16 func_088495AC(char *arg0, u16 arg1) {
         case 4:
         case 5:
             if (arg1 & 0x80) {
-                if (*(u8 *)((char *)*(u8 *)(arg0 + 0x57F) + (s32)arg0 + 0x5DC) == 0) {
-                    *(u8 *)((char *)*(u8 *)(arg0 + 0x57F) + (s32)arg0 + 0x5DC) = 2;
+                if (*(u8 *)((char *)arg0->unk57F + (s32)arg0 + 0x5DC) == 0) {
+                    *(u8 *)((char *)arg0->unk57F + (s32)arg0 + 0x5DC) = 2;
                 } else {
-                    *(u8 *)((char *)*(u8 *)(arg0 + 0x57F) + (s32)arg0 + 0x5DC) -= 1;
+                    *(u8 *)((char *)arg0->unk57F + (s32)arg0 + 0x5DC) -= 1;
                 }
             } else {
-                *(u8 *)((char *)*(u8 *)(arg0 + 0x57F) + (s32)arg0 + 0x5DC) += 1;
-                if (*(u8 *)((char *)*(u8 *)(arg0 + 0x57F) + (s32)arg0 + 0x5DC) > 2) {
-                    *(u8 *)((char *)*(u8 *)(arg0 + 0x57F) + (s32)arg0 + 0x5DC) = 0;
+                *(u8 *)((char *)arg0->unk57F + (s32)arg0 + 0x5DC) += 1;
+                if (*(u8 *)((char *)arg0->unk57F + (s32)arg0 + 0x5DC) > 2) {
+                    *(u8 *)((char *)arg0->unk57F + (s32)arg0 + 0x5DC) = 0;
                 }
             }
             func_08883988(D_08A62D8C, 0, 0x17, 0, 0, 0, 0, 0, 0);
             break;
         }
     }
-    *(u8 *)((char *)D_089CC438 + 0x70000 - 0x5221) = *(u8 *)(arg0 + 0x5DF);
-    *(u8 *)((char *)D_089CC438 + 0x70000 - 0x5220) = *(u8 *)(arg0 + 0x5E1);
-    *(u8 *)((char *)D_089CC438 + 0x70000 - 0x521F) = *(u8 *)(arg0 + 0x5DE);
-    *(u8 *)((char *)D_089CC438 + 0x70000 - 0x521E) = *(u8 *)(arg0 + 0x5E0);
-    *(u8 *)((char *)D_089CC438 + 0x70000 - 0x521C) = *(u8 *)(arg0 + 0x5E2);
-    *(u8 *)((char *)D_089CC438 + 0x70000 - 0x521B) = *(u8 *)(arg0 + 0x5E3);
+    *(u8 *)((char *)D_089CC438 + 0x70000 - 0x5221) = arg0->unk5DF;
+    *(u8 *)((char *)D_089CC438 + 0x70000 - 0x5220) = arg0->unk5E1;
+    *(u8 *)((char *)D_089CC438 + 0x70000 - 0x521F) = arg0->unk5DE;
+    *(u8 *)((char *)D_089CC438 + 0x70000 - 0x521E) = arg0->unk5E0;
+    *(u8 *)((char *)D_089CC438 + 0x70000 - 0x521C) = arg0->unk5E2;
+    *(u8 *)((char *)D_089CC438 + 0x70000 - 0x521B) = arg0->unk5E3;
     if (mode) {
-        switch (*(u8 *)(arg0 + 0x5E4)) {
+        switch (arg0->unk5E4) {
         case 0:
             mode = 1;
             break;

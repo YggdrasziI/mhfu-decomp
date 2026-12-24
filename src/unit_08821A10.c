@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_objects.h"
 
 typedef unsigned char u8;
@@ -23,13 +24,13 @@ typedef struct {
     Triple t;
 } Rec;
 
-extern u8 func_08821B58(char *, char *, char *);
-extern void func_08821CA8(char *, char *);
+extern u8 func_08821B58(Unk089CBBEC *, char *, char *);
+extern void func_08821CA8(Unk089CBBEC *, char *);
 extern void func_088D897C(char *);
 extern void func_088DAAA0(UnkObj_A *);
 extern u8 func_088DAB94(UnkObj_A *, s16);
 
-void func_08821A10(char *arg0, char *arg1, char *arg2) {
+void func_08821A10(Unk089CBBEC *arg0, char *arg1, char *arg2) {
     Rec *dst;
     Rec *src;
 
@@ -43,11 +44,11 @@ void func_08821A10(char *arg0, char *arg1, char *arg2) {
     dst->h2 = src->h2;
     dst->h4 = src->h4;
     dst->t = src->t;
-    if (*(u8 *)(arg0 + 0x11BF) != src->b1) {
+    if (arg0->unk11BF != src->b1) {
         func_08821CA8(arg0, arg1);
     }
     func_088D897C(arg1);
     func_088DAAA0((UnkObj_A *)arg1);
     *(u8 *)(arg1 + 0x5F2) = func_088DAB94((UnkObj_A *)arg1, *(s16 *)(arg1 + 0x60C));
-    *(u8 *)(arg0 + 0x1206) = 1;
+    arg0->unk1206 = 1;
 }

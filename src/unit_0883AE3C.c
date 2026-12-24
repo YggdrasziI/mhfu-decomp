@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, two slot scans then a result message.
  * Speed setting; saved registers set by the declaration order of the locals.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -16,7 +17,7 @@ extern s32 D_09A4F0C4;
 extern s32 D_09A0B544;
 extern s32 D_08A62D8C;
 extern s32 D_09B22D70;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern u16 D_09B05D0C;
 extern u16 D_09B05D08;
 extern u16 D_09B05D06;
@@ -26,13 +27,13 @@ extern char *func_0889D848(s32, char *);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_0884FB38(Unk089CC438 *, s32);
 extern char *func_09A7B790(s32, u16);
-extern u8 func_088307BC(char *, char *);
+extern u8 func_088307BC(Unk089CBBEC *, char *);
 extern s32 memcmp(void *, void *, s32);
 extern void memcpy(void *, void *, s32);
 extern void func_0889D8A8(s32, char *, s32, s32 *);
 extern void func_09AAEE70(char *, s32, s32, s32);
 
-void func_0883AE3C(char *a, char *b) {
+void func_0883AE3C(Unk089CBBEC *a, char *b) {
     char *key;
     s32 free;
     s32 found;
@@ -93,9 +94,9 @@ void func_0883AE3C(char *a, char *b) {
         return;
     }
     func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
-    *(u8 *)(a + 0x580) = 0x96;
+    a->unk580 = 0x96;
     memcpy(g + 0x5DC, key, 0x10);
     func_0889D8A8(D_09A0B544, b, 0x11, 0);
     func_09AAEE70(g, 0, 6, 0);
-    *(u8 *)(a + 0x57E) = 1;
+    a->unk57E = 1;
 }

@@ -1,6 +1,7 @@
 /* unit_09A5F280: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F280_arcade_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* First step: resets the menu header and takes the saved quest selection. */
@@ -70,7 +71,7 @@ extern u16 D_09A6E50C_arcade_task;
 extern u16 D_09A6E50E_arcade_task;
 extern u16 D_09A6E510_arcade_task;
 extern s32 D_09A6E380_arcade_task[];
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_089CBFFC;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C58;
@@ -81,7 +82,7 @@ extern char *D_09CFBC28;
 
 extern void *memcpy(void *, const void *, unsigned int);
 extern void *memset(void *, int, unsigned int);
-extern void func_088306DC(char *);
+extern void func_088306DC(Unk089CBBEC *);
 extern void func_0884B284(char *);
 extern void func_08852A50(Unk089CC438 *);
 extern void func_08860A04(char *, s16);

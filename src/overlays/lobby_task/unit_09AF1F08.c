@@ -1,6 +1,7 @@
 /* unit_09AF1F08: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AF1F08_lobby_task.
  */
+#include "unk_ui.h"
 
 /* Draws the five rows of the list: name, price, icon; a dashed line for an empty row. */
 
@@ -29,7 +30,7 @@ typedef struct Menu {
     Ent ent[5];
 } Menu;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
 extern s32 D_09B22D70_lobby_task;
 extern u16 D_09B05300_lobby_task[];
@@ -41,7 +42,7 @@ extern u16 D_09B0D64E_lobby_task;
 extern u16 D_09B0D650_lobby_task;
 extern char D_09B0D670_lobby_task[];
 
-extern void func_0882F580(char *, char *, char *, s32, s32, s32);
+extern void func_0882F580(Unk089CBBEC *, char *, char *, s32, s32, s32);
 extern void func_08890E38(char *, s8);
 extern void func_08891474(char *, s16, s16, char *, ...);
 extern char *func_09A7B790_lobby_task(s32, u16);

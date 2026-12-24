@@ -1,6 +1,7 @@
 /* unit_09A60190: module edit_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A60190_edit_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* Character edit screen (state at +0x1C, yes/no cursor at +0x29): item choice,
@@ -34,7 +35,7 @@ typedef struct {
 extern "C" {
 
 extern char *D_089CBBE4;
-extern s32 D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C5C;
@@ -45,7 +46,7 @@ extern s32 D_09A4F0D0;
 
 extern void *memcpy(void *, const void *, u32);
 extern void func_08815964(char *);
-extern void func_0883D66C(s32, s32);
+extern void func_0883D66C(Unk089CBBEC *, s32);
 extern void func_0884FAC4(char *, s32);
 extern void func_0884FAFC(Unk089CC438 *, s32);
 extern s32 func_0884FB38(Unk089CC438 *, s32);

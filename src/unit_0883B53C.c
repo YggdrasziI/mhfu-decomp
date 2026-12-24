@@ -1,4 +1,5 @@
 /* unit_0883B53C: 0x0883B53C-0x0883B870 (ULES01213) */
+#include "unk_ui.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -17,15 +18,15 @@ extern char *D_08A631A8;
 
 extern s32 func_0889DFAC(u8 *, s32);
 extern u8 func_0889E1BC(u8 *, s32);
-extern void func_0882B624(char *, u16, u16, u8, u8, u8, s32, s32);
+extern void func_0882B624(Unk089CBBEC *, u16, u16, u8, u8, u8, s32, s32);
 extern s32 func_0889D7E8(u8 *, u8 *);
 extern s32 func_0889D848(u8 *, u8 *);
-extern void func_0882A9DC(char *, u16, u16, s32);
+extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E38(char *, s8);
 extern void func_088912BC(char *, s16, s16, u8 *);
 
-void func_0883B53C(char *p, s16 x, s16 y, s32 idx, s32 mode) {
+void func_0883B53C(Unk089CBBEC *p, s16 x, s16 y, s32 idx, s32 mode) {
     s16 tx;
     s16 ty;
     s32 col;

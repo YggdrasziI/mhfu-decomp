@@ -1,6 +1,7 @@
 /* unit_09ADCBD0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ADCBD0_lobby_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -19,12 +20,12 @@ typedef void (C::*PMF)();
 
 extern "C" {
 extern char *D_089CBBE4;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
 
 extern u16 func_0884FB6C(Unk089CC438 *);
-extern s32 func_0881C2E4(char *, u8 *, u16, u8);
+extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, u16, u8);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern u16 func_09ADD070_lobby_task(char *, u16);
 extern u16 func_09ADD8B8_lobby_task(char *, u16);
@@ -65,7 +66,7 @@ extern "C" s32 func_09ADCBD0_lobby_task(char *arg0) {
     ret = pad;
     switch (U8(0x38)) {
     case 0:
-        *(s32 *)(D_089CBBEC + 0x5E8) &= ~4;
+        D_089CBBEC->unk5E8 &= ~4;
         if (ret & 0x2000) {
             break;
         }
@@ -89,7 +90,7 @@ extern "C" s32 func_09ADCBD0_lobby_task(char *arg0) {
         U8(0x38)++;
         U8(0x3A) = 0;
         U8(0x39) = 0;
-        *(u8 *)(D_089CBBEC + 0x5FF) = 0;
+        D_089CBBEC->unk5FF = 0;
         SOUND(0, 0x13);
         switch (U8(0x36)) {
         case 1:
@@ -103,7 +104,7 @@ extern "C" s32 func_09ADCBD0_lobby_task(char *arg0) {
             break;
         }
     case 1:
-        *(s32 *)(D_089CBBEC + 0x5E8) |= 4;
+        D_089CBBEC->unk5E8 |= 4;
         switch (U8(0x36)) {
         case 0:
             ret = func_09ADD070_lobby_task(arg0, pad);
@@ -125,7 +126,7 @@ extern "C" s32 func_09ADCBD0_lobby_task(char *arg0) {
             break;
         }
         if (ret & 0x2000) {
-            *(s32 *)(D_089CBBEC + 0x5E8) &= ~4;
+            D_089CBBEC->unk5E8 &= ~4;
             ret &= ~0x2000;
             U8(0x38) = 0;
             FLAGS &= ~1;

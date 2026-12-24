@@ -7,6 +7,7 @@
  * of nine entries of func_088F368C, 3 a yes/no question (+0x25), 4 the
  * confirmation. The second half draws the state.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -22,7 +23,7 @@ typedef unsigned int u32;
 #define SLOT(a, i) ((a) + 0x188 + (i) * SLOT_SIZE)
 #define SLOT_FULL(a, i) ((*(u16 *)(SLOT(a, i) + 0x10) & 0x3F) == 0x3F)
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
@@ -37,10 +38,10 @@ extern u16 D_09B055B6;
 extern u16 D_09B055B8;
 
 extern int sprintf(char *, char *, ...);
-extern void func_08825DA8(char *);
-extern void func_08827918(char *, s32, s32, char *, s32, s32);
-extern void func_0882A9DC(char *, u16, u16, s32);
-extern void func_0882DCA0(char *, s32, s32, s32, s32, s32);
+extern void func_08825DA8(Unk089CBBEC *);
+extern void func_08827918(Unk089CBBEC *, s32, s32, char *, s32, s32);
+extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
+extern void func_0882DCA0(Unk089CBBEC *, s32, s32, s32, s32, s32);
 extern s32 func_088542EC(char *, char *);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_08890DE8(char *, s8, u8);
@@ -82,7 +83,7 @@ static inline s32 count_used(void) {
 }
 
 s32 func_088F2B0C(char *arg0, u16 arg1) {
-    char *temp;
+    Unk089CBBEC *temp;
     char *str;
 
     switch (*(s8 *)(arg0 + 0xD)) {
@@ -189,7 +190,7 @@ s32 func_088F2B0C(char *arg0, u16 arg1) {
         break;
     }
     temp = D_089CBBEC;
-    *(s8 *)(temp + 0x534) = 0xD;
+    temp->unk534 = 0xD;
     func_08890E08(D_08A631A8, 4);
     func_08825DA8(temp);
     func_08890DE8(D_08A631A8, 0xE, 0xE);

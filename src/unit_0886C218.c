@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  * Speed setting (`#pragma optimize_for_size off`): needed to match.
  */
+#include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -27,12 +28,12 @@ typedef struct {
 
 extern char *D_08A631A0;
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern s8 D_089A77BC[];
 extern u16 func_088900C4(char *, s32);
 extern u8 func_088D6A54(UnkObj_A *, u8);
 extern u16 func_088D72A4(UnkObj_A *, u16, s16, u8);
-extern u8 func_08830728(char *, s8, s16, s16);
+extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 
 static inline u8 is_local(UnkObj_A *p) {
     return p->unk1E6 == D_089CC438->unk28;

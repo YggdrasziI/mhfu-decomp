@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* func_088180CC: dispatch on the two state bytes at 0x57E / 0x57F. */
@@ -27,30 +28,30 @@ extern char *D_08A631A8;
 extern u16 D_089AD118;
 extern char D_0893AFB4;
 
-extern void func_08818C94(char *, s32);
+extern void func_08818C94(Unk089CBBEC *, s32);
 extern void func_0882FA24(Box *, char *, char *, s16, s16);
-extern void func_0882F9A8(char *, char *, char *, s32, s32, s32);
-extern void func_0881A30C(char *);
-extern void func_08819E10(char *);
+extern void func_0882F9A8(Unk089CBBEC *, char *, char *, s32, s32, s32);
+extern void func_0881A30C(Unk089CBBEC *);
+extern void func_08819E10(Unk089CBBEC *);
 extern char *func_08857C38(Unk089CC438 *);
-extern void func_08833290(char *, u16, s32, s32, s32);
+extern void func_08833290(Unk089CBBEC *, u16, s32, s32, s32);
 extern void func_08890E38(char *, s8);
 extern void func_08890DE8(char *, s8, u8);
-extern void func_0882DCB0(char *, u16, u16, u16, u16, u8, s32);
+extern void func_0882DCB0(Unk089CBBEC *, u16, u16, u16, u16, u8, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_08891474(char *, s16, s16, char *, ...);
 
-void func_088180CC(char *arg0) {
+void func_088180CC(Unk089CBBEC *arg0) {
     Box box;
 
-    switch (*(u8 *)(arg0 + 0x57E)) {
+    switch (arg0->unk57E) {
     case 0:
         func_08818C94(arg0, 1);
         func_0882FA24(&box, &D_0893AFB4, 0, 0, 0);
-        func_0882F9A8(arg0, &D_0893AFB4, 0, *(u8 *)(arg0 + 0x57F), 0xFF, 0);
+        func_0882F9A8(arg0, &D_0893AFB4, 0, arg0->unk57F, 0xFF, 0);
         break;
     case 1:
-        switch (*(u8 *)(arg0 + 0x57F)) {
+        switch (arg0->unk57F) {
         case 0:
             func_0881A30C(arg0);
             break;

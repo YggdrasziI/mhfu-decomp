@@ -4,6 +4,7 @@
  *
  * Optimized for speed: divisions by a constant are multiplications.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -25,17 +26,17 @@ extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 
 extern int sprintf(char *, char *, ...);
-extern void func_0882A9DC(s32, u16, u16, s32);
-extern void func_0882BE60(char *, u16, u16, u16, u16, s32, s32, s32, s32);
+extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
+extern void func_0882BE60(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, s32, s32);
 extern Slot *func_08856884(Unk089CC438 *, s32);
 extern void func_0889198C(char *, s16, s16, s32, s32, char *, s16, s16);
 
-void func_08842D3C(char *arg0) {
+void func_08842D3C(Unk089CBBEC *arg0) {
     char text[0x10];
-    char *p = *(char **)(arg0 + 0x530);
+    UnkObj_A *p = arg0->unk530;
 
-    if (*(u8 *)(p + 0x5F6) != 0xFF) {
-        Slot *slot = func_08856884(D_089CC438, 0) + *(u8 *)(p + 0x5F6);
+    if (p->unk5F6 != 0xFF) {
+        Slot *slot = func_08856884(D_089CC438, 0) + p->unk5F6;
         u8 *color = (u8 *) &D_0893AA5C[D_0899D19E[slot->unk0 * 0x18] * 4];
         u8 tens = slot->unk2 / 10;
         u8 ones = slot->unk2 % 10;
@@ -59,6 +60,6 @@ void func_08842D3C(char *arg0) {
             x += 0xE;
         }
     } else {
-        func_0882A9DC((s32) arg0, 0x3C, 0x20, 0x17E);
+        func_0882A9DC(arg0, 0x3C, 0x20, 0x17E);
     }
 }

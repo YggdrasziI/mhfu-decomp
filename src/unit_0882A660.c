@@ -5,6 +5,7 @@
  * behind the byte stores; the colours are kept in locals (s16 and s8) and
  * narrowed by the u8 parameters of func_0882C11C.
  */
+#include "unk_ui.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -34,10 +35,10 @@ extern const u8 D_08938712;
 extern const u8 D_08938714;
 extern const s16 D_08938716;
 
-extern void func_0882C11C(char *, u16, u16, s16, s16, u8, u8, u8, u8, s32);
-extern void func_08832A9C(char *, s32);
+extern void func_0882C11C(Unk089CBBEC *, u16, u16, s16, s16, u8, u8, u8, u8, s32);
+extern void func_08832A9C(Unk089CBBEC *, s32);
 
-void func_0882A660(char *arg0, Effect *p) {
+void func_0882A660(Unk089CBBEC *arg0, Effect *p) {
     s16 d;
 
     switch (p->state) {

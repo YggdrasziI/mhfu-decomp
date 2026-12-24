@@ -6,6 +6,7 @@
  * Owns the pointer to member at 0x09B036A0 ({0, -1, func_09A6DDD0_lobby_task}).
  * Owns the pointer to member at 0x09B036B0 ({0, -1, func_09A71338_lobby_task}).
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* Enters a network hall: connects, hall list with its cursor (D_089CC438 + 0x6AF0A) or search of
@@ -28,7 +29,7 @@ typedef void (C::*PMF)();
 extern "C" {
 extern s32 D_08A62C6C;
 extern s32 D_08A62C74;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62D8C;
 extern char *D_08A631A0;
@@ -196,7 +197,7 @@ extern "C" void func_09A70730_lobby_task(char *arg0) {
         break;
     case 6:
         func_0889990C(D_09A0B544, D_089CC438->unk6AF0A);
-        *(s8 *)(D_089CBBEC + 0x536) = D_089CC438->unk6AF0A;
+        D_089CBBEC->unk536 = D_089CC438->unk6AF0A;
         STATE(arg0) = STATE(arg0) + 1;
         break;
     case 7:
@@ -235,7 +236,7 @@ extern "C" void func_09A70730_lobby_task(char *arg0) {
                 STATE(arg0) = 12;
             }
         } else {
-            *(s8 *)(D_089CBBEC + 0x536) = *(s8 *)(arg0 + 0x39);
+            D_089CBBEC->unk536 = *(s8 *)(arg0 + 0x39);
             STATE(arg0) = 8;
         }
         break;

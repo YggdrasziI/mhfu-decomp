@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AA14C0_game_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #include "unk_objects.h"
 
@@ -14,19 +15,19 @@ typedef unsigned short u16;
 typedef float f32;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A62C7C;
 extern char *D_08A62D90;
 
-extern s32 func_088268E0(char *, char *);
+extern s32 func_088268E0(Unk089CBBEC *, char *);
 extern void func_09A6F4C0_game_task(UnkObj_A *obj, s32 arg1, s16 a, s16 b);
-extern u8 func_08830728(char *, s8, s16, s16);
+extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern s32 func_09AAA720_game_task(UnkObj_A *, u16);
 extern void func_0886C218(char *, UnkObj_A *);
-extern s32 func_088966C0(char *, u16);
+extern s32 func_088966C0(Unk089CBBEC *, u16);
 extern void func_088862A8(char *, s32);
 extern u8 func_08864408(float, char *, s32);
 extern void func_09A99ED8_game_task(Unk09A652A0 *);

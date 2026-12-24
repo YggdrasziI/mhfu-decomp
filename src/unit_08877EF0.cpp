@@ -8,6 +8,7 @@
  * .data: the initializer of the local offset table (7 halfwords, then 2 bytes
  * of padding before the .data of unit_08879198).
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -20,7 +21,7 @@ typedef unsigned short u16;
 
 extern "C" {
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_08A631A8;
@@ -53,13 +54,13 @@ extern u16 D_089B53B0;
 extern u16 D_089B53B6;
 extern u16 D_089B53EC;
 
-extern char *func_0882FD68(char *, s32);
+extern char *func_0882FD68(Unk089CBBEC *, s32);
 extern void func_08890E38(char *, s8);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E08(char *, s8);
-extern void func_08825DA8(char *);
-extern void func_08832548(char *, s32);
-extern void func_0882DCA0(char *, s32, s32, s32, s32, s32);
+extern void func_08825DA8(Unk089CBBEC *);
+extern void func_08832548(Unk089CBBEC *, s32);
+extern void func_0882DCA0(Unk089CBBEC *, s32, s32, s32, s32, s32);
 extern char *func_09A63198(s32, u16);
 extern void func_0887941C(char *, s32, char *);
 extern char *func_0885151C(Unk089CC438 *, u16);
@@ -72,11 +73,11 @@ extern float func_08850158(Unk089CC438 *, u8, s32);
 extern u16 func_0885028C(Unk089CC438 *, u8, s32);
 extern u16 func_08850338(Unk089CC438 *, u8, s32);
 extern void func_08891474(char *, s32, s32, char *, ...);
-extern void func_0882A9DC(char *, u16, u16, s32);
+extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_088920A8(char *, s32, s32, char *, ...);
-extern void func_0882AF70(char *, u16, u16, u16, u16, s32);
-extern void func_0882FE34(char *, u16, u16, u8, u8);
-extern s16 func_0881A7A4(char *, char *, s32, s32, s16);
+extern void func_0882AF70(Unk089CBBEC *, u16, u16, u16, u16, s32);
+extern void func_0882FE34(Unk089CBBEC *, u16, u16, u8, u8);
+extern s16 func_0881A7A4(Unk089CBBEC *, char *, s32, s32, s16);
 
 void func_08877EF0(char *arg0) {
     char text[0x100];
@@ -96,10 +97,10 @@ void func_08877EF0(char *arg0) {
     func_08890DE8(D_08A631A8, 0x10, 0x10);
     s16 offs[7] = {0, 0, 8, 8, 8, 8, 0};
     D_089A8898 = D_089A887C[0] = D_089A8878[0] = offs[*(s32 *) (D_08A631A0 + 0xF7A574)] + 0x13C;
-    g = D_089CBBEC;
+    g = (char *)D_089CBBEC;
     g[0x534] = 9;
     func_08890E08(D_08A631A8, 0);
-    func_08825DA8(g);
+    func_08825DA8((Unk089CBBEC *)g);
     func_08832548(D_089CBBEC, 0);
     func_0882DCA0(D_089CBBEC, 0x18, 0x30, 0x1B0, 0xB0, 0xFF);
     func_0887941C(arg0, D_089A8874, func_09A63198(D_09A44C5C, D_089B53AA));

@@ -1,6 +1,7 @@
 /* unit_09A6CC38: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6CC38_arcade_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -12,7 +13,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
 extern Unk089CC438 *D_089CC438;
 extern char *D_09A0B544;
@@ -27,14 +28,14 @@ extern s16 D_09A6E9A4_arcade_task;
 extern s16 D_09A6E9A6_arcade_task;
 
 extern void func_08890E08(char *, s8);
-extern void func_08825DA8(char *);
+extern void func_08825DA8(Unk089CBBEC *);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E38(char *, s8);
-extern void func_08827918(char *, s32, s32, char *, s32, s32);
-extern void func_0882DCA8(char *, s32, s32, s32, s32, s32);
-extern void func_08832884(char *, s32, char *);
+extern void func_08827918(Unk089CBBEC *, s32, s32, char *, s32, s32);
+extern void func_0882DCA8(Unk089CBBEC *, s32, s32, s32, s32, s32);
+extern void func_08832884(Unk089CBBEC *, s32, char *);
 extern void func_08891474(char *, s16, s16, char *, ...);
-extern void func_0882B624(char *, u16, u16, u8, u8, u8, s32, s32);
+extern void func_0882B624(Unk089CBBEC *, u16, u16, u8, u8, u8, s32, s32);
 extern char *func_09A6E348_arcade_task(char *, u16);
 
 /* Draws a two-column list of names and the cursor of the current entry. */
@@ -43,13 +44,13 @@ void func_09A6CC38_arcade_task(char *arg0) {
     s32 i;
     s32 n;
     s32 half;
-    char *g;
+    Unk089CBBEC *g;
     s32 x;
     s32 y;
     s32 cur;
 
     g = D_089CBBEC;
-    *(u8 *)(g + 0x534) = 9;
+    g->unk534 = 9;
     func_08890E08(D_08A631A8, 0);
     func_08825DA8(g);
     func_0882DCA8(D_089CBBEC, 0x4D, 6, 0x146, 0x104, 0xFF);

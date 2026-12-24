@@ -1,7 +1,7 @@
 /* unit_09C1AD18: 0x09C1AD18-0x09C1ADE0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1AD18_game_sub.
  */
-
+#include "unk_ui.h"
 #pragma optimize_for_size off
 /* func_09C1AD18_game_sub: gives each of 16 words at +0x8C a distinct random
  * value 0..15 (next free one after a draw), then clears byte +0x1190 of
@@ -12,7 +12,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern char *D_08A631A0;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern u16 func_088900C4(char *, s32);
 
 void func_09C1AD18_game_sub(char *a0)
@@ -33,5 +33,5 @@ void func_09C1AD18_game_sub(char *a0)
         *(s32 *)(a0 + i * 4 + 0x8C) = k;
         used |= 1 << k;
     }
-    D_089CBBEC[0x1190] = 0;
+    ((char *)D_089CBBEC)[0x1190] = 0;
 }

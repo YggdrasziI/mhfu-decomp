@@ -7,6 +7,7 @@
  * The switch table is emitted in the object's own data (the original is
  * jtbl_08931734, 36 words).
  */
+#include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -22,7 +23,7 @@ typedef unsigned long long u64;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C7C;
 extern char *D_089CC01C;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A62CB4;
 extern char *D_08A631A0;
 extern s32 D_09CFBBC8;
@@ -56,13 +57,13 @@ extern u8 func_0887CA08(char *);
 extern void func_0884FE10(char *, u16);
 extern void func_08857148(Unk089CC438 *, u16, s32);
 extern void func_0886F894(char *);
-extern void func_08823DB0(char *);
+extern void func_08823DB0(Unk089CBBEC *);
 extern void func_088D8900(UnkObj_A *);
 extern void func_088765C0(char *);
 extern void func_08872980(char *);
-extern s32 func_08823E18(char *, s32);
-extern void func_08824B14(char *, s32);
-extern void func_08823DEC(char *);
+extern s32 func_08823E18(Unk089CBBEC *, s32);
+extern void func_08824B14(Unk089CBBEC *, s32);
+extern void func_08823DEC(Unk089CBBEC *);
 extern void func_088739A4(char *);
 extern void func_08873A0C(char *);
 extern void func_08873CC0(char *);

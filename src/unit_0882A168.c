@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function walking 6 entries of 0xC bytes at 0x112A.
  */
+#include "unk_ui.h"
 
 typedef signed char s8;
 typedef int s32;
@@ -9,22 +10,22 @@ typedef int s32;
 extern char *D_08A631A8;
 
 extern void func_08890E08(char *, s8);
-extern void func_08825DA8(char *);
-extern void func_08832A9C(char *, s32);
-extern void func_0882A28C(char *, char *);
-extern void func_0882A43C(char *, char *);
-extern void func_0882A660(char *, char *);
+extern void func_08825DA8(Unk089CBBEC *);
+extern void func_08832A9C(Unk089CBBEC *, s32);
+extern void func_0882A28C(Unk089CBBEC *, char *);
+extern void func_0882A43C(Unk089CBBEC *, char *);
+extern void func_0882A660(Unk089CBBEC *, char *);
 
-void func_0882A168(char *p) {
+void func_0882A168(Unk089CBBEC *p) {
     s32 i;
     char *q;
 
-    p[0x534] = 0xC;
+    ((char *)p)[0x534] = 0xC;
     func_08890E08(D_08A631A8, 3);
     func_08825DA8(p);
     func_08832A9C(p, 1);
     i = 0;
-    q = p;
+    q = (char *)p;
     do {
         if (*(s8 *)(q + 0x112C) == 1) {
             switch (*(s8 *)(q + 0x112D)) {

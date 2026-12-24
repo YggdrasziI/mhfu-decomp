@@ -9,6 +9,7 @@
  * In the 0x3A case the second func_08865CB8 call reuses a2 = 1 left by the
  * compare. C++ for the bool helpers.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #include "unk_objects.h"
 
@@ -22,7 +23,7 @@ extern "C" {
 
 extern char *D_08A62C7C;
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern u8 D_089383E0[];
 extern u16 D_09CE4808[];
 extern u16 D_09CE5008[];
@@ -201,5 +202,5 @@ extern "C" void func_08813594(char *arg0, s32 arg1) {
     }
     func_08813560(arg0, r, p, 0);
     *(u8 *)(arg0 + 0xA0A) = 1;
-    *(s32 *)(D_089CBBEC + 0x528) |= 0x20;
+    D_089CBBEC->unk528 |= 0x20;
 }

@@ -2,11 +2,12 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_ui.h"
 
 typedef unsigned char u8;
 typedef int s32;
 
-extern "C" bool func_08822990(s32 arg0, char *arg1) {
+extern "C" bool func_08822990(Unk089CBBEC *arg0, char *arg1) {
     if (*(u8 *)(arg1 + 0x4E9) == 6) {
         return 1;
     }

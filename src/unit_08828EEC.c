@@ -2,12 +2,13 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 
 typedef int s32;
 typedef unsigned short u16;
 
-s32 func_08828EEC(char *p) {
-    if (*(u16 *)(p + 0x5AC) == 0xFFFF || *(u16 *)(p + 0x5AE) == 0xFFFF) {
+s32 func_08828EEC(Unk089CBBEC *p) {
+    if (p->unk5AC == 0xFFFF || p->unk5AE == 0xFFFF) {
         return 0;
     }
     return 1;

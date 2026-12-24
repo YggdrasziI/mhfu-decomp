@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_objects.h"
 
 typedef unsigned char u8;
@@ -15,7 +16,7 @@ extern char *func_0885CA50(char *, char *);
 extern u8 func_0885CD18(char *arg0, u8 arg1, u16 arg2);
 extern s16 func_088DA398(UnkObj_A *, u8);
 
-void func_08823174(s32 arg0, s32 arg1, u8 *arg2, s16 *arg3, s16 *arg4, s16 *arg5) {
+void func_08823174(Unk089CBBEC *arg0, s32 arg1, u8 *arg2, s16 *arg3, s16 *arg4, s16 *arg5) {
     char *e;
 
     *arg4 = -1;

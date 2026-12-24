@@ -3,6 +3,7 @@
  * Draws the character edit screen; the switch on the step at +0x1C draws the
  * window of the current step.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -67,7 +68,7 @@ typedef struct Edit {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_089CBBE8;
 extern char *D_089CBFFC;
 extern char *D_08A631A8;
@@ -134,14 +135,14 @@ extern char D_09A67E08_edit_task[];
 
 extern int sprintf(char *, char *, ...);
 extern s32 func_088167F4(char *, u16 *);
-extern void func_08825DA8(char *);
-extern void func_08827918(char *, s32, s32, char *, s32, s32);
-extern void func_0882D6F0(char *, u16, u16, u16, u16, s32, s32, s32);
-extern void func_0882DCA0(char *, u16, u16, u16, u16, s32);
-extern void func_0882E604(char *, u16, u16, u16, u8, u8, u8, u8);
-extern void func_08831F3C(char *, u16, u16, u16, u16, u8, u8, u8);
-extern void func_08832684(char *, u16, u16, u16, u16, s32);
-extern void func_08832C60(char *, s32);
+extern void func_08825DA8(Unk089CBBEC *);
+extern void func_08827918(Unk089CBBEC *, s32, s32, char *, s32, s32);
+extern void func_0882D6F0(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, s32);
+extern void func_0882DCA0(Unk089CBBEC *, u16, u16, u16, u16, s32);
+extern void func_0882E604(Unk089CBBEC *, u16, u16, u16, u8, u8, u8, u8);
+extern void func_08831F3C(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8);
+extern void func_08832684(Unk089CBBEC *, u16, u16, u16, u16, s32);
+extern void func_08832C60(Unk089CBBEC *, s32);
 extern void func_0884C22C(char *);
 extern void func_0884C9B8(char *, s32, Model *, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
@@ -160,7 +161,7 @@ extern void func_09A66B08_edit_task(Model *, u8, u8, s32, u8);
 void func_09A61E28_edit_task(Edit *self, u8 full) {
     char buf[0x30];
     Info *info;
-    char *win;
+    Unk089CBBEC *win;
     s32 i;
     s32 j;
     s32 len;
@@ -173,7 +174,7 @@ void func_09A61E28_edit_task(Edit *self, u8 full) {
     }
     info = (Info *)&D_089CC438->unk4A0;
     win = D_089CBBEC;
-    *(u8 *)(win + 0x534) = 9;
+    win->unk534 = 9;
     func_08890E08(D_08A631A8, 0);
     func_08825DA8(win);
     func_08890DE8(D_08A631A8, 14, 14);
@@ -216,7 +217,7 @@ void func_09A61E28_edit_task(Edit *self, u8 full) {
     switch (self->step) {
     case 3:
         win = D_089CBBEC;
-        *(u8 *)(win + 0x534) = 10;
+        win->unk534 = 10;
         func_08890E08(D_08A631A8, 1);
         func_08825DA8(win);
         func_0882DCA0(D_089CBBEC, D_09A67DB8_edit_task, D_09A67DBA_edit_task, D_09A67DBC_edit_task, D_09A67DBE_edit_task, 0xFF);

@@ -1,6 +1,7 @@
 /* unit_09A5F280: 0x09A5F280-0x09A5F8B0, overlay cont_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F280_cont_task.
  */
+#include "unk_ui.h"
 #include "unk_save.h"
 
 typedef int s32;
@@ -14,7 +15,7 @@ typedef struct { f32 a, b; } F2;
 typedef struct { f32 a, b, c; } F3;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_089CBFFC;
 extern char *D_089CC01C;
 extern char *D_08A631A8;
@@ -30,7 +31,7 @@ extern f32 D_09A5FC08_cont_task;
 
 extern s32 __ptmf_test(f32 *);
 extern void func_08890E08(char *, s8);
-extern void func_08825DA8(char *);
+extern void func_08825DA8(Unk089CBBEC *);
 extern void func_0884B284(char *);
 extern void func_08860A04(char *, s16);
 extern void func_0884D790(char *, s16, s32);
@@ -75,10 +76,10 @@ void func_09A5F280_cont_task(char *arg0) {
     F3 sp14;
 
     D_089CC438->unk1C += 1;
-    g = D_089CBBEC;
+    g = (char *)D_089CBBEC;
     *(u8 *)(g + 0x534) = 9;
     func_08890E08(D_08A631A8, 0);
-    func_08825DA8(g);
+    func_08825DA8((Unk089CBBEC *)g);
     switch (*(s32 *)(arg0 + 0x1C)) {
     case 0:
         D_089CC438->unk6AF14 |= 0x20;

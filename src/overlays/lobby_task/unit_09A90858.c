@@ -1,3 +1,4 @@
+#include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -56,7 +57,7 @@ extern u16 D_09B04DD4_lobby_task;
 extern u16 D_09B04DE4_lobby_task;
 extern u16 D_089ACC04[];
 extern u16 D_089ACC44[];
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern char *D_09B22D70_lobby_task;
@@ -68,7 +69,7 @@ extern void func_0889198C(char *, s32, s32, s32, s32, char *, s16, s16);
 extern void func_08890E38(char *, s8);
 extern void func_08890E40(char *, s8);
 extern void func_08891474(char *, s32, s32, char *, ...);
-extern void func_0882DCA0(char *, u16, u16, u16, u16, s32);
+extern void func_0882DCA0(Unk089CBBEC *, u16, u16, u16, u16, s32);
 extern s16 func_08853004(Unk089CC438 *, char *, s16, s16);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern int strcat(char *, char *);

@@ -7,6 +7,7 @@
  * are one `||` guard; the instructions left dead after each `b` (blocks
  * whose first instruction fills a branch-likely slot) come with it.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -75,13 +76,13 @@ extern u16 D_09B04E06;
 extern s32 D_09B22D70;
 
 extern void sprintf(char *, char *, ...);
-extern void func_08819128(char *, u8, u16, s32);
-extern void func_088197A0(char *, s32, s32, s32, s32);
-extern void func_0882A9DC(char *, u16, u16, s32);
-extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
-extern void func_0882F9A8(char *, char *, char *, s32, s32, s32);
+extern void func_08819128(Unk089CBBEC *, u8, u16, s32);
+extern void func_088197A0(Unk089CBBEC *, s32, s32, s32, s32);
+extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
+extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
+extern void func_0882F9A8(Unk089CBBEC *, char *, char *, s32, s32, s32);
 extern void func_0882FA24(Box *, char *, char *, s16, s16);
-extern void func_0882FC50(char *, Frame *, char *, s32);
+extern void func_0882FC50(Unk089CBBEC *, Frame *, char *, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern char *func_08851528(Unk089CC438 *, u16);
 extern s32 func_0885C3DC(char *, u16);
@@ -91,17 +92,17 @@ extern char *func_09A7B790(s32, u16);
 
 }
 
-extern "C" void func_0883E4B8(char *p) {
+extern "C" void func_0883E4B8(Unk089CBBEC *p) {
     Layout layout = {0xE0, 0xB8, 0x0E, 0x0E, 0x00, 0x01, 0x0C, 0x03, 0, 0, 0x8000C040};
     s8 lvl;
     s32 n;
     u8 c;
 
-    if (*(u8 *)(p + 0x52F) <= 2 || *(u8 *)(p + 0x52F) == 7) {
+    if (p->unk52F <= 2 || p->unk52F == 7) {
         return;
     }
-    func_088197A0(p, *(u8 *)(p + 0x586), D_0893AA94[*(u8 *)(p + 0x52F)], 0x10, 0);
-    if (*(s8 *)(p + 0x592) == 0) {
+    func_088197A0(p, p->unk586, D_0893AA94[p->unk52F], 0x10, 0);
+    if (p->unk592 == 0) {
         Frame f = D_0893B0F4;
 
         n = func_08890E48(D_08A631A8, func_0885151C(D_089CC438, D_089AC84C));
@@ -110,22 +111,22 @@ extern "C" void func_0883E4B8(char *p) {
         f.w = ((n >> 1) + 0x20) / 16 * 16;
         f.x = 0xF0 - (f.w >> 1);
         func_0882FC50(p, &f, func_0885151C(D_089CC438, D_089AC84C), 0xFF);
-        *(s32 *)(*(char **)(p + 0x530) + 0x614) &= ~1;
+        p->unk530->unk614 &= ~1;
     } else {
-        lvl = *(s8 *)(p + 0x593);
+        lvl = p->unk593;
         if (lvl < 2) {
-            func_0882FC50(p, (Frame *)&D_0893B108, func_08851528(D_089CC438, *(u16 *)(p + 0x590)), 0xFF);
+            func_0882FC50(p, (Frame *)&D_0893B108, func_08851528(D_089CC438, p->unk590), 0xFF);
         } else {
             char buf[64];
 
-            sprintf(buf, func_0885151C(D_089CC438, D_089AC84E), func_08851528(D_089CC438, *(u16 *)(p + 0x590)), lvl);
+            sprintf(buf, func_0885151C(D_089CC438, D_089AC84E), func_08851528(D_089CC438, p->unk590), lvl);
             func_0882FC50(p, (Frame *)&D_0893B11C, buf, 0xFF);
         }
     }
-    func_08819128(p, 1, *(u16 *)(p + 0x58E), -1);
-    switch (*(u8 *)(p + 0x52F)) {
+    func_08819128(p, 1, *(u16 *)&p->unk58E, -1);
+    switch (p->unk52F) {
     case 4:
-        if (*(u8 *)(p + 0x5DA) == 0) {
+        if (p->unk5DA == 0) {
             func_0882A9DC(p, 0x10E, 0x50, 0x35);
             func_088915B0(D_08A631A8, 0x120, 0x52, 0, func_0885151C(D_089CC438, D_089AC9FE));
         }
@@ -133,15 +134,15 @@ extern "C" void func_0883E4B8(char *p) {
         Box box;
 
         func_0882FA24(&box, (char *)&layout, 0, 0, 0);
-        box.color = D_0893AAB0[*(u8 *)(p + 0x52F)];
-        func_0882F580(p, &box, 0, *(u8 *)(p + 0x58C), 0xFF, 0);
-        c = ((s32)(func_0885C3DC(D_08A62C50, *(u16 *)(p + 0x590)) < *(s8 *)(p + 0x593)) == 0) ? (u8)0 : (u8)10;
+        box.color = D_0893AAB0[p->unk52F];
+        func_0882F580(p, &box, 0, p->unk58C, 0xFF, 0);
+        c = ((s32)(func_0885C3DC(D_08A62C50, p->unk590) < p->unk593) == 0) ? (u8)0 : (u8)10;
         func_088915B0(D_08A631A8, box.x, (s16)box.y, (s8)c, func_09A7B790(D_09B22D70, D_09B04E06));
         func_088915B0(D_08A631A8, box.x, (s16)(box.y + box.h), 0, func_0885151C(D_089CC438, D_089AC600));
         func_088915B0(D_08A631A8, box.x, (s16)(box.y + box.h * 2), 0, func_0885151C(D_089CC438, D_089AC602));
         break;
     }
     case 5:
-        func_0882F9A8(p, &D_0893B130, 0, *(u8 *)(p + 0x537), 0xFF, 0);
+        func_0882F9A8(p, &D_0893B130, 0, p->unk537, 0xFF, 0);
     }
 }

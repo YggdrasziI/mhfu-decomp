@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A76998_lobby_task.
  * Owns the pointer to member at 0x09B039F0 ({0, -1, func_09A6DDD0_lobby_task}).
  */
+#include "unk_ui.h"
 
 typedef int s32;
 typedef short s16;
@@ -17,13 +18,13 @@ typedef void (C::*PMF)();
 extern "C" {
 
 extern char *D_09CFBBF0;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_09B22D70_lobby_task;
 
 extern void func_09C2A410(char *);
-extern void func_08823DB0(char *);
-extern s32 func_08823E18(char *, s32);
-extern void func_08824B14(char *, s32);
+extern void func_08823DB0(Unk089CBBEC *);
+extern s32 func_08823E18(Unk089CBBEC *, s32);
+extern void func_08824B14(Unk089CBBEC *, s32);
 extern void func_09A6C180_lobby_task(char *);
 
 void func_09A76998_lobby_task(char *arg0) {

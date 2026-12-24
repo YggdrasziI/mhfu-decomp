@@ -20,6 +20,7 @@
  * D_089B4E12, D_089B4E16+0x2 / +0x4 for D_089B4E18 / D_089B4E1A, and the ids
  * initializer @N for D_089B4E28 (0x14 bytes).
  */
+#include "unk_ui.h"
 #include "unk_save.h"
 #pragma optimize_for_size off
 
@@ -37,7 +38,7 @@ typedef struct {
     u16 dy;
 } Layout;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern char *D_08A62C54;
@@ -52,7 +53,7 @@ extern Text D_089B4E16[];
 extern u16 D_089AC8E0;
 extern u16 D_089AC8E2;
 
-extern void func_08831338(char *, s16, s32, u16, u16, s32, s32, s32, u8);
+extern void func_08831338(Unk089CBBEC *, s16, s32, u16, u16, s32, s32, s32, u8);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern char *func_0885C968(char *, u8, u16);
 extern void func_088920A8(char *, s16, s16, char *, ...);

@@ -1,6 +1,7 @@
 /* unit_09A66590: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A66590_lobby_task.
  */
+#include "unk_ui.h"
 
 /* Draws the category tabs: the whole list, the opening / closing slide of the selected
  * one (6 frames), or the selected one alone as a title.
@@ -15,7 +16,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
 extern s32 D_09B22D70_lobby_task;
 extern u16 D_09B05C78_lobby_task[];
@@ -24,8 +25,8 @@ extern char D_09B02EC8_lobby_task[];
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E38(char *, s8);
 extern void func_08891474(char *, s16, s16, char *, ...);
-extern void func_08830FAC(char *, u16, u16, u16, u16);
-extern void func_0882B624(char *, u16, u16, u8, u8, u8, s32, s32);
+extern void func_08830FAC(Unk089CBBEC *, u16, u16, u16, u16);
+extern void func_0882B624(Unk089CBBEC *, u16, u16, u8, u8, u8, s32, s32);
 extern char *func_09A7B790_lobby_task(s32, u16);
 
 typedef struct Pos {

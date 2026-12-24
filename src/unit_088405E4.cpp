@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 
 /* func_088405E4 (ULES01213)
  *
@@ -45,12 +46,12 @@ extern u16 D_0893B58C;
 extern u16 D_0893B58E;
 extern u16 D_0893B592;
 
-extern u32 func_08840C24(char *, s32);
-extern u32 func_08840E30(char *);
-extern u32 func_08840F30(char *, s16);
-extern void func_0882A9DC(char *, u16, u16, s32);
-extern void func_0882AC18(char *, u16, u16, u16, u16, s32);
-extern void func_0882D6F0(char *, u16, u16, u16, u16, u8, u8, u8);
+extern u32 func_08840C24(Unk089CBBEC *, s32);
+extern u32 func_08840E30(Unk089CBBEC *);
+extern u32 func_08840F30(Unk089CBBEC *, s16);
+extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
+extern void func_0882AC18(Unk089CBBEC *, u16, u16, u16, u16, s32);
+extern void func_0882D6F0(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8);
 extern s32 func_09A6A708(char *);
 
 static inline s32 scale(float max, s16 v, float k) {
@@ -72,26 +73,26 @@ static inline float sin_vfpu(float x) {
     return r;
 }
 
-void func_088405E4(char *arg0) {
+void func_088405E4(Unk089CBBEC *arg0) {
     Col c1;
     Col c0;
-    char *p;
-    char *q;
+    UnkObj_A *p;
+    UnkObj_A *q;
     s32 w;
     s16 h;
     s16 k;
 
-    if (*(s32 *)(arg0 + 0x1194) & 2) {
+    if (arg0->unk1194 & 2) {
         return;
     }
     c0.w = 0xFF10C010;
     c1.w = 0xFFF0F000;
-    p = *(char **)(arg0 + 0x530);
+    p = arg0->unk530;
     k = (**(V28 **)D_09A4F060).vfunc_28()->f3C;
     switch (k) {
     default:
-        *(s16 *)(arg0 + 0x11A2) = 0;
-        *(s16 *)(arg0 + 0x11A0) = 0;
+        arg0->unk11A2 = 0;
+        arg0->unk11A0 = 0;
         break;
     case 0:
     case 1:
@@ -104,25 +105,25 @@ void func_088405E4(char *arg0) {
         c0.w = func_08840E30(arg0);
         break;
     }
-    q = *(char **)(arg0 + 0x530);
-    w = scale(D_0893B580, *(s16 *)(q + 0x41E), 0.01f);
+    q = arg0->unk530;
+    w = scale(D_0893B580, q->unk41E, 0.01f);
     func_0882AC18(arg0, D_0893B57C, D_0893B57E, w, D_0893B582, 3);
     func_0882A9DC(arg0, D_0893B57C + w, D_0893B586, 5);
-    q = *(char **)(arg0 + 0x530);
-    if (*(s16 *)(q + 0x2E4) > 0) {
-        if (*(s16 *)(arg0 + 0x560) < *(s16 *)(q + 0x41C)) {
+    q = arg0->unk530;
+    if (q->unk2E4 > 0) {
+        if (arg0->unk560 < *(s16 *)((char *)q + 0x41C)) {
             func_0882D6F0(arg0, D_0893B57C, D_0893B57E + 5,
-                          scale(D_0893B580, *(s16 *)(q + 0x41C), 0.01f), 2, 0xC0, 0x10, 0x10);
+                          scale(D_0893B580, *(s16 *)((char *)q + 0x41C), 0.01f), 2, 0xC0, 0x10, 0x10);
         }
         func_0882D6F0(arg0, D_0893B57C, D_0893B57E + 5,
-                      (s32)(0.01f * *(s16 *)(arg0 + 0x560) * D_0893B580), 2, c0.b[2], c0.b[1], c0.b[0]);
+                      (s32)(0.01f * arg0->unk560 * D_0893B580), 2, c0.b[2], c0.b[1], c0.b[0]);
     }
-    q = *(char **)(arg0 + 0x530);
-    w = scale(D_0893B58C, *(s16 *)(q + 0x62E), 0.0033333334f);
+    q = arg0->unk530;
+    w = scale(D_0893B58C, q->unk62E, 0.0033333334f);
     func_0882AC18(arg0, D_0893B588, D_0893B58A, w, D_0893B58E, 4);
     func_0882A9DC(arg0, D_0893B588 + w, D_0893B592, 6);
-    q = *(char **)(arg0 + 0x530);
-    h = *(s16 *)(q + 0x55A);
+    q = arg0->unk530;
+    h = q->unk55A;
     w = scale(D_0893B58C, h, 0.0033333334f);
     if (h < 0x4C) {
         s32 a;
@@ -136,7 +137,7 @@ void func_088405E4(char *arg0) {
         func_0882D6F0(arg0, D_0893B588, D_0893B58A + 1, w, 2, 0xFF, a, a);
         return;
     }
-    if ((u8)func_09A6A708(p) == 0) {
+    if ((u8)func_09A6A708((char *)p) == 0) {
         func_0882D6F0(arg0, D_0893B588, D_0893B58A + 1, w, 2, c1.b[2], c1.b[1], c1.b[0]);
     } else {
         u32 phase;

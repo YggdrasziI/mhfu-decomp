@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 
 /* func_08830550: matched. */
 
@@ -12,7 +13,7 @@ typedef int s32;
 extern s32 D_08A62C54;
 extern s32 func_0885E718(s32 arg0, u8 *arg1);
 
-u16 func_08830550(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3) {
+u16 func_08830550(Unk089CBBEC *arg0, u8 *arg1, s32 arg2, u8 *arg3) {
     s32 found;
     u16 r;
 

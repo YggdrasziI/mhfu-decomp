@@ -1,6 +1,7 @@
 /* unit_09A66B08: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A66B08_lobby_task.
  */
+#include "unk_ui.h"
 
 /* Draws one page (8 rows) of the list at +0x1C: name, price, icon; the selected row also
  * gets its icon, description and state in the lower window.
@@ -44,7 +45,7 @@ typedef struct Info {
     u16 price;
 } Info;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A0;
 extern char *D_08A631A8;
 extern s32 D_09B22D70_lobby_task;
@@ -68,10 +69,10 @@ extern void func_08891474(char *, s16, s16, char *, ...);
 extern void func_088915B0(char *, s16, s16, s8, char *, ...);
 extern void func_088920A8(char *, s16, s16, char *, ...);
 extern int sprintf(char *, char *, ...);
-extern void func_0882D8DC(char *, u16, u16, u16, u16, u8, u8, u8, u8);
-extern void func_0882E53C(char *, s32, u8, u16, u16, u16, u16);
-extern void func_0882F580(char *, char *, char *, s32, s32, s32);
-extern void func_08837D54(char *, s16, s16, s16, s16);
+extern void func_0882D8DC(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8, u8);
+extern void func_0882E53C(Unk089CBBEC *, s32, u8, u16, u16, u16, u16);
+extern void func_0882F580(Unk089CBBEC *, char *, char *, s32, s32, s32);
+extern void func_08837D54(Unk089CBBEC *, s16, s16, s16, s16);
 extern void func_09A67418_lobby_task(char *);
 extern void func_09A673B8_lobby_task(char *, u16, u16, u16, u16, s8);
 extern char *func_09A7B790_lobby_task(s32, u16);

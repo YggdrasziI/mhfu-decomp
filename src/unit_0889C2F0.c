@@ -1,5 +1,5 @@
 /* unit_0889C2F0: 0x0889C2F0-0x0889C48C (ULES01213) */
-
+#include "unk_ui.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -19,7 +19,7 @@ typedef struct {
     Vec2 b;
 } Msg;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern s32 func_088B0D2C(void *);
 extern void func_0883D184(char *, char *, s32);
 extern void memcpy(void *, void *, s32);
@@ -60,10 +60,10 @@ void func_0889C2F0(Msg *arg0) {
             old = base[off + 0x63B];
             if (old != buf[0xA7]) {
                 if (buf[0xA7] == 5) {
-                    func_0883D184(D_089CBBEC, base + (u8) i * 200 + 0x584, 1);
+                    func_0883D184((char *)D_089CBBEC, base + (u8) i * 200 + 0x584, 1);
                 }
                 if (old == 5) {
-                    func_0883D184(D_089CBBEC, base + (u8) i * 200 + 0x584, 2);
+                    func_0883D184((char *)D_089CBBEC, base + (u8) i * 200 + 0x584, 2);
                 }
             }
             memcpy(base + off + 0x59C, buf + 8, 0xA4);

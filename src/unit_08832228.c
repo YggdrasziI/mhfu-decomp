@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 
 /* func_08832228: nine-piece frame drawn with the D_0893997C corner sizes;
  * opaque (a == 0xFF) or tinted with alpha a. */
@@ -20,12 +21,12 @@ typedef struct {
 
 extern Rect D_0893997C;
 
-extern void func_0882A9DC(char *, u16, u16, s32);
-extern void func_0882AC18(char *, u16, u16, u16, u16, s32);
-extern void func_0882B94C(char *, u16, u16, u8, u8, u8, u8, s32);
-extern void func_0882AD70(char *, u16, u16, u16, u16, u8, u8, u8, u8, s32);
+extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
+extern void func_0882AC18(Unk089CBBEC *, u16, u16, u16, u16, s32);
+extern void func_0882B94C(Unk089CBBEC *, u16, u16, u8, u8, u8, u8, s32);
+extern void func_0882AD70(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8, u8, s32);
 
-void func_08832228(char *p, u16 x, u16 y, u16 w, u16 h, u8 a) {
+void func_08832228(Unk089CBBEC *p, u16 x, u16 y, u16 w, u16 h, u8 a) {
     Rect *m = (Rect *)(s32)&D_0893997C;
     s32 x1 = x + m->x4;
     s32 x2 = x + w - m->x4;

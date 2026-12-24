@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_ui.h"
 
 typedef int s32;
 
@@ -9,7 +10,7 @@ extern s32 D_09A0B544;
 extern s32 func_0889D7E8(s32, s32);
 extern s32 func_0889D848(s32, s32);
 
-s32 func_0883AB8C(s32 arg0, s32 arg1) {
+s32 func_0883AB8C(Unk089CBBEC *arg0, s32 arg1) {
     s32 temp_s0;
     s32 temp_v0;
     s32 var_v1;

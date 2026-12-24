@@ -1,7 +1,7 @@
 /* unit_09A6C328: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6C328_lobby_task.
  */
-
+#include "unk_ui.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -13,11 +13,11 @@ typedef unsigned int u32;
 
 extern char *D_08A631A0;
 extern char *D_09A5242C;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_09A0B544;
 extern char *D_08A62D8C;
 
-extern void func_0882A9DC(char *, u16, u16, s32);
+extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern char *func_0889D7E8(s32, char *);
 extern char *func_0889D848(s32, char *);
 extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, u8);

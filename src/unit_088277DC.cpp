@@ -4,6 +4,7 @@
  *
  * C++: virtual calls.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -34,9 +35,9 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern void func_08821BD4(Obj *, u8 *);
 extern void func_088D897C(Obj *);
-extern s32 func_08828658(s32, Obj *);
+extern s32 func_08828658(Unk089CBBEC *, Obj *);
 
-void func_088277DC(s32 arg0, Obj *arg1) {
+void func_088277DC(Unk089CBBEC *arg0, Obj *arg1) {
     s16 v;
     s16 r;
     s16 t;

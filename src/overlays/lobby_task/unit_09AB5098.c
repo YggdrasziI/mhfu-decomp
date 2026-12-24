@@ -1,6 +1,7 @@
 /* unit_09AB5098: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB5098_lobby_task.
  */
+#include "unk_ui.h"
 #include "unk_objects.h"
 
 /* Same shape as func_09A6EB50_game_task: marker at a point 1000 units ahead. */
@@ -91,19 +92,19 @@ static inline void vec_xform(Vec *src, Mtx *m, Vec *dst) {
 }
 
 extern char *D_089CBBE4;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
 
 extern void func_08814674(char *, float *, float *);
 extern void func_08890E08(char *, s8);
-extern void func_08825DA8(char *);
-extern void func_08832940(char *, s32, s32, u32);
+extern void func_08825DA8(Unk089CBBEC *);
+extern void func_08832940(Unk089CBBEC *, s32, s32, u32);
 
 void func_09AB5098_lobby_task(UnkObj_A *o) {
     Mtx m;
     Vec in = {0.0f, 0.0f, 1000.0f, 0.0f};
     Vec out;
-    char *g;
+    Unk089CBBEC *g;
 
     mtx_identity(&m);
     mtx_euler(&m, 9.58738e-5f * (f32)-*(s16 *)((char *)o + 0x680), 9.58738e-5f * (f32)o->unk1F4, 0.0f);
@@ -114,7 +115,7 @@ void func_09AB5098_lobby_task(UnkObj_A *o) {
     func_08814674(D_089CBBE4, &out.x, &in.x);
     if (out.w > 0.0f) {
         g = D_089CBBEC;
-        g[0x534] = 9;
+        ((char *)g)[0x534] = 9;
         func_08890E08(D_08A631A8, 0);
         func_08825DA8(g);
         func_08832940(D_089CBBEC, (s32)out.x, (s32)out.y, 0xF0FF0000);

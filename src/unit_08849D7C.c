@@ -6,6 +6,7 @@
  * locals (jtbl_08931220, 6 words; D_0893B760 and D_0893B770, s16[7] each),
  * which this unit owns once it is linked.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* func_08849D7C (ULES01213), piece text_08849D7C, 0x08849D7C-0x0884A66C.
@@ -47,12 +48,12 @@ extern char *func_09A63198(s32, u16);
 extern void func_088915B0(char *, s16, s16, s8, char *, ...);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern void func_08890E38(char *, s8);
-extern void func_0881A8F8(char *, s16, s32, u8);
+extern void func_0881A8F8(Unk089CBBEC *, s16, s32, u8);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern char *func_08851528(Unk089CC438 *, s32);
 extern void func_08891474(char *, s16, s16, char *, ...);
 extern void func_08890DFC(char *, s16, s16);
-extern void func_0884A66C(char *, u16, u16);
+extern void func_0884A66C(Unk089CBBEC *, u16, u16);
 extern s32 func_08872D74(char *, s32);
 extern s32 func_08872DC4(char *, s32);
 extern s16 func_08872DD4(char *, s32);
@@ -61,10 +62,10 @@ extern s16 func_0886C768(char *, s32, s32);
 extern s32 func_0886E578(char *, s32, u16);
 extern int sprintf(char *, char *, ...);
 extern s32 func_0886F78C(char *);
-extern char *func_088298E4(char *);
-extern void func_0881A8E0(char *, s16, s16, s32);
+extern char *func_088298E4(Unk089CBBEC *);
+extern void func_0881A8E0(Unk089CBBEC *, s16, s16, s32);
 
-void func_08849D7C(char *arg0) {
+void func_08849D7C(Unk089CBBEC *arg0) {
     s32 idx = *(s32 *)(D_08A631A0 + 0xF7A574);
     s16 xs[7] = {0, 0, 0, 0, 0, 15, 0};
     char buf[16];
@@ -84,12 +85,12 @@ void func_08849D7C(char *arg0) {
     func_08890E38(D_08A631A8, func_0884FA5C(D_089CC438, 0) == 1 ? 10 : 0);
     func_0881A8F8(arg0, xs[idx] + 0x142, 0xE0, 0);
     func_088915B0(D_08A631A8, 0xFC, 0x60, 5, D_0893B650,
-                  func_09A63198(D_09A44C5C, D_089B5578[*(u8 *)(arg0 + 0x584)]));
+                  func_09A63198(D_09A44C5C, D_089B5578[arg0->unk584]));
     func_08890E38(D_08A631A8, 0);
     row = 7;
-    switch (*(u8 *)(arg0 + 0x584)) {
+    switch (arg0->unk584) {
     case 0:
-        if (*(u8 *)(arg0 + 0x5E6) & 1) {
+        if (arg0->unk5E6 & 1) {
             s32 v0;
             k0 = *(s8 *)(D_08A62C7C + 0x77C);
             func_08891474(D_08A631A8, 0xFC, 0x70, func_09A63198(D_09A44C5C, D_089B5592), func_0885151C(D_089CC438, D_089AC710[k0]));
@@ -125,11 +126,11 @@ void func_08849D7C(char *arg0) {
         }
     case 1: {
         y = 0x70;
-        if (!(*(u8 *)(arg0 + 0x5E6) & 4)) {
+        if (!(arg0->unk5E6 & 4)) {
             for (i1 = 0; i1 < 2; i1++) {
                 u16 k1;
                 u8 b1;
-                if (*(u8 *)(arg0 + 0x5E6) & 2) {
+                if (arg0->unk5E6 & 2) {
                     if (func_08872D74(D_08A62C7C, i1) != 3) {
                         continue;
                     }

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -24,13 +25,13 @@ extern u16 D_089AC9BC[];
 
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08821890(char *, s32);
-extern void func_08821A10(char *, s32, s32);
-extern void func_08823174(char *, s32, s32, s16 *, s16 *, s16 *);
+extern void func_08821A10(Unk089CBBEC *, s32, s32);
+extern void func_08823174(Unk089CBBEC *, s32, s32, s16 *, s16 *, s16 *);
 extern s32 func_0885F7D4(char *, s32);
 extern char *func_0885F82C(char *, s32);
 extern s16 func_088DA740(UnkObj_A *, u16, s32);
-extern void func_08821924(char *, s32);
-extern u8 func_08823960(char *, s32, s16);
+extern void func_08821924(Unk089CBBEC *, s32);
+extern u8 func_08823960(Unk089CBBEC *, s32, s16);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
 extern void func_08890DFC(char *, s32, s16);
@@ -47,7 +48,7 @@ static inline s16 lowbit(u16 x) {
     return -1;
 }
 
-void func_088232A0(char *arg0, s32 arg1, s16 arg2, u16 arg3, s32 arg4) {
+void func_088232A0(Unk089CBBEC *arg0, s32 arg1, s16 arg2, u16 arg3, s32 arg4) {
     s32 s3;
     char *e;
     s32 idx;
@@ -71,9 +72,9 @@ void func_088232A0(char *arg0, s32 arg1, s16 arg2, u16 arg3, s32 arg4) {
     char buf1[0x28];
     char *s;
 
-    s3 = *(s32 *)(arg0 + 0x530);
+    s3 = (s32)arg0->unk530;
     func_08890DE8(D_08A631A8, 0xE, 0xE);
-    func_08821890(arg0, s3);
+    func_08821890((char *)arg0, s3);
     func_08821A10(arg0, s3, arg1);
     func_08823174(arg0, s3, arg1, &a9C, &a9E, &a9A);
     idx = func_0885F7D4(D_08A62C54, arg1);

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A7A578_lobby_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 typedef signed int s32;
@@ -21,7 +22,7 @@ struct V {
 extern "C" {
 
 extern char *D_089CBBE4;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern V *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C60;
@@ -41,12 +42,12 @@ extern char *D_09B23820_lobby_task;
 extern void *memset(void *, int, unsigned int);
 extern void func_08813388(char *, s32);
 extern u8 func_08813498(char *);
-extern void func_08828884(char *);
-extern s32 func_08828938(char *, u16);
-extern void func_08834400(char *);
-extern u8 func_088344FC(char *);
-extern void func_08834548(char *);
-extern u8 func_0883D4F0(char *, u16);
+extern void func_08828884(Unk089CBBEC *);
+extern s32 func_08828938(Unk089CBBEC *, u16);
+extern void func_08834400(Unk089CBBEC *);
+extern u8 func_088344FC(Unk089CBBEC *);
+extern void func_08834548(Unk089CBBEC *);
+extern u8 func_0883D4F0(Unk089CBBEC *, u16);
 extern u16 func_0884FB6C(Unk089CC438 *);
 extern void func_08870D30(char *);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);

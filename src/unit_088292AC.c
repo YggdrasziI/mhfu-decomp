@@ -7,6 +7,7 @@
  * The three saved keys are Rec locals never set on every path: their
  * initial values are loaded from the stack in the prologue.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -24,13 +25,13 @@ extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern char *func_088DCEBC(s32, s32);
 extern Rec *func_08856884(Unk089CC438 *, s32);
-extern s32 func_088295C0(s32, char *);
+extern s32 func_088295C0(Unk089CBBEC *, char *);
 extern u16 func_088D7AD8(char *, u16, u8);
 extern void func_088D8000(char *);
 extern void func_0885C5DC(Rec *, u32);
 extern void func_088D893C(char *);
 
-void func_088292AC(s32 arg0, u8 arg1) {
+void func_088292AC(Unk089CBBEC *arg0, u8 arg1) {
     Rec a;
     Rec b;
     Rec c;

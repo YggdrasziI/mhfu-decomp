@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A91A10_game_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* func_09A91A10_game_task (game_task.ovl, ULES01213) */
@@ -45,7 +46,7 @@ typedef struct Task {
 
 extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A62C7C;
 extern char *D_08A62D90;
 extern char *D_08A631A0;
@@ -64,14 +65,14 @@ extern s32 func_09C556E0(Task *, s32, s32, f32 *, s32, s32);
 extern s32 func_0886B064(char *);
 extern void func_08813CC8(char *);
 extern char *func_0885151C(Unk089CC438 *, u16);
-extern u8 func_088307BC(char *, char *);
+extern u8 func_088307BC(Unk089CBBEC *, char *);
 extern void func_0886D28C(char *);
 extern void func_0886A2D8(char *);
 extern void func_09A64EA0_game_task(char *);
 extern u8 func_08864348(f32, char *, s32);
 extern u16 func_088900C4(char *, s32);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
-extern u8 func_08830728(char *, s8, s16, s16);
+extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 
 void func_09A91A10_game_task(Task *t, s32 mode) {
     s32 r;

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AA6120_game_task.
  */
+#include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -52,7 +53,7 @@ struct VObj {
 extern "C" char *D_08A631A0;
 extern "C" s32 D_09A4F0C4;
 extern "C" Unk089CC438 *D_089CC438;
-extern "C" char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern "C" u16 D_089ACA8C;
 extern "C" Item18 D_0899D198[];
 
@@ -62,8 +63,8 @@ extern "C" s32 func_088568AC(Unk089CC438 *, s32);
 extern "C" s32 func_08856920(Unk089CC438 *, u16);
 extern "C" s32 func_088D722C(UnkObj_A *);
 extern "C" char *func_0885151C(Unk089CC438 *, u16);
-extern "C" u8 func_088307BC(char *, char *);
-extern "C" u8 func_08830728(char *, s8, s16, s16);
+extern "C" u8 func_088307BC(Unk089CBBEC *, char *);
+extern "C" u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 extern "C" void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {

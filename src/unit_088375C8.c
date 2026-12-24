@@ -4,6 +4,7 @@
  *
  * .rodata: the jump table of the switch (jtbl_089310C0, 6 entries).
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -24,45 +25,45 @@ extern char D_0893B220[];
 extern char D_0893B224[];
 
 extern char *func_088DCEBC(s32, s32);
-extern s32 func_08838AB4(s32, u8, u8);
+extern s32 func_08838AB4(Unk089CBBEC *, u8, u8);
 extern void func_08890E08(char *, s8);
-extern void func_08825DA8(char *);
+extern void func_08825DA8(Unk089CBBEC *);
 extern void func_08890E38(char *, s8);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890DFC(char *, s16, s16);
 extern char *func_09A7B790(s32, u16);
 extern void func_08891474(char *, s16, s16, char *, ...);
 extern s32 func_08890E48(char *, char *);
-extern void func_08838B08(char *, s16, s16, s16, s16, u32, u8);
-extern void func_08838E0C(char *, s32, s32, s32, s32, s32);
+extern void func_08838B08(Unk089CBBEC *, s16, s16, s16, s16, u32, u8);
+extern void func_08838E0C(Unk089CBBEC *, s32, s32, s32, s32, s32);
 
-void func_088375C8(char *arg0, u32 arg1) {
+void func_088375C8(Unk089CBBEC *arg0, u32 arg1) {
     char *p;
     char *q;
 
     p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-    if (((u8 *)p)[0x299] != 0x10 && (u8)func_08838AB4((s32)arg0, ((u8 *)p)[0x298], ((u8 *)p)[0x299]) == 1) {
-        arg0[0x535] = 0x28;
+    if (((u8 *)p)[0x299] != 0x10 && (u8)func_08838AB4(arg0, ((u8 *)p)[0x298], ((u8 *)p)[0x299]) == 1) {
+        ((char *)arg0)[0x535] = 0x28;
         return;
     }
     switch (arg1) {
     case 0:
-        arg0[0x534] = 9;
+        ((char *)arg0)[0x534] = 9;
         break;
     case 1:
-        arg0[0x534] = 10;
+        ((char *)arg0)[0x534] = 10;
         break;
     case 2:
-        arg0[0x534] = 11;
+        ((char *)arg0)[0x534] = 11;
         break;
     case 3:
-        arg0[0x534] = 12;
+        ((char *)arg0)[0x534] = 12;
         break;
     case 4:
-        arg0[0x534] = 13;
+        ((char *)arg0)[0x534] = 13;
         break;
     case 5:
-        arg0[0x534] = 14;
+        ((char *)arg0)[0x534] = 14;
         break;
     }
     func_08890E08(D_08A631A8, (s8)arg1);
@@ -71,8 +72,8 @@ void func_088375C8(char *arg0, u32 arg1) {
     func_08890DE8(D_08A631A8, 14, 14);
     q = *(char **)(p + 0x554);
     if (q != 0 && *(u16 *)(q + 2) == 2) {
-        if (--*(s8 *)(arg0 + 0x535) <= 0) {
-            arg0[0x535] = 0x28;
+        if (--arg0->unk535 <= 0) {
+            ((char *)arg0)[0x535] = 0x28;
         }
         func_08890DFC(D_08A631A8, 0x24, 0x12);
         func_08891474(D_08A631A8, 0x24, 0x12, D_0893B224,
@@ -81,9 +82,9 @@ void func_088375C8(char *arg0, u32 arg1) {
         func_08838B08(arg0, 0, 0x10,
                       (func_08890E48(D_08A631A8, func_09A7B790(D_09B22D70, D_09B04DF8)) + 4) * 7 + 0x24,
                       0x10, 0x801D3905, 0);
-        func_08838E0C(arg0, 0x10, 0x10, 0x35, *(s8 *)(arg0 + 0x535), 0x14);
+        func_08838E0C(arg0, 0x10, 0x10, 0x35, arg0->unk535, 0x14);
     } else {
-        arg0[0x535] = 0x28;
+        ((char *)arg0)[0x535] = 0x28;
         func_08891474(D_08A631A8, 0x24, 0x12, D_0893B220,
                       func_09A7B790(D_09B22D70, D_09B04DF6));
         func_08838B08(arg0, 0, 0x10,

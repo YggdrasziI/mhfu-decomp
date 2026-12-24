@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 
 /* func_0886E130: flags an entry, plays a sound by kind, sends message 0x14. */
 
@@ -31,10 +32,10 @@ typedef struct {
     Slot ent[1];
 } Owner;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern s32 D_09A1DAEC;
 extern s32 func_0886E08C(Owner *, s32);
-extern int func_088966C0(char *, unsigned short);
+extern int func_088966C0(Unk089CBBEC *, unsigned short);
 extern s32 func_0886E828(Owner *, s32);
 extern void func_088AB514(s32, s32, Msg *);
 

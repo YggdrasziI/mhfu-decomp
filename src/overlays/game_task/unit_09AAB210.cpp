@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AAB210_game_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* func_09AAB210_game_task: dispatch on the state at +0x694 of the object,
@@ -65,7 +66,7 @@ struct Ent {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern s32 D_09A4F0C4;
 extern Ent D_09BB77E0_game_task[];
 extern Ent D_09BB7808_game_task[];
@@ -76,8 +77,8 @@ extern s32 func_088D72A4(Obj *, u16, s16, u8);
 extern u8 func_088D6A1C(Obj *, u8);
 extern u8 func_088D6AC8(Obj *, s32);
 extern void func_088D5C74(Obj *, s32, s32, s32);
-extern u8 func_08830728(char *, s8, s16, s16);
-extern s16 func_08831FF8(char *, Obj *, u16, s32, u8, s32);
+extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
+extern s16 func_08831FF8(Unk089CBBEC *, Obj *, u16, s32, u8, s32);
 extern void func_09C60CA0(Obj *, s32, s32, s32, s32, f32);
 extern void func_09A6A638_game_task(Obj *, s16);
 extern void func_09A6CFD8_game_task(Obj *, s16, s16);

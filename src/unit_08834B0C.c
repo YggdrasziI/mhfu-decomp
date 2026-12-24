@@ -2,20 +2,21 @@
  *
  * Bounds (hypothesis): 1 function between unit_0883488C and unit_08834D04.
  */
+#include "unk_ui.h"
 
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern s32 D_08A62D8C;
-extern void func_0881BF80(char *, u8 *, s32, u8);
-extern s32 func_08834D3C(char *, u8);
-extern u16 func_08835098(char *arg0, u8 arg1, s32 arg2);
-extern void func_0883448C(char *arg0);
+extern void func_0881BF80(Unk089CBBEC *, u8 *, s32, u8);
+extern s32 func_08834D3C(Unk089CBBEC *, u8);
+extern u16 func_08835098(Unk089CBBEC *arg0, u8 arg1, s32 arg2);
+extern void func_0883448C(Unk089CBBEC *arg0);
 extern int func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 
-s32 func_08834B0C(char *arg0, s32 arg1) {
-    u8 *p = (u8 *)(arg0 + 0x1118);
+s32 func_08834B0C(Unk089CBBEC *arg0, s32 arg1) {
+    u8 *p = (u8 *)((char *)arg0 + 0x1118);
     u16 keys;
     u16 res;
 
@@ -26,12 +27,12 @@ s32 func_08834B0C(char *arg0, s32 arg1) {
     switch (p[0]) {
     case 0:
         func_0881BF80(arg0, p + 4, arg1, 0xE);
-        *(u16 *)(arg0 + 0x5FC) = p[4];
+        arg0->unk5FC = p[4];
         keys = arg1;
         if (keys & 0x4000) {
             if (func_08834D3C(arg0, p[4]) == 0) {
                 p[0]++;
-                *(s32 *)(arg0 + 0x121C) = 0;
+                arg0->unk121C = 0;
                 func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
             } else {
                 func_08883988(D_08A62D8C, 0, 0x15, 0, 0, 0, 0, 0, 0);
@@ -44,7 +45,7 @@ s32 func_08834B0C(char *arg0, s32 arg1) {
         break;
     case 1:
         res = func_08835098(arg0, p[4], arg1);
-        if (*(s32 *)(arg0 + 0x121C) != 0) {
+        if (arg0->unk121C != 0) {
             break;
         }
         if (res & 8) {

@@ -1,6 +1,7 @@
 /* unit_09A674E0: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A674E0_arcade_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* Menu state (step at +0x8C, next step at +0x8D, sub-step at +0x99) on the list
@@ -22,7 +23,7 @@ typedef void (C::*PMF)();
 
 extern "C" {
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_08A62D8C;
@@ -30,9 +31,9 @@ extern s32 D_08A62C6C;
 extern s32 D_08A62C74;
 extern u16 D_089B7EB8;
 
-extern void func_0881C098(char *, u8 *, u16, u8);
-extern void func_0881C520(char *, u16, u16);
-extern void func_088292AC(char *, u8);
+extern void func_0881C098(Unk089CBBEC *, u8 *, u16, u8);
+extern void func_0881C520(Unk089CBBEC *, u16, u16);
+extern void func_088292AC(Unk089CBBEC *, u8);
 extern void func_08850FB8(Unk089CC438 *);
 extern u16 func_08853ABC(Unk089CC438 *, s32, u16, u16);
 extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, u8);
@@ -51,13 +52,13 @@ typedef struct { u16 id; u16 num; } Item;
 #define STEP(p) (*(s8 *)((p) + 0x8C))
 #define NEXT(p) (*(s8 *)((p) + 0x8D))
 #define SUB(p) (*(s8 *)((p) + 0x99))
-#define UI_FLAGS (*(s32 *)(D_089CBBEC + 0x528))
-#define UI_537 (*(u8 *)(D_089CBBEC + 0x537))
-#define UI_580 (*(u8 *)(D_089CBBEC + 0x580))
-#define UI_CUR (*(u8 *)(D_089CBBEC + 0x586))
-#define UI_HELP (*(u8 *)(D_089CBBEC + 0x5DA))
-#define UI_MSG (*(s16 *)(D_089CBBEC + 0x5FC))
-#define UI_KIND (*(u8 *)(D_089CBBEC + 0x5FE))
+#define UI_FLAGS (D_089CBBEC->unk528)
+#define UI_537 (D_089CBBEC->unk537)
+#define UI_580 (D_089CBBEC->unk580)
+#define UI_CUR (D_089CBBEC->unk586)
+#define UI_HELP (D_089CBBEC->unk5DA)
+#define UI_MSG (*(s16 *)&D_089CBBEC->unk5FC)
+#define UI_KIND (D_089CBBEC->unk5FE)
 #define ONLINE() ((*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0)
 #define SE(n) func_08883988(D_08A62D8C, 0, n, 0, 0, 0, 0, 0, 0)
 
@@ -73,7 +74,7 @@ extern "C" void func_09A674E0_arcade_task(char *arg0) {
     case 1:
         switch (SUB(arg0)) {
         case 0:
-            func_0881C098(D_089CBBEC, (u8 *)(D_089CBBEC + 0x586), D_08A62C74, 0x18);
+            func_0881C098(D_089CBBEC, &D_089CBBEC->unk586, D_08A62C74, 0x18);
             if (D_08A62C6C & 0x2000) {
                 if ((s32)ONLINE() == 0) {
                     PMF pm = &C::func_09A62C98_arcade_task;

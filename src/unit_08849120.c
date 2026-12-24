@@ -8,36 +8,37 @@
  * func_088493A4 (u16 parameter in its unit) and func_0882A988 (void in its
  * unit) are declared here with an s32 parameter and an s32 result.
  */
+#include "unk_ui.h"
 
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern s32 func_0881C884(char *arg0);
-extern s32 func_0881C944(char *arg0);
-extern s32 func_0881CA34(s32 arg0);
-extern s32 func_0882A8FC(char *arg0);
-extern s32 func_0889615C(char *arg0);
-extern s32 func_08849300(char *arg0);
-extern int func_0881CAC8(char *p);
-extern int func_0881CB0C(char *o);
-extern s32 func_0881E8F8(char *arg0);
-extern s32 func_0884953C(char *arg0);
-extern s32 func_08849B6C(char *arg0);
+extern s32 func_0881C884(Unk089CBBEC *arg0);
+extern s32 func_0881C944(Unk089CBBEC *arg0);
+extern s32 func_0881CA34(Unk089CBBEC *arg0);
+extern s32 func_0882A8FC(Unk089CBBEC *arg0);
+extern s32 func_0889615C(Unk089CBBEC *arg0);
+extern s32 func_08849300(Unk089CBBEC *arg0);
+extern int func_0881CAC8(Unk089CBBEC *p);
+extern int func_0881CB0C(Unk089CBBEC *o);
+extern s32 func_0881E8F8(Unk089CBBEC *arg0);
+extern s32 func_0884953C(Unk089CBBEC *arg0);
+extern s32 func_08849B6C(Unk089CBBEC *arg0);
 
-extern u16 func_0881CB2C(char *arg0, s32 arg1);
-extern u16 func_0881DB5C(char *arg0, s32 arg1);
-extern s32 func_0881EAF8(char *arg0, s32 arg1);
-extern s32 func_0882A988(char *arg0, s32 arg1);
-extern s32 func_08896228(char *arg0, s32 arg1);
-extern s32 func_088493A4(char *arg0, s32 arg1);
-extern u16 func_0881EB60(char *arg0, s32 arg1);
-extern s32 func_0881EC2C(char *arg0, s32 arg1);
-extern u16 func_0881E92C(char *arg0, s32 arg1);
-extern u16 func_088495AC(char *arg0, s32 arg1);
-extern s32 func_08849BCC(char *arg0, s32 arg1);
+extern u16 func_0881CB2C(Unk089CBBEC *arg0, s32 arg1);
+extern u16 func_0881DB5C(Unk089CBBEC *arg0, s32 arg1);
+extern s32 func_0881EAF8(Unk089CBBEC *arg0, s32 arg1);
+extern s32 func_0882A988(Unk089CBBEC *arg0, s32 arg1);
+extern s32 func_08896228(Unk089CBBEC *arg0, s32 arg1);
+extern s32 func_088493A4(Unk089CBBEC *arg0, s32 arg1);
+extern u16 func_0881EB60(Unk089CBBEC *arg0, s32 arg1);
+extern s32 func_0881EC2C(Unk089CBBEC *arg0, s32 arg1);
+extern u16 func_0881E92C(Unk089CBBEC *arg0, s32 arg1);
+extern u16 func_088495AC(Unk089CBBEC *arg0, s32 arg1);
+extern s32 func_08849BCC(Unk089CBBEC *arg0, s32 arg1);
 
-s32 func_08849120(char *arg0, u8 arg1) {
+s32 func_08849120(Unk089CBBEC *arg0, u8 arg1) {
     s32 ret = 0;
 
     switch (arg1) {
@@ -48,7 +49,7 @@ s32 func_08849120(char *arg0, u8 arg1) {
         ret = func_0881C944(arg0);
         break;
     case 2:
-        ret = func_0881CA34((s32) arg0);
+        ret = func_0881CA34(arg0);
         break;
     case 3:
         ret = func_0882A8FC(arg0);
@@ -81,7 +82,7 @@ s32 func_08849120(char *arg0, u8 arg1) {
     return ret;
 }
 
-u16 func_08849214(char *arg0, u8 arg1, s32 arg2) {
+u16 func_08849214(Unk089CBBEC *arg0, u8 arg1, s32 arg2) {
     u16 ret = 0;
 
     switch (arg1) {

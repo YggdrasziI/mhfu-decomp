@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function building a GE command list for a sprite.
  */
+#include "unk_ui.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -14,12 +15,12 @@ typedef struct Sprite {
 
 extern Sprite D_089391A8[];
 extern s32 D_08A62C40;
-extern void func_0883185C(char *, Sprite *);
+extern void func_0883185C(Unk089CBBEC *, Sprite *);
 extern u32 *func_088597FC(s32);
 extern int func_088596C8(s32, u32 *, s32, s32);
 extern void func_0885980C(s32, u32 *);
 
-void func_0882AC18(char *arg0, u16 x, u16 y, u16 w, u16 h, s32 idx) {
+void func_0882AC18(Unk089CBBEC *arg0, u16 x, u16 y, u16 w, u16 h, s32 idx) {
     u32 *p;
     u32 a;
 
@@ -40,6 +41,6 @@ void func_0882AC18(char *arg0, u16 x, u16 y, u16 w, u16 h, s32 idx) {
     p[11] = 0x04060002;
     p[12] = 0x10000000;
     p[13] = 0x08000000;
-    func_088596C8(D_08A62C40, p + 6, 8, *(u8 *)(arg0 + 0x534));
+    func_088596C8(D_08A62C40, p + 6, 8, arg0->unk534);
     func_0885980C(D_08A62C40, p + 14);
 }

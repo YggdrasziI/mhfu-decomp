@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 
 /* func_0884AC20: 0x0884AC20-0x0884AE14 (ULES01213) */
 
@@ -16,9 +17,9 @@ extern s16 D_0893B79E;
 extern s16 D_0893B7A0;
 extern s16 D_0893B7A2;
 
-extern void func_0882D470(s32, s32, s32, s32, s32, s32, s32, s16, s32, s32);
+extern void func_0882D470(Unk089CBBEC *, s32, s32, s32, s32, s32, s32, s16, s32, s32);
 
-void func_0884AC20(s32 arg0, u16 arg1, u16 arg2, s16 arg3, s32 arg4, f32 scale) {
+void func_0884AC20(Unk089CBBEC *arg0, u16 arg1, u16 arg2, s16 arg3, s32 arg4, f32 scale) {
     s16 v = (s16)(s32)(80.0f * scale);
 
     func_0882D470(arg0, arg1, arg2, v, v, (u32)(D_0893B79C * scale),

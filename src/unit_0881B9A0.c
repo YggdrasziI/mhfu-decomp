@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* func_0881B9A0 (ULES01213)
@@ -40,14 +41,14 @@ extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E38(char *, s8);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_08891474(char *, s16, s16, char *, ...);
-extern void func_0882BE60(char *, u16, u16, u16, u16, s32, s32, u8, s32);
-extern s32 func_0883029C(char *, u8 *, s32);
-extern void func_0882A9DC(char *, u16, u16, s32);
+extern void func_0882BE60(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, u8, s32);
+extern s32 func_0883029C(Unk089CBBEC *, u8 *, s32);
+extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_088915B0(char *, s16, s16, s8, char *, ...);
 extern void func_0889183C(char *, s16, s16, s8, char *, ...);
 extern void func_088920A8(char *, s16, s16, char *, ...);
-extern void func_0882D6F0(char *, u16, u16, u16, u16, s32, s32, s32);
-extern void func_0882D8DC(char *, u16, u16, u16, u16, u8, u8, u8, u8);
+extern void func_0882D6F0(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, s32);
+extern void func_0882D8DC(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8, u8);
 
 static inline float sin_vfpu(float x) {
     float r;
@@ -63,7 +64,7 @@ static inline float sin_vfpu(float x) {
     return r;
 }
 
-void func_0881B9A0(char *arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, s32 arg5, u8 arg6) {
+void func_0881B9A0(Unk089CBBEC *arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, s32 arg5, u8 arg6) {
     s32 m2;
     u8 *e;
     s16 x;
@@ -99,13 +100,13 @@ void func_0881B9A0(char *arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, s32 arg5, u
         func_0882BE60(arg0, (s16)(x - 3 + D_089385A0[arg6] * 24), y + 1, 0x17, 0x11, a, a,
                       (s8)(32.0f * s) + 0x20, 0x1A6);
     }
-    func_0882A9DC(arg0, x, y, func_0883029C(arg0, (u8 *)(arg0 + 0xE1C), 1));
+    func_0882A9DC(arg0, x, y, func_0883029C(arg0, &arg0->unkE1C, 1));
     for (i = 0, t = D_0893AEB8; i < 5; i++, t++) {
         x += 0x18;
         func_0882A9DC(arg0, x, y, D_0893AEAC[*t + 5]);
     }
     shown = hidden = 0;
-    e = (u8 *)(arg0 + arg3 * arg5 * 18 + 0x684);
+    e = (u8 *)((char *)arg0 + arg3 * arg5 * 18 + 0x684);
     y0 = arg2 + 0x10;
     x = (s16)y0;
     for (j = 0; j < arg5; j++, e += 0x12) {

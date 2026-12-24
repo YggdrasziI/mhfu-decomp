@@ -2,6 +2,7 @@
  *
  * C++: flag tests keep their `sltu` (bool).
  */
+#include "unk_ui.h"
 
 typedef int s32;
 typedef short s16;
@@ -20,7 +21,7 @@ typedef struct Box {
 
 extern "C" {
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A0;
 extern char *D_08A631A8;
 extern s32 D_09B22D70;
@@ -34,14 +35,14 @@ extern u16 D_09B05C98[];
 
 extern int sprintf(char *, char *, ...);
 extern void func_0882FA24(Box *, char *, s32, s16, s16);
-extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
+extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
 extern char *func_09A7B790(s32, u16);
 extern void func_08890E38(char *, s8);
 extern s32 func_08890E48(char *, char *);
 extern void func_08891474(char *, s16, s16, char *, ...);
-extern void func_0882E6F0(char *, u16, u16, u16, u8);
+extern void func_0882E6F0(Unk089CBBEC *, u16, u16, u16, u8);
 
-void func_08839824(char *arg0) {
+void func_08839824(Unk089CBBEC *arg0) {
     Box box;
     char text[0x20];
     u16 *id;
@@ -58,23 +59,23 @@ void func_08839824(char *arg0) {
     func_0882F580(arg0, &box, text, -1, 0xFF, 1);
     func_08890E38(D_08A631A8, 5);
 
-    id = &D_09B05C98[(s16) (*(s8 *)(D_089CBBEC + 0x608) + 3)];
+    id = &D_09B05C98[(s16) (D_089CBBEC->unk608 + 3)];
     w = func_08890E48(D_08A631A8, func_09A7B790(D_09B22D70, *id));
     x = box.x + 0xC4 - (w * 7 >> 1);
     func_08891474(D_08A631A8, x, box.y, &D_0893B220, func_09A7B790(D_09B22D70, *id));
 
-    id = &D_09B05C98[(s16) (*(s8 *)(D_089CBBEC + 0x60A) + 5)];
+    id = &D_09B05C98[(s16) (D_089CBBEC->unk60A + 5)];
     w = func_08890E48(D_08A631A8, func_09A7B790(D_09B22D70, *id));
     x = box.x + 0xC4 - (w * 7 >> 1);
     func_08891474(D_08A631A8, x, box.y + box.h, &D_0893B220, func_09A7B790(D_09B22D70, *id));
 
     if ((bool) (*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) == 0) {
-        id = &D_09B05C90[(s16) (*(s8 *)(D_089CBBEC + 0x609) ^ 1)];
+        id = &D_09B05C90[(s16) (D_089CBBEC->unk609 ^ 1)];
         w = func_08890E48(D_08A631A8, func_09A7B790(D_09B22D70, *id));
     x = box.x + 0xC4 - (w * 7 >> 1);
         func_08891474(D_08A631A8, x, box.y + box.h * 2, &D_0893B220, func_09A7B790(D_09B22D70, *id));
     }
-    func_0882E6F0(arg0, box.unkC + 0x92, box.y + box.h * *(u8 *)(arg0 + 0x57F), 0x46, 0xF0);
+    func_0882E6F0(arg0, box.unkC + 0x92, box.y + box.h * arg0->unk57F, 0x46, 0xF0);
 }
 
 }

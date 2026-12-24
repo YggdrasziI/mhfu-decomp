@@ -6,6 +6,7 @@
  * the second unused). func_08852FA0 takes an s32 count: a u8 parameter loads
  * the byte before the global.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -58,8 +59,8 @@ extern char D_08938478;
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
 extern void func_0882FA24(Box *, char *, char *, s16, s16);
-extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
-extern void func_0882FB38(char *, Box *, u16, u16, s32, s32);
+extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
+extern void func_0882FB38(Unk089CBBEC *, Box *, u16, u16, s32, s32);
 extern s32 func_08852F58(Unk089CC438 *);
 extern u8 func_08852FA0(Unk089CC438 *, s32);
 extern void func_088920A8(char *, s16, s16, char *, ...);
@@ -71,12 +72,12 @@ extern u8 func_0886D644(char *, s16);
 extern u16 func_0885028C(Unk089CC438 *, u8, u8 *);
 extern u16 func_08850338(Unk089CC438 *, u8, u8 *);
 extern float func_08850238(Unk089CC438 *, u8, u16);
-extern s16 func_0881A7A4(char *, Entry *, s16, s16, s16);
-extern void func_0882AF70(char *, u16, u16, s32, s32, s32);
-extern void func_0882FE34(char *, u16, u16, u16, u8);
+extern s16 func_0881A7A4(Unk089CBBEC *, Entry *, s16, s16, s16);
+extern void func_0882AF70(Unk089CBBEC *, u16, u16, s32, s32, s32);
+extern void func_0882FE34(Unk089CBBEC *, u16, u16, u16, u8);
 extern void func_088915B0(char *, s16, s16, s8, char *, ...);
 
-void func_08819E10(char *arg0) {
+void func_08819E10(Unk089CBBEC *arg0) {
     Box box;
     char text[0x20];
     char buf1[0x10];
@@ -95,11 +96,11 @@ void func_08819E10(char *arg0) {
     sprintf(text, &D_0893854C, func_0885151C(D_089CC438, D_089AC60A));
     func_0882FA24(&box, &D_0893B0CC, text, 0, 0);
     func_0882F580(arg0, &box, text, -1, 0xFF, 0);
-    if (*(s8 *)(arg0 + 0x5D9) >= 0) {
-        e = &D_08930BDC[*(s8 *)(arg0 + 0x5D9)];
+    if (arg0->unk5D9 >= 0) {
+        e = &D_08930BDC[arg0->unk5D9];
         n = func_08852F58(D_089CC438);
         if (n > 1) {
-            func_0882FB38(arg0, &box, func_08852FA0(D_089CC438, *(u8 *)(arg0 + 0x5D9)) - 1, n, 0, 0);
+            func_0882FB38(arg0, &box, func_08852FA0(D_089CC438, *(u8 *)&arg0->unk5D9) - 1, n, 0, 0);
         }
         s = func_0885151C(D_089CC438, D_089AC63A);
         func_088920A8(D_08A631A8, box.x, box.y, s, func_0885151C(D_089CC438, D_089AC65C[e->id]));
@@ -108,7 +109,7 @@ void func_08819E10(char *arg0) {
         m = func_08850520(D_089CC438, e->id);
         func_088920A8(D_08A631A8, box.x, box.y + 0x20, func_0885151C(D_089CC438, D_089AC63E), m);
         func_08890E40(D_08A631A8, 0xE);
-        func_08891474(D_08A631A8, box.x, box.y + 0x50, &D_08938478, func_08851674(D_089CC438, *(s8 *)(arg0 + 0x5D9)));
+        func_08891474(D_08A631A8, box.x, box.y + 0x50, &D_08938478, func_08851674(D_089CC438, arg0->unk5D9));
         if ((u8)func_0886D644(D_08A62C7C, e->id) == 1) {
             if (m > 0) {
                 v = func_0885028C(D_089CC438, e->id, &b);

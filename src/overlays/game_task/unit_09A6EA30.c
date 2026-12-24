@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A6EA30_game_task.
  */
+#include "unk_ui.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -18,13 +19,13 @@ typedef struct {
 } __attribute__((aligned(16))) Mtx;
 
 extern char *D_089CBBE4;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern void func_08814674(char *, float *, float *);
 extern void func_08890E08(char *, signed char);
-extern void func_08825DA8(char *);
-extern void func_08832940(char *arg0, s16 x, s16 y, u32 c);
+extern void func_08825DA8(Unk089CBBEC *);
+extern void func_08832940(Unk089CBBEC *arg0, s16 x, s16 y, u32 c);
 
 static inline void vec_xform(Mtx *m, Vec *src, Vec *dst) {
     asm {
@@ -43,7 +44,7 @@ void func_09A6EA30_game_task(char *arg0) {
     Vec t;
     Vec out;
     Mtx *m;
-    char *p;
+    Unk089CBBEC *p;
 
     v.z = -1000.0f;
     v.x = 0.0f;
@@ -60,7 +61,7 @@ void func_09A6EA30_game_task(char *arg0) {
     func_08814674(D_089CBBE4, &out.x, &v.x);
     if (out.w > 0.0f) {
         p = D_089CBBEC;
-        p[0x534] = 9;
+        ((char *)p)[0x534] = 9;
         func_08890E08(D_08A631A8, 0);
         func_08825DA8(p);
         func_08832940(D_089CBBEC, (s16)out.x, (s16)out.y, 0xF0FF0000);

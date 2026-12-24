@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 
 /* func_0881C520: toggle the byte at 0x537 on pad bits 0x60 (on) / 0x90 (off). */
 
@@ -13,17 +14,17 @@ extern s32 D_08A62D8C;
 
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 
-void func_0881C520(char *arg0, u16 a, u16 b)
+void func_0881C520(Unk089CBBEC *arg0, u16 a, u16 b)
 {
     u16 m = a & b;
 
-    if (*(u8 *)(arg0 + 0x537) == 0) {
+    if (arg0->unk537 == 0) {
         if (m & 0x60) {
-            *(u8 *)(arg0 + 0x537) = 1;
+            arg0->unk537 = 1;
             func_08883988(D_08A62D8C, 0, 0x17, 0, 0, 0, 0, 0, 0);
         }
     } else if (m & 0x90) {
-        *(u8 *)(arg0 + 0x537) = 0;
+        arg0->unk537 = 0;
         func_08883988(D_08A62D8C, 0, 0x17, 0, 0, 0, 0, 0, 0);
     }
 }

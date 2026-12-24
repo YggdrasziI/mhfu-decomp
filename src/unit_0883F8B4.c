@@ -4,7 +4,7 @@
  *
  * Optimized for speed: divisions by a constant are multiplications.
  */
-
+#include "unk_ui.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -14,9 +14,9 @@ extern s32 D_08A62D8C;
 
 extern int func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, unsigned char);
 
-void func_0883F8B4(char *arg0) {
+void func_0883F8B4(Unk089CBBEC *arg0) {
     s32 i = 0;
-    char *p = arg0;
+    char *p = (char *)arg0;
 
     do {
         s16 v = *(s16 *)(p + 0x56C);

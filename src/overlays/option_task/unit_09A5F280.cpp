@@ -1,6 +1,7 @@
 /* unit_09A5F280: 0x09A5F280-0x09A5FB60, overlay option_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F280_option_task.
  */
+#include "unk_ui.h"
 #include "unk_save.h"
 
 /* func_09A5F280_option_task: state machine over the word at +0x1C (jump table
@@ -21,7 +22,7 @@ extern "C" {
 extern V38 *D_089CC434;
 extern char *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern s32 D_08A62D8C;
 extern char *D_08A62C64;
 extern s32 D_08A62C6C;
@@ -51,7 +52,7 @@ extern void func_088BA760(Unk09A44C60 *, s32, s32);
 extern void func_088BFBEC(Unk09A44C60 *);
 extern u8 func_088574A4(Unk089CC438 *, s32);
 extern void func_08890E08(char *, s8);
-extern void func_08825DA8(char *);
+extern void func_08825DA8(Unk089CBBEC *);
 extern s32 func_088BD75C(Unk09A44C60 *);
 extern void func_08880760(s32, s32);
 extern void func_08882F58(s32, s32);
@@ -226,10 +227,10 @@ void func_09A5F280_option_task(char *arg0) {
         func_088BA760(D_09A44C60, 0, 0);
         *(s32 *)(arg0 + 0x1C) = 8;
     case 8: {
-        char *g = D_089CBBEC;
+        Unk089CBBEC *g = D_089CBBEC;
         s32 r;
 
-        *(u8 *)(g + 0x534) = 10;
+        g->unk534 = 10;
         func_08890E08(D_08A631A8, 1);
         func_08825DA8(g);
         r = func_088BD75C(D_09A44C60);

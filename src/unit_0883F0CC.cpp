@@ -5,6 +5,7 @@
  *
  * C++: virtual calls.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -24,10 +25,10 @@ extern s32 func_08898694(s32, s32, s32);
 extern void func_08898748(s32, s32);
 extern s32 func_08898898(s32, s32);
 
-s32 func_0883F0CC(char *arg0) {
+s32 func_0883F0CC(Unk089CBBEC *arg0) {
     s32 id;
 
-    switch (*(s32 *)(arg0 + 0x1198)) {
+    switch (arg0->unk1198) {
     case 0:
         switch (D_089CC438->unk6AF12) {
         case 0x4E21:
@@ -45,17 +46,17 @@ s32 func_0883F0CC(char *arg0) {
             break;
         }
         D_089CC434->vfunc_34(id, func_08898694(D_09A0B540, 0x19, D_089CC434->vfunc_18(id)), -1, 0, 0, 1);
-        (*(s32 *)(arg0 + 0x1198))++;
+        (arg0->unk1198)++;
         break;
     case 1:
         if ((u8) D_089CC434->vfunc_38() == 0) {
             func_0881263C(D_089CBBE0, 0x2B, func_08898898(D_09A0B540, 0x19), 0, 0, 0);
-            (*(s32 *)(arg0 + 0x1198))++;
+            (arg0->unk1198)++;
         }
         break;
     case 2:
         func_08898748(D_09A0B540, 0x19);
-        *(s32 *)(arg0 + 0x1198) = 0;
+        arg0->unk1198 = 0;
         return 1;
     }
     return 0;

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 
 typedef unsigned char u8;
 typedef short s16;
@@ -15,10 +16,10 @@ typedef struct {
     u8 pad2[8];
 } Key;
 
-extern s32 func_0883029C(char *, Key *, s32);
-extern void func_0882C11C(char *, u16, u16, s16, s16, s32, u8, u8, u8, s32);
+extern s32 func_0883029C(Unk089CBBEC *, Key *, s32);
+extern void func_0882C11C(Unk089CBBEC *, u16, u16, s16, s16, s32, u8, u8, u8, s32);
 
-void func_08831418(char *arg0, u8 arg1, u16 arg2, u16 x, u16 y, u8 *col) {
+void func_08831418(Unk089CBBEC *arg0, u8 arg1, u16 arg2, u16 x, u16 y, u8 *col) {
     Key k;
     s32 r;
 

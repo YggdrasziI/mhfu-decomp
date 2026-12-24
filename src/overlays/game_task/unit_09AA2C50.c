@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AA2C50_game_task.
  */
+#include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -35,7 +36,7 @@ typedef struct {
 } List;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A62CB4;
 extern s32 D_08A62D8C;
 extern char *D_08A62D90;
@@ -45,7 +46,7 @@ extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_0884FBA4(Unk089CC438 *, s32);
 extern s32 func_0887E9AC(s32, s32, s32);
 extern void func_0884FC0C(Unk089CC438 *, s32);
-extern void func_08848620(char *);
+extern void func_08848620(Unk089CBBEC *);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern void func_088862A8(char *, s32);

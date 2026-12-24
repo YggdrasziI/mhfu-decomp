@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_save.h"
 
 /* func_088BE550 (ULES01213), piece text_088BE550, size 0x970.
@@ -27,7 +28,7 @@ typedef struct {
     char pad2[0x15000 - 0x1001];
 } Slot;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_08A631A8;
@@ -38,8 +39,8 @@ extern char *D_09A1FDDC;
 extern void memset(void *, s32, s32);
 extern void memcpy(void *, void *, s32);
 extern void func_08890E08(char *, s8);
-extern void func_08825DA8(char *);
-extern void func_08832548(char *, s32);
+extern void func_08825DA8(Unk089CBBEC *);
+extern void func_08832548(Unk089CBBEC *, s32);
 extern void func_088BF858(Unk09A44C60 *, s32);
 extern void func_088C30B8(Unk09A44C60 *, u8, s32);
 extern void func_088BFE54(Unk09A44C60 *, s32);
@@ -80,7 +81,7 @@ static inline s32 read_choice(Unk09A44C60 *arg0) {
 }
 
 s32 func_088BE550(Unk09A44C60 *arg0) {
-    char *g;
+    Unk089CBBEC *g;
     s32 ret;
     s32 r;
     s32 st;
@@ -91,7 +92,7 @@ s32 func_088BE550(Unk09A44C60 *arg0) {
 
     ret = 0;
     g = D_089CBBEC;
-    *(u8 *)(g + 0x534) = 9;
+    g->unk534 = 9;
     func_08890E08(D_08A631A8, 0);
     func_08825DA8(g);
     func_08832548(D_089CBBEC, 9);

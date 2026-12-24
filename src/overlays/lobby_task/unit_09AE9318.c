@@ -1,6 +1,7 @@
 /* unit_09AE9318: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE9318_lobby_task.
  */
+#include "unk_ui.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -10,11 +11,11 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern u16 D_08A62C68;
 extern u16 D_08A62C6C;
 
-extern s32 func_0881C45C(char *, u8 *, u16, u8);
+extern s32 func_0881C45C(Unk089CBBEC *, u8 *, u16, u8);
 
 static inline u16 page_key(char *self, u16 btn, u8 mode) {
     u16 out = 0;

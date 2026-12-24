@@ -1,6 +1,7 @@
 /* unit_09C1CB38: 0x09C1CB38-0x09C1D620, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1CB38_game_sub.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* unit_09C1CB38: 0x09C1CB38-0x09C1D61C, overlay game_sub.ovl (ULES01213)
@@ -59,7 +60,7 @@ typedef struct Style {
 } Style;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A0;
 extern char *D_08A631A8;
 extern s32 D_09B22D70;
@@ -105,20 +106,20 @@ extern void func_09A7BA50(s32, s32);
 extern char *func_09A7B790(s32, u16);
 extern void func_0884FBA4(Unk089CC438 *, s32);
 extern void func_08890E08(char *, s8);
-extern void func_08825DA8(char *);
+extern void func_08825DA8(Unk089CBBEC *);
 extern void func_08890DE8(char *, s8, u8);
 extern int sprintf(char *, char *, ...);
 extern s16 func_08853004(Unk089CC438 *, char *, s16, s16);
-extern void func_0882F580(char *, void *, char *, s32, s32, s32);
-extern void func_0882FB38(char *, void *, u16, u16, s32, s32);
+extern void func_0882F580(Unk089CBBEC *, void *, char *, s32, s32, s32);
+extern void func_0882FB38(Unk089CBBEC *, void *, u16, u16, s32, s32);
 extern void func_088915B0(char *, s32, s32, s32, char *, ...);
-extern void func_0882FC50(char *, void *, char *, s32);
+extern void func_0882FC50(Unk089CBBEC *, void *, char *, s32);
 extern int strcpy(char *, char *);
 extern char *strrchr(char *, s32);
 extern int strcat(char *, char *);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_088920A8(char *, s16, s16, char *, ...);
-extern void func_0883E400(char *);
+extern void func_0883E400(Unk089CBBEC *);
 
 s32 func_09C1CB38_game_sub(Menu *p)
 {
@@ -278,10 +279,10 @@ s32 func_09C1CB38_game_sub(Menu *p)
         ip++;
     }
 
-    s = D_089CBBEC;
+    s = (char *)D_089CBBEC;
     s[0x534] = 9;
     func_08890E08(D_08A631A8, 0);
-    func_08825DA8(s);
+    func_08825DA8((Unk089CBBEC *)s);
     func_08890DE8(D_08A631A8, 14, 14);
     if (p->sel[0] >= 0 && p->sel[1] >= 0) {
         sel = -1;

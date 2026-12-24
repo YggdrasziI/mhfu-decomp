@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 
 /* func_08831CB0: two gradient quads in a display list. */
 
@@ -16,7 +17,7 @@ extern int func_088596C8(s32, char *, s32, s32);
 extern char *func_088597FC(s32);
 extern void func_0885980C(s32, char *);
 
-void func_08831CB0(char *arg0, u16 arg1, u16 y, u16 arg3, u16 h, u8 r, u8 g, u8 b, u8 a) {
+void func_08831CB0(Unk089CBBEC *arg0, u16 arg1, u16 y, u16 arg3, u16 h, u8 r, u8 g, u8 b, u8 a) {
     char *p;
     u32 col;
     u32 col2;
@@ -59,7 +60,7 @@ void func_08831CB0(char *arg0, u16 arg1, u16 y, u16 arg3, u16 h, u8 r, u8 g, u8 
     *(u32 *)(p + 0x44) = 0x04040004;
     *(u32 *)(p + 0x48) = 0x10000000;
     *(u32 *)(p + 0x4C) = 0x08000000;
-    func_088596C8(D_08A62C40, p + 0x30, 8, *(u8 *)(arg0 + 0x534));
+    func_088596C8(D_08A62C40, p + 0x30, 8, arg0->unk534);
     func_0885980C(D_08A62C40, p + 0x50);
 
     p = func_088597FC(D_08A62C40);
@@ -84,6 +85,6 @@ void func_08831CB0(char *arg0, u16 arg1, u16 y, u16 arg3, u16 h, u8 r, u8 g, u8 
     *(u32 *)(p + 0x44) = 0x04040004;
     *(u32 *)(p + 0x48) = 0x10000000;
     *(u32 *)(p + 0x4C) = 0x08000000;
-    func_088596C8(D_08A62C40, p + 0x30, 8, *(u8 *)(arg0 + 0x534));
+    func_088596C8(D_08A62C40, p + 0x30, 8, arg0->unk534);
     func_0885980C(D_08A62C40, p + 0x50);
 }

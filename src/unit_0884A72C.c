@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 
 /* func_0884A72C: 0x0884A72C-0x0884A958 (ULES01213) */
 
@@ -21,55 +22,55 @@ extern u16 D_0893B1F4[];
 extern u32 func_088900C4(char *, s32);
 extern void func_08882D20(char *, s32, u16);
 
-void func_0884A72C(char *arg0) {
-    if (*(s8 *)(arg0 + 0x11AE) == 0) {
+void func_0884A72C(Unk089CBBEC *arg0) {
+    if (arg0->unk11AE == 0) {
         return;
     }
-    if (++*(s16 *)(arg0 + 0x11BC) >= 300) {
-        *(s8 *)(arg0 + 0x11AE) = 0;
+    if (++arg0->unk11BC >= 300) {
+        arg0->unk11AE = 0;
         return;
     }
-    switch (*(u8 *)(arg0 + 0x11AD)) {
+    switch (arg0->unk11AD) {
     case 0:
-        if (*(u8 *)(arg0 + 0x11B0) == 0) {
-            if (++*(s16 *)(arg0 + 0x11BA) > 100) {
-                *(s16 *)(arg0 + 0x11BA) = 100;
-                (*(u8 *)(arg0 + 0x11B0))++;
+        if (arg0->unk11B0 == 0) {
+            if (++arg0->unk11BA > 100) {
+                arg0->unk11BA = 100;
+                (arg0->unk11B0)++;
             }
         }
         break;
     case 1:
-        if (++*(s16 *)(arg0 + 0x11BA) >= 100) {
-            *(s16 *)(arg0 + 0x11BA) = 100;
-            (*(u8 *)(arg0 + 0x11B0))++;
+        if (++arg0->unk11BA >= 100) {
+            arg0->unk11BA = 100;
+            (arg0->unk11B0)++;
         }
         break;
     case 2:
-        if (++*(s16 *)(arg0 + 0x11BA) >= 113) {
-            *(s16 *)(arg0 + 0x11BA) = 113;
-            (*(u8 *)(arg0 + 0x11B0))++;
+        if (++arg0->unk11BA >= 113) {
+            arg0->unk11BA = 113;
+            (arg0->unk11B0)++;
         }
         break;
     }
-    switch (*(u8 *)(arg0 + 0x11B1)) {
+    switch (arg0->unk11B1) {
     case 0:
-        if (*(s16 *)(arg0 + 0x11BA) >= 15) {
-            (*(u8 *)(arg0 + 0x11B1))++;
+        if (arg0->unk11BA >= 15) {
+            (arg0->unk11B1)++;
         }
         break;
     case 1:
-        if (*(s16 *)(arg0 + 0x11BA) >= 60) {
-            (*(u8 *)(arg0 + 0x11B1))++;
-            *(s16 *)(arg0 + 0x11B8) = D_0893B1CC[*(u8 *)(arg0 + 0x11AD)] *
+        if (arg0->unk11BA >= 60) {
+            (arg0->unk11B1)++;
+            arg0->unk11B8 = D_0893B1CC[arg0->unk11AD] *
                 (-1.0f + 1.52587890625e-05f * (2.0f * (f32)func_088900C4(D_08A631A0, 1)));
         }
         break;
     case 2:
-        (*(u8 *)(arg0 + 0x11B1))++;
-        func_08882D20(D_08A62D8C, 1, D_0893B1F4[*(u8 *)(arg0 + 0x11AD)]);
+        (arg0->unk11B1)++;
+        func_08882D20(D_08A62D8C, 1, D_0893B1F4[arg0->unk11AD]);
         break;
     case 3:
-        (*(u8 *)(arg0 + 0x11B1))++;
+        (arg0->unk11B1)++;
         break;
     }
 }

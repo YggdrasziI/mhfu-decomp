@@ -1,6 +1,7 @@
 /* unit_09A6A880: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6A880_arcade_task.
  */
+#include "unk_ui.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -12,11 +13,11 @@ typedef unsigned int u32;
 
 extern u16 D_089B7E94[];
 extern u16 D_089B7F48;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
-extern void func_08825DA8(char *);
-extern void func_0882DCA0(char *, s32, s32, s32, s32, s32);
-extern void func_08831418(char *, s32, s32, u16, u16, u8 *);
+extern void func_08825DA8(Unk089CBBEC *);
+extern void func_0882DCA0(Unk089CBBEC *, s32, s32, s32, s32, s32);
+extern void func_08831418(Unk089CBBEC *, s32, s32, u16, u16, u8 *);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E08(char *, s8);
 extern void func_08890E38(char *, s8);
@@ -98,14 +99,14 @@ static inline u16 kind_msg(s32 kind) {
 }
 
 void func_09A6A880_arcade_task(char *self, s32 show) {
-    char *gfx;
+    Unk089CBBEC *gfx;
     s32 idx;
     s32 y;
     s32 i;
     s32 kind;
 
     gfx = D_089CBBEC;
-    *(u8 *)(gfx + 0x534) = 0xB;
+    gfx->unk534 = 0xB;
     func_08890E08(D_08A631A8, 2);
     func_08825DA8(gfx);
     y = 8;

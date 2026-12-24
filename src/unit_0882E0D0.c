@@ -7,6 +7,7 @@
  * optional marker. The table bytes are read into locals before the if/else
  * between the two calls, as the original loads them once.
  */
+#include "unk_ui.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -22,13 +23,13 @@ extern u8 D_0893AA5C[];
 extern u8 D_0893AA5D[];
 extern u8 D_0893AA5E[];
 
-extern u8 func_088269C0(char *, u16);
-extern s32 func_088303B8(char *, s32, s32);
-extern void func_0882BE60(char *, u16, u16, u16, u16, u8, u8, u8, s32);
-extern void func_0882C3D0(char *, u16, u16, u16, u16, u8, u8, u8, s32, s32);
-extern void func_0882AF70(char *, u16, u16, u16, u16, s32);
+extern u8 func_088269C0(Unk089CBBEC *, u16);
+extern s32 func_088303B8(Unk089CBBEC *, s32, s32);
+extern void func_0882BE60(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8, s32);
+extern void func_0882C3D0(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8, s32, s32);
+extern void func_0882AF70(Unk089CBBEC *, u16, u16, u16, u16, s32);
 
-void func_0882E0D0(char *arg0, u16 idx, u16 x, u16 y, u16 w, u16 h, s8 mode) {
+void func_0882E0D0(Unk089CBBEC *arg0, u16 idx, u16 x, u16 y, u16 w, u16 h, s8 mode) {
     s32 col;
     s32 state;
     s32 v;

@@ -20,6 +20,7 @@
  * Owns jtbl_089309D4, jtbl_089309F0 and the initialised local D_089385B8
  * once it matches.
  */
+#include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -92,12 +93,12 @@ extern u16 D_089AC962;
 extern u16 D_089AC964;
 extern u16 D_089AC974[];
 
-extern char *func_08820DBC(char *, u8 *, s32, u8 *);
+extern char *func_08820DBC(Unk089CBBEC *, u8 *, s32, u8 *);
 extern s32 func_0885C83C(char *, u8, u16);
 extern u8 func_0885CD18(char *, u8, u16);
-extern u8 func_088303A0(char *, u8);
+extern u8 func_088303A0(Unk089CBBEC *, u8);
 extern void func_08890E38(char *, s8);
-extern void func_08820FB4(char *, u8 *, s32, s32, s32);
+extern void func_08820FB4(Unk089CBBEC *, u8 *, s32, s32, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern char *func_08851578(Unk089CC438 *, u16);
 extern char *func_0885154C(Unk089CC438 *, u16);
@@ -115,36 +116,36 @@ extern void func_088915B0(char *, s16, s16, s8, char *, ...);
 extern void func_08891474(char *, s16, s16, char *, ...);
 extern void func_08892148(char *, s16, s16, s8, char *, ...);
 extern void func_08892004(char *, char *, ...);
-extern void func_08821080(char *, s32, u8 *, s16, s16);
-extern void func_088232A0(char *, u8 *, u16, u16, u8 *);
-extern void func_08822210(char *, u8 *, u16, u16);
-extern void func_0882217C(char *, u8 *, u16, u16);
-extern u16 func_08820B74(char *, u8 *, u8 *, u8 *);
-extern void func_08831274(char *, s16, s16, u16 *, s16, s8 *);
+extern void func_08821080(Unk089CBBEC *, s32, u8 *, s16, s16);
+extern void func_088232A0(Unk089CBBEC *, u8 *, u16, u16, u8 *);
+extern void func_08822210(Unk089CBBEC *, u8 *, u16, u16);
+extern void func_0882217C(Unk089CBBEC *, u8 *, u16, u16);
+extern u16 func_08820B74(Unk089CBBEC *, u8 *, u8 *, u8 *);
+extern void func_08831274(Unk089CBBEC *, s16, s16, u16 *, s16, s8 *);
 extern void func_08890E40(char *, s32);
 extern s32 func_08890E48(char *, char *);
-extern void func_088226F0(char *, s32, u8 *, u16, u16, u8 *);
-extern void func_088229B8(char *, u8 *, u16, u16, u8);
-extern void func_0882148C(char *, u8 *, s16, s16, u8 *, u8);
-extern u8 func_08826EF4(char *, s32, u8 *);
-extern u8 func_08821B58(char *, u8 *, u8 *);
-extern void func_08838894(char *, s32, u8 *, s16, s16);
-extern void func_0881B5C4(char *, s32, s16, s16);
+extern void func_088226F0(Unk089CBBEC *, s32, u8 *, u16, u16, u8 *);
+extern void func_088229B8(Unk089CBBEC *, u8 *, u16, u16, u8);
+extern void func_0882148C(Unk089CBBEC *, u8 *, s16, s16, u8 *, u8);
+extern u8 func_08826EF4(Unk089CBBEC *, s32, u8 *);
+extern u8 func_08821B58(Unk089CBBEC *, u8 *, u8 *);
+extern void func_08838894(Unk089CBBEC *, s32, u8 *, s16, s16);
+extern void func_0881B5C4(Unk089CBBEC *, s32, s16, s16);
 extern void func_08821890(char *, s32);
-extern void func_08821A10(char *, s32, u8 *);
+extern void func_08821A10(Unk089CBBEC *, s32, u8 *);
 extern u32 func_088D7DE8(s32);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
-extern void func_08821924(char *, s32);
+extern void func_08821924(Unk089CBBEC *, s32);
 extern void func_08890DFC(char *, s16, s16);
-extern void func_08821D48(char *, s16, s16, u8 *, u32, u32, s32, u8);
-extern void func_0882232C(char *, u8 *, s32, u8 *, u16, u16);
+extern void func_08821D48(Unk089CBBEC *, s16, s16, u8 *, u32, u32, s32, u8);
+extern void func_0882232C(Unk089CBBEC *, u8 *, s32, u8 *, u16, u16);
 extern s32 func_088D7F34(s32);
-extern void func_08822594(char *, u8 *, u16, u16, s32);
-extern void func_08822C58(char *, u8 *, u16, u16, u8, s32);
+extern void func_08822594(Unk089CBBEC *, u8 *, u16, u16, s32);
+extern void func_08822C58(Unk089CBBEC *, u8 *, u16, u16, u8, s32);
 
-void func_0881EE84(void *a0v, u8 *item, u16 px, u16 py, s32 flags, u8 *item2, s32 arg6, s32 arg7)
+void func_0881EE84(Unk089CBBEC *a0v, u8 *item, u16 px, u16 py, s32 flags, u8 *item2, s32 arg6, s32 arg7)
 {
-    char *arg0 = a0v;
+    Unk089CBBEC *arg0 = a0v;
     s16 sx0;
     s16 sy0;
     s16 offs[7] = { 0, 0, 0, 0, 0, -8, 0 };
@@ -635,7 +636,7 @@ void func_0881EE84(void *a0v, u8 *item, u16 px, u16 py, s32 flags, u8 *item2, s3
         s32 y3;
         s32 y4;
 
-        func_08821890(arg0, arg6);
+        func_08821890((char *)arg0, arg6);
         func_08821A10(arg0, arg6, item);
         rec = func_0885CA50(D_08A62C54, item);
         mask = *(u32 *)(rec + 0x18);

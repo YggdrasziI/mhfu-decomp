@@ -4,6 +4,7 @@
  *
  * C++: the code only matches when compiled as C++ (notes/COMPILER.md).
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 typedef unsigned int u32;
@@ -14,7 +15,7 @@ extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C7C;
 extern char D_09B03F40[];
 
-char *func_088298E4(int arg0) {
+char *func_088298E4(Unk089CBBEC *arg0) {
     if ((bool)(D_089CC438->unk6AF14 & 1) == true) {
         return D_09B03F40;
     }

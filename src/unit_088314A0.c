@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 
 /* func_088314A0: builds a block of texture-setup display-list words (from a
  * texture when arg1 & 0x8000, else from a surface) in a stack buffer and
@@ -88,7 +89,7 @@ static inline s32 push(char *l, Cmd *c, s32 id) {
     return 1;
 }
 
-void func_088314A0(char *arg0, s32 arg1, s32 arg2) {
+void func_088314A0(Unk089CBBEC *arg0, s32 arg1, s32 arg2) {
     Cmd c;
     Tex tex;
     Surface surf;
@@ -137,5 +138,5 @@ void func_088314A0(char *arg0, s32 arg1, s32 arg2) {
         }
         *(u32 *)((char *)&c + 0x28) = ((n + 7) >> 3) | 0xC4000000;
     }
-    push((char *)D_08A62C40, &c, *(u8 *)(arg0 + 0x534));
+    push((char *)D_08A62C40, &c, arg0->unk534);
 }

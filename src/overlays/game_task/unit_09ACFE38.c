@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09ACFE38_game_task.
  * Owns the jump table jtbl_09C0D048_game_task (8 words).
  */
+#include "unk_ui.h"
 #include "unk_objects.h"
 
 typedef unsigned short u16;
@@ -12,11 +13,11 @@ typedef struct Vec {
     f32 x, y, z, w;
 } Vec;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char D_09CDEF40[];
 extern f32 D_09BCC5A8_game_task[];
 
-extern s32 func_088290A4(char *arg0, f32 *x, f32 *y, u16 idx);
+extern s32 func_088290A4(Unk089CBBEC *arg0, f32 *x, f32 *y, u16 idx);
 extern u16 func_09AC8AF0_game_task(UnkObj_A *self, Vec *a, Vec *b);
 
 void func_09ACFE38_game_task(UnkObj_A *self) {

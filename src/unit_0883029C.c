@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 
 /* func_0883029C */
 
@@ -15,7 +16,7 @@ extern u16 D_0893AE80[][11];
 extern u8 D_0893AEAC[][5];
 extern u8 func_0885CD18(char *arg0, u8 arg1, u16 arg2);
 
-s32 func_0883029C(char *arg0, u8 *arg1, s32 arg2) {
+s32 func_0883029C(Unk089CBBEC *arg0, u8 *arg1, s32 arg2) {
     u16 id = *(u16 *)(arg1 + 2);
     u8 kind;
 

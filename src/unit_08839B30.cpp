@@ -4,6 +4,7 @@
  * 0x80110322 branch with a goto: an `||` of the two consecutive codes becomes
  * a range check (`addu; sltiu 2`).
  */
+#include "unk_ui.h"
 #include "unk_save.h"
 
 typedef int s32;
@@ -16,7 +17,7 @@ typedef unsigned int u32;
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A0;
 extern Unk09A44C60 *D_09A44C60;
 extern s32 D_08A62D8C;
@@ -24,7 +25,7 @@ extern char *D_08A62C64;
 extern char D_089CBBF0[];
 extern char D_0893B398;
 
-extern s32 func_0881C2E4(char *, u8 *, s32, u8);
+extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, s32, u8);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_088BA760(Unk09A44C60 *, s32, s32);
 extern void func_088BFBEC(Unk09A44C60 *);
@@ -35,31 +36,31 @@ extern int sprintf(char *, char *, ...);
 extern void func_088BFEF8(Unk09A44C60 *, char *);
 extern void func_08880760(s32, s32);
 
-s32 func_08839B30(char *arg0, s32 arg1) {
+s32 func_08839B30(Unk089CBBEC *arg0, s32 arg1) {
     s32 sel;
     u8 n = 3;
     u8 mode;
 
-    switch (*(s32 *)(arg0 + 0x121C)) {
+    switch (arg0->unk121C) {
     case 0:
         if ((bool) (*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) == 1) {
             n--;
         }
-        func_0881C2E4(arg0, (u8 *)(arg0 + 0x57F), arg1, n);
-        *(s16 *)(arg0 + 0x5FC) = *(u8 *)(arg0 + 0x57F) + 9;
+        func_0881C2E4(arg0, &arg0->unk57F, arg1, n);
+        arg0->unk5FC = arg0->unk57F + 9;
         if (((u16)arg1 & 0x20) || ((u16)arg1 & 0x80)) {
-            switch (*(u8 *)(arg0 + 0x57F)) {
+            switch (arg0->unk57F) {
             case 0:
-                *(s8 *)(arg0 + 0x608) ^= 1;
-                D_089CC438->unk6ADE3 = *(s8 *)(D_089CBBEC + 0x608);
+                arg0->unk608 ^= 1;
+                D_089CC438->unk6ADE3 = D_089CBBEC->unk608;
                 func_08883988(D_08A62D8C, 0, 0x17, 0, 0, 0, 0, 0, 0);
                 break;
             case 2: {
-                s8 v = *(s8 *)(arg0 + 0x609) ^ 1;
-                *(s8 *)(arg0 + 0x609) = v;
+                s8 v = arg0->unk609 ^ 1;
+                arg0->unk609 = v;
                 D_089CC438->unk6ADDE = v;
                 if (D_089CC438->unk6ADDE != 0) {
-                    (*(s32 *)(arg0 + 0x121C))++;
+                    (arg0->unk121C)++;
                     func_088BA760(D_09A44C60, 0x80, 0);
                     func_088BFBEC(D_09A44C60);
                 }
@@ -67,17 +68,17 @@ s32 func_08839B30(char *arg0, s32 arg1) {
                 break;
             case 1:
                 if ((u16)arg1 & 0x80) {
-                    if (*(s8 *)(arg0 + 0x60A) == 0) {
-                        *(s8 *)(arg0 + 0x60A) = 2;
+                    if (arg0->unk60A == 0) {
+                        arg0->unk60A = 2;
                     } else {
-                        *(s8 *)(arg0 + 0x60A) -= 1;
+                        arg0->unk60A -= 1;
                     }
                 } else {
-                    if (++*(s8 *)(arg0 + 0x60A) > 2) {
-                        *(s8 *)(arg0 + 0x60A) = 0;
+                    if (++arg0->unk60A > 2) {
+                        arg0->unk60A = 0;
                     }
                 }
-                switch (*(s8 *)(arg0 + 0x60A)) {
+                switch (arg0->unk60A) {
                 case 0:
                     mode = 1;
                     break;
@@ -106,7 +107,7 @@ s32 func_08839B30(char *arg0, s32 arg1) {
         err = p->unk18.base.result;
         if (err == 0) {
             if (func_088BFCF0(p) != 0) {
-                *(s32 *)(arg0 + 0x121C) = 0;
+                arg0->unk121C = 0;
                 func_088BA860(D_09A44C60);
                 goto end;
             }
@@ -136,15 +137,15 @@ s32 func_08839B30(char *arg0, s32 arg1) {
         }
         func_088BFEF8(D_09A44C60, D_089CBBF0);
         *(u8 *)(D_08A62C64 + 0x17) = 1;
-        *(s8 *)(arg0 + 0x609) = 0;
+        arg0->unk609 = 0;
         D_089CC438->unk6ADDE = 0;
-        (*(s32 *)(arg0 + 0x121C))++;
+        (arg0->unk121C)++;
         break;
     }
     case 2:
         if (D_09A44C60->unk971 == 0) {
             *(u8 *)(D_08A62C64 + 0x17) = 0;
-            *(s32 *)(arg0 + 0x121C) = 0;
+            arg0->unk121C = 0;
             func_088BA860(D_09A44C60);
         }
         break;

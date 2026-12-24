@@ -21,6 +21,7 @@
  * details), `line` declared before them; the language is re-read into a
  * block local for the kind 0x10.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -53,7 +54,7 @@ typedef struct {
     Rec recs[10];
 } Big;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A0;
 extern char *D_08A631A8;
 extern Unk089CC438 *D_089CC438;
@@ -98,11 +99,11 @@ extern u16 D_09B05666;
 extern u16 D_09B05668;
 
 extern int sprintf(char *, char *, ...);
-extern void func_08825DA8(char *);
-extern void func_08827918(char *, s32, s32, char *, s32, s32);
-extern void func_0882A9DC(char *, u16, u16, s32);
-extern void func_0882C7B4(char *, u16, u16, s16, s16, s32, u8, u8, u8, s32, s32);
-extern void func_0882DCB0(char *, u16, u16, u16, u16, u8, s32);
+extern void func_08825DA8(Unk089CBBEC *);
+extern void func_08827918(Unk089CBBEC *, s32, s32, char *, s32, s32);
+extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
+extern void func_0882C7B4(Unk089CBBEC *, u16, u16, s16, s16, s32, u8, u8, u8, s32, s32);
+extern void func_0882DCB0(Unk089CBBEC *, u16, u16, u16, u16, u8, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern char *func_08851528(Unk089CC438 *, u16);
 extern char *func_08851540(Unk089CC438 *, u16);
@@ -138,7 +139,7 @@ static inline void clear(char *q, u32 n) {
 void func_088F7620(char *arg0, char *arg1, s32 arg2) {
     s16 widths[7];
     char buf[0x100];
-    char *temp;
+    Unk089CBBEC *temp;
     u16 line;
     s32 lang;
     u8 k;
@@ -147,7 +148,7 @@ void func_088F7620(char *arg0, char *arg1, s32 arg2) {
     u32 i;
 
     temp = D_089CBBEC;
-    *(s8 *)(temp + 0x534) = 0xD;
+    temp->unk534 = 0xD;
     func_08890E08(D_08A631A8, 4);
     func_08825DA8(temp);
     func_08890DE8(D_08A631A8, 0xE, 0xE);

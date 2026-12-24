@@ -17,6 +17,7 @@
  *   hold them: the original recomputes them there.
  * - b.w[0] is stored twice in the original (once more before its submit).
  */
+#include "unk_ui.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -129,7 +130,7 @@ static inline void submitL(List *list, LinePacket *pkt, s32 t, s32 layer) {
     }
 }
 
-void func_0882E86C(s32 arg0, u16 x, u16 y, u16 w, u16 h, u32 color) {
+void func_0882E86C(Unk089CBBEC *arg0, u16 x, u16 y, u16 w, u16 h, u32 color) {
     Packet4 a;
     Packet4 b;
     LinePacket l;

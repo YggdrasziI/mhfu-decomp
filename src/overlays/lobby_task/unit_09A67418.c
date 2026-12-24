@@ -1,6 +1,7 @@
 /* unit_09A67418: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A67418_lobby_task.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* Draws the money box, its format following the language. */
@@ -18,7 +19,7 @@ typedef struct Pos {
     u16 y;
 } Pos;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_08A631A8;
@@ -28,7 +29,7 @@ extern char D_09B02F48_lobby_task[];
 
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E38(char *, s8);
-extern void func_0882DCA0(char *, u16, u16, u16, u16, s32);
+extern void func_0882DCA0(Unk089CBBEC *, u16, u16, u16, u16, s32);
 extern void func_08891474(char *, s16, s16, char *, ...);
 
 void func_09A67418_lobby_task(char *arg0) {

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 /* func_08818028: draws the text entry `id` at (x, y) with a colour chosen
@@ -19,7 +20,7 @@ extern char D_08938478[];
 extern char *func_08851528(Unk089CC438 *, u16);
 extern void func_088915B0(char *, s16, s16, s8, char *, ...);
 
-void func_08818028(s32 arg0, s16 x, s16 y, u8 sel, u16 id, u8 flag) {
+void func_08818028(Unk089CBBEC *arg0, s16 x, s16 y, u8 sel, u16 id, u8 flag) {
     s8 col;
 
     if (id == 0xFFFF) {

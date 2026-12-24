@@ -1,6 +1,7 @@
 /* unit_09C1A130: 0x09C1A130-0x09C1A248, overlay demo_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1A130_demo_sub.
  */
+#include "unk_ui.h"
 
 /* func_09C1A130_demo_sub (overlay demo_sub, ULES01213)
  *
@@ -18,10 +19,10 @@ extern "C" {
 extern u16 D_09C1AE80_demo_sub[];
 extern V38_0 *D_089CC434;
 extern char *D_08A631A0;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern s32 D_09A0B540;
 extern s32 func_08898898(s32, s32);
-extern u8 func_08831188(char *);
+extern u8 func_08831188(Unk089CBBEC *);
 
 u8 func_09C1A130_demo_sub(char *arg0) {
     u8 r;

@@ -7,7 +7,7 @@
  * inlined helper (same as func_088314A0). Speed setting needed; the order
  * of the packet stores was found by search and sets the scheduling.
  */
-
+#include "unk_ui.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -35,7 +35,7 @@ typedef struct {
 
 extern Ent D_089391A8[];
 extern s32 D_08A62C40;
-extern void func_088314A0(char *, s32, s32);
+extern void func_088314A0(Unk089CBBEC *, s32, s32);
 extern int func_088596C8(char *, u32 *, s32, s32);
 
 static inline s32 push(char *l, Cmd *c, s32 id) {
@@ -69,7 +69,7 @@ static inline s32 push(char *l, Cmd *c, s32 id) {
     return 1;
 }
 
-void func_0882AF70(char *arg0, s32 x, s32 y, s32 w, s32 h, s32 idx) {
+void func_0882AF70(Unk089CBBEC *arg0, s32 x, s32 y, s32 w, s32 h, s32 idx) {
     Cmd c;
     Ent *e;
 
@@ -90,5 +90,5 @@ void func_0882AF70(char *arg0, s32 x, s32 y, s32 w, s32 h, s32 idx) {
     c.w[7] = 0xC9000100;
     c.w[0] = (e->v << 16) | e->u;
     c.w[3] = ((e->v + e->dv) << 16) | (e->u + e->du);
-    push((char *)D_08A62C40, &c, *(u8 *)(arg0 + 0x534));
+    push((char *)D_08A62C40, &c, arg0->unk534);
 }

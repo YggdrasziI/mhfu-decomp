@@ -8,6 +8,7 @@
  *
  * C++: the flag tests are bool conversions, and one virtual call.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -34,7 +35,7 @@ extern Unk089CC438 *D_089CC438;
 extern char *D_089CC01C;
 extern V38 *D_089CC434;
 extern char *D_089CBBE4;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A62C7C;
 extern char *D_08A62D8C;
 extern char *D_08A62D90;
@@ -115,7 +116,7 @@ extern void func_08885530(char *, s32);
 extern void func_0888571C(char *, s32, s32);
 extern void func_08885870(char *, s32, s32);
 extern void func_08886074(char *, u16);
-extern void func_08895F3C(char *);
+extern void func_08895F3C(Unk089CBBEC *);
 extern s32 func_088CD804(char *, char *);
 extern void func_088CD964(char *, Rec *);
 extern u8 func_088CDA74(char *);

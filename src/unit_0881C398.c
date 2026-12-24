@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 
 /* func_0881C398: move a cursor left (0x80) or right (0x20) with wrap. */
 
@@ -13,7 +14,7 @@ extern s32 D_08A62D8C;
 
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 
-s32 func_0881C398(char *arg0, u8 *cur, u16 pad, u8 n)
+s32 func_0881C398(Unk089CBBEC *arg0, u8 *cur, u16 pad, u8 n)
 {
     u8 old;
     u8 v;

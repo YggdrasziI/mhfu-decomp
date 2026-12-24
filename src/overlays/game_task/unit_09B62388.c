@@ -6,6 +6,7 @@
  * count, and two formatted footer lines. Offsets are raw; bounds are a
  * hypothesis.
  */
+#include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -20,7 +21,7 @@ typedef struct Entry {
     s16 n;
 } Entry;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
 extern char *D_08A62C7C;
@@ -56,16 +57,16 @@ extern char D_09BFB6B0_game_task[];
 extern char D_09BFB6B8_game_task[];
 
 extern void func_08890E08(char *, s8);
-extern void func_08825DA8(char *);
+extern void func_08825DA8(Unk089CBBEC *);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E38(char *, s8);
-extern void func_0882DCA0(char *, u16, u16, u16, u16, s32);
+extern void func_0882DCA0(Unk089CBBEC *, u16, u16, u16, u16, s32);
 extern char *func_09A63198_game_task(s32, u16);
-extern void func_08827918(char *, s32, s32, char *, s32, s32);
+extern void func_08827918(Unk089CBBEC *, s32, s32, char *, s32, s32);
 extern s32 func_09B62818_game_task(UnkObj_A *);
 extern s32 func_09B62848_game_task(UnkObj_A *);
-extern void func_0882E6F0(char *, u16, u16, u16, u8);
-extern void func_0882E2C0(char *, u16, u16, u16, u16, u16, u8, s32);
+extern void func_0882E6F0(Unk089CBBEC *, u16, u16, u16, u8);
+extern void func_0882E2C0(Unk089CBBEC *, u16, u16, u16, u16, u16, u8, s32);
 extern char *func_08851528(Unk089CC438 *, u16);
 extern void func_08891474(char *, s16, s16, char *, ...);
 extern int sprintf(char *, char *, ...);
@@ -73,7 +74,7 @@ extern char *func_088DCEBC(s32, s32);
 
 void func_09B62388_game_task(UnkObj_A *p) {
     char buf[0x40];
-    char *g;
+    Unk089CBBEC *g;
     Entry *e;
     s32 i;
     s32 j;
@@ -82,7 +83,7 @@ void func_09B62388_game_task(UnkObj_A *p) {
     char *s;
 
     g = D_089CBBEC;
-    g[0x534] = 9;
+    ((char *)g)[0x534] = 9;
     func_08890E08(D_08A631A8, 0);
     func_08825DA8(g);
     func_08890DE8(D_08A631A8, 0xE, 0xE);

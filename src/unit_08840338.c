@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_ui.h"
 #pragma optimize_for_size off
 
 
@@ -17,8 +17,8 @@ extern char *D_08A631A0;
 extern char *D_08A62C7C;
 
 extern s32 func_0886A35C(char *, s32);
-extern void func_0882B624(char *, u16, u16, u8, s32, s32, s32, s32);
-extern void func_0884054C(char *, s32, s32);
+extern void func_0882B624(Unk089CBBEC *, u16, u16, u8, s32, s32, s32, s32);
+extern void func_0884054C(Unk089CBBEC *, s32, s32);
 
 static inline float sin_vfpu(float x) {
     float r;
@@ -34,18 +34,18 @@ static inline float sin_vfpu(float x) {
     return r;
 }
 
-void func_08840338(char *arg0) {
+void func_08840338(Unk089CBBEC *arg0) {
     s32 a;
     s32 b;
     s32 alpha;
     s32 d;
 
-    if (*(s32 *)(arg0 + 0x1194) & 1) {
+    if (arg0->unk1194 & 1) {
         return;
     }
-    *(s32 *)(arg0 + 0x558) = func_0886A35C(D_08A62C7C, 0);
-    *(s32 *)(arg0 + 0x55C) = b = func_0886A35C(D_08A62C7C, 1);
-    a = *(s32 *)(arg0 + 0x558);
+    arg0->unk558 = func_0886A35C(D_08A62C7C, 0);
+    arg0->unk55C = b = func_0886A35C(D_08A62C7C, 1);
+    a = arg0->unk558;
     if (a > 9000) {
         alpha = 0xFF;
     } else if (a > 1800) {

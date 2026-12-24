@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_objects.h"
 
 /* func_08844EA0 */
@@ -14,13 +15,13 @@ extern s32 func_09D296A8(UnkObj_A *);
 extern s32 func_09B31FB0(UnkObj_A *);
 extern s32 func_09D1E6E0(UnkObj_A *);
 
-s32 func_08844EA0(char *arg0, UnkObj_A *arg1) {
+s32 func_08844EA0(Unk089CBBEC *arg0, UnkObj_A *arg1) {
     u8 k = arg1->unk1E8;
 
     if ((s32)(k == 0x3B) == 1) {
         return 1;
     }
-    if (*(u8 *)(arg0 + 0x5E7) >= 4) {
+    if (arg0->unk5E7 >= 4) {
         return 0;
     }
     if (arg1->unk613 != 0) {

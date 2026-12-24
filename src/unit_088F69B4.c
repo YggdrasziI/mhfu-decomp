@@ -5,6 +5,7 @@
  * six icons with their names, up to 48 two-byte glyphs on a grid of 24
  * columns, a gauge and two counters.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -22,7 +23,7 @@ typedef struct {
     /* 0x6 */ u16 h;
 } Piece;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
 extern char *D_08A62C54;
 extern Unk089CC438 *D_089CC438;
@@ -45,11 +46,11 @@ extern char D_089B8598[];
 extern char D_089B85A0[];
 
 extern int sprintf(char *, char *, ...);
-extern void func_08825DA8(char *);
-extern void func_08827918(char *, s32, s32, char *, s32, s32);
-extern void func_0882A9DC(char *, u16, u16, s32);
-extern void func_0882DCB0(char *, s32, s32, s32, s32, u8, s32);
-extern void func_08831338(char *, s16, s16, s32, s32, s32, s32, s32, u8);
+extern void func_08825DA8(Unk089CBBEC *);
+extern void func_08827918(Unk089CBBEC *, s32, s32, char *, s32, s32);
+extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
+extern void func_0882DCB0(Unk089CBBEC *, s32, s32, s32, s32, u8, s32);
+extern void func_08831338(Unk089CBBEC *, s16, s16, s32, s32, s32, s32, s32, u8);
 extern char *func_08851598(Unk089CC438 *, u16);
 extern char *func_088515C4(Unk089CC438 *, u16);
 extern char *func_088515F0(Unk089CC438 *, u16);
@@ -73,11 +74,11 @@ void func_088F69B4(char *arg0, char *arg1, s32 arg2) {
     s32 y;
     u8 *p;
     Piece *piece = D_089B8214;
-    char *temp;
+    Unk089CBBEC *temp;
     s32 i;
 
     temp = D_089CBBEC;
-    *(s8 *)(temp + 0x534) = 0xD;
+    temp->unk534 = 0xD;
     func_08890E08(D_08A631A8, 4);
     func_08825DA8(temp);
     for (i = 0; i < 0xB; i++, piece++) {

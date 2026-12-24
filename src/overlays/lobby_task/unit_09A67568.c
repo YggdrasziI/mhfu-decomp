@@ -1,6 +1,7 @@
 /* unit_09A67568: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A67568_lobby_task.
  */
+#include "unk_ui.h"
 
 /* Draws one page (8 entries) of the list of entries at +0x160: name, price, icon. */
 
@@ -32,7 +33,7 @@ typedef struct Ent {
     s16 padE;
 } Ent;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A0;
 extern char *D_08A631A8;
 extern char D_09B02EC8_lobby_task[];
@@ -48,9 +49,9 @@ extern char D_09B02FB8_lobby_task[];
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E38(char *, s8);
 extern void func_08891474(char *, s16, s16, char *, ...);
-extern void func_0882F580(char *, char *, char *, s32, s32, s32);
-extern void func_08837D54(char *, s16, s16, s16, s16);
-extern void func_0882E2C0(char *, u16, u16, u16, u16, u16, u8, s32);
+extern void func_0882F580(Unk089CBBEC *, char *, char *, s32, s32, s32);
+extern void func_08837D54(Unk089CBBEC *, s16, s16, s16, s16);
+extern void func_0882E2C0(Unk089CBBEC *, u16, u16, u16, u16, u16, u8, s32);
 extern void func_09A67418_lobby_task(char *);
 
 void func_09A67568_lobby_task(char *arg0) {

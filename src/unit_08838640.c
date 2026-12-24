@@ -1,4 +1,5 @@
 /* unit_08838640: 0x08838640-0x08838894 (ULES01213) */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -41,13 +42,13 @@ extern Rec D_0893B32C;
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
 extern void func_0882FA24(Box *, char *, char *, s32, s32);
-extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
-extern void func_0882FC50(char *, Rec *, char *, s32);
-extern void func_0882FB38(char *, Box *, u16, u16, s32, s32);
-extern void func_0881B9A0(char *, s16, s16, s32, u8, s32, u8);
-extern void func_08838894(char *, s32, char *, s32, s16);
+extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
+extern void func_0882FC50(Unk089CBBEC *, Rec *, char *, s32);
+extern void func_0882FB38(Unk089CBBEC *, Box *, u16, u16, s32, s32);
+extern void func_0881B9A0(Unk089CBBEC *, s16, s16, s32, u8, s32, u8);
+extern void func_08838894(Unk089CBBEC *, s32, char *, s32, s16);
 
-void func_08838640(char *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void func_08838640(Unk089CBBEC *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     char *p = D_09B22D70 + 0xA888;
     Box box;
     char text[0x40];

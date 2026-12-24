@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 
@@ -29,10 +30,10 @@ extern u8 D_0893914C[];
 extern s32 D_0893B614[];
 extern s16 D_0893B620[];
 
-extern s32 func_08844A78(char *, UnkObj_A *);
-extern void func_0884424C(char *, s32, f32, f32, f32);
-extern s32 func_08844EA0(char *, UnkObj_A *);
-extern void func_0882CC9C(char *, s16 *, u8, u8, u8, s32);
+extern s32 func_08844A78(Unk089CBBEC *, UnkObj_A *);
+extern void func_0884424C(Unk089CBBEC *, s32, f32, f32, f32);
+extern s32 func_08844EA0(Unk089CBBEC *, UnkObj_A *);
+extern void func_0882CC9C(Unk089CBBEC *, s16 *, u8, u8, u8, s32);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -79,7 +80,7 @@ static inline void vec_tfm3(Vec *dst, Mtx *mtx, Vec *src) {
     }
 }
 
-void func_08844744(char *arg0, UnkObj_A *arg1, f32 x, f32 y, f32 z) {
+void func_08844744(Unk089CBBEC *arg0, UnkObj_A *arg1, f32 x, f32 y, f32 z) {
     s16 pts[8];
     B4 c;
     Mtx m;
@@ -109,7 +110,7 @@ void func_08844744(char *arg0, UnkObj_A *arg1, f32 x, f32 y, f32 z) {
     if ((u8)func_08844EA0(arg0, arg1) == 1) {
         return;
     }
-    if (*(u8 *)(arg0 + 0x5E7) < 2) {
+    if (arg0->unk5E7 < 2) {
         z *= 0.8f;
         k = 7;
         ang = 0;

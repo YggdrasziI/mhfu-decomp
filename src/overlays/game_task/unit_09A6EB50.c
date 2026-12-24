@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A6EB50_game_task.
  */
+#include "unk_ui.h"
 #include "unk_objects.h"
 
 /* func_09A6EB50_game_task (game_task.ovl, ULES01213)
@@ -98,19 +99,19 @@ static inline void vec_xform(Vec *src, Mtx *m, Vec *dst) {
 }
 
 extern char *D_089CBBE4;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
 
 extern void func_08814674(char *, float *, float *);
 extern void func_08890E08(char *, s8);
-extern void func_08825DA8(char *);
-extern void func_08832940(char *, s32, s32, u32);
+extern void func_08825DA8(Unk089CBBEC *);
+extern void func_08832940(Unk089CBBEC *, s32, s32, u32);
 
 void func_09A6EB50_game_task(UnkObj_A *o) {
     Mtx m;
     Vec in;
     Vec out;
-    char *g;
+    Unk089CBBEC *g;
 
     in.y = 0.0f;
     in.x = 0.0f;
@@ -124,7 +125,7 @@ void func_09A6EB50_game_task(UnkObj_A *o) {
     func_08814674(D_089CBBE4, &out.x, &in.x);
     if (out.w > 0.0f) {
         g = D_089CBBEC;
-        g[0x534] = 9;
+        ((char *)g)[0x534] = 9;
         func_08890E08(D_08A631A8, 0);
         func_08825DA8(g);
         func_08832940(D_089CBBEC, (s32)out.x, (s32)out.y, 0xF0FF0000);

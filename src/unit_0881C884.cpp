@@ -4,6 +4,7 @@
  *
  * C++: the code only matches when compiled as C++.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -14,29 +15,29 @@ typedef int s32;
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern s16 func_08826734(s32, s32);
+extern s16 func_08826734(Unk089CBBEC *, s32);
 
-s32 func_0881C884(char *arg0) {
+s32 func_0881C884(Unk089CBBEC *arg0) {
     s8 temp_v1;
 
-    *(s8 *)(arg0 + 0x585) = 0;
-    *(u8 *)(arg0 + 0x586) = 0U;
-    *(s8 *)(arg0 + 0x589) = 0;
-    *(s8 *)(arg0 + 0x588) = 0;
-    *(s8 *)(arg0 + 0x587) = 0;
+    arg0->unk585 = 0;
+    arg0->unk586 = 0U;
+    arg0->unk589 = 0;
+    arg0->unk588 = 0;
+    arg0->unk587 = 0;
     if (((bool) (D_089CC438->unk6AF14 & 1) == 0)) {
-        temp_v1 = *(s8 *)(arg0 + 0x587);
+        temp_v1 = arg0->unk587;
         if (temp_v1 == D_089CC438->unk28) {
-            *(s8 *)(arg0 + 0x587) = (s8) (temp_v1 + 1);
+            arg0->unk587 = (s8) (temp_v1 + 1);
         }
     }
-    *(s32 *)(arg0 + 0x528) = (s32) (*(s32 *)(arg0 + 0x528) & ~0x10);
-    *(s32 *)(arg0 + 0x5E8) = (s32) (*(s32 *)(arg0 + 0x5E8) | 4);
-    *(s32 *)(arg0 + 0x528) = (s32) (*(s32 *)(arg0 + 0x528) | 0x100);
-    *(s8 *)(arg0 + 0x5FE) = 1;
-    *(s16 *)(arg0 + 0x5FC) = (s16) (func_08826734((s32) arg0, (s32) *(u8 *)(arg0 + 0x586)) + 0x18);
-    *(s8 *)(arg0 + 0x5FF) = 0;
-    *(s8 *)(arg0 + 0x1207) = 0;
+    arg0->unk528 = (s32) (arg0->unk528 & ~0x10);
+    arg0->unk5E8 = (s32) (arg0->unk5E8 | 4);
+    arg0->unk528 = (s32) (arg0->unk528 | 0x100);
+    arg0->unk5FE = 1;
+    arg0->unk5FC = (s16) (func_08826734(arg0, (s32) arg0->unk586) + 0x18);
+    arg0->unk5FF = 0;
+    arg0->unk1207 = 0;
     return 0;
 }
 

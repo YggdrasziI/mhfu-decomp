@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AA2490_game_task.
  */
+#include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -13,11 +14,11 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A0;
 extern char *D_08A62D90;
 
-extern s32 func_088268E0(char *, char *);
+extern s32 func_088268E0(Unk089CBBEC *, char *);
 extern void func_09A6F4C0_game_task(UnkObj_A *, s32, s16, s16);
 extern u16 func_088900C4(char *, s32);
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
@@ -26,11 +27,11 @@ extern void func_08885E3C(char *, u16);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern u8 func_088D6A54(UnkObj_A *, u8);
 extern void func_08885E9C(char *);
-extern u8 func_08830728(char *, s8, s16, s16);
+extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 extern void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
 extern s32 func_088D72A4(UnkObj_A *, u16, s16, u8);
 extern void func_088862A8(char *, s32);
-extern s16 func_08831FF8(char *, UnkObj_A *, s32, s32, u8, s32);
+extern s16 func_08831FF8(Unk089CBBEC *, UnkObj_A *, s32, s32, u8, s32);
 
 void func_09AA2490_game_task(UnkObj_A *p) {
     s16 t;

@@ -1,6 +1,7 @@
 /* unit_09A78F30: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A78F30_lobby_task.
  */
+#include "unk_ui.h"
 
 /* Draws a two-column list of names (count at +0xEE0 of D_09A0B544) with its title and
  * the cursor on entry arg1.
@@ -14,7 +15,7 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
 extern char *D_09A0B544;
 extern s32 D_09B22D70_lobby_task;
@@ -29,25 +30,25 @@ extern s16 D_09B03E7E_lobby_task;
 extern char D_09B03E80_lobby_task[];
 
 extern void func_08890E08(char *, s8);
-extern void func_08825DA8(char *);
-extern void func_0882DCA8(char *, s32, s32, s32, s32, s32);
+extern void func_08825DA8(Unk089CBBEC *);
+extern void func_0882DCA8(Unk089CBBEC *, s32, s32, s32, s32, s32);
 extern void func_08890E38(char *, s8);
 extern void func_08890DE8(char *, s8, u8);
 extern char *func_09A7B790_lobby_task(s32, u16);
-extern void func_08827918(char *, s32, s32, char *, s32, s32);
-extern void func_08832884(char *, s32, char *);
+extern void func_08827918(Unk089CBBEC *, s32, s32, char *, s32, s32);
+extern void func_08832884(Unk089CBBEC *, s32, char *);
 extern void func_08891474(char *, s16, s16, char *, ...);
-extern void func_0882B624(char *, u16, u16, u8, u8, u8, s32, s32);
+extern void func_0882B624(Unk089CBBEC *, u16, u16, u8, u8, u8, s32, s32);
 
 void func_09A78F30_lobby_task(char *arg0, s8 arg1) {
     char name[0x20];
-    char *font = D_089CBBEC;
+    Unk089CBBEC *font = D_089CBBEC;
     s32 n;
     s32 i;
     s32 x;
     s32 y;
 
-    *(u8 *)(font + 0x534) = 0xA;
+    font->unk534 = 0xA;
     func_08890E08(D_08A631A8, 1);
     func_08825DA8(font);
     func_0882DCA8(D_089CBBEC, 0x4D, 6, 0x146, 0x104, 0xFF);
