@@ -3,6 +3,7 @@
  * Owns 0x09B033D0 (.data, 12 bytes): pointer to member {0, -1, func_09A6D7E0_lobby_task};
  * jump table 0x09B0E728 (6 words).
  */
+#include "unk_net.h"
 #include "unk_main.h"
 #include "unk_game.h"
 
@@ -26,17 +27,17 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 extern char *D_09A1FDDC;
 extern char *D_09A5242C;
 extern char *D_09B22D70_lobby_task;
 extern void func_08852A60(Unk089CC438 *);
 extern void func_08853E20(Unk089CC438 *);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern void func_0889942C(char *, char *);
-extern void func_08899954(char *, char *, char *, s32);
-extern void func_08899BB0(char *);
-extern void func_0889D8A8(char *, char *, s32, s32 *);
+extern void func_0889942C(Unk09A0B544 *, char *);
+extern void func_08899954(Unk09A0B544 *, char *, char *, s32);
+extern void func_08899BB0(Unk09A0B544 *);
+extern void func_0889D8A8(Unk09A0B544 *, char *, s32, s32 *);
 extern void func_088EFFD8(char *);
 extern char *func_09A7B7D0_lobby_task(char *, s32);
 extern void func_09A7C4E0_lobby_task(char *);
@@ -51,7 +52,7 @@ static inline s32 online(void) {
 }
 
 static inline s32 net_flag(s32 k) {
-    return (*(s32 *)(D_09A0B544 + 0x12C0) & k) != 0;
+    return (D_09A0B544->unk12C0 & k) != 0;
 }
 
 extern "C" void func_09A6D540_lobby_task(char *arg0) {
@@ -59,7 +60,7 @@ extern "C" void func_09A6D540_lobby_task(char *arg0) {
 
     if (online()) {
         if (*(u8 *)(D_09A1FDDC + 0xD) != 0) {
-            *(u8 *)(D_09A0B544 + 0x1AFC) = 1;
+            D_09A0B544->unk1AFC = 1;
         }
     }
     switch (STATE(arg0)) {

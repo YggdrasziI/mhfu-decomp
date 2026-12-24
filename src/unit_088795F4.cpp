@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_net.h"
 #include "unk_main.h"
 #include "unk_quest.h"
 #include "unk_objects.h"
@@ -20,7 +21,7 @@ extern Unk08A62C7C *D_08A62C7C;
 extern char *D_08A62CB4;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 extern s32 D_09A4F0C4;
 extern s32 D_09CFBBC8;
 
@@ -106,7 +107,7 @@ extern "C" void func_088795F4(char *arg0) {
     }
     if ((bool)(D_08A631A0->unkF7A57C & 1) == 1) {
         if (func_0886A30C(D_08A62C7C, 1) == 1) {
-            n = *(s8 *)(D_09A0B544 + 0xBBD);
+            n = *(s8 *)&D_09A0B544->unkBBC.unk1;
             rec = (char *)D_08A62C7C;
             flags = *(s32 *)(rec + 0x28);
             add = 0;
@@ -127,14 +128,14 @@ extern "C" void func_088795F4(char *arg0) {
                         continue;
                     }
                     for (j = 0; j < n; j++) {
-                        q = (char *)&((Pl *)(D_09A0B544 + 0xBE0))[j];
+                        q = (char *)&((Pl *)(D_09A0B544->unkBBC.unk4[0].unk8.unk18))[j];
                         if ((bool)*(u8 *)&D_089CC438->unk30[(u8)j] == 0) {
                             continue;
                         }
                         if (memcmp(ent + 0x248, q + 0x71, 8) != 0) {
                             continue;
                         }
-                        if (memcmp(ent, (char *)&((Pl *)(D_09A0B544 + 0xBC8))[j], 0x10) != 0) {
+                        if (memcmp(ent, (char *)&((Pl *)(&D_09A0B544->unkBBC.unk4[0].unk8))[j], 0x10) != 0) {
                             continue;
                         }
                         *(u32 *)(tot + 0x30) += add;

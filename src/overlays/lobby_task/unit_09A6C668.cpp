@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A6C668_lobby_task.
  * Owns 0x09B033A0 (12 bytes of .data): pointer to member {0, -1, func_09A6CF80_lobby_task}.
  */
+#include "unk_net.h"
 #include "unk_main.h"
 #include "unk_quest.h"
 #include "unk_nodes.h"
@@ -56,7 +57,7 @@ extern char *D_08A62C5C;
 extern Unk08A62C7C *D_08A62C7C;
 extern char *D_08A62D8C;
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 extern char *D_09A4F060;
 extern char *D_09A4F0C4;
 extern char *D_09A4F0D0;
@@ -89,9 +90,9 @@ extern void func_088698B8(Unk08A62C7C *);
 extern s32 func_088808DC(char *, s32, s32, s32, s32);
 extern u8 func_08881970(char *);
 extern void func_088854C4(char *, s32, s32);
-extern void func_0889942C(char *, char *);
-extern void func_08899954(char *, char *, char *, s32);
-extern void func_08899BB0(char *);
+extern void func_0889942C(Unk09A0B544 *, char *);
+extern void func_08899954(Unk09A0B544 *, char *, char *, s32);
+extern void func_08899BB0(Unk09A0B544 *);
 extern void func_088B96D8(Mgr *, s32, s32);
 extern void func_088C31D0(char *);
 extern void func_088DAFC8(char *);
@@ -227,17 +228,17 @@ extern "C" void func_09A6C668_lobby_task(char *arg0) {
         }
         break;
     case 11: {
-        char *p = D_09A0B544;
+        char *p = (char *)D_09A0B544;
 
         if (net_flag(p, 8)) {
             break;
         }
-        func_08899BB0(p);
+        func_08899BB0((Unk09A0B544 *)p);
         STATE(arg0)++;
         break;
     }
     case 12:
-        if (net_flag(D_09A0B544, 0x20)) {
+        if (net_flag((char *)D_09A0B544, 0x20)) {
             break;
         }
         STATE(arg0)++;

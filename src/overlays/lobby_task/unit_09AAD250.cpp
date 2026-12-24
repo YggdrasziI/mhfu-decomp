@@ -1,6 +1,7 @@
 /* unit_09AAD250: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AAD250_lobby_task.
  */
+#include "unk_net.h"
 #include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -62,7 +63,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A62D8C;
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 extern char *D_09A0FDC4;
 extern Menu *D_09B22D70_lobby_task;
 extern s8 D_09B0AD88_lobby_task[];
@@ -86,8 +87,8 @@ extern void func_0883AE3C(Unk089CBBEC *, char *);
 extern u8 func_0883D40C(Unk089CBBEC *);
 extern u8 func_0885057C(Unk089CC438 *);
 extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, u8);
-extern char *func_0889D7E8(char *, char *);
-extern s32 func_0889E368(char *);
+extern char *func_0889D7E8(Unk09A0B544 *, char *);
+extern s32 func_0889E368(Unk09A0B544 *);
 extern void func_088D64E0(char *, s32);
 extern s32 func_088D71F0(char *);
 extern void func_088DAA54(char *);
@@ -163,12 +164,12 @@ static inline s32 id_compare(u8 *a, u8 *b) {
     return 0;
 }
 
-static inline char *member_find(char *o, u8 *id) {
+static inline char *member_find(Unk09A0B544 *o, u8 *id) {
     s32 i;
 
-    for (i = 0; i < *(s8 *)(o + 0xEE3); i++) {
-        if (id_compare(id, (u8 *)(o + i * 0xC8 + 0x57C)) == 0) {
-            return o + i * 0xC8 + 0x57C;
+    for (i = 0; i < o->unkEE3; i++) {
+        if (id_compare(id, (u8 *)((char *)&o->unk57C[i])) == 0) {
+            return (char *)&o->unk57C[i];
         }
     }
     return 0;
@@ -178,14 +179,14 @@ static inline u8 *user_id(char *o, s32 i) {
     return (u8 *)(o + i * 8 + 0x50);
 }
 
-static inline u8 member_seat(char *o, u8 i) {
-    return *(u8 *)(o + i * 0xC8 + 0x628);
+static inline u8 member_seat(Unk09A0B544 *o, u8 i) {
+    return o->unk57C[i].unk8.unkA4;
 }
 
-static inline s32 seat_free(char *o, s8 n) {
+static inline s32 seat_free(Unk09A0B544 *o, s8 n) {
     s32 i;
 
-    for (i = 0; i < *(s8 *)(o + 0xEE3); i++) {
+    for (i = 0; i < o->unkEE3; i++) {
         if (member_seat(o, i) == n + 1) {
             return 0;
         }
@@ -363,7 +364,7 @@ void func_09AAD250_lobby_task(char *p) {
             }
             if (D_089CC438->unk6AF0E == 0x55 && online() == 1) {
                 stop_ride(p);
-                if (*(u8 *)(D_09A0B544 + 0x12D6) != 0) {
+                if (D_09A0B544->unk12D6 != 0) {
                     s8 n;
 
                     if (m->state == 7) {
@@ -372,7 +373,7 @@ void func_09AAD250_lobby_task(char *p) {
                     if (m->state == 8) {
                         return;
                     }
-                    n = *(s8 *)(D_09A0B544 + 0x146C);
+                    n = D_09A0B544->unk146C;
                     if ((s32)((s8)func_09A7C408_lobby_task(m) > (s8)(n + 1)) == 0) {
                         func_09A7BA50_lobby_task(m, 0);
                         func_09C2B730(D_09CFBC28, 3, func_09A7B790_lobby_task(m, D_09B052E8_lobby_task), 0x12);

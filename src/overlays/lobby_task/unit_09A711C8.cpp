@@ -3,6 +3,7 @@
  * Owns the jump table jtbl_09B0E740 (6 words).
  * Owns the pointer to member at 0x09B036C0 ({0, -1, func_09A71338_lobby_task}).
  */
+#include "unk_net.h"
 #include "unk_main.h"
 
 /* Closes the network connection step by step, then sets the next step. */
@@ -21,13 +22,13 @@ typedef void (C::*PMF)();
 
 extern "C" {
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 extern char *D_09A1FDDC;
 
 extern void func_088906DC(Unk08A631A0 *);
-extern void func_08898948(char *);
-extern void func_08899938(char *);
-extern void func_08899B94(char *);
+extern void func_08898948(Unk09A0B544 *);
+extern void func_08899938(Unk09A0B544 *);
+extern void func_08899B94(Unk09A0B544 *);
 extern void func_088ADE7C(char *);
 extern s32 func_088ADEAC(char *);
 extern void func_09A6C180_lobby_task(char *);
@@ -35,8 +36,8 @@ extern void func_09A6C180_lobby_task(char *);
 
 #define STATE(p) (*(s32 *)((p) + 0x1C))
 
-static inline s32 net_flag(char *p, s32 mask) {
-    return (*(s32 *)(p + 0x12C0) & mask) != 0;
+static inline s32 net_flag(Unk09A0B544 *p, s32 mask) {
+    return (p->unk12C0 & mask) != 0;
 }
 
 extern "C" void func_09A711C8_lobby_task(char *arg0) {

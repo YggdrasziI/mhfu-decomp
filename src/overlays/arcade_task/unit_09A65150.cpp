@@ -1,6 +1,7 @@
 /* unit_09A65150: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A65150_arcade_task.
  */
+#include "unk_net.h"
 #include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -83,7 +84,7 @@ extern char *D_08A62CB4;
 extern s32 D_08A62D8C;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 extern s32 D_09A4F0C4;
 extern char *D_09CFBC28;
 extern u16 D_089B7E94[];
@@ -105,8 +106,8 @@ extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_088B871C(V38 *);
 extern void func_088B96D8(V38 *, s32, char *);
 extern char *func_088DCEBC(s32, s32);
-extern void func_0889A008(char *);
-extern void func_0889A024(char *);
+extern void func_0889A008(Unk09A0B544 *);
+extern void func_0889A024(Unk09A0B544 *);
 extern void func_09C2B278(char *);
 extern void func_09C2B730(char *, u8, char *, u8);
 extern void func_09C2B998(char *);
@@ -149,7 +150,7 @@ static inline s32 is_flag(void) {
 }
 
 static inline s32 net_busy(void) {
-    return *(u32 *)(D_09A0B544 + 0x12C0) != 0;
+    return D_09A0B544->unk12C0 != 0;
 }
 
 static inline s32 has_event(u32 *f) {
@@ -182,7 +183,7 @@ extern "C" void func_09A65150_arcade_task(Task *arg0) {
     }
     o->step = o->next;
     func_08850FB8(D_089CC438);
-    ev = (u32 *)(D_09A0B544 + 0x12C4);
+    ev = (u32 *)&D_09A0B544->unk12C4;
     if (has_event(ev)) {
         *ev &= ~0x400;
         o->step = 11;
@@ -277,7 +278,7 @@ extern "C" void func_09A65150_arcade_task(Task *arg0) {
         if (net_busy() == 0) {
             o->next = 2;
             func_0884D790(D_089CC01C, 0x10, 1);
-            memset(D_09A0B544 + 0x12C8, 0, 8);
+            memset(D_09A0B544->unk12C8, 0, 8);
             sound(3, 0x1D);
         }
         break;
@@ -407,7 +408,7 @@ extern "C" void func_09A65150_arcade_task(Task *arg0) {
         func_09C2B730(D_09CFBC28, 2, func_09A6E348_arcade_task(o, D_089B7EE8), 0x12);
         func_09C2B9A8(D_09CFBC28, 0);
         o->next = 12;
-        memset(D_09A0B544 + 0x12C8, 0, 8);
+        memset(D_09A0B544->unk12C8, 0, 8);
         sound(3, 0x1D);
     case 12:
         if (net_busy() == 0) {

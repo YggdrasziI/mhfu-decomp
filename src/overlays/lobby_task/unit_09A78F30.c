@@ -1,6 +1,7 @@
 /* unit_09A78F30: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A78F30_lobby_task.
  */
+#include "unk_net.h"
 #include "unk_ui.h"
 
 /* Draws a two-column list of names (count at +0xEE0 of D_09A0B544) with its title and
@@ -17,7 +18,7 @@ typedef int s32;
 
 extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 extern s32 D_09B22D70_lobby_task;
 extern u16 D_09B052F6_lobby_task;
 extern s16 D_09B03E72_lobby_task;
@@ -52,7 +53,7 @@ void func_09A78F30_lobby_task(char *arg0, s8 arg1) {
     func_08890E08(D_08A631A8, 1);
     func_08825DA8(font);
     func_0882DCA8(D_089CBBEC, 0x4D, 6, 0x146, 0x104, 0xFF);
-    n = *(s8 *)(D_09A0B544 + 0xEE0);
+    n = D_09A0B544->unkEE0;
     func_08890E38(D_08A631A8, 0);
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     func_08827918(D_089CBBEC, 0xF0, D_09B03E72_lobby_task,

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 3 small functions between code still in assembly.
  */
+#include "unk_net.h"
 
 typedef int s32;
 
@@ -12,17 +13,17 @@ extern int func_088B0DBC(char *, char *);
 extern int func_088B0E04(char *, char *);
 extern int func_088B3620(char *, char *);
 
-void func_08899B94(char *arg0) {
-    *(s32 *)(arg0 + 0x12C0) = (s32) (*(s32 *)(arg0 + 0x12C0) | 0x10);
-    func_088B0DBC(&func_0889A32C, arg0);
+void func_08899B94(Unk09A0B544 *arg0) {
+    arg0->unk12C0 = (s32) (arg0->unk12C0 | 0x10);
+    func_088B0DBC(&func_0889A32C, (char *)arg0);
 }
 
-void func_08899BB0(char *arg0) {
-    *(s32 *)(arg0 + 0x12C0) = (s32) (*(s32 *)(arg0 + 0x12C0) | 0x20);
-    func_088B0E04(&func_0889A3D8, arg0);
+void func_08899BB0(Unk09A0B544 *arg0) {
+    arg0->unk12C0 = (s32) (arg0->unk12C0 | 0x20);
+    func_088B0E04(&func_0889A3D8, (char *)arg0);
 }
 
-void func_08899BCC(char *arg0) {
-    *(s32 *)(arg0 + 0x12C0) = (s32) (*(s32 *)(arg0 + 0x12C0) | 0x40);
-    func_088B3620(&func_0889A554, arg0);
+void func_08899BCC(Unk09A0B544 *arg0) {
+    arg0->unk12C0 = (s32) (arg0->unk12C0 | 0x40);
+    func_088B3620(&func_0889A554, (char *)arg0);
 }

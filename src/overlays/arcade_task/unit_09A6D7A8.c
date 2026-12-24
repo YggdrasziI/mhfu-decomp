@@ -1,6 +1,7 @@
 /* unit_09A6D7A8: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6D7A8_arcade_task.
  */
+#include "unk_net.h"
 #include "unk_main.h"
 
 typedef int s32;
@@ -13,7 +14,7 @@ typedef float f32;
 
 extern Unk08A631A0 *D_08A631A0;
 extern char *D_09A1FDDC;
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 
 extern s32 sceWlanGetSwitchState(void);
 
@@ -21,7 +22,7 @@ extern s32 sceWlanGetSwitchState(void);
 void func_09A6D7A8_arcade_task(char *arg0) {
     if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) != 0) {
         if (*(u8 *)(D_09A1FDDC + 0xD) != 0 || sceWlanGetSwitchState() != 1) {
-            *(u8 *)(D_09A0B544 + 0x1AFC) = 1;
+            D_09A0B544->unk1AFC = 1;
         }
     }
 }

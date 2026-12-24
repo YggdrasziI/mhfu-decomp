@@ -1,6 +1,7 @@
 /* unit_09A631A8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A631A8_lobby_task.
  */
+#include "unk_net.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -22,7 +23,7 @@ extern Unk089CC438 *D_089CC438;
 extern char *D_08A62D8C;
 extern s32 D_08A62C6C;
 extern s32 D_08A62C74;
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 extern char *D_09A0FDC4;
 extern s32 D_09B22D70_lobby_task;
 extern u8 D_09B02D38_lobby_task[];
@@ -45,15 +46,15 @@ void func_09A631A8_lobby_task(char *arg0) {
         s8 *cur = (s8 *)((char *)D_089CC438 + 0x6AF0A);
 
         if (*cur == 0) {
-            *cur = *(s8 *)(D_09A0B544 + 0xEE0) / 2 - 1;
-        } else if (*cur == *(s8 *)(D_09A0B544 + 0xEE0) / 2) {
-            *cur = *(s8 *)(D_09A0B544 + 0xEE0) - 1;
+            *cur = D_09A0B544->unkEE0 / 2 - 1;
+        } else if (*cur == D_09A0B544->unkEE0 / 2) {
+            *cur = D_09A0B544->unkEE0 - 1;
         } else {
             *cur -= 1;
         }
         func_08883988(D_08A62D8C, 0, 0x17, 0, 0, 0, 0, 0, 0);
     } else if (D_08A62C74 & 0x40) {
-        s32 n = *(s8 *)(D_09A0B544 + 0xEE0);
+        s32 n = D_09A0B544->unkEE0;
         s8 *cur = (s8 *)((char *)D_089CC438 + 0x6AF0A);
         s32 c = *cur;
 
@@ -67,7 +68,7 @@ void func_09A631A8_lobby_task(char *arg0) {
         func_08883988(D_08A62D8C, 0, 0x17, 0, 0, 0, 0, 0, 0);
     } else if (D_08A62C74 & 0xA0) {
         /* volatile keeps the load of D_09A0B544 first */
-        s32 n = *(volatile s8 *)(D_09A0B544 + 0xEE0);
+        s32 n = *(volatile s8 *)&D_09A0B544->unkEE0;
         s8 *cur = (s8 *)((char *)D_089CC438 + 0x6AF0A);
 
         if (*cur < n / 2) {

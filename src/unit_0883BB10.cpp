@@ -9,6 +9,7 @@
  * are placeholders. Flag tests keep their `sltu` (bool). Speed setting:
  * the 3-byte copy loops are unrolled.
  */
+#include "unk_net.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -83,7 +84,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
 extern s32 D_09CFBBC8;
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, s32, u8);
@@ -91,8 +92,8 @@ extern s32 func_0881C45C(Unk089CBBEC *, void *, s32, u8);
 extern void func_0881C520(Unk089CBBEC *, s32, u16);
 extern char *func_0883B3D4(Unk089CBBEC *, s32);
 extern int func_0882A8B8(Unk089CBBEC *, s32);
-extern void func_0889D504(char *, char *, char *);
-extern void func_0889D6EC(char *);
+extern void func_0889D504(Unk09A0B544 *, char *, char *);
+extern void func_0889D6EC(Unk09A0B544 *);
 extern int func_09C26678(s32);
 extern void func_088490C8(Unk089CBBEC *arg0);
 extern void func_08834548(Unk089CBBEC *p);

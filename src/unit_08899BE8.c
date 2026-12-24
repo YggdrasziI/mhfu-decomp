@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_net.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -13,27 +14,27 @@ extern int memset(void *, s32, s32);
 extern char func_0889A614;
 extern int func_088B3778(char *, char *, char *);
 
-void func_08899BE8(char *arg0, char *arg1, char *arg2, s32 arg3, u8 arg4, char *arg5, s32 arg6) {
-    *(s32 *)(arg0 + 0x12C0) = (s32) (*(s32 *)(arg0 + 0x12C0) | 0x80);
+void func_08899BE8(Unk09A0B544 *arg0, char *arg1, char *arg2, s32 arg3, u8 arg4, char *arg5, s32 arg6) {
+    arg0->unk12C0 = (s32) (arg0->unk12C0 | 0x80);
     if (arg1 != 0) {
-        memcpy(arg0 + 0xEE8, arg1, 0x12);
+        memcpy(arg0->unkEE8, arg1, 0x12);
     } else {
-        memset(arg0 + 0xEE8, 0, 0x12);
+        memset(arg0->unkEE8, 0, 0x12);
     }
-    *(s16 *)(arg0 + 0xEFA) = 0x12;
+    arg0->unkEFA = 0x12;
     if (arg2 != 0) {
-        memcpy(arg0 + 0xF00, arg2, 0x42);
+        memcpy(arg0->unkF00, arg2, 0x42);
     } else {
-        memset(arg0 + 0xF00, 0, 0x42);
+        memset(arg0->unkF00, 0, 0x42);
     }
-    *(s16 *)(arg0 + 0xF42) = 0x42;
+    arg0->unkF42 = 0x42;
     if (arg5 != 0) {
-        memcpy(arg0 + 0xF50, arg5, arg6);
+        memcpy(arg0->unkF50, arg5, arg6);
     } else {
-        memset(arg0 + 0xF50, 0, 8);
+        memset(arg0->unkF50, 0, 8);
     }
-    *(s32 *)(arg0 + 0xF48) = arg3;
-    *(s8 *)(arg0 + 0xF4C) = arg4;
-    func_088B3778(arg0 + 0xEE8, &func_0889A614, arg0);
-    *(s8 *)(arg0 + 0x146C) = 0;
+    arg0->unkF48 = arg3;
+    arg0->unkF4C = arg4;
+    func_088B3778(arg0->unkEE8, &func_0889A614, (char *)arg0);
+    arg0->unk146C = 0;
 }

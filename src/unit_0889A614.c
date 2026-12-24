@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_net.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -20,35 +20,35 @@ typedef struct {
     u16 pad12;
 } Arg_0889A614;
 
-extern void func_0889CF34(char *, u8);
-extern void func_0889D244(char *, u8);
+extern void func_0889CF34(Unk09A0B544 *, u8);
+extern void func_0889D244(Unk09A0B544 *, u8);
 extern s32 func_088B3A3C(void *);
-extern void func_0889D318(char *, void *);
-extern void func_0889CA88(char *, void *);
-extern void func_0889D008(char *, u8);
-extern void func_0889D6EC(char *);
+extern void func_0889D318(Unk09A0B544 *, void *);
+extern void func_0889CA88(Unk09A0B544 *, void *);
+extern void func_0889D008(Unk09A0B544 *, u8);
+extern void func_0889D6EC(Unk09A0B544 *);
 
 void func_0889A614(Arg_0889A614 *arg0) {
     Arg_0889A614 a;
     char buf78[0x64];
     char buf14[0x64];
-    char *p;
+    Unk09A0B544 *p;
 
     a = *arg0;
-    p = a.unk8;
-    *(s32 *)(p + 0x12C0) &= ~0x80;
-    *(u8 *)(p + 0x1AF4) = (a.unkC == 0);
-    *(s32 *)(p + 0x1AF8) = a.unk10;
-    if (*(u8 *)(p + 0x1AF4) != 0) {
-        func_0889CF34(p, 3);
-        func_0889D244(p, 1);
+    p = (Unk09A0B544 *)a.unk8;
+    p->unk12C0 &= ~0x80;
+    p->unk1AF4 = (a.unkC == 0);
+    p->unk1AF8 = a.unk10;
+    if (p->unk1AF4 != 0) {
+        func_0889CF34((Unk09A0B544 *)p, 3);
+        func_0889D244((Unk09A0B544 *)p, 1);
         func_088B3A3C(buf78);
-        func_0889D318(p, buf78);
+        func_0889D318((Unk09A0B544 *)p, buf78);
         func_088B3A3C(buf14);
-        func_0889CA88(p, buf14);
-        func_0889D008(p, *(u8 *)(buf14 + 0x5D));
-        func_0889D6EC(p);
-    } else if (*(s32 *)(p + 0x1AF8) == 0x8003) {
-        *(u8 *)(p + 0x1AFC) = 1;
+        func_0889CA88((Unk09A0B544 *)p, buf14);
+        func_0889D008((Unk09A0B544 *)p, *(u8 *)(buf14 + 0x5D));
+        func_0889D6EC((Unk09A0B544 *)p);
+    } else if (p->unk1AF8 == 0x8003) {
+        p->unk1AFC = 1;
     }
 }

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_net.h"
 
 typedef int s32;
 typedef float f32;
@@ -23,17 +24,17 @@ typedef struct {
 } Msg_0889C1AC;
 
 extern s32 func_088B3A3C(void *);
-extern void func_0889CA88(char *, void *);
+extern void func_0889CA88(Unk09A0B544 *, void *);
 
 void func_0889C1AC(Msg_0889C1AC *arg0) {
-    char *p;
+    Unk09A0B544 *p;
     Msg_0889C1AC m;
     char buf[0x64];
 
     m.a = arg0->a;
     m.b = arg0->b;
-    p = *(char **) ((char *) &m + 8);
+    p = *(Unk09A0B544 **) ((char *) &m + 8);
     func_088B3A3C(buf);
-    func_0889CA88(p, buf);
-    *(s32 *) (p + 0x12C4) |= 0x1000;
+    func_0889CA88((Unk09A0B544 *)p, buf);
+    p->unk12C4 |= 0x1000;
 }

@@ -3,6 +3,7 @@
  * Owns the pointer to member at 0x09B036D0 ({0, -1, func_09A6CF80_lobby_task}).
  * Owns the pointer to member at 0x09B036E0 ({0, -1, func_09A78518_lobby_task}).
  */
+#include "unk_net.h"
 #include "unk_main.h"
 #include "unk_nodes.h"
 #include "unk_objects.h"
@@ -48,7 +49,7 @@ extern s32 D_08A62C5C;
 extern char *D_08A62D8C;
 extern char *D_08A62D90;
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 extern char *D_09A1FDDC;
 extern char *D_09A4F060;
 extern s32 D_09A4F0C4;
@@ -96,7 +97,7 @@ extern "C" void func_09A71338_lobby_task(char *arg0) {
     s32 off;
 
     if (online() && *(u8 *)(D_09A1FDDC + 0xD) != 0) {
-        *(u8 *)(D_09A0B544 + 0x1AFC) = 1;
+        D_09A0B544->unk1AFC = 1;
     }
     o = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     switch (STATE(arg0)) {

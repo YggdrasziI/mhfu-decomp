@@ -4,7 +4,7 @@
  * bytes equal key; if any was cleared, calls func_0889C75C and decrements the
  * count (kept at least 1).
  */
-
+#include "unk_net.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -12,17 +12,17 @@ typedef signed char s8;
 typedef unsigned char u8;
 
 extern void memset(void *, s32, s32);
-extern void func_0889C75C(u8 *);
+extern void func_0889C75C(Unk09A0B544 *);
 
-void func_0889CC34(u8 *arg0, u8 *key) {
+void func_0889CC34(Unk09A0B544 *arg0, u8 *key) {
     s32 found = 0;
     s32 i;
     u8 *p;
     s32 k;
     s32 r;
 
-    for (i = 0; i < *(s8 *)(arg0 + 0xEE3); i++) {
-        p = arg0 + i * 0xC8;
+    for (i = 0; i < arg0->unkEE3; i++) {
+        p = (u8 *)arg0 + i * 0xC8;
         k = 0;
         do {
             if (key[k] < p[0x57C + k]) {
@@ -44,8 +44,8 @@ void func_0889CC34(u8 *arg0, u8 *key) {
     }
     if (found) {
         func_0889C75C(arg0);
-        if (*(s8 *)(arg0 + 0xEE3) > 1) {
-            (*(s8 *)(arg0 + 0xEE3))--;
+        if (arg0->unkEE3 > 1) {
+            (arg0->unkEE3)--;
         }
     }
 }

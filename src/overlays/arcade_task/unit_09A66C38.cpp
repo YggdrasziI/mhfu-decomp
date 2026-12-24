@@ -1,6 +1,7 @@
 /* unit_09A66C38: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A66C38_arcade_task.
  */
+#include "unk_net.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -43,7 +44,7 @@ extern char *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62D8C;
 extern s32 D_08A62C6C;
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 extern char *D_09CFBC28;
 extern u16 D_089B7EE8;
 extern Unk089CBBEC *D_089CBBEC;
@@ -59,7 +60,7 @@ extern char D_09A6E808_arcade_task[];
 extern void func_0884D790(char *, s16, s32);
 extern void func_08850FB8(Unk089CC438 *);
 extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, u8);
-extern void func_0889A008(char *);
+extern void func_0889A008(Unk09A0B544 *);
 extern void func_09C2B278(char *);
 extern void func_09C2B730(char *, u8, char *, u8);
 extern void func_09C2B998(char *);
@@ -98,8 +99,8 @@ typedef struct { u16 id; u16 num; } Item;
 
 #define STEP(p) (*(s8 *)((p) + 0x8C))
 #define NEXT(p) (*(s8 *)((p) + 0x8D))
-#define NET_BUSY (*(s32 *)(D_09A0B544 + 0x12C0))
-#define NET_FLAGS (*(s32 *)(D_09A0B544 + 0x12C4))
+#define NET_BUSY (D_09A0B544->unk12C0)
+#define NET_FLAGS (D_09A0B544->unk12C4)
 #define SE(n) func_08883988(D_08A62D8C, 0, n, 0, 0, 0, 0, 0, 0)
 #define SE3(n) func_08883988(D_08A62D8C, 3, n, 0, 0, 0, 0, 0, 0)
 #define SLOT(p) (*(s8 *)((p) + 0x9A))
@@ -234,7 +235,7 @@ extern "C" void func_09A66C38_arcade_task(char *arg0) {
         func_09C2B730(D_09CFBC28, 2, func_09A6E348_arcade_task(arg0, D_089B7EE8), 0x12);
         func_09C2B9A8(D_09CFBC28, 0);
         NEXT(arg0) = 3;
-        memset(D_09A0B544 + 0x12C8, 0, 8);
+        memset(D_09A0B544->unk12C8, 0, 8);
         SE3(0x1D);
     case 3:
         if ((s32)(NET_BUSY != 0) == 0) {

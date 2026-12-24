@@ -1,4 +1,5 @@
 /* unit_0889E368: 0x0889E368-0x0889E440 (ULES01213) */
+#include "unk_net.h"
 #include "unk_main.h"
 #pragma optimize_for_size off
 
@@ -11,8 +12,8 @@ typedef struct {
 } Id8;
 
 extern Unk08A631A0 *D_08A631A0;
-extern Id8 func_0889E1E0(s32);
-extern u8 *func_0889C518(s32);
+extern Id8 func_0889E1E0(Unk09A0B544 *);
+extern u8 *func_0889C518(Unk09A0B544 *);
 
 static inline s32 cmp6(u8 *a, u8 *b) {
     s32 i;
@@ -22,7 +23,7 @@ static inline s32 cmp6(u8 *a, u8 *b) {
     }
     return 0;
 }
-s32 func_0889E368(s32 arg0) {
+s32 func_0889E368(Unk09A0B544 *arg0) {
     u8 on = (D_08A631A0->unkF7A57C & 1) != 0;
 
     if (on) {

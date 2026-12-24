@@ -1,6 +1,7 @@
 /* unit_09A8E188: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A8E188_lobby_task.
  */
+#include "unk_net.h"
 #include "unk_quest.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -54,7 +55,7 @@ extern u16 D_09B052DE_lobby_task;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern s32 D_09A0B540;
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 extern char *D_09CFBC28;
 extern Unk08A62C7C *D_08A62C7C;
 extern u8 D_08A62C8C[];
@@ -71,8 +72,8 @@ extern s32 func_088DA1B0(char *);
 extern s32 func_08898898(s32, s32);
 extern char *func_08898694(s32, s32, s32);
 extern char *func_08899E80(char *, u8);
-extern char *func_08899D9C(char *, s32, char *);
-extern void func_0889A008(char *);
+extern char *func_08899D9C(Unk09A0B544 *, s32, char *);
+extern void func_0889A008(Unk09A0B544 *);
 extern u8 func_08870AEC(Unk08A62C7C *, u16, char *);
 extern void func_09C2B730(char *, u8, char *, u8);
 extern void func_09C2B998(char *);
@@ -113,7 +114,7 @@ static inline s32 pressed(u16 key, s32 mask) {
 }
 
 static inline u8 is_busy(void) {
-    return *(s32 *)(D_09A0B544 + 0x12C0) != 0;
+    return D_09A0B544->unk12C0 != 0;
 }
 
 static inline void leave(Obj *self, s32 kind) {
@@ -181,7 +182,7 @@ void func_09A8E188_lobby_task(Obj *self) {
         }
         break;
     case 3:
-        memset(D_09A0B544 + 0x12C8, 0, 8);
+        memset(D_09A0B544->unk12C8, 0, 8);
         self->step++;
     case 4:
         switch (func_09A8F068_lobby_task(self)) {
@@ -190,21 +191,21 @@ void func_09A8E188_lobby_task(Obj *self) {
                 if (func_09A90038_lobby_task(self) != 0) {
                     self->step = 0x15;
                     self->sub = 0;
-                    self->unk1C = func_08899E80(D_09A0B544, self->cursor);
+                    self->unk1C = func_08899E80((char *)D_09A0B544, self->cursor);
                 } else {
                     self->step = 0x16;
                     self->sub = 0;
                     if (self->prevId != self->id) {
                         self->unk1C = func_08899D9C(D_09A0B544, (u8)self->cursor, self->bufB);
                     } else {
-                        self->unk1C = func_08899E80(D_09A0B544, self->cursor);
+                        self->unk1C = func_08899E80((char *)D_09A0B544, self->cursor);
                     }
                 }
             } else {
                 MSG(1, D_09B052D0_lobby_task);
                 self->step = 5;
                 self->sub = 0;
-                self->unk1C = func_08899E80(D_09A0B544, self->cursor);
+                self->unk1C = func_08899E80((char *)D_09A0B544, self->cursor);
             }
             break;
         case 3:
@@ -404,7 +405,7 @@ void func_09A8E188_lobby_task(Obj *self) {
         if (pressed(key, 0x4000)) {
             func_09C2B998(D_09CFBC28);
             if (self->unk9 != 0) {
-                *(s32 *)(D_09A0B544 + 0x12C4) &= ~0x200;
+                D_09A0B544->unk12C4 &= ~0x200;
             }
             self->step = 3;
             func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 6);

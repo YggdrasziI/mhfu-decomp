@@ -1,6 +1,7 @@
 /* unit_09A6DA80: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6DA80_arcade_task.
  */
+#include "unk_net.h"
 #include "unk_main.h"
 #include "unk_save.h"
 
@@ -40,14 +41,14 @@ extern s32 D_08A62D8C;
 extern Unk089CC438 *D_089CC438;
 extern Task *D_089CC434;
 extern s32 D_09A0B540;
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 extern char *D_09A1FDDC;
 extern Unk09A44C60 *D_09A44C60;
 extern char *D_09CFBC28;
 
 extern void func_08850FB8(Unk089CC438 *);
 extern u16 func_0884FB6C(Unk089CC438 *);
-extern void func_08898948(char *);
+extern void func_08898948(Unk09A0B544 *);
 extern void func_088ADE7C(char *);
 extern s32 func_088ADEAC(char *);
 extern void func_088906DC(Unk08A631A0 *);

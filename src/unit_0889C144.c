@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between neighbouring units.
  */
+#include "unk_net.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -23,17 +24,17 @@ typedef struct {
 } Buf;
 
 extern s32 func_088B3A3C(Buf *);
-extern void func_0889CA88(char *, Buf *);
+extern void func_0889CA88(Unk09A0B544 *, Buf *);
 
 void func_0889C144(Arg *arg) {
     Arg copy;
-    char *p;
+    Unk09A0B544 *p;
     Buf buf;
 
     copy.a = arg->a;
     copy.b = arg->b;
-    p = *(char **)&copy.a.c;
+    p = *(Unk09A0B544 **)&copy.a.c;
     func_088B3A3C(&buf);
-    func_0889CA88(p, &buf);
-    *(u32 *)(p + 0x12C4) |= 0x800;
+    func_0889CA88((Unk09A0B544 *)p, &buf);
+    p->unk12C4 |= 0x800;
 }

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_net.h"
 #include "unk_camera.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -21,7 +22,7 @@ extern s32 D_09A4F0C4;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
 extern s32 D_089CBBE8;
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E38(char *, s8);
@@ -71,7 +72,7 @@ void func_08842628(Unk089CBBEC *arg0) {
         if (out[0] <= -50.0f) continue;
         if (out[1] >= 272.0f) continue;
         if (out[1] <= -20.0f) continue;
-        t = D_09A0B544 + *(u8 *)((char *)e + 0x1E6) * 200 + 0xBC8;
+        t = D_09A0B544->unkBBC.unk4[*(u8 *)((char *)e + 0x1E6)].unk8.unk0;
         w = func_088167F4(D_089CBBE8, t) * 4;
         func_088912BC(D_08A631A8, (s16)((u16)(u32)out[0] - w), (s16)(u32)out[1], t);
     }

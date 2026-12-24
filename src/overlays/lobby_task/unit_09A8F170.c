@@ -1,6 +1,8 @@
 /* unit_09A8F170: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A8F170_lobby_task.
  */
+#include "unk_net.h"
+
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -82,23 +84,16 @@ typedef struct Info {
     u8 d63;
 } Info; /* 0x64 */
 
-typedef struct Net {
-    char pad0[0x12D8];
-    s8 count;        /* 0x12D8 */
-    char pad12D9[3];
-    Info info[20];   /* 0x12DC */
-} Net;
-
-extern Net *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 
 extern void memset(void *, s32, s32);
 
 void func_09A8F170_lobby_task(Menu *o) {
     s32 i;
 
-    o->count = D_09A0B544->count;
+    o->count = D_09A0B544->unk12D8;
     for (i = 0; i < o->count; i++) {
-        Info *s = &D_09A0B544->info[(s8)i];
+        Info *s = (Info *)&D_09A0B544->unk12DC[(s8)i];
         Room *r = &o->room[i];
         r->addr.mac = s->addr.mac;
         r->addr.tail = s->addr.tail;

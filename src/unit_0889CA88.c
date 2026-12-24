@@ -1,3 +1,5 @@
+#include "unk_net.h"
+
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -34,19 +36,19 @@ typedef struct {
 } Entry;
 
 extern void memcpy(void *, void *, s32);
-extern void func_0889C788(char *);
+extern void func_0889C788(Unk09A0B544 *);
 
-void func_0889CA88(char *obj, Entry *e) {
+void func_0889CA88(Unk09A0B544 *obj, Entry *e) {
     s32 i;
     s32 j;
     s32 res;
     s32 n;
     Entry *dst;
 
-    n = *(s8 *)(obj + 0x12D8);
+    n = obj->unk12D8;
     for (i = 0; i < n; i++) {
         for (j = 0; j < 6; j++) {
-            u8 x = (obj + i * 0x64 + j)[0x12DC];
+            u8 x = obj->unk12DC[i].unk0[j];
             u8 y = e->addr.b[j];
             if (y < x) {
                 res = -1;
@@ -60,12 +62,12 @@ void func_0889CA88(char *obj, Entry *e) {
         res = 0;
 done:
         if (res == 0) {
-            memcpy(obj + i * 0x64 + 0x12DC, e, 0x64);
+            memcpy(&obj->unk12DC[i], e, 0x64);
             return;
         }
     }
     if (n < 4) {
-        dst = (Entry *)(obj + (s8)n * 0x64 + 0x12DC);
+        dst = (Entry *)&obj->unk12DC[(s8)n];
         dst->addr = e->addr;
         dst->data = e->data;
         dst->w50 = e->w50;
@@ -76,7 +78,7 @@ done:
         dst->h58 = e->h58;
         dst->p5A = e->p5A;
         dst->tail = e->tail;
-        (*(s8 *)(obj + 0x12D8))++;
+        (obj->unk12D8)++;
         func_0889C788(obj);
     }
 }

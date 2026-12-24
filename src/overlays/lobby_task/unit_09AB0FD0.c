@@ -1,7 +1,7 @@
 /* unit_09AB0FD0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB0FD0_lobby_task.
  */
-
+#include "unk_net.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -18,9 +18,9 @@ typedef struct {
     f32 w;
 } Vec;
 
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 extern char *D_09B22D70_lobby_task;
-extern u8 *func_0889C518(char *);
+extern u8 *func_0889C518(Unk09A0B544 *);
 extern void func_09AAF870_lobby_task(char *, Vec *, s32, s32);
 extern void func_09AB0CC8_lobby_task(char *, s32);
 

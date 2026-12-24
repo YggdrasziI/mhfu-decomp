@@ -8,6 +8,7 @@
  * Each loop has its own counter and flag: their declaration order sets the
  * registers.
  */
+#include "unk_net.h"
 #include "unk_main.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -50,13 +51,13 @@ extern char *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern s32 D_08A62D8C;
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 
-extern u8 *func_0889C518(char *);
+extern u8 *func_0889C518(Unk09A0B544 *);
 extern s32 memcmp(void *, void *, s32);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
-extern void func_0889CF34(char *, u8);
-extern void func_0889D6EC(char *);
+extern void func_0889CF34(Unk09A0B544 *, u8);
+extern void func_0889D6EC(Unk09A0B544 *);
 extern s32 func_088AE894(void);
 extern void func_0889E508(char *);
 extern void func_0889E6A4(char *);
@@ -84,21 +85,21 @@ static inline s32 cmp6(u8 *a, u8 *b) {
     return 0;
 }
 
-static inline Member *get_member(char *s, u8 i) {
-    return &MEMBERS(s)[i];
+static inline Member *get_member(Unk09A0B544 *s, u8 i) {
+    return &MEMBERS((char *)s)[i];
 }
 
-static inline Member *find_member(char *s, u8 *mac) {
+static inline Member *find_member(Unk09A0B544 *s, u8 *mac) {
     s32 i;
-    for (i = 0; i < *(s8 *)(s + 0xEE3); i++) {
-        if (cmp6(mac, MEMBERS(s)[i].id.mac) == 0) {
-            return &MEMBERS(s)[i];
+    for (i = 0; i < s->unkEE3; i++) {
+        if (cmp6(mac, MEMBERS((char *)s)[i].id.mac) == 0) {
+            return &MEMBERS((char *)s)[i];
         }
     }
     return 0;
 }
 
-static inline Member *find_host(char *s) {
+static inline Member *find_host(Unk09A0B544 *s) {
     Member *me;
     s32 i;
 
@@ -106,7 +107,7 @@ static inline Member *find_host(char *s) {
     if (me == 0) {
         return 0;
     }
-    for (i = 0; i < *(s8 *)(s + 0xEE3); i++) {
+    for (i = 0; i < s->unkEE3; i++) {
         Member *m = get_member(s, i);
         if (memcmp(me->st.host, m, 6) == 0) {
             return m;
@@ -119,7 +120,7 @@ static inline bool flag8(void) {
     return (bool)(D_089CC438->unk6AF14 & 8);
 }
 
-void func_08898980(char *s) {
+void func_08898980(Unk09A0B544 *s) {
     s32 i1;
     s32 i2;
     s32 i3;
@@ -130,25 +131,25 @@ void func_08898980(char *s) {
     s32 j2;
     s32 j3;
 
-    if (*(u8 *)(s + 4) == 0) {
+    if (*(u8 *)&s->unk4 == 0) {
         return;
     }
-    if ((u32)(*(u8 *)(s + 0x12D5) - 1) < 4) {
-        if (*(u8 *)(s + 0x12D4) != 0) {
-            if (*(s32 *)(s + 0x12D0) < 0) {
-                *(s32 *)(s + 0x12D0) = 60;
-                func_0889CF34(s, *(u8 *)(s + 0x12D5));
+    if ((u32)(s->unk12D5 - 1) < 4) {
+        if (*(u8 *)&s->unk12D4 != 0) {
+            if (s->unk12D0 < 0) {
+                s->unk12D0 = 60;
+                func_0889CF34(s, s->unk12D5);
                 func_0889D6EC(s);
-            } else if (*(s32 *)(s + 0x12D0) > 60) {
-                *(s32 *)(s + 0x12D0) = 60;
+            } else if (s->unk12D0 > 60) {
+                s->unk12D0 = 60;
             } else {
-                *(s32 *)(s + 0x12D0) = *(s32 *)(s + 0x12D0) - 1;
+                s->unk12D0 = s->unk12D0 - 1;
             }
         }
     }
-    if ((u32)(*(u8 *)(s + 0x12D5) - 3) < 2) {
-        for (i1 = 0; i1 < *(s8 *)(s + 0xEE3); i1++) {
-            Session *e = (Session *)(s + i1 * 0xC8);
+    if ((u32)(s->unk12D5 - 3) < 2) {
+        for (i1 = 0; i1 < s->unkEE3; i1++) {
+            Session *e = (Session *)((char *)s + i1 * 0xC8);
             if (flag8() == 0) {
                 if (cmp6(e->members[0].id.mac, func_0889C518(s)) == 0) {
                     continue;
@@ -166,8 +167,8 @@ void func_08898980(char *s) {
                     continue;
                 }
                 ok1 = 1;
-                for (j1 = 0; j1 < *(s8 *)(s + 0xEE4); j1++) {
-                    Session *f = (Session *)(s + j1 * 0xC8);
+                for (j1 = 0; j1 < s->unkEE4; j1++) {
+                    Session *f = (Session *)((char *)s + j1 * 0xC8);
                     if (cmp6(e->members[0].id.mac, f->old[0].id.mac) == 0 && f->old[0].st.unkBF == 4) {
                         ok1 = 0;
                         break;
@@ -191,8 +192,8 @@ void func_08898980(char *s) {
                     continue;
                 }
                 ok2 = 1;
-                for (j2 = 0; j2 < *(s8 *)(s + 0xEE4); j2++) {
-                    Session *f = (Session *)(s + j2 * 0xC8);
+                for (j2 = 0; j2 < s->unkEE4; j2++) {
+                    Session *f = (Session *)((char *)s + j2 * 0xC8);
                     if (cmp6(e->members[0].id.mac, f->old[0].id.mac) == 0 && f->old[0].st.unkBF == 4) {
                         ok2 = 0;
                         break;
@@ -204,8 +205,8 @@ void func_08898980(char *s) {
                 }
             }
         }
-        for (i2 = 0; i2 < *(s8 *)(s + 0xEE4); i2++) {
-            Session *e = (Session *)(s + i2 * 0xC8);
+        for (i2 = 0; i2 < s->unkEE4; i2++) {
+            Session *e = (Session *)((char *)s + i2 * 0xC8);
             if (cmp6(e->old[0].id.mac, func_0889C518(s)) == 0) {
                 continue;
             }
@@ -216,8 +217,8 @@ void func_08898980(char *s) {
                 continue;
             }
             ok3 = 1;
-            for (j3 = 0; j3 < *(s8 *)(s + 0xEE3); j3++) {
-                Session *f = (Session *)(s + j3 * 0xC8);
+            for (j3 = 0; j3 < s->unkEE3; j3++) {
+                Session *f = (Session *)((char *)s + j3 * 0xC8);
                 if (cmp6(e->old[0].id.mac, f->members[0].id.mac) == 0 && f->members[0].st.unkBF >= 4) {
                     ok3 = 0;
                     break;
@@ -228,24 +229,24 @@ void func_08898980(char *s) {
             }
         }
     }
-    *(s8 *)(s + 0xEE4) = *(s8 *)(s + 0xEE3);
+    s->unkEE4 = s->unkEE3;
     for (i3 = 0; i3 < 4; i3++) {
-        OLD(s)[i3] = MEMBERS(s)[i3];
+        OLD((char *)s)[i3] = MEMBERS((char *)s)[i3];
     }
     func_088AE894();
-    if (*(u8 *)(s + 0x1B00) != 0) {
-        func_0889E508(s + 0x1B00);
+    if (*(u8 *)&s->unk1B00.unk0 != 0) {
+        func_0889E508((char *)&s->unk1B00);
     }
-    if (*(u8 *)(s + 0x1B28) != 0) {
-        func_0889E6A4(s + 0x1B28);
+    if (*(u8 *)&s->unk1B28[0].unk0 != 0) {
+        func_0889E6A4((char *)&s->unk1B28);
     }
-    if (*(u8 *)(s + 0x1B48) != 0) {
-        func_0889E6A4(s + 0x1B48);
+    if (*(u8 *)&s->unk1B28[1].unk0 != 0) {
+        func_0889E6A4((char *)&s->unk1B28[1]);
     }
     if ((bool)(D_08A631A0->unkF7A57C & 1) != 0) {
         if (*(u8 *)(D_089CC434 + 0x2930C) != 0) {
             if (sceWlanGetSwitchState() != 1) {
-                *(u8 *)(D_09A0B544 + 0x1AFC) = 1;
+                D_09A0B544->unk1AFC = 1;
             }
         }
     }

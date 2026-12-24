@@ -16,6 +16,7 @@
  * for the bar width) and both text widths through `n` (reused later for the
  * bar lengths): fresh locals or direct arguments swap registers.
  */
+#include "unk_net.h"
 #include "unk_main.h"
 #include "unk_quest.h"
 #include "unk_ui.h"
@@ -36,7 +37,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
 extern Unk08A62C7C *D_08A62C7C;
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 extern s32 D_09A44C5C;
 extern char D_089A8870;
 extern char D_089A891C;
@@ -95,9 +96,9 @@ void func_0887AFB8(char *arg0) {
     func_08890DE8(D_08A631A8, 0x10, 0x10);
     if ((bool) (D_08A631A0->unkF7A57C & 1) != 0) {
         if (D_089CC438->unk28 == 0) {
-            src = D_09A0B544 + 0xC90;
+            src = (char *)&D_09A0B544->unkBBC.unk4[1].unk8;
         } else {
-            src = D_09A0B544 + 0xBC8;
+            src = (char *)&D_09A0B544->unkBBC.unk4[0].unk8;
         }
     }
     switch (*(s16 *)(arg0 + 0xA4)) {

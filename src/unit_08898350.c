@@ -6,6 +6,7 @@
  * assembly for now.
  */
 
+#include "unk_net.h"
 #include "unk_quest.h"
 #include "unk_save.h"
 
@@ -17,7 +18,7 @@ extern char *D_08A62C60;
 extern Unk08A62C7C *D_08A62C7C;
 extern char *D_08A62CB4;
 extern char *D_08A631A8;
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 extern char *D_09A1DAEC;
 extern char *D_09A1FDDC;
 extern Unk09A44C60 *D_09A44C60;
@@ -59,9 +60,9 @@ char *func_088983B0(char *p) {
     return p;
 }
 
-char *func_088983C4(char *p) {
+Unk09A0B544 *func_088983C4(Unk09A0B544 *p) {
     D_09A0B544 = p;
-    p[0x4] = 0;
+    p->unk4 = 0;
     return p;
 }
 

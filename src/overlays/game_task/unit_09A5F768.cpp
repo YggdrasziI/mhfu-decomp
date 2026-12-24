@@ -6,6 +6,7 @@
  * two: the original sets no $a1 before this call (it holds a leftover of an
  * earlier call or of the switch), and every two-argument form adds code.
  */
+#include "unk_net.h"
 #include "unk_main.h"
 #include "unk_quest.h"
 #include "unk_ui.h"
@@ -100,7 +101,7 @@ extern char *D_09A4F06C;
 extern char *D_09A4F0C4;
 extern char *D_09A4F0D0;
 extern Unk09D19760 *D_09D19760;
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 extern char *D_09CE470C[];
 extern Rec10 D_09CE10A0[];
 
@@ -347,7 +348,7 @@ void func_09A5F768_game_task(Task *o) {
         s32 j;
         cnt = 0;
         j = 0;
-        if (j < *(u8 *)(D_09A0B544 + 0xBBD)) do {
+        if (j < D_09A0B544->unkBBC.unk1) do {
             if ((s32)((*(u8 *)(D_09A1DAEC + 0x172) & (1 << (u8)j)) != 0) != 0) {
                 cnt++;
             } else if ((e = func_088DCEBC(D_09A4F0C4, j)) != 0) {
@@ -357,8 +358,8 @@ void func_09A5F768_game_task(Task *o) {
                     cnt++;
                 }
             }
-        } while (++j < *(u8 *)(D_09A0B544 + 0xBBD));
-        if (cnt == *(u8 *)(D_09A0B544 + 0xBBD)) {
+        } while (++j < D_09A0B544->unkBBC.unk1);
+        if (cnt == D_09A0B544->unkBBC.unk1) {
             o->state++;
         }
         if (++o->unk48 > 0x708) {

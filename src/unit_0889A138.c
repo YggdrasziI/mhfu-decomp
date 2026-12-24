@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between neighbouring units.
  */
+#include "unk_net.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -21,23 +22,23 @@ typedef struct {
     F2 b;
 } Arg;
 
-extern void func_0889CF34(char *, u8);
-extern void func_0889D6EC(char *);
+extern void func_0889CF34(Unk09A0B544 *, u8);
+extern void func_0889D6EC(Unk09A0B544 *);
 
 void func_0889A138(Arg *arg) {
     Arg copy;
-    char *p;
+    Unk09A0B544 *p;
 
     copy.a = arg->a;
     copy.b = arg->b;
-    p = *(char **)&copy.a.c;
-    *(u32 *)(p + 0x12C0) &= ~2;
-    *(u8 *)(p + 0x1AF4) = *(s8 *)&copy.b.a == 0;
-    *(u32 *)(p + 0x1AF8) = *(u16 *)&copy.b.b;
-    if (*(u8 *)(p + 0x1AF4)) {
-        func_0889CF34(p, 1);
-        func_0889D6EC(p);
-    } else if (*(u32 *)(p + 0x1AF8) == 0x8003) {
-        *(u8 *)(p + 0x1AFC) = 1;
+    p = *(Unk09A0B544 **)&copy.a.c;
+    p->unk12C0 &= ~2;
+    p->unk1AF4 = *(s8 *)&copy.b.a == 0;
+    p->unk1AF8 = *(u16 *)&copy.b.b;
+    if (p->unk1AF4) {
+        func_0889CF34((Unk09A0B544 *)p, 1);
+        func_0889D6EC((Unk09A0B544 *)p);
+    } else if (p->unk1AF8 == 0x8003) {
+        p->unk1AFC = 1;
     }
 }

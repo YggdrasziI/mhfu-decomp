@@ -1,6 +1,7 @@
 /* unit_09A8F320: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A8F320_lobby_task.
  */
+#include "unk_net.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -58,7 +59,7 @@ typedef struct Menu {
 extern Unk089CC438 *D_089CC438;
 extern char *D_09B22D70_lobby_task;
 extern char *D_09CFBC28;
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 extern u16 D_09B052D8_lobby_task;
 extern u16 D_09B052DA_lobby_task;
 
@@ -68,11 +69,11 @@ extern char *func_09A7B790_lobby_task(char *, u16);
 extern void func_09C2B730(char *, u8, char *, u8);
 
 static inline u8 busy(void) {
-    return *(s32 *)(D_09A0B544 + 0x12C0) != 0;
+    return D_09A0B544->unk12C0 != 0;
 }
 
 static inline u8 found(void) {
-    return *(u8 *)(D_09A0B544 + 0x1AF4) != 0;
+    return D_09A0B544->unk1AF4 != 0;
 }
 
 s32 func_09A8F320_lobby_task(Menu *o) {
@@ -94,7 +95,7 @@ s32 func_09A8F320_lobby_task(Menu *o) {
     case 10:
         o->step++;
     case 11:
-        switch (*(s32 *)(D_09A0B544 + 0x1B20)) {
+        switch (D_09A0B544->unk1B00.unk20) {
         case 0:
             o->result = o->roomId;
             o->step = 0;

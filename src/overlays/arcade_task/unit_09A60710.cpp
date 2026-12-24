@@ -1,6 +1,7 @@
 /* unit_09A60710: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A60710_arcade_task.
  */
+#include "unk_net.h"
 #include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -77,7 +78,7 @@ extern char *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62D8C;
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 extern char *D_09A1FDDC;
 extern char *D_09A5242C;
 extern char *D_09CFBC28;
@@ -89,14 +90,14 @@ extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_088906A8(Unk08A631A0 *);
 extern void func_088906DC(Unk08A631A0 *);
-extern void func_088988EC(char *);
-extern void func_08898948(char *);
-extern void func_08899874(char *, s32);
-extern void func_0889990C(char *, s8);
-extern void func_08899954(char *, char *, char *, s32);
-extern void func_08899BB0(char *);
-extern void func_08899BCC(char *);
-extern void func_0889D8A8(char *, char *, s32, s32 *);
+extern void func_088988EC(Unk09A0B544 *);
+extern void func_08898948(Unk09A0B544 *);
+extern void func_08899874(Unk09A0B544 *, s32);
+extern void func_0889990C(Unk09A0B544 *, s8);
+extern void func_08899954(Unk09A0B544 *, char *, char *, s32);
+extern void func_08899BB0(Unk09A0B544 *);
+extern void func_08899BCC(Unk09A0B544 *);
+extern void func_0889D8A8(Unk09A0B544 *, char *, s32, s32 *);
 extern void func_088ADD80(char *);
 extern s32 func_088ADDF4(char *);
 extern void func_088ADE7C(char *);
@@ -128,7 +129,7 @@ static inline s32 busy(void) {
 }
 
 static inline s32 net_busy(void) {
-    return *(s32 *)(D_09A0B544 + 0x12C0) != 0;
+    return D_09A0B544->unk12C0 != 0;
 }
 
 static inline void play_se(s32 id) {
@@ -172,7 +173,7 @@ extern "C" void func_09A60710_arcade_task(C *self) {
         self->stateNext = 4;
         break;
     case 4:
-        if ((s32)((*(s32 *)(D_09A0B544 + 0x12C0) & 1) != 0) == 0) {
+        if ((s32)((D_09A0B544->unk12C0 & 1) != 0) == 0) {
             if (D_089CC438->unk6ADE3 == 0) {
                 func_0889990C(D_09A0B544, self->bA4);
                 self->stateNext = 6;
@@ -186,15 +187,15 @@ extern "C" void func_09A60710_arcade_task(C *self) {
         if (D_08A62C74 & 0x10) {
             cur = (s8 *)((char *)D_089CC438 + 0x6AF0B);
             if (*cur == 0) {
-                *cur = *(s8 *)(D_09A0B544 + 0xEE0) / 2 - 1;
-            } else if (*cur == *(s8 *)(D_09A0B544 + 0xEE0) / 2) {
-                *cur = *(s8 *)(D_09A0B544 + 0xEE0) - 1;
+                *cur = D_09A0B544->unkEE0 / 2 - 1;
+            } else if (*cur == D_09A0B544->unkEE0 / 2) {
+                *cur = D_09A0B544->unkEE0 - 1;
             } else {
                 --*cur;
             }
             play_se(0x17);
         } else if (D_08A62C74 & 0x40) {
-            num = *(s8 *)(D_09A0B544 + 0xEE0);
+            num = D_09A0B544->unkEE0;
             cur = (s8 *)((char *)D_089CC438 + 0x6AF0B);
             pos = *cur;
             if (pos == num / 2 - 1) {
@@ -206,7 +207,7 @@ extern "C" void func_09A60710_arcade_task(C *self) {
             }
             play_se(0x17);
         } else if (D_08A62C74 & 0xA0) {
-            num = *(s8 *)(D_09A0B544 + 0xEE0);
+            num = D_09A0B544->unkEE0;
             cur = (s8 *)((char *)D_089CC438 + 0x6AF0B);
             half = num / 2;
             if (*cur < half) {
@@ -229,13 +230,13 @@ extern "C" void func_09A60710_arcade_task(C *self) {
         }
         break;
     case 6:
-        if ((s32)((*(s32 *)(D_09A0B544 + 0x12C0) & 2) != 0) == 0) {
-            s32 err = *(s32 *)(D_09A0B544 + 0x1AF8);
+        if ((s32)((D_09A0B544->unk12C0 & 2) != 0) == 0) {
+            s32 err = D_09A0B544->unk1AF8;
 
             if (err == 0x8052) {
                 if (D_089CC438->unk6ADE3 == 0) {
                     self->bA4++;
-                    if (self->bA4 < *(s8 *)(D_09A0B544 + 0xEE0)) {
+                    if (self->bA4 < D_09A0B544->unkEE0) {
                         func_08898948(D_09A0B544);
                         func_088ADE7C(D_09A1FDDC);
                         self->stateNext = 0x10;

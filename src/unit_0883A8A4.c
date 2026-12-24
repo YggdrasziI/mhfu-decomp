@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function.
  */
-
+#include "unk_net.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -11,7 +11,7 @@ typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 extern s32 D_08A62D8C;
 
 extern char *func_0883B3D4(char *, s32);
@@ -23,7 +23,7 @@ extern s32 func_0881C45C(char *, u8 *, s32, u8);
 
 s32 func_0883A8A4(char *arg0, s32 arg1) {
     char *rec;
-    char *g;
+    Unk09A0B544 *g;
     char *found;
     s32 i;
     char *e;
@@ -49,8 +49,8 @@ s32 func_0883A8A4(char *arg0, s32 arg1) {
         break;
     case 1:
         g = D_09A0B544;
-        for (i = 0; i < *(s8 *)(g + 0xEE3); i++) {
-            e = g + i * 200 + 0x57C;
+        for (i = 0; i < g->unkEE3; i++) {
+            e = (char *)&g->unk57C[i];
             for (j = 0; j < 6; j++) {
                 if (*(u8 *)(arg0 + j + 0x1172) < *(u8 *)(e + j)) {
                     r = -1;
@@ -64,7 +64,7 @@ s32 func_0883A8A4(char *arg0, s32 arg1) {
             r = 0;
         cmpd:
             if (r == 0) {
-                found = g + i * 200 + 0x57C;
+                found = (char *)&g->unk57C[i];
                 goto done;
             }
         }

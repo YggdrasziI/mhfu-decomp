@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between neighbouring units.
  */
-
+#include "unk_net.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -30,10 +30,10 @@ typedef struct {
 extern void memset(void *, s32, s32);
 extern void memcpy(void *, void *, s32);
 extern s32 func_088B19CC(char *);
-extern void func_0889C81C(char *);
-extern void func_0889CF34(char *, u8);
-extern void func_0889D6EC(char *);
-extern s32 func_0889ADE8(char *);
+extern void func_0889C81C(Unk09A0B544 *);
+extern void func_0889CF34(Unk09A0B544 *, u8);
+extern void func_0889D6EC(Unk09A0B544 *);
+extern s32 func_0889ADE8(Unk09A0B544 *);
 
 /* The u8 * parameters copied into Id * locals keep the per-index sums
  * (no strength reduction of the key pointer). */
@@ -53,12 +53,12 @@ static inline s32 cmp6(u8 *arg0, u8 *arg1) {
     return 0;
 }
 
-static inline char *find(char *p, u8 *key) {
+static inline char *find(Unk09A0B544 *p, u8 *key) {
     s32 j;
 
-    for (j = 0; j < *(s8 *)(p + 0xEE3); j++) {
-        if (cmp6(key, (u8 *)(p + j * 200 + 0x57C)) == 0) {
-            return p + j * 200 + 0x57C;
+    for (j = 0; j < p->unkEE3; j++) {
+        if (cmp6(key, (u8 *)&p->unk57C[j]) == 0) {
+            return (char *)&p->unk57C[j];
         }
     }
     return 0;
@@ -66,7 +66,7 @@ static inline char *find(char *p, u8 *key) {
 
 void func_0889AC14(Arg *arg) {
     Arg copy;
-    char *p;
+    Unk09A0B544 *p;
     char *e;
     char *src;
     char *dst;
@@ -75,19 +75,19 @@ void func_0889AC14(Arg *arg) {
 
     copy.a = arg->a;
     copy.b = arg->b;
-    p = *(char **)&copy.a.c;
-    *(u32 *)(p + 0x12C0) &= ~0x4000;
-    *(u8 *)(p + 0x1AF4) = *(s8 *)&copy.b.a == 0;
-    *(u32 *)(p + 0x1AF8) = *(u16 *)&copy.b.b;
-    if (*(u8 *)(p + 0x1AF4)) {
-        if (*(u8 *)(p + 0x12D5) == 4) {
-            memset(p + 0xBBC, 0, 0x324);
-            func_088B19CC(p + 0xBBC);
-            func_0889C81C(p);
-            func_0889CF34(p, 5);
-            func_0889D6EC(p);
-            n = *(u8 *)(p + 0xBBD);
-            dst = p + 0xBC0;
+    p = *(Unk09A0B544 **)&copy.a.c;
+    p->unk12C0 &= ~0x4000;
+    p->unk1AF4 = *(s8 *)&copy.b.a == 0;
+    p->unk1AF8 = *(u16 *)&copy.b.b;
+    if (p->unk1AF4) {
+        if (p->unk12D5 == 4) {
+            memset(&p->unkBBC, 0, 0x324);
+            func_088B19CC((char *)&p->unkBBC);
+            func_0889C81C((Unk09A0B544 *)p);
+            func_0889CF34((Unk09A0B544 *)p, 5);
+            func_0889D6EC((Unk09A0B544 *)p);
+            n = p->unkBBC.unk1;
+            dst = (char *)p->unkBBC.unk4;
             for (i = 0; i < n; i++, dst += 200) {
                 e = find(p, (u8 *)dst);
                 src = e ? e + 0x20 : 0;
@@ -95,11 +95,11 @@ void func_0889AC14(Arg *arg) {
                     memcpy(dst + 0x20, src, 0xA4);
                 }
             }
-            if (!func_0889ADE8(p)) {
-                *(u8 *)(p + 0x1AFC) = 1;
+            if (!func_0889ADE8((Unk09A0B544 *)p)) {
+                p->unk1AFC = 1;
             }
         }
     } else {
-        *(u8 *)(p + 0x1AFC) = 1;
+        p->unk1AFC = 1;
     }
 }

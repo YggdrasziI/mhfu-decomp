@@ -13,6 +13,7 @@
  * here (the `seh` before the `jal`); func_08858840's third parameter is s32
  * (the byte argument is read before the global).
  */
+#include "unk_net.h"
 #include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
@@ -34,7 +35,7 @@ typedef struct { F3 a; F2 b; } Rec;
 
 extern char *D_089CC438;
 extern s32 D_09A5242C;
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 extern s32 D_09A4F0C4;
 extern s32 D_09A0FDC4;
 extern Unk08A631A0 *D_08A631A0;
@@ -47,10 +48,10 @@ extern char D_08A5C440[];
 extern char D_089B16DC[];
 
 extern void func_088B09A4(char *);
-extern char *func_0889C518(char *);
+extern char *func_0889C518(Unk09A0B544 *);
 extern s32 memcmp(void *, void *, s32);
 extern s32 func_088FC810(char *, char *, char *, char *, s32, s32, s32, s32);
-extern void func_0889D8A8(char *, char *, s32, s32 *);
+extern void func_0889D8A8(Unk09A0B544 *, char *, s32, s32 *);
 extern void func_088FC724(char *, char *, s32);
 extern s32 func_088900C4(Unk08A631A0 *, s32);
 extern char *func_088DCEBC(s32, s32);
@@ -74,8 +75,8 @@ extern char *func_09A7B790(s32, u16);
 extern int sprintf(char *, char *, ...);
 extern u8 func_08830850(Unk089CBBEC *, char *);
 extern void func_09C27B30(s32, char *, char *);
-extern void func_0889D608(char *);
-extern void func_0889D6EC(char *);
+extern void func_0889D608(Unk09A0B544 *);
+extern void func_0889D6EC(Unk09A0B544 *);
 extern void memcpy(void *, void *, s32);
 extern void memset(void *, s32, s32);
 
@@ -146,7 +147,7 @@ extern "C" void func_0889B1A4(Rec *arg0) {
     s32 v7;
     s32 v17;
     char str[0x80];
-    char *p;
+    Unk09A0B544 *p;
     char *m;
     char *q;
     char *obj;
@@ -163,10 +164,10 @@ extern "C" void func_0889B1A4(Rec *arg0) {
     if ((bool) (flags & 1) == 0 && (bool) (flags & 0x80) == 0) {
         return;
     }
-    p = *(char **) &t.a.v[2];
+    p = *(Unk09A0B544 **) &t.a.v[2];
     func_088B09A4(buf);
     m = buf + 0x20;
-    if (memcmp(m + 4, func_0889C518(p), 6) != 0 &&
+    if (memcmp(m + 4, func_0889C518((Unk09A0B544 *)p), 6) != 0 &&
         memcmp(m + 4, D_089B16DC, 6) != 0) {
         return;
     }
@@ -175,7 +176,7 @@ extern "C" void func_0889B1A4(Rec *arg0) {
         if (*(u8 *) D_09A5242C != 0) {
             break;
         }
-        mode = *(u8 *) (p + 0x12D5);
+        mode = p->unk12D5;
         if (mode == 4) {
             break;
         }
@@ -186,7 +187,7 @@ extern "C" void func_0889B1A4(Rec *arg0) {
                               *(s32 *) (m + 0x2F8), *(s32 *) (m + 0x2F4), 0, 0);
         v0[2] = *(s32 *) (m + 0x2F8);
         v0[1] = *(s32 *) (m + 0x2F4);
-        func_0889D8A8(p, buf, 1, v0);
+        func_0889D8A8((Unk09A0B544 *)p, buf, 1, v0);
         break;
     case 1:
         if (*(s32 *) (m + 0x14) != 5) {
@@ -202,7 +203,7 @@ extern "C" void func_0889B1A4(Rec *arg0) {
         if (*(u8 *) D_09A5242C != 0) {
             break;
         }
-        mode = *(u8 *) (p + 0x12D5);
+        mode = p->unk12D5;
         if (mode == 4) {
             break;
         }
@@ -214,7 +215,7 @@ extern "C" void func_0889B1A4(Rec *arg0) {
                               *(s32 *) m == 16);
         v2[2] = *(s32 *) (m + 0x2F8);
         v2[1] = *(s32 *) (m + 0x2F4);
-        func_0889D8A8(p, buf, 3, v2);
+        func_0889D8A8((Unk09A0B544 *)p, buf, 3, v2);
         if (*(s32 *) m != 2) {
             break;
         }
@@ -229,7 +230,7 @@ extern "C" void func_0889B1A4(Rec *arg0) {
         if (*(s32 *) (m + 0x14) != 5) {
             v3[0] = *(s32 *) (m + 0x14) + 1;
             v3[1] = *(s32 *) (m + 0x10);
-            func_0889D8A8(p, buf, 2, v3);
+            func_0889D8A8((Unk09A0B544 *)p, buf, 2, v3);
         } else {
             func_088FC724((char *) D_09A5242C, buf, *(s32 *) (m + 0xC));
         }
@@ -242,18 +243,18 @@ extern "C" void func_0889B1A4(Rec *arg0) {
         } else {
             v4[2] = 0x80;
         }
-        func_0889D8A8(p, buf, 5, v4);
+        func_0889D8A8((Unk09A0B544 *)p, buf, 5, v4);
         break;
     case 5:
-        if (*(u8 *) (p + 0x1B0C) == 0) {
+        if (*(u8 *)&p->unk1B00.unkC == 0) {
             break;
         }
-        if (*(u8 *) (p + 0x1B00) == 0) {
+        if (*(u8 *)&p->unk1B00.unk0 == 0) {
             break;
         }
-        memcpy(*(char **) (p + 0x1B04) + *(s8 *) (m + 0xC) * 0x2E0, m + 0x1C,
+        memcpy(p->unk1B00.unk4 + *(s8 *) (m + 0xC) * 0x2E0, m + 0x1C,
                *(s32 *) (m + 0x10));
-        *(u8 *) (p + 0x1B0C) = 0;
+        *(u8 *)&p->unk1B00.unkC = 0;
         break;
     case 6:
         q = func_088DCEBC(D_09A4F0C4, 0);
@@ -271,11 +272,11 @@ extern "C" void func_0889B1A4(Rec *arg0) {
             func_088D72A4((UnkObj_A *)q, *(u16 *) (q + 0x5CA), -*(s16 *) (q + 0x5CC), 0);
             func_088D8900((UnkObj_A *)q);
             v7 = 0;
-            func_0889D8A8(p, buf, 8, &v7);
+            func_0889D8A8((Unk09A0B544 *)p, buf, 8, &v7);
             *(u8 *) (q + 0x5C8) = 0xFF;
         } else {
             v7 = 1;
-            func_0889D8A8(p, buf, 8, &v7);
+            func_0889D8A8((Unk09A0B544 *)p, buf, 8, &v7);
         }
         memset(q + 0x5CE, 0, 8);
         *(u16 *) (q + 0x5CA) = 0;
@@ -342,11 +343,11 @@ extern "C" void func_0889B1A4(Rec *arg0) {
             memcmp(q + 0x5DC, m + 0xC, 0x10) == 0 &&
             *(u8 *) (q + 0x5C8) == 0) {
             v17 = 0;
-            func_0889D8A8(p, buf, 0x12, &v17);
+            func_0889D8A8((Unk09A0B544 *)p, buf, 0x12, &v17);
             *(u8 *) (q + 0x5C8) = 0xFF;
         } else {
             v17 = 1;
-            func_0889D8A8(p, buf, 0x12, &v17);
+            func_0889D8A8((Unk09A0B544 *)p, buf, 0x12, &v17);
         }
         memset(q + 0x5CE, 0, 8);
         *(u16 *) (q + 0x5CA) = 0;

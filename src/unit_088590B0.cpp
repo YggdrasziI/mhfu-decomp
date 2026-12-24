@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_net.h"
 #include "unk_main.h"
 #include "unk_save.h"
 
@@ -18,14 +19,14 @@ extern char *D_08A62C60;
 extern Unk08A631A0 *D_08A631A0;
 extern s32 D_09A1FDDC;
 extern s32 D_09A1DAEC;
-extern s32 D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 extern Unk09A44C60 *D_09A44C60;
 
 extern void func_088597BC(void);
 extern void func_08868B6C(s32);
 extern void func_088ADF24(s32);
 extern void func_088AB1CC(s32);
-extern void func_08898980(s32);
+extern void func_08898980(Unk09A0B544 *);
 extern void func_088C0084(Unk09A44C60 *);
 extern void func_088592A8(char *);
 extern void func_08859218(char *);

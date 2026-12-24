@@ -4,7 +4,7 @@
  * Speed setting; the 6-byte key compare and the table search are
  * static inline helpers.
  */
-
+#include "unk_net.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -12,7 +12,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 extern s32 D_08A62D8C;
 extern s32 D_08A631A8;
 
@@ -32,11 +32,11 @@ static inline s32 cmp6(char *a, char *b) {
 }
 
 static inline char *find(char *key) {
-    char *g = D_09A0B544;
-    s32 n = *(signed char *)(g + 0xEE3);
+    Unk09A0B544 *g = D_09A0B544;
+    s32 n = g->unkEE3;
     s32 i;
     for (i = 0; i < n; i++) {
-        if (cmp6((void *)(g + 0x57C + i * 0xC8), key) == 0) return g + 0x57C + i * 0xC8;
+        if (cmp6((void *)((char *)&g->unk57C[i]), key) == 0) return (char *)&g->unk57C[i];
     }
     return 0;
 }

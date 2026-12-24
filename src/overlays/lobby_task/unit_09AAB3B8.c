@@ -1,6 +1,7 @@
 /* unit_09AAB3B8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AAB3B8_lobby_task.
  */
+#include "unk_net.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -15,13 +16,13 @@ typedef float f32;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 extern void *memset(void *, s32, u32);
 extern s32 func_088268E0(Unk089CBBEC *, char *);
 extern void func_08865ADC(char *, s32, s32, s32);
 extern void func_088D5C74(char *, s32, s32, s32);
-extern void func_0889D608(char *);
-extern void func_0889D6EC(char *);
+extern void func_0889D608(Unk09A0B544 *);
+extern void func_0889D6EC(Unk09A0B544 *);
 extern void func_09AAEE70_lobby_task(char *, s32, s32, s32);
 
 static inline s32 id_compare(char *a, u8 *b) {
@@ -40,20 +41,20 @@ static inline s32 id_compare(char *a, u8 *b) {
     return 0;
 }
 
-static inline u8 *member(char *o, u8 idx) {
-    return (u8 *)(o + idx * 0xC8 + 0x57C);
+static inline u8 *member(Unk09A0B544 *o, u8 idx) {
+    return (u8 *)&o->unk57C[idx];
 }
 
-static inline u8 member_state(char *o, u8 idx) {
-    return (idx * 0xC8 + o)[0x63B];
+static inline u8 member_state(Unk09A0B544 *o, u8 idx) {
+    return o->unk57C[idx].unk8.unkB7;
 }
 
 static inline u8 member_ready(char *id) {
     u8 ret = 0;
     s32 i = 0;
-    char *o = D_09A0B544;
+    Unk09A0B544 *o = D_09A0B544;
 
-    for (; i < *(s8 *)(o + 0xEE3); i++) {
+    for (; i < o->unkEE3; i++) {
         if (id_compare(id, member(o, i)) == 0) {
             if (member_state(o, i) != 5) {
                 ret = 1;

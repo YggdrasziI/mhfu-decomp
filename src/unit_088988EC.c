@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_net.h"
 
 typedef signed char s8;
 typedef int s32;
@@ -9,16 +10,16 @@ typedef int s32;
 extern void func_0889E440(char *);
 extern void func_0889E670(char *);
 
-void func_088988EC(char *arg0) {
-    *(s32 *)(arg0 + 0x12C0) = 0;
-    *(s8 *)(arg0 + 0x12D5) = 0;
-    *(s8 *)(arg0 + 0x12D6) = 0;
-    *(s8 *)(arg0 + 0x1AFC) = 0;
-    *(s32 *)(arg0 + 0x12C4) = 0;
-    *(s8 *)(arg0 + 0x146C) = 0;
-    *(s8 *)(arg0 + 0x146D) = -1;
-    *(s8 *)(arg0 + 0x146E) = 0;
-    func_0889E440(arg0 + 0x1B00);
-    func_0889E670(arg0 + 0x1B28);
-    func_0889E670(arg0 + 0x1B48);
+void func_088988EC(Unk09A0B544 *arg0) {
+    arg0->unk12C0 = 0;
+    arg0->unk12D5 = 0;
+    arg0->unk12D6 = 0;
+    arg0->unk1AFC = 0;
+    arg0->unk12C4 = 0;
+    arg0->unk146C = 0;
+    arg0->unk146D = -1;
+    arg0->unk146E = 0;
+    func_0889E440((char *)&arg0->unk1B00);
+    func_0889E670((char *)&arg0->unk1B28);
+    func_0889E670((char *)&arg0->unk1B28[1]);
 }

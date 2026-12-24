@@ -1,4 +1,5 @@
 /* unit_0889D8A8: 0x0889D8A8-0x0889DF10 (ULES01213) */
+#include "unk_net.h"
 #include "unk_main.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -127,7 +128,7 @@ extern void func_09C278F0(s32, void *, char *);
 extern void func_088B099C(Msg *);
 extern s32 func_088B09D0(u8 *, Msg *, s32, s32);
 
-void func_0889D8A8(char *arg0, u8 *id, s32 type, s32 *p) {
+void func_0889D8A8(Unk09A0B544 *arg0, u8 *id, s32 type, s32 *p) {
     Msg m;
     Msg *mp;
     u16 size;
@@ -147,7 +148,7 @@ void func_0889D8A8(char *arg0, u8 *id, s32 type, s32 *p) {
     if ((u8)((D_08A631A0->unkF7A57C & 1) != 0) == 0) {
         return;
     }
-    k = *(u8 *)(arg0 + 0x12D5);
+    k = arg0->unk12D5;
     if (k == 0 || k == 1 || k == 5) {
         return;
     }
@@ -283,8 +284,8 @@ void func_0889D8A8(char *arg0, u8 *id, s32 type, s32 *p) {
         memcpy(mp->data.dl.x, (char *)&D_089CC438->unk4A0, 0x12);
         if ((m.data.dl.v = p[0]) == 0) {
             func_088511B4(D_089CC438, (char *)&D_089CC438->unk4A0.unk6974C[*(s32 *)(r + 0x5D8)]);
-            for (i = 0; i < *(s8 *)(arg0 + 0xEE3); i++) {
-                ent = (u8 *)(arg0 + i * 200 + 0x57C);
+            for (i = 0; i < arg0->unkEE3; i++) {
+                ent = (u8 *)((char *)&arg0->unk57C[i]);
                 for (j = 0; j < 6; j++) {
                     if ((u8)r[0x5CE + j] < ent[j]) {
                         c = -1;
@@ -298,7 +299,7 @@ void func_0889D8A8(char *arg0, u8 *id, s32 type, s32 *p) {
                 c = 0;
             done:
                 if (c == 0) {
-                    found = arg0 + i * 200 + 0x57C;
+                    found = (char *)&arg0->unk57C[i];
                     goto end;
                 }
             }

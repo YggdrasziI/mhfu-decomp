@@ -1,4 +1,5 @@
 /* unit_0883D40C: 0x0883D40C-0x0883D4F0 (ULES01213) */
+#include "unk_net.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -8,7 +9,7 @@ typedef unsigned short u16;
 
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 extern int D_08A62D8C;
 
 extern char *func_088DCEBC(s32, s32);
@@ -24,7 +25,7 @@ u8 func_0883D40C(Unk089CBBEC *arg0) {
         return 0;
     }
     arg0->unk57F = func_0883B498(arg0, *(u16 *)(p + 0x1E6));
-    memcpy((char *)arg0 + 0x1172, D_09A0B544 + arg0->unk57F * 0xC8 + 0x57C, 8);
+    memcpy((char *)arg0 + 0x1172, (char *)&D_09A0B544->unk57C[arg0->unk57F], 8);
     arg0->unk582 = 0;
     func_08883988(D_08A62D8C, 0, 0x11, 0, 0, 0, 0, 0, 0);
     return 1;

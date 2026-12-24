@@ -3,7 +3,7 @@
  * Bubble sort of n records of the given size, ordered by a 6-byte key found
  * at (key - base) in each record (descending order); tmp is a swap buffer.
  */
-
+#include "unk_net.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -11,7 +11,7 @@ typedef unsigned char u8;
 
 extern void memcpy(void *, void *, s32);
 
-void func_0889C524(s32 arg0, s32 n, u8 *base, s32 size, u8 *key, u8 *tmp) {
+void func_0889C524(Unk09A0B544 *arg0, s32 n, u8 *base, s32 size, u8 *key, u8 *tmp) {
     s32 i;
     s32 k;
     s32 r;

@@ -1,17 +1,17 @@
 /* unit_0889E6A4: 0x0889E6A4-0x0889E848 (ULES01213) */
-
+#include "unk_net.h"
 #pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
 
-extern char *D_09A0B544;
-extern void func_0889D8A8(char *, char *, s32, s32 *);
+extern Unk09A0B544 *D_09A0B544;
+extern void func_0889D8A8(Unk09A0B544 *, char *, s32, s32 *);
 extern void func_0889E670(char *);
 
 void func_0889E6A4(char *arg0) {
-    char *base;
+    Unk09A0B544 *base;
     char *found;
     s32 i;
     s32 j;
@@ -31,8 +31,8 @@ void func_0889E6A4(char *arg0) {
         break;
     }
     base = D_09A0B544;
-    for (i = 0; i < *(s8 *)(base + 0xEE3); i++) {
-        ent = (u8 *)(base + i * 200 + 0x57C);
+    for (i = 0; i < base->unkEE3; i++) {
+        ent = (u8 *)((char *)&base->unk57C[i]);
         for (j = 0; j < 6; j++) {
             if ((u8)arg0[3 + j] < ent[j]) {
                 r = -1;
@@ -46,7 +46,7 @@ void func_0889E6A4(char *arg0) {
         r = 0;
     done:
         if (r == 0) {
-            found = base + i * 200 + 0x57C;
+            found = (char *)&base->unk57C[i];
             goto end;
         }
     }

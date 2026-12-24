@@ -1,6 +1,7 @@
 /* unit_09AAF870: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AAF870_lobby_task.
  */
+#include "unk_net.h"
 #include "unk_main.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
@@ -18,11 +19,11 @@ typedef struct Vec {
 } __attribute__((aligned(16))) Vec;
 
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 extern char *D_09B22D70_lobby_task;
 extern void func_088D64E0(UnkObj_A *, s32);
-extern u8 *func_0889C518(char *);
-extern void func_0889D6EC(char *);
+extern u8 *func_0889C518(Unk09A0B544 *);
+extern void func_0889D6EC(Unk09A0B544 *);
 extern void func_09AAEE70_lobby_task(UnkObj_A *, s32, s32, s32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -48,29 +49,29 @@ static inline s32 id_compare(u8 *a, u8 *b) {
     return 0;
 }
 
-static inline u8 *member_find(char *o, u8 *id) {
+static inline u8 *member_find(Unk09A0B544 *o, u8 *id) {
     s32 i;
 
-    for (i = 0; i < *(s8 *)(o + 0xEE3); i++) {
-        if (id_compare(id, (u8 *)(o + i * 0xC8 + 0x57C)) == 0) {
-            return (u8 *)(o + i * 0xC8 + 0x57C);
+    for (i = 0; i < o->unkEE3; i++) {
+        if (id_compare(id, (u8 *)((char *)&o->unk57C[i])) == 0) {
+            return (u8 *)((char *)&o->unk57C[i]);
         }
     }
     return 0;
 }
 
-static inline void member_set(char *o, s8 n) {
+static inline void member_set(Unk09A0B544 *o, s8 n) {
     member_find(o, func_0889C518(o))[0xAC] = n + 1;
 }
 
-static inline u8 member_seat(char *o, u8 i) {
-    return *(u8 *)(o + i * 0xC8 + 0x628);
+static inline u8 member_seat(Unk09A0B544 *o, u8 i) {
+    return o->unk57C[i].unk8.unkA4;
 }
 
-static inline s32 seat_free(char *o, s8 n) {
+static inline s32 seat_free(Unk09A0B544 *o, s8 n) {
     s32 i;
 
-    for (i = 0; i < *(s8 *)(o + 0xEE3); i++) {
+    for (i = 0; i < o->unkEE3; i++) {
         if (member_seat(o, i) == n + 1) {
             return 0;
         }

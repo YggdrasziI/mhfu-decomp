@@ -1,3 +1,4 @@
+#include "unk_net.h"
 #include "unk_main.h"
 #include "unk_ui.h"
 #pragma optimize_for_size off
@@ -25,7 +26,7 @@ extern Layout D_09B04AB0_lobby_task[];
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 extern char *D_09B22D70_lobby_task;
 extern u16 D_09B04DDE_lobby_task;
 
@@ -48,7 +49,7 @@ void func_09A91330_lobby_task(char *self) {
 
     func_08890DE8(D_08A631A8, 0x10, 0x10);
     t = D_09B04AB0_lobby_task;
-    cnt = *(s8 *)(D_09A0B544 + 0xEE1);
+    cnt = D_09A0B544->unkEE1;
     off = 0;
     if (D_08A631A0->unkF7A574 == 4) {
         off += 10;
@@ -56,7 +57,7 @@ void func_09A91330_lobby_task(char *self) {
     n = cnt;
     for (i = 0; i < n; i++) {
         s32 ofs = (u8)i * 200;
-        char *ent = D_09A0B544 + ofs;
+        char *ent = (char *)D_09A0B544 + ofs;
         char *name;
 
         x = t[11].x;
@@ -67,7 +68,7 @@ void func_09A91330_lobby_task(char *self) {
         y = t[12].y + t[12].step * i;
         func_0889198C(D_08A631A8, x, y, 1, 0, str, 2, 2);
         x += 0x30;
-        name = D_09A0B544 + ofs + 0x264;
+        name = (char *)D_09A0B544 + ofs + 0x264;
         func_088912F8(D_08A631A8, x + 2 + off, y + 2, 1, name);
         func_088912F8(D_08A631A8, x + off, y, 0, name);
     }

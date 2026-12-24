@@ -4,6 +4,7 @@
  * Owns the pointer to member at 0x09B03650 ({0, -1, func_09A71338_lobby_task}).
  * Owns the pointer to member at 0x09B03660 ({0, -1, func_09A6FB20_lobby_task}).
  */
+#include "unk_net.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -31,7 +32,7 @@ extern Unk089CBBEC *D_089CBBEC;
 extern char *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62D8C;
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 extern char *D_09A0FDC4;
 extern char *D_09A1FDDC;
 extern char *D_09CFBC28;
@@ -44,12 +45,12 @@ extern u16 D_09B052FA_lobby_task;
 extern s32 sceWlanGetSwitchState(void);
 extern void func_0884D790(char *, s16, s32);
 extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, u8);
-extern void func_088988EC(char *);
-extern void func_08898948(char *);
-extern void func_08899874(char *, s32);
-extern void func_0889990C(char *, s8);
-extern void func_08899938(char *);
-extern void func_08899B94(char *);
+extern void func_088988EC(Unk09A0B544 *);
+extern void func_08898948(Unk09A0B544 *);
+extern void func_08899874(Unk09A0B544 *, s32);
+extern void func_0889990C(Unk09A0B544 *, s8);
+extern void func_08899938(Unk09A0B544 *);
+extern void func_08899B94(Unk09A0B544 *);
 extern void func_088ADD80(char *);
 extern s32 func_088ADDF4(char *);
 extern void func_088ADE7C(char *);
@@ -76,8 +77,8 @@ static inline s32 busy(void) {
     return 1;
 }
 
-static inline s32 net_flag(char *p, s32 mask) {
-    return (*(s32 *)(p + 0x12C0) & mask) != 0;
+static inline s32 net_flag(Unk09A0B544 *p, s32 mask) {
+    return (p->unk12C0 & mask) != 0;
 }
 
 static inline void play_se(s32 id) {
@@ -91,13 +92,13 @@ extern "C" void func_09A6FDB8_lobby_task(char *arg0) {
     s8 *cur;
 
     if (*(u8 *)(D_09A1FDDC + 0xD) != 0 || sceWlanGetSwitchState() != 1) {
-        *(u8 *)(D_09A0B544 + 0x1AFC) = 1;
+        D_09A0B544->unk1AFC = 1;
     }
     if (!net_flag(D_09A0B544, 2) && STATE(arg0) != 0 && STATE(arg0) != 1 && STATE(arg0) != 2 && STATE(arg0) != 10 && STATE(arg0) != 11 && STATE(arg0) != 12) {
         s32 on = sceWlanGetSwitchState() == 1;
 
         *(u8 *)(arg0 + 0x3A) = on;
-        if (on == 0 || *(u8 *)(D_09A0B544 + 0x1AFC) != 0) {
+        if (on == 0 || D_09A0B544->unk1AFC != 0) {
             char *text;
 
             if (*(u8 *)(arg0 + 0x3A) == 0) {
@@ -167,7 +168,7 @@ extern "C" void func_09A6FDB8_lobby_task(char *arg0) {
         if (net_flag(D_09A0B544, 2)) {
             break;
         }
-        if (*(s32 *)(D_09A0B544 + 0x1AF8) == 0x8052) {
+        if (D_09A0B544->unk1AF8 == 0x8052) {
             STATE(arg0) = 0x14;
             func_09C2B730(D_09CFBC28, 0x82, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B052F4_lobby_task), 0x12);
             func_09C2B9A8(D_09CFBC28, 0);
@@ -237,15 +238,15 @@ extern "C" void func_09A6FDB8_lobby_task(char *arg0) {
         if (D_08A62C74 & 0x10) {
             cur = (s8 *)((char *)D_089CC438 + 0x6AF0A);
             if (*cur == 0) {
-                *cur = *(s8 *)(D_09A0B544 + 0xEE0) / 2 - 1;
-            } else if (*cur == *(s8 *)(D_09A0B544 + 0xEE0) / 2) {
-                *cur = *(s8 *)(D_09A0B544 + 0xEE0) - 1;
+                *cur = D_09A0B544->unkEE0 / 2 - 1;
+            } else if (*cur == D_09A0B544->unkEE0 / 2) {
+                *cur = D_09A0B544->unkEE0 - 1;
             } else {
                 --*cur;
             }
             play_se(0x17);
         } else if (D_08A62C74 & 0x40) {
-            num = *(s8 *)(D_09A0B544 + 0xEE0);
+            num = D_09A0B544->unkEE0;
             cur = (s8 *)((char *)D_089CC438 + 0x6AF0A);
             pos = *cur;
             if (pos == num / 2 - 1) {
@@ -257,7 +258,7 @@ extern "C" void func_09A6FDB8_lobby_task(char *arg0) {
             }
             play_se(0x17);
         } else if (D_08A62C74 & 0xA0) {
-            num = *(s8 *)(D_09A0B544 + 0xEE0);
+            num = D_09A0B544->unkEE0;
             cur = (s8 *)((char *)D_089CC438 + 0x6AF0A);
             half = num / 2;
             if (*cur < half) {

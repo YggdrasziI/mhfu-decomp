@@ -4,7 +4,7 @@
  * func_0889C518, then clears 6 bytes at +0xAD and the halfwords at +0xB4 and
  * +0xB6.
  */
-
+#include "unk_net.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -17,7 +17,7 @@ typedef struct {
 } Id;
 
 extern void memset(void *, s32, s32);
-extern u8 *func_0889C518(char *);
+extern u8 *func_0889C518(Unk09A0B544 *);
 
 static inline s32 cmp6(u8 *arg0, u8 *arg1) {
     Id *a = (Id *)arg0;
@@ -35,18 +35,18 @@ static inline s32 cmp6(u8 *arg0, u8 *arg1) {
     return 0;
 }
 
-static inline char *find(char *p, u8 *key) {
+static inline char *find(Unk09A0B544 *p, u8 *key) {
     s32 j;
 
-    for (j = 0; j < *(s8 *)(p + 0xEE3); j++) {
-        if (cmp6(key, (u8 *)(p + j * 200 + 0x57C)) == 0) {
-            return p + j * 200 + 0x57C;
+    for (j = 0; j < p->unkEE3; j++) {
+        if (cmp6(key, (u8 *)((char *)&p->unk57C[j])) == 0) {
+            return (char *)&p->unk57C[j];
         }
     }
     return 0;
 }
 
-void func_0889D608(char *arg0) {
+void func_0889D608(Unk09A0B544 *arg0) {
     char *e;
     char *q;
 

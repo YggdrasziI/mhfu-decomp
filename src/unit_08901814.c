@@ -12,7 +12,7 @@
  * inlined only with the build flag `-inline bottomup` (`-inline level=2`
  * leaves a call; notes/COMPILER.md, "Inlining depth").
  */
-
+#include "unk_net.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -22,7 +22,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 
 static inline s32 compare_id(u8 *a, u8 *b) {
     s32 i;
@@ -38,12 +38,12 @@ static inline s32 compare_id(u8 *a, u8 *b) {
 }
 
 static inline char *find_entry(u8 *id) {
-    char *base = D_09A0B544;
-    s32 n = *(s8 *) (base + 0xEE3);
+    Unk09A0B544 *base = D_09A0B544;
+    s32 n = base->unkEE3;
     s32 i;
     for (i = 0; i < n; i++) {
-        if (compare_id(id, (u8 *) (base + i * 0xC8 + 0x57C)) == 0) {
-            return base + i * 0xC8 + 0x57C;
+        if (compare_id(id, (u8 *) ((char *)&base->unk57C[i])) == 0) {
+            return (char *)&base->unk57C[i];
         }
     }
     return 0;

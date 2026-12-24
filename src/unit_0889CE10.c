@@ -1,21 +1,23 @@
 /* unit_0889CE10: 0x0889CE10-0x0889CEB0 (ULES01213) */
 
+#include "unk_net.h"
+
 #pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
 
-u8 *func_0889CE10(u8 *arg0, u8 *arg1) {
+u8 *func_0889CE10(Unk09A0B544 *arg0, u8 *arg1) {
     s32 i;
     s32 j;
     s32 r;
     u8 e;
     u8 c;
 
-    for (i = 0; i < *(s8 *) (arg0 + 0x12D8); i++) {
+    for (i = 0; i < arg0->unk12D8; i++) {
         for (j = 0; j < 6; j++) {
-            e = (arg0 + i * 100)[j + 0x12DC];
+            e = arg0->unk12DC[i].unk0[j];
             c = arg1[j];
             if (c < e) {
                 r = -1;
@@ -29,7 +31,7 @@ u8 *func_0889CE10(u8 *arg0, u8 *arg1) {
         r = 0;
     done:
         if (r == 0) {
-            return arg0 + i * 100 + 0x12DC;
+            return (u8 *)&arg0->unk12DC[i];
         }
     }
     return 0;

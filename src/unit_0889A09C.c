@@ -3,6 +3,8 @@
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
 
+#include "unk_net.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -19,14 +21,14 @@ void func_0889A09C(char *arg0) {
 
     cp1C.p0 = ((C3_2 *)arg0)->p0;
     cp1C.p1 = ((C3_2 *)arg0)->p1;
-    *(s32 *)((*(char * *)&cp1C.p0.c) + 0x12C0) = (s32) (*(s32 *)((*(char * *)&cp1C.p0.c) + 0x12C0) & ~1);
-    *(u8 *)((*(char * *)&cp1C.p0.c) + 0x1AF4) = (u8) (*(s8 *)&cp1C.p1.a == 0);
-    *(s32 *)((*(char * *)&cp1C.p0.c) + 0x1AF8) = (s32) *(u16 *)&cp1C.p1.b;
-    if (*(u8 *)((*(char * *)&cp1C.p0.c) + 0x1AF4) != 0) {
-        func_088B0724((s32) ((*(char * *)&cp1C.p0.c) + 0xEE0), (s32) ((*(char * *)&cp1C.p0.c) + 0xDC));
+    (*(Unk09A0B544 **)&cp1C.p0.c)->unk12C0 = (s32) ((*(Unk09A0B544 **)&cp1C.p0.c)->unk12C0 & ~1);
+    (*(Unk09A0B544 **)&cp1C.p0.c)->unk1AF4 = (u8) (*(s8 *)&cp1C.p1.a == 0);
+    (*(Unk09A0B544 **)&cp1C.p0.c)->unk1AF8 = (s32) *(u16 *)&cp1C.p1.b;
+    if ((*(Unk09A0B544 **)&cp1C.p0.c)->unk1AF4 != 0) {
+        func_088B0724((s32) (&(*(Unk09A0B544 **)&cp1C.p0.c)->unkEE0), (s32) (&(*(Unk09A0B544 **)&cp1C.p0.c)->unkDC));
         return;
     }
-    if (*(s32 *)((*(char * *)&cp1C.p0.c) + 0x1AF8) == 0x8003) {
-        *(s8 *)((*(char * *)&cp1C.p0.c) + 0x1AFC) = 1;
+    if ((*(Unk09A0B544 **)&cp1C.p0.c)->unk1AF8 == 0x8003) {
+        (*(Unk09A0B544 **)&cp1C.p0.c)->unk1AFC = 1;
     }
 }

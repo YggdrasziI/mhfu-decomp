@@ -1,3 +1,4 @@
+#include "unk_net.h"
 #pragma optimize_for_size off
 
 /* unit_09A90038: module lobby_task (ULES01213)
@@ -25,9 +26,9 @@ typedef struct {
     /* 0x20 */ Ent ent[4];
 } Obj;
 
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 
-extern u8 *func_0889C518(char *);
+extern u8 *func_0889C518(Unk09A0B544 *);
 
 static inline s32 mac_cmp(u8 *a, u8 *b) {
     s32 i;
@@ -48,7 +49,7 @@ s32 func_09A90038_lobby_task(Obj *self) {
     Ent *ent = &self->ent[self->cursor];
 
     if (self->id >= 60000) {
-        if (*(u8 *)(D_09A0B544 + 0x12D6) != 0 && mac_cmp(ent->mac, func_0889C518(D_09A0B544)) == 0) {
+        if (D_09A0B544->unk12D6 != 0 && mac_cmp(ent->mac, func_0889C518(D_09A0B544)) == 0) {
             return 1;
         }
         return 0;

@@ -1,6 +1,7 @@
 /* unit_09A64558: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A64558_arcade_task.
  */
+#include "unk_net.h"
 #include "unk_main.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -33,7 +34,7 @@ extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C6C;
 extern s32 D_08A62D8C;
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 extern s32 D_09A4F0C4;
 extern char *D_09CFBC28;
 extern u16 D_089B7EDE;
@@ -47,10 +48,10 @@ extern void func_0884D790(char *, s16, s32);
 extern void func_08850FB8(Unk089CC438 *);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern void func_08899BE8(char *, char *, char *, s32, u8, char *, s32);
+extern void func_08899BE8(Unk09A0B544 *, char *, char *, s32, u8, char *, s32);
 extern char *func_08899E80(char *, u8);
-extern Entry *func_0889C518(char *);
-extern s8 func_0889CEB0(char *, char *);
+extern Entry *func_0889C518(Unk09A0B544 *);
+extern s8 func_0889CEB0(Unk09A0B544 *, char *);
 extern void func_088B871C(Work *);
 extern char *func_088DCEBC(s32, s32);
 extern void func_09C2B278(char *);
@@ -93,12 +94,12 @@ static inline s32 loading(void) {
     return (*(u16 *)(func_088DCEBC(D_09A4F0C4, 5) + 0xBC) & 1) != 0;
 }
 
-static inline s32 net_busy(char *p) {
-    return *(s32 *)(p + 0x12C0) != 0;
+static inline s32 net_busy(Unk09A0B544 *p) {
+    return p->unk12C0 != 0;
 }
 
-static inline s32 net_ok(char *p) {
-    return *(u8 *)(p + 0x1AF4) != 0;
+static inline s32 net_ok(Unk09A0B544 *p) {
+    return p->unk1AF4 != 0;
 }
 static inline u16 rnd(void) {
     return func_088900C4(D_08A631A0, 0);
@@ -260,11 +261,11 @@ extern "C" void func_09A64558_arcade_task(char *arg0) {
         break;
     case 6:
         if (net_busy(D_09A0B544) == 0) {
-            s32 err = *(s32 *)(D_09A0B544 + 0x1AF8);
+            s32 err = D_09A0B544->unk1AF8;
 
             if ((net_ok(D_09A0B544) ^ 1) == 0) {
                 *(Entry *)(arg0 + 0xA5) = *func_0889C518(D_09A0B544);
-                func_08899E80(D_09A0B544, func_0889CEB0(D_09A0B544, arg0 + 0xA5));
+                func_08899E80((char *)D_09A0B544, func_0889CEB0(D_09A0B544, arg0 + 0xA5));
                 *(s8 *)(arg0 + 0x8D) = 7;
                 SE(3, 0x1C);
             } else {

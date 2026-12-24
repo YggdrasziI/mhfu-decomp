@@ -5,15 +5,17 @@
  * byte into it at 0xBF.
  */
 
+#include "unk_net.h"
+
 #pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
 
-extern u8 *func_0889C518(u8 *);
+extern u8 *func_0889C518(Unk09A0B544 *);
 
-void func_0889CF34(u8 *arg0, u8 arg1) {
+void func_0889CF34(Unk09A0B544 *arg0, u8 arg1) {
     u8 *key;
     u8 *rec;
     u8 *p;
@@ -23,10 +25,10 @@ void func_0889CF34(u8 *arg0, u8 arg1) {
     u8 a;
     u8 b;
 
-    arg0[0x12D5] = arg1;
+    arg0->unk12D5 = arg1;
     key = func_0889C518(arg0);
-    for (i = 0; i < *(s8 *) (arg0 + 0xEE3); i++) {
-        p = arg0 + i * 200 + 0x57C;
+    for (i = 0; i < arg0->unkEE3; i++) {
+        p = (u8 *)&arg0->unk57C[i];
         for (j = 0; j < 6; j++) {
             a = p[j];
             b = key[j];
@@ -42,13 +44,13 @@ void func_0889CF34(u8 *arg0, u8 arg1) {
         r = 0;
     done:
         if (r == 0) {
-            rec = arg0 + i * 200 + 0x57C;
+            rec = (u8 *)&arg0->unk57C[i];
             goto found;
         }
     }
     rec = 0;
 found:
     if (rec != 0) {
-        rec[0xBF] = arg0[0x12D5];
+        rec[0xBF] = arg0->unk12D5;
     }
 }

@@ -3,6 +3,7 @@
  * Owns 0x09B03420-0x09B0359C (.data): pointers to member, 16 bytes apart, and two vectors
  * at 0x09B034A0 and 0x09B034B0.
  */
+#include "unk_net.h"
 #include "unk_main.h"
 #include "unk_camera.h"
 #include "unk_ui.h"
@@ -55,7 +56,7 @@ extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C5C;
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 extern char *D_09A1FDDC;
 extern char *D_09A4F0C4;
 extern char *D_09A4F0D0;
@@ -70,8 +71,8 @@ extern s32 sceWlanGetSwitchState(void);
 extern void func_088134E8(Unk089CBBE4 *, f32 *, f32 *, f32 *, s32);
 extern void func_08834548(Unk089CBBEC *);
 extern void func_08868678(char *, char *);
-extern u8 func_088994AC(char *, char *);
-extern void func_0889D8A8(char *, char *, s32, s32 *);
+extern u8 func_088994AC(Unk09A0B544 *, char *);
+extern void func_0889D8A8(Unk09A0B544 *, char *, s32, s32 *);
 extern char *func_088DCEBC(char *, s32);
 extern void func_088DDF50(char *, s32);
 extern void func_08901814(char *);
@@ -95,8 +96,6 @@ extern void func_09ABE1C8_lobby_task(char *, s32, char *);
 #define FLAGS(p) (*(s32 *)((p) + 0x20))
 
 typedef struct { s8 b[6]; } Addr6;
-typedef struct { Addr6 id; u8 pad6[0x1A]; char data[0xA8]; } Peer;
-typedef struct { char pad0[0x57C]; Peer peers[4]; char pad89C[0xEE3 - 0x89C]; s8 count; } Ctx;
 typedef struct { char pad0[0x50]; Addr6 id; u8 pad6[2]; } Task;
 
 static inline s32 online(void) {
@@ -125,21 +124,21 @@ static inline int cmp_id(Addr6 *a, Addr6 *b) {
     return 0;
 }
 
-static inline Peer *find_peer(Ctx *p, Addr6 *id) {
+static inline Unk09A0B544_57C *find_peer(Unk09A0B544 *p, Addr6 *id) {
     s32 i;
 
-    for (i = 0; i < p->count; i++) {
-        if (cmp_id(&p->peers[i].id, id) == 0) {
-            return &p->peers[i];
+    for (i = 0; i < p->unkEE3; i++) {
+        if (cmp_id((Addr6 *)p->unk57C[i].unk0, id) == 0) {
+            return &p->unk57C[i];
         }
     }
     return 0;
 }
 
 static inline char *peer_data(Addr6 *id) {
-    Peer *p = find_peer((Ctx *)D_09A0B544, id);
+    Unk09A0B544_57C *p = find_peer(D_09A0B544, id);
 
-    return p ? p->data : 0;
+    return p ? p->unk8.unk18 : 0;
 }
 
 static inline s32 id_bits(s8 *b) {
@@ -151,11 +150,11 @@ extern "C" void func_09A6DDD0_lobby_task(char *arg0) {
 
     if (online()) {
         if (*(u8 *)(D_09A1FDDC + 0xD) != 0) {
-            *(u8 *)(D_09A0B544 + 0x1AFC) = 1;
+            D_09A0B544->unk1AFC = 1;
         }
-        if ((*(u8 *)(arg0 + 0x3A) = sceWlanGetSwitchState() == 1) == 0 || *(u8 *)(D_09A0B544 + 0x1AFC) != 0 || net_error(D_09A0B544 + 0x12C4)) {
+        if ((*(u8 *)(arg0 + 0x3A) = sceWlanGetSwitchState() == 1) == 0 || D_09A0B544->unk1AFC != 0 || net_error((char *)&D_09A0B544->unk12C4)) {
             char *msg;
-            char *f = D_09A0B544 + 0x12C4;
+            char *f = (char *)&D_09A0B544->unk12C4;
 
             if (net_error(f)) {
                 *(s32 *)f &= ~0x8000;

@@ -2,16 +2,16 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_net.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
 typedef unsigned char u8;
 typedef int s32;
 
-extern void func_08899DE0(char *, s8, s32);
+extern void func_08899DE0(Unk09A0B544 *, s8, s32);
 
-s32 func_08899D00(char *arg0, u8 *arg1, s32 arg2) {
+s32 func_08899D00(Unk09A0B544 *arg0, u8 *arg1, s32 arg2) {
     s32 n;
     s32 i;
     s32 j;
@@ -19,9 +19,9 @@ s32 func_08899D00(char *arg0, u8 *arg1, s32 arg2) {
     s32 r;
 
     i = 0;
-    n = *(s8 *)(arg0 + 0x12D8);
+    n = arg0->unk12D8;
     if (n > 0) {
-        p = arg0;
+        p = (char *)arg0;
         do {
             for (j = 0; j < 6; j++) {
                 u8 a = (p + j)[0x12DC];

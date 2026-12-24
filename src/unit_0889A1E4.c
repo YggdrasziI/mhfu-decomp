@@ -1,4 +1,5 @@
 /* unit_0889A1E4: 0x0889A1E4-0x0889A290 (ULES01213) */
+#include "unk_net.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -10,23 +11,23 @@ typedef struct { f32 x, y, z; } F3;
 typedef struct { f32 x, y; } F2;
 typedef struct { F3 a; F2 b; } Msg;
 
-extern void func_0889CF34(char *, u8);
-extern void func_0889D6EC(char *);
+extern void func_0889CF34(Unk09A0B544 *, u8);
+extern void func_0889D6EC(Unk09A0B544 *);
 
 void func_0889A1E4(Msg *arg0) {
     Msg m;
-    char *p;
+    Unk09A0B544 *p;
 
     m.a = arg0->a;
     m.b = arg0->b;
-    p = *(char **) ((char *) &m + 8);
-    *(s32 *) (p + 0x12C0) &= ~4;
-    *(u8 *) (p + 0x1AF4) = *(s8 *) ((char *) &m + 0xC) == 0;
-    *(s32 *) (p + 0x1AF8) = *(u16 *) ((char *) &m + 0x10);
-    if (*(u8 *) (p + 0x1AF4)) {
-        func_0889CF34(p, 0);
-        func_0889D6EC(p);
-    } else if (*(s32 *) (p + 0x1AF8) == 0x8003) {
-        *(u8 *) (p + 0x1AFC) = 1;
+    p = *(Unk09A0B544 **) ((char *) &m + 8);
+    p->unk12C0 &= ~4;
+    p->unk1AF4 = *(s8 *) ((char *) &m + 0xC) == 0;
+    p->unk1AF8 = *(u16 *) ((char *) &m + 0x10);
+    if (p->unk1AF4) {
+        func_0889CF34((Unk09A0B544 *)p, 0);
+        func_0889D6EC((Unk09A0B544 *)p);
+    } else if (p->unk1AF8 == 0x8003) {
+        p->unk1AFC = 1;
     }
 }

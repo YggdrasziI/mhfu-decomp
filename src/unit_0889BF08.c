@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_net.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -24,7 +24,7 @@ extern char *D_089CC434;
 extern s32 D_08A62D8C;
 
 extern s32 func_088B3718(void *);
-extern void func_0889CA88(char *, void *);
+extern void func_0889CA88(Unk09A0B544 *, void *);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 
 void func_0889BF08(Arg_0889BF08 *arg0) {
@@ -33,7 +33,7 @@ void func_0889BF08(Arg_0889BF08 *arg0) {
 
     a = *arg0;
     func_088B3718(buf);
-    func_0889CA88(a.unk8, buf);
+    func_0889CA88((Unk09A0B544 *)a.unk8, buf);
     if (*(u8 *)(D_089CC434 + 0x2930C) == 0) {
         func_08883988(D_08A62D8C, 3, 0x1C, 0, 0, 0, 0, 0, 0);
     }

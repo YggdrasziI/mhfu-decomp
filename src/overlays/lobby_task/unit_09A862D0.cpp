@@ -1,6 +1,7 @@
 /* unit_09A862D0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A862D0_lobby_task.
  */
+#include "unk_net.h"
 #include "unk_main.h"
 #include "unk_objects.h"
 #include "unk_save.h"
@@ -72,7 +73,7 @@ extern V38 *D_089CC434;
 extern Unk08A631A0 *D_08A631A0;
 extern s32 D_08A62D8C;
 extern s32 D_09A0B540;
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 extern Unk09A44C60 *D_09A44C60;
 extern s32 D_09A4F0C4;
 extern s32 D_09CFB798;
@@ -85,7 +86,7 @@ extern u16 func_0884FB6C(Unk089CC438 *);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_08898694(s32, s32, s32);
 extern s32 func_08898898(s32, s32);
-extern void func_0889A008(char *);
+extern void func_0889A008(Unk09A0B544 *);
 extern void func_088BA760(Unk09A44C60 *, s32, s32);
 extern s32 func_088BEEC0(Unk09A44C60 *);
 extern s32 func_088DA1B0(char *);
@@ -130,7 +131,7 @@ void func_09A862D0_lobby_task(Obj *o);
 
 static inline s32 is_online(Unk08A631A0 *g) { return (g->unkF7A57C & 1) != 0; }
 
-static inline s32 busy(char *p) { return *(s32 *)(p + 0x12C0) != 0; }
+static inline s32 busy(Unk09A0B544 *p) { return p->unk12C0 != 0; }
 
 void func_09A862D0_lobby_task(Obj *o) {
     Menu *m = D_09B22D70_lobby_task;
@@ -459,7 +460,7 @@ void func_09A862D0_lobby_task(Obj *o) {
                     o->step = 0xE;
                 } else if (is_online(D_08A631A0) == 1) {
                     o->unk920 = 0;
-                    if (*(u8 *)(D_09A0B544 + 0x12D6) == 1) {
+                    if (D_09A0B544->unk12D6 == 1) {
                         if (o->unk0 == 0) {
                             func_09A8A480_lobby_task(o);
                             func_0889A008(D_09A0B544);

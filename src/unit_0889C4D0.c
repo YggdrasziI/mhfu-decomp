@@ -4,6 +4,8 @@
  */
 
 /* func_0889C4D0: callback registered with func_088B0C3C (id 0x13). */
+#include "unk_net.h"
+
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -13,7 +15,7 @@ typedef unsigned char u8;
 typedef struct {
     s32 unk0;
     s32 unk4;
-    char *unk8;
+    Unk09A0B544 *unk8;
     s32 unkC;
     u16 unk10;
 } Msg;
@@ -21,6 +23,6 @@ typedef struct {
 void func_0889C4D0(Msg *arg0) {
     Msg m = *arg0;
 
-    *(s32 *) (m.unk8 + 0x1AF8) = m.unk10;
-    *(u8 *) (m.unk8 + 0x1AFC) = 1;
+    m.unk8->unk1AF8 = m.unk10;
+    m.unk8->unk1AFC = 1;
 }

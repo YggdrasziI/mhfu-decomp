@@ -1,6 +1,7 @@
 /* unit_09A79338: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A79338_lobby_task.
  */
+#include "unk_net.h"
 
 /* Finds which of the four 6-byte addresses at +0x50 belong to each record of
  * D_09A0B544 + 0xBBC (stride 0xC8), then swaps the four slots into that order.
@@ -36,7 +37,7 @@ typedef struct Obj {
     Slot slot[4];
 } Obj;
 
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 extern char *D_08A62C5C;
 
 extern void func_08867058(char *, s32, s32, s32);
@@ -69,7 +70,7 @@ void func_09A79338_lobby_task(Obj *arg0) {
     u8 *key;
     u8 *mine;
 
-    rec = (Rec *)(D_09A0B544 + 0xBBC);
+    rec = (Rec *)(&D_09A0B544->unkBBC);
     n = rec->count;
     for (i = 0; i < 4; i++) {
         order[i] = -1;

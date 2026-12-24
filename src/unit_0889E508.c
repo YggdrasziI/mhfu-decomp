@@ -1,23 +1,24 @@
 /* unit_0889E508: 0x0889E508-0x0889E670 (ULES01213) */
+#include "unk_net.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
 typedef int s32;
 
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 extern void func_0889E440(char *);
-extern s32 func_0889CE10(char *, char *);
-extern void func_0889D8A8(char *, char *, s32, s32 *);
+extern s32 func_0889CE10(Unk09A0B544 *, char *);
+extern void func_0889D8A8(Unk09A0B544 *, char *, s32, s32 *);
 
 void func_0889E508(char *arg0) {
     switch (*(s32 *)(arg0 + 8)) {
     default:
         return;
     case 0:
-        if ((u8)((*(s32 *)(D_09A0B544 + 0x12C0) & 0x200) != 0) != 0) {
+        if ((u8)((D_09A0B544->unk12C0 & 0x200) != 0) != 0) {
             return;
         }
-        if (*(u8 *)(D_09A0B544 + 0x1AF4) != 0) {
+        if (D_09A0B544->unk1AF4 != 0) {
             *(s32 *)(arg0 + 0x14) = -1;
             *(s32 *)(arg0 + 8) += 1;
         } else {

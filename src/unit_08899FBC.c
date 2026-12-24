@@ -2,13 +2,14 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_net.h"
 
 typedef int s32;
 
-extern void func_08899F30(s32, s32);
+extern void func_08899F30(Unk09A0B544 *, s32);
 extern void func_0889E47C(s32, s32, s32);
 
-void func_08899FBC(s32 arg0, s32 arg1, s32 arg2) {
+void func_08899FBC(Unk09A0B544 *arg0, s32 arg1, s32 arg2) {
     func_08899F30(arg0, arg1);
-    func_0889E47C(arg0 + 0x1B00, arg1, arg2);
+    func_0889E47C((s32)arg0 + 0x1B00, arg1, arg2);
 }

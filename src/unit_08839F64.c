@@ -4,6 +4,7 @@
  * 0xC8-byte entry of D_09A0B544 (+0x57C, count s8 at +0xEE3) whose first six
  * bytes equal those at +0x1172 and, if found, passes it to func_0883A07C.
  */
+#include "unk_net.h"
 #include "unk_ui.h"
 #pragma optimize_for_size off
 
@@ -11,7 +12,7 @@ typedef int s32;
 typedef signed char s8;
 typedef unsigned char u8;
 
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 
 extern void func_0883488C(Unk089CBBEC *, s32);
 extern void func_0883A758(Unk089CBBEC *p, int a, int b, int c, int d);
@@ -30,11 +31,11 @@ static inline s32 cmp6(u8 *a, Unk089CBBEC *obj) {
     return 0;
 }
 
-static inline u8 *find(char *base, Unk089CBBEC *obj) {
+static inline u8 *find(Unk09A0B544 *base, Unk089CBBEC *obj) {
     s32 i;
-    for (i = 0; i < *(s8 *)(base + 0xEE3); i++) {
-        if (cmp6((u8 *)(base + 0x57C + i * 200), obj) == 0) {
-            return (u8 *)(base + i * 200 + 0x57C);
+    for (i = 0; i < base->unkEE3; i++) {
+        if (cmp6((u8 *)((char *)&base->unk57C[i]), obj) == 0) {
+            return (u8 *)((char *)&base->unk57C[i]);
         }
     }
     return 0;

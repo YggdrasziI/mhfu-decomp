@@ -1,5 +1,5 @@
 /* unit_0889C914: 0x0889C914-0x0889CA88 (ULES01213) */
-
+#include "unk_net.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -40,7 +40,7 @@ typedef struct {
     s8 count;
 } Obj;
 
-extern void func_0889C75C(char *);
+extern void func_0889C75C(Unk09A0B544 *);
 
 void func_0889C914(Obj *arg0, Rec *arg1) {
     s32 n;
@@ -86,6 +86,6 @@ void func_0889C914(Obj *arg0, Rec *arg1) {
         d->c6 = x;
         d->c7 = y;
         arg0->count++;
-        func_0889C75C((char *)arg0);
+        func_0889C75C((Unk09A0B544 *)arg0);
     }
 }

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_net.h"
 #include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -55,7 +56,7 @@ typedef struct {
 extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
 extern Unk089CC438 *D_089CC438;
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 extern s32 D_09A4F0C4;
 extern s32 D_09B22D70;
 extern u16 D_09B05C90;
@@ -90,11 +91,12 @@ extern void func_0882F580(Unk089CBBEC *, Layout *, char *, s32, s32, s32);
 extern char *func_088DCEBC(s32, s32);
 extern s32 func_0883B498(Unk089CBBEC *, s32);
 extern void func_0883B53C(Unk089CBBEC *, s16, s16, s32, s32);
-extern u8 *func_0889C518(char *);
+extern u8 *func_0889C518(Unk09A0B544 *);
 extern s32 memcmp(void *, void *, s32);
 
 void func_088378A8(Unk089CBBEC *arg0, u32 arg1) {
     char *p;
+    Unk09A0B544 *q;
     s32 n;
     s32 i;
     s32 c;
@@ -154,7 +156,7 @@ void func_088378A8(Unk089CBBEC *arg0, u32 arg1) {
         lay.h22 = D_0893B26A;
         lay.tx = D_0893B26C;
         lay.ty = D_0893B26E;
-        c = *(s8 *)(D_09A0B544 + 0xEE3);
+        c = D_09A0B544->unkEE3;
         lay.h12 = c;
         lay.h = lay.h - ((4 - c) << 4);
         func_0882F580(arg0, &lay, 0, -1, 0xFF, 0);
@@ -163,9 +165,9 @@ void func_088378A8(Unk089CBBEC *arg0, u32 arg1) {
             func_0883B53C(arg0, (s16)lay.hC, (s16)lay.hE, func_0883B498(arg0, *(u16 *)(p + 0x1E6)), 0);
         }
         n = 1;
-        for (i = 0; i < *(s8 *)(D_09A0B544 + 0xEE3); i++) {
-            p = D_09A0B544;
-            if (memcmp(func_0889C518(p), p + (u8)i * 0xC8 + 0x57C, 6) != 0) {
+        for (i = 0; i < D_09A0B544->unkEE3; i++) {
+            q = D_09A0B544;
+            if (memcmp(func_0889C518((Unk09A0B544 *)q), &q->unk57C[(u8)i], 6) != 0) {
                 func_0883B53C(arg0, (s16)lay.hC, lay.hE + lay.h10 * n, i, 0);
                 n++;
             }

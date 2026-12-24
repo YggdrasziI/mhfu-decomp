@@ -1,4 +1,5 @@
 /* unit_0889C2F0: 0x0889C2F0-0x0889C48C (ULES01213) */
+#include "unk_net.h"
 #include "unk_ui.h"
 #pragma optimize_for_size off
 
@@ -26,24 +27,23 @@ extern void memcpy(void *, void *, s32);
 
 void func_0889C2F0(Msg *arg0) {
     Msg m;
-    char *base;
+    Unk09A0B544 *base;
     u8 buf[0xAC];
     s32 i;
     s32 j;
     s32 r;
     u8 old;
-    s32 off;
     u8 c;
     u8 e;
 
     m.a = arg0->a;
     m.b = arg0->b;
-    base = *(char **) &m.a.z;
+    base = *(Unk09A0B544 **) &m.a.z;
     func_088B0D2C(buf);
-    for (i = 0; i < *(s8 *) (base + 0xEE3); i++) {
+    for (i = 0; i < base->unkEE3; i++) {
         for (j = 0; j < 6; j++) {
             c = buf[j];
-            e = (base + i * 200)[j + 0x57C];
+            e = base->unk57C[i].unk0[j];
             if (e < c) {
                 r = -1;
                 goto done;
@@ -56,17 +56,16 @@ void func_0889C2F0(Msg *arg0) {
         r = 0;
     done:
         if (r == 0) {
-            off = i * 200;
-            old = base[off + 0x63B];
+            old = base->unk57C[i].unk8.unkB7;
             if (old != buf[0xA7]) {
                 if (buf[0xA7] == 5) {
-                    func_0883D184((char *)D_089CBBEC, base + (u8) i * 200 + 0x584, 1);
+                    func_0883D184((char *)D_089CBBEC, base->unk57C[(u8) i].unk8.unk0, 1);
                 }
                 if (old == 5) {
-                    func_0883D184((char *)D_089CBBEC, base + (u8) i * 200 + 0x584, 2);
+                    func_0883D184((char *)D_089CBBEC, base->unk57C[(u8) i].unk8.unk0, 2);
                 }
             }
-            memcpy(base + off + 0x59C, buf + 8, 0xA4);
+            memcpy(base->unk57C[i].unk8.unk18, buf + 8, 0xA4);
             return;
         }
     }

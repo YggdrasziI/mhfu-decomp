@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function.
  */
+#include "unk_net.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -23,7 +24,7 @@ typedef struct Box {
 } Box;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 extern char *D_08A631A8;
 extern char *D_0893AF70;
 extern char D_0893B3D4;
@@ -44,7 +45,7 @@ void func_0883A758(Unk089CBBEC *p, s32 a, s32 b, s32 c, s32 e) {
     func_0882F580(p, &box, 0, (s8)c, 0xFF, 0);
     sel = func_0883B498(p, D_089CC438->unk28);
     b = box.y;
-    for (i = 0; i < *(s8 *)(D_09A0B544 + 0xEE3); i++) {
+    for (i = 0; i < D_09A0B544->unkEE3; i++) {
         if (sel != i) {
             func_0883B53C(p, box.x, b, i, e);
             b = (s16)(b + box.h);

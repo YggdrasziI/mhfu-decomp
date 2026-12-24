@@ -7,6 +7,7 @@
  *
  * C++: bool test.
  */
+#include "unk_net.h"
 #include "unk_main.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -19,7 +20,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 
 extern s32 func_08855410(Unk089CC438 *);
 extern int func_08856D60(char *o, u8 v);
@@ -30,7 +31,7 @@ u32 func_0887E9AC(s32 arg0, u32 arg1, s32 arg2) {
         arg1 /= 10;
         if (func_08855410(D_089CC438) != 0) {
             if ((bool) (D_08A631A0->unkF7A57C & 1) != 0) {
-                if (*(u8 *)(D_09A0B544 + 0xBBD) == 2) {
+                if (D_09A0B544->unkBBC.unk1 == 2) {
                     arg1 >>= 1;
                 }
             }

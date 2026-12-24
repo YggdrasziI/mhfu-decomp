@@ -12,6 +12,8 @@
  * is loaded again at the top of each pass (no form without volatile gave it).
  */
 
+#include "unk_net.h"
+
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -21,23 +23,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct {
-    /* 0x00 */ u8 id[6];
-    u8 pad6[2];
-    /* 0x08 */ u8 name[0x12];
-    u8 pad1A[0xBF - 0x1A];
-    /* 0xBF */ u8 kind;
-    u8 padC0[8];
-} Entry;
-
-typedef struct {
-    char pad0[0x57C];
-    /* 0x57C */ Entry entries[4];
-    char pad89C[0xEE3 - 0x89C];
-    /* 0xEE3 */ s8 count;
-} Game;
-
-extern Game *volatile D_09A0B544;
+extern Unk09A0B544 *volatile D_09A0B544;
 extern void *func_0889C518(void *);
 extern int memcmp(void *, void *, int);
 extern void memcpy(void *, void *, s32);
@@ -45,24 +31,24 @@ extern void memcpy(void *, void *, s32);
 void func_088FC62C(s32 arg0, char *arg1)
 {
     s32 i;
-    Entry *entry;
-    Game *g;
+    Unk09A0B544_57C *entry;
+    Unk09A0B544 *g;
 
     *(s16 *)(arg1 + 0x0) = 0;
     *(s16 *)(arg1 + 0x1C) = 0;
     *(s16 *)(arg1 + 0x38) = 0;
-    for (i = 0; i < D_09A0B544->count; i++) {
+    for (i = 0; i < D_09A0B544->unkEE3; i++) {
         g = D_09A0B544;
-        entry = &g->entries[(u8)i];
+        entry = &g->unk57C[(u8)i];
         if (memcmp(func_0889C518(g), entry, 6) != 0) {
-            if (entry->kind == 5) {
+            if (entry->unk8.unkB7 == 5) {
                 *(s16 *)(arg1 + 0x0) = 3;
             } else {
                 *(s16 *)(arg1 + 0x0) = 1;
             }
             *(s16 *)(arg1 + 0x2) = 0;
-            memcpy(arg1 + 0x4, entry->name, 0x12);
-            memcpy(arg1 + 0x16, entry->id, 6);
+            memcpy(arg1 + 0x4, entry->unk8.unk0, 0x12);
+            memcpy(arg1 + 0x16, entry->unk0, 6);
             arg1 += 0x1C;
         }
     }

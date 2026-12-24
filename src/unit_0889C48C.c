@@ -7,6 +7,8 @@
  * and sets bit 0x8000 of the word at 0x12C4 of the object held in the
  * record's third word (same record as func_0889A138). */
 
+#include "unk_net.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
@@ -24,10 +26,10 @@ typedef struct {
 
 void func_0889C48C(Arg *arg) {
     Arg copy;
-    char *p;
+    Unk09A0B544 *p;
 
     copy.a = arg->a;
     copy.b = arg->b;
-    p = *(char **)&copy.a.c;
-    *(u32 *)(p + 0x12C4) |= 0x8000;
+    p = *(Unk09A0B544 **)&copy.a.c;
+    p->unk12C4 |= 0x8000;
 }

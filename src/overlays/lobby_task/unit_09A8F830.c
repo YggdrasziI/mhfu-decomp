@@ -1,6 +1,7 @@
 /* unit_09A8F830: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A8F830_lobby_task.
  */
+#include "unk_net.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -58,9 +59,9 @@ typedef struct Menu {
 extern Unk089CC438 *D_089CC438;
 extern char *D_09B22D70_lobby_task;
 extern char *D_09CFBC28;
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 
-extern char *func_0889CE10(char *, char *);
+extern char *func_0889CE10(Unk09A0B544 *, char *);
 extern void memcpy(void *, void *, s32);
 
 void func_09A8F830_lobby_task(Menu *o) {

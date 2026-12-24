@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A7A578_lobby_task.
  */
+#include "unk_net.h"
 #include "unk_main.h"
 #include "unk_camera.h"
 #include "unk_quest.h"
@@ -33,7 +34,7 @@ extern Unk08A62C7C *D_08A62C7C;
 extern s32 D_08A62D8C;
 extern Unk08A631A0 *D_08A631A0;
 extern s32 D_09A0B540;
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 extern s32 D_09A4F0C4;
 extern char *D_09A5242C;
 extern char *D_09CFBBC8;
@@ -56,7 +57,7 @@ extern void func_08870D30(Unk08A62C7C *);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_088855C4(s32, s32, s32, s32);
 extern void func_08898748(s32, s32);
-extern void func_0889A008(char *);
+extern void func_0889A008(Unk09A0B544 *);
 extern char *func_088DCEBC(s32, s32);
 extern s32 func_088F0020(char *);
 extern void func_09C1F860(char *);
@@ -166,7 +167,7 @@ extern "C" void func_09A7A578_lobby_task(char *p) {
         func_08883988(D_08A62D8C, 3, 0x1D, 0, 0, 0, 0, 0, 0);
         break;
     case 0x12:
-        if ((*(s32 *)(D_09A0B544 + 0x12C0) != 0) == 0 && D_089CC434->vfunc_38() == 0) {
+        if ((D_09A0B544->unk12C0 != 0) == 0 && D_089CC434->vfunc_38() == 0) {
             func_09C2B9A8(D_09CFBC28, 1);
             STATE(p) = 0x13;
         }
@@ -176,7 +177,7 @@ extern "C" void func_09A7A578_lobby_task(char *p) {
             func_09C2B998(D_09CFBC28);
             func_08898748(D_09A0B540, 0x19);
             func_08870D30(D_08A62C7C);
-            memset(D_09A0B544 + 0x12C8, 0, 8);
+            memset(D_09A0B544->unk12C8, 0, 8);
             if (func_08813498(D_089CBBE4) == 1) {
                 func_08813388(D_089CBBE4, 0);
             }
@@ -187,7 +188,7 @@ extern "C" void func_09A7A578_lobby_task(char *p) {
             *(u8 *)D_09A5242C = 0;
             func_08828884(D_089CBBEC);
             func_09AE8C40_lobby_task(D_09B22D70_lobby_task + 0x2890 + 0x7FF8);
-            *(s32 *)(D_09A0B544 + 0x12C4) &= ~1;
+            D_09A0B544->unk12C4 &= ~1;
         }
         break;
     case 0xC:
@@ -236,7 +237,7 @@ extern "C" void func_09A7A578_lobby_task(char *p) {
         func_09A8E188_lobby_task(p + 0x2788 + 0x7FF8);
         break;
     case 0x1B:
-        a = *(s8 *)(D_09A0B544 + 0x146C) + 1;
+        a = D_09A0B544->unk146C + 1;
         b = func_09A7C408_lobby_task(p);
         if (*(s8 *)D_09B23820_lobby_task + 1 > 1 && a >= b) {
             func_09C2B998(D_09CFBC28);
@@ -259,7 +260,7 @@ extern "C" void func_09A7A578_lobby_task(char *p) {
         }
         break;
     case 0x1C:
-        a = *(s8 *)(D_09A0B544 + 0x146C) + 1;
+        a = D_09A0B544->unk146C + 1;
         b = func_09A7C408_lobby_task(p);
         if (*(s8 *)D_09B23820_lobby_task + 1 > 1 && a < b) {
             func_09C2B998(D_09CFBC28);
@@ -297,8 +298,8 @@ extern "C" void func_09A7A578_lobby_task(char *p) {
         }
         break;
     case 8:
-        if (*(u8 *)(D_09A0B544 + 0x12D6) == 0 && *(u8 *)(D_09A0B544 + 0x12D5) == 4) {
-            s32 *f = (s32 *)(D_09A0B544 + 0x12C4);
+        if (D_09A0B544->unk12D6 == 0 && D_09A0B544->unk12D5 == 4) {
+            s32 *f = (s32 *)&D_09A0B544->unk12C4;
 
             if (flag(f, 1)) {
                 *f &= ~1;
@@ -328,7 +329,7 @@ extern "C" void func_09A7A578_lobby_task(char *p) {
             break;
         }
         {
-            s32 *f = (s32 *)(D_09A0B544 + 0x12C4);
+            s32 *f = (s32 *)&D_09A0B544->unk12C4;
 
             if (flag(f, 1)) {
                 *f &= ~1;

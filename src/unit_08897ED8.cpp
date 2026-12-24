@@ -4,6 +4,7 @@
  *
  * C++: the code only matches when compiled as C++.
  */
+#include "unk_net.h"
 #include "unk_main.h"
 #include "unk_camera.h"
 #include "unk_quest.h"
@@ -33,7 +34,7 @@ extern s32 D_08A62CB4;
 extern Unk08A631A0 *D_08A631A0;
 extern s32 D_08A631A8;
 extern s32 D_08A8B1E8;
-extern s32 D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 extern s32 D_09A1DAEC;
 extern s32 D_09A1FDDC;
 extern Unk09A44C60 *D_09A44C60;

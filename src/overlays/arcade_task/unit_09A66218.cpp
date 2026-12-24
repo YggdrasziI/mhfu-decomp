@@ -1,6 +1,7 @@
 /* unit_09A66218: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A66218_arcade_task.
  */
+#include "unk_net.h"
 #include "unk_game.h"
 
 /* Menu state (step at +0x8C, next step at +0x8D); the next
@@ -26,7 +27,7 @@ extern char *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62D8C;
 extern s32 D_08A62C6C;
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 extern char *D_09CFBC28;
 extern u16 D_089B7EE8;
 extern u16 D_089B7EE4;
@@ -37,7 +38,7 @@ extern u16 D_089B7F46;
 extern void func_0884D790(char *, s16, s32);
 extern void func_08850FB8(Unk089CC438 *);
 extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, u8);
-extern void func_0889A008(char *);
+extern void func_0889A008(Unk09A0B544 *);
 extern void func_09C2B278(char *);
 extern void func_09C2B730(char *, u8, char *, u8);
 extern void func_09C2B998(char *);
@@ -51,10 +52,10 @@ extern char *func_09A6E348_arcade_task(char *, u16);
 extern int strcpy(char *, char *);
 extern void func_08882B68(char *, s32);
 extern s32 func_088855C4(char *, s32, s32, s32);
-extern void func_0889A044(char *);
-extern void func_0889A064(char *);
-extern void func_0889A080(char *);
-extern char *func_0889CE10(char *, char *);
+extern void func_0889A044(Unk09A0B544 *);
+extern void func_0889A064(Unk09A0B544 *);
+extern void func_0889A080(Unk09A0B544 *);
+extern char *func_0889CE10(Unk09A0B544 *, char *);
 extern void func_09C2B9A0(char *, u8);
 extern void func_09A6A880_arcade_task(char *, s32);
 extern void func_09A6AF68_arcade_task(char *);
@@ -67,8 +68,8 @@ extern void memset(void *, s32, s32);
 
 #define STEP(p) (*(s8 *)((p) + 0x8C))
 #define NEXT(p) (*(s8 *)((p) + 0x8D))
-#define NET_BUSY (*(s32 *)(D_09A0B544 + 0x12C0))
-#define NET_FLAGS (*(s32 *)(D_09A0B544 + 0x12C4))
+#define NET_BUSY (D_09A0B544->unk12C0)
+#define NET_FLAGS (D_09A0B544->unk12C4)
 #define SE(n) func_08883988(D_08A62D8C, 0, n, 0, 0, 0, 0, 0, 0)
 #define SE3(n) func_08883988(D_08A62D8C, 3, n, 0, 0, 0, 0, 0, 0)
 #define YES(p) (*(u8 *)((p) + 0x9D))
@@ -91,7 +92,7 @@ extern "C" void func_09A66218_arcade_task(char *arg0) {
     }
     STEP(arg0) = NEXT(arg0);
     func_08850FB8(D_089CC438);
-    if ((s32)((NET_FLAGS & 0x400) != 0) != 0 && *(u8 *)(D_09A0B544 + 0x12D5) != 5) {
+    if ((s32)((NET_FLAGS & 0x400) != 0) != 0 && D_09A0B544->unk12D5 != 5) {
         NET_FLAGS &= ~0x400;
         STEP(arg0) = 6;
     }
@@ -103,11 +104,11 @@ extern "C" void func_09A66218_arcade_task(char *arg0) {
             if (D_08A62C6C & 8) {
                 r = func_0889CE10(D_09A0B544, arg0 + 0xA5);
                 if (r == 0) {
-                    *(u8 *)(D_09A0B544 + 0x1AFC) = 1;
+                    D_09A0B544->unk1AFC = 1;
                     break;
                 }
-                *(s8 *)(arg0 + 0x1A2) = *(s8 *)(D_09A0B544 + 0x146C);
-                if (*(u8 *)(r + 0x56) == *(s8 *)(D_09A0B544 + 0x146C)) {
+                *(s8 *)(arg0 + 0x1A2) = D_09A0B544->unk146C;
+                if (*(u8 *)(r + 0x56) == D_09A0B544->unk146C) {
                     func_09C2B730(D_09CFBC28, 3, func_09A6E348_arcade_task(arg0, D_089B7EE4), 0x12);
                     func_09C2B9A0(D_09CFBC28, 0);
                     YES(arg0) = 1;
@@ -138,7 +139,7 @@ extern "C" void func_09A66218_arcade_task(char *arg0) {
         break;
     case 2:
         if ((s32)(NET_BUSY != 0) == 0) {
-            if ((s32)((*(u8 *)(D_09A0B544 + 0x1AF4) != 0) ^ 1) == 0) {
+            if ((s32)((D_09A0B544->unk1AF4 != 0) ^ 1) == 0) {
                 PMF pm = &C::func_09A65150_arcade_task;
 
                 if (pm) {
@@ -153,12 +154,12 @@ extern "C" void func_09A66218_arcade_task(char *arg0) {
     case 9:
         r = func_0889CE10(D_09A0B544, arg0 + 0xA5);
         if (r == 0) {
-            *(u8 *)(D_09A0B544 + 0x1AFC) = 1;
+            D_09A0B544->unk1AFC = 1;
             break;
         }
         if (*(u8 *)(r + 0x55) > 1) {
             s8 need = *(s8 *)(r + 0x56);
-            s8 have = *(s8 *)(D_09A0B544 + 0x146C);
+            s8 have = D_09A0B544->unk146C;
 
             if (*(u8 *)(arg0 + 0x214) == 0) {
                 if (have >= need) {
@@ -230,7 +231,7 @@ extern "C" void func_09A66218_arcade_task(char *arg0) {
         func_09C2B730(D_09CFBC28, 2, func_09A6E348_arcade_task(arg0, D_089B7EE8), 0x12);
         func_09C2B9A8(D_09CFBC28, 0);
         NEXT(arg0) = 7;
-        memset(D_09A0B544 + 0x12C8, 0, 8);
+        memset(D_09A0B544->unk12C8, 0, 8);
         SE3(0x1D);
     case 7:
         if ((s32)(NET_BUSY != 0) == 0) {

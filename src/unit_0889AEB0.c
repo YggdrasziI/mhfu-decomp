@@ -3,6 +3,8 @@
  * Bounds (hypothesis): 1 function between neighbouring units.
  */
 
+#include "unk_net.h"
+
 typedef unsigned int u32;
 typedef float f32;
 
@@ -19,10 +21,10 @@ typedef struct {
 
 void func_0889AEB0(Arg *arg) {
     Arg copy;
-    char *p;
+    Unk09A0B544 *p;
 
     copy.a = arg->a;
     copy.b = arg->b;
-    p = *(char **)&copy.a.c;
-    *(u32 *)(p + 0x12C4) |= 1;
+    p = *(Unk09A0B544 **)&copy.a.c;
+    p->unk12C4 |= 1;
 }

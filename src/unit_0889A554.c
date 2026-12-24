@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function copying a 0x14-byte record to the stack.
  */
+#include "unk_net.h"
 
 typedef int s32;
 typedef unsigned short u16;
@@ -23,24 +24,24 @@ typedef struct {
 
 extern void memset(void *, s32, s32);
 extern s32 func_088B3684(void *, void *);
-extern void func_0889C788(char *);
+extern void func_0889C788(Unk09A0B544 *);
 
 void func_0889A554(Rec *arg0) {
     Rec r;
-    char *obj;
+    Unk09A0B544 *obj;
 
     r.a = arg0->a;
     r.b = arg0->b;
-    obj = *(char **)((char *)&r + 0x8);
-    *(s32 *)(obj + 0x12C0) &= ~0x40;
-    *(u8 *)(obj + 0x1AF4) = *(s8 *)((char *)&r + 0xC) == 0;
-    *(s32 *)(obj + 0x1AF8) = *(u16 *)((char *)&r + 0x10);
-    *(u8 *)(obj + 0x12D8) = 0;
-    memset(obj + 0x12DC, 0, 0x190);
-    if (*(u8 *)(obj + 0x1AF4) != 0) {
-        func_088B3684(obj + 0x12D8, obj + 0x12DC);
-        func_0889C788(obj);
-    } else if (*(s32 *)(obj + 0x1AF8) == 0x8003) {
-        *(u8 *)(obj + 0x1AFC) = 1;
+    obj = *(Unk09A0B544 **)((char *)&r + 0x8);
+    obj->unk12C0 &= ~0x40;
+    obj->unk1AF4 = *(s8 *)((char *)&r + 0xC) == 0;
+    obj->unk1AF8 = *(u16 *)((char *)&r + 0x10);
+    obj->unk12D8 = 0;
+    memset(obj->unk12DC, 0, 0x190);
+    if (obj->unk1AF4 != 0) {
+        func_088B3684((char *)&obj->unk12D8, obj->unk12DC);
+        func_0889C788((Unk09A0B544 *)obj);
+    } else if (obj->unk1AF8 == 0x8003) {
+        obj->unk1AFC = 1;
     }
 }

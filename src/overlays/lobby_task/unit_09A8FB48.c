@@ -1,30 +1,31 @@
 /* unit_09A8FB48: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A8FB48_lobby_task.
  */
+#include "unk_net.h"
 
 typedef int s32;
 typedef signed char s8;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 extern char *D_09B22D70_lobby_task;
 extern char *D_09CFBC28;
 extern u16 D_09B052DE_lobby_task;
 extern u16 D_09B052E0_lobby_task;
 extern u16 D_09B052E2_lobby_task;
 extern u16 D_09B052E4_lobby_task;
-extern s32 func_08899D00(char *, char *, char *);
+extern s32 func_08899D00(Unk09A0B544 *, char *, char *);
 extern char *func_09A7B790_lobby_task(char *, u16);
 extern char *func_09A8F678_lobby_task(char *);
 extern void func_09C2B730(char *, u8, char *, u8);
 
-static inline u8 net_busy(char *p) {
-    return *(s32 *)(p + 0x12C0) != 0;
+static inline u8 net_busy(Unk09A0B544 *p) {
+    return p->unk12C0 != 0;
 }
 
-static inline s32 net_ok(char *p) {
-    return *(u8 *)(p + 0x1AF4) != 0;
+static inline s32 net_ok(Unk09A0B544 *p) {
+    return p->unk1AF4 != 0;
 }
 
 /* Step at +0x1; returns 2 while busy, 1 after showing a message, 0 when done. */
@@ -47,13 +48,13 @@ s32 func_09A8FB48_lobby_task(char *arg0) {
         return 1;
     }
     case 1: {
-        char *net = D_09A0B544;
+        Unk09A0B544 *net = D_09A0B544;
         s32 err;
 
         if (net_busy(net)) {
             break;
         }
-        err = *(s32 *)(net + 0x1AF8);
+        err = net->unk1AF8;
         if ((net_ok(net) ^ 1) != 0) {
             switch (err) {
             case 0x8011:

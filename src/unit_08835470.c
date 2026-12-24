@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_net.h"
 #include "unk_main.h"
 #include "unk_camera.h"
 #include "unk_ui.h"
@@ -26,7 +27,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
 extern s32 D_09A4F0C4;
-extern u8 *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_089CBBE8;
 extern Unk089CBBEC *D_089CBBEC;
@@ -57,7 +58,7 @@ extern void func_088912BC(char *, s16, s16, char *);
 extern s32 func_09A7BFA8(s32);
 extern char *func_088298E4(Unk089CBBEC *);
 extern s8 func_09A884C8(s32, char *);
-extern u8 func_0889E1BC(u8 *, s32);
+extern u8 func_0889E1BC(Unk09A0B544 *, s32);
 extern void func_0882B624(Unk089CBBEC *, s32, s32, u8, u8, u8, s32, s32);
 
 static inline void mtx_identity(float *m) {
@@ -125,7 +126,7 @@ void func_08835470(Unk089CBBEC *arg0, s32 arg1) {
             name = (char *)&D_089CC438->unk4A0;
         } else {
             if (func_0883B498(arg0, e->unk1E6) == -1) continue;
-            rec = D_09A0B544 + (u8)func_0883B498(arg0, e->unk1E6) * 200;
+            rec = (u8 *)D_09A0B544 + (u8)func_0883B498(arg0, e->unk1E6) * 200;
             name = (char *)(s32)(rec + 0x57C) + 8;
             kind = rec[0x604];
         }
@@ -175,10 +176,10 @@ void func_08835470(Unk089CBBEC *arg0, s32 arg1) {
                 put_icon(p, &D_0893AF74[func_09A884C8(D_09B23820, func_088298E4(arg0))], out, h, 0x8C);
             }
         } else {
-            k = D_09A0B544[(u8)func_0883B498(arg0, e->unk1E6) * 200 + 0x63B];
+            k = ((u8 *)D_09A0B544)[(u8)func_0883B498(arg0, e->unk1E6) * 200 + 0x63B];
             if (k == 3) {
                 c = &D_0893AF74[func_0889E1BC(D_09A0B544, func_0883B498(arg0, e->unk1E6))];
-                if ((s32)(D_09A0B544[(u8)func_0883B498(arg0, e->unk1E6) * 200 + 0x63A] != 0) == 1) {
+                if ((s32)(((u8 *)D_09A0B544)[(u8)func_0883B498(arg0, e->unk1E6) * 200 + 0x63A] != 0) == 1) {
                     p = &D_08939838;
                     put_icon(p, c, out, h, 0x8C);
                 } else {
@@ -187,7 +188,7 @@ void func_08835470(Unk089CBBEC *arg0, s32 arg1) {
                 }
             } else if (k == 4) {
                 c = &D_0893AF74[func_0889E1BC(D_09A0B544, func_0883B498(arg0, e->unk1E6))];
-                if ((s32)(D_09A0B544[(u8)func_0883B498(arg0, e->unk1E6) * 200 + 0x63A] != 0) == 1) {
+                if ((s32)(((u8 *)D_09A0B544)[(u8)func_0883B498(arg0, e->unk1E6) * 200 + 0x63A] != 0) == 1) {
                     p = &D_08939838;
                     put_icon(p, c, out, h, 0x8C);
                 } else if (D_08A631A0->unkF7A554 & 0x10) {

@@ -1,6 +1,7 @@
 /* unit_09A61820: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A61820_arcade_task.
  */
+#include "unk_net.h"
 #include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -51,7 +52,7 @@ extern char *D_08A631A8;
 extern char D_08A5C440[];
 extern s16 D_08939904[];
 extern s32 D_09A0B540;
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 extern char *D_09A4F0C4;
 extern char *D_09CFBC28;
 extern u16 D_089B7E94[];
@@ -82,11 +83,11 @@ extern void func_08891474(char *, s16, s16, char *, ...);
 extern s32 func_08898694(s32, s32, s32);
 extern void func_08898748(s32, s32);
 extern s32 func_08898898(s32, s32);
-extern void func_08899BCC(char *);
-extern s32 func_08899D00(char *, char *, char *);
-extern void func_08899F30(char *, char *);
-extern void func_08899FBC(char *, char *, s32);
-extern char *func_0889CE10(char *, char *);
+extern void func_08899BCC(Unk09A0B544 *);
+extern s32 func_08899D00(Unk09A0B544 *, char *, char *);
+extern void func_08899F30(Unk09A0B544 *, char *);
+extern void func_08899FBC(Unk09A0B544 *, char *, s32);
+extern char *func_0889CE10(Unk09A0B544 *, char *);
 extern void func_09C2B278(char *);
 extern void func_09C2B730(char *, u8, char *, u8);
 extern void func_09C2B998(char *);
@@ -118,15 +119,15 @@ extern char *func_09A6E348_arcade_task(char *, u16);
     func_09C2B730(D_09CFBC28, flags, func_09A6E348_arcade_task(arg0, id), 0x12)
 
 static inline bool net_busy(void) {
-    return S32(D_09A0B544, 0x12C0) != 0;
+    return D_09A0B544->unk12C0 != 0;
 }
 
 static inline bool net_ok(void) {
-    return U8(D_09A0B544, 0x1AF4) != 0;
+    return D_09A0B544->unk1AF4 != 0;
 }
 
 static inline bool net_flag200(void) {
-    return (S32(D_09A0B544, 0x12C4) & 0x200) != 0;
+    return (D_09A0B544->unk12C4 & 0x200) != 0;
 }
 
 static inline bool fade_busy(void) {
@@ -231,7 +232,7 @@ extern "C" void func_09A61820_arcade_task(char *arg0) {
     case 3: {
         s32 pad;
 
-        memset(D_09A0B544 + 0x12C8, 0, 8);
+        memset(D_09A0B544->unk12C8, 0, 8);
         pad = D_08A62C6C;
         if (pad & 0x10) {
             if (--S8(arg0, 0xA3) < 0) {
@@ -250,7 +251,7 @@ extern "C" void func_09A61820_arcade_task(char *arg0) {
         } else if (pad & 0x4000) {
             Mac8 m;
 
-            m = ((Peer *)(D_09A0B544 + 0x12DC))[S8(arg0, 0xA3)].id;
+            m = ((Peer *)(&D_09A0B544->unk12DC))[S8(arg0, 0xA3)].id;
             *(Mac *)(arg0 + 0xA5) = *(Mac *)&m;
             *(Pair *)(arg0 + 0xAB) = *(Pair *)&m.b[6];
             if (mac_set((s8 *)(arg0 + 0xA5))) {
@@ -292,7 +293,7 @@ extern "C" void func_09A61820_arcade_task(char *arg0) {
                 }
             }
         } else {
-            switch (S32(D_09A0B544, 0x1B20)) {
+            switch (D_09A0B544->unk1B00.unk20) {
             case 0:
                 memcpy(D_08A5C440, (void *)func_08898898(D_09A0B540, 0x11), 0x6800);
                 S8(arg0, 0x8D) = 7;
@@ -340,7 +341,7 @@ extern "C" void func_09A61820_arcade_task(char *arg0) {
 
         if (e == 0) {
             MESSAGE(2, D_089B7F28);
-            S32(D_09A0B544, 0x12C4) &= ~0x200;
+            D_09A0B544->unk12C4 &= ~0x200;
             S32(arg0, 0xE4) = 0x8014;
             S8(arg0, 0x8D) = 0xC;
         } else {
@@ -431,7 +432,7 @@ extern "C" void func_09A61820_arcade_task(char *arg0) {
             bool bad;
 
             func_09C2B998(D_09CFBC28);
-            err = S32(D_09A0B544, 0x1AF8);
+            err = D_09A0B544->unk1AF8;
             bad = !net_ok();
             if (bad) {
                 func_09C2B998(D_09CFBC28);
@@ -471,7 +472,7 @@ extern "C" void func_09A61820_arcade_task(char *arg0) {
 
         if (net_flag200() != 0 && e == 0) {
             S32(arg0, 0xE4) = 0x8014;
-            S32(D_09A0B544, 0x12C4) &= ~0x200;
+            D_09A0B544->unk12C4 &= ~0x200;
             func_09C2B998(D_09CFBC28);
             MESSAGE(2, D_089B7F28);
         }
@@ -488,7 +489,7 @@ extern "C" void func_09A61820_arcade_task(char *arg0) {
 
         if (net_flag200() != 0 && e == 0) {
             S32(arg0, 0xE4) = 0x8014;
-            S32(D_09A0B544, 0x12C4) &= ~0x200;
+            D_09A0B544->unk12C4 &= ~0x200;
             func_09C2B998(D_09CFBC28);
             MESSAGE(2, D_089B7F28);
         }

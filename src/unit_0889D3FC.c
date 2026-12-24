@@ -1,5 +1,5 @@
 /* unit_0889D3FC: 0x0889D3FC-0x0889D504 (ULES01213) */
-
+#include "unk_net.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -8,17 +8,7 @@ typedef signed char s8;
 typedef short s16;
 typedef int s32;
 
-typedef struct {
-    u8 id[0x20];
-    char data[0xA8];
-} Entry;
-
-typedef struct {
-    char pad0[0x57C];
-    Entry entries[4];
-} Sys;
-
-extern u8 *func_0889C518(char *);
+extern u8 *func_0889C518(Unk09A0B544 *);
 extern void memcpy(void *, void *, s32);
 
 static inline s32 cmp6(u8 *a, u8 *b) {
@@ -30,18 +20,18 @@ static inline s32 cmp6(u8 *a, u8 *b) {
     return 0;
 }
 
-static inline Entry *find(char *s, u8 *id) {
+static inline Unk09A0B544_57C *find(Unk09A0B544 *s, u8 *id) {
     s32 i;
-    for (i = 0; i < *(s8 *)(s + 0xEE3); i++) {
-        if (cmp6(((Sys *)s)->entries[i].id, id) == 0) {
-            return &((Sys *)s)->entries[i];
+    for (i = 0; i < s->unkEE3; i++) {
+        if (cmp6(s->unk57C[i].unk0, id) == 0) {
+            return &s->unk57C[i];
         }
     }
     return 0;
 }
 
-void func_0889D3FC(char *arg0, void *arg1, u16 arg2, s16 arg3) {
-    Entry *e;
+void func_0889D3FC(Unk09A0B544 *arg0, void *arg1, u16 arg2, s16 arg3) {
+    Unk09A0B544_57C *e;
     char *p;
 
     e = find(arg0, func_0889C518(arg0));

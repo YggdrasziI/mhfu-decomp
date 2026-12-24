@@ -5,6 +5,7 @@
  * .rodata: the jump tables of the two switches (jtbl_08931018, 36 entries;
  * jtbl_089310A8, 6 entries).
  */
+#include "unk_net.h"
 #include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -20,7 +21,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern s32 D_09A4F0C4;
 extern char *D_08A631A8;
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 extern s32 D_09B22D70;
 extern s32 D_09CFB798;
 extern s32 D_09CFB898;
@@ -257,7 +258,7 @@ void func_08835F7C(Unk089CBBEC *arg0, u32 arg1) {
                     return;
                 }
             }
-            if (FLAG() == 1 && *(u8 *)(D_09A0B544 + 0x12D6) == 0) {
+            if (FLAG() == 1 && D_09A0B544->unk12D6 == 0) {
                 MSG(D_09B05246);
             } else {
                 MSG(D_09B0523C);

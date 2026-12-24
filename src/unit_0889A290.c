@@ -4,6 +4,7 @@
  * float registers): +0x8 is the object, +0xC a byte flag, +0x10 a 16-bit
  * value.
  */
+#include "unk_net.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -24,24 +25,24 @@ typedef struct {
     F2 p1;
 } Result;
 
-extern void func_0889CF34(char *arg0, u8 arg1);
-extern void func_0889D6EC(char *arg0);
+extern void func_0889CF34(Unk09A0B544 *arg0, u8 arg1);
+extern void func_0889D6EC(Unk09A0B544 *arg0);
 
 void func_0889A290(Result *arg0) {
     Result res;
-    char *obj;
+    Unk09A0B544 *obj;
 
     res.p0 = arg0->p0;
     res.p1 = arg0->p1;
-    obj = *(char **) &res.p0.c;
+    obj = *(Unk09A0B544 **) &res.p0.c;
 
-    *(s32 *) (obj + 0x12C0) &= ~8;
-    *(u8 *) (obj + 0x1AF4) = *(s8 *) &res.p1.a == 0;
-    *(s32 *) (obj + 0x1AF8) = *(u16 *) &res.p1.b;
-    if (*(u8 *) (obj + 0x1AF4) != 0) {
-        func_0889CF34(obj, 2);
-        func_0889D6EC(obj);
+    obj->unk12C0 &= ~8;
+    obj->unk1AF4 = *(s8 *) &res.p1.a == 0;
+    obj->unk1AF8 = *(u16 *) &res.p1.b;
+    if (obj->unk1AF4 != 0) {
+        func_0889CF34((Unk09A0B544 *)obj, 2);
+        func_0889D6EC((Unk09A0B544 *)obj);
     } else {
-        *(u8 *) (obj + 0x1AFC) = 1;
+        obj->unk1AFC = 1;
     }
 }

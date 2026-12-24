@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_net.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -21,25 +22,25 @@ extern u8 *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
 extern s32 func_088B3744(u8 *);
-extern void func_0889CD24(char *, u8 *);
+extern void func_0889CD24(Unk09A0B544 *, u8 *);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void memset(void *, s32, s32);
 void func_0889BFA0(Arg *arg0);
 }
 
 void func_0889BFA0(Arg *arg0) {
-    char *p;
+    Unk09A0B544 *p;
     s32 i;
     s32 r;
 
     Arg copy = *arg0;
     u8 buf[8];
-    p = *(char **)&copy.unk8;
+    p = *(Unk09A0B544 **)&copy.unk8;
     func_088B3744(buf);
-    func_0889CD24(p, buf);
+    func_0889CD24((Unk09A0B544 *)p, buf);
     for (i = 0; i < 6; i++) {
         u8 a = buf[i];
-        u8 b = p[0x12C8 + i];
+        u8 b = p->unk12C8[i];
         if (b < a) {
             r = -1;
             goto done;
@@ -54,11 +55,11 @@ done:
     if (r != 0) {
         return;
     }
-    *(s32 *)(p + 0x12C4) |= 0x200;
+    p->unk12C4 |= 0x200;
     if (D_089CC434[0x30000 - 0x6CF4] == 0) {
         func_08883988(D_08A62D8C, 3, 0x1D, 0, 0, 0, 0, 0, 0);
         if ((bool) (D_089CC438->unk6AF14 & 8) != 0) {
-            memset(p + 0x12C8, 0, 8);
+            memset(p->unk12C8, 0, 8);
         }
     }
 }

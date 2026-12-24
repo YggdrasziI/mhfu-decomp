@@ -1,6 +1,7 @@
 /* unit_09A69D38: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A69D38_arcade_task.
  */
+#include "unk_net.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -37,26 +38,7 @@ extern char *func_09A6DF80_arcade_task(char *, u16);
 extern char *func_09A6DFE0_arcade_task(char *, u16, s32);
 extern char *func_09A6E348_arcade_task(char *, u16);
 
-typedef struct {
-    /* 0x00 */ u8 id[6];
-    u8 pad6[2];
-    /* 0x08 */ char name[0x18];
-    /* 0x20 */ u8 equip[0x9F];
-    /* 0xBF */ u8 kind;
-    u8 padC0[8];
-} Entry; /* 0xC8 */
-
-typedef struct {
-    u8 pad0[0x25C];
-    /* 0x25C */ Entry rooms[4];
-    /* 0x57C */ Entry entries[4];
-    u8 pad89C[0xEE1 - 0x89C];
-    /* 0xEE1 */ s8 room_count;
-    u8 padEE2;
-    /* 0xEE3 */ s8 count;
-} Game;
-
-extern Game *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 
 typedef struct { u8 pad[0xA5]; u8 id[6]; } Scr;
 static inline s32 id_cmp(char *a, u8 *b) {
@@ -73,19 +55,19 @@ static inline s32 id_cmp(char *a, u8 *b) {
     return 0;
 }
 
-static inline Entry *find_entry(Game *g, char *a) {
+static inline Unk09A0B544_57C *find_entry(Unk09A0B544 *g, char *a) {
     s32 i;
 
-    for (i = 0; i < g->count; i++) {
-        if (id_cmp(a, g->entries[i].id) == 0) {
-            return &g->entries[i];
+    for (i = 0; i < g->unkEE3; i++) {
+        if (id_cmp(a, g->unk57C[i].unk0) == 0) {
+            return &g->unk57C[i];
         }
     }
     return 0;
 }
 
 void func_09A69D38_arcade_task(char *self) {
-    Entry *e;
+    Unk09A0B544_57C *e;
     char *rec;
     char *m;
     s32 i;
@@ -97,7 +79,7 @@ void func_09A69D38_arcade_task(char *self) {
     e = find_entry(D_09A0B544, self);
     if (e != 0) {
         func_0887D02C(0x16C, 0x10, func_09A6E348_arcade_task(self, D_089B81C4), 0xE);
-        func_088912BC(D_08A631A8, 0x16C, 0x10, e->name);
+        func_088912BC(D_08A631A8, 0x16C, 0x10, e->unk8.unk0);
     }
     func_08827918(D_089CBBEC, 0x16C, 0x20, func_09A6DFE0_arcade_task(self, *(u16 *)(self + 0x9E), 0), 0xE, 0x10);
     rec = func_09A6DE38_arcade_task(self, *(u16 *)(self + 0x9E));

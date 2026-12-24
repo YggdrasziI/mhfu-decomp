@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly. The
  * id comparison, peer lookup and state helpers are inlined (speed setting).
  */
+#include "unk_net.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -23,27 +24,9 @@ typedef struct {
     u8 unk7;
 } Entry;
 
-typedef struct {
-    Addr6 id;
-    u8 unk6;
-    u8 unk7;
-    u8 pad8[0xBF - 8];
-    u8 state;
-    u8 padC0[8];
-} Peer;
-
-typedef struct {
-    u8 pad0[0x57C];
-    Peer peers[4];
-    u8 pad89C[0xEE3 - 0x89C];
-    s8 count;
-    u8 padEE4[0x12D5 - 0xEE4];
-    u8 mode;
-} Ctx;
-
-extern char *D_09A0B544;
+extern Unk09A0B544 *D_09A0B544;
 extern int memset(void *, s32, s32);
-extern int func_0889DF10(char *, Addr6 *);
+extern int func_0889DF10(Unk09A0B544 *, Addr6 *);
 
 static inline int cmp_id(Addr6 *a, Addr6 *b) {
     int i;
@@ -58,23 +41,23 @@ static inline int cmp_id(Addr6 *a, Addr6 *b) {
     return 0;
 }
 
-static inline Peer *get_peer(Ctx *p, u8 i) {
-    return &p->peers[i];
+static inline Unk09A0B544_57C *get_peer(Unk09A0B544 *p, u8 i) {
+    return &p->unk57C[i];
 }
 
 static inline int is_active(u8 s) {
     return (s == 2) | (s == 3) | (s == 4) | (s == 5);
 }
 
-static inline int peer_active(Ctx *p, s8 i) {
-    return is_active(get_peer(p, i)->state);
+static inline int peer_active(Unk09A0B544 *p, s8 i) {
+    return is_active(get_peer(p, i)->unk8.unkB7);
 }
 
-static inline Peer *find_peer(Ctx *p, Addr6 *id) {
+static inline Unk09A0B544_57C *find_peer(Unk09A0B544 *p, Addr6 *id) {
     s32 i;
-    for (i = 0; i < p->count; i++) {
-        if (cmp_id(&p->peers[i].id, id) == 0) {
-            return &p->peers[i];
+    for (i = 0; i < p->unkEE3; i++) {
+        if (cmp_id((Addr6 *)p->unk57C[i].unk0, id) == 0) {
+            return &p->unk57C[i];
         }
     }
     return 0;
@@ -84,39 +67,39 @@ static inline int id_empty(s8 *b) {
     return (b[0] | b[1] | b[2] | b[3] | b[4] | b[5]) == 0;
 }
 
-u8 func_088994AC(Ctx *arg0, Entry *list) {
+u8 func_088994AC(Unk09A0B544 *arg0, Entry *list) {
     s32 i;
-    Peer *p0;
+    Unk09A0B544_57C *p0;
     s32 k;
-    Peer *peer;
+    Unk09A0B544_57C *peer;
     u8 found;
     s32 j;
     s32 m;
     s32 n;
     u8 result = 0;
 
-    if (is_active(arg0->mode)) {
+    if (is_active(arg0->unk12D5)) {
         for (i = 1; i < 4; i++) {
             p0 = find_peer(arg0, &list[i].id);
             if (p0 != 0) {
-                u8 st = p0->state;
+                u8 st = p0->unk8.unkB7;
                 if (st == 2 || st == 3 || st == 4) {
                     continue;
                 }
-                if (st == 5 && func_0889DF10(D_09A0B544, &p0->id) != 0) {
+                if (st == 5 && func_0889DF10(D_09A0B544, (Addr6 *)p0->unk0) != 0) {
                     continue;
                 }
             }
             memset(&list[i], 0, 8);
         }
-        for (k = 0; k < arg0->count; k++) {
+        for (k = 0; k < arg0->unkEE3; k++) {
             peer = get_peer(arg0, k);
             if (peer_active(arg0, k)) {
-                if (get_peer(arg0, k)->state != 5) {
+                if (get_peer(arg0, k)->unk8.unkB7 != 5) {
                     found = 0;
                     for (j = 0; j < 4; j++) {
                         if (!id_empty(list[j].id.b)) {
-                            if (cmp_id(&peer->id, &list[j].id) == 0) {
+                            if (cmp_id((Addr6 *)peer->unk0, &list[j].id) == 0) {
                                 found = 1;
                                 break;
                             }
@@ -125,7 +108,7 @@ u8 func_088994AC(Ctx *arg0, Entry *list) {
                     if (!found) {
                         for (m = 0; m < 4; m++) {
                             if (id_empty(list[m].id.b)) {
-                                list[m].id = peer->id;
+                                list[m].id = *(Addr6 *)peer->unk0;
                                 result |= (u8) (1 << m);
                                 *(B2 *) &list[m].unk6 = *(B2 *) &peer->unk6;
                                 break;
