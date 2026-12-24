@@ -4,6 +4,8 @@
  * Owns two pointer-to-member constants {0, 0x24, 0} in its .data:
  * D_09CE9F00_game_sub and D_09CE9F10_game_sub.
  */
+#include "unk_nodes.h"
+
 /* func_09C6C878_game_sub (game_sub.ovl, ULES01213)
  *
  * C++ (pointer to member). Per-frame update of an effect object with three
@@ -95,7 +97,7 @@ typedef struct Obj {
 extern "C" {
 
 extern Cam *D_089CBBE4;
-extern s8 *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern u16 D_09CE9D38_game_sub[];
 
 static inline void vec_sub(Vec *dst, Vec *a, Vec *b) {
@@ -239,7 +241,7 @@ void func_09C6C878_game_sub(Obj *o) {
     v2.z = -1.1f * cam->f0;
     vec_xform(m, &v2, &v);
     a = flag == 0 ? (u32)(2.125f * (f32)o->h38) : 0xFF;
-    p = D_09D19760_game_sub;
+    p = (s8 *)D_09D19760_game_sub;
     if (p[0] == 0) {
         p[1] = a;
         if (e->link != 0) {
@@ -252,7 +254,7 @@ void func_09C6C878_game_sub(Obj *o) {
             l->pos.z = cam->m.r[3].z;
             vec_add(&v, &e->link->pos, &e->link->pos);
             e->link->flags &= ~4;
-            D_09D19760_game_sub[0] = 1;
+            ((s8 *)D_09D19760_game_sub)[0] = 1;
         }
     } else {
         u8 *q = (u8 *)p + 1;

@@ -1,3 +1,4 @@
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 /* unit_09D1C910: module em75 (ULES01213)
@@ -32,14 +33,9 @@ typedef struct Obj {
     Vec v80;
 } Obj;
 
-typedef struct {
-    Obj *head;
-    s32 count;
-} List;
-
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern u8 func_08865BAC(UnkObj_A *);
-extern Obj *func_09C30090(char *, u8);
+extern Obj *func_09C30090(Unk09D19760 *, u8);
 extern void func_09C56ED8(Obj *);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
@@ -58,7 +54,7 @@ static inline void vec_zero(Vec *dst) {
 
 void func_09D1C910_em75(char *owner, f32 scale, Vec *a, Vec *b) {
     Obj *o;
-    char *g;
+    Unk09D19760 *g;
 
     if ((u8)func_08865BAC((UnkObj_A *)owner) != 0) {
         o = func_09C30090(D_09D19760, *(u8 *)(owner + 0x1E8));
@@ -91,12 +87,12 @@ void func_09D1C910_em75(char *owner, f32 scale, Vec *a, Vec *b) {
             g = D_09D19760;
             o->prev = 0;
             o->next = 0;
-            if (((List *)(g + 0x19030))->head != 0) {
-                o->next = ((List *)(g + 0x19030))->head;
-                ((List *)(g + 0x19030))->head->prev = o;
+            if (g->unk19030.unk0 != 0) {
+                o->next = (Obj *)g->unk19030.unk0;
+                g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
             }
-            ((List *)(g + 0x19030))->head = o;
-            ((List *)(g + 0x19030))->count++;
+            g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+            g->unk19030.unk4++;
         }
     }
 }

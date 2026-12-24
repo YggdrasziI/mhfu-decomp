@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C6BA08_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -39,14 +40,9 @@ typedef struct {
     Vec v40;
 } Src;
 
-typedef struct {
-    Obj *head;
-    s32 count;
-} List;
-
 extern Unk089CC438 *D_089CC438;
-extern char *D_09D19760_game_sub;
-extern Obj *func_09C2E478_game_sub(char *);
+extern Unk09D19760 *D_09D19760_game_sub;
+extern Obj *func_09C2E478_game_sub(Unk09D19760 *);
 extern void func_09C56ED8_game_sub(Obj *);
 extern void func_09C6BBE0_game_sub(Vec *, s32, s32, s32);
 
@@ -62,6 +58,7 @@ void func_09C6BA08_game_sub(Src *p, u8 a, u8 b) {
     s32 n;
     Obj *e;
     char *g;
+    Unk09D19760 *w;
 
     if (p == 0) {
         return;
@@ -71,7 +68,7 @@ void func_09C6BA08_game_sub(Src *p, u8 a, u8 b) {
         return;
     }
     if (a == 1 && b < 2u) {
-        e = ((List *)(D_09D19760_game_sub + 0x19030))->head;
+        e = (Obj *)D_09D19760_game_sub->unk19030.unk0;
         n = 0;
         if (e != 0) do {
             if ((u8)((e->w20 & 0xFF000000) >> 24) == 12 && e->b24 == 1 && e->b2A < 2u && e->owner == p->owner) {
@@ -95,13 +92,13 @@ void func_09C6BA08_game_sub(Src *p, u8 a, u8 b) {
     if (o->b24 == 1) {
         func_09C6BBE0_game_sub(&o->pos, 0, 5, o->b2A);
     }
-    g = D_09D19760_game_sub;
+    w = D_09D19760_game_sub;
     o->prev = 0;
     o->next = 0;
-    if (((List *)(g + 0x19030))->head != 0) {
-        o->next = ((List *)(g + 0x19030))->head;
-        ((List *)(g + 0x19030))->head->prev = o;
+    if (w->unk19030.unk0 != 0) {
+        o->next = (Obj *)w->unk19030.unk0;
+        w->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
     }
-    ((List *)(g + 0x19030))->head = o;
-    ((List *)(g + 0x19030))->count++;
+    w->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+    w->unk19030.unk4++;
 }

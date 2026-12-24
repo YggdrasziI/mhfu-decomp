@@ -1,3 +1,4 @@
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 /* unit_09D21288: module em75 (ULES01213)
@@ -59,7 +60,7 @@ typedef struct Obj {
 extern "C" {
 
 extern char *D_08A631A0;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern s8 D_089AA1C8[];
 extern char D_09D53608_em75[];
 extern char D_09D53630_em75[];
@@ -103,12 +104,12 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
 
 /* The two resource blocks passed to the effect constructors: one inline per
  * block, taking the global as a parameter (order of the two additions). */
-static inline char *res_a(char *g) {
-    return g + 0x19040;
+static inline char *res_a(Unk09D19760 *g) {
+    return g->unk19040[0];
 }
 
-static inline char *res_b(char *g) {
-    return g + 0x19460;
+static inline char *res_b(Unk09D19760 *g) {
+    return g->unk19460[0];
 }
 
 static inline void set_pm(Obj *o) {

@@ -1,3 +1,4 @@
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -65,18 +66,13 @@ typedef struct Obj {
     Vec base;
 } Obj;
 
-typedef struct {
-    Obj *head;
-    s32 count;
-} List;
-
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 #define D2R(d) (6.2831855f * ((d) / 360.0f))
 
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern char D_09D53DD0_em75[];
 extern char D_09D53E28_em75[];
 extern char D_09D53E60_em75[];
@@ -88,7 +84,7 @@ extern s32 func_08897BD8(Vec *, Vec *, Vec *);
 extern void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
 extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, u32 *out);
 extern s32 func_09CAE3D0(s32, s32, s32, s32, s32, Vec *, Vec *, Vec *, char *, char *);
-extern Obj *func_09C322C0(char *, u8);
+extern Obj *func_09C322C0(Unk09D19760 *, u8);
 extern void func_09C56ED8(Obj *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
@@ -170,7 +166,7 @@ void func_09D23638_em75(Obj *o) {
     Vec ang;
     Vec scl;
     Obj *c;
-    char *g;
+    Unk09D19760 *g;
     f32 v;
 
     switch (o->state) {
@@ -196,12 +192,12 @@ void func_09D23638_em75(Obj *o) {
                 g = D_09D19760;
                 c->prev = 0;
                 c->next = 0;
-                if (((List *)(g + 0x19030))->head != 0) {
-                    c->next = ((List *)(g + 0x19030))->head;
-                    ((List *)(g + 0x19030))->head->prev = c;
+                if (g->unk19030.unk0 != 0) {
+                    c->next = (Obj *)g->unk19030.unk0;
+                    g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)c;
                 }
-                ((List *)(g + 0x19030))->head = c;
-                ((List *)(g + 0x19030))->count++;
+                g->unk19030.unk0 = (Unk09D19760_19030_0 *)c;
+                g->unk19030.unk4++;
             }
         }
         o->timer += o->owner->unk94;

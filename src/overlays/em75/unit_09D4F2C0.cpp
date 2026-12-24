@@ -1,3 +1,4 @@
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -26,7 +27,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern s8 D_089AA1C8[];
 extern char D_09D61E28_em75[];
 extern char D_09D61E60_em75[];
@@ -81,12 +82,12 @@ static inline u16 cur_id(char *g) {
     return *(u16 *)(g + 0x6AF0E);
 }
 
-static inline char *get_a(char *g) {
-    return g + 0x19040;
+static inline char *get_a(Unk09D19760 *g) {
+    return g->unk19040[0];
 }
 
-static inline char *get_b(char *g) {
-    return g + 0x19460;
+static inline char *get_b(Unk09D19760 *g) {
+    return g->unk19460[0];
 }
 
 static inline s32 same_stage(char *o) {

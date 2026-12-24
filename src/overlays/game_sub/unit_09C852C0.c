@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C852C0_game_sub.
  */
-
+#include "unk_nodes.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -47,7 +47,7 @@ typedef struct Obj2 {
 
 extern u32 *D_089CC000;
 extern char *D_089CBBE4;
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 
 extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
 extern void func_08862354(Mtx *, char *);
@@ -90,8 +90,8 @@ void func_09C852C0_game_sub(Obj *o, Obj2 *a1) {
     char *tex;
     Part *p;
 
-    mdl = D_09D19760_game_sub + 0x19040;
-    tex = D_09D19760_game_sub + 0x19460;
+    mdl = D_09D19760_game_sub->unk19040[0];
+    tex = D_09D19760_game_sub->unk19460[0];
     p = &o->part;
     rot.x = ANG((u32)p->h36);
     rot.y = ANG((u32)p->h38);

@@ -1,6 +1,7 @@
 /* unit_09D341A8: module em54 (ULES01213)
  * Bounds (hypothesis): one function, func_09D341A8_em54.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -17,14 +18,9 @@ typedef struct Obj {
     s16 unk62;
 } Obj;
 
-typedef struct {
-    Obj *head;
-    s32 count;
-} List;
-
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern u8 func_08865BAC(UnkObj_A *);
-extern Obj *func_09C313B0(char *, u8);
+extern Obj *func_09C313B0(Unk09D19760 *, u8);
 extern void func_09C56ED8(Obj *);
 
 static inline u8 is_kind(char *ent) {
@@ -38,7 +34,7 @@ static inline u8 is_kind(char *ent) {
 
 void func_09D341A8_em54(char *ent, s16 arg1, s16 arg2) {
     Obj *o;
-    char *g;
+    Unk09D19760 *g;
 
     if (ent == 0 || *(u8 *)(ent + 0x1E9) != 1 || is_kind(ent) == 0) {
         return;
@@ -53,12 +49,12 @@ void func_09D341A8_em54(char *ent, s16 arg1, s16 arg2) {
             g = D_09D19760;
             o->prev = 0;
             o->next = 0;
-            if (((List *)(g + 0x19030))->head != 0) {
-                o->next = ((List *)(g + 0x19030))->head;
-                ((List *)(g + 0x19030))->head->prev = o;
+            if (g->unk19030.unk0 != 0) {
+                o->next = (Obj *)g->unk19030.unk0;
+                g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
             }
-            ((List *)(g + 0x19030))->head = o;
-            ((List *)(g + 0x19030))->count++;
+            g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+            g->unk19030.unk4++;
         }
     }
 }

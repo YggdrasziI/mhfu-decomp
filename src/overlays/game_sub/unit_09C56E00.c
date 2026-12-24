@@ -2,14 +2,16 @@
  * Constructor-like: stores the vtable D_089BDB38 and clears two fields.
  */
 
+#include "unk_nodes.h"
+
 typedef int s32;
 typedef unsigned char u8;
 
 extern char D_089BDB38[];
 
-char *func_09C56E00_game_sub(char *self) {
-    *(char **)(self + 0x0) = D_089BDB38;
-    *(u8 *)(self + 0x41) = 0;
-    *(s32 *)(self + 0x44) = 0;
-    return self;
+char *func_09C56E00_game_sub(Unk09D19760_19030_0 *self) {
+    self->unk0 = D_089BDB38;
+    self->unk41 = 0;
+    self->unk44 = 0;
+    return (char *)self;
 }

@@ -1,6 +1,7 @@
 /* unit_09B6D7C8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B6D7C8_game_task.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -55,7 +56,7 @@ typedef struct Info {
 
 extern u32 *D_089CC000;
 extern Unk089CC438 *D_089CC438;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern Info D_09BFE6E0_game_task[];
 extern u8 D_09BFED58_game_task[][3];
 extern u8 D_09BFED59_game_task[][3];
@@ -320,8 +321,8 @@ void func_09B6D7C8_game_task(Obj *o, Part *p) {
     if (t->mdl == 0xFF) {
         return;
     }
-    mdl = D_09D19760 + 0x19040;
-    tex = D_09D19760 + 0x19460;
+    mdl = D_09D19760->unk19040[0];
+    tex = D_09D19760->unk19460[0];
     if (t->mdl == 0x62) {
         if (o->timer > 0xE) {
             return;

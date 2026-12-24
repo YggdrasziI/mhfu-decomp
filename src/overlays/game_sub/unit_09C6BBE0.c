@@ -2,6 +2,8 @@
  *
  * Bounds (hypothesis): one function, func_09C6BBE0_game_sub.
  */
+#include "unk_nodes.h"
+
 typedef int s32;
 typedef unsigned char u8;
 typedef short s16;
@@ -25,13 +27,8 @@ typedef struct Obj {
     s16 h3A;
 } Obj;
 
-typedef struct {
-    Obj *head;
-    s32 count;
-} List;
-
-extern char *D_09D19760_game_sub;
-extern Obj *func_09C2E478_game_sub(char *);
+extern Unk09D19760 *D_09D19760_game_sub;
+extern Obj *func_09C2E478_game_sub(Unk09D19760 *);
 extern void func_09C56ED8_game_sub(Obj *);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
@@ -43,7 +40,7 @@ static inline void vec_copy(Vec *dst, Vec *src) {
 
 void func_09C6BBE0_game_sub(Vec *pos, s32 h, s32 a, s32 b) {
     Obj *o;
-    char *g;
+    Unk09D19760 *g;
 
     o = func_09C2E478_game_sub(D_09D19760_game_sub);
     if (o != 0) {
@@ -55,11 +52,11 @@ void func_09C6BBE0_game_sub(Vec *pos, s32 h, s32 a, s32 b) {
         g = D_09D19760_game_sub;
         o->prev = 0;
         o->next = 0;
-        if (((List *)(g + 0x19030))->head != 0) {
-            o->next = ((List *)(g + 0x19030))->head;
-            ((List *)(g + 0x19030))->head->prev = o;
+        if (g->unk19030.unk0 != 0) {
+            o->next = (Obj *)g->unk19030.unk0;
+            g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
         }
-        ((List *)(g + 0x19030))->head = o;
-        ((List *)(g + 0x19030))->count++;
+        g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+        g->unk19030.unk4++;
     }
 }

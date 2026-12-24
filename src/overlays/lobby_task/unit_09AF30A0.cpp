@@ -1,6 +1,7 @@
 /* unit_09AF30A0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AF30A0_lobby_task.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 
 /* Creates a falling particle near a position, with a random spin and speed.
@@ -67,11 +68,11 @@ extern "C" {
 
 extern char *D_08A631A0;
 extern Unk089CC438 *D_089CC438;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern char D_09B0D780_lobby_task[];
 extern char D_09B0D7A8_lobby_task[];
 
-extern Obj *func_09C30DA0(char *);
+extern Obj *func_09C30DA0(Unk09D19760 *);
 extern void func_09C56ED8(Obj *);
 extern u16 func_088900C4(char *, s32);
 extern f32 func_088526F8(Unk089CC438 *);
@@ -79,7 +80,7 @@ extern u8 func_09AF4028_lobby_task(Obj *);
 
 void func_09AF30A0_lobby_task(Vec *pos, u8 kind) {
     Obj *o;
-    char *p;
+    Unk09D19760 *p;
 
     o = func_09C30DA0(D_09D19760);
     if (o == 0) {
@@ -108,12 +109,12 @@ void func_09AF30A0_lobby_task(Vec *pos, u8 kind) {
     p = D_09D19760;
     o->prev = 0;
     o->next = 0;
-    if (*(Obj **)(p + 0x19030) != 0) {
-        o->next = *(Obj **)(p + 0x19030);
-        (*(Obj **)(p + 0x19030))->prev = o;
+    if (p->unk19030.unk0 != 0) {
+        o->next = (Obj *)p->unk19030.unk0;
+        p->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
     }
-    *(Obj **)(p + 0x19030) = o;
-    (*(s32 *)(p + 0x19034))++;
+    p->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+    p->unk19030.unk4++;
     if (func_09AF4028_lobby_task(o) == 0) {
         PMF pm = &C::v7;
         if (pm) {

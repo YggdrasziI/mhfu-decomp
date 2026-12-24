@@ -1,3 +1,4 @@
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 /* unit_09D4FB08: module em75 (ULES01213)
@@ -52,7 +53,7 @@ typedef struct Obj2 {
 extern u32 *D_089CC000;
 extern char *D_09A4F0D0;
 extern char *D_09C121B0;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 
 extern s32 func_088DE060(char *, u8);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
@@ -192,12 +193,12 @@ static inline char *get_entry(char *base, s32 i) {
     return ((char **)(base + 0x1220))[i];
 }
 
-static inline char *get_a(char *g, u8 i) {
-    return g + i * 0x20 + 0x194A0;
+static inline char *get_a(Unk09D19760 *g, u8 i) {
+    return g->unk194A0[i];
 }
 
-static inline char *get_b(char *g, u8 i) {
-    return g + i * 0x10 + 0x19A20;
+static inline char *get_b(Unk09D19760 *g, u8 i) {
+    return g->unk19A20[i];
 }
 
 void func_09D4FB08_em75(Obj *o, Obj2 *arg1) {
@@ -258,8 +259,8 @@ void func_09D4FB08_em75(Obj *o, Obj2 *arg1) {
             func_0886171C(mdl, 0, tex, 3);
             break;
         case 1:
-            mdl = D_09D19760 + 0x19040;
-            tex = D_09D19760 + 0x19460;
+            mdl = D_09D19760->unk19040[0];
+            tex = D_09D19760->unk19460[0];
             t = 5.5f * sub->scale;
             mtx_scale(&m, t, t, t);
             v3_set(&m.m[12], arg1->pos[0], arg1->pos[1], arg1->pos[2]);

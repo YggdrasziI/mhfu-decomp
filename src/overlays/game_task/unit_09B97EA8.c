@@ -1,6 +1,7 @@
 /* unit_09B97EA8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B97EA8_game_task.
  */
+#include "unk_nodes.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -67,7 +68,7 @@ typedef struct Obj2 {
 
 extern u32 *D_089CC000;
 extern char *D_089CBBE4;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern char *D_09A4F0D0;
 extern u16 *D_09C0A948_game_task[];
 
@@ -311,12 +312,12 @@ static inline u16 yaw(Vec *v) {
     (rot)->y = ANG(yaw(&v) + 0x4000); \
 }
 
-static inline char *get_a(char *g, s32 i) {
-    return g + i * 32 + 0x194A0;
+static inline char *get_a(Unk09D19760 *g, s32 i) {
+    return g->unk194A0[i];
 }
 
-static inline char *get_b(char *g, s32 i) {
-    return g + i * 16 + 0x19A20;
+static inline char *get_b(Unk09D19760 *g, s32 i) {
+    return g->unk19A20[i];
 }
 
 void func_09B97EA8_game_task(Obj *o, Obj2 *a1) {
@@ -339,8 +340,8 @@ void func_09B97EA8_game_task(Obj *o, Obj2 *a1) {
 
     p = (Part *)((char *)o->parts + a1->idx * 0xA0);
     k = 1;
-    tex = D_09D19760 + 0x19040;
-    pal = D_09D19760 + 0x19460;
+    tex = D_09D19760->unk19040[0];
+    pal = D_09D19760->unk19460[0];
     tbl = D_09C0A948_game_task[o->kind];
     if (tbl[p->h0] & 0x8000) {
         r = func_088DE060(D_09A4F0D0, o->bC4);

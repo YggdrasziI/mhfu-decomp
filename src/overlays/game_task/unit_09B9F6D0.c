@@ -1,6 +1,7 @@
 /* unit_09B9F6D0: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B9F6D0_game_task.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -58,7 +59,7 @@ typedef struct Obj {
 
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern char D_09C0B758_game_task[];
 extern char D_09C0B7A0_game_task[];
 extern char D_09C0B7D8_game_task[];
@@ -72,7 +73,7 @@ void func_09B9F6D0_game_task(Obj *o) {
     Vec zero;
     Vec rot;
     Vec rot2;
-    char *base;
+    Unk09D19760 *base;
     char *a;
     char *b;
 
@@ -82,8 +83,8 @@ void func_09B9F6D0_game_task(Obj *o) {
     o->h120 += o->h124;
     if (o->hF6 % 4 == 0) {
         base = D_09D19760;
-        a = base + 0x19040;
-        b = base + 0x19460;
+        a = base->unk19040[0];
+        b = base->unk19460[0];
         vec_set(&zero, 0.0f, 0.0f, 0.0f, 0.0f);
         vec_set(&rot, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&rot2, 0.0f, 0.0f, ANG((u32)o->h126), 0.0f);

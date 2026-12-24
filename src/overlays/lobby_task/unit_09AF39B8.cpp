@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09AF39B8_lobby_task.
  * Owns the pointer to a virtual member at 0x09B0D930 ({0, 0x24, 0} (C::v7)), 12 bytes.
  */
+#include "unk_nodes.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -66,11 +67,11 @@ typedef struct Obj {
 extern "C" {
 
 extern char *D_08A631A0;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern char D_09B0D888_lobby_task[];
 extern char D_09B0D8D0_lobby_task[];
 extern s32 func_088900C4(char *, s32);
-extern Obj *func_09C30DA0(char *);
+extern Obj *func_09C30DA0(Unk09D19760 *);
 extern void func_09C56ED8(Obj *);
 extern u8 func_09AF4028_lobby_task(Obj *);
 
@@ -109,15 +110,15 @@ static inline void set_pm(Obj *o) {
     }
 }
 
-static inline void link(char *g, Obj *o) {
+static inline void link(Unk09D19760 *g, Obj *o) {
     o->prev = 0;
     o->next = 0;
-    if (*(Obj **)(g + 0x19030) != 0) {
-        o->next = *(Obj **)(g + 0x19030);
-        (*(Obj **)(g + 0x19030))->prev = o;
+    if (g->unk19030.unk0 != 0) {
+        o->next = (Obj *)g->unk19030.unk0;
+        g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
     }
-    *(Obj **)(g + 0x19030) = o;
-    (*(s32 *)(g + 0x19034))++;
+    g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+    g->unk19030.unk4++;
 }
 
 void func_09AF39B8_lobby_task(Vec *pos, u8 kind, u8 side, f32 grow) {

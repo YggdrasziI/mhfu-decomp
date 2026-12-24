@@ -94,7 +94,7 @@ extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_08A62D8C;
 extern char *D_09A4F0D0;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern char *D_09D1A060;
 extern s8 D_089AA1C8[];
 extern Vec D_09D62380_em75;
@@ -189,12 +189,12 @@ static inline void mtx_apply(Mtx *mtx, Vec *v) {
     }
 }
 
-static inline char *get_a(char *g, s32 i) {
-    return g + i * 32 + 0x194A0;
+static inline char *get_a(Unk09D19760 *g, s32 i) {
+    return g->unk194A0[i];
 }
 
-static inline char *get_b(char *g, s32 i) {
-    return g + i * 16 + 0x19A20;
+static inline char *get_b(Unk09D19760 *g, s32 i) {
+    return g->unk19A20[i];
 }
 
 static inline char *make(char *mem) {

@@ -4,6 +4,7 @@
  * scale from func_08852114, colour from func_088522CC, drawn by func_08861D7C.
  * Names are hypotheses read from the code.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -63,7 +64,7 @@ typedef struct Obj2 {
 extern u32 *D_089CC000;
 extern char *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern char D_09D37590_em54[];
 extern char D_09D375C8_em54[];
 extern char D_09D375E0_em54[];
@@ -102,12 +103,12 @@ static inline u16 cur_id(char *g) {
     return *(u16 *)(g + 0x6AF0E);
 }
 
-static inline char *get_a(char *g, u8 i) {
-    return g + i * 0x20 + 0x194A0;
+static inline char *get_a(Unk09D19760 *g, u8 i) {
+    return g->unk194A0[i];
 }
 
-static inline char *get_b(char *g, u8 i) {
-    return g + i * 0x10 + 0x19A20;
+static inline char *get_b(Unk09D19760 *g, u8 i) {
+    return g->unk19A20[i];
 }
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
@@ -130,8 +131,8 @@ void func_09D1ED20_em54(Obj *o, Obj2 *arg1) {
     s8 t;
 
     sub = &o->sub;
-    mdl = D_09D19760 + 0x19040;
-    pal = D_09D19760 + 0x19460;
+    mdl = D_09D19760->unk19040[0];
+    pal = D_09D19760->unk19460[0];
     k = 1;
     if (o->h18 != cur_id((char *)D_089CC438)) {
         return;

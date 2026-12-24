@@ -2,6 +2,8 @@
  *
  * Bounds (hypothesis): one function, func_09C96A48_game_sub.
  */
+#include "unk_nodes.h"
+
 /* func_09C96A48_game_sub (game_sub.ovl, ULES01213)
  *
  * Follows a target object: looks the target's id up in the list at
@@ -68,8 +70,8 @@ typedef struct Obj {
     Sub sub;
 } Obj;
 
-extern char *D_09D19760_game_sub;
-extern Node *func_09C33980_game_sub(char *p, s32 n);
+extern Unk09D19760 *D_09D19760_game_sub;
+extern Node *func_09C33980_game_sub(Unk09D19760 *p, s32 n);
 
 static inline void vec_normalize(Vec *v) {
     asm {
@@ -215,7 +217,7 @@ void func_09C96A48_game_sub(Obj *o) {
 
     s = &o->sub;
     t = o->sub.tgt;
-    n = *(s32 *)(D_09D19760_game_sub + 0x19034);
+    n = D_09D19760_game_sub->unk19030.unk4;
     for (i = 0; i < n; i++) {
         e = func_09C33980_game_sub(D_09D19760_game_sub, i);
         if ((u8)((e->id & 0xFF000000) >> 24) == 0x16 && e->id == t->id) {

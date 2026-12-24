@@ -1,3 +1,4 @@
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 /* unit_09D1D6F0: module em75 (ULES01213)
@@ -56,7 +57,7 @@ typedef struct Obj {
 extern "C" {
 
 extern char *D_08A631A0;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern char *D_09D1A060;
 extern s16 D_09D52590_em75[];
 extern s16 D_09D52598_em75[];
@@ -152,12 +153,12 @@ static inline u8 frame_scaled(UnkObj_A *p, f32 t) {
     return func_08864348((char *)p->unk80, 0, t);
 }
 
-static inline s32 get_mdl(char *g) {
-    return (s32)(g + 0x19040);
+static inline s32 get_mdl(Unk09D19760 *g) {
+    return (s32)(g->unk19040[0]);
 }
 
-static inline s32 get_pal(char *g) {
-    return (s32)(g + 0x19460);
+static inline s32 get_pal(Unk09D19760 *g) {
+    return (s32)(g->unk19460[0]);
 }
 
 static inline void set_pm(Obj *o) {

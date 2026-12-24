@@ -5,6 +5,7 @@
  * Owns the jump table at 0x09B0F4C0 (9 words). Names are hypotheses read from
  * the code.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -60,7 +61,7 @@ typedef struct Obj {
 extern u32 *D_089CC000;
 extern Unk089CC438 *D_089CC438;
 extern char **D_09A4F060;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern char *D_09B23948_lobby_task;
 extern F2 D_09B08630_lobby_task;
 extern F2 D_09B08638_lobby_task;
@@ -526,8 +527,8 @@ void func_09AB8780_lobby_task(Obj *o) {
                         if (o->id == 0x40C && frame_in(o, 62.0f, 120.0f)) {
                             a.y -= 10.0f;
                         }
-                        mdl = D_09D19760 + 0x19040;
-                        tex = D_09D19760 + 0x19460;
+                        mdl = D_09D19760->unk19040[0];
+                        tex = D_09D19760->unk19460[0];
                         n = func_08862748(*(char **)mdl, (s16)part);
                         if (n > 1) {
                             p = func_08862768(*(char **)mdl, (s16)part, 0);
@@ -611,8 +612,8 @@ void func_09AB8780_lobby_task(Obj *o) {
             s32 i;
             u8 *e;
 
-            mdl = D_09D19760 + 0x19040;
-            tex = D_09D19760 + 0x19460;
+            mdl = D_09D19760->unk19040[0];
+            tex = D_09D19760->unk19460[0];
             pos.x = -22.5f;
             pos.y = 0.0f;
             pos.z = 100.0f;

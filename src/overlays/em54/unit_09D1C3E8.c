@@ -1,6 +1,7 @@
 /* unit_09D1C3E8: module em54 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1C3E8_em54.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -74,11 +75,11 @@ extern s32 *D_089CC000;
 extern char *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern char *D_09A4F0D0;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern u16 D_09CE4808[];
 
 extern s8 func_088DE060(char *, s32);
-extern void func_09C34320(char *unused, Col *out);
+extern void func_09C34320(Unk09D19760 *unused, Col *out);
 extern void func_08861D7C(char *arg0, char *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
 
 static inline void mtx_identity(Mtx *dst) {
@@ -211,12 +212,12 @@ static inline u16 stage_id(char *g) {
     return *(u16 *)(g + 0x6AF0E);
 }
 
-static inline char *get_a(char *g, s32 i) {
-    return g + i * 32 + 0x194A0;
+static inline char *get_a(Unk09D19760 *g, s32 i) {
+    return g->unk194A0[i];
 }
 
-static inline char *get_b(char *g, s32 i) {
-    return g + i * 16 + 0x19A20;
+static inline char *get_b(Unk09D19760 *g, s32 i) {
+    return g->unk19A20[i];
 }
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))

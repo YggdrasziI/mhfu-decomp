@@ -3,6 +3,8 @@
  * Bounds (hypothesis): one function, func_09C58588_game_sub.
  * Owns its pointer-to-member constants (12 bytes each, its .data) at 0x09CE5508, 0x09CE5518, 0x09CE5528 and 0x09CE5538.
  */
+#include "unk_nodes.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
@@ -20,8 +22,8 @@ struct C {
 typedef void (C::*PMF)();
 
 extern "C" {
-extern char *D_09D19760_game_sub;
-char *func_09C336F0_game_sub(char *p, u8 count, u8 val, u8 mode);
+extern Unk09D19760 *D_09D19760_game_sub;
+char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 void func_09C56DF8_game_sub(char *p, char *v);
 
 void func_09C58588_game_sub(char *arg0) {

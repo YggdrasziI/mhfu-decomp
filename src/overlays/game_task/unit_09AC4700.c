@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AC4700_game_task.
  */
+#include "unk_nodes.h"
 
 /* func_09AC4700_game_task: destructor-shaped; stores the table D_089BBF78
  * at offset 0, and if the word at D_09D19760 + 0x19034 is set, walks the list
@@ -21,7 +22,7 @@ typedef struct Ent {
     s32 flags; /* 0x48 */
 } Ent;
 
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern char D_089BBF78;
 extern void * func_088644E8(void *, s16);
 extern void func_0886454C(s32);
@@ -32,8 +33,8 @@ void *func_09AC4700_game_task(char **arg0, s16 arg1) {
 
     if (arg0 != 0) {
         *arg0 = &D_089BBF78;
-        if (*(s32 *)(D_09D19760 + 0x19034) != 0) {
-            e = *(Ent **)(D_09D19760 + 0x19030);
+        if (D_09D19760->unk19030.unk4 != 0) {
+            e = (Ent *)D_09D19760->unk19030.unk0;
             if (e != 0) {
                 do {
                     o = e->owner;

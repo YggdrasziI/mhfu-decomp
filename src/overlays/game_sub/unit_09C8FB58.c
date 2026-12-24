@@ -1,6 +1,8 @@
 /* unit_09C8FB58: 0x09C8FB58-0x09C8FBEC, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C8FB58_game_sub.
  */
+#include "unk_nodes.h"
+
 /* func_09C8FB58_game_sub: clears the handle at +0x34 of each 0x40-byte slot
  * (count from D_09CF2160_game_sub by the byte at +0x24), then calls
  * func_09C56F68_game_sub. */
@@ -9,8 +11,8 @@ typedef short s16;
 typedef unsigned char u8;
 typedef struct { char pad[0x34]; s32 h; char pad2[0x8]; } Slot;
 extern s16 D_09CF2160_game_sub[];
-extern char *D_09D19760_game_sub;
-extern void func_09C33870_game_sub(char *, s32, s32);
+extern Unk09D19760 *D_09D19760_game_sub;
+extern void func_09C33870_game_sub(Unk09D19760 *, s32, s32);
 extern void func_09C56F68_game_sub(char *);
 void func_09C8FB58_game_sub(char *obj)
 {

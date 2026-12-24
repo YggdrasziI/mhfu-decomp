@@ -4,6 +4,8 @@
  * Owns two pointer-to-member constants in its .data: D_09CE9AD8_game_sub
  * {0, 0x24, 0} and D_09CE9AE8_game_sub {0, 0x20, 0}.
  */
+#include "unk_nodes.h"
+
 /* func_09C692D8_game_sub: allocates the record at +0x44
  * (func_09C336F0_game_sub); on failure stores a pointer to virtual member
  * slot 7 at +0x4C, else links it (func_09C56DF8_game_sub), calls virtual
@@ -42,8 +44,8 @@ struct Obj {
 };
 
 extern "C" {
-extern char *D_09D19760_game_sub;
-char *func_09C336F0_game_sub(char *p, u8 count, u8 val, u8 mode);
+extern Unk09D19760 *D_09D19760_game_sub;
+char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 void func_09C56DF8_game_sub(char *p, Obj *v);
 
 void func_09C692D8_game_sub(Obj *p) {

@@ -4,6 +4,7 @@
  * Allocates a child object (kind = top byte of the word at 0x20) into the
  * word at 0x44; on success sets the byte at 0x41 and binds the child.
  */
+#include "unk_nodes.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -18,8 +19,8 @@ typedef struct Obj {
     char *obj;
 } Obj;
 
-extern char *D_09D19760_game_sub;
-extern char *func_09C336F0_game_sub(char *p, u8 count, u8 val, u8 mode);
+extern Unk09D19760 *D_09D19760_game_sub;
+extern char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 extern void func_09C56DF8_game_sub(char *p, Obj *v);
 
 u8 func_09CAFDF0_game_sub(Obj *o)

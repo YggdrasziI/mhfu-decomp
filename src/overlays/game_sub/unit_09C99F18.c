@@ -1,6 +1,7 @@
 /* unit_09C99F18: 0x09C99F18-0x09C99FAC, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C99F18_game_sub.
  */
+#include "unk_nodes.h"
 
 /* func_09C99F18_game_sub: for each of the D_09CF3348_game_sub[kind]
  * slots (0x50 bytes apart from obj + 0x60), releases the non-null handle
@@ -17,9 +18,9 @@ typedef short s16;
 #define SLOT_STRIDE 0x50
 #define SLOT_HANDLE 0x0
 
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern s16 SLOT_TABLE[];
-extern void func_09C33870_game_sub(char *, s32, s32);
+extern void func_09C33870_game_sub(Unk09D19760 *, s32, s32);
 extern void func_09C56F68_game_sub(char *);
 
 void func_09C99F18_game_sub(char *obj) {

@@ -4,6 +4,7 @@
  * 0x09CE6370 and 0x09CE6380, with no relocation. C is a placeholder class;
  * v0..v7 are placeholder names and are never referenced as symbols.
  */
+#include "unk_nodes.h"
 
 typedef int s32;
 typedef short s16;
@@ -31,8 +32,8 @@ typedef struct Ent {
 
 extern "C" {
 extern s16 D_09CE6360_game_sub[];
-extern char *D_09D19760_game_sub;
-char *func_09C336F0_game_sub(char *p, u8 count, u8 val, u8 mode);
+extern Unk09D19760 *D_09D19760_game_sub;
+char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 void func_09C56DF8_game_sub(char *p, char *v);
 s16 func_09C57000_game_sub(void *arg0, char *arg1);
 

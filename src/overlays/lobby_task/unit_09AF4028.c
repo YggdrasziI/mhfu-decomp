@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09AF4028_lobby_task.
  * Same code as func_09CAFDF0_game_sub (src/overlays/game_sub/unit_09CAFDF0.c) with other symbols.
  */
+#include "unk_nodes.h"
+
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned int u32;
@@ -15,8 +17,8 @@ typedef struct Obj {
     char *obj;
 } Obj;
 
-extern char *D_09D19760;
-extern char *func_09C336F0(char *p, u8 count, u8 val, u8 mode);
+extern Unk09D19760 *D_09D19760;
+extern char *func_09C336F0(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 extern void func_09C56DF8(char *p, Obj *v);
 
 u8 func_09AF4028_lobby_task(Obj *o)

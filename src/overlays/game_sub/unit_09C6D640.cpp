@@ -6,6 +6,8 @@
  * func_09C6D8C8_game_sub and func_09C6DB18_game_sub; their mangled member
  * names need aliases.
  */
+#include "unk_nodes.h"
+
 /* func_09C6D640_game_sub, overlay game_sub.ovl (ULES01213)
  *
  * Clears the halfword at 0x38, allocates its record (func_09C336F0_game_sub);
@@ -51,8 +53,8 @@ struct Obj {
 };
 
 extern "C" {
-extern char *D_09D19760_game_sub;
-char *func_09C336F0_game_sub(char *p, u8 count, u8 val, u8 mode);
+extern Unk09D19760 *D_09D19760_game_sub;
+char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 void func_09C56DF8_game_sub(char *p, Obj *v);
 void func_09C6D7F0_game_sub(Obj *o);
 

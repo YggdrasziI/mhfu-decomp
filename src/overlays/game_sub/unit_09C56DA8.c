@@ -3,11 +3,13 @@
  * Bounds (hypothesis): one function, func_09C56DA8_game_sub.
  */
 
+#include "unk_nodes.h"
+
 typedef int s32;
 
-void func_09C56DA8_game_sub(char *p) {
-    *(s32 *)(p + 0x4) = 3;
-    *(s32 *)(p + 0x8) = 0;
-    *(s32 *)(p + 0xC) = 0;
-    *(s32 *)(p + 0x24) = 0;
+void func_09C56DA8_game_sub(Unk09D19760_19BC0 *p) {
+    p->unk4 = 3;
+    p->unk8 = 0;
+    p->unkC = 0;
+    p->unk24 = 0;
 }

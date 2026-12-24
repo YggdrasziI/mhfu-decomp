@@ -1,3 +1,4 @@
+#include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 /* unit_09D24708: module em75 (ULES01213)
@@ -54,7 +55,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern char D_09D542F0_em75[];
 extern char D_09D54308_em75[];
 extern char D_09D54350_em75[];
@@ -100,8 +101,8 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-static inline char *get_a(void) { return D_09D19760 + 0x19040; }
-static inline char *get_b(void) { return D_09D19760 + 0x19460; }
+static inline char *get_a(void) { return D_09D19760->unk19040[0]; }
+static inline char *get_b(void) { return D_09D19760->unk19460[0]; }
 
 static inline void set_pm(Obj *o) {
     PMF pm = &C::v7;

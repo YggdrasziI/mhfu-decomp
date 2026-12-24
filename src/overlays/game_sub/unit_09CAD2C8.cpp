@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CAD2C8_game_sub.
  */
+#include "unk_nodes.h"
 
 /* func_09CAD2C8_game_sub: allocates an object (func_09C2FE20_game_sub), calls
  * its virtual at +0x18, initialises it (func_09CAFDD8_game_sub), copies four
@@ -54,11 +55,11 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern F2 D_09CF6878_game_sub;
 extern f32 D_09CF6880_game_sub;
 extern s32 __ptmf_test(f32 *);
-extern Obj *func_09C2FE20_game_sub(char *);
+extern Obj *func_09C2FE20_game_sub(Unk09D19760 *);
 extern void func_09CAFDD8_game_sub(Obj *, s32, s32, s32, s32, s32);
 extern u8 func_09CAFDF0_game_sub(Obj *);
 
@@ -72,7 +73,7 @@ static inline void vec_copy(Vec *src, Vec *dst) {
 s32 func_09CAD2C8_game_sub(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
                            Vec *arg5, Vec *arg6, Vec *arg7, Vec *arg8, s32 arg9, s32 arg10) {
     Obj *o;
-    char *g;
+    Unk09D19760 *g;
     F3 sp34;
 
     o = func_09C2FE20_game_sub(D_09D19760_game_sub);
@@ -92,12 +93,12 @@ s32 func_09CAD2C8_game_sub(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
     g = D_09D19760_game_sub;
     o->prev = 0;
     o->next = 0;
-    if (*(Obj **)(g + 0x19030) != 0) {
-        o->next = *(Obj **)(g + 0x19030);
-        (*(Obj **)(g + 0x19030))->prev = o;
+    if (g->unk19030.unk0 != 0) {
+        o->next = (Obj *)g->unk19030.unk0;
+        g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
     }
-    *(Obj **)(g + 0x19030) = o;
-    *(s32 *)(g + 0x19034) += 1;
+    g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+    g->unk19030.unk4 += 1;
     if ((u8)func_09CAFDF0_game_sub(o) == 0) {
         sp34.a = D_09CF6878_game_sub.a;
         sp34.b = D_09CF6878_game_sub.b;

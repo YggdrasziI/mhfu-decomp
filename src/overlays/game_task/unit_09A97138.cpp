@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A97138_game_task.
  */
+#include "unk_nodes.h"
 
 /* func_09A97138_game_task (0x09A97138, size 0xE38)
  *
@@ -30,7 +31,7 @@ typedef struct Vec {
 
 extern "C" {
 
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 
 extern void func_08862BB8(char *, u16, u8);
 extern u8 func_08864408(char *, s32, float);
@@ -41,7 +42,7 @@ extern void func_088D1978(char *arg0, u16 arg1);
 extern void func_09A97F70_game_task(char *, float *, u8, s16);
 extern void func_09A981D8_game_task(char *, u16);
 extern void func_09A98A10_game_task(char *, s32);
-extern char *func_09C34360(char *, u16);
+extern char *func_09C34360(Unk09D19760 *, u16);
 
 struct VecC {
     float x;
@@ -86,7 +87,7 @@ void func_09A97138_game_task(char *arg0) {
     u16 id;
 
     scale.set(1.0f, 1.0f, 1.0f, 0.0f);
-    a = D_09D19760 + 0x19040;
+    a = D_09D19760->unk19040[0];
     if (*(u16 *)(arg0 + 0x1138) != 0) {
         func_09A98A10_game_task(arg0, *(u16 *)(arg0 + 0x113A));
         return;

@@ -93,7 +93,7 @@ extern "C" {
 
 extern char *D_08A631A0;
 extern Unk09C18FD0 *D_09C18FD0;
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern s8 D_089AA1C8[];
 extern s16 D_09CF2160_game_sub[];
 extern s16 *D_09CF21F0_game_sub[];
@@ -105,7 +105,7 @@ extern u8 func_09C57070_game_sub(u8);
 extern void func_09B62FD0(Unk09C18FD0 *, Obj *, s32);
 extern void func_09B63338(Unk09C18FD0 *, Obj *, s32);
 extern void func_09ACB3E0(Owner *, s32, s32, s32, s32, Vec *, s32);
-extern char *func_09C336F0_game_sub(char *p, u8 count, u8 val, u8 mode);
+extern char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 extern void func_09C56DF8_game_sub(char *p, Obj *v);
 
 static inline void mtx_copy(Mtx *dst, Mtx *src) {

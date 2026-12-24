@@ -3,6 +3,7 @@
  * the position into the object matrix and takes mode and colour from a
  * record of func_09C343B0_game_sub; other kinds use a scaled identity times
  * the matrix at D_089CBBE4 + 0xCC0. Names are hypotheses. */
+#include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -57,10 +58,10 @@ typedef struct Obj2 {
 extern s32 *D_089CC000;
 extern char *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern Col D_09CD35F8_game_sub[];
 
-extern char *func_09C343B0_game_sub(char *, u16);
+extern char *func_09C343B0_game_sub(Unk09D19760 *, u16);
 extern void func_08862354(Mtx *, char *);
 extern void func_08862800(char *, u16, u8, u8, u8);
 extern void func_088629DC(char *, u16, u8, u8, u8);

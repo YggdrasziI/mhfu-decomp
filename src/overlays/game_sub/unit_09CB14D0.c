@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CB14D0_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 /* func_09CB14D0_game_sub: allocates an object (func_09C307D8_game_sub),
@@ -40,13 +41,8 @@ typedef struct Obj {
     u8 b98;             /* 0x98 */
 } Obj;
 
-typedef struct {
-    Obj *head;
-    s32 count;
-} List;
-
-extern char *D_09D19760_game_sub;
-extern Obj *func_09C307D8_game_sub(char *);
+extern Unk09D19760 *D_09D19760_game_sub;
+extern Obj *func_09C307D8_game_sub(Unk09D19760 *);
 extern void func_09C56ED8_game_sub(Obj *);
 extern s32 func_08866284(UnkObj_A *);
 extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
@@ -104,7 +100,7 @@ static inline void vec_rot_y(Vec *v, f32 a) {
 void func_09CB14D0_game_sub(s32 a, char *owner, Vec *pos, f32 x, f32 y, s32 c,
                             s32 d, s32 e, s32 f, s32 g, s32 h, u8 i) {
     Obj *o;
-    char *gl;
+    Unk09D19760 *gl;
     char *own;
     Vec v;
 
@@ -127,12 +123,12 @@ void func_09CB14D0_game_sub(s32 a, char *owner, Vec *pos, f32 x, f32 y, s32 c,
         gl = D_09D19760_game_sub;
         o->prev = 0;
         o->next = 0;
-        if (((List *)(gl + 0x19030))->head != 0) {
-            o->next = ((List *)(gl + 0x19030))->head;
-            ((List *)(gl + 0x19030))->head->prev = o;
+        if (gl->unk19030.unk0 != 0) {
+            o->next = (Obj *)gl->unk19030.unk0;
+            gl->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
         }
-        ((List *)(gl + 0x19030))->head = o;
-        ((List *)(gl + 0x19030))->count++;
+        gl->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+        gl->unk19030.unk4++;
         switch (o->w60 & 0xF) {
         case 4:
             own = o->owner;

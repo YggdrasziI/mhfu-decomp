@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09C64BD0_game_sub.
  * Owns the jump table jtbl_09CF9BC0_game_sub (6 words) in its .rodata.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -18,15 +19,15 @@ typedef struct Obj {
     u8 kind;
 } Obj;
 
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
-extern Obj *func_09C2DE08_game_sub(char *, s32);
+extern Obj *func_09C2DE08_game_sub(Unk09D19760 *, s32);
 extern void func_09C56ED8_game_sub(char *);
 extern void func_09C75620_game_sub(UnkObj_A *, u8, s32, float);
 
 void func_09C64BD0_game_sub(char *owner, u8 kind) {
     Obj *o;
-    char *w;
+    Unk09D19760 *w;
     s32 id;
 
     if (owner != 0 && (func_08865BAC((UnkObj_A *)owner) & 0xFF)) {
@@ -53,12 +54,12 @@ void func_09C64BD0_game_sub(char *owner, u8 kind) {
             w = D_09D19760_game_sub;
             o->prev = 0;
             o->next = 0;
-            if (*(Obj **)(w + 0x19030) != 0) {
-                o->next = *(Obj **)(w + 0x19030);
-                (*(Obj **)(w + 0x19030))->prev = o;
+            if (w->unk19030.unk0 != 0) {
+                o->next = (Obj *)w->unk19030.unk0;
+                w->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
             }
-            *(Obj **)(w + 0x19030) = o;
-            (*(s32 *)(w + 0x19034))++;
+            w->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+            w->unk19030.unk4++;
         }
     }
 }

@@ -1,3 +1,4 @@
+#include "unk_nodes.h"
 #pragma optimize_for_size off
 /* unit_09D1D5B8: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1D5B8_em75.
@@ -76,7 +77,7 @@ static inline void set_pm(Obj *o) {
 
 extern "C" {
 
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 
 void func_09D1D5B8_em75(Obj *o) {
     vec_set(&o->ang, 0.0f, ANG(*(s32 *)(o->owner + 0x1F4)), 0.0f, 0.0f);
@@ -84,9 +85,9 @@ void func_09D1D5B8_em75(Obj *o) {
     o->b61 = 0;
     o->b62 = 0;
     o->wC0 = o->w2C;
-    o->wC4 = D_09D19760 + 0x19040;
+    o->wC4 = D_09D19760->unk19040[0];
     o->wC8 = o->w30;
-    o->wCC = D_09D19760 + 0x19460;
+    o->wCC = D_09D19760->unk19460[0];
     o->v6();
     set_pm(o);
 }

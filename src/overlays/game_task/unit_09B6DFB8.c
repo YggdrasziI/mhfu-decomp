@@ -1,6 +1,7 @@
 /* unit_09B6DFB8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B6DFB8_game_task.
  */
+#include "unk_nodes.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -18,7 +19,7 @@ typedef struct Mtx {
     Vec r[4];
 } Mtx;
 
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern void func_08862354(Mtx *, char *);
 extern void func_0886171C(char *, s32, char *, s32);
 
@@ -124,8 +125,8 @@ static inline void mul33(Mtx *dst, Mtx *a, Mtx *b) {
     }
 }
 
-static inline char *get_a(char *g) { return g + 0x19040; }
-static inline char *get_b(char *g) { return g + 0x19460; }
+static inline char *get_a(Unk09D19760 *g) { return g->unk19040[0]; }
+static inline char *get_b(Unk09D19760 *g) { return g->unk19460[0]; }
 
 void func_09B6DFB8_game_task(char *o) {
     Mtx m;

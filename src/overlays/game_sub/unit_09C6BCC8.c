@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C6BCC8_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 
 /* func_09C6BCC8_game_sub, overlay game_sub.ovl (ULES01213): if the entity is
@@ -66,16 +67,11 @@ typedef struct Obj {
     u16 h200;
 } Obj;
 
-typedef struct {
-    Obj *head;
-    s32 count;
-} List;
-
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk089CC438 *D_089CC438;
 extern char *D_09C121B0;
 extern s16 D_09CE9D30_game_sub[];
-extern Obj *func_09C2E478_game_sub(char *);
+extern Obj *func_09C2E478_game_sub(Unk09D19760 *);
 extern void func_09C56ED8_game_sub(Obj *);
 extern void func_09AB36E8(char *, Rec *);
 
@@ -122,7 +118,7 @@ static inline void rot_yp(Vec *v, f32 a) {
 
 void func_09C6BCC8_game_sub(Ent *ent, u8 a, s32 b) {
     Obj *o;
-    char *g;
+    Unk09D19760 *g;
     u8 *h;
     Vec v;
 
@@ -163,12 +159,12 @@ void func_09C6BCC8_game_sub(Ent *ent, u8 a, s32 b) {
             g = D_09D19760_game_sub;
             o->prev = 0;
             o->next = 0;
-            if (((List *)(g + 0x19030))->head != 0) {
-                o->next = ((List *)(g + 0x19030))->head;
-                ((List *)(g + 0x19030))->head->prev = o;
+            if (g->unk19030.unk0 != 0) {
+                o->next = (Obj *)g->unk19030.unk0;
+                g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
             }
-            ((List *)(g + 0x19030))->head = o;
-            ((List *)(g + 0x19030))->count++;
+            g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+            g->unk19030.unk4++;
         }
     }
 }

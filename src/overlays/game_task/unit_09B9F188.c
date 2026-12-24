@@ -1,6 +1,7 @@
 /* unit_09B9F188: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B9F188_game_task.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -19,7 +20,7 @@ typedef struct Mtx {
 extern u32 *D_089CC000;
 extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 
 extern void func_08862354(Mtx *, char *);
 extern void func_08862D34(char *, u16, u8);
@@ -146,14 +147,14 @@ void func_09B9F188_game_task(char *o, char *pos) {
     Mtx m;
     char *a;
     char *b;
-    char *g;
+    Unk09D19760 *g;
     f32 sx, sy, sz;
     f32 px, py, pz;
     f32 ang;
 
     g = D_09D19760;
-    a = g + 0x19040;
-    b = g + 0x19460;
+    a = g->unk19040[0];
+    b = g->unk19460[0];
     if (is_here(o)) {
         GE_PUT(0xDBFF0006);
         GE_PUT(0xE7000001);

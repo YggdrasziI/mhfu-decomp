@@ -3,6 +3,8 @@
  * Owns 0x09B0D9F0 (16 bytes: 13041.0f, 0, 8456.0f, 0) and the pointer to a
  * virtual member at 0x09B0DA00 ({0, 0x24, 0} (C::v7)), 12 bytes.
  */
+#include "unk_nodes.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -63,8 +65,8 @@ typedef struct Obj {
 
 extern "C" {
 
-extern char *D_09D19760;
-extern Obj *func_09C30ED8(char *);
+extern Unk09D19760 *D_09D19760;
+extern Obj *func_09C30ED8(Unk09D19760 *);
 extern void func_09C56ED8(Obj *);
 extern u8 func_09AF5210_lobby_task(Obj *);
 
@@ -137,15 +139,15 @@ static inline void mtx_identity(Mtx *dst) {
     }
 }
 
-static inline void link(char *g, Obj *o) {
+static inline void link(Unk09D19760 *g, Obj *o) {
     o->prev = 0;
     o->next = 0;
-    if (*(Obj **)(g + 0x19030) != 0) {
-        o->next = *(Obj **)(g + 0x19030);
-        (*(Obj **)(g + 0x19030))->prev = o;
+    if (g->unk19030.unk0 != 0) {
+        o->next = (Obj *)g->unk19030.unk0;
+        g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
     }
-    *(Obj **)(g + 0x19030) = o;
-    (*(s32 *)(g + 0x19034))++;
+    g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+    g->unk19030.unk4++;
 }
 
 void func_09AF46B0_lobby_task(u8 kind, Vec *pos, Mtx *mtx, char *owner, s16 delay) {

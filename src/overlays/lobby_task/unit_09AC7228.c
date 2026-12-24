@@ -1,6 +1,7 @@
 /* unit_09AC7228: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AC7228_lobby_task.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
@@ -18,7 +19,7 @@ typedef struct Vec {
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_09CFB898;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern Vec D_09B087C0_lobby_task;
 extern char D_09B087D0_lobby_task[];
 extern char D_09B08818_lobby_task[];
@@ -98,12 +99,12 @@ static inline s32 window(UnkObj_A *p, f32 a, f32 b) {
     return r;
 }
 
-static inline char *fx_a(char *g) {
-    return g + 0x19040;
+static inline char *fx_a(Unk09D19760 *g) {
+    return g->unk19040[0];
 }
 
-static inline char *fx_b(char *g) {
-    return g + 0x19460;
+static inline char *fx_b(Unk09D19760 *g) {
+    return g->unk19460[0];
 }
 
 void func_09AC7228_lobby_task(UnkObj_A *obj) {

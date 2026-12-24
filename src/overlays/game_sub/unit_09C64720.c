@@ -2,14 +2,16 @@
  *
  * Bounds (hypothesis): one function, func_09C64720_game_sub.
  */
+#include "unk_nodes.h"
+
 /* game_sub.ovl 0x09C64720 */
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 
 extern s16 D_09CE8F10_game_sub[];
-extern char *D_09D19760_game_sub;
-extern void func_09C33870_game_sub(char *, s32, s32);
+extern Unk09D19760 *D_09D19760_game_sub;
+extern void func_09C33870_game_sub(Unk09D19760 *, s32, s32);
 extern void func_09C56F68_game_sub(char *);
 
 void func_09C64720_game_sub(char *p) {

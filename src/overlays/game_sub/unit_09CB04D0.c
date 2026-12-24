@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CB04D0_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 /* func_09CB04D0_game_sub: if a is non-null and the entity b passes
@@ -25,19 +26,14 @@ typedef struct Obj {
     char *ent;
 } Obj;
 
-typedef struct {
-    Obj *head;
-    s32 count;
-} List;
-
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
-extern Obj *func_09C30660_game_sub(char *, u8);
+extern Obj *func_09C30660_game_sub(Unk09D19760 *, u8);
 extern void func_09C56ED8_game_sub(Obj *);
 
 void func_09CB04D0_game_sub(void *a, char *ent) {
     Obj *o;
-    char *g;
+    Unk09D19760 *g;
 
     if (a != 0 && (u8)func_08865BAC((UnkObj_A *)ent) != 0) {
         o = func_09C30660_game_sub(D_09D19760_game_sub, *(u8 *)(ent + 0x1E8));
@@ -49,12 +45,12 @@ void func_09CB04D0_game_sub(void *a, char *ent) {
             g = D_09D19760_game_sub;
             o->prev = 0;
             o->next = 0;
-            if (((List *)(g + 0x19030))->head != 0) {
-                o->next = ((List *)(g + 0x19030))->head;
-                ((List *)(g + 0x19030))->head->prev = o;
+            if (g->unk19030.unk0 != 0) {
+                o->next = (Obj *)g->unk19030.unk0;
+                g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
             }
-            ((List *)(g + 0x19030))->head = o;
-            ((List *)(g + 0x19030))->count++;
+            g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+            g->unk19030.unk4++;
         }
     }
 }

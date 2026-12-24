@@ -1,6 +1,7 @@
 /* unit_09A747F0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A747F0_lobby_task.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 
 /* Scene state machine step (state at +0x1C): returns to the hall scene (camera,
@@ -44,7 +45,7 @@ extern Unk089CC438 *D_089CC438;
 extern char *D_089CC01C;
 extern char *D_08A62D8C;
 extern char *D_08A62D90;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern char *D_09CFB898;
 extern s32 D_09A4F0C4;
 extern VObj **D_09A4F060;
@@ -63,7 +64,7 @@ extern void func_088C6B84(char *);
 extern void func_088C6D2C(char *);
 extern void func_09C1AEC0(char *);
 extern void func_09C1C0F0(char *, s32);
-extern void func_09C2C0F8(char *);
+extern void func_09C2C0F8(Unk09D19760 *);
 extern void func_09C57BA0(char *, s32);
 extern void func_09C9A010(char *);
 extern void func_09A6C180_lobby_task(char *);

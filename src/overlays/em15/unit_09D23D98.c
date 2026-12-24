@@ -25,7 +25,7 @@ typedef struct Vec {
 extern char *D_08A631A0;
 extern char *D_09A4F0D0;
 extern Unk09C18FD0 *D_09C18FD0;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern UnkRec1D0_A D_09BB89B0[];
 extern char D_09D305F0_em15[];
 extern char D_09D30608_em15[];
@@ -58,12 +58,12 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-static inline char *get_a(char *g, u8 i) {
-    return g + i * 0x20 + 0x194A0;
+static inline char *get_a(Unk09D19760 *g, u8 i) {
+    return g->unk194A0[i];
 }
 
-static inline char *get_b(char *g, u8 i) {
-    return g + i * 0x10 + 0x19A20;
+static inline char *get_b(Unk09D19760 *g, u8 i) {
+    return g->unk19A20[i];
 }
 
 void func_09D23D98_em15(UnkObj_A *p, s32 kind) {

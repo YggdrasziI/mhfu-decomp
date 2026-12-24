@@ -1,6 +1,7 @@
 /* unit_09C56F68: 0x09C56F68-0x09C56FB0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C56F68_game_sub.
  */
+#include "unk_nodes.h"
 
 /* func_09C56F68_game_sub: clears bit 0 of the flags at 0x48, then, when the
  * byte at 0x41 and the word at 0x44 are set, passes that word to
@@ -9,8 +10,8 @@
 typedef unsigned char u8;
 typedef int s32;
 
-extern char *D_09D19760_game_sub;
-extern void func_09C33870_game_sub(char *, s32, s32);
+extern Unk09D19760 *D_09D19760_game_sub;
+extern void func_09C33870_game_sub(Unk09D19760 *, s32, s32);
 
 void func_09C56F68_game_sub(char *p)
 {

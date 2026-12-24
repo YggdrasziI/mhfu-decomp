@@ -4,6 +4,8 @@
  * and 0x09D264F0 ({0, 0x20, 0} = C::v6), 12 bytes each, 8-aligned.
  * The 8-alignment comes from the link (`section_align` of em33).
  */
+#include "unk_nodes.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
@@ -25,8 +27,8 @@ typedef void (C::*PMF)();
 
 extern "C" {
 
-extern char *D_09D19760;
-extern char *func_09C336F0(char *p, u8 count, u8 val, u8 mode);
+extern Unk09D19760 *D_09D19760;
+extern char *func_09C336F0(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 extern void func_09C56DF8(char *p, char *v);
 
 void func_09D208D8_em33(char *o) {
@@ -34,8 +36,8 @@ void func_09D208D8_em33(char *o) {
 
     *(s32 *)(o + 0x80) = *(s32 *)(o + 0x2C);
     *(s32 *)(o + 0x88) = *(s32 *)(o + 0x30);
-    *(char **)(o + 0x84) = D_09D19760 + 0x19040;
-    *(char **)(o + 0x8C) = D_09D19760 + 0x19460;
+    *(char **)(o + 0x84) = D_09D19760->unk19040[0];
+    *(char **)(o + 0x8C) = D_09D19760->unk19460[0];
     *(s16 *)(o + 0x38) = 0;
     *(s16 *)(o + 0x60) = 0;
     *(s16 *)(o + 0x3A) = 0;

@@ -3,6 +3,7 @@
  * Draws the two layers of the trail of an object of the current scene.
  * Names are hypotheses read from the code.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -47,7 +48,7 @@ typedef struct Part {
 extern u32 *D_089CC000;
 extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern F3 D_09BFEDB0_game_task[2];
 extern F3 D_09BFEDC8_game_task[2];
 extern F3 D_09BFEDE0_game_task[6];
@@ -110,8 +111,8 @@ void func_09B72AB8_game_task(char *o, Part *part) {
     if ((s32)(*(u16 *)(o + 0x18) == cur_id((char *)D_089CC438)) != 0) {
         if (sub->b1 < 3) {
             idx = part->idx;
-            mdl = D_09D19760 + 0x19040;
-            pal = D_09D19760 + 0x19460;
+            mdl = D_09D19760->unk19040[0];
+            pal = D_09D19760->unk19460[0];
             side = *(s16 *)((char *)sub + idx * 12 + 0x42) & 1;
             i = 0;
             do {

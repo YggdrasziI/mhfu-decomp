@@ -6,6 +6,8 @@
  * func_09C6E020_game_sub and func_09C6E2B8_game_sub; their mangled member
  * names are resolved by config/ULES01213/game_sub.aliases.ld.
  */
+#include "unk_nodes.h"
+
 /* func_09C6DB38_game_sub, overlay game_sub.ovl (ULES01213)
  *
  * Clears 0x29/0x2A/0x38, allocates its record (func_09C336F0_game_sub); on
@@ -60,8 +62,8 @@ struct Obj {
 };
 
 extern "C" {
-extern char *D_09D19760_game_sub;
-char *func_09C336F0_game_sub(char *p, u8 count, u8 val, u8 mode);
+extern Unk09D19760 *D_09D19760_game_sub;
+char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 void func_09C56DF8_game_sub(char *p, Obj *v);
 void func_09C6DD10_game_sub(Obj *o);
 

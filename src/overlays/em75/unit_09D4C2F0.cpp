@@ -1,3 +1,4 @@
+#include "unk_nodes.h"
 #include "unk_game.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
@@ -35,7 +36,7 @@ extern "C" {
 extern char *D_09C121B0;
 extern Unk089CC438 *D_089CC438;
 extern char *D_09A4F0D0;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern s32 D_09D613E8_em75[];
 extern char D_09D61438_em75[];
 extern Vec D_09D61440_em75;
@@ -216,7 +217,7 @@ void func_09D4C2F0_em75(V24 *arg0) {
             vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
             k = func_088DE060(D_09A4F0D0, e->unk1E8);
             idx = k;
-            *(s32 *)(o + 0xE0) = func_09CAED10(0x1C, D_09D19760 + idx * 32 + 0x194A0, D_09D19760 + idx * 16 + 0x19A20,
+            *(s32 *)(o + 0xE0) = func_09CAED10(0x1C, D_09D19760->unk194A0[idx], D_09D19760->unk19A20[idx],
                                                4, 0x55, &pos, &rot, &scl, D_09D61450_em75, D_09D61478_em75,
                                                D_09D61530_em75, D_09D61550_em75);
         }

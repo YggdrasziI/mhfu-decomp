@@ -6,6 +6,7 @@
  * C is a placeholder class. VFPU code in asm blocks. Structure and member
  * names are hypotheses read from the code.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -103,7 +104,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern s16 D_09CF7F20_game_sub[];
 extern s16 D_09CF6CD8_game_sub[];
 extern s16 D_09CF6CE8_game_sub[];
@@ -138,7 +139,7 @@ extern Mtx *func_08865F68(Owner *, s32);
 extern u16 func_088900C4(char *, s32);
 extern void func_088D2B90(Owner *, Vec *, s16);
 extern u8 func_09BB0DA8(Owner *);
-extern Child *func_09C336F0_game_sub(char *p, u8 count, u8 val, u8 mode);
+extern Child *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 extern void func_09C56DF8_game_sub(Child *p, Obj *v);
 extern void func_09CB6040_game_sub(Obj *, Part *, Mtx *, s16);
 extern void func_09CB62B8_game_sub(Obj *, Part *, Mtx *, s16);

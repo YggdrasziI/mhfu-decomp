@@ -1,6 +1,7 @@
 /* unit_09B86E90: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B86E90_game_task.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 typedef int s32;
@@ -15,7 +16,7 @@ typedef struct Mtx {
 } __attribute__((aligned(16))) Mtx;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern s16 D_09C03C58_game_task[];
 extern void func_0886171C(char *, s32, char *, s32);
 extern void func_08862354(f32 *, char *);
@@ -111,8 +112,8 @@ static inline u8 is_local(char *o) {
 
 void func_09B86E90_game_task(char *o, char *pos) {
     f32 m[16] __attribute__((aligned(16)));
-    char *mdl = D_09D19760 + 0x19040;
-    char *pal = D_09D19760 + 0x19460;
+    char *mdl = D_09D19760->unk19040[0];
+    char *pal = D_09D19760->unk19460[0];
     s32 id;
     s32 n;
     s32 i;

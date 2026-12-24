@@ -32,7 +32,7 @@ extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_089CBBE4;
 extern char *D_09A4F0D0;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern UnkRec1D0_A D_09BB89B0[];
 extern char D_09D2F3F0_em83[];
 extern char D_09D2F418_em83[];
@@ -124,10 +124,10 @@ static inline void effect_100C(UnkObj_A *p) {
         pos.y = p->unk2CC;
         vec_scale(&scl, (Vec3 *)&p->unk220, 1.0f / D_09BB89B0[p->unk1E8].unk40[0]);
         vec_set(&ang, 0.0f, 0.0f, 0.0f, 0.0f);
-        func_09CACF28(0x100C, D_09D19760 + (u8)idx * 0x20 + 0x194A0, D_09D19760 + (u8)idx * 0x10 + 0x19A20, 0x15, 8,
+        func_09CACF28(0x100C, D_09D19760->unk194A0[(u8)idx], D_09D19760->unk19A20[(u8)idx], 0x15, 8,
                       &pos, &ang, &scl, D_09D2F3F0_em83, D_09D2F418_em83, D_09D2F460_em83);
         pos.y += 18.0f;
-        func_09CAE3D0(0x100C, D_09D19760 + 0x19040, D_09D19760 + 0x19460, 0x2A, 0xA,
+        func_09CAE3D0(0x100C, D_09D19760->unk19040[0], D_09D19760->unk19460[0], 0x2A, 0xA,
                       &pos, &ang, &scl, D_09D2F480_em83, D_09D2F4B8_em83);
     }
 }

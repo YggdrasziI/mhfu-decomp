@@ -1,6 +1,7 @@
 /* unit_09AF2B58: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AF2B58_lobby_task.
  */
+#include "unk_nodes.h"
 
 /* Creates the sprite node; member pointer to v7 on failure, else v6 after the virtual update.
  * Owns two pointers to virtual members: D_09B0D740 {0, 0x24, 0} and D_09B0D750 {0, 0x20, 0}. */
@@ -45,8 +46,8 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_09D19760;
-extern char *func_09C336F0(char *p, u8 count, u8 val, u8 mode);
+extern Unk09D19760 *D_09D19760;
+extern char *func_09C336F0(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 extern void func_09C56DF8(char *p, Obj *v);
 
 void func_09AF2B58_lobby_task(Obj *o) {

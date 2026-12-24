@@ -1,3 +1,4 @@
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -70,7 +71,7 @@ typedef struct Obj {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern s16 D_09D53EF8_em75[];
 extern char *D_09D53F70_em75[];
 extern char *D_09D53FE8_em75[];
@@ -135,8 +136,8 @@ void func_09D23DF0_em75(Obj *o) {
         vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
         vec_set(&ang, 0.0f, ANG(o->owner->unk1F4), 0.0f, 0.0f);
         vec_set(&spin, 0.0f, 0.0f, (D2R(1.0f) + D2R(1.0f) * func_088526B4(D_089CC438)) / 30.0f, 0.0f);
-        char *b = D_09D19760 + 0x19460;
-        char *a = D_09D19760 + 0x19040;
+        char *b = D_09D19760->unk19460[0];
+        char *a = D_09D19760->unk19040[0];
         func_09CADA50(0x112D, a, b, 0x4A, 0x1E, &pos, &ang, &scl,
                       D_09D540B8_em75[o->state], &spin, D_09D540C0_em75, D_09D540F8_em75);
         o->h3A++;
@@ -146,8 +147,8 @@ void func_09D23DF0_em75(Obj *o) {
         vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
         vec_set(&ang, 0.0f, ANG(o->owner->unk1F4), 0.0f, 0.0f);
         vec_set(&spin, 0.0f, 0.0f, (D2R(1.0f) + D2R(1.0f) * func_088526B4(D_089CC438)) / 30.0f, 0.0f);
-        char *b = D_09D19760 + 0x19460;
-        char *a = D_09D19760 + 0x19040;
+        char *b = D_09D19760->unk19460[0];
+        char *a = D_09D19760->unk19040[0];
         func_09CADA50(0x112D, a, b, 0x4A, 0x1E, &pos, &ang, &scl,
                       D_09D54190_em75[o->state], &spin, D_09D54198_em75, D_09D541D0_em75);
         o->h3A++;
@@ -157,7 +158,7 @@ void func_09D23DF0_em75(Obj *o) {
         vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
         vec_set(&ang, 0.0f, ANG(o->owner->unk1F4), 0.0f, 0.0f);
         vec_set(&spin, 0.0f, 0.0f, (D2R(1.0f) + D2R(1.0f) * func_088526B4(D_089CC438)) / 30.0f, 0.0f);
-        func_09CADA50(0x112D, D_09D19760 + 0x19040, D_09D19760 + 0x19460, 0x4A, 0x1E, &pos, &ang, &scl,
+        func_09CADA50(0x112D, D_09D19760->unk19040[0], D_09D19760->unk19460[0], 0x4A, 0x1E, &pos, &ang, &scl,
                       D_09D54268_em75[o->state], &spin, D_09D54270_em75, D_09D542A8_em75);
         o->h3A++;
     }

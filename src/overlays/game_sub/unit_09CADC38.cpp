@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CADC38_game_sub.
  */
+#include "unk_nodes.h"
 
 /* func_09CADC38_game_sub (game_sub.ovl, ULES01213)
  *
@@ -64,9 +65,9 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 
-extern Obj *func_09C2FE20_game_sub(char *p);
+extern Obj *func_09C2FE20_game_sub(Unk09D19760 *p);
 extern void func_09CAFDD8_game_sub(Obj *o, s32 a, s32 b, s32 c, s32 d, s32 e);
 extern u8 func_09CAFDF0_game_sub(Obj *o);
 
@@ -93,7 +94,7 @@ static inline void set_pm7(Obj *o) {
 
 s32 func_09CADC38_game_sub(s32 a, s32 b, s32 c, s32 d, s32 e, Vec *p0, Vec *p1, Vec *p2, s32 r0, s32 r1, s32 r2, s32 r3) {
     Obj *o;
-    char *base;
+    Unk09D19760 *base;
 
     o = func_09C2FE20_game_sub(D_09D19760_game_sub);
     if (o == 0) {
@@ -113,12 +114,12 @@ s32 func_09CADC38_game_sub(s32 a, s32 b, s32 c, s32 d, s32 e, Vec *p0, Vec *p1, 
     base = D_09D19760_game_sub;
     o->prev = 0;
     o->next = 0;
-    if (*(Obj **)(base + 0x19030) != 0) {
-        o->next = *(Obj **)(base + 0x19030);
-        (*(Obj **)(base + 0x19030))->prev = o;
+    if (base->unk19030.unk0 != 0) {
+        o->next = (Obj *)base->unk19030.unk0;
+        base->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
     }
-    *(Obj **)(base + 0x19030) = o;
-    (*(s32 *)(base + 0x19034))++;
+    base->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+    base->unk19030.unk4++;
     if (func_09CAFDF0_game_sub(o) == 0) {
         set_pm7(o);
         return -1;

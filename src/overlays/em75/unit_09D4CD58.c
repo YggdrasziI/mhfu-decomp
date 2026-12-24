@@ -1,6 +1,7 @@
 /* unit_09D4CD58: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D4CD58_em75.
  */
+#include "unk_nodes.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -61,9 +62,9 @@ typedef struct Obj {
 } Obj;
 
 extern char *D_09A4F0D0;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern u8 *func_08862768(char *, s32, s32);
-extern void func_09C34320(char *unused, Ucol *out);
+extern void func_09C34320(Unk09D19760 *unused, Ucol *out);
 extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
 extern void func_08862354(Mtx *, char *);
 extern void func_0886171C(char *, s32, char *, s32);
@@ -79,12 +80,12 @@ static inline void vec_mul(Vec *b, Vec *a, Vec *dst) {
     }
 }
 
-static inline char *get_a(char *g, s32 i) {
-    return g + i * 32 + 0x194A0;
+static inline char *get_a(Unk09D19760 *g, s32 i) {
+    return g->unk194A0[i];
 }
 
-static inline char *get_b(char *g, s32 i) {
-    return g + i * 16 + 0x19A20;
+static inline char *get_b(Unk09D19760 *g, s32 i) {
+    return g->unk19A20[i];
 }
 
 void func_09D4CD58_em75(Obj *o, char *a1) {
@@ -102,8 +103,8 @@ void func_09D4CD58_em75(Obj *o, char *a1) {
 
     switch (o->kind) {
     case 1:
-        mdl = (Mdl *)(D_09D19760 + 0x19040);
-        tex = D_09D19760 + 0x19460;
+        mdl = (Mdl *)(D_09D19760->unk19040[0]);
+        tex = D_09D19760->unk19460[0];
         idx = func_08862768(mdl->w0, 0x29, 0);
         func_09C34320(D_09D19760, &col);
         mat = &mdl->mat[*idx];

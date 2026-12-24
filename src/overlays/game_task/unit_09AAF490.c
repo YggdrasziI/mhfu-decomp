@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AAF490_game_task.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 
 /* func_09AAF490_game_task (game_task.ovl, ULES01213)
@@ -46,7 +47,7 @@ extern char D_09BB8120_game_task[];
 extern char D_09BB8148_game_task[];
 extern char *D_08A631A0;
 extern Unk089CC438 *D_089CC438;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 
 extern u8 func_08864408(char *, s32, float);
 extern u16 func_088900C4(char *, s32);
@@ -104,8 +105,8 @@ void func_09AAF490_game_task(char *o, s32 idx) {
             vec_zero(&v60);
             vec_set(&v50, 0.0f, 0.0f, 6.2831855f * ((f32)func_088900C4(D_08A631A0, 1) * 360.0f / 65536.0f / 360.0f), 0.0f);
             vec_set(&v40, 0.0f, 0.0f, 0.017453294f + 0.017453294f * func_088526B4(D_089CC438), 0.0f);
-            p3 = D_09D19760 + 0x19460;
-            p2 = D_09D19760 + 0x19040;
+            p3 = D_09D19760->unk19460[0];
+            p2 = D_09D19760->unk19040[0];
             func_09CAE948(0x214D, *(s32 *)(o + 0xC), p2, p3, 0x20, 4, 8, &v50,
                           o + 0x60, D_09BB8108_game_task, &v40, D_09BB8120_game_task, D_09BB8148_game_task);
         }
@@ -121,7 +122,7 @@ void func_09AAF490_game_task(char *o, s32 idx) {
             vec_zero(&v60);
             vec_set(&v50, 0.0f, 0.0f, 6.2831855f * ((f32)func_088900C4(D_08A631A0, 1) * 360.0f / 65536.0f / 360.0f), 0.0f);
             vec_set(&v40, 0.0f, 0.0f, 0.017453294f + 0.017453294f * func_088526B4(D_089CC438), 0.0f);
-            func_09CAE948(0x214D, *(s32 *)(o + 0xC), D_09D19760 + 0x19040, D_09D19760 + 0x19460, 0x20, 4, 0xD, &v50,
+            func_09CAE948(0x214D, *(s32 *)(o + 0xC), D_09D19760->unk19040[0], D_09D19760->unk19460[0], 0x20, 4, 0xD, &v50,
                           o + 0x60, D_09BB8108_game_task, &v40, D_09BB8120_game_task, D_09BB8148_game_task);
         }
     }

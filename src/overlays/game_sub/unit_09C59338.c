@@ -1,6 +1,7 @@
 /* unit_09C59338: func_09C59338_game_sub, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function.
  */
+#include "unk_nodes.h"
 
 /* func_09C59338_game_sub: allocates an object (func_09C2D7B0_game_sub),
  * initialises it, copies a vector into it and links it at the head of the
@@ -15,8 +16,8 @@ typedef struct {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_09D19760_game_sub;
-extern char *func_09C2D7B0_game_sub(char *arg0);
+extern Unk09D19760 *D_09D19760_game_sub;
+extern char *func_09C2D7B0_game_sub(Unk09D19760 *arg0);
 extern void func_09C56ED8_game_sub(char *e);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
@@ -29,7 +30,7 @@ static inline void vec_copy(Vec *dst, Vec *src) {
 void func_09C59338_game_sub(s16 a, u8 b, u8 c, Vec *v, f32 f)
 {
     char *o;
-    char *s;
+    Unk09D19760 *s;
 
     o = func_09C2D7B0_game_sub(D_09D19760_game_sub);
     if (o != 0) {
@@ -45,11 +46,11 @@ void func_09C59338_game_sub(s16 a, u8 b, u8 c, Vec *v, f32 f)
         s = D_09D19760_game_sub;
         *(char **)(o + 0x8) = 0;
         *(char **)(o + 0x4) = 0;
-        if (*(char **)(s + 0x19030) != 0) {
-            *(char **)(o + 0x4) = *(char **)(s + 0x19030);
-            *(char **)(*(char **)(s + 0x19030) + 0x8) = o;
+        if (s->unk19030.unk0 != 0) {
+            *(char **)(o + 0x4) = (char *)s->unk19030.unk0;
+            s->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
         }
-        *(char **)(s + 0x19030) = o;
-        (*(s32 *)(s + 0x19034))++;
+        s->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+        s->unk19030.unk4++;
     }
 }

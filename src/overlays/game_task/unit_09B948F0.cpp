@@ -8,6 +8,7 @@
  * each, 8-aligned).
  * Names are hypotheses read from the code.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -123,7 +124,7 @@ struct Obj {
 extern "C" {
 
 extern char *D_09D1A060;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern char *D_09A4F0D0;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62D8C;
@@ -358,20 +359,20 @@ static inline void play(Owner *w, s32 id, s32 arg, Vec *pos, s32 k) {
     func_09ACB3E0_game_task(w, id, D_089AA1C8[w->b1E8], func_08866284(w), arg, pos, k);
 }
 
-static inline char *get_a(char *g, s32 i) {
-    return g + i * 0x20 + 0x19040;
+static inline char *get_a(Unk09D19760 *g, s32 i) {
+    return g->unk19040[i];
 }
 
-static inline char *get_b(char *g, s32 i) {
-    return g + i * 0x10 + 0x19460;
+static inline char *get_b(Unk09D19760 *g, s32 i) {
+    return g->unk19460[i];
 }
 
-static inline char *get_a2(char *g, s32 i) {
-    return g + i * 0x20 + 0x194A0;
+static inline char *get_a2(Unk09D19760 *g, s32 i) {
+    return g->unk194A0[i];
 }
 
-static inline char *get_b2(char *g, s32 i) {
-    return g + i * 0x10 + 0x19A20;
+static inline char *get_b2(Unk09D19760 *g, s32 i) {
+    return g->unk19A20[i];
 }
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))

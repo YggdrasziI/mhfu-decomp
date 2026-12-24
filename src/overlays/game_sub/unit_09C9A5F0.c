@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C9A5F0_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 /* func_09C9A5F0_game_sub: if arg1 is non-null and func_08865BAC(arg1) is
@@ -13,14 +14,14 @@
 typedef int s32;
 typedef unsigned char u8;
 
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
-extern char *func_09C2F6D8_game_sub(char *);
+extern char *func_09C2F6D8_game_sub(Unk09D19760 *);
 extern void func_09C56ED8_game_sub(char *);
 
 void func_09C9A5F0_game_sub(u8 arg0, char *arg1) {
     char *o;
-    char *g;
+    Unk09D19760 *g;
 
     if (arg1 != 0 && (u8)func_08865BAC((UnkObj_A *)arg1) != 0) {
         o = func_09C2F6D8_game_sub(D_09D19760_game_sub);
@@ -31,12 +32,12 @@ void func_09C9A5F0_game_sub(u8 arg0, char *arg1) {
             g = D_09D19760_game_sub;
             *(char **)(o + 0x8) = 0;
             *(char **)(o + 0x4) = 0;
-            if (*(char **)(g + 0x19030) != 0) {
-                *(char **)(o + 0x4) = *(char **)(g + 0x19030);
-                *(char **)(*(char **)(g + 0x19030) + 0x8) = o;
+            if (g->unk19030.unk0 != 0) {
+                *(char **)(o + 0x4) = (char *)g->unk19030.unk0;
+                g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
             }
-            *(char **)(g + 0x19030) = o;
-            *(s32 *)(g + 0x19034) += 1;
+            g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+            g->unk19030.unk4 += 1;
         }
     }
 }

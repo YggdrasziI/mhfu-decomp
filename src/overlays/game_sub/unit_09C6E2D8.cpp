@@ -7,6 +7,7 @@
  * non-6 arm: the folded `== 5` compare leaves the dead `li v0, 5` of the
  * original (and the a0 reload before func_09C6EE58_game_sub).
  */
+#include "unk_nodes.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -66,9 +67,9 @@ struct Obj {
 };
 
 extern "C" {
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern char *D_08A631A0;
-char *func_09C336F0_game_sub(char *p, u8 count, u8 val, u8 mode);
+char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 void func_09C56DF8_game_sub(char *p, Obj *v);
 u16 func_088900C4(char *, s32);
 void func_09C6E5D8_game_sub(Obj *obj);

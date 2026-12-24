@@ -1,6 +1,7 @@
 /* unit_09D4D7A0: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D4D7A0_em75.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 
 /* func_09D4D7A0_em75: per-frame update of a thrown object. The type at +0xD
@@ -121,7 +122,7 @@ extern s8 D_089AB79C[];
 extern s32 D_09A4F0C4;
 extern char *D_09A4F0D0;
 extern char *D_09C121B0;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern char *D_09D1A060;
 extern char *D_09D616F8_em75[];
 extern Row D_09D61820_em75[];
@@ -271,8 +272,8 @@ static inline u16 cur_id(char *g) {
     return *(u16 *)(g + 0x6AF0E);
 }
 
-static inline char *get_a(char *g) { return g + 0x19040; }
-static inline char *get_b(char *g) { return g + 0x19460; }
+static inline char *get_a(Unk09D19760 *g) { return g->unk19040[0]; }
+static inline char *get_b(Unk09D19760 *g) { return g->unk19460[0]; }
 
 /* One inline per constant: a shared one would give a single constant. */
 #define FINISH(name)                   \
@@ -413,7 +414,7 @@ void func_09D4D7A0_em75(Obj *o) {
                 vec_copy(&o->pos, &pos);
                 vec_set(&scl, s, s, s, 0.0f);
                 vec_set(&rot, 0.0f, 0.0f, 0.0f, 0.0f);
-                func_09CAD6A8(0x102E, D_09D19760 + (u8)k * 0x20 + 0x194A0, D_09D19760 + (u8)k * 0x10 + 0x19A20, 2, 0x12,
+                func_09CAD6A8(0x102E, D_09D19760->unk194A0[(u8)k], D_09D19760->unk19A20[(u8)k], 2, 0x12,
                               &o->pos, &rot, &scl, D_09D61B00_em75, D_09D61B48_em75, D_09D61B90_em75);
                 finish3(o);
                 return;

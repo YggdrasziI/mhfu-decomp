@@ -9,6 +9,8 @@
  * +0x1AB20. C++ for the virtual call; speed setting for the
  * guarded list loop. */
 
+#include "unk_nodes.h"
+
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -25,13 +27,13 @@ struct Node {
 
 extern "C" {
 
-extern void func_08859C40(char *, Node *);
+extern void func_08859C40(void *, Node *);
 extern void func_09C56DA8_game_sub(char *);
 
-#define HEAD (*(Node **)(p + 0x19030))
-#define COUNT (*(s32 *)(p + 0x19034))
+#define HEAD (*(Node **)&p->unk19030.unk0)
+#define COUNT (p->unk19030.unk4)
 
-void func_09C2C0F8_game_sub(char *p) {
+void func_09C2C0F8_game_sub(Unk09D19760 *p) {
     Node *node;
     Node *next;
     Node *prev;
@@ -74,13 +76,13 @@ void func_09C2C0F8_game_sub(char *p) {
         if (node != 0) {
             node->vfunc_08(1);
         }
-        func_08859C40(p + 0x19004, node);
+        func_08859C40(&p->unk19004, node);
     next_node:
         node = next;
     }
-    for (i = 0, q = p; i < 0x100; i++, q += 0x30) {
-        if (*(u8 *)(p + i + 0x19AB2) != 0) {
-            *(u8 *)(p + i + 0x19AB2) = 0;
+    for (i = 0, q = (char *)p; i < 0x100; i++, q += 0x30) {
+        if (p->unk19AB2[i] != 0) {
+            p->unk19AB2[i] = 0;
             func_09C56DA8_game_sub(q + 0x1AB20);
         }
     }

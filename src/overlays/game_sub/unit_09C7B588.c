@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C7B588_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 /* func_09C7B588_game_sub: allocates an entry (func_09C2E958_game_sub), pushes
@@ -46,11 +47,11 @@ typedef struct Obj {
     u8 b330;
 } Obj;
 
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern char *D_08A631A0;
 
 extern u8 func_08865BAC(UnkObj_A *);
-extern Obj *func_09C2E958_game_sub(char *);
+extern Obj *func_09C2E958_game_sub(Unk09D19760 *);
 extern void func_09C56ED8_game_sub(Obj *);
 extern u16 func_088900C4(char *, s32);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
@@ -117,7 +118,7 @@ static inline void vec_xform(Vec *src, Mtx *m, Vec *dst) {
 
 void func_09C7B588_game_sub(UnkObj_A *ent, u8 node, u8 kind, u8 mode, Vec *pos, f32 f, u8 b330) {
     Obj *o;
-    char *g;
+    Unk09D19760 *g;
     Vec t;
     Mtx m;
     Mtx inv;
@@ -128,12 +129,12 @@ void func_09C7B588_game_sub(UnkObj_A *ent, u8 node, u8 kind, u8 mode, Vec *pos, 
             g = D_09D19760_game_sub;
             o->prev = 0;
             o->next = 0;
-            if (*(Obj **)(g + 0x19030) != 0) {
-                o->next = *(Obj **)(g + 0x19030);
-                (*(Obj **)(g + 0x19030))->prev = o;
+            if (g->unk19030.unk0 != 0) {
+                o->next = (Obj *)g->unk19030.unk0;
+                g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
             }
-            *(Obj **)(g + 0x19030) = o;
-            *(s32 *)(g + 0x19034) += 1;
+            g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+            g->unk19030.unk4 += 1;
             func_09C56ED8_game_sub(o);
             o->b24 = kind;
             o->ent = (char *)ent;

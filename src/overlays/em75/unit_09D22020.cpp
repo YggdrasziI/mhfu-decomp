@@ -1,3 +1,4 @@
+#include "unk_nodes.h"
 #pragma optimize_for_size off
 /* unit_09D22020: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D22020_em75.
@@ -43,8 +44,8 @@ typedef struct Obj {
 
 extern "C" {
 
-extern char *D_09D19760;
-extern char *func_09C336F0(char *p, u8 count, u8 val, u8 mode);
+extern Unk09D19760 *D_09D19760;
+extern char *func_09C336F0(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 extern void func_09C56DF8(char *p, Obj *v);
 
 static inline bool test(Obj *o) {

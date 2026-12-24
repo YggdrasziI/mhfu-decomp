@@ -1,11 +1,12 @@
 /* em21 0x09D21298: search a list for an entry of type 0x16 owned by a1. */
+#include "unk_nodes.h"
 
 typedef unsigned char u8;
 typedef int s32;
 typedef unsigned int u32;
 
-extern s32 D_09D19760;
-extern char *func_09C33980(s32 a0, s32 i);
+extern Unk09D19760 *D_09D19760;
+extern char *func_09C33980(Unk09D19760 *a0, s32 i);
 
 s32 func_09D21298_em21(s32 a0, s32 a1) {
     s32 i;

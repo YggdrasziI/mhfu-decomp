@@ -1,3 +1,4 @@
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 /* unit_09D4F100: module em75 (ULES01213)
@@ -29,7 +30,7 @@ extern "C" {
 
 extern char *D_09C121B0;
 extern char *D_09A4F0D0;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern char D_09D61E20_em75[];
 extern s32 D_09D61DE8_em75[];
 extern F2 D_09D621D8_em75;
@@ -71,8 +72,8 @@ void func_09D4F100_em75(V24 *arg0) {
         *(s32 *)(o + 0x38) = 0;
         *(u16 *)(o + 0x18) = e->unk29A;
         idx = (s8)func_088DE060(D_09A4F0D0, e->unk1E8);
-        *(char **)(o + 0xE4) = D_09D19760 + idx * 0x20 + 0x194A0;
-        *(char **)(o + 0xE8) = D_09D19760 + idx * 0x10 + 0x19A20;
+        *(char **)(o + 0xE4) = D_09D19760->unk194A0[idx];
+        *(char **)(o + 0xE8) = D_09D19760->unk19A20[idx];
         func_09B671B8(arg0);
         arg0->vfunc_24();
         {

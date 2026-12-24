@@ -3,6 +3,7 @@
  * Owns a pointer to virtual member at 0x09D3B5E8 ({0, 0x20, 0} = C::v6),
  * 12 bytes, 8-aligned (split as D_09D3B5E8_em40 + D_09D3B5F0_em40).
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -32,7 +33,7 @@ typedef struct Vec {
 extern "C" {
 extern UnkRec1D0_A D_09BB89B0[];
 extern Unk089CC438 *D_089CC438;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern f32 func_088526B4(Unk089CC438 *);
 void func_09D2F700_em40(C *arg0);
 }
@@ -73,8 +74,8 @@ void func_09D2F700_em40(C *arg0) {
     vec_set((Vec *)(o + 0x70), s, s, s, 0.0f);
     *(s32 *)(o + 0x80) = *(s32 *)(o + 0x2C);
     *(s32 *)(o + 0x88) = *(s32 *)(o + 0x30);
-    *(char **)(o + 0x84) = D_09D19760 + 0x19040;
-    *(char **)(o + 0x8C) = D_09D19760 + 0x19460;
+    *(char **)(o + 0x84) = D_09D19760->unk19040[0];
+    *(char **)(o + 0x8C) = D_09D19760->unk19460[0];
     set_pmf(o);
     arg0->v6();
 }

@@ -2,6 +2,8 @@
  *
  * Bounds (hypothesis): one function, func_09C6A558_game_sub.
  */
+#include "unk_nodes.h"
+
 /* func_09C6A558_game_sub (game_sub.ovl, ULES01213)
  *
  * Draws up to four layered parts of an effect from the counter at +0x38
@@ -68,7 +70,7 @@ typedef struct Obj {
 extern s32 *D_089CC000;
 extern char *D_089CBBE4;
 extern char *D_09A4F0D0;
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 
 extern s32 func_088DE060(char *, s32);
 extern void func_08862354(Mtx *, char *);
@@ -230,7 +232,7 @@ void func_09C6A558_game_sub(Obj *o) {
     char *tex;
     u8 idx;
     s8 r;
-    char *w;
+    Unk09D19760 *w;
     s32 *dl;
 
     *D_089CC000 = 0xDBFF0006;
@@ -299,8 +301,8 @@ void func_09C6A558_game_sub(Obj *o) {
         w = D_09D19760_game_sub;
         idx = r;
         k = (s16)(k - 4);
-        mdl = w + idx * 32 + 0x194A0;
-        tex = w + idx * 16 + 0x19A20;
+        mdl = w->unk194A0[idx];
+        tex = w->unk19A20[idx];
         mode2 = 9;
         if (k < 3) {
             s.y = s.x = 0.1f + 0.10000001f * k;

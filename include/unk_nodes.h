@@ -136,4 +136,70 @@ typedef struct Unk09C18FD0 {
     /* 0x50A0 */ Unk09C18FD0_50A0 unk50A0[96];
 } Unk09C18FD0;
 
+/* An element of the two tables at the end of Unk09D19760; func_09C56DA8 clears it. */
+typedef struct Unk09D19760_19BC0 {
+    /* 0x0 */ void *unk0; /* table of virtual functions */
+    /* 0x4 */ int unk4;
+    /* 0x8 */ int unk8;
+    /* 0xC */ int unkC;
+    char pad10[0x14];
+    /* 0x24 */ int unk24;
+    char pad28[0x8];
+} Unk09D19760_19BC0;
+
+/* The base of the elements of the list (constructor func_09C56E00, table D_089BDB38). The classes made from it add fields
+ * after it (sizes 0x60 to 0x470). */
+typedef struct Unk09D19760_19030_0 {
+    /* 0x0 */ void *unk0; /* table of virtual functions */
+    /* 0x4 */ struct Unk09D19760_19030_0 *unk4; /* next */
+    /* 0x8 */ struct Unk09D19760_19030_0 *unk8; /* previous */
+    char padC[0x14];
+    /* 0x20 */ int unk20; /* a number from unk1902C, and the kind in the high byte */
+    char pad24[0x8];
+    /* 0x2C */ char *unk2C; /* func_09C56EB8 sets these three: often an element of unk19040, unk19460 and unk190A0 */
+    /* 0x30 */ char *unk30;
+    /* 0x34 */ char *unk34;
+    char pad38[0x9];
+    /* 0x41 */ unsigned char unk41;
+    char pad42[0x2];
+    /* 0x44 */ int unk44;
+    /* 0x48 */ int unk48;
+    /* 0x4C */ int unk4C[3]; /* a pointer to member function in the C++ units */
+} Unk09D19760_19030_0;
+
+/* The list: many units only match when its two members are read as one structure. */
+typedef struct Unk09D19760_19030 {
+    /* 0x0 */ Unk09D19760_19030_0 *unk0; /* first element */
+    /* 0x4 */ int unk4; /* number of elements */
+} Unk09D19760_19030;
+
+/* The object of D_09D19760, 0x1DB20 bytes (constructor func_09C2BBD8, which gives the bounds of the tables): a heap, the
+ * list of the elements made in it, and tables. */
+typedef struct Unk09D19760 {
+    /* 0x0 */ unsigned char unk0;
+    /* 0x1 */ unsigned char unk1;
+    char pad2[0x2];
+    /* 0x4 */ char unk4[0x19000]; /* memory of the heap */
+    /* 0x19004 */ Unk09C18FD0_5000 unk19004; /* heap */
+    /* 0x1902C */ int unk1902C;
+    /* 0x19030 */ Unk09D19760_19030 unk19030;
+    char pad19038[0x8];
+    /* 0x19040 */ char unk19040[3][0x20];
+    /* 0x190A0 */ char unk190A0[3][0x140];
+    /* 0x19460 */ char unk19460[3][0x10];
+    /* 0x19490 */ unsigned char unk19490;
+    /* 0x19491 */ unsigned char unk19491;
+    /* 0x19492 */ unsigned char unk19492;
+    /* 0x19493 */ unsigned char unk19493;
+    char pad19494[0xC];
+    /* 0x194A0 */ char unk194A0[4][0x20];
+    /* 0x19520 */ char unk19520[4][0x140];
+    /* 0x19A20 */ char unk19A20[4][0x10];
+    /* 0x19A60 */ unsigned char unk19A60[82]; /* used elements of unk19BC0 */
+    /* 0x19AB2 */ unsigned char unk19AB2[256]; /* used elements of unk1AB20 */
+    char pad19BB2[0xE];
+    /* 0x19BC0 */ Unk09D19760_19BC0 unk19BC0[82];
+    /* 0x1AB20 */ Unk09D19760_19BC0 unk1AB20[256];
+} Unk09D19760;
+
 #endif

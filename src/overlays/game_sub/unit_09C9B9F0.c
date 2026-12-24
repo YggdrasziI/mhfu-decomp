@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C9B9F0_game_sub.
  */
-
+#include "unk_nodes.h"
 #pragma optimize_for_size off
 
 /* func_09C9B9F0_game_sub: releases the handle at +0x48 of every 0x50-byte
@@ -12,9 +12,9 @@
 typedef int s32;
 typedef unsigned char u8;
 
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 D_09CF3480_game_sub[];
-extern void func_09C33870_game_sub(char *, s32, s32);
+extern void func_09C33870_game_sub(Unk09D19760 *, s32, s32);
 extern void func_09C56F68_game_sub(char *);
 
 void func_09C9B9F0_game_sub(char *obj)

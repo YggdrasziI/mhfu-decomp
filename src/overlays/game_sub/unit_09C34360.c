@@ -1,6 +1,7 @@
 /* unit_09C34360: 0x09C34360-0x09C343B0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C34360_game_sub.
  */
+#include "unk_nodes.h"
 
 /* func_09C34360_game_sub: searches the 37-entry table D_09CD3438_game_sub
  * (12-byte records keyed by their first halfword) for the record whose key
@@ -16,7 +17,7 @@ typedef struct {
 
 extern Rec D_09CD3438_game_sub[];
 
-Rec *func_09C34360_game_sub(void *self, u16 id) {
+Rec *func_09C34360_game_sub(Unk09D19760 *self, u16 id) {
     s32 i;
     Rec *p;
 

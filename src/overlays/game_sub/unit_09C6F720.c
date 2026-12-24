@@ -16,6 +16,7 @@
  * float slots of the inlines are ordered as in the original; vec_scale takes
  * (src, s, dst) for its base registers.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -82,12 +83,12 @@ typedef struct Obj2 {
 extern u32 *D_089CC000;
 extern char *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 D_09CEABE8_game_sub[];
 extern u8 D_09CEABE9_game_sub[];
 extern u8 D_09CEABEA_game_sub[];
 
-extern void func_09C34320_game_sub(char *unused, Col *out);
+extern void func_09C34320_game_sub(Unk09D19760 *unused, Col *out);
 extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
 extern void func_08862354(Mtx *, char *);
 extern void func_08861C7C(char *arg0, char *arg1, Mtx *arg2, s32 arg3, u8 arg4, u32 arg5);

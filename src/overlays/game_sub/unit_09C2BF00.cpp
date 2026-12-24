@@ -10,6 +10,8 @@
  * virtual call through $t9.
  */
 
+#include "unk_nodes.h"
+
 typedef int s32;
 typedef unsigned char u8;
 
@@ -27,7 +29,7 @@ struct List {
 extern "C" {
 
 extern void func_08859C40(void *, Node *);
-extern void func_08859AE4(char *, char *, s32);
+extern void func_08859AE4(void *, char *, s32);
 extern void memset(void *, s32, s32);
 extern void func_09C56DA8_game_sub(char *);
 
@@ -49,7 +51,7 @@ static inline void unlink(List *l, Node *n) {
     l->count--;
 }
 
-void func_09C2BF00_game_sub(char *p) {
+void func_09C2BF00_game_sub(Unk09D19760 *p) {
     Node *n;
     Node *next;
     s32 i;
@@ -57,29 +59,29 @@ void func_09C2BF00_game_sub(char *p) {
     s32 j;
     char *q;
 
-    n = ((List *)(p + 0x19030))->head;
+    n = ((List *)&p->unk19030)->head;
     /* The repeated test is what gives the guard plus the beql top test. */
     if (n != 0) {
         if (n != 0) do {
             next = n->next;
-            unlink((List *)(p + 0x19030), n);
+            unlink((List *)&p->unk19030, n);
             if (n != 0) n->vfunc_08(1);
-            func_08859C40(p + 0x19004, n);
+            func_08859C40(&p->unk19004, n);
         } while ((n = next) != 0);
     }
-    ((List *)(p + 0x19030))->count = 0;
-    memset(p + 0x19A60, 0, 0x52);
-    memset(p + 0x19AB2, 0, 0x100);
-    for (i = 0, q = p; i < 0x52; i++, q += 0x30) func_09C56DA8_game_sub(q + 0x19BC0);
-    for (j = 0, r = p; j < 0x100; j++, r += 0x30) func_09C56DA8_game_sub(r + 0x1AB20);
-    func_08859AE4(p + 0x19004, p + 4, 0x19000);
-    *(s32 *)(p + 0x1902C) = 0;
-    *(u8 *)(p + 0x19490) = 0;
-    *(u8 *)(p + 0x19491) = 0;
-    *(u8 *)(p + 0x19492) = 0;
-    *(u8 *)(p + 0x19493) = 0;
-    *(u8 *)(p + 0) = 0;
-    *(u8 *)(p + 1) = 0;
+    ((List *)&p->unk19030)->count = 0;
+    memset(p->unk19A60, 0, 0x52);
+    memset(p->unk19AB2, 0, 0x100);
+    for (i = 0, q = (char *)p; i < 0x52; i++, q += 0x30) func_09C56DA8_game_sub(q + 0x19BC0);
+    for (j = 0, r = (char *)p; j < 0x100; j++, r += 0x30) func_09C56DA8_game_sub(r + 0x1AB20);
+    func_08859AE4(&p->unk19004, p->unk4, 0x19000);
+    p->unk1902C = 0;
+    p->unk19490 = 0;
+    p->unk19491 = 0;
+    p->unk19492 = 0;
+    p->unk19493 = 0;
+    p->unk0 = 0;
+    p->unk1 = 0;
 }
 
 }

@@ -2,13 +2,15 @@
  * Bounds (hypothesis): one function, func_09BA0538_game_task.
  * Same code as func_09C72398_game_sub (src/overlays/game_sub/unit_09C72398.c) with other symbols.
  */
+#include "unk_nodes.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 
 extern s16 D_09C0BA58_game_task[];
-extern char *D_09D19760;
-extern void func_09C33870(char *, s32, s32);
+extern Unk09D19760 *D_09D19760;
+extern void func_09C33870(Unk09D19760 *, s32, s32);
 extern void func_09C56F68(char *);
 
 void func_09BA0538_game_task(char *p) {

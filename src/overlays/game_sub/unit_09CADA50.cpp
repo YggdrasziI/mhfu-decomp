@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CADA50_game_sub.
  */
+#include "unk_nodes.h"
 
 /* func_09CADA50_game_sub (game_sub.ovl, ULES01213)
  *
@@ -63,15 +64,15 @@ static inline void vec_zero(Vec *dst) {
 }
 
 extern "C" {
-extern char *D_09D19760_game_sub;
-extern Obj *func_09C2FE20_game_sub(char *);
+extern Unk09D19760 *D_09D19760_game_sub;
+extern Obj *func_09C2FE20_game_sub(Unk09D19760 *);
 extern void func_09CAFDD8_game_sub(Obj *, s32, char *, char *, s32, s32);
 extern u8 func_09CAFDF0_game_sub(Obj *);
 
 s32 func_09CADA50_game_sub(s32 a0, char *a1, char *a2, s32 a3, s32 t0, Vec *t1, Vec *t2, Vec *t3,
                            char *s40, Vec *s44, char *s48, char *s4C) {
     Obj *o;
-    char *base;
+    Unk09D19760 *base;
     List *l;
 
     o = func_09C2FE20_game_sub(D_09D19760_game_sub);
@@ -92,12 +93,12 @@ s32 func_09CADA50_game_sub(s32 a0, char *a1, char *a2, s32 a3, s32 t0, Vec *t1, 
     base = D_09D19760_game_sub;
     o->prev = 0;
     o->next = 0;
-    if (((List *)(base + 0x19030))->head != 0) {
-        o->next = ((List *)(base + 0x19030))->head;
-        ((List *)(base + 0x19030))->head->prev = o;
+    if (base->unk19030.unk0 != 0) {
+        o->next = (Obj *)base->unk19030.unk0;
+        base->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
     }
-    ((List *)(base + 0x19030))->head = o;
-    ((List *)(base + 0x19030))->count++;
+    base->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+    base->unk19030.unk4++;
     if (func_09CAFDF0_game_sub(o) == 0) {
         PMF pm = &C::v7;
         if (pm) {

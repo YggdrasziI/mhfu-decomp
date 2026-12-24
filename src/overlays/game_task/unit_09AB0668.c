@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AB0668_game_task.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 /* func_09AB0668_game_task: if the entity passes func_08865BAC, allocates an
@@ -27,9 +28,9 @@ typedef struct Obj {
     Vec pos;
 } Obj;
 
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern u8 func_08865BAC(UnkObj_A *);
-extern Obj *func_09C32D08(char *, u8);
+extern Obj *func_09C32D08(Unk09D19760 *, u8);
 extern void func_09C56ED8(Obj *);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
@@ -41,7 +42,7 @@ static inline void vec_copy(Vec *dst, Vec *src) {
 
 void func_09AB0668_game_task(char *ent, Vec *v) {
     Obj *o;
-    char *g;
+    Unk09D19760 *g;
 
     if ((u8)func_08865BAC((UnkObj_A *)ent) != 0) {
         o = func_09C32D08(D_09D19760, *(u8 *)(ent + 0x1E8));
@@ -52,12 +53,12 @@ void func_09AB0668_game_task(char *ent, Vec *v) {
             g = D_09D19760;
             o->prev = 0;
             o->next = 0;
-            if (*(Obj **)(g + 0x19030) != 0) {
-                o->next = *(Obj **)(g + 0x19030);
-                (*(Obj **)(g + 0x19030))->prev = o;
+            if (g->unk19030.unk0 != 0) {
+                o->next = (Obj *)g->unk19030.unk0;
+                g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
             }
-            *(Obj **)(g + 0x19030) = o;
-            (*(s32 *)(g + 0x19034))++;
+            g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+            g->unk19030.unk4++;
         }
     }
 }

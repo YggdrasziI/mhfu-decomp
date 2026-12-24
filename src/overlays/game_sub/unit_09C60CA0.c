@@ -1,6 +1,7 @@
 /* unit_09C60CA0: overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C60CA0_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 /* func_09C60CA0_game_sub: when owner is set and func_08865BAC(owner) is
@@ -35,7 +36,7 @@ typedef struct Obj {
     Vec col;
 } Obj;
 
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_08865F24(UnkObj_A *, Vec *, s32);
 extern Obj *func_09C647B8_game_sub(char *, s32, s32);
@@ -64,7 +65,7 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
 
 void func_09C60CA0_game_sub(UnkObj_A *owner, s32 kind, s32 a2, s32 a3, f32 scale, Vec *col) {
     Obj *o;
-    char *w;
+    Unk09D19760 *w;
 
     if (owner != 0 && (func_08865BAC(owner) & 0xFF)) {
         o = func_09C647B8_game_sub((char *)owner, kind, a2);
@@ -86,12 +87,12 @@ void func_09C60CA0_game_sub(UnkObj_A *owner, s32 kind, s32 a2, s32 a3, f32 scale
             w = D_09D19760_game_sub;
             o->prev = 0;
             o->next = 0;
-            if (*(Obj **)(w + 0x19030) != 0) {
-                o->next = *(Obj **)(w + 0x19030);
-                (*(Obj **)(w + 0x19030))->prev = o;
+            if (w->unk19030.unk0 != 0) {
+                o->next = (Obj *)w->unk19030.unk0;
+                w->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
             }
-            *(Obj **)(w + 0x19030) = o;
-            (*(s32 *)(w + 0x19034))++;
+            w->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+            w->unk19030.unk4++;
         }
     }
 }

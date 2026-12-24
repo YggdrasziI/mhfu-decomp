@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A6C668_lobby_task.
  * Owns 0x09B033A0 (12 bytes of .data): pointer to member {0, -1, func_09A6CF80_lobby_task}.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 
 /* First step of the lobby scene (state at +0x1C): memory, start position, resources
@@ -63,7 +64,7 @@ extern Pos D_09CE1950[];
 extern char *D_09CE470C[][2];
 extern char *D_09CFB798;
 extern char *D_09CFB898;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern s32 D_09B031E0_lobby_task[];
 extern Ids D_09B03380_lobby_task[];
 extern Ids D_09B03382_lobby_task[];
@@ -101,8 +102,8 @@ extern s32 func_088FC4F4(char *);
 extern void func_09C19340(char *);
 extern void func_09C1E7A0(char *);
 extern void func_09C1E820(char *);
-extern void func_09C2BF00(char *);
-extern void func_09C34018(char *, char *, s32);
+extern void func_09C2BF00(Unk09D19760 *);
+extern void func_09C34018(Unk09D19760 *, char *, s32);
 extern u8 func_09A794C8_lobby_task(char *);
 extern u8 func_09A7B3E0_lobby_task(char *);
 extern u8 func_09A7B5A0_lobby_task(char *);

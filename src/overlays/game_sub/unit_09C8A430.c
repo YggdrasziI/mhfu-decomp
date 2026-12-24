@@ -1,6 +1,7 @@
 /* unit_09C8A430: 0x09C8A430-0x09C8A56C, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C8A430_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 /* func_09C8A430_game_sub: if the owner passes func_08865BAC and the
@@ -33,9 +34,9 @@ typedef struct Node {
     f32 f3C;
 } Node;
 
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
-extern Node *func_09C2EE50_game_sub(char *);
+extern Node *func_09C2EE50_game_sub(Unk09D19760 *);
 extern void func_09C56ED8_game_sub(Node *);
 extern s16 func_09C8FD00_game_sub(Vec *, void *, s32, s32, s32);
 extern s32 func_09C91320_game_sub(Vec *, s32, f32);
@@ -50,7 +51,7 @@ static inline void vec_copy(Vec *src, Vec *dst) {
 void func_09C8A430_game_sub(void *owner, s32 a, s32 b, f32 f) {
     Vec v;
     Node *n;
-    char *p;
+    Unk09D19760 *p;
 
     if (owner == 0) return;
     if ((u8)func_08865BAC((UnkObj_A *)owner) == 0) return;
@@ -67,10 +68,10 @@ void func_09C8A430_game_sub(void *owner, s32 a, s32 b, f32 f) {
     p = D_09D19760_game_sub;
     n->prev = 0;
     n->next = 0;
-    if (*(Node **)(p + 0x19030) != 0) {
-        n->next = *(Node **)(p + 0x19030);
-        (*(Node **)(p + 0x19030))->prev = n;
+    if (p->unk19030.unk0 != 0) {
+        n->next = (Node *)p->unk19030.unk0;
+        p->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)n;
     }
-    *(Node **)(p + 0x19030) = n;
-    (*(s32 *)(p + 0x19034))++;
+    p->unk19030.unk0 = (Unk09D19760_19030_0 *)n;
+    p->unk19030.unk4++;
 }

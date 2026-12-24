@@ -1,6 +1,7 @@
 /* unit_09C57BA0: 0x09C57BA0-0x09C57D08, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C57BA0_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -16,17 +17,17 @@ typedef unsigned short u16;
 typedef short s16;
 typedef float f32;
 
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk089CC438 *D_089CC438;
 
-extern char *func_09C2D5C0_game_sub(char *arg0, s32 arg1, s32 arg2);
+extern char *func_09C2D5C0_game_sub(Unk09D19760 *arg0, s32 arg1, s32 arg2);
 extern void func_09C56ED8_game_sub(char *e);
 extern void func_08865F24(UnkObj_A *arg0, char *arg1, s16 arg2);
 
 void func_09C57BA0_game_sub(char *p, s32 kind)
 {
     char *e;
-    char *b;
+    Unk09D19760 *b;
     s32 c;
 
     if (p != 0) {
@@ -39,12 +40,12 @@ void func_09C57BA0_game_sub(char *p, s32 kind)
             b = D_09D19760_game_sub;
             *(char **)(e + 0x8) = 0;
             *(char **)(e + 0x4) = 0;
-            if (*(char **)(b + 0x19030) != 0) {
-                *(char **)(e + 0x4) = *(char **)(b + 0x19030);
-                *(char **)(*(char **)(b + 0x19030) + 0x8) = e;
+            if (b->unk19030.unk0 != 0) {
+                *(char **)(e + 0x4) = (char *)b->unk19030.unk0;
+                b->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)e;
             }
-            *(char **)(b + 0x19030) = e;
-            *(s32 *)(b + 0x19034) += 1;
+            b->unk19030.unk0 = (Unk09D19760_19030_0 *)e;
+            b->unk19030.unk4 += 1;
             if (*(u8 *)(e + 0x24) == 1 && *(u8 *)(p + 0x1E9) == 0) {
                 if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 0) {
                     *(s32 *)(e + 0x48) |= 4;

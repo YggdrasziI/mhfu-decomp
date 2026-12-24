@@ -1,6 +1,7 @@
 /* unit_09AA9FE0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA9FE0_lobby_task.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -72,7 +73,7 @@ typedef struct Obj {
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_09A4F060;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern f32 D_09B07BA0_lobby_task;
 extern f32 D_09B07BA4_lobby_task;
 extern f32 D_09B07BA8_lobby_task;
@@ -142,7 +143,7 @@ void func_09AA9FE0_lobby_task(Obj *o) {
                 vec_set(&rot, 0.0f, 0.0f, ANG(0.1f * (f32)(func_088900C4(D_08A631A0, 1) % 24)), 0.0f);
                 s = 1.0f + 0.01f * (f32)(func_088900C4(D_08A631A0, 1) % 50);
                 vec_set(&scl, s, s, s, 0.0f);
-                func_09CADE18(0x104D, D_09D19760 + 0x19040, D_09D19760 + 0x19460,
+                func_09CADE18(0x104D, D_09D19760->unk19040[0], D_09D19760->unk19460[0],
                               (s16)((func_088900C4(D_08A631A0, 1) & 1) ? 0x48 : 0x5E), 0xD, &pos, &ang, &scl,
                               D_09B07BC0_lobby_task, &rot, D_09B07BE8_lobby_task, D_09B07C20_lobby_task);
             }

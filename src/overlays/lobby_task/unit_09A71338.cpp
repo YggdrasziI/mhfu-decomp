@@ -3,6 +3,7 @@
  * Owns the pointer to member at 0x09B036D0 ({0, -1, func_09A6CF80_lobby_task}).
  * Owns the pointer to member at 0x09B036E0 ({0, -1, func_09A78518_lobby_task}).
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -51,7 +52,7 @@ extern char *D_09A1FDDC;
 extern char *D_09A4F060;
 extern s32 D_09A4F0C4;
 extern s32 D_09A4F0D0;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern char *D_09B0FF88_lobby_task;
 extern char *D_09B22D70_lobby_task;
 extern char *D_09B23690_lobby_task;
@@ -79,7 +80,7 @@ extern void func_09A7C898_lobby_task(char *);
 extern void func_09A7D3C0_lobby_task(char *);
 extern void func_09AAEEA8_lobby_task(UnkObj_A *, s32, s32);
 extern void func_09ADC250_lobby_task(char *);
-extern void func_09C2C0F8(char *);
+extern void func_09C2C0F8(Unk09D19760 *);
 }
 
 #define STATE(p) (*(s32 *)((p) + 0x1C))

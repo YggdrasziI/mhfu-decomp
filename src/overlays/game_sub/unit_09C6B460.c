@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C6B460_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 #include "unk_objects.h"
 
@@ -56,18 +57,13 @@ typedef struct Obj {
     u16 h200;
 } Obj;
 
-typedef struct {
-    Obj *head;
-    s32 count;
-} List;
-
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk089CC438 *D_089CC438;
 
 extern u8 func_08865BAC(UnkObj_A *);
-extern Obj *func_09C2E478_game_sub(char *);
+extern Obj *func_09C2E478_game_sub(Unk09D19760 *);
 extern void func_09C56ED8_game_sub(Obj *);
-extern char *func_09C343B0_game_sub(char *, u16);
+extern char *func_09C343B0_game_sub(Unk09D19760 *, u16);
 extern char *func_08865F68(UnkObj_A *, s32);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern void func_09C6EDF0_game_sub(Obj *, Vec *, char *, Vec *);
@@ -218,7 +214,7 @@ void func_09C6B460_game_sub(Unk09A652A0 *owner, s32 kind) {
     Vec ang;
     Mtx *mt;
     Obj *o;
-    char *w;
+    Unk09D19760 *w;
     char *m;
     Unk089CC438 *g;
     u8 k;
@@ -242,12 +238,12 @@ void func_09C6B460_game_sub(Unk09A652A0 *owner, s32 kind) {
     w = D_09D19760_game_sub;
     o->prev = 0;
     o->next = 0;
-    if (((List *)(w + 0x19030))->head != 0) {
-        o->next = ((List *)(w + 0x19030))->head;
-        ((List *)(w + 0x19030))->head->prev = o;
+    if (w->unk19030.unk0 != 0) {
+        o->next = (Obj *)w->unk19030.unk0;
+        w->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
     }
-    ((List *)(w + 0x19030))->head = o;
-    ((List *)(w + 0x19030))->count++;
+    w->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+    w->unk19030.unk4++;
     switch (k) {
     case 3:
         vec_copy((Vec *)&owner->unk200, &o->pos);

@@ -1,6 +1,7 @@
 /* unit_09C5F6E0: func_09C5F6E0_game_sub, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 /* func_09C5F6E0_game_sub: picks a flag from the kind byte (kind 5 becomes 6
@@ -16,16 +17,16 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;
 
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
-extern char *func_09C2DB98_game_sub(char *);
+extern char *func_09C2DB98_game_sub(Unk09D19760 *);
 extern void func_09C56ED8_game_sub(char *);
 
 void func_09C5F6E0_game_sub(Unk09A652A0 *owner, s16 a, u8 kind, s16 b)
 {
     s16 flag;
     char *o;
-    char *s;
+    Unk09D19760 *s;
 
     flag = 0;
     switch (kind) {
@@ -50,12 +51,12 @@ void func_09C5F6E0_game_sub(Unk09A652A0 *owner, s16 a, u8 kind, s16 b)
             s = D_09D19760_game_sub;
             *(char **)(o + 0x8) = 0;
             *(char **)(o + 0x4) = 0;
-            if (*(char **)(s + 0x19030) != 0) {
-                *(char **)(o + 0x4) = *(char **)(s + 0x19030);
-                *(char **)(*(char **)(s + 0x19030) + 0x8) = o;
+            if (s->unk19030.unk0 != 0) {
+                *(char **)(o + 0x4) = (char *)s->unk19030.unk0;
+                s->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
             }
-            *(char **)(s + 0x19030) = o;
-            (*(s32 *)(s + 0x19034))++;
+            s->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+            s->unk19030.unk4++;
             *(char **)(o + 0xC) = (char *)owner;
             *(s16 *)(o + 0x38) = a;
             *(u8 *)(o + 0x40) = owner->unk1E6;

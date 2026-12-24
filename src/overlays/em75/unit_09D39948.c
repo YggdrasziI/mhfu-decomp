@@ -28,7 +28,7 @@ typedef struct Sub {
 extern Unk09C18FD0 *D_09C18FD0;
 extern char *D_089CBBE4;
 extern char *D_09A4F0D0;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern Vec D_09D58A00_em75;
 extern char D_09D58A10_em75[];
 extern char D_09D58A58_em75[];
@@ -115,12 +115,12 @@ static inline s32 flag20(char *p) {
     return (s32)((*(u32 *)(p + 0x638) & 0x20) != 0);
 }
 
-static inline char *tbl_194A0(char *g, u8 idx) {
-    return g + idx * 0x20 + 0x194A0;
+static inline char *tbl_194A0(Unk09D19760 *g, u8 idx) {
+    return g->unk194A0[idx];
 }
 
-static inline char *tbl_19A20(char *g, u8 idx) {
-    return g + idx * 0x10 + 0x19A20;
+static inline char *tbl_19A20(Unk09D19760 *g, u8 idx) {
+    return g->unk19A20[idx];
 }
 
 #define KIND(p) (*(u8 *)((p) + 0x1E8))

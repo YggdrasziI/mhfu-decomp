@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C9C0B8_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 /* func_09C9C0B8_game_sub: creates an entry for owner a with kind b and value f
@@ -13,14 +14,14 @@ typedef int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
-extern char *func_09C2F810_game_sub(char *);
+extern char *func_09C2F810_game_sub(Unk09D19760 *);
 extern void func_09C56ED8_game_sub(char *);
 
 char *func_09C9C0B8_game_sub(char *a, s32 b, f32 f) {
     char *e;
-    char *g;
+    Unk09D19760 *g;
 
     if ((u8)b != 0xC && (u8)b != 0x1D && (u8)func_08865BAC((UnkObj_A *)a) == 0) {
         return 0;
@@ -37,11 +38,11 @@ char *func_09C9C0B8_game_sub(char *a, s32 b, f32 f) {
     g = D_09D19760_game_sub;
     *(char **)(e + 0x8) = 0;
     *(char **)(e + 0x4) = 0;
-    if (*(char **)(g + 0x19030) != 0) {
-        *(char **)(e + 0x4) = *(char **)(g + 0x19030);
-        *(char **)(*(char **)(g + 0x19030) + 0x8) = e;
+    if (g->unk19030.unk0 != 0) {
+        *(char **)(e + 0x4) = (char *)g->unk19030.unk0;
+        g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)e;
     }
-    *(char **)(g + 0x19030) = e;
-    (*(s32 *)(g + 0x19034))++;
+    g->unk19030.unk0 = (Unk09D19760_19030_0 *)e;
+    g->unk19030.unk4++;
     return e;
 }

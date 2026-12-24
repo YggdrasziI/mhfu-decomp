@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A609D8_game_task.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -32,7 +33,7 @@ extern s32 D_09A4F060;
 extern s32 D_09A4F06C;
 extern s32 D_09A4F0C4;
 extern s32 D_09A4F0D0;
-extern s32 D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern s32 __ptmf_test(f32 *);
 extern void func_088B96D8(V38_0 *, s32, s32);
 extern void func_08882B58(s32, s32, s32);
@@ -42,7 +43,7 @@ extern void func_08885530(s32, s32);
 extern void func_088807CC(s32, u16);
 extern void func_088C6A90(s32);
 extern void func_088DDF50(s32, s32);
-extern void func_09C2C0F8(s32);
+extern void func_09C2C0F8(Unk09D19760 *);
 extern void func_09A65130_game_task(char *, u16);
 extern void func_08890144(s32, s32, s32);
 extern s32 func_088901E0(s32, ...);

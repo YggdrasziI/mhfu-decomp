@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09C45100_game_sub. Owns its jump
  * table at 0x09CF9888 (11 words).
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 
 /* func_09C45100_game_sub: per-frame effects of an object: clears the bit
@@ -89,7 +90,7 @@ typedef struct F4 {
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern s32 D_09A4F0C4;
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern Vec D_089AFC20[];
 extern char D_09CD37F8_game_sub[];
 extern char D_09CD3820_game_sub[];
@@ -108,7 +109,7 @@ extern void func_088D1E40(Obj *);
 extern void func_088D2674(Obj *, float, s32, s32);
 extern u8 func_088D6A1C(Obj *, u8);
 extern Obj *func_088DCEBC(s32, s32);
-extern char *func_09C343B0_game_sub(char *, u16);
+extern char *func_09C343B0_game_sub(Unk09D19760 *, u16);
 extern void func_09C59258_game_sub(Vec *, u8, s32);
 extern void func_09C5F6E0_game_sub(Obj *, s16, u8, s16);
 extern void func_09C60CA0_game_sub(Obj *, s32, s32, s32, void *, float);
@@ -211,7 +212,7 @@ void func_09C45100_game_sub(Obj *o) {
     Vec scale;
     F4 col;
     char *m;
-    char *base;
+    Unk09D19760 *base;
     char *far;
     s16 i;
     Obj *p;
@@ -316,8 +317,8 @@ void func_09C45100_game_sub(Obj *o) {
         vec_set(&rot1, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)((u16)func_088900C4(D_08A631A0, 1) & 0xAA) / 65536.0f / 360.0f), 0.0f);
         vec_set(&rot2, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)(u32)func_088900C4(D_08A631A0, 1) / 65536.0f / 360.0f), 0.0f);
         base = D_09D19760_game_sub;
-        far = base + 0x19460;
-        func_09CADE18_game_sub(0x100D, base + 0x19040, far, 0x4A, 0xF,
+        far = base->unk19460[0];
+        func_09CADE18_game_sub(0x100D, base->unk19040[0], far, 0x4A, 0xF,
                                &world, &rot2, &scale, D_09CD37F8_game_sub, &rot1, D_09CD3820_game_sub, D_09CD3848_game_sub);
     }
 

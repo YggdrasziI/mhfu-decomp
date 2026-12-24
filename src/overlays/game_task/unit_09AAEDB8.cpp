@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AAEDB8_game_task.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -62,7 +63,7 @@ extern "C" {
 
 extern char *D_08A631A0;
 extern Unk089CC438 *D_089CC438;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern Ent D_09BB8168_game_task[];
 extern char D_09BB8038_game_task[];
 extern char D_09BB8060_game_task[];
@@ -104,7 +105,7 @@ void func_09AAEDB8_game_task(Obj *o) {
     Vec rot2;
     s32 i;
     s32 found;
-    char *base;
+    Unk09D19760 *base;
     u16 key;
     s16 id;
 
@@ -118,7 +119,7 @@ void func_09AAEDB8_game_task(Obj *o) {
             vec_set(&rot, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)(u32)func_088900C4(D_08A631A0, 1) / 65536.0f / 360.0f), 0.0f);
             vec_set(&rot2, 0.0f, 0.0f, (0.0034906587f + 0.008726647f * func_088526B4(D_089CC438)) / 6.0f, 0.0f);
             base = D_09D19760;
-            func_09CADE18(0x214D, base + 0x19040, base + 0x19460, 0x20, 6, &pos, &rot, &o->v60,
+            func_09CADE18(0x214D, base->unk19040[0], base->unk19460[0], 0x20, 6, &pos, &rot, &o->v60,
                           D_09BB8038_game_task, &rot2, D_09BB8060_game_task, D_09BB8088_game_task);
         }
         found = -1;

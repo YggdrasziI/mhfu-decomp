@@ -3,6 +3,7 @@
  * Particle start: type 0 falls by itself, type 1 spawns an effect. Owns the pointer to virtual member {0, 0x18, 0} at 0x09B0E490.
  * Names are hypotheses read from the code.
  */
+#include "unk_nodes.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -59,7 +60,7 @@ struct Obj {
 extern "C" {
 
 extern char *D_08A631A0;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern char D_09B0E3E8_lobby_task[];
 extern char D_09B0E430_lobby_task[];
 extern char D_09B0E468_lobby_task[];
@@ -177,7 +178,7 @@ void func_09B00BD0_lobby_task(Obj *o) {
         s = 1.0f + 0.1f * (f32)(RND() % 10);
         s = s * o->scale;
         vec_set(&scl, s, s, s, 0.0f);
-        func_09CADE18(0x104D, D_09D19760 + 0x19040, D_09D19760 + 0x19460, 0x4A, 0x1E, &pos, &ang, &scl,
+        func_09CADE18(0x104D, D_09D19760->unk19040[0], D_09D19760->unk19460[0], 0x4A, 0x1E, &pos, &ang, &scl,
                       D_09B0E3E8_lobby_task, &spin, D_09B0E430_lobby_task, D_09B0E468_lobby_task);
         o->flags &= ~1;
         return;

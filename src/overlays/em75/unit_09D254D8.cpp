@@ -6,6 +6,7 @@
  * Owns one pointer to virtual member {0, 0x20, 0} (C::v6) at 0x09D54A98,
  * 12 bytes, 8-aligned. Names are hypotheses read from the code.
  */
+#include "unk_nodes.h"
 
 typedef int s32;
 typedef short s16;
@@ -47,7 +48,7 @@ typedef struct Obj {
 
 extern "C" {
 
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 
 static inline void set_pm(Obj *o) {
     PMF pm = &C::v6;
@@ -61,8 +62,8 @@ void func_09D254D8_em75(Obj *o) {
     o->h60 = o->owner->h324;
     o->h64 = o->h2C;
     o->h6C = o->h30;
-    o->h68 = D_09D19760 + 0x19040;
-    o->h70 = D_09D19760 + 0x19460;
+    o->h68 = D_09D19760->unk19040[0];
+    o->h70 = D_09D19760->unk19460[0];
     set_pm(o);
     ((C *)o)->v6();
 }

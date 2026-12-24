@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AB0020_game_task.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 /* func_09AB0020_game_task: if the entity passes func_08865BAC, allocates an
@@ -26,14 +27,9 @@ typedef struct Obj {
     Vec pos;
 } Obj;
 
-typedef struct {
-    Obj *head;
-    s32 count;
-} List;
-
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern u8 func_08865BAC(UnkObj_A *);
-extern Obj *func_09C31FD0(char *, u8);
+extern Obj *func_09C31FD0(Unk09D19760 *, u8);
 extern void func_09C56ED8(Obj *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -45,7 +41,7 @@ static inline void vec_copy(Vec *src, Vec *dst) {
 
 void func_09AB0020_game_task(UnkObj_A *ent, Vec *v) {
     Obj *o;
-    char *g;
+    Unk09D19760 *g;
 
     if ((u8)func_08865BAC(ent) != 0) {
         o = func_09C31FD0(D_09D19760, ent->unk1E8);
@@ -56,12 +52,12 @@ void func_09AB0020_game_task(UnkObj_A *ent, Vec *v) {
             g = D_09D19760;
             o->prev = 0;
             o->next = 0;
-            if (((List *)(g + 0x19030))->head != 0) {
-                o->next = ((List *)(g + 0x19030))->head;
-                ((List *)(g + 0x19030))->head->prev = o;
+            if (g->unk19030.unk0 != 0) {
+                o->next = (Obj *)g->unk19030.unk0;
+                g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
             }
-            ((List *)(g + 0x19030))->head = o;
-            ((List *)(g + 0x19030))->count++;
+            g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+            g->unk19030.unk4++;
         }
     }
 }

@@ -1,6 +1,7 @@
 /* unit_09C33980: 0x09C33980-0x09C339D4, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C33980_game_sub.
  */
+#include "unk_nodes.h"
 
 /* func_09C33980_game_sub: returns the n-th node after the list head stored at
  * p + 0x19030 (following the word at +4 of each node), or 0 when n is not
@@ -15,14 +16,14 @@ typedef struct Node {
     struct Node *next;
 } Node;
 
-Node *func_09C33980_game_sub(char *p, s32 n) {
+Node *func_09C33980_game_sub(Unk09D19760 *p, s32 n) {
     Node *e;
     s32 i;
 
-    if (n >= *(s32 *)(p + 0x19034)) {
+    if (n >= p->unk19030.unk4) {
         return 0;
     }
-    e = *(Node **)(p + 0x19030);
+    e = (Node *)p->unk19030.unk0;
     i = 0;
     if (n > 0) {
         do {

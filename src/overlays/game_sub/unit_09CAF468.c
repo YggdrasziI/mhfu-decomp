@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CAF468_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -71,11 +72,11 @@ typedef struct Obj {
 extern s32 *D_089CC000;
 extern char *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 
 extern Mtx *func_08865F68(UnkObj_A *, s16);
 extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, Col *out);
-extern void func_09C34320_game_sub(char *unused, Col *out);
+extern void func_09C34320_game_sub(Unk09D19760 *unused, Col *out);
 extern void func_08852618(Unk089CC438 *arg0, char *k, f32 *out, f32 t);
 extern void func_08862354(Mtx *, char *);
 extern void func_08862800(char *, s32, u8, u8, u8);

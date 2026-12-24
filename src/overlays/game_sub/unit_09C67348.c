@@ -2,6 +2,8 @@
  *
  * Bounds (hypothesis): one function, func_09C67348_game_sub.
  */
+#include "unk_nodes.h"
+
 /* func_09C67348_game_sub: allocates an object with func_09C2DFC8_game_sub,
  * initialises it (func_09C56ED8_game_sub), stores two bytes, copies two
  * vectors (VFPU), clears a third, and pushes it at the head of the list at
@@ -30,8 +32,8 @@ typedef struct Obj {
     Vec unk250;
 } Obj;
 
-extern char *D_09D19760_game_sub;
-extern Obj *func_09C2DFC8_game_sub(char *);
+extern Unk09D19760 *D_09D19760_game_sub;
+extern Obj *func_09C2DFC8_game_sub(Unk09D19760 *);
 extern void func_09C56ED8_game_sub(char *);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
@@ -50,7 +52,7 @@ static inline void vec_zero(Vec *dst) {
 
 void func_09C67348_game_sub(Vec *pos, u8 a, u8 b, Vec *v) {
     Obj *o;
-    char *w;
+    Unk09D19760 *w;
 
     o = func_09C2DFC8_game_sub(D_09D19760_game_sub);
     if (o != 0) {
@@ -64,11 +66,11 @@ void func_09C67348_game_sub(Vec *pos, u8 a, u8 b, Vec *v) {
         w = D_09D19760_game_sub;
         o->prev = 0;
         o->next = 0;
-        if (*(Obj **)(w + 0x19030) != 0) {
-            o->next = *(Obj **)(w + 0x19030);
-            (*(Obj **)(w + 0x19030))->prev = o;
+        if (w->unk19030.unk0 != 0) {
+            o->next = (Obj *)w->unk19030.unk0;
+            w->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
         }
-        *(Obj **)(w + 0x19030) = o;
-        (*(s32 *)(w + 0x19034))++;
+        w->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+        w->unk19030.unk4++;
     }
 }

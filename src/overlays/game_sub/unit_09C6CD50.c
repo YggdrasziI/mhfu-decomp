@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C6CD50_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 
 /* func_09C6CD50_game_sub (game_sub.ovl, ULES01213) */
@@ -61,7 +62,7 @@ typedef struct Obj2 {
 extern u32 *D_089CC000;
 extern f32 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
-extern u8 *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern f32 D_09CE9D20_game_sub[];
 extern u8 D_09CE9E48_game_sub[];
 extern u8 D_09CE9E49_game_sub[];
@@ -153,7 +154,7 @@ void func_09C6CD50_game_sub(Obj *o, Obj2 *arg1) {
     if (part->h32 == 0) {
         s = 1.2f * D_089CBBE4[0];
         mtx_scale(&m, s, s, s);
-        col.c.b3 = D_09D19760_game_sub[1];
+        col.c.b3 = D_09D19760_game_sub->unk1;
         fb = (1.0f / 2048.0f) * (f32)(u32)part->b30;
         *D_089CC000 = (*(s32 *)&fb >> 8) | 0x4A000000;
         D_089CC000++;
@@ -211,7 +212,7 @@ void func_09C6CD50_game_sub(Obj *o, Obj2 *arg1) {
     col.c.b1 = D_09CE9E49_game_sub[o->b2A * 4];
     col.c.b2 = D_09CE9E4A_game_sub[o->b2A * 4];
     func_08861D7C(o->mdl, o->unk30, &m, mode, 1, col);
-    *D_09D19760_game_sub = 0;
+    D_09D19760_game_sub->unk0 = 0;
     if (part->h32 == 0) {
         cam = (char *)D_089CBBE4;
         *D_089CC000 = 0x3E000000;

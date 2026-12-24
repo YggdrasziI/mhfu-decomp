@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AAEBA0_game_task.
  */
+#include "unk_nodes.h"
 
 /* func_09AAEBA0_game_task: allocates an object with func_09C31E58 from the
  * block at D_09D19760 (type byte at +0x1E8 of the owner), initialises it,
@@ -19,13 +20,13 @@ typedef struct Obj {
     char *owner;
 } Obj;
 
-extern char *D_09D19760;
-extern char *func_09C31E58(char *p, u8 arg1);
+extern Unk09D19760 *D_09D19760;
+extern char *func_09C31E58(Unk09D19760 *p, u8 arg1);
 extern void func_09C56ED8(Obj *);
 
 void func_09AAEBA0_game_task(char *arg0) {
     Obj *o;
-    char *p;
+    Unk09D19760 *p;
 
     o = (Obj *)func_09C31E58(D_09D19760, *(u8 *)(arg0 + 0x1E8));
     if (o == 0) {
@@ -36,10 +37,10 @@ void func_09AAEBA0_game_task(char *arg0) {
     p = D_09D19760;
     o->prev = 0;
     o->next = 0;
-    if (*(Obj **)(p + 0x19030) != 0) {
-        o->next = *(Obj **)(p + 0x19030);
-        (*(Obj **)(p + 0x19030))->prev = o;
+    if (p->unk19030.unk0 != 0) {
+        o->next = (Obj *)p->unk19030.unk0;
+        p->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
     }
-    *(Obj **)(p + 0x19030) = o;
-    (*(s32 *)(p + 0x19034))++;
+    p->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+    p->unk19030.unk4++;
 }

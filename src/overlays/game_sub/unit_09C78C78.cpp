@@ -10,6 +10,7 @@
  * D_09CEBB58_game_sub (12 bytes) in its .data.
  * Structure and member names are hypotheses read from the code.
  */
+#include "unk_nodes.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
@@ -56,8 +57,8 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_09D19760_game_sub;
-extern Child *func_09C336F0_game_sub(char *p, u8 count, u8 val, u8 mode);
+extern Unk09D19760 *D_09D19760_game_sub;
+extern Child *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 extern void func_09C56DF8_game_sub(Child *p, Obj *v);
 
 static inline void set_pm_idle(Obj *o) {

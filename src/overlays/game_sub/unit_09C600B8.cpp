@@ -4,6 +4,7 @@
  * Owns its pointer-to-member constants (12 bytes each, its .data) at
  * 0x09CE7DF0 and 0x09CE7E00.
  */
+#include "unk_nodes.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
@@ -52,9 +53,9 @@ struct C {
 typedef void (C::*PMF)();
 
 extern "C" {
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern s16 D_09CE7098_game_sub[];
-char *func_09C336F0_game_sub(char *p, u8 count, u8 val, u8 mode);
+char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 s16 func_09C57000_game_sub(void *arg0, char *arg1);
 void func_09C56DF8_game_sub(char *p, char *v);
 void func_09C60B50_game_sub(char *p, Vec *v, s16 i);

@@ -6,6 +6,7 @@
  * four: the original sets only $a0 before this call, and every four-argument
  * form adds code.
  */
+#include "unk_nodes.h"
 #include "unk_save.h"
 
 /* func_09A61B78_game_task: C++ for the virtual call at vtable +0x38. */
@@ -42,7 +43,7 @@ extern s32 D_09CFB798;
 extern s32 D_09CFB898;
 extern s32 D_09CFBBC8;
 extern s32 D_09CFBBF0;
-extern s32 D_09D19760;
+extern Unk09D19760 *D_09D19760;
 
 extern void func_08890E08(char *, s8);
 extern void func_08825DA8(char *);
@@ -57,7 +58,7 @@ extern void func_088C7064(s32);
 extern void func_088C6A90(s32);
 extern void func_088C3290(s32);
 extern void func_088DDF50(s32, s32);
-extern void func_09C2BF00(s32);
+extern void func_09C2BF00(Unk09D19760 *);
 extern void func_09A63090_game_task(char *);
 extern s32 func_08873488(char *);
 extern void func_088DC1E0(s32);

@@ -4,6 +4,8 @@
  * Owns its pointer-to-member constants (12 bytes each, its .data) at
  * 0x09CEEEC0, 0x09CEEED0, 0x09CEEEE0 and 0x09CEEEF0.
  */
+#include "unk_nodes.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -50,10 +52,10 @@ typedef struct Obj {
 extern "C" {
 
 extern char *D_08A631A0;
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 
 extern u16 func_088900C4(char *, s32);
-extern char *func_09C336F0_game_sub(char *p, u8 count, u8 val, u8 mode);
+extern char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 extern void func_09C56DF8_game_sub(char *p, Obj *v);
 
 static inline void vec_copy(Vec *src, Vec *dst) {

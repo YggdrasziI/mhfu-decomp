@@ -1,6 +1,7 @@
 /* unit_09B89A78: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B89A78_game_task.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -83,7 +84,7 @@ typedef struct Obj {
 
 extern Unk089CC438 *D_089CC438;
 extern char **D_09A4F060;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern void func_08862354(Mtx *, char *);
 extern void func_0886171C(char *, s32, char *, s32);
 extern f32 func_09B89FD8_game_task(f32);
@@ -205,8 +206,8 @@ void func_09B89A78_game_task(Obj *o, Part *part) {
             rot_y(&m, RAD(ry));
             break;
         case 1:
-            mdl = D_09D19760 + 0x19040;
-            pal = D_09D19760 + 0x19460;
+            mdl = D_09D19760->unk19040[0];
+            pal = D_09D19760->unk19460[0];
             mtx_identity(&m);
             n = 0x85;
             break;

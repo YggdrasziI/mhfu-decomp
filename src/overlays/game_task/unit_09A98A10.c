@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A98A10_game_task.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -31,12 +32,12 @@ typedef float f32;
 
 extern s32 *D_089CC000;
 extern Unk089CC438 *D_089CC438;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern char D_09CD3630[];
 extern f32 D_09CD35F8[];
 
 extern u8 func_08865CB8(UnkObj_A *, s32, s32);
-extern u8 *func_09C343B0(char *, s32);
+extern u8 *func_09C343B0(Unk09D19760 *, s32);
 extern void func_08865044(char *, float *, s32, void *, void *, void *);
 extern void func_08862354(float *, char *);
 extern u8 func_08862748(char *, s32);
@@ -77,8 +78,8 @@ void func_09A98A10_game_task(char *a0, s32 a1) {
     }
     e = func_09C343B0(D_09D19760, a1);
     rec = D_09CD3630 + e[2] * 64;
-    mdl = D_09D19760 + 0x19040;
-    tex = D_09D19760 + 0x19460;
+    mdl = D_09D19760->unk19040[0];
+    tex = D_09D19760->unk19460[0];
     func_08865044(a0, mtx, 0xE, rec + 0x20, rec + 0x30, rec + 0x10);
     func_08862354(mtx, mdl + 0x10);
     *D_089CC000 = (*(u32 *)(rec + 4) >> 8) | 0x4B000000;

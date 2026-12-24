@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CAEB30_game_sub.
  */
+#include "unk_nodes.h"
 
 /* unit_09CAEB30: func_09CAEB30_game_sub, overlay game_sub.ovl (ULES01213)
  * Allocates an object (func_09C2FE20_game_sub), calls its fifth virtual
@@ -61,8 +62,8 @@ struct Obj {
 };
 
 extern "C" {
-extern char *D_09D19760_game_sub;
-Obj *func_09C2FE20_game_sub(char *);
+extern Unk09D19760 *D_09D19760_game_sub;
+Obj *func_09C2FE20_game_sub(Unk09D19760 *);
 void func_09CAFDD8_game_sub(Obj *, s32, s32, s32, s32, s32);
 u8 func_09CAFDF0_game_sub(Obj *);
 
@@ -77,7 +78,7 @@ s32 func_09CAEB30_game_sub(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
                            s32 arg5, s16 arg6, Vec *arg7, Vec *arg8,
                            Vec *arg9, s32 arg10, s32 arg11, s32 arg12) {
     Obj *o;
-    char *w;
+    Unk09D19760 *w;
 
     o = func_09C2FE20_game_sub(D_09D19760_game_sub);
     if (o == 0) {
@@ -97,12 +98,12 @@ s32 func_09CAEB30_game_sub(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
     w = D_09D19760_game_sub;
     o->prev = 0;
     o->next = 0;
-    if (*(Obj **)(w + 0x19030) != 0) {
-        o->next = *(Obj **)(w + 0x19030);
-        (*(Obj **)(w + 0x19030))->prev = o;
+    if (w->unk19030.unk0 != 0) {
+        o->next = (Obj *)w->unk19030.unk0;
+        w->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
     }
-    *(Obj **)(w + 0x19030) = o;
-    (*(s32 *)(w + 0x19034))++;
+    w->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+    w->unk19030.unk4++;
     if ((u8)func_09CAFDF0_game_sub(o) == 0) {
         PMF pm = &C::v7;
         if (pm) {

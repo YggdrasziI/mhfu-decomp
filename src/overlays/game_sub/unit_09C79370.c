@@ -1,6 +1,7 @@
 /* unit_09C79370: 0x09C79370-0x09C79464, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C79370_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 /* func_09C79370_game_sub: if the object passes func_08865BAC, allocates a
@@ -24,15 +25,15 @@ typedef struct Node {
     float f3C;
 } Node;
 
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
-extern Node *func_09C2E820_game_sub(char *);
+extern Node *func_09C2E820_game_sub(Unk09D19760 *);
 extern void func_09C56ED8_game_sub(Node *);
 
 
 void func_09C79370_game_sub(void *obj, u8 a, u8 b, float f) {
     Node *n;
-    char *g;
+    Unk09D19760 *g;
 
     if (obj == 0) {
         return;
@@ -52,10 +53,10 @@ void func_09C79370_game_sub(void *obj, u8 a, u8 b, float f) {
     g = D_09D19760_game_sub;
     n->prev = 0;
     n->next = 0;
-    if (*(Node **)(g + 0x19030) != 0) {
-        n->next = *(Node **)(g + 0x19030);
-        (*(Node **)(g + 0x19030))->prev = n;
+    if (g->unk19030.unk0 != 0) {
+        n->next = (Node *)g->unk19030.unk0;
+        g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)n;
     }
-    *(Node **)(g + 0x19030) = n;
-    *(s32 *)(g + 0x19034) = *(s32 *)(g + 0x19034) + 1;
+    g->unk19030.unk0 = (Unk09D19760_19030_0 *)n;
+    g->unk19030.unk4 = g->unk19030.unk4 + 1;
 }

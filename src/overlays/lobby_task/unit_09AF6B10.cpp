@@ -1,6 +1,7 @@
 /* unit_09AF6B10: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AF6B10_lobby_task.
  */
+#include "unk_nodes.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -72,15 +73,10 @@ typedef struct Obj {
     char *keys;         /* 0xB0 */
 } Obj;
 
-typedef struct List {
-    Obj *head;
-    s32 count;
-} List;
-
 extern "C" {
 
-extern char *D_09D19760;
-extern Obj *func_09C31148(char *);
+extern Unk09D19760 *D_09D19760;
+extern Obj *func_09C31148(Unk09D19760 *);
 extern void func_09C56ED8(Obj *);
 extern u8 func_09AF71E0_lobby_task(Obj *);
 
@@ -114,7 +110,7 @@ static inline void set_pm(Obj *o) {
 
 void func_09AF6B10_lobby_task(s32 kind, s16 id, char *ent, Vec *pos, Vec *scale, u8 *col) {
     Obj *o;
-    char *g;
+    Unk09D19760 *g;
 
     o = func_09C31148(D_09D19760);
     if (o == 0) {
@@ -137,12 +133,12 @@ void func_09AF6B10_lobby_task(s32 kind, s16 id, char *ent, Vec *pos, Vec *scale,
     g = D_09D19760;
     o->prev = 0;
     o->next = 0;
-    if (((List *)(g + 0x19030))->head != 0) {
-        o->next = ((List *)(g + 0x19030))->head;
-        ((List *)(g + 0x19030))->head->prev = o;
+    if (g->unk19030.unk0 != 0) {
+        o->next = (Obj *)g->unk19030.unk0;
+        g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
     }
-    ((List *)(g + 0x19030))->head = o;
-    ((List *)(g + 0x19030))->count++;
+    g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+    g->unk19030.unk4++;
     if (func_09AF71E0_lobby_task(o) == 0) {
         set_pm(o);
     }

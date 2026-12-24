@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09C8A668_game_sub.
  * VFPU helpers as in unit_09C690A8.c / unit_09C571D0.c.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 /* func_09C8A668_game_sub: for modes 2/3, gets a position from the entity
@@ -36,15 +37,10 @@ typedef struct Obj {
     f32 f3C;
 } Obj;
 
-typedef struct {
-    Obj *head;
-    s32 count;
-} List;
-
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
-extern Obj *func_09C2EE50_game_sub(char *);
+extern Obj *func_09C2EE50_game_sub(Unk09D19760 *);
 extern void func_09C56ED8_game_sub(Obj *);
 extern s32 func_09C8FBF0_game_sub(UnkObj_A *, Vec *, u8);
 extern s32 func_09C91320_game_sub(Vec *, s16, f32);
@@ -82,7 +78,7 @@ void func_09C8A668_game_sub(UnkObj_A *ent, u8 a, u8 b, f32 f) {
     Vec pos;
     Vec v;
     Obj *o;
-    char *g;
+    Unk09D19760 *g;
 
     if (ent != 0 && (u8)func_08865BAC(ent) != 0) {
         switch (a) {
@@ -142,12 +138,12 @@ void func_09C8A668_game_sub(UnkObj_A *ent, u8 a, u8 b, f32 f) {
                 g = D_09D19760_game_sub;
                 o->prev = 0;
                 o->next = 0;
-                if (((List *)(g + 0x19030))->head != 0) {
-                    o->next = ((List *)(g + 0x19030))->head;
-                    ((List *)(g + 0x19030))->head->prev = o;
+                if (g->unk19030.unk0 != 0) {
+                    o->next = (Obj *)g->unk19030.unk0;
+                    g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
                 }
-                ((List *)(g + 0x19030))->head = o;
-                ((List *)(g + 0x19030))->count++;
+                g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+                g->unk19030.unk4++;
             }
         }
     }

@@ -1,7 +1,7 @@
 /* unit_09AF2600: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AF2600_lobby_task.
  */
-
+#include "unk_nodes.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -13,13 +13,13 @@ typedef struct Obj {
     char *owner;
 } Obj;
 
-extern char *D_09D19760;
-extern char *func_09C30C98(char *p);
+extern Unk09D19760 *D_09D19760;
+extern char *func_09C30C98(Unk09D19760 *p);
 extern void func_09C56ED8(Obj *);
 
 void func_09AF2600_lobby_task(char *arg0) {
     Obj *o;
-    char *p;
+    Unk09D19760 *p;
 
     o = (Obj *)func_09C30C98(D_09D19760);
     if (o == 0) {
@@ -30,10 +30,10 @@ void func_09AF2600_lobby_task(char *arg0) {
     p = D_09D19760;
     o->prev = 0;
     o->next = 0;
-    if (*(Obj **)(p + 0x19030) != 0) {
-        o->next = *(Obj **)(p + 0x19030);
-        (*(Obj **)(p + 0x19030))->prev = o;
+    if (p->unk19030.unk0 != 0) {
+        o->next = (Obj *)p->unk19030.unk0;
+        p->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
     }
-    *(Obj **)(p + 0x19030) = o;
-    (*(s32 *)(p + 0x19034))++;
+    p->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+    p->unk19030.unk4++;
 }

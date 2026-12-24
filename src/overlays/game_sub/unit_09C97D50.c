@@ -3,6 +3,7 @@
  * equals id: when byte +0x24 is 1 or 2 and h76 - h38 > n (h38 < h76), clears
  * the result flag; otherwise sets bit 3 of +0x48. Returns the flag (1 when no
  * object cleared it). */
+#include "unk_nodes.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -26,14 +27,14 @@ typedef struct Node {
     s16 h76;
 } Node;
 
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 
 s32 func_09C97D50_game_sub(s32 id, s16 n) {
     s8 r;
     Node *p;
     Node *next;
 
-    p = *(Node **)(D_09D19760_game_sub + 0x19030);
+    p = (Node *)D_09D19760_game_sub->unk19030.unk0;
     r = 1;
     if (p != 0) do {
         next = p->next;

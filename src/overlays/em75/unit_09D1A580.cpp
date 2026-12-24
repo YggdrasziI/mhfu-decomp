@@ -1,3 +1,4 @@
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 /* unit_09D1A580: module em75 (ULES01213)
@@ -55,7 +56,7 @@ extern "C" {
 
 extern char *D_08A631A0;
 extern char *D_08A62D8C;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern char D_09D51A90_em75[];
 extern char D_09D51AB8_em75[];
 extern char D_09D51B10_em75[];
@@ -126,12 +127,12 @@ static inline u16 to_ang(f32 a) {
     return (u16)(s32)(0.5f + 65536.0f * a / 360.0f);
 }
 
-static inline char *get_a(char *g) {
-    return g + 0x19040;
+static inline char *get_a(Unk09D19760 *g) {
+    return g->unk19040[0];
 }
 
-static inline char *get_b(char *g) {
-    return g + 0x19460;
+static inline char *get_b(Unk09D19760 *g) {
+    return g->unk19460[0];
 }
 
 static inline f32 spread(f32 d) {
@@ -233,7 +234,7 @@ void func_09D1A580_em75(Obj *o) {
                     ANG(o->owner->unk1F4 + to_ang(15.0f + 0.1f * ((u16)func_088900C4(D_08A631A0, 1) % 100))),
                     ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
             vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
-            func_09CAD6A8(0x1028, D_09D19760 + 0x19040, D_09D19760 + 0x19460, 0x8B, 0xF, &pos, &ang, &scl,
+            func_09CAD6A8(0x1028, D_09D19760->unk19040[0], D_09D19760->unk19460[0], 0x8B, 0xF, &pos, &ang, &scl,
                           D_09D51CB0_em75, D_09D51CF8_em75, D_09D51D20_em75);
         }
     }

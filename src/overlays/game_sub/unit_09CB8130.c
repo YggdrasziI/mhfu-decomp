@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CB8130_game_sub.
  */
+#include "unk_nodes.h"
 
 /* func_09CB8130_game_sub: when the byte at +0x1E8 of the owner is 10, gets a
  * 0x70-byte object from func_09C30B60_game_sub, initialises it
@@ -12,15 +13,15 @@
 typedef int s32;
 typedef unsigned char u8;
 
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 
-extern char *func_09C30B60_game_sub(char *p);
+extern char *func_09C30B60_game_sub(Unk09D19760 *p);
 extern void func_09C56ED8_game_sub(char *e);
 
 void func_09CB8130_game_sub(char *owner)
 {
     char *e;
-    char *b;
+    Unk09D19760 *b;
 
     if (*(u8 *)(owner + 0x1E8) == 10) {
         e = func_09C30B60_game_sub(D_09D19760_game_sub);
@@ -31,12 +32,12 @@ void func_09CB8130_game_sub(char *owner)
             b = D_09D19760_game_sub;
             *(char **)(e + 0x8) = 0;
             *(char **)(e + 0x4) = 0;
-            if (*(char **)(b + 0x19030) != 0) {
-                *(char **)(e + 0x4) = *(char **)(b + 0x19030);
-                *(char **)(*(char **)(b + 0x19030) + 0x8) = e;
+            if (b->unk19030.unk0 != 0) {
+                *(char **)(e + 0x4) = (char *)b->unk19030.unk0;
+                b->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)e;
             }
-            *(char **)(b + 0x19030) = e;
-            *(s32 *)(b + 0x19034) += 1;
+            b->unk19030.unk0 = (Unk09D19760_19030_0 *)e;
+            b->unk19030.unk4 += 1;
         }
     }
 }

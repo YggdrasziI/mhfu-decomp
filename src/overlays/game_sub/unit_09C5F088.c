@@ -1,6 +1,7 @@
 /* unit_09C5F088: 0x09C5F088-0x09C5F11C, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C5F088_game_sub.
  */
+#include "unk_nodes.h"
 
 /* func_09C5F088_game_sub: for each of the D_09CE6DF0_game_sub[byte at 0x24]
  * 0x60-byte records from 0x60, passes the non-zero word at their offset 0 to
@@ -11,8 +12,8 @@ typedef short s16;
 typedef int s32;
 
 extern s16 D_09CE6DF0_game_sub[];
-extern char *D_09D19760_game_sub;
-extern void func_09C33870_game_sub(char *, s32, s32);
+extern Unk09D19760 *D_09D19760_game_sub;
+extern void func_09C33870_game_sub(Unk09D19760 *, s32, s32);
 extern void func_09C56F68_game_sub(char *);
 
 void func_09C5F088_game_sub(char *p)

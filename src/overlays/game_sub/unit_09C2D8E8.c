@@ -1,6 +1,7 @@
 /* unit_09C2D8E8: 0x09C2D8E8-0x09C2DA1C, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C2D8E8_game_sub.
  */
+#include "unk_nodes.h"
 
 /* func_09C2D8E8_game_sub: allocates a 0xD0-byte object from the heap at
  * D_09D19760 + 0x19004, constructs it, sets its table pointer, tags it with
@@ -9,7 +10,7 @@
 typedef int s32;
 typedef unsigned int u32;
 
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern void *D_089BDBE8;
 
 extern char *func_08859B44(void *, s32, s32);
@@ -19,7 +20,7 @@ extern void * func_09C56E00_game_sub(char *);
 extern void func_08859C40(void *, char *);
 extern void func_09C56EB8_game_sub(char *, char *, char *, char *);
 
-static inline char *construct(char *heap, char *mem) {
+static inline char *construct(Unk09D19760 *heap, char *mem) {
     char *obj;
 
     memset(mem, 0, 0xD0);
@@ -28,26 +29,26 @@ static inline char *construct(char *heap, char *mem) {
         *(void **)obj = &D_089BDBE8;
     }
     if (obj == 0) {
-        func_08859C40(heap + 0x19004, mem);
+        func_08859C40(&heap->unk19004, mem);
     }
     return obj;
 }
 
-static inline char *setup(char *obj, char *p) {
+static inline char *setup(char *obj, Unk09D19760 *p) {
     u32 n;
 
-    n = (*(u32 *)(p + 0x1902C))++;
+    n = p->unk1902C++;
     *(u32 *)(obj + 0x20) = (n & 0xFFFFFF) | 0x3000000;
-    func_09C56EB8_game_sub(obj, p + 0x19040, p + 0x190A0, p + 0x19460);
+    func_09C56EB8_game_sub(obj, p->unk19040[0], p->unk190A0[0], p->unk19460[0]);
     return obj;
 }
 
-char *func_09C2D8E8_game_sub(char *p) {
-    char *heap = D_09D19760_game_sub;
+char *func_09C2D8E8_game_sub(Unk09D19760 *p) {
+    Unk09D19760 *heap = D_09D19760_game_sub;
     char *mem;
     char *obj;
 
-    mem = func_08859B44(heap + 0x19004, 0xD0, 0x10);
+    mem = func_08859B44(&heap->unk19004, 0xD0, 0x10);
     obj = (mem != 0) ? construct(heap, mem) : 0;
     if (obj != 0) {
         return setup(obj, p);

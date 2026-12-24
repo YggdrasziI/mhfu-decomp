@@ -4,6 +4,7 @@
  *
  * C++: bool conversions. Optimized for speed.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -25,7 +26,7 @@ typedef struct Vec {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 
 extern void func_0886171C(char *, s32, char *, u8);
 extern void func_08862354(float *, char *);
@@ -41,8 +42,8 @@ void func_088D18F0(char *arg0, float *arg1, s32 arg2) {
     char *a;
     char *b;
 
-    a = D_09D19760 + 0x19040;
-    b = D_09D19760 + 0x19460;
+    a = D_09D19760->unk19040[0];
+    b = D_09D19760->unk19460[0];
     func_08862354(arg1, a + 0x10);
     func_088629DC(a, arg2, 0x80, 0x80, 0x80);
     func_0886171C(a, 0, b, arg2);

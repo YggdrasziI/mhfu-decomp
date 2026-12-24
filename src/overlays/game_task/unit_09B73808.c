@@ -6,6 +6,7 @@
  * Owns the jump table 0x09C0FD68 (42 words).
  * Names are hypotheses read from the code.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -103,7 +104,7 @@ extern s32 *D_089CC000;
 extern char *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern char *D_09A4F0D0;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern Key *D_09C00708_game_task[];
 extern Key D_09C007D0_game_task[];
 extern Key D_09C007E8_game_task[];
@@ -128,7 +129,7 @@ extern s8 func_088DE060(char *, s32);
 extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);
 extern void func_08861D7C(char *, char *, Mtx *, s16, s32, Col);
-extern void func_09C34320(char *, Col *);
+extern void func_09C34320(Unk09D19760 *, Col *);
 extern void func_09B80A00_game_task(Obj *, Mtx *, Vec *);
 extern void func_09B80AF8_game_task(Obj *, Key *, s32, Col *);
 extern void func_09B80E20_game_task(Obj *, char *, char *, Mtx *, s32, u16, s16);
@@ -344,12 +345,12 @@ static inline u8 same_id(char *g, Obj *q) {
     return q->h18 == *(u16 *)(g + 0x6AF0E);
 }
 
-static inline char *get_a(char *g, s32 i) {
-    return g + i * 32 + 0x194A0;
+static inline char *get_a(Unk09D19760 *g, s32 i) {
+    return g->unk194A0[i];
 }
 
-static inline char *get_b(char *g, s32 i) {
-    return g + i * 16 + 0x19A20;
+static inline char *get_b(Unk09D19760 *g, s32 i) {
+    return g->unk19A20[i];
 }
 
 #define CAM ((Mtx *)(D_089CBBE4 + 0xC80))
@@ -404,8 +405,8 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
     if (same_id((char *)D_089CC438, o) == 0) {
         return;
     }
-    mdl0 = (Mdl *)(D_09D19760 + 0x19040);
-    tex0 = D_09D19760 + 0x19460;
+    mdl0 = (Mdl *)(D_09D19760->unk19040[0]);
+    tex0 = D_09D19760->unk19460[0];
     mdl = 0;
     tex = 0;
     p = o->part;

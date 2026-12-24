@@ -5,6 +5,8 @@
  * D_09CEF2D8_game_sub {0, 0x24, 0} (12 bytes, with D_09CEF2E0_game_sub)
  * and D_09CEF2E8_game_sub {0, 0x20, 0} (12 bytes, with D_09CEF2F0_game_sub).
  */
+#include "unk_nodes.h"
+
 /* func_09C89D88_game_sub (game_sub.ovl, ULES01213)
  *
  * C++ (pointer to member). If flag 2 of 0x48 is set, stores the pointer to
@@ -47,9 +49,9 @@ typedef struct Obj {
 
 extern "C" {
 
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 
-char *func_09C336F0_game_sub(char *p, u8 count, u8 val, u8 mode);
+char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 void func_09C56DF8_game_sub(char *p, Obj *v);
 
 static inline bool test_flag(Obj *o) {

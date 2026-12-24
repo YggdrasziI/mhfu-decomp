@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CA7038_game_sub.
  */
+#include "unk_nodes.h"
 
 /* func_09CA7038_game_sub (game_sub.ovl, ULES01213)
  *
@@ -53,8 +54,8 @@ struct Obj : C {
 
 extern "C" {
 extern char *D_09A4F060;
-extern char *D_09D19760_game_sub;
-char *func_09C336F0_game_sub(char *p, u8 count, u8 val, u8 mode);
+extern Unk09D19760 *D_09D19760_game_sub;
+char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 void func_09C56DF8_game_sub(char *p, Obj *v);
 
 void func_09CA7038_game_sub(Obj *o) {

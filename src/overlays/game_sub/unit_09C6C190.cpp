@@ -6,6 +6,7 @@
  * func_09C6C440_game_sub and func_09C6C618_game_sub; their mangled member
  * names are resolved by config/ULES01213/game_sub.aliases.ld.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 /* func_09C6C190_game_sub, overlay game_sub.ovl (ULES01213)
@@ -61,9 +62,9 @@ struct Obj {
 };
 
 extern "C" {
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 void func_08865F24(UnkObj_A *, Vec *, s16);
-char *func_09C336F0_game_sub(char *p, u8 count, u8 val, u8 mode);
+char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 void func_09C56DF8_game_sub(char *p, Obj *v);
 void func_09C6C388_game_sub(Obj *o);
 

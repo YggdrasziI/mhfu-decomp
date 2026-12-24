@@ -1,6 +1,7 @@
 /* unit_09AB5790: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB5790_lobby_task.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 /* Draws a model in a window: GE state, scissor and vertices by the index at
@@ -71,7 +72,7 @@ extern "C" {
 extern u32 *D_089CC000;
 extern s32 D_089CBFFC;
 extern char *D_089CBBE4;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern Kind D_09B07CD0_lobby_task[];
 extern float D_09B07CE4_lobby_task[][16];
 extern float D_09B07D00_lobby_task[][16];
@@ -537,8 +538,8 @@ void func_09AB5790_lobby_task(char *arg0) {
         }
     }
     if (KIND == 0x11) {
-        a = D_09D19760 + 0x19040;
-        b = D_09D19760 + 0x19460;
+        a = D_09D19760->unk19040[0];
+        b = D_09D19760->unk19460[0];
         mtx_copy(MTX, &world);
         vec_set(&ofs, 0.0f, D_09B08620_lobby_task, D_09B08628_lobby_task, 0.0f);
         vec_rot_y(&ofs, 6.2831855f * (360.0f * (float)*(s32 *)(arg0 + 0x1F4) / 65536.0f / 360.0f) +

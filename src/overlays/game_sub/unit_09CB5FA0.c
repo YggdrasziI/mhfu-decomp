@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CB5FA0_game_sub.
  */
+#include "unk_nodes.h"
 
 /* func_09CB5FA0_game_sub: releases the models of a record list, then calls
  * func_09C56F68_game_sub on the object. */
@@ -12,9 +13,9 @@ typedef signed short s16;
 typedef int s32;
 typedef unsigned char u8;
 
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern s16 D_09CF7F20_game_sub[];
-extern void func_09C33870_game_sub(char *, s32, s32);
+extern void func_09C33870_game_sub(Unk09D19760 *, s32, s32);
 extern void func_09C56F68_game_sub(char *);
 
 void func_09CB5FA0_game_sub(char *a)

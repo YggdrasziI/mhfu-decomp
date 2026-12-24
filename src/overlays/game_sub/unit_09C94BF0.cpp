@@ -4,6 +4,8 @@
  * Owns the pointer-to-member constants D_09CF2550_game_sub {0, 0x24, 0}
  * and D_09CF2560_game_sub {0, 0x20, 0} in its .data.
  */
+#include "unk_nodes.h"
+
 /* func_09C94BF0_game_sub (game_sub.ovl, ULES01213)
  *
  * C++ (pointer to member). Clears 0x29 and allocates its record
@@ -44,8 +46,8 @@ struct Obj : C {
 
 extern "C" {
 
-extern char *D_09D19760_game_sub;
-char *func_09C336F0_game_sub(char *p, u8 count, u8 val, u8 mode);
+extern Unk09D19760 *D_09D19760_game_sub;
+char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 void func_09C56DF8_game_sub(char *p, Obj *v);
 
 void func_09C94BF0_game_sub(Obj *o) {

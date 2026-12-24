@@ -1,6 +1,7 @@
 /* unit_09D3C058: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D3C058_em75.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 typedef int s32;
@@ -17,7 +18,7 @@ typedef struct Vec {
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
 extern char *D_08A631A0;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern char D_09D58B50_em75[];
 extern char D_09D58B88_em75[];
 extern char D_09D58BD0_em75[];
@@ -46,8 +47,8 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-static inline char *tex_a(char *g) { return g + 0x19040; }
-static inline char *tex_b(char *g) { return g + 0x19460; }
+static inline char *tex_a(Unk09D19760 *g) { return g->unk19040[0]; }
+static inline char *tex_b(Unk09D19760 *g) { return g->unk19460[0]; }
 
 void func_09D3C058_em75(UnkObj_A *p) {
     Vec pos;

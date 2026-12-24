@@ -5,6 +5,7 @@
  * {0, 0x24, 0}, D_09CE9290_game_sub {0, 0x20, 0}, D_09CE92A0_game_sub
  * {0, 0x24, 0}.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 /* func_09C65C50_game_sub, overlay game_sub.ovl (ULES01213): state set-up of
@@ -137,10 +138,10 @@ static inline void rot_yp(Vec *v, float *pa) {
 }
 
 extern "C" {
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern Vec D_09CE91F0_game_sub[];
 extern Vec D_09CE9250_game_sub[];
-char *func_09C336F0_game_sub(char *p, u8 count, u8 val, u8 mode);
+char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 void func_09C56DF8_game_sub(char *p, Obj *v);
 s32 func_09C66BD0_game_sub(Obj *o);
 Mtx *func_08865F68(UnkObj_A *, s32);

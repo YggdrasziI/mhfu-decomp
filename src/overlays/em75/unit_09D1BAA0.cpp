@@ -1,3 +1,4 @@
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 /* unit_09D1BAA0: module em75 (ULES01213)
@@ -56,10 +57,10 @@ typedef struct Obj {
 
 extern "C" {
 
-static inline char *get_a(char *g) { return g + 0x19040; }
-static inline char *get_b(char *g) { return g + 0x19460; }
+static inline char *get_a(Unk09D19760 *g) { return g->unk19040[0]; }
+static inline char *get_b(Unk09D19760 *g) { return g->unk19460[0]; }
 extern char *D_08A631A0;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern char D_09D51D58_em75[];
 extern char D_09D51D80_em75[];
 extern char D_09D51DA8_em75[];

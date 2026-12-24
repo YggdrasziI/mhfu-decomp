@@ -1,6 +1,7 @@
 /* unit_09AB3F30: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB3F30_lobby_task.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -24,7 +25,7 @@ extern char *D_089CBBE4;
 extern char *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern u16 D_09B04DE0_lobby_task[];
 extern u16 D_09B05288_lobby_task[];
 extern char D_09B07CA8_lobby_task[];
@@ -32,7 +33,7 @@ extern char D_09B07CA8_lobby_task[];
 extern void func_088C60FC(char *, s32, char *, s32, s32, s32);
 extern void func_08813388(char *, s32);
 extern void func_08813560(char *, s8, UnkObj_A *, s8);
-extern char *func_09C33980(char *, s32);
+extern char *func_09C33980(Unk09D19760 *, s32);
 extern void func_08890E08(char *, s8);
 extern void func_08825DA8(char *);
 extern void func_08890E38(char *, s8);
@@ -163,7 +164,7 @@ void func_09AB3F30_lobby_task(char *p) {
         if (B(p, 0x1D6) == 0) {
             func_08813388(D_089CBBE4, 1);
             func_08813560(D_089CBBE4, 0x58, 0, 0);
-            n = W(D_09D19760, 0x19034);
+            n = D_09D19760->unk19030.unk4;
             for (i = 0; i < n; i++) {
                 e = func_09C33980(D_09D19760, i);
                 if ((u8)((W(e, 0x20) & 0xFF000000) >> 24) == 8) {

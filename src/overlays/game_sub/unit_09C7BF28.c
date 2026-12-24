@@ -1,6 +1,8 @@
 /* unit_09C7BF28: 0x09C7BF28-0x09C7CDA8, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C7BF28_game_sub.
  */
+#include "unk_nodes.h"
+
 /* func_09C7BF28_game_sub (game_sub.ovl, ULES01213)
  *
  * Draws one part of a model (0x50-byte records from +0x60 of the first
@@ -82,14 +84,14 @@ typedef struct Obj2 {
 
 extern u32 *D_089CC000;
 extern char *D_089CBBE4;
-extern s32 D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern f32 D_09CEC5A0_game_sub[];
 extern u8 D_09CD3388_game_sub[];
 extern u8 D_09CD3389_game_sub[];
 extern u8 D_09CD338A_game_sub[];
 
 extern void func_09C56FB0_game_sub(void *arg0, Vec *v);
-extern s32 func_09C34250_game_sub(s32 a0, u8 id);
+extern s32 func_09C34250_game_sub(Unk09D19760 *a0, u8 id);
 extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
 extern void func_08861D7C(char *arg0, char *arg1, Mtx *arg2, s16 arg3, s32 arg4, Col arg5);
 

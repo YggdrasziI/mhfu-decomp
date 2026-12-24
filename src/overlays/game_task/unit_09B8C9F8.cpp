@@ -127,7 +127,7 @@ extern char *D_08A62D8C;
 extern s32 func_09B67BE8_game_task(Unk09C18FD0_502C *);
 extern s32 func_08883B54(char *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern void func_08862354(RowMtx *, char *);
 extern void func_08862BB8(char *, u16, u8);
 extern void func_0886171C(char *, s32, char *, s32);
@@ -204,7 +204,7 @@ static inline u8 is_current(char *o, char *g) {
 #pragma optimize_for_size off
 void func_09B8C9F8_game_task(char *o, char *part) {
     RowMtx m;
-    char *g;
+    Unk09D19760 *g;
     char *mdl;
     char *list;
     s32 tex;
@@ -214,8 +214,8 @@ void func_09B8C9F8_game_task(char *o, char *part) {
 
     if (is_current(o, (char *)D_089CC438) != 0) {
         g = D_09D19760;
-        mdl = g + 0x19040;
-        list = g + 0x19460;
+        mdl = g->unk19040[0];
+        list = g->unk19460[0];
         z = *(f32 *)(part + 0x28);
         y = *(f32 *)(part + 0x24);
         x = *(f32 *)(part + 0x20);

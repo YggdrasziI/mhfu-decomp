@@ -1,6 +1,7 @@
 /* unit_09AF3CD8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AF3CD8_lobby_task.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -59,14 +60,14 @@ typedef struct Obj {
 extern u32 *D_089CC000;
 extern char *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, Col *out);
 extern void func_08862354(Mtx *, char *);
 extern void func_08862BB8(char *, s32, u8);
 extern void func_088629DC(char *, s32, u8, u8, u8);
 extern void func_08862D34(char *, s32, u8);
 extern void func_0886171C(char *, s32, char *, s32);
-extern void func_09C34320(char *, Col *);
+extern void func_09C34320(Unk09D19760 *, Col *);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {

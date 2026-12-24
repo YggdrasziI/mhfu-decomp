@@ -300,7 +300,7 @@ extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern Unk09C18FD0 *D_09C18FD0;
 extern s8 D_089AA1C8[];
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern char *D_09CF5750_game_sub[];
 extern char *D_09CF5978_game_sub[];
 extern s16 D_09CF5BA8_game_sub[];
@@ -320,7 +320,7 @@ extern s32 func_08866284(Owner *);
 extern u16 func_088900C4(char *, s32);
 extern void func_09ACB3E0(Owner *, s32, s32, s32, s32, Vec *, s32);
 extern void func_09B63C58(Unk09C18FD0 *, Owner *, Vec *, s32);
-extern void func_09C34320_game_sub(char *unused, Col *out);
+extern void func_09C34320_game_sub(Unk09D19760 *unused, Col *out);
 extern void func_09C9BC10_game_sub(Vec *a, Vec *b, s32 c, f32 f, s32 d);
 extern void func_09C9BD10_game_sub(Vec *pos, s32 a, s32 b, f32 f, u8 c);
 extern void func_09CA5310_game_sub(Obj *, Ent *);
@@ -1495,9 +1495,9 @@ typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
 
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern s16 D_09CF5BA8_game_sub[];
-extern void func_09C33870_game_sub(char *, s32, s32);
+extern void func_09C33870_game_sub(Unk09D19760 *, s32, s32);
 
 void func_09CA2770_game_sub(char *p)
 {
@@ -1537,9 +1537,9 @@ typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
 
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern s16 D_09CF5BA8_game_sub[];
-extern void func_09C33870_game_sub(char *, s32, s32);
+extern void func_09C33870_game_sub(Unk09D19760 *, s32, s32);
 
 void func_09CA27F0_game_sub(char *p)
 {
@@ -1649,7 +1649,7 @@ typedef struct Obj2 {
 
 extern u32 *D_089CC000;
 extern char *D_089CBBE4;
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern char *D_09A4F0D0;
 
 extern s32 func_088DE060(char *, u8);
@@ -1905,7 +1905,7 @@ void func_09CA2870_game_sub(Obj *o, Obj2 *a1) {
     u16 k;
     s16 mode;
     s32 order;
-    char *g;
+    Unk09D19760 *g;
     f32 s;
     s8 idx;
     char *tex;
@@ -1915,8 +1915,8 @@ void func_09CA2870_game_sub(Obj *o, Obj2 *a1) {
     k = 1;
     idx = func_088DE060(D_09A4F0D0, o->b460);
     g = D_09D19760_game_sub;
-    tex = g + (u8)idx * 0x20 + 0x194A0;
-    pal = g + (u8)idx * 0x10 + 0x19A20;
+    tex = g->unk194A0[(u8)idx];
+    pal = g->unk19A20[(u8)idx];
     s = func_09CA5D20_game_sub(o);
     scale.x = s * (p->v.x * p->s);
     scale.y = s * (p->v.y * p->s);
@@ -2115,12 +2115,12 @@ typedef struct Obj2 {
 extern u32 *D_089CC000;
 extern char *D_089CBBE4;
 extern char *D_09A4F0D0;
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern u16 *D_09CF5D28_game_sub[];
 extern s16 D_09CF4E18_game_sub[];
 extern s16 D_09CF5128_game_sub[];
 
-extern void func_09C34320_game_sub(char *unused, Col *out);
+extern void func_09C34320_game_sub(Unk09D19760 *unused, Col *out);
 extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
 extern void func_08861D7C(char *arg0, char *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
 extern s32 func_088DE060(char *, u8);
@@ -2183,11 +2183,11 @@ void func_09CA3938_game_sub(Obj *arg0, Obj2 *arg1) {
         if (r == -1) {
             return;
         }
-        mdl = D_09D19760_game_sub + (u8)r * 32 + 0x194A0;
-        tex = D_09D19760_game_sub + (u8)r * 16 + 0x19A20;
+        mdl = D_09D19760_game_sub->unk194A0[(u8)r];
+        tex = D_09D19760_game_sub->unk19A20[(u8)r];
     } else {
-        mdl = D_09D19760_game_sub + 0x19040;
-        tex = D_09D19760_game_sub + 0x19460;
+        mdl = D_09D19760_game_sub->unk19040[0];
+        tex = D_09D19760_game_sub->unk19460[0];
     }
     col.w = e->col.w;
     switch (arg0->kind) {

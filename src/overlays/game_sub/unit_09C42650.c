@@ -53,7 +53,7 @@ typedef struct Capsule {
 } Capsule;
 
 extern UnkRec1D0_A D_09BB89B0[];
-extern s32 D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern void func_09C386A0_game_sub(char *p, Rec **prec);
 extern void func_09C38658_game_sub(UnkObj_A *e, Rec **prec);
 extern s32 func_09C37AC0_game_sub(char *a, char *b, Rec *rec, Hit *hit);
@@ -67,7 +67,7 @@ extern s32 func_09C358C8_game_sub(Vec *p, Capsule *c, Vec *out, f32 r);
 extern void func_09C42CA0_game_sub(char *a, char *e, Vec *p, Vec *q);
 extern void func_09C42F00_game_sub(char *a, char *b, char *e, Vec *out);
 extern void func_09C43458_game_sub(char *a, Unk09A652A0 *b, char *e, Rec *r1, Rec *r2, Vec *out);
-extern void func_09C2C270_game_sub(s32 a0, char *a, char *b, UnkObj_A *e, Vec *out);
+extern void func_09C2C270_game_sub(Unk09D19760 *a0, char *a, char *b, UnkObj_A *e, Vec *out);
 extern s32 func_09B67628(Unk09C18FD0_502C *a, s32 b);
 extern s32 func_09C45090_game_sub(s32 k);
 

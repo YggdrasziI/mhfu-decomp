@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09AFD8F0_lobby_task.
  * Names are hypotheses read from the code.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -52,7 +53,7 @@ typedef struct Obj {
 extern char *D_08A631A0;
 extern u32 func_088900C4(char *, s32);
 extern Unk089CC438 *D_089CC438;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern s32 func_09CAE3D0(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
 extern u8 D_09B0DED8_lobby_task[];
 extern char D_09B0DEE8_lobby_task[];
@@ -108,12 +109,12 @@ static inline void vec_add(Vec *b, Vec *a, Vec *dst) {
     }
 }
 
-static inline char *get_a(char *g) {
-    return g + 0x19040;
+static inline char *get_a(Unk09D19760 *g) {
+    return g->unk19040[0];
 }
 
-static inline char *get_b(char *g) {
-    return g + 0x19460;
+static inline char *get_b(Unk09D19760 *g) {
+    return g->unk19460[0];
 }
 
 void func_09AFD8F0_lobby_task(Obj *o) {

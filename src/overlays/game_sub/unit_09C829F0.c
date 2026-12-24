@@ -1,6 +1,7 @@
 /* unit_09C829F0: 0x09C829F0-0x09C84A84, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C829F0_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 
 /* func_09C829F0_game_sub (game_sub.ovl, ULES01213)
@@ -90,7 +91,7 @@ typedef struct Obj2 {
 extern u32 *D_089CC000;
 extern char *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern char *D_09A4F0D0;
 extern char D_09CEC908_game_sub[];
 extern char D_09CEC928_game_sub[];
@@ -211,7 +212,7 @@ static inline void vec_scale(Vec *src, Vec *dst, f32 s) {
     if (idx == -1) { \
         return; \
     } \
-    g = D_09D19760_game_sub; \
+    g = (char *)D_09D19760_game_sub; \
     tex = g + (u8)idx * 0x20 + 0x194A0; \
     pal = g + (u8)idx * 0x10 + 0x19A20
 
@@ -232,8 +233,8 @@ void func_09C829F0_game_sub(Obj *o, Obj2 *a1) {
     char *g;
     f32 t;
 
-    tex = D_09D19760_game_sub + 0x19040;
-    pal = D_09D19760_game_sub + 0x19460;
+    tex = D_09D19760_game_sub->unk19040[0];
+    pal = D_09D19760_game_sub->unk19460[0];
     p = &o->parts[a1->idx];
     GE_PUT(0xE7000001);
     k = 1;

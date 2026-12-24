@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CAED10_game_sub.
  */
+#include "unk_nodes.h"
 
 /* func_09CAED10_game_sub (game_sub.ovl, ULES01213)
  *
@@ -65,9 +66,9 @@ struct Node {
 
 extern "C" {
 
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 
-extern Node *func_09C2FE20_game_sub(char *);
+extern Node *func_09C2FE20_game_sub(Unk09D19760 *);
 extern void func_09CAFDD8_game_sub(Node *, s32, s32, s32, s32, s32);
 extern u8 func_09CAFDF0_game_sub(Node *);
 
@@ -80,7 +81,7 @@ static inline void vec_copy(Vec *src, Vec *dst) {
 
 s32 func_09CAED10_game_sub(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, Vec *va, Vec *vb, Vec *vc, s32 w0, s32 w1, s32 w2, s32 w3) {
     Node *n;
-    char *p;
+    Unk09D19760 *p;
 
     n = func_09C2FE20_game_sub(D_09D19760_game_sub);
     if (n == 0) {
@@ -99,12 +100,12 @@ s32 func_09CAED10_game_sub(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, Vec *va, Vec 
     p = D_09D19760_game_sub;
     n->prev = 0;
     n->next = 0;
-    if (*(Node **)(p + 0x19030) != 0) {
-        n->next = *(Node **)(p + 0x19030);
-        (*(Node **)(p + 0x19030))->prev = n;
+    if (p->unk19030.unk0 != 0) {
+        n->next = (Node *)p->unk19030.unk0;
+        p->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)n;
     }
-    *(Node **)(p + 0x19030) = n;
-    (*(s32 *)(p + 0x19034))++;
+    p->unk19030.unk0 = (Unk09D19760_19030_0 *)n;
+    p->unk19030.unk4++;
     if ((u8)func_09CAFDF0_game_sub(n) == 0) {
         PMF pm = &C::v7;
         if (pm) {

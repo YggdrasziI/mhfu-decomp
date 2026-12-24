@@ -8,6 +8,7 @@
  * (8-byte vtable header). C, v0..v6, Ent and Obj field names are
  * placeholders.
  */
+#include "unk_nodes.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -65,9 +66,9 @@ struct Obj {
 
 extern "C" {
 extern char *D_08A631A0;
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 u16 func_088900C4(char *, s32);
-char *func_09C336F0_game_sub(char *p, u8 count, u8 val, u8 mode);
+char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 void func_09C56DF8_game_sub(char *p, Obj *v);
 
 void func_09C57528_game_sub(Obj *p) {

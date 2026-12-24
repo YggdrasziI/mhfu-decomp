@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A97F70_game_task.
  */
-
+#include "unk_nodes.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -28,13 +28,13 @@ typedef struct Rec {
     u16 unk6;
 } Rec;
 
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern Col D_09CD33F0[];
 extern u8 D_09BB76B8_game_task[][3];
 extern u8 D_09BB76D0_game_task[][3];
 
 extern void func_08862354(Mtx *, char *);
-extern Rec *func_09C34360(char *, u16);
+extern Rec *func_09C34360(Unk09D19760 *, u16);
 extern void func_08862800(char *, u16, u8, u8, u8);
 extern void func_088629DC(char *, u16, u8, u8, u8);
 extern void func_0886171C(char *, s32, char *, s32);
@@ -55,8 +55,8 @@ void func_09A97F70_game_task(char *a0, Mtx *m, u8 mode, s16 id) {
     Col c;
     char *t;
 
-    w = D_09D19760 + 0x19040;
-    t = D_09D19760 + 0x19460;
+    w = D_09D19760->unk19040[0];
+    t = D_09D19760->unk19460[0];
     func_08862354(m, w + 0x10);
     switch (mode) {
     case 1:

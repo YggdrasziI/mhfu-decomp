@@ -1,6 +1,7 @@
 /* unit_09C2D2E0: 0x09C2D2E0-0x09C2D418, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C2D2E0_game_sub.
  */
+#include "unk_nodes.h"
 
 /* func_09C2D2E0_game_sub: walks the object list at +0x19030 (count at
  * +0x19034), calls each object's virtual at +0xC, and unlinks, destroys
@@ -24,15 +25,15 @@ extern "C" {
 
 extern void func_08859C40(void *, Obj *);
 
-void func_09C2D2E0_game_sub(char *arg0) {
+void func_09C2D2E0_game_sub(Unk09D19760 *arg0) {
     Obj *cur;
     Obj *o;
     Obj *prev;
 
-    if (*(s32 *)(arg0 + 0x19034) == 0) {
+    if (arg0->unk19030.unk4 == 0) {
         return;
     }
-    cur = *(Obj **)(arg0 + 0x19030);
+    cur = (Obj *)arg0->unk19030.unk0;
     if (cur != 0) do {
         cur->vfunc_0C();
         o = cur;
@@ -42,16 +43,16 @@ void func_09C2D2E0_game_sub(char *arg0) {
         }
         prev = o->prev;
         if (cur == 0 && prev == 0) {
-            if (*(Obj **)(arg0 + 0x19030) != o) {
+            if (((Obj *)arg0->unk19030.unk0) != o) {
                 goto destroy;
             }
-            *(Obj **)(arg0 + 0x19030) = 0;
+            arg0->unk19030.unk0 = 0;
         }
         if (cur != 0) {
             if (prev != 0) {
                 cur->prev = prev;
             } else {
-                *(Obj **)(arg0 + 0x19030) = cur;
+                arg0->unk19030.unk0 = (Unk09D19760_19030_0 *)cur;
                 cur->prev = 0;
             }
         }
@@ -62,12 +63,12 @@ void func_09C2D2E0_game_sub(char *arg0) {
                 prev->next = 0;
             }
         }
-        (*(s32 *)(arg0 + 0x19034))--;
+        arg0->unk19030.unk4--;
     destroy:
         if (o != 0) {
             o->vfunc_08(1);
         }
-        func_08859C40(arg0 + 0x19004, o);
+        func_08859C40(&arg0->unk19004, o);
     } while (cur != 0);
 }
 

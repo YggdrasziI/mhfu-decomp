@@ -2,6 +2,8 @@
  *
  * Bounds (hypothesis): one function, func_09C69968_game_sub.
  */
+#include "unk_nodes.h"
+
 /* func_09C69968_game_sub (game_sub.ovl, ULES01213)
  *
  * Draws one part of a model: entry selected by the byte at +0x20 of the
@@ -75,9 +77,9 @@ typedef struct Obj2 {
 } Obj2;
 
 extern char *D_089CBBE4;
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 
-extern void func_09C34320_game_sub(char *unused, Col *out);
+extern void func_09C34320_game_sub(Unk09D19760 *unused, Col *out);
 extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
 extern void func_08861D7C(char *arg0, char *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
 

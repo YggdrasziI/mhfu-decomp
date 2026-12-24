@@ -4,6 +4,7 @@
  * list at +0x19030 (count at +0x19034). Names and structures are hypotheses
  * read from the code.
  */
+#include "unk_nodes.h"
 
 typedef unsigned char u8;
 typedef short s16;
@@ -27,16 +28,16 @@ typedef struct Obj {
     f32 u3C;
 } Obj;
 
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern char *D_08A631A0;
 
-extern Obj *func_09C2E6E8_game_sub(char *);
+extern Obj *func_09C2E6E8_game_sub(Unk09D19760 *);
 extern void func_09C56ED8_game_sub(Obj *);
 extern unsigned short func_088900C4(char *, s32);
 extern void func_09C752D0_game_sub(Vec *, u8, f32);
 
-#define HEAD (*(Obj **)(D_09D19760_game_sub + 0x19030))
-#define COUNT (*(s32 *)(D_09D19760_game_sub + 0x19034))
+#define HEAD (((Obj *)D_09D19760_game_sub->unk19030.unk0))
+#define COUNT (D_09D19760_game_sub->unk19030.unk4)
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -47,7 +48,7 @@ static inline void vec_copy(Vec *src, Vec *dst) {
 
 void func_09C75800_game_sub(Vec *pos, u8 kind, f32 f) {
     Obj *o;
-    char *p;
+    Unk09D19760 *p;
 
     o = func_09C2E6E8_game_sub(D_09D19760_game_sub);
     if (o == 0) {
@@ -74,10 +75,10 @@ void func_09C75800_game_sub(Vec *pos, u8 kind, f32 f) {
     p = D_09D19760_game_sub;
     o->prev = 0;
     o->next = 0;
-    if (*(Obj **)(p + 0x19030) != 0) {
-        o->next = *(Obj **)(p + 0x19030);
-        (*(Obj **)(p + 0x19030))->prev = o;
+    if (p->unk19030.unk0 != 0) {
+        o->next = (Obj *)p->unk19030.unk0;
+        p->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
     }
-    *(Obj **)(p + 0x19030) = o;
-    *(s32 *)(p + 0x19034) = *(s32 *)(p + 0x19034) + 1;
+    p->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+    p->unk19030.unk4 = p->unk19030.unk4 + 1;
 }

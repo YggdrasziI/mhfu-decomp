@@ -4,7 +4,7 @@
  * Owns its jump table at 0x09CF9920 (13 words) and two pointers to
  * virtual members at 0x09CE55E8 and 0x09CE55F8.
  */
-
+#include "unk_nodes.h"
 #pragma optimize_for_size off
 /* unit_09C5A640: 0x09C5A640-0x09C5AA50, overlay game_sub.ovl (ULES01213)
  *
@@ -74,10 +74,10 @@ static inline void vec_xform(Vec *v, Mtx *m) {
 
 extern "C" {
 extern char *D_08A631A0;
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern u16 func_088900C4(char *, s32);
 extern char *func_0886421C(char *, int);
-char *func_09C336F0_game_sub(char *p, u8 count, u8 val, u8 mode);
+char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 void func_09C56DF8_game_sub(char *p, Obj *v);
 
 void func_09C5A640_game_sub(Obj *o) {

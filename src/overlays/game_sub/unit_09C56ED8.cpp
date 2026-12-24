@@ -7,6 +7,8 @@
  * names and are never referenced as symbols.
  */
 
+#include "unk_nodes.h"
+
 typedef int s32;
 typedef unsigned char u8;
 struct C {
@@ -20,13 +22,13 @@ struct C {
 };
 typedef void (C::*PMF)();
 extern "C" {
-void func_09C56ED8_game_sub(char *arg0) {
-    *(u8 *)(arg0 + 0x41) = 0;
-    *(s32 *)(arg0 + 0x44) = 0;
-    *(s32 *)(arg0 + 0x48) = 1;
+void func_09C56ED8_game_sub(Unk09D19760_19030_0 *arg0) {
+    arg0->unk41 = 0;
+    arg0->unk44 = 0;
+    arg0->unk48 = 1;
     PMF pm = &C::v5;
     if (pm) {
-        *(PMF *)(arg0 + 0x4C) = pm;
+        *(PMF *)arg0->unk4C = pm;
     }
 }
 }

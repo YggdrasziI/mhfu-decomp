@@ -1,6 +1,7 @@
 /* unit_09AC5118: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AC5118_lobby_task.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -26,7 +27,7 @@ extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
 extern char *D_08A631A0;
 extern char *D_09CFBBF0;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern char *D_09B239D8_lobby_task;
 extern char D_09B08680_lobby_task[];
 extern char D_09B086D8_lobby_task[];
@@ -266,12 +267,12 @@ static inline void set_mode(char *o, s32 n) {
     *(s32 *)(o + 8) = n;
 }
 
-static inline char *tbl_a(char *g) {
-    return g + 0x19040;
+static inline char *tbl_a(Unk09D19760 *g) {
+    return g->unk19040[0];
 }
 
-static inline char *tbl_b(char *g) {
-    return g + 0x19460;
+static inline char *tbl_b(Unk09D19760 *g) {
+    return g->unk19460[0];
 }
 
 #define U8(o) (*(u8 *)(p + (o)))

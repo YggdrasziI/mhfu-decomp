@@ -3,8 +3,10 @@
  * Bounds (hypothesis): one function, func_09C56EB8_game_sub.
  */
 
-void func_09C56EB8_game_sub(char *p, int a, int b, int c) {
-    *(int *)(p + 0x2C) = a;
-    *(int *)(p + 0x34) = b;
-    *(int *)(p + 0x30) = c;
+#include "unk_nodes.h"
+
+void func_09C56EB8_game_sub(Unk09D19760_19030_0 *p, char *a, char *b, char *c) {
+    p->unk2C = a;
+    p->unk34 = b;
+    p->unk30 = c;
 }

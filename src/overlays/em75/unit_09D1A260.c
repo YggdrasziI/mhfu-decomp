@@ -1,6 +1,7 @@
 /* unit_09D1A260: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1A260_em75.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 /* func_09D1A260_em75: allocates an object (func_09C2FCB0), initialises it
@@ -18,18 +19,13 @@ typedef struct Obj {
     char *ent;
 } Obj;
 
-typedef struct {
-    Obj *head;
-    s32 count;
-} List;
-
-extern char *D_09D19760;
-extern Obj *func_09C2FCB0(char *);
+extern Unk09D19760 *D_09D19760;
+extern Obj *func_09C2FCB0(Unk09D19760 *);
 extern void func_09C56ED8(Obj *);
 
 void func_09D1A260_em75(UnkObj_A *ent) {
     Obj *o;
-    char *g;
+    Unk09D19760 *g;
 
     o = func_09C2FCB0(D_09D19760);
     if (o != 0) {
@@ -38,11 +34,11 @@ void func_09D1A260_em75(UnkObj_A *ent) {
         g = D_09D19760;
         o->prev = 0;
         o->next = 0;
-        if (((List *)(g + 0x19030))->head != 0) {
-            o->next = ((List *)(g + 0x19030))->head;
-            ((List *)(g + 0x19030))->head->prev = o;
+        if (g->unk19030.unk0 != 0) {
+            o->next = (Obj *)g->unk19030.unk0;
+            g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
         }
-        ((List *)(g + 0x19030))->head = o;
-        ((List *)(g + 0x19030))->count++;
+        g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+        g->unk19030.unk4++;
     }
 }

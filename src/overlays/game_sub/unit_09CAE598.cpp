@@ -16,6 +16,8 @@
  * split by splat as D_09CF6918_game_sub + D_09CF6920_game_sub).
  * Structure and member names are hypotheses read from the code.
  */
+#include "unk_nodes.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
@@ -61,14 +63,14 @@ struct Obj : C {
 
 extern "C" {
 
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 
-extern Obj *func_09C2FE20_game_sub(char *p);
+extern Obj *func_09C2FE20_game_sub(Unk09D19760 *p);
 extern void func_09CAFDD8_game_sub(Obj *o, s32 a, s32 b, s32 c, s32 d, s32 e);
 extern u8 func_09CAFDF0_game_sub(Obj *o);
 
-#define HEAD (*(Obj **)(p + 0x19030))
-#define COUNT (*(s32 *)(p + 0x19034))
+#define HEAD (*(Obj **)&p->unk19030.unk0)
+#define COUNT (p->unk19030.unk4)
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -81,7 +83,7 @@ s32 func_09CAE598_game_sub(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5,
                            s16 a6, Vec *v0, Vec *v1, Vec *v2, s32 a10,
                            s32 a11) {
     Obj *o;
-    char *p;
+    Unk09D19760 *p;
 
     o = func_09C2FE20_game_sub(D_09D19760_game_sub);
     if (o == 0) {

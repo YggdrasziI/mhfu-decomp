@@ -4,6 +4,7 @@
  * the owner (VFPU distance, normalize and atan2 in asm blocks). Structure
  * and member names are hypotheses read from the code.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -43,9 +44,9 @@ typedef struct Ent {
     u8 unk2B;
 } Ent;
 
-extern char *D_09D19760_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk089CC438 *D_089CC438;
-extern Ent *func_09C33980_game_sub(char *p, s32 n);
+extern Ent *func_09C33980_game_sub(Unk09D19760 *p, s32 n);
 extern u8 func_09C94EA0_game_sub(char *self, u16 id, s8 k);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
@@ -208,7 +209,7 @@ Ent *func_09C94F68_game_sub(char *self, s32 mode) {
     f32 dist;
 
     s = self + 0x60;
-    n = *(s32 *)(D_09D19760_game_sub + 0x19034);
+    n = D_09D19760_game_sub->unk19030.unk4;
     for (i = 0; i < n; i++) {
         e = func_09C33980_game_sub(D_09D19760_game_sub, i);
         switch ((s32)e) {

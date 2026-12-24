@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AB1078_game_task.
  */
+#include "unk_nodes.h"
 
 /* func_09AB1078_game_task: if bit 1 of the flags at +0x48 is set, stores a
  * pointer to member at +0x4C; otherwise looks up a child through
@@ -55,7 +56,7 @@ typedef struct Obj {
 
 extern "C" {
 
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern F2 D_09BB87E0_game_task;
 extern f32 D_09BB87E8_game_task;
 extern F2 D_09BB87F0_game_task;
@@ -64,7 +65,7 @@ extern F2 D_09BB8800_game_task;
 extern f32 D_09BB8808_game_task;
 
 extern s32 __ptmf_test(f32 *);
-extern char *func_09C336F0(char *p, u8 count, u8 val, u8 mode);
+extern char *func_09C336F0(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 extern void func_09C56DF8(char *p, Obj *v);
 
 static inline bool test(Obj *o) {

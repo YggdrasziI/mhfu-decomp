@@ -10,6 +10,7 @@
  *
  * C++: virtual call.
  */
+#include "unk_nodes.h"
 
 typedef unsigned char u8;
 typedef int s32;
@@ -39,11 +40,11 @@ struct Task {
 extern "C" {
 
 extern char *D_09A4F0D0;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern Heap *D_08A62C5C;
 
 extern signed char func_088DE060(char *, s32);
-extern void func_09C33EE0(char *, u8);
+extern void func_09C33EE0(Unk09D19760 *, u8);
 extern void func_088688C8(Heap *, Obj *);
 extern void func_08859C40(void *, Obj *);
 

@@ -2,6 +2,8 @@
  *
  * Bounds (hypothesis): one function, func_09CBA410_game_sub.
  */
+#include "unk_nodes.h"
+
 /* func_09CBA410_game_sub: for each of the 10 entries (stride 0x40, from
  * self + 0x60), release the non-null handle at the entry start with
  * func_09C33870_game_sub(D_09D19760_game_sub, handle, 1), then call
@@ -9,8 +11,8 @@
 typedef signed short s16;
 typedef int s32;
 
-extern char *D_09D19760_game_sub;
-extern void func_09C33870_game_sub(char *, s32, s32);
+extern Unk09D19760 *D_09D19760_game_sub;
+extern void func_09C33870_game_sub(Unk09D19760 *, s32, s32);
 extern void func_09C56F68_game_sub(char *);
 
 void func_09CBA410_game_sub(char *self) {

@@ -3,6 +3,7 @@
  * Owns a pointer to virtual member at 0x09D53DC0 ({0, 0x24, 0} = C::v7),
  * 12 bytes, 8-aligned.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -70,7 +71,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
-extern char *D_09D19760;
+extern Unk09D19760 *D_09D19760;
 extern char D_09D539C0_em75[];
 extern char D_09D539E8_em75[];
 extern char D_09D53A30_em75[];
@@ -137,8 +138,8 @@ void func_09D22960_em75(Obj *o) {
     if (o->step == 6) {
         vec_set(&rot, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&spin, 0.0f, 0.0f, (D2R(1.0f) + D2R(1.0f) * func_088526B4(D_089CC438)) / 40.0f, 0.0f);
-        pal = D_09D19760 + 0x19460;
-        mdl = D_09D19760 + 0x19040;
+        pal = D_09D19760->unk19460[0];
+        mdl = D_09D19760->unk19040[0];
         func_09CADA50(0x112D, mdl, pal, 0x4A, 0x28, &o->pos, &rot, &o->scale,
                       D_09D53B10_em75, &spin, D_09D53B58_em75, D_09D53BA0_em75);
         o->count++;
@@ -146,8 +147,8 @@ void func_09D22960_em75(Obj *o) {
     if (o->step == 6) {
         vec_set(&rot, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&spin, 0.0f, 0.0f, (D2R(1.0f) + D2R(1.0f) * func_088526B4(D_089CC438)) / 40.0f, 0.0f);
-        pal = D_09D19760 + 0x19460;
-        mdl = D_09D19760 + 0x19040;
+        pal = D_09D19760->unk19460[0];
+        mdl = D_09D19760->unk19040[0];
         func_09CADA50(0x112D, mdl, pal, 0x4A, 0x28, &o->pos, &rot, &o->scale,
                       D_09D53BC8_em75, &spin, D_09D53C10_em75, D_09D53C58_em75);
         o->count++;
@@ -155,8 +156,8 @@ void func_09D22960_em75(Obj *o) {
     if (o->step == 0) {
         vec_set(&rot, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&spin, 0.0f, 0.0f, (D2R(1.0f) + D2R(1.0f) * func_088526B4(D_089CC438)) / 30.0f, 0.0f);
-        pal = D_09D19760 + 0x19460;
-        mdl = D_09D19760 + 0x19040;
+        pal = D_09D19760->unk19460[0];
+        mdl = D_09D19760->unk19040[0];
         func_09CADA50(0x112D, mdl, pal, 0x4A, 0x1E, &o->pos, &rot, &o->scale,
                       D_09D53C80_em75, &spin, D_09D53CB8_em75, D_09D53CF0_em75);
         o->count++;
@@ -164,7 +165,7 @@ void func_09D22960_em75(Obj *o) {
     if (o->step == 0) {
         vec_set(&rot, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&spin, 0.0f, 0.0f, (D2R(1.0f) + D2R(1.0f) * func_088526B4(D_089CC438)) / 30.0f, 0.0f);
-        func_09CADA50(0x112D, D_09D19760 + 0x19040, D_09D19760 + 0x19460, 0x48, 0x1E, &o->pos2, &rot, &o->scale,
+        func_09CADA50(0x112D, D_09D19760->unk19040[0], D_09D19760->unk19460[0], 0x48, 0x1E, &o->pos2, &rot, &o->scale,
                       D_09D53D18_em75, &spin, D_09D53D50_em75, D_09D53D88_em75);
         o->count++;
     }
