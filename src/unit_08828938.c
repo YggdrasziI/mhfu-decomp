@@ -121,7 +121,7 @@ s32 func_08828938(Unk089CBBEC *arg0, u16 arg1) {
         if (arg1 & 0x4000) {
             if (arg0->unk537 == 0) {
                 func_088D839C(((char *)arg0->unk530), arg0->unk586);
-                func_088D72A4(arg0->unk530, arg0->unk590, arg0->unk593, 0);
+                func_088D72A4((UnkObj_A *)arg0->unk530, arg0->unk590, arg0->unk593, 0);
                 if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 1) {
                     func_088D8900((UnkObj_A *)((char *)arg0->unk530));
                 }

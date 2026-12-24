@@ -82,7 +82,7 @@ typedef struct {
     char *ent;
 } Rec;
 
-extern Rec *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_08838AB4(Unk089CBBEC *, u8, u8);
 extern s32 func_0882A864(Unk089CBBEC *, s32);
 extern void func_08890E08(char *, s8);
@@ -131,7 +131,7 @@ void func_08835F7C(Unk089CBBEC *arg0, u32 arg1) {
     s16 y;
     s32 t;
 
-    p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    p = (Rec *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     if ((p->b != 0x10 && (u8)func_08838AB4(arg0, p->a, p->b) == 1) ||
         p->a != 0 || (u8)func_0882A864(arg0, 0) == 0 ||
         (p->a == 0 && (p->b == 13 || p->b == 14))) {

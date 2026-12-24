@@ -1,6 +1,7 @@
 /* unit_09A887C8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A887C8_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -55,10 +56,10 @@ typedef struct Board {
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 
-extern u8 *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 u8 func_09A887C8_lobby_task(Board *o, u8 kind, s32 flag) {
-    u8 *p;
+    UnkObj_A *p;
     s32 i;
 
     p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
@@ -108,58 +109,58 @@ u8 func_09A887C8_lobby_task(Board *o, u8 kind, s32 flag) {
         }
         break;
     case 9:
-        if (p[0x1E8] == 0) {
+        if (((u8 *)p)[0x1E8] == 0) {
             return 1;
         }
         break;
     case 10:
-        if (p[0x1E8] == 3) {
+        if (((u8 *)p)[0x1E8] == 3) {
             return 1;
         }
         break;
     case 11:
-        if (p[0x1E8] == 2) {
+        if (((u8 *)p)[0x1E8] == 2) {
             return 1;
         }
         break;
     case 12:
-        if (p[0x1E8] == 4) {
+        if (((u8 *)p)[0x1E8] == 4) {
             return 1;
         }
         break;
     case 13:
-        if (p[0x1E8] == 1 || p[0x1E8] == 5) {
+        if (((u8 *)p)[0x1E8] == 1 || ((u8 *)p)[0x1E8] == 5) {
             return 1;
         }
         break;
     case 14:
-        if (p[0x1E8] == 6) {
+        if (((u8 *)p)[0x1E8] == 6) {
             return 1;
         }
         break;
     case 15:
-        if (p[0x1E8] == 7) {
+        if (((u8 *)p)[0x1E8] == 7) {
             return 1;
         }
         break;
     case 16:
-        if (p[0x1E8] == 9) {
+        if (((u8 *)p)[0x1E8] == 9) {
             return 1;
         }
         break;
     case 17:
-        if (p[0x1E8] == 8) {
+        if (((u8 *)p)[0x1E8] == 8) {
             return 1;
         }
         break;
     case 18:
-        if (p[0x1E8] == 10) {
+        if (((u8 *)p)[0x1E8] == 10) {
             return 1;
         }
         break;
     case 19:
         for (i = 0; i < 5; i++) {
-            if (*(u16 *)(p + i * 0xC + 0x4F6) != 0) {
+            if (*(u16 *)((u8 *)p + i * 0xC + 0x4F6) != 0) {
                 return 0;
             }
         }

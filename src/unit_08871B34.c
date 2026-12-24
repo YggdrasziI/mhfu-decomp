@@ -10,7 +10,7 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 void func_08871B34(Unk08A62C7C *arg0, char *arg1) {
     s32 j;
@@ -23,7 +23,7 @@ void func_08871B34(Unk08A62C7C *arg0, char *arg1) {
         return;
     }
     for (i = 0; i < 4; i++, j++) {
-        p = func_088DCEBC(D_09A4F0C4, j);
+        p = (char *)func_088DCEBC(D_09A4F0C4, j);
         if (p == 0) {
             continue;
         }

@@ -1,6 +1,7 @@
 /* unit_09D63120: module stage210 (ULES01213)
  * Bounds (hypothesis): one function, func_09D63120_stage210.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_stage.h"
@@ -32,7 +33,7 @@ extern Unk09A4F060 *D_09A4F060;
 extern Unk08A62D8C *D_08A62D8C;
 extern Ent D_09D64AF0_stage210[];
 
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern s32 func_088855C4(Unk08A62D8C *, s32, s32, s32);
 extern void func_08885494(Unk08A62D8C *, s32, s32, s32, s32);
@@ -56,7 +57,7 @@ void func_09D63120_stage210(char *self) {
     f32 d;
     Vec best;
     f32 bestd;
-    char *ent;
+    UnkObj_A *ent;
     Ent *e;
     s32 n;
     s32 i;
@@ -77,8 +78,8 @@ void func_09D63120_stage210(char *self) {
             a = e->a;
             b = e->b;
             c = e->c;
-            dx = *(f32 *)(ent + 0x200) - e->x;
-            dz = *(f32 *)(ent + 0x208) - e->z;
+            dx = ent->unk200 - e->x;
+            dz = ent->unk208 - e->z;
             d = fsqrt(dx * dx + dz * dz);
             if (bestd < 0.0f || bestd > d) {
                 bestd = d;

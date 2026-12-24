@@ -41,7 +41,7 @@ typedef struct Ent {
 } Ent;
 
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern "C" Ent *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern "C" UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern "C" void func_09D64280_stage210(Self *);
 extern "C" s32 func_09D64300_stage210(Self *);
 extern "C" void func_09D645E8_stage210(Self *, f32);
@@ -189,7 +189,7 @@ extern "C" void func_09D63B98_stage210(Self *s) {
 
     if (s->mode != 4 && s->mode != 5) {
         for (i = 0; i < 4; i++) {
-            e = func_088DCEBC(D_09A4F0C4, i);
+            e = (Ent *)func_088DCEBC(D_09A4F0C4, i);
             if (e == 0) {
                 continue;
             }

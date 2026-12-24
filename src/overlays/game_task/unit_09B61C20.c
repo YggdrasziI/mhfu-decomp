@@ -22,7 +22,7 @@ extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A62D8C *D_08A62D8C;
 extern s32 D_09A44C5C;
 
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern char *func_09A63198_game_task(s32, u16);
@@ -39,7 +39,7 @@ s32 func_09B61C20_game_task(char *p) {
     u8 *e;
     char *g;
 
-    g = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    g = (char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     e = D_089B54B4 + *(u16 *)(p + 0x470) * 6;
     g[0x552] = 5;
     *(s32 *)(g + 0x614) &= ~0x40000;

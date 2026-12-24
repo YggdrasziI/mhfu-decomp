@@ -32,7 +32,7 @@ extern char *D_089CC01C;
 extern char *D_09B23A98_lobby_task;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09C2A828(char *);
 extern void func_08823DB0(Unk089CBBEC *);
 extern s32 func_08823E18(Unk089CBBEC *, s32);
@@ -57,7 +57,7 @@ static inline s32 busy(void) {
 void func_09A77168_lobby_task(char *arg0) {
     UnkObj_A *o;
 
-    func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    (char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     switch (*(s32 *)(arg0 + 0x1C)) {
     case 0:
         if (D_089CC438->unk4A0.unk69EC0.unk2 < 3 || *(u8 *)(D_09CFBBF0 + 4) == 0) {
@@ -85,7 +85,7 @@ void func_09A77168_lobby_task(char *arg0) {
             o->unk200 = 10792.0f;
             o->unk204 = -8.0f;
             o->unk208 = 10266.0f;
-            *(Vec *)((char *)o + 0x210) = *(Vec *)((char *)o + 0x200);
+            *(Vec *)&o->unk210 = *(Vec *)&o->unk200;
             o->unk1F4 = 0x9556;
             o->unk2CC = o->unk204;
             func_08865A9C(o, 0x20000);

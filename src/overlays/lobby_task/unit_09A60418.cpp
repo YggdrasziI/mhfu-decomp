@@ -3,6 +3,7 @@
  * The volatile read of +0x30 is only a matching device: the original reads the
  * field again after the comparison.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_lobby.h"
@@ -39,7 +40,7 @@ extern void func_08859C40(void *, char *);
 extern void func_08868778(char *, char *);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_088DB534(Unk09A4F0C4 *, u8);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_09A609F8_lobby_task(char *, u16);
 extern void func_09A60C80_lobby_task(char *, u16);
 extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
@@ -60,7 +61,7 @@ extern "C" s32 func_09A60418_lobby_task(char *arg0) {
     s16 sel;
     s32 changed;
     Unk089CC438_4A0 *p;
-    char *q;
+    UnkObj_A *q;
 
     if (pad & 8) {
         *(bool *)(arg0 + 0x3F) = !*(bool *)(arg0 + 0x3F);
@@ -153,11 +154,11 @@ extern "C" s32 func_09A60418_lobby_task(char *arg0) {
                 q = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
                 changed = 0;
                 if (*(u16 *)(arg0 + 0x18) > 0) {
-                    *(u8 *)(q + 0x532) = p->unk17 = *(u16 *)(arg0 + 0x18) - 1;
+                    q->unk532 = p->unk17 = *(u16 *)(arg0 + 0x18) - 1;
                     changed = 1;
                 }
                 if (p->unk1C != *(u32 *)(arg0 + 0x30)) {
-                    *(s32 *)(q + 0x4E4) = p->unk1C = *(volatile s32 *)(arg0 + 0x30);
+                    *(s32 *)((char *)q + 0x4E4) = p->unk1C = *(volatile s32 *)(arg0 + 0x30);
                     changed = 1;
                 }
                 if (changed != 0) {

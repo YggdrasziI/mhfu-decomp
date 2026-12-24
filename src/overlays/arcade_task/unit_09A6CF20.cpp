@@ -34,7 +34,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_08A62C58;
 
-extern Obj *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_088DB068(Unk09A4F0C4 *);
 extern void func_088DB0A0(Unk09A4F0C4 *);
 extern void func_088DB338(Unk09A4F0C4 *);
@@ -46,7 +46,7 @@ extern void func_088607F8(char *);
 extern "C" void func_09A6CF20_arcade_task(char *arg0) {
     Obj *o;
 
-    o = func_088DCEBC(D_09A4F0C4, 5);
+    o = (Obj *)func_088DCEBC(D_09A4F0C4, 5);
     if ((s32)((o->hBC & 1) != 0) == 0 && o->h324 != 0x2BB) {
         o->vfunc_24(0x2B9, o->vfunc_20(0x2B9), -1);
     }

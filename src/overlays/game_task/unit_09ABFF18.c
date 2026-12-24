@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09ABFF18_game_task.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 
 /* func_09ABFF18_game_task (game_task.ovl, ULES01213) */
@@ -11,17 +12,17 @@ typedef signed char s8;
 typedef unsigned short u16;
 
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 s32 func_09ABFF18_game_task(char *self, s32 arg1) {
     s8 i;
     s32 found;
-    char *p;
+    UnkObj_A *p;
 
     found = 0;
     for (i = 0; i < 4; i++) {
         p = func_088DCEBC(D_09A4F0C4, i);
-        if (p != 0 && *(u16 *)(p + 0x1138) != 0) {
+        if (p != 0 && ((Unk09A652A0 *)p)->unk1138 != 0) {
             found = 1;
             break;
         }

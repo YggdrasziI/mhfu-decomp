@@ -1,6 +1,7 @@
 /* unit_09A95FD8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A95FD8_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_lobby.h"
 #include "unk_camera.h"
@@ -43,7 +44,7 @@ extern s32 func_0885AED0(char *, u16);
 extern s16 func_0885B9E0(char *, u16, s16);
 extern s32 func_0885C33C(char *, u16);
 extern void func_088D893C(char *);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_088FD168(s32, char *);
 extern void func_09A7B178_lobby_task(Unk09B22D70 *, s32);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
@@ -75,7 +76,7 @@ static inline void reset(Unk09B22D70 *self) {
 
 void func_09A95FD8_lobby_task(Unk09B22D70 *self) {
     char buf[0x100];
-    char *obj;
+    UnkObj_A *obj;
     char *pl;
     char *ent;
     char *s1;
@@ -92,7 +93,7 @@ void func_09A95FD8_lobby_task(Unk09B22D70 *self) {
     u8 off;
 
     obj = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-    pl = *(char **)(obj + 0x2F4);
+    pl = *(char **)((char *)obj + 0x2F4);
     if (pl == 0) {
         reset(self);
         return;
@@ -767,7 +768,7 @@ void func_09A95FD8_lobby_task(Unk09B22D70 *self) {
                                             num = 0;
                                         }
                                         func_0885ACA8(D_08A62C50, *(u16 *)(ent + 0x12), -have);
-                                        func_088D893C(obj);
+                                        func_088D893C((char *)obj);
                                     }
                                     if (num > 0) {
                                         func_0885B9E0(D_08A62C50, self->unk12DA4[0].unk0, num);

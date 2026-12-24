@@ -1,6 +1,7 @@
 /* unit_09A64558: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A64558_arcade_task.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_net.h"
@@ -55,7 +56,7 @@ extern char *func_08899E80(char *, u8);
 extern Entry *func_0889C518(Unk09A0B544 *);
 extern s8 func_0889CEB0(Unk09A0B544 *, char *);
 extern void func_088B871C(Work *);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09C2B278(char *);
 extern void func_09C2B730(char *, u8, char *, u8);
 extern void func_09C2B998(char *);
@@ -93,7 +94,7 @@ static inline void fade_resume(void) {
 }
 
 static inline s32 loading(void) {
-    return (*(u16 *)(func_088DCEBC(D_09A4F0C4, 5) + 0xBC) & 1) != 0;
+    return (func_088DCEBC(D_09A4F0C4, 5)->unkBC & 1) != 0;
 }
 
 static inline s32 net_busy(Unk09A0B544 *p) {

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A6D7E0_lobby_task.
  * Owns 0x09B033E0-0x09B0341C (.data): four pointers to member, 16 bytes apart.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_stage.h"
@@ -79,7 +80,7 @@ extern void func_088B97A0(Mgr *);
 extern void func_088DB0B0(Unk09A4F0C4 *, s32);
 extern void func_088DB338(Unk09A4F0C4 *);
 extern void func_088DB990(Unk09A4F0C4 *);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_09C19580(char *, u16);
 extern void func_09C1AEC0(char *);
 extern u16 func_09C2A9E8(char *);
@@ -132,7 +133,7 @@ extern "C" void func_09A6D7E0_lobby_task(char *arg0) {
         func_088DB0B0(D_09A4F0C4, 0);
         d = slot1(D_09A4F0D0);
         if (d != 0) {
-            *(char **)(func_088DCEBC(D_09A4F0C4, 0) + 0x1AC) = d;
+            *(char **)((char *)func_088DCEBC(D_09A4F0C4, 0) + 0x1AC) = d;
         }
         func_088DB338(D_09A4F0C4);
         D_09B22D70_lobby_task->unk1A = 0x14;
@@ -184,7 +185,7 @@ extern "C" void func_09A6D7E0_lobby_task(char *arg0) {
             func_08882C24(D_08A62D8C, 0, 0x10, func_08886064(D_08A62D90));
         }
         func_0884D790(D_089CC01C, 0x10, 0);
-        func_09C9A010(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
+        func_09C9A010((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
         if (MAP_ID((char *)D_089CC438) == 0x8B) {
             if (func_09A794C8_lobby_task(arg0) == 1) {
                 if (*(u8 *)(arg0 + 0x74) == 2) {

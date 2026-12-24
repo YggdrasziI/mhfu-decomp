@@ -64,7 +64,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, u16, u8);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_088DA974(Unk088CE05C *, char *, s32);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_09AEE320_lobby_task(Menu *, u8, u8);
 extern u8 func_09AEE5A8_lobby_task(Menu *, u8);
 
@@ -92,7 +92,7 @@ static inline void put_color_at(u8 i, Unk089CC438_6AC3E *c) {
 }
 
 u16 func_09AE18D8_lobby_task(Menu *arg0, u16 arg1) {
-    char *pl;
+    UnkObj_A *pl;
     s32 i;
     u8 ok;
     u8 n;
@@ -146,13 +146,13 @@ u16 func_09AE18D8_lobby_task(Menu *arg0, u16 arg1) {
                     if ((u8)func_09AEE320_lobby_task(arg0, 2, i) == 1) {
                         Unk089CC438_6AC3E c = get_color(i);
                         c.unk0_0 = arg0->unk67;
-                        func_088DA974((Unk088CE05C *)pl, (char *)&c, (u8)i);
+                        func_088DA974((Unk088CE05C *)(char *)pl, (char *)&c, (u8)i);
                         put_color(i, &c);
                     }
                 }
             } else {
                 col.unk0_0 = arg0->unk67;
-                func_088DA974((Unk088CE05C *)pl, (char *)&col, arg0->unk69);
+                func_088DA974((Unk088CE05C *)(char *)pl, (char *)&col, arg0->unk69);
                 put_color_at(arg0->unk69, &col);
             }
         } else if (arg1 & 0x2000) {

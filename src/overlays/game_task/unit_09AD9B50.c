@@ -16,7 +16,7 @@ typedef struct Vec {
 
 extern Unk09A4F0C4 *D_09A4F0C4;
 
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_09AB9FC8_game_task(UnkObj_A *self, u8 id, Vec *out, s32 flag);
 extern void func_08865C2C(UnkObj_A *self, Vec *out, u16 idx, Vec *base);
 extern u16 func_09AC8AF0_game_task(UnkObj_A *self, Vec *a, Vec *b);
@@ -24,7 +24,7 @@ extern u16 func_09AC8AF0_game_task(UnkObj_A *self, Vec *a, Vec *b);
 s32 func_09AD9B50_game_task(UnkObj_A *self, u16 step, u8 flags) {
     Vec src;
     Vec dst;
-    char *obj;
+    UnkObj_A *obj;
     u16 ang;
     u16 d;
     s32 cur;
@@ -45,10 +45,10 @@ s32 func_09AD9B50_game_task(UnkObj_A *self, u16 step, u8 flags) {
             return 1;
         }
         func_09AB9FC8_game_task(self, self->unk542, &src, 0);
-        func_08865C2C(self, &dst, *(u16 *)(obj + 0x29A), &src);
-        ang = func_09AC8AF0_game_task(self, (Vec *)((char *)self + 0x260), &dst);
+        func_08865C2C(self, &dst, obj->unk29A, &src);
+        ang = func_09AC8AF0_game_task(self, (Vec *)&self->unk260, &dst);
     } else {
-        ang = func_09AC8AF0_game_task(self, (Vec *)((char *)self + 0x200), (Vec *)((char *)self + 0x5D0));
+        ang = func_09AC8AF0_game_task(self, (Vec *)&self->unk200, (Vec *)&self->unk5D0);
     }
     if (flags & 4) {
         ang += 0x8000;

@@ -224,7 +224,7 @@ extern u8 func_09AD20E8_game_task(Obj *);
 extern void func_09AD23D0_game_task(Obj *);
 extern void func_09AD0CF8_game_task(Obj *);
 extern u8 func_09AC9B08_game_task(Obj *);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_09AB9FC8_game_task(Obj *, u8, Vec *, s32);
 extern void func_09ACC7B8_game_task(Obj *);
 extern void func_09ACC640_game_task(Obj *);

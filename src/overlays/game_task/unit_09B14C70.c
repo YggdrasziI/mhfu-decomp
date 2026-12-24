@@ -31,7 +31,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern Pt *func_09AD1D08_game_task(UnkObj_A *, char *);
 
 void func_09B14C70_game_task(UnkObj_A *o) {
@@ -49,7 +49,7 @@ void func_09B14C70_game_task(UnkObj_A *o) {
         o->unk4B9 == 1) {
         found = 0;
         for (i = 0; i < 4; i++) {
-            e = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, (s8)i);
+            e = func_088DCEBC(D_09A4F0C4, (s8)i);
             if (e != 0 && e->unk1E8 != 0xC &&
                 o->unk29A == e->unk29A &&
                 (s32)((e->unk4 & 1) != 0) != 0) {

@@ -27,7 +27,7 @@ extern Unk09A0B544 *D_09A0B544;
 
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E38(char *, s8);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_08814674(Unk089CBBE4 *, float *, float *);
 extern s32 func_088167F4(s32, char *);
@@ -55,7 +55,7 @@ void func_08842628(Unk089CBBEC *arg0) {
     func_08890DE8(D_08A631A8, 0x10, 0xE);
     func_08890E38(D_08A631A8, 0);
     for (i = 0; i < 4; i++) {
-        e = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, i);
+        e = func_088DCEBC(D_09A4F0C4, i);
         if (e == 0) continue;
         if (e->unk1E6 == D_089CC438->unk28) continue;
         if ((s32)((e->unk4 & 1) != 0) == 0) continue;
@@ -73,7 +73,7 @@ void func_08842628(Unk089CBBEC *arg0) {
         if (out[0] <= -50.0f) continue;
         if (out[1] >= 272.0f) continue;
         if (out[1] <= -20.0f) continue;
-        t = D_09A0B544->unkBBC.unk4[*(u8 *)((char *)e + 0x1E6)].unk8.unk0;
+        t = D_09A0B544->unkBBC.unk4[*(u8 *)&e->unk1E6].unk8.unk0;
         w = func_088167F4(D_089CBBE8, t) * 4;
         func_088912BC(D_08A631A8, (s16)((u16)(u32)out[0] - w), (s16)(u32)out[1], t);
     }

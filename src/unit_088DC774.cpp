@@ -5,6 +5,7 @@
  * C++: the call through the third vtable slot ($t9) only matches as a virtual
  * call. Slot names give their vtable offsets.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 
 typedef short s16;
@@ -24,7 +25,7 @@ extern void func_08859C40(void *, s32);
 extern s32 func_08864544(s32, s32);
 extern s32 func_09A72C50(s32);
 extern void func_088DC1F0(Unk09A4F0C4 *, s32);
-extern void func_088DB488(Unk09A4F0C4 *, s32, s32);
+extern void func_088DB488(Unk09A4F0C4 *, UnkObj_A *, s32);
 
 void func_088DC774(Unk09A4F0C4 *arg0) {
     char *g;
@@ -60,7 +61,7 @@ void func_088DC774(Unk09A4F0C4 *arg0) {
     func_088DC1F0(arg0, var_s0);
     *(s16 *)(var_s0 + 0x1E6) = 1;
     ((V *) var_s0)->vfunc_10();
-    func_088DB488(arg0, var_s0, 1);
+    func_088DB488(arg0, (UnkObj_A *)var_s0, 1);
 }
 
 }

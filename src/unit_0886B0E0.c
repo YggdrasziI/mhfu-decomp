@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -33,7 +34,7 @@ extern u16 D_089AC5A2;
 extern u16 D_089AC5A4;
 extern u16 D_089AC5B4;
 
-extern s32 func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_0886CADC(char *);
 extern void func_088AB514(s32, s32, Msg *);
 extern void func_0886E36C(char *);
@@ -59,7 +60,7 @@ static inline u8 isActive(u8 i) {
 }
 
 s32 func_0886B0E0(char *arg0) {
-    s32 r;
+    UnkObj_A *r;
     s32 i;
     Msg m;
 
@@ -111,7 +112,7 @@ s32 func_0886B0E0(char *arg0) {
         func_0886E36C(arg0);
         func_0886E828(arg0, 1);
         func_08872B7C(arg0);
-        *(s16 *)(arg0 + 0x1C) = func_0886E9F4(arg0, r, *(s16 *)(arg0 + 0x1C));
+        *(s16 *)(arg0 + 0x1C) = func_0886E9F4(arg0, (s32 )r, *(s16 *)(arg0 + 0x1C));
         func_0886B918(arg0);
         func_0886BCD0(arg0);
         func_0886A648(arg0);

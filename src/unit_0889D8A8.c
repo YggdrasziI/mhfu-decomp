@@ -123,7 +123,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern s32 D_09CFBBC8;
 extern void memcpy(void *, void *, s32);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_088511B4(Unk089CC438 *, char *);
 extern void func_09C278F0(s32, void *, char *);
 extern void func_088B099C(Msg *);
@@ -185,19 +185,19 @@ void func_0889D8A8(Unk09A0B544 *arg0, u8 *id, s32 type, s32 *p) {
         memcpy(&mp->data.w[4], (void *)p[1], p[2]);
         break;
     case 6:
-        r = func_088DCEBC(D_09A4F0C4, 0);
+        r = (char *)func_088DCEBC(D_09A4F0C4, 0);
         size = 0x10;
         m.data.h[0] = *(u16 *)(r + 0x5CA);
         m.data.h[1] = *(s16 *)(r + 0x5CC);
         break;
     case 7:
-        r = func_088DCEBC(D_09A4F0C4, 0);
+        r = (char *)func_088DCEBC(D_09A4F0C4, 0);
         size = 0x10;
         m.data.h[0] = *(u16 *)(r + 0x5CA);
         m.data.h[1] = *(s16 *)(r + 0x5CC);
         break;
     case 8:
-        r = func_088DCEBC(D_09A4F0C4, 0);
+        r = (char *)func_088DCEBC(D_09A4F0C4, 0);
         size = 0x14;
         m.data.h[0] = *(u16 *)(r + 0x5CA);
         m.data.h[1] = *(s16 *)(r + 0x5CC);
@@ -226,12 +226,12 @@ void func_0889D8A8(Unk09A0B544 *arg0, u8 *id, s32 type, s32 *p) {
         size = 0xD;
         break;
     case 17:
-        r = func_088DCEBC(D_09A4F0C4, 0);
+        r = (char *)func_088DCEBC(D_09A4F0C4, 0);
         size = 0x1C;
         memcpy(mp->data.b, r + 0x5DC, 0x10);
         break;
     case 18:
-        r = func_088DCEBC(D_09A4F0C4, 0);
+        r = (char *)func_088DCEBC(D_09A4F0C4, 0);
         size = 0x94;
         e = (Elem *)&D_089CC438->unk4A0.unk6974C[*(s32 *)(r + 0x5D8)];
         d = &m.data.dl.e;

@@ -42,7 +42,7 @@ extern s32 func_08886064(Unk08A62D90 *);
 extern u16 func_0888606C(Unk08A62D90 *);
 extern void func_08886074(Unk08A62D90 *, s32);
 extern s32 func_0888607C(Unk08A62D90 *, u16);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09A6C180_lobby_task(char *);
 extern void func_09A77938_lobby_task(char *);
 extern s32 func_09C2AB58(s32);
@@ -68,7 +68,7 @@ void func_09A77F68_lobby_task(char *arg0) {
     case 0:
         if ((u8)func_08881970(D_08A62D8C) == 0) {
             func_0884D790(D_089CC01C, 0x10, 0);
-            func_09C9A010(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
+            func_09C9A010((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
             *(s32 *)D_09B22D70_lobby_task = 0x36;
             D_09B22D70_lobby_task->unk8 = 1;
             func_08813560(D_089CBBE4, func_09C2AB58(D_09CFBBF0) + 0x60, 0, 0);

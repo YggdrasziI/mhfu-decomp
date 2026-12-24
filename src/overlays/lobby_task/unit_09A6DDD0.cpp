@@ -75,7 +75,7 @@ extern void func_08834548(Unk089CBBEC *);
 extern void func_08868678(char *, char *);
 extern u8 func_088994AC(Unk09A0B544 *, char *);
 extern void func_0889D8A8(Unk09A0B544 *, char *, s32, s32 *);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_088DDF50(char *, s32);
 extern void func_08901814(char *);
 extern void func_09C2B278(char *);
@@ -193,7 +193,7 @@ extern "C" void func_09A6DDD0_lobby_task(char *arg0) {
             } else if (joined & (1 << i)) {
                 func_09A7C9B8_lobby_task(D_09B23690_lobby_task, i, peer_data(&e->id));
             } else {
-                char *pl = func_088DCEBC(D_09A4F0C4, i);
+                char *pl = (char *)func_088DCEBC(D_09A4F0C4, i);
 
                 if (pl != 0 && pl_flag(pl)) {
                     if (--*(s32 *)(pl + 0x10F4) <= 0) {
@@ -245,7 +245,7 @@ extern "C" void func_09A6DDD0_lobby_task(char *arg0) {
     } else if (FLAGS(arg0) & 4) {
         STATE(arg0) = 0;
         SET_NEXT(arg0, func_09A78518_lobby_task);
-        func_08868678(D_08A62C5C, func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
+        func_08868678(D_08A62C5C, (char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
         func_088DDF50(D_09A4F0D0, 1);
     } else if (FLAGS(arg0) & 8) {
         {

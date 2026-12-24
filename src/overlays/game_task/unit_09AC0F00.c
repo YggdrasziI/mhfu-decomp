@@ -15,14 +15,14 @@ typedef int s32;
 typedef unsigned char u8;
 
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_08865CB8(UnkObj_A *, s32, s32);
 extern u8 *func_09AB7628_game_task(char *self, u8 *p, s32 a2, s32 a3);
 extern u8 *func_09AB7758_game_task(char *self, u8 *p);
 extern u8 *func_09AB8938_game_task(char *self, u8 *p, s32 a2);
 
 u8 *func_09AC0F00_game_task(char *self, u8 *p) {
-    char *obj;
+    UnkObj_A *obj;
     s32 a;
     s32 b;
 
@@ -32,7 +32,7 @@ u8 *func_09AC0F00_game_task(char *self, u8 *p) {
         b = p[1];
         p += 2;
         obj = func_088DCEBC(D_09A4F0C4, *(u8 *)(self + 0x511) & 0xF);
-        if (obj != 0 && func_08865CB8((UnkObj_A *)obj, a, b) == 0) {
+        if (obj != 0 && func_08865CB8((UnkObj_A *)(char *)obj, a, b) == 0) {
             for (;;) {
                 if (p[0] == 0x46 && p[1] == 1) {
                     break;

@@ -24,7 +24,7 @@ typedef struct Self {
 } Self;
 
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern Self *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 s32 func_09D2D428_em82(Self *self, u8 arg1) {
     s32 buf[4];
@@ -44,7 +44,7 @@ s32 func_09D2D428_em82(Self *self, u8 arg1) {
     n = 0;
     q = buf;
     for (; i < 4; i++) {
-        p = func_088DCEBC(D_09A4F0C4, i);
+        p = (Self *)func_088DCEBC(D_09A4F0C4, i);
         if (p != 0) {
             if ((s32)((p->w4 & 1) != 0) != 0 && (s32)(self->h29A == p->h29A) != 0 && (p->h424 & 2)) {
                 *q++ = i;

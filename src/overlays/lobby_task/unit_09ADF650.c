@@ -1,6 +1,7 @@
 /* unit_09ADF650: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ADF650_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_ui.h"
@@ -41,7 +42,7 @@ extern u8 D_09B0ADD0_lobby_task[][6];
 
 extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, u16, u8);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_088D897C(char *);
 extern u8 func_09AEE278_lobby_task(Menu *);
 extern u8 func_09AEE2D0_lobby_task(Menu *);
@@ -90,7 +91,7 @@ u16 func_09ADF650_lobby_task(Menu *m, u16 pad) {
             m->flags &= ~8;
             switch (tbl[m->cursor]) {
             case 0:
-                func_088D897C(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
+                func_088D897C((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
                 m->flags |= 2;
                 func_09ADFB30_lobby_task(m, 0);
                 break;

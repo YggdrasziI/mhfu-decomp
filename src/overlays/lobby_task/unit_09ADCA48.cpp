@@ -1,6 +1,7 @@
 /* unit_09ADCA48: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ADCA48_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_camera.h"
 #include "unk_ui.h"
@@ -33,7 +34,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 
 extern void func_088131FC(Unk089CBBE4 *, char *, u8);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_088D897C(char *);
 }
 
@@ -73,7 +74,7 @@ extern "C" s32 func_09ADCA48_lobby_task(char *arg0) {
         start(D_089CBBE4);
     }
     *(u8 *)(arg0 + 0x60) = 1;
-    func_088D897C(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
+    func_088D897C((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
     pm = &C::func_09ADCBD0_lobby_task;
     if (pm) {
         *(PMF *)(arg0 + 0x24) = pm;

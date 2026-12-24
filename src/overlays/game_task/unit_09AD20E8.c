@@ -80,7 +80,7 @@ extern Unk089CC438 *D_089CC438;
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern Ent D_09BC7E90_game_task[];
 
-extern Pl *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_09C3E2D0(char *, Vec *, Pt *, Vec *, u16);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
@@ -117,7 +117,7 @@ u8 func_09AD20E8_game_task(Obj *o) {
         n = 0;
         i = 0;
         do {
-            p = func_088DCEBC(D_09A4F0C4, (u8)i);
+            p = (Pl *)func_088DCEBC(D_09A4F0C4, (u8)i);
             if (p != 0) {
                 n++;
                 if ((s32)((p->w4 & 1) != 0) == 0 || o->h29A != p->h29A) {

@@ -39,7 +39,7 @@ extern s32 D_09C0B5D8_game_task[];
 extern F2 D_09C0B690_game_task;
 extern f32 D_09C0B698_game_task;
 extern s32 __ptmf_test(f32 *);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09A87C78_game_task(char *, u16 *, s16 *);
 extern s8 func_09A882D0_game_task(char *);
@@ -72,7 +72,7 @@ static inline void set_pmf(char *o) {
 
 void func_09B9D148_game_task(V24 *arg0) {
     char *o = (char *)arg0;
-    char *e;
+    UnkObj_A *e;
     u16 id;
     s16 val;
     s32 a;
@@ -81,13 +81,13 @@ void func_09B9D148_game_task(V24 *arg0) {
     e = func_088DCEBC(D_09A4F0C4, *(u8 *)(o + 0x15));
     func_09B67638_game_task(arg0, 0x820);
     *(u8 *)(o + 0x3C) = 0;
-    *(u16 *)(o + 0x18) = *(u16 *)(e + 0x29A);
-    func_09B674C0_game_task(arg0, (UnkObj_A *)e, *(u8 *)(o + 0xD) + 1, D_09C0B688_game_task);
+    *(u16 *)(o + 0x18) = e->unk29A;
+    func_09B674C0_game_task(arg0, (UnkObj_A *)(char *)e, *(u8 *)(o + 0xD) + 1, D_09C0B688_game_task);
     *(s32 *)(o + 0x34) = D_09C0B5D8_game_task[*(u8 *)(o + 0x26)];
     *(s32 *)(o + 0x38) = 0;
     id = 0;
     val = 0;
-    func_09A87C78_game_task(e, &id, &val);
+    func_09A87C78_game_task((char *)e, &id, &val);
     if (val > 0) {
         if (id == 2 || id == 4 || id == 1) {
             if (func_088900C4(D_08A631A0, 1) % 3 == 0) {
@@ -108,7 +108,7 @@ void func_09B9D148_game_task(V24 *arg0) {
         break;
     }
     *(u8 *)(o + 0x2B) &= 0x3F;
-    s8 rate = func_09A882D0_game_task(e);
+    s8 rate = func_09A882D0_game_task((char *)e);
     s32 r = func_088900C4(D_08A631A0, 1) % 100;
 
     if (r < rate) {
@@ -116,8 +116,8 @@ void func_09B9D148_game_task(V24 *arg0) {
         *(u8 *)(o + 0x2B) |= 0x80;
     }
     if (*(u8 *)(o + 0x1C) != 0) {
-        a = abs_vfpu(*(s16 *)(e + 0x334) % 100);
-        b = abs_vfpu((f32)(u32)*(u16 *)(e + 0x32C));
+        a = abs_vfpu(e->unk334 % 100);
+        b = abs_vfpu((f32)(u32)e->unk32C);
         *(u8 *)(o + 0x1C) += (u8)(a - b - 1);
         if (*(s8 *)(o + 0x1C) < 0) {
             *(u8 *)(o + 0x1C) = 0;

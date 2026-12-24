@@ -38,7 +38,7 @@ extern char *D_09CFBBF0;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern s32 D_09B23A98_lobby_task;
 
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_0884D790(char *, s16, s32);
 extern void func_08882C24(Unk08A62D8C *, s32, s32, s32);
 extern void func_08813388(Unk089CBBE4 *, s32);
@@ -79,7 +79,7 @@ static inline void set_state_b(char *p) {
 
 extern "C" void func_09A77450_lobby_task(char *arg0) {
     Rec4 *rec;
-    char *pl;
+    UnkObj_A *pl;
     char *npc;
 
     pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
@@ -108,12 +108,12 @@ extern "C" void func_09A77450_lobby_task(char *arg0) {
         }
         func_08865A9C((UnkObj_A *)npc, 0x20000);
         func_09ABD3B8_lobby_task((UnkObj_A *)npc, 0, 0x82);
-        ((Vec4 *)(pl + 0x200))->x = 10821.0f;
-        ((Vec4 *)(pl + 0x200))->y = -2.0f;
-        ((Vec4 *)(pl + 0x200))->z = 10151.0f;
-        *(Vec4 *)(pl + 0x210) = *(Vec4 *)(pl + 0x200);
-        *(s32 *)(pl + 0x1F4) = *(u16 *)(pl + 0x320) = 0xF289;
-        *(s32 *)(pl + 0x2F4) = 0;
+        ((Vec4 *)&pl->unk200)->x = 10821.0f;
+        ((Vec4 *)&pl->unk200)->y = -2.0f;
+        ((Vec4 *)&pl->unk200)->z = 10151.0f;
+        *(Vec4 *)&pl->unk210 = *(Vec4 *)&pl->unk200;
+        pl->unk1F4 = *(u16 *)((char *)pl + 0x320) = 0xF289;
+        *(s32 *)((char *)pl + 0x2F4) = 0;
         *(s32 *)(D_09CFBBF0 + 8) = 0;
         *(s32 *)(arg0 + 0x1C) += 1;
         break;

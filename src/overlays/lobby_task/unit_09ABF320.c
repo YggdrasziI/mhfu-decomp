@@ -171,7 +171,7 @@ typedef struct Point {
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_09A9F6B0_lobby_task(Unk09B22D70 *, UnkObj_A *);
 extern void func_09ABD0A0_lobby_task(UnkObj_A *, s32, s32, s32);
 extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, u16);
@@ -189,7 +189,7 @@ static inline s32 heading(Vec *p, Vec *q) {
 
 void func_09ABF320_lobby_task(UnkObj_A *o) {
     Unk09B22D70 *pl = D_09B22D70_lobby_task;
-    char *p;
+    UnkObj_A *p;
     Vec pos;
     Point *path;
     Point *pt;
@@ -197,16 +197,16 @@ void func_09ABF320_lobby_task(UnkObj_A *o) {
     switch (o->unk1D5) {
     case 0:
         o->unk482 = 1;
-        if (*(s8 *)((char *)o + 0x4EA) == 1) {
-            *(s16 *)((char *)o + 0x504) = 0;
+        if (*(s8 *)&o->unk4EA == 1) {
+            *(s16 *)&o->unk504 = 0;
             *(s16 *)((char *)o + 0x320) = 0;
             o->unk502 = 0;
         } else {
-            *(s16 *)((char *)o + 0x504) = 10;
+            *(s16 *)&o->unk504 = 10;
             p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-            pos.x = *(f32 *)(p + 0x200);
-            pos.y = *(f32 *)(p + 0x204);
-            pos.z = *(f32 *)(p + 0x208);
+            pos.x = p->unk200;
+            pos.y = p->unk204;
+            pos.z = p->unk208;
             pos.w = 0.0f;
             *(s16 *)((char *)o + 0x320) = heading(&pos, (Vec *)&o->unk200) - o->unk1F4;
             o->unk502 = *(s16 *)((char *)o + 0x320) / 10;
@@ -228,7 +228,7 @@ void func_09ABF320_lobby_task(UnkObj_A *o) {
     case 1:
         o->unk482 = 1;
         o->unk1F4 += o->unk502;
-        if (--*(s16 *)((char *)o + 0x504) <= 0) {
+        if (--*(s16 *)&o->unk504 <= 0) {
             ++o->unk1D5;
         }
         break;
@@ -242,10 +242,10 @@ void func_09ABF320_lobby_task(UnkObj_A *o) {
     case 3:
         o->unk482 = 1;
         if (--o->unk414 <= 0) {
-            if (*(s8 *)((char *)o + 0x4EA) == 1) {
-                *(s16 *)((char *)o + 0x504) = 0;
+            if (*(s8 *)&o->unk4EA == 1) {
+                *(s16 *)&o->unk504 = 0;
             } else {
-                *(s16 *)((char *)o + 0x504) = 10;
+                *(s16 *)&o->unk504 = 10;
             }
             switch (o->unk324) {
             case 0x295:
@@ -263,10 +263,10 @@ void func_09ABF320_lobby_task(UnkObj_A *o) {
     case 4:
         o->unk482 = 1;
         o->unk1F4 -= o->unk502;
-        if (--*(s16 *)((char *)o + 0x504) <= 0) {
+        if (--*(s16 *)&o->unk504 <= 0) {
             path = *(Point * *)((char *)o + 0x4E0);
             if (path != 0) {
-                pt = &path[*(s16 *)((char *)o + 0x4D6)];
+                pt = &path[*(s16 *)&o->unk4D6];
                 func_09ABD3B8_lobby_task(o, 0, pt->next);
             } else {
                 func_09ABD3B8_lobby_task(o, 0, 0x66);

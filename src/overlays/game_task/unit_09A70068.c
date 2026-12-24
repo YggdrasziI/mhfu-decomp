@@ -29,7 +29,7 @@ extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 extern int func_09A63198_game_task(int, u16);
 extern int sprintf(char *, char *, ...);
 extern u8 func_08830850(Unk089CBBEC *, char *);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_0886F79C(char *, char *, s32);
 extern void func_088862A8(Unk08A62D90 *, s32);
 extern void func_08885E3C(Unk08A62D90 *, s16);
@@ -44,7 +44,7 @@ s32 func_09A70068_game_task(char *arg0) {
     func_08830728(D_089CBBEC, 1, 8, 0x4EC);
     sprintf(buf, (char *)func_09A63198_game_task(D_09A44C5C, D_089B55A0), 0xBB8);
     func_08830850(D_089CBBEC, buf);
-    func_0886F79C((char *)D_08A62C7C, func_088DCEBC(D_09A4F0C4, D_089CC438->unk28), 0xBB8);
+    func_0886F79C((char *)D_08A62C7C, (char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28), 0xBB8);
     func_088862A8(D_08A62D90, 4);
     func_08885E3C(D_08A62D90, 0x18F8);
     return 1;

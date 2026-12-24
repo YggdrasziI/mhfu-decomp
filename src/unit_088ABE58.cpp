@@ -45,7 +45,7 @@ s32 sceWlanGetSwitchState(void);
 char *func_0885151C(Unk089CC438 *, u16);
 u8 func_088307BC(Unk089CBBEC *, char *);
 u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
-char *func_088DCEBC(Unk09A4F0C4 *, s32);
+UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 void func_088DB534(Unk09A4F0C4 *, s32);
 void func_088DBE70(Unk09A4F0C4 *, s32);
 void func_08865D84(UnkObj_A *);
@@ -79,10 +79,10 @@ void func_088ABE58(Lobby *l) {
         if (clearBit(&D_09A1DAEC->unk171, i)) {
             D_089CC438->unk30[(u8) i].unk0 = 0;
             func_08830728(D_089CBBEC, 3, 3, i);
-            p = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, i);
+            p = func_088DCEBC(D_09A4F0C4, i);
             if (p != 0) {
                 if (p->unk29A != D_089CC438->unk6AF0E) {
-                    func_088DB534(D_09A4F0C4, *(u8 *)((char *)p + 0x1E6));
+                    func_088DB534(D_09A4F0C4, *(u8 *)&p->unk1E6);
                     func_088DBE70(D_09A4F0C4, p->unk1E6);
                     func_08865D84(p);
                 } else if ((u8) func_08865CB8(p, 4, 5) == 0) {

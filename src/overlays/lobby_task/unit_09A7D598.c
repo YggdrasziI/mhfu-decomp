@@ -1,6 +1,7 @@
 /* unit_09A7D598: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A7D598_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_net.h"
 
@@ -61,7 +62,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern Game *D_089CC438;
 extern Unk09A0B544 *D_09A0B544;
 
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_088DB534(Unk09A4F0C4 *, u8);
 extern void func_088DBA0C(Unk09A4F0C4 *, s32);
 extern s32 func_088DBBBC(Unk09A4F0C4 *, s32);
@@ -87,7 +88,7 @@ static inline void data_copy(Data *d, Data *s) {
 }
 
 void func_09A7D598_lobby_task(Queue *arg0) {
-    char *obj;
+    UnkObj_A *obj;
 
     switch (arg0->step) {
     case 0:
@@ -113,10 +114,10 @@ void func_09A7D598_lobby_task(Queue *arg0) {
     case 3:
         func_088DB608(D_09A4F0C4, arg0->req[0].slot);
         obj = func_088DCEBC(D_09A4F0C4, arg0->req[0].slot);
-        *(u8 *)(obj + 0x230) = 0;
-        *(s32 *)(obj + 4) |= 4;
-        *(s32 *)(obj + 0x10F0) = -1;
-        *(s32 *)(obj + 0x10F4) = 0x12C;
+        obj->unk230 = 0;
+        obj->unk4 |= 4;
+        *(s32 *)((char *)obj + 0x10F0) = -1;
+        *(s32 *)((char *)obj + 0x10F4) = 0x12C;
         func_0889D8A8(D_09A0B544, 0, 0xE, 0);
         func_09A7D420_lobby_task(arg0);
         break;

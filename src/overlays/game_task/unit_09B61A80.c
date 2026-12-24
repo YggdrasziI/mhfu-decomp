@@ -36,7 +36,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk08A62C7C *D_08A62C7C;
 extern Item18 D_0899D198[];
 
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_0886F79C(char *, char *, s32);
 extern void func_0886F7FC(Unk08A62C7C *, u16);
 extern s32 func_088D839C(char *, s16);
@@ -47,7 +47,7 @@ void func_09B61A80_game_task(Self *self) {
     u16 id;
     Item18 *it;
 
-    obj = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    obj = (char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     for (i = 0; i < 24; i++) {
         self->e[i].id = 0;
         self->e[i].qty = 0;

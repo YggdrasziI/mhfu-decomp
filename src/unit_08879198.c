@@ -35,10 +35,10 @@ extern char *func_0885C580(s32, s32);
 extern void func_08874454(char *);
 extern s32 func_08890114(Unk08A631A0 *arg0);
 extern s16 func_088D72A4(UnkObj_A *, u16, s16, u8);
-extern s32 func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 void func_08879198(char *arg0) {
-    s32 obj = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    UnkObj_A *obj = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     s32 i;
     s32 j;
 
@@ -48,7 +48,7 @@ void func_08879198(char *arg0) {
         if (*(u8 *)(func_0885C580(D_08A62C50, i) + 4) & 4) {
             u16 *slot = func_08856884(D_089CC438, i);
 
-            func_088D72A4((UnkObj_A *)obj, slot[0], (s16) -((s16 *) func_08856884(D_089CC438, i))[1], 0);
+            func_088D72A4((UnkObj_A *)(s32 )obj, slot[0], (s16) -((s16 *) func_08856884(D_089CC438, i))[1], 0);
         }
     }
     for (j = 0; j <= 0x59; j++) {

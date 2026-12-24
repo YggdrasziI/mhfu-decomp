@@ -78,7 +78,7 @@ typedef struct Npc {
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
-extern Npc *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_09A9F6B0_lobby_task(Unk09B22D70 *, Npc *);
 extern void func_09ABD108_lobby_task(Npc *, s32, s32, s32, s32);
 extern void func_09ABD3B8_lobby_task(Npc *, s32, u16);
@@ -222,7 +222,7 @@ void func_09ACB498_lobby_task(Npc *self) {
             Vec d;
             Npc *o;
             self->h504 = 10;
-            o = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+            o = (Npc *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
             t.x = o->v200.x;
             t.y = o->v200.y;
             t.z = o->v200.z;

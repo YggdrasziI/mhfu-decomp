@@ -130,7 +130,7 @@ extern void func_088C6A90(Unk09A4F060 *);
 extern void func_088DDF50(char *, s32);
 extern void func_09C2C0F8(Unk09D19760 *);
 extern void func_09A65130_game_task(Unk08A62D90 *, u16);
-extern Mdl *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_088D8740(Mdl *, V4 *, u16);
 extern void func_08890144(Unk08A631A0 *, s32, s32);
 extern s32 func_088901E0(Unk08A631A0 *, ...);
@@ -207,7 +207,7 @@ void func_09A61180_game_task(Task *o) {
             o->h2C = p->h;
         }
         func_09A65130_game_task(D_08A62D90, o->h1C);
-        m = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+        m = (Mdl *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
         if (o->flags & 4) {
             m->v_19(4, 0, &o->h1C, 0);
         } else {

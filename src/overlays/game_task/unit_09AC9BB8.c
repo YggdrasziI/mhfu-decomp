@@ -92,7 +92,7 @@ extern char *D_09D1A060;
 
 extern void func_08865F24(Task *, Vec *, s16);
 extern char *func_0886421C(char *, int);
-extern Ent *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09AD3DF8_game_task(Task *, Arg *);
 extern s32 func_09ADA6B0_game_task(Task *, Ent *);
 extern s32 func_09AB9FC8_game_task(Task *, u8, Vec *, s32);
@@ -343,7 +343,7 @@ void func_09AC9BB8_game_task(Task *o) {
     }
     func_09AD3DF8_game_task(o, &st);
     for (i = 0; i < 4; i++) {
-        e = func_088DCEBC(D_09A4F0C4, i);
+        e = (Ent *)func_088DCEBC(D_09A4F0C4, i);
         if (e == 0) {
             continue;
         }

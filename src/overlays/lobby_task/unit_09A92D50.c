@@ -1,6 +1,7 @@
 /* unit_09A92D50: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A92D50_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -48,14 +49,14 @@ extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C50;
 extern Unk09A4F0C4 *D_09A4F0C4;
 
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u16 func_0885ACA8(char *, u16, s16);
 extern void func_088D893C(char *);
 extern u16 func_08853ABC(Unk089CC438 *, u16, u16, u16);
 extern void func_09A92C80_lobby_task(Menu *);
 
 void func_09A92D50_lobby_task(Menu *o) {
-    char *pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    UnkObj_A *pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     Unk089CC438_6A2E8 *r;
     s32 i;
 
@@ -63,7 +64,7 @@ void func_09A92D50_lobby_task(Menu *o) {
         if (o->used[i].id != 0) {
             if (o->used[i].bag != 0) {
                 func_0885ACA8(D_08A62C50, o->used[i].id, o->used[i].bag);
-                func_088D893C(pl);
+                func_088D893C((char *)pl);
             }
             if (o->used[i].box != 0) {
                 func_08853ABC(D_089CC438, o->used[i].id, o->used[i].box, 0xFFFF);

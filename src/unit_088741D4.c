@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_game.h"
 
@@ -10,10 +11,10 @@ typedef unsigned char u8;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void memcpy(void *, void *, s32);
 
 void func_088741D4(char *arg0) {
-    char *p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-    memcpy((char *)D_089CC438 + 0x43C8, p + 0x568, 0x60);
+    UnkObj_A *p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    memcpy((char *)D_089CC438 + 0x43C8, (char *)p + 0x568, 0x60);
 }

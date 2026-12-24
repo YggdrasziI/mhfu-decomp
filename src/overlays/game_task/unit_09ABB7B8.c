@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09ABB7B8_game_task.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 
 /* func_09ABB7B8_game_task (game_task.ovl, ULES01213)
@@ -15,20 +16,20 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 *func_09AB7628_game_task(char *self, u8 *p, s32 a2, s32 a3);
 extern u8 *func_09AB7758_game_task(char *self, u8 *p);
 extern u8 *func_09AB8938_game_task(char *self, u8 *p, s32 a2);
 
 u8 *func_09ABB7B8_game_task(char *self, u8 *p) {
-    char *obj;
+    UnkObj_A *obj;
 
     switch (*p++) {
     case 0:
         if (*(u8 *)(self + 0x511) != 0xFF) {
             obj = func_088DCEBC(D_09A4F0C4, *(u8 *)(self + 0x511));
-            if (obj != 0 && *(u16 *)(self + 0x29A) == *(u16 *)(obj + 0x29A)
-                && (s32)((*(s32 *)(obj + 4) & 1) != 0) != 0) {
+            if (obj != 0 && *(u16 *)(self + 0x29A) == obj->unk29A
+                && (s32)((obj->unk4 & 1) != 0) != 0) {
                 break;
             }
         }

@@ -1,6 +1,7 @@
 /* unit_09ADEB30: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ADEB30_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_ui.h"
@@ -66,7 +67,7 @@ extern s32 func_0885C498(s32, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_08885E3C(Unk08A62D90 *, s16);
 extern void func_088860A0(Unk08A62D90 *, u16);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_09ADF4F8_lobby_task(u16, u16, s32);
 extern u8 func_09ADF5B8_lobby_task(Menu *, u16, u16);
 extern void func_09AE6F28_lobby_task(Menu *, u16, u8);
@@ -77,7 +78,7 @@ extern u16 func_09AEC4B0_lobby_task(Menu *, u16, u8);
 u16 func_09ADEB30_lobby_task(Menu *m, u16 pad) {
     Unk089CC438 *g = D_089CC438;
     Unk089CC438_4A0 *box = &g->unk4A0;
-    char *pl = func_088DCEBC(D_09A4F0C4, g->unk28);
+    UnkObj_A *pl = func_088DCEBC(D_09A4F0C4, g->unk28);
 
     D_089CBBEC->unk5E8 &= ~4;
     switch (m->step) {
@@ -200,7 +201,7 @@ u16 func_09ADEB30_lobby_task(Menu *m, u16 pad) {
                 m->timer = 0x1E;
                 func_08829EF8(D_089CBBEC, 0);
             }
-            m->made = func_0885B82C(D_08A62C50, &m->count, pl, m->idA, m->idB, 1);
+            m->made = func_0885B82C(D_08A62C50, &m->count, (char *)pl, m->idA, m->idB, 1);
             if (m->unk94 == 1) {
                 func_0885BB00(D_08A62C50, m->idA, 1, 0xFFFF);
                 func_0885BB00(D_08A62C50, m->idB, 1, 0xFFFF);

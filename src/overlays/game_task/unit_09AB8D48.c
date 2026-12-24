@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AB8D48_game_task.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_stage.h"
 #pragma optimize_for_size off
@@ -16,7 +17,7 @@ extern char *D_09C121B0_game_task;
 extern u16 D_09CE4808[];
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 static inline char *get_entry(char *base, s32 i) {
     if (i < 0 || i >= 20) {
@@ -102,7 +103,7 @@ u8 *func_09AB8D48_game_task(char *p, u8 *a) {
         if (*(u8 *)(p + 0x511) == 0xFF) {
             *(u16 *)(p + 0x504) = *(u16 *)(p + 0x29A);
         } else {
-            e = func_088DCEBC(D_09A4F0C4, *(u8 *)(p + 0x511));
+            e = (char *)func_088DCEBC(D_09A4F0C4, *(u8 *)(p + 0x511));
             if (e != 0) {
                 *(u16 *)(p + 0x504) = *(u16 *)(e + 0x29A);
             } else {

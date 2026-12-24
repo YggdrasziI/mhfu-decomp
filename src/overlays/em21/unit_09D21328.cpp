@@ -81,7 +81,7 @@ struct Tgt {
 extern "C" {
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk089CC438 *D_089CC438;
-extern Tgt *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_08865CB8(Tgt *, s32, s32);
 extern void func_09AC5228(VObj *, s32, s32, s32);
 extern s32 func_09D21298_em21(VObj *, Tgt *);
@@ -103,7 +103,7 @@ static inline s32 is_active(Tgt *p)
 
 void func_09D21328_em21(VObj *o)
 {
-    Tgt *p = func_088DCEBC(D_09A4F0C4, o->b542);
+    Tgt *p = (Tgt *)func_088DCEBC(D_09A4F0C4, o->b542);
 
     switch (o->state) {
     case 0:

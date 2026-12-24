@@ -1,6 +1,7 @@
 /* unit_09A6D748: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6D748_arcade_task.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 
 typedef int s32;
@@ -14,15 +15,15 @@ typedef float f32;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern char *D_089CC01C;
 
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09A6AFE0_arcade_task(char *, u8);
 
 void func_09A6D748_arcade_task(char *arg0) {
-    char *o;
+    UnkObj_A *o;
     char *g;
 
     o = func_088DCEBC(D_09A4F0C4, 5);
-    *(s32 *)(o + 4) |= 4;
+    o->unk4 |= 4;
     g = D_089CC01C;
     *(s32 *)(g + 0x30) = *(s32 *)(g + 0x1C);
     *(s32 *)(g + 0x1C) = 0;

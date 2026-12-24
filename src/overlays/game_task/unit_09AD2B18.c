@@ -15,24 +15,24 @@ typedef unsigned char u8;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
-extern char *func_088DCEBC(Unk09A4F0C4 *, u8);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, u8);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern u8 func_088D27F4(char *);
 extern u8 func_09AD2CF0_game_task(UnkObj_A *, s32);
 
 char *func_09AD2B18_game_task(UnkObj_A *self, u8 kind, s32 id) {
-    char *obj;
+    UnkObj_A *obj;
     char *table;
 
     obj = func_088DCEBC(D_09A4F0C4, id);
     table = (char *)D_09BB89B0_game_task[self->unk1E8].unk1A8[2];
     switch (kind) {
     case 1:
-        if (func_088D6A1C((UnkObj_A *)obj, 0x10) == 1) {
+        if (func_088D6A1C((UnkObj_A *)(char *)obj, 0x10) == 1) {
             kind += 8;
-        } else if (*(u8 *)(obj + 0x1E8) == 0xC && self->unk1E8 == 0x4F) {
+        } else if (obj->unk1E8 == 0xC && self->unk1E8 == 0x4F) {
             kind += 8;
-        } else if (func_088D27F4(obj) == 1) {
+        } else if (func_088D27F4((char *)obj) == 1) {
             kind = 0x12;
         }
         break;
@@ -40,11 +40,11 @@ char *func_09AD2B18_game_task(UnkObj_A *self, u8 kind, s32 id) {
     case 4:
     case 5:
     case 6:
-        if (func_088D6A1C((UnkObj_A *)obj, 0x10) == 1) {
+        if (func_088D6A1C((UnkObj_A *)(char *)obj, 0x10) == 1) {
             kind += 7;
-        } else if (*(u8 *)(obj + 0x1E8) == 0xC && self->unk1E8 == 0x4F) {
+        } else if (obj->unk1E8 == 0xC && self->unk1E8 == 0x4F) {
             kind += 7;
-        } else if (func_088D6A1C((UnkObj_A *)obj, 0xF) == 1 && func_09AD2CF0_game_task(self, id) == 0) {
+        } else if (func_088D6A1C((UnkObj_A *)(char *)obj, 0xF) == 1 && func_09AD2CF0_game_task(self, id) == 0) {
             kind += 0xB;
         }
         break;

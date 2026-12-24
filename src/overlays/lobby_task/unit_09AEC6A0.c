@@ -1,6 +1,7 @@
 /* unit_09AEC6A0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AEC6A0_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
@@ -91,7 +92,7 @@ extern void func_08890E38(char *, s8);
 extern s32 func_08890E48(char *, char *);
 extern void func_08891474(char *, s16, s16, char *, ...);
 extern void func_088920A8(char *, s16, s16, char *, ...);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern u8 func_09ADF4F8_lobby_task(u16, u16, s32);
 extern u8 func_09ADF580_lobby_task(char *, u16, u16, s32);
@@ -132,7 +133,7 @@ void func_09AEC6A0_lobby_task(char *arg0, s16 idx, s32 flags, s32 layer) {
     Box *box;
     Save *save;
 
-    func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    (char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     save = (Save *)&D_089CC438->unk4A0;
     raw = (flags & 0x10) != 0;
     alpha = (flags & 0x20) == 0 ? 0xFF : 0x60;
@@ -169,7 +170,7 @@ void func_09AEC6A0_lobby_task(char *arg0, s16 idx, s32 flags, s32 layer) {
             func_0882D8DC(D_089CBBEC, H.x + i % 10 * H.dx, H.y + i / 10 * H.dy, H.w, H.h, 0, 0, 0, alpha);
         }
         mode = -1;
-        if (func_0885B160(D_08A62C50, func_088DCEBC(D_09A4F0C4, D_089CC438->unk28), 0, 1) == 1) {
+        if (func_0885B160(D_08A62C50, (char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28), 0, 1) == 1) {
             mode = 1;
         }
         it = (Item *)list + start;

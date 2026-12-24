@@ -10,12 +10,12 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_088DA150(char *, short);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 u8 func_088443EC(Unk089CBBEC *arg0, UnkObj_A *arg1) {
     UnkObj_A *s1;
-    char *v;
+    UnkObj_A *v;
     UnkObj_A *p;
     if (arg1->unk3D0 != 0) {
         return 1;
@@ -24,9 +24,9 @@ u8 func_088443EC(Unk089CBBEC *arg0, UnkObj_A *arg1) {
     v = func_088DCEBC(D_09A4F0C4, 1);
     p = arg0->unk530;
     if ((*(u16 *)((char *)s1 + 0x10F8) | (p->unk62A | *(u16 *)((char *)s1 + 0x10F6))) != 0
-        || (v != 0 && *(u8 *)(v + 0x1E8) == 12 && *(u16 *)(v + 0x10F8) != 0)
+        || (v != 0 && v->unk1E8 == 12 && *(u16 *)((char *)v + 0x10F8) != 0)
         || func_088DA150((char *)p, 6)) {
         return 1;
     }
-    return func_088D6A1C(arg0->unk530, 0x96);
+    return func_088D6A1C((UnkObj_A *)arg0->unk530, 0x96);
 }

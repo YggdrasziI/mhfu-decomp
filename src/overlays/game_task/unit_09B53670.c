@@ -31,7 +31,7 @@ typedef struct Vec {
 } __attribute__((aligned(16))) Vec;
 
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09B52478_game_task(UnkObj_A *);
 extern void func_09B52190_game_task(UnkObj_A *);
@@ -85,7 +85,7 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
 
 void func_09B53670_game_task(char *p, s8 kind) {
     Vec pos;
-    char *e;
+    UnkObj_A *e;
     s32 diff;
     s32 abs;
     s32 step;
@@ -111,10 +111,10 @@ void func_09B53670_game_task(char *p, s8 kind) {
         }
         e = func_088DCEBC(D_09A4F0C4, *(u8 *)(p + 0x542));
         if (e != 0) {
-            rot_yp(&pos, 6.2831855f * (360.0f * (f32)*(s32 *)(e + 0x1F4) / 65536.0f / 360.0f));
-            pos.x += *(f32 *)(e + 0x200);
-            pos.y += *(f32 *)(e + 0x204);
-            pos.z += *(f32 *)(e + 0x208);
+            rot_yp(&pos, 6.2831855f * (360.0f * (f32)e->unk1F4 / 65536.0f / 360.0f));
+            pos.x += e->unk200;
+            pos.y += e->unk204;
+            pos.z += e->unk208;
         }
         lim = 300.0f;
         if (vec_dist((Vec *)(p + 0x200), &pos) < lim ||

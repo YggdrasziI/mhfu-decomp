@@ -3,6 +3,7 @@
  * State handler keyed by the byte at 0x57E; returns the input flags with
  * bit 0x2000 cleared (hypothesis on meaning).
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_lobby.h"
@@ -25,7 +26,7 @@ extern u16 D_09B04DFE;
 extern Unk089CBBEC *D_089CBBEC;
 
 extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, u16, u8);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_0883B3D4(Unk089CBBEC *, s32);
 extern s32 func_0889D7E8(Unk09A0B544 *, s32);
 extern void func_0883ABE0(Unk089CBBEC *, s32);
@@ -36,14 +37,14 @@ extern u8 func_088307BC(Unk089CBBEC *, char *);
 extern void func_0883448C(Unk089CBBEC *);
 
 u16 func_0883B190(Unk089CBBEC *p, u16 b) {
-    char *e;
+    UnkObj_A *e;
     u8 v;
 
     switch (p->unk57E) {
     case 0:
         if (func_0881C2E4(p, &p->unk57F, b, 3) == 0) {
             if (b & 0x4000) {
-                if (*(u8 *)(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x62C) <= 0) {
+                if (func_088DCEBC(D_09A4F0C4, D_089CC438->unk28)->unk62C <= 0) {
                     if (func_0889D7E8(D_09A0B544, func_0883B3D4(p, p->unk57F)) != 0) {
                         func_0883ABE0(p, func_0883B3D4(p, p->unk57F));
                     } else {
@@ -59,7 +60,7 @@ u16 func_0883B190(Unk089CBBEC *p, u16 b) {
         break;
     case 1:
         e = func_088DCEBC(D_09A4F0C4, 0);
-        v = *(u8 *)(e + 0x5C8);
+        v = e->unk5C8;
         if (v == 1) {
             p->unk57E = 3;
         } else if (v == 2) {

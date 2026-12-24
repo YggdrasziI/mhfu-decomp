@@ -17,18 +17,18 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern char *D_09C121B0_game_task;
 
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09ACD758_game_task(UnkObj_A *, s32, s32, u8 *);
 extern void func_09AC7258_game_task(UnkObj_A *);
 
-static inline s32 is_4_6(char *e) {
-    return *(u8 *)(e + 0x298) == 4 && *(u8 *)(e + 0x299) == 6;
+static inline s32 is_4_6(UnkObj_A *e) {
+    return e->unk298 == 4 && e->unk299 == 6;
 }
 
 void func_09AC6EF8_game_task(char *p) {
     s32 i;
     s32 found;
-    char *e;
+    UnkObj_A *e;
     u8 sel;
 
     if ((s32)((*(s32 *)(p + 0x638) & 2) != 0) != 0) {
@@ -53,29 +53,29 @@ void func_09AC6EF8_game_task(char *p) {
         }
         found = 0;
         e = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-        if (*(u8 *)(e + 0x2A4) == 0 && *(u16 *)(p + 0x29A) == *(u16 *)(e + 0x29A) &&
+        if (e->unk2A4 == 0 && *(u16 *)(p + 0x29A) == e->unk29A &&
             D_089CC438->unk2E != 7) {
             goto end;
         }
         for (i = 0; i < 4; i++) {
             e = func_088DCEBC(D_09A4F0C4, i);
             if (e != 0 && (s32)(D_089CC438->unk30[(u8)i].unk0 != 0) != 0 &&
-                i != D_089CC438->unk28 && *(u8 *)(e + 0x2A4) == 0 &&
-                *(u16 *)(p + 0x29A) == *(u16 *)(e + 0x29A) && !is_4_6(e)) {
+                i != D_089CC438->unk28 && e->unk2A4 == 0 &&
+                *(u16 *)(p + 0x29A) == e->unk29A && !is_4_6(e)) {
                 sel = i;
                 found = 1;
                 break;
             }
         }
         e = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-        if (*(u8 *)(e + 0x2A4) == 0 && D_089CC438->unk2E != 7) {
+        if (e->unk2A4 == 0 && D_089CC438->unk2E != 7) {
             goto end;
         }
         if (found == 0) {
             for (i = 0; i < 4; i++) {
                 e = func_088DCEBC(D_09A4F0C4, i);
                 if (e != 0 && (s32)(D_089CC438->unk30[(u8)i].unk0 != 0) != 0 &&
-                    i != D_089CC438->unk28 && *(u8 *)(e + 0x2A4) == 0 &&
+                    i != D_089CC438->unk28 && e->unk2A4 == 0 &&
                     !is_4_6(e)) {
                     sel = i;
                     found = 1;

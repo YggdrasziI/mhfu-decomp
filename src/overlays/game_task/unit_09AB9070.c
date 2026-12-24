@@ -230,7 +230,7 @@ extern Mgr *D_09C121B0_game_task;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Area D_09CDEF40[];
 
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_09AB9FC8_game_task(Obj *, u8, Vec3 *, s32);
 extern Vec3 *func_09AD1D08_game_task(Obj *, char *);
 extern List *func_09AD1BB8_game_task(Obj *, char *, s32);
@@ -301,7 +301,7 @@ void func_09AB9070_game_task(Obj *o, Vec3 *out) {
                 o->h50E = o->h504;
             }
             o->b542 = o->h504;
-            o->p2F4 = func_088DCEBC(D_09A4F0C4, o->b542);
+            o->p2F4 = (char *)func_088DCEBC(D_09A4F0C4, o->b542);
             func_09AB9FC8_game_task(o, o->b542, out, 0);
         }
         break;
@@ -554,7 +554,7 @@ void func_09AB9070_game_task(Obj *o, Vec3 *out) {
         break;
     case 11:
         o->b542 = o->h50C;
-        p = func_088DCEBC(D_09A4F0C4, o->b542);
+        p = (char *)func_088DCEBC(D_09A4F0C4, o->b542);
         o->p2F4 = p;
         if (p == 0) {
             break;

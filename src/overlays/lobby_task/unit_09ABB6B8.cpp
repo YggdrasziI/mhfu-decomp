@@ -272,7 +272,7 @@ extern s32 D_09B23A98_lobby_task;
 extern void func_08863E70(char *, s32, s32, s32, s32);
 extern void func_08865648(Obj *);
 extern void func_08865BD0(Obj *);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09A95938_lobby_task(Unk09B22D70 *, Obj *);
 extern void func_09ABA240_lobby_task(Obj *, s32);
@@ -322,7 +322,7 @@ void func_09ABB6B8_lobby_task(Obj *self) {
     if ((self->unk4E9 & 0x10) != 0 || (self->unk4E9 & 0x20) != 0) {
         Unk09A4F0C4 *mgr = D_09A4F0C4;
 
-        player = func_088DCEBC((Unk09A4F0C4 *)mgr, D_089CC438->unk28);
+        player = (char *)func_088DCEBC(mgr, D_089CC438->unk28);
         if (player != 0) {
             dist = vec_dist(&self->unk200, (Vec *)(player + 0x200));
             if ((self->unk4E9 & 0x10) != 0) {

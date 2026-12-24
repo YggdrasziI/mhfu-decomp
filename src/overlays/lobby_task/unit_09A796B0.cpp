@@ -23,13 +23,13 @@ extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_08813560(Unk089CBBE4 *, s8, UnkObj_A *, s8);
 
 void func_09A796B0_lobby_task(char *arg0) {
     PMF pm;
 
-    func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    (char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     func_08813560(D_089CBBE4, 0x51, 0, 0);
     D_09B22D70_lobby_task->unk8 = 1;
     D_09B22D70_lobby_task->unk0 = 0x1E;

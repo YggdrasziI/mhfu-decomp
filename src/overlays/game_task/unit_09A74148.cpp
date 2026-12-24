@@ -259,7 +259,7 @@ extern u16 D_09BB7516_game_task[];
 extern u16 D_09BB7526_game_task[];
 
 extern void func_08864554(Obj *);
-extern Obj *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern char *func_08857C38(Unk089CC438 *);
 extern void func_09A87F28_game_task(Obj *);
 extern void func_088DA940(Obj *, Rec10 *);
@@ -297,7 +297,7 @@ void func_09A74148_game_task(Obj *o) {
     o->u280 = 0;
     o->u410 |= 1;
     mgr = D_09A4F0C4;
-    o->parent = func_088DCEBC((Unk09A4F0C4 *)mgr, D_089CC438->unk28);
+    o->parent = (Obj *)func_088DCEBC(mgr, D_089CC438->unk28);
     g = func_08857C38(D_089CC438);
     o->u11C0 = *(u8 *)(g + 0x16);
     o->u11C4 = *(u16 *)(g + 0x26);

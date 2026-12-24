@@ -64,7 +64,7 @@ extern "C" {
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09D1E418_em21(UnkObj_A *);
 extern void func_09D1E460_em21(UnkObj_A *, u8, u8);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
@@ -125,7 +125,7 @@ void func_09D21560_em21(UnkObj_A *p) {
     UnkObj_A *t;
 
     q = p->unk790;
-    t = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, p->unk542);
+    t = func_088DCEBC(D_09A4F0C4, p->unk542);
     p->unk4C0 = 5;
     if (t == 0) {
         p->unk638 &= ~0x40;

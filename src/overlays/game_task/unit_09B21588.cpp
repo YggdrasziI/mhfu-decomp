@@ -219,7 +219,7 @@ extern void func_0886AB7C(Unk08A62C7C *, UnkObj_A *);
 extern void func_0886AD0C(Unk08A62C7C *, UnkObj_A *);
 extern void func_0886AD58(Unk08A62C7C *, UnkObj_A *);
 extern s32 func_088900C4(Unk08A631A0 *, s32);
-extern VObj *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09AB9D50_game_task(Mtx *, Mtx *, f32);
 extern void func_09AB9E00_game_task(Mtx *, Mtx *, f32);
 extern void func_09AB9EB0_game_task(Mtx *, Mtx *, f32);
@@ -1377,7 +1377,7 @@ void func_09B22FB0_game_task(VObj *o) {
             if (!is_idle(o) == 1) {
                 i = 0;
                 do {
-                    p = func_088DCEBC(D_09A4F0C4, i);
+                    p = (VObj *)func_088DCEBC(D_09A4F0C4, i);
                     if (p != 0 && p->h29A == o->h29A &&
                         (bool)(p->w004 & 4) != 1 &&
                         vec_dist(&o->v200, &p->v200) < 200.0f) {

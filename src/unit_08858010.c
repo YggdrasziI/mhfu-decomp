@@ -14,7 +14,7 @@ typedef unsigned short u16;
 typedef unsigned long long u64;
 
 extern char *func_08857C38(Unk089CC438 *arg0);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A4F0C4 *D_09A4F0C4;
@@ -27,7 +27,7 @@ u32 func_08858010(Unk089CC438 *arg0, char *arg1, s32 arg2) {
     if (func_08857C38(arg0) != 0 && (u8)arg2 == 0
         && (s32)((*(s32 *)((char *)D_08A631A0 + 0xF80000 - 0x5A84) & 1) != 0) == 0
         && func_088DCEBC(D_09A4F0C4, 1) != 0) {
-        r = *(u16 *)(func_088DCEBC(D_09A4F0C4, 1) + 0x422);
+        r = *(u16 *)((char *)func_088DCEBC(D_09A4F0C4, 1) + 0x422);
         goto end;
     }
     r = (u32)*(float *)(arg1 + 0x1C) + *(u8 *)(arg1 + 0x4D);
@@ -42,9 +42,9 @@ u32 func_08858010(Unk089CC438 *arg0, char *arg1, s32 arg2) {
         r += 0x32;
     }
     {
-        char *p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+        UnkObj_A *p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
         if (p != 0) {
-            if (func_088D6A1C((UnkObj_A *)p, 0xC1) == 1) {
+            if (func_088D6A1C((UnkObj_A *)(char *)p, 0xC1) == 1) {
                 r += 0x3C;
             }
         }

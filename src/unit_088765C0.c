@@ -19,7 +19,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk08A631A0 *D_08A631A0;
 
 extern s32 func_0886A30C(Unk08A62C7C *, s32);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_088D6A54(UnkObj_A *, u8);
 extern u8 func_0887CA08(char *);
 

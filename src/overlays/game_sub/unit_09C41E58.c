@@ -4,6 +4,7 @@
  * The bounds-checked table read of the first loop is written out: through the
  * inline getter its result gets another saved register.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_nodes.h"
 #pragma optimize_for_size off
@@ -19,7 +20,7 @@ typedef float f32;
 extern Unk09C18FD0 *D_09C18FD0;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern char *D_09C121B0;
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_09B67628(Unk09C18FD0_502C *, s32);
 extern void func_09C421E8_game_sub(char *);
 extern void func_09C425E0_game_sub(char *, char *, char *);
@@ -51,7 +52,7 @@ void func_09C41E58_game_sub(void) {
             t = 0;
         } else {
             if (*(u8 *)(o + 0xF) == 0) {
-                t = func_088DCEBC(D_09A4F0C4, *(u8 *)(o + 0x15));
+                t = (char *)func_088DCEBC(D_09A4F0C4, *(u8 *)(o + 0x15));
             } else {
                 t = get_entry(D_09C121B0, *(u8 *)(o + 0x15));
             }
@@ -125,7 +126,7 @@ void func_09C41E58_game_sub(void) {
             }
         }
         for (k = 0; k < 4; k++) {
-            e = func_088DCEBC(D_09A4F0C4, k);
+            e = (char *)func_088DCEBC(D_09A4F0C4, k);
             if (e == 0) {
                 continue;
             }

@@ -65,7 +65,7 @@ extern "C" {
 
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk08A631A0 *D_08A631A0;
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09AD9508(char *);
 extern s32 func_09AB9FC8(char *p, u8 id, Vec *out, s32 flag);
 extern u16 func_09AC8AF0(Obj *o, Vec *a, Vec *b);
@@ -242,7 +242,7 @@ void func_09D2DC08_em01(Obj *o, s32 id, u8 a2) {
     s32 k;
 
     s = o->sub;
-    t = func_088DCEBC(D_09A4F0C4, o->b542);
+    t = (char *)func_088DCEBC(D_09A4F0C4, o->b542);
     o->f4B0 = 1.0f;
     switch ((u16)id) {
     case 0: case 1: case 7:

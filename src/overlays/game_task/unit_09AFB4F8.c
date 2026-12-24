@@ -15,7 +15,7 @@ typedef short s16;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09AC5228_game_task(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
 extern s32 func_09AFA0B8_game_task(UnkObj_A *o);
 extern void func_09AFAAB0_game_task(UnkObj_A *o, u8 a1, u16 a2, u16 a3);
@@ -24,7 +24,7 @@ void func_09AFB4F8_game_task(char *o) {
     char *w;
     u8 st;
 
-    w = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    w = (char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     o[0x7C6] = 0;
     st = o[0x1D5];
     switch (st) {

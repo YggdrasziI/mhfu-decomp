@@ -13,11 +13,11 @@ typedef float f32;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern char *D_09CFBBF0;
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
 
 void func_09AC4FC8_lobby_task(UnkObj_A *obj) {
-    func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    (char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     if (*(s32 *)(D_09CFBBF0 + 8) == 2) {
         obj->unk230 = 0;
         obj->unk4 |= 4;

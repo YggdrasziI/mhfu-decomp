@@ -45,7 +45,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern char *D_09B23A98_lobby_task;
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_0884D790(char *, s16, s32);
 extern void func_08882B58(Unk08A62D8C *, s32, s32);
 extern void func_08882C24(Unk08A62D8C *, s32, s32, s32);
@@ -90,7 +90,7 @@ static inline u8 busy(void) {
 
 extern "C" void func_09A74DF0_lobby_task(char *arg0) {
     f32 fov;
-    char *pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    UnkObj_A *pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
 
     switch (STATE(arg0)) {
     case 0:
@@ -127,12 +127,12 @@ extern "C" void func_09A74DF0_lobby_task(char *arg0) {
             return;
         }
         func_09ABD3B8_lobby_task((UnkObj_A *)r, 0, 0x7E);
-        ((Vec4 *)(pl + 0x200))->x = 12244.0f;
-        ((Vec4 *)(pl + 0x200))->y = 2.0f;
-        ((Vec4 *)(pl + 0x200))->z = 7922.37f;
-        *(Vec4 *)(pl + 0x210) = *(Vec4 *)(pl + 0x200);
-        *(s32 *)(pl + 0x1F4) = *(u16 *)(pl + 0x320) = 0x38E4;
-        *(s32 *)(pl + 0x2F4) = 0;
+        ((Vec4 *)&pl->unk200)->x = 12244.0f;
+        ((Vec4 *)&pl->unk200)->y = 2.0f;
+        ((Vec4 *)&pl->unk200)->z = 7922.37f;
+        *(Vec4 *)&pl->unk210 = *(Vec4 *)&pl->unk200;
+        pl->unk1F4 = *(u16 *)((char *)pl + 0x320) = 0x38E4;
+        *(s32 *)((char *)pl + 0x2F4) = 0;
         *(s32 *)(D_09CFBBF0 + 0x8) = 0;
         func_08813388(D_089CBBE4, 1);
         {
@@ -187,8 +187,8 @@ extern "C" void func_09A74DF0_lobby_task(char *arg0) {
         for (i = 0; i < list->vfunc_40() && i < n + 1; i++) {
             func_09C94810(list->vfunc_44() + i * 0x20, list->vfunc_3C(i));
         }
-        func_09C9A010(pl);
-        func_09C57BA0(pl, 1);
+        func_09C9A010((char *)pl);
+        func_09C57BA0((char *)pl, 1);
         {
             char *npc = func_09ADC438_lobby_task(D_09B23A98_lobby_task, 0x16);
 

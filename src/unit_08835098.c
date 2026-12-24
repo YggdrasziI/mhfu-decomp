@@ -26,7 +26,7 @@ extern s32 func_0883A8A4(Unk089CBBEC *arg0, s32 arg1);
 extern u16 func_0883B190(Unk089CBBEC *arg0, s32 arg1);
 extern s32 func_0883BB10(Unk089CBBEC *arg0, s32 arg1);
 extern s32 func_0883BA38(Unk089CBBEC *, s32);
-extern s32 func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_088D8900(UnkObj_A *);
 
 u16 func_08835098(Unk089CBBEC *arg0, u8 arg1, s32 arg2) {
@@ -35,11 +35,11 @@ u16 func_08835098(Unk089CBBEC *arg0, u8 arg1, s32 arg2) {
     switch (arg1) {
     case 0:
         ret = func_0881CB2C(arg0, arg2);
-        func_088D8900((UnkObj_A *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
+        func_088D8900((UnkObj_A *)(s32)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
         break;
     case 1:
         ret = func_0881DB5C(arg0, arg2);
-        func_088D8900((UnkObj_A *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
+        func_088D8900((UnkObj_A *)(s32)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
         break;
     case 9:
         ret = func_0881E92C(arg0, arg2);

@@ -1,6 +1,7 @@
 /* unit_09A7CB38: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A7CB38_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 #pragma optimize_for_size off
 
@@ -20,7 +21,7 @@ extern "C" {
 
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern char *D_089CC438;
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_088DB534(Unk09A4F0C4 *, u8);
 extern void func_088DBA0C(Unk09A4F0C4 *, s32);
 

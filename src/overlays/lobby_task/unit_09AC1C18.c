@@ -204,7 +204,7 @@ extern void func_08865A64(UnkObj_A *, s32);
 extern void func_08865A9C(UnkObj_A *, s32);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern u32 func_088900C4(Unk08A631A0 *, s32);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_09A9F6B0_lobby_task(Unk09B22D70 *, UnkObj_A *);
 extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
 extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, u16);
@@ -288,7 +288,7 @@ void func_09AC1C18_lobby_task(UnkObj_A *p) {
     Vec ang;
     Vec scl;
     Unk09B22D70 *m = D_09B22D70_lobby_task;
-    char *t;
+    UnkObj_A *t;
     f32 s;
     s32 i;
 
@@ -385,9 +385,9 @@ void func_09AC1C18_lobby_task(UnkObj_A *p) {
         } else {
             S16((char *)p, 0x504) = 10;
             t = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-            q.x = F32(t, 0x200);
-            q.y = F32(t, 0x204);
-            q.z = F32(t, 0x208);
+            q.x = t->unk200;
+            q.y = t->unk204;
+            q.z = t->unk208;
             q.w = 0.0f;
             S16((char *)p, 0x320) = heading(&q, VEC((char *)p, 0x200)) - p->unk1F4;
             p->unk502 = S16((char *)p, 0x320) / 10;

@@ -44,7 +44,7 @@ extern s32 func_08879158(s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern u16 func_088D72A4(UnkObj_A *, u16, s16, u8);
 extern void func_088D8900(UnkObj_A *);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 }
 
@@ -54,7 +54,7 @@ extern "C" s32 func_08823E18(char *p, s32 arg1) {
     s32 pad;
     s32 cols;
     s32 rows;
-    char *obj;
+    UnkObj_A *obj;
     s32 id;
     s32 cnt;
     u8 col;
@@ -130,7 +130,7 @@ extern "C" s32 func_08823E18(char *p, s32 arg1) {
             *(u8 *)(p + 0x120C) = col + row * cols;
         } else if ((u16)pad & 0x4000) {
             if (id != 0 && *(s8 *)(p + 0x1210) < 0) {
-                switch (func_088D72A4((UnkObj_A *)obj, id, *(s16 *)ENT(0x392), 0)) {
+                switch (func_088D72A4((UnkObj_A *)(char *)obj, id, *(s16 *)ENT(0x392), 0)) {
                 case 0:
                 case 1:
                     func_08858F1C(D_089CC438, *(u16 *)ENT(0x390));
@@ -273,7 +273,7 @@ extern "C" s32 func_08823E18(char *p, s32 arg1) {
         *(u8 *)(p + 0x120A) = 6;
         return 1;
     case 6:
-        func_088D8900((UnkObj_A *)obj);
+        func_088D8900((UnkObj_A *)(char *)obj);
         return 0;
     default:
         return 0;

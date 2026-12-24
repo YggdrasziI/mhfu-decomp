@@ -45,7 +45,7 @@ extern void func_08882F58(Unk08A62D8C *, s32);
 extern s32 func_08882F64(Unk08A62D8C *, s32);
 extern void func_088C6B84(Unk09A4F060 *);
 extern void func_088C6D2C(Unk09A4F060 *);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09C1AEC0(char *);
 extern void func_09C1B8A0(char *);
 extern s32 func_09C1BFA0(char *);
@@ -91,7 +91,7 @@ extern "C" void func_09A72DA0_lobby_task(char *arg0) {
 
             func_08882F04(D_08A62D8C, 0, 0);
             func_08882BB8(D_08A62D8C, 0, 8);
-            o = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+            o = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
             func_09AAF0B0_lobby_task(o, 0, 0, 0);
             o->unk200 = 5035.0f;
             o->unk204 = 0.0f;

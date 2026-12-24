@@ -1,6 +1,7 @@
 /* unit_09A66C38: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A66C38_arcade_task.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_net.h"
@@ -88,7 +89,7 @@ extern void func_0882F9A8(Unk089CBBEC *, char *, char *, s32, s32, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_08890E08(char *, s8);
 extern void func_088B871C(VObj *);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_09A6B100_arcade_task(char *);
 extern void func_09A6B390_arcade_task(char *);
 extern void func_09A6C770_arcade_task(char *, s16, s16);
@@ -126,7 +127,7 @@ static inline bool busy(void) {
 extern "C" void func_09A66C38_arcade_task(char *arg0) {
     char buf[0x20];
     Unk089CBBEC *ui;
-    char *ent;
+    UnkObj_A *ent;
 
     if (func_09A6D818_arcade_task(arg0) != 0) {
         return;
@@ -154,15 +155,15 @@ extern "C" void func_09A66C38_arcade_task(char *arg0) {
             } else if (D_08A62C6C & 0x4000) {
                 u8 saved = D_089CC438->unk28;
 
-                D_089CC438->unk28 = *(u16 *)(func_088DCEBC(D_09A4F0C4, SLOT(arg0)) + 0x1E6);
-                D_089CBBEC->unk530 = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, SLOT(arg0));
+                D_089CC438->unk28 = func_088DCEBC(D_09A4F0C4, SLOT(arg0))->unk1E6;
+                D_089CBBEC->unk530 = func_088DCEBC(D_09A4F0C4, SLOT(arg0));
                 func_088277DC(D_089CBBEC, ((char *)D_089CBBEC->unk530));
                 switch (UI_TAB) {
                 case 0:
                     UI_CUR = 0;
                     break;
                 case 1:
-                    func_08826FCC(D_089CBBEC, func_088DCEBC(D_09A4F0C4, SLOT(arg0)), 0);
+                    func_08826FCC(D_089CBBEC, (char *)func_088DCEBC(D_09A4F0C4, SLOT(arg0)), 0);
                     break;
                 case 2:
                     UI_582 = 0;
@@ -301,7 +302,7 @@ extern "C" void func_09A66C38_arcade_task(char *arg0) {
                 func_09A6C770_arcade_task(arg0, UI_KIND, UI_MSG);
                 break;
             case 1:
-                func_0881AAA4(D_089CBBEC, ent, UI_57F);
+                func_0881AAA4(D_089CBBEC, (char *)ent, UI_57F);
                 break;
             case 2:
                 func_088188B4(D_089CBBEC);

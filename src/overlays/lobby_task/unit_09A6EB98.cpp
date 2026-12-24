@@ -3,6 +3,7 @@
  * Owns 0x09B035A0-0x09B035FC (.data): two vectors, then four pointers to member
  * {0, -1, func_09A6DDD0_lobby_task}, 16 bytes apart.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_lobby.h"
@@ -81,7 +82,7 @@ extern void func_08882C24(Unk08A62D8C *, s32, s32, s32);
 extern void func_0888571C(Unk08A62D8C *, s32, s32);
 extern void func_08885870(Unk08A62D8C *, s32, s32);
 extern s32 func_08886064(Unk08A62D90 *);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09A6C180_lobby_task(char *);
 extern void func_09A7B7F0_lobby_task(Unk09B22D70 *, s32, s32);
 extern s32 func_09A7C9A8_lobby_task(char *);
@@ -107,16 +108,16 @@ static inline u8 busy(void) {
     return 1;
 }
 
-static inline void place(char *o, s32 motion, s32 angle) {
-    ((Actor *)o)->v6C(0, motion, 0);
-    *(f32 *)(o + 0x200) = 2340.0f;
-    *(f32 *)(o + 0x204) = 0.0f;
-    *(f32 *)(o + 0x208) = 640.0f;
-    *(s32 *)(o + 0x1F4) = *(u16 *)(o + 0x320) = angle;
+static inline void place(UnkObj_A *o, s32 motion, s32 angle) {
+    ((Actor *)(char *)o)->v6C(0, motion, 0);
+    o->unk200 = 2340.0f;
+    o->unk204 = 0.0f;
+    o->unk208 = 640.0f;
+    o->unk1F4 = *(u16 *)((char *)o + 0x320) = angle;
 }
 
 extern "C" void func_09A6EB98_lobby_task(char *arg0) {
-    char *o = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    UnkObj_A *o = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
 
     switch (STATE(arg0)) {
     case 0:

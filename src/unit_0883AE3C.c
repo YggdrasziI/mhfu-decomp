@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, two slot scans then a result message.
  * Speed setting; saved registers set by the declaration order of the locals.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_lobby.h"
@@ -26,7 +27,7 @@ extern u16 D_09B05D0C;
 extern u16 D_09B05D08;
 extern u16 D_09B05D06;
 
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern char *func_0889D848(Unk09A0B544 *, char *);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_0884FB38(Unk089CC438 *, s32);
@@ -44,10 +45,10 @@ void func_0883AE3C(Unk089CBBEC *a, char *b) {
     char *p;
     s32 i;
     s32 j;
-    char *g;
+    UnkObj_A *g;
 
     g = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-    if (*(u8 *)(g + 0x62C) > 0) {
+    if (g->unk62C > 0) {
         return;
     }
     key = func_0889D848(D_09A0B544, b);
@@ -58,10 +59,10 @@ void func_0883AE3C(Unk089CBBEC *a, char *b) {
     if (func_0884FB38(D_089CC438, 0x25) == 0) {
         func_088307BC(D_089CBBEC, func_09A7B790(D_09B22D70, D_09B05D0C));
         func_08883988(D_08A62D8C, 0, 0x15, 0, 0, 0, 0, 0, 0);
-        *(u8 *)(g + 0x62C) = 0x5A;
+        g->unk62C = 0x5A;
         return;
     }
-    *(s32 *)(g + 0x5D8) = -1;
+    *(s32 *)&g->unk5D8 = -1;
     free = 0;
     found = 0;
     p = (char *)D_089CC438 + 0x696FC;
@@ -80,27 +81,27 @@ void func_0883AE3C(Unk089CBBEC *a, char *b) {
             }
         } else if (j >= 3) {
             free = 1;
-            if (*(s32 *)(g + 0x5D8) < 0) {
-                *(s32 *)(g + 0x5D8) = j;
+            if (*(s32 *)&g->unk5D8 < 0) {
+                *(s32 *)&g->unk5D8 = j;
             }
         }
     }
     if (found) {
         func_088307BC(D_089CBBEC, func_09A7B790(D_09B22D70, D_09B05D08));
         func_08883988(D_08A62D8C, 0, 0x15, 0, 0, 0, 0, 0, 0);
-        *(u8 *)(g + 0x62C) = 0x5A;
+        g->unk62C = 0x5A;
         return;
     }
     if (!free) {
         func_088307BC(D_089CBBEC, func_09A7B790(D_09B22D70, D_09B05D06));
         func_08883988(D_08A62D8C, 0, 0x15, 0, 0, 0, 0, 0, 0);
-        *(u8 *)(g + 0x62C) = 0x5A;
+        g->unk62C = 0x5A;
         return;
     }
     func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
     a->unk580 = 0x96;
-    memcpy(g + 0x5DC, key, 0x10);
+    memcpy((char *)g + 0x5DC, key, 0x10);
     func_0889D8A8(D_09A0B544, b, 0x11, 0);
-    func_09AAEE70(g, 0, 6, 0);
+    func_09AAEE70((char *)g, 0, 6, 0);
     a->unk57E = 1;
 }

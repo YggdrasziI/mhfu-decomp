@@ -187,7 +187,7 @@ extern char *D_09CFBBF0;
 
 extern u8 func_08864348(char *, s32, f32);
 extern void func_08865ADC(UnkObj_A *, s32, s32, s32);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09A95C08_lobby_task(Unk09B22D70 *, char *);
 extern s32 func_09A9F0C0_lobby_task(Unk09B22D70 *, s32);
 extern void func_09A9F840_lobby_task(Unk09B22D70 *, s32, s32);
@@ -209,7 +209,7 @@ static inline f32 f_abs(f32 x) {
 }
 
 void func_09AC3638_lobby_task(UnkObj_A *p) {
-    char *t;
+    UnkObj_A *t;
     char *g;
 
     if (p->unk1D5 >= 2 && S32(D_09CFBBF0, 8) == 2) {
@@ -358,7 +358,7 @@ void func_09AC3638_lobby_task(UnkObj_A *p) {
         break;
     case 26:
         t = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-        S16((char *)p, 0x320) = heading(VEC(t, 0x200), VEC((char *)p, 0x200)) - p->unk1F4;
+        S16((char *)p, 0x320) = heading(VEC((char *)t, 0x200), VEC((char *)p, 0x200)) - p->unk1F4;
         p->unk502 = S16((char *)p, 0x320) / 10;
         S16((char *)p, 0x504) = 10;
         func_09ABD108_lobby_task(p, 0x3E9, 4, 0, 0);

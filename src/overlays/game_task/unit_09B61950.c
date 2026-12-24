@@ -22,7 +22,7 @@ typedef struct Vec {
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_08865BAC(UnkObj_A *);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
@@ -38,13 +38,13 @@ static inline void dist3(Vec *b, Vec *a, f32 *pr) {
 }
 
 s32 func_09B61950_game_task(UnkObj_A *self) {
-    char *e;
+    UnkObj_A *e;
     f32 d;
 
     e = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     if (e != 0) {
-        if (func_08865BAC(self) == 1 && self->unk29A == *(u16 *)(e + 0x29A)) {
-            dist3((Vec *)((char *)self + 0x200), (Vec *)(e + 0x200), &d);
+        if (func_08865BAC(self) == 1 && self->unk29A == e->unk29A) {
+            dist3((Vec *)&self->unk200, (Vec *)&e->unk200, &d);
             if (d <= 500.0f) {
                 return 1;
             }

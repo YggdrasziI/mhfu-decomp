@@ -18,7 +18,7 @@ extern "C" Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern "C" s32 D_0893ABAC[];
 
-extern "C" char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern "C" UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern "C" void func_08841AB4(Unk089CBBEC *, Unk09A652A0 *, u16, u16);
 extern "C" void func_08832B98(Unk089CBBEC *, s32);
 extern "C" void func_08845270(Unk089CBBEC *, s32, s16, s32, s32);
@@ -29,7 +29,7 @@ extern "C" void func_08841908(Unk089CBBEC *p) {
     s32 n;
     s32 i;
     s32 y;
-    char *e;
+    UnkObj_A *e;
     u16 idx;
     s32 v;
 
@@ -41,9 +41,9 @@ extern "C" void func_08841908(Unk089CBBEC *p) {
         if (i == D_089CC438->unk28) continue;
         e = func_088DCEBC(D_09A4F0C4, i);
         if (e == 0) continue;
-        if ((bool)(*(s32 *)(e + 4) & 1) == 0) continue;
-        if ((bool)*(u8 *)&D_089CC438->unk30[(u8)i] != 0 || *(u8 *)(e + 0x1E8) == 0xC) {
-            *lp++ = e;
+        if ((bool)(e->unk4 & 1) == 0) continue;
+        if ((bool)*(u8 *)&D_089CC438->unk30[(u8)i] != 0 || e->unk1E8 == 0xC) {
+            *lp++ = (char *)e;
             n++;
         }
     }

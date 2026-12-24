@@ -18,13 +18,13 @@ typedef struct Tbl {
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Tbl *D_09BC8258_game_task[];
 extern s32 D_09BC7F60_game_task[];
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern s32 func_09AC9640_game_task(UnkObj_A *, u8);
 extern u8 func_09AD2CF0_game_task(UnkObj_A *, s32);
 
 void func_09ACCFF8_game_task(UnkObj_A *p, s32 idx, s32 col, s32 kind) {
-    char *obj;
+    UnkObj_A *obj;
     Tbl *t;
     s32 *base;
     s32 *slot;
@@ -35,7 +35,7 @@ void func_09ACCFF8_game_task(UnkObj_A *p, s32 idx, s32 col, s32 kind) {
     }
     t = D_09BC8258_game_task[p->unk1E8];
     base = t->base;
-    slot = &((s32 *)((char *)p + 0x688))[(u8)idx];
+    slot = &((s32 *)&p->unk688)[(u8)idx];
     if (*slot >= D_09BC7F60_game_task[p->unk6DA]) {
         return;
     }
@@ -46,7 +46,7 @@ void func_09ACCFF8_game_task(UnkObj_A *p, s32 idx, s32 col, s32 kind) {
         return;
     }
     idx = (u8)func_09AD2CF0_game_task(p, idx);
-    if (func_088D6A1C((UnkObj_A *)obj, 0xF) == 1 && (u8)idx != 4) {
+    if (func_088D6A1C((UnkObj_A *)(char *)obj, 0xF) == 1 && (u8)idx != 4) {
         return;
     }
     switch ((s8)kind) {

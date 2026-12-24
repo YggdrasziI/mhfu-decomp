@@ -10,7 +10,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern s32 func_09AD95B8(UnkObj_A *, u16, u16, u16, u16);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09D1C5D0_em20(UnkObj_A *);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09D254A8_em20(UnkObj_A *, char *);
 
 void func_09D23CA8_em20(UnkObj_A *o) {
@@ -30,7 +30,7 @@ void func_09D23CA8_em20(UnkObj_A *o) {
         if (o->unk33D != 0) {
             q = o->unk2E8;
             if (q != 0 && *(u16 *)(q + 0x1E6) < 4 &&
-                q == func_088DCEBC(D_09A4F0C4, *(u16 *)(q + 0x1E6)) &&
+                q == (char *)func_088DCEBC(D_09A4F0C4, *(u16 *)(q + 0x1E6)) &&
                 *(u8 *)(o->unk2EC + 0xC) == 0x11 &&
                 (s32)((*(s32 *)(q + 4) & 1) != 0) != 0) {
                 o->unk1D5 += 1;

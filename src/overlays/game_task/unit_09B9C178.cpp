@@ -35,7 +35,7 @@ extern B2 D_09C0B341_game_task[];
 extern F2 D_09C0B350_game_task;
 extern f32 D_09C0B358_game_task;
 extern s32 __ptmf_test(f32 *);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern void func_09B674C0_game_task(Unk09C18FD0_502C *, UnkObj_A *, s32, char *);
@@ -83,7 +83,7 @@ void func_09B9C178_game_task(char *o) {
     s32 a;
     s32 b;
 
-    e = func_088DCEBC(D_09A4F0C4, *(u8 *)(o + 0x15));
+    e = (char *)func_088DCEBC(D_09A4F0C4, *(u8 *)(o + 0x15));
     *(s16 *)(o + 0xC4) = 0;
     mtx_copy((Mtx *)(o + 0xE0), func_08865F68((UnkObj_A *)e, 0xE));
     func_09B674C0_game_task((Unk09C18FD0_502C *)o, (UnkObj_A *)e, *(u8 *)(o + 0xD), D_09C0B318_game_task);

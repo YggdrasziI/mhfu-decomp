@@ -23,7 +23,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk08A62C7C *D_08A62C7C;
 extern u8 D_0899D19D[];
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_09A6FA00(char *, u16);
 extern u8 func_09A6E5A8(char *);
 extern u8 func_09A6EE30(char *);
@@ -46,59 +46,59 @@ extern u8 func_09A6FDC8(char *);
 extern s32 func_08865C88(UnkObj_A *, s32);
 
 u8 func_088269C0(Unk089CBBEC *arg0, u16 arg1) {
-    char *p;
+    UnkObj_A *p;
     u8 r;
     s16 kind;
     char buf[0x1E];
     char *q;
 
     p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-    r = func_09A6FA00(p, arg1);
-    if (func_09A6E5A8(p) == 1) {
+    r = func_09A6FA00((char *)p, arg1);
+    if (func_09A6E5A8((char *)p) == 1) {
         return r;
     }
-    if ((s32)(*(u8 *)(p + 0x1E0) != 0) == 1) {
+    if ((s32)((u8)p->unk1E0 != 0) == 1) {
         return 0;
     }
     if (r == 1) {
         return 0;
     }
-    if (func_09A6EE30(p) == 1) {
-        if (func_09A6EE40(p, arg1) == 1) {
+    if (func_09A6EE30((char *)p) == 1) {
+        if (func_09A6EE40((char *)p, arg1) == 1) {
             return 0;
         }
     }
-    if (*(u8 *)(p + 0x29C) == 1) {
+    if (p->unk29C == 1) {
         if (arg1 == 0x5A) {
-            return func_09A6F308(p);
+            return func_09A6F308((char *)p);
         }
         return 0;
     }
-    if (func_09A70210(p) == 1) {
-        if (func_09A70220(p, arg1) == 1) {
+    if (func_09A70210((char *)p) == 1) {
+        if (func_09A70220((char *)p, arg1) == 1) {
             return 0;
         }
     }
     switch (arg1) {
     case 0x4E:
     case 0x367:
-        if (func_09A6EDE0(p) >= 0) {
+        if (func_09A6EDE0((char *)p) >= 0) {
             break;
         }
         return 0;
     case 0x4F:
     case 0x364:
-        return func_09A6F278(p, 1);
+        return func_09A6F278((char *)p, 1);
     case 0x50:
-        return func_09A6F2E0(p);
+        return func_09A6F2E0((char *)p);
     case 0x97:
     case 0x362:
     case 0x98:
-        return func_088DA168(p);
+        return func_088DA168((char *)p);
     case 0x99:
     case 0x363:
     case 0xE5:
-        if (*(u8 *)(p + 0x5F3) == 1) {
+        if (p->unk5F3 == 1) {
             return 0;
         }
         break;
@@ -106,19 +106,19 @@ u8 func_088269C0(Unk089CBBEC *arg0, u16 arg1) {
     case 0x55:
     case 0x58:
     case 0x59:
-        return func_09A6F138(p);
+        return func_09A6F138((char *)p);
     case 0x56:
     case 0x57:
     case 0x368:
     case 0x5C:
-        return func_09A6F098(p, 1);
+        return func_09A6F098((char *)p, 1);
     case 0x5B:
-        return func_09A6F310(p, 1);
+        return func_09A6F310((char *)p, 1);
     case 0x5A:
-        if (*(u8 *)(p + 0x29C) != 1) {
+        if (p->unk29C != 1) {
             return 0;
         }
-        if (func_09A6F308(p) == 1) {
+        if (func_09A6F308((char *)p) == 1) {
             break;
         }
         return 0;
@@ -131,7 +131,7 @@ u8 func_088269C0(Unk089CBBEC *arg0, u16 arg1) {
     case 0x91:
     case 0x92:
     case 0x4C9:
-        if (func_09A6F390(p, &kind, buf) == 0xFFFF) {
+        if (func_09A6F390((char *)p, &kind, buf) == 0xFFFF) {
             return 0;
         }
         if (kind == 3) {
@@ -142,7 +142,7 @@ u8 func_088269C0(Unk089CBBEC *arg0, u16 arg1) {
     case 0x95:
     case 0x96:
     case 0x4CA:
-        if (func_09A6F390(p, &kind, buf) == 0xFFFF) {
+        if (func_09A6F390((char *)p, &kind, buf) == 0xFFFF) {
             return 0;
         }
         if (kind == 4) {
@@ -150,17 +150,17 @@ u8 func_088269C0(Unk089CBBEC *arg0, u16 arg1) {
         }
         return 0;
     case 0x369:
-        return func_09A6FC88(p);
+        return func_09A6FC88((char *)p);
     case 0x48:
         return func_08869504(D_08A62C7C);
     case 0x9A:
         return D_09A4F060->unk0->vfunc_A0();
     case 0x4EC:
-        return func_09A6FDC8(p);
+        return func_09A6FDC8((char *)p);
     default:
         if (D_0899D19D[arg1 * 24] == 4) {
-            if (func_08865C88((UnkObj_A *)p, 0x80000) == 0) {
-                q = *(char **)(p + 0x554);
+            if (func_08865C88((UnkObj_A *)(char *)p, 0x80000) == 0) {
+                q = *(char **)((char *)p + 0x554);
                 if (q == 0) {
                     return 0;
                 }

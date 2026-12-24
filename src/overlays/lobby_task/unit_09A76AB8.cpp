@@ -42,7 +42,7 @@ extern Unk09D19760 *D_09D19760;
 extern char *D_09B23A98_lobby_task;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_08882C24(Unk08A62D8C *, s32, s32, s32);
 extern void func_08882B58(Unk08A62D8C *, s32, s32);
 extern void func_08882F58(Unk08A62D8C *, s32);
@@ -81,7 +81,7 @@ void func_09A76AB8_lobby_task(char *arg0) {
     char *q;
     f32 sp4C;
 
-    o = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    o = (char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     switch (*(s32 *)(arg0 + 0x1C)) {
     case 0:
         func_08882C24(D_08A62D8C, 0, 8, 0x37);

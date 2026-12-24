@@ -18,7 +18,7 @@ typedef struct Vec {
 extern Unk09A4F0C4 *D_09A4F0C4;
 
 extern void func_08865A9C(UnkObj_A *, s32);
-extern char *func_088DCEBC(Unk09A4F0C4 *, u8);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, u8);
 extern s32 func_09AB9FC8(UnkObj_A *, u8, Vec *, s32);
 extern void func_09AD9860(UnkObj_A *s, f32 a, f32 b, u16 flags);
 extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
@@ -84,7 +84,7 @@ void func_09D1E2C8_em15(UnkObj_A *p, s32 a1, u8 a2) {
             *(s32 *)&p->unk76C = 0x451C4000; /* 2500.0f */
             break;
         }
-        *(char **)((char *)p + 0x2F4) = func_088DCEBC(D_09A4F0C4, p->unk542);
+        *(char **)((char *)p + 0x2F4) = (char *)func_088DCEBC(D_09A4F0C4, p->unk542);
         func_09AB9FC8(p, p->unk542, &v, 0);
         vec_set((Vec *)&p->unk5D0, v.x, v.y, v.z, 1.0f);
         d = dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0);

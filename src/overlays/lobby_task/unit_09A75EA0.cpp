@@ -44,7 +44,7 @@ extern Unk09D19760 *D_09D19760;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern char *D_09B23A98_lobby_task;
 
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_08882C24(Unk08A62D8C *, s32, s32, s32);
 extern void func_0884D790(char *, s16, s32);
 extern void func_08813388(Unk089CBBE4 *, s32);
@@ -89,7 +89,7 @@ static inline u8 busy(void) {
 }
 
 extern "C" void func_09A75EA0_lobby_task(char *arg0) {
-    char *obj = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    UnkObj_A *obj = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     Unk089CC438_6A238 *quest = &D_089CC438->unk4A0.unk69D98;
 
     switch (STATE(arg0)) {
@@ -140,8 +140,8 @@ extern "C" void func_09A75EA0_lobby_task(char *arg0) {
         }
         func_09ABD3B8_lobby_task((UnkObj_A *)r, 0, 0x7F);
         func_09C2C0F8(D_09D19760);
-        func_09AB4FD8_lobby_task(obj);
-        *(s32 *)(obj + 0x2F4) = 0;
+        func_09AB4FD8_lobby_task((char *)obj);
+        *(s32 *)((char *)obj + 0x2F4) = 0;
         *(s32 *)(D_09CFBBF0 + 0x8) = 0;
         STATE(arg0) = STATE(arg0) + 1;
         break;
@@ -156,7 +156,7 @@ extern "C" void func_09A75EA0_lobby_task(char *arg0) {
         }
         break;
     case 0x64:
-        func_09AB4FF8_lobby_task(obj);
+        func_09AB4FF8_lobby_task((char *)obj);
         STATE(arg0) = STATE(arg0) + 1;
         break;
     case 0x65:
@@ -218,7 +218,7 @@ extern "C" void func_09A75EA0_lobby_task(char *arg0) {
 
             func_08813558(D_089CBBE4, 1);
             D_08A62D8C->unk562465 = 0;
-            func_09AAF0B0_lobby_task((UnkObj_A *)obj, 0, 0, 0);
+            func_09AAF0B0_lobby_task((UnkObj_A *)(char *)obj, 0, 0, 0);
             func_09ADC3C8_lobby_task(D_09B23A98_lobby_task);
             func_0884FAC4((char *)D_089CC438, 0x61);
             list = D_09A4F060->unk0;
@@ -226,8 +226,8 @@ extern "C" void func_09A75EA0_lobby_task(char *arg0) {
             for (i = 0; i < list->vfunc_40() && i < n + 1; i++) {
                 func_09C94810(list->vfunc_44() + i * 0x20, list->vfunc_3C(i));
             }
-            func_09C9A010(obj);
-            func_09C57BA0(obj, 1);
+            func_09C9A010((char *)obj);
+            func_09C57BA0((char *)obj, 1);
             if (quest->unk6 & 8) {
                 Vec pos = { 10710.0f, 310.0f, 10576.0f, 0.0f };
 

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 
 /* func_0885B718: returns 1 when the bit selected by byte 6 of arg1 is set
@@ -14,7 +15,7 @@ typedef int s32;
 
 extern char *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern char *func_088DCEBC(Unk09A4F0C4 *, u8);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, u8);
 extern u8 func_0885B160(s32, char *, u8 *, s32);
 
 u8 func_0885B718(s32 a0, u8 *a1, s32 a2, s32 a3)
@@ -22,7 +23,7 @@ u8 func_0885B718(s32 a0, u8 *a1, s32 a2, s32 a3)
     u8 b;
 
     if ((a2 & 1) == 0) {
-        if (func_0885B160(a0, func_088DCEBC(D_09A4F0C4, D_089CC438[0x28]), a1, a3) != 1) {
+        if (func_0885B160(a0, (char *)func_088DCEBC(D_09A4F0C4, D_089CC438[0x28]), a1, a3) != 1) {
             return 0;
         }
     }

@@ -1,3 +1,4 @@
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_main.h"
 #include "unk_game.h"
@@ -39,7 +40,7 @@ extern char D_09D26400_em33[];
 extern char D_09D26438_em33[];
 extern char D_09D26458_em33[];
 extern char D_09D26490_em33[];
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_08864408(char *, s32, f32);
 extern u32 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_09CACF28(s32, s32, s32, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
@@ -88,7 +89,7 @@ static inline void set_pm2(char *o) {
 }
 
 void func_09D20A40_em33(char *o) {
-    char *e;
+    UnkObj_A *e;
     s32 i;
     char *q;
     Vec ang;
@@ -101,7 +102,7 @@ void func_09D20A40_em33(char *o) {
         return;
     }
     if ((u8)func_08864408(*(char **)(o + 0xC) + 0x80, 0, 90.0f) == 0) {
-        vec_copy(e + 0x200, o + 0x10);
+        vec_copy((char *)e + 0x200, o + 0x10);
     }
     if (*(s16 *)(o + 0x3A) < 6) {
         for (i = 0; i < 6; i++) {
@@ -118,7 +119,7 @@ void func_09D20A40_em33(char *o) {
         }
     }
     vec_copy(o + 0x10, *(char **)(o + 0x44) + 0x10);
-    *(f32 *)(*(char **)(o + 0x44) + 0x14) = 10.0f + *(f32 *)(e + 0x2CC);
+    *(f32 *)(*(char **)(o + 0x44) + 0x14) = 10.0f + e->unk2CC;
     func_08852114(D_089CC438, D_09D26458_em33, o + 0x70, (f32)*(s16 *)(o + 0x38));
     func_088522CC(D_089CC438, D_09D26490_em33, *(s16 *)(o + 0x60), o + 0x64);
     (*(s16 *)(o + 0x38))++;

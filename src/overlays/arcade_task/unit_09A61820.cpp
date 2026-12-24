@@ -1,6 +1,7 @@
 /* unit_09A61820: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A61820_arcade_task.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_net.h"
@@ -78,7 +79,7 @@ extern void func_08850FB8(Unk089CC438 *);
 extern u8 func_08870AEC(Unk08A62C7C *, u16, char *);
 extern void func_08870D30(Unk08A62C7C *);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E08(char *, s8);
 extern void func_08891474(char *, s16, s16, char *, ...);
@@ -450,7 +451,7 @@ extern "C" void func_09A61820_arcade_task(char *arg0) {
         }
         break;
     case 10: {
-        bool on = (U16(func_088DCEBC(D_09A4F0C4, 5), 0xBC) & 1) != 0;
+        bool on = (func_088DCEBC(D_09A4F0C4, 5)->unkBC & 1) != 0;
 
         if (!on) {
             func_0884D790(D_089CC01C, 0x10, 1);

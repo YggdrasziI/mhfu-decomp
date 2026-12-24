@@ -19,7 +19,7 @@ typedef struct { char pad[0x728]; Slot slot[2]; } Obj;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern Big *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 s32 func_0886E6F4(Obj *arg0, s32 arg1) {
     u16 id;
@@ -42,7 +42,7 @@ s32 func_0886E6F4(Obj *arg0, s32 arg1) {
         return 0;
     }
     if (p->flags & 0x80) {
-        e = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+        e = (Big *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
         for (i = 0; i < 4; i++) {
             if (e->ent[i].id == id) {
                 sum = e->ent[i].val;
@@ -51,7 +51,7 @@ s32 func_0886E6F4(Obj *arg0, s32 arg1) {
         }
     } else {
         for (j = 0; j < 4; j++) {
-            e = func_088DCEBC(D_09A4F0C4, j);
+            e = (Big *)func_088DCEBC(D_09A4F0C4, j);
             if (e != 0) {
                 for (i = 0; i < 4; i++) {
                     if (e->ent[i].id == id) {

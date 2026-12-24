@@ -17,7 +17,7 @@ typedef float f32;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 static inline u8 is_active(UnkObj_A *e) {
     return (e->unk4 & 1) != 0;
@@ -36,7 +36,7 @@ void func_09AD4FC0_game_task(UnkObj_A *self, u16 a, u16 b) {
         return;
     }
     for (i = 0; i < 4; i++) {
-        e = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, i);
+        e = func_088DCEBC(D_09A4F0C4, i);
         if (e != 0 && e->unk1E8 != 12 &&
             self->unk29A == e->unk29A &&
             is_active(e)) {

@@ -25,14 +25,14 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern Pick D_09BD8DD8_game_task[];
 extern u8 D_089B5440[];
 
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s16 func_088569F8(Unk089CC438 *, u16);
 extern void func_09AC8630_game_task(UnkObj_A *, s32, s32);
 
 void func_09AF9F38_game_task(UnkObj_A *self) {
     char *sub;
-    char *obj;
+    UnkObj_A *obj;
     Pick *p;
     s16 r;
     s16 sum;
@@ -57,7 +57,7 @@ void func_09AF9F38_game_task(UnkObj_A *self) {
         }
         p++;
     }
-    obj[0x552] = 10;
+    ((char *)obj)[0x552] = 10;
     *(s16 *)((char *)self + 0x46E) = 0;
     self->unk472 = 0;
     sub[0x27] = 1;

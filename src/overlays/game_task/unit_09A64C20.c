@@ -20,7 +20,7 @@ extern Unk08A62C7C *D_08A62C7C;
 extern s32 D_09C121B0_game_task;
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_088564F8(Unk089CC438 *);
 
 static inline char *get_entry(s32 base, s32 i) {
@@ -42,7 +42,7 @@ s32 func_09A64C20_game_task(s32 arg0) {
     if (D_089CC438->unk422 != 0) {
         return 0;
     }
-    id = *(u16 *)(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x29A);
+    id = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28)->unk29A;
     if (id == func_088564F8(D_089CC438)) {
         return 0;
     }
@@ -76,7 +76,7 @@ s32 func_09A64C20_game_task(s32 arg0) {
         return 0;
     }
     for (j = 0; j < 4; j++) {
-        e = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, j);
+        e = func_088DCEBC(D_09A4F0C4, j);
         if (e != 0 && e->unk566 != 0 && e->unk29A == D_089CC438->unk6AF0E) {
             return 1;
         }

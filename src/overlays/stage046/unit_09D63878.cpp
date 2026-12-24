@@ -3,6 +3,7 @@
  * call) and func_09D63888_stage046, which has no label of its own (sizes in
  * config/ULES01213/symbol_addrs.stage046.txt).
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_stage.h"
@@ -39,7 +40,7 @@ extern Unk089CBBE4 *D_089CBBE4;
 extern u8 *D_09CFBBF0;
 extern Ent D_09D63F60_stage046[];
 
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_08813E20(Unk089CBBE4 *);
 extern s32 func_088C6BCC(Unk09A4F060 *, s32, s32, s32, s32, s32, Vec *, s32);
 extern void func_088CA558(char *);
@@ -70,7 +71,7 @@ void func_09D63888_stage046(char *self) {
     Vec best;
     Vec pos;
     f32 bestd;
-    char *ent;
+    UnkObj_A *ent;
     Unk089CC438_6A238 *q;
     Ent *e;
     s32 n;
@@ -84,7 +85,7 @@ void func_09D63888_stage046(char *self) {
     bestd = -1.0f;
     e = D_09D63F60_stage046;
     n = 13 - q->unk1;
-    pos = *(Vec *)(ent + 0x200);
+    pos = *(Vec *)&ent->unk200;
     if ((u8)func_08813E20(D_089CBBE4) == 1) {
         pos = vget(D_08A62D8C);
     }

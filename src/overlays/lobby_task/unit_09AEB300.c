@@ -1,6 +1,7 @@
 /* unit_09AEB300: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AEB300_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
@@ -39,13 +40,13 @@ extern u8 func_0885CD18(char *, u8, u16);
 extern void func_08891474(char *, s16, s16, char *, ...);
 extern void func_088915B0(char *, s16, s16, s8, char *, ...);
 extern s32 func_088DADD8(char *);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 
 /* Status window: attack, affinity, defence... then the five resistances. */
 void func_09AEB300_lobby_task(char *self, u16 *slots) {
     s16 val[6];
-    char *p;
+    UnkObj_A *p;
     s16 x3;
     char *sep;
     s16 x;
@@ -73,12 +74,12 @@ void func_09AEB300_lobby_task(char *self, u16 *slots) {
     }
     p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     sep = func_0885151C(D_089CC438, D_089AC8AA);
-    val[0] = *(s16 *)(p + 0x41E);
-    val[1] = *(s16 *)(p + 0x62E) / 3;
-    rate = &D_0893ABBC[func_0885CD18(D_08A62C54, *(u8 *)(p + 0x4E9), *(u16 *)(p + 0x4EA))];
-    n = (u16)func_088DADD8(p);
+    val[0] = p->unk41E;
+    val[1] = p->unk62E / 3;
+    rate = &D_0893ABBC[func_0885CD18(D_08A62C54, p->unk4E9, p->unk4EA)];
+    n = (u16)func_088DADD8((char *)p);
     val[2] = n * *rate / 100;
-    val[3] = *(u16 *)(p + 0x422);
+    val[3] = *(u16 *)((char *)p + 0x422);
     x = D_09B0B254_lobby_task;
     x2 = x + 0x38;
     x3 = x2 + 0xE;
@@ -88,11 +89,11 @@ void func_09AEB300_lobby_task(char *self, u16 *slots) {
         func_08891474(D_08A631A8, x2, y, sep);
         func_088915B0(D_08A631A8, x3, y, 0, D_09B0B260_lobby_task, *v);
     }
-    val[0] = *(f32 *)(p + 0x39C);
-    val[1] = *(f32 *)(p + 0x3A0);
-    val[2] = *(f32 *)(p + 0x3A4);
-    val[3] = *(f32 *)(p + 0x3AC);
-    val[4] = *(f32 *)(p + 0x3A8);
+    val[0] = *(f32 *)((char *)p + 0x39C);
+    val[1] = *(f32 *)((char *)p + 0x3A0);
+    val[2] = *(f32 *)((char *)p + 0x3A4);
+    val[3] = *(f32 *)((char *)p + 0x3AC);
+    val[4] = *(f32 *)((char *)p + 0x3A8);
     z = D_09B0B256_lobby_task + D_09B0B251_lobby_task * 7;
     for (u = D_089AC8A0, j = 0, w = val; j < 5; j++, w++, u++, z += D_09B0B251_lobby_task) {
         func_088915B0(D_08A631A8, x, z, 5, func_0885151C(D_089CC438, *u));

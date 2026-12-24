@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CC1998_game_sub.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_stage.h"
 #include "unk_camera.h"
@@ -71,7 +72,7 @@ extern s32 func_088C6AC8(Unk09A4F060 *);
 extern f32 func_09CC2048_game_sub(f32, f32);
 extern f32 func_09CC2020_game_sub(f32);
 extern f32 func_08897D28(f32);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 static inline Mtx *cam_mtx(void) {
     return (Mtx *)D_089CBBE4->unkC80;
@@ -146,7 +147,7 @@ void func_09CC1998_game_sub(Obj *obj) {
     f32 dy;
     f32 tgt;
     f32 v;
-    char *r;
+    UnkObj_A *r;
     Info *info;
 
     idx = func_088C6AC8(D_09A4F060);
@@ -219,8 +220,8 @@ void func_09CC1998_game_sub(Obj *obj) {
 
         r = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
         info = obj->info;
-        if (*(f32 *)(r + 0x200) < info->f04 || *(f32 *)(r + 0x200) > info->f0C ||
-            *(f32 *)(r + 0x208) < info->f08 || *(f32 *)(r + 0x208) > info->f10) {
+        if (r->unk200 < info->f04 || r->unk200 > info->f0C ||
+            r->unk208 < info->f08 || r->unk208 > info->f10) {
             v = obj->a64[i] - 0.025f;
             obj->a64[i] = v;
             if (v < 0.0f) {

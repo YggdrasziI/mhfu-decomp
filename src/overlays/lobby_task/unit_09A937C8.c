@@ -1,6 +1,7 @@
 /* unit_09A937C8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A937C8_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_lobby.h"
 #include "unk_game.h"
@@ -24,7 +25,7 @@ extern Unk09B22D70 *D_09B22D70_lobby_task;
 
 extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern s32 func_0885C75C(s32, u16 *, s32, void *);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09A7B948_lobby_task(Unk09B22D70 *);
 extern void func_09A939F0_lobby_task(char *);
 extern void func_09A93A50_lobby_task(char *);
@@ -35,7 +36,7 @@ extern void func_09C2B008(char *, s32, u32, s32, void *, s32);
 
 void func_09A937C8_lobby_task(char *arg0) {
     Unk09B22D70 *menu = D_09B22D70_lobby_task;
-    char *npc = *(char **)(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x2F4);
+    char *npc = *(char **)((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x2F4);
 
     switch (*(s8 *)(arg0 + 4)) {
     case 0:

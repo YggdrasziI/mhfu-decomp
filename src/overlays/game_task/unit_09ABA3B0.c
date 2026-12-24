@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09ABA3B0_game_task.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 
 /* func_09ABA3B0_game_task (game_task.ovl, ULES01213) */
@@ -28,7 +29,7 @@ typedef struct Self {
 } Self;
 
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 s32 func_09ABA3B0_game_task(Self *self, s32 ret) {
     s32 m;
@@ -39,7 +40,7 @@ s32 func_09ABA3B0_game_task(Self *self, s32 ret) {
     s32 n;
     u8 best;
     u8 flag;
-    char *p;
+    UnkObj_A *p;
 
     if (self->mask != 0) {
         found = 0;
@@ -49,8 +50,8 @@ s32 func_09ABA3B0_game_task(Self *self, s32 ret) {
                 continue;
             }
             bit = 1 << i;
-            if ((self->mask & bit) && self->group == *(u16 *)(p + 0x29A) &&
-                (s32)((*(u32 *)(p + 4) & 1) != 0) != 0) {
+            if ((self->mask & bit) && self->group == p->unk29A &&
+                (s32)((p->unk4 & 1) != 0) != 0) {
                 found |= (u8)bit;
             }
         }

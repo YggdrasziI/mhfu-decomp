@@ -80,7 +80,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern s32 func_0884FB38(Unk089CC438 *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern Npc *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09ABD108_lobby_task(Npc *, s32, s32, s32, s32);
 extern void func_09ABD3B8_lobby_task(Npc *, s32, u16);
 extern void func_09C416E0(Npc *, s32);
@@ -241,7 +241,7 @@ void func_09AC9958_lobby_task(Npc *self) {
         func_09ABD3B8_lobby_task(self, 0, 0x83);
         return;
     }
-    o = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    o = (Npc *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     switch (self->b1D5) {
     case 0:
         self->h4F0 = 0;

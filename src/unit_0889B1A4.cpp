@@ -56,7 +56,7 @@ extern s32 func_088FC810(char *, char *, char *, char *, s32, s32, s32, s32);
 extern void func_0889D8A8(Unk09A0B544 *, char *, s32, s32 *);
 extern void func_088FC724(char *, char *, s32);
 extern s32 func_088900C4(Unk08A631A0 *, s32);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09AAEE70(char *, s32, s32, s32);
 extern s32 func_088568AC(char *, u16);
 extern s32 func_088D72A4(UnkObj_A *, u16, s16, u8);
@@ -130,7 +130,7 @@ static inline char *find_peer(u8 *id) {
     if (id != 0) {
         for (i = 0; i < 4; i++) {
             if (cmp_id(id, (u8 *) (tbl + i * 8 + 0x50)) == 0) {
-                return func_088DCEBC(D_09A4F0C4, i);
+                return (char *)func_088DCEBC(D_09A4F0C4, i);
             }
         }
     }
@@ -259,13 +259,13 @@ extern "C" void func_0889B1A4(Rec *arg0) {
         *(u8 *)&p->unk1B00.unkC = 0;
         break;
     case 6:
-        q = func_088DCEBC(D_09A4F0C4, 0);
+        q = (char *)func_088DCEBC(D_09A4F0C4, 0);
         *(u16 *) (q + 0x5CA) = *(u16 *) (m + 0xC);
         *(s16 *) (q + 0x5CC) = *(s16 *) (m + 0xE);
         func_09AAEE70(q, 0, 5, 0x10);
         break;
     case 7:
-        q = func_088DCEBC(D_09A4F0C4, 0);
+        q = (char *)func_088DCEBC(D_09A4F0C4, 0);
         if (cmp_self((Self *) q, (u8 *) buf) == 0 &&
             *(u16 *) (q + 0x5CA) == *(u16 *) (m + 0xC) &&
             *(s16 *) (q + 0x5CC) == *(s16 *) (m + 0xE) &&
@@ -287,7 +287,7 @@ extern "C" void func_0889B1A4(Rec *arg0) {
         func_0889D6EC(D_09A0B544);
         break;
     case 8:
-        q = func_088DCEBC(D_09A4F0C4, 0);
+        q = (char *)func_088DCEBC(D_09A4F0C4, 0);
         if (*(s32 *) (m + 0x10) == 0) {
             *(u8 *) (q + 0x5C8) = 1;
             func_088D72A4((UnkObj_A *)q, *(u16 *) (m + 0xC), *(s16 *) (m + 0xE), 0);
@@ -310,25 +310,25 @@ extern "C" void func_0889B1A4(Rec *arg0) {
         }
         break;
     case 11:
-        q = func_088DCEBC(D_09A4F0C4, 0);
+        q = (char *)func_088DCEBC(D_09A4F0C4, 0);
         if (q != 0) {
             func_09AB0E60(q, buf, m);
         }
         break;
     case 12:
-        q = func_088DCEBC(D_09A4F0C4, 0);
+        q = (char *)func_088DCEBC(D_09A4F0C4, 0);
         if (q != 0) {
             func_09AB0EF8(q, m);
         }
         break;
     case 13:
-        q = func_088DCEBC(D_09A4F0C4, 0);
+        q = (char *)func_088DCEBC(D_09A4F0C4, 0);
         if (q != 0) {
             func_09AB0FD0(q, buf, m);
         }
         break;
     case 14:
-        q = func_088DCEBC(D_09A4F0C4, 0);
+        q = (char *)func_088DCEBC(D_09A4F0C4, 0);
         if (q != 0) {
             func_09AB1278(q, buf, 1);
         }
@@ -340,7 +340,7 @@ extern "C" void func_0889B1A4(Rec *arg0) {
         }
         break;
     case 17:
-        q = func_088DCEBC(D_09A4F0C4, 0);
+        q = (char *)func_088DCEBC(D_09A4F0C4, 0);
         if (cmp_self((Self *) q, (u8 *) buf) == 0 &&
             memcmp(q + 0x5DC, m + 0xC, 0x10) == 0 &&
             *(u8 *) (q + 0x5C8) == 0) {
@@ -358,7 +358,7 @@ extern "C" void func_0889B1A4(Rec *arg0) {
         func_0889D6EC(D_09A0B544);
         break;
     case 18:
-        q = func_088DCEBC(D_09A4F0C4, 0);
+        q = (char *)func_088DCEBC(D_09A4F0C4, 0);
         if (*(s32 *) (m + 0x90) == 0) {
             *(u8 *) (q + 0x5C8) = 1;
             idx = *(u8 *) (q + 0x5D8);

@@ -61,7 +61,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern Node *D_09B09C34_lobby_task;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern VObj *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_0884FAC4(char *, s32);
 extern void func_09ABD108_lobby_task(Actor *, s32, s32, s32, s32);
@@ -78,7 +78,7 @@ void func_09AC8848_lobby_task(Actor *self) {
             self->unk4F4 = func_088900C4(D_08A631A0, 1) % 5 + 3;
         }
     }
-    p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    p = (VObj *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     switch (self->unk1D5) {
     case 0:
         t->unk1C = 1;

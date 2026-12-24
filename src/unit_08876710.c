@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_game.h"
@@ -19,14 +20,14 @@ extern Unk08A62D8C *D_08A62D8C;
 extern char *D_08A62CB4;
 extern s32 D_08A62C6C;
 
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern int func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_0884FBA4(Unk089CC438 *, s32);
 extern void func_088854A0(Unk08A62D8C *, s32, s32);
 extern u16 func_0884FB6C(Unk089CC438 *p);
 
 s32 func_08876710(char *arg0) {
-    func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    (char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     if (*(s16 *)(arg0 + 0xaa) > 0) {
         *(s16 *)(arg0 + 0xaa) -= 1;
     }

@@ -43,7 +43,7 @@ extern s32 D_09BCFB70_game_task[][3];
 extern s32 D_09BCFBC8_game_task[];
 extern s32 D_09BCFBD4_game_task[];
 extern s32 D_09BCFBE0_game_task[];
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_088D6A54(char *, u8);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_0886CC24(Unk08A62C7C *, Ent *, void *);
@@ -92,7 +92,7 @@ void func_09AD7A08_game_task(char *arg0, void *arg1, s32 arg2) {
         break;
     default:
         if (id != 0x33 && id != 0x54) {
-            if (!func_088D6A54(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28), 0x2E)
+            if (!func_088D6A54((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28), 0x2E)
                 && (func_088900C4(D_08A631A0, 0) & 0x1F) > 0x10) {
                 return;
             }

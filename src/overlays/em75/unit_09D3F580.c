@@ -25,7 +25,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern UnkRec1D0_A D_09BB89B0[];
 extern f32 D_09BC83C0[][4];
 
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_09ADA6B0(UnkObj_A *self, char *e);
 extern s32 func_09AB9FC8(UnkObj_A *self, u8 id, Vec *out, s32 flag);
 extern u16 func_09AC8AF0(UnkObj_A *self, Vec *a, Vec *b);
@@ -71,7 +71,7 @@ void func_09D3F580_em75(UnkObj_A *self) {
     Vec a;
     Vec t;
     f32 *row;
-    char *e;
+    UnkObj_A *e;
     s32 i;
     s32 bit;
     s32 k;
@@ -83,13 +83,13 @@ void func_09D3F580_em75(UnkObj_A *self) {
         if (e == 0) {
             continue;
         }
-        if ((s32)((*(s32 *)(e + 4) & 1) != 0) == 0) {
+        if ((s32)((e->unk4 & 1) != 0) == 0) {
             continue;
         }
-        if ((u8)func_09ADA6B0(self, e) == 1) {
+        if ((u8)func_09ADA6B0(self, (char *)e) == 1) {
             continue;
         }
-        if (self->unk29A == *(u16 *)(e + 0x29A) && *(u8 *)(e + 0x298) != 3) {
+        if (self->unk29A == e->unk29A && e->unk298 != 3) {
             row = D_09BC83C0[D_09BB89B0[self->unk1E8].unk14C[4]];
             func_09AB9FC8(self, i, &t, 1);
             vec_set(&a, self->unk200, 0.0f, self->unk208, 1.0f);

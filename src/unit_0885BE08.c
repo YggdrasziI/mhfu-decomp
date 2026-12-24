@@ -28,7 +28,7 @@ extern u8 D_089A5B58[];
 extern u16 D_089A5B60[];
 extern u8 D_089A5B6C[];
 
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_0885B160(s32, char *, u8 *, s32);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern u8 func_088D6AC8(UnkObj_A *, s32);
@@ -38,27 +38,27 @@ extern u16 func_0885BD0C(s32, u16);
 
 s8 func_0885BE08(s32 arg0, u8 *arg1, s32 arg2) {
     s32 v;
-    char *p;
+    UnkObj_A *p;
     u32 i;
     s32 found;
 
     v = (arg2 == 1) ? 1 : 0;
     p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-    if (func_0885B160(arg0, p, arg1, v) != 1) {
+    if (func_0885B160(arg0, (char *)p, arg1, v) != 1) {
         return -1;
     }
     if (arg1[7] & 2) {
-        if (func_088D6A1C((UnkObj_A *)p, 0x45) == 1) {
+        if (func_088D6A1C((UnkObj_A *)(char *)p, 0x45) == 1) {
             return 100;
         }
     }
     if (arg1[7] & 0x10) {
-        if (func_088D6A1C((UnkObj_A *)p, 0xC2) == 1) {
+        if (func_088D6A1C((UnkObj_A *)(char *)p, 0xC2) == 1) {
             return 100;
         }
     }
     v = D_089A5B58[(s8)arg1[4]];
-    switch (func_088D6AC8((UnkObj_A *)p, 0x3B)) {
+    switch (func_088D6AC8((UnkObj_A *)(char *)p, 0x3B)) {
     case 0x99: v = (u8)(v + 15); break;
     case 0x9A: v = (u8)(v + 25); break;
     case 0x9B: v = (u8)(v + 45); break;
@@ -66,10 +66,10 @@ s8 func_0885BE08(s32 arg0, u8 *arg1, s32 arg2) {
     case 0x9D: v = (u8)(v - 10); break;
     case 0x9E: v = (u8)(v - 15); break;
     }
-    if (func_088D6A54((UnkObj_A *)p, 0xF)) {
+    if (func_088D6A54((UnkObj_A *)(char *)p, 0xF)) {
         v = (u8)(v + 10);
     }
-    if (func_088D6A54((UnkObj_A *)p, 0x10)) {
+    if (func_088D6A54((UnkObj_A *)(char *)p, 0x10)) {
         v = (u8)(v + 5);
     }
     if (arg2 == 0) {

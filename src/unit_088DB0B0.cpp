@@ -22,7 +22,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 void func_088DB0B0(Unk09A4F0C4 *arg0, s32 arg1) {
     s32 i;
@@ -30,7 +30,7 @@ void func_088DB0B0(Unk09A4F0C4 *arg0, s32 arg1) {
 
     i = 0;
     do {
-        obj = (UnkObj_A *)func_088DCEBC(arg0, i);
+        obj = func_088DCEBC(arg0, i);
         if (obj != 0) {
             if (arg1 == 0 || (arg1 == 1 && obj->unk2A4 != 0)) {
                 obj->unk1E6 = i;

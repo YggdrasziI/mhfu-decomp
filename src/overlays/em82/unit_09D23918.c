@@ -20,7 +20,7 @@ typedef struct Vec {
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern char D_09CDEF40[];
 extern char D_09D329B8_em82[];
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_08864408(f32, char *, s32);
 extern void func_08865C2C(UnkObj_A *self, Vec *out, u16 idx, Vec *base);
 extern s32 func_09AB9FC8(UnkObj_A *self, u8 id, Vec *out, s32 flag);
@@ -100,7 +100,7 @@ void func_09D23918_em82(UnkObj_A *p) {
         }
         break;
     case 2:
-        t = func_088DCEBC(D_09A4F0C4, p->unk542);
+        t = (char *)func_088DCEBC(D_09A4F0C4, p->unk542);
         if (t == 0) {
             func_09D1D148_em82(p, 1);
             break;
@@ -110,7 +110,7 @@ void func_09D23918_em82(UnkObj_A *p) {
         }
         func_09AB9FC8(p, p->unk542, &v80, 0);
         func_08865C2C(p, &v90, *(u16 *)(t + 0x29A), &v80);
-        p->unk76A = func_09AC8AF0(p, (Vec *)((char *)p + 0x260), &v90);
+        p->unk76A = func_09AC8AF0(p, (Vec *)&p->unk260, &v90);
         p->unk76A = p->unk76A - p->unk1F4;
         func_09AD8880(p, 0xD1, D_09D329B8_em82);
         if (p->unk76A <= 0x800 || p->unk76A >= 0xF800) {

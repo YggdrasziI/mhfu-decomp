@@ -104,7 +104,7 @@ extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
-extern VObj *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09B642D0_game_task(s32, s32, s32, s32, s32, s32);
 extern s32 func_09B67BE8_game_task(Obj *);
 extern u8 func_09B83E80_game_task(Obj *);
@@ -133,7 +133,7 @@ static inline u16 cur_id(char *g) {
 void func_09B83920_game_task(Obj *o) {
     if (++o->timer > 9000) {
         if (o->b76 == 0) {
-            VObj *p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+            VObj *p = (VObj *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
             p->v54(0xF, 0, o, 0);
         }
         o->b14 = 0;
@@ -151,7 +151,7 @@ void func_09B83920_game_task(Obj *o) {
         if (o->b3C != 0) {
             if (o->b76 == 0) {
                 Unk09A4F0C4 *m = D_09A4F0C4;
-                VObj *p = func_088DCEBC((Unk09A4F0C4 *)m, D_089CC438->unk28);
+                VObj *p = (VObj *)func_088DCEBC(m, D_089CC438->unk28);
                 p->v54(9, 0, o, 0);
             }
             set_pm(o, &C::v28);

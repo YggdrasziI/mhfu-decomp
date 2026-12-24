@@ -1,6 +1,7 @@
 /* unit_09A8E188: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A8E188_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_lobby.h"
 #include "unk_net.h"
@@ -69,7 +70,7 @@ extern char D_08A5C440[];
 extern void *memset(void *, int, unsigned int);
 extern void *memcpy(void *, const void *, unsigned int);
 extern u16 func_0884FB6C(Unk089CC438 *);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_088DA1B0(char *);
 extern s32 func_08898898(s32, s32);
 extern char *func_08898694(s32, s32, s32);
@@ -136,7 +137,7 @@ void func_09A8E188_lobby_task(Obj *self) {
     u16 key;
     List *list;
     char *rec;
-    char *player;
+    UnkObj_A *player;
     s32 i;
 
     list = (List *)(&D_09B22D70_lobby_task->unk2C);
@@ -167,7 +168,7 @@ void func_09A8E188_lobby_task(Obj *self) {
             func_09C2B998(D_09CFBC28);
             func_09A9F840_lobby_task(D_09B22D70_lobby_task, 0, 0);
             self->step++;
-            if (player != 0 && func_088DA1B0(player) != 0) {
+            if (player != 0 && func_088DA1B0((char *)player) != 0) {
                 func_09A7B178_lobby_task(D_09B22D70_lobby_task, 0xB);
             }
             break;

@@ -223,7 +223,7 @@ extern char *D_09CFBBF0;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern char *D_09B23948_lobby_task;
 extern u8 func_08864348(char *, s32, f32);
-extern Npc *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09C752D0(Vec *, s32, f32);
 extern void func_09C7B588(Npc *, s32, s32, s32, Vec *, s32, f32);
 extern s32 func_08866284(Npc *);
@@ -238,7 +238,7 @@ extern void func_09ABD108_lobby_task(Npc *, s32, s32, s32, s32);
 extern void func_09ABD158_lobby_task(Npc *, s32, s32, s32, s32);
 
 void func_09AC2CE0_lobby_task(Npc *p) {
-    Npc *pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    Npc *pl = (Npc *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
 
     if (*(s32 *)(D_09CFBBF0 + 8) == 2) {
         p->pos.x = 12338.8f;

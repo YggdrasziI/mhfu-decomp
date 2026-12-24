@@ -18,12 +18,12 @@ extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk09A4F0C4 *D_09A4F0C4;
 
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s16 func_088D72A4(UnkObj_A *, u16, s16, u8);
 extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 
 void func_09AF4558_game_task(char *arg0, char *p) {
-    char *r;
+    UnkObj_A *r;
 
     if (*(s16 *)(p + 0x56) == -1) {
         return;
@@ -32,7 +32,7 @@ void func_09AF4558_game_task(char *arg0, char *p) {
     if (r == 0) {
         return;
     }
-    switch ((u16)func_088D72A4((UnkObj_A *)r, *(u16 *)(p + 0x56), -*(s16 *)(p + 0x58), 0)) {
+    switch ((u16)func_088D72A4((UnkObj_A *)(char *)r, *(u16 *)(p + 0x56), -*(s16 *)(p + 0x58), 0)) {
     case 0:
     case 1:
     case 2:

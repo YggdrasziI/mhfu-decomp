@@ -31,7 +31,7 @@ extern void func_09AD8880(UnkObj_A *, s32, char *);
 extern void func_09AC8CF8(UnkObj_A *, s32 *);
 extern void func_09AC8DE0(UnkObj_A *, s32 *);
 extern void func_09D2D300_em01(UnkObj_A *);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_09AB9FC8(UnkObj_A *, u8, Vec *, s32);
 extern void func_08865C2C(UnkObj_A *, Vec *, u16, Vec *);
 extern u8 func_08864408(f32, char *, s32);
@@ -86,7 +86,7 @@ void func_09D22B78_em01(char *s) {
     Vec v60;
     Vec v50;
     char *w;
-    char *p;
+    UnkObj_A *p;
     Ent *e;
     u8 st;
     f32 f;
@@ -136,7 +136,7 @@ void func_09D22B78_em01(char *s) {
             F(0x248) = f - 1.0f;
         }
         func_09AB9FC8((UnkObj_A *)s, B(0x542), &v60, 0);
-        func_08865C2C((UnkObj_A *)s, &v70, *(u16 *)(p + 0x29A), &v60);
+        func_08865C2C((UnkObj_A *)s, &v70, p->unk29A, &v60);
         H(0x76A) = func_09AC8AF0((UnkObj_A *)s, (Vec *)(s + 0x260), &v70);
         H(0x76A) = H(0x76A) - W(0x1F4);
         func_09AD8880((UnkObj_A *)s, 0xD1, D_09D355A0_em01);

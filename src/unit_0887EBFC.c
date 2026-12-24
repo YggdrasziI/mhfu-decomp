@@ -26,7 +26,7 @@ extern Unk09A0B544 *D_09A0B544;
 extern void func_088585E8(Unk089CC438 *, char *, s32, s32, s32);
 extern s32 func_0887EB80(char *);
 extern s32 func_0886A35C(Unk08A62C7C *, s32);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_0884FB38(Unk089CC438 *, u32);
 extern u8 func_08854BEC(Unk089CC438 *, u32);
 extern u8 func_08854C5C(Unk089CC438 *, u32);
@@ -94,9 +94,9 @@ void func_0887EBFC(char *arg0) {
         if (sum != 0 && sum % 100 == 0) {
             func_088585E8(D_089CC438, (char *)&D_08A62C7C->unk684, 0x16, sum / 100, 0);
         }
-        r = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+        r = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
         if ((*(u16 *)((char *)r + 0x4F6) | (*(u16 *)((char *)r + 0x526) | (*(u16 *)((char *)r + 0x51A) |
-             (*(u16 *)((char *)r + 0x502) | r->unk50E)))) == 0) {
+             (*(u16 *)&r->unk502 | r->unk50E)))) == 0) {
             func_088585E8(D_089CC438, (char *)&D_08A62C7C->unk684, 4, 0, 0);
         }
         for (s1 = 0x1D6, s0 = 0; s1 < 0x1DF; s1++, s0++) {
@@ -122,7 +122,7 @@ void func_0887EBFC(char *arg0) {
         break;
     }
     if (D_08A62C7C->unk684.unk4 != 0) {
-        c = *(u8 *) (func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x113E);
+        c = *(u8 *) ((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x113E);
         if (c != 0) {
             switch (c) {
             case 1:
@@ -147,7 +147,7 @@ void func_0887EBFC(char *arg0) {
         }
         k = 0;
         for (i = 0; i < 4; i++) {
-            r = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, i);
+            r = func_088DCEBC(D_09A4F0C4, i);
             if (r == 0) {
                 continue;
             }

@@ -35,7 +35,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A4F0C4 *D_09A4F0C4;
 
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern s32 func_088900C4(Unk08A631A0 *, s32);
 extern u16 func_0887265C(s32, char *);
@@ -45,7 +45,7 @@ void func_08872444(Unk08A62C7C *arg0) {
     Rec *rec;
     s32 val;
     s8 *chances;
-    char *obj;
+    UnkObj_A *obj;
     s32 mask;
     u8 f;
     s32 id;
@@ -81,9 +81,9 @@ void func_08872444(Unk08A62C7C *arg0) {
             chances = D_089A7F64;
         } else {
             obj = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-            if (func_088D6A1C((UnkObj_A *)obj, 0xCE)) {
+            if (func_088D6A1C((UnkObj_A *)(char *)obj, 0xCE)) {
                 chances = D_089A7F7C;
-            } else if (func_088D6A1C((UnkObj_A *)obj, 0xCD)) {
+            } else if (func_088D6A1C((UnkObj_A *)(char *)obj, 0xCD)) {
                 chances = D_089A7F78;
             } else {
                 chances = D_089A7F74;

@@ -66,7 +66,7 @@ extern s32 D_08A62C74;
 
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_088DA974(Unk088CE05C *, char *, s32);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_09AEE320_lobby_task(Menu *, u8, u8);
 extern s32 func_09AEE610_lobby_task(Menu *, Unk089CC438_6AC3E *, s32, s32, s32);
 
@@ -103,7 +103,7 @@ void func_09AE2878_lobby_task(Menu *arg0) {
     u16 rep = D_08A62C74;
     s32 *p;
     u8 changed;
-    char *pl;
+    UnkObj_A *pl;
     s32 i;
     Unk089CC438_6AC3E c;
 
@@ -154,7 +154,7 @@ void func_09AE2878_lobby_task(Menu *arg0) {
                     changed = 1;
                 }
                 put_color(i, &c);
-                func_088DA974((Unk088CE05C *)pl, (char *)&c, (u8)i);
+                func_088DA974((Unk088CE05C *)(char *)pl, (char *)&c, (u8)i);
             }
         }
     } else {
@@ -163,7 +163,7 @@ void func_09AE2878_lobby_task(Menu *arg0) {
             changed = 1;
         }
         put_color_at(arg0->unk69, &col);
-        func_088DA974((Unk088CE05C *)pl, (char *)&col, arg0->unk69);
+        func_088DA974((Unk088CE05C *)(char *)pl, (char *)&col, arg0->unk69);
     }
     if (changed == 1) {
         func_08883988(D_08A62D8C, 0, 0x17, 0, 0, 0, 0, 0, 0);

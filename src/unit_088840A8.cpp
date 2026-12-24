@@ -1,3 +1,4 @@
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_stage.h"
@@ -35,7 +36,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A4F060 *D_09A4F060;
 
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern f32 func_09C35790(Vec4 *, Vec4 *, Vec4 *, f32 *);
 extern s32 func_088846F4(Unk08A62D8C *, f32 *, Vec4 *, s32, s32, f32);
 
@@ -76,7 +77,7 @@ static inline f32 vec_dist(Vec4 *a, f32 *b) {
 }
 
 s32 func_088840A8(Unk08A62D8C *arg0, u32 arg1, s32 arg2, f32 *arg3, s32 *arg4, f32 *arg5) {
-    char *p;
+    UnkObj_A *p;
     Entry *e;
     s32 result;
     f32 best;
@@ -123,8 +124,8 @@ s32 func_088840A8(Unk08A62D8C *arg0, u32 arg1, s32 arg2, f32 *arg3, s32 *arg4, f
                     dx = arg3[0] - e->a.x;
                     dz = arg3[2] - e->a.z;
                 } else {
-                    dx = *(f32 *)(p + 0x200) - e->a.x;
-                    dz = *(f32 *)(p + 0x208) - e->a.z;
+                    dx = p->unk200 - e->a.x;
+                    dz = p->unk208 - e->a.z;
                 }
                 d = sqrt_vfpu(dx * dx + dz * dz);
                 if (best < 0.0f || best > d) {
@@ -170,7 +171,7 @@ s32 func_088840A8(Unk08A62D8C *arg0, u32 arg1, s32 arg2, f32 *arg3, s32 *arg4, f
                 if (type2 == 2) {
                     arg0->unk562460 = dist2;
                     if (dist2 >= 3000.0f) {
-                        d = func_09C35790(&out60, &v80, &v90, (f32 *)(p + 0x200));
+                        d = func_09C35790(&out60, &v80, &v90, (f32 *)&p->unk200);
                         if (d >= 1800.0f && d <= 3000.0f) {
                             *(s32 *)&arg0->unk56246C = 0x41F00000;
                             *arg5 = 0.6f;
@@ -185,19 +186,19 @@ s32 func_088840A8(Unk08A62D8C *arg0, u32 arg1, s32 arg2, f32 *arg3, s32 *arg4, f
                     }
                 }
                 if (type1 == 3) {
-                    y = *(f32 *)(p + 0x204);
+                    y = p->unk204;
                     if (y >= 1800.0f && y < 2400.0f) {
                         vec.y = y;
                     } else if (y >= 2400.0f) {
                         *arg5 = 0.5f;
                     }
-                    if (vec_dist(&vec, (f32 *)(p + 0x200)) < 1800.0f) {
+                    if (vec_dist(&vec, (f32 *)&p->unk200) < 1800.0f) {
                         *arg5 = 0.3f;
                     } else {
                         *arg4 = -1;
                     }
                 } else if (type1 == 4) {
-                    d = vec_dist(&vec, (f32 *)(p + 0x200));
+                    d = vec_dist(&vec, (f32 *)&p->unk200);
                     d2 = vec_dist(&vec, arg3);
                     if (d < 500.0f && d2 >= 500.0f) {
                         *arg5 = 0.3f;
@@ -205,7 +206,7 @@ s32 func_088840A8(Unk08A62D8C *arg0, u32 arg1, s32 arg2, f32 *arg3, s32 *arg4, f
                         *arg4 = -1;
                     }
                 } else if (type1 == 5) {
-                    d = vec_dist(&vec, (f32 *)(p + 0x200));
+                    d = vec_dist(&vec, (f32 *)&p->unk200);
                     d2 = vec_dist(&vec, arg3);
                     if (d < 500.0f && d2 >= 500.0f) {
                         *arg5 = 0.5f;

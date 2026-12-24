@@ -12,15 +12,15 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 void func_09AF4090_game_task(UnkObj_A *arg0) {
-    char *p = func_088DCEBC(D_09A4F0C4, arg0->unk542);
+    UnkObj_A *p = func_088DCEBC(D_09A4F0C4, arg0->unk542);
 
     if (arg0->unk414 > 15) {
         if (p == 0) {
             arg0->unk414 = 15;
-        } else if (arg0->unk29A != *(u16 *)(p + 0x29A)) {
+        } else if (arg0->unk29A != p->unk29A) {
             arg0->unk414 = 15;
         }
     }

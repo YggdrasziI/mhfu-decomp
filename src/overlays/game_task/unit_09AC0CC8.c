@@ -24,7 +24,7 @@ static inline s32 flag_bit0(char *o) {
 
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09D19760 *D_09D19760;
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_08865C88(UnkObj_A *, s32);
 extern s32 func_09C33678(Unk09D19760 *, UnkObj_A *);
 extern u8 *func_09AB7628_game_task(char *self, u8 *p, s32 a2, s32 a3);
@@ -49,7 +49,7 @@ u8 *func_09AC0CC8_game_task(char *self, u8 *p) {
         found = 0;
         bp = buf;
         for (; i < 4; i++) {
-            o = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, i);
+            o = func_088DCEBC(D_09A4F0C4, i);
             if (o != 0 && o->unk1E8 != 0xC
                 && (u8)((o->unk4 & 1) != 0) != 0
                 && *(u16 *)(self + 0x29A) == o->unk29A) {

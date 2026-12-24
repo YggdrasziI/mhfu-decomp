@@ -10,6 +10,7 @@
  *
  * C++: virtual call.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_game.h"
 
@@ -52,19 +53,19 @@ extern Unk089CC438 *D_089CC438;
 extern u8 func_08865CB8(Obj *, s32, s32);
 extern void func_09A677F8(Obj *, s32, s32, s32);
 
-Obj *func_088DCEBC(Unk09A4F0C4 *arg0, s32 arg1);
+UnkObj_A *func_088DCEBC(Unk09A4F0C4 *arg0, s32 arg1);
 
 void func_088DCDEC(Unk09A4F0C4 *arg0) {
     Obj *obj;
     s32 i;
 
     for (i = 0; i < 6; i++) {
-        obj = func_088DCEBC(arg0, i);
+        obj = (Obj *)func_088DCEBC(arg0, i);
         if (obj != 0) {
             *((u8 *) obj + 0x276) = 0;
         }
     }
-    obj = func_088DCEBC(arg0, D_089CC438->unk28);
+    obj = (Obj *)func_088DCEBC(arg0, D_089CC438->unk28);
     if ((u8) func_08865CB8(obj, 5, 0) == 1) {
         obj->vfunc_6C(5, 0, 0);
     } else {
@@ -73,11 +74,11 @@ void func_088DCDEC(Unk09A4F0C4 *arg0) {
     *(s32 *)((char *) obj + 0x614) &= ~1;
 }
 
-Obj *func_088DCEBC(Unk09A4F0C4 *arg0, s32 arg1) {
+UnkObj_A *func_088DCEBC(Unk09A4F0C4 *arg0, s32 arg1) {
     if (arg1 < 0 || arg1 >= 6) {
         return 0;
     }
-    return (Obj *)arg0->unkC[arg1];
+    return arg0->unkC[arg1];
 }
 
 }

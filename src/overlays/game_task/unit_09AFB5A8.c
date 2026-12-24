@@ -14,14 +14,14 @@ typedef unsigned char u8;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern s32 func_09AFA0B8_game_task(UnkObj_A *);
 extern void func_09AFAAB0_game_task(UnkObj_A *, u8, u16, u16);
 
 void func_09AFB5A8_game_task(UnkObj_A *self, s32 mode) {
     char *sub = (char *)self + 0x7A0;
-    char *pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    UnkObj_A *pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
 
     switch (self->unk1D5) {
     case 0:
@@ -51,7 +51,7 @@ void func_09AFB5A8_game_task(UnkObj_A *self, s32 mode) {
     case 2:
         *(u8 *)(sub + 0x26) = 0;
         func_09AFA0B8_game_task(self);
-        if (*(u8 *)(pl + 0x552) == 0) {
+        if (pl->unk552 == 0) {
             func_09AFAAB0_game_task(self, 0, 2, 0);
         }
         break;

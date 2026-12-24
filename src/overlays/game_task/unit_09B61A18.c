@@ -14,11 +14,11 @@ typedef unsigned char u8;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 void func_09B61A18_game_task(UnkObj_A *p, s32 a) {
-    char *e = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-    e[0x552] = 10;
+    UnkObj_A *e = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    ((char *)e)[0x552] = 10;
     *(s16 *)((char *)p + 0x46E) = 0;
     *(s16 *)((char *)p + 0x470) = a;
     p->unk472 = 0;

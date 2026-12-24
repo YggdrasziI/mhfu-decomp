@@ -44,7 +44,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern char *D_09B23A98_lobby_task;
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_0884D790(char *, s16, s32);
 extern void func_08882C24(Unk08A62D8C *, s32, s32, s32);
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
@@ -88,11 +88,11 @@ static inline u8 busy(void) {
 extern "C" void func_09A755A8_lobby_task(char *arg0) {
     f32 fov1;
     f32 fov2;
-    char *pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    UnkObj_A *pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     Unk089CC438_6A238 *quest = &D_089CC438->unk4A0.unk69D98;
 
     if (func_088855C4(D_08A62D8C, 6, 0xC0, 0xB) != 0) {
-        func_08884748(D_08A62D8C, 6, 0, 0xC0, 0xB, (Vec *)(pl + 0x200), 2, 0, 0);
+        func_08884748(D_08A62D8C, 6, 0, 0xC0, 0xB, (Vec *)&pl->unk200, 2, 0, 0);
     }
     switch (STATE(arg0)) {
     case 0:
@@ -130,8 +130,8 @@ extern "C" void func_09A755A8_lobby_task(char *arg0) {
         }
         func_09ABD3B8_lobby_task((UnkObj_A *)r, 0, 0x80);
         *(s32 *)(D_09CFBBF0 + 0x8) = 0;
-        func_09AB5018_lobby_task(pl);
-        *(s32 *)(pl + 0x2F4) = 0;
+        func_09AB5018_lobby_task((char *)pl);
+        *(s32 *)((char *)pl + 0x2F4) = 0;
         func_09C2C0F8(D_09D19760);
         STATE(arg0)++;
         break;
@@ -194,7 +194,7 @@ extern "C" void func_09A755A8_lobby_task(char *arg0) {
             func_09C29E40(D_09CFBBF0);
             func_08823DB0(D_089CBBEC);
             STATE(arg0) = 0xC8;
-            func_08883B54(D_08A62D8C, 6, 0x65, 0, 0xC0, 0xB, (Vec *)(pl + 0x200), 2, 0, 0, 0);
+            func_08883B54(D_08A62D8C, 6, 0x65, 0, 0xC0, 0xB, (Vec *)&pl->unk200, 2, 0, 0, 0);
         }
         break;
     case 0xC8:
@@ -215,8 +215,8 @@ extern "C" void func_09A755A8_lobby_task(char *arg0) {
             s32 n;
 
             func_08813388(D_089CBBE4, 1);
-            func_09AAF0B0_lobby_task((UnkObj_A *)pl, 0, 0, 0);
-            *(s32 *)(pl + 0x410) |= 1;
+            func_09AAF0B0_lobby_task((UnkObj_A *)(char *)pl, 0, 0, 0);
+            pl->unk410 |= 1;
             func_09ADC3C8_lobby_task(D_09B23A98_lobby_task);
             func_0884FAC4((char *)D_089CC438, 0x41);
             list = D_09A4F060->unk0;
@@ -224,8 +224,8 @@ extern "C" void func_09A755A8_lobby_task(char *arg0) {
             for (i = 0; i < list->vfunc_40() && i < n + 1; i++) {
                 func_09C94810(list->vfunc_44() + i * 0x20, list->vfunc_3C(i));
             }
-            func_09C9A010(pl);
-            func_09C57BA0(pl, 1);
+            func_09C9A010((char *)pl);
+            func_09C57BA0((char *)pl, 1);
             if (quest->unk6 & 8) {
                 Vec pos = { 10710.0f, 310.0f, 10576.0f, 0.0f };
 

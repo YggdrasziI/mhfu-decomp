@@ -67,7 +67,7 @@ extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, u16, u8);
 extern s32 func_0881C45C(Unk089CBBEC *, u8 *, u16, u8);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_088DA974(Unk088CE05C *, char *, s32);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09AE24A8_lobby_task(Menu *);
 extern void func_09AE2878_lobby_task(Menu *);
 extern u8 func_09AEE320_lobby_task(Menu *, u8, u8);
@@ -88,7 +88,7 @@ static inline void put_color(u8 i, Unk089CC438_6AC3E *c) {
 }
 
 u16 func_09AE1D58_lobby_task(Menu *arg0, u16 arg1) {
-    char *pl;
+    UnkObj_A *pl;
     u8 ok;
     s32 i;
     u8 n;
@@ -188,7 +188,7 @@ u16 func_09AE1D58_lobby_task(Menu *arg0, u16 arg1) {
                 for (j = 0; j < 5; j++) {
                     put_color(j, &arg0->unk6B[j]);
                 }
-                func_088DA974((Unk088CE05C *)pl, (char *)arg0->unk6B, 0xFF);
+                func_088DA974((Unk088CE05C *)(char *)pl, (char *)arg0->unk6B, 0xFF);
                 func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
                 break;
             }

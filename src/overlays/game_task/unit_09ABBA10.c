@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09ABBA10_game_task.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 
 /* func_09ABBA10_game_task (game_task.ovl, ULES01213)
@@ -15,19 +16,19 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 *func_09AB7628_game_task(char *self, u8 *p, s32 a2, s32 a3);
 extern u8 *func_09AB7758_game_task(char *self, u8 *p);
 extern u8 *func_09AB8938_game_task(char *self, u8 *p, s32 a2);
 
-static inline u8 is_set(char *e) {
-    return (*(s32 *)(e + 4) & 1) != 0;
+static inline u8 is_set(UnkObj_A *e) {
+    return (e->unk4 & 1) != 0;
 }
 
 u8 *func_09ABBA10_game_task(char *self, u8 *p) {
     s32 i;
     u8 flag;
-    char *e;
+    UnkObj_A *e;
 
     switch (*p++) {
     case 0:
@@ -35,7 +36,7 @@ u8 *func_09ABBA10_game_task(char *self, u8 *p) {
         i = 0;
         do {
             e = func_088DCEBC(D_09A4F0C4, i);
-            if (e != 0 && *(u16 *)(self + 0x29A) == *(u16 *)(e + 0x29A) &&
+            if (e != 0 && *(u16 *)(self + 0x29A) == e->unk29A &&
                 is_set(e)) {
                 flag = 0;
                 break;

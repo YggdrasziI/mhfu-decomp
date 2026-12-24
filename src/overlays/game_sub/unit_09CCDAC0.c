@@ -1,6 +1,7 @@
 /* unit_09CCDAC0: overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09CCDAC0_game_sub.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_camera.h"
 #include "unk_game.h"
@@ -34,7 +35,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09A4F0C4 *D_09A4F0C4;
 
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -68,8 +69,8 @@ void func_09CCDAC0_game_sub(Obj *o) {
     o->count++;
     f = *o->flags;
     if (f & 1) {
-        char *p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-        vec_set(&o->pos, *(f32 *)(p + 0x200), 0.0f, *(f32 *)(p + 0x208), 0.0f);
+        UnkObj_A *p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+        vec_set(&o->pos, p->unk200, 0.0f, p->unk208, 0.0f);
     } else if (f & 2) {
         char *m = (char *)D_089CBBE4->unkC80;
         Vec v;

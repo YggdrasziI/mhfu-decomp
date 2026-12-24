@@ -45,7 +45,7 @@ extern void func_08882F58(Unk08A62D8C *, s32);
 extern s32 func_08882F64(Unk08A62D8C *, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09C1C088(char *, s32);
 extern void func_09C1C0F0(char *, s32);
@@ -81,7 +81,7 @@ extern "C" void func_09A71E90_lobby_task(char *arg0) {
     case 0:
         func_09C1C0F0(D_09CFB898, 2);
         func_09C1C088(D_09CFB898, 0x97);
-        func_09AB20D8_lobby_task(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28), 2);
+        func_09AB20D8_lobby_task((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28), 2);
         func_08813DAC(D_089CBBE4);
         if (D_089CC438->unk4A0.unk69254.unk8[4].unk0 == 3) {
             func_08813560(D_089CBBE4, 0x53, 0, 0);

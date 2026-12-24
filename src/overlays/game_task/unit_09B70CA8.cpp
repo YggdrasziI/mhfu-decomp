@@ -126,7 +126,7 @@ extern char D_09BFE6D8_game_task[];
 extern s32 D_09BFE370_game_task[];
 extern s32 D_09BFED48_game_task[];
 
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern Mtx *func_08865F68(UnkObj_A *, s16);
 extern void func_09C752D0(Vec *, s32, f32);
 extern void func_09C75958(Vec *, u8, f32);

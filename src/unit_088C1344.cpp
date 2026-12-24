@@ -29,7 +29,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 
 extern s16 func_08852954(Unk089CC438 *, u8, u8);
-extern V24 *func_088DCEBC(Unk09A4F0C4 *, s16);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s16);
 
 static inline s16 lookup(s16 i) {
     return func_08852954(D_089CC438, *(u8 *) ((char *)D_089CC438 + i * 0x8C + 0x40), *(u8 *) ((char *)D_089CC438 + i * 0x8C + 0x41));
@@ -39,7 +39,7 @@ void func_088C1344(Unk09A44C60 *arg0, s32 k) {
     V24 *o; s32 kk; s16 v;
     kk = k;
     v = lookup(kk);
-    o = func_088DCEBC(D_09A4F0C4, kk);
+    o = (V24 *)func_088DCEBC(D_09A4F0C4, kk);
     kk = v;
     o->vfunc_24(kk, o->vfunc_20(kk), -1);
 }

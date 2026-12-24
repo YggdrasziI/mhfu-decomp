@@ -25,7 +25,7 @@ typedef struct {
 
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk089CC438 *D_089CC438;
-extern Obj *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 s16 func_0886C768(Unk08A62C7C *arg0, u16 arg1, s32 arg2) {
     Obj *p;
@@ -36,7 +36,7 @@ s16 func_0886C768(Unk08A62C7C *arg0, u16 arg1, s32 arg2) {
     switch (arg2) {
     case 0:
         for (j = 0; j < 4; j++) {
-            p = func_088DCEBC(D_09A4F0C4, j);
+            p = (Obj *)func_088DCEBC(D_09A4F0C4, j);
             if (p != 0) {
                 for (i = 0; i < 4; i++) {
                     if (p->ent[i].id == arg1) {
@@ -47,7 +47,7 @@ s16 func_0886C768(Unk08A62C7C *arg0, u16 arg1, s32 arg2) {
         }
         break;
     case 1:
-        p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+        p = (Obj *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
         for (i = 0; i < 4; i++) {
             if (p->ent[i].id == arg1) {
                 return p->ent[i].val;
@@ -55,7 +55,7 @@ s16 func_0886C768(Unk08A62C7C *arg0, u16 arg1, s32 arg2) {
         }
         break;
     default:
-        p = func_088DCEBC(D_09A4F0C4, arg2 - 2);
+        p = (Obj *)func_088DCEBC(D_09A4F0C4, arg2 - 2);
         for (i = 0; i < 4; i++) {
             if (p->ent[i].id == arg1) {
                 return p->ent[i].val;

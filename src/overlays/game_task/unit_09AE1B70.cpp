@@ -28,7 +28,7 @@ typedef struct IVec {
 extern "C" {
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
 extern void func_09AE0AD0_game_task(UnkObj_A *);
@@ -137,7 +137,7 @@ extern "C" void func_09AE1B70_game_task(UnkObj_A *s, s32 mode) {
     s32 diff;
     s32 a;
     s32 step;
-    char *p;
+    UnkObj_A *p;
 
     switch (s->unk1D5) {
     case 0:
@@ -177,7 +177,7 @@ extern "C" void func_09AE1B70_game_task(UnkObj_A *s, s32 mode) {
         vec_xform(&in, &m, &out);
         s->unk5D0 += out.x;
         s->unk5D8 += out.z;
-        *(s32 *)((char *)s + 0x464) = func_09AC8AF0_game_task(s, (Vec *)&s->unk200, (Vec *)&s->unk5D0);
+        *(s32 *)&s->unk464 = func_09AC8AF0_game_task(s, (Vec *)&s->unk200, (Vec *)&s->unk5D0);
         break;
     case 1:
         dist3((Vec *)&s->unk5D0, (Vec *)&s->unk200, &d);
@@ -187,8 +187,8 @@ extern "C" void func_09AE1B70_game_task(UnkObj_A *s, s32 mode) {
             func_09AC5228_game_task(s, 0x10, 0xA, 0);
             break;
         }
-        v = *(u16 *)((char *)s + 0x464);
-        *(s32 *)((char *)s + 0x464) = v;
+        v = *(u16 *)&s->unk464;
+        *(s32 *)&s->unk464 = v;
         diff = (u16)(v - s->unk1F4);
         step = 0x200;
         if (diff >= 0x8000) {
@@ -212,7 +212,7 @@ extern "C" void func_09AE1B70_game_task(UnkObj_A *s, s32 mode) {
             break;
         }
         p = func_088DCEBC(D_09A4F0C4, s->unk542);
-        if (p == 0 || s->unk29A != *(u16 *)(p + 0x29A)) {
+        if (p == 0 || s->unk29A != p->unk29A) {
             s->unk414 = 0xF;
         }
         break;

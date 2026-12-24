@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CBDA88_game_sub.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_stage.h"
 #include "unk_camera.h"
@@ -40,7 +41,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk089CBBE4 *D_089CBBE4;
 
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_09C366C0_game_sub(f32 *a, f32 *b, f32 r, f32 hi, f32 lo);
 extern f32 func_08897BF4(f32);
 
@@ -134,11 +135,11 @@ void func_09CBDA88_game_sub(char *o) {
     u16 ang;
     f32 lim;
     u16 u;
-    char *e;
+    UnkObj_A *e;
 
     *(u16 *)(o + 0x38) = (*(u16 *)(o + 0x38) + 1) % 1024;
     e = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-    if (func_09C366C0_game_sub((f32 *)(e + 0x200), (f32 *)(*(char **)(o + 0x34) + 0x10), 4000.0f, -1.0f, -1.0f)) {
+    if (func_09C366C0_game_sub((f32 *)&e->unk200, (f32 *)(*(char **)(o + 0x34) + 0x10), 4000.0f, -1.0f, -1.0f)) {
         *(f32 *)(o + 0x50) -= 0.015f;
         if (*(f32 *)(o + 0x50) < 0.125f) {
             *(f32 *)(o + 0x50) = 0.125f;

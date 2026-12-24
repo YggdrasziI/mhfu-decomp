@@ -1,6 +1,7 @@
 /* unit_09A72BD8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A72BD8_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_ui.h"
@@ -25,7 +26,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern char *D_09CFB898;
 
 extern void func_08882E24(Unk08A62D8C *, s32, s32, s32);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_09C1BF98(char *);
 extern void func_09C1C030(char *);
 extern u8 func_09C1C040(char *);
@@ -38,11 +39,11 @@ extern void func_09AB20D8_lobby_task(char *, s32);
 #define STATE(p) (*(s32 *)((p) + 0x1C))
 
 extern "C" void func_09A72BD8_lobby_task(char *arg0) {
-    char *o = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    UnkObj_A *o = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
 
     switch (STATE(arg0)) {
     case 0:
-        func_09AB20D8_lobby_task(o, 5);
+        func_09AB20D8_lobby_task((char *)o, 5);
         *(s32 *)(arg0 + 0x28) = 0x104;
         STATE(arg0) += 1;
         break;
@@ -62,7 +63,7 @@ extern "C" void func_09A72BD8_lobby_task(char *arg0) {
         }
         if (func_09C1C040(D_09CFB898) == 1) {
             func_09C1C030(D_09CFB898);
-            func_09AB20D8_lobby_task(o, 6);
+            func_09AB20D8_lobby_task((char *)o, 6);
         }
         break;
     case 3:

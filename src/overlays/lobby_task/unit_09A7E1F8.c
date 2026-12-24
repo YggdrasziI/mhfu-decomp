@@ -33,7 +33,7 @@ extern char *D_08A62C5C;
 extern u16 D_089B6524[][6];
 extern u16 D_089B650C[][6];
 
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_088516A4(Unk089CC438 *, u8, u8, u16, u8);
 extern u16 func_088D6388(u8, u8, u16, u8, u8);
 extern void func_088DB5C0(Unk09A4F0C4 *, s32, u8);
@@ -63,7 +63,7 @@ void func_09A7E1F8_lobby_task(Queue *arg0) {
     u16 id2;
     u8 mode;
 
-    obj = func_088DCEBC(D_09A4F0C4, 0);
+    obj = (char *)func_088DCEBC(D_09A4F0C4, 0);
     info = (Info *)arg0->pad8;
     info = (Info *)((char *)info + 0x2C);
     slot = arg0->info.slot;

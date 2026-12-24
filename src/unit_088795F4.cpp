@@ -27,7 +27,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern s32 D_09CFBBC8;
 
 extern s32 func_0886A30C(Unk08A62C7C *, s32);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 memcmp(void *, void *, s32);
 extern s32 func_08873488(Unk08A62C7C *);
 extern char *func_08857C38(Unk089CC438 *);
@@ -67,7 +67,7 @@ typedef struct {
 } Pl;
 
 extern "C" void func_088795F4(char *arg0) {
-    char *p;
+    UnkObj_A *p;
     char *rec;
     char *ent;
     u32 add;
@@ -101,7 +101,7 @@ extern "C" void func_088795F4(char *arg0) {
     }
     *(s32 *)(D_08A62CB4 + 0x18) = *(s32 *)(D_08A62CB4 + 0x14);
     p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-    *(s32 *)(D_08A62CB4 + 0x14) -= *(u8 *)(p + 0x113E) * 10;
+    *(s32 *)(D_08A62CB4 + 0x14) -= *(u8 *)((char *)p + 0x113E) * 10;
     pp = (s32 *)(D_08A62CB4 + 0x14);
     if (*pp < 0) {
         *pp = 0;
@@ -190,9 +190,9 @@ extern "C" void func_088795F4(char *arg0) {
         if (c < 20) {
             c = 20;
         }
-        if (func_088D6A1C((UnkObj_A *)p, 0xBE)) {
+        if (func_088D6A1C((UnkObj_A *)(char *)p, 0xBE)) {
             a = a * 15 / 10;
-        } else if (func_088D6A1C((UnkObj_A *)p, 0xBF)) {
+        } else if (func_088D6A1C((UnkObj_A *)(char *)p, 0xBF)) {
             a = a * 15 / 10;
             c = c * 15 / 10;
         }

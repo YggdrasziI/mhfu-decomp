@@ -81,7 +81,7 @@ extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_08890DE8(char *, s8, u8);
 extern s32 func_08890E48(char *, char *);
 extern void func_088915B0(char *, s16, s16, s8, char *, ...);
-extern Player *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern void func_09AE93F0_lobby_task(char *, Player *, s32, s32, u32);
 extern void func_09AE9BD8_lobby_task(char *, u16 *, s32, s32, s32, s32);
@@ -125,7 +125,7 @@ void func_09AEA9F8_lobby_task(char *self, s32 mode, u16 *slots, s32 page, s32 se
     } else {
         D_09B0B23A_lobby_task = 5;
     }
-    p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    p = (Player *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     b1E8 = p->b1E8;
     h534 = p->h534;
     if (slots[0] != 0xFFFF) {

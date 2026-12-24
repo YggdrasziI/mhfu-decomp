@@ -16,10 +16,10 @@ typedef unsigned int u32;
 
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern UnkRec1D0_A D_09BB89B0_game_task[];
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 void func_09AD29F8_game_task(UnkObj_A *self, s32 add, s32 max, u8 arg3) {
-    char *e;
+    UnkObj_A *e;
     s32 *p;
     s32 v;
     u32 j;
@@ -29,10 +29,10 @@ void func_09AD29F8_game_task(UnkObj_A *self, s32 add, s32 max, u8 arg3) {
     if (e == 0) {
         return;
     }
-    if ((s32)((*(s32 *)(e + 4) & 1) != 0) == 0) {
+    if ((s32)((e->unk4 & 1) != 0) == 0) {
         return;
     }
-    if (*(u8 *)(e + 0x298) == 3) {
+    if (e->unk298 == 3) {
         return;
     }
     j = idx;
@@ -44,10 +44,10 @@ void func_09AD29F8_game_task(UnkObj_A *self, s32 add, s32 max, u8 arg3) {
     if (*p < 9000) {
         return;
     }
-    if (self->unk29A != *(u16 *)(e + 0x29A)) {
+    if (self->unk29A != e->unk29A) {
         return;
     }
     *(u8 *)((char *)self + 0x503) |= (u8)(1 << idx);
-    ((s16 *)((char *)self + 0x514))[j] =
+    ((s16 *)&self->unk514)[j] =
         D_09BB89B0_game_task[self->unk1E8].unk146;
 }

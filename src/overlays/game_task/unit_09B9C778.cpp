@@ -1,6 +1,7 @@
 /* unit_09B9C778: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B9C778_game_task.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 
 typedef int s32;
@@ -19,7 +20,7 @@ extern "C" {
 
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern s32 D_09C0B280_game_task[];
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09B9C948_game_task(char *);
 extern F2 D_09C0B360_game_task;
 extern f32 D_09C0B368_game_task;
@@ -37,7 +38,7 @@ static inline void set_pmf(char *o) {
 }
 
 void func_09B9C778_game_task(char *o) {
-    char *e = func_088DCEBC(D_09A4F0C4, *(u8 *)(o + 0x15));
+    UnkObj_A *e = func_088DCEBC(D_09A4F0C4, *(u8 *)(o + 0x15));
 
     switch (*(u8 *)(o + 0xD)) {
     case 1:
@@ -54,10 +55,10 @@ void func_09B9C778_game_task(char *o) {
     case 4:
         break;
     }
-    if (*(u8 *)(e + 0x33C) != 0 || *(u8 *)(e + 0x558) != 0) {
+    if (e->unk33C != 0 || e->unk558 != 0) {
         *(u8 *)(o + 0x1D) += 1;
     }
-    if (*(u16 *)(e + 0x324) != *(s16 *)(o + 0xC2)) {
+    if (e->unk324 != *(s16 *)(o + 0xC2)) {
         *(u8 *)(o + 0x14) = 0;
         set_pmf(o);
     }

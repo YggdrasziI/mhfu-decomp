@@ -60,7 +60,7 @@ extern void func_0884558C(Unk089CBBEC *, s16, s16, s16, s16, s16, s16, s16, s16,
 extern s32 func_088446CC(Unk089CBBEC *, u16);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_08844744(Unk089CBBEC *, UnkObj_A *, f32, f32, f32);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_08844FC8(Unk089CBBEC *, s32, s32, f32, f32, f32);
 
 }
@@ -142,8 +142,8 @@ extern "C" void func_08842F70(Unk089CBBEC *arg0, u16 arg1, u16 arg2, f32 scale, 
             func_0882C11C(arg0, bx, by, (s32)(152.0f * scale), (s32)(152.0f * scale), 0xFF, 0xFF, 0xFF, 0xC8, D_0893B608[arg0->unk578]);
         }
     } else {
-        x = 150.0f * (*(f32 *)((char *)p + 0x260) * arg0->unk564);
-        y = 150.0f * (*(f32 *)((char *)p + 0x268) * arg0->unk568);
+        x = 150.0f * (*(f32 *)&p->unk260 * arg0->unk564);
+        y = 150.0f * (*(f32 *)&p->unk268 * arg0->unk568);
         x = x + (f32)(u16)off;
         y = y + (f32)(u16)off;
         x0 = x - 20.0f;
@@ -185,29 +185,29 @@ extern "C" void func_08842F70(Unk089CBBEC *arg0, u16 arg1, u16 arg2, f32 scale, 
         if ((u8)func_08844578(arg0, ent) == 0) {
             continue;
         }
-        y = *(f32 *)((char *)ent + 0x268) * sy;
+        y = *(f32 *)&ent->unk268 * sy;
         if (!(y < 0.0f)) {
-            x = *(f32 *)((char *)ent + 0x260) * sx;
+            x = *(f32 *)&ent->unk260 * sx;
             func_08844744(arg0, ent, (f32)arg1 + x, (f32)arg2 + y, scale);
         }
     }
     for (i = 0; i < 4; i++) {
-        ent = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, i);
+        ent = func_088DCEBC(D_09A4F0C4, i);
         if (ent == 0) {
             continue;
         }
         if ((bool)(ent->unk4 & 1) != 0 && i != D_089CC438->unk28) {
             side = arg0->unk578;
             if (side == (u8)func_088446CC(arg0, ent->unk29A)) {
-                x = *(f32 *)((char *)ent + 0x260) * sx;
-                y = *(f32 *)((char *)ent + 0x268) * sy;
-                func_08844FC8(arg0, *(u16 *)((char *)ent + 0x1F4), ent->unk1E6, (f32)arg1 + x, (f32)arg2 + y, scale);
+                x = *(f32 *)&ent->unk260 * sx;
+                y = *(f32 *)&ent->unk268 * sy;
+                func_08844FC8(arg0, *(u16 *)&ent->unk1F4, ent->unk1E6, (f32)arg1 + x, (f32)arg2 + y, scale);
             }
         }
     }
     p = arg0->unk530;
-    x = *(f32 *)((char *)p + 0x260) * sx;
-    y = *(f32 *)((char *)p + 0x268) * sy;
-    func_08844FC8(arg0, *(u16 *)((char *)p + 0x1F4), p->unk1E6, (f32)arg1 + x, (f32)arg2 + y, scale);
+    x = *(f32 *)&p->unk260 * sx;
+    y = *(f32 *)&p->unk268 * sy;
+    func_08844FC8(arg0, *(u16 *)&p->unk1F4, p->unk1E6, (f32)arg1 + x, (f32)arg2 + y, scale);
     func_08832B98(arg0, 0);
 }

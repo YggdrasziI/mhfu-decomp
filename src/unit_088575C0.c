@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_game.h"
 
@@ -14,7 +15,7 @@ typedef struct Vec {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 static inline void vec_sub3(Vec *b, Vec *a, Vec *dst) {
     asm {
@@ -58,12 +59,12 @@ float func_088575C0(Unk089CC438 *arg0, Vec *arg1, Vec *arg2) {
     Vec dir;
     Vec na;
     Vec diff;
-    char *obj;
+    UnkObj_A *obj;
 
     a = *arg1;
     b = *arg2;
     obj = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-    vec_sub3(&b, (Vec *)(obj + 0x200), &diff);
+    vec_sub3(&b, (Vec *)&obj->unk200, &diff);
     vec_normalize(&dir, &diff);
     vec_normalize(&na, &a);
     return vec_dot(&dir, &na);

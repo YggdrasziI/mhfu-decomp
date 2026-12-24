@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A631A8_game_task.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_stage.h"
 #include "unk_game.h"
@@ -15,13 +16,13 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A4F060 *D_09A4F060;
 
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern s32 func_088C72B0(Unk09A4F060 *, char *);
 
 s32 func_09A631A8_game_task(char *p)
 {
-    char *e;
+    UnkObj_A *e;
     s32 r;
 
     if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 1) {
@@ -31,19 +32,19 @@ s32 func_09A631A8_game_task(char *p)
     if (e == 0) {
         return 0;
     }
-    if (*(s16 *)(e + 0x2E4) <= 0 || *(u8 *)(e + 0x298) == 4 || func_0884FA5C(D_089CC438, 1) == 1) {
-        if (*(u8 *)(e + 0x2A4) == 1) {
-            *(u8 *)(e + 0x2A4) = 0;
+    if (e->unk2E4 <= 0 || e->unk298 == 4 || func_0884FA5C(D_089CC438, 1) == 1) {
+        if (e->unk2A4 == 1) {
+            e->unk2A4 = 0;
         }
         return 0;
     }
-    if (*(u8 *)(e + 0x2A4) != 0) {
+    if (e->unk2A4 != 0) {
         return 0;
     }
-    if (*(u8 *)(e + 0x2E6) != 0) {
+    if (*(u8 *)((char *)e + 0x2E6) != 0) {
         return 0;
     }
-    r = func_088C72B0(D_09A4F060, e + 0x200);
+    r = func_088C72B0(D_09A4F060, (char *)e + 0x200);
     *(s32 *)(p + 0x4C) = r;
     return r != 0;
 }

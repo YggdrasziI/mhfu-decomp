@@ -13,7 +13,7 @@ typedef int s32;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern char *D_09C121B0_game_task;
 
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09C416E0(UnkObj_A *, s32);
 
 static inline char *slot_get(char *base, s32 i)
@@ -30,7 +30,7 @@ void func_09A632B0_game_task(s32 arg0) {
     char *p;
 
     for (i = 0; i < 4; i++) {
-        p = func_088DCEBC(D_09A4F0C4, i);
+        p = (char *)func_088DCEBC(D_09A4F0C4, i);
         if (p != 0 && (s32)((*(s32 *)(p + 0x410) & 0x80) != 0) != 0) {
             func_09C416E0((UnkObj_A *)p, 1);
         }

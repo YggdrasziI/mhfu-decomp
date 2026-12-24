@@ -38,7 +38,7 @@ extern s8 D_089A7F84[];
 extern char D_089A7D1C[];
 extern s32 D_089A822C[];
 
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_088D6A54(UnkObj_A *, u8);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern s32 func_088900C4(Unk08A631A0 *, s32);
@@ -52,7 +52,7 @@ void func_0886F894(char *arg0) {
     s32 si;
     volatile Unk089CC438_390 *b;
     s32 sj;
-    char *obj;
+    UnkObj_A *obj;
     u8 flag;
     s32 i;
     Ent *e;
@@ -106,9 +106,9 @@ void func_0886F894(char *arg0) {
                         break;
                     }
                     n = e->n;
-                    if (func_088D6A54((UnkObj_A *)obj, 0x13)) {
+                    if (func_088D6A54((UnkObj_A *)(char *)obj, 0x13)) {
                         n++;
-                    } else if (func_088D6A54((UnkObj_A *)obj, 0x14)) {
+                    } else if (func_088D6A54((UnkObj_A *)(char *)obj, 0x14)) {
                         if ((u16)func_088900C4(D_08A631A0, 1) & 1) {
                             n++;
                         }
@@ -116,13 +116,13 @@ void func_0886F894(char *arg0) {
                     for (k = 0; k < n; k++) {
                         arg0[k + 0x7C1] = ' ';
                     }
-                    if (func_088D6A1C((UnkObj_A *)obj, 0x90)) {
+                    if (func_088D6A1C((UnkObj_A *)(char *)obj, 0x90)) {
                         v = 0x1A;
-                    } else if (func_088D6A1C((UnkObj_A *)obj, 0x92)) {
+                    } else if (func_088D6A1C((UnkObj_A *)(char *)obj, 0x92)) {
                         v = 0x10;
-                    } else if (func_088D6A1C((UnkObj_A *)obj, 0x91)) {
+                    } else if (func_088D6A1C((UnkObj_A *)(char *)obj, 0x91)) {
                         v = 0x1D;
-                    } else if (func_088D6A1C((UnkObj_A *)obj, 0x93)) {
+                    } else if (func_088D6A1C((UnkObj_A *)(char *)obj, 0x93)) {
                         v = 8;
                     } else {
                         v = 0x16;

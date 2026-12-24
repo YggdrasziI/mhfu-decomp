@@ -40,7 +40,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern Obj *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09C60CA0(Obj *, s32, s32, s32, s32, f32);
 extern void func_09A703A8_game_task(Obj *);
 extern void func_09A6FB78_game_task(Obj *);
@@ -49,7 +49,7 @@ extern void func_09AAD200_game_task(Obj *);
 #define IS_LOCAL(o) ((s32)((o)->h1E6 == D_089CC438->unk28))
 
 void func_09AAADF0_game_task(Obj *o) {
-    Obj *p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    Obj *p = (Obj *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     if (IS_LOCAL(o) == 0 && o->h29A != p->h29A) {
         return;
     }

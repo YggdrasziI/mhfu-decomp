@@ -8,6 +8,7 @@
  * selected object's angle at +0x1F4 is turned back by 0x1000 while its
  * magnitude exceeds 0x1000, or set from +0x9A0. Then refreshes the scene.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_camera.h"
 #include "unk_save.h"
@@ -27,12 +28,12 @@ extern void func_088DB068(Unk09A4F0C4 *);
 extern void func_088DB0A0(Unk09A4F0C4 *);
 extern void func_088DB338(Unk09A4F0C4 *);
 extern void func_088DB39C(Unk09A4F0C4 *);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 void func_088C1178(Unk09A44C60 *arg0, s16 sel) {
     s32 i;
     s32 off;
-    char *o;
+    UnkObj_A *o;
     s16 a;
     s32 v;
 
@@ -42,24 +43,24 @@ void func_088C1178(Unk09A44C60 *arg0, s16 sel) {
         if (*(u8 *) ((char *)D_089CC438 + off + 0x30) != 0) {
             o = func_088DCEBC(D_09A4F0C4, i);
             if (i == sel) {
-                *(s32 *) (o + 4) &= ~4;
+                o->unk4 &= ~4;
                 v = arg0->unk9A0;
                 if (v == 0) {
-                    a = *(s16 *) (o + 0x1F4);
+                    a = *(s16 *)&o->unk1F4;
                     if (abs(a) > 0x1000) {
                         if (a < 0) {
-                            *(s32 *) (o + 0x1F4) += 0x1000;
+                            o->unk1F4 += 0x1000;
                         } else {
-                            *(s32 *) (o + 0x1F4) -= 0x1000;
+                            o->unk1F4 -= 0x1000;
                         }
                     } else {
-                        *(s32 *) (o + 0x1F4) = arg0->unk9A0;
+                        o->unk1F4 = arg0->unk9A0;
                     }
                 } else {
-                    *(s32 *) (o + 0x1F4) = (u16) v;
+                    o->unk1F4 = (u16) v;
                 }
             } else {
-                *(s32 *) (o + 4) |= 4;
+                o->unk4 |= 4;
             }
         }
         i++;

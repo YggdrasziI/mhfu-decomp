@@ -31,7 +31,7 @@ struct Tbl {
     VObj *e[20];
 };
 
-extern "C" VObj *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern "C" UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern "C" Tbl *D_09C121B0;
 
@@ -48,7 +48,7 @@ extern "C" void func_09C41DA0_game_sub(void) {
     VObj *o;
 
     for (i = 0; i < 4; i++) {
-        o = func_088DCEBC(D_09A4F0C4, i);
+        o = (VObj *)func_088DCEBC(D_09A4F0C4, i);
         if (o != 0) {
             o->m9();
         }

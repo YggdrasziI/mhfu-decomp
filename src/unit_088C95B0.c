@@ -24,7 +24,7 @@ typedef struct Ent {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern Ent *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_08862354(char *, char *);
 extern void func_0886171C(char *, s32, char *, s32);
 
@@ -43,7 +43,7 @@ void func_088C95B0(Unk09A4F060_0 *arg0, char *arg1, Box *arg2, s32 arg3) {
     Ent *c;
     float x, y, z;
 
-    c = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    c = (Ent *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     if (c != 0) {
         if (c->pos[0] < arg2->min[0] || arg2->max[0] < c->pos[0] ||
             c->pos[1] < arg2->min[1] || arg2->max[1] < c->pos[1] ||

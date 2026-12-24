@@ -76,7 +76,7 @@ extern void func_088C6A90(Unk09A4F060 *);
 extern void func_088C7064(Unk09A4F060 *);
 extern void func_088DB534(Unk09A4F0C4 *, u8);
 extern void func_088DBB5C(Unk09A4F0C4 *);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_088DDF50(s32, s32);
 extern void func_09A639C0_lobby_task(char *);
 extern void func_09A79200_lobby_task(Unk08A62D90 *);
@@ -96,7 +96,7 @@ static inline s32 online(void) {
 }
 
 extern "C" void func_09A71338_lobby_task(char *arg0) {
-    char *o;
+    UnkObj_A *o;
     s32 i;
     s32 off;
 
@@ -109,11 +109,11 @@ extern "C" void func_09A71338_lobby_task(char *arg0) {
         func_088854D0(D_08A62D8C, 1, 10, 0);
         func_088807CC(D_08A62D8C, D_089CC438->unk6AF0E);
         func_08882B58(D_08A62D8C, 0, 4);
-        *(s32 *)(o + 0x10F8) &= ~1;
-        func_08865ADC((UnkObj_A *)o, 0, 0, 0);
-        func_09AAEEA8_lobby_task((UnkObj_A *)o, 0, 0);
+        *(s32 *)((char *)o + 0x10F8) &= ~1;
+        func_08865ADC((UnkObj_A *)(char *)o, 0, 0, 0);
+        func_09AAEEA8_lobby_task((UnkObj_A *)(char *)o, 0, 0);
         D_09B22D70_lobby_task->unk8 = 1;
-        func_08868678(D_08A62C5C, o);
+        func_08868678(D_08A62C5C, (char *)o);
         func_088DDF50(D_09A4F0D0, 1);
         func_0884D790(D_089CC01C, 1, 1);
         STATE(arg0) = STATE(arg0) + 1;

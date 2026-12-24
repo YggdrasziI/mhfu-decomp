@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A60198_game_task.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_stage.h"
@@ -133,7 +134,7 @@ extern s32 func_0886B0E0(Unk08A62C7C *);
 extern s32 func_08898694(s32, s32, s32);
 extern u8 func_0884CDBC(char *, s32, u8);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_08885870(Unk08A62D8C *, s32, s32);
 extern void func_08882B68(Unk08A62D8C *, s32);
 extern void func_088A73A8(s32);
@@ -147,7 +148,7 @@ void func_09A60198_game_task(Task *o) {
     s32 off;
     char *p;
     s32 id;
-    char *e;
+    UnkObj_A *e;
     Src *s;
     s32 *c;
 
@@ -236,14 +237,14 @@ void func_09A60198_game_task(Task *o) {
             }
             e = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
             if (e != 0) {
-                e[0x564] = 0;
-                *(u32 *)(e + 0x614) &= ~0x1040;
-                e[0x285] = 0;
-                *(s16 *)(e + 0x3B8) = 0;
-                e[0x33C] = 0;
-                e[0x396] = 0;
-                e[0x10FE] = 0;
-                e[0x565] = 0;
+                ((char *)e)[0x564] = 0;
+                e->unk614 &= ~0x1040;
+                ((char *)e)[0x285] = 0;
+                e->unk3B8 = 0;
+                ((char *)e)[0x33C] = 0;
+                ((char *)e)[0x396] = 0;
+                ((char *)e)[0x10FE] = 0;
+                ((char *)e)[0x565] = 0;
             }
             return;
         }

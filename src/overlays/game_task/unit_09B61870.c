@@ -17,7 +17,7 @@ typedef unsigned short u16;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern u8 D_0899D198[][0x18];
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 u8 func_09B61870_game_task(UnkObj_A *arg0) {
     s32 i;
@@ -25,7 +25,7 @@ u8 func_09B61870_game_task(UnkObj_A *arg0) {
     char *p;
     u16 id;
     u8 *rec;
-    char *o;
+    UnkObj_A *o;
 
     o = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     r = 0;

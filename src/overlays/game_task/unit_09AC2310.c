@@ -33,7 +33,7 @@ typedef struct Self {
 } Self;
 
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern Self *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 s32 func_09AC2310_game_task(Self *self, s32 arg1) {
     u8 buf[4];
@@ -46,7 +46,7 @@ s32 func_09AC2310_game_task(Self *self, s32 arg1) {
     if (self->b503 != 0) {
         mask = 0;
         for (i = 0; i < 4; i++) {
-            p = func_088DCEBC(D_09A4F0C4, i);
+            p = (Self *)func_088DCEBC(D_09A4F0C4, i);
             if (p != 0) {
                 if ((self->b503 & (1 << i)) && self->h29A == p->h29A &&
                     (s32)((*(s32 *)((char *)p + 4) & 1) != 0) != 0) {
@@ -60,7 +60,7 @@ s32 func_09AC2310_game_task(Self *self, s32 arg1) {
         }
         if (self->h292 > 0 && self->h292 <= 3) {
             for (i = 0; i < 4; i++) {
-                p = func_088DCEBC(D_09A4F0C4, i);
+                p = (Self *)func_088DCEBC(D_09A4F0C4, i);
                 if (p != 0) {
                     if ((mask & (1 << i)) == 0 || !(p->h292 > 0 && p->h292 <= 3)) {
                         mask &= (u8)~(1 << i);
@@ -69,7 +69,7 @@ s32 func_09AC2310_game_task(Self *self, s32 arg1) {
             }
         } else {
             for (i = 0; i < 4; i++) {
-                p = func_088DCEBC(D_09A4F0C4, i);
+                p = (Self *)func_088DCEBC(D_09A4F0C4, i);
                 if (p != 0) {
                     if ((mask & (1 << i)) == 0 || !(p->h292 >= 4 && p->h292 <= 10)) {
                         mask &= (u8)~(1 << i);

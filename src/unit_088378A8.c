@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_lobby.h"
 #include "unk_net.h"
@@ -90,14 +91,14 @@ extern char *func_09A7B790(Unk09B22D70 *, u16);
 extern void func_0882FC50(Unk089CBBEC *, Box *, char *, s32);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_0882F580(Unk089CBBEC *, Layout *, char *, s32, s32, s32);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_0883B498(Unk089CBBEC *, s32);
 extern void func_0883B53C(Unk089CBBEC *, s16, s16, s32, s32);
 extern u8 *func_0889C518(Unk09A0B544 *);
 extern s32 memcmp(void *, void *, s32);
 
 void func_088378A8(Unk089CBBEC *arg0, u32 arg1) {
-    char *p;
+    UnkObj_A *p;
     Unk09A0B544 *q;
     s32 n;
     s32 i;
@@ -163,8 +164,8 @@ void func_088378A8(Unk089CBBEC *arg0, u32 arg1) {
         lay.h = lay.h - ((4 - c) << 4);
         func_0882F580(arg0, &lay, 0, -1, 0xFF, 0);
         p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-        if (func_0883B498(arg0, *(u16 *)(p + 0x1E6)) != -1) {
-            func_0883B53C(arg0, (s16)lay.hC, (s16)lay.hE, func_0883B498(arg0, *(u16 *)(p + 0x1E6)), 0);
+        if (func_0883B498(arg0, p->unk1E6) != -1) {
+            func_0883B53C(arg0, (s16)lay.hC, (s16)lay.hE, func_0883B498(arg0, p->unk1E6), 0);
         }
         n = 1;
         for (i = 0; i < D_09A0B544->unkEE3; i++) {

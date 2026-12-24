@@ -51,7 +51,7 @@ extern void func_08890E08(char *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E38(char *, s8);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_0883B498(Unk089CBBEC *, s32);
 extern void func_08814674(Unk089CBBE4 *, float *, float *);
 extern s32 func_088167F4(char *, char *);
@@ -119,7 +119,7 @@ void func_08835470(Unk089CBBEC *arg0, s32 arg1) {
     func_08890DE8(D_08A631A8, h, 0xE);
     i = 0;
     do {
-        e = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, i);
+        e = func_088DCEBC(D_09A4F0C4, i);
         if (e == 0) continue;
         if ((s32)((*(s32 *)((char *)e + 4) & 1) != 0) == 0) continue;
         if ((s32)((*(s32 *)((char *)e + 4) & 4) != 0) == 1) continue;

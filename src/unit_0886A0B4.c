@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_quest.h"
 #include "unk_game.h"
@@ -18,7 +19,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern u16 **D_09CD3CF0[];
 extern u16 **D_09CE470C[];
 extern int func_08856D60(char *o, u8 v);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 static inline s32 func_sel(Unk08A62C7C *a0) {
     if (D_089CC438->unk480 != 0) {
@@ -68,7 +69,7 @@ void func_0886A0B4(Unk08A62C7C *arg0, s32 arg1) {
             D_089CC438->unk6AF0E = *q;
         } else {
             u16 v = D_089CC438->unk6AF0E;
-            *(u16 *)(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x29A) = v;
+            func_088DCEBC(D_09A4F0C4, D_089CC438->unk28)->unk29A = v;
         }
     } else if ((u16)arg1 == 0xFF) {
         if (D_089CC438->unk480 == 0) {
@@ -78,6 +79,6 @@ void func_0886A0B4(Unk08A62C7C *arg0, s32 arg1) {
         }
     } else {
         u16 v = D_089CC438->unk6AF0E;
-        *(u16 *)(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x29A) = v;
+        func_088DCEBC(D_09A4F0C4, D_089CC438->unk28)->unk29A = v;
     }
 }

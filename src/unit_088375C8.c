@@ -4,6 +4,7 @@
  *
  * .rodata: the jump table of the switch (jtbl_089310C0, 6 entries).
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
@@ -26,7 +27,7 @@ extern u16 D_09B04DF8;
 extern char D_0893B220[];
 extern char D_0893B224[];
 
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_08838AB4(Unk089CBBEC *, u8, u8);
 extern void func_08890E08(char *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
@@ -40,7 +41,7 @@ extern void func_08838B08(Unk089CBBEC *, s16, s16, s16, s16, u32, u8);
 extern void func_08838E0C(Unk089CBBEC *, s32, s32, s32, s32, s32);
 
 void func_088375C8(Unk089CBBEC *arg0, u32 arg1) {
-    char *p;
+    UnkObj_A *p;
     char *q;
 
     p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
@@ -72,7 +73,7 @@ void func_088375C8(Unk089CBBEC *arg0, u32 arg1) {
     func_08825DA8(arg0);
     func_08890E38(D_08A631A8, 0);
     func_08890DE8(D_08A631A8, 14, 14);
-    q = *(char **)(p + 0x554);
+    q = *(char **)((char *)p + 0x554);
     if (q != 0 && *(u16 *)(q + 2) == 2) {
         if (--arg0->unk535 <= 0) {
             ((char *)arg0)[0x535] = 0x28;

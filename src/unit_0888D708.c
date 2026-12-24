@@ -11,5 +11,5 @@ extern Unk089CBBE4 *D_089CBBE4;
 extern s32 func_08865C88(UnkObj_A *, s32);
 
 s32 func_0888D708(char *arg0) {
-    return func_08865C88(D_089CBBE4->unkA84, 0x80000) != 0;
+    return func_08865C88((UnkObj_A *)D_089CBBE4->unkA84, 0x80000) != 0;
 }

@@ -11,7 +11,7 @@ typedef struct V44_0 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual
 
 extern "C" {
 
-extern char **func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 void func_088DB15C(Unk09A4F0C4 *arg0) {
     s32 var_s0;
@@ -19,7 +19,7 @@ void func_088DB15C(Unk09A4F0C4 *arg0) {
 
     var_s0 = 0;
     do {
-        temp_v0 = func_088DCEBC(arg0, var_s0);
+        temp_v0 = (char **)func_088DCEBC(arg0, var_s0);
         if (temp_v0 != 0) {
             ((V44_0 *) (temp_v0))->vfunc_44();
         }

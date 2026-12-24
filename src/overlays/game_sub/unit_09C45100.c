@@ -110,7 +110,7 @@ extern s32 func_088900C4(Unk08A631A0 *, s32);
 extern void func_088D1E40(Obj *);
 extern void func_088D2674(Obj *, float, s32, s32);
 extern u8 func_088D6A1C(Obj *, u8);
-extern Obj *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern char *func_09C343B0_game_sub(Unk09D19760 *, u16);
 extern void func_09C59258_game_sub(Vec *, u8, s32);
 extern void func_09C5F6E0_game_sub(Obj *, s16, u8, s16);
@@ -227,7 +227,7 @@ void func_09C45100_game_sub(Obj *o) {
     if (!((s32)(o->u1E6 == D_089CC438->unk28) == 1 || o->u298 == 3)) {
         i = 0;
         do {
-            p = func_088DCEBC(D_09A4F0C4, i);
+            p = (Obj *)func_088DCEBC(D_09A4F0C4, i);
             if (p != 0) {
                 me = o->u1E6;
                 if (i != me && p->u29A == o->u29A) {

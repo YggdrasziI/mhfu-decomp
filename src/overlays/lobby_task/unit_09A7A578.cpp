@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A7A578_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_lobby.h"
@@ -61,7 +62,7 @@ extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_088855C4(Unk08A62D8C *, s32, s32, s32);
 extern void func_08898748(s32, s32);
 extern void func_0889A008(Unk09A0B544 *);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_088F0020(char *);
 extern void func_09C1F860(char *);
 extern void func_09C2B730(char *, u8, char *, u8);
@@ -135,7 +136,7 @@ static inline s32 all_out(void) {
 
 extern "C" void func_09A7A578_lobby_task(Unk09B22D70 *p) {
     u16 pad;
-    char *pl;
+    UnkObj_A *pl;
     s8 a;
     s8 b;
 
@@ -146,7 +147,7 @@ extern "C" void func_09A7A578_lobby_task(Unk09B22D70 *p) {
     case 0:
         if (*(u8 *)(D_08A62C60 + 0x74) != 0) {
             STATE((char *)p) = 0x15;
-        } else if (flag((s32 *)((char *)D_08A631A0 + 0xF7A57C), 1) && all_out() && func_09AB1A08_lobby_task(pl) == 0 && func_09AB1A30_lobby_task(pl) == 0) {
+        } else if (flag((s32 *)((char *)D_08A631A0 + 0xF7A57C), 1) && all_out() && func_09AB1A08_lobby_task((char *)pl) == 0 && func_09AB1A30_lobby_task((char *)pl) == 0) {
             D_09B22D70_lobby_task->unk0 = 0x28;
             func_088F0020(D_09A5242C);
         } else if ((pad & 8) && D_089CC438->unk10 == 0) {
@@ -184,7 +185,7 @@ extern "C" void func_09A7A578_lobby_task(Unk09B22D70 *p) {
             if (func_08813498(D_089CBBE4) == 1) {
                 func_08813388(D_089CBBE4, 0);
             }
-            *(s32 *)(pl + 0x484) &= 0xF00000;
+            pl->unk484 &= 0xF00000;
             STATE((char *)p) = 0;
             B8((char *)p) = 0;
             func_09A7BA50_lobby_task(p, 6);
@@ -199,10 +200,10 @@ extern "C" void func_09A7A578_lobby_task(Unk09B22D70 *p) {
             D_089CC438->unk10 = 0;
             STATE((char *)p) = 0;
             {
-                char *me = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+                UnkObj_A *me = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
 
-                *(s32 *)(me + 0x484) &= ~0xC000;
-                *(s32 *)(me + 0x2F4) = 0;
+                me->unk484 &= ~0xC000;
+                *(s32 *)((char *)me + 0x2F4) = 0;
             }
         }
         break;
@@ -366,7 +367,7 @@ extern "C" void func_09A7A578_lobby_task(Unk09B22D70 *p) {
         switch (func_09A95B70_lobby_task(p)) {
         case 0:
         case 3:
-            *(u8 *)(pl + 0x553) = 0;
+            pl->unk553 = 0;
             STATE((char *)p) = 0;
             p->unk1A = 0x14;
             if (func_08813498(D_089CBBE4) == 1) {

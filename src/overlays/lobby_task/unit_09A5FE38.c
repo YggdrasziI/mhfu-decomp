@@ -1,6 +1,7 @@
 /* unit_09A5FE38: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A5FE38_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_lobby.h"
 #include "unk_camera.h"
@@ -47,7 +48,7 @@ extern s32 func_088134C0(Unk089CBBE4 *);
 extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, u16, u8);
 extern u16 func_0884FB6C(Unk089CC438 *);
 extern void func_08850910(Unk089CC438 *);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09A603A8_lobby_task(char *);
 extern s32 func_09A60418_lobby_task(char *);
 extern void func_09A60FF8_lobby_task(char *);
@@ -73,10 +74,10 @@ s32 func_09A5FE38_lobby_task(char *arg0) {
         if (*(u8 *)(arg0 + 0x3E) == 1) {
             if ((u8)func_09A7D3E0_lobby_task(D_09B23690_lobby_task) == 1 ||
                 (u8)func_09A7C9A8_lobby_task(D_09B23690_lobby_task) == 0) {
-                *(s32 *)(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x614) |= 0x20000;
+                func_088DCEBC(D_09A4F0C4, D_089CC438->unk28)->unk614 |= 0x20000;
             }
         } else {
-            *(s32 *)(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x614) |= 0x20000;
+            func_088DCEBC(D_09A4F0C4, D_089CC438->unk28)->unk614 |= 0x20000;
         }
         if ((u8)func_09A7C9A8_lobby_task(D_09B23690_lobby_task) == 0 && (u8)func_088134C0(D_089CBBE4) == 0) {
             *(s8 *)(arg0 + 2) = 1;
@@ -155,7 +156,7 @@ s32 func_09A5FE38_lobby_task(char *arg0) {
     case 6:
         if ((u8)func_09A7D3E0_lobby_task(D_09B23690_lobby_task) == 1 ||
             (u8)func_09A7C9A8_lobby_task(D_09B23690_lobby_task) == 0) {
-            *(s32 *)(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x614) &= ~0x20000;
+            func_088DCEBC(D_09A4F0C4, D_089CC438->unk28)->unk614 &= ~0x20000;
         }
         if ((u8)func_09A7C9A8_lobby_task(D_09B23690_lobby_task) == 0 && (u8)func_088134C0(D_089CBBE4) == 0) {
             return 3;

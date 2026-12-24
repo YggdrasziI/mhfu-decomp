@@ -21,7 +21,7 @@ s32 func_08815108(Unk089CBBE4 *arg0, u8 *arg1, s32 arg2) {
     f32 r;
 
     if (arg1[6] & 0x80) {
-        if (func_088DA324(arg0->unkA84, (UnkObj_A *)((char *)arg0->unkA84)) == 0) {
+        if (func_088DA324((UnkObj_A *)arg0->unkA84, (UnkObj_A *)((char *)arg0->unkA84)) == 0) {
             return 2;
         }
     }
@@ -55,7 +55,7 @@ s32 func_08815108(Unk089CBBE4 *arg0, u8 *arg1, s32 arg2) {
         if (r > *(f32 *)(e + 0x3C)) {
             continue;
         }
-        if (func_08815260(arg0, (f32 *)e, (f32 *)((char *)b + 0x200)) == 0) {
+        if (func_08815260(arg0, (f32 *)e, (f32 *)&b->unk200) == 0) {
             return 0;
         }
     }

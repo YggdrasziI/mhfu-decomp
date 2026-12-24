@@ -199,7 +199,7 @@ static inline void rot_y(char *m, f32 ang) {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_088652DC(UnkObj_A *);
 extern void func_088640F8(char *, char *, f32, f32, f32);
 
@@ -227,7 +227,7 @@ void func_09ABC588_lobby_task(UnkObj_A *self) {
             bone = model + 0x2BF0;
             bone += 0x150;
         }
-        ang = to_deg(heading((Vec *)(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x200),
+        ang = to_deg(heading((Vec *)((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x200),
                                      (Vec *)&self->unk200) - self->unk1F4);
         ang = to_rad(ang);
         if (ang > 3.1415927f) {

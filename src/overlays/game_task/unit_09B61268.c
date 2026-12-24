@@ -157,7 +157,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk08A62D8C *D_08A62D8C;
 extern s8 D_089AA212;
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
@@ -169,7 +169,7 @@ extern s32 func_09B61C20_game_task(UnkObj_A *);
 #define FLAG_BC(o) ((s32)((*(u16 *)((o) + 0xBC) & 1) != 0))
 
 void func_09B61268_game_task(UnkObj_A *self) {
-    char *p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    UnkObj_A *p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     Vec v;
 
     switch (self->unk1D5) {
@@ -178,9 +178,9 @@ void func_09B61268_game_task(UnkObj_A *self) {
         self->unk280 = 0;
         func_09AC5228_game_task(self, 7, 8, 0);
         *(u8 *)((char *)self + 0x7F6) = 0;
-        v.x = self->unk200 - *(f32 *)(p + 0x200);
+        v.x = self->unk200 - p->unk200;
         v.y = 0.0f;
-        v.z = self->unk208 - *(f32 *)(p + 0x208);
+        v.z = self->unk208 - p->unk208;
         v.w = 0.0f;
         vec_normalize(&v);
         *(u16 *)((char *)self + 0x320) = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-v.z, v.x) / 6.2831855f) - 0x4000;
@@ -200,7 +200,7 @@ void func_09B61268_game_task(UnkObj_A *self) {
     case 1:
         *(u8 *)((char *)self + 0x7F6) = 0;
         func_09B61C20_game_task(self);
-        if (*(u8 *)(p + 0x552) == 0) {
+        if (p->unk552 == 0) {
             if (!func_0884FA5C(D_089CC438, 1)) {
                 func_09AC5228_game_task(self, 0x1C, 8, 0);
                 self->unk1D5 += 1;

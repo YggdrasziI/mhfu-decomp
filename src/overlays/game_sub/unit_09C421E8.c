@@ -38,7 +38,7 @@ extern char *D_09C121B0;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09C18FD0 *D_09C18FD0;
 extern s32 func_09C45090_game_sub(s32);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_09B67628(Unk09C18FD0_502C *, s32);
 extern s32 func_09C37950_game_sub(char *pos, Rec *d, Hit *out);
 extern s32 func_09C37AC0_game_sub(char *a, char *b, Rec *d, Hit *out);
@@ -90,7 +90,7 @@ void func_09C421E8_game_sub(char *a) {
         return;
     }
     if (*(u8 *)(a + 0xF) == 0) {
-        e1 = func_088DCEBC(D_09A4F0C4, *(u8 *)(a + 0x15));
+        e1 = (char *)func_088DCEBC(D_09A4F0C4, *(u8 *)(a + 0x15));
     } else {
         e1 = get_entry1(D_09C121B0, *(u8 *)(a + 0x15));
     }
@@ -116,7 +116,7 @@ void func_09C421E8_game_sub(char *a) {
             }
         }
         if (*(u8 *)(b + 0xF) == 0) {
-            e2 = func_088DCEBC(D_09A4F0C4, *(u8 *)(b + 0x15));
+            e2 = (char *)func_088DCEBC(D_09A4F0C4, *(u8 *)(b + 0x15));
         } else {
             e2 = get_entry(D_09C121B0, *(u8 *)(b + 0x15));
         }

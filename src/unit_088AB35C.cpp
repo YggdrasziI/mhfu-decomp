@@ -18,7 +18,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern s32 D_09C121B0;
-extern V58 *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_088AB500(u8 *arg0, u8 *arg1, char *arg2);
 extern void func_088AB7D8(s32, s32, s32);
 extern void func_088AB980(s32, s32, s32);
@@ -29,7 +29,7 @@ s32 func_088AB35C(s32 arg0, s32 arg1, s32 arg2) {
     u8 sp1E;
     V58 *obj;
 
-    if (func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) == 0) {
+    if ((V58 *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) == 0) {
         return 0;
     }
     func_088AB500(&sp1F, &sp1E, (char *) arg1);
@@ -41,7 +41,7 @@ s32 func_088AB35C(s32 arg0, s32 arg1, s32 arg2) {
         case 2:
         case 3:
         case 4:
-            obj = func_088DCEBC(D_09A4F0C4, (u8) arg0);
+            obj = (V58 *)func_088DCEBC(D_09A4F0C4, (u8) arg0);
             if (obj != 0) {
                 obj->vfunc_58(arg1, arg0);
             }

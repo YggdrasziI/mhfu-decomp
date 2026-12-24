@@ -218,7 +218,7 @@ extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern VObj *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern char *func_09A9F420_lobby_task(Unk09B22D70 *, u16);
 extern s32 func_0883095C(Unk089CBBEC *, char *, s32, s32, s32);
 extern s32 func_0884FB38(Unk089CC438 *, s32);
@@ -238,7 +238,7 @@ void func_09AC8130_lobby_task(Actor *self) {
     Vec to;
 
     self->unk482 = 1;
-    p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    p = (VObj *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     switch (self->unk1D5) {
     case 0:
         self->unk488 = 1.0f;

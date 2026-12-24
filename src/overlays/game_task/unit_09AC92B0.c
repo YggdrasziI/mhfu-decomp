@@ -12,7 +12,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 s32 func_09AC92B0_game_task(UnkObj_A *p, u8 mode, s16 t) {
     s8 i;
@@ -36,7 +36,7 @@ s32 func_09AC92B0_game_task(UnkObj_A *p, u8 mode, s16 t) {
         *(s32 *)((char *)p + off4 + 0x554) = 0;
         *(s16 *)((char *)p + off2 + 0x514) = 0;
         if (p->unk4BA & (1 << i)) {
-            e = func_088DCEBC(D_09A4F0C4, i);
+            e = (char *)func_088DCEBC(D_09A4F0C4, i);
             if (e != 0 && (s32)((*(s32 *)(e + 4) & 1) != 0) != 0 && (s32)((*(s32 *)(e + 0x111C) & 1) != 0) != 0) {
                 *(s32 *)(e + 0x111C) &= ~1;
             }

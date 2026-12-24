@@ -16,7 +16,7 @@ typedef struct Vec {
 
 extern Unk09A4F0C4 *D_09A4F0C4;
 
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_08865C2C(UnkObj_A *, Vec *, u16, Vec *);
 extern u8 *func_09AB7628_game_task(char *, u8 *, s32, s32);
 extern u8 *func_09AB7758_game_task(char *, u8 *);
@@ -30,7 +30,7 @@ u8 *func_09ABE938_game_task(char *self, u8 *p) {
     u8 a;
     u16 lim;
     s32 hit;
-    char *obj;
+    UnkObj_A *obj;
     u16 d;
 
     switch (*p++) {
@@ -43,7 +43,7 @@ u8 *func_09ABE938_game_task(char *self, u8 *p) {
             obj = func_088DCEBC(D_09A4F0C4, *(u16 *)(self + 0x504));
             if (obj != 0) {
                 func_09AB9FC8_game_task((UnkObj_A *)self, *(u8 *)(self + 0x504), &pos, 0);
-                func_08865C2C((UnkObj_A *)self, &dir, *(u16 *)(obj + 0x29A), &pos);
+                func_08865C2C((UnkObj_A *)self, &dir, obj->unk29A, &pos);
                 d = func_09AC8AF0_game_task((UnkObj_A *)self, (Vec *)(self + 0x260), &dir) -
                     *(s32 *)(self + 0x1F4);
                 if (d > 0x8000) {

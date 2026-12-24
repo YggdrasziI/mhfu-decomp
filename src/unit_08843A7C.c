@@ -44,7 +44,7 @@ extern s32 func_088446CC(Unk089CBBEC *, u16);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern u8 func_08844578(Unk089CBBEC *, UnkObj_A *);
 extern void func_08844744(Unk089CBBEC *, UnkObj_A *, f32, f32, f32);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_08844FC8(Unk089CBBEC *, s32, s32, f32, f32, f32);
 
 static inline char *get_entry(char *base, s32 i) {
@@ -82,8 +82,8 @@ void func_08843A7C(Unk089CBBEC *arg0, s16 arg1, s16 arg2, f32 scale) {
     obj = arg0->unk530;
     func_088444A4(arg0, (Unk09A652A0 *)obj);
     func_0884469C(arg0);
-    ax = 150.0f * (base + *(f32 *)((char *)obj + 0x260) * arg0->unk564);
-    ay = 150.0f * (base + *(f32 *)((char *)obj + 0x268) * arg0->unk568);
+    ax = 150.0f * (base + *(f32 *)&obj->unk260 * arg0->unk564);
+    ay = 150.0f * (base + *(f32 *)&obj->unk268 * arg0->unk568);
     func_08832B98(arg0, 0);
     lim = 15.2f * scale;
     if (ax < lim) {
@@ -141,7 +141,7 @@ void func_08843A7C(Unk089CBBEC *arg0, s16 arg1, s16 arg2, f32 scale) {
         }
     }
     for (j = 0; j < 4; j++) {
-        o = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, j);
+        o = func_088DCEBC(D_09A4F0C4, j);
         if (o == 0) {
             continue;
         }
@@ -154,20 +154,20 @@ void func_08843A7C(Unk089CBBEC *arg0, s16 arg1, s16 arg2, f32 scale) {
         if (arg0->unk578 != (u8)func_088446CC(arg0, o->unk29A)) {
             continue;
         }
-        fx = 150.0f * (base + *(f32 *)((char *)o + 0x260) * arg0->unk564) - ix;
+        fx = 150.0f * (base + *(f32 *)&o->unk260 * arg0->unk564) - ix;
         if (fx < 0.0f || fx > (30.4f * scale)) {
             continue;
         }
-        fy = 150.0f * (base + *(f32 *)((char *)o + 0x268) * arg0->unk568) - iy;
+        fy = 150.0f * (base + *(f32 *)&o->unk268 * arg0->unk568) - iy;
         if (fy < 0.0f || fy > (30.4f * scale)) {
             continue;
         }
-        func_08844FC8(arg0, *(u16 *)((char *)o + 0x1F4), o->unk1E6,
+        func_08844FC8(arg0, *(u16 *)&o->unk1F4, o->unk1E6,
                       152.0f * (5.0f * fx) / 150.0f + bx,
                       152.0f * (5.0f * fy) / 150.0f + by, 1.0f);
     }
     obj = arg0->unk530;
-    func_08844FC8(arg0, *(u16 *)((char *)obj + 0x1F4), obj->unk1E6,
+    func_08844FC8(arg0, *(u16 *)&obj->unk1F4, obj->unk1E6,
                   (f32)arg1 + 152.0f * (5.0f * (ax - ox)) / 150.0f,
                   (f32)arg2 + 152.0f * (5.0f * (ay - oy)) / 150.0f, 1.2f);
     func_08832B98(arg0, 0);

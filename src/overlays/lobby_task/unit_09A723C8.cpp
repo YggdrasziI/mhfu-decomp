@@ -32,7 +32,7 @@ extern void func_08813560(Unk089CBBE4 *, s8, UnkObj_A *, s8);
 extern void func_08813DAC(Unk089CBBE4 *);
 extern void func_0884D7C8(char *, s16, s32);
 extern void func_08885494(Unk08A62D8C *, s32, s32, s32, s32);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_09C1BF98(char *);
 extern void func_09C1C020(char *);
 extern void func_09C1C088(char *, s32);
@@ -55,7 +55,7 @@ static inline u8 busy(void) {
 }
 
 extern "C" void func_09A723C8_lobby_task(char *arg0) {
-    char *o;
+    UnkObj_A *o;
     s32 i;
 
     if (D_08A62C6C & 1) {
@@ -68,7 +68,7 @@ extern "C" void func_09A723C8_lobby_task(char *arg0) {
         for (i = 0; i < 5; i++) {
             func_08885494(D_08A62D8C, 3, i | 0x40, -1, 0);
         }
-        func_09AB20D8_lobby_task(o, 3);
+        func_09AB20D8_lobby_task((char *)o, 3);
         func_09C1C0F0(D_09CFB898, 3);
         func_09C1C088(D_09CFB898, 0x98);
         func_08813DAC(D_089CBBE4);
@@ -79,7 +79,7 @@ extern "C" void func_09A723C8_lobby_task(char *arg0) {
     case 1:
         if (busy() == 0) {
             func_09C1C020(D_09CFB898);
-            func_09AB20D8_lobby_task(o, 8);
+            func_09AB20D8_lobby_task((char *)o, 8);
             STATE(arg0) += 1;
         } else {
             break;

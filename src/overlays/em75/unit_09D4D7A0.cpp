@@ -154,7 +154,7 @@ extern u32 func_088900C4(Unk08A631A0 *, s32);
 extern void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
 extern s32 func_08866284(Owner *);
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
-extern Owner *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s8 func_088DE060(char *, s32);
 extern void func_09ACB3E0(Owner *, s32, s32, s32, s32, Vec *, s32);
 extern void func_09B67338(Obj *, Owner *, s32);
@@ -392,7 +392,7 @@ void func_09D4D7A0_em75(Obj *o) {
                     o->wait = 0x1E;
                     set_shape(o, 1);
                 } else if (o->b8A == 0) {
-                    Owner *q = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+                    Owner *q = (Owner *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
 
                     if (q != 0 && is_active(q) && owner->h29A == q->h29A) {
                         if (vec_dist(&o->pos, &q->pos) <= 500.0f) {

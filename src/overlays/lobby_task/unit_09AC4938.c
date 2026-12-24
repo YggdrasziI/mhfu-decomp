@@ -151,7 +151,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern char *D_09CFBBF0;
 extern char *D_09B23940_lobby_task;
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
 
 static inline void mtx_rot_y(Mtx *m, f32 a) {
@@ -217,8 +217,8 @@ static inline s32 heading(Vec *p, Vec *q) {
     return (s32)(0.5f + 65536.0f * atan2_vfpu(-v.z, v.x) / 6.2831855f) & 0xFFFF;
 }
 
-static inline u8 flag1000(char *p) {
-    return (*(u32 *)(p + 0x614) & 0x1000) != 0;
+static inline u8 flag1000(UnkObj_A *p) {
+    return (p->unk614 & 0x1000) != 0;
 }
 
 static inline u8 playing(UnkObj_A *p) {
@@ -226,7 +226,7 @@ static inline u8 playing(UnkObj_A *p) {
 }
 
 void func_09AC4938_lobby_task(UnkObj_A *obj) {
-    char *pl;
+    UnkObj_A *pl;
 
     pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     if (obj->unk1D5 >= 4 && *(s32 *)(D_09CFBBF0 + 8) == 4) {
@@ -272,8 +272,8 @@ void func_09AC4938_lobby_task(UnkObj_A *obj) {
         break;
     case 2:
         if (flag1000(pl) == 1) {
-            vec_sub((Vec *)(pl + 0x200), (Vec *)&obj->unk200, (Vec *)&obj->unk4B0);
-            obj->unk4D4 = *(s32 *)(pl + 0x1F4);
+            vec_sub((Vec *)&pl->unk200, (Vec *)&obj->unk200, (Vec *)&obj->unk4B0);
+            obj->unk4D4 = pl->unk1F4;
             (obj->unk1D5)++;
         }
         break;
@@ -290,12 +290,12 @@ void func_09AC4938_lobby_task(UnkObj_A *obj) {
             f32 ang;
             s16 d;
 
-            d = *(s32 *)(pl + 0x1F4) - obj->unk4D4;
+            d = pl->unk1F4 - obj->unk4D4;
             ang = 9.58738019107841e-05f * (f32)(d & 0xFFFF);
             mtx_rot_y(&m, ang);
             vec_xform(&off, &m, (Vec *)&obj->unk4B0);
-            vec_add(&off, (Vec *)(pl + 0x200), (Vec *)&obj->unk200);
-            obj->unk1F4 = heading((Vec *)&obj->unk200, (Vec *)(pl + 0x200));
+            vec_add(&off, (Vec *)&pl->unk200, (Vec *)&obj->unk200);
+            obj->unk1F4 = heading((Vec *)&obj->unk200, (Vec *)&pl->unk200);
         }
         break;
     case 4:

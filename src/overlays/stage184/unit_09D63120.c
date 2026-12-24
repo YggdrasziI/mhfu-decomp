@@ -1,6 +1,7 @@
 /* unit_09D63120: module stage184 (ULES01213)
  * Bounds (hypothesis): one function, func_09D63120_stage184.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_stage.h"
@@ -28,7 +29,7 @@ extern s32 D_09D63668_stage184;
 extern s32 D_09D6366C_stage184;
 extern Vec D_09D63670_stage184;
 
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_088855C4(Unk08A62D8C *, s32, s32, s32);
 extern void func_08885494(Unk08A62D8C *, s32, s32, s32, s32);
 extern s32 func_0887FBBC(Unk08A62D84 *);
@@ -50,7 +51,7 @@ void func_09D63120_stage184(void *arg0) {
     u8 kind;
     Vec pos;
 
-    func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    (char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 0) {
         kind = D_089CC438->unk2E;
         done = 0;

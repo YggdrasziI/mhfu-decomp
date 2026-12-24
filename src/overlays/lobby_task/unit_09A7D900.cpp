@@ -71,7 +71,7 @@ extern u16 D_089B6524[][6];
 extern u16 D_089B650C[][6];
 extern u8 D_09B04118_lobby_task[];
 
-extern Obj *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_08851A68(Unk089CC438 *, s32);
 extern s32 func_08851CC8(Unk089CC438 *, s32);
 extern u16 func_08851F20(Unk089CC438 *, s32);
@@ -136,7 +136,7 @@ void func_09A7D900_lobby_task(Queue *arg0) {
     u16 cur;
 
     pl = (Player *)&D_089CC438->unk4A0;
-    obj = func_088DCEBC(D_09A4F0C4, 0);
+    obj = (Obj *)func_088DCEBC(D_09A4F0C4, 0);
     switch (arg0->step) {
     case 0:
     case 2:

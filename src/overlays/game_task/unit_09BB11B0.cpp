@@ -95,7 +95,7 @@ extern void func_088D2B90(Obj *, Vec4 *, s16);
 extern void func_09B64140_game_task(Unk09C18FD0 *, Obj *, Vec4 *, s32);
 extern void func_09C79288(Vec4 *, s32, s32, f32);
 extern void func_09C60CA0(Obj *, s32, s32, s32, s32, f32);
-extern Obj *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 static inline s32 is_local(Obj *o) {
     return o->h1E6 == D_089CC438->unk28;
@@ -942,7 +942,7 @@ void func_09BB11B0_game_task(Obj *o, u8 item, u8 quiet) {
             s32 i;
 
             for (i = 0; i < 4; i++) {
-                Obj *t = func_088DCEBC(D_09A4F0C4, i);
+                Obj *t = (Obj *)func_088DCEBC(D_09A4F0C4, i);
 
                 if (t != 0 && t->h29A == o->h29A && t->b298 != 3 && t->b298 != 4 && t->b2A4 == 0 &&
                     (t->h424 & 0x800)) {

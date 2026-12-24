@@ -1,6 +1,7 @@
 /* unit_09ADD070: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ADD070_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_ui.h"
@@ -60,7 +61,7 @@ extern u16 func_08853ABC(Unk089CC438 *, u16, u16, u16);
 extern s32 func_0885C498(s32, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_088D893C(char *);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09AE6F28_lobby_task(Menu *, u16, u8);
 extern void func_09AE7AA8_lobby_task(Menu *, u16 *, u16, s8);
 extern u8 func_09AE7F08_lobby_task(Menu *, Unk089CC438_390 *);
@@ -91,7 +92,7 @@ u16 func_09ADD070_lobby_task(Menu *arg0, u16 pad) {
                     if (pad & 0x4000) {
                         if (arg0->unk47 == 0) {
                             func_088292AC(D_089CBBEC, 1);
-                            func_088D893C(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
+                            func_088D893C((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
                             SOUND(0, 0x13);
                             arg0->cursor = arg0->cursor % 8;
                         } else {
@@ -204,7 +205,7 @@ u16 func_09ADD070_lobby_task(Menu *arg0, u16 pad) {
                     arg0->result = 2;
                     SOUND(0, 0x15);
                 }
-                func_088D893C(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
+                func_088D893C((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
                 HELP = arg0->result;
                 arg0->unk5D = 0;
                 arg0->flags |= 1;

@@ -36,7 +36,7 @@ extern void func_08867B34(char *, char *, u8);
 extern void func_08868778(char *, char *);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern char *func_088CE05C(Unk088CE05C *);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_09A7C9A8_lobby_task(char *);
 extern void func_09A7D2D8_lobby_task(char *, u8, u16, u8);
 extern void func_09AB53C8_lobby_task(char *, u8, u8, u16, u8, u8, u8, u16);
@@ -59,7 +59,7 @@ static inline char *make(char *g, char *mem, s32 size, char *vt) {
 }
 
 extern "C" void func_09A60C80_lobby_task(char *arg0, u16 pad) {
-    char *q;
+    UnkObj_A *q;
     s32 n;
 
     switch (*(s32 *)(arg0 + 0x38)) {
@@ -84,7 +84,7 @@ extern "C" void func_09A60C80_lobby_task(char *arg0, u16 pad) {
         if (n != 0) {
             func_09A7D2D8_lobby_task(D_09B23690_lobby_task, 1, (u16)n - 1, 0);
         } else {
-            func_09A7D2D8_lobby_task(D_09B23690_lobby_task, 1, *(u8 *)(func_088DCEBC(D_09A4F0C4, 0) + 0x532), 0);
+            func_09A7D2D8_lobby_task(D_09B23690_lobby_task, 1, func_088DCEBC(D_09A4F0C4, 0)->unk532, 0);
         }
         if (D_089CC438->unk6ADDE == 0) {
             func_08883988(D_08A62D8C, 1, 0x91, 0, 0, 0, 0, 0, 0);
@@ -102,10 +102,10 @@ extern "C" void func_09A60C80_lobby_task(char *arg0, u16 pad) {
         n = *(u16 *)(arg0 + 0x18);
         if (n != 0) {
             func_09AB53C8_lobby_task(*(char **)(arg0 + 0x34), 1, 2, (u16)n - 1,
-                                     *(u8 *)(q + 0x4E0), 1, 0, 0);
+                                     *(u8 *)((char *)q + 0x4E0), 1, 0, 0);
         } else {
-            func_09AB53C8_lobby_task(*(char **)(arg0 + 0x34), 1, 2, *(u8 *)(q + 0x532),
-                                     *(u8 *)(q + 0x4E0), 1, 0, 0);
+            func_09AB53C8_lobby_task(*(char **)(arg0 + 0x34), 1, 2, q->unk532,
+                                     *(u8 *)((char *)q + 0x4E0), 1, 0, 0);
         }
         func_09AB7428_lobby_task(*(char **)(arg0 + 0x34));
     case 2:

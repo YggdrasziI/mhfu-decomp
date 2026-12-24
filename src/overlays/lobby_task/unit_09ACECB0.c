@@ -148,7 +148,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern char *D_09CFB898;
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_08864348(char *, s32, f32);
 extern void func_08865A64(UnkObj_A *, s32);
 extern void func_08865A9C(UnkObj_A *, s32);
@@ -188,7 +188,7 @@ void func_09ACECB0_lobby_task(char *self) {
     *(u8 *)(self + 0x482) = 1;
     switch (STEP(self)) {
     case 0:
-        p = *(char **)(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x2F4);
+        p = *(char **)((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x2F4);
         if (p != 0) {
             id = *(u16 *)(p + 0x1E6);
         } else {
@@ -363,7 +363,7 @@ void func_09ACECB0_lobby_task(char *self) {
             *(s16 *)(self + 0x502) = 0;
         } else {
             *(s16 *)(self + 0x504) = 0xA;
-            p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+            p = (char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
             pos.x = *(f32 *)(p + 0x200);
             pos.y = *(f32 *)(p + 0x204);
             pos.z = *(f32 *)(p + 0x208);
@@ -523,7 +523,7 @@ void func_09ACECB0_lobby_task(char *self) {
         break;
     case 0x78:
         *(s16 *)(self + 0x504) = 0xA;
-        p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+        p = (char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
         pos.x = *(f32 *)(p + 0x200);
         pos.y = *(f32 *)(p + 0x204);
         pos.z = *(f32 *)(p + 0x208);

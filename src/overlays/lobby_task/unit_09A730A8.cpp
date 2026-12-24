@@ -51,7 +51,7 @@ extern void func_088C32E8(Unk09A4F060 *);
 extern void func_088C3324(Unk09A4F060 *);
 extern void func_088C3364(Unk09A4F060 *);
 extern void func_088C33E8(Unk09A4F060 *);
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09C1C030(char *);
 extern u8 func_09C1C058(char *);
 extern void func_09C1C0F0(char *, s32);
@@ -74,7 +74,7 @@ static inline u8 busy(void) {
 }
 
 extern "C" void func_09A730A8_lobby_task(char *arg0) {
-    func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    (char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     switch (STATE(arg0)) {
     case 0:
         *(s32 *)D_09B22D70_lobby_task = 0x27;

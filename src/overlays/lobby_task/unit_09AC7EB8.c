@@ -52,7 +52,7 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
 extern Unk089CC438 *D_089CC438;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_0884FB38(Unk089CC438 *, s32);
 extern void func_08865A64(Actor *, s32);
 extern void func_08865A9C(Actor *, s32);
@@ -61,7 +61,7 @@ extern void func_09ABD3B8_lobby_task(Actor *, s32, u16);
 
 void func_09AC7EB8_lobby_task(Actor *self, s8 kind) {
     s32 *t = &D_09B22D70_lobby_task->unk0;
-    char *p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    char *p = (char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
 
     switch (self->unk1D5) {
     case 0:

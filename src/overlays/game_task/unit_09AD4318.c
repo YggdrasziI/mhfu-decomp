@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AD4318_game_task.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 
 /* func_09AD4318_game_task (game_task.ovl, ULES01213)
@@ -184,7 +185,7 @@ static inline void vec_set(Vec *v, f32 x, f32 y, f32 z) {
 }
 
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 u8 func_09AD4318_game_task(char *self, f32 range, f32 height, u16 ang) {
     f32 best;
@@ -212,7 +213,7 @@ u8 func_09AD4318_game_task(char *self, f32 range, f32 height, u16 ang) {
     best = 0.0f;
     found = 0xFF;
     for (i = 0; i < 4; i++) {
-        e = func_088DCEBC(D_09A4F0C4, i);
+        e = (char *)func_088DCEBC(D_09A4F0C4, i);
         if (e == 0) {
             continue;
         }
@@ -252,7 +253,7 @@ u8 func_09AD4318_game_task(char *self, f32 range, f32 height, u16 ang) {
     }
     if (found != 0xFF) {
         *(u8 *)(self + 0x542) = found;
-        *(char **)(self + 0x2F4) = func_088DCEBC(D_09A4F0C4, *(u8 *)(self + 0x542));
+        *(char **)(self + 0x2F4) = (char *)func_088DCEBC(D_09A4F0C4, *(u8 *)(self + 0x542));
         *(f32 *)(self + 0x2C4) = best;
         e = *(char **)(self + 0x2F4);
         if (e != 0) {

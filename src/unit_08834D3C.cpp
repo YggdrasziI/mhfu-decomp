@@ -5,6 +5,7 @@
  *
  * C++: flag tests keep their `sltu` (bool).
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_main.h"
 #include "unk_ui.h"
@@ -22,7 +23,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A4F0C4 *D_09A4F0C4;
 
-extern s32 func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_088D897C(s32);
 extern void func_088277DC(Unk089CBBEC *, s32);
 extern s32 func_0881C884(Unk089CBBEC *arg0);
@@ -34,7 +35,7 @@ extern s32 func_0881E8F8(Unk089CBBEC *arg0);
 extern s32 func_08838AB4(Unk089CBBEC *, u8, u8);
 
 s32 func_08834D3C(Unk089CBBEC *arg0, u8 arg1) {
-    s32 obj = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    UnkObj_A *obj = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     s32 ret = 1;
 
     switch (arg1) {
@@ -42,22 +43,22 @@ s32 func_08834D3C(Unk089CBBEC *arg0, u8 arg1) {
         ret = func_0881C884(arg0);
         break;
     case 1:
-        func_088D897C(obj);
+        func_088D897C((s32 )obj);
         ret = func_0881C944(arg0);
         break;
     case 9:
-        func_088D897C(obj);
+        func_088D897C((s32 )obj);
         ret = func_0881E8F8(arg0);
         break;
     case 2:
         ret = func_0881CA34(arg0);
         break;
     case 7:
-        func_088277DC(arg0, obj);
+        func_088277DC(arg0, (s32 )obj);
         ret = func_0881CAC8(arg0);
         break;
     case 8:
-        func_088D897C(obj);
+        func_088D897C((s32 )obj);
         ret = func_0881CB0C(arg0);
         break;
     case 5:
@@ -126,7 +127,7 @@ s32 func_08834D3C(Unk089CBBEC *arg0, u8 arg1) {
         break;
     case 12:
         if ((bool) (D_08A631A0->unkF7A57C & 1) == 1) {
-            if ((u8) func_08838AB4(arg0, *(u8 *)(obj + 0x298), *(u8 *)(obj + 0x299)) == 0) {
+            if ((u8) func_08838AB4(arg0, obj->unk298, obj->unk299) == 0) {
                 if ((bool) (arg0->unk530->unk614 & 8) == 0) {
                     ((char *)arg0)[0x57E] = 0;
                     ((char *)arg0)[0x57F] = 0;

@@ -74,7 +74,7 @@ extern s32 D_08A62C54;
 extern char D_09BFC948_game_task[];
 extern s16 *D_09BFBEA8_game_task[];
 
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern u8 func_088D6A54(UnkObj_A *, u8);
 extern s16 func_088DA398(UnkObj_A *, u8);
@@ -139,7 +139,7 @@ void func_09B68318_game_task(Obj *o) {
     Vec r;
 
     ok = 0;
-    e = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, o->f15);
+    e = func_088DCEBC(D_09A4F0C4, o->f15);
     func_09B674C0_game_task(o, e, o->kind, D_09BFC948_game_task);
     if (o->f8B & 1) {
         switch (o->f26) {

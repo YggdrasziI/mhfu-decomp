@@ -34,7 +34,7 @@ extern s32 D_09CFBBC8;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk08A62D8C *D_08A62D8C;
 
-extern char *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_08885870(Unk08A62D8C *, s32, s32);
 extern void func_08885530(Unk08A62D8C *, s32);
 extern void func_088807CC(Unk08A62D8C *, u16);
@@ -134,7 +134,7 @@ static inline s32 busy(void) {
 
 s32 func_08874C58(char *arg0) {
     Unk089CC438 *g;
-    char *s2;
+    UnkObj_A *s2;
     s32 id;
     u8 kind;
     s32 k;
@@ -233,10 +233,10 @@ s32 func_08874C58(char *arg0) {
                     *cnt += 1;
                 }
             }
-            cnt = (u16 *)((char *)(*(u8 *)(s2 + 0x1E8) * 2) + (s32)(char *)D_089CC438 + 0x67D80);
+            cnt = (u16 *)((char *)(s2->unk1E8 * 2) + (s32)(char *)D_089CC438 + 0x67D80);
             if (*cnt < 9999) {
                 *cnt += 1;
-                n = *(u8 *)(s2 + 0x1E8);
+                n = s2->unk1E8;
                 val = *(u16 *)((char *)(n * 2) + (s32)(char *)D_089CC438 + 0x67D80);
                 if (val % 100 == 0) {
                     func_088585E8(D_089CC438, (char *)&D_08A62C7C->unk684, 0x10, n, val / 100);
@@ -279,7 +279,7 @@ s32 func_08874C58(char *arg0) {
                           *(u16 *)(((char *)D_08A62C7C->unk68) + 0x18));
         } else {
             *(s32 *)(arg0 + 0xA0) = 0xC;
-            func_088D8900((UnkObj_A *)s2);
+            func_088D8900((UnkObj_A *)(char *)s2);
             func_088765C0(arg0);
             func_088588BC(D_089CC438, (char *)&D_08A62C7C->unk684, 1,
                           *(u16 *)(((char *)D_08A62C7C->unk68) + 0x18));
@@ -290,7 +290,7 @@ s32 func_08874C58(char *arg0) {
         if (func_08823E18(D_089CBBEC, 1) == 0) {
             *(s32 *)(arg0 + 0xA0) += 1;
             func_0884D790(D_089CC01C, 0x10, 1);
-            func_088D8900((UnkObj_A *)s2);
+            func_088D8900((UnkObj_A *)(char *)s2);
         }
         func_08824B14(D_089CBBEC, 0);
         break;
@@ -314,7 +314,7 @@ s32 func_08874C58(char *arg0) {
         if (func_08823E18(D_089CBBEC, 1) == 0) {
             *(s32 *)(arg0 + 0xA0) += 1;
             func_0884D790(D_089CC01C, 0x10, 1);
-            func_088D8900((UnkObj_A *)s2);
+            func_088D8900((UnkObj_A *)(char *)s2);
         }
         func_08824B14(D_089CBBEC, 0);
         break;
@@ -387,7 +387,7 @@ s32 func_08874C58(char *arg0) {
         break;
     case 14:
         if ((u8)func_08877100(arg0) == 1) {
-            func_088D8900((UnkObj_A *)s2);
+            func_088D8900((UnkObj_A *)(char *)s2);
             *(s32 *)(arg0 + 0xA0) += 1;
             func_0884D790(D_089CC01C, 0x10, 1);
         }
