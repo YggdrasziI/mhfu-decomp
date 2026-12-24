@@ -3,6 +3,7 @@
 
 #include "unk_camera.h"
 #include "unk_game.h"
+#include "unk_net.h"
 #include "unk_nodes.h"
 #include "unk_quest.h"
 #include "unk_save.h"
@@ -28,7 +29,7 @@ typedef struct Unk08A631A0 {
     /* 0xF0AAB8 */ char unkF0AAB8[0x4]; /* D_089CBBE8 */
     /* 0xF0AABC */ char unkF0AABC[0x7C]; /* D_08A62C60 */
     /* 0xF0AB38 */ char unkF0AB38[0x10]; /* D_09A1FDDC */
-    /* 0xF0AB48 */ char unkF0AB48[0x1B68]; /* D_09A0B544 */
+    /* 0xF0AB48 */ Unk09A0B544 unkF0AB48; /* D_09A0B544 */
     /* 0xF0C6B0 */ char unkF0C6B0[0x180]; /* D_09A1DAEC */
     /* 0xF0C830 */ Unk089CBBE4 unkF0C830; /* D_089CBBE4 */
     /* 0xF0D600 */ char unkF0D600[0x160]; /* func_088607A8 */
