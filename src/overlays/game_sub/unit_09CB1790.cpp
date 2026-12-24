@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CB1790_game_sub.
  */
+#include "unk_sound.h"
 #include "unk_game.h"
 
 /* func_09CB1790_game_sub (game_sub.ovl, ULES01213)
@@ -126,18 +127,18 @@ static inline void vec_add(Vec *a, Vec *b, Vec *dst) {
 
 extern "C" {
 
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern Unk089CC438 *D_089CC438;
 
 extern s32 func_08866284(Owner *);
-extern void func_08885494(s32, s32, s32, s32, s32);
-extern void func_08884CD4(s32);
+extern void func_08885494(Unk08A62D8C *, s32, s32, s32, s32);
+extern void func_08884CD4(Unk08A62D8C *);
 extern f32 func_088575C0(Unk089CC438 *, Vec *, Vec *);
-extern void func_08884C9C(s32, f32);
+extern void func_08884C9C(Unk08A62D8C *, f32);
 extern s32 func_09C556E0_game_sub(Owner *, s32, s32, Vec *, s32, s32);
 extern void func_09ACB3E0(Owner *, s32, s32, s32, s32, Vec *, s32);
-extern void func_08884748(s32, s32, s32, s32, s32, Vec *, s32, s32, s32);
-extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
+extern void func_08884748(Unk08A62D8C *, s32, s32, s32, s32, Vec *, s32, s32, s32);
+extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 
 void func_09CB1790_game_sub(Obj *o) {
     Vec v;

@@ -8,6 +8,7 @@
  * D_089CC438 + 0x6397C / + 0x55ECA are indexed as arrays. Optimized for speed: the
  * divisions by 60 are multiplications.
  */
+#include "unk_sound.h"
 #include "unk_net.h"
 #include "unk_main.h"
 #pragma optimize_for_size off
@@ -24,12 +25,12 @@ extern char *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A0B544 *D_09A0B544;
 extern s32 D_08A62C6C;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 
 extern s32 func_0884FB6C(s32);
 extern void func_0884FC0C(char *, s32);
-extern void func_088854A0(s32, s32, s32);
-extern int func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern void func_088854A0(Unk08A62D8C *, s32, s32);
+extern int func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_08876574(char *);
 extern void memcpy(void *, void *, s32);
 

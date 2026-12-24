@@ -7,6 +7,7 @@
  *
  * C++: two virtual calls returning an s32 tested as u8.
  */
+#include "unk_sound.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -17,16 +18,16 @@ extern "C" {
 
 extern V40 *D_089CC434;
 
-extern void func_088825FC(char *);
-extern void func_08882750(char *);
-extern void func_08881A30(char *);
-extern void func_08881CE0(char *);
-extern void func_08882014(char *);
-extern void func_088823B0(char *);
+extern void func_088825FC(Unk08A62D8C *);
+extern void func_08882750(Unk08A62D8C *);
+extern void func_08881A30(Unk08A62D8C *);
+extern void func_08881CE0(Unk08A62D8C *);
+extern void func_08882014(Unk08A62D8C *);
+extern void func_088823B0(Unk08A62D8C *);
 
-void func_08881840(char *arg0) {
+void func_08881840(Unk08A62D8C *arg0) {
     if ((u8)D_089CC434->vfunc_40(2) == 0) {
-        switch (*(s32 *)(arg0 + 0x8B94)) {
+        switch (arg0->unk8B94) {
         case 1:
             func_088825FC(arg0);
             break;
@@ -36,7 +37,7 @@ void func_08881840(char *arg0) {
         }
     }
     if ((u8)D_089CC434->vfunc_38() == 0) {
-        switch (*(s32 *)(arg0 + 0x8B94)) {
+        switch (arg0->unk8B94) {
         case 2:
             func_08881A30(arg0);
             break;

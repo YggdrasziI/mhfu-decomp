@@ -3,6 +3,7 @@
  * Owns the pointer to member at 0x09B036D0 ({0, -1, func_09A6CF80_lobby_task}).
  * Owns the pointer to member at 0x09B036E0 ({0, -1, func_09A78518_lobby_task}).
  */
+#include "unk_sound.h"
 #include "unk_stage.h"
 #include "unk_lobby.h"
 #include "unk_net.h"
@@ -48,7 +49,7 @@ extern char *D_089CC01C;
 extern V *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C5C;
-extern char *D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern char *D_08A62D90;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A0B544 *D_09A0B544;
@@ -65,9 +66,9 @@ extern char *D_09B23A98_lobby_task;
 extern void func_0884D790(char *, s16, s32);
 extern void func_08865ADC(UnkObj_A *, s32, s32, s32);
 extern void func_08868678(s32, char *);
-extern void func_088807CC(char *, u16);
-extern void func_08882B58(char *, s32, s32);
-extern void func_088854D0(char *, s32, s32, s32);
+extern void func_088807CC(Unk08A62D8C *, u16);
+extern void func_08882B58(Unk08A62D8C *, s32, s32);
+extern void func_088854D0(Unk08A62D8C *, s32, s32, s32);
 extern void func_088B871C(V *);
 extern void func_088C349C(Unk09A4F060 *);
 extern void func_088C6A90(Unk09A4F060 *);

@@ -4,6 +4,7 @@
  *
  * C++: virtual calls through D_089CC434.
  */
+#include "unk_sound.h"
 #include "unk_save.h"
 
 typedef int s32;
@@ -16,13 +17,13 @@ typedef struct V38_0 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual
 extern "C" {
 
 extern s32 D_08A62C6C;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern V38_0 *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern char *D_089CC01C;
 extern char *D_09A1FDDC;
 
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void memset(void *, s32, s32);
 extern void memcpy(void *, void *, s32);
 extern void func_088BF858(Unk09A44C60 *, s32);

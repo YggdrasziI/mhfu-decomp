@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_sound.h"
 #include "unk_camera.h"
 
 /* func_08884E44: VFPU asm blocks (notes/COMPILER.md, "VFPU in asm blocks"). */
@@ -19,8 +20,8 @@ extern Unk089CBBE4 *D_089CBBE4;
 extern f32 D_089AA35C[];
 extern f32 D_089AA364[];
 
-extern void func_08883384(char *);
-extern s32 func_088849B4(char *, f32 *, s32);
+extern void func_08883384(Unk08A62D8C *);
+extern s32 func_088849B4(Unk08A62D8C *, f32 *, s32);
 extern void func_08814674(Unk089CBBE4 *, float *, float *);
 
 static inline void vec_dist(float *a, float *b, float *out) {
@@ -45,7 +46,7 @@ static inline void cos_vfpu(float *px, float *pr) {
     }
 }
 
-void func_08884E44(char *arg0, f32 *arg1, s32 arg2, s32 *arg3, s32 *arg4) {
+void func_08884E44(Unk08A62D8C *arg0, f32 *arg1, s32 arg2, s32 *arg3, s32 *arg4) {
     f32 dist;
     f32 ang;
     f32 c;
@@ -56,7 +57,7 @@ void func_08884E44(char *arg0, f32 *arg1, s32 arg2, s32 *arg3, s32 *arg4) {
     max = D_089AA364[arg2 * 3];
     func_08883384(arg0);
     *arg3 = func_088849B4(arg0, arg1, arg2);
-    vec_dist(arg1, (f32 *)(arg0 + 0x5623F0), &dist);
+    vec_dist(arg1, (f32 *)(arg0->unk5623F0), &dist);
     d = dist;
     if (d < 0.0f) {
         d = 0.0f;

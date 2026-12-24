@@ -5,6 +5,7 @@
  * by the u16 at +0x470 in the 6-byte table D_089B54B4.
  * Offsets are raw; bounds are a hypothesis.
  */
+#include "unk_sound.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -17,12 +18,12 @@ extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern u8 D_089B54B4[];
 extern Unk089CBBEC *D_089CBBEC;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern s32 D_09A44C5C;
 
 extern char *func_088DCEBC(s32, s32);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern char *func_09A63198_game_task(s32, u16);
 extern s32 func_0883095C(Unk089CBBEC *, char *, s32, s32, s32);
 extern void func_09B628A0_game_task(char *);

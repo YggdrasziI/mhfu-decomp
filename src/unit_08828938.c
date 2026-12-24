@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  * Its jump table (0x08930B10-0x08930B2C) is linked from this unit.
  */
+#include "unk_sound.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -14,11 +15,11 @@ typedef short s16;
 typedef int s32;
 
 extern Unk089CC438 *D_089CC438;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 extern u8 func_08823AE4(char *, u8);
 extern void func_0881C098(Unk089CBBEC *, char *, u16, u8);
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s16 func_08826734(Unk089CBBEC *, s32);
 extern void func_0881C520(Unk089CBBEC *, u16, u16);
 extern s32 func_088D839C(char *, s16);

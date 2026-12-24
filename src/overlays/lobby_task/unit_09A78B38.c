@@ -1,6 +1,7 @@
 /* unit_09A78B38: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A78B38_lobby_task.
  */
+#include "unk_sound.h"
 #include "unk_stage.h"
 #include "unk_game.h"
 
@@ -27,7 +28,7 @@ typedef struct Ent {
     Pair *list;
 } Ent;
 
-extern char *D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern char *D_08A62D90;
 extern char *D_08A62D94;
 extern Unk089CC438 *D_089CC438;
@@ -37,11 +38,11 @@ extern Pair D_09B03C80_lobby_task[];
 extern Pair D_09B03CC8_lobby_task[];
 extern Pair D_09B03CF0_lobby_task[];
 
-extern u8 func_08881970(char *);
+extern u8 func_08881970(Unk08A62D8C *);
 extern u16 func_088C722C(Unk09A4F060 *, s32, u16);
-extern void func_08882A74(char *, s32, s32);
+extern void func_08882A74(Unk08A62D8C *, s32, s32);
 extern u16 func_08886048(char *);
-extern s32 func_088812B4(char *, s32, s32, s32, s32);
+extern s32 func_088812B4(Unk08A62D8C *, s32, s32, s32, s32);
 extern void func_088865B0(char *, s32);
 
 s32 func_09A78B38_lobby_task(char *arg0) {

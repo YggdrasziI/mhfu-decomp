@@ -1,6 +1,7 @@
 /* unit_09D30F78: module em54 (ULES01213)
  * Bounds (hypothesis): one function, func_09D30F78_em54.
  */
+#include "unk_sound.h"
 #include "unk_objects.h"
 
 /* func_09D30F78_em54: per-animation sound/effect events. Dispatches on the
@@ -11,8 +12,8 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-extern s32 D_08A62D8C;
-extern s32 func_0888553C(s32, s32, u16, s32, u16);
+extern Unk08A62D8C *D_08A62D8C;
+extern s32 func_0888553C(Unk08A62D8C *, s32, u16, s32, u16);
 extern s32 func_09ACB520(UnkObj_A *p, s32 n, s32 a, s32 b);
 extern s32 func_09ACB888(UnkObj_A *p, s32 n, s32 a, s32 b, s32 c);
 extern s32 func_09ACB9C8(UnkObj_A *p, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);

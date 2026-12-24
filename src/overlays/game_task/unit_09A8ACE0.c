@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A8ACE0_game_task.
  */
+#include "unk_sound.h"
 #include "unk_main.h"
 #include "unk_objects.h"
 
@@ -14,8 +15,8 @@ extern u8 func_08865BAC(UnkObj_A *);
 extern u8 func_08864348(float, char *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_08866284(UnkObj_A *);
-extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
-extern s32 D_08A62D8C;
+extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
+extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A0 *D_08A631A0;
 
 void func_09A8ACE0_game_task(Unk09A652A0 *p, s32 a) {

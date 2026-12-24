@@ -3,13 +3,15 @@
  * Bounds (hypothesis): one function, func_09C897E8_game_sub.
  * Owns jump table jtbl_09CFA7C0_game_sub (0x09CFA7C0, 0x18 bytes).
  */
+#include "unk_sound.h"
+
 /* game_sub.ovl 0x09C897E8 */
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef int s32;
 
-extern s32 D_08A62D8C;
-extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern Unk08A62D8C *D_08A62D8C;
+extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, s32, s32, u8);
 
 void func_09C897E8_game_sub(char *arg0, s32 arg1) {
     switch (*(u8 *)(arg0 + 0x24)) {

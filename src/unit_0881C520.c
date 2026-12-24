@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_sound.h"
 #include "unk_ui.h"
 
 /* func_0881C520: toggle the byte at 0x537 on pad bits 0x60 (on) / 0x90 (off). */
@@ -10,9 +11,9 @@ typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 
 void func_0881C520(Unk089CBBEC *arg0, u16 a, u16 b)
 {

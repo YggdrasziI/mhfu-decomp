@@ -3,6 +3,7 @@
  * Owns 0x09B035A0-0x09B035FC (.data): two vectors, then four pointers to member
  * {0, -1, func_09A6DDD0_lobby_task}, 16 bytes apart.
  */
+#include "unk_sound.h"
 #include "unk_lobby.h"
 #include "unk_camera.h"
 #include "unk_game.h"
@@ -61,7 +62,7 @@ extern "C" {
 extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern char *D_08A62D90;
 extern char *D_09A4F0C4;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
@@ -74,10 +75,10 @@ extern void func_08813DAC(Unk089CBBE4 *);
 extern s32 func_08813DD8(Unk089CBBE4 *);
 extern void func_0884D790(char *, s16, s32);
 extern void func_0884FAC4(char *, s32);
-extern void func_08882B58(char *, s32, s32);
-extern void func_08882C24(char *, s32, s32, s32);
-extern void func_0888571C(char *, s32, s32);
-extern void func_08885870(char *, s32, s32);
+extern void func_08882B58(Unk08A62D8C *, s32, s32);
+extern void func_08882C24(Unk08A62D8C *, s32, s32, s32);
+extern void func_0888571C(Unk08A62D8C *, s32, s32);
+extern void func_08885870(Unk08A62D8C *, s32, s32);
 extern s32 func_08886064(char *);
 extern char *func_088DCEBC(char *, s32);
 extern void func_09A6C180_lobby_task(char *);

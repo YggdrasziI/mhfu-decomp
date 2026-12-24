@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_sound.h"
 
 /* func_08884CE4 (ULES01213)
  *
@@ -38,7 +39,7 @@ static inline f32 vec_dist(f32 *a, f32 *b) {
     return r;
 }
 
-s32 func_08884CE4(char *arg0, f32 *arg1, f32 *arg2, s32 idx, s32 mode) {
+s32 func_08884CE4(Unk08A62D8C *arg0, f32 *arg1, f32 *arg2, s32 idx, s32 mode) {
     f32 d;
     f32 step;
     f32 max;
@@ -59,7 +60,7 @@ s32 func_08884CE4(char *arg0, f32 *arg1, f32 *arg2, s32 idx, s32 mode) {
             }
         }
     } else if (mode == 2) {
-        d = *(f32 *)(arg0 + 0x562460);
+        d = arg0->unk562460;
         if (d >= max) {
             if (max == 19800.0f) {
                 d = max;

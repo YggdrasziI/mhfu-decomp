@@ -5,6 +5,7 @@
  *
  * C++: virtual calls (vtable slots 0x18, 0x34) on the object at D_089CC434.
  */
+#include "unk_sound.h"
 
 typedef int s32;
 typedef short s16;
@@ -12,12 +13,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 
 typedef struct V34 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual s32 vfunc_18(u16); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24(); virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34(u16, s32, s32, u8, s32, s32); } V34;
-
-typedef struct Rec {
-    u16 id;
-    s16 index;
-    u8 flag;
-} Rec;
 
 extern "C" {
 
@@ -29,28 +24,28 @@ extern s32 func_088DE014(s32, u16);
 extern s32 func_08886664(s32, s32);
 extern s32 func_088DDD9C(s32, s32, s32, s32);
 extern void func_08886638(s32, s32, u16, s32);
-extern void func_08881824(char *);
+extern void func_08881824(Unk08A62D8C *);
 
-void func_088825FC(char *arg0) {
-    Rec *rec = (Rec *)(arg0 + 0x8B2C);
+void func_088825FC(Unk08A62D8C *arg0) {
+    Unk08A62D8C_8B2C *rec = &arg0->unk8B2C;
     s32 slot;
 
-    switch (*(s32 *)(arg0 + 0x8B98)) {
+    switch (arg0->unk8B98) {
     case 0:
-        if (rec->id != 0xFFFF) {
-            slot = func_088DE014(D_09A4F0D0, rec->id);
+        if (rec->unk0 != 0xFFFF) {
+            slot = func_088DE014(D_09A4F0D0, rec->unk0);
             if (slot == -1) {
-                D_089CC434->vfunc_34(rec->id, func_08886664(D_08A62D94, rec->index), -1, rec->flag, 0, 1);
+                D_089CC434->vfunc_34(rec->unk0, func_08886664(D_08A62D94, (s16)rec->unk2), -1, *(u8 *)&rec->unk4, 0, 1);
             } else {
-                func_088DDD9C(D_09A4F0D0, func_08886664(D_08A62D94, rec->index), slot, -1);
+                func_088DDD9C(D_09A4F0D0, func_08886664(D_08A62D94, (s16)rec->unk2), slot, -1);
             }
-            *(s32 *)(arg0 + 0x8B98) += 1;
+            arg0->unk8B98 += 1;
         } else {
             func_08881824(arg0);
         }
         break;
     case 1:
-        func_08886638(D_08A62D94, rec->index, rec->id, D_089CC434->vfunc_18(rec->id));
+        func_08886638(D_08A62D94, (s16)rec->unk2, rec->unk0, D_089CC434->vfunc_18(rec->unk0));
         func_08881824(arg0);
         break;
     }

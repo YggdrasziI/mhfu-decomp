@@ -9,6 +9,7 @@
  * are placeholders. Flag tests keep their `sltu` (bool). Speed setting:
  * the 3-byte copy loops are unrolled.
  */
+#include "unk_sound.h"
 #include "unk_net.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -82,11 +83,11 @@ struct Rec {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern s32 D_09CFBBC8;
 extern Unk09A0B544 *D_09A0B544;
 
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, s32, u8);
 extern s32 func_0881C45C(Unk089CBBEC *, void *, s32, u8);
 extern void func_0881C520(Unk089CBBEC *, s32, u16);

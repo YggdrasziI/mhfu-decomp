@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_sound.h"
 #include "unk_camera.h"
 #include "unk_ui.h"
 
@@ -23,7 +24,7 @@ typedef unsigned short u16;
 typedef float f32;
 
 extern Unk089CBBE4 *D_089CBBE4;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern u16 D_0893B51C;
 extern u16 D_0893B51E;
 extern u16 D_0893B520;
@@ -72,7 +73,7 @@ extern void func_0882C7B4(Unk089CBBEC *, u16, u16, s16, s16, s32, u8, u8, u8, s3
 extern void func_0882B624(Unk089CBBEC *, u16, u16, u8, u8, u8, s32, s32);
 extern void func_0882C11C(Unk089CBBEC *, s32, u16, s16, s16, s32, s32, u8, u8, s32);
 extern void func_0882AF70(Unk089CBBEC *, s32, u16, u16, u16, s32);
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 
 static inline float sin_vfpu(float x) {
     float r;

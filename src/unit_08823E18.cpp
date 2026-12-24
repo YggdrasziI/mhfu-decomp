@@ -9,6 +9,7 @@
  * 0x390 table is indexed as `(char *)(idx * 4) + (s32)base` (index first in
  * the addu), except for the store of the swapped record (`base + idx * 4`).
  */
+#include "unk_sound.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -23,7 +24,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C50;
 extern s32 D_08A62CB4;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern s32 D_09A4F0C4;
 
 extern void func_0881C098(char *, char *, s32, u8);
@@ -39,7 +40,7 @@ extern void func_0885ACA0(s32, u16);
 extern s32 func_0885C498(s32, u16);
 extern s32 func_088790F4(s32);
 extern s32 func_08879158(s32);
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern u16 func_088D72A4(UnkObj_A *, u16, s16, u8);
 extern void func_088D8900(UnkObj_A *);
 extern char *func_088DCEBC(s32, s32);

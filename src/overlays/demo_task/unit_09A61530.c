@@ -1,6 +1,7 @@
 /* unit_09A61530: 0x09A61530-0x09A61B64, overlay demo_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A61530_demo_task.
  */
+#include "unk_sound.h"
 #include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -27,13 +28,13 @@ extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
 extern s32 D_08A62C74;
 extern s32 D_08A62C6C;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern char *D_09C1B720;
 extern u16 D_089ACAEC[];
 
 extern void func_0884D790(char *, s16, s32);
-extern int func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
-extern s32 func_088855C4(s32, s32, s32, s32);
+extern int func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
+extern s32 func_088855C4(Unk08A62D8C *, s32, s32, s32);
 extern void func_09C19440(char *, s32);
 extern void func_09C19838(char *);
 extern void func_09C19B10(char *, s32);

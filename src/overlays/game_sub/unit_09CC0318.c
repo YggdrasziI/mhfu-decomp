@@ -1,6 +1,7 @@
 /* unit_09CC0318: 0x09CC0318-0x09CC03A0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09CC0318_game_sub.
  */
+#include "unk_sound.h"
 
 /* game_sub.ovl: func_09CC0318_game_sub (0x09CC0318, 0x84 bytes).
  * Looks like an inlined destructor chain: on a non-null object, stores
@@ -17,8 +18,8 @@ typedef unsigned int u32;
 extern char D_089BE350[];
 extern char D_089BE1D0[];
 extern char D_089BDB28[];
-extern s32 D_08A62D8C;
-extern void func_08885494(s32, s32, s32, s32, s32);
+extern Unk08A62D8C *D_08A62D8C;
+extern void func_08885494(Unk08A62D8C *, s32, s32, s32, s32);
 
 void *func_09CC0318_game_sub(void *p) {
     if (p != 0) {

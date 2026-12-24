@@ -1,6 +1,7 @@
 /* unit_09A5F280: 0x09A5F280-0x09A5F500, overlay gallery_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F280_gallery_task.
  */
+#include "unk_sound.h"
 #include "unk_game.h"
 
 /* func_09A5F280_gallery_task, overlay gallery_task.ovl (ULES01213)
@@ -33,12 +34,12 @@ extern char *D_089CC01C;
 extern V38_0 *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09A0B540;
-extern char *D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern s32 __ptmf_test(f32 *);
 extern s32 func_08898694(s32, s32, s32);
 extern void func_0884FAFC(Unk089CC438 *, s32);
-extern void func_0888571C(char *, s32, s32);
-extern void func_088807CC(char *, u16);
+extern void func_0888571C(Unk08A62D8C *, s32, s32);
+extern void func_088807CC(Unk08A62D8C *, u16);
 extern void func_0884D790(char *, s16, s32);
 extern s32 func_09A603F8_gallery_task(char *, s8);
 

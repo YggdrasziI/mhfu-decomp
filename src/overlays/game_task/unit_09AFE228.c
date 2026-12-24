@@ -1,16 +1,17 @@
 /* func_09AFE228_game_task: refreshes +0x40C when func_08865BAC accepts the
  * entity, then dispatches func_09B622B0_game_task / func_09B621C8_game_task /
  * func_09B620E8_game_task calls on the state at +0x324. Offsets are raw. */
+#include "unk_sound.h"
 #include "unk_objects.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern u8 func_08865BAC(UnkObj_A *);
-extern s32 func_0888080C(s32 arg0, u16 arg1, s32 arg2);
-extern s32 func_0888553C(s32, s32, u16, s32, u16);
+extern s32 func_0888080C(Unk08A62D8C *arg0, u16 arg1, s32 arg2);
+extern s32 func_0888553C(Unk08A62D8C *, s32, u16, s32, u16);
 extern void func_09B620E8_game_task(char *p, s32 a, s32 b, s32 c);
 extern void func_09B621C8_game_task(UnkObj_A *p, s32 a, s32 b, s32 c);
 extern void func_09B622B0_game_task(UnkObj_A *p, s32 a, s32 b);

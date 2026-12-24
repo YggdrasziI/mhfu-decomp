@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A77DF8_game_task.
  */
+#include "unk_sound.h"
 
 /* func_09A77DF8_game_task: state machine on the byte at +0x120C (14 states,
  * jump table jtbl_09C0C500_game_task, 14 words, owned by this function):
@@ -144,14 +145,14 @@ struct VObj {
 };
 extern "C" {
 extern char *D_09C121B0_game_task;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern char *D_09D1A060;
 extern s32 func_09A83318_game_task(Obj *, s32, s32, s32);
 extern void func_09A75930_game_task(Obj *, s32, s32, s32);
 extern void func_09A85200_game_task(Obj *, V4 *, s32, u8);
 extern s32 func_08866284(Obj *);
-extern void func_08885494(s32, s32, s32, s32, s32);
-extern int func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern void func_08885494(Unk08A62D8C *, s32, s32, s32, s32);
+extern int func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_09A86FF0_game_task(Obj *);
 extern void func_09A85C98_game_task(Obj *);
 extern void func_09A87030_game_task(Obj *);

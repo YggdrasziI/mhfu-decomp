@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_sound.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -17,15 +18,8 @@ extern void func_0887FD04(s32, s32);
 extern void func_0887FD48(s32, s32);
 extern void func_0887FD2C(s32, s32);
 
-typedef struct {
-    u16 unk0;
-    u16 unk2;
-    u16 unk4;
-    u16 unk6;
-} Ids;
-
-s32 func_088808DC(char *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    Ids *p;
+s32 func_088808DC(Unk08A62D8C *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    Unk08A62D8C_8B2C *p;
     u8 changed = 0;
 
     if (func_0887FE3C(D_08A62D84, arg1) == 1) {
@@ -59,13 +53,13 @@ s32 func_088808DC(char *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
             func_0887FD2C(D_08A62D84, arg1);
         }
     }
-    if (*(s32 *)(arg0 + 0x8B94) == 0) {
-        p = (Ids *)(arg0 + 0x8B2C);
+    if (arg0->unk8B94 == 0) {
+        p = &arg0->unk8B2C;
         p->unk6 = arg1;
         p->unk0 = arg2;
         p->unk2 = arg3;
         p->unk4 = arg4;
-        *(s32 *)(arg0 + 0x8B94) = 2;
+        arg0->unk8B94 = 2;
         return 1;
     }
     return 0;

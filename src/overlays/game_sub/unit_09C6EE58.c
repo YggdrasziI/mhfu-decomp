@@ -1,12 +1,13 @@
 /* func_09C6EE58_game_sub (game_sub.ovl, ULES01213) */
+#include "unk_sound.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef int s32;
 typedef unsigned int u32;
 
-extern s32 D_08A62D8C;
-s32 func_08883B54(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
+extern Unk08A62D8C *D_08A62D8C;
+s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
 
 void func_09C6EE58_game_sub(char *p, s32 arg1)
 {

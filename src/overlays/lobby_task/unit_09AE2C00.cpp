@@ -5,6 +5,7 @@
  * One step of the box sort: picks two slots and swaps their contents
  * (item pairs on the first page, equipment records on the second).
  */
+#include "unk_sound.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -64,10 +65,10 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 
 extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, u16, u8);
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern u16 func_09AE8438_lobby_task(Menu *, u16);
 extern void func_09AEA800_lobby_task(Menu *, u16, u16);
 extern u16 func_09AEC4B0_lobby_task(Menu *, u16, u8);

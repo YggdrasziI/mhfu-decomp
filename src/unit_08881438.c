@@ -2,18 +2,13 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_sound.h"
 
 typedef int s32;
 typedef unsigned short u16;
 
-/* Two parallel u16 arrays at offset 0x8B54 of the object (layout hypothesis). */
-typedef struct {
-    u16 unk0[3];
-    u16 unk6[3];
-} UnkPair;
-
-void func_08881438(void *arg0, s32 arg1) {
-    UnkPair *t = (UnkPair *)((char *)arg0 + 0x8B54);
+void func_08881438(Unk08A62D8C *arg0, s32 arg1) {
+    Unk08A62D8C_8B54 *t = &arg0->unk8B54;
 
     t->unk0[arg1] = 0xFFFF;
     t->unk6[arg1] = 0;

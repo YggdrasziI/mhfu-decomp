@@ -2,6 +2,7 @@
  *
  * C++: virtual calls through D_089CC434.
  */
+#include "unk_sound.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -16,7 +17,7 @@ extern V18 *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_089AC3F4[];
 
-s32 func_088816AC(s32 arg0, s32 arg1, s32 arg2) {
+s32 func_088816AC(Unk08A62D8C *arg0, s32 arg1, s32 arg2) {
     Unk089CC438 *p;
     s32 found;
     s32 i;

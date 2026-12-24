@@ -6,6 +6,7 @@
  * one per finishN inline in definition order, and the jump tables
  * jtbl_09CFB468_game_sub (10 words) and jtbl_09CFB490_game_sub (18 words).
  */
+#include "unk_sound.h"
 #include "unk_main.h"
 #include "unk_camera.h"
 #include "unk_objects.h"
@@ -287,7 +288,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A0 *D_08A631A0;
 extern s16 D_09CF7F48_game_sub[];
 extern s16 D_09CF7F20_game_sub[];
@@ -314,9 +315,9 @@ extern f32 func_088526F8(Unk089CC438 *);
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
-extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
-extern void func_08885494(s32, s32, s32, s32, s32);
-extern s32 func_088855C4(s32, s32, s32, s32);
+extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
+extern void func_08885494(Unk08A62D8C *, s32, s32, s32, s32);
+extern s32 func_088855C4(Unk08A62D8C *, s32, s32, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern u8 func_088D1BA8(UnkObj_A *);
 extern s32 func_088D1CA8(UnkObj_A *);

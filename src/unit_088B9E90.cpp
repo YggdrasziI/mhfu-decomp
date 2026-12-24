@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_sound.h"
 #include "unk_main.h"
 
 /* func_088B9E90: state machine on +0x1C (C++ as its siblings unit_088B9BF8). */
@@ -21,14 +22,14 @@ extern float D_089B2B78;
 extern char *D_089CC01C;
 extern char *D_089CC434;
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern char *D_09C1B720;
 extern void func_0884D754(void *, s16, s8, s32);
 extern void func_08890144(Unk08A631A0 *, s32, s32);
 extern s32 func_088901E0(Unk08A631A0 *, s32);
 extern void func_088901F8(Unk08A631A0 *, u16, s32);
 extern u8 func_08890284(s32, u16, s32);
-extern void func_08882A74(char *, s32, s32);
+extern void func_08882A74(Unk08A62D8C *, s32, s32);
 extern u8 func_09C190F0(char *);
 extern u8 func_09C19270(char *);
 

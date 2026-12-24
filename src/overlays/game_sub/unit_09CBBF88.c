@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CBBF88_game_sub.
  */
+#include "unk_sound.h"
 
 /* game_sub.ovl: func_09CBBF88_game_sub (0x09CBBF88, 0x84 bytes).
  * Looks like an inlined destructor chain: stores a vtable-like pointer,
@@ -10,11 +11,11 @@
 
 typedef int s32;
 
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern char D_089BE250[];
 extern char D_089BE1D0[];
 extern char D_089BDB28[];
-extern void func_08885494(s32, s32, s32, s32, s32);
+extern void func_08885494(Unk08A62D8C *, s32, s32, s32, s32);
 
 void *func_09CBBF88_game_sub(void *p) {
     if (p != 0) {

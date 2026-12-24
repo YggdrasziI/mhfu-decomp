@@ -2,13 +2,12 @@
  *
  * C++: virtual call.
  */
+#include "unk_sound.h"
 
 typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef struct V34 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24(); virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34(u16, s32, s32, s32, s32, s32); } V34;
-
-typedef struct Sub { u16 a[4]; u16 b[4]; u16 c[4]; s16 d[4]; char pad20[0xC]; s32 idx; } Sub;
 
 extern "C" {
 
@@ -21,41 +20,41 @@ extern void func_0887FCBC(s32, s32, u16);
 extern void func_0887FCD4(s32, s32, u16);
 extern void func_0887FCEC(s32, s32, u16);
 extern s32 func_0887FFE0(s32, s32);
-extern void func_08881824(char *);
+extern void func_08881824(Unk08A62D8C *);
 
-void func_088823B0(char *arg0) {
-    Sub *base;
+void func_088823B0(Unk08A62D8C *arg0) {
+    Unk08A62D8C_8B64 *base;
     s32 i;
     s32 v;
 
-    base = (Sub *)(arg0 + 0xB6C + 0x7FF8);
-    i = base->idx;
-    switch (*(s32 *)(arg0 + 0x8B98)) {
+    base = &arg0->unk8B64;
+    i = base->unk2C;
+    switch (arg0->unk8B98) {
     case 0:
-        if (base->a[i] != 0xFFFF) {
-            D_089CC434->vfunc_34(base->a[i], func_0887FDAC(D_08A62D84, base->d[i]), -1, 0, 0, 1);
+        if (base->unk0[i] != 0xFFFF) {
+            D_089CC434->vfunc_34(base->unk0[i], func_0887FDAC(D_08A62D84, base->unk18[i]), -1, 0, 0, 1);
         }
-        if (base->c[i] != 0xFFFF) {
-            D_089CC434->vfunc_34(base->c[i], func_0887FDC4(D_08A62D84, base->d[i]), -1, 0, 0, 1);
+        if (base->unk10[i] != 0xFFFF) {
+            D_089CC434->vfunc_34(base->unk10[i], func_0887FDC4(D_08A62D84, base->unk18[i]), -1, 0, 0, 1);
         }
-        (*(s32 *)(arg0 + 0x8B98))++;
+        (arg0->unk8B98)++;
         break;
     case 1:
-        if (base->a[i] != 0xFFFF) {
-            func_0887FCBC(D_08A62D84, base->d[i], base->a[i]);
+        if (base->unk0[i] != 0xFFFF) {
+            func_0887FCBC(D_08A62D84, base->unk18[i], base->unk0[i]);
         }
-        if (base->c[i] != 0xFFFF) {
-            func_0887FCD4(D_08A62D84, base->d[i], base->c[i]);
+        if (base->unk10[i] != 0xFFFF) {
+            func_0887FCD4(D_08A62D84, base->unk18[i], base->unk10[i]);
         }
-        v = func_0887FFE0(D_08A62D84, func_0887FDAC(D_08A62D84, base->d[i]));
-        if (base->b[i] != 0xFFFF) {
-            D_089CC434->vfunc_34(base->b[i], func_0887FDDC(D_08A62D84, base->d[i]), v, 0, 0, 1);
+        v = func_0887FFE0(D_08A62D84, func_0887FDAC(D_08A62D84, base->unk18[i]));
+        if (base->unk8[i] != 0xFFFF) {
+            D_089CC434->vfunc_34(base->unk8[i], func_0887FDDC(D_08A62D84, base->unk18[i]), v, 0, 0, 1);
         }
-        (*(s32 *)(arg0 + 0x8B98))++;
+        (arg0->unk8B98)++;
         break;
     case 2:
-        if (base->b[i] != 0xFFFF) {
-            func_0887FCEC(D_08A62D84, base->d[i], base->b[i]);
+        if (base->unk8[i] != 0xFFFF) {
+            func_0887FCEC(D_08A62D84, base->unk18[i], base->unk8[i]);
         }
         func_08881824(arg0);
         break;

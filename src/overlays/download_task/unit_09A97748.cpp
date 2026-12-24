@@ -3,6 +3,7 @@
  *
  * Services the page browser asks of the game: memory, sounds, save data.
  */
+#include "unk_sound.h"
 #include "unk_main.h"
 #include "unk_save.h"
 
@@ -42,7 +43,7 @@ struct QuestArg {
 extern "C" {
 extern Mgr *D_089CC434;
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern s32 **D_08A62D94;
 extern Unk08A631A0 *D_08A631A0;
 extern s32 D_09A0B540;
@@ -56,9 +57,9 @@ extern void *memcpy(void *, const void *, u32);
 extern void *memset(void *, s32, u32);
 extern int strcpy(char *, char *);
 extern char *func_08851680(Unk089CC438 *, u16);
-extern void func_08882B58(char *, s32, s32);
-extern void func_08882D20(char *, s32, s32);
-extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, u8);
+extern void func_08882B58(Unk08A62D8C *, s32, s32);
+extern void func_08882D20(Unk08A62D8C *, s32, s32);
+extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_08898694(s32, s32, s32);
 extern void func_088987D4(s32, s32);
 extern void func_088BF858(Unk09A44C60 *, s32);

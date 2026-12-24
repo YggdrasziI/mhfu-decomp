@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_sound.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -17,10 +17,10 @@ extern Ent12 D_089AB880[];
 extern Ent12 D_089AB888[];
 extern s32 D_08A62D84;
 
-extern s32 func_08884CE4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+extern s32 func_08884CE4(Unk08A62D8C *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 extern s32 func_0887FBBC(s32);
 
-void func_08885088(s32 arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 *arg4, s32 arg5) {
+void func_08885088(Unk08A62D8C *arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 *arg4, s32 arg5) {
     f32 lim = D_089AB888[arg3].v;
     f32 d;
     f32 *pd;

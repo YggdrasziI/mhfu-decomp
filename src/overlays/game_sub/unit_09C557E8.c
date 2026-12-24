@@ -2,15 +2,16 @@
  *
  * Bounds (hypothesis): one function, func_09C557E8_game_sub.
  */
+#include "unk_sound.h"
 #include "unk_objects.h"
 
 /* func_09C557E8_game_sub: passes a field-derived value and a getter result to func_08885494. */
 typedef signed int s32;
 typedef unsigned short u16;
 
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern s32 func_08866284(UnkObj_A *);
-extern void func_08885494(s32, s32, s32, s32, s32);
+extern void func_08885494(Unk08A62D8C *, s32, s32, s32, s32);
 
 void func_09C557E8_game_sub(UnkObj_A *p) {
     s32 v = p->unk1E6 + 2;

@@ -8,6 +8,7 @@
  * each, 8-aligned).
  * Names are hypotheses read from the code.
  */
+#include "unk_sound.h"
 #include "unk_main.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
@@ -128,7 +129,7 @@ extern char *D_09D1A060;
 extern Unk09D19760 *D_09D19760;
 extern char *D_09A4F0D0;
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A0 *D_08A631A0;
 extern s8 D_089AA1C8[];
 extern u16 D_09CE5008[];
@@ -160,7 +161,7 @@ extern u8 func_08864408(char *, s32, f32);
 extern u8 func_08865BAC(Owner *);
 extern void func_08865F24(Owner *, Vec *, s16);
 extern s32 func_08866284(Owner *);
-extern void func_08884C9C(char *, f32);
+extern void func_08884C9C(Unk08A62D8C *, f32);
 extern u32 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_088DE060(char *, s32);
 extern s32 func_09ACB3E0_game_task(Owner *, s32, s32, s32, s32, Vec *, s32);

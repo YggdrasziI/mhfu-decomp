@@ -8,6 +8,7 @@
  *
  * C++: the flag tests are bool conversions, and one virtual call.
  */
+#include "unk_sound.h"
 #include "unk_stage.h"
 #include "unk_main.h"
 #include "unk_camera.h"
@@ -41,7 +42,7 @@ extern V38 *D_089CC434;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A62C7C *D_08A62C7C;
-extern char *D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern char *D_08A62D90;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A4F060 *D_09A4F060;
@@ -114,11 +115,11 @@ extern void func_0884FAFC(Unk089CC438 *, s32);
 extern s32 func_0884FB38(Unk089CC438 *, s32);
 extern void func_0884D790(char *, s16, s32);
 extern s32 func_0886BF28(Unk08A62C7C *, u8 *);
-extern void func_08882E24(char *, s32, s32, s32);
-extern void func_08882F58(char *, s32);
-extern void func_08885530(char *, s32);
-extern void func_0888571C(char *, s32, s32);
-extern void func_08885870(char *, s32, s32);
+extern void func_08882E24(Unk08A62D8C *, s32, s32, s32);
+extern void func_08882F58(Unk08A62D8C *, s32);
+extern void func_08885530(Unk08A62D8C *, s32);
+extern void func_0888571C(Unk08A62D8C *, s32, s32);
+extern void func_08885870(Unk08A62D8C *, s32, s32);
 extern void func_08886074(char *, u16);
 extern void func_08895F3C(Unk089CBBEC *);
 extern s32 func_088CD804(char *, char *);

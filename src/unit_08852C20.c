@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_sound.h"
 #include "unk_main.h"
 
 typedef int s32;
@@ -23,12 +24,12 @@ extern s8 D_0899BE2C;
 extern s8 D_0899BE2D;
 extern Unk08A631A0 *D_08A631A0;
 extern s32 D_09A1DB50;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 
 extern s32 func_088902A8(Unk08A631A0 *);
-extern void func_08880760(s32, s32);
-extern void func_08880864(s32, s32);
-extern void func_08880874(s32, s32);
+extern void func_08880760(Unk08A62D8C *, s32);
+extern void func_08880864(Unk08A62D8C *, s32);
+extern void func_08880874(Unk08A62D8C *, s32);
 
 void func_08852C20(char *arg0, s32 arg1) {
     s8 old;

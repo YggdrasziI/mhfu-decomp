@@ -5,6 +5,7 @@
  *
  * C++: virtual call through D_089CC434 (method at 0x34).
  */
+#include "unk_sound.h"
 #include "unk_quest.h"
 #pragma optimize_for_size off
 
@@ -30,10 +31,10 @@ extern void func_0887FCBC(s32, s16, u16);
 extern void func_0887FCD4(s32, s16, u16);
 extern void func_0887FCEC(s32, s16, u16);
 extern s32 func_0887FFE0(s32, s32);
-extern void func_08881824(char *);
+extern void func_08881824(Unk08A62D8C *);
 
-void func_08882014(char *arg0) {
-    char *blk = arg0 + 0x8B64;
+void func_08882014(Unk08A62D8C *arg0) {
+    char *blk = (char *)&arg0->unk8B64;
     s32 i = 0;
     u16 *e;
     s32 r;
@@ -42,7 +43,7 @@ void func_08882014(char *arg0) {
     if (*(s32 *)(blk + 0x28) != 0) {
         i = D_08A62C7C->unk5C0;
     }
-    switch (*(s32 *)(arg0 + 0x8B98)) {
+    switch (arg0->unk8B98) {
     case 0:
         for (; i < *(s32 *)(blk + 0x24); i++) {
             e = (u16 *)(blk + i * 2);
@@ -63,7 +64,7 @@ void func_08882014(char *arg0) {
                 }
             }
         }
-        (*(s32 *)(arg0 + 0x8B98))++;
+        (arg0->unk8B98)++;
         break;
     case 1:
         for (; i < *(s32 *)(blk + 0x24); i++) {
@@ -84,7 +85,7 @@ void func_08882014(char *arg0) {
                 }
             }
         }
-        (*(s32 *)(arg0 + 0x8B98))++;
+        (arg0->unk8B98)++;
         break;
     case 2:
         for (; i < *(s32 *)(blk + 0x24); i++) {

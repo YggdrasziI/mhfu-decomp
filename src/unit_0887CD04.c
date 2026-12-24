@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_sound.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -11,10 +12,10 @@ typedef short s16;
 typedef unsigned short u16;
 
 extern Unk089CC438 *D_089CC438;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 
 extern u16 func_0884FB6C(Unk089CC438 *p);
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 
 s32 func_0887CD04(char *arg0) {
     if (*(s16 *)(arg0 + 0xAA) > 0) {

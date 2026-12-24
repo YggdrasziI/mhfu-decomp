@@ -4,6 +4,7 @@
  * A yes/no page driven by the state word at +0xC (0..3) and the cursor
  * byte at +0x4.
  */
+#include "unk_sound.h"
 #include "unk_ui.h"
 #include "unk_save.h"
 
@@ -13,10 +14,10 @@ typedef unsigned short u16;
 typedef int s32;
 
 extern s32 D_08A62C6C;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern Unk089CBBEC *D_089CBBEC;
 
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_088BA5BC(s32, s32, s32, s32);
 extern void func_088BA494(s32, s32, u16);
 extern void func_088BA2E0(s32, s32, s32, s32);

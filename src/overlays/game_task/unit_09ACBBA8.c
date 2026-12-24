@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09ACBBA8_game_task.
  */
+#include "unk_sound.h"
 #include "unk_objects.h"
 
 /* func_09ACBBA8_game_task (game_task.ovl, ULES01213) */
@@ -19,9 +20,9 @@ extern u8 func_08864348(char *, s32, float);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern u8 func_08865BAC(UnkObj_A *);
 extern s32 func_08866284(UnkObj_A *);
-extern s32 func_08883DE4(char *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, Vec *arg6, s32 arg7, s32 arg8, s32 arg9, u8 arg10);
+extern s32 func_08883DE4(Unk08A62D8C *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, Vec *arg6, s32 arg7, s32 arg8, s32 arg9, u8 arg10);
 
-extern char *D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern s8 D_089AA1C8[];
 extern s8 D_089AB79C[];
 

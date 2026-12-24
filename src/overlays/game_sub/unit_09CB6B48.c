@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CB6B48_game_sub.
  */
+#include "unk_sound.h"
 #include "unk_main.h"
 
 /* func_09CB6B48_game_sub (game_sub.ovl, ULES01213)
@@ -74,11 +75,11 @@ typedef struct Obj {
 } Obj;
 
 extern Unk08A631A0 *D_08A631A0;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern Vec *D_09D1A0E8_game_sub;
 
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
+extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 extern s32 func_08897BD8(Vec *, Vec *, Vec *);
 void func_09CB7DB8_game_sub(Obj *, s32);
 void func_09CB7F40_game_sub(Obj *);

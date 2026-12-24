@@ -1,6 +1,7 @@
 /* unit_09A5F500: 0x09A5F500-0x09A601B8, overlay gallery_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F500_gallery_task.
  */
+#include "unk_sound.h"
 #include "unk_ui.h"
 #include "unk_save.h"
 
@@ -61,7 +62,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern s32 D_08A62C74;
 extern s32 D_08A62C6C;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern char *D_08A631A8;
 extern Unk09A44C60 *D_09A44C60;
 extern s32 D_09A0B540;
@@ -73,7 +74,7 @@ extern u16 D_089ACBF2;
 
 extern s32 __ptmf_test(F3 *);
 extern void func_0884D790(char *, s16, s32);
-extern int func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern int func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern u8 func_088574A4(Unk089CC438 *, s32);
 extern void func_088BA760(Unk09A44C60 *, s32, s32);
 extern void func_08898748(s32, s32);
@@ -81,7 +82,7 @@ extern void func_08890E08(char *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
 extern s32 func_088BD75C(Unk09A44C60 *);
 extern void func_088BA860(Unk09A44C60 *);
-extern void func_08880760(s32, s32);
+extern void func_08880760(Unk08A62D8C *, s32);
 extern void func_09C19228(char *);
 extern s32 func_0884FB38(Unk089CC438 *, s32);
 extern void func_0884FAFC(Unk089CC438 *, s32);

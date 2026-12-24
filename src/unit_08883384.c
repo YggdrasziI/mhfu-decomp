@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_sound.h"
 #include "unk_camera.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -178,32 +179,32 @@ static inline float atan2_vfpu(float y, float x) {
     return r;
 }
 
-void func_08883384(char *arg0) {
+void func_08883384(Unk08A62D8C *arg0) {
     char *e;
     Vec d;
     Vec b;
     Vec a;
 
-    if (*(u8 *)(arg0 + 0x5623E0) == 0) {
-        *(u8 *)(arg0 + 0x5623E0) = 1;
+    if (arg0->unk5623E0 == 0) {
+        arg0->unk5623E0 = 1;
         func_088140C4(D_089CBBE4, &b);
         func_088140E4(D_089CBBE4, &a);
         d.x = a.x - b.x;
         d.y = a.y - b.y;
         d.z = a.z - b.z;
         *(s32 *)&d.w = 0;
-        vec_normalize(&d, (Vec *)(arg0 + 0x562400));
-        *(f32 *)(arg0 + 0x562410) = atan2_vfpu(*(f32 *)(arg0 + 0x562400), *(f32 *)(arg0 + 0x562408));
+        vec_normalize(&d, (Vec *)arg0->unk562400);
+        arg0->unk562410 = atan2_vfpu(arg0->unk562400[0], arg0->unk562400[2]);
         if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 0) {
             if ((u8)func_088CDCF4(D_09A4F06C) != 0 && (u8)func_08813F04(D_089CBBE4) == 1) {
-                vec_scale(&d, (Vec *)(arg0 + 0x562400), 0.0f);
-                vec_add(&b, &d, (Vec *)(arg0 + 0x5623F0));
+                vec_scale(&d, (Vec *)arg0->unk562400, 0.0f);
+                vec_add(&b, &d, (Vec *)arg0->unk5623F0);
                 return;
             }
             if ((u8)func_08813E90(D_089CBBE4) == 0 && func_0887FBBC(D_08A62D84) == 2 &&
                 (e = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28)) != 0) {
-                vec_scale(&d, (Vec *)(arg0 + 0x562400), -150.0f);
-                vec_add((Vec *)(e + 0x200), &d, (Vec *)(arg0 + 0x5623F0));
+                vec_scale(&d, (Vec *)arg0->unk562400, -150.0f);
+                vec_add((Vec *)(e + 0x200), &d, (Vec *)arg0->unk5623F0);
                 return;
             }
         }
@@ -211,18 +212,18 @@ void func_08883384(char *arg0) {
             if (func_0887FBBC(D_08A62D84) == 2) {
                 e = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
                 if (e != 0 && func_08865C88((UnkObj_A *)e, 0x80000) != 0) {
-                    vec_scale(&d, (Vec *)(arg0 + 0x562400), -150.0f);
-                    vec_add((Vec *)(e + 0x200), &d, (Vec *)(arg0 + 0x5623F0));
+                    vec_scale(&d, (Vec *)arg0->unk562400, -150.0f);
+                    vec_add((Vec *)(e + 0x200), &d, (Vec *)arg0->unk5623F0);
                     return;
                 }
             }
-            if ((u8)func_08813E20(D_089CBBE4) == 1 || *(s8 *)(arg0 + 0x562465) == 1) {
-                vec_scale(&d, (Vec *)(arg0 + 0x562400), 0.0f);
-                vec_add(&b, &d, (Vec *)(arg0 + 0x5623F0));
+            if ((u8)func_08813E20(D_089CBBE4) == 1 || arg0->unk562465 == 1) {
+                vec_scale(&d, (Vec *)arg0->unk562400, 0.0f);
+                vec_add(&b, &d, (Vec *)arg0->unk5623F0);
                 return;
             }
         }
-        vec_scale(&d, (Vec *)(arg0 + 0x562400), 250.0f);
-        vec_add(&b, &d, (Vec *)(arg0 + 0x5623F0));
+        vec_scale(&d, (Vec *)arg0->unk562400, 250.0f);
+        vec_add(&b, &d, (Vec *)arg0->unk5623F0);
     }
 }

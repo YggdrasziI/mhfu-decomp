@@ -1,6 +1,7 @@
 /* unit_09AB13C0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB13C0_lobby_task.
  */
+#include "unk_sound.h"
 #include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_save.h"
@@ -12,7 +13,7 @@ typedef int s32;
 
 extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
-extern char *D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A0 *D_08A631A0;
 extern u8 D_09B23A10_lobby_task;
 extern u8 D_09B23A18_lobby_task;
@@ -27,7 +28,7 @@ extern void func_088BA860(Unk09A44C60 *);
 extern void func_088BA5BC(s32, s32, s32, s32);
 extern void func_088BA494(s32, s32, u16);
 extern void func_088BA2E0(s32, s32, s32, s32);
-extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, u8);
+extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_08831F3C(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8);
 
 /* Save dialog: steps +0x1114 (open, wait, confirm, retry); returns 1 (no), 2 (yes) or 0. */

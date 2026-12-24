@@ -2,6 +2,7 @@
  * id at +0x324 into (+0x790)+0x4 when it changed, refreshes +0x40C when
  * func_08865BAC holds, then dispatches on that id: each case schedules timed
  * calls. */
+#include "unk_sound.h"
 #include "unk_objects.h"
 
 typedef unsigned char u8;
@@ -9,10 +10,10 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern u8 func_08865BAC(UnkObj_A *);
-extern s32 func_0888080C(s32 arg0, u16 arg1, s32 arg2);
-extern s32 func_0888553C(s32, s32, u16, s32, u16);
+extern s32 func_0888080C(Unk08A62D8C *arg0, u16 arg1, s32 arg2);
+extern s32 func_0888553C(Unk08A62D8C *, s32, u16, s32, u16);
 extern s32 func_09ACB520(UnkObj_A *p, s32 n, s32 a, s32 b);
 
 void func_09D28988_em21(char *p) {

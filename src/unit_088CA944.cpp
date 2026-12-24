@@ -5,13 +5,14 @@
  * C++: the code only matches when compiled as C++.
  */
 
+#include "unk_sound.h"
 #include "unk_stage.h"
 
 typedef int s32;
 extern "C" {
 
-extern s32 D_08A62D8C;
-extern void func_08885494(s32, s32, s32, s32, s32);
+extern Unk08A62D8C *D_08A62D8C;
+extern void func_08885494(Unk08A62D8C *, s32, s32, s32, s32);
 
 void func_088CA944(Unk09A4F060_0 *arg0) {
     s32 var_s1;

@@ -1,6 +1,7 @@
 /* unit_09A5F280: module edit_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F280_edit_task.
  */
+#include "unk_sound.h"
 #include "unk_main.h"
 #include "unk_ui.h"
 
@@ -26,10 +27,10 @@ extern char *D_089CC01C;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A0 *D_08A631A0;
 extern s32 D_08A62C6C;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 
 extern void func_0884D790(char *, s16, s32);
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_088BA5BC(s32, s32, s32, s32);
 extern void func_088BA4F0(s32, s32, u16);
 extern void func_08831F3C(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8);

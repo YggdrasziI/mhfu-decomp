@@ -7,6 +7,7 @@
 #include "unk_nodes.h"
 #include "unk_quest.h"
 #include "unk_save.h"
+#include "unk_sound.h"
 #include "unk_ui.h"
 
 /* The main object of the program, the object of D_08A631A0, which holds most of the others. The
@@ -21,7 +22,7 @@ typedef struct Unk08A631A0 {
     /* 0x941DC */ char unk941DC[0x24]; /* D_08A62C64 */
     /* 0x94200 */ char unk94200[0x2FC00]; /* D_089CC434 */
     /* 0xC3E00 */ char unkC3E00[0xC80]; /* D_089CBBE0 */
-    /* 0xC4A80 */ char unkC4A80[0x562480]; /* D_08A62D8C, func_08880498 */
+    /* 0xC4A80 */ Unk08A62D8C unkC4A80; /* D_08A62D8C, func_08880498 */
     /* 0x626F00 */ char unk626F00[0x80468]; /* D_08A62C5C, func_088664A8 */
     /* 0x6A7368 */ char unk6A7368[0x228]; /* func_0884B234 */
     /* 0x6A7590 */ char unk6A7590[0x83D830]; /* func_08898540 */

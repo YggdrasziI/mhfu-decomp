@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09ACBCD0_game_task.
  */
+#include "unk_sound.h"
 #include "unk_objects.h"
 
 /* func_09ACBCD0_game_task: when the key test on obj + 0x80 passes and
@@ -19,14 +20,14 @@ typedef struct Vec {
     f32 x, y, z, w;
 } Vec;
 
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern s8 D_089AA1C8[];
 extern s8 D_089AB79C[];
 
 extern u8 func_08864348(f32, char *, s32);
 extern u8 func_08865BAC(UnkObj_A *);
 extern s32 func_08866284(UnkObj_A *);
-extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
+extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 
 s32 func_09ACBCD0_game_task(UnkObj_A *obj, s32 kind, s32 arg2, s32 arg3, f32 x, f32 y, f32 z, f32 w)
 {

@@ -5,7 +5,7 @@
  *
  * Optimized for speed: the division by 100 is a multiplication.
  */
-
+#include "unk_sound.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -13,17 +13,17 @@ typedef unsigned char u8;
 
 extern s32 D_08A62D84;
 
-extern s32 func_088840A8(char *, s32, s32, s32, s32 *, float *);
+extern s32 func_088840A8(Unk08A62D8C *, s32, s32, s32, s32 *, float *);
 extern s32 func_0887FBBC(s32);
-extern void func_088851C8(char *, s32, s32, s32 *, float *);
-extern void func_08884E44(char *, s32, s32, s32 *, s32 *);
-extern s32 func_08880884(char *, s32, s32);
-extern s32 func_088858EC(char *, s32, s32, s32);
-extern s32 func_088808B0(s32 arg0, s32 arg1);
+extern void func_088851C8(Unk08A62D8C *, s32, s32, s32 *, float *);
+extern void func_08884E44(Unk08A62D8C *, s32, s32, s32 *, s32 *);
+extern s32 func_08880884(Unk08A62D8C *, s32, s32);
+extern s32 func_088858EC(Unk08A62D8C *, s32, s32, s32);
+extern s32 func_088808B0(Unk08A62D8C *arg0, s32 arg1);
 extern s32 func_088800C0(s32, s32, s32, s32, s32, s32, s32, s32, s32, float);
-extern s32 func_088838B0(char *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_088838B0(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
-s32 func_08883B54(char *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, u8 arg10) {
+s32 func_08883B54(Unk08A62D8C *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, u8 arg10) {
     s32 val;
     float scale;
     s32 id;
@@ -42,26 +42,26 @@ s32 func_08883B54(char *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
     if (id != -1) {
         arg7 = id;
     }
-    *(s32 *)(arg0 + 0x562438) = arg9;
+    arg0->unk562438 = arg9;
     if (func_0887FBBC(D_08A62D84) == 2) {
         func_088851C8(arg0, arg6, arg7, &val, &fval);
-        val = func_08880884(arg0, val, *(s32 *)(arg0 + 0x5623D0));
+        val = func_08880884(arg0, val, arg0->unk5623D0);
         val = func_088858EC(arg0, val, arg1, arg2);
         if (arg10 == 0 && val <= 0) {
             return -1;
         }
-        n = func_088808B0((s32) arg0, (s32) ((float) val * scale));
+        n = func_088808B0(arg0, (s32) ((float) val * scale));
         arg8 += base;
-        ret = func_088800C0(D_08A62D84, arg1, arg2, arg3, arg4, arg5, n, *(s32 *)(arg0 + 0x562438), n * arg8 / 100, fval);
+        ret = func_088800C0(D_08A62D84, arg1, arg2, arg3, arg4, arg5, n, arg0->unk562438, n * arg8 / 100, fval);
     } else {
         func_08884E44(arg0, arg6, arg7, &val, &val2);
-        val = func_08880884(arg0, (s32) ((float) val * scale), *(s32 *)(arg0 + 0x5623D0));
+        val = func_08880884(arg0, (s32) ((float) val * scale), arg0->unk5623D0);
         val = func_088858EC(arg0, val, arg1, arg2);
         if (arg10 == 0 && val <= 0) {
             return -1;
         }
         arg8 += base;
-        ret = func_088838B0(arg0, arg1, arg2, arg3, arg4, arg5, val, val2, *(s32 *)(arg0 + 0x562438) + 0x2000, arg8);
+        ret = func_088838B0(arg0, arg1, arg2, arg3, arg4, arg5, val, val2, arg0->unk562438 + 0x2000, arg8);
     }
     return ret;
 }

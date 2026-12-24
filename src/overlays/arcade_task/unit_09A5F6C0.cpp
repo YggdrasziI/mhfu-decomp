@@ -1,6 +1,7 @@
 /* unit_09A5F6C0: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F6C0_arcade_task.
  */
+#include "unk_sound.h"
 #include "unk_main.h"
 #include "unk_game.h"
 
@@ -101,7 +102,7 @@ extern s32 D_09A0B540;
 extern u16 D_089B7F0A;
 extern char *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern char *D_08A62D94;
 extern Unk08A631A0 *D_08A631A0;
 extern char *D_09A4F0C4;
@@ -109,10 +110,10 @@ extern char *D_09A4F0D0;
 extern char *D_09CFBC28;
 
 extern void func_0884D790(char *, s16, s32);
-extern s32 func_088808DC(char *, s32, s32, s32, s32);
-extern s32 func_088812B4(char *, s32, s32, s32, s32);
-extern u8 func_08881970(char *);
-extern void func_08882D20(char *, s32, s32);
+extern s32 func_088808DC(Unk08A62D8C *, s32, s32, s32, s32);
+extern s32 func_088812B4(Unk08A62D8C *, s32, s32, s32, s32);
+extern u8 func_08881970(Unk08A62D8C *);
+extern void func_08882D20(Unk08A62D8C *, s32, s32);
 extern void func_088865B0(char *, s32);
 extern s32 func_08898694(s32, s32, s32);
 extern void func_088B96D8(Mgr *, s32, s32);

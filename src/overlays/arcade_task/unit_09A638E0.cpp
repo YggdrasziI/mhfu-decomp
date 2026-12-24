@@ -1,6 +1,7 @@
 /* unit_09A638E0: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A638E0_arcade_task.
  */
+#include "unk_sound.h"
 #include "unk_main.h"
 #include "unk_save.h"
 #pragma optimize_for_size off
@@ -31,7 +32,7 @@ extern char *D_089CC01C;
 extern Work *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C6C;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A0 *D_08A631A0;
 extern char D_08A5C440[];
 extern Unk09A44C60 *D_09A44C60;
@@ -53,7 +54,7 @@ extern u16 D_089B7F84;
 extern void memcpy(void *, const void *, s32);
 extern void func_0884D790(char *, s16, s32);
 extern void func_08850FB8(Unk089CC438 *);
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_088BA760(Unk09A44C60 *, s32, s32);
 extern void func_088BA860(Unk09A44C60 *);
 extern s32 func_088BEEC0(Unk09A44C60 *);

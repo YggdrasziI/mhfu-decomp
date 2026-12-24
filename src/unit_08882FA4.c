@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_sound.h"
 
 typedef signed char s8;
 typedef int s32;
@@ -17,7 +18,7 @@ extern Entry_089AC454 D_089AC454[];
 extern s32 func_0887FF1C(char *arg0);
 extern void func_0887FC40(char *arg0, s32 arg1, char *arg2, char *arg3);
 
-void func_08882FA4(char *arg0, s8 arg1) {
+void func_08882FA4(Unk08A62D8C *arg0, s8 arg1) {
     char *base;
     s32 i;
     Entry_089AC454 *entry;
@@ -25,7 +26,7 @@ void func_08882FA4(char *arg0, s8 arg1) {
     char *end;
     s32 idx;
 
-    base = arg0 + 0x549BD0;
+    base = arg0->unk549BD0;
     idx = func_0887FF1C(D_08A62D84);
     if (idx == -1) {
         return;

@@ -4,6 +4,7 @@
  *
  * One step of the equipment set list: confirm, move the cursor, leave.
  */
+#include "unk_sound.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -66,11 +67,11 @@ typedef struct Set {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern char *D_09B23690_lobby_task;
 extern char *D_09B23698_lobby_task;
 
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_09A7C9A8_lobby_task(char *);
 extern void func_09AA1438_lobby_task(char *);
 extern void func_09AA15E8_lobby_task(char *);

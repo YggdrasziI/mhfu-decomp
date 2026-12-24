@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_sound.h"
 #include "unk_stage.h"
 #include "unk_save.h"
 
@@ -22,7 +23,7 @@ extern "C" {
 
 extern V38 *D_089CC434;
 extern Unk089CC438 *D_089CC438;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern s32 D_08A62C6C;
 extern Unk09A4F060 *D_09A4F060;
 extern char D_09CE4848[];
@@ -30,23 +31,23 @@ extern char D_09CE4848[];
 extern int memset(void *, s32, s32);
 extern int memcpy(void *, void *, s32);
 extern void func_088C1430(Unk09A44C60 *);
-extern void func_08882B58(s32, s32, s32);
-extern int func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern void func_08882B58(Unk08A62D8C *, s32, s32);
+extern int func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_088BA5BC(s32, s32, s32, s32);
 extern void func_088BA494(s32, s32, u16);
 extern void func_088BA2E0(s32, s32, s32, s32);
-extern s32 func_08882C90(s32, s32);
+extern s32 func_08882C90(Unk08A62D8C *, s32);
 extern void func_088C30B8(Unk09A44C60 *, u8, s32);
 extern void func_088BF858(Unk09A44C60 *, s32);
 extern char *func_08851680(Unk089CC438 *, u16);
 extern void func_088BFEF8(Unk09A44C60 *, char *);
 extern void func_088BFE54(Unk09A44C60 *, s32);
-extern void func_08885494(s32, s32, s32, s32, s32);
-extern void func_08882C24(s32, s32, s32, s32);
+extern void func_08885494(Unk08A62D8C *, s32, s32, s32, s32);
+extern void func_08882C24(Unk08A62D8C *, s32, s32, s32);
 extern s32 func_088C0554(Unk09A44C60 *);
 extern void func_088C0594(Unk09A44C60 *, char *);
 extern void func_088C3054(Unk09A44C60 *);
-extern s32 func_088855C4(s32, s32, s32, s32);
+extern s32 func_088855C4(Unk08A62D8C *, s32, s32, s32);
 
 static inline s32 read_choice(Unk09A44C60 *arg0) {
     s32 k;

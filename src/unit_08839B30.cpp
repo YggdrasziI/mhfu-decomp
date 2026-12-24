@@ -4,6 +4,7 @@
  * 0x80110322 branch with a goto: an `||` of the two consecutive codes becomes
  * a range check (`addu; sltiu 2`).
  */
+#include "unk_sound.h"
 #include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_save.h"
@@ -21,13 +22,13 @@ extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A44C60 *D_09A44C60;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern char *D_08A62C64;
 extern char D_089CBBF0[];
 extern char D_0893B398;
 
 extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, s32, u8);
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_088BA760(Unk09A44C60 *, s32, s32);
 extern void func_088BFBEC(Unk09A44C60 *);
 extern s32 func_088BFCF0(Unk09A44C60 *);
@@ -35,7 +36,7 @@ extern void func_088BA860(Unk09A44C60 *);
 extern char *func_08851680(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
 extern void func_088BFEF8(Unk09A44C60 *, char *);
-extern void func_08880760(s32, s32);
+extern void func_08880760(Unk08A62D8C *, s32);
 
 s32 func_08839B30(Unk089CBBEC *arg0, s32 arg1) {
     s32 sel;

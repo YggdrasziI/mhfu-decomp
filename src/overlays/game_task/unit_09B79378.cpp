@@ -1,3 +1,4 @@
+#include "unk_sound.h"
 #include "unk_main.h"
 #include "unk_camera.h"
 #include "unk_game.h"
@@ -141,7 +142,7 @@ extern char *D_09C121B0_game_task;
 extern char *D_09D1A060;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
-extern char *D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A0 *D_08A631A0;
 extern s8 D_089AA1C8[];
 extern s16 D_09C00B58_game_task[];
@@ -161,8 +162,8 @@ extern u8 func_08864348(char *, s32, f32);
 extern void func_08865F24(Owner *, Vec *, s16);
 extern Mtx *func_08865F68(Owner *, s32);
 extern s32 func_08866284(Owner *);
-extern s32 func_08883B54(char *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
-extern void func_08884C9C(char *, f32);
+extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
+extern void func_08884C9C(Unk08A62D8C *, f32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_09ACB3E0_game_task(Owner *, s32, s32, s32, s32, Vec *, s32);
 extern void func_09B67BB8_game_task(Obj *);

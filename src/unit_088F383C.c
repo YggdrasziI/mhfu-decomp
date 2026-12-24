@@ -5,7 +5,7 @@
  * Second part of the pad handling of the nine-entry list of func_088F368C:
  * each entry (+0xE) has its own cursor(s) and limits.
  */
-
+#include "unk_sound.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -15,9 +15,9 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern s32 D_08A62C6C;
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 
 #define S8(o) (*(s8 *)(arg0 + (o)))
 #define SOUND(n) func_08883988(D_08A62D8C, 0, (n), 0, 0, 0, 0, 0, 0)

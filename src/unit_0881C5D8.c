@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_sound.h"
 
 /* func_0881C5D8: toggle a flag on with pad bits 0x60, off with 0x90. */
 
@@ -9,9 +10,9 @@ typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 
 u8 func_0881C5D8(u8 flag, s32 pad)
 {

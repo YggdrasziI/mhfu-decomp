@@ -1,6 +1,6 @@
 /* func_088851C8: heading (radians, 0..2pi) of the direction from the point at
  * +0x5623F0 to a position, relative to the angle at +0x562410. */
-
+#include "unk_sound.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -18,8 +18,8 @@ typedef struct {
 #define VPFXD_SAT_Y .word 0xDE000004
 #define VFIM_S010_M1 .word 0xDF81BC00
 
-extern void func_08883384(char *);
-extern s32 func_088849B4(char *, float *, s32);
+extern void func_08883384(Unk08A62D8C *);
+extern s32 func_088849B4(Unk08A62D8C *, float *, s32);
 
 static inline void vec_normalize(Vec *dst, Vec *src) {
     asm {
@@ -136,18 +136,18 @@ static inline float atan2_vfpu(float y, float x) {
     return r;
 }
 
-void func_088851C8(char *arg0, float *arg1, s32 arg2, s32 *arg3, float *arg4) {
+void func_088851C8(Unk08A62D8C *arg0, float *arg1, s32 arg2, s32 *arg3, float *arg4) {
     Vec v;
     float a;
 
     func_08883384(arg0);
     *arg3 = func_088849B4(arg0, arg1, arg2);
     v.x = arg1[0];
-    v.x -= *(float *)(arg0 + 0x5623F0);
-    v.y = arg1[1] - *(float *)(arg0 + 0x5623F4);
-    v.z = arg1[2] - *(float *)(arg0 + 0x5623F8);
+    v.x -= arg0->unk5623F0[0];
+    v.y = arg1[1] - arg0->unk5623F0[1];
+    v.z = arg1[2] - arg0->unk5623F0[2];
     vec_normalize(&v, &v);
-    a = atan2_vfpu(v.x, v.z) - *(float *)(arg0 + 0x562410);
+    a = atan2_vfpu(v.x, v.z) - arg0->unk562410;
     a = a + 1.5707964f;
     while (a < 0.0f) {
         a += 6.2831855f;

@@ -2,13 +2,15 @@
  *
  * Bounds (hypothesis): one function, func_09C945A8_game_sub.
  */
+#include "unk_sound.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-extern s32 D_08A62D8C;
-extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
+extern Unk08A62D8C *D_08A62D8C;
+extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
 
 void func_09C945A8_game_sub(char *arg0, char *arg1, s16 arg2) {
     switch (arg2) {

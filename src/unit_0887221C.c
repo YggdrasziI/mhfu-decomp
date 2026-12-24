@@ -7,6 +7,7 @@
  * the four arrays through pointers. The byte array is written last in the
  * loop body: written first, its pointer takes another saved register.
  */
+#include "unk_sound.h"
 #include "unk_quest.h"
 #pragma optimize_for_size off
 
@@ -16,15 +17,15 @@ typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern char *D_09A4F0D0;
 extern u16 D_09BC8400[][3];
 extern s16 D_089A8278[][2];
 
-extern void func_08880CF8(s32, s32);
-extern void func_08880D64(s32, s32, u16, u16, u16, u8, s32);
-extern u8 func_08880D94(s32, u16 *, s8);
-extern void func_08880E50(s32, s16 (*)[2], u16 *, u16 *, u16 *, u8 *, s32, s32, s32);
+extern void func_08880CF8(Unk08A62D8C *, s32);
+extern void func_08880D64(Unk08A62D8C *, s32, u16, u16, u16, u8, s32);
+extern u8 func_08880D94(Unk08A62D8C *, u16 *, s8);
+extern void func_08880E50(Unk08A62D8C *, s16 (*)[2], u16 *, u16 *, u16 *, u8 *, s32, s32, s32);
 
 void func_0887221C(Unk08A62C7C *arg0) {
     u16 a[4];

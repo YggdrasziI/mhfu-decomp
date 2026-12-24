@@ -1,6 +1,7 @@
 /* unit_09A60C80: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A60C80_lobby_task.
  */
+#include "unk_sound.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -22,7 +23,7 @@ extern "C" {
 extern char D_089BAFB8;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C5C;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern s32 D_09A4F0C4;
 extern char *D_09B23690_lobby_task;
 
@@ -32,7 +33,7 @@ extern void func_08859C40(void *, char *);
 extern char *func_08864544(s32, char *);
 extern void func_08867B34(char *, char *, u8);
 extern void func_08868778(char *, char *);
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern char *func_088CE05C(Unk088CE05C *);
 extern char *func_088DCEBC(s32, s32);
 extern s32 func_09A7C9A8_lobby_task(char *);

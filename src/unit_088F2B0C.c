@@ -7,6 +7,7 @@
  * of nine entries of func_088F368C, 3 a yes/no question (+0x25), 4 the
  * confirmation. The second half draws the state.
  */
+#include "unk_sound.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -27,7 +28,7 @@ typedef unsigned int u32;
 extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
 extern Unk089CC438 *D_089CC438;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern Unk09B22D70 *D_09B22D70;
 extern u16 D_09B05592;
 extern u16 D_09B0559C;
@@ -44,7 +45,7 @@ extern void func_08827918(Unk089CBBEC *, s32, s32, char *, s32, s32);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_0882DCA0(Unk089CBBEC *, s32, s32, s32, s32, s32);
 extern s32 func_088542EC(char *, char *);
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E08(char *, s8);
 extern void func_08890E38(char *, s8);

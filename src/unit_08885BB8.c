@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_sound.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -9,10 +10,10 @@ typedef unsigned short u16;
 
 extern u8 D_089AC01C[][12];
 
-u8 func_08885BB8(char *arg0, u8 arg1) {
+u8 func_08885BB8(Unk08A62D8C *arg0, u8 arg1) {
     u8 idx;
 
-    switch (*(u16 *)(arg0 + 0x562468)) {
+    switch (arg0->unk562468) {
     case 0x1532:
         idx = 0;
         break;

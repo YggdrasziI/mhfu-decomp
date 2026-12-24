@@ -9,6 +9,7 @@
  * func_088C6B84 clears 0x100 bytes unrolled by 8: optimized for speed
  * (`#pragma optimize_for_size off`, notes/COMPILER.md, "Speed and space").
  */
+#include "unk_sound.h"
 #include "unk_stage.h"
 #include "unk_game.h"
 
@@ -25,12 +26,12 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09CFB798;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern u8 func_09C19580(s32, u16);
-extern s32 func_08883FF0(s32, s32, s32);
-extern void func_08885494(s32, s32, s32, s32, s32);
-extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, u8);
-extern void func_08884748(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883FF0(Unk08A62D8C *, s32, s32);
+extern void func_08885494(Unk08A62D8C *, s32, s32, s32, s32);
+extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern void func_08884748(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, s32);
 
 s32 func_088C6ADC(Unk09A4F060 *arg0) {
     return ((VA8_0 *)arg0->unk0)->vfunc_A8();

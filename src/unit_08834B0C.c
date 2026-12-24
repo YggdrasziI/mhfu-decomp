@@ -2,18 +2,19 @@
  *
  * Bounds (hypothesis): 1 function between unit_0883488C and unit_08834D04.
  */
+#include "unk_sound.h"
 #include "unk_ui.h"
 
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern void func_0881BF80(Unk089CBBEC *, u8 *, s32, u8);
 extern s32 func_08834D3C(Unk089CBBEC *, u8);
 extern u16 func_08835098(Unk089CBBEC *arg0, u8 arg1, s32 arg2);
 extern void func_0883448C(Unk089CBBEC *arg0);
-extern int func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern int func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 
 s32 func_08834B0C(Unk089CBBEC *arg0, s32 arg1) {
     u8 *p = (u8 *)((char *)arg0 + 0x1118);

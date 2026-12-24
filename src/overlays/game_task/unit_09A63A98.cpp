@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A63A98_game_task.
  */
+#include "unk_sound.h"
 #include "unk_stage.h"
 #include "unk_quest.h"
 #include "unk_game.h"
@@ -51,7 +52,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Mgr *D_089CC434;
 extern Unk08A62C7C *D_08A62C7C;
-extern char *D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern char *D_08A62D90;
 extern s32 D_08A62D94;
 extern Unk09A4F060 *D_09A4F060;
@@ -60,23 +61,23 @@ extern Pair D_09CE4848[];
 
 extern s32 func_088C6AD4(Unk09A4F060 *);
 extern s32 func_0886A30C(Unk08A62C7C *, s32);
-extern void func_08882B58(char *, s32, s32);
-extern s32 func_08882C90(char *, s32);
-extern void func_08882F58(char *, s32);
-extern void func_08882EA0(char *, s32, u16, s32, s32);
-extern s32 func_08881458(char *, s32, s32, s32, s32, s32);
-extern s32 func_088819D0(char *);
-extern void func_088817E8(char *, s32, s32);
-extern s32 func_088812B4(char *, s32, s32, s32, s32);
-extern void func_08882E24(char *, s32, u16, s32);
-extern u8 func_08881970(char *);
+extern void func_08882B58(Unk08A62D8C *, s32, s32);
+extern s32 func_08882C90(Unk08A62D8C *, s32);
+extern void func_08882F58(Unk08A62D8C *, s32);
+extern void func_08882EA0(Unk08A62D8C *, s32, u16, s32, s32);
+extern s32 func_08881458(Unk08A62D8C *, s32, s32, s32, s32, s32);
+extern s32 func_088819D0(Unk08A62D8C *);
+extern void func_088817E8(Unk08A62D8C *, s32, s32);
+extern s32 func_088812B4(Unk08A62D8C *, s32, s32, s32, s32);
+extern void func_08882E24(Unk08A62D8C *, s32, u16, s32);
+extern u8 func_08881970(Unk08A62D8C *);
 extern s32 func_08886048(char *);
 extern s32 func_0888617C(char *, s32);
 extern u16 func_0888670C(s32, s32);
-extern void func_08882C24(char *, s32, s32, s32);
+extern void func_08882C24(Unk08A62D8C *, s32, s32, s32);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
-extern s32 func_088855C4(char *, s32, s32, s32);
-extern void func_08885494(char *, s32, s32, s32, s32);
+extern s32 func_088855C4(Unk08A62D8C *, s32, s32, s32);
+extern void func_08885494(Unk08A62D8C *, s32, s32, s32, s32);
 extern s32 func_09A64C20_game_task(Task *);
 extern void func_09A64EB0_game_task(Task *, u16);
 extern void func_09A647C0_game_task(Task *);

@@ -1,6 +1,7 @@
 /* unit_09AFE9A8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AFE9A8_lobby_task.
  */
+#include "unk_sound.h"
 #include "unk_stage.h"
 #pragma optimize_for_size off
 typedef signed char s8;
@@ -15,10 +16,10 @@ typedef struct Vec {
     f32 x, y, z, w;
 } Vec;
 
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F060 *D_09A4F060;
 
-extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
+extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 extern void func_088C5FE4(Unk09A4F060 *, s32, u8, s16);
 
 static inline void play(s32 id) {

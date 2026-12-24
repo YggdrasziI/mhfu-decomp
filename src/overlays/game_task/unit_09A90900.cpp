@@ -1,6 +1,7 @@
 /* unit_09A90900: 0x09A90900-0x09A90C20, overlay game_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A90900_game_task.
  */
+#include "unk_sound.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -74,11 +75,11 @@ struct Obj {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern u16 *func_08856884(Unk089CC438 *, s32);
 extern u8 func_09A6FA00_game_task(char *, u16);
 extern s16 func_088D72A4(UnkObj_A *, u16, s16, u8);
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_09A908F0_game_task(char *);
 extern void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
 extern void func_09A8B478_game_task(char *);

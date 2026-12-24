@@ -1,6 +1,7 @@
 /* unit_09C21D28: 0x09C21D28-0x09C222D0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C21D28_game_sub.
  */
+#include "unk_sound.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -23,7 +24,7 @@ typedef unsigned long long u64;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern Unk09B22D70 *D_09B22D70;
 extern u8 D_09CD0258_game_sub[][6];
 extern u8 D_09CD0110_game_sub[];
@@ -33,7 +34,7 @@ extern u8 func_09C25E70_game_sub(char *, u64);
 extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, u16, s32);
 extern s32 func_0881C398(Unk089CBBEC *, u8 *, u16, u8);
 extern void func_09A7BA50(Unk09B22D70 *, s32);
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 
 static inline s32 get_entry(u32 i)
 {

@@ -7,6 +7,7 @@
  * The switch table is emitted in the object's own data (the original is
  * jtbl_08931734, 36 words).
  */
+#include "unk_sound.h"
 #include "unk_main.h"
 #include "unk_quest.h"
 #include "unk_ui.h"
@@ -30,13 +31,13 @@ extern char *D_08A62CB4;
 extern Unk08A631A0 *D_08A631A0;
 extern s32 D_09CFBBC8;
 extern s32 D_09A4F0C4;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 
 extern char *func_088DCEBC(s32, s32);
-extern void func_08885870(s32, s32, s32);
-extern void func_08885530(s32, s32);
-extern void func_088807CC(s32, u16);
-extern void func_0888571C(s32, s32, s32);
+extern void func_08885870(Unk08A62D8C *, s32, s32);
+extern void func_08885530(Unk08A62D8C *, s32);
+extern void func_088807CC(Unk08A62D8C *, u16);
+extern void func_0888571C(Unk08A62D8C *, s32, s32);
 extern s32 func_08874AB0(char *);
 extern void func_0887D0D0(char *);
 extern void func_0887EA88(char *);
@@ -88,12 +89,12 @@ extern s32 func_0887A950(char *);
 extern void func_0887AFB8(char *);
 extern u8 func_0884FCB0(Unk089CC438 *);
 extern void func_0887CCAC(char *);
-extern void func_08882C24(s32, s32, s32, s32);
+extern void func_08882C24(Unk08A62D8C *, s32, s32, s32);
 extern s32 func_0887CD04(char *);
 extern void func_0887CDFC(char *);
 extern void func_08874A94(char *);
 extern u16 func_0884FB6C(Unk089CC438 *);
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_08877EF0(char *);
 extern u64 func_0887BB48(char *);
 extern void func_0887B7C4(char *);
@@ -117,10 +118,10 @@ extern s32 func_08857294(Unk089CC438 *, s8);
 extern void func_088505E0(Unk089CC438 *, s32);
 extern void func_08850648(Unk089CC438 *, s32);
 extern void func_0884FAC4(char *, s32);
-extern void func_08882B68(s32, s32);
+extern void func_08882B68(Unk08A62D8C *, s32);
 extern void func_0887EBFC(char *);
-extern void func_08882D20(s32, s32, s32);
-extern s32 func_08882F64(s32, s32);
+extern void func_08882D20(Unk08A62D8C *, s32, s32);
+extern s32 func_08882F64(Unk08A62D8C *, s32);
 
 static inline s32 busy(void) {
     s32 st = *(s32 *)(D_089CC01C + 0x1C);

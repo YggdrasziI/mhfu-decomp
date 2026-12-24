@@ -5,6 +5,7 @@
  * compiler does so only for a static function of the same file). C++ because some functions make
  * virtual calls; the functions first matched as C compile to the same code as C++.
  */
+#include "unk_sound.h"
 #include "unk_camera.h"
 #include "unk_ui.h"
 #include "unk_nodes.h"
@@ -1045,12 +1046,12 @@ struct Obj_09D29E90 {
 };
 
 extern Unk09C18FD0 *D_09C18FD0;
-extern char *D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern void func_09B661E8(Unk09C18FD0 *, void *, s32);
 extern void func_09D23210_em75(void *);
 extern void func_09ACD460(UnkObj_A *, void *);
 extern f32 func_088575C0(Unk089CC438 *, void *, void *);
-extern void func_08884C9C(void *, f32);
+extern void func_08884C9C(Unk08A62D8C *, f32);
 extern u8 func_09AD9A10(UnkObj_A *, s32, u8);
 
 void func_09D29E90_em75(Obj_09D29E90 *o) {
@@ -1110,7 +1111,7 @@ typedef struct Obj_09D2A080 {
     s32 flags410; /* 0x410 */
 } Obj_09D2A080;
 
-extern void func_08884CD4(void *);
+extern void func_08884CD4(Unk08A62D8C *);
 
 void func_09D2A080_em75(Obj_09D2A080 *o) {
     switch (o->state) {

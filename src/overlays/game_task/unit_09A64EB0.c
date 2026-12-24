@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A64EB0_game_task.
  */
+#include "unk_sound.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -19,8 +20,8 @@ typedef struct {
 } Obj_09A64EB0;
 
 extern Entry_09CE4F10 D_09CE4F10[];
-extern s32 D_08A62D8C;
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern Unk08A62D8C *D_08A62D8C;
+extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 
 void func_09A64EB0_game_task(Obj_09A64EB0 *p, u16 id)
 {

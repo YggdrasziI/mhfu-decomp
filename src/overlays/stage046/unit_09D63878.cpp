@@ -3,6 +3,7 @@
  * call) and func_09D63888_stage046, which has no label of its own (sizes in
  * config/ULES01213/symbol_addrs.stage046.txt).
  */
+#include "unk_sound.h"
 #include "unk_stage.h"
 #include "unk_camera.h"
 #include "unk_game.h"
@@ -32,7 +33,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern Unk09A4F060 *D_09A4F060;
-extern char *D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern Unk089CBBE4 *D_089CBBE4;
 extern u8 *D_09CFBBF0;
 extern Ent D_09D63F60_stage046[];
@@ -42,8 +43,8 @@ extern s32 func_08813E20(Unk089CBBE4 *);
 extern s32 func_088C6BCC(Unk09A4F060 *, s32, s32, s32, s32, s32, Vec *, s32);
 extern void func_088CA558(char *);
 
-static inline Vec vget(char *p) {
-    return *(Vec *)(p + 0x5623F0);
+static inline Vec vget(Unk08A62D8C *p) {
+    return *(Vec *)&p->unk5623F0[0];
 }
 
 static inline f32 fsqrt(f32 x) {

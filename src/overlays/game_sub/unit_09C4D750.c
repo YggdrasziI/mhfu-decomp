@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09C4D750_game_sub. Owns its jump
  * table at 0x09CF98B8 (11 words).
  */
+#include "unk_sound.h"
 #include "unk_main.h"
 #include "unk_game.h"
 
@@ -44,7 +45,7 @@ typedef struct Obj {
     u8 *u7F4;
 } Obj;
 
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern s32 D_09CD3890_game_sub[3];
@@ -52,7 +53,7 @@ extern s32 D_09CD389C_game_sub[3];
 
 extern s32 func_08851F20(Unk089CC438 *, s32);
 extern s32 func_08866284(Obj *);
-extern s32 func_0888553C(s32, s32, u16, s32, u16);
+extern s32 func_0888553C(Unk08A62D8C *, s32, u16, s32, u16);
 extern u8 func_088D27F4(Obj *);
 extern s32 func_09C55830_game_sub(Obj *, s32, s32);
 extern s32 func_09C55950_game_sub(Obj *, s32, s32, s32);

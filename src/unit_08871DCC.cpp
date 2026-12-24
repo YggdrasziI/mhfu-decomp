@@ -6,6 +6,7 @@
  * C++: virtual call. Optimized for speed. The arrays are written at [count]
  * and read at [i]: the original keeps a pointer for each.
  */
+#include "unk_sound.h"
 #include "unk_quest.h"
 #pragma optimize_for_size off
 
@@ -19,16 +20,16 @@ typedef struct V18 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual v
 
 extern "C" {
 
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern V18 *D_089CC434;
 extern u16 D_09BC8400[][3];
 extern s16 D_089A8278[][2];
 
 extern s32 *func_08869774(Unk08A62C7C *, s32);
-extern void func_08880CF8(s32, s32);
-extern void func_08880D64(s32, s32, u16, u16, u16, u8, s32);
-extern u8 func_08880D94(s32, u16 *, s8);
-extern void func_08880E50(s32, s16 (*)[2], u16 *, u16 *, u16 *, u8 *, s32, s32, s32);
+extern void func_08880CF8(Unk08A62D8C *, s32);
+extern void func_08880D64(Unk08A62D8C *, s32, u16, u16, u16, u8, s32);
+extern u8 func_08880D94(Unk08A62D8C *, u16 *, s8);
+extern void func_08880E50(Unk08A62D8C *, s16 (*)[2], u16 *, u16 *, u16 *, u8 *, s32, s32, s32);
 
 void func_08871DCC(Unk08A62C7C *arg0) {
     u16 a[4];

@@ -4,6 +4,7 @@
  * two initialised vectors (0x09B03A10, 0x09B03A20), pointer to member
  * {0, -1, func_09A77DD0_lobby_task} (0x09B03A30).
  */
+#include "unk_sound.h"
 #include "unk_lobby.h"
 #include "unk_camera.h"
 #include "unk_ui.h"
@@ -30,7 +31,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
-extern char *D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern s32 D_08A62C6C;
 extern char *D_09CFBBF0;
 extern Unk089CBBEC *D_089CBBEC;
@@ -41,10 +42,10 @@ extern char *D_09B23A98_lobby_task;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 
 extern char *func_088DCEBC(s32, s32);
-extern void func_08882C24(char *, s32, s32, s32);
-extern void func_08882B58(char *, s32, s32);
-extern void func_08882F58(char *, s32);
-extern void func_08885530(char *, s32);
+extern void func_08882C24(Unk08A62D8C *, s32, s32, s32);
+extern void func_08882B58(Unk08A62D8C *, s32, s32);
+extern void func_08882F58(Unk08A62D8C *, s32);
+extern void func_08885530(Unk08A62D8C *, s32);
 extern void func_0884D790(char *, s16, s32);
 extern void func_0884FAC4(char *, s32);
 extern void func_08823DB0(Unk089CBBEC *);

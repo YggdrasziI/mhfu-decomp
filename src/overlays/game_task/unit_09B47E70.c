@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B47E70_game_task, and its jump
  * table jtbl_09C0F2B0_game_task (0x09C0F2B0, 88 words, cases 0x3E9-0x440).
  */
+#include "unk_sound.h"
 #include "unk_objects.h"
 
 /* func_09B47E70_game_task: refreshes the word at +0x40C when
@@ -16,10 +17,10 @@ typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern u8 func_08865BAC(UnkObj_A *);
-extern s32 func_0888080C(s32 arg0, u16 arg1, s32 arg2);
-extern s32 func_0888553C(s32, s32, u16, s32, u16);
+extern s32 func_0888080C(Unk08A62D8C *arg0, u16 arg1, s32 arg2);
+extern s32 func_0888553C(Unk08A62D8C *, s32, u16, s32, u16);
 extern s32 func_09ACB520_game_task(UnkObj_A *p, s32 n, s32 a, s32 b);
 extern s32 func_09ACB6A8_game_task(UnkObj_A *o, s32 frame, s32 id, s32 node);
 extern s32 func_09ACB888_game_task(UnkObj_A *self, s32 n, s32 a, s32 b, s32 c);

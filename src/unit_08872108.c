@@ -7,6 +7,7 @@
  * D_09BC8404 are the second and third columns of D_09BC8400, declared apart as
  * splat names them.
  */
+#include "unk_sound.h"
 #include "unk_quest.h"
 #pragma optimize_for_size off
 
@@ -20,15 +21,15 @@ typedef struct {
     char b[0x2C];
 } Blk;
 
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern u16 D_09BC8400[][3];
 extern u16 D_09BC8402[][3];
 extern u16 D_09BC8404[][3];
 extern s16 D_089A8278[][2];
 
-extern void func_08880CF8(s32, s32);
-extern void func_08880D64(s32, s32, u16, u16, u16, u8, s32);
-extern void func_08881114(s32, s32, u16, u16, u16, u8, s32);
+extern void func_08880CF8(Unk08A62D8C *, s32);
+extern void func_08880D64(Unk08A62D8C *, s32, u16, u16, u16, u8, s32);
+extern void func_08881114(Unk08A62D8C *, s32, u16, u16, u16, u8, s32);
 
 void func_08872108(Unk08A62C7C *arg0, s32 arg1) {
     u16 a;

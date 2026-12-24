@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_sound.h"
 #include "unk_ui.h"
 
 /* func_0881E92C (ULES01213)
@@ -16,11 +17,11 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, u16, u8);
 extern s32 func_088262B0(Unk089CBBEC *);
 extern s32 func_088291B4(Unk089CBBEC *, s32, s32);
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_0882619C(Unk089CBBEC *, u16);
 extern void func_088260D4(Unk089CBBEC *, u16);
 

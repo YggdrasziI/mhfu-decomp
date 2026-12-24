@@ -4,13 +4,14 @@
  * A list of nine entries: the pad moves the cursor (+0xE) up and down, with a
  * sound for each move; the other buttons go to func_088F383C.
  */
+#include "unk_sound.h"
 
 typedef signed char s8;
 typedef unsigned short u16;
 typedef int s32;
 
-extern s32 D_08A62D8C;
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, unsigned char);
+extern Unk08A62D8C *D_08A62D8C;
+extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, unsigned char);
 extern void func_088F383C(char *, u16, char *);
 extern void func_088F6450(char *, char *, s32);
 

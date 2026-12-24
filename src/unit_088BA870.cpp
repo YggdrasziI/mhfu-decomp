@@ -7,6 +7,7 @@
  * A save/load menu state machine (+0xC); the yes/no question block is a
  * static inline helper used five times.
  */
+#include "unk_sound.h"
 #include "unk_stage.h"
 #include "unk_save.h"
 
@@ -28,11 +29,11 @@ extern char *D_09A1FDDC;
 extern Unk09A4F060 *D_09A4F060;
 extern char D_09CE4848[];
 extern s32 D_08A62C6C;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 
 extern int memset(void *, s32, s32);
 extern int memcpy(void *, void *, unsigned int);
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern char *func_08851680(Unk089CC438 *, u16);
 extern void func_088BFEF8(Unk09A44C60 *, char *);
 extern void func_088C1430(Unk09A44C60 *);
@@ -50,11 +51,11 @@ extern s32 func_0884FB38(Unk089CC438 *, s32);
 extern void func_0884FC0C(Unk089CC438 *, s32);
 extern void func_0884FAC4(char *, s32);
 extern void func_088C3054(Unk09A44C60 *);
-extern void func_08882B58(s32, s32, s32);
-extern s32 func_08882C90(s32, s32);
-extern s32 func_088855C4(s32, s32, s32, s32);
-extern void func_08885494(s32, s32, s32, s32, s32);
-extern void func_08882C24(s32, s32, s32, s32);
+extern void func_08882B58(Unk08A62D8C *, s32, s32);
+extern s32 func_08882C90(Unk08A62D8C *, s32);
+extern s32 func_088855C4(Unk08A62D8C *, s32, s32, s32);
+extern void func_08885494(Unk08A62D8C *, s32, s32, s32, s32);
+extern void func_08882C24(Unk08A62D8C *, s32, s32, s32);
 extern void func_0884D790(char *, s16, s32);
 
 static inline s32 read_choice(Unk09A44C60 *p) {

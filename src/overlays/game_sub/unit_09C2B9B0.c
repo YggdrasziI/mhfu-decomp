@@ -1,6 +1,7 @@
 /* unit_09C2B9B0: 0x09C2B9B0-0x09C2BB88, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C2B9B0_game_sub.
  */
+#include "unk_sound.h"
 
 /* func_09C2B9B0_game_sub: a yes/no toggle driven by the pad words
  * D_08A62C74 / D_08A62C6C; returns 1 or 2 on confirm/cancel, 0 otherwise.
@@ -20,8 +21,8 @@ typedef struct Toggle {
 
 extern s32 D_08A62C74;
 extern s32 D_08A62C6C;
-extern s32 D_08A62D8C;
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern Unk08A62D8C *D_08A62D8C;
+extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 
 s32 func_09C2B9B0_game_sub(Toggle *p)
 {

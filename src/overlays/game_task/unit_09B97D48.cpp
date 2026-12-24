@@ -1,6 +1,7 @@
 /* unit_09B97D48: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B97D48_game_task.
  */
+#include "unk_sound.h"
 #include "unk_nodes.h"
 
 /* Releases the object at +0x84 and the entries of the kind (+0xD), stops a
@@ -17,14 +18,14 @@ typedef void (C::*PMF)();
 extern "C" {
 
 extern Unk09C18FD0 *D_09C18FD0_game_task;
-extern char *D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern F2 D_09C0AC90_game_task;
 extern f32 D_09C0AC98_game_task;
 extern s32 __ptmf_test(f32 *);
 extern void func_09B66CF8_game_task(Unk09C18FD0 *, char *);
 extern void func_09B97C48_game_task(char *);
 extern void func_09B97CC8_game_task(char *);
-extern void func_08884CD4(char *);
+extern void func_08884CD4(Unk08A62D8C *);
 
 void func_09B97D48_game_task(char *self) {
     F3 pm;

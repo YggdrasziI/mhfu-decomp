@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_sound.h"
 
 typedef int s32;
 typedef unsigned short u16;
@@ -12,7 +13,7 @@ extern s32 D_08A62D84;
 extern void func_08880384(s32, s32, s32);
 extern void func_088803C4(s32, u16, u16, s16);
 
-void func_0888571C(s32 arg0, s32 arg1, s32 arg2) {
+void func_0888571C(Unk08A62D8C *arg0, s32 arg1, s32 arg2) {
     s32 i;
 
     for (i = 1; i <= 10; i++) {

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09C224C0_game_sub, and its jump
  * table at 0x09CF9438 (10 words).
  */
+#include "unk_sound.h"
 #include "unk_lobby.h"
 #include "unk_game.h"
 
@@ -75,7 +76,7 @@ typedef struct {
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern Unk09B22D70 *D_09B22D70;
 extern char *D_09B23B10;
 extern u16 D_09B052EE;
@@ -85,10 +86,10 @@ extern s32 D_09CFBBC8_game_sub;
 extern s32 func_0884FB6C(Unk089CC438 *);
 extern void func_088511B4(Unk089CC438 *, char *);
 extern void func_08858840(Unk089CC438 *, s32, s32);
-extern void func_08882B58(s32, s32, s32);
-extern void func_08882BB8(s32, s32, s32);
-extern void func_0888571C(s32, s32, s32);
-extern void func_08885870(s32, s32, s32);
+extern void func_08882B58(Unk08A62D8C *, s32, s32);
+extern void func_08882BB8(Unk08A62D8C *, s32, s32);
+extern void func_0888571C(Unk08A62D8C *, s32, s32);
+extern void func_08885870(Unk08A62D8C *, s32, s32);
 extern char *func_09A7B790(Unk09B22D70 *, u16);
 extern void func_09A7BA50(Unk09B22D70 *, s32);
 extern s32 func_09AEE6D0(char *);

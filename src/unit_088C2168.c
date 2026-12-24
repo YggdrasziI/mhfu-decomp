@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_sound.h"
 #include "unk_save.h"
 #pragma optimize_for_size off
 
@@ -15,7 +16,7 @@ typedef int s32;
 
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C6C;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern int memset(void *, s32, s32);
 extern void func_08852A50(Unk089CC438 *);
 extern void func_088C12BC(Unk09A44C60 *, s16);
@@ -29,8 +30,8 @@ extern void func_088BA5BC(s32, s32, s32, s32);
 extern void func_088BA494(s32, s32, u16);
 extern void func_088BA54C(s32, s32, u16);
 extern void func_088BA2E0(s32, s32, s32, s32);
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
-extern s32 func_08883A80(s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
+extern s32 func_08883A80(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32);
 extern void func_088C0940(Unk09A44C60 *, Unk09A44C60_94C *);
 
 static inline u8 any_slot(Unk09A44C60_94C *p) {

@@ -1,6 +1,8 @@
 /* unit_09D1A7F0: module em58 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1A7F0_em58.
  */
+#include "unk_sound.h"
+
 /* func_09D1A7F0_em58 (em58.ovl, ULES01213) */
 #pragma exceptions off
 
@@ -33,8 +35,8 @@ struct Obj {
 
 extern "C" {
 
-extern s32 D_08A62D8C;
-extern void func_088854C4(s32 arg0, s32 arg1, s32 arg2);
+extern Unk08A62D8C *D_08A62D8C;
+extern void func_088854C4(Unk08A62D8C *arg0, s32 arg1, s32 arg2);
 extern void func_09AC8690(Obj *o, s32 a1, s32 a2, u8 a3);
 extern void func_09ADA700(Obj *o);
 

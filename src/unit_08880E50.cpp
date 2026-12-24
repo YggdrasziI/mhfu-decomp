@@ -4,6 +4,7 @@
  *
  * C++: virtual call.
  */
+#include "unk_sound.h"
 #include "unk_quest.h"
 #pragma optimize_for_size off
 
@@ -25,16 +26,16 @@ extern u16 func_0887FE24(s32, s32);
 extern u16 func_0887FE0C(s32, s32);
 extern void func_088802C4(s32, s32, s32);
 extern void func_0887FD64(s32, s32);
-extern void func_0888334C(char *, s32, s32, u32);
-extern void func_088832F8(char *, s32, s32, s32);
+extern void func_0888334C(Unk08A62D8C *, s32, s32, u32);
+extern void func_088832F8(Unk08A62D8C *, s32, s32, s32);
 
-void func_08880E50(char *arg0, u32 *arg1, u16 *arg2, u16 *arg3, u16 *arg4, u8 *arg5, s32 arg6, s32 arg7, u32 *arg8) {
-    char *base;
+void func_08880E50(Unk08A62D8C *arg0, u32 *arg1, u16 *arg2, u16 *arg3, u16 *arg4, u8 *arg5, s32 arg6, s32 arg7, u32 *arg8) {
+    Unk08A62D8C_8B64 *base;
     u8 found;
     s32 i;
     u32 v;
 
-    base = arg0 + 0xB6C + 0x7FF8;
+    base = &arg0->unk8B64;
     for (i = D_08A62C7C->unk5C0; i < arg6; i++) {
         found = 0;
         if (func_0887FE3C(D_08A62D84, arg1[i]) == 1) {
@@ -61,19 +62,19 @@ void func_08880E50(char *arg0, u32 *arg1, u16 *arg2, u16 *arg3, u16 *arg4, u8 *a
             }
         }
         func_0888334C(arg0, 1, arg1[i], v);
-        if (*(s32 *)(arg0 + 0x8B94) == 0) {
-            ((s16 *)base)[i] = arg2[i];
-            ((s16 *)base)[i + 4] = arg3[i];
-            ((s16 *)base)[i + 8] = arg4[i];
-            ((s16 *)base)[i + 12] = arg1[i];
-            base[i + 0x20] = arg5[i];
+        if (arg0->unk8B94 == 0) {
+            base->unk0[i] = arg2[i];
+            base->unk8[i] = arg3[i];
+            base->unk10[i] = arg4[i];
+            base->unk18[i] = arg1[i];
+            base->unk20[i] = arg5[i];
         }
     }
-    if (*(s32 *)(arg0 + 0x8B94) == 0 && arg6 > 0) {
-        *(s32 *)(arg0 + 0x8B94) = 4;
-        *(s32 *)(base + 0x24) = arg6;
-        *(s32 *)(base + 0x28) = D_08A62C7C->unk5C0;
-        func_088832F8(arg0, 1, arg1[*(s32 *)(base + 0x28)], arg1[arg6 - 1]);
+    if (arg0->unk8B94 == 0 && arg6 > 0) {
+        arg0->unk8B94 = 4;
+        base->unk24 = arg6;
+        base->unk28 = D_08A62C7C->unk5C0;
+        func_088832F8(arg0, 1, arg1[base->unk28], arg1[arg6 - 1]);
     }
 }
 

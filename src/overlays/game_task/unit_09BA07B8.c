@@ -1,6 +1,7 @@
 /* unit_09BA07B8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BA07B8_game_task.
  */
+#include "unk_sound.h"
 #pragma optimize_for_size off
 typedef short s16;
 typedef unsigned char u8;
@@ -11,9 +12,9 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern void func_09C670A8(Vec *, s32, s32, f32, Vec *);
-extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
+extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 
 s32 func_09BA07B8_game_task(Vec *pos, s16 kind, f32 scale) {
     s32 loud = 1;

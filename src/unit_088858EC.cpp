@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_sound.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -11,14 +12,14 @@ typedef unsigned short u16;
 
 extern Unk089CC438 *D_089CC438;
 
-extern "C" s32 func_088858EC(char *arg0, s32 arg1, s32 arg2, u32 arg3) {
+extern "C" s32 func_088858EC(Unk08A62D8C *arg0, s32 arg1, s32 arg2, u32 arg3) {
     Unk089CC438 *g = D_089CC438;
     s32 kind;
     s32 flag;
 
     if ((bool)(g->unk6AF14 & 1) == 1) {
         if (g->unk6AF0E == 0xD) {
-            kind = *(signed char *)(arg0 + 0x562466);
+            kind = arg0->unk562466;
             if (kind != 0) {
                 flag = 0;
                 if (arg2 == 3) {

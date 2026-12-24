@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CCA9D0_game_sub.
  */
+#include "unk_sound.h"
 #include "unk_game.h"
 #include "unk_objects.h"
 
@@ -56,13 +57,13 @@ typedef struct Obj {
 
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 
 extern char *func_088DCEBC(s32, s32);
 extern u8 func_08865BAC(UnkObj_A *);
 extern u8 func_08864408(char *, s32, f32);
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
-extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
+extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
+extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 
 static inline void dist3(Vec *b, Vec *a, f32 *out) {
     asm {

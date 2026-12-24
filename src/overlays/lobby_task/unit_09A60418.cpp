@@ -3,6 +3,7 @@
  * The volatile read of +0x30 is only a matching device: the original reads the
  * field again after the comparison.
  */
+#include "unk_sound.h"
 #include "unk_lobby.h"
 #include "unk_camera.h"
 #include "unk_ui.h"
@@ -25,7 +26,7 @@ extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C5C;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern s32 D_09A4F0C4;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern char *D_09B23690_lobby_task;
@@ -35,7 +36,7 @@ extern void func_0881C68C(Unk089CBBEC *, char *, u16, u8);
 extern u16 func_0884FB6C(Unk089CC438 *);
 extern void func_08859C40(void *, char *);
 extern void func_08868778(char *, char *);
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_088DB534(s32, u8);
 extern char *func_088DCEBC(s32, s32);
 extern s32 func_09A609F8_lobby_task(char *, u16);

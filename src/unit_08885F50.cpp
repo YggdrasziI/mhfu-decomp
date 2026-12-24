@@ -4,6 +4,7 @@
  *
  * C++: the code only matches when compiled as C++.
  */
+#include "unk_sound.h"
 #include "unk_game.h"
 
 typedef unsigned short u16;
@@ -12,10 +13,10 @@ typedef int s32;
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern s32 D_08A62D8C;
-extern s32 func_08882B4C(s32, s32);
-extern void func_08882C24(s32, s32, s32, s32);
-extern void func_08882F58(s32, s32);
+extern Unk08A62D8C *D_08A62D8C;
+extern s32 func_08882B4C(Unk08A62D8C *, s32);
+extern void func_08882C24(Unk08A62D8C *, s32, s32, s32);
+extern void func_08882F58(Unk08A62D8C *, s32);
 extern int func_09A63A98(char *);
 
 void func_08885F50(char *arg0) {

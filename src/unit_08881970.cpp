@@ -5,6 +5,7 @@
  *
  * C++: one virtual call returning an s32 tested as u8.
  */
+#include "unk_sound.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -15,8 +16,8 @@ extern "C" {
 
 extern V40 *D_089CC434;
 
-u8 func_08881970(char *arg0) {
-    if ((u8)D_089CC434->vfunc_38() == 1 || *(s32 *)(arg0 + 0x8B94) != 0) {
+u8 func_08881970(Unk08A62D8C *arg0) {
+    if ((u8)D_089CC434->vfunc_38() == 1 || arg0->unk8B94 != 0) {
         return 1;
     }
     return 0;

@@ -4,6 +4,7 @@
  *
  * Optimized for speed: divisions by a constant are multiplications.
  */
+#include "unk_sound.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -20,10 +21,10 @@ typedef struct {
 
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62CB4;
-extern char *D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 
 extern s32 func_0884FB6C(Unk089CC438 *arg0);
-extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, u8);
+extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 
 void func_08848630(Unk089CBBEC *arg0) {
     Unk10 *m;

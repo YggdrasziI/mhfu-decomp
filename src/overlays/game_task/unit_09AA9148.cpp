@@ -1,6 +1,7 @@
 /* unit_09AA9148: overlay game_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09AA9148_game_task.
  */
+#include "unk_sound.h"
 #include "unk_main.h"
 #include "unk_game.h"
 
@@ -38,14 +39,14 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern void func_09A67778_game_task(Obj *, u16, s32, s32);
 extern s32 func_09AA5EB0_game_task(Obj *);
 extern void func_09A8B478_game_task(Obj *);
 extern u8 func_08865CB8(Obj *, s32, s32);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern void func_088DAA54(Obj *);
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_09AA6120_game_task(Obj *);
 extern void func_09AA63B0_game_task(Obj *, s32);
 extern void func_09AA6D70_game_task(Obj *, s32);

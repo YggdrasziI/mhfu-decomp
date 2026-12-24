@@ -1,3 +1,4 @@
+#include "unk_sound.h"
 #include "unk_main.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -107,7 +108,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern s8 D_089AA1C8[];
 extern char *D_09D1A060;
 extern char *D_09D34F88_em54[];
@@ -123,7 +124,7 @@ extern f32 D_09D350B0_em54[];
 extern void func_09B67B98(Obj *);
 extern f32 func_09C3DA00(char *, Vec *);
 extern f32 func_088575C0(Unk089CC438 *, Vec *, Vec *);
-extern void func_08884C9C(char *, f32);
+extern void func_08884C9C(Unk08A62D8C *, f32);
 extern s32 func_08866284(UnkObj_A *);
 extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 extern void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);

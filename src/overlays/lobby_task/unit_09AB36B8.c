@@ -1,6 +1,7 @@
 /* unit_09AB36B8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB36B8_lobby_task.
  */
+#include "unk_sound.h"
 #include "unk_stage.h"
 #include "unk_camera.h"
 #include "unk_objects.h"
@@ -24,15 +25,15 @@ extern s32 *D_09CFBBF0;
 extern Sel *D_09B23938_lobby_task;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09A4F060 *D_09A4F060;
-extern char *D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern u8 func_08864348(char *, s32, f32);
 extern void func_088140E4(Unk089CBBE4 *, Vec *);
 extern void func_08812F18(Unk089CBBE4 *, s32, Vec *);
 extern void func_088C5FE4(Unk09A4F060 *, s32, s32, s32);
 extern s32 func_08866284(UnkObj_A *);
-extern s32 func_08883B54(char *, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
-extern void func_08882E24(char *, s32, s32, s32);
+extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
+extern void func_08882E24(Unk08A62D8C *, s32, s32, s32);
 
 /* Throws an object at frame 104 (camera, effects), then two closing animations. */
 void func_09AB36B8_lobby_task(UnkObj_A *o) {

@@ -7,6 +7,7 @@
  * 20 waits for the byte at D_08A62C60 + 0x74 to clear, 30 is the list of nine
  * entries of func_088F383C (+0xE). The second half draws the state.
  */
+#include "unk_sound.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -20,14 +21,14 @@ typedef unsigned int u32;
 #define SND(n) func_08883988(D_08A62D8C, 0, (n), 0, 0, 0, 0, 0, 0)
 #define DIRTY(a) (*(u8 *)((a) + 0xA72D))
 
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern char *D_08A62C60;
 extern Unk089CC438 *D_089CC438;
 extern char D_09A5E71C[];
 
 extern s32 func_088530C4(Unk089CC438 *, char *, s32);
 extern void func_08868C04(char *, s32, s32, char *, char *, s32, s32);
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_088F383C(char *, u16, char *);
 extern void func_088F56B8(char *, char *, s32);
 extern void func_088F5C88(char *, u32 *);

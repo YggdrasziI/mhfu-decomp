@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C48C30_game_sub.
  */
+#include "unk_sound.h"
 #include "unk_game.h"
 
 /* func_09C48C30_game_sub: timed events of an object by its action id at
@@ -45,7 +46,7 @@ typedef struct F4 {
     F2 b;
 } F4;
 
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern Unk089CC438 *D_089CC438;
 extern F2 D_09CD3880_game_sub;
 extern F2 D_09CD3888_game_sub;
@@ -54,8 +55,8 @@ extern s32 func_08851F20(Unk089CC438 *, s32);
 extern u8 func_08864348(char *, s32, float);
 extern u8 func_08865CB8(Obj *, s32, s32);
 extern s32 func_08866284(Obj *);
-extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, void *, s32, s32, s32, u8);
-extern s32 func_0888553C(s32, s32, u16, s32, u16);
+extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, void *, s32, s32, s32, u8);
+extern s32 func_0888553C(Unk08A62D8C *, s32, u16, s32, u16);
 extern s32 func_09C55830_game_sub(Obj *, s32, s32);
 extern s32 func_09C558C0_game_sub(Obj *, s32, s32);
 extern s32 func_09C55950_game_sub(Obj *, s32, s32, s32);

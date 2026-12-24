@@ -7,6 +7,7 @@
  * (+0x11), a button toggles an entry, another one opens a yes/no question
  * (+0x25), then four steps (+0xD = 4..7) run one after the other.
  */
+#include "unk_sound.h"
 #include "unk_lobby.h"
 #include "unk_net.h"
 #include "unk_main.h"
@@ -19,7 +20,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A0B544 *D_09A0B544;
 extern Unk089CBBEC *D_089CBBEC;
@@ -31,7 +32,7 @@ extern u16 D_09B055A8;
 extern void func_08825DA8(Unk089CBBEC *);
 extern void func_08827918(Unk089CBBEC *, s32, s32, char *, s32, s32);
 extern void func_0882DCA0(Unk089CBBEC *, s32, s32, s32, s32, s32);
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E08(char *, s8);
 extern u16 func_088900C4(Unk08A631A0 *, s32);

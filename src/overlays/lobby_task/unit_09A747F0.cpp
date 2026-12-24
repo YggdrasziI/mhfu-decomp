@@ -1,6 +1,7 @@
 /* unit_09A747F0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A747F0_lobby_task.
  */
+#include "unk_sound.h"
 #include "unk_stage.h"
 #include "unk_lobby.h"
 #include "unk_nodes.h"
@@ -45,7 +46,7 @@ struct VObj {
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern char *D_089CC01C;
-extern char *D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern char *D_08A62D90;
 extern Unk09D19760 *D_09D19760;
 extern char *D_09CFB898;
@@ -56,9 +57,9 @@ extern char *D_09B23A98_lobby_task;
 extern char *func_088DCEBC(s32, s32);
 extern void func_0884D790(char *, s16, s32);
 extern void func_0884D7C8(char *, s16, s32);
-extern void func_08882BB8(char *, s32, s32);
-extern void func_08882E24(char *, s32, u16, s32);
-extern s32 func_08882F64(char *, s32);
+extern void func_08882BB8(Unk08A62D8C *, s32, s32);
+extern void func_08882E24(Unk08A62D8C *, s32, u16, s32);
+extern s32 func_08882F64(Unk08A62D8C *, s32);
 extern u16 func_08886048(char *);
 extern s32 func_08886064(char *);
 extern void func_08886074(char *, u16);

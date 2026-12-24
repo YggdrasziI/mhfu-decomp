@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_sound.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -18,7 +19,7 @@ extern s32 func_0887FF1C(s32);
 extern void func_0887FBC4(s32, s32);
 extern void func_0887FC40(s32, s32, s32, s32);
 
-void func_0888307C(char *arg0, s32 arg1, s32 arg2) {
+void func_0888307C(Unk08A62D8C *arg0, s32 arg1, s32 arg2) {
     s32 sum;
     s32 n;
     s32 end;
@@ -31,7 +32,7 @@ void func_0888307C(char *arg0, s32 arg1, s32 arg2) {
     if (idx == -1) {
         return;
     }
-    sum = (s32)(arg0 + 0x549BD0);
+    sum = (s32)(arg0->unk549BD0);
     n = arg1;
     end = arg2;
     for (i = 0; i < n; i++) {

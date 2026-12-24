@@ -1,6 +1,7 @@
 /* unit_09A5F6E0: module edit_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F6E0_edit_task.
  */
+#include "unk_sound.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -54,13 +55,13 @@ extern VObj *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C58;
 extern char *D_08A62C5C;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern char *D_09A4F0D0;
 extern char D_089BAEFC;
 extern s32 D_09A66C00_edit_task[];
 
 extern void memset(void *, s32, s32);
-extern s32 func_08883A80(s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883A80(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32);
 extern void func_0884B284(char *);
 extern char *func_08859B44(void *, s32, s32);
 extern void func_08859C40(void *, char *);

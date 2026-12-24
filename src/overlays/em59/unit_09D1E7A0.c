@@ -1,6 +1,7 @@
 /* unit_09D1E7A0: module em59 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1E7A0_em59.
  */
+#include "unk_sound.h"
 #include "unk_objects.h"
 
 /* func_09D1E7A0_em59: state 0 starts animation 0x31 and sets the repeat count at
@@ -20,12 +21,12 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern u8 func_08864348(char *, s32, f32);
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern s32 func_08866284(UnkObj_A *);
-extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
+extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09AC7378(UnkObj_A *, s32);
 extern void func_09AC73B0(UnkObj_A *, s32);

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AB2958_game_task.
  */
+#include "unk_sound.h"
 #include "unk_objects.h"
 
 /* func_09AB2958_game_task (game_task.ovl, ULES01213): C++ for the virtual
@@ -22,13 +23,13 @@ struct Obj {
 extern "C" {
 
 extern char *D_08A62C5C;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 
 Obj *func_09AB15D8_game_task(char *, u8);
 void func_09AB2C08_game_task(char *, Obj *);
 s32 func_09AB14E8_game_task(char *, Obj *);
 void func_09AB2CC8_game_task(char *, Obj *, char *);
-s32 func_088855D0(s32, s32);
+s32 func_088855D0(Unk08A62D8C *, s32);
 s32 func_09ACBF40_game_task(Obj *);
 
 Obj *func_09AB2958_game_task(char *arg0, char *arg1) {

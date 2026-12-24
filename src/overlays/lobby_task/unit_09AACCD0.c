@@ -1,6 +1,7 @@
 /* unit_09AACCD0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AACCD0_lobby_task.
  */
+#include "unk_sound.h"
 #include "unk_lobby.h"
 #include "unk_camera.h"
 #include "unk_objects.h"
@@ -157,11 +158,11 @@ static inline s32 heading(Vec *p, Vec *q) {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
-extern char *D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern char *D_08A62D90;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern void func_08813388(Unk089CBBE4 *, s32);
-extern void func_08882C24(char *, s32, s32, s32);
+extern void func_08882C24(Unk08A62D8C *, s32, s32, s32);
 extern void func_08885E3C(char *, s16);
 extern s32 func_08886064(char *);
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);

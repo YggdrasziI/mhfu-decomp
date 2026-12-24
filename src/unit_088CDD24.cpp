@@ -6,6 +6,7 @@
  *
  * C++: virtual calls.
  */
+#include "unk_sound.h"
 #include "unk_camera.h"
 #include "unk_game.h"
 
@@ -42,15 +43,15 @@ extern Unk089CC438 *D_089CC438;
 extern char *D_089CC01C;
 extern V18 *D_089CC434;
 extern Unk089CBBE4 *D_089CBBE4;
-extern char *D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern char *D_08A62D90;
 extern s32 D_08A62D94;
 extern s32 D_09A4F0D0;
 
 extern s32 func_08813E70(Unk089CBBE4 *);
 extern void func_0884D790(char *, s32, s32);
-extern void func_088817E8(char *, s32, s32);
-extern void func_0888291C(char *, s32);
+extern void func_088817E8(Unk08A62D8C *, s32, s32);
+extern void func_0888291C(Unk08A62D8C *, s32);
 extern void func_08886638(s32, s32, u16, s32);
 extern void func_0888664C(s32, s32);
 extern s32 func_08886664(s32, s32);

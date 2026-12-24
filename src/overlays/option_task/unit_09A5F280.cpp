@@ -1,6 +1,7 @@
 /* unit_09A5F280: 0x09A5F280-0x09A5FB60, overlay option_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F280_option_task.
  */
+#include "unk_sound.h"
 #include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_save.h"
@@ -24,7 +25,7 @@ extern V38 *D_089CC434;
 extern char *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern char *D_08A62C64;
 extern s32 D_08A62C6C;
 extern s32 D_08A62C74;
@@ -37,26 +38,26 @@ extern char D_09A60D80_option_task[];
 extern char D_09A60C00_option_task[];
 
 extern void func_0884D790(char *, s16, s32);
-extern s32 func_088812B4(s32, s32, s32, s32, s32);
-extern u8 func_08881970(s32);
-extern void func_08882D20(s32, s32, s32);
+extern s32 func_088812B4(Unk08A62D8C *, s32, s32, s32, s32);
+extern u8 func_08881970(Unk08A62D8C *);
+extern void func_08882D20(Unk08A62D8C *, s32, s32);
 extern s32 func_088BFCF0(Unk09A44C60 *);
 extern void func_088BA860(Unk09A44C60 *);
 extern char *func_08851680(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
 extern void func_088BFEF8(Unk09A44C60 *, char *);
-extern int func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern int func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_08852C20(Unk089CC438 *, s32);
-extern void func_08882AEC(s32, s32, s32);
-extern void func_08882B58(s32, s32, s32);
+extern void func_08882AEC(Unk08A62D8C *, s32, s32);
+extern void func_08882B58(Unk08A62D8C *, s32, s32);
 extern void func_088BA760(Unk09A44C60 *, s32, s32);
 extern void func_088BFBEC(Unk09A44C60 *);
 extern u8 func_088574A4(Unk089CC438 *, s32);
 extern void func_08890E08(char *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
 extern s32 func_088BD75C(Unk09A44C60 *);
-extern void func_08880760(s32, s32);
-extern void func_08882F58(s32, s32);
+extern void func_08880760(Unk08A62D8C *, s32);
+extern void func_08882F58(Unk08A62D8C *, s32);
 extern s32 func_088902A8(Unk08A631A0 *);
 extern void func_09C19228(char *);
 extern u8 func_09C190F0(char *);

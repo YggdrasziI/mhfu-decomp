@@ -2,16 +2,17 @@
  *
  * Bounds (hypothesis): one function, func_09C56740_game_sub.
  */
+#include "unk_sound.h"
 #include "unk_objects.h"
 
 /* func_09C56740_game_sub */
 typedef int s32;
 typedef unsigned char u8;
 
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern u8 func_08864348(float, char *, s32);
 extern s32 func_08866284(UnkObj_A *);
-extern s32 func_08883DE4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, char *arg6, s32 arg7, s32 arg8, s32 arg9, u8 arg10);
+extern s32 func_08883DE4(Unk08A62D8C *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, char *arg6, s32 arg7, s32 arg8, s32 arg9, u8 arg10);
 
 s32 func_09C56740_game_sub(char *arg0, s32 arg1, s32 arg2) {
     s32 r = 0;

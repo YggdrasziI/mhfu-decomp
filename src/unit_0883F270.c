@@ -8,6 +8,7 @@
  * slots of the original. func_088476F4 takes the object pointer read from
  * arg0 + 0x530 as its second argument (it reads $a1).
  */
+#include "unk_sound.h"
 #include "unk_main.h"
 #include "unk_camera.h"
 #include "unk_ui.h"
@@ -24,7 +25,7 @@ extern u8 *D_09A4F06C;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk089CBBE4 *D_089CBBE4;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern void func_08828884(Unk089CBBEC *);
@@ -42,7 +43,7 @@ extern void func_0885683C(Unk089CC438 *);
 extern s32 func_08895FFC(Unk089CBBEC *, u16);
 extern s32 func_08828938(Unk089CBBEC *, u16);
 extern void func_08848D30(Unk089CBBEC *);
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_088476F4(Unk089CBBEC *, u8 *);
 extern void func_08848630(Unk089CBBEC *);
 extern void func_08848E04(Unk089CBBEC *, u16);

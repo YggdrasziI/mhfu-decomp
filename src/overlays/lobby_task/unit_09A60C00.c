@@ -1,6 +1,7 @@
 /* unit_09A60C00: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A60C00_lobby_task.
  */
+#include "unk_sound.h"
 
 typedef int s32;
 typedef short s16;
@@ -9,8 +10,8 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-extern s32 D_08A62D8C;
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern Unk08A62D8C *D_08A62D8C;
+extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 
 u8 func_09A60C00_lobby_task(char *arg0, s32 arg1, s32 arg2) {
     s32 old = arg1;

@@ -1,4 +1,5 @@
 /* func_09D2BF20_em40 */
+#include "unk_sound.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -14,14 +15,14 @@ typedef struct Vec {
 } Vec;
 
 extern Unk089CC438 *D_089CC438;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern s8 D_089AA1C8[];
 extern u8 func_08864348(char *, s32, f32);
 extern u8 func_08864408(char *, s32, f32);
 char *func_0886421C(char *, s32);
 s32 func_08866284(UnkObj_A *);
 void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
-extern void func_08884748(s32, s32, s32, s32, s32, Vec *, s32, s32, s32);
+extern void func_08884748(Unk08A62D8C *, s32, s32, s32, s32, Vec *, s32, s32, s32);
 
 static inline s32 edge(UnkObj_A *p, s32 k, s32 t0, s32 t1) {
     if (func_08864408(p->unk80, k, (f32)t0) != 0 && func_08864408(p->unk80, k, (f32)t1) == 0) {

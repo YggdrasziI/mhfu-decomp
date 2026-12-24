@@ -2,6 +2,7 @@
  * not -1, raises arg1 by an amount chosen from the byte at 0x1E8 and passes
  * it with the remaining arguments to func_08883B54; returns its result
  * (0 otherwise). Unit bounds are a hypothesis. */
+#include "unk_sound.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -9,8 +10,8 @@ typedef short s16;
 typedef unsigned char u8;
 
 extern u8 func_08865BAC(UnkObj_A *);
-extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, u8);
-extern s32 D_08A62D8C;
+extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern Unk08A62D8C *D_08A62D8C;
 
 s32 func_09ACB3E0_game_task(UnkObj_A *p, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     s32 r = 0;

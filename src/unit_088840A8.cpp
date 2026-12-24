@@ -1,3 +1,4 @@
+#include "unk_sound.h"
 #include "unk_stage.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -35,7 +36,7 @@ extern Unk09A4F060 *D_09A4F060;
 
 extern char *func_088DCEBC(s32, s32);
 extern f32 func_09C35790(Vec4 *, Vec4 *, Vec4 *, f32 *);
-extern s32 func_088846F4(char *, f32 *, Vec4 *, s32, s32, f32);
+extern s32 func_088846F4(Unk08A62D8C *, f32 *, Vec4 *, s32, s32, f32);
 
 static inline f32 sqrt_vfpu(f32 x) {
     f32 r;
@@ -73,7 +74,7 @@ static inline f32 vec_dist(Vec4 *a, f32 *b) {
     return r;
 }
 
-s32 func_088840A8(char *arg0, u32 arg1, s32 arg2, f32 *arg3, s32 *arg4, f32 *arg5) {
+s32 func_088840A8(Unk08A62D8C *arg0, u32 arg1, s32 arg2, f32 *arg3, s32 *arg4, f32 *arg5) {
     char *p;
     Entry *e;
     s32 result;
@@ -164,13 +165,13 @@ s32 func_088840A8(char *arg0, u32 arg1, s32 arg2, f32 *arg3, s32 *arg4, f32 *arg
         }
         if (type2 == 2 || type1 >= 3) {
             if ((arg1 >= 7 && arg1 <= 10) || (arg1 == 1 && arg2 == 0x60)) {
-                *(s32 *)(arg0 + 0x562460) = 0;
+                *(s32 *)&arg0->unk562460 = 0;
                 if (type2 == 2) {
-                    *(f32 *)(arg0 + 0x562460) = dist2;
+                    arg0->unk562460 = dist2;
                     if (dist2 >= 3000.0f) {
                         d = func_09C35790(&out60, &v80, &v90, (f32 *)(p + 0x200));
                         if (d >= 1800.0f && d <= 3000.0f) {
-                            *(s32 *)(arg0 + 0x56246C) = 0x41F00000;
+                            *(s32 *)&arg0->unk56246C = 0x41F00000;
                             *arg5 = 0.6f;
                             *arg4 = -1;
                         } else if (d < 1800.0f) {

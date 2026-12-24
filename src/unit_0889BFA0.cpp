@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_sound.h"
 #include "unk_net.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -20,10 +21,10 @@ typedef struct {
 extern "C" {
 extern u8 *D_089CC434;
 extern Unk089CC438 *D_089CC438;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern s32 func_088B3744(u8 *);
 extern void func_0889CD24(Unk09A0B544 *, u8 *);
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void memset(void *, s32, s32);
 void func_0889BFA0(Arg *arg0);
 }

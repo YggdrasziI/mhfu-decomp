@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B2E440_game_task.
  */
+#include "unk_sound.h"
 #include "unk_objects.h"
 
 /* func_09B2E440_game_task: dispatches func_09ACB520_game_task calls keyed
@@ -11,8 +12,8 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-extern s32 D_08A62D8C;
-extern s32 func_0888553C(s32, s32, u16, s32, u16);
+extern Unk08A62D8C *D_08A62D8C;
+extern s32 func_0888553C(Unk08A62D8C *, s32, u16, s32, u16);
 extern s32 func_09ACB520_game_task(UnkObj_A *p, s32 n, s32 a, s32 b);
 
 #define PICK(a, b, c, d) func_0888553C(D_08A62D8C, a, b, c, d)

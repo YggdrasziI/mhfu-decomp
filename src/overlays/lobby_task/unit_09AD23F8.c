@@ -1,6 +1,7 @@
 /* unit_09AD23F8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AD23F8_lobby_task.
  */
+#include "unk_sound.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 
@@ -23,9 +24,9 @@ typedef struct Vec {
 #define F32(o) (*(f32 *)(self + (o)))
 
 extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
-extern s32 func_08883B54(char *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
-extern void func_08884748(char *, s32, s32, s32, s32, Vec *, s32, s32, s32);
-extern char *D_08A62D8C;
+extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
+extern void func_08884748(Unk08A62D8C *, s32, s32, s32, s32, Vec *, s32, s32, s32);
+extern Unk08A62D8C *D_08A62D8C;
 
 void func_09AD23F8_lobby_task(char *self) {
     switch (U8(0x1D5)) {

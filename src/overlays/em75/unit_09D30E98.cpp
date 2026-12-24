@@ -1,6 +1,7 @@
 /* unit_09D30E98: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D30E98_em75.
  */
+#include "unk_sound.h"
 #include "unk_objects.h"
 
 /* State machine on the byte at +0x1D5 (0 to 2) with a 300-frame countdown at
@@ -49,10 +50,10 @@ struct VObj {
 };
 
 extern "C" {
-extern char *D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern void func_09ABAEF0(UnkObj_A *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_08884CD4(char *);
+extern void func_08884CD4(Unk08A62D8C *);
 
 void func_09D30E98_em75(UnkObj_A *p) {
     switch (p->unk1D5) {

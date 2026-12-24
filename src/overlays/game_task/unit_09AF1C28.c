@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AF1C28_game_task.
  */
+#include "unk_sound.h"
 #include "unk_objects.h"
 
 /* func_09AF1C28_game_task: refreshes the state copy at +0x790+4 from +0x324
@@ -13,10 +14,10 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern u8 func_08865BAC(UnkObj_A *);
-extern s32 func_0888080C(s32 arg0, u16 arg1, s32 arg2);
-extern s32 func_0888553C(s32, s32, u16, s32, u16);
+extern s32 func_0888080C(Unk08A62D8C *arg0, u16 arg1, s32 arg2);
+extern s32 func_0888553C(Unk08A62D8C *, s32, u16, s32, u16);
 extern s32 func_09ACB9C8_game_task(UnkObj_A *p, s32 t0, s32 t1, s32 arg3, s32 arg4,
                                    s32 arg5, s32 arg6);
 extern s32 func_09ACBBA8_game_task(UnkObj_A *p, s32 x, s32 id, s32 arg3);

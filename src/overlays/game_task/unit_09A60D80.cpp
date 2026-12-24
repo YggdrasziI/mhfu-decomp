@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A60D80_game_task.
  */
+#include "unk_sound.h"
 #include "unk_stage.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -13,7 +14,7 @@ typedef struct Ent { u16 id; u16 pad[3]; } Ent;
 extern "C" {
 
 extern char *D_08A62D90;
-extern char *D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F060 *D_09A4F060;
 extern char *D_09A4F06C;
 extern Unk089CC438 *D_089CC438;
@@ -24,20 +25,20 @@ extern void func_08886134(char *);
 extern s32 func_0888606C(char *);
 extern s32 func_0888607C(char *, s32);
 extern s32 func_088C6AD4(Unk09A4F060 *);
-extern s32 func_08882CFC(char *, s32);
+extern s32 func_08882CFC(Unk08A62D8C *, s32);
 extern u16 func_08886124(char *);
-extern s32 func_08882C9C(char *, s32);
-extern void func_08882F58(char *, s32);
+extern s32 func_08882C9C(Unk08A62D8C *, s32);
+extern void func_08882F58(Unk08A62D8C *, s32);
 extern void func_08886074(char *, u16);
-extern void func_08882F04(char *, s32, s32);
+extern void func_08882F04(Unk08A62D8C *, s32, s32);
 extern void func_09A65018_game_task(char *, u16);
 extern s32 func_0888612C(char *);
 extern s32 func_088CDD24(char *);
 extern u16 func_09A650D8_game_task(char *);
-extern s32 func_08881458(char *, s32, s32, s32, s32, s32);
+extern s32 func_08881458(Unk08A62D8C *, s32, s32, s32, s32, s32);
 extern u16 func_08886048(char *);
-extern void func_088817E8(char *, s32, s32);
-extern s32 func_088812B4(char *, s32, s32, s32, s32);
+extern void func_088817E8(Unk08A62D8C *, s32, s32);
+extern s32 func_088812B4(Unk08A62D8C *, s32, s32, s32, s32);
 extern u16 func_08886050(char *, u16);
 
 void func_09A60D80_game_task(s32 arg0) {

@@ -5,6 +5,7 @@
  * columns 2, 3 and 4 carry their own splat names (D_089A9450, D_089A9454,
  * D_089A9458) and are declared as separate arrays of the same row type.
  */
+#include "unk_sound.h"
 #include "unk_main.h"
 #include "unk_objects.h"
 
@@ -22,12 +23,12 @@ extern Tbl D_089A9448[];
 extern Tbl D_089A9450[];
 extern Tbl D_089A9454[];
 extern Tbl D_089A9458[];
-extern char *D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A0 *D_08A631A0;
 extern u8 func_08865BAC(UnkObj_A *);
 extern s32 func_08866284(UnkObj_A *);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern s32 func_08883DE4(char *, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
+extern s32 func_08883DE4(Unk08A62D8C *, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
 
 static inline s32 play(char *p, s32 v) {
     return func_08883DE4(D_08A62D8C, 1, v, 0, func_08866284((UnkObj_A *)p), 0, p + 0x200,

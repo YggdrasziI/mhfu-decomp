@@ -1,6 +1,7 @@
 /* unit_09BB0FC8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BB0FC8_game_task.
  */
+#include "unk_sound.h"
 #include "unk_objects.h"
 
 typedef unsigned char u8;
@@ -10,8 +11,8 @@ typedef int s32;
 typedef float f32;
 
 extern u8 D_089B7E18[][3];
-extern s32 D_08A62D8C;
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern Unk08A62D8C *D_08A62D8C;
+extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_09BB1088_game_task(Unk09A652A0 *);
 
 void func_09BB0FC8_game_task(Unk09A652A0 *o, u8 n) {

@@ -10,6 +10,7 @@
  * +0x26 of the header, 6 waits for the text entry of its name, 7 picks a
  * second cell to move the record to.
  */
+#include "unk_sound.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -98,7 +99,7 @@ extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C60;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern Unk09B22D70 *D_09B22D70;
 extern u16 D_09B0559E;
 extern u16 D_09B055A0;
@@ -109,7 +110,7 @@ extern void func_08827918(Unk089CBBEC *, s32, s32, char *, s32, s32);
 extern void func_0882DCA0(Unk089CBBEC *, s32, s32, s32, s32, s32);
 extern s32 func_088530C4(Unk089CC438 *, char *, s32);
 extern void func_08868C04(char *, s32, s32, char *, char *, s32, s32);
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_08890E08(char *, s8);
 extern void func_088BA2E0(s32, s32, s32, s32);
 extern void func_088BA664(s32, s32);

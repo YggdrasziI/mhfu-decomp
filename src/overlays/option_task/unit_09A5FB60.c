@@ -1,6 +1,7 @@
 /* unit_09A5FB60: 0x09A5FB60-0x09A5FD10, overlay option_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A5FB60_option_task.
  */
+#include "unk_sound.h"
 #include "unk_game.h"
 
 /* func_09A5FB60_option_task: steps one option value (index a1) by a signed delta */
@@ -8,13 +9,13 @@ typedef int s32;
 typedef signed char s8;
 
 extern Unk089CC438 *D_089CC438;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern s8 D_09A60C08_option_task[];
 extern s8 D_09A60C09_option_task[];
-extern void func_08880864(s32, s32);
-extern void func_08880874(s32, s32);
-extern void func_08882AEC(s32, s32, s32);
-extern int func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, unsigned char);
+extern void func_08880864(Unk08A62D8C *, s32);
+extern void func_08880874(Unk08A62D8C *, s32);
+extern void func_08882AEC(Unk08A62D8C *, s32, s32);
+extern int func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, unsigned char);
 
 void func_09A5FB60_option_task(void *self, s32 idx, s32 delta)
 {

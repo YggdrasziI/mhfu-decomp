@@ -1,6 +1,7 @@
 /* unit_09A60F50: module edit_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A60F50_edit_task.
  */
+#include "unk_sound.h"
 
 /* Waits for the end of the on-screen keyboard, copies the typed name and goes
  * back to the previous step (+0x4, pointer to member function). */
@@ -20,10 +21,10 @@ typedef void (C::*PMF)();
 extern "C" {
 
 extern char *D_08A62C60;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 
 extern void *memcpy(void *, const void *, u32);
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_09A61E28_edit_task(char *, u8);
 
 void func_09A60F50_edit_task(char *arg0) {

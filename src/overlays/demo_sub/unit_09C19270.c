@@ -1,6 +1,7 @@
 /* unit_09C19270: 0x09C19270-0x09C19348, overlay demo_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C19270_demo_sub.
  */
+#include "unk_sound.h"
 
 /* func_09C19270_demo_sub, overlay demo_sub.ovl (ULES01213). */
 
@@ -20,9 +21,9 @@ extern Ent D_09C1AEA0_demo_sub[];
 extern Ent D_09C1AEA2_demo_sub[];
 extern Ent D_09C1AEA4_demo_sub[];
 extern Ent D_09C1AEA6_demo_sub[];
-extern char *D_08A62D8C;
-extern u8 func_08881970(char *);
-extern s32 func_088808DC(char *, s32, s32, s32, s32);
+extern Unk08A62D8C *D_08A62D8C;
+extern u8 func_08881970(Unk08A62D8C *);
+extern s32 func_088808DC(Unk08A62D8C *, s32, s32, s32, s32);
 s32 func_09C19270_demo_sub(State *s) {
     if (!(s->flags & 2)) {
         if (func_08881970(D_08A62D8C) == 0) {

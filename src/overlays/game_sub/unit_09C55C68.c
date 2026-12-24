@@ -4,6 +4,7 @@
  * The table row is computed again in the loop through the inline row(): with
  * propagation off the compiler steps the first address and keeps a copy.
  */
+#include "unk_sound.h"
 #include "unk_main.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -15,13 +16,13 @@ typedef short s16;
 typedef int s32;
 
 extern Unk089CC438 *D_089CC438;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A0 *D_08A631A0;
 extern char *D_09D1A060_game_sub;
 extern u8 func_08864348(float, char *, s32);
 extern u8 func_08865BAC(UnkObj_A *);
 extern s32 func_08866284(UnkObj_A *);
-extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
+extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 static inline char *row(char *table, s32 k) {

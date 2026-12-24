@@ -4,6 +4,7 @@
  * Owns the pointer to member at 0x09B03650 ({0, -1, func_09A71338_lobby_task}).
  * Owns the pointer to member at 0x09B03660 ({0, -1, func_09A6FB20_lobby_task}).
  */
+#include "unk_sound.h"
 #include "unk_lobby.h"
 #include "unk_net.h"
 #include "unk_ui.h"
@@ -32,7 +33,7 @@ extern s32 D_08A62C74;
 extern Unk089CBBEC *D_089CBBEC;
 extern char *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A0B544 *D_09A0B544;
 extern char *D_09A0FDC4;
 extern char *D_09A1FDDC;
@@ -45,7 +46,7 @@ extern u16 D_09B052FA_lobby_task;
 
 extern s32 sceWlanGetSwitchState(void);
 extern void func_0884D790(char *, s16, s32);
-extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, u8);
+extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_088988EC(Unk09A0B544 *);
 extern void func_08898948(Unk09A0B544 *);
 extern void func_08899874(Unk09A0B544 *, s32);

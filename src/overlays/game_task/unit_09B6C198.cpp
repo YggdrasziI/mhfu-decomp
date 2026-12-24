@@ -4,6 +4,7 @@
  * their calls.
  * Owns the pointers to member at 0x09BFE100, 0x09BFE110 and 0x09BFE120.
  */
+#include "unk_sound.h"
 #include "unk_main.h"
 #include "unk_objects.h"
 #include "unk_nodes.h"
@@ -104,9 +105,9 @@ struct Obj {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
-extern s32 func_08883B54(char *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
+extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 extern s32 func_09B67BE8_game_task(Obj *);
 extern void func_09B642D0_game_task(Unk09C18FD0 *, char *, Vec *, s32, u16, u8);
 extern void func_09B67BB8_game_task(Obj *);

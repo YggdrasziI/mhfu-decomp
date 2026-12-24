@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C55FA0_game_sub.
  */
+#include "unk_sound.h"
 #include "unk_main.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -26,12 +27,12 @@ extern char *D_089A9454[];
 extern char *D_089A9458[];
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern u8 func_08851CC8(Unk089CC438 *, s32);
 extern u8 func_08865BAC(UnkObj_A *);
 extern s32 func_08866284(UnkObj_A *);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
+extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
 
 s32 func_09C55FA0_game_sub(char *arg0, s32 arg1) {
     s8 a;

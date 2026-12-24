@@ -3,6 +3,7 @@
  * State handler keyed by the byte at 0x57E; returns the input flags with
  * bit 0x2000 cleared (hypothesis on meaning).
  */
+#include "unk_sound.h"
 #include "unk_lobby.h"
 #include "unk_net.h"
 #include "unk_ui.h"
@@ -17,7 +18,7 @@ typedef int s32;
 extern s32 D_09A4F0C4;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A0B544 *D_09A0B544;
-extern char *D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern Unk09B22D70 *D_09B22D70;
 extern u16 D_09B04DFE;
 extern Unk089CBBEC *D_089CBBEC;
@@ -28,7 +29,7 @@ extern s32 func_0883B3D4(Unk089CBBEC *, s32);
 extern s32 func_0889D7E8(Unk09A0B544 *, s32);
 extern void func_0883ABE0(Unk089CBBEC *, s32);
 extern void func_0883AE3C(Unk089CBBEC *, s32);
-extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, u8);
+extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern char *func_09A7B790(Unk09B22D70 *, u16);
 extern u8 func_088307BC(Unk089CBBEC *, char *);
 extern void func_0883448C(Unk089CBBEC *);

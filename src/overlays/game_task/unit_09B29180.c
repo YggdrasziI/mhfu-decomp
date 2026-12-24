@@ -2,13 +2,14 @@
  * Bounds (hypothesis): one function, func_09B29180_game_task.
  * Owns jump table jtbl_09C0E8D0_game_task (0x59 words, cases 1001..1089).
  */
+#include "unk_sound.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-extern s32 D_08A62D8C;
-extern s32 func_0888553C(s32, s32, u16, s32, u16);
+extern Unk08A62D8C *D_08A62D8C;
+extern s32 func_0888553C(Unk08A62D8C *, s32, u16, s32, u16);
 extern s32 func_09ACB520_game_task(char *p, s32 n, s32 a, s32 b);
 extern s32 func_09ACB888_game_task(char *self, s32 n, s32 a, s32 b, s32 c);
 

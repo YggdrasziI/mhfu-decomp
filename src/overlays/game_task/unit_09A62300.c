@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A62300_game_task.
  */
+#include "unk_sound.h"
 #include "unk_stage.h"
 #include "unk_main.h"
 #include "unk_nodes.h"
@@ -15,7 +16,7 @@ typedef unsigned short u16;
 extern char *D_09A4F06C;
 extern char *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F060 *D_09A4F060;
 extern s32 D_09A4F0D0;
 extern Unk09D19760 *D_09D19760;
@@ -28,7 +29,7 @@ extern char *D_089CC434;
 
 extern void func_09A62640_game_task(char *);
 extern void func_088CD230(char *);
-extern void func_088807CC(s32, u16);
+extern void func_088807CC(Unk08A62D8C *, u16);
 extern void func_088C349C(Unk09A4F060 *);
 extern void func_088C7064(Unk09A4F060 *);
 extern void func_088C6A90(Unk09A4F060 *);
@@ -48,11 +49,11 @@ extern void func_09AB2FF0_game_task(s32);
 extern void func_088DE458(s32);
 extern void func_088DBB5C(s32);
 extern void func_08867260(char *, s32, s32);
-extern void func_08882F58(s32, s32);
-extern void func_08885530(s32, s32);
+extern void func_08882F58(Unk08A62D8C *, s32);
+extern void func_08885530(Unk08A62D8C *, s32);
 extern void func_088DD91C(s32);
 extern void func_08812264(s32, u8);
-extern void func_088832B4(s32, s32, s32);
+extern void func_088832B4(Unk08A62D8C *, s32, s32);
 
 /* 0 when the state word is 0 or 3, else 1 (inline helper, needed for the beqzl/bnel shape). */
 static inline s32 h(s32 x)

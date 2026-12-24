@@ -1,6 +1,7 @@
 /* unit_09A5FA80: module edit_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A5FA80_edit_task.
  */
+#include "unk_sound.h"
 #include "unk_save.h"
 
 /* Message pages of the save / load dialog (state at +0x1C, current message at
@@ -22,15 +23,15 @@ typedef void (C::*PMF)();
 extern "C" {
 
 extern s32 D_08A62C6C;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A44C60 *D_09A44C60;
 extern s32 D_09BD2100_edit_task;
 extern s32 D_09BD2108_edit_task;
 extern s32 D_09BD2110_edit_task;
 extern char D_09A68000_edit_task[];
 
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
-extern s32 func_08883A80(s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
+extern s32 func_08883A80(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32);
 extern void func_088BA2E0(s32, s32, s32, s32);
 extern void func_088BA494(s32, s32, u16);
 extern void func_088BA54C(s32, s32, u16);

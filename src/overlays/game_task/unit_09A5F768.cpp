@@ -6,6 +6,7 @@
  * two: the original sets no $a1 before this call (it holds a leftover of an
  * earlier call or of the switch), and every two-argument form adds code.
  */
+#include "unk_sound.h"
 #include "unk_stage.h"
 #include "unk_net.h"
 #include "unk_main.h"
@@ -87,7 +88,7 @@ struct Rec10 {
 extern "C" {
 
 extern Unk08A62C7C *D_08A62C7C;
-extern char *D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern char *D_08A62D90;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk089CC438 *D_089CC438;
@@ -107,7 +108,7 @@ extern char *D_09CE470C[];
 extern Rec10 D_09CE10A0[];
 
 extern void memset(void *, s32, s32);
-extern void func_088832B4(char *, s32, s32);
+extern void func_088832B4(Unk08A62D8C *, s32, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_088B96D8(char *, s32, char *);
 extern void func_088A73A8(s32);
@@ -123,7 +124,7 @@ extern s32 func_09A62878_game_task(Task *);
 extern void func_08816BE4(Unk089CBBEC *);
 extern void func_088CC828(char *);
 extern s32 func_09A636A8_game_task(Task *);
-extern void func_08882A74(char *, s32, s32);
+extern void func_08882A74(Unk08A62D8C *, s32, s32);
 extern s32 func_09A63880_game_task(Task *);
 extern void func_08885E00(char *);
 extern void func_088CDBF4(char *, s32);
@@ -131,11 +132,11 @@ extern void func_09A65018_game_task(char *, u16);
 extern void func_09A63988_game_task(Task *);
 extern s32 func_0888607C(char *, u16);
 extern u16 func_08886048(char *);
-extern s32 func_08882C9C(char *, u16);
-extern void func_088813E0(char *);
+extern s32 func_08882C9C(Unk08A62D8C *, u16);
+extern void func_088813E0(Unk08A62D8C *);
 extern u16 func_08886050(char *, u16);
-extern s32 func_08881458(char *, s32, s32, s32, s32, s32);
-extern u8 func_08881970(char *);
+extern s32 func_08881458(Unk08A62D8C *, s32, s32, s32, s32, s32);
+extern u8 func_08881970(Unk08A62D8C *);
 extern void func_08890144(Unk08A631A0 *, s32, s32);
 extern s32 func_088901E0(Unk08A631A0 *, ...);
 extern void func_088901F8(Unk08A631A0 *, u16, s32);

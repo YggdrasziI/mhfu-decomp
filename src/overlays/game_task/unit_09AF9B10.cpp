@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AF9B10_game_task.
  */
+#include "unk_sound.h"
 
 /* func_09AF9B10_game_task (game_task.ovl, ULES01213): resets the halfwords
  * at 0x35E/0x2BA (99) and 0x46C/0x7D0/0x7D2, calls func_09AC8630_game_task,
@@ -137,8 +138,8 @@ struct VObj {
     s16 h7D2;          /* 0x7D2 */
 };
 
-extern "C" s32 D_08A62D8C;
-extern "C" s32 func_0888080C(s32 arg0, u16 arg1, s32 arg2);
+extern Unk08A62D8C *D_08A62D8C;
+extern "C" s32 func_0888080C(Unk08A62D8C *arg0, u16 arg1, s32 arg2);
 extern "C" void func_09AC5228_game_task(VObj *o, s32 idx, s32 a2, s32 a3);
 extern "C" void func_09AC8630_game_task(VObj *p, s32 a, s32 b);
 

@@ -1,6 +1,7 @@
 /* unit_09D42C48: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D42C48_em75.
  */
+#include "unk_sound.h"
 #include "unk_objects.h"
 
 /* func_09D42C48_em75: per-animation sound/effect events. Copies the animation
@@ -12,10 +13,10 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern u8 func_08865BAC(UnkObj_A *);
-extern s32 func_0888080C(s32 arg0, u16 arg1, s32 arg2);
-extern s32 func_0888553C(s32, s32, u16, s32, u16);
+extern s32 func_0888080C(Unk08A62D8C *arg0, u16 arg1, s32 arg2);
+extern s32 func_0888553C(Unk08A62D8C *, s32, u16, s32, u16);
 extern s32 func_09ACB888(UnkObj_A *p, s32 n, s32 a, s32 b, s32 c);
 extern s32 func_09ACB9C8(UnkObj_A *p, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
 extern s32 func_09ACBBA8(UnkObj_A *p, s32 n, s32 a, s32 b);

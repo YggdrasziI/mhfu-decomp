@@ -1,6 +1,8 @@
 /* unit_09C91320: 0x09C91320-0x09C914E4, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C91320_game_sub.
  */
+#include "unk_sound.h"
+
 /* func_09C91320_game_sub (game_sub.ovl, ULES01213) */
 typedef int s32;
 typedef short s16;
@@ -10,9 +12,9 @@ typedef struct {
     f32 x, y, z, w;
 } Vec;
 
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern void func_09C670A8_game_sub(Vec *, s32, s32, f32, Vec *);
-extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, unsigned char);
+extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, unsigned char);
 
 s32 func_09C91320_game_sub(Vec *v, s16 kind, f32 f)
 {

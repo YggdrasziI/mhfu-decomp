@@ -6,6 +6,7 @@
  * compiler does only for static functions, and func_09B8C9F8_game_task calls both).
  * `#pragma optimize_for_size off` is set around the functions that need it.
  */
+#include "unk_sound.h"
 #include "unk_main.h"
 #include "unk_objects.h"
 #include "unk_nodes.h"
@@ -124,9 +125,9 @@ extern F2 D_09C06190_game_task;
 extern f32 D_09C06198_game_task;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_09B68068_game_task(Unk09C18FD0_502C *, u16);
-extern char *D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern s32 func_09B67BE8_game_task(Unk09C18FD0_502C *);
-extern s32 func_08883B54(char *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
+extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 
 extern Unk09D19760 *D_09D19760;
 extern void func_08862354(RowMtx *, char *);

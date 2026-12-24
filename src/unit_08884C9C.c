@@ -2,14 +2,15 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_sound.h"
 
 typedef unsigned char u8;
 typedef float f32;
 
-void func_08884C9C(char *arg0, f32 fparg0) {
+void func_08884C9C(Unk08A62D8C *arg0, f32 fparg0) {
     if (fparg0 < 0.0f) {
-        *(u8 *)((char *)arg0 + 0x562464) = 1;
+        arg0->unk562464 = 1;
         return;
     }
-    *(u8 *)((char *)arg0 + 0x562464) = 0;
+    arg0->unk562464 = 0;
 }

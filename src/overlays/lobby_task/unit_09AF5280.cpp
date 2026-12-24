@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09AF5280_lobby_task.
  * Owns the pointer to a virtual member at 0x09B0DA30 ({0, 0x20, 0} = C::v6), 12 bytes.
  */
+#include "unk_sound.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -67,8 +69,8 @@ struct Obj {
 
 extern "C" {
 
-extern s32 D_08A62D8C;
-extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
+extern Unk08A62D8C *D_08A62D8C;
+extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 
 static inline void set_pm6(Obj *o) {
     PMF pm = &C::v6;

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A61818_game_task.
  */
+#include "unk_sound.h"
 #include "unk_net.h"
 #include "unk_main.h"
 #include "unk_game.h"
@@ -26,20 +27,20 @@ typedef struct V38_0 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern char *D_089CC434;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern char *D_08A62CB4;
 extern Unk08A631A0 *D_08A631A0;
 extern char *D_09A1FDDC;
 extern Unk09A0B544 *D_09A0B544;
 extern char *D_09CFBC28;
 extern s32 func_0884FB6C(Unk089CC438 *);
-extern void func_08882B58(s32, s32, s32);
-extern void func_08885530(s32, s32);
+extern void func_08882B58(Unk08A62D8C *, s32, s32);
+extern void func_08885530(Unk08A62D8C *, s32);
 extern void func_088ADE7C(char *);
 extern s32 func_088ADEAC(char *);
 extern void func_088906DC(Unk08A631A0 *);
 extern void func_09C2B9A8(char *, u8);
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_088553DC(Unk089CC438 *);
 extern void func_0887EA88(char *);
 extern s32 func_08855410(Unk089CC438 *);

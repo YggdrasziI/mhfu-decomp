@@ -1,6 +1,7 @@
 /* unit_09B99608: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B99608_game_task.
  */
+#include "unk_sound.h"
 #include "unk_camera.h"
 #include "unk_objects.h"
 #include "unk_nodes.h"
@@ -19,7 +20,7 @@ typedef struct Mtx { Vec r[4]; } __attribute__((aligned(16))) Mtx;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
-extern char *D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern s8 D_089AA1C8[];
 extern s32 func_08866284(UnkObj_A *);
@@ -30,10 +31,10 @@ extern void func_08812F18(Unk089CBBE4 *, s32, Vec *);
 extern void func_09B64140_game_task(Unk09C18FD0 *, char *, Vec *, s32);
 extern void func_09B63C58_game_task(Unk09C18FD0 *, UnkObj_A *, Vec *, s32);
 extern f32 func_088575C0(Unk089CC438 *, Vec *, Vec *);
-extern void func_08884C9C(char *, f32);
+extern void func_08884C9C(Unk08A62D8C *, f32);
 extern u8 func_08865BAC(UnkObj_A *);
 extern s32 func_09B67BE8_game_task(Unk09C18FD0_502C *);
-extern s32 func_08883B54(char *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
+extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 extern void func_09C752D0(Vec *, s32, f32);
 extern void func_09C7F420(Vec *, u16, s32, s32, f32);
 extern void func_09C8AAF8(Vec *, s32, s32, f32);

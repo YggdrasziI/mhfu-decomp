@@ -3,6 +3,7 @@
  * Plays the sound (arg1 0 and 2) or starts the hit effect (arg1 1) of an
  * object of the current scene. Names are hypotheses read from the code.
  */
+#include "unk_sound.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 
@@ -13,9 +14,9 @@ typedef unsigned short u16;
 typedef float f32;
 
 extern Unk089CC438 *D_089CC438;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern u8 func_088D27F4(char *);
-extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
+extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
 extern s32 func_09A6F598_game_task(u8 *, s32);
 extern s32 func_09B67BE8_game_task(Unk09C18FD0_502C *);
 extern s32 func_09C556E0(char *, s32, s32, f32 *, s32, s32);

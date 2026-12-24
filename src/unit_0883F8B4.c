@@ -4,15 +4,16 @@
  *
  * Optimized for speed: divisions by a constant are multiplications.
  */
+#include "unk_sound.h"
 #include "unk_ui.h"
 #pragma optimize_for_size off
 
 typedef int s32;
 typedef short s16;
 
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 
-extern int func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, unsigned char);
+extern int func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, unsigned char);
 
 void func_0883F8B4(Unk089CBBEC *arg0) {
     s32 i = 0;

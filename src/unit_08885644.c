@@ -1,4 +1,5 @@
 /* unit_08885644: 0x08885644-0x0888571C (ULES01213) */
+#include "unk_sound.h"
 
 typedef int s32;
 typedef unsigned short u16;
@@ -12,7 +13,7 @@ extern char *func_088DCEBC(s32, s32);
 extern void func_08880384(s32, s32, s32);
 extern void func_088803C4(s32, u16, u16, s16);
 
-void func_08885644(s32 arg0, s32 arg1, s32 arg2) {
+void func_08885644(Unk08A62D8C *arg0, s32 arg1, s32 arg2) {
     char *p;
     s32 i;
 

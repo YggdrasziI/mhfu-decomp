@@ -1,6 +1,7 @@
 /* unit_09A5F280: 0x09A5F280-0x09A5F8B0, overlay cont_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F280_cont_task.
  */
+#include "unk_sound.h"
 #include "unk_ui.h"
 #include "unk_save.h"
 
@@ -21,7 +22,7 @@ extern char *D_089CC01C;
 extern char *D_08A631A8;
 extern char *D_08A62C58;
 extern char *D_08A62C5C;
-extern s32 D_08A62D8C;
+extern Unk08A62D8C *D_08A62D8C;
 extern char *D_09A4F0C4;
 extern Unk09A44C60 *D_09A44C60;
 extern char *D_09C1B720;
@@ -35,7 +36,7 @@ extern void func_08825DA8(Unk089CBBEC *);
 extern void func_0884B284(char *);
 extern void func_08860A04(char *, s16);
 extern void func_0884D790(char *, s16, s32);
-extern s32 func_08883A80(s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883A80(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32);
 extern void func_088664F8(char *);
 extern void func_08866C04(char *, s32, s32);
 extern void func_0886691C(char *, s32 *);
@@ -48,7 +49,7 @@ extern void func_09C19228(char *);
 extern void func_08866D40(char *);
 extern void func_088669F4(char *);
 extern void func_088665A8(char *);
-extern void func_08880760(s32, s32);
+extern void func_08880760(Unk08A62D8C *, s32);
 extern void func_08856C34(Unk089CC438 *);
 extern s32 func_0884FB38(Unk089CC438 *, s32);
 extern void func_0884FC0C(Unk089CC438 *, s32);

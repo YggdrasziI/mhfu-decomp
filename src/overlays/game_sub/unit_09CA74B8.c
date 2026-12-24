@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CA74B8_game_sub.
  */
+#include "unk_sound.h"
 
 /* func_09CA74B8_game_sub: destructor-shaped: sets the vtable word, calls
  * func_08885494 with field 0x20, then func_09C56E20_game_sub(self, 0) and
@@ -9,8 +10,8 @@
 typedef signed int s32;
 typedef signed short s16;
 
-extern s32 D_08A62D8C;
-extern void func_08885494(s32, s32, s32, s32, s32);
+extern Unk08A62D8C *D_08A62D8C;
+extern void func_08885494(Unk08A62D8C *, s32, s32, s32, s32);
 extern void *func_09C56E20_game_sub(void *self, s16 flags);
 extern void func_09C56ED0_game_sub(void *p);
 extern char D_089BE020[];
