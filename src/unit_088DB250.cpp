@@ -13,6 +13,7 @@
  * C++: bool conversions. Optimized for speed (loops over the slots through
  * a stepped pointer).
  */
+#include "unk_main.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -35,7 +36,7 @@ typedef struct Group {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s32 D_08A62C5C;
 extern Unk09C18FD0 *D_09C18FD0;
 
@@ -91,7 +92,7 @@ void func_088DB39C(Group *arg0) {
 void func_088DB424(Group *arg0) {
     s32 idx;
 
-    if ((bool) (*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) == 0) {
+    if ((bool) (D_08A631A0->unkF7A57C & 1) == 0) {
         idx = 0;
     } else {
         idx = D_089CC438->unk28;

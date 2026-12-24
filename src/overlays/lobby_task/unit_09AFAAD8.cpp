@@ -1,6 +1,7 @@
 /* unit_09AFAAD8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AFAAD8_lobby_task.
  */
+#include "unk_main.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -52,9 +53,9 @@ typedef struct Obj {
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern f32 func_088526B4(Unk089CC438 *);
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 #define RND_ANGLE() (6.2831855f * ((f32)(func_088900C4(D_08A631A0, 1) % 360) / 360.0f))
 

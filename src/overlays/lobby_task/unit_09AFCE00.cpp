@@ -3,6 +3,7 @@
  * Owns a pointer to virtual member at 0x09B0E050 ({0, 0x18, 0} = C::v4),
  * 12 bytes, 8-aligned. Names are hypotheses read from the code.
  */
+#include "unk_main.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 typedef signed char s8;
@@ -58,8 +59,8 @@ struct Obj : C {
 
 extern "C" {
 
-extern char *D_08A631A0;
-extern u32 func_088900C4(char *, s32);
+extern Unk08A631A0 *D_08A631A0;
+extern u32 func_088900C4(Unk08A631A0 *, s32);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 
 static inline void set_pm(Obj *o) {

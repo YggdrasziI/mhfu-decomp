@@ -21,6 +21,7 @@
  * details), `line` declared before them; the language is re-read into a
  * block local for the kind 0x10.
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -55,7 +56,7 @@ typedef struct {
 } Big;
 
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09B22D70;
@@ -133,7 +134,7 @@ static inline void clear(char *q, u32 n) {
 #define VISIBLE(l) ((l) < TOP + 13 && (l) >= TOP)
 #define Y(l) (((l) - TOP) * 16 + 0x2D)
 #define STR(d) func_09A7B790(D_09B22D70, d)
-#define LANG (*(s32 *)(D_08A631A0 + 0xF7A574))
+#define LANG (D_08A631A0->unkF7A574)
 #define PUT(l, x) func_08891474(D_08A631A8, widths[lang] + (x), Y(l), buf)
 
 void func_088F7620(char *arg0, char *arg1, s32 arg2) {

@@ -4,6 +4,7 @@
  * code and the start-up code. func_0890682C runs its three steps; the 12-byte
  * constants have the shape of pointers to member functions (notes/COMPILER.md).
  */
+#include "unk_main.h"
 
 typedef short s16;
 typedef unsigned short u16;
@@ -18,15 +19,15 @@ extern char D_089B9218;
 extern float D_089B9220;
 extern float D_089B9224;
 extern T D_089B9228;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char D_089BAB98;
 extern char D_089BAEC8;
 extern s32 __ptmf_test(void *);
 extern void func_08897298(s32);
 extern u8 func_08890284(char *, u16, s32);
-extern void func_08890144(char *, s32, s32);
-extern s32 func_088901E0(char *, ...);
-extern void func_088901F8(char *, u16, s32);
+extern void func_08890144(Unk08A631A0 *, s32, s32);
+extern s32 func_088901E0(Unk08A631A0 *, ...);
+extern void func_088901F8(Unk08A631A0 *, u16, s32);
 
 char *func_08906744(char *arg0) {
     T t;
@@ -66,7 +67,7 @@ void func_0890682C(Obj *p) {
     T t;
     switch (p->step) {
     case 0:
-        if (func_08890284(D_08A631A0, 0x3F, 1) == 0) {
+        if (func_08890284((char *)D_08A631A0, 0x3F, 1) == 0) {
             func_08890144(D_08A631A0, 0x4A, 1);
             p->step++;
         } else {

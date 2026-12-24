@@ -1,3 +1,4 @@
+#include "unk_main.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 /* unit_09D20A40: module em33 (ULES01213)
@@ -30,7 +31,7 @@ typedef void (C::*PMF)();
 extern "C" {
 
 extern s32 D_09A4F0C4;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern Unk089CC438 *D_089CC438;
 extern char D_09D263D8_em33[];
 extern char D_09D26400_em33[];
@@ -39,7 +40,7 @@ extern char D_09D26458_em33[];
 extern char D_09D26490_em33[];
 extern char *func_088DCEBC(s32, s32);
 extern u8 func_08864408(char *, s32, f32);
-extern u32 func_088900C4(char *, s32);
+extern u32 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_09CACF28(s32, s32, s32, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
 extern void func_08852114(Unk089CC438 *, char *, char *, f32);
 extern void func_088522CC(Unk089CC438 *, char *, s32, char *);

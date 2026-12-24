@@ -13,6 +13,7 @@
  * fourth and s32 fifth (s32, u8 in unit_08838640): each is the only type
  * that orders or masks the arguments as the original.
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -38,7 +39,7 @@ typedef struct Box {
 } Box;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
 extern char *D_08A62C54;
 extern u16 D_089AC884;
@@ -146,7 +147,7 @@ void func_0881AAA4(Unk089CBBEC *arg0, char *arg1, u8 arg2) {
         x = box.x + 0x46;
         func_0881B384(arg0, x, box.y + box.h, arg1 + 0x4E8);
         func_08890DFC(D_08A631A8, x, box.y + box.h * 6);
-        if ((s32)((*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 1) {
+        if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 1) {
             func_08832884(arg0, arg0->unk536, text);
             func_0889134C(D_08A631A8, &D_08938478, text);
         } else {

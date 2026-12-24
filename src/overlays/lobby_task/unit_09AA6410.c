@@ -1,7 +1,7 @@
 /* unit_09AA6410: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA6410_lobby_task.
  */
-
+#include "unk_main.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -68,11 +68,11 @@ typedef struct {
     char pad6[0x14];
 } Rec;
 
-extern s32 D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern Rec D_0894932C[];
 extern Pick D_09B07900_lobby_task[];
 
-extern s32 func_08890114(s32);
+extern s32 func_08890114(Unk08A631A0 *);
 extern void func_09AA17C8_lobby_task(Menu *, u8, u16, u16);
 
 void func_09AA6410_lobby_task(Menu *arg0) {

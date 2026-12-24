@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_main.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -11,17 +12,6 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef int s32;
 typedef float f32;
-
-/* layout of ScePspDateTime in pspsdk (psptypes.h) */
-typedef struct {
-    u16 year;
-    u16 month;
-    u16 day;
-    u16 hour;
-    u16 minute;
-    u16 second;
-    u32 microsecond;
-} ScePspDateTime;
 
 /* 6-byte table entries; each field is reached through its own symbol */
 typedef struct {
@@ -77,9 +67,9 @@ typedef struct {
 extern void memcpy(void *, void *, s32);
 extern s32 sceWlanGetEtherAddr(u8 *);
 extern int sceRtcGetCurrentClockLocalTime(ScePspDateTime *);
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern Unk089CC438 *D_089CC438;
 extern Tbl16 D_09CD01E0[];
 extern Tbl8 D_09CD01E2[];

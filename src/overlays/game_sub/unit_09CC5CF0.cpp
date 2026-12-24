@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CC5CF0_game_sub.
  */
+#include "unk_main.h"
 
 /* func_09CC5CF0_game_sub (game_sub.ovl, ULES01213)
  *
@@ -56,8 +57,8 @@ typedef struct Obj {
 
 extern "C" {
 
-extern char *D_08A631A0;
-extern u16 func_088900C4(char *, s32);
+extern Unk08A631A0 *D_08A631A0;
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {

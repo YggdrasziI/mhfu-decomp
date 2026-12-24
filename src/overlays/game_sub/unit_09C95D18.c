@@ -10,6 +10,7 @@
  * condition; atan2 and the Euler matrix sit in nested inlines (stack slots);
  * the direction vector reads tz, tx and oz into locals in that order.
  */
+#include "unk_main.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -95,13 +96,13 @@ typedef struct Obj {
 
 extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern Rec D_09CD3438_game_sub[];
 extern u16 D_09CF2530_game_sub[];
 extern u8 D_09CF2540_game_sub[];
 
 extern Node *func_09C33980_game_sub(Unk09D19760 *, s32);
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern u8 func_08865CB8(Ent *, s32, s32);
 extern u8 func_088D6A1C(Ent *, u8);
 extern void func_09C670A8_game_sub(Vec *, s32, s32, f32, Vec *);

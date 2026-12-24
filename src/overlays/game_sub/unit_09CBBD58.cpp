@@ -5,6 +5,7 @@
  * The pointer to member is a constant {0, -1, &C::m}; C is a placeholder
  * class whose member resolves to func_09CBBCA8_game_sub.
  */
+#include "unk_main.h"
 
 typedef int s32;
 typedef short s16;
@@ -45,10 +46,10 @@ typedef struct Obj {
 
 extern "C" {
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_09A4F060;
 
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_088C4200(char *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, char *arg5, s32 arg6, s32 arg7, s32 arg_sp0, s32 arg_sp4, u16 arg_sp8);
 extern void func_09C6F4B8_game_sub(Vec *, s32, f32);
 

@@ -1,6 +1,7 @@
 /* unit_09D1D850: module em15 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1D850_em15.
  */
+#include "unk_main.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -9,9 +10,9 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern f32 func_09AD84C0(UnkObj_A *self);
 extern void func_09ACC3A0(UnkObj_A *p);
 extern void func_09ACC480(UnkObj_A *p);

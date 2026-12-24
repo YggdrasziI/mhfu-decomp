@@ -7,6 +7,7 @@
  * Per-frame step of the session object started by func_088AB068 (mode in
  * unk7, started flag in unk170), and its restart.
  */
+#include "unk_main.h"
 
 typedef unsigned char u8;
 typedef int s32;
@@ -31,7 +32,7 @@ typedef struct {
 
 extern "C" {
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 
 void func_088A72F8(void);
 s32 func_088A7300(void);
@@ -42,7 +43,7 @@ void func_088A7370(void);
 s32 func_088A7378(void);
 
 void func_088AB1CC(Lobby *lobby) {
-    if ((bool) (*(s32 *) (D_08A631A0 + 0xF7A57C) & 1) != 0) {
+    if ((bool) (D_08A631A0->unkF7A57C & 1) != 0) {
         if (lobby->unk174 != 0) {
             switch (lobby->unk7) {
             case 0:

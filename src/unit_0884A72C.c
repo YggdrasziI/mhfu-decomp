@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 
 /* func_0884A72C: 0x0884A72C-0x0884A958 (ULES01213) */
@@ -14,12 +15,12 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A62D8C;
 extern f32 D_0893B1CC[];
 extern u16 D_0893B1F4[];
 
-extern u32 func_088900C4(char *, s32);
+extern u32 func_088900C4(Unk08A631A0 *, s32);
 extern void func_08882D20(char *, s32, u16);
 
 void func_0884A72C(Unk089CBBEC *arg0) {

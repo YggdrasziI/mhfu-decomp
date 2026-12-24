@@ -5,6 +5,7 @@
  * .rodata: the jump tables of the two switches (jtbl_08931018, 36 entries;
  * jtbl_089310A8, 6 entries).
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -16,7 +17,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s32 D_09A4F0C4;
 extern char *D_08A631A8;
 extern char *D_09A0B544;
@@ -108,7 +109,7 @@ extern s32 func_09C29630(s32, u16);
 extern s32 func_09C29688(s32);
 
 #define TXT(id) func_09A7B790(D_09B22D70, id)
-#define FLAG() ((s32)((*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0))
+#define FLAG() ((s32)((D_08A631A0->unkF7A57C & 1) != 0))
 #define MSG(id)                                                                          \
     func_08891474(D_08A631A8, 0x24, 0x12, D_0893B224, TXT(D_09B04DE0), TXT(id)); \
     s = TXT(id)

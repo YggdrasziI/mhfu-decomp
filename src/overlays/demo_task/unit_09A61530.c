@@ -1,6 +1,7 @@
 /* unit_09A61530: 0x09A61530-0x09A61B64, overlay demo_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A61530_demo_task.
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -22,7 +23,7 @@ typedef unsigned char u8;
 extern char *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
 extern s32 D_08A62C74;
 extern s32 D_08A62C6C;
@@ -54,7 +55,7 @@ static inline s32 busy(void) {
 
 static inline void cursor(s32 col, s32 y) {
     D_089CBBEC->unk534 = 9;
-    switch (*(s32 *)(D_08A631A0 + 0xF7A574)) {
+    switch (D_08A631A0->unkF7A574) {
     case 0:
     case 1:
     case 6:

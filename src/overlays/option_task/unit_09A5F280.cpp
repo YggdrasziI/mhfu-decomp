@@ -1,6 +1,7 @@
 /* unit_09A5F280: 0x09A5F280-0x09A5FB60, overlay option_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F280_option_task.
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_save.h"
 
@@ -27,7 +28,7 @@ extern s32 D_08A62D8C;
 extern char *D_08A62C64;
 extern s32 D_08A62C6C;
 extern s32 D_08A62C74;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
 extern Unk09A44C60 *D_09A44C60;
 extern char *D_09C1B720;
@@ -56,7 +57,7 @@ extern void func_08825DA8(Unk089CBBEC *);
 extern s32 func_088BD75C(Unk09A44C60 *);
 extern void func_08880760(s32, s32);
 extern void func_08882F58(s32, s32);
-extern s32 func_088902A8(char *);
+extern s32 func_088902A8(Unk08A631A0 *);
 extern void func_09C19228(char *);
 extern u8 func_09C190F0(char *);
 extern s32 func_09C1A130(char *);
@@ -94,7 +95,7 @@ void func_09A5F280_option_task(char *arg0) {
         *(s8 *)(arg0 + 0x2E) = p[6];
         *(u8 *)(arg0 + 0x2F) = 0;
         *(u8 *)(arg0 + 0x30) = 0;
-        *(s32 *)(arg0 + 0x34) = *(s32 *)(D_08A631A0 + 0xF7A574);
+        *(s32 *)(arg0 + 0x34) = D_08A631A0->unkF7A574;
         *(s32 *)(arg0 + 0x1C) = 1;
         break;
     case 1:
@@ -246,7 +247,7 @@ void func_09A5F280_option_task(char *arg0) {
     }
     case 9: {
         s32 c;
-        char *q;
+        Unk08A631A0 *q;
 
         if (busy()) {
             break;
@@ -255,14 +256,14 @@ void func_09A5F280_option_task(char *arg0) {
         func_08882F58(D_08A62D8C, 0);
         c = *(s8 *)((char *)D_089CC438 + 0x6ADD8);
         q = D_08A631A0;
-        *(s32 *)(q + 0xF7A574) = c;
+        q->unkF7A574 = c;
         D_09A1DB50 = c;
         func_088902A8(q);
         *(s32 *)(arg0 + 0x1C) = 0xA;
         break;
     }
     case 10:
-        if (*(s32 *)(arg0 + 0x34) == *(s32 *)(D_08A631A0 + 0xF7A574)) {
+        if (*(s32 *)(arg0 + 0x34) == D_08A631A0->unkF7A574) {
             *(u8 *)(arg0 + 0x11) = 1;
             *(s32 *)(arg0 + 0x18) = 3;
         } else {

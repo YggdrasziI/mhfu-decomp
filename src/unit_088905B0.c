@@ -2,12 +2,13 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_main.h"
 
 typedef int s32;
 
 extern char D_089AD258;
 extern s32 sceKernelCreateVTimer(const char *, void *);
 
-void func_088905B0(char *arg0) {
-    *(s32 *)((char *)arg0 + 0xF7F028) = sceKernelCreateVTimer(&D_089AD258, 0);
+void func_088905B0(Unk08A631A0 *arg0) {
+    arg0->unkF7F028 = sceKernelCreateVTimer(&D_089AD258, 0);
 }

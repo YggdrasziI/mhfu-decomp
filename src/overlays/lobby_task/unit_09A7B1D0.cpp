@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A7B1D0_lobby_task.
  */
+#include "unk_main.h"
 
 typedef signed int s32;
 typedef signed short s16;
@@ -36,7 +37,7 @@ extern s32 func_08898898(s32, s32);
 extern void func_08898748(s32, s32);
 extern s32 func_08898694(s32, s32, s32);
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s32 D_09A4F060;
 extern u16 D_09B03EC0_lobby_task[][6];
 
@@ -51,7 +52,7 @@ s32 func_09A7B1D0_lobby_task(Obj *p, u16 arg1) {
     r = 0;
     switch (p->state92) {
     case 0:
-        n = *(s32 *)(D_08A631A0 + 0xF7A574);
+        n = D_08A631A0->unkF7A574;
         id = D_09B03EC0_lobby_task[n][func_088C722C(D_09A4F060, 0, arg1)];
         if (p->id94 != id) {
             if (id != 0xFFFF) {

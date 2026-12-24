@@ -7,6 +7,7 @@
  * inline helper: written in place, the branch after its `||` test becomes a
  * branch-likely.
  */
+#include "unk_main.h"
 #include "unk_camera.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -209,7 +210,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
 extern s32 D_089CBFFC;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s16 D_09CE8F10_game_sub[];
 extern u16 D_09CE8F30_game_sub[];
 extern u16 *D_09CE8F50_game_sub[];
@@ -235,7 +236,7 @@ extern u8 func_088DAC58(UnkObj_A *);
 extern u32 func_088DAEA8(UnkObj_A *);
 extern u8 func_08865CB8(UnkObj_A *, s32, s32);
 extern u8 func_08864408(char *, s32, float);
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_088140C4(Unk089CBBE4 *, Vec *);
 extern void func_088140E4(Unk089CBBE4 *, Vec *);
 extern s32 func_0884CBD8(s32, s32, Sub *, Vec *, s32);

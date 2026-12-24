@@ -6,6 +6,7 @@
  * when n == 0. Names and structures are hypotheses read from the code.
  * The VFPU copy helper takes the source first (sets the a0/v1 registers).
  */
+#include "unk_main.h"
 #include "unk_objects.h"
 
 typedef unsigned char u8;
@@ -39,9 +40,9 @@ typedef struct Dst {
     Vec old;
 } Dst;
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern void func_09C648C8_game_sub(Src *, Vec *);
 

@@ -1,6 +1,7 @@
 /* unit_09C296A8: 0x09C296A8-0x09C29B44, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C296A8_game_sub.
  */
+#include "unk_main.h"
 #include "unk_game.h"
 
 /* func_09C296A8_game_sub: clears the 32 (id, num) slots at D_089CC438 + 0x390,
@@ -24,7 +25,7 @@ typedef struct {
 } Entry;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_09B23948;
 extern s32 *D_09CFB798_game_sub;
 extern Entry D_09CD0B18_game_sub[];
@@ -33,7 +34,7 @@ extern Entry D_09CD0988_game_sub[];
 extern Entry D_09CD08E8_game_sub[];
 extern Entry D_09CD0850_game_sub[];
 extern Entry D_09CD07D8_game_sub[];
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern u8 func_09C19580_game_sub(s32 *, u16);
 
 void func_09C296A8_game_sub(void)

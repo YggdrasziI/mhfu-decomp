@@ -5,7 +5,7 @@
  * matrix) and slows down. Names and structures are hypotheses read from the
  * code.
  */
-
+#include "unk_main.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -265,8 +265,8 @@ typedef struct Obj {
     Sub sub;            /* 0x60 */
 } Obj;
 
-extern char *D_08A631A0;
-extern u16 func_088900C4(char *, s32);
+extern Unk08A631A0 *D_08A631A0;
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern struct Ent0 *func_09C94F68_game_sub(Obj *, s32);
 
 void func_09C956F8_game_sub(Obj *o) {

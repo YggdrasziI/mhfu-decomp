@@ -2,13 +2,14 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_main.h"
 #include "unk_game.h"
 
 typedef unsigned short u16;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 
-void func_088900A0(char *arg0) {
-    *(u16 *)((char *)D_08A631A0 + 0xF7A570) = (u16) D_089CC438->unk4A0.unk401E;
+void func_088900A0(Unk08A631A0 *arg0) {
+    D_08A631A0->unkF7A56C[2] = (u16) D_089CC438->unk4A0.unk401E;
 }

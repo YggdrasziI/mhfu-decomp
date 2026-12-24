@@ -1,6 +1,7 @@
 /* unit_09C24730: 0x09C24730-0x09C253E4, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C24730_game_sub.
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -61,7 +62,7 @@ typedef struct Box {
     u8 unk22[6];
 } Box;
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
@@ -175,7 +176,7 @@ void func_09C24730_game_sub(char *a0)
         func_08890E38(D_08A631A8, 5);
         {
         s16 xo1[7] = { 0, -35, -36, -28, -28, -28, 0 };
-        k = *(s32 *)(D_08A631A0 + 0xF7A574);
+        k = D_08A631A0->unkF7A574;
         x3 = x2 + 0x7E;
         func_08891474(D_08A631A8, (s16)(x3 + xo1[k]), (s16)y2, D_09CD05E0_game_sub, s);
         }

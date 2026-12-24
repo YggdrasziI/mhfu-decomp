@@ -5,6 +5,8 @@
  * (12 bytes, split by splat as D_09CF2570_game_sub + D_09CF2578_game_sub)
  * in its .data.
  */
+#include "unk_main.h"
+
 /* func_09C95388_game_sub (game_sub.ovl, ULES01213)
  *
  * C++ (pointer to a VIRTUAL member, offset 0x24: C::v7), speed setting.
@@ -80,9 +82,9 @@ typedef struct Obj {
 
 extern "C" {
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern Rec D_09CD3438_game_sub[];
-extern s32 func_088900C4(char *, s32);
+extern s32 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_09C96F38_game_sub(Obj *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {

@@ -13,6 +13,7 @@
  * step) and the shared `e->h38 = 0;` follows the inner switch.
  * Structure and member names are hypotheses read from the code.
  */
+#include "unk_main.h"
 #include "unk_nodes.h"
 #pragma optimize_for_size off
 
@@ -72,14 +73,14 @@ typedef struct Obj {
 
 extern "C" {
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern Unk09D19760 *D_09D19760_game_sub;
 extern s16 D_09CEC118_game_sub[];
 extern s16 D_09CEBC68_game_sub[];
 extern s16 D_09D1A098_game_sub[];
 extern s16 D_09CEC058_game_sub[];
 
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 extern void func_09C56DF8_game_sub(char *p, Obj *v);
 extern void func_09C7B358_game_sub(Obj *o);

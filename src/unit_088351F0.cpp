@@ -4,6 +4,7 @@
  *
  * C++: flag tests keep their `sltu` (bool).
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 
 typedef int s32;
@@ -11,7 +12,7 @@ typedef unsigned char u8;
 
 extern "C" {
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A62C60;
 extern s32 D_08A62C6C;
 extern s32 D_08A62D8C;
@@ -36,7 +37,7 @@ void func_088351F0(Unk089CBBEC *arg0) {
     case 0:
         *(u8 *)(st + 2) = 0;
     case 0x16:
-        if ((bool) (*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) == 1 && (D_08A62C6C & 0x100)) {
+        if ((bool) (D_08A631A0->unkF7A57C & 1) == 1 && (D_08A62C6C & 0x100)) {
             if (arg0->unk528 & 0x2000) {
                 arg0->unk528 &= ~0x2000;
                 func_08883988(D_08A62D8C, 0, 0x11, 0, 0, 0, 0, 0, 0);
@@ -50,7 +51,7 @@ void func_088351F0(Unk089CBBEC *arg0) {
         func_088378A8(arg0, 2);
         break;
     case 8:
-        if ((bool) (*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) == 1 && (D_08A62C6C & 0x100)) {
+        if ((bool) (D_08A631A0->unkF7A57C & 1) == 1 && (D_08A62C6C & 0x100)) {
             if (arg0->unk528 & 0x2000) {
                 arg0->unk528 &= ~0x2000;
                 func_08883988(D_08A62D8C, 0, 0x11, 0, 0, 0, 0, 0, 0);

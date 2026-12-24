@@ -8,6 +8,7 @@
  * .data: the initializer of the local offset table (7 halfwords, then 2 bytes
  * of padding before the .data of unit_08879198).
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -23,7 +24,7 @@ extern "C" {
 
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
 extern s32 D_09A44C5C;
 extern s16 D_089A8874;
@@ -96,7 +97,7 @@ void func_08877EF0(char *arg0) {
     func_08890E38(D_08A631A8, 0);
     func_08890DE8(D_08A631A8, 0x10, 0x10);
     s16 offs[7] = {0, 0, 8, 8, 8, 8, 0};
-    D_089A8898 = D_089A887C[0] = D_089A8878[0] = offs[*(s32 *) (D_08A631A0 + 0xF7A574)] + 0x13C;
+    D_089A8898 = D_089A887C[0] = D_089A8878[0] = offs[D_08A631A0->unkF7A574] + 0x13C;
     g = (char *)D_089CBBEC;
     g[0x534] = 9;
     func_08890E08(D_08A631A8, 0);

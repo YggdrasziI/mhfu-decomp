@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A75A80_game_task.
  */
+#include "unk_main.h"
 #include "unk_quest.h"
 #include "unk_game.h"
 
@@ -149,7 +150,7 @@ struct Obj {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern Unk08A62C7C *D_08A62C7C;
 extern char *D_09A4F060;
 extern char *D_09D1A060;
@@ -161,7 +162,7 @@ extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern u8 func_088DAE98(Obj *, s32);
 extern s32 func_088D852C(Obj *, u16, f32, f32);
 extern Obj *func_09A83318_game_task(Obj *, s32, s32, s32);
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_09A83460_game_task(Obj *, s32, s32, s32);
 extern s32 func_09A83870_game_task(Obj *, s32, s32, s32);
 extern Pair *func_08856884(Unk089CC438 *, s32);

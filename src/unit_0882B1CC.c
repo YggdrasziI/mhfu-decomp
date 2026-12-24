@@ -12,6 +12,7 @@
  * - pkt2 is declared before pkt1 (stack slots).
  * submitC is the helper matched in func_08825148 (unit_08825148.c).
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 
 typedef unsigned char u8;
@@ -44,7 +45,7 @@ typedef struct {
 } List;
 
 extern Sprite D_089391A8[];
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern List *D_08A62C40;
 
 extern void func_088314A0(Unk089CBBEC *, s32, s32);
@@ -118,7 +119,7 @@ void func_0882B1CC(Unk089CBBEC *arg0, u16 arg1, s32 arg2, s32 arg3, s32 arg4, s3
     pkt2.w[5] = (arg3 & 0xFF) | ((arg4 & 0xFF) << 8) | ((arg5 & 0xFF) << 16) | ((arg6 & 0xFF) << 24);
     pkt2.w[6] = (((arg2 & 0xFFFF) + spr->h) << 16) | (((arg1 & 0xFFFF) + spr->w) & 0xFFFF);
     pkt2.w[7] = 0;
-    if (*(s32 *)(D_08A631A0 + 0xF7A574) == 2 && arg7 == 0x2F) {
+    if (D_08A631A0->unkF7A574 == 2 && arg7 == 0x2F) {
         pkt1.w[0] = 0x980000;
         pkt1.w[1] = (arg3 & 0xFF) | ((arg4 & 0xFF) << 8) | ((arg5 & 0xFF) << 16) | ((arg6 & 0xFF) << 24);
         pkt1.w[2] = ((arg2 & 0xFFFF) << 16) | (((arg1 & 0xFFFF) + 0x68) & 0xFFFF);

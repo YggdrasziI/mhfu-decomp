@@ -2,11 +2,12 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_main.h"
 
 typedef int s32;
 
-extern s32 D_08A631A0;
-extern void func_0888FD38(s32);
+extern Unk08A631A0 *D_08A631A0;
+extern void func_0888FD38(Unk08A631A0 *);
 extern void func_0890DE0C(void);
 extern void func_0890DE14(void);
 extern int sceKernelChangeThreadPriority(s32, s32);

@@ -8,7 +8,7 @@
  * D_089CC438 + 0x6397C / + 0x55ECA are indexed as arrays. Optimized for speed: the
  * divisions by 60 are multiplications.
  */
-
+#include "unk_main.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -20,7 +20,7 @@ typedef unsigned short u16;
 extern "C" {
 
 extern char *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_09A0B544;
 extern s32 D_08A62C6C;
 extern s32 D_08A62D8C;
@@ -96,7 +96,7 @@ s32 func_0887A950(char *arg0) {
                 func_08876574(arg0);
                 *(s8 *)(arg0 + 0xC1) = 1;
                 src = 0;
-                if ((bool) (*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) {
+                if ((bool) (D_08A631A0->unkF7A57C & 1) != 0) {
                     if (*(u8 *)(D_089CC438 + 0x28) == 0) {
                         src = D_09A0B544 + 0xC90;
                     } else {

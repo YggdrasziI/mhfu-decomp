@@ -1,6 +1,7 @@
 /* unit_09A6C328: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6C328_lobby_task.
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 #pragma optimize_for_size off
 
@@ -11,7 +12,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_09A5242C;
 extern Unk089CBBEC *D_089CBBEC;
 extern char *D_09A0B544;
@@ -72,11 +73,11 @@ static inline s32 check_c(void) {
 void func_09A6C328_lobby_task(char *arg0, s32 arg1) {
     s32 snd;
 
-    if ((s32)((*(u32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 1) {
+    if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 1) {
         snd = 0;
         if (arg1 & 1) {
             if (check_a() != 0) {
-                if (*(u32 *)(D_08A631A0 + 0xF7A554) & 0x10) {
+                if (D_08A631A0->unkF7A554 & 0x10) {
                     func_0882A9DC(D_089CBBEC, 0xDA, 5, 0x8F);
                 }
                 if (*(u8 *)(arg0 + 0x70) == 0) {
@@ -89,7 +90,7 @@ void func_09A6C328_lobby_task(char *arg0, s32 arg1) {
         }
         if (arg1 & 2) {
             if (check_b() != 0) {
-                if (*(u32 *)(D_08A631A0 + 0xF7A554) & 0x10) {
+                if (D_08A631A0->unkF7A554 & 0x10) {
                     func_0882A9DC(D_089CBBEC, 0xC4, 1, 0x1B);
                 }
                 if (*(u8 *)(arg0 + 0x71) == 0) {
@@ -102,7 +103,7 @@ void func_09A6C328_lobby_task(char *arg0, s32 arg1) {
         }
         if (arg1 & 2) {
             if (check_c() != 0) {
-                if (*(u32 *)(D_08A631A0 + 0xF7A554) & 0x10) {
+                if (D_08A631A0->unkF7A554 & 0x10) {
                     func_0882A9DC(D_089CBBEC, 0xAE, 1, 0x1EE);
                 }
                 if (*(u8 *)(arg0 + 0x72) == 0) {

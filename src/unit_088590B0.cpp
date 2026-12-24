@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_main.h"
 #include "unk_save.h"
 
 /* func_088590B0
@@ -14,7 +15,7 @@ typedef unsigned char u8;
 extern "C" {
 
 extern char *D_08A62C60;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s32 D_09A1FDDC;
 extern s32 D_09A1DAEC;
 extern s32 D_09A0B544;
@@ -35,7 +36,7 @@ extern void func_08859728(char *);
 void func_088590B0(char *arg0) {
     func_088597BC();
     func_08868B6C((s32)D_08A62C60);
-    if ((bool)(*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) {
+    if ((bool)(D_08A631A0->unkF7A57C & 1) != 0) {
         func_088ADF24(D_09A1FDDC);
         func_088AB1CC(D_09A1DAEC);
         func_08898980(D_09A0B544);

@@ -1,6 +1,7 @@
 /* unit_09A862D0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A862D0_lobby_task.
  */
+#include "unk_main.h"
 #include "unk_objects.h"
 #include "unk_save.h"
 
@@ -68,7 +69,7 @@ struct Menu {
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern V38 *D_089CC434;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s32 D_08A62D8C;
 extern s32 D_09A0B540;
 extern char *D_09A0B544;
@@ -127,7 +128,7 @@ extern void func_09C2B998(char *);
 void func_09A862D0_lobby_task(Obj *o);
 }
 
-static inline s32 is_online(char *g) { return (*(s32 *)(g + 0xF7A57C) & 1) != 0; }
+static inline s32 is_online(Unk08A631A0 *g) { return (g->unkF7A57C & 1) != 0; }
 
 static inline s32 busy(char *p) { return *(s32 *)(p + 0x12C0) != 0; }
 

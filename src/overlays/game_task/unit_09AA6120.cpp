@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AA6120_game_task.
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -50,7 +51,7 @@ struct VObj {
     virtual void vfunc_54(s32, u16, s32, s32);
 };
 
-extern "C" char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern "C" s32 D_09A4F0C4;
 extern "C" Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
@@ -85,7 +86,7 @@ extern "C" s32 func_09AA6120_game_task(UnkObj_A *self) {
     f32 d;
     f32 lim;
 
-    if ((s32)((*(u32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0) {
+    if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 0) {
         return 0;
     }
     if (self->unk62C != 0) {

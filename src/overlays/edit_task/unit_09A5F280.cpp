@@ -1,6 +1,7 @@
 /* unit_09A5F280: module edit_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F280_edit_task.
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 
 /* Three-line menu (state at +0x1C, cursor at +0x30): fade wait, choice, then
@@ -23,7 +24,7 @@ extern "C" {
 
 extern char *D_089CC01C;
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s32 D_08A62C6C;
 extern s32 D_08A62D8C;
 
@@ -134,7 +135,7 @@ extern "C" void func_09A5F280_edit_task(char *arg0) {
             s16 offs[7] = { 0, 8, 0, 0, 0, 0, 8 };
             s32 y;
 
-            y = *(s32 *)(D_08A631A0 + 0xF7A574);
+            y = D_08A631A0->unkF7A574;
             func_088BA4F0(0xF0, 0x58, 0x57);
             y = offs[y];
             func_088BA4F0(0xF0, y + 0x8C, 0x58);

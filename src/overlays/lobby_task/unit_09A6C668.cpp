@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A6C668_lobby_task.
  * Owns 0x09B033A0 (12 bytes of .data): pointer to member {0, -1, func_09A6CF80_lobby_task}.
  */
+#include "unk_main.h"
 #include "unk_quest.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
@@ -54,7 +55,7 @@ extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C5C;
 extern Unk08A62C7C *D_08A62C7C;
 extern char *D_08A62D8C;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_09A0B544;
 extern char *D_09A4F060;
 extern char *D_09A4F0C4;
@@ -120,7 +121,7 @@ extern void func_09ADB4B0_lobby_task(char *, u16);
 #define SLOT(i) ((*(u16 *)(D_09A4F0D0 + (i) * 12) & 2) ? *(char **)(D_09A4F0D0 + (i) * 12 + 4) : 0)
 
 static inline s32 online(void) {
-    return (*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0;
+    return (D_08A631A0->unkF7A57C & 1) != 0;
 }
 
 typedef struct { f32 v[4]; } F4;

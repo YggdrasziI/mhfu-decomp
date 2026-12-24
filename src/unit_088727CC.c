@@ -4,6 +4,7 @@
  * Needs opt_rebuildconditionals off (keeps the sltu of the flag) and the
  * rank choice as a static inline helper (sets the register colouring).
  */
+#include "unk_main.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 #pragma opt_rebuildconditionals off
@@ -14,7 +15,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s16 D_089A818C[][8];
 extern s16 D_089A81DC[][8];
 extern u8 func_0887276C(char *, u8);
@@ -47,7 +48,7 @@ void func_088727CC(char *arg0, UnkObj_A *arg1) {
     idx = func_0887276C(arg0, arg1->unk1E8);
     g = D_089CC438;
     k = rank(arg0);
-    if ((s32)((*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0) {
+    if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 0) {
         p = &g->unk4A0.unk6A0AA[k][idx];
     } else {
         p = (Unk089CC438_6A54A *)((char *)g + 0x388);

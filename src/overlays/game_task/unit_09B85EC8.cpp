@@ -4,6 +4,7 @@
  * member, 12 bytes each, 8-aligned, both {0, 0x28, 0} (v28): 0x09C03870 and
  * 0x09C03880.
  */
+#include "unk_main.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -132,11 +133,11 @@ struct Obj {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s32 D_09A4F0C4;
 extern char *D_09C121B0_game_task;
 extern VObj *func_088DCEBC(s32, s32);
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern f32 func_09B68098_game_task(s32, u16, f32);
 extern void func_09B866B8_game_task(Obj *, s32);
 extern void func_09C58C50(s32, s32, u8, Vec *, f32);

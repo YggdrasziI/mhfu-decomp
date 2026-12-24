@@ -8,6 +8,7 @@
  * (E2 84 A2) and "~11" the registered sign and a space (C2 AE 20).
  * func_088C0084 drives the save data and message dialogs by their status.
  */
+#include "unk_main.h"
 #include "unk_save.h"
 
 typedef signed char s8;
@@ -15,11 +16,11 @@ typedef unsigned char u8;
 typedef int s32;
 
 extern char *D_08A62C64;
-extern s32 D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 
 extern void memset(void *, s32, s32);
 extern void strncpy(char *, char *, s32);
-extern s32 func_088903BC(s32);
+extern s32 func_088903BC(Unk08A631A0 *);
 extern s32 sceUtilityMsgDialogInitStart(void *);
 extern s32 sceUtilityMsgDialogGetStatus(void);
 extern s32 sceUtilityMsgDialogUpdate(s32);

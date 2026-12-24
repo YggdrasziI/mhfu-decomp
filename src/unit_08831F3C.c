@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 #pragma optimize_for_size off
 
@@ -11,7 +12,7 @@ typedef signed char s8;
 typedef int s32;
 typedef unsigned int u32;
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern void func_08831CB0(Unk089CBBEC *arg0, u16 arg1, u16 y, u16 arg3, u16 h, u8 r, u8 g, u8 b, u8 a);
 
 static inline float sin_vfpu(float x) {
@@ -29,7 +30,7 @@ static inline float sin_vfpu(float x) {
 }
 
 void func_08831F3C(Unk089CBBEC *arg0, u16 arg1, u16 y, u16 arg3, u16 h, u8 r, u8 g, u8 b) {
-    u16 t = (*(u32 *)(D_08A631A0 + 0xF7A554) & 0x3F) << 10;
+    u16 t = (D_08A631A0->unkF7A554 & 0x3F) << 10;
     func_08831CB0(arg0, arg1, y, arg3, h, r, g, b,
                   (u8)((s8)(s32)(48.0f * sin_vfpu(9.58738e-5f * (u32)t)) + 0xBF));
 }

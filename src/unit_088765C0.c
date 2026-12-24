@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_main.h"
 #include "unk_quest.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -14,7 +15,7 @@ extern char *D_08A62CB4;
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 
 extern s32 func_0886A30C(Unk08A62C7C *, s32);
 extern char *func_088DCEBC(s32, s32);
@@ -33,7 +34,7 @@ void func_088765C0(char *arg0) {
         } else {
             *(s32 *)(D_08A62CB4 + 0x14) = D_08A62C7C->unk14 * 2;
         }
-        if ((s32)((*(s32 *)(D_08A631A0 + 0xF80000 - 0x5A84) & 1) != 0) == 1) {
+        if ((s32)((*(s32 *)((char *)D_08A631A0 + 0xF80000 - 0x5A84) & 1) != 0) == 1) {
             if (func_0887CA08(arg0) == 1) {
                 *(s32 *)(D_08A62CB4 + 0x14) += *(s32 *)(((char *)D_08A62C7C->unk68) + 4) * 2;
             }

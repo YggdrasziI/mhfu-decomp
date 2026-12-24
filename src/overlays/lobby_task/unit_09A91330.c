@@ -1,3 +1,4 @@
+#include "unk_main.h"
 #include "unk_ui.h"
 #pragma optimize_for_size off
 
@@ -22,7 +23,7 @@ typedef struct {
 
 extern Layout D_09B04AB0_lobby_task[];
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
 extern char *D_09A0B544;
 extern char *D_09B22D70_lobby_task;
@@ -49,7 +50,7 @@ void func_09A91330_lobby_task(char *self) {
     t = D_09B04AB0_lobby_task;
     cnt = *(s8 *)(D_09A0B544 + 0xEE1);
     off = 0;
-    if (*(s32 *)(D_08A631A0 + 0xF7A574) == 4) {
+    if (D_08A631A0->unkF7A574 == 4) {
         off += 10;
     }
     n = cnt;

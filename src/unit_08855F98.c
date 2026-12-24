@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_main.h"
 #include "unk_game.h"
 
 /* func_08855F98 (ULES01213): fills the five, five, three and three rows of
@@ -25,7 +26,7 @@ typedef struct {
     u16 weight;
 } Ent;
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern Ent D_0899C51C[];
 extern Ent D_0899C60C[];
 extern Ent D_0899C6E8[];
@@ -34,7 +35,7 @@ typedef union { float f[3]; s32 v[3]; } Cnt3;
 extern float D_0899CBFC;
 extern float D_0899CC00;
 extern float D_0899CC04;
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 void func_08855F98(Unk089CC438 *arg0) {
     s32 j;

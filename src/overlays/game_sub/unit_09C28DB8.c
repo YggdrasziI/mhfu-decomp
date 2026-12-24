@@ -1,6 +1,7 @@
 /* unit_09C28DB8: 0x09C28DB8-0x09C294B8, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C28DB8_game_sub.
  */
+#include "unk_main.h"
 #include "unk_game.h"
 
 /* func_09C28DB8_game_sub (game_sub.ovl, ULES01213), 0x09C28DB8-0x09C294B8.
@@ -36,8 +37,8 @@ typedef struct {
 } Wt;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
-extern u16 func_088900C4(char *, s32);
+extern Unk08A631A0 *D_08A631A0;
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Row D_09CD13F8_game_sub[];
 extern Wt D_09CD1350_game_sub[];
 extern Wt D_09CD1388_game_sub[];

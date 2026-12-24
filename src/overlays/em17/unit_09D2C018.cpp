@@ -1,3 +1,4 @@
+#include "unk_main.h"
 #pragma optimize_for_size off
 /* unit_09D2C018: module em17 (ULES01213)
  * Bounds (hypothesis): one function, func_09D2C018_em17.
@@ -57,14 +58,14 @@ typedef struct Obj {
 
 extern "C" {
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char D_09D32030_em17[];
 extern char D_09D32088_em17[];
 extern char D_09D320C0_em17[];
 extern char *D_09D32118_em17[];
 extern Rec D_09D32120_em17[];
 
-extern u32 func_088900C4(char *, s32);
+extern u32 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_09CAD0F8(s32, s32, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *, char *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {

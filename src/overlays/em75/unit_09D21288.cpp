@@ -1,3 +1,4 @@
+#include "unk_main.h"
 #include "unk_nodes.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
@@ -59,7 +60,7 @@ typedef struct Obj {
 
 extern "C" {
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern Unk09D19760 *D_09D19760;
 extern s8 D_089AA1C8[];
 extern char D_09D53608_em75[];
@@ -83,7 +84,7 @@ extern char D_09D538F0_em75[];
 
 extern u8 func_08864348(char *, s32, f32);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
-extern u32 func_088900C4(char *, s32);
+extern u32 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 extern s32 func_09CACF28(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
 extern s32 func_09CADE18(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);

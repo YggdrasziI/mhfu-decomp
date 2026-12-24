@@ -9,6 +9,7 @@
  * mask in its slot); the asm helper takes (src, matrix, dst); the position
  * row is read into locals z, y, x before the identity matrix.
  */
+#include "unk_main.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 
@@ -79,8 +80,8 @@ static inline void vec_xform(Vec *v, Mtx *m, Vec *dst) {
     }
 }
 
-extern char *D_08A631A0;
-extern u16 func_088900C4(char *, s32);
+extern Unk08A631A0 *D_08A631A0;
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 
 void func_09C62788_game_sub(Obj *o, Part *e, u8 mode) {

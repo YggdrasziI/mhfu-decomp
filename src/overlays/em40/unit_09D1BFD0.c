@@ -1,4 +1,5 @@
 /* func_09D1BFD0_em40 (em40.ovl, ULES01213) */
+#include "unk_main.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 
@@ -12,7 +13,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 
 extern void func_09AD9508(UnkObj_A *);
 extern s32 func_09AB9FC8(UnkObj_A *, u8, Vec *, s32);
@@ -98,7 +99,7 @@ void func_09D1BFD0_em40(UnkObj_A *s, u16 a1, u8 a2) {
     case 7: case 14:
         *(u8 *)(w + 0x1A) = 1;
         if (s->unk6DB != 0) {
-            if ((s32)((*(u32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0 || (u8)a2 != 0) {
+            if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 0 || (u8)a2 != 0) {
                 if (s->unk50A == 1 && s->unk50C == 0) {
                     if (s->unk542 == 0xFF) {
                         func_09AD9508(s);
@@ -140,7 +141,7 @@ void func_09D1BFD0_em40(UnkObj_A *s, u16 a1, u8 a2) {
         s->unk4B0 = 1.25f;
         *(u8 *)(w + 0x1A) = 1;
         if (s->unk6DB != 0) {
-            if ((s32)((*(u32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0 || (u8)a2 != 0) {
+            if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 0 || (u8)a2 != 0) {
                 if (s->unk50A == 1 && s->unk50C == 0) {
                     if (s->unk542 == 0xFF) {
                         func_09AD9508(s);
@@ -181,7 +182,7 @@ void func_09D1BFD0_em40(UnkObj_A *s, u16 a1, u8 a2) {
     case 17: case 18:
         *(u8 *)(w + 0x1A) = 1;
         if (s->unk6DB == 0) goto c1;
-        if ((s32)((*(u32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) != 0 && (u8)a2 == 0) goto c1;
+        if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) != 0 && (u8)a2 == 0) goto c1;
         if (s->unk50A != 1) goto c1;
         func_09AD9508(s);
         break;
@@ -192,7 +193,7 @@ void func_09D1BFD0_em40(UnkObj_A *s, u16 a1, u8 a2) {
         s->unk4B0 = 1.28f;
         *(u8 *)(w + 0x1A) = 1;
         if (s->unk6DB == 0) goto c2;
-        if ((s32)((*(u32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) != 0 && (u8)a2 == 0) goto c2;
+        if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) != 0 && (u8)a2 == 0) goto c2;
         if (s->unk50A != 1) goto c2;
         func_09AD9508(s);
         break;
@@ -203,7 +204,7 @@ void func_09D1BFD0_em40(UnkObj_A *s, u16 a1, u8 a2) {
         s->unk4B0 = 1.28f;
         *(u8 *)(w + 0x1A) = 1;
         if (s->unk6DB == 0) goto c3;
-        if ((s32)((*(u32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) != 0 && (u8)a2 == 0) goto c3;
+        if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) != 0 && (u8)a2 == 0) goto c3;
         if (s->unk50A != 1) goto c3;
         func_09AD9508(s);
         break;

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A61818_game_task.
  */
+#include "unk_main.h"
 #include "unk_game.h"
 
 /* func_09A61818_game_task (overlay game_task, ULES01213)
@@ -26,7 +27,7 @@ extern Unk089CC438 *D_089CC438;
 extern char *D_089CC434;
 extern s32 D_08A62D8C;
 extern char *D_08A62CB4;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_09A1FDDC;
 extern char *D_09A0B544;
 extern char *D_09CFBC28;
@@ -35,7 +36,7 @@ extern void func_08882B58(s32, s32, s32);
 extern void func_08885530(s32, s32);
 extern void func_088ADE7C(char *);
 extern s32 func_088ADEAC(char *);
-extern void func_088906DC(char *);
+extern void func_088906DC(Unk08A631A0 *);
 extern void func_09C2B9A8(char *, u8);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_088553DC(Unk089CC438 *);

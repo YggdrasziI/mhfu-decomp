@@ -1,6 +1,7 @@
 /* unit_09A67568: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A67568_lobby_task.
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 
 /* Draws one page (8 entries) of the list of entries at +0x160: name, price, icon. */
@@ -34,7 +35,7 @@ typedef struct Ent {
 } Ent;
 
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
 extern char D_09B02EC8_lobby_task[];
 extern char D_09B02F38_lobby_task[];
@@ -91,7 +92,7 @@ void func_09A67568_lobby_task(char *arg0) {
         } else {
             func_08891474(D_08A631A8, D_09B02F8C_lobby_task, D_09B02F8E_lobby_task + D_09B02F90_lobby_task * i,
                           D_09B02EC8_lobby_task, e->name);
-            switch (*(s32 *)(D_08A631A0 + 0xF7A574)) {
+            switch (D_08A631A0->unkF7A574) {
             case 2:
                 func_08891474(D_08A631A8, D_09B02F8C_lobby_task + off[0],
                               D_09B02F8E_lobby_task + D_09B02F90_lobby_task * i, D_09B02F38_lobby_task, e->price);

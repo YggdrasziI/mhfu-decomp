@@ -14,6 +14,7 @@
  * operand of the `mul.s` (`ang *= K` or `K * ang` swap them; `K * (float)
  * phase` loads the constant before the conversion).
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 #pragma optimize_for_size off
 
@@ -24,7 +25,7 @@ typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern u16 D_0893B5B4[];
 extern u16 D_0893B5B6[];
 extern s16 D_0893B5B8[];
@@ -54,7 +55,7 @@ void func_088429EC(Unk089CBBEC *arg0, s32 arg1) {
     u16 x;
     s16 y;
 
-    phase = (u16) ((*(s32 *)(D_08A631A0 + 0xF7A554) & 0x1F) << 11);
+    phase = (u16) ((D_08A631A0->unkF7A554 & 0x1F) << 11);
     ang = phase;
     ang = 9.58737992e-05f * (float) ang;
     alpha = (s8) (96.0f * sin_vfpu(ang)) + 0x9F;
@@ -66,7 +67,7 @@ void func_088429EC(Unk089CBBEC *arg0, s32 arg1) {
         func_0882B1CC(arg0, x, D_0893B5B6[arg1 * 5], 0xFF, 0xFF, 0xFF, alpha, D_0893B5BC[arg1 * 5]);
     } else {
         s16 pos[4][3] = {{0xCC, 0xD0, 0xB8}, {0xC8, 0xC0, 0xBC}, {0xCC, 0xC3, 0xBC}, {0xC8, 0xBA, 0xBC}};
-        s32 sel = *(s32 *)(D_08A631A0 + 0xF7A574);
+        s32 sel = D_08A631A0->unkF7A574;
         if (sel < 2) {
             y = D_0893B5B8[arg1 * 5];
         } else {

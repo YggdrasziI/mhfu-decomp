@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09C4D750_game_sub. Owns its jump
  * table at 0x09CF98B8 (11 words).
  */
+#include "unk_main.h"
 #include "unk_game.h"
 
 /* func_09C4D750_game_sub: timed events of an object by its mode byte at
@@ -45,7 +46,7 @@ typedef struct Obj {
 
 extern s32 D_08A62D8C;
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s32 D_09CD3890_game_sub[3];
 extern s32 D_09CD389C_game_sub[3];
 
@@ -1505,7 +1506,7 @@ void func_09C4D750_game_sub(Obj *o) {
             func_09C55950_game_sub(o, 0x16, 6, 0);
             func_09C55950_game_sub(o, 0x22, 0xC, 0);
             func_09C55830_game_sub(o, 0x22, 0x36);
-            if ((s32)((*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 1) {
+            if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 1) {
                 if (D_089CC438->unk28 != (func_08866284(o) & 0xF)) {
                     func_09C55830_game_sub(o, 0x20, 0x9A);
                 } else {

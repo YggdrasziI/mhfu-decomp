@@ -1,4 +1,5 @@
 /* func_09D1C918_em82 (em82.ovl, ULES01213) */
+#include "unk_main.h"
 #include "unk_game.h"
 #pragma exceptions off
 
@@ -51,7 +52,7 @@ struct Obj {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern u16 D_09CE4808[];
 void func_08865E40(Obj *o);
 void func_09AB9070(Obj *o, Vec *v);
@@ -135,7 +136,7 @@ void func_09D1C918_em82(Obj *o, s32 id, u8 a2) {
     case 17:
         s[0x35] = 4;
         if (o->b6DB != 0) {
-            if ((s32)((*(u32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0 || (u8)a2 != 0) {
+            if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 0 || (u8)a2 != 0) {
                 o->h504 = o->h322 & 3;
                 o->h506 = 2;
                 o->h508 = 2;

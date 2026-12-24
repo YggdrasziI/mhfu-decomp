@@ -17,6 +17,7 @@
  * the row offsets, the colour pointer and the first text column are left to
  * the compiler (strength reduction and hoisting).
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 #pragma optimize_for_size off
 
@@ -30,7 +31,7 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
 extern s32 D_09B22D70;
 extern u16 D_09B04DE0;
@@ -94,7 +95,7 @@ void func_088F9EF4(char *arg0, char *arg1, s32 arg2) {
     {
         s16 widths[7] = { 0, 0, 0, 0xA, 0, 0x10, 0 };
 
-        lang = *(s32 *)(D_08A631A0 + 0xF7A574);
+        lang = D_08A631A0->unkF7A574;
         func_0882DCB0(D_089CBBEC, (u16) (0xE0 - widths[lang]), 0x28, (u16) (widths[lang] + 0xF0), 0x80, 0xFF, *frame);
     }
     func_08890DE8(D_08A631A8, 0xE, 0xE);

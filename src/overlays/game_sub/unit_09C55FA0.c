@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C55FA0_game_sub.
  */
+#include "unk_main.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -24,12 +25,12 @@ extern char *D_089A9450[];
 extern char *D_089A9454[];
 extern char *D_089A9458[];
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s32 D_08A62D8C;
 extern u8 func_08851CC8(Unk089CC438 *, s32);
 extern u8 func_08865BAC(UnkObj_A *);
 extern s32 func_08866284(UnkObj_A *);
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
 
 s32 func_09C55FA0_game_sub(char *arg0, s32 arg1) {
@@ -49,7 +50,7 @@ s32 func_09C55FA0_game_sub(char *arg0, s32 arg1) {
     c = (*(char **)((char *)D_089A9450 + *(u8 *)(arg0 + 0x4E0) * 20))[*(u16 *)(arg0 + 0x53C)];
     b = (*(char **)((char *)D_089A9454 + *(u8 *)(arg0 + 0x4E0) * 20))[*(u16 *)(arg0 + 0x53E)];
     flags = 0;
-    if ((s32)((*(s32 *)(D_08A631A0 + 0xF80000 - 0x5A84) & 1) != 0) == 1 &&
+    if ((s32)((*(s32 *)((char *)D_08A631A0 + 0xF80000 - 0x5A84) & 1) != 0) == 1 &&
         (s32)(*(u16 *)(arg0 + 0x1E6) == D_089CC438->unk28) == 0) {
         if (func_08851CC8(D_089CC438, 0) == 1) {
             flags |= 1;

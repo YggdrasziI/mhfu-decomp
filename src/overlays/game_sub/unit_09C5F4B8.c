@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C5F4B8_game_sub.
  */
+#include "unk_main.h"
 
 /* func_09C5F4B8_game_sub: fills random values in a record (game_sub.ovl). */
 #pragma optimize_for_size off
@@ -10,8 +11,8 @@ typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-extern char *D_08A631A0;
-extern u16 func_088900C4(char *, s32);
+extern Unk08A631A0 *D_08A631A0;
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 typedef struct {
     char pad0[0x40];

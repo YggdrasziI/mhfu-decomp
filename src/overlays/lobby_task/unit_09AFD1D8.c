@@ -3,6 +3,7 @@
  * Owns the initialiser of t at 0x09B0E060 (8 bytes).
  * Names are hypotheses read from the code.
  */
+#include "unk_main.h"
 #pragma optimize_for_size off
 typedef signed char s8;
 typedef unsigned char u8;
@@ -46,8 +47,8 @@ typedef struct Obj {
 
 #define RND() func_088900C4(D_08A631A0, 1)
 
-extern char *D_08A631A0;
-extern u32 func_088900C4(char *, s32);
+extern Unk08A631A0 *D_08A631A0;
+extern u32 func_088900C4(Unk08A631A0 *, s32);
 extern s32 D_09A4F060;
 extern void func_088C5E9C(s32, u8, char *, s32, s16, Vec *, s32 *);
 

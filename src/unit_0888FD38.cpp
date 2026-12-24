@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_main.h"
 
 typedef int s32;
 
@@ -18,7 +19,7 @@ extern char *D_089CBFFC;
 extern char *D_08A8B1E8;
 extern char *D_08A62D8C;
 
-extern void func_0888FDFC(char *);
+extern void func_0888FDFC(Unk08A631A0 *);
 extern void func_088590B0(char *);
 extern void func_08868F50(char *);
 extern void func_08890BBC(char *);
@@ -30,7 +31,7 @@ extern void func_0884BB00(char *);
 extern void func_08880708(char *);
 extern void func_08891B14(char *);
 
-void func_0888FD38(char *arg0) {
+void func_0888FD38(Unk08A631A0 *arg0) {
     func_0888FDFC(arg0);
     for (;;) {
         func_088590B0(D_08A62C40);
@@ -44,7 +45,7 @@ void func_0888FD38(char *arg0) {
         func_0884BB00(D_089CBFFC);
         func_08880708(D_08A62D8C);
         func_08891B14(D_08A631A8);
-        (*(s32 *)(arg0 + 0xF7A554))++;
+        (arg0->unkF7A554)++;
     }
 }
 

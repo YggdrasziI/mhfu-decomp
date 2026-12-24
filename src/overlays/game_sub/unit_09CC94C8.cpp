@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CC94C8_game_sub.
  */
+#include "unk_main.h"
 
 /* unit_09CC94C8: func_09CC94C8_game_sub, overlay game_sub.ovl (ULES01213)
  *
@@ -26,8 +27,8 @@ struct C {
 typedef void (C::*PMF)();
 extern "C" {
 
-extern char *D_08A631A0;
-u16 func_088900C4(char *, s32);
+extern Unk08A631A0 *D_08A631A0;
+u16 func_088900C4(Unk08A631A0 *, s32);
 
 void func_09CC94C8_game_sub(char *arg0) {
     PMF pm;

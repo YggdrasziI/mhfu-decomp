@@ -1,3 +1,4 @@
+#include "unk_main.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -20,8 +21,8 @@ typedef struct Rec {
     char pad20[0x20];
 } Rec;
 
-extern char *D_08A631A0;
-extern u16 func_088900C4(char *, s32);
+extern Unk08A631A0 *D_08A631A0;
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 
 static inline void vec_xform(Vec *src, Mtx *m, Vec *dst) {

@@ -6,6 +6,7 @@
  * (8 words, switch on mode in the first state). Float constants are
  * stored as their s32 bit patterns (sw, not swc1).
  */
+#include "unk_main.h"
 #include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
@@ -52,7 +53,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A62D90;
 extern Unk08A62C7C *D_08A62C7C;
 
@@ -62,7 +63,7 @@ extern void func_088D5C74(Obj *, s32, s32, s32);
 extern u8 func_088D6A1C(Obj *, u8);
 extern u8 func_08830728(Unk089CBBEC *, s8, s16, s32);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern u8 func_088D6A54(Obj *, u8);
 extern s32 func_088D72A4(Obj *, u16, s16, u8);
 extern s32 func_09AAA720_game_task(Obj *, u16);

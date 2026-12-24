@@ -1,6 +1,8 @@
 /* unit_09C7AD80: 0x09C7AD80-0x09C7AE3C, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C7AD80_game_sub.
  */
+#include "unk_main.h"
+
 /* func_09C7AD80_game_sub (game_sub.ovl, ULES01213) */
 #pragma optimize_for_size off
 
@@ -23,8 +25,8 @@ typedef struct Ent {
     s16 h3A;
 } Ent;
 
-extern char *D_08A631A0;
-extern u16 func_088900C4(char *, s32);
+extern Unk08A631A0 *D_08A631A0;
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 u8 func_09C7AD80_game_sub(Obj *o, Ent *e) {
     u8 n = o->b2A;

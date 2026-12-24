@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A62F50_game_task.
  */
+#include "unk_main.h"
 
 typedef signed int s32;
 typedef unsigned char u8;
@@ -23,7 +24,7 @@ typedef struct Obj {
 extern "C" {
 
 extern V34 *D_089CC434;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern u16 D_09BB7300_game_task[];
 extern s32 D_09A0B540;
 
@@ -38,7 +39,7 @@ u8 func_09A62F50_game_task(Obj *p) {
     r = 0;
     switch (p->state) {
     case 0:
-        id = D_09BB7300_game_task[*(s32 *)(D_08A631A0 + 0xF7A574)];
+        id = D_09BB7300_game_task[D_08A631A0->unkF7A574];
         if (p->id != id) {
             if (func_08898898(D_09A0B540, 4)) {
                 func_08898748(D_09A0B540, 4);

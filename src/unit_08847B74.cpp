@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -16,7 +17,7 @@ typedef unsigned short u16;
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s32 D_09A1DAEC;
 
 void func_0884860C(Unk089CBBEC *arg0, char *arg1);
@@ -31,7 +32,7 @@ void func_08847B74(Unk089CBBEC *arg0, char *arg1) {
 
     arg1[0x55E] = 0x1E;
     func_0884860C(arg0, arg1);
-    if ((bool)(*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) {
+    if ((bool)(D_08A631A0->unkF7A57C & 1) != 0) {
         *(s16 *)(arg1 + 0x5EC) = 0x708;
         *(u32 *)(arg1 + 0x614) |= 0x10000;
         buf[1] = *(u8 *)(arg1 + 0x55D);

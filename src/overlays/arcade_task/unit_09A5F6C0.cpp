@@ -1,6 +1,7 @@
 /* unit_09A5F6C0: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F6C0_arcade_task.
  */
+#include "unk_main.h"
 #include "unk_game.h"
 
 /* Loading step: one resource per state, then picks the next step. */
@@ -102,7 +103,7 @@ extern char *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62D8C;
 extern char *D_08A62D94;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_09A4F0C4;
 extern char *D_09A4F0D0;
 extern char *D_09CFBC28;
@@ -207,7 +208,7 @@ extern "C" void func_09A5F6C0_arcade_task(C *self) {
         break;
     case 9:
         if ((u8)func_08881970(D_08A62D8C) == 0) {
-            u16 id = D_09A6E518_arcade_task[*(s32 *)(D_08A631A0 + 0xF7A574)];
+            u16 id = D_09A6E518_arcade_task[D_08A631A0->unkF7A574];
 
             D_089CC434->v34(id, func_08898694(D_09A0B540, 4, D_089CC434->v18(id)), -1, 0, 0, 1);
             self->state++;
@@ -243,7 +244,7 @@ extern "C" void func_09A5F6C0_arcade_task(C *self) {
                 }
                 self->stateNext = 0;
                 D_089CC438->unk6AEA4 = 0;
-            } else if ((s32)((*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0) {
+            } else if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 0) {
                 if ((s32)((*flags & 0x100) != 0) == 0) {
                     {
                         PMF pm = &C::func_09A62C98_arcade_task;

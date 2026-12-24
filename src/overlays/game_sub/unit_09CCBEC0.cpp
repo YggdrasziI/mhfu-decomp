@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CCBEC0_game_sub.
  */
+#include "unk_main.h"
 
 /* unit_09CCBEC0: func_09CCBEC0_game_sub, overlay game_sub.ovl (ULES01213)
  *
@@ -30,8 +31,8 @@ struct C {
 typedef void (C::*PMF)();
 extern "C" {
 
-extern char *D_08A631A0;
-extern u16 func_088900C4(char *, s32);
+extern Unk08A631A0 *D_08A631A0;
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 static inline f32 cos_vfpu(f32 x) {
     f32 r;

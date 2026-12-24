@@ -1,6 +1,7 @@
 /* unit_09A66B08: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A66B08_lobby_task.
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 
 /* Draws one page (8 rows) of the list at +0x1C: name, price, icon; the selected row also
@@ -46,7 +47,7 @@ typedef struct Info {
 } Info;
 
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
 extern s32 D_09B22D70_lobby_task;
 extern u16 D_09B04DD0_lobby_task;
@@ -124,7 +125,7 @@ void func_09A66B08_lobby_task(char *arg0) {
         } else {
             func_08891474(D_08A631A8, D_09B02EDC_lobby_task, ROW_Y(i), D_09B02EC8_lobby_task,
                           func_09A7B7A0_lobby_task(D_09B22D70_lobby_task, e->idx));
-            switch (*(s32 *)(D_08A631A0 + 0xF7A574)) {
+            switch (D_08A631A0->unkF7A574) {
             case 2:
                 func_08891474(D_08A631A8, D_09B02EDC_lobby_task + off[0], ROW_Y(i), D_09B02F38_lobby_task,
                               D_09B02E08_lobby_task[e->idx].price);

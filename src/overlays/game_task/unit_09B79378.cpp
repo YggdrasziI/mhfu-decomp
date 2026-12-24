@@ -1,3 +1,4 @@
+#include "unk_main.h"
 #include "unk_camera.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -141,7 +142,7 @@ extern char *D_09D1A060;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_08A62D8C;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s8 D_089AA1C8[];
 extern s16 D_09C00B58_game_task[];
 extern char *D_09C00D08_game_task[];
@@ -162,7 +163,7 @@ extern Mtx *func_08865F68(Owner *, s32);
 extern s32 func_08866284(Owner *);
 extern s32 func_08883B54(char *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 extern void func_08884C9C(char *, f32);
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_09ACB3E0_game_task(Owner *, s32, s32, s32, s32, Vec *, s32);
 extern void func_09B67BB8_game_task(Obj *);
 extern void func_09B734F0_game_task(Obj *, Owner *, s32, s32, Vec *);

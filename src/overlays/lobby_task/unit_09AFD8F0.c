@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09AFD8F0_lobby_task.
  * Names are hypotheses read from the code.
  */
+#include "unk_main.h"
 #include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -50,8 +51,8 @@ typedef struct Obj {
 #define RND() func_088900C4(D_08A631A0, 1)
 #define FRND() func_088526B4(D_089CC438)
 
-extern char *D_08A631A0;
-extern u32 func_088900C4(char *, s32);
+extern Unk08A631A0 *D_08A631A0;
+extern u32 func_088900C4(Unk08A631A0 *, s32);
 extern Unk089CC438 *D_089CC438;
 extern Unk09D19760 *D_09D19760;
 extern s32 func_09CAE3D0(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *);

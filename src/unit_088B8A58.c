@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 #pragma optimize_for_size off
 #pragma opt_unroll_loops off
@@ -77,7 +78,7 @@ typedef struct {
 
 extern List *D_08A62C40;
 extern s32 D_09A0B540;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
 extern Unk089CBBEC *D_089CBBEC;
 extern s16 *D_089B2AD4[];
@@ -223,7 +224,7 @@ void func_088B8A58(char *arg0) {
         submitC(D_08A62C40, &c, 2);
     }
 
-    s = D_08A631A0;
+    s = (char *)D_08A631A0;
     x = *(s32 *)(s + 0xF7A574);
     if (*(s32 *)(s + 0xF7A554) & 1) {
         n = ++*(s32 *)(arg0 + 0x29310);

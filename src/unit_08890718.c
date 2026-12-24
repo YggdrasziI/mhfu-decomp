@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between neighbouring units.
  */
+#include "unk_main.h"
 
 typedef unsigned char u8;
 typedef int s32;
@@ -9,9 +10,9 @@ typedef int s32;
 extern s32 sceUtilityGetSystemParamInt(s32 id, s32 *value);
 extern s32 D_09A1DB50;
 extern u8 D_0899BE20;
-extern s32 func_088902A8(char *);
+extern s32 func_088902A8(Unk08A631A0 *);
 
-void func_08890718(char *arg0) {
+void func_08890718(Unk08A631A0 *arg0) {
     s32 value;
     s32 lang;
 
@@ -39,7 +40,7 @@ void func_08890718(char *arg0) {
             break;
         }
     }
-    *(s32 *)(arg0 + 0xF7A574) = lang;
+    arg0->unkF7A574 = lang;
     D_09A1DB50 = lang;
     func_088902A8(arg0);
     D_0899BE20 = lang;

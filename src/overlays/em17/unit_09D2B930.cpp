@@ -1,3 +1,4 @@
+#include "unk_main.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 /* unit_09D2B930: module em17 (ULES01213)
@@ -38,10 +39,10 @@ typedef struct Obj {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 
 extern f32 func_088526B4(Unk089CC438 *);
-extern u32 func_088900C4(char *, s32);
+extern u32 func_088900C4(Unk08A631A0 *, s32);
 
 static inline void set_pm(Obj *o) {
     PMF pm = &C::v6;

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09AFD3D0_lobby_task.
  * Names are hypotheses read from the code.
  */
+#include "unk_main.h"
 #include "unk_nodes.h"
 #pragma optimize_for_size off
 typedef signed char s8;
@@ -47,8 +48,8 @@ typedef struct Obj {
 #define DEG(x) (6.2831855f * ((f32)(x) / 360.0f))
 #define RND() func_088900C4(D_08A631A0, 1)
 
-extern char *D_08A631A0;
-extern u32 func_088900C4(char *, s32);
+extern Unk08A631A0 *D_08A631A0;
+extern u32 func_088900C4(Unk08A631A0 *, s32);
 extern Unk09D19760 *D_09D19760;
 extern s32 func_09CAE3D0(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
 extern char D_09B0DE98_lobby_task[];

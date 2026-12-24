@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_main.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -38,7 +39,7 @@ typedef struct {
 extern s32 D_09A0B540;
 extern char *D_08A62C7C;
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern u32 D_0893162C[];
 extern u32 D_08931644[];
 extern UnkRec1D0_A D_09BB89B0[];
@@ -49,7 +50,7 @@ extern u16 *func_08898694(s32, s32, s32);
 extern void func_08898748(s32, s32);
 extern char *func_08857C38(Unk089CC438 *);
 extern s32 func_0886D26C(char *, u16);
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 void func_08873CC0(char *arg0) {
     u16 *buf;

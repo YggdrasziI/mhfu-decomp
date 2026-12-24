@@ -1,12 +1,12 @@
 /* unit_0889D0E0: 0x0889D0E0-0x0889D244 (ULES01213) */
-
+#include "unk_main.h"
 #pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern u8 *func_0889C518(char *);
 extern void memcpy(void *, void *, s32);
 extern s32 func_088B0C8C(void *);
@@ -20,7 +20,7 @@ void func_0889D0E0(char *arg0, void *src, s32 size) {
     u8 k;
     u8 *ent;
 
-    if ((u8)((*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0) {
+    if ((u8)((D_08A631A0->unkF7A57C & 1) != 0) == 0) {
         return;
     }
     k = *(u8 *)(arg0 + 0x12D5);

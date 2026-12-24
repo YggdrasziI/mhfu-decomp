@@ -1,6 +1,8 @@
 /* unit_09AC15D8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AC15D8_lobby_task.
  */
+#include "unk_main.h"
+
 /* Villager at work: walks, turns in three steps, and returns to its start point. */
 #pragma optimize_for_size off
 
@@ -41,8 +43,8 @@ typedef struct Npc {
     u8 h4EF; /* 0x4EF */
 } Npc;
 
-extern char *D_08A631A0;
-extern u16 func_088900C4(char *, s32);
+extern Unk08A631A0 *D_08A631A0;
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern u8 func_08864348(char *, s32, f32);
 extern void func_09ABD108_lobby_task(Npc *, s32, s32, s32, s32);
 

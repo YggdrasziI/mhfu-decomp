@@ -1,6 +1,7 @@
 /* unit_09ACB2E0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ACB2E0_lobby_task.
  */
+#include "unk_main.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -71,8 +72,8 @@ typedef struct Npc {
     s16 h504;
 } Npc;
 
-extern char *D_08A631A0;
-extern u16 func_088900C4(char *, s32);
+extern Unk08A631A0 *D_08A631A0;
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09ABD108_lobby_task(Npc *, s32, s32, s32, s32);
 
 void func_09ACB2E0_lobby_task(Npc *self) {

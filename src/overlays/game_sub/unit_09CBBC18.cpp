@@ -5,6 +5,7 @@
  * to member at 0x1C. C is a placeholder class; its member resolves to
  * func_09CBBCA8_game_sub through the aliases.
  */
+#include "unk_main.h"
 
 typedef int s32;
 typedef short s16;
@@ -12,8 +13,8 @@ typedef unsigned short u16;
 struct C { void func_09CBBCA8_game_sub(); };
 typedef void (C::*PMF)();
 extern "C" {
-extern char *D_08A631A0;
-u16 func_088900C4(char *, s32);
+extern Unk08A631A0 *D_08A631A0;
+u16 func_088900C4(Unk08A631A0 *, s32);
 
 void func_09CBBC18_game_sub(char *o) {
     *(s16 *)(o + 0x38) = (func_088900C4(D_08A631A0, 1) & 0x1F) + 10;

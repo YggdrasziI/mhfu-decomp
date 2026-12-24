@@ -1,6 +1,7 @@
 /* unit_09A80A48: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A80A48_lobby_task.
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 
 /* Draws the category tabs: the whole list, the opening / closing slide of the selected
@@ -18,7 +19,7 @@ typedef unsigned int u32;
 typedef float f32;
 
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
 extern s32 D_09B22D70_lobby_task;
 extern char D_09B04160_lobby_task[];
@@ -47,7 +48,7 @@ void func_09A80A48_lobby_task(char *arg0) {
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     func_08890E38(D_08A631A8, 0);
     if (*(s8 *)(arg0 + 0x23) == 0) {
-        if (*(s32 *)(D_08A631A0 + 0xF7A574) == 4) {
+        if (D_08A631A0->unkF7A574 == 4) {
             p[3].y = 0xEA;
             p[4].y = 0x7E;
             p[5].y = 0xEE;

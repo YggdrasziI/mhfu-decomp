@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_main.h"
 #include "unk_camera.h"
 #include "unk_save.h"
 
@@ -32,10 +33,10 @@ extern s32 sceKernelCreateThread(const char *, void *, s32, s32, s32, void *);
 extern s32 sceKernelStartThread(s32, s32, void *);
 extern s32 sceKernelDeleteThread(s32);
 extern s32 sceUtilityLoadModule(s32);
-extern void func_08890718(char *);
-extern void func_088905B0(char *);
+extern void func_08890718(Unk08A631A0 *);
+extern void func_088905B0(Unk08A631A0 *);
 extern s32 func_08897BC0(s32);
-extern void func_08890430(char *);
+extern void func_08890430(Unk08A631A0 *);
 extern void func_08890020(void);
 extern void func_08811C84(char *);
 extern void func_08858FF4(char *);
@@ -53,22 +54,22 @@ extern char *func_0885A994(char *);
 extern void func_088BA2A0(Unk09A44C60 *);
 extern void func_088DD868(char *);
 
-void func_0888FDFC(char *arg0) {
+void func_0888FDFC(Unk08A631A0 *arg0) {
     char **slot;
     char *p;
 
-    *(s32 *)(arg0 + 0xF7F024) = sceKernelGetThreadId();
-    *(u8 *)(arg0 + 0xF7F034) = 0;
-    *(s32 *)(arg0 + 0xF7A554) = 0;
+    arg0->unkF7F024 = sceKernelGetThreadId();
+    arg0->unkF7F034 = 0;
+    arg0->unkF7A554 = 0;
     func_08890718(arg0);
-    *(s32 *)(arg0 + 0xF7A568) = 0;
+    arg0->unkF7A568 = 0;
     sceKernelChangeCurrentThreadAttr(0, 0x4000);
     func_088905B0(arg0);
     func_08897BC0(0);
     func_08890430(arg0);
-    *(s32 *)(arg0 + 0xF7A564) = sceKernelCreateThread(D_089AD230, (void *)func_08890020, 0x6F, 0x1000, 0, 0);
-    if (sceKernelStartThread(*(s32 *)(arg0 + 0xF7A564), 0, 0) < 0) {
-        sceKernelDeleteThread(*(s32 *)(arg0 + 0xF7A564));
+    arg0->unkF7A564 = sceKernelCreateThread(D_089AD230, (void *)func_08890020, 0x6F, 0x1000, 0, 0);
+    if (sceKernelStartThread(arg0->unkF7A564, 0, 0) < 0) {
+        sceKernelDeleteThread(arg0->unkF7A564);
     }
     func_08811C84(D_089CBBE0);
     func_08858FF4(D_08A62C40);

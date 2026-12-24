@@ -1,6 +1,7 @@
 /* unit_09C1E2F0: 0x09C1E2F0-0x09C1E350, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1E2F0_game_sub.
  */
+#include "unk_main.h"
 
 /* unit_09C1E2F0: 0x09C1E2F0-0x09C1E350, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1E2F0_game_sub.
@@ -13,9 +14,9 @@ typedef signed int s32;
 typedef unsigned short u16;
 
 extern void *D_09CFB898_game_sub;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s32 func_09C1B600_game_sub(void *p);
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 void func_09C1E2F0_game_sub(char *p) {
     s32 n;

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CA68E8_game_sub.
  */
+#include "unk_main.h"
 
 /* func_09CA68E8_game_sub: fills out[0..count) with distinct random values
  * below n (n clamped to 4): each draw is func_088900C4(D_08A631A0, 1) %
@@ -16,8 +17,8 @@ typedef int s32;
 
 typedef struct Obj Obj;
 
-extern char *D_08A631A0;
-extern u16 func_088900C4(char *, s32);
+extern Unk08A631A0 *D_08A631A0;
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 void func_09CA68E8_game_sub(Obj *o, s16 n, s16 count, s16 *out)
 {

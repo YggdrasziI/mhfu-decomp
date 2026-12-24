@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function.
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 
 typedef int s32;
@@ -10,7 +11,7 @@ typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s32 D_08A62D8C;
 extern s32 D_09A5242C;
 
@@ -25,7 +26,7 @@ s32 func_08839688(Unk089CBBEC *arg0, s32 arg1) {
         if ((u16)arg1 & 0x4000) {
             switch (arg0->unk57F) {
             case 2:
-                if ((s32)((*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) != 0) {
+                if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) != 0) {
                     goto accept;
                 }
                 func_08883988(D_08A62D8C, 0, 0x15, 0, 0, 0, 0, 0, 0);

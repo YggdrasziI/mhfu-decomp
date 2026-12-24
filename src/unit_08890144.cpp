@@ -7,6 +7,7 @@
  *
  * C++: one virtual call.
  */
+#include "unk_main.h"
 
 typedef int s32;
 
@@ -22,7 +23,7 @@ extern s32 func_088DE014(s32, s32);
 extern s32 func_088DDD9C(s32, s32, s32, s32);
 extern s32 sceKernelDcacheWritebackAll(void);
 
-void func_08890144(s32 arg0, s32 arg1, s32 arg2) {
+void func_08890144(Unk08A631A0 *arg0, s32 arg1, s32 arg2) {
     s32 entry;
     s32 slot;
 

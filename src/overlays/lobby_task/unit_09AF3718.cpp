@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09AF3718_lobby_task.
  * Owns the pointer to a virtual member at 0x09B0D920 ({0, 0x24, 0} (C::v7)), 12 bytes.
  */
+#include "unk_main.h"
 #include "unk_nodes.h"
 #pragma optimize_for_size off
 
@@ -66,11 +67,11 @@ typedef struct Obj {
 
 extern "C" {
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern Unk09D19760 *D_09D19760;
 extern char D_09B0D828_lobby_task[];
 extern char D_09B0D860_lobby_task[];
-extern s32 func_088900C4(char *, s32);
+extern s32 func_088900C4(Unk08A631A0 *, s32);
 extern Obj *func_09C30DA0(Unk09D19760 *);
 extern void func_09C56ED8(Obj *);
 extern u8 func_09AF4028_lobby_task(Obj *);

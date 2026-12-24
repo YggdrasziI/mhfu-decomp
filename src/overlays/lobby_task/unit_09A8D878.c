@@ -1,6 +1,7 @@
 /* unit_09A8D878: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A8D878_lobby_task.
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 
 typedef signed char s8;
@@ -18,7 +19,7 @@ typedef struct Pos {
 } Pos;
 
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s32 D_09B22D70_lobby_task;
 extern Pos D_09B04728_lobby_task[];
 extern u16 D_09B04740_lobby_task;
@@ -52,7 +53,7 @@ void func_09A8D878_lobby_task(char *self, char *ent) {
     w = D_09B047B0_lobby_task;
     h = D_09B047B2_lobby_task;
     func_0882D8DC(D_089CBBEC, x, y, w, h, 0, 0, 0, 0x80);
-    if ((*(s32 *)(D_08A631A0 + 0xF7A554) & 0x10) != 0) {
+    if ((D_08A631A0->unkF7A554 & 0x10) != 0) {
         func_0882A9DC(D_089CBBEC, p[3].x, p[3].y - 2, 0x35);
     }
     if ((u8)func_09A7BFA8_lobby_task(D_09B22D70_lobby_task) == 0) {

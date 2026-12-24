@@ -6,6 +6,7 @@
  * Placeholder structs whose layout differs between functions carry the address of
  * the first function that uses them.
  */
+#include "unk_main.h"
 #include "unk_camera.h"
 #include "unk_quest.h"
 #include "unk_ui.h"
@@ -471,7 +472,7 @@ struct Obj {
     u8 sub[0x48];            /* 0x790 */
 };
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern void func_08865E40(char *);
 extern void func_09AB9070(char *p, Vec *v);
 static inline f32 dist_vfpu(Vec *a, Vec *b) {
@@ -529,7 +530,7 @@ void func_09D1FDB8_em54(Obj *o, u16 id, u8 a2) {
     case 13:
         s[0x43] = 4;
         if (o->b6DB != 0) {
-            if ((s32)((*(u32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0 || (u8)a2 != 0) {
+            if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 0 || (u8)a2 != 0) {
                 o->h504 = o->h322 & 3;
                 o->h506 = 2;
                 o->h508 = 2;
@@ -576,7 +577,7 @@ void func_09D200F0_em54(UnkObj_A *p, u16 id, u8 a2) {
     switch ((u16)id) {
     case 0:
         if (p->unk6DB != 0) {
-            if ((s32)((*(u32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0 || (u8)a2 != 0) {
+            if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 0 || (u8)a2 != 0) {
                 if (p->unk1E8 == 0x41 && func_09AD8338(p) == 1 &&
                     (s32)((p->unk638 & 0x20) != 0) != 0) {
                     id = 0x1E;
@@ -586,7 +587,7 @@ void func_09D200F0_em54(UnkObj_A *p, u16 id, u8 a2) {
         break;
     case 1:
         if (p->unk6DB != 0) {
-            if ((s32)((*(u32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0 || (u8)a2 != 0) {
+            if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 0 || (u8)a2 != 0) {
                 if (p->unk1E8 == 0x41 && func_09AD8338(p) == 1 &&
                     (s32)((p->unk638 & 0x20) != 0) != 0) {
                     id = 0x1F;
@@ -596,7 +597,7 @@ void func_09D200F0_em54(UnkObj_A *p, u16 id, u8 a2) {
         break;
     case 3:
         if (p->unk6DB != 0) {
-            if ((s32)((*(u32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0 || (u8)a2 != 0) {
+            if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 0 || (u8)a2 != 0) {
                 if ((s32)((p->unk638 & 0x20) != 0) != 0) {
                     id = 0x21;
                 }
@@ -605,7 +606,7 @@ void func_09D200F0_em54(UnkObj_A *p, u16 id, u8 a2) {
         break;
     case 4:
         if (p->unk6DB != 0) {
-            if ((s32)((*(u32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0 || (u8)a2 != 0) {
+            if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 0 || (u8)a2 != 0) {
                 if (p->unk1E8 == 0x40 &&
                     (s32)((p->unk638 & 0x20) != 0) != 0 &&
                     (p->unk2B8 & 1) == 0) {

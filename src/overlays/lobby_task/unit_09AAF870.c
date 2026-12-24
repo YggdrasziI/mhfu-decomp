@@ -1,6 +1,7 @@
 /* unit_09AAF870: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AAF870_lobby_task.
  */
+#include "unk_main.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 
@@ -16,7 +17,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_09A0B544;
 extern char *D_09B22D70_lobby_task;
 extern void func_088D64E0(UnkObj_A *, s32);
@@ -88,7 +89,7 @@ void func_09AAF870_lobby_task(char *p, Vec *v, s32 a2, s32 n) {
     if (*(u8 *)(p + 0x299) != 0 && *(u8 *)(p + 0x299) != 12 && *(u8 *)(p + 0x299) != 4) {
         return;
     }
-    if ((s32)((*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) != 0) {
+    if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) != 0) {
         u16 id;
         if (seat_free(D_09A0B544, id = **(u16 **)(p + 0x554)) != 0) {
             *(u8 *)(D_09B22D70_lobby_task + 0x20) = id;

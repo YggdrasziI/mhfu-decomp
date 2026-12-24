@@ -1,6 +1,7 @@
 /* unit_09A81968: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A81968_lobby_task.
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -12,7 +13,7 @@ typedef int s32;
 
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
 extern s32 D_09B22D70_lobby_task;
 extern u16 D_09B04EE8_lobby_task;
@@ -93,7 +94,7 @@ void func_09A81968_lobby_task(char *self) {
                 char *str = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04EE8_lobby_task);
                 s16 dy[7] = {0, 0, 8, 0, 8, 8, 0};
 
-                func_08892148(D_08A631A8, 0x10, dy[*(s32 *)(D_08A631A0 + 0xF7A574)] + 0x38, 2, str);
+                func_08892148(D_08A631A8, 0x10, dy[D_08A631A0->unkF7A574] + 0x38, 2, str);
             }
         } else if (*(s8 *)(self + 0x21) == 7) {
             if (*(s8 *)(self + 0x25) == 1 && *(s8 *)(self + 0x24) == 1 && *(s8 *)(self + 0x21) == 7) {
@@ -105,8 +106,8 @@ void func_09A81968_lobby_task(char *self) {
                     Pos pos[7] = {{0x72, 0x31}, {0x72, 0x31}, {0x78, 0x31}, {0x72, 0x31},
                                   {0x6C, 0x31}, {0x81, 0x41}, {0x72, 0x31}};
 
-                    func_08892148(D_08A631A8, pos[*(s32 *)(D_08A631A0 + 0xF7A574)].x,
-                                  pos[*(s32 *)(D_08A631A0 + 0xF7A574)].y, 0, num);
+                    func_08892148(D_08A631A8, pos[D_08A631A0->unkF7A574].x,
+                                  pos[D_08A631A0->unkF7A574].y, 0, num);
                 }
             }
             if (func_09AA6678_lobby_task(self, item->kind, item->id) == 0 && *(s8 *)(self + 0x22) == 1) {

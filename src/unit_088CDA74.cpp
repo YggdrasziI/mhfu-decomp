@@ -8,6 +8,7 @@
  *
  * C++: the flag tests are bool conversions.
  */
+#include "unk_main.h"
 #include "unk_camera.h"
 #include "unk_game.h"
 
@@ -20,7 +21,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s32 D_08A62C6C;
 extern s32 D_09A1DAEC;
 extern s32 func_08813DD8(Unk089CBBE4 *);
@@ -37,7 +38,7 @@ u8 func_088CDA74(char *arg0) {
         return 1;
     }
     if (*(u8 *)(arg0 + 0x9A) != 0) {
-        if ((bool) (*(u32 *)(D_08A631A0 + 0xF7A57C) & 1) == 0) {
+        if ((bool) (D_08A631A0->unkF7A57C & 1) == 0) {
             if ((D_08A62C6C & 1) && D_089CC438->unk480 == 0) {
                 *(u8 *)(arg0 + 0x99) = 1;
                 return 1;

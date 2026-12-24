@@ -5,6 +5,7 @@
  * columns 2, 3 and 4 carry their own splat names (D_089A9450, D_089A9454,
  * D_089A9458) and are declared as separate arrays of the same row type.
  */
+#include "unk_main.h"
 #include "unk_objects.h"
 
 /* game_sub.ovl 0x09C56938 */
@@ -22,10 +23,10 @@ extern Tbl D_089A9450[];
 extern Tbl D_089A9454[];
 extern Tbl D_089A9458[];
 extern char *D_08A62D8C;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern u8 func_08865BAC(UnkObj_A *);
 extern s32 func_08866284(UnkObj_A *);
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_08883DE4(char *, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
 
 static inline s32 play(char *p, s32 v) {

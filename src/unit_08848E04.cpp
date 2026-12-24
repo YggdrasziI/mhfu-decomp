@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -19,7 +20,7 @@ typedef int s32;
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A62D8C;
 extern s32 D_09A1DAEC;
 
@@ -46,7 +47,7 @@ void func_08848E04(Unk089CBBEC *arg0, s32 arg1) {
             func_088490C8(arg0);
             break;
         }
-        if ((bool) (*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) == 1) {
+        if ((bool) (D_08A631A0->unkF7A57C & 1) == 1) {
             if (arg1 & 0x1000) {
                 p = (s16 *)((char *)(D_089CC438->unk28 * 2) + (s32)arg0 + 0x56C);
                 if (*p < 0) {

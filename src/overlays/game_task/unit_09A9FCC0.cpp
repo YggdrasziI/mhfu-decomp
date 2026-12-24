@@ -1,3 +1,4 @@
+#include "unk_main.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 /* unit_09A9FCC0: overlay game_task.ovl (ULES01213)
@@ -59,13 +60,13 @@ struct VObj {
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 
 extern void func_09A6F4C0_game_task(VObj *obj, s32 arg1, s16 a, s16 b);
 extern void func_088D5C74(VObj *, s32, s32, s32);
 extern void func_09C60CA0(VObj *, s32, s32, s32, s32, f32);
 extern void func_09A67778_game_task(VObj *, u16, s32, s32);
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09C60E48(VObj *, s32, u8, Vec *, f32);
 void func_09A9FCC0_game_task(VObj *o);
 }

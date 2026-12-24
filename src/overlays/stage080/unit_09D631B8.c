@@ -1,6 +1,8 @@
 /* unit_09D631B8: module stage080 (ULES01213)
  * Bounds (hypothesis): one function, func_09D631B8_stage080.
  */
+#include "unk_main.h"
+
 typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
@@ -19,10 +21,10 @@ typedef struct Key {
     char *track;        /* 0x8 */
 } Key;
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern Key D_09D63648_stage080[];
 
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_088CB004(Obj *);
 
 void func_09D631B8_stage080(Obj *o) {

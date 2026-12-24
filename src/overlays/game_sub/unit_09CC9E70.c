@@ -5,6 +5,7 @@
  * shared block (or inline returns) leaves the second test as a plain bnez or
  * an inverted beqzl instead of the original bnezl with the store in its slot.
  */
+#include "unk_main.h"
 #include "unk_quest.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
@@ -40,11 +41,11 @@ typedef struct {
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk089CC438 *D_089CC438;
 extern Unk09C18FD0 *D_09C18FD0;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s32 func_0886A35C(Unk08A62C7C *, s32);
 extern void func_09CB22F8_game_sub(Vec *, s32, s32, f32, char *);
 extern void func_09B65DE0(Unk09C18FD0 *, Vec *, s32, s32);
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {

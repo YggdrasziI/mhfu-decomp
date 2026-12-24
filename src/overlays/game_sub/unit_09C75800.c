@@ -4,6 +4,7 @@
  * list at +0x19030 (count at +0x19034). Names and structures are hypotheses
  * read from the code.
  */
+#include "unk_main.h"
 #include "unk_nodes.h"
 
 typedef unsigned char u8;
@@ -29,11 +30,11 @@ typedef struct Obj {
 } Obj;
 
 extern Unk09D19760 *D_09D19760_game_sub;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 
 extern Obj *func_09C2E6E8_game_sub(Unk09D19760 *);
 extern void func_09C56ED8_game_sub(Obj *);
-extern unsigned short func_088900C4(char *, s32);
+extern unsigned short func_088900C4(Unk08A631A0 *, s32);
 extern void func_09C752D0_game_sub(Vec *, u8, f32);
 
 #define HEAD (((Obj *)D_09D19760_game_sub->unk19030.unk0))

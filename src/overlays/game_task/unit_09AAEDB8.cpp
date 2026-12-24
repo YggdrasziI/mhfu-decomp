@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AAEDB8_game_task.
  */
+#include "unk_main.h"
 #include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -61,7 +62,7 @@ typedef struct Ent {
 
 extern "C" {
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern Unk089CC438 *D_089CC438;
 extern Unk09D19760 *D_09D19760;
 extern Ent D_09BB8168_game_task[];
@@ -71,7 +72,7 @@ extern char D_09BB8088_game_task[];
 
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
-extern s32 func_088900C4(char *, s32);
+extern s32 func_088900C4(Unk08A631A0 *, s32);
 extern f32 func_088526B4(Unk089CC438 *);
 extern s32 func_09CADE18(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
 extern void func_09AAF0A0_game_task(Obj *);

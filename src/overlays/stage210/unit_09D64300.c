@@ -9,6 +9,8 @@
  * Structure and member names are hypotheses read from the code.
  */
 
+#include "unk_main.h"
+
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -31,8 +33,8 @@ typedef struct Obj {
     f32 z;
 } Obj;
 
-extern char D_08A631A0[];
-extern u16 func_088900C4(char *, s32);
+extern Unk08A631A0 *D_08A631A0[];
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 /* The compiler's assembler has no syntax for these prefixes and constant. */
 #define VPFXS_ABS .word 0xDC000FE4
@@ -148,7 +150,7 @@ s32 func_09D64300_stage210(Obj *o) {
     f32 x;
     u16 a;
 
-    o->timer = func_088900C4(*(char **)D_08A631A0, 1) % 60 + 10;
+    o->timer = func_088900C4(D_08A631A0[0], 1) % 60 + 10;
     y = (5100.0f + 500.0f * (f32)(u32)o->cx) - o->x;
     x = (5000.0f + 500.0f * (f32)(u32)o->cz) - o->z;
     a = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(y, x) / 6.2831855f) - o->ang;
@@ -158,5 +160,5 @@ s32 func_09D64300_stage210(Obj *o) {
     if (a >= 0x8000 && a < 0xE000) {
         return 1;
     }
-    return func_088900C4(*(char **)D_08A631A0, 1) & 3;
+    return func_088900C4(D_08A631A0[0], 1) & 3;
 }

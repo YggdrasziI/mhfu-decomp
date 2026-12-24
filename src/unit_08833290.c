@@ -17,6 +17,7 @@
  * The order of the loads before the first func_0882DCB0 call comes from the types:
  * `u16 a[6][2]` passed to the u16 parameters of the callee, without a cast.
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -31,7 +32,7 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
 extern s32 D_09B22D70;
 extern u16 D_089AC89A;
@@ -104,7 +105,7 @@ void func_08833290(Unk089CBBEC *arg0, u16 arg1, s32 arg2, char *e, s32 arg4) {
     s32 bit;
     s32 row;
 
-    lang = *(s32 *)(D_08A631A0 + 0xF7A574);
+    lang = D_08A631A0->unkF7A574;
     if (*(s8 *)e == 0) {
         col = 9;
     } else {

@@ -1,4 +1,5 @@
 /* unit_08834304: 0x08834304-0x08834400 (ULES01213) */
+#include "unk_main.h"
 #include "unk_ui.h"
 
 typedef int s32;
@@ -6,7 +7,7 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 
 extern s32 func_08834D04(Unk089CBBEC *);
 extern s32 func_088345B8(Unk089CBBEC *, s32);
@@ -25,7 +26,7 @@ void func_08834304(Unk089CBBEC *arg0) {
     case 0:
         (arg0->unk52C)++;
     case 1:
-        if ((s32)((*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 1) {
+        if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 1) {
             arg0->unk606 = 0;
             if (arg0->unk600 <= 0) {
                 arg0->unk600 = 0;

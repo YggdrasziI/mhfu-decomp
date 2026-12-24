@@ -1,3 +1,4 @@
+#include "unk_main.h"
 #include "unk_camera.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -31,7 +32,7 @@ typedef void (C::*PMF)();
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern Unk089CBBE4 *D_089CBBE4;
 extern s32 D_09D30CE0_em82[];
 extern F2 D_09D30D10_em82;
@@ -65,7 +66,7 @@ extern char D_09D30CC8_em82[];
 
 extern f32 func_088526B4(Unk089CC438 *);
 extern f32 func_088526F8(Unk089CC438 *);
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09C57110(char *, Vec *, s32);
 extern s32 func_09CAE1F0(s32, s32, s32, s32, s32, Vec *, Vec *, Vec *, Vec *, char *, char *);
 extern s32 func_09CADE18(s32, s32, s32, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);

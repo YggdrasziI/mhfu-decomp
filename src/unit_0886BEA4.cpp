@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_main.h"
 #include "unk_game.h"
 
 /* func_0886BEA4: returns an entry of an offset table relative to a base
@@ -13,7 +14,7 @@ typedef int s32;
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern void *D_09B23820;
 s32 func_09A8A4B0(void *);
 }
@@ -31,7 +32,7 @@ extern "C" s32 func_0886BEA4(T *p, s32 idx)
         return func_09A8A4B0(D_09B23820);
     }
     s32 *t = p->tbl;
-    s32 o = t[*(s32 *)(D_08A631A0 + 0xF7A574)];
+    s32 o = t[D_08A631A0->unkF7A574];
     char *b = p->base;
     s32 r = *(s32 *)(o + (s32)b + idx * 4);
     return r + (s32)b;

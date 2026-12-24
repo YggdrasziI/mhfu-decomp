@@ -16,6 +16,7 @@
  * before the y locals, and the locals are reused across loops in the
  * declaration order below (found by a scripted search).
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -30,7 +31,7 @@ typedef unsigned short u16;
 
 extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09B22D70;
 extern s32 D_089B81F8[];
@@ -126,7 +127,7 @@ void func_088FB2B0(char *arg0, char *arg1, s32 arg2) {
     func_08890E38(D_08A631A8, 0);
     func_08890E38(D_08A631A8, 5);
     func_08827918(D_089CBBEC, 0x9A, 0x11, func_09A7B790(D_09B22D70, D_09B055C6), 0xE, 0x10);
-    phase = (u16) ((*(s32 *)(D_08A631A0 + 0xF7A554) & 0x3F) << 10);
+    phase = (u16) ((D_08A631A0->unkF7A554 & 0x3F) << 10);
     ang = phase;
     ang = 9.58737992e-05f * (float) ang;
     s = sin_vfpu(ang);

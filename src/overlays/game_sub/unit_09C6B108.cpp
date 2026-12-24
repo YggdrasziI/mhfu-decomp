@@ -4,6 +4,7 @@
  * Owns two pointer-to-member constants in its .data: D_09CE9CF0_game_sub
  * {0, 0x24, 0} and D_09CE9D00_game_sub {0, 0x20, 0}.
  */
+#include "unk_main.h"
 #include "unk_nodes.h"
 
 /* func_09C6B108_game_sub: clears +0x38, draws three random bytes
@@ -50,9 +51,9 @@ struct Obj {
 };
 
 extern "C" {
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern Unk09D19760 *D_09D19760_game_sub;
-extern s32 func_088900C4(char *, s32);
+extern s32 func_088900C4(Unk08A631A0 *, s32);
 char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 void func_09C56DF8_game_sub(char *p, Obj *v);
 

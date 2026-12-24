@@ -3,6 +3,7 @@
  * Owns 0x09B033B0 and 0x09B033C0 (.data, 12 bytes each): pointers to member
  * {0, -1, func_09A6D540_lobby_task}; jump table 0x09B0E6F8 (12 words).
  */
+#include "unk_main.h"
 #include "unk_game.h"
 
 /* Scene step (state at +0x1C): loads the area of the current map id, then sets
@@ -56,7 +57,7 @@ extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C58;
 extern char *D_08A62D8C;
 extern char *D_08A62D90;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_09A0B544;
 extern char *D_09A1FDDC;
 extern char *D_09A4F060;
@@ -69,9 +70,9 @@ extern void func_08882F58(char *, s32);
 extern s32 func_088855C4(char *, s32, s32, s32);
 extern s32 func_0888606C(char *);
 extern s32 func_0888607C(char *, s32);
-extern void func_08890144(char *, s32, s32);
-extern s32 func_088901E0(char *, ...);
-extern void func_088901F8(char *, u16, s32);
+extern void func_08890144(Unk08A631A0 *, s32, s32);
+extern s32 func_088901E0(Unk08A631A0 *, ...);
+extern void func_088901F8(Unk08A631A0 *, u16, s32);
 extern void func_088B96D8(Mgr *, s32, s32);
 extern void func_088C349C(char *);
 extern void func_088C6A3C(char *);
@@ -96,7 +97,7 @@ extern char *func_09A7B7D0_lobby_task(char *, s32);
 #define SET_NEXT(p, f) { PMF pm = &C::f; if (pm) { *(PMF *)((p) + 0x2C) = pm; } }
 
 static inline s32 online(void) {
-    return (*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0;
+    return (D_08A631A0->unkF7A57C & 1) != 0;
 }
 
 extern "C" void func_09A6CF80_lobby_task(char *arg0) {

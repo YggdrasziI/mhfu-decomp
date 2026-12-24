@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09AF8A78_lobby_task.
  * Behaviour 0: timer, then its step member at +0x60.
  */
+#include "unk_main.h"
+
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
@@ -14,8 +16,8 @@ typedef void (C::*PMF)();
 #define F(T, p, o) (*(T *)((char *)(p) + (o)))
 
 extern "C" {
-extern char *D_08A631A0;
-extern u16 func_088900C4(char *, s32);
+extern Unk08A631A0 *D_08A631A0;
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 void func_09AF8A78_lobby_task(char *o) {
     PMF pm;

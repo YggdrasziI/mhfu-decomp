@@ -1,6 +1,7 @@
 /* unit_09A87D18: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A87D18_lobby_task.
  */
+#include "unk_main.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -68,7 +69,7 @@ extern u16 D_09B03F6C_lobby_task;
 extern s16 D_09B03F6E_lobby_task;
 extern char **D_09B03F54_lobby_task;
 extern char D_09B049D8_lobby_task;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 
 extern int strcpy(char *, char *);
 extern Quest *func_09A88328_lobby_task(Board *, u16);
@@ -130,7 +131,7 @@ static inline Quest *load_extra(Board *o, u16 id) {
         D_09B03F68_lobby_task = q->unk28;
         D_09B03F6C_lobby_task = q->unk2C;
         D_09B03F6E_lobby_task = q->unk2E;
-        t = (s32 *)(*(char **)(q->text + o->extra + *(s32 *)(D_08A631A0 + 0xF7A574) * 4) + o->extra);
+        t = (s32 *)(*(char **)(q->text + o->extra + D_08A631A0->unkF7A574 * 4) + o->extra);
         d = D_09B03F54_lobby_task;
         strcpy(*d++, (char *)(t[0] + o->extra));
         strcpy(*d++, (char *)(t[1] + o->extra));
@@ -199,7 +200,7 @@ static inline Quest *load_base(Board *o, u16 id) {
         D_09B03F68_lobby_task = q->unk28;
         D_09B03F6C_lobby_task = q->unk2C;
         D_09B03F6E_lobby_task = q->unk2E;
-        t = (s32 *)(*(char **)(q->text + o->base + *(s32 *)(D_08A631A0 + 0xF7A574) * 4) + o->base);
+        t = (s32 *)(*(char **)(q->text + o->base + D_08A631A0->unkF7A574 * 4) + o->base);
         d = D_09B03F54_lobby_task;
         strcpy(*d++, (char *)(t[0] + o->base));
         strcpy(*d++, (char *)(t[1] + o->base));

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C55E48_game_sub.
  */
+#include "unk_main.h"
 #include "unk_objects.h"
 
 /* game_sub.ovl 0x09C55E48 */
@@ -9,11 +10,11 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s32 D_08A62D8C;
 extern u8 func_08865BAC(UnkObj_A *);
 extern u8 func_08864348(float, char *, s32);
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_08866284(UnkObj_A *);
 extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
 

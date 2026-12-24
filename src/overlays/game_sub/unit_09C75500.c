@@ -4,6 +4,7 @@
  * random value (func_088900C4) when the byte is below 5, and pushes it at the
  * head of the list at D_09D19760_game_sub + 0x19030 (count at +0x19034).
  */
+#include "unk_main.h"
 #include "unk_nodes.h"
 #include "unk_objects.h"
 
@@ -29,10 +30,10 @@ typedef struct Obj {
     f32 f3C;
 } Obj;
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Obj *func_09C2E6E8_game_sub(Unk09D19760 *);
 extern void func_09C56ED8_game_sub(Obj *);
 

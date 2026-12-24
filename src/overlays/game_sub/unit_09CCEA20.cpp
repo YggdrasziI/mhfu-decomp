@@ -9,6 +9,7 @@
  * the unit's .data) at +0x1C if __ptmf_test accepts it.
  * Field names are hypotheses.
  */
+#include "unk_main.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -52,8 +53,8 @@ typedef struct Obj {
 
 extern "C" {
 
-extern char *D_08A631A0;
-extern u16 func_088900C4(char *, s32);
+extern Unk08A631A0 *D_08A631A0;
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;

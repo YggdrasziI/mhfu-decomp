@@ -1,4 +1,5 @@
 /* func_09D1BC90_em40 (em40.ovl, ULES01213) */
+#include "unk_main.h"
 #pragma exceptions off
 
 typedef unsigned char u8;
@@ -51,7 +52,7 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 void func_08865E40(Obj *o);
 void func_09AB9070(Obj *o, Vec *v);
 void func_09AC8690(Obj *o, s32 a1, s32 a2, u8 a3);
@@ -118,7 +119,7 @@ void func_09D1BC90_em40(Obj *o, s32 id, u8 a2) {
     case 17:
         s[5] = 4;
         if (o->b6DB != 0) {
-            if ((s32)((*(u32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0 || (u8)a2 != 0) {
+            if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 0 || (u8)a2 != 0) {
                 o->h504 = o->h322 & 3;
                 o->h506 = 2;
                 o->h508 = 2;

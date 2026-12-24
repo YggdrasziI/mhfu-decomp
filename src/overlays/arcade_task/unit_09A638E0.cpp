@@ -1,6 +1,7 @@
 /* unit_09A638E0: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A638E0_arcade_task.
  */
+#include "unk_main.h"
 #include "unk_save.h"
 #pragma optimize_for_size off
 
@@ -31,7 +32,7 @@ extern Work *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C6C;
 extern s32 D_08A62D8C;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char D_08A5C440[];
 extern Unk09A44C60 *D_09A44C60;
 extern s32 D_09A4F0C4;
@@ -102,7 +103,7 @@ static inline s32 loading(void) {
 }
 
 static inline s32 online(void) {
-    return (*(u32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0;
+    return (D_08A631A0->unkF7A57C & 1) != 0;
 }
 
 #define SE(a, b) func_08883988(D_08A62D8C, a, b, 0, 0, 0, 0, 0, 0)

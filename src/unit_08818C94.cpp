@@ -13,6 +13,7 @@
  * `s8` here, `s32` in unit_0883488C: each is the only type that matches its
  * unit (the real prototype is not settled).
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -36,7 +37,7 @@ typedef struct Box {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
 extern s32 D_09A44C5C;
 extern u16 D_089AC850;
@@ -104,7 +105,7 @@ void func_08818C94(Unk089CBBEC *arg0, s32 arg1) {
             marks[5] = 10;
             marks[4] = 10;
         }
-        if ((bool) (*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) == 1) {
+        if ((bool) (D_08A631A0->unkF7A57C & 1) == 1) {
             marks[5] = 10;
         }
     } else {

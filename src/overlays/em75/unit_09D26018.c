@@ -1,6 +1,7 @@
 /* unit_09D26018: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D26018_em75.
  */
+#include "unk_main.h"
 #include "unk_objects.h"
 
 typedef unsigned char u8;
@@ -10,9 +11,9 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09AD3108(UnkObj_A *p, s32 bit);
 extern void func_09AC8EE0(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
 extern s32 func_09AC9020(UnkObj_A *o, s16 a1);

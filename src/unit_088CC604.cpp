@@ -6,6 +6,7 @@
  *
  * C++: the flag test of the state machine is a bool conversion.
  */
+#include "unk_main.h"
 
 typedef signed char s8;
 typedef unsigned short u16;
@@ -26,11 +27,11 @@ extern float D_089B5628;
 extern float D_089B562C;
 extern char *D_089CC01C;
 extern char *D_089CC434;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern void func_0884D754(void *, s16, s8, s32);
-extern void func_08890144(void *, s32, s32);
-extern s32 func_088901E0(void *, s32);
-extern void func_088901F8(void *, u16, s32);
+extern void func_08890144(Unk08A631A0 *, s32, s32);
+extern s32 func_088901E0(Unk08A631A0 *, s32);
+extern void func_088901F8(Unk08A631A0 *, u16, s32);
 extern u8 func_08890284(void *, u16, s32);
 
 
@@ -63,14 +64,14 @@ void func_088CC678(char *arg0, s32 arg1) {
         if (func_088901E0(D_08A631A0, 1) != 0) {
             break;
         }
-        if ((bool) (*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) {
+        if ((bool) (D_08A631A0->unkF7A57C & 1) != 0) {
             *(u8 *)(D_089CC434 + 0x2FBDC) = 0;
         }
         func_088901F8(D_08A631A0, 0x49, 1);
         *(s8 *)(arg0 + 0x8C) += 1;
         break;
     case 2:
-        if ((func_08890284(D_08A631A0, 0x4C, 2) & 0xFF) == 0) {
+        if ((func_08890284((char *)D_08A631A0, 0x4C, 2) & 0xFF) == 0) {
             func_08890144(D_08A631A0, 0x4C, 2);
             *(s8 *)(arg0 + 0x8C) += 1;
         } else {

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AC8630_game_task.
  */
+#include "unk_main.h"
 #include "unk_objects.h"
 
 /* func_09AC8630_game_task (game_task.ovl, ULES01213): stores
@@ -10,8 +11,8 @@
 typedef int s32;
 typedef unsigned short u16;
 
-extern char *D_08A631A0;
-extern u16 func_088900C4(char *, s32);
+extern Unk08A631A0 *D_08A631A0;
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09AC87E8_game_task(UnkObj_A *, s32, s32);
 
 void func_09AC8630_game_task(UnkObj_A *p, s32 a, s32 b) {

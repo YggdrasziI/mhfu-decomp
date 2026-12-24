@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 #pragma optimize_for_size off
 
@@ -13,7 +14,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 
 static inline float sin_vfpu(float x) {
     float r;
@@ -33,7 +34,7 @@ u32 func_0882E7B4(Unk089CBBEC *arg0) {
     u32 phase;
     float ang;
 
-    phase = (u16) ((*(s32 *)(D_08A631A0 + 0xF7A554) & 0x3F) << 10);
+    phase = (u16) ((D_08A631A0->unkF7A554 & 0x3F) << 10);
     ang = phase;
     ang = 9.58737992e-05f * (float) ang;
     return (((s8) (48.0f * sin_vfpu(ang)) + 0xAF) << 8) | 0xF0200020;

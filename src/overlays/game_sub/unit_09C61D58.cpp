@@ -14,6 +14,7 @@
  * the PMF constant; record pointer kept in a local before the test; locals
  * declared in a searched order.
  */
+#include "unk_main.h"
 #include "unk_nodes.h"
 #pragma optimize_for_size off
 
@@ -98,14 +99,14 @@ struct Obj {
 };
 
 extern "C" {
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern Unk09D19760 *D_09D19760_game_sub;
 extern s16 D_09CE8F10_game_sub[];
 extern s16 D_09CE8EA0_game_sub[];
 extern s16 D_09CE8EC0_game_sub[];
 extern s16 D_09CE8ED0_game_sub[];
 extern s16 D_09CE8EF0_game_sub[];
-u16 func_088900C4(char *, s32);
+u16 func_088900C4(Unk08A631A0 *, s32);
 char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 void func_09C56DF8_game_sub(char *p, Obj *v);
 void func_09C648C8_game_sub(Obj *p, Vec *v);

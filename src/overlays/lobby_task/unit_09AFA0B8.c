@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09AFA0B8_lobby_task.
  * Random start of one falling piece.
  */
+#include "unk_main.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -63,8 +64,8 @@ typedef struct Obj {
 /* One table of 20 pairs (x, delay), named at its first two halfwords. */
 extern s16 D_09B0DC88_lobby_task[20][2];
 extern s16 D_09B0DC8A_lobby_task[20][2];
-extern char *D_08A631A0;
-extern u16 func_088900C4(char *, s32);
+extern Unk08A631A0 *D_08A631A0;
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 void func_09AFA0B8_lobby_task(Obj *o, s32 i) {
     o->ent2[i].state = 0;

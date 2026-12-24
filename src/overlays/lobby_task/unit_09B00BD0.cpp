@@ -3,6 +3,7 @@
  * Particle start: type 0 falls by itself, type 1 spawns an effect. Owns the pointer to virtual member {0, 0x18, 0} at 0x09B0E490.
  * Names are hypotheses read from the code.
  */
+#include "unk_main.h"
 #include "unk_nodes.h"
 #pragma optimize_for_size off
 
@@ -59,12 +60,12 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern Unk09D19760 *D_09D19760;
 extern char D_09B0E3E8_lobby_task[];
 extern char D_09B0E430_lobby_task[];
 extern char D_09B0E468_lobby_task[];
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_09CADE18(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))

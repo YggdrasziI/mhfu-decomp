@@ -11,6 +11,7 @@
  * tested with `!= 0` (lbu + move).
  */
 
+#include "unk_main.h"
 #include "unk_quest.h"
 
 #pragma optimize_for_size off
@@ -228,7 +229,7 @@ typedef struct TblRow {
 extern "C" {
 
 extern Unk08A62C7C *D_08A62C7C;
-extern s32 D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern TblRow D_09BB8ABC[];
 extern s8 D_089AA1C8[];
 extern s8 D_089AB79C[];
@@ -256,7 +257,7 @@ extern u8 func_088DAE98(Atk *, s32);
 extern u8 func_088D6A1C(Atk *, u8);
 extern void func_09BAE1F8(Atk *, s32);
 extern void func_09A67E68(Atk *, s16, s32);
-extern u16 func_088900C4(s32, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s16 func_09A88308(Atk *);
 extern u8 func_09C44ED8_game_sub(Obj *);
 extern void func_09C44F08_game_sub(Obj *, Rec *);

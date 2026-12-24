@@ -9,6 +9,7 @@
  *
  * Optimized for speed: the loops step pointers and are tested at the bottom.
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 #pragma optimize_for_size off
 
@@ -72,7 +73,7 @@ extern u16 D_089B8552;
 extern char D_089B8554;
 extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s32 D_09B22D70;
 extern u16 D_09B055A2;
 extern u16 D_09B056D0[];
@@ -169,7 +170,7 @@ void func_088F5C88(char *arg0, u32 *arg1) {
     if (*(s8 *)(arg0 + 0x10) == 1) {
         return;
     }
-    if (*(s32 *)(D_08A631A0 + 0xF7A554) & 0x10) {
+    if (D_08A631A0->unkF7A554 & 0x10) {
         for (i = 0; i < count; i++) {
             if (flags[i] != 0) {
                 func_0882B624(D_089CBBEC, (u16) (box.rowX - 10), (u16) (box.rowY + i * 16), 0xC0, 0x30, 0, 0x1B9, 0);
@@ -190,7 +191,7 @@ void func_088F5C88(char *arg0, u32 *arg1) {
         fmt = func_09A7B790(D_09B22D70, D_09B05AD8[M->entries[idx].kind]);
         sprintf(text, fmt);
     }
-    switch (*(s32 *)(D_08A631A0 + 0xF7A574)) {
+    switch (D_08A631A0->unkF7A574) {
     case 3:
     case 5:
         box.x = 0x158;

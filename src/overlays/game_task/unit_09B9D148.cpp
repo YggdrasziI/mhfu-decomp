@@ -1,6 +1,7 @@
 /* unit_09B9D148: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B9D148_game_task.
  */
+#include "unk_main.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -31,14 +32,14 @@ struct V24 {
 extern "C" {
 
 extern s32 D_09A4F0C4;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char D_09C0B688_game_task[];
 extern s32 D_09C0B5D8_game_task[];
 extern F2 D_09C0B690_game_task;
 extern f32 D_09C0B698_game_task;
 extern s32 __ptmf_test(f32 *);
 extern char *func_088DCEBC(s32, s32);
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09A87C78_game_task(char *, u16 *, s16 *);
 extern s8 func_09A882D0_game_task(char *);
 extern s32 func_09B67638_game_task(V24 *, s32);

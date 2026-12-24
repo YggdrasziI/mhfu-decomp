@@ -1,6 +1,7 @@
 /* unit_09AAD250: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AAD250_lobby_task.
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -59,7 +60,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A62D8C;
 extern char *D_09A0B544;
 extern char *D_09A0FDC4;
@@ -143,7 +144,7 @@ static inline void vec_copy(Vec *src, Vec *dst) {
 }
 
 static inline s32 online(void) {
-    return (*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0;
+    return (D_08A631A0->unkF7A57C & 1) != 0;
 }
 
 static inline s32 id_compare(u8 *a, u8 *b) {

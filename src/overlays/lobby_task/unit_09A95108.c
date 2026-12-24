@@ -1,6 +1,7 @@
 /* unit_09A95108: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A95108_lobby_task.
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -18,7 +19,7 @@ typedef unsigned int u32;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_09B22D70_lobby_task;
 extern u16 D_089AC8E4;
 extern u16 D_09B04D38_lobby_task[];
@@ -66,7 +67,7 @@ void func_09A95108_lobby_task(char *arg0, s32 color) {
     for (i = 0; i < 5; i++) {
         if (i < *(u8 *)(arg0 + 6)) {
             col = func_09A94A28_lobby_task(arg0, i) ? 0 : 9;
-            switch (*(s32 *)(D_08A631A0 + 0xF7A574)) {
+            switch (D_08A631A0->unkF7A574) {
             case 2:
                 func_088915B0(D_08A631A8, D_09B04D84_lobby_task, D_09B04D86_lobby_task + D_09B04D88_lobby_task * i, col,
                               D_09B04DA0_lobby_task, D_09B04D38_lobby_task[i]);

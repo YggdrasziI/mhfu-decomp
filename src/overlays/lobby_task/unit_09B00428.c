@@ -1,6 +1,7 @@
 /* unit_09B00428: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B00428_lobby_task.
  */
+#include "unk_main.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 
@@ -24,14 +25,14 @@ typedef struct Col {
     u8 r, g, b;
 } Col;
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern f32 D_09B0E2E0_lobby_task;
 extern f32 D_09B0E2E4_lobby_task;
 extern f32 D_09B0E2E8_lobby_task;
 extern f32 D_09B0E2F0_lobby_task[2];
 extern f32 D_09B0E2F8_lobby_task;
 
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern u8 func_08865CB8(UnkObj_A *, s32, s32);
 extern void func_09AF6B10_lobby_task(s32, s16, char *, Vec *, V3 *, Col *);
 

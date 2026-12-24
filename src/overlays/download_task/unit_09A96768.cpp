@@ -1,6 +1,7 @@
 /* unit_09A96768: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A96768_download_task.
  */
+#include "unk_main.h"
 #include "unk_save.h"
 
 /* Main steps of the download menu: fade in, question, connection, page browser
@@ -54,7 +55,7 @@ extern Files *D_089CC434;
 extern char *D_08A62C40;
 extern s32 D_08A62C6C;
 extern char *D_08A62D8C;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s32 D_09A0B540;
 extern char *D_09A1FDDC;
 extern Unk09A44C60 *D_09A44C60;
@@ -74,8 +75,8 @@ extern s32 func_088812B4(char *, s32, s32, s32, s32);
 extern u8 func_08881970(char *);
 extern void func_08882F58(char *, s32);
 extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, u8);
-extern void func_088906A8(char *);
-extern void func_088906DC(char *);
+extern void func_088906A8(Unk08A631A0 *);
+extern void func_088906DC(Unk08A631A0 *);
 extern s32 func_08898694(s32, s32, s32);
 extern void func_08898748(s32, s32);
 extern void func_088ADDBC(char *);
@@ -126,7 +127,7 @@ static inline s32 busy(void) {
 }
 
 static inline s32 net_on(void) {
-    return (*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0;
+    return (D_08A631A0->unkF7A57C & 1) != 0;
 }
 
 extern "C" void func_09A96768_download_task(Task *self) {

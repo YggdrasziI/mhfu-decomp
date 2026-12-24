@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AC5B30_game_task.
  */
+#include "unk_main.h"
 
 /* func_09AC5B30_game_task (game_task.ovl, ULES01213)
  *
@@ -202,7 +203,7 @@ struct Obj {
 #define F(o, x) (*(f32 *)((char *)(o) + (x)))
 
 extern "C" {
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern Unk089CC438 *D_089CC438;
 extern char *D_09D1A060;
 extern s32 D_09A4F0C4;
@@ -282,7 +283,7 @@ void func_09AC5B30_game_task(Obj *o) {
     f32 f;
 
     func_09AC6EF8_game_task(o);
-    if ((s32)((W(D_08A631A0, 0xF7A57C) & 1) != 0) == 1) {
+    if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 1) {
         if ((s32)((o->w638 & 2) != 0) != 0) {
             func_09ACF3A0_game_task(o);
         }

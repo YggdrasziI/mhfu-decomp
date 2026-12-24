@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AA2490_game_task.
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -15,12 +16,12 @@ typedef unsigned int u32;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A62D90;
 
 extern s32 func_088268E0(Unk089CBBEC *, char *);
 extern void func_09A6F4C0_game_task(UnkObj_A *, s32, s16, s16);
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern void func_08885E3C(char *, u16);
@@ -154,7 +155,7 @@ void func_09AA2490_game_task(UnkObj_A *p) {
                 case 4:
                     if (func_0884FA5C(D_089CC438, 1) == 0) {
                         func_088D72A4(p, 0x2B, -1, 0);
-                        msg = *(s32 *)(D_08A631A0 + 0xF7A574) == 0 ? 0x18F5 : 0x19FE;
+                        msg = D_08A631A0->unkF7A574 == 0 ? 0x18F5 : 0x19FE;
                         if (p->unk69A == 4) {
                             if (msg == 0x18F5) {
                                 msg = 0x18F3;

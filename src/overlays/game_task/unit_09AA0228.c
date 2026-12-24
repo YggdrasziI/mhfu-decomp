@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AA0228_game_task.
  */
+#include "unk_main.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 #include "unk_objects.h"
@@ -13,7 +14,7 @@ typedef int s32;
 typedef short s16;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern void func_09A6F4C0_game_task(UnkObj_A *obj, s32 arg1, s16 a, s16 b);
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
@@ -49,7 +50,7 @@ void func_09AA0228_game_task(UnkObj_A *p) {
                 if (func_088568AC(D_089CC438, 0x369) > 0) {
                     func_09A67778_game_task(p, 0, 0x7A, 0xC);
                 } else {
-                    if ((s32)((*(u32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) != 0) {
+                    if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) != 0) {
                         func_09AAD0F0_game_task(p);
                     }
                     func_09A677F8_game_task(p, 0, 6, 0);

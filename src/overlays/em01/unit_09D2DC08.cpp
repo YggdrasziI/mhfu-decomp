@@ -1,6 +1,7 @@
 /* unit_09D2DC08: module em01 (ULES01213)
  * Bounds (hypothesis): one function, func_09D2DC08_em01.
  */
+#include "unk_main.h"
 #pragma exceptions off
 #pragma optimize_for_size off
 
@@ -62,7 +63,7 @@ struct Obj {
 extern "C" {
 
 extern s32 D_09A4F0C4;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *func_088DCEBC(s32, s32);
 extern void func_09AD9508(char *);
 extern s32 func_09AB9FC8(char *p, u8 id, Vec *out, s32 flag);
@@ -248,7 +249,7 @@ void func_09D2DC08_em01(Obj *o, s32 id, u8 a2) {
         break;
     case 6:
         if (o->b6DB != 0) {
-            if ((s32)((*(u32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0 || (u8)a2 != 0) {
+            if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 0 || (u8)a2 != 0) {
                 if (o->b1E8 != 0xB && o->b1E8 != 0x29 && o->b1E8 != 0x31 && o->b1E8 != 1 && (o->h322 & 0x100)) {
                     if (o->h322 & 1) {
                         id = 0xE;
@@ -288,7 +289,7 @@ void func_09D2DC08_em01(Obj *o, s32 id, u8 a2) {
         break;
     case 4:
         if (o->b6DB != 0) {
-            if ((s32)((*(u32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0 || (u8)a2 != 0) {
+            if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 0 || (u8)a2 != 0) {
                 if (o->h50A == 1 && o->h50C == 0) {
                     if (t == 0) {
                         s[0x1A] = 1;
@@ -331,7 +332,7 @@ void func_09D2DC08_em01(Obj *o, s32 id, u8 a2) {
         break;
     case 39:
         if (o->b6DB != 0) {
-            if ((s32)((*(u32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0 || (u8)a2 != 0) {
+            if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 0 || (u8)a2 != 0) {
                 if (o->h50A == 1 && o->h50C == 0) {
                     d = dist_xz(&o->v200, &o->tgt) - 225.0f;
                     if (d < 10.0f) {

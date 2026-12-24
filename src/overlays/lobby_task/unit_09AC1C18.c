@@ -1,6 +1,7 @@
 /* unit_09AC1C18: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AC1C18_lobby_task.
  */
+#include "unk_main.h"
 #include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -183,7 +184,7 @@ static inline s32 heading(Vec *p, Vec *q) {
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s32 D_09A4F0C4;
 extern Vec D_09B087C0_lobby_task;
 extern char D_09B087D0_lobby_task[];
@@ -200,7 +201,7 @@ extern u8 func_08864408(char *, s32, f32);
 extern void func_08865A64(UnkObj_A *, s32);
 extern void func_08865A9C(UnkObj_A *, s32);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
-extern u32 func_088900C4(char *, s32);
+extern u32 func_088900C4(Unk08A631A0 *, s32);
 extern char *func_088DCEBC(s32, s32);
 extern u8 func_09A9F6B0_lobby_task(char *, UnkObj_A *);
 extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AFE868_game_task.
  */
+#include "unk_main.h"
 
 /* func_09AFE868_game_task: calls func_09AFE698_game_task, then
  * func_09AC5228_game_task(o, 11, 0, rand & 0xE), then the virtual method at
@@ -50,9 +51,9 @@ struct VObj {
 typedef unsigned short u16;
 
 extern "C" {
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_09C121B0_game_task;
-u16 func_088900C4(char *, s32);
+u16 func_088900C4(Unk08A631A0 *, s32);
 void func_09AFE698_game_task(VObj *o);
 void func_09AC5228_game_task(VObj *o, s32 idx, s32 a2, s32 a3);
 u8 func_09AB36D0_game_task(char *p);

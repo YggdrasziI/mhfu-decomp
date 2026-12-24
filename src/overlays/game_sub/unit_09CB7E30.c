@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CB7E30_game_sub.
  */
+#include "unk_main.h"
 
 /* func_09CB7E30_game_sub (game_sub.ovl, ULES01213)
  *
@@ -40,8 +41,8 @@ typedef struct Obj {
     s8 *tbl;
 } Obj;
 
-extern char *D_08A631A0;
-extern u16 func_088900C4(char *, s32);
+extern Unk08A631A0 *D_08A631A0;
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09CB7DB8_game_sub(Obj *, s32);
 
 void func_09CB7E30_game_sub(Obj *p)

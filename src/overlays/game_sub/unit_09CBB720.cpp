@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CBB720_game_sub.
  */
+#include "unk_main.h"
 
 /* func_09CBB720_game_sub (game_sub.ovl, ULES01213)
  *
@@ -55,8 +56,8 @@ struct Obj : C {
 
 extern "C" {
 
-extern char *D_08A631A0;
-extern u16 func_088900C4(char *, s32);
+extern Unk08A631A0 *D_08A631A0;
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;

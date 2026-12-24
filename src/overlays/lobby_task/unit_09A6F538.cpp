@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A6F538_lobby_task.
  * Owns the pointer to member at 0x09B03600 ({0, -1, func_09A6DDD0_lobby_task}).
  */
+#include "unk_main.h"
 #include "unk_game.h"
 
 /* Shows a message box, closes it on the circle button, then goes back to the main step. */
@@ -20,13 +21,13 @@ typedef void (C::*PMF)();
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_09CFBC28;
 extern char *D_09B22D70_lobby_task;
 extern u16 D_09B052EE_lobby_task;
 
 extern u16 func_0884FB6C(Unk089CC438 *);
-extern void func_088906DC(char *);
+extern void func_088906DC(Unk08A631A0 *);
 extern void func_09A789F8_lobby_task(char *);
 extern char *func_09A7B790_lobby_task(char *, u16);
 extern void func_09A7BA50_lobby_task(char *, s32);

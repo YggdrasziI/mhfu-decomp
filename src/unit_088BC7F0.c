@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_save.h"
 
@@ -40,7 +41,7 @@ extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A62C64;
 extern s32 D_08A62C6C;
 extern s32 D_08A62D8C;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
 extern s32 D_09A4F0C4;
 
@@ -73,7 +74,7 @@ extern void func_08880864(s32, s32);
 extern void func_08880874(s32, s32);
 extern void func_088BA664(s32, s32);
 extern s32 func_088855C4(s32, s32, s32, s32);
-extern void func_088900A0(char *);
+extern void func_088900A0(Unk08A631A0 *);
 extern int strcmp(char *, char *);
 extern int strcpy(char *, char *);
 extern void memcpy(void *, void *, s32);
@@ -283,7 +284,7 @@ s32 func_088BC7F0(Unk09A44C60 *p) {
             memcpy((char *)D_089CC438 + 0x6ADE8, &p->unk94C->unk10, 0x14);
             func_08880864(D_08A62D8C, D_089CC438->unk6ADDB);
             func_08880874(D_08A62D8C, D_089CC438->unk6ADDA);
-            D_089CC438->unk6ADD8 = *(s32 *)(D_08A631A0 + 0xF7A574);
+            D_089CC438->unk6ADD8 = D_08A631A0->unkF7A574;
             p->unk97C = p->unk8;
             memcpy(p->unk980, p->unk988, 8);
             p->unkC = 7;
@@ -324,12 +325,12 @@ s32 func_088BC7F0(Unk09A44C60 *p) {
         memcpy((char *)D_089CC438 + 0x6ADE8, &p->unk94C->unk10, 0x14);
         func_08880864(D_08A62D8C, D_089CC438->unk6ADDB);
         func_08880874(D_08A62D8C, D_089CC438->unk6ADDA);
-        D_089CC438->unk6ADD8 = *(s32 *)(D_08A631A0 + 0xF7A574);
+        D_089CC438->unk6ADD8 = D_08A631A0->unkF7A574;
         func_088900A0(D_08A631A0);
         p->unk97C = p->unk8;
         memcpy(p->unk980, p->unk988, 8);
         f1 = 0;
-        old = *(s32 *)(D_08A631A0 + 0xF7A574);
+        old = D_08A631A0->unkF7A574;
         if (D_089CC438->unk4A0.unk69D70 != 0) {
             i = 0;
             q1 = n1.e;

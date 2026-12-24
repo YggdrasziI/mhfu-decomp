@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 #pragma optimize_for_size off
 
@@ -20,7 +21,7 @@ typedef struct Obj {
 
 extern "C" {
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern u8 func_09AD8358(Obj *);
 extern u8 func_088D6AC8(s32, s32);
 
@@ -44,7 +45,7 @@ u32 func_08844A78(Unk089CBBEC *arg0, Obj *arg1) {
         float ang;
         u32 a;
 
-        phase = (u16)(*(u8 *)(D_08A631A0 + 0xF7A554) << 8);
+        phase = (u16)(*(u8 *)&D_08A631A0->unkF7A554 << 8);
         ang = phase;
         ang = 9.58737992e-05f * (float)ang;
         a = (u8)((s8)(48.0f * sin_vfpu(ang)) + 0x80);
@@ -54,7 +55,7 @@ u32 func_08844A78(Unk089CBBEC *arg0, Obj *arg1) {
         u32 phase;
         float ang;
 
-        phase = (u16)((*(s32 *)(D_08A631A0 + 0xF7A554) & 0x3F) << 10);
+        phase = (u16)((D_08A631A0->unkF7A554 & 0x3F) << 10);
         ang = phase;
         ang = 9.58737992e-05f * (float)ang;
         return ((s8)(48.0f * sin_vfpu(ang)) + 0x70) | 0xFFF0F000;
@@ -64,7 +65,7 @@ u32 func_08844A78(Unk089CBBEC *arg0, Obj *arg1) {
         float ang;
         float s;
 
-        phase = (u16)((*(s32 *)(D_08A631A0 + 0xF7A554) & 0x3F) << 10);
+        phase = (u16)((D_08A631A0->unkF7A554 & 0x3F) << 10);
         ang = phase;
         ang = 9.58737992e-05f * (float)ang;
         s = sin_vfpu(ang);
@@ -74,7 +75,7 @@ u32 func_08844A78(Unk089CBBEC *arg0, Obj *arg1) {
         u32 phase;
         float ang;
 
-        phase = (u16)((*(s32 *)(D_08A631A0 + 0xF7A554) & 0xF) << 12);
+        phase = (u16)((D_08A631A0->unkF7A554 & 0xF) << 12);
         ang = phase;
         ang = 9.58737992e-05f * (float)ang;
         return (((s8)(64.0f * sin_vfpu(ang)) + 0x48) << 8) | 0xFFF00000;
@@ -82,7 +83,7 @@ u32 func_08844A78(Unk089CBBEC *arg0, Obj *arg1) {
         u32 phase;
         float ang;
 
-        phase = (u16)((*(s32 *)(D_08A631A0 + 0xF7A554) & 0x3F) << 10);
+        phase = (u16)((D_08A631A0->unkF7A554 & 0x3F) << 10);
         ang = phase;
         ang = 9.58737992e-05f * (float)ang;
         return (((s8)(48.0f * sin_vfpu(ang)) + 0x80) << 8) | 0xFF1000E0;

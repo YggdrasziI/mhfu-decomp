@@ -6,6 +6,7 @@
  *
  * Optimized for speed: divisions by a constant are multiplications.
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -34,7 +35,7 @@ extern u16 D_089B5438;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62CB4;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
 extern s32 D_09A44C5C;
 
@@ -108,7 +109,7 @@ void func_0887D884(char *arg0) {
     {
         s16 offsets[7] = {0, 0, 0, 0, 0, 0x1C, 0};
 
-        x = offsets[*(s32 *)(D_08A631A0 + 0xF7A574)] + 0xF4;
+        x = offsets[D_08A631A0->unkF7A574] + 0xF4;
     }
     func_0887D02C(x, 0xF, func_09A63198(D_09A44C5C, D_089B53C8), 0x10);
     func_088912BC(D_08A631A8, x, 0xF, (s32)&D_089CC438->unk4A0);

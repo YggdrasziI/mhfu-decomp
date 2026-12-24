@@ -9,6 +9,7 @@
  * (seven offsets and 2 bytes of padding, then seven rows of five offsets and
  * 2 bytes of padding).
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 #pragma optimize_for_size off
 
@@ -20,7 +21,7 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
 extern s32 D_09B22D70;
 extern u16 D_089B841C;
@@ -165,7 +166,7 @@ void func_088F4A7C(char *arg0) {
     }
     {
         s16 widths[7] = { 0, 0xC, 0xC, 8, 8, 4, 0 };
-        s32 lang = *(s32 *)(D_08A631A0 + 0xF7A574);
+        s32 lang = D_08A631A0->unkF7A574;
         s16 offs[7][5] = {
             { 0, 0, 0, 0, 0 },
             { 0, 0, 0, 0, 0 },

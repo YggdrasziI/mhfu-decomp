@@ -1,6 +1,7 @@
 /* unit_09AA9148: overlay game_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09AA9148_game_task.
  */
+#include "unk_main.h"
 #include "unk_game.h"
 
 typedef unsigned char u8;
@@ -36,7 +37,7 @@ struct Obj {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s32 D_08A62D8C;
 extern void func_09A67778_game_task(Obj *, u16, s32, s32);
 extern s32 func_09AA5EB0_game_task(Obj *);
@@ -61,7 +62,7 @@ void func_09AA9148_game_task(Obj *p) {
     Unk089CC438 *g = D_089CC438;
 
     if ((s32)(p->h1E6 == g->unk28) == 0 &&
-        (s32)((*(u32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 1) {
+        (s32)((D_08A631A0->unkF7A57C & 1) != 0) == 1) {
         return;
     }
     if (p->b1E0 == 0) {

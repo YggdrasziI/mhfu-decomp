@@ -20,6 +20,7 @@
  * (`#pragma optimize_for_size off` ... `reset`) or built without exception
  * tables (`#pragma exceptions off` ... `reset`).
  */
+#include "unk_main.h"
 #include "unk_camera.h"
 #include "unk_quest.h"
 #include "unk_objects.h"
@@ -196,7 +197,7 @@ extern "C" {
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C7C *D_08A62C7C;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s32 D_09A4F0C4;
 extern f32 D_09BE6C50_game_task[];
 extern f32 D_09BE6C60_game_task[];
@@ -216,7 +217,7 @@ extern s32 func_0886A58C(Unk08A62C7C *, UnkObj_A *);
 extern void func_0886AB7C(Unk08A62C7C *, UnkObj_A *);
 extern void func_0886AD0C(Unk08A62C7C *, UnkObj_A *);
 extern void func_0886AD58(Unk08A62C7C *, UnkObj_A *);
-extern s32 func_088900C4(char *, s32);
+extern s32 func_088900C4(Unk08A631A0 *, s32);
 extern VObj *func_088DCEBC(s32, s32);
 extern void func_09AB9D50_game_task(Mtx *, Mtx *, f32);
 extern void func_09AB9E00_game_task(Mtx *, Mtx *, f32);

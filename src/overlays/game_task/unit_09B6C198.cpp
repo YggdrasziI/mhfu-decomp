@@ -4,6 +4,7 @@
  * their calls.
  * Owns the pointers to member at 0x09BFE100, 0x09BFE110 and 0x09BFE120.
  */
+#include "unk_main.h"
 #include "unk_objects.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
@@ -112,10 +113,10 @@ extern void func_09B67BB8_game_task(Obj *);
 extern void func_09C58C50(s32, s32, u8, Vec *, f32);
 extern void func_09C6F4B8(Vec *, s32, f32);
 extern void func_09C752D0(Vec *, s32, f32);
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s32 D_09BFDD88_game_task[];
 extern char D_09BFDEE8_game_task[];
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_09B67638_game_task(Obj *, s32);
 extern void func_09B674C0_game_task(Obj *, UnkObj_A *, s32, char *);
 extern s32 func_09B68068_game_task(Obj *, u16);

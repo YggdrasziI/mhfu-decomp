@@ -1,6 +1,7 @@
 /* unit_09D4D7A0: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D4D7A0_em75.
  */
+#include "unk_main.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 
@@ -116,7 +117,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s8 D_089AA1C8[];
 extern s8 D_089AB79C[];
 extern s32 D_09A4F0C4;
@@ -147,7 +148,7 @@ extern char D_09D61C68_em75[];
 extern char D_09D61C88_em75[];
 
 extern f32 func_088526B4(Unk089CC438 *);
-extern u32 func_088900C4(char *, s32);
+extern u32 func_088900C4(Unk08A631A0 *, s32);
 extern void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
 extern s32 func_08866284(Owner *);
 extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);

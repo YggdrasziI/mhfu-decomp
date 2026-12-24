@@ -3,7 +3,7 @@
  * The 6-byte id compare is written in place (index on the entry field, not
  * on a pointer parameter).
  */
-
+#include "unk_main.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -29,12 +29,12 @@ typedef struct {
     s32 timer;
 } P;
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern void *func_0889C518(P *);
 extern s32 func_088B0C8C(char *);
 
 static inline u8 flag(void) {
-    return (*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0;
+    return (D_08A631A0->unkF7A57C & 1) != 0;
 }
 
 void func_0889D6EC(P *p) {

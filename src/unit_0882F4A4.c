@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 #pragma optimize_for_size off
 
@@ -13,7 +14,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 
 extern void func_0882D8DC(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8, u8);
 
@@ -36,7 +37,7 @@ void func_0882F4A4(Unk089CBBEC *arg0, u16 x, u16 y, u16 w, u16 h, u32 col) {
     u16 ang;
     float s;
 
-    ang = (*(u32 *)(D_08A631A0 + 0xF7A554) & 0x3F) << 10;
+    ang = (D_08A631A0->unkF7A554 & 0x3F) << 10;
     s = sin_vfpu(9.58738e-05f * (float)(u32)ang);
     c = (col & 0xFFFFFF) | ((u32)((s8)(s32)(48.0f * s) + 0xBF) << 24);
     func_0882D8DC(arg0, x, y, w, h, ((u8 *)&c)[2], ((u8 *)&c)[1], ((u8 *)&c)[0], ((u8 *)&c)[3]);

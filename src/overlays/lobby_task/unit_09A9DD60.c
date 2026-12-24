@@ -1,11 +1,13 @@
 /* unit_09A9DD60: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A9DD60_lobby_task.
  */
+#include "unk_main.h"
+
 typedef unsigned short u16;
 typedef int s32;
 
-extern char *D_08A631A0;
-extern u16 func_088900C4(char *, s32);
+extern Unk08A631A0 *D_08A631A0;
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 void func_09A9DD60_lobby_task(s32 *a0) {
     if (a0[0] == 0x24) {

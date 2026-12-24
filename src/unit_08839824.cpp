@@ -2,6 +2,7 @@
  *
  * C++: flag tests keep their `sltu` (bool).
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 
 typedef int s32;
@@ -22,7 +23,7 @@ typedef struct Box {
 extern "C" {
 
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
 extern s32 D_09B22D70;
 extern u16 D_0893B386;
@@ -49,7 +50,7 @@ void func_08839824(Unk089CBBEC *arg0) {
     s16 x;
     s16 w;
 
-    if ((bool) (*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) == 1) {
+    if ((bool) (D_08A631A0->unkF7A57C & 1) == 1) {
         D_0893B386 = 2;
     } else {
         D_0893B386 = 3;
@@ -69,7 +70,7 @@ void func_08839824(Unk089CBBEC *arg0) {
     x = box.x + 0xC4 - (w * 7 >> 1);
     func_08891474(D_08A631A8, x, box.y + box.h, &D_0893B220, func_09A7B790(D_09B22D70, *id));
 
-    if ((bool) (*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) == 0) {
+    if ((bool) (D_08A631A0->unkF7A57C & 1) == 0) {
         id = &D_09B05C90[(s16) (D_089CBBEC->unk609 ^ 1)];
         w = func_08890E48(D_08A631A8, func_09A7B790(D_09B22D70, *id));
     x = box.x + 0xC4 - (w * 7 >> 1);

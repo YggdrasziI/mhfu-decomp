@@ -14,6 +14,7 @@
  * reads of D_08A631A0 + 0xF7A554 keep their `lui at` form only with block
  * locals for the phase.
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
@@ -27,7 +28,7 @@ typedef unsigned short u16;
 
 extern "C" {
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern u8 D_08938858[];
 extern u8 D_08938860[][4];
 extern u8 D_08938861[][4];
@@ -95,7 +96,7 @@ void func_08841100(Unk089CBBEC *arg0) {
                 u32 phase;
                 float ang;
 
-                phase = (u16) ((*(s32 *)(D_08A631A0 + 0xF7A554) & 0x3F) << 10);
+                phase = (u16) ((D_08A631A0->unkF7A554 & 0x3F) << 10);
                 ang = phase;
                 ang = 9.58737992e-05f * (float) ang;
                 alpha = (u8) (u32) (127.0f + 97.0f * sin_vfpu(ang));
@@ -128,7 +129,7 @@ void func_08841100(Unk089CBBEC *arg0) {
         float ang;
         float s;
 
-        phase = (u16) ((*(s32 *)(D_08A631A0 + 0xF7A554) & 0x7F) << 9);
+        phase = (u16) ((D_08A631A0->unkF7A554 & 0x7F) << 9);
         ang = phase;
         ang = 9.58737992e-05f * (float) ang;
         s = sin_vfpu(ang);

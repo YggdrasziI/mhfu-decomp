@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -51,7 +52,7 @@ typedef struct {
     s32 w10;   /* 0x10 */
 } Box;
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
 extern Unk089CC438 *D_089CC438;
 extern char *D_09A0B544;
@@ -98,7 +99,7 @@ void func_088378A8(Unk089CBBEC *arg0, u32 arg1) {
     s32 i;
     s32 c;
 
-    if ((s32)((*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0) {
+    if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 0) {
         return;
     }
     switch (arg1) {

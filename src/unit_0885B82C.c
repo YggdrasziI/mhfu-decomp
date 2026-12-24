@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_main.h"
 #include "unk_objects.h"
 
 /* func_0885B82C */
@@ -12,13 +13,13 @@ typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern u8 D_089A5B50[];
 extern u8 *D_089A5B34[];
 
 extern char *func_0885B5B8(char *, s32, s32, s32, s32, s32);
 extern s8 func_0885BDAC(char *, s32, s32, s32);
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern s32 func_088D72A4(UnkObj_A *, u16, s16, u8);
 

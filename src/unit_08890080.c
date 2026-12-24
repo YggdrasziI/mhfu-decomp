@@ -2,11 +2,12 @@
  *
  * Bounds (hypothesis): one function between unrelated code.
  */
+#include "unk_main.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-void func_08890080(char *o, u8 v) {
-    *(u16 *)(o + 0xF7A56C) = v;
-    *(u16 *)(o + 0xF7A56E) = v;
+void func_08890080(Unk08A631A0 *o, u8 v) {
+    o->unkF7A56C[0] = v;
+    o->unkF7A56C[1] = v;
 }

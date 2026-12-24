@@ -3,6 +3,7 @@
  * Owns 0x09B033D0 (.data, 12 bytes): pointer to member {0, -1, func_09A6D7E0_lobby_task};
  * jump table 0x09B0E728 (6 words).
  */
+#include "unk_main.h"
 #include "unk_game.h"
 
 /* Scene step (state at +0x1C): opens the network session when the entry asks for
@@ -24,14 +25,14 @@ typedef void (C::*PMF)();
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_09A0B544;
 extern char *D_09A1FDDC;
 extern char *D_09A5242C;
 extern char *D_09B22D70_lobby_task;
 extern void func_08852A60(Unk089CC438 *);
 extern void func_08853E20(Unk089CC438 *);
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_0889942C(char *, char *);
 extern void func_08899954(char *, char *, char *, s32);
 extern void func_08899BB0(char *);
@@ -46,7 +47,7 @@ extern void func_09A7C4E0_lobby_task(char *);
 #define SET_NEXT(p, f) { PMF pm = &C::f; if (pm) { *(PMF *)((p) + 0x2C) = pm; } }
 
 static inline s32 online(void) {
-    return (*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0;
+    return (D_08A631A0->unkF7A57C & 1) != 0;
 }
 
 static inline s32 net_flag(s32 k) {

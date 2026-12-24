@@ -1,6 +1,7 @@
 /* unit_09C19B10: 0x09C19B10-0x09C1A130, overlay demo_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C19B10_demo_sub.
  */
+#include "unk_main.h"
 
 /* func_09C19B10_demo_sub (0x09C19B10, 0x61C bytes), overlay demo_sub.ovl (ULES01213)
  *
@@ -52,7 +53,7 @@ typedef struct {
 
 extern List *D_08A62C40;
 extern s32 D_09A0B540;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern u8 ** const D_09C1B588_demo_sub[];
 
 extern s32 func_08898898(s32, s32);
@@ -111,7 +112,7 @@ void func_09C19B10_demo_sub(char *arg0, s32 arg1) {
     u8 u;
     u8 v;
 
-    p = D_09C1B588_demo_sub[arg1][*(s32 *)(D_08A631A0 + 0xF7A574)];
+    p = D_09C1B588_demo_sub[arg1][D_08A631A0->unkF7A574];
     n = 0;
     q = p;
     while (q[0] != 0xFF && q[1] != 0xFF) {

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09AFA4E8_lobby_task.
  * Step of the 20 falling pieces.
  */
+#include "unk_main.h"
 #include "unk_camera.h"
 #pragma optimize_for_size off
 
@@ -62,8 +63,8 @@ typedef struct Obj {
 } Obj;
 
 extern Unk089CBBE4 *D_089CBBE4;
-extern char *D_08A631A0;
-extern u16 func_088900C4(char *, s32);
+extern Unk08A631A0 *D_08A631A0;
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09AFA0B8_lobby_task(Obj *, s32);
 
 static inline void vec_scale(Vec *src, Vec *dst, f32 s) {

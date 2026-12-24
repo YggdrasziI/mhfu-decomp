@@ -16,6 +16,7 @@
  * `beql 4` to the join with the body store in its slot; the effect colour
  * byte as a block-scoped u8. Structure and member names are hypotheses.
  */
+#include "unk_main.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -89,7 +90,7 @@ typedef struct Obj {
     u16 h464;           /* 0x464 */
 } Obj;
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern Unk089CC438 *D_089CC438;
 extern Unk09D19760 *D_09D19760_game_sub;
 extern s8 D_089AA1C8[];
@@ -117,7 +118,7 @@ extern u8 D_09CF5230_game_sub[];
 extern s16 D_09CF5238_game_sub[];
 extern s16 D_09CF54F0_game_sub[];
 
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern f32 func_088526B4(Unk089CC438 *);
 extern f32 func_088526F8(Unk089CC438 *);
 extern Mtx *func_08865F68(Owner *, s32);

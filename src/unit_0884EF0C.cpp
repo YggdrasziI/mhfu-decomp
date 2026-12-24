@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_main.h"
 
 /* unit_0884EF0C: 0x0884EF0C-0x0884F0D8 (ULES01213) */
 
@@ -32,11 +33,11 @@ typedef struct V18 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual v
 
 extern "C" {
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s32 sceKernelSuspendDispatchThread(void);
 extern s32 sceKernelResumeDispatchThread(s32);
 extern int sceKernelWakeupThread(s32);
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 s32 func_0884EF0C(char *arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, s32 arg5, u8 arg6) {
     s32 state;

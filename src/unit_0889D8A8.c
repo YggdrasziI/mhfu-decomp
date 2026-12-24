@@ -1,4 +1,5 @@
 /* unit_0889D8A8: 0x0889D8A8-0x0889DF10 (ULES01213) */
+#include "unk_main.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -115,7 +116,7 @@ typedef struct {
     u16 size;
 } Msg;
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern s32 D_09CFBBC8;
@@ -143,7 +144,7 @@ void func_0889D8A8(char *arg0, u8 *id, s32 type, s32 *p) {
     s32 *w;
     Elem *d;
 
-    if ((u8)((*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0) {
+    if ((u8)((D_08A631A0->unkF7A57C & 1) != 0) == 0) {
         return;
     }
     k = *(u8 *)(arg0 + 0x12D5);

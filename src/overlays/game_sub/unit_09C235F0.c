@@ -1,6 +1,7 @@
 /* unit_09C235F0: 0x09C235F0-0x09C23898, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C235F0_game_sub.
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 
 /* func_09C235F0_game_sub: when the word at D_08A631A0 + 0xF7A574 is 3..5,
@@ -38,7 +39,7 @@ typedef struct Style {
     s32 color;
 } Style;
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
 extern Unk089CBBEC *D_089CBBEC;
 extern s32 D_09B22D70;
@@ -81,7 +82,7 @@ void func_09C235F0_game_sub(char *arg0)
     u8 r;
     s32 v;
 
-    v = *(s32 *)(D_08A631A0 + 0xF7A574);
+    v = D_08A631A0->unkF7A574;
     if (v == 3 || (u32)(v - 4) < 2) {
         D_09CD0598_game_sub = 0x14F;
         D_09CD05A0_game_sub = 0x11;

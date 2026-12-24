@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C98900_game_sub.
  */
+#include "unk_main.h"
 #include "unk_nodes.h"
 #include "unk_objects.h"
 
@@ -92,11 +93,11 @@ static inline void vec_xform(Vec *v, Mtx *m, Vec *dst) {
 
 extern "C" {
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern Unk09D19760 *D_09D19760_game_sub;
 extern s16 D_09CF3348_game_sub[];
 extern s16 D_09CF2AC8_game_sub[];
-extern u16 func_088900C4(char *p, s32 n);
+extern u16 func_088900C4(Unk08A631A0 *p, s32 n);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 extern void func_09C56DF8_game_sub(char *p, Obj *v);

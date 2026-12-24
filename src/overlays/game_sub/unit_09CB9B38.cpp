@@ -11,6 +11,7 @@
  * helper (lv.q / sv.q); 70.0f in a local set first so that the hoisted float
  * constants take their saved registers in the original order.
  */
+#include "unk_main.h"
 #include "unk_nodes.h"
 #pragma optimize_for_size off
 #pragma opt_propagation off
@@ -74,9 +75,9 @@ struct Obj {
 };
 
 extern "C" {
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern Unk09D19760 *D_09D19760_game_sub;
-u16 func_088900C4(char *, s32);
+u16 func_088900C4(Unk08A631A0 *, s32);
 char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 void func_09C56DF8_game_sub(char *p, Obj *v);
 

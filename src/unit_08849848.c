@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_main.h"
 #pragma optimize_for_size off
 
 
@@ -36,7 +36,7 @@ typedef struct {
     /* 0x26 */ u16 h26;
 } Box;
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
 extern s32 D_09A44C5C;
 extern char D_0893AFC8;
@@ -104,7 +104,7 @@ void func_08849848(char *arg0) {
         }
     }
     if (*(u8 *)(arg0 + 0x5DC) == 0 || *(u8 *)(arg0 + 0x57F) != 1) {
-        phase = (u16)((*(s32 *)(D_08A631A0 + 0xF7A554) & 0x3F) << 10);
+        phase = (u16)((D_08A631A0->unkF7A554 & 0x3F) << 10);
         ang = phase;
         ang = 9.58737992e-05f * (float)ang;
         s = sin_vfpu(ang);

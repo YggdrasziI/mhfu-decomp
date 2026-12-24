@@ -1,6 +1,7 @@
 /* unit_09C1F008: 0x09C1F008-0x09C1F158, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1F008_game_sub.
  */
+#include "unk_main.h"
 #include "unk_game.h"
 
 /* func_09C1F008_game_sub: picks a rank from flags (a1 set: 6, then flag 0x25
@@ -14,14 +15,14 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s32 *D_09CFB798_game_sub;
 extern s8 *D_09CCFDD8_game_sub[];
 extern s8 D_09CCFDF8_game_sub[];
 extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern u8 func_09C19080_game_sub(s32 *, u16);
 extern s32 func_09C19580_game_sub(s32 *, u16);
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 s32 func_09C1F008_game_sub(s32 a0, s32 a1)
 {

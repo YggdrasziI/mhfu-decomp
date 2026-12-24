@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A7A578_lobby_task.
  */
+#include "unk_main.h"
 #include "unk_camera.h"
 #include "unk_quest.h"
 #include "unk_ui.h"
@@ -30,7 +31,7 @@ extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C60;
 extern Unk08A62C7C *D_08A62C7C;
 extern s32 D_08A62D8C;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s32 D_09A0B540;
 extern char *D_09A0B544;
 extern s32 D_09A4F0C4;
@@ -141,7 +142,7 @@ extern "C" void func_09A7A578_lobby_task(char *p) {
     case 0:
         if (*(u8 *)(D_08A62C60 + 0x74) != 0) {
             STATE(p) = 0x15;
-        } else if (flag((s32 *)(D_08A631A0 + 0xF7A57C), 1) && all_out() && func_09AB1A08_lobby_task(pl) == 0 && func_09AB1A30_lobby_task(pl) == 0) {
+        } else if (flag((s32 *)((char *)D_08A631A0 + 0xF7A57C), 1) && all_out() && func_09AB1A08_lobby_task(pl) == 0 && func_09AB1A30_lobby_task(pl) == 0) {
             STATE(D_09B22D70_lobby_task) = 0x28;
             func_088F0020(D_09A5242C);
         } else if ((pad & 8) && D_089CC438->unk10 == 0) {

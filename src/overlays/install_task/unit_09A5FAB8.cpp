@@ -1,6 +1,7 @@
 /* unit_09A5FAB8: module install_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A5FAB8_install_task.
  */
+#include "unk_main.h"
 #include "unk_save.h"
 
 /* The data install (state at +0x20): checks the free space through the savedata
@@ -143,7 +144,7 @@ extern char *D_089CC01C;
 extern Files *D_089CC434;
 extern s32 D_08A62C6C;
 extern s32 D_08A62D8C;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s32 D_09A0B540;
 extern Unk09A44C60 *D_09A44C60;
 
@@ -349,7 +350,7 @@ extern "C" s32 func_09A5FAB8_install_task(Task *o) {
         }
         {
             s16 lines[7] = { 0, 0, 0, 1, 1, 1, 0 };
-            s32 n = lines[*(s32 *)(D_08A631A0 + 0xF7A574)];
+            s32 n = lines[D_08A631A0->unkF7A574];
 
             func_088BA5BC(0x10, 0x54, 0x1C0, (s16)(n * 16 + 0x68));
             func_088BA494(0xF0, 0x60, 0x54);

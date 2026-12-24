@@ -10,7 +10,7 @@
  * at +0x60 and adds the vector at +0x40 turned by it to the position.
  * Field names are hypotheses.
  */
-
+#include "unk_main.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -59,8 +59,8 @@ typedef struct Obj {
 
 extern "C" {
 
-extern char *D_08A631A0;
-extern u16 func_088900C4(char *, s32);
+extern Unk08A631A0 *D_08A631A0;
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {

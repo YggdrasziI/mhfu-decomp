@@ -1,6 +1,7 @@
 /* unit_09B9A630: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B9A630_game_task.
  */
+#include "unk_main.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 typedef unsigned char u8;
@@ -48,8 +49,8 @@ typedef struct Obj {
     s32 w94;
 } Obj;
 
-extern char *D_08A631A0;
-extern u16 func_088900C4(char *, s32);
+extern Unk08A631A0 *D_08A631A0;
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 typedef struct Row3 { f32 f; f32 pad[2]; } Row3;
 extern u8 D_09C0AAB0_game_task[];

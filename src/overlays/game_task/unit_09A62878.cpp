@@ -6,6 +6,7 @@
  * two: the original sets no $a1 before this call (it holds a leftover of an
  * earlier call or of the switch), and every two-argument form adds code.
  */
+#include "unk_main.h"
 #include "unk_quest.h"
 #include "unk_ui.h"
 
@@ -26,7 +27,7 @@ extern V38_0 *D_089CC434;
 extern char *D_09A4F0D0;
 extern char *D_09A4F0C4;
 extern Unk08A62C7C *D_08A62C7C;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A62D8C;
 
@@ -44,9 +45,9 @@ extern s32 func_088DCA10(char *, s32);
 extern u8 func_09A62F50_game_task(char *);
 extern s32 func_0883F0CC(Unk089CBBEC *);
 extern u16 func_08871444(Unk08A62C7C *);
-extern void func_08890144(char *, s32, s32);
-extern s32 func_088901E0(char *, ...);
-extern void func_088901F8(char *, u16, s32);
+extern void func_08890144(Unk08A631A0 *, s32, s32);
+extern s32 func_088901E0(Unk08A631A0 *, ...);
+extern void func_088901F8(Unk08A631A0 *, u16, s32);
 extern void func_08870D40(Unk08A62C7C *);
 extern s32 func_0887142C(Unk08A62C7C *);
 extern void func_08871DCC(Unk08A62C7C *);
@@ -73,7 +74,7 @@ s32 func_09A62878_game_task(char *p)
         }
         func_088DBE28(D_09A4F0C4);
         if (func_08873488(D_08A62C7C) != 0) {
-            if ((s32)((*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0) {
+            if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 0) {
                 func_088DC1C8(D_09A4F0C4);
             }
         }
@@ -95,7 +96,7 @@ s32 func_09A62878_game_task(char *p)
             }
         }
         if (func_08873488(D_08A62C7C) != 0) {
-            if ((s32)((*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0) {
+            if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 0) {
                 func_088DC774(D_09A4F0C4);
             }
         }

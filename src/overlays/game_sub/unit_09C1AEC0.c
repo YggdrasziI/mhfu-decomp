@@ -1,6 +1,7 @@
 /* unit_09C1AEC0: 0x09C1AEC0-0x09C1B318, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1AEC0_game_sub.
  */
+#include "unk_main.h"
 #include "unk_game.h"
 
 /* func_09C1AEC0_game_sub (game_sub.ovl, ULES01213), 0x09C1AEC0-0x09C1B314.
@@ -37,11 +38,11 @@ typedef struct {
 } Obj;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s32 D_09CFBBC8_game_sub;
 extern s8 D_09CCFED8_game_sub[][13];
 extern s32 memcmp(void *, void *, s32);
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern u8 func_09C275C8_game_sub(s32);
 extern void func_09C1C0F0_game_sub(Obj *, s32);
 extern void func_09C1BF90_game_sub(Obj *);

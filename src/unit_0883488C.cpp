@@ -12,6 +12,7 @@
  * moves): the real type is not settled. Its fourth parameter is s32 here and
  * s8 in unit_08818C94, for the same reason.
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -35,7 +36,7 @@ typedef struct Box {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
 extern s32 D_09B22D70;
 extern u16 D_089AC850;
@@ -84,7 +85,7 @@ void func_0883488C(Unk089CBBEC *arg0, s32 arg1) {
     marks[0] = 0;
     if ((u8) q == 0) {
         ids = D_09B051A0;
-        if ((bool) (*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) == 0) {
+        if ((bool) (D_08A631A0->unkF7A57C & 1) == 0) {
             marks[3] = 10;
             marks[4] = 10;
             marks[6] = 10;
@@ -94,7 +95,7 @@ void func_0883488C(Unk089CBBEC *arg0, s32 arg1) {
         }
     } else {
         ids = D_09B051AE;
-        if ((bool) (*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) == 0) {
+        if ((bool) (D_08A631A0->unkF7A57C & 1) == 0) {
             marks[4] = 10;
             marks[5] = 10;
         } else {

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AAD598_game_task.
  */
+#include "unk_main.h"
 
 /* func_09AAD598_game_task (game_task.ovl, ULES01213)
  *
@@ -91,7 +92,7 @@ static inline void set_pm(Obj *o) {
 }
 
 extern "C" {
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern Vec D_09BB7A80_game_task;
 extern char D_09BB7830_game_task[];
 extern char D_09BB7878_game_task[];
@@ -111,7 +112,7 @@ extern char D_09BB7AE8_game_task[];
 extern char D_09BB7B20_game_task[];
 extern char D_09BB7B48_game_task[];
 
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_09CACF28(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
 extern s32 func_09CADE18(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
 extern s32 func_09CAE3D0(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *);

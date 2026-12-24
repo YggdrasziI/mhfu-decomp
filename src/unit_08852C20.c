@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_main.h"
 
 typedef int s32;
 typedef signed char s8;
@@ -20,11 +21,11 @@ extern s8 D_0899BE2A;
 extern s8 D_0899BE2B;
 extern s8 D_0899BE2C;
 extern s8 D_0899BE2D;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s32 D_09A1DB50;
 extern s32 D_08A62D8C;
 
-extern s32 func_088902A8(char *);
+extern s32 func_088902A8(Unk08A631A0 *);
 extern void func_08880760(s32, s32);
 extern void func_08880864(s32, s32);
 extern void func_08880874(s32, s32);
@@ -49,10 +50,10 @@ void func_08852C20(char *arg0, s32 arg1) {
     *(s8 *)(arg0 + 0x6ADE4) = D_0899BE2C;
     *(s8 *)(arg0 + 0x6ADE5) = D_0899BE2D;
     if ((arg1 & 0xFF) == 1) {
-        char *p;
+        Unk08A631A0 *p;
         v = *(s8 *)(arg0 + 0x6ADD8);
         p = D_08A631A0;
-        *(s32 *)(p + 0xF7A574) = v;
+        p->unkF7A574 = v;
         D_09A1DB50 = v;
         func_088902A8(p);
     } else {

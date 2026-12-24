@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09AF8838_lobby_task.
  * Step: new behaviour when its timer ends, random sound, then the behaviour member.
  */
+#include "unk_main.h"
+
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
@@ -24,8 +26,8 @@ struct C {
 };
 
 extern "C" {
-extern char *D_08A631A0;
-extern u16 func_088900C4(char *, s32);
+extern Unk08A631A0 *D_08A631A0;
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 D_08A62D8C;
 extern s32 D_09CFB898;
 extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);

@@ -4,11 +4,12 @@
  * assembly.
  * Its jump table (0x08931AA0-0x08931ABC) is linked from this unit.
  */
+#include "unk_main.h"
 
 typedef int s32;
 
-s32 func_088903BC(char *arg0) {
-    switch (*(s32 *) (arg0 + 0xF7A574)) {
+s32 func_088903BC(Unk08A631A0 *arg0) {
+    switch (arg0->unkF7A574) {
     case 0:
     default:
         return 0;

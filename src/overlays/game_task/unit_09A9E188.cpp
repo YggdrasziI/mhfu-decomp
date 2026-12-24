@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A9E188_game_task.
  */
+#include "unk_main.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -70,7 +71,7 @@ struct VObj {
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 
 extern void func_09A6F4C0_game_task(VObj *obj, s32 arg1, s16 a, s16 b);
 extern void func_08865A64(VObj *, s32);
@@ -152,7 +153,7 @@ void func_09A9E188_game_task(VObj *o, s32 arg1)
     if ((s32)(o->h1E6 == D_089CC438->unk28) != 0) {
         r = func_09AA5EB0_game_task(o);
         if (r != 5 && ((s32)(o->h1E6 == D_089CC438->unk28) == 1 ||
-                   (s32)((UW(D_08A631A0, 0xF7A57C) & 1) != 0) == 0)) {
+                   (s32)((D_08A631A0->unkF7A57C & 1) != 0) == 0)) {
             if (func_08865CB8(o, 0, 0x22) == 0 || H(o, 0x55A) > 0) {
             if (r == 3) {
                 if (H(o, 0x630) == 0) {

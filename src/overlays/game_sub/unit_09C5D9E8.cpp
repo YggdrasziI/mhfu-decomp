@@ -4,6 +4,7 @@
  * Owns its jump tables at 0x09CF9A08 and 0x09CF9A40 (14 words each) and
  * sixteen pointers to virtual members at 0x09CE6EB8-0x09CE6FB4.
  */
+#include "unk_main.h"
 #include "unk_camera.h"
 #include "unk_game.h"
 
@@ -167,7 +168,7 @@ static inline bool is_clear(Obj *o) {
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s32 D_08A62D8C;
 extern s8 D_089AA1C8[];
 extern char *D_09D1A060_game_sub;
@@ -182,7 +183,7 @@ extern s16 *D_09CE6E70_game_sub[];
 extern void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
 extern void func_08852618(Unk089CC438 *arg0, char *k, f32 *out, f32 t);
 extern u8 func_08864408(char *, s32, f32);
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_08866284(Owner *);
 extern void func_08885494(s32, s32, s32, s32, s32);
 extern void func_09ACB3E0(Owner *, s32, s32, s32, s32, Vec *, s32);

@@ -1,6 +1,7 @@
 /* unit_09AC94C0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AC94C0_lobby_task.
  */
+#include "unk_main.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -199,8 +200,8 @@ static inline s32 heading(Vec *p, Vec *q) {
     return ((u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-v.z, v.x) / 6.2831855f) + 0x4000) & 0xFFFF;
 }
 
-extern char *D_08A631A0;
-extern u16 func_088900C4(char *, s32);
+extern Unk08A631A0 *D_08A631A0;
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09ABD108_lobby_task(Actor *, s32, s32, s32, s32);
 extern void func_09ABD3B8_lobby_task(Actor *, s32, u16);
 

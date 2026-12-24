@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A84588_game_task.
  */
+#include "unk_main.h"
 
 /* func_09A84588_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -34,10 +35,10 @@ typedef struct Self {
     u8 b15D2;
 } Self;
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_09C121B0_game_task;
 
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern u8 func_09A83C78_game_task(char *, char *);
 extern u8 func_09A83E58_game_task(char *, char *);
 extern char *func_09A84AF0_game_task(char *, char *);

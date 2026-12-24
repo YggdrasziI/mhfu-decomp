@@ -1,6 +1,8 @@
 /* unit_09A7BFA8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A7BFA8_lobby_task.
  */
+#include "unk_main.h"
+
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
@@ -8,11 +10,11 @@ typedef short s16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_09A0B544;
 
 static inline u8 online(void) {
-    return (*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0;
+    return (D_08A631A0->unkF7A57C & 1) != 0;
 }
 
 static inline u8 kind(void) {

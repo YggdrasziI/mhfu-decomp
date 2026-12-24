@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CA52B8_game_sub.
  */
+#include "unk_main.h"
 
 /* func_09CA52B8_game_sub: stores two values of func_088900C4(D_08A631A0, 1)
  * in the halfwords at 0xA and 0xC of p, the second masked to 0x1FF and
@@ -11,8 +12,8 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-extern char *D_08A631A0;
-extern u16 func_088900C4(char *, s32);
+extern Unk08A631A0 *D_08A631A0;
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 void func_09CA52B8_game_sub(s32 a, char *p)
 {

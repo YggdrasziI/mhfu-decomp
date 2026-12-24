@@ -1,6 +1,8 @@
 /* unit_09B93BC8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B93BC8_game_task.
  */
+#include "unk_main.h"
+
 /* Start of an object by kind (+0xD): velocity and acceleration, first position
  * (node of the owner, table or random offset), sub-objects, then the handler
  * at +0x78. */
@@ -79,7 +81,7 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_09D1A060;
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
@@ -101,7 +103,7 @@ extern f32 D_09C0ABD8_game_task;
 
 extern s32 __ptmf_test(f32 *);
 extern Mtx *func_08865F68(Owner *, s32);
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern f32 func_09C3FB70(char *, Vec *, Vec *);
 extern s32 func_09B67638_game_task(Obj *, s32);
 extern void func_09B671B8_game_task(Obj *);

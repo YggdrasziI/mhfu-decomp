@@ -9,6 +9,7 @@
  * Optimized for speed: the float constants that are not a 16-bit pattern are
  * built with `lui` / `ori` instead of being read from the data.
  */
+#include "unk_main.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -18,11 +19,11 @@ typedef unsigned short u16;
 typedef int s32;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 
 extern u8 func_08864348(float, char *, s32);
 extern u8 func_08864408(float, char *, s32);
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_088D2674(char *, float, s32, s32);
 extern void func_09C6EF18(UnkObj_A *, s32, s32);
 extern void func_09C6F068(float, char *, s32, s32, s32, s32);

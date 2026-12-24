@@ -1,6 +1,7 @@
 /* unit_09AE3D30: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE3D30_lobby_task.
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -19,7 +20,7 @@ typedef struct { s16 w[6]; s16 x, y, h; u16 n; s16 r[10]; } Out;
 
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
 extern char *D_08A62C50;
 extern char D_09B0AE20_lobby_task[];
@@ -76,7 +77,7 @@ void func_09AE3D30_lobby_task(char *o) {
     static Panel panel = {{0xEE, 0x60, 0x9C, 0x60, 0xE, 0xE, 5, 1}, 0xF6, 0x68, 0x10};
     /* 0x09B0AE80 */
     static Box box = {0x9E, 0xC0, 0xE, 0xE, 0, 1, 9, 2, D_089AC604, 0x8000C040};
-    s32 lang = *(s32 *)(D_08A631A0 + 0xF7A574);
+    s32 lang = D_08A631A0->unkF7A574;
     Unk089CC438_4A0 *d = &D_089CC438->unk4A0;
     s32 flags;
     s16 x;
@@ -159,7 +160,7 @@ void func_09AE3D30_lobby_task(char *o) {
         Out out;
         s16 dx[7] = {0, 0, 0x10, 0, 0, 0, 0};
         s16 dw[7] = {0, 0, 2, 0, 0, 0, 0};
-        s32 l = *(s32 *)(D_08A631A0 + 0xF7A574);
+        s32 l = D_08A631A0->unkF7A574;
         s32 color;
 
         box.x = 0x9E - dx[l];

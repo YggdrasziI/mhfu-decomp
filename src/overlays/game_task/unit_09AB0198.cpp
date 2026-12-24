@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AB0198_game_task.
  */
+#include "unk_main.h"
 #include "unk_objects.h"
 
 /* func_09AB0198_game_task: on the first step (counter at +0x38 == 0) spawns
@@ -43,7 +44,7 @@ typedef struct Obj {
 
 extern "C" {
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char D_09BB82E0_game_task[];
 extern char D_09BB8318_game_task[];
 extern char D_09BB8338_game_task[];
@@ -60,7 +61,7 @@ extern F2 D_09BB8698_game_task;
 extern f32 D_09BB86A0_game_task;
 
 extern s32 __ptmf_test(f32 *);
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09C6F370(float, UnkObj_A *, s32, s32);
 extern s32 func_09CAE3D0(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
 extern void func_09CAF0B8(s32, char *, char *, s16, s32, Vec *, Vec *, Vec *, char *, char *, char *, char *);

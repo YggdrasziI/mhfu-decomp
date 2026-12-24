@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C8FD00_game_sub.
  */
+#include "unk_main.h"
 #include "unk_nodes.h"
 
 /* func_09C8FD00_game_sub (game_sub.ovl, ULES01213): computes a position for an
@@ -44,14 +45,14 @@ typedef struct Ent {
 } Ent;
 
 extern char *D_09D1A060_game_sub;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern Unk09C18FD0 *D_09C18FD0;
 
 extern void func_08865F24(Ent *, Vec *, s16);
 extern Mtx *func_08865F68(Ent *, s32);
 extern f32 func_09C3DA00_game_sub(char *, Vec *);
 extern u8 func_09C57070_game_sub(u8);
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_09C8FBF0_game_sub(Ent *, Vec *, u8);
 extern void func_09B63080(Unk09C18FD0 *, Ent *, Vec *, s16);
 

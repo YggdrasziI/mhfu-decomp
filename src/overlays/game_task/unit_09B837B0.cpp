@@ -3,6 +3,7 @@
  * Owns a pointer to member, 12 bytes, 8-aligned: 0x09C03078
  * {0, -1, func_09B82FA0_game_task}.
  */
+#include "unk_main.h"
 #include "unk_nodes.h"
 #pragma optimize_for_size off
 
@@ -55,9 +56,9 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Node *func_09B66C68_game_task(Unk09C18FD0 *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {

@@ -6,6 +6,7 @@
  * C++: the code only matches when compiled as C++ (bool test, structures
  * copied member by member).
  */
+#include "unk_main.h"
 
 typedef int s32;
 typedef signed char s8;
@@ -36,14 +37,14 @@ typedef struct {
 
 extern "C" {
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern void func_088AB4DC(u8, s32, s32, s32, Msg *);
 
 void func_088AB6D0(s32 arg0, s32 arg1, void *arg2) {
     Msg msg;
     s32 size;
 
-    if ((bool) (*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) == 0) {
+    if ((bool) (D_08A631A0->unkF7A57C & 1) == 0) {
         return;
     }
     switch ((u8) arg1) {

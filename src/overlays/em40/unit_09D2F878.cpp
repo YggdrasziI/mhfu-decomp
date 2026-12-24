@@ -3,6 +3,7 @@
  * object at +0xC), an effect is spawned through func_09CADA50 or
  * func_09CAD6A8 and the counter at +0x3A goes up; then a member function
  * pointer is stored at +0x4C. Field names are hypotheses read from the code. */
+#include "unk_main.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -59,7 +60,7 @@ typedef struct Obj {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char D_09D3B068_em40[];
 extern char D_09D3B0A0_em40[];
 extern char D_09D3B0D8_em40[];
@@ -92,7 +93,7 @@ extern f32 D_09D3B600_em40;
 
 extern s32 __ptmf_test(f32 *);
 extern f32 func_088526B4(Unk089CC438 *);
-extern u32 func_088900C4(char *, s32);
+extern u32 func_088900C4(Unk08A631A0 *, s32);
 extern void func_08865F24(Sub *, Vec *, s16);
 extern s32 func_09CADA50(s32, s32, s32, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
 extern s32 func_09CAD6A8(s32, s32, s32, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);

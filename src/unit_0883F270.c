@@ -8,6 +8,7 @@
  * slots of the original. func_088476F4 takes the object pointer read from
  * arg0 + 0x530 as its second argument (it reads $a1).
  */
+#include "unk_main.h"
 #include "unk_camera.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
@@ -21,7 +22,7 @@ typedef unsigned short u16;
 
 extern u8 *D_09A4F06C;
 extern Unk089CC438 *D_089CC438;
-extern u8 *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern Unk089CBBE4 *D_089CBBE4;
 extern s32 D_08A62D8C;
 
@@ -159,7 +160,7 @@ void func_0883F270(Unk089CBBEC *arg0) {
         v = D_089CC438->unk2A;
         if ((v & 0xF0) == 0) {
             if (v & 1) {
-                if ((s32)((*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0 &&
+                if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 0 &&
                     func_0884FA5C(D_089CC438, 0) == 0 && func_088567B4(D_089CC438) == 0) {
                     func_088567C8(D_089CC438);
                     D_089CC438->unk2A |= 0x10;

@@ -3,6 +3,7 @@
  * Owns 0x09B03420-0x09B0359C (.data): pointers to member, 16 bytes apart, and two vectors
  * at 0x09B034A0 and 0x09B034B0.
  */
+#include "unk_main.h"
 #include "unk_camera.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -53,7 +54,7 @@ extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C5C;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_09A0B544;
 extern char *D_09A1FDDC;
 extern char *D_09A4F0C4;
@@ -99,7 +100,7 @@ typedef struct { char pad0[0x57C]; Peer peers[4]; char pad89C[0xEE3 - 0x89C]; s8
 typedef struct { char pad0[0x50]; Addr6 id; u8 pad6[2]; } Task;
 
 static inline s32 online(void) {
-    return (*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0;
+    return (D_08A631A0->unkF7A57C & 1) != 0;
 }
 
 static inline s32 net_error(char *p) {

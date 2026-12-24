@@ -1,6 +1,7 @@
 /* unit_09A8CA40: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A8CA40_lobby_task.
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -69,7 +70,7 @@ extern Pos D_09B047F8_lobby_task[];
 extern s32 D_09B22D70_lobby_task;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
 extern u16 D_089AC57A;
 extern u16 D_089ACC04[];
@@ -113,7 +114,7 @@ void func_09A8CA40_lobby_task(char *self) {
     Pos *p = D_09B04728_lobby_task;
     Pos *q = D_09B047F8_lobby_task;
     Ent *ent = func_09A87D08_lobby_task(self, *(u16 *)(self + 0x58));
-    s32 lang = *(s32 *)(D_08A631A0 + 0xF7A574);
+    s32 lang = D_08A631A0->unkF7A574;
     s8 kind;
     u16 x;
     u16 tx;
@@ -219,7 +220,7 @@ void func_09A8CA40_lobby_task(char *self) {
         {
             s16 off[7] = {0, 0, 0, 0, 0, 6, 0};
 
-            tx += off[*(s32 *)(D_08A631A0 + 0xF7A574)];
+            tx += off[D_08A631A0->unkF7A574];
             func_0889198C(D_08A631A8, (s16)tx, (s16)ty, 1, 0, buf, 2, 2);
         }
         func_08890E40(D_08A631A8, 0x10);

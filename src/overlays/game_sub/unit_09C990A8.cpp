@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C990A8_game_sub.
  */
+#include "unk_main.h"
 #include "unk_camera.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -182,7 +183,7 @@ static inline void set_pm3(Obj *o) {
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_09CF3278_game_sub[];
 extern s16 D_09CF3348_game_sub[];
 extern u16 D_09CF3360_game_sub[];
@@ -194,7 +195,7 @@ extern u16 *D_09CF33C0_game_sub[];
 extern void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
 extern void func_08852618(Unk089CC438 *arg0, char *k, f32 *out, f32 t);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
-extern u16 func_088900C4(char *p, s32 n);
+extern u16 func_088900C4(Unk08A631A0 *p, s32 n);
 
 void func_09C990A8_game_sub(Obj *o) {
     Vec v;

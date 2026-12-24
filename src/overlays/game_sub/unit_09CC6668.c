@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CC6668_game_sub.
  */
+#include "unk_main.h"
 
 /* func_09CC6668_game_sub, overlay game_sub.ovl (ULES01213): two-state
  * timer (state +0x35, timer +0x36). State 0: when the timer runs out, picks
@@ -35,8 +36,8 @@ typedef struct Obj {
     Vec pos;
 } Obj;
 
-extern char *D_08A631A0;
-extern u16 func_088900C4(char *, s32);
+extern Unk08A631A0 *D_08A631A0;
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09C7F420_game_sub(void *, s32, s32, s32, f32);
 extern void func_09CB9A60_game_sub(Vec *, s16, f32);
 

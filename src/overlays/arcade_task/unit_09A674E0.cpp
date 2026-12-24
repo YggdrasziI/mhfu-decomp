@@ -1,6 +1,7 @@
 /* unit_09A674E0: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A674E0_arcade_task.
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -25,7 +26,7 @@ extern "C" {
 
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A62D8C;
 extern s32 D_08A62C6C;
 extern s32 D_08A62C74;
@@ -59,7 +60,7 @@ typedef struct { u16 id; u16 num; } Item;
 #define UI_HELP (D_089CBBEC->unk5DA)
 #define UI_MSG (*(s16 *)&D_089CBBEC->unk5FC)
 #define UI_KIND (D_089CBBEC->unk5FE)
-#define ONLINE() ((*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0)
+#define ONLINE() ((D_08A631A0->unkF7A57C & 1) != 0)
 #define SE(n) func_08883988(D_08A62D8C, 0, n, 0, 0, 0, 0, 0, 0)
 
 extern "C" void func_09A674E0_arcade_task(char *arg0) {

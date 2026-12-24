@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09C45100_game_sub. Owns its jump
  * table at 0x09CF9888 (11 words).
  */
+#include "unk_main.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 
@@ -88,7 +89,7 @@ typedef struct F4 {
 } __attribute__((aligned(16))) F4;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s32 D_09A4F0C4;
 extern Unk09D19760 *D_09D19760_game_sub;
 extern Vec D_089AFC20[];
@@ -104,7 +105,7 @@ extern u8 func_08864348(char *, s32, float);
 extern u8 func_08864408(float, char *, s32);
 extern u8 func_08865BAC(Obj *);
 extern char *func_08865F68(Obj *, s32);
-extern s32 func_088900C4(char *, s32);
+extern s32 func_088900C4(Unk08A631A0 *, s32);
 extern void func_088D1E40(Obj *);
 extern void func_088D2674(Obj *, float, s32, s32);
 extern u8 func_088D6A1C(Obj *, u8);

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C5F1A8_game_sub.
  */
+#include "unk_main.h"
 
 /* func_09C5F1A8_game_sub (game_sub.ovl, ULES01213)
  *
@@ -43,8 +44,8 @@ typedef struct Slot {
     char pad52[0xE];
 } Slot;
 
-extern char *D_08A631A0;
-extern u16 func_088900C4(char *, s32);
+extern Unk08A631A0 *D_08A631A0;
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Ent D_09CE63A0_game_sub[];
 extern void func_09C5F120_game_sub(s32, char *, char *, s32);
 

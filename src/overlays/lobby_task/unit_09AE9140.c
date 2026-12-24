@@ -1,6 +1,7 @@
 /* unit_09AE9140: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE9140_lobby_task.
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 #pragma optimize_for_size off
 
@@ -12,7 +13,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern Unk089CBBEC *D_089CBBEC;
 extern const volatile u16 D_09B0B128_lobby_task;
 extern const volatile u16 D_09B0B12A_lobby_task;
@@ -44,7 +45,7 @@ void func_09AE9140_lobby_task(char *self, s16 x, s16 y, s32 arg3) {
 
     func_0882DCA0(D_089CBBEC, (u16)x, (u16)y, D_09B0B128_lobby_task, D_09B0B12A_lobby_task, 0xFF);
     func_0882DCA0(D_089CBBEC, (u16)x, (u16)(y + D_09B0B12C_lobby_task), D_09B0B128_lobby_task, D_09B0B12A_lobby_task, 0xFF);
-    t = (*(u32 *)(D_08A631A0 + 0xF7A554) & 0x1F) << 11;
+    t = (D_08A631A0->unkF7A554 & 0x1F) << 11;
     s = sin_vfpu(9.58738e-5f * (u32)t);
     func_0882B624(D_089CBBEC, x + D_09B0B130_lobby_task, y + D_09B0B132_lobby_task, (s8)(s32)(95.0f * s) + 0x9F,
                   (s8)(s32)(63.0f * s) + 0xBF, 0xFF, 0x9C, 0);

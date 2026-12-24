@@ -13,6 +13,7 @@
  * here (the `seh` before the `jal`); func_08858840's third parameter is s32
  * (the byte argument is read before the global).
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
@@ -36,7 +37,7 @@ extern s32 D_09A5242C;
 extern char *D_09A0B544;
 extern s32 D_09A4F0C4;
 extern s32 D_09A0FDC4;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern Unk089CBBEC *D_089CBBEC;
 extern s32 D_09CFBBC8;
 extern s32 D_09B22D70;
@@ -51,7 +52,7 @@ extern s32 memcmp(void *, void *, s32);
 extern s32 func_088FC810(char *, char *, char *, char *, s32, s32, s32, s32);
 extern void func_0889D8A8(char *, char *, s32, s32 *);
 extern void func_088FC724(char *, char *, s32);
-extern s32 func_088900C4(char *, s32);
+extern s32 func_088900C4(Unk08A631A0 *, s32);
 extern char *func_088DCEBC(s32, s32);
 extern void func_09AAEE70(char *, s32, s32, s32);
 extern s32 func_088568AC(char *, u16);

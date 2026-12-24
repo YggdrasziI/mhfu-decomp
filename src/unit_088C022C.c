@@ -10,13 +10,14 @@
  * blocks at +0x142300 (their names into +0x9B0, 0x28 bytes each, by
  * func_088C03CC).
  */
+#include "unk_main.h"
 #include "unk_save.h"
 
 typedef unsigned char u8;
 typedef int s32;
 typedef unsigned int u32;
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s32 D_09A0B540;
 extern u8 D_089B2C94[];
 extern u8 D_089B4DF8[];
@@ -73,7 +74,7 @@ void func_088C03CC(Unk09A44C60 *arg0, char *blk, s32 i) {
 
     e = *(char **) (blk + *(s32 *) blk + 0x14);
     t = (char **) (blk + (s32) e);
-    t = &t[*(s32 *) (D_08A631A0 + 0xF7A574)];
+    t = &t[D_08A631A0->unkF7A574];
     e = *t;
     strcpy((char *)arg0 + i * 0x28 + 0x9B0, *(char **) (e + (s32) blk) + (s32) blk);
 }

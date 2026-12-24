@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09AFA0B8_game_task.
  * Owns the jump table jtbl_09C0D840_game_task (10 words).
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -22,7 +23,7 @@ typedef struct Ent {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s32 D_08A62D8C;
 extern s8 D_089AA1D2;
 extern s32 D_09A4F0C4;
@@ -44,7 +45,7 @@ extern u8 func_09A702C8_game_task(char *);
 extern Ent *func_09AFBF28_game_task(char *);
 extern s32 func_088568AC(Unk089CC438 *, u16);
 extern u8 func_088D6A54(char *, u8);
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s16 func_088569F8(Unk089CC438 *, u16);
 extern s32 func_088D72A4(char *, u16, s16, u8);
 extern u8 func_08830728(Unk089CBBEC *, s8, s16, s32);

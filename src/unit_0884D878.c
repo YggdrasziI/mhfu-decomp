@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_main.h"
 
 /* func_0884D878: 0x0884D878-0x0884DBA8 (ULES01213) */
 
@@ -17,7 +18,7 @@ extern char D_0899A140[];
 extern char D_0899A14C[];
 extern char D_0899A160[];
 extern void func_0884E678(s32, void *);
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 
 extern void func_088B8548(char *);
 extern void func_088B85CC(char *);
@@ -50,7 +51,7 @@ typedef struct {
 void func_0884D878(char *arg0) {
     char *self;
     Stat st;
-    char *g;
+    Unk08A631A0 *g;
 
     func_088B8548(arg0);
     sceUmdActivate(1, D_0899A118);
@@ -97,8 +98,8 @@ void func_0884D878(char *arg0) {
     self = arg0;
     sceKernelStartThread(*(s32 *)(arg0 + 0x2FBC4), 4, &self);
     g = D_08A631A0;
-    *(s32 *)(g + 0xF7F030) = *(s32 *)(arg0 + 0x2FBC4);
-    *(u8 *)(g + 0xF7F034) = 1;
+    g->unkF7F030 = *(s32 *)(arg0 + 0x2FBC4);
+    g->unkF7F034 = 1;
     *(s32 *)(arg0 + 0x2FBE8) = sceKernelCreateEventFlag(D_0899A14C, 0x200, 0, 0);
     *(s32 *)(arg0 + 0x2FBEC) = sceKernelCreateThread(D_0899A160, func_0884E678, 0x13, 0x1000, 0, 0);
     self = arg0;

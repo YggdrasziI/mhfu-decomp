@@ -6,6 +6,7 @@
  * to the display list of D_08A62C40.
  * submitC is the helper matched in func_08825148 (unit_08825148.c).
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 
 typedef unsigned char u8;
@@ -38,7 +39,7 @@ typedef struct {
 } List;
 
 extern Sprite D_089391A8[];
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern List *D_08A62C40;
 
 extern void func_088314A0(Unk089CBBEC *, s32, s32);

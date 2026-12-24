@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C7BE20_game_sub.
  */
+#include "unk_main.h"
 #include "unk_nodes.h"
 
 /* func_09C7BE20_game_sub: allocates an object (func_09C2E958_game_sub),
@@ -38,8 +39,8 @@ typedef struct Obj {
 } Obj;
 
 extern Unk09D19760 *D_09D19760_game_sub;
-extern char *D_08A631A0;
-extern u16 func_088900C4(char *, s32);
+extern Unk08A631A0 *D_08A631A0;
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Obj *func_09C2E958_game_sub(Unk09D19760 *);
 extern void func_09C56ED8_game_sub(Obj *);
 

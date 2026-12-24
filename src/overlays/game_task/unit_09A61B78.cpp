@@ -6,6 +6,7 @@
  * four: the original sets only $a0 before this call, and every four-argument
  * form adds code.
  */
+#include "unk_main.h"
 #include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_nodes.h"
@@ -29,7 +30,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern char *D_089CBBE0;
 extern char *D_089CC01C;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
 extern char *D_08A62C5C;
 extern Unk08A62C7C *D_08A62C7C;
@@ -141,7 +142,7 @@ void func_09A61B78_game_task(char *arg0) {
             func_088DDF50(t, 0xF);
         }
         func_09A63090_game_task(arg0);
-        if (func_08873488(D_08A62C7C) != 0 && (s32)((*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0 && *(u8 *)(arg0 + 0x5D) == 0) {
+        if (func_08873488(D_08A62C7C) != 0 && (s32)((D_08A631A0->unkF7A57C & 1) != 0) == 0 && *(u8 *)(arg0 + 0x5D) == 0) {
             func_088DC1E0(D_09A4F0C4);
             func_088DC8DC(D_09A4F0C4);
         }
@@ -164,14 +165,14 @@ void func_09A61B78_game_task(char *arg0) {
         func_09AB2FF0_game_task(D_09C121B0_game_task);
         func_088DE458(D_09A4F0D0);
         func_088DBB5C(D_09A4F0C4);
-        if ((s32)((*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) != 0 || *(u8 *)(D_09A1DAEC + 0x170) != 0) {
+        if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) != 0 || *(u8 *)(D_09A1DAEC + 0x170) != 0) {
             u8 n = D_089CC438->unk28;
             if (n != 0) {
                 func_08867260(D_08A62C5C, 0, n);
             }
         }
         func_08882F58(D_08A62D8C, 0);
-        if ((s32)((*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) != 0) {
+        if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) != 0) {
             char *q = D_09A1DAEC;
             if (*(u8 *)(q + 0x170) == 0) {
                 func_088AB1A0(q);

@@ -1,3 +1,4 @@
+#include "unk_main.h"
 #include "unk_nodes.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
@@ -59,7 +60,7 @@ extern "C" {
 
 static inline char *get_a(Unk09D19760 *g) { return g->unk19040[0]; }
 static inline char *get_b(Unk09D19760 *g) { return g->unk19460[0]; }
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern Unk09D19760 *D_09D19760;
 extern char D_09D51D58_em75[];
 extern char D_09D51D80_em75[];
@@ -83,7 +84,7 @@ extern char D_09D52028_em75[];
 extern char D_09D52060_em75[];
 extern char D_09D52098_em75[];
 
-extern u32 func_088900C4(char *, s32);
+extern u32 func_088900C4(Unk08A631A0 *, s32);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern s32 func_09CADA50(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
 extern s32 func_09CAD6A8(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);

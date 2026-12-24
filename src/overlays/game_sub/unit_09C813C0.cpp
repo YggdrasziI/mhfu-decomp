@@ -1,6 +1,7 @@
 /* unit_09C813C0: 0x09C813C0-0x09C829F0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C813C0_game_sub.
  */
+#include "unk_main.h"
 #include "unk_camera.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -201,7 +202,7 @@ DEFINE_STOP(1)
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern u16 D_09CED8D0_game_sub[];
 extern s16 D_09CED888_game_sub[];
 extern s16 D_09CED918_game_sub[];
@@ -209,7 +210,7 @@ extern s16 D_09CED960_game_sub[];
 extern u16 *D_09CED9A8_game_sub[];
 extern char *D_09CED778_game_sub[];
 
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern s32 func_09C85818_game_sub(Obj *);
 extern void func_09C85760_game_sub(Obj *);

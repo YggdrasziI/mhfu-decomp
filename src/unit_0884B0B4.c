@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_main.h"
 
 typedef signed char s8;
 typedef unsigned short u16;
@@ -14,12 +15,12 @@ typedef struct { f32 a, b, c; } F3;
 extern F2 D_0893B7B0;
 extern f32 D_0893B7B8;
 extern char *D_089CC01C;
-extern s32 D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s32 __ptmf_test(f32 *);
 extern void func_0884D754(void *, s16, s8, s32);
-extern void func_08890144(s32, s32, s32);
-extern s32 func_088901E0(s32, s32);
-extern void func_088901F8(s32, u16, s32);
+extern void func_08890144(Unk08A631A0 *, s32, s32);
+extern s32 func_088901E0(Unk08A631A0 *, s32);
+extern void func_088901F8(Unk08A631A0 *, u16, s32);
 
 void func_0884B0B4(char *arg0) {
     F3 sp14;

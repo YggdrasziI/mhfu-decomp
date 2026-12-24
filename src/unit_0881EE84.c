@@ -20,6 +20,7 @@
  * Owns jtbl_089309D4, jtbl_089309F0 and the initialised local D_089385B8
  * once it matches.
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -54,7 +55,7 @@ typedef struct {
     Vec3s v;
 } ItemRec;
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C54;
@@ -166,7 +167,7 @@ void func_0881EE84(Unk089CBBEC *a0v, u8 *item, u16 px, u16 py, s32 flags, u8 *it
     char *txt;
     s8 col[8];
 
-    sel = *(s32 *)(D_08A631A0 + 0xF7A574);
+    sel = D_08A631A0->unkF7A574;
     str = func_08820DBC(arg0, item, flags, item2);
     kind = str[flags & 7];
     if (flags & 0x20) {

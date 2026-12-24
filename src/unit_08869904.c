@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -26,7 +27,7 @@ typedef struct {
 } S134;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A62CB4;
 extern char *D_08A62C7C;
@@ -41,7 +42,7 @@ extern u8 D_08A62C85, D_08A62C86, D_08A62C87, D_08A62C88, D_08A62C89;
 extern void func_0886CA74(char *);
 extern void func_0886E23C(char *);
 extern void func_0886BE34(char *);
-extern s32 func_088900C4(char *, s32);
+extern s32 func_088900C4(Unk08A631A0 *, s32);
 extern void func_0886B7C0(char *);
 extern u16 func_0886B8DC(char *);
 extern u8 func_0884FCB0(Unk089CC438 *);
@@ -62,7 +63,7 @@ extern s32 func_08873488(char *);
 extern void func_08873838(char *);
 
 static inline u8 test_F7A57C(void) {
-    return (*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0;
+    return (D_08A631A0->unkF7A57C & 1) != 0;
 }
 
 void func_08869904(char *arg0) {

@@ -1,6 +1,7 @@
 /* unit_09AC49D8: overlay game_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09AC49D8_game_task.
  */
+#include "unk_main.h"
 #include "unk_quest.h"
 
 typedef unsigned char u8;
@@ -16,7 +17,7 @@ extern V38_0 *D_089CC434;
 extern char *D_09A4F0D0;
 extern char *D_08A62D8C;
 extern Unk08A62C7C *D_08A62C7C;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_09C121B0_game_task;
 
 extern void func_088DE0B8(char *, u8, s32, s32);
@@ -24,9 +25,9 @@ extern s32 func_088DDF94(char *, u8);
 extern u8 func_08881970(char *);
 extern void func_08872108(Unk08A62C7C *, s32);
 extern s32 func_088714CC(char *, s32);
-extern void func_08890144(char *, s32, s32);
-extern s32 func_088901E0(char *, ...);
-extern void func_088901F8(char *, s32, s32);
+extern void func_08890144(Unk08A631A0 *, s32, s32);
+extern s32 func_088901E0(Unk08A631A0 *, ...);
+extern void func_088901F8(Unk08A631A0 *, s32, s32);
 extern void func_0886A77C(char *, s32);
 extern u8 func_0886A7D8(Unk08A62C7C *, s32);
 extern void func_09AB2A90_game_task(char *, char *);
@@ -65,7 +66,7 @@ void func_09AC49D8_game_task(char *p)
             break;
         }
         *(u8 *)(p + 0x1D4) += 2;
-        if ((s32)((*(u32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) != 0) {
+        if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) != 0) {
             func_0886A77C((char *)D_08A62C7C, *(u8 *)(p + 0x1E6));
         }
         break;
@@ -75,12 +76,12 @@ void func_09AC49D8_game_task(char *p)
         }
         func_088901F8(D_08A631A0, func_088714CC((char *)D_08A62C7C, *(u8 *)(p + 0x1E6)), 3);
         (*(u8 *)(p + 0x1D4))++;
-        if ((s32)((*(u32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) != 0) {
+        if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) != 0) {
             func_0886A77C((char *)D_08A62C7C, *(u8 *)(p + 0x1E6));
         }
         break;
     case 4:
-        if ((s32)((*(u32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0) {
+        if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 0) {
             (*(u8 *)(p + 0x1D4))++;
             break;
         }

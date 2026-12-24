@@ -11,6 +11,7 @@
  * The table search is a `do { } while` (entered without a guard). The
  * coordinates read from u16 globals: lh when passed, lhu when summed.
  */
+#include "unk_main.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -39,7 +40,7 @@ typedef struct Box {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
 extern char *D_08A62C50;
 extern u16 D_08938488[2];
@@ -119,7 +120,7 @@ void func_088172D8(char *arg0) {
     s16 r;
     u8 st;
 
-    sel = *(s32 *)(D_08A631A0 + 0xF7A574);
+    sel = D_08A631A0->unkF7A574;
     if ((bool) (D_089CC438->unk6AF14 & 0x200) == 1) {
         tbl = func_08856884(D_089CC438, 0);
     } else {
@@ -217,7 +218,7 @@ void func_088172D8(char *arg0) {
             s16 h[7] = { 0, 0, 2, 0, 0, 0, 0 };
             s32 k;
 
-            k = *(s32 *)(D_08A631A0 + 0xF7A574);
+            k = D_08A631A0->unkF7A574;
             D_089384B8 = 0xF8 - w[k];
             D_089384C0 = h[k] + 9;
             func_0882FA24(&box, &D_089384B8, 0, 0, 0);

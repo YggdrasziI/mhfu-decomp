@@ -2,6 +2,8 @@
  * the table D_09CF2538_game_sub, clears a vector and copies another; state 1
  * counts the delay down and clears the state when it reaches zero. Field
  * names are hypotheses read from the code. */
+#include "unk_main.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -13,8 +15,8 @@ typedef struct {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern u16 func_088900C4(s32 a, s32 b);
-extern s32 D_08A631A0;
+extern u16 func_088900C4(Unk08A631A0 *a, s32 b);
+extern Unk08A631A0 *D_08A631A0;
 extern s8 D_09CF2538_game_sub[];
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {

@@ -1,6 +1,7 @@
 /* unit_09AE7828: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE7828_lobby_task.
  */
+#include "unk_main.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -11,7 +12,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
 extern Unk089CC438 *D_089CC438;
 extern char *D_09B22D70_lobby_task;
@@ -31,7 +32,7 @@ static inline u8 is_set(char *self) {
 /* Draws the help line of the current mode, centred for the current language. */
 void func_09AE7828_lobby_task(char *self, s32 arg1) {
     s16 pos[7] = {0x80, 0x80, 0x38, 0x38, 0x44, 0x38, 0x80};
-    s32 lang = *(s32 *)(D_08A631A0 + 0xF7A574);
+    s32 lang = D_08A631A0->unkF7A574;
     s16 x = pos[lang];
     s32 k;
     u8 id;

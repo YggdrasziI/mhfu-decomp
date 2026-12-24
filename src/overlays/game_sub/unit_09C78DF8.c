@@ -1,3 +1,4 @@
+#include "unk_main.h"
 #pragma optimize_for_size off
 /* func_09C78DF8_game_sub: fills a record from func_088900C4 draws and the
  * float pair table D_09CEB7F8_game_sub (five entries of 8 bytes). */
@@ -7,8 +8,8 @@ typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-extern u16 func_088900C4(char *, s32);
-extern char *D_08A631A0;
+extern u16 func_088900C4(Unk08A631A0 *, s32);
+extern Unk08A631A0 *D_08A631A0;
 extern f32 D_09CEB7F8_game_sub[];
 extern f32 D_09CEB7FC_game_sub[];
 

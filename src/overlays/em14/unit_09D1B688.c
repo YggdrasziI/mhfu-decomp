@@ -1,6 +1,7 @@
 /* func_09D1B688_em14: per-animation frame events. Copies the animation id at
  * +0x324 into +0x792 when it changed and dispatches on it: each case
  * triggers sound/effect calls at given frames. */
+#include "unk_main.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 #include "unk_objects.h"
@@ -27,10 +28,10 @@ typedef struct Sub {
 
 extern Unk09C18FD0 *D_09C18FD0;
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern u8 func_08864348(char *, s32, f32);
 extern u8 func_08864408(f32, char *, s32);
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09B649D8(Unk09C18FD0 *, UnkObj_A *, s32);
 extern void func_09ACD390(UnkObj_A *, s32, Vec *, f32);
 extern void func_09C8A430(UnkObj_A *, s32, s32, f32);

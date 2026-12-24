@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C930C0_game_sub.
  */
+#include "unk_main.h"
 #include "unk_game.h"
 
 /* func_09C930C0_game_sub (game_sub.ovl, ULES01213)
@@ -196,14 +197,14 @@ static inline void fin8(Obj *o) { PMF pm = &C::v7; if (pm) { o->pm = pm; } }
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 
 extern s32 func_08865C88(Owner *, s32);
 extern u8 func_08864408(char *, s32, f32);
 extern u8 func_08864348(char *, s32, f32);
 extern void func_08865F24(Owner *, Vec *, s16);
 extern u8 func_08865BAC(Owner *);
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09C93E78_game_sub(Obj *);
 extern void func_09C93ED0_game_sub(Obj *);
 extern void func_09C94188_game_sub(Obj *);

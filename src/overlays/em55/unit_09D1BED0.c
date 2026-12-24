@@ -1,4 +1,5 @@
 /* func_09D1BED0_em55 (em55.ovl, ULES01213) */
+#include "unk_main.h"
 #include "unk_nodes.h"
 #include "unk_objects.h"
 
@@ -7,11 +8,11 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern Unk09C18FD0 *D_09C18FD0;
 
 extern u8 func_08864348(f32, char *, s32);
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09B658B8(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, s32);
 extern void func_09D1B0F0_em55(UnkObj_A *);

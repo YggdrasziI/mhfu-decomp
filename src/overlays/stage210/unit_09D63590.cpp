@@ -7,6 +7,8 @@
  * Structure and member names are hypotheses read from the code.
  */
 
+#include "unk_main.h"
+
 typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
@@ -34,9 +36,9 @@ extern "C" {
 
 extern F2 D_09D64E70_stage210;
 extern f32 D_09D64E78_stage210;
-extern char D_08A631A0[];
+extern Unk08A631A0 *D_08A631A0[];
 extern s32 __ptmf_test(f32 *);
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 void func_09D63590_stage210(Self *s) {
     F3 sp14;
@@ -51,8 +53,8 @@ void func_09D63590_stage210(Self *s) {
         s->fn = *(PMF *)&sp14;
     }
     s->mode = 0;
-    s->cz = func_088900C4(*(char **)D_08A631A0, 1) & 7;
-    s->cx = func_088900C4(*(char **)D_08A631A0, 1) & 3;
+    s->cz = func_088900C4(D_08A631A0[0], 1) & 7;
+    s->cx = func_088900C4(D_08A631A0[0], 1) & 3;
 }
 
 }

@@ -16,6 +16,7 @@
  * for the bar width) and both text widths through `n` (reused later for the
  * bar lengths): fresh locals or direct arguments swap registers.
  */
+#include "unk_main.h"
 #include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -32,7 +33,7 @@ extern "C" {
 extern char *D_089CBBE8;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
 extern Unk08A62C7C *D_08A62C7C;
 extern char *D_09A0B544;
@@ -92,7 +93,7 @@ void func_0887AFB8(char *arg0) {
     func_08879488(arg0);
     func_08890E38(D_08A631A8, 0);
     func_08890DE8(D_08A631A8, 0x10, 0x10);
-    if ((bool) (*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) {
+    if ((bool) (D_08A631A0->unkF7A57C & 1) != 0) {
         if (D_089CC438->unk28 == 0) {
             src = D_09A0B544 + 0xC90;
         } else {
@@ -123,7 +124,7 @@ void func_0887AFB8(char *arg0) {
         func_08890E38(D_08A631A8, 2);
         sprintf(text, &D_089A8948, *(s32 *)(arg0 + 0xB0));
         func_088920A8(D_08A631A8, pos[4], pos[5], &D_089A8870, text);
-        if ((bool) (*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0 && src != 0 && *(u16 *)src != 0) {
+        if ((bool) (D_08A631A0->unkF7A57C & 1) != 0 && src != 0 && *(u16 *)src != 0) {
             func_08890E38(D_08A631A8, 0xE);
             sprintf(text, &D_089A8948, *(s32 *)(arg0 + 0xB4));
             n = func_08890F70(D_08A631A8, text);
@@ -133,7 +134,7 @@ void func_0887AFB8(char *arg0) {
     case 2:
         func_08890E38(D_08A631A8, 2);
         func_088912BC(D_08A631A8, pos[0], pos[1], (s32)&D_089CC438->unk4A0);
-        if ((bool) (*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0 && src != 0 && *(u16 *)src != 0) {
+        if ((bool) (D_08A631A0->unkF7A57C & 1) != 0 && src != 0 && *(u16 *)src != 0) {
             func_08890E38(D_08A631A8, 0xE);
             n = func_088167F4(D_089CBBE8, src);
             func_088912BC(D_08A631A8, pos[2] - n * 8, pos[3], (s32) src);
@@ -175,7 +176,7 @@ void func_0887AFB8(char *arg0) {
     func_08890DFC(D_08A631A8, 0xFC, 0xF2);
     func_08892004(D_08A631A8, func_09A63198(D_09A44C5C, D_089B53C6), *(s16 *)(arg0 + 0xAA) / 30);
     s16 dx2[7] = {0, 0, 0, 0, 0, 0x1C, 0};
-    s32 x2 = dx2[*(s32 *)(D_08A631A0 + 0xF7A574)] + 0xF4;
+    s32 x2 = dx2[D_08A631A0->unkF7A574] + 0xF4;
     func_0887D02C(x2, 0xF, func_09A63198(D_09A44C5C, D_089B53C8), 0x10);
     func_088912BC(D_08A631A8, x2, 0xF, (s32)&D_089CC438->unk4A0);
     func_0887D02C(0xF4, 0xB2, func_09A63198(D_09A44C5C, D_089B540C), 0x10);

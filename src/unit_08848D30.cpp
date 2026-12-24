@@ -4,6 +4,7 @@
  *
  * C++: the code only matches when compiled as C++.
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -15,7 +16,7 @@ typedef int s32;
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 
 void func_08848D30(Unk089CBBEC *arg0) {
     s32 temp_t0;
@@ -34,7 +35,7 @@ void func_08848D30(Unk089CBBEC *arg0) {
     arg0->unk5FE = 0;
     arg0->unk5FC = (s16) arg0->unk57D;
     arg0->unk5FF = -1;
-    if (((bool) (*(s32 *)((char *)D_08A631A0 + 0xF7A57C) & 1) == 1) && (arg0->unk57D == 0xA)) {
+    if (((bool) (D_08A631A0->unkF7A57C & 1) == 1) && (arg0->unk57D == 0xA)) {
         arg0->unk5FC = 0xB;
     }
     arg0->unk528 = (s32) (arg0->unk528 & ~4);

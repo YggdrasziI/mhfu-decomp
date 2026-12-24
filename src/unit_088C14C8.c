@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 2 small functions between code still in assembly.
  */
+#include "unk_main.h"
 #include "unk_save.h"
 
 typedef unsigned char u8;
@@ -13,10 +14,10 @@ extern char D_089B4DC8;
 extern char D_089B4ED0;
 extern char D_089B4EDC;
 extern char *D_08A62C64;
-extern s32 D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern int memset(void *, s32, s32);
 extern int strcpy(char *, char *);
-extern s32 func_088903BC(s32);
+extern s32 func_088903BC(Unk08A631A0 *);
 extern int sceUtilitySavedataInitStart(char *);
 
 void func_088C14C8(Unk09A44C60 *arg0, s32 arg1) {

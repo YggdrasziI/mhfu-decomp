@@ -1,6 +1,7 @@
 /* unit_09B7E638: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B7E638_game_task.
  */
+#include "unk_main.h"
 #include "unk_game.h"
 
 /* End of life of the object by kind (+0xD): sets the next handler at +0x78,
@@ -31,7 +32,7 @@ struct Obj {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_09D1A060;
 extern F2 D_09C01898_game_task;
 extern f32 D_09C018A0_game_task;
@@ -40,7 +41,7 @@ extern f32 D_09C018B0_game_task;
 extern F2 D_09C018B8_game_task;
 extern f32 D_09C018C0_game_task;
 extern s32 __ptmf_test(f32 *);
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern f32 func_09C3FB70(char *, Vec *, Vec *);
 extern void func_09C7F4F0(Vec *, s32, s32, u16, f32, s32);
 extern void func_09C7F568(Vec *, u8, u8, f32, u8);

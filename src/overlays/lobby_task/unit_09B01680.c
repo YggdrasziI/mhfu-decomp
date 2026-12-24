@@ -3,6 +3,7 @@
  * Particle update: fall and bounce, wait on the ground, fade out.
  * Names are hypotheses read from the code.
  */
+#include "unk_main.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -53,10 +54,10 @@ typedef struct Obj {
     Vec spin; /* 0x90 */
 } Obj;
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_09CFBBF0;
 extern char *D_09D1A060;
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_09C2AB58(char *);
 extern f32 func_09C3DA00(char *, Vec *);
 

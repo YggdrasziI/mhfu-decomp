@@ -5,6 +5,7 @@
  * the pointer-to-member constant D_09CF23D8_game_sub {0, 0x20, 0} (12 bytes,
  * split by splat as D_09CF23D8 + D_09CF23E0) in its .data.
  */
+#include "unk_main.h"
 #include "unk_nodes.h"
 #pragma optimize_for_size off
 /* func_09C8C990_game_sub (game_sub.ovl, ULES01213)
@@ -91,7 +92,7 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern Unk09C18FD0 *D_09C18FD0;
 extern Unk09D19760 *D_09D19760_game_sub;
 extern s8 D_089AA1C8[];
@@ -99,7 +100,7 @@ extern s16 D_09CF2160_game_sub[];
 extern s16 *D_09CF21F0_game_sub[];
 extern f32 D_09CF14B8_game_sub[];
 
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Mtx *func_08865F68(Owner *, s32);
 extern u8 func_09C57070_game_sub(u8);
 extern void func_09B62FD0(Unk09C18FD0 *, Obj *, s32);

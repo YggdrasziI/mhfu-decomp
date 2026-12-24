@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09AF8978_lobby_task.
  * Picks the next behaviour at random from the percent row of the current one.
  */
+#include "unk_main.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -11,8 +12,8 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 #define F(T, p, o) (*(T *)((char *)(p) + (o)))
-extern char *D_08A631A0;
-extern u16 func_088900C4(char *, s32);
+extern Unk08A631A0 *D_08A631A0;
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern u8 D_09B0DB70_lobby_task[];
 extern void func_09AF8A78_lobby_task(char *);
 extern void func_09AF8B18_lobby_task(char *);

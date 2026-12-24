@@ -4,6 +4,7 @@
  * (kind 1) or values read from a table (kind 3), then the pointers to members.
  * Names are hypotheses read from the code.
  */
+#include "unk_main.h"
 #include "unk_objects.h"
 #include "unk_nodes.h"
 #pragma optimize_for_size off
@@ -78,7 +79,7 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_09C121B0;
 extern Unk09C18FD0 *D_09C18FD0;
 extern s32 D_09D616F8_em75[];
@@ -98,7 +99,7 @@ extern f32 D_09D61CF8_em75;
 extern F2 D_09D61D00_em75;
 extern f32 D_09D61D08_em75;
 extern s32 __ptmf_test(f32 *);
-extern u32 func_088900C4(char *, s32);
+extern u32 func_088900C4(Unk08A631A0 *, s32);
 extern Part *func_09B66C68(Unk09C18FD0 *);
 extern void func_09B67638(Obj *, s32);
 extern void func_09B674C0(Obj *, UnkObj_A *, s32, char *);

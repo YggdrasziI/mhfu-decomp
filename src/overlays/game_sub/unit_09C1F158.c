@@ -1,7 +1,7 @@
 /* unit_09C1F158: 0x09C1F158-0x09C1F260, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1F158_game_sub.
  */
-
+#include "unk_main.h"
 #pragma optimize_for_size off
 /* func_09C1F158_game_sub: for each of three slots, draws a random entry of
  * the byte list selected by row a2 of D_09CCFE00_game_sub until
@@ -13,8 +13,8 @@ typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern char *D_08A631A0;
-extern u16 func_088900C4(char *, s32);
+extern Unk08A631A0 *D_08A631A0;
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s8 D_09CCFE00_game_sub[][6];
 extern u8 *D_09CCFEB8_game_sub[];
 extern u8 D_09CCFED0_game_sub[];

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 
 /* func_088405E4 (ULES01213)
@@ -33,7 +34,7 @@ typedef struct V28 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual v
 
 extern "C" {
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_09A4F060;
 extern u16 D_0893B57C;
 extern u16 D_0893B57E;
@@ -130,7 +131,7 @@ void func_088405E4(Unk089CBBEC *arg0) {
         s32 ph;
         float ang;
 
-        ph = *(s32 *)(D_08A631A0 + 0xF7A554) % 45 * 8;
+        ph = D_08A631A0->unkF7A554 % 45 * 8;
         ang = ph;
         ang = 6.2831855f * (ang / 360.0f);
         a = (u8)((s16)(64.0f * sin_vfpu(ang)) + 0x40);
@@ -145,7 +146,7 @@ void func_088405E4(Unk089CBBEC *arg0) {
         float s;
         s32 g;
 
-        phase = (u16)((*(s32 *)(D_08A631A0 + 0xF7A554) & 0x3F) << 10);
+        phase = (u16)((D_08A631A0->unkF7A554 & 0x3F) << 10);
         ang = phase;
         ang = 9.58737992e-05f * (float)ang;
         s = sin_vfpu(ang);

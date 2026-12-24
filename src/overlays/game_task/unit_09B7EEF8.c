@@ -1,6 +1,7 @@
 /* unit_09B7EEF8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B7EEF8_game_task.
  */
+#include "unk_main.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -26,10 +27,10 @@ typedef struct {
 } XZ;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_09D1A060;
 extern XZ *D_09C01470_game_task[];
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09B77C58_game_task(char *, char *);
 extern s32 func_08897BD8(Vec *, Vec *, Vec *);
 extern f32 func_09C3FB70(char *, Vec *, Vec *);

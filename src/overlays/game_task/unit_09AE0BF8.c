@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AE0BF8_game_task.
  */
+#include "unk_main.h"
 #include "unk_objects.h"
 
 /* func_09AE0BF8_game_task: three-step state machine on the byte at +0x1D5:
@@ -12,8 +13,8 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-extern char *D_08A631A0;
-extern u16 func_088900C4(char *, s32);
+extern Unk08A631A0 *D_08A631A0;
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09AE0AD0_game_task(UnkObj_A *);
 

@@ -5,6 +5,7 @@
  * C++: the flag test keeps its `sltu` (bool). The guard is a one-case switch
  * (`beqz` to the body, then `b` to the epilogue).
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 
 typedef int s32;
@@ -25,7 +26,7 @@ typedef struct Box {
 
 extern "C" {
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
 extern s32 D_09B22D70;
 extern char D_0893B340;
@@ -55,7 +56,7 @@ void func_08838E30(Unk089CBBEC *arg0) {
         marks[2] = 0;
         marks[1] = 0;
         marks[0] = 0;
-        if ((bool) (*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) == 0) {
+        if ((bool) (D_08A631A0->unkF7A57C & 1) == 0) {
             marks[2] = 10;
         }
         y = box.y;

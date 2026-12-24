@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -44,7 +45,7 @@ extern u16 D_0893B5A2;
 extern u16 D_0893B5A4;
 extern u16 D_0893B5A6;
 extern u16 D_0893B5A8;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
@@ -84,7 +85,7 @@ void func_08841AB4(Unk089CBBEC *arg0, Unk09A652A0 *arg1, u16 arg2, u16 arg3) {
     col = D_0893ABAC[arg1->unk1E6 & 3];
     if (arg1->unk1E8 == 0xC && (bool)(arg1->unk11E0 & 0x100000000LL) != 0 &&
         arg1->unk2E4 < 0x33 && arg1->unk15CF == 0) {
-        if (*(s32 *)(D_08A631A0 + 0xF7A554) & 4) {
+        if (D_08A631A0->unkF7A554 & 4) {
             func_08842504(arg0, arg2, arg3, D_0893B594, 0x60, 0x60, 0x60, 0xFF);
         } else {
             func_088423E0(arg0, arg2, arg3, D_0893B594, 0xFF, 0xFF, 0xFF, 0xFF);

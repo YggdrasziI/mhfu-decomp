@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_main.h"
 #include "unk_quest.h"
 #include "unk_objects.h"
 
@@ -17,11 +18,11 @@ typedef float f32;
 
 extern "C" {
 extern char *D_09A4F060;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern u16 D_09CE4808[];
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 }
 
 typedef struct Ent { u16 id; u16 n; s32 off; } Ent;

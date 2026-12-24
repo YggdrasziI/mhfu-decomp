@@ -3,6 +3,7 @@
  * Owns the jump table jtbl_09B0E740 (6 words).
  * Owns the pointer to member at 0x09B036C0 ({0, -1, func_09A71338_lobby_task}).
  */
+#include "unk_main.h"
 
 /* Closes the network connection step by step, then sets the next step. */
 
@@ -19,11 +20,11 @@ struct C {
 typedef void (C::*PMF)();
 
 extern "C" {
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_09A0B544;
 extern char *D_09A1FDDC;
 
-extern void func_088906DC(char *);
+extern void func_088906DC(Unk08A631A0 *);
 extern void func_08898948(char *);
 extern void func_08899938(char *);
 extern void func_08899B94(char *);

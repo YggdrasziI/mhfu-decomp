@@ -1,6 +1,7 @@
 /* unit_09D3B9F0: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D3B9F0_em75.
  */
+#include "unk_main.h"
 #include "unk_nodes.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
@@ -17,7 +18,7 @@ typedef struct Vec {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern Unk09D19760 *D_09D19760;
 extern char D_09D58A78_em75[];
 extern char D_09D58AB0_em75[];
@@ -27,7 +28,7 @@ extern char D_09D58B30_em75[];
 
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_09CACF28(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
 extern void func_09CAD2C8(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, Vec *, char *, char *);
 

@@ -1,6 +1,7 @@
 /* unit_09C752D0: 0x09C752D0-0x09C75418, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C752D0_game_sub.
  */
+#include "unk_main.h"
 #include "unk_nodes.h"
 
 /* func_09C752D0_game_sub: allocates a node with func_09C2E6E8_game_sub,
@@ -20,10 +21,10 @@ typedef struct {
 } __attribute__((aligned(16))) Vec;
 
 extern Unk09D19760 *D_09D19760_game_sub;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *func_09C2E6E8_game_sub(Unk09D19760 *);
 extern void func_09C56ED8_game_sub(char *);
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {

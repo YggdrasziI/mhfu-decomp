@@ -10,6 +10,7 @@
  *
  * Optimized for speed: the division by 24 is a multiplication.
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 #pragma optimize_for_size off
 
@@ -27,7 +28,7 @@ typedef struct {
 } Rect;
 
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
 extern s32 D_09B22D70;
 extern u16 D_09B05568;
@@ -73,7 +74,7 @@ void func_088F56B8(char *arg0, char *arg1, s32 arg2) {
     {
         s16 widths[7] = { 0, 0, -0x14, 0, -0xA, -0xA, 0 };
 
-        D_089B84F8 = widths[*(s32 *)(D_08A631A0 + 0xF7A574)] + 0xEA;
+        D_089B84F8 = widths[D_08A631A0->unkF7A574] + 0xEA;
         func_0882F580(D_089CBBEC, &D_089B84D4, func_09A7B790(D_09B22D70, D_09B05594), 0, 0xFF, 3);
     }
     func_08890E38(D_08A631A8, 6);

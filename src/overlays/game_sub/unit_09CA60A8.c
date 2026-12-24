@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CA60A8_game_sub.
  */
+#include "unk_main.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 /* func_09CA60A8_game_sub (game_sub.ovl, ULES01213)
@@ -60,12 +61,12 @@ typedef struct Obj {
     u16 h464;
 } Obj;
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern Unk089CC438 *D_089CC438;
 extern s16 D_09CF4E18_game_sub[];
 extern s8 D_089AA1C8[];
 
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern f32 func_088526B4(Unk089CC438 *);
 extern f32 func_088526F8(Unk089CC438 *);
 extern s32 func_08866284(Owner *);

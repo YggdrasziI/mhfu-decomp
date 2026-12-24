@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B04AD0_game_task.
  */
+#include "unk_main.h"
 #include "unk_objects.h"
 
 /* func_09B04AD0_game_task (game_task.ovl, ULES01213)
@@ -28,9 +29,9 @@ typedef struct Mtx {
     f32 m[16];
 } __attribute__((aligned(16))) Mtx;
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern char *func_08865F68(UnkObj_A *, s32);
 extern void func_09C58EA0(u16, u16, u8, Vec *, f32);
 

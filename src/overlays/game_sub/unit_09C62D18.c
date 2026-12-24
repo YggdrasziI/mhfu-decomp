@@ -2,7 +2,7 @@
  * Bounds (hypothesis): one function. Needs the speed setting (float
  * constants built with lui/ori).
  */
-
+#include "unk_main.h"
 #pragma optimize_for_size off
 
 /* func_09C62D18_game_sub: copies two random values (func_088900C4) and the
@@ -36,8 +36,8 @@ typedef struct {
     u16 kind;
 } Dst;
 
-extern char *D_08A631A0;
-extern u16 func_088900C4(char *, s32);
+extern Unk08A631A0 *D_08A631A0;
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 void func_09C62D18_game_sub(Src *a, Dst *b, s16 arg2)
 {

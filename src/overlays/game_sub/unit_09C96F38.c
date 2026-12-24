@@ -1,3 +1,4 @@
+#include "unk_main.h"
 #pragma optimize_for_size off
 
 /* func_09C96F38_game_sub: weighted random pick. Draws func_088900C4 % 100
@@ -10,8 +11,8 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern char *D_08A631A0;
-extern u16 func_088900C4(char *, s32);
+extern Unk08A631A0 *D_08A631A0;
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 s32 func_09C96F38_game_sub(char *a0)
 {

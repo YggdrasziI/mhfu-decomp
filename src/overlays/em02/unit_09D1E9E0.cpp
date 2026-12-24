@@ -1,4 +1,5 @@
 /* func_09D1E9E0_em02 (em02.ovl, ULES01213) */
+#include "unk_main.h"
 #include "unk_game.h"
 #pragma exceptions off
 
@@ -53,7 +54,7 @@ struct Obj {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern u16 D_09CE4808[];
 void func_08865E40(Obj *o);
 void func_09AB9070(Obj *o, Vec *v);

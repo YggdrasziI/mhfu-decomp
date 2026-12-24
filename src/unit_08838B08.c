@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between other units.
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 
 /* func_08838B08: a horizontal alpha-gradient quad (four vertices, colour
@@ -31,7 +32,7 @@ typedef struct Col {
     u8 a;
 } Col;
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s32 D_08A62C40;
 
 extern void func_0882C11C(Unk089CBBEC *, u16, u16, s16, s16, s32, s32, u8, u8, s32);
@@ -72,7 +73,7 @@ void func_08838B08(Unk089CBBEC *arg0, s16 x, s16 y, s16 w, s16 h, Col c, u8 flag
     u32 y1;
     s32 xs;
 
-    phase = (u16)((*(s32 *)(D_08A631A0 + 0xF7A554) & 0x3F) << 10);
+    phase = (u16)((D_08A631A0->unkF7A554 & 0x3F) << 10);
     ang = phase;
     ang = 9.58737992e-05f * (float)ang;
     s = sin_vfpu(ang);

@@ -1,0 +1,61 @@
+#ifndef UNK_MAIN_H
+#define UNK_MAIN_H
+
+#include "unk_camera.h"
+#include "unk_game.h"
+#include "unk_nodes.h"
+#include "unk_quest.h"
+#include "unk_save.h"
+#include "unk_ui.h"
+
+/* The main object of the program, the object of D_08A631A0, which holds most of the others. The
+ * positions come from its destructor func_08897ED8, which clears the pointer of each object it
+ * holds (named here); its thread func_0888FD38 draws the frames. The parts that no unit reads
+ * through this object stay `char`; the bounds of a part without type are those of the next one. */
+typedef struct Unk08A631A0 {
+    char pad0[0x801A4];
+    /* 0x801A4 */ char *unk801A4[4]; /* D_08A8B1E8 */
+    char pad801B4[0x14000];
+    /* 0x941B4 */ Unk09C18FD0_5000 unk941B4; /* heap */
+    /* 0x941DC */ char unk941DC[0x24]; /* D_08A62C64 */
+    /* 0x94200 */ char unk94200[0x2FC00]; /* D_089CC434 */
+    /* 0xC3E00 */ char unkC3E00[0xC80]; /* D_089CBBE0 */
+    /* 0xC4A80 */ char unkC4A80[0x562480]; /* D_08A62D8C, func_08880498 */
+    /* 0x626F00 */ char unk626F00[0x80468]; /* D_08A62C5C, func_088664A8 */
+    /* 0x6A7368 */ char unk6A7368[0x228]; /* func_0884B234 */
+    /* 0x6A7590 */ char unk6A7590[0x83D830]; /* func_08898540 */
+    /* 0xEE4DC0 */ char unkEE4DC0[0x25CF8]; /* D_08A631A8 */
+    /* 0xF0AAB8 */ char unkF0AAB8[0x4]; /* D_089CBBE8 */
+    /* 0xF0AABC */ char unkF0AABC[0x7C]; /* D_08A62C60 */
+    /* 0xF0AB38 */ char unkF0AB38[0x10]; /* D_09A1FDDC */
+    /* 0xF0AB48 */ char unkF0AB48[0x1B68]; /* D_09A0B544 */
+    /* 0xF0C6B0 */ char unkF0C6B0[0x180]; /* D_09A1DAEC */
+    /* 0xF0C830 */ Unk089CBBE4 unkF0C830; /* D_089CBBE4 */
+    /* 0xF0D600 */ char unkF0D600[0x160]; /* func_088607A8 */
+    /* 0xF0D760 */ Unk089CC438 unkF0D760; /* D_089CC438 */
+    /* 0xF786A0 */ Unk089CBBEC unkF786A0; /* D_089CBBEC */
+    /* 0xF798C0 */ Unk08A62C7C unkF798C0; /* D_08A62C7C */
+    /* 0xF7A168 */ char unkF7A168[0x130]; /* D_08A62CB4 */
+    /* 0xF7A298 */ char unkF7A298[0x1]; /* D_08A62C50 */
+    /* 0xF7A299 */ char unkF7A299[0x3]; /* D_08A62C54 */
+    /* 0xF7A29C */ char unkF7A29C[0xA0]; /* D_09A4F06C */
+    /* 0xF7A33C */ char unkF7A33C[0x218]; /* func_088DD7E8 */
+    /* 0xF7A554 */ int unkF7A554; /* frames drawn, func_0888FD38 */
+    char padF7A558[0xC];
+    /* 0xF7A564 */ int unkF7A564; /* thread */
+    /* 0xF7A568 */ int unkF7A568;
+    /* 0xF7A56C */ unsigned short unkF7A56C[4]; /* seeds of the random numbers, func_088900C4 */
+    /* 0xF7A574 */ int unkF7A574; /* language, func_088902A8 */
+    /* 0xF7A578 */ int unkF7A578;
+    /* 0xF7A57C */ int unkF7A57C; /* flags */
+    /* 0xF7A580 */ unsigned short unkF7A580[8];
+    /* 0xF7A590 */ Unk09A44C60 unkF7A590; /* D_09A44C60 */
+    /* 0xF7F020 */ int unkF7F020; /* thread */
+    /* 0xF7F024 */ int unkF7F024; /* thread of func_0888FD38 */
+    /* 0xF7F028 */ int unkF7F028; /* timer, func_088905EC */
+    /* 0xF7F02C */ int unkF7F02C;
+    /* 0xF7F030 */ int unkF7F030; /* thread */
+    /* 0xF7F034 */ unsigned char unkF7F034;
+} Unk08A631A0;
+
+#endif

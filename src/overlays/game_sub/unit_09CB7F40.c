@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CB7F40_game_sub.
  */
+#include "unk_main.h"
 
 /* func_09CB7F40_game_sub (game_sub.ovl, ULES01213)
  *
@@ -17,8 +18,8 @@ typedef signed char s8;
 typedef unsigned short u16;
 typedef int s32;
 
-extern char *D_08A631A0;
-extern u16 func_088900C4(char *, s32);
+extern Unk08A631A0 *D_08A631A0;
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern u8 D_09D1A0C0_game_sub;
 extern u8 D_09D1A0C8_game_sub[];
 extern u8 *D_09D1A0F8_game_sub;

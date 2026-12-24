@@ -1,6 +1,7 @@
 /* unit_09A60590: 0x09A60590-0x09A609F0, overlay demo_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A60590_demo_task.
  */
+#include "unk_main.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -17,7 +18,7 @@ extern "C" {
 extern V38 *D_089CC434;
 extern char *D_089CC01C;
 extern char *D_08A62D8C;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s32 D_08A62C6C;
 extern s32 D_08A62C74;
 extern s32 D_09A0B540;
@@ -36,7 +37,7 @@ extern s32 func_08898694(s32, s32, s32);
 extern void func_0884D790(char *, s16, s32);
 extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_08898748(s32, s32);
-extern s32 func_088902A8(char *);
+extern s32 func_088902A8(Unk08A631A0 *);
 extern void func_09A609F0_demo_task(char *);
 
 static inline s32 busy(void) {
@@ -52,7 +53,7 @@ void func_09A60590_demo_task(char *arg0) {
     F3 sp24;
     s32 p;
     s32 v;
-    char *q;
+    Unk08A631A0 *q;
 
     switch (*(s32 *)(arg0 + 0x1C)) {
     case 0:
@@ -86,7 +87,7 @@ void func_09A60590_demo_task(char *arg0) {
             return;
         }
         D_089CC434->vfunc_34(0x29, p, -1, 0, 0, 1);
-        switch (*(s32 *)(D_08A631A0 + 0xF7A574)) {
+        switch (D_08A631A0->unkF7A574) {
         case 1:
             *(s32 *)(arg0 + 0x2C) = 0;
             break;
@@ -144,7 +145,7 @@ void func_09A60590_demo_task(char *arg0) {
             func_08898748(D_09A0B540, 0x19);
             v = D_09A61C60_demo_task[*(s32 *)(arg0 + 0x2C)];
             q = D_08A631A0;
-            *(s32 *)(q + 0xF7A574) = v;
+            q->unkF7A574 = v;
             D_09A1DB50 = v;
             func_088902A8(q);
             (*(s32 *)(arg0 + 0x1C))++;

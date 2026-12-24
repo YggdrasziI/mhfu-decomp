@@ -1,6 +1,7 @@
 /* unit_09C2A5E0: 0x09C2A5E0-0x09C2A828, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C2A5E0_game_sub.
  */
+#include "unk_main.h"
 #include "unk_game.h"
 
 /* func_09C2A5E0_game_sub: clears the 32 halfword pairs at +0x390 of
@@ -15,9 +16,9 @@ typedef signed char s8;
 typedef unsigned short u16;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s8 D_09CD3218_game_sub[];
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 void func_09C2A5E0_game_sub(void)
 {

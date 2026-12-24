@@ -1,6 +1,7 @@
 /* unit_09C25EE8: 0x09C25EE8-0x09C26390, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C25EE8_game_sub.
  */
+#include "unk_main.h"
 
 /* unit_09C25EE8: 0x09C25EE8-0x09C2638C, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C25EE8_game_sub.
@@ -47,12 +48,12 @@ typedef struct {
 } Rec;
 
 extern char *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern Roll D_09CD01A0_game_sub[];
 extern Roll *D_09CD01C8_game_sub[];
 
 extern u8 func_09C264A8_game_sub(char *a0);
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09C267D0_game_sub(char *, char *);
 
 static inline u8 level(s16 v)

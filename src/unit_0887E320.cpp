@@ -9,6 +9,7 @@
  * read before being set, as in the original. Each insertion loop has its own
  * counters (register allocation).
  */
+#include "unk_main.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -21,7 +22,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C54;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 
 extern u8 func_0885CD18(s32, u8, u16);
 extern s32 func_0887EB80(char *);
@@ -66,7 +67,7 @@ s32 func_0887E320(char *arg0) {
     rec.unk1 = func_0887EB80(arg0);
     rec2 = rec;
     rec2.unk1 = *(s32 *) (arg0 + 0x120);
-    hard = (bool) (*(s32 *) (D_08A631A0 + 0xF7A57C) & 1);
+    hard = (bool) (D_08A631A0->unkF7A57C & 1);
     g = D_089CC438;
     q = g->unk6AF12;
     if (hard == 0) {

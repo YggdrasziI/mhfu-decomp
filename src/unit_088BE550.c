@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_save.h"
 
@@ -30,7 +31,7 @@ typedef struct {
 
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
 extern s32 D_08A62C6C;
 extern s32 D_08A62D8C;
@@ -112,7 +113,7 @@ s32 func_088BE550(Unk09A44C60 *arg0) {
             } else if (st == 2 && arg0->unk18.abortStatus == 1) {
                 memset(arg0->unk94C, 0, sizeof(Unk09A44C60_94C));
                 func_088BF858(arg0, 0);
-                D_089CC438->unk6ADD8 = *(s32 *)(D_08A631A0 + 0xF7A574);
+                D_089CC438->unk6ADD8 = D_08A631A0->unkF7A574;
             } else {
                 if (st == 0x80110309 || st == 0x80110307) {
                     arg0->unkC = 8;
@@ -120,7 +121,7 @@ s32 func_088BE550(Unk09A44C60 *arg0) {
                     func_088BFE54(arg0, st);
                     arg0->unkC = 4;
                 }
-                D_089CC438->unk6ADD8 = *(s32 *)(D_08A631A0 + 0xF7A574);
+                D_089CC438->unk6ADD8 = D_08A631A0->unkF7A574;
             }
         }
         func_088BA5BC(0x10, 0x54, 0x1C0, 0x68);
@@ -145,7 +146,7 @@ s32 func_088BE550(Unk09A44C60 *arg0) {
                 arg0->unkC = 5;
                 func_08883988(D_08A62D8C, 0, 0x24, 0, 0, 0, 0, 0, 0);
             }
-            D_089CC438->unk6ADD8 = *(s32 *)(D_08A631A0 + 0xF7A574);
+            D_089CC438->unk6ADD8 = D_08A631A0->unkF7A574;
         }
         func_088BA5BC(0x10, 0x54, 0x1C0, 0x68);
         func_088BA494(0xF0, 0x60, 0);

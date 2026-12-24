@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CAA7C8_game_sub.
  */
+#include "unk_main.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -254,7 +255,7 @@ static inline void set_pm6(Obj *o) {
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s8 D_089AA1C8[];
 extern char D_09CF6138_game_sub[];
 extern char D_09CF6160_game_sub[];
@@ -296,7 +297,7 @@ extern u8 func_08865BAC(UnkObj_A *);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern s32 func_08865F8C(UnkObj_A *, s32, s32, s32, s32, Vec *, s32, s32, s32);
 extern s32 func_08866284(UnkObj_A *);
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 extern s32 func_09B28E50(UnkObj_A *);
 extern void func_09C557E8_game_sub(UnkObj_A *);

@@ -8,6 +8,7 @@
  * Each loop has its own counter and flag: their declaration order sets the
  * registers.
  */
+#include "unk_main.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -47,7 +48,7 @@ typedef struct Member {
 extern "C" {
 extern char *D_089CC434;
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s32 D_08A62D8C;
 extern char *D_09A0B544;
 
@@ -241,7 +242,7 @@ void func_08898980(char *s) {
     if (*(u8 *)(s + 0x1B48) != 0) {
         func_0889E6A4(s + 0x1B48);
     }
-    if ((bool)(*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) {
+    if ((bool)(D_08A631A0->unkF7A57C & 1) != 0) {
         if (*(u8 *)(D_089CC434 + 0x2930C) != 0) {
             if (sceWlanGetSwitchState() != 1) {
                 *(u8 *)(D_09A0B544 + 0x1AFC) = 1;

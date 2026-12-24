@@ -1,6 +1,7 @@
 /* unit_09A5FE00: 0x09A5FE00-0x09A601D8, overlay option_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A5FE00_option_task.
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -18,7 +19,7 @@ typedef struct { s16 x, y, a, b, c, d; } Box;
 
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern Unk089CBBEC *D_089CBBEC;
 extern u16 D_089ACF50[];
 extern u16 *D_09A60C18_option_task[];
@@ -105,7 +106,7 @@ void func_09A5FE00_option_task(char *arg0) {
     {
         Box boxes[7] = {
         {0x0168,0x00AF,0x0148,0x00AD,0x009A,0x0011},{0x0158,0x00AF,0x0148,0x00AD,0x009A,0x0011},{0x0130,0x00AF,0x0120,0x00AD,0x00C4,0x0011},{0x0130,0x00AF,0x0120,0x00AD,0x00C4,0x0011},{0x0130,0x00AF,0x0120,0x00AD,0x00C4,0x0011},{0x0130,0x00AF,0x0120,0x00AD,0x00C4,0x0011},{0x0168,0x00AF,0x0148,0x00AD,0x009A,0x0011}};
-    idx = *(s32 *)(D_08A631A0 + 0xF80000 - 0x5A8C);
+    idx = *(s32 *)((char *)D_08A631A0 + 0xF80000 - 0x5A8C);
     func_08838B08(D_089CBBEC, boxes[idx].a, boxes[idx].b, boxes[idx].c, boxes[idx].d, 0x801D3905, 0x81);
     func_088920A8(D_08A631A8, boxes[idx].x, boxes[idx].y, D_09A60C98_option_task,
                   func_0885151C(D_089CC438, D_089ACF50[sel]));

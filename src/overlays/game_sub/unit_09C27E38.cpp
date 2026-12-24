@@ -1,6 +1,7 @@
 /* unit_09C27E38: 0x09C27E38-0x09C28954, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C27E38_game_sub.
  */
+#include "unk_main.h"
 #include "unk_game.h"
 
 /* func_09C27E38_game_sub: compares the record at D_089CC438 + 0x67758 with
@@ -30,7 +31,7 @@ typedef struct {
 } Cand;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_09B22D70;
 extern Cand D_09CD0280_game_sub[];
 extern Cand D_09CD0350_game_sub[];
@@ -56,7 +57,7 @@ extern u16 D_09CD0550_game_sub[];
 extern s32 memcmp(void *, void *, s32);
 extern char *func_09C28958_game_sub(s32, char *);
 extern s32 func_088581C0(Unk089CC438 *, u16);
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_09C289F0_game_sub(s32, s32);
 
 s32 func_09C27E38_game_sub(s32 a0, s32 a1)

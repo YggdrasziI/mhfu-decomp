@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CBFA80_game_sub.
  */
+#include "unk_main.h"
 #include "unk_camera.h"
 #include "unk_game.h"
 
@@ -45,14 +46,14 @@ typedef struct Obj {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s32 D_08A62D8C;
 extern s32 D_09A4F0C4;
 
 extern char *func_088DCEBC(s32, s32);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern void func_08812F64(Unk089CBBE4 *, s32);
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 
 static inline void vec_add(Vec *dst, Vec *a, Vec *b) {

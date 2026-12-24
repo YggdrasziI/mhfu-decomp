@@ -1,4 +1,5 @@
 /* unit_0883B53C: 0x0883B53C-0x0883B870 (ULES01213) */
+#include "unk_main.h"
 #include "unk_ui.h"
 
 typedef signed char s8;
@@ -13,7 +14,7 @@ typedef struct {
 
 extern u8 *D_09A0B544;
 extern Rgb D_0893AF74[];
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
 
 extern s32 func_0889DFAC(u8 *, s32);
@@ -56,7 +57,7 @@ void func_0883B53C(Unk089CBBEC *p, s16 x, s16 y, s32 idx, s32 mode) {
             c = &D_0893AF74[func_0889E1BC(D_09A0B544, idx)];
             if ((s32)(D_09A0B544[off + 0x63A] != 0) == 1) {
                 func_0882B624(p, tx, ty, c->c[0], c->c[1], c->c[2], 0x8C, 0);
-            } else if (*(s32 *)(D_08A631A0 + 0xF7A554) & 0x10) {
+            } else if (D_08A631A0->unkF7A554 & 0x10) {
                 func_0882B624(p, tx + 7, ty, c->c[0], c->c[1], c->c[2], 0x8B, 0);
             }
             break;

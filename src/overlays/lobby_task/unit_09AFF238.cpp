@@ -1,6 +1,7 @@
 /* unit_09AFF238: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AFF238_lobby_task.
  */
+#include "unk_main.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -26,8 +27,8 @@ typedef void (C::*PMF)();
 
 extern "C" {
 extern char *D_09A4F060;
-extern char *D_08A631A0;
-extern u32 func_088900C4(char *, s32);
+extern Unk08A631A0 *D_08A631A0;
+extern u32 func_088900C4(Unk08A631A0 *, s32);
 extern void func_088C60FC(char *, s32, char *, s32, s32, s32);
 }
 

@@ -11,6 +11,7 @@
  * bytes of padding). Same layout as func_0887A34C, with case 6 listed
  * beside `default`; the `(bool) (x & 1) == 1` test needs C++.
  */
+#include "unk_main.h"
 #include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
@@ -27,7 +28,7 @@ extern "C" {
 
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
 extern Unk08A62C7C *D_08A62C7C;
 extern char *D_08A62CB4;
@@ -90,7 +91,7 @@ void func_08876AA8(char *arg0) {
     func_08890E38(D_08A631A8, 0);
     func_08890DE8(D_08A631A8, 0x10, 0x10);
     s16 dx[7] = {0, 0, -4, 0, -4, 0, 0};
-    sel = *(s32 *)(D_08A631A0 + 0xF7A574);
+    sel = D_08A631A0->unkF7A574;
     switch (*(s16 *)(arg0 + 0xA4)) {
     default:
     case 6:
@@ -105,7 +106,7 @@ void func_08876AA8(char *arg0) {
     case 3:
         val = 0;
         if (func_0886A30C(D_08A62C7C, 1) == 1) {
-            if ((bool) (*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) == 1) {
+            if ((bool) (D_08A631A0->unkF7A57C & 1) == 1) {
                 if (func_0887CA08(arg0) == 1) {
                     val = *(s32 *)(((char *)D_08A62C7C->unk68) + 4);
                 }

@@ -7,6 +7,7 @@
  * C is a placeholder class (vptr at +0); v0..v6 are placeholder names and
  * are never referenced as symbols. Offsets are raw; bounds are a hypothesis.
  */
+#include "unk_main.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -26,9 +27,9 @@ struct C {
 typedef void (C::*PMF)();
 
 extern "C" {
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s8 D_089AA1C8[];
-unsigned short func_088900C4(char *, s32);
+unsigned short func_088900C4(Unk08A631A0 *, s32);
 s32 func_08866284(UnkObj_A *);
 s32 func_09ACB3E0_game_task(UnkObj_A *, s32, s32, s32, s32, char *, s32);
 

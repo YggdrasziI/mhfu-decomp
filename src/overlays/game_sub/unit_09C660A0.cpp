@@ -17,7 +17,7 @@
  * so that its constant links at 0x09CE92B0. Structure and member names are
  * hypotheses read from the code.
  */
-
+#include "unk_main.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -207,12 +207,12 @@ static inline void finish_inl(Obj *o) {
 
 
 extern "C" {
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s8 D_089AA1C8[];
 extern Vec D_09CE91F0_game_sub[];
 extern Vec D_09CE9250_game_sub[];
 
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09ACB3E0(Owner *, s32, s32, s32, s32, Vec *, s32);
 extern void func_08865F24(Owner *, Vec *, s16);
 extern Mtx *func_08865F68(Owner *, s32);

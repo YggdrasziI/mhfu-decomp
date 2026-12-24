@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C648C8_game_sub.
  */
+#include "unk_main.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -11,7 +12,7 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s32 D_08A62D8C;
 extern s32 func_08866284(UnkObj_A *);
 extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
@@ -26,7 +27,7 @@ void func_09C648C8_game_sub(char *p, char *arg1) {
     switch (*(u8 *)(p + 0x24)) {
     case 0:
         q = *(void **)(p + 0xC);
-        if ((s32)((*(s32 *)(D_08A631A0 + 0xF80000 - 0x5A84) & 1) != 0) == 1) {
+        if ((s32)((*(s32 *)((char *)D_08A631A0 + 0xF80000 - 0x5A84) & 1) != 0) == 1) {
             if (D_089CC438->unk28 != (func_08866284((UnkObj_A *)q) & 0xF)) {
                 PLAY(0x9B);
             } else {

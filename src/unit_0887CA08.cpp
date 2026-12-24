@@ -5,17 +5,18 @@
  * C++: the code only matches when compiled as C++. The parameter is unused;
  * func_08876AA8 passes its own argument.
  */
+#include "unk_main.h"
 
 typedef unsigned char u8;
 typedef int s32;
 
 extern "C" {
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_09A0B544;
 
 u8 func_0887CA08(char *arg0) {
-    if ((bool) (*(s32 *)((char *)D_08A631A0 + 0xF7A57C) & 1) == 0) {
+    if ((bool) (D_08A631A0->unkF7A57C & 1) == 0) {
         return 1;
     }
     return *(u8 *)(D_09A0B544 + 0x12D6) == 1;

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AB07D8_game_task.
  */
+#include "unk_main.h"
 
 /* func_09AB07D8_game_task: effect spawner. On step 0 of the counter at +0x38
  * it spawns two effects (func_09CAE3D0) below the position at +0x10, on step
@@ -43,7 +44,7 @@ typedef struct Obj {
 
 extern "C" {
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char D_09BB86A8_game_task[];
 extern char D_09BB86E0_game_task[];
 extern char D_09BB8700_game_task[];
@@ -55,7 +56,7 @@ extern F2 D_09BB87D0_game_task;
 extern f32 D_09BB87D8_game_task;
 
 extern s32 __ptmf_test(f32 *);
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_09CAE3D0(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
 extern s32 func_09CAEEE8(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
 

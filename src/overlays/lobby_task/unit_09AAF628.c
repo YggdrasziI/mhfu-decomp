@@ -1,6 +1,7 @@
 /* unit_09AAF628: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AAF628_lobby_task.
  */
+#include "unk_main.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -17,9 +18,9 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern Unk089CC438 *D_089CC438;
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_09C60E48(UnkObj_A *, s32, u8, Vec *, f32);
 

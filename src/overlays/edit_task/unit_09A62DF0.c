@@ -1,6 +1,7 @@
 /* unit_09A62DF0: module edit_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A62DF0_edit_task.
  */
+#include "unk_main.h"
 #include "unk_save.h"
 
 /* Resets the save block (D_089CC438 + 0x4A0) for a new character, then copies
@@ -55,7 +56,7 @@ typedef struct {
 extern Unk089CC438 *D_089CC438;
 extern Unk09A44C60 *D_09A44C60;
 extern char *D_08A62C50;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s32 D_09A66D80_edit_task;
 
 extern void memset(void *, s32, s32);
@@ -65,8 +66,8 @@ extern s32 func_08850868(Unk089CC438 *, u16);
 extern void func_08850910(Unk089CC438 *);
 extern void func_08855ED0(Unk089CC438 *);
 extern void func_08855F98(Unk089CC438 *);
-extern u16 func_088900C4(char *, s32);
-extern void func_088900A0(char *);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
+extern void func_088900A0(Unk08A631A0 *);
 extern void func_0884FAC4(char *, s32);
 extern u8 func_08857C98(Unk089CC438_4A0 *, u16);
 extern void func_0885C5BC(char *, s32);

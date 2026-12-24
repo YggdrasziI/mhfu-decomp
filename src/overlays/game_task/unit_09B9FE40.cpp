@@ -3,6 +3,7 @@
  * Owns the pointer to virtual member {0, 0x20, 0} (C::v6) at 0x09C0BA80, 12
  * bytes, 8-aligned.
  */
+#include "unk_main.h"
 #include "unk_nodes.h"
 #pragma optimize_for_size off
 
@@ -73,11 +74,11 @@ typedef struct Obj {
 
 extern "C" {
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern Unk09D19760 *D_09D19760;
 extern s16 D_09C0BA58_game_task[];
 
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Child *func_09C336F0(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 extern void func_09C56DF8(Child *p, Obj *v);
 extern void func_09BA05D0_game_task(void);

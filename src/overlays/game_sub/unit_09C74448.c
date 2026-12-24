@@ -3,6 +3,7 @@
  * switches): node point, node point plus an offset rotated about Y by the
  * owner angle, or a node matrix translation plus a transformed offset;
  * then passes it to func_09C725B8_game_sub. Names are hypotheses. */
+#include "unk_main.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -23,11 +24,11 @@ typedef struct Mtx {
 } __attribute__((aligned(16))) Mtx;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 
 extern void func_08865F24(UnkObj_A *, Vec *, s32);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_09C725B8_game_sub(UnkObj_A *, Vec *, s32, s32);
 
 static inline void rot_yp(Vec *v, f32 a) {

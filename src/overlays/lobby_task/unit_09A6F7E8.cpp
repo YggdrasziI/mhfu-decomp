@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A6F7E8_lobby_task.
  * Owns the pointer to member at 0x09B03620 ({0, -1, func_09A71338_lobby_task}).
  */
+#include "unk_main.h"
 #include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_save.h"
@@ -44,7 +45,7 @@ extern V *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C60;
 extern Unk08A62C7C *D_08A62C7C;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s32 D_09A0B540;
 extern char *D_09A0B544;
 extern char *D_09A1FDDC;
@@ -60,7 +61,7 @@ extern u16 func_0884FB6C(Unk089CC438 *);
 extern void func_08852A60(Unk089CC438 *);
 extern void func_088553DC(Unk089CC438 *);
 extern void func_08870D30(Unk08A62C7C *);
-extern void func_088906DC(char *);
+extern void func_088906DC(Unk08A631A0 *);
 extern void func_08898748(s32, s32);
 extern s32 func_08898898(s32, s32);
 extern void func_08898948(char *);

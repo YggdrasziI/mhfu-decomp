@@ -6,6 +6,7 @@
  * two: the original sets no $a1 before this call (it holds a leftover of an
  * earlier call or of the switch), and every two-argument form adds code.
  */
+#include "unk_main.h"
 #include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_nodes.h"
@@ -86,7 +87,7 @@ extern "C" {
 extern Unk08A62C7C *D_08A62C7C;
 extern char *D_08A62D8C;
 extern char *D_08A62D90;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern Unk089CC438 *D_089CC438;
 extern char *D_089CC434;
 extern char *D_089CC01C;
@@ -133,9 +134,9 @@ extern void func_088813E0(char *);
 extern u16 func_08886050(char *, u16);
 extern s32 func_08881458(char *, s32, s32, s32, s32, s32);
 extern u8 func_08881970(char *);
-extern void func_08890144(char *, s32, s32);
-extern s32 func_088901E0(char *, ...);
-extern void func_088901F8(char *, u16, s32);
+extern void func_08890144(Unk08A631A0 *, s32, s32);
+extern s32 func_088901E0(Unk08A631A0 *, ...);
+extern void func_088901F8(Unk08A631A0 *, u16, s32);
 extern void func_088C6A3C(char *);
 extern s32 func_09A62C10_game_task(Task *);
 extern void func_08871BC4(Unk08A62C7C *);
@@ -175,7 +176,7 @@ void func_09A5F768_game_task(Task *o) {
         o->state++;
         break;
     case 1:
-        if ((s32)((*(u32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) != 0) {
+        if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) != 0) {
             p = D_09A1DAEC;
             if (*(u8 *)(p + 7) != 1) {
                 return;
@@ -330,7 +331,7 @@ void func_09A5F768_game_task(Task *o) {
         o->state++;
         break;
     case 15:
-        if ((s32)((*(u32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) != 0) {
+        if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) != 0) {
             p = D_09A1DAEC;
             func_088A73B0();
             p[0x175] = 0;

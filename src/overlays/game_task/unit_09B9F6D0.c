@@ -1,6 +1,7 @@
 /* unit_09B9F6D0: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B9F6D0_game_task.
  */
+#include "unk_main.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -58,14 +59,14 @@ typedef struct Obj {
 } Obj;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern Unk09D19760 *D_09D19760;
 extern char D_09C0B758_game_task[];
 extern char D_09C0B7A0_game_task[];
 extern char D_09C0B7D8_game_task[];
 
 extern void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09CAD4A8(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, Vec *, Vec *, char *, char *);
 
 void func_09B9F6D0_game_task(Obj *o) {

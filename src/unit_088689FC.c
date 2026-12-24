@@ -3,14 +3,15 @@
  * Bounds (hypothesis): 1 function followed by a function still in assembly.
  * Its jump tables (0x089315DC-0x08931628) are linked from this unit.
  */
+#include "unk_main.h"
 
 typedef int s32;
 typedef unsigned char u8;
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 
 void func_088689FC(char *arg0) {
-    switch (*(s32 *)(D_08A631A0 + 0xF7A574)) {
+    switch (D_08A631A0->unkF7A574) {
     default:
     case 0:
         *(u8 *)(arg0 + 0x75) = 0;

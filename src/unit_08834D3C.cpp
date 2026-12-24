@@ -5,6 +5,7 @@
  *
  * C++: flag tests keep their `sltu` (bool).
  */
+#include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -17,7 +18,7 @@ typedef unsigned int u32;
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern s32 D_09A4F0C4;
 
 extern s32 func_088DCEBC(s32, s32);
@@ -66,7 +67,7 @@ s32 func_08834D3C(Unk089CBBEC *arg0, u8 arg1) {
         ((char *)arg0)[0x57F] = 0;
         break;
     case 6:
-        if ((bool) (*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) == 1) {
+        if ((bool) (D_08A631A0->unkF7A57C & 1) == 1) {
             s32 count;
             u32 i;
             char *rec;
@@ -115,7 +116,7 @@ s32 func_08834D3C(Unk089CBBEC *arg0, u8 arg1) {
         break;
     }
     case 4:
-        if ((bool) (*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) == 1) {
+        if ((bool) (D_08A631A0->unkF7A57C & 1) == 1) {
             ((char *)arg0)[0x57E] = 0;
             ((char *)arg0)[0x57F] = 0;
             ((char *)arg0)[0x580] = 0;
@@ -123,7 +124,7 @@ s32 func_08834D3C(Unk089CBBEC *arg0, u8 arg1) {
         }
         break;
     case 12:
-        if ((bool) (*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) == 1) {
+        if ((bool) (D_08A631A0->unkF7A57C & 1) == 1) {
             if ((u8) func_08838AB4(arg0, *(u8 *)(obj + 0x298), *(u8 *)(obj + 0x299)) == 0) {
                 if ((bool) (arg0->unk530->unk614 & 8) == 0) {
                     ((char *)arg0)[0x57E] = 0;
@@ -135,7 +136,7 @@ s32 func_08834D3C(Unk089CBBEC *arg0, u8 arg1) {
         }
         break;
     case 3:
-        if ((bool) (*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) == 1) {
+        if ((bool) (D_08A631A0->unkF7A57C & 1) == 1) {
             ((char *)arg0)[0x57E] = 0;
             ((char *)arg0)[0x57F] = 0;
             ((char *)arg0)[0x580] = 0;
@@ -145,7 +146,7 @@ s32 func_08834D3C(Unk089CBBEC *arg0, u8 arg1) {
         }
         break;
     case 11:
-        if ((bool) (*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) == 1) {
+        if ((bool) (D_08A631A0->unkF7A57C & 1) == 1) {
             ret = 0;
         }
         break;

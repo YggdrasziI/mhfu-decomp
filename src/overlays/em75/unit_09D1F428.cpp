@@ -1,3 +1,4 @@
+#include "unk_main.h"
 #include "unk_nodes.h"
 #pragma optimize_for_size off
 /* unit_09D1F428: module em75 (ULES01213)
@@ -66,7 +67,7 @@ typedef struct Obj {
 
 extern "C" {
 
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern Unk09D19760 *D_09D19760;
 extern s16 D_09D52C30_em75[];
 extern s16 D_09D52C38_em75[];
@@ -112,7 +113,7 @@ extern char *D_09D535D8_em75[];
 
 extern u8 func_08864348(char *, s32, f32);
 extern void func_08865F24(Owner *, Vec *, s16);
-extern u32 func_088900C4(char *, s32);
+extern u32 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_09CADA50(s32, s32, s32, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
 extern s32 func_09CAD6A8(s32, s32, s32, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
 extern s32 func_09CADE18(s32, s32, s32, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_main.h"
 #include "unk_camera.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -22,7 +23,7 @@ typedef struct {
 } Rgb;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
 extern s32 D_09A4F0C4;
 extern u8 *D_09A0B544;
@@ -119,7 +120,7 @@ void func_08835470(Unk089CBBEC *arg0, s32 arg1) {
         if (e == 0) continue;
         if ((s32)((*(s32 *)((char *)e + 4) & 1) != 0) == 0) continue;
         if ((s32)((*(s32 *)((char *)e + 4) & 4) != 0) == 1) continue;
-        if ((s32)((*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0) {
+        if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 0) {
             kind = D_089CC438->unk4A0.unk401C;
             name = (char *)&D_089CC438->unk4A0;
         } else {
@@ -168,7 +169,7 @@ void func_08835470(Unk089CBBEC *arg0, s32 arg1) {
             break;
         }
         func_088912BC(D_08A631A8, (u16)(u32)out[0] - w, (u32)out[1], name);
-        if ((s32)((*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0) {
+        if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 0) {
             if ((u8)func_09A7BFA8(D_09B22D70) == 1) {
                 p = &D_08939838;
                 put_icon(p, &D_0893AF74[func_09A884C8(D_09B23820, func_088298E4(arg0))], out, h, 0x8C);
@@ -189,7 +190,7 @@ void func_08835470(Unk089CBBEC *arg0, s32 arg1) {
                 if ((s32)(D_09A0B544[(u8)func_0883B498(arg0, e->unk1E6) * 200 + 0x63A] != 0) == 1) {
                     p = &D_08939838;
                     put_icon(p, c, out, h, 0x8C);
-                } else if (*(s32 *)(D_08A631A0 + 0xF7A554) & 0x10) {
+                } else if (D_08A631A0->unkF7A554 & 0x10) {
                     p = &D_0893982C;
                     put_icon(p, c, out, h, 0x8B);
                 }
