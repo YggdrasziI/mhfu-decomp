@@ -2626,7 +2626,7 @@ segments:
       - [0xE8F58, c, jpeg-6b/jidctred]
       - [0xE9608, c, jpeg-6b/jmemmgr]
       - [0xEA970, c, unit_088EC3BC]
-      - [0xEA978, asm, text_088EC3C4]
+      - [0xEA978, c, unit_088EC3C4]
       - [0xEA994, c, unit_088EC3E0]
       - [0xEA99C, c, jpeg-6b/jquant1]
       - [0xEBD58, c, jpeg-6b/jquant2]

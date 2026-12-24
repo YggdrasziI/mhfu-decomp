@@ -2900,6 +2900,7 @@ bounds are hypotheses until neighbours are split.
 | `jpeg-6b/jidctred` | 0x088EA9A4-0x088EB054 | 3 functions: `jidctred.c` of the library, unmodified | 100 % |
 | `jpeg-6b/jmemmgr` | 0x088EB054-0x088EC3BC | 15 functions: `jmemmgr.c` of the library, unmodified (`NO_GETENV` in `jconfig.h`); `first_pool_slop`, `extra_pool_slop` 0x089326A8-0x089326B8 in the unit | 100 % |
 | `unit_088EC3BC` | 0x088EC3BC-0x088EC3C4 | 1 small function | 100 % |
+| `unit_088EC3C4` | 0x088EC3C4-0x088EC3E0 | `jpeg_open_backing_store`: only the error JERR_NO_BACKING_STORE | 100 % |
 | `unit_088EC3E0` | 0x088EC3E0-0x088EC3E8 | 1 small function | 100 % |
 | `jpeg-6b/jquant1` | 0x088EC3E8-0x088ED7A4 | 17 functions: `jquant1.c`; `base_dither_matrix` and the `RGB_order` of `select_ncolors` 0x089326B8-0x089327C4 in the unit of the library, unmodified | 100 % |
 | `jpeg-6b/jquant2` | 0x088ED7A4-0x088EF1F4 | 18 functions: `jquant2.c` of the library, unmodified | 100 % |
