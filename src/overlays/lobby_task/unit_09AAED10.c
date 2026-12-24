@@ -39,7 +39,7 @@ void func_09AAED10_lobby_task(UnkObj_A *p, s32 a1, s32 a2, u16 a3) {
         p->unk1BA = 0;
         p->unk1B2 = 0;
         p->unk1AA = 0;
-        *(u16 *)&p->pad1BC[0] = 0;
+        *(u16 *)((char *)p + 0x1BC) = 0;
         p->unk1B4 = 0;
         p->unk1AB = 0;
         p->unk1BE = 0;

@@ -9,10 +9,10 @@ typedef unsigned char u8;
 
 extern void func_09D208C0_em07(UnkObj_A *p);
 
-void func_09D20A38_em07(char *p) {
-    switch (*(u8 *)(p + 0x299)) {
+void func_09D20A38_em07(UnkObj_A *p) {
+    switch (p->unk299) {
     case 0:
-        func_09D208C0_em07((UnkObj_A *)p);
+        func_09D208C0_em07(p);
         break;
     default:
         break;

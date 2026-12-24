@@ -27,7 +27,7 @@ extern void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
 extern u8 func_08864408(f32, char *, s32);
 extern void func_08865CEC(UnkObj_A *, s16);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
-extern u8 func_088D1BA8(char *);
+extern u8 func_088D1BA8(UnkObj_A *);
 extern void func_09CB1C58(char *, s32, f32);
 
 static inline u8 is_cur(char *p) {
@@ -160,7 +160,7 @@ void func_09BA1F60_game_task(char *p, s32 idx) {
                 }
             }
             if ((u8)func_08864408(hi, p + 0x80, 0) != 0 && U8(p, 0x1D6) == 1) {
-                U8(p, 0x60E) = func_088D1BA8(p);
+                U8(p, 0x60E) = func_088D1BA8((UnkObj_A *)p);
                 F32(p, 0x69C) = 1.0f;
                 switch (idx) {
                 case 3:

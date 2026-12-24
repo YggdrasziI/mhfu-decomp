@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C73858_game_sub.
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -28,18 +29,9 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-typedef struct Ent {
-    char pad0[0x1E8];
-    u8 type;
-    char pad1E9[0xB];
-    s32 ang;
-    char pad1F8[0x28];
-    f32 scale;
-} Ent;
-
 typedef struct Obj {
     char pad0[0xC];
-    Ent *ent;
+    UnkObj_A *ent;
     char pad10[0x14];
     u8 kind;
     char pad25[0x15];
@@ -49,7 +41,7 @@ typedef struct Obj {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09C18FD0 *D_09C18FD0;
-extern char *func_08865F68(Ent *, s32);
+extern char *func_08865F68(UnkObj_A *, s32);
 extern u8 func_09C57070_game_sub(u8);
 extern void func_09B62FD0(Unk09C18FD0 *, Obj *, s32);
 extern void func_09B63660(Unk09C18FD0 *, Obj *, s32);
@@ -188,7 +180,7 @@ static inline u8 flag(void) {
     return (D_089CC438->unk6AF14 & 1) != 0;
 }
 
-void func_09C73858_game_sub(Obj *o, Ent *ent, s32 a, u8 kind) {
+void func_09C73858_game_sub(Obj *o, UnkObj_A *ent, s32 a, u8 kind) {
     char *m;
     Vec v2;
     Vec out2;
@@ -196,18 +188,18 @@ void func_09C73858_game_sub(Obj *o, Ent *ent, s32 a, u8 kind) {
     Vec out;
 
     o->kind = kind;
-    o->ang = ent->ang;
+    o->ang = ent->unk1F4;
     o->ent = ent;
     switch (o->kind) {
     case 0:
-        switch (ent->type) {
+        switch (ent->unk1E8) {
         case 0xC:
         case 0x46:
         case 0x19:
-            o->scale = ent->scale * 4.0f;
+            o->scale = ent->unk220 * 4.0f;
             break;
         case 0x12:
-            o->scale = ent->scale * 0.5f;
+            o->scale = ent->unk220 * 0.5f;
             break;
         case 0x10:
         case 0x23:
@@ -216,7 +208,7 @@ void func_09C73858_game_sub(Obj *o, Ent *ent, s32 a, u8 kind) {
         case 0x1C:
         case 0x1E:
         case 0x1F:
-            o->scale = ent->scale * 2.0f;
+            o->scale = ent->unk220 * 2.0f;
             break;
         default:
             o->scale = 1.0f;
@@ -224,7 +216,7 @@ void func_09C73858_game_sub(Obj *o, Ent *ent, s32 a, u8 kind) {
         }
         break;
     case 3:
-        switch (ent->type) {
+        switch (ent->unk1E8) {
         case 4:
         case 5:
         case 0x44:
@@ -232,7 +224,7 @@ void func_09C73858_game_sub(Obj *o, Ent *ent, s32 a, u8 kind) {
             break;
         case 9:
         case 0x17:
-            o->scale = ent->scale * 2.0f;
+            o->scale = ent->unk220 * 2.0f;
             break;
         case 0xC:
         case 0x46:
@@ -254,7 +246,7 @@ void func_09C73858_game_sub(Obj *o, Ent *ent, s32 a, u8 kind) {
         case 0x59:
         case 0x3D:
         case 0x3E:
-            o->scale = ent->scale;
+            o->scale = ent->unk220;
             break;
         default:
             o->scale = 1.0f;
@@ -262,7 +254,7 @@ void func_09C73858_game_sub(Obj *o, Ent *ent, s32 a, u8 kind) {
         }
         break;
     case 6:
-        switch (ent->type) {
+        switch (ent->unk1E8) {
         case 1:
         case 0x2A:
         case 0x25:
@@ -285,15 +277,15 @@ void func_09C73858_game_sub(Obj *o, Ent *ent, s32 a, u8 kind) {
         case 0x2E:
         case 0x28:
         case 0x4E:
-            o->scale = ent->scale * 1.3f;
+            o->scale = ent->unk220 * 1.3f;
             break;
         case 0xC:
         case 0x46:
         case 0x19:
-            o->scale = ent->scale * 2.0f;
+            o->scale = ent->unk220 * 2.0f;
             break;
         case 0x12:
-            o->scale = ent->scale;
+            o->scale = ent->unk220;
             break;
         default:
             o->scale = 1.0f;
@@ -301,7 +293,7 @@ void func_09C73858_game_sub(Obj *o, Ent *ent, s32 a, u8 kind) {
         }
         break;
     case 7:
-        switch (ent->type) {
+        switch (ent->unk1E8) {
         case 4:
         case 5:
         case 0x44:
@@ -309,17 +301,17 @@ void func_09C73858_game_sub(Obj *o, Ent *ent, s32 a, u8 kind) {
         case 0xC:
         case 0x46:
         case 0x19:
-            o->scale = ent->scale;
+            o->scale = ent->unk220;
             break;
         case 9:
         case 0x17:
-            o->scale = ent->scale * 0.5f;
+            o->scale = ent->unk220 * 0.5f;
             break;
         case 0x12:
             if ((s16)a == 0) {
-                o->scale = ent->scale * 2.0f;
+                o->scale = ent->unk220 * 2.0f;
             } else {
-                o->scale = ent->scale * 0.5f;
+                o->scale = ent->unk220 * 0.5f;
             }
             break;
         case 0x11:
@@ -339,9 +331,9 @@ void func_09C73858_game_sub(Obj *o, Ent *ent, s32 a, u8 kind) {
         case 0x25:
         case 0x14:
         case 0x27:
-            o->scale = ent->scale;
+            o->scale = ent->unk220;
             if ((s16)a == 2) {
-                if (func_09C57070_game_sub(ent->type) == 0) {
+                if (func_09C57070_game_sub(ent->unk1E8) == 0) {
                     func_09B62FD0(D_09C18FD0, o, 0xE);
                 } else {
                     func_09B62FD0(D_09C18FD0, o, 0x2F);
@@ -355,7 +347,7 @@ void func_09C73858_game_sub(Obj *o, Ent *ent, s32 a, u8 kind) {
         break;
     case 0x13:
     case 0x28:
-        switch (ent->type) {
+        switch (ent->unk1E8) {
         case 0xE:
         case 0x2B:
         case 0x1A:
@@ -368,7 +360,7 @@ void func_09C73858_game_sub(Obj *o, Ent *ent, s32 a, u8 kind) {
         case 0x59:
         case 0x3D:
         case 0x3E:
-            o->scale = ent->scale;
+            o->scale = ent->unk220;
             break;
         case 7:
         case 0x32:
@@ -379,11 +371,11 @@ void func_09C73858_game_sub(Obj *o, Ent *ent, s32 a, u8 kind) {
             break;
         }
     case 0x14:
-        switch (ent->type) {
+        switch (ent->unk1E8) {
         case 0xC:
         case 0x46:
         case 0x19:
-            o->scale = ent->scale * 5.0f;
+            o->scale = ent->unk220 * 5.0f;
             break;
         default:
             o->scale = 1.0f;
@@ -391,7 +383,7 @@ void func_09C73858_game_sub(Obj *o, Ent *ent, s32 a, u8 kind) {
         }
         break;
     case 0x1C:
-        if ((flag() && ent->type == 1) || (!flag() && ent->type == 10)) {
+        if ((flag() && ent->unk1E8 == 1) || (!flag() && ent->unk1E8 == 10)) {
             m = func_08865F68(ent, a);
             vec_set(&v2, 0.0f, 0.0f, 1.0f, 1.0f);
             to_world(m, &v2, &out2);

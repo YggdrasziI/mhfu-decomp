@@ -22,7 +22,7 @@ void func_09ACD5A0_lobby_task(UnkObj_A *self) {
         }
         break;
     default:
-        func_09ACBF68_lobby_task((UnkObj_A *)self);
+        func_09ACBF68_lobby_task(self);
         break;
     }
 }

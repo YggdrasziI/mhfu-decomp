@@ -69,18 +69,18 @@ s16 func_088DA398(UnkObj_A *arg0, u8 arg1) {
     val = 0;
     flag = 0;
     if (kind == 5) {
-        type = D_08959FDA[*(u16 *)&arg0->pad4EA[0] * 0x18];
-        elem = D_08959FDC[*(u16 *)&arg0->pad4EA[0] * 0x18];
-        power = D_08959FDB[*(u16 *)&arg0->pad4EA[0] * 0x18];
-        elem_val = D_08959FDD[*(u16 *)&arg0->pad4EA[0] * 0x18];
-        base = D_08959FD9[*(u16 *)&arg0->pad4EA[0] * 0x18];
+        type = D_08959FDA[arg0->unk4EA * 0x18];
+        elem = D_08959FDC[arg0->unk4EA * 0x18];
+        power = D_08959FDB[arg0->unk4EA * 0x18];
+        elem_val = D_08959FDD[arg0->unk4EA * 0x18];
+        base = D_08959FD9[arg0->unk4EA * 0x18];
     } else {
 
-        type = D_08960BAD[*(u16 *)&arg0->pad4EA[0] * 0x1C];
+        type = D_08960BAD[arg0->unk4EA * 0x1C];
         elem = 0;
-        power = D_08960BAE[*(u16 *)&arg0->pad4EA[0] * 0x1C];
+        power = D_08960BAE[arg0->unk4EA * 0x1C];
         elem_val = 0;
-        base = D_08960BA9[*(u16 *)&arg0->pad4EA[0] * 0x1C];
+        base = D_08960BA9[arg0->unk4EA * 0x1C];
 
     }
     switch (arg1) {

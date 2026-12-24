@@ -44,40 +44,40 @@ void func_09B35E40_game_task(UnkObj_A *p, s32 mode) {
         case 3:
         default:
             (p->unk1D5)++;
-            func_09AC5228_game_task((UnkObj_A *)p, 0x17, 0, 0);
+            func_09AC5228_game_task(p, 0x17, 0, 0);
             break;
         case 1:
             p->unk1D5 = 2;
-            func_09AC5228_game_task((UnkObj_A *)p, 9, 0, 0);
+            func_09AC5228_game_task(p, 9, 0, 0);
             break;
         case 2:
             p->unk1D5 = 2;
-            func_09AC5228_game_task((UnkObj_A *)p, 3, 0, 0);
+            func_09AC5228_game_task(p, 3, 0, 0);
             break;
         }
         break;
     case 1:
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 = st + 1;
-            func_09AC5228_game_task((UnkObj_A *)p, 3, 0, 0x44);
+            func_09AC5228_game_task(p, 3, 0, 0x44);
         }
     case 2:
         switch ((u8)mode) {
         case 3:
-            if (func_09AD9A10_game_task((UnkObj_A *)p, 0x80, 0) == 1) {
+            if (func_09AD9A10_game_task(p, 0x80, 0) == 1) {
                 (p->unk1D5)++;
-                func_09B31A10_game_task((UnkObj_A *)p, 0, 0);
+                func_09B31A10_game_task(p, 0, 0);
             }
             break;
         default:
             if (p->unk637 != 0) {
-                func_09AD9B50_game_task((UnkObj_A *)p, 0x80, 0);
+                func_09AD9B50_game_task(p, 0x80, 0);
             }
             if (--p->unk414 <= 0 ||
                 (p->unk637 != 0 &&
                  (dist_to((f32 *)&p->unk5D0, (f32 *)&p->unk200, &d), d) < 700.0f * p->unk220)) {
                 (p->unk1D5)++;
-                func_09B31A10_game_task((UnkObj_A *)p, 0, 0);
+                func_09B31A10_game_task(p, 0, 0);
             }
             break;
         }

@@ -3,28 +3,22 @@
  * Bounds (hypothesis): one function, func_09A8B2F0_game_task.
  */
 
+#include "unk_objects.h"
+
 typedef signed char s8;
 typedef short s16;
 
-typedef struct {
-    char pad0[0x1A8];
-    s8 unk1A8[4];
-    char pad1AC[4];
-    s16 unk1B0[4];
-    s16 unk1B8[4];
-} Obj_09A8B2F0;
-
-void func_09A8B2F0_game_task(Obj_09A8B2F0 *obj) {
-    obj->unk1A8[0] = 0;
-    obj->unk1B0[0] = 0;
-    obj->unk1B8[0] = 0;
-    obj->unk1A8[1] = 0;
-    obj->unk1B0[1] = 0;
-    obj->unk1B8[1] = 0;
-    obj->unk1A8[2] = 0;
-    obj->unk1B0[2] = 0;
-    obj->unk1B8[2] = 0;
-    obj->unk1A8[3] = 0;
-    obj->unk1B0[3] = 0;
-    obj->unk1B8[3] = 0;
+void func_09A8B2F0_game_task(UnkObj_A *obj) {
+    obj->unk1A8 = 0;
+    obj->unk1B0 = 0;
+    obj->unk1B8 = 0;
+    obj->unk1A9 = 0;
+    obj->unk1B2 = 0;
+    obj->unk1BA = 0;
+    obj->unk1AA = 0;
+    obj->unk1B4 = 0;
+    *(s16 *)((char *)obj + 0x1BC) = 0;
+    obj->unk1AB = 0;
+    obj->unk1B6 = 0;
+    obj->unk1BE = 0;
 }

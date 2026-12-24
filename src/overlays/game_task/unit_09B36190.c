@@ -63,7 +63,7 @@ void func_09B36190_game_task(UnkObj_A *o, s32 mode) {
     case 0:
         o->unk1D5 += 1;
         o->unk280 = 0;
-        o->pad5F6[1] = 0;
+        *(u8 *)((char *)o + 0x5F7) = 0;
         func_09AC5228_game_task(o, 0x11, 0, 0);
         func_08865E40(o);
         break;

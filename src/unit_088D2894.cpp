@@ -30,7 +30,7 @@ extern "C" {
 
 extern void func_088640F8(char *, char *, float, float, float);
 extern void func_088652DC(UnkObj_A *);
-extern char *func_088D2BEC(char *, s16);
+extern char *func_088D2BEC(UnkObj_A *, s16);
 
 void func_088D28DC(char *arg0);
 
@@ -128,10 +128,10 @@ static inline void to_world(float *mtx, float *src, float *dst) {
     }
 }
 
-void func_088D2B90(char *arg0, float *arg1, s16 arg2) {
+void func_088D2B90(UnkObj_A *arg0, float *arg1, s16 arg2) {
     float *mtx;
 
-    mtx = (float *)(arg0 + 0x10);
+    mtx = (float *)((char *)arg0 + 0x10);
     to_world(mtx, (float *)(func_088D2BEC(arg0, arg2) + 0x30), arg1);
 }
 

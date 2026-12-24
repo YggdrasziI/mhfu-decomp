@@ -1,6 +1,8 @@
 /* unit_09D1C610: module em58 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1C610_em58.
  */
+#include "unk_objects.h"
+
 /* func_09D1C610_em58: three-step state machine on +0x1D5. Step 0 starts motion 4
  * and sets the byte at +0x7D8 when the second argument is not 0; step 1 waits
  * for the flag of +0xBC to clear or for +0x204 to exceed +0x5D4, then starts
@@ -16,35 +18,18 @@ typedef struct Sub {
     u8 unk48;
 } Sub;
 
-typedef struct Obj {
-    char pad000[0xBC];
-    u16 unk0BC;
-    char pad0BE[0x1D5 - 0xBE];
-    u8 state; /* 0x1D5 */
-    char pad1D6[0x204 - 0x1D6];
-    f32 unk204;
-    char pad208[0x280 - 0x208];
-    u8 unk280;
-    char pad281[0x2CC - 0x281];
-    f32 unk2CC;
-    char pad2D0[0x5D4 - 0x2D0];
-    f32 unk5D4;
-    char pad5D8[0x790 - 0x5D8];
-    Sub sub790;
-} Obj;
+extern void func_09AC5228(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
+extern void func_09D1A200_em58(UnkObj_A *p, s32 a1);
+extern u8 func_09D1A530_em58(UnkObj_A *p);
+extern void func_09D1B788_em58(UnkObj_A *p);
 
-extern void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
-extern void func_09D1A200_em58(Obj *p, s32 a1);
-extern u8 func_09D1A530_em58(Obj *p);
-extern void func_09D1B788_em58(Obj *p);
-
-void func_09D1C610_em58(Obj *p, s32 a1)
+void func_09D1C610_em58(UnkObj_A *p, s32 a1)
 {
-    Sub *sub = &p->sub790;
+    Sub *sub = (Sub *)p->unk790;
 
-    switch (p->state) {
+    switch (p->unk1D5) {
     case 0:
-        p->state++;
+        p->unk1D5++;
         p->unk280 = 2;
         func_09AC5228(p, 4, 0, 0);
         func_09D1A200_em58(p, 2);
@@ -54,16 +39,16 @@ void func_09D1C610_em58(Obj *p, s32 a1)
         break;
     case 1:
         func_09D1A530_em58(p);
-        if ((s32) ((p->unk0BC & 1) != 0) == 0 || p->unk204 > p->unk5D4) {
-            p->state++;
+        if ((s32) ((p->unkBC & 1) != 0) == 0 || p->unk204 > p->unk5D4) {
+            p->unk1D5++;
             func_09AC5228(p, 0xB, 0, 0);
             func_09D1A200_em58(p, 3);
         }
         break;
     case 2:
         func_09D1A530_em58(p);
-        if ((s32) ((p->unk0BC & 1) != 0) == 0) {
-            p->state++;
+        if ((s32) ((p->unkBC & 1) != 0) == 0) {
+            p->unk1D5++;
             func_09D1B788_em58(p);
         }
         break;

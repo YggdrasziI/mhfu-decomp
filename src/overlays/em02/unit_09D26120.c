@@ -21,7 +21,7 @@ void func_09D26120_em02(UnkObj_A *p) {
         break;
     case 1:
         if (--p->unk414 <= 0) {
-            func_09D1FA78_em02((UnkObj_A *)p);
+            func_09D1FA78_em02(p);
         }
         break;
     }

@@ -27,8 +27,8 @@ void func_09B378D8_game_task(UnkObj_A *o) {
     o->unk613 = 1;
     o->unk2BA = 2;
     o->unk523 = 1;
-    if (func_09B31CC8_game_task((UnkObj_A *)o) == 0) {
-        func_09B31A10_game_task((UnkObj_A *)o, 0, 0);
+    if (func_09B31CC8_game_task(o) == 0) {
+        func_09B31A10_game_task(o, 0, 0);
         return;
     }
     switch (o->unk1D5) {
@@ -36,13 +36,13 @@ void func_09B378D8_game_task(UnkObj_A *o) {
         o->unk1D5 = o->unk1D5 + 1;
         o->unk280 = 0;
         *(u8 *)((char *)o + 0x5F7) = 0;
-        func_09AC5228_game_task((UnkObj_A *)o, 4, 0, 0);
+        func_09AC5228_game_task(o, 4, 0, 0);
         o->unk414 = (o->unk322 & 0xF) + 1;
         break;
     case 1:
         if (--o->unk414 <= 0) {
             o->unk1D5 = o->unk1D5 + 1;
-            func_09B31A40_game_task((UnkObj_A *)o);
+            func_09B31A40_game_task(o);
         }
         break;
     }

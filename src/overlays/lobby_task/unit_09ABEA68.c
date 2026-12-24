@@ -74,11 +74,11 @@ void func_09ABEA68_lobby_task(UnkObj_A *o) {
             break;
         }
     }
-    path = *(Point **)&o->pad4D4[12];
+    path = *(Point **)((char *)o + 0x4E0);
     if (path != 0 && o->unk299 != 0x65 && o->unk299 != 0x64) {
-        pt = &path[*(s16 *)&o->pad4D4[2]];
+        pt = &path[o->unk4D6];
         time = pt->time;
-        if (time != 0 && ++*(s32 *)&o->pad4D4[8] >= time) {
+        if (time != 0 && ++o->unk4DC >= time) {
             func_09ABEBF0_lobby_task(o, 1);
         }
     }

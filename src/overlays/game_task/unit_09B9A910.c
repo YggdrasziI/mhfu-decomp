@@ -1,6 +1,7 @@
 /* unit_09B9A910: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B9A910_game_task.
  */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 typedef unsigned char u8;
 typedef signed char s8;
@@ -32,20 +33,11 @@ typedef struct Ent {
     u8 b5B;
 } Ent;
 
-typedef struct Owner {
-    char pad0[0x1E8];
-    u8 type;            /* 0x1E8 */
-    char pad1E9[0x220 - 0x1E9];
-    f32 f220;
-    f32 f224;
-    f32 f228;
-} Owner;
-
 typedef struct Obj {
     char pad0[0xD];
     u8 kind;            /* 0x0D */
     char padE[0x10 - 0xE];
-    Owner *own;         /* 0x10 */
+    UnkObj_A *own;         /* 0x10 */
     char pad14[0x40 - 0x14];
     Vec v40;
     Vec v50;
@@ -61,7 +53,7 @@ extern u8 D_09C0AAB0_game_task[];
 extern Row3 D_09C0AAC8_game_task[];
 extern Row3 D_09C0AACC_game_task[];
 extern Row3 D_09C0AAD0_game_task[];
-extern Mtx *func_08865F68(Owner *, s32);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -240,7 +232,7 @@ void func_09B9A910_game_task(Obj *o)
     Mtx *m;
     u16 *t = (u16 *)((char *)o + 0xE0);
 
-    m = func_08865F68(o->own, D_09C0AAB0_game_task[o->kind]);
+    m = func_08865F68((UnkObj_A *)o->own, D_09C0AAB0_game_task[o->kind]);
     v.x = D_09C0AAC8_game_task[o->kind].f;
     v.y = D_09C0AACC_game_task[o->kind].f;
     v.z = D_09C0AAD0_game_task[o->kind].f;
@@ -252,7 +244,7 @@ void func_09B9A910_game_task(Obj *o)
     case 0:
         v.x = 0.0f;
         v.y = 0.0f;
-        v.z = 700.0f * o->own->f228;
+        v.z = 700.0f * o->own->unk228;
         vec_rot_y(&v, RAD(o->w94));
         o->v50.x += v.x;
         o->v50.y += v.y;

@@ -26,7 +26,7 @@ void func_09B11CB0_game_task(UnkObj_A *p, u8 kind)
     ((char *)p)[0x7D1] = 0;
     ((char *)p)[0x7D2] = 0;
     ((char *)p)[0x7D3] = kind;
-    s = (Sub790 *)((char *)p + 0x790);
+    s = (Sub790 *)(p->unk790);
     switch (s->b43) {
     case 0:
         s->b41 = 1;

@@ -21,7 +21,7 @@ void func_09D1D780_em33(UnkObj_A *p) {
         break;
     case 1:
         if (--p->unk414 <= 0) {
-            func_0886AD0C(D_08A62C7C, (UnkObj_A *)p);
+            func_0886AD0C(D_08A62C7C, p);
             p->unk1D4 += 1;
             p->unk638 &= ~0x8000;
             p->unk230 = 0;

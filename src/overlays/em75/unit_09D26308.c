@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09D26308_em75.
  * Same code as func_09D1A440_em01 (src/overlays/em01/unit_09D1A440.c) with other symbols.
  */
+#include "unk_objects.h"
+
 /* func_09D26308_em75 (em01.ovl, ULES01213) */
 typedef int s32;
 typedef unsigned short u16;
@@ -11,15 +13,10 @@ typedef struct {
     char pad[0x3E];
 } Entry;
 
-typedef struct {
-    char pad[0xBC];
-    Entry entries[3];
-} Self;
+extern void func_09AC5520(UnkObj_A *self, s32 id, s32 a2, s32 a3, s32 i);
 
-extern void func_09AC5520(Self *self, s32 id, s32 a2, s32 a3, s32 i);
-
-void func_09D26308_em75(Self *self, s32 i) {
-    if ((s32)((self->entries[i].flags & 1) != 0) != 0) {
+void func_09D26308_em75(UnkObj_A *self, s32 i) {
+    if ((s32)((((Entry *)&self->unkBC)[i].flags & 1) != 0) != 0) {
         return;
     }
     switch (i) {

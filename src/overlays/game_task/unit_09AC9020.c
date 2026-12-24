@@ -22,5 +22,5 @@ s32 func_09AC9020_game_task(UnkObj_A *e, s16 i) {
     s16 *p = (s16 *)((char *)D_09BB89B0_game_task + row + 0x100);
     s16 h = p[i];
     char **t = D_09BC7E80_game_task[(&D_09BB89B0_game_task[0].unk14C[3])[row]];
-    return h * *(float *)(t[*(s8 *)(D_08A62C7C + 0x116)] + e->pad4BC[0] * 0x10);
+    return h * *(float *)(t[*(s8 *)(D_08A62C7C + 0x116)] + *(s8 *)((char *)e + 0x4BC) * 0x10);
 }

@@ -179,7 +179,7 @@ u8 func_09A79DF0_lobby_task(char *arg0, char *arg1, UnkObj_A *arg2, char **arg3,
     s32 diff;
     f32 dist;
 
-    *(s32 *)&arg2->pad2F0[4] = 0;
+    *(s32 *)((char *)arg2 + 0x2F4) = 0;
     arg2->unk2FE = 0;
     diff = (u16)(heading((Vec *)((char *)arg2 + 0x200), (Vec *)(arg1 + 0x200)) - *(s32 *)(arg1 + 0x1F4));
     dist = vec_dist((Vec *)(arg1 + 0x200), (Vec *)((char *)arg2 + 0x200));

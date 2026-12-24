@@ -50,19 +50,19 @@ void func_09D21A98_em59(UnkObj_A *p) {
         p->unk280 = 2;
         p->unk410 &= ~2;
         *(s32 *)(s + 0x44) = 0x100;
-        func_09AC5228((UnkObj_A *)p, 0x12, 0, 0);
+        func_09AC5228(p, 0x12, 0, 0);
         *(u8 *)(s + 0x10) = 0;
         break;
     case 1:
-        *(s32 *)(s + 0x34) = func_09AC8AF0((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        *(s32 *)(s + 0x34) = func_09AC8AF0(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
         *(s32 *)(s + 0x38) = 0;
-        func_09ACF980((UnkObj_A *)p, s + 0x30, 0.0f, 0.0f);
-        func_09AC8CF8((UnkObj_A *)p, s + 0x30);
+        func_09ACF980(p, s + 0x30, 0.0f, 0.0f);
+        func_09AC8CF8(p, s + 0x30);
         d = vec_dist((Vec *)&p->unk200, (Vec *)&p->unk5D0);
         if (--p->unk414 <= 0 || d <= 10.0f * p->unk248) {
             p->unk1D5 += 1;
-            func_08865E40((UnkObj_A *)p);
-            func_09D1DFE8_em59((UnkObj_A *)p, 0);
+            func_08865E40(p);
+            func_09D1DFE8_em59(p, 0);
         }
         break;
     }

@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09ABFFF0_lobby_task.
  */
 /* Dispatch on the action byte. */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
@@ -9,16 +11,11 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Npc {
-    char pad0[0x299];
-    u8 action; /* 0x299 */
-} Npc;
+extern void func_09ABEDA0_lobby_task(UnkObj_A *, s32);
+extern void func_09AC0030_lobby_task(UnkObj_A *);
 
-extern void func_09ABEDA0_lobby_task(Npc *, s32);
-extern void func_09AC0030_lobby_task(Npc *);
-
-void func_09ABFFF0_lobby_task(Npc *p) {
-    switch (p->action) {
+void func_09ABFFF0_lobby_task(UnkObj_A *p) {
+    switch (p->unk299) {
     case 0x6A:
     default:
         func_09ABEDA0_lobby_task(p, 1);

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C9F1C8_game_sub.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_09C9F1C8_game_sub (game_sub.ovl, ULES01213)
@@ -69,16 +70,9 @@ typedef struct Ent {
     char e60[0x20];
 } Ent;
 
-typedef struct Owner {
-    char pad0[0x1E8];
-    u8 b1E8;
-    char pad1E9[0x324 - 0x1E9];
-    u16 h324;
-} Owner;
-
 typedef struct Obj {
     char pad0[0xC];
-    Owner *owner;
+    UnkObj_A *owner;
     char pad10[0x10];
     u32 w20;
     u8 kind;
@@ -113,12 +107,12 @@ extern s16 D_09CF5CC8_game_sub[];
 extern char *D_09CF5750_game_sub[];
 extern char *D_09CF5978_game_sub[];
 
-extern Mtx *func_08865F68(Owner *, s32);
-extern void func_08865F24(Owner *, Vec *, s16);
-extern s32 func_08866284(Owner *);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
+extern s32 func_08866284(UnkObj_A *);
 extern void func_08852200(Unk089CC438 *arg0, f32 x, char *k, Vec *out);
 extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, u32 *out);
-extern void func_09ACB3E0(Owner *, s32, s32, s32, s32, Vec *, s32);
+extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 extern s32 func_09CA6828_game_sub(Obj *);
 extern void func_09CA4EC0_game_sub(Obj *, Ent *, Ent *, Mtx *, char *, s32);
 extern void func_09CA52B8_game_sub(Obj *, Ent *);
@@ -134,7 +128,7 @@ void func_09C9F1C8_game_sub(Obj *o) {
     s16 col;
     u8 kind;
     u8 done;
-    Owner *own;
+    UnkObj_A *own;
     s32 id;
     Mtx *m;
 
@@ -151,12 +145,12 @@ void func_09C9F1C8_game_sub(Obj *o) {
         switch (o->b29) {
         case 0:
             if (!((u8)func_09CA6828_game_sub(o) != 0 &&
-                  ((id = o->owner->h324) == 0x417 || id == 0x41A) && o->h38 < 300)) {
+                  ((id = o->owner->unk324) == 0x417 || id == 0x41A) && o->h38 < 300)) {
                 o->h462 = 0;
                 vec_copy(&e->v40, &e->pos);
                 o->b29++;
             } else {
-                m = func_08865F68(o->owner, 0x25);
+                m = func_08865F68((UnkObj_A *)o->owner, 0x25);
             }
             break;
         case 1:
@@ -207,7 +201,7 @@ void func_09C9F1C8_game_sub(Obj *o) {
                 if (++e->timer == 0) {
                     if (o->b2B != 0xFF) {
                         if ((u8)func_09CA6828_game_sub(o) == 1) {
-                            func_08865F24(o->owner, &e->pos, 0x25);
+                            func_08865F24((UnkObj_A *)o->owner, &e->pos, 0x25);
                         } else {
                             o->b2B = 0xFF;
                             e->timer = 30;
@@ -234,7 +228,7 @@ void func_09C9F1C8_game_sub(Obj *o) {
         switch (o->kind) {
         case 0:
             if (o->h38 % 10 == 0) {
-                func_09ACB3E0(own, 0x42, D_089AA1C8[own->b1E8], func_08866284(o->owner),
+                func_09ACB3E0(own, 0x42, D_089AA1C8[own->unk1E8], func_08866284((UnkObj_A *)o->owner),
                               (u8)((o->w20 & 0xFF000000) >> 24), &v, 3);
             }
             break;

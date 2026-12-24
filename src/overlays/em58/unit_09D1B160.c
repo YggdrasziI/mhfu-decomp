@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09D1B160_em58.
  * Same code as func_09D1AF20_em55 (src/overlays/em55/unit_09D1AF20.c) with other symbols and constants.
  */
+#include "unk_objects.h"
+
 /* func_09D1B160_em58: frees the effect slot at +0x7D9 if it is set
  * (not -1) with func_0886CE10 and marks it -1. Offsets are raw. */
 
@@ -12,9 +14,9 @@ extern char *D_08A62C7C;
 
 extern void func_0886CE10(char *, s32);
 
-void func_09D1B160_em58(char *p) {
+void func_09D1B160_em58(UnkObj_A *p) {
     s32 i;
-    char *sub = p + 0x790;
+    char *sub = p->unk790;
 
     for (i = 0; i < 1; i++) {
         s8 *slot = (s8 *)(sub + i + 0x49);

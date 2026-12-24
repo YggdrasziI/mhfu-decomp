@@ -101,13 +101,13 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 extern "C" void func_09D31838_em75(UnkObj_A *p) {
     p->unk4B4 = 5;
     p->unk35E = 5;
-    if (func_09AD7EA8((UnkObj_A *)p) == 1) {
+    if (func_09AD7EA8(p) == 1) {
         p->unk200 = 7499.2f;
         p->unk204 = 0.0f;
         p->unk208 = 7608.1f;
         p->unk1F4 = 0xE39;
         p->unk280 = 0;
-        func_09AC8EE0((UnkObj_A *)p, 0x33, 0, 0);
+        func_09AC8EE0(p, 0x33, 0, 0);
         ((VObj *)p)->vfunc_88(6, 0x99, 4);
         return;
     }
@@ -116,7 +116,7 @@ extern "C" void func_09D31838_em75(UnkObj_A *p) {
         p->unk1D5 += 1;
         p->unk410 &= ~2;
         p->unk280 = 0;
-        func_09AC5228((UnkObj_A *)p, 0x5C, 1, 0);
+        func_09AC5228(p, 0x5C, 1, 0);
         p->unk200 = 3200.0f;
         p->unk204 = 0.0f;
         p->unk208 = 5700.0f;
@@ -133,7 +133,7 @@ extern "C" void func_09D31838_em75(UnkObj_A *p) {
         p->unk276 = 2;
         if (--p->unk414 <= 0) {
             p->unk1D5 += 1;
-            func_09AC5228((UnkObj_A *)p, 0x5D, 1, 0);
+            func_09AC5228(p, 0x5D, 1, 0);
         }
         break;
     case 2:
@@ -141,8 +141,8 @@ extern "C" void func_09D31838_em75(UnkObj_A *p) {
         p->unk276 = 2;
         if (func_08864408(p->unk80, 0, 70.0f)) {
             p->unk1D5 += 1;
-            func_09AC5228((UnkObj_A *)p, 3, 1, 0x18);
-            p->unk1F4 = func_09AC8AF0((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+            func_09AC5228(p, 3, 1, 0x18);
+            p->unk1F4 = func_09AC8AF0(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
             p->unk414 = 300;
             p->unk575 = 0;
             p->unk276 = 0;
@@ -151,7 +151,7 @@ extern "C" void func_09D31838_em75(UnkObj_A *p) {
     case 3:
         if (dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0) <= 100.0f || --p->unk414 <= 0) {
             p->unk1D5 += 1;
-            func_09AC5228((UnkObj_A *)p, 0x36, 1, 0);
+            func_09AC5228(p, 0x36, 1, 0);
             p->unk200 = 7347.0f;
             p->unk204 = 0.0f;
             p->unk208 = 7190.0f;
@@ -161,16 +161,16 @@ extern "C" void func_09D31838_em75(UnkObj_A *p) {
     case 4:
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09AC5228((UnkObj_A *)p, 0x37, 0, 0);
+            func_09AC5228(p, 0x37, 0, 0);
         }
         break;
     case 5:
         if ((u8)func_08864348(p->unk80, 0, 150.0f) == 1) {
-            func_09D1A260_em75((UnkObj_A *)p);
+            func_09D1A260_em75(p);
         }
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09D26158_em75((UnkObj_A *)p, 0, 0);
+            func_09D26158_em75(p, 0, 0);
         }
         break;
     }

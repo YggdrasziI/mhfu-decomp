@@ -62,24 +62,24 @@ void func_09D20960_em02(UnkObj_A *o) {
         o->unk410 &= ~2;
         o->unk280 = 2;
         *(s32 *)(p + 0x54) = 0x100;
-        func_09AC5228((UnkObj_A *)o, 10, 0, 0);
+        func_09AC5228(o, 10, 0, 0);
         *(u8 *)(p + 0x18) = 0;
         *(s32 *)(p + 0x48) = 0;
         break;
     case 1:
-        func_09D1F000_em02((UnkObj_A *)o, 1);
-        func_09AD9B50((UnkObj_A *)o, *(u16 *)(p + 0x54), 1);
+        func_09D1F000_em02(o, 1);
+        func_09AD9B50(o, *(u16 *)(p + 0x54), 1);
         *(s32 *)(p + 0x44) = o->unk1F4;
-        func_09ACF980((UnkObj_A *)o, p + 0x40, 0.0f, 0.0f);
-        func_09AC8CF8((UnkObj_A *)o, p + 0x40);
+        func_09ACF980(o, p + 0x40, 0.0f, 0.0f);
+        func_09AC8CF8(o, p + 0x40);
         d = dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0);
         if (--o->unk414 <= 0 || d <= 100.0f * o->unk248) {
             o->unk1D5 += 1;
-            func_09D1FAA0_em02((UnkObj_A *)o, 0);
+            func_09D1FAA0_em02(o, 0);
         }
         break;
     case 2:
-        func_09D1F000_em02((UnkObj_A *)o, 1);
+        func_09D1F000_em02(o, 1);
         break;
     }
     if (o->unk204 < o->unk2CC) {

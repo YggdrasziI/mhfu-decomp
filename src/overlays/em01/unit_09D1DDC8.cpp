@@ -103,7 +103,7 @@ extern "C" void func_09D1DDC8_em01(UnkObj_A *p) {
             ((Obj *)p)->v88(2, 9, 1);
         } else {
             if (p->unk6DB != 0) {
-                *(u16 *)&p->pad504[0] = p->unk2E0 = p->unk540;
+                p->unk504 = p->unk2E0 = p->unk540;
                 p->unk506 = 3;
                 func_09AB9070(p, (Vec *)&p->unk5D0);
             }

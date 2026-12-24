@@ -1,6 +1,8 @@
 /* unit_09D21A40: module em02 (ULES01213)
  * Bounds (hypothesis): one function, func_09D21A40_em02.
  */
+#include "unk_objects.h"
+
 /* func_09D21A40_em02 (em02.ovl, ULES01213) */
 typedef int s32;
 typedef unsigned char u8;
@@ -13,42 +15,31 @@ typedef struct Ent {
     char pad2[2];
 } Ent;
 
-typedef struct Obj {
-    char pad[0x80];
-    Ent ent[1];
-    char pad2[0x1D5 - 0xC0];
-    u8 state;
-    char pad3[0x280 - 0x1D6];
-    u8 b280;
-    char pad4[0x410 - 0x281];
-    s32 flags410;
-} Obj;
-
-extern void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
+extern void func_09AC5228(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
 extern u8 func_08864348(Ent *e, s32 a1, f32 t);
-extern void func_09D1F928_em02(Obj *p, s32 a1, s32 a2);
-extern void func_09D1F998_em02(Obj *p, s32 a1, s32 a2);
-extern void func_09D1FA78_em02(Obj *p);
+extern void func_09D1F928_em02(UnkObj_A *p, s32 a1, s32 a2);
+extern void func_09D1F998_em02(UnkObj_A *p, s32 a1, s32 a2);
+extern void func_09D1FA78_em02(UnkObj_A *p);
 
-static inline s32 is_set(Obj *p, s32 i) {
-    return (p->ent[i].flags & 1) ? 1 : 0;
+static inline s32 is_set(UnkObj_A *p, s32 i) {
+    return (((Ent *)p->unk80)[i].flags & 1) ? 1 : 0;
 }
 
-void func_09D21A40_em02(Obj *p) {
-    switch (p->state) {
+void func_09D21A40_em02(UnkObj_A *p) {
+    switch (p->unk1D5) {
     case 0:
-        p->state++;
-        p->b280 = 0;
-        p->flags410 &= ~2;
+        p->unk1D5++;
+        p->unk280 = 0;
+        p->unk410 &= ~2;
         func_09AC5228(p, 0xD, 0, 0);
         break;
     case 1:
-        if (func_08864348(p->ent, 0, 102.0f)) {
+        if (func_08864348((Ent *)p->unk80, 0, 102.0f)) {
             func_09D1F928_em02(p, 0, 0);
             func_09D1F998_em02(p, 0, 0);
         }
         if (!is_set(p, 0)) {
-            p->state++;
+            p->unk1D5++;
             func_09D1FA78_em02(p);
         }
         break;

@@ -72,7 +72,7 @@ void func_09B36F10_game_task(UnkObj_A *o, s32 a1) {
     case 0:
         o->unk1D5 = o->unk1D5 + 1;
         o->unk280 = 0;
-        o->pad5F6[1] = 0;
+        *(u8 *)((char *)o + 0x5F7) = 0;
         func_09AC5228_game_task(o, 4, 0, 100);
         func_08865E40(o);
         if (a1 == 0) {

@@ -29,7 +29,7 @@ void func_09D1B7A0_em33(UnkObj_A *p) {
         p->unk280 = 0;
         p->unk410 &= ~2;
         v = func_09AC8AF0(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
-        *(s32 *)&p->pad462[2] = v;
+        p->unk464 = v;
         a = (u16)(v - p->unk1F4);
         if (a <= 0x3000 || a >= 0xD000) {
             func_09AC5228(p, 0x12, 0, 0);
@@ -49,9 +49,9 @@ void func_09D1B7A0_em33(UnkObj_A *p) {
                 d = 0x8000 / (u32)(f * 0.5f);
             }
             cur = p->unk1F4;
-            diff = (u16)(*(s32 *)&p->pad462[2] - (u16)cur);
+            diff = (u16)(p->unk464 - (u16)cur);
             if ((u16)(diff + d) < d * 2) {
-                p->unk1F4 = *(s32 *)&p->pad462[2];
+                p->unk1F4 = p->unk464;
             } else if (diff < 0x8000) {
                 p->unk1F4 = (u16)(cur + d);
             } else {

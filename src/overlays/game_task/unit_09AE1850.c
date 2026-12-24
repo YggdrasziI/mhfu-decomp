@@ -42,16 +42,16 @@ void func_09AE1850_game_task(UnkObj_A *self) {
     case 0:
         self->unk1D5 = st + 1;
         self->unk280 = 0;
-        func_09AC5228_game_task((UnkObj_A *)self, 2, 0, 0);
-        v = func_09AC8AF0_game_task((UnkObj_A *)self, (Vec *)&self->unk200, (Vec *)&self->unk5D0);
+        func_09AC5228_game_task(self, 2, 0, 0);
+        v = func_09AC8AF0_game_task(self, (Vec *)&self->unk200, (Vec *)&self->unk5D0);
         *(s32 *)((char *)self + 0x464) = v;
         self->unk1F4 = v;
         break;
     case 1:
         dist3((Vec *)&self->unk5D0, (Vec *)&self->unk200, &d);
         if (d < 200.0f || --self->unk414 <= 0) {
-            func_09ABAEF0_game_task((UnkObj_A *)self);
-            func_09AE0AD0_game_task((UnkObj_A *)self);
+            func_09ABAEF0_game_task(self);
+            func_09AE0AD0_game_task(self);
         } else {
             v = *(u16 *)((char *)self + 0x464);
             *(s32 *)((char *)self + 0x464) = v;

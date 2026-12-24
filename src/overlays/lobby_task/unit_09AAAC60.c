@@ -24,7 +24,7 @@ void func_09AAAC60_lobby_task(UnkObj_A *p) {
         func_09AAE270_lobby_task(p);
         return;
     }
-    if (p->unk3F4 >= 0xF0 && *(u8 *)&p->pad4D4[12] == 1 && p->unk324 != 0x3F) {
+    if (p->unk3F4 >= 0xF0 && *(u8 *)((char *)p + 0x4E0) == 1 && p->unk324 != 0x3F) {
         func_088D5C74(p, 0x3F, 2, 0);
     } else {
         n = p->unk324;

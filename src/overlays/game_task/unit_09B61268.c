@@ -182,7 +182,7 @@ void func_09B61268_game_task(UnkObj_A *self) {
         v.w = 0.0f;
         vec_normalize(&v);
         *(u16 *)((char *)self + 0x320) = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-v.z, v.x) / 6.2831855f) - 0x4000;
-        func_08883988(D_08A62D8C, *(u8 *)&self->pad5F6[0], 0x1E, D_089AA212, 0, 0, 0, 0, 0);
+        func_08883988(D_08A62D8C, self->unk5F6, 0x1E, D_089AA212, 0, 0, 0, 0, 0);
         switch (*(s32 *)((char *)self + 0x800)) {
         case 0:
             func_09B61A18_game_task(self, 0);

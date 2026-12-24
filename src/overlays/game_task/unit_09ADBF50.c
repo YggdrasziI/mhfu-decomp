@@ -19,7 +19,7 @@ void func_09ADBF50_game_task(UnkObj_A *self, s32 a1, s32 a2, s32 a3) {
     s32 id;
 
     func_09AC5228_game_task(self, a1, a2, a3);
-    if (*(u8 *)&self->pad418[0] != 0) {
+    if (self->unk418 != 0) {
         switch (self->unk324) {
         case 0x3E9: id = 0x4B1; break;
         case 0x3EA: id = 0x4B2; break;

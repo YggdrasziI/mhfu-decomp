@@ -13,7 +13,7 @@ extern void func_09D29128_em54(void *);
 extern void func_09D29410_em54(UnkObj_A *);
 extern void func_09D29508_em54(void *);
 extern void func_09D29870_em54(void *);
-extern void func_09D29E10_em54(void *);
+extern void func_09D29E10_em54(UnkObj_A *);
 
 void func_09D2B238_em54(void *arg0) {
     switch (*(u8 *)((char *)arg0 + 0x299)) {
@@ -39,7 +39,7 @@ void func_09D2B238_em54(void *arg0) {
         func_09D29870_em54(arg0);
         break;
     case 7:
-        func_09D29E10_em54(arg0);
+        func_09D29E10_em54((UnkObj_A *)arg0);
         break;
     }
 }

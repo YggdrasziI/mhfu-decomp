@@ -35,7 +35,7 @@ void func_09AA34B0_game_task(UnkObj_A *p, s32 arg1) {
     }
     if (arg1 != 1) {
         if (p->unk1D6 >= 3 ||
-            (func_08864408(44.0f, p->unk80, 0) != 0 && (*(s32 *)&p->pad483[1] & 0x4000))) {
+            (func_08864408(44.0f, p->unk80, 0) != 0 && (p->unk484 & 0x4000))) {
             func_09A67778_game_task(p, 0, 0x5F, 0);
         } else if (func_08864348(p->unk9C, p->unk80, 0) != 0) {
             (p->unk1D6)++;

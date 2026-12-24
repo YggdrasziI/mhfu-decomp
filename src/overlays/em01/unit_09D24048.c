@@ -21,22 +21,22 @@ void func_09D24048_em01(UnkObj_A *p) {
         p->unk1D5 = s + 1;
         p->unk280 = 0;
         p->unk410 &= ~2;
-        func_09AC5228((UnkObj_A *)p, 0x11, 0, 0);
+        func_09AC5228(p, 0x11, 0, 0);
         break;
     case 1:
-        func_09AD9A10((UnkObj_A *)p, 0x40, 1);
+        func_09AD9A10(p, 0x40, 1);
         if (p->unk76C <= 500.0f) {
             p->unk414 = 1;
         }
         if (--p->unk414 <= 0) {
             p->unk1D5 += 1;
-            func_09AC5228((UnkObj_A *)p, 9, 0, 0);
+            func_09AC5228(p, 9, 0, 0);
         }
         break;
     case 2:
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 = s + 1;
-            func_09D1A350_em01((UnkObj_A *)p, 0, 0);
+            func_09D1A350_em01(p, 0, 0);
         }
         break;
     }

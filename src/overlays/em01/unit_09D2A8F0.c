@@ -39,7 +39,7 @@ extern void func_09C79370(char *, u8, u8, f32);
 extern void func_09D2A6F0_em01(UnkObj_A *p, s32 frame, s32 arg2, s32 arg3);
 extern void func_09D2A858_em01(char *p, s32 frame, s32 id);
 extern void func_09D2A8E8_em01(UnkObj_A *p);
-extern void func_09D2D120_em01(void *arg0);
+extern void func_09D2D120_em01(UnkObj_A *arg0);
 
 static inline u8 frame_scaled(char *p, f32 t) {
     if (*(f32 *)(p + 0x4B0) != 1.0f) {
@@ -218,7 +218,7 @@ void func_09D2A8F0_em01(char *p) {
             func_09B62F08(D_09C18FD0, p, 0xd);
         }
         if (func_08864348(p + 0x80, 0, 16.0f)) {
-            func_09D2D120_em01(p);
+            func_09D2D120_em01((UnkObj_A *)p);
         }
         if (flag20(p) && func_08864408(18.0f, p + 0x80, 0) && !func_08864408(44.0f, p + 0x80, 0) && ((D_089CC438->unk1C & 3) == 0)) {
             func_09C8A430(p, 0x19, (u8)((func_088900C4(D_08A631A0, 1) & 0x1) + 0x2), 1.0f);

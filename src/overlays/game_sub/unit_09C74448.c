@@ -3,6 +3,7 @@
  * switches): node point, node point plus an offset rotated about Y by the
  * owner angle, or a node matrix translation plus a transformed offset;
  * then passes it to func_09C725B8_game_sub. Names are hypotheses. */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -21,26 +22,13 @@ typedef struct Mtx {
     Vec r[4];
 } __attribute__((aligned(16))) Mtx;
 
-typedef struct Obj {
-    char pad0[0x1E8];
-    u8 b1E8;
-    char pad1E9[0x1F4 - 0x1E9];
-    s32 ang;
-    char pad1F8[0x200 - 0x1F8];
-    f32 px;
-    f32 py;
-    f32 pz;
-    char pad20C[0x2CC - 0x20C];
-    f32 ground;
-} Obj;
-
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 
-extern void func_08865F24(Obj *, Vec *, s32);
-extern Mtx *func_08865F68(Obj *, s32);
+extern void func_08865F24(UnkObj_A *, Vec *, s32);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern u16 func_088900C4(char *, s32);
-extern s32 func_09C725B8_game_sub(Obj *, Vec *, s32, s32);
+extern s32 func_09C725B8_game_sub(UnkObj_A *, Vec *, s32, s32);
 
 static inline void rot_yp(Vec *v, f32 a) {
     f32 *pa = &a;
@@ -93,46 +81,46 @@ static inline void vec_scale(Vec *dst, Vec *src, f32 s) {
     }
 }
 
-s16 func_09C74448_game_sub(Vec *out, Obj *o, s32 node, s32 mode) {
+s16 func_09C74448_game_sub(Vec *out, UnkObj_A *o, s32 node, s32 mode) {
     Vec off;
     Mtx *m;
     s32 f;
 
     switch ((u8)mode) {
     case 0:
-        switch (o->b1E8) {
+        switch (o->unk1E8) {
         case 0xC:
         case 0x46:
         case 0x19:
             func_08865F24(o, out, node);
-            out->y = o->ground;
+            out->y = o->unk2CC;
             off.z = -10.0f;
             off.x = 0.0f;
             off.y = 0.0f;
-            rot_yp(&off, 6.2831855f * (360.0f * (f32)o->ang / 65536.0f / 360.0f));
+            rot_yp(&off, 6.2831855f * (360.0f * (f32)o->unk1F4 / 65536.0f / 360.0f));
             out->x += off.x;
             out->y += off.y;
             out->z += off.z;
             break;
         case 0x12:
             func_08865F24(o, out, node);
-            out->y = o->ground;
+            out->y = o->unk2CC;
             off.z = -20.0f;
             off.x = 0.0f;
             off.y = 0.0f;
-            rot_yp(&off, 6.2831855f * (360.0f * (f32)o->ang / 65536.0f / 360.0f));
+            rot_yp(&off, 6.2831855f * (360.0f * (f32)o->unk1F4 / 65536.0f / 360.0f));
             out->x += off.x;
             out->y += off.y;
             out->z += off.z;
             break;
         default:
             func_08865F24(o, out, node);
-            out->y = o->ground;
+            out->y = o->unk2CC;
             break;
         }
         break;
     case 3:
-        switch (o->b1E8) {
+        switch (o->unk1E8) {
         case 4:
         case 5:
         case 0x44:
@@ -145,46 +133,46 @@ s16 func_09C74448_game_sub(Vec *out, Obj *o, s32 node, s32 mode) {
             } else {
                 func_08865F24(o, out, node);
             }
-            out->y = o->ground;
+            out->y = o->unk2CC;
             break;
         case 9:
         case 0x17:
             func_08865F24(o, out, node);
-            out->y = o->ground;
+            out->y = o->unk2CC;
             off.x = 0.02f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200);
             off.y = 0.0f;
             off.z = 0.0f;
-            rot_yp(&off, 6.2831855f * (360.0f * (f32)o->ang / 65536.0f / 360.0f));
+            rot_yp(&off, 6.2831855f * (360.0f * (f32)o->unk1F4 / 65536.0f / 360.0f));
             out->x += off.x;
             out->y += off.y;
             out->z += off.z;
             break;
         default:
             func_08865F24(o, out, node);
-            out->y = o->ground;
+            out->y = o->unk2CC;
             break;
         }
         break;
     case 6:
-        switch (o->b1E8) {
+        switch (o->unk1E8) {
         default:
             func_08865F24(o, out, node);
-            out->y = o->ground;
+            out->y = o->unk2CC;
             break;
         case 0xC:
         case 0x46:
         case 0x19:
-            out->x = o->px;
-            out->y = o->ground;
-            out->z = o->pz;
+            out->x = o->unk200;
+            out->y = o->unk2CC;
+            out->z = o->unk208;
             break;
         }
         break;
     case 7:
-        switch (o->b1E8) {
+        switch (o->unk1E8) {
         default:
             func_08865F24(o, out, node);
-            out->y = o->ground;
+            out->y = o->unk2CC;
             break;
         case 9:
         case 0x17:
@@ -199,7 +187,7 @@ s16 func_09C74448_game_sub(Vec *out, Obj *o, s32 node, s32 mode) {
             off.z = 0.0f;
             vec_xform(&off, m, &off);
             func_08865F24(o, out, node);
-            out->y = o->ground;
+            out->y = o->unk2CC;
             out->x += off.x;
             out->z += off.z;
             break;
@@ -208,23 +196,23 @@ s16 func_09C74448_game_sub(Vec *out, Obj *o, s32 node, s32 mode) {
     case 0x13:
     case 0x28:
         func_08865F24(o, out, node);
-        out->y = o->ground;
+        out->y = o->unk2CC;
         break;
     case 0x14:
-        switch (o->b1E8) {
+        switch (o->unk1E8) {
         default:
             func_08865F24(o, out, node);
-            out->y = o->ground;
+            out->y = o->unk2CC;
             break;
         case 0xC:
         case 0x46:
         case 0x19:
             func_08865F24(o, out, node);
-            out->y = o->ground;
+            out->y = o->unk2CC;
             off.z = -10.0f;
             off.x = 0.0f;
             off.y = 0.0f;
-            rot_yp(&off, 6.2831855f * (360.0f * (f32)o->ang / 65536.0f / 360.0f));
+            rot_yp(&off, 6.2831855f * (360.0f * (f32)o->unk1F4 / 65536.0f / 360.0f));
             out->x += off.x;
             out->y += off.y;
             out->z += off.z;
@@ -233,7 +221,7 @@ s16 func_09C74448_game_sub(Vec *out, Obj *o, s32 node, s32 mode) {
         break;
     case 0x1C:
         f = *(u32 *)(s32)((char *)D_089CC438 + 0x6AF14) & 1;
-        if (((u32)(f != 0) != 0 && o->b1E8 == 1) || ((s32)(f != 0) == 0 && o->b1E8 == 10)) {
+        if (((u32)(f != 0) != 0 && o->unk1E8 == 1) || ((s32)(f != 0) == 0 && o->unk1E8 == 10)) {
             m = func_08865F68(o, node);
             off.z = 15.0f;
             off.x = 0.0f;
@@ -270,7 +258,7 @@ s16 func_09C74448_game_sub(Vec *out, Obj *o, s32 node, s32 mode) {
         out->y = m->r[3].y;
         out->z = m->r[3].z;
         out->x += off.x;
-        out->y = o->ground;
+        out->y = o->unk2CC;
         out->z += off.z;
         break;
     }

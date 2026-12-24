@@ -1,6 +1,7 @@
 /* unit_09C92B98: 0x09C92B98-0x09C930C0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C92B98_game_sub.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_09C92B98_game_sub (game_sub.ovl, ULES01213)
@@ -43,14 +44,9 @@ struct C {
 };
 typedef void (C::*PMF)();
 
-typedef struct Owner {
-    char pad0[0x1F4];
-    s32 w1F4;           /* 0x1F4 */
-} Owner;
-
 typedef struct Obj {
     char pad0[0xC];
-    Owner *owner;       /* 0x0C */
+    UnkObj_A *owner;       /* 0x0C */
     Vec pos;            /* 0x10 */
     char pad20[4];
     u8 kind;            /* 0x24 */
@@ -85,7 +81,7 @@ extern Unk089CC438 *D_089CC438;
 extern char *D_09D19760_game_sub;
 
 extern void func_08862DAC(char *, u16, u8);
-extern void func_08865F24(Owner *, Vec *, s16);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern f32 func_088526F8(Unk089CC438 *);
 extern f32 func_088526B4(Unk089CC438 *);
 extern char *func_09C336F0_game_sub(char *p, u8 count, u8 val, u8 mode);
@@ -146,9 +142,9 @@ void func_09C92B98_game_sub(Obj *o) {
     func_08862DAC(o->model, id, 1);
     o->b29 = 0;
     o->b2A = 0;
-    func_08865F24(o->owner, &o->pos, 0xE);
+    func_08865F24((UnkObj_A *)o->owner, &o->pos, 0xE);
     vec_copy(&o->pos, &o->v80);
-    o->h3A = o->owner->w1F4;
+    o->h3A = o->owner->unk1F4;
     o->h62 = 0;
     o->v70.x = func_088526F8(D_089CC438);
     o->v70.y = 2.0f + 2.0f * func_088526B4(D_089CC438);

@@ -6,6 +6,7 @@
  * own local before indexing (keeps the `addu` operand order). Bit 2 of the
  * entry is extracted as `(u32)(e << 29) >> 31` (sll/srl pair).
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -68,7 +69,7 @@ static inline f32 dist_vfpu(Vec4 *pa, char *pb) {
     return r;
 }
 
-static inline void pick(char *arg0, char *base, Zone *z) {
+static inline void pick(UnkObj_A *arg0, char *base, Zone *z) {
     Vec4 v;
     f32 d;
 
@@ -76,17 +77,17 @@ static inline void pick(char *arg0, char *base, Zone *z) {
     v.y = z->y;
     v.z = z->z;
     v.w = 0;
-    d = dist_vfpu(&v, arg0 + 0x200);
+    d = dist_vfpu(&v, (char *)arg0 + 0x200);
     if (d <= z->far_r) {
         if (d <= z->near_r) {
-            *(char **)(arg0 + 0x1DC) = base + z->near_i * 32;
+            *(char **)&arg0->unk1DC = base + z->near_i * 32;
         } else {
-            *(char **)(arg0 + 0x1DC) = base + z->far_i * 32;
+            *(char **)&arg0->unk1DC = base + z->far_i * 32;
         }
     }
 }
 
-void func_08866050(char *arg0) {
+void func_08866050(UnkObj_A *arg0) {
     u8 a;
     char *base;
     Obj *o;
@@ -96,7 +97,7 @@ void func_08866050(char *arg0) {
     u8 e;
     u8 *p;
 
-    *(char **)(arg0 + 0x1DC) = 0;
+    *(char **)&arg0->unk1DC = 0;
     o = *D_09A4F060;
     if (o == 0) {
         return;
@@ -110,7 +111,7 @@ void func_08866050(char *arg0) {
         return;
     }
     p = t->ent;
-    e = p[*(u8 *)(arg0 + 0x290) * 4];
+    e = p[arg0->unk290 * 4];
     a = e & 3;
     b = (u32)(e << 29) >> 31;
     if (a != 0) {

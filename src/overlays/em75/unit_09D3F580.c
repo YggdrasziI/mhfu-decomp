@@ -100,7 +100,7 @@ void func_09D3F580_em75(UnkObj_A *self) {
                 *(f32 *)((char *)self + 0x658 + i * 4) = vec_dist((Vec *)&self->unk200, &t);
             }
             d = (f32 *)((char *)self + 0x658 + i * 4);
-            if (*d <= *(f32 *)(*(char **)&self->pad63C[8] + 0x1C)) {
+            if (*d <= *(f32 *)(*(char **)((char *)self + 0x644) + 0x1C)) {
                 bit = 1 << i;
                 self->unk6D8 |= (u8)bit;
                 k = func_09ACCFA0(self, i);

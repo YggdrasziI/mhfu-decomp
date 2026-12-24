@@ -41,7 +41,7 @@ void func_09AA3D00_game_task(UnkObj_A *p) {
         break;
     }
     if ((s32)(p->unk1E6 == D_089CC438->unk28) == 1) {
-        if ((*(u32 *)&p->pad483[1] & 0x2000) || p->unk5C8) {
+        if ((p->unk484 & 0x2000) || p->unk5C8) {
             func_09A67778_game_task(p, 0, 0x69, 0);
         }
     }

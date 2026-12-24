@@ -17,13 +17,13 @@ void func_09D26398_em75(UnkObj_A *self) {
         (self->unk1D5)++;
         self->unk410 &= ~2;
         if (self->unk324 != 0x3E9) {
-            func_09AC5520((UnkObj_A *)self, 0x3E9, 10, 0, 0);
+            func_09AC5520(self, 0x3E9, 10, 0, 0);
         }
         if (self->unk326 != 0x4B1) {
-            func_09AC5520((UnkObj_A *)self, 0x4B1, 10, 0, 1);
+            func_09AC5520(self, 0x4B1, 10, 0, 1);
         }
         if (self->unk328 != 0x579) {
-            func_09AC5520((UnkObj_A *)self, 0x579, 10, 0, 2);
+            func_09AC5520(self, 0x579, 10, 0, 2);
         }
         break;
     case 1:

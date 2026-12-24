@@ -1,6 +1,7 @@
 /* unit_09BA6990: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BA6990_game_task.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -10,22 +11,17 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
 
-typedef struct Obj {
-    char pad0[0x299];
-    u8 b299;                /* 0x299 */
-} Obj;
+extern void func_09BA6AD8_game_task(UnkObj_A *, s32);
+extern void func_09BA6E58_game_task(UnkObj_A *, s32);
+extern void func_09BA70D0_game_task(UnkObj_A *);
+extern void func_09BA71F8_game_task(UnkObj_A *, s32);
+extern void func_09BA7710_game_task(UnkObj_A *, s32);
+extern void func_09BA77D8_game_task(UnkObj_A *, s32);
+extern void func_09BA78D8_game_task(UnkObj_A *);
+extern void func_09BA79F0_game_task(UnkObj_A *);
 
-extern void func_09BA6AD8_game_task(Obj *, s32);
-extern void func_09BA6E58_game_task(Obj *, s32);
-extern void func_09BA70D0_game_task(Obj *);
-extern void func_09BA71F8_game_task(Obj *, s32);
-extern void func_09BA7710_game_task(Obj *, s32);
-extern void func_09BA77D8_game_task(Obj *, s32);
-extern void func_09BA78D8_game_task(Obj *);
-extern void func_09BA79F0_game_task(Obj *);
-
-void func_09BA6990_game_task(Obj *o) {
-    switch (o->b299) {
+void func_09BA6990_game_task(UnkObj_A *o) {
+    switch (o->unk299) {
     case 0:
         func_09BA6AD8_game_task(o, 0);
         break;

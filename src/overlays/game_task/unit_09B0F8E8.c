@@ -142,7 +142,7 @@ void func_09B0F8E8_game_task(UnkObj_A *a0, s32 a1, s32 a2, u8 a3) {
             } else {
                 a0->unk637 = 1;
                 a0->unk76C = 600.0f + dist_xz((Vec *)&a0->unk200, (Vec *)&a0->unk5D0);
-                if (a0->unk50A == 1 && *(u16 *)&a0->pad50C[0] == 0) {
+                if (a0->unk50A == 1 && a0->unk50C == 0) {
                     if ((a0->unk76C -= 50.0f) <= 0.0f) {
                         a0->unk4B5 = 1;
                         return;
@@ -185,7 +185,7 @@ void func_09B0F8E8_game_task(UnkObj_A *a0, s32 a1, s32 a2, u8 a3) {
                 func_09AD9860_game_task(a0, a0->unk76C, 100.0f, 10);
             } else {
                 func_09AD9860_game_task(a0, a0->unk76C, 5.0f, 10);
-                if (a0->unk50A == 1 && *(u16 *)&a0->pad50C[0] == 0
+                if (a0->unk50A == 1 && a0->unk50C == 0
                     && a0->unk76C <= 0.0f) {
                     a0->unk4B5 = 1;
                     return;

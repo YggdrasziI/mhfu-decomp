@@ -15,7 +15,7 @@ void func_09D1E560_em55(UnkObj_A *p)
     s32 i;
     f32 *t;
 
-    v = (f32 *)((char *)p + 0x790);
+    v = (f32 *)(p->unk790);
     i = 0;
     switch (*(s16 *)&p->unk790[8]) {
     case 0x3FE:

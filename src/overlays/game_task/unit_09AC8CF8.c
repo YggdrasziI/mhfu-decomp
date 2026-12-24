@@ -15,6 +15,8 @@
  * Names and structures are hypotheses read from the code.
  */
 
+#include "unk_objects.h"
+
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -36,15 +38,6 @@ typedef struct IVec {
     s32 x, y, z;
 } __attribute__((aligned(16))) IVec;
 
-typedef struct Obj {
-    char pad0[0x200];
-    Vec3 pos;               /* 0x200 */
-    char pad20C[0x240 - 0x20C];
-    Vec3 vel;               /* 0x240 */
-    char pad24C[0x250 - 0x24C];
-    Vec3 acc;               /* 0x250 */
-} Obj;
-
 extern void func_09AB9F78_game_task(Vec *, IVec *);
 static void func_09AC8DC8_game_task(float *dst);
 extern void func_09AB9EB0_game_task(Mtx *, Mtx *, f32);
@@ -63,24 +56,24 @@ static inline void vec_xform(Mtx *m, Vec *src, Vec *dst) {
     }
 }
 
-void func_09AC8CF8_game_task(Obj *o, IVec *ang) {
+void func_09AC8CF8_game_task(UnkObj_A *o, IVec *ang) {
     Vec in;
     Vec out;
     Mtx m;
     Vec fa;
 
-    in.x = o->vel.x;
-    in.y = o->vel.y;
-    in.z = o->vel.z;
+    in.x = o->unk240;
+    in.y = o->unk244;
+    in.z = o->unk248;
     func_09AB9F78_game_task(&fa, ang);
     func_09AC8DC8_game_task((float *)&m);
     func_09AB9EB0_game_task(&m, &m, fa.y);
     func_09AB9E00_game_task(&m, &m, fa.x);
     func_09AB9D50_game_task(&m, &m, fa.z);
     vec_xform(&m, &in, &out);
-    o->pos.x += out.x;
-    o->pos.y += out.y;
-    o->pos.z += out.z;
+    o->unk200 += out.x;
+    o->unk204 += out.y;
+    o->unk208 += out.z;
 }
 
 static void func_09AC8DC8_game_task(float *dst) {
@@ -101,7 +94,7 @@ static void func_09AC8DC8_game_task(float *dst) {
  * Names and structures are hypotheses read from the code.
  */
 
-void func_09AC8DE0_game_task(Obj *o, IVec *ang) {
+void func_09AC8DE0_game_task(UnkObj_A *o, IVec *ang) {
     Vec in;
     Vec out;
     Mtx m;
@@ -112,14 +105,14 @@ void func_09AC8DE0_game_task(Obj *o, IVec *ang) {
     func_09AB9EB0_game_task(&m, &m, fa.y);
     func_09AB9E00_game_task(&m, &m, fa.x);
     func_09AB9D50_game_task(&m, &m, fa.z);
-    in.x = o->vel.x;
-    in.y = o->vel.y;
-    in.z = o->vel.z;
+    in.x = o->unk240;
+    in.y = o->unk244;
+    in.z = o->unk248;
     vec_xform(&m, &in, &out);
-    o->pos.x += out.x;
-    o->pos.y += out.y;
-    o->pos.z += out.z;
-    o->vel.x += o->acc.x;
-    o->vel.y += o->acc.y;
-    o->vel.z += o->acc.z;
+    o->unk200 += out.x;
+    o->unk204 += out.y;
+    o->unk208 += out.z;
+    o->unk240 += o->unk250;
+    o->unk244 += o->unk254;
+    o->unk248 += o->unk258;
 }

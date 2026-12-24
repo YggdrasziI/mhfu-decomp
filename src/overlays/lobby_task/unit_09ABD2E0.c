@@ -13,9 +13,9 @@ typedef float f32;
 
 void func_09ABD2E0_lobby_task(UnkObj_A *self) {
     if (self->unk396 != 0) {
-        *(u8 *)&self->pad336[6] += self->unk396;
+        self->unk33C += self->unk396;
         self->unk396 = 0;
-    } else if (*(u8 *)&self->pad336[6] != 0) {
-        (*(u8 *)&self->pad336[6])--;
+    } else if (self->unk33C != 0) {
+        (self->unk33C)--;
     }
 }

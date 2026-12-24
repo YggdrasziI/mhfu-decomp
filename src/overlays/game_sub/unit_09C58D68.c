@@ -50,23 +50,23 @@ static inline void vec_copy(Vec *dst, Vec *src) {
     }
 }
 
-void func_09C58D68_game_sub(char *owner, s16 a1, u8 kind, u8 b, Vec *vec, f32 scale) {
+void func_09C58D68_game_sub(UnkObj_A *owner, s16 a1, u8 kind, u8 b, Vec *vec, f32 scale) {
     Obj *o;
     char *w;
 
-    if (owner != 0 && (func_08865BAC((UnkObj_A *)owner) & 0xFF)) {
+    if (owner != 0 && (func_08865BAC(owner) & 0xFF)) {
         o = func_09C2D7B0_game_sub(D_09D19760_game_sub);
         if (o != 0) {
             func_09C56ED8_game_sub((char *)o);
             o->kind = kind;
-            o->owner = owner;
+            o->owner = (char *)owner;
             o->scale = scale;
             vec_copy(&o->pos, vec);
             o->unk29 = b;
             o->unk2B = 0;
             o->unk3A = a1;
-            if (*(u8 *)(owner + 0x1E9) == 1) {
-                o->unk40 = *(u8 *)(owner + 0x1E8);
+            if (owner->unk1E9 == 1) {
+                o->unk40 = owner->unk1E8;
             } else {
                 o->unk40 = 0;
             }

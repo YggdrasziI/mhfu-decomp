@@ -21,20 +21,20 @@ extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 #define UH(o, k) (*(u16 *)((o) + (k)))
 #define B(o, k) (*(u8 *)((o) + (k)))
 
-void func_09AB4868_lobby_task(char *p) {
+void func_09AB4868_lobby_task(UnkObj_A *p) {
     if (W(D_09CFBBF0, 8) == 4) {
-        func_088D5C74((UnkObj_A *)p, 0x72C, 0, 0x1E);
-        B(p, 0x1D5) = 2;
+        func_088D5C74(p, 0x72C, 0, 0x1E);
+        p->unk1D5 = 2;
     }
-    switch (B(p, 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
-        func_088D5C74((UnkObj_A *)p, 0x72C, 4, 0);
-        B(p, 0x1D5)++;
+        func_088D5C74(p, 0x72C, 4, 0);
+        p->unk1D5++;
         break;
     case 1:
-        if (!(UH(p, 0xBC) & 1)) {
+        if (!(p->unkBC & 1)) {
             W(D_09CFBBF0, 8) = 5;
-            B(p, 0x1D5)++;
+            p->unk1D5++;
         }
         break;
     case 2:

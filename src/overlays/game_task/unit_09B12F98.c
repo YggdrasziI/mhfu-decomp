@@ -8,9 +8,9 @@ typedef unsigned char u8;
 
 void func_09B13060_game_task(UnkObj_A *obj, int flag);
 void func_09B130E8_game_task(UnkObj_A *obj);
-void func_09B13210_game_task(void *obj);
+void func_09B13210_game_task(UnkObj_A *obj);
 void func_09B13390_game_task(void *obj);
-void func_09B13418_game_task(void *obj);
+void func_09B13418_game_task(UnkObj_A *obj);
 void func_09B135D0_game_task(void *obj);
 void func_09B136E8_game_task(void *obj);
 void func_09B13860_game_task(void *obj);
@@ -24,13 +24,13 @@ void func_09B12F98_game_task(void *obj) {
         func_09B130E8_game_task((UnkObj_A *)obj);
         break;
     case 2:
-        func_09B13210_game_task(obj);
+        func_09B13210_game_task((UnkObj_A *)obj);
         break;
     case 3:
         func_09B13390_game_task(obj);
         break;
     case 4:
-        func_09B13418_game_task(obj);
+        func_09B13418_game_task((UnkObj_A *)obj);
         break;
     case 5:
         func_09B135D0_game_task(obj);

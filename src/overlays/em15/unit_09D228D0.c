@@ -30,7 +30,7 @@ void func_09D228D0_em15(UnkObj_A *p) {
         func_09AC5228(p, 0x12, 0xA, 0x1E);
         func_09D1E608_em15(p, 2);
         p->unk280 = 2;
-        p->pad5F0[0] = 0;
+        *(u8 *)((char *)p + 0x5F0) = 0;
         p->unk523 = 1;
         break;
     case 1:

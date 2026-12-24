@@ -1,6 +1,8 @@
 /* unit_09C85D80: 0x09C85D80-0x09C867C0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C85D80_game_sub.
  */
+#include "unk_objects.h"
+
 /* func_09C85D80_game_sub (game_sub.ovl, ULES01213)
  *
  * Set-up of an effect object with n = D_09CEEE10_game_sub[kind] particles
@@ -45,10 +47,6 @@ struct C {
 };
 typedef void (C::*PMF)();
 
-typedef struct Owner {
-    char pad0[4];
-} Owner;
-
 typedef struct Ent {
     f32 f0;             /* 0x00 */
     f32 f4;             /* 0x04 */
@@ -68,7 +66,7 @@ typedef struct Ent {
 
 typedef struct Obj {
     char pad0[0xC];
-    Owner *owner;       /* 0x0C */
+    UnkObj_A *owner;       /* 0x0C */
     Vec pos;            /* 0x10 */
     char pad20[4];
     u8 kind;            /* 0x24 */
@@ -98,7 +96,7 @@ extern s16 D_09CEE0F0_game_sub[];
 extern f32 D_09CEE1B0_game_sub[];
 
 extern u16 func_088900C4(char *, s32);
-extern Mtx *func_08865F68(Owner *, s32);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern char *func_09C336F0_game_sub(char *p, u8 count, u8 val, u8 mode);
 extern void func_09C56DF8_game_sub(char *p, Obj *v);
 extern void func_09C867C0_game_sub(Obj *);
@@ -284,7 +282,7 @@ void func_09C85D80_game_sub(Obj *o) {
         tmp.x = -10.0f;
         tmp.y = -15.0f;
         tmp.z = 87.0f;
-        { Owner *ow = o->owner; mp = func_08865F68(ow, o->h3A); }
+        { UnkObj_A *ow = o->owner; mp = func_08865F68(ow, o->h3A); }
         o->pos.x = mp->r[3].x;
         o->pos.y = mp->r[3].y;
         o->pos.z = mp->r[3].z;

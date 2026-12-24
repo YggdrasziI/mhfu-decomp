@@ -9,7 +9,7 @@ typedef int s32;
 typedef short s16;
 
 void func_09ACF688_game_task(UnkObj_A *p) {
-    *(s32 *)&p->pad49C[0] = *(s32 *)&p->pad4A8[0];
+    *(s32 *)((char *)p + 0x49C) = p->unk4A8;
     p->unk54A = 0;
     p->unk446 = 0;
     p->unk448 = 0;

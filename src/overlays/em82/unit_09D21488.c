@@ -69,15 +69,15 @@ void func_09D21488_em82(UnkObj_A *p) {
         p->unk280 = 2;
         *(s32 *)((char *)p + 0x240) = 0;
         *(s32 *)((char *)p + 0x244) = 0;
-        func_08865E64((UnkObj_A *)p);
+        func_08865E64(p);
         if (p->unk248 < 50.0f) {
             p->unk1D7 = 0;
             p->unk248 = 50.0f;
-            func_09AC5228((UnkObj_A *)p, 0xC, 0, 0);
+            func_09AC5228(p, 0xC, 0, 0);
         } else {
             p->unk1D7 = 1;
             if (p->unk324 != 0x3F4 && p->unk324 != 0x3F6) {
-                func_09AC5228((UnkObj_A *)p, 0xC, 0, 0);
+                func_09AC5228(p, 0xC, 0, 0);
             }
         }
         *(u8 *)(s + 0x48) = 1;
@@ -85,24 +85,24 @@ void func_09D21488_em82(UnkObj_A *p) {
     case 1:
         if (p->unk1D7 == 0 && (s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D7 += 1;
-            func_09AC5228((UnkObj_A *)p, 0xE, 0, 0);
+            func_09AC5228(p, 0xE, 0, 0);
         }
         if (dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0) <= 1000.0f ||
             --p->unk414 <= 0) {
             p->unk50E += 1;
             p->unk50E &= 3;
-            func_09AD10A0((UnkObj_A *)p, (char *)&p->unk5D0);
+            func_09AD10A0(p, (char *)&p->unk5D0);
             p->unk414 = (s32)(1.5f * dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0) / 50.0f) + 150;
             p->unk1D5 += 1;
-            func_09AC8630((UnkObj_A *)p, 2, 0x11);
+            func_09AC8630(p, 2, 0x11);
         }
-        p->unk76A = func_09AC8AF0((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        p->unk76A = func_09AC8AF0(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
         p->unk76A = p->unk76A - p->unk1F4;
-        func_09AD8880((UnkObj_A *)p, 0x321, D_09D32A18_em82);
+        func_09AD8880(p, 0x321, D_09D32A18_em82);
         *(s32 *)(s + 0x10) = p->unk1F0;
         *(s32 *)(s + 0x14) = p->unk1F4;
         *(s32 *)(s + 0x18) = 0;
-        func_09AC8CF8((UnkObj_A *)p, s + 0x10);
+        func_09AC8CF8(p, s + 0x10);
         break;
     }
     if (p->unk204 < p->unk2CC) {

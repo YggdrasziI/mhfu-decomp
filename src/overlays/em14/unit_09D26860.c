@@ -2,27 +2,24 @@
  * Bounds (hypothesis): one function, func_09D26860_em14.
  * Sparse switch on obj->b299 dispatching to per-state functions.
  */
+#include "unk_objects.h"
+
 typedef unsigned char u8;
 
-typedef struct Obj {
-    char pad0[0x299];
-    u8 b299; /* 0x299 */
-} Obj;
+void func_09D23008_em14(UnkObj_A *obj);
+void func_09D230B8_em14(UnkObj_A *obj);
+void func_09D23148_em14(UnkObj_A *obj);
+void func_09D23240_em14(UnkObj_A *obj);
+void func_09D233A0_em14(UnkObj_A *obj);
+void func_09D234E0_em14(UnkObj_A *obj);
+void func_09D23620_em14(UnkObj_A *obj);
+void func_09D236D0_em14(UnkObj_A *obj);
+void func_09D23750_em14(UnkObj_A *obj);
+void func_09D23800_em14(UnkObj_A *obj);
+void func_09D23880_em14(UnkObj_A *obj);
 
-void func_09D23008_em14(Obj *obj);
-void func_09D230B8_em14(Obj *obj);
-void func_09D23148_em14(Obj *obj);
-void func_09D23240_em14(Obj *obj);
-void func_09D233A0_em14(Obj *obj);
-void func_09D234E0_em14(Obj *obj);
-void func_09D23620_em14(Obj *obj);
-void func_09D236D0_em14(Obj *obj);
-void func_09D23750_em14(Obj *obj);
-void func_09D23800_em14(Obj *obj);
-void func_09D23880_em14(Obj *obj);
-
-void func_09D26860_em14(Obj *obj) {
-    switch (obj->b299) {
+void func_09D26860_em14(UnkObj_A *obj) {
+    switch (obj->unk299) {
     case 0:
         func_09D23008_em14(obj);
         break;

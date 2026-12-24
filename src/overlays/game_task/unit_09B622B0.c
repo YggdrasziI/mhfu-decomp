@@ -22,7 +22,7 @@ void func_09B622B0_game_task(UnkObj_A *p, s32 a1, s32 a2) {
         f *= s;
     }
     if (func_08864348(f, p->unk80, 0)) {
-        func_08885494(D_08A62D8C, *(unsigned char *)&p->pad5F6[0], func_08866284(p), 0x20, 0);
+        func_08885494(D_08A62D8C, p->unk5F6, func_08866284(p), 0x20, 0);
         func_09ACB3E0_game_task(p, a2, D_089AA1C8[p->unk1E8], func_08866284(p), 0x20, (char *)&p->unk200, 6);
     }
 }

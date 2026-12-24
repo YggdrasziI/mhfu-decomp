@@ -2,42 +2,39 @@
  * Bounds (hypothesis): one function, func_09D1F430_em82, dispatching on the
  * byte at 0x299 through jtbl_09D37F58_em82 (27 cases).
  */
+#include "unk_objects.h"
+
 typedef unsigned char u8;
 
-typedef struct Obj {
-    char pad0[0x299];
-    u8 b299; /* 0x299 */
-} Obj;
+void func_09D1F618_em82(UnkObj_A *obj);
+void func_09D1F710_em82(UnkObj_A *obj);
+void func_09D1FA08_em82(UnkObj_A *obj);
+void func_09D1FB40_em82(UnkObj_A *obj);
+void func_09D1FDE8_em82(UnkObj_A *obj);
+void func_09D1FF68_em82(UnkObj_A *obj);
+void func_09D200E8_em82(UnkObj_A *obj);
+void func_09D20390_em82(UnkObj_A *obj);
+void func_09D20510_em82(UnkObj_A *obj);
+void func_09D20810_em82(UnkObj_A *obj);
+void func_09D20A08_em82(UnkObj_A *obj);
+void func_09D20A10_em82(UnkObj_A *obj);
+void func_09D20CB0_em82(UnkObj_A *obj);
+void func_09D20E18_em82(UnkObj_A *obj);
+void func_09D211D0_em82(UnkObj_A *obj);
+void func_09D212A0_em82(UnkObj_A *obj);
+void func_09D21370_em82(UnkObj_A *obj);
+void func_09D21488_em82(UnkObj_A *obj);
+void func_09D21750_em82(UnkObj_A *obj);
+void func_09D21930_em82(UnkObj_A *obj);
+void func_09D21B60_em82(UnkObj_A *obj);
+void func_09D21B68_em82(UnkObj_A *obj);
+void func_09D21CC0_em82(UnkObj_A *obj);
+void func_09D21E10_em82(UnkObj_A *obj);
+void func_09D22058_em82(UnkObj_A *obj);
+void func_09D22180_em82(UnkObj_A *obj);
 
-void func_09D1F618_em82(Obj *obj);
-void func_09D1F710_em82(Obj *obj);
-void func_09D1FA08_em82(Obj *obj);
-void func_09D1FB40_em82(Obj *obj);
-void func_09D1FDE8_em82(Obj *obj);
-void func_09D1FF68_em82(Obj *obj);
-void func_09D200E8_em82(Obj *obj);
-void func_09D20390_em82(Obj *obj);
-void func_09D20510_em82(Obj *obj);
-void func_09D20810_em82(Obj *obj);
-void func_09D20A08_em82(Obj *obj);
-void func_09D20A10_em82(Obj *obj);
-void func_09D20CB0_em82(Obj *obj);
-void func_09D20E18_em82(Obj *obj);
-void func_09D211D0_em82(Obj *obj);
-void func_09D212A0_em82(Obj *obj);
-void func_09D21370_em82(Obj *obj);
-void func_09D21488_em82(Obj *obj);
-void func_09D21750_em82(Obj *obj);
-void func_09D21930_em82(Obj *obj);
-void func_09D21B60_em82(Obj *obj);
-void func_09D21B68_em82(Obj *obj);
-void func_09D21CC0_em82(Obj *obj);
-void func_09D21E10_em82(Obj *obj);
-void func_09D22058_em82(Obj *obj);
-void func_09D22180_em82(Obj *obj);
-
-void func_09D1F430_em82(Obj *obj) {
-    switch (obj->b299) {
+void func_09D1F430_em82(UnkObj_A *obj) {
+    switch (obj->unk299) {
     case 0:
         func_09D1F618_em82(obj);
         break;

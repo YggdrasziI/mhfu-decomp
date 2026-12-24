@@ -27,17 +27,17 @@ void func_09AD9508_game_task(UnkObj_A *self) {
 
     self->unk768 = 0;
     if (self->unk542 == 0xFF) {
-        *(s32 *)&self->pad462[2] = self->unk322;
+        self->unk464 = self->unk322;
         return;
     }
     p = func_088DCEBC(D_09A4F0C4, self->unk542);
     if (p == 0) {
         self->unk542 = 0xFF;
-        *(s32 *)&self->pad462[2] = self->unk322;
+        self->unk464 = self->unk322;
         return;
     }
-    *(char **)&self->pad2F0[4] = p;
+    *(char **)((char *)self + 0x2F4) = p;
     func_09AB9FC8_game_task(self, self->unk542, &b, 0);
     func_08865C2C(self, &a, *(u16 *)(p + 0x29A), &b);
-    *(s32 *)&self->pad462[2] = func_09AC8AF0_game_task(self, (Vec *)((char *)self + 0x260), &a);
+    self->unk464 = func_09AC8AF0_game_task(self, (Vec *)((char *)self + 0x260), &a);
 }

@@ -12,5 +12,5 @@ typedef unsigned short u16;
 extern s8 D_09BCF148_game_task[];
 
 void func_09AD0B48_game_task(UnkObj_A *p) {
-    *(s16 *)&p->pad54B[5] += (s16)(D_09BCF148_game_task[p->unk322 & 0x1F] * 1800);
+    p->unk550 += (s16)(D_09BCF148_game_task[p->unk322 & 0x1F] * 1800);
 }

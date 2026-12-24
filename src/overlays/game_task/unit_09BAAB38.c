@@ -25,7 +25,7 @@ static inline s32 flag10(UnkObj_A *p) {
 }
 
 static inline u8 flag_ready(UnkObj_A *p) {
-    u32 f = *(u32 *)&p->pad483[1];
+    u32 f = p->unk484;
     u8 r;
     if ((s32)flag8(p) == 1 && (f & 0x200)) {
         r = 1;

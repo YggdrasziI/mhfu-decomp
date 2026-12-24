@@ -18,7 +18,7 @@ void func_088D5C34(UnkObj_A *arg0, s32 arg1, s32 arg2, s16 arg3) {
     arg0->unk334 = (s16) var_t0;
     arg0->unk32C = arg3;
     arg0->unk326 = (s16) (arg1 + 0x64);
-    *(s16 *)&arg0->pad336[0] = (s16) var_t0;
-    *(s16 *)&arg0->pad32E[0] = arg3;
+    *(s16 *)((char *)arg0 + 0x336) = (s16) var_t0;
+    *(s16 *)((char *)arg0 + 0x32E) = arg3;
     arg0->unk614 = (s32) (arg0->unk614 & ~0x180);
 }

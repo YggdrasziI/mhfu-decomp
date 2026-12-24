@@ -62,16 +62,16 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-void func_09C60CA0_game_sub(char *owner, s32 kind, s32 a2, s32 a3, f32 scale, Vec *col) {
+void func_09C60CA0_game_sub(UnkObj_A *owner, s32 kind, s32 a2, s32 a3, f32 scale, Vec *col) {
     Obj *o;
     char *w;
 
-    if (owner != 0 && (func_08865BAC((UnkObj_A *)owner) & 0xFF)) {
-        o = func_09C647B8_game_sub(owner, kind, a2);
+    if (owner != 0 && (func_08865BAC(owner) & 0xFF)) {
+        o = func_09C647B8_game_sub((char *)owner, kind, a2);
         if (o != 0) {
             func_09C56ED8_game_sub((char *)o);
             o->scale = scale;
-            func_08865F24((UnkObj_A *)owner, &o->pos, a3);
+            func_08865F24(owner, &o->pos, a3);
             if (col != 0) {
                 vec_copy(&o->col, col);
             } else {

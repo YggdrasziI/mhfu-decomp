@@ -16,7 +16,7 @@ extern char *func_088DCEBC(s32, s32);
 void func_09AD0FA8_game_task(UnkObj_A *arg0) {
     s32 i;
     s32 n;
-    u8 st = *(u8 *)&arg0->pad4B8[0];
+    u8 st = *(u8 *)((char *)arg0 + 0x4B8);
     switch (st) {
     case 0:
         return;
@@ -29,7 +29,7 @@ void func_09AD0FA8_game_task(UnkObj_A *arg0) {
         }
         if (n != 0) {
             arg0->unk50A = 1;
-            *(s16 *)&arg0->pad50C[0] = 0;
+            arg0->unk50C = 0;
             for (n = 0; n < 4; n++) {
                 if (func_088DCEBC(D_09A4F0C4, n) != 0 && (arg0->unk6D8 & (1 << n))) {
                     break;

@@ -16,18 +16,18 @@ extern void func_09D1E330_em33(UnkObj_A *);
  * wait on the flag at 0xBC before clearing the byte at 0x523 and calling
  * func_09D1E330_em33.
  */
-void func_09D1AC30_em33(char *o)
+void func_09D1AC30_em33(UnkObj_A *o)
 {
-    switch (*(u8 *)(o + 0x1D5)) {
+    switch (o->unk1D5) {
     case 0:
-        *(u8 *)(o + 0x1D5) += 1;
-        func_09AC5228((UnkObj_A *)o, 0x45, 0, 0);
+        o->unk1D5 += 1;
+        func_09AC5228(o, 0x45, 0, 0);
         break;
     case 1:
-        if ((s32)((*(u16 *)(o + 0xBC) & 1) != 0) == 0) {
-            *(u8 *)(o + 0x523) = 0;
-            *(u8 *)(o + 0x1D5) += 1;
-            func_09D1E330_em33((UnkObj_A *)o);
+        if ((s32)((o->unkBC & 1) != 0) == 0) {
+            o->unk523 = 0;
+            o->unk1D5 += 1;
+            func_09D1E330_em33(o);
         }
         break;
     }

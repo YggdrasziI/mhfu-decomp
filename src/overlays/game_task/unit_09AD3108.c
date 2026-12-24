@@ -9,5 +9,5 @@ typedef int s32;
 typedef unsigned short u16;
 
 void func_09AD3108_game_task(UnkObj_A *p, s32 bit) {
-    *(u16 *)&p->pad572[0] |= (u16)(1 << bit);
+    p->unk572 |= (u16)(1 << bit);
 }

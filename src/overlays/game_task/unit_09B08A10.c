@@ -7,6 +7,6 @@
 extern void func_09B0DDC8_game_task(UnkObj_A *a0);
 
 /* func_09B08A10_game_task (game_task.ovl, ULES01213): tail call. */
-void func_09B08A10_game_task(void *a0, int arg1) {
-    func_09B0DDC8_game_task((UnkObj_A *)a0);
+void func_09B08A10_game_task(UnkObj_A *a0, int arg1) {
+    func_09B0DDC8_game_task((UnkObj_A *)(void *)a0);
 }

@@ -6,6 +6,6 @@
 
 extern void func_09D1E7B8_em17(UnkObj_A *);
 
-void func_09D20870_em17(char *p) {
-    func_09D1E7B8_em17((UnkObj_A *)p);
+void func_09D20870_em17(UnkObj_A *p) {
+    func_09D1E7B8_em17(p);
 }

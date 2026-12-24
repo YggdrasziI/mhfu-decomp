@@ -54,7 +54,7 @@ void func_09D2BF20_em40(UnkObj_A *p, s32 t0, s32 t1, s32 arg3, s32 arg4,
             v.x = *(f32 *)(m + 0x100);
             v.y = *(f32 *)(m + 0x104);
             v.z = *(f32 *)(m + 0x108);
-            func_08884748(D_08A62D8C, *(u8 *)&p->pad5F6[0],
+            func_08884748(D_08A62D8C, p->unk5F6,
                           D_089AA1C8[p->unk1E8], func_08866284(p),
                           arg4, &v, arg5, 0, 0);
         }

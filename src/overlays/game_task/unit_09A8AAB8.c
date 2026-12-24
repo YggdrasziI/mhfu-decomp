@@ -18,7 +18,7 @@ void func_09A8AAB8_game_task(UnkObj_A *p, s32 frame, s32 arg2)
 {
     s32 id;
 
-    if (*(u8 *)&p->pad462[8] == 0) {
+    if (p->unk46A == 0) {
         if (func_08864348((float)frame, p->unk80, 0)) {
             if (func_08865BAC(p) == 1) {
                 id = p->unk1E6 + 2;

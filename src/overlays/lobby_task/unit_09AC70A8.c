@@ -46,7 +46,7 @@ void func_09AC70A8_lobby_task(UnkObj_A *obj) {
     case 2:
         if (!(obj->unkBC & 1)) {
             func_09ABD108_lobby_task(obj, 0x419, 6, 0, 0);
-            *(s32 *)&obj->pad4D4[12] = 0;
+            *(s32 *)((char *)obj + 0x4E0) = 0;
             (obj->unk1D5)++;
         }
         break;

@@ -25,7 +25,7 @@ u8 *func_09AC2FE8_game_task(UnkObj_A *self, u8 *p) {
     self->unk200 = t->x;
     self->unk204 = t->y;
     self->unk208 = t->z;
-    *(f32 *)&self->pad210[0] = self->unk200;
+    self->unk210 = self->unk200;
     self->unk214 = self->unk204;
     self->unk218 = self->unk208;
     return p + 1;

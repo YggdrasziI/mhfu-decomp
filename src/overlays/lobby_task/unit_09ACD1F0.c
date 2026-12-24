@@ -21,13 +21,13 @@ void func_09ACD1F0_lobby_task(UnkObj_A *self) {
 
     switch (self->unk1D6) {
     case 0:
-        *(char **)&self->pad4D4[12] = D_09B09CC0_lobby_task;
-        self->unk200 = *(f32 *)(*(char **)&self->pad4D4[12] + 0x0);
-        self->unk204 = *(f32 *)(*(char **)&self->pad4D4[12] + 0x4);
-        self->unk208 = *(f32 *)(*(char **)&self->pad4D4[12] + 0x8);
-        func_09ABD3B8_lobby_task(self, 0, *(u16 *)(*(char **)&self->pad4D4[12] + 0xC));
-        *(s32 *)&self->pad4D4[8] = 0;
-        *(s16 *)&self->pad4D4[2] = 0;
+        *(char **)((char *)self + 0x4E0) = D_09B09CC0_lobby_task;
+        self->unk200 = *(f32 *)(*(char **)((char *)self + 0x4E0) + 0x0);
+        self->unk204 = *(f32 *)(*(char **)((char *)self + 0x4E0) + 0x4);
+        self->unk208 = *(f32 *)(*(char **)((char *)self + 0x4E0) + 0x8);
+        func_09ABD3B8_lobby_task(self, 0, *(u16 *)(*(char **)((char *)self + 0x4E0) + 0xC));
+        self->unk4DC = 0;
+        self->unk4D6 = 0;
         self->unk1D6 += 1;
         break;
     case 1:

@@ -24,12 +24,12 @@ void func_09D1AF00_em33(UnkObj_A *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
-        *(s32 *)&p->pad462[2] = func_09AC8AF0(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        p->unk464 = func_09AC8AF0(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
         func_09AC5228(p, 9, 0, 0);
         break;
     case 1:
-        *(s32 *)&p->pad462[2] = *(u16 *)&p->pad462[2];
-        diff = (u16)(*(s32 *)&p->pad462[2] - p->unk1F4);
+        p->unk464 = *(u16 *)&p->unk464;
+        diff = (u16)(p->unk464 - p->unk1F4);
         step = 0x100;
         if (diff >= 0x8000) {
             abs = (u16)-diff;

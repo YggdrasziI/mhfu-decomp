@@ -22,14 +22,14 @@ void func_09ACCBC0_lobby_task(UnkObj_A *self) {
         self->unk4EE = 0;
         self->unk4B0 = self->unk200;
         *(f32 *)&self->unk4B4 = self->unk204;
-        *(f32 *)&self->pad4B8[0] = self->unk208;
-        *(f32 *)&self->pad4BC[0] = self->unk20C;
+        *(f32 *)((char *)self + 0x4B8) = self->unk208;
+        *(f32 *)((char *)self + 0x4BC) = self->unk20C;
         self->unk1D6 += 1;
     case 1:
         self->unk200 = self->unk4B0;
         self->unk204 = *(f32 *)&self->unk4B4;
-        self->unk208 = *(f32 *)&self->pad4B8[0];
-        self->unk20C = *(f32 *)&self->pad4BC[0];
+        self->unk208 = *(f32 *)((char *)self + 0x4B8);
+        self->unk20C = *(f32 *)((char *)self + 0x4BC);
         func_09ABD108_lobby_task(self, 0x40E, 4, 0, 0);
         self->unk1D6 += 1;
         break;

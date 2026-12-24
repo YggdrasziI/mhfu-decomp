@@ -3,6 +3,7 @@
  * Owns a pointer to virtual member at 0x09D53998 ({0, 0x24, 0} = C::v7),
  * 12 bytes, 8-aligned.
  */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -15,23 +16,6 @@ typedef float f32;
 typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
-
-typedef struct Owner {
-    char pad0[0x1E8];
-    u8 b1E8;
-    char pad1E9[0x1F4 - 0x1E9];
-    s32 ang;        /* 0x1F4 */
-    char pad1F8[0x220 - 0x1F8];
-    f32 scale;      /* 0x220 */
-    char pad224[0x2B8 - 0x224];
-    u8 b2B8;
-    char pad2B9[0x2CC - 0x2B9];
-    f32 f2CC;
-    char pad2D0[0x582 - 0x2D0];
-    u8 b582;
-    char pad583[0x638 - 0x583];
-    s32 flags638;
-} Owner;
 
 struct C {
     virtual void v0();
@@ -52,7 +36,7 @@ typedef struct Node {
 
 typedef struct Obj {
     char pad0[0xC];
-    Owner *owner;   /* 0x0C */
+    UnkObj_A *owner;   /* 0x0C */
     char pad10[0x34];
     Node *node;     /* 0x44 */
     s32 flags;      /* 0x48 */
@@ -69,9 +53,9 @@ extern "C" {
 extern u8 D_09D53953_em75;
 extern f32 D_09D539A8_em75[];
 
-extern u8 func_08865BAC(Owner *);
-extern u8 func_08865CB8(Owner *, s32, s32);
-extern void func_08865F24(Owner *, Vec *, s16);
+extern u8 func_08865BAC(UnkObj_A *);
+extern u8 func_08865CB8(UnkObj_A *, s32, s32);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern void func_09D22588_em75(Obj *, Vec *, Vec *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -117,7 +101,7 @@ static inline void set_pm(Obj *o) {
 void func_09D221B8_em75(Obj *o) {
     Vec q[3];
     Vec r[2];
-    Owner *owner;
+    UnkObj_A *owner;
     s32 i;
     s32 n;
     s32 j;
@@ -133,13 +117,13 @@ void func_09D221B8_em75(Obj *o) {
         return;
     }
     owner = o->owner;
-    if (owner->b582 >= 2) {
+    if (owner->unk582 >= 2) {
         o->b421 = 0;
     }
-    if ((u8)func_08865BAC(o->owner) == 0) {
+    if ((u8)func_08865BAC((UnkObj_A *)o->owner) == 0) {
         return;
     }
-    func_08865F24(o->owner, &o->node->pos, 0x27);
+    func_08865F24((UnkObj_A *)o->owner, &o->node->pos, 0x27);
     for (m = 9; m > 0; m--) {
         vec_copy(&o->key[0][m - 1], &o->key[0][m]);
         vec_copy(&o->key[1][m - 1], &o->key[1][m]);
@@ -164,7 +148,7 @@ void func_09D221B8_em75(Obj *o) {
         }
         vec_copy(&o->key[i][9], &o->pts[i][n]);
     }
-    if (((owner->flags638 & 0x20) != 0) == 1 && (u8)func_08865CB8(o->owner, 6, 7) == 0) {
+    if (((owner->unk638 & 0x20) != 0) == 1 && (u8)func_08865CB8((UnkObj_A *)o->owner, 6, 7) == 0) {
         if (o->alpha < D_09D53953_em75 - 0x10) {
             o->alpha += 0x10;
         } else {

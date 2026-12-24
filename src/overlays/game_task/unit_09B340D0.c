@@ -47,7 +47,7 @@ void func_09B340D0_game_task(UnkObj_A *p, u8 mode) {
     case 0:
         (p->unk1D5)++;
         p->unk280 = 0;
-        p->pad5F6[1] = 0;
+        *(s8 *)((char *)p + 0x5F7) = 0;
         func_09AC5228_game_task(p, 0x34, 0, 0);
         break;
     case 1:

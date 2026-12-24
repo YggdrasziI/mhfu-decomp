@@ -1,6 +1,7 @@
 /* unit_09D211D0: module em58 (ULES01213)
  * Bounds (hypothesis): one function, func_09D211D0_em58.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_09D211D0_em58: for each of the 4 x 2 joints listed in D_09D28E88_em58,
@@ -25,29 +26,22 @@ typedef struct {
     u8 above[4][2]; /* +0x4C */
 } Sub;
 
-typedef struct {
-    u8 pad0[0x29A];
-    u16 h29A; /* +0x29A */
-    u8 pad29C[0x790 - 0x29C];
-    Sub sub; /* +0x790 */
-} Obj;
-
 extern Unk089CC438 *D_089CC438;
 extern char *D_09D1A060;
 extern s8 D_09D28E88_em58[4][2];
 
-extern void func_08865F24(Obj *, Vec *, s16);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern float func_09C3DA00(char *, Vec *);
 
-void func_09D211D0_em58(Obj *self) {
+void func_09D211D0_em58(UnkObj_A *self) {
     Vec pos;
     s32 i;
     s32 j;
-    Sub *sub = &self->sub;
+    Sub *sub = (Sub *)self->unk790;
 
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 2; j++) {
-            if (self->h29A != D_089CC438->unk6AF0E) {
+            if (self->unk29A != D_089CC438->unk6AF0E) {
                 sub->above[i][j] = 0;
             } else {
                 func_08865F24(self, &pos, D_09D28E88_em58[i][j]);

@@ -26,19 +26,19 @@ void func_09AF7088_game_task(UnkObj_A *self) {
     switch (st) {
     case 0:
         self->unk1D5 = st + 1;
-        func_09AC5228_game_task((UnkObj_A *)self, 0x1F, 0, 0);
-        func_09AD0F70_game_task((UnkObj_A *)self, 0, 0x90);
-        func_09ABAEF0_game_task((UnkObj_A *)self);
+        func_09AC5228_game_task(self, 0x1F, 0, 0);
+        func_09AD0F70_game_task(self, 0, 0x90);
+        func_09ABAEF0_game_task(self);
         break;
     case 1:
         if (--self->unk414 <= 0) {
             (self->unk1D5)++;
-            func_09AC5228_game_task((UnkObj_A *)self, 0x3F, 0, 0);
+            func_09AC5228_game_task(self, 0x3F, 0, 0);
         }
         break;
     case 2:
         if ((s32)((self->unkBC & 1) != 0) == 0) {
-            func_09AF4288_game_task((UnkObj_A *)self);
+            func_09AF4288_game_task(self);
         }
         break;
     }

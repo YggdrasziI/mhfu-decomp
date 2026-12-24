@@ -22,7 +22,7 @@ void func_09B35168_game_task(UnkObj_A *p) {
     case 0:
         (p->unk1D5)++;
         p->unk280 = 0;
-        p->pad5F6[1] = 0;
+        *(u8 *)((char *)p + 0x5F7) = 0;
         if (p->unk1E8 == 0x33 || p->unk1E8 == 0x54) {
             func_09AC5228_game_task(p, 0x3B, 0, 0);
         } else {

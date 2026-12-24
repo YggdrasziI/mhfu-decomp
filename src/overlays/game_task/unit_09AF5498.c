@@ -42,13 +42,13 @@ void func_09AF5498_game_task(UnkObj_A *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
-        func_09AC5228_game_task((UnkObj_A *)p, 0xB, 0, 0);
-        *(s32 *)((char *)p + 0x464) = func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        func_09AC5228_game_task(p, 0xB, 0, 0);
+        *(s32 *)((char *)p + 0x464) = func_09AC8AF0_game_task(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
         break;
     case 1:
         if (vec_dist((Vec *)&p->unk200, (Vec *)&p->unk5D0) < 100.0f ||
             --p->unk414 <= 0) {
-            func_09AF4288_game_task((UnkObj_A *)p);
+            func_09AF4288_game_task(p);
             break;
         }
         *(s32 *)((char *)p + 0x464) = *(u16 *)((char *)p + 0x464);

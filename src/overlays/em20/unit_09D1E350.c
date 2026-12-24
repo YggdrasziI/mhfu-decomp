@@ -40,7 +40,7 @@ void func_09D1E350_em20(UnkObj_A *p) {
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 = st + 1;
             func_09AC5228(p, 0x3B, 0, 0);
-            *(s32 *)&p->pad494[0] = p->unk4A4;
+            p->unk494 = p->unk4A4;
             func_09ACF510(p, (s32)(0.05f * (f32)p->unk41E));
         }
         break;

@@ -29,7 +29,7 @@ void func_09D31538_em75(UnkObj_A *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
-        func_09AC5228((UnkObj_A *)p, 0x33, 1, 0);
+        func_09AC5228(p, 0x33, 1, 0);
         p->unk280 = 0;
         p->unk200 = 11815.0f;
         p->unk204 = 300.0f;
@@ -40,13 +40,13 @@ void func_09D31538_em75(UnkObj_A *p) {
     case 1:
         if (--p->unk414 <= 0) {
             p->unk1D5 += 1;
-            func_09AC5228((UnkObj_A *)p, 0x2D, 1, 0);
+            func_09AC5228(p, 0x2D, 1, 0);
         }
         break;
     case 2:
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09AC5228((UnkObj_A *)p, 0x3A, 1, 0);
+            func_09AC5228(p, 0x3A, 1, 0);
             p->unk414 = 2;
             p->unk200 = 11330.0f;
             p->unk204 = 300.0f;
@@ -58,14 +58,14 @@ void func_09D31538_em75(UnkObj_A *p) {
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             if (--p->unk414 <= 0) {
                 p->unk1D5 += 1;
-                func_09AC5228((UnkObj_A *)p, 0x50, 1, 0);
+                func_09AC5228(p, 0x50, 1, 0);
             }
         }
         break;
     case 4:
         if (func_08864408(p->unk80, 0, 350.0f)) {
             p->unk1D5 += 1;
-            func_09AC5228((UnkObj_A *)p, 0x2E, 1, 0);
+            func_09AC5228(p, 0x2E, 1, 0);
             p->unk200 = 9550.0f;
             p->unk204 = 300.0f;
             p->unk208 = 11950.0f;
@@ -78,7 +78,7 @@ void func_09D31538_em75(UnkObj_A *p) {
         }
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09AC5228((UnkObj_A *)p, 0x11, 0, 0);
+            func_09AC5228(p, 0x11, 0, 0);
             p->unk5D0 = 10170.0f;
             p->unk5D4 = 300.0f;
             p->unk5D8 = 12070.0f;
@@ -90,13 +90,13 @@ void func_09D31538_em75(UnkObj_A *p) {
     case 6:
         if (--p->unk414 <= 0) {
             p->unk1D5 += 1;
-            func_09AC5228((UnkObj_A *)p, 1, 0, 0);
+            func_09AC5228(p, 1, 0, 0);
         }
         break;
     case 7:
         if (func_0884FB38(D_089CC438, 0x15C) == 1) {
             p->unk1D5 += 1;
-            func_09D26158_em75((UnkObj_A *)p, 0, 0);
+            func_09D26158_em75(p, 0, 0);
         }
         break;
     }

@@ -40,9 +40,9 @@ extern char *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
 extern Obj *func_09C2E5B0_game_sub(char *);
 extern void func_09C56ED8_game_sub(Obj *);
-extern s16 func_09C74448_game_sub(Vec *, char *, s32, s32);
+extern s16 func_09C74448_game_sub(Vec *, UnkObj_A *, s32, s32);
 extern s32 func_09C74D48_game_sub(char *, Vec *, s32, f32, s32);
-extern void func_09C73858_game_sub(Obj *, char *, s32, s32);
+extern void func_09C73858_game_sub(Obj *, UnkObj_A *, s32, s32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -57,12 +57,12 @@ void func_09C6F370_game_sub(char *ent, s32 a, s32 b, f32 scale) {
     char *g;
 
     if ((u8)func_08865BAC((UnkObj_A *)ent) != 0) {
-        if ((u8)func_09C74D48_game_sub(ent, &v, func_09C74448_game_sub(&v, ent, a, b), scale, b) != 1) {
+        if ((u8)func_09C74D48_game_sub(ent, &v, func_09C74448_game_sub(&v, (UnkObj_A *)ent, a, b), scale, b) != 1) {
             o = func_09C2E5B0_game_sub(D_09D19760_game_sub);
             if (o != 0) {
                 func_09C56ED8_game_sub(o);
                 vec_copy(&v, &o->pos);
-                func_09C73858_game_sub(o, ent, a, b);
+                func_09C73858_game_sub(o, (UnkObj_A *)ent, a, b);
                 o->f3C = scale * *(f32 *)(ent + 0x220);
                 g = D_09D19760_game_sub;
                 o->prev = 0;

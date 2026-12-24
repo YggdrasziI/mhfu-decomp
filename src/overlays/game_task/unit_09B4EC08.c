@@ -26,11 +26,11 @@ void func_09B4EC08_game_task(UnkObj_A *p) {
         p->unk414 = ((p->unk322 & 3) + 1) * 30;
         break;
     case 1:
-        func_09B4E4C8_game_task((UnkObj_A *)p, 0);
-        p->unk1F4 = func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        func_09B4E4C8_game_task(p, 0);
+        p->unk1F4 = func_09AC8AF0_game_task(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
         if (--p->unk414 <= 0) {
             p->unk1D5 += 1;
-            func_09B4E768_game_task((UnkObj_A *)p);
+            func_09B4E768_game_task(p);
         }
         break;
     }

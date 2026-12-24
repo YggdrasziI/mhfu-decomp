@@ -50,7 +50,7 @@ void func_09AAAD60_lobby_task(UnkObj_A *p) {
             if (p->unk324 != 0x258) {
                 func_088D5C74(p, 0x258, 4, 0);
             }
-        } else if (*(u8 *)&p->pad4D4[12] == 1) {
+        } else if (*(u8 *)((char *)p + 0x4E0) == 1) {
             func_088D5C74(p, 0x40, 4, 0);
         } else {
             func_088D5C74(p, 2, 4, 0);

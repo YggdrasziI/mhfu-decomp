@@ -21,7 +21,7 @@ s32 func_09A8B690_game_task(UnkObj_A *arg0, u32 arg1) {
 
     if (D_089CC438->unk6ADE4 == 1) {
         if (func_09AA5EB0_game_task(arg0) > 0) {
-            a = *(u16 *)&arg0->pad49C[0] + 0x4000;
+            a = *(u16 *)((char *)arg0 + 0x49C) + 0x4000;
             d = a - (arg0->unk1F4 - 0x4000 - func_088147C8(D_089CBBE4));
             if (arg1 == 0x200000) {
                 if (d >= 0x1000 && d <= 0x7000) {

@@ -3,11 +3,12 @@
  * Bounds (hypothesis): one function, func_09ADB770_game_task.
  * Owns the jump table jtbl_09C0D138_game_task (8 words).
  */
+#include "unk_objects.h"
 
 /* func_09ADB770_game_task (game_task.ovl, ULES01213) */
 typedef unsigned char u8;
 
-extern void func_09ADBCE8_game_task(void *p);
+extern void func_09ADBCE8_game_task(UnkObj_A *p);
 extern void func_09ADCED8_game_task(void *p);
 extern void func_09ADD200_game_task(void *p);
 extern void func_09ADD6E0_game_task(void *p);
@@ -17,13 +18,13 @@ extern void func_09ADF658_game_task(void *p);
 void func_09ADB770_game_task(void *p) {
     switch (*(u8 *)((char *)p + 0x298)) {
     case 0:
-        func_09ADBCE8_game_task(p);
+        func_09ADBCE8_game_task((UnkObj_A *)p);
         break;
     case 1:
         func_09ADCED8_game_task(p);
         break;
     case 2:
-        func_09ADBCE8_game_task(p);
+        func_09ADBCE8_game_task((UnkObj_A *)p);
         break;
     case 3:
         func_09ADD200_game_task(p);

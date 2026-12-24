@@ -25,8 +25,8 @@ void func_09D2FBF0_em75(UnkObj_A *p) {
         p->unk1D5 += 1;
         p->unk280 = 0;
         p->unk410 &= ~2;
-        func_09ABAEF0((UnkObj_A *)p);
-        func_09AC5228((UnkObj_A *)p, 0x4A, 0, 0);
+        func_09ABAEF0(p);
+        func_09AC5228(p, 0x4A, 0, 0);
         break;
     case 1:
         if (!is_busy((char *)p)) {
@@ -36,19 +36,19 @@ void func_09D2FBF0_em75(UnkObj_A *p) {
             } else {
                 p->unk414 = 120;
             }
-            func_09AC5228((UnkObj_A *)p, 0x4B, 0, 0);
+            func_09AC5228(p, 0x4B, 0, 0);
         }
         break;
     case 2:
         if (--p->unk414 <= 0) {
             p->unk1D5 += 1;
-            func_09AC5228((UnkObj_A *)p, 0x48, 0, 0);
+            func_09AC5228(p, 0x48, 0, 0);
         }
         break;
     case 3:
         if (!is_busy((char *)p)) {
             p->unk1D5 += 1;
-            func_09D26158_em75((UnkObj_A *)p, 0, 0);
+            func_09D26158_em75(p, 0, 0);
             p->unk460 = p->unk298;
             p->unk461 = p->unk299;
         }

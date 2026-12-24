@@ -45,7 +45,7 @@ void func_09AAA058_game_task(UnkObj_A *p, u16 id)
         }
         if (p->unk564 != 0 || (bool)(p->unk614 & 0x1000) != 0) {
             x = *(u32 *)&p->unk480;
-            if ((x & 0xF00000) && *(u16 *)&p->pad49C[2] >= 0x28) {
+            if ((x & 0xF00000) && p->unk49E >= 0x28) {
                 if (x & 0x500000) {
                     d = flip(4, D_089CC438->unk6ADDF);
                     if (x & 0x100000) {

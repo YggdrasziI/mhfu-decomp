@@ -12,14 +12,14 @@ typedef float f32;
 
 extern char *D_09D1A060;
 
-extern void func_08865934(char *);
+extern void func_08865934(UnkObj_A *);
 extern void func_08865A2C(char *);
 extern void func_09AD7C88_game_task(char *);
 extern void func_09AD51E0_game_task(char *);
 extern void func_09AD2960_game_task(char *);
 extern void func_09AD2DC0_game_task(char *);
 extern void func_09AC5200_game_task(char *);
-extern void func_09C416E0(char *, s32);
+extern void func_09C416E0(UnkObj_A *, s32);
 extern void func_09C3ED98(char *, UnkObj_A *, char *, char *, char *, char *);
 extern void func_09ACD4B0_game_task(char *);
 
@@ -30,7 +30,7 @@ extern void func_09ACD4B0_game_task(char *);
  * the factor at 0x4B0 and places the object on the ground.
  */
 void func_09AC68B0_game_task(char *o) {
-    func_08865934(o);
+    func_08865934((UnkObj_A *)o);
     func_08865A2C(o);
     func_09AD7C88_game_task(o);
     *(f32 *)(o + 0x210) = *(f32 *)(o + 0x200);
@@ -55,7 +55,7 @@ void func_09AC68B0_game_task(char *o) {
     *(f32 *)(o + 0x114) = 2.0f * *(f32 *)(o + 0x4B0);
     *(f32 *)(o + 0x154) = 2.0f * *(f32 *)(o + 0x4B0);
     func_09AC5200_game_task(o);
-    func_09C416E0(o, 0);
+    func_09C416E0((UnkObj_A *)o, 0);
     func_09C3ED98(D_09D1A060, (UnkObj_A *)o, o + 0x200, o + 0x290, o + 0x2CC, o + 0x2A0);
     if (*(u8 *)(o + 0x280) != 2 && *(u8 *)(o + 0x280) != 4) {
         *(f32 *)(o + 0x204) = *(f32 *)(o + 0x2CC);

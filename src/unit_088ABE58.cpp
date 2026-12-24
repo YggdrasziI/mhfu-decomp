@@ -81,8 +81,8 @@ void func_088ABE58(Lobby *l) {
                 if (p->unk29A != D_089CC438->unk6AF0E) {
                     func_088DB534(D_09A4F0C4, *(u8 *)((char *)p + 0x1E6));
                     func_088DBE70(D_09A4F0C4, p->unk1E6);
-                    func_08865D84((UnkObj_A *)p);
-                } else if ((u8) func_08865CB8((UnkObj_A *)p, 4, 5) == 0) {
+                    func_08865D84(p);
+                } else if ((u8) func_08865CB8(p, 4, 5) == 0) {
                     ((V6C *) p)->vfunc_6C(4, 5, 2);
                 }
             }

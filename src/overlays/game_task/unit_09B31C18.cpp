@@ -13,7 +13,7 @@ extern "C" {
 extern u8 func_09AD7708_game_task(UnkObj_A *p, u16 arg1);
 
 bool func_09B31C18_game_task(UnkObj_A *p, u16 kind) {
-    u8 *q = (u8 *)((char *)p + 0x790);
+    u8 *q = (u8 *)(p->unk790);
     switch (kind) {
     case 0:
         if (q[0x54] != 0) {

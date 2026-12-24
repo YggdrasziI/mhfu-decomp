@@ -20,7 +20,7 @@ extern void func_09ABD480_lobby_task(UnkObj_A *, s32);
 void func_09ABD3B8_lobby_task(UnkObj_A *self, s32 a, u16 b) {
     s32 i;
 
-    if (*(u8 *)&self->pad4E2[6] == 0) {
+    if (*(u8 *)((char *)self + 0x4E8) == 0) {
         self->unk460 = self->unk298;
         self->unk461 = self->unk299;
         self->unk322 = func_088900C4(D_08A631A0, 1);

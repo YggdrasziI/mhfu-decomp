@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09ABA788_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09ABA788_game_task (game_task.ovl, ULES01213)
  *
@@ -14,22 +15,17 @@ typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
 
-typedef struct Obj {
-    char pad0[0x1E8];
-    u8 b1E8;
-} Obj;
-
 #include "unk_records.h"
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
-extern s32 func_09AC92B0_game_task(Obj *, u8, s16);
+extern s32 func_09AC92B0_game_task(UnkObj_A *, u8, s16);
 
-u8 *func_09ABA788_game_task(Obj *o, u8 *cmd) {
+u8 *func_09ABA788_game_task(UnkObj_A *o, u8 *cmd) {
     if (*cmd == 0) {
         func_09AC92B0_game_task(o, 0, 0);
     } else {
-        func_09AC92B0_game_task(o, 1, D_09BB89B0_game_task[o->b1E8].unk148);
+        func_09AC92B0_game_task(o, 1, D_09BB89B0_game_task[o->unk1E8].unk148);
     }
     return cmd + 1;
 }

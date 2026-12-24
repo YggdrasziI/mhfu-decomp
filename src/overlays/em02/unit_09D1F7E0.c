@@ -31,17 +31,17 @@ extern void func_0886CE4C(char *, s32, Vec *);
 extern s32 func_0886CDF8(char *, s32);
 extern void func_0886CE10(char *, s32);
 
-void func_09D1F7E0_em02(char *p) {
+void func_09D1F7E0_em02(UnkObj_A *p) {
     Vec v;
     s32 i;
-    char *sub = p + 0x790;
+    char *sub = p->unk790;
     Key *k;
 
     for (i = 0, k = D_09D2A020_em02; i < 3; i++, k++) {
         s8 *slot = (s8 *)(sub + i + 0x6C);
         if (*slot != -1) {
-            func_08865F24((UnkObj_A *)p, &v, k->key);
-            v.y = *(f32 *)(p + 0x2CC);
+            func_08865F24(p, &v, k->key);
+            v.y = p->unk2CC;
             func_0886CE4C(D_08A62C7C, *slot, &v);
             if (func_0886CDF8(D_08A62C7C, *slot) <= 0) {
                 func_0886CE10(D_08A62C7C, *slot);

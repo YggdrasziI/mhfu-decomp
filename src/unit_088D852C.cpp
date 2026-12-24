@@ -176,7 +176,7 @@ s32 func_088D852C(UnkObj_A *arg0, u16 arg1, float arg2, float arg3) {
     return 0;
 }
 
-void func_088D8740(char *arg0, float *arg1, u16 arg2) {
+void func_088D8740(UnkObj_A *arg0, float *arg1, u16 arg2) {
     IVec ang;
     Mtx m;
     Vec v;
@@ -191,9 +191,9 @@ void func_088D8740(char *arg0, float *arg1, u16 arg2) {
     vec_set4(&rot, ANG_TO_RAD(ang.x), ANG_TO_RAD(ang.y), ANG_TO_RAD(ang.z), 0.0f);
     mtx_identity(&m);
     mtx_euler(&m, rot.x, rot.y, rot.z);
-    v.x = D_089B64D0[*(u16 *)(arg0 + 0x1E6)].unk0;
+    v.x = D_089B64D0[arg0->unk1E6].unk0;
     v.y = 0.0f;
-    v.z = D_089B64D4[*(u16 *)(arg0 + 0x1E6)].unk0;
+    v.z = D_089B64D4[arg0->unk1E6].unk0;
     v.w = 0.0f;
     /* Taken here: the pointer registers depend on it. */
     po = &out;

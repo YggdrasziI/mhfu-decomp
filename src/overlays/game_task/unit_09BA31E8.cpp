@@ -60,7 +60,7 @@ s32 func_09BA31E8_game_task(UnkObj_A *p, s32 a) {
         func_09C5F6E0(p, 0xF, 0, 0);
         return 0;
     case 1:
-        U8((char *)p, 0x33C) = 0;
+        p->unk33C = 0;
         p->unk396 = 0;
         if (a == 0) {
             p->unk614 &= ~0x800;
@@ -70,7 +70,7 @@ s32 func_09BA31E8_game_task(UnkObj_A *p, s32 a) {
     case 2:
     case 3:
         func_088D5C74(p, p->unk324, 0, (s16)(F32((char *)p, 0x90) - 2.0f));
-        U8((char *)p, 0x46A) = 2;
+        p->unk46A = 2;
         return 1;
     default:
         return 0;

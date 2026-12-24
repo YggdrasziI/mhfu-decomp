@@ -47,11 +47,11 @@ extern Obj *func_09C2E958_game_sub(char *);
 extern void func_09C56ED8_game_sub(Obj *);
 extern unsigned short func_088900C4(char *, s32);
 
-void func_09C7BBA8_game_sub(char *ent, f32 *pos, u8 a, u8 kind, f32 f, s16 id, u8 c) {
+void func_09C7BBA8_game_sub(UnkObj_A *ent, f32 *pos, u8 a, u8 kind, f32 f, s16 id, u8 c) {
     Obj *o;
     char *g;
 
-    if ((u8)func_08865BAC((UnkObj_A *)ent) == 1) {
+    if ((u8)func_08865BAC(ent) == 1) {
         o = func_09C2E958_game_sub(D_09D19760_game_sub);
         if (o != 0) {
             g = D_09D19760_game_sub;
@@ -65,7 +65,7 @@ void func_09C7BBA8_game_sub(char *ent, f32 *pos, u8 a, u8 kind, f32 f, s16 id, u
             ((List *)(g + 0x19030))->count++;
             func_09C56ED8_game_sub(o);
             o->b24 = a;
-            o->ent = ent;
+            o->ent = (char *)ent;
             o->b40 = 0;
             o->b330 = c;
             switch (kind) {

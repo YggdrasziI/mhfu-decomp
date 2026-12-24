@@ -2,6 +2,8 @@
  *
  * Bounds (hypothesis): one function, func_09C6A498_game_sub.
  */
+#include "unk_objects.h"
+
 /* func_09C6A498_game_sub: when the owner's kind byte (+0x1E8) is 0xA,
  * allocates an entry with func_09C2E340_game_sub, initialises it with
  * func_09C56ED8_game_sub, records the owner (+0xC) and pushes it at the head
@@ -15,16 +17,16 @@ extern char *D_09D19760_game_sub;
 extern char *func_09C2E340_game_sub(char *p);
 extern void func_09C56ED8_game_sub(char *e);
 
-void func_09C6A498_game_sub(char *p)
+void func_09C6A498_game_sub(UnkObj_A *p)
 {
     char *e;
     char *b;
 
-    if (*(u8 *)(p + 0x1E8) == 0xA) {
+    if (p->unk1E8 == 0xA) {
         e = func_09C2E340_game_sub(D_09D19760_game_sub);
         if (e != 0) {
             func_09C56ED8_game_sub(e);
-            *(char **)(e + 0xC) = p;
+            *(char **)(e + 0xC) = (char *)p;
             b = D_09D19760_game_sub;
             *(char **)(e + 0x8) = 0;
             *(char **)(e + 0x4) = 0;

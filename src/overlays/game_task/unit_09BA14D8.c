@@ -68,7 +68,7 @@ void func_09BA14D8_game_task(UnkObj_A *obj, s32 kind) {
     case 0:
         obj->unk1D5 += 1;
         func_09A6F4C0_game_task(obj, 0, 1, 0);
-        *(s16 *)&obj->pad462[6] = 0x3C;
+        *(s16 *)((char *)obj + 0x468) = 0x3C;
         obj->unk410 |= 8;
         obj->unk614 |= 0x800;
         switch (kind) {

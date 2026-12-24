@@ -30,7 +30,7 @@ void func_09B681F0_game_task(Unk09C18FD0_502C *p, UnkObj_A *o, s32 arg2, s32 arg
     p->unkF = o->unk1E9;
     p->unk66 = o->unk1F4;
     p->unkD0 = o->unk322;
-    p->unk8A = *(u8 *)&o->pad559[3];
+    p->unk8A = *(u8 *)((char *)o + 0x55C);
     p->unk8B = arg3;
     p->unk90[0] = o->unk1F0;
     p->unk90[1] = o->unk1F4;

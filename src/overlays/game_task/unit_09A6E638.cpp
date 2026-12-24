@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A6E638_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09A6E638_game_task (game_task.ovl, ULES01213)
  *
@@ -44,19 +45,10 @@ struct VObj {
     virtual Rec *v28();
 };
 
-struct Obj {
-    char pad_0[0x200];
-    f32 f200;
-    f32 f204;
-    f32 f208;
-    char pad_20C[0x348];
-    Ent *p554;
-};
-
 extern "C" {
 extern VObj **D_09A4F060;
-extern s32 func_08865C88(Obj *, s32);
-void func_09A6E638_game_task(Obj *o);
+extern s32 func_08865C88(UnkObj_A *, s32);
+void func_09A6E638_game_task(UnkObj_A *o);
 }
 
 static inline f32 sqrt_vfpu(f32 x) {
@@ -71,12 +63,12 @@ static inline f32 sqrt_vfpu(f32 x) {
     return r;
 }
 
-void func_09A6E638_game_task(Obj *o) {
+void func_09A6E638_game_task(UnkObj_A *o) {
     Ent *e;
     s32 i;
     f32 dx, dz, d;
 
-    o->p554 = 0;
+    *(Ent **)((char *)o + 0x554) = 0;
     e = (*D_09A4F060)->v28()->p10;
     if (e == 0) {
         return;
@@ -84,15 +76,15 @@ void func_09A6E638_game_task(Obj *o) {
     i = 0;
     if ((*D_09A4F060)->v28()->b3E > 0) {
         do {
-            if (o->f204 >= e->f8 - 50.0f && o->f204 < 50.0f + e->f8) {
-                dx = o->f200 - e->f4;
-                dz = o->f208 - e->fC;
+            if (o->unk204 >= e->f8 - 50.0f && o->unk204 < 50.0f + e->f8) {
+                dx = o->unk200 - e->f4;
+                dz = o->unk208 - e->fC;
                 d = sqrt_vfpu(dx * dx + dz * dz);
                 if (e->h2 == 0x17 && func_08865C88(o, 0x80000) != 0) {
                     d -= 30.0f;
                 }
                 if (d <= e->f10) {
-                    o->p554 = e;
+                    *(Ent **)((char *)o + 0x554) = e;
                     return;
                 }
             }

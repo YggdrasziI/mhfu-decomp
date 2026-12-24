@@ -13,16 +13,16 @@ extern void func_09D1E380_em59(UnkObj_A *obj);
 extern void func_09D1E420_em59(UnkObj_A *obj);
 extern void func_09D1E4C8_em59(char *obj);
 extern void func_09D1E5C0_em59(char *obj);
-extern void func_09D1E6A0_em59(char *obj);
+extern void func_09D1E6A0_em59(UnkObj_A *obj);
 extern void func_09D1E720_em59(UnkObj_A *obj);
 extern void func_09D1E7A0_em59(UnkObj_A *obj, u8 arg);
 extern void func_09D1EAB8_em59(char *obj);
 extern void func_09D1EBF8_em59(char *obj);
-extern void func_09D1ED00_em59(char *obj);
-extern void func_09D1ED90_em59(char *obj);
+extern void func_09D1ED00_em59(UnkObj_A *obj);
+extern void func_09D1ED90_em59(UnkObj_A *obj);
 extern void func_09D1EE20_em59(UnkObj_A *obj);
 extern void func_09D1EE90_em59(char *obj);
-extern void func_09D1EF98_em59(char *obj);
+extern void func_09D1EF98_em59(UnkObj_A *obj);
 extern void func_09D1F028_em59(UnkObj_A *obj);
 
 void func_09D240A0_em59(char *obj) {
@@ -43,7 +43,7 @@ void func_09D240A0_em59(char *obj) {
         func_09D1E5C0_em59(obj);
         break;
     case 0x5:
-        func_09D1E6A0_em59(obj);
+        func_09D1E6A0_em59((UnkObj_A *)obj);
         break;
     case 0x9:
         func_09D1E720_em59((UnkObj_A *)obj);
@@ -61,10 +61,10 @@ void func_09D240A0_em59(char *obj) {
         func_09D1EBF8_em59(obj);
         break;
     case 0x17:
-        func_09D1ED00_em59(obj);
+        func_09D1ED00_em59((UnkObj_A *)obj);
         break;
     case 0x18:
-        func_09D1ED90_em59(obj);
+        func_09D1ED90_em59((UnkObj_A *)obj);
         break;
     case 0x19:
         func_09D1EE20_em59((UnkObj_A *)obj);
@@ -73,7 +73,7 @@ void func_09D240A0_em59(char *obj) {
         func_09D1EE90_em59(obj);
         break;
     case 0x1C:
-        func_09D1EF98_em59(obj);
+        func_09D1EF98_em59((UnkObj_A *)obj);
         break;
     case 0x20:
         func_09D1F028_em59((UnkObj_A *)obj);
@@ -85,7 +85,7 @@ void func_09D240A0_em59(char *obj) {
         func_09D1E5C0_em59(obj);
         break;
     case 0x23:
-        func_09D1E6A0_em59(obj);
+        func_09D1E6A0_em59((UnkObj_A *)obj);
         break;
     }
 }

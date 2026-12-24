@@ -32,7 +32,7 @@ void func_09A8C0B8_game_task(UnkObj_A *p) {
     }
     if ((s32)(p->unk1E6 == D_089CC438->unk28) == 1) {
         if (func_08864408(90.0f, p->unk80, 0) != 0) {
-            if (*(u16 *)&p->pad49C[2] >= 40) {
+            if (p->unk49E >= 40) {
                 goto call;
             }
             if (func_0884FA5C(D_089CC438, 1) == 1) {

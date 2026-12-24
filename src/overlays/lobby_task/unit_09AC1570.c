@@ -1,6 +1,8 @@
 /* unit_09AC1570: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AC1570_lobby_task.
  */
+#include "unk_objects.h"
+
 /* Villager: start one animation and keep it. */
 typedef int s32;
 typedef short s16;
@@ -9,25 +11,15 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Npc {
-    char pad0[0x1D5];
-    u8 step; /* 0x1D5 */
-    char pad1D6[0xC3];
-    u8 action; /* 0x299 */
-    char pad29A[0x254];
-    u8 h4EE; /* 0x4EE */
-    u8 h4EF; /* 0x4EF */
-} Npc;
+extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
 
-extern void func_09ABD108_lobby_task(Npc *, s32, s32, s32, s32);
-
-void func_09AC1570_lobby_task(Npc *p) {
-    switch (p->step) {
+void func_09AC1570_lobby_task(UnkObj_A *p) {
+    switch (p->unk1D5) {
     case 0:
-        p->h4EF = p->action;
-        p->h4EE = 3;
+        p->unk4EF = p->unk299;
+        p->unk4EE = 3;
         func_09ABD108_lobby_task(p, 0x431, 4, 0, 0);
-        p->step++;
+        p->unk1D5++;
         break;
     case 1:
         break;

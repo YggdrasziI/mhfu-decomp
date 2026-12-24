@@ -19,7 +19,7 @@ extern "C" {
 
 void func_08865D84(UnkObj_A *arg0) {
     arg0->unk4 &= ~1;
-    *(PMF *)&arg0->pad3F9[3] = 0;
+    *(PMF *)((char *)arg0 + 0x3FC) = 0;
 }
 
 }

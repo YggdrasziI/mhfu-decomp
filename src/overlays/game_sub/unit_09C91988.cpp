@@ -1,6 +1,8 @@
 /* unit_09C91988: 0x09C91988-0x09C91FDC, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C91988_game_sub.
  */
+#include "unk_objects.h"
+
 /* func_09C91988_game_sub (game_sub.ovl, ULES01213)
  *
  * Set-up of an effect object with three particles (stride 0x50 at +0x60).
@@ -48,13 +50,6 @@ struct C {
 };
 typedef void (C::*PMF)();
 
-typedef struct Owner {
-    char pad0[0x1E8];
-    u8 b1E8;            /* 0x1E8 */
-    char pad1E9[0x2CC - 0x1E9];
-    f32 f2CC;           /* 0x2CC */
-} Owner;
-
 typedef struct Ent {
     char *obj;          /* 0x00 */
     char pad4[0xC];
@@ -73,7 +68,7 @@ typedef struct Ent {
 
 typedef struct Obj {
     char pad0[0xC];
-    Owner *owner;       /* 0x0C */
+    UnkObj_A *owner;       /* 0x0C */
     Vec pos;            /* 0x10 */
     char pad20[4];
     u8 kind;            /* 0x24 */
@@ -91,7 +86,7 @@ extern char *D_08A631A0;
 extern char *D_09D19760_game_sub;
 
 extern u16 func_088900C4(char *, s32);
-extern Mtx *func_08865F68(Owner *, s32);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern s32 func_08897BD8(Vec *, Vec *, Vec *);
 extern char *func_09C336F0_game_sub(char *p, u8 count, u8 val, u8 mode);
 extern void func_09C56DF8_game_sub(char *p, Obj *v);
@@ -210,7 +205,7 @@ void func_09C91988_game_sub(Obj *o) {
     Mtx rot;
     Mtx *m;
     f32 scale;
-    Owner *ow;
+    UnkObj_A *ow;
     Ent *e;
     s16 i;
     s32 flag;
@@ -226,7 +221,7 @@ void func_09C91988_game_sub(Obj *o) {
             o->pos.y = m->r[3].y;
             o->pos.z = m->r[3].z;
         } else {
-            switch (o->owner->b1E8) {
+            switch (o->owner->unk1E8) {
             case 0x11:
             case 0x2F:
                 m = func_08865F68(ow, 0x24);
@@ -291,7 +286,7 @@ void func_09C91988_game_sub(Obj *o) {
             e->b46 = 0;
         }
     }
-    o->pos.y = ow->f2CC;
+    o->pos.y = ow->unk2CC;
     if ((s16)flag) {
         set_pm7(o);
         return;

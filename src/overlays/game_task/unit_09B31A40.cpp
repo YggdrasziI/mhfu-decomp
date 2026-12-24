@@ -52,7 +52,7 @@ extern "C" void func_09B31A40_game_task(UnkObj_A *self) {
     self->unk280 = 0;
     self->unk613 = 1;
     self->unk2BA = 2;
-    self->pad5F6[1] = 0;
+    *(signed char *)((char *)self + 0x5F7) = 0;
     self->unk4B5 = 1;
     ((VObj *)self)->vfunc_88(2, 3, 0);
 }

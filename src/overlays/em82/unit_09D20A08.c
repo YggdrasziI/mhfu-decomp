@@ -9,6 +9,6 @@ typedef int s32;
 
 extern void func_09D1D148_em82(UnkObj_A *, u8);
 
-void func_09D20A08_em82(s32 arg0) {
-    func_09D1D148_em82((UnkObj_A *)arg0, 1);
+void func_09D20A08_em82(UnkObj_A *arg0) {
+    func_09D1D148_em82((UnkObj_A *)(s32)arg0, 1);
 }

@@ -100,7 +100,7 @@ extern "C" void func_08842F70(char *arg0, u16 arg1, u16 arg2, f32 scale, s32 arg
     idx = D_089CC438->unk6AF10;
     rate = D_08938A7C[idx];
     p = (UnkObj_A *)*(char **)(arg0 + 0x530);
-    func_088444A4(arg0, (UnkObj_A *)p);
+    func_088444A4(arg0, p);
     func_0884469C(arg0);
     sx = 152.0f * *(f32 *)(arg0 + 0x564) * scale;
     sy = 152.0f * *(f32 *)(arg0 + 0x568) * scale;
@@ -112,7 +112,7 @@ extern "C" void func_08842F70(char *arg0, u16 arg1, u16 arg2, f32 scale, s32 arg
     func_08832B98(arg0, 1);
     for (i = 0; i < 20; i++) {
         ent = (UnkObj_A *)get_ent(D_09C121B0, i);
-        if ((u8)func_08844578(arg0, (UnkObj_A *)ent) == 0) {
+        if ((u8)func_08844578(arg0, ent) == 0) {
             continue;
         }
         if (has_flag(ent)) {
@@ -130,7 +130,7 @@ extern "C" void func_08842F70(char *arg0, u16 arg1, u16 arg2, f32 scale, s32 arg
             func_0884424C(arg0, 0x70C0C010, x, y, rate * (z * scale));
         }
     }
-    if ((u8)func_08844654(arg0, (UnkObj_A *)p) == 1) {
+    if ((u8)func_08844654(arg0, p) == 1) {
         if (arg3 == 0) {
             func_08832B98(arg0, 0);
             func_0882C11C(arg0, bx, by, (s32)(152.0f * scale), (s32)(152.0f * scale), 0xFF, 0xFF, 0xFF, 0xC8, D_0893B5FC[*(u8 *)(arg0 + 0x578)]);
@@ -179,13 +179,13 @@ extern "C" void func_08842F70(char *arg0, u16 arg1, u16 arg2, f32 scale, s32 arg
     }
     for (i = 0; i < 20; i++) {
         ent = (UnkObj_A *)get_ent(D_09C121B0, i);
-        if ((u8)func_08844578(arg0, (UnkObj_A *)ent) == 0) {
+        if ((u8)func_08844578(arg0, ent) == 0) {
             continue;
         }
         y = *(f32 *)((char *)ent + 0x268) * sy;
         if (!(y < 0.0f)) {
             x = *(f32 *)((char *)ent + 0x260) * sx;
-            func_08844744(arg0, (UnkObj_A *)ent, (f32)arg1 + x, (f32)arg2 + y, scale);
+            func_08844744(arg0, ent, (f32)arg1 + x, (f32)arg2 + y, scale);
         }
     }
     for (i = 0; i < 4; i++) {

@@ -65,7 +65,7 @@ void func_09AB0110_lobby_task(UnkObj_A *o) {
         o->unk414 = o->unk414 - 1;
     }
     if ((s32)(o->unk1E6 == D_089CC438->unk28) == 1 && o->unk414 == 0) {
-        if (*(u16 *)&o->pad49C[2] >= 40) {
+        if (o->unk49E >= 40) {
             ((Obj *)o)->v6C(6, 17, 0);
         } else if (o->unk565 != 0) {
             func_088DAA54(o);

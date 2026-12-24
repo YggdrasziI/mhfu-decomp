@@ -25,7 +25,7 @@ s32 func_09BB0A10_game_task(UnkObj_A *o) {
                 break;
             case 1:
                 o->unk1D7 += 1;
-                o->pad336[6] = 0;
+                o->unk33C = 0;
                 o->unk396 = 0;
                 func_09A67778_game_task(o, 1, 0x18, 0);
                 return 1;
@@ -33,7 +33,7 @@ s32 func_09BB0A10_game_task(UnkObj_A *o) {
             case 3:
                 o->unk1D7 += 1;
                 func_088D5C74(o, o->unk324, 0, (s16)(*(f32 *)((char *)o + 0x90) - 2.0f));
-                o->pad462[8] = 2;
+                o->unk46A = 2;
                 func_08812F90(D_089CBBE4, 1, o);
                 break;
             }

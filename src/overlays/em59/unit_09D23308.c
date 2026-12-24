@@ -69,7 +69,7 @@ void func_09D23308_em59(UnkObj_A *o) {
         o->unk1D5 += 1;
         o->unk280 = 0;
         o->unk410 &= ~2;
-        func_09AD8638((UnkObj_A *)o);
+        func_09AD8638(o);
         o->unk200 = 9712.0f;
         o->unk204 = 0.0f;
         o->unk208 = 13303.0f;
@@ -77,10 +77,10 @@ void func_09D23308_em59(UnkObj_A *o) {
         o->unk5D4 = 0.0f;
         o->unk5D8 = 7312.0f;
         o->unk1F0 = 0;
-        o->unk1F4 = func_09AC8AF0((UnkObj_A *)o, (char *)&o->unk200, (char *)&o->unk5D0);
+        o->unk1F4 = func_09AC8AF0(o, (char *)&o->unk200, (char *)&o->unk5D0);
         o->unk1F8 = 0;
-        func_09D1D8A8_em59((UnkObj_A *)o);
-        func_09AC5228((UnkObj_A *)o, 2, 0, 0);
+        func_09D1D8A8_em59(o);
+        func_09AC5228(o, 2, 0, 0);
         o->unk414 = 600;
         break;
     case 1:
@@ -91,21 +91,21 @@ void func_09D23308_em59(UnkObj_A *o) {
             o->unk5D4 = 0.0f;
             o->unk5D8 = 5541.0f;
             o->unk1F0 = 0;
-            o->unk1F4 = func_09AC8AF0((UnkObj_A *)o, (char *)&o->unk200, (char *)&o->unk5D0);
+            o->unk1F4 = func_09AC8AF0(o, (char *)&o->unk200, (char *)&o->unk5D0);
             o->unk1F8 = 0;
-            func_09AC5228((UnkObj_A *)o, 1, 0, 0);
+            func_09AC5228(o, 1, 0, 0);
         }
         break;
     case 2:
         if ((u8)func_08864348(o->unk80, 0, 50.0f) != 0) {
-            func_09D1D8B8_em59((UnkObj_A *)o);
+            func_09D1D8B8_em59(o);
             o->unk1D5 += 1;
         }
     case 3:
         if ((s32)((o->unkBC & 1) != 0) == 0) {
             o->unk1D5 += 1;
             o->unk414 = 600;
-            func_09AC5228((UnkObj_A *)o, 2, 0, 0);
+            func_09AC5228(o, 2, 0, 0);
         }
         break;
     case 4:
@@ -113,20 +113,20 @@ void func_09D23308_em59(UnkObj_A *o) {
         if (--o->unk414 <= 0 || d <= 1300.0f) {
             o->unk1D5 += 1;
             o->unk414 = 600;
-            func_09D1D8A8_em59((UnkObj_A *)o);
+            func_09D1D8A8_em59(o);
         }
         break;
     case 5:
         d = dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0);
         if (--o->unk414 <= 0 || d <= 2000.0f) {
             o->unk1D5 += 1;
-            func_09AC5228((UnkObj_A *)o, 1, 0, 0);
+            func_09AC5228(o, 1, 0, 0);
         }
         break;
     case 6:
         if (func_0884FB38(D_089CC438, 0x155) == 1) {
             o->unk1D5 += 1;
-            func_09D1DFA8_em59((UnkObj_A *)o);
+            func_09D1DFA8_em59(o);
         }
         break;
     }

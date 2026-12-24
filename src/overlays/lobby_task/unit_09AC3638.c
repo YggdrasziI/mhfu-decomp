@@ -192,11 +192,11 @@ extern void func_09A9F840_lobby_task(char *, s32, s32);
 extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
 extern void func_09ABD158_lobby_task(UnkObj_A *, s32, s32, s32, s32);
 
-static inline void set_pos(char *p, s32 off, f32 x, f32 y, f32 z, f32 w) {
-    F32(p, off) = x;
-    F32(p, off + 4) = y;
-    F32(p, off + 8) = z;
-    F32(p, off + 12) = w;
+static inline void set_pos(UnkObj_A *p, s32 off, f32 x, f32 y, f32 z, f32 w) {
+    F32((char *)p, off) = x;
+    F32((char *)p, off + 4) = y;
+    F32((char *)p, off + 8) = z;
+    F32((char *)p, off + 12) = w;
 }
 
 static inline f32 f_abs(f32 x) {
@@ -206,182 +206,182 @@ static inline f32 f_abs(f32 x) {
     return x;
 }
 
-void func_09AC3638_lobby_task(char *p) {
+void func_09AC3638_lobby_task(UnkObj_A *p) {
     char *t;
     char *g;
 
-    if (U8(p, 0x1D5) >= 2 && S32(D_09CFBBF0, 8) == 2) {
+    if (p->unk1D5 >= 2 && S32(D_09CFBBF0, 8) == 2) {
         set_pos(p, 0x200, 11914.7002f, 1.0f, 11107.5f, 0.0f);
-        S32(p, 0x1F4) = 0xA6C6;
-        func_09ABD158_lobby_task((UnkObj_A *)p, 0x444, 0, 0xDE, 0);
+        p->unk1F4 = 0xA6C6;
+        func_09ABD158_lobby_task(p, 0x444, 0, 0xDE, 0);
         g = D_09CFBBF0;
         S32(g, 8) = 3;
-        U8(p, 0x1D5) = 0x1F;
+        p->unk1D5 = 0x1F;
     }
-    switch (U8(p, 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
         U8(D_09CFBBF0, 4) = 1;
-        U8(p, 0x4EE) = 0;
-        func_09ABD108_lobby_task((UnkObj_A *)p, 0x3E9, 4, 0, 0);
-        F32(p, 0x200) = 11941.0f;
-        F32(p, 0x204) = 1.0f;
-        F32(p, 0x208) = 11079.0f;
-        S32(p, 0x1F4) = 0x9555;
-        F32(p, 0x2CC) = F32(p, 0x204);
-        U8(p, 0x1D5)++;
+        p->unk4EE = 0;
+        func_09ABD108_lobby_task(p, 0x3E9, 4, 0, 0);
+        p->unk200 = 11941.0f;
+        p->unk204 = 1.0f;
+        p->unk208 = 11079.0f;
+        p->unk1F4 = 0x9555;
+        p->unk2CC = p->unk204;
+        p->unk1D5++;
         break;
     case 1:
         if (S32(D_09CFBBF0, 8) == 1) {
-            U8(p, 0x1D5)++;
+            p->unk1D5++;
         }
         break;
     case 2:
-        func_08865ADC((UnkObj_A *)p, 2, 0, 0);
-        F32(p, 0x244) = 10.0f;
-        F32(p, 0x254) = -1.5f;
-        U8(p, 0x1D5)++;
+        func_08865ADC(p, 2, 0, 0);
+        p->unk244 = 10.0f;
+        p->unk254 = -1.5f;
+        p->unk1D5++;
         break;
     case 3:
-        F32(p, 0x204) += F32(p, 0x244);
-        F32(p, 0x244) += F32(p, 0x254);
-        if (F32(p, 0x204) <= F32(p, 0x2CC)) {
-            func_08865ADC((UnkObj_A *)p, 0, 0, 0);
-            F32(p, 0x204) = F32(p, 0x2CC);
-            F32(p, 0x244) = 3.0f;
-            F32(p, 0x254) = -0.8f;
-            U8(p, 0x1D5)++;
+        p->unk204 += p->unk244;
+        p->unk244 += p->unk254;
+        if (p->unk204 <= p->unk2CC) {
+            func_08865ADC(p, 0, 0, 0);
+            p->unk204 = p->unk2CC;
+            p->unk244 = 3.0f;
+            p->unk254 = -0.8f;
+            p->unk1D5++;
         }
         break;
     case 4:
-        F32(p, 0x204) += F32(p, 0x244);
-        F32(p, 0x244) += F32(p, 0x254);
-        if (F32(p, 0x204) <= F32(p, 0x2CC)) {
-            F32(p, 0x204) = F32(p, 0x2CC);
-            F32(p, 0x244) = 2.0f;
-            F32(p, 0x254) = -0.8f;
-            U8(p, 0x1D5)++;
+        p->unk204 += p->unk244;
+        p->unk244 += p->unk254;
+        if (p->unk204 <= p->unk2CC) {
+            p->unk204 = p->unk2CC;
+            p->unk244 = 2.0f;
+            p->unk254 = -0.8f;
+            p->unk1D5++;
         }
         break;
     case 5:
-        F32(p, 0x204) += F32(p, 0x244);
-        F32(p, 0x244) += F32(p, 0x254);
-        if (F32(p, 0x204) <= F32(p, 0x2CC)) {
-            F32(p, 0x204) = F32(p, 0x2CC);
-            U8(p, 0x1D5)++;
+        p->unk204 += p->unk244;
+        p->unk244 += p->unk254;
+        if (p->unk204 <= p->unk2CC) {
+            p->unk204 = p->unk2CC;
+            p->unk1D5++;
         }
         break;
     case 6:
-        S32(p, 0x414) = 15;
-        U8(p, 0x1D5)++;
+        p->unk414 = 15;
+        p->unk1D5++;
         break;
     case 7:
-        if (--S32(p, 0x414) <= 0) {
-            U8(p, 0x1D5)++;
+        if (--p->unk414 <= 0) {
+            p->unk1D5++;
         }
         break;
     case 8:
         set_pos(p, 0x4B0, 12161.0f, 1.0f, 11169.0f, 0.0f);
-        func_09ABD108_lobby_task((UnkObj_A *)p, 0x3F4, 4, 0, 0);
-        U8(p, 0x1D5)++;
+        func_09ABD108_lobby_task(p, 0x3F4, 4, 0, 0);
+        p->unk1D5++;
     case 9:
-        S16(p, 0x320) = heading(VEC(p, 0x4B0), VEC(p, 0x200)) - S32(p, 0x1F4);
-        S16(p, 0x502) = S16(p, 0x320) / 10;
-        S32(p, 0x1F4) += S16(p, 0x502);
-        if (f_abs(vec_dist(VEC(p, 0x200), VEC(p, 0x4B0))) <= 50.0f) {
-            U8(p, 0x1D5)++;
+        S16((char *)p, 0x320) = heading(VEC((char *)p, 0x4B0), VEC((char *)p, 0x200)) - p->unk1F4;
+        p->unk502 = S16((char *)p, 0x320) / 10;
+        p->unk1F4 += p->unk502;
+        if (f_abs(vec_dist(VEC((char *)p, 0x200), VEC((char *)p, 0x4B0))) <= 50.0f) {
+            p->unk1D5++;
         }
         break;
     case 10:
-        func_09ABD108_lobby_task((UnkObj_A *)p, 0x417, 4, 0, 0);
-        U8(p, 0x1D5)++;
+        func_09ABD108_lobby_task(p, 0x417, 4, 0, 0);
+        p->unk1D5++;
         break;
     case 11:
-        if (!(U16(p, 0xBC) & 1)) {
-            U8(p, 0x1D5)++;
+        if (!(p->unkBC & 1)) {
+            p->unk1D5++;
         }
         break;
     case 12:
         set_pos(p, 0x4B0, 12021.0f, 1.0f, 11219.0f, 0.0f);
-        func_09ABD108_lobby_task((UnkObj_A *)p, 0x3F4, 6, 0, 0);
-        U8(p, 0x1D5)++;
+        func_09ABD108_lobby_task(p, 0x3F4, 6, 0, 0);
+        p->unk1D5++;
     case 13:
-        S16(p, 0x320) = heading(VEC(p, 0x4B0), VEC(p, 0x200)) - S32(p, 0x1F4);
-        S16(p, 0x502) = S16(p, 0x320) / 10 * 2;
-        S32(p, 0x1F4) += S16(p, 0x502);
-        if (f_abs(vec_dist(VEC(p, 0x200), VEC(p, 0x4B0))) <= 50.0f) {
-            U8(p, 0x1D5)++;
+        S16((char *)p, 0x320) = heading(VEC((char *)p, 0x4B0), VEC((char *)p, 0x200)) - p->unk1F4;
+        p->unk502 = S16((char *)p, 0x320) / 10 * 2;
+        p->unk1F4 += p->unk502;
+        if (f_abs(vec_dist(VEC((char *)p, 0x200), VEC((char *)p, 0x4B0))) <= 50.0f) {
+            p->unk1D5++;
         }
         break;
     case 14:
-        func_09ABD108_lobby_task((UnkObj_A *)p, 0x417, 4, 0, 0);
-        U8(p, 0x1D5)++;
+        func_09ABD108_lobby_task(p, 0x417, 4, 0, 0);
+        p->unk1D5++;
         break;
     case 15:
-        if (func_08864348(p + 0x80, 0, 64.0f)) {
-            U8(p, 0x1D5)++;
+        if (func_08864348(p->unk80, 0, 64.0f)) {
+            p->unk1D5++;
         }
         break;
     case 16:
         set_pos(p, 0x4B0, 12121.0f, 1.0f, 11019.0f, 0.0f);
-        func_09ABD108_lobby_task((UnkObj_A *)p, 0x3F4, 6, 0, 0);
-        U8(p, 0x1D5)++;
+        func_09ABD108_lobby_task(p, 0x3F4, 6, 0, 0);
+        p->unk1D5++;
     case 17:
-        S16(p, 0x320) = heading(VEC(p, 0x4B0), VEC(p, 0x200)) - S32(p, 0x1F4);
-        S16(p, 0x502) = S16(p, 0x320) / 10;
-        S32(p, 0x1F4) += S16(p, 0x502);
-        if (f_abs(vec_dist(VEC(p, 0x200), VEC(p, 0x4B0))) <= 50.0f) {
-            U8(p, 0x1D5)++;
+        S16((char *)p, 0x320) = heading(VEC((char *)p, 0x4B0), VEC((char *)p, 0x200)) - p->unk1F4;
+        p->unk502 = S16((char *)p, 0x320) / 10;
+        p->unk1F4 += p->unk502;
+        if (f_abs(vec_dist(VEC((char *)p, 0x200), VEC((char *)p, 0x4B0))) <= 50.0f) {
+            p->unk1D5++;
         }
         break;
     case 18:
-        func_09ABD108_lobby_task((UnkObj_A *)p, 0x417, 4, 0, 0);
-        U8(p, 0x1D5)++;
+        func_09ABD108_lobby_task(p, 0x417, 4, 0, 0);
+        p->unk1D5++;
         break;
     case 19:
-        if (!(U16(p, 0xBC) & 1)) {
-            U8(p, 0x1D5) = 0x18;
+        if (!(p->unkBC & 1)) {
+            p->unk1D5 = 0x18;
         }
         break;
     case 24:
         set_pos(p, 0x4B0, 11941.0f, 1.0f, 11079.0f, 0.0f);
-        func_09ABD108_lobby_task((UnkObj_A *)p, 0x3F4, 6, 0, 0);
-        U8(p, 0x1D5)++;
+        func_09ABD108_lobby_task(p, 0x3F4, 6, 0, 0);
+        p->unk1D5++;
     case 25:
-        S16(p, 0x320) = heading(VEC(p, 0x4B0), VEC(p, 0x200)) - S32(p, 0x1F4);
-        S16(p, 0x502) = S16(p, 0x320) / 10;
-        S32(p, 0x1F4) += S16(p, 0x502);
-        if (f_abs(vec_dist(VEC(p, 0x200), VEC(p, 0x4B0))) <= 50.0f) {
-            U8(p, 0x1D5)++;
+        S16((char *)p, 0x320) = heading(VEC((char *)p, 0x4B0), VEC((char *)p, 0x200)) - p->unk1F4;
+        p->unk502 = S16((char *)p, 0x320) / 10;
+        p->unk1F4 += p->unk502;
+        if (f_abs(vec_dist(VEC((char *)p, 0x200), VEC((char *)p, 0x4B0))) <= 50.0f) {
+            p->unk1D5++;
         }
         break;
     case 26:
         t = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-        S16(p, 0x320) = heading(VEC(t, 0x200), VEC(p, 0x200)) - S32(p, 0x1F4);
-        S16(p, 0x502) = S16(p, 0x320) / 10;
-        S16(p, 0x504) = 10;
-        func_09ABD108_lobby_task((UnkObj_A *)p, 0x3E9, 4, 0, 0);
-        U8(p, 0x1D5)++;
+        S16((char *)p, 0x320) = heading(VEC(t, 0x200), VEC((char *)p, 0x200)) - p->unk1F4;
+        p->unk502 = S16((char *)p, 0x320) / 10;
+        S16((char *)p, 0x504) = 10;
+        func_09ABD108_lobby_task(p, 0x3E9, 4, 0, 0);
+        p->unk1D5++;
         break;
     case 27:
-        S32(p, 0x1F4) += S16(p, 0x502);
-        if (--S16(p, 0x504) <= 0) {
-            U8(p, 0x1D5)++;
+        p->unk1F4 += p->unk502;
+        if (--S16((char *)p, 0x504) <= 0) {
+            p->unk1D5++;
         }
         break;
     case 28:
-        func_09ABD108_lobby_task((UnkObj_A *)p, 0x444, 4, 0, 0);
-        U8(p, 0x1D5)++;
+        func_09ABD108_lobby_task(p, 0x444, 4, 0, 0);
+        p->unk1D5++;
         break;
     case 29:
-        if (func_08864348(p + 0x80, 0, 222.0f)) {
-            func_09A95C08_lobby_task(D_09B22D70_lobby_task, p);
+        if (func_08864348(p->unk80, 0, 222.0f)) {
+            func_09A95C08_lobby_task(D_09B22D70_lobby_task, (char *)p);
             func_09A9F840_lobby_task(D_09B22D70_lobby_task, 0xC, 0);
-            U8(p, 0x1D5)++;
+            p->unk1D5++;
         }
         break;
     case 30:
         if (func_09A9F0C0_lobby_task(D_09B22D70_lobby_task, 0) == 0) {
-            U8(p, 0x1D5)++;
+            p->unk1D5++;
         }
         break;
     case 31:

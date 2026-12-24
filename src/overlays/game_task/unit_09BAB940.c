@@ -52,7 +52,7 @@ void func_09BAB940_game_task(UnkObj_A *p, s32 arg1) {
             func_088D5C74(p, 0x57B, 4, 0);
             func_08865CEC(p, 0);
             func_09B62E48_game_task(D_09C18FD0_game_task, p, 0x3B, 0);
-            *(s16 *)&p->pad462[6] = 0x28;
+            *(s16 *)((char *)p + 0x468) = 0x28;
             break;
         case 1:
         case 2:
@@ -84,7 +84,7 @@ void func_09BAB940_game_task(UnkObj_A *p, s32 arg1) {
                 }
                 func_08865CEC(p, 0);
                 func_09A6F4C0_game_task(p, 0, 1, 0);
-                *(s16 *)&p->pad462[6] = 0x28;
+                *(s16 *)((char *)p + 0x468) = 0x28;
                 break;
             case 1:
                 if (!(p->unkBC & 1)) {

@@ -1,6 +1,7 @@
 /* unit_09C7F6D8: 0x09C7F6D8-0x09C813C0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C7F6D8_game_sub.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* unit_09C7F6D8: 0x09C7F6D8-0x09C813C0, overlay game_sub.ovl (ULES01213)
@@ -51,15 +52,6 @@ struct C {
 };
 typedef void (C::*PMF)();
 
-typedef struct Owner {
-    char pad0[0x1E8];
-    u8 b1E8;            /* 0x1E8 */
-    char pad1E9[0x204 - 0x1E9];
-    f32 f204;           /* 0x204 */
-    char pad208[0x228 - 0x208];
-    f32 f228;           /* 0x228 */
-} Owner;
-
 typedef struct Ent {
     char *obj;          /* 0x00 */
     s16 h4;             /* 0x04 */
@@ -75,7 +67,7 @@ typedef struct Ent {
 
 typedef struct Obj {
     char pad0[0xC];
-    Owner *owner;       /* 0x0C */
+    UnkObj_A *owner;       /* 0x0C */
     Vec pos;            /* 0x10 */
     char pad20[4];
     u8 kind;            /* 0x24 */
@@ -107,7 +99,7 @@ extern s16 D_09CED0C0_game_sub[];
 
 extern u16 func_088900C4(char *, s32);
 extern f32 func_088526B4(Unk089CC438 *);
-extern Mtx *func_08865F68(Owner *, s32);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern char *func_09C336F0_game_sub(char *p, u8 count, u8 val, u8 mode);
 extern void func_09C56DF8_game_sub(char *p, Obj *v);
 extern s32 func_09C85818_game_sub(Obj *);
@@ -282,21 +274,21 @@ void func_09C7F6D8_game_sub(Obj *o) {
         o->pos.z = o->pos.z + tmp.z;
         break;
     case 1:
-        o->b2B = o->owner->b1E8;
+        o->b2B = o->owner->unk1E8;
         tmp.x = 0.0f;
         if (o->b2B == 2 || o->b2B == 0x24 || o->b2B == 0x47) {
-            func_08865F68(o->owner, 0x33);
+            func_08865F68((UnkObj_A *)o->owner, 0x33);
             tmp.y = -41.8f;
             tmp.z = 50.0f;
         } else if (o->b2B == 0x3F) {
-            mtx_copy(&m, func_08865F68(o->owner, 0x13));
+            mtx_copy(&m, func_08865F68((UnkObj_A *)o->owner, 0x13));
             tmp.y = -50.0f;
             tmp.z = 50.0f;
         } else if (o->b2B == 1 || o->b2B == 0x2A || o->b2B == 0x25 || o->b2B == 0xB || o->b2B == 0x29 || o->b2B == 0x31) {
-            func_08865F68(o->owner, 0x22);
+            func_08865F68((UnkObj_A *)o->owner, 0x22);
             tmp.z = 80.0f;
         } else {
-            func_08865F68(o->owner, 0x22);
+            func_08865F68((UnkObj_A *)o->owner, 0x22);
             tmp.y = -80.0f;
             tmp.z = 80.0f;
         }
@@ -304,21 +296,21 @@ void func_09C7F6D8_game_sub(Obj *o) {
         o->pos.x = o->pos.x + tmp.x;
         o->pos.y = o->pos.y + tmp.y;
         o->pos.z = o->pos.z + tmp.z;
-        o->h3A = o->owner->f204;
+        o->h3A = o->owner->unk204;
         break;
     case 2:
-        o->b2B = o->owner->b1E8;
+        o->b2B = o->owner->unk1E8;
         tmp.x = 0.0f;
         if (o->b2B == 2 || o->b2B == 0x24 || o->b2B == 0x47) {
-            mp = func_08865F68(o->owner, 0x33);
+            mp = func_08865F68((UnkObj_A *)o->owner, 0x33);
             tmp.y = -91.6f;
             tmp.z = 132.8f;
         } else if (o->b2B == 0x3F) {
-            mtx_copy(&m, func_08865F68(o->owner, 0x13));
+            mtx_copy(&m, func_08865F68((UnkObj_A *)o->owner, 0x13));
             tmp.y = -50.0f;
             tmp.z = 50.0f;
         } else {
-            mp = func_08865F68(o->owner, 0x22);
+            mp = func_08865F68((UnkObj_A *)o->owner, 0x22);
             tmp.y = -80.0f;
             tmp.z = 120.0f;
         }
@@ -326,7 +318,7 @@ void func_09C7F6D8_game_sub(Obj *o) {
         o->pos.x = o->pos.x + tmp.x;
         o->pos.y = o->pos.y + tmp.y;
         o->pos.z = o->pos.z + tmp.z;
-        o->h3A = o->owner->f204;
+        o->h3A = o->owner->unk204;
         break;
     case 3:
         if (o->b29 == 0) {
@@ -350,13 +342,13 @@ void func_09C7F6D8_game_sub(Obj *o) {
         o->h3A = func_088900C4(D_08A631A0, 1);
         break;
     case 0xC: {
-        Owner *ow;
+        UnkObj_A *ow;
         Mtx *mq;
         ow = o->owner;
         mq = func_08865F68(ow, o->h3A);
         tmp.x = 0.0f;
         tmp.y = 0.0f;
-        tmp.z = 50.0f * o->owner->f228;
+        tmp.z = 50.0f * o->owner->unk228;
         vec_xform(mq, &tmp, &tmp);
         tmp.x = tmp.x + o->pos.x;
         tmp.y = tmp.y + o->pos.y;
@@ -367,11 +359,11 @@ void func_09C7F6D8_game_sub(Obj *o) {
         o->pos.x = o->pos.x * 10.0f;
         o->pos.y = o->pos.y * 10.0f;
         o->pos.z = o->pos.z * 10.0f;
-        o->b2B = o->owner->b1E8;
+        o->b2B = o->owner->unk1E8;
         break;
     }
     case 0xE:
-        o->b2B = o->owner->b1E8;
+        o->b2B = o->owner->unk1E8;
         o->f3C = o->f3C * 2.0f;
         break;
     case 5:

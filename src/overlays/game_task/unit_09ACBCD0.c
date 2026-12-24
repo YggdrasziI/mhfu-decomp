@@ -44,7 +44,7 @@ s32 func_09ACBCD0_game_task(UnkObj_A *obj, s32 kind, s32 arg2, s32 arg3, f32 x, 
         v.y = y;
         v.z = z;
         v.w = w;
-        ret = func_08883B54(D_08A62D8C, *(u8 *)&obj->pad5F6[0], arg2,
+        ret = func_08883B54(D_08A62D8C, obj->unk5F6, arg2,
                             D_089AA1C8[obj->unk1E8], func_08866284(obj), arg3, &v,
                             D_089AB79C[obj->unk1E8], obj->unk40C,
                             obj->unk5F4, 0);

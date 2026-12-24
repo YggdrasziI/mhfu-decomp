@@ -2,33 +2,29 @@
  * Bounds (hypothesis): one function, func_09B07DF0_game_task.
  * Owns the jump table jtbl_09C0DD90_game_task (21 entries).
  */
+#include "unk_objects.h"
 
 typedef unsigned char u8;
 typedef int s32;
 
-typedef struct Obj {
-    char pad0[0x299];
-    u8 b299;                /* 0x299 */
-} Obj;
+extern void func_09B07F58_game_task(UnkObj_A *, s32);
+extern void func_09B07FF0_game_task(UnkObj_A *, s32);
+extern void func_09B08070_game_task(UnkObj_A *, s32);
+extern void func_09B080D8_game_task(UnkObj_A *, s32);
+extern void func_09B08208_game_task(UnkObj_A *, s32);
+extern void func_09B08270_game_task(UnkObj_A *, s32);
+extern void func_09B082D8_game_task(UnkObj_A *, s32);
+extern void func_09B08340_game_task(UnkObj_A *, s32);
+extern void func_09B08420_game_task(UnkObj_A *, s32);
+extern void func_09B084A8_game_task(UnkObj_A *, s32);
+extern void func_09B08518_game_task(UnkObj_A *, s32);
+extern void func_09B085A8_game_task(UnkObj_A *, s32);
+extern void func_09B08628_game_task(UnkObj_A *, s32);
+extern void func_09B086A8_game_task(UnkObj_A *, s32);
+extern void func_09B08718_game_task(UnkObj_A *, s32, s32);
 
-extern void func_09B07F58_game_task(Obj *, s32);
-extern void func_09B07FF0_game_task(Obj *, s32);
-extern void func_09B08070_game_task(Obj *, s32);
-extern void func_09B080D8_game_task(Obj *, s32);
-extern void func_09B08208_game_task(Obj *, s32);
-extern void func_09B08270_game_task(Obj *, s32);
-extern void func_09B082D8_game_task(Obj *, s32);
-extern void func_09B08340_game_task(Obj *, s32);
-extern void func_09B08420_game_task(Obj *, s32);
-extern void func_09B084A8_game_task(Obj *, s32);
-extern void func_09B08518_game_task(Obj *, s32);
-extern void func_09B085A8_game_task(Obj *, s32);
-extern void func_09B08628_game_task(Obj *, s32);
-extern void func_09B086A8_game_task(Obj *, s32);
-extern void func_09B08718_game_task(Obj *, s32, s32);
-
-void func_09B07DF0_game_task(Obj *obj, s32 arg1) {
-    switch (obj->b299) {
+void func_09B07DF0_game_task(UnkObj_A *obj, s32 arg1) {
+    switch (obj->unk299) {
     case 0:
         func_09B07F58_game_task(obj, arg1);
         break;

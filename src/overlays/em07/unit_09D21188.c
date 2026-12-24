@@ -11,19 +11,19 @@ extern void func_09D20A68_em07(void *);
 extern void func_09D20E30_em07(UnkObj_A *);
 extern void func_09D21128_em07(UnkObj_A *);
 
-void func_09D21188_em07(char *arg0) {
+void func_09D21188_em07(UnkObj_A *arg0) {
     u8 temp_a1;
 
-    temp_a1 = *(u8 *)(arg0 + 0x299);
+    temp_a1 = arg0->unk299;
     switch (temp_a1) {                              /* irregular */
     case 0:
-        func_09D20A68_em07(arg0);
+        func_09D20A68_em07((char *)arg0);
         return;
     case 1:
-        func_09D20E30_em07((UnkObj_A *)arg0);
+        func_09D20E30_em07(arg0);
         return;
     case 153:
-        func_09D21128_em07((UnkObj_A *)arg0);
+        func_09D21128_em07(arg0);
         return;
     }
 }

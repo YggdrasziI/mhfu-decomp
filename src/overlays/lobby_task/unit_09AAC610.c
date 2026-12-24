@@ -32,7 +32,7 @@ void func_09AAC610_lobby_task(UnkObj_A *p) {
     case 2:
     default:
         if ((s32)(p->unk1E6 == D_089CC438->unk28) == 1) {
-            if (*(s32 *)((char *)p + 0x484) & 0x60F0) {
+            if (p->unk484 & 0x60F0) {
                 func_09AAEEA8_lobby_task(p, 0, 0x17);
             }
         }

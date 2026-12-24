@@ -6,6 +6,7 @@
  * 0x09C104E0 (19) and a pointer to virtual member, 12 bytes, 8-aligned:
  * 0x09C0ABB0 {0, 0x10, 0} (v10). Names are hypotheses read from the code.
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -43,19 +44,6 @@ typedef struct Node {
     PMF pm;         /* 0x34 */
 } Node;
 
-typedef struct Owner {
-    char pad0[0x1E8];
-    u8 b1E8;        /* 0x1E8 */
-    char pad1E9[0xB];
-    s32 w1F4;       /* 0x1F4 */
-    char pad1F8[0x28];
-    f32 f220;       /* 0x220 */
-    char pad224[0xA8];
-    f32 f2CC;       /* 0x2CC */
-    char pad2D0[0x54];
-    u16 h324;       /* 0x324 */
-} Owner;
-
 typedef struct Part {
     u8 type;        /* 0x00 */
     u8 b1;
@@ -91,7 +79,7 @@ struct Obj {
     char pad0[0xD];
     u8 kind;        /* 0x0D */
     char padE[2];
-    Owner *owner;   /* 0x10 */
+    UnkObj_A *owner;   /* 0x10 */
     char pad14[4];
     u16 id;         /* 0x18 */
     char pad1A[2];
@@ -134,8 +122,8 @@ extern Vec D_09C09910_game_task[];
 extern u16 D_09C09E50_game_task[];
 extern s16 D_09C09E68_game_task[];
 extern F3 D_09C0AAC8_game_task[];
-extern s32 func_08866284(Owner *);
-extern s32 func_09ACB3E0_game_task(Owner *, s32, s32, s32, s32, Vec *, s32);
+extern s32 func_08866284(UnkObj_A *);
+extern s32 func_09ACB3E0_game_task(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 extern f32 func_088575C0(Unk089CC438 *, Vec *, Vec *);
 extern void func_08884C9C(char *, f32);
 extern u16 func_088900C4(char *, s32);
@@ -156,8 +144,8 @@ static inline void set_owner(Node *n, Obj *o, PMF pm) {
     }
 }
 
-static inline void sound(Owner *e, s32 id, Vec *pos, s32 flag) {
-    func_09ACB3E0_game_task(e, id, D_089AA1C8[e->b1E8], func_08866284(e), 0, pos, flag);
+static inline void sound(UnkObj_A *e, s32 id, Vec *pos, s32 flag) {
+    func_09ACB3E0_game_task(e, id, D_089AA1C8[e->unk1E8], func_08866284(e), 0, pos, flag);
 }
 
 static inline u16 cur_id(Unk089CC438 *g) {
@@ -201,7 +189,7 @@ static inline u16 conv_id(u16 id) {
 
 void func_09B92C20_game_task(Obj *o) {
     Part *p;
-    Owner *e = o->owner;
+    UnkObj_A *e = o->owner;
     Sub *sub = &o->sub;
     s16 i;
     s16 n;
@@ -215,8 +203,8 @@ void func_09B92C20_game_task(Obj *o) {
     case 4:
     case 0xB:
     case 0x11:
-        sub->h4 = o->angY - e->w1F4;
-        sub->h0 = e->h324;
+        sub->h4 = o->angY - e->unk1F4;
+        sub->h0 = e->unk324;
         break;
     case 6:
         o->h66 = o->angY + 0x8000;
@@ -236,9 +224,9 @@ void func_09B92C20_game_task(Obj *o) {
         break;
     case 0xA:
         sub->h2 = o->angX;
-        sub->h4 = o->angY - e->w1F4;
-        sub->h0 = e->h324;
-        sub->f8 = e->f2CC;
+        sub->h4 = o->angY - e->unk1F4;
+        sub->h0 = e->unk324;
+        sub->f8 = e->unk2CC;
         func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, &o->vel, &o->old));
         sound(e, 0x3A, &o->old, 0x11);
         break;
@@ -259,7 +247,7 @@ void func_09B92C20_game_task(Obj *o) {
         p->h4C = 0;
         p->type = i;
         p->b5B = 0;
-        p->scale = e->f220;
+        p->scale = e->unk220;
         p->b1 = 1;
         p->b5A = 1;
         p->h4E = 0;
@@ -411,7 +399,7 @@ void func_09B92C20_game_task(Obj *o) {
             break;
         case 6:
             func_09B9A4E8_game_task(o, p);
-            p->pos.y = e->f2CC;
+            p->pos.y = e->unk2CC;
             break;
         case 7: {
             F3 v __attribute__((aligned(16)));

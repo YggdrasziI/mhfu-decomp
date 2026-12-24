@@ -32,7 +32,7 @@ void func_09B00D50_game_task(UnkObj_A *p) {
             func_09AC5228_game_task(p, 13, 0, 0);
         }
         if (p->unk544 == 1) {
-            *(u16 *)&p->pad27C[0] |= 0x80;
+            p->unk27C |= 0x80;
         }
         break;
     case 1:

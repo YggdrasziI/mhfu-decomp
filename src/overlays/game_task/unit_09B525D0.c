@@ -18,13 +18,13 @@ void func_09B525D0_game_task(UnkObj_A *p, s32 mode) {
         switch (mode) {
         case 0:
         default:
-            func_09AC5228_game_task((UnkObj_A *)p, 2, 0, 0);
+            func_09AC5228_game_task(p, 2, 0, 0);
             break;
         case 1:
-            func_09AC5228_game_task((UnkObj_A *)p, 3, 0, 0);
+            func_09AC5228_game_task(p, 3, 0, 0);
             break;
         case 2:
-            func_09AC5228_game_task((UnkObj_A *)p, 6, 0, 0);
+            func_09AC5228_game_task(p, 6, 0, 0);
             p->unk414 = 90;
             break;
         }
@@ -41,11 +41,11 @@ void func_09B525D0_game_task(UnkObj_A *p, s32 mode) {
                 break;
             }
             if ((s32)((f & 1) != 0) == 0) {
-                func_09B52478_game_task((UnkObj_A *)p);
+                func_09B52478_game_task(p);
             }
         } else {
             if (--p->unk414 <= 0) {
-                func_09B52478_game_task((UnkObj_A *)p);
+                func_09B52478_game_task(p);
             }
         }
         break;

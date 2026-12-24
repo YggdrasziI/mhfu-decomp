@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09BB4E18_game_task.
  * It owns the jump table jtbl_09C10C80_game_task (21 words).
  */
+#include "unk_objects.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -11,23 +12,18 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Obj {
-    char pad0[0x299];
-    u8 b299;
-} Obj;
+extern void func_09BB4F80_game_task(UnkObj_A *, s32);
+extern void func_09BB5340_game_task(UnkObj_A *, s32);
+extern void func_09BB5730_game_task(UnkObj_A *, s32);
+extern void func_09BB5AA8_game_task(UnkObj_A *);
+extern void func_09BB5BC8_game_task(UnkObj_A *, s32);
+extern void func_09BB5DD8_game_task(UnkObj_A *);
+extern void func_09BB5F40_game_task(UnkObj_A *, s32);
+extern void func_09BB62C8_game_task(UnkObj_A *);
+extern void func_09BB6358_game_task(UnkObj_A *);
 
-extern void func_09BB4F80_game_task(Obj *, s32);
-extern void func_09BB5340_game_task(Obj *, s32);
-extern void func_09BB5730_game_task(Obj *, s32);
-extern void func_09BB5AA8_game_task(Obj *);
-extern void func_09BB5BC8_game_task(Obj *, s32);
-extern void func_09BB5DD8_game_task(Obj *);
-extern void func_09BB5F40_game_task(Obj *, s32);
-extern void func_09BB62C8_game_task(Obj *);
-extern void func_09BB6358_game_task(Obj *);
-
-void func_09BB4E18_game_task(Obj *p) {
-    switch (p->b299) {
+void func_09BB4E18_game_task(UnkObj_A *p) {
+    switch (p->unk299) {
     case 0:
         func_09BB4F80_game_task(p, 0);
         break;

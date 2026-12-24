@@ -17,7 +17,7 @@ extern char *func_088DCEBC(s32, s32);
 extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, u16 arg2, u8 arg3);
 
 void func_09D3D080_em75(UnkObj_A *p, u16 a1, u8 a2) {
-    u8 *s = (u8 *)((char *)p + 0x790);
+    u8 *s = (u8 *)(p->unk790);
 
     func_088DCEBC(D_09A4F0C4, p->unk542);
     p->unk4B0 = 1.0f;

@@ -14,6 +14,7 @@
  * h3C into a block local first; the loop runs in the else arm of the
  * lifetime test (fills the `b` slot of the second pointer-to-member store).
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -63,18 +64,9 @@ typedef struct Ent {
     char pad44[0xC];
 } Ent;
 
-typedef struct Owner {
-    char pad0[4];
-    u32 flags;          /* 0x004 */
-    char pad8[0x1E8 - 8];
-    u8 b1E8;            /* 0x1E8 */
-    char pad1E9[0x2CC - 0x1E9];
-    f32 f2CC;           /* 0x2CC */
-} Owner;
-
 typedef struct Obj {
     char pad0[0xC];
-    Owner *owner;       /* 0x0C */
+    UnkObj_A *owner;       /* 0x0C */
     Vec pos;            /* 0x10 */
     char pad20[4];
     u8 kind;            /* 0x24 */
@@ -311,7 +303,7 @@ extern char *D_09CEAE70_game_sub[];
 
 extern void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
 extern void func_08852618(Unk089CC438 *arg0, char *k, f32 *out, f32 t);
-extern Mtx *func_08865F68(Owner *, s32);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern s32 func_09C1C108_game_sub(char *);
 
 void func_09C71328_game_sub(Obj *o) {
@@ -442,8 +434,8 @@ void func_09C71328_game_sub(Obj *o) {
             }
             if (e->timer == 1) {
                 if (o->kind == 0xD) {
-                    if ((s32)((o->owner->flags & 1) != 0) != 0) {
-                    m = func_08865F68(o->owner, 2);
+                    if ((s32)((o->owner->unk4 & 1) != 0) != 0) {
+                    m = func_08865F68((UnkObj_A *)o->owner, 2);
                     e->v10.x = m->r[3].x;
                     e->v10.y = m->r[3].y;
                     e->v10.z = m->r[3].z;
@@ -451,7 +443,7 @@ void func_09C71328_game_sub(Obj *o) {
                     v.z = 1.0f;
                     v.y = 0.0f;
                     v.x = 0.0f;
-                    e->v10.y = o->owner->f2CC;
+                    e->v10.y = o->owner->unk2CC;
                     to_world(m, &v, &out);
                     e->h38 = (u16)(s32)(0.5f + 65536.0f * yaw(&out, m) / 6.2831855f) + 0x6000;
                     } else {
@@ -588,7 +580,7 @@ void func_09C71328_game_sub(Obj *o) {
                     break;
                 case 0x15:
                     vec_set(&tmp, 0.0f, 0.0f, 30.0f, 0.0f);
-                    if (o->owner != 0 && is_clear(o) == 1 && o->owner->b1E8 == 8) {
+                    if (o->owner != 0 && is_clear(o) == 1 && o->owner->unk1E8 == 8) {
                         tmp.z = 60.0f;
                     }
                     vec_xform((Mtx *)(D_089CBBE4 + 0xC80), &tmp);

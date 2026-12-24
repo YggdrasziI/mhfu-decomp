@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D36A08_em75.
  * Same code as func_09D2A508_em01 (src/overlays/em01/unit_09D2A508.c) with other symbols.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_09D36A08_em75 (em01.ovl, ULES01213) */
@@ -14,7 +15,7 @@ typedef unsigned char u8;
 extern Unk089CC438 *D_089CC438;
 extern u16 D_09CE4808[];
 
-extern void func_09D33EA0_em75(char *self);
+extern void func_09D33EA0_em75(UnkObj_A *self);
 extern void func_09D340F8_em75(char *self);
 extern void func_09D34390_em75(char *self);
 extern void func_09D34528_em75(char *self);
@@ -40,7 +41,7 @@ void func_09D36A08_em75(char *self) {
     }
     switch (*(u8 *)(self + 0x298)) {
     case 0:
-        func_09D33EA0_em75(self);
+        func_09D33EA0_em75((UnkObj_A *)self);
         break;
     case 1:
         func_09D340F8_em75(self);

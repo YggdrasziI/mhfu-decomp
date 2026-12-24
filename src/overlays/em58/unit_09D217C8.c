@@ -20,7 +20,7 @@ typedef struct {
 } Work790;
 
 void func_09D217C8_em58(UnkObj_A *self) {
-    Work790 *work = (Work790 *)((u8 *)self + 0x790);
+    Work790 *work = (Work790 *)(self->unk790);
 
     if (work->unk58 > 0) {
         work->unk58--;

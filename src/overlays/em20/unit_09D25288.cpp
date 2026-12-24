@@ -139,10 +139,10 @@ extern "C" void func_09D25288_em20(UnkObj_A *p) {
         idx = k;
         e = &v[idx];
         p->unk508 = p->unk506 = 2;
-        *(u16 *)&p->pad504[0] = idx;
+        p->unk504 = idx;
         p->unk50A = p->unk506;
-        *(u16 *)&p->pad50C[0] = p->unk508;
-        p->unk50E = *(u16 *)&p->pad504[0];
+        p->unk50C = p->unk508;
+        p->unk50E = p->unk504;
         p->unk5D0 = e->x;
         p->unk5D4 = e->y;
         p->unk5D8 = e->z;

@@ -272,7 +272,7 @@ void func_09AC4938_lobby_task(UnkObj_A *obj) {
     case 2:
         if (flag1000(pl) == 1) {
             vec_sub((Vec *)(pl + 0x200), (Vec *)&obj->unk200, (Vec *)&obj->unk4B0);
-            *(s16 *)&obj->pad4D4[0] = *(s32 *)(pl + 0x1F4);
+            obj->unk4D4 = *(s32 *)(pl + 0x1F4);
             (obj->unk1D5)++;
         }
         break;
@@ -289,7 +289,7 @@ void func_09AC4938_lobby_task(UnkObj_A *obj) {
             f32 ang;
             s16 d;
 
-            d = *(s32 *)(pl + 0x1F4) - *(s16 *)&obj->pad4D4[0];
+            d = *(s32 *)(pl + 0x1F4) - obj->unk4D4;
             ang = 9.58738019107841e-05f * (f32)(d & 0xFFFF);
             mtx_rot_y(&m, ang);
             vec_xform(&off, &m, (Vec *)&obj->unk4B0);

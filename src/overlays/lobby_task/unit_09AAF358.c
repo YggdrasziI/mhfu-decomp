@@ -1,7 +1,7 @@
 /* unit_09AAF358: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AAF358_lobby_task.
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -151,15 +151,15 @@ static inline u8 in_range(u16 lim, s32 d) {
     return 0;
 }
 
-u8 func_09AAF358_lobby_task(char *p, Vec *q, s32 deg) {
+u8 func_09AAF358_lobby_task(UnkObj_A *p, Vec *q, s32 deg) {
     Vec v;
     u16 lim;
 
     lim = (s32)(0.5f + 65536.0f * deg / 360.0f);
-    v.x = *(f32 *)(p + 0x200) - q->x;
+    v.x = p->unk200 - q->x;
     v.y = 0.0f;
-    v.z = *(f32 *)(p + 0x208) - q->z;
+    v.z = p->unk208 - q->z;
     v.w = 0.0f;
     vec_normalize(&v);
-    return in_range(lim, (u16)(*(s32 *)(p + 0x1F4) - (u16)(to_angle(atan2_vfpu(-v.z, v.x)) + 0x4000)));
+    return in_range(lim, (u16)(p->unk1F4 - (u16)(to_angle(atan2_vfpu(-v.z, v.x)) + 0x4000)));
 }

@@ -11,22 +11,22 @@ void func_09D1F580_em07(UnkObj_A *arg0);
 void func_09D1F640_em07(UnkObj_A *arg0);
 void func_09D1F778_em07(UnkObj_A *arg0);
 
-void func_09D1F8B0_em07(void *arg0) {
-    switch (*(u8 *)((char *)arg0 + 0x299)) {
+void func_09D1F8B0_em07(UnkObj_A *arg0) {
+    switch (arg0->unk299) {
     case 0:
-        func_09D1F230_em07((UnkObj_A *)arg0);
+        func_09D1F230_em07((UnkObj_A *)(void *)arg0);
         break;
     case 2:
-        func_09D1F310_em07((UnkObj_A *)arg0);
+        func_09D1F310_em07((UnkObj_A *)(void *)arg0);
         break;
     case 0x10:
-        func_09D1F580_em07((UnkObj_A *)arg0);
+        func_09D1F580_em07((UnkObj_A *)(void *)arg0);
         break;
     case 0x12:
-        func_09D1F640_em07((UnkObj_A *)arg0);
+        func_09D1F640_em07((UnkObj_A *)(void *)arg0);
         break;
     case 0x13:
-        func_09D1F778_em07((UnkObj_A *)arg0);
+        func_09D1F778_em07((UnkObj_A *)(void *)arg0);
         break;
     }
 }

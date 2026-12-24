@@ -10,7 +10,7 @@ typedef unsigned char u8;
 extern void func_09AD0F70_game_task(UnkObj_A *, u8, u8);
 
 void func_09AFE970_game_task(UnkObj_A *p, u8 mode) {
-    u8 *q = (u8 *)((char *)p + 0x790);
+    u8 *q = (u8 *)(p->unk790);
 
     switch (mode) {
     case 2:

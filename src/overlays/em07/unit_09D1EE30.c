@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09D1EE30_em07.
  * Close to func_09D1EF48_em07 (src/overlays/em07/unit_09D1EF48.c).
  */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -12,44 +14,29 @@ typedef struct Ent {
     char pad2[2];
 } Ent;
 
-typedef struct Obj {
-    char pad[0x80];
-    Ent ent[3];
-    char pad2[0x1D5 - 0x140];
-    u8 state;
-    char pad3[0x280 - 0x1D6];
-    u8 b280;
-    char pad4[0x410 - 0x281];
-    s32 flags410;
-    char pad5[0x4C0 - 0x414];
-    u8 b4C0;
-    char pad6[0x523 - 0x4C1];
-    u8 b523;
-} Obj;
+extern void func_09AC5228(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
+extern void func_09D1EC00_em07(UnkObj_A *p);
 
-extern void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
-extern void func_09D1EC00_em07(Obj *p);
-
-static inline s32 is_set(Obj *p, s32 i) {
-    return (p->ent[i].flags & 1) ? 1 : 0;
+static inline s32 is_set(UnkObj_A *p, s32 i) {
+    return (((Ent *)p->unk80)[i].flags & 1) ? 1 : 0;
 }
 
-void func_09D1EE30_em07(Obj *p) {
-    p->b4C0 = 5;
-    p->b523 = 5;
-    switch (p->state) {
+void func_09D1EE30_em07(UnkObj_A *p) {
+    p->unk4C0 = 5;
+    p->unk523 = 5;
+    switch (p->unk1D5) {
     case 0:
-        p->state++;
-        p->flags410 &= ~2;
-        p->b280 = 1;
+        p->unk1D5++;
+        p->unk410 &= ~2;
+        p->unk280 = 1;
         func_09AC5228(p, 8, 0, 0);
         break;
     case 1:
         if (!is_set(p, 0)) {
-            p->state++;
-            p->b280 = 0;
-            p->b4C0 = 0;
-            p->b523 = 0;
+            p->unk1D5++;
+            p->unk280 = 0;
+            p->unk4C0 = 0;
+            p->unk523 = 0;
             func_09D1EC00_em07(p);
         }
         break;

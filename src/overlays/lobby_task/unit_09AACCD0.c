@@ -175,7 +175,7 @@ void func_09AACCD0_lobby_task(UnkObj_A *p) {
         func_09AAEEA8_lobby_task(p, 0, 0);
         return;
     }
-    npc = *(char **)&p->pad2F0[4];
+    npc = *(char **)((char *)p + 0x2F4);
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
@@ -203,7 +203,7 @@ void func_09AACCD0_lobby_task(UnkObj_A *p) {
         } else {
             p->unk69A = 0;
         }
-        if ((*(s32 *)&p->pad483[1] & 0x4000) || p->unk698 >= 0x12C) {
+        if ((p->unk484 & 0x4000) || p->unk698 >= 0x12C) {
             p->unk1D5 += 1;
             switch (p->unk69A) {
             case 0:
@@ -215,19 +215,19 @@ void func_09AACCD0_lobby_task(UnkObj_A *p) {
                 break;
             case 2:
                 func_09ABD3B8_lobby_task((UnkObj_A *)npc, 0, 0x88);
-                *(s32 *)&p->pad2F0[4] = 0;
+                *(s32 *)((char *)p + 0x2F4) = 0;
                 func_088D5C74(p, 0x26B, 4, 0);
                 func_08885E3C(D_08A62D90, 0x18ED);
                 break;
             case 3:
                 p->unk1D5 = 3;
                 func_09ABD3B8_lobby_task((UnkObj_A *)npc, 0, 0x87);
-                *(s32 *)&p->pad2F0[4] = 0;
+                *(s32 *)((char *)p + 0x2F4) = 0;
                 func_08885E3C(D_08A62D90, 0x18EA);
                 break;
             case 4:
                 func_09ABD3B8_lobby_task((UnkObj_A *)npc, 0, 0x89);
-                *(s32 *)&p->pad2F0[4] = 0;
+                *(s32 *)((char *)p + 0x2F4) = 0;
                 func_088D5C74(p, 0x26B, 4, 0);
                 func_08885E3C(D_08A62D90, 0x18ED);
                 break;

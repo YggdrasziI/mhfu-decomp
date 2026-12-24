@@ -114,7 +114,7 @@ void func_09ADA730_game_task(UnkObj_A *p) {
     prm.h2 = 1;
     prm.h32 = -1;
     prm.h30 = 100;
-    prm.b5 = p->pad4BC[0];
+    prm.b5 = *(s8 *)((char *)p + 0x4BC);
     prm.h2C = -1;
     prm.b6 = 1;
     c = func_09AB2958_game_task(D_09C121B0_game_task, &prm);

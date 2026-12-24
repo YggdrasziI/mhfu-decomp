@@ -42,7 +42,7 @@ void func_09AA1B20_game_task(UnkObj_A *p, s32 arg1) {
         break;
     case 1:
     default:
-        if (p->pad5F0[0] != 0) {
+        if (*(s8 *)((char *)p + 0x5F0) != 0) {
             if (p->unk1D7 == 0) {
                 p->unk1D7 = 1;
             }

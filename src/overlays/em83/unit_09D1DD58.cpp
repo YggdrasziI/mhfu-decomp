@@ -154,7 +154,7 @@ void func_09D1DD58_em83(UnkObj_A *p, s32 a1, u8 a2) {
         }
         *(u8 *)(q + 7) = 4;
         if (p->unk6DB) {
-            *(u16 *)&p->pad504[0] = (u8)func_09D1E308_em83(p, &pt);
+            p->unk504 = (u8)func_09D1E308_em83(p, &pt);
             p->unk506 = 2;
             p->unk508 = 2;
             func_09AB9070(p, (char *)&p->unk5D0);

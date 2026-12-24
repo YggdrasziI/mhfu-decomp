@@ -12,10 +12,10 @@ typedef unsigned int u32;
 typedef float f32;
 
 void func_09ABD318_lobby_task(UnkObj_A *self) {
-    if (*(s16 *)&self->pad4CC[4] != 0) {
+    if (self->unk4D0 != 0) {
         self->unk200 += *(f32 *)&self->unk4C0;
         self->unk204 += *(f32 *)&self->unk4C4;
         self->unk208 += self->unk4C8;
-        (*(s16 *)&self->pad4CC[4])--;
+        (self->unk4D0)--;
     }
 }

@@ -24,7 +24,7 @@ void func_09B36920_game_task(UnkObj_A *p) {
     switch (p->unk1D5) {
     case 0:
         (p->unk1D5)++;
-        p->pad5F6[1] = 0;
+        *(u8 *)((char *)p + 0x5F7) = 0;
         if (p->unk324 != 0x3FD) {
             func_09AC5228_game_task(p, 0x15, 0, 0);
         }

@@ -32,7 +32,7 @@ s32 func_09ACB3E0_game_task(UnkObj_A *p, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5,
             a1 += 30;
             break;
         }
-        r = func_08883B54(D_08A62D8C, *(u8 *)&p->pad5F6[0], a1, a2, a3, a4, a5, a6,
+        r = func_08883B54(D_08A62D8C, p->unk5F6, a1, a2, a3, a4, a5, a6,
                           p->unk40C, p->unk5F4, 0);
     }
     return r;

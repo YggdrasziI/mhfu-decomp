@@ -48,23 +48,23 @@ extern "C" void func_09D1F1A0_em40(UnkObj_A *p) {
         p->unk410 &= ~2;
         p->unk280 = 2;
         *(s32 *)(s + 0x44) = 0x100;
-        func_09AC5228((UnkObj_A *)p, 0xF, 0, 0);
+        func_09AC5228(p, 0xF, 0, 0);
         *(u8 *)(s + 0x18) = 0;
         break;
     case 1:
-        func_09D1C880_em40((UnkObj_A *)p, 1);
+        func_09D1C880_em40(p, 1);
         if (--p->unk414 <= 0) {
             p->unk1D5 += 1;
             ((Obj *)p)->v88(2, 1, 1);
         }
-        func_09AD9B50((UnkObj_A *)p, *(u16 *)(s + 0x44), 1);
+        func_09AD9B50(p, *(u16 *)(s + 0x44), 1);
         if (p->unk414 == 300) {
-            func_09D1CDD8_em40((UnkObj_A *)p, 0);
+            func_09D1CDD8_em40(p, 0);
         }
         break;
     case 2:
-        func_09D1C880_em40((UnkObj_A *)p, 1);
-        func_09AD9B50((UnkObj_A *)p, *(u16 *)(s + 0x44), 1);
+        func_09D1C880_em40(p, 1);
+        func_09AD9B50(p, *(u16 *)(s + 0x44), 1);
         break;
     }
     if (p->unk204 < p->unk2CC) {

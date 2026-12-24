@@ -1,6 +1,8 @@
 /* unit_09D28288: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D28288_em75.
  */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef signed char s8;
@@ -16,47 +18,29 @@ typedef struct Ent {
     u8 b3F;
 } Ent;
 
-typedef struct Obj {
-    char pad[0x80];
-    Ent ent[3];
-    char pad140[0x1D5 - 0x140];
-    u8 state; /* 0x1D5 */
-    char pad1D6[0x1E8 - 0x1D6];
-    u8 kind; /* 0x1E8 */
-    char pad1E9[0x280 - 0x1E9];
-    u8 b280; /* 0x280 */
-    char pad281[0x410 - 0x281];
-    s32 flags410; /* 0x410 */
-    s32 timer414; /* 0x414 */
-    char pad418[0x4B0 - 0x418];
-    f32 speed; /* 0x4B0 */
-    char pad4B4[0x4B9 - 0x4B4];
-    u8 b4B9; /* 0x4B9 */
-} Obj;
-
 extern char D_09D586C8_em75[];
 
-extern void func_08865A9C(Obj *, s32);
-extern void func_09AD9DD0(Obj *o, char *a1);
-extern u8 func_09AD9DE0(Obj *o, char *a1);
-extern void func_09D26158_em75(Obj *p, s16 a1, s32 a2);
-extern void func_09D26230_em75(Obj *p, u8 a1);
+extern void func_08865A9C(UnkObj_A *, s32);
+extern void func_09AD9DD0(UnkObj_A *o, char *a1);
+extern u8 func_09AD9DE0(UnkObj_A *o, char *a1);
+extern void func_09D26158_em75(UnkObj_A *p, s16 a1, s32 a2);
+extern void func_09D26230_em75(UnkObj_A *p, u8 a1);
 
-void func_09D28288_em75(Obj *p, s32 arg1) {
-    switch (p->state) {
+void func_09D28288_em75(UnkObj_A *p, s32 arg1) {
+    switch (p->unk1D5) {
     case 0:
-        p->state++;
+        p->unk1D5++;
         if (arg1 == 0) {
-            p->b280 = 0;
+            p->unk280 = 0;
         } else {
-            p->b280 = 4;
+            p->unk280 = 4;
         }
-        p->flags410 &= ~2;
+        p->unk410 &= ~2;
         func_09AD9DD0(p, D_09D586C8_em75);
         break;
     case 1:
         if ((u8)func_09AD9DE0(p, D_09D586C8_em75) == 1) {
-            p->state++;
+            p->unk1D5++;
             func_08865A9C(p, 0x20000);
             if (arg1 == 0) {
                 func_09D26158_em75(p, 0, 0);

@@ -10,25 +10,25 @@ void func_09D25520_em17(char *self);
 void func_09D25C80_em17(UnkObj_A *self);
 void func_09D25E40_em17(UnkObj_A *self);
 
-void func_09D277E8_em17(char *self) {
-    switch (*(unsigned char *)(self + 0x299)) {
+void func_09D277E8_em17(UnkObj_A *self) {
+    switch (self->unk299) {
     case 0:
-        func_09D25520_em17(self);
+        func_09D25520_em17((char *)self);
         break;
     case 1:
-        func_09D25520_em17(self);
+        func_09D25520_em17((char *)self);
         break;
     case 2:
-        func_09D25520_em17(self);
+        func_09D25520_em17((char *)self);
         break;
     case 3:
-        func_09D25520_em17(self);
+        func_09D25520_em17((char *)self);
         break;
     case 4:
-        func_09D25C80_em17((UnkObj_A *)self);
+        func_09D25C80_em17(self);
         break;
     case 5:
-        func_09D25E40_em17((UnkObj_A *)self);
+        func_09D25E40_em17(self);
         break;
     }
 }

@@ -1,6 +1,8 @@
 /* unit_09D1F8B8: module em02 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1F8B8_em02.
  */
+#include "unk_objects.h"
+
 /* func_09D1F8B8_em02: frees the three effect slots at +0x7FC that are set
  * (not -1) with func_0886CE10 and marks them -1. Offsets are raw. */
 
@@ -11,9 +13,9 @@ extern char *D_08A62C7C;
 
 extern void func_0886CE10(char *, s32);
 
-void func_09D1F8B8_em02(char *p) {
+void func_09D1F8B8_em02(UnkObj_A *p) {
     s32 i;
-    char *sub = p + 0x790;
+    char *sub = p->unk790;
 
     for (i = 0; i < 3; i++) {
         s8 *slot = (s8 *)(sub + i + 0x6C);

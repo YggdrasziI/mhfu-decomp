@@ -10,22 +10,22 @@ extern void func_09D28068_em82(UnkObj_A *p);
 extern void func_09D28630_em82(UnkObj_A *p);
 extern void func_09D28AD0_em82(UnkObj_A *p);
 extern void func_09D28D08_em82(UnkObj_A *p);
-extern void func_09D28EE0_em82(void *p);
+extern void func_09D28EE0_em82(UnkObj_A *p);
 
-void func_09D27FC8_em82(void *p)
+void func_09D27FC8_em82(UnkObj_A *p)
 {
-    switch (*(u8 *) ((char *) p + 0x299)) {
+    switch (p->unk299) {
     case 0:
-        func_09D28068_em82((UnkObj_A *)p);
+        func_09D28068_em82((UnkObj_A *)(void *)p);
         break;
     case 1:
-        func_09D28630_em82((UnkObj_A *)p);
+        func_09D28630_em82((UnkObj_A *)(void *)p);
         break;
     case 4:
-        func_09D28AD0_em82((UnkObj_A *)p);
+        func_09D28AD0_em82((UnkObj_A *)(void *)p);
         break;
     case 5:
-        func_09D28D08_em82((UnkObj_A *)p);
+        func_09D28D08_em82((UnkObj_A *)(void *)p);
         break;
     case 6:
         func_09D28EE0_em82(p);

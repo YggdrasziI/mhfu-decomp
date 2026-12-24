@@ -40,7 +40,7 @@ void func_09BAFE50_game_task(UnkObj_A *p) {
         func_088D5C74(p, 0x57B, 2, 0);
         func_08865CEC(p, 0);
         func_09B62E48_game_task(D_09C18FD0_game_task, p, 0x55, 0);
-        *(u16 *)&p->pad462[6] = 0x3C;
+        *(u16 *)((char *)p + 0x468) = 0x3C;
         break;
     case 1:
     default:

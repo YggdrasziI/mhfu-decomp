@@ -17,15 +17,15 @@ void func_09D21F60_em14(UnkObj_A *p) {
         p->unk1D5 += 1;
         p->unk280 = 4;
         p->unk410 &= ~2;
-        func_09AC5228((UnkObj_A *)p, 3, 0, 0);
+        func_09AC5228(p, 3, 0, 0);
         break;
     case 1:
-        if ((u8)func_09AD9A10((UnkObj_A *)p, 0x40, 1) == 1) {
+        if ((u8)func_09AD9A10(p, 0x40, 1) == 1) {
             p->unk414 = 1;
         }
         if (--p->unk414 <= 0) {
             p->unk1D5 += 1;
-            func_09D1FAF0_em14((UnkObj_A *)p);
+            func_09D1FAF0_em14(p);
         }
         break;
     }

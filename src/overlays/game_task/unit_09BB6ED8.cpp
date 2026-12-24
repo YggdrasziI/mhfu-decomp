@@ -1,6 +1,7 @@
 /* unit_09BB6ED8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BB6ED8_game_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -20,23 +21,23 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern u8 func_08864408(char *, s32, f32);
 
-static inline bool is_self(char *p) {
-    return U16(p, 0x1E6) == D_089CC438->unk28;
+static inline bool is_self(UnkObj_A *p) {
+    return p->unk1E6 == D_089CC438->unk28;
 }
 
-static inline u8 guard(char *p) {
-    u32 w = U32(p, 0x480);
-    if ((bool)(U32(p, 0x410) & 8) == 1 && (w & 0x200)) {
+static inline u8 guard(UnkObj_A *p) {
+    u32 w = U32((char *)p, 0x480);
+    if ((bool)(p->unk410 & 8) == 1 && (w & 0x200)) {
         return 1;
     }
     return 0;
 }
 
-s32 func_09BB6ED8_game_task(char *p, u16 arg1) {
-    if (U8(p, 0x298) != 1) {
+s32 func_09BB6ED8_game_task(UnkObj_A *p, u16 arg1) {
+    if (p->unk298 != 1) {
         return 0;
     }
-    switch (U8(p, 0x299)) {
+    switch (p->unk299) {
     case 0:
     case 0xE:
         return 0;
@@ -49,8 +50,8 @@ s32 func_09BB6ED8_game_task(char *p, u16 arg1) {
         if (arg1 == 0 && is_self(p) == 1 && guard(p) == 0) {
             return 0;
         }
-        if (U16(p, 0x324) == 0x57D) {
-            if ((u8)func_08864408(p + 0x80, 0, 30.0f) != 0) {
+        if (p->unk324 == 0x57D) {
+            if ((u8)func_08864408(p->unk80, 0, 30.0f) != 0) {
                 return 1;
             }
             return 0;
@@ -62,7 +63,7 @@ s32 func_09BB6ED8_game_task(char *p, u16 arg1) {
             if (guard(p) == 0) {
                 return 0;
             }
-            if (S8(p, 0xBE) == 1) {
+            if (p->unkBE == 1) {
                 return 0;
             }
         }

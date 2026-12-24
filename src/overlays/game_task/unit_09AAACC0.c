@@ -31,8 +31,8 @@ void func_09AAACC0_game_task(UnkObj_A *p) {
         } else {
             switch (p->unk299) {
             case 0x50:
-                if (*(u32 *)&p->pad483[1] & 0x4000) {
-                    if (p->pad5F0[0] > 0) {
+                if (p->unk484 & 0x4000) {
+                    if (*(s8 *)((char *)p + 0x5F0) > 0) {
                         func_09A67778_game_task(p, 0, 0x53, 0);
                     } else if (p->unk690 == 1) {
                         func_09A67778_game_task(p, 0, 0x64, 0);

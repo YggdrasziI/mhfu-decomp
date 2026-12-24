@@ -31,7 +31,7 @@ void func_09A8CBA8_game_task(UnkObj_A *p) {
         p->unk414 = p->unk414 - 1;
     }
     if ((s32)(p->unk1E6 == D_089CC438->unk28) == 1 && p->unk414 == 0) {
-        if (*(u16 *)&p->pad49C[2] >= 0x28 || func_0884FA5C(D_089CC438, 1) == 1) {
+        if (p->unk49E >= 0x28 || func_0884FA5C(D_089CC438, 1) == 1) {
             func_09A677F8_game_task(p, 0, 4, 0);
         } else if (p->unk565 != 0) {
             func_088DAA54(p);

@@ -24,7 +24,7 @@ void func_09AD2640_lobby_task(UnkObj_A *p) {
         p->unk204 = 0.0f;
         p->unk208 = 5302.0f;
         p->unk1F4 = 0;
-        p->pad4FB[0] = 2;
+        p->unk4FB = 2;
         func_09ABD108_lobby_task(p, func_088900C4(D_08A631A0, 1) % 3 + 0x3FA, 1, 0, 0);
         p->unk1D6 = func_088900C4(D_08A631A0, 1) % 3;
         p->unk1D5 += 1;

@@ -58,7 +58,7 @@ s32 func_09ACB9C8_game_task(UnkObj_A *p, s32 t0, s32 t1, s32 arg3, s32 arg4,
     if (flag) {
         if (D_089CC438->unk1C % 4 == 0) {
             func_08865F24(p, &v, arg4);
-            func_08884748(D_08A62D8C, *(u8 *)&p->pad5F6[0],
+            func_08884748(D_08A62D8C, p->unk5F6,
                           D_089AA1C8[p->unk1E8], func_08866284(p),
                           arg4, &v, arg5, 0, 0);
         }

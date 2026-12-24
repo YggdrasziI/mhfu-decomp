@@ -75,9 +75,9 @@ void func_09AD0A38_game_task(UnkObj_A *self) {
 
     for (e = D_09BB8B6C_game_task[self->unk1E8].tbl; e->id != -1; e++) {
         if (self->unk29A == conv_id(e->id)) {
-            *(s16 *)&self->pad54B[3] = e->val;
+            self->unk54E = e->val;
             return;
         }
     }
-    *(s16 *)&self->pad54B[3] = e->val;
+    self->unk54E = e->val;
 }

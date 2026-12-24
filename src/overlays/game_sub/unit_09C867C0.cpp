@@ -1,6 +1,7 @@
 /* unit_09C867C0: 0x09C867C0-0x09C87634, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C867C0_game_sub.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_09C867C0_game_sub (game_sub.ovl, ULES01213)
@@ -69,11 +70,10 @@ typedef struct Ent {
     char pad3E[2];
 } Ent;
 
-typedef struct Owner Owner;
 
 typedef struct Obj {
     char pad0[0xC];
-    Owner *owner;       /* 0x0C */
+    UnkObj_A *owner;       /* 0x0C */
     Vec pos;            /* 0x10 */
     char pad20[4];
     u8 kind;            /* 0x24 */
@@ -257,7 +257,7 @@ extern s16 D_09CEE100_game_sub[];
 extern char *D_09CEE118_game_sub[];
 extern f32 D_09CEE1C0_game_sub[];
 
-extern Mtx *func_08865F68(Owner *, s16);
+extern Mtx *func_08865F68(UnkObj_A *, s16);
 extern void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
 extern void func_08852618(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
 extern void func_09C897E8_game_sub(Obj *, Vec *);
@@ -376,7 +376,7 @@ void func_09C867C0_game_sub(Obj *o) {
                     tmp.x = -10.0f;
                     tmp.y = -15.0f;
                     tmp.z = 87.0f;
-                    mtx_copy(&mm, func_08865F68(o->owner, o->h3A));
+                    mtx_copy(&mm, func_08865F68((UnkObj_A *)o->owner, o->h3A));
                     *(Vec3 *)&e->child->pos = *(Vec3 *)&mm.r[3];
                     make_rot(&rm, 3.1415927f);
                     mtx_mul3(&mm, &rm, &mm);
@@ -388,9 +388,9 @@ void func_09C867C0_game_sub(Obj *o) {
             } else if (o->kind == 12) {
                 if (e->child != 0) {
                     vec_set(&tmp, 110.0f, 16.0f, 170.0f, 0.0f);
-                    m = func_08865F68(o->owner, o->h3A);
+                    m = func_08865F68((UnkObj_A *)o->owner, o->h3A);
                     vec_xform(m, &tmp);
-                    m = func_08865F68(o->owner, o->h3A);
+                    m = func_08865F68((UnkObj_A *)o->owner, o->h3A);
                     vec_add2(&tmp, &e->child->pos, &m->r[3]);
                 }
             }

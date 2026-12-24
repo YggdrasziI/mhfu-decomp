@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 2 small functions between code still in assembly.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -10,6 +11,6 @@ u8 func_088DAE98(char *arg0, s32 arg1) {
     return (*(s32 *)(arg0 + 0x6CC) & arg1) != 0;
 }
 
-s32 func_088DAEA8(char *arg0) {
-    return *(s32 *)(arg0 + 0x6CC);
+s32 func_088DAEA8(UnkObj_A *arg0) {
+    return arg0->unk6CC;
 }

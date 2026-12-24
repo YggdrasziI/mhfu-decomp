@@ -24,11 +24,11 @@ void func_08864554(UnkObj_A *arg0) {
     func_088626E4((s32)arg0);
     memset((void *) ((s32)arg0 + 0x1F0), 0, 0x10);
     memset((void *) ((s32)arg0 + 0x200), 0, 0x10);
-    memset(arg0->pad210, 0, 0x10);
+    memset(((char *)arg0 + 0x210), 0, 0x10);
     *(s32 *)&arg0->unk228 = 0x3F800000;
     *(s32 *)&arg0->unk224 = 0x3F800000;
     *(s32 *)&arg0->unk220 = 0x3F800000;
-    *(u16 *)&arg0->pad32A[0] = 0;
+    arg0->unk32A = 0;
     arg0->unk328 = 0;
     arg0->unk326 = 0;
     arg0->unk324 = 0;
@@ -42,6 +42,6 @@ void func_08864554(UnkObj_A *arg0) {
     sp14.b = D_089A6058;
     sp14.c = D_089A605C;
     if (__ptmf_test((float *) (&sp14)) != 0) {
-        *(F3 *)&arg0->pad3F9[3] = sp14;
+        *(F3 *)((char *)arg0 + 0x3FC) = sp14;
     }
 }

@@ -58,34 +58,34 @@ extern void func_088C60FC(char *, s32, char *, s32, s32, s32);
 #define UH(o, k) (*(u16 *)((o) + (k)))
 #define B(o, k) (*(u8 *)((o) + (k)))
 
-void func_09AB3DF0_lobby_task(char *p) {
-    switch (B(p, 0x1D5)) {
+void func_09AB3DF0_lobby_task(UnkObj_A *p) {
+    switch (p->unk1D5) {
     case 0:
-        F(p, 0x200) = 7849.0f;
-        F(p, 0x204) = 113.0f;
-        F(p, 0x208) = 9586.0f;
-        F(p, 0x20C) = 0.0f;
-        UH(p, 0x320) = W(p, 0x1F4) = 0xE39;
-        F(p, 0x210) = F(p, 0x200);
-        F(p, 0x214) = F(p, 0x204);
-        F(p, 0x218) = F(p, 0x208);
-        F(p, 0x21C) = F(p, 0x20C);
-        func_088C60FC(D_09A4F060, 4, p, 0, 0, 0);
-        func_088D5C74((UnkObj_A *)p, 1, 0, 0);
-        B(p, 0x1D5)++;
+        p->unk200 = 7849.0f;
+        p->unk204 = 113.0f;
+        p->unk208 = 9586.0f;
+        p->unk20C = 0.0f;
+        UH((char *)p, 0x320) = p->unk1F4 = 0xE39;
+        p->unk210 = p->unk200;
+        p->unk214 = p->unk204;
+        p->unk218 = p->unk208;
+        p->unk21C = p->unk20C;
+        func_088C60FC(D_09A4F060, 4, (char *)p, 0, 0, 0);
+        func_088D5C74(p, 1, 0, 0);
+        p->unk1D5++;
         break;
     case 1:
         if (W(D_09CFBBF0, 8) == 1) {
-            func_088D5C74((UnkObj_A *)p, 0x586, 0, 0);
-            UH(p, 0x680) = 0;
-            F(p, 0x2C4) = 0.0f;
-            B(p, 0x1D5)++;
+            func_088D5C74(p, 0x586, 0, 0);
+            UH((char *)p, 0x680) = 0;
+            p->unk2C4 = 0.0f;
+            p->unk1D5++;
         }
         break;
     case 2:
     default:
-        if (!(UH(p, 0xBC) & 1)) {
-            ((Obj *)p)->v6C(8, 0xF, 0);
+        if (!(p->unkBC & 1)) {
+            ((Obj *)(char *)p)->v6C(8, 0xF, 0);
         }
         break;
     }

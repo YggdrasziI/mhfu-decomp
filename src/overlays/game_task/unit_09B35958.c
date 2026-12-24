@@ -22,7 +22,7 @@ void func_09B35958_game_task(UnkObj_A *p, u8 a1) {
     case 0:
         p->unk1D5 = s + 1;
         p->unk280 = 0;
-        p->pad5F6[1] = 0;
+        *(u8 *)((char *)p + 0x5F7) = 0;
         switch (a1) {
         case 0:
         default:

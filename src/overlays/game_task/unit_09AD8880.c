@@ -7,6 +7,8 @@
  * s32 holding a (u8) value so that the switch does not mask it again.
  */
 
+#include "unk_objects.h"
+
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -16,31 +18,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Obj {
-    char pad0[0xBC];
-    u16 unkBC;
-    char padBE[0x1F0 - 0xBE];
-    s32 unk1F0;
-    s32 unk1F4;
-    s32 unk1F8;
-    char pad1FC[0x204 - 0x1FC];
-    f32 unk204;
-    char pad208[0x248 - 0x208];
-    f32 unk248;
-    char pad24C[0x29A - 0x24C];
-    u16 unk29A;
-    char pad29C[0x2CC - 0x29C];
-    f32 unk2CC;
-    char pad2D0[0x324 - 0x2D0];
-    u16 unk324;
-    char pad326[0x5D4 - 0x326];
-    f32 unk5D4;
-    char pad5D8[0x76A - 0x5D8];
-    u16 unk76A;
-    char pad76C[0x770 - 0x76C];
-    s32 unk770;
-} Obj;
 
 typedef struct Param {
     s32 unk0;
@@ -81,13 +58,13 @@ typedef struct Ent {
 extern Ent D_09CDEF40[];
 extern f32 D_09BCC5A8_game_task[];
 
-void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
+void func_09AC5228_game_task(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
 
-static inline u8 busy(Obj *o) {
+static inline u8 busy(UnkObj_A *o) {
     return (o->unkBC & 1) != 0;
 }
 
-void func_09AD8880_game_task(Obj *o, s32 flags, Param *p) {
+void func_09AD8880_game_task(UnkObj_A *o, s32 flags, Param *p) {
     Ent *ent;
     s32 rot;
     s32 abs;

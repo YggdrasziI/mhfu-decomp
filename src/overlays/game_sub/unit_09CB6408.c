@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CB6408_game_sub.
  */
+#include "unk_objects.h"
 
 /* func_09CB6408_game_sub (game_sub.ovl, ULES01213)
  *
@@ -19,7 +20,7 @@ typedef unsigned int u32;
 
 extern s32 D_08A62D8C;
 extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
-extern s32 func_09C556E0_game_sub(char *, s32, s32, char *, s32, s32);
+extern s32 func_09C556E0_game_sub(UnkObj_A *, s32, s32, char *, s32, s32);
 
 void func_09CB6408_game_sub(char *p)
 {
@@ -27,10 +28,10 @@ void func_09CB6408_game_sub(char *p)
 
     switch (*(u8 *)(p + 0x24)) {
     case 0:
-        func_09C556E0_game_sub(q, 0xC, 0, q + 0x200, 1, 0);
+        func_09C556E0_game_sub((UnkObj_A *)q, 0xC, 0, q + 0x200, 1, 0);
         break;
     case 4:
-        func_09C556E0_game_sub(q, 0xE, 0, q + 0x200, 1, 0);
+        func_09C556E0_game_sub((UnkObj_A *)q, 0xE, 0, q + 0x200, 1, 0);
         break;
     case 6:
         if (*(u8 *)(p + 0x360) == 1 && *(u8 *)(p + 0x29) == 2) {
@@ -39,15 +40,15 @@ void func_09CB6408_game_sub(char *p)
         }
         break;
     case 8:
-        func_09C556E0_game_sub(q, 0x1C, 0, q + 0x200, 1, 0);
+        func_09C556E0_game_sub((UnkObj_A *)q, 0x1C, 0, q + 0x200, 1, 0);
         break;
     case 10:
         switch (*(u8 *)(q + 0x1E8)) {
         case 0:
-            func_09C556E0_game_sub(q, 7, 0, p + 0x10, 1, 0);
+            func_09C556E0_game_sub((UnkObj_A *)q, 7, 0, p + 0x10, 1, 0);
             break;
         case 7:
-            func_09C556E0_game_sub(q, 9, 0, p + 0x10, 1, 0);
+            func_09C556E0_game_sub((UnkObj_A *)q, 9, 0, p + 0x10, 1, 0);
             break;
         }
         break;

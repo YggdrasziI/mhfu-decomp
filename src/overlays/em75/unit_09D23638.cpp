@@ -1,3 +1,4 @@
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 /* unit_09D23638: module em75 (ULES01213)
@@ -29,26 +30,11 @@ struct C {
 };
 typedef void (C::*PMF)();
 
-typedef struct Owner {
-    char pad0[0x94];
-    f32 step;
-    char pad98[0x1E8 - 0x98];
-    u8 kind;
-    char pad1E9[0x1F4 - 0x1E9];
-    s32 angle;
-    char pad1F8[0x2B8 - 0x1F8];
-    u8 flags;
-    char pad2B9[0x2CC - 0x2B9];
-    f32 ground;
-    char pad2D0[0x324 - 0x2D0];
-    u16 anim;
-} Owner;
-
 typedef struct Obj {
     char pad0[4];
     struct Obj *next;
     struct Obj *prev;
-    Owner *owner;
+    UnkObj_A *owner;
     Vec pos;
     u32 id;
     u8 state;
@@ -97,7 +83,7 @@ extern char D_09D53E60_em75[];
 extern char D_09D53E88_em75[];
 
 extern f32 func_088526F8(Unk089CC438 *);
-extern void func_08865F24(Owner *, Vec *, s16);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern s32 func_08897BD8(Vec *, Vec *, Vec *);
 extern void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
 extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, u32 *out);
@@ -189,16 +175,16 @@ void func_09D23638_em75(Obj *o) {
 
     switch (o->state) {
     case 0:
-        func_08865F24(o->owner, &o->pos, 0x21);
-        o->pos.y = o->owner->ground;
-        if (crossed(o->timer, o->owner->step, (f32)((s32)(o->timer + o->owner->step) / 10 * 10)) == 1) {
+        func_08865F24((UnkObj_A *)o->owner, &o->pos, 0x21);
+        o->pos.y = o->owner->unk2CC;
+        if (crossed(o->timer, o->owner->unk94, (f32)((s32)(o->timer + o->owner->unk94) / 10 * 10)) == 1) {
             vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
-            vec_set(&ang, 0.0f, ANG(o->owner->angle), D2R(20.0f) * func_088526F8(D_089CC438), 0.0f);
+            vec_set(&ang, 0.0f, ANG(o->owner->unk1F4), D2R(20.0f) * func_088526F8(D_089CC438), 0.0f);
             func_09CAE3D0(0x100C, o->w2C, o->w30, 6, 0xD, &o->pos, &ang, &scl,
                           D_09D53DD0_em75, D_09D53E28_em75);
         }
-        if (crossed(o->timer, o->owner->step, (f32)((s32)(o->timer + o->owner->step) / 8 * 8)) == 1) {
-            c = func_09C322C0(D_09D19760, o->owner->kind);
+        if (crossed(o->timer, o->owner->unk94, (f32)((s32)(o->timer + o->owner->unk94) / 8 * 8)) == 1) {
+            c = func_09C322C0(D_09D19760, o->owner->unk1E8);
             if (c != 0) {
                 func_09C56ED8(c);
                 c->state = 1;
@@ -206,7 +192,7 @@ void func_09D23638_em75(Obj *o) {
                 c->yaw = D2R(60.0f) + D2R(5.0f) * func_088526F8(D_089CC438);
                 c->yaw *= o->side == 0 ? 1.0f : -1.0f;
                 o->side = !o->side;
-                c->yaw += ANG(o->owner->angle);
+                c->yaw += ANG(o->owner->unk1F4);
                 g = D_09D19760;
                 c->prev = 0;
                 c->next = 0;
@@ -218,8 +204,8 @@ void func_09D23638_em75(Obj *o) {
                 ((List *)(g + 0x19030))->count++;
             }
         }
-        o->timer += o->owner->step;
-        if (o->owner->anim != 0x43C && o->owner->anim != 0x43F) {
+        o->timer += o->owner->unk94;
+        if (o->owner->unk324 != 0x43C && o->owner->unk324 != 0x43F) {
             set_pm_anim(o);
         }
         break;

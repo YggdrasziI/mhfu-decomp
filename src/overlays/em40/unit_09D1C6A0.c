@@ -30,7 +30,7 @@ void func_09D1C6A0_em40(UnkObj_A *p, s32 a1, u8 a2) {
         func_09ACC728(p);
         break;
     case 0xC:
-        p->pad5F0[0] = 0x32;
+        *(u8 *)((char *)p + 0x5F0) = 0x32;
         func_09AD0918(p);
         break;
     case 0xE:

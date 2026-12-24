@@ -77,7 +77,7 @@ void func_09AB07E8_lobby_task(UnkObj_A *o, char *id, s32 force) {
         case 17:
             r.x = o->unk200;
             r.y = o->unk208;
-            r.bA = **(u16 **)&o->pad553[1];
+            r.bA = **(u16 **)((char *)o + 0x554);
             break;
         }
     } else {

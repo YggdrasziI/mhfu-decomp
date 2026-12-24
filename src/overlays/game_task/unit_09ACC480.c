@@ -26,18 +26,18 @@ void func_09ACC480_game_task(UnkObj_A *p) {
     if (p->unk522 & 0x10) {
         func_09ACC930_game_task(p);
     }
-    *(s32 *)&p->pad553[1] = 0;
+    *(s32 *)((char *)p + 0x554) = 0;
     p->unk688 = 0;
     *(s32 *)&p->unk558 = 0;
-    *(s32 *)&p->pad68C[0] = 0;
-    *(s32 *)&p->pad559[3] = 0;
+    *(s32 *)&p->unk68C = 0;
+    *(s32 *)((char *)p + 0x55C) = 0;
     *(s32 *)&p->unk690 = 0;
-    *(s32 *)&p->pad559[7] = 0;
+    *(s32 *)((char *)p + 0x560) = 0;
     *(s32 *)&p->unk694 = 0;
     p->unk54A = 0;
     p->unk44C = 0;
     p->unk44E = 0;
-    *(s32 *)&p->pad49C[0] = D_09BC7F50_game_task;
+    *(s32 *)((char *)p + 0x49C) = D_09BC7F50_game_task;
     p->unk3CF = 2;
     p->unk521 = 1;
     p->unk522 |= 1;

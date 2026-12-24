@@ -66,7 +66,7 @@ void func_09AAAF88_lobby_task(UnkObj_A *p) {
         func_08865ADC(p, 0, 0, 0);
         func_08865A64(p, 0x600);
         p->unk3F4 = 0;
-        *(s16 *)&p->pad630[0] = 0x1E;
+        *(s16 *)((char *)p + 0x630) = 0x1E;
         if ((s32)((*(s32 *)((char *)p + 0x10F8) & 1) != 0) == 1) {
             if (p->unk324 != 0x27) {
                 func_088D5C74(p, 0x27, 4, 0);
@@ -84,7 +84,7 @@ void func_09AAAF88_lobby_task(UnkObj_A *p) {
         break;
     case 1:
     default:
-        if (D_089CC438->unk28 == p->unk1E6 && *(u16 *)&p->pad49C[2] >= 0x28) {
+        if (D_089CC438->unk28 == p->unk1E6 && p->unk49E >= 0x28) {
             *(u16 *)((char *)p + 0x320) = func_088D71F0(p);
         }
         v.x = 0.0f;
@@ -104,7 +104,7 @@ void func_09AAAF88_lobby_task(UnkObj_A *p) {
             if (r != 5 && (D_089CC438->unk28 == p->unk1E6 ||
                            (s32)((*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0)) {
                 if (r != 0) {
-                    if (*(s16 *)&p->pad630[0] == 0) {
+                    if (*(s16 *)((char *)p + 0x630) == 0) {
                         ((Obj *)p)->vfunc_6C(0, 1, 0);
                     } else {
                         func_09AAE270_lobby_task(p);

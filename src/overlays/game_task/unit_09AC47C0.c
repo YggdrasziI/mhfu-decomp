@@ -26,5 +26,5 @@ void func_09AC47C0_game_task(UnkObj_A *arg0) {
     arg0->unk6B8 = arg0->unk6BC = 0;
     arg0->unk6C0 = arg0->unk6C4 = 0;
     arg0->unk6C8 = arg0->unk6CC = 0;
-    arg0->unk6D0 = *(s32 *)&arg0->pad6D4[0] = 0;
+    arg0->unk6D0 = arg0->unk6D4 = 0;
 }

@@ -33,7 +33,7 @@ s32 func_09D1D2E0_em58(UnkObj_A *self, s32 idx) {
     s32 frame;
     Key *keys;
 
-    m = (Motion *)((char *)self + 0x790);
+    m = (Motion *)(self->unk790);
     ret = 0;
     step = 0;
     keys = D_09D27540_em58[idx];

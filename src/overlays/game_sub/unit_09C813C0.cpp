@@ -1,6 +1,7 @@
 /* unit_09C813C0: 0x09C813C0-0x09C829F0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C813C0_game_sub.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_09C813C0_game_sub (game_sub.ovl, ULES01213)
@@ -63,14 +64,9 @@ typedef struct Ent {
     f32 f3C;            /* 0x3C */
 } Ent;
 
-typedef struct Owner {
-    char pad0[0x1D4];
-    u8 b1D4;            /* 0x1D4 */
-} Owner;
-
 typedef struct Obj {
     char pad0[0xC];
-    Owner *owner;       /* 0x0C */
+    UnkObj_A *owner;       /* 0x0C */
     Vec pos;            /* 0x10 */
     char pad20[4];
     u8 kind;            /* 0x24 */
@@ -213,7 +209,7 @@ extern u16 *D_09CED9A8_game_sub[];
 extern char *D_09CED778_game_sub[];
 
 extern u16 func_088900C4(char *, s32);
-extern Mtx *func_08865F68(Owner *, s32);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern s32 func_09C85818_game_sub(Obj *);
 extern void func_09C85760_game_sub(Obj *);
 extern void func_09C60E48_game_sub(s32 a, s32 b, u8 c, Vec *pos, f32 f);
@@ -294,11 +290,11 @@ void func_09C813C0_game_sub(Obj *o) {
         break;
     case 14:
         dur = lim;
-        if (o->owner->b1D4 == 3 || is_clear(o) == 0) {
+        if (o->owner->unk1D4 == 3 || is_clear(o) == 0) {
             stop_0(o);
             return;
         }
-        m = func_08865F68(o->owner, o->h3A);
+        m = func_08865F68((UnkObj_A *)o->owner, o->h3A);
         tmp.x = 0.0f;
         tmp.y = -50.0f;
         tmp.z = 100.0f;

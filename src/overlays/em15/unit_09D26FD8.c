@@ -6,8 +6,8 @@
 /* func_09D26FD8_em15 (em15.ovl, ULES01213): dispatches on the
  * state byte at 0x299 (jump table jtbl_09D31BA0_em15, 42 words). */
 
-void func_09D1ED40_em15(char *self);
-void func_09D1EDF0_em15(char *self);
+void func_09D1ED40_em15(UnkObj_A *self);
+void func_09D1EDF0_em15(UnkObj_A *self);
 void func_09D1EE78_em15(char *self);
 void func_09D1EF40_em15(char *self);
 void func_09D1F008_em15(UnkObj_A *self);
@@ -18,7 +18,7 @@ void func_09D1F270_em15(char *self);
 void func_09D1F300_em15(char *self);
 void func_09D1F408_em15(UnkObj_A *self);
 void func_09D1F528_em15(UnkObj_A *self);
-void func_09D1F8A0_em15(char *self);
+void func_09D1F8A0_em15(UnkObj_A *self);
 void func_09D1F920_em15(char *self);
 void func_09D1FA30_em15(UnkObj_A *self);
 void func_09D1FAE8_em15(char *self);
@@ -36,10 +36,10 @@ void func_09D20680_em15(char *self);
 void func_09D26FD8_em15(char *self) {
     switch (*(unsigned char *)(self + 0x299)) {
     case 0:
-        func_09D1ED40_em15(self);
+        func_09D1ED40_em15((UnkObj_A *)self);
         break;
     case 1:
-        func_09D1EDF0_em15(self);
+        func_09D1EDF0_em15((UnkObj_A *)self);
         break;
     case 2:
         func_09D1EE78_em15(self);
@@ -72,7 +72,7 @@ void func_09D26FD8_em15(char *self) {
         func_09D1F528_em15((UnkObj_A *)self);
         break;
     case 17:
-        func_09D1F8A0_em15(self);
+        func_09D1F8A0_em15((UnkObj_A *)self);
         break;
     case 18:
         func_09D1FAE8_em15(self);

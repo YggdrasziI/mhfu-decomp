@@ -17,13 +17,13 @@ void func_09B1FA28_game_task(UnkObj_A *o) {
         o->unk1D5 += 1;
         o->unk280 = 0;
         o->unk410 &= ~2;
-        func_09AC5228_game_task((UnkObj_A *)o, 1, 0, 0);
+        func_09AC5228_game_task(o, 1, 0, 0);
         o->unk414 = 30;
         break;
     case 1:
         if (--o->unk414 <= 0) {
             o->unk1D5 += 1;
-            func_09B27728_game_task((UnkObj_A *)o);
+            func_09B27728_game_task(o);
         }
         break;
     }

@@ -18,7 +18,7 @@ void func_09ABF7E8_lobby_task(UnkObj_A *o) {
     case 1:
         if (--o->unk414 <= 0) {
             *(u8 *)((char *)o + 0x484) = 0;
-            func_09ABD3B8_lobby_task((UnkObj_A *)o, 0, 0x64);
+            func_09ABD3B8_lobby_task(o, 0, 0x64);
         }
         break;
     }

@@ -27,9 +27,9 @@ void func_09ACFE38_game_task(UnkObj_A *self) {
     f32 z;
     f32 v;
 
-    *(u16 *)&self->pad53E[0] = self->unk29A;
+    self->unk53E = self->unk29A;
     self->unk29A = self->unk2E0;
-    func_088290A4(D_089CBBEC, &a.x, &a.z, *(u16 *)&self->pad53E[0]);
+    func_088290A4(D_089CBBEC, &a.x, &a.z, self->unk53E);
     func_088290A4(D_089CBBEC, &b.x, &b.z, self->unk29A);
     e = D_09CDEF40 + self->unk29A * 32;
     switch ((u16)((u16)(func_09AC8AF0_game_task(self, &a, &b) + 0x1000) >> 13)) {
@@ -68,7 +68,7 @@ void func_09ACFE38_game_task(UnkObj_A *self) {
     }
     self->unk200 = x;
     self->unk208 = z;
-    *(f32 *)&self->pad210[0] = x;
+    self->unk210 = x;
     self->unk218 = z;
     *(s32 *)&self->unk248 = 0x42480000;
     v = D_09BCC5A8_game_task[self->unk29A];

@@ -2,26 +2,22 @@
  * Bounds (hypothesis): one function, func_09B1A388_game_task.
  * Owns jtbl_09C0E358_game_task (9 words + 1 zero padding word).
  */
+#include "unk_objects.h"
 
 typedef unsigned char u8;
 
-typedef struct Obj {
-    char pad0[0x299];
-    u8 b299; /* 0x299 */
-} Obj;
+void func_09B19980_game_task(UnkObj_A *obj);
+void func_09B19A08_game_task(UnkObj_A *obj);
+void func_09B19B58_game_task(UnkObj_A *obj);
+void func_09B19CE8_game_task(UnkObj_A *obj);
+void func_09B19E70_game_task(UnkObj_A *obj);
+void func_09B19FF8_game_task(UnkObj_A *obj);
+void func_09B1A080_game_task(UnkObj_A *obj);
+void func_09B1A158_game_task(UnkObj_A *obj);
+void func_09B1A298_game_task(UnkObj_A *obj);
 
-void func_09B19980_game_task(Obj *obj);
-void func_09B19A08_game_task(Obj *obj);
-void func_09B19B58_game_task(Obj *obj);
-void func_09B19CE8_game_task(Obj *obj);
-void func_09B19E70_game_task(Obj *obj);
-void func_09B19FF8_game_task(Obj *obj);
-void func_09B1A080_game_task(Obj *obj);
-void func_09B1A158_game_task(Obj *obj);
-void func_09B1A298_game_task(Obj *obj);
-
-void func_09B1A388_game_task(Obj *obj) {
-    switch (obj->b299) {
+void func_09B1A388_game_task(UnkObj_A *obj) {
+    switch (obj->unk299) {
     case 0:
         func_09B19980_game_task(obj);
         break;

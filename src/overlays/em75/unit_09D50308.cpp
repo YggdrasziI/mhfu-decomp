@@ -219,7 +219,7 @@ void func_09D50308_em75(Obj *o) {
         return;
     }
     func_09B67638(o, 0x200);
-    func_09B674C0(o, (UnkObj_A *)e, o->kind, D_09D62378_em75);
+    func_09B674C0(o, e, o->kind, D_09D62378_em75);
     o->w34 = D_09D62308_em75[o->b26];
     o->w38 = 0;
     o->h18 = e->unk29A;
@@ -268,7 +268,7 @@ void func_09D50308_em75(Obj *o) {
         sub->spin.y = 0.08726647f * func_088526F8(D_089CC438);
         sub->spin.z = 0.08726647f * func_088526F8(D_089CC438);
         sub->ang = ANG(e->unk1F4) + ANG((u32)o->hE2);
-        func_08865F24((UnkObj_A *)e, &sub->pos, 2);
+        func_08865F24(e, &sub->pos, 2);
         vec_set(&off, 0.0f, 0.0f, 800.0f * e->unk228, 0.0f);
         vec_rot_y(&off, ANG(e->unk1F4));
         vec_add(&off, &sub->pos);

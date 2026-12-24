@@ -58,8 +58,8 @@ void func_09D30E98_em75(UnkObj_A *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
-        func_09ABAEF0((UnkObj_A *)p);
-        func_09AC5228((UnkObj_A *)p, 0x58, 0, 0);
+        func_09ABAEF0(p);
+        func_09AC5228(p, 0x58, 0, 0);
         p->unk414 = 300;
         func_08884CD4(D_08A62D8C);
         break;

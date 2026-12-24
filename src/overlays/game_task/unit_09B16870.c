@@ -25,7 +25,7 @@ void func_09B16870_game_task(UnkObj_A *p, s32 id, u8 arg2) {
 
     switch ((u16)id) {
     case 1:
-        if (p->unk4B9 == 1 && p->unk50A == 1 && *(u16 *)&p->pad50C[0] == 0 &&
+        if (p->unk4B9 == 1 && p->unk50A == 1 && p->unk50C == 0 &&
             (i = p->unk50E) != 0xFF && (s32)p->unk322 % 2 == 0 &&
             ((f32 *)((char *)p + 0x658))[i] > p->unk650) {
             id = 5;
@@ -34,7 +34,7 @@ void func_09B16870_game_task(UnkObj_A *p, s32 id, u8 arg2) {
     case 0xC:
         if (p->unk6DB != 0 &&
             ((s32)((*(u32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0 || arg2 != 0) &&
-            p->unk4B9 == 1 && p->unk50A == 1 && *(u16 *)&p->pad50C[0] == 0 &&
+            p->unk4B9 == 1 && p->unk50A == 1 && p->unk50C == 0 &&
             (i = p->unk50E) != 0xFF && (s32)p->unk322 % 2 == 0 &&
             ((f32 *)((char *)p + 0x658))[i] > p->unk650) {
             id = 5;

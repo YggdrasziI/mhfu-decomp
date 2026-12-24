@@ -37,51 +37,51 @@ extern void func_08882E24(char *, s32, s32, s32);
 #define B(o, k) (*(u8 *)((o) + (k)))
 #define SB(o, k) (*(s8 *)((o) + (k)))
 
-void func_09AB3940_lobby_task(char *p) {
+void func_09AB3940_lobby_task(UnkObj_A *p) {
     Vec v;
 
     if (W(D_09CFBBF0, 8) == 2) {
-        func_088D5C74((UnkObj_A *)p, 0x737, 0, 0x118);
-        B(p, 0x1D5) = 4;
+        func_088D5C74(p, 0x737, 0, 0x118);
+        p->unk1D5 = 4;
     }
-    switch (B(p, 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
-        func_088D5C74((UnkObj_A *)p, 0x734, 6, 0);
-        B(p, 0x1D5)++;
+        func_088D5C74(p, 0x734, 6, 0);
+        p->unk1D5++;
         break;
     case 1:
-        if ((u8)func_08864348(52.0f, p + 0x80, 0) == 1) {
+        if ((u8)func_08864348(52.0f, p->unk80, 0) == 1) {
             func_088140E4(D_089CBBE4, &v);
             func_08812F18(D_089CBBE4, 3, &v);
             func_088C5FE4(D_09A4F060, 0, B(D_09B23938_lobby_task, 4), -1);
             func_088C5FE4(D_09A4F060, 1, 2, -1);
             func_088C5FE4(D_09A4F060, 2, 2, -1);
             func_088C5FE4(D_09A4F060, 5, 2, -1);
-            func_08883B54(D_08A62D8C, 3, 0x1A, 0, func_08866284((UnkObj_A *)p), 0, (Vec *)(p + 0x200), W(p, 0x408), W(p, 0x40C), 0, 0);
+            func_08883B54(D_08A62D8C, 3, 0x1A, 0, func_08866284(p), 0, (Vec *)((char *)p + 0x200), p->unk408, p->unk40C, 0, 0);
             W(D_09CFBBF0, 8) = 1;
         }
-        if (!(UH(p, 0xBC) & 1)) {
-            func_088D5C74((UnkObj_A *)p, 0x735, 4, 0);
-            B(p, 0x1D5)++;
+        if (!(p->unkBC & 1)) {
+            func_088D5C74(p, 0x735, 4, 0);
+            p->unk1D5++;
         }
         break;
     case 2:
-        if ((u8)func_08864348(46.0f, p + 0x80, 0) == 1) {
+        if ((u8)func_08864348(46.0f, p->unk80, 0) == 1) {
             if (SB(D_09B23938_lobby_task, 4) == 2) {
                 func_08882E24(D_08A62D8C, 1, 0x18F7, 0x64);
             } else {
                 func_08882E24(D_08A62D8C, 1, 0x18F6, 0x64);
             }
         }
-        if (!(UH(p, 0xBC) & 1)) {
-            func_088D5C74((UnkObj_A *)p, 0x737, 4, 0);
-            B(p, 0x1D5)++;
+        if (!(p->unkBC & 1)) {
+            func_088D5C74(p, 0x737, 4, 0);
+            p->unk1D5++;
         }
         break;
     case 3:
-        if (!(UH(p, 0xBC) & 1)) {
+        if (!(p->unkBC & 1)) {
             W(D_09CFBBF0, 8) = 3;
-            B(p, 0x1D5)++;
+            p->unk1D5++;
         }
         break;
     case 4:

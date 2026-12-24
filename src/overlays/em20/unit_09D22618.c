@@ -4,7 +4,7 @@
 typedef unsigned char u8;
 
 extern void func_09D229D0_em20(UnkObj_A *o);
-extern void func_09D22A80_em20(char *o);
+extern void func_09D22A80_em20(UnkObj_A *o);
 extern void func_09D22B00_em20(UnkObj_A *o);
 extern void func_09D22D50_em20(UnkObj_A *o);
 extern void func_09D22DE0_em20(char *o);
@@ -29,7 +29,7 @@ void func_09D22618_em20(char *o) {
         func_09D229D0_em20((UnkObj_A *)o);
         break;
     case 1:
-        func_09D22A80_em20(o);
+        func_09D22A80_em20((UnkObj_A *)o);
         break;
     case 2:
         func_09D22B00_em20((UnkObj_A *)o);

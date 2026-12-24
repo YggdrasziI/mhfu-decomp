@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09D2EC88_em01.
  * Owns the jump table jtbl_09D45070_em01 (18 words).
  */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
@@ -15,15 +17,10 @@ typedef struct Sub {
     s16 h68; /* 0x68 */
 } Sub;
 
-typedef struct Obj {
-    char pad000[0x790];
-    Sub sub; /* 0x790 */
-} Obj;
+extern void func_08865E40(UnkObj_A *);
 
-extern void func_08865E40(Obj *);
-
-void func_09D2EC88_em01(Obj *o, u8 a1) {
-    Sub *s = &o->sub;
+void func_09D2EC88_em01(UnkObj_A *o, u8 a1) {
+    Sub *s = (Sub *)o->unk790;
 
     s->b64 = 0;
     s->b65 = 0;

@@ -34,30 +34,30 @@ extern void func_09AAF0B0_lobby_task(UnkObj_A *, s32, s32, s32);
 #define UH(o, k) (*(u16 *)((o) + (k)))
 #define B(o, k) (*(u8 *)((o) + (k)))
 
-void func_09AB4E40_lobby_task(char *p) {
+void func_09AB4E40_lobby_task(UnkObj_A *p) {
     char *q = (char *)D_089CC438 + 0x6A238;
 
-    switch (B(p, 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
-        func_088D5C74((UnkObj_A *)p, 0x739, -0xE, 0);
-        B(p, 0x1D7) = 0;
-        B(p, 0x1D5)++;
+        func_088D5C74(p, 0x739, -0xE, 0);
+        p->unk1D7 = 0;
+        p->unk1D5++;
         break;
     case 1:
     default:
-        if (func_08864348(90.0f, p + 0x80, 0)) {
+        if (func_08864348(90.0f, p->unk80, 0)) {
             if (UH(q, 0xAC) != 0) {
-                func_08831FF8(D_089CBBEC, (UnkObj_A *)p, UH(q, 0xAC), H(p, 0x64A), 3, 1);
-                func_088D8900((UnkObj_A *)p);
+                func_08831FF8(D_089CBBEC, p, UH(q, 0xAC), p->unk64A, 3, 1);
+                func_088D8900(p);
                 UH(q, 0xAC) = 0;
             } else {
                 func_08885E3C(D_08A62D90, 0x18F9);
                 func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089ACA0C[0]));
             }
         }
-        if (!(UH(p, 0xBC) & 1)) {
+        if (!(p->unkBC & 1)) {
             W(D_09B22D70_lobby_task, 0) = 0;
-            func_09AAF0B0_lobby_task((UnkObj_A *)p, 0, 4, 0);
+            func_09AAF0B0_lobby_task(p, 0, 4, 0);
         }
         break;
     }

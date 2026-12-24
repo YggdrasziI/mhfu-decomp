@@ -2,25 +2,22 @@
  * Bounds (hypothesis): one function, func_09D1EDE8_em82.
  * Same code as func_09B1A388_game_task (src/overlays/game_task/unit_09B1A388.c) with other symbols and its own case layout (from the jump table).
  */
+#include "unk_objects.h"
+
 typedef unsigned char u8;
 
-typedef struct Obj {
-    char pad0[0x299];
-    u8 b299; /* 0x299 */
-} Obj;
+void func_09D1EEB0_em82(UnkObj_A *obj);
+void func_09D1EF78_em82(UnkObj_A *obj);
+void func_09D1EF88_em82(UnkObj_A *obj);
+void func_09D1F050_em82(UnkObj_A *obj);
+void func_09D1F0F8_em82(UnkObj_A *obj);
+void func_09D1F1A0_em82(UnkObj_A *obj);
+void func_09D1F250_em82(UnkObj_A *obj);
+void func_09D1F378_em82(UnkObj_A *obj);
+void func_09D1F380_em82(UnkObj_A *obj);
 
-void func_09D1EEB0_em82(Obj *obj);
-void func_09D1EF78_em82(Obj *obj);
-void func_09D1EF88_em82(Obj *obj);
-void func_09D1F050_em82(Obj *obj);
-void func_09D1F0F8_em82(Obj *obj);
-void func_09D1F1A0_em82(Obj *obj);
-void func_09D1F250_em82(Obj *obj);
-void func_09D1F378_em82(Obj *obj);
-void func_09D1F380_em82(Obj *obj);
-
-void func_09D1EDE8_em82(Obj *obj) {
-    switch (obj->b299) {
+void func_09D1EDE8_em82(UnkObj_A *obj) {
+    switch (obj->unk299) {
     case 0:
         func_09D1EEB0_em82(obj);
         break;

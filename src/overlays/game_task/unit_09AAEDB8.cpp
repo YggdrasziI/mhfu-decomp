@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AAEDB8_game_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_09AAEDB8_game_task: when bit 1 of +0x48 is set, sets the pointer to
@@ -40,16 +41,9 @@ struct C {
 };
 typedef void (C::*PMF)();
 
-typedef struct Owner {
-    char pad0[0x324];
-    u16 h324;           /* 0x324 */
-    char pad326[0x312];
-    u32 w638;           /* 0x638 */
-} Owner;
-
 typedef struct Obj {
     char pad0[0xC];
-    Owner *owner;       /* 0xC */
+    UnkObj_A *owner;       /* 0xC */
     char pad10[0x28];
     s16 h38;            /* 0x38 */
     char pad3A[0xE];
@@ -74,8 +68,8 @@ extern char D_09BB8038_game_task[];
 extern char D_09BB8060_game_task[];
 extern char D_09BB8088_game_task[];
 
-extern u8 func_08865BAC(Owner *);
-extern void func_08865F24(Owner *, Vec *, s16);
+extern u8 func_08865BAC(UnkObj_A *);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern s32 func_088900C4(char *, s32);
 extern f32 func_088526B4(Unk089CC438 *);
 extern s32 func_09CADE18(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
@@ -118,9 +112,9 @@ void func_09AAEDB8_game_task(Obj *o) {
         set_pm(o);
         return;
     }
-    if ((u8)func_08865BAC(o->owner) != 0 && (s32)((o->owner->w638 & 0x20) != 0) == 1) {
+    if ((u8)func_08865BAC((UnkObj_A *)o->owner) != 0 && (s32)((o->owner->unk638 & 0x20) != 0) == 1) {
         if (o->h38 % 4 == 0) {
-            func_08865F24(o->owner, &pos, 0x10);
+            func_08865F24((UnkObj_A *)o->owner, &pos, 0x10);
             vec_set(&rot, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)(u32)func_088900C4(D_08A631A0, 1) / 65536.0f / 360.0f), 0.0f);
             vec_set(&rot2, 0.0f, 0.0f, (0.0034906587f + 0.008726647f * func_088526B4(D_089CC438)) / 6.0f, 0.0f);
             base = D_09D19760;
@@ -130,7 +124,7 @@ void func_09AAEDB8_game_task(Obj *o) {
         found = -1;
         i = 0;
         if (D_09BB8168_game_task[0].id >= 0) {
-            key = o->owner->h324;
+            key = o->owner->unk324;
             for (; D_09BB8168_game_task[i].id >= 0; i++) {
                 id = D_09BB8168_game_task[i].id;
                 if (id == key) {

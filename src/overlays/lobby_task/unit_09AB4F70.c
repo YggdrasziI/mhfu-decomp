@@ -20,8 +20,8 @@ extern void func_09AAEE70_lobby_task(UnkObj_A *, s32, s32, s32);
 void func_09AB4F70_lobby_task(UnkObj_A *p) {
     switch (p->unk299) {
     case 5:
-        if (W((char *)p, 0x484) & 0x4000) {
-            if (p->pad5F0[0] > 0) {
+        if (p->unk484 & 0x4000) {
+            if (*(s8 *)((char *)p + 0x5F0) > 0) {
                 func_09AAEE70_lobby_task(p, 8, 6, 0);
             } else {
                 func_09AAEE70_lobby_task(p, 8, 7, 0);

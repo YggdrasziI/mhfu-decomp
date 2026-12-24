@@ -2,6 +2,8 @@
  *
  * Bounds (hypothesis): one function, func_09C56560_game_sub.
  */
+#include "unk_objects.h"
+
 /* game_sub.ovl 0x09C56560 */
 #pragma opt_loop_invariants off
 typedef unsigned char u8;
@@ -31,7 +33,7 @@ typedef struct {
     Row *rows;
 } Hdr;
 
-extern s32 func_09C556E0_game_sub(char *arg0, s32 arg1, s32 arg2, char *arg3, s32 arg4, s32 arg5);
+extern s32 func_09C556E0_game_sub(UnkObj_A *arg0, s32 arg1, s32 arg2, char *arg3, s32 arg4, s32 arg5);
 
 void func_09C56560_game_sub(char *arg0) {
     Hdr *h;
@@ -57,7 +59,7 @@ void func_09C56560_game_sub(char *arg0) {
             }
             if (v != -1 && e->done == 0) {
                 if (e->time == (v & 0xFFFF00) >> 8) {
-                    func_09C556E0_game_sub(arg0, v & 0xFF, 0, arg0 + 0x200, *(s32 *)(arg0 + 0x408), 0);
+                    func_09C556E0_game_sub((UnkObj_A *)arg0, v & 0xFF, 0, arg0 + 0x200, *(s32 *)(arg0 + 0x408), 0);
                     e->done = 1;
                 }
                 e->time += 2;
@@ -69,12 +71,12 @@ void func_09C56560_game_sub(char *arg0) {
                 e->done = 0;
                 w = *(s32 *)((char *)row + *(u8 *)(arg0 + 0x7F0) * 4 + 4);
                 if (w != -1) {
-                    func_09C556E0_game_sub(arg0, w & 0xFF, 0, arg0 + 0x200, *(s32 *)(arg0 + 0x408), 0);
+                    func_09C556E0_game_sub((UnkObj_A *)arg0, w & 0xFF, 0, arg0 + 0x200, *(s32 *)(arg0 + 0x408), 0);
                 }
             }
             if (v != -1 && e->done == 0) {
                 if (e->time == (u32)(v & 0xFFFF0000) >> 16) {
-                    func_09C556E0_game_sub(arg0, v & 0xFF, 0, arg0 + 0x200, *(s32 *)(arg0 + 0x408), 0);
+                    func_09C556E0_game_sub((UnkObj_A *)arg0, v & 0xFF, 0, arg0 + 0x200, *(s32 *)(arg0 + 0x408), 0);
                     e->done = 1;
                 }
                 e->time += 2;

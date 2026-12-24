@@ -3,34 +3,31 @@
  * Dense switch on obj->b299 (0..23, jump table) dispatching to per-state
  * functions.
  */
+#include "unk_objects.h"
+
 typedef unsigned char u8;
 
-typedef struct Obj {
-    char pad0[0x299];
-    u8 b299; /* 0x299 */
-} Obj;
+void func_09D23900_em14(UnkObj_A *obj);
+void func_09D23998_em14(UnkObj_A *obj);
+void func_09D23A30_em14(UnkObj_A *obj);
+void func_09D23AC8_em14(UnkObj_A *obj);
+void func_09D23B60_em14(UnkObj_A *obj);
+void func_09D23CE8_em14(UnkObj_A *obj, u8 arg);
+void func_09D23F80_em14(UnkObj_A *obj);
+void func_09D24128_em14(UnkObj_A *obj);
+void func_09D241C0_em14(UnkObj_A *obj);
+void func_09D24338_em14(UnkObj_A *obj);
+void func_09D244B8_em14(UnkObj_A *obj);
+void func_09D24550_em14(UnkObj_A *obj);
+void func_09D24638_em14(UnkObj_A *obj);
+void func_09D24770_em14(UnkObj_A *obj, u8 arg);
+void func_09D24A30_em14(UnkObj_A *obj);
+void func_09D24A98_em14(UnkObj_A *obj);
+void func_09D24BB8_em14(UnkObj_A *obj);
+void func_09D24CA8_em14(UnkObj_A *obj);
 
-void func_09D23900_em14(Obj *obj);
-void func_09D23998_em14(Obj *obj);
-void func_09D23A30_em14(Obj *obj);
-void func_09D23AC8_em14(Obj *obj);
-void func_09D23B60_em14(Obj *obj);
-void func_09D23CE8_em14(Obj *obj, u8 arg);
-void func_09D23F80_em14(Obj *obj);
-void func_09D24128_em14(Obj *obj);
-void func_09D241C0_em14(Obj *obj);
-void func_09D24338_em14(Obj *obj);
-void func_09D244B8_em14(Obj *obj);
-void func_09D24550_em14(Obj *obj);
-void func_09D24638_em14(Obj *obj);
-void func_09D24770_em14(Obj *obj, u8 arg);
-void func_09D24A30_em14(Obj *obj);
-void func_09D24A98_em14(Obj *obj);
-void func_09D24BB8_em14(Obj *obj);
-void func_09D24CA8_em14(Obj *obj);
-
-void func_09D269C8_em14(Obj *obj) {
-    switch (obj->b299) {
+void func_09D269C8_em14(UnkObj_A *obj) {
+    switch (obj->unk299) {
     case 0:
         func_09D23900_em14(obj);
         break;

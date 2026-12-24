@@ -17,11 +17,11 @@ extern void func_09A95938_lobby_task(char *, char *);
 extern void func_09AF2600_lobby_task(char *);
 
 void func_09ABDBC8_lobby_task(UnkObj_A *self) {
-    s32 old = self->pad483[1];
+    s32 old = *(s8 *)&self->unk484;
 
     if (*(s32 *)D_09B22D70_lobby_task == 0 && *(s8 *)&self->unk482 == 0 && old == 0) {
         func_09A95938_lobby_task(D_09B22D70_lobby_task, (char *)self);
-        if (self->pad483[1] != 0) {
+        if (*(s8 *)&self->unk484 != 0) {
             func_09AF2600_lobby_task((char *)self);
         }
     }

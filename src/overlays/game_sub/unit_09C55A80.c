@@ -2,19 +2,21 @@
  *
  * Bounds (hypothesis): one function, func_09C55A80_game_sub.
  */
+#include "unk_objects.h"
+
 /* game_sub.ovl 0x09C55A80 */
 typedef unsigned char u8;
 typedef int s32;
 
 extern u8 func_08864348(void *, s32, float);
-extern s32 func_09C556E0_game_sub(char *, s32, s32, char *, s32, s32);
+extern s32 func_09C556E0_game_sub(UnkObj_A *, s32, s32, char *, s32, s32);
 
 s32 func_09C55A80_game_sub(char *arg0, s32 arg1, s32 arg2) {
     s32 r;
 
     r = 0;
     if (*(u8 *)(arg0 + 0x46A) == 0 && func_08864348(arg0 + 0x80, 0, (float)arg1)) {
-        r = func_09C556E0_game_sub(arg0, arg2, 0, arg0 + 0x200, 0x13, 10);
+        r = func_09C556E0_game_sub((UnkObj_A *)arg0, arg2, 0, arg0 + 0x200, 0x13, 10);
     }
     return r;
 }

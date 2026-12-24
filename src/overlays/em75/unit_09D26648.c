@@ -15,40 +15,40 @@ extern u8 func_08864408(char *, s32, f32);
 extern u16 func_09AC8AF0(UnkObj_A *, char *, char *);
 extern void func_09D26158_em75(UnkObj_A *, s16, s32);
 
-void func_09D26648_em75(char *p) {
+void func_09D26648_em75(UnkObj_A *p) {
     u16 a;
     u16 d;
     s32 r;
 
-    switch (*(u8 *)(p + 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) += 1;
-        p[0x280] = 0;
-        *(u32 *)(p + 0x410) &= ~2;
-        func_09AC5228((UnkObj_A *)p, 0x36, 0, 0);
-        *(u16 *)(p + 0x76A) = func_09AC8AF0((UnkObj_A *)p, p + 0x200, p + 0x5D0);
-        *(u8 *)(p + 0x523) = 1;
+        p->unk1D5 += 1;
+        ((char *)p)[0x280] = 0;
+        p->unk410 &= ~2;
+        func_09AC5228(p, 0x36, 0, 0);
+        p->unk76A = func_09AC8AF0(p, (char *)p + 0x200, (char *)p + 0x5D0);
+        p->unk523 = 1;
         break;
     case 1:
-        r = *(s32 *)(p + 0x1F4);
-        a = *(u16 *)(p + 0x76A);
+        r = p->unk1F4;
+        a = p->unk76A;
         d = a - (u16)r;
         if ((u16)(d + 0x200) < 0x400U) {
-            *(s32 *)(p + 0x1F4) = a;
+            p->unk1F4 = a;
         } else if (d < 0x8000U) {
-            *(s32 *)(p + 0x1F4) = (u16)(r + 0x200);
+            p->unk1F4 = (u16)(r + 0x200);
         } else {
-            *(s32 *)(p + 0x1F4) = (u16)(r - 0x200);
+            p->unk1F4 = (u16)(r - 0x200);
         }
-        if (func_08864408(p + 0x80, 0, 60.0f)) {
-            *(u8 *)(p + 0x1D5) += 1;
+        if (func_08864408(p->unk80, 0, 60.0f)) {
+            p->unk1D5 += 1;
         }
         break;
     case 2:
-        if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
-            *(u8 *)(p + 0x1D5) += 1;
-            *(u8 *)(p + 0x523) = 0;
-            func_09D26158_em75((UnkObj_A *)p, 2, 0);
+        if ((s32)((p->unkBC & 1) != 0) == 0) {
+            p->unk1D5 += 1;
+            p->unk523 = 0;
+            func_09D26158_em75(p, 2, 0);
         }
         break;
     }

@@ -17,12 +17,12 @@ void func_09ABF918_lobby_task(UnkObj_A *o) {
     case 0:
         o->unk414 = (func_088900C4(D_08A631A0, 1) & 0x7F) + 30;
         ++o->unk1D5;
-        func_09ABD0A0_lobby_task((UnkObj_A *)o, 0x28A, 10, 0);
+        func_09ABD0A0_lobby_task(o, 0x28A, 10, 0);
         break;
     case 1:
         if (--o->unk414 <= 0) {
             if (func_088900C4(D_08A631A0, 1) & 1) {
-                func_09ABD3B8_lobby_task((UnkObj_A *)o, 0, 0x73);
+                func_09ABD3B8_lobby_task(o, 0, 0x73);
             } else {
                 --o->unk1D5;
             }

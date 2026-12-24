@@ -24,23 +24,23 @@ void func_09D30588_em75(UnkObj_A *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
-        func_09ABAEF0((UnkObj_A *)p);
-        func_09AC5228((UnkObj_A *)p, 0x38, 0, 0);
+        func_09ABAEF0(p);
+        func_09AC5228(p, 0x38, 0, 0);
         p->unk414 = 300;
         if (p->unk1E8 == 0x4C) {
-            func_09AD7A08((UnkObj_A *)p, (char *)&p->unk200, 0);
+            func_09AD7A08(p, (char *)&p->unk200, 0);
         }
         break;
     case 1:
         if (--p->unk414 <= 0) {
             p->unk1D5 += 1;
-            func_09AC5228((UnkObj_A *)p, 0x3A, 0, 0);
+            func_09AC5228(p, 0x3A, 0, 0);
         }
         break;
     case 2:
         if (!is_busy((char *)p)) {
             p->unk1D5 += 1;
-            func_09D26158_em75((UnkObj_A *)p, 0, 0);
+            func_09D26158_em75(p, 0, 0);
         }
         break;
     }

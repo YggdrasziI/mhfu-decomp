@@ -18,11 +18,11 @@ extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, u16);
 extern void func_09ABEBF0_lobby_task(UnkObj_A *, s32);
 
 void func_09ABF850_lobby_task(UnkObj_A *o) {
-    Point *path = *(Point **)&o->pad4D4[12];
+    Point *path = *(Point **)((char *)o + 0x4E0);
     Point *pt;
 
     if (path != 0) {
-        pt = &path[*(s16 *)&o->pad4D4[2]];
+        pt = &path[o->unk4D6];
         o->unk200 = pt->x;
         o->unk204 = pt->y;
         o->unk208 = pt->z;

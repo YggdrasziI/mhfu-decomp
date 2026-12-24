@@ -21,11 +21,11 @@ s32 func_09AA5EB0_game_task(UnkObj_A *p) {
     case 0: case 2: case 3: case 4: case 6: case 7: case 8: case 9:
         break;
     }
-    h = *(u16 *)&p->pad49C[2];
+    h = p->unk49E;
     if (h >= 120) { r = 3; } else if (h >= 85) { r = 1; } else if (h >= 40) { r = 1; }
     if (p->unk280 == 0) {
         if (flag8(p) == 0 && isx(p) == 1 && r != 0) {
-            if (func_08865CB8(p, 0, 0x24) == 0 || *(s16 *)&p->pad630[0] == 0) return 5;
+            if (func_08865CB8(p, 0, 0x24) == 0 || *(s16 *)((char *)p + 0x630) == 0) return 5;
         }
     }
     return r;

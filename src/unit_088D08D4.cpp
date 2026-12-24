@@ -13,6 +13,7 @@
  * C++: bool conversions. Optimized for speed. The sine is a VFPU `asm` block
  * (notes/COMPILER.md, "VFPU in asm blocks").
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -57,7 +58,7 @@ extern void func_08862800(char *, u16, u8, u8, u8);
 extern void func_088629DC(char *, u16, u8, u8, u8);
 extern void func_08862BB8(char *, u16, u32);
 extern s32 func_088CF094(char *arg0, u8 *arg1, u8 arg2);
-extern u8 func_088D1BA8(char *);
+extern u8 func_088D1BA8(UnkObj_A *);
 
 static inline float sin_vfpu(float x) {
     float r;
@@ -247,7 +248,7 @@ void func_088D08D4(char *arg0, u8 arg1, s32 arg2, u8 arg3) {
             break;
         case 0x1A:
             if (arg3 & 0x10) {
-                k = func_088D1BA8(arg0);
+                k = func_088D1BA8((UnkObj_A *)arg0);
                 f = 0.5f * (1.0f + sin_vfpu(TO_RAD(D_089CC438->unk1C << 14)));
                 tbl = D_089AF9C8[k];
                 amp = tbl[1];

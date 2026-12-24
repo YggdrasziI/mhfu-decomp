@@ -18,13 +18,13 @@ void func_09D21350_em01(char *self);
 void func_09D21580_em01(char *self);
 void func_09D217C0_em01(char *self);
 void func_09D21E48_em01(char *self);
-void func_09D21FE8_em01(char *self);
+void func_09D21FE8_em01(UnkObj_A *self);
 void func_09D23F48_em01(char *self);
 void func_09D22070_em01(UnkObj_A *self);
-void func_09D22128_em01(char *self, int a1);
+void func_09D22128_em01(UnkObj_A *self, int a1);
 void func_09D22398_em01(char *self);
 void func_09D22688_em01(char *self);
-void func_09D227D8_em01(char *self);
+void func_09D227D8_em01(UnkObj_A *self);
 void func_09D22860_em01(char *self, s8 a1);
 void func_09D22B78_em01(char *self);
 void func_09D234D8_em01(UnkObj_A *self);
@@ -78,7 +78,7 @@ void func_09D29470_em01(char *self) {
         func_09D21E48_em01(self);
         break;
     case 13:
-        func_09D21FE8_em01(self);
+        func_09D21FE8_em01((UnkObj_A *)self);
         break;
     case 14:
         func_09D23F48_em01(self);
@@ -87,7 +87,7 @@ void func_09D29470_em01(char *self) {
         func_09D22070_em01((UnkObj_A *)self);
         break;
     case 16:
-        func_09D22128_em01(self, 0);
+        func_09D22128_em01((UnkObj_A *)self, 0);
         break;
     case 17:
         func_09D22398_em01(self);
@@ -96,7 +96,7 @@ void func_09D29470_em01(char *self) {
         func_09D22688_em01(self);
         break;
     case 19:
-        func_09D227D8_em01(self);
+        func_09D227D8_em01((UnkObj_A *)self);
         break;
     case 20:
         func_09D22860_em01(self, 0);
@@ -132,10 +132,10 @@ void func_09D29470_em01(char *self) {
         func_09D249F0_em01((UnkObj_A *)self);
         break;
     case 31:
-        func_09D22128_em01(self, 1);
+        func_09D22128_em01((UnkObj_A *)self, 1);
         break;
     case 32:
-        func_09D22128_em01(self, 2);
+        func_09D22128_em01((UnkObj_A *)self, 2);
         break;
     case 33:
         func_09D22860_em01(self, 1);

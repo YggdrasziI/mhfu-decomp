@@ -34,7 +34,7 @@ void func_09AD37F8_game_task(UnkObj_A *p, s16 v) {
 
     if (e != 0) {
         if (p->unk1E8 == 0x34 || p->unk1E8 == 0x55) {
-            r = (f32)(*(s32 *)&p->pad494[0] * 100 / p->unk4A4);
+            r = (f32)(p->unk494 * 100 / p->unk4A4);
         } else if (p->unk1E8 == 0x35) {
             if ((u8)func_09AD7708_game_task(p, 2) == 1) {
                 return;

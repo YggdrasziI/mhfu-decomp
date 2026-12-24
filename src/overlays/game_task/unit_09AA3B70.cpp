@@ -77,7 +77,7 @@ void func_09AA3B70_game_task(UnkObj_A *p, s32 arg1) {
     }
     func_09AAA058_game_task(p, 8);
     if ((s32)(p->unk1E6 == D_089CC438->unk28) != 0) {
-        if ((*(u32 *)&p->pad483[1] & 0x2000) || func_0884FA5C(D_089CC438, 1) == 1) {
+        if ((p->unk484 & 0x2000) || func_0884FA5C(D_089CC438, 1) == 1) {
             func_09AA9128_game_task(p);
             ((Obj *)p)->v6C(0, 0x1D, 0);
         }

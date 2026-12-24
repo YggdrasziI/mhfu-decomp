@@ -33,8 +33,8 @@ void func_09AA1C50_game_task(UnkObj_A *p) {
         func_09A6F4C0_game_task(p, 0, 0, 0);
         func_08865A64(p, 0x80000);
         p->unk410 &= ~8;
-        p->pad5F0[0] = 0;
-        *(u16 *)&p->pad692[0] = 0;
+        *(u8 *)((char *)p + 0x5F0) = 0;
+        *(u16 *)((char *)p + 0x692) = 0;
         p->unk690 = 1;
         func_088D5C74(p, 0x325, -2, 0);
         return;

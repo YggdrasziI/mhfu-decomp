@@ -32,8 +32,8 @@ void func_09D2FDD8_em75(UnkObj_A *p, s32 kind) {
         p->unk1D5 += 1;
         p->unk280 = 2;
         p->unk410 &= ~2;
-        func_09ABAEF0((UnkObj_A *)p);
-        func_09AC5228((UnkObj_A *)p, 0x4D, 0, 0);
+        func_09ABAEF0(p);
+        func_09AC5228(p, 0x4D, 0, 0);
         if (p->unk244 > -50.0f) {
             p->unk244 = -50.0f;
         }
@@ -45,19 +45,19 @@ void func_09D2FDD8_em75(UnkObj_A *p, s32 kind) {
         break;
     case 1:
         *(s32 *)(q + 0x44) = p->unk1F4;
-        func_09AC8DE0((UnkObj_A *)p, q + 0x40);
+        func_09AC8DE0(p, q + 0x40);
         if (p->unk204 <= p->unk2CC) {
             p->unk1D5 += 1;
             p->unk204 = p->unk2CC;
             p->unk280 = 0;
-            func_09AC5228((UnkObj_A *)p, 0x4E, 0, 0);
-            func_08865E40((UnkObj_A *)p);
+            func_09AC5228(p, 0x4E, 0, 0);
+            func_08865E40(p);
         }
         break;
     case 2:
         if (!is_busy((char *)p)) {
             p->unk1D5 += 1;
-            func_09AC5228((UnkObj_A *)p, 0x46, 0, 0);
+            func_09AC5228(p, 0x46, 0, 0);
             switch (kind) {
             case 0:
                 p->unk414 = 60;
@@ -74,14 +74,14 @@ void func_09D2FDD8_em75(UnkObj_A *p, s32 kind) {
     case 3:
         if (--p->unk414 <= 0) {
             p->unk1D5 += 1;
-            func_09AC5228((UnkObj_A *)p, 0x47, 0, 0);
+            func_09AC5228(p, 0x47, 0, 0);
         }
         break;
     case 4:
         if (!is_busy((char *)p)) {
             p->unk1D5 += 1;
-            func_09D26158_em75((UnkObj_A *)p, 0, 0);
-            func_08865E40((UnkObj_A *)p);
+            func_09D26158_em75(p, 0, 0);
+            func_08865E40(p);
         }
         break;
     }

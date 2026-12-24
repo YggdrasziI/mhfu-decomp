@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CAA7C8_game_sub.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_09CAA7C8_game_sub (game_sub.ovl, ULES01213)
@@ -41,19 +42,6 @@ struct C {
     virtual void v7();
 };
 typedef void (C::*PMF)();
-
-typedef struct Owner {
-    char pad0[0x1E8];
-    u8 b1E8;            /* 0x1E8 */
-    char pad1E9[0x1F4 - 0x1E9];
-    s32 w1F4;           /* 0x1F4 */
-    char pad1F8[0x298 - 0x1F8];
-    u8 b298;            /* 0x298 */
-    char pad299[0x2CC - 0x299];
-    f32 f2CC;           /* 0x2CC */
-    char pad2D0[0x410 - 0x2D0];
-    u32 w410;           /* 0x410 */
-} Owner;
 
 typedef struct Child {
     char pad0[4];
@@ -97,7 +85,7 @@ typedef struct Sub {
 
 typedef struct Obj {
     char pad0[0xC];
-    Owner *owner;       /* 0x0C */
+    UnkObj_A *owner;       /* 0x0C */
     Vec pos;            /* 0x10 */
     char pad20[4];
     u8 state;           /* 0x24 */
@@ -304,14 +292,14 @@ extern void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
 extern void func_088522CC(Unk089CC438 *arg0, char *k, s32 t, Col *out);
 extern f32 func_088526B4(Unk089CC438 *);
 extern f32 func_088526F8(Unk089CC438 *);
-extern u8 func_08865BAC(Owner *);
-extern Mtx *func_08865F68(Owner *, s32);
-extern s32 func_08865F8C(Owner *, s32, s32, s32, s32, Vec *, s32, s32, s32);
-extern s32 func_08866284(Owner *);
+extern u8 func_08865BAC(UnkObj_A *);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
+extern s32 func_08865F8C(UnkObj_A *, s32, s32, s32, s32, Vec *, s32, s32, s32);
+extern s32 func_08866284(UnkObj_A *);
 extern u16 func_088900C4(char *, s32);
-extern void func_09ACB3E0(Owner *, s32, s32, s32, s32, Vec *, s32);
-extern s32 func_09B28E50(Owner *);
-extern void func_09C557E8_game_sub(Owner *);
+extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
+extern s32 func_09B28E50(UnkObj_A *);
+extern void func_09C557E8_game_sub(UnkObj_A *);
 extern s32 func_09CACB38_game_sub(Obj *);
 
 void func_09CAA7C8_game_sub(Obj *o);
@@ -321,7 +309,7 @@ void func_09CAA7C8_game_sub(Obj *o) {
     Vec b;
     Vec v;
     Vec n;
-    Owner *own;
+    UnkObj_A *own;
     Sub *s;
     Ent *e;
     Ent *p;
@@ -443,15 +431,15 @@ void func_09CAA7C8_game_sub(Obj *o) {
             if (1.0f == e->v20.z) {
                 switch (o->b2B) {
                 case 1:
-                    func_08865F8C(o->owner, 0x85, 0, func_08866284(o->owner), 0, &e->child->pos, 1, 0, 0);
+                    func_08865F8C((UnkObj_A *)o->owner, 0x85, 0, func_08866284((UnkObj_A *)o->owner), 0, &e->child->pos, 1, 0, 0);
                     e->v20.z++;
                     break;
                 case 2:
-                    func_08865F8C(o->owner, 0x86, 0, func_08866284(o->owner), 0, &e->child->pos, 1, 0, 0);
+                    func_08865F8C((UnkObj_A *)o->owner, 0x86, 0, func_08866284((UnkObj_A *)o->owner), 0, &e->child->pos, 1, 0, 0);
                     e->v20.z++;
                     break;
                 case 3:
-                    func_08865F8C(o->owner, 0x87, 0, func_08866284(o->owner), 0, &e->child->pos, 1, 0, 0);
+                    func_08865F8C((UnkObj_A *)o->owner, 0x87, 0, func_08866284((UnkObj_A *)o->owner), 0, &e->child->pos, 1, 0, 0);
                     e->v20.z++;
                     break;
                 }
@@ -463,12 +451,12 @@ void func_09CAA7C8_game_sub(Obj *o) {
         s->b261 += -2.5f;
         v.x = s->b260;
         v.y = s->b261;
-        vec_rot_y(&v, ANG(o->owner->w1F4));
+        vec_rot_y(&v, ANG(o->owner->unk1F4));
         vec_add(&o->pos, &v, &o->pos);
         if (o->link != 0) {
             vec_copy(&o->pos, &o->link->pos);
         }
-        if (o->pos.y <= o->owner->f2CC) {
+        if (o->pos.y <= o->owner->unk2CC) {
             o->flags &= ~0x10;
             set_pm2(o);
             return;
@@ -493,14 +481,14 @@ void func_09CAA7C8_game_sub(Obj *o) {
                     v.z = 0.0f;
                     v.x = s->b26D[i];
                     v.y = s->b270[i];
-                    vec_rot_y(&v, ANG(o->owner->w1F4) + 6.2831855f * (120.0f * (f32)i / 360.0f));
+                    vec_rot_y(&v, ANG(o->owner->unk1F4) + 6.2831855f * (120.0f * (f32)i / 360.0f));
                     vec_add(&s->p280[i]->pos, &v, &s->p280[i]->pos);
                     s->w274[i] += 0x2000;
-                    if (s->p280[i]->pos.y <= o->owner->f2CC) {
+                    if (s->p280[i]->pos.y <= o->owner->unk2CC) {
                         if (s->b270[i] <= 0) {
                             s->b267[i]++;
                             s->st[i]++;
-                            s->p280[i]->pos.y = o->owner->f2CC;
+                            s->p280[i]->pos.y = o->owner->unk2CC;
                         }
                     }
                     s->p280[i]->flags &= ~4;
@@ -527,7 +515,7 @@ void func_09CAA7C8_game_sub(Obj *o) {
         }
         break;
     case 4:
-        if (o->h38++ >= 0x32 || o->owner->b298 != 1) {
+        if (o->h38++ >= 0x32 || o->owner->unk298 != 1) {
             func_09C557E8_game_sub(own);
             o->flags &= ~0x10;
             set_pm4(o);
@@ -564,7 +552,7 @@ void func_09CAA7C8_game_sub(Obj *o) {
                     b.z = 167.0f - 80.0f * func_088526B4(D_089CC438);
                     e->h6 = func_088900C4(D_08A631A0, 1);
                     e->h4 = (s32)(0.5f + 65536.0f * ((s16)(s32)(15.0f * func_088526F8(D_089CC438)) / 15.0f) / 360.0f) & 0xFFFF;
-                    mtx_copy(&s->m, func_08865F68(o->owner, 0xE));
+                    mtx_copy(&s->m, func_08865F68((UnkObj_A *)o->owner, 0xE));
                     vec_xform(&s->m, &b, &b);
                     o->pos.x = s->m.r[3].x;
                     o->pos.y = s->m.r[3].y;
@@ -607,7 +595,7 @@ void func_09CAA7C8_game_sub(Obj *o) {
             func_088522CC(D_089CC438, k2, e->t, &e->col);
             if (i < 2) {
                 vec_set(&b, 128.0f, 25.0f, 201.0f, 0.0f);
-                mtx_copy(&s->m, func_08865F68(o->owner, 0xE));
+                mtx_copy(&s->m, func_08865F68((UnkObj_A *)o->owner, 0xE));
                 vec_xform(&s->m, &b, &b);
                 {
                     Child *c = e->child;
@@ -674,7 +662,7 @@ void func_09CAA7C8_game_sub(Obj *o) {
                     break;
                 }
                 vec_set(&b, 0.0f, -25.0f, 80.0f, 0.0f);
-                mtx_copy(&s->m, func_08865F68(o->owner, 0x1F));
+                mtx_copy(&s->m, func_08865F68((UnkObj_A *)o->owner, 0x1F));
                 vec_xform(&s->m, &b, &b);
                 o->pos.x = s->m.r[3].x;
                 o->pos.y = s->m.r[3].y;
@@ -687,7 +675,7 @@ void func_09CAA7C8_game_sub(Obj *o) {
         }
         if (++o->h38 % 30 == 0) {
             if (s->b273 == 1 && !(flag & 0xFF)) {
-                func_09ACB3E0(own, 0x25, D_089AA1C8[own->b1E8], func_08866284(own), 0, &o->pos, 1);
+                func_09ACB3E0(own, 0x25, D_089AA1C8[own->unk1E8], func_08866284(own), 0, &o->pos, 1);
             }
             o->h38 = 0;
         }
@@ -759,7 +747,7 @@ void func_09CAA7C8_game_sub(Obj *o) {
                 break;
             }
             if (e->t > D_09CF6570_game_sub[j]) {
-                mtx_copy(&s->m, func_08865F68(o->owner, 0x1F));
+                mtx_copy(&s->m, func_08865F68((UnkObj_A *)o->owner, 0x1F));
                 vec_xform(&s->m, &b, &b);
                 o->pos.x = s->m.r[3].x;
                 o->pos.y = s->m.r[3].y;
@@ -801,7 +789,7 @@ void func_09CAA7C8_game_sub(Obj *o) {
         }
         if (o->h38 > 0x15) {
             p = s->ent;
-            if ((s32)((own->w410 & 8) != 0) == 0) {
+            if ((s32)((own->unk410 & 8) != 0) == 0) {
                 break;
             }
             for (j = 0; j < s->count; j++, p++) {
@@ -832,7 +820,7 @@ void func_09CAA7C8_game_sub(Obj *o) {
                     b.z += 10.0f * func_088526F8(D_089CC438);
                     p->h6 = func_088900C4(D_08A631A0, 1);
                     p->h4 = (s32)(0.5f + 65536.0f * ((s16)(s32)(15.0f * func_088526F8(D_089CC438)) / 15.0f) / 360.0f) & 0xFFFF;
-                    mtx_copy(&s->m, func_08865F68(o->owner, 0xE));
+                    mtx_copy(&s->m, func_08865F68((UnkObj_A *)o->owner, 0xE));
                     vec_xform(&s->m, &b, &b);
                     o->pos.x = s->m.r[3].x;
                     o->pos.y = s->m.r[3].y;

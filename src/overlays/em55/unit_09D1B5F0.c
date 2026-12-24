@@ -18,7 +18,7 @@ void func_09D1B5F0_em55(UnkObj_A *self) {
         (self->unk1D5)++;
         self->unk410 &= ~2;
         self->unk280 = 0;
-        func_09AC5228((UnkObj_A *)self, 12, 0, 0);
+        func_09AC5228(self, 12, 0, 0);
         self->unk414 = 30;
         break;
     case 1:
@@ -28,7 +28,7 @@ void func_09D1B5F0_em55(UnkObj_A *self) {
             }
         }
         (self->unk1D5)++;
-        func_09D1B0F0_em55((UnkObj_A *)self);
+        func_09D1B0F0_em55(self);
         break;
     }
 }

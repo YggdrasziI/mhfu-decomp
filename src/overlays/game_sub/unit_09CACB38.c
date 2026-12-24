@@ -2,13 +2,14 @@
  *
  * Bounds (hypothesis): one function, func_09CACB38_game_sub.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-extern s32 func_09B28E50(char *);
+extern s32 func_09B28E50(UnkObj_A *);
 extern u8 func_08864408(float, char *, s32);
 
 typedef struct Obj {
@@ -33,7 +34,7 @@ s32 func_09CACB38_game_sub(Obj *o)
         break;
     }
 
-    if (((u8)func_09B28E50(own) == 1 && hit == 1)
+    if (((u8)func_09B28E50((UnkObj_A *)own) == 1 && hit == 1)
         || ((s32)((*(u32 *)(own + 0x638) & 0x20) != 0) == 0 && *(u16 *)(own + 0x324) == 0x40F
             && (u8)func_08864408(70.0f, own + 0x80, 0) == 0)
         || ((s32)((*(u32 *)(own + 0x638) & 0x20) != 0) == 1 && hit == 1))

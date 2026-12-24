@@ -1,6 +1,7 @@
 /* unit_09B943B0: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B943B0_game_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* Update of a trail of parts (0xA0 bytes each, from +0xE0): follows a node of
@@ -61,22 +62,11 @@ typedef struct Sub {
     u16 hA02;       /* 0xA02 */
 } Sub;
 
-typedef struct Owner {
-    s32 f0;
-    s32 flags;      /* 0x004 */
-    char pad8[0x1CC];
-    u8 b1D4;        /* 0x1D4 */
-    char pad1D5[0x13];
-    u8 kind;        /* 0x1E8 */
-    char pad1E9[0x13B];
-    u16 h324;       /* 0x324 */
-} Owner;
-
 typedef struct Obj {
     char pad0[0xD];
     u8 kind;        /* 0x0D */
     char padE[2];
-    Owner *owner;   /* 0x10 */
+    UnkObj_A *owner;   /* 0x10 */
     u8 b14;         /* 0x14 */
     char pad15[0x2B];
     Vec pos;        /* 0x40 */
@@ -102,10 +92,10 @@ extern V3 D_09C0AAD0_game_task[]; /* D_09C0AAC8_game_task + 8: the z column */
 
 extern void func_08852200(Unk089CC438 *arg0, f32 x, char *k, Vec *out);
 extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, u32 *out);
-extern void func_08865F24(Owner *, Vec *, s16);
-extern Mtx *func_08865F68(Owner *, s32);
-extern s32 func_08866284(Owner *);
-extern s32 func_09ACB3E0_game_task(Owner *, s32, s32, s32, s32, Vec *, s32);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
+extern s32 func_08866284(UnkObj_A *);
+extern s32 func_09ACB3E0_game_task(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 extern void func_09B9AE38_game_task(Obj *, Part *, Part *, Mtx *, Vec *, s32);
 extern void func_09B9B200_game_task(Obj *, Part *);
 
@@ -137,13 +127,13 @@ static inline void vec_add(Vec *a, Vec *b) {
     }
 }
 
-static inline u8 alive(Owner *p) {
-    return (p->flags & 1) != 0;
+static inline u8 alive(UnkObj_A *p) {
+    return (p->unk4 & 1) != 0;
 }
 
 s32 func_09B943B0_game_task(Obj *self) {
     Part *p;
-    Owner *owner = self->owner;
+    UnkObj_A *owner = self->owner;
     Sub *sub = &self->sub;
     s16 n;
     s16 sk;
@@ -162,7 +152,7 @@ s32 func_09B943B0_game_task(Obj *self) {
     moved = 0;
     switch (self->state) {
     case 0:
-        if (alive(owner) == 0 || owner->b1D4 == 3 || (owner->h324 != 0x417 && owner->h324 != 0x41A) || self->time >= 300) {
+        if (alive(owner) == 0 || owner->unk1D4 == 3 || (owner->unk324 != 0x417 && owner->unk324 != 0x41A) || self->time >= 300) {
             sub->count = 0;
             vec_copy(&sub->part[0].v60, &sub->part[0].pos);
             self->state++;
@@ -221,7 +211,7 @@ s32 func_09B943B0_game_task(Obj *self) {
             p->time++;
             if (p->time == 0) {
                 if (sub->hA02 != 0) {
-                    if (alive(owner) != 0 || owner->b1D4 != 3) {
+                    if (alive(owner) != 0 || owner->unk1D4 != 3) {
                         func_08865F24(owner, &p->pos, 0x25);
                     } else {
                         sub->hA02 = 0;
@@ -246,7 +236,7 @@ s32 func_09B943B0_game_task(Obj *self) {
     }
     if (moved != 0) {
         if (self->time % 10 == 0) {
-            func_09ACB3E0_game_task(owner, 0x42, D_089AA1C8[owner->kind], func_08866284(owner), 0, &self->pos, 3);
+            func_09ACB3E0_game_task(owner, 0x42, D_089AA1C8[owner->unk1E8], func_08866284(owner), 0, &self->pos, 3);
         }
     }
     return 0;

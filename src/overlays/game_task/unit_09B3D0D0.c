@@ -2,34 +2,30 @@
  * Bounds (hypothesis): one function, func_09B3D0D0_game_task, and its jump
  * table jtbl_09C0EDB8_game_task (34 words).
  */
+#include "unk_objects.h"
 
 typedef unsigned char u8;
 typedef int s32;
 
-typedef struct Obj {
-    char pad0[0x299];
-    u8 b299; /* 0x299 */
-} Obj;
-
-extern void func_09B3BA50_game_task(Obj *obj);
-extern void func_09B3BAE0_game_task(Obj *obj);
-extern void func_09B3BB70_game_task(Obj *obj, u8 kind);
-extern void func_09B3BE08_game_task(Obj *obj);
-extern void func_09B3BEF8_game_task(Obj *obj, s32 alt);
-extern void func_09B3C078_game_task(Obj *obj);
-extern void func_09B3C380_game_task(Obj *obj);
-extern void func_09B3C5B8_game_task(Obj *obj);
-extern void func_09B3C6F8_game_task(Obj *obj);
+extern void func_09B3BA50_game_task(UnkObj_A *obj);
+extern void func_09B3BAE0_game_task(UnkObj_A *obj);
+extern void func_09B3BB70_game_task(UnkObj_A *obj, u8 kind);
+extern void func_09B3BE08_game_task(UnkObj_A *obj);
+extern void func_09B3BEF8_game_task(UnkObj_A *obj, s32 alt);
+extern void func_09B3C078_game_task(UnkObj_A *obj);
+extern void func_09B3C380_game_task(UnkObj_A *obj);
+extern void func_09B3C5B8_game_task(UnkObj_A *obj);
+extern void func_09B3C6F8_game_task(UnkObj_A *obj);
 extern void func_09B3C898_game_task(void);
-extern void func_09B3C8A0_game_task(Obj *obj, u8 kind);
-extern void func_09B3CBD8_game_task(Obj *obj, s32 mode);
-extern void func_09B3CD90_game_task(Obj *obj);
-extern void func_09B3CE80_game_task(Obj *obj, u8 n);
-extern void func_09B3CF38_game_task(Obj *obj);
-extern void func_09B3D0C8_game_task(Obj *obj);
+extern void func_09B3C8A0_game_task(UnkObj_A *obj, u8 kind);
+extern void func_09B3CBD8_game_task(UnkObj_A *obj, s32 mode);
+extern void func_09B3CD90_game_task(UnkObj_A *obj);
+extern void func_09B3CE80_game_task(UnkObj_A *obj, u8 n);
+extern void func_09B3CF38_game_task(UnkObj_A *obj);
+extern void func_09B3D0C8_game_task(UnkObj_A *obj);
 
-void func_09B3D0D0_game_task(Obj *obj) {
-    switch (obj->b299) {
+void func_09B3D0D0_game_task(UnkObj_A *obj) {
+    switch (obj->unk299) {
     case 0: func_09B3BA50_game_task(obj); break;
     case 1: func_09B3BAE0_game_task(obj); break;
     case 2: func_09B3BB70_game_task(obj, 0); break;

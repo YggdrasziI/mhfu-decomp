@@ -23,7 +23,7 @@ void func_09B3F090_game_task(UnkObj_A *self) {
     case 0:
         func_09AD8638_game_task(self);
         self->unk1D5 += 1;
-        self->pad5F6[1] = 0;
+        *(u8 *)((char *)self + 0x5F7) = 0;
         self->unk280 = 0;
         func_09AC5228_game_task(self, 1, 0, 0);
         self->unk638 &= ~0x8000;

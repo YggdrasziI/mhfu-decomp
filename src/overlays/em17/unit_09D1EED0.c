@@ -20,15 +20,15 @@ void func_09D1EED0_em17(UnkObj_A *p) {
         p->unk1D5 += 1;
         p->unk280 = 0;
         p->unk410 &= ~2;
-        func_09AC5228((UnkObj_A *)p, 0x6B, 0, 0);
-        func_09AC73B0((UnkObj_A *)p, 1);
+        func_09AC5228(p, 0x6B, 0, 0);
+        func_09AC73B0(p, 1);
         p->unk414 = (p->unk322 & 3) * 300;
         break;
     case 1:
         if (p->unk6DB != 0) {
             if (--p->unk414 <= 0) {
                 p->unk1D5 += 1;
-                func_09D1E7B8_em17((UnkObj_A *)p);
+                func_09D1E7B8_em17(p);
             }
         }
         break;

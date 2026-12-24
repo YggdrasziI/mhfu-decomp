@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B33E00_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B33E00_game_task: steps the byte state at +0x1D5: state 0 advances,
  * clears +0x280, calls func_09AC5228_game_task(obj, 0x20, 0, 0) and sets
@@ -13,33 +14,22 @@ typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct Obj {
-    char pad000[0xBC];
-    u16 flagsBC; /* 0xBC */
-    char padBE[0x1D5 - 0xBE];
-    u8 state; /* 0x1D5 */
-    char pad1D6[0x280 - 0x1D6];
-    u8 flag280; /* 0x280 */
-    char pad281[0x4B6 - 0x281];
-    u8 mode4B6; /* 0x4B6 */
-} Obj;
+extern void func_09AC5228_game_task(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
+extern void func_09B31A10_game_task(UnkObj_A *o, s32 a1, s32 a2);
 
-extern void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
-extern void func_09B31A10_game_task(Obj *o, s32 a1, s32 a2);
-
-void func_09B33E00_game_task(Obj *obj) {
-    switch (obj->state) {
+void func_09B33E00_game_task(UnkObj_A *obj) {
+    switch (obj->unk1D5) {
     case 0:
-        obj->state++;
-        obj->flag280 = 0;
+        obj->unk1D5++;
+        obj->unk280 = 0;
         func_09AC5228_game_task(obj, 0x20, 0, 0);
-        obj->mode4B6 = 2;
+        obj->unk4B6 = 2;
         break;
     case 1:
-        obj->mode4B6 = 2;
-        if ((u8) ((obj->flagsBC & 1) != 0) == 0) {
-            obj->state++;
-            obj->mode4B6 = 0;
+        obj->unk4B6 = 2;
+        if ((u8) ((obj->unkBC & 1) != 0) == 0) {
+            obj->unk1D5++;
+            obj->unk4B6 = 0;
             func_09B31A10_game_task(obj, 0, 0);
         }
         break;

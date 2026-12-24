@@ -1,6 +1,7 @@
 /* unit_09B99F28: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B99F28_game_task.
  */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 typedef unsigned char u8;
 typedef signed char s8;
@@ -32,20 +33,11 @@ typedef struct Ent {
     u8 b5B;
 } Ent;
 
-typedef struct Owner {
-    char pad0[0x1E8];
-    u8 type;            /* 0x1E8 */
-    char pad1E9[0x220 - 0x1E9];
-    f32 f220;
-    f32 f224;
-    f32 f228;
-} Owner;
-
 typedef struct Obj {
     char pad0[0xD];
     u8 kind;            /* 0x0D */
     char padE[0x10 - 0xE];
-    Owner *own;         /* 0x10 */
+    UnkObj_A *own;         /* 0x10 */
     char pad14[0x40 - 0x14];
     Vec v40;
     Vec v50;
@@ -59,8 +51,8 @@ typedef struct Obj {
 extern char *D_08A631A0;
 extern u16 func_088900C4(char *, s32);
 extern s8 D_089AA1C8[];
-extern s32 func_08866284(Owner *);
-extern s32 func_09ACB3E0_game_task(Owner *, s32, s32, s32, s32, Vec *, s32);
+extern s32 func_08866284(UnkObj_A *);
+extern s32 func_09ACB3E0_game_task(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -96,16 +88,16 @@ void func_09B99F28_game_task(Obj *o, Ent *e)
 {
     Vec v;
     u16 r;
-    Owner *p = o->own;
+    UnkObj_A *p = o->own;
 
     vec_copy(&o->v40, &e->pos);
     switch (e->b0) {
     case 0:
         break;
     case 1:
-        v.x = p->f220 * (f32)((RND() & 0x7F) - 0x40);
-        v.y = p->f224 * (f32)((RND() & 0x3F) - 0x20);
-        v.z = 230.0f + p->f228 * (f32)((RND() & 0x7F) - 0x40);
+        v.x = p->unk220 * (f32)((RND() & 0x7F) - 0x40);
+        v.y = p->unk224 * (f32)((RND() & 0x3F) - 0x20);
+        v.z = 230.0f + p->unk228 * (f32)((RND() & 0x7F) - 0x40);
         if (o->kind == 0x12) {
             v.z *= 2.0f;
         }
@@ -120,7 +112,7 @@ void func_09B99F28_game_task(Obj *o, Ent *e)
         if ((r >> 1) & 1) {
             e->h58 = -e->h58;
         }
-        func_09ACB3E0_game_task(p, 0x1A, D_089AA1C8[p->type], func_08866284(p), 0, &e->pos, 1);
+        func_09ACB3E0_game_task(p, 0x1A, D_089AA1C8[p->unk1E8], func_08866284(p), 0, &e->pos, 1);
         break;
     }
 }

@@ -85,7 +85,7 @@ void func_09A99128_game_task(UnkObj_A *o) {
         } else {
             func_09A6A270_game_task((char *)o, -1);
         }
-        if (H((char *)o, 0x55A) <= 0) {
+        if (o->unk55A <= 0) {
             func_09A67778_game_task(o, 5, 4, 0);
             return;
         }

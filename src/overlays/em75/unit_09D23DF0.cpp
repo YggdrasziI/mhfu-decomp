@@ -1,3 +1,4 @@
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 /* unit_09D23DF0: module em75 (ULES01213)
@@ -28,26 +29,11 @@ struct C {
 };
 typedef void (C::*PMF)();
 
-typedef struct Owner {
-    char pad0[0x94];
-    f32 step;
-    char pad98[0x1E8 - 0x98];
-    u8 kind;
-    char pad1E9[0x1F4 - 0x1E9];
-    s32 angle;
-    char pad1F8[0x2B8 - 0x1F8];
-    u8 flags;
-    char pad2B9[0x2CC - 0x2B9];
-    f32 ground;
-    char pad2D0[0x324 - 0x2D0];
-    u16 anim;
-} Owner;
-
 typedef struct Obj {
     char pad0[4];
     struct Obj *next;
     struct Obj *prev;
-    Owner *owner;
+    UnkObj_A *owner;
     Vec pos;
     u32 id;
     u8 state;
@@ -101,7 +87,7 @@ extern char D_09D54270_em75[];
 extern char D_09D542A8_em75[];
 
 extern f32 func_088526B4(Unk089CC438 *);
-extern void func_08865F24(Owner *, Vec *, s16);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern void func_09CADC38(s32, s32, s32, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *, char *);
 extern s32 func_09CADA50(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
 
@@ -131,23 +117,23 @@ void func_09D23DF0_em75(Obj *o) {
     Vec ang;
     Vec spin;
     Vec scl;
-    Owner *e;
+    UnkObj_A *e;
 
     e = o->owner;
     if (o->h38 == 3) {
-        if ((e->flags & 1) == 0) {
+        if ((e->unk2B8 & 1) == 0) {
             func_08865F24(e, &pos, 2);
             vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
-            vec_set(&ang, 0.0f, ANG(o->owner->angle), 0.0f, 0.0f);
+            vec_set(&ang, 0.0f, ANG(o->owner->unk1F4), 0.0f, 0.0f);
             func_09CADC38(0x100C, o->w2C, o->w30, D_09D53EF8_em75[o->state], 0xA, &pos, &ang, &scl,
                           D_09D53F70_em75[o->state], D_09D53FE8_em75[o->state], D_09D53FF0_em75, D_09D54028_em75);
         }
         o->h3A++;
     }
     if (o->h38 == 0) {
-        func_08865F24(o->owner, &pos, 2);
+        func_08865F24((UnkObj_A *)o->owner, &pos, 2);
         vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
-        vec_set(&ang, 0.0f, ANG(o->owner->angle), 0.0f, 0.0f);
+        vec_set(&ang, 0.0f, ANG(o->owner->unk1F4), 0.0f, 0.0f);
         vec_set(&spin, 0.0f, 0.0f, (D2R(1.0f) + D2R(1.0f) * func_088526B4(D_089CC438)) / 30.0f, 0.0f);
         char *b = D_09D19760 + 0x19460;
         char *a = D_09D19760 + 0x19040;
@@ -156,9 +142,9 @@ void func_09D23DF0_em75(Obj *o) {
         o->h3A++;
     }
     if (o->h38 == 2) {
-        func_08865F24(o->owner, &pos, 2);
+        func_08865F24((UnkObj_A *)o->owner, &pos, 2);
         vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
-        vec_set(&ang, 0.0f, ANG(o->owner->angle), 0.0f, 0.0f);
+        vec_set(&ang, 0.0f, ANG(o->owner->unk1F4), 0.0f, 0.0f);
         vec_set(&spin, 0.0f, 0.0f, (D2R(1.0f) + D2R(1.0f) * func_088526B4(D_089CC438)) / 30.0f, 0.0f);
         char *b = D_09D19760 + 0x19460;
         char *a = D_09D19760 + 0x19040;
@@ -167,9 +153,9 @@ void func_09D23DF0_em75(Obj *o) {
         o->h3A++;
     }
     if (o->h38 == 4) {
-        func_08865F24(o->owner, &pos, 2);
+        func_08865F24((UnkObj_A *)o->owner, &pos, 2);
         vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
-        vec_set(&ang, 0.0f, ANG(o->owner->angle), 0.0f, 0.0f);
+        vec_set(&ang, 0.0f, ANG(o->owner->unk1F4), 0.0f, 0.0f);
         vec_set(&spin, 0.0f, 0.0f, (D2R(1.0f) + D2R(1.0f) * func_088526B4(D_089CC438)) / 30.0f, 0.0f);
         func_09CADA50(0x112D, D_09D19760 + 0x19040, D_09D19760 + 0x19460, 0x4A, 0x1E, &pos, &ang, &scl,
                       D_09D54268_em75[o->state], &spin, D_09D54270_em75, D_09D542A8_em75);

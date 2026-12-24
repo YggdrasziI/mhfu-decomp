@@ -62,7 +62,7 @@ void func_09BAF848_game_task(UnkObj_A *p, s32 idx) {
         } else {
             p->unk1D5 = p->unk1D5 + 1;
         }
-        *(u16 *)&p->pad462[6] = 0x7D;
+        *(u16 *)((char *)p + 0x468) = 0x7D;
         break;
     case 1:
         if (!(p->unkBC & 1)) {

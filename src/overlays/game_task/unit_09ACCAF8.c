@@ -99,7 +99,7 @@ void func_09ACCAF8_game_task(UnkObj_A *self) {
             *(f32 *)((char *)self + 0x668 + i * 4) = vec_dist(&a, &b);
             *(u16 *)((char *)self + 0x698 + i * 2) = func_09AC8AF0_game_task(self, &a, &b);
             d = (f32 *)((char *)self + 0x658 + i * 4);
-            if (*d <= *(f32 *)(*(char **)&self->pad63C[8] + 0x1C)) {
+            if (*d <= *(f32 *)(*(char **)((char *)self + 0x644) + 0x1C)) {
                 bit = 1 << i;
                 self->unk6D8 |= (u8)bit;
                 k = (s8)func_09ACCFA0_game_task(self, i);

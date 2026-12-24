@@ -2,23 +2,20 @@
  * Bounds (hypothesis): one function, func_09D1E298_em07, and its jump table
  * jtbl_09D2CE70_em07 (8 words).
  */
+#include "unk_objects.h"
+
 typedef unsigned char u8;
 
-typedef struct Obj {
-    char pad0[0x298];
-    u8 b298;                /* 0x298 */
-} Obj;
+void func_09D1F188_em07(UnkObj_A *obj);
+void func_09D1F8B0_em07(UnkObj_A *obj);
+void func_09D1F950_em07(UnkObj_A *obj);
+void func_09D20218_em07(UnkObj_A *obj);
+void func_09D20828_em07(UnkObj_A *obj);
+void func_09D20A38_em07(UnkObj_A *obj);
+void func_09D21188_em07(UnkObj_A *obj);
 
-void func_09D1F188_em07(Obj *obj);
-void func_09D1F8B0_em07(Obj *obj);
-void func_09D1F950_em07(Obj *obj);
-void func_09D20218_em07(Obj *obj);
-void func_09D20828_em07(Obj *obj);
-void func_09D20A38_em07(Obj *obj);
-void func_09D21188_em07(Obj *obj);
-
-void func_09D1E298_em07(Obj *obj) {
-    switch (obj->b298) {
+void func_09D1E298_em07(UnkObj_A *obj) {
+    switch (obj->unk298) {
     case 0:
         func_09D1F188_em07(obj);
         break;

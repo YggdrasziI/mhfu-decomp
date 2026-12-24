@@ -2,13 +2,14 @@
  *
  * Bounds (hypothesis): one function, func_09AB3540_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AB3540_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
 typedef unsigned char u8;
 
 extern void func_088AB500(u8 *, u8 *, char *);
-extern void func_09ACE878_game_task(char *, s32, char *);
+extern void func_09ACE878_game_task(UnkObj_A *, s32, char *);
 
 static inline char *get_entry(char *base, s32 i) {
     if (i < 0 || i >= 20) {
@@ -25,7 +26,7 @@ void func_09AB3540_game_task(char *self, s32 arg1, char *pkt) {
     func_088AB500(&mode, &type, pkt);
     e = get_entry(self, *(u8 *)(pkt + 4));
     if (e != 0) {
-        func_09ACE878_game_task(e, arg1, pkt);
+        func_09ACE878_game_task((UnkObj_A *)e, arg1, pkt);
     } else if (type == 4) {
         *(u8 *)(self + 0x1278) = 1;
         *(s32 *)(self + 0x127C) = *(u8 *)(pkt + 4);

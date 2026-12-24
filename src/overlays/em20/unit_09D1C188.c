@@ -98,7 +98,7 @@ void func_09D1C188_em20(UnkObj_A *s, u16 a1, u8 a2) {
             *(s32 *)&s->unk76C = 0x451C4000;
             break;
         }
-        *(char **)&s->pad2F0[4] = p;
+        *(char **)((char *)s + 0x2F4) = p;
         func_09AB9FC8(s, s->unk542, &v, 0);
         vec_set((Vec *)&s->unk5D0, v.x, v.y, v.z, 1.0f);
         d = dist_xz((Vec *)&s->unk200, (Vec *)&s->unk5D0);

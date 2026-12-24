@@ -27,5 +27,5 @@ s32 func_09AC9640_game_task(UnkObj_A *p, u8 bits) {
     for (j = i; j < 8; j++) {
         mask |= (u8)(1 << j);
     }
-    return (*(u8 *)&p->pad4C1[0] & mask) != 0;
+    return (p->unk4C1 & mask) != 0;
 }

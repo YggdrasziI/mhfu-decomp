@@ -7,7 +7,7 @@ typedef unsigned char u8;
 
 extern void func_09ABFC38_lobby_task(UnkObj_A *);
 extern void func_09ABFDF0_lobby_task(UnkObj_A *);
-extern void func_09AC0030_lobby_task(char *);
+extern void func_09AC0030_lobby_task(UnkObj_A *);
 
 void func_09ABFBD8_lobby_task(UnkObj_A *o) {
     switch (o->unk299) {
@@ -16,7 +16,7 @@ void func_09ABFBD8_lobby_task(UnkObj_A *o) {
         func_09ABFC38_lobby_task(o);
         break;
     case 0x64:
-        func_09AC0030_lobby_task((char *)o);
+        func_09AC0030_lobby_task(o);
         break;
     case 0x74:
         func_09ABFDF0_lobby_task(o);

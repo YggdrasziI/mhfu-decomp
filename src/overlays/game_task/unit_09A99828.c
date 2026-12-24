@@ -84,7 +84,7 @@ void func_09A99828_game_task(UnkObj_A *o, s32 kind)
             break;
         case 1:
             func_088D5C74(o, 0x38, 8, 0x20);
-            B((char *)o, 0x29C) = 0;
+            o->unk29C = 0;
             o->unk240 = 0.0f;
             o->unk248 = 8.0f;
             o->unk244 = -10.0f;
@@ -122,7 +122,7 @@ void func_09A99828_game_task(UnkObj_A *o, s32 kind)
             if (o->unk2CC >= o->unk204) {
                 o->unk204 = o->unk2CC;
                 o->unk280 = 0;
-                B((char *)o, 0x29C) = 0;
+                o->unk29C = 0;
                 if (func_09A9A870_game_task(o) == 1) {
                     lim1 = 60;
                     lim2 = 40;

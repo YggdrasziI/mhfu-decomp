@@ -77,7 +77,7 @@ void func_08843A7C(char *arg0, s16 arg1, s16 arg2, f32 scale) {
     idx = D_089CC438->unk6AF10;
     base = 0.5f * (1.0f - D_08938A7C[idx]);
     obj = (UnkObj_A *)*(char **)(arg0 + 0x530);
-    func_088444A4(arg0, (UnkObj_A *)obj);
+    func_088444A4(arg0, obj);
     func_0884469C(arg0);
     ax = 150.0f * (base + *(f32 *)((char *)obj + 0x260) * *(f32 *)(arg0 + 0x564));
     ay = 150.0f * (base + *(f32 *)((char *)obj + 0x268) * *(f32 *)(arg0 + 0x568));

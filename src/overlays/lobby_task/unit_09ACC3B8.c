@@ -18,8 +18,8 @@ void func_09ACC3B8_lobby_task(UnkObj_A *self) {
         self->unk4EE = 0;
         self->unk4B0 = self->unk200;
         *(f32 *)&self->unk4B4 = self->unk204;
-        *(f32 *)&self->pad4B8[0] = self->unk208;
-        *(f32 *)&self->pad4BC[0] = self->unk20C;
+        *(f32 *)((char *)self + 0x4B8) = self->unk208;
+        *(f32 *)((char *)self + 0x4BC) = self->unk20C;
         self->unk4D2 = self->unk1F4;
         self->unk1D6 += 1;
     case 1:
@@ -30,13 +30,13 @@ void func_09ACC3B8_lobby_task(UnkObj_A *self) {
         if (func_08864348(self->unk80, 0, 42.0f)) {
             func_09ABD108_lobby_task(self, 0x43C, 14, 8, 0);
             self->unk414 = 20;
-            *(s16 *)&self->pad4D4[0] = -(0x1555 / self->unk414);
+            self->unk4D4 = -(0x1555 / self->unk414);
             self->unk1D6 += 1;
         }
         break;
     case 3:
         if (self->unk414 != 0) {
-            self->unk1F4 += *(s16 *)&self->pad4D4[0];
+            self->unk1F4 += self->unk4D4;
             self->unk414 -= 1;
         }
         if (func_08864348(self->unk80, 0, 62.0f)) {
@@ -48,13 +48,13 @@ void func_09ACC3B8_lobby_task(UnkObj_A *self) {
         if (func_08864348(self->unk80, 0, 80.0f)) {
             func_09ABD108_lobby_task(self, 0x43C, 14, 8, 0);
             self->unk414 = 20;
-            *(s16 *)&self->pad4D4[0] = 0x2AAB / self->unk414;
+            self->unk4D4 = 0x2AAB / self->unk414;
             self->unk1D6 += 1;
         }
         break;
     case 5:
         if (self->unk414 != 0) {
-            self->unk1F4 += *(s16 *)&self->pad4D4[0];
+            self->unk1F4 += self->unk4D4;
             self->unk414 -= 1;
         }
         if (func_08864348(self->unk80, 0, 62.0f)) {
@@ -66,13 +66,13 @@ void func_09ACC3B8_lobby_task(UnkObj_A *self) {
         if (func_08864348(self->unk80, 0, 142.0f)) {
             func_09ABD108_lobby_task(self, 0x43C, 14, 8, 0);
             self->unk414 = 20;
-            *(s16 *)&self->pad4D4[0] = -0x1555 / self->unk414;
+            self->unk4D4 = -0x1555 / self->unk414;
             self->unk1D6 += 1;
         }
         break;
     case 7:
         if (self->unk414 != 0) {
-            self->unk1F4 += *(s16 *)&self->pad4D4[0];
+            self->unk1F4 += self->unk4D4;
             self->unk414 -= 1;
         }
         if (func_08864348(self->unk80, 0, 62.0f)) {
@@ -84,8 +84,8 @@ void func_09ACC3B8_lobby_task(UnkObj_A *self) {
         if ((self->unkBC & 1) == 0) {
             self->unk200 = self->unk4B0;
             self->unk204 = *(f32 *)&self->unk4B4;
-            self->unk208 = *(f32 *)&self->pad4B8[0];
-            self->unk20C = *(f32 *)&self->pad4BC[0];
+            self->unk208 = *(f32 *)((char *)self + 0x4B8);
+            self->unk20C = *(f32 *)((char *)self + 0x4BC);
             self->unk1F4 = self->unk4D2;
             func_09ABD108_lobby_task(self, 0x41E, 0, 0, 0);
             self->unk1D6 = 2;

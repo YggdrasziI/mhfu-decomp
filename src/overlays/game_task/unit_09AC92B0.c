@@ -26,7 +26,7 @@ s32 func_09AC92B0_game_task(UnkObj_A *p, u8 mode, s16 t) {
         p->unk4BE = t;
     }
     p->unk4B9 = mode;
-    *(u8 *)&p->pad4C1[0] &= 0xC0;
+    p->unk4C1 &= 0xC0;
     if (p->unk4B9 == 0) {
     p->unk513 = 0;
     *(u8 *)((char *)p + 0x503) = 0;

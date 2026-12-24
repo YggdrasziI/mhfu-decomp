@@ -14,19 +14,19 @@ void func_09AE2890_game_task(UnkObj_A *self) {
     case 0:
         (self->unk1D5)++;
         self->unk280 = 0;
-        func_09AC5228_game_task((UnkObj_A *)self, 0x47, 0, 0);
-        func_09ABAEF0_game_task((UnkObj_A *)self);
+        func_09AC5228_game_task(self, 0x47, 0, 0);
+        func_09ABAEF0_game_task(self);
         break;
     case 1:
         if (--self->unk414 <= 0) {
             (self->unk1D5)++;
-            func_09AC5228_game_task((UnkObj_A *)self, 0x48, 0, 0);
+            func_09AC5228_game_task(self, 0x48, 0, 0);
             self->unk1F4 += 0x8000;
         }
         break;
     case 2:
         if ((u8) ((self->unkBC & 1) != 0) == 0) {
-            func_09AE0AD0_game_task((UnkObj_A *)self);
+            func_09AE0AD0_game_task(self);
         }
         break;
     }

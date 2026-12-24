@@ -24,7 +24,7 @@ void func_09AFAAB0_game_task(UnkObj_A *self, u8 flag, u16 a2, u16 a3) {
     switch (flag) {
     case 0:
         sub[0x26] = 0;
-        switch (*(u16 *)&self->pad462[10]) {
+        switch (self->unk46C) {
         case 0:
             func_09AC8630_game_task(self, 0, 0);
             if (self->unk324 != 0x3E9) {

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AD6248_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AD6248_game_task (game_task.ovl, ULES01213)
  *
@@ -17,18 +18,18 @@ extern void func_09ACC180_game_task(char *o, s32 v);
 extern void func_09ACC0F8_game_task(char *o, s32 v);
 extern void func_09ACC230_game_task(char *o, s32 v);
 
-void func_09AD6248_game_task(char *o, char *e) {
+void func_09AD6248_game_task(UnkObj_A *o, char *e) {
     switch (*(u8 *)(e + 0x16)) {
     case 0:
         return;
     case 1:
-        func_09ACC180_game_task(o, *(s16 *)(e + 0x1C));
+        func_09ACC180_game_task((char *)o, *(s16 *)(e + 0x1C));
         return;
     case 2:
-        func_09ACC0F8_game_task(o, *(s16 *)(e + 0x1C));
+        func_09ACC0F8_game_task((char *)o, *(s16 *)(e + 0x1C));
         return;
     case 3:
-        func_09ACC230_game_task(o, *(s16 *)(e + 0x1C));
+        func_09ACC230_game_task((char *)o, *(s16 *)(e + 0x1C));
         return;
     }
 }

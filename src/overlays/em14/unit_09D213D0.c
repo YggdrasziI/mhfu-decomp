@@ -6,6 +6,6 @@
 
 extern void func_09D1FAB0_em14(UnkObj_A *self);
 
-void func_09D213D0_em14(char *self) {
-    func_09D1FAB0_em14((UnkObj_A *)self);
+void func_09D213D0_em14(UnkObj_A *self) {
+    func_09D1FAB0_em14(self);
 }

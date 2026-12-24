@@ -11,64 +11,64 @@ extern void func_09AB25F8_lobby_task(UnkObj_A *);
 extern void func_09AB2758_lobby_task(UnkObj_A *);
 extern void func_09AB2AC0_lobby_task(UnkObj_A *);
 extern void func_09AB2BD0_lobby_task(UnkObj_A *);
-extern void func_09AB2C98_lobby_task(char *);
+extern void func_09AB2C98_lobby_task(UnkObj_A *);
 extern void func_09AB2E70_lobby_task(UnkObj_A *);
 extern void func_09AB2FC0_lobby_task(UnkObj_A *);
 extern void func_09AB3110_lobby_task(UnkObj_A *);
 extern void func_09AB31B8_lobby_task(UnkObj_A *);
 extern void func_09AB36B8_lobby_task(UnkObj_A *);
-extern void func_09AB3940_lobby_task(char *);
-extern void func_09AB3BE0_lobby_task(char *);
-extern void func_09AB3DF0_lobby_task(char *);
-extern void func_09AB3F30_lobby_task(char *);
-extern void func_09AB4540_lobby_task(char *);
-extern void func_09AB47A8_lobby_task(char *);
-extern void func_09AB4868_lobby_task(char *);
-extern void func_09AB4928_lobby_task(char *);
-extern void func_09AB49E8_lobby_task(char *);
-extern void func_09AB4AA8_lobby_task(char *);
-extern void func_09AB4C30_lobby_task(char *);
-extern void func_09AB4CE0_lobby_task(char *);
-extern void func_09AB4E40_lobby_task(char *);
+extern void func_09AB3940_lobby_task(UnkObj_A *);
+extern void func_09AB3BE0_lobby_task(UnkObj_A *);
+extern void func_09AB3DF0_lobby_task(UnkObj_A *);
+extern void func_09AB3F30_lobby_task(UnkObj_A *);
+extern void func_09AB4540_lobby_task(UnkObj_A *);
+extern void func_09AB47A8_lobby_task(UnkObj_A *);
+extern void func_09AB4868_lobby_task(UnkObj_A *);
+extern void func_09AB4928_lobby_task(UnkObj_A *);
+extern void func_09AB49E8_lobby_task(UnkObj_A *);
+extern void func_09AB4AA8_lobby_task(UnkObj_A *);
+extern void func_09AB4C30_lobby_task(UnkObj_A *);
+extern void func_09AB4CE0_lobby_task(UnkObj_A *);
+extern void func_09AB4E40_lobby_task(UnkObj_A *);
 
 /* Dispatch on the byte +0x299 (25 actions). */
-void func_09AB2130_lobby_task(char *o) {
-    switch (*(u8 *)(o + 0x299)) {
+void func_09AB2130_lobby_task(UnkObj_A *o) {
+    switch (o->unk299) {
     case 0:
-        func_09AB22F8_lobby_task((UnkObj_A *)o);
+        func_09AB22F8_lobby_task(o);
         break;
     case 1:
-        func_09AB2478_lobby_task((UnkObj_A *)o);
+        func_09AB2478_lobby_task(o);
         break;
     case 2:
-        func_09AB25F8_lobby_task((UnkObj_A *)o);
+        func_09AB25F8_lobby_task(o);
         break;
     case 3:
-        func_09AB2758_lobby_task((UnkObj_A *)o);
+        func_09AB2758_lobby_task(o);
         break;
     case 4:
-        func_09AB2AC0_lobby_task((UnkObj_A *)o);
+        func_09AB2AC0_lobby_task(o);
         break;
     case 5:
-        func_09AB2BD0_lobby_task((UnkObj_A *)o);
+        func_09AB2BD0_lobby_task(o);
         break;
     case 6:
         func_09AB2C98_lobby_task(o);
         break;
     case 7:
-        func_09AB2E70_lobby_task((UnkObj_A *)o);
+        func_09AB2E70_lobby_task(o);
         break;
     case 8:
-        func_09AB2FC0_lobby_task((UnkObj_A *)o);
+        func_09AB2FC0_lobby_task(o);
         break;
     case 9:
-        func_09AB3110_lobby_task((UnkObj_A *)o);
+        func_09AB3110_lobby_task(o);
         break;
     case 10:
-        func_09AB31B8_lobby_task((UnkObj_A *)o);
+        func_09AB31B8_lobby_task(o);
         break;
     case 11:
-        func_09AB36B8_lobby_task((UnkObj_A *)o);
+        func_09AB36B8_lobby_task(o);
         break;
     case 12:
         func_09AB3940_lobby_task(o);

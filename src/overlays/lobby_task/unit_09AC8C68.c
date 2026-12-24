@@ -1,6 +1,7 @@
 /* unit_09AC8C68: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AC8C68_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -9,17 +10,6 @@ typedef unsigned short u16;
 typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
-
-typedef struct Actor {
-    char pad0[0xBC];
-    /* 0x0BC */ u16 unkBC;
-    char padBE[0x117];
-    /* 0x1D5 */ u8 unk1D5;
-    char pad1D6[0x2AA];
-    /* 0x480 */ u8 unk480;
-    char pad481[0x71];
-    /* 0x4F2 */ s16 unk4F2;
-} Actor;
 
 typedef struct Talk {
     /* 0x000 */ s32 unk0;
@@ -50,9 +40,9 @@ extern s32 func_09A9F480_lobby_task(Talk *, u16);
 extern void func_08813388(char *, s32);
 extern void func_0884FAC4(char *, s32);
 extern void func_09A7B178_lobby_task(Talk *, s32);
-extern void func_09ABD108_lobby_task(Actor *, s32, s32, s32, s32);
-extern void func_09ABD3B8_lobby_task(Actor *, s32, u16);
-extern void func_09C97E70(Actor *, u8, f32);
+extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
+extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, u16);
+extern void func_09C97E70(UnkObj_A *, u8, f32);
 
 static inline void draw_help(Talk *t) {
     t->unk34 = -1;
@@ -60,7 +50,7 @@ static inline void draw_help(Talk *t) {
     t->unk3A = func_0883095C(D_089CBBEC, t->unk30, t->unk34, func_09A9F480_lobby_task(t, t->unk3C), t->unk38);
 }
 
-void func_09AC8C68_lobby_task(Actor *self) {
+void func_09AC8C68_lobby_task(UnkObj_A *self) {
     Talk *t = D_09B22D70_lobby_task;
 
     switch (self->unk1D5) {

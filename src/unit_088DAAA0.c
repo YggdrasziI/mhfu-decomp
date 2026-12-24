@@ -29,7 +29,7 @@ extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern u8 func_0885CCE8(char *, char *);
 
 void func_088DAAA0(UnkObj_A *arg0) {
-    arg0->unk60C = D_08959FD5[*(u16 *)&arg0->pad4EA[0] * 0x18] * 50 + 0x96;
+    arg0->unk60C = D_08959FD5[arg0->unk4EA * 0x18] * 50 + 0x96;
     if ((u8) func_088D6A1C(arg0, 0x1D) == 1 || (u8) func_088D6A1C(arg0, 0xD1) == 1) {
         arg0->unk60C += 0x32;
         if (arg0->unk60C > 0x1C2) {
@@ -52,7 +52,7 @@ u8 func_088DAB94(UnkObj_A *arg0, s16 arg1) {
         return 0;
     }
     tbl = D_0897923C[(u8) func_0885CCE8(D_08A62C54, (char *)arg0 + 0x4E8)];
-    p = tbl + D_08959FD4[*(u16 *)&arg0->pad4EA[0] * 0x18] * 7;
+    p = tbl + D_08959FD4[arg0->unk4EA * 0x18] * 7;
     for (i = 0; i < 7; i++, p++) {
         if (*p >= arg1) {
             break;

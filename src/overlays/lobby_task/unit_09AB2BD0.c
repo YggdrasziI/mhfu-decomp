@@ -29,7 +29,7 @@ void func_09AB2BD0_lobby_task(UnkObj_A *o) {
         break;
     case 1:
     default:
-        if (o->pad5F0[0] != 0) {
+        if (*(s8 *)((char *)o + 0x5F0) != 0) {
             if (o->unk1D7 == 0) {
                 o->unk1D7 = 1;
             }

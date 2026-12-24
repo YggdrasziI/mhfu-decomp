@@ -1,6 +1,7 @@
 /* unit_09C8E398: 0x09C8E398-0x09C8FB54, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C8E398_game_sub.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_09C8E398_game_sub (game_sub.ovl, ULES01213)
@@ -65,16 +66,9 @@ typedef struct Ent {
     char pad38[8];
 } Ent;
 
-typedef struct Owner {
-    char pad0[0x1D4];
-    u8 b1D4;            /* 0x1D4 */
-    char pad1D5[0x204 - 0x1D5];
-    f32 f204;           /* 0x204 */
-} Owner;
-
 typedef struct Obj {
     char pad0[0xC];
-    Owner *owner;       /* 0x0C */
+    UnkObj_A *owner;       /* 0x0C */
     Vec pos;            /* 0x10 */
     char pad20[4];
     u8 kind;            /* 0x24 */
@@ -334,8 +328,8 @@ extern s16 D_09CF1D48_game_sub[];
 
 extern void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
 extern void func_08852618(Unk089CC438 *arg0, char *k, f32 *out, f32 t);
-extern Mtx *func_08865F68(Owner *, s32);
-extern void func_08865F24(Owner *, Vec *, s16);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern u16 func_088900C4(char *, s32);
 
 void func_09C8E398_game_sub(Obj *o) {
@@ -414,13 +408,13 @@ void func_09C8E398_game_sub(Obj *o) {
         return;
     }
     if (o->kind == 0x10) {
-        if (is_clear(o) == 0 || o->owner->b1D4 == 3) {
+        if (is_clear(o) == 0 || o->owner->unk1D4 == 3) {
             for (j = 0; j < n; j++) {
                 e[j].state = -1;
             }
         }
     } else if (o->kind == 0x19) {
-        if (is_clear(o) == 0 || o->owner->b1D4 == 3) {
+        if (is_clear(o) == 0 || o->owner->unk1D4 == 3) {
             o->flags &= ~0x10;
             {
                 PMF pm = &C::v7;
@@ -431,7 +425,7 @@ void func_09C8E398_game_sub(Obj *o) {
             return;
         }
         if (t != 3) {
-            m = func_08865F68(o->owner, 0x24);
+            m = func_08865F68((UnkObj_A *)o->owner, 0x24);
             mtx_copy(&mm, m);
             tmp.z = 80.0f;
             tmp.x = 0.0f;
@@ -502,7 +496,7 @@ void func_09C8E398_game_sub(Obj *o) {
         }
         if (o->kind == 0x10 && e->timer == 1) {
             if (e->state != 0xFF) {
-                func_08865F24(o->owner, &e->v10, 0x24);
+                func_08865F24((UnkObj_A *)o->owner, &e->v10, 0x24);
                 e->v10.x += 0.05f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200);
                 e->v10.y += 0.05f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200);
                 e->v10.z += 0.05f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200);
@@ -653,7 +647,7 @@ void func_09C8E398_game_sub(Obj *o) {
             if ((o->b2B & 1) == 1) {
                 tmp.x = -tmp.x;
             }
-            tmp.y += o->owner->f204 - e->v10.y;
+            tmp.y += o->owner->unk204 - e->v10.y;
             vec_rot_y(&tmp, ANG(o->h3A));
             { s32 d = e->h2C; e->h2A += d; }
             break;

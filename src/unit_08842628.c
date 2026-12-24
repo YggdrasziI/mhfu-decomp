@@ -56,7 +56,7 @@ void func_08842628(char *arg0) {
         if (e->unk1E6 == D_089CC438->unk28) continue;
         if ((s32)((e->unk4 & 1) != 0) == 0) continue;
         if ((s32)((e->unk4 & 2) != 0) == 0) continue;
-        if ((u8)func_08865BAC((UnkObj_A *)e) == 0) continue;
+        if ((u8)func_08865BAC(e) == 0) continue;
         if (e->unk1E8 == 0xC) continue;
         mtx_identity(mtx);
         in[0] = e->unk200;

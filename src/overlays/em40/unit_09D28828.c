@@ -16,7 +16,7 @@ void func_09D21940_em40(UnkObj_A *self);
 void func_09D21B50_em40(UnkObj_A *self);
 void func_09D21D60_em40(UnkObj_A *self, u8 dir);
 void func_09D223C0_em40(UnkObj_A *self);
-void func_09D22598_em40(char *self);
+void func_09D22598_em40(UnkObj_A *self);
 void func_09D22618_em40(UnkObj_A *self);
 void func_09D22828_em40(UnkObj_A *self);
 void func_09D22A38_em40(UnkObj_A *self);
@@ -72,7 +72,7 @@ void func_09D28828_em40(char *self) {
         func_09D212F8_em40(self);
         break;
     case 13:
-        func_09D22598_em40(self);
+        func_09D22598_em40((UnkObj_A *)self);
         break;
     case 14:
         func_09D22618_em40((UnkObj_A *)self);

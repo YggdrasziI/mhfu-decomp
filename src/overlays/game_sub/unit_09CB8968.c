@@ -45,7 +45,7 @@ typedef struct Obj {
 
 extern u8 func_08865BAC(UnkObj_A *);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
-extern u8 func_09BB6ED8(char *, s32);
+extern u8 func_09BB6ED8(UnkObj_A *, s32);
 extern f32 func_09CB8B40_game_sub(f32);
 extern f32 func_09CB8B68_game_sub(f32, f32);
 
@@ -77,7 +77,7 @@ void func_09CB8968_game_sub(Obj *o) {
     owner = o->owner;
     o->flags &= ~0x10;
     if ((u8)(((o->flags & 2) != 0) ^ 1)) {
-        if ((u8)func_08865BAC((UnkObj_A *)o->owner) != 0 && func_09BB6ED8(owner, 0) != 0) {
+        if ((u8)func_08865BAC((UnkObj_A *)o->owner) != 0 && func_09BB6ED8((UnkObj_A *)owner, 0) != 0) {
             if (++o->timer >= 24) {
                 o->frame++;
                 o->timer = 0;

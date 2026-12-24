@@ -19,22 +19,22 @@ extern u16 func_09AC8AF0(UnkObj_A *, Vec *, Vec *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09D1E330_em33(UnkObj_A *);
 
-void func_09D1A9C0_em33(char *self) {
-    switch (*(u8 *)(self + 0x1D5)) {
+void func_09D1A9C0_em33(UnkObj_A *self) {
+    switch (self->unk1D5) {
     case 0:
-        (*(u8 *)(self + 0x1D5))++;
-        *(s32 *)(self + 0x464) =
-            func_09AC8AF0((UnkObj_A *)self, (Vec *)(self + 0x200), (Vec *)(self + 0x5D0));
-        if ((u16)(*(s32 *)(self + 0x464) - *(s32 *)(self + 0x1F4)) <= 0x8000) {
-            func_09AC5228((UnkObj_A *)self, 7, 0, 0);
+        (self->unk1D5)++;
+        self->unk464 =
+            func_09AC8AF0(self, (Vec *)((char *)self + 0x200), (Vec *)((char *)self + 0x5D0));
+        if ((u16)(self->unk464 - self->unk1F4) <= 0x8000) {
+            func_09AC5228(self, 7, 0, 0);
         } else {
-            func_09AC5228((UnkObj_A *)self, 8, 0, 0);
+            func_09AC5228(self, 8, 0, 0);
         }
         break;
     case 1:
-        if ((s32)((*(u16 *)(self + 0xBC) & 1) != 0) == 0) {
-            (*(u8 *)(self + 0x1D5))++;
-            func_09D1E330_em33((UnkObj_A *)self);
+        if ((s32)((self->unkBC & 1) != 0) == 0) {
+            (self->unk1D5)++;
+            func_09D1E330_em33(self);
         }
         break;
     }

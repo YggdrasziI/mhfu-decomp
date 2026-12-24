@@ -24,7 +24,7 @@ void func_09A677F8_game_task(UnkObj_A *arg0, s32 arg1, s32 arg2, s32 arg3) {
     flag = arg1 & 0x80;
     func_09A68600_game_task((char *)arg0);
     func_09A8B2F0_game_task(arg0);
-    if (*(u8 *)&arg0->pad29C[0] == 0 && (u8)(arg0->unk440 >= 50) == 0) {
+    if (arg0->unk29C == 0 && (u8)(arg0->unk440 >= 50) == 0) {
         arg0->unk614 |= 4;
     } else {
         arg0->unk614 &= ~4;

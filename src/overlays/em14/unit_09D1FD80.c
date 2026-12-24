@@ -39,14 +39,14 @@ void func_09D1FD80_em14(UnkObj_A *p) {
         (p->unk1D5)++;
         p->unk280 = 0;
         p->unk410 &= ~2;
-        func_09AC5228((UnkObj_A *)p, 0x72, 0, 0);
+        func_09AC5228(p, 0x72, 0, 0);
         p->unk414 = 0xF0;
         break;
     case 1:
         off.y = 270.0f;
         off.z = 270.0f;
         off.x = 0.0f;
-        m = func_08865F68((UnkObj_A *)p, 0x22);
+        m = func_08865F68(p, 0x22);
         vec_xform(m, &off, &off);
         pos.x = *(f32 *)(m + 0x30);
         pos.y = *(f32 *)(m + 0x34);
@@ -54,19 +54,19 @@ void func_09D1FD80_em14(UnkObj_A *p) {
         pos.x += off.x;
         pos.y += off.y;
         pos.z += off.z;
-        func_09B63C58(D_09C18FD0, (UnkObj_A *)p, &pos, 8);
-        func_09AD7A08((UnkObj_A *)p, (char *)&p->unk200, 0);
+        func_09B63C58(D_09C18FD0, p, &pos, 8);
+        func_09AD7A08(p, (char *)&p->unk200, 0);
         (p->unk1D5)++;
     case 2:
         if (--p->unk414 == 0) {
             (p->unk1D5)++;
-            func_09AC5228((UnkObj_A *)p, 0x73, 0, 0);
+            func_09AC5228(p, 0x73, 0, 0);
         }
         break;
     case 3:
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             (p->unk1D5)++;
-            func_09D1FAB0_em14((UnkObj_A *)p);
+            func_09D1FAB0_em14(p);
         }
         break;
     }

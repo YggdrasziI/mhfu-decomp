@@ -21,12 +21,12 @@ void func_09A6A1D0_game_task(UnkObj_A *p, s16 d)
                 return;
             }
         }
-        *(s16 *)&p->pad559[1] += d;
-        if (*(s16 *)&p->pad559[1] < 0) {
-            *(s16 *)&p->pad559[1] = 0;
+        p->unk55A += d;
+        if (p->unk55A < 0) {
+            p->unk55A = 0;
         }
-        if (p->unk62E < *(s16 *)&p->pad559[1]) {
-            *(s16 *)&p->pad559[1] = p->unk62E;
+        if (p->unk62E < p->unk55A) {
+            p->unk55A = p->unk62E;
         }
     }
 }

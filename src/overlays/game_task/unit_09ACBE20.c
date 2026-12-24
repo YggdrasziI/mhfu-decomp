@@ -36,7 +36,7 @@ s32 func_09ACBE20_game_task(UnkObj_A *arg0, s32 arg1, s32 arg2, s32 arg3, s32 ar
     if (func_08864348(f, arg0->unk80, 0)) {
         func_08865F24(arg0, &v, arg3);
         if (func_08865BAC(arg0) == 1) {
-            r = func_08883DE4(D_08A62D8C, *(u8 *)&arg0->pad5F6[0], arg2,
+            r = func_08883DE4(D_08A62D8C, arg0->unk5F6, arg2,
                               D_089AA1C8[arg0->unk1E8], func_08866284(arg0),
                               arg3, (char *)&v, arg4, arg0->unk40C,
                               arg0->unk5F4, 0);

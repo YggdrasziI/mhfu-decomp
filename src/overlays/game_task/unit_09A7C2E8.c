@@ -102,7 +102,7 @@ void func_09A7C2E8_game_task(char *self) {
         b1.y = 0.0f;
         dist3(&b1, &a1, &d1);
         if (d1 - *(f32 *)(buf1 + 0x10) * e->unk220 > 800.0f) {
-            if (func_09A87328_game_task(self, (UnkObj_A *)e) == 1) {
+            if (func_09A87328_game_task(self, e) == 1) {
                 func_09A85200_game_task(self, (Vec *)&e->unk200, 0xFFFF, 0);
                 func_09A75930_game_task(self, 0x40E, 0, 0);
                 *(s16 *)(self + 0x15FC) = 0x62;

@@ -28,7 +28,7 @@ s32 func_09AC9810_game_task(UnkObj_A *p) {
             if (p->unk280 == 2 && p->unk1E8 != 0x50) {
                 p->unk4BE = 0;
             } else {
-                func_09AC92B0_game_task((UnkObj_A *)p, 0, 0);
+                func_09AC92B0_game_task(p, 0, 0);
                 switch (p->unk1E8) {
                 case 0x1B:
                 case 0x1C:
@@ -55,7 +55,7 @@ s32 func_09AC9810_game_task(UnkObj_A *p) {
                         i++;
                     } while (i < 4);
                     if (i >= 4) {
-                        func_09ABAEF0_game_task((UnkObj_A *)p);
+                        func_09ABAEF0_game_task(p);
                         p->unk4B5 = 1;
                     }
                     break;

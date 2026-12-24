@@ -15,7 +15,7 @@ void func_09AD8708_game_task(UnkObj_A *p, int b) {
     func_09AD8778_game_task(p, 2);
     p->unk4B6 = 2;
     if (b == 0) {
-        p->pad5F0[0] = 5;
+        *(unsigned char *)((char *)p + 0x5F0) = 5;
     } else {
         p->unk5F2 = 5;
     }

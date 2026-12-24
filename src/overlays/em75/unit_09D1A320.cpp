@@ -1,3 +1,4 @@
+#include "unk_objects.h"
 #pragma optimize_for_size off
 /* unit_09D1A320: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1A320_em75.
@@ -29,15 +30,6 @@ struct C {
 };
 typedef void (C::*PMF)();
 
-typedef struct Owner {
-    char pad0[0x94];
-    f32 h94;
-    char pad98[0x1F4 - 0x98];
-    s32 h1F4;
-    char pad1F8[0x324 - 0x1F8];
-    u16 h324;
-} Owner;
-
 struct Obj {
     virtual void v0();
     virtual void v1();
@@ -47,7 +39,7 @@ struct Obj {
     virtual void v5();
     virtual void v6();
     char pad4[8];
-    Owner *owner;
+    UnkObj_A *owner;
     Vec pos;
     char pad20[0xC];
     s32 h2C;
@@ -66,8 +58,8 @@ extern Vec D_09D51A80_em75;
 extern char D_09D51AD0_em75[];
 extern char D_09D51AF8_em75[];
 
-extern u8 func_08865BAC(Owner *);
-extern void func_08865F24(Owner *, Vec *, s16);
+extern u8 func_08865BAC(UnkObj_A *);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern s32 func_09CAE3D0(s32, s32, s32, s32, s32, Vec *, Vec *, Vec *, char *, char *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
@@ -132,15 +124,15 @@ void func_09D1A320_em75(Obj *o) {
     Vec off;
     Vec scl;
 
-    func_08865F24(o->owner, &o->pos, 0x21);
+    func_08865F24((UnkObj_A *)o->owner, &o->pos, 0x21);
     vec_copy(&D_09D51A80_em75, &off);
-    vec_rot_y(&off, ANG(o->owner->h1F4));
+    vec_rot_y(&off, ANG(o->owner->unk1F4));
     vec_add3(&off, &o->pos, &o->pos);
-    vec_set(&o->ang, 0.0f, ANG(o->owner->h1F4), 0.0f, 0.0f);
+    vec_set(&o->ang, 0.0f, ANG(o->owner->unk1F4), 0.0f, 0.0f);
     vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
     vec_set(&off, 0.0f, -200.0f, 0.0f, 0.0f);
     vec_add3(&off, &o->pos, &at);
-    if ((u8)func_08865BAC(o->owner) == 1) {
+    if ((u8)func_08865BAC((UnkObj_A *)o->owner) == 1) {
         func_09CAE3D0(0x100C, o->h2C, o->h30, 2, 0xD, &at, &o->ang, &scl,
                       D_09D51AD0_em75, D_09D51AF8_em75);
     }

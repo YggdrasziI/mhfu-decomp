@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09BB2AF8_game_task.
  * Owns jtbl_09C10BB0_game_task (30 words).
  */
+#include "unk_objects.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -15,7 +16,7 @@ extern void func_09BB3660_game_task(char *, s32);
 extern void func_09BB3CD8_game_task(char *, s32);
 extern void func_09BB3FA8_game_task(char *, s32);
 extern void func_09BB4098_game_task(char *, s32);
-extern void func_09BB4628_game_task(char *, s32);
+extern void func_09BB4628_game_task(UnkObj_A *, s32);
 extern void func_09BB3938_game_task(char *);
 extern void func_09BB44A0_game_task(char *);
 
@@ -64,7 +65,7 @@ void func_09BB2AF8_game_task(char *o) {
         func_09BB3138_game_task(o, 2);
         break;
     case 14:
-        func_09BB4628_game_task(o, 0);
+        func_09BB4628_game_task((UnkObj_A *)o, 0);
         break;
     case 15:
         func_09BB3660_game_task(o, 1);
@@ -79,7 +80,7 @@ void func_09BB2AF8_game_task(char *o) {
         func_09BB3CD8_game_task(o, 2);
         break;
     case 19:
-        func_09BB4628_game_task(o, 1);
+        func_09BB4628_game_task((UnkObj_A *)o, 1);
         break;
     case 20:
         func_09BB4098_game_task(o, 1);

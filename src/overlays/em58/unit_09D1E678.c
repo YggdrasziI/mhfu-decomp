@@ -12,7 +12,7 @@ typedef unsigned char u8;
 
 void func_09D1D078_em58(UnkObj_A *p);
 void func_09D1D410_em58(UnkObj_A *p, s32 arg1);
-void func_09D1D798_em58(char *p);
+void func_09D1D798_em58(UnkObj_A *p);
 void func_09D1D868_em58(UnkObj_A *p);
 void func_09D1D920_em58(char *p);
 void func_09D1D9D8_em58(char *p);
@@ -36,7 +36,7 @@ void func_09D1E678_em58(char *p) {
         func_09D1D410_em58((UnkObj_A *)p, 0);
         break;
     case 2:
-        func_09D1D798_em58(p);
+        func_09D1D798_em58((UnkObj_A *)p);
         break;
     case 3:
         func_09D1D868_em58((UnkObj_A *)p);

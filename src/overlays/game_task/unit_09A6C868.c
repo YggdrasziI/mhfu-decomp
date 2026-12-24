@@ -49,7 +49,7 @@ s32 func_09A6C868_game_task(UnkObj_A *a0) {
     if (a0->unk3CA == 15) {
         return 0;
     }
-    if (*(s16 *)&a0->pad559[1] < 0x4B) {
+    if (a0->unk55A < 0x4B) {
         return 0;
     }
     if (a0->unk3CE & 0xC0) {

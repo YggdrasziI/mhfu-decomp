@@ -249,7 +249,7 @@ void func_088D6B00(UnkObj_A *arg0) {
     }
 }
 
-void func_088D6D10(char *arg0) {
+void func_088D6D10(UnkObj_A *arg0) {
     float best = 1500.0f;
     char *target;
     char *obj;
@@ -261,15 +261,15 @@ void func_088D6D10(char *arg0) {
     u16 dir;
     u16 cur;
 
-    *(u8 *)(arg0 + 0x68B) = 0;
-    if (*(u16 *)(arg0 + 0x324) == 0x26) {
+    *(u8 *)((char *)arg0 + 0x68B) = 0;
+    if (arg0->unk324 == 0x26) {
         if ((bool) (D_089CC438->unk6AF14 & 1) != 0) {
             for (i = 0; i < 0x14; i++) {
                 obj = func_09ADC408(D_09B23A98, i);
                 if (obj != 0) {
-                    d = vec_dist(*(Vec *)(arg0 + 0x200), *(Vec *)(obj + 0x200));
+                    d = vec_dist(*(Vec *)&arg0->unk200, *(Vec *)(obj + 0x200));
                     if (d <= best) {
-                        *(u8 *)(arg0 + 0x68B) = 1;
+                        *(u8 *)((char *)arg0 + 0x68B) = 1;
                         best = d;
                         target = obj;
                     }
@@ -280,71 +280,71 @@ void func_088D6D10(char *arg0) {
                 obj = slot_get(D_09C121B0, i);
                 if (obj != 0) {
                     if ((bool) (*(s32 *)(obj + 0x638) & 4) != 0) {
-                        d = vec_dist(*(Vec *)(arg0 + 0x200), *(Vec *)(obj + 0x200));
+                        d = vec_dist(*(Vec *)&arg0->unk200, *(Vec *)(obj + 0x200));
                         if (d <= best) {
                             best = d;
                             target = obj;
-                            *(u8 *)(arg0 + 0x68B) = 1;
+                            *(u8 *)((char *)arg0 + 0x68B) = 1;
                         }
                     }
                 }
             }
         }
     }
-    if (*(u8 *)(arg0 + 0x68B) == 0) {
-        cur = *(u16 *)(arg0 + 0x68C);
+    if (*(u8 *)((char *)arg0 + 0x68B) == 0) {
+        cur = arg0->unk68C;
         if (cur != 0) {
             if (cur + 0x400 <= 0x800 && cur + 0x400 >= 0) {
-                *(u16 *)(arg0 + 0x68C) = 0;
+                arg0->unk68C = 0;
             } else if ((s16) cur >= 0) {
-                *(u16 *)(arg0 + 0x68C) -= 0x400;
+                arg0->unk68C -= 0x400;
             } else {
-                *(u16 *)(arg0 + 0x68C) += 0x400;
+                arg0->unk68C += 0x400;
             }
         }
     } else {
-        v.x = *(float *)(target + 0x200) - *(float *)(arg0 + 0x200);
+        v.x = *(float *)(target + 0x200) - arg0->unk200;
         v.y = 0.0f;
         v.w = 0.0f;
-        v.z = *(float *)(target + 0x208) - *(float *)(arg0 + 0x208);
+        v.z = *(float *)(target + 0x208) - arg0->unk208;
         vec_normalize(&v, &v);
         ang = atan2_vfpu(-v.z, v.x);
         dir = (u16) (s32) (0.5f + 65536.0f * ang / 6.2831855f) + 0x4000;
-        goal = dir + 0x10000 - *(s32 *)(arg0 + 0x1F4);
+        goal = dir + 0x10000 - arg0->unk1F4;
         if (goal >= 0x8000) {
             if (goal < 0xD556) {
                 goal = 0xD556;
             }
-            if (*(u16 *)(arg0 + 0x68C) >= 0x8000) {
-                if (*(u16 *)(arg0 + 0x68C) - 0x800 <= goal) {
-                    *(u16 *)(arg0 + 0x68C) = goal;
+            if (arg0->unk68C >= 0x8000) {
+                if (arg0->unk68C - 0x800 <= goal) {
+                    arg0->unk68C = goal;
                 } else {
-                    *(u16 *)(arg0 + 0x68C) = *(u16 *)(arg0 + 0x68C) - 0x800;
+                    arg0->unk68C = arg0->unk68C - 0x800;
                 }
             } else {
-                *(u16 *)(arg0 + 0x68C) = *(u16 *)(arg0 + 0x68C) - 0x800;
+                arg0->unk68C = arg0->unk68C - 0x800;
             }
         } else {
             if (goal > 0x2AAB) {
                 goal = 0x2AAB;
             }
-            if (*(u16 *)(arg0 + 0x68C) < 0x8000) {
-                if (!(*(u16 *)(arg0 + 0x68C) + 0x800 < goal)) {
-                    *(u16 *)(arg0 + 0x68C) = goal;
+            if (arg0->unk68C < 0x8000) {
+                if (!(arg0->unk68C + 0x800 < goal)) {
+                    arg0->unk68C = goal;
                 } else {
-                    *(u16 *)(arg0 + 0x68C) = *(u16 *)(arg0 + 0x68C) + 0x800;
+                    arg0->unk68C = arg0->unk68C + 0x800;
                 }
             } else {
-                *(u16 *)(arg0 + 0x68C) = *(u16 *)(arg0 + 0x68C) + 0x800;
+                arg0->unk68C = arg0->unk68C + 0x800;
             }
         }
     }
 }
 
-void func_088D71B8(char *arg0) {
-    if (*(s16 *)(arg0 + 0x670) > 0) {
-        if ((*(s16 *)(arg0 + 0x670))-- > 0) {
-            vec_add(*(Vec *)(arg0 + 0x200), *(Vec *)(arg0 + 0x660));
+void func_088D71B8(UnkObj_A *arg0) {
+    if (arg0->unk670 > 0) {
+        if ((arg0->unk670)-- > 0) {
+            vec_add(*(Vec *)&arg0->unk200, *(Vec *)&arg0->unk660);
         }
     }
 }

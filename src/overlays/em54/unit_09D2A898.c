@@ -3,38 +3,35 @@
  * Dispatch on the u8 at +0x299 (0 to 28).
  * Owns the jump table jtbl_09D43318_em54 (29 words + 1 padding word).
  */
+#include "unk_objects.h"
+
 typedef unsigned char u8;
 typedef int s32;
 
-typedef struct Obj {
-    char pad000[0x299];
-    u8 unk299;
-} Obj;
+extern void func_09D21460_em54(UnkObj_A *obj);
+extern void func_09D21538_em54(UnkObj_A *obj);
+extern void func_09D215E8_em54(UnkObj_A *obj);
+extern void func_09D21680_em54(UnkObj_A *obj);
+extern void func_09D21708_em54(UnkObj_A *obj, s32 kind);
+extern void func_09D219F8_em54(UnkObj_A *obj, s32 kind);
+extern void func_09D21AD0_em54(UnkObj_A *obj);
+extern void func_09D21B50_em54(UnkObj_A *obj);
+extern void func_09D21BC8_em54(UnkObj_A *obj);
+extern void func_09D21C40_em54(UnkObj_A *obj);
+extern void func_09D21DC8_em54(UnkObj_A *obj);
+extern void func_09D21EB8_em54(UnkObj_A *obj);
+extern void func_09D21FD8_em54(UnkObj_A *obj);
+extern void func_09D22110_em54(UnkObj_A *obj);
+extern void func_09D22210_em54(UnkObj_A *obj);
+extern void func_09D222C0_em54(UnkObj_A *obj, s32 kind);
+extern void func_09D22460_em54(UnkObj_A *obj);
+extern void func_09D224E8_em54(UnkObj_A *obj);
+extern void func_09D22570_em54(UnkObj_A *obj);
+extern void func_09D22690_em54(UnkObj_A *obj);
+extern void func_09D227C8_em54(UnkObj_A *obj);
+extern void func_09D22850_em54(UnkObj_A *obj);
 
-extern void func_09D21460_em54(Obj *obj);
-extern void func_09D21538_em54(Obj *obj);
-extern void func_09D215E8_em54(Obj *obj);
-extern void func_09D21680_em54(Obj *obj);
-extern void func_09D21708_em54(Obj *obj, s32 kind);
-extern void func_09D219F8_em54(Obj *obj, s32 kind);
-extern void func_09D21AD0_em54(Obj *obj);
-extern void func_09D21B50_em54(Obj *obj);
-extern void func_09D21BC8_em54(Obj *obj);
-extern void func_09D21C40_em54(Obj *obj);
-extern void func_09D21DC8_em54(Obj *obj);
-extern void func_09D21EB8_em54(Obj *obj);
-extern void func_09D21FD8_em54(Obj *obj);
-extern void func_09D22110_em54(Obj *obj);
-extern void func_09D22210_em54(Obj *obj);
-extern void func_09D222C0_em54(Obj *obj, s32 kind);
-extern void func_09D22460_em54(Obj *obj);
-extern void func_09D224E8_em54(Obj *obj);
-extern void func_09D22570_em54(Obj *obj);
-extern void func_09D22690_em54(Obj *obj);
-extern void func_09D227C8_em54(Obj *obj);
-extern void func_09D22850_em54(Obj *obj);
-
-void func_09D2A898_em54(Obj *obj) {
+void func_09D2A898_em54(UnkObj_A *obj) {
     switch (obj->unk299) {
     case 0:
         func_09D21460_em54(obj);

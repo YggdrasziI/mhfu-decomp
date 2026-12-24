@@ -8,12 +8,12 @@
 typedef int s32;
 
 void func_09ACF570_game_task(UnkObj_A *p, s32 n) {
-    s32 v = *(s32 *)&p->pad494[0] + n;
+    s32 v = p->unk494 + n;
     s32 max;
 
-    *(s32 *)&p->pad494[0] = v;
+    p->unk494 = v;
     max = p->unk4A4;
     if (max < v) {
-        *(s32 *)&p->pad494[0] = max;
+        p->unk494 = max;
     }
 }

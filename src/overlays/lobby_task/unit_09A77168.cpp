@@ -84,8 +84,8 @@ void func_09A77168_lobby_task(char *arg0) {
             *(Vec *)((char *)o + 0x210) = *(Vec *)((char *)o + 0x200);
             o->unk1F4 = 0x9556;
             o->unk2CC = o->unk204;
-            func_08865A9C((UnkObj_A *)o, 0x20000);
-            func_09ABD3B8_lobby_task((UnkObj_A *)o, 0, 0x75);
+            func_08865A9C(o, 0x20000);
+            func_09ABD3B8_lobby_task(o, 0, 0x75);
         }
         D_089CC438->unk4A0.unk69EC0.unk2 = 0;
         D_089CC438->unk4A0.unk69EC0.unk22 = 0;

@@ -21,21 +21,21 @@ void func_09B108C8_game_task(UnkObj_A *p, s16 arg1) {
     case 0:
         p->unk280 = 2;
         (p->unk1D5)++;
-        func_09AC5228_game_task((UnkObj_A *)p, 3, 0, 0);
+        func_09AC5228_game_task(p, 3, 0, 0);
         if (arg1 == 0) {
             p->unk414 = 100;
-            func_09B11CB0_game_task((UnkObj_A *)p, 1);
+            func_09B11CB0_game_task(p, 1);
         } else {
             p->unk4B0 = 8.0f;
             p->unk414 = 10;
-            func_09B11CB0_game_task((UnkObj_A *)p, 6);
+            func_09B11CB0_game_task(p, 6);
         }
         break;
     case 1:
         if (arg1 != 0) {
             p->unk4B0 = 8.0f;
         }
-        func_09B11F80_game_task((UnkObj_A *)p);
+        func_09B11F80_game_task(p);
         a = p->unk2CC;
         b = p->unk204;
         if (b < a) {
@@ -44,7 +44,7 @@ void func_09B108C8_game_task(UnkObj_A *p, s16 arg1) {
             p->unk204 = b - 20.0f;
         }
         if (--p->unk414 <= 0) {
-            func_09B0FF38_game_task((UnkObj_A *)p);
+            func_09B0FF38_game_task(p);
         }
         break;
     }

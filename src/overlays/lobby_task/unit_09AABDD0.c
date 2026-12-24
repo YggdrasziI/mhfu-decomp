@@ -35,7 +35,7 @@ void func_09AABDD0_lobby_task(UnkObj_A *p) {
         break;
     case 2:
     default:
-        if ((s32)(p->unk1E6 == D_089CC438->unk28) == 1 && *(s32 *)D_09B22D70_lobby_task == 0 && *(u16 *)&p->pad49C[2] >= 0x28) {
+        if ((s32)(p->unk1E6 == D_089CC438->unk28) == 1 && *(s32 *)D_09B22D70_lobby_task == 0 && p->unk49E >= 0x28) {
             func_09AAEEA8_lobby_task(p, 0, 0xE);
         }
         break;

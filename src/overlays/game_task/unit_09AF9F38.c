@@ -46,20 +46,20 @@ void func_09AF9F38_game_task(UnkObj_A *self) {
         if (sum >= r) {
             if (func_088569F8(D_089CC438, p->id) > 0) {
                 *(u16 *)((char *)self + 0x7D0) = p->id;
-                *(s16 *)&self->pad462[14] = 9;
+                *(s16 *)((char *)self + 0x470) = 9;
                 func_09AC8630_game_task(self, 0, 9);
             } else {
-                *(s16 *)&self->pad462[14] = 12;
+                *(s16 *)((char *)self + 0x470) = 12;
             }
             break;
         }
         p++;
     }
     obj[0x552] = 10;
-    *(s16 *)&self->pad462[12] = 0;
+    *(s16 *)((char *)self + 0x46E) = 0;
     self->unk472 = 0;
     sub[0x27] = 1;
-    switch (D_089B5440[*(u16 *)&self->pad462[14] * 6]) {
+    switch (D_089B5440[*(u16 *)((char *)self + 0x470) * 6]) {
     case 1:
     case 4:
     case 5:

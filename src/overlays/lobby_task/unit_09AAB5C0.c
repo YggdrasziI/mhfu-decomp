@@ -29,10 +29,10 @@ void func_09AAB5C0_lobby_task(UnkObj_A *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
-        func_08865ADC((UnkObj_A *)p, 0, 0, 0);
-        func_08865CEC((UnkObj_A *)p, 0);
+        func_08865ADC(p, 0, 0, 0);
+        func_08865CEC(p, 0);
         if (p->unk324 != 1) {
-            func_088D5C74((UnkObj_A *)p, 1, 6, 0);
+            func_088D5C74(p, 1, 6, 0);
         }
         *(u8 *)((char *)p + 0x5C8) = 0;
         p->unk414 = 0;
@@ -41,9 +41,9 @@ void func_09AAB5C0_lobby_task(UnkObj_A *p) {
     default:
         if (++p->unk414 > 0x96 || *(u8 *)((char *)p + 0x5C8) != 0) {
             if (*(u8 *)((char *)p + 0x5C8) == 1) {
-                func_09AAEE70_lobby_task((UnkObj_A *)p, 0, 8, 0);
+                func_09AAEE70_lobby_task(p, 0, 8, 0);
             } else {
-                func_09AAF0B0_lobby_task((UnkObj_A *)p, 0, 2, 0);
+                func_09AAF0B0_lobby_task(p, 0, 2, 0);
             }
         }
         break;
