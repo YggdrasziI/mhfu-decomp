@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_files.h"
 #include "unk_quest.h"
 #pragma optimize_for_size off
 typedef int s32;
@@ -18,28 +19,15 @@ typedef struct {
     s32 pad;
 } Msg;
 
-typedef struct {
-    u16 flags;
-    char pad2[0xA];
-} Slot;
-
-typedef struct {
-    Slot slot[0x2B];
-    s32 unk204;
-    s32 unk208;
-    s32 unk20C;
-    s32 unk210;
-} Mgr;
-
 extern s32 D_09A1DAEC;
-extern Mgr *D_09A4F0D0;
+extern Unk09A4F0D0 *D_09A4F0D0;
 extern char *D_089CC434;
 extern void func_088AB514(s32, s32, Msg *);
 extern void func_088B87B0(char *, u8);
 
 void func_0886BBE4(Unk08A62C7C *arg0) {
     Msg m;
-    Mgr *g;
+    Unk09A4F0D0 *g;
     s32 i;
 
     m.type = 6;
@@ -51,7 +39,7 @@ void func_0886BBE4(Unk08A62C7C *arg0) {
     g->unk210 = g->unk204;
     g->unk20C = g->unk208;
     for (i = 0x15; i <= 0x2A; i++) {
-        g->slot[i].flags &= ~2;
+        g->unk0[i].unk0 &= ~2;
     }
     func_088B87B0(D_089CC434, 1);
 }

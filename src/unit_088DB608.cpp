@@ -18,6 +18,7 @@
  *
  * C++: bool conversions and virtual calls.
  */
+#include "unk_files.h"
 #include "unk_player.h"
 #include "unk_game.h"
 
@@ -63,17 +64,11 @@ struct Heap {
     s32 count;
 };
 
-struct Entry {
-    u16 flags;
-    s32 value;
-    s32 unk8;
-};
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Heap *D_08A62C5C;
-extern Entry *D_09A4F0D0;
+extern Unk09A4F0D0 *D_09A4F0D0;
 
 extern int memset(void *, s32, s32);
 extern Obj *func_08859B44(void *, s32, s32);
@@ -114,9 +109,9 @@ extern void func_088DB49C(Unk09A4F0C4 *, Obj *);
         var = r; \
     }
 
-static inline s32 entry_value(Entry *tbl, s32 i) {
-    if (tbl[i].flags & 2) {
-        return tbl[i].value;
+static inline s32 entry_value(Unk09A4F0D0 *tbl, s32 i) {
+    if (tbl->unk0[i].unk0 & 2) {
+        return tbl->unk0[i].unk4;
     }
     return 0;
 }

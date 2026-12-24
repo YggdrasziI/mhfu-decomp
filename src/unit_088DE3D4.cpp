@@ -13,6 +13,8 @@
  * Optimized for speed, as unit_088DD8A8.
  */
 
+#include "unk_files.h"
+
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -22,30 +24,19 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-struct Entry {
-    u16 flags;
-    u16 id;
-    s32 ptr;
-    s32 unk8;
-};
-
-struct Table {
-    Entry e[43];
-};
-
 extern "C" {
 
-extern void func_088DDF50(Table *, s32);
+extern void func_088DDF50(Unk09A4F0D0 *, s32);
 
-void func_088DE3D4(Table *arg0, s32 arg1) {
-    Entry *e = &arg0->e[9];
+void func_088DE3D4(Unk09A4F0D0 *arg0, s32 arg1) {
+    Unk09A4F0D0_0 *e = &arg0->unk0[9];
     s32 i;
 
     for (i = 0; i < 4; i++, e++) {
-        if (e->flags & 3) {
+        if (e->unk0 & 3) {
             u32 id = (arg1 & 0xFF) + 0x17DF;
             id &= 0xFFFF;
-            if (e->id == id) {
+            if (e->unk2 == id) {
                 func_088DDF50(arg0, i + 9);
             }
         }

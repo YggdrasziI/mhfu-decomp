@@ -10,6 +10,7 @@
  * Optimized for speed, as unit_088DD8A8 (same unrolled loop, written
  * `i <= 42`).
  */
+#include "unk_files.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -19,24 +20,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
-
-struct Entry {
-    u16 flags;
-    u16 id;
-    s32 ptr;
-    s32 unk8;
-};
-
-struct Table {
-    Entry e[43];
-    u32 unk204;
-    u32 unk208;
-    u32 unk20C;
-    u32 unk210;
-    u8 unk214;
-    u8 unk215;
-    u8 unk216;
-};
 
 extern "C" {
 
@@ -49,18 +32,18 @@ extern s32 sceKernelSuspendDispatchThread(void);
 extern s32 sceKernelResumeDispatchThread(s32);
 extern s32 sceKernelVolatileMemUnlock(s32);
 
-static inline void table_rewind(Table *t) {
+static inline void table_rewind(Unk09A4F0D0 *t) {
     s32 i;
 
     t->unk210 = t->unk204;
     t->unk20C = t->unk208;
     for (i = 0x15; i <= 42; i++) {
-        t->e[i].flags &= ~2;
+        t->unk0[i].unk0 &= ~2;
     }
     func_088B87B0(D_089CC434, 1);
 }
 
-void func_088DE520(Table *arg0) {
+void func_088DE520(Unk09A4F0D0 *arg0) {
     sceKernelVolatileMemUnlock(0);
     arg0->unk204 = 0;
     arg0->unk208 = 0;
@@ -68,7 +51,7 @@ void func_088DE520(Table *arg0) {
     arg0->unk210 = arg0->unk204;
 }
 
-s32 func_088DE560(s32 arg0, s32 arg1, Table *arg2) {
+s32 func_088DE560(s32 arg0, s32 arg1, Unk09A4F0D0 *arg2) {
     s32 state;
 
     if (arg1 != 2) {

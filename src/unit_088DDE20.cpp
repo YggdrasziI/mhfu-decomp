@@ -12,6 +12,7 @@
  * C++ with `#pragma exceptions off` for the tail call. Optimized for
  * speed, as unit_088DD8A8.
  */
+#include "unk_files.h"
 #include "unk_quest.h"
 #pragma optimize_for_size off
 #pragma exceptions off
@@ -23,29 +24,11 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-struct Entry {
-    u16 flags;
-    u16 id;
-    s32 ptr;
-    s32 unk8;
-};
-
-struct Table {
-    Entry e[43];
-    u32 unk204;
-    u32 unk208;
-    u32 unk20C;
-    u32 unk210;
-    u8 unk214;
-    u8 unk215;
-    u8 unk216;
-};
-
 extern "C" {
 
 extern Unk08A62C7C *D_08A62C7C;
 
-extern void func_088DDCF4(Table *, s32, s32);
+extern void func_088DDCF4(Unk09A4F0D0 *, s32, s32);
 
 static inline s32 slot_count(void) {
     Unk08A62C7C *g = D_08A62C7C;
@@ -62,25 +45,25 @@ static inline s32 slot_count(void) {
     return n;
 }
 
-void func_088DDE20(Table *arg0, u8 arg1) {
-    Entry *e;
+void func_088DDE20(Unk09A4F0D0 *arg0, u8 arg1) {
+    Unk09A4F0D0_0 *e;
     s32 i;
     s32 k;
 
-    e = &arg0->e[0x16];
+    e = &arg0->unk0[0x16];
     for (i = 0; i < 4; i++, e++) {
-        if (e->flags & 2) {
+        if (e->unk0 & 2) {
             u32 id = arg1 + 0x17DF;
 
             id &= 0xFFFF;
-            if (e->id == id) {
+            if (e->unk2 == id) {
                 break;
             }
         }
     }
-    e = &arg0->e[slot_count() + 9];
+    e = &arg0->unk0[slot_count() + 9];
     for (k = slot_count(); k < 4; k++, e++) {
-        if (!(e->flags & 3)) {
+        if (!(e->unk0 & 3)) {
             break;
         }
     }

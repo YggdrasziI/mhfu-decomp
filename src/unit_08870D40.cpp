@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_files.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -16,9 +16,9 @@ typedef struct V18_0 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual
 extern "C" {
 
 extern V18_0 *D_089CC434;
-extern s32 D_09A4F0D0;
+extern Unk09A4F0D0 *D_09A4F0D0;
 
-extern void func_088DE0B8(s32, s32, u32, s32);
+extern void func_088DE0B8(Unk09A4F0D0 *, s32, u32, s32);
 
 void func_08870D40(char *arg0) {
     s32 i;

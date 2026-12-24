@@ -1,6 +1,7 @@
 /* unit_09B97EA8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B97EA8_game_task.
  */
+#include "unk_files.h"
 #include "unk_camera.h"
 #include "unk_nodes.h"
 #pragma optimize_for_size off
@@ -70,10 +71,10 @@ typedef struct Obj2 {
 extern u32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09D19760 *D_09D19760;
-extern char *D_09A4F0D0;
+extern Unk09A4F0D0 *D_09A4F0D0;
 extern u16 *D_09C0A948_game_task[];
 
-extern s8 func_088DE060(char *, s32);
+extern s8 func_088DE060(Unk09A4F0D0 *, s32);
 extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
 extern void func_08861D7C(char *arg0, char *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
 extern s16 D_09C0A8A8_game_task[];

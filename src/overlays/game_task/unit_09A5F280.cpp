@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A5F280_game_task.
  */
+#include "unk_files.h"
 #include "unk_player.h"
 #include "unk_stage.h"
 #include "unk_net.h"
@@ -33,7 +34,7 @@ struct C { void func_09A5F768_game_task(); };
 typedef void (C::*PMF)();
 
 extern "C" {
-extern char *D_09A4F0D0;
+extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_089CBFFC;
 extern char *D_08A62C5C;
@@ -51,7 +52,7 @@ extern char *D_089CC434;
 extern s32 D_09BB7180_game_task[];
 
 void *memcpy(void *, const void *, unsigned int);
-extern void func_088DD8A8(char *);
+extern void func_088DD8A8(Unk09A4F0D0 *);
 extern void func_08812A08(Unk089CBBE4 *);
 extern void func_0884B284(char *);
 extern void func_088664F8(char *);

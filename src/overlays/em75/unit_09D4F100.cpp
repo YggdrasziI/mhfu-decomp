@@ -1,3 +1,4 @@
+#include "unk_files.h"
 #include "unk_nodes.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
@@ -29,7 +30,7 @@ struct V24 {
 extern "C" {
 
 extern char *D_09C121B0;
-extern char *D_09A4F0D0;
+extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk09D19760 *D_09D19760;
 extern char D_09D61E20_em75[];
 extern s32 D_09D61DE8_em75[];
@@ -38,7 +39,7 @@ extern f32 D_09D621E0_em75;
 extern F2 D_09D621E8_em75;
 extern f32 D_09D621F0_em75;
 extern s32 __ptmf_test(f32 *);
-extern s32 func_088DE060(char *, u8);
+extern s32 func_088DE060(Unk09A4F0D0 *, u8);
 extern void func_09B67638(V24 *, s32);
 extern void func_09B674C0(V24 *, UnkObj_A *, s32, char *);
 extern void func_09B671B8(V24 *);

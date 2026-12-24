@@ -3,6 +3,7 @@
  * Owns 0x09B033B0 and 0x09B033C0 (.data, 12 bytes each): pointers to member
  * {0, -1, func_09A6D540_lobby_task}; jump table 0x09B0E6F8 (12 words).
  */
+#include "unk_files.h"
 #include "unk_sound.h"
 #include "unk_stage.h"
 #include "unk_lobby.h"
@@ -54,7 +55,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern Unk09A0B544 *D_09A0B544;
 extern char *D_09A1FDDC;
 extern Unk09A4F060 *D_09A4F060;
-extern char *D_09A4F0D0;
+extern Unk09A4F0D0 *D_09A4F0D0;
 extern char *D_09B0FF88_lobby_task;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern void func_08860A04(s32, u16);
@@ -73,8 +74,8 @@ extern u16 func_088C6AF8(Unk09A4F060 *);
 extern void func_088C6B84(Unk09A4F060 *);
 extern void func_088C6DF8(Unk09A4F060 *, char *, s32);
 extern void func_088CAB98(Unk09A4F060_0 *);
-extern void func_088DDBD8(char *, s32, u16, s32);
-extern s32 func_088DDF10(char *, s32);
+extern void func_088DDBD8(Unk09A4F0D0 *, s32, u16, s32);
+extern s32 func_088DDF10(Unk09A4F0D0 *, s32);
 extern s32 func_09A78B38_lobby_task(char *);
 extern s32 func_09A78CE0_lobby_task(char *);
 extern void func_09A78E80_lobby_task(char *);
@@ -156,7 +157,7 @@ extern "C" void func_09A6CF80_lobby_task(char *arg0) {
         if (e != 0 && (*(u8 *)(e + 2) & 8)) {
             flag = 0;
         }
-        func_088C6DF8(D_09A4F060, (*(u16 *)(D_09A4F0D0 + 0) & 2) ? *(char **)(D_09A4F0D0 + 4) : 0, flag);
+        func_088C6DF8(D_09A4F060, (D_09A4F0D0->unk0[0].unk0 & 2) ? (char *)D_09A4F0D0->unk0[0].unk4 : 0, flag);
         func_088CAB98(D_09A4F060->unk0);
         func_088C349C(D_09A4F060);
         D_09A4F060->unk0->vfunc_24();

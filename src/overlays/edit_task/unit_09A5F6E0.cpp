@@ -1,6 +1,7 @@
 /* unit_09A5F6E0: module edit_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F6E0_edit_task.
  */
+#include "unk_files.h"
 #include "unk_sound.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -56,7 +57,7 @@ extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C58;
 extern char *D_08A62C5C;
 extern Unk08A62D8C *D_08A62D8C;
-extern char *D_09A4F0D0;
+extern Unk09A4F0D0 *D_09A4F0D0;
 extern char D_089BAEFC;
 extern s32 D_09A66C00_edit_task[];
 
@@ -75,7 +76,7 @@ extern s32 func_08866DC8(char *, s32, s32);
 extern s32 func_088676D8(char *, char *, s32);
 extern void func_088B96D8(VObj *, s32, s32);
 extern void func_088B97A0(VObj *);
-extern void func_088DDBD8(char *, s32, u16, s32);
+extern void func_088DDBD8(Unk09A4F0D0 *, s32, u16, s32);
 extern void func_09A61150_edit_task(char *, char *, s16, s16);
 extern void func_09A61DD8_edit_task(char *, s32);
 
@@ -113,8 +114,8 @@ static inline char *alloc_make(s32 size, char *vt) {
     return mem != 0 ? make(g, mem, size, vt) : 0;
 }
 
-static inline char *entry(char *t, s32 i) {
-    return (*(u16 *)(t + i * 0xC) & 2) ? *(char **)(t + i * 0xC + 4) : 0;
+static inline char *entry(Unk09A4F0D0 *t, s32 i) {
+    return (*(u16 *)((char *)t + i * 0xC) & 2) ? *(char **)((char *)t + i * 0xC + 4) : 0;
 }
 
 extern "C" void func_09A5F6E0_edit_task(char *arg0) {

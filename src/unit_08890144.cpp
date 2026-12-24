@@ -7,6 +7,7 @@
  *
  * C++: one virtual call.
  */
+#include "unk_files.h"
 #include "unk_main.h"
 
 typedef int s32;
@@ -16,11 +17,11 @@ typedef struct V34 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual v
 extern "C" {
 
 extern s32 D_089CBA70[];
-extern s32 D_09A4F0D0;
+extern Unk09A4F0D0 *D_09A4F0D0;
 extern V34 *D_089CC434;
 
-extern s32 func_088DE014(s32, s32);
-extern s32 func_088DDD9C(s32, s32, s32, s32);
+extern s32 func_088DE014(Unk09A4F0D0 *, s32);
+extern s32 func_088DDD9C(Unk09A4F0D0 *, s32, s32, s32);
 extern s32 sceKernelDcacheWritebackAll(void);
 
 void func_08890144(Unk08A631A0 *arg0, s32 arg1, s32 arg2) {

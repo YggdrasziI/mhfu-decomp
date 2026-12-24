@@ -5,6 +5,7 @@
  *
  * C++: virtual calls (vtable slots 0x18, 0x34) on the object at D_089CC434.
  */
+#include "unk_files.h"
 #include "unk_sound.h"
 
 typedef int s32;
@@ -17,12 +18,12 @@ typedef struct V34 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual v
 extern "C" {
 
 extern V34 *D_089CC434;
-extern s32 D_09A4F0D0;
+extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk08A62D94 *D_08A62D94;
 
-extern s32 func_088DE014(s32, u16);
+extern s32 func_088DE014(Unk09A4F0D0 *, u16);
 extern s32 func_08886664(Unk08A62D94 *, s32);
-extern s32 func_088DDD9C(s32, s32, s32, s32);
+extern s32 func_088DDD9C(Unk09A4F0D0 *, s32, s32, s32);
 extern void func_08886638(Unk08A62D94 *, s32, u16, s32);
 extern void func_08881824(Unk08A62D8C *);
 

@@ -6,6 +6,7 @@
  * two: the original sets no $a1 before this call (it holds a leftover of an
  * earlier call or of the switch), and every two-argument form adds code.
  */
+#include "unk_files.h"
 #include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_stage.h"
@@ -102,7 +103,7 @@ extern char *D_09A1DAEC;
 extern Unk09A4F060 *D_09A4F060;
 extern char *D_09A4F06C;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern char *D_09A4F0D0;
+extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk09D19760 *D_09D19760;
 extern Unk09A0B544 *D_09A0B544;
 extern char *D_09CE470C[];
@@ -115,11 +116,11 @@ extern void func_088B96D8(char *, s32, char *);
 extern void func_088A73A8(s32);
 extern u8 func_08870AEC(Unk08A62C7C *, u16, char *);
 extern void func_08869904(Unk08A62C7C *);
-extern void func_088DDBD8(char *, s32, u16, s32);
+extern void func_088DDBD8(Unk09A4F0D0 *, s32, u16, s32);
 extern s32 func_08856DA0(Unk089CC438 *, u8);
 extern u16 func_0886B8DC(Unk08A62C7C *);
 extern void func_09CA6B20(void);
-extern s32 func_088DDF10(char *, s32);
+extern s32 func_088DDF10(Unk09A4F0D0 *, s32);
 extern void func_09C34018(Unk09D19760 *, char *, s32);
 extern s32 func_09A62878_game_task(Task *);
 extern void func_08816BE4(Unk089CBBEC *);
@@ -156,7 +157,7 @@ extern void func_088DB15C(Unk09A4F0C4 *);
 extern void func_08851078(char *);
 
 static inline bool busy(char *p) {
-    return func_088DDF10(p, 0xD) != 0 || func_088DDF10(p, 0xE) != 0 || func_088DDF10(p, 0xF) != 0;
+    return func_088DDF10((Unk09A4F0D0 *)p, 0xD) != 0 || func_088DDF10((Unk09A4F0D0 *)p, 0xE) != 0 || func_088DDF10((Unk09A4F0D0 *)p, 0xF) != 0;
 }
 
 void func_09A5F768_game_task(Task *o) {
@@ -205,10 +206,10 @@ void func_09A5F768_game_task(Task *o) {
         }
         break;
     case 3:
-        p = D_09A4F0D0;
-        func_088DDBD8(p, 0xD, 0x17CE, 0);
-        func_088DDBD8(p, 0xE, 0x17CC, 0);
-        func_088DDBD8(p, 0xF, 0x17CD, 0);
+        p = (char *)D_09A4F0D0;
+        func_088DDBD8((Unk09A4F0D0 *)p, 0xD, 0x17CE, 0);
+        func_088DDBD8((Unk09A4F0D0 *)p, 0xE, 0x17CC, 0);
+        func_088DDBD8((Unk09A4F0D0 *)p, 0xF, 0x17CD, 0);
         if (D_089CC438->unk480 == 0) {
             if (func_08856DA0(D_089CC438, 0x1E) != 0 || func_0886B8DC(D_08A62C7C) % 100 < 0x1E) {
                 func_09CA6B20();
@@ -217,13 +218,13 @@ void func_09A5F768_game_task(Task *o) {
         o->state++;
         break;
     case 4:
-        p = D_09A4F0D0;
+        p = (char *)D_09A4F0D0;
         if (busy(p)) {
             break;
         }
-        func_09C34018(D_09D19760, (*(u16 *)(D_09A4F0D0 + 0x9C) & 2) ? *(char **)(D_09A4F0D0 + 0xA0) : 0, 0);
-        func_09C34018(D_09D19760, (*(u16 *)(D_09A4F0D0 + 0xA8) & 2) ? *(char **)(D_09A4F0D0 + 0xAC) : 0, 1);
-        func_09C34018(D_09D19760, (*(u16 *)(D_09A4F0D0 + 0xB4) & 2) ? *(char **)(D_09A4F0D0 + 0xB8) : 0, 2);
+        func_09C34018(D_09D19760, (D_09A4F0D0->unk0[13].unk0 & 2) ? (char *)D_09A4F0D0->unk0[13].unk4 : 0, 0);
+        func_09C34018(D_09D19760, (D_09A4F0D0->unk0[14].unk0 & 2) ? (char *)D_09A4F0D0->unk0[14].unk4 : 0, 1);
+        func_09C34018(D_09D19760, (D_09A4F0D0->unk0[15].unk0 & 2) ? (char *)D_09A4F0D0->unk0[15].unk4 : 0, 2);
         o->unk44 = 0;
         o->state++;
         break;

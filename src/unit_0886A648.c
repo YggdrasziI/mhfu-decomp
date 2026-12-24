@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_files.h"
 #include "unk_quest.h"
 
 /* func_0886A648 */
@@ -12,9 +13,9 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern char *D_09C121B0;
-extern s32 D_09A4F0D0;
+extern Unk09A4F0D0 *D_09A4F0D0;
 extern void func_09AB46A8(char *, u8);
-extern void func_088DE3D4(s32, u8);
+extern void func_088DE3D4(Unk09A4F0D0 *, u8);
 extern void func_09AB2B40(char *, u8);
 
 static inline char *get_entry(char *base, s32 i) {

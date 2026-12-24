@@ -1,6 +1,7 @@
 /* unit_09A79198: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A79198_lobby_task.
  */
+#include "unk_files.h"
 
 /* Calls func_088DDBD8 with id 0x1519 for 0xD, 0x151B for 0x2E, nothing otherwise. */
 
@@ -10,9 +11,9 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-extern char *D_09A4F0D0;
+extern Unk09A4F0D0 *D_09A4F0D0;
 
-extern void func_088DDBD8(char *, s32, u16, s32);
+extern void func_088DDBD8(Unk09A4F0D0 *, s32, u16, s32);
 
 void func_09A79198_lobby_task(char *arg0, u16 arg1) {
     u16 id = 0xFFFF;

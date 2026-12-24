@@ -2,17 +2,18 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_files.h"
 
 typedef int s32;
 
 extern s32 D_09A0B540;
 extern void func_088987D4(s32, s32);
-extern void func_088DD7C4(char *);
+extern void func_088DD7C4(Unk09A4F0D0_0 *);
 
-void func_088DDF50(s32 arg0, s32 arg1) {
-    char *temp_s0;
+void func_088DDF50(Unk09A4F0D0 *arg0, s32 arg1) {
+    Unk09A4F0D0_0 *temp_s0;
 
-    temp_s0 = (char *) (arg0 + (arg1 * 0xC));
-    func_088987D4(D_09A0B540, *(s32 *)(temp_s0 + 4));
+    temp_s0 = &arg0->unk0[arg1];
+    func_088987D4(D_09A0B540, temp_s0->unk4);
     func_088DD7C4(temp_s0);
 }

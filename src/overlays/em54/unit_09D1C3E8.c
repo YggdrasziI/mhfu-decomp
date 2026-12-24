@@ -1,6 +1,7 @@
 /* unit_09D1C3E8: module em54 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1C3E8_em54.
  */
+#include "unk_files.h"
 #include "unk_camera.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
@@ -75,11 +76,11 @@ typedef struct Obj2 {
 extern s32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
-extern char *D_09A4F0D0;
+extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk09D19760 *D_09D19760;
 extern u16 D_09CE4808[];
 
-extern s8 func_088DE060(char *, s32);
+extern s8 func_088DE060(Unk09A4F0D0 *, s32);
 extern void func_09C34320(Unk09D19760 *unused, Col *out);
 extern void func_08861D7C(char *arg0, char *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
 

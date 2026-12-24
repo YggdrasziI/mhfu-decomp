@@ -1,6 +1,7 @@
 /* unit_09C8AD98: 0x09C8AD98-0x09C8C914, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C8AD98_game_sub.
  */
+#include "unk_files.h"
 #include "unk_camera.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
@@ -94,7 +95,7 @@ typedef struct Obj2 {
 extern u32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
-extern char *D_09A4F0D0;
+extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk09D19760 *D_09D19760_game_sub;
 extern char D_09CF0BA8_game_sub[];
 extern char D_09CF1538_game_sub[];
@@ -138,7 +139,7 @@ extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
 extern void func_08861C7C(char *arg0, char *arg1, Mtx *arg2, s32 arg3, u16 arg4, u32 arg5);
 extern void func_08861D7C(char *arg0, char *arg1, Mtx *arg2, s32 arg3, u16 arg4, Col arg5);
 extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, Col *out);
-extern s32 func_088DE060(char *, s32);
+extern s32 func_088DE060(Unk09A4F0D0 *, s32);
 
 static inline void vec_scale_t(Vec *src, f32 s, Vec *dst) {
     f32 *ps = &s;

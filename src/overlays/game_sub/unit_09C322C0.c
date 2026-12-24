@@ -1,6 +1,7 @@
 /* unit_09C322C0: 0x09C322C0-0x09C32434, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C322C0_game_sub.
  */
+#include "unk_files.h"
 #include "unk_nodes.h"
 
 /* func_09C322C0_game_sub: allocates a 0xB0-byte object from the pool at
@@ -15,13 +16,13 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern Unk09D19760 *D_09D19760_game_sub;
-extern char *D_09A4F0D0;
+extern Unk09A4F0D0 *D_09A4F0D0;
 extern char *func_08859B44(void *, s32, s32);
 extern void func_08859C40(void *, char *);
 extern void memset(void *, s32, s32);
 extern char *func_09C56EC8_game_sub(s32, char *);
 extern char *func_09D23178(char *);
-extern s32 func_088DE060(char *, s32);
+extern s32 func_088DE060(Unk09A4F0D0 *, s32);
 extern void func_09C56EB8_game_sub(char *, char *, char *, char *);
 
 static inline char *alloc_obj(void) {

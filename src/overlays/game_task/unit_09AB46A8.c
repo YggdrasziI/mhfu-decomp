@@ -1,14 +1,15 @@
 /* unit_09AB46A8: 0x09AB46A8-0x09AB46EC, overlay game_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09AB46A8_game_task.
  */
+#include "unk_files.h"
 
 typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
 
-extern char *D_09A4F0D0;
+extern Unk09A4F0D0 *D_09A4F0D0;
 extern char *D_089CBBE0;
-extern s8 func_088DE060(char *, s32);
+extern s8 func_088DE060(Unk09A4F0D0 *, s32);
 extern void func_08812264(char *, u8);
 
 /* func_09AB46A8_game_task: looks up the slot of arg1 through

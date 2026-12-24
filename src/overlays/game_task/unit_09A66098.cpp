@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A66098_game_task.
  */
+#include "unk_files.h"
 #include "unk_stage.h"
 #include "unk_camera.h"
 #include "unk_objects.h"
@@ -44,24 +45,6 @@ struct Mgr {
     virtual s32 vfunc_40(s32);
 };
 
-struct Entry {
-    u16 flags;
-    u16 id;
-    s32 ptr;
-    s32 unk8;
-};
-
-struct Table {
-    Entry e[43];
-    u32 unk204;
-    u32 unk208;
-    u32 unk20C;
-    u32 unk210;
-    u8 unk214;
-    u8 unk215;
-    u8 unk216;
-};
-
 extern "C" {
 
 extern Mgr *D_089CC434;
@@ -69,7 +52,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_09A44C5C;
 extern Unk09A4F060 *D_09A4F060;
-extern Table *D_09A4F0D0;
+extern Unk09A4F0D0 *D_09A4F0D0;
 
 extern void func_09A686C0_game_task(char *);
 extern void func_08865BD0(UnkObj_A *);
@@ -78,12 +61,12 @@ extern s32 func_09A631A8_game_task(char *);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern s32 func_088C72B0(Unk09A4F060 *, char *);
 extern void func_09A635D8_game_task(char *);
-extern s32 func_088DE7C8(Table *);
+extern s32 func_088DE7C8(Unk09A4F0D0 *);
 extern u16 func_088C7424(Unk09A4F060 *, u16, char *);
 extern s32 func_088564F8(Unk089CC438 *);
 extern void func_088B87B0(Mgr *, u8);
-extern void func_088DDA44(Table *);
-extern void func_088DE6EC(Table *, s32);
+extern void func_088DDA44(Unk09A4F0D0 *);
+extern void func_088DE6EC(Unk09A4F0D0 *, s32);
 extern void func_09A68A70_game_task(char *);
 extern void func_09A702F0_game_task(char *);
 extern void func_09A68AB0_game_task(char *);
@@ -92,28 +75,28 @@ extern void func_09A664F0_game_task(char *);
 extern s16 func_09A92128_game_task(char *, s32);
 extern void func_09A70498_game_task(char *, s32);
 
-static inline u16 slot_id(Table *t, s32 i) {
-    if (t->e[i].flags & 3) {
-        return t->e[i].id;
+static inline u16 slot_id(Unk09A4F0D0 *t, s32 i) {
+    if (t->unk0[i].unk0 & 3) {
+        return t->unk0[i].unk2;
     }
     return 0xFFFF;
 }
 
-static inline void table_rewind(Table *t) {
+static inline void table_rewind(Unk09A4F0D0 *t) {
     s32 i;
 
     t->unk210 = t->unk204;
     t->unk20C = t->unk208;
     for (i = 0x15; i <= 42; i++) {
-        t->e[i].flags &= ~2;
+        t->unk0[i].unk0 &= ~2;
     }
     func_088B87B0(D_089CC434, 1);
 }
 
-static inline u16 slot_id2(Table *t, s32 i) {
+static inline u16 slot_id2(Unk09A4F0D0 *t, s32 i) {
     u16 r;
-    if (t->e[i].flags & 3) {
-        r = t->e[i].id;
+    if (t->unk0[i].unk0 & 3) {
+        r = t->unk0[i].unk2;
     } else {
         r = 0xFFFF;
     }

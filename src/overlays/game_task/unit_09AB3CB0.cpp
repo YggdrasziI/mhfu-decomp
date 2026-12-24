@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AB3CB0_game_task.
  */
+#include "unk_files.h"
 #include "unk_quest.h"
 #include "unk_nodes.h"
 
@@ -35,17 +36,17 @@ struct VObj {
 };
 
 extern "C" {
-extern char *D_09A4F0D0;
+extern Unk09A4F0D0 *D_09A4F0D0;
 extern char *D_08A62C5C;
 extern Unk08A62C7C *D_08A62C7C;
 extern char *D_089CBBE0;
 extern Unk09D19760 *D_09D19760;
 extern u32 D_09BB8830_game_task[];
-s32 func_088DDF94(char *, s32);
+s32 func_088DDF94(Unk09A4F0D0 *, s32);
 char *func_088B89B0(s32, s32);
 s32 func_088627AC(char *);
 s32 func_08859B44(void *, s32, s32);
-s32 func_088DE060(char *, s32);
+s32 func_088DE060(Unk09A4F0D0 *, s32);
 s32 func_08812610(char *, s32);
 u32 func_0886271C(char *);
 void func_09AB4658_game_task(void *, s32, u32);

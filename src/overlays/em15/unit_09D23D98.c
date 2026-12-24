@@ -1,3 +1,4 @@
+#include "unk_files.h"
 #include "unk_main.h"
 #include "unk_nodes.h"
 #pragma optimize_for_size off
@@ -24,7 +25,7 @@ typedef struct Vec {
 #include "unk_records.h"
 
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_09A4F0D0;
+extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk09C18FD0 *D_09C18FD0;
 extern Unk09D19760 *D_09D19760;
 extern UnkRec1D0_A D_09BB89B0[];
@@ -36,7 +37,7 @@ extern char D_09D306A8_em15[];
 
 extern u8 func_08865BAC(UnkObj_A *);
 extern u8 func_08864348(char *, s32, f32);
-extern s32 func_088DE060(char *, u8);
+extern s32 func_088DE060(Unk09A4F0D0 *, u8);
 extern char *func_08865F68(UnkObj_A *, s32);
 extern u32 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);

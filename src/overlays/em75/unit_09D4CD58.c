@@ -1,6 +1,7 @@
 /* unit_09D4CD58: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D4CD58_em75.
  */
+#include "unk_files.h"
 #include "unk_nodes.h"
 #pragma optimize_for_size off
 
@@ -61,14 +62,14 @@ typedef struct Obj {
     Vec v140;
 } Obj;
 
-extern char *D_09A4F0D0;
+extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk09D19760 *D_09D19760;
 extern u8 *func_08862768(char *, s32, s32);
 extern void func_09C34320(Unk09D19760 *unused, Ucol *out);
 extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
 extern void func_08862354(Mtx *, char *);
 extern void func_0886171C(char *, s32, char *, s32);
-extern s8 func_088DE060(char *, s32);
+extern s8 func_088DE060(Unk09A4F0D0 *, s32);
 extern void func_08862BB8(char *, u16, u8);
 
 static inline void vec_mul(Vec *b, Vec *a, Vec *dst) {

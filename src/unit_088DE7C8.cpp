@@ -9,6 +9,7 @@
  * C++: bool conversion. Takes one unused argument: func_09A66098_game_task
  * passes D_09A4F0D0.
  */
+#include "unk_files.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -19,7 +20,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 
-s32 func_088DE7C8(void *unused) {
+s32 func_088DE7C8(Unk09A4F0D0 *unused) {
     s32 r = 0;
 
     if (D_089CC438->unk6ADDD) {

@@ -1,6 +1,7 @@
 /* unit_09AC49D8: overlay game_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09AC49D8_game_task.
  */
+#include "unk_files.h"
 #include "unk_sound.h"
 #include "unk_main.h"
 #include "unk_quest.h"
@@ -15,14 +16,14 @@ typedef struct V38_0 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual
 extern "C" {
 
 extern V38_0 *D_089CC434;
-extern char *D_09A4F0D0;
+extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk08A631A0 *D_08A631A0;
 extern char *D_09C121B0_game_task;
 
-extern void func_088DE0B8(char *, u8, s32, s32);
-extern s32 func_088DDF94(char *, u8);
+extern void func_088DE0B8(Unk09A4F0D0 *, u8, s32, s32);
+extern s32 func_088DDF94(Unk09A4F0D0 *, u8);
 extern u8 func_08881970(Unk08A62D8C *);
 extern void func_08872108(Unk08A62C7C *, s32);
 extern s32 func_088714CC(char *, s32);

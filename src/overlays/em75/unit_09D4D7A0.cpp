@@ -1,6 +1,7 @@
 /* unit_09D4D7A0: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D4D7A0_em75.
  */
+#include "unk_files.h"
 #include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_main.h"
@@ -123,7 +124,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern s8 D_089AA1C8[];
 extern s8 D_089AB79C[];
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern char *D_09A4F0D0;
+extern Unk09A4F0D0 *D_09A4F0D0;
 extern char *D_09C121B0;
 extern Unk09D19760 *D_09D19760;
 extern char *D_09D1A060;
@@ -155,7 +156,7 @@ extern void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
 extern s32 func_08866284(Owner *);
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern s8 func_088DE060(char *, s32);
+extern s8 func_088DE060(Unk09A4F0D0 *, s32);
 extern void func_09ACB3E0(Owner *, s32, s32, s32, s32, Vec *, s32);
 extern void func_09B67338(Obj *, Owner *, s32);
 extern s32 func_09C397D8(char *, f32 *, Vec *);

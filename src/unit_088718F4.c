@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_files.h"
 #include "unk_quest.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -16,7 +17,7 @@ typedef unsigned short u16;
 
 extern char *D_09C121B0;
 extern Unk089CC438 *D_089CC438;
-extern s32 D_09A4F0D0;
+extern Unk09A4F0D0 *D_09A4F0D0;
 
 extern s32 func_0887184C(Unk08A62C7C *, s32);
 extern char *func_0886DD3C(Unk08A62C7C *, UnkObj_A *);
@@ -26,7 +27,7 @@ extern void func_08871B34(Unk08A62C7C *, char *);
 extern void func_09AB2E68(char *, s32);
 extern void func_0886D2E4(Unk08A62C7C *, u16);
 extern void func_09AB46A8(char *, u8);
-extern void func_088DE3D4(s32, u32);
+extern void func_088DE3D4(Unk09A4F0D0 *, u32);
 extern s32 *func_088697D4(Unk08A62C7C *, u16, s32, s8);
 
 void func_088718F4(Unk08A62C7C *arg0) {

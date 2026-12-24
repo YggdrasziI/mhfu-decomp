@@ -1,6 +1,7 @@
 /* unit_09D39948: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D39948_em75.
  */
+#include "unk_files.h"
 #include "unk_camera.h"
 #include "unk_objects.h"
 #include "unk_nodes.h"
@@ -28,7 +29,7 @@ typedef struct Sub {
 
 extern Unk09C18FD0 *D_09C18FD0;
 extern Unk089CBBE4 *D_089CBBE4;
-extern char *D_09A4F0D0;
+extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk09D19760 *D_09D19760;
 extern Vec D_09D58A00_em75;
 extern char D_09D58A10_em75[];
@@ -37,7 +38,7 @@ extern u8 func_08864348(char *, s32, f32);
 extern u8 func_08864408(f32, char *, s32);
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
-extern signed char func_088DE060(char *, u8);
+extern signed char func_088DE060(Unk09A4F0D0 *, u8);
 extern void func_08813024(Unk089CBBE4 *, s32, UnkObj_A *, s8);
 extern void func_09ACD390(char *, s32, Vec *, f32);
 extern s32 func_09AD7708(UnkObj_A *p, u16 arg1);

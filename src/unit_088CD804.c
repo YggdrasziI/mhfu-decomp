@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between two functions still in assembly.
  * Its jump table (0x08932380-0x089323B0) is linked from this unit.
  */
+#include "unk_files.h"
 #include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_game.h"
@@ -15,7 +16,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A62D90 *D_08A62D90;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern char *D_09A4F0D0;
+extern Unk09A4F0D0 *D_09A4F0D0;
 extern void func_08886098(Unk08A62D90 *o, u8 v);
 extern void func_0884FAC4(s32, s32);
 extern void func_08882F58(Unk08A62D8C *, s32);
@@ -48,7 +49,7 @@ s32 func_088CD804(char *arg0, char *arg1) {
         if (*(u8 *)(arg0 + 0x99) == 0) {
             func_08882F58(D_08A62D8C, 0);
             if (D_089CC438->unk480 == 0 &&
-                ((*(u16 *)(D_09A4F0D0 + 0x1F8) & 2) ? *(s32 *)(D_09A4F0D0 + 0x1FC) : 0) != 0) {
+                ((D_09A4F0D0->unk0[42].unk0 & 2) ? D_09A4F0D0->unk0[42].unk4 : 0) != 0) {
                 func_088CDDAC(arg0);
             }
             func_09A64E48(D_08A62D90, 2);

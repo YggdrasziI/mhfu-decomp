@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A62C10_game_task.
  */
+#include "unk_files.h"
 #include "unk_sound.h"
 #include "unk_stage.h"
 #include "unk_quest.h"
@@ -35,36 +36,18 @@ struct Mgr {
     virtual s32 vfunc_38();
 };
 
-struct Entry {
-    u16 flags;
-    u16 id;
-    s32 ptr;
-    s32 unk8;
-};
-
-struct Table {
-    Entry e[43];
-    u32 unk204;
-    u32 unk208;
-    u32 unk20C;
-    u32 unk210;
-    u8 unk214;
-    u8 unk215;
-    u8 unk216;
-};
-
 extern "C" {
 
 extern Mgr *D_089CC434;
 extern Unk089CC438 *D_089CC438;
-extern Table *D_09A4F0D0;
+extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk08A62D8C *D_08A62D8C;
 
-extern void func_088DDCF4(Table *, s32, s32);
-extern void func_088DDBD8(Table *, s32, u16, s32);
-extern s32 func_088DDF10(Table *, s32);
+extern void func_088DDCF4(Unk09A4F0D0 *, s32, s32);
+extern void func_088DDBD8(Unk09A4F0D0 *, s32, u16, s32);
+extern s32 func_088DDF10(Unk09A4F0D0 *, s32);
 extern void func_088C6DF8(Unk09A4F060 *, s32, u8);
 extern void func_08870E88(Unk08A62C7C *);
 extern s32 func_0887142C(Unk08A62C7C *);
@@ -72,16 +55,16 @@ extern u8 func_08881970(Unk08A62D8C *);
 extern void func_0887221C(Unk08A62C7C *);
 extern s32 func_09A637B0_game_task(char *);
 
-static inline u16 slot_id(Table *t, s32 i) {
-    if (t->e[i].flags & 3) {
-        return t->e[i].id;
+static inline u16 slot_id(Unk09A4F0D0 *t, s32 i) {
+    if (t->unk0[i].unk0 & 3) {
+        return t->unk0[i].unk2;
     }
     return 0xFFFF;
 }
 
 s32 func_09A62C10_game_task(char *arg0) {
     u16 v;
-    Table *t;
+    Unk09A4F0D0 *t;
 
     v = D_089CC438->unk6AF0E;
     switch (*(s32 *)(arg0 + 0x44)) {
@@ -106,7 +89,7 @@ s32 func_09A62C10_game_task(char *arg0) {
             break;
         }
         t = D_09A4F0D0;
-        func_088C6DF8(D_09A4F060, (t->e[0].flags & 2) ? t->e[0].ptr : 0, 1);
+        func_088C6DF8(D_09A4F060, (t->unk0[0].unk0 & 2) ? t->unk0[0].unk4 : 0, 1);
         (*(s32 *)(arg0 + 0x44))++;
     case 2:
         if (D_089CC434->vfunc_38() != 0) {

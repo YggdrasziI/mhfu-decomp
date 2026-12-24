@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_files.h"
 #include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_sound.h"
@@ -20,7 +21,7 @@ typedef unsigned long long u64;
 
 extern Unk089CC438 *D_089CC438;
 extern char *D_089CC434;
-extern char *D_09A4F0D0;
+extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern char *D_09C121B0;
 extern u16 D_089AC5B2;
@@ -46,7 +47,7 @@ static inline char *get_entry(char *base, s32 i) {
 }
 
 void func_088702F0(Unk08A62C7C *arg0, s32 arg1, u8 *arg2) {
-    char *p;
+    Unk09A4F0D0 *p;
     u8 k;
     char *f;
     s32 i;
@@ -79,10 +80,10 @@ void func_088702F0(Unk08A62C7C *arg0, s32 arg1, u8 *arg2) {
         if (arg0->unk20 < v) {
             arg0->unk20 = v;
             p = D_09A4F0D0;
-            *(s32 *)(p + 0x210) = *(s32 *)(p + 0x204);
-            *(s32 *)(p + 0x20C) = *(s32 *)(p + 0x208);
+            p->unk210 = p->unk204;
+            p->unk20C = p->unk208;
             for (i = 0x15; i <= 0x2A; i++) {
-                *(u16 *)(p + i * 12) &= ~2;
+                p->unk0[i].unk0 &= ~2;
             }
             func_088B87B0(D_089CC434, 1);
         }

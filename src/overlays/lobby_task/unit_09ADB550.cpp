@@ -3,18 +3,14 @@
  */
 /* Sets up the object `arg1` from the resource in slot arg2 + 0x10 (parts 0-3 of
  * func_088B89B0), as func_088DC1F0 (src/unit_088DC1F0.cpp). */
+#include "unk_files.h"
+
 #pragma opt_propagation off
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
-
-struct Entry {
-    u16 flags;
-    s32 value;
-    s32 unk8;
-};
 
 struct Heap {
     char pad0[0x80000];
@@ -28,7 +24,7 @@ struct Xform {
 
 extern "C" {
 
-extern Entry *D_09A4F0D0;
+extern Unk09A4F0D0 *D_09A4F0D0;
 extern Heap *D_08A62C5C;
 extern s32 D_089CBBE0;
 
@@ -45,9 +41,9 @@ extern void sceKernelDcacheWritebackInvalidateAll(void);
 extern s32 sceDmacMemcpy(s32, s32, s32);
 extern s32 func_09ADB7E0_lobby_task(char *, s32, s32, float, float, float);
 
-static inline s32 entry_value(Entry *tbl, s32 i) {
-    if (tbl[i].flags & 2) {
-        return tbl[i].value;
+static inline s32 entry_value(Unk09A4F0D0 *tbl, s32 i) {
+    if (tbl->unk0[i].unk0 & 2) {
+        return tbl->unk0[i].unk4;
     }
     return 0;
 }

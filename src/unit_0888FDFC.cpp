@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_files.h"
 #include "unk_text.h"
 #include "unk_main.h"
 #include "unk_camera.h"
@@ -23,7 +24,7 @@ extern char *D_08A62C40;
 extern char *D_08A62C64;
 extern Unk08A631A8 *D_08A631A8;
 extern char *D_09A0B540;
-extern char *D_09A4F0D0;
+extern Unk09A4F0D0 *D_09A4F0D0;
 extern char *D_09A1FDDC;
 extern Unk09A44C60 *D_09A44C60;
 extern char *D_08A8B1E8;
@@ -43,7 +44,7 @@ extern void func_08811C84(char *);
 extern void func_08858FF4(char *);
 extern void func_08868F0C(char *);
 extern void func_08898590(char *, s32);
-extern void func_088DD838(char *);
+extern void func_088DD838(Unk09A4F0D0 *);
 extern void func_08859174(char *);
 extern void func_0884B284(char *);
 extern void func_088907D8(Unk08A631A8 *);
@@ -53,7 +54,7 @@ extern s32 func_08859B44(void *, s32, s32);
 extern char *func_08897290(s32, s32);
 extern char *func_0885A994(char *);
 extern void func_088BA2A0(Unk09A44C60 *);
-extern void func_088DD868(char *);
+extern void func_088DD868(Unk09A4F0D0 *);
 
 void func_0888FDFC(Unk08A631A0 *arg0) {
     char **slot;

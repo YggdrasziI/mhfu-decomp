@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_files.h"
 #include "unk_camera.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -19,12 +20,7 @@ typedef struct {
 
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
-typedef struct {
-    u16 flags;
-    u16 pad;
-    s32 ptr;
-} Res;
-extern Res *D_09A4F0D0;
+extern Unk09A4F0D0 *D_09A4F0D0;
 extern Entry D_0893843C[];
 extern u16 D_0893843E[];
 extern s32 func_088B89B0(s32, s32);
@@ -37,7 +33,7 @@ s32 func_0888C9F8(char *arg0) {
     s32 i;
     Entry *e = 0;
     s32 p;
-    Res *r;
+    Unk09A4F0D0 *r;
 
     if (*(u8 *)(arg0 + 0x13A) != 0 && (g->unkA72 & 1) &&
         D_089CC438->unk480 == 0) {
@@ -50,8 +46,8 @@ s32 func_0888C9F8(char *arg0) {
         for (i = 0; D_0893843C[i].id != 0xFFFF; i++) {
             if (*(u8 *)(s + 0x4E) == D_0893843C[i].id) {
                 r = D_09A4F0D0;
-                if (r->flags & 2) {
-                    p = r->ptr;
+                if (r->unk0[0].unk0 & 2) {
+                    p = r->unk0[0].unk4;
                 } else {
                     p = 0;
                 }

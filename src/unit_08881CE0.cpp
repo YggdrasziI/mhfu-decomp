@@ -5,6 +5,7 @@
  *
  * C++: virtual calls on D_089CC434.
  */
+#include "unk_files.h"
 #include "unk_sound.h"
 #pragma optimize_for_size off
 
@@ -18,12 +19,12 @@ typedef struct V34 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual v
 extern "C" {
 
 extern Unk08A62D84 *D_08A62D84;
-extern s32 D_09A4F0D0;
+extern Unk09A4F0D0 *D_09A4F0D0;
 extern V34 *D_089CC434;
 
 extern s32 func_0887FDDC(Unk08A62D84 *, s32);
-extern s32 func_088DE014(s32, u16);
-extern s32 func_088DDD9C(s32, s32, s32, s32);
+extern s32 func_088DE014(Unk09A4F0D0 *, u16);
+extern s32 func_088DDD9C(Unk09A4F0D0 *, s32, s32, s32);
 extern s32 func_0887FF74(Unk08A62D84 *, s32, s32 *, u32);
 extern void func_0887FCBC(Unk08A62D84 *, s32, u16);
 extern s32 func_0887FFE0(Unk08A62D84 *, s32);

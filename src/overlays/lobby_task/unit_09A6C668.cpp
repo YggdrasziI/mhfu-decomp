@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A6C668_lobby_task.
  * Owns 0x09B033A0 (12 bytes of .data): pointer to member {0, -1, func_09A6CF80_lobby_task}.
  */
+#include "unk_files.h"
 #include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_stage.h"
@@ -64,7 +65,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern Unk09A0B544 *D_09A0B544;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern char *D_09A4F0D0;
+extern Unk09A4F0D0 *D_09A4F0D0;
 extern char *D_09A5242C;
 extern Pos D_09CE14C0[];
 extern Pos D_09CE1950[];
@@ -102,8 +103,8 @@ extern void func_088C31D0(Unk09A4F060 *);
 extern void func_088DAFC8(Unk09A4F0C4 *);
 extern s32 func_088DBEE0(Unk09A4F0C4 *);
 extern s32 func_088DC16C(Unk09A4F0C4 *);
-extern void func_088DDBD8(char *, s32, u16, s32);
-extern s32 func_088DDF10(char *, s32);
+extern void func_088DDBD8(Unk09A4F0D0 *, s32, u16, s32);
+extern s32 func_088DDF10(Unk09A4F0D0 *, s32);
 extern void func_088EFFD8(char *);
 extern s32 func_088FC4F4(char *);
 extern void func_09C19340(char *);
@@ -123,7 +124,7 @@ extern void func_09ADB4B0_lobby_task(char *, u16);
 #define MAP_ID(g) (*(u16 *)((g) + 0x6AF0E))
 #define SET_NEXT(p, f) { PMF pm = &C::f; if (pm) { *(PMF *)((p) + 0x2C) = pm; } }
 #define COUNT(p) (*(s32 *)((p) + 0x28))
-#define SLOT(i) ((*(u16 *)(D_09A4F0D0 + (i) * 12) & 2) ? *(char **)(D_09A4F0D0 + (i) * 12 + 4) : 0)
+#define SLOT(i) ((D_09A4F0D0->unk0[(i)].unk0 & 2) ? (char *)D_09A4F0D0->unk0[(i)].unk4 : 0)
 
 static inline s32 online(void) {
     return (D_08A631A0->unkF7A57C & 1) != 0;
@@ -131,7 +132,7 @@ static inline s32 online(void) {
 
 typedef struct { f32 v[4]; } F4;
 
-static inline bool loading(char *t) {
+static inline bool loading(Unk09A4F0D0 *t) {
     return func_088DDF10(t, 0xD) != 0 || func_088DDF10(t, 0xE) != 0 || func_088DDF10(t, 0xF) != 0;
 }
 

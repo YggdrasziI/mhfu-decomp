@@ -13,6 +13,8 @@
  * or drops the mask.
  */
 
+#include "unk_files.h"
+
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -22,30 +24,19 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-struct Entry {
-    u16 flags;
-    u16 id;
-    s32 ptr;
-    s32 unk8;
-};
-
-struct Table {
-    Entry e[43];
-};
-
 extern "C" {
 
-s8 func_088DE060(Table *arg0, s32 arg1) {
-    Entry *e;
+s8 func_088DE060(Unk09A4F0D0 *arg0, s32 arg1) {
+    Unk09A4F0D0_0 *e;
     s8 i;
     u32 id;
 
-    e = &arg0->e[9];
+    e = &arg0->unk0[9];
     for (i = 0; i < 4; i++, e++) {
-        if (e->flags & 2) {
+        if (e->unk0 & 2) {
             id = (arg1 & 0xFF) + 0x17DF;
             id &= 0xFFFF;
-            if (e->id == id) {
+            if (e->unk2 == id) {
                 return i;
             }
         }

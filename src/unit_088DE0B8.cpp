@@ -12,6 +12,7 @@
  *
  * Optimized for speed, as unit_088DD8A8.
  */
+#include "unk_files.h"
 #include "unk_quest.h"
 #pragma optimize_for_size off
 
@@ -22,17 +23,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-struct Entry {
-    u16 flags;
-    u16 id;
-    s32 ptr;
-    s32 unk8;
-};
-
-struct Table {
-    Entry e[43];
-};
-
 extern "C" {
 
 extern Unk08A62C7C *D_08A62C7C;
@@ -40,10 +30,10 @@ extern u16 D_09BC8400[];
 extern u16 D_09BC8402[];
 extern u16 D_09BC8404[];
 
-extern void func_088DDBD8(Table *, s32, u16, s32);
-extern s32 func_088DDF94(Table *, u8);
+extern void func_088DDBD8(Unk09A4F0D0 *, s32, u16, s32);
+extern s32 func_088DDF94(Unk09A4F0D0 *, u8);
 
-void func_088DE2D8(Table *arg0, u8 arg1);
+void func_088DE2D8(Unk09A4F0D0 *arg0, u8 arg1);
 
 static inline s32 slot_count(void) {
     Unk08A62C7C *g = D_08A62C7C;
@@ -60,47 +50,47 @@ static inline s32 slot_count(void) {
     return n;
 }
 
-void func_088DE0B8(Table *arg0, u8 arg1, s32 arg2, s32 arg3) {
-    Entry *e;
+void func_088DE0B8(Unk09A4F0D0 *arg0, u8 arg1, s32 arg2, s32 arg3) {
+    Unk09A4F0D0_0 *e;
     s32 k;
 
     if (arg3 == -1) {
         if (func_088DDF94(arg0, arg1) != 0) {
             return;
         }
-        e = &arg0->e[slot_count() + 9];
+        e = &arg0->unk0[slot_count() + 9];
         for (k = slot_count(); k < 4; k++, e++) {
-            if (!(e->flags & 3)) {
+            if (!(e->unk0 & 3)) {
                 func_088DDBD8(arg0, k + 9, arg1 + 0x17DF, arg2);
                 break;
             }
         }
     } else {
-        e = &arg0->e[arg3 + 9];
-        if ((e->flags & 2) && e->id == (u16) (arg1 + 0x17DF)) {
+        e = &arg0->unk0[arg3 + 9];
+        if ((e->unk0 & 2) && e->unk2 == (u16) (arg1 + 0x17DF)) {
             return;
         }
         func_088DDBD8(arg0, arg3 + 9, arg1 + 0x17DF, arg2);
     }
 }
 
-void func_088DE22C(Table *arg0, u8 arg1, s32 arg2) {
+void func_088DE22C(Unk09A4F0D0 *arg0, u8 arg1, s32 arg2) {
     func_088DE2D8(arg0, arg1);
     func_088DDBD8(arg0, arg2 + 0x1E, D_09BC8400[arg1 * 3], 0);
     func_088DDBD8(arg0, arg2 + 0x22, D_09BC8402[arg1 * 3], 0);
     func_088DDBD8(arg0, arg2 + 0x1A, D_09BC8404[arg1 * 3], 0);
 }
 
-void func_088DE2D8(Table *arg0, u8 arg1) {
-    Entry *e;
+void func_088DE2D8(Unk09A4F0D0 *arg0, u8 arg1) {
+    Unk09A4F0D0_0 *e;
     s32 k;
 
     if (func_088DDF94(arg0, arg1) != 0) {
         return;
     }
-    e = &arg0->e[slot_count() + 0x16];
+    e = &arg0->unk0[slot_count() + 0x16];
     for (k = slot_count(); k < 4; k++, e++) {
-        if (!(e->flags & 3)) {
+        if (!(e->unk0 & 3)) {
             func_088DDBD8(arg0, k + 0x16, arg1 + 0x17DF, 0);
             break;
         }

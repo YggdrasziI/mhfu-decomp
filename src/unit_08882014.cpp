@@ -5,6 +5,7 @@
  *
  * C++: virtual call through D_089CC434 (method at 0x34).
  */
+#include "unk_files.h"
 #include "unk_sound.h"
 #include "unk_quest.h"
 #pragma optimize_for_size off
@@ -20,10 +21,10 @@ extern "C" {
 extern V34 *D_089CC434;
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk08A62D84 *D_08A62D84;
-extern s32 D_09A4F0D0;
+extern Unk09A4F0D0 *D_09A4F0D0;
 
-extern s32 func_088DE014(s32, u16);
-extern s32 func_088DDD9C(s32, s32, s32, s32);
+extern s32 func_088DE014(Unk09A4F0D0 *, u16);
+extern s32 func_088DDD9C(Unk09A4F0D0 *, s32, s32, s32);
 extern s32 func_0887FDAC(Unk08A62D84 *, s16);
 extern s32 func_0887FDC4(Unk08A62D84 *, s16);
 extern s32 func_0887FDDC(Unk08A62D84 *, s16);

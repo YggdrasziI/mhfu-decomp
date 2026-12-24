@@ -6,6 +6,7 @@
  * Owns the jump table 0x09C0FD68 (42 words).
  * Names are hypotheses read from the code.
  */
+#include "unk_files.h"
 #include "unk_camera.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
@@ -104,7 +105,7 @@ typedef struct Node {
 extern s32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
-extern char *D_09A4F0D0;
+extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk09D19760 *D_09D19760;
 extern Key *D_09C00708_game_task[];
 extern Key D_09C007D0_game_task[];
@@ -126,7 +127,7 @@ extern s16 D_09C00F10_game_task[];
 extern s16 D_09C014C0_game_task[];
 extern f32 D_09C015E8_game_task[];
 
-extern s8 func_088DE060(char *, s32);
+extern s8 func_088DE060(Unk09A4F0D0 *, s32);
 extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);
 extern void func_08861D7C(char *, char *, Mtx *, s16, s32, Col);

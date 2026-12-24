@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_files.h"
 #include "unk_quest.h"
 #include "unk_game.h"
 
@@ -14,19 +15,19 @@ typedef unsigned short u16;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C7C *D_08A62C7C;
-extern char *D_09A4F0D0;
+extern Unk09A4F0D0 *D_09A4F0D0;
 
 extern void func_0886D374(Unk08A62C7C *, u16);
 extern s32 func_088564F8(Unk089CC438 *);
-extern s32 func_088DDFE8(char *, u8);
-extern void func_088DDE20(char *, u8);
-extern void func_088DE0B8(char *, u8, s32, s32);
+extern s32 func_088DDFE8(Unk09A4F0D0 *, u8);
+extern void func_088DDE20(Unk09A4F0D0 *, u8);
+extern void func_088DE0B8(Unk09A4F0D0 *, u8, s32, s32);
 extern s32 *func_088697D4(Unk08A62C7C *, u16, s32, s8);
 
 static inline void play(u8 id) {
-    char *t = D_09A4F0D0;
+    Unk09A4F0D0 *t = D_09A4F0D0;
 
-    if (*(u8 *)(t + 0x214)) {
+    if (t->unk214) {
         if (func_088DDFE8(t, id)) {
             func_088DDE20(t, id);
             return;

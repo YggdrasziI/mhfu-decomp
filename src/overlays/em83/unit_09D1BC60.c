@@ -1,6 +1,7 @@
 /* unit_09D1BC60: module em83 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1BC60_em83.
  */
+#include "unk_files.h"
 #include "unk_main.h"
 #include "unk_camera.h"
 #include "unk_nodes.h"
@@ -33,7 +34,7 @@ extern Unk09C18FD0 *D_09C18FD0;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk089CBBE4 *D_089CBBE4;
-extern char *D_09A4F0D0;
+extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk09D19760 *D_09D19760;
 extern UnkRec1D0_A D_09BB89B0[];
 extern char D_09D2F3F0_em83[];
@@ -54,7 +55,7 @@ extern void func_09D28600_em83(UnkObj_A *p);
 
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_08865F24(UnkObj_A *, Vec3 *, s16);
-extern signed char func_088DE060(char *, u8);
+extern signed char func_088DE060(Unk09A4F0D0 *, u8);
 extern void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, UnkObj_A *arg2);
 extern void func_09B63C58(Unk09C18FD0 *, UnkObj_A *, Vec3 *, s32);
 extern void func_09C8ABE8(UnkObj_A *, s32, s32, s32, f32, Vec3 *);

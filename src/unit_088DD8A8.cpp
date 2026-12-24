@@ -12,6 +12,7 @@
  * C++: virtual calls. Optimized for speed (unrolled loop; the loop over
  * entries 0x15-0x2A is written `i <= 42`).
  */
+#include "unk_files.h"
 #include "unk_quest.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -40,24 +41,6 @@ struct Mgr {
     virtual s32 vfunc_3C(u16);
 };
 
-struct Entry {
-    u16 flags;
-    u16 id;
-    s32 ptr;
-    s32 unk8;
-};
-
-struct Table {
-    Entry e[43];
-    u32 unk204;
-    u32 unk208;
-    u32 unk20C;
-    u32 unk210;
-    u8 unk214;
-    u8 unk215;
-    u8 unk216;
-};
-
 extern "C" {
 
 extern Mgr *D_089CC434;
@@ -67,16 +50,16 @@ extern s32 D_09A0B540;
 
 extern s32 func_08898694(s32, s32, s32);
 extern void func_088B87B0(Mgr *, u8);
-extern void func_088DD7C4(Entry *);
-extern s32 func_088DE4BC(Table *);
-extern void func_088DE520(Table *);
+extern void func_088DD7C4(Unk09A4F0D0_0 *);
+extern s32 func_088DE4BC(Unk09A4F0D0 *);
+extern void func_088DE520(Unk09A4F0D0 *);
 extern void sceKernelDcacheWritebackInvalidateAll(void);
 extern s32 sceDmacMemcpy(s32, s32, s32);
 
-void func_088DDCF4(Table *arg0, s32 arg1, s32 arg2);
+void func_088DDCF4(Unk09A4F0D0 *arg0, s32 arg1, s32 arg2);
 
-static inline void table_clear(Table *t) {
-    Entry *e = t->e;
+static inline void table_clear(Unk09A4F0D0 *t) {
+    Unk09A4F0D0_0 *e = t->unk0;
     s32 i;
 
     for (i = 0; i < 43; i++, e++) {
@@ -88,24 +71,24 @@ static inline void table_clear(Table *t) {
     t->unk210 = t->unk204;
 }
 
-static inline void table_rewind(Table *t) {
+static inline void table_rewind(Unk09A4F0D0 *t) {
     s32 i;
 
     t->unk210 = t->unk204;
     t->unk20C = t->unk208;
     for (i = 0x15; i <= 42; i++) {
-        t->e[i].flags &= ~2;
+        t->unk0[i].unk0 &= ~2;
     }
     func_088B87B0(D_089CC434, 1);
 }
 
-void func_088DD8A8(Table *arg0) {
+void func_088DD8A8(Unk09A4F0D0 *arg0) {
     table_clear(arg0);
     arg0->unk216 = 1;
     arg0->unk214 = 0;
 }
 
-void func_088DD91C(Table *arg0) {
+void func_088DD91C(Unk09A4F0D0 *arg0) {
     if (arg0->unk214 != 0) {
         arg0->unk214 = 0;
         table_rewind(arg0);
@@ -115,8 +98,8 @@ void func_088DD91C(Table *arg0) {
     table_clear(arg0);
 }
 
-void func_088DDA44(Table *arg0) {
-    Entry *e;
+void func_088DDA44(Unk09A4F0D0 *arg0) {
+    Unk09A4F0D0_0 *e;
     s32 i;
 
     if (arg0->unk216 != 0 && D_089CC438->unk480 == 0 && arg0->unk215 != 0 && arg0->unk214 == 0
@@ -125,15 +108,15 @@ void func_088DDA44(Table *arg0) {
         table_rewind(arg0);
     }
     for (i = 0; i < 43; i++) {
-        e = &arg0->e[i];
-        if (e->flags & 1) {
-            if (!(e->flags & 2)) {
-                if (D_089CC434->vfunc_3C(e->id) == 0) {
+        e = &arg0->unk0[i];
+        if (e->unk0 & 1) {
+            if (!(e->unk0 & 2)) {
+                if (D_089CC434->vfunc_3C(e->unk2) == 0) {
                     if (e->unk8 != 1) {
-                        e->flags &= ~1;
-                        e->flags |= 2;
+                        e->unk0 &= ~1;
+                        e->unk0 |= 2;
                     } else {
-                        e->flags = 0;
+                        e->unk0 = 0;
                     }
                 }
             }
@@ -141,7 +124,7 @@ void func_088DDA44(Table *arg0) {
     }
 }
 
-static inline u32 table_take(Table *t, u32 size) {
+static inline u32 table_take(Unk09A4F0D0 *t, u32 size) {
     if (t->unk210 >= size) {
         t->unk210 -= size;
         t->unk20C += size;
@@ -150,8 +133,8 @@ static inline u32 table_take(Table *t, u32 size) {
     return 0;
 }
 
-void func_088DDBD8(Table *arg0, s32 arg1, u16 arg2, s32 arg3) {
-    Entry *e;
+void func_088DDBD8(Unk09A4F0D0 *arg0, s32 arg1, u16 arg2, s32 arg3) {
+    Unk09A4F0D0_0 *e;
     s32 size;
     s32 own;
 
@@ -159,43 +142,43 @@ void func_088DDBD8(Table *arg0, s32 arg1, u16 arg2, s32 arg3) {
     if (arg3 != 0) {
         size = arg3;
     }
-    e = &arg0->e[arg1];
+    e = &arg0->unk0[arg1];
     if (arg1 >= 0x15 && arg1 < 43) {
-        e->ptr = table_take(arg0, size);
-        if (e->ptr == 0) {
+        e->unk4 = table_take(arg0, size);
+        if (e->unk4 == 0) {
             return;
         }
         own = 1;
     } else {
-        e->ptr = func_08898694(D_09A0B540, 0x14, size);
+        e->unk4 = func_08898694(D_09A0B540, 0x14, size);
         own = 0;
     }
     e->unk8 = 0;
-    D_089CC434->vfunc_34(arg2, e->ptr, -1, own, &e->unk8, 1);
-    e->flags |= 1;
-    e->id = arg2;
+    D_089CC434->vfunc_34(arg2, e->unk4, -1, own, &e->unk8, 1);
+    e->unk0 |= 1;
+    e->unk2 = arg2;
 }
 
-void func_088DDCF4(Table *arg0, s32 arg1, s32 arg2) {
-    Entry *dst = &arg0->e[arg1];
-    Entry *src = &arg0->e[arg2];
-    s32 size = D_089CC434->vfunc_18(src->id);
+void func_088DDCF4(Unk09A4F0D0 *arg0, s32 arg1, s32 arg2) {
+    Unk09A4F0D0_0 *dst = &arg0->unk0[arg1];
+    Unk09A4F0D0_0 *src = &arg0->unk0[arg2];
+    s32 size = D_089CC434->vfunc_18(src->unk2);
 
-    dst->ptr = func_08898694(D_09A0B540, 0x14, size);
+    dst->unk4 = func_08898694(D_09A0B540, 0x14, size);
     sceKernelDcacheWritebackInvalidateAll();
-    sceDmacMemcpy(dst->ptr, src->ptr, size);
-    dst->flags |= 2;
-    dst->id = src->id;
+    sceDmacMemcpy(dst->unk4, src->unk4, size);
+    dst->unk0 |= 2;
+    dst->unk2 = src->unk2;
 }
 
-s32 func_088DDD9C(Table *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    Entry *e = &arg0->e[arg2];
+s32 func_088DDD9C(Unk09A4F0D0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    Unk09A4F0D0_0 *e = &arg0->unk0[arg2];
 
     if (arg3 == -1) {
-        arg3 = D_089CC434->vfunc_18(e->id);
+        arg3 = D_089CC434->vfunc_18(e->unk2);
     }
     sceKernelDcacheWritebackInvalidateAll();
-    sceDmacMemcpy(arg1, e->ptr, arg3);
+    sceDmacMemcpy(arg1, e->unk4, arg3);
     return arg3;
 }
 

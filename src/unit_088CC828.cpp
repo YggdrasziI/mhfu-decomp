@@ -8,6 +8,7 @@
  *
  * C++: the flag tests are bool conversions, and one virtual call.
  */
+#include "unk_files.h"
 #include "unk_sound.h"
 #include "unk_stage.h"
 #include "unk_main.h"
@@ -47,7 +48,7 @@ extern Unk08A62D90 *D_08A62D90;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A4F060 *D_09A4F060;
 extern char *D_09A4F06C;
-extern char *D_09A4F0D0;
+extern Unk09A4F0D0 *D_09A4F0D0;
 extern u16 D_09CE4808[];
 typedef struct Pair { u16 unk0; u16 unk2; } Pair;
 extern char D_09CE4848[];
@@ -127,7 +128,7 @@ extern void func_088CD964(char *, Rec *);
 extern u8 func_088CDA74(char *);
 extern void func_088CDDAC(char *);
 extern void func_088CDF5C(char *, Rec *);
-extern void func_088DDBD8(char *, s32, s32, s32);
+extern void func_088DDBD8(Unk09A4F0D0 *, s32, s32, s32);
 extern s32 func_09A648F0(Unk08A62D90 *);
 
 s32 func_088CCDA4(char *arg0, char *arg1, Rec *arg2);
@@ -415,7 +416,7 @@ s32 func_088CD3FC(char *arg0, char *arg1) {
         break;
     case 0xB:
         if (D_089CC438->unk480 == 0 &&
-            ((*(u16 *)(D_09A4F0D0 + 0x1F8) & 2) ? *(s32 *)(D_09A4F0D0 + 0x1FC) : 0) != 0) {
+            ((D_09A4F0D0->unk0[42].unk0 & 2) ? D_09A4F0D0->unk0[42].unk4 : 0) != 0) {
             func_088CDDAC(arg0);
             (*(u8 *)(arg1 + 1))++;
         }
@@ -436,7 +437,7 @@ s32 func_088CD3FC(char *arg0, char *arg1) {
     }
     if (D_089CC438->unk480 == 0 && *(u8 *)(arg0 + 0x9A) != 0 && *(u8 *)(arg0 + 0x9B) != 0 &&
         D_089CC434->vfunc_38() == 0 &&
-        (u16) ((*(u16 *)(D_09A4F0D0 + 0x1F8) & 3) ? *(u16 *)(D_09A4F0D0 + 0x1FA) : 0xFFFF) == 0xFFFF) {
+        (u16) ((D_09A4F0D0->unk0[42].unk0 & 3) ? D_09A4F0D0->unk0[42].unk2 : 0xFFFF) == 0xFFFF) {
         p = *(char **)(D_09A4F06C + 0x20);
         k = p != 0 ? *(u8 *)(p + 4) : 0;
         if (k == 0x3B) {

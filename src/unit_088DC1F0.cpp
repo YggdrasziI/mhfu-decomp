@@ -18,6 +18,7 @@
  *
  * Optimized for speed, as its neighbour unit_088DC40C (not checked apart).
  */
+#include "unk_files.h"
 #include "unk_player.h"
 #pragma optimize_for_size off
 #pragma opt_propagation off
@@ -26,12 +27,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
-
-struct Entry {
-    u16 flags;
-    s32 value;
-    s32 unk8;
-};
 
 struct Heap {
     char pad0[0x80000];
@@ -46,7 +41,7 @@ struct Model;
 
 extern "C" {
 
-extern Entry *D_09A4F0D0;
+extern Unk09A4F0D0 *D_09A4F0D0;
 extern Heap *D_08A62C5C;
 
 extern s32 func_08859B44(void *, s32, s32);
@@ -62,9 +57,9 @@ extern void sceKernelDcacheWritebackInvalidateAll(void);
 extern s32 sceDmacMemcpy(s32, s32, s32);
 extern s32 func_088DC40C(Model *, Node *, s32, float, float, float);
 
-static inline s32 entry_value(Entry *tbl, s32 i) {
-    if (tbl[i].flags & 2) {
-        return tbl[i].value;
+static inline s32 entry_value(Unk09A4F0D0 *tbl, s32 i) {
+    if (tbl->unk0[i].unk0 & 2) {
+        return tbl->unk0[i].unk4;
     }
     return 0;
 }

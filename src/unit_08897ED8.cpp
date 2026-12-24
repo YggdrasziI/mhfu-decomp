@@ -4,6 +4,7 @@
  *
  * C++: the code only matches when compiled as C++.
  */
+#include "unk_files.h"
 #include "unk_text.h"
 #include "unk_sound.h"
 #include "unk_net.h"
@@ -50,7 +51,7 @@ extern int func_088607A8(s32, s16);
 extern int func_088664A8(s32, s16);
 extern int func_08880498(Unk08A62D8C *, s16);
 extern int func_08898540(s32, s16);
-extern int func_088DD7E8(s32, s16);
+extern int func_088DD7E8(Unk09A4F0D0 *, s16);
 extern int func_0890BE54(s32, char *, s32, s32);
 extern void func_0890BFA4(char *);
 
@@ -79,7 +80,7 @@ Unk08A631A0 *func_08897ED8(Unk08A631A0 *arg0, s16 arg1) {
         if ((temp_v0 != 0) && (temp_v0 != 0)) {
             D_09A44C60 = 0;
         }
-        func_088DD7E8((int) &arg0->unkF7A33C, -1);
+        func_088DD7E8((Unk09A4F0D0 *)(&arg0->unkF7A33C), -1);
         temp_v0_2 = (int) &arg0->unkF7A29C;
         if ((temp_v0_2 != 0) && (temp_v0_2 != 0)) {
             D_09A4F06C = 0;

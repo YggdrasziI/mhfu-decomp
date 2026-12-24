@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A6D7E0_lobby_task.
  * Owns 0x09B033E0-0x09B0341C (.data): four pointers to member, 16 bytes apart.
  */
+#include "unk_files.h"
 #include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_sound.h"
@@ -57,7 +58,7 @@ extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A62D90 *D_08A62D90;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern char *D_09A4F0D0;
+extern Unk09A4F0D0 *D_09A4F0D0;
 extern char *D_09CFB798;
 extern char *D_09CFB898;
 extern char *D_09CFBBF0;
@@ -98,8 +99,8 @@ extern void func_09ADBB50_lobby_task(char *, u16);
 #define MAP_ID(g) (*(u16 *)((g) + 0x6AF0E))
 #define SET_NEXT(p, f) { PMF pm = &C::f; if (pm) { *(PMF *)((p) + 0x2C) = pm; } }
 
-static inline char *slot1(char *t) {
-    return (*(u16 *)(t + 0xC) & 2) ? *(char **)(t + 0x10) : 0;
+static inline char *slot1(Unk09A4F0D0 *t) {
+    return (t->unk0[1].unk0 & 2) ? (char *)t->unk0[1].unk4 : 0;
 }
 
 static inline s32 flag_2(char *g) {
