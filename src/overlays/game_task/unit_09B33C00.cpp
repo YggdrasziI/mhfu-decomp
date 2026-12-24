@@ -45,13 +45,13 @@ struct Obj {
 };
 
 extern "C" {
-void func_09AD8778_game_task(Obj *o, s32 a);
+void func_09AD8778_game_task(Obj *o, u8 a);
 void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
-s32 func_09ACF618_game_task(Obj *o, s32 step, s32 max, s32 period);
+s32 func_09ACF618_game_task(Obj *o, s32 step, s32 max, s16 period);
 void func_09AD4E58_game_task(Obj *o);
 u8 func_09B31CC8_game_task(Obj *o);
 u8 func_09B31D00_game_task(Obj *o);
-void func_09B327F0_game_task(Obj *o, s32 a);
+void func_09B327F0_game_task(Obj *o, u8 a);
 
 void func_09B33C00_game_task(Obj *obj) {
     func_09AD8778_game_task(obj, 2);

@@ -16,7 +16,7 @@ extern void func_08890DE8(char *, s8, u8);
 extern void func_088912F8(char *, s16, s16, s8, u16 *);
 
 /* Draws a text on two lines of 15 characters, each with its shadow. */
-void func_09A89388_lobby_task(char *self, s16 x, s16 y, u16 *str) {
+void func_09A89388_lobby_task(char *self, u16 x, u16 y, u16 *str) {
     u16 line[128];
     s32 row;
     s32 end = 0;

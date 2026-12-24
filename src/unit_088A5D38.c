@@ -23,7 +23,7 @@ extern char D_089B2718[];
 extern char D_089B2748[];
 extern int printf(char *, ...);
 extern s32 func_088A4654(s32, s32, s32);
-extern int sceKernelCpuResumeIntr(s32);
+extern void sceKernelCpuResumeIntr(s32);
 extern s32 sceKernelCpuSuspendIntr(void);
 extern int sceKernelPollSema(s32, s32);
 extern int sceKernelSignalSema(s32, s32);

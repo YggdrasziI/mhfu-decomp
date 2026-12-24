@@ -130,7 +130,7 @@ static inline void vec_normalize(Vec *dst, Vec *src) {
     }
 }
 
-s32 func_09C35D88_game_sub(Capsule *c, Vec *pt, Vec *out, f32 *outd, f32 r) {
+u8 func_09C35D88_game_sub(Capsule *c, Vec *pt, Vec *out, f32 *outd, f32 r) {
     Vec axis;
     Vec d;
     Vec n;

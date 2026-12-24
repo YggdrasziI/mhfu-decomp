@@ -8,7 +8,7 @@ typedef unsigned char u8;
 
 extern s32 D_09A0B564;
 extern s32 D_09A0B568;
-extern int sceKernelCpuResumeIntr(s32);
+extern void sceKernelCpuResumeIntr(s32);
 extern s32 sceKernelCpuSuspendIntr(void);
 extern s32 func_088A0820(s32, s32);
 

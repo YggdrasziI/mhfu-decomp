@@ -15,7 +15,7 @@ typedef float f32;
 
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09D1C880_em40(UnkObj_A *, s32);
-extern void func_09D1CDD8_em40(UnkObj_A *, s32);
+extern void func_09D1CDD8_em40(UnkObj_A *, u8);
 
 void func_09D206A8_em40(UnkObj_A *o) {
     char *p = o->unk790;

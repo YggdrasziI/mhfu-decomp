@@ -13,9 +13,9 @@ extern char *D_089CBBEC;
 extern char *D_08A62D8C;
 extern char *D_09B22D70_lobby_task;
 extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, u8);
-extern void func_09AE6F28_lobby_task(char *, u16, s32);
+extern void func_09AE6F28_lobby_task(char *, u16, u8);
 extern void func_09AE71D8_lobby_task(char *, u8);
-extern void func_09AE74B0_lobby_task(char *, u8);
+extern s32 func_09AE74B0_lobby_task(char *, u8);
 
 u16 func_09AEC4B0_lobby_task(char *self, u16 keys, u8 idx) {
     if (*(u8 *)(self + 0x5F) != 0) {

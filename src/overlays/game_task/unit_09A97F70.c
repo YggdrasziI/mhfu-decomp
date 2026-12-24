@@ -41,7 +41,7 @@ extern void func_0886171C(char *, s32, char *, s32);
 extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);
 
-void func_09A97F70_game_task(char *a0, Mtx *m, u8 mode, s32 id) {
+void func_09A97F70_game_task(char *a0, Mtx *m, u8 mode, s16 id) {
     s16 idx;
     u8 c0;
     Rec *r;

@@ -29,7 +29,7 @@ extern s32 sceMpegAvcDecodeStop(char *, s32, s32 *, s32 *);
 extern s32 sceMpegGetAtracAu(char *, s32, char *, s32);
 extern s32 sceMpegAtracDecode(char *, char *, s32, s32);
 extern int sceDisplaySetFrameBuf(s32, s32, s32, s32);
-extern void func_08897AE0(s32, s32, s32, s32);
+extern s32 func_08897AE0(s32, s32, s32, s32);
 
 #define EVF(s) (*(s32 *)((s) + 0x830))
 #define NOT_MATCH 0x800201AF

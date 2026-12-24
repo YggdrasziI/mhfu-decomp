@@ -17,7 +17,7 @@ typedef struct {
 extern Rect D_08939244;
 extern Rect D_0893925C;
 
-extern void func_0882B94C(char *, u16, u16, u8, u8, u8, s32, s32);
+extern void func_0882B94C(char *, u16, u16, u8, u8, u8, u8, s32);
 extern void func_0882C11C(char *, u16, u16, s32, s32, u8, u8, u8, u8, s32);
 
 void func_088423E0(char *p, u16 x, u16 y, u16 w, u8 r, u8 g, u8 b, u8 a) {

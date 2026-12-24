@@ -25,7 +25,7 @@ extern f32 D_09BC83C0[][4];
 
 extern char *func_088DCEBC(s32, s32);
 extern s32 func_09ADA6B0(UnkObj_A *self, char *e);
-extern void func_09AB9FC8(UnkObj_A *self, u8 id, Vec *out, s32 flag);
+extern s32 func_09AB9FC8(UnkObj_A *self, u8 id, Vec *out, s32 flag);
 extern u16 func_09AC8AF0(UnkObj_A *self, Vec *a, Vec *b);
 extern s32 func_09ACCFA0(UnkObj_A *self, s32 i);
 extern s32 *func_09AD2B18(UnkObj_A *self, s32 k, u8 i);

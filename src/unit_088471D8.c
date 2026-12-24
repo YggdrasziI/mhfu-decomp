@@ -27,8 +27,8 @@ extern char D_0893AA5C[];
 extern u8 D_0899D19E[];
 extern s32 D_089CC438;
 
-extern s32 func_0882A9DC(char *, u16, u16, s32);
-extern s32 func_0882AF70(char *, u16, u16, u16, u16, s32);
+extern void func_0882A9DC(char *, u16, u16, s32);
+extern void func_0882AF70(char *, u16, u16, u16, u16, s32);
 extern void func_0882BE60(char *, u16, u16, u16, u16, u8, u8, u8, s32);
 extern Slot *func_08856884(s32, s32);
 

@@ -109,16 +109,16 @@ extern void func_088D2674(Obj *, float, s32, s32);
 extern s32 func_088D6A1C(Obj *, s32);
 extern Obj *func_088DCEBC(s32, s32);
 extern char *func_09C343B0_game_sub(char *, u16);
-extern void func_09C59258_game_sub(Vec *, s32, s32);
-extern void func_09C5F6E0_game_sub(Obj *, s32, s32, s32);
+extern void func_09C59258_game_sub(Vec *, u8, s32);
+extern void func_09C5F6E0_game_sub(Obj *, s16, u8, s16);
 extern void func_09C60CA0_game_sub(Obj *, s32, s32, s32, void *, float);
 extern void func_09C6B460_game_sub(Obj *, s32);
 extern void func_09C6EF18_game_sub(Obj *, s32, s32);
 extern void func_09C6F068_game_sub(float, Obj *, s32, s32, s32, s32);
 extern void func_09C6F668_game_sub(Obj *, s32, float);
-extern void func_09C75620_game_sub(Obj *, s32, s32, float);
-extern void func_09C8A668_game_sub(Obj *, s32, s32, float);
-extern void func_09CADE18_game_sub(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
+extern void func_09C75620_game_sub(Obj *, u8, s32, float);
+extern void func_09C8A668_game_sub(Obj *, u8, u8, float);
+extern s32 func_09CADE18_game_sub(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
 extern void func_09CB1C58_game_sub(Obj *, s32, float);
 
 static inline void vec_copy(Vec *dst, Vec *src) {

@@ -27,11 +27,11 @@ extern char D_089B4E58;
 
 extern char *func_08851680(char *, u16);
 extern int sprintf(char *, char *, ...);
-extern void func_088BA5BC(s16, s16, s16, s16);
+extern void func_088BA5BC(s32, s16, s16, s16);
 extern void func_08891474(char *, s32, s16, char *, ...);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_088912BC(char *, s16, s32, char *);
-extern void func_08831F3C(char *, u16, u16, u16, u16, s32, s32, s32);
+extern void func_08831F3C(char *, u16, u16, u16, u16, u8, u8, u8);
 
 void func_088C0940(char *arg0, char *arg1) {
     char text[0x100];

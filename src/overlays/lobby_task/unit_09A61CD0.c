@@ -49,7 +49,7 @@ extern char *func_09A7B790_lobby_task(s32, u16);
 extern void func_08896D24(char *, Box *, char *, s32, s32, s32, s32);
 extern u8 func_09A5FB78_lobby_task(char *, Ent *);
 extern u8 func_0884FB38(char *, s32);
-extern int func_088915B0(char *, s32, s16, s8, char *, ...);
+extern void func_088915B0(char *, s32, s16, s8, char *, ...);
 
 void func_09A61CD0_lobby_task(char *arg0) {
     Box box;

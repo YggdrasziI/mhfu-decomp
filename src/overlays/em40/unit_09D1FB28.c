@@ -42,12 +42,12 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
 }
 
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09AD9B50(UnkObj_A *, u16, s32);
+extern u8 func_09AD9B50(UnkObj_A *, u16, s32);
 extern void func_09ACF980(UnkObj_A *, char *, f32, f32);
 extern void func_09AC8CF8(UnkObj_A *, char *);
 extern void func_09D1C880_em40(UnkObj_A *, s32);
 extern void func_08865E40(UnkObj_A *);
-extern void func_09D1CDD8_em40(UnkObj_A *, s32);
+extern void func_09D1CDD8_em40(UnkObj_A *, u8);
 
 static inline f32 dist_xz(Vec *a, Vec *b) {
     Vec ta;

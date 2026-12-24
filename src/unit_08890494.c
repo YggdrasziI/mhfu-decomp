@@ -12,7 +12,7 @@ extern Unk089CC438 *D_089CC438;
 extern s32 sceKernelSuspendDispatchThread(void);
 extern s32 sceKernelResumeDispatchThread(s32);
 extern s32 sceKernelCpuSuspendIntr(void);
-extern int sceKernelCpuResumeIntr(s32);
+extern void sceKernelCpuResumeIntr(s32);
 extern int sceKernelChangeThreadPriority(s32, s32);
 extern int sceKernelSleepThread(void);
 extern int sceKernelWakeupThread(s32);

@@ -24,8 +24,8 @@ extern s32 D_089CC438;
 extern char *D_08A631A8;
 
 extern int sprintf(char *, char *, ...);
-extern s32 func_0882A9DC(s32, s32, s32, s32);
-extern void func_0882BE60(char *, u16, s32, s32, s32, s32, s32, s32, s32);
+extern void func_0882A9DC(s32, s32, s32, s32);
+extern void func_0882BE60(char *, u16, u16, u16, u16, s32, s32, s32, s32);
 extern Slot *func_08856884(s32, s32);
 extern void func_0889198C(char *, s32, s32, s32, s32, char *, s32, s32);
 

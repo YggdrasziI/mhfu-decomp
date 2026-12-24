@@ -11,7 +11,7 @@ extern s32 D_09A44C5C;
 extern u8 *D_089B1630[];
 extern u16 *D_089B1408[];
 
-void func_09A63188(s32, u16);
+s32 func_09A63188(s32, u16);
 
 void func_08896CA0(s32 arg0, u8 arg1, u8 arg2, u8 arg3) {
     u8 *q;

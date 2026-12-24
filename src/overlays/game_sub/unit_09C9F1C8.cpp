@@ -117,7 +117,7 @@ extern void func_08865F24(Owner *, Vec *, s16);
 extern s32 func_08866284(Owner *);
 extern void func_08852200(s32 arg0, f32 x, char *k, Vec *out);
 extern void func_088522CC(s32 arg0, char *p, s32 t, u32 *out);
-extern void func_09ACB3E0(Owner *, s32, s8, s32, s32, Vec *, s32);
+extern void func_09ACB3E0(Owner *, s32, s32, s32, s32, Vec *, s32);
 extern s32 func_09CA6828_game_sub(Obj *);
 extern void func_09CA4EC0_game_sub(Obj *, Ent *, Ent *, Mtx *, char *, s32);
 extern void func_09CA52B8_game_sub(Obj *, Ent *);

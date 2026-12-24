@@ -35,7 +35,7 @@ extern void func_088A10E8(Msg *);
 extern void func_088A10F0(Msg *);
 extern void func_088A10F8(Msg *);
 extern void func_088A11F0(Msg *);
-extern int sceKernelCpuResumeIntr(s32);
+extern void sceKernelCpuResumeIntr(s32);
 extern s32 sceKernelCpuSuspendIntr(void);
 
 s32 func_0889F9C4(void) {

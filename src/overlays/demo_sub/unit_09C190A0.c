@@ -9,7 +9,7 @@ typedef int s32;
 typedef short s16;
 
 extern s32 D_09C1B720_demo_sub;
-extern int func_0890BFA4(char *);
+extern void func_0890BFA4(char *);
 
 char *func_09C190A0_demo_sub(char *arg0, s16 arg1) {
     if (arg0 != 0) {

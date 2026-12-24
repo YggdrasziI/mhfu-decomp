@@ -7,6 +7,6 @@
 typedef int s32;
 typedef unsigned char u8;
 
-s32 func_09B31FB0_game_task(char *self) {
+u8 func_09B31FB0_game_task(char *self) {
     return *(u8 *)(self + 0x613) != 0;
 }

@@ -8,8 +8,8 @@
 #include "unk_msg.h"
 
 extern s32 func_088A6E44(R *, s32);
-extern void func_088A6780(R *);
-extern void func_088A678C(R *);
+extern s32 func_088A6780(R *);
+extern s32 func_088A678C(R *);
 
 void func_088A6798(void) {
     R r;

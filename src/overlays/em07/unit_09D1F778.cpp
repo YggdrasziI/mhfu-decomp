@@ -11,7 +11,7 @@ struct Vec {
 } __attribute__((aligned(16)));
 
 extern "C" void func_09AC5228(char *, s32, s32, s32);
-extern "C" s32 func_09AD9A10(char *p, s32 arg1, u8 flags);
+extern "C" u8 func_09AD9A10(char *p, s32 arg1, u8 flags);
 extern "C" void func_09ACD460(char *arg0, void *arg1);
 extern "C" void func_09AC8CF8(char *, s32 *);
 extern "C" void func_09D1EC00_em07(char *);

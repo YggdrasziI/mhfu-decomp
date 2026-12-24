@@ -100,7 +100,7 @@ extern s32 func_088ADDF4(char *);
 extern void func_088ADE7C(char *);
 extern s32 func_088ADEAC(char *);
 extern void func_088EFFD8(char *);
-extern void func_09A6B790_arcade_task(C *, u8);
+extern void func_09A6B790_arcade_task(C *, s32);
 extern void func_09A6CA08_arcade_task(C *);
 extern void func_09A6CA70_arcade_task(C *, char *);
 extern void func_09A6CC38_arcade_task(C *);

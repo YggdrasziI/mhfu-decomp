@@ -28,7 +28,7 @@ static inline s32 usable(u8 *rec, u8 mask) {
     return (rec[4] & mask) != 0;
 }
 
-s32 func_09AEC400_lobby_task(char *self, u16 *cur, u16 idx) {
+u8 func_09AEC400_lobby_task(char *self, u16 *cur, u16 idx) {
     Stock *st = (Stock *)(D_089CC438 + 0x4A0);
     Item *it = &st->box[idx];
     s32 mask;

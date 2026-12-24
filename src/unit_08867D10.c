@@ -12,12 +12,12 @@ extern char *func_088B89B0(char *, s32);
 extern s32 func_088627AC(char *);
 extern s32 func_08859B44(void *, s32, s32);
 extern s32 func_08862710(char *);
-extern void func_088623DC(char *, s32, char *, s32);
+extern s32 func_088623DC(char *, s32, char *, s32);
 extern void func_088642FC(char *);
 extern void func_0886789C(char *, char *, s32, float, float, float);
 extern void func_088640F8(char *, char *, float, float, float);
 extern void func_088641C0(char *);
-extern void func_08862518(char *, s32, char *, s32);
+extern s32 func_08862518(char *, s32, char *, s32);
 
 void func_08867D10(char *a0, char *a1)
 {

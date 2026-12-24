@@ -162,7 +162,7 @@ extern void func_09A85718_game_task(Obj *);
 extern s32 func_09C3E598(char *, Obj *, V4 *, u8 *, f32 *, u8 *, s32 *);
 extern s32 func_08864408(u8 *, s32, f32);
 extern void func_09C60CA0(Obj *, s32, s32, s32, s32, f32);
-extern void func_09A77750_game_task(Obj *, s32);
+extern void func_09A77750_game_task(Obj *, u8);
 }
 
 static inline void mtx_identity(Mtx *dst) {

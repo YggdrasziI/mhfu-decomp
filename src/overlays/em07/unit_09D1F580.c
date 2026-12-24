@@ -9,7 +9,7 @@ typedef unsigned int u32;
 typedef int s32;
 
 extern void func_09AC5228(UnkObj_A *p, s32 a1, s32 a2, s32 a3);
-extern s32 func_09AD9A10(UnkObj_A *p, s32 arg1, u8 flags);
+extern u8 func_09AD9A10(UnkObj_A *p, s32 arg1, u8 flags);
 extern void func_09D1EC00_em07(UnkObj_A *p);
 
 void func_09D1F580_em07(UnkObj_A *p) {

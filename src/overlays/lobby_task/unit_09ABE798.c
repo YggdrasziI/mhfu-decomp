@@ -9,7 +9,7 @@ extern s32 D_09CFB898;
 extern s32 D_09CFBBC8;
 extern s32 func_09C1B600(s32);
 extern s32 func_09C1C108(s32);
-extern s32 func_09C275C8(s32);
+extern u8 func_09C275C8(s32);
 
 s32 func_09ABE798_lobby_task(char *o, s32 id) {
     if ((u8)func_09C275C8(D_09CFBBC8) > 1 && *(u8 *)(o + 0x1E8) == 3 && (*(u8 *)(o + 0x485) & 2)) {

@@ -106,7 +106,7 @@ extern char *func_088DCEBC(s32, s32);
 extern void func_0889A008(char *);
 extern void func_0889A024(char *);
 extern void func_09C2B278(char *);
-extern void func_09C2B730(char *, s32, char *, s32);
+extern void func_09C2B730(char *, u8, char *, u8);
 extern void func_09C2B998(char *);
 extern void func_09C2B9A0(char *, u8);
 extern void func_09C2B9A8(char *, u8);

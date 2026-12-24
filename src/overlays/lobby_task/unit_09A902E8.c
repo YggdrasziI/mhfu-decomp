@@ -52,7 +52,7 @@ extern char *D_08A631A8;
 extern char *D_09B22D70_lobby_task;
 
 extern u32 func_0882E7B4(char *);
-extern void func_0882BE60(char *, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void func_0882BE60(char *, u16, u16, u16, u16, s32, s32, s32, s32);
 extern void func_0882B94C(char *, u16, u16, u8, u8, u8, u8, s32);
 extern int sprintf(char *, char *, ...);
 extern void func_08890DE8(char *, s8, u8);

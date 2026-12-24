@@ -11,7 +11,7 @@ typedef unsigned int u32;
 
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09D1E7B8_em17(UnkObj_A *);
-extern s32 func_09ACB798(UnkObj_A *, s32, s32, s32, u8);
+extern s32 func_09ACB798(UnkObj_A *, s32, s32, s32, s32);
 
 void func_09D1F570_em17(UnkObj_A *p) {
     u8 s = p->unk1D5;

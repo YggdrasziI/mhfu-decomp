@@ -27,7 +27,7 @@ typedef struct {
     u16 idx[6];
 } Block;
 
-extern u8 func_08850C34(char *, s32, s32, s32);
+extern u8 func_08850C34(char *, u16, u8, u8);
 extern void func_08850D04(char *);
 extern void memset(void *, s32, s32);
 

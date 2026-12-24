@@ -32,7 +32,7 @@ extern char D_09C12430_game_task[];
 
 extern char *func_088DCEBC(s32, u8);
 extern s32 func_0884FA5C(char *, s32);
-extern void func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern char *func_09A63198_game_task(s32, u16);
 extern int strcpy(char *, char *);
 extern char *strchr(char *, s32);

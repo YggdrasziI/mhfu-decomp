@@ -45,7 +45,7 @@ extern void func_088D5C74(char *, s32, s32, s32);
 extern void func_09A6F4C0_game_task(char *obj, s32 arg1, s16 a, s16 b);
 extern u8 func_0884FA5C(char *, s32);
 extern void func_09AA9128_game_task(char *);
-extern void func_09AAA058_game_task(char *, s32);
+extern void func_09AAA058_game_task(char *, u16);
 
 void func_09AA3B70_game_task(char *p, s32 arg1) {
     switch (*(u8 *)(p + 0x1D5)) {

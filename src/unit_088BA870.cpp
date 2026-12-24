@@ -31,7 +31,7 @@ extern s32 D_08A62D8C;
 
 extern int memset(void *, s32, s32);
 extern int memcpy(void *, void *, unsigned int);
-extern void func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern char *func_08851680(char *, u16);
 extern void func_088BFEF8(char *, char *);
 extern void func_088C1430(char *);
@@ -46,14 +46,14 @@ extern void func_088BFE54(char *, s32);
 extern void func_088C0940(char *, char *);
 extern void func_088C0594(char *, char *);
 extern s32 func_0884FB38(char *, s32);
-extern s32 func_0884FC0C(char *, s32);
+extern void func_0884FC0C(char *, s32);
 extern void func_0884FAC4(char *, s32);
 extern void func_088C3054(char *);
 extern void func_08882B58(s32, s32, s32);
 extern s32 func_08882C90(s32, s32);
 extern s32 func_088855C4(s32, s32, s32, s32);
 extern void func_08885494(s32, s32, s32, s32, s32);
-extern int func_08882C24(s32, s32, s32, s32);
+extern void func_08882C24(s32, s32, s32, s32);
 extern void func_0884D790(char *, s16, s32);
 
 static inline s32 read_choice(char *p) {

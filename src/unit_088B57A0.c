@@ -32,7 +32,7 @@ extern s32 D_09A2886C;
 extern void memcpy(void *, void *, s32);
 extern void memset(void *, s32, s32);
 extern void func_088AEF64(Addr8 *);
-extern s32 func_088AEFE4(s32);
+extern s32 func_088AEFE4(s8);
 extern s32 func_088AFE78(void);
 extern char *func_088AFE84(void);
 extern void func_088AFE90(s32, s32);
@@ -46,7 +46,7 @@ extern char *func_088B0370(char *, char *);
 extern char *func_088B03BC(u8 *, char *);
 extern void func_088B6B14(s32);
 extern s32 func_088B7A10(Addr8 *);
-extern void func_088B7D78(s32, Addr8 *, Id *);
+extern void func_088B7D78(u16, Addr8 *, Id *);
 
 void func_088B5AC8(Id *arg0, Addr8 *arg1, u16 arg2);
 

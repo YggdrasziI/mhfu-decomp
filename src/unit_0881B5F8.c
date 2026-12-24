@@ -20,7 +20,7 @@ extern char D_08938478;
 
 extern char *func_0885151C(char *, u16);
 extern void func_08890DE8(char *, s8, u8);
-extern int func_088915B0(char *, s16, s16, s8, char *, ...);
+extern void func_088915B0(char *, s16, s16, s8, char *, ...);
 extern s32 func_08827BF4(char *, u8 *, u8);
 extern void func_0882C7B4(char *, u16, u16, s16, s16, u8, u8, u8, u8, s32, s32);
 

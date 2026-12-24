@@ -29,7 +29,7 @@ extern char *func_08859B44(void *, s32, s32);
 extern void memset(void *, s32, s32);
 extern char *func_09B67158_game_task(s32, char *);
 extern char *func_09B6D1B0_game_task(char *);
-extern void func_09B6D278_game_task(char *, char *, s32, s16, s32, float);
+extern void func_09B6D278_game_task(char *, char *, s32, s16, u8, float);
 
 static inline char *make(char *mem) {
     char *p;

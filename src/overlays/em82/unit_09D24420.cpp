@@ -52,7 +52,7 @@ s32 func_08864348(f32, char *, s32);
 s32 func_08864408(f32, char *, s32);
 void func_09ACB610(Obj *o, s32 a1, s32 a2, s32 a3);
 void func_09AC8DE0(Obj *o, char *a1);
-void func_09AD9B50(Obj *o, u16 a1, s32 a2);
+u8 func_09AD9B50(Obj *o, u16 a1, s32 a2);
 void func_09D1D140_em82(Obj *o);
 }
 

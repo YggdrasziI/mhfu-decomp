@@ -13,7 +13,7 @@ typedef float f32;
 extern s32 func_08865BAC(void *);
 extern char *func_09C85C68_game_sub(s32);
 
-void func_09C85A58_game_sub(char *arg0, s16 arg1, s32 arg2, s8 arg3, f32 arg4) {
+void func_09C85A58_game_sub(char *arg0, s16 arg1, s32 arg2, u8 arg3, f32 arg4) {
     char *p;
 
     if (arg0 == 0) {

@@ -36,7 +36,7 @@ extern int strcpy(char *, char *);
 extern void func_08892148(char *, s16, s16, s32, char *, ...);
 extern void func_08821924(char *, s32);
 
-void func_0882232C(char *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4, u16 y) {
+void func_0882232C(char *arg0, u8 *arg1, s32 arg2, s32 arg3, u16 arg4, u16 y) {
     char text[8];
     char name[8];
     s32 n;

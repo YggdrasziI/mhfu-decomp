@@ -20,7 +20,7 @@ typedef struct {
 
 extern char *D_089CBBE4;
 
-extern void func_08897BD8(Vec *arg0, Vec *arg1, Vec *arg2);
+extern s32 func_08897BD8(Vec *arg0, Vec *arg1, Vec *arg2);
 
 static inline void clear(char *q, u32 n) {
     if (q != 0) {

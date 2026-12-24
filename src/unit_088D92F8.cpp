@@ -29,7 +29,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C54;
 
-extern s32 func_0885D300(char *, char *, s32, s32);
+extern s16 func_0885D300(char *, char *, u8, u8);
 extern s32 func_088568AC(char *, s32);
 extern s32 func_08856E34(char *);
 extern s32 func_088D6A1C(char *, u8);
@@ -39,7 +39,7 @@ void func_088D9880(char *arg0);
 extern void func_088D9EB8(char *, s32, float);
 extern void func_088D9F3C(char *);
 extern void func_088DA008(char *);
-extern s32 func_088DA150(char *, s32);
+extern s32 func_088DA150(char *, s16);
 
 extern s16 D_089B64F0[];
 

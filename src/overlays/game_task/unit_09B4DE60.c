@@ -12,7 +12,7 @@ typedef struct Sub {
     s16 h38; /* 0x38 */
 } Sub;
 
-extern void func_09ACB940_game_task(char *, s32, s32, s32);
+extern s32 func_09ACB940_game_task(char *, s32, s32, s32);
 
 void func_09B4DE60_game_task(char *p) {
     Sub *s = (Sub *)(p + 0x790);

@@ -78,7 +78,7 @@ struct Obj {
 extern "C" {
 
 void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
-void func_09AD9B50(Obj *o, u16 a1, s32 a2);
+u8 func_09AD9B50(Obj *o, u16 a1, s32 a2);
 void func_09AC8CF8(Obj *o, s32 *q);
 
 static inline void vec_copy(Vec *src, Vec *dst) {

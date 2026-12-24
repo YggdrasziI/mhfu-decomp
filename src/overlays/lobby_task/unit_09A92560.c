@@ -89,7 +89,7 @@ extern u8 func_09A91E08_lobby_task(Menu *, u16);
 extern char *func_08851528(char *, u16);
 extern void func_0882FC50(char *, char *, char *, s32);
 extern void func_08892148(char *, s16, s16, s8, char *, ...);
-extern int func_088915B0(char *, s16, s16, s32, char *, ...);
+extern void func_088915B0(char *, s16, s16, s32, char *, ...);
 
 void func_09A92560_lobby_task(Menu *o) {
     Block *b = (Block *)(D_089CC438 + 0x6A238);

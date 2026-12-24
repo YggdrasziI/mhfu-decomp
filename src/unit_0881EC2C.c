@@ -6,10 +6,10 @@
 typedef int s32;
 typedef unsigned char u8;
 
-extern void func_0881C2E4(char *, u8 *, s32, u8);
+extern s32 func_0881C2E4(char *, u8 *, s32, u8);
 extern char *func_0881ED64(char *, char *, u8, s32);
 extern u8 func_088303E8(char *, char *, s32, char *);
-extern void func_0881C45C(char *, u8 *, s32, u8);
+extern s32 func_0881C45C(char *, u8 *, s32, u8);
 
 s32 func_0881EC2C(char *arg0, s32 arg1)
 {

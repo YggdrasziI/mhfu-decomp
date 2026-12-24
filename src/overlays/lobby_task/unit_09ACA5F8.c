@@ -80,7 +80,7 @@ extern s32 func_0884FB38(char *, s32);
 extern u16 func_088900C4(char *, s32);
 extern Npc *func_09ADC438_lobby_task(char *, u8);
 extern void func_09ABD108_lobby_task(Npc *, s32, s32, s32, s32);
-extern void func_09ABD3B8_lobby_task(Npc *, s32, s32);
+extern void func_09ABD3B8_lobby_task(Npc *, s32, u16);
 
 static inline void vec_normalize(Vec *v) {
     asm {

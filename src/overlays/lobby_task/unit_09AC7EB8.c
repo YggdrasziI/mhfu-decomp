@@ -55,7 +55,7 @@ extern s32 func_0884FB38(char *, s32);
 extern void func_08865A64(Actor *, s32);
 extern void func_08865A9C(Actor *, s32);
 extern void func_09ABD108_lobby_task(Actor *, s32, s32, s32, s32);
-extern void func_09ABD3B8_lobby_task(Actor *, s32, s32);
+extern void func_09ABD3B8_lobby_task(Actor *, s32, u16);
 
 void func_09AC7EB8_lobby_task(Actor *self, s8 kind) {
     s32 *t = (s32 *)D_09B22D70_lobby_task;

@@ -73,7 +73,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 extern "C" {
 void func_09AC5228(Obj *, s32, s32, s32);
 void func_09AD10A0(Obj *, char *);
-void func_09AD9B50(Obj *, u16, s32);
+u8 func_09AD9B50(Obj *, u16, s32);
 void func_09D1EC28_em15(Obj *);
 
 void func_09D231B8_em15(Obj *o) {

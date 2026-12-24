@@ -7,7 +7,7 @@ typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, s32);
+extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, u16);
 
 void func_09ABF7E8_lobby_task(UnkObj_A *o) {
     switch (o->unk1D5) {

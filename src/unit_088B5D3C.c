@@ -72,7 +72,7 @@ extern void func_088AEF64(Addr8 *);
 extern char *func_088AFE84(void);
 extern char *func_088B0318(RecC8 *, char *);
 extern char *func_088B0324(B12 *, char *);
-extern void func_088B0370(BA0 *, char *);
+extern s32 func_088B0370(BA0 *, char *);
 extern s32 func_088B04EC(RecC8 *);
 extern s32 func_088B0514(void *, void *);
 extern void func_088B6B14(s32);

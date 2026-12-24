@@ -10,8 +10,8 @@ typedef short s16;
 typedef int s32;
 
 extern Unk089CC438 *D_089CC438;
-extern int func_0885A934(char *, u8, s16, s16, u8);
-extern int func_0885A95C(char *, s32, u8, s32);
+extern void func_0885A934(char *, u8, s16, s16, u8);
+extern void func_0885A95C(char *, s32, u8, s32);
 
 void func_08823B58(char *arg0) {
     s32 i;

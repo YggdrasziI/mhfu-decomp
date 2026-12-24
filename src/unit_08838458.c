@@ -33,7 +33,7 @@ extern char *func_09A7B790(s32, u16);
 extern s32 func_08890E48(char *, char *);
 extern void func_08891474(char *, s16, s16, char *, ...);
 
-void func_08838458(char *arg0, u16 kind, u16 id, s32 x, s32 y) {
+void func_08838458(char *arg0, u16 kind, u16 id, s32 x, u16 y) {
     Key key;
     s32 lang = *(s32 *)(D_08A631A0 + 0xF7A574);
     u8 flags;

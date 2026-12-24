@@ -6,7 +6,7 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern s32 func_09AD9A10(UnkObj_A *p, s32 arg1, u8 flags);
+extern u8 func_09AD9A10(UnkObj_A *p, s32 arg1, u8 flags);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09D1C5D0_em20(UnkObj_A *);
 

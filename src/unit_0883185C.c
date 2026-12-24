@@ -66,7 +66,7 @@ extern u32 *func_088597FC(s32);
 extern s32 func_08898898(s32, s32);
 extern int func_08859848(s32, s32, s32, s32, s32, Tex *);
 extern s32 func_0885981C(s32, u32);
-extern s32 func_088125A4(s32, u8, Surface *);
+extern u8 func_088125A4(s32, u8, Surface *);
 extern int func_088596C8(s32, u32 *, s32, s32);
 extern void func_0885980C(s32, u32 *);
 

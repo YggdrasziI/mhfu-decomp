@@ -81,10 +81,10 @@ extern char *D_089CC438;
 extern u16 D_089A7EB0[];
 
 extern char *func_0886DD3C(char *, char *);
-extern u8 func_0886D8A8(char *, u8);
+extern u8 func_0886D8A8(char *, s16);
 extern u8 func_0884FC74(char *, u8);
 extern s16 func_09ACBF40(char *);
-extern s32 func_08872CC0(s32, s32, s32);
+extern s32 func_08872CC0(s32, s8, s8);
 extern u8 func_0886AA28(char *, char *);
 extern void func_09AC7668(char *);
 

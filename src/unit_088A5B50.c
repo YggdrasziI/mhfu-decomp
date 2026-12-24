@@ -31,7 +31,7 @@ extern s32 func_088A4AC0(void);
 extern s32 func_088A5AFC(void);
 extern int memcpy(void *, void *, s32);
 extern int memset(void *, s32, s32);
-extern int sceKernelCpuResumeIntr(s32);
+extern void sceKernelCpuResumeIntr(s32);
 extern s32 sceKernelCpuSuspendIntr(void);
 extern int sceKernelSignalSema(s32, s32);
 extern int sceKernelWaitSema(s32, s32, s32);

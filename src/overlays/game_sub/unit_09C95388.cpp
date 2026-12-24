@@ -83,7 +83,7 @@ extern "C" {
 extern char *D_08A631A0;
 extern Rec D_09CD3438_game_sub[];
 extern s32 func_088900C4(char *, s32);
-extern s8 func_09C96F38_game_sub(Obj *);
+extern s32 func_09C96F38_game_sub(Obj *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;

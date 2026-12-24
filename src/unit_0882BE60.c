@@ -72,7 +72,7 @@ static inline s32 push(char *l, Cmd *c, s32 id) {
 }
 
 
-void func_0882BE60(char *arg0, s32 x, s32 y, s32 w, s32 h, s32 r, s32 g, s32 b, s32 idx) {
+void func_0882BE60(char *arg0, u16 x, u16 y, u16 w, u16 h, s32 r, s32 g, s32 b, s32 idx) {
     Cmd c;
     Ent *e;
     u32 col;

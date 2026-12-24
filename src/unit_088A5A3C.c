@@ -14,7 +14,7 @@ extern s32 D_09A0EB70;
 extern s32 D_09A0EB74;
 extern char D_09A0EB80;
 extern int memset(char *, s32, s32);
-extern int sceKernelCpuResumeIntr(s32);
+extern void sceKernelCpuResumeIntr(s32);
 extern s32 sceKernelCpuSuspendIntr(void);
 extern int sceKernelSignalSema(s32, s32);
 extern int sceKernelWaitSema(s32, s32, s32);

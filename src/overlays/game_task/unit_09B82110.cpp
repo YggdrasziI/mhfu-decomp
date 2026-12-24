@@ -90,7 +90,7 @@ extern void func_08859C40(void *, Obj *);
 extern u8 func_088D6A1C(char *, s32);
 extern s32 func_09AD7188_game_task(s32 arg0, Vec *pos, char **out, s16 *node, Vec *hit);
 extern s32 func_09B67BE8_game_task(Obj *);
-extern void func_09C752D0(Vec *, u8, f32);
+extern void func_09C752D0(Vec *, s32, f32);
 
 static inline void vec_rot_y(Vec *v, f32 a) {
     f32 *pa = &a;

@@ -16,14 +16,14 @@ extern s32 func_0886271C(char *);
 extern char *func_08862710(char *);
 extern void sceKernelDcacheWritebackInvalidateAll(void);
 extern s32 sceDmacMemcpy(char *, char *, s32);
-extern void func_088623DC(char *, char *, char *, char *);
+extern s32 func_088623DC(char *, char *, char *, char *);
 extern void func_088642FC(char *);
 extern void func_0886789C(char *, char *, char *, f32, f32, f32);
 extern void func_088640F8(char *, char *, f32, f32, f32);
 extern void func_088641C0(char *);
-extern void func_08862518(char *, char *, char *, s32);
+extern s32 func_08862518(char *, char *, char *, s32);
 
-s32 func_08868234(char *arg0, char *arg1, s32 arg2) {
+s32 func_08868234(char *arg0, char *arg1, u8 arg2) {
     u8 idx = arg2;
     s32 slot = (u8)(idx * 8 + 6);
     char **ent = (char **)(arg0 + 0x80258) + slot;

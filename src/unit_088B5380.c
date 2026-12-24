@@ -57,7 +57,7 @@ extern void func_088AFFD0(s32);
 extern void func_088B0010(s32, u16);
 extern s32 func_088B012C(s32);
 extern void func_088B01BC(s32, RecC8 *);
-extern void func_088B7D78(s32, RecC8 *, Id *);
+extern void func_088B7D78(u16, RecC8 *, Id *);
 
 void func_088B5380(Id *arg0, RecC8 *arg1, u16 arg2) {
     s32 h;

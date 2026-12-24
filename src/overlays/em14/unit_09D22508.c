@@ -17,13 +17,13 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern void func_09AD9B50(UnkObj_A *, u16, s32);
+extern u8 func_09AD9B50(UnkObj_A *, u16, s32);
 extern void func_09ACF980(UnkObj_A *, char *, f32, f32);
 extern void func_09AC8CF8(UnkObj_A *, char *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_08865E40(UnkObj_A *);
 extern void func_09D1F3A0_em14(UnkObj_A *, s32);
-extern void func_09D1FB30_em14(UnkObj_A *, s32);
+extern void func_09D1FB30_em14(UnkObj_A *, u8);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {

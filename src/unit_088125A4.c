@@ -23,7 +23,7 @@ typedef struct {
     f32 f14;
 } Rec;
 
-s32 func_088125A4(Rec *tbl, u8 idx, Rec *out) {
+u8 func_088125A4(Rec *tbl, u8 idx, Rec *out) {
     Rec *e = (Rec *)((char *)(idx * sizeof(Rec)) + (s32)tbl);
 
     if (e->b1 != 0) {

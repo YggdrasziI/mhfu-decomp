@@ -56,7 +56,7 @@ extern void func_09C386A0_game_sub(char *p, Rec **prec);
 extern void func_09C38658_game_sub(char *e, Rec **prec);
 extern s32 func_09C37AC0_game_sub(char *a, char *b, Rec *rec, Hit *hit);
 extern s32 func_09C37950_game_sub(char *pos, Rec *rec, Hit *hit);
-extern s32 func_09C37798_game_sub(char *e, Rec *rec, Hit *hit);
+extern void func_09C37798_game_sub(char *e, Rec *rec, Hit *hit);
 extern void func_09C344D8_game_sub(Vec *src, Capsule *dst);
 extern s32 func_09C36138_game_sub(Capsule *cap, Vec *p, Vec *out, f32 r);
 extern s32 func_09C34618_game_sub(Vec *a, Vec *b, Vec *out, f32 r1, f32 r2);
@@ -67,7 +67,7 @@ extern void func_09C42F00_game_sub(char *a, char *b, char *e, Vec *out);
 extern void func_09C43458_game_sub(char *a, char *b, char *e, Rec *r1, Rec *r2, Vec *out);
 extern void func_09C2C270_game_sub(s32 a0, char *a, char *b, char *e, Vec *out);
 extern s32 func_09B67628(char *a, s32 b);
-extern s32 func_09C45090_game_sub(u8 k);
+extern s32 func_09C45090_game_sub(s32 k);
 
 void func_09C42650_game_sub(char *a, char *b, char *e) {
     Rec *rec1;

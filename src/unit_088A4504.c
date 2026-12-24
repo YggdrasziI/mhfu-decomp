@@ -21,10 +21,10 @@ typedef struct {
     W3 b;
 } Rec;
 
-extern void func_08897738(s32);
-extern void func_088977BC(s32, s32);
-extern void func_088976A4(s32, s32);
-extern void func_08897610(s32, s32);
+extern s32 func_08897738(s32);
+extern s32 func_088977BC(s32, s32);
+extern s32 func_088976A4(s32, s32);
+extern s32 func_08897610(s32, s32);
 
 extern Rec D_09A0E3B0;
 

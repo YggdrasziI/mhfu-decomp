@@ -10,7 +10,7 @@ extern char *D_08A631A8;
 extern char *D_08A62C50;
 extern char D_09B0AED8_lobby_task[];
 
-extern int func_088915B0(char *, s16, s16, s8, char *, ...);
+extern void func_088915B0(char *, s16, s16, s8, char *, ...);
 extern s32 func_0885C498(char *, u16);
 
 void func_09AE49D0_lobby_task(char *o, s16 x, s16 y, s8 color, u16 id, s32 n) {

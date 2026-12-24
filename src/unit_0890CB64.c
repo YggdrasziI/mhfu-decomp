@@ -8,7 +8,7 @@ typedef int s32;
 
 extern char D_089BAEDC;
 extern char D_089BAEEC;
-extern int func_0890BFA4(s32);
+extern void func_0890BFA4(s32);
 
 char **func_0890CB64(char **arg0, s16 arg1) {
     if (arg0 != 0) {

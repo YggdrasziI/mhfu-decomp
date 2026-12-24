@@ -65,7 +65,7 @@ extern void func_0888B6AC(Obj *, Vec *, char *, Vec *);
 extern void func_0888B7FC(Obj *, Cam *, char *);
 extern float func_0888C318(Obj *, char *, s32, float);
 extern float func_0888C344(float, Obj *, char *, s32);
-extern void func_08897BD8(Vec *, Vec *, Vec *);
+extern s32 func_08897BD8(Vec *, Vec *, Vec *);
 extern float func_0888C294(Obj *, float, char *);
 extern void func_0888E350(Obj *, char *);
 extern float func_0888E3DC(Obj *);

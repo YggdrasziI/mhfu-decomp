@@ -42,7 +42,7 @@ extern s32 func_0884FB6C(char *);
 extern char *D_09B22D70_lobby_task;
 extern void func_09A7BA50_lobby_task(char *, s32);
 extern s32 func_09A7BE60_lobby_task(char *, s32, s32);
-extern s32 func_09C1B888(s32);
+extern u8 func_09C1B888(s32);
 
 s32 func_09A699D0_lobby_task(Menu *p) {
     u16 keys = func_0884FB6C(D_089CC438);

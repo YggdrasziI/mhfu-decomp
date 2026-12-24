@@ -41,10 +41,10 @@ typedef struct Buf2 {
 extern u8 func_09C3A360_game_sub(char *, f32 *);
 extern Plane **func_09C3B670_game_sub(char *, f32 *);
 extern f32 func_09C3A220_game_sub(Pt *, Pt *, Pt *);
-extern u8 func_09C39A20_game_sub(f32, Pt *, Pt *, Pt *, f32 *);
+extern s32 func_09C39A20_game_sub(f32, Pt *, Pt *, Pt *, f32 *);
 extern void func_09C3C100_game_sub(Buf *, Plane *);
 extern s32 func_09C3D860_game_sub(char *, Buf2 *);
-extern u8 func_09C3D920_game_sub(char *, Vec *, Plane *, char *, s32 *);
+extern s32 func_09C3D920_game_sub(char *, Vec *, Plane *, char *, s32 *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;

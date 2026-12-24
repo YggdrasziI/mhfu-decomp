@@ -15,12 +15,12 @@ extern char *func_088B89B0(char *, s32);
 extern s32 func_088627AC(char *);
 extern char *func_08859B44(void *, s32, s32);
 extern char *func_08862710(char *);
-extern void func_088623DC(char *, char *, char *, char *);
+extern s32 func_088623DC(char *, char *, char *, char *);
 extern void func_088642FC(char *);
 extern void func_09C33C48_game_sub(char *, char *, char *, f32, f32, f32);
 extern void func_088640F8(char *, char *, f32, f32, f32);
 extern void func_088641C0(char *);
-extern void func_08862518(char *, char *, char *, s32);
+extern s32 func_08862518(char *, char *, char *, s32);
 
 void func_09C34018_game_sub(char *arg0, char *arg1, s32 arg2) {
     char *res;

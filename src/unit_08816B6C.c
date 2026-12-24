@@ -10,7 +10,7 @@ extern s32 D_089CBBEC;
 extern char func_08816B24;
 extern void func_08832838(s32);
 extern int func_0890BE54(s32, char *, s32, s32);
-extern int func_0890BFA4(s32);
+extern void func_0890BFA4(s32);
 
 s32 func_08816B6C(s32 arg0, s16 arg1) {
     if (arg0 != 0) {

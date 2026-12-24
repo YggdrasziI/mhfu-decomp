@@ -64,7 +64,7 @@ static inline void link(char *p) {
     *(s32 *)(g + 0x5034) += 1;
 }
 
-void func_09B90380_game_task(char *p, UnkObj_A *o, s32 arg2, s32 arg3) {
+void func_09B90380_game_task(char *p, UnkObj_A *o, u8 arg2, u8 arg3) {
     Vec v;
     Sub *s;
 

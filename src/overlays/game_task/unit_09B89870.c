@@ -96,7 +96,7 @@ static inline void link_obj(List *l, Obj *o) {
     l->count++;
 }
 
-void func_09B89870_game_task(Obj *o, Vec *pos, s32 kind, s32 id, u16 ang, s32 state) {
+void func_09B89870_game_task(Obj *o, Vec *pos, u8 kind, s32 id, u16 ang, s16 state) {
     o->bC = 0x16;
     o->kind = kind;
     o->b15 = 0;

@@ -14,7 +14,7 @@ typedef int s32;
 typedef struct { u8 pad[0x1B]; u8 f; u8 pad2[0x8]; } Ent;
 typedef struct { u8 pad[0xE28]; Ent ent[20]; s8 n; s8 start; } Obj;
 
-s32 func_08823AE4(Obj *arg0, u8 arg1) {
+u8 func_08823AE4(Obj *arg0, u8 arg1) {
     s32 n;
     s16 i;
 

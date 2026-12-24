@@ -17,10 +17,10 @@ extern char *D_09D19760_game_sub;
 extern char *D_09A4F0D0;
 extern char D_089BDB98[];
 extern char *func_08859B44(void *, s32, s32);
-extern int func_08859C40(void *, char *);
+extern void func_08859C40(void *, char *);
 extern void *memset(void *, int, unsigned int);
 extern char *func_09C56EC8_game_sub(s32, char *);
-extern void func_09C56E00_game_sub(char *);
+extern s32 func_09C56E00_game_sub(char *);
 extern s32 func_088DE060(char *, u8);
 extern void func_09C56EB8_game_sub(char *, char *, char *, char *);
 

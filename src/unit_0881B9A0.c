@@ -41,12 +41,12 @@ extern char *func_0885151C(char *, u16);
 extern void func_08891474(char *, s16, s16, char *, ...);
 extern void func_0882BE60(char *, u16, u16, u16, u16, u8, u8, u8, s32);
 extern s32 func_0883029C(char *, u8 *, s32);
-extern s32 func_0882A9DC(char *, u16, u16, s32);
-extern int func_088915B0(char *, s16, s16, s8, char *, ...);
+extern void func_0882A9DC(char *, u16, u16, s32);
+extern void func_088915B0(char *, s16, s16, s8, char *, ...);
 extern void func_0889183C(char *, s16, s16, s8, char *, ...);
 extern void func_088920A8(char *, s16, s16, char *, ...);
 extern void func_0882D6F0(char *, u16, u16, u16, u16, s32, s32, s32);
-extern void func_0882D8DC(char *, u16, u16, u16, u16, s32, s32, s32, s32);
+extern void func_0882D8DC(char *, u16, u16, u16, u16, u8, u8, u8, u8);
 
 static inline float sin_vfpu(float x) {
     float r;

@@ -33,7 +33,7 @@ typedef struct Browser {
 
 extern Browser *D_09AAD6E0_download_task;
 
-s32 func_09A80F20_download_task(float *x0, float *y0, float *x1, float *y1) {
+s8 func_09A80F20_download_task(float *x0, float *y0, float *x1, float *y1) {
     if (*x0 < 0.0f) {
         *x0 = 0.0f;
     } else if (*x0 > 480.0f) {

@@ -63,7 +63,7 @@ static inline void vec_xform(Mtx *m, Vec *src, Vec *dst) {
     }
 }
 
-void func_09AD4940_game_task(char *self, s32 mask) {
+void func_09AD4940_game_task(char *self, u8 mask) {
     Mtx m;
     Vec out;
     u8 bit;

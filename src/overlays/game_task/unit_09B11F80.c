@@ -10,7 +10,7 @@ typedef short s16;
 typedef unsigned char u8;
 typedef float f32;
 
-extern u8 func_09B11D98_game_task(UnkObj_A *self);
+extern s32 func_09B11D98_game_task(UnkObj_A *self);
 extern u8 func_09B11DA0_game_task(UnkObj_A *self, char *sub);
 extern u8 func_09B11E90_game_task(UnkObj_A *self, char *sub);
 extern void func_09AC8DE0_game_task(UnkObj_A *, char *);

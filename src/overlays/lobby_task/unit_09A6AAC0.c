@@ -66,7 +66,7 @@ extern void func_08890E38(char *, s32);
 extern void func_08891474(char *, s32, s16, char *, ...);
 extern void func_09A6BC48_lobby_task(char *, char *);
 extern void func_09A6BC60_lobby_task(char *);
-extern int func_08890E08(char *, s32);
+extern void func_08890E08(char *, s32);
 extern void func_08825DA8(char *);
 extern void func_09A6ADB0_lobby_task(char *);
 

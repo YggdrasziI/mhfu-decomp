@@ -27,7 +27,7 @@ extern s16 D_09B0AF0A_lobby_task;
 extern s16 D_09B0AF0C_lobby_task;
 extern s16 D_09B0AF0E_lobby_task;
 
-extern void func_08819CF8(char *, s32);
+extern void func_08819CF8(char *, u8);
 extern void func_08890DE8(char *, s8, u8);
 extern int func_088920A8(char *, s16, s16, char *, ...);
 extern void func_08825EE8(char *, char *, char *, s16, s16, s32, s32);
@@ -39,7 +39,7 @@ extern void func_09AE6AC0_lobby_task(char *);
 extern void func_09AE92D8_lobby_task(char *);
 extern void func_09AE9140_lobby_task(char *, s16, s16, s32);
 extern void func_09AE93F0_lobby_task(char *, char *, s16, s16, s32);
-extern void func_09AE9A20_lobby_task(char *, s16, s16, s32);
+extern void func_09AE9A20_lobby_task(char *, s32, s16, s32);
 
 #define TXT(id) func_09A7B790_lobby_task(D_09B22D70_lobby_task, id)
 

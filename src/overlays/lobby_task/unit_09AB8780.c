@@ -74,12 +74,12 @@ extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);
 extern void func_08865F24(char *, Vec *, s32);
 extern Mtx *func_08865F68(char *, s32);
-extern void func_08897BD8(Vec *, Vec *, Vec *);
+extern s32 func_08897BD8(Vec *, Vec *, Vec *);
 extern void func_088C5B74(char *, s32, Obj *, s16, Vec *, Mtx *);
 extern s32 func_09C1F5D8(void);
 extern void func_09C58C50(u16, u16, u8, Vec *, f32);
 extern void func_09C610C8(Pair *, s32, f32);
-extern void func_09AF46B0_lobby_task(s32, Vec *, Mtx *, Obj *, s16);
+extern void func_09AF46B0_lobby_task(u8, Vec *, Mtx *, Obj *, s16);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {

@@ -8,7 +8,7 @@
 typedef int s32;
 typedef unsigned char u8;
 
-void func_08852EE0(char *arg0, s32 arg1) {
+void func_08852EE0(char *arg0, u8 arg1) {
     s32 n = (u8)arg1;
 
     if (n < 0x3E) {

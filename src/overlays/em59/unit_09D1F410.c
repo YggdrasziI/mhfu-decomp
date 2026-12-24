@@ -11,7 +11,7 @@ typedef float f32;
 
 extern char *D_09C18FD0;
 extern s32 func_08864348(f32, char *, s32);
-extern s32 func_09AD9A10(UnkObj_A *p, s32 arg1, u8 flags);
+extern u8 func_09AD9A10(UnkObj_A *p, s32 arg1, u8 flags);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09B66058(s32, UnkObj_A *, s32);
 extern void func_09D1DFA8_em59(UnkObj_A *p);

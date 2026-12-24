@@ -9,10 +9,10 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern void func_088979B4(s32, s32, s32);
+extern s32 func_088979B4(s32, s32, s32);
 extern int memset(char *, s32, s32);
 extern int func_08897A08(s32, s32);
-extern void func_08897AE0(s32, s32, s32, char *);
+extern s32 func_08897AE0(s32, s32, s32, char *);
 extern void func_088A1798(void *);
 extern void func_088A2410(void *);
 

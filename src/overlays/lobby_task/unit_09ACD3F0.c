@@ -10,7 +10,7 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern u16 func_088900C4(char *, s32);
-extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, s32);
+extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, u16);
 extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
 extern char *D_08A631A0;
 extern char D_09B09DE0_lobby_task[];

@@ -10,7 +10,7 @@ extern char *D_089CC438;
 extern void func_08834548(void *p);
 extern int func_0884FB6C(char *p);
 
-int func_088344FC(char *p) {
+u8 func_088344FC(char *p) {
     if (*(u8 *)(p + 0x111D) == 0) {
         func_08834548(p);
         return 1;

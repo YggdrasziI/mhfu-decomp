@@ -80,10 +80,10 @@ extern s32 D_08A62D8C;
 
 extern s32 func_0881C45C(char *, u8 *, u16, u8);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_09AE6F28_lobby_task(Menu *, u16, s32);
+extern void func_09AE6F28_lobby_task(Menu *, u16, u8);
 extern s32 func_09AE7020_lobby_task(Menu *, u16);
-extern void func_09AE8F50_lobby_task(Menu *, u8);
-extern u8 func_09AEE320_lobby_task(Menu *, s32, u8);
+extern void func_09AE8F50_lobby_task(Menu *, s32);
+extern u8 func_09AEE320_lobby_task(Menu *, u8, u8);
 
 u16 func_09AE1440_lobby_task(Menu *arg0, u16 arg1) {
     Rec *rec = (Rec *)((char *)D_089CC438 + 0x4A0);

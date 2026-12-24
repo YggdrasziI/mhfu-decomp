@@ -9,7 +9,7 @@ typedef int s32;
 
 extern char D_08930BDC;
 extern s32 D_089CC438;
-extern int func_08852EE0(s32, u8);
+extern void func_08852EE0(s32, u8);
 
 void func_0883D66C(s32 arg0, s32 arg1) {
     char *var_s2;

@@ -213,7 +213,7 @@ extern Vec D_09CE91F0_game_sub[];
 extern Vec D_09CE9250_game_sub[];
 
 extern u16 func_088900C4(char *, s32);
-extern void func_09ACB3E0(Owner *, s32, s8, s32, s32, Vec *, s32);
+extern void func_09ACB3E0(Owner *, s32, s32, s32, s32, Vec *, s32);
 extern void func_08865F24(Owner *, Vec *, s16);
 extern Mtx *func_08865F68(Owner *, s32);
 extern s32 func_08864408(char *, s32, f32);

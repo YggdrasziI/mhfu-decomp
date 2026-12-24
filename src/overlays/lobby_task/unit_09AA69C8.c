@@ -75,7 +75,7 @@ extern s32 func_0885E718(s32, u16 *);
 extern void func_0885E9F8(s32, char *, s32);
 extern u16 func_08853ABC(char *, u16, u16, u16);
 extern void func_09A7B178_lobby_task(char *, s32);
-extern s32 func_09AA6678_lobby_task(Menu *, u8, u16);
+extern u8 func_09AA6678_lobby_task(Menu *, u8, u16);
 
 void func_09AA69C8_lobby_task(Menu *arg0) {
     Item *item = &((G *)D_089CC438)->unk548[arg0->unk1C];

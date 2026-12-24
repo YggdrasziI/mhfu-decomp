@@ -36,7 +36,7 @@ extern void func_08890E38(char *, s8);
 extern void func_08890DE8(char *, s8, u8);
 extern char *func_09A7B790_lobby_task(s32, u16);
 extern void func_08891474(char *, s16, s16, char *, ...);
-extern s32 func_0882A9DC(char *, u16, u16, s32);
+extern void func_0882A9DC(char *, u16, u16, s32);
 
 void func_09A61F40_lobby_task(char *arg0) {
     Rec6 *r;

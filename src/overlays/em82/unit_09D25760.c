@@ -18,7 +18,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern void func_09AB9FC8(char *, u8, Vec *, s32);
+extern s32 func_09AB9FC8(char *, u8, Vec *, s32);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     asm {

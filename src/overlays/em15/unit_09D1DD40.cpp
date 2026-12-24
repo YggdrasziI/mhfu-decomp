@@ -42,7 +42,7 @@ extern void func_09AC8690(char *arg0, s32 arg1, s32 arg2, u8 arg3);
 extern void func_08865A9C(char *, s32);
 extern void func_08865E40(char *);
 extern char *func_088DCEBC(s32, s32);
-extern void func_09AB9FC8(char *, u8, Vec *, s32);
+extern s32 func_09AB9FC8(char *, u8, Vec *, s32);
 extern s32 func_09C400D0(char *a0, char *pos, f32 *out, void *rec);
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;

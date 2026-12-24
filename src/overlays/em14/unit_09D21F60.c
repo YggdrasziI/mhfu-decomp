@@ -8,7 +8,7 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern s32 func_09AD9A10(UnkObj_A *p, s32 arg1, u8 flags);
+extern u8 func_09AD9A10(UnkObj_A *p, s32 arg1, u8 flags);
 extern void func_09D1FAF0_em14(UnkObj_A *);
 
 void func_09D21F60_em14(UnkObj_A *p) {

@@ -29,7 +29,7 @@ extern "C" {
 
 void func_09AC5228(char *p, s32 idx, s32 a2, s32 a3);
 u16 func_09AC8AF0(char *p, Vec *a, Vec *b);
-s32 func_09AD9B50(char *p, u16 a1, u8 a2);
+u8 func_09AD9B50(char *p, u16 a1, s32 a2);
 void func_09D1DFE8_em59(char *p, u8 a1);
 
 void func_09D21218_em59(char *p) {

@@ -14,7 +14,7 @@ extern char *D_089CC438;
 extern u8 func_0884FB38(char *, s32);
 extern void func_09AC5228_game_task(char *, s32, s32, s32);
 extern void func_09AD8638_game_task(char *);
-extern void func_09AD9B50_game_task(char *, s32, s32);
+extern void func_09AD9B50_game_task(char *, s32, u8);
 extern void func_09B16F60_game_task(char *, s32, s32);
 
 /* func_09B1C170_game_task (game_task.ovl, ULES01213): sets the byte at

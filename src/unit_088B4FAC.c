@@ -92,17 +92,17 @@ extern void func_088AEF64(RecC8 *);
 extern void func_088AEF98(Info14 *);
 extern char *func_088AFE84(void);
 extern char *func_088B0324(B12 *, char *);
-extern void func_088B0370(BA0 *, char *);
+extern s32 func_088B0370(BA0 *, char *);
 extern char *func_088B03CC(u16 *, char *);
 extern char *func_088B040C(char *, s32, char *);
 extern void func_088B5C30(Id *, RecC8 *, B12 *, BA0 *);
 extern void func_088B624C(Id *, u8);
 extern s32 func_088B6768(RecC8 *);
-extern void func_088B67D0(RecC8 *);
+extern s32 func_088B67D0(RecC8 *);
 extern u8 func_088B68FC(void);
 extern void func_088B6A80(s32);
 extern void func_088B7860(RecC8 *);
-extern s32 func_088B7C7C(s32, RecC8 *, Info14 *);
+extern s32 func_088B7C7C(u16, RecC8 *, Info14 *);
 
 void func_088B5380(Id *arg0, RecC8 *arg1, u16 arg2);
 

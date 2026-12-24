@@ -11,7 +11,7 @@ typedef unsigned char u8;
 
 extern Unk089CC438 *D_089CC438;
 
-s32 func_09A90C98_game_task(char *p) {
+u8 func_09A90C98_game_task(char *p) {
     if ((s32)(*(u16 *)(p + 0x1E6) == D_089CC438->unk28) == 0) {
         return 0;
     }

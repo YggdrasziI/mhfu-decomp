@@ -52,7 +52,7 @@ extern Text D_089B4E16[];
 extern u16 D_089AC8E0;
 extern u16 D_089AC8E2;
 
-extern void func_08831338(char *, s16, s32, u16, u16, s32, s32, s32, s32);
+extern void func_08831338(char *, s16, s32, u16, u16, s32, s32, s32, u8);
 extern char *func_0885151C(char *, u16);
 extern char *func_0885C968(char *, u8, u16);
 extern void func_088920A8(char *, s16, s16, char *, ...);

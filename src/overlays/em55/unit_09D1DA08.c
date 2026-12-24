@@ -17,7 +17,7 @@ extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u16 func_09AC8AF0(UnkObj_A *, char *, char *);
 extern void func_09ACD460(UnkObj_A *, Vec *);
 extern void func_09AD9DD0(UnkObj_A *, char *);
-extern s32 func_09AD9DE0(UnkObj_A *, char *);
+extern u8 func_09AD9DE0(UnkObj_A *, char *);
 extern void func_08865A9C(UnkObj_A *, s32);
 
 static inline void vec_copy(Vec *dst, Vec *src) {

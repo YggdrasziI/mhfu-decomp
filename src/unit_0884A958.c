@@ -19,9 +19,9 @@ extern u8 D_0893B1EC[];
 
 extern void func_0884AE14(char *, s16);
 extern void func_08832B98(char *, s32);
-extern void func_0884AAD0(char *, s32, s32, s16, f32, u8);
-extern void func_0884AB78(char *, s32, s32, s16, f32, u8);
-extern void func_0884AC20(char *, s32, s32, s16, f32, u8);
+extern void func_0884AAD0(char *, s32, s32, s32, f32, u8);
+extern void func_0884AB78(char *, s32, s32, s32, f32, u8);
+extern void func_0884AC20(char *, u16, u16, s16, f32, u8);
 
 void func_0884A958(char *arg0) {
     f32 scale;

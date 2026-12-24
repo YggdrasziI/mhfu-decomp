@@ -61,7 +61,7 @@ u8 func_088DAB94(char *arg0, s16 arg1) {
     return i;
 }
 
-s32 func_088DAC58(char *arg0) {
+u8 func_088DAC58(char *arg0) {
     if (*(u8 *)(arg0 + 0x298) == 0
         && (*(u8 *)(arg0 + 0x299) == 0x11 || *(u8 *)(arg0 + 0x299) == 0x1B || *(u8 *)(arg0 + 0x299) == 0x3A)) {
         return 1;

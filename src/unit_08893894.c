@@ -37,7 +37,7 @@ typedef struct {
 
 extern s32 D_089CBBE0;
 extern s32 D_08A62C40;
-extern s32 func_088125A4(s32, u8, Tex *);
+extern u8 func_088125A4(s32, u8, Tex *);
 extern s32 func_08894988(char *);
 extern s32 func_088952E4(char *, u16);
 extern char *func_088597FC(s32);

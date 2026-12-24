@@ -46,7 +46,7 @@ static inline bool is_own(char *obj) {
     return *(u16 *)(obj + 0x1E6) == D_089CC438->unk28;
 }
 
-s32 func_088DA324(char *arg0, char *arg1) {
+u8 func_088DA324(char *arg0, char *arg1) {
     if (*(u8 *)(arg1 + 0x298) == 0 && (*(u8 *)(arg1 + 0x299) == 0x27 || *(u8 *)(arg1 + 0x299) == 0x28 || *(u8 *)(arg1 + 0x299) == 0x29 || *(u8 *)(arg1 + 0x299) == 0x2A || *(u8 *)(arg1 + 0x299) == 0x2B || (u32) (*(u8 *)(arg1 + 0x299) - 0x77) < 2)) {
         return 1;
     }

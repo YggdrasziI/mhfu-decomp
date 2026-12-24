@@ -21,13 +21,13 @@ extern s32 D_09A44C5C;
 
 extern char *func_088DCEBC(s32, u8);
 extern u8 func_0884FA5C(char *, s32);
-extern void func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern char *func_09A63198_game_task(s32, u16);
 extern s32 func_0883095C(char *, char *, s32, s32, s32);
 extern void func_09B628A0_game_task(char *);
 extern void func_09B61A18_game_task(char *, s32);
 extern s32 func_09B62818_game_task(char *);
-extern void func_0881C45C(char *, u8 *, s32, u8);
+extern s32 func_0881C45C(char *, u8 *, s32, u8);
 extern void func_09B62388_game_task(char *);
 
 #pragma optimize_for_size off

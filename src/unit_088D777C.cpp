@@ -36,7 +36,7 @@ extern u8 D_0899D19B[];
 
 extern s16 func_088568AC(char *, s32);
 extern s16 func_0886C768(char *, s32, s32);
-extern s16 func_0886E578(char *, s32, u16);
+extern s32 func_0886E578(char *, s32, u16);
 extern s16 func_0886E6F4(char *, s32);
 extern s16 func_088D72A4(char *, s32, s16, u8);
 extern s16 func_088D773C(char *, s32);

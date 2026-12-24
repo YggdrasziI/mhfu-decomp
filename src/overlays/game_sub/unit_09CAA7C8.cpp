@@ -308,7 +308,7 @@ extern Mtx *func_08865F68(Owner *, s32);
 extern s32 func_08865F8C(Owner *, s32, s32, s32, s32, Vec *, s32, s32, s32);
 extern s32 func_08866284(Owner *);
 extern u16 func_088900C4(char *, s32);
-extern void func_09ACB3E0(Owner *, s32, s8, s32, s32, Vec *, s32);
+extern void func_09ACB3E0(Owner *, s32, s32, s32, s32, Vec *, s32);
 extern s32 func_09B28E50(Owner *);
 extern void func_09C557E8_game_sub(Owner *);
 extern s32 func_09CACB38_game_sub(Obj *);

@@ -28,9 +28,9 @@ extern float D_089B2528[2];
 extern u32 D_089B258C;
 
 extern void func_088A43C0(void);
-extern void func_088972A0(s16 *);
+extern s32 func_088972A0(s16 *);
 extern s32 func_088975D4(void);
-extern void func_08897AE0(s32, s32, s32, char *);
+extern s32 func_08897AE0(s32, s32, s32, char *);
 extern s32 func_08897B84(s32);
 extern s32 sceKernelDelayThread(u32);
 extern s32 sceKernelExitThread(s32);

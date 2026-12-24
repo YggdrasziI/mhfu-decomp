@@ -84,11 +84,11 @@ extern char *D_09D1A060_game_sub;
 extern f32 D_09CE54F0_game_sub[];
 
 extern void func_08862354(Mtx *, char *);
-extern s32 func_08862BB8(char *, s32, u8);
-extern s32 func_088629DC(char *, s32, u8, u8, u8);
+extern void func_08862BB8(char *, s32, u8);
+extern void func_088629DC(char *, s32, u8, u8, u8);
 extern void func_0886171C(char *, s32, char *, s32);
 extern char *func_08865F68(char *arg0, s32 arg1);
-extern s32 func_088DAC58(char *);
+extern u8 func_088DAC58(char *);
 extern f32 func_09C3DA00_game_sub(void *a, Vec *p);
 
 static inline void mtx_identity(Mtx *dst) {

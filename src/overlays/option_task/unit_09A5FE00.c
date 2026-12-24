@@ -23,16 +23,16 @@ extern u16 D_089ACF50[];
 extern u16 *D_09A60C18_option_task[];
 extern char D_09A60C98_option_task[];
 
-extern int func_08890E08(char *, s32);
+extern void func_08890E08(char *, s32);
 extern void func_08890DE8(char *, s8, u8);
 extern char *func_0885151C(char *, u16);
-extern int func_088915B0(char *, s16, s16, s32, char *, ...);
+extern void func_088915B0(char *, s16, s16, s32, char *, ...);
 extern s32 func_08890E48(char *, char *);
 extern void func_08890E38(char *, s8);
-extern void func_08838B08(char *, s32, s32, s32, s32, u32, s32);
+extern void func_08838B08(char *, s32, s32, s32, s16, u32, s32);
 extern void func_088920A8(char *, s16, s16, char *, ...);
 extern u8 func_09A60448_option_task(char *);
-extern void func_09A604F0_option_task(char *, s32, s32, s8, s8);
+extern void func_09A604F0_option_task(char *, s32, s32, s32, s8);
 
 void func_09A5FE00_option_task(char *arg0) {
     s8 *vals;

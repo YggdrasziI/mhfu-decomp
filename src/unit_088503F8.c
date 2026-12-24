@@ -12,7 +12,7 @@ typedef int s32;
 extern char D_0899BF40;
 extern u16 func_0884FF24(s32, s32);
 
-u16 func_088503F8(s32 arg0, s32 arg1) {
+u16 func_088503F8(s32 arg0, u8 arg1) {
     u8 *var_s2;
     u16 var_s0;
     s32 var_a1;

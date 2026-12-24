@@ -27,7 +27,7 @@ extern const u16 D_09B0507C_lobby_task;
 extern const u16 D_09B0507E_lobby_task;
 extern char *D_09B22D70_lobby_task;
 
-extern s32 func_0882A9DC(char *, u16, u16, s32);
+extern void func_0882A9DC(char *, u16, u16, s32);
 extern void func_08838B08(char *, s16, s16, s16, s16, u32, s32);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E38(char *, s8);

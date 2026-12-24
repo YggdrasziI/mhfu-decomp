@@ -46,7 +46,7 @@ extern int sprintf(char *, char *, ...);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E38(char *, s8);
 extern void func_08890DFC(char *, s16, s16);
-extern int func_0889134C(char *, char *, ...);
+extern void func_0889134C(char *, char *, ...);
 extern void func_0882C7B4(char *, u16, u16, s16, s16, u8, u8, u8, u8, s32, s32);
 
 static inline void draw_rect(char *a0, u16 x, u16 y, Rec12 *rec, u8 *c, s32 flag) {

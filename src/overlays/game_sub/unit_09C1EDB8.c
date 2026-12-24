@@ -16,7 +16,7 @@ extern s8 D_09CCF378_game_sub[];
 
 extern u8 func_0884FB38(char *, s32);
 extern u8 func_09C19080_game_sub(s32 *, u16);
-extern u8 func_09C19580_game_sub(s32 *, s32);
+extern u8 func_09C19580_game_sub(s32 *, u16);
 extern u16 func_088900C4(char *, s32);
 
 s8 func_09C1EDB8_game_sub(s32 arg0, s32 arg1) {

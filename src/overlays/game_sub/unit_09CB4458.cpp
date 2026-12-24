@@ -319,11 +319,11 @@ extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, s32
 extern void func_08885494(s32, s32, s32, s32, s32);
 extern s32 func_088855C4(s32, s32, s32, s32);
 extern u16 func_088900C4(char *, s32);
-extern s32 func_088D1BA8(Owner *);
+extern u8 func_088D1BA8(Owner *);
 extern s32 func_088D1CA8(Owner *);
 extern void func_088D2B90(Owner *, Vec *, s16);
 extern s32 func_09BB6A68(Owner *);
-extern s32 func_09BB6ED8(Owner *, s32);
+extern u8 func_09BB6ED8(Owner *, s32);
 extern s32 func_09C556E0_game_sub(Owner *, s32, s32, Vec *, s32, s32);
 extern void func_09C557E8_game_sub(Owner *);
 extern f32 func_09CB2150_game_sub(f32);

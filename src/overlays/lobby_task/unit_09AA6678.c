@@ -13,7 +13,7 @@ extern s32 D_08A62C54;
 
 extern u8 func_0885CD18(s32, u8, u16);
 
-s32 func_09AA6678_lobby_task(char *arg0, u8 arg1, u16 arg2) {
+u8 func_09AA6678_lobby_task(char *arg0, u8 arg1, u16 arg2) {
     u8 kind;
 
     if (arg1 < 5) {

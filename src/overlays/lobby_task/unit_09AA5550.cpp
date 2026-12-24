@@ -54,7 +54,7 @@ typedef struct {
     u8 unk9E1A;            /* 0x9E1A */
 } Shop;
 
-extern s32 func_09AA6678_lobby_task(Shop *, u8, u16);
+extern u8 func_09AA6678_lobby_task(Shop *, u8, u16);
 extern u16 func_09AA5470_lobby_task(Shop *, u16, u16);
 extern void func_09AA17C8_lobby_task(Shop *, u8, u16, u16);
 

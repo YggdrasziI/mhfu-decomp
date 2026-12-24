@@ -35,7 +35,7 @@ extern char *func_09A7B790_lobby_task(char *, u16);
 extern s16 func_08853004(char *, char *, s16, s16);
 extern void func_0882F580(char *, char *, char *, s32, s32, s32);
 extern char *func_0885151C(char *, u16);
-extern int func_088915B0(char *, s32, s16, s8, char *, ...);
+extern void func_088915B0(char *, s32, s16, s8, char *, ...);
 
 void func_09A94F20_lobby_task(char *arg0, s32 color) {
     char *font = D_089CBBEC;

@@ -60,7 +60,7 @@ extern char *D_08A631A0;
 extern u16 func_088900C4(char *, s32);
 extern s8 D_089AA1C8[];
 extern s32 func_08866284(Owner *);
-extern void func_09ACB3E0_game_task(Owner *, s32, s32, s32, s32, Vec *, s32);
+extern s32 func_09ACB3E0_game_task(Owner *, s32, s32, s32, s32, Vec *, s32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {

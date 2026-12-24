@@ -34,7 +34,7 @@ extern f32 D_09D625E8_em75;
 extern s32 __ptmf_test(f32 *);
 extern void func_08812F18(char *, s32, Vec *);
 extern s32 func_08866284(char *);
-extern void func_08897BD8(Vec *, Vec *, Vec *);
+extern s32 func_08897BD8(Vec *, Vec *, Vec *);
 extern void func_09ACB3E0(char *, s32, s32, s32, s32, Vec *, s32);
 extern f32 func_09C3FB70(char *, Vec *, s32);
 extern void func_09C9BB28(Vec *, s32, f32, s32);

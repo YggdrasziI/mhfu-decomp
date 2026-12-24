@@ -31,7 +31,7 @@ typedef struct Plane {
 extern u8 func_09C3A360_game_sub(void *, Vec *);
 extern Plane **func_09C3B670_game_sub(void *, Vec *);
 extern f32 func_09C3A220_game_sub(Vec *, Vec *, Vec *);
-extern u8 func_09C39A20_game_sub(f32, Vec *, Vec *, Vec *, Vec *);
+extern s32 func_09C39A20_game_sub(f32, Vec *, Vec *, Vec *, Vec *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;

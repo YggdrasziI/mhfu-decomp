@@ -10,7 +10,7 @@ typedef unsigned char u8;
 typedef int s32;
 
 extern Unk089CC438 *D_089CC438;
-extern s32 func_09A6A708_game_task(char *p);
+extern u8 func_09A6A708_game_task(char *p);
 
 #define SH(p, o) (*(s16 *)((p) + (o)))
 

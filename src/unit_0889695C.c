@@ -21,7 +21,7 @@ typedef struct {
 
 extern char *D_089CC438;
 extern u8 func_0884FB38(char *, s32);
-extern int func_0884FAC4(char *, s32);
+extern void func_0884FAC4(char *, s32);
 
 s32 func_0889695C(signed char *arg0, Entry *p) {
     for (; p->id >= 0; p++) {

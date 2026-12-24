@@ -16,7 +16,7 @@ extern s32 func_0886D644(char *, s16);
 extern u16 func_08850520(char *, u8);
 extern u16 func_08850338(char *, u8, char *);
 
-s32 func_0887CAFC(char *unused) {
+u8 func_0887CAFC(char *unused) {
     s32 i;
     char *p;
     char tmp;

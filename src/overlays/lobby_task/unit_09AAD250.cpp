@@ -93,7 +93,7 @@ extern void func_09A5F280_lobby_task(char *);
 extern void func_09A62D78_lobby_task(char *, u8);
 extern u8 func_09A62E58_lobby_task(char *, u8);
 extern void func_09A683F8_lobby_task(s8 *);
-extern s32 func_09A7B100_lobby_task(Menu *, s32);
+extern u8 func_09A7B100_lobby_task(Menu *, s32);
 extern char *func_09A7B790_lobby_task(Menu *, u16);
 extern char *func_09A7B7D0_lobby_task(Menu *, s32);
 extern void func_09A7B7F0_lobby_task(Menu *, s32, s32);

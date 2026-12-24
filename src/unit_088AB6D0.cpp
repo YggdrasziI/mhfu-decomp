@@ -37,7 +37,7 @@ typedef struct {
 extern "C" {
 
 extern char *D_08A631A0;
-extern void func_088AB4DC(s32, s32, s32, s32, Msg *);
+extern void func_088AB4DC(u8, s32, s32, s32, Msg *);
 
 void func_088AB6D0(s32 arg0, s32 arg1, void *arg2) {
     Msg msg;

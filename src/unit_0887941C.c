@@ -30,8 +30,8 @@ extern u16 D_089A88EC;
 extern u16 D_089A88EE;
 extern s32 D_089CBBEC;
 extern s32 D_08A631A8;
-extern int func_0882DCA0(s32, u16, u16, u16, u16, s32);
-extern int func_08832548(s32, s32);
+extern void func_0882DCA0(s32, u16, u16, u16, u16, s32);
+extern void func_08832548(s32, s32);
 extern s32 func_08890F70(s32, s32);
 extern int func_088920A8(s32, s16, s32, char *, s32);
 

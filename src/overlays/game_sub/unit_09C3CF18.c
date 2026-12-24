@@ -119,7 +119,7 @@ static inline f32 abs_vfpu(f32 x) {
     return r;
 }
 
-s32 func_09C3CF18_game_sub(char *obj, Param *p, Vec *out, s8 idx, s8 *done) {
+u8 func_09C3CF18_game_sub(char *obj, Param *p, Vec *out, s8 idx, s8 *done) {
     Vec d;
     Vec c;
     Vec b;

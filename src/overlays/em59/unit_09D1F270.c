@@ -15,7 +15,7 @@ typedef struct Vec {
 
 extern char D_09D297B0_em59[];
 extern void func_09AD9DD0(UnkObj_A *, char *);
-extern s32 func_09AD9DE0(UnkObj_A *, char *);
+extern u8 func_09AD9DE0(UnkObj_A *, char *);
 extern void func_08865A9C(UnkObj_A *, u32);
 extern void func_09D1DFA8_em59(UnkObj_A *p);
 

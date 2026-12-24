@@ -52,7 +52,7 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
     return r;
 }
 
-extern "C" s32 func_09ADA1B8_game_task(char *self, u16 id, f32 range, s32 mode) {
+extern "C" u8 func_09ADA1B8_game_task(char *self, u16 id, f32 range, s32 mode) {
     Vec a;
     Vec b;
     char *e;

@@ -7,7 +7,7 @@ typedef unsigned short u16;
 
 extern void func_09B92B90_game_task(char *, char *, s32, s32);
 
-void func_09B92860_game_task(char *p, char *o, s32 arg2, s32 arg3, s32 arg4) {
+void func_09B92860_game_task(char *p, char *o, u16 arg2, s32 arg3, s32 arg4) {
     func_09B92B90_game_task(p, o, 8, 0);
     *(u16 *)(p + 0xC4) = *(u8 *)(o + 0x1E8);
     *(s32 *)(p + 0x90) = (u16)arg3;

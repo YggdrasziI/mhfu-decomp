@@ -66,7 +66,7 @@ extern u16 D_09B04EE6_lobby_task;
 extern char *func_09A7B790_lobby_task(char *, u16);
 extern s32 func_0885DD9C(s32, Equip *);
 extern u8 func_0885E270(s32, s16, s32);
-extern s32 func_09AA6678_lobby_task(Shop *, u8, u16);
+extern u8 func_09AA6678_lobby_task(Shop *, u8, u16);
 extern void func_09AA5550_lobby_task(Shop *);
 
 void func_09AA51F0_lobby_task(Shop *o) {

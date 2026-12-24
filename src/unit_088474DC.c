@@ -27,7 +27,7 @@ extern int sprintf(char *, char *, ...);
 extern s32 func_08890E48(char *, char *);
 extern void func_08891474(char *, s16, s32, char *, ...);
 
-s32 func_088474DC(char *arg0, s32 arg1, s32 arg2) {
+s32 func_088474DC(char *arg0, u8 arg1, s32 arg2) {
     char buf[0x20];
     char *obj;
     u8 *ent;

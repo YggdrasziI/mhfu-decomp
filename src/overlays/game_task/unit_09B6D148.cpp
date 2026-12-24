@@ -98,7 +98,7 @@ extern "C" {
 
 extern void func_09B67BB8_game_task(Obj *);
 
-s32 func_09B6D148_game_task(Obj *o) {
+u8 func_09B6D148_game_task(Obj *o) {
     o->b14 = 0;
     if (++o->timer > 0x1E) {
         return 1;

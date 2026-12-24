@@ -36,8 +36,8 @@ extern s32 D_08A62C40;
 extern void func_0882C11C(char *, u16, u16, s16, s16, u8, u8, u8, u8, s32);
 extern void func_0882C7B4(char *, u16, u16, s16, s16, u8, u8, u8, u8, s32, s32);
 extern u32 *func_088597FC(s32);
-extern int func_088596C8(s32, u32 *, s32, u8);
-extern int func_0885980C(s32, u32 *);
+extern int func_088596C8(s32, u32 *, s32, s32);
+extern void func_0885980C(s32, u32 *);
 
 static inline float sin_vfpu(float x) {
     float r;

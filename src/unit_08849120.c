@@ -25,16 +25,16 @@ extern s32 func_0881E8F8(char *arg0);
 extern s32 func_0884953C(char *arg0);
 extern s32 func_08849B6C(char *arg0);
 
-extern s32 func_0881CB2C(char *arg0, s32 arg1);
-extern s32 func_0881DB5C(char *arg0, s32 arg1);
+extern u16 func_0881CB2C(char *arg0, s32 arg1);
+extern u16 func_0881DB5C(char *arg0, s32 arg1);
 extern s32 func_0881EAF8(char *arg0, s32 arg1);
 extern s32 func_0882A988(char *arg0, s32 arg1);
 extern s32 func_08896228(char *arg0, s32 arg1);
 extern s32 func_088493A4(char *arg0, s32 arg1);
-extern s32 func_0881EB60(char *arg0, s32 arg1);
+extern u16 func_0881EB60(char *arg0, s32 arg1);
 extern s32 func_0881EC2C(char *arg0, s32 arg1);
-extern s32 func_0881E92C(char *arg0, s32 arg1);
-extern s32 func_088495AC(char *arg0, s32 arg1);
+extern u16 func_0881E92C(char *arg0, s32 arg1);
+extern u16 func_088495AC(char *arg0, s32 arg1);
 extern s32 func_08849BCC(char *arg0, s32 arg1);
 
 s32 func_08849120(char *arg0, u8 arg1) {

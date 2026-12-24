@@ -23,7 +23,7 @@ extern s32 sceNetAdhocPtpSend(s32, void *, s32 *, s32, s32);
 extern s32 func_088AA14C(s32);
 extern s32 D_09A1D728;
 
-s32 func_088AAD58(s32 sock, void *buf, s32 len) {
+s32 func_088AAD58(s32 sock, void *buf, s16 len) {
     s32 n;
     s32 ret;
 

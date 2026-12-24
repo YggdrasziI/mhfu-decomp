@@ -34,7 +34,7 @@ typedef struct Obj {
 
 extern void func_0886171C(char *, s32, char *, s32);
 extern void func_08862354(Mtx *, char *);
-extern void func_08897BD8(Vec *, Vec *, Vec *);
+extern s32 func_08897BD8(Vec *, Vec *, Vec *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {

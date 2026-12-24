@@ -103,7 +103,7 @@ extern Mtx *func_08865F68(Owner *, s32);
 extern u8 func_09C57070_game_sub(u8);
 extern void func_09B62FD0(char *, Obj *, s32);
 extern void func_09B63338(char *, Obj *, s32);
-extern void func_09ACB3E0(Owner *, s32, s8, s32, s32, Vec *, s32);
+extern void func_09ACB3E0(Owner *, s32, s32, s32, s32, Vec *, s32);
 extern char *func_09C336F0_game_sub(char *p, u8 count, u8 val, u8 mode);
 extern void func_09C56DF8_game_sub(char *p, Obj *v);
 

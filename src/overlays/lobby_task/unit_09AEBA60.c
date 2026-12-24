@@ -22,7 +22,7 @@ extern char D_09B0B260_lobby_task[];
 extern char *func_0885151C(char *, u16);
 extern u8 func_0885CD18(char *, u8, u16);
 extern s32 func_088DADD8(char *);
-extern int func_088915B0(char *, s16, s16, s8, char *, ...);
+extern void func_088915B0(char *, s16, s16, s8, char *, ...);
 extern void func_08891474(char *, s16, s16, char *, ...);
 
 void func_09AEBA60_lobby_task(char *self, char *p, s32 x, s16 y, s16 step) {

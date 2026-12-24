@@ -61,7 +61,7 @@ static inline u16 conv_id(u16 id) {
     return base_id(id);
 }
 
-extern "C" s32 func_0886AA28(char *arg0, char *arg1) {
+extern "C" u8 func_0886AA28(char *arg0, char *arg1) {
     s32 base = *(s32 *)(arg0 + 0x50);
     Ent *e = (Ent *)(*(char **)(*(char **)(arg0 + 0x4C) + 0x20) + base);
     Pt *p;

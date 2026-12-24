@@ -12,7 +12,7 @@ typedef unsigned int u32;
 
 extern char *D_089CC438;
 
-s32 func_09A9F7E8_lobby_task(char *arg0) {
+u8 func_09A9F7E8_lobby_task(char *arg0) {
     char *g = D_089CC438;
     u16 a = *(u32 *)(g + 0x67788) / 100;
     u16 b = a / 25u;

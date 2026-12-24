@@ -69,7 +69,7 @@ extern void func_09A85510_lobby_task(Shop *);
 extern s32 func_09A85AF8_lobby_task(Shop *);
 extern void func_09A85AE8_lobby_task(Shop *, s32);
 extern s32 func_09A85B68_lobby_task(Shop *);
-extern s32 func_09AA6678_lobby_task(Shop *, u8, u16);
+extern u8 func_09AA6678_lobby_task(Shop *, u8, u16);
 extern void func_09AA4E38_lobby_task(Shop *);
 
 s32 func_09AA4960_lobby_task(Shop *o) {

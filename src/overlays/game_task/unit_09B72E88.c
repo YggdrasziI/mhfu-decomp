@@ -18,7 +18,7 @@ static inline void vec4_copy(f32 *dst, f32 *src) {
     }
 }
 
-void func_09B72E88_game_task(char *p, char *o, f32 *v, s32 arg3) {
+void func_09B72E88_game_task(char *p, char *o, f32 *v, u8 arg3) {
     char *g;
     char *n;
 

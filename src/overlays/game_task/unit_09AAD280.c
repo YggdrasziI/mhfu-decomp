@@ -15,7 +15,7 @@ typedef float f32;
 
 extern u8 func_088D6A1C(char *, s32);
 
-s32 func_09AAD280_game_task(char *p) {
+u8 func_09AAD280_game_task(char *p) {
     if (func_088D6A1C(p, 0xC2) == 1) {
         switch (H(p, 0x694)) {
         case 0x59:

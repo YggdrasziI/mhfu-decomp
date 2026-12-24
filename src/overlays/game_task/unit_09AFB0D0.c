@@ -154,11 +154,11 @@ extern s32 D_08A62D8C;
 extern char *func_088DCEBC(s32, u8);
 extern void func_09AC5228_game_task(char *, s32, s32, s32);
 extern s32 func_08866284(char *);
-extern void func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_09AF9E78_game_task(char *, s32);
 extern void func_09AC8630_game_task(char *, s32, s32);
-extern void func_09AFA0B8_game_task(char *);
-extern void func_09AFAAB0_game_task(char *, s32, s32, s32);
+extern s32 func_09AFA0B8_game_task(char *);
+extern void func_09AFAAB0_game_task(char *, u8, s32, s32);
 
 static inline f32 vec_yaw(Vec *v) {
     vec_normalize(v);

@@ -29,7 +29,7 @@ extern char D_0893B650[];
 extern void func_08845C68(char *);
 extern void func_08845EA8(char *);
 extern void func_08832B98(char *, s32);
-extern s32 func_0882693C(char *, s32);
+extern u8 func_0882693C(char *, s32);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E38(char *, s8);
 extern Pair *func_08856884(char *, s32);

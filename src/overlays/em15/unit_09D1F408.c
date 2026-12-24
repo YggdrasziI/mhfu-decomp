@@ -9,7 +9,7 @@ typedef int s32;
 
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09AC5520(UnkObj_A *self, s32 id, s32 a2, s32 a3, s32 i);
-extern void func_09ACB798(UnkObj_A *, s32, s32, s32, s32);
+extern s32 func_09ACB798(UnkObj_A *, s32, s32, s32, s32);
 extern void func_09D1EBE8_em15(UnkObj_A *);
 extern void func_09D1ECB0_em15(UnkObj_A *self, s32 i);
 

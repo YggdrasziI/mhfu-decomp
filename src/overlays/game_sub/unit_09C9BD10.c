@@ -48,7 +48,7 @@ static inline void vec_copy(Vec *dst, Vec *src) {
     }
 }
 
-void func_09C9BD10_game_sub(Vec *pos, s32 a, s32 b, f32 f, s32 c) {
+void func_09C9BD10_game_sub(Vec *pos, s32 a, s32 b, f32 f, u8 c) {
     Obj *o;
     char *g;
 

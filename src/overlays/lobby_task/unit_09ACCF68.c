@@ -11,7 +11,7 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern u32 func_09C1B640(char *, s32);
-extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, s32);
+extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, u16);
 extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
 extern char D_09B0A070_lobby_task[];
 extern char D_09B0A658_lobby_task[];

@@ -105,7 +105,7 @@ void func_08865F24(Obj *, Vec *, s32);
 u8 func_09B31CC8_game_task(Obj *);
 u8 func_09B31D00_game_task(Obj *);
 u8 func_09B31D38_game_task(Obj *);
-void func_09B418A8_game_task(Obj *, s32, s32, f32);
+void func_09B418A8_game_task(Obj *, s32, u8, f32);
 void func_09B41930_game_task(Obj *, s16);
 void func_09B41AB8_game_task(Obj *, s32, s32);
 void func_09B41B48_game_task(Obj *);

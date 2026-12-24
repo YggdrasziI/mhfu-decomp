@@ -10,7 +10,7 @@ extern char D_089BAAA8;
 extern char D_089BABAC;
 extern char D_089BAC20;
 extern s32 D_089CC434;
-extern int func_0890BFA4(char **);
+extern void func_0890BFA4(char **);
 
 char **func_08897E5C(char **arg0, s16 arg1) {
     if (arg0 != 0) {

@@ -11,7 +11,7 @@
 typedef int s32;
 typedef unsigned char u8;
 
-s32 func_09B44A38_game_task(char *o) {
+u8 func_09B44A38_game_task(char *o) {
     if (*(u8 *)(o + 0x1E8) == 0x59) {
         switch ((s32)((*(s32 *)(o + 0x638) & 0x20) != 0)) {
         case 0:

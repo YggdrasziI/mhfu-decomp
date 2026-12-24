@@ -33,7 +33,7 @@ extern Vec D_08933AD0;
 
 extern f32 func_0888E3DC(char *arg0);
 extern f32 func_0888E5B8(char *arg0, char *arg1, char *arg2);
-extern s32 func_09C3AAA8(char *arg0, f32 *arg1, char *arg2, Vec *arg3, s32 arg4, f32 arg5);
+extern s32 func_09C3AAA8(char *arg0, f32 *arg1, char *arg2, Vec *arg3, u16 arg4, f32 arg5);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {

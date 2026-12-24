@@ -12,7 +12,7 @@ extern s32 D_089CC438;
 extern s32 D_08A62D8C;
 
 extern u16 func_0884FB6C(s32);
-extern void func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 s32 func_0887B7E0(char *arg0) {
     if (*(s16 *)(arg0 + 0xAA) > 0) {

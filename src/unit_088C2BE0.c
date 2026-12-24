@@ -30,7 +30,7 @@ extern s32 memcmp(void *, void *, s32);
 extern void strcpy(char *, char *);
 extern void func_088C2B54(Dec *, s32, u16);
 extern void func_088C2CE0(Dec *, void *, u16 *, s32, s32, u32);
-extern void func_089040A0(char *, s32, u8 *);
+extern s32 func_089040A0(char *, s32, u8 *);
 
 u32 func_088C2BE0(Dec *arg0, char *out, u16 *key) {
     BlkHdr hdr;

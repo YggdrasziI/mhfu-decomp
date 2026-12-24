@@ -43,7 +43,7 @@ extern void func_09B62E48_game_task(char *, Obj *, s32, s32);
 extern s32 func_09BAD868_game_task(Obj *);
 extern s32 func_09BAD8E8_game_task(Obj *, s32, s32, s32);
 extern s32 func_09BAE130_game_task(Obj *);
-extern void func_09C5F6E0(Obj *, s16, u8, s16);
+extern void func_09C5F6E0(Obj *, s32, s32, s32);
 
 /* the frame is past `from` and not yet past `to` */
 static inline s32 in_window(Obj *p, f32 from, f32 to) {

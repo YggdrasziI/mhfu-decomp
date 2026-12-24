@@ -27,7 +27,7 @@ extern void func_09B31A10_game_task(UnkObj_A *, s32, s32);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern s32 func_08864408(f32, char *, s32);
 extern s32 func_08864348(f32, char *, s32);
-extern void func_09AD9B50_game_task(UnkObj_A *, s32, s32);
+extern void func_09AD9B50_game_task(UnkObj_A *, s32, u8);
 extern void func_09B653C8_game_task(char *, UnkObj_A *, s32);
 
 static inline u8 key_busy(char *o) {

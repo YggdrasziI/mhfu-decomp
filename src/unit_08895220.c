@@ -16,7 +16,7 @@ typedef struct {
     u8 e;
 } Entry;
 
-void func_08895220(char *arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, s16 arg5) {
+void func_08895220(char *arg0, s16 arg1, s16 arg2, s16 arg3, s8 arg4, s16 arg5) {
     s32 idx = *(s8 *) (arg0 + 0x12F);
     s32 count = ((u8 *) (arg0 + 0x13A))[idx];
     Entry *e;

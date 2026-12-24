@@ -4,7 +4,7 @@
  */
 typedef int s32;
 
-extern void func_09A80440_lobby_task(s32, s32);
+extern s32 func_09A80440_lobby_task(s32, s32);
 
 void func_09A7FCD0_lobby_task(s32 arg0, s32 arg1) {
     func_09A80440_lobby_task(arg0, arg1);

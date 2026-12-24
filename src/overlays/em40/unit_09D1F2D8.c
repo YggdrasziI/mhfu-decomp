@@ -14,10 +14,10 @@ extern char *D_089CBBE4;
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_08865E40(UnkObj_A *);
 extern s32 func_08864408(char *, s32, f32);
-extern void func_09AD9B50(UnkObj_A *, u16, s32);
+extern u8 func_09AD9B50(UnkObj_A *, u16, s32);
 extern void func_09AC8CF8(UnkObj_A *, char *);
 extern void func_08812F90(char *arg0, s32 arg1, UnkObj_A *arg2);
-extern void func_09D1C988_em40(UnkObj_A *, s32);
+extern void func_09D1C988_em40(UnkObj_A *, u8);
 extern u8 func_09D1CCA0_em40(UnkObj_A *);
 extern void func_09D1CDC8_em40(UnkObj_A *);
 

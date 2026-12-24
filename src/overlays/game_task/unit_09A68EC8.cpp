@@ -161,21 +161,21 @@ extern u8 func_08830728(char *, s8, s16, s16);
 extern s32 func_0884FA5C(char *, s32);
 extern s32 func_08865C88(Obj *, s32);
 extern s32 func_08865CB8(Obj *, s32, s32);
-extern void func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_08885E3C(char *, s16);
 extern void func_088862A8(char *, s32);
 extern u16 func_088900C4(char *, s32);
 extern s32 func_088D6A1C(Obj *, s32);
 extern s32 func_088D72A4(Obj *, u16, s16, s32);
 extern s32 func_088DAE98(Obj *, s32);
-extern void func_09C556E0(Obj *, s32, s32, f32 *, s32, s32);
+extern s32 func_09C556E0(Obj *, s32, s32, f32 *, s32, s32);
 extern void func_09A69F50_game_task(Obj *);
 extern void func_09A6A1D0_game_task(Obj *, s16);
-extern void func_09A6A270_game_task(Obj *, s16);
+extern void func_09A6A270_game_task(Obj *, s32);
 extern s16 func_09A6DEC0_game_task(Obj *);
-extern s32 func_09A6DF60_game_task(Obj *);
+extern u8 func_09A6DF60_game_task(Obj *);
 extern void func_09A6E2F0_game_task(Obj *);
-extern s32 func_09A6E5A8_game_task(Obj *);
+extern u8 func_09A6E5A8_game_task(Obj *);
 extern u16 func_09A99FD0_game_task(Obj *);
 
 static inline u8 mode(void)

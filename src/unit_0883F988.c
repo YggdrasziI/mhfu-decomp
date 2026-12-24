@@ -11,7 +11,7 @@ extern char *D_089CC438;
 extern u8 func_088DACF8(char *);
 extern s32 func_088568AC(char *, s32);
 
-s32 func_0883F988(s32 arg0, char *arg1) {
+u8 func_0883F988(s32 arg0, char *arg1) {
     if ((s32)((*(s32 *)(arg1 + 0x614) & 0x10) != 0) == 1) {
         return 1;
     }

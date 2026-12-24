@@ -26,7 +26,7 @@ extern "C" {
 extern char *D_089CC438;
 extern s32 D_09A4F0C4;
 
-extern s32 func_08852954(char *, u8, u8);
+extern s16 func_08852954(char *, u8, u8);
 extern V24 *func_088DCEBC(s32, s16);
 
 static inline s16 lookup(s16 i) {

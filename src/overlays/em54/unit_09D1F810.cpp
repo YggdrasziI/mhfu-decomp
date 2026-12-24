@@ -2278,7 +2278,7 @@ void func_09D22850_em54(Obj_09D222C0 *p) {
  * Same code as func_09D1C8F8_em01 (src/overlays/em01/unit_09D1C8F8.c) with other symbols and constants.
  */
 /* func_09D22910_em54 (em01.ovl, ULES01213) */
-extern s32 func_09AD9A10(char *p, s32 arg1, u8 flags);
+extern u8 func_09AD9A10(char *p, s32 arg1, u8 flags);
 void func_09D22910_em54(char *p) {
     u8 s = *(u8 *)(p + 0x1D5);
 
@@ -2333,7 +2333,7 @@ void func_09D229B8_em54(Obj_09D222C0 *p) {
 extern char D_09D3AA38_em54[];
 extern void func_08865A9C(char *, s32);
 extern void func_09AD9DD0(char *, char *);
-extern s32 func_09AD9DE0(char *, char *);
+extern u8 func_09AD9DE0(char *, char *);
 void func_09D22AB0_em54(char *p) {
     u8 s = *(u8 *)(p + 0x1D5);
 

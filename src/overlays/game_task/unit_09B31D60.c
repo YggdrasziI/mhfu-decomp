@@ -8,7 +8,7 @@
 typedef int s32;
 typedef unsigned char u8;
 
-s32 func_09B31D60_game_task(u8 *p) {
+u8 func_09B31D60_game_task(u8 *p) {
     if (p[0x613] == 1 || (p[0x298] == 0 && p[0x299] == 0x13) ||
         (p[0x298] == 0 && p[0x299] == 0x24) ||
         (p[0x298] == 0 && p[0x299] == 0x2C) ||

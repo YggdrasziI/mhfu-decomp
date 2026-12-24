@@ -61,7 +61,7 @@ static inline void sqrt_p(f32 *px, f32 *pr) {
     }
 }
 
-u16 func_088C7424(Owner *arg0, s32 arg1, Vec *arg2) {
+u16 func_088C7424(Owner *arg0, u16 arg1, Vec *arg2) {
     f32 sx;
     f32 sr;
     Vec v3 __attribute__((aligned(16)));

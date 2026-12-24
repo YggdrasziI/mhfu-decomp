@@ -12,9 +12,9 @@ typedef struct {
     char pad[0x100];
 } Obj09B6A038;
 
-extern void func_09B6A038_game_task(Obj09B6A038 *);
+extern s32 func_09B6A038_game_task(Obj09B6A038 *);
 extern void func_09B6A158_game_task(Obj09B6A038 *, s32, s32, s32);
-extern void func_09B6A098_game_task(Obj09B6A038 *, s16);
+extern s32 func_09B6A098_game_task(Obj09B6A038 *, s16);
 
 void func_09B63210_game_task(s32 a0, s32 a1, s32 a2, s32 a3) {
     Obj09B6A038 obj;

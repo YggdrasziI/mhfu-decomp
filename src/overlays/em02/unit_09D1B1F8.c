@@ -16,7 +16,7 @@ static inline s32 flag20(char *p) {
     return (*(u32 *)(p + 0x638) & 0x20) ? 1 : 0;
 }
 
-void func_09D1B1F8_em02(char *p, s32 a1, s32 a2, u8 *a3) {
+void func_09D1B1F8_em02(char *p, s32 a1, s16 a2, u8 *a3) {
     char *sub = p + 0x790;
     s16 v;
     s32 hi;

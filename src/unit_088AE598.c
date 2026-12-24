@@ -8,12 +8,12 @@ typedef int s32;
 
 extern char D_09A28884;
 extern int func_088AFE78(void);
-extern int func_088AFE90(s32, s32);
-extern int func_088AFFD0(s32);
-extern int func_088B00DC(s32, char *, u16);
+extern void func_088AFE90(s32, s32);
+extern void func_088AFFD0(s32);
+extern void func_088B00DC(s32, char *, u16);
 extern int func_088B012C(s32);
-extern int func_088B01BC(s32, s32);
-extern int func_088B0284(s32, char *);
+extern void func_088B01BC(s32, s32);
+extern void func_088B0284(s32, char *);
 
 void func_088AE598(char *arg0) {
     s32 temp_s0;

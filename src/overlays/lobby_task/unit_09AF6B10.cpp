@@ -112,7 +112,7 @@ static inline void set_pm(Obj *o) {
     }
 }
 
-void func_09AF6B10_lobby_task(s32 kind, s32 id, char *ent, Vec *pos, Vec *scale, u8 *col) {
+void func_09AF6B10_lobby_task(s32 kind, s16 id, char *ent, Vec *pos, Vec *scale, u8 *col) {
     Obj *o;
     char *g;
 

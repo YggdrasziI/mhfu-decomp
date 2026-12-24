@@ -15,7 +15,7 @@ typedef struct Vec {
 extern char *D_08A631A0;
 
 extern void func_09AD9508(UnkObj_A *);
-extern void func_09AB9FC8(UnkObj_A *, u8, Vec *, s32);
+extern s32 func_09AB9FC8(UnkObj_A *, u8, Vec *, s32);
 extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, u16 arg2, u8 arg3);
 
 static inline void vec_copy(Vec *src, Vec *dst) {

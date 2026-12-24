@@ -293,7 +293,7 @@ extern char *D_08A62C7C;
 extern s32 func_088C7774(s32, u16);
 extern s32 func_0886A35C(char *, s32);
 extern s32 func_088D6A1C(Obj *, s32);
-extern void func_088AB4DC(s32, s32, s32, s32, Msg *);
+extern void func_088AB4DC(u8, s32, s32, s32, Msg *);
 
 void func_09A70930_game_task(Obj *o, s32 type, u16 flags, Arg *arg, s32 arg4) {
     Msg msg;

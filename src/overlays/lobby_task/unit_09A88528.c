@@ -63,7 +63,7 @@ extern void func_09C2B730(char *, u8, char *, u8);
 extern void func_09C2B998(char *);
 extern Quest *func_09A87D08_lobby_task(Board *, u16);
 extern void func_09A87C50_lobby_task(Board *);
-extern s32 func_09A887C8_lobby_task(Board *, u8, s32);
+extern u8 func_09A887C8_lobby_task(Board *, u8, s32);
 
 s32 func_09A88528_lobby_task(Board *o) {
     u16 pad;

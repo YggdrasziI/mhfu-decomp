@@ -18,8 +18,8 @@ typedef struct {
 extern s16 D_08939398;
 extern Unk3AC D_089393AC;
 
-extern s32 func_0882A9DC(char *, u16, u16, s32);
-extern s32 func_0882AF70(char *, u16, u16, u16, u16, s32);
+extern void func_0882A9DC(char *, u16, u16, s32);
+extern void func_0882AF70(char *, u16, u16, u16, u16, s32);
 
 void func_08847418(char *arg0, u16 x, u16 y, u16 w, u16 h) {
     Unk3AC *s = (Unk3AC *)(s32)&D_089393AC;

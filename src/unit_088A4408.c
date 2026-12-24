@@ -4,12 +4,12 @@ typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
 
-extern void func_08897470(u16, s16, s16, u16, u16);
-extern void func_088974D4(u16, u16);
-extern void func_08897580(u16, u16, u16);
-extern void func_08897524(u16, s32, s32, s32);
-extern void func_088973F8(u16);
-extern void func_08897434(u16);
+extern s32 func_08897470(s32, s16, s16, u16, u16);
+extern s32 func_088974D4(s32, u16);
+extern s32 func_08897580(s32, u16, u16);
+extern s32 func_08897524(s32, s32, s32, s32);
+extern s32 func_088973F8(s32);
+extern s32 func_08897434(s32);
 
 typedef struct {
     char unk0[0x6];

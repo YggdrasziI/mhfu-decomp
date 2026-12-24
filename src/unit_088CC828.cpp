@@ -105,7 +105,7 @@ extern Rec D_089B64A4;
 extern s32 sceKernelPowerTick(s32);
 extern void func_08813DAC(char *);
 extern s32 func_0884FA5C(char *, s32);
-extern s32 func_0884FAFC(char *, s32);
+extern void func_0884FAFC(char *, s32);
 extern s32 func_0884FB38(char *, s32);
 extern void func_0884D790(char *, s16, s32);
 extern s32 func_0886BF28(char *, u8 *);

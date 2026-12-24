@@ -57,7 +57,7 @@ typedef struct Obj {
 extern u32 *D_089CC000;
 
 extern void func_08862354(Mtx *, char *);
-extern s32 func_08862BB8(char *, s32, u32);
+extern void func_08862BB8(char *, s32, u32);
 extern void func_0886171C(char *, s32, char *, s32);
 
 static inline void mtx_identity(Mtx *dst) {

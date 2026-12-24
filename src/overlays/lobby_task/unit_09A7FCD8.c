@@ -9,7 +9,7 @@ typedef unsigned int u32;
 
 extern Unk089CC438 *D_089CC438;
 
-s32 func_09A7FCD8_lobby_task(char *self) {
+u8 func_09A7FCD8_lobby_task(char *self) {
     if (*(u8 *)(*(char **)(self + 4) + 0x480) == 4) {
         return (u32)(D_089CC438->unk44BD - 3) < 2;
     }

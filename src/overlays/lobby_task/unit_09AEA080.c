@@ -57,7 +57,7 @@ extern void func_08890E38(char *, s8);
 extern void func_08891474(char *, s16, s16, char *, ...);
 extern char *func_09A7B790_lobby_task(char *, u16);
 extern Item *func_09AEA638_lobby_task(char *, s32, s32 *);
-extern s32 func_09AEC400_lobby_task(char *, u16 *, u16);
+extern u8 func_09AEC400_lobby_task(char *, u16 *, u16);
 
 /* Page of seven items of one kind, with marks on the ones in use. */
 void func_09AEA080_lobby_task(char *self, s32 kind, s32 sel, s32 count, u16 *slots, s32 flags) {

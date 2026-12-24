@@ -85,11 +85,11 @@ extern VObj **D_09A4F060;
 
 extern s32 func_08865CB8(Obj *, s32, s32);
 extern void func_09C60E48(Obj *, s32, u8, Vec *, f32);
-extern u8 func_09A6DD70_game_task(Obj *, s16, s32);
+extern u8 func_09A6DD70_game_task(Obj *, s16, s16);
 extern void func_09A703C8_game_task(Obj *);
 extern void func_09A703A8_game_task(Obj *);
 extern s32 func_0888553C(s32, s32, u16, s32, u16);
-extern void func_09C556E0(Obj *, s32, s32, f32 *, s32, s32);
+extern s32 func_09C556E0(Obj *, s32, s32, f32 *, s32, s32);
 extern s32 func_088D6A1C(Obj *, s32);
 extern s16 func_09A6DEC0_game_task(Obj *);
 extern u8 func_088DAE98(Obj *, s32);

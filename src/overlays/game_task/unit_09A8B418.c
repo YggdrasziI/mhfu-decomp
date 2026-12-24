@@ -7,7 +7,7 @@ typedef short s16;
 typedef int s32;
 typedef float f32;
 
-extern void func_09C556E0(void *, s32, s32, f32 *, s32, s32);
+extern s32 func_09C556E0(void *, s32, s32, f32 *, s32, s32);
 
 void func_09A8B418_game_task(char *arg0)
 {

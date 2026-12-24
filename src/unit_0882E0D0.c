@@ -26,7 +26,7 @@ extern u8 func_088269C0(char *, u16);
 extern s32 func_088303B8(char *, u8, s32);
 extern void func_0882BE60(char *, u16, u16, u16, u16, u8, u8, u8, s32);
 extern void func_0882C3D0(char *, u16, u16, u16, u16, u8, u8, u8, s32, s32);
-extern s32 func_0882AF70(char *, u16, u16, u16, u16, s32);
+extern void func_0882AF70(char *, u16, u16, u16, u16, s32);
 
 void func_0882E0D0(char *arg0, u16 idx, u16 x, u16 y, u16 w, u16 h, s8 mode) {
     s32 col;

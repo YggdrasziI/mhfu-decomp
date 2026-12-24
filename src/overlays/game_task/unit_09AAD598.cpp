@@ -113,7 +113,7 @@ extern char D_09BB7B48_game_task[];
 
 extern u16 func_088900C4(char *, s32);
 extern s32 func_09CACF28(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
-extern void func_09CADE18(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
+extern s32 func_09CADE18(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
 extern s32 func_09CAE3D0(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
 
 void func_09AAD598_game_task(Obj *o) {

@@ -29,7 +29,7 @@ extern u8 D_09B02D38_lobby_task[];
 
 extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_09A78F30_lobby_task(char *, s8);
-extern char *func_09A7B7D0_lobby_task(s32, u16);
+extern char *func_09A7B7D0_lobby_task(s32, s32);
 extern void func_09A7B7F0_lobby_task(s32, s32, s32);
 
 static inline s32 is_on(char *r) {

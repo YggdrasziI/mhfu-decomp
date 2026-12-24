@@ -24,7 +24,7 @@ extern Node *func_0889F444(void);
 extern Node *func_0889F47C(void);
 extern s32 func_0889F42C(void);
 extern s32 func_0889F438(void);
-extern int sceKernelCpuResumeIntr(s32);
+extern void sceKernelCpuResumeIntr(s32);
 extern s32 sceKernelCpuSuspendIntr(void);
 
 s32 func_088A1554(char *arg0) {

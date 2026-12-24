@@ -91,7 +91,7 @@ extern char *func_0885C968(char *, u8, u16);
 extern void func_08890E38(char *, s8);
 extern void func_088920A8(char *, s16, s16, char *, ...);
 extern char *func_09A7B790_lobby_task(char *, u16);
-extern s32 func_09AEC400_lobby_task(char *, u16 *, s32);
+extern u8 func_09AEC400_lobby_task(char *, u16 *, s32);
 
 /* Window of one equipment set: the weapon, then the five armour pieces. */
 void func_09AE9BD8_lobby_task(char *self, u16 *slots, s32 page, s32 sel, s32 count, s32 flags) {

@@ -10,7 +10,7 @@ typedef int s32;
 extern int sceKernelWaitEventFlag(s32, s32, s32, s32, s32);
 extern int sceKernelClearEventFlag(s32, s32);
 extern int sceKernelSetEventFlag(s32, s32);
-extern void sceKernelDcacheWritebackAll(void);
+extern s32 sceKernelDcacheWritebackAll(void);
 extern void memcpy(void *, void *, s32);
 extern s32 func_0884E7FC(char *, char *);
 extern void func_0884E998(char *, char *);

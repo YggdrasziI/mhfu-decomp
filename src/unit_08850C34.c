@@ -20,7 +20,7 @@ typedef struct {
     Unk4A0Ent ent[1];
 } Unk4A0;
 
-s32 func_08850C34(char *arg0, u16 idx, u8 x, u8 y) {
+u8 func_08850C34(char *arg0, u16 idx, u8 x, u8 y) {
     Unk4A0 *p = (Unk4A0 *)(arg0 + 0x4A0);
 
     if (idx == 0xFFFF) {

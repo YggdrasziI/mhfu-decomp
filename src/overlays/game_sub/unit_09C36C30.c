@@ -50,7 +50,7 @@ extern void func_09C38658_game_sub(char *e, Rec **prec);
 extern void func_09C37798_game_sub(char *e, Rec *rec, Hit *hit);
 extern s32 func_09C346C8_game_sub(Vec *a, Vec *b, Vec *out, f32 *outd, f32 r1, f32 r2);
 extern void func_09C344D8_game_sub(Vec *src, void *dst);
-extern s32 func_09C35D88_game_sub(void *seg, Vec *b, Vec *out, f32 *outd, f32 r);
+extern u8 func_09C35D88_game_sub(void *seg, Vec *b, Vec *out, f32 *outd, f32 r);
 extern f32 func_09C3DA00_game_sub(void *a, Vec *p);
 
 static inline char *get_entry(char *base, s32 i) {

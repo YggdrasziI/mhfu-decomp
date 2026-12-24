@@ -34,7 +34,7 @@ extern s32 D_09A4F0C4;
 extern s32 func_088DCEBC(s32, u8);
 extern u8 func_0885B160(s32, s32, Entry *, s32);
 
-s32 func_0885B3A0(s32 arg0, s32 arg1, s32 arg2, s32 mode) {
+u8 func_0885B3A0(s32 arg0, s16 arg1, s32 arg2, s32 mode) {
     void *p;
     s32 a;
     Entry *e;

@@ -46,7 +46,7 @@ extern u8 func_0884FA5C(char *, s32);
 extern s32 func_088855C4(s32, s32, s32, s32);
 extern void func_08885494(s32, s32, s32, s32, s32);
 extern s32 func_088C6BCC(s32, s32, s32, s32, s32, s32, char *, s32);
-extern void func_08897BD8(Vec *, Vec *, Vec *);
+extern s32 func_08897BD8(Vec *, Vec *, Vec *);
 
 static inline void vec_sub(Vec *dst, Vec *a, Vec *b) {
     asm {

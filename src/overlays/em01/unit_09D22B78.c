@@ -30,16 +30,16 @@ extern void func_09AC8CF8(char *, s32 *);
 extern void func_09AC8DE0(char *, s32 *);
 extern void func_09D2D300_em01(char *);
 extern char *func_088DCEBC(s32, s32);
-extern void func_09AB9FC8(char *, u8, Vec *, s32);
+extern s32 func_09AB9FC8(char *, u8, Vec *, s32);
 extern void func_08865C2C(char *, Vec *, u16, Vec *);
 extern s32 func_08864408(f32, char *, s32);
 extern void func_09D2E7F8_em01(char *, s32, f32);
 extern void func_09AC5228(char *, s32, s32, s32);
-extern void func_09AD9B50(char *, u16, s32);
+extern u8 func_09AD9B50(char *, u16, s32);
 extern void func_09ACF6B0(char *, s32 *, f32, f32);
 extern s32 func_09D2D1A0_em01(char *);
 extern void func_09D1A350_em01(char *, s16, s32);
-extern s32 func_09AD0888(char *);
+extern u8 func_09AD0888(char *);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {

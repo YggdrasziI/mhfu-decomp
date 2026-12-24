@@ -44,7 +44,7 @@ extern u16 *func_09A7FCD0_lobby_task(char *);
 extern char *func_08851528(char *, u16);
 extern s32 func_09A65CE8_lobby_task(Shop *, u16);
 extern s32 func_09A80100_lobby_task(char *, s32);
-extern s32 func_09A80130_lobby_task(char *, s32);
+extern u8 func_09A80130_lobby_task(char *, s32);
 extern u8 func_0885C5CC(char *, s32);
 extern u8 func_09A65450_lobby_task(Shop *, u32);
 extern u8 func_09A65D40_lobby_task(Shop *, u16, s8);

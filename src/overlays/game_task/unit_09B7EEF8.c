@@ -30,7 +30,7 @@ extern char *D_09D1A060;
 extern XZ *D_09C01470_game_task[];
 extern u16 func_088900C4(char *, s32);
 extern void func_09B77C58_game_task(char *, char *);
-extern void func_08897BD8(Vec *, Vec *, Vec *);
+extern s32 func_08897BD8(Vec *, Vec *, Vec *);
 extern f32 func_09C3FB70(char *, Vec *, Vec *);
 extern void func_09C5B9C8(Vec *, s32, s32, f32);
 

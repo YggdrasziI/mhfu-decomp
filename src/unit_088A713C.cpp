@@ -23,9 +23,9 @@ extern char *D_089CC01C;
 extern char *D_089CC434;
 extern char *D_08A631A0;
 extern void func_0884D754(void *, s16, s8, s32);
-extern int func_08890144(void *, s32, s32);
+extern void func_08890144(void *, s32, s32);
 extern s32 func_088901E0(void *, s32);
-extern int func_088901F8(void *, s32, s32);
+extern void func_088901F8(void *, s32, s32);
 extern s32 func_08890284(void *, s32, s32);
 
 void func_088A713C(char *arg0, s32 arg1) {

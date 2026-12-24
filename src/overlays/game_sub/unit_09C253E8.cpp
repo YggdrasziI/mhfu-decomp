@@ -82,7 +82,7 @@ extern void func_0882FA24(Box *, Style *, char *, s32, s32);
 extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
 extern void func_08890E38(char *, s8);
 extern void func_08891474(char *, s32, s32, char *, ...);
-extern int func_088915B0(char *, s32, s16, s8, char *, ...);
+extern void func_088915B0(char *, s32, s16, s8, char *, ...);
 
 static inline char *slot(char *base, u8 k)
 {

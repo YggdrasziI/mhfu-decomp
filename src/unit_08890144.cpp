@@ -19,8 +19,8 @@ extern s32 D_09A4F0D0;
 extern V34 *D_089CC434;
 
 extern s32 func_088DE014(s32, s32);
-extern void func_088DDD9C(s32, s32, s32, s32);
-extern void sceKernelDcacheWritebackAll(void);
+extern s32 func_088DDD9C(s32, s32, s32, s32);
+extern s32 sceKernelDcacheWritebackAll(void);
 
 void func_08890144(s32 arg0, s32 arg1, s32 arg2) {
     s32 entry;

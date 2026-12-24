@@ -39,9 +39,9 @@ extern s32 func_08864408(float, char *, s32);
 extern void func_088D18F0(char *, float *, s32);
 extern void func_08865044(char *, float *, s32, Vec *, Vec *, Vec *);
 extern char *func_08865F68(char *, s32);
-extern void func_08897BD8(Vec *, Vec *, Vec *);
+extern s32 func_08897BD8(Vec *, Vec *, Vec *);
 extern void func_088629DC(char *, u16, u8, u8, u8);
-extern void func_09A97F70_game_task(char *, Mtx *, u8, s32);
+extern void func_09A97F70_game_task(char *, Mtx *, u8, s16);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {

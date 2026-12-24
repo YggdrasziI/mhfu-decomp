@@ -15,7 +15,7 @@ extern s32 func_088D27F4(char *);
 extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
 extern s32 func_09A6F598_game_task(u8 *, s32);
 extern s32 func_09B67BE8_game_task(char *);
-extern void func_09C556E0(char *, s32, s32, f32 *, s32, s32);
+extern s32 func_09C556E0(char *, s32, s32, f32 *, s32, s32);
 
 static inline u16 cur_id(char *g) {
     return *(u16 *)(g + 0x6AF0E);

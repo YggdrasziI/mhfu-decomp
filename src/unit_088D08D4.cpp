@@ -58,11 +58,11 @@ extern u32 *D_089CC000;
 extern float D_089AF984[];
 extern u8 D_089AF9C8[][2];
 
-extern s32 func_08862800(char *, s32, u8, u8, u8);
-extern s32 func_088629DC(char *, s32, u8, u8, u8);
-extern s32 func_08862BB8(char *, s32, u32);
+extern void func_08862800(char *, s32, u8, u8, u8);
+extern void func_088629DC(char *, s32, u8, u8, u8);
+extern void func_08862BB8(char *, s32, u32);
 extern s32 func_088CF094(char *arg0, u8 *arg1, u8 arg2);
-extern s32 func_088D1BA8(char *);
+extern u8 func_088D1BA8(char *);
 
 static inline float sin_vfpu(float x) {
     float r;

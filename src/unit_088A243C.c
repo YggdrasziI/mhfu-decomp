@@ -120,9 +120,9 @@ extern s32 D_089B24D4;
 
 extern float cosf(float);
 extern float sinf(float);
-extern void func_088979B4(s32, s32, s32);
+extern s32 func_088979B4(s32, s32, s32);
 extern int func_08897A08(s32, s32);
-extern void func_08897AE0(s32, s32, s32, char *);
+extern s32 func_08897AE0(s32, s32, s32, char *);
 extern s32 func_08897B84(s32);
 extern void func_088A177C(char *);
 extern void func_088A178C(char *);

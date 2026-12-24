@@ -7,7 +7,7 @@ typedef short s16;
 typedef int s32;
 
 extern s32 D_08A62D8C;
-extern int func_08882D20(s32, s32, s16);
+extern void func_08882D20(s32, s32, s16);
 
 void func_08885E3C(char *arg0, s16 arg1) {
     func_08882D20(D_08A62D8C, 1, arg1);

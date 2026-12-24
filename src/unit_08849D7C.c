@@ -44,7 +44,7 @@ extern char D_0893B64C[];
 extern char D_0893B780[];
 
 extern char *func_09A63198(s32, u16);
-extern int func_088915B0(char *, s16, s16, s32, char *, ...);
+extern void func_088915B0(char *, s16, s16, s32, char *, ...);
 extern u8 func_0884FA5C(char *, s32);
 extern void func_08890E38(char *, s8);
 extern void func_0881A8F8(char *, s16, s16, u8);
@@ -58,7 +58,7 @@ extern s32 func_08872DC4(char *, s32);
 extern s16 func_08872DD4(char *, s32);
 extern s32 func_08872DE4(char *, s32);
 extern s16 func_0886C768(char *, s32, s32);
-extern s16 func_0886E578(char *, s32, u16);
+extern s32 func_0886E578(char *, s32, u16);
 extern int sprintf(char *, char *, ...);
 extern s32 func_0886F78C(char *);
 extern char *func_088298E4(char *);

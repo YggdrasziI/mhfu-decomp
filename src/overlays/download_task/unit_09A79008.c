@@ -15,9 +15,9 @@ extern void *func_08907790(s32);
 extern void func_089079D0(s32);
 extern void func_08907DD0(s32, s32);
 extern void func_08907CEC(s32);
-extern void func_0890A760(s32);
+extern s32 func_0890A760(s32);
 extern void func_08907DA4(s32, s32);
-extern void sceKernelDcacheWritebackAll(void);
+extern s32 sceKernelDcacheWritebackAll(void);
 extern void func_08907A84(s32, s32, s32, void *, void *);
 extern void func_08907A28(s32);
 

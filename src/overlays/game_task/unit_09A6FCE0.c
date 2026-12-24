@@ -17,7 +17,7 @@ extern s32 func_08865CB8(char *, s32, s32);
 extern u16 func_09AACFC8_game_task(char *);
 extern s32 func_08872E2C(char *, s32);
 extern s32 func_08872E90(char *, s32);
-s32 func_09A6FCE0_game_task(char *arg0)
+u8 func_09A6FCE0_game_task(char *arg0)
 {
     u8 id;
     u8 cur;

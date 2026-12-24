@@ -58,7 +58,7 @@ extern Page D_09B02BD0_lobby_task[];
 extern u8 func_0884FB38(char *, s32);
 extern u8 func_09A5FB78_lobby_task(Menu *, Entry *);
 
-s32 func_09A5FAB8_lobby_task(Menu *arg0, s32 arg1) {
+u8 func_09A5FAB8_lobby_task(Menu *arg0, s32 arg1) {
     Page *page;
     Entry *e;
     s32 i;

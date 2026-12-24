@@ -54,7 +54,7 @@ extern void memset(void *, s32, s32);
 extern void func_088AEF64(char *);
 extern char *func_088B03CC(char *, char *);
 extern void func_088AEF98(Info14 *);
-extern s32 func_088B7C7C(s32, Addr8 *, Info14 *);
+extern s32 func_088B7C7C(u16, Addr8 *, Info14 *);
 extern s32 func_088B3424(Addr8 *);
 extern s32 func_088B6768(Addr8 *);
 extern void func_088B5380(Buf14 *, Addr8 *, u16);

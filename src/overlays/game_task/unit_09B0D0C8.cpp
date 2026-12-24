@@ -66,7 +66,7 @@ extern char *D_089CC438;
 extern Vec D_09BDA8D0_game_task;
 
 void func_09AD8638_game_task(Obj *o);
-void func_09AD8778_game_task(Obj *o, s32 a);
+void func_09AD8778_game_task(Obj *o, u8 a);
 void func_09AC5520_game_task(Obj *self, s32 id, s32 a2, s32 a3, s32 i);
 void func_09AC9A58_game_task(Obj *o);
 void func_09ACC3A0_game_task(Obj *o);

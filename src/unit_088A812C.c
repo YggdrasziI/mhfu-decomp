@@ -15,7 +15,7 @@
 extern int memcpy(void *, void *, s32);
 extern int memmove(void *, void *, s32);
 extern s32 func_088A7860(Session *);
-extern void func_088A7F6C(Session *);
+extern s32 func_088A7F6C(Session *);
 extern s32 func_088AA9B4(s32, char *);
 extern s32 func_088AD0D4(s32);
 extern s32 func_088AAD58(s32, u8 *, s16);

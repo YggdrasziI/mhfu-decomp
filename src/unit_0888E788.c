@@ -14,7 +14,7 @@ typedef struct {
 } __attribute__((aligned(16))) Vec;
 
 extern char *D_089CBBE4;
-extern void func_08897BD8(Vec *arg0, Vec *arg1, Vec *arg2);
+extern s32 func_08897BD8(Vec *arg0, Vec *arg1, Vec *arg2);
 extern char *func_0888E218(char *arg0);
 
 static inline void xform(Vec *v, char *m) {

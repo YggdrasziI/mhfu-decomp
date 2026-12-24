@@ -17,7 +17,7 @@ extern char *D_08A631A8;
 extern void func_0882C7B4(char *, u16, u16, s16, s16, u8, u8, u8, u8, s32, s32);
 extern int sprintf(char *, char *, ...);
 extern void func_08890DE8(char *, s8, u8);
-extern int func_088915B0(char *, s16, s16, s32, char *, ...);
+extern void func_088915B0(char *, s16, s16, s32, char *, ...);
 
 void func_08832CE4(char *arg0, s16 arg1, s16 arg2, u32 arg3, u32 arg4, s32 arg5) {
     char buf[16];

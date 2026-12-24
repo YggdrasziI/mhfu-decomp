@@ -12,7 +12,7 @@ typedef struct Point {
     s32 time;
 } Point;
 
-extern void func_09ABD3B8_lobby_task(char *, s32, s32);
+extern void func_09ABD3B8_lobby_task(char *, s32, u16);
 extern void func_09ABEBF0_lobby_task(char *, s32);
 
 void func_09ABF850_lobby_task(char *o) {

@@ -41,7 +41,7 @@ extern s32 __ptmf_test(f32 *);
 extern u16 func_088900C4(char *, s32);
 extern f32 func_09C3FB70(char *, Vec *, Vec *);
 extern void func_09C7F4F0(Vec *, s32, s32, u16, f32, s32);
-extern void func_09C7F568(Vec *, s32, s32, f32, s32);
+extern void func_09C7F568(Vec *, u8, u8, f32, u8);
 extern void func_09C670A8(Vec *, s32, s32, f32, Vec *);
 extern void func_09B7F490_game_task(char *, s32, Vec *);
 

@@ -39,10 +39,10 @@ struct Obj {
 };
 
 extern "C" {
-void func_09AD8778(Obj *o, u8 v);
+void func_09AD8778(Obj *o, s32 v);
 void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
 void func_09AC73B0(Obj *o, s32 i);
-void func_09ACF510(Obj *o, s16 n);
+void func_09ACF510(Obj *o, s32 n);
 void func_09AD4E58(Obj *o);
 
 void func_09D1F940_em17(Obj *obj) {

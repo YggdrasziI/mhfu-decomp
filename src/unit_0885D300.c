@@ -70,8 +70,8 @@ extern s8 D_08973845[];
 
 extern s16 func_0885CE38(s32, Item *);
 extern s32 func_0885EAA4(s32, Item *);
-extern s16 func_0885DB70(s32, u8, u16, s32);
-extern s16 func_0885DBD0(s32, u8, u16, s32);
+extern s16 func_0885DB70(s32, u16, u16, u16);
+extern s16 func_0885DBD0(s32, u16, u16, u16);
 
 #define COPY(d, s) ((d)->unk0 = (s)->unk0, (d)->unk1 = (s)->unk1, (d)->unk2 = (s)->unk2, (d)->unk4 = (s)->unk4, (d)->unk6 = (s)->unk6)
 

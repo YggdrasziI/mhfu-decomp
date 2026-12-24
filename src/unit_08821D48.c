@@ -57,7 +57,7 @@ static inline void stepB(char *dst, char *src, u8 prev, u8 cur, u8 *v) {
     }
 }
 
-void func_08821D48(char *arg0, s16 x, s16 y, u8 *p, u32 mask, u32 mask2, s32 arg6, s32 flag) {
+void func_08821D48(char *arg0, s16 x, s16 y, u8 *p, u32 mask, u32 mask2, s32 arg6, u8 flag) {
     union { u8 v[4]; s32 w; } u;
     char b[0x20];
     char a[0x20];

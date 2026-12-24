@@ -32,9 +32,9 @@ typedef struct {
 
 extern s32 D_08A62C40;
 extern u8 func_08859848(s32, s32, s32, s32, s32, Tex *);
-extern u8 func_08811E18(s32, s32, u16, u16, u16, u16, s32);
+extern s32 func_08811E18(s32, s32, u16, u16, u16, u16, s32);
 extern u8 func_088125A4(s32, u8, Surface *);
-extern int func_08812264(s32, u8);
+extern void func_08812264(s32, u8);
 extern s32 func_08859480(s32, u32 *, s32, s32);
 
 u8 func_0881263C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {

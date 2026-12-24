@@ -11,7 +11,7 @@ typedef unsigned char u8;
 extern s32 D_09A4F0C4;
 
 extern char *func_088DCEBC(s32, s32);
-extern s32 *func_09AD2B18_game_task(char *self, s32 k, u8 i);
+extern s32 *func_09AD2B18_game_task(char *self, u8 k, u8 i);
 extern void func_09AD29F8_game_task(char *self, s32 a, s32 b, u8 i);
 
 void func_09AD2960_game_task(char *self) {

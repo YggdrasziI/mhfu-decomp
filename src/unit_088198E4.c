@@ -51,13 +51,13 @@ extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
 extern void func_0882FB38(char *, Box *, u16, u16, s32, s32);
 extern s32 func_08828EEC(char *);
 extern s32 func_08828F14(char *, u16);
-extern s16 func_08828F3C(char *, Entry *);
-extern s32 func_0885B3A0(char *, s16, s32, s32);
+extern s32 func_08828F3C(char *, Entry *);
+extern u8 func_0885B3A0(char *, s16, s32, s32);
 extern s32 func_0885B5B8(char *, s32, s32, s32, s32, s32);
 extern void func_08890E38(char *, s8);
 extern void func_08890DFC(char *, s16, s16);
-extern int func_0889134C(char *, char *, ...);
-extern void func_08819CF8(char *, s32);
+extern void func_0889134C(char *, char *, ...);
+extern void func_08819CF8(char *, u8);
 
 /* y is read before the row pointer is set, and the pointer is set in the
  * for header after the counter: this gives the parameters the saved

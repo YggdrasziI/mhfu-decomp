@@ -55,7 +55,7 @@ extern s32 sceKernelGetThreadExitStatus(s32);
 extern s32 sceKernelDelayThread(u32);
 extern s32 sceKernelDeleteThread(s32);
 extern s32 sceKernelExitThread(s32);
-extern void sceKernelDcacheWritebackAll(void);
+extern s32 sceKernelDcacheWritebackAll(void);
 
 s32 func_088EF55C(s32 arg0) {
     s32 size;

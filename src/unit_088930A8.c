@@ -17,7 +17,7 @@ typedef struct {
 } Entry;
 
 extern void memset(void *, s32, s32);
-extern void func_08893198(char *, s32);
+extern s32 func_08893198(char *, s32);
 
 void func_088930A8(char *arg0) {
     Entry *e;

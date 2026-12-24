@@ -6,7 +6,7 @@
 typedef signed short s16;
 typedef unsigned char u8;
 
-int func_09A6E5A8_game_task(u8 *p)
+u8 func_09A6E5A8_game_task(u8 *p)
 {
     u8 kind;
 

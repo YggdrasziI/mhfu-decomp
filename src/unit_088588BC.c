@@ -22,7 +22,7 @@ typedef struct {
 
 extern int sceRtcGetCurrentClockLocalTime(ScePspDateTime *);
 
-void func_088588BC(s32 arg0, char *arg1, s16 arg2, s16 arg3) {
+void func_088588BC(s32 arg0, char *arg1, s16 arg2, u16 arg3) {
     ScePspDateTime t;
 
     *(s16 *)(arg1 + 4) = arg2;

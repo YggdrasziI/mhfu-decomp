@@ -30,8 +30,8 @@ extern char *D_089CBBEC;
 extern char *D_08A631A0;
 extern char *D_09B23820_lobby_task;
 
-extern s32 func_0882AF70(char *, s32, s32, s32, s32, s32);
-extern s32 func_0882A9DC(char *, s32, s32, s32);
+extern void func_0882AF70(char *, s32, s32, s32, s32, s32);
+extern void func_0882A9DC(char *, s32, s32, s32);
 extern void func_0882D8DC(char *, u16, u16, u16, u16, u8, u8, u8, u8);
 extern s8 func_09A884C8_lobby_task(char *, char *);
 extern void func_09A8DA10_lobby_task(char *, s8);

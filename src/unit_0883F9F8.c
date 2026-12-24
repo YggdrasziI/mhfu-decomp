@@ -15,7 +15,7 @@ extern void func_08840338(char *);
 extern void func_088405E4(char *);
 extern void func_08841100(char *);
 extern void func_08841520(char *);
-extern int func_08841908(char *);
+extern void func_08841908(char *);
 extern void func_08842628(char *);
 extern void func_088428EC(char *);
 extern s32 func_088567B4(void *);

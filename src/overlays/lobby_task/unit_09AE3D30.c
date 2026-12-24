@@ -39,7 +39,7 @@ extern s32 D_09B0AE50_lobby_task;
 
 extern char D_089AC604[];
 
-extern void func_08819CF8(char *, s32);
+extern void func_08819CF8(char *, u8);
 extern char *func_08851528(char *, u16);
 extern char *func_0885151C(char *, u16);
 extern s32 func_0885C33C(char *, u16);
@@ -59,7 +59,7 @@ extern void func_09AE6AC0_lobby_task(char *);
 extern void func_09AE49D0_lobby_task(char *, s16, s16, s8, u16, s32);
 extern void func_09AE4800_lobby_task(char *, s16, s16, u16, u16, u8);
 
-extern int func_088915B0(char *, s32, s32, s8, char *, ...);
+extern void func_088915B0(char *, s32, s32, s8, char *, ...);
 #define SYS(id) func_0885151C(D_089CC438, id)
 #define LINE(n) (panel.y + panel.line * (n))
 

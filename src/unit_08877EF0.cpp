@@ -56,9 +56,9 @@ extern u16 D_089B53EC;
 extern char *func_0882FD68(char *, s32);
 extern void func_08890E38(char *, s8);
 extern void func_08890DE8(char *, s8, u8);
-extern int func_08890E08(char *, s32);
+extern void func_08890E08(char *, s32);
 extern void func_08825DA8(char *);
-extern int func_08832548(char *, s32);
+extern void func_08832548(char *, s32);
 extern void func_0882DCA0(char *, u16, u16, u16, u16, s32);
 extern char *func_09A63198(s32, u16);
 extern void func_0887941C(char *, s32, char *);
@@ -72,11 +72,11 @@ extern float func_08850158(char *, u8, s32);
 extern u16 func_0885028C(char *, u8, s32);
 extern u16 func_08850338(char *, u8, s32);
 extern void func_08891474(char *, s32, s32, char *, ...);
-extern s32 func_0882A9DC(char *, u16, u16, s32);
+extern void func_0882A9DC(char *, u16, u16, s32);
 extern void func_088920A8(char *, s32, s32, char *, ...);
-extern s32 func_0882AF70(char *, u16, u16, u16, u16, s32);
-extern s32 func_0882FE34(char *, u16, u16, u8, u8);
-extern void func_0881A7A4(char *, char *, s32, s32, s32);
+extern void func_0882AF70(char *, u16, u16, u16, u16, s32);
+extern void func_0882FE34(char *, u16, u16, u8, u8);
+extern s16 func_0881A7A4(char *, char *, s32, s32, s16);
 
 void func_08877EF0(char *arg0) {
     char text[0x100];

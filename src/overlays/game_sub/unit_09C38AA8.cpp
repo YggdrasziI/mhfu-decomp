@@ -108,7 +108,7 @@ extern u8 func_09C3B6C0_game_sub(Ctx *, s32);
 extern u8 func_09C3B728_game_sub(Ctx *, s32, s32);
 extern s32 func_09C3B760_game_sub(Ctx *, Loc *, Buf *, Vec *);
 extern void func_09C3B6F8_game_sub(Ctx *, s32);
-extern void func_09C3C1B8_game_sub(Ctx *, Loc *, Vec *, u8 *);
+extern s8 func_09C3C1B8_game_sub(Ctx *, Loc *, Vec *, u8 *);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     asm {

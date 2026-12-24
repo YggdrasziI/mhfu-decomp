@@ -74,7 +74,7 @@ typedef struct Npc {
 extern u8 *D_09B22D70_lobby_task;
 extern Step *D_09B09C30_lobby_task;
 extern Step *D_09B09C38_lobby_task;
-extern void func_09ABD3B8_lobby_task(Npc *, s32, s32);
+extern void func_09ABD3B8_lobby_task(Npc *, s32, u16);
 
 void func_09ACB228_lobby_task(Npc *self) {
     if (D_09B22D70_lobby_task[0x1C] == 2) {

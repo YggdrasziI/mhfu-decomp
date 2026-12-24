@@ -277,7 +277,7 @@ void func_09AD8768(void *o);
 void func_09AD8778(void *o, s32 a);
 void func_09AD8880(char *, s32, char *);
 s32 func_09AD95B8(char *, u16, u16, u16, u16);
-void func_09AD9B50(char *, u16, s32);
+u8 func_09AD9B50(char *, u16, s32);
 void func_09B63D30(char *, char *, s32, s32, s32, s32, s32);
 void func_09C6F220(char *, s32, s32);
 void func_09C7F280(char *, s32, s32, s32);

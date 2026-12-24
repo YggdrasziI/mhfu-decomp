@@ -9,7 +9,7 @@ typedef unsigned int u32;
 typedef int s32;
 
 extern s32 func_08865CB8(UnkObj_A *, s32, s32);
-extern s32 func_088DAC58(UnkObj_A *);
+extern u8 func_088DAC58(UnkObj_A *);
 
 s32 func_09A6F6B0_game_task(UnkObj_A *o) {
     s32 ret;

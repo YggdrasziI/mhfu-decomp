@@ -27,7 +27,7 @@ extern u8 func_0890A588(void *, s32, s32, s32, s32, s32);
 extern u8 *func_08909674(void *, s32, s32);
 extern u8 func_0890A310(void *, s32, s32, s32, s32, s32, s32);
 extern u8 *func_089095FC(void *, s32, s32);
-extern void sceKernelDcacheWritebackAll(void);
+extern s32 sceKernelDcacheWritebackAll(void);
 extern s32 inflateEnd(void *);
 extern void func_09A62D08_download_task();
 extern void func_09A62DF0_download_task();

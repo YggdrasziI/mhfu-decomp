@@ -66,7 +66,7 @@ static inline u8 is_far(char *o) {
     return 1;
 }
 
-s32 func_09B8BB40_game_task(char *o, Vec *out, s16 idx) {
+u8 func_09B8BB40_game_task(char *o, Vec *out, s16 idx) {
     s16 cur[2];
     s16 used[2];
     s16 sel;

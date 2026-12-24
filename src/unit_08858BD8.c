@@ -47,7 +47,7 @@ typedef struct {
     u16 unk6;
 } Key;
 
-s32 func_08858BD8(Owner *arg0, Key *arg1) {
+u8 func_08858BD8(Owner *arg0, Key *arg1) {
     u32 i;
 
     if (arg1->unk4 > 4) {

@@ -84,10 +84,10 @@ extern char D_09CF8440_game_sub[];
 extern char D_09CF8468_game_sub[];
 
 extern s32 func_088900C4(char *, s32);
-extern void func_08897BD8(Vec *, Vec *, Vec *);
-extern void func_09CAE3D0_game_sub(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
-extern void func_09CADE18_game_sub(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
-extern void func_09CAD4A8_game_sub(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, Vec *, Vec *, char *, char *);
+extern s32 func_08897BD8(Vec *, Vec *, Vec *);
+extern s32 func_09CAE3D0_game_sub(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
+extern s32 func_09CADE18_game_sub(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
+extern s32 func_09CAD4A8_game_sub(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, Vec *, Vec *, char *, char *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {

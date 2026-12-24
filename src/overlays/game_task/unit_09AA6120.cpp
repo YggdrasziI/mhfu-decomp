@@ -61,7 +61,7 @@ extern "C" s32 func_088568AC(char *, u16);
 extern "C" s32 func_08856920(char *, u16);
 extern "C" s32 func_088D722C(char *);
 extern "C" char *func_0885151C(char *, u16);
-extern "C" void func_088307BC(char *, char *);
+extern "C" u8 func_088307BC(char *, char *);
 extern "C" u8 func_08830728(char *, s8, s16, s16);
 extern "C" void func_09A67778_game_task(char *, u16, s32, s32);
 

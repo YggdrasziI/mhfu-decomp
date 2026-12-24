@@ -18,7 +18,7 @@ typedef struct {
     u32 nz;
 } Dims;
 
-s32 func_09C41468_game_sub(char *p, f32 *a, f32 *b, Dims *d, f32 r)
+u8 func_09C41468_game_sub(char *p, f32 *a, f32 *b, Dims *d, f32 r)
 {
     f32 xlo, xhi, xlim, zlo, zhi, zlim;
 

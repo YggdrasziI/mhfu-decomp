@@ -20,7 +20,7 @@ typedef struct Req {
     char pad2C[0x58];
 } Req;             /* 0x84 */
 
-void func_09A7D370_lobby_task(Req *arg0, s32 arg1, s32 arg2) {
+void func_09A7D370_lobby_task(Req *arg0, u8 arg1, u16 arg2) {
     s32 i;
 
     for (i = 0; i < 8; i++) {

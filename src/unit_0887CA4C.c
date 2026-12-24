@@ -22,11 +22,11 @@ extern Entry D_08930BDC[];
 extern char *D_08A62C7C;
 extern char *D_089CC438;
 
-extern s32 func_0886D644(char *, u16);
+extern s32 func_0886D644(char *, s16);
 extern u16 func_08850520(char *, u8);
 extern u16 func_0885028C(char *, u8, u8 *);
 
-s32 func_0887CA4C(char *unused) {
+u8 func_0887CA4C(char *unused) {
     s32 i;
     Entry *e;
     u8 buf;

@@ -21,7 +21,7 @@ extern int printf(char *, ...);
 extern s32 func_0889F0D8(s32, s32 *, s32);
 extern s32 func_088A1554(s32 *);
 extern s32 func_088A16A4(s32 *, void *);
-extern int sceKernelCpuResumeIntr(s32);
+extern void sceKernelCpuResumeIntr(s32);
 extern s32 sceKernelCpuSuspendIntr(void);
 
 static inline s32 locked(s32 *msg) {

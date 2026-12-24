@@ -69,7 +69,7 @@ extern u16 func_088900C4(char *, s32);
 extern f32 func_088526B4(char *);
 extern f32 func_088526F8(char *);
 extern s32 func_08866284(Owner *);
-extern void func_09ACB3E0(Owner *, s32, s8, s32, u8, Vec *, s32);
+extern void func_09ACB3E0(Owner *, s32, s32, s32, u8, Vec *, s32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {

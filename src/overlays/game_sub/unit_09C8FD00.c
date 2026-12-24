@@ -48,7 +48,7 @@ extern char *D_09C18FD0;
 extern void func_08865F24(Ent *, Vec *, s16);
 extern Mtx *func_08865F68(Ent *, s32);
 extern f32 func_09C3DA00_game_sub(char *, Vec *);
-extern s32 func_09C57070_game_sub(u8);
+extern u8 func_09C57070_game_sub(u8);
 extern u16 func_088900C4(char *, s32);
 extern s32 func_09C8FBF0_game_sub(Ent *, Vec *, u8);
 extern void func_09B63080(char *, Ent *, Vec *, s16);

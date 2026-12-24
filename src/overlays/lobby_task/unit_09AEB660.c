@@ -71,7 +71,7 @@ extern u32 func_088DCB00(void);
 extern char *func_09A7B790_lobby_task(char *, u16);
 extern void func_09AEBD28_lobby_task(char *, s32, s32, u8, u8, u8);
 extern void func_09AEBE60_lobby_task(char *, s32, s32, u8, u8, u8, u8);
-extern s32 func_09AEE410_lobby_task(char *, s32, u8, u16);
+extern s32 func_09AEE410_lobby_task(char *, u8, u8, s32);
 extern s32 func_09AEE5A8_lobby_task(char *, u8);
 
 static inline u8 flag(s32 m) {

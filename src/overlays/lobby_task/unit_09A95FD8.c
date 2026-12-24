@@ -50,7 +50,7 @@ extern void func_09A9EDF0_lobby_task(char *);
 extern s32 func_09A9F0C0_lobby_task(char *, s32);
 extern u8 func_09A9F888_lobby_task(char *, s32, s32);
 extern void func_09C19340(s32);
-extern u8 func_09C19580(s32, s32);
+extern u8 func_09C19580(s32, u16);
 extern void func_09C1C260(char *, s32, s32);
 extern void func_09C1C2E0(char *, s32, s32);
 extern char *func_09C1C3D8(char *, s32, s32);

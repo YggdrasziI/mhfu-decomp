@@ -5,7 +5,7 @@
 typedef int s32;
 typedef unsigned char u8;
 
-s32 func_09A62E58_lobby_task(char *arg0, u8 arg1) {
+u8 func_09A62E58_lobby_task(char *arg0, u8 arg1) {
     switch (arg1) {
     case 0:
     case 1:

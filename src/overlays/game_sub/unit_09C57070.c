@@ -8,7 +8,7 @@
 typedef unsigned char u8;
 typedef int s32;
 
-s32 func_09C57070_game_sub(u8 id) {
+u8 func_09C57070_game_sub(u8 id) {
     switch (id) {
     case 6:
     case 0x26:

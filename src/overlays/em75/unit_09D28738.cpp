@@ -63,7 +63,7 @@ extern char *D_09C18FD0;
 
 extern s32 func_08864348(f32, char *, s32);
 extern void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
-extern s32 func_09AD9A10(Obj *o, s32 arg1, u8 flags);
+extern u8 func_09AD9A10(Obj *o, s32 arg1, u8 flags);
 extern void func_09B661E8(s32 arg0, Obj *ent, s32 arg2);
 extern void func_09D26158_em75(Obj *p, s16 a1, s32 a2);
 extern s32 func_09D262C0_em75(Obj *p);

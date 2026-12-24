@@ -41,11 +41,11 @@ extern char *D_08A62D90;
 extern Item18 D_0899D198[];
 
 extern void func_088D5C74(char *, s32, s32, s32);
-extern s32 func_0884FBA4(char *, s32);
+extern void func_0884FBA4(char *, s32);
 extern s32 func_0887E9AC(s32, s32, s32);
-extern s32 func_0884FC0C(char *, s32);
+extern void func_0884FC0C(char *, s32);
 extern void func_08848620(char *);
-extern void func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern u8 func_0884FA5C(char *, s32);
 extern void func_088862A8(char *, s32);
 extern void func_08885E3C(char *, s16);

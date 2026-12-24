@@ -7,7 +7,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef struct { char b[2]; } E2;
 
-void func_0884FFE0(char *arg0, s32 arg1, u16 arg2) {
+void func_0884FFE0(char *arg0, u16 arg1, u16 arg2) {
     s32 temp_v1_i;
 
     temp_v1_i = (arg1 & 0xFFFF);

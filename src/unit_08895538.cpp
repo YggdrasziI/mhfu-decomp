@@ -14,7 +14,7 @@ typedef struct Obj {
 
 extern "C" {
 
-extern int func_08859C40(void *, Obj *);
+extern void func_08859C40(void *, Obj *);
 extern void func_08895644(char *, u8, Obj *);
 
 void func_08895538(char *arg0) {

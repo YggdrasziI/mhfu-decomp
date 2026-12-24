@@ -51,7 +51,7 @@ extern u8 D_09B0AD80_lobby_task[];
 
 extern int memset(void *, s32, s32);
 extern Obj *func_08859B44(void *, s32, s32);
-extern int func_08859C40(void *, Obj *);
+extern void func_08859C40(void *, Obj *);
 extern Obj *func_08864544(s32, Obj *);
 extern u16 func_088C722C(s32, s32, u16);
 extern s32 func_09C1B318(s32);

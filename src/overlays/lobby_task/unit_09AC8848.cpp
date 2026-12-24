@@ -67,7 +67,7 @@ extern VObj *func_088DCEBC(s32, s32);
 extern u16 func_088900C4(char *, s32);
 extern void func_0884FAC4(char *, s32);
 extern void func_09ABD108_lobby_task(Actor *, s32, s32, s32, s32);
-extern void func_09ABD3B8_lobby_task(Actor *, s32, s32);
+extern void func_09ABD3B8_lobby_task(Actor *, s32, u16);
 extern void func_09C97E60(Actor *, s32);
 
 void func_09AC8848_lobby_task(Actor *self) {

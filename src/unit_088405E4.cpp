@@ -45,10 +45,10 @@ extern u16 D_0893B58C;
 extern u16 D_0893B58E;
 extern u16 D_0893B592;
 
-extern u32 func_08840C24(char *, s16);
+extern u32 func_08840C24(char *, s32);
 extern u32 func_08840E30(char *);
 extern u32 func_08840F30(char *, s16);
-extern s32 func_0882A9DC(char *, u16, u16, s32);
+extern void func_0882A9DC(char *, u16, u16, s32);
 extern void func_0882AC18(char *, u16, u16, u16, u16, s32);
 extern void func_0882D6F0(char *, u16, u16, u16, u16, u8, u8, u8);
 extern s32 func_09A6A708(char *);

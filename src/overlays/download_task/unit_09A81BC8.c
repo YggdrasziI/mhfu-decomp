@@ -14,7 +14,7 @@ extern char *D_09AAD6E0_download_task;
 
 extern char D_09A9DE20_download_task[];
 extern s32 func_09A6D568_download_task(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j, s32 k, s32 l, s32 m);
-extern void func_09A83DE8_download_task(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i);
+extern void func_09A83DE8_download_task(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s16 i);
 
 void func_09A81BC8_download_task(u8 *p, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s16 h) {
     s32 r;

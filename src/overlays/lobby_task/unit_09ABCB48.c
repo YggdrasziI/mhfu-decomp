@@ -29,7 +29,7 @@ extern char *D_09B22D70_lobby_task;
 extern u8 func_09A794C8_lobby_task(char *);
 extern u8 func_0884FB38(char *, s32);
 extern void func_09CA7538(UnkObj_A *, f32);
-extern u8 func_09C19580(s32, s32);
+extern u8 func_09C19580(s32, u16);
 
 void func_09ABCB48_lobby_task(UnkObj_A *self) {
     switch (*(u8 *)((char *)self + 0x480)) {

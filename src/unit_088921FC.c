@@ -16,14 +16,14 @@ extern char D_089AD274[];
 
 extern void strncpy(char *, char *, s32);
 extern void memset(void *, s32, s32);
-extern char *func_08894B0C(char *, char *, s16 *, s32, s32);
-extern int func_0889134C(char *, char *, ...);
+extern char *func_08894B0C(char *, char *, s16 *, s16, s32);
+extern void func_0889134C(char *, char *, ...);
 extern void func_08890DFC(char *, s16, s32);
 extern void func_08890E38(char *, s8);
 extern void func_08894EE4(char *, char *, s16, s32);
 extern s32 func_088169FC(s32, char *);
 extern void strncat(char *, char *, s32);
-extern void func_08895220(char *, s16, s32, u8, s8, s16);
+extern void func_08895220(char *, s16, s32, s16, s8, s16);
 extern s32 func_08891B5C(char *, char *);
 extern s32 func_08816930(s32, s32);
 

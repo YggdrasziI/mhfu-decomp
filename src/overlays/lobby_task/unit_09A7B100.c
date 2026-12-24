@@ -14,7 +14,7 @@ extern u16 D_09B05290_lobby_task[];
 extern char *func_09A7B790_lobby_task(char *, u16);
 extern u8 func_088307BC(char *, char *);
 
-s32 func_09A7B100_lobby_task(char *p, s32 i) {
+u8 func_09A7B100_lobby_task(char *p, s32 i) {
     if (i < 0 || i >= 0x17) {
         return 0;
     }

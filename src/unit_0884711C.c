@@ -17,8 +17,8 @@ typedef struct {
 
 extern Metrics D_0893934C;
 
-extern s32 func_0882A9DC(char *, u16, u16, s32);
-extern s32 func_0882AF70(char *, u16, u16, u16, u16, s32);
+extern void func_0882A9DC(char *, u16, u16, s32);
+extern void func_0882AF70(char *, u16, u16, u16, u16, s32);
 
 void func_0884711C(char *a0, u16 x, u16 y, u16 w, u16 t0)
 {

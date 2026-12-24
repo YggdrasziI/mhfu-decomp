@@ -69,7 +69,7 @@ static inline void submit(List *list, Packet *pkt, s32 layer) {
     }
 }
 
-void func_0882D6F0(char *arg0, s32 x, s32 y, s32 w, s32 h, s32 r, s32 g, s32 b) {
+void func_0882D6F0(char *arg0, u16 x, u16 y, u16 w, u16 h, s32 r, s32 g, s32 b) {
     Packet pkt;
 
     pkt.nVtx = 4;

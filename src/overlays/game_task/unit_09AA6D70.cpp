@@ -76,7 +76,7 @@ extern s32 func_09AA6C70_game_task(Obj *);
 extern s32 func_09A6F390_game_task(Obj *, s16 *, Vec *);
 extern void func_09AA73A8_game_task(Obj *, s32);
 extern u16 *func_08856884(char *, s32);
-extern void func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, s32);
 extern u16 func_0886CF78(char *, Obj *);
 
 static inline void vec_normalize(Vec *v) {

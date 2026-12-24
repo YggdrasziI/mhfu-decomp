@@ -44,7 +44,7 @@ extern int func_08880498(s32, s16);
 extern int func_08898540(s32, s16);
 extern int func_088DD7E8(s32, s16);
 extern int func_0890BE54(s32, char *, s32, s32);
-extern int func_0890BFA4(char *);
+extern void func_0890BFA4(char *);
 
 char *func_08897ED8(char *arg0, s16 arg1) {
     s32 temp_a0;

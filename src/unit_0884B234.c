@@ -7,7 +7,7 @@ typedef short s16;
 typedef int s32;
 
 extern s32 D_089CBFFC;
-extern int func_0890BFA4(s32);
+extern void func_0890BFA4(s32);
 
 s32 func_0884B234(s32 arg0, s16 arg1) {
     if (arg0 != 0) {

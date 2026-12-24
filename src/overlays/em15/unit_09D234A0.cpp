@@ -75,7 +75,7 @@ struct VObj {
 };
 
 extern "C" void func_09AC5228(VObj *, s32, s32, s32);
-extern "C" s32 func_09AD9A10(VObj *, s32, u8);
+extern "C" u8 func_09AD9A10(VObj *, s32, u8);
 extern "C" void func_09AB9070(VObj *, char *);
 
 extern "C" void func_09D234A0_em15(VObj *o) {

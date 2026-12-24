@@ -37,7 +37,7 @@ extern void func_08890E38(char *, s8);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08891474(char *, s16, s16, char *, ...);
 extern void func_088912BC(char *, s32, s16, char *);
-extern void func_08832E34(char *, s32, s32, s32, s32, s32);
+extern void func_08832E34(char *, s16, s16, s32, s32, s32);
 
 void func_08829B58(char *arg0, s32 arg1) {
     Box box;

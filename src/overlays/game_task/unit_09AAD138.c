@@ -20,7 +20,7 @@ static inline char *get_entry(char *base, s32 i)
     return *(char **)(base + (s32)((char *)(i * 4)) + 0x1220);
 }
 
-s32 func_09AAD138_game_task(char *arg0)
+u8 func_09AAD138_game_task(char *arg0)
 {
     char *base;
     char *e;

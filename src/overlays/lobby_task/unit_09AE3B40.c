@@ -8,7 +8,7 @@ typedef unsigned int u32;
 
 extern char *D_089CBBEC;
 
-extern void func_08819CF8(char *, s32);
+extern void func_08819CF8(char *, u8);
 extern void func_088197A0(char *, s32, s32, s32, s32);
 extern void func_09AEC6A0_lobby_task(char *, s16, s32, s32);
 extern void func_09AE6AC0_lobby_task(char *);

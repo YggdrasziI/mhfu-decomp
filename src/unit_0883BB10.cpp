@@ -84,10 +84,10 @@ extern s32 D_08A62D8C;
 extern s32 D_09CFBBC8;
 extern char *D_09A0B544;
 
-extern void func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_0881C2E4(char *, u8 *, s32, u8);
+extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_0881C2E4(char *, u8 *, s32, u8);
 extern s32 func_0881C45C(s32, void *, s32, s32);
-extern void func_0881C520(char *, s32, s32);
+extern void func_0881C520(char *, s32, u16);
 extern char *func_0883B3D4(s32, s32);
 extern int func_0882A8B8(s32, s32);
 extern void func_0889D504(char *, char *, char *);

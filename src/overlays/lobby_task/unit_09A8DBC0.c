@@ -70,9 +70,9 @@ extern char *D_089CBBEC;
 extern char *D_089CC438;
 extern char *D_08A631A8;
 
-extern s32 func_0882AF70(char *, s32, s32, s32, s32, s32);
-extern void func_0882E604(char *, s32, s32, s32, u8, u8, u8, u8);
-extern void func_0882B94C(char *, s32, s32, s32, s32, s32, s32, s32);
+extern void func_0882AF70(char *, s32, s32, s32, s32, s32);
+extern void func_0882E604(char *, u16, u16, s32, u8, u8, u8, u8);
+extern void func_0882B94C(char *, u16, u16, u8, s32, u8, u8, s32);
 extern void func_0882E86C(char *, s32, s32, s32, s32, u32);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_088912F8(char *, s16, s16, s8, char *);

@@ -33,7 +33,7 @@ extern Entry D_09CD08E8_game_sub[];
 extern Entry D_09CD0850_game_sub[];
 extern Entry D_09CD07D8_game_sub[];
 extern u16 func_088900C4(char *, s32);
-extern u8 func_09C19580_game_sub(s32 *, s32);
+extern u8 func_09C19580_game_sub(s32 *, u16);
 
 void func_09C296A8_game_sub(void)
 {

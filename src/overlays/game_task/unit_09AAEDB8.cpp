@@ -77,7 +77,7 @@ extern s32 func_08865BAC(Owner *);
 extern void func_08865F24(Owner *, Vec *, s32);
 extern s32 func_088900C4(char *, s32);
 extern f32 func_088526B4(char *);
-extern void func_09CADE18(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
+extern s32 func_09CADE18(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
 extern void func_09AAF0A0_game_task(Obj *);
 extern void func_09AAF490_game_task(Obj *);
 extern void func_09AAFA10_game_task(Obj *);

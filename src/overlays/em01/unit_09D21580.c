@@ -42,7 +42,7 @@ extern s32 func_08864348(Ent *, s32, f32);
 extern void func_09C7F280(Obj *, s32, s32, s32);
 extern void func_09B63D30(char *, Obj *, s32, s32, s32, s32, s32);
 extern void func_09D2EC88_em01(Obj *, u8);
-extern void func_09AD9B50(Obj *, u16, s32);
+extern u8 func_09AD9B50(Obj *, u16, s32);
 extern s32 func_09D2EFC8_em01(Obj *);
 extern void func_09D2EB80_em01(Obj *, s32);
 extern void func_09D2A6F0_em01(Obj *p, s32 frame, s32 arg2, s32 arg3);

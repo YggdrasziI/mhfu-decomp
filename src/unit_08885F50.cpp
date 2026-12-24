@@ -14,8 +14,8 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
 extern s32 func_08882B4C(s32, s32);
-extern int func_08882C24(s32, s32, s32, s32);
-extern int func_08882F58(s32, s32);
+extern void func_08882C24(s32, s32, s32, s32);
+extern void func_08882F58(s32, s32);
 extern int func_09A63A98(char *);
 
 void func_08885F50(char *arg0) {

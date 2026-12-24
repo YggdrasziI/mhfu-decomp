@@ -101,7 +101,7 @@ extern s32 func_0885DD38(s32, Item *);
 extern s32 func_0885E718(s32, Item *);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_09AE6F28_lobby_task(Menu *, u16, u8);
-extern s32 func_09AE7E30_lobby_task(Menu *, u16);
+extern u8 func_09AE7E30_lobby_task(Menu *, u16);
 extern u8 func_09AE7F08_lobby_task(Menu *, s32);
 extern void func_09AE7F70_lobby_task(Menu *, u16, u8);
 extern u16 func_09AE8438_lobby_task(Menu *, u16);

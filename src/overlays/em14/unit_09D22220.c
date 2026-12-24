@@ -10,7 +10,7 @@ typedef unsigned char u8;
 extern char *D_089CBBE4;
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_08812F90(char *arg0, s32 arg1, UnkObj_A *arg2);
-extern s32 func_09AD9A10(UnkObj_A *p, s32 arg1, u8 flags);
+extern u8 func_09AD9A10(UnkObj_A *p, s32 arg1, u8 flags);
 extern void func_09D1FAF0_em14(UnkObj_A *);
 extern void func_09D26CA0_em14(UnkObj_A *arg0, s32 arg1, s32 arg2);
 

@@ -39,10 +39,10 @@ extern u16 D_089AD050;
 extern u16 D_089AC584;
 extern u16 D_089AC586;
 
-extern int func_08890E08(char *, s32);
+extern void func_08890E08(char *, s32);
 extern void func_08825DA8(char *);
 extern void func_08890E38(char *, s32);
-extern int func_08832548(char *, s32);
+extern void func_08832548(char *, s32);
 extern void func_08832228(char *, u16, u16, u16, u16, s32);
 extern void func_08890DE8(char *, u8, u8);
 extern void memcpy(void *, void *, s32);
@@ -53,8 +53,8 @@ extern char *func_0885151C(char *, u16);
 extern int strcpy(char *, char *);
 extern s16 func_08853004(char *, char *, s16, s16);
 extern s32 func_08890E48(char *, char *);
-extern int func_0889134C(char *, char *, ...);
-extern void func_08831F3C(char *, u16, u16, u16, u16, s32, s32, s32);
+extern void func_0889134C(char *, char *, ...);
+extern void func_08831F3C(char *, u16, u16, u16, u16, u8, u8, u8);
 
 void func_09C2B278_game_sub(Win *p) {
     char buf[0x100];

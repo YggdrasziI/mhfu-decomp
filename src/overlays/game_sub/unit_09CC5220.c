@@ -51,8 +51,8 @@ extern Vec D_09CF8E70_game_sub;
 extern Pt D_09CF8E24_game_sub[];
 
 extern s32 func_08865BAC(char *);
-extern void func_09ACB3E0(char *, s32, s8, s32, s32, Vec *, s32);
-extern void func_09B64DF8(s32, Vec *, s32, u16, s32);
+extern void func_09ACB3E0(char *, s32, s32, s32, s32, Vec *, s32);
+extern void func_09B64DF8(s32, Vec *, s32, s32, u16);
 extern void func_08812F18(char *, s32, Vec *);
 
 static inline char *get_entry(char *base, s32 i) {

@@ -64,16 +64,16 @@ extern u8 func_08852FA0(char *, s32);
 extern void func_088920A8(char *, s16, s16, char *, ...);
 extern u16 func_08850520(char *, u8);
 extern void func_08890E40(char *, s32);
-extern char *func_08851674(char *, s32);
+extern char *func_08851674(char *, u16);
 extern void func_08891474(char *, s16, s16, char *, ...);
-extern s32 func_0886D644(char *, u16);
+extern s32 func_0886D644(char *, s16);
 extern u16 func_0885028C(char *, u8, u8 *);
 extern u16 func_08850338(char *, u8, u8 *);
 extern float func_08850238(char *, u8, u16);
-extern void func_0881A7A4(char *, Entry *, s16, s16, s16);
-extern s32 func_0882AF70(char *, u16, u16, u16, u16, s32);
-extern s32 func_0882FE34(char *, u16, u16, u8, u8);
-extern int func_088915B0(char *, s16, s16, s32, char *, ...);
+extern s16 func_0881A7A4(char *, Entry *, s16, s16, s16);
+extern void func_0882AF70(char *, u16, u16, u16, u16, s32);
+extern void func_0882FE34(char *, u16, u16, u8, u8);
+extern void func_088915B0(char *, s16, s16, s32, char *, ...);
 
 void func_08819E10(char *arg0) {
     Box box;

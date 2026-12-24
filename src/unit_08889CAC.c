@@ -33,7 +33,7 @@ extern s32 func_09A8B8F8(char *);
 extern s32 func_09A8B998(char *);
 extern s32 func_08865F68(char *arg0, s32 arg1);
 extern void func_0888D958(char *, char *, s32, s32, char *);
-extern void func_08897BD8(char *, f32 *, Vec *);
+extern s32 func_08897BD8(char *, f32 *, Vec *);
 
 static inline void copy_q(char *src, char *dst) {
     asm {

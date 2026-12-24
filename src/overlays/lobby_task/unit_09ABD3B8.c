@@ -17,7 +17,7 @@ extern char *D_08A631A0;
 extern u16 func_088900C4(char *, s32);
 extern void func_09ABD480_lobby_task(UnkObj_A *, s32);
 
-void func_09ABD3B8_lobby_task(UnkObj_A *self, s32 a, s32 b) {
+void func_09ABD3B8_lobby_task(UnkObj_A *self, s32 a, u16 b) {
     s32 i;
 
     if (*(u8 *)((char *)self + 0x4E8) == 0) {

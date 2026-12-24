@@ -48,7 +48,7 @@ static inline float sin_vfpu(float x) {
     return r;
 }
 
-void func_0882D470(char *arg0, u16 cx, u16 cy, s32 ox, s32 oy, u32 w, u32 h, s32 rot, u8 a, s32 idx) {
+void func_0882D470(char *arg0, u16 cx, u16 cy, s32 ox, s32 oy, u32 w, u32 h, s16 rot, u8 a, s32 idx) {
     s16 pts[8];
     float ang;
     float s;

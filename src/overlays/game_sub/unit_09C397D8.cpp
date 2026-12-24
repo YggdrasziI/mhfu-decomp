@@ -42,7 +42,7 @@ extern Store **D_09A4F060;
 extern u8 func_09C3A360_game_sub(char *, f32 *);
 extern Plane **func_09C3B670_game_sub(char *, f32 *);
 extern f32 func_09C3A220_game_sub(Vec *, Vec *, Vec *);
-extern u8 func_09C39A20_game_sub(f32, Vec *, Vec *, Vec *, f32 *);
+extern s32 func_09C39A20_game_sub(f32, Vec *, Vec *, Vec *, f32 *);
 
 s32 func_09C397D8_game_sub(char *arg0, f32 *out, f32 *pos) {
     s32 found = 0;

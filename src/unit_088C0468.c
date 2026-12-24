@@ -27,7 +27,7 @@ extern u8 D_089B4DF8[];
 extern void memcpy(void *, void *, s32);
 extern void func_088572E8(char *);
 extern void func_088C2D74(char *, char *, s32, u8 *, s32);
-extern void func_089040A0(char *, s32, u8 *);
+extern s32 func_089040A0(char *, s32, u8 *);
 
 /* The +0x4468 word is read as u32 and the other term as s32: the mixed
  * signedness gives the original register order of the sum. */

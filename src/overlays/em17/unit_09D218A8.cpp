@@ -23,7 +23,7 @@ struct Obj {
 extern "C" {
 
 extern void func_09AC5228(char *, s32, s32, s32);
-extern void func_09AD9B50(char *, u16, s32);
+extern u8 func_09AD9B50(char *, u16, s32);
 extern void func_09D1E1C8_em17(char *, s32);
 extern void func_09D1E7F8_em17(char *);
 

@@ -18,7 +18,7 @@ static inline char *get_entry(Mgr *base, s32 i) {
     return base->ent[i];
 }
 
-s32 func_09D1E4C8_em21(char *self, char *p) {
+u8 func_09D1E4C8_em21(char *self, char *p) {
     s16 i;
     char *e;
     u32 f;

@@ -13,7 +13,7 @@ extern char *D_09A44C60;
 
 extern s32 func_08906E44(s32, char *, s32);
 extern void func_08907774(void);
-extern void func_0890782C(s32, s32);
+extern s32 func_0890782C(s32, s32);
 extern void func_08907B74(s32);
 extern void func_088C0084(char *);
 extern s32 sceUtilityOskUpdate(s32);

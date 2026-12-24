@@ -86,8 +86,8 @@ extern void func_09A702F0_game_task(char *);
 extern void func_09A68AB0_game_task(char *);
 extern void func_09A68CB0_game_task(char *);
 extern void func_09A664F0_game_task(char *);
-extern s32 func_09A92128_game_task(char *, s32);
-extern void func_09A70498_game_task(char *, s16);
+extern s16 func_09A92128_game_task(char *, s32);
+extern void func_09A70498_game_task(char *, s32);
 
 static inline u16 slot_id(Table *t, s32 i) {
     if (t->e[i].flags & 3) {

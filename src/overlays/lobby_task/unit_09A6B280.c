@@ -29,7 +29,7 @@ extern int strcat(char *, char *);
 extern void func_088920A8(char *, s16, s16, char *, ...);
 extern char *func_0885151C(char *, u16);
 extern void func_0883DF88(char *, s32, s32, s32, char *, s32);
-extern void func_08832E34(char *, s32, s32, s32, s32, s32);
+extern void func_08832E34(char *, s16, s16, s32, s32, s32);
 extern void func_09A6BCE0_lobby_task(char *, u8, u8);
 extern void func_09A6BBC8_lobby_task(char *, s32, u8);
 extern void func_08823CBC(char *, u8, s32);

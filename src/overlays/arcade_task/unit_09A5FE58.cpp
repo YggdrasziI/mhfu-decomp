@@ -90,7 +90,7 @@ extern void func_09A6CA70_arcade_task(C *, char *);
 extern void func_09A6CB40_arcade_task(C *, char *, s32);
 extern void func_09A6DC80_arcade_task(C *, s32, s32, s32, s32, s32, u16 *);
 extern char *func_09A6E348_arcade_task(C *, u16);
-extern s32 func_09C19580(s32, s32);
+extern s32 func_09C19580(s32, u16);
 extern void func_09C2B278(char *);
 extern void func_09C2B730(char *, u8, char *, u8);
 extern void func_09C2B998(char *);

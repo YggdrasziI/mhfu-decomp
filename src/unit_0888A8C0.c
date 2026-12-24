@@ -54,8 +54,8 @@ typedef struct {
 extern char *D_089CBBE4;
 extern s32 D_08A62C68;
 
-extern float func_0888AF68(s32 arg0, s16 arg1, s16 arg2, u8 arg3);
-extern void func_08897BD8(Vec *arg0, Vec *arg1, Vec *arg2);
+extern float func_0888AF68(s32 arg0, s32 arg1, s16 arg2, u8 arg3);
+extern s32 func_08897BD8(Vec *arg0, Vec *arg1, Vec *arg2);
 
 /* Parameter order (source first) sets the base registers of the original. */
 static inline void vec_copy(Vec *src, Vec *dst) {

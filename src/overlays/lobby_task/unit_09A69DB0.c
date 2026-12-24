@@ -43,7 +43,7 @@ typedef struct {
 
 extern Unk089CC438 *D_089CC438;
 
-s32 func_09A69DB0_lobby_task(Obj *o)
+u8 func_09A69DB0_lobby_task(Obj *o)
 {
     s32 i;
 

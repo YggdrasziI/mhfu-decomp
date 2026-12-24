@@ -175,7 +175,7 @@ extern void func_09AD87E8_game_task(void *);
 extern s32 func_09AD8848_game_task(void *, u8);
 extern void func_09AD9860_game_task(void *, f32, f32, u16);
 extern void func_09ADA340_game_task(void *);
-extern void func_09B31BA8_game_task(void *, s32);
+extern void func_09B31BA8_game_task(void *, u16);
 
 static inline void copy_to(Vec *dst, Vec *src) {
     asm {

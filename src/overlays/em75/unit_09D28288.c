@@ -38,7 +38,7 @@ extern char D_09D586C8_em75[];
 
 extern void func_08865A9C(Obj *, s32);
 extern void func_09AD9DD0(Obj *o, char *a1);
-extern s32 func_09AD9DE0(Obj *o, char *a1);
+extern u8 func_09AD9DE0(Obj *o, char *a1);
 extern void func_09D26158_em75(Obj *p, s16 a1, s32 a2);
 extern void func_09D26230_em75(Obj *p, u8 a1);
 

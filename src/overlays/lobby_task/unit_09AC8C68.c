@@ -50,7 +50,7 @@ extern void func_08813388(char *, s32);
 extern void func_0884FAC4(char *, s32);
 extern void func_09A7B178_lobby_task(Talk *, s32);
 extern void func_09ABD108_lobby_task(Actor *, s32, s32, s32, s32);
-extern void func_09ABD3B8_lobby_task(Actor *, s32, s32);
+extern void func_09ABD3B8_lobby_task(Actor *, s32, u16);
 extern void func_09C97E70(Actor *, u8, f32);
 
 static inline void draw_help(Talk *t) {

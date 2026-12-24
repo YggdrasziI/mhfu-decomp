@@ -33,7 +33,7 @@ extern void func_08865CEC(char *arg0, s16 arg1);
 extern void func_09A6F4C0_game_task(char *obj, s32 arg1, s16 a, s16 b);
 extern void func_08865A64(char *, s32);
 extern void func_09A9A208_game_task(char *, s32);
-extern s32 func_09A9A870_game_task(char *);
+extern u8 func_09A9A870_game_task(char *);
 
 #define F(o, k) (*(f32 *)((o) + (k)))
 #define W(o, k) (*(s32 *)((o) + (k)))

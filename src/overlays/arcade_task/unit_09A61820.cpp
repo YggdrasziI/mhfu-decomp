@@ -91,7 +91,7 @@ extern void func_09C2B998(char *);
 extern void func_09A69D38_arcade_task(char *);
 extern s32 func_09A6B100_arcade_task(char *);
 extern void func_09A6B390_arcade_task(char *);
-extern void func_09A6B790_arcade_task(char *, u8);
+extern void func_09A6B790_arcade_task(char *, s32);
 extern void func_09A6CA08_arcade_task(char *);
 extern void func_09A6CB40_arcade_task(char *, char *, s32);
 extern void func_09A6CEB0_arcade_task(char *, char *);

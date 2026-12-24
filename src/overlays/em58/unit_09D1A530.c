@@ -8,7 +8,7 @@ typedef short s16;
 typedef unsigned char u8;
 typedef float f32;
 
-extern u8 func_09D1A310_em58(char *);
+extern s32 func_09D1A310_em58(char *);
 extern u8 func_09D1A318_em58(char *);
 extern u8 func_09D1A448_em58(char *);
 extern void func_09AC8DE0(char *, char *);

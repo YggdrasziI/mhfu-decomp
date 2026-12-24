@@ -69,9 +69,9 @@ extern Unk089CC438 *D_089CC438;
 extern void func_09BB70C8(char *, s32, Vec *, f32 *, s16 *);
 extern void func_08860648(Bone *);
 extern void func_0884CDE4(s32, Mtx *);
-extern s32 func_088629DC(char *, s32, u8, u8, u8);
-extern s32 func_08862800(char *, s32, u8, u8, u8);
-extern s32 func_08862BB8(char *, s32, u8);
+extern void func_088629DC(char *, s32, u8, u8, u8);
+extern void func_08862800(char *, s32, u8, u8, u8);
+extern void func_08862BB8(char *, s32, u8);
 extern void func_0886477C(char *, char *, char *, s16);
 
 static inline void mtx_identity(Mtx *dst) {

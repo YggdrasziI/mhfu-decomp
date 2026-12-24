@@ -13,7 +13,7 @@ extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09AC5520(UnkObj_A *self, s32 id, s32 a2, s32 a3, s32 i);
 extern void func_09D1E7B8_em17(UnkObj_A *);
 extern void func_09D1E838_em17(UnkObj_A *, s32);
-extern void func_09ACB798(UnkObj_A *, s32, s32, s32, s32);
+extern s32 func_09ACB798(UnkObj_A *, s32, s32, s32, s32);
 
 void func_09D1EC48_em17(UnkObj_A *self) {
     switch (self->unk1D5) {

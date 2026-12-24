@@ -165,7 +165,7 @@ extern void func_088D5C74(char *, s32, s32, s32);
 extern void func_09C97E60(char *, s32);
 extern void func_09AAEEA8_lobby_task(char *, s32, s32);
 extern void func_09AAF0B0_lobby_task(char *, s32, s32, s32);
-extern void func_09ABD3B8_lobby_task(char *, s32, s32);
+extern void func_09ABD3B8_lobby_task(char *, s32, u16);
 
 void func_09AACCD0_lobby_task(char *p) {
     char *npc;

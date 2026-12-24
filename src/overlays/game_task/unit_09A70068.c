@@ -23,7 +23,7 @@ extern s32 func_088D72A4(char *, u16, s16, s32);
 extern u8 func_08830728(char *, s8, s16, s16);
 extern int func_09A63198_game_task(int, u16);
 extern int sprintf(char *, char *, ...);
-extern void func_08830850(char *, char *);
+extern u8 func_08830850(char *, char *);
 extern char *func_088DCEBC(s32, u8);
 extern s32 func_0886F79C(char *, char *, s32);
 extern void func_088862A8(char *, s32);

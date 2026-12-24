@@ -56,7 +56,7 @@ extern s32 D_09A4F060;
 extern s32 D_09C18FD0;
 
 extern void func_088C5364(s32, char *, s16, u16);
-extern void func_09C752D0_game_sub(Vec *, s32, f32);
+extern void func_09C752D0_game_sub(Vec *, u8, f32);
 extern void func_09B64DF8(s32, Vec *, s32, s32, u16);
 extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, s32);
 

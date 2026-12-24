@@ -9,7 +9,7 @@ extern s32 D_09A0B564;
 extern s32 D_09A0B568;
 extern s32 D_09A0EB08;
 extern s32 D_09A0EB0C;
-extern int sceKernelCpuResumeIntr(s32);
+extern void sceKernelCpuResumeIntr(s32);
 extern s32 sceKernelCpuSuspendIntr(void);
 
 s32 func_088A4A30(void) {

@@ -37,7 +37,7 @@ extern Pair D_089AA140[][17];
 extern Pair D_089AA142[][17];
 
 extern s32 func_08851F20(char *, s32);
-extern void func_08880A70(s32, s32, u16 *, u16 *, s32, s32);
+extern s32 func_08880A70(s32, s32, u16 *, u16 *, s32, s32);
 extern s32 func_08881970(s32);
 extern s32 func_088DBBBC(Group *, s32);
 

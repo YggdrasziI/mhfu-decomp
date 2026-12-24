@@ -7,7 +7,7 @@
 typedef unsigned char u8;
 typedef int s32;
 
-s32 func_09C44ED8_game_sub(u8 *p) {
+u8 func_09C44ED8_game_sub(u8 *p) {
     if (p[0x1E9] != 0) {
         if (p[0x6DB] == 0) {
             return 1;

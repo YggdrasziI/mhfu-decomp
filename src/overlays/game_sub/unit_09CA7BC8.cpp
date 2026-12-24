@@ -59,7 +59,7 @@ typedef struct Obj {
 
 extern char *D_09CFB898_game_sub;
 extern "C" s32 func_09C1C108_game_sub(char *);
-extern "C" void func_09CA7DE0_game_sub(Obj *, s32, s32, s32, s32, s32, Vec *, s32);
+extern "C" s32 func_09CA7DE0_game_sub(Obj *, s32, s32, s32, s32, s32, Vec *, s32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {

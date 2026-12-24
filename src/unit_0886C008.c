@@ -25,7 +25,7 @@ typedef struct {
 } Box;
 
 extern char D_0899D19B[];
-extern s16 func_0886BFBC(Box *, s32);
+extern s32 func_0886BFBC(Box *, s32);
 
 u16 func_0886C008(Box *arg0, s32 arg1, s16 arg2) {
     s16 i;

@@ -12,7 +12,7 @@ char *func_0885C580(s32, s32);
 extern s32 D_089CC438;
 extern s32 D_08A62C50;
 
-s32 func_0882693C(s32 arg0, s32 arg1) {
+u8 func_0882693C(s32 arg0, s32 arg1) {
     s32 temp_s0;
 
     temp_s0 = arg1 & 0xFFFF;

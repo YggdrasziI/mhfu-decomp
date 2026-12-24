@@ -26,7 +26,7 @@ typedef struct Ent {
 extern char *D_08A631A0;
 extern u16 func_088900C4(char *, s32);
 
-s32 func_09C7AD80_game_sub(Obj *o, Ent *e) {
+u8 func_09C7AD80_game_sub(Obj *o, Ent *e) {
     u8 n = o->b2A;
     if (n >= o->b2B) {
         return 0;

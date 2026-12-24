@@ -471,7 +471,7 @@ struct Obj_09D29208 {
 
 extern void func_08865E40(void *);
 extern s32 func_08864348(f32, void *, s32);
-extern s32 func_09AD9B50(void *, u16, s32);
+extern u8 func_09AD9B50(void *, u16, s32);
 
 static inline u8 in_range(Obj_09D29208 *o, f32 from, f32 to) {
     u8 r;
@@ -1047,7 +1047,7 @@ extern void func_09D23210_em75(void *);
 extern void func_09ACD460(void *, void *);
 extern f32 func_088575C0(void *, void *, void *);
 extern void func_08884C9C(void *, f32);
-extern s32 func_09AD9A10(void *, s32, u8);
+extern u8 func_09AD9A10(void *, s32, u8);
 
 void func_09D29E90_em75(Obj_09D29E90 *o) {
     Vec v;

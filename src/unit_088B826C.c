@@ -10,7 +10,7 @@ typedef struct {
     s32 w[15];
 } T3C;
 
-extern s32 func_088B8164(float);
+extern u8 func_088B8164(float);
 extern s32 func_088B81F8(float);
 extern s32 func_0889EADC(s32, s32, T3C *);
 

@@ -61,10 +61,10 @@ extern "C" void func_09AC5520_game_task(char *self, s32 id, s32 a2, s32 a3, s32 
 extern "C" s32 func_08864348(f32, char *, s32);
 extern "C" void func_08865E40(char *);
 extern "C" void func_09AC8CF8_game_task(char *o, char *ang);
-extern "C" void func_09B05A60_game_task(char *, s32, s32);
-extern "C" void func_09B05D98_game_task(char *, s32, s32);
-extern "C" void func_09B05B28_game_task(char *, s32);
-extern "C" void func_09B05E68_game_task(char *, s32);
+extern "C" void func_09B05A60_game_task(char *, s8, s8);
+extern "C" void func_09B05D98_game_task(char *, s8, s8);
+extern "C" void func_09B05B28_game_task(char *, s8);
+extern "C" void func_09B05E68_game_task(char *, s8);
 
 #define F(o, k) (*(f32 *)((o) + (k)))
 #define W(o, k) (*(s32 *)((o) + (k)))

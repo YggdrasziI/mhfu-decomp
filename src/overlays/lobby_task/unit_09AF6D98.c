@@ -63,10 +63,10 @@ extern u32 *D_089CC000;
 extern char *D_089CC438;
 extern void func_08862354(Mtx *, char *);
 extern void func_088522CC(char *arg0, char *p, s32 t, Col *out);
-extern s32 func_08862BB8(char *, s32, u8);
-extern s32 func_088629DC(char *, s32, u8, u8, u8);
-extern s32 func_08862800(char *, s32, u8, u8, u8);
-extern s32 func_08862D34(char *, s32, s32);
+extern void func_08862BB8(char *, s32, u8);
+extern void func_088629DC(char *, s32, u8, u8, u8);
+extern void func_08862800(char *, s32, u8, u8, u8);
+extern void func_08862D34(char *, s32, s32);
 extern void func_0886171C(char *, s32, char *, s32);
 
 static inline void mtx_identity(Mtx *dst) {

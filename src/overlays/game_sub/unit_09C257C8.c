@@ -30,7 +30,7 @@ extern char D_09CD0724_game_sub[];
 extern char D_09CD0726_game_sub[];
 extern char D_09CD05E0_game_sub[];
 
-extern int func_08890E08(char *, s32);
+extern void func_08890E08(char *, s32);
 extern void func_08825DA8(char *);
 extern void func_0882DCA0(char *, u16, u16, u16, u16, s32);
 extern void func_08890DE8(char *, s8, u8);
@@ -41,7 +41,7 @@ extern void func_08827918(char *, s32, s32, char *, s32, s32);
 extern int sprintf(char *, char *, ...);
 extern void func_088912BC(char *, s16, s16, char *);
 extern void func_088920A8(char *, s16, s16, char *, ...);
-extern void func_08833290(char *, s32, s32, char *, s32);
+extern void func_08833290(char *, u16, s32, char *, s32);
 extern void func_088BA704(s32, s32);
 extern char *func_0885151C(char *, u16);
 

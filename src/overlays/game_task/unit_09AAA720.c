@@ -27,15 +27,15 @@ extern void func_08858F1C(char *, u16);
 extern u8 func_08830728(char *, s8, s16, s16);
 extern void func_08885E3C(char *, s16);
 extern char *func_0885151C(char *, u16);
-extern void func_088307BC(char *, char *);
+extern u8 func_088307BC(char *, char *);
 extern s16 func_08831FF8(char *, char *, u16, s32, u8, s32);
 extern s32 func_0885B21C(char *, u16);
 extern u16 *func_08856884(char *, s32);
 extern u8 *func_0885C580(char *, s32);
-extern u16 func_088D81FC(char *, u16, s32);
+extern u16 func_088D81FC(char *, u16, u8);
 
 #pragma opt_propagation off
-s32 func_09AAA720_game_task(char *self, s32 arg1) {
+s32 func_09AAA720_game_task(char *self, u16 arg1) {
     s32 ret;
     u16 k;
     u16 m;

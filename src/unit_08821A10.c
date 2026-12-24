@@ -22,7 +22,7 @@ typedef struct {
     Triple t;
 } Rec;
 
-extern s32 func_08821B58(char *, char *, char *);
+extern u8 func_08821B58(char *, char *, char *);
 extern void func_08821CA8(char *, char *);
 extern void func_088D897C(char *);
 extern void func_088DAAA0(char *);

@@ -14,7 +14,7 @@ extern s32 D_09CFB798;
 extern char *D_09B07020_lobby_task[];
 
 extern u8 func_09C19080(s32, u16);
-extern s32 func_09C19580(s32, s32);
+extern s32 func_09C19580(s32, u16);
 
 char *func_09A80440_lobby_task(int arg0, int arg1) {
     s32 idx;

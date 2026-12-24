@@ -81,14 +81,14 @@ extern Entry *D_09A4F0D0;
 
 extern int memset(void *, s32, s32);
 extern Obj *func_08859B44(void *, s32, s32);
-extern int func_08859C40(void *, Obj *);
+extern void func_08859C40(void *, Obj *);
 extern Obj *func_08864544(s32, Obj *);
 extern Obj *func_09AA9218(Obj *);
 extern Obj *func_088DCF3C(Obj *);
 extern Obj *func_09A652A0(Obj *);
 extern s32 func_088DB5D8(Group *);
-extern void func_08867EC8(Heap *, Obj *, u8);
-extern void func_08868234(Heap *, Obj *, u8);
+extern s32 func_08867EC8(Heap *, Obj *, u8);
+extern s32 func_08868234(Heap *, Obj *, u8);
 extern void func_08868498(Heap *, Obj *);
 extern void func_08868680(Heap *, Obj *);
 extern void func_088CEAB8(Obj *);

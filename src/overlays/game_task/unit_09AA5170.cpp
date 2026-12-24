@@ -56,7 +56,7 @@ extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_089CBBE4;
 extern void func_09A67778_game_task(Obj *, u16, s32, s32);
-extern s32 func_09AAD138_game_task(Obj *);
+extern u8 func_09AAD138_game_task(Obj *);
 extern s32 func_09AA5EB0_game_task(Obj *);
 extern void func_09A8B478_game_task(Obj *);
 extern s32 func_09AA6000_game_task(Obj *);

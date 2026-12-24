@@ -55,14 +55,14 @@ extern s32 D_09CD05A4_game_sub;
 extern s32 D_09CD05A8_game_sub;
 extern char D_09CD05B0_game_sub;
 
-extern int func_08890E08(char *, s32);
+extern void func_08890E08(char *, s32);
 extern void func_08825DA8(char *);
 extern u8 func_09C27528_game_sub(char *);
 extern char *func_09A7B790(s32, u16);
 extern int sprintf(char *, char *, ...);
 extern void func_0882FA24(Box *, Style *, char *, s32, s32);
 extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
-extern int func_088915B0(char *, s32, s16, s8, char *, ...);
+extern void func_088915B0(char *, s32, s16, s8, char *, ...);
 extern void func_09C23898_game_sub(char *);
 extern void func_09C23B20_game_sub(char *, s8, s8, u8);
 extern void func_09C25DA0_game_sub(s8, u8, u8);

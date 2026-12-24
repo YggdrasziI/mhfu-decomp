@@ -32,7 +32,7 @@ extern "C" {
 
 extern char *D_09D19760;
 
-extern s32 func_08862BB8(char *, s32, u8);
+extern void func_08862BB8(char *, s32, u8);
 extern s32 func_08864408(char *, s32, float);
 extern void func_08865044(char *, float *, s32, Vec *, Vec *, Vec *);
 extern void func_088D168C(char *arg0);
@@ -40,7 +40,7 @@ extern void func_088D18F0(char *arg0, float *arg1, s32 arg2);
 extern void func_088D1978(char *arg0, u16 arg1);
 extern void func_09A97F70_game_task(char *, float *, u8, s16);
 extern void func_09A981D8_game_task(char *, u16);
-extern void func_09A98A10_game_task(char *, u16);
+extern void func_09A98A10_game_task(char *, s32);
 extern char *func_09C34360(char *, u16);
 
 struct VecC {

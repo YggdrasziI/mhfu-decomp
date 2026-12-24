@@ -15,9 +15,9 @@ extern char *D_09A0B544;
 extern s32 D_08A62D8C;
 extern s32 D_08A631A8;
 
-extern void func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern s32 func_0881C45C(s32, void *, s32, s32);
-extern int func_08890E08(s32, s32);
+extern void func_08890E08(s32, s32);
 extern void func_08825DA8(char *);
 extern void func_0883A07C(char *, s32, char *);
 
@@ -40,7 +40,7 @@ static inline char *find(char *key) {
     return 0;
 }
 
-s32 func_0883D4F0(char *arg0, s32 arg1) {
+u8 func_0883D4F0(char *arg0, s32 arg1) {
     char *e;
 
     e = find(arg0);

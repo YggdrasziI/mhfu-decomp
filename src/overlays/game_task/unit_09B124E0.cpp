@@ -15,8 +15,8 @@ extern "C" s32 func_08864408(f32, char *, s32);
 extern "C" void func_08865E40(char *);
 extern "C" void func_09AC5228_game_task(char *, s32, s32, s32);
 extern "C" void func_09B0FF10_game_task(char *);
-extern "C" void func_09B11CB0_game_task(char *, s32);
-extern "C" void func_09B11F80_game_task(char *);
+extern "C" void func_09B11CB0_game_task(char *, u8);
+extern "C" u8 func_09B11F80_game_task(char *);
 extern "C" void func_09B64480_game_task(char *, char *, s32);
 
 extern "C" void func_09B124E0_game_task(char *p) {

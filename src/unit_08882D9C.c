@@ -8,7 +8,7 @@ typedef unsigned int u32;
 
 extern s32 D_08A62D94;
 extern void func_08886834(s32, s32, s32);
-extern int func_08886850(s32, s32, s32);
+extern void func_08886850(s32, s32, s32);
 extern void func_08886870(s32, s32, s32, s32);
 extern void func_08886780(s32, s32, s32);
 

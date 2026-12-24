@@ -6,7 +6,7 @@ typedef short s16;
 typedef int s32;
 
 extern s32 D_09B23B10_lobby_task;
-extern int func_0890BFA4(s32);
+extern void func_0890BFA4(s32);
 
 s32 func_09AEF468_lobby_task(s32 arg0, s16 arg1) {
     if (arg0 != 0) {

@@ -63,7 +63,7 @@ extern u16 D_09B04EC0_lobby_task;
 extern u16 D_09B04EC4_lobby_task;
 extern char *func_09A7B790_lobby_task(char *, u16);
 extern s32 func_0885C83C(s32, u8, u16);
-extern void func_088588BC(char *, Record *, s16, s16);
+extern void func_088588BC(char *, Record *, s16, u16);
 extern void func_08858904(char *, Record *);
 extern void func_08858E48(char *, Equip *);
 extern s32 func_08850C9C(char *, s32);
@@ -74,7 +74,7 @@ extern void func_09AA16F8_lobby_task(Shop *, u8);
 extern s32 func_09AA5D20_lobby_task(Shop *, u8, u16);
 extern void func_09AA6410_lobby_task(Shop *);
 extern s32 func_09AA6520_lobby_task(Shop *, u16);
-extern s32 func_09AA6678_lobby_task(Shop *, u8, u16);
+extern u8 func_09AA6678_lobby_task(Shop *, u8, u16);
 extern void func_09AA69C8_lobby_task(Shop *);
 
 s32 func_09AA5FD8_lobby_task(Shop *o) {

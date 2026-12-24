@@ -13,13 +13,13 @@ extern char *D_089CBBEC;
 extern char *D_089CC438;
 extern s32 D_08A62C54;
 
-extern void func_08819CF8(char *, s32);
+extern void func_08819CF8(char *, u8);
 extern s32 func_0885E718(s32, u16 *);
 extern void func_09AE65F0_lobby_task(char *, s32);
-extern void func_09AE6A30_lobby_task(char *, s32);
+extern void func_09AE6A30_lobby_task(char *, u16);
 extern void func_09AE6AC0_lobby_task(char *);
 extern void func_09AE7760_lobby_task(char *);
-extern void func_09AE7A40_lobby_task(char *, s32);
+extern void func_09AE7A40_lobby_task(char *, u8);
 extern void func_09AE8338_lobby_task(char *, u8);
 extern void func_09AEC6A0_lobby_task(char *, s16, s32, s32);
 

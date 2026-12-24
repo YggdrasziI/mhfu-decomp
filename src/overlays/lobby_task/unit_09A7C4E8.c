@@ -19,7 +19,7 @@ extern s32 D_09B23928_lobby_task;
 extern s32 D_09B23820_lobby_task;
 extern s32 D_09B23698_lobby_task;
 extern s32 D_09B22D70_lobby_task;
-extern int func_0890BFA4(char *);
+extern void func_0890BFA4(char *);
 
 /* Inlined destructor of a member: clears its singleton pointer. */
 #define DESTROY(off, inst)          \

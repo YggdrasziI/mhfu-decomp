@@ -39,7 +39,7 @@ extern Lobby *D_09A1DAEC;
 
 s32 sceWlanGetSwitchState(void);
 char *func_0885151C(char *, u16);
-void func_088307BC(char *, char *);
+u8 func_088307BC(char *, char *);
 u8 func_08830728(char *, s8, s16, s16);
 char *func_088DCEBC(s32, s32);
 void func_088DB534(s32, s32);

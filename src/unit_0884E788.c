@@ -9,7 +9,7 @@ typedef int s32;
 
 extern s32 func_0884E7FC(char *, char *);
 extern void memcpy(void *, void *, s32);
-extern void sceKernelDcacheWritebackAll(void);
+extern s32 sceKernelDcacheWritebackAll(void);
 
 void func_0884E788(char *arg0, char *arg1) {
     if (func_0884E7FC(arg0, arg1) != 0) {

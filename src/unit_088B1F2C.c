@@ -23,7 +23,7 @@ extern void func_088AFFD0(s32);
 extern s32 func_088B012C(s32);
 extern void func_088B01BC(s32, char *);
 extern void func_088AFFBC(s32, u16);
-extern void func_088B7D78(s32, char *, Id *);
+extern void func_088B7D78(u16, char *, Id *);
 
 void func_088B1F2C(Id *arg0, char *arg1, u16 arg2) {
     s32 h;

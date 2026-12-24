@@ -8,7 +8,7 @@
 
 #include "unk_peer.h"
 
-extern u16 func_088AD0F0(u16);
+extern s32 func_088AD0F0(s32);
 
 s32 func_088A8B98(Session *arg0, Header *h) {
     if (arg0->count <= h->from) {

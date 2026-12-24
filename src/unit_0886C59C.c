@@ -27,10 +27,10 @@ typedef struct {
 } Rec;
 
 extern char *D_08A62C7C;
-extern s16 func_0886E578(char *, s32, u16);
+extern s32 func_0886E578(char *, s32, u16);
 extern s16 func_0886E6F4(char *, s32);
 
-s32 func_0886C59C(char *arg0, Rec *arg1, s32 arg2, s32 arg3) {
+s32 func_0886C59C(char *arg0, Rec *arg1, s32 arg2, s16 arg3) {
     s16 i;
     s16 max;
     s16 r;

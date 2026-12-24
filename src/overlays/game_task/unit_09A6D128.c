@@ -8,7 +8,7 @@ typedef unsigned char u8;
 
 extern u8 func_08865CB8(char *, s32, s32);
 
-s32 func_09A6D128_game_task(char *o) {
+u8 func_09A6D128_game_task(char *o) {
     if (func_08865CB8(o, 2, 0x16) != 0 || func_08865CB8(o, 2, 0x18) != 0) {
         return 1;
     }

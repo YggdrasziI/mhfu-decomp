@@ -126,7 +126,7 @@ struct VObj {
 extern "C" {
 extern char *D_08A62C7C;
 extern char *D_08A631A0;
-extern s32 func_09AC9020_game_task(VObj *a0, s32 a1);
+extern s32 func_09AC9020_game_task(VObj *a0, s16 a1);
 extern void func_09ACF500_game_task(VObj *p);
 extern void func_09AC8EE0_game_task(VObj *o, s32 idx, s32 a2, s32 a3);
 extern void func_09AC7668_game_task(VObj *p);

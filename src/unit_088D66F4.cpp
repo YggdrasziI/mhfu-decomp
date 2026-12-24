@@ -55,10 +55,10 @@ extern char *D_089CC438;
 extern char *D_08A62C54;
 extern u8 D_08978488[];
 
-extern s32 func_0885CDB8(char *, Item *);
-extern s32 func_0885CE00(char *, u8);
-extern s32 func_0885CE1C(char *, u8);
-extern s32 func_0885DF38(char *, Item *);
+extern u8 func_0885CDB8(char *, Item *);
+extern u8 func_0885CE00(char *, u8);
+extern u8 func_0885CE1C(char *, u8);
+extern u16 func_0885DF38(char *, Item *);
 extern void func_088DA974(char *, char *, s32);
 
 void func_088D66F4(char *arg0) {

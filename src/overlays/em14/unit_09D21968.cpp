@@ -37,7 +37,7 @@ struct Obj {
 
 extern "C" {
 void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
-s32 func_09AD9A10(Obj *o, s32 arg1, u8 flags);
+u8 func_09AD9A10(Obj *o, s32 arg1, u8 flags);
 s32 func_09D1F928_em14(Obj *o);
 void func_09D1FAB0_em14(Obj *o);
 

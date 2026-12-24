@@ -6,7 +6,7 @@
 
 extern int D_089CBAD8;
 extern int D_089CBAD4;
-extern int sceKernelCpuResumeIntr(int);
+extern void sceKernelCpuResumeIntr(int);
 
 void __malloc_unlock(void) {
     if (--D_089CBAD8 == 0) {

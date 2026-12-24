@@ -143,7 +143,7 @@ extern void func_08865A9C(Obj *, u32);
 extern s32 func_08865C88(Obj *, s32);
 extern s32 func_08865CB8(Obj *, s32, s32);
 extern void func_08865F24(Obj *, Vec *, s32);
-extern void func_08865F8C(Obj *, s32, s32, s32, s32, Vec *, s32, s32, s32);
+extern s32 func_08865F8C(Obj *, s32, s32, s32, s32, Vec *, s32, s32, s32);
 extern s32 func_08866284(Obj *);
 extern s32 func_0888553C(s32, s32, u16, s32, u16);
 extern void func_08885E9C(char *);

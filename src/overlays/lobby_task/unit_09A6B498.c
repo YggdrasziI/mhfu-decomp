@@ -70,7 +70,7 @@ extern s32 D_09CFBBC8;
 extern void func_09A6BA38_lobby_task(char *, s32);
 extern void func_0882FA24(Box *, char *, char *, s32, s32);
 extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
-extern int func_088915B0(char *, s32, s16, s8, char *, ...);
+extern void func_088915B0(char *, s32, s16, s8, char *, ...);
 extern char *func_09A7B790_lobby_task(s32, u16);
 extern void func_09A6BBC8_lobby_task(char *, s32, u8);
 extern void func_0882FC50(char *, char *, char *, s32);

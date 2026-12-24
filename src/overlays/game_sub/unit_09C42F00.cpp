@@ -128,16 +128,16 @@ extern Unk089CC438 *D_089CC438;
 extern void func_09B677B8(Hit *, s32, s32, s32, s32);
 extern void func_09C44E70_game_sub(Hit *);
 extern s32 func_09B67628(Hit *, s32);
-extern s32 func_09C44ED8_game_sub(Obj *);
+extern u8 func_09C44ED8_game_sub(Obj *);
 extern void func_09A6FB78(Obj *);
 extern void func_09A703A8(Obj *);
 extern void func_09C44F08_game_sub(Obj *, Hit *);
 extern s32 func_088D6A1C(Obj *, s32);
 extern s32 func_088DAE98(Obj *, s32);
-extern s32 func_09C45090_game_sub(u8);
+extern s32 func_09C45090_game_sub(s32);
 extern s32 func_09C450E0_game_sub(u8);
 extern s32 func_08866284(Obj *);
-extern void func_08865F8C(Obj *, s32, s32, s32, s32, Vec *, s32, s32, s32);
+extern s32 func_08865F8C(Obj *, s32, s32, s32, s32, Vec *, s32, s32, s32);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {

@@ -33,7 +33,7 @@ static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     }
 }
 
-s32 func_09AF9DB0_game_task(char *self) {
+u8 func_09AF9DB0_game_task(char *self) {
     char *p;
     f32 d;
 

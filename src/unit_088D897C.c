@@ -25,7 +25,7 @@ typedef struct Rec {
 extern Rec D_089B7B60[];
 
 struct Obj;
-s32 func_088D8DF4(struct Obj *, s32);
+s8 func_088D8DF4(struct Obj *, s32);
 void func_088D8DA4(struct Obj *, u8, u8 *, s32, s8);
 
 typedef struct Obj {

@@ -56,7 +56,7 @@ extern s32 D_09A4F0C4;
 
 extern u8 *func_088DCEBC(s32, s32);
 
-s32 func_09A887C8_lobby_task(Board *o, u8 kind, s32 flag) {
+u8 func_09A887C8_lobby_task(Board *o, u8 kind, s32 flag) {
     u8 *p;
     s32 i;
 

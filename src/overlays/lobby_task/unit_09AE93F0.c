@@ -50,7 +50,7 @@ extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
 extern void func_0882FB38(char *, Box *, u16, u16, s32, s32);
 extern void func_0882FC50(char *, char *, char *, s32);
 extern s32 func_08890E48(char *, char *);
-extern int func_088915B0(char *, s16, s16, s8, char *, ...);
+extern void func_088915B0(char *, s16, s16, s8, char *, ...);
 extern void func_0882A9DC(char *, u16, u16, s32);
 extern void func_0881B9A0(char *, s16, s16, u8, u8, s32, u8);
 extern void func_08838894(char *, char *, char *, s32, s32);

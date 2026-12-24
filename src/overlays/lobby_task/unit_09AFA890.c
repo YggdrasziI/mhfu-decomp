@@ -32,9 +32,9 @@ typedef struct Obj {
 
 extern void func_08862354(Mtx *, char *);
 extern void func_0886171C(char *, s32, char *, s32);
-extern s32 func_08862BB8(char *, s32, u8);
-extern s32 func_08862800(char *, s32, u8, u8, u8);
-extern s32 func_088629DC(char *, s32, u8, u8, u8);
+extern void func_08862BB8(char *, s32, u8);
+extern void func_08862800(char *, s32, u8, u8, u8);
+extern void func_088629DC(char *, s32, u8, u8, u8);
 
 static inline void mtx_copy(Mtx *dst, Mtx *src) {
     asm {

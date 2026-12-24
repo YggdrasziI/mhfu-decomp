@@ -53,13 +53,13 @@ extern u16 D_089B53D4;
 extern u16 D_089B53D6;
 extern u16 D_089B53E0;
 
-extern int func_08890E08(char *, s32);
+extern void func_08890E08(char *, s32);
 extern void func_08825DA8(char *);
 extern char *func_088DCEBC(s32, u8);
 extern void func_08879488(char *);
 extern void func_08890E38(char *, s8);
 extern void func_08890DE8(char *, s8, u8);
-extern s32 func_0882A9DC(char *, u16, u16, s32);
+extern void func_0882A9DC(char *, u16, u16, s32);
 extern void func_08890DFC(char *, s16, s16);
 extern void func_08892004(char *, char *, ...);
 extern char *func_09A63198(s32, u16);

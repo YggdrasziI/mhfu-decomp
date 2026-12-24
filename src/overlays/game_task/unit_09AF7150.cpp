@@ -9,7 +9,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 
 extern "C" void func_09ACD3F0_game_task(char *p, s32 a1);
-extern "C" void func_09AD8778_game_task(char *p, s32 a1);
+extern "C" void func_09AD8778_game_task(char *p, u8 a1);
 extern "C" void func_09AC5228_game_task(char *o, s32 idx, s32 a2, s32 a3);
 extern "C" void func_09ACC728_game_task(char *p);
 extern "C" void func_09ABAEF0_game_task(char *p);

@@ -23,7 +23,7 @@ typedef struct {
 } Obj;
 
 extern void func_0886E0D8(Obj *, u16, s32);
-extern void func_08873044(Obj *, u8, s16, s16);
+extern void func_08873044(Obj *, u8, s32, s16);
 
 s32 func_0886E5BC(Obj *obj, s32 arg1) {
     Ent *e;

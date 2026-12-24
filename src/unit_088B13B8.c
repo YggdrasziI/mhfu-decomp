@@ -27,11 +27,11 @@ extern void memset(void *, s32, s32);
 extern int func_088AEFE4(s8);
 extern void func_088AEF64(char *);
 extern s32 func_088B0324(char *, s32);
-extern void func_088B0370(char *, s32);
+extern s32 func_088B0370(char *, s32);
 extern s32 func_088AF7E0(char *);
 extern s32 func_088AF848(char *);
 extern void func_088B14C0(Id *);
-extern s32 func_088B6A80(s32);
+extern void func_088B6A80(s32);
 
 void func_088B13B8(void) {
     char rec[0xC8];

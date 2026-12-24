@@ -19,7 +19,7 @@ extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09ACF510_game_task(UnkObj_A *, s32);
 extern void func_09ACF570_game_task(UnkObj_A *, s32);
 extern void func_09AD4F08_game_task(UnkObj_A *);
-extern void func_09AD8778_game_task(UnkObj_A *, s32);
+extern void func_09AD8778_game_task(UnkObj_A *, u8);
 extern void func_09B31A10_game_task(UnkObj_A *, s32, s32);
 
 #define KEY(k) (u8)func_08864408(k, p->unk80, 0)

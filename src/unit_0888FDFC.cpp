@@ -32,7 +32,7 @@ extern s32 sceKernelDeleteThread(s32);
 extern s32 sceUtilityLoadModule(s32);
 extern void func_08890718(char *);
 extern void func_088905B0(char *);
-extern void func_08897BC0(s32);
+extern s32 func_08897BC0(s32);
 extern void func_08890430(char *);
 extern void func_08890020(void);
 extern void func_08811C84(char *);

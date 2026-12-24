@@ -32,7 +32,7 @@ extern char *D_09C121B0_game_task;
 
 extern s32 func_0884FA5C(char *, s32);
 extern Rec *func_08869570(char *a, u16 b);
-extern void func_09AB1420_game_task(char *, u8, s32, char *);
+extern s32 func_09AB1420_game_task(char *, s32, s32, char *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;

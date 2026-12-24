@@ -48,16 +48,16 @@ extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern char *D_09C121B0;
 
-extern void func_08842504(char *, u16, u16, u16, s32, s32, s32, s32);
-extern void func_088423E0(char *, u16, u16, u16, s32, s32, s32, s32);
+extern void func_08842504(char *, u16, u16, u16, u8, u8, u8, u8);
+extern void func_088423E0(char *, u16, u16, u16, u8, u8, u8, u8);
 extern void func_0882B624(char *, u16, u16, u8, u8, u8, s32, s32);
-extern void func_0882D6F0(char *, u16, u16, u16, s32, s32, s32, s32);
+extern void func_0882D6F0(char *, u16, u16, u16, u16, s32, s32, s32);
 extern void func_08890E38(char *, s8);
 extern void func_08890DFC(char *, s16, s16);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_088266CC(char *, char *);
-extern int func_0889134C(char *, char *, ...);
-extern s32 func_0882A9DC(char *, u16, u16, s32);
+extern void func_0889134C(char *, char *, ...);
+extern void func_0882A9DC(char *, u16, u16, s32);
 extern void func_088421C4(char *, char *, u16, u16);
 
 static inline char *get_entry(char *base, s32 i) {

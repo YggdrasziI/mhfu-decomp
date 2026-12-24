@@ -10,7 +10,7 @@ void func_09A77DF8_game_task(void *p);
 void func_09A78D38_game_task(void *p);
 void func_09A79458_game_task(void *p);
 void func_09A79A08_game_task(void *p);
-void func_09A79B00_game_task(void *p, s32 a);
+void func_09A79B00_game_task(void *p, u8 a);
 void func_09A79CD0_game_task(void *p);
 void func_09A79E28_game_task(void *p);
 void func_09A79FC0_game_task(void *p);

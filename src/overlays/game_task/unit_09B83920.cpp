@@ -106,7 +106,7 @@ extern s32 func_09B67BE8_game_task(Obj *);
 extern u8 func_09B83E80_game_task(Obj *);
 extern void func_09B846B8_game_task(Obj *);
 extern void func_09B84750_game_task(Obj *);
-extern void func_09C752D0(Vec *, u8, f32);
+extern void func_09C752D0(Vec *, s32, f32);
 extern void func_09CB22E8(Vec *, s32, f32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {

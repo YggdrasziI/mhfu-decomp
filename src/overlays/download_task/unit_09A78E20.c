@@ -15,7 +15,7 @@ typedef struct {
 
 extern void *func_08907790(s32);
 extern void func_08907CEC(u32);
-extern void sceKernelDcacheWritebackAll(void);
+extern s32 sceKernelDcacheWritebackAll(void);
 extern void func_08907A84(s32, s32, s32, void *, void *);
 
 void func_09A78E20_download_task(u32 color, f32 x0, f32 y0, f32 x1, f32 y1, f32 x2, f32 y2) {

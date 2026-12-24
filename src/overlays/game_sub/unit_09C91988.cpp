@@ -92,7 +92,7 @@ extern char *D_09D19760_game_sub;
 
 extern u16 func_088900C4(char *, s32);
 extern Mtx *func_08865F68(Owner *, s32);
-extern void func_08897BD8(Vec *, Vec *, Vec *);
+extern s32 func_08897BD8(Vec *, Vec *, Vec *);
 extern char *func_09C336F0_game_sub(char *p, u8 count, u8 val, u8 mode);
 extern void func_09C56DF8_game_sub(char *p, Obj *v);
 

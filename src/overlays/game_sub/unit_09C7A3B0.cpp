@@ -148,7 +148,7 @@ extern void func_08852114(char *arg0, char *k, Vec *out, f32 t);
 extern void func_08852618(char *arg0, char *k, f32 *out, f32 t);
 extern void func_08865F24(char *arg0, Vec *arg1, s16 arg2);
 extern u8 func_09C7AD80_game_sub(Obj *o, Ent *e);
-extern s16 func_09C7AE40_game_sub(Obj *o);
+extern s32 func_09C7AE40_game_sub(Obj *o);
 extern void func_09C7B358_game_sub(Obj *o);
 
 void func_09C7A3B0_game_sub(Obj *o) {

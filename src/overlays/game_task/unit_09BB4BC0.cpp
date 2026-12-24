@@ -51,7 +51,7 @@ extern "C" {
 
 extern void func_09A8BB90_game_task(Obj *);
 
-s32 func_09BB4BC0_game_task(Obj *p) {
+u8 func_09BB4BC0_game_task(Obj *p) {
     p->w111C &= ~0x800;
     func_09A8BB90_game_task(p);
     if (p->w1120 == 3) {

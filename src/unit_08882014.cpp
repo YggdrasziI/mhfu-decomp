@@ -22,7 +22,7 @@ extern s32 D_08A62D84;
 extern s32 D_09A4F0D0;
 
 extern s32 func_088DE014(s32, s32);
-extern void func_088DDD9C(s32, s32, s32, s32);
+extern s32 func_088DDD9C(s32, s32, s32, s32);
 extern s32 func_0887FDAC(s32, s16);
 extern s32 func_0887FDC4(s32, s16);
 extern s32 func_0887FDDC(s32, s16);

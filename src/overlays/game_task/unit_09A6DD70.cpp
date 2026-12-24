@@ -31,7 +31,7 @@ extern s32 func_08865CB8(Obj *, s32, s32);
 extern void func_09AAD0F0_game_task(Obj *);
 extern void func_09A6CE38_game_task(Obj *);
 
-s32 func_09A6DD70_game_task(Obj *p, s16 a1, s16 a2) {
+u8 func_09A6DD70_game_task(Obj *p, s16 a1, s16 a2) {
     if ((s32)(p->h1E6 == D_089CC438->unk28) == 0) {
         return 0;
     }

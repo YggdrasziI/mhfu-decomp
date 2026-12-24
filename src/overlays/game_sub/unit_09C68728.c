@@ -44,7 +44,7 @@ extern char *D_08A62C7C;
 extern Obj *func_09C2E100_game_sub(char *);
 extern char *func_0886DD3C(char *, char *);
 extern void func_09C56ED8_game_sub(Obj *);
-extern s32 func_09AC5770(char *);
+extern u8 func_09AC5770(char *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;

@@ -82,7 +82,7 @@ extern ItemInfo D_0899D198[];
 extern u8 D_0899D19B[][24];
 
 extern void func_0881C098(Window *, u8 *, u16, u8);
-extern void func_088292AC(Window *, s32);
+extern void func_088292AC(Window *, u8);
 extern u16 func_08853ABC(char *, u16, u16, u16);
 extern s32 func_0885C3DC(s32, u16);
 extern s32 func_0885C498(s32, u16);

@@ -202,7 +202,7 @@ extern u32 func_088900C4(char *, s32);
 extern char *func_088DCEBC(s32, u8);
 extern u8 func_09A9F6B0_lobby_task(char *, char *);
 extern void func_09ABD108_lobby_task(char *, s32, s32, s32, s32);
-extern void func_09ABD3B8_lobby_task(char *, s32, s32);
+extern void func_09ABD3B8_lobby_task(char *, s32, u16);
 extern void func_09ABEBF0_lobby_task(char *, s32);
 extern s32 func_09C1B720(char *, s32);
 extern s32 func_09CAE3D0(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *);

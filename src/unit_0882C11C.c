@@ -82,7 +82,7 @@ static inline void submitC(List *list, PacketC *pkt, s32 layer) {
     }
 }
 
-void func_0882C11C(char *arg0, s32 x, s32 y, s16 w, s16 h, s32 r, s32 g, s32 b, u8 a, s32 idx) {
+void func_0882C11C(char *arg0, s32 x, s32 y, s16 w, s16 h, s32 r, s32 g, u8 b, u8 a, s32 idx) {
     PacketC pkt;
     Sprite *spr;
     u32 col;

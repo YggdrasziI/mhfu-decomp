@@ -230,7 +230,7 @@ extern s32 D_09A4F0C4;
 extern Area D_09CDEF40[];
 
 extern char *func_088DCEBC(s32, s32);
-extern void func_09AB9FC8_game_task(Obj *, u8, Vec3 *, s32);
+extern s32 func_09AB9FC8_game_task(Obj *, u8, Vec3 *, s32);
 extern Vec3 *func_09AD1D08_game_task(Obj *, char *);
 extern List *func_09AD1BB8_game_task(Obj *, char *, s32);
 extern void func_09ACFFD0_game_task(Obj *);

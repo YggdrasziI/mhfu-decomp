@@ -28,7 +28,7 @@ extern s32 func_0886E6F4(char *, u16);
 extern void func_0886E0D8(char *, u16, s32);
 extern s32 func_0886A35C(char *, s32);
 extern char *func_0885151C(char *, u16);
-extern void func_088307BC(char *, char *);
+extern u8 func_088307BC(char *, char *);
 
 void func_0886E36C(char *arg0) {
     Ent *e;

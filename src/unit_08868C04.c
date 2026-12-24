@@ -11,7 +11,7 @@ extern char *D_089CC01C;
 extern char *D_08A62C64;
 extern void func_0884D790(void *, s16, s32);
 extern void func_088689FC(void *);
-extern s32 func_08868CE8(s32, s32, s32, s32, s32, s32, s32);
+extern void func_08868CE8(s32, s32, s32, s32, s32, s32, s32);
 extern s32 sceUtilityOskInitStart(char *);
 
 void func_08868C04(char *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {

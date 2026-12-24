@@ -73,7 +73,7 @@ extern char *func_09A7B790_lobby_task(Menu *, u16);
 extern void func_08891474(char *, s16, s16, char *, ...);
 extern s32 func_08890E48(char *, char *);
 extern void func_08838B08(char *, s16, s16, s16, s16, u32, s32);
-extern s32 func_0882A9DC(char *, u16, u16, s32);
+extern void func_0882A9DC(char *, u16, u16, s32);
 }
 
 /* Timed button action: charges a gauge from the counter +0x1D6, then picks one of four results. */

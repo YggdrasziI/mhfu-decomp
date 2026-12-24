@@ -5,7 +5,7 @@
 
 typedef int s32;
 
-extern void sceKernelDeleteThread(s32);
+extern s32 sceKernelDeleteThread(s32);
 
 void func_0884DBA8(char *arg0) {
     sceKernelDeleteThread(*(s32 *)(arg0 + 0x29344));

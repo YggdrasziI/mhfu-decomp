@@ -25,9 +25,9 @@ extern char D_089B13C0[];
 extern char D_089B13E8[];
 
 extern u8 func_0884FA5C(char *, s32);
-extern void func_0889695C(char *, char *);
-extern void func_08896A50(char *, s32, s32, s32);
-extern void func_08896AD4(char *);
+extern s32 func_0889695C(char *, char *);
+extern s32 func_08896A50(char *, s32, s32, s8);
+extern s32 func_08896AD4(char *);
 
 s32 func_088966C0(char *arg0, u16 arg1) {
     if ((bool) (*(s32 *) (D_08A631A0 + 0xF7A57C) & 1) == 1) {

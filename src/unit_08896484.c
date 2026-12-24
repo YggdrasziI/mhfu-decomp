@@ -27,8 +27,8 @@ extern char *func_09A63198(s32, u16);
 extern void func_08896D24(char *, Layout08896484 *, char *, s8, u8, u8, s32);
 extern u8 func_08896C2C(char *, u8, u8);
 extern char *func_08896C58(char *, u8, u8);
-extern int func_088915B0(char *, s32, s16, s32, char *, ...);
-extern s32 func_088965D8(s32, s32);
+extern void func_088915B0(char *, s32, s16, s32, char *, ...);
+extern void func_088965D8(s32, s32);
 
 void func_08896484(u8 *arg0) {
     Layout08896484 lay;

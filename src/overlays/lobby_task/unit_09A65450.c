@@ -13,6 +13,6 @@ typedef unsigned int u32;
 
 extern char *D_089CC438;
 
-s32 func_09A65450_lobby_task(char *arg0, u32 arg1) {
+u8 func_09A65450_lobby_task(char *arg0, u32 arg1) {
     return *(u32 *)(D_089CC438 + 0x696E8) >= arg1;
 }

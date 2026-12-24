@@ -28,7 +28,7 @@ void func_09ABAEF0_game_task(char *p);
 void func_09ACC728_game_task(char *p);
 void func_09ACC7B8_game_task(char *p);
 void func_09ACD3F0_game_task(char *p, s32 a1);
-void func_09AD8778_game_task(char *p, s32 a1);
+void func_09AD8778_game_task(char *p, u8 a1);
 void func_09B049F0_game_task(char *p);
 u8 func_08864408(f32, char *, s32);
 s32 func_08864348(f32, char *, s32);

@@ -83,7 +83,7 @@ extern s32 func_0885C3DC(char *, u16);
 extern u16 func_0884FB6C(char *);
 extern s16 func_09A80160_lobby_task(Menu *);
 extern void func_09A7BA50_lobby_task(char *, s32);
-extern s32 func_09A7B100_lobby_task(char *, s32);
+extern u8 func_09A7B100_lobby_task(char *, s32);
 extern s32 func_0881C2E4(char *, u8 *, u16, u8);
 extern s32 func_0881C45C(char *, u8 *, u16, u8);
 extern void func_09AA7E50_lobby_task(Menu *);

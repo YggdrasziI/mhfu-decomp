@@ -24,7 +24,7 @@ extern char *D_089CC438;
 extern ItemByte D_0899D19D[];
 
 /* 1 when the item of the cell can be used here. */
-s32 func_09AE7E30_lobby_task(char *self, u16 cell) {
+u8 func_09AE7E30_lobby_task(char *self, u16 cell) {
     u16 id = ((Stack *)(D_089CC438 + 0x3428))[cell].id;
 
     if (id == 0) {

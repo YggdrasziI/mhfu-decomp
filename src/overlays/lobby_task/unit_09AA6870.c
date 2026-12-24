@@ -77,7 +77,7 @@ extern u16 func_08853ABC(char *, u16, u16, u16);
 extern s32 func_08898694(s32, s32, s32);
 extern void func_08898748(s32, s32);
 extern s32 func_08898898(s32, s32);
-extern s32 func_09AA6678_lobby_task(Menu *, u8, u16);
+extern u8 func_09AA6678_lobby_task(Menu *, u8, u16);
 
 u8 func_09AA6870_lobby_task(Menu *arg0) {
     Item *item;

@@ -26,7 +26,7 @@ extern char D_08938478;
 
 extern char *func_0885151C(char *, u16);
 extern u8 func_0882822C(char *, char *, u8, u8 *);
-extern int func_088915B0(char *, s32, s16, s8, char *, ...);
+extern void func_088915B0(char *, s32, s16, s8, char *, ...);
 extern void func_08891474(char *, s32, s16, char *, ...);
 
 static inline u8 find_byte(u8 *buf, u8 n, s32 c)

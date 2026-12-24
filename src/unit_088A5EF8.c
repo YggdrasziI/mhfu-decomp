@@ -10,7 +10,7 @@ extern s32 D_09A0B568;
 extern char D_09A0EB54;
 extern int memcpy(char *, s32, s32);
 extern s32 func_088A4654(s32, s32, s32);
-extern int sceKernelCpuResumeIntr(s32);
+extern void sceKernelCpuResumeIntr(s32);
 extern s32 sceKernelCpuSuspendIntr(void);
 
 char *func_088A5EF8(s32 arg0, s32 arg1, s32 arg2) {

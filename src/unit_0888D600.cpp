@@ -13,7 +13,7 @@ extern char *D_089CBBEC;
 extern s32 func_08830F74(char *);
 extern s32 func_0888D708(char *);
 
-s32 func_0888D600(char *arg0) {
+u8 func_0888D600(char *arg0) {
     char *p = *(char **)(D_089CBBE4 + 0xA84);
     u8 kind;
 

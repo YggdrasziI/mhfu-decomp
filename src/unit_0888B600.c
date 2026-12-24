@@ -7,7 +7,7 @@ typedef struct {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern void func_08897BD8(Vec *arg0, Vec *arg1, Vec *arg2);
+extern s32 func_08897BD8(Vec *arg0, Vec *arg1, Vec *arg2);
 
 /* dst = src * s; the float goes through its own stack slot. */
 static inline void vec_scale(Vec *src, Vec *dst, float s) {

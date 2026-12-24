@@ -13,10 +13,10 @@ extern s32 D_08A62D8C;
 
 extern void func_0885683C(void *);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
-s32 func_08895FFC(char *arg0, s32 arg1);
+s32 func_08895FFC(char *arg0, u16 arg1);
 }
 
-s32 func_08895FFC(char *arg0, s32 arg1) {
+s32 func_08895FFC(char *arg0, u16 arg1) {
     u16 buttons;
 
     if ((bool) (*(s32 *) (D_089CC438 + 0x70000 - 0x50EC) & 0x100) == 0) {

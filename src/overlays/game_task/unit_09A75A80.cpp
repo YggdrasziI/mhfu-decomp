@@ -154,7 +154,7 @@ extern char *D_09A4F060;
 extern char *D_09D1A060;
 extern char *D_09CE470C[][2];
 
-extern void func_09A77750_game_task(Obj *, s32);
+extern void func_09A77750_game_task(Obj *, u8);
 extern Ent *func_09A84DD8_game_task(Obj *);
 extern u8 func_0884FA5C(char *, s32);
 extern u8 func_088DAE98(Obj *, s32);

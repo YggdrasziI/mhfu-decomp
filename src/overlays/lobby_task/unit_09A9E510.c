@@ -36,7 +36,7 @@ extern s32 func_09C19580(s32, u16);
 extern void func_09A86290_lobby_task(char *);
 extern void func_09A87260_lobby_task(char *, u8);
 extern void func_09A95FB8_lobby_task(Talk *, s32);
-extern s32 func_09C1AC10(s32);
+extern u8 func_09C1AC10(s32);
 
 void func_09A9E510_lobby_task(Talk *p) {
     if ((u8)func_09C1AC10(D_09CFB798) == 0) {

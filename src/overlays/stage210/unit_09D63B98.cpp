@@ -42,7 +42,7 @@ typedef struct Ent {
 extern "C" s32 D_09A4F0C4;
 extern "C" Ent *func_088DCEBC(s32, s32);
 extern "C" void func_09D64280_stage210(Self *);
-extern "C" u8 func_09D64300_stage210(Self *);
+extern "C" s32 func_09D64300_stage210(Self *);
 extern "C" void func_09D645E8_stage210(Self *, f32);
 extern "C" void func_09D64830_stage210(Self *, u8);
 extern "C" void func_09D64860_stage210(Self *);

@@ -223,7 +223,7 @@ extern Mgr *D_09C121B0_game_task;
 extern char *D_09D1A060;
 
 extern void func_09A75930_game_task(Obj *, s32, s32, s32);
-extern void func_09A77750_game_task(Obj *, s32);
+extern void func_09A77750_game_task(Obj *, u8);
 extern u8 func_09A85200_game_task(Obj *, Vec *, s32, s32);
 extern s32 func_09A872D8_game_task(Obj *);
 extern void func_09A85718_game_task(Obj *);
@@ -239,7 +239,7 @@ extern Rec *func_09A84AF0_game_task(Obj *, Obj *);
 void func_09A7E9A0_game_task(Obj *p, Vec *pos, s32 x);
 void func_09A7C6C8_game_task(Obj *p);
 u8 func_09A80510_game_task(Obj *p);
-u8 func_09A806C0_game_task(Obj *p);
+s32 func_09A806C0_game_task(Obj *p);
 
 static inline Obj *find_entry(Mgr *base, s16 id) {
     s32 j;

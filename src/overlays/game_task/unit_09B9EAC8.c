@@ -13,7 +13,7 @@ typedef float f32;
 
 extern char *D_09C18FD0_game_task;
 
-void func_09B9EAC8_game_task(char *p, UnkObj_A *o, s32 arg2, s32 arg3, f32 arg4) {
+void func_09B9EAC8_game_task(char *p, UnkObj_A *o, s32 arg2, u16 arg3, f32 arg4) {
     char *g;
     char *n;
 

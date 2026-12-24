@@ -43,9 +43,9 @@ extern u32 *D_089CC000;
 extern f32 *D_089CBBE4;
 
 extern void func_08862354(Mtx *, char *);
-extern s32 func_08862800(char *, s32, u8, u8, u8);
-extern s32 func_088629DC(char *, s32, u8, u8, u8);
-extern s32 func_08862BB8(char *, s32, u32);
+extern void func_08862800(char *, s32, u8, u8, u8);
+extern void func_088629DC(char *, s32, u8, u8, u8);
+extern void func_08862BB8(char *, s32, u32);
 extern void func_088144B4(f32 *arg0, Mtx *arg1, float, float, float, float);
 extern void func_0886171C(char *, s32, char *, s32);
 
