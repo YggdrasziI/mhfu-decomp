@@ -154,7 +154,7 @@ extern u8 *func_08862768(char *, s32, s32);
 extern void func_0886477C(Part *, Mdl *, char *, s32);
 extern void func_088CF2C8(char *arg0, u8 arg1, u8 arg2);
 extern void func_088D08D4(char *arg0, u8 arg1, s32 arg2, u8 arg3);
-extern s32 func_088D27F4(char *);
+extern u8 func_088D27F4(char *);
 extern s32 func_088D2830(char *);
 extern s32 func_088D286C(char *);
 extern s32 func_088567B4(char *);
@@ -1032,7 +1032,7 @@ void func_09A932C0_game_task(char *arg0) {
                             }
                         }
                         if (KIND == 5) {
-                            if (!(u8) func_088D27F4(arg0)) {
+                            if (func_088D27F4(arg0) == 0) {
                                 m->unk0[3] = 0;
                             }
                         }

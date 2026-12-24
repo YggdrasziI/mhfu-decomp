@@ -11,7 +11,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-extern s32 func_088D6A54(char *, s32);
+extern s32 func_088D6A54(char *, u8);
 
 static inline void amp(char *o, f32 k) {
     u16 v;

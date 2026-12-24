@@ -90,7 +90,7 @@ extern void func_09A6CA70_arcade_task(C *, char *);
 extern void func_09A6CB40_arcade_task(C *, char *, s32);
 extern void func_09A6DC80_arcade_task(C *, s32, s32, s32, s32, s32, u16 *);
 extern char *func_09A6E348_arcade_task(C *, u16);
-extern s32 func_09C19580(s32, u16);
+extern u8 func_09C19580(s32, u16);
 extern void func_09C2B278(char *);
 extern void func_09C2B730(char *, u8, char *, u8);
 extern void func_09C2B998(char *);
@@ -124,7 +124,7 @@ extern "C" void func_09A5FE58_arcade_task(C *self) {
             s32 n;
 
             self->bA0 = 0;
-            n = func_09C19580(D_09CFB798, 7) != 0 ? 4 : 2;
+            n = func_09C19580(D_09CFB798, 7) ? 4 : 2;
             if (D_08A62C6C & 0x10) {
                 if (--self->b97 < 0) {
                     self->b97 = n - 1;
@@ -141,7 +141,7 @@ extern "C" void func_09A5FE58_arcade_task(C *self) {
                 }
                 self->b97 = n - 1;
             } else if (D_08A62C6C & 0x4000) {
-                if (func_09C19580(D_09CFB798, 7) == 0) {
+                if (!func_09C19580(D_09CFB798, 7)) {
                     if (self->b97 == 0) {
                         func_0884D790(D_089CC01C, 0x10, 1);
                         self->stateNext = 4;
@@ -219,7 +219,7 @@ extern "C" void func_09A5FE58_arcade_task(C *self) {
     case 4:
         if (busy() == 0) {
             func_0884D790(D_089CC01C, 0x10, 0);
-            if (func_09C19580(D_09CFB798, 7) == 0) {
+            if (!func_09C19580(D_09CFB798, 7)) {
                 {
                     PMF pm = &C::func_09A67DD0_arcade_task;
                     if (pm) {
@@ -257,7 +257,7 @@ extern "C" void func_09A5FE58_arcade_task(C *self) {
         break;
     }
     func_09A6B790_arcade_task(self, 2);
-    if (func_09C19580(D_09CFB798, 7) == 0) {
+    if (!func_09C19580(D_09CFB798, 7)) {
         items[0] = D_089B7F5A;
         items[1] = D_089B7EF0;
         func_09A6DC80_arcade_task(self, 0x138, 0x18, 0x24, self->b97, 2, items);
@@ -270,7 +270,7 @@ extern "C" void func_09A5FE58_arcade_task(C *self) {
     }
     func_09A6CA08_arcade_task(self);
     if (self->state == 0 || self->state == 1 || self->state == 4 || self->state == 5) {
-        if (func_09C19580(D_09CFB798, 7) == 0) {
+        if (!func_09C19580(D_09CFB798, 7)) {
             help[0] = D_089B7F5C;
             help[1] = D_089B7F06;
         } else {

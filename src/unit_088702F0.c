@@ -30,7 +30,7 @@ extern char *func_088DCEBC(s32, u8);
 extern s32 func_0886C59C(char *, char *, s32, s16);
 extern char *func_0885151C(char *, u16);
 extern u8 func_088307BC(char *, char *);
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_0886E130(char *, s32, s32);
 
 static inline char *get_entry(char *base, s32 i) {

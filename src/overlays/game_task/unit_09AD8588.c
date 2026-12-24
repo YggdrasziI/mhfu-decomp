@@ -5,8 +5,9 @@
 
 /* func_09AD8588_game_task (game_task.ovl, ULES01213) */
 typedef signed char s8;
+typedef unsigned char u8;
 
-int func_09AD8588_game_task(char *p) {
+u8 func_09AD8588_game_task(char *p) {
     if (*(s8 *)(p + 0x5F0) != 0) {
         return 1;
     }

@@ -96,7 +96,7 @@ extern char *D_09C18FD0_game_task;
 extern void func_09A67778_game_task(Obj *, u16, s32, s32);
 extern void func_088D5C74(Obj *, s32, s32, s32);
 extern void func_09A6A270_game_task(Obj *, s32);
-extern s32 func_088D6A1C(Obj *, s32);
+extern s32 func_088D6A1C(Obj *, u8);
 extern void func_09A6F4C0_game_task(Obj *, s32, s16, s16);
 extern void func_09B62E48_game_task(char *, Obj *, s32, s32);
 extern void func_09C6F5E8(Vec *, s32, f32);

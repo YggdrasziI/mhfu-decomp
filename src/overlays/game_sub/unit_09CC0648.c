@@ -59,7 +59,7 @@ extern u8 func_0884FA5C(char *, s32);
 extern s32 func_088855C4(s32, s32, s32, s32);
 extern void func_08885494(s32, s32, s32, s32, s32);
 extern void func_08884748(s32, s32, s32, s32, s32, Vec *, s32, s32, s32);
-extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, s32);
+extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 extern s32 func_088C6BCC(s32, s32, s32, s32, s32, s32, Vec *, s32);
 extern u16 func_088900C4(char *, s32);
 extern f32 func_09C35790_game_sub(Vec *, Vec *, Vec *, Vec *);

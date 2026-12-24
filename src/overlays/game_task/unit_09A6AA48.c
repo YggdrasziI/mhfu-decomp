@@ -9,8 +9,8 @@ typedef signed char s8;
 typedef int s32;
 
 extern Unk089CC438 *D_089CC438;
-extern s32 func_088DACA4(char *);
-extern s32 func_08865CB8(char *, s32, s32);
+extern u8 func_088DACA4(char *);
+extern u8 func_08865CB8(char *, s32, s32);
 
 u8 func_09A6AA48_game_task(char *p) {
     u8 r = 0;

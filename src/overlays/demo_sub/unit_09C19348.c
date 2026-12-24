@@ -23,7 +23,7 @@ extern s32 D_08A62D8C;
 extern Pair D_09C1AED0_demo_sub[];
 extern Pair D_09C1AED2_demo_sub[];
 
-extern s32 func_08881970(s32);
+extern u8 func_08881970(s32);
 extern void func_08882A74(s32, s32, s32);
 extern s32 func_088812B4(s32, s32, s32, s32, s32);
 u8 func_09C19348_demo_sub(State *p) {

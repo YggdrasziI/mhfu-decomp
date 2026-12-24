@@ -33,7 +33,7 @@ extern void func_09AA9128_game_task(char *);
 extern void func_09A6A498_game_task(char *, s32);
 extern s32 func_08864408(char *, s32, f32);
 extern s32 func_08864348(char *, s32, f32);
-extern u8 func_088D6A1C(char *, s32);
+extern u8 func_088D6A1C(char *, u8);
 
 static inline bool is_self(char *p) {
     if (U16(p, 0x1E6) == D_089CC438->unk28) {

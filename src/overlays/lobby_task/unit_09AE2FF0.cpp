@@ -99,7 +99,7 @@ extern void func_0884FBA4(char *, u32);
 extern s32 func_088507F4(char *, s32);
 extern s32 func_0885DD38(s32, Item *);
 extern s32 func_0885E718(s32, Item *);
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_09AE6F28_lobby_task(Menu *, u16, u8);
 extern u8 func_09AE7E30_lobby_task(Menu *, u16);
 extern u8 func_09AE7F08_lobby_task(Menu *, s32);

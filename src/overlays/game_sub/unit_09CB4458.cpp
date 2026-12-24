@@ -306,7 +306,7 @@ extern Vec D_09CF6E60_game_sub;
 extern char *D_09CF7D28_game_sub[];
 extern char *D_09CF7DF8_game_sub[];
 
-extern s32 func_0884FA5C(char *, s32);
+extern u8 func_0884FA5C(char *, s32);
 extern void func_08852114(char *arg0, f32 t, char *k, Vec *out);
 extern void func_08852200(char *arg0, f32 t, char *k, Vec *out);
 extern void func_088522CC(char *arg0, char *p, s32 t, Col *out);
@@ -315,7 +315,7 @@ extern f32 func_088526F8(char *);
 extern s32 func_08865BAC(Owner *);
 extern void func_08865F24(Owner *, Vec *, s32);
 extern Mtx *func_08865F68(Owner *, s32);
-extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, s32);
+extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 extern void func_08885494(s32, s32, s32, s32, s32);
 extern s32 func_088855C4(s32, s32, s32, s32);
 extern u16 func_088900C4(char *, s32);

@@ -22,7 +22,7 @@ extern Entry D_08930BDC[];
 extern char *D_08A62C7C;
 extern char *D_089CC438;
 
-extern s32 func_0886D644(char *, s16);
+extern u8 func_0886D644(char *, s16);
 extern u16 func_08850520(char *, u8);
 extern u16 func_0885028C(char *, u8, u8 *);
 
@@ -34,7 +34,7 @@ u8 func_0887CA4C(char *unused) {
     i = 0;
     e = D_08930BDC;
     for (; i < 0x3E; i++, e++) {
-        if ((u8)func_0886D644(D_08A62C7C, e->id)) {
+        if (func_0886D644(D_08A62C7C, e->id) != 0) {
             if (func_08850520(D_089CC438, e->id) == 0) {
                 return 0;
             }

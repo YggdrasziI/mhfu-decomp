@@ -16,7 +16,7 @@ typedef unsigned short u16;
 extern s16 D_0893B1BC[][4];
 
 extern u8 func_088D6AC8(char *, s32);
-extern s32 func_088DAE98(char *, s32);
+extern u8 func_088DAE98(char *, s32);
 
 static inline float cos_vfpu(float x) {
     float r;

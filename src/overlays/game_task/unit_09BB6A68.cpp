@@ -19,7 +19,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern u8 D_08960BA7[][28];
-extern u8 func_088D6A1C(char *, s32);
+extern u8 func_088D6A1C(char *, u8);
 
 static inline bool is_self(char *p) {
     return U16(p, 0x1E6) == D_089CC438->unk28;

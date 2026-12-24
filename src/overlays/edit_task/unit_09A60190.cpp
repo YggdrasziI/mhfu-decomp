@@ -53,7 +53,7 @@ extern u16 func_08850724(char *, u8, s16, s16);
 extern void func_08853C88(char *);
 extern void func_08856C94(char *);
 extern void func_088578A0(char *);
-extern s32 func_08857C98(char *, u16);
+extern u8 func_08857C98(char *, u16);
 extern void func_088665A8(char *);
 extern void func_088669F4(char *);
 extern void func_08866D40(char *);
@@ -237,10 +237,10 @@ extern "C" void func_09A60190_edit_task(char *arg0) {
             if (D_089CC438->unk4B8 >= 8) {
                 func_0884FAC4((char *)D_089CC438, 0xEE);
             }
-            if (func_08857C98((char *)D_089CC438 + 0x4A0, 0x340) != 0) {
+            if (func_08857C98((char *)D_089CC438 + 0x4A0, 0x340)) {
                 func_0883D66C(D_089CBBEC, 0x340);
             }
-            if (func_08857C98((char *)D_089CC438 + 0x4A0, 0x341) != 0) {
+            if (func_08857C98((char *)D_089CC438 + 0x4A0, 0x341)) {
                 func_0883D66C(D_089CBBEC, 0x341);
             }
             func_09A662B0_edit_task(arg0);

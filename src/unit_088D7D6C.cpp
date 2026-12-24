@@ -25,7 +25,7 @@ extern "C" {
 
 extern Rec D_08960BB4[];
 
-extern u8 func_088D6A1C(char *, s32);
+extern u8 func_088D6A1C(char *, u8);
 s32 func_088D7DE8(char *arg0);
 s32 func_088D7F34(char *arg0);
 

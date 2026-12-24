@@ -76,7 +76,7 @@ extern s32 D_08A62C6C;
 extern s32 D_08A62C70;
 extern s32 D_08A62C74;
 
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_088DA974(char *, char *, s32);
 extern char *func_088DCEBC(s32, s32);
 extern u8 func_09AEE320_lobby_task(Menu *, u8, u8);

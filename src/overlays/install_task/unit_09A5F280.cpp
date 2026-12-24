@@ -60,7 +60,7 @@ extern void func_0884D790(char *, s16, s32);
 extern s32 func_088812B4(s32, s32, s32, s32, s32);
 extern void func_088B96D8(Files *, s32, s32);
 extern void func_088B97A0(Files *);
-extern s32 func_08881970(s32);
+extern u8 func_08881970(s32);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_08882F58(s32, s32);
 extern void func_088BA5BC(s32, s32, s32, s32);
@@ -99,7 +99,7 @@ extern "C" void func_09A5F280_install_task(Task *o) {
         o->count = 0x1A01;
         break;
     case 1:
-        if (!busy() && func_08881970(D_08A62D8C) == 0 && D_089CC434->loading(0x25) == 0) {
+        if (!busy() && !func_08881970(D_08A62D8C) && D_089CC434->loading(0x25) == 0) {
             func_088B97A0(D_089CC434);
             sound(0x24);
             o->page = 0;

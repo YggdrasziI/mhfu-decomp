@@ -4,7 +4,8 @@
  */
 
 typedef int s32;
+typedef unsigned char u8;
 
-s32 func_0883AB44(s32 arg0, s32 arg1) {
+u8 func_0883AB44(s32 arg0, s32 arg1) {
     return arg1 != 0;
 }

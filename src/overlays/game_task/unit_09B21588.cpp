@@ -207,7 +207,7 @@ extern s32 func_08864408(f32, void *, s32);
 extern void func_08865A64(void *, s32);
 extern void func_08865A9C(void *, s32);
 extern void func_08865E40(void *);
-extern s32 func_0886A3AC(char *, void *);
+extern u8 func_0886A3AC(char *, void *);
 extern s32 func_0886A58C(char *, void *);
 extern void func_0886AB7C(char *, void *);
 extern void func_0886AD0C(char *, void *);
@@ -224,7 +224,7 @@ extern void func_09AC8690_game_task(void *, s32, s32, u8);
 extern u16 func_09AC8AF0_game_task(void *, Vec *, Vec *);
 extern void func_09AC8DE0_game_task(void *, void *);
 extern void func_09AC8EE0_game_task(void *, s32, s32, s32);
-extern s32 func_09AC92B0_game_task(void *, u8, s32);
+extern s32 func_09AC92B0_game_task(void *, u8, s16);
 extern s32 func_09AC93D8_game_task(void *);
 extern s32 func_09AC9558_game_task(void *);
 extern void func_09AC9608_game_task(void *);
@@ -2377,7 +2377,7 @@ void func_09B25260_game_task(VObj *o) {
     case 2:
         func_09AC9558_game_task(o);
         k = o->b1E8;
-        if (k == 0x42 || k == 0x49 || func_0886A3AC(D_08A62C7C, o) != 0) {
+        if (k == 0x42 || k == 0x49 || func_0886A3AC(D_08A62C7C, o)) {
             if (--o->w414 <= 0) {
                 o->b1D5++;
                 o->w414 = 150;
@@ -2466,7 +2466,7 @@ void func_09B255A0_game_task(VObj *o) {
         break;
     case 3:
         func_09AC9558_game_task(o);
-        if (o->b1E8 != 0x42 && o->b1E8 != 0x49 && func_0886A3AC(D_08A62C7C, o) == 0) break;
+        if (o->b1E8 != 0x42 && o->b1E8 != 0x49 && !func_0886A3AC(D_08A62C7C, o)) break;
         if (--o->w414 <= 0) {
             o->b1D5++;
             o->w414 = 0x96;
@@ -2798,7 +2798,7 @@ void func_09B261D8_game_task(VObj *o) {
         func_0886AD58(D_08A62C7C, o);
         break;
     case 2:
-        if (func_0886A3AC(D_08A62C7C, o) != 0) {
+        if (func_0886A3AC(D_08A62C7C, o)) {
             if (--o->w414 <= 0) {
                 o->b1D5++;
                 o->w414 = 0x96;

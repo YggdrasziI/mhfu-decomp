@@ -58,7 +58,7 @@ extern char *D_089CC438;
 extern s32 D_08A62C54;
 
 extern u16 func_08850724(char *, u8, u16, s16);
-extern s32 func_08850C9C(char *, s32);
+extern u8 func_08850C9C(char *, s32);
 extern void func_0885E348(s32, s16);
 extern void func_0885E3D4(s32, s16, s32);
 extern void func_0885E478(s32, s16, s32);

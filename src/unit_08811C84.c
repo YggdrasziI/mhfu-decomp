@@ -10,12 +10,13 @@
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
+typedef unsigned short u16;
 typedef unsigned int u32;
 typedef int s32;
 
 extern void *sceGeEdramGetAddr(void);
 extern u32 sceGeEdramGetSize(void);
-extern s32 func_08811E18(s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08811E18(s32, s32, s32, u16, u16, u16, s32);
 
 typedef struct {
     u8 id;

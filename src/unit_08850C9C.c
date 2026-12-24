@@ -4,9 +4,10 @@
  */
 
 typedef unsigned short u16;
+typedef unsigned char u8;
 typedef int s32;
 
-s32 func_08850C9C(char *arg0, s32 arg1) {
+u8 func_08850C9C(char *arg0, s32 arg1) {
     char *temp_v1;
 
     temp_v1 = arg0 + 0x4A0;

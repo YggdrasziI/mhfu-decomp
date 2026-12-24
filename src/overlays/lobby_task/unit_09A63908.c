@@ -13,8 +13,8 @@ extern char *D_089CC438;
 extern s32 D_09CFB798;
 extern s32 D_09CFB898;
 
-extern s32 func_0885057C(char *);
-extern s32 func_09C19580(s32, u16);
+extern u8 func_0885057C(char *);
+extern u8 func_09C19580(s32, u16);
 extern u8 func_09C1B868(s32);
 
 s32 func_09A63908_lobby_task(char *arg0, u8 arg1) {

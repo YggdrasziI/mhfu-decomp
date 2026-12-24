@@ -12,6 +12,7 @@
 #pragma exceptions off
 
 typedef int s32;
+typedef short s16;
 typedef unsigned int u32;
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -70,7 +71,7 @@ extern "C" {
 
 extern char *D_08A62C7C;
 
-s32 func_09AC92B0_game_task(Obj *o, u8 a, s32 b);
+s32 func_09AC92B0_game_task(Obj *o, u8 a, s16 b);
 void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
 void func_09AC8DE0_game_task(Obj *o, s32 *q);
 void func_08865E40(Obj *o);

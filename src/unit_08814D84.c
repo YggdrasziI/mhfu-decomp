@@ -17,7 +17,7 @@ extern s32 D_08A62C68;
 extern s32 D_08A62C6C;
 extern u16 D_08A62C78;
 extern u16 D_08A62C7A;
-extern s32 func_0884FA5C(char *, s32);
+extern u8 func_0884FA5C(char *, s32);
 
 void func_08814D84(char *arg0) {
     if ((u8)func_0884FA5C(D_089CC438, 1) == 1 || *(u8 *)(*(char **)(arg0 + 0xA84) + 0x552) != 0) {

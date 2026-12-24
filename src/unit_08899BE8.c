@@ -4,6 +4,7 @@
  */
 
 typedef signed char s8;
+typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
 
@@ -12,7 +13,7 @@ extern int memset(void *, s32, s32);
 extern char func_0889A614;
 extern int func_088B3778(char *, char *, char *);
 
-void func_08899BE8(char *arg0, char *arg1, char *arg2, s32 arg3, s8 arg4, char *arg5, s32 arg6) {
+void func_08899BE8(char *arg0, char *arg1, char *arg2, s32 arg3, u8 arg4, char *arg5, s32 arg6) {
     *(s32 *)(arg0 + 0x12C0) = (s32) (*(s32 *)(arg0 + 0x12C0) | 0x80);
     if (arg1 != 0) {
         memcpy(arg0 + 0xEE8, arg1, 0x12);

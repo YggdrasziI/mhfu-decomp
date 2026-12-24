@@ -23,12 +23,12 @@ extern char D_09A29364[];
 
 extern void memset(void *, s32, s32);
 extern s32 func_088AFE78(void);
-extern void func_088AFE90(s32, s32);
+extern void func_088AFE90(s32, u16);
 extern void func_088AFFD0(s32);
 extern s32 func_088B012C(s32);
 extern void func_088AFFBC(s32, u16);
 extern void func_088AFFE8(s32, u8);
-extern void func_088B01BC(s32, Addr8 *);
+extern void func_088B01BC(u8, Addr8 *);
 extern void func_088B0240(s32, char *);
 extern void func_088B0284(s32, char *);
 extern void func_088B02C8(s32, char *);

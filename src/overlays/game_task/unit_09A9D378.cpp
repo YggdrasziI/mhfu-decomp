@@ -80,7 +80,7 @@ extern void func_08865E94(char *);
 extern s32 func_09AA8CB0_game_task(char *, s32 *, f32, f32, f32);
 extern void func_09A67778_game_task(char *, u16, s32, s32);
 extern void func_09A6CE38_game_task(char *);
-extern u8 func_088D6A54(char *, s32);
+extern u8 func_088D6A54(char *, u8);
 extern void func_09A677F8_game_task(char *, s32, s32, s32);
 }
 

@@ -148,7 +148,7 @@ extern s32 func_0888D734(Obj *);
 extern s32 func_0888E494(Obj *);
 extern s32 func_0888E634(Obj *, u32, f32, f32, f32);
 extern void func_0888E324(Obj *, s32);
-extern s32 func_08865CB8(Pl *, s32, s32);
+extern u8 func_08865CB8(Pl *, s32, s32);
 extern s32 func_09C3AAA8(char *, Vec *, Vec *, f32, Vec *, u16);
 extern float func_09C3DA00(char *, Vec *);
 extern float func_0888E5B8(Obj *, Vec *, Pl *);
@@ -590,8 +590,8 @@ void func_08886E50(Obj *arg0) {
         tmp.y = 400.0f;
         tmp.z = 400.0f;
         c->unk50.y = 100.0f + pl->unk200.y;
-    } else if (pl->unk29C != 0 || func_08865CB8(pl, 0, 0x11) != 0 || func_08865CB8(pl, 0, 0x1B) != 0 ||
-               func_08865CB8(pl, 0, 0x1E) != 0 || func_08865CB8(pl, 0, 0x3A) != 0) {
+    } else if (pl->unk29C != 0 || func_08865CB8(pl, 0, 0x11) || func_08865CB8(pl, 0, 0x1B) ||
+               func_08865CB8(pl, 0, 0x1E) || func_08865CB8(pl, 0, 0x3A)) {
         tmp.y = 20.0f;
         tmp.z = c->unk70->unk8;
         c->unk50.y = 30.0f + pl->unk200.y;

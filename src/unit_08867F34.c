@@ -27,7 +27,7 @@ extern void func_088642FC(char *);
 extern void func_0886789C(char *, char *, char *, float, float, float);
 extern void func_088640F8(char *, char *, float, float, float);
 extern void func_088641C0(char *);
-extern s32 func_08862518(char *, char *, s32, s32);
+extern s32 func_08862518(char *, char *, s32, u8);
 extern s32 sceDmacMemcpy(s32, char *, s32);
 extern void sceKernelDcacheWritebackInvalidateAll(void);
 

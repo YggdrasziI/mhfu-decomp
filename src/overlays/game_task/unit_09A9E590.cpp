@@ -64,7 +64,7 @@ extern void func_09A67778_game_task(Obj *, u16, s32, s32);
 extern void func_09A8B478_game_task(Obj *);
 extern s32 func_088D852C(Obj *, u16, f32, f32);
 extern s32 func_09AA5EB0_game_task(Obj *);
-extern s32 func_08865CB8(Obj *, s32, s32);
+extern u8 func_08865CB8(Obj *, s32, s32);
 
 static inline void vec_xform(Vec *m, Vec *src, Vec *dst) {
     asm {

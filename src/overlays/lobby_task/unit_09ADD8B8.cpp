@@ -86,7 +86,7 @@ extern void func_088292AC(Window *, u8);
 extern u16 func_08853ABC(char *, u16, u16, u16);
 extern s32 func_0885C3DC(s32, u16);
 extern s32 func_0885C498(s32, u16);
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_088D893C(char *);
 extern char *func_088DCEBC(s32, s32);
 extern void func_09AE6F28_lobby_task(Menu *, u16, u8);

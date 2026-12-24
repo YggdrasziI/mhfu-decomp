@@ -11,7 +11,7 @@ typedef unsigned int u32;
 
 extern char *D_08A631A0;
 extern void func_088D5C74(char *, s32, s32, s32);
-extern u8 func_088D6A1C(char *, s32);
+extern u8 func_088D6A1C(char *, u8);
 extern s32 func_08864408(char *, s32, float);
 extern u16 func_088900C4(char *, s32);
 extern void func_09C60CA0(char *, s32, s32, s32, s32, float);

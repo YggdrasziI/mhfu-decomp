@@ -38,7 +38,7 @@ extern Pair D_089AA142[][17];
 
 extern s32 func_08851F20(char *, s32);
 extern s32 func_08880A70(s32, s32, u16 *, u16 *, s32, s32);
-extern s32 func_08881970(s32);
+extern u8 func_08881970(s32);
 extern s32 func_088DBBBC(Group *, s32);
 
 s32 func_088DBF3C(Group *arg0, s32 arg1);
@@ -105,7 +105,7 @@ s32 func_088DBF3C(Group *arg0, s32 arg1) {
         arg0->state[arg1]++;
         break;
     case 1:
-        if (func_08881970(D_08A62D8C) != 0) {
+        if (func_08881970(D_08A62D8C)) {
             break;
         }
         arg0->state[arg1] = 0;

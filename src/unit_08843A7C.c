@@ -39,7 +39,7 @@ extern void func_08832B98(char *, s32);
 extern void func_0884558C(char *, s16, s16, s32, s32, s16, s16, s16, s16, u8);
 extern s32 func_088446CC(char *, u16);
 extern void func_0882A9DC(char *, u16, u16, s32);
-extern s32 func_08844578(char *, char *);
+extern u8 func_08844578(char *, char *);
 extern void func_08844744(char *, char *, f32, f32, f32);
 extern char *func_088DCEBC(s32, s32);
 extern void func_08844FC8(char *, s32, s32, f32, f32, f32);
@@ -124,7 +124,7 @@ void func_08843A7C(char *arg0, s16 arg1, s16 arg2, f32 scale) {
     }
     for (i = 0; i < 20; i++) {
         q = get_entry(D_09C121B0, i);
-        if ((u8)func_08844578(arg0, q)) {
+        if (func_08844578(arg0, q) != 0) {
             fx = 150.0f * (base + *(f32 *)(q + 0x260) * *(f32 *)(arg0 + 0x564)) - ix;
             if (fx < 0.0f || fx > (30.4f * scale)) {
                 continue;

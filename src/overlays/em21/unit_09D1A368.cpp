@@ -83,7 +83,7 @@ extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 
 extern u8 func_0884FB38(char *, s32);
-extern s32 func_09D288F0_em21(VObj *p, u8 flag);
+extern u8 func_09D288F0_em21(VObj *p, u8 flag);
 extern void func_09AD4FC0(VObj *p, s32 a, s32 b);
 extern s32 func_09AC9810(VObj *p);
 extern void func_09AD3128(VObj *p);

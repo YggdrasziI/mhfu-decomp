@@ -33,7 +33,7 @@ extern Unk089CC438 *D_089CC438;
 extern s32 D_09B23A98;
 extern char *D_09C121B0;
 
-extern s32 func_08865CB8(char *, s32, s32);
+extern u8 func_08865CB8(char *, s32, s32);
 extern char *func_09ADC408(s32, s32);
 
 static inline float vec_dist(Vec &ra, Vec &rb) {

@@ -116,7 +116,7 @@ extern s32 func_0885DFA0(s32, u16, s16, s32);
 extern void func_09A7B178_lobby_task(s32, s32);
 extern u8 func_09A800E0_lobby_task(char *, u32);
 extern s32 func_09AA65A8_lobby_task(Forge *, u8, u16);
-extern s32 func_08850C9C(char *, s32);
+extern u8 func_08850C9C(char *, s32);
 extern u8 func_0885CD18(s32, u8, u16);
 extern char *func_09A7B790_lobby_task(s32, u16);
 extern s32 func_09AA6520_lobby_task(char *, u16);

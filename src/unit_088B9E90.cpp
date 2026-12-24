@@ -27,8 +27,8 @@ extern s32 func_088901E0(s32, s32);
 extern void func_088901F8(s32, s32, s32);
 extern s32 func_08890284(s32, s32, s32);
 extern void func_08882A74(char *, s32, s32);
-extern s32 func_09C190F0(char *);
-extern s32 func_09C19270(char *);
+extern u8 func_09C190F0(char *);
+extern u8 func_09C19270(char *);
 
 void func_088B9E90(char *arg0, s32 arg1) {
     T t;
@@ -63,12 +63,12 @@ void func_088B9E90(char *arg0, s32 arg1) {
         func_088901F8(D_08A631A0, 0x4B, 2);
         *(s32 *)(arg0 + 0x1C) += 1;
     case 4:
-        if (func_09C190F0(D_09C1B720) == 0) {
+        if (!func_09C190F0(D_09C1B720)) {
             break;
         }
         *(s32 *)(arg0 + 0x1C) += 1;
     case 5:
-        if (func_09C19270(D_09C1B720) == 0) {
+        if (!func_09C19270(D_09C1B720)) {
             break;
         }
         *(s32 *)(arg0 + 0x1C) += 1;

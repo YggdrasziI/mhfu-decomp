@@ -12,7 +12,7 @@ extern char *D_089CC438;
 extern u8 func_0884FC74(char *, u8);
 
 /* func_09ACC350_game_task: 1 when func_0884FC74 maps a and b to the same byte. */
-s32 func_09ACC350_game_task(void *unused, u8 a, u8 b) {
+u8 func_09ACC350_game_task(void *unused, u8 a, u8 b) {
     u8 ra = func_0884FC74(D_089CC438, a);
     return ra == func_0884FC74(D_089CC438, b);
 }

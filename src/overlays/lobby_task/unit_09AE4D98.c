@@ -39,7 +39,7 @@ extern void func_09AE6AC0_lobby_task(char *);
 extern void func_09AE92D8_lobby_task(char *);
 extern void func_09AE9140_lobby_task(char *, s16, s16, s32);
 extern void func_09AE93F0_lobby_task(char *, char *, s16, s16, s32);
-extern void func_09AE9A20_lobby_task(char *, s32, s16, s32);
+extern void func_09AE9A20_lobby_task(char *, s32, s32, s32);
 
 #define TXT(id) func_09A7B790_lobby_task(D_09B22D70_lobby_task, id)
 

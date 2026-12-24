@@ -20,7 +20,7 @@ typedef struct Obj {
 
 extern s32 D_08A62D8C;
 extern s32 func_08883FF0(s32, s32, s32);
-extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_08884748(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_08885494(s32, s32, s32, s32, s32);
 

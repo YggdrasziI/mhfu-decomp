@@ -28,7 +28,7 @@ extern char *D_089CBBEC;
 extern s32 D_09B22D70;
 extern s32 __ptmf_test(f32 *);
 extern void func_09A7BA50(s32, s32);
-extern s32 func_08855278(char *, s32);
+extern u8 func_08855278(char *, s32);
 extern void func_088551F0(char *, s32);
 extern s32 memcmp(void *, void *, s32);
 extern u8 func_08830728(char *, s8, s16, s16);

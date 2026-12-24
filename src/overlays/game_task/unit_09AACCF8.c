@@ -9,7 +9,7 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 
-extern u8 func_088D6A1C(char *, s32);
+extern u8 func_088D6A1C(char *, u8);
 
 s16 func_09AACCF8_game_task(char *arg0, s16 arg1) {
     if (func_088D6A1C(arg0, 0xA6) == 1) {

@@ -67,7 +67,7 @@ void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
 void func_0886AB7C(char *, Obj *o);
 s32 func_09AC93D8(Obj *o);
 s32 func_09AC9558(Obj *o);
-s32 func_0886A3AC(char *, Obj *o);
+u8 func_0886A3AC(char *, Obj *o);
 void func_09AC9608(Obj *o);
 u8 func_09D1F9A8_em14(Obj *o);
 
@@ -114,7 +114,7 @@ void func_09D25918_em14(Obj *o) {
         break;
     case 3:
         func_09AC9558(o);
-        if (func_0886A3AC(D_08A62C7C, o) == 0) break;
+        if (!func_0886A3AC(D_08A62C7C, o)) break;
         if (--o->timer <= 0) {
             o->state++;
             o->timer = 0x96;

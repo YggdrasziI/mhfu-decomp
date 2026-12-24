@@ -22,13 +22,13 @@ typedef struct {
 
 extern char *D_089CC438;
 
-extern s32 func_0885E244(s32 arg0, s16 arg1);
+extern u8 func_0885E244(s32 arg0, s16 arg1);
 
 void func_0885E348(s32 arg0, s16 arg1) {
     E12 *t = (E12 *)(D_089CC438 + 0x4A0);
     u16 v;
 
-    if ((u8)func_0885E244(arg0, arg1)) {
+    if (func_0885E244(arg0, arg1) != 0) {
         u16 n;
 
         v = ((E12 *)((char *)t + 0xAC))[arg1].f;

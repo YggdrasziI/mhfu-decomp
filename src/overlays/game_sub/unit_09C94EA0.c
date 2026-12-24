@@ -4,10 +4,11 @@
  * (0x88-0x8F); other kinds are always accepted. The first parameter is unused.
  */
 typedef signed char s8;
+typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-s32 func_09C94EA0_game_sub(s32 p, u16 a, s8 b)
+u8 func_09C94EA0_game_sub(s32 p, u16 a, s8 b)
 {
     switch (a) {
     case 0x88:

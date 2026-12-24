@@ -99,7 +99,7 @@ extern u16 D_09B04EB2_lobby_task;
 extern u16 D_09B04EB4_lobby_task;
 extern u16 D_09B04EB6_lobby_task;
 
-extern s32 func_08826EF4(char *, char *, u8 *);
+extern u8 func_08826EF4(char *, char *, u8 *);
 extern u8 func_088303E8(char *, char *, s32, char *);
 extern char *func_09A7B790_lobby_task(s32, u16);
 extern void func_09AA16F8_lobby_task(Forge *, u8);
@@ -169,7 +169,7 @@ void func_09AA3550_lobby_task(Forge *o) {
                 o->flags |= 0x10;
                 o->unk36 = 0;
                 o->unk38 = func_09AE8CF0_lobby_task((char *)D_09B22D70_lobby_task + 0xA888, o->owner, &o->unk5E, 9);
-                if (func_08826EF4(D_089CBBEC, o->owner, (u8 *)&o->unk5E) == 0) {
+                if (!func_08826EF4(D_089CBBEC, o->owner, (u8 *)&o->unk5E)) {
                     o->unk38 = 0;
                 }
                 o->title = 0;

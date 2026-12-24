@@ -11,6 +11,7 @@
  */
 
 typedef int s32;
+typedef unsigned short u16;
 
 typedef struct {
     char unk0[8];
@@ -26,7 +27,7 @@ extern void memset(void *, s32, s32);
 extern void func_088AEF64(char *);
 extern s32 func_088B0324(char *, s32);
 extern s32 func_088B03CC(char *, s32);
-extern s32 func_088B040C(char *, s32, s32);
+extern s32 func_088B040C(char *, u16, s32);
 extern void func_088B6B14(s32);
 
 void func_088AE514(void) {

@@ -66,7 +66,7 @@ extern s32 func_0885C83C(s32, u8, u16);
 extern void func_088588BC(char *, Record *, s16, u16);
 extern void func_08858904(char *, Record *);
 extern void func_08858E48(char *, Equip *);
-extern s32 func_08850C9C(char *, s32);
+extern u8 func_08850C9C(char *, s32);
 extern s32 func_08851F94(char *, char *);
 extern s32 func_08851EC8(char *, u8, u16);
 extern void func_09A7BA50_lobby_task(char *, s32);

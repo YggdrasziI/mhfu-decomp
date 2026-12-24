@@ -70,7 +70,7 @@ extern void func_0882C7B4(char *, u16, u16, s16, s16, u8, u8, u8, u8, s32, s32);
 extern void func_0882B624(char *, u16, u16, s32, s32, s32, s32, s32);
 extern void func_0882C11C(char *, u16, u16, s16, s16, u8, u8, u8, u8, s32);
 extern void func_0882AF70(char *, u16, u16, u16, u16, s32);
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 
 static inline float sin_vfpu(float x) {
     float r;

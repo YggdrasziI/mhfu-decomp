@@ -21,7 +21,7 @@ extern char *D_089CBBEC;
 extern char *func_088DCEBC(s32, u8);
 typedef struct { u16 a; s16 b; } E;
 extern E *func_0889D7E8(s32, char *);
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_0885AF28(s32, u16);
 extern char *func_0885151C(char *, u16);
 extern u8 func_088307BC(char *, char *);

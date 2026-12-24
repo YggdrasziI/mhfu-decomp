@@ -45,7 +45,7 @@ char *func_088DCEBC(s32, s32);
 void func_088DB534(s32, s32);
 void func_088DBE70(s32, s32);
 void func_08865D84(char *);
-s32 func_08865CB8(char *, s32, s32);
+u8 func_08865CB8(char *, s32, s32);
 s32 func_08872ED4(char *, s32);
 void func_088AB6D0(Lobby *, s32, void *);
 

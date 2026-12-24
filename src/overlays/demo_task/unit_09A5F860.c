@@ -21,7 +21,7 @@ extern char *D_09C1B720;
 extern u16 D_089ACBFE;
 extern u16 D_089ACC00;
 extern s32 __ptmf_test(f32 *);
-extern s32 func_09C19270(char *);
+extern u8 func_09C19270(char *);
 extern void func_09C19440(char *, s32);
 extern void func_0884D790(char *, s16, s32);
 extern char *func_0885151C(char *, u16);

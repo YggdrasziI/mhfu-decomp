@@ -5,6 +5,7 @@
 
 /* func_0886A3AC */
 typedef int s32;
+typedef unsigned char u8;
 typedef short s16;
 typedef signed char s8;
 
@@ -12,7 +13,7 @@ extern s32 func_0886A30C(char *, s32);
 extern char *func_0886DD3C(char *, s32);
 extern s32 func_0886A524(char *, s32);
 
-s32 func_0886A3AC(char *arg0, s32 arg1) {
+u8 func_0886A3AC(char *arg0, s32 arg1) {
     char *p;
 
     if (func_0886A30C(arg0, 0) != 0) {

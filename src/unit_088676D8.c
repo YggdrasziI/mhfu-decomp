@@ -19,7 +19,7 @@ extern void func_088642FC(char *);
 extern void func_0886789C(char *, char *, s32, float, float, float);
 extern void func_088640F8(char *, char *, float, float, float);
 extern void func_088641C0(char *);
-extern s32 func_08862518(char *, s32, char *, s32);
+extern s32 func_08862518(char *, s32, char *, u8);
 
 s32 func_088676D8(char *arg0, char *arg1, s32 arg2) {
     s32 *ent;

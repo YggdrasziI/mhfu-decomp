@@ -4,8 +4,9 @@
 
 /* func_09C3B6C0_game_sub: searches the word list at 0x22C for a value. */
 typedef int s32;
+typedef unsigned char u8;
 
-s32 func_09C3B6C0_game_sub(char *p, s32 id) {
+u8 func_09C3B6C0_game_sub(char *p, s32 id) {
     s32 n = *(s32 *)(p + 0x254);
     s32 i = 0;
 

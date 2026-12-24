@@ -52,7 +52,7 @@ extern Pair *func_08856884(char *, s32);
 extern void func_088862A8(char *, s32);
 extern void func_08885E3C(char *, s16);
 extern void func_0881C520(char *, u16, u16);
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_088292AC(char *, u8);
 extern u16 func_0881C1C8(char *, u8 *, u16);
 extern s32 func_0881C2E4(char *, u8 *, u16, u8);

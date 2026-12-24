@@ -52,7 +52,7 @@ extern char *func_088DCEBC(s32, s32);
 extern u8 func_0884FA5C(char *, s32);
 extern void func_08812F64(char *, s32);
 extern u16 func_088900C4(char *, s32);
-extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, s32);
+extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 
 static inline void vec_add(Vec *dst, Vec *a, Vec *b) {
     asm {

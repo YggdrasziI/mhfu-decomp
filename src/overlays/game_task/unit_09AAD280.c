@@ -13,7 +13,7 @@ typedef float f32;
 #define H(p, o) (*(u16 *)((char *)(p) + (o)))
 #define F(p, o) (*(f32 *)((char *)(p) + (o)))
 
-extern u8 func_088D6A1C(char *, s32);
+extern u8 func_088D6A1C(char *, u8);
 
 u8 func_09AAD280_game_task(char *p) {
     if (func_088D6A1C(p, 0xC2) == 1) {

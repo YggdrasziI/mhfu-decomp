@@ -77,8 +77,8 @@ extern "C" {
 
 extern Store **D_09A4F060;
 
-extern s32 func_09C3A360_game_sub(void *, Vec *);
-extern s32 func_09C3A458_game_sub(void *, Vec *);
+extern u8 func_09C3A360_game_sub(void *, Vec *);
+extern u8 func_09C3A458_game_sub(void *, Vec *);
 extern Plane **func_09C3B670_game_sub(void *, Vec *);
 extern Plane **func_09C3B620_game_sub(void *, Vec *);
 extern s32 func_09C3BD98_game_sub(void *obj, Vec *p0, Vec *p1, Vec *n, Vec *pt, Vec *out);
@@ -181,19 +181,19 @@ s32 func_09C403C0_game_sub(Obj *obj, Actor *act, Vec *p, Vec *q, Vec *out, u16 m
     g = obj->grid;
     found = 0;
     best = vec_dist(p, q);
-    if (!(u8)func_09C3A360_game_sub(obj, p)) {
+    if (func_09C3A360_game_sub(obj, p) == 0) {
         vec_set(out, p->x, p->y, p->z, 0.0f);
         return 1;
     }
-    if (!(u8)func_09C3A360_game_sub(obj, q)) {
+    if (func_09C3A360_game_sub(obj, q) == 0) {
         vec_set(out, q->x, q->y, q->z, 0.0f);
         return 1;
     }
-    if (!(u8)func_09C3A458_game_sub(obj, p)) {
+    if (func_09C3A458_game_sub(obj, p) == 0) {
         vec_set(out, p->x, p->y, p->z, 0.0f);
         return 1;
     }
-    if (!(u8)func_09C3A458_game_sub(obj, q)) {
+    if (func_09C3A458_game_sub(obj, q) == 0) {
         vec_set(out, q->x, q->y, q->z, 0.0f);
         return 1;
     }

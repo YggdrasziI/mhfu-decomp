@@ -70,7 +70,7 @@ extern s32 func_08864348(f32, char *, s32);
 extern void func_09A67778_game_task(Obj *, u16, s32, s32);
 extern u8 func_09BB6A68_game_task(Obj *);
 extern void func_09B651F8_game_task(char *, Obj *);
-extern s32 func_0884FA5C(char *, s32);
+extern u8 func_0884FA5C(char *, s32);
 extern s32 func_088D72A4(Obj *, u16, s16, s32);
 extern u16 func_088D7AD8(Obj *, u16, u8);
 extern void func_088D8000(Obj *);
@@ -107,7 +107,7 @@ void func_09BB4F80_game_task(Obj *p, s32 mode) {
         k = p->b5F6;
         if (k != 0xFF) {
             if ((s32)(p->h1E6 == B(D_089CC438, 0x28)) == 1) {
-                if (!(u8)func_0884FA5C(D_089CC438, 1)) {
+                if (func_0884FA5C(D_089CC438, 1) == 0) {
                     func_088D72A4(p, ((Row *)(D_089CC438 + 0x6AEA6))[p->b5F6].id, -1, 0);
                 }
                 if (k == p->h686) {

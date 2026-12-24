@@ -14,7 +14,7 @@ extern "C" {
 extern char *D_08A631A0;
 extern char *D_09A0B544;
 
-s32 func_0887CA08(char *arg0) {
+u8 func_0887CA08(char *arg0) {
     if ((bool) (*(s32 *)((char *)D_08A631A0 + 0xF7A57C) & 1) == 0) {
         return 1;
     }

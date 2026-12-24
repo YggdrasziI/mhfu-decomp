@@ -125,7 +125,7 @@ extern u16 D_09A6E860_arcade_task[];
 
 extern void func_08850FB8(char *);
 extern s32 func_0884FB38(char *, s32);
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern u16 func_088900C4(char *, s32);
 extern void func_0884D790(char *, s16, s32);
 extern void func_0884D754(void *, s16, s8, s32);

@@ -20,7 +20,7 @@ extern void func_088642FC(char *);
 extern void func_09C33C48_game_sub(char *, char *, char *, f32, f32, f32);
 extern void func_088640F8(char *, char *, f32, f32, f32);
 extern void func_088641C0(char *);
-extern s32 func_08862518(char *, char *, char *, s32);
+extern s32 func_08862518(char *, char *, char *, u8);
 
 void func_09C34018_game_sub(char *arg0, char *arg1, s32 arg2) {
     char *res;

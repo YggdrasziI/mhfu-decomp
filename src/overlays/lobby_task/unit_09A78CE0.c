@@ -32,7 +32,7 @@ extern Quad D_09B03D98_lobby_task[];
 extern Quad D_09B03DD0_lobby_task[];
 extern Quad D_09B03E08_lobby_task[];
 
-extern s32 func_08881970(char *);
+extern u8 func_08881970(char *);
 extern u16 func_088C722C(char *, s32, u16);
 extern void func_088854C4(char *, s32, s32);
 extern s32 func_088808DC(char *, s32, s32, s32, s32);

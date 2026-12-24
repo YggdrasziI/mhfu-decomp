@@ -51,9 +51,9 @@ extern F2 D_09CD3888_game_sub;
 
 extern s32 func_08851F20(char *, s32);
 extern s32 func_08864348(char *, s32, float);
-extern s32 func_08865CB8(Obj *, s32, s32);
+extern u8 func_08865CB8(Obj *, s32, s32);
 extern s32 func_08866284(Obj *);
-extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, void *, s32, s32, s32, s32);
+extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, void *, s32, s32, s32, u8);
 extern s32 func_0888553C(s32, s32, u16, s32, u16);
 extern s32 func_09C55830_game_sub(Obj *, s32, s32);
 extern s32 func_09C558C0_game_sub(Obj *, s32, s32);

@@ -8,7 +8,7 @@
 typedef int s32;
 typedef unsigned char u8;
 
-s32 func_0884FA5C(u8 *arg0, s32 arg1) {
+u8 func_0884FA5C(u8 *arg0, s32 arg1) {
     switch (arg0[0x2E]) {
     case 4:
     case 6:

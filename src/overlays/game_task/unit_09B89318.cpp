@@ -109,7 +109,7 @@ extern u16 D_09C04FB0_game_task[];
 extern u16 D_09C04FD0_game_task[];
 extern u16 D_09C18FD8_game_task[];
 extern List *D_09C18FD0_game_task;
-extern s32 func_088D6A1C(char *, s32);
+extern s32 func_088D6A1C(char *, u8);
 
 static inline void link_obj(List *l, Obj *o) {
     if (l->head == 0) {

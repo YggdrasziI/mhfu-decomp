@@ -98,7 +98,7 @@ extern void func_09AD3128(VObj *p);
 extern void func_09AD4FC0(VObj *p, s32 a, s32 b);
 extern u8 func_09D1F8C0_em14(VObj *p);
 extern void func_09D1FAB0_em14(VObj *p);
-extern s32 func_09D1F9B8_em14(VObj *p);
+extern u8 func_09D1F9B8_em14(VObj *p);
 extern s32 func_09AC7908(VObj *p, s32 *out);
 extern void func_09AD8550(VObj *p);
 extern void func_09AD81B0(VObj *p);
@@ -196,7 +196,7 @@ extern "C" void func_09D1A3B8_em14(VObj *p) {
     case 2:
         if (p->b280 == 2) {
             p->v88(5, 2, 2);
-        } else if (p->b280 == 4 || (u8)func_09D1F9B8_em14(p) == 1) {
+        } else if (p->b280 == 4 || func_09D1F9B8_em14(p) == 1) {
             p->v88(5, 1, 2);
         } else {
             p->v88(5, 0, 2);
@@ -206,7 +206,7 @@ extern "C" void func_09D1A3B8_em14(VObj *p) {
         if (p->b298 == 4 && p->b299 == 0x16) {
             break;
         }
-        if (p->b280 == 4 || (u8)func_09D1F9B8_em14(p) == 1) {
+        if (p->b280 == 4 || func_09D1F9B8_em14(p) == 1) {
             func_09AD8550(p);
             p->v88(4, 0x16, 2);
             break;
@@ -228,7 +228,7 @@ extern "C" void func_09D1A3B8_em14(VObj *p) {
         }
         break;
     case 18:
-        if ((u8)func_09D1F9B8_em14(p)) {
+        if (func_09D1F9B8_em14(p) != 0) {
             break;
         }
         func_09AD81B0(p);
@@ -256,7 +256,7 @@ extern "C" void func_09D1A3B8_em14(VObj *p) {
         if (p->b298 == 4 && p->b299 == 0xE) {
             break;
         }
-        if (p->b280 == 4 || (u8)func_09D1F9B8_em14(p) == 1) {
+        if (p->b280 == 4 || func_09D1F9B8_em14(p) == 1) {
             func_09AC9A20(p);
             p->v88(4, 0xE, 2);
             break;
@@ -278,7 +278,7 @@ extern "C" void func_09D1A3B8_em14(VObj *p) {
         if (p->b298 == 0 && p->b299 == 0x1D) {
             break;
         }
-        if (p->b280 == 4 || (u8)func_09D1F9B8_em14(p) == 1) {
+        if (p->b280 == 4 || func_09D1F9B8_em14(p) == 1) {
             func_09AC9A90(p);
             p->v88(0, 0x1D, 2);
             break;
@@ -296,7 +296,7 @@ extern "C" void func_09D1A3B8_em14(VObj *p) {
         if (p->b298 == 0 && p->b299 == 0x1D) {
             break;
         }
-        if (p->b280 == 4 || (u8)func_09D1F9B8_em14(p) == 1) {
+        if (p->b280 == 4 || func_09D1F9B8_em14(p) == 1) {
             func_09AC9A58(p);
             p->v88(0, 0x1D, 2);
             break;

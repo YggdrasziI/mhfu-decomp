@@ -19,7 +19,7 @@ extern void func_09A791B0_download_task(s16, s16);
 extern void func_09A791C8_download_task(char *, ...);
 extern void func_09A79190_download_task(void);
 
-void func_09A7B4A8_download_task(s32 arg0, s32 color, s32 arg2, s32 size, char *text, f32 x, f32 y) {
+void func_09A7B4A8_download_task(u8 arg0, s32 color, u8 arg2, s32 size, char *text, f32 x, f32 y) {
     if (*text == 0 || text == D_09A9DD98_download_task) {
         return;
     }

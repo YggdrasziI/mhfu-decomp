@@ -15,6 +15,7 @@
 #pragma optimize_for_size off
 
 typedef int s32;
+typedef unsigned char u8;
 typedef short s16;
 typedef unsigned int u32;
 typedef unsigned short u16;
@@ -29,7 +30,7 @@ typedef struct {
     s32 palCount; /* 0x14 */
 } Out;
 
-s32 func_08859848(void *arg0, char *hdr, s32 i, s32 j, u32 k, Out *out) {
+u8 func_08859848(void *arg0, char *hdr, s32 i, s32 j, u32 k, Out *out) {
     char *p;
     char *q;
     char *r;

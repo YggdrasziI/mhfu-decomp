@@ -22,7 +22,7 @@ typedef struct {
 } Tex;
 
 extern s32 D_08A62C40;
-extern int func_08859848(s32, s32, s32, s32, s32, Tex *);
+extern u8 func_08859848(s32, s32, s32, s32, s32, Tex *);
 extern s32 func_0885981C(s32, u32);
 
 s32 func_08862518(char *arg0, char *arg1, char *arg2, u8 arg3) {
@@ -34,7 +34,7 @@ s32 func_08862518(char *arg0, char *arg1, char *arg2, u8 arg3) {
     if (arg0 != 0) {
         *(char **)(arg0 + 4) = arg1;
         for (i = 0; i < *(s32 *)(arg2 + 8); i++) {
-            if (func_08859848(D_08A62C40, (s32)arg2, i, 0, 0, &tex) == 0) {
+            if (!func_08859848(D_08A62C40, (s32)arg2, i, 0, 0, &tex)) {
                 return 0;
             }
             p = *(char **)(arg0 + 4) + i * 0x20 + arg3 * 0x20;

@@ -47,8 +47,8 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern char *D_09A4F060;
 
-extern u8 func_088D6A1C(char *, s32);
-extern s32 func_088DAE98(char *, s32);
+extern u8 func_088D6A1C(char *, u8);
+extern u8 func_088DAE98(char *, s32);
 
 static inline s32 is_self(char *o)
 {

@@ -17,7 +17,7 @@ typedef int s32;
 
 extern s32 D_089CBBE0;
 extern const u16 D_08931ABC[];
-extern s32 func_08811E18(s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08811E18(s32, s32, s32, u16, u16, u16, s32);
 extern void func_08890B38(char *);
 extern void func_08890BBC(char *);
 extern void func_08890CE0(char *);

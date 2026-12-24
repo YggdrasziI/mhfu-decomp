@@ -212,10 +212,10 @@ static inline void spread_flat(Obj *o, s16 n) {
 extern "C" {
 extern s32 D_08A62D8C;
 
-extern s32 func_08865CB8(Owner *, s32, s32);
+extern u8 func_08865CB8(Owner *, s32, s32);
 extern s32 func_08865BAC(Owner *);
 extern Mtx *func_08865F68(Owner *, s16);
-extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, s32);
+extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 
 void func_09C975F8_game_sub(Obj *o) {
     s16 n;

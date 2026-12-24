@@ -20,7 +20,7 @@ extern s32 D_08A62D8C;
 
 extern u8 func_09C19580(s32, u16);
 extern u16 func_088900C4(char *, s32);
-extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, s32);
+extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 extern void func_088CA558(char *);
 
 void func_09D63238_stage017(char *arg0) {

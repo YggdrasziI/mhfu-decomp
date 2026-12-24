@@ -29,7 +29,7 @@ extern void func_09A79198_download_task(void);
 extern void func_09A7EB38_download_task(char *);
 extern s32 func_09A95A88_download_task(char *);
 extern s32 func_09A95A00_download_task(char *);
-extern void func_09A7B4A8_download_task(f32, f32, s32, s32, s32, s32, char *);
+extern void func_09A7B4A8_download_task(f32, f32, u8, s32, u8, s32, char *);
 extern void func_09A7B568_download_task(f32, f32, s32, s32, s32, s32, char *);
 extern void func_09A7DF10_download_task(s16, s16, s16);
 extern char *func_09A6AFD0_download_task(s32);

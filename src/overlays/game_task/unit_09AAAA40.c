@@ -28,9 +28,9 @@ extern char *D_08A631A0;
 
 extern Rec *func_08869570(char *a, u16 b);
 extern s32 func_08870AC4(char *, s32);
-extern s32 func_088D6AC8(UnkObj_A *, s32);
-extern u8 func_088D6A1C(UnkObj_A *, s32);
-extern s32 func_088D6A54(UnkObj_A *, s32);
+extern u8 func_088D6AC8(UnkObj_A *, s32);
+extern u8 func_088D6A1C(UnkObj_A *, u8);
+extern s32 func_088D6A54(UnkObj_A *, u8);
 extern u16 func_088900C4(char *, s32);
 
 u16 func_09AAAA40_game_task(UnkObj_A *self) {
@@ -52,7 +52,7 @@ u16 func_09AAAA40_game_task(UnkObj_A *self) {
                 id = func_08870AC4(D_08A62C7C, r->id & 0x7FFF);
                 if (id != 0 && id != 0xFFFF) {
                     s1 = 4;
-                    if ((u8)func_088D6AC8(self, 0x34)) {
+                    if (func_088D6AC8(self, 0x34) != 0) {
                         if (func_088D6A1C(self, 0x88) == 1) {
                             s1 = 0;
                         } else if (func_088D6A1C(self, 0x87) == 1) {

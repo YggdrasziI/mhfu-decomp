@@ -66,7 +66,7 @@ extern u16 func_08850520(char *, u8);
 extern void func_08890E40(char *, s32);
 extern char *func_08851674(char *, u16);
 extern void func_08891474(char *, s16, s16, char *, ...);
-extern s32 func_0886D644(char *, s16);
+extern u8 func_0886D644(char *, s16);
 extern u16 func_0885028C(char *, u8, u8 *);
 extern u16 func_08850338(char *, u8, u8 *);
 extern float func_08850238(char *, u8, u16);

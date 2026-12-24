@@ -20,8 +20,8 @@ extern s32 D_08A62D8C;
 extern u8 D_0899D19B[][24];
 
 extern s16 func_0884FB6C(char *p);
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern int func_088966C0(char *, s32);
+extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern int func_088966C0(char *, u16);
 extern s32 func_088568AC(char *, u16);
 extern s32 func_08856920(char *arg0, s32 arg1);
 extern s32 func_088D722C(char *arg0);

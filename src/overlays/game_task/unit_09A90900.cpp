@@ -81,7 +81,7 @@ extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_09A908F0_game_task(char *);
 extern void func_09A67778_game_task(char *, u16, s32, s32);
 extern void func_09A8B478_game_task(char *);
-extern s32 func_08865CB8(char *, s32, s32);
+extern u8 func_08865CB8(char *, s32, s32);
 extern s32 func_08865C88(char *, s32);
 
 static inline u8 flag_a(Obj *p) {

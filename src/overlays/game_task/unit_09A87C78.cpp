@@ -15,7 +15,7 @@ typedef unsigned long long u64;
 
 extern "C" {
 
-extern s32 func_088DAE98(char *, s32);
+extern u8 func_088DAE98(char *, s32);
 
 void func_09A87C78_game_task(char *p, u16 *out, s16 *val) {
     float f;

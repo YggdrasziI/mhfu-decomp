@@ -66,7 +66,7 @@ extern void func_09CA7F28(Obj *, s32);
 extern void func_09B65EA0_game_task(char *, Obj *, s32);
 extern void func_09A67E68_game_task(Obj *, s16, s32);
 extern void func_08812F90(char *, s32, Obj *);
-extern s32 func_088D6A1C(Obj *, s32);
+extern s32 func_088D6A1C(Obj *, u8);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;

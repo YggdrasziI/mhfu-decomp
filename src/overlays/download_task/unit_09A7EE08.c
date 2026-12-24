@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A7EE08_download_task.
  */
 typedef int s32;
+typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned int u32;
 typedef short s16;
@@ -14,7 +15,7 @@ extern void func_09A7EB38_download_task(char *);
 extern u32 strlen(char *);
 extern s32 func_09A95A00_download_task(char *);
 extern char *func_09A93D80_download_task(s32, s32);
-extern void func_09A7B4A8_download_task(f32, f32, s32, s32, s32, s32, char *);
+extern void func_09A7B4A8_download_task(f32, f32, u8, s32, u8, s32, char *);
 extern void func_09A7B628_download_task(f32, f32, s32, s32, s32, s32, char *);
 extern void func_09A7E430_download_task(char *);
 extern void func_09A79198_download_task(void);

@@ -27,7 +27,7 @@ extern void func_088140E4(char *, Vec *);
 extern void func_08812F18(char *, s32, Vec *);
 extern void func_088C5FE4(char *, s32, s32, s32);
 extern s32 func_08866284(char *);
-extern s32 func_08883B54(char *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, s32);
+extern s32 func_08883B54(char *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 extern void func_08882E24(char *, s32, s32, s32);
 
 #define W(o, k) (*(s32 *)((o) + (k)))

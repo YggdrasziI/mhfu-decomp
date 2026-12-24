@@ -98,7 +98,7 @@ extern void func_088641C0(Mdl *);
 extern void func_0886477C(Part *, Mdl *, char *, s32);
 extern void func_088CF2C8(char *arg0, u8 arg1, u8 arg2);
 extern void func_088D08D4(char *arg0, u8 arg1, s32 arg2, u8 arg3);
-extern s32 func_088D27F4(char *);
+extern u8 func_088D27F4(char *);
 extern s32 func_088D2830(char *);
 extern s32 func_088D286C(char *);
 

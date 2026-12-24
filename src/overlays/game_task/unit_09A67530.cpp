@@ -40,7 +40,7 @@ u16 func_088900C4(char *, s32);
 void func_09A8B2F0_game_task(char *);
 void func_09A68118_game_task(char *);
 void func_08865CEC(char *, s16);
-s32 func_08865CB8(char *, s32, s32);
+u8 func_08865CB8(char *, s32, s32);
 void func_09A677F8_game_task(char *, s32, s32, s32);
 void func_09A67910_game_task(char *, s32, s32, s32);
 
@@ -91,7 +91,7 @@ void func_09A67530_game_task(char *p, u16 a1, u8 a2, s32 a3) {
                 ((VObj *)p)->vfunc_54(1, a3, 0, 0);
             }
         }
-    } else if ((u8)func_08865CB8(p, 0, 0)) {
+    } else if (func_08865CB8(p, 0, 0) != 0) {
         if (!keep) {
             func_09A677F8_game_task(p, 0, 4, 0);
         } else {

@@ -4,8 +4,9 @@
  */
 
 typedef int s32;
+typedef unsigned char u8;
 
-extern int func_08867F34(s32, s32, s32, s32);
+extern int func_08867F34(s32, s32, s32, u8);
 
 s32 func_08867EC8(s32 arg0, s32 arg1, s32 arg2) {
     s32 var_s0;

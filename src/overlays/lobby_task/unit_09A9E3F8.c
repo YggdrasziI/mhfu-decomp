@@ -32,7 +32,7 @@ extern s32 D_09CFB798;
 extern char *D_09B23820_lobby_task;
 
 extern u8 func_0884FB38(char *, s32);
-extern s32 func_09C19580(s32, u16);
+extern u8 func_09C19580(s32, u16);
 extern void func_09A86290_lobby_task(char *);
 extern void func_09A87260_lobby_task(char *, u8);
 extern void func_09A95FB8_lobby_task(Talk *, s32);

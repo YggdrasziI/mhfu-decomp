@@ -34,7 +34,7 @@ extern f32 D_09C0B358_game_task;
 extern s32 __ptmf_test(f32 *);
 extern char *func_088DCEBC(s32, s32);
 extern Mtx *func_08865F68(char *, s32);
-extern u8 func_088D6A1C(char *, s32);
+extern u8 func_088D6A1C(char *, u8);
 extern void func_09B674C0_game_task(char *, char *, s32, char *);
 extern void func_09B671B8_game_task(char *);
 extern void func_09B9C948_game_task(char *);

@@ -4,6 +4,7 @@
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
+typedef unsigned short u16;
 typedef short s16;
 typedef int s32;
 
@@ -20,7 +21,7 @@ typedef struct Entry {
 extern char *D_089CC438;
 extern s32 func_08856CA0(char *, u8);
 
-void func_09A7D2D8_lobby_task(Entry *arg0, u8 arg1, s16 arg2, u8 arg3) {
+void func_09A7D2D8_lobby_task(Entry *arg0, u8 arg1, u16 arg2, u8 arg3) {
     s32 i;
 
     for (i = 0; i < 8; i++) {

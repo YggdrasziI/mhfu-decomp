@@ -14,7 +14,7 @@ extern char *D_08A631A0;
 extern u16 D_09BB73D0_game_task[];
 extern u16 D_09BB73D2_game_task[];
 
-extern s32 func_08881970(char *);
+extern u8 func_08881970(char *);
 extern s32 func_088812B4(char *, s32, s32, s32, s32);
 
 s32 func_09A63880_game_task(char *arg0) {

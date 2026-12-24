@@ -21,7 +21,7 @@ typedef struct Obj {
 } Obj;
 
 extern char D_089BD4B0;
-extern void func_09B67078_game_task(char **);
+extern s32 func_09B67078_game_task(char **);
 
 Obj *func_09B81FF0_game_task(Obj *o) {
     Part *p;

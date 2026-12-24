@@ -34,7 +34,7 @@ extern Entry D_09BCE8E0_game_task[];
 
 extern s32 func_08865BAC(void *);
 extern Mtx *func_08865F68(char *, s32);
-extern s32 func_09ACC350_game_task(char *self, u8 a, u8 b);
+extern u8 func_09ACC350_game_task(char *self, u8 a, u8 b);
 extern void func_09AD7F48_game_task(char *, s32);
 extern void func_09C58D68(char *, s32, s32, s32, Vec *, f32);
 
@@ -80,7 +80,7 @@ void func_09AD4940_game_task(char *self, u8 mask) {
         if ((u8)mask & bit) {
             e = D_09BCE8E0_game_task;
             for (j = 0, slot = (u8 *)(self + i * 8 + 0x582); j < 0x3E; j++, e++) {
-                if (func_09ACC350_game_task(self, self[0x1E8], e->f0) == 0) {
+                if (!func_09ACC350_game_task(self, self[0x1E8], e->f0)) {
                     continue;
                 }
                 if (e->f1 != i) {

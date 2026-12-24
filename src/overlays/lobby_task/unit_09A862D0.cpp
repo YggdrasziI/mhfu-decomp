@@ -80,7 +80,7 @@ extern u16 D_09B052F8_lobby_task;
 
 extern void *memset(void *, int, u32);
 extern u16 func_0884FB6C(char *);
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_08898694(s32, s32, s32);
 extern s32 func_08898898(s32, s32);
 extern void func_0889A008(char *);

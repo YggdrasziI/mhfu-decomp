@@ -25,7 +25,7 @@ typedef struct Sub {
 extern char *D_09C18FD0;
 extern s32 func_08864348(char *, s32, f32);
 extern s32 func_08865BAC(UnkObj_A *);
-extern s32 func_08865CB8(UnkObj_A *, s32, s32);
+extern u8 func_08865CB8(UnkObj_A *, s32, s32);
 extern void func_08865F24(UnkObj_A *, Vec *, s32);
 extern void func_09B63C58(char *, UnkObj_A *, Vec *, s32);
 extern void func_09B66058(char *, UnkObj_A *, s32);

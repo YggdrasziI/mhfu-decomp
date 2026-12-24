@@ -30,7 +30,7 @@ extern char *D_089CC438;
 extern char *D_08A62C7C;
 extern char *D_09C121B0_game_task;
 
-extern s32 func_0884FA5C(char *, s32);
+extern u8 func_0884FA5C(char *, s32);
 extern Rec *func_08869570(char *a, u16 b);
 extern s32 func_09AB1420_game_task(char *, s32, s32, char *);
 
@@ -128,7 +128,7 @@ Rec *func_09A84DD8_game_task(UnkObj_A *self) {
 
     best_d = 1000.0f;
     best = 0;
-    if (!(u8)func_0884FA5C(D_089CC438, 1)) {
+    if (func_0884FA5C(D_089CC438, 1) == 0) {
         r = func_08869570(D_08A62C7C, self->unk29A);
         if (r != 0) {
             while (r->x != -1.0f) {

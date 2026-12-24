@@ -16,7 +16,7 @@ extern char *D_089CC438;
 extern char *D_08A62C50;
 extern Pair *func_08856884(char *, s32);
 extern char *func_0885B5B8(char *, s32, s32, s32, s32, s32);
-extern s32 func_0885B718(char *, char *, s32, s32);
+extern u8 func_0885B718(char *, char *, s32, s32);
 
 s32 func_08828784(char *arg0, u8 arg1, u8 arg2) {
     s32 id;
@@ -37,7 +37,7 @@ s32 func_08828784(char *arg0, u8 arg1, u8 arg2) {
     if (r == 0) {
         return 0;
     }
-    if (func_0885B718(D_08A62C50, r, 0, 0) != 0) {
+    if (func_0885B718(D_08A62C50, r, 0, 0)) {
         *(s16 *)(arg0 + 0x5B4) = (*(Pair **)(arg0 + 0x5A8))->unk2;
     } else {
         *(s16 *)(arg0 + 0x5B4) = -1;

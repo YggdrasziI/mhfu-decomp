@@ -15,7 +15,7 @@ extern "C" {
 
 extern V40 *D_089CC434;
 
-s32 func_08881970(char *arg0) {
+u8 func_08881970(char *arg0) {
     if ((u8)D_089CC434->vfunc_38() == 1 || *(s32 *)(arg0 + 0x8B94) != 0) {
         return 1;
     }

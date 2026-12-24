@@ -14,7 +14,7 @@ typedef float f32;
 
 extern char *D_08A62D8C;
 extern char *D_09CFB898;
-extern s32 func_08883B54(char *, s32, s32, s32, s32, s32, char *, s32, s32, s32, s32);
+extern s32 func_08883B54(char *, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
 extern void func_08884748(char *, s32, s32, s32, s32, char *, s32, s32, s32);
 extern void func_09C1B7B0(char *, s32, s32);
 extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);

@@ -10,13 +10,14 @@
  */
 
 typedef unsigned char u8;
+typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
 extern u8 D_08959FDC[];
 extern u8 D_08959FDD[];
 
-u8 func_0885DBD0(s32 arg0, u16 arg1, u16 arg2, u16 arg3) {
+s16 func_0885DBD0(s32 arg0, u16 arg1, u16 arg2, u16 arg3) {
     switch (arg1) {
     case 5:
         if (arg3 == D_08959FDC[arg2 * 24]) {

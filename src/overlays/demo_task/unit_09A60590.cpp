@@ -31,7 +31,7 @@ extern s32 __ptmf_test(f32 *);
 extern void func_0888051C(char *);
 extern void func_08880660(char *);
 extern s32 func_088808DC(char *, s32, s32, s32, s32);
-extern s32 func_08881970(char *);
+extern u8 func_08881970(char *);
 extern s32 func_08898694(s32, s32, s32);
 extern void func_0884D790(char *, s16, s32);
 extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, u8);

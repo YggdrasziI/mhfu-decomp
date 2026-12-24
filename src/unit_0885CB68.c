@@ -4,10 +4,11 @@
  */
 
 typedef short s16;
+typedef unsigned char u8;
 typedef int s32;
 
 extern char D_08978474;
 
-s32 func_0885CB68(s32 arg0, s32 arg1, s16 arg2) {
+s32 func_0885CB68(s32 arg0, u8 arg1, s16 arg2) {
     return ((s32 *)&D_08978474)[(arg1 & 0xFF)] + (arg2 * 0x28);
 }

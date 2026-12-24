@@ -17,7 +17,7 @@ typedef struct Vec {
 extern s32 D_08A62D8C;
 extern char *D_09A4F060;
 
-extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, s32);
+extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 extern void func_088C5FE4(char *, s32, u8, s16);
 
 static inline void play(s32 id) {

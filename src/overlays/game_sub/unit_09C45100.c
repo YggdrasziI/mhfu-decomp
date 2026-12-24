@@ -106,7 +106,7 @@ extern char *func_08865F68(Obj *, s32);
 extern s32 func_088900C4(char *, s32);
 extern void func_088D1E40(Obj *);
 extern void func_088D2674(Obj *, float, s32, s32);
-extern s32 func_088D6A1C(Obj *, s32);
+extern s32 func_088D6A1C(Obj *, u8);
 extern Obj *func_088DCEBC(s32, s32);
 extern char *func_09C343B0_game_sub(char *, u16);
 extern void func_09C59258_game_sub(Vec *, u8, s32);

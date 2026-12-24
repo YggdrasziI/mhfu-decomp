@@ -80,7 +80,7 @@ extern char *D_08A631A0;
 extern s32 D_09A4F0C4;
 extern char *D_09C18FD0_game_task;
 
-extern u8 func_088D6A1C(Obj *, s32);
+extern u8 func_088D6A1C(Obj *, u8);
 extern u8 func_088DAE98(Obj *, s32);
 extern u8 func_088DA150(Obj *, s16);
 extern void func_09BB0B50_game_task(Obj *, u8);

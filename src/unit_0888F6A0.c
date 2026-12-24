@@ -38,8 +38,8 @@ extern void func_08815D84(Vec *, Vec *, Vec *, float);
 extern void func_08815700(Mtx *, Vec *, Vec *, Vec *);
 extern float func_08897C50(float);
 extern float func_08897BF4(float);
-extern void func_08897DE0(Vec *out, Vec *v, float);
-extern void func_08897D7C(Mtx *out, Vec *q);
+extern s32 func_08897DE0(Vec *out, Vec *v, float);
+extern s32 func_08897D7C(Mtx *out, Vec *q);
 
 #define VPFXS_ABS .word 0xDC000FE4
 #define VPFXS_TWO .word 0xDC00F0AA

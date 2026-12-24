@@ -31,7 +31,7 @@ extern u8 func_09C25E70_game_sub(char *, u64);
 extern s32 func_0881C2E4(char *, u8 *, u16, s32);
 extern s32 func_0881C398(char *, u8 *, u16, s32);
 extern void func_09A7BA50(s32, s32);
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 
 static inline s32 get_entry(u32 i)
 {

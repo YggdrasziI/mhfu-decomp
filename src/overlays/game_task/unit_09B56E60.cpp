@@ -53,7 +53,7 @@ extern "C" {
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 u8 func_09AD8588_game_task(Obj *);
-s32 func_08865CB8(Obj *, s32, s32);
+u8 func_08865CB8(Obj *, s32, s32);
 void func_09C97120(Obj *ent, s32 a, s32 b, f32 x, f32 y, s32 c);
 
 void func_09B56E60_game_task(Obj *obj) {

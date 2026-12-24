@@ -8,10 +8,10 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-extern s32 func_08865CB8(char *, s32, s32);
+extern u8 func_08865CB8(char *, s32, s32);
 
 s32 func_09D1DC88_em59(char *p) {
-    if (*(u8 *)(p + 0x298) == 5 || func_08865CB8(p, 6, 1) != 0 || func_08865CB8(p, 6, 2) != 0) {
+    if (*(u8 *)(p + 0x298) == 5 || func_08865CB8(p, 6, 1) || func_08865CB8(p, 6, 2)) {
         return 1;
     }
     return 0;

@@ -7,12 +7,13 @@
  */
 
 typedef int s32;
+typedef unsigned char u8;
 typedef signed char s8;
 
 extern char *D_089CC438;
 extern s8 D_0899BE20[];
 
-s32 func_09A60448_option_task(s32 arg0)
+u8 func_09A60448_option_task(s32 arg0)
 {
     s8 *t;
     s8 *a;

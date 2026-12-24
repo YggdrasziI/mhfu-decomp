@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 
+typedef int s32;
 typedef struct Vec {
     float x, y, z, w;
 } __attribute__((aligned(16))) Vec;
@@ -11,8 +12,8 @@ typedef struct Mtx {
     float m[16];
 } __attribute__((aligned(16))) Mtx;
 
-extern void func_08897DE0(Vec *out, Vec *v, float angle);
-extern void func_08897D7C(Mtx *out, Vec *q);
+extern s32 func_08897DE0(Vec *out, Vec *v, float angle);
+extern s32 func_08897D7C(Mtx *out, Vec *q);
 
 void func_08815D84(Vec *arg0, Vec *arg1, Vec *arg2, float arg3) {
     Vec v;

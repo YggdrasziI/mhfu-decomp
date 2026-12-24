@@ -32,7 +32,7 @@ extern void func_09ACC480(char *p);
 extern void func_09ACC7B8(char *p);
 extern void func_09ACC558(char *p);
 extern void func_09ACC640(char *p);
-extern s32 func_09D288F0_em21(char *p, u8 a);
+extern u8 func_09D288F0_em21(char *p, u8 a);
 extern u8 func_09D1DE90_em21(char *p, Vec *out);
 extern void func_09AB9070(char *p, char *v);
 extern u16 func_09AC8AF0(char *, char *, char *);
@@ -117,21 +117,21 @@ void func_09D1D980_em21(char *p, s32 a1, u8 a2) {
             func_09ACC640(p);
             break;
         }
-        if (*(u8 *)(p + 0x6DB) && !(u8)func_09D288F0_em21(p, 0)) {
+        if (*(u8 *)(p + 0x6DB) && func_09D288F0_em21(p, 0) == 0) {
             ((Obj *)p)->vfunc_88(0, 1, 1);
             return;
         }
         break;
     case 0x4:
     case 0x5:
-        if (*(u8 *)(p + 0x6DB) && !(u8)func_09D288F0_em21(p, 0)) {
+        if (*(u8 *)(p + 0x6DB) && func_09D288F0_em21(p, 0) == 0) {
             ((Obj *)p)->vfunc_88(0, 1, 1);
             return;
         }
         func_09AD9860(p, 1000.0f, 500.0f, 0);
         break;
     case 0x6:
-        if (*(u8 *)(p + 0x6DB) && !(u8)func_09D288F0_em21(p, 0)) {
+        if (*(u8 *)(p + 0x6DB) && func_09D288F0_em21(p, 0) == 0) {
             ((Obj *)p)->vfunc_88(0, 1, 1);
             return;
         }
@@ -139,7 +139,7 @@ void func_09D1D980_em21(char *p, s32 a1, u8 a2) {
         break;
     case 0xA:
     case 0xB:
-        if (*(u8 *)(p + 0x6DB) && !(u8)func_09D288F0_em21(p, 0)) {
+        if (*(u8 *)(p + 0x6DB) && func_09D288F0_em21(p, 0) == 0) {
             ((Obj *)p)->vfunc_88(0, 1, 1);
             return;
         }

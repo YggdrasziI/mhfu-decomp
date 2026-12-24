@@ -83,14 +83,14 @@ extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
 extern VObj **D_09A4F060;
 
-extern s32 func_08865CB8(Obj *, s32, s32);
+extern u8 func_08865CB8(Obj *, s32, s32);
 extern void func_09C60E48(Obj *, s32, u8, Vec *, f32);
 extern u8 func_09A6DD70_game_task(Obj *, s16, s16);
 extern void func_09A703C8_game_task(Obj *);
 extern void func_09A703A8_game_task(Obj *);
 extern s32 func_0888553C(s32, s32, u16, s32, u16);
 extern s32 func_09C556E0(Obj *, s32, s32, f32 *, s32, s32);
-extern s32 func_088D6A1C(Obj *, s32);
+extern s32 func_088D6A1C(Obj *, u8);
 extern s16 func_09A6DEC0_game_task(Obj *);
 extern u8 func_088DAE98(Obj *, s32);
 extern u8 func_088DAC58(Obj *);
@@ -124,11 +124,11 @@ void func_09A6D318_game_task(Obj *o) {
     s16 r;
     u16 m;
 
-    if (o->b298 == 3 || func_08865CB8(o, 0, 0x5B) != 0 || func_08865CB8(o, 0, 0x73) != 0 ||
-        func_08865CB8(o, 0, 0x4E) != 0 || func_08865CB8(o, 0, 0x57) != 0 ||
-        func_08865CB8(o, 0, 0x7B) != 0 || func_08865CB8(o, 5, 0xA) != 0 ||
-        func_08865CB8(o, 5, 0xB) != 0 || func_08865CB8(o, 5, 0xC) != 0 ||
-        func_08865CB8(o, 5, 0xD) != 0) {
+    if (o->b298 == 3 || func_08865CB8(o, 0, 0x5B) || func_08865CB8(o, 0, 0x73) ||
+        func_08865CB8(o, 0, 0x4E) || func_08865CB8(o, 0, 0x57) ||
+        func_08865CB8(o, 0, 0x7B) || func_08865CB8(o, 5, 0xA) ||
+        func_08865CB8(o, 5, 0xB) || func_08865CB8(o, 5, 0xC) ||
+        func_08865CB8(o, 5, 0xD)) {
         return;
     }
     o->b114B = 0;

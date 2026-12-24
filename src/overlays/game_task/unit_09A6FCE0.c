@@ -13,7 +13,7 @@ extern char *D_08A631A0;
 extern char *D_08A62C7C;
 extern Unk089CC438 *D_089CC438;
 extern u8 func_088DACA4(char *);
-extern s32 func_08865CB8(char *, s32, s32);
+extern u8 func_08865CB8(char *, s32, s32);
 extern u16 func_09AACFC8_game_task(char *);
 extern s32 func_08872E2C(char *, s32);
 extern s32 func_08872E90(char *, s32);

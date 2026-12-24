@@ -109,7 +109,7 @@ extern "C" {
 
 extern s32 D_08A62D8C;
 extern char *D_09D1A060;
-extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, s32);
+extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 extern s32 func_09B67BE8_game_task(Obj *);
 extern f32 func_09C3FB70(char *, Vec *, Vec *);
 

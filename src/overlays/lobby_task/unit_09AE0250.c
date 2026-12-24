@@ -93,7 +93,7 @@ extern s32 func_09AE7020_lobby_task(Menu *, u16);
 extern void func_09AE8F50_lobby_task(Menu *, s32);
 extern void func_09AE9318_lobby_task(Menu *, u8 *, u16, u8, u8);
 extern s32 func_09AEA558_lobby_task(Menu *, s32);
-extern u16 func_09AEA760_lobby_task(Menu *, s32, u16);
+extern u16 func_09AEA760_lobby_task(Menu *, s32, s32);
 extern u8 func_09AEC000_lobby_task(Menu *, Set *, Set *);
 extern void func_09AEC1B8_lobby_task(Menu *, Set *);
 extern u8 func_09AEC400_lobby_task(Menu *, Set *, u16);

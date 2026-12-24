@@ -55,7 +55,7 @@ extern void func_088AEF64(char *);
 extern char *func_088B03CC(char *, char *);
 extern void func_088AEF98(Info14 *);
 extern s32 func_088B7C7C(u16, Addr8 *, Info14 *);
-extern s32 func_088B3424(Addr8 *);
+extern u8 func_088B3424(Addr8 *);
 extern s32 func_088B6768(Addr8 *);
 extern void func_088B5380(Buf14 *, Addr8 *, u16);
 extern s32 func_088B6864(Addr8 *);
@@ -92,7 +92,7 @@ void func_088B5568(void) {
     if (info.unk11 != 0 && func_088B7C7C(1, &own, &info) != 0) {
         ok = 1;
     }
-    if (D_09A28876 != 0 && D_09A2886C == 5 && func_088B3424(&own) != 0) {
+    if (D_09A28876 != 0 && D_09A2886C == 5 && func_088B3424(&own)) {
         err = 0x8031;
     }
     if (err == 0 && ok != 0) {

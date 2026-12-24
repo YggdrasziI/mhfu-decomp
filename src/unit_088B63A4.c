@@ -17,7 +17,7 @@ extern int func_088B0318(char *, s32);
 extern s32 func_088B03BC(char *, s32);
 extern s32 func_088B03CC(u16 *, s32);
 extern s32 func_088B03E4(char *, s32);
-extern s32 func_088B040C(s32, s32, s32);
+extern s32 func_088B040C(s32, u16, s32);
 
 void func_088B63A4(char *arg0) {
     s32 temp_v0;

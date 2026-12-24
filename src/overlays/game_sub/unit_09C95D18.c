@@ -100,7 +100,7 @@ extern u8 D_09CF2540_game_sub[];
 
 extern Node *func_09C33980_game_sub(char *, s32);
 extern u16 func_088900C4(char *, s32);
-extern s32 func_08865CB8(Ent *, s32, s32);
+extern u8 func_08865CB8(Ent *, s32, s32);
 extern s32 func_088D6A1C(Ent *, u8);
 extern void func_09C670A8_game_sub(Vec *, s32, s32, f32, Vec *);
 
@@ -450,15 +450,15 @@ void func_09C95D18_game_sub(Obj *o) {
     }
     e = tgt->ent;
     if ((u8)((tgt->id & 0xFF000000) >> 24) != 0x16 || tgt->b28 >= 2
-        || (FLAG == 1 && func_08865CB8(e, 8, 7) != 0)
-        || (FLAG == 0 && (func_08865CB8(e, 0, 0x64) != 0 || func_08865CB8(e, 0, 0x54) != 0))) {
+        || (FLAG == 1 && func_08865CB8(e, 8, 7))
+        || (FLAG == 0 && (func_08865CB8(e, 0, 0x64) || func_08865CB8(e, 0, 0x54)))) {
         o->state = 1;
         o->step = 0;
         o->timer = (func_088900C4(D_08A631A0, 1) & 0x1F) + 10;
         return;
     }
     if (e->h692 == 0) {
-        if ((FLAG == 1 && func_08865CB8(e, 8, 6) != 0) || (FLAG == 0 && func_08865CB8(e, 0, 0x53) != 0)) {
+        if ((FLAG == 1 && func_08865CB8(e, 8, 6)) || (FLAG == 0 && func_08865CB8(e, 0, 0x53))) {
             if (o->step < 8) {
                 o->state = 3;
                 o->step = 0;

@@ -4,11 +4,12 @@
  */
 
 typedef unsigned short u16;
+typedef unsigned char u8;
 typedef int s32;
 
 extern char D_089B653C;
 extern s32 func_088673CC(s32, s32, u16);
 
-s32 func_08866FB0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 func_08866FB0(s32 arg0, u8 arg1, s32 arg2, u8 arg3) {
     return (func_088673CC(arg0, ((arg3 & 0xFF) + ((u16 *)&D_089B653C)[(arg2 & 0xFF)]) & 0xFFFF, (((arg1 & 0xFF) * 8) + 7) & 0xFF) & 0xFF) == 1;
 }

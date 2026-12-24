@@ -16,8 +16,8 @@ typedef unsigned char u8;
 typedef float f32;
 typedef unsigned long long u64;
 
-extern "C" s32 func_088D6A1C(char *, s32);
-extern "C" s32 func_088DAE98(char *, s32);
+extern "C" s32 func_088D6A1C(char *, u8);
+extern "C" u8 func_088DAE98(char *, s32);
 
 extern "C" void func_09A869C8_game_task(char *p) {
     s32 n;

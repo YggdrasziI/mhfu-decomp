@@ -9,6 +9,7 @@
  * VObj is a placeholder class. Names are hypotheses.
  */
 typedef int s32;
+typedef short s16;
 typedef unsigned int u32;
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -51,7 +52,7 @@ struct VObj {
 };
 
 extern "C" char *D_08A62C7C;
-extern "C" s32 func_09AC92B0_game_task(char *p, u8 mode, s32 t);
+extern "C" s32 func_09AC92B0_game_task(char *p, u8 mode, s16 t);
 extern "C" void func_0886AB7C(char *arg0, char *arg1);
 extern "C" void func_09AC5228_game_task(char *o, s32 idx, s32 a2, s32 a3);
 extern "C" void func_08865E40(char *p);

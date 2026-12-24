@@ -6,6 +6,7 @@
  */
 
 typedef unsigned short u16;
+typedef unsigned char u8;
 
 typedef struct {
     int unk0;
@@ -58,7 +59,7 @@ u16 func_0887FE24(Table *t, int i) {
     return e->unk10;
 }
 
-int func_0887FE3C(Table *t, int i) {
+u8 func_0887FE3C(Table *t, int i) {
     Entry *e = &t->entries[i];
 
     return (e->flags & 1) != 0;

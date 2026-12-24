@@ -3,6 +3,7 @@
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
+typedef unsigned short u16;
 typedef signed char s8;
 typedef short s16;
 typedef int s32;
@@ -39,7 +40,7 @@ static inline Entry *find(char *s, u8 *id) {
     return 0;
 }
 
-void func_0889D3FC(char *arg0, void *arg1, s16 arg2, s16 arg3) {
+void func_0889D3FC(char *arg0, void *arg1, u16 arg2, s16 arg3) {
     Entry *e;
     char *p;
 

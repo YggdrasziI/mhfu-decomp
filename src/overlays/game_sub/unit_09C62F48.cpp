@@ -231,7 +231,7 @@ extern void func_09C62D18_game_sub(Obj *, Rec *, s16);
 extern s32 func_08865BAC(char *);
 extern u8 func_088DAC58(char *);
 extern u32 func_088DAEA8(char *);
-extern s32 func_08865CB8(char *, s32, s32);
+extern u8 func_08865CB8(char *, s32, s32);
 extern s32 func_08864408(char *, s32, float);
 extern u16 func_088900C4(char *, s32);
 extern void func_088140C4(char *, Vec *);

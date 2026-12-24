@@ -10,7 +10,7 @@ typedef int s32;
 extern void func_09AC5228(char *, s32, s32, s32);
 extern void func_08865E40(char *);
 extern void func_09D22358_em82(char *, u8);
-extern s32 func_09D22558_em82(char *);
+extern u8 func_09D22558_em82(char *);
 extern void func_09D1D148_em82(char *, u8);
 
 void func_09D21CC0_em82(char *p) {
@@ -45,7 +45,7 @@ void func_09D21CC0_em82(char *p) {
             }
             *(s32 *)(p + 0x1F8) = *(u16 *)(p + 0x1F8);
         }
-        if ((u8)func_09D22558_em82(p)) {
+        if (func_09D22558_em82(p) != 0) {
             *(u8 *)(p + 0x1D5) += 1;
             func_08865E40(p);
             func_09D1D148_em82(p, 0);

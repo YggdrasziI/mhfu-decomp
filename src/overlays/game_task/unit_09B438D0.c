@@ -18,7 +18,7 @@ extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);
 extern s32 func_09B32228_game_task(char *p);
 extern u8 func_09AD7708_game_task(char *p, u16 arg1);
-extern s32 func_09B31C18_game_task(char *p, u16 kind);
+extern u8 func_09B31C18_game_task(char *p, u16 kind);
 
 static inline s32 func_test(u16 id) {
     if (id == 0xFFFF) {
@@ -133,31 +133,31 @@ void func_09B438D0_game_task(char *p, s16 mode) {
                 case 5:
                     break;
                 case 6:
-                    if (!(u8)func_09B31C18_game_task(p, 0) && !(u8)func_09B31C18_game_task(p, 1) &&
-                        !(u8)func_09B31C18_game_task(p, 2) && r != 1) {
+                    if (func_09B31C18_game_task(p, 0) == 0 && func_09B31C18_game_task(p, 1) == 0 &&
+                        func_09B31C18_game_task(p, 2) == 0 && r != 1) {
                         e[3] = 0;
                     }
                     break;
                 case 7:
-                    if ((u8)func_09B31C18_game_task(p, 0) == 1 || (u8)func_09B31C18_game_task(p, 1) == 1 ||
-                        (u8)func_09B31C18_game_task(p, 2) == 1 || r == 1) {
+                    if (func_09B31C18_game_task(p, 0) == 1 || func_09B31C18_game_task(p, 1) == 1 ||
+                        func_09B31C18_game_task(p, 2) == 1 || r == 1) {
                         e[3] = 0;
                     }
                     break;
                 case 8:
                     switch (i) {
                     case 0:
-                        if (!(u8)func_09B31C18_game_task(p, 0) || r != 0) {
+                        if (func_09B31C18_game_task(p, 0) == 0 || r != 0) {
                             e[3] = 0;
                         }
                         break;
                     case 1:
-                        if (!(u8)func_09B31C18_game_task(p, 1) && r != 1) {
+                        if (func_09B31C18_game_task(p, 1) == 0 && r != 1) {
                             e[3] = 0;
                         }
                         break;
                     case 2:
-                        if (!(u8)func_09B31C18_game_task(p, 2) || r != 0) {
+                        if (func_09B31C18_game_task(p, 2) == 0 || r != 0) {
                             e[3] = 0;
                         }
                         break;
@@ -285,7 +285,7 @@ void func_09B438D0_game_task(char *p, s16 mode) {
                     }
                     break;
                 case 1:
-                    if ((u8)func_09B31C18_game_task(p, 6) == 1) {
+                    if (func_09B31C18_game_task(p, 6) == 1) {
                         if ((s32)(*(u8 *)(p + 0x1E8) == 0x35) == 1) {
                             f = *(s16 *)(s + 0x4E) / 15.0f;
                             e[3] = (u32)((u32)e[3] * f);

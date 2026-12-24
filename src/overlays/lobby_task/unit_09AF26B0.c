@@ -5,6 +5,7 @@
 /* Draws the textured sprite (four vertices at +0x68) straight into the display list. */
 
 typedef unsigned short u16;
+typedef unsigned char u8;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
@@ -30,7 +31,7 @@ extern s32 D_09A0B540;
 
 extern void func_0884CDE4(s32, char *);
 extern s32 func_08898898(s32, s32);
-extern int func_08859848(s32, s32, s32, s32, s32, Tex *);
+extern u8 func_08859848(s32, s32, s32, s32, s32, Tex *);
 extern s32 func_0885981C(s32, u32);
 
 #define GE(v) (*D_089CC000 = (v), D_089CC000++)

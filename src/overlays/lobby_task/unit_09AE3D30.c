@@ -51,7 +51,7 @@ extern void func_08891474(char *, s16, s16, char *, ...);
 extern s32 func_0885BE08(char *, char *, s32);
 extern u8 func_0885C718(s8);
 extern char *func_08825104(char *, char *);
-extern u8 func_09ADF580_lobby_task(char *, s32, s32, s32);
+extern u8 func_09ADF580_lobby_task(char *, u16, u16, s32);
 extern u8 func_09ADF4F8_lobby_task(u16, u16, s32);
 extern void func_09AEC6A0_lobby_task(char *, s16, s32, s32);
 extern void func_09AE6C08_lobby_task(char *, u8, u16, s32);

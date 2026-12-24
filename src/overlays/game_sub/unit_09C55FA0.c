@@ -29,7 +29,7 @@ extern u8 func_08851CC8(char *, u8);
 extern s32 func_08865BAC(void *);
 extern s32 func_08866284(void *);
 extern u16 func_088900C4(char *, s32);
-extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, s32);
+extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
 
 s32 func_09C55FA0_game_sub(char *arg0, s32 arg1) {
     s8 a;

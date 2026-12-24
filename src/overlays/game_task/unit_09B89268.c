@@ -2,8 +2,9 @@
  * Bounds (hypothesis): one function, func_09B89268_game_task.
  * Same code as func_088DCF3C (src/unit_088DCF3C.c) with other symbols.
  */
+typedef int s32;
 extern char D_089BD6A4;
-extern void func_09B67078_game_task(char **);
+extern s32 func_09B67078_game_task(char **);
 
 char **func_09B89268_game_task(char **arg0) {
     func_09B67078_game_task(arg0);

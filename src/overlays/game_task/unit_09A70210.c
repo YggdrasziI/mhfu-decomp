@@ -4,9 +4,10 @@
  */
 
 typedef short s16;
+typedef unsigned char u8;
 typedef int s32;
 
-s32 func_09A70210_game_task(char *a0)
+u8 func_09A70210_game_task(char *a0)
 {
     return *(s16 *)(a0 + 0x1112) > 0;
 }

@@ -44,7 +44,7 @@ extern s32 D_09A4F0C4;
 extern u8 D_09B0ADD0_lobby_task[][6];
 
 extern s32 func_0881C2E4(Window *, u8 *, u16, u8);
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern char *func_088DCEBC(s32, s32);
 extern void func_088D897C(char *);
 extern u8 func_09AEE278_lobby_task(Menu *);

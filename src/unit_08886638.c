@@ -4,9 +4,10 @@
  */
 
 typedef short s16;
+typedef unsigned short u16;
 typedef int s32;
 
-void func_08886638(s32 arg0, s32 arg1, s16 arg2, s32 arg3) {
+void func_08886638(s32 arg0, s32 arg1, u16 arg2, s32 arg3) {
     char *temp_v1;
 
     temp_v1 = (char *) (arg0 + (arg1 * 0x10));

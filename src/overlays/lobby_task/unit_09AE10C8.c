@@ -68,7 +68,7 @@ extern s32 D_08A62D8C;
 extern char *D_09B23690_lobby_task;
 extern char *D_09B23698_lobby_task;
 
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_09A7C9A8_lobby_task(char *);
 extern void func_09AA1438_lobby_task(char *);
 extern void func_09AA15E8_lobby_task(char *);
@@ -76,7 +76,7 @@ extern void func_09AE6F28_lobby_task(Menu *, u16, u8);
 extern s32 func_09AE7020_lobby_task(Menu *, u16);
 extern void func_09AE8F50_lobby_task(Menu *, s32);
 extern void func_09AEC1B8_lobby_task(Menu *, Set *);
-extern s32 func_09AEC338_lobby_task(Menu *, u8 *, s32);
+extern u8 func_09AEC338_lobby_task(Menu *, u8 *, s32);
 
 u16 func_09AE10C8_lobby_task(Menu *arg0, u16 arg1) {
     u8 old;
@@ -95,7 +95,7 @@ u16 func_09AE10C8_lobby_task(Menu *arg0, u16 arg1) {
             }
         } else if (arg1 & 0xA0) {
             old = arg0->unk7F;
-            if (func_09AEC338_lobby_task(arg0, &arg0->unk7F, (arg1 & 0x20) ? 1 : -1) != 0 && old != arg0->unk7F) {
+            if (func_09AEC338_lobby_task(arg0, &arg0->unk7F, (arg1 & 0x20) ? 1 : -1) && old != arg0->unk7F) {
                 func_09AE8F50_lobby_task(arg0, arg0->unk7F);
                 func_08883988(D_08A62D8C, 0, 0x17, 0, 0, 0, 0, 0, 0);
             }

@@ -4,11 +4,12 @@
  */
 
 typedef int s32;
+typedef short s16;
 typedef unsigned char u8;
 
 extern float func_08897D4C(float, float);
 
-float func_0888AF68(s32 arg0, s32 arg1, s32 arg2, u8 arg3) {
+float func_0888AF68(s32 arg0, s32 arg1, s16 arg2, u8 arg3) {
     float t = 1.0f / (float)arg2 * (float)arg1;
 
     switch (arg3) {

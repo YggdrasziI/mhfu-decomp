@@ -48,7 +48,7 @@ extern void func_088901F8(char *, u16, s32);
 extern void func_08870D40(char *);
 extern s32 func_0887142C(char *);
 extern void func_08871DCC(char *);
-extern s32 func_08881970(char *);
+extern u8 func_08881970(char *);
 
 s32 func_09A62878_game_task(char *p)
 {
@@ -140,7 +140,7 @@ s32 func_09A62878_game_task(char *p)
         func_08871DCC(D_08A62C7C);
         (*(s32 *)(p + 0x44))++;
     case 12:
-        if (func_08881970(D_08A62D8C) != 0) {
+        if (func_08881970(D_08A62D8C)) {
             goto fail;
         }
         (*(s32 *)(p + 0x44))++;

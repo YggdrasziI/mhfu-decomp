@@ -36,7 +36,7 @@ extern char D_09A60C00_option_task[];
 
 extern void func_0884D790(char *, s16, s32);
 extern s32 func_088812B4(s32, s32, s32, s32, s32);
-extern s32 func_08881970(s32);
+extern u8 func_08881970(s32);
 extern void func_08882D20(s32, s32, s32);
 extern s32 func_088BFCF0(char *);
 extern void func_088BA860(char *);
@@ -49,7 +49,7 @@ extern void func_08882AEC(s32, s32, s32);
 extern void func_08882B58(s32, s32, s32);
 extern void func_088BA760(char *, s32, s32);
 extern void func_088BFBEC(char *);
-extern s32 func_088574A4(char *, s32);
+extern u8 func_088574A4(char *, s32);
 extern void func_08890E08(char *, s8);
 extern void func_08825DA8(char *);
 extern s32 func_088BD75C(char *);
@@ -57,12 +57,12 @@ extern void func_08880760(s32, s32);
 extern void func_08882F58(s32, s32);
 extern s32 func_088902A8(char *);
 extern void func_09C19228(char *);
-extern s32 func_09C190F0(char *);
+extern u8 func_09C190F0(char *);
 extern s32 func_09C1A130(char *);
 extern s32 func_0885115C(char *);
 extern void func_09A5FB60_option_task(char *, s32, s32);
 extern void func_09A5FD10_option_task(char *);
-extern s32 func_09A60448_option_task(char *);
+extern u8 func_09A60448_option_task(char *);
 extern s32 func_09A604A0_option_task(void);
 
 static inline s32 busy(void) {

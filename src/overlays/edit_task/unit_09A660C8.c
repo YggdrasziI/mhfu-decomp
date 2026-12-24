@@ -6,9 +6,10 @@
 #pragma optimize_for_size off
 
 typedef int s32;
+typedef unsigned char u8;
 typedef unsigned short u16;
 
-s32 func_09A660C8_edit_task(char *arg0, u16 *str) {
+u8 func_09A660C8_edit_task(char *arg0, u16 *str) {
     while (*str != 0) {
         if (*str != 0x20) {
             return 0;

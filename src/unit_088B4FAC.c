@@ -94,7 +94,7 @@ extern char *func_088AFE84(void);
 extern char *func_088B0324(B12 *, char *);
 extern s32 func_088B0370(BA0 *, char *);
 extern char *func_088B03CC(u16 *, char *);
-extern char *func_088B040C(char *, s32, char *);
+extern char *func_088B040C(char *, u16, char *);
 extern void func_088B5C30(Id *, RecC8 *, B12 *, BA0 *);
 extern void func_088B624C(Id *, u8);
 extern s32 func_088B6768(RecC8 *);

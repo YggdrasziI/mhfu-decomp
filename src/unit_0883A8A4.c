@@ -17,7 +17,7 @@ extern s32 D_08A62D8C;
 extern char *func_0883B3D4(char *, s32);
 extern u8 func_0883AB44(char *, char *);
 extern void memcpy(void *, void *, s32);
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_0881C2E4(char *, u8 *, s32, u8);
 extern s32 func_0881C45C(char *, u8 *, s32, u8);
 

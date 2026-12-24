@@ -9,13 +9,14 @@
 /* func_09C1F2A0_game_sub: returns a rank 1-5 from a flag and four state tests.
  * The parameter is unused but its callers pass it. */
 typedef unsigned char u8;
+typedef unsigned short u16;
 typedef int s32;
 
 extern char *D_089CC438;
 extern s32 D_09CFB798_game_sub;
 
 extern u8 func_0884FB38(char *, s32);
-extern u8 func_09C19080_game_sub(s32, s32);
+extern u8 func_09C19080_game_sub(s32, u16);
 
 s32 func_09C1F2A0_game_sub(s32 arg0) {
     s32 r;

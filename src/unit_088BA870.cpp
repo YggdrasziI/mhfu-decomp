@@ -31,7 +31,7 @@ extern s32 D_08A62D8C;
 
 extern int memset(void *, s32, s32);
 extern int memcpy(void *, void *, unsigned int);
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern char *func_08851680(char *, u16);
 extern void func_088BFEF8(char *, char *);
 extern void func_088C1430(char *);

@@ -56,7 +56,7 @@ extern char *D_08A631A0;
 extern u8 ** const D_09C1B588_demo_sub[];
 
 extern s32 func_08898898(s32, s32);
-extern int func_08859848(List *, s32, s32, s32, s32, Tex *);
+extern u8 func_08859848(List *, s32, s32, s32, s32, Tex *);
 extern s32 func_0885981C(List *, u32);
 extern s32 func_088596C8(List *, s32 *, s32, s32);
 

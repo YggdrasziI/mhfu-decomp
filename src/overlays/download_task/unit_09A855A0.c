@@ -74,7 +74,7 @@ extern Element *D_09AAD8A8_download_task[];
 
 extern void func_09A96610_download_task(Obj *);
 extern void func_09A79980_download_task(u8, f32, f32, f32, f32, s32);
-extern void func_09A7B4A8_download_task(s32, s32, s32, s32, char *, f32, f32);
+extern void func_09A7B4A8_download_task(u8, s32, u8, s32, char *, f32, f32);
 extern void func_09A79198_download_task(void);
 
 void func_09A855A0_download_task(Obj *obj) {

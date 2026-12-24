@@ -12,7 +12,7 @@ extern char D_08930BDC;
 extern char *D_08A62C7C;
 extern char *D_089CC438;
 
-extern s32 func_0886D644(char *, s16);
+extern u8 func_0886D644(char *, s16);
 extern u16 func_08850520(char *, u8);
 extern u16 func_08850338(char *, u8, char *);
 
@@ -25,7 +25,7 @@ u8 func_0887CAFC(char *unused) {
     i = 0;
     p = &D_08930BDC;
     do {
-        if ((u8)func_0886D644(D_08A62C7C, *(u8 *)(p + 3))) {
+        if (func_0886D644(D_08A62C7C, *(u8 *)(p + 3)) != 0) {
             if (func_08850520(D_089CC438, *(u8 *)(p + 3)) == 0) {
                 return 0;
             }

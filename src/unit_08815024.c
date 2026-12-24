@@ -9,12 +9,13 @@
  * that func_08815108 rejects (hypothesis on the purpose). */
 
 typedef unsigned char u8;
+typedef signed char s8;
 typedef unsigned short u16;
 typedef int s32;
 
 extern s32 func_08815108(char *, u8 *, s32);
 
-s32 func_08815024(char *p) {
+s8 func_08815024(char *p) {
     char *b;
     char *e;
     u8 **q;

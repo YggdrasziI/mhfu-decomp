@@ -4,10 +4,11 @@
  */
 
 typedef unsigned char u8;
+typedef signed char s8;
 typedef int s32;
 
 extern void func_09B59B88_game_task(void *);
-extern void func_09B59C40_game_task(void *, s32);
+extern void func_09B59C40_game_task(void *, s8);
 extern void func_09B59E00_game_task(void *);
 extern void func_09B59EC8_game_task(void *);
 

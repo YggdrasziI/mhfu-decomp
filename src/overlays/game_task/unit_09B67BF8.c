@@ -79,8 +79,8 @@ typedef struct {
 typedef struct { s32 flags; char pad04[0x18]; } Rec1C;
 
 extern Rec1C D_08960BB4[];
-extern u8 func_088D6A1C(char *, s32);
-extern u8 func_088D6A54(char *, s32);
+extern u8 func_088D6A1C(char *, u8);
+extern u8 func_088D6A54(char *, u8);
 extern void func_09B67F60_game_task(Hit *, char *, u16 *, u8 *);
 
 void func_09B67BF8_game_task(Hit *o, u8 kind, u8 on) {

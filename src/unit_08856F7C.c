@@ -8,10 +8,11 @@
 /* func_08856F7C */
 
 typedef int s32;
+typedef unsigned char u8;
 
 extern s32 func_08857058(void *, s32, s32);
 
-s32 func_08856F7C(void *arg0) {
+u8 func_08856F7C(void *arg0) {
     s32 i;
     s32 j;
 

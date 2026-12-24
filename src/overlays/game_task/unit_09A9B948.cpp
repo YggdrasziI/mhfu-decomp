@@ -105,7 +105,7 @@ extern void func_088D5C74(VObj *, s32, s32, s32);
 extern void func_09A677F8_game_task(VObj *, s32, s32, s32);
 extern void func_09A67778_game_task(VObj *, u16, s32, s32);
 extern void func_09A8B478_game_task(VObj *);
-extern s32 func_088DAE98(VObj *, s32);
+extern u8 func_088DAE98(VObj *, s32);
 extern void func_09AA5170_game_task(VObj *, s32, s32);
 extern void func_09AA8F10_game_task(VObj *);
 void func_09A9B948_game_task(VObj *o, s32 mode);

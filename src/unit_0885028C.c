@@ -4,11 +4,12 @@
  */
 
 typedef unsigned char u8;
+typedef unsigned short u16;
 typedef int s32;
 
 extern char D_0899BF40;
-extern unsigned short func_0884FFB8(s32, s32);
-extern unsigned short func_0884FFCC(s32, s32);
+extern unsigned short func_0884FFB8(s32, u16);
+extern unsigned short func_0884FFCC(s32, u16);
 
 s32 func_0885028C(s32 arg0, s32 arg1, u8 *arg2) {
     s32 temp_v1;

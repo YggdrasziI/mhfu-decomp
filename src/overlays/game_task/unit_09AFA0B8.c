@@ -31,8 +31,8 @@ extern char D_09C12330_game_task[];
 extern char D_09C12430_game_task[];
 
 extern char *func_088DCEBC(s32, u8);
-extern s32 func_0884FA5C(char *, s32);
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern u8 func_0884FA5C(char *, s32);
+extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern char *func_09A63198_game_task(s32, u16);
 extern int strcpy(char *, char *);
 extern char *strchr(char *, s32);
@@ -42,7 +42,7 @@ extern s32 func_0883095C(char *, char *, s32, s32, s32);
 extern u8 func_09A702C8_game_task(char *);
 extern Ent *func_09AFBF28_game_task(char *);
 extern s32 func_088568AC(char *, u16);
-extern s32 func_088D6A54(char *, s32);
+extern s32 func_088D6A54(char *, u8);
 extern u16 func_088900C4(char *, s32);
 extern s16 func_088569F8(char *, u16);
 extern s32 func_088D72A4(char *, u16, s16, s32);
@@ -77,7 +77,7 @@ s32 func_09AFA0B8_game_task(char *self) {
     } else {
         *(u16 *)(self + 0x472) = 1000;
     }
-    if (func_0884FA5C((char *)D_089CC438, 1) != 0) {
+    if (func_0884FA5C((char *)D_089CC438, 1)) {
         D_089CBBEC[0x5F0] = 0;
         obj[0x552] = 0;
         func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);

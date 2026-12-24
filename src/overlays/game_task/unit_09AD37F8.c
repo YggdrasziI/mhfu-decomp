@@ -24,7 +24,7 @@ typedef struct Ent {
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
-extern s32 func_09AD7708_game_task(char *p, unsigned short arg1);
+extern u8 func_09AD7708_game_task(char *p, unsigned short arg1);
 
 void func_09AD37F8_game_task(char *p, s16 v) {
     Ent *e = (Ent *)D_09BB89B0_game_task[*(u8 *)(p + 0x1E8)].unk1A8[1];

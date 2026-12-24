@@ -12,7 +12,7 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern Unk089CC438 *D_089CC438;
-extern u8 func_088D6A1C(char *, s32);
+extern u8 func_088D6A1C(char *, u8);
 extern s32 func_088D6A54(char *, u8);
 extern void func_09A6A1D0_game_task(char *, s32);
 

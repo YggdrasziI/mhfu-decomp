@@ -8,6 +8,7 @@
 #pragma optimize_for_size off
 
 typedef int s32;
+typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
@@ -27,7 +28,7 @@ extern int sprintf(char *, char *, ...);
 extern void func_0882A9DC(s32, s32, s32, s32);
 extern void func_0882BE60(char *, u16, u16, u16, u16, s32, s32, s32, s32);
 extern Slot *func_08856884(s32, s32);
-extern void func_0889198C(char *, s32, s32, s32, s32, char *, s32, s32);
+extern void func_0889198C(char *, s32, s32, s32, s32, char *, s16, s16);
 
 void func_08842D3C(char *arg0) {
     char text[0x10];

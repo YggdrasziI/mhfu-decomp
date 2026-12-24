@@ -4,10 +4,11 @@
  */
 
 typedef signed char s8;
+typedef unsigned char u8;
 typedef int s32;
 
 extern s32 D_089CC438;
-extern s32 func_0884FA5C(s32, s32);
+extern u8 func_0884FA5C(s32, s32);
 
 s32 func_08849B6C(char *arg0) {
     if ((func_0884FA5C(D_089CC438, 0) & 0xFF) == 1) {

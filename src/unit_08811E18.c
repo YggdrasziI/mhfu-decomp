@@ -30,7 +30,7 @@ extern s32 func_088123C8(char *arg0);
 extern s32 func_08812338(char *arg0, s32 arg1);
 extern void func_088124D8(char *arg0, u32 arg1, s32 arg2);
 
-s32 func_08811E18(char *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+s32 func_08811E18(char *arg0, s32 arg1, s32 arg2, u16 arg3, u16 arg4, u16 arg5, s32 arg6) {
     Entry *e;
     Sub *s;
     s32 r;

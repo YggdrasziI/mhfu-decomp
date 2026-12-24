@@ -158,16 +158,16 @@ extern char *D_09A4F060;
 
 extern void func_088D6488(Obj *);
 extern u8 func_08830728(char *, s8, s16, s16);
-extern s32 func_0884FA5C(char *, s32);
+extern u8 func_0884FA5C(char *, s32);
 extern s32 func_08865C88(Obj *, s32);
-extern s32 func_08865CB8(Obj *, s32, s32);
-extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern u8 func_08865CB8(Obj *, s32, s32);
+extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_08885E3C(char *, s16);
 extern void func_088862A8(char *, s32);
 extern u16 func_088900C4(char *, s32);
-extern s32 func_088D6A1C(Obj *, s32);
+extern s32 func_088D6A1C(Obj *, u8);
 extern s32 func_088D72A4(Obj *, u16, s16, s32);
-extern s32 func_088DAE98(Obj *, s32);
+extern u8 func_088DAE98(Obj *, s32);
 extern s32 func_09C556E0(Obj *, s32, s32, f32 *, s32, s32);
 extern void func_09A69F50_game_task(Obj *);
 extern void func_09A6A1D0_game_task(Obj *, s16);
@@ -205,7 +205,7 @@ void func_09A68EC8_game_task(Obj *o)
     }
     if (o->t622 != 0) {
         if (--o->t622 == 0 && (s32)(o->h1E6 == D_089CC438->unk28) == 1 &&
-            (u8)func_0884FA5C((char *)D_089CC438, 1) == 0 && o->h6A0[5] == 0) {
+            func_0884FA5C((char *)D_089CC438, 1) == 0 && o->h6A0[5] == 0) {
             func_08830728(D_089CBBEC, 0, 0x15, 0);
         }
     }
@@ -218,7 +218,7 @@ void func_09A68EC8_game_task(Obj *o)
             o->t624--;
         }
         if (o->t624 == 0 && (s32)(o->h1E6 == D_089CC438->unk28) == 1 &&
-            (u8)func_0884FA5C((char *)D_089CC438, 1) == 0 && o->h6A0[10] == 0) {
+            func_0884FA5C((char *)D_089CC438, 1) == 0 && o->h6A0[10] == 0) {
             func_08830728(D_089CBBEC, 0, 0x12, 0);
         }
     }
@@ -231,14 +231,14 @@ void func_09A68EC8_game_task(Obj *o)
             o->t626--;
         }
         if (o->t626 == 0 && (s32)(o->h1E6 == D_089CC438->unk28) == 1 &&
-            (u8)func_0884FA5C((char *)D_089CC438, 1) == 0 && o->h6A0[9] == 0) {
+            func_0884FA5C((char *)D_089CC438, 1) == 0 && o->h6A0[9] == 0) {
             func_08830728(D_089CBBEC, 0, 0x13, 0);
         }
     }
     if (o->t628 != 0) {
         o->t628--;
         if (o->t628 == 0 && (s32)(o->h1E6 == D_089CC438->unk28) == 1 &&
-            (u8)func_0884FA5C((char *)D_089CC438, 1) == 0 && o->h6A0[7] == 0) {
+            func_0884FA5C((char *)D_089CC438, 1) == 0 && o->h6A0[7] == 0) {
             func_08830728(D_089CBBEC, 0, 0x16, 0);
         }
     }
@@ -361,7 +361,7 @@ void func_09A68EC8_game_task(Obj *o)
     func_09A69F50_game_task(o);
     if (o->b298 != 2 && o->b298 != 3 && (u8)func_09A6E5A8_game_task(o) == 0) {
         k = mode();
-        if (o->t624 != 0 || func_088D6A1C(o, 0x7B) != 0 || func_088DAE98(o, 0x100) != 0 ||
+        if (o->t624 != 0 || func_088D6A1C(o, 0x7B) != 0 || func_088DAE98(o, 0x100) ||
             (o->h424 & 0x80) || ((u8)k != 1 && (u8)k != 2) || ((u8)k == 1 && func_088D6A1C(o, 0x7A) != 0)) {
             k = o->b1E1;
             if (k == 0 && (u8)func_09A6DF60_game_task(o) == 1 && (u8)func_088D6A1C(o, 0xB2) == 0 &&
@@ -377,7 +377,7 @@ void func_09A68EC8_game_task(Obj *o)
             }
             if (o->h388 == 0 && (u8)k == 0 &&
                 (func_09A6DEC0_game_task(o) <= 0 ||
-                 (func_08865CB8(o, 0, 0x5B) == 0 && func_08865CB8(o, 5, 0xB) == 0))) {
+                 (!func_08865CB8(o, 0, 0x5B) && !func_08865CB8(o, 5, 0xB)))) {
                 d = 0x3C;
                 if ((u8)func_088D6A1C(o, 0x18) == 1) d = 0xF;
                 else if ((u8)func_088D6A1C(o, 0x17) == 1) d = 0x1E;
@@ -387,7 +387,7 @@ void func_09A68EC8_game_task(Obj *o)
                     diff = o->h41C - o->h2E4;
                     n = 1;
                     if (o->t628 != 0) n += 1;
-                    if ((u8)func_088DAE98(o, 0x20) == 1) {
+                    if (func_088DAE98(o, 0x20) == 1) {
                         if (o->b5F7[7] < 3) n += 1;
                         else n += 2;
                     }
@@ -408,16 +408,16 @@ void func_09A68EC8_game_task(Obj *o)
     if (o->b641 != 0) o->b641--;
     if (o->t1138 != 0 && o->b298 == 5) {
         o->t1138--;
-    } else if ((u8)func_08865CB8(o, 0, 0x47) == 0 && (u8)func_08865CB8(o, 0, 0x4A) == 0 &&
-               (u8)func_08865CB8(o, 0, 0x51) == 0 && (u8)func_08865CB8(o, 0, 0x52) == 0 &&
-               (u8)func_08865CB8(o, 0, 0x5D) == 0 && (u8)func_08865CB8(o, 0, 0x60) == 0 &&
-               (u8)func_08865CB8(o, 0, 0x73) == 0 && (u8)func_08865CB8(o, 0, 0x4E) == 0 &&
-               (u8)func_08865CB8(o, 0, 0x7C) == 0 && (u8)func_08865CB8(o, 0, 0x7D) == 0 &&
-               (u8)func_08865CB8(o, 5, 0xA) == 0 && (u8)func_08865CB8(o, 5, 0xB) == 0 &&
-               (u8)func_08865CB8(o, 5, 0xC) == 0 && (u8)func_08865CB8(o, 5, 0xD) == 0) {
+    } else if (func_08865CB8(o, 0, 0x47) == 0 && func_08865CB8(o, 0, 0x4A) == 0 &&
+               func_08865CB8(o, 0, 0x51) == 0 && func_08865CB8(o, 0, 0x52) == 0 &&
+               func_08865CB8(o, 0, 0x5D) == 0 && func_08865CB8(o, 0, 0x60) == 0 &&
+               func_08865CB8(o, 0, 0x73) == 0 && func_08865CB8(o, 0, 0x4E) == 0 &&
+               func_08865CB8(o, 0, 0x7C) == 0 && func_08865CB8(o, 0, 0x7D) == 0 &&
+               func_08865CB8(o, 5, 0xA) == 0 && func_08865CB8(o, 5, 0xB) == 0 &&
+               func_08865CB8(o, 5, 0xC) == 0 && func_08865CB8(o, 5, 0xD) == 0) {
         id = func_09A99FD0_game_task(o);
         if (id != 0xFFFF) {
-            if ((s32)(o->h1E6 == D_089CC438->unk28) == 1 && (u8)func_0884FA5C((char *)D_089CC438, 1) == 0) {
+            if ((s32)(o->h1E6 == D_089CC438->unk28) == 1 && func_0884FA5C((char *)D_089CC438, 1) == 0) {
                 func_088862A8(D_08A62D90, 4);
                 func_08885E3C(D_08A62D90, 0x18FA);
                 func_08830728(D_089CBBEC, 1, 5, id);
@@ -441,7 +441,7 @@ void func_09A68EC8_game_task(Obj *o)
                     }
                     if (o->h41E < o->h41C) o->h41C = o->h41E;
                 } else if ((s32)(o->h1E6 == D_089CC438->unk28) == 1 &&
-                           (u8)func_0884FA5C((char *)D_089CC438, 1) == 0) {
+                           func_0884FA5C((char *)D_089CC438, 1) == 0) {
                     snd = -1;
                     switch (j) {
                     case 5:

@@ -10,7 +10,7 @@ typedef short s16;
 typedef int s32;
 
 extern "C" Unk089CC438 *D_089CC438;
-extern "C" s32 func_088DA150(char *, s16);
+extern "C" u8 func_088DA150(char *, s16);
 
 static inline bool is_cur(char *p) {
     return *(u16 *)(p + 0x1E6) == D_089CC438->unk28;

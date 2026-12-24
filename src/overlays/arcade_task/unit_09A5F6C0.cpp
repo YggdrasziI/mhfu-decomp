@@ -110,7 +110,7 @@ extern char *D_09CFBC28;
 extern void func_0884D790(char *, s16, s32);
 extern s32 func_088808DC(char *, s32, s32, s32, s32);
 extern s32 func_088812B4(char *, s32, s32, s32, s32);
-extern s32 func_08881970(char *);
+extern u8 func_08881970(char *);
 extern void func_08882D20(char *, s32, s32);
 extern void func_088865B0(char *, s32);
 extern s32 func_08898694(s32, s32, s32);

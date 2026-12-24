@@ -84,7 +84,7 @@ extern void func_08866AAC(char *, s32, s32);
 extern void func_08866C04(char *, s32, s32);
 extern void func_088698B8(char *);
 extern s32 func_088808DC(char *, s32, s32, s32, s32);
-extern s32 func_08881970(char *);
+extern u8 func_08881970(char *);
 extern void func_088854C4(char *, s32, s32);
 extern void func_0889942C(char *, char *);
 extern void func_08899954(char *, char *, char *, s32);
@@ -104,8 +104,8 @@ extern void func_09C1E820(char *);
 extern void func_09C2BF00(char *);
 extern void func_09C34018(char *, char *, s32);
 extern u8 func_09A794C8_lobby_task(char *);
-extern s32 func_09A7B3E0_lobby_task(char *);
-extern s32 func_09A7B5A0_lobby_task(char *);
+extern u8 func_09A7B3E0_lobby_task(char *);
+extern u8 func_09A7B5A0_lobby_task(char *);
 extern void func_09A7C898_lobby_task(char *);
 extern void func_09ADB4B0_lobby_task(char *, u16);
 
@@ -283,13 +283,13 @@ extern "C" void func_09A6C668_lobby_task(char *arg0) {
         STATE(arg0)++;
         break;
     case 21:
-        if (func_09A7B5A0_lobby_task(D_09B22D70_lobby_task) == 0) {
+        if (!func_09A7B5A0_lobby_task(D_09B22D70_lobby_task)) {
             break;
         }
         STATE(arg0)++;
         break;
     case 22:
-        if (func_09A7B3E0_lobby_task(D_09B22D70_lobby_task) == 0) {
+        if (!func_09A7B3E0_lobby_task(D_09B22D70_lobby_task)) {
             break;
         }
         COUNT(arg0) = 0;
@@ -302,7 +302,7 @@ extern "C" void func_09A6C668_lobby_task(char *arg0) {
         STATE(arg0)++;
         break;
     case 24:
-        if ((u8)func_08881970(D_08A62D8C) == 1) {
+        if (func_08881970(D_08A62D8C) == 1) {
             break;
         }
         COUNT(arg0)++;

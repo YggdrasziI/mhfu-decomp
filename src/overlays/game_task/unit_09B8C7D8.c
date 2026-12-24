@@ -9,8 +9,8 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-extern s32 func_088D6A1C(char *, s32);
-extern s32 func_088D6A54(char *, s32);
+extern s32 func_088D6A1C(char *, u8);
+extern s32 func_088D6A54(char *, u8);
 
 void func_09B8C7D8_game_task(char *o, char *hit, char *owner) {
     *(u16 *)(hit + 0x12) = 0;

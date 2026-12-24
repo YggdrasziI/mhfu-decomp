@@ -70,7 +70,7 @@ extern u8 D_09D53953_em75;
 extern f32 D_09D539A8_em75[];
 
 extern s32 func_08865BAC(Owner *);
-extern s32 func_08865CB8(Owner *, s32, s32);
+extern u8 func_08865CB8(Owner *, s32, s32);
 extern void func_08865F24(Owner *, Vec *, s16);
 extern void func_09D22588_em75(Obj *, Vec *, Vec *);
 

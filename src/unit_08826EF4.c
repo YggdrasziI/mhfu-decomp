@@ -9,7 +9,7 @@ extern char *D_089CC438;
 extern char *D_08A62C54;
 extern char *func_0885CA50(char *, char *);
 
-int func_08826EF4(char *arg0, char *arg1, char *arg2) {
+u8 func_08826EF4(char *arg0, char *arg1, char *arg2) {
     char *s = D_089CC438 + 0x4A0;
     char *e = func_0885CA50(D_08A62C54, arg2);
     u8 f;

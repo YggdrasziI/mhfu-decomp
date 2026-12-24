@@ -70,7 +70,7 @@ extern void func_0884D790(char *, s16, s32);
 extern void func_08859218(char *);
 extern void func_08880708(char *);
 extern s32 func_088812B4(char *, s32, s32, s32, s32);
-extern s32 func_08881970(char *);
+extern u8 func_08881970(char *);
 extern void func_08882F58(char *, s32);
 extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_088906A8(char *);

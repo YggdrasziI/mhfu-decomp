@@ -13,7 +13,7 @@ typedef float f32;
 
 extern char *D_089CC438;
 
-s32 func_09AEC338_lobby_task(char *self, u8 *slot, s32 dir) {
+u8 func_09AEC338_lobby_task(char *self, u8 *slot, s32 dir) {
     s32 i = 0;
 
     if (dir > 0) {

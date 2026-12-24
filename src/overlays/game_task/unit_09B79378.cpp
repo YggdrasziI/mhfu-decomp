@@ -159,7 +159,7 @@ extern s32 func_08864348(char *, s32, f32);
 extern void func_08865F24(Owner *, Vec *, s32);
 extern Mtx *func_08865F68(Owner *, s32);
 extern s32 func_08866284(Owner *);
-extern s32 func_08883B54(char *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, s32);
+extern s32 func_08883B54(char *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 extern void func_08884C9C(char *, f32);
 extern u16 func_088900C4(char *, s32);
 extern s32 func_09ACB3E0_game_task(Owner *, s32, s32, s32, s32, Vec *, s32);

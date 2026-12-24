@@ -76,7 +76,7 @@ extern void func_08855F98(char *);
 extern u16 func_088900C4(char *, s32);
 extern void func_088900A0(char *);
 extern void func_0884FAC4(char *, s32);
-extern s32 func_08857C98(char *, u16);
+extern u8 func_08857C98(char *, u16);
 extern void func_0885C5BC(char *, s32);
 extern void func_09A64080_edit_task(char *, char *, s32);
 extern void func_09A64600_edit_task(char *, char *, s32);
@@ -191,10 +191,10 @@ void func_09A62DF0_edit_task(char *arg0) {
             s->v17 = *(u8 *)(q + 0x17);
             s->v1C = *(s32 *)(q + 0x1C);
             s->v14 = *(u8 *)(q + 0x14);
-            if (func_08857C98(q, 0x33D) != 0) {
+            if (func_08857C98(q, 0x33D)) {
                 func_0885C5BC(D_08A62C50, 0x33D);
             }
-            if (func_08857C98(q, 0x33E) != 0) {
+            if (func_08857C98(q, 0x33E)) {
                 func_0885C5BC(D_08A62C50, 0x33E);
             }
             func_09A64080_edit_task(arg0, q + 0x2F88, 0x3E8);

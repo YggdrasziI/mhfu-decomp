@@ -81,7 +81,7 @@ extern u8 D_089B657C[];
 
 extern void func_08859C40(void *, Obj *);
 extern s32 func_08880A70(s32, s32, u16 *, u16 *, s32, s32);
-extern s32 func_08881970(s32);
+extern u8 func_08881970(s32);
 extern void func_088DB49C(Group *, Obj *);
 extern void func_088DC76C(Group *, Obj *);
 extern s32 func_09A730E0(Obj *);
@@ -145,7 +145,7 @@ s32 func_088DCA10(Group *arg0, s32 arg1) {
         arg0->state[arg1]++;
         break;
     case 1:
-        if (func_08881970(D_08A62D8C) != 0) {
+        if (func_08881970(D_08A62D8C)) {
             break;
         }
         arg0->state[arg1] = 0;

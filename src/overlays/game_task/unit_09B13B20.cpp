@@ -59,7 +59,7 @@ void func_09B11CB0_game_task(Obj *o, u8 a1);
 u8 func_09B11F80_game_task(Obj *o);
 void func_08865E40(Obj *o);
 void func_0886AB7C(char *, Obj *o);
-s32 func_0886A3AC(char *, Obj *o);
+u8 func_0886A3AC(char *, Obj *o);
 s32 func_09AC93D8_game_task(Obj *o);
 s32 func_09AC9558_game_task(Obj *o);
 void func_09AC9608_game_task(Obj *o);
@@ -111,7 +111,7 @@ void func_09B13B20_game_task(Obj *o) {
     case 3:
         func_09AC9558_game_task(o);
         if (o->b1E8 == 0x50) {
-            if (func_0886A3AC(D_08A62C7C, o) != 0) {
+            if (func_0886A3AC(D_08A62C7C, o)) {
                 if (--o->timer <= 0) {
                     o->state++;
                     func_09AC9608_game_task(o);

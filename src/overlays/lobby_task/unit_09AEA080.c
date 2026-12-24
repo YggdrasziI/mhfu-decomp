@@ -51,7 +51,7 @@ extern void func_0882BE60(char *, u16, u16, u16, u16, u8, u8, u8, s32);
 extern void func_0882E6F0(char *, s32, s32, s32, s32);
 extern void func_0882F580(char *, char *, char *, s32, s32, s32);
 extern void func_08831338(char *, s32, s32, s32, s32, s32, s32, s32, u8);
-extern s32 func_08850C9C(char *, s32);
+extern u8 func_08850C9C(char *, s32);
 extern char *func_0885C968(char *, u8, u16);
 extern void func_08890E38(char *, s8);
 extern void func_08891474(char *, s16, s16, char *, ...);
@@ -137,7 +137,7 @@ void func_09AEA080_lobby_task(char *self, s32 kind, s32 sel, s32 count, u16 *slo
         func_08831338(D_089CBBEC, e->kind, (s16)e->id, (u16)D_09B0B214_lobby_task,
                       (u16)(D_09B0B216_lobby_task + D_09B0B1F8_lobby_task * j), (u16)D_09B0B218_lobby_task,
                       (u16)D_09B0B21A_lobby_task, 0xFF, dim);
-        if (func_08850C9C(D_089CC438, pos - 1) != 0) {
+        if (func_08850C9C(D_089CC438, pos - 1)) {
             func_0882BE60(D_089CBBEC, D_09B0B214_lobby_task,
                           D_09B0B216_lobby_task + D_09B0B1F8_lobby_task * j, D_09B0B218_lobby_task,
                           D_09B0B21A_lobby_task, col.c[0], col.c[1], col.c[2], 0x16C);

@@ -12,9 +12,9 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern Unk089CC438 *D_089CC438;
-extern s32 func_088D6A1C(char *, s32);
-extern s32 func_088D6A54(char *, s32);
-extern s32 func_088DAE98(char *, s32);
+extern s32 func_088D6A1C(char *, u8);
+extern s32 func_088D6A54(char *, u8);
+extern u8 func_088DAE98(char *, s32);
 
 static inline u8 is_local(char *owner) {
     return *(u16 *)(owner + 0x1E6) == D_089CC438->unk28;

@@ -65,7 +65,7 @@ extern Rec D_0894932D[];
 extern void memset(void *, s32, s32);
 extern void func_0884FBA4(char *, s32);
 extern void func_088551F0(char *, s32);
-extern s32 func_08855278(char *, s32);
+extern u8 func_08855278(char *, s32);
 extern void func_08858E48(char *, Equip *);
 extern u8 func_08830728(char *, s8, s16, s16);
 extern void func_09A7BA50_lobby_task(char *, s32);
@@ -114,7 +114,7 @@ void func_09AA5670_lobby_task(Shop *o) {
         eq.id = e->id;
         func_09AA1940_lobby_task(o, &eq);
         price = e->price;
-        if (o->mode == 0 && func_08855278(D_089CC438, 0x2D) == 0 && D_0894932D[e->op].group == 2) {
+        if (o->mode == 0 && !func_08855278(D_089CC438, 0x2D) && D_0894932D[e->op].group == 2) {
             s16 a[209] = {
                 679, 680, 681, 682, 683, 684, 685, 686, 687, 688, 689, 690, 700, 701,
                 702, 703, 704, 705, 706, 707, 708, 709, 710, 711, 713, 714, 715, 716,

@@ -7,8 +7,9 @@
 #pragma optimize_for_size off
 
 typedef int s32;
+typedef unsigned char u8;
 
-s32 func_088574A4(char *arg0, s32 arg1) {
+u8 func_088574A4(char *arg0, s32 arg1) {
     char *a;
     char *b;
     s32 i;

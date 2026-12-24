@@ -8,6 +8,7 @@
  */
 
 typedef int s32;
+typedef signed char s8;
 typedef unsigned int u32;
 typedef short s16;
 typedef unsigned short u16;
@@ -175,7 +176,7 @@ static inline void vec_from_xz(Vec *d, f32 x, f32 z, f32 ox, f32 oz) {
     d->w = 0.0f;
 }
 
-s32 func_09AA89C8_game_task(Obj *p) {
+s8 func_09AA89C8_game_task(Obj *p) {
     s16 i;
     u16 k;
     s32 a;

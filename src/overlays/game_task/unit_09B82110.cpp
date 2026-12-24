@@ -87,7 +87,7 @@ extern s32 D_08A62D8C;
 extern Mgr *D_09C18FD0_game_task;
 extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 extern void func_08859C40(void *, Obj *);
-extern u8 func_088D6A1C(char *, s32);
+extern u8 func_088D6A1C(char *, u8);
 extern s32 func_09AD7188_game_task(s32 arg0, Vec *pos, char **out, s16 *node, Vec *hit);
 extern s32 func_09B67BE8_game_task(Obj *);
 extern void func_09C752D0(Vec *, s32, f32);

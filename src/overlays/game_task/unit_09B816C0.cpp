@@ -19,7 +19,7 @@ extern s32 D_09C02638_game_task[];
 extern F2 D_09C02C70_game_task;
 extern f32 D_09C02C78_game_task;
 extern s32 __ptmf_test(f32 *);
-extern u8 func_088D6A1C(char *, s32);
+extern u8 func_088D6A1C(char *, u8);
 extern s32 func_09B67638_game_task(V24 *, s32);
 extern void func_09B67620_game_task(V24 *, s32, char *);
 extern void func_09B674C0_game_task(V24 *, char *, s32, char *);

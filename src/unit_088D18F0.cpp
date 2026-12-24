@@ -28,10 +28,10 @@ extern char *D_09D19760;
 
 extern void func_0886171C(char *, s32, char *, u8);
 extern void func_08862354(float *, char *);
-extern void func_088629DC(char *, u16, s32, s32, s32);
+extern void func_088629DC(char *, u16, u8, u8, u8);
 extern s32 func_08864408(float, char *, s32);
 extern void func_08865044(char *, float *, s32, Vec *, Vec *, Vec *);
-extern s32 func_088D6A1C(char *, s32);
+extern s32 func_088D6A1C(char *, u8);
 
 void func_088D18F0(char *arg0, float *arg1, s32 arg2);
 void func_088D1978(char *arg0, u16 arg1);

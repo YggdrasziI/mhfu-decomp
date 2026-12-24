@@ -22,7 +22,7 @@ typedef struct Vec {
 #define F32(o) (*(f32 *)(self + (o)))
 
 extern void func_09ABD108_lobby_task(char *, s32, s32, s32, s32);
-extern s32 func_08883B54(char *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, s32);
+extern s32 func_08883B54(char *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 extern void func_08884748(char *, s32, s32, s32, s32, Vec *, s32, s32, s32);
 extern char *D_08A62D8C;
 

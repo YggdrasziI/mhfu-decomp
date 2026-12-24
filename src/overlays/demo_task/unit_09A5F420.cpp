@@ -30,12 +30,12 @@ extern char *D_08A62D8C;
 extern char *D_09C1B720;
 extern s32 __ptmf_test(f32 *);
 extern void func_088B96D8(char *, s32, s32);
-extern s32 func_09C190F0(char *);
+extern u8 func_09C190F0(char *);
 extern s32 func_0885115C(char *);
 extern void func_0888051C(char *);
 extern void func_08880660(char *);
 extern s32 func_088808DC(char *, s32, s32, s32, s32);
-extern s32 func_08881970(char *);
+extern u8 func_08881970(char *);
 
 void func_09A5F420_demo_task(char *arg0) {
     switch (*(s32 *)(arg0 + 0x1C)) {

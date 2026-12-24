@@ -53,7 +53,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 
-extern s32 func_08865CB8(Obj *, s32, s32);
+extern u8 func_08865CB8(Obj *, s32, s32);
 extern void func_09A677F8(Obj *, s32, s32, s32);
 
 Obj *func_088DCEBC(Group *arg0, s32 arg1);

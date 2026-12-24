@@ -8,8 +8,8 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 
-extern u8 func_088D6A1C(char *, s32);
-extern u8 func_088D6A54(char *, s32);
+extern u8 func_088D6A1C(char *, u8);
+extern u8 func_088D6A54(char *, u8);
 extern void func_09A6A1D0_game_task(char *, s16);
 
 void func_09AA9BA8_game_task(char *p) {

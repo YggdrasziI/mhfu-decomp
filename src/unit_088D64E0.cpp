@@ -30,7 +30,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 
-extern s32 func_0884FA5C(char *, s32);
+extern u8 func_0884FA5C(char *, s32);
 extern s32 func_088D6A1C(char *, u8);
 extern void func_09CB1C58(char *, s32, float);
 

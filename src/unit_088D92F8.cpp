@@ -34,12 +34,12 @@ extern s32 func_088568AC(char *, s32);
 extern s32 func_08856E34(char *);
 extern s32 func_088D6A1C(char *, u8);
 extern s32 func_088D6A54(char *, u8);
-extern s32 func_088DAE98(char *, s32);
+extern u8 func_088DAE98(char *, s32);
 void func_088D9880(char *arg0);
 extern void func_088D9EB8(char *, s32, float);
 extern void func_088D9F3C(char *);
 extern void func_088DA008(char *);
-extern s32 func_088DA150(char *, s16);
+extern u8 func_088DA150(char *, s16);
 
 extern s16 D_089B64F0[];
 

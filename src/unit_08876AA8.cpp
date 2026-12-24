@@ -71,7 +71,7 @@ extern void func_0887941C(char *, s32, char *);
 extern char *func_0886BEA4(char *, s32);
 extern void func_088912BC(char *, s16, s16, s32);
 extern u8 func_0887CA08(char *);
-extern s32 func_088D6A54(char *, s32);
+extern s32 func_088D6A54(char *, u8);
 
 void func_08876AA8(char *arg0) {
     char text[0x100];

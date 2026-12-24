@@ -4,13 +4,14 @@
  */
 
 typedef signed char s8;
+typedef unsigned short u16;
 typedef int s32;
 
 extern s32 D_08A62C7C;
 extern void func_0886C8AC(s32, s32);
 extern s32 func_08872F0C(s32);
-extern int func_088966C0(char *, s32);
-extern s32 func_088D7904(s32, s32, s32);
+extern int func_088966C0(char *, u16);
+extern u16 func_088D7904(s32, s32, s32);
 
 void func_08829E6C(char *arg0, s32 arg1, s32 arg2) {
     if ((func_088D7904(*(s32 *)(arg0 + 0x530), arg1, arg2) & 0xFFFF) > 0) {

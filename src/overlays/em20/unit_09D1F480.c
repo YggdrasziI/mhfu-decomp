@@ -10,7 +10,7 @@ extern void func_09AC5228(char *, s32, s32, s32);
 extern s32 func_08864348(char *, s32, f32);
 extern void func_09D1C5D8_em20(char *, u8);
 extern void func_09D22140_em20(char *, u8);
-extern s32 func_09D22340_em20(char *);
+extern u8 func_09D22340_em20(char *);
 
 void func_09D1F480_em20(char *p) {
     char *q = p + 0x790;
@@ -33,7 +33,7 @@ void func_09D1F480_em20(char *p) {
         }
         break;
     case 2:
-        if (func_09D22340_em20(p) != 0) {
+        if (func_09D22340_em20(p)) {
             *(u8 *)(p + 0x1D5) += 1;
             func_09D1C5D8_em20(p, 0);
         }

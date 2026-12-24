@@ -4,10 +4,11 @@
  */
 
 typedef signed short s16;
+typedef unsigned char u8;
 typedef unsigned int u32;
 typedef signed int s32;
 
-s32 func_09A6D180_game_task(char *p) {
+u8 func_09A6D180_game_task(char *p) {
     if (*(s16 *)(p + 0x468) != 0 || *(s16 *)(p + 0x620) != 0 ||
         (s32)((*(u32 *)(p + 0x410) & 0x10) != 0) != 0) {
         return 1;

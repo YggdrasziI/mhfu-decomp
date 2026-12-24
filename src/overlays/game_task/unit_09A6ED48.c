@@ -10,7 +10,7 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern Unk089CC438 *D_089CC438;
-extern s32 func_088DACA4(char *);
+extern u8 func_088DACA4(char *);
 
 u8 func_09A6ED48_game_task(char *p) {
     if (D_089CC438->unk6ADE5 != 1) {

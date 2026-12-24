@@ -4,10 +4,11 @@
  */
 
 typedef int s32;
+typedef unsigned char u8;
 
 extern s32 func_08854C5C(s32, s32);
 
-s32 func_08854EB0(s32 arg0) {
+u8 func_08854EB0(s32 arg0) {
     if (!(func_08854C5C(arg0, 0) & 0xFF)) {
         return 0;
     }
@@ -17,7 +18,7 @@ s32 func_08854EB0(s32 arg0) {
     return 1;
 }
 
-s32 func_08854EFC(s32 arg0) {
+u8 func_08854EFC(s32 arg0) {
     if (!(func_08854C5C(arg0, 2) & 0xFF)) {
         return 0;
     }
@@ -30,7 +31,7 @@ s32 func_08854EFC(s32 arg0) {
     return 1;
 }
 
-s32 func_08854F64(s32 arg0) {
+u8 func_08854F64(s32 arg0) {
     if (!(func_08854C5C(arg0, 5) & 0xFF)) {
         return 0;
     }

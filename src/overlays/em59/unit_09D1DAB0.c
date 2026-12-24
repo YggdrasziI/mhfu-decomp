@@ -9,7 +9,7 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern s32 func_09AD4260(char *);
-extern s32 func_08865CB8(char *, s32, s32);
+extern u8 func_08865CB8(char *, s32, s32);
 extern s32 func_09D1D900_em59(char *p);
 extern s32 func_09D1DC50_em59(char *p);
 extern s32 func_09D1DC88_em59(char *p);
@@ -20,14 +20,14 @@ s32 func_09D1DAB0_em59(char *p) {
     if ((u8)func_09AD4260(p) == 1) {
         return 0;
     }
-    if (func_08865CB8(p, 2, 0x19) != 0 || func_08865CB8(p, 2, 0x1A) != 0 || func_08865CB8(p, 2, 0x1B) != 0 ||
-        func_08865CB8(p, 2, 0x1C) != 0 || func_08865CB8(p, 2, 0x1D) != 0) {
+    if (func_08865CB8(p, 2, 0x19) || func_08865CB8(p, 2, 0x1A) || func_08865CB8(p, 2, 0x1B) ||
+        func_08865CB8(p, 2, 0x1C) || func_08865CB8(p, 2, 0x1D)) {
         return 2;
     }
     if ((u8)func_09D1D900_em59(p) == 0) {
         return 0;
     }
-    if ((u8)func_09D1DC88_em59(p) == 1 || func_08865CB8(p, 1, 4) != 0 || *(u8 *)(p + 0x3CF) == 2 || *(u8 *)(p + 0x3CF) == 4) {
+    if ((u8)func_09D1DC88_em59(p) == 1 || func_08865CB8(p, 1, 4) || *(u8 *)(p + 0x3CF) == 2 || *(u8 *)(p + 0x3CF) == 4) {
         return 0;
     }
     r = (u8)func_09D1DC50_em59(p);

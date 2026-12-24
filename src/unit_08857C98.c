@@ -7,10 +7,11 @@
  * indices >= 0x4ED give 0). */
 
 typedef int s32;
+typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-s32 func_08857C98(char *o, u16 bit) {
+u8 func_08857C98(char *o, u16 bit) {
     s32 b = bit;
     s32 w;
 

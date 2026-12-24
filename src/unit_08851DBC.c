@@ -11,7 +11,7 @@ extern char *D_08A62C54;
 
 extern s32 func_08851C3C(char *, s32, s32);
 extern s32 func_08856D14(char *, u8);
-extern u8 *func_0885CB68(char *, s32, s16);
+extern u8 *func_0885CB68(char *, u8, s16);
 
 u8 func_08851DBC(char *arg0, s32 arg1, s32 arg2) {
     char *p = arg0 + arg1 * 0x8C + 0x30;

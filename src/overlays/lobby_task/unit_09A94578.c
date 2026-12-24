@@ -27,7 +27,7 @@ extern void func_09A9F840_lobby_task(char *, s32, s32);
 extern s32 func_09A9F0C0_lobby_task(char *, s32);
 extern void func_09A7B9A8_lobby_task(char *);
 extern void func_09A7B9C8_lobby_task(char *);
-extern s32 func_08855278(char *, s32);
+extern u8 func_08855278(char *, s32);
 extern void func_088551F0(char *, s32);
 extern u8 func_08830728(char *, s8, s16, s16);
 extern u8 func_09A94A08_lobby_task(char *);
@@ -51,7 +51,7 @@ void func_09A94578_lobby_task(char *arg0) {
         if (func_09A94A08_lobby_task(arg0) == 1) {
             func_09A9F840_lobby_task(m, 0xA, 0);
             *(s8 *)arg0 = 7;
-            if (func_08855278((char *)D_089CC438, 0x2A) == 0 && D_089CC438->unk6ADA9 >= 100) {
+            if (!func_08855278((char *)D_089CC438, 0x2A) && D_089CC438->unk6ADA9 >= 100) {
                 func_088551F0((char *)D_089CC438, 0x2A);
                 func_08830728(D_089CBBEC, 7, 0x2A, 0);
             }

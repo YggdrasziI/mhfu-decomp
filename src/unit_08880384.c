@@ -5,6 +5,7 @@
  */
 
 typedef unsigned short u16;
+typedef short s16;
 
 typedef struct {
     char pad[0x15C];
@@ -40,7 +41,7 @@ void func_088803A4(void *unused, int x, int t) {
     func_0889EA84(x, 0, t);
 }
 
-void func_088803C4(Obj *o, u16 a, u16 b, u16 c) {
+void func_088803C4(Obj *o, u16 a, u16 b, s16 c) {
     o->unk174 = a;
     o->unk176 = b;
     o->unk178 = c;

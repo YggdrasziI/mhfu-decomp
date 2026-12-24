@@ -44,7 +44,7 @@ extern void func_088429EC(char *, s32);
 extern s32 func_09A6F9A8(char *);
 extern void func_088415D0(char *);
 extern u8 func_088DAB94(char *, s16);
-extern void func_0882B94C(char *, u16, u16, u8, s32, u8, u8, s32);
+extern void func_0882B94C(char *, u16, u16, u8, u8, u8, u8, s32);
 
 static inline float sin_vfpu(float x) {
     float r;

@@ -3,6 +3,7 @@
  */
 #pragma optimize_for_size off
 typedef short s16;
+typedef unsigned char u8;
 typedef int s32;
 typedef float f32;
 
@@ -12,7 +13,7 @@ typedef struct Vec {
 
 extern s32 D_08A62D8C;
 extern void func_09C670A8(Vec *, s32, s32, f32, Vec *);
-extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, s32);
+extern s32 func_08883B54(s32, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 
 s32 func_09BA07B8_game_task(Vec *pos, s16 kind, f32 scale) {
     s32 loud = 1;

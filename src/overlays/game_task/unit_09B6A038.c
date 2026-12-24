@@ -6,7 +6,7 @@ typedef int s32;
 typedef struct Ent { s32 f0; char *f4; s32 f8; s32 fC; } Ent;
 
 extern char D_089BD35C;
-extern void func_09B67078_game_task(char **);
+extern s32 func_09B67078_game_task(char **);
 
 char **func_09B6A038_game_task(char **arg0) {
     Ent *e;

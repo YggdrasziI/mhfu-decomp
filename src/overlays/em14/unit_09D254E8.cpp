@@ -51,7 +51,7 @@ struct VObj {
 extern "C" char *D_08A62C7C;
 extern "C" void func_09AD8708(char *p, int b);
 extern "C" void func_0886AD58(char *arg0, char *arg1);
-extern "C" s32 func_0886A3AC(char *arg0, char *arg1);
+extern "C" u8 func_0886A3AC(char *arg0, char *arg1);
 extern "C" void func_09ACC480(char *p);
 extern "C" void func_09AD86F8(char *p);
 extern "C" void func_09AC5228(char *p, s32 a1, s32 a2, s32 a3);
@@ -82,7 +82,7 @@ extern "C" void func_09D254E8_em14(char *p) {
         }
         break;
     case 2:
-        if (func_0886A3AC(D_08A62C7C, p) != 0) {
+        if (func_0886A3AC(D_08A62C7C, p)) {
             if (--*(s32 *)(p + 0x414) <= 0) {
                 *(u8 *)(p + 0x1D5) += 1;
                 *(s32 *)(p + 0x414) = 0x96;

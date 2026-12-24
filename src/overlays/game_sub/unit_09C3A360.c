@@ -8,6 +8,7 @@
  */
 
 typedef int s32;
+typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
@@ -18,7 +19,7 @@ typedef struct {
     s32 w3;
 } Grid;
 
-s32 func_09C3A360_game_sub(char *obj, f32 *pos) {
+u8 func_09C3A360_game_sub(char *obj, f32 *pos) {
     f32 x;
     f32 z;
     Grid *g;

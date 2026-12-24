@@ -13,8 +13,8 @@ typedef unsigned short u16;
 
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
-extern s32 func_08865CB8(char *, s32, s32);
-extern s32 func_0884FA5C(char *, s32);
+extern u8 func_08865CB8(char *, s32, s32);
+extern u8 func_0884FA5C(char *, s32);
 extern u16 func_088D7AD8(char *, u16, u8);
 extern void func_088D8000(char *);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);

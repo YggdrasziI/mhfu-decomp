@@ -12,9 +12,9 @@ typedef unsigned int u32;
 extern char *D_089CC438;
 extern void func_088D5C74(char *, s32, s32, s32);
 extern void func_09A6F4C0_game_task(char *obj, s32 arg1, s16 a, s16 b);
-extern u8 func_088D6A1C(char *, s32);
+extern u8 func_088D6A1C(char *, u8);
 extern s32 func_08864348(float, char *, s32);
-extern s32 func_0884FA5C(char *, s32);
+extern u8 func_0884FA5C(char *, s32);
 extern s32 func_088D72A4(char *, u16, s16, s32);
 extern void func_09A67E68_game_task(char *p, s16 d, s32 mode);
 extern void func_09A677F8_game_task(char *, s32, s32, s32);
@@ -38,7 +38,7 @@ void func_09AA39B0_game_task(char *p) {
             }
         }
         if ((u8)func_08864348(260.0f, p + 0x80, 0)) {
-            if (!(u8)func_0884FA5C(D_089CC438, 1)) {
+            if (func_0884FA5C(D_089CC438, 1) == 0) {
                 func_088D72A4(p, *(u16 *)(p + 0x694), -1, 0);
                 switch (*(u16 *)(p + 0x694)) {
                 case 0x99:

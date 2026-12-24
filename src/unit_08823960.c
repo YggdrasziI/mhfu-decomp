@@ -10,7 +10,7 @@ typedef int s32;
 
 extern s32 func_088D6A1C(char *, u8);
 extern s32 func_088D6A54(char *, u8);
-extern s32 func_088DAE98(char *, s32);
+extern u8 func_088DAE98(char *, s32);
 
 s32 func_08823960(char *arg0, char *arg1, s16 arg2) {
     if (arg2 >= 0) {

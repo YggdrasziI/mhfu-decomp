@@ -10,7 +10,7 @@ extern char *D_089CC438;
 extern void func_09AE6AC0_lobby_task(char *);
 extern void func_09AE7828_lobby_task(char *, s32);
 extern void func_09AEA9F8_lobby_task(char *, s32, char *, s32, s32, s32, s32);
-extern s32 func_09AEC338_lobby_task(char *, u8 *, s32);
+extern u8 func_09AEC338_lobby_task(char *, u8 *, s32);
 
 void func_09AE5270_lobby_task(char *o) {
     u8 slot = *(u8 *)(o + 0x7F);

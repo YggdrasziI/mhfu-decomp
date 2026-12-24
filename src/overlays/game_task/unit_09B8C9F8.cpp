@@ -121,7 +121,7 @@ extern u16 func_088900C4(char *, s32);
 extern s32 func_09B68068_game_task(char *, u16);
 extern char *D_08A62D8C;
 extern s32 func_09B67BE8_game_task(char *);
-extern s32 func_08883B54(char *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, s32);
+extern s32 func_08883B54(char *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 
 extern char *D_09D19760;
 extern void func_08862354(RowMtx *, char *);

@@ -30,7 +30,7 @@ typedef struct Obj {
 
 extern char D_089BB074;
 extern Vtx D_09B0D6E0_lobby_task[];
-extern void func_09C56E00(Obj *);
+extern s32 func_09C56E00(Obj *);
 
 Obj *func_09AF2500_lobby_task(Obj *o) {
     s32 i;

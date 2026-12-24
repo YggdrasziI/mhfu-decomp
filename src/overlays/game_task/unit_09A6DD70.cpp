@@ -26,8 +26,8 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
-extern s32 func_088DACA4(Obj *);
-extern s32 func_08865CB8(Obj *, s32, s32);
+extern u8 func_088DACA4(Obj *);
+extern u8 func_08865CB8(Obj *, s32, s32);
 extern void func_09AAD0F0_game_task(Obj *);
 extern void func_09A6CE38_game_task(Obj *);
 

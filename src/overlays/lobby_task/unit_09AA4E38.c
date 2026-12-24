@@ -70,7 +70,7 @@ extern u16 D_09B04EDC_lobby_task;
 extern u16 D_09B04EEA_lobby_task;
 extern char *func_09A7B790_lobby_task(char *, u16);
 extern u8 func_088303E8(char *, Equip *, s32, Equip *);
-extern s32 func_08826EF4(char *, char *, Equip *);
+extern u8 func_08826EF4(char *, char *, Equip *);
 extern u8 func_09AA6678_lobby_task(Shop *, u8, u16);
 extern void func_09AA5550_lobby_task(Shop *);
 extern u8 func_09AE8CF0_lobby_task(char *, char *, Equip *, s32);
@@ -158,7 +158,7 @@ void func_09AA4E38_lobby_task(Shop *o) {
             o->flags |= 0x10;
             o->unk36 = 0;
             o->unk38 = func_09AE8CF0_lobby_task(D_09B22D70_lobby_task + 0x2890 + 0x7FF8, o->owner, &o->next, 9);
-            if (func_08826EF4(D_089CBBEC, o->owner, &o->next) == 0) {
+            if (!func_08826EF4(D_089CBBEC, o->owner, &o->next)) {
                 o->unk38 = 0;
             }
             o->text = 0;

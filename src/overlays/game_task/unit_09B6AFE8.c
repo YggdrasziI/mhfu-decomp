@@ -36,8 +36,8 @@ extern Ent D_09BFE060_game_task[];
 extern Ent D_09BFE078_game_task[];
 extern s32 func_09B67638_game_task(char *, s32);
 extern void func_09B674C0_game_task(char *, char *, s32, char *);
-extern s32 func_088D6A1C(char *, s32);
-extern s32 func_088D6A54(char *, s32);
+extern s32 func_088D6A1C(char *, u8);
+extern s32 func_088D6A54(char *, u8);
 
 static inline void rotate(Vec *v, Vec *dst, Mtx *m) {
     asm {

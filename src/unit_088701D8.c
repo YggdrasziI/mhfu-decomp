@@ -10,7 +10,7 @@ typedef short s16;
 typedef unsigned char u8;
 
 extern char *D_089CC438;
-extern u8 *func_0884FC94(char *, s32);
+extern u8 *func_0884FC94(char *, u8);
 
 s16 func_088701D8(char *arg0) {
     char *base;

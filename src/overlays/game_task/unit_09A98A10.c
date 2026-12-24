@@ -34,7 +34,7 @@ extern char *D_09D19760;
 extern char D_09CD3630[];
 extern f32 D_09CD35F8[];
 
-extern s32 func_08865CB8(char *, s32, s32);
+extern u8 func_08865CB8(char *, s32, s32);
 extern u8 *func_09C343B0(char *, s32);
 extern void func_08865044(char *, float *, s32, void *, void *, void *);
 extern void func_08862354(float *, char *);
@@ -71,7 +71,7 @@ void func_09A98A10_game_task(char *a0, s32 a1) {
     s32 i;
     F2 f;
 
-    if ((u8)func_08865CB8(a0, 5, 9) && *(u16 *)(a0 + 0x324) == 0x33 && *(s8 *)(a0 + 0xBE) != 0) {
+    if (func_08865CB8(a0, 5, 9) != 0 && *(u16 *)(a0 + 0x324) == 0x33 && *(s8 *)(a0 + 0xBE) != 0) {
         return;
     }
     e = func_09C343B0(D_09D19760, a1);

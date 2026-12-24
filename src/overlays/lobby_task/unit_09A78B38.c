@@ -36,7 +36,7 @@ extern Pair D_09B03C80_lobby_task[];
 extern Pair D_09B03CC8_lobby_task[];
 extern Pair D_09B03CF0_lobby_task[];
 
-extern s32 func_08881970(char *);
+extern u8 func_08881970(char *);
 extern u16 func_088C722C(char *, s32, u16);
 extern void func_08882A74(char *, s32, s32);
 extern u16 func_08886048(char *);

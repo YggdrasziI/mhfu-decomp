@@ -41,8 +41,8 @@ struct Obj {
 extern "C" {
 
 extern void func_09C60CA0(Obj *, s32, s32, s32, s32, f32);
-extern s32 func_088D6A1C(Obj *, s32);
-extern s32 func_088D6AC8(Obj *, s32);
+extern s32 func_088D6A1C(Obj *, u8);
+extern u8 func_088D6AC8(Obj *, s32);
 extern void func_09A703A8_game_task(Obj *);
 extern void func_09A6FB78_game_task(Obj *);
 
@@ -92,7 +92,7 @@ void func_09A86300_game_task(Obj *o) {
     case 0x75:
         switch (o->h694) {
         case 0xBA:
-            if ((u8)func_088D6AC8(p, 0x28)) {
+            if (func_088D6AC8(p, 0x28) != 0) {
                 func_09C60CA0(o, 0, 2, 10, 0, 4.0f);
                 o->h3D6 = 0x1518;
                 if ((u8)func_088D6A1C(o->parent, 0x5E) == 1) {
@@ -103,7 +103,7 @@ void func_09A86300_game_task(Obj *o) {
             }
             break;
         case 0xBB:
-            if ((u8)func_088D6AC8(p, 0x28)) {
+            if (func_088D6AC8(p, 0x28) != 0) {
                 func_09C60CA0(o, 0, 3, 10, 0, 4.0f);
                 if (o->h110E == 0) {
                     o->h3DA = 0x1518;
@@ -118,7 +118,7 @@ void func_09A86300_game_task(Obj *o) {
             }
             break;
         case 0xA3:
-            if ((u8)func_088D6AC8(p, 0x28)) {
+            if (func_088D6AC8(p, 0x28) != 0) {
                 func_09C60CA0(o, 0, 0, 10, 0, 4.0f);
                 if ((u8)func_088D6A1C(o->parent, 0x5E) == 1) {
                     o->vfunc_68(0x14);
@@ -132,7 +132,7 @@ void func_09A86300_game_task(Obj *o) {
             o->vfunc_68(0x32);
             break;
         case 7:
-            if ((u8)func_088D6AC8(p, 0x28)) {
+            if (func_088D6AC8(p, 0x28) != 0) {
                 func_09C60CA0(o, 0, 0, 10, 0, 4.0f);
                 if ((u8)func_088D6A1C(o->parent, 0x5E) == 1) {
                     o->vfunc_68(0x1E);

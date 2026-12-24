@@ -66,7 +66,7 @@ extern "C" {
 u8 func_088D1BA8(Obj *);
 s32 func_088D1CA8(Obj *);
 s32 func_088D286C(Obj *);
-s32 func_08865CB8(Obj *, s32, s32);
+u8 func_08865CB8(Obj *, s32, s32);
 s32 func_08864408(char *, s32, f32);
 void func_09A70498_game_task(Obj *p, s32 mode);
 }

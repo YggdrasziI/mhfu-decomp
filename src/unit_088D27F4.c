@@ -7,7 +7,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-s32 func_088D27F4(char *arg0) {
+u8 func_088D27F4(char *arg0) {
     if (*(u8 *)(arg0 + 0x4E9) != 6) {
         return 0;
     }

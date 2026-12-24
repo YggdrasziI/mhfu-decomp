@@ -22,7 +22,7 @@ extern void func_09A6F4C0_game_task(char *obj, s32 arg1, s16 a, s16 b);
 extern void func_09A908D8_game_task(char *);
 extern void func_09A908F0_game_task(char *);
 extern void func_088D5C74(char *, s32, s32, s32);
-extern u8 func_088D6A1C(char *, s32);
+extern u8 func_088D6A1C(char *, u8);
 extern void func_09C60E48(char *, s32, u8, Vec *, f32);
 extern void func_09A6A1D0_game_task(char *, s16);
 extern void func_09A677F8_game_task(char *, s32, s32, s32);

@@ -37,7 +37,7 @@ extern s32 func_08897BD8(Vec *, Vec *, Vec *);
 extern u16 func_088900C4(char *, s32);
 extern void func_09C670A8(Vec *, s32, s32, f32, Vec *);
 extern Node *func_09C33980(char *, s32);
-extern s32 func_08865CB8(char *, s32, s32);
+extern u8 func_08865CB8(char *, s32, s32);
 
 static inline void mtx_euler(Mtx *m, f32 x, f32 y, f32 z) {
     f32 *px = &x;
@@ -237,7 +237,7 @@ void func_09AFF6B8_lobby_task(char *o) {
                 func_09C670A8(&pos, 4, 0, sc, 0);
             }
         }
-        if (*(u16 *)(o + 0x5E) > 20 || func_08865CB8(*(char **)(o + 0x50), 8, 0x10) != 0) {
+        if (*(u16 *)(o + 0x5E) > 20 || func_08865CB8(*(char **)(o + 0x50), 8, 0x10)) {
             *(s32 *)(o + 4) &= ~1;
             return;
         }

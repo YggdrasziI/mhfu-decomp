@@ -58,7 +58,7 @@ extern "C" void func_09AD87E8_game_task(char *p);
 extern "C" s32 func_08864348(float, char *, s32);
 extern "C" s32 func_09AC93D8_game_task(char *p);
 extern "C" s32 func_09AC9558_game_task(char *p);
-extern "C" s32 func_0886A3AC(char *arg0, char *arg1);
+extern "C" u8 func_0886A3AC(char *arg0, char *arg1);
 extern "C" void func_09AC9608_game_task(char *p);
 
 extern "C" void func_09B3D868_game_task(char *p) {
@@ -103,7 +103,7 @@ extern "C" void func_09B3D868_game_task(char *p) {
         break;
     case 3:
         func_09AC9558_game_task(p);
-        if (((VObj *)p)->vfunc_54() != 0 || func_0886A3AC(D_08A62C7C, p) != 0) {
+        if (((VObj *)p)->vfunc_54() != 0 || func_0886A3AC(D_08A62C7C, p)) {
             if (--*(s32 *)(p + 0x414) <= 0) {
                 *(u8 *)(p + 0x1D5) += 1;
                 func_09AC9608_game_task(p);

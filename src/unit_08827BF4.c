@@ -23,7 +23,7 @@ extern char *func_0885CA50(char *, char *);
 extern s32 func_0885F7D4(char *, char *);
 extern u16 *func_0885F82C(char *, s32);
 extern u32 func_088D7DE8(char *);
-extern u8 func_088D6A1C(char *, s32);
+extern u8 func_088D6A1C(char *, u8);
 extern u8 func_08828524(char *, char *, char *, u8);
 
 s32 func_08827BF4(char *arg0, char *arg1, u8 arg2) {
