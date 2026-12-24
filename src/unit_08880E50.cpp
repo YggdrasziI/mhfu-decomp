@@ -18,14 +18,14 @@ typedef struct V18_0 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual
 extern "C" {
 
 extern Unk08A62C7C *D_08A62C7C;
-extern s32 D_08A62D84;
+extern Unk08A62D84 *D_08A62D84;
 extern V18_0 *D_089CC434;
-extern u8 func_0887FE3C(s32, s32);
-extern u16 func_0887FDF4(s32, s32);
-extern u16 func_0887FE24(s32, s32);
-extern u16 func_0887FE0C(s32, s32);
-extern void func_088802C4(s32, s32, s32);
-extern void func_0887FD64(s32, s32);
+extern u8 func_0887FE3C(Unk08A62D84 *, s32);
+extern u16 func_0887FDF4(Unk08A62D84 *, s32);
+extern u16 func_0887FE24(Unk08A62D84 *, s32);
+extern u16 func_0887FE0C(Unk08A62D84 *, s32);
+extern void func_088802C4(Unk08A62D84 *, s32, s32);
+extern void func_0887FD64(Unk08A62D84 *, s32);
 extern void func_0888334C(Unk08A62D8C *, s32, s32, u32);
 extern void func_088832F8(Unk08A62D8C *, s32, s32, s32);
 

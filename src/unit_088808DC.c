@@ -8,15 +8,15 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-extern s32 D_08A62D84;
-extern u8 func_0887FE3C(s32, s32);
-extern u16 func_0887FDF4(s32, s32);
-extern u16 func_0887FE24(s32, s32);
-extern u16 func_0887FE0C(s32, s32);
-extern void func_088802C4(s32, s32, s32);
-extern void func_0887FD04(s32, s32);
-extern void func_0887FD48(s32, s32);
-extern void func_0887FD2C(s32, s32);
+extern Unk08A62D84 *D_08A62D84;
+extern u8 func_0887FE3C(Unk08A62D84 *, s32);
+extern u16 func_0887FDF4(Unk08A62D84 *, s32);
+extern u16 func_0887FE24(Unk08A62D84 *, s32);
+extern u16 func_0887FE0C(Unk08A62D84 *, s32);
+extern void func_088802C4(Unk08A62D84 *, s32, s32);
+extern void func_0887FD04(Unk08A62D84 *, s32);
+extern void func_0887FD48(Unk08A62D84 *, s32);
+extern void func_0887FD2C(Unk08A62D84 *, s32);
 
 s32 func_088808DC(Unk08A62D8C *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     Unk08A62D8C_8B2C *p;

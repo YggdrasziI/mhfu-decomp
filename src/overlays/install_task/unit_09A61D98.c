@@ -32,7 +32,7 @@ typedef struct {
 } Work;
 
 extern Unk08A62D8C *D_08A62D8C;
-extern char **D_08A62D94;
+extern Unk08A62D94 *D_08A62D94;
 extern char *D_089CC434;
 extern u8 D_09A62328_install_task[];
 
@@ -50,7 +50,7 @@ void func_09A61D98_install_task(s32 arg0, Work *o) {
     if (o->acc >= 600000) {
         o->acc -= 600000;
         o->unk129A4 = o->unk129A0;
-        o->unk129A0 = *(s32 *)(*D_08A62D94 + 0x4C);
+        o->unk129A0 = *(s32 *)(D_08A62D94->unk0[0].unk0 + 0x4C);
         if (o->unk129A4 != o->unk129A0) {
             o->acc = 0;
         }

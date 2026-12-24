@@ -2,12 +2,13 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_sound.h"
 
 typedef int s32;
 
 extern void func_0889EA54(s32);
 
-void func_0887FEE4(char *arg0, s32 arg1) {
+void func_0887FEE4(Unk08A62D84 *arg0, s32 arg1) {
     func_0889EA54(arg1);
-    *(s32 *)(arg0 + 8) = arg1;
+    arg0->unk8 = arg1;
 }

@@ -89,7 +89,7 @@ extern "C" {
 
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk08A62D8C *D_08A62D8C;
-extern char *D_08A62D90;
+extern Unk08A62D90 *D_08A62D90;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk089CC438 *D_089CC438;
 extern char *D_089CC434;
@@ -126,15 +126,15 @@ extern void func_088CC828(char *);
 extern s32 func_09A636A8_game_task(Task *);
 extern void func_08882A74(Unk08A62D8C *, s32, s32);
 extern s32 func_09A63880_game_task(Task *);
-extern void func_08885E00(char *);
+extern void func_08885E00(Unk08A62D90 *);
 extern void func_088CDBF4(char *, s32);
-extern void func_09A65018_game_task(char *, u16);
+extern void func_09A65018_game_task(Unk08A62D90 *, u16);
 extern void func_09A63988_game_task(Task *);
-extern s32 func_0888607C(char *, u16);
-extern u16 func_08886048(char *);
+extern s32 func_0888607C(Unk08A62D90 *, u16);
+extern u16 func_08886048(Unk08A62D90 *);
 extern s32 func_08882C9C(Unk08A62D8C *, u16);
 extern void func_088813E0(Unk08A62D8C *);
-extern u16 func_08886050(char *, u16);
+extern u16 func_08886050(Unk08A62D90 *, u16);
 extern s32 func_08881458(Unk08A62D8C *, s32, s32, s32, s32, s32);
 extern u8 func_08881970(Unk08A62D8C *);
 extern void func_08890144(Unk08A631A0 *, s32, s32);
@@ -147,7 +147,7 @@ extern VObj *func_088DCEBC(char *, s32);
 extern void func_088DB068(char *);
 extern void func_088DB338(char *);
 extern void func_09A62E70_game_task(Task *, s32);
-extern u16 func_09A648F0_game_task(char *);
+extern u16 func_09A648F0_game_task(Unk08A62D90 *);
 extern void func_088A73B0(void);
 extern void func_088B97A0(char *);
 extern void func_0884D754(char *, s16, s8, s32);
@@ -314,11 +314,11 @@ void func_09A5F768_game_task(Task *o) {
             char *q = *(char **)(p + 0x20);
             s32 k = q ? *(u8 *)(q + 4) : 0;
             if (k == 0x3B) {
-                *(u16 *)(D_08A62D90 + 0x28) = 0x197D;
+                D_08A62D90->unk28 = 0x197D;
             } else {
-                *(u16 *)(D_08A62D90 + 0x28) = func_09A648F0_game_task(D_08A62D90);
+                D_08A62D90->unk28 = func_09A648F0_game_task(D_08A62D90);
             }
-            func_088DDBD8(D_09A4F0D0, 0x2A, *(u16 *)(D_08A62D90 + 0x28), 0);
+            func_088DDBD8(D_09A4F0D0, 0x2A, D_08A62D90->unk28, 0);
         }
         o->state++;
     case 14:

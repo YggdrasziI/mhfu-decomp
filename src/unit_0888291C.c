@@ -4,9 +4,9 @@
 typedef int s32;
 
 extern char D_089AC1A8;
-extern s32 D_08A62D94;
+extern Unk08A62D94 *D_08A62D94;
 
-extern void func_08886618(s32 arg0, s32 arg1, char *arg2, s32 arg3);
+extern void func_08886618(Unk08A62D94 *arg0, s32 arg1, char *arg2, s32 arg3);
 
 void func_0888291C(Unk08A62D8C *arg0, s32 arg1) {
     char *ptr;

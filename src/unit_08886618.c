@@ -3,27 +3,16 @@
  * Bounds (hypothesis): one function between unrelated code (same table as unit_088865B0).
  */
 
+#include "unk_sound.h"
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct {
-    int a;
-    int b;
-    int c;
-    u16 d;
-    char pad[2];
-} Entry; /* 16 bytes */
+void func_08886618(Unk08A62D94 *t, int i, int a, int b) {
+    Unk08A62D94_30 *e = &t->unk30[i];
 
-typedef struct {
-    char pad[0x30];
-    Entry entries[1];
-} Table;
-
-void func_08886618(Table *t, int i, int a, int b) {
-    Entry *e = &t->entries[i];
-
-    e->a = a;
-    e->b = b;
-    e->d = 0xFFFF;
-    e->c = 0;
+    e->unk0 = a;
+    e->unk4 = b;
+    e->unkC = 0xFFFF;
+    e->unk8 = 0;
 }

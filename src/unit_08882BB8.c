@@ -6,10 +6,10 @@
 
 typedef int s32;
 
-extern s32 D_08A62D94;
+extern Unk08A62D94 *D_08A62D94;
 
 extern s32 func_08880884(Unk08A62D8C *, s32, s32);
-extern void func_08886870(s32, s32, s32, s32);
+extern void func_08886870(Unk08A62D94 *, s32, s32, s32);
 
 void func_08882BB8(Unk08A62D8C *arg0, s32 arg1, s32 arg2) {
     s32 var;

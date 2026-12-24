@@ -44,17 +44,17 @@ extern char *D_089CC01C;
 extern V18 *D_089CC434;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk08A62D8C *D_08A62D8C;
-extern char *D_08A62D90;
-extern s32 D_08A62D94;
+extern Unk08A62D90 *D_08A62D90;
+extern Unk08A62D94 *D_08A62D94;
 extern s32 D_09A4F0D0;
 
 extern s32 func_08813E70(Unk089CBBE4 *);
 extern void func_0884D790(char *, s32, s32);
 extern void func_088817E8(Unk08A62D8C *, s32, s32);
 extern void func_0888291C(Unk08A62D8C *, s32);
-extern void func_08886638(s32, s32, u16, s32);
-extern void func_0888664C(s32, s32);
-extern s32 func_08886664(s32, s32);
+extern void func_08886638(Unk08A62D94 *, s32, u16, s32);
+extern void func_0888664C(Unk08A62D94 *, s32);
+extern s32 func_08886664(Unk08A62D94 *, s32);
 extern s32 func_088CD2D4(char *, char *);
 extern s32 func_088DDD9C(s32, s32, s32, s32);
 extern void func_088DDF50(s32, s32);
@@ -83,7 +83,7 @@ void func_088CDDAC(char *arg0) {
     s32 id;
     s32 i;
 
-    id = *(u16 *)(D_08A62D90 + 0x28);
+    id = D_08A62D90->unk28;
     func_088817E8(D_08A62D8C, 0x12, D_089CC434->vfunc_18(id));
     func_088817E8(D_08A62D8C, 0x13, 0);
     func_088817E8(D_08A62D8C, 0x14, 0);

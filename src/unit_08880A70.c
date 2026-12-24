@@ -10,13 +10,13 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-extern s32 D_08A62D84;
-extern u8 func_0887FE3C(s32, s32);
-extern u16 func_0887FDF4(s32, s32);
-extern u16 func_0887FE24(s32, s32);
-extern u16 func_0887FE0C(s32, s32);
-extern void func_088802C4(s32, s32, s32);
-extern void func_0887FD64(s32, s32);
+extern Unk08A62D84 *D_08A62D84;
+extern u8 func_0887FE3C(Unk08A62D84 *, s32);
+extern u16 func_0887FDF4(Unk08A62D84 *, s32);
+extern u16 func_0887FE24(Unk08A62D84 *, s32);
+extern u16 func_0887FE0C(Unk08A62D84 *, s32);
+extern void func_088802C4(Unk08A62D84 *, s32, s32);
+extern void func_0887FD64(Unk08A62D84 *, s32);
 
 s32 func_08880A70(Unk08A62D8C *arg0, s32 arg1, u16 *arg2, u16 *arg3, s32 arg4, s32 arg5) {
     u8 flag = 0;

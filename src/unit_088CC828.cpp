@@ -43,7 +43,7 @@ extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk08A62D8C *D_08A62D8C;
-extern char *D_08A62D90;
+extern Unk08A62D90 *D_08A62D90;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A4F060 *D_09A4F060;
 extern char *D_09A4F06C;
@@ -120,7 +120,7 @@ extern void func_08882F58(Unk08A62D8C *, s32);
 extern void func_08885530(Unk08A62D8C *, s32);
 extern void func_0888571C(Unk08A62D8C *, s32, s32);
 extern void func_08885870(Unk08A62D8C *, s32, s32);
-extern void func_08886074(char *, u16);
+extern void func_08886074(Unk08A62D90 *, u16);
 extern void func_08895F3C(Unk089CBBEC *);
 extern s32 func_088CD804(char *, char *);
 extern void func_088CD964(char *, Rec *);
@@ -128,7 +128,7 @@ extern u8 func_088CDA74(char *);
 extern void func_088CDDAC(char *);
 extern void func_088CDF5C(char *, Rec *);
 extern void func_088DDBD8(char *, s32, s32, s32);
-extern s32 func_09A648F0(char *);
+extern s32 func_09A648F0(Unk08A62D90 *);
 
 s32 func_088CCDA4(char *arg0, char *arg1, Rec *arg2);
 s32 func_088CCDFC(char *arg0);
@@ -424,7 +424,7 @@ s32 func_088CD3FC(char *arg0, char *arg1) {
         D_089CC438->unk6AF1B = 0;
         func_0884D790(D_089CC01C, 0x10, 0);
         func_0888571C(D_08A62D8C, 0x10, 0);
-        id = *(u16 *)(D_08A62D90 + 0x28);
+        id = D_08A62D90->unk28;
         vol = 0x7F;
         if (id == 0x197D) {
             vol = ((Pair *) D_09CE4848)[D_09A4F060->unk288].unk2;

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AA2490_game_task.
  */
+#include "unk_sound.h"
 #include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
@@ -17,21 +18,21 @@ typedef unsigned int u32;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_08A62D90;
+extern Unk08A62D90 *D_08A62D90;
 
 extern s32 func_088268E0(Unk089CBBEC *, char *);
 extern void func_09A6F4C0_game_task(UnkObj_A *, s32, s16, s16);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
-extern void func_08885E3C(char *, u16);
+extern void func_08885E3C(Unk08A62D90 *, u16);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern u8 func_088D6A54(UnkObj_A *, u8);
-extern void func_08885E9C(char *);
+extern void func_08885E9C(Unk08A62D90 *);
 extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 extern void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
 extern s32 func_088D72A4(UnkObj_A *, u16, s16, u8);
-extern void func_088862A8(char *, s32);
+extern void func_088862A8(Unk08A62D90 *, s32);
 extern s16 func_08831FF8(Unk089CBBEC *, UnkObj_A *, s32, s32, u8, s32);
 
 void func_09AA2490_game_task(UnkObj_A *p) {
@@ -58,7 +59,7 @@ void func_09AA2490_game_task(UnkObj_A *p) {
         if ((s32)(p->unk1E6 == D_089CC438->unk28) == 1) {
             if (func_0884FA5C(D_089CC438, 1) == 0) {
                 func_08885E3C(D_08A62D90, 0x18E9);
-                *(u32 *)(D_08A62D90 + 0x14) |= 0x100;
+                D_08A62D90->unk14 |= 0x100;
             }
         }
         break;

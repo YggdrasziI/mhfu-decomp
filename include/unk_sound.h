@@ -50,10 +50,91 @@ typedef struct Unk08A62D8C_56243C {
     /* 0x20 */ unsigned char unk20[4];
 } Unk08A62D8C_56243C;
 
+/* one of the two voices of the music; 0x18 bytes */
+typedef struct Unk08A62D94_0 {
+    /* 0x00 */ int unk0; /* returned by func_088A1914, 0 for none */
+    /* 0x04 */ int unk4; /* element of unk30, -1 for none */
+    /* 0x08 */ int unk8; /* state, returned by func_088A2338 */
+    /* 0x0C */ short unkC; /* volume */
+    /* 0x0E */ short unkE;
+    /* 0x10 */ short unk10; /* fade: first volume */
+    /* 0x12 */ short unk12; /* last volume */
+    /* 0x14 */ short unk14; /* duration */
+    /* 0x16 */ short unk16; /* time left */
+} Unk08A62D94_0;
+
+/* a file in memory; 0x10 bytes */
+typedef struct Unk08A62D94_30 {
+    /* 0x0 */ int unk0; /* address */
+    /* 0x4 */ int unk4; /* size of the place */
+    /* 0x8 */ int unk8; /* size of the file */
+    /* 0xC */ unsigned short unkC; /* file, 0xFFFF for none */
+    char padE[0x2];
+} Unk08A62D94_30;
+
+/* Object of D_08A62D94, the music (hypothesis). Constructor func_0888637C, destructor func_088863BC. */
+typedef struct Unk08A62D94 {
+    /* 0x0 */ Unk08A62D94_0 unk0[2];
+    /* 0x30 */ Unk08A62D94_30 unk30[21];
+    /* 0x180 */ char unk180[2][0x4400]; /* memory of the voices */
+} Unk08A62D94;
+
+/* a bank of sounds; 0x14 bytes */
+typedef struct Unk08A62D84_18 {
+    /* 0x00 */ int unk0; /* addresses of its three files */
+    /* 0x04 */ int unk4;
+    /* 0x08 */ int unk8;
+    /* 0x0C */ unsigned short unkC; /* the three files, 0xFFFF for none */
+    /* 0x0E */ unsigned short unkE;
+    /* 0x10 */ unsigned short unk10;
+    /* 0x12 */ unsigned short unk12; /* flags */
+} Unk08A62D84_18;
+
+/* Object of D_08A62D84, the sound effects (hypothesis). Constructor func_0887F794, destructor
+ * func_0887F7F8. */
+typedef struct Unk08A62D84 {
+    /* 0x0 */ int unk0; /* memory: address */
+    /* 0x4 */ int unk4; /* size */
+    /* 0x8 */ int unk8; /* line of D_089AC454, -1 for none */
+    char padC[0x4];
+    /* 0x10 */ int unk10; /* output mode */
+    /* 0x14 */ unsigned char unk14;
+    char pad15[0x3];
+    /* 0x18 */ Unk08A62D84_18 unk18[16];
+    /* 0x158 */ unsigned char unk158;
+    char pad159[0x3];
+    /* 0x15C */ int unk15C[6];
+    /* 0x174 */ short unk174; /* fade: first volume */
+    /* 0x176 */ short unk176; /* last volume */
+    /* 0x178 */ short unk178; /* duration */
+    /* 0x17A */ short unk17A; /* time left */
+    char pad17C[0x4];
+} Unk08A62D84;
+
+/* Object of D_08A62D90, the choice of the music (hypothesis). Constructor func_08885D80, destructor
+ * func_08885DB0. */
+typedef struct Unk08A62D90 {
+    /* 0x0 */ int unk0; /* time left */
+    /* 0x4 */ int unk4; /* state */
+    /* 0x8 */ unsigned short unk8;
+    /* 0xA */ unsigned short unkA;
+    /* 0xC */ unsigned short unkC;
+    char padE[0x2];
+    /* 0x10 */ int unk10; /* volume */
+    /* 0x14 */ int unk14; /* flags */
+    /* 0x18 */ unsigned char unk18;
+    /* 0x19 */ unsigned char unk19;
+    /* 0x1A */ unsigned char unk1A;
+    /* 0x1C */ unsigned short unk1C[3];
+    /* 0x24 */ int unk24; /* flags */
+    /* 0x28 */ unsigned short unk28;
+    /* 0x2A */ short unk2A; /* time left */
+} Unk08A62D90;
+
 typedef struct Unk08A62D8C {
-    /* 0x0 */ char unk0[0x8980]; /* D_08A62D94, func_0888637C */
-    /* 0x8980 */ char unk8980[0x180]; /* D_08A62D84, func_0887F794 */
-    /* 0x8B00 */ char unk8B00[0x2C]; /* D_08A62D90, func_08885D80 */
+    /* 0x0 */ Unk08A62D94 unk0; /* D_08A62D94 */
+    /* 0x8980 */ Unk08A62D84 unk8980; /* D_08A62D84 */
+    /* 0x8B00 */ Unk08A62D90 unk8B00; /* D_08A62D90 */
     /* 0x8B2C */ Unk08A62D8C_8B2C unk8B2C;
     /* 0x8B34 */ Unk08A62D8C_8B34 unk8B34;
     /* 0x8B54 */ Unk08A62D8C_8B54 unk8B54;

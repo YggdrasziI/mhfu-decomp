@@ -2,8 +2,9 @@
  *
  * Bounds (hypothesis): one function, func_09A64EA0_game_task.
  */
+#include "unk_sound.h"
 
-void func_09A64EA0_game_task(char *p)
+void func_09A64EA0_game_task(Unk08A62D90 *p)
 {
-    *(int *)(p + 4) = 12;
+    p->unk4 = 12;
 }

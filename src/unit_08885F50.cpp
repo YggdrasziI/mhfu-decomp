@@ -17,24 +17,24 @@ extern Unk08A62D8C *D_08A62D8C;
 extern s32 func_08882B4C(Unk08A62D8C *, s32);
 extern void func_08882C24(Unk08A62D8C *, s32, s32, s32);
 extern void func_08882F58(Unk08A62D8C *, s32);
-extern int func_09A63A98(char *);
+extern int func_09A63A98(Unk08A62D90 *);
 
-void func_08885F50(char *arg0) {
+void func_08885F50(Unk08A62D90 *arg0) {
     s32 temp_v1;
 
-    temp_v1 = *(s32 *)arg0;
+    temp_v1 = arg0->unk0;
     if (temp_v1 > 0) {
-        *(s32 *)arg0 = (s32) (temp_v1 - 1);
+        arg0->unk0 = (s32) (temp_v1 - 1);
     }
-    if (((*(s32 *)(arg0 + 0x14) & 0x102) == 2) && (func_08882B4C(D_08A62D8C, 1) >= 5)) {
+    if (((arg0->unk14 & 0x102) == 2) && (func_08882B4C(D_08A62D8C, 1) >= 5)) {
         func_08882F58(D_08A62D8C, 1);
-        *(u16 *)(arg0 + 0xA) = 0xFFFF;
-        if (*(s32 *)(arg0 + 4) >= 4) {
+        arg0->unkA = 0xFFFF;
+        if (arg0->unk4 >= 4) {
             func_08882C24(D_08A62D8C, 0, 0xF, 0x7F);
         } else {
-            func_08882C24(D_08A62D8C, 0, 0xF, *(s32 *)(arg0 + 0x10));
+            func_08882C24(D_08A62D8C, 0, 0xF, arg0->unk10);
         }
-        *(s32 *)(arg0 + 0x14) = (s32) (*(s32 *)(arg0 + 0x14) & ~2);
+        arg0->unk14 = (s32) (arg0->unk14 & ~2);
     }
     if (((bool) (D_089CC438->unk6AF14 & 1) == 0)) {
         func_09A63A98(arg0);

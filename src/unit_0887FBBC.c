@@ -2,9 +2,10 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_sound.h"
 
 typedef int s32;
 
-s32 func_0887FBBC(char *arg0) {
-    return *(s32 *)(arg0 + 0x10);
+s32 func_0887FBBC(Unk08A62D84 *arg0) {
+    return arg0->unk10;
 }

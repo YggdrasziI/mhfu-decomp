@@ -15,10 +15,10 @@ extern s32 *D_089AB710[];
 extern s32 D_089AB7F8[];
 extern s32 D_089AB83C[];
 extern s32 D_08A62D40[];
-extern char *D_08A62D90;
+extern Unk08A62D90 *D_08A62D90;
 
 extern void func_08883384(Unk08A62D8C *arg0);
-extern s32 func_0888616C(char *arg0);
+extern s32 func_0888616C(Unk08A62D90 *arg0);
 extern f32 func_08897D28(f32 x);
 
 static inline f32 vec3_dist(f32 *a, f32 *b) {

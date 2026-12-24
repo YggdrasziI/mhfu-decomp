@@ -12,11 +12,11 @@ typedef struct {
     s32 unk4;
 } Entry_089AC454;
 
-extern char *D_08A62D84;
+extern Unk08A62D84 *D_08A62D84;
 extern Entry_089AC454 D_089AC454[];
 
-extern s32 func_0887FF1C(char *arg0);
-extern void func_0887FC40(char *arg0, s32 arg1, char *arg2, char *arg3);
+extern s32 func_0887FF1C(Unk08A62D84 *arg0);
+extern void func_0887FC40(Unk08A62D84 *arg0, s32 arg1, char *arg2, char *arg3);
 
 void func_08882FA4(Unk08A62D8C *arg0, s8 arg1) {
     char *base;

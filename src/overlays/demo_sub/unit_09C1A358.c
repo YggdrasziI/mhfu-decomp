@@ -1,14 +1,15 @@
 /* unit_09C1A358: 0x09C1A358-0x09C1A380, overlay demo_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1A358_demo_sub.
  */
+#include "unk_sound.h"
 
 /* func_09C1A358_demo_sub, overlay demo_sub.ovl (ULES01213). */
 
 typedef int s32;
 
-extern s32 D_08A62D84;
+extern Unk08A62D84 *D_08A62D84;
 extern s32 sceUtilityUnloadModule(s32);
-extern void func_0887FAEC(s32);
+extern void func_0887FAEC(Unk08A62D84 *);
 
 void func_09C1A358_demo_sub(void) {
     sceUtilityUnloadModule(0x303);

@@ -6,8 +6,8 @@
 
 typedef int s32;
 
-unsigned short func_0888670C(s32, s32);
-extern s32 D_08A62D94;
+unsigned short func_0888670C(Unk08A62D94 *, s32);
+extern Unk08A62D94 *D_08A62D94;
 
 s32 func_08882CFC(Unk08A62D8C *arg0, s32 arg1) {
     return func_0888670C(D_08A62D94, arg1) & 0xFFFF;

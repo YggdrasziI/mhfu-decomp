@@ -12,12 +12,12 @@ typedef struct {
     s32 b;
 } Pair;
 
-extern s32 D_08A62D84;
+extern Unk08A62D84 *D_08A62D84;
 extern Pair D_089AC454[][16];
 
-extern s32 func_0887FF1C(s32);
-extern void func_0887FBC4(s32, s32);
-extern void func_0887FC40(s32, s32, s32, s32);
+extern s32 func_0887FF1C(Unk08A62D84 *);
+extern void func_0887FBC4(Unk08A62D84 *, s32);
+extern void func_0887FC40(Unk08A62D84 *, s32, s32, s32);
 
 void func_0888307C(Unk08A62D8C *arg0, s32 arg1, s32 arg2) {
     s32 sum;

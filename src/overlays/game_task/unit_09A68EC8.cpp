@@ -144,7 +144,7 @@ extern "C" {
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
-extern char *D_08A62D90;
+extern Unk08A62D90 *D_08A62D90;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A4F060 *D_09A4F060;
 
@@ -154,8 +154,8 @@ extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern s32 func_08865C88(Obj *, s32);
 extern u8 func_08865CB8(Obj *, s32, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
-extern void func_08885E3C(char *, s16);
-extern void func_088862A8(char *, s32);
+extern void func_08885E3C(Unk08A62D90 *, s16);
+extern void func_088862A8(Unk08A62D90 *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern u8 func_088D6A1C(Obj *, u8);
 extern s32 func_088D72A4(Obj *, u16, s16, u8);

@@ -4,15 +4,12 @@
  * 0x18-byte record and tail-calls func_088A232C.
  */
 
-typedef int s32;
+#include "unk_sound.h"
 
-typedef struct {
-    s32 unk0;
-    s32 unk4[5];
-} Rec18;
+typedef int s32;
 
 extern void func_088A232C(s32, s32);
 
-void func_08886834(Rec18 *arg0, s32 arg1, s32 arg2) {
-    func_088A232C(arg0[arg1].unk0, arg2);
+void func_08886834(Unk08A62D94 *arg0, s32 arg1, s32 arg2) {
+    func_088A232C(arg0->unk0[arg1].unk0, arg2);
 }

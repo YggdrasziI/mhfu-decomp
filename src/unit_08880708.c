@@ -7,12 +7,12 @@
 typedef unsigned char u8;
 typedef int s32;
 
-extern char *D_08A62D84;
-extern s32 D_08A62D94;
-extern void func_0887F8D4(void *);
+extern Unk08A62D84 *D_08A62D84;
+extern Unk08A62D94 *D_08A62D94;
+extern void func_0887F8D4(Unk08A62D84 *);
 extern void func_08881840(Unk08A62D8C *);
 extern void func_08883374(Unk08A62D8C *);
-extern void func_08886468(s32);
+extern void func_08886468(Unk08A62D94 *);
 
 void func_08880708(Unk08A62D8C *arg0) {
     if (arg0->unk562420 != 0) {

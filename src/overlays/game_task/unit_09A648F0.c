@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A648F0_game_task.
  */
+#include "unk_sound.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 typedef int s32;
@@ -56,7 +57,7 @@ static inline u16 get_id(void) {
     return id == 0xFFFF ? id : func_id(id);
 }
 
-u16 func_09A648F0_game_task(char *p) {
+u16 func_09A648F0_game_task(Unk08A62D90 *p) {
     s32 idx = D_089CC438->unk6AF10;
     u16 k = D_09CE4808[(u8)idx];
     u16 v;

@@ -5,10 +5,10 @@ typedef int s32;
 typedef unsigned short u16;
 typedef short s16;
 
-extern s32 D_08A62D84;
+extern Unk08A62D84 *D_08A62D84;
 
-extern void func_088803A4(s32, s32, s32);
-extern void func_088803C4(s32, u16, u16, s16);
+extern void func_088803A4(Unk08A62D84 *, s32, s32);
+extern void func_088803C4(Unk08A62D84 *, u16, u16, s16);
 
 void func_08885870(Unk08A62D8C *arg0, s32 arg1, s32 arg2) {
     s32 i;

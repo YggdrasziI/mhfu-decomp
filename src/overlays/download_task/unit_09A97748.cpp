@@ -44,7 +44,7 @@ extern "C" {
 extern Mgr *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
-extern s32 **D_08A62D94;
+extern Unk08A62D94 *D_08A62D94;
 extern Unk08A631A0 *D_08A631A0;
 extern s32 D_09A0B540;
 extern char *D_09A1FDDC;
@@ -254,7 +254,7 @@ void func_09A97748_download_task(s32 service, void *arg) {
         *(s32 *)arg = D_08A631A0->unkF7A574;
         break;
     case 0x2D:
-        *(s32 *)arg = (*D_08A62D94)[0x4C / 4];
+        *(s32 *)arg = *(s32 *)(D_08A62D94->unk0[0].unk0 + 0x4C);
         break;
     case 0x2E:
         func_088BF858(D_09A44C60, 1);

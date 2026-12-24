@@ -6,6 +6,7 @@
  * Parameters and return types are not known: the forwarders are written without
  * arguments, which compiles to the same code.
  */
+#include "unk_sound.h"
 
 typedef int s32;
 
@@ -67,7 +68,7 @@ void func_0889EA8C(s32 arg0) {
     func_0889EE98(arg0);
 }
 
-void func_0889EA94(s32 arg0, s32 arg1) {
+void func_0889EA94(Unk08A62D84 *arg0, s32 arg1) {
     func_0889EE50();
 }
 
@@ -79,7 +80,7 @@ void func_0889EAA4(s32 arg0) {
     func_0889EE70(arg0);
 }
 
-void func_0889EAAC(s32 arg0, s32 arg1) {
+void func_0889EAAC(Unk08A62D84 *arg0, s32 arg1) {
     func_0889EE58();
 }
 

@@ -5,62 +5,49 @@
  * Field names are not known.
  */
 
+#include "unk_sound.h"
+
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-typedef struct {
-    int unk0;
-    int unk4;
-    int unk8;
-    u16 unkC;
-    u16 unkE;
-    u16 unk10;
-    u16 flags;
-} Entry; /* 0x14 bytes */
-
-typedef struct {
-    char pad[0x18];
-    Entry entries[1];
-} Table;
-
-int func_0887FDAC(Table *t, int i) {
-    Entry *e = &t->entries[i];
+int func_0887FDAC(Unk08A62D84 *t, int i) {
+    Unk08A62D84_18 *e = &t->unk18[i];
 
     return e->unk0;
 }
 
-int func_0887FDC4(Table *t, int i) {
-    Entry *e = &t->entries[i];
+int func_0887FDC4(Unk08A62D84 *t, int i) {
+    Unk08A62D84_18 *e = &t->unk18[i];
 
     return e->unk4;
 }
 
-int func_0887FDDC(Table *t, int i) {
-    Entry *e = &t->entries[i];
+int func_0887FDDC(Unk08A62D84 *t, int i) {
+    Unk08A62D84_18 *e = &t->unk18[i];
 
     return e->unk8;
 }
 
-u16 func_0887FDF4(Table *t, int i) {
-    Entry *e = &t->entries[i];
+u16 func_0887FDF4(Unk08A62D84 *t, int i) {
+    Unk08A62D84_18 *e = &t->unk18[i];
 
     return e->unkC;
 }
 
-u16 func_0887FE0C(Table *t, int i) {
-    Entry *e = &t->entries[i];
+u16 func_0887FE0C(Unk08A62D84 *t, int i) {
+    Unk08A62D84_18 *e = &t->unk18[i];
 
     return e->unkE;
 }
 
-u16 func_0887FE24(Table *t, int i) {
-    Entry *e = &t->entries[i];
+u16 func_0887FE24(Unk08A62D84 *t, int i) {
+    Unk08A62D84_18 *e = &t->unk18[i];
 
     return e->unk10;
 }
 
-u8 func_0887FE3C(Table *t, int i) {
-    Entry *e = &t->entries[i];
+u8 func_0887FE3C(Unk08A62D84 *t, int i) {
+    Unk08A62D84_18 *e = &t->unk18[i];
 
-    return (e->flags & 1) != 0;
+    return (e->unk12 & 1) != 0;
 }

@@ -6,12 +6,12 @@
 
 typedef int s32;
 
-extern s32 D_08A62D84;
-extern void func_0887FD04(s32, s32);
-extern void func_0887FD2C(s32, s32);
-extern void func_0887FD48(s32, s32);
-extern void func_0887FE5C(s32, s32, s32);
-extern void func_0887FEE4(s32, s32);
+extern Unk08A62D84 *D_08A62D84;
+extern void func_0887FD04(Unk08A62D84 *, s32);
+extern void func_0887FD2C(Unk08A62D84 *, s32);
+extern void func_0887FD48(Unk08A62D84 *, s32);
+extern void func_0887FE5C(Unk08A62D84 *, s32, s32);
+extern void func_0887FEE4(Unk08A62D84 *, s32);
 extern void func_08882FA4(Unk08A62D8C *, s32);
 extern void func_0888307C(Unk08A62D8C *, s32, s32);
 

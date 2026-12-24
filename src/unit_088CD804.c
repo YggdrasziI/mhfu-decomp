@@ -12,19 +12,19 @@ typedef unsigned short u16;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
-extern s32 D_08A62D90;
+extern Unk08A62D90 *D_08A62D90;
 extern s32 D_09A4F0C4;
 extern char *D_09A4F0D0;
-extern void func_08886098(void *o, u8 v);
+extern void func_08886098(Unk08A62D90 *o, u8 v);
 extern void func_0884FAC4(s32, s32);
 extern void func_08882F58(Unk08A62D8C *, s32);
 extern void func_088CDDAC(char *);
 extern void func_088DCDEC(s32);
-extern void func_09A64E90(s32);
-extern int func_09A64E48(s32, s32);
+extern void func_09A64E90(Unk08A62D90 *);
+extern int func_09A64E48(Unk08A62D90 *, s32);
 
 s32 func_088CD804(char *arg0, char *arg1) {
-    func_08886098((void *) D_08A62D90, 0);
+    func_08886098(D_08A62D90, 0);
     *(s32 *)(arg0 + 0x88) = 0;
     D_089CC438->unk422 = 0;
     func_0884FAC4((s32) (char *)D_089CC438, *(u16 *)*(char **)(arg1 + 0x1C));

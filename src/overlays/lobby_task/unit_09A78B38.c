@@ -29,8 +29,8 @@ typedef struct Ent {
 } Ent;
 
 extern Unk08A62D8C *D_08A62D8C;
-extern char *D_08A62D90;
-extern char *D_08A62D94;
+extern Unk08A62D90 *D_08A62D90;
+extern Unk08A62D94 *D_08A62D94;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F060 *D_09A4F060;
 extern Pair D_09B03C50_lobby_task[];
@@ -41,9 +41,9 @@ extern Pair D_09B03CF0_lobby_task[];
 extern u8 func_08881970(Unk08A62D8C *);
 extern u16 func_088C722C(Unk09A4F060 *, s32, u16);
 extern void func_08882A74(Unk08A62D8C *, s32, s32);
-extern u16 func_08886048(char *);
+extern u16 func_08886048(Unk08A62D90 *);
 extern s32 func_088812B4(Unk08A62D8C *, s32, s32, s32, s32);
-extern void func_088865B0(char *, s32);
+extern void func_088865B0(Unk08A62D94 *, s32);
 
 s32 func_09A78B38_lobby_task(char *arg0) {
     Ent tbl[6] = {

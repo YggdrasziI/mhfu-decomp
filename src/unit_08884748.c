@@ -9,11 +9,11 @@
 
 typedef int s32;
 
-extern char *D_08A62D84;
+extern Unk08A62D84 *D_08A62D84;
 
-extern s32 func_0887FBBC(char *arg0);
-extern void func_088801A0(char *, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_088801E8(char *, s32, s32, s32, s32, s32, s32, s32, float);
+extern s32 func_0887FBBC(Unk08A62D84 *arg0);
+extern void func_088801A0(Unk08A62D84 *, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void func_088801E8(Unk08A62D84 *, s32, s32, s32, s32, s32, s32, s32, float);
 extern s32 func_08880884(Unk08A62D8C *, s32, s32);
 extern s32 func_088808B0(Unk08A62D8C *arg0, s32 arg1);
 extern void func_08884E44(Unk08A62D8C *, s32, s32, s32 *, s32 *);

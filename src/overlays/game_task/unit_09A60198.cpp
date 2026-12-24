@@ -86,7 +86,7 @@ struct Task {
 extern "C" {
 
 extern char *D_089CC01C;
-extern char *D_08A62D90;
+extern Unk08A62D90 *D_08A62D90;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F060 *D_09A4F060;
@@ -105,16 +105,16 @@ extern u32 D_08A62C6C;
 
 extern void func_0884D790(char *, s16, s32);
 extern s32 func_09A63A28_game_task(Task *);
-extern s32 func_0888607C(char *, u16);
-extern s32 func_08886048(char *);
-extern s32 func_0888606C(char *);
+extern s32 func_0888607C(Unk08A62D90 *, u16);
+extern s32 func_08886048(Unk08A62D90 *);
+extern s32 func_0888606C(Unk08A62D90 *);
 extern void func_08882F04(Unk08A62D8C *, s32, s32);
-extern s32 func_08886064(char *);
+extern s32 func_08886064(Unk08A62D90 *);
 extern void func_08882C24(Unk08A62D8C *, s32, s32, s32);
-extern s32 func_0888617C(char *, s32);
+extern s32 func_0888617C(Unk08A62D90 *, s32);
 extern void func_08882E24(Unk08A62D8C *, s32, s32, s32);
 extern void func_08882EA0(Unk08A62D8C *, s32, s32, s32, s32);
-extern void func_08886074(char *, s32);
+extern void func_08886074(Unk08A62D90 *, s32);
 extern void func_0888078C(Unk08A62D8C *, u16);
 extern u8 func_088698EC(Unk08A62C7C *);
 extern void func_09C94810(char *, char *);

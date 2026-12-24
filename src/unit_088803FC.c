@@ -8,17 +8,17 @@
 typedef int s32;
 
 extern Unk08A62D8C *D_08A62D8C;
-extern void * func_0888637C(char *);
-extern void * func_0887F794(char *);
-extern s32 func_08885D80(char *);
+extern void * func_0888637C(Unk08A62D94 *);
+extern void * func_0887F794(Unk08A62D84 *);
+extern s32 func_08885D80(Unk08A62D90 *);
 extern void func_08881824(Unk08A62D8C *);
 extern void func_08883374(Unk08A62D8C *);
 
 Unk08A62D8C *func_088803FC(Unk08A62D8C *arg0) {
     D_08A62D8C = arg0;
-    func_0888637C(arg0->unk0);
-    func_0887F794(arg0->unk8980);
-    func_08885D80(arg0->unk8B00);
+    func_0888637C(&arg0->unk0);
+    func_0887F794(&arg0->unk8980);
+    func_08885D80(&arg0->unk8B00);
     func_08881824(arg0);
     func_08883374(arg0);
     arg0->unk5623D0 = 7;

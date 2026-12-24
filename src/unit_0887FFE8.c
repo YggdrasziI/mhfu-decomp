@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_sound.h"
 
 typedef int s32;
 
@@ -9,10 +10,10 @@ typedef struct {
     s32 w[15];
 } T3C;
 
-extern s32 func_0887FF24(s32, s32);
+extern s32 func_0887FF24(Unk08A62D84 *, s32);
 extern s32 func_0889EADC(s32, s32, T3C *);
 
-s32 func_0887FFE8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
+s32 func_0887FFE8(Unk08A62D84 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
                   s32 arg6, s32 arg7, s32 arg8, s32 arg9) {
     T3C t;
 

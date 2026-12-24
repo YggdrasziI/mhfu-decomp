@@ -6,6 +6,7 @@
  * (8 words, switch on mode in the first state). Float constants are
  * stored as their s32 bit patterns (sw, not swc1).
  */
+#include "unk_sound.h"
 #include "unk_main.h"
 #include "unk_quest.h"
 #include "unk_ui.h"
@@ -54,7 +55,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_08A62D90;
+extern Unk08A62D90 *D_08A62D90;
 extern Unk08A62C7C *D_08A62C7C;
 
 extern s32 func_088268E0(Unk089CBBEC *, u16 *);
@@ -70,7 +71,7 @@ extern s32 func_09AAA720_game_task(Obj *, u16);
 extern void func_0886C218(char *, Obj *);
 extern u8 func_09AAD138_game_task(Obj *);
 extern int func_088966C0(Unk089CBBEC *, u16);
-extern void func_088862A8(char *, s32);
+extern void func_088862A8(Unk08A62D90 *, s32);
 extern void func_09A677F8_game_task(Obj *, s32, s32, s32);
 extern void func_09A99ED8_game_task(Obj *);
 extern void func_09A67778_game_task(Obj *, u16, s32, s32);
@@ -237,10 +238,10 @@ void func_09AA0D08_game_task(Obj *o, s32 mode) {
                     }
                     r = p->unk1D6;
                     if (r == 2 || r == 3 || (s8)r == -1) {
-                        char *q = D_08A62D90;
-                        *(s16 *)(q + 0x2A) = 0x36;
-                        *(u32 *)(q + 0x14) |= 0x200;
-                        *(u32 *)(q + 0x14) &= ~0x400;
+                        Unk08A62D90 *q = D_08A62D90;
+                        q->unk2A = 0x36;
+                        q->unk14 |= 0x200;
+                        q->unk14 &= ~0x400;
                     }
                     p->unk1D6 = 1;
                     return;

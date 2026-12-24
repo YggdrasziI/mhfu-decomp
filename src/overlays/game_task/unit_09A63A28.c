@@ -2,13 +2,14 @@
  *
  * Bounds (hypothesis): one function, func_09A63A28_game_task.
  */
+#include "unk_sound.h"
 
 typedef int s32;
 typedef unsigned char u8;
 
 extern char *D_09A4F06C;
-extern char *D_08A62D90;
-extern u8 func_08886090(char *o);
+extern Unk08A62D90 *D_08A62D90;
+extern u8 func_08886090(Unk08A62D90 *o);
 extern u8 func_088CDCB0(char *arg0);
 
 s32 func_09A63A28_game_task(s32 arg0) {

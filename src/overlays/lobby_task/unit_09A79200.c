@@ -1,6 +1,7 @@
 /* unit_09A79200: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A79200_lobby_task.
  */
+#include "unk_sound.h"
 #include "unk_stage.h"
 
 /* Copies the id pair of the current quest to +0xC and +0x10, depending on the mode
@@ -25,24 +26,24 @@ extern u8 func_09A794C8_lobby_task(char *);
 
 #define CUR (D_09A4F060->unk288)
 
-void func_09A79200_lobby_task(char *arg0) {
+void func_09A79200_lobby_task(Unk08A62D90 *arg0) {
     if (func_09A794C8_lobby_task(D_09A0FDC4) == 1) {
         switch (*(u8 *)(D_09A0FDC4 + 0x74)) {
         case 1:
-            *(u16 *)(arg0 + 0xC) = ((Pair *)D_09CE4848)[CUR].a;
-            *(s32 *)(arg0 + 0x10) = 0;
+            arg0->unkC = ((Pair *)D_09CE4848)[CUR].a;
+            arg0->unk10 = 0;
             break;
         case 2:
-            *(u16 *)(arg0 + 0xC) = 0x19F8;
-            *(s32 *)(arg0 + 0x10) = ((Pair *)D_09CE4848)[CUR].b;
+            arg0->unkC = 0x19F8;
+            arg0->unk10 = ((Pair *)D_09CE4848)[CUR].b;
             break;
         default:
-            *(u16 *)(arg0 + 0xC) = ((Pair *)D_09CE4848)[CUR].a;
-            *(s32 *)(arg0 + 0x10) = ((Pair *)D_09CE4848)[CUR].b;
+            arg0->unkC = ((Pair *)D_09CE4848)[CUR].a;
+            arg0->unk10 = ((Pair *)D_09CE4848)[CUR].b;
             break;
         }
     } else {
-        *(u16 *)(arg0 + 0xC) = ((Pair *)D_09CE4848)[CUR].a;
-        *(s32 *)(arg0 + 0x10) = ((Pair *)D_09CE4848)[CUR].b;
+        arg0->unkC = ((Pair *)D_09CE4848)[CUR].a;
+        arg0->unk10 = ((Pair *)D_09CE4848)[CUR].b;
     }
 }

@@ -2,23 +2,24 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_sound.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-void func_08885E00(char *arg0) {
-    *(s32 *)(arg0 + 4) = 0;
-    *(s32 *)(arg0 + 0x14) = 0;
-    *(u16 *)(arg0 + 8) = 0xFFFF;
-    *(u16 *)(arg0 + 0xC) = 0xFFFF;
-    *(u16 *)(arg0 + 0xA) = 0xFFFF;
-    *(u8 *)(arg0 + 0x18) = 0;
-    *(u8 *)(arg0 + 0x19) = 0;
-    *(u8 *)(arg0 + 0x1A) = 0;
-    *(u16 *)(arg0 + 0x1C) = 0xFFFF;
-    *(u16 *)(arg0 + 0x1E) = 0xFFFF;
-    *(u16 *)(arg0 + 0x20) = 0xFFFF;
-    *(s32 *)(arg0 + 0x24) = 0;
-    *(u16 *)(arg0 + 0x2A) = 0;
+void func_08885E00(Unk08A62D90 *arg0) {
+    arg0->unk4 = 0;
+    arg0->unk14 = 0;
+    arg0->unk8 = 0xFFFF;
+    arg0->unkC = 0xFFFF;
+    arg0->unkA = 0xFFFF;
+    arg0->unk18 = 0;
+    arg0->unk19 = 0;
+    arg0->unk1A = 0;
+    arg0->unk1C[0] = 0xFFFF;
+    arg0->unk1C[1] = 0xFFFF;
+    arg0->unk1C[2] = 0xFFFF;
+    arg0->unk24 = 0;
+    arg0->unk2A = 0;
 }

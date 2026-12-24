@@ -2,19 +2,20 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_sound.h"
 
 typedef signed char s8;
 typedef int s32;
 
-extern s32 D_08A62D84;
-extern s32 D_08A62D94;
+extern Unk08A62D84 *D_08A62D84;
+extern Unk08A62D94 *D_08A62D94;
 extern s8 D_09A0DB44;
-extern void func_088803E4(s32, s32);
-extern void func_088803F0(s32, s32);
-extern void func_088868A0(s32, s32);
+extern void func_088803E4(Unk08A62D84 *, s32);
+extern void func_088803F0(Unk08A62D84 *, s32);
+extern void func_088868A0(Unk08A62D94 *, s32);
 extern void func_0889E9DC(s32);
 
-void func_0887FB28(char *arg0, s32 arg1) {
+void func_0887FB28(Unk08A62D84 *arg0, s32 arg1) {
     s32 var_s0;
 
     D_09A0DB44 = 0;
@@ -27,5 +28,5 @@ void func_0887FB28(char *arg0, s32 arg1) {
         func_088803F0(D_08A62D84, 1);
     }
     func_0889E9DC(var_s0);
-    *(s32 *)(arg0 + 0x10) = arg1;
+    arg0->unk10 = arg1;
 }

@@ -13,7 +13,7 @@ typedef struct Ent { u16 id; u16 pad[3]; } Ent;
 
 extern "C" {
 
-extern char *D_08A62D90;
+extern Unk08A62D90 *D_08A62D90;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F060 *D_09A4F060;
 extern char *D_09A4F06C;
@@ -21,25 +21,25 @@ extern Unk089CC438 *D_089CC438;
 extern V38_0 *D_089CC434;
 extern Ent D_09CE4F10[];
 
-extern void func_08886134(char *);
-extern s32 func_0888606C(char *);
-extern s32 func_0888607C(char *, s32);
+extern void func_08886134(Unk08A62D90 *);
+extern s32 func_0888606C(Unk08A62D90 *);
+extern s32 func_0888607C(Unk08A62D90 *, s32);
 extern s32 func_088C6AD4(Unk09A4F060 *);
 extern s32 func_08882CFC(Unk08A62D8C *, s32);
-extern u16 func_08886124(char *);
+extern u16 func_08886124(Unk08A62D90 *);
 extern s32 func_08882C9C(Unk08A62D8C *, s32);
 extern void func_08882F58(Unk08A62D8C *, s32);
-extern void func_08886074(char *, u16);
+extern void func_08886074(Unk08A62D90 *, u16);
 extern void func_08882F04(Unk08A62D8C *, s32, s32);
-extern void func_09A65018_game_task(char *, u16);
-extern s32 func_0888612C(char *);
+extern void func_09A65018_game_task(Unk08A62D90 *, u16);
+extern s32 func_0888612C(Unk08A62D90 *);
 extern s32 func_088CDD24(char *);
-extern u16 func_09A650D8_game_task(char *);
+extern u16 func_09A650D8_game_task(Unk08A62D90 *);
 extern s32 func_08881458(Unk08A62D8C *, s32, s32, s32, s32, s32);
-extern u16 func_08886048(char *);
+extern u16 func_08886048(Unk08A62D90 *);
 extern void func_088817E8(Unk08A62D8C *, s32, s32);
 extern s32 func_088812B4(Unk08A62D8C *, s32, s32, s32, s32);
-extern u16 func_08886050(char *, u16);
+extern u16 func_08886050(Unk08A62D90 *, u16);
 
 void func_09A60D80_game_task(s32 arg0) {
     u16 a;
@@ -62,7 +62,7 @@ void func_09A60D80_game_task(s32 arg0) {
         if (found == 1) {
             if (b != a && func_08882C9C(D_08A62D8C, func_0888606C(D_08A62D90)) >= 0x12) {
                 func_08882F58(D_08A62D8C, 0);
-                *(u16 *)(D_08A62D90 + 0xC) = a;
+                D_08A62D90->unkC = a;
                 func_08886074(D_08A62D90, b);
             } else {
                 func_08882F04(D_08A62D8C, 0, 1);
