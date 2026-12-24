@@ -1,6 +1,7 @@
 /* unit_09A7D900: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A7D900_lobby_task.
  */
+#include "unk_models.h"
 #include "unk_player.h"
 #include "unk_game.h"
 
@@ -66,7 +67,7 @@ extern "C" {
 
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A62C5C;
+extern Unk08A62C5C *D_08A62C5C;
 extern u16 D_089B6524[][6];
 extern u16 D_089B650C[][6];
 extern u8 D_09B04118_lobby_task[];
@@ -78,12 +79,12 @@ extern u16 func_08851F20(Unk089CC438 *, s32);
 extern u16 func_08851F94(Unk089CC438 *, u8 *);
 extern u8 func_0885205C(Unk089CC438 *);
 extern void func_08852A60(Unk089CC438 *);
-extern s32 func_08866F6C(char *, u8, s32);
-extern void func_08867058(char *, s32, s32, s32);
-extern s32 func_08867EC8(char *, Obj *, s32);
-extern s32 func_08868234(char *, Obj *, u8);
-extern void func_08868498(char *, Obj *);
-extern void func_08868680(char *, Obj *);
+extern s32 func_08866F6C(Unk08A62C5C *, u8, s32);
+extern void func_08867058(Unk08A62C5C *, s32, s32, s32);
+extern s32 func_08867EC8(Unk08A62C5C *, Obj *, s32);
+extern s32 func_08868234(Unk08A62C5C *, Obj *, u8);
+extern void func_08868498(Unk08A62C5C *, Obj *);
+extern void func_08868680(Unk08A62C5C *, Obj *);
 extern void func_088CEAB8(Obj *);
 extern void func_088CF210(Obj *, u8);
 extern void func_088D2C14(Obj *);
@@ -100,9 +101,9 @@ extern void func_088DB5C0(Unk09A4F0C4 *, s32, u8);
 extern void func_088DB5CC(Unk09A4F0C4 *, s32);
 extern void func_09A7D420_lobby_task(Queue *);
 
-static inline u16 loaded_file(char *g, s32 idx) {
-    if (((u8 *)(g + 0x803D8))[idx] == 3) {
-        return ((u16 *)(g + 0x80408))[idx];
+static inline u16 loaded_file(Unk08A62C5C *g, s32 idx) {
+    if ((g->unk803D8)[idx] == 3) {
+        return g->unk80408[idx];
     }
     return 0xFFFF;
 }
@@ -114,9 +115,9 @@ static inline u16 equip_file(u8 kind, u8 slot, u16 id, u8 alt, u8 sex, u8 mode) 
     return D_089B6524[kind][slot] + func_088D6388(kind, slot, id, alt, sex);
 }
 
-static inline s32 loaded_s32(char *g, s32 idx) {
-    if (((u8 *)(g + 0x803D8))[idx] == 3) {
-        return ((u16 *)(g + 0x80408))[idx];
+static inline s32 loaded_s32(Unk08A62C5C *g, s32 idx) {
+    if ((g->unk803D8)[idx] == 3) {
+        return g->unk80408[idx];
     }
     return 0xFFFF;
 }

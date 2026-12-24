@@ -1,6 +1,7 @@
 /* unit_09A79338: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A79338_lobby_task.
  */
+#include "unk_models.h"
 #include "unk_net.h"
 
 /* Finds which of the four 6-byte addresses at +0x50 belong to each record of
@@ -38,9 +39,9 @@ typedef struct Obj {
 } Obj;
 
 extern Unk09A0B544 *D_09A0B544;
-extern char *D_08A62C5C;
+extern Unk08A62C5C *D_08A62C5C;
 
-extern void func_08867058(char *, s32, s32, s32);
+extern void func_08867058(Unk08A62C5C *, s32, s32, s32);
 
 static inline s32 addr_set(s8 *a) {
     return a[0] | a[1] | a[2] | a[3] | a[4] | a[5];

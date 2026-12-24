@@ -1,6 +1,7 @@
 /* unit_09A5F280: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F280_arcade_task.
  */
+#include "unk_models.h"
 #include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_ui.h"
@@ -77,7 +78,7 @@ extern Unk089CBBEC *D_089CBBEC;
 extern char *D_089CBFFC;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C58;
-extern char *D_08A62C5C;
+extern Unk08A62C5C *D_08A62C5C;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern char *D_09CFBC28;
@@ -88,9 +89,9 @@ extern void func_088306DC(Unk089CBBEC *);
 extern void func_0884B284(char *);
 extern void func_08852A50(Unk089CC438 *);
 extern void func_08860A04(char *, s16);
-extern void func_088664F8(char *);
-extern void func_0886691C(char *, s32 *);
-extern void func_08866C04(char *, s32, s32);
+extern void func_088664F8(Unk08A62C5C *);
+extern void func_0886691C(Unk08A62C5C *, s32 *);
+extern void func_08866C04(Unk08A62C5C *, s32, s32);
 extern void func_08882A74(Unk08A62D8C *, s32, s32);
 extern void func_088832B4(Unk08A62D8C *, s32, s32);
 extern void func_088DAFC8(Unk09A4F0C4 *);

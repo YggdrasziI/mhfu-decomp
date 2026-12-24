@@ -13,6 +13,7 @@
  *
  * func_088DB4C8 is declared with a result here (its unit returns nothing).
  */
+#include "unk_models.h"
 #include "unk_player.h"
 #include "unk_game.h"
 
@@ -24,15 +25,15 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern Unk089CC438 *D_089CC438;
-extern s32 D_08A62C5C;
+extern Unk08A62C5C *D_08A62C5C;
 
 extern s32 func_0885187C(Unk089CC438 *, s32, s32);
 extern s32 func_08851C3C(Unk089CC438 *, s32, s32);
 extern s32 func_08851F20(Unk089CC438 *, s32);
 extern s32 func_08851FEC(Unk089CC438 *, s32);
 extern s32 func_088520A8(char *, s32);
-extern s32 func_08866F6C(s32, u8, u16);
-extern s32 func_08866FB0(s32, u8, s32, u8);
+extern s32 func_08866F6C(Unk08A62C5C *, u8, u16);
+extern s32 func_08866FB0(Unk08A62C5C *, u8, s32, u8);
 extern s32 func_088DB4C8(Unk09A4F0C4 *, u8, s32, u8, u16, u8, s32, s32);
 
 s32 func_088DBBBC(Unk09A4F0C4 *arg0, s32 arg1) {

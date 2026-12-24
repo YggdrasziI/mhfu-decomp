@@ -4,6 +4,8 @@
  */
 
 /* func_08867D10 */
+#include "unk_models.h"
+
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -20,7 +22,7 @@ extern void func_088640F8(char *, char *, float, float, float);
 extern void func_088641C0(char *);
 extern s32 func_08862518(char *, s32, char *, u8);
 
-void func_08867D10(char *a0, char *a1)
+void func_08867D10(Unk08A62C5C *a0, char *a1)
 {
     char *p;
     s32 n;
@@ -30,22 +32,22 @@ void func_08867D10(char *a0, char *a1)
         s32 h;
         s32 r;
         s32 t;
-        p = func_088B89B0(*(char **)(a0 + 0x80290), 0);
+        p = func_088B89B0((char *)a0->unk80258[14], 0);
         h = *(u16 *)(p + 0x1C);
         t = func_088627AC(p) << 4;
-        r = func_08859B44(a0 + 0x80000, t + h * 8, 0x10);
+        r = func_08859B44(&a0->unk80000, t + h * 8, 0x10);
         func_088623DC(a1 + 0xF60, r, p, func_08862710(p));
     }
 
     {
         s32 r;
         char *m;
-        p = func_088B89B0(*(char **)(a0 + 0x80290), 1);
+        p = func_088B89B0((char *)a0->unk80258[14], 1);
         n = *(s32 *)(p + 4);
         if (*(u32 *)p & 0x80000000) {
             n--;
         }
-        r = func_08859B44(a0 + 0x80000, n * 0x250, 0x10);
+        r = func_08859B44(&a0->unk80000, n * 0x250, 0x10);
         z = *(float *)(a1 + 0xF78);
         y = *(float *)(a1 + 0xF74);
         x = *(float *)(a1 + 0xF70);
@@ -58,6 +60,6 @@ void func_08867D10(char *a0, char *a1)
         }
     }
 
-    p = func_088B89B0(*(char **)(a0 + 0x80290), 2);
-    func_08862518(a1 + 0x10C0, func_08859B44(a0 + 0x80000, *(s32 *)(p + 8) << 5, 0x10), p, 0);
+    p = func_088B89B0((char *)a0->unk80258[14], 2);
+    func_08862518(a1 + 0x10C0, func_08859B44(&a0->unk80000, *(s32 *)(p + 8) << 5, 0x10), p, 0);
 }

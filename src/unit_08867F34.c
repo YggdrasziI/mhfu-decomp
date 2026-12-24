@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_models.h"
 
 /* func_08867F34 (ULES01213)
  *
@@ -19,7 +20,7 @@ typedef unsigned int u32;
 extern char *func_088B89B0(s32, s32);
 extern s32 func_088627AC(char *);
 extern s32 func_08859B44(void *, s32, s32);
-extern s32 func_08866B8C(char *, s32, s32);
+extern s32 func_08866B8C(Unk08A62C5C *, s32, s32);
 extern s32 func_0886271C(char *);
 extern char *func_08862710(char *);
 extern s32 func_088623DC(char *, char *, char *, s32);
@@ -31,7 +32,7 @@ extern s32 func_08862518(char *, char *, s32, u8);
 extern s32 sceDmacMemcpy(s32, char *, s32);
 extern void sceKernelDcacheWritebackInvalidateAll(void);
 
-s32 func_08867F34(char *arg0, char *arg1, u8 arg2, u8 arg3) {
+s32 func_08867F34(Unk08A62C5C *arg0, char *arg1, u8 arg2, u8 arg3) {
     u8 idx;
     s32 *slot;
     char *r;
@@ -46,12 +47,12 @@ s32 func_08867F34(char *arg0, char *arg1, u8 arg2, u8 arg3) {
     s32 n;
 
     idx = arg3 + arg2 * 8;
-    slot = &((s32 *)(arg0 + 0x80258))[idx];
+    slot = &((s32 *)((char *)arg0 + 0x80258))[idx];
     r = func_088B89B0(*slot, 0);
     b = *(u16 *)(r + 0x1C);
     size = func_088627AC(r) * 16;
-    a = func_08859B44(arg0 + 0x80000, size + b * 8, 16);
-    if (((u8 (*)[8])(arg0 + 0x800A8))[idx][0] == 1) {
+    a = func_08859B44(&arg0->unk80000, size + b * 8, 16);
+    if (((u8 (*)[8])((char *)arg0 + 0x800A8))[idx][0] == 1) {
         dst = func_08866B8C(arg0, arg2, arg3);
         size = func_0886271C(r);
         sceKernelDcacheWritebackInvalidateAll();
@@ -65,7 +66,7 @@ s32 func_08867F34(char *arg0, char *arg1, u8 arg2, u8 arg3) {
     if (((u32 *)r)[0] & 0x80000000) {
         n--;
     }
-    b = func_08859B44(arg0 + 0x80000, n * 0x250, 16);
+    b = func_08859B44(&arg0->unk80000, n * 0x250, 16);
     {
         char *pos = arg3 == 0 ? arg1 + 0x50 : arg1 + (arg3 - 1) * 0x20 + 0x830;
         z = *(float *)(pos + 0x18);
@@ -80,8 +81,8 @@ s32 func_08867F34(char *arg0, char *arg1, u8 arg2, u8 arg3) {
         func_088641C0(model);
     }
     r = func_088B89B0(*slot, 2);
-    a = func_08859B44(arg0 + 0x80000, 0x40, 16);
+    a = func_08859B44(&arg0->unk80000, 0x40, 16);
     func_08862518(arg3 == 0 ? arg1 + 0x70 : arg1 + (arg3 - 1) * 0x10 + 0xF10, (char *)a, (s32)r, 0);
-    func_08862518(arg3 == 0 ? arg1 + 0x70 : arg1 + (arg3 - 1) * 0x10 + 0xF10, (char *)a, ((s32 *)(arg0 + 0x80274))[arg2 * 8], 1);
+    func_08862518(arg3 == 0 ? arg1 + 0x70 : arg1 + (arg3 - 1) * 0x10 + 0xF10, (char *)a, ((s32 *)((char *)arg0 + 0x80274))[arg2 * 8], 1);
     return 1;
 }

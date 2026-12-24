@@ -2,9 +2,10 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_models.h"
 
 typedef int s32;
 
-void func_08868678(s32 arg0, char *arg1) {
+void func_08868678(Unk08A62C5C *arg0, char *arg1) {
     *(s32 *)(arg1 + 0x1AC) = 0;
 }

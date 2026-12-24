@@ -14,6 +14,7 @@
  *
  * C++: virtual call. Optimized for speed (float constants as immediates).
  */
+#include "unk_models.h"
 #include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_game.h"
@@ -49,17 +50,9 @@ struct Obj {
 #define NEXT(o) (*(Obj **)((char *) (o) + 0x1C4))
 #define PREV(o) (*(Obj **)((char *) (o) + 0x1C8))
 #define LIST(o) (*(s32 *)((char *) (o) + 0x1C0))
-#define HEAD(g, k) ((g)->head[k])
-#define TAIL(g, k) ((g)->tail[k])
-#define COUNT(g) ((g)->count)
-
-struct Heap {
-    char pad0[0x80000];
-    char alloc[0x28];
-    Obj *head[15];
-    Obj *tail[15];
-    s32 count;
-};
+#define HEAD(g, k) (((Obj **) (g)->unk80028)[k])
+#define TAIL(g, k) (((Obj **) (g)->unk80064)[k])
+#define COUNT(g) ((g)->unk800A0)
 
 union Color {
     u8 c[4];
@@ -69,7 +62,7 @@ union Color {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern Heap *D_08A62C5C;
+extern Unk08A62C5C *D_08A62C5C;
 extern Unk08A62D8C *D_08A62D8C;
 extern u16 D_089ABFE8[];
 extern u16 D_089ABFEA[];
@@ -82,7 +75,7 @@ extern void func_088DB49C(Unk09A4F0C4 *, Obj *);
 extern void func_088DC76C(Unk09A4F0C4 *, Obj *);
 extern s32 func_09A730E0(Obj *);
 
-static inline void unlink(Heap *g, Obj *obj) {
+static inline void unlink(Unk08A62C5C *g, Obj *obj) {
     Obj *next = NEXT(obj);
     Obj *prev = PREV(obj);
 
@@ -113,7 +106,7 @@ static inline void unlink(Heap *g, Obj *obj) {
 
 void func_088DC8DC(Unk09A4F0C4 *arg0) {
     Obj *obj = (Obj *)arg0->unkC[1];
-    Heap *g;
+    Unk08A62C5C *g;
 
     func_088DB49C(arg0, obj);
     arg0->unkC[1] = 0;
@@ -123,7 +116,7 @@ void func_088DC8DC(Unk09A4F0C4 *arg0) {
     if (obj != 0) {
         obj->vfunc_08(1);
     }
-    func_08859C40(g->alloc, obj);
+    func_08859C40(&g->unk80000, obj);
 }
 
 s32 func_088DCA10(Unk09A4F0C4 *arg0, s32 arg1) {

@@ -18,6 +18,7 @@
  *
  * Optimized for speed, as its neighbour unit_088DC40C (not checked apart).
  */
+#include "unk_models.h"
 #include "unk_files.h"
 #include "unk_player.h"
 #pragma optimize_for_size off
@@ -28,11 +29,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-struct Heap {
-    char pad0[0x80000];
-    char alloc[0x28];
-};
-
 struct Node {
     char pad0[0x250];
 };
@@ -42,7 +38,7 @@ struct Model;
 extern "C" {
 
 extern Unk09A4F0D0 *D_09A4F0D0;
-extern Heap *D_08A62C5C;
+extern Unk08A62C5C *D_08A62C5C;
 
 extern s32 func_08859B44(void *, s32, s32);
 extern void func_08862510(char *, s32, s32, s32);
@@ -50,7 +46,7 @@ extern void func_088626D0(char *, s32, s32);
 extern s32 func_08862710(s32);
 extern s32 func_0886271C(s32);
 extern s32 func_088627AC(s32);
-extern s32 func_08866B8C(Heap *, s32, s32);
+extern s32 func_08866B8C(Unk08A62C5C *, s32, s32);
 extern s32 func_088B89B0(s32, s32);
 extern s32 func_088B8A0C(s32, s32);
 extern void sceKernelDcacheWritebackInvalidateAll(void);
@@ -79,7 +75,7 @@ void func_088DC1F0(Unk09A4F0C4 *arg0, char *arg1) {
     part = func_088B89B0(res, 1);
     n = *(u16 *)(part + 0x1C);
     size = func_088627AC(part) * 16;
-    n = func_08859B44(D_08A62C5C->alloc, size + n * 8, 0x10);
+    n = func_08859B44((char *)&D_08A62C5C->unk80000, size + n * 8, 0x10);
     res2 = entry_value(D_09A4F0D0, idx);
     func_088B8A0C(res2, 1);
     part2 = func_088B89B0(res2, 1);
@@ -94,11 +90,11 @@ void func_088DC1F0(Unk09A4F0C4 *arg0, char *arg1) {
     if (*(s32 *) part2 & 0x80000000) {
         n--;
     }
-    func_088DC40C((Model *)(arg1 + 0x80), (Node *) func_08859B44(D_08A62C5C->alloc, n * 0x250, 0x10), part2,
+    func_088DC40C((Model *)(arg1 + 0x80), (Node *) func_08859B44((char *)&D_08A62C5C->unk80000, n * 0x250, 0x10), part2,
                   *(float *)(arg1 + 0x60), *(float *)(arg1 + 0x64), *(float *)(arg1 + 0x68));
 
     part = func_088B89B0(res, 2);
-    func_088626D0(arg1, func_08859B44(D_08A62C5C->alloc, *(s32 *)(part + 8) << 5, 0x10), part);
+    func_088626D0(arg1, func_08859B44((char *)&D_08A62C5C->unk80000, *(s32 *)(part + 8) << 5, 0x10), part);
     *(s32 *)(arg1 + 0x1AC) = func_088B89B0(res, 3);
 }
 

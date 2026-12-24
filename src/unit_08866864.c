@@ -3,35 +3,31 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 
+#include "unk_models.h"
+
 #pragma optimize_for_size off
 typedef unsigned char u8;
 typedef int s32;
 
-typedef struct {
-    u8 type;
-    u8 pad[3];
-    s32 value;
-} Entry;
-
-void func_08866864(char *arg0) {
-    Entry *e = (Entry *)(arg0 + 0x800A8);
+void func_08866864(Unk08A62C5C *arg0) {
+    Unk08A62C5C_800A8 *e = arg0->unk800A8;
     s32 i;
 
     for (i = 0; i < 0x30; i++, e++) {
-        if (e->value == -1) {
+        if (e->unk4 == -1) {
             continue;
         }
-        switch (e->type) {
+        switch (e->unk0) {
         case 0:
             break;
         case 1:
-            *(s32 *)(arg0 + 0x80258 + i * 4) = 0;
-            *(s32 *)(arg0 + 0x80318 + i * 4) = 0;
-            if (*(u8 *)(arg0 + 0x803D8 + i) != 3) {
-                *(u8 *)(arg0 + 0x803D8 + i) = 0;
+            arg0->unk80258[i] = 0;
+            arg0->unk80318[i] = 0;
+            if (arg0->unk803D8[i] != 3) {
+                arg0->unk803D8[i] = 0;
             }
-            *(u8 *)(arg0 + 0x800A8 + i * 8) = 0;
-            *(s32 *)(arg0 + 0x800AC + i * 8) = 0;
+            arg0->unk800A8[i].unk0 = 0;
+            arg0->unk800A8[i].unk4 = 0;
             break;
         }
     }

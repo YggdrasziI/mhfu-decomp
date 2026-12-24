@@ -1,6 +1,7 @@
 /* unit_09A7E1F8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A7E1F8_lobby_task.
  */
+#include "unk_models.h"
 #include "unk_player.h"
 #include "unk_game.h"
 
@@ -29,7 +30,7 @@ typedef struct Queue {
 
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A62C5C;
+extern Unk08A62C5C *D_08A62C5C;
 extern u16 D_089B6524[][6];
 extern u16 D_089B650C[][6];
 
@@ -40,9 +41,9 @@ extern void func_088DB5C0(Unk09A4F0C4 *, s32, u8);
 extern s32 func_088DB4C8(Unk09A4F0C4 *, s32, u8, u8, u16, s32, u8, u8);
 extern void func_09A7D420_lobby_task(Queue *);
 
-static inline u16 loaded_file(char *g, s32 idx) {
-    if (((u8 *)(g + 0x803D8))[idx] == 3) {
-        return ((u16 *)(g + 0x80408))[idx];
+static inline u16 loaded_file(Unk08A62C5C *g, s32 idx) {
+    if ((g->unk803D8)[idx] == 3) {
+        return g->unk80408[idx];
     }
     return 0xFFFF;
 }

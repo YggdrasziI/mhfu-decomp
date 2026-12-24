@@ -18,6 +18,7 @@
  *
  * C++: bool conversions and virtual calls.
  */
+#include "unk_models.h"
 #include "unk_files.h"
 #include "unk_player.h"
 #include "unk_game.h"
@@ -52,22 +53,14 @@ struct Obj {
 #define NEXT(o) (*(Obj **)((char *) (o) + 0x1C4))
 #define PREV(o) (*(Obj **)((char *) (o) + 0x1C8))
 #define LIST(o) (*(s32 *)((char *) (o) + 0x1C0))
-#define HEAD(g, k) ((g)->head[k])
-#define TAIL(g, k) ((g)->tail[k])
-#define COUNT(g) ((g)->count)
-
-struct Heap {
-    char pad0[0x80000];
-    char alloc[0x28];
-    Obj *head[15];
-    Obj *tail[15];
-    s32 count;
-};
+#define HEAD(g, k) (*(Obj **) &(g)->unk80028[k])
+#define TAIL(g, k) (*(Obj **) &(g)->unk80064[k])
+#define COUNT(g) ((g)->unk800A0)
 
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern Heap *D_08A62C5C;
+extern Unk08A62C5C *D_08A62C5C;
 extern Unk09A4F0D0 *D_09A4F0D0;
 
 extern int memset(void *, s32, s32);
@@ -78,10 +71,10 @@ extern Obj *func_09AA9218(Obj *);
 extern Obj *func_088DCF3C(Obj *);
 extern Obj *func_09A652A0(Obj *);
 extern s32 func_088DB5D8(Unk09A4F0C4 *);
-extern s32 func_08867EC8(Heap *, Obj *, u8);
-extern s32 func_08868234(Heap *, Obj *, u8);
-extern void func_08868498(Heap *, Obj *);
-extern void func_08868680(Heap *, Obj *);
+extern s32 func_08867EC8(Unk08A62C5C *, Obj *, u8);
+extern s32 func_08868234(Unk08A62C5C *, Obj *, u8);
+extern void func_08868498(Unk08A62C5C *, Obj *);
+extern void func_08868680(Unk08A62C5C *, Obj *);
 extern void func_088CEAB8(Obj *);
 extern void func_088D3A84(Obj *);
 extern void func_088DB488(Unk09A4F0C4 *, Obj *, s32);
@@ -89,8 +82,8 @@ extern void func_088DB49C(Unk09A4F0C4 *, Obj *);
 
 #define CREATE(var, size, ctor) \
     { \
-        Heap *g = D_08A62C5C; \
-        Obj *tmp = func_08859B44(g->alloc, size, 0x10); \
+        Unk08A62C5C *g = D_08A62C5C; \
+        Obj *tmp = func_08859B44(&g->unk80000, size, 0x10); \
         Obj *v; \
         Obj *r; \
         if (tmp != 0) { \
@@ -100,7 +93,7 @@ extern void func_088DB49C(Unk09A4F0C4 *, Obj *);
                 v = ctor(v); \
             } \
             if (v == 0) { \
-                func_08859C40(g->alloc, tmp); \
+                func_08859C40(&g->unk80000, tmp); \
             } \
             r = v; \
         } else { \
@@ -120,7 +113,7 @@ Obj *func_088DB608(Unk09A4F0C4 *arg0, s32 arg1) {
     Obj *obj;
     s32 flags;
     s32 v;
-    Heap *g;
+    Unk08A62C5C *g;
     s32 r;
 
     if (arg1 == -1) {

@@ -1,6 +1,7 @@
 /* unit_09A5F6E0: module edit_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F6E0_edit_task.
  */
+#include "unk_models.h"
 #include "unk_files.h"
 #include "unk_sound.h"
 #include "unk_objects.h"
@@ -55,7 +56,7 @@ extern char *D_089CC01C;
 extern VObj *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C58;
-extern char *D_08A62C5C;
+extern Unk08A62C5C *D_08A62C5C;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern char D_089BAEFC;
@@ -69,11 +70,11 @@ extern void func_08859C40(void *, char *);
 extern void func_08860A04(char *, s16);
 extern char *func_08864440(UnkObj_A *);
 extern char *func_08864544(s32, char *);
-extern void func_088664F8(char *);
-extern void func_08866C04(char *, s32, s32);
-extern void func_0886691C(char *, s32 *);
-extern s32 func_08866DC8(char *, s32, s32);
-extern s32 func_088676D8(char *, char *, s32);
+extern void func_088664F8(Unk08A62C5C *);
+extern void func_08866C04(Unk08A62C5C *, s32, s32);
+extern void func_0886691C(Unk08A62C5C *, s32 *);
+extern s32 func_08866DC8(Unk08A62C5C *, s32, s32);
+extern s32 func_088676D8(Unk08A62C5C *, char *, s32);
 extern void func_088B96D8(VObj *, s32, s32);
 extern void func_088B97A0(VObj *);
 extern void func_088DDBD8(Unk09A4F0D0 *, s32, u16, s32);
@@ -93,7 +94,7 @@ static inline bool busy(void) {
     return 1;
 }
 
-static inline char *make(char *g, char *mem, s32 size, char *vt) {
+static inline char *make(Unk08A62C5C *g, char *mem, s32 size, char *vt) {
     char *p;
 
     memset(mem, 0, size);
@@ -102,14 +103,14 @@ static inline char *make(char *g, char *mem, s32 size, char *vt) {
         *(char **)p = vt;
     }
     if (p == 0) {
-        func_08859C40(g + 0x80000, mem);
+        func_08859C40(&g->unk80000, mem);
     }
     return p;
 }
 
 static inline char *alloc_make(s32 size, char *vt) {
-    char *g = D_08A62C5C;
-    char *mem = func_08859B44(g + 0x80000, size, 0x10);
+    Unk08A62C5C *g = D_08A62C5C;
+    char *mem = func_08859B44(&g->unk80000, size, 0x10);
 
     return mem != 0 ? make(g, mem, size, vt) : 0;
 }

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_models.h"
 
 /* func_0886691C: copies 0x30 (type, value) entries into arg0 and resolves
  * the value of each type-2 entry through func_08866BD4. */
@@ -9,29 +10,24 @@
 typedef unsigned char u8;
 typedef int s32;
 
-typedef struct {
-    u8 type;
-    s32 val;
-} Entry;
+extern s32 func_08866BD4(Unk08A62C5C *, s32);
 
-extern s32 func_08866BD4(char *, s32);
-
-void func_0886691C(char *arg0, Entry *arg1) {
+void func_0886691C(Unk08A62C5C *arg0, Unk08A62C5C_800A8 *arg1) {
     s32 i;
     char *p4;
     char *p8;
 
-    for (i = 0, p4 = arg0, p8 = arg0; i < 0x30; i++) {
-        switch (arg1->type) {
+    for (i = 0, p4 = (char *)arg0, p8 = (char *)arg0; i < 0x30; i++) {
+        switch (arg1->unk0) {
         case 0:
             break;
         case 2:
-            if (arg1->val != -1) {
-                *(s32 *)(p4 + 0x80258) = func_08866BD4(arg0, arg1->val);
-                *(s32 *)(p4 + 0x80318) = arg1->val;
+            if (arg1->unk4 != -1) {
+                *(s32 *)(p4 + 0x80258) = func_08866BD4(arg0, arg1->unk4);
+                *(s32 *)(p4 + 0x80318) = arg1->unk4;
             }
-            *(u8 *)(p8 + 0x800A8) = arg1->type;
-            *(s32 *)(p8 + 0x800AC) = arg1->val;
+            *(u8 *)(p8 + 0x800A8) = arg1->unk0;
+            *(s32 *)(p8 + 0x800AC) = arg1->unk4;
             break;
         }
         p4 += 4;

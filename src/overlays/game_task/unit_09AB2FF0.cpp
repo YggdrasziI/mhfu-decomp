@@ -3,6 +3,7 @@
  * list of D_08A62C5C, destroys and frees it; then clears +0x1270 and calls
  * func_08812264 for 0x25-0x28.
  */
+#include "unk_models.h"
 #include "unk_files.h"
 #include "unk_nodes.h"
 
@@ -16,32 +17,24 @@ struct Obj {
 #define NEXT(o) (*(Obj **)((char *) (o) + 0x1C4))
 #define PREV(o) (*(Obj **)((char *) (o) + 0x1C8))
 #define LIST(o) (*(s32 *)((char *) (o) + 0x1C0))
-#define HEAD(g, k) ((g)->head[k])
-#define TAIL(g, k) ((g)->tail[k])
-#define COUNT(g) ((g)->count)
-
-struct Heap {
-    char pad0[0x80000];
-    char alloc[0x28];
-    Obj *head[15];
-    Obj *tail[15];
-    s32 count;
-};
+#define HEAD(g, k) (*(Obj **) &(g)->unk80028[k])
+#define TAIL(g, k) (*(Obj **) &(g)->unk80064[k])
+#define COUNT(g) ((g)->unk800A0)
 
 extern "C" {
 
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk09D19760 *D_09D19760;
-extern Heap *D_08A62C5C;
+extern Unk08A62C5C *D_08A62C5C;
 extern char *D_089CBBE0;
 
 extern signed char func_088DE060(Unk09A4F0D0 *, s32);
 extern void func_09C33EE0(Unk09D19760 *, u8);
-extern void func_088688C8(Heap *, Obj *);
+extern void func_088688C8(Unk08A62C5C *, Obj *);
 extern void func_08859C40(void *, Obj *);
 extern void func_08812264(char *, u8);
 
-static inline void unlink(Obj *obj, Heap *g) {
+static inline void unlink(Obj *obj, Unk08A62C5C *g) {
     Obj *next = NEXT(obj);
     Obj *prev = PREV(obj);
 
@@ -74,7 +67,7 @@ void func_09AB2FF0_game_task(char *arg0) {
     s32 i;
     char *p;
     Obj *obj;
-    Heap *g;
+    Unk08A62C5C *g;
 
     for (i = 0, p = arg0; i < 20; i++, p += 4) {
         if (*(Obj **)(p + 0x1220) != 0) {
@@ -87,7 +80,7 @@ void func_09AB2FF0_game_task(char *arg0) {
             if (obj != 0) {
                 obj->vfunc_08(1);
             }
-            func_08859C40(g->alloc, obj);
+            func_08859C40(&g->unk80000, obj);
             *(Obj **)(p + 0x1220) = 0;
         }
     }

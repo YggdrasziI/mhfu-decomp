@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A5F280_game_task.
  */
+#include "unk_models.h"
 #include "unk_files.h"
 #include "unk_player.h"
 #include "unk_stage.h"
@@ -37,7 +38,7 @@ extern "C" {
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_089CBFFC;
-extern char *D_08A62C5C;
+extern Unk08A62C5C *D_08A62C5C;
 extern Unk09D19760 *D_09D19760;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
@@ -55,12 +56,12 @@ void *memcpy(void *, const void *, unsigned int);
 extern void func_088DD8A8(Unk09A4F0D0 *);
 extern void func_08812A08(Unk089CBBE4 *);
 extern void func_0884B284(char *);
-extern void func_088664F8(char *);
+extern void func_088664F8(Unk08A62C5C *);
 extern void func_09C2BF00(Unk09D19760 *);
-extern void func_08866AAC(char *, s32, s32);
-extern void func_0886678C(char *, s32 *);
-extern void func_08866C04(char *, s32, s32);
-extern void func_0886691C(char *, s32 *);
+extern void func_08866AAC(Unk08A62C5C *, s32, s32);
+extern void func_0886678C(Unk08A62C5C *, s32 *);
+extern void func_08866C04(Unk08A62C5C *, s32, s32);
+extern void func_0886691C(Unk08A62C5C *, s32 *);
 extern void func_088C31D0(Unk09A4F060 *);
 extern void func_09B62A80_game_task(Unk09C18FD0 *);
 extern void func_088520C8(Unk089CC438 *);
@@ -87,7 +88,7 @@ void func_09A5F280_game_task(char *arg0) {
     func_0884B284(D_089CBFFC);
     func_088664F8(D_08A62C5C);
     func_09C2BF00(D_09D19760);
-    if (*(u8 *)(D_08A62C5C + 0x800A4) == 0) {
+    if (D_08A62C5C->unk800A4 == 0) {
         func_08866AAC(D_08A62C5C, 0xA6000, 0x6A000);
         func_0886678C(D_08A62C5C, D_09BB7180_game_task);
     }

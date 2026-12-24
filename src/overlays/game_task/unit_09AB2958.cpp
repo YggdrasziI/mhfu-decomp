@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AB2958_game_task.
  */
+#include "unk_models.h"
 #include "unk_sound.h"
 #include "unk_objects.h"
 
@@ -22,7 +23,7 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_08A62C5C;
+extern Unk08A62C5C *D_08A62C5C;
 extern Unk08A62D8C *D_08A62D8C;
 
 Obj *func_09AB15D8_game_task(char *, u8);
@@ -35,7 +36,7 @@ s32 func_09ACBF40_game_task(Obj *);
 Obj *func_09AB2958_game_task(char *arg0, char *arg1) {
     Obj *o;
     UnkObj_A *self;
-    char *base;
+    Unk08A62C5C *base;
 
     o = func_09AB15D8_game_task(arg0, *(u8 *)arg1);
     if (o == 0) {
@@ -43,15 +44,15 @@ Obj *func_09AB2958_game_task(char *arg0, char *arg1) {
     }
     self = (UnkObj_A *)o;
     base = D_08A62C5C;
-    if (*(char **)(base + 0x80034) == 0) {
-        *(char **)(base + 0x80034) = (char *)self;
+    if (((char *)base->unk80028[3]) == 0) {
+        *(char **)&base->unk80028[3] = (char *)self;
     } else {
-        *(char **)(*(char **)(base + 0x80070) + 0x1C4) = (char *)self;
-        *(char * *)((char *)self + 0x1C8) = *(char **)(base + 0x80070);
+        *(char **)(((char *)base->unk80064[3]) + 0x1C4) = (char *)self;
+        *(char * *)((char *)self + 0x1C8) = ((char *)base->unk80064[3]);
     }
     self->unk1C0 = 3;
-    *(char **)(base + 0x80070) = (char *)self;
-    *(s32 *)(base + 0x800A0) += 1;
+    *(char **)&base->unk80064[3] = (char *)self;
+    base->unk800A0 += 1;
     self->unk1E8 = *(s16 *)arg1;
     func_09AB2C08_game_task(arg0, o);
     o->vfunc_10();

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A6C668_lobby_task.
  * Owns 0x09B033A0 (12 bytes of .data): pointer to member {0, -1, func_09A6CF80_lobby_task}.
  */
+#include "unk_models.h"
 #include "unk_files.h"
 #include "unk_player.h"
 #include "unk_sound.h"
@@ -58,7 +59,7 @@ extern "C" {
 extern char *D_089CC01C;
 extern Mgr *D_089CC434;
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A62C5C;
+extern Unk08A62C5C *D_08A62C5C;
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A0 *D_08A631A0;
@@ -86,11 +87,11 @@ extern char *D_09B23A98_lobby_task;
 extern void func_0884FAFC(Unk089CC438 *, s32);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern void func_0885100C(Unk089CC438 *);
-extern void func_088664F8(char *);
-extern void func_0886678C(char *, s32 *);
-extern void func_0886691C(char *, s32 *);
-extern void func_08866AAC(char *, s32, s32);
-extern void func_08866C04(char *, s32, s32);
+extern void func_088664F8(Unk08A62C5C *);
+extern void func_0886678C(Unk08A62C5C *, s32 *);
+extern void func_0886691C(Unk08A62C5C *, s32 *);
+extern void func_08866AAC(Unk08A62C5C *, s32, s32);
+extern void func_08866C04(Unk08A62C5C *, s32, s32);
 extern void func_088698B8(Unk08A62C7C *);
 extern s32 func_088808DC(Unk08A62D8C *, s32, s32, s32, s32);
 extern u8 func_08881970(Unk08A62D8C *);
@@ -151,7 +152,7 @@ extern "C" void func_09A6C668_lobby_task(char *arg0) {
         D_089CC438->unk6AF14 |= 1;
         func_088664F8(D_08A62C5C);
         func_09C2BF00(D_09D19760);
-        if (*(u8 *)(D_08A62C5C + 0x800A4) == 0) {
+        if (D_08A62C5C->unk800A4 == 0) {
             func_08866AAC(D_08A62C5C, 0xA6000, 0x6A000);
             func_0886678C(D_08A62C5C, D_09B031E0_lobby_task);
         }
@@ -257,7 +258,7 @@ extern "C" void func_09A6C668_lobby_task(char *arg0) {
         *(char **)&D_09A4F0C4->unk40 = SLOT(7);
         STATE(arg0)++;
     case 15:
-        if (*(u8 *)(D_08A62C5C + 0x800A4) == 0) {
+        if (D_08A62C5C->unk800A4 == 0) {
             if ((u8)func_088DBEE0(D_09A4F0C4) == 0) {
                 break;
             }

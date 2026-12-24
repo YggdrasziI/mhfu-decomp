@@ -1,6 +1,7 @@
 /* unit_09AB15D8: overlay game_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09AB15D8_game_task.
  */
+#include "unk_models.h"
 
 /* func_09AB15D8_game_task: object factory indexed by a byte kind (0..0x59,
  * jump table jtbl_09C0CCF8_game_task): allocates the object from the heap
@@ -13,7 +14,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef int s32;
 
-extern char *D_08A62C5C;
+extern Unk08A62C5C *D_08A62C5C;
 extern char *func_08859B44(void *, s32, s32);
 extern void func_08859C40(void *, char *);
 extern void memset(void *, s32, s32);
@@ -55,7 +56,7 @@ extern char D_089BEE08;
 extern char D_089BEF04;
 extern char D_089BF0D8;
 
-static inline char *make(char *g, char *mem, s32 size, char *vt) {
+static inline char *make(Unk08A62C5C *g, char *mem, s32 size, char *vt) {
     char *p;
     memset(mem, 0, size);
     if ((p = func_08864544(size, mem)) != 0) {
@@ -63,17 +64,17 @@ static inline char *make(char *g, char *mem, s32 size, char *vt) {
         *(char **)p = vt;
     }
     if (p == 0) {
-        func_08859C40(g + 0x80000, mem);
+        func_08859C40(&g->unk80000, mem);
     }
     return p;
 }
 
 static inline char *alloc_make(s32 size, char *vt) {
-    char *g;
+    Unk08A62C5C *g;
     char *mem;
 
     g = D_08A62C5C;
-    mem = func_08859B44(g + 0x80000, size, 0x10);
+    mem = func_08859B44(&g->unk80000, size, 0x10);
     return mem != 0 ? make(g, mem, size, vt) : 0;
 }
 

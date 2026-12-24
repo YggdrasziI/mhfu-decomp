@@ -3,6 +3,8 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 
+#include "unk_models.h"
+
 #pragma optimize_for_size off
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -14,10 +16,10 @@ extern char *func_08898694(s32, s32, s32);
 extern void func_08898748(s32, s32);
 extern void memcpy(void *, void *, unsigned int);
 
-#define HW(i) (*(u16 *)(arg0 + (i) * 2 + 0x80408))
-#define BY(i) (*(u8 *)(arg0 + (i) + 0x803D8))
+#define HW(i) (arg0->unk80408[i])
+#define BY(i) (arg0->unk803D8[i])
 
-void func_08867058(char *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void func_08867058(Unk08A62C5C *arg0, s32 arg1, s32 arg2, s32 arg3) {
     char *tmp;
     u8 a;
     u8 b;
@@ -38,13 +40,13 @@ void func_08867058(char *arg0, s32 arg1, s32 arg2, s32 arg3) {
             }
         }
         {
-            s32 *size = (s32 *)(arg0 + a * 4 + 0x80318);
-            char **pa = (char **)(arg0 + a * 4 + 0x80258);
+            s32 *size = &arg0->unk80318[a];
+            char **pa = (char **)&arg0->unk80258[a];
             char **pb;
             u16 h;
             s16 c;
             memcpy(tmp, *pa, *size);
-            pb = (char **)(arg0 + b * 4 + 0x80258);
+            pb = (char **)&arg0->unk80258[b];
             memcpy(*pa, *pb, *size);
             memcpy(*pb, tmp, *size);
             h = HW(a);

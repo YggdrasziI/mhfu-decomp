@@ -5,6 +5,8 @@
 /* Removes object `arg1` of the group: takes it out of its list of D_08A62C5C,
  * destroys it and frees it (as func_088DC8DC, src/unit_088DC8DC.cpp). */
 
+#include "unk_models.h"
+
 typedef int s32;
 
 struct Obj {
@@ -15,14 +17,6 @@ struct Obj {
 #define PREV(o) (*(Obj **)((char *)(o) + 0x1C8))
 #define LIST(o) (*(s32 *)((char *)(o) + 0x1C0))
 
-struct Heap {
-    char pad0[0x80000];
-    char alloc[0x28];
-    Obj *head[15];
-    Obj *tail[15];
-    s32 count;
-};
-
 struct Group {
     char pad0[0xC];
     Obj *slot[20];
@@ -31,27 +25,27 @@ struct Group {
 
 extern "C" {
 
-extern Heap *D_08A62C5C;
+extern Unk08A62C5C *D_08A62C5C;
 
 extern void func_08859C40(void *, Obj *);
-extern void func_08868968(Heap *, Obj *);
+extern void func_08868968(Unk08A62C5C *, Obj *);
 extern void func_09ADB388_lobby_task(Group *, Obj *);
 
-static inline void unlink(Heap *g, Obj *obj) {
+static inline void unlink(Unk08A62C5C *g, Obj *obj) {
     Obj *next = NEXT(obj);
     Obj *prev = PREV(obj);
 
     if (next == 0 && prev == 0) {
-        if (g->head[LIST(obj)] != obj) {
+        if (((void **)&g->unk80028)[LIST(obj)] != obj) {
             return;
         }
-        g->head[LIST(obj)] = 0;
+        ((void **)&g->unk80028)[LIST(obj)] = 0;
     }
     if (next != 0) {
         if (prev != 0) {
             PREV(next) = prev;
         } else {
-            g->head[LIST(obj)] = next;
+            ((void **)&g->unk80028)[LIST(obj)] = next;
             PREV(next) = 0;
         }
     }
@@ -60,15 +54,15 @@ static inline void unlink(Heap *g, Obj *obj) {
             NEXT(prev) = next;
         } else {
             NEXT(prev) = 0;
-            g->tail[LIST(obj)] = prev;
+            ((void **)&g->unk80064)[LIST(obj)] = prev;
         }
     }
-    g->count--;
+    g->unk800A0--;
 }
 
 void func_09ADC100_lobby_task(Group *arg0, s32 arg1) {
     Obj *obj;
-    Heap *g;
+    Unk08A62C5C *g;
 
     if (arg0->count > 0) {
         obj = arg0->slot[arg1];
@@ -80,7 +74,7 @@ void func_09ADC100_lobby_task(Group *arg0, s32 arg1) {
             if (obj != 0) {
                 obj->v08(1);
             }
-            func_08859C40(g->alloc, obj);
+            func_08859C40((char *)&g->unk80000, obj);
         }
     }
 }

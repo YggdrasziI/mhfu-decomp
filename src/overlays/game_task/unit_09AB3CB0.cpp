@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AB3CB0_game_task.
  */
+#include "unk_models.h"
 #include "unk_files.h"
 #include "unk_quest.h"
 #include "unk_nodes.h"
@@ -37,7 +38,7 @@ struct VObj {
 
 extern "C" {
 extern Unk09A4F0D0 *D_09A4F0D0;
-extern char *D_08A62C5C;
+extern Unk08A62C5C *D_08A62C5C;
 extern Unk08A62C7C *D_08A62C7C;
 extern char *D_089CBBE0;
 extern Unk09D19760 *D_09D19760;
@@ -84,7 +85,7 @@ void func_09AB3CB0_game_task(void *a0, VObj *obj, s32 id)
     res = func_088DDF94(D_09A4F0D0, id);
     hdr = func_088B89B0(res, 1);
     w = *(u16 *)(hdr + 0x1C);
-    buf = func_08859B44(D_08A62C5C + 0x80000, (s32)((char *)(func_088627AC(hdr) << 4) + w * 8), 0x10);
+    buf = func_08859B44(&D_08A62C5C->unk80000, (s32)((char *)(func_088627AC(hdr) << 4) + w * 8), 0x10);
     kind = func_088DE060(D_09A4F0D0, id);
     slot = kind + 0x25;
     dst = func_08812610(D_089CBBE0, slot);
@@ -121,7 +122,7 @@ void func_09AB3CB0_game_task(void *a0, VObj *obj, s32 id)
     if (*(u32 *)p & 0x80000000) {
         cnt--;
     }
-    mem = func_08859B44(D_08A62C5C + 0x80000, cnt * 0x250, 0x10);
+    mem = func_08859B44(&D_08A62C5C->unk80000, cnt * 0x250, 0x10);
     if ((u8)id != 0x3B) {
         func_09AB4368_game_task((char *)obj + 0x80, mem, p,
                                 *(f32 *)(pos + 0x10), *(f32 *)(pos + 0x14), *(f32 *)(pos + 0x18));
@@ -131,7 +132,7 @@ void func_09AB3CB0_game_task(void *a0, VObj *obj, s32 id)
     }
 
     p = func_088B89B0(res, 2);
-    func_088626D0((char *)obj, func_08859B44(D_08A62C5C + 0x80000, *(s32 *)(p + 8) << 5, 0x10), p);
+    func_088626D0((char *)obj, func_08859B44(&D_08A62C5C->unk80000, *(s32 *)(p + 8) << 5, 0x10), p);
     obj->unk1AC = func_088B89B0(res, 3);
     obj->vfunc_24(0, obj->vfunc_20(0), -1);
     func_09C339D8(D_09D19760, res, (u8)func_088DE060(D_09A4F0D0, id));

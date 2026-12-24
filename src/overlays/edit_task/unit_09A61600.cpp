@@ -1,6 +1,7 @@
 /* unit_09A61600: module edit_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A61600_edit_task.
  */
+#include "unk_models.h"
 #include "unk_files.h"
 #include "unk_text.h"
 #include "unk_sound.h"
@@ -31,7 +32,7 @@ extern char *D_089CBFFC;
 extern char *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C58;
-extern char *D_08A62C5C;
+extern Unk08A62C5C *D_08A62C5C;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A8 *D_08A631A8;
 extern Unk09A44C60 *D_09A44C60;
@@ -42,10 +43,10 @@ extern void func_0884C22C(char *);
 extern void func_0884C9B8(char *, s32, char *, s32);
 extern void func_0884D790(char *, s16, s32);
 extern void func_088607F8(char *);
-extern void func_088665A8(char *);
-extern void func_088669F4(char *);
-extern void func_08866D40(char *);
-extern void func_08867048(char *, u8);
+extern void func_088665A8(Unk08A62C5C *);
+extern void func_088669F4(Unk08A62C5C *);
+extern void func_08866D40(Unk08A62C5C *);
+extern void func_08867048(Unk08A62C5C *, u8);
 extern s32 func_08883A80(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32);
 extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_088BA760(Unk09A44C60 *, s32, s32);

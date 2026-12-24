@@ -10,6 +10,7 @@
  *
  * C++: virtual call.
  */
+#include "unk_models.h"
 #include "unk_files.h"
 #include "unk_nodes.h"
 
@@ -24,14 +25,6 @@ struct Obj {
 #define PREV(o) (*(Obj **)((char *) (o) + 0x1C8))
 #define LIST(o) (*(s32 *)((char *) (o) + 0x1C0))
 
-struct Heap {
-    char pad0[0x80000];
-    char alloc[0x28];
-    Obj *head[15];
-    Obj *tail[15];
-    s32 count;
-};
-
 struct Task {
     char pad0[0x1220];
     Obj *slot[20];
@@ -42,28 +35,28 @@ extern "C" {
 
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk09D19760 *D_09D19760;
-extern Heap *D_08A62C5C;
+extern Unk08A62C5C *D_08A62C5C;
 
 extern signed char func_088DE060(Unk09A4F0D0 *, s32);
 extern void func_09C33EE0(Unk09D19760 *, u8);
-extern void func_088688C8(Heap *, Obj *);
+extern void func_088688C8(Unk08A62C5C *, Obj *);
 extern void func_08859C40(void *, Obj *);
 
-static inline void unlink(Obj *obj, Heap *g) {
+static inline void unlink(Obj *obj, Unk08A62C5C *g) {
     Obj *next = NEXT(obj);
     Obj *prev = PREV(obj);
 
     if (next == 0 && prev == 0) {
-        if (g->head[LIST(obj)] != obj) {
+        if (((void **)&g->unk80028)[LIST(obj)] != obj) {
             return;
         }
-        g->head[LIST(obj)] = 0;
+        ((void **)&g->unk80028)[LIST(obj)] = 0;
     }
     if (next != 0) {
         if (prev != 0) {
             PREV(next) = prev;
         } else {
-            g->head[LIST(obj)] = next;
+            ((void **)&g->unk80028)[LIST(obj)] = next;
             PREV(next) = 0;
         }
     }
@@ -72,16 +65,16 @@ static inline void unlink(Obj *obj, Heap *g) {
             NEXT(prev) = next;
         } else {
             NEXT(prev) = 0;
-            g->tail[LIST(obj)] = prev;
+            ((void **)&g->unk80064)[LIST(obj)] = prev;
         }
     }
-    g->count--;
+    g->unk800A0--;
 }
 
 void func_09AB2E68_game_task(Task *arg0, s32 arg1) {
     Obj **slot;
     Obj *obj;
-    Heap *g;
+    Unk08A62C5C *g;
 
     if (arg0->count != 0) {
         slot = (Obj **)((char *)(arg1 * 4) + (s32)arg0 + 0x1220);
@@ -93,7 +86,7 @@ void func_09AB2E68_game_task(Task *arg0, s32 arg1) {
         if (obj != 0) {
             obj->vfunc_08(1);
         }
-        func_08859C40(g->alloc, obj);
+        func_08859C40((char *)&g->unk80000, obj);
         *slot = 0;
         arg0->count--;
     }

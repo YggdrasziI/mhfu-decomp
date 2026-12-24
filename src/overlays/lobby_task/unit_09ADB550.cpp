@@ -3,6 +3,7 @@
  */
 /* Sets up the object `arg1` from the resource in slot arg2 + 0x10 (parts 0-3 of
  * func_088B89B0), as func_088DC1F0 (src/unit_088DC1F0.cpp). */
+#include "unk_models.h"
 #include "unk_files.h"
 
 #pragma opt_propagation off
@@ -12,11 +13,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-struct Heap {
-    char pad0[0x80000];
-    char alloc[0x28];
-};
-
 struct Xform {
     char pad0[0x10];
     float x, y, z;
@@ -25,7 +21,7 @@ struct Xform {
 extern "C" {
 
 extern Unk09A4F0D0 *D_09A4F0D0;
-extern Heap *D_08A62C5C;
+extern Unk08A62C5C *D_08A62C5C;
 extern s32 D_089CBBE0;
 
 extern s32 func_08812610(s32, s32);
@@ -73,7 +69,7 @@ void func_09ADB550_lobby_task(s32 arg0, char *arg1, u8 arg2) {
     part = func_088B89B0(res, 1);
     n = *(u16 *)(part + 0x1C);
     mem = func_088627AC(part) * 16;
-    mem = func_08859B44(D_08A62C5C->alloc, mem + n * 8, 0x10);
+    mem = func_08859B44(&D_08A62C5C->unk80000, mem + n * 8, 0x10);
     if (arg2 == 0) {
         tmp = func_08812610(D_089CBBE0, 0x29);
         if (tmp == -1) {
@@ -87,10 +83,10 @@ void func_09ADB550_lobby_task(s32 arg0, char *arg1, u8 arg2) {
         func_08862510(arg1, mem, part, func_08862710(part));
     }
     tmp = func_088B89B0(res, 0);
-    func_09ADB7E0_lobby_task(arg1 + 0x80, func_08859B44(D_08A62C5C->alloc, node_count(tmp) * 0x250, 0x10), tmp,
+    func_09ADB7E0_lobby_task(arg1 + 0x80, func_08859B44(&D_08A62C5C->unk80000, node_count(tmp) * 0x250, 0x10), tmp,
                              xf->x, xf->y, xf->z);
     part2 = func_088B89B0(res, 2);
-    func_088626D0(arg1, func_08859B44(D_08A62C5C->alloc, *(s32 *)(part2 + 8) << 5, 0x10), part2);
+    func_088626D0(arg1, func_08859B44(&D_08A62C5C->unk80000, *(s32 *)(part2 + 8) << 5, 0x10), part2);
     part3 = func_088B89B0(res, 3);
     if (part3 != 0) {
         *(s32 *)(arg1 + 0x1AC) = part3;

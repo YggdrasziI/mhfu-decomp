@@ -1,6 +1,7 @@
 /* unit_09A85A48: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A85A48_lobby_task.
  */
+#include "unk_models.h"
 #include "unk_player.h"
 
 typedef int s32;
@@ -20,18 +21,18 @@ struct Obj {
 };
 
 extern "C" {
-extern char *D_08A62C5C;
+extern Unk08A62C5C *D_08A62C5C;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern void func_08859C40(void *, char *);
-extern void func_08868778(char *, char *);
+extern void func_08868778(Unk08A62C5C *, char *);
 extern void func_088DB534(Unk09A4F0C4 *, u8);
 }
 
-static inline void destroy(char *g, Obj *p) {
+static inline void destroy(Unk08A62C5C *g, Obj *p) {
     if (p != 0) {
         p->v08(1);
     }
-    func_08859C40(g + 0x80000, (char *)p);
+    func_08859C40(&g->unk80000, (char *)p);
 }
 
 extern "C" void func_09A85A48_lobby_task(char *arg0) {

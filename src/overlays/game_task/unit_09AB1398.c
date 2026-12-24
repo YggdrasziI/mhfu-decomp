@@ -2,14 +2,15 @@
  *
  * Bounds (hypothesis): one function, func_09AB1398_game_task.
  */
+#include "unk_models.h"
 
 /* func_09AB1398_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
 
-extern s32 D_08A62C5C;
-extern void func_088666B4(s32, s32);
+extern Unk08A62C5C *D_08A62C5C;
+extern void func_088666B4(Unk08A62C5C *, s32);
 extern void func_09AB2E68_game_task(char *, s32);
 
 void func_09AB1398_game_task(char *arg0) {

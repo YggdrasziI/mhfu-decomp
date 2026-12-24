@@ -11,6 +11,7 @@
  *
  * C++: bool conversion and virtual call.
  */
+#include "unk_models.h"
 #include "unk_player.h"
 #include "unk_game.h"
 
@@ -44,26 +45,18 @@ struct Obj {
 #define NEXT(o) (*(Obj **)((char *) (o) + 0x1C4))
 #define PREV(o) (*(Obj **)((char *) (o) + 0x1C8))
 #define LIST(o) (*(s32 *)((char *) (o) + 0x1C0))
-#define HEAD(g, k) ((g)->head[k])
-#define TAIL(g, k) ((g)->tail[k])
-#define COUNT(g) ((g)->count)
-
-struct Heap {
-    char pad0[0x80000];
-    char alloc[0x28];
-    Obj *head[15];
-    Obj *tail[15];
-    s32 count;
-};
+#define HEAD(g, k) (((Obj **) (g)->unk80028)[k])
+#define TAIL(g, k) (((Obj **) (g)->unk80064)[k])
+#define COUNT(g) ((g)->unk800A0)
 
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern Heap *D_08A62C5C;
+extern Unk08A62C5C *D_08A62C5C;
 
 extern void func_08859C40(void *, Obj *);
-extern void func_08868498(Heap *, Obj *);
-extern void func_08868680(Heap *, Obj *);
+extern void func_08868498(Unk08A62C5C *, Obj *);
+extern void func_08868680(Unk08A62C5C *, Obj *);
 extern void func_088DB49C(Unk09A4F0C4 *, Obj *);
 extern Obj *func_088DB608(Unk09A4F0C4 *, s32);
 
@@ -77,7 +70,7 @@ void func_088DB990(Unk09A4F0C4 *arg0) {
     }
 }
 
-static inline void unlink(Heap *g, Obj *obj) {
+static inline void unlink(Unk08A62C5C *g, Obj *obj) {
     Obj *next = NEXT(obj);
     Obj *prev = PREV(obj);
 
@@ -108,7 +101,7 @@ static inline void unlink(Heap *g, Obj *obj) {
 
 void func_088DBA0C(Unk09A4F0C4 *arg0, s32 arg1) {
     Obj *obj = (Obj *)arg0->unkC[arg1];
-    Heap *g;
+    Unk08A62C5C *g;
 
     func_088DB49C(arg0, obj);
     arg0->unkC[arg1] = 0;
@@ -119,7 +112,7 @@ void func_088DBA0C(Unk09A4F0C4 *arg0, s32 arg1) {
     if (obj != 0) {
         obj->vfunc_08(1);
     }
-    func_08859C40(g->alloc, obj);
+    func_08859C40(&g->unk80000, obj);
 }
 
 }

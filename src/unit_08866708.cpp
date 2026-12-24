@@ -4,6 +4,7 @@
  *
  * C++: the code only matches when compiled as C++.
  */
+#include "unk_models.h"
 
 typedef int s32;
 
@@ -12,11 +13,11 @@ extern "C" {
 extern s32 D_089CBFFC;
 extern void func_0884C9B8(s32, s32, s32, s32);
 
-void func_08866708(s32 arg0, s32 arg1) {
+void func_08866708(Unk08A62C5C *arg0, s32 arg1) {
     s32 temp_a1;
     char *var_s0;
 
-    var_s0 = ((char **)((char *)arg0 + 0x80028))[arg1];
+    var_s0 = ((char **)(&arg0->unk80028))[arg1];
     if (var_s0 != 0) {
         do {
             temp_a1 = *(s32 *)(var_s0 + 4);
