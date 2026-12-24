@@ -10,6 +10,7 @@
  * +0x26 of the header, 6 waits for the text entry of its name, 7 picks a
  * second cell to move the record to.
  */
+#include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -98,7 +99,7 @@ extern char *D_08A631A8;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C60;
 extern s32 D_08A62D8C;
-extern s32 *D_09B22D70;
+extern Unk09B22D70 *D_09B22D70;
 extern u16 D_09B0559E;
 extern u16 D_09B055A0;
 extern char D_09A5E6F8;
@@ -118,7 +119,7 @@ extern void func_088F6450(Page *, Record *, s32);
 extern void func_08901A60(Page *);
 extern void func_08901FDC(Page *, s32, s32);
 extern void func_089030D8(Page *);
-extern char *func_09A7B790(s32 *, u16);
+extern char *func_09A7B790(Unk09B22D70 *, u16);
 extern void memcpy(void *, void *, s32);
 extern void memset(void *, s32, s32);
 

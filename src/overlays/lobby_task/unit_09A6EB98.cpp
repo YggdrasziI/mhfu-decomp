@@ -3,6 +3,7 @@
  * Owns 0x09B035A0-0x09B035FC (.data): two vectors, then four pointers to member
  * {0, -1, func_09A6DDD0_lobby_task}, 16 bytes apart.
  */
+#include "unk_lobby.h"
 #include "unk_camera.h"
 #include "unk_game.h"
 
@@ -63,7 +64,7 @@ extern Unk089CC438 *D_089CC438;
 extern char *D_08A62D8C;
 extern char *D_08A62D90;
 extern char *D_09A4F0C4;
-extern char *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern char *D_09B23690_lobby_task;
 extern char *D_09B23698_lobby_task;
 extern char *D_09B23A98_lobby_task;
@@ -80,11 +81,11 @@ extern void func_08885870(char *, s32, s32);
 extern s32 func_08886064(char *);
 extern char *func_088DCEBC(char *, s32);
 extern void func_09A6C180_lobby_task(char *);
-extern void func_09A7B7F0_lobby_task(char *, s32, s32);
+extern void func_09A7B7F0_lobby_task(Unk09B22D70 *, s32, s32);
 extern s32 func_09A7C9A8_lobby_task(char *);
-extern void func_09A95C08_lobby_task(char *, char *);
-extern s32 func_09A9F0C0_lobby_task(char *, s32);
-extern void func_09A9F840_lobby_task(char *, s32, s32);
+extern void func_09A95C08_lobby_task(Unk09B22D70 *, char *);
+extern s32 func_09A9F0C0_lobby_task(Unk09B22D70 *, s32);
+extern void func_09A9F840_lobby_task(Unk09B22D70 *, s32, s32);
 extern void func_09AA1438_lobby_task(char *);
 extern void func_09AA15E8_lobby_task(char *);
 extern char *func_09ADC438_lobby_task(char *, u8);
@@ -278,8 +279,8 @@ extern "C" void func_09A6EB98_lobby_task(char *arg0) {
         func_09A6C180_lobby_task(arg0);
         if (busy() == 0) {
             func_0884FAC4((char *)D_089CC438, 2);
-            *(u8 *)(D_09B22D70_lobby_task + 8) = 0;
-            *(s32 *)(D_09B22D70_lobby_task + 0) = 0;
+            D_09B22D70_lobby_task->unk8 = 0;
+            D_09B22D70_lobby_task->unk0 = 0;
             *(u8 *)(arg0 + 0x73) = 0;
             STATE(arg0) = 0;
             SET_NEXT(arg0, func_09A6DDD0_lobby_task);

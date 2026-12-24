@@ -1,6 +1,7 @@
 /* unit_09C235F0: 0x09C235F0-0x09C23898, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C235F0_game_sub.
  */
+#include "unk_lobby.h"
 #include "unk_main.h"
 #include "unk_ui.h"
 
@@ -42,7 +43,7 @@ typedef struct Style {
 extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
 extern Unk089CBBEC *D_089CBBEC;
-extern s32 D_09B22D70;
+extern Unk09B22D70 *D_09B22D70;
 extern u16 D_09B05CF4;
 extern u16 D_09B05CE8[];
 extern u16 D_09CD0598_game_sub;
@@ -60,7 +61,7 @@ extern char D_09CD05B0_game_sub;
 extern void func_08890E08(char *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
 extern u8 func_09C27528_game_sub(char *);
-extern char *func_09A7B790(s32, u16);
+extern char *func_09A7B790(Unk09B22D70 *, u16);
 extern int sprintf(char *, char *, ...);
 extern void func_0882FA24(Box *, Style *, char *, s16, s16);
 extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);

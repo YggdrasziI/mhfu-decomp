@@ -1,26 +1,21 @@
 /* unit_09A9BB50: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A9BB50_lobby_task.
  */
+#include "unk_lobby.h"
+
 typedef signed short s16;
 typedef signed int s32;
 
-typedef struct {
-    s32 step;         /* 0x00 */
-    s32 event;        /* 0x04 */
-    char unk8[0x34];
-    s16 message;      /* 0x3C */
-} Talk;
+extern void func_09A95EE8_lobby_task(Unk09B22D70 *, s32);
 
-extern void func_09A95EE8_lobby_task(Talk *, s32);
-
-void func_09A9BB50_lobby_task(Talk *p, s32 a1) {
-    if (p->step == 0x24) {
-        switch (p->event) {
+void func_09A9BB50_lobby_task(Unk09B22D70 *p, s32 a1) {
+    if (p->unk0 == 0x24) {
+        switch (p->unk4) {
         case 0x18:
-            p->message = 0x67;
+            p->unk2C.unk10 = 0x67;
             break;
         default:
-            p->message = 0;
+            p->unk2C.unk10 = 0;
             break;
         }
     } else {

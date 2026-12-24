@@ -1,6 +1,7 @@
 /* unit_09A7BA50: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A7BA50_lobby_task.
  */
+#include "unk_lobby.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -9,7 +10,7 @@ extern char *D_08A62D8C;
 extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, u8);
 
 /* Sound call (hypothesis) selected by arg1. */
-void func_09A7BA50_lobby_task(char *arg0, s32 arg1) {
+void func_09A7BA50_lobby_task(Unk09B22D70 *arg0, s32 arg1) {
     switch (arg1) {
     case 0:
         func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);

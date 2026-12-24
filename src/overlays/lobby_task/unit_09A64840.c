@@ -1,6 +1,7 @@
 /* unit_09A64840: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A64840_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_game.h"
 
 /* Fills the list of the menu from the progress counters of the save. */
@@ -42,7 +43,7 @@ typedef struct Menu {
 
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09CFB798;
-extern char *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u16 D_09B02E78_lobby_task[];
 extern u16 D_09B05C80_lobby_task;
 
@@ -52,7 +53,7 @@ extern void func_09A65A48_lobby_task(Menu *, Ent *, u16);
 extern void func_09A65A78_lobby_task(Menu *, Ent *, u16);
 extern u8 func_09C19080(s32, u16);
 extern u8 func_09C19580(s32, u16);
-extern char *func_09A7B790_lobby_task(s32, u16);
+extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 
 static inline u8 isOpen(char *p) {
     return (*(s32 *)(p + 0x6ADF8) & 0x800) != 0;
@@ -382,7 +383,7 @@ void func_09A64840_lobby_task(Menu *arg0) {
             e++;
         }
         arg0->count = n;
-        arg0->text = func_09A7B790_lobby_task((s32)D_09B22D70_lobby_task, D_09B05C80_lobby_task);
+        arg0->text = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05C80_lobby_task);
     } else {
         s32 i;
 

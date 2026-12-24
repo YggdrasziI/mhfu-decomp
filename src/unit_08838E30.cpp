@@ -5,6 +5,7 @@
  * C++: the flag test keeps its `sltu` (bool). The guard is a one-case switch
  * (`beqz` to the body, then `b` to the epilogue).
  */
+#include "unk_lobby.h"
 #include "unk_main.h"
 #include "unk_ui.h"
 
@@ -28,7 +29,7 @@ extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
-extern s32 D_09B22D70;
+extern Unk09B22D70 *D_09B22D70;
 extern char D_0893B340;
 extern char D_0893B220;
 extern u16 D_09B052C8[];
@@ -36,7 +37,7 @@ extern u16 D_09B052C8[];
 extern void func_0883488C(Unk089CBBEC *, s32);
 extern void func_0882FA24(Box *, char *, char *, s16, s16);
 extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
-extern char *func_09A7B790(s32, u16);
+extern char *func_09A7B790(Unk09B22D70 *, u16);
 extern void func_08892148(char *, s32, s16, s8, char *, ...);
 
 void func_08838E30(Unk089CBBEC *arg0) {

@@ -1,6 +1,7 @@
 /* unit_09AB31B8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB31B8_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
@@ -12,11 +13,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Menu {
-    s32 unk0; /* 0x0 */
-    s32 unk4;
-    u8 unk8; /* 0x8 */
-} Menu;
 typedef struct Sel {
     char pad0[3];
     s8 unk3; /* 0x3 */
@@ -54,7 +50,7 @@ public:
 };
 
 extern Unk089CBBEC *D_089CBBEC;
-extern Menu *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Sel *D_09B23938_lobby_task;
 extern f32 D_09B07C98_lobby_task[];
 extern u8 D_09B07C90_lobby_task[];
@@ -71,7 +67,7 @@ extern void func_08890E08(char *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
 extern void func_08890E38(char *, s8);
 extern void func_08890DE8(char *, s8, u8);
-extern char *func_09A7B790_lobby_task(Menu *, u16);
+extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern void func_08891474(char *, s16, s16, char *, ...);
 extern s32 func_08890E48(char *, char *);
 extern void func_08838B08(Unk089CBBEC *, s16, s16, s16, s16, u32, u8);

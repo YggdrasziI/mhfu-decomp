@@ -1,6 +1,7 @@
 /* unit_09A78518: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A78518_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_net.h"
 #include "unk_main.h"
 #include "unk_nodes.h"
@@ -23,7 +24,7 @@ extern char *D_09A4F060;
 extern char *D_09A4F0C4;
 extern s32 D_09A4F0D0;
 extern char *D_09A5242C;
-extern char *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern char *D_09B23690_lobby_task;
 extern s32 D_09B23A98_lobby_task;
 extern Unk09D19760 *D_09D19760;
@@ -54,9 +55,9 @@ extern void func_088F0018(char *);
 extern void func_088FC5F8(char *);
 extern void func_09A6C180_lobby_task(char *);
 extern void func_09A79338_lobby_task(char *);
-extern void func_09A7B390_lobby_task(char *);
-extern void func_09A7B550_lobby_task(char *);
-extern void func_09A7B698_lobby_task(char *);
+extern void func_09A7B390_lobby_task(Unk09B22D70 *);
+extern void func_09A7B550_lobby_task(Unk09B22D70 *);
+extern void func_09A7B698_lobby_task(Unk09B22D70 *);
 extern void func_09A7C8C8_lobby_task(char *);
 extern s32 func_09A7C9A8_lobby_task(char *);
 extern void func_09ADB508_lobby_task(s32);
@@ -84,7 +85,7 @@ static inline s32 pending(char *p) {
 extern "C" void func_09A78518_lobby_task(char *arg0) {
     switch (*(s32 *)(arg0 + 0x1C)) {
     case 0:
-        *(s8 *)(D_09B22D70_lobby_task + 8) = 1;
+        D_09B22D70_lobby_task->unk8 = 1;
         func_08882B58(D_08A62D8C, 0, 0x10);
         func_0884D790(D_089CC01C, 0x10, 1);
         func_09A6C180_lobby_task(arg0);

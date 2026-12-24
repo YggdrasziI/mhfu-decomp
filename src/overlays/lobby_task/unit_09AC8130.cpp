@@ -1,6 +1,7 @@
 /* unit_09AC8130: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AC8130_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 #pragma exceptions off
@@ -44,17 +45,6 @@ typedef struct Actor {
     /* 0x502 */ s16 unk502;
     /* 0x504 */ s16 unk504;
 } Actor;
-
-typedef struct Talk {
-    char pad0[0x30];
-    /* 0x030 */ char *unk30;
-    /* 0x034 */ s32 unk34;
-    /* 0x038 */ s8 unk38;
-    char pad39[0x1];
-    /* 0x03A */ s8 unk3A;
-    char pad3B[0x1];
-    /* 0x03C */ u16 unk3C;
-} Talk;
 
 struct VObj {
     virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14();
@@ -225,24 +215,24 @@ extern "C" {
 
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
-extern Talk *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern s32 D_09A4F0C4;
 extern VObj *func_088DCEBC(s32, s32);
-extern char *func_09A9F420_lobby_task(Talk *, u16);
+extern char *func_09A9F420_lobby_task(Unk09B22D70 *, u16);
 extern s32 func_0883095C(Unk089CBBEC *, char *, s32, s32, s32);
 extern s32 func_0884FB38(Unk089CC438 *, s32);
-extern s32 func_09A9F480_lobby_task(Talk *, u16);
+extern s32 func_09A9F480_lobby_task(Unk09B22D70 *, u16);
 extern void func_09ABD108_lobby_task(Actor *, s32, s32, s32, s32);
 extern void func_09ABD368_lobby_task(Actor *, s32);
 
-static inline void draw_help(Talk *t) {
-    t->unk34 = -1;
-    t->unk30 = func_09A9F420_lobby_task(t, t->unk3C);
-    t->unk3A = func_0883095C(D_089CBBEC, t->unk30, t->unk34, func_09A9F480_lobby_task(t, t->unk3C), t->unk38);
+static inline void draw_help(Unk09B22D70 *t) {
+    t->unk2C.unk8 = -1;
+    *(char **)&t->unk2C.unk4 = func_09A9F420_lobby_task(t, t->unk2C.unk10);
+    t->unk2C.unkE = func_0883095C(D_089CBBEC, ((char *)t->unk2C.unk4), t->unk2C.unk8, func_09A9F480_lobby_task(t, t->unk2C.unk10), t->unk2C.unkC);
 }
 
 void func_09AC8130_lobby_task(Actor *self) {
-    Talk *t = D_09B22D70_lobby_task;
+    Unk09B22D70 *t = D_09B22D70_lobby_task;
     VObj *p;
     Vec to;
 

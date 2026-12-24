@@ -1,6 +1,7 @@
 /* unit_09ABCB48: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ABCB48_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_game.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
@@ -24,7 +25,7 @@ extern s32 D_09B09C48_lobby_task;
 extern s32 D_09B09C4C_lobby_task;
 extern s32 D_09B09C50_lobby_task;
 extern s32 D_09B09C54_lobby_task;
-extern char *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 
 extern u8 func_09A794C8_lobby_task(char *);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
@@ -77,7 +78,7 @@ void func_09ABCB48_lobby_task(UnkObj_A *self) {
         if (func_09A794C8_lobby_task(D_09A0FDC4) == 1) {
             self->unk4E9 &= 0xEF;
         }
-        if (func_0884FB38(D_089CC438, 0x1D) == 1 && *(u8 *)(D_09B22D70_lobby_task + 0x1C) == 2) {
+        if (func_0884FB38(D_089CC438, 0x1D) == 1 && D_09B22D70_lobby_task->unk1C == 2) {
             switch (self->unk29A) {
             case 0x42:
                 *(s32 *)((char *)self + 0x4E0) = D_09B09C38_lobby_task;

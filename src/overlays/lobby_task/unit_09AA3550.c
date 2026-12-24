@@ -1,6 +1,7 @@
 /* unit_09AA3550: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA3550_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -77,7 +78,7 @@ static inline void slot_copy(Unk089CC438_4C0 *d, Unk089CC438_4C0 *s) {
 
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
-extern s32 D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u16 D_09B04EB0_lobby_task;
 extern u16 D_09B04EB2_lobby_task;
 extern u16 D_09B04EB4_lobby_task;
@@ -85,7 +86,7 @@ extern u16 D_09B04EB6_lobby_task;
 
 extern u8 func_08826EF4(Unk089CBBEC *, char *, u8 *);
 extern u8 func_088303E8(Unk089CBBEC *, char *, s32, char *);
-extern char *func_09A7B790_lobby_task(s32, u16);
+extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern void func_09AA16F8_lobby_task(Forge *, u8);
 extern void func_09AA17C8_lobby_task(Forge *, u8, u16, u16);
 extern u8 func_09AE8CF0_lobby_task(char *, char *, Unk089CC438_4C0 *, s32);
@@ -113,7 +114,7 @@ void func_09AA3550_lobby_task(Forge *o) {
             case 2:
                 o->flags |= 0x10;
                 o->unk36 = 0;
-                o->unk38 = func_09AE8CF0_lobby_task((char *)D_09B22D70_lobby_task + 0xA888, o->owner, &o->unk5E, 9);
+                o->unk38 = func_09AE8CF0_lobby_task(D_09B22D70_lobby_task->unkA888, o->owner, &o->unk5E, 9);
                 o->title = 0;
                 break;
             }
@@ -152,7 +153,7 @@ void func_09AA3550_lobby_task(Forge *o) {
             case 2:
                 o->flags |= 0x10;
                 o->unk36 = 0;
-                o->unk38 = func_09AE8CF0_lobby_task((char *)D_09B22D70_lobby_task + 0xA888, o->owner, &o->unk5E, 9);
+                o->unk38 = func_09AE8CF0_lobby_task(D_09B22D70_lobby_task->unkA888, o->owner, &o->unk5E, 9);
                 if (!func_08826EF4(D_089CBBEC, o->owner, (u8 *)&o->unk5E)) {
                     o->unk38 = 0;
                 }

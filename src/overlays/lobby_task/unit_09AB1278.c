@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09AB1278_lobby_task.
  * Its jump table: jtbl_09B0F310_lobby_task (28 words, cases 0-27).
  */
+#include "unk_lobby.h"
 #include "unk_net.h"
 #include "unk_objects.h"
 
@@ -23,7 +24,7 @@ typedef struct {
 } Rec;
 
 extern Unk09A0B544 *D_09A0B544;
-extern char *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern void func_0889D8A8(Unk09A0B544 *, char *, s32, s32 *);
 
 void func_09AB1278_lobby_task(UnkObj_A *o, char *id, s32 force) {
@@ -58,7 +59,7 @@ void func_09AB1278_lobby_task(UnkObj_A *o, char *id, s32 force) {
         case 15:
             r.x = o->unk650;
             r.y = o->unk658;
-            r.bA = *(u8 *)(D_09B22D70_lobby_task + 0x20);
+            r.bA = D_09B22D70_lobby_task->unk20;
             break;
         case 16:
         case 18:
@@ -73,7 +74,7 @@ void func_09AB1278_lobby_task(UnkObj_A *o, char *id, s32 force) {
         case 27:
             r.x = o->unk200;
             r.y = o->unk208;
-            r.bA = *(u8 *)(D_09B22D70_lobby_task + 0x20);
+            r.bA = D_09B22D70_lobby_task->unk20;
             break;
         case 17:
             r.x = o->unk200;
@@ -85,6 +86,6 @@ void func_09AB1278_lobby_task(UnkObj_A *o, char *id, s32 force) {
         r.x = o->unk200;
         r.y = o->unk208;
     }
-    *(s16 *)(D_09B22D70_lobby_task + 0x2A) = 20;
+    D_09B22D70_lobby_task->unk2A = 20;
     func_0889D8A8(D_09A0B544, id, 15, (s32 *)&r);
 }

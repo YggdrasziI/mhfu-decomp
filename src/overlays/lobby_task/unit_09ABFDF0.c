@@ -1,6 +1,7 @@
 /* unit_09ABFDF0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ABFDF0_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -15,22 +16,22 @@ typedef struct Point {
     s32 time;
 } Point;
 
-extern char *D_09B22D70_lobby_task;
-extern u8 func_09A9F6B0_lobby_task(char *, UnkObj_A *);
+extern Unk09B22D70 *D_09B22D70_lobby_task;
+extern u8 func_09A9F6B0_lobby_task(Unk09B22D70 *, UnkObj_A *);
 extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
 extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, u16);
 
 void func_09ABFDF0_lobby_task(UnkObj_A *o) {
-    char *pl = D_09B22D70_lobby_task;
+    Unk09B22D70 *pl = D_09B22D70_lobby_task;
     Point *path;
     Point *pt;
 
     switch (o->unk1D5) {
     case 0:
         *(u8 *)((char *)o + 0x482) = 1;
-        if (*(s32 *)(pl + 0x34) == -1) {
+        if (pl->unk2C.unk8 == -1) {
             ++o->unk1D5;
-        } else if (*(s32 *)(pl + 0x34) > 0x6E) {
+        } else if (pl->unk2C.unk8 > 0x6E) {
             ++o->unk1D5;
         }
         break;

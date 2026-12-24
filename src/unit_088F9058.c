@@ -13,6 +13,7 @@
  * Optimized for speed: guarded loops tested at the bottom, `/ 6` is a
  * multiplication (the `%` stay divisions).
  */
+#include "unk_lobby.h"
 #include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -31,7 +32,7 @@ extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
-extern s32 D_09B22D70;
+extern Unk09B22D70 *D_09B22D70;
 extern s32 D_089B81F8[];
 extern u16 D_089AC89A;
 extern u16 D_089AC89C;
@@ -81,7 +82,7 @@ extern void func_08890E08(char *, s8);
 extern void func_08890E38(char *, s8);
 extern void func_088912BC(char *, s16, s16, char *);
 extern void func_08891474(char *, s16, s16, char *, ...);
-extern char *func_09A7B790(s32, u16);
+extern char *func_09A7B790(Unk09B22D70 *, u16);
 
 static inline s32 bit_of(u32 m) {
     if (m >= 0x24) {

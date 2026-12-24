@@ -7,6 +7,7 @@
  * of nine entries of func_088F368C, 3 a yes/no question (+0x25), 4 the
  * confirmation. The second half draws the state.
  */
+#include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -27,7 +28,7 @@ extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
-extern s32 *D_09B22D70;
+extern Unk09B22D70 *D_09B22D70;
 extern u16 D_09B05592;
 extern u16 D_09B0559C;
 extern u16 D_09B0559E;
@@ -53,7 +54,7 @@ extern void func_088BA2E0(s32, s32, s32, s32);
 extern void func_088BA664(s32, s32);
 extern void func_088F383C(char *, u16, char *);
 extern void func_088F6450(char *, char *, s32);
-extern char *func_09A7B790(s32 *, u16);
+extern char *func_09A7B790(Unk09B22D70 *, u16);
 extern void memset(void *, s32, s32);
 
 static inline s32 count_full(char *arg0) {
@@ -104,7 +105,7 @@ s32 func_088F2B0C(char *arg0, u16 arg1) {
                         CUR(arg0)++;
                     }
                 } else {
-                    *D_09B22D70 = 0;
+                    D_09B22D70->unk0 = 0;
                     *(s8 *)(arg0 + 0xA728) = 0;
                     *(s8 *)arg0 = 0;
                 }
@@ -181,7 +182,7 @@ s32 func_088F2B0C(char *arg0, u16 arg1) {
                     CUR(arg0)++;
                 }
             } else {
-                *D_09B22D70 = 0;
+                D_09B22D70->unk0 = 0;
                 *(s8 *)(arg0 + 0xA728) = 0;
                 *(s8 *)arg0 = 0;
                 return arg1 & 8;

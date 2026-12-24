@@ -1,6 +1,7 @@
 /* unit_09A9F888: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A9F888_lobby_task.
  */
+#include "unk_lobby.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -13,11 +14,11 @@ extern char *D_08A62C50;
 
 extern s32 func_0885AF28(char *, u16);
 extern s32 func_0885C3DC(char *, u16);
-extern void func_09A9F930_lobby_task(char *, u16, s32, s32);
-extern void func_09A9FA10_lobby_task(char *, u16);
+extern void func_09A9F930_lobby_task(Unk09B22D70 *, u16, s32, s32);
+extern void func_09A9FA10_lobby_task(Unk09B22D70 *, u16);
 
 /* Gives arg2 items arg1 if the pouch and the box have room for them. */
-u8 func_09A9F888_lobby_task(char *arg0, u16 arg1, s32 arg2) {
+u8 func_09A9F888_lobby_task(Unk09B22D70 *arg0, u16 arg1, s32 arg2) {
     s32 room = (s16)func_0885AF28(D_08A62C50, arg1);
 
     if (room <= 0) {

@@ -12,6 +12,7 @@
  * moves): the real type is not settled. Its fourth parameter is s32 here and
  * s8 in unit_08818C94, for the same reason.
  */
+#include "unk_lobby.h"
 #include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -38,7 +39,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
-extern s32 D_09B22D70;
+extern Unk09B22D70 *D_09B22D70;
 extern u16 D_089AC850;
 extern char D_0893B218;
 extern char D_0893AFA0;
@@ -52,7 +53,7 @@ extern void func_0882FA24(Box *, char *, char *, s16, s16);
 extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
 extern void func_0882FB38(Unk089CBBEC *, Box *, u16, u16, s32, s32);
 extern s32 func_08838AB4(Unk089CBBEC *, u8, u8);
-extern char *func_09A7B790(s32, u16);
+extern char *func_09A7B790(Unk09B22D70 *, u16);
 extern void func_088915B0(char *, s32, s16, s32, char *, ...);
 
 void func_0883488C(Unk089CBBEC *arg0, s32 arg1) {

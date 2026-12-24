@@ -1,6 +1,7 @@
 /* unit_09AA97E0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA97E0_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -13,7 +14,7 @@ typedef unsigned int u32;
 typedef float f32;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 
 static inline u8 pressed(UnkObj_A *o) {
     s32 w = *(s32 *)&o->unk480;
@@ -27,7 +28,7 @@ static inline u8 pressed(UnkObj_A *o) {
 static inline u8 cls(UnkObj_A *o) {
     u8 r;
 
-    if (*(u8 *)(D_09B22D70_lobby_task + 8) == 1 && D_089CC438->unk28 == o->unk1E6) {
+    if (D_09B22D70_lobby_task->unk8 == 1 && D_089CC438->unk28 == o->unk1E6) {
         return 0;
     }
     r = 0;

@@ -5,6 +5,7 @@
  * The local key is 12 bytes on the stack (fields at 1 and 2 written here);
  * the two extra words are padding needed for the frame layout (hypothesis).
  */
+#include "unk_lobby.h"
 #include "unk_main.h"
 #include "unk_ui.h"
 
@@ -25,13 +26,13 @@ typedef struct {
 extern Unk08A631A0 *D_08A631A0;
 extern s32 D_08A62C54;
 extern char *D_08A631A8;
-extern s32 D_09B22D70;
+extern Unk09B22D70 *D_09B22D70;
 extern u16 D_09B04E48[];
 extern char D_0893B220;
 
 extern s32 func_0885DC30(s32, u8 *);
 extern void func_08890E38(char *, s8);
-extern char *func_09A7B790(s32, u16);
+extern char *func_09A7B790(Unk09B22D70 *, u16);
 extern s32 func_08890E48(char *, char *);
 extern void func_08891474(char *, s16, s16, char *, ...);
 

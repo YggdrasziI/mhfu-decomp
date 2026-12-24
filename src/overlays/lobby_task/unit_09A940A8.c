@@ -1,6 +1,7 @@
 /* unit_09A940A8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A940A8_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -21,13 +22,13 @@ typedef struct Ent {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern char D_09B23950_lobby_task[];
 extern char D_09B04D18_lobby_task[];
 extern char D_09B04D20_lobby_task[];
 
-extern char *func_09A9F420_lobby_task(char *, u16);
-extern s32 func_09A9F480_lobby_task(char *, u16);
+extern char *func_09A9F420_lobby_task(Unk09B22D70 *, u16);
+extern s32 func_09A9F480_lobby_task(Unk09B22D70 *, u16);
 extern int strcpy(char *, char *);
 extern int strcat(char *, char *);
 extern char *strrchr(char *, s32);
@@ -36,7 +37,7 @@ extern int sprintf(char *, char *, ...);
 extern s32 func_0883095C(Unk089CBBEC *, char *, s32, s32, s32);
 
 void func_09A940A8_lobby_task(char *arg0) {
-    char *m = D_09B22D70_lobby_task + 0x2C;
+    char *m = (char *)&D_09B22D70_lobby_task->unk2C;
     s32 w;
     u16 id;
     char *p;

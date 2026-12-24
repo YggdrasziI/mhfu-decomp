@@ -1,6 +1,7 @@
 /* unit_09A9F930: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A9F930_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -21,10 +22,10 @@ extern u16 func_08853ABC(Unk089CC438 *, u16, u16, u16);
 extern u16 func_0885ACA8(char *, u16, s16);
 extern void func_088D893C(s32);
 extern s32 func_088DCEBC(s32, s32);
-extern void func_09A7B178_lobby_task(char *, s32);
+extern void func_09A7B178_lobby_task(Unk09B22D70 *, s32);
 
 /* Gives arg2 items arg1: up to arg3 in the pouch, the rest in the box. */
-void func_09A9F930_lobby_task(char *arg0, u16 arg1, s32 arg2, s32 arg3) {
+void func_09A9F930_lobby_task(Unk09B22D70 *arg0, u16 arg1, s32 arg2, s32 arg3) {
     func_08830728(D_089CBBEC, 1, 0xD, arg1);
     if (arg3 > 0) {
         if (arg3 < arg2) {

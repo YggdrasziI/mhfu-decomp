@@ -13,6 +13,7 @@
  * here (the `seh` before the `jal`); func_08858840's third parameter is s32
  * (the byte argument is read before the global).
  */
+#include "unk_lobby.h"
 #include "unk_net.h"
 #include "unk_main.h"
 #include "unk_ui.h"
@@ -41,7 +42,7 @@ extern s32 D_09A0FDC4;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk089CBBEC *D_089CBBEC;
 extern s32 D_09CFBBC8;
-extern s32 D_09B22D70;
+extern Unk09B22D70 *D_09B22D70;
 extern u16 D_09B05D0A;
 extern u16 D_09B05300[];
 extern char D_08A5C440[];
@@ -71,7 +72,7 @@ extern s32 func_0889BCB4(char *, char *);
 extern void func_09C267D0(s32, char *);
 extern int func_09C26678(s32);
 extern void func_08858840(char *, s32, s32);
-extern char *func_09A7B790(s32, u16);
+extern char *func_09A7B790(Unk09B22D70 *, u16);
 extern int sprintf(char *, char *, ...);
 extern u8 func_08830850(Unk089CBBEC *, char *);
 extern void func_09C27B30(s32, char *, char *);

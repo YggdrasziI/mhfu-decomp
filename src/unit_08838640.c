@@ -1,4 +1,5 @@
 /* unit_08838640: 0x08838640-0x08838894 (ULES01213) */
+#include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -31,7 +32,7 @@ typedef struct {
     s32 unk10;
 } Rec;
 
-extern char *D_09B22D70;
+extern Unk09B22D70 *D_09B22D70;
 extern Unk089CC438 *D_089CC438;
 extern u16 D_089AC8CE;
 extern u16 D_089AC8C6;
@@ -49,7 +50,7 @@ extern void func_0881B9A0(Unk089CBBEC *, s16, s16, s32, u8, s32, u8);
 extern void func_08838894(Unk089CBBEC *, s32, char *, s32, s16);
 
 void func_08838640(Unk089CBBEC *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    char *p = D_09B22D70 + 0xA888;
+    char *p = D_09B22D70->unkA888;
     Box box;
     char text[0x40];
     Rec rec;

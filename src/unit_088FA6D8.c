@@ -8,6 +8,7 @@
  * #pragma optimize_for_size off: the loops step their coordinates and the
  * table offset instead of multiplying (notes/COMPILER.md, "Speed and space").
  */
+#include "unk_lobby.h"
 #include "unk_ui.h"
 #pragma optimize_for_size off
 
@@ -21,7 +22,7 @@ typedef unsigned long long u64;
 
 extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
-extern s32 D_09B22D70;
+extern Unk09B22D70 *D_09B22D70;
 extern u16 D_09B0557E;
 extern u16 D_09B05582;
 extern s32 D_089B81F8[];
@@ -41,7 +42,7 @@ extern void func_08890E08(char *, s8);
 extern void func_08890E38(char *, s8);
 extern void func_08891474(char *, s16, s16, char *, ...);
 extern void func_088FBE4C(char *, s32, s32, s32, s32);
-extern char *func_09A7B790(s32, u16);
+extern char *func_09A7B790(Unk09B22D70 *, u16);
 
 void func_088FA6D8(char *arg0, char *arg1, s32 arg2) {
     Unk089CBBEC *temp;

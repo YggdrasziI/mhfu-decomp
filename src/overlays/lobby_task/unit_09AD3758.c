@@ -1,6 +1,7 @@
 /* unit_09AD3758: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AD3758_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_game.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
@@ -17,18 +18,18 @@ extern Unk089CC438 *D_089CC438;
 extern char *D_08A62D8C;
 extern char *D_09A4F060;
 extern char *D_09CFB898;
-extern char *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern void func_08882D20(char *, s32, s32);
 extern void func_08882B58(char *, s32, s32);
 extern u8 func_08864348(f32, char *, s32);
 extern void func_088C5A8C(char *);
 extern void func_088C5DA4(char *, UnkObj_A *);
 extern void func_09C1C048(char *);
-extern void func_09A7BA50_lobby_task(char *, s32);
-extern s32 func_09A9F0C0_lobby_task(char *, s32);
-extern s32 func_09A9F320_lobby_task(char *, u8);
-extern void func_09A9F840_lobby_task(char *, s32, s32);
-extern u16 func_09A9F850_lobby_task(char *);
+extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
+extern s32 func_09A9F0C0_lobby_task(Unk09B22D70 *, s32);
+extern s32 func_09A9F320_lobby_task(Unk09B22D70 *, u8);
+extern void func_09A9F840_lobby_task(Unk09B22D70 *, s32, s32);
+extern u16 func_09A9F850_lobby_task(Unk09B22D70 *);
 extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
 extern void func_09ABE3A8_lobby_task(UnkObj_A *);
 extern void func_09AF3398_lobby_task(UnkObj_A *, u8);
@@ -159,9 +160,9 @@ void func_09AD3758_lobby_task(UnkObj_A *p) {
             *(f32 *)&p->unk4B4 = p->unk204;
             *(f32 *)((char *)p + 0x4B8) = p->unk208;
             *(f32 *)((char *)p + 0x4BC) = p->unk20C;
-            *(s32 *)(D_09B22D70_lobby_task + 0x2C) = func_09A9F320_lobby_task(D_09B22D70_lobby_task, p->unk480);
-            *(u8 *)(D_09B22D70_lobby_task + 0x3B) = p->unk480;
-            *(u16 *)(D_09B22D70_lobby_task + 0x3E) = func_09A9F850_lobby_task(D_09B22D70_lobby_task);
+            *(s32 *)&D_09B22D70_lobby_task->unk2C.unk0 = func_09A9F320_lobby_task(D_09B22D70_lobby_task, p->unk480);
+            D_09B22D70_lobby_task->unk2C.unkF = p->unk480;
+            D_09B22D70_lobby_task->unk2C.unk12 = func_09A9F850_lobby_task(D_09B22D70_lobby_task);
             func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 0xC);
             func_09A9F840_lobby_task(D_09B22D70_lobby_task, 0x105, 1);
             p->unk1D5 += 1;

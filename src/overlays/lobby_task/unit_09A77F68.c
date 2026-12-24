@@ -1,6 +1,7 @@
 /* unit_09A77F68: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A77F68_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_camera.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -21,7 +22,7 @@ extern char *D_08A62D90;
 extern s32 D_09A4F0C4;
 extern f32 D_09B03C40_lobby_task[2];
 extern f32 D_09B03C48_lobby_task;
-extern char *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern s32 D_09CFBBF0;
 
 extern s32 __ptmf_test(f32 *);
@@ -67,7 +68,7 @@ void func_09A77F68_lobby_task(char *arg0) {
             func_0884D790(D_089CC01C, 0x10, 0);
             func_09C9A010(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
             *(s32 *)D_09B22D70_lobby_task = 0x36;
-            *(s8 *)(D_09B22D70_lobby_task + 8) = 1;
+            D_09B22D70_lobby_task->unk8 = 1;
             func_08813560(D_089CBBE4, func_09C2AB58(D_09CFBBF0) + 0x60, 0, 0);
             if (func_09C2AB58(D_09CFBBF0) == 1) {
                 func_08882EA0(D_08A62D8C, 1, 0x1939, 4, 0x7F);
@@ -129,7 +130,7 @@ void func_09A77F68_lobby_task(char *arg0) {
         if (busy() == 0) {
             F3 pm;
 
-            *(s8 *)(D_09B22D70_lobby_task + 8) = 0;
+            D_09B22D70_lobby_task->unk8 = 0;
             *(s32 *)D_09B22D70_lobby_task = 0;
             if (D_09B0FFA8_lobby_task == 1) {
                 func_08882F58(D_08A62D8C, 1);

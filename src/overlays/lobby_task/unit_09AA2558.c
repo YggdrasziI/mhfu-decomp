@@ -1,6 +1,7 @@
 /* unit_09AA2558: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA2558_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -83,7 +84,7 @@ typedef struct Weapon {
 
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C54;
-extern s32 D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u16 D_09B04EC2_lobby_task;
 extern Weapon D_0894932C[];
 extern s8 D_09B078F0_lobby_task[][2];
@@ -96,12 +97,12 @@ extern s16 func_08850EC4(Unk089CC438 *);
 extern char *func_0885C968(s32, u8, u16);
 extern s32 func_0885DC30(s32, u8 *);
 extern s32 func_0885DFA0(s32, u16, s16, s32);
-extern void func_09A7B178_lobby_task(s32, s32);
+extern void func_09A7B178_lobby_task(Unk09B22D70 *, s32);
 extern u8 func_09A800E0_lobby_task(char *, u32);
 extern s32 func_09AA65A8_lobby_task(Forge *, u8, u16);
 extern u8 func_08850C9C(Unk089CC438 *, s32);
 extern u8 func_0885CD18(s32, u8, u16);
-extern char *func_09A7B790_lobby_task(s32, u16);
+extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern s32 func_09AA6520_lobby_task(char *, u16);
 
 static inline Weapon *weapon(s32 i) {

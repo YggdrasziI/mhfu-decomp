@@ -1,6 +1,7 @@
 /* unit_09A65578: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A65578_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -30,16 +31,16 @@ typedef struct Shop {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 
-extern void func_09A7BA50_lobby_task(char *, s32);
+extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
 extern void func_0884FC0C(Unk089CC438 *, s32);
 extern u8 func_08855278(Unk089CC438 *, s32);
 extern void func_088551F0(Unk089CC438 *, s32);
 extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern void func_0884FAC4(char *, s32);
-extern void func_09A7B178_lobby_task(char *, s32);
+extern void func_09A7B178_lobby_task(Unk09B22D70 *, s32);
 
 void func_09A65578_lobby_task(Shop *o) {
     Ent *e = &o->ent[o->cursor];

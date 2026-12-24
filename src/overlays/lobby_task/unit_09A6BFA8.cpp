@@ -3,6 +3,7 @@
  * Owns the pointers to member at 0x09B03360 ({0, -1, func_09A6C668_lobby_task})
  * and 0x09B03370 ({0, -1, func_09A6C148_lobby_task}).
  */
+#include "unk_lobby.h"
 #include "unk_camera.h"
 #include "unk_game.h"
 
@@ -24,7 +25,7 @@ extern "C" {
 extern char *D_08A62D8C;
 extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_089CBFFC;
-extern char *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u8 *D_09CFBC28;
 extern char *D_08A62D90;
 extern char *D_09CFB898;
@@ -34,7 +35,7 @@ extern Unk089CC438 *D_089CC438;
 extern void func_088832B4(char *, s32, s32);
 extern void func_08812A08(Unk089CBBE4 *);
 extern void func_0884B284(char *);
-extern void func_09A79938_lobby_task(char *);
+extern void func_09A79938_lobby_task(Unk09B22D70 *);
 extern void func_09C2B270(u8 *);
 extern void func_08885E00(char *);
 extern void func_09C1AD18(char *);
@@ -52,7 +53,7 @@ void func_09A6BFA8_lobby_task(char *arg0) {
     func_08812A08(D_089CBBE4);
     func_0884B284(D_089CBFFC);
     func_09A79938_lobby_task(D_09B22D70_lobby_task);
-    *(s32 *)(D_09B22D70_lobby_task + 0x24) = -1;
+    D_09B22D70_lobby_task->unk24 = -1;
     func_09C2B270(D_09CFBC28);
     func_08885E00(D_08A62D90);
     func_09C1AD18(D_09CFB898);

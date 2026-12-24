@@ -34,6 +34,7 @@
  * order, const D_0893B3C4 (values kept in saved registers), pointer reads,
  * inline helpers, decomp-permuter.
  */
+#include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -84,7 +85,7 @@ typedef struct Big {
     Set s;
 } Big;
 
-extern s32 D_09B22D70;
+extern Unk09B22D70 *D_09B22D70;
 extern u16 D_09B051AE;
 extern char D_0893B218;
 extern char D_0893B39C;
@@ -107,7 +108,7 @@ extern s16 D_0893B3CC;
 extern s16 D_0893B3CE;
 extern const s32 D_0893AEB8[];
 
-extern char *func_09A7B790(s32, u16);
+extern char *func_09A7B790(Unk09B22D70 *, u16);
 extern int sprintf(char *, char *, ...);
 extern void func_0882FA24(Box *, char *, char *, s16, s16);
 extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);

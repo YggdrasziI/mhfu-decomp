@@ -1,6 +1,7 @@
 /* unit_09AABFA8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AABFA8_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_net.h"
 #include "unk_main.h"
 #include "unk_objects.h"
@@ -33,7 +34,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A0B544 *D_09A0B544;
-extern char *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern void func_08865ADC(UnkObj_A *, s32, s32, s32);
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern u8 *func_0889C518(Unk09A0B544 *);

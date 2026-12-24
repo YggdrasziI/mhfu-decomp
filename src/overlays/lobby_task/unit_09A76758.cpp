@@ -1,6 +1,7 @@
 /* unit_09A76758: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A76758_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_ui.h"
 
 /* State machine step (state at +0x1C), ends by setting the next step at +0x2C
@@ -13,7 +14,7 @@ struct C { void func_09A6DDD0_lobby_task(); };
 typedef void (C::*PMF)();
 
 extern "C" {
-extern char *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk089CBBEC *D_089CBBEC;
 extern s32 *D_09CFBBF0;
 extern void func_08823DB0(Unk089CBBEC *);
@@ -39,7 +40,7 @@ void func_09A76758_lobby_task(char *arg0) {
     case 2: {
         PMF pm;
 
-        *(u8 *)(D_09B22D70_lobby_task + 0x8) = 0;
+        D_09B22D70_lobby_task->unk8 = 0;
         *(s32 *)D_09B22D70_lobby_task = 0;
         *(s32 *)(arg0 + 0x1C) = 0;
         pm = &C::func_09A6DDD0_lobby_task;

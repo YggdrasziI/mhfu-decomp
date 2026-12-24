@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09C224C0_game_sub, and its jump
  * table at 0x09CF9438 (10 words).
  */
+#include "unk_lobby.h"
 #include "unk_game.h"
 
 /* func_09C224C0_game_sub (game_sub.ovl, ULES01213), 0x09C224C0-0x09C23428.
@@ -75,7 +76,7 @@ typedef struct {
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
-extern s32 D_09B22D70;
+extern Unk09B22D70 *D_09B22D70;
 extern char *D_09B23B10;
 extern u16 D_09B052EE;
 extern u16 D_09B052F0;
@@ -88,8 +89,8 @@ extern void func_08882B58(s32, s32, s32);
 extern void func_08882BB8(s32, s32, s32);
 extern void func_0888571C(s32, s32, s32);
 extern void func_08885870(s32, s32, s32);
-extern char *func_09A7B790(s32, u16);
-extern void func_09A7BA50(s32, s32);
+extern char *func_09A7B790(Unk09B22D70 *, u16);
+extern void func_09A7BA50(Unk09B22D70 *, s32);
 extern s32 func_09AEE6D0(char *);
 extern void func_09AEE810(char *);
 extern void func_09AEEAC8(char *);

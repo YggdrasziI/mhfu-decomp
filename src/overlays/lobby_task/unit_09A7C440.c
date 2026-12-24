@@ -1,6 +1,7 @@
 /* unit_09A7C440: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A7C440_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_net.h"
 #include "unk_main.h"
 
@@ -18,14 +19,14 @@ static inline u8 online(void) {
     return (D_08A631A0->unkF7A57C & 1) != 0;
 }
 
-u8 func_09A7C440_lobby_task(char *o) {
+u8 func_09A7C440_lobby_task(Unk09B22D70 *o) {
     u8 ret = 0;
 
-    if (online() == 1 && *(u8 *)(o + 0x12D98) == 0 && D_09A0B544->unk12D5 != 5) {
+    if (online() == 1 && o->unk12D98 == 0 && D_09A0B544->unk12D5 != 5) {
         if ((s32)((D_09A0B544->unk12C4 & 0x400) != 0) != 0) {
             D_09A0B544->unk12C4 &= ~0x400;
             D_09A0B544->unk12C4 &= ~0x200;
-            *(s32 *)o = 0x11;
+            o->unk0 = 0x11;
             ret = 1;
         }
     }

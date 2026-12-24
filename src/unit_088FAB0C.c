@@ -5,6 +5,7 @@
  * +0x150 of arg1; an entry shows when its bit 0 is set or its 14-bit count is
  * not zero), with the frame, the captions and the page number.
  */
+#include "unk_lobby.h"
 #include "unk_ui.h"
 
 typedef signed char s8;
@@ -15,7 +16,7 @@ typedef int s32;
 
 extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
-extern s32 D_09B22D70;
+extern Unk09B22D70 *D_09B22D70;
 extern u16 D_09B05580;
 extern u16 D_09B05582;
 extern u16 D_09B05584;
@@ -34,7 +35,7 @@ extern void func_08890E08(char *, s8);
 extern void func_08890E38(char *, s8);
 extern void func_08891474(char *, s16, s16, char *, ...);
 extern void func_088FC088(char *, s32, s32, char *, s32);
-extern char *func_09A7B790(s32, u16);
+extern char *func_09A7B790(Unk09B22D70 *, u16);
 
 void func_088FAB0C(char *arg0, char *arg1, s32 arg2) {
     Unk089CBBEC *temp;

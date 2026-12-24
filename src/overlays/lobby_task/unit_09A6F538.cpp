@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A6F538_lobby_task.
  * Owns the pointer to member at 0x09B03600 ({0, -1, func_09A6DDD0_lobby_task}).
  */
+#include "unk_lobby.h"
 #include "unk_main.h"
 #include "unk_game.h"
 
@@ -23,14 +24,14 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern char *D_09CFBC28;
-extern char *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u16 D_09B052EE_lobby_task;
 
 extern u16 func_0884FB6C(Unk089CC438 *);
 extern void func_088906DC(Unk08A631A0 *);
 extern void func_09A789F8_lobby_task(char *);
-extern char *func_09A7B790_lobby_task(char *, u16);
-extern void func_09A7BA50_lobby_task(char *, s32);
+extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
+extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
 extern void func_09C2B278(char *);
 extern void func_09C2B730(char *, u8, char *, u8);
 extern void func_09C2B998(char *);
@@ -50,7 +51,7 @@ extern "C" void func_09A6F538_lobby_task(char *arg0) {
         if (pad & 0x4000) {
             func_09C2B998(D_09CFBC28);
             func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 6);
-            *(u8 *)(D_09B22D70_lobby_task + 0x8) = 0;
+            D_09B22D70_lobby_task->unk8 = 0;
             *(s32 *)D_09B22D70_lobby_task = 0;
             func_088906DC(D_08A631A0);
             func_09A789F8_lobby_task(arg0);

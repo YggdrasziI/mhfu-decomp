@@ -1,6 +1,7 @@
 /* unit_09ABB6B8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ABB6B8_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_main.h"
 #pragma optimize_for_size off
 
@@ -264,7 +265,7 @@ extern Global *D_089CC438;
 extern s32 D_09A4F0C4;
 extern Unk08A631A0 *D_08A631A0;
 extern char D_09B08B90_lobby_task[];
-extern s32 D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern s32 D_09B23A98_lobby_task;
 
 extern void func_08863E70(char *, s32, s32, s32, s32);
@@ -272,7 +273,7 @@ extern void func_08865648(Obj *);
 extern void func_08865BD0(Obj *);
 extern char *func_088DCEBC(s32, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern void func_09A95938_lobby_task(s32, Obj *);
+extern void func_09A95938_lobby_task(Unk09B22D70 *, Obj *);
 extern void func_09ABA240_lobby_task(Obj *, s32);
 extern void func_09ABC588_lobby_task(Obj *);
 extern void func_09ABC9E0_lobby_task(Obj *);

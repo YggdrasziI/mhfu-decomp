@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A77168_lobby_task.
  * Owns the pointer to member at 0x09B03A40 ({0, -1, func_09A6DDD0_lobby_task}).
  */
+#include "unk_lobby.h"
 #include "unk_camera.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
@@ -28,7 +29,7 @@ extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_089CC01C;
 extern char *D_09B23A98_lobby_task;
-extern char *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 
 extern char *func_088DCEBC(s32, s32);
 extern void func_09C2A828(char *);
@@ -97,7 +98,7 @@ void func_09A77168_lobby_task(char *arg0) {
         break;
     case 4:
         if ((u8)busy() == 0) {
-            *(u8 *)(D_09B22D70_lobby_task + 8) = 0;
+            D_09B22D70_lobby_task->unk8 = 0;
             *(s32 *)D_09B22D70_lobby_task = 0;
             *(s32 *)(arg0 + 0x1C) = 0;
             {

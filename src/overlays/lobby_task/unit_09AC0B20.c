@@ -1,6 +1,8 @@
 /* unit_09AC0B20: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AC0B20_lobby_task.
  */
+#include "unk_lobby.h"
+
 /* Villager that turns by a fixed angle, talks, then turns back. */
 typedef int s32;
 typedef short s16;
@@ -37,13 +39,13 @@ typedef struct Npc {
     s16 turnTime; /* 0x504 */
 } Npc;
 
-extern char *D_09B22D70_lobby_task;
-extern u8 func_09A9F6B0_lobby_task(char *, Npc *);
+extern Unk09B22D70 *D_09B22D70_lobby_task;
+extern u8 func_09A9F6B0_lobby_task(Unk09B22D70 *, Npc *);
 extern void func_09ABD108_lobby_task(Npc *, s32, s32, s32, s32);
 extern void func_09ABD3B8_lobby_task(Npc *, s32, u16);
 
 void func_09AC0B20_lobby_task(Npc *p) {
-    char *talk = D_09B22D70_lobby_task;
+    Unk09B22D70 *talk = D_09B22D70_lobby_task;
 
     switch (p->step) {
     case 0:

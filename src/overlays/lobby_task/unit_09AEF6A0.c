@@ -1,6 +1,7 @@
 /* unit_09AEF6A0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AEF6A0_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_game.h"
 
 /* Starts the conversation that fits the speaker's type (+0x480). */
@@ -108,11 +109,11 @@ typedef struct {
 } Save;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern s32 D_09CFB798;
 extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern u8 func_09C19080(s32, u16);
-extern void func_09A9F840_lobby_task(char *, s32, s32);
+extern void func_09A9F840_lobby_task(Unk09B22D70 *, s32, s32);
 
 void func_09AEF6A0_lobby_task(Menu *m, u8 *npc) {
     switch (npc[0x480]) {

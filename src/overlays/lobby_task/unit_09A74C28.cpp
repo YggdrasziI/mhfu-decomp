@@ -1,6 +1,7 @@
 /* unit_09A74C28: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A74C28_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -25,7 +26,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern char *D_089CC01C;
 extern s32 D_09A4F0C4;
-extern char *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Rec10 D_09B03870_lobby_task[];
 extern char *func_088DCEBC(s32, s32);
 extern void func_0884D790(char *, s16, s32);
@@ -56,7 +57,7 @@ extern "C" void func_09A74C28_lobby_task(char *arg0) {
             char *pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
 
             if (pl != 0) {
-                func_088DA940((UnkObj_A *)pl, &D_09B03870_lobby_task[*(s32 *)D_09B22D70_lobby_task - 0x2F]);
+                func_088DA940((UnkObj_A *)pl, &D_09B03870_lobby_task[D_09B22D70_lobby_task->unk0 - 0x2F]);
                 func_09AAF0B0_lobby_task((UnkObj_A *)pl, 0, 0, 0);
                 *(s32 *)(pl + 0x2F4) = 0;
             }
@@ -66,7 +67,7 @@ extern "C" void func_09A74C28_lobby_task(char *arg0) {
         break;
     case 2:
         if (busy() == 0) {
-            *(u8 *)(D_09B22D70_lobby_task + 0x8) = 0;
+            D_09B22D70_lobby_task->unk8 = 0;
             *(s32 *)D_09B22D70_lobby_task = 0;
             STATE(arg0) = 0;
             {

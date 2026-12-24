@@ -10,6 +10,7 @@
  * initialiser does not give that copy, so they are read as externs through a
  * float view and stay in the data piece.
  */
+#include "unk_lobby.h"
 #include "unk_ui.h"
 #pragma optimize_for_size off
 
@@ -42,7 +43,7 @@ typedef struct {
 
 extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
-extern s32 D_09B22D70;
+extern Unk09B22D70 *D_09B22D70;
 extern u16 D_09B055CE;
 extern u16 D_09B05582;
 extern s32 D_089B81F8[];
@@ -65,7 +66,7 @@ extern void func_08890E08(char *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E38(char *, s8);
-extern char *func_09A7B790(s32, u16);
+extern char *func_09A7B790(Unk09B22D70 *, u16);
 extern void func_08827918(Unk089CBBEC *, s32, s32, char *, s32, s32);
 extern void func_0882DCB0(Unk089CBBEC *, u16, u16, u16, u16, u8, s32);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);

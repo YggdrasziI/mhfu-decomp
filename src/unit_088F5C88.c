@@ -9,6 +9,7 @@
  *
  * Optimized for speed: the loops step pointers and are tested at the bottom.
  */
+#include "unk_lobby.h"
 #include "unk_main.h"
 #include "unk_ui.h"
 #pragma optimize_for_size off
@@ -74,7 +75,7 @@ extern char D_089B8554;
 extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
 extern Unk08A631A0 *D_08A631A0;
-extern s32 D_09B22D70;
+extern Unk09B22D70 *D_09B22D70;
 extern u16 D_09B055A2;
 extern u16 D_09B056D0[];
 extern u16 D_09B05A18[];
@@ -88,7 +89,7 @@ extern void func_0882E6F0(Unk089CBBEC *, u16, u16, u16, u8);
 extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
 extern void func_08890E08(char *, s8);
 extern void func_08891474(char *, s16, s16, char *, ...);
-extern char *func_09A7B790(s32, u16);
+extern char *func_09A7B790(Unk09B22D70 *, u16);
 
 
 typedef struct {

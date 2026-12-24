@@ -1,6 +1,7 @@
 /* unit_09A80560: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A80560_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_ui.h"
 
 /* Draws the shop window on the display list `arg1`: the page of the current step, then the
@@ -15,7 +16,7 @@ typedef int s32;
 
 extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
-extern char *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 
 extern void func_08890E08(char *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
@@ -98,10 +99,10 @@ void func_09A80560_lobby_task(char *arg0, s32 arg1) {
                 break;
             }
             if (*(s8 *)(arg0 + 0x22) != 0) {
-                func_09AEC6A0_lobby_task(D_09B22D70_lobby_task + 0xA888, *(s16 *)(arg0 + 0x40),
+                func_09AEC6A0_lobby_task(D_09B22D70_lobby_task->unkA888, *(s16 *)(arg0 + 0x40),
                                          flags | 0x18 | (*(s16 *)(arg0 + 0x36) & 7) | 0x20, layer);
             } else {
-                func_09AEC6A0_lobby_task(D_09B22D70_lobby_task + 0xA888, *(s16 *)(arg0 + 0x40), flags | 0x10, layer);
+                func_09AEC6A0_lobby_task(D_09B22D70_lobby_task->unkA888, *(s16 *)(arg0 + 0x40), flags | 0x10, layer);
             }
             break;
         case 5: {

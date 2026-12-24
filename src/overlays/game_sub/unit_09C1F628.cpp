@@ -6,16 +6,17 @@
  * test (__ptmf_test) and the copy. C is a placeholder class; its member
  * resolves to func_09C1F8A0_game_sub through config/ULES01213/game_sub.aliases.ld.
  */
+#include "unk_lobby.h"
 
 typedef int s32;
 typedef unsigned char u8;
 struct C { void func_09C1F8A0_game_sub(); };
 typedef void (C::*PMF)();
 extern "C" {
-extern char *D_09B22D70;
+extern Unk09B22D70 *D_09B22D70;
 void func_09C1F628_game_sub(char *arg0) {
-    *(u8 *)(D_09B22D70 + 0x8) = 1;
-    *(s32 *)(D_09B22D70 + 0x0) = 0x3F;
+    D_09B22D70->unk8 = 1;
+    D_09B22D70->unk0 = 0x3F;
     PMF pm = &C::func_09C1F8A0_game_sub;
     if (pm) {
         *(PMF *)(arg0 + 0x308) = pm;

@@ -1,6 +1,7 @@
 /* unit_09A631A8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A631A8_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_net.h"
 #include "unk_game.h"
 
@@ -25,13 +26,13 @@ extern s32 D_08A62C6C;
 extern s32 D_08A62C74;
 extern Unk09A0B544 *D_09A0B544;
 extern char *D_09A0FDC4;
-extern s32 D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u8 D_09B02D38_lobby_task[];
 
 extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_09A78F30_lobby_task(char *, s8);
-extern char *func_09A7B7D0_lobby_task(s32, s32);
-extern void func_09A7B7F0_lobby_task(s32, s32, s32);
+extern char *func_09A7B7D0_lobby_task(Unk09B22D70 *, s32);
+extern void func_09A7B7F0_lobby_task(Unk09B22D70 *, s32, s32);
 
 static inline s32 is_on(char *r) {
     return (*(u8 *)(r + 2) & 1) != 0;

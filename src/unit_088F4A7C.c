@@ -9,6 +9,7 @@
  * (seven offsets and 2 bytes of padding, then seven rows of five offsets and
  * 2 bytes of padding).
  */
+#include "unk_lobby.h"
 #include "unk_main.h"
 #include "unk_ui.h"
 #pragma optimize_for_size off
@@ -23,7 +24,7 @@ typedef unsigned int u32;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
-extern s32 D_09B22D70;
+extern Unk09B22D70 *D_09B22D70;
 extern u16 D_089B841C;
 extern u16 D_089B841E;
 extern u16 D_089B8428;
@@ -68,7 +69,7 @@ extern void func_08890E38(char *, s32);
 extern s32 func_08890E48(char *, char *);
 extern void func_088912BC(char *, s16, s16, char *);
 extern void func_08891474(char *, s16, s16, char *, ...);
-extern char *func_09A7B790(s32, u16);
+extern char *func_09A7B790(Unk09B22D70 *, u16);
 
 typedef struct {
     char pad0[0xA730];

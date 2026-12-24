@@ -1,6 +1,7 @@
 /* unit_09A92560: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A92560_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -39,7 +40,7 @@ typedef struct Menu {
 } Menu;
 
 extern Unk089CC438 *D_089CC438;
-extern s32 D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
 extern char D_09B04C38_lobby_task[];
@@ -68,7 +69,7 @@ extern void func_08825DA8(Unk089CBBEC *);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E38(char *, s8);
 extern void func_0882F580(Unk089CBBEC *, char *, char *, s32, s32, s32);
-extern char *func_09A7B790_lobby_task(s32, u16);
+extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern s16 func_08853064(Unk089CC438 *, char *, s16, s16);
 extern u8 func_09A91D10_lobby_task(Menu *, u8);
 extern u8 func_09A91D68_lobby_task(Menu *, u16);

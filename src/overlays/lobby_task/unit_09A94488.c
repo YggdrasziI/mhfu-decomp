@@ -1,6 +1,7 @@
 /* unit_09A94488: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A94488_lobby_task.
  */
+#include "unk_lobby.h"
 
 /* Leaves the dialogue: resets the menu object and the local state. */
 
@@ -11,11 +12,11 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern char *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 
 void func_09A94488_lobby_task(char *arg0) {
-    *(s8 *)(D_09B22D70_lobby_task + 8) = 0;
+    D_09B22D70_lobby_task->unk8 = 0;
     *(s32 *)D_09B22D70_lobby_task = 0;
-    *(s16 *)(D_09B22D70_lobby_task + 0x1A) = 0x14;
+    D_09B22D70_lobby_task->unk1A = 0x14;
     *(s8 *)arg0 = 0;
 }

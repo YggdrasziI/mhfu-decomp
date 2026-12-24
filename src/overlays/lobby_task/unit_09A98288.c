@@ -1,6 +1,7 @@
 /* unit_09A98288: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A98288_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -16,26 +17,6 @@ typedef struct {
     u16 r2;
     u16 r4;
 } Ent;
-
-typedef struct {
-    /* 0x00 */ s32 state;
-    /* 0x04 */ s32 sub;
-    /* 0x08 */ u8 f8;
-    /* 0x09 */ u8 pad9[0x13];
-    /* 0x1C */ u8 f1C;
-    /* 0x1D */ u8 pad1D[0xF];
-    /* 0x2C */ s32 text;
-    /* 0x30 */ s32 w30;
-    /* 0x34 */ s32 w34;
-    /* 0x38 */ u8 f38;
-    /* 0x39 */ s8 step;
-    /* 0x3A */ u8 f3A;
-    /* 0x3B */ u8 kind;
-    /* 0x3C */ u16 id;
-    /* 0x3E */ u16 h3E;
-    /* 0x40 */ u8 pad40[0x12D64];
-    /* 0x12DA4 */ Ent ent[1];
-} Talk;
 
 typedef struct {
     u16 x;
@@ -93,7 +74,7 @@ extern void func_08890DE8(char *, s8, u8);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_08891474(char *, s16, s16, char *, ...);
 
-void func_09A98288_lobby_task(Talk *p, char *a1) {
+void func_09A98288_lobby_task(Unk09B22D70 *p, char *a1) {
     Box box;
     Unk089CBBEC *g;
     u8 *rec;
@@ -102,9 +83,9 @@ void func_09A98288_lobby_task(Talk *p, char *a1) {
     s32 total;
     u16 id;
 
-    switch (p->sub) {
+    switch (p->unk4) {
     case 0x53:
-    if (p->w34 >= 0 && p->w34 < 0x80) {
+    if (p->unk2C.unk8 >= 0 && p->unk2C.unk8 < 0x80) {
         return;
     }
     box.x = D_09B063D8_lobby_task;
@@ -124,8 +105,8 @@ void func_09A98288_lobby_task(Talk *p, char *a1) {
     func_08825DA8(g);
     n = 0;
     color = 0;
-    if (p->ent[0].id != 0) {
-        total = p->ent[0].r2 + p->ent[0].r4;
+    if (p->unk12DA4[0].unk0 != 0) {
+        total = p->unk12DA4[0].unk2 + p->unk12DA4[0].unk4;
         if (total > 0) {
             n = 1;
             if (total >= D_089CC438->unk4A0.unk69254.unk8[*(u16 *)(a1 + 0x1E6)].unk12.unk0[1]) {
@@ -133,10 +114,10 @@ void func_09A98288_lobby_task(Talk *p, char *a1) {
             }
         }
     }
-    func_0883DF88(D_089CBBEC, 0, color, 2, p->ent, n);
+    func_0883DF88(D_089CBBEC, 0, color, 2, (Ent *)&p->unk12DA4, n);
     func_0882FC50(D_089CBBEC, &box, 0, 0xFF);
     if (n != 0) {
-        id = p->ent[0].id;
+        id = p->unk12DA4[0].unk0;
         if (id != 0) {
             func_088920A8(D_08A631A8, (s16)(box.tx + 0x2A), box.ty, D_09B063F0_lobby_task, func_08851534(D_089CC438, id));
             func_0882E2C0(D_089CBBEC, id, box.tx, box.ty, 0x20, 0x20, 1, 0xFF);

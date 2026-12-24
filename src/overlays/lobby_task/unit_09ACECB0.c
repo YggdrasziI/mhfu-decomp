@@ -1,6 +1,7 @@
 /* unit_09ACECB0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ACECB0_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -144,14 +145,14 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
 
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
-extern char *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern char *D_09CFB898;
 extern char *func_088DCEBC(s32, s32);
 extern u8 func_08864348(char *, s32, f32);
 extern void func_08865A64(UnkObj_A *, s32);
 extern void func_08865A9C(UnkObj_A *, s32);
 extern s32 func_09C1B698(char *, s32);
-extern u8 func_09A9F6B0_lobby_task(char *, UnkObj_A *);
+extern u8 func_09A9F6B0_lobby_task(Unk09B22D70 *, UnkObj_A *);
 extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
 extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, u16);
 extern void func_09ABE318_lobby_task(char *);
@@ -178,7 +179,7 @@ static inline s32 heading(Vec *pos, char *self) {
 /* Step machine (+0x1D5) of a hall character: walks, turns and talks according
  * to the kind returned by func_09C1B698. */
 void func_09ACECB0_lobby_task(char *self) {
-    char *obj = D_09B22D70_lobby_task;
+    Unk09B22D70 *obj = D_09B22D70_lobby_task;
     char *p;
     s32 id;
     Vec pos;
@@ -381,11 +382,11 @@ void func_09ACECB0_lobby_task(char *self) {
         }
         break;
     case 0x66:
-        if (*(u16 *)(obj + 0x3C) == 0xA || *(u16 *)(obj + 0x3C) == 0xB || *(u16 *)(obj + 0x3C) == 0x1D) {
+        if (obj->unk2C.unk10 == 0xA || obj->unk2C.unk10 == 0xB || obj->unk2C.unk10 == 0x1D) {
             func_09ABD108_lobby_task((UnkObj_A *)self, 0x444, 4, 0, 0);
             STEP(self) = 0x67;
         }
-        if (*(u16 *)(obj + 0x3C) >= 0xC && *(u16 *)(obj + 0x3C) < 0x1C) {
+        if (obj->unk2C.unk10 >= 0xC && obj->unk2C.unk10 < 0x1C) {
             func_09ABD108_lobby_task((UnkObj_A *)self, 0x433, 4, 0, 0);
             STEP(self) = 0x68;
         }
@@ -403,10 +404,10 @@ void func_09ACECB0_lobby_task(char *self) {
         }
         break;
     case 0x68:
-        if (*(u16 *)(obj + 0x3C) == 0x1C) {
+        if (obj->unk2C.unk10 == 0x1C) {
             func_09ABD108_lobby_task((UnkObj_A *)self, 0x42F, 6, 0, 0);
             STEP(self) = 0x69;
-        } else if (*(u16 *)(obj + 0x3C) == 0x1E) {
+        } else if (obj->unk2C.unk10 == 0x1E) {
             func_09ABD108_lobby_task((UnkObj_A *)self, 0x3E9, 8, 0, 0);
             *(s32 *)(self + 0x414) = 8;
             STEP(self) = 0x6A;
@@ -419,7 +420,7 @@ void func_09ACECB0_lobby_task(char *self) {
         break;
     case 0x69:
         if (func_08864348(self + 0x80, 0, 90.0f)) {
-            if (*(u16 *)(obj + 0x3C) == 0x1C) {
+            if (obj->unk2C.unk10 == 0x1C) {
                 func_09ABD108_lobby_task((UnkObj_A *)self, 0x444, 4, 0, 0);
                 STEP(self) = 0x67;
             } else {

@@ -1,6 +1,7 @@
 /* unit_09AC8848: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AC8848_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_main.h"
 #include "unk_game.h"
 #pragma exceptions off
@@ -41,11 +42,6 @@ typedef struct Actor {
     /* 0x4F4 */ s16 unk4F4;
 } Actor;
 
-typedef struct Talk {
-    char pad0[0x1C];
-    /* 0x01C */ u8 unk1C;
-} Talk;
-
 struct VObj {
     virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14();
     virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24();
@@ -62,7 +58,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern Node *D_09B09C34_lobby_task;
-extern Talk *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern s32 D_09A4F0C4;
 extern VObj *func_088DCEBC(s32, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
@@ -72,7 +68,7 @@ extern void func_09ABD3B8_lobby_task(Actor *, s32, u16);
 extern void func_09C97E60(Actor *, s32);
 
 void func_09AC8848_lobby_task(Actor *self) {
-    Talk *t = D_09B22D70_lobby_task;
+    Unk09B22D70 *t = D_09B22D70_lobby_task;
     VObj *p;
 
     if (self->unk1D5 < 3) {

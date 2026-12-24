@@ -1,6 +1,7 @@
 /* unit_09C1D7C0: 0x09C1D7C0-0x09C1D978, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1D7C0_game_sub.
  */
+#include "unk_lobby.h"
 #include "unk_ui.h"
 
 /* unit_09C1D7C0: 0x09C1D7C0-0x09C1D978, overlay game_sub.ovl (ULES01213)
@@ -31,11 +32,11 @@ typedef struct {
 extern Group D_09CCFA30_game_sub[];
 extern u16 D_09B04FF8[];
 extern u16 D_09B04F20[];
-extern s32 D_09B22D70;
+extern Unk09B22D70 *D_09B22D70;
 extern Unk089CBBEC *D_089CBBEC;
 extern char D_09CCFFD8_game_sub[];
 extern char D_09CCFFE0_game_sub[];
-extern char *func_09A7B790(s32, u16);
+extern char *func_09A7B790(Unk09B22D70 *, u16);
 extern u8 func_088307BC(Unk089CBBEC *, char *);
 extern u8 func_08830850(Unk089CBBEC *, char *);
 extern int sprintf(char *, char *, ...);

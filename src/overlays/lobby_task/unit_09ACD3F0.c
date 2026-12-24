@@ -1,6 +1,7 @@
 /* unit_09ACD3F0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ACD3F0_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_main.h"
 #include "unk_objects.h"
 
@@ -15,10 +16,10 @@ extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, u16);
 extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
 extern Unk08A631A0 *D_08A631A0;
 extern char D_09B09DE0_lobby_task[];
-extern char *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 
 void func_09ACD3F0_lobby_task(UnkObj_A *self) {
-    char *state = D_09B22D70_lobby_task;
+    Unk09B22D70 *state = D_09B22D70_lobby_task;
 
     switch (self->unk1D6) {
     case 0:

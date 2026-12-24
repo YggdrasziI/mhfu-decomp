@@ -1,3 +1,4 @@
+#include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -60,11 +61,11 @@ extern u16 D_089ACC44[];
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
-extern char *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern char *D_09B23820_lobby_task;
 
 extern void func_08890DE8(char *, s8, u8);
-extern char *func_09A7B790_lobby_task(char *, u16);
+extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern void func_0889198C(char *, s32, s32, s32, s32, char *, s16, s16);
 extern void func_08890E38(char *, s8);
 extern void func_08890E40(char *, s8);
@@ -73,7 +74,7 @@ extern void func_0882DCA0(Unk089CBBEC *, u16, u16, u16, u16, s32);
 extern s16 func_08853004(Unk089CC438 *, char *, s16, s16);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern int strcat(char *, char *);
-extern void func_09A7BF18_lobby_task(char *, s32, char *);
+extern void func_09A7BF18_lobby_task(Unk09B22D70 *, s32, char *);
 extern s8 func_09A884C8_lobby_task(char *, char *);
 extern void func_09A89388_lobby_task(char *, u16, u16, u16 *);
 extern char *func_09A8F988_lobby_task(char *);

@@ -1,6 +1,7 @@
 /* unit_09AE6C08: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE6C08_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -46,7 +47,7 @@ extern LayoutS D_09B0B012_lobby_task[];
 extern LayoutS D_09B0B014_lobby_task[];
 extern LayoutS D_09B0B016_lobby_task[];
 extern Style D_09B0B028_lobby_task[];
-extern char *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 
 extern void func_08819450(Unk089CBBEC *, u16, s16, s16, s32);
 extern void func_0882DCA0(Unk089CBBEC *, u16, u16, s32, s32, s32);
@@ -57,7 +58,7 @@ extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E38(char *, s8);
 extern void func_088920A8(char *, s16, s16, char *, ...);
-extern char *func_09A7B790_lobby_task(char *, u16);
+extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 
 static inline u8 has_flag(u32 x, u32 k) {
     return (x & k) != 0;

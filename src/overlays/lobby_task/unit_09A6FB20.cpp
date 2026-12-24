@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A6FB20_lobby_task.
  * Owns the pointer to member at 0x09B03630 ({0, -1, func_09A71338_lobby_task}).
  */
+#include "unk_lobby.h"
 #include "unk_net.h"
 #include "unk_main.h"
 #include "unk_quest.h"
@@ -35,7 +36,7 @@ extern Unk09A0B544 *D_09A0B544;
 extern char *D_09A1FDDC;
 extern Unk09A44C60 *D_09A44C60;
 extern s32 D_09A4F0C4;
-extern char *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern char *D_09B23690_lobby_task;
 
 extern void func_08828884(Unk089CBBEC *);
@@ -54,7 +55,7 @@ extern void func_088DB534(s32, u8);
 extern void func_088DBA0C(s32, s32);
 extern void func_088DBE70(s32, s32);
 extern char *func_088DCEBC(s32, s32);
-extern void func_09A7B7F0_lobby_task(char *, s32, s32);
+extern void func_09A7B7F0_lobby_task(Unk09B22D70 *, s32, s32);
 extern void func_09A7C898_lobby_task(char *);
 extern void func_09AE8C40_lobby_task(char *);
 }
@@ -97,12 +98,12 @@ extern "C" void func_09A6FB20_lobby_task(char *arg0) {
         }
         func_08870D30(D_08A62C7C);
         func_088553DC(D_089CC438);
-        *(u8 *)(D_09B22D70_lobby_task + 0x12D98) = 0;
+        D_09B22D70_lobby_task->unk12D98 = 0;
         func_08828884(D_089CBBEC);
-        func_09AE8C40_lobby_task(D_09B22D70_lobby_task + 0x2890 + 0x7FF8);
+        func_09AE8C40_lobby_task(D_09B22D70_lobby_task->unkA888);
         STATE(arg0) = 0;
         func_088906DC(D_08A631A0);
-        *(s32 *)(D_09B22D70_lobby_task + 0x24) = 5;
+        D_09B22D70_lobby_task->unk24 = 5;
         {
             PMF pm = &C::func_09A71338_lobby_task;
 

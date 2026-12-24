@@ -1,6 +1,7 @@
 /* unit_09A7A458: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A7A458_lobby_task.
  */
+#include "unk_lobby.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -13,7 +14,7 @@ typedef struct Node {
     short rank;        /* 0x2FC */
 } Node;
 
-void func_09A7A458_lobby_task(char *arg0, Node **arg1, Node *arg2) {
+void func_09A7A458_lobby_task(Unk09B22D70 *arg0, Node **arg1, Node *arg2) {
     Node *first = *arg1;
     Node *cur;
     Node *prev;

@@ -5,6 +5,7 @@
  * .rodata: the jump tables of the two switches (jtbl_08931018, 36 entries;
  * jtbl_089310A8, 6 entries).
  */
+#include "unk_lobby.h"
 #include "unk_net.h"
 #include "unk_main.h"
 #include "unk_ui.h"
@@ -22,7 +23,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern s32 D_09A4F0C4;
 extern char *D_08A631A8;
 extern Unk09A0B544 *D_09A0B544;
-extern s32 D_09B22D70;
+extern Unk09B22D70 *D_09B22D70;
 extern s32 D_09CFB798;
 extern s32 D_09CFB898;
 extern s32 D_09CFBBF0;
@@ -88,8 +89,8 @@ extern void func_08825DA8(Unk089CBBEC *);
 extern void func_08890E38(char *, s8);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890DFC(char *, s16, s16);
-extern char *func_09A7B790(s32, u16);
-extern char *func_09A7B7D0(s32, u16);
+extern char *func_09A7B790(Unk09B22D70 *, u16);
+extern char *func_09A7B7D0(Unk09B22D70 *, u16);
 extern void func_0889134C(char *, char *, ...);
 extern void func_08891474(char *, s16, s16, char *, ...);
 extern s32 func_08890E48(char *, char *);
@@ -99,7 +100,7 @@ extern u8 func_09C19580(s32, u16);
 extern u8 func_09C1B868(s32);
 extern u8 func_09C1B888(s32);
 extern s32 func_09A62E58(s32, u8);
-extern s32 func_09A7BFA8(s32);
+extern s32 func_09A7BFA8(Unk09B22D70 *);
 extern u8 func_0885057C(Unk089CC438 *);
 extern s32 func_09C294B8(s32);
 extern s32 func_09C294F8(s32, u16);

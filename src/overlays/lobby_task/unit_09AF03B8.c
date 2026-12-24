@@ -1,6 +1,7 @@
 /* unit_09AF03B8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AF03B8_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_game.h"
 
 /* Yes / no choice (+0x8, 0 is yes): 0 yes, 3 no, 2 while choosing. */
@@ -108,9 +109,9 @@ typedef struct {
 } Save;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern s32 func_0884FB6C(Unk089CC438 *);
-extern void func_09A7BA50_lobby_task(char *, s32);
+extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
 
 s32 func_09AF03B8_lobby_task(Menu *m) {
     u16 pad = func_0884FB6C(D_089CC438);

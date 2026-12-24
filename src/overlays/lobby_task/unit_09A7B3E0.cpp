@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A7B3E0_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_main.h"
 
 typedef signed int s32;
@@ -16,18 +17,6 @@ typedef struct V34 {
     virtual void vfunc_34(u16, s32, s32, s32, s32, s32); virtual s32 vfunc_38();
 } V34;
 
-typedef struct Obj {
-    char pad[0x12D8C];
-    s32 buf;        /* +0x12D8C */
-    char pad90[2];
-    u8 state92;     /* +0x12D92 */
-    u8 state93;     /* +0x12D93 */
-    u16 id94;       /* +0x12D94 */
-    u16 id96;       /* +0x12D96 */
-    u8 unk98;
-    u8 state99;     /* +0x12D99 */
-} Obj;
-
 extern "C" {
 
 extern V34 *D_089CC434;
@@ -40,28 +29,28 @@ extern s32 func_08898694(s32, s32, s32);
 extern Unk08A631A0 *D_08A631A0;
 extern u16 D_09B03F18_lobby_task[];
 
-u8 func_09A7B3E0_lobby_task(Obj *p) {
+u8 func_09A7B3E0_lobby_task(Unk09B22D70 *p) {
     u16 id;
     u8 r;
 
     r = 0;
-    switch (p->state93) {
+    switch (p->unk12D93) {
     case 0:
         id = D_09B03F18_lobby_task[D_08A631A0->unkF7A574];
-        if (p->id96 != id) {
+        if (p->unk12D96 != id) {
             if (func_08898898(D_09A0B540, 4)) {
                 func_08898748(D_09A0B540, 4);
             }
             D_089CC434->vfunc_34(id, func_08898694(D_09A0B540, 4, D_089CC434->vfunc_18(id)), -1, 0, 0, 1);
-            p->id96 = id;
-            p->state93++;
+            p->unk12D96 = id;
+            p->unk12D93++;
         } else {
             r = 1;
         }
         break;
     case 1:
         if (D_089CC434->vfunc_38() == 0) {
-            p->state93 = 0;
+            p->unk12D93 = 0;
             r = 1;
         }
         break;

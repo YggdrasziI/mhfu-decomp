@@ -1,6 +1,7 @@
 /* unit_09A93030: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A93030_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -19,24 +20,24 @@ typedef float f32;
 extern s32 D_09A4F0C4;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
-extern char *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 
 extern s32 func_0883095C(Unk089CBBEC *, char *, s32, s32, s32);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern char *func_088DCEBC(s32, s32);
-extern void func_09A7B968_lobby_task(char *);
+extern void func_09A7B968_lobby_task(Unk09B22D70 *);
 extern void func_09A932D0_lobby_task(char *);
 extern s32 func_09A93330_lobby_task(char *);
 extern s32 func_09A93350_lobby_task(char *);
 extern void func_09A93418_lobby_task(char *);
 extern void func_09A93458_lobby_task(char *);
-extern void func_09A95C08_lobby_task(char *, char *);
-extern s32 func_09A9F0C0_lobby_task(char *, s32);
-extern char *func_09A9F420_lobby_task(char *, u16);
-extern void func_09A9F840_lobby_task(char *, s32, s32);
+extern void func_09A95C08_lobby_task(Unk09B22D70 *, char *);
+extern s32 func_09A9F0C0_lobby_task(Unk09B22D70 *, s32);
+extern char *func_09A9F420_lobby_task(Unk09B22D70 *, u16);
+extern void func_09A9F840_lobby_task(Unk09B22D70 *, s32, s32);
 
 void func_09A93030_lobby_task(char *arg0) {
-    char *menu = D_09B22D70_lobby_task;
+    Unk09B22D70 *menu = D_09B22D70_lobby_task;
     char *npc = *(char **)(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x2F4);
 
     switch (*(s8 *)arg0) {
@@ -69,13 +70,13 @@ void func_09A93030_lobby_task(char *arg0) {
         }
         break;
     case 2:
-        *(char **)(menu + 0x30) = func_09A9F420_lobby_task(D_09B22D70_lobby_task, *(u16 *)(menu + 0x3C));
-        func_0883095C(D_089CBBEC, *(char **)(menu + 0x30), -1, 0, 0);
+        *(char **)&menu->unk2C.unk4 = func_09A9F420_lobby_task(D_09B22D70_lobby_task, menu->unk2C.unk10);
+        func_0883095C(D_089CBBEC, ((char *)menu->unk2C.unk4), -1, 0, 0);
         switch (func_09A93350_lobby_task(arg0)) {
         case 0:
             func_09A9F840_lobby_task(menu, 0xA, 0);
             *(s8 *)arg0 = 3;
-            *(s32 *)(menu + 0x34) = -1;
+            menu->unk2C.unk8 = -1;
             break;
         case 3:
             func_09A9F840_lobby_task(menu, 8, 0);

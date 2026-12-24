@@ -1,6 +1,7 @@
 /* unit_09AEC6A0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AEC6A0_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -29,7 +30,7 @@ extern char *D_08A631A8;
 extern char *D_08A62C54;
 extern s32 D_08A62C50;
 extern s32 D_09A4F0C4;
-extern char *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Max D_0899D19B[];
 extern Price D_0899D1A8[];
 extern Box D_09B0B290_lobby_task[];
@@ -90,7 +91,7 @@ extern s32 func_08890E48(char *, char *);
 extern void func_08891474(char *, s16, s16, char *, ...);
 extern void func_088920A8(char *, s16, s16, char *, ...);
 extern char *func_088DCEBC(s32, s32);
-extern char *func_09A7B790_lobby_task(char *, u16);
+extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern u8 func_09ADF4F8_lobby_task(u16, u16, s32);
 extern u8 func_09ADF580_lobby_task(char *, u16, u16, s32);
 extern void func_09AE6C08_lobby_task(char *, u8, u16, s32);
@@ -143,7 +144,7 @@ void func_09AEC6A0_lobby_task(char *arg0, s16 idx, s32 flags, s32 layer) {
         }
     } else {
         equip = (u8)raw;
-        list = D_09B22D70_lobby_task + 0xA92A;
+        list = D_09B22D70_lobby_task->unkA888 + 0xA2;
         if (idx >= 0) {
             idx = idx % 100;
         }
@@ -381,7 +382,7 @@ void func_09AEC6A0_lobby_task(char *arg0, s16 idx, s32 flags, s32 layer) {
                 if (equip == 0) {
                     Item *q = &save->item[idx];
 
-                    func_09AE6C08_lobby_task(D_09B22D70_lobby_task + 0xA888, 1, q->id + 0x18, -1);
+                    func_09AE6C08_lobby_task(D_09B22D70_lobby_task->unkA888, 1, q->id + 0x18, -1);
                 } else {
                     Equip *q = &save->equip[idx];
 

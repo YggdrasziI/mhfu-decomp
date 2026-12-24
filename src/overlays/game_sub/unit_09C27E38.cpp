@@ -1,6 +1,7 @@
 /* unit_09C27E38: 0x09C27E38-0x09C28954, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C27E38_game_sub.
  */
+#include "unk_lobby.h"
 #include "unk_main.h"
 #include "unk_game.h"
 
@@ -32,7 +33,7 @@ typedef struct {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_09B22D70;
+extern Unk09B22D70 *D_09B22D70;
 extern Cand D_09CD0280_game_sub[];
 extern Cand D_09CD0350_game_sub[];
 extern Cand D_09CD0400_game_sub[];
@@ -407,8 +408,8 @@ s32 func_09C27E38_game_sub(s32 a0, s32 a1)
             } else {
                 r = 0x16D;
             }
-            *(u16 *)(D_09B22D70 + 0x12C88) = imax;
-            *(u16 *)(D_09B22D70 + 0x12C8A) = gimax;
+            D_09B22D70->unk12C74.unk14 = imax;
+            D_09B22D70->unk12C74.unk16 = gimax;
             break;
         }
         if (r != 0 && (u8)func_09C289F0_game_sub(a0, r) == 0) {

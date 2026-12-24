@@ -1,6 +1,7 @@
 /* unit_09A69BE8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A69BE8_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_game.h"
 
 /* One input step of the order screen: the confirm key picks a slot, releases it
@@ -42,11 +43,11 @@ typedef struct {
 } Obj;
 
 extern Unk089CC438 *D_089CC438;
-extern s32 D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 
 extern u16 func_0884FB6C(Unk089CC438 *);
-extern void func_09A7BA50_lobby_task(s32, s32);
-extern s32 func_09A7BE60_lobby_task(s32, s32, s32);
+extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
+extern s32 func_09A7BE60_lobby_task(Unk09B22D70 *, s32, s32);
 
 s32 func_09A69BE8_lobby_task(Obj *o)
 {

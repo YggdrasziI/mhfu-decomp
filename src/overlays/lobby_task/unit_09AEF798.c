@@ -1,6 +1,7 @@
 /* unit_09AEF798: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AEF798_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_game.h"
 
 /* Steps of the menu: choice of the list, line, confirmation. 3 when it is left. */
@@ -104,7 +105,7 @@ typedef struct {
 } Save;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u16 D_09B054D0_lobby_task;
 extern u16 D_09B054D2_lobby_task;
 extern u16 D_09B054D4_lobby_task;
@@ -112,9 +113,9 @@ extern u16 D_09B054D6_lobby_task;
 extern u16 D_09B054D8_lobby_task;
 extern u16 D_09B054DE_lobby_task;
 extern u8 func_0884FB38(Unk089CC438 *, s32);
-extern char *func_09A7B790_lobby_task(char *, u16);
+extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern s32 memcmp(void *, void *, s32);
-extern void func_09A7BA50_lobby_task(char *, s32);
+extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
 extern void func_088571F8(Unk089CC438 *, Rec *);
 extern void func_088571E8(Unk089CC438 *);
 extern void func_09AEF768_lobby_task(Menu *);

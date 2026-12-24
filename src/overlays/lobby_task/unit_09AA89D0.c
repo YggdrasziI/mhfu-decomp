@@ -1,6 +1,7 @@
 /* unit_09AA89D0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA89D0_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_ui.h"
 
 typedef signed char s8;
@@ -75,7 +76,7 @@ typedef struct {
 
 extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A62C54;
-extern char *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 
 extern u8 func_088303E8(Unk089CBBEC *, Equip *, s32, Equip *);
 extern void func_0885E950(char *, Equip *, u16);
@@ -119,7 +120,7 @@ void func_09AA89D0_lobby_task(Menu *o) {
             o->flags |= 0x10;
             o->flags &= ~0x40;
             o->unk36 = 0;
-            o->unk38 = func_09AE8CF0_lobby_task(D_09B22D70_lobby_task + 0xA888, o->unk0, &o->unk5E, 9);
+            o->unk38 = func_09AE8CF0_lobby_task(D_09B22D70_lobby_task->unkA888, o->unk0, &o->unk5E, 9);
             o->text = 0;
             break;
         }
@@ -145,7 +146,7 @@ void func_09AA89D0_lobby_task(Menu *o) {
             o->flags |= 0x10;
             o->flags &= ~0x40;
             o->unk36 = 0;
-            o->unk38 = func_09AE8CF0_lobby_task(D_09B22D70_lobby_task + 0xA888, o->unk0, &o->unk5E, 9);
+            o->unk38 = func_09AE8CF0_lobby_task(D_09B22D70_lobby_task->unkA888, o->unk0, &o->unk5E, 9);
             o->text = 0;
             break;
         }

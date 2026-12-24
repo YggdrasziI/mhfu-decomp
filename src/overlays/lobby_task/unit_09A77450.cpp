@@ -1,6 +1,7 @@
 /* unit_09A77450: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A77450_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_camera.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -31,7 +32,7 @@ extern char *D_09A4F060;
 extern s32 D_09A4F0C4;
 extern Rec4 D_09CE4848[];
 extern char *D_09CFBBF0;
-extern char *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern s32 D_09B23A98_lobby_task;
 
 extern char *func_088DCEBC(s32, s32);
@@ -97,7 +98,7 @@ extern "C" void func_09A77450_lobby_task(char *arg0) {
         func_08813560(D_089CBBE4, 0x5D, 0, 0);
         npc = func_09ADC438_lobby_task(D_09B23A98_lobby_task, 0x1B);
         if (npc == 0) {
-            *(s32 *)(D_09B22D70_lobby_task + 0) = 0;
+            D_09B22D70_lobby_task->unk0 = 0;
             *(s32 *)(arg0 + 0x1C) = 0;
             set_state_a(arg0);
             return;
@@ -149,8 +150,8 @@ extern "C" void func_09A77450_lobby_task(char *arg0) {
         break;
     case 303:
         if (busy() == 0) {
-            *(u8 *)(D_09B22D70_lobby_task + 8) = 0;
-            *(s32 *)(D_09B22D70_lobby_task + 0) = 0;
+            D_09B22D70_lobby_task->unk8 = 0;
+            D_09B22D70_lobby_task->unk0 = 0;
             *(s32 *)(arg0 + 0x1C) = 0;
             set_state_b(arg0);
         }

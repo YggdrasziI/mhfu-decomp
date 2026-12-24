@@ -1,3 +1,4 @@
+#include "unk_lobby.h"
 #include "unk_ui.h"
 #pragma optimize_for_size off
 
@@ -50,14 +51,14 @@ extern u16 D_09B05152_lobby_task;
 extern u16 D_09B05228_lobby_task[];
 extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
-extern char *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 
 extern u32 func_0882E7B4(Unk089CBBEC *);
 extern void func_0882BE60(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, s32, s32);
 extern void func_0882B94C(Unk089CBBEC *, u16, u16, u8, u8, u8, u8, s32);
 extern int sprintf(char *, char *, ...);
 extern void func_08890DE8(char *, s8, u8);
-extern char *func_09A7B790_lobby_task(char *, u16);
+extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern void func_0889198C(char *, s16, s16, s32, s8, char *, s16, s16);
 
 #define TXT(id) func_09A7B790_lobby_task(D_09B22D70_lobby_task, id)

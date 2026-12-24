@@ -4,6 +4,7 @@
  * Draws a box with a title, up to three coloured lines of text (0x1C-byte
  * entries) and two button captions.
  */
+#include "unk_lobby.h"
 #include "unk_ui.h"
 
 typedef signed char s8;
@@ -20,7 +21,7 @@ typedef struct {
 
 extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
-extern s32 D_09B22D70;
+extern Unk09B22D70 *D_09B22D70;
 extern u16 D_09B05596;
 extern u16 D_09B055B2;
 extern u16 D_09B055B4;
@@ -39,7 +40,7 @@ extern void func_08890E08(char *, s8);
 extern void func_08890E38(char *, s8);
 extern void func_088912BC(char *, s32, s16, char *);
 extern void func_08891474(char *, s16, s16, char *, ...);
-extern char *func_09A7B790(s32, u16);
+extern char *func_09A7B790(Unk09B22D70 *, u16);
 
 void func_088F61B4(char *arg0, Line *arg1, s8 arg2) {
     Unk089CBBEC *temp;

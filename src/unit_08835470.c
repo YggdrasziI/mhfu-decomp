@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_lobby.h"
 #include "unk_net.h"
 #include "unk_main.h"
 #include "unk_camera.h"
@@ -32,7 +33,7 @@ extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_089CBBE8;
 extern Unk089CBBEC *D_089CBBEC;
 extern u16 D_0893AE68[];
-extern s32 D_09B22D70;
+extern Unk09B22D70 *D_09B22D70;
 extern s32 D_09B23820;
 typedef struct {
     s16 a;
@@ -55,7 +56,7 @@ extern void func_08814674(Unk089CBBE4 *, float *, float *);
 extern s32 func_088167F4(char *, char *);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_088912BC(char *, s16, s16, char *);
-extern s32 func_09A7BFA8(s32);
+extern s32 func_09A7BFA8(Unk09B22D70 *);
 extern char *func_088298E4(Unk089CBBEC *);
 extern s8 func_09A884C8(s32, char *);
 extern u8 func_0889E1BC(Unk09A0B544 *, s32);

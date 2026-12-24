@@ -1,6 +1,7 @@
 /* unit_09A733B0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A733B0_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_camera.h"
 #include "unk_nodes.h"
 #include "unk_objects.h"
@@ -49,7 +50,7 @@ extern Unk09D19760 *D_09D19760;
 extern char *D_09CFB898;
 extern s32 D_09A4F0C4;
 extern VObj **D_09A4F060;
-extern char *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern char *D_09B23A98_lobby_task;
 extern char *func_088DCEBC(s32, s32);
 extern void func_0884D790(char *, s16, s32);
@@ -68,7 +69,7 @@ extern void func_09C1C030(char *);
 extern void func_09C1C0F0(char *, s32);
 extern void func_09C2D2E0(Unk09D19760 *);
 extern void func_09C2D418(Unk09D19760 *);
-extern void func_09A79A60_lobby_task(char *);
+extern void func_09A79A60_lobby_task(Unk09B22D70 *);
 extern void func_09ADB208_lobby_task(char *);
 extern s32 func_09ADB240_lobby_task(char *);
 }
@@ -89,7 +90,7 @@ extern "C" void func_09A733B0_lobby_task(char *arg0) {
     switch (STATE(arg0)) {
     case 0:
         *(s32 *)D_09B22D70_lobby_task = 0x27;
-        *(u8 *)(D_09B22D70_lobby_task + 0x8) = 1;
+        D_09B22D70_lobby_task->unk8 = 1;
         func_09C1C0F0(D_09CFB898, 5);
         func_0884D790(D_089CC01C, 0x10, 0);
         func_08882D20(D_08A62D8C, 1, 0x19EF);

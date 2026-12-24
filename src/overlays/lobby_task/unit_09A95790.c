@@ -1,6 +1,7 @@
 /* unit_09A95790: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A95790_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_camera.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -12,48 +13,30 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct {
-    /* 0x00 */ s32 state;
-    /* 0x04 */ s32 sub;
-    /* 0x08 */ u8 f8;
-    /* 0x09 */ u8 pad9[0x13];
-    /* 0x1C */ u8 f1C;
-    /* 0x1D */ u8 pad1D[0xF];
-    /* 0x2C */ s32 text;
-    /* 0x30 */ s32 w30;
-    /* 0x34 */ s32 w34;
-    /* 0x38 */ u8 f38;
-    /* 0x39 */ s8 step;
-    /* 0x3A */ u8 f3A;
-    /* 0x3B */ u8 kind;
-    /* 0x3C */ u16 id;
-    /* 0x3E */ u16 h3E;
-} Talk;
-
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09CFB798;
 
 extern void *memset(void *, int, unsigned int);
 extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, u16);
-extern void func_09A959A8_lobby_task(Talk *, char *, s32);
+extern void func_09A959A8_lobby_task(Unk09B22D70 *, char *, s32);
 extern void func_088131FC(Unk089CBBE4 *, char *, u8);
 extern void func_09ABE3A8_lobby_task(UnkObj_A *);
 extern u8 func_09C19580(s32, u16);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
-extern s32 func_09A9F320_lobby_task(Talk *, u8);
-extern u16 func_09A9F850_lobby_task(Talk *);
+extern s32 func_09A9F320_lobby_task(Unk09B22D70 *, u8);
+extern u16 func_09A9F850_lobby_task(Unk09B22D70 *);
 
-void func_09A95790_lobby_task(Talk *p, char *a1) {
-    memset(&p->text, 0, 0x14);
-    if (*(u8 *)(a1 + 0x480) == 0x1D && p->f1C != 0) {
+void func_09A95790_lobby_task(Unk09B22D70 *p, char *a1) {
+    memset((s32 *)&p->unk2C, 0, 0x14);
+    if (*(u8 *)(a1 + 0x480) == 0x1D && p->unk1C != 0) {
         return;
     }
-    p->f8 = 1;
+    p->unk8 = 1;
     if ((u32)(*(u8 *)(a1 + 0x299) - 0x70) < 2) {
-        p->state = 6;
+        p->unk0 = 6;
     } else {
-        p->state = 5;
+        p->unk0 = 5;
     }
     func_09ABD3B8_lobby_task((UnkObj_A *)a1, 0, 0x64);
     *(u8 *)(a1 + 0x484) = 0;
@@ -91,16 +74,16 @@ void func_09A95790_lobby_task(Talk *p, char *a1) {
         }
         break;
     case 29:
-        if (p->f1C == 0) {
+        if (p->unk1C == 0) {
             if (func_0884FB38(D_089CC438, 0x1D) == 0) {
-                p->text = func_09A9F320_lobby_task(p, *(u8 *)(a1 + 0x480));
-                p->id = 4;
-                p->w34 = 0;
-                p->f38 = 0;
-                p->kind = *(u8 *)(a1 + 0x480);
-                p->h3E = func_09A9F850_lobby_task(p);
+                *(s32 *)&p->unk2C = func_09A9F320_lobby_task(p, *(u8 *)(a1 + 0x480));
+                p->unk2C.unk10 = 4;
+                p->unk2C.unk8 = 0;
+                p->unk2C.unkC = 0;
+                p->unk2C.unkF = *(u8 *)(a1 + 0x480);
+                p->unk2C.unk12 = func_09A9F850_lobby_task(p);
             }
-            p->state = 0xE;
+            p->unk0 = 0xE;
             func_088131FC(D_089CBBE4, a1, 0);
         }
         break;

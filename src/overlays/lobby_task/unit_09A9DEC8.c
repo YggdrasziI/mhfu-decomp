@@ -1,6 +1,7 @@
 /* unit_09A9DEC8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A9DEC8_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_main.h"
 #include "unk_game.h"
 
@@ -10,28 +11,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
-
-typedef struct {
-    /* 0x00 */ s32 state;
-    /* 0x04 */ s32 sub;
-    /* 0x08 */ u8 f8;
-    /* 0x09 */ u8 pad9[0xB];
-    /* 0x14 */ u8 b14[4];
-    /* 0x18 */ u8 pad18[0x14];
-    /* 0x2C */ char *text;
-    /* 0x30 */ char *line;
-    /* 0x34 */ s32 time;
-    /* 0x38 */ s8 cursor;
-    /* 0x39 */ s8 step;
-    /* 0x3A */ s8 done;
-    /* 0x3B */ u8 kind;
-    /* 0x3C */ u16 id;
-    /* 0x3E */ u16 count;
-    /* 0x40 */ u8 pad40[0x12D64];
-    /* 0x12DA4 */ u16 item;
-    /* 0x12DA6 */ u16 have;
-    /* 0x12DA8 */ u16 stored;
-} Talk;
 
 /* Record of the player at +0x1E6 of the character (0x70 bytes). */
 typedef struct {
@@ -65,9 +44,9 @@ extern u16 func_09C1C900(char *, s32);
 extern s16 *func_09C1C3D8(char *, s32, s32);
 extern s16 *func_09C1C5D0(char *);
 extern u16 func_09C1C610(char *, s32);
-extern void func_09A9ED58_lobby_task(Talk *, char *, s32);
+extern void func_09A9ED58_lobby_task(Unk09B22D70 *, char *, s32);
 
-void func_09A9DEC8_lobby_task(Talk *p, char *a1, s32 a2) {
+void func_09A9DEC8_lobby_task(Unk09B22D70 *p, char *a1, s32 a2) {
     Rec *r;
     s32 idx;
     Unk089CC438_696F4 *lv;
@@ -98,9 +77,9 @@ void func_09A9DEC8_lobby_task(Talk *p, char *a1, s32 a2) {
     if ((u8)func_09C1C360(D_09CFB898, *(u16 *)(a1 + 0x1E6), 0) == 0) {
         if (func_0884FB38(D_089CC438, 0x34) == 0) {
             func_0884FAC4((char *)D_089CC438, 0x34);
-            p->id = 2;
+            p->unk2C.unk10 = 2;
         } else {
-            p->id = 6;
+            p->unk2C.unk10 = 6;
         }
         func_09C1C260(D_09CFB898, *(u16 *)(a1 + 0x1E6), 0);
         return;
@@ -109,31 +88,31 @@ void func_09A9DEC8_lobby_task(Talk *p, char *a1, s32 a2) {
     if (idx == 0) {
         lv = &D_089CC438->unk4A0.unk69254;
         if (lv->unk7 >= 10) {
-            p->state = 0x24;
-            p->sub = 0x51;
-            p->id = 0x9;
-            p->b14[0] = 1;
+            p->unk0 = 0x24;
+            p->unk4 = 0x51;
+            p->unk2C.unk10 = 0x9;
+            p->unk14[0] = 1;
             return;
         }
         if (lv->unk6 >= 10) {
-            p->state = 0x24;
-            p->sub = 0x50;
-            p->id = 0x9;
-            p->b14[0] = 1;
+            p->unk0 = 0x24;
+            p->unk4 = 0x50;
+            p->unk2C.unk10 = 0x9;
+            p->unk14[0] = 1;
             return;
         }
         if (lv->unk5 >= 10) {
-            p->state = 0x24;
-            p->sub = 0x4F;
-            p->id = 0x9;
-            p->b14[0] = 1;
+            p->unk0 = 0x24;
+            p->unk4 = 0x4F;
+            p->unk2C.unk10 = 0x9;
+            p->unk14[0] = 1;
             return;
         }
         if (lv->unk4 >= 10) {
-            p->state = 0x24;
-            p->sub = 0x4E;
-            p->id = 0x9;
-            p->b14[0] = 1;
+            p->unk0 = 0x24;
+            p->unk4 = 0x4E;
+            p->unk2C.unk10 = 0x9;
+            p->unk14[0] = 1;
             return;
         }
     }
@@ -163,26 +142,26 @@ talk:
     if (r->id == 0) {
         r->id = func_09C1C900(D_09CFB898, *(u16 *)(a1 + 0x1E6));
     }
-    p->id = r->id;
+    p->unk2C.unk10 = r->id;
     return;
 
 give:
     func_09C1C260(D_09CFB898, *(u16 *)(a1 + 0x1E6), 2);
-    p->state = 0x24;
-    p->sub = 0x52;
+    p->unk0 = 0x24;
+    p->unk4 = 0x52;
     if (r->h12 == 0) {
         it = func_09C1C3D8(D_09CFB898, *(u16 *)(a1 + 0x1E6), 0);
         r->h12 = *(u16 *)it;
         r->h14 = it[1];
     }
-    p->id = 0xB;
-    p->b14[0] = 1;
+    p->unk2C.unk10 = 0xB;
+    p->unk14[0] = 1;
     return;
 
 trade:
     func_09C1C260(D_09CFB898, *(u16 *)(a1 + 0x1E6), 3);
-    p->state = 0x24;
-    p->sub = 0x53;
+    p->unk0 = 0x24;
+    p->unk4 = 0x53;
     if (r->h12 == 0) {
         it = func_09C1C5D0(D_09CFB898);
         r->h12 = *(u16 *)it;
@@ -191,23 +170,23 @@ trade:
     }
     a = func_0885AED0(D_08A62C50, r->h12);
     n = func_0885C33C(D_08A62C50, r->h12);
-    p->item = r->h12;
-    p->have = a;
-    p->stored = n;
+    p->unk12DA4[0].unk0 = r->h12;
+    p->unk12DA4[0].unk2 = a;
+    p->unk12DA4[0].unk4 = n;
     if (func_09C1C360(D_09CFB898, *(u16 *)(a1 + 0x1E6), 4) == 0) {
-        p->id = func_09C1C610(D_09CFB898, *(u16 *)(a1 + 0x1E6));
+        p->unk2C.unk10 = func_09C1C610(D_09CFB898, *(u16 *)(a1 + 0x1E6));
     } else {
-        p->id = func_09C1C610(D_09CFB898, *(u16 *)(a1 + 0x1E6)) + 8;
+        p->unk2C.unk10 = func_09C1C610(D_09CFB898, *(u16 *)(a1 + 0x1E6)) + 8;
     }
-    p->b14[0] = 1;
-    if (p->have + p->stored < r->h14) {
-        p->cursor = 1;
+    p->unk14[0] = 1;
+    if (p->unk12DA4[0].unk2 + p->unk12DA4[0].unk4 < r->h14) {
+        p->unk2C.unkC = 1;
     }
     return;
 
 ask:
-    p->state = 0x24;
-    p->sub = 0x55;
-    p->id = 0x1D;
-    p->b14[0] = 1;
+    p->unk0 = 0x24;
+    p->unk4 = 0x55;
+    p->unk2C.unk10 = 0x1D;
+    p->unk14[0] = 1;
 }

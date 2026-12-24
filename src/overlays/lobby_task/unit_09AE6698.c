@@ -1,6 +1,7 @@
 /* unit_09AE6698: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE6698_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_ui.h"
 
 typedef signed char s8;
@@ -26,14 +27,14 @@ extern const u16 D_09B05078_lobby_task;
 extern const u16 D_09B0507A_lobby_task;
 extern const u16 D_09B0507C_lobby_task;
 extern const u16 D_09B0507E_lobby_task;
-extern char *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_08838B08(Unk089CBBEC *, s16, s16, s16, s16, u32, s32);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E38(char *, s8);
 extern void func_08891474(char *, s16, s16, char *, ...);
-extern char *func_09A7B790_lobby_task(char *, u16);
+extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 
 void func_09AE6698_lobby_task(char *self, s32 kind) {
     Frame *r = &D_09B0AFC0_lobby_task[kind];

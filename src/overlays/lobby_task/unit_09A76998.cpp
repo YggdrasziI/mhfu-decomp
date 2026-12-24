@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A76998_lobby_task.
  * Owns the pointer to member at 0x09B039F0 ({0, -1, func_09A6DDD0_lobby_task}).
  */
+#include "unk_lobby.h"
 #include "unk_ui.h"
 
 typedef int s32;
@@ -19,7 +20,7 @@ extern "C" {
 
 extern char *D_09CFBBF0;
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 
 extern void func_09C2A410(char *);
 extern void func_08823DB0(Unk089CBBEC *);
@@ -42,7 +43,7 @@ void func_09A76998_lobby_task(char *arg0) {
         }
         break;
     case 2:
-        *(u8 *)(D_09B22D70_lobby_task + 8) = 0;
+        D_09B22D70_lobby_task->unk8 = 0;
         *(s32 *)D_09B22D70_lobby_task = 0;
         *(s32 *)(arg0 + 0x1C) = 0;
         {

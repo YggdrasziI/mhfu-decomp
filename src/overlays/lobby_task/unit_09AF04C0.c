@@ -1,6 +1,7 @@
 /* unit_09AF04C0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AF04C0_lobby_task.
  */
+#include "unk_lobby.h"
 
 /* Carries out the confirmed line: takes the record on, or lets it go. */
 
@@ -129,13 +130,13 @@ typedef struct {
 } Game;
 
 extern Game *D_089CC438;
-extern char *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern char *D_09CFB898;
 extern char *D_09CFBBC8;
 extern char *D_09B23A98_lobby_task;
 extern u8 func_0884FB38(Game *, s32);
 extern s32 memcmp(void *, void *, s32);
-extern void func_09A7BA50_lobby_task(char *, s32);
+extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
 extern void func_0884FBA4(Game *, s32);
 extern void func_09C267D0(char *, Rec *);
 extern s32 func_09C26678(char *);

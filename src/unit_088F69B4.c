@@ -5,6 +5,7 @@
  * six icons with their names, up to 48 two-byte glyphs on a grid of 24
  * columns, a gauge and two counters.
  */
+#include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -27,7 +28,7 @@ extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
 extern char *D_08A62C54;
 extern Unk089CC438 *D_089CC438;
-extern s32 D_09B22D70;
+extern Unk09B22D70 *D_09B22D70;
 extern u16 D_09B0556A;
 extern u16 D_09B0556C;
 extern u16 D_09B0556E;
@@ -65,7 +66,7 @@ extern void func_08891474(char *, s16, s16, char *, ...);
 extern void func_088F4210(char *, s32, s32, s32);
 extern void func_088F4518(char *, s32, s32, s32);
 extern void func_08901924(char *, char *, char *);
-extern char *func_09A7B790(s32, u16);
+extern char *func_09A7B790(Unk09B22D70 *, u16);
 
 void func_088F69B4(char *arg0, char *arg1, s32 arg2) {
     u16 glyph[2];

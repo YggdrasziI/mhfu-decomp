@@ -1,6 +1,7 @@
 /* unit_09A98568: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A98568_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -10,24 +11,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct {
-    /* 0x00 */ s32 state;
-    /* 0x04 */ s32 sub;
-    /* 0x08 */ u8 f8;
-    /* 0x09 */ u8 pad9[0x13];
-    /* 0x1C */ u8 f1C;
-    /* 0x1D */ u8 pad1D[0xF];
-    /* 0x2C */ s32 text;
-    /* 0x30 */ s32 w30;
-    /* 0x34 */ s32 w34;
-    /* 0x38 */ u8 f38;
-    /* 0x39 */ s8 step;
-    /* 0x3A */ u8 f3A;
-    /* 0x3B */ u8 kind;
-    /* 0x3C */ u16 id;
-    /* 0x3E */ u16 h3E;
-} Talk;
-
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09CFB798;
 extern char *D_09B23820_lobby_task;
@@ -35,11 +18,11 @@ extern char *D_09B23820_lobby_task;
 extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern u8 func_09C19580(s32, u16);
 extern u8 func_09C1AC10(s32);
-extern void func_09A95FB8_lobby_task(Talk *, s32);
+extern void func_09A95FB8_lobby_task(Unk09B22D70 *, s32);
 extern void func_09A86290_lobby_task(char *);
 extern void func_09A87260_lobby_task(char *, u8);
 
-void func_09A98568_lobby_task(Talk *p, char *a1, s32 a2) {
+void func_09A98568_lobby_task(Unk09B22D70 *p, char *a1, s32 a2) {
     if (func_0884FB38(D_089CC438, 0x2C) == 0) {
         if (func_0884FB38(D_089CC438, 0x17F) == 0) {
             func_09A95FB8_lobby_task(p, 1);
@@ -89,7 +72,7 @@ void func_09A98568_lobby_task(Talk *p, char *a1, s32 a2) {
         } else {
             func_09A86290_lobby_task(D_09B23820_lobby_task);
             func_09A87260_lobby_task(D_09B23820_lobby_task, 0);
-            p->state = 2;
+            p->unk0 = 2;
         }
     }
 }

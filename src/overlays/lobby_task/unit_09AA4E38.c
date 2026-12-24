@@ -1,6 +1,7 @@
 /* unit_09AA4E38: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA4E38_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_ui.h"
 
 typedef signed char s8;
@@ -56,7 +57,7 @@ typedef struct {
 } Shop;
 
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u16 D_09B04EB8_lobby_task;
 extern u16 D_09B04EC8_lobby_task;
 extern u16 D_09B04ECA_lobby_task;
@@ -70,7 +71,7 @@ extern u16 D_09B04ED8_lobby_task;
 extern u16 D_09B04EDA_lobby_task;
 extern u16 D_09B04EDC_lobby_task;
 extern u16 D_09B04EEA_lobby_task;
-extern char *func_09A7B790_lobby_task(char *, u16);
+extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern u8 func_088303E8(Unk089CBBEC *, Equip *, s32, Equip *);
 extern u8 func_08826EF4(Unk089CBBEC *, char *, Equip *);
 extern u8 func_09AA6678_lobby_task(Shop *, u8, u16);
@@ -138,7 +139,7 @@ void func_09AA4E38_lobby_task(Shop *o) {
         case 2:
             o->flags |= 0x10;
             o->unk36 = 0;
-            o->unk38 = func_09AE8CF0_lobby_task(D_09B22D70_lobby_task + 0x2890 + 0x7FF8, o->owner, &o->next, 9);
+            o->unk38 = func_09AE8CF0_lobby_task(D_09B22D70_lobby_task->unkA888, o->owner, &o->next, 9);
             o->text = 0;
             break;
         }
@@ -159,7 +160,7 @@ void func_09AA4E38_lobby_task(Shop *o) {
         case 2:
             o->flags |= 0x10;
             o->unk36 = 0;
-            o->unk38 = func_09AE8CF0_lobby_task(D_09B22D70_lobby_task + 0x2890 + 0x7FF8, o->owner, &o->next, 9);
+            o->unk38 = func_09AE8CF0_lobby_task(D_09B22D70_lobby_task->unkA888, o->owner, &o->next, 9);
             if (!func_08826EF4(D_089CBBEC, o->owner, &o->next)) {
                 o->unk38 = 0;
             }

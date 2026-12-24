@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A6D7E0_lobby_task.
  * Owns 0x09B033E0-0x09B0341C (.data): four pointers to member, 16 bytes apart.
  */
+#include "unk_lobby.h"
 #include "unk_camera.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -56,7 +57,7 @@ extern char *D_09A4F0D0;
 extern char *D_09CFB798;
 extern char *D_09CFB898;
 extern char *D_09CFBBF0;
-extern char *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern char *D_09B23A98_lobby_task;
 extern void func_08812B1C(Unk089CBBE4 *);
 extern void func_08816BE4(Unk089CBBEC *);
@@ -131,9 +132,9 @@ extern "C" void func_09A6D7E0_lobby_task(char *arg0) {
             *(char **)(func_088DCEBC(D_09A4F0C4, 0) + 0x1AC) = d;
         }
         func_088DB338(D_09A4F0C4);
-        *(s16 *)(D_09B22D70_lobby_task + 0x1A) = 0x14;
-        *(s32 *)(D_09B22D70_lobby_task + 0) = 0;
-        *(u8 *)(D_09B22D70_lobby_task + 8) = 0;
+        D_09B22D70_lobby_task->unk1A = 0x14;
+        D_09B22D70_lobby_task->unk0 = 0;
+        D_09B22D70_lobby_task->unk8 = 0;
         func_09ADBB50_lobby_task(D_09B23A98_lobby_task, MAP_ID((char *)D_089CC438));
         func_08812B1C(D_089CBBE4);
         func_08816BE4(D_089CBBEC);
@@ -205,7 +206,7 @@ extern "C" void func_09A6D7E0_lobby_task(char *arg0) {
     case 1:
         func_09A6DDD0_lobby_task(arg0);
         if (busy() != 1) {
-            *(u8 *)(D_09B22D70_lobby_task + 8) = 0;
+            D_09B22D70_lobby_task->unk8 = 0;
             STATE(arg0) = 0;
             SET_NEXT(arg0, func_09A6DDD0_lobby_task);
         }

@@ -3,6 +3,7 @@
  * Owns 0x09B03420-0x09B0359C (.data): pointers to member, 16 bytes apart, and two vectors
  * at 0x09B034A0 and 0x09B034B0.
  */
+#include "unk_lobby.h"
 #include "unk_net.h"
 #include "unk_main.h"
 #include "unk_camera.h"
@@ -65,7 +66,7 @@ extern char *D_09CFBC28;
 extern u16 D_09B052F0_lobby_task;
 extern u16 D_09B052F2_lobby_task;
 extern u16 D_09B052F4_lobby_task;
-extern char *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern char *D_09B23690_lobby_task;
 extern s32 sceWlanGetSwitchState(void);
 extern void func_088134E8(Unk089CBBE4 *, f32 *, f32 *, f32 *, s32);
@@ -83,8 +84,8 @@ extern void func_09A6C180_lobby_task(char *);
 extern void func_09A6DDD0_lobby_task(char *);
 extern void func_09A79778_lobby_task(char *);
 extern void func_09A798C0_lobby_task(char *);
-extern char *func_09A7B790_lobby_task(char *, u16);
-extern char *func_09A7B7D0_lobby_task(char *, s32);
+extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
+extern char *func_09A7B7D0_lobby_task(Unk09B22D70 *, s32);
 extern void func_09A7C9B8_lobby_task(char *, s32, char *);
 extern void func_09A7CB38_lobby_task(char *, s32);
 extern void func_09ABE1C8_lobby_task(char *, s32, char *);
@@ -173,11 +174,11 @@ extern "C" void func_09A6DDD0_lobby_task(char *arg0) {
             return;
         }
     }
-    if (*(s16 *)(D_09B22D70_lobby_task + 0x18) > 0) {
-        (*(s16 *)(D_09B22D70_lobby_task + 0x18))--;
+    if (D_09B22D70_lobby_task->unk18 > 0) {
+        (D_09B22D70_lobby_task->unk18)--;
     }
-    if (*(s16 *)(D_09B22D70_lobby_task + 0x1A) > 0) {
-        (*(s16 *)(D_09B22D70_lobby_task + 0x1A))--;
+    if (D_09B22D70_lobby_task->unk1A > 0) {
+        (D_09B22D70_lobby_task->unk1A)--;
     }
     if (online()) {
         Task *e;
@@ -203,13 +204,13 @@ extern "C" void func_09A6DDD0_lobby_task(char *arg0) {
         }
         func_08901814(D_09A5242C);
     }
-    if (*(u8 *)(D_09B22D70_lobby_task + 0x1D) > 0) {
-        if (--*(u8 *)(D_09B22D70_lobby_task + 0x1D) == 0) {
-            char *q = D_09B22D70_lobby_task;
-            char *npc = *(char **)(q + 0xC);
+    if (D_09B22D70_lobby_task->unk1D > 0) {
+        if (--D_09B22D70_lobby_task->unk1D == 0) {
+            Unk09B22D70 *q = D_09B22D70_lobby_task;
+            char *npc = ((char *)q->unkC);
 
             if (npc != 0) {
-                func_09ABE1C8_lobby_task(npc, *(s8 *)(q + 0x1E), npc + 0x200);
+                func_09ABE1C8_lobby_task(npc, q->unk1E, npc + 0x200);
             }
         }
     }
@@ -217,7 +218,7 @@ extern "C" void func_09A6DDD0_lobby_task(char *arg0) {
     func_09A798C0_lobby_task(arg0);
     func_09A6C180_lobby_task(arg0);
     if (FLAGS(arg0) & 1) {
-        func_09A7B7D0_lobby_task(D_09B22D70_lobby_task, *(s32 *)(D_09B22D70_lobby_task + 0x24));
+        func_09A7B7D0_lobby_task(D_09B22D70_lobby_task, D_09B22D70_lobby_task->unk24);
         if (FLAGS(arg0) & 2) {
             if (online()) {
                 if (*(u8 *)(arg0 + 0x75) == 0) {

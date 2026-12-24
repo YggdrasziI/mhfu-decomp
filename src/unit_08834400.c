@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -11,14 +12,14 @@ typedef int s32;
 
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
-extern s32 *D_09B22D70;
+extern Unk09B22D70 *D_09B22D70;
 extern void func_0883448C(Unk089CBBEC *);
 extern int func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, unsigned char);
 
 void func_08834400(Unk089CBBEC *arg0) {
-    if (*D_09B22D70 != 0xC) {
+    if (D_09B22D70->unk0 != 0xC) {
         *(s8 *)((char *)D_089CC438 + 0x10) = 1;
-        *D_09B22D70 = 0xC;
+        D_09B22D70->unk0 = 0xC;
         func_0883448C(arg0);
         arg0->unk111D = 1;
         arg0->unk111E = 0;

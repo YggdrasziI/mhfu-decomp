@@ -1,6 +1,7 @@
 /* unit_09A66B08: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A66B08_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_main.h"
 #include "unk_ui.h"
 
@@ -49,7 +50,7 @@ typedef struct Info {
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A631A8;
-extern s32 D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u16 D_09B04DD0_lobby_task;
 extern u16 D_09B05C84_lobby_task;
 extern Info D_09B02E08_lobby_task[];
@@ -76,9 +77,9 @@ extern void func_0882F580(Unk089CBBEC *, char *, char *, s32, s32, s32);
 extern void func_08837D54(Unk089CBBEC *, s16, s16, s16, s16);
 extern void func_09A67418_lobby_task(char *);
 extern void func_09A673B8_lobby_task(char *, u16, u16, u16, u16, s8);
-extern char *func_09A7B790_lobby_task(s32, u16);
-extern char *func_09A7B7A0_lobby_task(s32, u16);
-extern char *func_09A7B7B0_lobby_task(s32, u16);
+extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
+extern char *func_09A7B7A0_lobby_task(Unk09B22D70 *, u16);
+extern char *func_09A7B7B0_lobby_task(Unk09B22D70 *, u16);
 
 #define TXT(id) func_09A7B790_lobby_task(D_09B22D70_lobby_task, id)
 #define ROW_Y(i) (D_09B02EDE_lobby_task + D_09B02EE0_lobby_task * (i))

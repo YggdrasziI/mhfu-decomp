@@ -1,6 +1,7 @@
 /* unit_09A75EA0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A75EA0_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_camera.h"
 #include "unk_ui.h"
 #include "unk_nodes.h"
@@ -56,7 +57,7 @@ extern char *D_08A62D8C;
 extern s32 D_08A62C6C;
 extern char *D_09CFBBF0;
 extern Unk09D19760 *D_09D19760;
-extern char *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern char *D_09B23A98_lobby_task;
 
 extern char *func_088DCEBC(s32, s32);

@@ -4,6 +4,7 @@
  *
  * C++: flag tests keep their `sltu` (bool).
  */
+#include "unk_lobby.h"
 #include "unk_main.h"
 #include "unk_ui.h"
 
@@ -16,7 +17,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern char *D_08A62C60;
 extern s32 D_08A62C6C;
 extern s32 D_08A62D8C;
-extern s32 *D_09B22D70;
+extern Unk09B22D70 *D_09B22D70;
 
 extern void func_08835470(Unk089CBBEC *, s32);
 extern void func_08835F7C(Unk089CBBEC *, s32);
@@ -26,7 +27,7 @@ extern void func_0883D0EC(Unk089CBBEC *);
 extern int func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 
 void func_088351F0(Unk089CBBEC *arg0) {
-    s32 *st = D_09B22D70;
+    s32 *st = &D_09B22D70->unk0;
 
     switch (st[0]) {
     case 0xC:

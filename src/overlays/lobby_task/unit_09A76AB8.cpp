@@ -4,6 +4,7 @@
  * two initialised vectors (0x09B03A10, 0x09B03A20), pointer to member
  * {0, -1, func_09A77DD0_lobby_task} (0x09B03A30).
  */
+#include "unk_lobby.h"
 #include "unk_camera.h"
 #include "unk_ui.h"
 #include "unk_nodes.h"
@@ -37,7 +38,7 @@ extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_089CC01C;
 extern Unk09D19760 *D_09D19760;
 extern char *D_09B23A98_lobby_task;
-extern char *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 
 extern char *func_088DCEBC(s32, s32);
 extern void func_08882C24(char *, s32, s32, s32);

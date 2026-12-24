@@ -1,19 +1,20 @@
 /* unit_09ABFA48: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ABFA48_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern char *D_09B22D70_lobby_task;
-extern u8 func_09A9F6B0_lobby_task(char *, UnkObj_A *);
+extern Unk09B22D70 *D_09B22D70_lobby_task;
+extern u8 func_09A9F6B0_lobby_task(Unk09B22D70 *, UnkObj_A *);
 extern void func_09ABD0A0_lobby_task(UnkObj_A *, s32, s32, s32);
 extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, u16);
 
 void func_09ABFA48_lobby_task(UnkObj_A *o) {
-    char *pl = D_09B22D70_lobby_task;
+    Unk09B22D70 *pl = D_09B22D70_lobby_task;
 
     switch (o->unk1D5) {
     case 0:

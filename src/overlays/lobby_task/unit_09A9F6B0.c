@@ -1,6 +1,7 @@
 /* unit_09A9F6B0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A9F6B0_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_objects.h"
 
 typedef signed char s8;
@@ -13,10 +14,10 @@ typedef unsigned int u32;
 extern void func_09ABE318_lobby_task(char *);
 
 /* Condition (kind at +0x00, value at +0x3B) of an entry against the object arg1. */
-u8 func_09A9F6B0_lobby_task(char *arg0, UnkObj_A *arg1) {
+u8 func_09A9F6B0_lobby_task(Unk09B22D70 *arg0, UnkObj_A *arg1) {
     u8 ret;
 
-    switch (*(s32 *)arg0) {
+    switch (*(s32 *)(char *)arg0) {
     case 1:
     case 2:
     case 3:
@@ -32,7 +33,7 @@ u8 func_09A9F6B0_lobby_task(char *arg0, UnkObj_A *arg1) {
     case 0x39:
     case 0x3A:
     case 5:
-        if (*(u8 *)(arg0 + 0x3B) != arg1->unk480) {
+        if (arg0->unk2C.unkF != arg1->unk480) {
             ret = 1;
         } else {
             ret = 0;

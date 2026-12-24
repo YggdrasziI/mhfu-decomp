@@ -3,6 +3,7 @@
  * Owns the pointer to member at 0x09B036D0 ({0, -1, func_09A6CF80_lobby_task}).
  * Owns the pointer to member at 0x09B036E0 ({0, -1, func_09A78518_lobby_task}).
  */
+#include "unk_lobby.h"
 #include "unk_net.h"
 #include "unk_main.h"
 #include "unk_nodes.h"
@@ -56,7 +57,7 @@ extern s32 D_09A4F0C4;
 extern s32 D_09A4F0D0;
 extern Unk09D19760 *D_09D19760;
 extern char *D_09B0FF88_lobby_task;
-extern char *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern char *D_09B23690_lobby_task;
 extern char *D_09B23A98_lobby_task;
 
@@ -76,8 +77,8 @@ extern char *func_088DCEBC(s32, s32);
 extern void func_088DDF50(s32, s32);
 extern void func_09A639C0_lobby_task(char *);
 extern void func_09A79200_lobby_task(char *);
-extern void func_09A7B390_lobby_task(char *);
-extern char *func_09A7B7D0_lobby_task(char *, s32);
+extern void func_09A7B390_lobby_task(Unk09B22D70 *);
+extern char *func_09A7B7D0_lobby_task(Unk09B22D70 *, s32);
 extern void func_09A7C898_lobby_task(char *);
 extern void func_09A7D3C0_lobby_task(char *);
 extern void func_09AAEEA8_lobby_task(UnkObj_A *, s32, s32);
@@ -108,7 +109,7 @@ extern "C" void func_09A71338_lobby_task(char *arg0) {
         *(s32 *)(o + 0x10F8) &= ~1;
         func_08865ADC((UnkObj_A *)o, 0, 0, 0);
         func_09AAEEA8_lobby_task((UnkObj_A *)o, 0, 0);
-        *(u8 *)(D_09B22D70_lobby_task + 0x8) = 1;
+        D_09B22D70_lobby_task->unk8 = 1;
         func_08868678(D_08A62C5C, o);
         func_088DDF50(D_09A4F0D0, 1);
         func_0884D790(D_089CC01C, 1, 1);
@@ -136,7 +137,7 @@ extern "C" void func_09A71338_lobby_task(char *arg0) {
         STATE(arg0) = STATE(arg0) + 1;
         break;
     case 4: {
-        s32 id = *(s32 *)(D_09B22D70_lobby_task + 0x24);
+        s32 id = D_09B22D70_lobby_task->unk24;
 
         if (id != -1) {
             char *e = func_09A7B7D0_lobby_task(D_09B22D70_lobby_task, id);

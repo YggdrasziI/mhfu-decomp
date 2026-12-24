@@ -1,6 +1,7 @@
 /* unit_09A7C350: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A7C350_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_net.h"
 
 typedef unsigned char u8;
@@ -22,21 +23,21 @@ static inline s32 ok(void) {
     return (D_09A0B544->unk1AF4 != 0) ^ 1;
 }
 
-s32 func_09A7C350_lobby_task(char *o) {
-    switch (*(s8 *)(o + 0x10)) {
+s32 func_09A7C350_lobby_task(Unk09B22D70 *o) {
+    switch (o->unk10[0]) {
     case 0:
         func_0889A044(D_09A0B544);
-        *(u8 *)(o + 0x12D98) = 1;
-        (*(s8 *)(o + 0x10))++;
+        o->unk12D98 = 1;
+        (o->unk10[0])++;
         break;
     case 1:
         if ((s32)(D_09A0B544->unk12C0 != 0) == 0) {
-            *(u8 *)(o + 0x12D98) = 0;
+            o->unk12D98 = 0;
             if (ok() != 0) {
-                *(s8 *)(o + 0x10) = 0;
+                o->unk10[0] = 0;
                 return 1;
             }
-            *(s8 *)(o + 0x10) = 0;
+            o->unk10[0] = 0;
             return 0;
         }
         break;

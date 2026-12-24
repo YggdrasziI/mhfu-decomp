@@ -1,6 +1,7 @@
 /* unit_09AC2CE0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AC2CE0_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_game.h"
 
 /* Villager event scene: enters, walks to a point, leaves, comes back. */
@@ -217,7 +218,7 @@ extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern s32 D_08A62D8C;
 extern char *D_09CFBBF0;
-extern char *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern char *D_09B23948_lobby_task;
 extern u8 func_08864348(char *, s32, f32);
 extern Npc *func_088DCEBC(s32, s32);
@@ -228,9 +229,9 @@ extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_09AB5038_lobby_task(Npc *);
 extern void func_09AB5058_lobby_task(Npc *);
 extern void func_09AF4958_lobby_task(Npc *, s32, u8);
-extern void func_09A95C08_lobby_task(char *, Npc *);
-extern void func_09A9F840_lobby_task(char *, s32, s32);
-extern s32 func_09A9F0C0_lobby_task(char *, s32);
+extern void func_09A95C08_lobby_task(Unk09B22D70 *, Npc *);
+extern void func_09A9F840_lobby_task(Unk09B22D70 *, s32, s32);
+extern s32 func_09A9F0C0_lobby_task(Unk09B22D70 *, s32);
 extern void func_09ABD108_lobby_task(Npc *, s32, s32, s32, s32);
 extern void func_09ABD158_lobby_task(Npc *, s32, s32, s32, s32);
 

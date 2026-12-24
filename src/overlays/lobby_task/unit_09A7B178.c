@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A7B178_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_ui.h"
 
 typedef signed int s32;
@@ -12,10 +13,10 @@ typedef unsigned short u16;
 extern Unk089CBBEC *D_089CBBEC;
 extern u16 D_09B05290_lobby_task[];
 
-extern char *func_09A7B790_lobby_task(char *, u16);
+extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern u8 func_088307BC(Unk089CBBEC *, char *);
 
-void func_09A7B178_lobby_task(char *p, s32 i) {
+void func_09A7B178_lobby_task(Unk09B22D70 *p, s32 i) {
     if (i < 0 || i >= 0x17) {
         return;
     }

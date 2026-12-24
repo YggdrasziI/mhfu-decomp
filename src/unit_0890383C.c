@@ -7,17 +7,17 @@
  * comparison callee is undeclared elsewhere in src/; its prototype is a
  * hypothesis (two pointers, int result).
  */
-
+#include "unk_lobby.h"
 #pragma optimize_for_size off
 
 typedef unsigned short u16;
 typedef int s32;
 
-extern s32 D_09B22D70;
+extern Unk09B22D70 *D_09B22D70;
 extern u16 D_09B05A18[];
 extern char D_089B916C[];
 
-extern char *func_09A7B790(s32, u16);
+extern char *func_09A7B790(Unk09B22D70 *, u16);
 extern int strcpy(char *, char *);
 extern int strcmp(char *, char *);
 

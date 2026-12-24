@@ -1,6 +1,7 @@
 /* unit_09AC04F0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AC04F0_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_game.h"
 
 /* Villager that turns to the player, talks, then turns back. */
@@ -190,16 +191,16 @@ static inline s32 heading(Vec *p, Vec *q) {
 
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
-extern char *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Npc *func_088DCEBC(s32, s32);
-extern u8 func_09A9F6B0_lobby_task(char *, Npc *);
+extern u8 func_09A9F6B0_lobby_task(Unk09B22D70 *, Npc *);
 extern void func_09ABD108_lobby_task(Npc *, s32, s32, s32, s32);
 extern void func_09ABD3B8_lobby_task(Npc *, s32, u16);
 
 void func_09AC04F0_lobby_task(Npc *p) {
     Vec to;
     Npc *pl;
-    char *talk = D_09B22D70_lobby_task;
+    Unk09B22D70 *talk = D_09B22D70_lobby_task;
 
     switch (p->step) {
     case 0:

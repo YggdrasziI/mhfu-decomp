@@ -7,6 +7,7 @@
  * (+0x11), a button toggles an entry, another one opens a yes/no question
  * (+0x25), then four steps (+0xD = 4..7) run one after the other.
  */
+#include "unk_lobby.h"
 #include "unk_net.h"
 #include "unk_main.h"
 #include "unk_ui.h"
@@ -23,7 +24,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern Unk09A0B544 *D_09A0B544;
 extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
-extern s32 D_09B22D70;
+extern Unk09B22D70 *D_09B22D70;
 extern u16 D_09B055A6;
 extern u16 D_09B055A8;
 
@@ -41,7 +42,7 @@ extern void func_088FC62C(char *, char *);
 extern s32 func_088FC7A8(char *);
 extern s32 func_088FCF40(char *, s32);
 extern void func_088FCF84(char *, s32);
-extern char *func_09A7B790(s32, u16);
+extern char *func_09A7B790(Unk09B22D70 *, u16);
 
 s32 func_088F2224(char *arg0, u16 arg1) {
     s32 ret;

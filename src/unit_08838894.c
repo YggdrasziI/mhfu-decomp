@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function.
  */
+#include "unk_lobby.h"
 #include "unk_ui.h"
 
 typedef int s32;
@@ -11,7 +12,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern char *D_08A631A8;
-extern char *D_09B22D70;
+extern Unk09B22D70 *D_09B22D70;
 
 extern void func_08890E38(char *, s8);
 extern void func_08821890(char *, s32);
@@ -43,7 +44,7 @@ void func_08838894(Unk089CBBEC *arg0, char *arg1, u8 *arg2, s32 arg3, s32 arg4) 
     buf[0] = 0;
     if (arg2 != 0) {
         func_08821890((char *)arg0, (s32)arg1);
-        func_09AE9780(D_09B22D70 + 0xA888, arg1);
+        func_09AE9780(D_09B22D70->unkA888, arg1);
         if (arg2[1] != 5 && arg2[1] != 6) {
             if (func_08826EF4(arg0, arg1, arg2) == 0) {
                 return;
@@ -60,7 +61,7 @@ void func_08838894(Unk089CBBEC *arg0, char *arg1, u8 *arg2, s32 arg3, s32 arg4) 
                 break;
             }
             a = func_088D8DF4(arg1, *e);
-            r = func_09AE99E8(D_09B22D70 + 0xA888, *e);
+            r = func_09AE99E8(D_09B22D70->unkA888, *e);
             if (r == 0) {
                 if (a > 0) {
                     *p = 0xE;
@@ -68,7 +69,7 @@ void func_08838894(Unk089CBBEC *arg0, char *arg1, u8 *arg2, s32 arg3, s32 arg4) 
                     *p = 2;
                 }
             } else if (r != (u8)arg1[(u8)i + 0x676]) {
-                b = func_09AE9818(D_09B22D70 + 0xA888, *e, (char *)arg0 + 0x11CA, (char *)arg0 + 0x11BE);
+                b = func_09AE9818(D_09B22D70->unkA888, *e, (char *)arg0 + 0x11CA, (char *)arg0 + 0x11BE);
                 if (b < a) {
                     *p = 4;
                 } else if (b > a) {

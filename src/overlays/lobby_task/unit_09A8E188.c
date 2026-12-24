@@ -1,6 +1,7 @@
 /* unit_09A8E188: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A8E188_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_net.h"
 #include "unk_quest.h"
 #include "unk_game.h"
@@ -45,7 +46,7 @@ typedef struct {
     /* 0x12 */ u16 unk12;
 } List;
 
-extern char *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern char *D_09B23820_lobby_task;
 extern u16 D_09B052D0_lobby_task;
 extern u16 D_09B052D6_lobby_task;
@@ -77,16 +78,16 @@ extern void func_0889A008(Unk09A0B544 *);
 extern u8 func_08870AEC(Unk08A62C7C *, u16, char *);
 extern void func_09C2B730(char *, u8, char *, u8);
 extern void func_09C2B998(char *);
-extern void func_09A7B178_lobby_task(char *, s32);
-extern char *func_09A7B790_lobby_task(char *, u16);
-extern void func_09A7BA50_lobby_task(char *, s32);
-extern void func_09A7BF30_lobby_task(char *);
-extern void func_09A7BF70_lobby_task(char *);
-extern u8 func_09A7BFA8_lobby_task(char *);
-extern s32 func_09A9F320_lobby_task(char *, u8);
-extern s32 func_09A9F4B0_lobby_task(char *, s8);
-extern void func_09A9F840_lobby_task(char *, s32, s32);
-extern u16 func_09A9F850_lobby_task(char *);
+extern void func_09A7B178_lobby_task(Unk09B22D70 *, s32);
+extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
+extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
+extern void func_09A7BF30_lobby_task(Unk09B22D70 *);
+extern void func_09A7BF70_lobby_task(Unk09B22D70 *);
+extern u8 func_09A7BFA8_lobby_task(Unk09B22D70 *);
+extern s32 func_09A9F320_lobby_task(Unk09B22D70 *, u8);
+extern s32 func_09A9F4B0_lobby_task(Unk09B22D70 *, s8);
+extern void func_09A9F840_lobby_task(Unk09B22D70 *, s32, s32);
+extern u16 func_09A9F850_lobby_task(Unk09B22D70 *);
 extern s32 func_09A8EFB8_lobby_task(Obj *);
 extern s32 func_09A8F068_lobby_task(Obj *);
 extern void func_09A8F170_lobby_task(Obj *);
@@ -137,7 +138,7 @@ void func_09A8E188_lobby_task(Obj *self) {
     char *player;
     s32 i;
 
-    list = (List *)(D_09B22D70_lobby_task + 0x2C);
+    list = (List *)(&D_09B22D70_lobby_task->unk2C);
     key = func_0884FB6C(D_089CC438);
     player = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     switch (self->step) {

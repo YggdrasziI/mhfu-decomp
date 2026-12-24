@@ -1,6 +1,7 @@
 /* unit_09AB2758: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB2758_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 #include "unk_objects.h"
@@ -14,12 +15,6 @@ typedef float f32;
 typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
-typedef struct Menu {
-    s32 unk0; /* 0x0 */
-    s32 unk4;
-    u8 unk8; /* 0x8 */
-} Menu;
-
 /* Save data at +0x6A238. */
 
 static inline void vec_normalize(Vec *v) {
@@ -150,7 +145,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A62D90;
 extern u16 D_089ACA8E;
-extern Menu *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern char *D_09A0FDC4;
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_09AAF0B0_lobby_task(UnkObj_A *, s32, s32, s32);

@@ -16,6 +16,7 @@
  * before the y locals, and the locals are reused across loops in the
  * declaration order below (found by a scripted search).
  */
+#include "unk_lobby.h"
 #include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -33,7 +34,7 @@ extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk089CC438 *D_089CC438;
-extern s32 D_09B22D70;
+extern Unk09B22D70 *D_09B22D70;
 extern s32 D_089B81F8[];
 extern u16 D_09B055C2;
 extern u16 D_09B055C4;
@@ -53,7 +54,7 @@ extern void func_08825DA8(Unk089CBBEC *);
 extern void func_0882DCB0(Unk089CBBEC *, u16, u16, u16, u16, u8, s32);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E38(char *, s8);
-extern char *func_09A7B790(s32, u16);
+extern char *func_09A7B790(Unk09B22D70 *, u16);
 extern void func_08827918(Unk089CBBEC *, s32, s32, char *, s32, s32);
 extern void func_0882B94C(Unk089CBBEC *, u16, u16, u8, u8, u8, u8, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);

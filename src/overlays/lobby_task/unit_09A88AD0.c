@@ -1,6 +1,7 @@
 /* unit_09A88AD0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A88AD0_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_net.h"
 #include "unk_game.h"
 
@@ -52,12 +53,12 @@ typedef struct Board {
 } Board;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern char *D_09CFBC28;
 extern Unk09A0B544 *D_09A0B544;
 
 extern void func_0884FBA4(Unk089CC438 *, s32);
-extern void func_09A7BA50_lobby_task(char *, s32);
+extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
 extern Quest *func_09A87D08_lobby_task(Board *, u16);
 
 s32 func_09A88AD0_lobby_task(Board *o, u16 id) {

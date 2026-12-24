@@ -1,7 +1,7 @@
 /* unit_09A9F320: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A9F320_lobby_task.
  */
-
+#include "unk_lobby.h"
 #pragma optimize_for_size off
 typedef signed char s8;
 typedef unsigned char u8;
@@ -17,8 +17,8 @@ typedef struct {
 
 extern void memcpy(void *, void *, s32);
 
-Entry *func_09A9F320_lobby_task(char *arg0, u8 key) {
-    Entry *p = *(Entry **)(arg0 + 0x12D8C);
+Entry *func_09A9F320_lobby_task(Unk09B22D70 *arg0, u8 key) {
+    Entry *p = *(Entry **)&arg0->unk12D8C;
     Entry e;
 
     memcpy(&e, p, 8);

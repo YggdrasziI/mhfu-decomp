@@ -3,6 +3,7 @@
  * Owns the pointer to member at 0x09B036F0 ({0, -1, func_09A71A10_lobby_task}).
  * Owns the pointer to member at 0x09B03700 ({0, -1, func_09A6DDD0_lobby_task}).
  */
+#include "unk_lobby.h"
 #include "unk_camera.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -30,7 +31,7 @@ extern Unk089CC438 *D_089CC438;
 extern char *D_08A62D8C;
 extern s32 D_09A4F0C4;
 extern char *D_09CFB898;
-extern char *D_09B22D70_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u16 D_09B04F42_lobby_task;
 extern u16 D_09B04F44_lobby_task;
 
@@ -41,7 +42,7 @@ extern void func_08882B58(char *, s32, s32);
 extern void func_08882F04(char *, s32, s32);
 extern char *func_088DCEBC(s32, s32);
 extern void func_09A6C180_lobby_task(char *);
-extern char *func_09A7B790_lobby_task(char *, u16);
+extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern void func_09AB20D8_lobby_task(char *, s32);
 extern u8 func_09C1BF98(char *);
 extern s32 func_09C1BFA0(char *);

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09C1FDF0_game_sub, and its jump
  * tables at 0x09CF9400 and 0x09CF9418 (6 words each).
  */
+#include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -70,7 +71,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
-extern s32 D_09B22D70;
+extern Unk09B22D70 *D_09B22D70;
 extern s32 D_09CFB898_game_sub;
 extern u8 D_09CF93F0_game_sub[];
 extern u8 D_09CF93F8_game_sub[];
@@ -81,7 +82,7 @@ extern u8 D_09B05D90;
 extern u16 func_0884FB6C(Unk089CC438 *);
 extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, u16, u8);
 extern s32 func_0881C398(Unk089CBBEC *, u8 *, u16, s32);
-extern void func_09A7BA50(s32, s32);
+extern void func_09A7BA50(Unk09B22D70 *, s32);
 extern u8 func_09C27528_game_sub(char *);
 extern s32 func_09C1F368_game_sub(s32);
 extern s32 func_09C20888_game_sub(char *);
