@@ -1910,6 +1910,8 @@ rename_sections = [".rodata.cst8=.rodata"]
 "src/newlib-1.12.0/libc/machine/mips/memcpy.c" = "-Wa,-march=mips32"
 # its code is a file-level `asm`: without `-g` (newlib's default) GCC leaves it in a debug section
 "src/newlib-1.12.0/libc/machine/mips/strlen.c" = "-g"
+# UTF-8 / UTF-16: the string conversions call the functions of the same file
+"src/gcc3/unit_088DD3EC.c" = "-fno-inline-functions"
 "src/newlib-1.12.0/libc/stdio/vfprintf.c" = "-fshort-enums -DWANT_PRINTF_LONG_LONG --param large-function-growth=0 --param large-function-insns=1970"
 
 # Functions and data of a source that are not in the image (unused, dropped by the original

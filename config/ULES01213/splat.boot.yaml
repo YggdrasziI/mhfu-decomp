@@ -2582,7 +2582,7 @@ segments:
       - [0xDB820, cpp, unit_088DD26C]
       - [0xDB95C, cpp, unit_088DD3A8]
       - [0xDB998, c, unit_088DD3E4]
-      - [0xDB9A0, asm, text_088DD3EC]
+      - [0xDB9A0, c, gcc3/unit_088DD3EC]
       - [0xDBD78, c, unit_088DD7C4]
       - [0xDBD8C, c, unit_088DD7D8]
       - [0xDBD9C, c, unit_088DD7E8]

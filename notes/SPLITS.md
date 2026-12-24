@@ -2858,7 +2858,7 @@ bounds are hypotheses until neighbours are split.
 | `unit_088DD26C` | 0x088DD26C-0x088DD3A8 | 1 function (C++: draw with five GE commands and two virtual calls) | 100 % |
 | `unit_088DD3A8` | 0x088DD3A8-0x088DD3E4 | 1 small function (C++) | 100 % |
 | `unit_088DD3E4` | 0x088DD3E4-0x088DD3EC | 1 small function | 100 % |
-| `text_088DD3EC` | 0x088DD3EC-0x088DD7C4 | 6 functions, not Metrowerks (jumps with `j` inside a function, `$ra` saved after the other registers, free use of `$t` registers): UTF-8 / UTF-16 decoding and encoding and the two string conversions built on them; stays in assembly like the other non-Metrowerks code | assembly |
+| `gcc3/unit_088DD3EC` | 0x088DD3EC-0x088DD7C4 | 6 functions, Sony GCC 3.3.3 at -O3 without inlining (or -O2 with -frename-registers): UTF-8 / UTF-16 decoding and encoding and the two string conversions built on them | 100 % |
 | `unit_088DD7C4` | 0x088DD7C4-0x088DD7D8 | 1 small function | 100 % |
 | `unit_088DD7D8` | 0x088DD7D8-0x088DD7E8 | 1 small function | 100 % |
 | `unit_088DD7E8` | 0x088DD7E8-0x088DD838 | 1 small function | 100 % |

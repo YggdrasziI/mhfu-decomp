@@ -14,6 +14,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
+typedef unsigned int u32;
 
 /* The keyboard's field description (0x34 bytes) and the parameter block of
  * sceUtilityOskInitStart (0x40 bytes), as words. */
@@ -33,7 +34,7 @@ extern s32 D_09A521E0;
 extern OskParams D_09A521E8;
 extern u16 D_09A52228[0x101];
 
-extern void func_088DD708(void *, s32, u16 *);
+extern s32 func_088DD708(void *, u32, const u16 *);
 extern void func_09A96758(void);
 extern s32 sceUtilityOskShutdownStart(void);
 extern s32 sceUtilityOskGetStatus(void);

@@ -13,6 +13,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
+typedef unsigned int u32;
 
 /* The keyboard's field description (0x34 bytes) and the parameter block of
  * sceUtilityOskInitStart (0x40 bytes), as words. */
@@ -32,7 +33,7 @@ extern OskParams D_09A521E8;
 extern u16 D_09A52228[0x101];
 
 extern void *memset(void *, s32, s32);
-extern void func_088DD638(u16 *, s32, void *);
+extern s32 func_088DD638(u16 *, u32, const void *);
 extern s32 sceUtilityOskInitStart(void *);
 
 /* The parameter block pointer is set through an integer cast and memset gets
