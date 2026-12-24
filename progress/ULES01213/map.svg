@@ -9,13 +9,13 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 </style>
 <rect class="bg" x="0" y="0" width="1000" height="1316" rx="6"/>
 <text class="t b h" x="12" y="26">Monster Hunter Freedom Unite (ULES01213)</text>
-<text class="m" x="988" y="26" text-anchor="end">commit fb6e980</text>
+<text class="m" x="988" y="26" text-anchor="end">commit ec5d1bb</text>
 <text class="t b" x="12" y="60">Code</text>
 <rect class="todo" x="150" y="48" width="440" height="14" rx="3"/>
-<rect class="fuzzy" x="150" y="48" width="434.9" height="14" rx="2"/>
-<rect class="perfect" x="150" y="48" width="433.4" height="14" rx="2"/>
-<rect class="linked" x="150" y="48" width="433.2" height="14" rx="2"/>
-<text class="t" x="988" y="60" text-anchor="end"><tspan class="b">98.49 %</tspan> (5,712,240 / 5,799,884 bytes)</text>
+<rect class="fuzzy" x="150" y="48" width="435.0" height="14" rx="2"/>
+<rect class="perfect" x="150" y="48" width="433.5" height="14" rx="2"/>
+<rect class="linked" x="150" y="48" width="433.4" height="14" rx="2"/>
+<text class="t" x="988" y="60" text-anchor="end"><tspan class="b">98.52 %</tspan> (5,713,760 / 5,799,884 bytes)</text>
 <text class="t b" x="12" y="86">Data</text>
 <rect class="todo" x="150" y="74" width="440" height="14" rx="3"/>
 <rect class="fuzzy" x="150" y="74" width="434.8" height="14" rx="2"/>
@@ -83,7 +83,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <rect class="edge" x="12.0" y="440.0" width="160.7" height="28.0"/>
 <text class="t b s l" x="17.0" y="456.0">VFPU code (unidentified)</text>
 </g>
-<text class="t b" x="508.0" y="144">Task overlays (12): 98.13 % (2,394,436 / 2,440,124 bytes)</text>
+<text class="t b" x="508.0" y="144">Task overlays (12): 98.19 % (2,395,956 / 2,440,124 bytes)</text>
 <g><title>game_task: 1,391,204 / 1,408,660 bytes perfect (98.76 %), fuzzy 98.91 %, linked 98.76 %</title>
 <rect class="linked" x="507.0" y="153.0" width="292.2" height="10.3"/>
 <rect class="linked" x="507.0" y="163.3" width="292.2" height="10.3"/>
@@ -140,14 +140,14 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <rect class="edge" x="800.2" y="152.0" width="187.8" height="192.5"/>
 <text class="t b s l" x="805.2" y="168.0">lobby_task</text>
 </g>
-<g><title>download_task: 215,488 / 233,544 bytes perfect (92.27 %), fuzzy 92.27 %, linked 92.27 %</title>
+<g><title>download_task: 217,008 / 233,544 bytes perfect (92.92 %), fuzzy 92.92 %, linked 92.92 %</title>
 <rect class="linked" x="801.2" y="345.5" width="185.8" height="10.9"/>
 <rect class="linked" x="801.2" y="356.4" width="185.8" height="10.9"/>
 <rect class="linked" x="801.2" y="367.3" width="185.8" height="10.9"/>
 <rect class="linked" x="801.2" y="378.2" width="185.8" height="10.9"/>
 <rect class="linked" x="801.2" y="389.2" width="185.8" height="10.9"/>
-<rect class="linked" x="801.2" y="400.1" width="97.8" height="10.9"/>
-<rect class="todo" x="899.0" y="400.1" width="88.0" height="10.9"/>
+<rect class="linked" x="801.2" y="400.1" width="107.6" height="10.9"/>
+<rect class="todo" x="908.8" y="400.1" width="78.2" height="10.9"/>
 <path class="grid" d="M811.0 345.5v10.9M820.8 345.5v10.9M830.5 345.5v10.9M840.3 345.5v10.9M850.1 345.5v10.9M859.9 345.5v10.9M869.7 345.5v10.9M879.4 345.5v10.9M889.2 345.5v10.9M899.0 345.5v10.9M908.8 345.5v10.9M918.5 345.5v10.9M928.3 345.5v10.9M938.1 345.5v10.9M947.9 345.5v10.9M957.7 345.5v10.9M967.4 345.5v10.9M977.2 345.5v10.9M811.0 356.4v10.9M820.8 356.4v10.9M830.5 356.4v10.9M840.3 356.4v10.9M850.1 356.4v10.9M859.9 356.4v10.9M869.7 356.4v10.9M879.4 356.4v10.9M889.2 356.4v10.9M899.0 356.4v10.9M908.8 356.4v10.9M918.5 356.4v10.9M928.3 356.4v10.9M938.1 356.4v10.9M947.9 356.4v10.9M957.7 356.4v10.9M967.4 356.4v10.9M977.2 356.4v10.9M801.2 356.4h185.8M811.0 367.3v10.9M820.8 367.3v10.9M830.5 367.3v10.9M840.3 367.3v10.9M850.1 367.3v10.9M859.9 367.3v10.9M869.7 367.3v10.9M879.4 367.3v10.9M889.2 367.3v10.9M899.0 367.3v10.9M908.8 367.3v10.9M918.5 367.3v10.9M928.3 367.3v10.9M938.1 367.3v10.9M947.9 367.3v10.9M957.7 367.3v10.9M967.4 367.3v10.9M977.2 367.3v10.9M801.2 367.3h185.8M811.0 378.2v10.9M820.8 378.2v10.9M830.5 378.2v10.9M840.3 378.2v10.9M850.1 378.2v10.9M859.9 378.2v10.9M869.7 378.2v10.9M879.4 378.2v10.9M889.2 378.2v10.9M899.0 378.2v10.9M908.8 378.2v10.9M918.5 378.2v10.9M928.3 378.2v10.9M938.1 378.2v10.9M947.9 378.2v10.9M957.7 378.2v10.9M967.4 378.2v10.9M977.2 378.2v10.9M801.2 378.2h185.8M811.0 389.2v10.9M820.8 389.2v10.9M830.5 389.2v10.9M840.3 389.2v10.9M850.1 389.2v10.9M859.9 389.2v10.9M869.7 389.2v10.9M879.4 389.2v10.9M889.2 389.2v10.9M899.0 389.2v10.9M908.8 389.2v10.9M918.5 389.2v10.9M928.3 389.2v10.9M938.1 389.2v10.9M947.9 389.2v10.9M957.7 389.2v10.9M967.4 389.2v10.9M977.2 389.2v10.9M801.2 389.2h185.8M811.0 400.1v10.9M820.8 400.1v10.9M830.5 400.1v10.9M840.3 400.1v10.9M850.1 400.1v10.9M859.9 400.1v10.9M869.7 400.1v10.9M879.4 400.1v10.9M889.2 400.1v10.9M899.0 400.1v10.9M908.8 400.1v10.9M918.5 400.1v10.9M928.3 400.1v10.9M938.1 400.1v10.9M947.9 400.1v10.9M957.7 400.1v10.9M967.4 400.1v10.9M977.2 400.1v10.9M801.2 400.1h185.8"/>
 <rect class="edge" x="800.2" y="344.5" width="187.8" height="67.5"/>
 <text class="t b s l" x="805.2" y="360.5">download_task</text>
