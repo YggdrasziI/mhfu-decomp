@@ -183,9 +183,20 @@ is a 32-bit Linux program: `tools/psp/linux32_cc.py` runs it through WSL on Wind
 2026-12-23): one instruction pattern of `cc1`, so that `x & 0xFFFFFF` is
 `ins x, $zero, 24, 8`, as in the original, and not `ext y, x, 0, 24`. **This is a
 hypothesis, not a compiler that was found**: a later version of Sony's GCC 3.3.3 would do
-this, and none is available. What supports it: five functions are identical from the plain
+this, and none is available. What supports it: the functions of that directory are identical from the plain
 source. What does not: `func_08907FE0` needs another form (`notes/SPLITS.md`). Only the functions that
 need the copy are in that directory. If the real version turns up, it replaces the copy.
+
+Source forms for GCC 3.3.3 (2026-12-24, `func_08908640`, `func_08907A84`, `func_089073F4`,
+the UTF-8 / UTF-16 conversions):
+
+- write a value where it is used, inside its `if`. The scheduler moves it above the
+  branch; a local computed in advance has a longer life, so a lower priority in the
+  register allocator, and other registers.
+- a variable changed in place (`c &= m; c = (c << 6) | b;`) has more references, so a
+  higher priority: it takes `$a0` and the parameter moves to a `$t` register.
+- `p != 0` on a pointer is predicted true, on an integer it is not: this chooses the
+  instruction of the delay slot (`beqz` + fall-through against `beqzl` + target).
 
 The same day, the compiler of most of the C library and of the soft float was found:
 GCC 4.0.4 with public Allegrex patches, at `-O2 -G0 -mpreferred-stack-boundary=4`, for
